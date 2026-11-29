@@ -384,13 +384,31 @@ export async function report(target: { kind: "question" | "answer" | "reply" | "
 
 // ----- Linking a Yallapp account: confirmed signed in on yallapp.com.tr -----
 
-export type LinkedAccount = { linked: boolean; since: string | null; apps: number; name: string | null; email: string | null };
+export type LinkedAccount = {
+  linked: boolean;
+  since: string | null;
+  apps: number;
+  name: string | null;
+  email: string | null;
+  /** Linked by Continue with Yallapp or the one-tap link: the member can confirm it to make it a full link. */
+  confirmable: boolean;
+  /** Confirming would put them on Yallapp's team (their own account is on it). */
+  teamOnConfirm: boolean;
+};
 
 export async function linkedAccount(): Promise<LinkedAccount> {
-  const r = await communityApi<{ linked: boolean; linked_at: string | null; account_name?: string | null; account_email?: string | null; apps?: unknown[] }>("GET", "/me/yallapp-link");
+  const r = await communityApi<{ linked: boolean; linked_at: string | null; account_name?: string | null; account_email?: string | null; via?: string | null; team_on_confirm?: boolean; apps?: unknown[] }>("GET", "/me/yallapp-link");
   return r.status === 200
-    ? { linked: r.body.linked, since: r.body.linked_at, apps: r.body.apps?.length ?? 0, name: r.body.account_name ?? null, email: r.body.account_email ?? null }
-    : { linked: false, since: null, apps: 0, name: null, email: null };
+    ? {
+        linked: r.body.linked,
+        since: r.body.linked_at,
+        apps: r.body.apps?.length ?? 0,
+        name: r.body.account_name ?? null,
+        email: r.body.account_email ?? null,
+        confirmable: r.body.linked && (r.body.via === "signin" || r.body.via === "suggested"),
+        teamOnConfirm: r.body.team_on_confirm === true,
+      }
+    : { linked: false, since: null, apps: 0, name: null, email: null, confirmable: false, teamOnConfirm: false };
 }
 
 /** Where to send the member to confirm the link (yallapp.com.tr), or null when linking isn't available. */

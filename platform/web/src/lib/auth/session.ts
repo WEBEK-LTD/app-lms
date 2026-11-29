@@ -222,6 +222,23 @@ export interface ClientContext {
   licenses: License[];
 }
 
+/**
+ * 231 The client's account our team member is working in from the admin
+ * ("Open their dashboard"), or null. The browser's session stays the team
+ * member's own: pages outside the dashboard (yallapp.com.tr/link-community)
+ * act as them, so they name both accounts and refuse what would act on the
+ * wrong one.
+ */
+export const getManagedAccount = cache(async (): Promise<{ client: Client; owner: User } | null> => {
+  if (!(await getCurrentUser()) || !(await getAdminRole())) return null;
+  const managed = (await cookies()).get(MANAGE_COOKIE)?.value;
+  if (!managed || !/^[0-9a-f-]{36}$/i.test(managed)) return null;
+  const store = await getStore();
+  const client = await store.getClientById(managed);
+  const owner = client ? await store.getUserById(client.userId) : null;
+  return client && owner ? { client, owner } : null;
+});
+
 /** 60 A business in the switcher. */
 export interface BusinessChoice {
   clientId: string;

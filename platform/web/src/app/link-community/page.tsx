@@ -4,7 +4,8 @@ import { confirmCommunityLinkAction } from "@/app/actions/community-link";
 import { sendEmailConfirmationAction } from "@/app/actions/email-confirm";
 import { AuthShell } from "@/components/auth-shell";
 import { btn } from "@/components/ui";
-import { getCurrentUser } from "@/lib/auth/session";
+import { getCurrentUser, getManagedAccount } from "@/lib/auth/session";
+import type { User } from "@/lib/data/types";
 import { APP_RETURN_URL, pendingLink } from "@/lib/community/base/linking";
 import { pendingYallappSignin } from "@/lib/community/base/yallapp-signin";
 import { communitySiteUrl } from "@/lib/community/deps";
@@ -34,6 +35,7 @@ export default async function LinkCommunityPage({ searchParams }: PageProps<"/li
     if (!user && !error) redirect(`/api/community-link/sign-in?mode=signin&request=${encodeURIComponent(request)}`);
     const lang: CommunityLanguage = isCommunityLanguage(user?.language) ? (user!.language as CommunityLanguage) : "en";
     const pending = error || !user ? { ok: false as const } : await pendingYallappSignin(await getCommunityStore(), request, new Date());
+    const managed = user ? await getManagedAccount() : null;
     if (!pending.ok || !user) {
       return (
         <Card lang={lang} title={t(lang, "signin.yallapp.title")}>
@@ -49,8 +51,8 @@ export default async function LinkCommunityPage({ searchParams }: PageProps<"/li
     return (
       <Card lang={lang} title={t(lang, "signin.yallapp.title")}>
         <p className="m-0 text-base leading-relaxed text-ink-4">{t(lang, "signin.yallapp.body")}</p>
-        <p className="m-0 text-sm text-ink-4">{t(lang, "link.signedInAs", { name: user.name, email: user.email })}</p>
-        {user.emailVerifiedAt ? null : one("sent") ? (
+        <Who lang={lang} user={user} managed={managed} fields={{ mode: "signin", request }} />
+        {managed ? null : user.emailVerifiedAt ? null : one("sent") ? (
           <p className="m-0 text-sm font-semibold" role="status">{t(lang, "signin.yallapp.sent")}</p>
         ) : (
           <form action={sendEmailConfirmationAction} className="flex flex-col gap-2">
@@ -61,10 +63,13 @@ export default async function LinkCommunityPage({ searchParams }: PageProps<"/li
         )}
         {/* A plain post (api/community-link/signin): its 303 takes the browser to the app's or the site's address itself. */}
         <form action="/api/community-link/signin" method="post" className="flex flex-col gap-3">
+          {/* Working in a client's account: only Cancel (Continue would sign the community in as the team member's own account). */}
           <input type="hidden" name="request" value={request} />
-          <button type="submit" name="decision" value="continue" className={`${btn.primary} h-[50px] w-full cursor-pointer`}>
-            {t(lang, "signin.yallapp.continue")}
-          </button>
+          {managed ? null : (
+            <button type="submit" name="decision" value="continue" className={`${btn.primary} h-[50px] w-full cursor-pointer`}>
+              {t(lang, "signin.yallapp.continue")}
+            </button>
+          )}
           <button type="submit" name="decision" value="cancel" className={`${btn.secondary} h-[50px] w-full cursor-pointer`}>
             {t(lang, "signin.yallapp.cancel")}
           </button>
@@ -106,19 +111,58 @@ export default async function LinkCommunityPage({ searchParams }: PageProps<"/li
   }
   const { member } = pending;
   const lang = member.language;
+  const managed = await getManagedAccount();
   return (
     <Card lang={lang} title={t(lang, "link.confirm.title")}>
       <p className="m-0 text-base leading-relaxed text-ink-4">{t(lang, "link.confirm.body", { name: member.displayName, username: member.username })}</p>
       <p className="m-0 text-sm font-semibold">{t(lang, "link.confirm.warning")}</p>
-      <p className="m-0 text-sm text-ink-4">{t(lang, "link.signedInAs", { name: user.name, email: user.email })}</p>
-      <form action={confirmCommunityLinkAction} className="flex flex-col gap-3">
-        <input type="hidden" name="state" value={state} />
-        <input type="hidden" name="return" value={back} />
-        <button type="submit" className={`${btn.primary} h-[50px] w-full cursor-pointer`}>
-          {t(lang, "link.confirm.button")}
+      <Who lang={lang} user={user} managed={managed} fields={{ state, return: back }} />
+      {managed ? null : (
+        <form action={confirmCommunityLinkAction} className="flex flex-col gap-3">
+          <input type="hidden" name="state" value={state} />
+          <input type="hidden" name="return" value={back} />
+          <button type="submit" className={`${btn.primary} h-[50px] w-full cursor-pointer`}>
+            {t(lang, "link.confirm.button")}
+          </button>
+        </form>
+      )}
+    </Card>
+  );
+}
+
+/**
+ * The Yallapp account this browser is signed in to, its email first, so
+ * the wrong one isn't confirmed by mistake; "Not you? Use another account"
+ * (signs out, signs in, back to this request). Our team member working in a
+ * client's account from the admin is told both accounts, and can stop.
+ */
+function Who({ lang, user, managed, fields }: { lang: CommunityLanguage; user: User; managed: { owner: User } | null; fields: Record<string, string> }) {
+  const hidden = Object.entries(fields).map(([name, value]) => <input key={name} type="hidden" name={name} value={value} />);
+  return (
+    <>
+      <div className="flex flex-col gap-1 rounded-[14px] border border-line px-4 py-3" data-testid="link-account">
+        <p className="m-0 text-xs font-semibold uppercase tracking-wide text-ink-4">{t(lang, "link.account")}</p>
+        <p className="m-0 break-all text-lg font-extrabold" dir="ltr">{user.email}</p>
+        <p className="m-0 text-sm text-ink-4">{t(lang, "link.signedInAs", { name: user.name, email: user.email })}</p>
+      </div>
+      {managed ? (
+        <div className="flex flex-col gap-3" role="alert" data-testid="link-managing">
+          <p className="m-0 text-sm font-semibold">{t(lang, "link.managing", { name: managed.owner.name, email: managed.owner.email, admin: user.email })}</p>
+          <form action="/api/community-link/account" method="post">
+            {hidden}
+            <button type="submit" name="decision" value="stop" className={`${btn.primary} h-[50px] w-full cursor-pointer`}>
+              {t(lang, "link.stopManaging")}
+            </button>
+          </form>
+        </div>
+      ) : null}
+      <form action="/api/community-link/account" method="post">
+        {hidden}
+        <button type="submit" name="decision" value="switch" className="cursor-pointer border-0 bg-transparent p-0 text-sm font-semibold underline">
+          {t(lang, "link.notYou")}
         </button>
       </form>
-    </Card>
+    </>
   );
 }
 

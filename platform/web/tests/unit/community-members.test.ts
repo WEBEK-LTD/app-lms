@@ -217,7 +217,7 @@ describe("231 linking a Yallapp account", () => {
     const c = await testCommunity();
     const me = await joinWithEmail(c, "Kerem");
     const owner = await yallappOwner(c, ["Leqaa", "Runway"]);
-    expect((await api(c, "GET", "/me/yallapp-link", { token: me.token })).body).toEqual({ linked: false, linked_at: null, account_name: null, account_email: null, apps: [] });
+    expect((await api(c, "GET", "/me/yallapp-link", { token: me.token })).body).toEqual({ linked: false, linked_at: null, account_name: null, account_email: null, via: null, team_on_confirm: false, apps: [] });
     const start = await api<{ confirm_url: string }>(c, "POST", "/me/yallapp-link/start", { token: me.token, body: { return_to: "app" } });
     const url = new URL(start.body.confirm_url);
     expect(`${url.origin}${url.pathname}`).toBe("https://yallapp.test/link-community");

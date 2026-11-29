@@ -49,7 +49,16 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
               ) : (
                 <div className="cm-note" role="status"><span className="ms f" aria-hidden="true">info</span>{w.linkedNoApps}</div>
               )}
+              {link.confirmable ? (
+                <div className="cm-note" role="status" data-testid="cm-confirm-link">
+                  <span className="ms f" aria-hidden="true">{link.teamOnConfirm ? "verified_user" : "link"}</span>
+                  {link.teamOnConfirm ? w.confirmLinkTeam : w.confirmLinkHint}
+                </div>
+              ) : null}
               <div className="cm-row">
+                {link.confirmable ? (
+                  <form action={linkAction}><button type="submit" className="cm-btn n"><span className="ms" aria-hidden="true">link</span>{w.confirmLink}</button></form>
+                ) : null}
                 <Link href={cmLinks.verify()} className="cm-btn n"><span className="ms" aria-hidden="true">workspace_premium</span>{w.badgeGold}</Link>
                 <form action={unlinkAction}><button type="submit" className="cm-btn g"><span className="ms" aria-hidden="true">link_off</span>{w.unlinkAccount}</button></form>
               </div>
