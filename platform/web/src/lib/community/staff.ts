@@ -41,6 +41,18 @@ export function yallappStaffRole(scope: object, platform: DataStore, member: Pic
   return role;
 }
 
+/**
+ * Whether confirming the full link would put the member on Yallapp's team:
+ * linked by signin or the one-tap link to an account on the team. Only
+ * ever told to the member themself, in their Settings.
+ */
+export async function teamOnConfirm(platform: DataStore, member: Pick<CommunityMember, "yallappUserId" | "yallappLinkVia">): Promise<boolean> {
+  if (!member.yallappUserId || member.yallappLinkVia === "link") return false;
+  const user = await platform.getUserById(member.yallappUserId);
+  const role = user ? await adminRoleOf(platform, user) : null;
+  return role !== null && TEAM.includes(role);
+}
+
 export async function isCommunityAdmin(scope: object, platform: DataStore, member: Pick<CommunityMember, "yallappUserId" | "yallappLinkVia" | "status">): Promise<boolean> {
   if (member.status !== "active") return false;
   const role = await yallappStaffRole(scope, platform, member);

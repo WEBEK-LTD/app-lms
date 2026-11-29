@@ -4,7 +4,8 @@ import { E2E } from "../../playwright.config";
 /**
  * 231 "Continue with Yallapp" on the community's website: the button on Log
  * in, Yallapp's sign-in on the way, "Continue" on yallapp.com.tr, and back
- * signed in to a new member linked to the account (who runs nothing);
+ * signed in to a new member linked to the account (who runs nothing),
+ * who can confirm the link in Settings to make it a full link;
  * "Cancel" comes back signed out with the reason.
  */
 test.describe.configure({ mode: "serial" });
@@ -68,6 +69,19 @@ test("231 Continue with Yallapp: approve on yallapp.com.tr and come back signed 
   const me = await request.get(`${API}/me`, { headers: { authorization: `Bearer ${access}` } });
   expect(await me.json()).toMatchObject({ display_name: person.name, email: person.email, email_verified: false, providers: ["yallapp"], community_role: null });
   const link = await request.get(`${API}/me/yallapp-link`, { headers: { authorization: `Bearer ${access}` } });
-  expect(await link.json()).toMatchObject({ linked: true, account_name: person.name });
+  expect(await link.json()).toMatchObject({ linked: true, account_name: person.name, via: "signin", team_on_confirm: false });
+
+  // Settings offers to confirm the link (the full link, on yallapp.com.tr): it becomes a full link.
+  await expect(page.getByTestId("cm-confirm-link")).toHaveText("You joined with Continue with Yallapp or the one-tap link. Confirm the link on yallapp.com.tr to make it a full link.");
+  await page.getByRole("button", { name: "Confirm link" }).click();
+  await expect(page).toHaveURL(/\/link-community\?state=/);
+  await page.getByRole("button", { name: "Link my account" }).click();
+  await expect(page.getByRole("main").getByRole("status")).toHaveText("Your Yallapp account is linked. You can go back to Yallapp Community.");
+  const confirmed = await request.get(`${API}/me/yallapp-link`, { headers: { authorization: `Bearer ${access}` } });
+  expect(await confirmed.json()).toMatchObject({ linked: true, account_name: person.name, via: "link" });
+  await page.goto("/community/settings");
+  await expect(page.getByTestId("cm-linked-account")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Confirm link" })).toHaveCount(0);
+  await expect(page.getByTestId("cm-confirm-link")).toHaveCount(0);
   await page.context().close();
 });

@@ -133,6 +133,8 @@ describe.each(platforms)("231 the link, on %s", (_, make) => {
     const signedIn = { id: made.body.member.id as string, token: made.body.access_token as string };
     expect(await c.deps.store.base.getMember(signedIn.id)).toMatchObject({ yallappUserId: first.user.id, yallappLinkVia: "signin" });
     await check(signedIn.token, signedIn.id, first.user, ["One", "Two"]);
+    // Not on the team: it can be confirmed, without the team's hint.
+    expect((await api<Json>(c, "GET", "/me/yallapp-link", { token: signedIn.token })).body).toMatchObject({ via: "signin", team_on_confirm: false });
     await relink(signedIn.token, signedIn.id);
 
     // "suggested": the one-tap link to the account with the same verified email.
@@ -159,11 +161,14 @@ describe.each(platforms)("231 the link, on %s", (_, make) => {
     const token = made.body.access_token as string;
     const id = made.body.member.id as string;
     expect((await api<Json>(c, "GET", `/members/${id}`, { token })).body.team).toBe(false);
+    // Settings offers to confirm it, and says why (only to the member).
+    expect((await api<Json>(c, "GET", "/me/yallapp-link", { token })).body).toMatchObject({ via: "signin", team_on_confirm: true });
     // The full link to the same account, while linked by signin: allowed, and it counts.
     const start = await api<Json>(c, "POST", "/me/yallapp-link/start", { token, body: {} });
     const state = new URL(start.body.confirm_url).searchParams.get("state")!;
     expect((await confirmLink({ store: c.deps.store, platform: p, now: NOW }, state, admin.id)).ok).toBe(true);
     expect(await c.deps.store.base.getMember(id)).toMatchObject({ yallappLinkVia: "link" });
     expect((await api<Json>(c, "GET", `/members/${id}`, { token })).body.team).toBe(true);
+    expect((await api<Json>(c, "GET", "/me/yallapp-link", { token })).body).toMatchObject({ via: "link", team_on_confirm: false });
   });
 });

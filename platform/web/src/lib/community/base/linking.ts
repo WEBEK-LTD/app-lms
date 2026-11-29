@@ -9,6 +9,7 @@ import type { CommunityMember } from "../types";
 import { isCommunityLanguage, t } from "../i18n";
 import type { CommunityMail } from "../mail";
 import { linkedApps, yallappAccount } from "../yallapp";
+import { teamOnConfirm } from "../staff";
 import { limitMember } from "./accounts";
 
 /**
@@ -37,9 +38,18 @@ export async function startLink(ctx: MemberContext): Promise<CommunityResult> {
 
 export async function getLink(ctx: MemberContext): Promise<CommunityResult> {
   const userId = ctx.member.yallappUserId;
-  if (!userId) return ok({ linked: false, linked_at: null, account_name: null, account_email: null, apps: [] });
-  const [account, apps] = await Promise.all([yallappAccount(ctx.deps.platform, userId), linkedApps(ctx.deps.platform, userId, ctx.now)]);
-  return ok({ linked: true, linked_at: ctx.member.linkedAt?.toISOString() ?? null, account_name: account?.name ?? null, account_email: account?.email ?? null, apps: apps.map(linkedAppView) });
+  if (!userId) return ok({ linked: false, linked_at: null, account_name: null, account_email: null, via: null, team_on_confirm: false, apps: [] });
+  const [account, apps, team] = await Promise.all([yallappAccount(ctx.deps.platform, userId), linkedApps(ctx.deps.platform, userId, ctx.now), teamOnConfirm(ctx.deps.platform, ctx.member)]);
+  return ok({
+    linked: true,
+    linked_at: ctx.member.linkedAt?.toISOString() ?? null,
+    account_name: account?.name ?? null,
+    account_email: account?.email ?? null,
+    // How it was linked: a "signin" or "suggested" link can be confirmed (the full flow, again) to make it a "link".
+    via: ctx.member.yallappLinkVia ?? "link",
+    team_on_confirm: team,
+    apps: apps.map(linkedAppView),
+  });
 }
 
 export async function unlink(ctx: MemberContext): Promise<CommunityResult> {

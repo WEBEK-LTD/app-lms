@@ -2845,6 +2845,8 @@ components:
         linked_at: { type: [string, "null"], format: date-time }
         account_name: { type: [string, "null"], description: "The Yallapp account's name." }
         account_email: { type: [string, "null"], description: "The Yallapp account's email, shown to the member themself so they can tell which account is linked." }
+        via: { type: [string, "null"], enum: [link, signin, suggested, null], description: "How it was linked. A signin or suggested link can be confirmed by the full link (POST /me/yallapp-link/start, the same account or another): it becomes link. Only a link counts for Yallapp's team." }
+        team_on_confirm: { type: boolean, description: "The linked account is on Yallapp's team and the link isn't a full link yet: confirming it would make the member team. Shown only to the member themself." }
         apps: { type: array, items: { $ref: "#/components/schemas/LinkedApp" } }
     LinkedApp:
       type: object
