@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { getCurrentUser } from "@/lib/auth/session";
+import { getCurrentUser, getManagedAccount } from "@/lib/auth/session";
 import { onYallappLinkChanged } from "@/lib/community/api/trust-hooks";
 import { confirmLink, linkedMail } from "@/lib/community/base/linking";
 import { communityDeps } from "@/lib/community/deps";
@@ -16,6 +16,8 @@ export async function confirmCommunityLinkAction(form: FormData): Promise<void> 
   const back = form.get("return") === "app" ? "app" : "web";
   const user = await getCurrentUser();
   if (!user) redirect(`/api/community-link/sign-in?state=${encodeURIComponent(state)}&return=${back}`);
+  // 231 Never while our team member works in a client's account: it would link their own account, not the client's. The page says so.
+  if (await getManagedAccount()) redirect(`/link-community?state=${encodeURIComponent(state)}&return=${back}`);
   const deps = await communityDeps({ ip: "" });
   const result = await confirmLink(deps, state, user.id);
   if (!result.ok) redirect(`/link-community?error=${result.code}&return=${back}`);
