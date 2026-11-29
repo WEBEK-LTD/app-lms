@@ -13,6 +13,8 @@ import { E2E } from "../../playwright.config";
  */
 const COMMUNITY = "http://community.yallapp.com.tr";
 const backend = new URL(E2E.baseURL);
+// The platform as the proxy reaches it: its own address (yallapp.netlify.app in production), not Yallapp's (APP_URL).
+backend.hostname = "127.0.0.1";
 let server: http.Server;
 
 test.use({ proxy: { server: `http://127.0.0.1:${E2E.communityProxyPort}` } });
@@ -43,7 +45,7 @@ test.beforeAll(async () => {
       },
       (answer) => {
         const out = { ...answer.headers };
-        if (community && typeof out.location === "string") out.location = out.location.replace(E2E.baseURL, COMMUNITY);
+        if (community && typeof out.location === "string") out.location = out.location.replace(backend.origin, COMMUNITY);
         res.writeHead(answer.statusCode ?? 502, out);
         answer.pipe(res);
       },
