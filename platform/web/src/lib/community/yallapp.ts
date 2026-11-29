@@ -10,7 +10,8 @@ import type { CommunityLinkedApp } from "./types";
  * account (never typed in by them), as its dashboard lists them: the apps of
  * the account's own business, and those of the businesses it works on as a
  * team member (all of a business's apps, or only those its access names).
- * Not the deleted ones. Each with its icon, its store pages, whether it was
+ * Not the deleted ones, nor the record an account keeps of an app moved to
+ * another account (the app is counted where it is now). Each with its icon, its store pages, whether it was
  * made from a Studio Market template (it counts toward Gold like any app),
  * and whether it is on a paid plan now (Green): its own license is active.
  */
@@ -26,7 +27,7 @@ export async function linkedApps(platform: DataStore, yallappUserId: string, now
   const out: CommunityLinkedApp[] = [];
   for (const { client, appIds } of businesses) {
     const [apps, licenses] = await Promise.all([platform.listAppsByClient(client.id), platform.listLicensesByClient(client.id)]);
-    const theirs = apps.filter((app) => (appIds === null || appIds.includes(app.id)) && !seen.has(app.id));
+    const theirs = apps.filter((app) => !app.movedAt && (appIds === null || appIds.includes(app.id)) && !seen.has(app.id));
     for (const app of theirs) seen.add(app.id);
     out.push(
       ...(await Promise.all(
