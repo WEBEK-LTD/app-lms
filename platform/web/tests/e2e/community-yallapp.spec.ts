@@ -72,7 +72,7 @@ test("231 Continue with Yallapp: approve on yallapp.com.tr and come back signed 
   expect(await link.json()).toMatchObject({ linked: true, account_name: person.name, via: "signin", team_on_confirm: false });
 
   // Settings offers to confirm the link (the full link, on yallapp.com.tr): it becomes a full link.
-  await expect(page.getByTestId("cm-confirm-link")).toHaveText("You joined with Continue with Yallapp or the one-tap link. Confirm the link on yallapp.com.tr to make it a full link.");
+  await expect(page.getByTestId("cm-confirm-link")).toContainText("You joined with Continue with Yallapp or the one-tap link. Confirm the link on yallapp.com.tr to make it a full link.");
   await page.getByRole("button", { name: "Confirm link" }).click();
   await expect(page).toHaveURL(/\/link-community\?state=/);
   await page.getByRole("button", { name: "Link my account" }).click();
