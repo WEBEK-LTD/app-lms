@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { orderedId } from "../../crypto/tokens";
 import { YALLAPP_TENANT } from "../types";
 
 /**
@@ -266,7 +267,7 @@ export class MemoryEngageStore implements EngageStore {
   // Points
   async addPoints(e: Omit<PointEntry, "id">) {
     if (this.points.some((p) => p.memberId === e.memberId && p.reason === e.reason && p.ref === e.ref)) return false;
-    this.points.push({ ...clone(e), id: randomUUID() });
+    this.points.push({ ...clone(e), id: orderedId() });
     return true;
   }
   async takePoints(memberId: string, reason: string, ref: string) {

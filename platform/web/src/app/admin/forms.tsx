@@ -163,6 +163,22 @@ export function ReleaseForm() {
   return (
     <form action={action} noValidate className="flex flex-col gap-3.5" key={state.ok ? state.message : "form"}>
       <FormMessage message={state.message} ok={state.ok} />
+      {/* 237 Which plugin the release is of. */}
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="f-product" className="text-sm font-semibold">
+          Plugin
+        </label>
+        <select
+          id="f-product"
+          name="product"
+          defaultValue={v.product ?? "yallapp"}
+          className="block w-full min-w-0 rounded-[10px] border border-line-strong bg-white p-2 text-sm"
+          data-release-product=""
+        >
+          <option value="yallapp">Yallapp plugin</option>
+          <option value="yalla_lms">Yalla LMS</option>
+        </select>
+      </div>
       <div className="flex flex-col gap-1.5">
         <label htmlFor="f-file" className="text-sm font-semibold">
           Plugin .zip

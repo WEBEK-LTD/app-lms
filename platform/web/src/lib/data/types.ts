@@ -1096,8 +1096,14 @@ export interface BuildFailure {
   log?: string;
 }
 
+/** 237 The WordPress plugins Yallapp releases: the Yallapp plugin and Yalla LMS. */
+export type PluginProduct = "yallapp" | "yalla_lms";
+export const PLUGIN_PRODUCTS: readonly PluginProduct[] = ["yallapp", "yalla_lms"];
+
 export interface PluginRelease {
   id: string;
+  /** 237 Which plugin; releases from before are the Yallapp plugin's. */
+  product: PluginProduct;
   version: string;
   changelog: string;
   requiresWp: string;

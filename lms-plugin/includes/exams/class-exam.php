@@ -1,0 +1,292 @@
+<?php
+/**
+ * Exams: the yl_exam post type, its settings and its question list.
+ *
+ * The question list mixes fixed questions and random pools:
+ * [ { "q": 12 }, { "pool": 4, "count": 10, "points": 1 } ].
+ *
+ * @package YallaLMS
+ */
+
+namespace YallaLMS\Exams;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Exam {
+
+	const TYPE      = 'yl_exam';
+	const META      = '_yl_exam';
+	const LIST_META = '_yl_exam_items';
+
+	public static function register_type() {
+		register_post_type(
+			self::TYPE,
+			array(
+				'labels'              => array(
+					'name'          => __( 'Exams', 'yalla-lms' ),
+					'singular_name' => __( 'Exam', 'yalla-lms' ),
+				),
+				'public'              => true,
+				'exclude_from_search' => true,
+				'has_archive'         => false,
+				'rewrite'             => array(
+					'slug'       => 'exams',
+					'with_front' => false,
+				),
+				'show_ui'             => false,
+				'show_in_rest'        => false,
+				'supports'            => array( 'title', 'editor', 'thumbnail', 'author' ),
+				'capability_type'     => array( 'yl_course', 'yl_courses' ),
+				'map_meta_cap'        => true,
+			)
+		);
+	}
+
+	/** Every setting, grouped as in the builder's tabs. */
+	public static function defaults() {
+		return array(
+			// Settings.
+			'time_limit'        => 0,          // Minutes, 0 = no limit.
+			'time_mode'         => 'exam',     // exam | question.
+			'question_time'     => 60,         // Seconds per question (time_mode = question).
+			'when_time_ends'    => 'submit',   // submit | abandon.
+			'shuffle_questions' => false,
+			'shuffle_answers'   => false,
+			'per_page'          => 1,          // 1 = one at a time, 0 = all on one page, N.
+			'allow_back'        => true,
+			'nav_map'           => true,       // Question map with answered / review markers.
+			'mark_review'       => true,
+			'show_hints'        => true,
+			'show_points'       => true,
+			'show_type'         => true,
+			'instant_feedback'  => false,      // Show right / wrong after each answer.
+			'finish_early'      => true,
+			'clear_button'      => true,
+			'require_all'       => false,      // Every question must be answered to finish.
+			'full_screen'       => false,
+			'max_violations'    => 0,          // Leaving the window: submit after N times (0 = off).
+			'start_page'        => true,       // Intro screen with rules before starting.
+			'starts_at'         => '',
+			'ends_at'           => '',
+			// Results.
+			'pass_mark'         => 70,         // Percent.
+			'negative'          => 0,          // Percent of a question's points lost when wrong.
+			'show_score_as'     => 'percent',  // percent | points | both | hidden.
+			'review'            => 'after',    // after | passed | never | closed (after the exam closes).
+			'review_correct'    => true,       // Show the correct answers in the review.
+			'show_explanations' => true,
+			'pass_message'      => '',
+			'fail_message'      => '',
+			'intervals'         => array(),    // [ {min, max, message} ] by percent.
+			'retake_button'     => true,
+			'final_grade'       => '',         // '' = course setting; highest | average | first | last.
+			'pass_required'     => true,       // Course progress counts the exam only when passed.
+			// Limitations.
+			'max_attempts'      => 0,          // 0 = unlimited.
+			'only_if_failed'    => false,      // New attempts only below the pass mark.
+			'logged_in_only'    => true,
+			'roles'             => array(),
+			'password'          => '',
+			'max_takers'        => 0,
+			// User data (guests).
+			'ask_name'          => true,
+			'ask_email'         => true,
+			'ask_phone'         => false,
+			// Email.
+			'email_student'     => true,
+			'email_only_passed' => false,
+			'email_admin'       => false,
+			// Content drip inside a course.
+			'drip_days'         => 0,
+			'drip_date'         => '',
+			'drip_after'        => array(),
+		);
+	}
+
+	public static function settings( $exam_id ) {
+		$saved = get_post_meta( $exam_id, self::META, true );
+		return array_merge( self::defaults(), is_array( $saved ) ? $saved : array() );
+	}
+
+	/** @return array|\WP_Error */
+	public static function save_settings( $exam_id, array $in ) {
+		$s   = self::settings( $exam_id );
+		$def = self::defaults();
+		foreach ( $in as $k => $v ) {
+			if ( ! array_key_exists( $k, $def ) ) {
+				continue;
+			}
+			$d = $def[ $k ];
+			if ( is_bool( $d ) ) {
+				$s[ $k ] = (bool) $v;
+			} elseif ( is_int( $d ) ) {
+				$s[ $k ] = max( 0, (int) $v );
+			} elseif ( is_array( $d ) ) {
+				$s[ $k ] = (array) $v;
+			} else {
+				$s[ $k ] = sanitize_text_field( (string) $v );
+			}
+		}
+		$s['pass_mark']      = max( 0, min( 100, (int) $s['pass_mark'] ) );
+		$s['negative']       = max( 0, min( 100, (int) $s['negative'] ) );
+		$s['time_mode']      = in_array( $s['time_mode'], array( 'exam', 'question' ), true ) ? $s['time_mode'] : 'exam';
+		$s['when_time_ends'] = 'abandon' === $s['when_time_ends'] ? 'abandon' : 'submit';
+		$s['show_score_as']  = in_array( $s['show_score_as'], array( 'percent', 'points', 'both', 'hidden' ), true ) ? $s['show_score_as'] : 'percent';
+		$s['review']         = in_array( $s['review'], array( 'after', 'passed', 'never', 'closed' ), true ) ? $s['review'] : 'after';
+		$s['final_grade']    = in_array( $s['final_grade'], array( '', 'highest', 'average', 'first', 'last' ), true ) ? $s['final_grade'] : '';
+		$s['pass_message']   = wp_kses_post( (string) ( $in['pass_message'] ?? $s['pass_message'] ) );
+		$s['fail_message']   = wp_kses_post( (string) ( $in['fail_message'] ?? $s['fail_message'] ) );
+		$s['roles']          = array_values( array_filter( array_map( 'sanitize_key', $s['roles'] ) ) );
+		$s['drip_after']     = array_values( array_filter( array_map( 'sanitize_text_field', $s['drip_after'] ) ) );
+		foreach ( array( 'starts_at', 'ends_at', 'drip_date' ) as $k ) {
+			$t       = strtotime( str_replace( 'T', ' ', (string) $s[ $k ] ) );
+			$s[ $k ] = $s[ $k ] && $t ? gmdate( 'Y-m-d H:i', $t ) : '';
+		}
+		if ( $s['starts_at'] && $s['ends_at'] && strtotime( $s['ends_at'] ) <= strtotime( $s['starts_at'] ) ) {
+			return new \WP_Error( 'ends_at', __( 'The exam has to close after it opens.', 'yalla-lms' ), array( 'field' => 'ends_at' ) );
+		}
+		$iv = array();
+		foreach ( (array) $s['intervals'] as $i ) {
+			if ( is_array( $i ) && isset( $i['min'], $i['max'] ) ) {
+				$iv[] = array(
+					'min'     => max( 0, min( 100, (int) $i['min'] ) ),
+					'max'     => max( 0, min( 100, (int) $i['max'] ) ),
+					'message' => wp_kses_post( (string) ( $i['message'] ?? '' ) ),
+				);
+			}
+		}
+		$s['intervals'] = $iv;
+		update_post_meta( $exam_id, self::META, $s );
+		return $s;
+	}
+
+	/* --------------------------------------------------------- question list */
+
+	public static function items( $exam_id ) {
+		$l = get_post_meta( $exam_id, self::LIST_META, true );
+		return is_array( $l ) ? $l : array();
+	}
+
+	public static function save_items( $exam_id, array $items ) {
+		$out = array();
+		foreach ( $items as $it ) {
+			if ( ! empty( $it['q'] ) ) {
+				$out[] = array( 'q' => (int) $it['q'] );
+			} elseif ( isset( $it['pool'] ) ) {
+				$out[] = array(
+					'pool'   => (int) $it['pool'],
+					'count'  => max( 1, (int) ( $it['count'] ?? 1 ) ),
+					'points' => isset( $it['points'] ) && '' !== $it['points'] ? max( 0, (float) $it['points'] ) : null,
+				);
+			}
+		}
+		update_post_meta( $exam_id, self::LIST_META, $out );
+		return $out;
+	}
+
+	/** Totals for the builder header: questions served and points available. */
+	public static function totals( $exam_id ) {
+		$items = self::items( $exam_id );
+		$ids   = array();
+		foreach ( $items as $it ) {
+			if ( ! empty( $it['q'] ) ) {
+				$ids[] = $it['q'];
+			}
+		}
+		$qs     = Questions::many( $ids );
+		$count  = 0;
+		$points = 0.0;
+		foreach ( $items as $it ) {
+			if ( ! empty( $it['q'] ) && isset( $qs[ $it['q'] ] ) ) {
+				$q = $qs[ $it['q'] ];
+				if ( 'info' !== $q['type'] ) {
+					++$count;
+				}
+				$points += Question_Types::scored( $q ) ? $q['points'] : 0;
+			} elseif ( isset( $it['pool'] ) ) {
+				$count  += $it['count'];
+				$points += $it['count'] * ( null !== $it['points'] ? $it['points'] : 1 );
+			}
+		}
+		return array(
+			'questions' => $count,
+			'points'    => round( $points, 2 ),
+		);
+	}
+
+	/**
+	 * Draws the questions for a new attempt: fixed questions, pools filled at
+	 * random, optional shuffling, and the answer order for each question.
+	 *
+	 * @return array [ { id, order, points? } ]
+	 */
+	public static function draw( $exam_id ) {
+		$s     = self::settings( $exam_id );
+		$items = self::items( $exam_id );
+		$fixed = array();
+		foreach ( $items as $it ) {
+			if ( ! empty( $it['q'] ) ) {
+				$fixed[] = (int) $it['q'];
+			}
+		}
+		$out  = array();
+		$used = $fixed;
+		foreach ( $items as $it ) {
+			if ( ! empty( $it['q'] ) ) {
+				$out[] = array( 'id' => (int) $it['q'] );
+			} elseif ( isset( $it['pool'] ) ) {
+				foreach ( Questions::random_from( $it['pool'], $it['count'], $used ) as $qid ) {
+					$used[] = $qid;
+					$row    = array( 'id' => $qid );
+					if ( null !== $it['points'] ) {
+						$row['points'] = (float) $it['points'];
+					}
+					$out[] = $row;
+				}
+			}
+		}
+		$qs  = Questions::many( wp_list_pluck( $out, 'id' ) );
+		$out = array_values(
+			array_filter(
+				$out,
+				function ( $r ) use ( $qs ) {
+					return isset( $qs[ $r['id'] ] ) && 'publish' === $qs[ $r['id'] ]['status'];
+				}
+			)
+		);
+		if ( $s['shuffle_questions'] ) {
+			shuffle( $out );
+		}
+		foreach ( $out as &$r ) {
+			$q   = $qs[ $r['id'] ];
+			$ids = wp_list_pluck( $q['answers'], 'id' );
+			if ( $ids && ( $s['shuffle_answers'] || ! empty( $q['settings']['shuffle'] ) ) && in_array( $q['type'], array( 'single', 'multiple', 'dropdown' ), true ) ) {
+				shuffle( $ids );
+			}
+			$r['order'] = implode( ',', $ids );
+		}
+		unset( $r );
+		return $out;
+	}
+
+	/** Is the exam open right now (schedule)? true or WP_Error. */
+	public static function open( $exam_id ) {
+		$s   = self::settings( $exam_id );
+		$now = current_time( 'timestamp' ); // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested -- site-time settings.
+		$fmt = get_option( 'date_format' ) . ' · ' . get_option( 'time_format' );
+		$off = (int) ( get_option( 'gmt_offset' ) * HOUR_IN_SECONDS );
+		if ( $s['starts_at'] && strtotime( $s['starts_at'] ) > $now ) {
+			/* translators: %s: date */
+			return new \WP_Error( 'not_open', sprintf( __( 'This exam opens on %s.', 'yalla-lms' ), wp_date( $fmt, strtotime( $s['starts_at'] ) - $off ) ), array( 'at' => strtotime( $s['starts_at'] ) - $off ) );
+		}
+		if ( $s['ends_at'] && strtotime( $s['ends_at'] ) < $now ) {
+			return new \WP_Error( 'closed', __( 'This exam has closed.', 'yalla-lms' ) );
+		}
+		return true;
+	}
+
+	public static function is_closed( $exam_id ) {
+		$s = self::settings( $exam_id );
+		return $s['ends_at'] && strtotime( $s['ends_at'] ) < current_time( 'timestamp' ); // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested
+	}
+}

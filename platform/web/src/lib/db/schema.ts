@@ -540,6 +540,8 @@ export const pluginReleases = mysqlTable(
   "plugin_releases",
   {
     id: id("id").primaryKey(),
+    /** 237 The plugin the release is of: the Yallapp plugin, or Yalla LMS. */
+    product: varchar("product", { length: 32 }).$type<"yallapp" | "yalla_lms">().notNull().default("yallapp"),
     version: varchar("version", { length: 32 }).notNull(),
     changelog: text("changelog").notNull(),
     requiresWp: varchar("requires_wp", { length: 16 }).notNull(),
@@ -551,7 +553,7 @@ export const pluginReleases = mysqlTable(
     published: boolean("published").notNull(),
     createdAt: time("created_at").notNull(),
   },
-  (t) => [uniqueIndex("plugin_releases_version_unique").on(t.version)],
+  (t) => [uniqueIndex("plugin_releases_product_version_unique").on(t.product, t.version)],
 );
 
 /** The longest asset kind `assets.kind` takes (every one of ASSET_KINDS fits: tests/unit/auto-screenshots.test.ts). */

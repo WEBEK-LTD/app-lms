@@ -433,6 +433,10 @@ final class Auth_Service {
 		if ( is_wp_error( $user_id ) ) {
 			return new WP_Error( 'create_failed', __( 'We couldn’t create the account. Try again.', 'yalla-lms' ), array( 'status' => 500 ) );
 		}
+		if ( '' === $pass ) {
+			// Signed up with a code only: Settings offers "Set a password" without asking for a current one.
+			update_user_meta( $user_id, 'yalla_no_password', 1 );
+		}
 		if ( $phone ) {
 			update_user_meta( $user_id, Phone::META, $phone );
 			update_user_meta( $user_id, 'yalla_phone_verified', $verified && 'phone' === $verified['channel'] ? 1 : 0 );
@@ -470,6 +474,7 @@ final class Auth_Service {
 			return new WP_Error( 'no_account', __( 'There is no account with this number or email.', 'yalla-lms' ), array( 'status' => 404 ) );
 		}
 		wp_set_password( $new_password, $user->ID );
+		delete_user_meta( $user->ID, 'yalla_no_password' );
 		$this->log( 'password_reset', $v['channel'], $v['target'], $user->ID, true );
 		$signed = $this->login( $user, false, 'reset' );
 		if ( is_wp_error( $signed ) ) {
@@ -504,8 +509,7 @@ final class Auth_Service {
 	public function redirect_for( WP_User $user ) {
 		$to = apply_filters( 'login_redirect', home_url( '/' ), '', $user ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- core filter.
 		if ( home_url( '/' ) === $to && 'Dashboard' === $this->settings->get( 'login.after_sign_in_go_to' ) ) {
-			$page = get_page_by_path( 'dashboard' );
-			$to   = $page ? get_permalink( $page ) : home_url( '/' );
+			$to = class_exists( '\\YallaLMS\\Courses\\Dashboard' ) && \YallaLMS\Courses\Dashboard::page_id() ? \YallaLMS\Courses\Dashboard::url() : home_url( '/' );
 		}
 		return wp_validate_redirect( $to, home_url( '/' ) );
 	}

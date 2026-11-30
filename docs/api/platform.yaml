@@ -273,6 +273,36 @@ paths:
         '204': { description: 'Up to date, or license not active' }
         '400': { $ref: '#/components/responses/BadRequest' }
 
+  /plugin/yalla-lms/info:
+    get:
+      tags: [Updates]
+      operationId: getYallaLmsUpdate
+      summary: Get the latest Yalla LMS version
+      description: Roadmap 237. The Yalla LMS plugin's update check, answered like /plugin/update. Returns 204 when the site already has the latest Yalla LMS release, or when the app has Yalla LMS neither in its plan (feature yalla_lms) nor through an add-on, or its license isn't active. The download link is signed and expires after a day.
+      parameters:
+        - name: license_key
+          in: query
+          required: true
+          description: The app's Yalla LMS code.
+          schema: { type: string, example: YLMS-7K2D-9QWE-4MNB }
+        - name: site_url
+          in: query
+          required: true
+          schema: { type: string, format: uri }
+        - name: version
+          in: query
+          required: true
+          description: The installed Yalla LMS version; a pre-release suffix is ignored.
+          schema: { type: string, example: 1.0.0 }
+      responses:
+        '200':
+          description: A newer version is available
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PluginRelease' }
+        '204': { description: 'Up to date, or no active Yalla LMS' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+
   /apps/layout:
     post:
       tags: [Layout]

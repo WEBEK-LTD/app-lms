@@ -162,6 +162,130 @@ final class Installer {
 			KEY user_course (user_id, course_id)
 		) $c;"
 		);
+
+		// Assignment submissions (one row per attempt).
+		dbDelta(
+			'CREATE TABLE ' . self::table( 'submissions' ) . " (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			assignment_id bigint(20) unsigned NOT NULL,
+			course_id bigint(20) unsigned NOT NULL,
+			user_id bigint(20) unsigned NOT NULL,
+			attempt smallint(5) unsigned NOT NULL DEFAULT 1,
+			status varchar(20) NOT NULL DEFAULT 'started',
+			answer longtext NULL,
+			files text NULL,
+			points decimal(8,2) NULL,
+			passed tinyint(1) NULL,
+			feedback text NULL,
+			graded_by bigint(20) unsigned NOT NULL DEFAULT 0,
+			started_at datetime NOT NULL,
+			submitted_at datetime NULL,
+			graded_at datetime NULL,
+			PRIMARY KEY  (id),
+			KEY user_assignment (user_id, assignment_id),
+			KEY course_status (course_id, status)
+		) $c;"
+		);
+
+		// Certificates issued on course completion.
+		dbDelta(
+			'CREATE TABLE ' . self::table( 'certificates' ) . " (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			code varchar(40) NOT NULL,
+			user_id bigint(20) unsigned NOT NULL,
+			course_id bigint(20) unsigned NOT NULL,
+			template varchar(40) NOT NULL DEFAULT '',
+			name varchar(190) NOT NULL DEFAULT '',
+			issued_at datetime NOT NULL,
+			PRIMARY KEY  (id),
+			UNIQUE KEY code (code),
+			UNIQUE KEY user_course (user_id, course_id)
+		) $c;"
+		);
+
+		// Q&A threads and replies, per course (optionally per lesson).
+		dbDelta(
+			'CREATE TABLE ' . self::table( 'qa' ) . " (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			course_id bigint(20) unsigned NOT NULL,
+			item_id bigint(20) unsigned NOT NULL DEFAULT 0,
+			parent_id bigint(20) unsigned NOT NULL DEFAULT 0,
+			user_id bigint(20) unsigned NOT NULL,
+			body text NOT NULL,
+			status varchar(20) NOT NULL DEFAULT 'open',
+			created_at datetime NOT NULL,
+			PRIMARY KEY  (id),
+			KEY course_parent (course_id, parent_id),
+			KEY user_id (user_id)
+		) $c;"
+		);
+
+		// Question bank: every question lives here and can be used by many exams.
+		dbDelta(
+			'CREATE TABLE ' . self::table( 'questions' ) . " (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			type varchar(30) NOT NULL,
+			title varchar(255) NOT NULL DEFAULT '',
+			content longtext NULL,
+			answers longtext NULL,
+			settings longtext NULL,
+			points decimal(8,2) NOT NULL DEFAULT 1,
+			category_id bigint(20) unsigned NOT NULL DEFAULT 0,
+			tags varchar(255) NOT NULL DEFAULT '',
+			status varchar(20) NOT NULL DEFAULT 'publish',
+			author bigint(20) unsigned NOT NULL DEFAULT 0,
+			created_at datetime NOT NULL,
+			updated_at datetime NOT NULL,
+			PRIMARY KEY  (id),
+			KEY category_id (category_id),
+			KEY type (type),
+			KEY author (author)
+		) $c;"
+		);
+
+		// Question categories (nested), used for filters and random pools.
+		dbDelta(
+			'CREATE TABLE ' . self::table( 'question_cats' ) . " (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			parent_id bigint(20) unsigned NOT NULL DEFAULT 0,
+			name varchar(190) NOT NULL,
+			description text NULL,
+			PRIMARY KEY  (id),
+			KEY parent_id (parent_id)
+		) $c;"
+		);
+
+		// Exam attempts: the questions served, the answers given and the result.
+		dbDelta(
+			'CREATE TABLE ' . self::table( 'attempts' ) . " (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			exam_id bigint(20) unsigned NOT NULL,
+			course_id bigint(20) unsigned NOT NULL DEFAULT 0,
+			user_id bigint(20) unsigned NOT NULL DEFAULT 0,
+			token char(32) NOT NULL,
+			attempt smallint(5) unsigned NOT NULL DEFAULT 1,
+			status varchar(20) NOT NULL DEFAULT 'in_progress',
+			questions longtext NULL,
+			responses longtext NULL,
+			score decimal(10,2) NULL,
+			max_score decimal(10,2) NULL,
+			percent decimal(6,2) NULL,
+			passed tinyint(1) NULL,
+			pending smallint(5) unsigned NOT NULL DEFAULT 0,
+			violations smallint(5) unsigned NOT NULL DEFAULT 0,
+			guest text NULL,
+			ip varchar(64) NOT NULL DEFAULT '',
+			note text NULL,
+			started_at datetime NOT NULL,
+			deadline_at datetime NULL,
+			finished_at datetime NULL,
+			time_spent int(10) unsigned NOT NULL DEFAULT 0,
+			PRIMARY KEY  (id),
+			UNIQUE KEY token (token),
+			KEY exam_user (exam_id, user_id),
+			KEY status (status)
+		) $c;"
+		);
 	}
 
 	public static function create_roles() {

@@ -117,6 +117,10 @@ the_post();
 			/* translators: %d: number of files */
 			$tabs['files'] = sprintf( __( 'Exercise files (%d)', 'yalla-lms' ), count( $files ) );
 		}
+		$qa_on = Course::get( $course_id, 'qa' ) && \YallaLMS\Courses\Community::can_see_qa( $uid, $course_id );
+		if ( $qa_on ) {
+			$tabs['qa'] = __( 'Q&A', 'yalla-lms' );
+		}
 		?>
 		<?php if ( count( $tabs ) > 1 ) : ?>
 	<nav class="yl-ltabs" role="tablist">
@@ -170,6 +174,17 @@ endforeach;
 				<?php echo yalla_lms()->protection() ? yalla_lms()->protection()->render_file( array( 'id' => $f ) ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput ?>
 		<?php endforeach; ?>
 		</div>
+	</section>
+	<?php endif; ?>
+
+		<?php if ( $qa_on ) : ?>
+	<section class="yl-lpane" data-yl-pane="qa" hidden>
+		<form class="yl-qa-ask" data-yl-qa-ask>
+		<label for="yl-qa-q"><?php esc_html_e( 'Ask a question about this lesson', 'yalla-lms' ); ?></label>
+		<textarea id="yl-qa-q" name="body" rows="3" placeholder="<?php esc_attr_e( 'What would you like to know?', 'yalla-lms' ); ?>"></textarea>
+		<div><button class="yl-lbtn pri" type="submit"><?php esc_html_e( 'Post question', 'yalla-lms' ); ?></button></div>
+		</form>
+		<div class="yl-qa-list" data-yl-qa data-course="<?php echo (int) $course_id; ?>" data-item="<?php echo (int) $item_id; ?>"><p class="yl-qa-empty"><?php esc_html_e( 'Loading…', 'yalla-lms' ); ?></p></div>
 	</section>
 	<?php endif; ?>
 

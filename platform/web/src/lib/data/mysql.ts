@@ -279,6 +279,7 @@ import type {
   HostedUser,
   HostedUserPatch,
   License,
+  PluginProduct,
   PluginRelease,
   ResetToken,
   BuildStages,
@@ -821,11 +822,11 @@ export class MysqlStore implements DataStore {
     return rows[0] ?? null;
   }
 
-  async getReleaseByVersion(version: string): Promise<PluginRelease | null> {
+  async getReleaseByVersion(version: string, product: PluginProduct = "yallapp"): Promise<PluginRelease | null> {
     const rows = await this.run((db) =>
-      db.select().from(schema.pluginReleases).where(eq(schema.pluginReleases.version, version)).limit(1),
+      db.select().from(schema.pluginReleases).where(and(eq(schema.pluginReleases.version, version), eq(schema.pluginReleases.product, product))).limit(1),
     );
-    return rows[0] ?? null;
+    return (rows[0] as PluginRelease | undefined) ?? null;
   }
 
   async listReleases(): Promise<PluginRelease[]> {

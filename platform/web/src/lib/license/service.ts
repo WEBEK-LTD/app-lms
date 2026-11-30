@@ -9,7 +9,7 @@ import { licenseStoreBilling } from "../store-billing/config";
 import { httpsSiteAddress, moveToWordpress } from "../app/wordpress-ready";
 import type { DataStore } from "../data/store";
 import type { Mailer } from "../notices";
-import { DEFAULT_HOSTED_SETTINGS, type App, type AppType, type AppVertical, type Client, type License, type LicenseState, type PluginRelease, type SignInMethod, type SiteBrandReport, type StoreProduct } from "../data/types";
+import { DEFAULT_HOSTED_SETTINGS, type App, type AppType, type AppVertical, type Client, type License, type LicenseState, type PluginProduct, type PluginRelease, type SignInMethod, type SiteBrandReport, type StoreProduct } from "../data/types";
 import { toVertical } from "../app/kinds";
 import { downloadsChoice } from "../courses/downloads";
 import { screenProtectionChoice, type ScreenProtection } from "../app/screen-protection";
@@ -570,10 +570,10 @@ export function parseUpdateQuery(params: URLSearchParams): { ok: true; value: Up
 }
 
 /** The newest published release, by version number. */
-export function latestRelease(releases: PluginRelease[]): PluginRelease | null {
+export function latestRelease(releases: PluginRelease[], product: PluginProduct = "yallapp"): PluginRelease | null {
   return (
     releases
-      .filter((release) => release.published)
+      .filter((release) => release.published && (release.product ?? "yallapp") === product)
       .sort((a, b) => compareVersions(b.version, a.version))[0] ?? null
   );
 }
@@ -667,4 +667,43 @@ export async function yallaLmsLicense(store: DataStore, site: SiteInfo, now: Dat
     return mode === "activate" ? { status: 403, body: { code: "license_not_for_site", message } } : { status: 200, body: statusBody(facts, plans, "expired", license, now, message) };
   }
   return { status: 200, body: { ...statusBody(facts, plans, "active", license, now, null), source } };
+}
+
+/**
+ * 237 GET /plugin/yalla-lms/info: the newest published Yalla LMS release
+ * newer than the site's, as the Yallapp plugin's update answer has it, for
+ * a site whose Yalla LMS code is active (its plan or an add-on has
+ * `yalla_lms`). Anything else answers 204: no update information.
+ */
+export async function yallaLmsUpdate(
+  store: DataStore,
+  params: URLSearchParams,
+  now: Date,
+  downloadUrl: (release: PluginRelease) => string,
+): Promise<ApiResult<PluginReleaseBody>> {
+  const code = params.get("license_key") ?? "";
+  const siteUrlRaw = params.get("site_url") ?? "";
+  // The plugin's own version may carry a pre-release (1.0.0-alpha.1): its numbers are compared.
+  const version = (params.get("version") ?? "").split("-")[0]!;
+  const licenseKey = licenseKeyOfYallaLmsCode(code);
+  const siteUrl = normalizeSiteUrl(siteUrlRaw);
+  if (!licenseKey || !siteUrl || !parseVersion(version)) {
+    return { status: 400, body: { code: "invalid_request", message: "license_key (a YLMS- code), site_url and version are required." } };
+  }
+  const site: SiteInfo = { product: YALLA_LMS_PRODUCT, licenseKey, siteUrl, siteUrlRaw, pluginVersion: version, wpVersion: null, lms: null, store: null, bookings: null };
+  const answer = await yallaLmsLicense(store, site, now, "check");
+  if (answer.status !== 200 || answer.body.status !== "active") return { status: 204 };
+  const release = latestRelease(await store.listReleases(), YALLA_LMS_PRODUCT);
+  if (!release || compareVersions(release.version, version) <= 0) return { status: 204 };
+  return {
+    status: 200,
+    body: {
+      version: release.version,
+      download_url: downloadUrl(release),
+      requires: release.requiresWp,
+      requires_php: release.requiresPhp,
+      tested: release.testedWp,
+      changelog_html: changelogToHtml(release.changelog),
+    },
+  };
 }

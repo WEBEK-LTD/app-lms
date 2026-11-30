@@ -18,6 +18,7 @@ const SECRET = "signing-secret-for-tests-0123456789abcdef";
 function release(version: string, published = true, createdAt = NOW): PluginRelease {
   return {
     id: `rel-${version}`,
+    product: "yallapp",
     version,
     changelog: `- Release ${version}\n- Fixes <script>`,
     requiresWp: "6.0",

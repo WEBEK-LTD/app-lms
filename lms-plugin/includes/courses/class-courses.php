@@ -15,12 +15,37 @@ final class Courses {
 		( new Post_Types() )->register();
 		( new Builder_Rest() )->register();
 		( new Learning() )->register();
+		( new Assignments() )->register();
+		( new Certificates() )->register();
+		( new Community() )->register();
+		( new Dashboard() )->register();
 		add_action( 'init', array( $this, 'maybe_flush_rewrites' ), 99 );
 	}
 
-	/** Rewrite rules are refreshed once after install or update. */
+	/**
+	 * Rewrite rules are refreshed after install or update, and whenever one
+	 * of ours is missing (for example after another plugin flushed them).
+	 */
 	public function maybe_flush_rewrites() {
-		if ( get_option( 'yalla_lms_rewrites' ) !== YALLA_LMS_VERSION . '-' . YALLA_LMS_DB_VERSION ) {
+		$rules   = (array) get_option( 'rewrite_rules', array() );
+		$base    = Post_Types::course_base();
+		$missing = false;
+		$dash    = Dashboard::page_id() ? get_page_uri( Dashboard::page_id() ) : '';
+		$need    = array( '^certificate/([A-Za-z0-9-]+)/?$', '^' . $base . '/([^/]+)/lesson/([^/]+)/?$' );
+		foreach ( $need as $rule ) {
+			if ( ! isset( $rules[ $rule ] ) ) {
+				$missing = true;
+				break;
+			}
+		}
+		if ( $dash ) {
+			$key = '^' . preg_quote( $dash, '#' ) . '/(' . implode( '|', Dashboard::TABS ) . ')/?$';
+			// The rule must point at the current dashboard page.
+			if ( ! isset( $rules[ $key ] ) || false === strpos( $rules[ $key ], 'page_id=' . Dashboard::page_id() . '&' ) ) {
+				$missing = true;
+			}
+		}
+		if ( $missing || get_option( 'yalla_lms_rewrites' ) !== YALLA_LMS_VERSION . '-' . YALLA_LMS_DB_VERSION ) {
 			flush_rewrite_rules( false );
 			update_option( 'yalla_lms_rewrites', YALLA_LMS_VERSION . '-' . YALLA_LMS_DB_VERSION, true );
 		}

@@ -394,14 +394,15 @@ export async function uploadReleaseAction(_: FormState, formData: FormData): Pro
   if (data.length < 4 || data.readUInt32LE(0) !== 0x04034b50) return { errors: { file: "This isn't a .zip file." }, values };
 
   const store = await getStore();
-  if (await store.getReleaseByVersion(parsed.data.version)) {
+  if (await store.getReleaseByVersion(parsed.data.version, parsed.data.product)) {
     return { errors: { version: "This version already exists." }, values };
   }
   const id = newId();
-  const blobKey = `plugin/yallapp-${parsed.data.version}-${id}.zip`;
+  const blobKey = `plugin/${parsed.data.product === "yalla_lms" ? "yalla-lms" : "yallapp"}-${parsed.data.version}-${id}.zip`;
   await getBlobStore().put(blobKey, data, "application/zip");
   const release = {
     id,
+    product: parsed.data.product,
     version: parsed.data.version,
     changelog: parsed.data.changelog,
     requiresWp: parsed.data.requiresWp,

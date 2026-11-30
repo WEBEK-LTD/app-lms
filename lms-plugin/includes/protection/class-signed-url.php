@@ -22,12 +22,16 @@ final class Signed_Url {
 	 * @param string $variant       view | download | a registered image size.
 	 */
 	public static function make( $attachment_id, $user_id, $ttl, $variant = 'view' ) {
-		// Round the expiry so the same page view reuses cached responses.
-		$expires = (int) ( ceil( ( time() + max( 60, (int) $ttl ) ) / 60 ) * 60 );
+		$expires = self::expiry( $ttl );
 		$variant = preg_replace( '/[^a-z0-9_-]/i', '', (string) $variant );
 		$payload = (int) $attachment_id . '.' . (int) $user_id . '.' . $expires . '.' . $variant;
 		$token   = self::b64( $payload ) . '.' . self::sign( $payload );
 		return add_query_arg( self::QUERY, $token, home_url( '/' ) );
+	}
+
+	/** When a link made now with this lifetime expires: rounded, so the same page view reuses cached responses. */
+	public static function expiry( $ttl ) {
+		return (int) ( ceil( ( time() + max( 60, (int) $ttl ) ) / 60 ) * 60 );
 	}
 
 	/**
