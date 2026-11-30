@@ -70,6 +70,8 @@ export function sitemapEntries(base: string, updated: Record<string, string | un
     entry("/black-friday", 0.8),
     // 232 Yallapp Community on the marketing site; the Community itself lists its own pages (/community/sitemap.xml).
     entry("/yallapp-community", 0.7),
+    // 104.8 Yallapp Courier, Yallapp's own app for delivery companies' couriers.
+    entry("/yallapp-courier", 0.7),
     entry("/compare", 0.8),
     ...compareParams().map((c) => entry(`/compare/${c.name}`, 0.7)),
     entry("/demo", 0.7),

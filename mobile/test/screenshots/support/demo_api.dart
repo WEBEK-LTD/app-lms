@@ -765,7 +765,12 @@ class DemoApi extends FakeApi {
   /// Leather in Nasr City sends S-1001 to Maadi (12.8 km, E£106.80), and
   /// Karim's motorbike is halfway. With [courier], Karim's courier app with
   /// the job waiting for a courier.
-  factory DemoApi.sahm({bool courier = false}) {
+  /// [courierStage] moves that job along: `on_the_way` (Karim took it and is
+  /// riding to Maadi) or `delivered` (it's in his Done list).
+  factory DemoApi.sahm({
+    bool courier = false,
+    String courierStage = 'pending',
+  }) {
     final api = DemoApi._(
       config: {
         ...configJson(lms: null, languages: _languages),
@@ -881,33 +886,41 @@ class DemoApi extends FakeApi {
         ...userJson(),
         'roles': ['courier'],
       };
-      api.courierJobs = {
-        'active': [],
-        'available': [
-          {
-            ...courierJobJson(
-              status: 'pending',
-              collect: 'E£106.80',
-              mine: false,
-            ),
-            'service': 'Same day',
-            'pickup': pickup,
-            'dropoff': dropoff,
-            'sender': {'name': "Hany's Leather", 'phone': null},
-            'recipient': {'name': 'Nour Samir', 'phone': null},
-            'package': package,
-            'distance_km': 12.8,
-            'timeline': [
-              {
-                'status': 'pending',
-                'at': '2026-10-28T06:25:00.000Z',
-                'note': null,
-              },
-            ],
-            'created_at': '2026-10-28T06:25:00.000Z',
-          },
+      final job = <String, dynamic>{
+        ...courierJobJson(
+          status: courierStage,
+          collect: 'E£106.80',
+          mine: courierStage != 'pending',
+        ),
+        'service': 'Same day',
+        'pickup': pickup,
+        'dropoff': dropoff,
+        'sender': {'name': "Hany's Leather", 'phone': null},
+        'recipient': {'name': 'Nour Samir', 'phone': null},
+        'package': package,
+        'distance_km': 12.8,
+        'timeline': [
+          {'status': 'pending', 'at': '2026-10-28T06:25:00.000Z', 'note': null},
         ],
-        'done': [],
+        'created_at': '2026-10-28T06:25:00.000Z',
+      };
+      final stages = ['picked_up', 'on_the_way', 'delivered'];
+      final upTo = stages.indexOf(courierStage);
+      job['timeline'] = [
+        ...(job['timeline'] as List),
+        for (var i = 0; i <= upTo; i++)
+          {
+            'status': stages[i],
+            'at': '2026-10-28T0${7 + i}:1$i:00.000Z',
+            'note': null,
+          },
+      ];
+      api.courierJobs = {
+        'active': courierStage == 'pending' || courierStage == 'delivered'
+            ? []
+            : [job],
+        'available': courierStage == 'pending' ? [job] : [],
+        'done': courierStage == 'delivered' ? [job] : [],
       };
     }
     return api;

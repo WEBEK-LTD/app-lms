@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import reference from "@/content/api-reference.json";
+import referenceAr from "@/content/api-reference.i18n/ar.json";
+import referenceTr from "@/content/api-reference.i18n/tr.json";
 import { DocArticle, DocsShell, docSectionName, docsNavGroups } from "@/components/docs-shell";
 import { BrowserFrame, DASHBOARD_PATHS, DeviceFrame } from "@/components/device-frame";
 import { Icon } from "@/components/icon";
@@ -12,7 +14,7 @@ import { InlineNodes, MarkdownBlocks } from "@/components/markdown";
 import { WhatsAppMark } from "@/components/brand-marks";
 import { BusinessAppButtons } from "@/components/business-app";
 import { DOCS, docBySlug, type DocSection } from "@/content/docs";
-import type { ApiEndpoint, ApiReference } from "@/lib/api-reference";
+import { apiTagName, localizeApiReference, type ApiEndpoint, type ApiReference, type ApiTranslation } from "@/lib/api-reference";
 import { getContact } from "@/lib/contact";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import { getSiteContent, getSiteContents } from "@/lib/content/get";
@@ -361,6 +363,8 @@ export async function DocPage({ lang, slug }: { lang: Lang; slug: string }) {
 // The API reference: its page around the reference, which stays in English (the OpenAPI file's words).
 
 const API = reference as ApiReference;
+/** 231 The reference's summaries and descriptions in Arabic and Turkish (src/content/api-reference.i18n). */
+const API_TRANSLATIONS: Partial<Record<Lang, ApiTranslation>> = { ar: referenceAr as ApiTranslation, tr: referenceTr as ApiTranslation };
 
 const METHOD_STYLE: Record<string, string> = {
   GET: "bg-success-bg text-success",
@@ -378,6 +382,8 @@ export async function developersMetadata(lang: Lang): Promise<Metadata> {
 export async function DevelopersPage({ lang }: { lang: Lang }) {
   const text = await getSiteContent("developers", lang);
   const count = API.tags.reduce((n, t) => n + t.endpoints.length, 0);
+  const translation = API_TRANSLATIONS[lang] ?? null;
+  const api = localizeApiReference(API, translation);
   const m = messagesFor(lang);
   const d = m.developers;
   const access: Record<ApiEndpoint["access"], string> = { public: d.noSignIn, "signed-in": d.signedIn, optional: d.optional };
@@ -426,19 +432,20 @@ export async function DevelopersPage({ lang }: { lang: Lang }) {
         </ul>
         {lang !== "en" ? <p className="!m-0 rounded-xl bg-sand px-4 py-3 text-[15px]">{d.englishNote}</p> : null}
 
-        <div lang="en" dir="ltr" className="flex min-w-0 flex-col gap-4">
+        {/* The anchors keep the groups' English names, the same in every language. */}
+        <div lang={translation ? lang : "en"} dir={translation ? undefined : "ltr"} className="flex min-w-0 flex-col gap-4">
           <nav aria-label={lang === "en" ? "Endpoint groups" : d.groups} className="flex flex-wrap gap-2">
-            {API.tags.map((tag) => (
+            {api.tags.map((tag) => (
               <a key={tag.name} href={`#${headingId(tag.name)}`} className="rounded-full border border-line px-3 py-1 text-sm font-semibold text-midnight no-underline hover:border-midnight">
-                {tag.name}
+                {apiTagName(translation, tag.name)}
               </a>
             ))}
           </nav>
 
-          {API.tags.map((tag) => (
+          {api.tags.map((tag) => (
             <section key={tag.name} aria-labelledby={headingId(tag.name)} className="flex min-w-0 flex-col gap-3 pt-3">
               <h2 id={headingId(tag.name)} className="scroll-mt-6">
-                {tag.name}
+                {apiTagName(translation, tag.name)}
               </h2>
               {tag.description ? <p className="text-ink-4">{tag.description}</p> : null}
               <ul className="!m-0 flex list-none flex-col !p-0">
@@ -446,7 +453,7 @@ export async function DevelopersPage({ lang }: { lang: Lang }) {
                   <li key={`${e.method} ${e.path}`} className="!my-0 flex flex-col gap-1 border-t border-line-soft py-3">
                     <span className="flex flex-wrap items-center gap-2">
                       <span className={`rounded px-1.5 py-0.5 font-mono text-xs font-bold ${METHOD_STYLE[e.method] ?? "bg-sand"}`}>{e.method}</span>
-                      <code className="!bg-transparent !p-0 font-mono text-[14px] font-semibold break-all text-midnight">{e.path}</code>
+                      <code dir="ltr" className="!bg-transparent !p-0 font-mono text-[14px] font-semibold break-all text-midnight">{e.path}</code>
                       <span lang={lang} className="text-xs font-semibold text-muted">
                         {access[e.access]}
                       </span>

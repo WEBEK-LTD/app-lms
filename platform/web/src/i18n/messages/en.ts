@@ -180,6 +180,7 @@ export const en = {
     newTab: "(opens in a new tab)",
     footerHeading: "YALLAPP BUSINESS",
     footerText: "The app for you and your team.",
+    courierLink: "Yallapp Courier: the app for your couriers",
     docsTitle: "Get the app",
     mockToday: "Today",
     mockSales: "Sales",
@@ -608,7 +609,7 @@ export const en = {
     signedIn: "Signed in",
     optional: "Sign-in optional",
     /** Shown on the Arabic and Turkish pages only. */
-    englishNote: "The endpoints, fields and examples below are in English, as in the openapi.yaml file.",
+    englishNote: "Paths, field names, values and examples stay in English, as in the openapi.yaml file.",
   },
   legal: {
     nav: "LEGAL",

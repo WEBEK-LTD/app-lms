@@ -27,7 +27,7 @@ export interface TestCommunity {
 export const APPLE_AUDIENCE = "tr.com.yallapp.community";
 export const GOOGLE_AUDIENCE = "community-web.apps.googleusercontent.com";
 
-export async function testCommunity(options: { providers?: boolean; tenant?: string } = {}): Promise<TestCommunity> {
+export async function testCommunity(options: { providers?: boolean; tenant?: string; store?: CommunityDeps["store"] } = {}): Promise<TestCommunity> {
   const mail = memoryMailer();
   const uploads = new Map<string, { bytes: Uint8Array; contentType: string }>();
   const { publicKey, privateKey } = await generateKeyPair("RS256");
@@ -37,7 +37,7 @@ export async function testCommunity(options: { providers?: boolean; tenant?: str
   const tenant = options.tenant ?? "yallapp";
   const deps: CommunityDeps = {
     tenant,
-    store: memoryCommunityStore(tenant),
+    store: options.store ?? memoryCommunityStore(tenant),
     platform: new MemoryStore(),
     now: NOW,
     ip: "203.0.113.7",

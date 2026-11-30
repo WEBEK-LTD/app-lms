@@ -121,7 +121,7 @@ Every page of your dashboard has a **Support** link that opens WhatsApp with our
     slug: "create-account",
     section: "Getting started",
     title: "Create your account",
-    description: "Sign up, get your account activated, pay your plan by card and sign in to your dashboard.",
+    description: "Sign up, start at once, choose a plan for each app, and sign in to your dashboard.",
     steps: true,
     body: `Your Yallapp account is where you set up, build and manage your apps. It takes a minute to create.
 
@@ -134,18 +134,17 @@ Every page of your dashboard has a **Support** link that opens WhatsApp with our
 
 Open [Create an account](/sign-up) and enter your full name, email, WhatsApp number and a password of at least 10 characters. Your website is optional: apps can also come from Shopify and other platforms, or from no website at all. Confirm that you agree to the terms and that you're signing up for your business, then select **Create account**.
 
-## Get your account activated
+## Your account is active at once
 
-New accounts wait for activation. On the waiting page you can:
+There is nothing to wait for: right after **Create account** you choose what to make on **What does your business do?**: Yallapp Studio's kinds of apps, from our real demos, come first, and the app editor's types are under **Other app types**. You can design and try your app before you choose a plan.
 
-- **Pay by card**, when prices are shown: choose your plan, enter your billing city and address and, if you have one, a coupon code. You pay on the secure page of our payment provider, Kashier, in Egyptian pounds (outside Egypt the price is shown in US dollars and your bank converts the charge), and your account is activated as soon as the payment is confirmed.
-- **Message us on WhatsApp** to arrange your plan with our team. We activate your account once the payment is confirmed.
+## Choose a plan for each app
 
-We email you when your account is active.
+Each app has its own plan, which it needs to be built and to run. Pay it by card on the app's **Plan** page (**License & plugin** for apps on a WordPress site), or message us on WhatsApp to arrange it with our team. See [Plans, billing and coupons](/docs/plans-and-billing).
 
 ## Sign in to your dashboard
 
-[Sign in](/sign-in) with your email and password. The first time, you choose what to make: Yallapp Studio's kinds of apps come first, and the app editor's types are under **Other app types** below them. The setup steps follow. Forgot your password? Choose **Forgot password?** on the sign-in page and we'll email you a link to choose a new one.
+[Sign in](/sign-in) with your email and password. Without an app yet, you come back to **What does your business do?**: Yallapp Studio's kinds of apps come first, and the app editor's types are under **Other app types** below them. With an app, your dashboard opens. Forgot your password? Choose **Forgot password?** on the sign-in page and we'll email you a link to choose a new one.
 `,
   }),
   doc({

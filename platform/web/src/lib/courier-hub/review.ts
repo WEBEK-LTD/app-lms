@@ -15,9 +15,13 @@ import { platformSetting } from "../settings/platform";
 
 export const NO_COURIER_HUB_SETTING: CourierHubSetting = { reviewPhone: null, reviewEmail: null, reviewCode: null, playUrl: null, appStoreUrl: null };
 
-/** Admin › Settings › Yallapp Courier, or nothing set. */
+/** Yallapp Courier on Google Play: the link wherever none is set in Admin › Settings › Yallapp Courier. */
+export const COURIER_PLAY_URL = "https://play.google.com/store/apps/details?id=tr.com.yallapp.courier";
+
+/** Admin › Settings › Yallapp Courier, or nothing set; the Google Play link falls back to the published app's. */
 export async function courierHubSetting(store: DataStore, options: { fresh?: boolean } = {}): Promise<CourierHubSetting> {
-  return { ...NO_COURIER_HUB_SETTING, ...((await platformSetting(store, "courierHub", options))?.value ?? {}) };
+  const setting = { ...NO_COURIER_HUB_SETTING, ...((await platformSetting(store, "courierHub", options))?.value ?? {}) };
+  return { ...setting, playUrl: setting.playUrl || COURIER_PLAY_URL };
 }
 
 /** The review account as Yallapp Courier keeps an account (E.164, lowercase), when it has a code. */

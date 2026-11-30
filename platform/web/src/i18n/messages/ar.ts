@@ -172,6 +172,7 @@ export const ar: Messages = {
     newTab: "(يفتح في علامة تبويب جديدة)",
     footerHeading: "Yallapp Business",
     footerText: "التطبيق لك ولفريقك.",
+    courierLink: "Yallapp Courier: تطبيق مناديبك",
     docsTitle: "حمّل التطبيق",
     mockToday: "اليوم",
     mockSales: "المبيعات",
@@ -593,7 +594,7 @@ export const ar: Messages = {
     noSignIn: "دون تسجيل دخول",
     signedIn: "بعد تسجيل الدخول",
     optional: "تسجيل الدخول اختياري",
-    englishNote: "نقاط الاتصال والحقول والأمثلة أدناه باللغة الإنجليزية، كما في ملف openapi.yaml.",
+    englishNote: "تبقى المسارات وأسماء الحقول والقيم والأمثلة باللغة الإنجليزية، كما في ملف openapi.yaml.",
   },
   legal: {
     nav: "الشروط والسياسات",

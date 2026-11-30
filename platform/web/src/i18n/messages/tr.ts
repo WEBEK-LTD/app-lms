@@ -172,6 +172,7 @@ export const tr: Messages = {
     newTab: "(yeni sekmede açılır)",
     footerHeading: "YALLAPP BUSINESS",
     footerText: "Siz ve ekibiniz için uygulama.",
+    courierLink: "Yallapp Courier: kuryeleriniz için uygulama",
     docsTitle: "Uygulamayı indirin",
     mockToday: "Bugün",
     mockSales: "Satışlar",
@@ -593,7 +594,7 @@ export const tr: Messages = {
     noSignIn: "Giriş gerekmez",
     signedIn: "Giriş gerekir",
     optional: "Giriş isteğe bağlı",
-    englishNote: "Aşağıdaki uç noktalar, alanlar ve örnekler, openapi.yaml dosyasında olduğu gibi İngilizcedir.",
+    englishNote: "Yollar, alan adları, değerler ve örnekler openapi.yaml dosyasında olduğu gibi İngilizce kalır.",
   },
   legal: {
     nav: "YASAL",

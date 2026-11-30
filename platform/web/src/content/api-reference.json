@@ -7,6 +7,7 @@
       "description": "App configuration and the home screen.",
       "endpoints": [
         {
+          "id": "getConfig",
           "method": "GET",
           "path": "/config",
           "summary": "Get app configuration",
@@ -14,6 +15,7 @@
           "access": "public"
         },
         {
+          "id": "getHome",
           "method": "GET",
           "path": "/home",
           "summary": "Get home screen sections",
@@ -21,6 +23,7 @@
           "access": "optional"
         },
         {
+          "id": "getStringPack",
           "method": "GET",
           "path": "/strings/{language}",
           "summary": "Get the owner's translations of the app's own texts in one language",
@@ -34,6 +37,7 @@
       "description": "Pages and bottom tabs built in the client dashboard.",
       "endpoints": [
         {
+          "id": "getPages",
           "method": "GET",
           "path": "/pages",
           "summary": "Get the bottom tabs and the list of pages",
@@ -41,6 +45,7 @@
           "access": "optional"
         },
         {
+          "id": "getPage",
           "method": "GET",
           "path": "/pages/{slug}",
           "summary": "Get one page with its blocks",
@@ -48,6 +53,7 @@
           "access": "optional"
         },
         {
+          "id": "sendFormAnswers",
           "method": "POST",
           "path": "/forms/{slug}/{block_id}",
           "summary": "Send the answers to a form block by email",
@@ -61,6 +67,7 @@
       "description": "Sign-in with a one-time code, tokens and sign-up.",
       "endpoints": [
         {
+          "id": "requestOtp",
           "method": "POST",
           "path": "/auth/otp/request",
           "summary": "Send a sign-in code",
@@ -68,6 +75,7 @@
           "access": "public"
         },
         {
+          "id": "requestEmailCode",
           "method": "POST",
           "path": "/auth/email/request",
           "summary": "Send a sign-in code by email",
@@ -75,6 +83,7 @@
           "access": "public"
         },
         {
+          "id": "signInWithPassword",
           "method": "POST",
           "path": "/auth/password",
           "summary": "Sign in with a password",
@@ -82,6 +91,7 @@
           "access": "public"
         },
         {
+          "id": "verifyOtp",
           "method": "POST",
           "path": "/auth/otp/verify",
           "summary": "Verify a sign-in code",
@@ -89,6 +99,7 @@
           "access": "public"
         },
         {
+          "id": "register",
           "method": "POST",
           "path": "/auth/register",
           "summary": "Create an account after verification",
@@ -96,6 +107,7 @@
           "access": "public"
         },
         {
+          "id": "resetPassword",
           "method": "POST",
           "path": "/auth/password/reset",
           "summary": "Set a forgotten password again",
@@ -103,6 +115,7 @@
           "access": "public"
         },
         {
+          "id": "refreshTokens",
           "method": "POST",
           "path": "/auth/refresh",
           "summary": "Refresh tokens",
@@ -110,6 +123,7 @@
           "access": "public"
         },
         {
+          "id": "logout",
           "method": "POST",
           "path": "/auth/logout",
           "summary": "Sign out this device",
@@ -117,6 +131,7 @@
           "access": "signed-in"
         },
         {
+          "id": "createWebLink",
           "method": "POST",
           "path": "/auth/web-link",
           "summary": "Get a one-time signed-in link to a page of the website (WordPress)",
@@ -130,6 +145,7 @@
       "description": "For a client's own API whose owner chose \"Yallapp signs people in\" on the dashboard's App sign-in page (roadmap 34). Yallapp's hosted API for the app (`https://yallapp.com.tr/api/app/{app_id}`, `Config.auth.base_url`) serves `GET /config` (only its `auth` counts), the Auth endpoints (`/auth/otp/request`, `/auth/email/request`, `/auth/otp/verify`, `/auth/register`, `/auth/refresh`, `/auth/logout`), `GET`, `PATCH` and `DELETE /me`, `GET /me/devices` and `DELETE /me/devices/{device_id}`, with the sign-in methods, codes, store review access and device limit the owner set in Yallapp. The client's API serves everything else, including `/auth/checkout-link`, `PUT /me/push-token` and the notifications, and never the sign-in endpoints.\n\nThe access token the app sends to the client's API is a JWT signed with ES256 (header `kid`) by a key pair of that app only, valid for 15 minutes. Claims: `iss` (`https://yallapp.com.tr`), `aud` (the app's ID), `sub` (the person's Yallapp user ID, a string), `phone` (E.164) and `email` only when proven by a code, `name`, `iat`, `exp`; `did` is Yallapp's own. The client's API checks the signature with the keys at `GET /.well-known/jwks.json`, and `iss`, `aud` and `exp`, then finds or creates its own user by `sub`, or by the proven phone or email. A missing, expired or invalid token answers 401, and the app refreshes it at Yallapp. Refresh tokens are opaque and work once; signing out, removing a device and deleting the account end them. Before deleting the account at Yallapp, the app calls the client's `DELETE /me`, so the client can delete its own data (404 or 405 when it keeps none). Roadmap 49: whatever that call answers (an error, no answer), the app then deletes the account at Yallapp, and Yallapp sends the client's API a signed notice, the `accountDeleted` webhook (`POST <API address>/webhooks/yallapp`), retried until the API answers 2xx. The client deletes the person by `sub` from either, whichever comes first.",
       "endpoints": [
         {
+          "id": "getSignInKeys",
           "method": "GET",
           "path": "/.well-known/jwks.json",
           "summary": "Get the keys that sign access tokens",
@@ -137,6 +153,7 @@
           "access": "public"
         },
         {
+          "id": "accountDeleted",
           "method": "POST",
           "path": "/webhooks/yallapp",
           "summary": "A person deleted their account (sent to the client's API)",
@@ -150,6 +167,7 @@
       "description": "The signed-in student's profile, devices and push token.",
       "endpoints": [
         {
+          "id": "getMe",
           "method": "GET",
           "path": "/me",
           "summary": "Get the signed-in student",
@@ -157,6 +175,7 @@
           "access": "signed-in"
         },
         {
+          "id": "updateMe",
           "method": "PATCH",
           "path": "/me",
           "summary": "Update profile",
@@ -164,6 +183,7 @@
           "access": "signed-in"
         },
         {
+          "id": "deleteMe",
           "method": "DELETE",
           "path": "/me",
           "summary": "Delete account",
@@ -171,6 +191,7 @@
           "access": "signed-in"
         },
         {
+          "id": "changePassword",
           "method": "PUT",
           "path": "/me/password",
           "summary": "Change the password",
@@ -178,6 +199,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listDevices",
           "method": "GET",
           "path": "/me/devices",
           "summary": "List signed-in devices",
@@ -185,6 +207,7 @@
           "access": "signed-in"
         },
         {
+          "id": "removeDevice",
           "method": "DELETE",
           "path": "/me/devices/{device_id}",
           "summary": "Sign out a device",
@@ -192,6 +215,7 @@
           "access": "signed-in"
         },
         {
+          "id": "setPushToken",
           "method": "PUT",
           "path": "/me/push-token",
           "summary": "Register this device for push notifications",
@@ -199,6 +223,7 @@
           "access": "signed-in"
         },
         {
+          "id": "setCart",
           "method": "PUT",
           "path": "/me/cart",
           "summary": "Say how many items the cart holds",
@@ -212,6 +237,7 @@
       "description": "Categories, courses and course details.",
       "endpoints": [
         {
+          "id": "listCategories",
           "method": "GET",
           "path": "/categories",
           "summary": "List course categories",
@@ -219,6 +245,7 @@
           "access": "public"
         },
         {
+          "id": "listCourses",
           "method": "GET",
           "path": "/courses",
           "summary": "List courses",
@@ -226,6 +253,7 @@
           "access": "optional"
         },
         {
+          "id": "getCourse",
           "method": "GET",
           "path": "/courses/{course_id}",
           "summary": "Get a course",
@@ -233,6 +261,7 @@
           "access": "optional"
         },
         {
+          "id": "listBundles",
           "method": "GET",
           "path": "/bundles",
           "summary": "List course bundles",
@@ -240,6 +269,7 @@
           "access": "optional"
         },
         {
+          "id": "getBundle",
           "method": "GET",
           "path": "/bundles/{bundle_id}",
           "summary": "Get a course bundle",
@@ -247,6 +277,7 @@
           "access": "optional"
         },
         {
+          "id": "getCurriculum",
           "method": "GET",
           "path": "/courses/{course_id}/curriculum",
           "summary": "Get a course's topics and items",
@@ -260,6 +291,7 @@
       "description": "Enrolled courses, lessons and progress.",
       "endpoints": [
         {
+          "id": "restartCourse",
           "method": "POST",
           "path": "/courses/{course_id}/restart",
           "summary": "Start a course again",
@@ -267,6 +299,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listMyCourses",
           "method": "GET",
           "path": "/me/courses",
           "summary": "List the student's courses",
@@ -274,6 +307,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getLearningTime",
           "method": "GET",
           "path": "/me/learning-time",
           "summary": "The time the student spent learning this week",
@@ -281,6 +315,7 @@
           "access": "signed-in"
         },
         {
+          "id": "addLearningTime",
           "method": "POST",
           "path": "/me/learning-time",
           "summary": "Add the time spent in a lesson",
@@ -288,6 +323,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listWishlist",
           "method": "GET",
           "path": "/me/wishlist",
           "summary": "List wishlisted courses",
@@ -295,6 +331,7 @@
           "access": "signed-in"
         },
         {
+          "id": "addToWishlist",
           "method": "PUT",
           "path": "/me/wishlist/{course_id}",
           "summary": "Add a course to the wishlist",
@@ -302,6 +339,7 @@
           "access": "signed-in"
         },
         {
+          "id": "removeFromWishlist",
           "method": "DELETE",
           "path": "/me/wishlist/{course_id}",
           "summary": "Remove a course from the wishlist",
@@ -309,6 +347,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getLesson",
           "method": "GET",
           "path": "/lessons/{lesson_id}",
           "summary": "Get a lesson",
@@ -316,6 +355,7 @@
           "access": "optional"
         },
         {
+          "id": "saveLessonProgress",
           "method": "PUT",
           "path": "/lessons/{lesson_id}/progress",
           "summary": "Save video position",
@@ -323,6 +363,7 @@
           "access": "signed-in"
         },
         {
+          "id": "completeLesson",
           "method": "POST",
           "path": "/lessons/{lesson_id}/complete",
           "summary": "Mark a lesson as complete",
@@ -330,6 +371,7 @@
           "access": "signed-in"
         },
         {
+          "id": "downloadLesson",
           "method": "POST",
           "path": "/lessons/{lesson_id}/download",
           "summary": "Links to save a lesson for offline viewing",
@@ -337,6 +379,7 @@
           "access": "signed-in"
         },
         {
+          "id": "checkDownloads",
           "method": "POST",
           "path": "/me/downloads/check",
           "summary": "Whether the student may keep their saved lessons",
@@ -344,6 +387,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listSubscriptions",
           "method": "GET",
           "path": "/me/subscriptions",
           "summary": "List the student's memberships and subscriptions on the website",
@@ -351,6 +395,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listCertificates",
           "method": "GET",
           "path": "/me/certificates",
           "summary": "List the student's certificates",
@@ -364,6 +409,7 @@
       "description": "Quiz questions, attempts and results.",
       "endpoints": [
         {
+          "id": "getQuiz",
           "method": "GET",
           "path": "/quizzes/{quiz_id}",
           "summary": "Get quiz details and the student's attempts",
@@ -371,6 +417,7 @@
           "access": "signed-in"
         },
         {
+          "id": "startAttempt",
           "method": "POST",
           "path": "/quizzes/{quiz_id}/attempts",
           "summary": "Start an attempt",
@@ -378,6 +425,7 @@
           "access": "signed-in"
         },
         {
+          "id": "submitAttempt",
           "method": "POST",
           "path": "/quizzes/{quiz_id}/attempts/{attempt_id}/submit",
           "summary": "Submit answers",
@@ -385,6 +433,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listMyAttempts",
           "method": "GET",
           "path": "/me/quiz-attempts",
           "summary": "List the student's quiz results",
@@ -398,6 +447,7 @@
       "description": "Roadmap 112.5. Assignments of courses managed in Yallapp, the student's work handed in and its grade, and the files sent with it.",
       "endpoints": [
         {
+          "id": "getAssignment",
           "method": "GET",
           "path": "/assignments/{assignment_id}",
           "summary": "An assignment, with what the student handed in and its grade",
@@ -405,6 +455,7 @@
           "access": "signed-in"
         },
         {
+          "id": "submitAssignment",
           "method": "PUT",
           "path": "/assignments/{assignment_id}/submission",
           "summary": "Hand in an assignment",
@@ -412,6 +463,7 @@
           "access": "signed-in"
         },
         {
+          "id": "startCourseUpload",
           "method": "POST",
           "path": "/course-uploads",
           "summary": "Start sending a file for an assignment",
@@ -419,6 +471,7 @@
           "access": "signed-in"
         },
         {
+          "id": "resumeCourseUpload",
           "method": "POST",
           "path": "/course-uploads/{upload_id}/resume",
           "summary": "A fresh link to carry on with an upload",
@@ -426,6 +479,7 @@
           "access": "signed-in"
         },
         {
+          "id": "completeCourseUpload",
           "method": "POST",
           "path": "/course-uploads/{upload_id}/complete",
           "summary": "Finish an upload",
@@ -439,6 +493,7 @@
       "description": "Roadmap 112.5. Live classes of courses managed in Yallapp, with their meeting links and recordings.",
       "endpoints": [
         {
+          "id": "getLiveSession",
           "method": "GET",
           "path": "/live-sessions/{live_id}",
           "summary": "A live class of one of the student's courses",
@@ -446,6 +501,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listMyLiveSessions",
           "method": "GET",
           "path": "/me/live-sessions",
           "summary": "The live classes of the student's courses",
@@ -459,6 +515,7 @@
       "description": "Free enrollment, checkout hand-off and the student's orders.",
       "endpoints": [
         {
+          "id": "createCheckoutLink",
           "method": "POST",
           "path": "/auth/checkout-link",
           "summary": "Get a one-time signed-in checkout link",
@@ -466,6 +523,7 @@
           "access": "signed-in"
         },
         {
+          "id": "checkCourseCoupon",
           "method": "POST",
           "path": "/courses/{course_id}/coupon",
           "summary": "Check a coupon for a paid course",
@@ -473,6 +531,7 @@
           "access": "signed-in"
         },
         {
+          "id": "quoteCourseCart",
           "method": "POST",
           "path": "/courses/cart",
           "summary": "Price several courses for one checkout",
@@ -480,6 +539,7 @@
           "access": "signed-in"
         },
         {
+          "id": "createCourseCartCheckoutLink",
           "method": "POST",
           "path": "/courses/cart/checkout-link",
           "summary": "Get a one-time checkout link for the cart's courses",
@@ -487,6 +547,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getMyPoints",
           "method": "GET",
           "path": "/me/points",
           "summary": "The customer's loyalty points",
@@ -494,6 +555,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listOrders",
           "method": "GET",
           "path": "/me/orders",
           "summary": "List the student's orders",
@@ -501,6 +563,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getOrder",
           "method": "GET",
           "path": "/me/orders/{order_id}",
           "summary": "Get one of the customer's orders",
@@ -508,6 +571,7 @@
           "access": "signed-in"
         },
         {
+          "id": "requestReturn",
           "method": "POST",
           "path": "/me/orders/{order_id}/return",
           "summary": "Ask to return an order",
@@ -515,6 +579,7 @@
           "access": "signed-in"
         },
         {
+          "id": "checkBundleCoupon",
           "method": "POST",
           "path": "/bundles/{bundle_id}/coupon",
           "summary": "Check a coupon for a course bundle",
@@ -522,6 +587,7 @@
           "access": "signed-in"
         },
         {
+          "id": "enrollFree",
           "method": "POST",
           "path": "/courses/{course_id}/enroll",
           "summary": "Enroll in a free course",
@@ -529,6 +595,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listSavedCards",
           "method": "GET",
           "path": "/me/cards",
           "summary": "The student's saved cards",
@@ -542,6 +609,7 @@
       "description": "The notifications inbox.",
       "endpoints": [
         {
+          "id": "listNotifications",
           "method": "GET",
           "path": "/me/notifications",
           "summary": "List the student's notifications",
@@ -549,6 +617,7 @@
           "access": "signed-in"
         },
         {
+          "id": "markNotificationsRead",
           "method": "POST",
           "path": "/me/notifications/read",
           "summary": "Mark every notification as read",
@@ -562,6 +631,7 @@
       "description": "Roadmap 100. Courses and memberships bought in the app through Google Play Billing (Android) and the App Store's In-App Purchase (iOS), on Yallapp's hosted API for every app (`Config.store_billing.base_url`), as the stores ask for digital content. The app buys with the store's own SDK, then sends what the store gave it to `POST /billing/purchases`; Yallapp checks it with Google or Apple, records it once and gives the access where the course lives (the hosted API, the WordPress site through the plugin's `POST /billing/access`, Teachable or Thinkific through their enrolment APIs, or an app's own API through the `purchase.completed` notice). Refunds and ended subscriptions take it back. Roadmap 100.7: for an app on its own API, and for Teachable or Thinkific courses the platform's API doesn't price, the owner lists what the app sells on Dashboard › In-app purchases (each course's ID, title and price; each membership plan's ID, title, price, period and the course IDs it opens). Physical goods and services (shop products, orders, appointments, tickets to a venue, gym memberships, donations) keep their payment pages.",
       "endpoints": [
         {
+          "id": "startStoreSession",
           "method": "POST",
           "path": "/billing/session",
           "summary": "A store billing token for the signed-in person (WordPress)",
@@ -569,6 +639,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listStoreProducts",
           "method": "GET",
           "path": "/billing/products",
           "summary": "What the app sells through the store on this platform",
@@ -576,6 +647,7 @@
           "access": "optional"
         },
         {
+          "id": "sendStorePurchase",
           "method": "POST",
           "path": "/billing/purchases",
           "summary": "Send a purchase the store made, for the access it buys",
@@ -583,6 +655,7 @@
           "access": "signed-in"
         },
         {
+          "id": "restoreStorePurchases",
           "method": "POST",
           "path": "/billing/purchases/restore",
           "summary": "Restore purchases",
@@ -590,6 +663,7 @@
           "access": "signed-in"
         },
         {
+          "id": "storePurchaseNotice",
           "method": "POST",
           "path": "/webhooks/yallapp",
           "summary": "A purchase in the store gives or takes access (sent to the client's API)",
@@ -603,6 +677,7 @@
       "description": "Roadmap 77. A person and the business (`direct`), and course groups in academies (`group`), on Yallapp's hosted API (`Config.chat.base_url`). People never talk to each other in private. Text, photos, videos, voice messages and files; files count in the app's storage and show in the business's Media library. Messages are kept a year, and longer when the business chooses; the business moderates (reports, blocking, deleting) and is responsible for what is said in its chat. Deleting one's account (`DELETE /me`, on the hosted API or a WordPress site) deletes the person's messages and files too.",
       "endpoints": [
         {
+          "id": "startChatSession",
           "method": "POST",
           "path": "/chat/session",
           "summary": "A chat token for the signed-in person (WordPress)",
@@ -610,6 +685,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listChatConversations",
           "method": "GET",
           "path": "/chat/conversations",
           "summary": "The person's conversations",
@@ -617,6 +693,7 @@
           "access": "signed-in"
         },
         {
+          "id": "chatUnread",
           "method": "GET",
           "path": "/chat/unread",
           "summary": "How many messages are unread",
@@ -624,6 +701,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listChatMessages",
           "method": "GET",
           "path": "/chat/conversations/{conversation_id}/messages",
           "summary": "Messages of a conversation",
@@ -631,6 +709,7 @@
           "access": "signed-in"
         },
         {
+          "id": "sendChatMessage",
           "method": "POST",
           "path": "/chat/conversations/{conversation_id}/messages",
           "summary": "Send a message",
@@ -638,6 +717,7 @@
           "access": "signed-in"
         },
         {
+          "id": "readChatConversation",
           "method": "POST",
           "path": "/chat/conversations/{conversation_id}/read",
           "summary": "Mark a conversation read up to a message",
@@ -645,6 +725,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listChatMembers",
           "method": "GET",
           "path": "/chat/conversations/{conversation_id}/members",
           "summary": "The people in a group",
@@ -652,6 +733,7 @@
           "access": "signed-in"
         },
         {
+          "id": "deleteChatMessage",
           "method": "DELETE",
           "path": "/chat/messages/{message_id}",
           "summary": "Delete one's own message",
@@ -659,6 +741,7 @@
           "access": "signed-in"
         },
         {
+          "id": "reportChatMessage",
           "method": "POST",
           "path": "/chat/messages/{message_id}/report",
           "summary": "Report a message to the business",
@@ -666,6 +749,7 @@
           "access": "signed-in"
         },
         {
+          "id": "blockChatMember",
           "method": "PUT",
           "path": "/chat/members/{member_id}/block",
           "summary": "Stop seeing a member's messages",
@@ -673,6 +757,7 @@
           "access": "signed-in"
         },
         {
+          "id": "unblockChatMember",
           "method": "DELETE",
           "path": "/chat/members/{member_id}/block",
           "summary": "See a member's messages again",
@@ -680,6 +765,7 @@
           "access": "signed-in"
         },
         {
+          "id": "startChatUpload",
           "method": "POST",
           "path": "/chat/uploads",
           "summary": "Start sending a photo, video, voice message or file",
@@ -687,6 +773,7 @@
           "access": "signed-in"
         },
         {
+          "id": "resumeChatUpload",
           "method": "POST",
           "path": "/chat/uploads/{upload_id}/resume",
           "summary": "A fresh link to carry on with an upload",
@@ -694,6 +781,7 @@
           "access": "signed-in"
         },
         {
+          "id": "completeChatUpload",
           "method": "POST",
           "path": "/chat/uploads/{upload_id}/complete",
           "summary": "Finish an upload",
@@ -707,6 +795,7 @@
       "description": "Course reviews and questions and answers. On Yallapp's hosted API (roadmap 63) the business answers questions and may reply to a review (`Review.reply`) or hide it from others (`hidden`, shown to its author only). Roadmap 64: the business may also hide a question or a single answer (`CourseQuestion.hidden`, `QuestionAnswer.hidden`); a hidden one reaches its author only, never other students' lists or counts.",
       "endpoints": [
         {
+          "id": "listReviews",
           "method": "GET",
           "path": "/courses/{course_id}/reviews",
           "summary": "List a course's reviews",
@@ -714,6 +803,7 @@
           "access": "optional"
         },
         {
+          "id": "saveMyReview",
           "method": "PUT",
           "path": "/courses/{course_id}/reviews/mine",
           "summary": "Write or edit the student's review",
@@ -721,6 +811,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listQuestions",
           "method": "GET",
           "path": "/courses/{course_id}/questions",
           "summary": "List a course's questions",
@@ -728,6 +819,7 @@
           "access": "signed-in"
         },
         {
+          "id": "askQuestion",
           "method": "POST",
           "path": "/courses/{course_id}/questions",
           "summary": "Ask a question",
@@ -735,6 +827,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getQuestion",
           "method": "GET",
           "path": "/questions/{question_id}",
           "summary": "Get a question with its answers",
@@ -742,6 +835,7 @@
           "access": "signed-in"
         },
         {
+          "id": "deleteQuestion",
           "method": "DELETE",
           "path": "/questions/{question_id}",
           "summary": "Delete a question",
@@ -749,6 +843,7 @@
           "access": "signed-in"
         },
         {
+          "id": "pinQuestion",
           "method": "PUT",
           "path": "/questions/{question_id}/pin",
           "summary": "Pin a question, or unpin it",
@@ -756,6 +851,7 @@
           "access": "signed-in"
         },
         {
+          "id": "deleteAnswer",
           "method": "DELETE",
           "path": "/questions/{question_id}/answers/{answer_id}",
           "summary": "Delete an answer",
@@ -763,6 +859,7 @@
           "access": "signed-in"
         },
         {
+          "id": "answerQuestion",
           "method": "POST",
           "path": "/questions/{question_id}/answers",
           "summary": "Reply to a question",
@@ -776,6 +873,7 @@
       "description": "WooCommerce products, the cart and the checkout hand-off, for Store apps. The cart lives in the app; the order is placed on the site's own checkout, opened with a one-time link that fills the WooCommerce cart.",
       "endpoints": [
         {
+          "id": "listCurrencies",
           "method": "GET",
           "path": "/currencies",
           "summary": "The currencies prices can be shown in",
@@ -783,6 +881,7 @@
           "access": "optional"
         },
         {
+          "id": "getStoreHome",
           "method": "GET",
           "path": "/store/home",
           "summary": "Get the store home screen sections",
@@ -790,6 +889,7 @@
           "access": "optional"
         },
         {
+          "id": "listProductCategories",
           "method": "GET",
           "path": "/store/categories",
           "summary": "List product categories",
@@ -797,6 +897,7 @@
           "access": "public"
         },
         {
+          "id": "listProducts",
           "method": "GET",
           "path": "/store/products",
           "summary": "List products",
@@ -804,6 +905,7 @@
           "access": "optional"
         },
         {
+          "id": "getProduct",
           "method": "GET",
           "path": "/store/products/{product_id}",
           "summary": "Get a product",
@@ -811,6 +913,7 @@
           "access": "optional"
         },
         {
+          "id": "listProductReviews",
           "method": "GET",
           "path": "/store/products/{product_id}/reviews",
           "summary": "List a product's reviews",
@@ -818,6 +921,7 @@
           "access": "optional"
         },
         {
+          "id": "getShopFilters",
           "method": "GET",
           "path": "/store/filters",
           "summary": "What a listing can be filtered by",
@@ -825,6 +929,7 @@
           "access": "optional"
         },
         {
+          "id": "listShopWishlist",
           "method": "GET",
           "path": "/store/wishlist",
           "summary": "The customer's wishlist",
@@ -832,6 +937,7 @@
           "access": "signed-in"
         },
         {
+          "id": "mergeShopWishlist",
           "method": "POST",
           "path": "/store/wishlist/merge",
           "summary": "Add a guest's hearts after signing in",
@@ -839,6 +945,7 @@
           "access": "signed-in"
         },
         {
+          "id": "addToShopWishlist",
           "method": "PUT",
           "path": "/store/wishlist/{product_id}",
           "summary": "Save a product",
@@ -846,6 +953,7 @@
           "access": "signed-in"
         },
         {
+          "id": "removeFromShopWishlist",
           "method": "DELETE",
           "path": "/store/wishlist/{product_id}",
           "summary": "Remove a saved product",
@@ -853,6 +961,7 @@
           "access": "signed-in"
         },
         {
+          "id": "saveMyProductReview",
           "method": "PUT",
           "path": "/store/products/{product_id}/reviews/mine",
           "summary": "Write or edit the customer's review of a product",
@@ -860,6 +969,7 @@
           "access": "signed-in"
         },
         {
+          "id": "deleteMyProductReview",
           "method": "DELETE",
           "path": "/store/products/{product_id}/reviews/mine",
           "summary": "Delete the customer's review of a product",
@@ -867,6 +977,7 @@
           "access": "signed-in"
         },
         {
+          "id": "startReviewPhoto",
           "method": "POST",
           "path": "/store/review-uploads",
           "summary": "Start sending a review's photo",
@@ -874,6 +985,7 @@
           "access": "signed-in"
         },
         {
+          "id": "resumeReviewPhoto",
           "method": "POST",
           "path": "/store/review-uploads/{upload_id}/resume",
           "summary": "A fresh link to go on sending a review's photo",
@@ -881,6 +993,7 @@
           "access": "signed-in"
         },
         {
+          "id": "completeReviewPhoto",
           "method": "POST",
           "path": "/store/review-uploads/{upload_id}/complete",
           "summary": "Finish a review's photo",
@@ -888,6 +1001,7 @@
           "access": "signed-in"
         },
         {
+          "id": "waitForStock",
           "method": "PUT",
           "path": "/store/products/{product_id}/back-in-stock",
           "summary": "Notify me when it's back",
@@ -895,6 +1009,7 @@
           "access": "signed-in"
         },
         {
+          "id": "stopWaitingForStock",
           "method": "DELETE",
           "path": "/store/products/{product_id}/back-in-stock",
           "summary": "Don't notify me",
@@ -902,6 +1017,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listWaitingForStock",
           "method": "GET",
           "path": "/store/back-in-stock",
           "summary": "What the customer waits for",
@@ -909,6 +1025,7 @@
           "access": "signed-in"
         },
         {
+          "id": "quoteCart",
           "method": "POST",
           "path": "/store/cart",
           "summary": "Price the app's cart",
@@ -916,6 +1033,7 @@
           "access": "optional"
         },
         {
+          "id": "createStoreCheckoutLink",
           "method": "POST",
           "path": "/store/checkout-link",
           "summary": "Get a one-time checkout link for the cart",
@@ -923,6 +1041,7 @@
           "access": "optional"
         },
         {
+          "id": "getOrderTimes",
           "method": "GET",
           "path": "/store/order-times",
           "summary": "When the kitchen takes orders now",
@@ -930,6 +1049,7 @@
           "access": "optional"
         },
         {
+          "id": "getDeliverySlots",
           "method": "GET",
           "path": "/store/delivery-slots",
           "summary": "The delivery times of a day, and which can still be chosen",
@@ -937,6 +1057,7 @@
           "access": "optional"
         },
         {
+          "id": "listGiftMessages",
           "method": "GET",
           "path": "/store/gift-messages",
           "summary": "The card messages by occasion",
@@ -944,6 +1065,7 @@
           "access": "optional"
         },
         {
+          "id": "listFlashSales",
           "method": "GET",
           "path": "/store/flash-sales",
           "summary": "The flash sales on now or starting within a day",
@@ -951,6 +1073,7 @@
           "access": "optional"
         },
         {
+          "id": "listPublicCoupons",
           "method": "GET",
           "path": "/store/coupons",
           "summary": "The coupons the shop shows in the app",
@@ -958,6 +1081,7 @@
           "access": "optional"
         },
         {
+          "id": "getBouquetBuilder",
           "method": "GET",
           "path": "/store/bouquet",
           "summary": "Build your bouquet",
@@ -965,6 +1089,7 @@
           "access": "optional"
         },
         {
+          "id": "listSpecValues",
           "method": "GET",
           "path": "/store/spec-values",
           "summary": "The values a spec takes in the shop",
@@ -972,6 +1097,7 @@
           "access": "optional"
         },
         {
+          "id": "sendTradeIn",
           "method": "POST",
           "path": "/store/trade-in",
           "summary": "Ask the shop to take an old device",
@@ -979,6 +1105,7 @@
           "access": "optional"
         },
         {
+          "id": "listAddons",
           "method": "GET",
           "path": "/store/addons",
           "summary": "The gift add-ons offered with a product",
@@ -992,6 +1119,7 @@
       "description": "Property listings, for Real estate apps: search with filters, a listing's details, favorites and messages to the office. Listings are managed in the Yallapp dashboard and served by the hosted API.",
       "endpoints": [
         {
+          "id": "getListingFilters",
           "method": "GET",
           "path": "/listings/filters",
           "summary": "Get the filters the search offers",
@@ -999,6 +1127,7 @@
           "access": "optional"
         },
         {
+          "id": "searchListings",
           "method": "GET",
           "path": "/listings",
           "summary": "Search listings",
@@ -1006,6 +1135,7 @@
           "access": "optional"
         },
         {
+          "id": "getListing",
           "method": "GET",
           "path": "/listings/{listing_id}",
           "summary": "Get a listing",
@@ -1013,6 +1143,7 @@
           "access": "optional"
         },
         {
+          "id": "sendInquiry",
           "method": "POST",
           "path": "/listings/{listing_id}/inquiries",
           "summary": "Message the office about a listing",
@@ -1020,6 +1151,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listFavorites",
           "method": "GET",
           "path": "/me/favorites",
           "summary": "List the user's favorite listings",
@@ -1027,6 +1159,7 @@
           "access": "signed-in"
         },
         {
+          "id": "addFavorite",
           "method": "PUT",
           "path": "/me/favorites/{listing_id}",
           "summary": "Add a listing to favorites",
@@ -1034,6 +1167,7 @@
           "access": "signed-in"
         },
         {
+          "id": "removeFavorite",
           "method": "DELETE",
           "path": "/me/favorites/{listing_id}",
           "summary": "Remove a listing from favorites",
@@ -1041,6 +1175,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listInquiries",
           "method": "GET",
           "path": "/me/inquiries",
           "summary": "List the user's conversations with the office",
@@ -1048,6 +1183,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getInquiry",
           "method": "GET",
           "path": "/me/inquiries/{inquiry_id}",
           "summary": "Get a conversation with its messages",
@@ -1055,6 +1191,7 @@
           "access": "signed-in"
         },
         {
+          "id": "replyToInquiry",
           "method": "POST",
           "path": "/me/inquiries/{inquiry_id}/messages",
           "summary": "Reply in a conversation",
@@ -1068,6 +1205,7 @@
       "description": "Articles and categories, for News & blog apps (roadmap 23). Read-only and free to read: there is no paid content. WordPress serves the site's published posts (never private or password-protected ones); the hosted API serves articles written in the Yallapp dashboard or read from the site's RSS or Atom feed. An article's body is processed like lesson content (`render_mode`, `html` with embed placeholders, `embeds`).",
       "endpoints": [
         {
+          "id": "getNewsHome",
           "method": "GET",
           "path": "/news/home",
           "summary": "Get the news home screen",
@@ -1075,6 +1213,7 @@
           "access": "optional"
         },
         {
+          "id": "listNewsCategories",
           "method": "GET",
           "path": "/news/categories",
           "summary": "List article categories",
@@ -1082,6 +1221,7 @@
           "access": "optional"
         },
         {
+          "id": "listArticles",
           "method": "GET",
           "path": "/news/articles",
           "summary": "List articles",
@@ -1089,6 +1229,7 @@
           "access": "optional"
         },
         {
+          "id": "getArticle",
           "method": "GET",
           "path": "/news/articles/{article_id}",
           "summary": "Get an article",
@@ -1102,6 +1243,7 @@
       "description": "Events and tickets, for Events & tickets apps (roadmap 28): events with their days and times, a venue or an online link, and ticket types. Free tickets are taken in the app; paid tickets are bought on the web payment page and issued only once the payment is confirmed. Each ticket has a random code and a signed QR payload, checked once at the door. Tickets to events at a venue are physical-world services, bought on Android and iOS; tickets to online-only events (no venue) are digital content, so iOS never offers buying them (free tickets work everywhere). Served by the hosted API.",
       "endpoints": [
         {
+          "id": "getEventFilters",
           "method": "GET",
           "path": "/events/filters",
           "summary": "Get the filters the events list offers",
@@ -1109,6 +1251,7 @@
           "access": "optional"
         },
         {
+          "id": "listEvents",
           "method": "GET",
           "path": "/events",
           "summary": "List events",
@@ -1116,6 +1259,7 @@
           "access": "optional"
         },
         {
+          "id": "getEvent",
           "method": "GET",
           "path": "/events/{event_id}",
           "summary": "Get an event",
@@ -1123,6 +1267,7 @@
           "access": "optional"
         },
         {
+          "id": "registerForEvent",
           "method": "POST",
           "path": "/events/{event_id}/register",
           "summary": "Get free tickets",
@@ -1130,6 +1275,7 @@
           "access": "signed-in"
         },
         {
+          "id": "createEventCheckoutLink",
           "method": "POST",
           "path": "/events/checkout-link",
           "summary": "Get a one-time link to buy paid tickets",
@@ -1137,6 +1283,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listMyTickets",
           "method": "GET",
           "path": "/me/tickets",
           "summary": "List the user's tickets",
@@ -1144,6 +1291,7 @@
           "access": "signed-in"
         },
         {
+          "id": "cancelMyTicket",
           "method": "POST",
           "path": "/me/tickets/{ticket_code}/cancel",
           "summary": "Cancel one of the user's tickets",
@@ -1157,6 +1305,7 @@
       "description": "Campaigns and donations, for Charity & donations apps (roadmap 29). Campaigns are managed in the Yallapp dashboard and served by the hosted API. The donation itself is paid on a web page, into the charity's own payment account: in the iPhone app always in the system browser (App Store guideline 3.2.2), on Android in the app or in the browser as `open_in` says. A donation counts towards a campaign only after the payment is confirmed.",
       "endpoints": [
         {
+          "id": "listCampaigns",
           "method": "GET",
           "path": "/donations/campaigns",
           "summary": "List campaigns",
@@ -1164,6 +1313,7 @@
           "access": "optional"
         },
         {
+          "id": "getCampaign",
           "method": "GET",
           "path": "/donations/campaigns/{campaign_id}",
           "summary": "Get a campaign",
@@ -1171,6 +1321,7 @@
           "access": "optional"
         },
         {
+          "id": "createDonationCheckoutLink",
           "method": "POST",
           "path": "/donations/checkout-link",
           "summary": "Get a one-time link to the donation page",
@@ -1178,6 +1329,7 @@
           "access": "optional"
         },
         {
+          "id": "listMyDonations",
           "method": "GET",
           "path": "/me/donations",
           "summary": "List the signed-in user's donations",
@@ -1191,6 +1343,7 @@
       "description": "Roadmap 104. Delivery and courier companies, on Yallapp's hosted API. The customer sends a parcel: picks a service, the pickup and drop-off places, sees the price before sending, and pays cash to the courier or by card on the company's payment page (its own iyzico, Kashier, Fawaterk, Stripe or PayPal account), as the company allows (`DeliveryConfig.payment`). Delivery is a service in the physical world, so the card payment page opens in the app on Android and iOS alike. Prices follow the company's choice (`DeliveryConfig.pricing`): by distance (a straight line between the two places, so both need their coordinates), by the drop-off zone, or one fixed price; a service may add its own amount. The customer follows the shipment by its stages, or also sees the courier on a map while it is on the way when the company chose live tracking (`DeliveryConfig.tracking`).",
       "endpoints": [
         {
+          "id": "listDeliveryServices",
           "method": "GET",
           "path": "/delivery/services",
           "summary": "List the company's delivery services",
@@ -1198,6 +1351,7 @@
           "access": "optional"
         },
         {
+          "id": "quoteShipment",
           "method": "POST",
           "path": "/delivery/quote",
           "summary": "Price a shipment before sending it",
@@ -1205,6 +1359,7 @@
           "access": "optional"
         },
         {
+          "id": "locateMapLink",
           "method": "POST",
           "path": "/delivery/locate",
           "summary": "Read a place's coordinates from a maps link",
@@ -1212,6 +1367,7 @@
           "access": "signed-in"
         },
         {
+          "id": "createShipment",
           "method": "POST",
           "path": "/delivery/shipments",
           "summary": "Send a parcel",
@@ -1219,6 +1375,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listMyShipments",
           "method": "GET",
           "path": "/me/shipments",
           "summary": "List the signed-in customer's shipments",
@@ -1226,6 +1383,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getMyShipment",
           "method": "GET",
           "path": "/me/shipments/{shipment_id}",
           "summary": "Follow a shipment",
@@ -1233,6 +1391,7 @@
           "access": "signed-in"
         },
         {
+          "id": "cancelMyShipment",
           "method": "POST",
           "path": "/me/shipments/{shipment_id}/cancel",
           "summary": "Cancel a shipment",
@@ -1240,6 +1399,7 @@
           "access": "signed-in"
         },
         {
+          "id": "payMyShipment",
           "method": "POST",
           "path": "/me/shipments/{shipment_id}/pay",
           "summary": "Get a new payment link for a shipment",
@@ -1253,6 +1413,7 @@
       "description": "Roadmap 104. The courier's screens. A courier is a person the company added on the dashboard's Couriers page by mobile number (or by email, for apps that sign in by email only); whoever signs in to the app with that number, proven by its code, is that courier (`User.roles` has `courier`). Every endpoint here answers `not_courier` (403) to anyone else, and to couriers the company paused. Couriers see only the jobs given to them, and, when the company lets couriers take jobs (`DeliveryConfig.assignment` is `open`), the jobs waiting for a courier, without the customer's and recipient's numbers until they take one. The courier's position is sent while the app is open and they have a job on the way, kept only while it is, and shown only to the customer of that job.\n\nRoadmap 112.3: these screens are in the company's second app made for couriers (build config `role: courier`) only; its customers' app has none. `DeliveryConfig.courier_app` says where they were before: `same`, in the company's app, shown only to couriers, which apps built before 112.3 still do; `bundle`, in the second app; `yallapp_courier`, in the shared Yallapp Courier app, while the company's app has none.\n\nRoadmap 104.8: `yallapp_courier` is Yallapp Courier, Yallapp's own app for the couriers of every delivery company that picks it in Delivery settings, with its own sign-in on the platform. The courier signs in to it once with the number (or email) the company added, picks the company, and Yallapp Courier opens a session at the company's hosted API for them: the same tokens `POST /auth/otp/verify` gives, used with these endpoints. Pushes to the company's couriers on Yallapp Courier's phones (`courier_job`) come from Yallapp Courier's own Firebase project, and their data also carries `app_id`, the company it is from. Such a session ends (401) once the company stops using Yallapp Courier, or pauses or removes the courier.",
       "endpoints": [
         {
+          "id": "getCourier",
           "method": "GET",
           "path": "/courier/me",
           "summary": "The signed-in courier",
@@ -1260,6 +1421,7 @@
           "access": "signed-in"
         },
         {
+          "id": "updateCourier",
           "method": "PATCH",
           "path": "/courier/me",
           "summary": "Go on or off duty",
@@ -1267,6 +1429,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listCourierJobs",
           "method": "GET",
           "path": "/courier/jobs",
           "summary": "The courier's jobs",
@@ -1274,6 +1437,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getCourierJob",
           "method": "GET",
           "path": "/courier/jobs/{shipment_id}",
           "summary": "A job",
@@ -1281,6 +1445,7 @@
           "access": "signed-in"
         },
         {
+          "id": "acceptCourierJob",
           "method": "POST",
           "path": "/courier/jobs/{shipment_id}/accept",
           "summary": "Take a job",
@@ -1288,6 +1453,7 @@
           "access": "signed-in"
         },
         {
+          "id": "updateCourierJob",
           "method": "POST",
           "path": "/courier/jobs/{shipment_id}/status",
           "summary": "Move a job to its next stage",
@@ -1295,6 +1461,7 @@
           "access": "signed-in"
         },
         {
+          "id": "putCourierLocation",
           "method": "PUT",
           "path": "/courier/location",
           "summary": "Send the courier's position",
@@ -1308,6 +1475,7 @@
       "description": "Roadmap 105.1. Food delivery from many restaurants, on Yallapp's hosted API. The company adds its restaurants with their menus; the customer picks a restaurant (`GET /food/restaurants`), fills one restaurant's cart, sees the total before ordering (`POST /food/quote`: the dishes, their choices, the delivery fee by the company's delivery prices from the restaurant to the customer, and the restaurant's smallest order), and orders, paying cash to the courier or by card on the company's payment page as the company allows (`FoodConfig.payment`). The restaurant accepts the order with the time it needs, or turns it down; the company's couriers deliver it (the Courier tag: each order's delivery is a courier job, picked up at the restaurant). The customer follows the order's stages, and the courier on a map while it is on the way when the company chose live tracking, then rates the restaurant and the courier.",
       "endpoints": [
         {
+          "id": "listRestaurants",
           "method": "GET",
           "path": "/food/restaurants",
           "summary": "List the restaurants",
@@ -1315,6 +1483,7 @@
           "access": "optional"
         },
         {
+          "id": "getRestaurant",
           "method": "GET",
           "path": "/food/restaurants/{restaurant_id}",
           "summary": "A restaurant with its menu",
@@ -1322,6 +1491,7 @@
           "access": "optional"
         },
         {
+          "id": "quoteFoodOrder",
           "method": "POST",
           "path": "/food/quote",
           "summary": "Price one restaurant's cart",
@@ -1329,6 +1499,7 @@
           "access": "optional"
         },
         {
+          "id": "placeFoodOrder",
           "method": "POST",
           "path": "/food/orders",
           "summary": "Order from a restaurant",
@@ -1336,6 +1507,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listMyFoodOrders",
           "method": "GET",
           "path": "/me/food-orders",
           "summary": "List the signed-in customer's food orders",
@@ -1343,6 +1515,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getMyFoodOrder",
           "method": "GET",
           "path": "/me/food-orders/{order_id}",
           "summary": "Follow a food order",
@@ -1350,6 +1523,7 @@
           "access": "signed-in"
         },
         {
+          "id": "cancelMyFoodOrder",
           "method": "POST",
           "path": "/me/food-orders/{order_id}/cancel",
           "summary": "Cancel a food order",
@@ -1357,6 +1531,7 @@
           "access": "signed-in"
         },
         {
+          "id": "payMyFoodOrder",
           "method": "POST",
           "path": "/me/food-orders/{order_id}/pay",
           "summary": "A new payment page for an order waiting for its payment",
@@ -1364,6 +1539,7 @@
           "access": "signed-in"
         },
         {
+          "id": "rateMyFoodOrder",
           "method": "PUT",
           "path": "/me/food-orders/{order_id}/rating",
           "summary": "Rate a delivered order",
@@ -1377,6 +1553,7 @@
       "description": "Roadmap 105.1. A restaurant's screens. Its staff are people the company added to the restaurant on the dashboard by mobile number (or by email, for apps that sign in by email only); whoever signs in with that number, proven by its code, works for that restaurant (`User.roles` has `restaurant`). Every endpoint here answers `not_restaurant` (403) to anyone else, and to staff of a restaurant the company paused. Staff see their restaurant's orders only: new ones (with a push and a sound), accept each with the minutes it needs or turn it down with a reason, mark it ready for the courier, and set the restaurant busy for a while (no new orders) or open again.",
       "endpoints": [
         {
+          "id": "getMyRestaurant",
           "method": "GET",
           "path": "/restaurant/me",
           "summary": "The restaurant the signed-in person works for",
@@ -1384,6 +1561,7 @@
           "access": "signed-in"
         },
         {
+          "id": "setRestaurantBusy",
           "method": "PATCH",
           "path": "/restaurant/me",
           "summary": "Busy for a while, or open again",
@@ -1391,6 +1569,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listRestaurantOrders",
           "method": "GET",
           "path": "/restaurant/orders",
           "summary": "The restaurant's orders",
@@ -1398,6 +1577,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getRestaurantOrder",
           "method": "GET",
           "path": "/restaurant/orders/{order_id}",
           "summary": "One of the restaurant's orders",
@@ -1405,6 +1585,7 @@
           "access": "signed-in"
         },
         {
+          "id": "acceptRestaurantOrder",
           "method": "POST",
           "path": "/restaurant/orders/{order_id}/accept",
           "summary": "Accept a new order with the minutes it needs",
@@ -1412,6 +1593,7 @@
           "access": "signed-in"
         },
         {
+          "id": "rejectRestaurantOrder",
           "method": "POST",
           "path": "/restaurant/orders/{order_id}/reject",
           "summary": "Turn down a new order",
@@ -1419,6 +1601,7 @@
           "access": "signed-in"
         },
         {
+          "id": "readyRestaurantOrder",
           "method": "POST",
           "path": "/restaurant/orders/{order_id}/ready",
           "summary": "The order is ready for the courier",
@@ -1432,6 +1615,7 @@
       "description": "Roadmap 115. The marketplace: many restaurants, supermarkets and shops in one app (a Yallapp Studio project of the kind `marketplace`, whose plan has the `market` feature, growing 105.1's food delivery). Vendors are of three kinds (`restaurant`, `grocery`, `shop`); restaurants have menus, groceries and shops have departments, aisles and products, some sold by weight. The customer finds vendors (`GET /market/vendors`, `GET /market/search`), fills one vendor's cart, sees every line of the price before ordering (`POST /market/quote`: items before and after their discounts, the coupon, the club's discount, delivery, taxes, the wallet), and orders for now or for later, delivered or to pick up, paying cash, by card, with Apple Pay or Google Pay (`MarketConfig.payment`), or partly from the wallet. Each vendor chooses who delivers: the app's couriers (the order is followed on the map) or its own drivers (followed by its stages; on the map when the driver uses the courier app). Every amount is in `MarketConfig.currency`, as a decimal string with that currency's decimals (`MarketConfig.currency_decimals`), and formatted. Vendors never reach customers and customers never reach vendors: no vendor's phone, email or chat is ever shown, and support is the app's owner's (the Chat tag, and complaints here). A complaint can be opened on an order from when it is placed until 48 hours after it arrives; the owner's support team decides it.",
       "endpoints": [
         {
+          "id": "listMarketVendors",
           "method": "GET",
           "path": "/market/vendors",
           "summary": "List the vendors",
@@ -1439,6 +1623,7 @@
           "access": "optional"
         },
         {
+          "id": "getMarketVendor",
           "method": "GET",
           "path": "/market/vendors/{vendor_id}",
           "summary": "A vendor",
@@ -1446,6 +1631,7 @@
           "access": "optional"
         },
         {
+          "id": "listMarketProducts",
           "method": "GET",
           "path": "/market/vendors/{vendor_id}/products",
           "summary": "A vendor's products",
@@ -1453,6 +1639,7 @@
           "access": "optional"
         },
         {
+          "id": "searchMarket",
           "method": "GET",
           "path": "/market/search",
           "summary": "Search vendors and what they sell",
@@ -1460,6 +1647,7 @@
           "access": "optional"
         },
         {
+          "id": "listMarketOffers",
           "method": "GET",
           "path": "/market/offers",
           "summary": "Offers and coupons the customer can use",
@@ -1467,6 +1655,7 @@
           "access": "optional"
         },
         {
+          "id": "quoteMarketOrder",
           "method": "POST",
           "path": "/market/quote",
           "summary": "Price one vendor's cart",
@@ -1474,6 +1663,7 @@
           "access": "optional"
         },
         {
+          "id": "placeMarketOrder",
           "method": "POST",
           "path": "/market/orders",
           "summary": "Order from a vendor",
@@ -1481,6 +1671,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listMyMarketOrders",
           "method": "GET",
           "path": "/me/market-orders",
           "summary": "The signed-in customer's orders",
@@ -1488,6 +1679,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getMyMarketOrder",
           "method": "GET",
           "path": "/me/market-orders/{order_id}",
           "summary": "One of the customer's orders",
@@ -1495,6 +1687,7 @@
           "access": "signed-in"
         },
         {
+          "id": "cancelMyMarketOrder",
           "method": "POST",
           "path": "/me/market-orders/{order_id}/cancel",
           "summary": "Cancel an order",
@@ -1502,6 +1695,7 @@
           "access": "signed-in"
         },
         {
+          "id": "payMyMarketOrder",
           "method": "POST",
           "path": "/me/market-orders/{order_id}/pay",
           "summary": "A new payment page for an order waiting for its payment",
@@ -1509,6 +1703,7 @@
           "access": "signed-in"
         },
         {
+          "id": "rateMyMarketOrder",
           "method": "POST",
           "path": "/me/market-orders/{order_id}/rating",
           "summary": "Rate a delivered or picked-up order",
@@ -1516,6 +1711,7 @@
           "access": "signed-in"
         },
         {
+          "id": "openMarketComplaint",
           "method": "POST",
           "path": "/me/market-orders/{order_id}/complaints",
           "summary": "Open a complaint on an order",
@@ -1523,6 +1719,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listMyComplaints",
           "method": "GET",
           "path": "/me/complaints",
           "summary": "The customer's complaints",
@@ -1530,6 +1727,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getMyComplaint",
           "method": "GET",
           "path": "/me/complaints/{complaint_id}",
           "summary": "A complaint with its messages and decision",
@@ -1537,6 +1735,7 @@
           "access": "signed-in"
         },
         {
+          "id": "addComplaintMessage",
           "method": "POST",
           "path": "/me/complaints/{complaint_id}/messages",
           "summary": "Write to support on a complaint",
@@ -1544,6 +1743,7 @@
           "access": "signed-in"
         },
         {
+          "id": "addComplaintPhoto",
           "method": "POST",
           "path": "/me/complaints/{complaint_id}/photos",
           "summary": "Add a photo to a complaint",
@@ -1551,6 +1751,7 @@
           "access": "signed-in"
         },
         {
+          "id": "startMarketUpload",
           "method": "POST",
           "path": "/market/uploads",
           "summary": "Start sending a complaint photo",
@@ -1558,6 +1759,7 @@
           "access": "signed-in"
         },
         {
+          "id": "resumeMarketUpload",
           "method": "POST",
           "path": "/market/uploads/{upload_id}/resume",
           "summary": "A fresh link to carry on with a complaint photo",
@@ -1565,6 +1767,7 @@
           "access": "signed-in"
         },
         {
+          "id": "completeMarketUpload",
           "method": "POST",
           "path": "/market/uploads/{upload_id}/complete",
           "summary": "Finish sending a complaint photo",
@@ -1572,6 +1775,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getMyWallet",
           "method": "GET",
           "path": "/me/wallet",
           "summary": "The customer's wallet",
@@ -1579,6 +1783,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getMarketClub",
           "method": "GET",
           "path": "/market/club",
           "summary": "The delivery club's plans",
@@ -1586,6 +1791,7 @@
           "access": "optional"
         },
         {
+          "id": "getMyClub",
           "method": "GET",
           "path": "/me/club",
           "summary": "The customer's club membership",
@@ -1593,6 +1799,7 @@
           "access": "signed-in"
         },
         {
+          "id": "joinClub",
           "method": "POST",
           "path": "/me/club",
           "summary": "Join the club",
@@ -1600,6 +1807,7 @@
           "access": "signed-in"
         },
         {
+          "id": "cancelClub",
           "method": "POST",
           "path": "/me/club/cancel",
           "summary": "Stop the club from renewing",
@@ -1613,6 +1821,7 @@
       "description": "Roadmap 115. The vendor app's screens (and the vendor's web panel on Yallapp's site, which serves the same data). A vendor's staff are the people the app's owner or the vendor added by mobile number or email; whoever signs in with it works for that vendor (`User.roles` has `vendor`). Every endpoint here answers `not_vendor` (403) to anyone else and to staff of a vendor the owner paused. Staff see their vendor's orders only, with the customer's first name and the order's lines; a vendor that delivers itself also gets the drop-off address and the customer's notes for the door, never a phone number (its driver asks the app's support, which reaches the customer). Staff accept an order with the minutes it needs or turn it down, pick a grocery order (weighed amounts, substitutes, missing items), mark it ready, hand it over, and, when delivering themselves, mark it on the way and delivered; they set the vendor busy or paused, and items in or out of stock.",
       "endpoints": [
         {
+          "id": "getVendorDesk",
           "method": "GET",
           "path": "/vendor/me",
           "summary": "The vendor, as its staff see it",
@@ -1620,6 +1829,7 @@
           "access": "signed-in"
         },
         {
+          "id": "updateVendorDesk",
           "method": "PATCH",
           "path": "/vendor/me",
           "summary": "Set the vendor busy, paused, running late or taking orders, and its hours",
@@ -1627,6 +1837,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listVendorOrders",
           "method": "GET",
           "path": "/vendor/orders",
           "summary": "The vendor's orders",
@@ -1634,6 +1845,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getVendorOrder",
           "method": "GET",
           "path": "/vendor/orders/{order_id}",
           "summary": "One of the vendor's orders",
@@ -1641,6 +1853,7 @@
           "access": "signed-in"
         },
         {
+          "id": "acceptVendorOrder",
           "method": "POST",
           "path": "/vendor/orders/{order_id}/accept",
           "summary": "Accept an order with the minutes it needs",
@@ -1648,6 +1861,7 @@
           "access": "signed-in"
         },
         {
+          "id": "rejectVendorOrder",
           "method": "POST",
           "path": "/vendor/orders/{order_id}/reject",
           "summary": "Turn an order down",
@@ -1655,6 +1869,7 @@
           "access": "signed-in"
         },
         {
+          "id": "pickVendorOrder",
           "method": "PATCH",
           "path": "/vendor/orders/{order_id}/lines",
           "summary": "Pick a grocery or shop order",
@@ -1662,6 +1877,7 @@
           "access": "signed-in"
         },
         {
+          "id": "readyVendorOrder",
           "method": "POST",
           "path": "/vendor/orders/{order_id}/ready",
           "summary": "The order is ready",
@@ -1669,6 +1885,7 @@
           "access": "signed-in"
         },
         {
+          "id": "handOverVendorOrder",
           "method": "POST",
           "path": "/vendor/orders/{order_id}/handover",
           "summary": "Hand the order over",
@@ -1676,6 +1893,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getVendorStatement",
           "method": "GET",
           "path": "/vendor/statements",
           "summary": "The vendor's statement for a month",
@@ -1683,6 +1901,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listVendorComplaints",
           "method": "GET",
           "path": "/vendor/complaints",
           "summary": "Complaints the app's support shared with the vendor",
@@ -1690,6 +1909,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listVendorProducts",
           "method": "GET",
           "path": "/vendor/products",
           "summary": "The vendor's items, for stock",
@@ -1697,6 +1917,7 @@
           "access": "signed-in"
         },
         {
+          "id": "updateVendorProductStock",
           "method": "PATCH",
           "path": "/vendor/products/{product_id}",
           "summary": "Put an item in or out of stock",
@@ -1710,6 +1931,7 @@
       "description": "Roadmap 126. Travel apps (hotels, flights or both), on Yallapp's hosted API. The company enters its hotels (rooms, nightly prices, open dates, photos, amenities, rules and taxes) and its flights with a fixed number of seats (charters, Umrah, packages: routes, dates, light, standard and flex fares, an optional seat map) in the dashboard. People search, choose a room and rate or a flight and fare (seats, bags, meals), book a stay, a flight or both as one trip with one price, pay now on the company's payment page (into its own account, no commission to Yallapp) or at the hotel, follow their trip in one place (the flight's status as the company updates it, the boarding passes, the stay), change or cancel it, review the stay, save hotels and watch a route's price. Messages with the company use the chat (`/chat`). Connecting a hotel's own system, a hotel supplier or a live flight provider comes later; until then everything comes from the dashboard.",
       "endpoints": [
         {
+          "id": "travelExplore",
           "method": "GET",
           "path": "/travel/explore",
           "summary": "Where to go, with the whole trip's price",
@@ -1717,6 +1939,7 @@
           "access": "optional"
         },
         {
+          "id": "travelPlaces",
           "method": "GET",
           "path": "/travel/places",
           "summary": "The cities and airports the company sells",
@@ -1724,6 +1947,7 @@
           "access": "optional"
         },
         {
+          "id": "searchTravelHotels",
           "method": "GET",
           "path": "/travel/hotels",
           "summary": "Search the hotels",
@@ -1731,6 +1955,7 @@
           "access": "optional"
         },
         {
+          "id": "getTravelHotel",
           "method": "GET",
           "path": "/travel/hotels/{hotel_id}",
           "summary": "A hotel, with its rooms for the dates",
@@ -1738,6 +1963,7 @@
           "access": "optional"
         },
         {
+          "id": "searchTravelFlights",
           "method": "GET",
           "path": "/travel/flights",
           "summary": "Search the flights",
@@ -1745,6 +1971,7 @@
           "access": "optional"
         },
         {
+          "id": "travelFlightCalendar",
           "method": "GET",
           "path": "/travel/flights/calendar",
           "summary": "The price of each day of a month",
@@ -1752,6 +1979,7 @@
           "access": "optional"
         },
         {
+          "id": "travelSeatMap",
           "method": "GET",
           "path": "/travel/flights/{flight_id}/seats",
           "summary": "A flight's seats",
@@ -1759,6 +1987,7 @@
           "access": "optional"
         },
         {
+          "id": "travelQuote",
           "method": "POST",
           "path": "/travel/quote",
           "summary": "What a stay, a flight or both would cost",
@@ -1766,6 +1995,7 @@
           "access": "optional"
         },
         {
+          "id": "listSavedHotels",
           "method": "GET",
           "path": "/me/travel/saved",
           "summary": "The hotels the person saved",
@@ -1773,6 +2003,7 @@
           "access": "signed-in"
         },
         {
+          "id": "saveHotel",
           "method": "PUT",
           "path": "/me/travel/saved/{hotel_id}",
           "summary": "Save a hotel",
@@ -1780,6 +2011,7 @@
           "access": "signed-in"
         },
         {
+          "id": "unsaveHotel",
           "method": "DELETE",
           "path": "/me/travel/saved/{hotel_id}",
           "summary": "Remove a saved hotel",
@@ -1787,6 +2019,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listTravelBookings",
           "method": "GET",
           "path": "/me/travel/bookings",
           "summary": "The person's bookings",
@@ -1794,6 +2027,7 @@
           "access": "signed-in"
         },
         {
+          "id": "bookTravel",
           "method": "POST",
           "path": "/me/travel/bookings",
           "summary": "Book a stay, a flight or both",
@@ -1801,6 +2035,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getTravelBooking",
           "method": "GET",
           "path": "/me/travel/bookings/{booking_id}",
           "summary": "A booking, its trip in one place",
@@ -1808,6 +2043,7 @@
           "access": "signed-in"
         },
         {
+          "id": "payTravelBooking",
           "method": "POST",
           "path": "/me/travel/bookings/{booking_id}/pay",
           "summary": "Pay a booking",
@@ -1815,6 +2051,7 @@
           "access": "signed-in"
         },
         {
+          "id": "cancelTravelBooking",
           "method": "POST",
           "path": "/me/travel/bookings/{booking_id}/cancel",
           "summary": "Cancel a booking",
@@ -1822,6 +2059,7 @@
           "access": "signed-in"
         },
         {
+          "id": "changeTravelBooking",
           "method": "POST",
           "path": "/me/travel/bookings/{booking_id}/change",
           "summary": "Change a booking's dates or flight",
@@ -1829,6 +2067,7 @@
           "access": "signed-in"
         },
         {
+          "id": "changeTravelSeats",
           "method": "PUT",
           "path": "/me/travel/bookings/{booking_id}/seats",
           "summary": "Choose or change seats",
@@ -1836,6 +2075,7 @@
           "access": "signed-in"
         },
         {
+          "id": "travelBoardingPasses",
           "method": "GET",
           "path": "/me/travel/bookings/{booking_id}/passes",
           "summary": "The boarding passes",
@@ -1843,6 +2083,7 @@
           "access": "signed-in"
         },
         {
+          "id": "reviewTravelStay",
           "method": "POST",
           "path": "/me/travel/bookings/{booking_id}/review",
           "summary": "Review the stay",
@@ -1850,6 +2091,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listTravelAlerts",
           "method": "GET",
           "path": "/me/travel/alerts",
           "summary": "The person's price alerts",
@@ -1857,6 +2099,7 @@
           "access": "signed-in"
         },
         {
+          "id": "createTravelAlert",
           "method": "POST",
           "path": "/me/travel/alerts",
           "summary": "Watch a route's price",
@@ -1864,6 +2107,7 @@
           "access": "signed-in"
         },
         {
+          "id": "deleteTravelAlert",
           "method": "DELETE",
           "path": "/me/travel/alerts/{alert_id}",
           "summary": "Stop an alert",
@@ -1877,6 +2121,7 @@
       "description": "Roadmap 105.2. Ride hailing, on Yallapp's hosted API. The rider sets the pickup and the drop-off, sees each of the company's vehicle types with its fare (`POST /rides/estimate`) and asks for a ride now or, when the company allows it, at a later time (`POST /rides`). The company's drivers get the request one at a time, nearest first, each with a few seconds to accept (`RidesConfig.matching`), or the company gives it to a driver from the dashboard. The rider follows the driver to the pickup and along the ride on the map, can share the ride with a link, call the company's emergency number, cancel (with the company's fee once the free minutes after a driver accepted are over), pay the fare in cash to the driver or by card on the company's payment page, and rate the driver. Fares, fees and the company's share are the company's: Yallapp sets none of them.",
       "endpoints": [
         {
+          "id": "estimateRide",
           "method": "POST",
           "path": "/rides/estimate",
           "summary": "The fare of each vehicle type between two places",
@@ -1884,6 +2129,7 @@
           "access": "signed-in"
         },
         {
+          "id": "requestRide",
           "method": "POST",
           "path": "/rides",
           "summary": "Ask for a ride",
@@ -1891,6 +2137,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listMyRides",
           "method": "GET",
           "path": "/me/rides",
           "summary": "List the signed-in rider's rides",
@@ -1898,6 +2145,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getMyRide",
           "method": "GET",
           "path": "/me/rides/{ride_id}",
           "summary": "Follow a ride",
@@ -1905,6 +2153,7 @@
           "access": "signed-in"
         },
         {
+          "id": "cancelMyRide",
           "method": "POST",
           "path": "/me/rides/{ride_id}/cancel",
           "summary": "Cancel a ride",
@@ -1912,6 +2161,7 @@
           "access": "signed-in"
         },
         {
+          "id": "payMyRide",
           "method": "POST",
           "path": "/me/rides/{ride_id}/pay",
           "summary": "Pay a card ride",
@@ -1919,6 +2169,7 @@
           "access": "signed-in"
         },
         {
+          "id": "rateMyRide",
           "method": "POST",
           "path": "/me/rides/{ride_id}/rating",
           "summary": "Rate the driver",
@@ -1932,6 +2183,7 @@
       "description": "Roadmap 105.2. The driver's screens. A driver is a person the company added on the dashboard's Drivers page by mobile number (or by email, for apps that sign in by email only), with their car; whoever signs in with that number, proven by its code, is that driver (`User.roles` has `driver`). Every endpoint here answers `not_driver` (403) to anyone else, and to drivers the company suspended. A driver goes online to get ride requests; while online, the app sends the driver's position (only while it is open), which is used to offer rides nearest first and shown to the rider of their ride; it is dropped when they go offline. The rider's number is shown once the driver accepted, until the ride ends.\n\nRoadmap 112.3: these screens are in the company's second app made for drivers (build config `role: driver`) only; its riders' app has none. `RidesConfig.driver_app` says where they were before: `same`, in the company's app, shown only to drivers, which apps built before 112.3 still do; `bundle`, in the second app.",
       "endpoints": [
         {
+          "id": "getDriver",
           "method": "GET",
           "path": "/driver/me",
           "summary": "The signed-in driver",
@@ -1939,6 +2191,7 @@
           "access": "signed-in"
         },
         {
+          "id": "updateDriver",
           "method": "PATCH",
           "path": "/driver/me",
           "summary": "Go online or offline",
@@ -1946,6 +2199,7 @@
           "access": "signed-in"
         },
         {
+          "id": "putDriverLocation",
           "method": "PUT",
           "path": "/driver/location",
           "summary": "Send the driver's position",
@@ -1953,6 +2207,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listDriverOffers",
           "method": "GET",
           "path": "/driver/offers",
           "summary": "The ride offered to the driver now",
@@ -1960,6 +2215,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listDriverRides",
           "method": "GET",
           "path": "/driver/rides",
           "summary": "The driver's rides",
@@ -1967,6 +2223,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getDriverRide",
           "method": "GET",
           "path": "/driver/rides/{ride_id}",
           "summary": "A ride",
@@ -1974,6 +2231,7 @@
           "access": "signed-in"
         },
         {
+          "id": "acceptDriverRide",
           "method": "POST",
           "path": "/driver/rides/{ride_id}/accept",
           "summary": "Accept the ride offered",
@@ -1981,6 +2239,7 @@
           "access": "signed-in"
         },
         {
+          "id": "declineDriverRide",
           "method": "POST",
           "path": "/driver/rides/{ride_id}/decline",
           "summary": "Let the ride go to the next driver",
@@ -1988,6 +2247,7 @@
           "access": "signed-in"
         },
         {
+          "id": "updateDriverRide",
           "method": "POST",
           "path": "/driver/rides/{ride_id}/status",
           "summary": "Move a ride to its next stage",
@@ -1995,6 +2255,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getDriverEarnings",
           "method": "GET",
           "path": "/driver/earnings",
           "summary": "What the driver made",
@@ -2008,6 +2269,7 @@
       "description": "Roadmap 105.9. A live taxi app (`Config.taxi`): the rides of the Rides and Driver tags, on a full-screen map where the free taxis around the rider and the rider's driver move as they move. The map is the company's choice: Google Maps with the company's own key, or OpenStreetMap from the company's tile server (`TaxiConfig.map`). Place search and routes go through Yallapp (`/maps/places`, `/maps/route`; 105.9's `/taxi/places` and `/taxi/route` are the same) when the company set them up.\n\nRoadmap 112.1. Every ride app has `Config.taxi` and these endpoints: ride hailing apps (vertical not `taxi`) too, on the company's map when it set one on Maps & live, else on the platform's map (tiles, and its search and routing servers when set). `tiles_url` is null when there's no map at all: the app keeps the same map-first screens on a plain background.\n\nLive positions are in the company's own Firebase Realtime Database (`TaxiConfig.live`). The app signs in to Firebase with the custom token of `POST /taxi/live-token`, whose claims say what it may read and write, under `root` (`yallapp/<app_id>`):\n\n- `cells/<cell>/<driver_key>`: `{lat, lng, heading, type, at}`, a free online driver, in the 5-letter geohash cell of their position. Any signed-in person of the app reads them; the driver writes their own (every 2 seconds while online and free; removed when they go offline, take a ride or move to another cell, and on disconnect). `type` is the driver's vehicle type ID, `at` milliseconds since 1970. Riders read the cell they are in and the eight around it and drop drivers whose `at` is over a minute old. - `drivers/<driver_key>`: `{lat, lng, heading, at}`, written by the driver every 2 seconds while online; read by the driver and by the rider whose token follows them (claim `follow`). - `rides/<ride_id>`: `{status, driver_key, at}`, written by Yallapp at each stage of the ride; read by its rider (claim `ride`) and its driver.\n\nWithout a live database (`live` null), the app asks `GET /taxi/nearby` and `GET /me/rides/{ride_id}` every `nearby_every_seconds`. The driver's app also sends `PUT /driver/location` as in the Driver tag: rides are offered from those positions.",
       "endpoints": [
         {
+          "id": "createTaxiLiveToken",
           "method": "POST",
           "path": "/taxi/live-token",
           "summary": "A token to sign in to the live database",
@@ -2015,6 +2277,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listNearbyTaxis",
           "method": "GET",
           "path": "/taxi/nearby",
           "summary": "The free taxis around a place",
@@ -2022,6 +2285,7 @@
           "access": "optional"
         },
         {
+          "id": "searchTaxiPlaces",
           "method": "GET",
           "path": "/taxi/places",
           "summary": "Places for where to",
@@ -2029,6 +2293,7 @@
           "access": "optional"
         },
         {
+          "id": "getTaxiPlace",
           "method": "GET",
           "path": "/taxi/places/{place_id}",
           "summary": "A place's position",
@@ -2036,6 +2301,7 @@
           "access": "optional"
         },
         {
+          "id": "getTaxiRoute",
           "method": "POST",
           "path": "/taxi/route",
           "summary": "The route between two places",
@@ -2049,6 +2315,7 @@
       "description": "Roadmap 112. Place search and routes on the map an app draws, through Yallapp, for ride, taxi, delivery and food apps: the company's own map (`TaxiConfig.map`, set on Maps & live) or, for apps without one, the platform's (ride hailing apps' `TaxiConfig.map`, `DeliveryConfig.map`, `FoodConfig.map`). `search` and `routes` on those say whether `GET /maps/places` and `POST /maps/route` work; without them the app chooses places by the phone's position, a maps link or on the map, and draws a straight line.\n\nRoadmap 112.6. With the platform's MapTiler tiles (or a company's) and no search server, the search is MapTiler's geocoding with the tiles' key, from Yallapp's servers. `GET /maps/address` names the place at the phone's position, for \"My location\", wherever `search` is true.",
       "endpoints": [
         {
+          "id": "searchMapPlaces",
           "method": "GET",
           "path": "/maps/places",
           "summary": "Places by name",
@@ -2056,6 +2323,7 @@
           "access": "optional"
         },
         {
+          "id": "getMapAddress",
           "method": "GET",
           "path": "/maps/address",
           "summary": "The address at a position",
@@ -2063,6 +2331,7 @@
           "access": "optional"
         },
         {
+          "id": "getMapPlace",
           "method": "GET",
           "path": "/maps/places/{place_id}",
           "summary": "A place's position",
@@ -2070,6 +2339,7 @@
           "access": "optional"
         },
         {
+          "id": "getMapRoute",
           "method": "POST",
           "path": "/maps/route",
           "summary": "The route between two places",
@@ -2083,6 +2353,7 @@
       "description": "Roadmap 105.3. Academies with many teachers, on Yallapp's hosted API (`Config.instructors`). Each course may belong to one of the academy's teachers (`CourseSummary.instructor.id` is the teacher's ID; 0 for a course of the academy itself). Students browse the teachers, open a teacher's page with their courses and reviews, follow a teacher (a push when a new course of theirs is published) and rate a teacher once they are a student in one of their courses. When the academy lets people apply (`InstructorsConfig.applications`), a signed-in person can apply to teach and waits for the academy's answer. Teachers' shares are the academy's: Yallapp sets none.",
       "endpoints": [
         {
+          "id": "listTeachers",
           "method": "GET",
           "path": "/teachers",
           "summary": "The academy's teachers",
@@ -2090,6 +2361,7 @@
           "access": "optional"
         },
         {
+          "id": "getTeacher",
           "method": "GET",
           "path": "/teachers/{teacher_id}",
           "summary": "A teacher's page",
@@ -2097,6 +2369,7 @@
           "access": "optional"
         },
         {
+          "id": "followTeacher",
           "method": "PUT",
           "path": "/teachers/{teacher_id}/follow",
           "summary": "Follow a teacher",
@@ -2104,6 +2377,7 @@
           "access": "signed-in"
         },
         {
+          "id": "unfollowTeacher",
           "method": "DELETE",
           "path": "/teachers/{teacher_id}/follow",
           "summary": "Stop following a teacher",
@@ -2111,6 +2385,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listTeacherReviews",
           "method": "GET",
           "path": "/teachers/{teacher_id}/reviews",
           "summary": "Students' reviews of a teacher",
@@ -2118,6 +2393,7 @@
           "access": "optional"
         },
         {
+          "id": "saveTeacherReview",
           "method": "PUT",
           "path": "/teachers/{teacher_id}/reviews/mine",
           "summary": "Rate a teacher",
@@ -2125,6 +2401,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getTeacherApplication",
           "method": "GET",
           "path": "/teachers/application",
           "summary": "The signed-in person's application to teach",
@@ -2132,6 +2409,7 @@
           "access": "signed-in"
         },
         {
+          "id": "applyToTeach",
           "method": "POST",
           "path": "/teachers/application",
           "summary": "Apply to teach",
@@ -2145,6 +2423,7 @@
       "description": "Roadmap 105.3. The teacher's screens. A teacher is a person the academy added on the dashboard's Teachers page by mobile number (or by email, for apps that sign in by email only), or whose application it approved; whoever signs in with that number is that teacher (`User.roles` has `teacher`). Every endpoint here answers `not_teacher` (403) to anyone else, and to teachers the academy suspended. A teacher makes courses (title, description, price, level), adds sections and lessons (a video or a PDF sent from the phone, or a video address) and sends a course for review; the academy publishes it or sends it back with a note. Lessons added to a published course are live at once. A teacher answers their students' questions through `POST /questions/{question_id}/answers` (the answer's author has `instructor` true) and sees what their courses sold and their share.",
       "endpoints": [
         {
+          "id": "getTeacherMe",
           "method": "GET",
           "path": "/teacher/me",
           "summary": "The signed-in teacher",
@@ -2152,6 +2431,7 @@
           "access": "signed-in"
         },
         {
+          "id": "updateTeacherMe",
           "method": "PATCH",
           "path": "/teacher/me",
           "summary": "Change the teacher's bio and subjects",
@@ -2159,6 +2439,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listTeacherCourses",
           "method": "GET",
           "path": "/teacher/courses",
           "summary": "The teacher's courses",
@@ -2166,6 +2447,7 @@
           "access": "signed-in"
         },
         {
+          "id": "createTeacherCourse",
           "method": "POST",
           "path": "/teacher/courses",
           "summary": "Start a course",
@@ -2173,6 +2455,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getTeacherCourse",
           "method": "GET",
           "path": "/teacher/courses/{course_id}",
           "summary": "One of the teacher's courses, with its sections and lessons",
@@ -2180,6 +2463,7 @@
           "access": "signed-in"
         },
         {
+          "id": "updateTeacherCourse",
           "method": "PATCH",
           "path": "/teacher/courses/{course_id}",
           "summary": "Change a draft or returned course",
@@ -2187,6 +2471,7 @@
           "access": "signed-in"
         },
         {
+          "id": "submitTeacherCourse",
           "method": "POST",
           "path": "/teacher/courses/{course_id}/submit",
           "summary": "Send a course for review",
@@ -2194,6 +2479,7 @@
           "access": "signed-in"
         },
         {
+          "id": "addTeacherSection",
           "method": "POST",
           "path": "/teacher/courses/{course_id}/sections",
           "summary": "Add a section to a course",
@@ -2201,6 +2487,7 @@
           "access": "signed-in"
         },
         {
+          "id": "addTeacherLesson",
           "method": "POST",
           "path": "/teacher/courses/{course_id}/lessons",
           "summary": "Add a lesson",
@@ -2208,6 +2495,7 @@
           "access": "signed-in"
         },
         {
+          "id": "deleteTeacherLesson",
           "method": "DELETE",
           "path": "/teacher/courses/{course_id}/lessons/{lesson_id}",
           "summary": "Remove a lesson",
@@ -2215,6 +2503,7 @@
           "access": "signed-in"
         },
         {
+          "id": "startTeacherUpload",
           "method": "POST",
           "path": "/teacher/uploads",
           "summary": "Start sending a lesson's video or PDF",
@@ -2222,6 +2511,7 @@
           "access": "signed-in"
         },
         {
+          "id": "resumeTeacherUpload",
           "method": "POST",
           "path": "/teacher/uploads/{upload_id}/resume",
           "summary": "A fresh link to carry on with an upload",
@@ -2229,6 +2519,7 @@
           "access": "signed-in"
         },
         {
+          "id": "completeTeacherUpload",
           "method": "POST",
           "path": "/teacher/uploads/{upload_id}/complete",
           "summary": "Finish an upload",
@@ -2236,6 +2527,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listTeacherQuestions",
           "method": "GET",
           "path": "/teacher/questions",
           "summary": "Students' questions in the teacher's courses",
@@ -2243,6 +2535,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listTeacherSubmissions",
           "method": "GET",
           "path": "/teacher/submissions",
           "summary": "Assignments handed in on the teacher's courses",
@@ -2250,6 +2543,7 @@
           "access": "signed-in"
         },
         {
+          "id": "gradeTeacherSubmission",
           "method": "PUT",
           "path": "/teacher/submissions/{submission_id}/grade",
           "summary": "Grade an assignment, or send it back for another try",
@@ -2257,6 +2551,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getTeacherEarnings",
           "method": "GET",
           "path": "/teacher/earnings",
           "summary": "What the teacher's courses sold and the teacher's share",
@@ -2270,6 +2565,7 @@
       "description": "Roadmap 105.4. A school's app for its students and their parents, on Yallapp's hosted API. The school adds its students, parents and teachers on the dashboard (by mobile number, or by email for apps that sign in by email only), links each parent to their children, and puts the students in classes. Whoever signs in with a student's number is that student; with a parent's number, that parent (`User.roles` has `student` or `parent`). `GET /school/me` lists whom the person may see: a student themselves, a parent each of their children. Every `/school/students/{student_id}` endpoint answers `not_found` (404) for a student the person may not see, and `not_school_member` (403) to anyone the school didn't add. A student sees their timetable, attendance, homework (and hands it in), grades, upcoming exams and fees; a parent sees the same for each child and pays fees by card through the school's own payment page. Every amount is the school's: Yallapp sets none. 113.8 Everyone sees the school's calendar, the exams' timetable once published and each student's behaviour record. 105.4.7b The store review account (App sign-in's review number or email with its fixed code) is, the first time it signs in, a student of a class of samples, that student's parent and the class's teacher (and a member of staff where the school has staff).",
       "endpoints": [
         {
+          "id": "getSchoolMe",
           "method": "GET",
           "path": "/school/me",
           "summary": "Whom the signed-in person may see at the school",
@@ -2277,6 +2573,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getSchoolMessages",
           "method": "GET",
           "path": "/school/messages",
           "summary": "Messages with teachers, as the school allows",
@@ -2284,6 +2581,7 @@
           "access": "signed-in"
         },
         {
+          "id": "openSchoolConversation",
           "method": "POST",
           "path": "/school/messages/conversations",
           "summary": "Open a conversation with a contact",
@@ -2291,6 +2589,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getStudentTimetable",
           "method": "GET",
           "path": "/school/students/{student_id}/timetable",
           "summary": "The student's class timetable for the week",
@@ -2298,6 +2597,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getStudentAttendance",
           "method": "GET",
           "path": "/school/students/{student_id}/attendance",
           "summary": "The student's attendance over a period",
@@ -2305,6 +2605,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listStudentHomework",
           "method": "GET",
           "path": "/school/students/{student_id}/homework",
           "summary": "The homework of the student's class",
@@ -2312,6 +2613,7 @@
           "access": "signed-in"
         },
         {
+          "id": "submitHomework",
           "method": "PUT",
           "path": "/school/students/{student_id}/homework/{homework_id}/submission",
           "summary": "Hand in homework",
@@ -2319,6 +2621,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getStudentGrades",
           "method": "GET",
           "path": "/school/students/{student_id}/grades",
           "summary": "The student's scores by subject, and the exams coming up",
@@ -2326,6 +2629,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getStudentReportCard",
           "method": "GET",
           "path": "/school/students/{student_id}/report-card",
           "summary": "The student's report card",
@@ -2333,6 +2637,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listStudentSharedReports",
           "method": "GET",
           "path": "/school/students/{student_id}/reports",
           "summary": "The teachers' reports the school shared with the student's parents",
@@ -2340,6 +2645,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listStudentFees",
           "method": "GET",
           "path": "/school/students/{student_id}/fees",
           "summary": "The student's fees, due and paid",
@@ -2347,6 +2653,7 @@
           "access": "signed-in"
         },
         {
+          "id": "payStudentFee",
           "method": "POST",
           "path": "/school/students/{student_id}/fees/{fee_id}/pay",
           "summary": "Pay a fee by card on the school's payment page",
@@ -2354,6 +2661,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getSchoolCalendar",
           "method": "GET",
           "path": "/school/calendar",
           "summary": "The school's calendar for the person",
@@ -2361,6 +2669,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listStudentExams",
           "method": "GET",
           "path": "/school/students/{student_id}/exams",
           "summary": "The student's exams' timetable",
@@ -2368,6 +2677,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getStudentBehaviour",
           "method": "GET",
           "path": "/school/students/{student_id}/behaviour",
           "summary": "The student's behaviour record",
@@ -2375,6 +2685,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listSchoolAnnouncements",
           "method": "GET",
           "path": "/school/announcements",
           "summary": "The school's news for the person",
@@ -2382,6 +2693,7 @@
           "access": "signed-in"
         },
         {
+          "id": "startSchoolUpload",
           "method": "POST",
           "path": "/school/uploads",
           "summary": "Start sending a file for homework",
@@ -2389,6 +2701,7 @@
           "access": "signed-in"
         },
         {
+          "id": "resumeSchoolUpload",
           "method": "POST",
           "path": "/school/uploads/{upload_id}/resume",
           "summary": "A fresh link to carry on with an upload",
@@ -2396,6 +2709,7 @@
           "access": "signed-in"
         },
         {
+          "id": "completeSchoolUpload",
           "method": "POST",
           "path": "/school/uploads/{upload_id}/complete",
           "summary": "Finish an upload",
@@ -2403,6 +2717,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getStudentBus",
           "method": "GET",
           "path": "/school/students/{student_id}/bus",
           "summary": "The student's school bus, live while it runs",
@@ -2410,6 +2725,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listBusCrewRoutes",
           "method": "GET",
           "path": "/school/bus/routes",
           "summary": "The routes the person drives or supervises, with today's trips",
@@ -2417,6 +2733,7 @@
           "access": "signed-in"
         },
         {
+          "id": "startBusRun",
           "method": "POST",
           "path": "/school/bus/routes/{route_id}/runs",
           "summary": "Start the route's morning or afternoon trip today",
@@ -2424,6 +2741,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getBusRun",
           "method": "GET",
           "path": "/school/bus/runs/{run_id}",
           "summary": "A trip as its crew sees it, the stops with their students",
@@ -2431,6 +2749,7 @@
           "access": "signed-in"
         },
         {
+          "id": "sendBusLocation",
           "method": "PUT",
           "path": "/school/bus/runs/{run_id}/location",
           "summary": "The bus's position, from the driver's phone while the trip runs",
@@ -2438,6 +2757,7 @@
           "access": "signed-in"
         },
         {
+          "id": "markBusRider",
           "method": "PUT",
           "path": "/school/bus/runs/{run_id}/riders/{student_id}",
           "summary": "Mark a student on the trip as on the bus, off it, or absent",
@@ -2445,6 +2765,7 @@
           "access": "signed-in"
         },
         {
+          "id": "endBusRun",
           "method": "POST",
           "path": "/school/bus/runs/{run_id}/end",
           "summary": "End the trip",
@@ -2452,6 +2773,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listLibraryBooks",
           "method": "GET",
           "path": "/school/library/books",
           "summary": "The school library's books, searched and by category",
@@ -2459,6 +2781,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getLibraryBook",
           "method": "GET",
           "path": "/school/library/books/{book_id}",
           "summary": "A book, its copies on the shelf, its e-book and the person's holds of it",
@@ -2466,6 +2789,7 @@
           "access": "signed-in"
         },
         {
+          "id": "holdLibraryBook",
           "method": "POST",
           "path": "/school/library/books/{book_id}/hold",
           "summary": "Reserve the book",
@@ -2473,6 +2797,7 @@
           "access": "signed-in"
         },
         {
+          "id": "cancelLibraryHold",
           "method": "DELETE",
           "path": "/school/library/holds/{hold_id}",
           "summary": "Cancel a hold; its copy goes to the next one waiting",
@@ -2480,6 +2805,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listLibraryLoans",
           "method": "GET",
           "path": "/school/library/loans",
           "summary": "The books out now, borrowed before and reserved",
@@ -2493,6 +2819,7 @@
       "description": "Roadmap 105.4. The school's teachers' screens. A teacher is a person the school added as a teacher on the dashboard; whoever signs in with their number is that teacher (`User.roles` has `teacher`). Every endpoint here answers `not_teacher` (403) to anyone else. A teacher sees the classes and subjects they teach and their timetable, takes attendance in a tap (the parents of a student marked absent or late are told), gives homework and marks what was handed in, enters the scores of exams and quizzes, and writes to a class (its students and their parents).",
       "endpoints": [
         {
+          "id": "getClassroomMe",
           "method": "GET",
           "path": "/classroom/me",
           "summary": "The signed-in teacher, their classes and today's lessons",
@@ -2500,6 +2827,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getClassroomTimetable",
           "method": "GET",
           "path": "/classroom/timetable",
           "summary": "The teacher's lessons for the week",
@@ -2507,6 +2835,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listClassStudents",
           "method": "GET",
           "path": "/classroom/classes/{class_id}/students",
           "summary": "The students of a class the teacher teaches",
@@ -2514,6 +2843,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getClassGradebook",
           "method": "GET",
           "path": "/classroom/classes/{class_id}/gradebook",
           "summary": "A class's gradebook",
@@ -2521,6 +2851,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getClassSyllabus",
           "method": "GET",
           "path": "/classroom/classes/{class_id}/syllabus",
           "summary": "The class's progress through the syllabus",
@@ -2528,6 +2859,7 @@
           "access": "signed-in"
         },
         {
+          "id": "markTopicCovered",
           "method": "PUT",
           "path": "/classroom/classes/{class_id}/syllabus/{topic_id}",
           "summary": "Mark a topic covered",
@@ -2535,6 +2867,7 @@
           "access": "signed-in"
         },
         {
+          "id": "unmarkTopicCovered",
           "method": "DELETE",
           "path": "/classroom/classes/{class_id}/syllabus/{topic_id}",
           "summary": "Mark a topic not covered",
@@ -2542,6 +2875,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getClassAttendance",
           "method": "GET",
           "path": "/classroom/classes/{class_id}/attendance",
           "summary": "A class's attendance on a day",
@@ -2549,6 +2883,7 @@
           "access": "signed-in"
         },
         {
+          "id": "takeClassAttendance",
           "method": "PUT",
           "path": "/classroom/classes/{class_id}/attendance",
           "summary": "Take a class's attendance",
@@ -2556,6 +2891,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listClassroomHomework",
           "method": "GET",
           "path": "/classroom/homework",
           "summary": "The homework the teacher gave",
@@ -2563,6 +2899,7 @@
           "access": "signed-in"
         },
         {
+          "id": "giveHomework",
           "method": "POST",
           "path": "/classroom/homework",
           "summary": "Give homework to a class",
@@ -2570,6 +2907,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getClassroomHomework",
           "method": "GET",
           "path": "/classroom/homework/{homework_id}",
           "summary": "Homework with what each student handed in",
@@ -2577,6 +2915,7 @@
           "access": "signed-in"
         },
         {
+          "id": "markHomework",
           "method": "PUT",
           "path": "/classroom/homework/{homework_id}/submissions/{student_id}",
           "summary": "Mark a student's homework",
@@ -2584,6 +2923,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listClassroomAssessments",
           "method": "GET",
           "path": "/classroom/assessments",
           "summary": "The exams, quizzes and assignments the teacher set",
@@ -2591,6 +2931,7 @@
           "access": "signed-in"
         },
         {
+          "id": "addAssessment",
           "method": "POST",
           "path": "/classroom/assessments",
           "summary": "Set an exam, a quiz or an assignment for a class",
@@ -2598,6 +2939,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getAssessmentScores",
           "method": "GET",
           "path": "/classroom/assessments/{assessment_id}/scores",
           "summary": "Every student of the class with their score",
@@ -2605,6 +2947,7 @@
           "access": "signed-in"
         },
         {
+          "id": "enterAssessmentScores",
           "method": "PUT",
           "path": "/classroom/assessments/{assessment_id}/scores",
           "summary": "Enter scores",
@@ -2612,6 +2955,7 @@
           "access": "signed-in"
         },
         {
+          "id": "messageClass",
           "method": "POST",
           "path": "/classroom/classes/{class_id}/messages",
           "summary": "Write to a whole class at once",
@@ -2619,6 +2963,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listClassroomExams",
           "method": "GET",
           "path": "/classroom/exams",
           "summary": "The exams of the teacher's classes",
@@ -2626,6 +2971,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listBehaviourCategories",
           "method": "GET",
           "path": "/classroom/behaviour/categories",
           "summary": "The school's behaviour categories",
@@ -2633,6 +2979,7 @@
           "access": "signed-in"
         },
         {
+          "id": "writeBehaviour",
           "method": "POST",
           "path": "/classroom/behaviour",
           "summary": "Write a merit or a note",
@@ -2640,6 +2987,7 @@
           "access": "signed-in"
         },
         {
+          "id": "deleteBehaviour",
           "method": "DELETE",
           "path": "/classroom/behaviour/{note_id}",
           "summary": "Take back a merit or a note",
@@ -2647,6 +2995,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getClassBehaviour",
           "method": "GET",
           "path": "/classroom/classes/{class_id}/behaviour",
           "summary": "A class's behaviour",
@@ -2654,6 +3003,7 @@
           "access": "signed-in"
         },
         {
+          "id": "postClassAnnouncement",
           "method": "POST",
           "path": "/classroom/announcements",
           "summary": "Write to a class",
@@ -2661,6 +3011,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listReportTemplates",
           "method": "GET",
           "path": "/classroom/report-templates",
           "summary": "The school's report templates",
@@ -2668,6 +3019,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listTeacherReports",
           "method": "GET",
           "path": "/classroom/reports",
           "summary": "The teacher's reports",
@@ -2675,6 +3027,7 @@
           "access": "signed-in"
         },
         {
+          "id": "createTeacherReport",
           "method": "POST",
           "path": "/classroom/reports",
           "summary": "Start a report (a draft)",
@@ -2682,6 +3035,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getTeacherReport",
           "method": "GET",
           "path": "/classroom/reports/{report_id}",
           "summary": "One of the teacher's reports, with the school's comments",
@@ -2689,6 +3043,7 @@
           "access": "signed-in"
         },
         {
+          "id": "updateTeacherReport",
           "method": "PUT",
           "path": "/classroom/reports/{report_id}",
           "summary": "Change a draft, or a report sent back",
@@ -2696,6 +3051,7 @@
           "access": "signed-in"
         },
         {
+          "id": "deleteTeacherReport",
           "method": "DELETE",
           "path": "/classroom/reports/{report_id}",
           "summary": "Delete a draft",
@@ -2703,6 +3059,7 @@
           "access": "signed-in"
         },
         {
+          "id": "sendTeacherReport",
           "method": "POST",
           "path": "/classroom/reports/{report_id}/send",
           "summary": "Send a report to the school",
@@ -2716,6 +3073,7 @@
       "description": "Roadmap 113.2. Students, teachers and staff check in and out at the school from the app: with the gate's code (a QR code and its six digits on the school's Gate screen, new every 30 seconds and signed by the platform, so an old or made-up code fails; nothing secret is in the app), inside the school's area (the phone's `lat` and `lng` against the school's place and radius), either one, or both at once, as the school chooses (`methods`). Checking in after the school's `late_from` is late; checking out before `early_before` is leaving early. A teacher checks in as a teacher, a member of staff as staff, a student as a student (with the school's student times); a parent doesn't check in (`not_checkin_member`) and follows each child's days with `GET /school/students/{student_id}/checkins`, and is pushed (`school_checkin`) when the school wants. The school's office corrects a day in the dashboard with a reason, kept on the day (`corrections`). The teacher's class register (`/classroom/classes/{class_id}/attendance`) stays apart.",
       "endpoints": [
         {
+          "id": "getStudentCheckins",
           "method": "GET",
           "path": "/school/students/{student_id}/checkins",
           "summary": "A student's month at the gate, for them and their parents",
@@ -2723,6 +3081,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getCheckinToday",
           "method": "GET",
           "path": "/school/checkin",
           "summary": "Today at the gate for the signed-in student, teacher or member of staff",
@@ -2730,6 +3089,7 @@
           "access": "signed-in"
         },
         {
+          "id": "checkInOrOut",
           "method": "POST",
           "path": "/school/checkin",
           "summary": "Check in or out",
@@ -2737,6 +3097,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getCheckinHistory",
           "method": "GET",
           "path": "/school/checkin/history",
           "summary": "The signed-in person's month at the gate",
@@ -2750,6 +3111,7 @@
       "description": "Roadmap 113.3. Everyone who works at the school, teachers and staff (`User.roles` has `teacher` or `staff`); every endpoint here answers `not_staff` (403) to anyone else. Their job, department, working days and hours and duties as the school set them, their leave requests (sick, annual or other, with a note and a photo or PDF of a document sent with `/school/uploads`), approved or refused by the school in the dashboard with a note (`school_leave`), and the staff's own news, which students and parents never see (`school_staff`).\n\nRoadmap 113.12. Their own payslips once the school made them final (the base, allowances, bonuses, deductions, advances taken back, the net and the payments the school wrote down) with each one's PDF from a signed link that lasts 15 minutes, and their advances still being taken back. Salaries are recorded by hand: nothing here moves money, and no one sees another person's payslips.",
       "endpoints": [
         {
+          "id": "getStaffMe",
           "method": "GET",
           "path": "/staff/me",
           "summary": "The signed-in teacher or member of staff at work",
@@ -2757,6 +3119,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listLeaveRequests",
           "method": "GET",
           "path": "/staff/leave",
           "summary": "The person's leave requests",
@@ -2764,6 +3127,7 @@
           "access": "signed-in"
         },
         {
+          "id": "requestLeave",
           "method": "POST",
           "path": "/staff/leave",
           "summary": "Ask for leave",
@@ -2771,6 +3135,7 @@
           "access": "signed-in"
         },
         {
+          "id": "withdrawLeaveRequest",
           "method": "DELETE",
           "path": "/staff/leave/{leave_id}",
           "summary": "Withdraw a leave request the school hasn't answered",
@@ -2778,6 +3143,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listStaffAnnouncements",
           "method": "GET",
           "path": "/staff/announcements",
           "summary": "The staff's own news",
@@ -2785,6 +3151,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listPayslips",
           "method": "GET",
           "path": "/staff/payslips",
           "summary": "The person's own payslips",
@@ -2792,6 +3159,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getPayslip",
           "method": "GET",
           "path": "/staff/payslips/{payslip_id}",
           "summary": "One of the person's payslips, with a new PDF link",
@@ -2805,6 +3173,7 @@
       "description": "Roadmap 113.4. The parent's area: an app's Parent tab, for the school's parents only (`User.roles` and `SchoolMe.roles` have `parent`); every endpoint here answers `not_parent` (403) to anyone else, a student, a teacher or a member of staff without children at the school, and `not_found` (404) for a child who isn't theirs. One account for all their children (`GET /parent/me`), each child's day at a glance (checked in and out, today's lessons, homework due, the latest grades, behaviour, the bus, library books, the reports the school shared, fees, slips to answer, an excuse, who picks the child up and the next days on the calendar), the permission slips the school sends a class, a grade or the whole school (signed yes or no with the parent's name by the due date; `school_slip` when one comes and the day before it is due), excuses for an absence (a day or several, a reason and a photo or PDF sent with `/school/uploads`; accepted or declined by the school, `school_excuse`; an accepted one makes those days `excused` in the attendance and at the gate), and who may pick the child up (name, relation, phone and a photo sent with `/school/uploads`) with a one-day note (\"today X picks up\") the school sees on the day's board. Fees, the reports, the calendar and messages stay on their School endpoints.",
       "endpoints": [
         {
+          "id": "getParentMe",
           "method": "GET",
           "path": "/parent/me",
           "summary": "The signed-in parent and their children",
@@ -2812,6 +3181,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getChildDay",
           "method": "GET",
           "path": "/parent/children/{student_id}/day",
           "summary": "A child's day at a glance",
@@ -2819,6 +3189,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listPermissionSlips",
           "method": "GET",
           "path": "/parent/slips",
           "summary": "The permission slips for the parent's children",
@@ -2826,6 +3197,7 @@
           "access": "signed-in"
         },
         {
+          "id": "answerPermissionSlip",
           "method": "POST",
           "path": "/parent/slips/{slip_id}/answers",
           "summary": "Sign a slip for a child, yes or no",
@@ -2833,6 +3205,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listAbsenceExcuses",
           "method": "GET",
           "path": "/parent/children/{student_id}/excuses",
           "summary": "The excuses sent for a child",
@@ -2840,6 +3213,7 @@
           "access": "signed-in"
         },
         {
+          "id": "sendAbsenceExcuse",
           "method": "POST",
           "path": "/parent/children/{student_id}/excuses",
           "summary": "Excuse a child's absence",
@@ -2847,6 +3221,7 @@
           "access": "signed-in"
         },
         {
+          "id": "withdrawAbsenceExcuse",
           "method": "DELETE",
           "path": "/parent/excuses/{excuse_id}",
           "summary": "Withdraw an excuse the school hasn't answered",
@@ -2854,6 +3229,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getChildPickup",
           "method": "GET",
           "path": "/parent/children/{student_id}/pickup",
           "summary": "Who may pick a child up",
@@ -2861,6 +3237,7 @@
           "access": "signed-in"
         },
         {
+          "id": "saveChildPickup",
           "method": "PUT",
           "path": "/parent/children/{student_id}/pickup",
           "summary": "Change who may pick a child up",
@@ -2868,6 +3245,7 @@
           "access": "signed-in"
         },
         {
+          "id": "savePickupNote",
           "method": "PUT",
           "path": "/parent/children/{student_id}/pickup/note",
           "summary": "Say who picks the child up on a day",
@@ -2875,6 +3253,7 @@
           "access": "signed-in"
         },
         {
+          "id": "deletePickupNote",
           "method": "DELETE",
           "path": "/parent/children/{student_id}/pickup/note",
           "summary": "Take back a day's pick-up note",
@@ -2888,6 +3267,7 @@
       "description": "Roadmap 113.9. Schools in university mode (`SchoolConfig.university`): faculties, departments and programs; each term's sections of the courses with their lecturer, seats and weekly lectures. A student registers for the term in the app while its registration is open (seats left, lectures that don't clash, prerequisites passed, the program's credits per term; a full section takes a waiting list when the university has one), sends the registration to their advisor (a lecturer), who approves it or sends it back; a section is dropped until the term's drop date. Lecturers take each lecture's attendance, give the grades of the university's scale and publish a section's results; the student sees each term's GPA, the cumulative GPA (credit-weighted, the latest attempt of a course counting), the transcript (also as a PDF) and their program's study plan. A parent sees their child's part, read only. Endpoints answer `not_university` (404) when the school isn't a university.",
       "endpoints": [
         {
+          "id": "getUniversityStudent",
           "method": "GET",
           "path": "/school/students/{student_id}/university",
           "summary": "The student's program, advisor, GPA and this term's registration",
@@ -2895,6 +3275,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getUniRegistration",
           "method": "GET",
           "path": "/school/students/{student_id}/university/registration",
           "summary": "The student's registration for a term, and the sections offered",
@@ -2902,6 +3283,7 @@
           "access": "signed-in"
         },
         {
+          "id": "addUniSection",
           "method": "POST",
           "path": "/school/students/{student_id}/university/registration/sections",
           "summary": "Add a section (the student only)",
@@ -2909,6 +3291,7 @@
           "access": "signed-in"
         },
         {
+          "id": "dropUniSection",
           "method": "DELETE",
           "path": "/school/students/{student_id}/university/registration/sections/{section_id}",
           "summary": "Drop a section (the student only)",
@@ -2916,6 +3299,7 @@
           "access": "signed-in"
         },
         {
+          "id": "submitUniRegistration",
           "method": "POST",
           "path": "/school/students/{student_id}/university/registration/submit",
           "summary": "Send the registration to the advisor (the student only)",
@@ -2923,6 +3307,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getUniTimetable",
           "method": "GET",
           "path": "/school/students/{student_id}/university/timetable",
           "summary": "The student's week of lectures in a term",
@@ -2930,6 +3315,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getUniResults",
           "method": "GET",
           "path": "/school/students/{student_id}/university/results",
           "summary": "Results by term, each term's GPA and the cumulative GPA",
@@ -2937,6 +3323,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getUniTranscript",
           "method": "GET",
           "path": "/school/students/{student_id}/university/transcript",
           "summary": "The student's transcript, with its PDF",
@@ -2944,6 +3331,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getUniStudyPlan",
           "method": "GET",
           "path": "/school/students/{student_id}/university/plan",
           "summary": "The program's study plan, done, in progress and left",
@@ -2951,6 +3339,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getLecturerHome",
           "method": "GET",
           "path": "/classroom/university",
           "summary": "A lecturer's sections in a term, and their advisees waiting",
@@ -2958,6 +3347,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getLecturerSection",
           "method": "GET",
           "path": "/classroom/university/sections/{section_id}",
           "summary": "One of the lecturer's sections, its students and their grades",
@@ -2965,6 +3355,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getSectionAttendance",
           "method": "GET",
           "path": "/classroom/university/sections/{section_id}/attendance",
           "summary": "A lecture's attendance (today by default)",
@@ -2972,6 +3363,7 @@
           "access": "signed-in"
         },
         {
+          "id": "saveSectionAttendance",
           "method": "PUT",
           "path": "/classroom/university/sections/{section_id}/attendance",
           "summary": "Save a lecture's attendance",
@@ -2979,6 +3371,7 @@
           "access": "signed-in"
         },
         {
+          "id": "saveSectionGrades",
           "method": "PUT",
           "path": "/classroom/university/sections/{section_id}/grades",
           "summary": "Give the section's grades",
@@ -2986,6 +3379,7 @@
           "access": "signed-in"
         },
         {
+          "id": "publishSectionResults",
           "method": "POST",
           "path": "/classroom/university/sections/{section_id}/publish",
           "summary": "Publish the section's results",
@@ -2993,6 +3387,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listAdvisees",
           "method": "GET",
           "path": "/classroom/university/advisees",
           "summary": "The students the lecturer advises, and their registration for a term",
@@ -3000,6 +3395,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getAdvisee",
           "method": "GET",
           "path": "/classroom/university/advisees/{student_id}",
           "summary": "An advisee's registration for a term",
@@ -3007,6 +3403,7 @@
           "access": "signed-in"
         },
         {
+          "id": "approveAdvisee",
           "method": "POST",
           "path": "/classroom/university/advisees/{student_id}/approve",
           "summary": "Approve an advisee's registration",
@@ -3014,6 +3411,7 @@
           "access": "signed-in"
         },
         {
+          "id": "returnAdvisee",
           "method": "POST",
           "path": "/classroom/university/advisees/{student_id}/return",
           "summary": "Send an advisee's registration back, with a note",
@@ -3027,6 +3425,7 @@
       "description": "Services, staff, free times and appointments, for Bookings apps. The plugin reads them from the site's booking plugin (Amelia, BookingPress or LatePoint); the booking plugin's own rules decide the free times and whether a new appointment is approved or waits for the business. Appointments are paid at the business.",
       "endpoints": [
         {
+          "id": "getBookingsHome",
           "method": "GET",
           "path": "/bookings/home",
           "summary": "Get the bookings home screen sections",
@@ -3034,6 +3433,7 @@
           "access": "optional"
         },
         {
+          "id": "listServiceCategories",
           "method": "GET",
           "path": "/bookings/categories",
           "summary": "List service categories",
@@ -3041,6 +3441,7 @@
           "access": "public"
         },
         {
+          "id": "listServices",
           "method": "GET",
           "path": "/bookings/services",
           "summary": "List services",
@@ -3048,6 +3449,7 @@
           "access": "public"
         },
         {
+          "id": "getService",
           "method": "GET",
           "path": "/bookings/services/{service_id}",
           "summary": "Get a service and the staff who provide it",
@@ -3055,6 +3457,7 @@
           "access": "public"
         },
         {
+          "id": "getAvailability",
           "method": "GET",
           "path": "/bookings/availability",
           "summary": "Free times for a service",
@@ -3062,6 +3465,7 @@
           "access": "optional"
         },
         {
+          "id": "bookAppointment",
           "method": "POST",
           "path": "/bookings/appointments",
           "summary": "Book an appointment",
@@ -3069,6 +3473,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listMyAppointments",
           "method": "GET",
           "path": "/me/appointments",
           "summary": "List the customer's appointments",
@@ -3076,6 +3481,7 @@
           "access": "signed-in"
         },
         {
+          "id": "getMyAppointment",
           "method": "GET",
           "path": "/me/appointments/{appointment_id}",
           "summary": "Get one of the customer's appointments",
@@ -3083,6 +3489,7 @@
           "access": "signed-in"
         },
         {
+          "id": "cancelMyAppointment",
           "method": "POST",
           "path": "/me/appointments/{appointment_id}/cancel",
           "summary": "Cancel one of the customer's appointments",
@@ -3096,6 +3503,7 @@
       "description": "Group classes and memberships, for gyms, studios and coaches (Bookings apps; the hosted API only for now). Classes come from the business's weekly timetable; each has a capacity, and a spot is booked only while one is left. When `bookings.classes.membership_required` is true, booking needs an active membership, and a plan with credits uses one per class (given back when the customer cancels in time). Memberships are paid on a web page outside the app, on Android and iOS alike: they are for a service used in person (App Store Review Guideline 3.1.3(e)).",
       "endpoints": [
         {
+          "id": "listClasses",
           "method": "GET",
           "path": "/bookings/classes",
           "summary": "List classes on the timetable",
@@ -3103,6 +3511,7 @@
           "access": "optional"
         },
         {
+          "id": "bookClass",
           "method": "POST",
           "path": "/bookings/classes/{class_id}/book",
           "summary": "Book a spot in a class",
@@ -3110,6 +3519,7 @@
           "access": "signed-in"
         },
         {
+          "id": "cancelClass",
           "method": "POST",
           "path": "/bookings/classes/{class_id}/cancel",
           "summary": "Cancel the customer's spot in a class",
@@ -3117,6 +3527,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listMembershipPlans",
           "method": "GET",
           "path": "/memberships/plans",
           "summary": "List the membership plans on sale",
@@ -3124,6 +3535,7 @@
           "access": "optional"
         },
         {
+          "id": "createMembershipCheckoutLink",
           "method": "POST",
           "path": "/memberships/checkout-link",
           "summary": "Get a payment page link for a membership",
@@ -3131,6 +3543,7 @@
           "access": "signed-in"
         },
         {
+          "id": "listMyMemberships",
           "method": "GET",
           "path": "/me/memberships",
           "summary": "List the customer's memberships",
@@ -3144,6 +3557,7 @@
       "description": "Calls from the Yallapp platform to a client's WordPress site (roadmap 31), never from the app. Only the Yallapp plugin serves them; the hosted API and a client's own API don't.",
       "endpoints": [
         {
+          "id": "notifyChat",
           "method": "POST",
           "path": "/chat/notify",
           "summary": "Push a new chat message to the site's app users",
@@ -3151,6 +3565,7 @@
           "access": "public"
         },
         {
+          "id": "sendCampaign",
           "method": "POST",
           "path": "/campaigns/send",
           "summary": "Send a campaign from the Yallapp dashboard to the app's users",
@@ -3158,6 +3573,7 @@
           "access": "public"
         },
         {
+          "id": "storeAccess",
           "method": "POST",
           "path": "/billing/access",
           "summary": "Give or take access bought through a store",
@@ -3165,6 +3581,7 @@
           "access": "public"
         },
         {
+          "id": "storePaidOrder",
           "method": "POST",
           "path": "/store/paid-orders",
           "summary": "Price, then create, an order paid inside the app",
@@ -3172,6 +3589,7 @@
           "access": "public"
         },
         {
+          "id": "refreshLicense",
           "method": "POST",
           "path": "/license/refresh",
           "summary": "Check the license now",
@@ -3185,6 +3603,7 @@
       "description": "Links that open the app (roadmap 46): Android App Links and iOS Universal Links. A shared course, product, service, listing, article, event, campaign or page is a link `<base>/<kind>/<id>`. It opens that screen in the app when the app is installed, and the website otherwise.\n\n- On Yallapp's link domain, for every app: `<base>` is `https://yallapp.com.tr/a/<app_id>`. Without the app, that address shows a page in the app's branding with its store links; for a WordPress app it sends the visitor on to the site's own link. - On a WordPress site with the Yallapp plugin: `<base>` is `<site>/a` (`Config.links.share_base_url`). Without the app, the plugin sends the visitor to the item's own page on the site (its permalink), or to the home page when the item has none or isn't public.\n\n| Kind | Link | Opens in the app | `id` | |---|---|---|---| | `course` | `<base>/course/12` | the course (Academy) | a number | | `product` | `<base>/product/12` | the product (Store) | a number | | `service` | `<base>/service/12` | the service (Bookings) | a number | | `listing` | `<base>/listing/12` | the listing (Real estate) | a number | | `article` | `<base>/article/431` | the article (News & blog) | letters, digits, `-` and `_` | | `event` | `<base>/event/12` | the event (Events & tickets) | a number | | `campaign` | `<base>/campaign/12` | the campaign (Charity & donations) | a number | | `page` | `<base>/page/offers` | a page built in the dashboard | its slug |\n\nThe same table, with examples, is `docs/api/app-links.json`; the app, the platform and the plugin follow it. A link of a kind the app type doesn't have, or that doesn't match, opens the app's home.\n\nThe phone checks that the domain trusts the app with two files the domain serves at its root, as JSON (`application/json`), without a redirect: `/.well-known/assetlinks.json` (Android: the package name and the SHA-256 fingerprints of the Play App Signing key and the upload key) and `/.well-known/apple-app-site-association` (iOS: `<Team ID>.<bundle ID>` with the paths `/a/*`, or `/a/<app_id>/*` on Yallapp's domain). The plugin builds them from its license status (`LicenseStatus.app_links` in `docs/api/platform.yaml`). Push notifications and notifications in the inbox may carry a `link` in the same format.\n\n**The site's own pages** (roadmap 48). On a WordPress site, the plugin also lists in `apple-app-site-association` the paths of the site's own pages for what the app shows: courses and lessons, products and product categories, posts, and the pages with a booking plugin's booking form, as the site's permalinks make them. It leaves out, before them, what must stay on the website: `wp-admin`, `wp-login.php`, the REST API, feeds, `xmlrpc.php`, `wp-content` and `wp-includes`, the cart, checkout, account and payment pages of WooCommerce and the course plugins, and addresses with `add-to-cart`, `wc-api`, `rest_route` or `preview` in their query. Android's App Links have no exclusions, and the app's intent filters are fixed when it's built: the plugin reports the permalink bases that start with a fixed folder (`/courses/`, `/product/`, `/product-category/`, `/blog/`) with its license check (`SiteInfo.link_paths`), and the next build lists them. Posts whose permalinks start at the root of the site (`/%postname%/`) open the app on iPhone only.\n\nThe app asks `GET /links/resolve` what a page of the site is. When the answer is an item it shows, it opens that screen; otherwise (`kind` null, an error, an older plugin) it opens the address in its own in-app browser, which never hands the address back to the app, so a link never loops. A site in a folder (`example.com/learn`) can't serve the two files at its domain's root: the plugin serves them at `<site>/.well-known/…` too, for the domain's own server to copy, and until it does only Yallapp's links open the app.",
       "endpoints": [
         {
+          "id": "resolveLink",
           "method": "GET",
           "path": "/links/resolve",
           "summary": "What a page of the site is in the app",
@@ -3198,6 +3617,7 @@
       "description": "Crash reports (roadmap 46). Served by Yallapp for every app, at `https://yallapp.com.tr/api/app/{app_id}`, also when the app's content comes from WordPress or an own API: the app sends its crashes to Yallapp, never to the site. Off when `Config.app.crash_reports` is false.",
       "endpoints": [
         {
+          "id": "sendCrashReports",
           "method": "POST",
           "path": "/crashes",
           "summary": "Send crash reports",

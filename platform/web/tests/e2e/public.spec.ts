@@ -688,6 +688,27 @@ test("the documentation's menu finds and opens articles", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Download openapi.yaml" })).toHaveAttribute("href", "/developers/openapi.yaml");
 });
 
+// 231 The API reference reads in Arabic and Turkish (src/content/api-reference.i18n); paths, anchors and code stay as they are.
+for (const [lang, summary, group, groups] of [
+  ["ar", "جلب إعدادات التطبيق", "تسجيل الدخول", "مجموعات نقاط الاتصال"],
+  ["tr", "Uygulama yapılandırmasını al", "Kimlik doğrulama", "Uç nokta grupları"],
+] as const) {
+  test(`the API reference in ${lang}: summaries and groups translated, the paths in English`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    const response = await page.goto(`/${lang}/developers`);
+    expect(response?.status()).toBe(200);
+    await expect(page.getByText(summary, { exact: true })).toBeVisible();
+    await expect(page.getByText("Get app configuration", { exact: true })).toHaveCount(0);
+    await expect(page.getByText("/auth/otp/verify", { exact: true })).toHaveAttribute("dir", "ltr");
+    const link = page.getByRole("navigation", { name: groups }).getByRole("link", { name: group, exact: true });
+    await expect(link).toHaveAttribute("href", "#auth");
+    await link.click();
+    await expect(page).toHaveURL(/#auth$/);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+}
+
 test("every documentation article fits a 360 px phone", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   for (const article of DOCS) {

@@ -38,7 +38,7 @@ Panelinizin her sayfasında ekibimizle WhatsApp'ı açan bir **Destek** bağlant
   },
   "create-account": {
     title: "Hesabınızı oluşturun",
-    description: "Kaydolun, hesabınızı etkinleştirin, paketinizi kartla ödeyin ve panelinize giriş yapın.",
+    description: "Kaydolun, hemen başlayın, her uygulama için bir paket seçin ve panelinize giriş yapın.",
     body: `Yallapp hesabınız, uygulamalarınızı kurduğunuz, derlediğiniz ve yönettiğiniz yerdir. Oluşturmak bir dakika sürer.
 
 ## Başlamadan önce
@@ -50,18 +50,17 @@ Panelinizin her sayfasında ekibimizle WhatsApp'ı açan bir **Destek** bağlant
 
 [Hesap oluşturun](/sign-up) sayfasını açın ve adınızı soyadınızı, e-postanızı, WhatsApp numaranızı ve en az 10 karakterli bir şifre girin. Web sitesi isteğe bağlıdır: uygulamalar Shopify ve diğer platformlardan ya da hiç web sitesi olmadan da oluşturulabilir. Şartları kabul ettiğinizi ve işletmeniz için kaydolduğunuzu onaylayıp **Hesap oluştur**'u seçin.
 
-## Hesabınızı etkinleştirin
+## Hesabınız hemen etkin
 
-Yeni hesaplar etkinleştirilmeyi bekler. Bekleme sayfasında şunları yapabilirsiniz:
+Beklenecek bir şey yok: **Hesap oluştur**'un hemen ardından **İşletmeniz ne yapıyor?** sayfasında ne yapacağınızı seçersiniz: önce gerçek demolarımızla Yallapp Studio'nun uygulama türleri gelir, uygulama düzenleyicisinin türleri ise **Diğer uygulama türleri** altındadır. Paket seçmeden önce uygulamanızı tasarlayıp deneyebilirsiniz.
 
-- Fiyatlar gösterildiğinde **kartla ödeyin**: paketinizi seçin, fatura şehrinizi ve adresinizi, varsa kupon kodunuzu girin. Ödeme sağlayıcımız Kashier'in güvenli sayfasında Mısır lirasıyla ödersiniz (Mısır dışında fiyat ABD doları olarak gösterilir ve tutarı bankanız dönüştürür); ödeme onaylanır onaylanmaz hesabınız etkinleşir.
-- Paketinizi ekibimizle ayarlamak için **WhatsApp'tan bize yazın**. Ödeme onaylandığında hesabınızı etkinleştiririz.
+## Her uygulama için bir paket seçin
 
-Hesabınız etkinleştiğinde size e-posta göndeririz.
+Her uygulamanın kendi paketi vardır; derlenmesi ve çalışması için gerekir. Uygulamanın **Paket** sayfasında kartla ödeyin (WordPress sitesindeki uygulamalar için **Lisans ve eklenti**) ya da ekibimizle ayarlamak için WhatsApp'tan bize yazın. Bkz. [Paketler, faturalama ve kuponlar](/docs/plans-and-billing).
 
 ## Panelinize giriş yapın
 
-E-postanız ve şifrenizle [giriş yapın](/sign-in). İlk seferde ne yapacağınızı seçersiniz: önce Yallapp Studio'nun uygulama türleri gelir, uygulama düzenleyicisinin türleri ise onların altında, **Diğer uygulama türleri** bölümündedir. Ardından kurulum adımları gelir. Şifrenizi mi unuttunuz? Giriş sayfasında **Şifrenizi mi unuttunuz?** seçeneğini seçin; yeni bir şifre belirlemeniz için size bir bağlantı gönderelim.
+E-postanız ve şifrenizle [giriş yapın](/sign-in). Henüz bir uygulamanız yoksa **İşletmeniz ne yapıyor?** sayfasına dönersiniz: önce Yallapp Studio'nun uygulama türleri gelir, uygulama düzenleyicisinin türleri ise onların altında, **Diğer uygulama türleri** bölümündedir. Uygulamanız varsa paneliniz açılır. Şifrenizi mi unuttunuz? Giriş sayfasında **Şifrenizi mi unuttunuz?** seçeneğini seçin; yeni bir şifre belirlemeniz için size bir bağlantı gönderelim.
 `,
   },
   "app-types": {
