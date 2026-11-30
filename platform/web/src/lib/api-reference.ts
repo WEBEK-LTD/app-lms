@@ -7,6 +7,8 @@
  */
 
 export interface ApiEndpoint {
+  /** The contract's operationId: the key of the endpoint's translations. */
+  id: string;
   method: string;
   path: string;
   summary: string;
@@ -65,6 +67,7 @@ export function buildApiReference(contract: unknown): ApiReference {
       if (!tag) continue;
       const description = tidy(str(operation.description));
       tag.endpoints.push({
+        id: str(operation.operationId),
         method: method.toUpperCase(),
         path,
         summary: str(operation.summary),
@@ -82,6 +85,7 @@ export function buildApiReference(contract: unknown): ApiReference {
       if (!tag) continue;
       const description = tidy(str(operation.description));
       tag.endpoints.push({
+        id: str(operation.operationId),
         method: method.toUpperCase(),
         path: str(operation["x-path"]) || name,
         summary: str(operation.summary),
@@ -91,4 +95,53 @@ export function buildApiReference(contract: unknown): ApiReference {
     }
   }
   return { title: str(info.title), version: str(info.version), tags: tags.filter((t) => t.endpoints.length > 0) };
+}
+
+// ------------------------------------------------------------ translations
+
+/**
+ * The reference in Arabic and Turkish: src/content/api-reference.i18n/{ar,tr}.json,
+ * a group's name and description by its English name, an endpoint's
+ * summary and description by its operationId. Each keeps `source`, a hash
+ * of the English it was translated from, so a changed English text is
+ * translated again (tests/unit/api-reference-i18n.test.ts fails until it is).
+ * Paths, methods, code and field names stay as they are.
+ */
+export interface ApiTranslation {
+  tags: Record<string, { name: string; description: string; source: string }>;
+  endpoints: Record<string, { summary: string; description: string | null; source: string }>;
+}
+
+/** FNV-1a of the English text, 8 hex digits: enough to notice it changed. */
+export function apiSourceHash(...parts: (string | null)[]): string {
+  let h = 0x811c9dc5;
+  for (const ch of parts.map((p) => p ?? "").join("\u0000")) {
+    h ^= ch.codePointAt(0)!;
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(16).padStart(8, "0");
+}
+
+/** The reference with a language's texts where they are translated (English otherwise). */
+export function localizeApiReference(reference: ApiReference, translation: ApiTranslation | null): ApiReference {
+  if (!translation) return reference;
+  return {
+    ...reference,
+    tags: reference.tags.map((tag) => {
+      const t = translation.tags[tag.name];
+      return {
+        ...tag,
+        description: t?.description ?? tag.description,
+        endpoints: tag.endpoints.map((e) => {
+          const x = translation.endpoints[e.id];
+          return x ? { ...e, summary: x.summary, description: x.description } : e;
+        }),
+      };
+    }),
+  };
+}
+
+/** A group's name in the language (its English name otherwise; anchors keep the English). */
+export function apiTagName(translation: ApiTranslation | null, name: string): string {
+  return translation?.tags[name]?.name ?? name;
 }
