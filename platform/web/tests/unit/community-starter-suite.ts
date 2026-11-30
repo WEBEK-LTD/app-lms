@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { STARTER_COURSES, STARTER_QUESTIONS, STARTER_TUTORIALS } from "@/content/community-starter";
 import type { CommunityDeps } from "@/lib/community/api/http";
 import { api, joinWithEmail, makeYallappStaff, testCommunity } from "./community-support";
@@ -45,7 +45,11 @@ const describeStarter = () => describe("starter content", () => {
     expect(preview.body).toMatchObject({ created: TOTAL, updated: 0, unchanged: 0 });
     expect(preview.body.items[0]).toMatchObject({ key: expect.stringMatching(/^q:/), kind: "question", lang: "en", action: "create" });
 
+    // The import reads its content from the code and writes the database: no HTTP request, to the site itself or elsewhere.
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
     const first = await api<Json>(c, "POST", "/admin/starter/import", { token: admin.token });
+    expect(fetchSpy).not.toHaveBeenCalled();
+    fetchSpy.mockRestore();
     expect(first.status, JSON.stringify(first.body)).toBe(200);
     expect(first.body).toMatchObject({ created: TOTAL, updated: 0 });
 

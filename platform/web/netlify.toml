@@ -31,3 +31,26 @@
 # it lives.
 [functions]
   directory = "netlify/functions"
+
+# Load protection (README › "Load protection"): the site's own pictures under
+# public/ may be kept a week by browsers and by the reverse proxy's cache on
+# host.webek.org, so a page full of screenshots doesn't send every request on
+# to Netlify. Their names aren't hashed, so not a year: a new shot shows
+# within a week (or at once after the proxy's cache is cleared). /_next/static
+# already has public, max-age=31536000, immutable from Next.js.
+[[headers]]
+  for = "/brand/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+[[headers]]
+  for = "/screens/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+[[headers]]
+  for = "/demo-screens/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+[[headers]]
+  for = "/community/starter/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"

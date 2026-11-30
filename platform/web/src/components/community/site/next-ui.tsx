@@ -133,7 +133,7 @@ function Media({ post }: { post: Post }) {
     <div className={`cm-media n${Math.min(photos.length, 4)}`}>
       {photos.slice(0, 4).map((m, i) => (
         <a key={m.url} href={m.url} target="_blank" rel="noopener" className="ph">
-          <img src={m.url} alt="" loading="lazy" />
+          <img src={m.url} alt="" loading="lazy" decoding="async" />
           {i === 3 && photos.length > 4 ? <span className="more">+{photos.length - 4}</span> : null}
         </a>
       ))}
@@ -152,7 +152,7 @@ export function PostCard({ post, w, w2, back, full = false }: { post: Post; w: C
       <Media post={post} />
       {post.link_preview ? (
         <a className="cm-lp" href={post.link_preview.url} target="_blank" rel="noopener nofollow ugc">
-          {post.link_preview.image_url ? <img src={post.link_preview.image_url} alt="" loading="lazy" /> : null}
+          {post.link_preview.image_url ? <img src={post.link_preview.image_url} alt="" loading="lazy" decoding="async" /> : null}
           <span>
             <small>{post.link_preview.site_name ?? new URL(post.link_preview.url).hostname}</small>
             <b>{post.link_preview.title}</b>
@@ -174,7 +174,7 @@ export function PostCard({ post, w, w2, back, full = false }: { post: Post; w: C
 export function ShowcaseCard({ item, w2 }: { item: ShowcaseSummary; w2: CmWords2 }) {
   return (
     <Link href={cmLinks.showcaseItem(item.id)} className="cm-sc">
-      <span className="pic">{item.cover_url ? <img src={item.cover_url} alt="" loading="lazy" /> : <span className="ms" aria-hidden="true">apps</span>}</span>
+      <span className="pic">{item.cover_url ? <img src={item.cover_url} alt="" loading="lazy" decoding="async" /> : <span className="ms" aria-hidden="true">apps</span>}</span>
       <span className="txt">
         <b>{item.title}</b>
         <span className="cm-muted">{item.author.name}</span>

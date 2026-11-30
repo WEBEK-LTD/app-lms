@@ -54,7 +54,7 @@ function blocks(list: Block[]): ReactNode {
       case "p": {
         const image = starterImage(b.c);
         // eslint-disable-next-line @next/next/no-img-element
-        if (image) return <figure key={i} className="cm-shot"><img src={image.src} alt={image.alt} loading="lazy" style={{ maxWidth: "100%", height: "auto", borderRadius: 12, border: "1px solid var(--cm-line, #e4ded3)" }} /></figure>;
+        if (image) return <figure key={i} className="cm-shot"><img src={image.src} alt={image.alt} loading="lazy" decoding="async" style={{ maxWidth: "100%", height: "auto", borderRadius: 12, border: "1px solid var(--cm-line, #e4ded3)" }} /></figure>;
         return <p key={i}>{inline(b.c)}</p>;
       }
       case "h":
