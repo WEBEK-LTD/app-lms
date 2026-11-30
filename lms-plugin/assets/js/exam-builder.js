@@ -22,7 +22,8 @@
   function $(sel, el) { return (el || host).querySelector(sel); }
   function $$(sel, el) { return Array.prototype.slice.call((el || host).querySelectorAll(sel)); }
   function clone(o) { return JSON.parse(JSON.stringify(o == null ? null : o)); }
-  function plain(html) { var t = document.createElement('template'); t.innerHTML = String(html == null ? '' : html); return (t.content.textContent || '').replace(/\s+/g, ' ').trim(); }
+  // The text of some HTML, from an inert parsed document: no tag survives and nothing runs.
+  function plain(html) { var doc = new DOMParser().parseFromString(String(html == null ? '' : html), 'text/html'); return ((doc.body && doc.body.textContent) || '').replace(/\s+/g, ' ').trim(); }
   function num(v) { var n = parseFloat(v); return isNaN(n) ? 0 : n; }
   function fmt(n) { n = Math.round(num(n) * 100) / 100; return String(n); }
   var BAD = { __proto__: 1, constructor: 1, prototype: 1 };
@@ -100,7 +101,7 @@
   function catPath(id) { for (var i = 0; i < CATS.length; i++) if (CATS[i].id === +id) return CATS[i].path; return ''; }
   function catOptions(cur, first, counts) {
     return (first ? '<option value="0">' + esc(first) + '</option>' : '') + CATS.map(function (c) {
-      return '<option value="' + c.id + '"' + (+cur === c.id ? ' selected' : '') + '>' + esc(c.path + (counts ? ' (' + treeCount(c.id) + ')' : '')) + '</option>';
+      return '<option value="' + esc(c.id) + '"' + (+cur === c.id ? ' selected' : '') + '>' + esc(c.path + (counts ? ' (' + treeCount(c.id) + ')' : '')) + '</option>';
     }).join('');
   }
   // Questions in a category and all its sub-categories.
@@ -751,7 +752,7 @@
         api('GET', qs).then(function (d) {
           st.rows = d.items || [];
           list.innerHTML = st.rows.length ? st.rows.map(function (r) {
-            return '<label class="ye-bk-row"><input type="checkbox" data-pick="' + r.id + '"' + (st.picked[r.id] ? ' checked' : '') + '><span class="t"><b>' + esc(plain(r.title) || __('Untitled question', 'yalla-lms')) + '</b><span>' + esc([r.label, catPath(r.category_id) || __('No category', 'yalla-lms'), sprintf(/* translators: %s: points */ __('%s pts', 'yalla-lms'), fmt(r.points))].join(' · ')) + '</span></span>' + (r.status === 'draft' ? '<span class="yl-tag">' + esc(__('Draft', 'yalla-lms')) + '</span>' : '') + '</label>';
+            return '<label class="ye-bk-row"><input type="checkbox" data-pick="' + esc(r.id) + '"' + (st.picked[r.id] ? ' checked' : '') + '><span class="t"><b>' + esc(plain(r.title) || __('Untitled question', 'yalla-lms')) + '</b><span>' + esc([r.label, catPath(r.category_id) || __('No category', 'yalla-lms'), sprintf(/* translators: %s: points */ __('%s pts', 'yalla-lms'), fmt(r.points))].join(' · ')) + '</span></span>' + (r.status === 'draft' ? '<span class="yl-tag">' + esc(__('Draft', 'yalla-lms')) + '</span>' : '') + '</label>';
           }).join('') + (d.total > st.rows.length ? '<div class="yb-mut sm ye-bk-more">' + esc(sprintf(/* translators: 1: shown 2: total */ __('Showing %1$d of %2$d. Search to narrow it down.', 'yalla-lms'), st.rows.length, d.total)) + '</div>' : '') : '<div class="ye-empty sm"><b>' + esc(__('Nothing found', 'yalla-lms')) + '</b><span>' + esc(__('Questions already in this exam aren’t listed.', 'yalla-lms')) + '</span></div>';
         }).catch(function (e) { list.innerHTML = '<div class="ye-empty sm"><b>' + esc((e && e.message) || __('The bank couldn’t load.', 'yalla-lms')) + '</b></div>'; });
       }
@@ -1110,15 +1111,15 @@
       var ids = {}; CATS.forEach(function (c) { ids[c.id] = true; });
       function branch(parent, depth) {
         return (kids[parent] || []).map(function (c) {
-          return '<div class="ye-cat-row' + (S.cat === c.id ? ' on' : '') + '" style="--d:' + depth + '"><button type="button" class="ye-cat-b" data-cat="' + c.id + '">' + (depth ? icon('subdirectory', 15) : icon('folder', 16)) + '<span>' + esc(c.name) + '</span><em>' + treeCount(c.id) + '</em></button>' +
-            '<span class="ye-cat-act"><button type="button" class="yb-ib sm" data-a="cat-sub" data-id="' + c.id + '" aria-label="' + esc(sprintf(/* translators: %s: category */ __('Add a category inside %s', 'yalla-lms'), c.name)) + '">' + icon('plus', 14) + '</button>' +
-            (B.isAdmin ? '<button type="button" class="yb-ib sm" data-a="cat-edit" data-id="' + c.id + '" aria-label="' + esc(sprintf(/* translators: %s: category */ __('Edit %s', 'yalla-lms'), c.name)) + '">' + icon('pencil', 14) + '</button><button type="button" class="yb-ib sm" data-a="cat-rm" data-id="' + c.id + '" aria-label="' + esc(sprintf(/* translators: %s: category */ __('Delete %s', 'yalla-lms'), c.name)) + '">' + icon('trash-2', 14) + '</button>' : '') + '</span></div>' + branch(c.id, depth + 1);
+          return '<div class="ye-cat-row' + (S.cat === c.id ? ' on' : '') + '" style="--d:' + depth + '"><button type="button" class="ye-cat-b" data-cat="' + esc(c.id) + '">' + (depth ? icon('subdirectory', 15) : icon('folder', 16)) + '<span>' + esc(c.name) + '</span><em>' + treeCount(c.id) + '</em></button>' +
+            '<span class="ye-cat-act"><button type="button" class="yb-ib sm" data-a="cat-sub" data-id="' + esc(c.id) + '" aria-label="' + esc(sprintf(/* translators: %s: category */ __('Add a category inside %s', 'yalla-lms'), c.name)) + '">' + icon('plus', 14) + '</button>' +
+            (B.isAdmin ? '<button type="button" class="yb-ib sm" data-a="cat-edit" data-id="' + esc(c.id) + '" aria-label="' + esc(sprintf(/* translators: %s: category */ __('Edit %s', 'yalla-lms'), c.name)) + '">' + icon('pencil', 14) + '</button><button type="button" class="yb-ib sm" data-a="cat-rm" data-id="' + esc(c.id) + '" aria-label="' + esc(sprintf(/* translators: %s: category */ __('Delete %s', 'yalla-lms'), c.name)) + '">' + icon('trash-2', 14) + '</button>' : '') + '</span></div>' + branch(c.id, depth + 1);
         }).join('');
       }
       // Orphans (parent missing) show at the top level.
       CATS.forEach(function (c) { if (c.parent && !ids[c.parent]) { (kids[0] = kids[0] || []).push(c); } });
       box.innerHTML = '<h6>' + esc(__('Categories', 'yalla-lms')) + '</h6>' +
-        '<div class="ye-cat-row' + (S.cat === 0 ? ' on' : '') + '"><button type="button" class="ye-cat-b" data-cat="0">' + icon('layers', 16) + '<span>' + esc(__('All questions', 'yalla-lms')) + '</span><em data-allcount>' + (S.allTotal == null ? '' : S.allTotal) + '</em></button></div>' +
+        '<div class="ye-cat-row' + (S.cat === 0 ? ' on' : '') + '"><button type="button" class="ye-cat-b" data-cat="0">' + icon('layers', 16) + '<span>' + esc(__('All questions', 'yalla-lms')) + '</span><em data-allcount>' + (S.allTotal == null ? '' : esc(S.allTotal)) + '</em></button></div>' +
         '<div class="ye-cat-row' + (S.cat === -1 ? ' on' : '') + '"><button type="button" class="ye-cat-b" data-cat="-1">' + icon('folder', 16) + '<span>' + esc(__('No category', 'yalla-lms')) + '</span></button></div>' +
         branch(0, 0) +
         (CATS.length ? '' : '<p class="yb-mut sm ye-cat-none">' + esc(__('Group questions by topic so exams can draw random sets from them.', 'yalla-lms')) + '</p>');
@@ -1139,13 +1140,13 @@
       var pages = Math.max(1, Math.ceil(S.total / S.per));
       return '<div class="yl-tbl-wrap"><table class="yl-tbl ye-bank-tbl"><thead><tr><th>' + esc(__('Question', 'yalla-lms')) + '</th><th>' + esc(__('Type', 'yalla-lms')) + '</th><th>' + esc(__('Category', 'yalla-lms')) + '</th><th class="num">' + esc(__('Points', 'yalla-lms')) + '</th><th>' + esc(__('Used in', 'yalla-lms')) + '</th><th></th></tr></thead><tbody>' +
         S.rows.map(function (r) {
-          return '<tr><td><button type="button" class="ye-bq" data-a="edit" data-id="' + r.id + '"><b>' + esc(plain(r.title) || __('Untitled question', 'yalla-lms')) + '</b>' + (r.tags ? '<span>' + esc(r.tags) + '</span>' : '') + '</button></td>' +
+          return '<tr><td><button type="button" class="ye-bq" data-a="edit" data-id="' + esc(r.id) + '"><b>' + esc(plain(r.title) || __('Untitled question', 'yalla-lms')) + '</b>' + (r.tags ? '<span>' + esc(r.tags) + '</span>' : '') + '</button></td>' +
             '<td><span class="yl-tag' + (r.manual ? ' w' : '') + '">' + icon(T[r.type] ? T[r.type].icon : 'circle-dot', 13) + esc(r.label) + '</span>' + (r.status === 'draft' ? ' <span class="yl-tag">' + esc(__('Draft', 'yalla-lms')) + '</span>' : '') + '</td>' +
             '<td class="yl-mut">' + esc(catPath(r.category_id) || '—') + '</td><td class="num">' + esc(fmt(r.points)) + '</td>' +
             '<td class="yl-mut">' + esc(r.used_in ? sprintf(/* translators: %d: count */ _n('%d exam', '%d exams', r.used_in, 'yalla-lms'), r.used_in) : __('Not used', 'yalla-lms')) + '</td>' +
-            '<td class="yl-actions">' + (r.can_edit ? '<button type="button" class="yl-btn ghost" data-a="edit" data-id="' + r.id + '">' + esc(__('Edit', 'yalla-lms')) + '</button>' : '') +
-              (B.readOnly ? '' : '<button type="button" class="yl-btn ghost yl-icon-btn" data-a="dup" data-id="' + r.id + '" aria-label="' + esc(__('Duplicate', 'yalla-lms')) + '">' + icon('copy', 16) + '</button>' +
-              (r.can_edit ? '<button type="button" class="yl-btn ghost yl-icon-btn danger" data-a="del" data-id="' + r.id + '" aria-label="' + esc(__('Delete', 'yalla-lms')) + '">' + icon('trash-2', 16) + '</button>' : '')) + '</td></tr>';
+            '<td class="yl-actions">' + (r.can_edit ? '<button type="button" class="yl-btn ghost" data-a="edit" data-id="' + esc(r.id) + '">' + esc(__('Edit', 'yalla-lms')) + '</button>' : '') +
+              (B.readOnly ? '' : '<button type="button" class="yl-btn ghost yl-icon-btn" data-a="dup" data-id="' + esc(r.id) + '" aria-label="' + esc(__('Duplicate', 'yalla-lms')) + '">' + icon('copy', 16) + '</button>' +
+              (r.can_edit ? '<button type="button" class="yl-btn ghost yl-icon-btn danger" data-a="del" data-id="' + esc(r.id) + '" aria-label="' + esc(__('Delete', 'yalla-lms')) + '">' + icon('trash-2', 16) + '</button>' : '')) + '</td></tr>';
         }).join('') + '</tbody></table></div>' +
         (pages > 1 ? '<div class="yl-pager"><button type="button" class="yl-btn" data-a="prev"' + (S.page > 1 ? '' : ' disabled') + '>' + esc(__('Previous', 'yalla-lms')) + '</button><span class="yl-mut">' + esc(sprintf(/* translators: 1: page 2: pages */ __('Page %1$d of %2$d', 'yalla-lms'), S.page, pages)) + '</span><button type="button" class="yl-btn" data-a="next"' + (S.page < pages ? '' : ' disabled') + '>' + esc(__('Next', 'yalla-lms')) + '</button></div>' : '');
     }
@@ -1178,7 +1179,7 @@
     function catDialog(cat, parent) {
       var isNew = !cat;
       cat = cat || { id: 0, name: '', parent: parent || 0, description: '' };
-      var opts = '<option value="0">' + esc(__('Top level', 'yalla-lms')) + '</option>' + CATS.filter(function (c) { return c.id !== cat.id; }).map(function (c) { return '<option value="' + c.id + '"' + (+cat.parent === c.id ? ' selected' : '') + '>' + esc(c.path) + '</option>'; }).join('');
+      var opts = '<option value="0">' + esc(__('Top level', 'yalla-lms')) + '</option>' + CATS.filter(function (c) { return c.id !== cat.id; }).map(function (c) { return '<option value="' + esc(c.id) + '"' + (+cat.parent === c.id ? ' selected' : '') + '>' + esc(c.path) + '</option>'; }).join('');
       var m = modal(isNew ? __('New category', 'yalla-lms') : __('Edit category', 'yalla-lms'),
         '<div class="yb-f" data-field="name"><label class="yb-lab" for="ye-cn">' + esc(__('Name', 'yalla-lms')) + '</label><input id="ye-cn" class="yb-in" maxlength="190" value="' + esc(cat.name) + '" placeholder="' + esc(__('e.g. Cells', 'yalla-lms')) + '"></div>' +
         '<div class="yb-f" data-field="parent"><label class="yb-lab" for="ye-cp">' + esc(__('Inside', 'yalla-lms')) + '</label><select id="ye-cp" class="yb-in">' + opts + '</select></div>' +
