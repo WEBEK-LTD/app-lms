@@ -1,0 +1,56 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.0/theme.json",
+	"version": 2,
+	"settings": {
+		"appearanceTools": true,
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"gradients": [],
+			"palette": [
+				{ "slug": "ink", "name": "Ink", "color": "#0d1f1b" },
+				{ "slug": "ink-soft", "name": "Ink soft", "color": "#34463f" },
+				{ "slug": "muted", "name": "Muted", "color": "#6b7a75" },
+				{ "slug": "line", "name": "Line", "color": "#e3e8e6" },
+				{ "slug": "soft", "name": "Soft", "color": "#f3f6f5" },
+				{ "slug": "paper", "name": "Paper", "color": "#ffffff" },
+				{ "slug": "panel", "name": "Panel", "color": "#0f3a32" },
+				{ "slug": "brand", "name": "Brand", "color": "#c2561c" },
+				{ "slug": "mint", "name": "Mint", "color": "#8fd9bf" },
+				{ "slug": "noir", "name": "Noir", "color": "#09090b" }
+			]
+		},
+		"typography": {
+			"dropCap": false,
+			"fluid": false,
+			"fontFamilies": [
+				{ "slug": "sans", "name": "Schibsted Grotesk", "fontFamily": "'Schibsted Grotesk', 'IBM Plex Sans Arabic', system-ui, sans-serif" },
+				{ "slug": "arabic", "name": "IBM Plex Sans Arabic", "fontFamily": "'IBM Plex Sans Arabic', 'Schibsted Grotesk', Tahoma, sans-serif" }
+			],
+			"fontSizes": [
+				{ "slug": "small", "name": "Small", "size": "14px" },
+				{ "slug": "medium", "name": "Medium", "size": "17px" },
+				{ "slug": "large", "name": "Large", "size": "24px" },
+				{ "slug": "x-large", "name": "Extra large", "size": "38px" },
+				{ "slug": "xx-large", "name": "Display", "size": "56px" }
+			]
+		},
+		"layout": {
+			"contentSize": "760px",
+			"wideSize": "1240px"
+		},
+		"spacing": {
+			"units": [ "px", "em", "rem", "%", "vw" ]
+		}
+	},
+	"styles": {
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--sans)"
+		},
+		"elements": {
+			"h1": { "typography": { "fontWeight": "800", "letterSpacing": "-0.04em", "lineHeight": "1.05" } },
+			"h2": { "typography": { "fontWeight": "800", "letterSpacing": "-0.03em", "lineHeight": "1.15" } },
+			"h3": { "typography": { "fontWeight": "700", "letterSpacing": "-0.02em" } }
+		}
+	}
+}
