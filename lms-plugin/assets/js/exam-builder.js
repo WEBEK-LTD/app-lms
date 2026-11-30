@@ -22,8 +22,8 @@
   function $(sel, el) { return (el || host).querySelector(sel); }
   function $$(sel, el) { return Array.prototype.slice.call((el || host).querySelectorAll(sel)); }
   function clone(o) { return JSON.parse(JSON.stringify(o == null ? null : o)); }
-  // The text of some HTML, from an inert parsed document: no tag survives and nothing runs.
-  function plain(html) { var doc = new DOMParser().parseFromString(String(html == null ? '' : html), 'text/html'); return ((doc.body && doc.body.textContent) || '').replace(/\s+/g, ' ').trim(); }
+  // Titles, hints and messages are plain text from these inputs (and sanitize_text_field on the server): shown as they are, escaped. Nothing is parsed as HTML.
+  function txt(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
   function num(v) { var n = parseFloat(v); return isNaN(n) ? 0 : n; }
   function fmt(n) { n = Math.round(num(n) * 100) / 100; return String(n); }
   var BAD = { __proto__: 1, constructor: 1, prototype: 1 };
@@ -163,7 +163,7 @@
       q.answers = (q.answers || []).map(function (a) { return { id: a.id || newAnswerId(), text: a.text != null ? a.text : (a.left || ''), image: a.image || 0 }; });
       while (q.answers.length < 3) q.answers.push({ id: newAnswerId(), text: '', image: 0 });
     } else if (t === 'matching') {
-      q.answers = (q.answers || []).map(function (a) { return { id: a.id || newAnswerId(), left: a.left != null ? a.left : plain(a.text || ''), right: a.right || '', left_image: a.left_image || 0, right_image: a.right_image || 0 }; });
+      q.answers = (q.answers || []).map(function (a) { return { id: a.id || newAnswerId(), left: a.left != null ? a.left : txt(a.text || ''), right: a.right || '', left_image: a.left_image || 0, right_image: a.right_image || 0 }; });
       while (q.answers.length < 3) q.answers.push({ id: newAnswerId(), left: '', right: '', left_image: 0, right_image: 0 });
       s.distractors = s.distractors || [];
     } else {
@@ -220,14 +220,14 @@
             (t === 'multiple' ? '<div class="ye-f"><span class="ye-lbl">' + esc(__('Selections', 'yalla-lms')) + '</span><div class="ye-minmax"><input class="yb-in" type="number" min="0" data-q="settings.min_select" data-t="int" value="' + esc(s.min_select || '') + '" placeholder="' + esc(__('min', 'yalla-lms')) + '" aria-label="' + esc(__('Fewest choices', 'yalla-lms')) + '"><input class="yb-in" type="number" min="0" data-q="settings.max_select" data-t="int" value="' + esc(s.max_select || '') + '" placeholder="' + esc(__('max', 'yalla-lms')) + '" aria-label="' + esc(__('Most choices', 'yalla-lms')) + '"></div></div>' : '') +
           '</div>' : '') +
           (t !== 'info' ? '<div class="ye-two">' +
-            '<div class="ye-f"><label class="ye-lbl" for="ye-hint">' + esc(__('Hint', 'yalla-lms')) + ' <span class="yb-opt">' + esc(__('optional', 'yalla-lms')) + '</span></label><input id="ye-hint" class="yb-in" data-q="settings.hint" value="' + esc(plain(s.hint)) + '" placeholder="' + esc(__('Shown when the student asks for it', 'yalla-lms')) + '"></div>' +
+            '<div class="ye-f"><label class="ye-lbl" for="ye-hint">' + esc(__('Hint', 'yalla-lms')) + ' <span class="yb-opt">' + esc(__('optional', 'yalla-lms')) + '</span></label><input id="ye-hint" class="yb-in" data-q="settings.hint" value="' + esc(txt(s.hint)) + '" placeholder="' + esc(__('Shown when the student asks for it', 'yalla-lms')) + '"></div>' +
             '<div class="ye-f"><label class="ye-lbl" for="ye-tags">' + esc(__('Tags', 'yalla-lms')) + ' <span class="yb-opt">' + esc(__('optional', 'yalla-lms')) + '</span></label><input id="ye-tags" class="yb-in" data-q="tags" value="' + esc(q.tags) + '" placeholder="' + esc(__('e.g. cells, energy', 'yalla-lms')) + '"></div>' +
           '</div>' +
-          '<div class="ye-f"><label class="ye-lbl" for="ye-expl">' + esc(__('Explanation', 'yalla-lms')) + ' <span class="yb-opt">' + esc(__('shown in the review', 'yalla-lms')) + '</span></label><textarea id="ye-expl" class="yb-in" rows="2" data-q="settings.explanation">' + esc(plain(s.explanation)) + '</textarea></div>' +
+          '<div class="ye-f"><label class="ye-lbl" for="ye-expl">' + esc(__('Explanation', 'yalla-lms')) + ' <span class="yb-opt">' + esc(__('shown in the review', 'yalla-lms')) + '</span></label><textarea id="ye-expl" class="yb-in" rows="2" data-q="settings.explanation">' + esc(txt(s.explanation)) + '</textarea></div>' +
           '<details class="ye-more"' + (s.right_msg || s.wrong_msg ? ' open' : '') + '><summary>' + icon('chevron-right', 16) + esc(__('More options', 'yalla-lms')) + '</summary><div class="ye-more-in">' +
             '<div class="ye-f"><label class="ye-lbl" for="ye-title">' + esc(__('Short title for lists', 'yalla-lms')) + ' <span class="yb-opt">' + esc(__('optional', 'yalla-lms')) + '</span></label><input id="ye-title" class="yb-in" maxlength="250" data-q="title" value="' + esc(q.title) + '" placeholder="' + esc(__('Made from the question when empty', 'yalla-lms')) + '"></div>' +
-            '<div class="ye-two"><div class="ye-f"><label class="ye-lbl" for="ye-rm">' + esc(__('Message when right', 'yalla-lms')) + '</label><input id="ye-rm" class="yb-in" data-q="settings.right_msg" value="' + esc(plain(s.right_msg)) + '"></div>' +
-            '<div class="ye-f"><label class="ye-lbl" for="ye-wm">' + esc(__('Message when wrong', 'yalla-lms')) + '</label><input id="ye-wm" class="yb-in" data-q="settings.wrong_msg" value="' + esc(plain(s.wrong_msg)) + '"></div></div>' +
+            '<div class="ye-two"><div class="ye-f"><label class="ye-lbl" for="ye-rm">' + esc(__('Message when right', 'yalla-lms')) + '</label><input id="ye-rm" class="yb-in" data-q="settings.right_msg" value="' + esc(txt(s.right_msg)) + '"></div>' +
+            '<div class="ye-f"><label class="ye-lbl" for="ye-wm">' + esc(__('Message when wrong', 'yalla-lms')) + '</label><input id="ye-wm" class="yb-in" data-q="settings.wrong_msg" value="' + esc(txt(s.wrong_msg)) + '"></div></div>' +
           '</div></details>' : '') +
           '<div class="ye-sw">' +
             (isChoice(t) || t === 'ordering' || t === 'matching' ? sw('settings.shuffle', s.shuffle, __('Shuffle answers', 'yalla-lms')) : '') +
@@ -604,7 +604,7 @@
         var n = 0; for (var j = 0; j <= i; j++) if (S.e.items[j].kind !== 'pool' && S.e.items[j].type !== 'info') n++;
         var tagc = it.manual ? 'w' : (sel ? 'brand' : '');
         return '<div class="ye-q' + (sel ? ' sel' : '') + (it.status === 'draft' ? ' draft' : '') + '" draggable="true" data-i="' + i + '"><span class="yb-grip" aria-hidden="true">' + icon('grip-vertical', 16) + '</span><span class="n">' + (it.type === 'info' ? icon('info', 15) : n) + '</span>' +
-          '<button type="button" class="t" data-a="pick" data-i="' + i + '">' + esc(plain(it.title) || __('Untitled question', 'yalla-lms')) + (it.status === 'draft' ? ' <span class="yb-mut sm">· ' + esc(__('Draft — not served', 'yalla-lms')) + '</span>' : '') + '</button>' +
+          '<button type="button" class="t" data-a="pick" data-i="' + i + '">' + esc(txt(it.title) || __('Untitled question', 'yalla-lms')) + (it.status === 'draft' ? ' <span class="yb-mut sm">· ' + esc(__('Draft — not served', 'yalla-lms')) + '</span>' : '') + '</button>' +
           '<span class="yl-tag ' + tagc + '">' + esc(it.label) + (it.manual ? ' · ' + esc(__('manual', 'yalla-lms')) : '') + '</span><span class="pts">' + esc(fmt(it.points)) + '</span>' +
           '<button type="button" class="yb-ib sm" data-a="rm" data-i="' + i + '" aria-label="' + esc(__('Remove from the exam', 'yalla-lms')) + '">' + icon('x', 15) + '</button></div>';
       }).join('');
@@ -752,7 +752,7 @@
         api('GET', qs).then(function (d) {
           st.rows = d.items || [];
           list.innerHTML = st.rows.length ? st.rows.map(function (r) {
-            return '<label class="ye-bk-row"><input type="checkbox" data-pick="' + esc(r.id) + '"' + (st.picked[r.id] ? ' checked' : '') + '><span class="t"><b>' + esc(plain(r.title) || __('Untitled question', 'yalla-lms')) + '</b><span>' + esc([r.label, catPath(r.category_id) || __('No category', 'yalla-lms'), sprintf(/* translators: %s: points */ __('%s pts', 'yalla-lms'), fmt(r.points))].join(' · ')) + '</span></span>' + (r.status === 'draft' ? '<span class="yl-tag">' + esc(__('Draft', 'yalla-lms')) + '</span>' : '') + '</label>';
+            return '<label class="ye-bk-row"><input type="checkbox" data-pick="' + esc(r.id) + '"' + (st.picked[r.id] ? ' checked' : '') + '><span class="t"><b>' + esc(txt(r.title) || __('Untitled question', 'yalla-lms')) + '</b><span>' + esc([r.label, catPath(r.category_id) || __('No category', 'yalla-lms'), sprintf(/* translators: %s: points */ __('%s pts', 'yalla-lms'), fmt(r.points))].join(' · ')) + '</span></span>' + (r.status === 'draft' ? '<span class="yl-tag">' + esc(__('Draft', 'yalla-lms')) + '</span>' : '') + '</label>';
           }).join('') + (d.total > st.rows.length ? '<div class="yb-mut sm ye-bk-more">' + esc(sprintf(/* translators: 1: shown 2: total */ __('Showing %1$d of %2$d. Search to narrow it down.', 'yalla-lms'), st.rows.length, d.total)) + '</div>' : '') : '<div class="ye-empty sm"><b>' + esc(__('Nothing found', 'yalla-lms')) + '</b><span>' + esc(__('Questions already in this exam aren’t listed.', 'yalla-lms')) + '</span></div>';
         }).catch(function (e) { list.innerHTML = '<div class="ye-empty sm"><b>' + esc((e && e.message) || __('The bank couldn’t load.', 'yalla-lms')) + '</b></div>'; });
       }
@@ -875,8 +875,8 @@
             tg('review_correct', __('Show the correct answers', 'yalla-lms'), '') +
             tg('show_explanations', __('Show explanations', 'yalla-lms'), '')) +
           card(__('Messages', 'yalla-lms'), __('Shown on the result page. A message for a score range replaces these.', 'yalla-lms'),
-            '<div class="yb-two"><div class="yb-f"><label class="yb-lab" for="ye-pm">' + esc(__('When they pass', 'yalla-lms')) + '</label><textarea id="ye-pm" class="yb-in" rows="3" data-s="pass_message">' + esc(plain(s.pass_message)) + '</textarea></div>' +
-            '<div class="yb-f"><label class="yb-lab" for="ye-fm">' + esc(__('When they don’t pass', 'yalla-lms')) + '</label><textarea id="ye-fm" class="yb-in" rows="3" data-s="fail_message">' + esc(plain(s.fail_message)) + '</textarea></div></div>' +
+            '<div class="yb-two"><div class="yb-f"><label class="yb-lab" for="ye-pm">' + esc(__('When they pass', 'yalla-lms')) + '</label><textarea id="ye-pm" class="yb-in" rows="3" data-s="pass_message">' + esc(txt(s.pass_message)) + '</textarea></div>' +
+            '<div class="yb-f"><label class="yb-lab" for="ye-fm">' + esc(__('When they don’t pass', 'yalla-lms')) + '</label><textarea id="ye-fm" class="yb-in" rows="3" data-s="fail_message">' + esc(txt(s.fail_message)) + '</textarea></div></div>' +
             '<div class="yb-f" data-field="intervals"><label class="yb-lab">' + esc(__('Messages by score', 'yalla-lms')) + '</label><div class="ye-iv" data-iv>' + intervals() + '</div><button type="button" class="yb-btn sm" data-a="iv-add">' + icon('plus', 15) + esc(__('Add a score range', 'yalla-lms')) + '</button></div>');
       }
       if (tab === 'limits') {
@@ -918,7 +918,7 @@
       if (!iv.length) return '<p class="yb-mut sm ye-ivnone">' + esc(__('No ranges yet. For example: 0–49% “Review chapter 2”, 90–100% “Excellent work”.', 'yalla-lms')) + '</p>';
       return iv.map(function (r, i) {
         return '<div class="ye-ivr"><input class="yb-in ye-xs" type="number" min="0" max="100" data-iv="min" data-i="' + i + '" value="' + esc(r.min) + '" aria-label="' + esc(__('From percent', 'yalla-lms')) + '"><span>–</span><input class="yb-in ye-xs" type="number" min="0" max="100" data-iv="max" data-i="' + i + '" value="' + esc(r.max) + '" aria-label="' + esc(__('To percent', 'yalla-lms')) + '"><span>%</span>' +
-          '<input class="yb-in" data-iv="message" data-i="' + i + '" value="' + esc(plain(r.message)) + '" placeholder="' + esc(__('Message for this range', 'yalla-lms')) + '" aria-label="' + esc(__('Message for this range', 'yalla-lms')) + '">' +
+          '<input class="yb-in" data-iv="message" data-i="' + i + '" value="' + esc(txt(r.message)) + '" placeholder="' + esc(__('Message for this range', 'yalla-lms')) + '" aria-label="' + esc(__('Message for this range', 'yalla-lms')) + '">' +
           '<button type="button" class="yb-ib" data-a="iv-rm" data-i="' + i + '" aria-label="' + esc(__('Remove range', 'yalla-lms')) + '">' + icon('trash-2', 16) + '</button></div>';
       }).join('');
     }
@@ -1055,7 +1055,7 @@
           S.E = null; S.newType = null; S.sel = i; drawTab(); break;
         case 'rm':
           var it = S.e.items[i]; if (!it) break;
-          if (it.kind === 'q' && !window.confirm(sprintf(/* translators: %s: question */ __('Remove “%s” from this exam? It stays in the question bank.', 'yalla-lms'), plain(it.title)))) break;
+          if (it.kind === 'q' && !window.confirm(sprintf(/* translators: %s: question */ __('Remove “%s” from this exam? It stays in the question bank.', 'yalla-lms'), txt(it.title)))) break;
           if (S.sel === i) { S.sel = null; S.E = null; } else if (S.sel !== null && S.sel > i) S.sel--;
           S.e.items.splice(i, 1); drawTab(); saveItems(true); break;
         case 'from-bank': fromBank(); break;
@@ -1140,7 +1140,7 @@
       var pages = Math.max(1, Math.ceil(S.total / S.per));
       return '<div class="yl-tbl-wrap"><table class="yl-tbl ye-bank-tbl"><thead><tr><th>' + esc(__('Question', 'yalla-lms')) + '</th><th>' + esc(__('Type', 'yalla-lms')) + '</th><th>' + esc(__('Category', 'yalla-lms')) + '</th><th class="num">' + esc(__('Points', 'yalla-lms')) + '</th><th>' + esc(__('Used in', 'yalla-lms')) + '</th><th></th></tr></thead><tbody>' +
         S.rows.map(function (r) {
-          return '<tr><td><button type="button" class="ye-bq" data-a="edit" data-id="' + esc(r.id) + '"><b>' + esc(plain(r.title) || __('Untitled question', 'yalla-lms')) + '</b>' + (r.tags ? '<span>' + esc(r.tags) + '</span>' : '') + '</button></td>' +
+          return '<tr><td><button type="button" class="ye-bq" data-a="edit" data-id="' + esc(r.id) + '"><b>' + esc(txt(r.title) || __('Untitled question', 'yalla-lms')) + '</b>' + (r.tags ? '<span>' + esc(r.tags) + '</span>' : '') + '</button></td>' +
             '<td><span class="yl-tag' + (r.manual ? ' w' : '') + '">' + icon(T[r.type] ? T[r.type].icon : 'circle-dot', 13) + esc(r.label) + '</span>' + (r.status === 'draft' ? ' <span class="yl-tag">' + esc(__('Draft', 'yalla-lms')) + '</span>' : '') + '</td>' +
             '<td class="yl-mut">' + esc(catPath(r.category_id) || '—') + '</td><td class="num">' + esc(fmt(r.points)) + '</td>' +
             '<td class="yl-mut">' + esc(r.used_in ? sprintf(/* translators: %d: count */ _n('%d exam', '%d exams', r.used_in, 'yalla-lms'), r.used_in) : __('Not used', 'yalla-lms')) + '</td>' +
