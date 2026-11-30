@@ -1,0 +1,82 @@
+import { describe, expect, it } from "vitest";
+import { STARTER_COURSES, STARTER_QUESTIONS, STARTER_TUTORIALS } from "@/content/community-starter";
+import { api, joinWithEmail, makeYallappStaff, testCommunity } from "./community-support";
+
+/**
+ * Yallapp Community's starter content: an admin on Yallapp's team imports
+ * the official questions with their answers, tutorials and free courses;
+ * a second import changes nothing; members' own content is never touched;
+ * a changed item updates its own record in place.
+ */
+type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+const PER_LANG = 3;
+const TOTAL = (STARTER_QUESTIONS.length + STARTER_TUTORIALS.length + STARTER_COURSES.length) * PER_LANG;
+
+async function setup() {
+  const c = await testCommunity({ providers: false });
+  const admin = await joinWithEmail(c, "Lina Admin");
+  await makeYallappStaff(c, admin.id);
+  const member = await joinWithEmail(c, "Nour Member");
+  return { c, admin, member };
+}
+
+describe("starter content", () => {
+  it("is the team's admins' only, previews, imports once and again without duplicating", async () => {
+    const { c, admin, member } = await setup();
+    expect((await api(c, "GET", "/admin/starter", { token: member.token })).status).toBe(403);
+    expect((await api(c, "POST", "/admin/starter/import", { token: member.token })).status).toBe(403);
+    expect((await api(c, "POST", "/admin/starter/import")).status).toBe(401);
+
+    // A member's own question, before and after: never touched.
+    await c.deps.store.base.updateMember(member.id, { approvedPosts: 2 });
+    const mine = await api<Json>(c, "POST", "/qa/questions", { token: member.token, body: { title: "My own question about my store", body: "Something I want to ask the community here.", section: "stores" } });
+    expect(mine.status).toBe(201);
+
+    const preview = await api<Json>(c, "GET", "/admin/starter", { token: admin.token });
+    expect(preview.body).toMatchObject({ created: TOTAL, updated: 0, unchanged: 0 });
+    expect(preview.body.items[0]).toMatchObject({ key: expect.stringMatching(/^q:/), kind: "question", lang: "en", action: "create" });
+
+    const first = await api<Json>(c, "POST", "/admin/starter/import", { token: admin.token });
+    expect(first.status, JSON.stringify(first.body)).toBe(200);
+    expect(first.body).toMatchObject({ created: TOTAL, updated: 0 });
+
+    const questions = (await api<Json>(c, "GET", "/qa/questions?limit=50")).body.items;
+    const official = questions.filter((q: Json) => q.author.id === admin.id);
+    expect(official.length).toBeGreaterThanOrEqual(STARTER_QUESTIONS.length);
+    const one = await api<Json>(c, "GET", `/qa/questions/${official[0].slug}`);
+    expect(one.body.answers).toMatchObject([{ official: true, author: { id: admin.id } }]);
+    expect((await api<Json>(c, "GET", "/tutorials?limit=50")).body.items.filter((t: Json) => t.official).length).toBeGreaterThanOrEqual(STARTER_TUTORIALS.length);
+    const courses = (await api<Json>(c, "GET", "/academy/courses")).body.items;
+    expect(courses.length).toBe(STARTER_COURSES.length * PER_LANG);
+    expect(courses.every((x: Json) => x.access === "open")).toBe(true);
+    const course = (await api<Json>(c, "GET", `/academy/courses/${courses[0].slug}`)).body;
+    expect(course.lessons).toHaveLength(STARTER_COURSES[0]!.lessons.length);
+    expect(course.quizzes).toHaveLength(1);
+
+    const again = await api<Json>(c, "POST", "/admin/starter/import", { token: admin.token });
+    expect(again.body).toMatchObject({ created: 0, updated: 0, unchanged: TOTAL });
+    expect((await api<Json>(c, "GET", "/academy/courses")).body.items).toHaveLength(courses.length);
+    expect((await api<Json>(c, "GET", `/qa/questions/${mine.body.slug}`)).body).toMatchObject({ title: "My own question about my store", author: { id: member.id } });
+  });
+
+  it("updates its own records in place when an item changes", async () => {
+    const { c, admin } = await setup();
+    await api(c, "POST", "/admin/starter/import", { token: admin.token });
+    const data = await import("@/content/community-starter");
+    const q = data.STARTER_QUESTIONS[0]!;
+    const before = q.answer.en;
+    q.answer.en = `${before}\n\nUpdated.`;
+    try {
+      expect((await api<Json>(c, "GET", "/admin/starter", { token: admin.token })).body.items.filter((i: Json) => i.action === "update")).toEqual([expect.objectContaining({ key: `q:${q.key}:en`, action: "update" })]);
+      const run = await api<Json>(c, "POST", "/admin/starter/import", { token: admin.token });
+      expect(run.body).toMatchObject({ created: 0, updated: 1 });
+      const list = (await api<Json>(c, "GET", "/qa/questions?limit=50")).body.items;
+      const found = list.find((x: Json) => x.title === q.title.en);
+      const detail = (await api<Json>(c, "GET", `/qa/questions/${found.slug}`)).body;
+      expect(detail.answers).toHaveLength(1);
+      expect(detail.answers[0].body).toContain("Updated.");
+    } finally {
+      q.answer.en = before;
+    }
+  });
+});

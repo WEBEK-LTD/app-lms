@@ -208,3 +208,13 @@ export async function courseCheckoutAction(form: FormData): Promise<void> {
   if (result && result.ok && /^https:\/\//.test(result.url)) redirect(result.url);
   redirect(await cmTarget(withParam(back, "error", result && !result.ok ? result.code : "checkout_failed")));
 }
+
+/** Yallapp's team's admin imports the starter content (questions with official answers, tutorials and free courses); nothing imports by itself. */
+export async function starterImportAction(): Promise<void> {
+  const back = cmLinks.admin("starter");
+  const { viewer } = await siteContext();
+  if (!viewer) redirect(await cmTarget(cmLinks.signIn(back)));
+  const result = await send("POST", "/admin/starter/import");
+  revalidatePath("/community", "layout");
+  redirect(await cmTarget(withParam(back, result.ok ? "done" : "error", result.ok ? "imported" : result.code)));
+}

@@ -9,7 +9,7 @@ import { SitePage } from "./page";
 import type { CmWords } from "./words";
 import { CM_WORDS2, type CmWords2 } from "./words2";
 
-export const ADMIN_TABS = ["verifications", "badges", "moderation", "reports", "points", "challenges", "events", "academy", "audit", "settings"] as const;
+export const ADMIN_TABS = ["verifications", "badges", "moderation", "reports", "points", "challenges", "events", "academy", "starter", "audit", "settings"] as const;
 export type AdminTab = (typeof ADMIN_TABS)[number];
 
 /** The tabs a moderator may open; an admin opens them all. */
@@ -24,12 +24,15 @@ export async function adminContext(tab: AdminTab) {
   return { ...ctx, viewer: ctx.viewer };
 }
 
+/** The starter content's tab (Yallapp's team imports its official questions, tutorials and courses). */
+const STARTER_TAB = { en: "Starter content", ar: "المحتوى المبدئي", tr: "Başlangıç içeriği" } as const;
+
 export function adminTabs(role: "admin" | "moderator" | null): readonly AdminTab[] {
   return role === "admin" ? ADMIN_TABS : role === "moderator" ? MODERATOR_TABS : [];
 }
 
 function tabName(w: CmWords, w2: CmWords2, t: AdminTab): string {
-  return { verifications: w.adminVerifications, badges: w.badges, moderation: w.adminModeration, reports: w.adminReports, points: w2.adminPoints, challenges: w2.adminChallenges, events: w2.adminEvents, academy: w2.adminAcademy, audit: w.adminAudit, settings: w.settings }[t];
+  return { verifications: w.adminVerifications, badges: w.badges, moderation: w.adminModeration, reports: w.adminReports, points: w2.adminPoints, challenges: w2.adminChallenges, events: w2.adminEvents, academy: w2.adminAcademy, starter: STARTER_TAB[w2 === CM_WORDS2.ar ? "ar" : w2 === CM_WORDS2.tr ? "tr" : "en"], audit: w.adminAudit, settings: w.settings }[t];
 }
 
 export async function AdminPage({ w, tab, children }: { w: CmWords; tab: AdminTab; children: ReactNode }) {

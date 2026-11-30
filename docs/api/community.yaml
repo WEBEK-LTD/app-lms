@@ -2258,6 +2258,22 @@ paths:
         "400": { $ref: "#/components/responses/Invalid" }
         "429": { $ref: "#/components/responses/TooMany" }
 
+  # ------------------------------------------------------------ Area B: Starter content (the Yallapp Team's official content)
+  /admin/starter:
+    get:
+      tags: [Academy]
+      summary: "A Community admin on Yallapp's team: what importing the starter content would create, update or leave, item by item (Yallapp Community only)"
+      responses:
+        "200": { description: The preview., content: { application/json: { schema: { $ref: "#/components/schemas/StarterResult" } } } }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /admin/starter/import:
+    post:
+      tags: [Academy]
+      summary: "Import the starter content: official questions with their answers, tutorials and free courses, as the admin who presses it; idempotent (a stable key per item), it updates only its own items and never touches members' content"
+      responses:
+        "200": { description: Imported., content: { application/json: { schema: { $ref: "#/components/schemas/StarterResult" } } } }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
   # ------------------------------------------------------------ Area B: Academy authoring (233, admins)
   /admin/academy/courses:
     get:
@@ -3763,3 +3779,21 @@ components:
             allOf:
               - { $ref: "#/components/schemas/LessonInput" }
               - { type: object, required: [id, quiz], properties: { id: { type: string }, quiz: { type: array, items: { $ref: "#/components/schemas/QuizQuestion" } } } }
+    StarterResult:
+      type: object
+      required: [created, updated, unchanged, items]
+      properties:
+        created: { type: integer }
+        updated: { type: integer }
+        unchanged: { type: integer }
+        items:
+          type: array
+          items:
+            type: object
+            required: [key, kind, lang, title, action]
+            properties:
+              key: { type: string, description: "The item's stable key, e.g. q:create-account:en." }
+              kind: { type: string, enum: [question, tutorial, course] }
+              lang: { $ref: "#/components/schemas/Language" }
+              title: { type: string }
+              action: { type: string, enum: [create, update, unchanged] }
