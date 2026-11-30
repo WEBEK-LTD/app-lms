@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { and, asc, desc, eq, gt, gte, inArray, isNull, lt, lte, ne, or, sql, type SQL } from "drizzle-orm";
 import type { MySql2Database } from "drizzle-orm/mysql2";
-import { sha256Hex } from "../../crypto/tokens";
+import { orderedId, sha256Hex } from "../../crypto/tokens";
 import {
   communityChallenges,
   communityChallengeSubmissions,
@@ -74,7 +74,7 @@ export class MysqlEngageStore implements EngageStore {
   // ——— Points ———
   async addPoints(e: Omit<PointEntry, "id">) {
     try {
-      await this.db.insert(communityPoints).values({ ...e, id: randomUUID() });
+      await this.db.insert(communityPoints).values({ ...e, id: orderedId() });
       return true;
     } catch (error) {
       if (isDuplicate(error)) return false;
