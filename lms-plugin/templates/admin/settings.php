@@ -51,7 +51,12 @@ $live = function ( array $f ) use ( $license, $settings ) {
 			);
 			$st    = $license->state();
 			$plan  = $s['plan'] ? ucfirst( $s['plan'] ) . ' · ' : '';
-			$when  = $s['checked_at'] ? human_time_diff( (int) $s['checked_at'] ) : '—';
+			if ( isset( $s['source'] ) && 'addon' === $s['source'] ) {
+				$plan .= __( 'Add-on', 'yalla-lms' ) . ' · ';
+			} elseif ( isset( $s['source'] ) && 'plan' === $s['source'] ) {
+				$plan .= __( 'Included in plan', 'yalla-lms' ) . ' · ';
+			}
+			$when = $s['checked_at'] ? human_time_diff( (int) $s['checked_at'] ) : '—';
 			/* translators: 1: state 2: plan 3: host 4: time ago */
 			return array( 'active' === $st ? 'ok' : 'w', sprintf( __( '%1$s · %2$s%3$s · checked %4$s ago', 'yalla-lms' ), isset( $label[ $st ] ) ? $label[ $st ] : $st, $plan, wp_parse_url( home_url(), PHP_URL_HOST ), $when ), 'yalla_check', __( 'Check now', 'yalla-lms' ) );
 		case 'license.move_to_another_site':
@@ -223,7 +228,7 @@ $live = function ( array $f ) use ( $license, $settings ) {
 	<?php endforeach; ?>
 	</fieldset>
 	<?php if ( ! $readonly ) : ?>
-	<div class="yl-savebar"><button class="yl-btn pri" type="submit"><?php esc_html_e( 'Save changes', 'yalla-lms' ); ?></button></div>
+	<div class="yl-savebar"><span class="note"><?php esc_html_e( 'Changes apply to the whole site as soon as you save.', 'yalla-lms' ); ?></span><button class="yl-btn pri" type="submit"><?php esc_html_e( 'Save changes', 'yalla-lms' ); ?></button></div>
 	<?php endif; ?>
 </form>
 </div>

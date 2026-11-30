@@ -46,6 +46,8 @@ final class Yalla_Admin {
 		add_action( 'admin_post_yalla_deactivate', array( $this, 'handle_deactivate' ) );
 		add_action( 'admin_post_yalla_check', array( $this, 'handle_check' ) );
 		add_action( 'admin_post_yalla_save_settings', array( $this, 'handle_save' ) );
+		add_action( 'admin_post_yalla_device_signout', array( $this, 'handle_device_signout' ) );
+		add_action( 'admin_post_yalla_devices_reset', array( $this, 'handle_devices_reset' ) );
 		add_action( 'admin_init', array( $this, 'maybe_route' ) );
 		add_filter( 'login_redirect', array( $this, 'login_redirect' ), 20, 3 );
 		( new Cleanup( $this->settings ) )->register();
@@ -178,11 +180,11 @@ final class Yalla_Admin {
 		}
 
 		$view  = isset( $_GET['view'] ) ? sanitize_key( $_GET['view'] ) : 'dashboard'; // phpcs:ignore WordPress.Security.NonceVerification
-		$views = array( 'dashboard', 'settings' );
+		$views = array( 'dashboard', 'settings', 'students' );
 		if ( ! in_array( $view, $views, true ) ) {
 			$view = 'soon';
 		}
-		if ( 'settings' === $view && ! current_user_can( 'manage_options' ) ) {
+		if ( in_array( $view, array( 'settings', 'students' ), true ) && ! current_user_can( 'manage_options' ) ) {
 			$view = 'dashboard';
 		}
 
@@ -208,7 +210,7 @@ final class Yalla_Admin {
 		$sections = array(
 			''         => array( array( 'dashboard', 'layout-dashboard', __( 'Dashboard', 'yalla-lms' ), true ), array( 'reports', 'chart-line', __( 'Reports', 'yalla-lms' ), false ) ),
 			'Learning' => array( array( 'courses', 'book-open', __( 'Courses', 'yalla-lms' ), false ), array( 'exams', 'clipboard-check', __( 'Exams', 'yalla-lms' ), false ), array( 'bank', 'layers', __( 'Question Bank', 'yalla-lms' ), false ), array( 'assignments', 'notebook-pen', __( 'Assignments', 'yalla-lms' ), false ), array( 'live', 'video', __( 'Live Classes', 'yalla-lms' ), false ), array( 'certificates', 'award', __( 'Certificates', 'yalla-lms' ), false ) ),
-			'People'   => array( array( 'students', 'users', __( 'Students', 'yalla-lms' ), false ), array( 'instructors', 'graduation-cap', __( 'Instructors', 'yalla-lms' ), false ), array( 'qa', 'messages-square', __( 'Q&A', 'yalla-lms' ), false ), array( 'announcements', 'megaphone', __( 'Announcements', 'yalla-lms' ), false ) ),
+			'People'   => array( array( 'students', 'users', __( 'Students', 'yalla-lms' ), true ), array( 'instructors', 'graduation-cap', __( 'Instructors', 'yalla-lms' ), false ), array( 'qa', 'messages-square', __( 'Q&A', 'yalla-lms' ), false ), array( 'announcements', 'megaphone', __( 'Announcements', 'yalla-lms' ), false ) ),
 			'Store'    => array( array( 'orders', 'receipt', __( 'Orders', 'yalla-lms' ), false ), array( 'products', 'package', __( 'Products & Bundles', 'yalla-lms' ), false ), array( 'coupons', 'ticket', __( 'Coupons', 'yalla-lms' ), false ), array( 'subscriptions', 'repeat', __( 'Subscriptions', 'yalla-lms' ), false ), array( 'withdrawals', 'wallet', __( 'Withdrawals', 'yalla-lms' ), false ) ),
 			'Site'     => array( array( 'pages', 'file-text', __( 'Pages & Blog', 'yalla-lms' ), false, admin_url( 'edit.php?post_type=page' ) ), array( 'media', 'image', __( 'Media', 'yalla-lms' ), false, admin_url( 'upload.php' ) ), array( 'theme', 'palette', __( 'Theme', 'yalla-lms' ), false ) ),
 			'System'   => array( array( 'settings', 'shield-check', __( 'Content Protection', 'yalla-lms' ), true, self::url( 'settings', array( 'tab' => 'protection' ) ) ), array( 'settings', 'key-round', __( 'Login & OTP', 'yalla-lms' ), true, self::url( 'settings', array( 'tab' => 'login' ) ) ), array( 'settings', 'smartphone', __( 'Mobile App', 'yalla-lms' ), true, self::url( 'settings', array( 'tab' => 'yallapp' ) ) ), array( 'settings', 'settings', __( 'Settings', 'yalla-lms' ), true, self::url( 'settings' ) ) ),
@@ -255,6 +257,27 @@ final class Yalla_Admin {
 			do_action( 'yalla_lms_settings_saved', $tab );
 		}
 		wp_safe_redirect( self::url( 'settings', array( 'tab' => $tab ) ) );
+		exit;
+	}
+
+	public function handle_device_signout() {
+		$this->guard( 'yalla_device_signout' );
+		$user   = isset( $_POST['user'] ) ? absint( $_POST['user'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification -- guard() checked it.
+		$device = isset( $_POST['device'] ) ? absint( $_POST['device'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification
+		$ok     = yalla_lms()->protection() && yalla_lms()->protection()->devices()->sign_out( $user, $device, 'admin' );
+		$this->flash( $ok ? array( 'ok', __( 'That device was signed out.', 'yalla-lms' ) ) : array( 'b', __( 'That device was already signed out.', 'yalla-lms' ) ) );
+		wp_safe_redirect( self::url( 'students', array( 'user' => $user ) ) );
+		exit;
+	}
+
+	public function handle_devices_reset() {
+		$this->guard( 'yalla_devices_reset' );
+		$user = isset( $_POST['user'] ) ? absint( $_POST['user'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification -- guard() checked it.
+		if ( $user && yalla_lms()->protection() ) {
+			yalla_lms()->protection()->devices()->reset( $user );
+		}
+		$this->flash( array( 'ok', __( 'The student was signed out on every device.', 'yalla-lms' ) ) );
+		wp_safe_redirect( self::url( 'students', array( 'user' => $user ) ) );
 		exit;
 	}
 

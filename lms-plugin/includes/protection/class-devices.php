@@ -286,8 +286,8 @@ final class Devices {
 			return '';
 		}
 		delete_transient( 'yalla_evicted_' . substr( $key, 0, 32 ) );
-		return 'reset' === $why
-			? __( 'You were signed out because the academy reset your devices.', 'yalla-lms' )
+		return in_array( $why, array( 'reset', 'admin' ), true )
+			? __( 'You were signed out by the academy. Sign in again to continue.', 'yalla-lms' )
 			: __( 'You were signed out because your account was used on another device.', 'yalla-lms' );
 	}
 

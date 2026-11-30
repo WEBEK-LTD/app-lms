@@ -17,10 +17,16 @@ Status: draft for review · Owner: Webek LTD · Applies to Yalla LMS ≥ 1.0 and
 Reuses the Yallapp platform licence system (`docs/api/platform.yaml`, `/licenses/*`, base `https://yallapp.com.tr/api/v1`).
 
 **Code.** `YLMS-XXXX-XXXX-XXXX`, shown in the Yallapp dashboard under *Your app › Yalla LMS* with a Copy button.
-Two ways to issue it (Yallapp decides):
-- **A. Plan feature (recommended):** the app's existing licence gains feature `yalla_lms` in `LicenseStatus.features`;
-  the Yalla LMS code is that same licence key with the `YLMS-` prefix view. One account, one bill.
-- **B. Separate product:** a second licence per app with `product: "yalla_lms"`.
+**Both ways, depending on the plan** (decided by the owner, 2026-11-30):
+- **Included in the plan:** plans that include Yalla LMS carry feature `yalla_lms`; the code works at no extra cost.
+- **Paid add-on:** on plans that don't include it, the owner buys Yalla LMS separately (its own price) and the code
+  becomes active for that app.
+
+Either way the plugin sees the same thing: `POST /licenses/{activate,check}` with `product: "yalla_lms"` answers
+`LicenseStatus` with `status: active` when the app has Yalla LMS through its plan **or** through the add-on, plus
+`source: "plan" | "addon"` (shown in Yalla Admin as "Included in plan" / "Add-on"). If neither applies, answer
+`403 license_not_for_site` (the plugin tells the admin to add Yalla LMS from the Yallapp dashboard).
+Downgrading to a plan without it and without an add-on → `expired` (read-only rules below).
 
 **Calls Yalla LMS makes** (same shapes as the Yallapp plugin's `License_Client`):
 
@@ -54,7 +60,7 @@ editing the plugin doesn't help): plugin updates, WhatsApp codes relayed through
 protected video, the Yallapp app connection and push, AI question generation and certificate verification pages all
 require a valid licence answer from Yallapp.
 
-**Yallapp side — to add:** feature `yalla_lms` (or product), the code card in the dashboard, `POST /licenses/claim`,
+**Yallapp side — to add:** feature `yalla_lms` on the plans that include it, the Yalla LMS add-on (price) for the others, the code card in the dashboard, `POST /licenses/claim`,
 `GET /plugin/yalla-lms/info` + zip delivery, and the `yalla_lms` row in the admin client page next to "Website runs".
 
 ## 1. Detection

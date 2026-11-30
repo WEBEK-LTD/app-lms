@@ -250,6 +250,8 @@ final class License_Client {
 			'status'     => in_array( isset( $result['status'] ) ? $result['status'] : '', $allowed, true ) ? $result['status'] : 'invalid',
 			'plan'       => in_array( isset( $result['plan'] ) ? $result['plan'] : null, array( 'starter', 'growth', 'pro', 'business' ), true ) ? $result['plan'] : null,
 			'features'   => array_values( array_filter( array_map( 'sanitize_key', (array) ( isset( $result['features'] ) ? $result['features'] : array() ) ) ) ),
+			// Included in the Yallapp plan, or bought as a separate add-on (Yallapp decides per plan).
+			'source'     => isset( $result['source'] ) && in_array( $result['source'], array( 'plan', 'addon' ), true ) ? $result['source'] : null,
 			'expires_at' => isset( $result['expires_at'] ) ? sanitize_text_field( (string) $result['expires_at'] ) : null,
 			'message'    => isset( $result['message'] ) ? sanitize_text_field( (string) $result['message'] ) : null,
 			'checked_at' => time(),

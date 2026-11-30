@@ -71,7 +71,13 @@ $user        = wp_get_current_user();
 	<a class="yl-btn ghost" href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" rel="noopener"><?php UI::e_icon( 'external-link', 15 ); ?><?php esc_html_e( 'View site', 'yalla-lms' ); ?></a>
 	<button class="yl-btn ghost" type="button" data-yl-theme-toggle aria-label="<?php esc_attr_e( 'Switch light or dark', 'yalla-lms' ); ?>"><?php UI::e_icon( 'dark' === $theme ? 'sun' : 'moon', 17 ); ?></button>
 	<a class="yl-btn ghost" href="<?php echo esc_url( wp_logout_url( wp_login_url() ) ); ?>" aria-label="<?php esc_attr_e( 'Log out', 'yalla-lms' ); ?>"><?php UI::e_icon( 'log-out', 17 ); ?></a>
-	<span class="yl-av"><?php echo get_avatar( $user->ID, 72 ); ?></span>
+	<?php
+	$yl_n  = trim( $user->first_name . ' ' . $user->last_name );
+	$yl_n  = '' !== $yl_n ? $yl_n : $user->display_name;
+	$yl_w  = preg_split( '/\s+/u', $yl_n );
+	$yl_in = mb_strtoupper( mb_substr( $yl_w[0], 0, 1 ) . ( isset( $yl_w[1] ) ? mb_substr( $yl_w[1], 0, 1 ) : '' ) );
+	?>
+	<span class="yl-av" title="<?php echo esc_attr( $yl_n ); ?>"><?php echo esc_html( $yl_in ); ?></span>
 	</header>
 	<main class="yl-main">
 	<?php if ( in_array( $state, array( 'expired', 'suspended' ), true ) ) : ?>

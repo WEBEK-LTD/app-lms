@@ -95,13 +95,13 @@ html.yl-html{padding-top:0!important;background:#09090b}
 .yl-banner{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;margin-bottom:16px;font-size:14px}
 .yl-banner.w{background:var(--warn-soft);color:var(--warn)}.yl-banner.b{background:var(--bad-soft);color:var(--bad)}
 /* forms */
-.yl-field{height:42px;border-radius:11px;border:1px solid var(--line);background:var(--input);padding:0 12px;width:100%;min-width:0;color:var(--ink);font:14.5px var(--font)}
-textarea.yl-field{height:84px;padding:10px 12px;resize:vertical}
-.yl-field.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px}
+.yl-root .yl-field{height:42px;border-radius:11px;border:1px solid var(--line);background:var(--input);padding:0 12px;width:100%;min-width:0;color:var(--ink);font:14.5px var(--font)}
+.yl-root textarea.yl-field{height:84px;padding:10px 12px;resize:vertical}
+.yl-root .yl-field.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px}
 .yl-unit{display:flex;align-items:center;gap:8px}.yl-unit span{color:var(--mut);font-size:13.5px;white-space:nowrap}
-.yl-tg{appearance:none;-webkit-appearance:none;width:42px;height:24px;border-radius:99px;background:var(--chip);border:1px solid var(--line);position:relative;cursor:pointer;margin:0;flex:none}
-.yl-tg::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:16px;height:16px;border-radius:50%;background:var(--mut);transition:inset-inline-start .15s}
-.yl-tg:checked{background:var(--brand);border-color:var(--brand)}.yl-tg:checked::after{inset-inline-start:21px;background:var(--brand-ink)}
+.yl-root .yl-tg{appearance:none;padding:0;min-width:0;max-width:none;line-height:0;box-shadow:none;-webkit-appearance:none;width:42px;height:24px;border-radius:99px;background:var(--chip);border:1px solid var(--line);position:relative;cursor:pointer;margin:0;flex:none}
+.yl-root .yl-tg::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:16px;height:16px;border-radius:50%;background:var(--mut);transition:inset-inline-start .15s}
+.yl-root .yl-tg:checked{background:var(--brand);border-color:var(--brand)}.yl-root .yl-tg:checked::after{inset-inline-start:21px;background:var(--brand-ink)}
 .yl-seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--chip);padding:4px;border-radius:12px;border:1px solid var(--line)}
 .yl-seg label{flex:1 1 auto;text-align:center;padding:7px 10px;border-radius:9px;font-weight:600;font-size:13.5px;color:var(--mut);cursor:pointer}
 .yl-seg input{position:absolute;opacity:0;pointer-events:none}
@@ -133,7 +133,8 @@ textarea.yl-field{height:84px;padding:10px 12px;resize:vertical}
 .yl-gw{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--input);display:grid;gap:10px;align-content:start}
 .yl-gw .hd{display:flex;align-items:center;gap:10px}.yl-gw .hd .yl-tg{margin-inline-start:auto}
 .yl-gw label{font-size:12.5px;color:var(--mut);display:grid;gap:4px}
-.yl-savebar{position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:8px;padding:14px 0 0;background:linear-gradient(transparent,var(--bg) 40%)}
+.yl-savebar{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;justify-content:flex-end;gap:14px;margin:18px -28px -24px;padding:14px 28px;background:var(--tile),var(--bg);border-top:1px solid var(--line);border-radius:0 0 18px 18px;box-shadow:0 -16px 30px -18px rgba(0,0,0,.5)}
+.yl-savebar .note{margin-inline-end:auto;color:var(--mut);font-size:13.5px}
 .yl-hl{background:var(--brand-soft);border-radius:4px}
 /* activation */
 .yl-act{position:fixed;inset:0;z-index:99991;display:grid;grid-template-columns:1fr 1fr;background:var(--bg)}
@@ -156,3 +157,31 @@ textarea.yl-field{height:84px;padding:10px 12px;resize:vertical}
  .yl-gws,.yl-grid-tg{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.yl-root *{transition:none!important}}
+
+/* students */
+.yl-inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.yl-inline .yl-field{width:auto;min-width:240px;flex:1}
+.yl-av{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--brand-soft,rgba(61,220,151,.14));color:var(--brand);font-weight:700;font-size:13px;letter-spacing:.02em}
+.yl-av.lg{width:52px;height:52px;font-size:18px}
+.yl-person{display:flex;align-items:center;gap:12px;min-width:0}
+.yl-person .t{display:grid;min-width:0}.yl-person .t b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.yl-person .t span{font-size:12.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yl-person .yl-tag{margin-inline-start:auto}
+.yl-student .yl-person{padding-bottom:16px;border-bottom:1px solid var(--line-2);margin-bottom:6px}
+.yl-dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:12px 0 0;font-size:14px}
+.yl-dl dt{color:var(--mut)}.yl-dl dd{margin:0;text-align:end;font-weight:600}
+.yl-dl code{font:600 13.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--chip);padding:3px 8px;border-radius:7px;color:var(--ink)}
+.yl-li form{margin:0}
+.yl-trace-in{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.yl-trace-in .t{flex:1;min-width:220px;display:grid;gap:2px}.yl-trace-in .t b{font-weight:600}.yl-trace-in .t span{font-size:13.5px;color:var(--mut)}
+.yl-trace-in .yl-inline .yl-field{min-width:150px;max-width:190px;text-transform:uppercase}
+.yl-trace-ic{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--chip);color:var(--brand)}
+.yl-trace-hit{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--chip)}
+.yl-msg-b{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bad-soft);color:var(--bad);font-size:14px}
+.yl-tbl-wrap{overflow-x:auto;margin:-6px -6px 0}
+.yl-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.yl-tbl th{text-align:start;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);padding:8px 10px;border-bottom:1px solid var(--line)}
+.yl-tbl td{padding:12px 10px;border-bottom:1px solid var(--line-2);white-space:nowrap}
+.yl-tbl tr:last-child td{border-bottom:0}
+.yl-tbl tbody tr:hover td{background:var(--chip)}
+.yl-tbl .num{font-variant-numeric:tabular-nums}
+.yl-pager{display:flex;align-items:center;justify-content:center;gap:12px;padding-top:14px}

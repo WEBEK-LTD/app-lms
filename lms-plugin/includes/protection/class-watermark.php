@@ -78,7 +78,8 @@ final class Watermark {
 				case 'Phone':
 					$phone = (string) get_user_meta( $user->ID, Phone::META, true );
 					if ( '' !== $phone ) {
-						$parts['phone'] = '+' . $phone;
+						// Masked in the middle, as the setting describes: +2010•••5678.
+						$parts['phone'] = '+' . ( strlen( $phone ) > 8 ? substr( $phone, 0, 4 ) . '•••' . substr( $phone, -4 ) : $phone );
 					}
 					break;
 				case 'Student ID':
