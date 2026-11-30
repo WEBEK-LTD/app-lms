@@ -4,9 +4,9 @@
 (function () {
   'use strict';
   var host = document.getElementById('yl-builder');
-  var bootEl = document.getElementById('yl-builder-boot');
-  if (!host || !bootEl) return;
-  var B = JSON.parse(bootEl.textContent);
+  // The server's data for the builder (templates/admin/course.php, wp_add_inline_script).
+  var B = window.yallaLmsBuilder;
+  if (!host || !B || typeof B !== 'object') return;
   // Leave the builder only for a page of this site.
   function backUrl() {
     try { var u = new URL(String(B.back || ''), window.location.href); return u.origin === window.location.origin && /^https?:$/.test(u.protocol) ? u.href : window.location.pathname; } catch (e) { return window.location.pathname; }

@@ -50,4 +50,4 @@ $boot = array(
 );
 ?>
 <div id="yl-builder" class="yl-builder" aria-busy="true"></div>
-<script id="yl-builder-boot" type="application/json"><?php echo wp_json_encode( $boot, JSON_HEX_TAG | JSON_HEX_AMP ); ?></script>
+<?php wp_add_inline_script( 'yalla-builder', 'window.yallaLmsBuilder = ' . wp_json_encode( $boot, JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' ); ?>
