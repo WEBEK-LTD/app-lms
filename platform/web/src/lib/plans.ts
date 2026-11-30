@@ -114,7 +114,7 @@ export function plansForSale(plans: Record<Plan, PlanInfo>, family: PlanFamily):
  * 104 `delivery`: delivery and courier apps; `courier_app`: the company's second app for its couriers. Both off on
  * every plan until the team turns them on and prices them (Admin › Plans). 112.3 `courier_app` is the only app
  * delivery, food, ride and taxi companies' couriers and drivers have, so every Studio plan has it unless the team
- * unticks it. 237 `yalla_lms`: the Yalla LMS WordPress plugin (wp-plugin/yalla-lms), included on the plans that have it;
+ * unticks it. 237 `yalla_lms`: the Yalla LMS WordPress plugin (lms-plugin), included on the plans that have it;
  * other plans can buy it as a feature add-on (Admin › Add-ons).
  */
 export const PLAN_FEATURE_IDS = ["ios", "push", "offline_downloads", "page_editor", "page_editor_basic", "card_payments", "auto_rebuild", "auto_publish", "chat", "loyalty", "store_billing", "studio", "studio_motion", "studio_templates", "delivery", "courier_app", "food", "rides", "instructors", "school", "taxi", "university", "market", "travel", "yalla_lms"] as const;

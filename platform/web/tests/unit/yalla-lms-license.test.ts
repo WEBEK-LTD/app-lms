@@ -7,7 +7,7 @@ import { plansWith, type Plan } from "@/lib/plans";
 import { days, NOW, setupClient } from "./helpers";
 
 /**
- * 237 Yalla LMS (wp-plugin/yalla-lms) asks the license API with `product: yalla_lms`
+ * 237 Yalla LMS (lms-plugin) asks the license API with `product: yalla_lms`
  * and a YLMS- code: the app's license by another name. Active when the plan
  * has `yalla_lms` (source plan) or an add-on switches it on (source addon).
  */

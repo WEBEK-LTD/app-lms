@@ -4,7 +4,7 @@ node_modules/
 node_modules
 vendor/
 # Yalla LMS ships pdf.js in its own assets (with its licence); not a Composer folder.
-!wp-plugin/yalla-lms/assets/vendor/
+!lms-plugin/assets/vendor/
 # 115 The app's vendor module is code, not dependencies.
 !mobile/lib/modules/vendor/
 
