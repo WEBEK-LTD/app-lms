@@ -9,7 +9,7 @@ export const STARTER_COURSES: StarterCourse[] = [
   {
     key: "first-studio-app",
     level: "beginner",
-    cover: "/community/starter/start-editor.png",
+    cover: "/community/starter/start-editor.jpg",
     title: { en: "Build your first Studio app", ar: "ابنِ تطبيقك الأول في Studio", tr: "İlk Studio uygulamanızı yapın" },
     summary: {
       en: "From a demo to an app ready for the stores: choosing where to start, the Studio editor, branding, the store listing and your first build.",
@@ -23,21 +23,21 @@ export const STARTER_COURSES: StarterCourse[] = [
         body: {
           en: `After you sign up, **What does your business do?** shows our real demos for each kind of business. Try a demo live, then choose **Create my app** to get all of its pages, photos and entries as your own project.
 
-![What does your business do?](/community/starter/start-business.png)
+![What does your business do?](/community/starter/start-business.jpg)
 
 Prefer a blank page? **Start an empty Studio project** opens Studio with nothing in it. Regular apps (built on a website, shop or academy) start with **Start from an empty app**.
 
 Guide: [Yallapp Studio](/docs/yallapp-studio).`,
           ar: `بعد التسجيل تعرض صفحة **ما نشاطك التجاري؟** عروضنا التجريبية الحقيقية لكل نوع من الأنشطة. جرّب العرض مباشرة، ثم اختر **أنشئ تطبيقي** لتحصل على كل صفحاته وصوره ومحتواه مشروعًا خاصًا بك.
 
-![ما نشاطك التجاري؟](/community/starter/start-business.png)
+![ما نشاطك التجاري؟](/community/starter/start-business.jpg)
 
 تفضّل صفحة بيضاء؟ **البدء بمشروع Studio فارغ** يفتح Studio بلا محتوى. أما التطبيقات العادية (المبنية على موقع أو متجر أو أكاديمية) فتبدأ من **البدء بتطبيق فارغ**.
 
 الدليل: [Yallapp Studio](/docs/yallapp-studio).`,
           tr: `Kaydolduktan sonra **İşletmeniz ne yapıyor?** her işletme türü için gerçek demolarımızı gösterir. Bir demoyu canlı deneyin, ardından tüm sayfalarını, fotoğraflarını ve içeriklerini kendi projeniz olarak almak için **Uygulamamı oluştur**'u seçin.
 
-![İşletmeniz ne yapıyor?](/community/starter/start-business.png)
+![İşletmeniz ne yapıyor?](/community/starter/start-business.jpg)
 
 Boş bir sayfa mı istiyorsunuz? **Boş bir Studio projesiyle başla**, Studio'yu içi boş açar. Normal uygulamalar (bir web sitesi, mağaza veya akademiye dayanan) **Boş bir uygulamayla başla** ile başlar.
 
@@ -50,7 +50,7 @@ Rehber: [Yallapp Studio](/docs/yallapp-studio).`,
         body: {
           en: `The page sits in the phone in the middle. **Elements**, **Ready sections**, **Templates** and **Page layers** are on one side; the chosen element's settings are on the other.
 
-![The Studio editor](/community/starter/start-editor.png)
+![The Studio editor](/community/starter/start-editor.jpg)
 
 - **Elements**: Row, Column, Layers, Grid, Slider and Space to lay the page out; Text, Picture, Button, Icon and Divider.
 - Colours are set for light and dark mode, and what you design is drawn natively in the Android and iOS app, not shown as a web page.
@@ -58,7 +58,7 @@ Rehber: [Yallapp Studio](/docs/yallapp-studio).`,
 Guide: [Yallapp Studio](/docs/yallapp-studio).`,
           ar: `تظهر الصفحة داخل الهاتف في الوسط. على أحد الجانبين **العناصر** و**الأقسام الجاهزة** و**القوالب** و**طبقات الصفحة**، وعلى الجانب الآخر إعدادات العنصر المختار.
 
-![محرر Studio](/community/starter/start-editor.png)
+![محرر Studio](/community/starter/start-editor.jpg)
 
 - **العناصر**: الصف والعمود والطبقات والشبكة والشريط المتحرك والمسافة لترتيب الصفحة؛ والنص والصورة والزر والأيقونة والفاصل.
 - تُضبط الألوان للوضعين الفاتح والداكن، وما تصمّمه يُرسم أصليًا في تطبيق Android وiOS، لا كصفحة ويب.
@@ -66,7 +66,7 @@ Guide: [Yallapp Studio](/docs/yallapp-studio).`,
 الدليل: [Yallapp Studio](/docs/yallapp-studio).`,
           tr: `Sayfa ortadaki telefonun içindedir. Bir yanda **Öğeler**, **Hazır bölümler**, **Şablonlar** ve **Sayfa katmanları**; diğer yanda seçilen öğenin ayarları vardır.
 
-![Studio düzenleyicisi](/community/starter/start-editor.png)
+![Studio düzenleyicisi](/community/starter/start-editor.jpg)
 
 - **Öğeler**: sayfayı düzenlemek için Satır, Sütun, Katmanlar, Izgara, Kaydırıcı ve Boşluk; Metin, Resim, Düğme, Simge ve Ayırıcı.
 - Renkler açık ve koyu mod için ayarlanır ve tasarladığınız şey Android ve iOS uygulamasında bir web sayfası olarak değil, yerel olarak çizilir.
@@ -80,35 +80,35 @@ Rehber: [Yallapp Studio](/docs/yallapp-studio).`,
         body: {
           en: `**Branding** sets the app's name (up to 30 characters), the name under the icon (up to 12), the icon (a 1024 × 1024 PNG without transparency) and the colours.
 
-![Branding](/community/starter/start-branding.png)
+![Branding](/community/starter/start-branding.jpg)
 
 **Store listing** holds the package name and bundle ID (they can't change once your app is on Google Play), the title, descriptions, support email, privacy policy address and screenshots. Don't show prices or buy buttons in iPhone screenshots.
 
 Then follow your builds on **Builds & downloads**.
 
-![Builds & downloads](/community/starter/start-builds.png)
+![Builds & downloads](/community/starter/start-builds.jpg)
 
 Guides: [The setup steps](/docs/setup-steps) and [Builds and downloads](/docs/builds).`,
           ar: `تضبط **الهوية** اسم التطبيق (حتى 30 حرفًا)، والاسم تحت الأيقونة (حتى 12 حرفًا)، والأيقونة (صورة PNG بقياس 1024 × 1024 بلا شفافية)، والألوان.
 
-![الهوية](/community/starter/start-branding.png)
+![الهوية](/community/starter/start-branding.jpg)
 
 تضم **صفحة المتجر** اسم الحزمة ومعرّف الحزمة لـ iOS (ولا يمكن تغييرهما بعد ظهور تطبيقك على Google Play)، والعنوان، والأوصاف، وبريد الدعم، ورابط سياسة الخصوصية، ولقطات الشاشة. لا تُظهر أسعارًا أو أزرار شراء في لقطات شاشة iPhone.
 
 ثم تابع عمليات البناء في **عمليات البناء والتنزيلات**.
 
-![عمليات البناء والتنزيلات](/community/starter/start-builds.png)
+![عمليات البناء والتنزيلات](/community/starter/start-builds.jpg)
 
 الأدلة: [خطوات الإعداد](/docs/setup-steps) و[عمليات البناء والتنزيلات](/docs/builds).`,
           tr: `**Marka**; uygulamanın adını (en fazla 30 karakter), simgenin altındaki adı (en fazla 12), simgeyi (saydamlığı olmayan 1024 × 1024 PNG) ve renkleri belirler.
 
-![Marka](/community/starter/start-branding.png)
+![Marka](/community/starter/start-branding.jpg)
 
 **Mağaza sayfası**; paket adını ve paket kimliğini (uygulamanız Google Play'e çıktıktan sonra değişemez), başlığı, açıklamaları, destek e-postasını, gizlilik politikası adresini ve ekran görüntülerini içerir. iPhone ekran görüntülerinde fiyat veya satın alma düğmesi göstermeyin.
 
 Ardından derlemelerinizi **Derlemeler ve indirmeler** sayfasında izleyin.
 
-![Derlemeler ve indirmeler](/community/starter/start-builds.png)
+![Derlemeler ve indirmeler](/community/starter/start-builds.jpg)
 
 Rehberler: [Kurulum adımları](/docs/setup-steps) ve [Derlemeler ve indirmeler](/docs/builds).`,
         },
