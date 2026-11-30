@@ -388,7 +388,7 @@
         if (msg) msg.textContent = '';
         toast((e && e.message) || __('It couldn’t be saved.', 'yalla-lms'), true);
         var f = e && e.data && e.data.field;
-        if (f) { var el = $('[data-field="' + f + '"]', box); if (el) { el.classList.add('yb-invalid'); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); var i = el.querySelector('input,textarea,[contenteditable]'); if (i) i.focus(); } }
+        if (f) { var el = $('[data-field="' + CSS.escape(String(f)) + '"]', box); if (el) { el.classList.add('yb-invalid'); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); var i = el.querySelector('input,textarea,[contenteditable]'); if (i) i.focus(); } }
         return null;
       });
     }
@@ -966,7 +966,7 @@
       if (!f) return;
       var tab = FIELD_TAB[f] || findTab(f);
       if (tab && S.tab !== tab) go(tab);
-      var el = $('[data-field="' + f + '"]');
+      var el = $('[data-field="' + CSS.escape(String(f)) + '"]');
       if (el) { el.classList.add('yb-invalid'); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); var i = el.querySelector('input,textarea,select,[contenteditable]'); if (i) i.focus(); }
     }
     function findTab(f) {
@@ -1191,7 +1191,7 @@
         if (!name) { m.querySelector('#ye-cn').classList.add('yb-invalid'); m.querySelector('#ye-cn').focus(); return; }
         api('POST', 'question-cats', { id: cat.id, name: name, parent: +m.querySelector('#ye-cp').value, description: m.querySelector('#ye-cd').value })
           .then(function () { closeModal(); return reloadCats(); }).then(function () { drawCats(); toast(isNew ? __('Category added', 'yalla-lms') : __('Category saved', 'yalla-lms')); })
-          .catch(function (e) { toast((e && e.message) || __('It couldn’t be saved.', 'yalla-lms'), true); var f = e && e.data && e.data.field; var el = f && m.querySelector('[data-field="' + f + '"] .yb-in'); if (el) { el.classList.add('yb-invalid'); el.focus(); } });
+          .catch(function (e) { toast((e && e.message) || __('It couldn’t be saved.', 'yalla-lms'), true); var f = e && e.data && e.data.field; var el = f && m.querySelector('[data-field="' + CSS.escape(String(f)) + '"] .yb-in'); if (el) { el.classList.add('yb-invalid'); el.focus(); } });
       }
       m.querySelector('[data-ok]').addEventListener('click', ok);
       m.querySelector('#ye-cn').addEventListener('keydown', function (e) { if (e.key === 'Enter') ok(); });

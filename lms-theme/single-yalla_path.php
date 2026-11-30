@@ -116,10 +116,12 @@ get_header(
 					</article>
 				</li>
 				<?php endforeach; ?>
+				<?php if ( $yalla_p['final'] ) : ?>
 				<li class="is-final">
 					<span class="yl-step-n"><?php yalla_theme_e_icon( 'award', 16 ); ?></span>
 					<article class="yl-step yl-panel-card"><div class="yl-grow"><span class="yl-tag is-brand"><?php esc_html_e( 'Final step', 'yalla' ); ?></span><h3 class="yl-h4"><?php esc_html_e( 'Final exam and certificate', 'yalla' ); ?></h3><p class="yl-on-mut yl-sm"><?php esc_html_e( 'Pass the final exam to earn a certificate with a public verification link.', 'yalla' ); ?></p></div><b><?php esc_html_e( 'Included', 'yalla' ); ?></b></article>
 				</li>
+				<?php endif; ?>
 			</ol>
 		</div>
 		<aside class="yl-card yl-pathbuy">
@@ -148,7 +150,9 @@ get_header(
 				<?php foreach ( $yalla_p['facts'] as $yalla_f ) : ?>
 				<li><span class="yl-ib"><?php yalla_theme_e_icon( 'check', 15 ); ?></span><?php echo esc_html( $yalla_f[0] . ': ' . $yalla_f[1] ); ?></li>
 				<?php endforeach; ?>
+				<?php if ( $yalla_p['final'] ) : ?>
 				<li><span class="yl-ib"><?php yalla_theme_e_icon( 'award', 15 ); ?></span><?php esc_html_e( 'Final exam and verified certificate', 'yalla' ); ?></li>
+				<?php endif; ?>
 			</ul>
 		</aside>
 	</section>

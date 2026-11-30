@@ -50,6 +50,22 @@ function yalla_theme_paths_flush() {
 add_action( 'after_switch_theme', 'yalla_theme_paths_flush' );
 
 /**
+ * Paths 404 when the theme was switched on before Yalla LMS (the type didn't exist then):
+ * refresh the rules once, the first time the type is registered without them.
+ */
+function yalla_theme_paths_rules_check() {
+	if ( ! post_type_exists( 'yalla_path' ) || get_option( 'yalla_theme_paths_rules' ) ) {
+		return;
+	}
+	$rules = (array) get_option( 'rewrite_rules', array() );
+	if ( ! isset( $rules['paths/?$'] ) ) {
+		flush_rewrite_rules( false );
+	}
+	update_option( 'yalla_theme_paths_rules', 1, true );
+}
+add_action( 'init', 'yalla_theme_paths_rules_check', 99 );
+
+/**
  * Meta box.
  */
 function yalla_theme_path_box() {
@@ -185,7 +201,15 @@ function yalla_theme_path( $path_id ) {
 			$outcomes[] = array( $parts[0], isset( $parts[1] ) ? $parts[1] : '' );
 		}
 	}
+	// The closing "final exam and certificate" step is shown only when the last course really has both.
+	$final = false;
+	$last  = $ids ? (int) end( $ids ) : 0;
+	if ( $last && class_exists( '\YallaLMS\Courses\Curriculum' ) && class_exists( '\YallaLMS\Courses\Certificates' ) ) {
+		$has_exam = in_array( 'exam', wp_list_pluck( \YallaLMS\Courses\Curriculum::items( $last ), 'type' ), true );
+		$final    = $has_exam && '' !== \YallaLMS\Courses\Certificates::template_for( $last );
+	}
 	return array(
+		'final'    => $final,
 		'id'       => (int) $path_id,
 		'title'    => get_the_title( $path_id ),
 		'url'      => get_permalink( $path_id ),

@@ -16,6 +16,11 @@ final class LicenseClientTest extends TestCase {
 		$this->assertSame( 'YLMS-AB12-CD34-EF56', License_Client::normalize_key( 'AB12CD34EF56' ) );
 	}
 
+	public function test_accepts_the_app_licence_key() {
+		$this->assertSame( 'YLMS-AB12-CD34-EF56', License_Client::normalize_key( 'YALL-AB12-CD34-EF56' ) );
+		$this->assertSame( 'YLMS-AB12-CD34-EF56', License_Client::normalize_key( 'yall ab12 cd34 ef56' ) );
+	}
+
 	public function test_refuses_a_code_of_the_wrong_length() {
 		$this->assertSame( '', License_Client::normalize_key( 'YLMS-AB12-CD34' ) );
 		$this->assertSame( '', License_Client::normalize_key( '' ) );

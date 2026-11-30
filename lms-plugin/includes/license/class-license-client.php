@@ -91,7 +91,8 @@ final class License_Client {
 
 	public static function normalize_key( $key ) {
 		$key = strtoupper( preg_replace( '/[^A-Za-z0-9]/', '', (string) $key ) );
-		if ( 0 === strpos( $key, 'YLMS' ) ) {
+		// The Yalla LMS code is the app's licence key with a YLMS- prefix, so a pasted YALL- key works too.
+		if ( 0 === strpos( $key, 'YLMS' ) || ( 0 === strpos( $key, 'YALL' ) && 16 === strlen( $key ) ) ) {
 			$key = substr( $key, 4 );
 		}
 		if ( 12 !== strlen( $key ) ) {

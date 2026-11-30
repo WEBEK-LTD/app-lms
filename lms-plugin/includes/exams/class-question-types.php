@@ -135,8 +135,9 @@ final class Question_Types {
 			'settings'    => array(),
 		);
 		// Common settings.
+		// Plain text: the builder edits them in plain boxes, the player and review show them escaped.
 		foreach ( array( 'hint', 'explanation', 'right_msg', 'wrong_msg' ) as $k ) {
-			$out['settings'][ $k ] = wp_kses_post( (string) $s[ $k ] );
+			$out['settings'][ $k ] = sanitize_textarea_field( (string) $s[ $k ] );
 		}
 		foreach ( array( 'required', 'shuffle', 'partial', 'no_score', 'student_note', 'case_sensitive' ) as $k ) {
 			$out['settings'][ $k ] = ! empty( $s[ $k ] );

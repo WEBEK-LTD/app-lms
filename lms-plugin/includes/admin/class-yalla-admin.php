@@ -56,6 +56,7 @@ final class Yalla_Admin {
 		add_action( 'admin_init', array( $this, 'maybe_route' ) );
 		add_filter( 'login_redirect', array( $this, 'login_redirect' ), 20, 3 );
 		( new Cleanup( $this->settings ) )->register();
+		( new \YallaLMS\Demo\Demo() )->register();
 	}
 
 	public static function url( $view = 'dashboard', array $args = array() ) {
@@ -200,7 +201,7 @@ final class Yalla_Admin {
 		}
 
 		$view  = isset( $_GET['view'] ) ? sanitize_key( $_GET['view'] ) : 'dashboard'; // phpcs:ignore WordPress.Security.NonceVerification
-		$views = array( 'dashboard', 'settings', 'students', 'courses', 'course', 'assignments', 'qa', 'announcements', 'exams', 'exam', 'bank', 'results', 'reports', 'instructors', 'certificates', 'live' );
+		$views = array( 'dashboard', 'settings', 'students', 'courses', 'course', 'assignments', 'qa', 'announcements', 'exams', 'exam', 'bank', 'results', 'reports', 'instructors', 'certificates', 'live', 'demo' );
 		if ( ! in_array( $view, $views, true ) ) {
 			$view = 'soon';
 		}
@@ -209,7 +210,7 @@ final class Yalla_Admin {
 		}
 		// Exam screens whose templates have longer names.
 		$view = 'bank' === $view ? 'question-bank' : ( 'results' === $view ? 'exam-results' : $view );
-		if ( in_array( $view, array( 'settings', 'students', 'instructors' ), true ) && ! current_user_can( 'manage_options' ) ) {
+		if ( in_array( $view, array( 'settings', 'students', 'instructors', 'demo' ), true ) && ! current_user_can( 'manage_options' ) ) {
 			$view = 'dashboard';
 		}
 
