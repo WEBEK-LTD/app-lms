@@ -58,6 +58,7 @@ const SHOWN: readonly ContentStatus[] = ["published"];
 /** Gives points and tells area A the member's total (their profile's points). */
 /** Gives points once per reason and ref; the member's profile moves only by what was recorded. */
 async function award(e: Parameters<QaStore["addPoints"]>[0]): Promise<void> {
+  if (qaHooks().noPoints) return;
   if ((await qaStore().addPoints(e)) && e.points) await qaHooks().pointsChanged(e.memberId, e.points, { reason: e.reason, ref: e.ref, undo: false });
 }
 /** Takes back what that reason and ref gave, by exactly what was taken. */

@@ -3,7 +3,8 @@ import { STARTER_COURSES, STARTER_LANGS, STARTER_QUESTIONS, STARTER_TUTORIALS, t
 import * as academy from "../academy/service";
 import { academyEnvFor } from "../api/academy-routes";
 import type { CommunityContext } from "../api/http";
-import { withQaFor } from "../api/qa-hooks";
+import { qaHooksFor } from "../api/qa-hooks";
+import { withQa } from "../qa/hooks";
 import * as qa from "../qa/service";
 import { qaStore } from "../qa/service";
 
@@ -183,7 +184,9 @@ function summarize(items: StarterPreviewItem[]): StarterResult {
  * whose data changed, skips the rest.
  */
 export async function importStarter(ctx: CommunityContext, adminId: string): Promise<StarterResult> {
-  return withQaFor(ctx, async () => {
+  // The team's official content earns nobody points.
+  const full = { member: null, session: null, lang: "en", params: {}, query: new URLSearchParams(), json: () => ({}), ...ctx } as CommunityContext;
+  return withQa(ctx.store.qa, { ...qaHooksFor(full), noPoints: true }, async () => {
     const records = await recordsOf(ctx);
     const items: StarterPreviewItem[] = [];
     for (const p of plan(ctx, records)) {

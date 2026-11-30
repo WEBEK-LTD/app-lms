@@ -41,6 +41,8 @@ export interface QaHooks {
    * 233 With `from`: what gave them (or, `undo`, what is taken back), for area C's points ledger: its table and daily caps decide.
    */
   pointsChanged(memberId: string, delta: number, from?: { reason: string; ref: string; undo: boolean }): Promise<void>;
+  /** No points for anything done under these hooks (the starter content's import: the team's official content earns nobody points). */
+  noPoints?: boolean;
   notify(input: { memberId: string; kind: QaNoticeKind; actorId: string | null; targetType: "question" | "answer" | "reply"; targetId: string; data: { actor?: string; title?: string; count?: number }; link: string }): Promise<void>;
 }
 

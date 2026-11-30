@@ -53,6 +53,8 @@ describe("starter content", () => {
     expect(course.lessons).toHaveLength(STARTER_COURSES[0]!.lessons.length);
     expect(course.quizzes).toHaveLength(1);
 
+    // The team's official content earns nobody points.
+    expect((await c.deps.store.base.getMember(admin.id))!.points).toBe(0);
     const again = await api<Json>(c, "POST", "/admin/starter/import", { token: admin.token });
     expect(again.body).toMatchObject({ created: 0, updated: 0, unchanged: TOTAL });
     expect((await api<Json>(c, "GET", "/academy/courses")).body.items).toHaveLength(courses.length);
