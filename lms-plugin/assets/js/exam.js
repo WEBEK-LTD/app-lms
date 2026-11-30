@@ -15,6 +15,12 @@
 	// Rich text from the server is already filtered there (wp_kses); this is a second
 	// line of defence: only harmless tags and attributes survive.
 	var OK_TAGS = /^(P|BR|B|STRONG|I|EM|U|SUP|SUB|CODE|PRE|SPAN|DIV|UL|OL|LI|BLOCKQUOTE|H2|H3|H4|A|IMG|FIGURE|FIGCAPTION|TABLE|THEAD|TBODY|TR|TH|TD|HR|MARK|S|SMALL)$/;
+	/** The text of some HTML, read from an inert template: no tag survives and nothing runs. */
+	function plainText(html) {
+		var tpl = document.createElement('template');
+		tpl.innerHTML = String(html == null ? '' : html);
+		return tpl.content.textContent || '';
+	}
 	function rich(html) {
 		var tpl = document.createElement('template');
 		tpl.innerHTML = String(html == null ? '' : html);
@@ -224,7 +230,7 @@
 		}
 		var blanks = q.type === 'fill_blanks' || q.type === 'fill_dropdown';
 		var title = el(blanks ? 'div' : 'h2', 'yx-qt' + (blanks ? ' yx-blanks' : ''), rich(q.content));
-		if (!blanks && q.content.replace(/<[^>]+>/g, '').length > 160) { title.classList.add('long'); }
+		if (!blanks && plainText(q.content).length > 160) { title.classList.add('long'); }
 		box.appendChild(title);
 		if (q.image) { box.appendChild(el('figure', 'yx-qimg', '<img src="' + esc(q.image) + '" alt="">')); }
 		if (X.show_hints && q.hint) {
@@ -451,7 +457,7 @@
 		dropdown: function (q) {
 			var s = el('select', 'yx-input yx-select');
 			s.appendChild(new Option(t.pick, ''));
-			q.answers.forEach(function (a) { var o = new Option(a.text.replace(/<[^>]+>/g, ''), a.id); s.appendChild(o); });
+			q.answers.forEach(function (a) { var o = new Option(plainText(a.text), a.id); s.appendChild(o); });
 			s.value = q.v || '';
 			s.onchange = function () { setV(q, s.value || null); };
 			return s;
