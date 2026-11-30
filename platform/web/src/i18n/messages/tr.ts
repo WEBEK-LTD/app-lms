@@ -593,7 +593,7 @@ export const tr: Messages = {
     noSignIn: "Giriş gerekmez",
     signedIn: "Giriş gerekir",
     optional: "Giriş isteğe bağlı",
-    englishNote: "Aşağıdaki uç noktalar, alanlar ve örnekler, openapi.yaml dosyasında olduğu gibi İngilizcedir.",
+    englishNote: "Yollar, alan adları, değerler ve örnekler openapi.yaml dosyasında olduğu gibi İngilizce kalır.",
   },
   legal: {
     nav: "YASAL",
