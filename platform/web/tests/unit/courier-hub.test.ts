@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { newApp } from "@/lib/app/setup";
 import { handleCourierHub, type CourierHubDeps, type CourierHubResult } from "@/lib/courier-hub/service";
-import { hubReviewNotes } from "@/lib/courier-hub/review";
+import { COURIER_PLAY_URL, courierHubSetting, hubReviewNotes } from "@/lib/courier-hub/review";
 import type { MemoryStore } from "@/lib/data/memory";
 import { DEFAULT_HOSTED_SETTINGS, type App, type Courier, type HostedDevice, type Shipment } from "@/lib/data/types";
 import { notifyDeps } from "@/lib/delivery/flow";
@@ -386,6 +386,15 @@ describe("104.8.2 Yallapp Courier", () => {
     expect(notes).toContain("the phone number +201009998888 and the code 135790");
     expect(notes).toContain("test courier of Sahm Express");
     expect(hubReviewNotes({ reviewPhone: null, reviewEmail: null, reviewCode: "135790", playUrl: null, appStoreUrl: null }, null)).toBeNull();
+  });
+
+  it("104.8 links Yallapp Courier on Google Play by default; a link set in Admin wins, and the App Store has none until one is set", async () => {
+    clearPlatformSettingsCache();
+    expect(await courierHubSetting(store, { fresh: true })).toMatchObject({ playUrl: COURIER_PLAY_URL, appStoreUrl: null });
+    const play = "https://play.google.com/store/apps/details?id=tr.com.yallapp.courier&hl=ar";
+    await store.setPlatformSetting("courierHub", { reviewPhone: null, reviewEmail: null, reviewCode: null, playUrl: play, appStoreUrl: null }, "team@yallapp.test", NOW);
+    clearPlatformSettingsCache();
+    expect(await courierHubSetting(store, { fresh: true })).toMatchObject({ playUrl: play, appStoreUrl: null });
   });
 
   it("104.8.3 reads where couriers work from a delivery company's settings form", () => {

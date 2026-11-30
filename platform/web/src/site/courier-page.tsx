@@ -8,7 +8,7 @@ import { PhoneFrame } from "@/components/device-frame";
 import { StoreMark } from "@/components/brand-marks";
 import { getStore } from "@/lib/data";
 import { siteMetadata } from "@/lib/seo";
-import { platformSetting } from "@/lib/settings/platform";
+import { COURIER_PLAY_URL, courierHubSetting } from "@/lib/courier-hub/review";
 import { localePath } from "@/i18n/paths";
 import { messagesFor, type Lang } from "@/i18n";
 
@@ -17,7 +17,7 @@ import { messagesFor, type Lang } from "@/i18n";
  * of the delivery companies on Yallapp, in the site's own look (the night,
  * ivory and cream, Ember for the numbers) with its type and components. Its
  * store buttons come from Admin › Settings › Yallapp Courier (`courierHub`):
- * a store with no link yet says "Coming soon", never a link that doesn't work.
+ * a store with no link yet has no button, never a link that doesn't work.
  */
 
 type Words = {
@@ -26,11 +26,6 @@ type Words = {
   eyebrow: string;
   headline: string;
   sub: string;
-  appStore: string;
-  googlePlay: string;
-  soonAppStore: string;
-  soonGooglePlay: string;
-  soonLine: string;
   journeyEyebrow: string;
   featuresEyebrow: string;
   shotsEyebrow: string;
@@ -56,11 +51,6 @@ const WORDS: Record<Lang, Words> = {
     eyebrow: "An app by Yallapp",
     headline: "Every delivery, in your courier's pocket.",
     sub: "Yallapp's own app for the couriers of delivery companies on Yallapp: their jobs, every step and the way there, for every company they ride for.",
-    appStore: "Download on the App Store",
-    googlePlay: "Get it on Google Play",
-    soonAppStore: "Coming soon to the App Store",
-    soonGooglePlay: "Coming soon to Google Play",
-    soonLine: "Coming soon to",
     journeyEyebrow: "Delivery, step by step",
     featuresEyebrow: "The app",
     shotsEyebrow: "From the app",
@@ -101,11 +91,6 @@ const WORDS: Record<Lang, Words> = {
     eyebrow: "تطبيق من Yallapp",
     headline: "كل توصيلة، في جيب مندوبك.",
     sub: "تطبيق Yallapp الخاص بمناديب شركات التوصيل على Yallapp: مهامهم، وكل خطوة، والطريق إليها، لكل شركة يعملون معها.",
-    appStore: "حمّله من App Store",
-    googlePlay: "احصل عليه من Google Play",
-    soonAppStore: "قريبًا على App Store",
-    soonGooglePlay: "قريبًا على Google Play",
-    soonLine: "قريبًا على",
     journeyEyebrow: "التوصيل خطوة بخطوة",
     featuresEyebrow: "التطبيق",
     shotsEyebrow: "من التطبيق",
@@ -146,11 +131,6 @@ const WORDS: Record<Lang, Words> = {
     eyebrow: "Yallapp’ın bir uygulaması",
     headline: "Her teslimat, kuryenizin cebinde.",
     sub: "Yallapp’taki teslimat şirketlerinin kuryeleri için Yallapp’ın kendi uygulaması: işleri, her adımı ve yolu, çalıştıkları her şirket için.",
-    appStore: "App Store’dan indirin",
-    googlePlay: "Google Play’den alın",
-    soonAppStore: "Yakında App Store’da",
-    soonGooglePlay: "Yakında Google Play’de",
-    soonLine: "Yakında",
     journeyEyebrow: "Adım adım teslimat",
     featuresEyebrow: "Uygulama",
     shotsEyebrow: "Uygulamadan",
@@ -192,11 +172,12 @@ export function courierPageMetadata(lang: Lang): Metadata {
   return siteMetadata(lang, { title: w.title, description: w.description, path: "/yallapp-courier" });
 }
 
-/** The published store links, from Admin › Settings › Yallapp Courier; none while it isn't published. */
-async function storeLinks(): Promise<{ appStore: string | null; googlePlay: string | null }> {
-  const setting = await platformSetting(await getStore(), "courierHub").catch(() => null);
-  const v = setting?.value;
-  return { appStore: v?.appStoreUrl || null, googlePlay: v?.playUrl || null };
+type Links = { appStore: string | null; googlePlay: string | null };
+
+/** The published store links, from Admin › Settings › Yallapp Courier (Google Play has a default); none for a store it isn't on yet. */
+async function storeLinks(): Promise<Links> {
+  const setting = await courierHubSetting(await getStore()).catch(() => ({ playUrl: COURIER_PLAY_URL, appStoreUrl: null }));
+  return { appStore: setting.appStoreUrl || null, googlePlay: setting.playUrl || null };
 }
 
 /** A real screen of the app in the site's own phone frame (components/device-frame.tsx). */
@@ -208,43 +189,35 @@ function Phone({ file, alt, className = "", eager = false }: { file: string; alt
   );
 }
 
-type Links = { appStore: string | null; googlePlay: string | null };
-
-/** The two store buttons, as Yallapp Business has them (components/business-app.tsx); "Coming soon" for a store with no link yet. */
-function Stores({ links, w, lang }: { links: Links; w: Words; lang: Lang }) {
+/** The store buttons, as Yallapp Business has them (components/business-app.tsx): only the stores the app is on. */
+function Stores({ links, lang }: { links: Links; lang: Lang }) {
   const b = messagesFor(lang).businessApp;
-  const box = "flex h-[56px] items-center gap-3 rounded-[14px] ps-4 pe-5 no-underline";
   const stores = [
-    { id: "app-store", url: links.appStore, mark: "app_store", name: "App Store", line: b.appStoreLine, soon: w.soonAppStore },
-    { id: "google-play", url: links.googlePlay, mark: "google_play", name: "Google Play", line: b.googlePlayLine, soon: w.soonGooglePlay },
+    { id: "app-store", url: links.appStore, mark: "app_store", name: "App Store", line: b.appStoreLine },
+    { id: "google-play", url: links.googlePlay, mark: "google_play", name: "Google Play", line: b.googlePlayLine },
   ] as const;
+  const live = stores.filter((s) => s.url);
+  if (!live.length) return null;
   return (
     <ul className="m-0 flex list-none flex-wrap gap-3 p-0" data-courier-stores="">
-      {stores.map((s) => (
+      {live.map((s) => (
         <li key={s.id}>
-          {s.url ? (
-            <a href={s.url} target="_blank" rel="noopener" className={`${box} bg-ivory text-midnight transition-[translate] hover:-translate-y-px hover:text-midnight`} data-courier-store={s.id}>
-              <StoreMark store={s.mark} size={28} />
-              <span className="flex flex-col items-start gap-[3px] leading-none">
-                <span className="text-[11px] font-medium opacity-80">{s.line}</span>
-                <span className="text-[18px] font-bold tracking-[-0.2px]" dir="ltr">
-                  {s.name}
-                </span>
+          <a
+            href={s.url!}
+            target="_blank"
+            rel="noopener"
+            className="flex h-[56px] items-center gap-3 rounded-[14px] bg-ivory ps-4 pe-5 text-midnight no-underline transition-[translate] hover:-translate-y-px hover:text-midnight"
+            data-courier-store={s.id}
+          >
+            <StoreMark store={s.mark} size={28} />
+            <span className="flex flex-col items-start gap-[3px] leading-none">
+              <span className="text-[11px] font-medium opacity-80">{s.line}</span>
+              <span className="text-[18px] font-bold tracking-[-0.2px]" dir="ltr">
+                {s.name}
               </span>
-              <span className="sr-only">{b.newTab}</span>
-            </a>
-          ) : (
-            <span className={`${box} border border-night-line text-white`} data-courier-soon={s.id}>
-              <StoreMark store={s.mark} size={28} className="opacity-70" />
-              <span aria-hidden="true" className="flex flex-col items-start gap-[3px] leading-none">
-                <span className="text-[11px] font-medium text-night-text">{w.soonLine}</span>
-                <span className="text-[18px] font-bold tracking-[-0.2px]" dir="ltr">
-                  {s.name}
-                </span>
-              </span>
-              <span className="sr-only">{s.soon}</span>
             </span>
-          )}
+            <span className="sr-only">{b.newTab}</span>
+          </a>
         </li>
       ))}
     </ul>
@@ -275,7 +248,7 @@ export async function CourierPage({ lang }: { lang: Lang }) {
             {w.headline}
           </h1>
           <p className="m-0 max-w-[34em] text-[17px] leading-[1.7] text-night-text sm:text-[19px]">{w.sub}</p>
-          <Stores links={links} w={w} lang={lang} />
+          <Stores links={links} lang={lang} />
         </div>
         {/* Two phones, tilted and overlapping; the band's bottom edge cuts them. */}
         <div className="relative h-[400px] sm:h-[560px] min-[900px]:h-auto min-[900px]:min-h-[620px] min-[900px]:self-stretch">
