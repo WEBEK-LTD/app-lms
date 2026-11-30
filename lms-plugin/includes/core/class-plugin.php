@@ -41,6 +41,7 @@ final class Plugin {
 
 		$this->services['settings'] = new Settings();
 		$this->services['license']  = new License_Client( $this->settings() );
+		( new \YallaLMS\License\Updater( $this->services['license'] ) )->register();
 		$this->services['license']->register();
 
 		$gate = new Gate( $this->license() );
