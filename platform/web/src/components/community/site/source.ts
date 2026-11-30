@@ -160,8 +160,17 @@ export async function questions(q: { viewerId: string | null; lang: CmLang; tab:
   return pageOf(await inQa(() => qa.listQuestions({ ...rest, ...TAB[tab] })), questionOf);
 }
 
+/** A page's slug as the address carried it: Arabic and Turkish slugs arrive percent-encoded. */
+function slugOf(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
 export async function question(idOrSlug: string, o: { viewerId: string | null; lang: CmLang; countView?: boolean }): Promise<QuestionDetail | null> {
-  const q = await orNull(inQa(() => qa.getQuestion(idOrSlug, o)));
+  const q = await orNull(inQa(() => qa.getQuestion(slugOf(idOrSlug), o)));
   if (!q) return null;
   return { ...questionOf(q), body: q.body, myVote: q.myVote, mine: q.canAccept, answers: q.answers.map(answerOf) };
 }
@@ -181,7 +190,7 @@ export async function tutorials(q: { viewerId: string | null; lang: CmLang; sect
 }
 
 export async function tutorial(slug: string, o: { viewerId: string | null; lang: CmLang; countView?: boolean }): Promise<TutorialDetail | null> {
-  const t = await orNull(inQa(() => qa.getTutorial(slug, o)));
+  const t = await orNull(inQa(() => qa.getTutorial(slugOf(slug), o)));
   return t ? { ...tutorialOf(t), body: t.body, videoUrl: t.videoUrl } : null;
 }
 

@@ -1,6 +1,7 @@
 import { MysqlQaStore } from "../qa/mysql";
 import { MysqlAcademyStore } from "../academy/mysql";
 import { MysqlSocialStore } from "../social/mysql";
+import { MysqlStarterStore } from "../starter/store";
 import type { CommunityDb } from "./db";
 import type { CommunityQaStore } from "./qa";
 import { YALLAPP_TENANT, type CommunityTenant } from "../types";
@@ -11,10 +12,12 @@ export class MysqlCommunityQaStore extends MysqlQaStore implements CommunityQaSt
   readonly tenant: CommunityTenant;
   readonly social: MysqlSocialStore;
   readonly academy: MysqlAcademyStore;
+  readonly starter: MysqlStarterStore;
   constructor(db: CommunityDb, tenant: CommunityTenant = YALLAPP_TENANT) {
     super(db as never, tenant);
     this.tenant = tenant;
     this.social = new MysqlSocialStore(db);
     this.academy = new MysqlAcademyStore(db);
+    this.starter = new MysqlStarterStore(db);
   }
 }

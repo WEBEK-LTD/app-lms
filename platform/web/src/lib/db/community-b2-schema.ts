@@ -250,3 +250,21 @@ export const communityCertificates = mysqlTable(
   },
   (t) => [uniqueIndex("community_certificates_code").on(t.code), uniqueIndex("community_certificates_member").on(t.memberId, t.courseId)],
 );
+
+// ---------------------------------------------------------------- Starter content (the team's official Q&A, tutorials and courses)
+
+/** Which record each starter item became, so a second import updates it instead of adding another (0171). */
+export const communityStarterItems = mysqlTable(
+  "community_starter_items",
+  {
+    tenant: tenant(),
+    /** The item's stable key with its language and part: "q:create-account:en", "a:create-account:en", "course:first-app:ar". */
+    itemKey: varchar("item_key", { length: 160 }).notNull(),
+    kind: varchar("kind", { length: 16 }).notNull(),
+    targetId: id("target_id").notNull(),
+    /** The data file's version of it, to update only what changed. */
+    hash: varchar("hash", { length: 64 }).notNull(),
+    importedAt: time("imported_at").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.tenant, t.itemKey] })],
+);
