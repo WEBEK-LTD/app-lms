@@ -105,6 +105,10 @@ export async function SiteFooter({ full = false, lang = DEFAULT_LANG }: { full?:
               <FooterHeading>{b.footerHeading}</FooterHeading>
               <span className="text-[14px]">{b.footerText}</span>
               <BusinessAppButtons labels={b} label={b.storesLabel} tone="night" size="sm" className="gap-2.5" />
+              {/* 104.8 Yallapp Courier, Yallapp's own app for the couriers of delivery companies on Yallapp. */}
+              <Link href={lp("/yallapp-courier")} className={`${footerLink} text-[14px] font-semibold`} data-footer-courier-app="">
+                {b.courierLink}
+              </Link>
             </div>
           </div>
           <nav aria-label={m.nav.product} className="flex flex-[1_1_140px] flex-col gap-3 text-[15px]">

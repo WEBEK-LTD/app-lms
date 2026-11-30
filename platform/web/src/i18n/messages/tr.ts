@@ -172,6 +172,7 @@ export const tr: Messages = {
     newTab: "(yeni sekmede açılır)",
     footerHeading: "YALLAPP BUSINESS",
     footerText: "Siz ve ekibiniz için uygulama.",
+    courierLink: "Yallapp Courier: kuryeleriniz için uygulama",
     docsTitle: "Uygulamayı indirin",
     mockToday: "Bugün",
     mockSales: "Satışlar",

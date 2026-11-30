@@ -30,6 +30,8 @@ const EXACT_PAGES = new Set([
   "/black-friday",
   // 232 Yallapp Community on the marketing site.
   "/yallapp-community",
+  // 104.8 Yallapp Courier.
+  "/yallapp-courier",
   "/docs",
   "/developers",
   "/terms",

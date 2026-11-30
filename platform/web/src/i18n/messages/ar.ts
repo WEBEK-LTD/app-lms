@@ -172,6 +172,7 @@ export const ar: Messages = {
     newTab: "(يفتح في علامة تبويب جديدة)",
     footerHeading: "Yallapp Business",
     footerText: "التطبيق لك ولفريقك.",
+    courierLink: "Yallapp Courier: تطبيق مناديبك",
     docsTitle: "حمّل التطبيق",
     mockToday: "اليوم",
     mockSales: "المبيعات",

@@ -180,6 +180,7 @@ export const en = {
     newTab: "(opens in a new tab)",
     footerHeading: "YALLAPP BUSINESS",
     footerText: "The app for you and your team.",
+    courierLink: "Yallapp Courier: the app for your couriers",
     docsTitle: "Get the app",
     mockToday: "Today",
     mockSales: "Sales",
