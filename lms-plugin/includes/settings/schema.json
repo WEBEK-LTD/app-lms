@@ -2811,18 +2811,18 @@
      {
       "type": "pair",
       "label": "Signer",
-      "desc": "",
+      "desc": "Printed under the signature. Leave empty to show the academy name.",
       "origin": "TP",
       "key": "certificate.signer",
       "a": {
        "key": "certificate.signer_a",
        "label": "Name",
-       "default": "Layla Nasser"
+       "default": ""
       },
       "b": {
        "key": "certificate.signer_b",
        "label": "Title",
-       "default": "Academic Director"
+       "default": ""
       }
      },
      {
@@ -2852,10 +2852,10 @@
      {
       "type": "text",
       "label": "Certificate ID Format",
-      "desc": "",
+      "desc": "Use {year}, {number} (counts up), {course} (course ID) and {random}.",
       "origin": "N",
       "key": "certificate.certificate_id_format",
-      "default": "AT-{year}-{number}",
+      "default": "YL-{year}-{number}",
       "mono": true
      }
     ]
@@ -3067,26 +3067,26 @@
      {
       "type": "text",
       "label": "From Name",
-      "desc": "",
+      "desc": "Leave empty to use the site name.",
       "origin": "TP",
       "key": "email.from_name",
-      "default": "Atelier Academy"
+      "default": ""
      },
      {
       "type": "text",
       "label": "From Address",
-      "desc": "",
+      "desc": "Leave empty to use the WordPress admin email.",
       "origin": "TP",
       "key": "email.from_address",
-      "default": "hello@atelier.academy"
+      "default": ""
      },
      {
       "type": "textarea",
       "label": "Footer Text",
-      "desc": "",
+      "desc": "{site} is replaced with the site name.",
       "origin": "TP",
       "key": "email.footer_text",
-      "default": "You receive this email because you have an account on Atelier Academy."
+      "default": "You receive this email because you have an account on {site}."
      }
     ]
    },

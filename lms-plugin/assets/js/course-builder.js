@@ -18,7 +18,7 @@
 
   /* ------------------------------------------------------------- helpers */
 
-  function icon(n, s) { return '<svg class="yl-ic" width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (B.icons[n] || '') + '</svg>'; }
+  function icon(n, s) { return '<svg class="yl-ic" width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">' + (B.icons[n] || '') + '</svg>'; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function $(sel, el) { return (el || host).querySelector(sel); }
   function $$(sel, el) { return Array.prototype.slice.call((el || host).querySelectorAll(sel)); }

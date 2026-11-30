@@ -48,6 +48,11 @@ final class Yalla_Admin {
 		add_action( 'admin_post_yalla_save_settings', array( $this, 'handle_save' ) );
 		add_action( 'admin_post_yalla_device_signout', array( $this, 'handle_device_signout' ) );
 		add_action( 'admin_post_yalla_devices_reset', array( $this, 'handle_devices_reset' ) );
+		add_action( 'admin_post_yalla_grade', array( $this, 'handle_grade' ) );
+		add_action( 'admin_post_yalla_qa_reply', array( $this, 'handle_qa_reply' ) );
+		add_action( 'admin_post_yalla_review_status', array( $this, 'handle_review_status' ) );
+		add_action( 'admin_post_yalla_announce', array( $this, 'handle_announce' ) );
+		add_action( 'admin_post_yalla_announce_delete', array( $this, 'handle_announce_delete' ) );
 		add_action( 'admin_init', array( $this, 'maybe_route' ) );
 		add_filter( 'login_redirect', array( $this, 'login_redirect' ), 20, 3 );
 		( new Cleanup( $this->settings ) )->register();
@@ -189,11 +194,11 @@ final class Yalla_Admin {
 		}
 
 		$view  = isset( $_GET['view'] ) ? sanitize_key( $_GET['view'] ) : 'dashboard'; // phpcs:ignore WordPress.Security.NonceVerification
-		$views = array( 'dashboard', 'settings', 'students', 'courses', 'course' );
+		$views = array( 'dashboard', 'settings', 'students', 'courses', 'course', 'assignments', 'qa', 'announcements' );
 		if ( ! in_array( $view, $views, true ) ) {
 			$view = 'soon';
 		}
-		if ( in_array( $view, array( 'courses', 'course' ), true ) && ! current_user_can( 'teach_yalla_lms' ) ) {
+		if ( in_array( $view, array( 'courses', 'course', 'assignments', 'qa', 'announcements' ), true ) && ! current_user_can( 'teach_yalla_lms' ) ) {
 			$view = 'dashboard';
 		}
 		if ( in_array( $view, array( 'settings', 'students' ), true ) && ! current_user_can( 'manage_options' ) ) {
@@ -221,8 +226,8 @@ final class Yalla_Admin {
 	public function nav() {
 		$sections = array(
 			''         => array( array( 'dashboard', 'layout-dashboard', __( 'Dashboard', 'yalla-lms' ), true ), array( 'reports', 'chart-line', __( 'Reports', 'yalla-lms' ), false ) ),
-			'Learning' => array( array( 'courses', 'book-open', __( 'Courses', 'yalla-lms' ), true ), array( 'exams', 'clipboard-check', __( 'Exams', 'yalla-lms' ), false ), array( 'bank', 'layers', __( 'Question Bank', 'yalla-lms' ), false ), array( 'assignments', 'notebook-pen', __( 'Assignments', 'yalla-lms' ), false ), array( 'live', 'video', __( 'Live Classes', 'yalla-lms' ), false ), array( 'certificates', 'award', __( 'Certificates', 'yalla-lms' ), false ) ),
-			'People'   => array( array( 'students', 'users', __( 'Students', 'yalla-lms' ), true ), array( 'instructors', 'graduation-cap', __( 'Instructors', 'yalla-lms' ), false ), array( 'qa', 'messages-square', __( 'Q&A', 'yalla-lms' ), false ), array( 'announcements', 'megaphone', __( 'Announcements', 'yalla-lms' ), false ) ),
+			'Learning' => array( array( 'courses', 'book-open', __( 'Courses', 'yalla-lms' ), true ), array( 'exams', 'clipboard-check', __( 'Exams', 'yalla-lms' ), false ), array( 'bank', 'layers', __( 'Question Bank', 'yalla-lms' ), false ), array( 'assignments', 'notebook-pen', __( 'Assignments', 'yalla-lms' ), true ), array( 'live', 'video', __( 'Live Classes', 'yalla-lms' ), false ), array( 'certificates', 'award', __( 'Certificates', 'yalla-lms' ), false ) ),
+			'People'   => array( array( 'students', 'users', __( 'Students', 'yalla-lms' ), true ), array( 'instructors', 'graduation-cap', __( 'Instructors', 'yalla-lms' ), false ), array( 'qa', 'messages-square', __( 'Q&A', 'yalla-lms' ), true ), array( 'announcements', 'megaphone', __( 'Announcements', 'yalla-lms' ), true ) ),
 			'Store'    => array( array( 'orders', 'receipt', __( 'Orders', 'yalla-lms' ), false ), array( 'products', 'package', __( 'Products & Bundles', 'yalla-lms' ), false ), array( 'coupons', 'ticket', __( 'Coupons', 'yalla-lms' ), false ), array( 'subscriptions', 'repeat', __( 'Subscriptions', 'yalla-lms' ), false ), array( 'withdrawals', 'wallet', __( 'Withdrawals', 'yalla-lms' ), false ) ),
 			'Site'     => array( array( 'pages', 'file-text', __( 'Pages & Blog', 'yalla-lms' ), false, admin_url( 'edit.php?post_type=page' ) ), array( 'media', 'image', __( 'Media', 'yalla-lms' ), false, admin_url( 'upload.php' ) ), array( 'theme', 'palette', __( 'Theme', 'yalla-lms' ), false ) ),
 			'System'   => array( array( 'settings', 'shield-check', __( 'Content Protection', 'yalla-lms' ), true, self::url( 'settings', array( 'tab' => 'protection' ) ) ), array( 'settings', 'key-round', __( 'Login & OTP', 'yalla-lms' ), true, self::url( 'settings', array( 'tab' => 'login' ) ) ), array( 'settings', 'smartphone', __( 'Mobile App', 'yalla-lms' ), true, self::url( 'settings', array( 'tab' => 'yallapp' ) ) ), array( 'settings', 'settings', __( 'Settings', 'yalla-lms' ), true, self::url( 'settings' ) ) ),
@@ -290,6 +295,75 @@ final class Yalla_Admin {
 		}
 		$this->flash( array( 'ok', __( 'The student was signed out on every device.', 'yalla-lms' ) ) );
 		wp_safe_redirect( self::url( 'students', array( 'user' => $user ) ) );
+		exit;
+	}
+
+	public function handle_grade() {
+		check_admin_referer( 'yalla_grade' );
+		$sid = isset( $_POST['sub'] ) ? absint( $_POST['sub'] ) : 0;
+		$row = \YallaLMS\Courses\Assignments::get( $sid );
+		if ( ! $row || ! \YallaLMS\Courses\Assignments::can_grade( (int) $row['course_id'] ) ) {
+			wp_die( esc_html__( 'You can’t grade this submission.', 'yalla-lms' ), 403 );
+		}
+		$res = \YallaLMS\Courses\Assignments::grade( $sid, isset( $_POST['points'] ) ? (float) $_POST['points'] : 0, isset( $_POST['feedback'] ) ? sanitize_textarea_field( wp_unslash( $_POST['feedback'] ) ) : '', get_current_user_id() );
+		$this->flash( is_wp_error( $res ) ? array( 'b', $res->get_error_message() ) : array( 'ok', $res['passed'] ? __( 'Graded: passed. The student was emailed.', 'yalla-lms' ) : __( 'Graded: not passed yet. The student was emailed.', 'yalla-lms' ) ) );
+		wp_safe_redirect( self::url( 'assignments', is_wp_error( $res ) ? array( 'sub' => $sid ) : array() ) );
+		exit;
+	}
+
+	/** Course team or admins only. The caller has already checked the nonce. */
+	private function team_guard( $course_id ) {
+		if ( ! $course_id || ! ( current_user_can( 'manage_yalla_lms' ) || \YallaLMS\Courses\Course::can_edit( $course_id ) ) ) {
+			wp_die( esc_html__( 'You can’t do this for that course.', 'yalla-lms' ), 403 );
+		}
+	}
+
+	public function handle_qa_reply() {
+		check_admin_referer( 'yalla_qa_reply' );
+		$course = isset( $_POST['course'] ) ? absint( $_POST['course'] ) : 0;
+		$this->team_guard( $course );
+		$res = \YallaLMS\Courses\Community::post_qa( get_current_user_id(), $course, isset( $_POST['body'] ) ? sanitize_textarea_field( wp_unslash( $_POST['body'] ) ) : '', 0, isset( $_POST['q'] ) ? absint( $_POST['q'] ) : 0 );
+		$this->flash( is_wp_error( $res ) ? array( 'b', $res->get_error_message() ) : array( 'ok', __( 'Answer posted. The student was emailed.', 'yalla-lms' ) ) );
+		wp_safe_redirect( self::url( 'qa' ) );
+		exit;
+	}
+
+	public function handle_review_status() {
+		check_admin_referer( 'yalla_review_status' );
+		$id = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
+		$c  = get_comment( $id );
+		$this->team_guard( $c ? (int) $c->comment_post_ID : 0 );
+		$to = isset( $_POST['to'] ) ? sanitize_key( wp_unslash( $_POST['to'] ) ) : '';
+		if ( 'trash' === $to ) {
+			wp_delete_comment( $id, true );
+			\YallaLMS\Courses\Community::recount( (int) $c->comment_post_ID );
+		} else {
+			wp_set_comment_status( $id, 'approve' === $to ? 'approve' : 'hold' );
+		}
+		$this->flash( array( 'ok', __( 'Review updated.', 'yalla-lms' ) ) );
+		wp_safe_redirect( self::url( 'qa', array( 'tab' => 'reviews' ) ) );
+		exit;
+	}
+
+	public function handle_announce() {
+		check_admin_referer( 'yalla_announce' );
+		$course = isset( $_POST['course'] ) ? absint( $_POST['course'] ) : 0;
+		$this->team_guard( $course );
+		$res = \YallaLMS\Courses\Community::announce( $course, isset( $_POST['title'] ) ? sanitize_text_field( wp_unslash( $_POST['title'] ) ) : '', isset( $_POST['body'] ) ? wp_kses_post( wp_unslash( $_POST['body'] ) ) : '', ! empty( $_POST['notify'] ) );
+		$this->flash( is_wp_error( $res ) ? array( 'b', $res->get_error_message() ) : array( 'ok', ! empty( $_POST['notify'] ) ? __( 'Published and emailed to the students.', 'yalla-lms' ) : __( 'Published.', 'yalla-lms' ) ) );
+		wp_safe_redirect( self::url( 'announcements' ) );
+		exit;
+	}
+
+	public function handle_announce_delete() {
+		check_admin_referer( 'yalla_announce_delete' );
+		$id = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
+		$this->team_guard( (int) get_post_field( 'post_parent', $id ) );
+		if ( \YallaLMS\Courses\Community::ANNOUNCEMENT === get_post_type( $id ) ) {
+			wp_delete_post( $id, true );
+		}
+		$this->flash( array( 'ok', __( 'Announcement deleted.', 'yalla-lms' ) ) );
+		wp_safe_redirect( self::url( 'announcements' ) );
 		exit;
 	}
 

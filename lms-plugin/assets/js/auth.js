@@ -1,6 +1,7 @@
 /* Yalla LMS sign-in: four methods, WhatsApp/email codes, new accounts, password reset. */
 (function () {
   'use strict';
+  function sameSite(url) { var u; try { u = new URL(url, window.location.href); } catch (e) { return ''; } return u.origin === window.location.origin && /^https?:$/.test(u.protocol) ? u.href : ''; }
   var C = window.yallaAuth;
   var root = document.querySelector('[data-yl-auth]');
   if (!C || !root) return;
@@ -179,7 +180,7 @@
 
   function handle(d) {
     if (!d.__ok) { say(d.message); if (d.code && /expired|too_many|used/.test(d.code)) { clearOtp(); } return; }
-    if (d.status === 'signed_in') { window.location.href = C.redirect || d.redirect || '/'; return; }
+    if (d.status === 'signed_in') { window.location.href = sameSite(C.redirect) || sameSite(d.redirect) || '/'; return; }
     if (d.status === 'needs_code') {
       state.challenge = d.challenge; state.purpose = 'admin';
       $('[data-sent-label]').textContent = d.channel === 'whatsapp' ? T.sentWa : T.sentEmail;

@@ -39,9 +39,18 @@ final class Media_Server {
 		if ( is_wp_error( $link ) ) {
 			$this->fail( $link );
 		}
-		$user = wp_get_current_user();
-		if ( ! $user->exists() || $user->ID !== $link['user'] ) {
-			$this->fail( new \WP_Error( 'sign_in', __( 'Sign in to open this file.', 'yalla-lms' ), array( 'status' => 403 ) ) );
+		if ( 0 === strpos( $link['variant'], 'app-' ) ) {
+			// Links for the Yallapp app: the signed token names the student (the app has no website cookie).
+			$link['variant'] = substr( $link['variant'], 4 );
+			$user            = $link['user'] ? get_userdata( $link['user'] ) : new \WP_User( 0 );
+			if ( ! $user || ( $link['user'] && ! $user->exists() ) ) {
+				$this->fail( new \WP_Error( 'sign_in', __( 'Sign in to open this file.', 'yalla-lms' ), array( 'status' => 403 ) ) );
+			}
+		} else {
+			$user = wp_get_current_user();
+			if ( ! $user->exists() || $user->ID !== $link['user'] ) {
+				$this->fail( new \WP_Error( 'sign_in', __( 'Sign in to open this file.', 'yalla-lms' ), array( 'status' => 403 ) ) );
+			}
 		}
 		$id = $link['attachment'];
 		/**
@@ -61,6 +70,11 @@ final class Media_Server {
 			$this->fail( new \WP_Error( 'missing', __( 'This file is missing.', 'yalla-lms' ), array( 'status' => 404 ) ) );
 		}
 		$name = basename( (string) get_attached_file( $id ) );
+
+		// Files students upload with assignments: served as they are, for download.
+		if ( get_post_meta( $id, '_yl_submission_file', true ) ) {
+			$this->send( $path, $mime ? $mime : 'application/octet-stream', $name, 'download' === $variant || ! preg_match( '#^(image|video|audio)/#', $mime ) );
+		}
 
 		if ( 0 === strpos( $mime, 'image/' ) && $this->settings->enabled( 'protection.stamp_watermark_into_images' ) && $this->mark->shows_on( 'Images' ) ) {
 			$stamped = $this->stamped_image( $id, $path, $user );

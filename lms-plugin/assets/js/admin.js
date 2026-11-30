@@ -81,7 +81,7 @@
     var nb = e.target.closest('[data-yl-new-course]');
     if (nb) {
       nb.disabled = true;
-      api('builder/courses', {}).then(function (d) { window.location.href = yallaAdmin.builder + '&id=' + d.id; })
+      api('builder/courses', {}).then(function (d) { window.location.href = yallaAdmin.builder + '&id=' + parseInt(d.id, 10); })
         .catch(function (d) { nb.disabled = false; window.alert((d && d.message) || 'Could not create the course.'); });
       return;
     }
@@ -91,7 +91,7 @@
       if (act.getAttribute('data-yl-ask') && !window.confirm(act.getAttribute('data-yl-ask'))) return;
       act.disabled = true;
       var req = a === 'duplicate' ? api('builder/courses/' + id + '/duplicate') : api('builder/courses/' + id, { action: a });
-      req.then(function (d) { if (a === 'duplicate') window.location.href = yallaAdmin.builder + '&id=' + d.id; else window.location.reload(); })
+      req.then(function (d) { if (a === 'duplicate') window.location.href = yallaAdmin.builder + '&id=' + parseInt(d.id, 10); else window.location.reload(); })
         .catch(function (d) { act.disabled = false; window.alert((d && d.message) || 'That didn’t work.'); });
       return;
     }

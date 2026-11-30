@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+	The app contract suite: runs inside a WordPress site that has Yalla LMS and the
+	Yallapp plugin active, and checks every shape the Yallapp app gets from Yalla LMS.
+
+	YALLA_LMS_WP_LOAD=/path/to/wordpress/wp-load.php vendor/bin/phpunit -c phpunit-contract.xml.dist
+
+	Without YALLA_LMS_WP_LOAD (or without the Yallapp plugin) every test is skipped.
+-->
+<phpunit bootstrap="tests/contract/bootstrap.php" colors="true">
+	<testsuites>
+		<testsuite name="contract">
+			<directory>tests/contract</directory>
+		</testsuite>
+	</testsuites>
+</phpunit>

@@ -64,8 +64,12 @@ final class Plugin {
 		$this->services['login_page']->register();
 		$this->protection()->register();
 
+		( new Mailer( $this->settings() ) )->register();
+
 		$this->services['courses'] = new Courses();
 		$this->services['courses']->register();
+		( new \YallaLMS\Exams\Exams() )->register();
+		( new \YallaLMS\Integrations\Yallapp_Bridge() )->register();
 
 		/**
 		 * Fires after Yalla LMS loaded with an active licence.

@@ -73,6 +73,10 @@ $notice   = isset( $_GET['yl_notice'] ) && 'enrol' === $_GET['yl_notice'] && ! $
 		?>
 			<li><?php UI::e_icon( 'clock', 16 ); ?><?php echo esc_html( Video::runtime_label( $duration ) ); ?></li><?php endif; ?>
 	<?php
+	$rt = \YallaLMS\Courses\Community::rating( $cid ); if ( $rt['count'] ) :
+		?>
+			<li class="yl-crate"><span class="yl-stars" style="--r:<?php echo esc_attr( $rt['avg'] ); ?>" aria-hidden="true"></span><b><?php echo esc_html( number_format_i18n( $rt['avg'], 1 ) ); ?></b><?php /* translators: %s: reviews */ echo esc_html( sprintf( _n( '(%s review)', '(%s reviews)', $rt['count'], 'yalla-lms' ), number_format_i18n( $rt['count'] ) ) ); ?></li><?php endif; ?>
+	<?php
 	$n = Course::student_count( $cid ); if ( $n ) :
 		?>
 			<li><?php UI::e_icon( 'users', 16 ); ?><?php /* translators: %s: students */ echo esc_html( sprintf( _n( '%s student', '%s students', $n, 'yalla-lms' ), number_format_i18n( $n ) ) ); ?></li><?php endif; ?>
@@ -95,12 +99,26 @@ $notice   = isset( $_GET['yl_notice'] ) && 'enrol' === $_GET['yl_notice'] && ! $
 	<?php endif; ?>
 	<div class="yl-ccta-in">
 	<?php
+	if ( $uid && ! $enrolled ) :
+			$wished = in_array( $cid, \YallaLMS\Courses\Community::wishlist( $uid ), true );
+		?>
+		<button class="yl-wish<?php echo $wished ? ' on' : ''; ?>" type="button" data-yl-wish aria-pressed="<?php echo $wished ? 'true' : 'false'; ?>" aria-label="<?php esc_attr_e( 'Save to wishlist', 'yalla-lms' ); ?>">
+		<?php
+		UI::e_icon( 'heart', 20, 'off' );
+		UI::e_icon( 'heart-fill', 20, 'on' );
+		?>
+		</button>
+	<?php endif; ?>
+	<?php
 	if ( $notice ) :
 		?>
 			<div class="yl-cnote"><?php esc_html_e( 'Enrol in the course to open its lessons.', 'yalla-lms' ); ?></div><?php endif; ?>
 	<?php if ( $enrolled ) : ?>
 		<div class="yl-cprog"><span><?php echo 'completed' === $row['status'] ? esc_html__( 'Completed', 'yalla-lms' ) : esc_html( sprintf( /* translators: %d: percent */ __( '%d%% complete', 'yalla-lms' ), $row['progress'] ) ); ?></span><i class="yl-bar"><i style="width:<?php echo (int) $row['progress']; ?>%"></i></i></div>
 		<a class="yl-cbtn pri" href="<?php echo esc_url( Learning::resume_url( $uid, $cid ) ); ?>"><?php echo $row['progress'] ? esc_html__( 'Continue learning', 'yalla-lms' ) : esc_html__( 'Start learning', 'yalla-lms' ); ?></a>
+			<?php $cert = \YallaLMS\Courses\Certificates::of( $uid, $cid ); if ( $cert ) : ?>
+		<a class="yl-cbtn" href="<?php echo esc_url( \YallaLMS\Courses\Certificates::url( $cert['code'] ) ); ?>"><?php UI::e_icon( 'award', 17 ); ?>&nbsp;<?php esc_html_e( 'View your certificate', 'yalla-lms' ); ?></a>
+		<?php endif; ?>
 			<?php if ( 'completed' === $row['status'] && yalla_lms()->settings()->enabled( 'course.course_retake' ) ) : ?>
 		<button class="yl-cbtn" type="button" data-yl-retake><?php esc_html_e( 'Take the course again', 'yalla-lms' ); ?></button>
 		<?php elseif ( 'active' === $row['status'] && 100 === (int) $row['progress'] ) : ?>
@@ -236,6 +254,64 @@ $notice   = isset( $_GET['yl_notice'] ) && 'enrol' === $_GET['yl_notice'] && ! $
 			?>
 		<li><?php echo esc_html( $a ); ?></li><?php endforeach; ?></ul></section>
 	<?php endif; ?>
+	<?php $news = $enrolled ? \YallaLMS\Courses\Community::announcements( array( $cid ), 3 ) : array(); if ( $news ) : ?>
+	<section class="yl-csec"><h2><?php esc_html_e( 'Announcements', 'yalla-lms' ); ?></h2>
+		<?php
+		foreach ( $news as $a ) :
+			?>
+			<article class="yl-cann"><time><?php echo esc_html( get_the_date( 'j M Y', $a ) ); ?></time><b><?php echo esc_html( $a->post_title ); ?></b><div class="yl-prose"><?php echo wp_kses_post( wpautop( $a->post_content ) ); ?></div></article><?php endforeach; ?>
+	</section>
+	<?php endif; ?>
+
+	<?php
+	$reviews = get_comments(
+		array(
+			'post_id' => $cid,
+			'type'    => \YallaLMS\Courses\Community::REVIEW,
+			'status'  => 'approve',
+			'number'  => 20,
+		)
+	);
+	$mine    = $uid ? \YallaLMS\Courses\Community::review_of( $uid, $cid ) : null;
+	if ( $reviews || $enrolled ) :
+		?>
+	<section class="yl-csec" id="reviews"><h2><?php esc_html_e( 'Reviews', 'yalla-lms' ); ?></h2>
+		<?php if ( $rt['count'] ) : ?>
+		<div class="yl-rsum"><div class="big"><b><?php echo esc_html( number_format_i18n( $rt['avg'], 1 ) ); ?></b><span class="yl-stars" style="--r:<?php echo esc_attr( $rt['avg'] ); ?>"></span><small><?php /* translators: %s: count */ echo esc_html( sprintf( _n( '%s review', '%s reviews', $rt['count'], 'yalla-lms' ), number_format_i18n( $rt['count'] ) ) ); ?></small></div>
+		<ul>
+			<?php
+			foreach ( $rt['dist'] as $star => $num ) :
+				?>
+			<li><span><?php echo (int) $star; ?>★</span><i><i style="width:<?php echo (int) ( $rt['count'] ? $num * 100 / $rt['count'] : 0 ); ?>%"></i></i><small><?php echo (int) $num; ?></small></li><?php endforeach; ?></ul></div>
+	<?php endif; ?>
+		<?php
+		if ( $enrolled ) :
+			$my_rating = $mine ? (int) get_comment_meta( $mine->comment_ID, 'rating', true ) : 0;
+			?>
+		<form class="yl-rform" data-yl-review>
+		<b><?php echo $mine ? esc_html__( 'Your review', 'yalla-lms' ) : esc_html__( 'Rate this course', 'yalla-lms' ); ?></b>
+		<div class="yl-rpick" role="radiogroup" aria-label="<?php esc_attr_e( 'Rating', 'yalla-lms' ); ?>">
+			<?php
+			for ( $i = 5; $i >= 1; $i-- ) :
+				?>
+			<input type="radio" id="yl-r<?php echo (int) $i; ?>" name="rating" value="<?php echo (int) $i; ?>" <?php checked( $my_rating, $i ); ?>><label for="yl-r<?php echo (int) $i; ?>" title="<?php echo (int) $i; ?>">★</label><?php endfor; ?></div>
+		<textarea name="text" rows="3" placeholder="<?php esc_attr_e( 'What did you like? What could be better?', 'yalla-lms' ); ?>"><?php echo $mine ? esc_textarea( $mine->comment_content ) : ''; ?></textarea>
+		<div><button class="yl-cbtn pri sm" type="submit"><?php echo $mine ? esc_html__( 'Update review', 'yalla-lms' ) : esc_html__( 'Post review', 'yalla-lms' ); ?></button><span class="yl-rmsg" role="status"></span></div>
+		</form>
+	<?php endif; ?>
+		<?php
+		foreach ( $reviews as $rv ) :
+			$rr = (int) get_comment_meta( $rv->comment_ID, 'rating', true );
+			?>
+		<article class="yl-review"><div class="yl-review-hd"><span class="yl-cav"><?php echo esc_html( mb_strtoupper( mb_substr( $rv->comment_author, 0, 1 ) ) ); ?></span><b><?php echo esc_html( $rv->comment_author ); ?></b><span class="yl-stars sm" style="--r:<?php echo (int) $rr; ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: stars */ __( '%d out of 5', 'yalla-lms' ), $rr ) ); ?>"></span><time><?php echo esc_html( human_time_diff( strtotime( $rv->comment_date_gmt . ' UTC' ) ) ); ?></time></div>
+			<?php
+			if ( $rv->comment_content ) :
+				?>
+				<p><?php echo esc_html( $rv->comment_content ); ?></p><?php endif; ?></article>
+	<?php endforeach; ?>
+	</section>
+	<?php endif; ?>
+
 	<?php if ( $enrolled && $s['attachments'] && yalla_lms()->protection() ) : ?>
 	<section class="yl-csec"><h2><?php esc_html_e( 'Course files', 'yalla-lms' ); ?></h2><div class="yl-lfiles">
 		<?php

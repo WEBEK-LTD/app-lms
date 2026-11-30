@@ -9,6 +9,41 @@ Status: draft for review · Owner: Webek LTD · Applies to Yalla LMS ≥ 1.0 and
 
 ---
 
+## Shipped: the Yalla LMS adapter (drop 5)
+
+The Yallapp plugin reads Yalla LMS through `includes/integrations/class-yallapp-adapter.php`:
+`YallaLMS\Integrations\Yallapp_Adapter extends \Yallapp\Lms\Base_Adapter implements Store_Enrolment`.
+`Yallapp_Bridge` offers it on the `yallapp_lms_adapter` filter once `\Yallapp\Lms\Base_Adapter` exists
+(provisional name; the bridge's `ADAPTER_FILTER` constant changes in one place).
+
+| Contract | Yalla LMS |
+|---|---|
+| courses, course, curriculum, categories | `yl_course`, its curriculum table and `yl_course_category`. Locked items carry `locked_reason` and `available_at` (drip) |
+| lesson, can_view_lesson, complete_lesson, progress | Lessons, `Learning::can_open` (enrolment, preview, drip), `Enrolments::complete_item` |
+| enroll_free, grant_course, revoke_course, my_courses | `Enrolments` (`access_ends_at` from the course's access days) |
+| quiz, start_attempt, submit_attempt, attempts | The exam engine. Choice, true/false and short or long text questions are native; any other type, a password, full screen or proctoring opens the exam's own page (`render_mode: webview`) |
+| certificates, reviews, Q&A, wishlist, reset_progress | Native |
+| listen() | `yalla_lms_enrolled` → on_enrolled; a team reply (`yalla_lms_qa_posted`) → on_answered |
+
+**Protected media in the app.** Uploaded videos and exercise files live in the Vault and have no public address.
+The adapter gives the app `?yalla-media=` links signed for the student (`app-` variant): they work without a website
+cookie, for 4 hours (`expires_at`), answer range requests, and Media_Server still checks the student's enrolment and
+stamps PDFs and images with their details. Website links stay bound to the signed-in browser.
+For uploaded videos the adapter also gives `attachment_id`, so the Yallapp lesson renderer signs them with its own
+per-student, expiring link (`content/class-media.php`), exactly as for other LMSs.
+
+**Without the Yallapp plugin** nothing is hooked and the adapter class is never loaded.
+
+**Contract tests.** `tests/contract/` checks every shape the app gets against the required fields and JSON types
+of `docs/api/openapi.yaml` (`tests/contract/schemas.php`, generated from it), on a real site, with fixtures it
+creates and removes itself:
+
+    YALLA_LMS_WP_LOAD=/path/to/wp-load.php vendor/bin/phpunit -c phpunit-contract.xml.dist
+
+Without `YALLA_LMS_WP_LOAD` (CI without a site) the suite is skipped; `vendor/bin/phpunit` runs the unit suite.
+
+---
+
 ## 0. Activation — Yalla LMS runs only with a Yallapp code
 
 > **بالعربي:** البلاجين مش هيشتغل غير بكود تفعيل بيطلع من داشبورد Yallapp. الكود بيتربط بموقع واحد، والبلاجين بيتأكد منه كل 12 ساعة،
