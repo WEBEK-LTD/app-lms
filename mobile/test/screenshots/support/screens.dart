@@ -648,6 +648,36 @@ final websiteShots = <Shot>[
     mapAround: _sahmEnds,
     shadows: true,
   ),
+  // 104.8 For Yallapp Courier's page: Karim's job on its way to Maadi, and
+  // his Done list once it's delivered.
+  Shot(
+    'sahm-courier-on-the-way',
+    api: () => DemoApi.sahm(courier: true, courierStage: 'on_the_way'),
+    appName: 'Sahm Express Courier',
+    build: _courierApp,
+    appType: AppType.delivery,
+    template: AppTemplate.bold,
+    location: '/courier-job/1',
+    mapTiles: true,
+    mapCenter: _sahmTrip,
+    mapAround: _sahmEnds,
+    shadows: true,
+  ),
+  Shot(
+    'sahm-courier-done',
+    api: () => DemoApi.sahm(courier: true, courierStage: 'delivered'),
+    appName: 'Sahm Express Courier',
+    build: _courierApp,
+    appType: AppType.delivery,
+    template: AppTemplate.bold,
+    shadows: true,
+    after: (tester, router) async {
+      router.go('/courier');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Done').first);
+      await tester.pumpAndSettle();
+    },
+  ),
   // Yallapp Studio's demos: food delivery (Sofra Eats) and rides (Masar).
   Shot('food-restaurants', api: DemoApi.food, appType: AppType.food),
   Shot(

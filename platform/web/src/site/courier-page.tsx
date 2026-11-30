@@ -89,6 +89,8 @@ const WORDS: Record<Lang, Words> = {
     shotsText: "From Yallapp's delivery demo, Sahm Express.",
     shots: [
       { file: "sahm-courier", alt: "A job in Yallapp Courier: the pickup and drop-off on a map, the cash to collect and Take this job" },
+      { file: "sahm-courier-on-the-way", alt: "A job on the way in Yallapp Courier: the drop-off on the map, the cash to collect and Delivered" },
+      { file: "sahm-courier-done", alt: "The courier's Done list in Yallapp Courier, with the delivered job" },
       { file: "delivery-courier", alt: "The courier's jobs in Yallapp Courier, on duty" },
     ],
     trust: "Made and published by Yallapp.",
@@ -128,6 +130,8 @@ const WORDS: Record<Lang, Words> = {
     shotsText: "من تطبيق التوصيل التجريبي في Yallapp، سهم إكسبريس.",
     shots: [
       { file: "sahm-courier", alt: "مهمة في Yallapp Courier: الاستلام والتسليم على الخريطة، والمبلغ المطلوب تحصيله، وزر قبول المهمة" },
+      { file: "sahm-courier-on-the-way", alt: "مهمة في الطريق في Yallapp Courier: مكان التسليم على الخريطة، والمبلغ المطلوب تحصيله، وزر تم التسليم" },
+      { file: "sahm-courier-done", alt: "قائمة المهام المنتهية للمندوب في Yallapp Courier، وفيها المهمة المسلَّمة" },
       { file: "delivery-courier", alt: "مهام المندوب في Yallapp Courier أثناء الدوام" },
     ],
     trust: "من تطوير Yallapp ونشرها.",
@@ -167,6 +171,8 @@ const WORDS: Record<Lang, Words> = {
     shotsText: "Yallapp’ın teslimat demosu Sahm Express’ten.",
     shots: [
       { file: "sahm-courier", alt: "Yallapp Courier’da bir iş: haritada alış ve teslim noktaları, tahsil edilecek nakit ve İşi al" },
+      { file: "sahm-courier-on-the-way", alt: "Yallapp Courier’da yoldaki bir iş: haritada teslim noktası, tahsil edilecek nakit ve Teslim edildi" },
+      { file: "sahm-courier-done", alt: "Yallapp Courier’da kuryenin Biten listesi, teslim edilen işle" },
       { file: "delivery-courier", alt: "Yallapp Courier’da mesaideki kuryenin işleri" },
     ],
     trust: "Yallapp tarafından yapıldı ve yayımlandı.",
@@ -317,9 +323,9 @@ export async function CourierPage({ lang }: { lang: Lang }) {
               {w.shotsTitle}
             </h2>
             <p className="m-0 mt-3 text-[18px] text-ink-4">{w.shotsText}</p>
-            <div className="mt-12 flex flex-wrap justify-center gap-10 sm:gap-16">
+            <div className="mt-12 grid grid-cols-2 items-start justify-items-center gap-x-5 gap-y-8 lg:grid-cols-4 lg:gap-x-8">
               {w.shots.map((s, i) => (
-                <Phone key={s.file} src={`/screens/${s.file}.png`} alt={s.alt} className={`w-[260px] max-w-[80%] ${i % 2 ? "sm:mt-24" : ""}`} />
+                <Phone key={s.file} src={`/screens/${s.file}.png`} alt={s.alt} className={`w-full max-w-[250px] ${i % 2 ? "mt-10 lg:mt-24" : ""}`} />
               ))}
             </div>
           </div>
