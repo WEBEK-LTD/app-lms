@@ -253,7 +253,7 @@ export const communityCertificates = mysqlTable(
 
 // ---------------------------------------------------------------- Starter content (the team's official Q&A, tutorials and courses)
 
-/** Which record each starter item became, so a second import updates it instead of adding another (0171). */
+/** Which record each starter item became, so a second import updates it instead of adding another (0180). */
 export const communityStarterItems = mysqlTable(
   "community_starter_items",
   {

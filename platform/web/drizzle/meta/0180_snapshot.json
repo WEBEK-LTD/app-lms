@@ -1,7 +1,7 @@
 {
   "version": "5",
   "dialect": "mysql",
-  "id": "be67eb40-30bc-4eba-8611-0c6024b406b3",
+  "id": "ef88fe62-2e60-423d-a180-bf8cb72852b0",
   "prevId": "9923d321-119b-4f3a-9469-8ffc00799be1",
   "tables": {
     "account_deletion_requests": {

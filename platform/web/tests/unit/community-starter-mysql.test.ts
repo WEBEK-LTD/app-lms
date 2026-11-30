@@ -4,7 +4,7 @@ import { mysqlCommunityStore } from "@/lib/community/store/mysql";
 import { starterSuite } from "./community-starter-suite";
 
 /**
- * The starter content's import on MySQL or MariaDB (migration 0171), with
+ * The starter content's import on MySQL or MariaDB (migration 0180), with
  * YALLAPP_TEST_DATABASE_URL: a database with the migrations applied that
  * this suite may empty (it deletes the community's members and content).
  */

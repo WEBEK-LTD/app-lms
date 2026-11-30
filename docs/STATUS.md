@@ -10,7 +10,7 @@ Last updated: 24 November 2026.
 
 Roadmap 231.Y ("Continue with Yallapp"): Yallapp Community's 4th sign-in, PKCE with a one-time code from yallapp.com.tr, never an admin by itself; the one-tap link suggestion for the same verified email; Yallapp's "Confirm your email" (`users.email_verified_at`), which both need before they trust an email (migration 0158). The app's side ships with area D's app.
 
-Roadmap 236 (Yallapp Community's starter content): the Yallapp Team's official questions, tutorials and free courses in three languages, ready to import from Admin › Starter content; nothing is imported until the owner presses Import (migration 0171).
+Roadmap 236 (Yallapp Community's starter content): the Yallapp Team's official questions, tutorials and free courses in three languages, ready to import from Admin › Starter content; nothing is imported until the owner presses Import (migration 0180).
 
 Roadmap 232–235 area F: Yallapp Community's website for phases 2–4 (feed, stories, posts, showcase, messages, groups, academy with the website's checkout, leaderboard, challenges, member tutorials, pros, jobs, events and live, and their admin), and Dashboard › Community for a client's Community app, on `wip-community-f2`; everything integrated in `wip-community-next`.
 
