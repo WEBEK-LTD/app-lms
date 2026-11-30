@@ -195,7 +195,6 @@ Block order after the ecommerce filter runs: Options, Currency, WooCommerce, Rev
   - Back to Courses, Preview, Course Builder title, Legacy Mode link
   - Save as Draft, Publish / Update / Submit (instructors without publish rights get "Course submitted for review"), Publish Immediately, Schedule, Switch to Draft, Move to Trash
   - Exit with an unsaved-changes prompt
-  - Create with AI / Generate with AI (Pro teaser)
 
 ### Basic step
 **Main column**
@@ -363,7 +362,7 @@ Block order after the ecommerce filter runs: Options, Currency, WooCommerce, Rev
   - Graph (`coordinates`)
   - Puzzle
 - Image Marking, Range, Pin, Graph and Puzzle are disabled in Legacy mode.
-- AI question generation is a Pro teaser.
+- Automatic question generation (a Pro teaser there) is left out on purpose.
 
 **Quiz data storage**
 - Tables: `tutor_quiz_questions`, `tutor_quiz_question_answers`, `tutor_quiz_attempts`, `tutor_quiz_attempt_answers`.

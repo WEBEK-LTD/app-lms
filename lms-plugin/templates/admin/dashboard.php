@@ -60,10 +60,26 @@ $line     = D::path( $series );
 <div class="yl-tile"><div class="k"><?php esc_html_e( 'Sign-in codes · 24 h', 'yalla-lms' ); ?></div><b><?php echo esc_html( number_format_i18n( $codes['sent'] ) ); ?></b><small><?php echo null === $codes['delivered'] ? esc_html__( 'No codes sent yet', 'yalla-lms' ) : esc_html( sprintf( /* translators: %s: percent */ __( '%s%% delivered', 'yalla-lms' ), $codes['delivered'] ) ); ?></small></div>
 <?php endif; ?>
 <?php if ( $w( 'exam_pass_rate' ) ) : ?>
-<div class="yl-tile"><div class="k"><?php esc_html_e( 'Exam pass rate', 'yalla-lms' ); ?></div><b>—</b><small><?php esc_html_e( 'Shows after your first exam', 'yalla-lms' ); ?></small></div>
+	<?php
+	global $wpdb;
+	$yl_at   = \YallaLMS\Core\Installer::table( 'attempts' );
+	$yl_rate = $wpdb->get_row( $wpdb->prepare( "SELECT COUNT(*) n, SUM(passed) p FROM {$yl_at} WHERE status = 'graded' AND finished_at >= %s", gmdate( 'Y-m-d H:i:s', time() - 30 * DAY_IN_SECONDS ) ), ARRAY_A ); // phpcs:ignore WordPress.DB
+	?>
+<div class="yl-tile"><div class="k"><?php esc_html_e( 'Exam pass rate · 30 days', 'yalla-lms' ); ?></div>
+	<?php
+	if ( (int) $yl_rate['n'] ) :
+		?>
+	<b><?php echo esc_html( round( (int) $yl_rate['p'] * 100 / (int) $yl_rate['n'] ) . '%' ); ?></b><small><?php /* translators: %d: attempts */ echo esc_html( sprintf( _n( '%d attempt', '%d attempts', (int) $yl_rate['n'], 'yalla-lms' ), (int) $yl_rate['n'] ) ); ?></small>
+		<?php
+else :
+	?>
+	<b>—</b><small><?php esc_html_e( 'Shows after your first exam', 'yalla-lms' ); ?></small><?php endif; ?></div>
 <?php endif; ?>
 <?php if ( $w( 'waiting_for_grading' ) ) : ?>
-<div class="yl-tile"><div class="k"><?php esc_html_e( 'Waiting for grading', 'yalla-lms' ); ?></div><b>0</b><small><?php esc_html_e( 'Essays and assignments', 'yalla-lms' ); ?></small></div>
+	<?php
+	$yl_wait = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$yl_at} WHERE status = 'pending'" ) + (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . \YallaLMS\Core\Installer::table( 'submissions' ) . " WHERE status = 'submitted'" ); // phpcs:ignore WordPress.DB
+	?>
+<div class="yl-tile"><div class="k"><?php esc_html_e( 'Waiting for grading', 'yalla-lms' ); ?></div><b><?php echo (int) $yl_wait; ?></b><small><?php esc_html_e( 'Essays and assignments', 'yalla-lms' ); ?></small></div>
 <?php endif; ?>
 </div>
 
@@ -128,7 +144,39 @@ endif;
 <?php if ( $w( 'today_live_classes_deadlines' ) ) : ?>
 <div class="yl-tile yl-card"><div class="yl-h2"><?php esc_html_e( 'Today', 'yalla-lms' ); ?></div>
 	<div class="yl-li"><span class="yl-tag brand"><?php UI::e_icon( 'message-circle', 13 ); ?></span><div class="t"><b><?php /* translators: %d codes */ echo esc_html( sprintf( __( '%d sign-in codes sent', 'yalla-lms' ), $codes['sent'] ) ); ?></b><span><?php /* translators: %d people */ echo esc_html( sprintf( __( '%d people signed in with a code', 'yalla-lms' ), $codes['signed_in'] ) ); ?></span></div></div>
-	<div class="yl-empty" style="padding:18px 10px"><?php esc_html_e( 'Live classes and deadlines will appear here.', 'yalla-lms' ); ?></div>
+	<?php
+	$yl_day_end = (int) ( new \DateTime( 'tomorrow', wp_timezone() ) )->getTimestamp();
+	$yl_today   = get_posts(
+		array(
+			'post_type'      => \YallaLMS\Live\Live::TYPE,
+			'post_status'    => 'publish',
+			'posts_per_page' => 5,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+			'orderby'        => 'meta_value_num',
+			'order'          => 'ASC',
+			'meta_key'       => \YallaLMS\Live\Live::START, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- a handful of live classes, for the admin.
+			'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+				array(
+					'key'     => \YallaLMS\Live\Live::START,
+					'value'   => array( time() - 3 * HOUR_IN_SECONDS, $yl_day_end ),
+					'compare' => 'BETWEEN',
+					'type'    => 'NUMERIC',
+				),
+			),
+		)
+	);
+	foreach ( $yl_today as $yl_live_id ) :
+		$yl_live = \YallaLMS\Live\Live::get( $yl_live_id );
+		if ( ! $yl_live ) {
+			continue;
+		}
+		?>
+	<a class="yl-li" href="<?php echo esc_url( \YallaLMS\Admin\Yalla_Admin::url( 'live', array( 'id' => $yl_live_id ) ) ); ?>"><span class="yl-tag"><?php UI::e_icon( 'video', 13 ); ?></span><div class="t"><b><?php echo esc_html( $yl_live['title'] ); ?></b><span><?php echo esc_html( wp_date( get_option( 'time_format' ), $yl_live['starts_at'] ) . ( $yl_live['course'] ? ' · ' . get_the_title( $yl_live['course'] ) : '' ) ); ?></span></div></a>
+	<?php endforeach; ?>
+	<?php if ( ! $yl_today ) : ?>
+	<div class="yl-empty" style="padding:18px 10px"><?php esc_html_e( 'No live classes today.', 'yalla-lms' ); ?></div>
+	<?php endif; ?>
 </div>
 <?php endif; ?>
 </div>

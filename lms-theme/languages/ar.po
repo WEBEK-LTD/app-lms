@@ -1,0 +1,2766 @@
+# Copyright (C) 2026 Yalla LMS
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Yalla 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yalla-theme\n"
+"POT-Creation-Date: 2026-11-30T20:21:40+00:00\n"
+"PO-Revision-Date: 2026-11-30 20:22+0000\n"
+"Last-Translator: Yallapp\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Domain: yalla\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Theme Name of the theme
+#: style.css inc/elementor.php:21 inc/setup.php:147
+msgid "Yalla"
+msgstr "Yalla"
+
+#. Theme URI of the theme
+#: style.css
+msgid "https://yalla-lms.com/theme"
+msgstr "https://yalla-lms.com/theme"
+
+#. Description of the theme
+#: style.css
+msgid ""
+"The companion theme for Yalla LMS. Two styles, Academy (light editorial) and"
+" Noir (cinematic dark), each with light and dark modes. Course catalogue and"
+" course pages built on Yalla LMS, learning paths, instructors, free lessons,"
+" a journal, WooCommerce shop, cart and checkout, Elementor widgets, and full"
+" Arabic (right-to-left) support."
+msgstr ""
+"القالب المرافق لـ Yalla LMS. بأسلوبين: Academy (تحريري فاتح) وNoir (داكن "
+"سينمائي)، ولكل منهما وضع فاتح وداكن. كتالوج كورسات وصفحات كورسات مبنية على "
+"Yalla LMS، ومسارات تعليمية، ومدرّسون، ودروس مجانية، ومدونة، ومتجر "
+"WooCommerce مع السلة وإتمام الشراء، وعناصر Elementor، ودعم كامل للعربية (من "
+"اليمين إلى اليسار)."
+
+#. Author of the theme
+#: style.css
+msgid "Yalla LMS"
+msgstr "Yalla LMS"
+
+#. Author URI of the theme
+#: style.css
+msgid "https://yalla-lms.com"
+msgstr "https://yalla-lms.com"
+
+#: 404.php:13
+msgid "Or start from one of these"
+msgstr "أو ابدأ من أحد هذه الروابط"
+
+#: archive-yalla_path.php:14 archive-yalla_path.php:15 inc/home.php:18
+#: inc/home.php:96 inc/paths.php:22 inc/paths.php:26 inc/paths.php:27
+#: inc/template-tags.php:465 single-yalla_path.php:54
+#: template-parts/home/paths.php:37
+msgid "Learning paths"
+msgstr "المسارات التعليمية"
+
+#: archive-yalla_path.php:16 inc/home.php:97
+msgid "One goal. {Clear steps.}"
+msgstr "هدف واحد. {خطوات واضحة.}"
+
+#: archive-yalla_path.php:17 inc/home.php:98
+msgid "Curated sequences of courses with one final exam and one certificate."
+msgstr "تسلسلات مختارة من الكورسات بامتحان نهائي واحد وشهادة واحدة."
+
+#: archive-yl_course.php:15 archive-yl_course.php:34 inc/template-tags.php:462
+#: search.php:116 template-parts/home/courses.php:17
+#: template-parts/quick-links.php:13
+msgid "All courses"
+msgstr "كل الكورسات"
+
+#: archive-yl_course.php:16
+msgid ""
+"Self-paced lessons, live classes and exams with certificates you can verify."
+msgstr ""
+"دروس بالسرعة التي تناسبك، وحصص مباشرة، وامتحانات بشهادات يمكن التحقق منها."
+
+#. translators: %s: number of courses
+#: archive-yl_course.php:26
+#, php-format
+msgid "Search %s course, topics or instructors"
+msgid_plural "Search %s courses, topics or instructors"
+msgstr[0] "ابحث في %s كورس والمواضيع والمدرّسين"
+msgstr[1] "ابحث في كورس واحد والمواضيع والمدرّسين"
+msgstr[2] "ابحث في كورسين والمواضيع والمدرّسين"
+msgstr[3] "ابحث في %s كورسات والمواضيع والمدرّسين"
+msgstr[4] "ابحث في %s كورسًا والمواضيع والمدرّسين"
+msgstr[5] "ابحث في %s كورس والمواضيع والمدرّسين"
+
+#: archive-yl_course.php:33 archive-yl_course.php:80
+#: inc/elementor/class-yalla-theme-widget-categories.php:30
+#: inc/elementor/class-yalla-theme-widget-categories.php:62
+msgid "Course categories"
+msgstr "تصنيفات الكورسات"
+
+#. Template Name of the theme
+#: archive-yl_course.php:41 inc/template-tags.php:468
+#: page-templates/free-lessons.php:46 template-parts/quick-links.php:17
+msgid "Free lessons"
+msgstr "دروس مجانية"
+
+#: archive-yl_course.php:46 author.php:43 author.php:91
+#: inc/elementor/class-yalla-theme-widget-courses.php:46
+#: inc/elementor/class-yalla-theme-widget-courses.php:47 inc/home.php:99
+#: inc/template-tags.php:52 page-templates/instructors.php:21 search.php:67
+#: search.php:104 single-yalla_path.php:38 single-yl_course.php:21
+#: template-parts/cards/instructor.php:53 template-parts/home/paths.php:69
+msgid "Courses"
+msgstr "الكورسات"
+
+#: archive-yl_course.php:69
+msgid "Course catalogue"
+msgstr "كتالوج الكورسات"
+
+#. translators: %d: courses
+#. translators: %d: number of courses
+#: archive-yl_course.php:92 archive-yl_course.php:107
+#: inc/elementor/class-yalla-theme-widget-categories.php:68
+#: template-parts/cards/path.php:11 template-parts/course/body.php:214
+#: template-parts/home/paths.php:69 template-parts/home/paths.php:83
+#, php-format
+msgid "%d course"
+msgid_plural "%d courses"
+msgstr[0] "%d كورس"
+msgstr[1] "كورس واحد"
+msgstr[2] "كورسان"
+msgstr[3] "%d كورسات"
+msgstr[4] "%d كورسًا"
+msgstr[5] "%d كورس"
+
+#. translators: 1: first 2: last
+#: archive-yl_course.php:109
+#, php-format
+msgid "Showing %1$d–%2$d"
+msgstr "عرض %1$d–%2$d"
+
+#. translators: %d: results
+#: archive-yl_course.php:109
+#, php-format
+msgid "of %d result"
+msgid_plural "of %d results"
+msgstr[0] "من %d نتيجة"
+msgstr[1] "من نتيجة واحدة"
+msgstr[2] "من نتيجتين"
+msgstr[3] "من %d نتائج"
+msgstr[4] "من %d نتيجة"
+msgstr[5] "من %d نتيجة"
+
+#: archive-yl_course.php:128
+msgid "Sort by"
+msgstr "الترتيب حسب"
+
+#: archive-yl_course.php:132
+#: inc/elementor/class-yalla-theme-widget-courses.php:83
+msgid "Newest"
+msgstr "الأحدث"
+
+#: archive-yl_course.php:133
+msgid "Most popular"
+msgstr "الأكثر شعبية"
+
+#: archive-yl_course.php:134
+#: inc/elementor/class-yalla-theme-widget-courses.php:84
+msgid "Name"
+msgstr "الاسم"
+
+#: archive-yl_course.php:135
+msgid "Oldest"
+msgstr "الأقدم"
+
+#: archive-yl_course.php:141
+msgid "Sort"
+msgstr "ترتيب"
+
+#: archive-yl_course.php:158
+msgid "No courses match these filters"
+msgstr "لا توجد كورسات تطابق عوامل التصفية"
+
+#: archive-yl_course.php:159
+msgid "Try fewer filters or another search."
+msgstr "جرّب عوامل تصفية أقل أو بحثًا آخر."
+
+#: archive-yl_course.php:160
+msgid "Clear filters"
+msgstr "مسح عوامل التصفية"
+
+#. Template Name of the theme
+#: author.php:24 inc/elementor/class-yalla-theme-widget-instructors.php:30
+#: inc/elementor/class-yalla-theme-widget-instructors.php:46
+#: inc/elementor/class-yalla-theme-widget-instructors.php:47 inc/home.php:21
+#: inc/home.php:104 inc/template-tags.php:469 page-templates/about.php:88
+#: page-templates/free-lessons.php:50 page-templates/instructors.php:19
+msgid "Instructors"
+msgstr "المدرّسون"
+
+#. translators: %s: first name
+#: author.php:32
+#, php-format
+msgid "About %s"
+msgstr "عن %s"
+
+#. translators: %s: name
+#: author.php:45
+#, php-format
+msgid "Courses by {%s}"
+msgstr "كورسات {%s}"
+
+#: author.php:64 author.php:93 template-parts/course/body.php:46
+#: template-parts/course/body.php:254
+msgid "Reviews"
+msgstr "التقييمات"
+
+#: author.php:65
+msgid "What students {say.}"
+msgstr "ماذا يقول {الطلاب.}"
+
+#: author.php:88
+msgid "At a glance"
+msgstr "نظرة سريعة"
+
+#: author.php:90 inc/elementor/class-yalla-theme-widget-testimonials.php:47
+#: inc/home.php:109 single-yalla_path.php:44
+#: template-parts/cards/instructor.php:52
+msgid "Students"
+msgstr "الطلاب"
+
+#: author.php:92 page-templates/instructors.php:24
+msgid "Average rating"
+msgstr "متوسط التقييم"
+
+#: author.php:98
+msgid "Details"
+msgstr "التفاصيل"
+
+#: author.php:116 inc/paths.php:23 single-yalla_path.php:49
+msgid "Learning path"
+msgstr "مسار تعليمي"
+
+#: author.php:121 template-parts/home/paths.php:79
+msgid "See the path"
+msgstr "عرض المسار"
+
+#. translators: %s: comments
+#: comments.php:20
+#, php-format
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] "%s تعليق"
+msgstr[1] "تعليق واحد"
+msgstr[2] "تعليقان"
+msgstr[3] "%s تعليقات"
+msgstr[4] "%s تعليقًا"
+msgstr[5] "%s تعليق"
+
+#: footer.php:58 inc/home.php:27
+msgid "Newsletter"
+msgstr "النشرة البريدية"
+
+#: footer.php:64
+msgid "Language"
+msgstr "اللغة"
+
+#: header.php:25
+msgid "Skip to content"
+msgstr "انتقل إلى المحتوى"
+
+#: header.php:51 header.php:73
+msgid "Main"
+msgstr "الرئيسية"
+
+#: header.php:56 inc/assets.php:50
+msgid "Menu"
+msgstr "القائمة"
+
+#: header.php:70
+msgid "Close menu"
+msgstr "إغلاق القائمة"
+
+#: home.php:14 home.php:31 inc/home.php:111 inc/template-tags.php:62
+msgid "Journal"
+msgstr "المدونة"
+
+#: home.php:15
+msgid "Essays, guides and notes from the people who teach here."
+msgstr "مقالات وأدلة وملاحظات من المدرّسين هنا."
+
+#: home.php:47 inc/elementor/class-yalla-theme-widget-categories.php:46
+msgid "Categories"
+msgstr "التصنيفات"
+
+#: home.php:48 page-templates/instructors.php:61 search.php:77
+#: woocommerce/archive-product.php:26
+msgid "All"
+msgstr "الكل"
+
+#: home.php:54
+msgid "Search articles"
+msgstr "البحث في المقالات"
+
+#: inc/assets.php:51
+msgid "Close"
+msgstr "إغلاق"
+
+#: inc/assets.php:52
+msgid "Switch to dark mode"
+msgstr "التبديل إلى الوضع الداكن"
+
+#: inc/assets.php:53
+msgid "Switch to light mode"
+msgstr "التبديل إلى الوضع الفاتح"
+
+#: inc/assets.php:54
+msgid "Link copied"
+msgstr "تم نسخ الرابط"
+
+#: inc/assets.php:55
+msgid "Saved to your wishlist"
+msgstr "تمت الإضافة إلى قائمة رغباتك"
+
+#: inc/assets.php:56
+msgid "Removed from your wishlist"
+msgstr "تمت الإزالة من قائمة رغباتك"
+
+#: inc/assets.php:57
+msgid "We couldn’t reach the site. Try again."
+msgstr "تعذّر الوصول إلى الموقع. حاول مرة أخرى."
+
+#: inc/assets.php:58
+msgid "Sign in to save courses."
+msgstr "سجّل الدخول لحفظ الكورسات."
+
+#: inc/content.php:192 page-templates/contact.php:34 page-templates/faq.php:74
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#: inc/content.php:193
+msgid "LinkedIn"
+msgstr "LinkedIn"
+
+#: inc/content.php:194 inc/customizer.php:289 page-templates/contact.php:40
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#: inc/content.php:200
+msgid "Copy link"
+msgstr "نسخ الرابط"
+
+#: inc/customizer.php:53
+msgid "Yalla theme"
+msgstr "قالب Yalla"
+
+#: inc/customizer.php:103
+msgid "Style and colours"
+msgstr "الأسلوب والألوان"
+
+#: inc/customizer.php:105
+msgid ""
+"Empty fields follow the Yalla LMS design settings (brand colour, light or "
+"dark, fonts, corners), then the style’s own defaults."
+msgstr ""
+"الحقول الفارغة تتبع إعدادات تصميم Yalla LMS (اللون الأساسي، الوضع الفاتح أو "
+"الداكن، الخطوط، الزوايا)، ثم الإعدادات الافتراضية للأسلوب."
+
+#: inc/customizer.php:111
+msgid "Style"
+msgstr "الشكل"
+
+#: inc/customizer.php:116
+msgid "Academy: light editorial, dark rounded panels"
+msgstr "Academy: تحريري فاتح، بلوحات داكنة مستديرة"
+
+#: inc/customizer.php:117
+msgid "Noir: cinematic, full-bleed and dark-first"
+msgstr "Noir: سينمائي، بعرض كامل والوضع الداكن أولًا"
+
+#: inc/customizer.php:124
+msgid "Colour mode"
+msgstr "وضع الألوان"
+
+#: inc/customizer.php:129
+msgid "Follow Yalla LMS (Default theme)"
+msgstr "اتبع Yalla LMS (القالب الافتراضي)"
+
+#: inc/customizer.php:130
+msgid "Light"
+msgstr "فاتح"
+
+#: inc/customizer.php:131
+msgid "Dark"
+msgstr "داكن"
+
+#: inc/customizer.php:132
+msgid "Auto (follows the device)"
+msgstr "تلقائي (حسب الجهاز)"
+
+#: inc/customizer.php:136
+msgid "Let visitors switch light and dark"
+msgstr "السماح للزوار بالتبديل بين الفاتح والداكن"
+
+#: inc/customizer.php:137
+msgid "Brand colour (buttons and highlights)"
+msgstr "اللون الأساسي (الأزرار والعناصر البارزة)"
+
+#: inc/customizer.php:138
+msgid "Academy panel colour (header and footer panels)"
+msgstr "لون لوحات Academy (لوحات الرأس والتذييل)"
+
+#: inc/customizer.php:139 inc/customizer.php:144 inc/customizer.php:157
+msgid "Follow Yalla LMS"
+msgstr "اتبع Yalla LMS"
+
+#: inc/customizer.php:143
+msgid "Latin font"
+msgstr "الخط اللاتيني"
+
+#: inc/customizer.php:148
+msgid "Arabic font"
+msgstr "الخط العربي"
+
+#: inc/customizer.php:152
+msgid "Corners"
+msgstr "الزوايا"
+
+#: inc/customizer.php:158
+msgid "Sharp"
+msgstr "حادة"
+
+#: inc/customizer.php:159
+msgid "Soft"
+msgstr "ناعمة"
+
+#: inc/customizer.php:160
+msgid "Round"
+msgstr "مستديرة"
+
+#: inc/customizer.php:164
+msgid "Load fonts from Google Fonts"
+msgstr "تحميل الخطوط من Google Fonts"
+
+#: inc/customizer.php:164
+msgid "Off uses the visitor’s system fonts."
+msgstr "عند الإيقاف تُستخدم خطوط نظام الزائر."
+
+#: inc/customizer.php:165
+msgid "Sticky header"
+msgstr "رأس ثابت"
+
+#: inc/customizer.php:166
+msgid "Show breadcrumbs"
+msgstr "إظهار مسار التنقّل"
+
+#: inc/customizer.php:167
+msgid "Show the site name next to the logo image"
+msgstr "إظهار اسم الموقع بجانب صورة الشعار"
+
+#: inc/customizer.php:168
+msgid "Enable learning paths"
+msgstr "تفعيل المسارات التعليمية"
+
+#: inc/customizer.php:174
+msgid "Front page sections"
+msgstr "أقسام الصفحة الرئيسية"
+
+#: inc/customizer.php:176
+msgid ""
+"Turn sections on or off and set their order (lower numbers first). Sections "
+"without content (no paths, products or posts yet) hide themselves."
+msgstr ""
+"فعّل الأقسام أو أوقفها وحدد ترتيبها (الأرقام الأصغر أولًا). الأقسام التي لا "
+"تحتوي على محتوى (لا مسارات أو منتجات أو مقالات بعد) تختفي تلقائيًا."
+
+#: inc/customizer.php:182
+msgid "A static front page shows"
+msgstr "الصفحة الرئيسية الثابتة تعرض"
+
+#: inc/customizer.php:187
+msgid "The theme sections"
+msgstr "أقسام القالب"
+
+#: inc/customizer.php:188
+msgid "The page content (block editor or Elementor)"
+msgstr "محتوى الصفحة (محرر المكوّنات أو Elementor)"
+
+#. translators: %s: section name
+#: inc/customizer.php:196
+#, php-format
+msgid "Show: %s"
+msgstr "إظهار: %s"
+
+#. translators: %s: section name
+#: inc/customizer.php:201
+#, php-format
+msgid "Order: %s"
+msgstr "الترتيب: %s"
+
+#: inc/customizer.php:217
+msgid "Front page hero"
+msgstr "الواجهة الرئيسية للصفحة الرئيسية"
+
+#: inc/customizer.php:219
+msgid ""
+"Wrap words in {braces} to give them the accent colour. Numbers come from "
+"your courses unless you type your own."
+msgstr ""
+"ضع الكلمات بين قوسين معقوفين {هكذا} لتأخذ اللون المميز. الأرقام تُحسب من "
+"كورساتك ما لم تكتب أرقامك الخاصة."
+
+#: inc/customizer.php:223 inc/elementor/class-yalla-theme-widget-hero.php:49
+msgid "Announcement tag"
+msgstr "وسم الإعلان"
+
+#: inc/customizer.php:224 inc/elementor/class-yalla-theme-widget-hero.php:50
+msgid "Announcement"
+msgstr "إعلان"
+
+#: inc/customizer.php:225 inc/lms.php:658
+msgid "Headline"
+msgstr "العنوان الرئيسي"
+
+#: inc/customizer.php:226 inc/elementor/class-yalla-theme-widget-hero.php:68
+msgid "Intro"
+msgstr "المقدمة"
+
+#. translators: %s: button
+#: inc/customizer.php:227 inc/customizer.php:269
+#: inc/elementor/class-yalla-theme-widget-cta.php:79
+#: inc/elementor/class-yalla-theme-widget-hero.php:52
+msgid "First button"
+msgstr "الزر الأول"
+
+#: inc/customizer.php:228
+msgid "First button link (empty: course catalogue)"
+msgstr "رابط الزر الأول (فارغ: كتالوج الكورسات)"
+
+#. translators: %s: button
+#: inc/customizer.php:229 inc/customizer.php:270
+#: inc/elementor/class-yalla-theme-widget-cta.php:79
+#: inc/elementor/class-yalla-theme-widget-hero.php:53
+msgid "Second button"
+msgstr "الزر الثاني"
+
+#: inc/customizer.php:230
+msgid "Second button link (empty: free lessons page)"
+msgstr "رابط الزر الثاني (فارغ: صفحة الدروس المجانية)"
+
+#: inc/customizer.php:231
+msgid "Hero image"
+msgstr "صورة الواجهة"
+
+#: inc/customizer.php:231
+msgid "Empty uses the most popular course’s image, or a plain tone."
+msgstr "عند تركها فارغة تُستخدم صورة الكورس الأكثر شعبية، أو لون سادة."
+
+#. translators: %d: number position
+#: inc/customizer.php:234
+#, php-format
+msgid "Number %d (empty: automatic)"
+msgstr "الرقم %d (فارغ: تلقائي)"
+
+#. translators: %d: number position
+#: inc/customizer.php:236
+#, php-format
+msgid "Number %d label"
+msgstr "وصف الرقم %d"
+
+#: inc/customizer.php:243
+msgid "Section headings"
+msgstr "عناوين الأقسام"
+
+#: inc/customizer.php:245
+msgid "Wrap the second half of a heading in {braces} for the softer colour."
+msgstr ""
+"ضع النصف الثاني من العنوان بين قوسين معقوفين {هكذا} ليأخذ اللون الأهدأ."
+
+#: inc/customizer.php:256
+msgid "Home questions come from this page (Details blocks)"
+msgstr "أسئلة الصفحة الرئيسية تأتي من هذه الصفحة (مكوّنات «التفاصيل»)"
+
+#: inc/customizer.php:262
+msgid "Footer"
+msgstr "التذييل"
+
+#: inc/customizer.php:266
+msgid "About text"
+msgstr "نص «من نحن»"
+
+#: inc/customizer.php:267
+msgid "Show the call to action (Academy)"
+msgstr "إظهار الدعوة إلى الإجراء (Academy)"
+
+#: inc/customizer.php:268
+msgid "Call to action headline"
+msgstr "عنوان الدعوة إلى الإجراء"
+
+#: inc/customizer.php:271
+msgid "Second button link (empty: contact page)"
+msgstr "رابط الزر الثاني (فارغ: صفحة التواصل)"
+
+#: inc/customizer.php:272
+msgid "App Store link"
+msgstr "رابط App Store"
+
+#: inc/customizer.php:273
+msgid "Google Play link"
+msgstr "رابط Google Play"
+
+#: inc/customizer.php:274
+msgid "Newsletter form shortcode (from your email plugin)"
+msgstr "الكود المختصر لنموذج النشرة البريدية (من إضافة البريد لديك)"
+
+#: inc/customizer.php:275
+msgid "Or: newsletter form address (receives “email”)"
+msgstr "أو: عنوان نموذج النشرة البريدية (يستقبل الحقل «email»)"
+
+#: inc/customizer.php:276
+msgid "Copyright line (empty: © year and site name)"
+msgstr "سطر حقوق النشر (فارغ: © السنة واسم الموقع)"
+
+#: inc/customizer.php:282
+msgid "Contact details"
+msgstr "بيانات التواصل"
+
+#: inc/customizer.php:284
+msgid "Used by the Contact page template and the footer."
+msgstr "يستخدمها قالب صفحة التواصل والتذييل."
+
+#: inc/customizer.php:287
+msgid "WhatsApp number (international format)"
+msgstr "رقم WhatsApp (بالصيغة الدولية)"
+
+#: inc/customizer.php:288 page-templates/contact.php:37
+msgid "Phone"
+msgstr "الهاتف"
+
+#: inc/customizer.php:290
+msgid "Address"
+msgstr "العنوان"
+
+#: inc/customizer.php:291
+msgid "Directions link (maps)"
+msgstr "رابط الاتجاهات (الخرائط)"
+
+#: inc/customizer.php:292
+msgid "Opening hours, one per line as “Days: hours”"
+msgstr "مواعيد العمل، موعد في كل سطر بصيغة «الأيام: الساعات»"
+
+#: inc/customizer.php:293
+msgid "Contact form shortcode (empty: the page content)"
+msgstr "الكود المختصر لنموذج التواصل (فارغ: محتوى الصفحة)"
+
+#: inc/elementor/class-yalla-theme-widget-categories.php:47
+msgid "Browse by subject"
+msgstr "تصفّح حسب المجال"
+
+#: inc/elementor/class-yalla-theme-widget-categories.php:48
+msgid "Number of categories"
+msgstr "عدد التصنيفات"
+
+#: inc/elementor/class-yalla-theme-widget-courses.php:30
+msgid "Course grid"
+msgstr "شبكة الكورسات"
+
+#: inc/elementor/class-yalla-theme-widget-courses.php:47 inc/home.php:100
+msgid "Start with a {single course.}"
+msgstr "ابدأ بـ {كورس واحد.}"
+
+#: inc/elementor/class-yalla-theme-widget-courses.php:48
+msgid "Number of courses"
+msgstr "عدد الكورسات"
+
+#: inc/elementor/class-yalla-theme-widget-courses.php:52
+msgid "Columns"
+msgstr "الأعمدة"
+
+#: inc/elementor/class-yalla-theme-widget-courses.php:62
+msgid "All categories"
+msgstr "كل التصنيفات"
+
+#: inc/elementor/class-yalla-theme-widget-courses.php:69
+#: template-parts/course/filters.php:40
+msgid "Category"
+msgstr "التصنيف"
+
+#: inc/elementor/class-yalla-theme-widget-courses.php:78
+msgid "Order"
+msgstr "الطلب"
+
+#: inc/elementor/class-yalla-theme-widget-courses.php:82
+msgid "Most enrolled"
+msgstr "الأكثر تسجيلًا"
+
+#: inc/elementor/class-yalla-theme-widget-cta.php:30
+#: inc/elementor/class-yalla-theme-widget-cta.php:47
+msgid "Call to action"
+msgstr "دعوة إلى الإجراء"
+
+#: inc/elementor/class-yalla-theme-widget-cta.php:51
+#: inc/elementor/class-yalla-theme-widget.php:43
+msgid "Eyebrow"
+msgstr "النص التمهيدي"
+
+#: inc/elementor/class-yalla-theme-widget-cta.php:53
+#: template-parts/course/buy.php:45 template-parts/course/buy.php:85
+#: template-parts/head/thanks.php:52
+msgid "Start learning"
+msgstr "ابدأ التعلّم"
+
+#: inc/elementor/class-yalla-theme-widget-cta.php:59
+#: inc/elementor/class-yalla-theme-widget-hero.php:51
+msgid "Headline ({accent})"
+msgstr "العنوان الرئيسي ({accent})"
+
+#: inc/elementor/class-yalla-theme-widget-cta.php:67
+msgid "Text"
+msgstr "النص"
+
+#: inc/elementor/class-yalla-theme-widget-cta.php:87
+msgid "Link"
+msgstr "الرابط"
+
+#: inc/elementor/class-yalla-theme-widget-hero.php:30
+msgid "Hero with numbers"
+msgstr "واجهة بالأرقام"
+
+#: inc/elementor/class-yalla-theme-widget-hero.php:47
+msgid "Hero"
+msgstr "الواجهة"
+
+#: inc/elementor/class-yalla-theme-widget-hero.php:74
+msgid "First button link"
+msgstr "رابط الزر الأول"
+
+#: inc/elementor/class-yalla-theme-widget-hero.php:75
+msgid "Second button link"
+msgstr "رابط الزر الثاني"
+
+#: inc/elementor/class-yalla-theme-widget-hero.php:88
+msgid "Image"
+msgstr "الصورة"
+
+#: inc/elementor/class-yalla-theme-widget-hero.php:95
+msgid "Show numbers"
+msgstr "إظهار الأرقام"
+
+#: inc/elementor/class-yalla-theme-widget-instructors.php:47 inc/home.php:105
+msgid "Learn from people {who build.}"
+msgstr "تعلّم من أشخاص {يصنعون الفرق.}"
+
+#: inc/elementor/class-yalla-theme-widget-instructors.php:48
+msgid "Number of instructors"
+msgstr "عدد المدرّسين"
+
+#: inc/elementor/class-yalla-theme-widget-instructors.php:52
+msgid "Card"
+msgstr "بطاقة"
+
+#: inc/elementor/class-yalla-theme-widget-instructors.php:56
+msgid "Portrait"
+msgstr "صورة شخصية"
+
+#: inc/elementor/class-yalla-theme-widget-instructors.php:57
+msgid "Profile with numbers"
+msgstr "ملف شخصي بالأرقام"
+
+#: inc/elementor/class-yalla-theme-widget-stats.php:30
+#: inc/elementor/class-yalla-theme-widget-stats.php:46
+msgid "Numbers"
+msgstr "أرقام"
+
+#: inc/elementor/class-yalla-theme-widget-stats.php:47
+#: page-templates/about.php:78
+msgid "In numbers"
+msgstr "بالأرقام"
+
+#: inc/elementor/class-yalla-theme-widget-stats.php:47
+#: page-templates/about.php:79
+msgid "The academy {today.}"
+msgstr "الأكاديمية {اليوم.}"
+
+#: inc/elementor/class-yalla-theme-widget-stats.php:52
+msgid "Number"
+msgstr "رقم"
+
+#: inc/elementor/class-yalla-theme-widget-stats.php:59
+msgid "Label"
+msgstr "الوصف"
+
+#: inc/elementor/class-yalla-theme-widget-stats.php:66
+msgid "Your own numbers (empty: from your courses)"
+msgstr "أرقامك الخاصة (فارغ: من كورساتك)"
+
+#: inc/elementor/class-yalla-theme-widget-testimonials.php:30
+#: inc/elementor/class-yalla-theme-widget-testimonials.php:46 inc/home.php:23
+msgid "Testimonials"
+msgstr "آراء الطلاب"
+
+#: inc/elementor/class-yalla-theme-widget-testimonials.php:47 inc/home.php:110
+msgid "Our graduates {say it best.}"
+msgstr "خريجونا {يقولونها أفضل.}"
+
+#: inc/elementor/class-yalla-theme-widget-testimonials.php:48
+msgid "Number of reviews"
+msgstr "عدد التقييمات"
+
+#: inc/elementor/class-yalla-theme-widget-testimonials.php:49
+msgid "Minimum stars"
+msgstr "أقل عدد من النجوم"
+
+#: inc/elementor/class-yalla-theme-widget.php:51
+msgid "Heading"
+msgstr "العنوان"
+
+#: inc/elementor/class-yalla-theme-widget.php:54
+msgid "Wrap words in {braces} for the softer colour."
+msgstr "ضع الكلمات بين قوسين معقوفين {هكذا} لتأخذ اللون الأهدأ."
+
+#: inc/elementor/class-yalla-theme-widget.php:107
+msgid "Activate Yalla LMS to show courses here."
+msgstr "فعّل Yalla LMS لعرض الكورسات هنا."
+
+#. translators: %s: amount in US dollars
+#: inc/helpers.php:161
+#, php-format
+msgid "≈ US$%s"
+msgstr "≈ US$%s"
+
+#: inc/home.php:17
+msgid "Hero with stats"
+msgstr "واجهة بالإحصائيات"
+
+#: inc/home.php:19
+msgid "Popular courses"
+msgstr "الكورسات الأكثر شعبية"
+
+#: inc/home.php:20 inc/home.php:101
+msgid "Why us"
+msgstr "لماذا نحن"
+
+#: inc/home.php:22 inc/home.php:107
+msgid "From the shop"
+msgstr "من المتجر"
+
+#: inc/home.php:24
+msgid "From the journal"
+msgstr "من المدونة"
+
+#: inc/home.php:25 inc/home.php:113 inc/template-tags.php:472
+#: single-yalla_path.php:157
+msgid "Questions"
+msgstr "الأسئلة"
+
+#: inc/home.php:26
+msgid "App download"
+msgstr "تنزيل التطبيق"
+
+#: inc/home.php:88 template-parts/head/course.php:85
+#: woocommerce/content-product.php:27
+msgid "New"
+msgstr "جديد"
+
+#: inc/home.php:89
+msgid "A new cohort is now enrolling"
+msgstr "التسجيل مفتوح الآن لدفعة جديدة"
+
+#: inc/home.php:90
+msgid "The school that fits in your evenings."
+msgstr "المدرسة التي تناسب أمسياتك."
+
+#: inc/home.php:90
+msgid "Learn from people who {do the work.}"
+msgstr "تعلّم من أشخاص {يمارسون ما يعلّمون.}"
+
+#: inc/home.php:91
+msgid ""
+"Practical courses taught by people who practise what they teach. Real "
+"projects, timed exams and certificates anyone can verify."
+msgstr ""
+"كورسات عملية يقدّمها أشخاص يمارسون ما يدرّسونه. مشاريع حقيقية، وامتحانات "
+"بوقت محدد، وشهادات يمكن لأي شخص التحقق منها."
+
+#: inc/home.php:92 page-templates/about.php:23
+msgid "Explore courses"
+msgstr "استكشف الكورسات"
+
+#: inc/home.php:94
+msgid "Watch a free lesson"
+msgstr "شاهد درسًا مجانيًا"
+
+#: inc/home.php:97
+msgid "Start with a path"
+msgstr "ابدأ بمسار"
+
+#: inc/home.php:100
+msgid "Popular this month"
+msgstr "الأكثر شعبية هذا الشهر"
+
+#: inc/home.php:102
+msgid "Learning that holds up"
+msgstr "تعلّم يصمد"
+
+#: inc/home.php:102
+msgid "Taught the way it’s {practised.}"
+msgstr "نعلّمه كما {يُمارَس.}"
+
+#: inc/home.php:103
+msgid "Everything a serious academy needs, in one place."
+msgstr "كل ما تحتاجه أكاديمية جادة، في مكان واحد."
+
+#: inc/home.php:106 inc/template-tags.php:58 inc/template-tags.php:497
+msgid "Shop"
+msgstr "المتجر"
+
+#: inc/home.php:108
+msgid "Books, kits and gift cards for your courses."
+msgstr "كتب وأدوات وبطاقات هدايا لكورساتك."
+
+#: inc/home.php:110
+msgid "What students say"
+msgstr "ماذا يقول الطلاب"
+
+#: inc/home.php:112
+msgid "Notes from {the studio.}"
+msgstr "ملاحظات من {الاستوديو.}"
+
+#: inc/home.php:114
+msgid "Before you {enrol.}"
+msgstr "قبل أن {تشترك.}"
+
+#: inc/home.php:115
+msgid "Keep learning {on your phone.}"
+msgstr "واصل التعلّم {على هاتفك.}"
+
+#: inc/home.php:116
+msgid ""
+"Download lessons, get reminders before live classes and pick up where you "
+"stopped."
+msgstr ""
+"نزّل الدروس، واحصل على تذكيرات قبل الحصص المباشرة، وأكمل من حيث توقفت."
+
+#: inc/home.php:117
+msgid "One good idea, {every week.}"
+msgstr "فكرة جيدة واحدة، {كل أسبوع.}"
+
+#: inc/home.php:118
+msgid ""
+"A short email with one essay, one exercise and early access to new cohorts."
+msgstr "رسالة قصيرة بمقال واحد وتمرين واحد ووصول مبكر إلى الدفعات الجديدة."
+
+#: inc/home.php:119
+msgid "Skills are learned {by doing.}"
+msgstr "المهارات تُكتسب {بالممارسة.}"
+
+#: inc/home.php:120
+msgid "Start a course"
+msgstr "ابدأ كورسًا"
+
+#: inc/home.php:121 inc/patterns/cta.php:13
+#: template-parts/course/filters.php:88
+msgid "Talk to an advisor"
+msgstr "تحدّث مع مستشار"
+
+#: inc/home.php:123
+msgid ""
+"Online courses, live classes and exams with certificates you can verify."
+msgstr "كورسات أونلاين، وحصص مباشرة، وامتحانات بشهادات يمكن التحقق منها."
+
+#: inc/home.php:136
+msgid "Course"
+msgid_plural "Courses"
+msgstr[0] "كورس"
+msgstr[1] "كورس"
+msgstr[2] "كورس"
+msgstr[3] "كورسات"
+msgstr[4] "كورسًا"
+msgstr[5] "كورس"
+
+#: inc/home.php:139 template-parts/course/body.php:281
+msgid "Student"
+msgid_plural "Students"
+msgstr[0] "طالب"
+msgstr[1] "طالب"
+msgstr[2] "طالب"
+msgstr[3] "طلاب"
+msgstr[4] "طالبًا"
+msgstr[5] "طالب"
+
+#. translators: %s: number of reviews
+#: inc/home.php:143
+#, php-format
+msgid "From %s review"
+msgid_plural "From %s reviews"
+msgstr[0] "من %s تقييم"
+msgstr[1] "من تقييم واحد"
+msgstr[2] "من تقييمين"
+msgstr[3] "من %s تقييمات"
+msgstr[4] "من %s تقييمًا"
+msgstr[5] "من %s تقييم"
+
+#: inc/home.php:146
+msgid "Free lesson"
+msgid_plural "Free lessons"
+msgstr[0] "درس مجاني"
+msgstr[1] "درس مجاني"
+msgstr[2] "درس مجاني"
+msgstr[3] "دروس مجانية"
+msgstr[4] "درسًا مجانيًا"
+msgstr[5] "درس مجاني"
+
+#: inc/lms.php:24
+msgid "All levels"
+msgstr "كل المستويات"
+
+#: inc/lms.php:25
+msgid "Beginner"
+msgstr "مبتدئ"
+
+#: inc/lms.php:26
+msgid "Intermediate"
+msgstr "متوسط"
+
+#: inc/lms.php:27
+msgid "Expert"
+msgstr "متقدم"
+
+#. translators: 1: hours 2: minutes
+#: inc/lms.php:50
+#, php-format
+msgid "%1$dh %2$dm"
+msgstr "%1$d س %2$d د"
+
+#. translators: %d: hours
+#: inc/lms.php:54
+#, php-format
+msgid "%dh"
+msgstr "%d س"
+
+#. translators: %d: minutes
+#: inc/lms.php:57
+#, php-format
+msgid "%dm"
+msgstr "%d د"
+
+#: inc/lms.php:111 inc/lms.php:147 search.php:137 single-yalla_path.php:127
+#: template-parts/course/active-filters.php:29
+#: template-parts/course/filters.php:60 template-parts/home/paths.php:78
+msgid "Free"
+msgstr "مجاني"
+
+#: inc/lms.php:144 template-parts/head/course.php:34
+msgid "Coming soon"
+msgstr "قريبًا"
+
+#. translators: %d: discount percent
+#: inc/lms.php:151 woocommerce/content-product.php:23
+#, php-format
+msgid "-%d%%"
+msgstr "-%d%%"
+
+#: inc/lms.php:165
+msgid "Enrol"
+msgstr "اشترك"
+
+#: inc/lms.php:171 inc/template-tags.php:590
+msgid "Subscribe"
+msgstr "اشتراك"
+
+#: inc/lms.php:171
+msgid "Add to cart"
+msgstr "أضف إلى السلة"
+
+#. translators: %d: lessons
+#: inc/lms.php:174 template-parts/head/courses.php:41
+msgid "View course"
+msgstr "عرض الكورس"
+
+#: inc/lms.php:372 template-parts/course/body.php:43
+#: template-parts/head/instructor.php:26
+msgid "Instructor"
+msgstr "مدرّس"
+
+#: inc/lms.php:655
+msgid "Public profile (Yalla theme)"
+msgstr "الملف الشخصي العام (قالب Yalla)"
+
+#: inc/lms.php:660
+msgid ""
+"Shown under the name on instructor cards, for example “Principal, Studio "
+"North · 14 years”."
+msgstr ""
+"يظهر تحت الاسم في بطاقات المدرّسين، مثل «مدير Studio North · 14 عامًا»."
+
+#: inc/lms.php:663
+msgid "Photo (media library ID)"
+msgstr "الصورة (رقم ملف مكتبة الوسائط)"
+
+#: inc/lms.php:665
+msgid ""
+"Upload a portrait to the media library and enter its ID. Empty shows "
+"initials."
+msgstr ""
+"ارفع صورة شخصية إلى مكتبة الوسائط وأدخل رقمها. إذا تُرك فارغًا تظهر الأحرف "
+"الأولى."
+
+#: inc/paths.php:24
+msgid "New learning path"
+msgstr "مسار تعليمي جديد"
+
+#: inc/paths.php:25
+msgid "Edit learning path"
+msgstr "تعديل المسار التعليمي"
+
+#: inc/paths.php:56 template-parts/home/paths.php:83
+msgid "Courses in this path"
+msgstr "الكورسات في هذا المسار"
+
+#: inc/paths.php:77
+msgid "Tick the courses and give each a position (1 = first)."
+msgstr "حدّد الكورسات وأعطِ كل كورس ترتيبًا (1 = الأول)."
+
+#: inc/paths.php:80
+msgid "Position"
+msgstr "الترتيب"
+
+#: inc/paths.php:84
+msgid "Path price (leave empty to show the sum of the courses)"
+msgstr "سعر المسار (اتركه فارغًا لعرض مجموع أسعار الكورسات)"
+
+#: inc/paths.php:85
+msgid "Short note, e.g. “Next intake 8 December”"
+msgstr "ملاحظة قصيرة، مثل «الدفعة القادمة 8 ديسمبر»"
+
+#: inc/paths.php:86
+msgid "Level label, e.g. “Beginner to job-ready”"
+msgstr "وصف المستوى، مثل «من المبتدئ إلى الجاهزية لسوق العمل»"
+
+#: inc/paths.php:87
+msgid "Enrol link (optional, e.g. a bundle product)"
+msgstr "رابط التسجيل (اختياري، مثل منتج باقة)"
+
+#: inc/paths.php:92
+msgid ""
+"Key facts, one per line as “Label: value” (e.g. “Support: Weekly live "
+"critique”)"
+msgstr ""
+"معلومات أساسية، معلومة في كل سطر بصيغة «العنوان: القيمة» (مثل «الدعم: مراجعة"
+" مباشرة أسبوعية»)"
+
+#: inc/paths.php:93
+msgid "Outcomes, one per line as “Title: description”"
+msgstr "المخرجات، مخرج في كل سطر بصيغة «العنوان: الوصف»"
+
+#: inc/patterns/cta.php:11
+msgid "Yalla: call to action"
+msgstr "Yalla: دعوة إلى الإجراء"
+
+#: inc/patterns/cta.php:13
+msgid "Your first project starts here."
+msgstr "مشروعك الأول يبدأ من هنا."
+
+#: inc/patterns/cta.php:13
+msgid ""
+"Try a free lesson from any course, or talk to an advisor about which path "
+"fits your goals."
+msgstr ""
+"جرّب درسًا مجانيًا من أي كورس، أو تحدّث مع مستشار لتعرف المسار المناسب "
+"لأهدافك."
+
+#: inc/patterns/cta.php:13
+msgid "Browse courses"
+msgstr "تصفّح الكورسات"
+
+#: inc/patterns/faq.php:15
+msgid "Yalla: questions topic"
+msgstr "Yalla: موضوع أسئلة"
+
+#: inc/patterns/faq.php:17
+msgid "A heading for the topic and a Details block per question."
+msgstr "عنوان للموضوع ومكوّن «تفاصيل» لكل سؤال."
+
+#: inc/patterns/faq.php:18
+msgid "Payments"
+msgstr "المدفوعات"
+
+#: inc/patterns/faq.php:18
+msgid "Which payment methods can I use?"
+msgstr "ما طرق الدفع المتاحة؟"
+
+#: inc/patterns/faq.php:18 inc/woocommerce.php:172
+msgid "Cards, wallets and the other methods shown at checkout."
+msgstr ""
+"البطاقات والمحافظ الإلكترونية وغيرها من الطرق الظاهرة عند إتمام الشراء."
+
+#: inc/patterns/faq.php:18
+msgid "Can I pay in instalments?"
+msgstr "هل يمكنني الدفع بالتقسيط؟"
+
+#: inc/patterns/faq.php:18
+msgid "When the payment provider offers it, you will see it at checkout."
+msgstr "إذا كان مزوّد الدفع يتيح ذلك، فستجده عند إتمام الشراء."
+
+#: inc/patterns/story.php:11
+msgid "Yalla: our story"
+msgstr "Yalla: قصتنا"
+
+#: inc/patterns/story.php:13
+msgid "How the academy started, with a quote."
+msgstr "كيف بدأت الأكاديمية، مع اقتباس."
+
+#: inc/patterns/story.php:14
+msgid "How we started"
+msgstr "كيف بدأنا"
+
+#: inc/patterns/story.php:14
+msgid ""
+"Tell the story of the first class: who taught it, who came, and the one rule"
+" you kept since."
+msgstr ""
+"احكِ قصة أول حصة: من درّسها، ومن حضرها، والقاعدة الوحيدة التي التزمتم بها "
+"منذ ذلك الحين."
+
+#: inc/patterns/story.php:14
+msgid ""
+"Then say what changed: online lessons, reviewed projects, exams that hold "
+"up."
+msgstr ""
+"ثم اذكر ما تغيّر: دروس أونلاين، ومشاريع تتم مراجعتها، وامتحانات موثوقة."
+
+#: inc/patterns/story.php:14
+msgid "Teach the way it is practised, and check that it was learned."
+msgstr "نعلّم كما تُمارَس المهارة، ونتأكد أنها تُعلّمت فعلًا."
+
+#: inc/patterns/story.php:14
+msgid "The founders"
+msgstr "المؤسسون"
+
+#: inc/patterns/values.php:15
+msgid "Yalla: values"
+msgstr "Yalla: القيم"
+
+#: inc/patterns/values.php:17
+msgid "What we believe"
+msgstr "ما نؤمن به"
+
+#: inc/patterns/values.php:17
+msgid "Make, then talk"
+msgstr "اصنع، ثم تحدّث"
+
+#: inc/patterns/values.php:17
+msgid "Every lesson ends with something you do."
+msgstr "كل درس ينتهي بشيء تطبّقه بنفسك."
+
+#: inc/patterns/values.php:17
+msgid "Practitioners teach"
+msgstr "يدرّس أهل الممارسة"
+
+#: inc/patterns/values.php:17
+msgid "Instructors still do the work they teach."
+msgstr "مدرّسونا ما زالوا يمارسون ما يدرّسونه."
+
+#: inc/patterns/values.php:17
+msgid "Honest feedback"
+msgstr "ملاحظات صادقة"
+
+#: inc/patterns/values.php:17
+msgid "Specific, written down, and kind."
+msgstr "محددة ومكتوبة ولطيفة."
+
+#: inc/patterns/values.php:17
+msgid "Certificates that hold"
+msgstr "شهادات يُعتمد عليها"
+
+#: inc/patterns/values.php:17
+msgid "Timed exams and a public verification link."
+msgstr "امتحانات بوقت محدد ورابط تحقق عام."
+
+#: inc/setup.php:47
+msgid "Main menu"
+msgstr "القائمة الرئيسية"
+
+#: inc/setup.php:48
+msgid "Footer columns (top-level items are column titles)"
+msgstr "أعمدة التذييل (العناصر الرئيسية هي عناوين الأعمدة)"
+
+#: inc/setup.php:49
+msgid "Footer legal links"
+msgstr "الروابط القانونية في التذييل"
+
+#: inc/template-tags.php:50 inc/template-tags.php:259
+msgid "Home"
+msgstr "الرئيسية"
+
+#: inc/template-tags.php:55
+msgid "Paths"
+msgstr "المسارات"
+
+#. Template Name of the theme
+#: inc/template-tags.php:65 inc/template-tags.php:470
+msgid "About"
+msgstr "من نحن"
+
+#. Template Name of the theme
+#: inc/template-tags.php:66 inc/template-tags.php:471
+#: woocommerce/checkout/thankyou.php:53
+msgid "Contact"
+msgstr "تواصل معنا"
+
+#. translators: 1: number of results 2: search terms
+#: inc/template-tags.php:210 search.php:91 searchform.php:22
+msgid "Search"
+msgstr "بحث"
+
+#. translators: %d: items in the cart
+#: inc/template-tags.php:215
+#, php-format
+msgid "Cart, %d item"
+msgid_plural "Cart, %d items"
+msgstr[0] "السلة، %d منتج"
+msgstr[1] "السلة، منتج واحد"
+msgstr[2] "السلة، منتجان"
+msgstr[3] "السلة، %d منتجات"
+msgstr[4] "السلة، %d منتجًا"
+msgstr[5] "السلة، %d منتج"
+
+#: inc/template-tags.php:233
+msgid "Switch colour mode"
+msgstr "تبديل وضع الألوان"
+
+#: inc/template-tags.php:242
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+#: inc/template-tags.php:244 page-templates/free-lessons.php:112
+msgid "Log in"
+msgstr "تسجيل الدخول"
+
+#: inc/template-tags.php:260
+msgid "Breadcrumb"
+msgstr "مسار التنقّل"
+
+#: inc/template-tags.php:342
+msgid "Previous"
+msgstr "السابق"
+
+#: inc/template-tags.php:343
+msgid "Next"
+msgstr "التالي"
+
+#: inc/template-tags.php:349
+msgid "Pages"
+msgstr "الصفحات"
+
+#. translators: %s: rating
+#: inc/template-tags.php:367
+#, php-format
+msgid "Rated %s out of 5"
+msgstr "التقييم %s من 5"
+
+#: inc/template-tags.php:416
+msgid "Your comment is waiting for approval."
+msgstr "تعليقك بانتظار الموافقة."
+
+#: inc/template-tags.php:494
+msgid "Student dashboard"
+msgstr "لوحة تحكم الطالب"
+
+#: inc/template-tags.php:502
+msgid "Learn"
+msgstr "تعلّم"
+
+#: inc/template-tags.php:508
+msgid "Academy"
+msgstr "الأكاديمية"
+
+#: inc/template-tags.php:514
+msgid "Support"
+msgstr "الدعم"
+
+#: inc/template-tags.php:559
+msgid "Get the app"
+msgstr "حمّل التطبيق"
+
+#: inc/template-tags.php:561
+msgid "Download on the"
+msgstr "حمّله من"
+
+#: inc/template-tags.php:564
+msgid "Get it on"
+msgstr "احصل عليه من"
+
+#: inc/template-tags.php:590
+msgid "Your email"
+msgstr "بريدك الإلكتروني"
+
+#: inc/template-tags.php:601
+msgid "Cart"
+msgstr "السلة"
+
+#: inc/template-tags.php:602
+msgid "Checkout"
+msgstr "إتمام الشراء"
+
+#: inc/template-tags.php:603
+msgid "Done"
+msgstr "تم"
+
+#: inc/template-tags.php:605
+msgid "Checkout steps"
+msgstr "خطوات إتمام الشراء"
+
+#: inc/woocommerce.php:142 template-parts/head/thanks.php:62
+msgid "Payment"
+msgstr "الدفع"
+
+#: inc/woocommerce.php:167
+msgid "Delivered to your door"
+msgstr "توصيل حتى باب بيتك"
+
+#: inc/woocommerce.php:167
+msgid "Shipping is calculated at checkout."
+msgstr "تُحسب تكلفة الشحن عند إتمام الشراء."
+
+#: inc/woocommerce.php:168 woocommerce/archive-product.php:86
+msgid "Easy returns"
+msgstr "إرجاع سهل"
+
+#: inc/woocommerce.php:168
+msgid "Unopened items can be returned."
+msgstr "يمكن إرجاع المنتجات غير المفتوحة."
+
+#: inc/woocommerce.php:170
+msgid "Instant access"
+msgstr "وصول فوري"
+
+#: inc/woocommerce.php:170
+msgid "Available in your account right after payment."
+msgstr "متاح في حسابك فور الدفع."
+
+#: inc/woocommerce.php:172 woocommerce/archive-product.php:84
+msgid "Pay your way"
+msgstr "ادفع بالطريقة التي تناسبك"
+
+#. translators: %s: name
+#: inc/woocommerce.php:373
+#, php-format
+msgid "Hello, {%s.}"
+msgstr "أهلًا، {%s.}"
+
+#: page-templates/about.php:26
+msgid "Get in touch"
+msgstr "تواصل معنا"
+
+#: page-templates/about.php:61
+msgid "About us"
+msgstr "من نحن"
+
+#: page-templates/contact.php:27 page-templates/faq.php:77
+#: template-parts/quick-links.php:24
+msgid "Contact us"
+msgstr "تواصل معنا"
+
+#: page-templates/contact.php:28
+msgid "We’re here to {help.}"
+msgstr "نحن هنا {لمساعدتك.}"
+
+#: page-templates/contact.php:29
+msgid ""
+"Questions about a course, a payment or your certificate? Message us, call, "
+"or visit."
+msgstr "لديك سؤال عن كورس أو دفع أو شهادتك؟ راسلنا، أو اتصل بنا، أو زرنا."
+
+#: page-templates/contact.php:34
+msgid "The fastest way to reach an advisor."
+msgstr "أسرع طريقة للتواصل مع مستشار."
+
+#: page-templates/contact.php:34
+msgid "Chat now"
+msgstr "تحدّث الآن"
+
+#: page-templates/contact.php:37
+msgid "Call during opening hours."
+msgstr "اتصل بنا خلال مواعيد العمل."
+
+#: page-templates/contact.php:37
+msgid "Call"
+msgstr "اتصل"
+
+#: page-templates/contact.php:40
+msgid "For invoices and longer questions."
+msgstr "للفواتير والأسئلة المطوّلة."
+
+#: page-templates/contact.php:40
+msgid "Write"
+msgstr "راسلنا"
+
+#: page-templates/contact.php:58
+msgid "Send a message"
+msgstr "أرسل رسالة"
+
+#: page-templates/contact.php:59
+msgid "Write to {us.}"
+msgstr "راسلنا {الآن.}"
+
+#: page-templates/contact.php:73
+msgid "Visit us"
+msgstr "زُرنا"
+
+#: page-templates/contact.php:76
+msgid "Get directions"
+msgstr "احصل على الاتجاهات"
+
+#: page-templates/contact.php:82
+msgid "Opening hours"
+msgstr "مواعيد العمل"
+
+#. Template Name of the theme
+msgid "Questions (FAQ)"
+msgstr "الأسئلة الشائعة"
+
+#: page-templates/faq.php:18
+msgid "Search the help centre"
+msgstr "ابحث في مركز المساعدة"
+
+#: page-templates/faq.php:25
+msgid "Help centre"
+msgstr "مركز المساعدة"
+
+#: page-templates/faq.php:27
+msgid "Everything about courses, payments and certificates."
+msgstr "كل ما يخص الكورسات والمدفوعات والشهادات."
+
+#: page-templates/faq.php:36
+msgid "Topics"
+msgstr "المواضيع"
+
+#: page-templates/faq.php:38 page-templates/faq.php:46
+msgid "General"
+msgstr "عام"
+
+#. translators: %d: questions
+#: page-templates/faq.php:47
+#, php-format
+msgid "%d question"
+msgid_plural "%d questions"
+msgstr[0] "%d سؤال"
+msgstr[1] "سؤال واحد"
+msgstr[2] "سؤالان"
+msgstr[3] "%d أسئلة"
+msgstr[4] "%d سؤالًا"
+msgstr[5] "%d سؤال"
+
+#: page-templates/faq.php:68
+msgid "Still need help?"
+msgstr "ما زلت تحتاج إلى مساعدة؟"
+
+#: page-templates/faq.php:69
+msgid "Talk to a {person.}"
+msgstr "تحدّث مع {شخص حقيقي.}"
+
+#: page-templates/free-lessons.php:35
+msgid "Start here"
+msgstr "ابدأ من هنا"
+
+#: page-templates/free-lessons.php:48
+msgid "Of video"
+msgstr "من الفيديو"
+
+#: page-templates/free-lessons.php:56
+msgid "Start watching"
+msgstr "ابدأ المشاهدة"
+
+#: page-templates/free-lessons.php:59
+msgid "Create a free account"
+msgstr "أنشئ حسابًا مجانيًا"
+
+#: page-templates/free-lessons.php:65
+msgid "No card, no trial — just watch"
+msgstr "بدون بطاقة ولا فترة تجريبية — شاهد فقط"
+
+#: page-templates/free-lessons.php:67
+msgid ""
+"Full lessons from our courses, open to everyone. Watch, follow along and see"
+" how each instructor teaches before you enrol."
+msgstr ""
+"دروس كاملة من كورساتنا، متاحة للجميع. شاهد وطبّق وتعرّف على أسلوب كل مدرّس "
+"قبل أن تشترك."
+
+#: page-templates/free-lessons.php:77
+msgid "Subjects"
+msgstr "المجالات"
+
+#: page-templates/free-lessons.php:78
+msgid "All subjects"
+msgstr "كل المجالات"
+
+#: page-templates/free-lessons.php:102
+msgid "Free account"
+msgstr "حساب مجاني"
+
+#: page-templates/free-lessons.php:103
+msgid "Save your place. {Keep your notes.}"
+msgstr "احفظ مكانك. {واحتفظ بملاحظاتك.}"
+
+#: page-templates/free-lessons.php:105
+msgid "Pick up every lesson where you stopped"
+msgstr "أكمل كل درس من حيث توقفت"
+
+#: page-templates/free-lessons.php:106
+msgid "Save courses to your wishlist"
+msgstr "احفظ الكورسات في قائمة رغباتك"
+
+#: page-templates/free-lessons.php:107
+msgid "Get reminders before live classes"
+msgstr "احصل على تذكيرات قبل الحصص المباشرة"
+
+#: page-templates/free-lessons.php:111
+msgid "Sign up free"
+msgstr "سجّل مجانًا"
+
+#. Template Name of the theme
+msgid "Full width (for page builders)"
+msgstr "عرض كامل (لأدوات بناء الصفحات)"
+
+#: page-templates/instructors.php:34
+msgid "Our instructors"
+msgstr "مدرّسونا"
+
+#: page-templates/instructors.php:36
+msgid "Every instructor still practises what they teach."
+msgstr "كل مدرّس لدينا ما زال يمارس ما يدرّسه."
+
+#: page-templates/instructors.php:60
+msgid "Teaching areas"
+msgstr "مجالات التدريس"
+
+#. Template Name of the theme
+msgid "Legal (privacy, terms, refunds)"
+msgstr "قانوني (الخصوصية، الشروط، الاسترداد)"
+
+#: page-templates/legal.php:28
+msgid "Legal pages"
+msgstr "الصفحات القانونية"
+
+#. translators: %s: date
+#: page-templates/legal.php:35
+#, php-format
+msgid "Last updated: %s"
+msgstr "آخر تحديث: %s"
+
+#. translators: %d: minutes
+#: page-templates/legal.php:35 template-parts/head/blog.php:31
+#: template-parts/head/post.php:17
+#, php-format
+msgid "%d min read"
+msgstr "قراءة في %d دقيقة"
+
+#: page-templates/legal.php:41
+msgid "Legal"
+msgstr "قانوني"
+
+#: page-templates/legal.php:53 template-parts/course/body.php:55
+msgid "On this page"
+msgstr "في هذه الصفحة"
+
+#. translators: %s: date
+#: page-templates/legal.php:64
+#, php-format
+msgid "Effective %s"
+msgstr "ساري من %s"
+
+#. translators: %s: date
+#: page-templates/legal.php:64
+msgid "Back to top"
+msgstr "العودة إلى الأعلى"
+
+#: search.php:68 search.php:130 single-yalla_path.php:42
+#: template-parts/home/paths.php:74
+msgid "Lessons"
+msgstr "الدروس"
+
+#: search.php:69
+msgid "Articles"
+msgstr "المقالات"
+
+#: search.php:70 search.php:156
+msgid "Products"
+msgstr "المنتجات"
+
+#: search.php:77
+msgid "Result types"
+msgstr "أنواع النتائج"
+
+#: search.php:89
+msgid "Search results"
+msgstr "نتائج البحث"
+
+#. translators: 1: number of results 2: search terms
+#: search.php:91
+#, php-format
+msgid "%1$d result for {“%2$s”}"
+msgid_plural "%1$d results for {“%2$s”}"
+msgstr[0] "%1$d نتيجة لـ {«%2$s»}"
+msgstr[1] "نتيجة واحدة لـ {«%2$s»}"
+msgstr[2] "نتيجتان لـ {«%2$s»}"
+msgstr[3] "%1$d نتائج لـ {«%2$s»}"
+msgstr[4] "%1$d نتيجة لـ {«%2$s»}"
+msgstr[5] "%1$d نتيجة لـ {«%2$s»}"
+
+#: search.php:99
+msgid "Start from here"
+msgstr "ابدأ من هنا"
+
+#: search.php:99
+msgid "Nothing matched. Try one of these."
+msgstr "لا توجد نتائج مطابقة. جرّب أحد هذه الروابط."
+
+#. translators: %d: results
+#: search.php:104
+#, php-format
+msgid "%d result"
+msgid_plural "%d results"
+msgstr[0] "%d نتيجة"
+msgstr[1] "نتيجة واحدة"
+msgstr[2] "نتيجتان"
+msgstr[3] "%d نتائج"
+msgstr[4] "%d نتيجة"
+msgstr[5] "%d نتيجة"
+
+#: search.php:144
+msgid "Articles and pages"
+msgstr "المقالات والصفحات"
+
+#: search.php:147
+msgid "Page"
+msgstr "الصفحة"
+
+#: search.php:156
+msgid "Open the shop"
+msgstr "افتح المتجر"
+
+#: searchform.php:12
+msgid "Search courses, lessons and articles"
+msgstr "ابحث في الكورسات والدروس والمقالات"
+
+#: searchform.php:16
+msgid "Search for:"
+msgstr "البحث عن:"
+
+#. translators: %s: instructor
+#: single-yalla_path.php:19
+#, php-format
+msgid "Led by %s"
+msgstr "بإشراف %s"
+
+#: single-yalla_path.php:21 template-parts/course/buy.php:122
+msgid "Verified certificate"
+msgstr "شهادة موثّقة"
+
+#: single-yalla_path.php:21
+msgid "Anyone can check it"
+msgstr "يمكن لأي شخص التحقق منها"
+
+#: single-yalla_path.php:30 single-yalla_path.php:144
+msgid "Start the path"
+msgstr "ابدأ المسار"
+
+#. translators: %d: courses
+#: single-yalla_path.php:38
+#, php-format
+msgid "%d in order"
+msgstr "%d بالترتيب"
+
+#: single-yalla_path.php:40
+msgid "Total time"
+msgstr "الوقت الإجمالي"
+
+#: single-yalla_path.php:71
+msgid "Outcomes"
+msgstr "المخرجات"
+
+#: single-yalla_path.php:72
+msgid "What you’ll be {able to do.}"
+msgstr "ما ستكون {قادرًا على فعله.}"
+
+#: single-yalla_path.php:95
+msgid "The path"
+msgstr "المسار"
+
+#. translators: %d: courses
+#: single-yalla_path.php:97
+#, php-format
+msgid "%d course, {in order.}"
+msgid_plural "%d courses, {in order.}"
+msgstr[0] "%d كورس، {بالترتيب.}"
+msgstr[1] "كورس واحد، {بالترتيب.}"
+msgstr[2] "كورسان، {بالترتيب.}"
+msgstr[3] "%d كورسات، {بالترتيب.}"
+msgstr[4] "%d كورسًا، {بالترتيب.}"
+msgstr[5] "%d كورس، {بالترتيب.}"
+
+#: single-yalla_path.php:98
+msgid ""
+"Each course opens when you finish the one before it. Your progress carries "
+"across the whole path."
+msgstr ""
+"يُفتح كل كورس عندما تنهي الكورس الذي قبله. ويُحتسب تقدّمك على المسار كله."
+
+#. translators: 1: number 2: category
+#: single-yalla_path.php:109
+#, php-format
+msgid "Course %1$d · %2$s"
+msgstr "الكورس %1$d · %2$s"
+
+#. translators: %d: lessons
+#: single-yalla_path.php:114 template-parts/cards/course.php:36
+#: template-parts/course/body.php:110 template-parts/course/buy.php:116
+#: template-parts/head/course.php:59 template-parts/head/course.php:87
+#: template-parts/head/courses.php:40 template-parts/home/paths.php:86
+#, php-format
+msgid "%d lesson"
+msgid_plural "%d lessons"
+msgstr[0] "%d درس"
+msgstr[1] "درس واحد"
+msgstr[2] "درسان"
+msgstr[3] "%d دروس"
+msgstr[4] "%d درسًا"
+msgstr[5] "%d درس"
+
+#: single-yalla_path.php:121
+msgid "Final step"
+msgstr "الخطوة الأخيرة"
+
+#: single-yalla_path.php:121 template-parts/home/paths.php:88
+msgid "Final exam and certificate"
+msgstr "الامتحان النهائي والشهادة"
+
+#: single-yalla_path.php:121
+msgid ""
+"Pass the final exam to earn a certificate with a public verification link."
+msgstr "انجح في الامتحان النهائي لتحصل على شهادة برابط تحقق عام."
+
+#: single-yalla_path.php:121
+msgid "Included"
+msgstr "يشمل"
+
+#: single-yalla_path.php:126
+msgid "Whole path"
+msgstr "المسار كاملًا"
+
+#: single-yalla_path.php:136
+msgid "Bought separately"
+msgstr "عند الشراء منفصلًا"
+
+#. translators: %s: amount
+#: single-yalla_path.php:140
+#, php-format
+msgid "You save %s with the path"
+msgstr "توفّر %s مع المسار"
+
+#: single-yalla_path.php:151
+msgid "Final exam and verified certificate"
+msgstr "امتحان نهائي وشهادة موثّقة"
+
+#: single-yalla_path.php:157
+msgid "About the {path.}"
+msgstr "عن {المسار.}"
+
+#: single.php:37
+msgid "In this article"
+msgstr "في هذا المقال"
+
+#: single.php:68
+msgid "Share this article"
+msgstr "شارك هذا المقال"
+
+#: single.php:73
+msgid "About the author"
+msgstr "عن الكاتب"
+
+#: single.php:79 template-parts/home/journal.php:31
+msgid "All articles"
+msgstr "كل المقالات"
+
+#: single.php:88 single.php:89 template-parts/course/buy.php:128
+#: template-parts/head/crumbs.php:14 template-parts/head/instructor.php:30
+msgid "Share"
+msgstr "مشاركة"
+
+#: single.php:102
+msgid "Keep reading"
+msgstr "تابع القراءة"
+
+#: single.php:103
+msgid "More from {the journal.}"
+msgstr "المزيد من {المدونة.}"
+
+#: single.php:104
+msgid "Back to the journal"
+msgstr "العودة إلى المدونة"
+
+#. translators: %s: course
+#: template-parts/cards/course.php:24
+#, php-format
+msgid "Save %s to your wishlist"
+msgstr "أضف %s إلى قائمة رغباتك"
+
+#: template-parts/cards/course.php:53
+msgid "/ month"
+msgstr "/ شهريًا"
+
+#. translators: 1: course 2: lesson number
+#: template-parts/cards/lesson.php:26
+#, php-format
+msgid "From %1$s · lesson %2$d"
+msgstr "من %1$s · الدرس %2$d"
+
+#: template-parts/cards/lesson.php:28
+msgid "Watch free"
+msgstr "شاهد مجانًا"
+
+#. translators: %s: price
+#: template-parts/cards/path.php:17
+#, php-format
+msgid "from %s"
+msgstr "يبدأ من %s"
+
+#. translators: %d: minutes
+#: template-parts/cards/post.php:18
+#, php-format
+msgid "%d min"
+msgstr "%d د"
+
+#. translators: %s: time ago
+#: template-parts/cards/review.php:21
+#, php-format
+msgid "%s ago"
+msgstr "منذ %s"
+
+#: template-parts/course/active-filters.php:29
+#: template-parts/course/filters.php:61
+msgid "Paid"
+msgstr "مدفوع"
+
+#. translators: %s: search terms
+#: template-parts/course/active-filters.php:33
+#, php-format
+msgid "“%s”"
+msgstr "«%s»"
+
+#. translators: %s: filter
+#: template-parts/course/active-filters.php:41
+#, php-format
+msgid "Remove filter %s"
+msgstr "إزالة عامل التصفية %s"
+
+#: template-parts/course/body.php:37
+msgid "Course info"
+msgstr "معلومات الكورس"
+
+#: template-parts/course/body.php:40 template-parts/course/body.php:100
+msgid "Curriculum"
+msgstr "المنهج"
+
+#: template-parts/course/body.php:50 template-parts/course/body.php:292
+msgid "Announcements"
+msgstr "الإعلانات"
+
+#: template-parts/course/body.php:71 template-parts/course/body.php:78
+#: template-parts/course/body.php:90
+msgid "About this course"
+msgstr "عن هذا الكورس"
+
+#: template-parts/course/body.php:80
+msgid "What you’ll learn"
+msgstr "ماذا ستتعلّم"
+
+#: template-parts/course/body.php:103
+msgid "Course content"
+msgstr "محتوى الكورس"
+
+#. translators: %d: topics
+#: template-parts/course/body.php:108
+#, php-format
+msgid "%d topic"
+msgid_plural "%d topics"
+msgstr[0] "%d وحدة"
+msgstr[1] "وحدة واحدة"
+msgstr[2] "وحدتان"
+msgstr[3] "%d وحدات"
+msgstr[4] "%d وحدة"
+msgstr[5] "%d وحدة"
+
+#. translators: %d: exams
+#: template-parts/course/body.php:114 template-parts/course/buy.php:119
+#, php-format
+msgid "%d exam"
+msgid_plural "%d exams"
+msgstr[0] "%d امتحان"
+msgstr[1] "امتحان واحد"
+msgstr[2] "امتحانان"
+msgstr[3] "%d امتحانات"
+msgstr[4] "%d امتحانًا"
+msgstr[5] "%d امتحان"
+
+#. translators: %d: items
+#: template-parts/course/body.php:140
+#, php-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d عنصر"
+msgstr[1] "عنصر واحد"
+msgstr[2] "عنصران"
+msgstr[3] "%d عناصر"
+msgstr[4] "%d عنصرًا"
+msgstr[5] "%d عنصر"
+
+#: template-parts/course/body.php:159
+msgid "Free preview"
+msgstr "معاينة مجانية"
+
+#: template-parts/course/body.php:165
+msgid "Locked"
+msgstr "مقفل"
+
+#: template-parts/course/body.php:181
+msgid "Requirements"
+msgstr "المتطلبات"
+
+#: template-parts/course/body.php:182
+msgid "Who it’s for"
+msgstr "لمن هذا الكورس"
+
+#: template-parts/course/body.php:183
+msgid "Material includes"
+msgstr "المواد المرفقة"
+
+#: template-parts/course/body.php:204
+msgid "Your instructors"
+msgstr "مدرّسوك"
+
+#: template-parts/course/body.php:204
+msgid "Your instructor"
+msgstr "مدرّسك"
+
+#. translators: %s: students
+#: template-parts/course/body.php:211 template-parts/head/course.php:56
+#, php-format
+msgid "%s student"
+msgid_plural "%s students"
+msgstr[0] "%s طالب"
+msgstr[1] "طالب واحد"
+msgstr[2] "طالبان"
+msgstr[3] "%s طلاب"
+msgstr[4] "%s طالبًا"
+msgstr[5] "%s طالب"
+
+#. translators: %s: rating
+#: template-parts/course/body.php:217
+#, php-format
+msgid "%s rating"
+msgstr "تقييم %s"
+
+#: template-parts/course/body.php:235
+msgid "Student ratings"
+msgstr "تقييمات الطلاب"
+
+#: template-parts/course/body.php:236
+msgid "Student ratings and reviews"
+msgstr "تقييمات الطلاب وآراؤهم"
+
+#. translators: %s: reviews
+#: template-parts/course/body.php:238
+#, php-format
+msgid "%s review"
+msgid_plural "%s reviews"
+msgstr[0] "%s تقييم"
+msgstr[1] "تقييم واحد"
+msgstr[2] "تقييمان"
+msgstr[3] "%s تقييمات"
+msgstr[4] "%s تقييمًا"
+msgstr[5] "%s تقييم"
+
+#: template-parts/course/body.php:261 template-parts/course/body.php:267
+msgid "Your review"
+msgstr "تقييمك"
+
+#: template-parts/course/body.php:261
+msgid "Rate this course"
+msgstr "قيّم هذا الكورس"
+
+#: template-parts/course/body.php:262
+msgid "Rating"
+msgstr "التقييم"
+
+#. translators: %d: stars
+#: template-parts/course/body.php:264
+#, php-format
+msgid "%d star"
+msgid_plural "%d stars"
+msgstr[0] "%d نجمة"
+msgstr[1] "نجمة واحدة"
+msgstr[2] "نجمتان"
+msgstr[3] "%d نجوم"
+msgstr[4] "%d نجمة"
+msgstr[5] "%d نجمة"
+
+#: template-parts/course/body.php:268
+msgid "What did you like? What could be better?"
+msgstr "ما الذي أعجبك؟ وما الذي يمكن تحسينه؟"
+
+#: template-parts/course/body.php:269
+msgid "Update review"
+msgstr "تحديث التقييم"
+
+#: template-parts/course/body.php:269
+msgid "Post review"
+msgstr "نشر التقييم"
+
+#: template-parts/course/body.php:301
+msgid "Course files"
+msgstr "ملفات الكورس"
+
+#: template-parts/course/buy.php:23
+msgid "Enrolment"
+msgstr "التسجيل"
+
+#: template-parts/course/buy.php:35
+msgid "Save to wishlist"
+msgstr "أضف إلى قائمة الرغبات"
+
+#: template-parts/course/buy.php:39
+msgid "Enrol in the course to open its lessons."
+msgstr "اشترك في الكورس لتفتح دروسه."
+
+#: template-parts/course/buy.php:43
+msgid "Completed"
+msgstr "مكتمل"
+
+#. translators: %d: percent
+#: template-parts/course/buy.php:43
+#, php-format
+msgid "%d%% complete"
+msgstr "مكتمل بنسبة %d%%"
+
+#: template-parts/course/buy.php:45 template-parts/head/course.php:47
+msgid "Continue learning"
+msgstr "تابع التعلّم"
+
+#: template-parts/course/buy.php:50
+msgid "View your certificate"
+msgstr "عرض شهادتك"
+
+#: template-parts/course/buy.php:53
+msgid "Take the course again"
+msgstr "خذ الكورس مرة أخرى"
+
+#: template-parts/course/buy.php:55
+msgid "Complete the course"
+msgstr "أكمل الكورس"
+
+#. translators: %s: date
+#: template-parts/course/buy.php:58
+#, php-format
+msgid "Access until %s"
+msgstr "متاح حتى %s"
+
+#: template-parts/course/buy.php:62 template-parts/course/filters.php:56
+msgid "Price"
+msgstr "السعر"
+
+#: template-parts/course/buy.php:62
+msgid "Course fee"
+msgstr "رسوم الكورس"
+
+#. translators: %d: percent
+#: template-parts/course/buy.php:75
+#, php-format
+msgid "Save %d%%"
+msgstr "وفّر %d%%"
+
+#: template-parts/course/buy.php:86
+msgid "Open to everyone. No enrolment needed."
+msgstr "متاح للجميع. لا يحتاج إلى تسجيل."
+
+#: template-parts/course/buy.php:90
+msgid "Finish the required courses first"
+msgstr "أنهِ الكورسات المطلوبة أولًا"
+
+#: template-parts/course/buy.php:97 template-parts/head/course.php:47
+msgid "Enrol for free"
+msgstr "اشترك مجانًا"
+
+#: template-parts/course/buy.php:101
+msgid "Sales open soon"
+msgstr "يبدأ البيع قريبًا"
+
+#. translators: %d: seats
+#: template-parts/course/buy.php:109
+#, php-format
+msgid "Only %d seat left"
+msgid_plural "Only %d seats left"
+msgstr[0] "متبقٍّ %d مقعد فقط"
+msgstr[1] "متبقٍّ مقعد واحد فقط"
+msgstr[2] "متبقٍّ مقعدان فقط"
+msgstr[3] "متبقية %d مقاعد فقط"
+msgstr[4] "متبقٍّ %d مقعدًا فقط"
+msgstr[5] "متبقٍّ %d مقعد فقط"
+
+#. translators: %d: days
+#: template-parts/course/buy.php:114
+#, php-format
+msgid "%d day of access"
+msgid_plural "%d days of access"
+msgstr[0] "وصول لمدة %d يوم"
+msgstr[1] "وصول لمدة يوم واحد"
+msgstr[2] "وصول لمدة يومين"
+msgstr[3] "وصول لمدة %d أيام"
+msgstr[4] "وصول لمدة %d يومًا"
+msgstr[5] "وصول لمدة %d يوم"
+
+#. translators: %d: days
+#: template-parts/course/buy.php:114
+msgid "Lifetime access"
+msgstr "وصول مدى الحياة"
+
+#: template-parts/course/buy.php:124
+msgid "On the web and on your phone"
+msgstr "على الموقع وعلى هاتفك"
+
+#: template-parts/course/filters.php:29
+msgid "Filters"
+msgstr "عوامل التصفية"
+
+#: template-parts/course/filters.php:29
+msgid "Clear all"
+msgstr "مسح الكل"
+
+#: template-parts/course/filters.php:33
+msgid "Keyword"
+msgstr "كلمة مفتاحية"
+
+#: template-parts/course/filters.php:34
+msgid "Course or topic"
+msgstr "كورس أو موضوع"
+
+#. translators: %d: lessons
+#: template-parts/course/filters.php:48 template-parts/head/course.php:88
+msgid "Level"
+msgstr "المستوى"
+
+#: template-parts/course/filters.php:59
+msgid "Any"
+msgstr "أي"
+
+#: template-parts/course/filters.php:70
+msgid "Tags"
+msgstr "الوسوم"
+
+#: template-parts/course/filters.php:81
+msgid "Show courses"
+msgstr "عرض الكورسات"
+
+#: template-parts/course/filters.php:86
+msgid "Not sure where to start?"
+msgstr "لا تعرف من أين تبدأ؟"
+
+#: template-parts/course/filters.php:87
+msgid ""
+"Tell us what you want to learn and an advisor will suggest a course or a "
+"path."
+msgstr "أخبرنا بما تريد تعلّمه، وسيقترح عليك مستشار كورسًا أو مسارًا مناسبًا."
+
+#: template-parts/empty.php:12
+msgid "Nothing here yet"
+msgstr "لا يوجد شيء هنا بعد"
+
+#: template-parts/empty.php:13
+msgid "Try a search, or start from the course catalogue."
+msgstr "جرّب البحث، أو ابدأ من كتالوج الكورسات."
+
+#: template-parts/head/404.php:11
+msgid "Error 404 · Page not found"
+msgstr "خطأ 404 · الصفحة غير موجودة"
+
+#: template-parts/head/404.php:13
+msgid "This page hasn’t been {built yet.}"
+msgstr "هذه الصفحة {لم تُبنَ بعد.}"
+
+#: template-parts/head/404.php:14
+msgid ""
+"The page you’re looking for has moved or never existed. Try a search, or "
+"start from one of the links below."
+msgstr ""
+"الصفحة التي تبحث عنها نُقلت أو لم تكن موجودة أصلًا. جرّب البحث، أو ابدأ من "
+"أحد الروابط أدناه."
+
+#: template-parts/head/blog.php:28 template-parts/head/courses.php:34
+msgid "Featured"
+msgstr "مميّز"
+
+#: template-parts/head/blog.php:37
+msgid "Read the article"
+msgstr "اقرأ المقال"
+
+#. translators: %s: date
+#: template-parts/head/course.php:30
+#, php-format
+msgid "Updated %s"
+msgstr "آخر تحديث %s"
+
+#: template-parts/head/course.php:36
+msgid "Free course"
+msgstr "كورس مجاني"
+
+#. translators: %s: price
+#: template-parts/head/course.php:47
+#, php-format
+msgid "Enrol now — %s"
+msgstr "اشترك الآن — %s"
+
+#. translators: %s: price
+#: template-parts/head/course.php:48
+msgid "See the curriculum"
+msgstr "اطّلع على المنهج"
+
+#: template-parts/head/course.php:85
+msgid "Student rating"
+msgstr "تقييم الطلاب"
+
+#: template-parts/head/course.php:86
+msgid "Total enrolled"
+msgstr "إجمالي المسجّلين"
+
+#: template-parts/head/course.php:87
+msgid "Duration"
+msgstr "المدة"
+
+#. translators: %s: number
+#: template-parts/head/courses.php:16
+#, php-format
+msgid "%s course"
+msgid_plural "%s courses"
+msgstr[0] "%s كورس"
+msgstr[1] "كورس واحد"
+msgstr[2] "كورسان"
+msgstr[3] "%s كورسات"
+msgstr[4] "%s كورسًا"
+msgstr[5] "%s كورس"
+
+#. translators: %d: instructors
+#: template-parts/head/courses.php:20
+#, php-format
+msgid "Taught by %d instructor"
+msgid_plural "Taught by %d instructors"
+msgstr[0] "يدرّسه %d مدرّس"
+msgstr[1] "يدرّسه مدرّس واحد"
+msgstr[2] "يدرّسه مدرّسان"
+msgstr[3] "يدرّسه %d مدرّسين"
+msgstr[4] "يدرّسه %d مدرّسًا"
+msgstr[5] "يدرّسه %d مدرّس"
+
+#: template-parts/head/courses.php:31
+msgid "Featured course"
+msgstr "كورس مميّز"
+
+#: template-parts/head/home.php:69
+msgid "Online courses"
+msgstr "كورسات أونلاين"
+
+#: template-parts/head/home.php:69
+msgid "Learn at your own pace"
+msgstr "تعلّم بالسرعة التي تناسبك"
+
+#: template-parts/head/home.php:70 template-parts/home/why.php:61
+msgid "Verified certificates"
+msgstr "شهادات موثّقة"
+
+#: template-parts/head/home.php:70
+msgid "Anyone can check them"
+msgstr "يمكن لأي شخص التحقق منها"
+
+#: template-parts/head/instructor.php:26
+msgid "Verified instructor"
+msgstr "مدرّس موثّق"
+
+#. translators: %s: author
+#: template-parts/head/post.php:24
+#, php-format
+msgid "By %s"
+msgstr "بقلم %s"
+
+#: template-parts/head/thanks.php:24
+msgid "Your payment didn’t go through."
+msgstr "لم تتم عملية الدفع."
+
+#. translators: %s: first name
+#: template-parts/head/thanks.php:27
+#, php-format
+msgid "Thank you, {%s.}"
+msgstr "شكرًا لك، {%s.}"
+
+#: template-parts/head/thanks.php:29
+msgid "Thank you. {Your order is in.}"
+msgstr "شكرًا لك. {تم استلام طلبك.}"
+
+#: template-parts/head/thanks.php:36
+msgid ""
+"The bank or payment provider declined it. You can try again with the same or"
+" another method."
+msgstr ""
+"رفض البنك أو مزوّد الدفع العملية. يمكنك المحاولة مرة أخرى بالطريقة نفسها أو "
+"بطريقة أخرى."
+
+#: template-parts/head/thanks.php:38
+msgid ""
+"Your order is confirmed and your courses are already unlocked in your "
+"dashboard."
+msgstr "تم تأكيد طلبك، وكورساتك مفتوحة الآن في لوحة التحكم."
+
+#: template-parts/head/thanks.php:40
+msgid "Your order is confirmed. We’ve sent the details to your email."
+msgstr "تم تأكيد طلبك، وأرسلنا التفاصيل إلى بريدك الإلكتروني."
+
+#: template-parts/head/thanks.php:42
+msgid ""
+"We’ve received your order. It unlocks as soon as the payment is confirmed."
+msgstr "استلمنا طلبك، وسيُفتح فور تأكيد الدفع."
+
+#: template-parts/head/thanks.php:50
+msgid "Pay again"
+msgstr "ادفع مرة أخرى"
+
+#: template-parts/head/thanks.php:59
+msgid "Order number"
+msgstr "رقم الطلب"
+
+#: template-parts/head/thanks.php:60
+msgid "Date"
+msgstr "تاريخ"
+
+#: template-parts/head/thanks.php:64
+msgid "Total"
+msgstr "الإجمالي"
+
+#: template-parts/home/courses.php:18
+msgid "Previous courses"
+msgstr "الكورسات السابقة"
+
+#: template-parts/home/courses.php:18
+msgid "Next courses"
+msgstr "الكورسات التالية"
+
+#: template-parts/home/faq.php:31
+msgid "All questions"
+msgstr "كل الأسئلة"
+
+#: template-parts/home/instructors.php:23
+msgid "Meet all instructors"
+msgstr "تعرّف على كل المدرّسين"
+
+#: template-parts/home/paths.php:25
+msgid "All paths"
+msgstr "كل المسارات"
+
+#. translators: %s: path
+#: template-parts/home/paths.php:59
+#, php-format
+msgid "Path · %s"
+msgstr "مسار · %s"
+
+#: template-parts/home/paths.php:78
+msgid "Path from"
+msgstr "المسار يبدأ من"
+
+#: template-parts/home/paths.php:88
+msgid "Included · verified certificate"
+msgstr "يشمل · شهادة موثّقة"
+
+#: template-parts/home/shop.php:33
+msgid "Visit the shop"
+msgstr "زُر المتجر"
+
+#. translators: %d: discount percent
+#: template-parts/home/shop.php:40 woocommerce/content-product.php:23
+msgid "Sale"
+msgstr "تخفيض"
+
+#: template-parts/home/why.php:43
+msgid "Real projects, real feedback"
+msgstr "مشاريع حقيقية، وملاحظات حقيقية"
+
+#: template-parts/home/why.php:43
+msgid ""
+"Every course ends with something you make, reviewed by your instructor."
+msgstr "كل كورس ينتهي بشيء تصنعه بنفسك، ويراجعه مدرّسك."
+
+#: template-parts/home/why.php:46
+msgid "Taught by working professionals"
+msgstr "يدرّسه محترفون في مجالهم"
+
+#: template-parts/home/why.php:46
+msgid "Instructors who still practise what they teach, every week."
+msgstr "مدرّسون ما زالوا يمارسون ما يدرّسونه، كل أسبوع."
+
+#: template-parts/home/why.php:47
+msgid "Exams that mean something"
+msgstr "امتحانات لها قيمة"
+
+#: template-parts/home/why.php:47
+msgid "Timed exams and certificates anyone can verify online."
+msgstr "امتحانات بوقت محدد وشهادات يمكن لأي شخص التحقق منها أونلاين."
+
+#: template-parts/home/why.php:53
+msgid "Real exams, not quizzes"
+msgstr "امتحانات حقيقية، لا مجرد اختبارات قصيرة"
+
+#: template-parts/home/why.php:53
+msgid ""
+"Timed exams with question banks, many question types, negative marking and "
+"instant results."
+msgstr ""
+"امتحانات بوقت محدد مع بنوك أسئلة، وأنواع أسئلة متعددة، وخصم درجات على الخطأ،"
+" ونتائج فورية."
+
+#. translators: 1: question 2: total
+#: template-parts/home/why.php:55
+#, php-format
+msgid "Question %1$d of %2$d"
+msgstr "السؤال %1$d من %2$d"
+
+#. translators: 1: question 2: total
+#: template-parts/home/why.php:56
+msgid "The answer you are sure about"
+msgstr "الإجابة التي أنت متأكد منها"
+
+#: template-parts/home/why.php:57
+msgid "The answer that looks right"
+msgstr "الإجابة التي تبدو صحيحة"
+
+#: template-parts/home/why.php:58
+msgid "The answer that is close"
+msgstr "الإجابة القريبة"
+
+#: template-parts/home/why.php:61
+msgid "Every certificate has an ID anyone can check online."
+msgstr "لكل شهادة رقم يمكن لأي شخص التحقق منه أونلاين."
+
+#: template-parts/home/why.php:62
+msgid "Live classes"
+msgstr "الحصص المباشرة"
+
+#: template-parts/home/why.php:62
+msgid "Scheduled sessions with reminders before they start."
+msgstr "حصص مجدولة مع تذكيرات قبل بدايتها."
+
+#: template-parts/home/why.php:63
+msgid "Protected content"
+msgstr "محتوى محمي"
+
+#: template-parts/home/why.php:63
+msgid "Videos and files carry each student’s mark."
+msgstr "الفيديوهات والملفات تحمل علامة خاصة بكل طالب."
+
+#: template-parts/home/why.php:64
+msgid "Learn on your phone"
+msgstr "تعلّم على هاتفك"
+
+#: template-parts/home/why.php:64
+msgid "Pick up where you stopped, on any device."
+msgstr "أكمل من حيث توقفت، على أي جهاز."
+
+#. translators: %d: courses
+#: template-parts/quick-links.php:13
+#, php-format
+msgid "%d course to browse"
+msgid_plural "%d courses to browse"
+msgstr[0] "%d كورس للتصفح"
+msgstr[1] "كورس واحد للتصفح"
+msgstr[2] "كورسان للتصفح"
+msgstr[3] "%d كورسات للتصفح"
+msgstr[4] "%d كورسًا للتصفح"
+msgstr[5] "%d كورس للتصفح"
+
+#. translators: %d: courses
+#: template-parts/quick-links.php:13
+msgid "Browse"
+msgstr "تصفّح"
+
+#: template-parts/quick-links.php:17
+msgid "Lessons you can watch without an account"
+msgstr "دروس يمكنك مشاهدتها بدون حساب"
+
+#: template-parts/quick-links.php:17
+msgid "Watch"
+msgstr "شاهد"
+
+#: template-parts/quick-links.php:20
+msgid "My dashboard"
+msgstr "لوحة التحكم"
+
+#: template-parts/quick-links.php:20
+msgid "Your courses, certificates and orders"
+msgstr "كورساتك وشهاداتك وطلباتك"
+
+#: template-parts/quick-links.php:20
+msgid "Open"
+msgstr "فتح"
+
+#: template-parts/quick-links.php:24
+msgid "Questions about a course or a payment"
+msgstr "أسئلة عن كورس أو عملية دفع"
+
+#: template-parts/quick-links.php:24
+msgid "Get help"
+msgstr "احصل على المساعدة"
+
+#: woocommerce/archive-product.php:26
+msgid "Product categories"
+msgstr "تصنيفات المنتجات"
+
+#: woocommerce/archive-product.php:37
+msgid "Search the shop"
+msgstr "ابحث في المتجر"
+
+#: woocommerce/archive-product.php:83
+msgid "Delivery"
+msgstr "التوصيل"
+
+#: woocommerce/archive-product.php:83
+msgid "To your door, tracked"
+msgstr "حتى باب بيتك، مع التتبّع"
+
+#: woocommerce/archive-product.php:84
+msgid "Cards, wallets and more"
+msgstr "البطاقات والمحافظ الإلكترونية وغيرها"
+
+#: woocommerce/archive-product.php:85
+msgid "Courses and kits together"
+msgstr "الكورسات والأدوات معًا"
+
+#: woocommerce/archive-product.php:85
+msgid "One cart, one checkout"
+msgstr "سلة واحدة، وعملية شراء واحدة"
+
+#: woocommerce/archive-product.php:86
+msgid "On unopened products"
+msgstr "على المنتجات غير المفتوحة"
+
+#: woocommerce/checkout/thankyou.php:30
+msgid "Ready now"
+msgstr "جاهز الآن"
+
+#: woocommerce/checkout/thankyou.php:31
+msgid "Your first lesson is waiting."
+msgstr "درسك الأول في انتظارك."
+
+#: woocommerce/checkout/thankyou.php:37
+msgid "Go to my dashboard"
+msgstr "الذهاب إلى لوحة التحكم"
+
+#: woocommerce/checkout/thankyou.php:46
+msgid "Need help with your order?"
+msgstr "تحتاج مساعدة بخصوص طلبك؟"
+
+#: woocommerce/checkout/thankyou.php:47
+msgid "Our team answers questions about payments and delivery."
+msgstr "فريقنا يجيب عن أسئلة الدفع والتوصيل."
+
+#: woocommerce/checkout/thankyou.php:50
+msgid "WhatsApp us"
+msgstr "راسلنا على WhatsApp"
+
+#: woocommerce/content-product.php:25
+msgid "Bestseller"
+msgstr "الأكثر مبيعًا"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Ink"
+msgstr "حبري"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Ink soft"
+msgstr "حبري فاتح"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Muted"
+msgstr "هادئ"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Line"
+msgstr "خط فاصل"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Soft"
+msgstr "ناعم"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Paper"
+msgstr "ورقي"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Panel"
+msgstr "لوحة"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Brand"
+msgstr "اللون الأساسي"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Mint"
+msgstr "نعناعي"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Noir"
+msgstr "Noir"
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Schibsted Grotesk"
+msgstr "Schibsted Grotesk"
+
+#: theme.json
+msgctxt "Font family name"
+msgid "IBM Plex Sans Arabic"
+msgstr "IBM Plex Sans Arabic"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr "صغير"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Medium"
+msgstr "متوسط"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr "كبير"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra large"
+msgstr "كبير جدًا"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Display"
+msgstr "عرض كبير"

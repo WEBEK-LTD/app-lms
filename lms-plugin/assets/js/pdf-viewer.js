@@ -72,7 +72,7 @@ async function viewer(box, lib) {
       <span class="t">${esc(title)}</span>
       <span class="pg">${esc(T.page || 'Page')} <input type="text" inputmode="numeric" value="1" aria-label="${esc(T.page || 'Page')}"> ${esc(T.of || 'of')} <b data-n>–</b></span>
       <button type="button" data-z="-1" aria-label="${esc(T.zoomOut)}">${svg(I.out)}</button>
-      <button type="button" data-z="0" aria-label="Fit">100%</button>
+      <button type="button" data-z="0" aria-label="${esc(T.fit)}">100%</button>
       <button type="button" data-z="1" aria-label="${esc(T.zoomIn)}">${svg(I.in)}</button>
       <button type="button" data-fs aria-label="${esc(T.fullscreen)}">${svg(I.fs)}</button>
       ${dl ? `<a href="${esc(dl)}" rel="nofollow" aria-label="${esc(T.download)}">${svg(I.dl)}</a>` : ''}

@@ -92,7 +92,7 @@ Students who already paid are never locked out of content they bought — only t
 
 **Server-side dependencies that make the licence matter** (PHP source can be edited, so enforcement lives where
 editing the plugin doesn't help): plugin updates, WhatsApp codes relayed through the licence, signed media links for
-protected video, the Yallapp app connection and push, AI question generation and certificate verification pages all
+protected video, the Yallapp app connection and push, and certificate verification pages all
 require a valid licence answer from Yallapp.
 
 **Yallapp side — to add:** feature `yalla_lms` on the plans that include it, the Yalla LMS add-on (price) for the others, the code card in the dashboard, `POST /licenses/claim`,

@@ -201,10 +201,10 @@
       '<div class="yl-pl-bar">' +
         '<button type="button" data-a="play" aria-label="' + esc(T.play) + '">' + icon('play') + '</button>' +
         '<span class="yl-pl-time">0:00 / 0:00</span>' +
-        '<div class="yl-pl-track" role="slider" aria-label="Seek" tabindex="0"><i class="bg"></i><i class="buf"></i><i class="fill"></i><i class="knob"></i></div>' +
+        '<div class="yl-pl-track" role="slider" aria-label="' + esc(T.seek) + '" tabindex="0"><i class="bg"></i><i class="buf"></i><i class="fill"></i><i class="knob"></i></div>' +
         '<button type="button" class="yl-pl-speed" data-a="speed" aria-label="' + esc(T.speed) + '">1×</button>' +
         '<button type="button" data-a="mute" aria-label="' + esc(T.mute) + '">' + icon('volume-2') + '</button>' +
-        '<input class="yl-pl-vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">' +
+        '<input class="yl-pl-vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="' + esc(T.volume) + '">' +
         '<button type="button" data-a="fs" aria-label="' + esc(T.fullscreen) + '">' + icon('maximize') + '</button>' +
       '</div>';
     box.appendChild(ui);

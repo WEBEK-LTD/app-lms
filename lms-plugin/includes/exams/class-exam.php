@@ -100,7 +100,26 @@ final class Exam {
 			'drip_days'         => 0,
 			'drip_date'         => '',
 			'drip_after'        => array(),
+			// Styles (the exam page).
+			'accent'            => '',         // Hex colour, '' = the site's brand colour.
+			'theme'             => '',         // '' = site default | light | dark.
+			'width'             => 'normal',   // narrow | normal | wide.
+			'show_progress'     => true,       // Progress bar under the top bar.
 		);
+	}
+
+	const DEFAULTS_OPTION = 'yalla_lms_exam_defaults';
+
+	/** Settings for a new exam: the defaults, plus what an admin saved as the site's starting point. */
+	public static function initial_settings() {
+		$saved = get_option( self::DEFAULTS_OPTION, array() );
+		$out   = self::defaults();
+		foreach ( is_array( $saved ) ? $saved : array() as $k => $v ) {
+			if ( array_key_exists( $k, $out ) && ! in_array( $k, array( 'starts_at', 'ends_at', 'drip_date', 'drip_after', 'password' ), true ) ) {
+				$out[ $k ] = $v;
+			}
+		}
+		return $out;
 	}
 
 	public static function settings( $exam_id ) {
@@ -138,6 +157,10 @@ final class Exam {
 		$s['fail_message']   = wp_kses_post( (string) ( $in['fail_message'] ?? $s['fail_message'] ) );
 		$s['roles']          = array_values( array_filter( array_map( 'sanitize_key', $s['roles'] ) ) );
 		$s['drip_after']     = array_values( array_filter( array_map( 'sanitize_text_field', $s['drip_after'] ) ) );
+		$s['accent']         = (string) sanitize_hex_color( (string) $s['accent'] );
+		$s['theme']          = in_array( $s['theme'], array( 'light', 'dark' ), true ) ? $s['theme'] : '';
+		$s['width']          = in_array( $s['width'], array( 'narrow', 'normal', 'wide' ), true ) ? $s['width'] : 'normal';
+		$s['per_page']       = min( 200, (int) $s['per_page'] );
 		foreach ( array( 'starts_at', 'ends_at', 'drip_date' ) as $k ) {
 			$t       = strtotime( str_replace( 'T', ' ', (string) $s[ $k ] ) );
 			$s[ $k ] = $s[ $k ] && $t ? gmdate( 'Y-m-d H:i', $t ) : '';
@@ -146,8 +169,12 @@ final class Exam {
 			return new \WP_Error( 'ends_at', __( 'The exam has to close after it opens.', 'yalla-lms' ), array( 'field' => 'ends_at' ) );
 		}
 		$iv = array();
-		foreach ( (array) $s['intervals'] as $i ) {
+		foreach ( (array) $s['intervals'] as $n => $i ) {
 			if ( is_array( $i ) && isset( $i['min'], $i['max'] ) ) {
+				if ( (int) $i['min'] > (int) $i['max'] ) {
+					/* translators: %d: row number */
+					return new \WP_Error( 'intervals', sprintf( __( 'In result message %d, “from” has to be lower than “to”.', 'yalla-lms' ), (int) $n + 1 ), array( 'field' => 'intervals' ) );
+				}
 				$iv[] = array(
 					'min'     => max( 0, min( 100, (int) $i['min'] ) ),
 					'max'     => max( 0, min( 100, (int) $i['max'] ) ),

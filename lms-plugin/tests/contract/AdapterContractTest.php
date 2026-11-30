@@ -296,6 +296,34 @@ final class AdapterContractTest extends TestCase {
 	}
 
 	/** @depends test_exam_attempt_and_result */
+	public function test_courses_sold_as_woocommerce_products() {
+		if ( ! function_exists( 'wc_get_product' ) ) {
+			$this->markTestSkipped( 'WooCommerce is not active.' );
+		}
+		$this->assertInstanceOf( '\Yallapp\Lms\Woo_Course_Products', self::$a );
+		$this->assertTrue( self::$a->sells_with_woocommerce() );
+		$this->assertSame( 0, self::$a->course_product_id( self::$f['course'] ), 'A free course has no product' );
+
+		$paid = wp_insert_post( array( 'post_type' => 'yl_course', 'post_status' => 'publish', 'post_title' => 'Contract paid course', 'post_author' => self::$f['teacher'] ) );
+		Course::save_settings( $paid, array( 'price_type' => 'paid', 'price' => '149', 'sale_price' => '89' ) );
+		$pid     = self::$a->course_product_id( $paid );
+		$product = $pid ? wc_get_product( $pid ) : null;
+		try {
+			$this->assertIsInt( $pid );
+			$this->assertNotNull( $product, 'The paid course has a product' );
+			$this->assertSame( 'publish', $product->get_status() );
+			$this->assertTrue( $product->is_purchasable() && $product->is_virtual() );
+			$this->assertSame( Course::price( $paid ), (float) $product->get_price() );
+			$this->assertSame( 149.0, (float) $product->get_regular_price() );
+			$this->assertStringContainsString( 'yl_buy=' . $pid, self::$a->checkout_url( $paid ) );
+		} finally {
+			wp_delete_post( $paid, true );
+			if ( $product ) {
+				$product->delete( true );
+			}
+		}
+	}
+
 	public function test_course_completion_and_certificates() {
 		self::$a->complete_lesson( self::$f['lesson2'], self::$f['student'] );
 		Enrolments::complete_course( self::$f['student'], self::$f['course'] );

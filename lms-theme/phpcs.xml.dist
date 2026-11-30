@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<ruleset name="Yalla theme">
+	<description>Coding standard for the Yalla WordPress theme (mirrors the Yalla LMS plugin's ruleset).</description>
+
+	<file>.</file>
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<!-- Run from the Yalla LMS plugin folder, whose Composer dev tools carry these standards (see readme.txt). -->
+	<config name="installed_paths" value="vendor/wp-coding-standards/wpcs,vendor/phpcsstandards/phpcsutils,vendor/phpcsstandards/phpcsextra,vendor/phpcompatibility/php-compatibility,vendor/phpcompatibility/phpcompatibility-paragonie,vendor/phpcompatibility/phpcompatibility-wp"/>
+
+	<config name="testVersion" value="7.4-"/>
+	<config name="minimum_wp_version" value="6.0"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="yalla"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="yalla_theme"/>
+				<element value="Yalla_Theme"/>
+				<element value="yalla"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Template files run inside get_template_part()/include: their variables are local, not globals. -->
+	<rule ref="WordPress.WP.GlobalVariablesOverride.Prohibited">
+		<exclude-pattern>/template-parts/*</exclude-pattern>
+		<exclude-pattern>/page-templates/*</exclude-pattern>
+		<exclude-pattern>/woocommerce/*</exclude-pattern>
+	</rule>
+	<!-- WordPress template hierarchy names (single-yl_course.php ...) must keep their underscores. -->
+	<rule ref="WordPress.Files.FileName.NotHyphenatedLowercase">
+		<exclude-pattern>/archive-*.php</exclude-pattern>
+		<exclude-pattern>/single-*.php</exclude-pattern>
+		<exclude-pattern>/taxonomy-*.php</exclude-pattern>
+	</rule>
+
+	<!-- The theme lists a site's courses and paths by id for menus and filters (a few hundred at most); never a page of posts. -->
+	<rule ref="WordPress.WP.PostsPerPage">
+		<properties>
+			<property name="posts_per_page" value="1000"/>
+		</properties>
+	</rule>
+</ruleset>

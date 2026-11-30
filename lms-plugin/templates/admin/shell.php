@@ -24,13 +24,22 @@ $cur_view    = isset( $_GET['view'] ) ? sanitize_key( $_GET['view'] ) : 'dashboa
 $user        = wp_get_current_user();
 ?>
 <div class="yl-root" data-view="<?php echo esc_attr( $view ); ?>" data-yl-theme="<?php echo esc_attr( $theme ); ?>" dir="<?php echo is_rtl() ? 'rtl' : 'ltr'; ?>">
-<aside class="yl-side" aria-label="<?php esc_attr_e( 'Yalla Admin menu', 'yalla-lms' ); ?>">
+<aside class="yl-side" id="yl-side" aria-label="<?php esc_attr_e( 'Yalla Admin menu', 'yalla-lms' ); ?>">
 	<div class="yl-brand"><img src="<?php echo esc_url( UI::asset( 'img/yalla-icon.svg' ) ); ?>" alt=""><div><b><?php echo esc_html( get_bloginfo( 'name' ) ); ?></b><span><?php esc_html_e( 'Yalla LMS · Admin', 'yalla-lms' ); ?></span></div></div>
+	<?php
+	$yl_groups = array(
+		'Learning' => __( 'Learning', 'yalla-lms' ),
+		'People'   => __( 'People', 'yalla-lms' ),
+		'Store'    => __( 'Store', 'yalla-lms' ),
+		'Site'     => __( 'Site', 'yalla-lms' ),
+		'System'   => __( 'System', 'yalla-lms' ),
+	);
+	?>
 	<?php foreach ( $nav as $group => $items ) : ?>
 		<?php
 		if ( $group ) :
 			?>
-			<h6><?php echo esc_html( $group ); ?></h6><?php endif; ?>
+			<h6><?php echo esc_html( $yl_groups[ $group ] ?? $group ); ?></h6><?php endif; ?>
 		<?php
 		foreach ( $items as $it ) :
 			$href = isset( $it[4] ) ? $it[4] : Yalla_Admin::url( $it[0] );
@@ -66,9 +75,10 @@ $user        = wp_get_current_user();
 </aside>
 <div class="yl-col">
 	<header class="yl-top">
+	<button class="yl-btn ghost yl-menu-btn" type="button" data-yl-menu aria-controls="yl-side" aria-expanded="false" aria-label="<?php esc_attr_e( 'Menu', 'yalla-lms' ); ?>"><?php UI::e_icon( 'list', 18 ); ?></button>
 	<label class="yl-cmd" for="yl-cmd"><?php UI::e_icon( 'search', 16 ); ?><input id="yl-cmd" type="search" placeholder="<?php esc_attr_e( 'Search settings…', 'yalla-lms' ); ?>" data-yl-search></label>
 	<span class="yl-grow"></span>
-	<a class="yl-btn ghost" href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" rel="noopener"><?php UI::e_icon( 'external-link', 15 ); ?><?php esc_html_e( 'View site', 'yalla-lms' ); ?></a>
+	<a class="yl-btn ghost" href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" rel="noopener"><?php UI::e_icon( 'external-link', 15 ); ?><span class="yl-hide-sm"><?php esc_html_e( 'View site', 'yalla-lms' ); ?></span></a>
 	<button class="yl-btn ghost" type="button" data-yl-theme-toggle aria-label="<?php esc_attr_e( 'Switch light or dark', 'yalla-lms' ); ?>"><?php UI::e_icon( 'dark' === $theme ? 'sun' : 'moon', 17 ); ?></button>
 	<a class="yl-btn ghost" href="<?php echo esc_url( wp_logout_url( wp_login_url() ) ); ?>" aria-label="<?php esc_attr_e( 'Log out', 'yalla-lms' ); ?>"><?php UI::e_icon( 'log-out', 17 ); ?></a>
 	<?php

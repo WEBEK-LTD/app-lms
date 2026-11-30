@@ -30,6 +30,10 @@ $theme   = (string) $set->get( 'design.default_theme', 'Dark' );
 $site    = get_bloginfo( 'name' );
 $fmt     = get_option( 'date_format' ) . ' · ' . get_option( 'time_format' );
 
+// Exam › Styles: accent colour and theme of this exam.
+$brand = ! empty( $s['accent'] ) && sanitize_hex_color( $s['accent'] ) ? sanitize_hex_color( $s['accent'] ) : $brand;
+$theme = ! empty( $s['theme'] ) ? ucfirst( (string) $s['theme'] ) : $theme;
+
 // Which screen?
 $token  = isset( $_GET['result'] ) ? sanitize_text_field( wp_unslash( $_GET['result'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 $result = $token ? Attempts::by_token( $token ) : null;
@@ -156,7 +160,7 @@ if ( ! $result ) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <?php wp_head(); ?>
-<style>:root{--yl-brand:<?php echo esc_html( $brand ? $brand : '#3DDC97' ); ?>}</style>
+<style>:root{--yl-brand:<?php echo esc_html( $brand ? $brand : '#3DDC97' ); ?>}<?php echo 'narrow' === ( $s['width'] ?? '' ) ? '.yx-play,.yx-start{max-width:980px}' : ( 'wide' === ( $s['width'] ?? '' ) ? '.yx-play,.yx-start{max-width:none}' : '' ); ?><?php echo isset( $s['show_progress'] ) && ! $s['show_progress'] ? '.yx-progress{display:none!important}' : ''; ?></style>
 </head>
 <body <?php body_class( 'yl-learn-page yl-exam-page' ); ?>>
 <?php wp_body_open(); ?>

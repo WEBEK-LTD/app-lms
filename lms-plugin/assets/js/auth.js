@@ -44,13 +44,13 @@
       b.hidden = reg ? k === 'password' : !allowed(state.channel, k);
     });
     kindRow.hidden = reg || $$('button', kindRow).filter(function (b) { return !b.hidden; }).length < 2;
-    var codeLabel = $('[data-code-label]'); if (codeLabel) codeLabel.textContent = state.channel === 'phone' ? 'WhatsApp' : 'Email code';
+    var codeLabel = $('[data-code-label]'); if (codeLabel) codeLabel.textContent = state.channel === 'phone' ? 'WhatsApp' : T.emailCode;
     $$('[data-show]').forEach(function (el) {
       var v = el.getAttribute('data-show');
       el.hidden = !(v === state.channel || v === state.kind);
     });
     var hint = $('[data-hint]');
-    if (hint) hint.textContent = state.channel === 'phone' ? 'We’ll send a 6-digit code to this number on WhatsApp.' : 'We’ll email you a 6-digit code.';
+    if (hint) hint.textContent = state.channel === 'phone' ? T.hintWa : T.hintEmail;
     $('[data-submit]').textContent = state.kind === 'password' ? T.signIn : (state.channel === 'phone' ? T.sendWa : T.sendEmail);
     var pass = $('#yl-pass'); if (pass) pass.required = state.kind === 'password';
   }
@@ -78,7 +78,7 @@
   $$('[data-goto]').forEach(function (b) {
     b.addEventListener('click', function () {
       var to = b.getAttribute('data-goto');
-      if (to === 'reset') { state.tab = 'reset'; state.purpose = 'reset'; apply(); step('start'); say('Enter your email or number and we’ll send a code to reset your password.', true); return; }
+      if (to === 'reset') { state.tab = 'reset'; state.purpose = 'reset'; apply(); step('start'); say(T.resetHint, true); return; }
       step(to);
     });
   });
@@ -201,5 +201,5 @@
   if (q.get('tab') === 'register' && C.registration) { $('.yl-tabs2 [data-tab="register"]').click(); }
   else if (q.get('tab') === 'reset') { state.tab = 'reset'; state.purpose = 'reset'; }
   apply(); step('start');
-  if (q.get('tab') === 'reset') say('Enter your email or number and we’ll send a code to reset your password.', true);
+  if (q.get('tab') === 'reset') say(T.resetHint, true);
 })();

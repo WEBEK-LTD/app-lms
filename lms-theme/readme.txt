@@ -1,0 +1,73 @@
+=== Yalla ===
+Contributors: yallalms
+Requires at least: 6.0
+Tested up to: 6.8
+Requires PHP: 7.4
+Stable tag: 1.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+The companion theme for Yalla LMS: Academy and Noir styles, light and dark modes, Arabic right-to-left, WooCommerce and Elementor.
+
+== Description ==
+
+Yalla is a classic theme built for online academies that run Yalla LMS.
+
+* Two styles: Academy (light editorial with dark rounded panels) and Noir (cinematic, full-bleed and dark-first). Each has a light and a dark mode; visitors can switch when allowed.
+* The brand colour, default mode, fonts and corner style follow the Yalla LMS design settings unless the Customizer sets them.
+* Front page sections (hero with numbers, learning paths, popular courses, why us, instructors, shop, testimonials, journal, questions, app, newsletter) are turned on, off and ordered in the Customizer. They read real data: courses, enrolments, reviews, posts and products.
+* Course catalogue with search, category, level, price and tag filters and sorting; course pages with the enrol card, curriculum, instructors and reviews, using the plugin's hooks and scripts.
+* Learning paths (a small post type that orders courses), instructor list and profiles, free lessons (lessons marked as a free preview), journal and posts, About, Contact, Questions and Legal page templates, search grouped by type, and a 404 page.
+* WooCommerce shop, product, cart, checkout, order received and My Account styled to match (classic templates and the Cart/Checkout blocks).
+* Elementor widgets under a "Yalla" category: course grid, course categories, hero, numbers, testimonials, call to action and instructors.
+* Arabic and other right-to-left languages through logical CSS properties; Latin and Arabic fonts; Western digits everywhere.
+* Translation ready (text domain "yalla", languages/yalla.pot).
+
+The learning page, exams, the student dashboard, certificates and the sign-in page are drawn by Yalla LMS itself; the theme keeps its styles off those screens.
+
+== Installation ==
+
+1. Upload the theme folder to wp-content/themes/ and activate it.
+2. Appearance › Menus: assign the Main menu, the Footer columns menu (top-level items become column titles) and the Footer legal links.
+3. Appearance › Customize › Yalla theme: choose the style, colours, front page sections and copy, footer and contact details.
+4. Create pages with the templates you need: About, Contact, Questions (FAQ), Legal, Instructors, Free lessons. On the Questions page add a Heading (H2) per topic and a Details block per question.
+5. Settings › Reading: set a static front page and a posts page (the Journal).
+
+== Frequently Asked Questions ==
+
+= Where do the hero numbers come from? =
+
+From your published courses: number of courses, students enrolled, average rating and free lessons. Type your own in Customizer › Front page hero to override them.
+
+= Can I use the block editor or Elementor for the front page? =
+
+Yes. Set "A static front page shows" to "The page content", or build the page with Elementor; the theme then prints the page content between its header and footer.
+
+= How do I add instructor photos? =
+
+On the user's profile screen, enter the media library ID of a portrait under "Public profile (Yalla theme)", with an optional headline.
+
+== Coding standard ==
+
+The theme follows the WordPress Coding Standards with the same ruleset as Yalla LMS. From the plugin folder:
+cd yalla-lms && vendor/bin/phpcs --standard=../yalla-theme/phpcs.xml.dist ../yalla-theme
+
+== Copyright ==
+
+Yalla WordPress Theme, (C) 2026 Yalla LMS.
+Yalla is distributed under the terms of the GNU GPL v2 or later.
+
+This theme bundles the following third-party resources:
+
+Material Symbols (Rounded, weight 400), Copyright Google LLC
+License: Apache License, Version 2.0 (assets/icons/LICENSE-material-symbols.txt)
+Source: https://github.com/google/material-design-icons and the @material-symbols/svg-400 package
+
+Fonts (Schibsted Grotesk, IBM Plex Sans Arabic and the other choices) are loaded from Google Fonts under the SIL Open Font License; they can be turned off in the Customizer.
+
+screenshot.png shows the theme's own front page with placeholder content.
+
+== Changelog ==
+
+= 1.0.0 =
+* First release.

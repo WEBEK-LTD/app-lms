@@ -37,6 +37,43 @@ final class Settings {
 		return $this->schema;
 	}
 
+	/**
+	 * The schema with its visible text translated, for the settings screen. Values stay
+	 * as they are: an option's stored value is `options[ i ]`, its text `option_labels[ i ]`.
+	 * The strings are listed for translators in includes/settings/schema-strings.php.
+	 *
+	 * @return array
+	 */
+	public function display_schema() {
+		$walk = function ( $node ) use ( &$walk ) {
+			if ( ! is_array( $node ) ) {
+				return $node;
+			}
+			foreach ( $node as $k => $v ) {
+				if ( is_string( $v ) && '' !== $v && in_array( $k, array( 'title', 'group', 'label', 'desc', 'unit', 'name', 'en', 'h', 'text' ), true ) ) {
+					$node[ $k ] = self::t( $v );
+				} elseif ( is_array( $v ) ) {
+					$node[ $k ] = $walk( $v );
+				}
+			}
+			if ( isset( $node['options'] ) && is_array( $node['options'] ) ) {
+				$node['option_labels'] = array_map( array( __CLASS__, 't' ), $node['options'] );
+			}
+			return $node;
+		};
+		return $walk( $this->schema() );
+	}
+
+	/**
+	 * A schema string in the site's language.
+	 *
+	 * @param string $text English text from schema.json.
+	 * @return string
+	 */
+	public static function t( $text ) {
+		return is_string( $text ) ? translate( $text, 'yalla-lms' ) : $text; // phpcs:ignore WordPress.WP.I18n.LowLevelTranslationFunction,WordPress.WP.I18n.NonSingularStringLiteralText -- strings from schema.json, listed in includes/settings/schema-strings.php.
+	}
+
 	public function defaults() {
 		if ( null !== $this->defaults ) {
 			return $this->defaults;

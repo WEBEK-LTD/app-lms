@@ -31,10 +31,15 @@ use YallaLMS\Exams\Question_Types;
 
 defined( 'ABSPATH' ) || exit;
 
+// Yallapp's Woo_Course_Products (the app's course cart) when its plugin has it; otherwise the autoloader's empty stand-in.
+if ( interface_exists( '\\Yallapp\\Lms\\Woo_Course_Products' ) && ! interface_exists( __NAMESPACE__ . '\\Woo_Course_Products', false ) ) {
+	class_alias( '\\Yallapp\\Lms\\Woo_Course_Products', __NAMESPACE__ . '\\Woo_Course_Products' );
+}
+
 /**
  * Yalla LMS adapter.
  */
-class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment {
+class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Course_Products {
 
 	const ADAPTER_VERSION = '1.0.0';
 
@@ -610,6 +615,16 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment {
 		return (bool) apply_filters( 'yalla_lms_sells_courses', false );
 	}
 
+	/** Woo_Course_Products: the courses are sold as WooCommerce products now. */
+	public function sells_with_woocommerce() {
+		return \YallaLMS\Payments\WooCommerce::selling();
+	}
+
+	/** Woo_Course_Products: the product that sells a course, or 0. */
+	public function course_product_id( $course_id ) {
+		return $this->sells_with_woocommerce() ? \YallaLMS\Payments\WooCommerce::product_of( (int) $course_id ) : 0;
+	}
+
 	public function orders( $user_id, $page, $per_page ) {
 		/** The payments module's orders, as Order shapes, newest first. */
 		$all = (array) apply_filters( 'yalla_lms_user_orders', array(), (int) $user_id );
@@ -816,15 +831,31 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment {
 			return self::price_shape( true );
 		}
 		$s = Course::settings( $course_id );
-		// The setting reads like "EGP (E£)": the ISO code, then the symbol.
-		$setting  = (string) yalla_lms()->settings()->get( 'monetization.currency', 'EGP (E£)' );
-		$currency = strtoupper( substr( $setting, 0, 3 ) );
-		$symbol   = preg_match( '/\(([^)]+)\)/u', $setting, $m ) ? $m[1] : $currency;
-		$regular  = (float) $s['price'];
-		$sale     = '' !== $s['sale_price'] ? (float) $s['sale_price'] : 0.0;
-		$now      = $sale > 0 && $sale < $regular ? $sale : $regular;
-		$amount   = number_format( $now, floor( $now ) === $now ? 0 : 2, '.', ',' );
-		$text     = 'Right' !== yalla_lms()->settings()->get( 'monetization.currency_position', 'Left' ) ? $symbol . $amount : $amount . ' ' . $symbol;
+		if ( function_exists( 'get_woocommerce_currency' ) ) {
+			// WooCommerce sells the course: its currency is what the student pays in.
+			$currency = (string) get_woocommerce_currency();
+			$symbol   = html_entity_decode( (string) get_woocommerce_currency_symbol( $currency ), ENT_QUOTES, 'UTF-8' );
+		} else {
+			// The setting reads like "EGP (E£)": the ISO code, then the symbol.
+			$setting  = (string) yalla_lms()->settings()->get( 'monetization.currency', 'EGP (E£)' );
+			$currency = strtoupper( substr( $setting, 0, 3 ) );
+			$symbol   = preg_match( '/\(([^)]+)\)/u', $setting, $m ) ? $m[1] : $currency;
+		}
+		$regular = (float) $s['price'];
+		$sale    = '' !== $s['sale_price'] ? (float) $s['sale_price'] : 0.0;
+		$product = function_exists( 'wc_get_product' ) ? wc_get_product( $this->course_product_id( $course_id ) ) : null;
+		if ( $product ) {
+			// The product sold for the course decides what checkout charges.
+			$regular = (float) $product->get_regular_price();
+			$sale    = '' !== (string) $product->get_sale_price() ? (float) $product->get_sale_price() : 0.0;
+		}
+		$now    = $sale > 0 && $sale < $regular ? $sale : $regular;
+		$amount = number_format( $now, floor( $now ) === $now ? 0 : 2, '.', ',' );
+		$text   = 'Right' !== yalla_lms()->settings()->get( 'monetization.currency_position', 'Left' ) ? $symbol . $amount : $amount . ' ' . $symbol;
+		if ( function_exists( 'wc_price' ) ) {
+			// As the store shows it (position, separators, decimals). The text of its HTML, without tags.
+			$text = trim( html_entity_decode( wp_strip_all_tags( wc_price( $now ) ), ENT_QUOTES, 'UTF-8' ) );
+		}
 		return self::price_shape( false, $regular, $sale, $currency, $text );
 	}
 
@@ -885,6 +916,9 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment {
 		if ( 'assignment' === $item['type'] && $user_id ) {
 			$due             = \YallaLMS\Courses\Assignments::deadline( (int) $user_id, (int) $item['id'] );
 			$shape['due_at'] = $due ? gmdate( 'Y-m-d\TH:i:s\Z', (int) $due ) : null;
+		}
+		if ( 'live' === $item['type'] ) {
+			$shape['starts_at'] = ! empty( $item['starts_at'] ) ? (string) $item['starts_at'] : null; // ISO 8601 UTC, from the live module.
 		}
 		return $shape;
 	}

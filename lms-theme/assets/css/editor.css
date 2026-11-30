@@ -1,0 +1,7 @@
+/* Block editor: the theme's type and colours in the canvas. */
+.editor-styles-wrapper{font-family:'Schibsted Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;color:#0d1f1b;font-size:17px;line-height:1.75}
+.editor-styles-wrapper h1,.editor-styles-wrapper h2,.editor-styles-wrapper h3{letter-spacing:-.025em;line-height:1.2;font-weight:800}
+.editor-styles-wrapper a{color:#c2561c}
+.editor-styles-wrapper .wp-block-quote{background:#0f3a32;color:#fff;border:0;border-radius:22px;padding:30px 34px;font-weight:700;font-size:22px;line-height:1.4}
+.editor-styles-wrapper details{border:1px solid #e3e8e6;border-radius:14px;padding:14px 18px}
+.editor-styles-wrapper details summary{font-weight:700}
