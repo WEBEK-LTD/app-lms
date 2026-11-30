@@ -1,0 +1,131 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="academy.css"><style>
+.top{padding-bottom:44px}
+.crumb{font-size:14px;color:var(--on-panel-mut);margin:16px 0 20px}.crumb b{color:#fff;font-weight:600}
+.tt{display:flex;justify-content:space-between;align-items:flex-end}
+.tt p{color:var(--on-panel-mut);font-size:16px;margin-top:14px;max-width:560px}
+.kp{display:flex;gap:10px}
+.kp div{border:1px solid var(--panel-line);border-radius:18px;padding:14px 20px;min-width:150px}
+.kp b{display:block;font-size:26px;letter-spacing:-.04em;line-height:1.1}
+.kp span{font-size:12.5px;color:var(--on-panel-mut)}
+main{min-width:0}
+.acc{display:grid;grid-template-columns:280px 1fr;gap:24px;margin-top:40px;align-items:start}
+.menu{padding:14px}
+.menu .me{display:flex;gap:12px;align-items:center;padding:8px 8px 18px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.menu .me .av{width:46px;height:46px;border-radius:50%;flex:none}
+.menu .me b{display:block;font-size:15px}.menu .me span{font-size:12.5px;color:var(--mut)}
+.menu a{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;font-weight:600;font-size:14.5px;color:var(--ink-2)}
+.menu a.on{background:var(--panel);color:#fff}
+.menu a.sub{background:var(--soft)}
+.menu a .c{margin-left:auto;min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:var(--soft);color:var(--ink-2);font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.menu a.on .c{background:rgba(255,255,255,.15);color:#fff}
+.menu a .c.o{background:var(--cta);color:#fff}
+.menu .sep{height:1px;background:var(--line);margin:8px 6px}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px}
+.sh .h2{font-size:40px}
+.sh .eb{margin-bottom:10px}
+.flt{display:flex;gap:8px}
+.flt span{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.flt .on{background:var(--panel);color:#fff;border-color:var(--panel)}
+.tbl{padding:6px 24px}
+.tr{display:grid;grid-template-columns:104px 96px 1fr 108px 136px 104px;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);font-size:14px}
+.tr:last-child{border:0}
+.tr.h{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding:14px 0}
+.tr .no{font-weight:700}
+.tr .dt{color:var(--mut)}
+.its{display:flex;gap:12px;align-items:center;min-width:0}
+.its .th{display:flex}
+.its .th span{width:38px;height:38px;border-radius:10px;border:2px solid #fff;margin-left:-10px}
+.its .th span:first-child{margin-left:0}
+.its{min-width:0}.its b{display:block;font-size:14px;line-height:1.3}
+.its small{font-size:12.5px;color:var(--mut)}
+.tot b{display:block}.tot small{font-size:12px;color:var(--mut)}
+.tag.wr{background:var(--warn-soft);color:var(--warn)}
+.inv{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;justify-content:flex-end}
+.inv.off{color:var(--mut);font-weight:600}
+.pgn{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:13.5px;color:var(--mut)}
+.pgn .row span{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;color:var(--ink)}
+.pgn .row .on{background:var(--panel);color:#fff;border-color:var(--panel)}
+.certs{margin-top:60px}
+.cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cc{padding:12px}
+.cert{height:220px;border-radius:15px;background:var(--soft);padding:12px;position:relative}
+.cert .in{height:100%;border:1.5px solid var(--panel);border-radius:10px;background:#fff;padding:16px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
+.cert .in::before{content:"";position:absolute;inset:4px;border:1px solid var(--line);border-radius:7px}
+.cert .cr{width:30px;height:30px;border-radius:9px;background:var(--cta);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.cert .k{font-size:8.5px;font-weight:700;letter-spacing:.2em;color:var(--mut);margin-top:10px}
+.cert .nm{font-size:21px;font-weight:800;letter-spacing:-.03em;margin-top:6px}
+.cert .cs{font-size:10.5px;color:var(--ink-2);margin-top:2px}
+.cert .ft{margin-top:auto;display:flex;justify-content:space-between;width:100%;font-size:8.5px;color:var(--mut);align-items:flex-end}
+.cert .ft b{display:block;font-size:10px;color:var(--ink);border-top:1px solid var(--line);padding-top:3px;margin-bottom:1px}
+.cert .seal{width:36px;height:36px;border-radius:50%;background:var(--panel);color:var(--hi);display:grid;place-items:center}
+.cc .bd{padding:16px 8px 6px}
+.cc h4{font-size:17px;letter-spacing:-.02em}
+.cc .id{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);margin:4px 0 14px}
+.cc .id code{font-family:inherit;font-weight:700;color:var(--ink);background:var(--soft);padding:2px 8px;border-radius:7px}
+.cc .act{display:flex;gap:8px}
+.cc .act .btn{flex:1;padding:0 12px}
+.cc .vf{display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:12.5px;color:var(--ink-2)}
+.cc .vf span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc .vf b{display:flex;align-items:center;gap:5px;font-size:12px}
+.lockc{display:flex;flex-direction:column;justify-content:center;padding:28px;background:var(--soft);border-color:transparent}
+.lockc .i{width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center}
+.lockc h4{font-size:19px;letter-spacing:-.02em;margin-top:18px}
+.lockc p{font-size:13.5px;color:var(--mut);margin:6px 0 16px}
+.bar{height:7px;border-radius:9px;background:#fff;overflow:hidden;margin-bottom:8px}
+.bar span{display:block;height:100%;border-radius:9px;background:var(--cta)}
+</style></head><body>
+<div class="panel top"><div class="wrap">
+ <div data-hdr="-" data-cart="2" data-user="Ahmed"></div>
+ <div class="crumb">Dashboard / <b>Orders &amp; certificates</b></div>
+ <div class="tt"><div><div class="h1">Orders &amp; certificates</div><p>Every purchase with its invoice, and every certificate with a link anyone can verify.</p></div>
+  <div class="kp"><div><b>6</b><span>Orders since 2025</span></div><div><b>EGP 19,556</b><span>Total spent</span></div><div><b>2</b><span>Certificates</span></div></div></div>
+</div></div>
+
+<div class="wrap"><div class="acc">
+ <aside class="card menu">
+  <div class="me"><span class="av photo" style="background-image:url(img/man-in-hat.webp)"></span><div><b>Ahmed Mostafa</b><span>Student since March 2025</span></div></div>
+  <a><i data-i="layout-dashboard" data-s="17"></i>Dashboard</a>
+  <a><i data-i="book-open" data-s="17"></i>My courses<span class="c">5</span></a>
+  <a><i data-i="heart" data-s="17"></i>Wishlist<span class="c">4</span></a>
+  <a><i data-i="list-checks" data-s="17"></i>Quiz attempts</a>
+  <a><i data-i="clipboard-check" data-s="17"></i>Assignments<span class="c o">1</span></a>
+  <a class="sub"><i data-i="award" data-s="17"></i>Certificates<span class="c">2</span></a>
+  <a class="on"><i data-i="receipt" data-s="17"></i>Orders<span class="c">6</span></a>
+  <a><i data-i="messages-square" data-s="17"></i>Q&amp;A<span class="c">3</span></a>
+  <a><i data-i="calendar" data-s="17"></i>Calendar</a>
+  <a><i data-i="settings" data-s="17"></i>Settings</a>
+  <div class="sep"></div>
+  <a><i data-i="log-out" data-s="17"></i>Log out</a>
+ </aside>
+ <main>
+  <div class="sh"><div><div class="eb">Orders</div><div class="h2">Your purchases <span class="g">and invoices.</span></div></div>
+   <div class="flt"><span class="on">All</span><span>Courses</span><span>Products</span><span><i data-i="calendar" data-s="14"></i>2026<i data-i="chevron-down" data-s="13"></i></span></div></div>
+  <div class="card tbl">
+   <div class="tr h"><span>Order</span><span>Date</span><span>Items</span><span>Total</span><span>Status</span><span style="text-align:right">Invoice</span></div>
+   <div class="tr"><span class="no">#AA-10482</span><span class="dt">28 Nov 2026</span><div class="its"><div class="th"><span class="photo" style="background-image:url(img/building-exterior.webp)"></span></div><div><b>Materials and Finishes</b><small>Course · Kashier, 6 instalments</small></div></div><div class="tot"><b>EGP 3,200</b><small>≈ US$65</small></div><span><span class="tag wr">Instalment 1 of 6</span></span><a class="inv"><i data-i="download" data-s="15"></i>PDF</a></div>
+   <div class="tr"><span class="no">#AA-10317</span><span class="dt">12 Nov 2026</span><div class="its"><div class="th"><span class="photo" style="background-image:url(img/art-gallery.webp)"></span><span class="photo" style="background-image:url(img/abstract-geometric-art.webp)"></span></div><div><b>Designing Space + Starter Kit</b><small>2 items · Paymob card</small></div></div><div class="tot"><b>EGP 6,566</b><small>≈ US$134</small></div><span><span class="tag ok">Completed</span></span><a class="inv"><i data-i="download" data-s="15"></i>PDF</a></div>
+   <div class="tr"><span class="no">#AA-10290</span><span class="dt">9 Nov 2026</span><div class="its"><div class="th"><span class="photo" style="background-image:url(img/book-image.webp)"></span></div><div><b>The Atelier Sketchbook</b><small>Product · Cash on delivery</small></div></div><div class="tot"><b>EGP 510</b><small>incl. EGP 60 shipping</small></div><span><span class="tag dk">Out for delivery</span></span><a class="inv off">After delivery</a></div>
+   <div class="tr"><span class="no">#AA-10102</span><span class="dt">20 Oct 2026</span><div class="its"><div class="th"><span class="photo" style="background-image:url(img/windows.webp)"></span><span class="photo" style="background-image:url(img/tourist-and-building.webp)"></span></div><div><b>Form and Light + Street Photography</b><small>2 courses · Fawry via Fawaterak</small></div></div><div class="tot"><b>EGP 6,390</b><small>≈ US$130</small></div><span><span class="tag ok">Completed</span></span><a class="inv"><i data-i="download" data-s="15"></i>PDF</a></div>
+   <div class="tr"><span class="no">#AA-09871</span><span class="dt">2 Sep 2026</span><div class="its"><div class="th"><span class="photo" style="background-image:url(img/parthenon-square.webp)"></span></div><div><b>Classical Orders</b><small>Course · Vodafone Cash via Paymob</small></div></div><div class="tot"><b>EGP 2,890</b><small>≈ US$59</small></div><span><span class="tag ok">Completed</span></span><a class="inv"><i data-i="download" data-s="15"></i>PDF</a></div>
+   <div class="tr"><span class="no">#AA-09544</span><span class="dt">14 Jul 2026</span><div class="its"><div class="th"><span class="photo" style="background-image:url(img/woman-splashing-water.webp)"></span></div><div><b>Light and Shadow Print Set</b><small>Product · refunded to card</small></div></div><div class="tot"><b>EGP 890</b><small>≈ US$18</small></div><span><span class="tag lt">Refunded</span></span><a class="inv"><i data-i="download" data-s="15"></i>Credit note</a></div>
+  </div>
+  <div class="pgn"><span>Showing 6 of 6 orders · Need a company invoice? <b style="color:var(--ink)">Add your tax ID</b></span><div class="row" style="gap:6px"><span class="on">1</span></div></div>
+
+  <div class="certs">
+   <div class="sh"><div><div class="eb">Certificates</div><div class="h2">Proof you <span class="g">did the work.</span></div></div><a class="btn line sm"><i data-i="badge-check" data-s="15"></i>Verify a certificate</a></div>
+   <div class="cg">
+    <div class="card cc"><div class="cert"><div class="in"><span class="cr">A</span><span class="k">CERTIFICATE OF COMPLETION</span><span class="nm">Ahmed Mostafa</span><span class="cs">Writing About Design · 12 hours</span><div class="ft"><div><b>Mona Ramzy</b>Instructor</div><span class="seal"><i data-i="award" data-s="18"></i></span><div><b>9 Nov 2026</b>Issued</div></div></div></div>
+     <div class="bd"><h4>Writing About Design</h4><div class="id">ID <code>AA-2026-WAD-04817</code> · Grade 95%</div>
+      <div class="act"><a class="btn dark sm"><i data-i="download" data-s="15"></i>Download PDF</a><a class="btn line sm"><i data-i="share-2" data-s="15"></i>Share</a></div>
+      <div class="vf"><i data-i="link" data-s="14"></i><span>atelier.academy/verify/AA-2026-WAD-04817</span><b><i data-i="copy" data-s="13"></i>Copy</b></div></div></div>
+    <div class="card cc"><div class="cert"><div class="in"><span class="cr">A</span><span class="k">CERTIFICATE OF COMPLETION</span><span class="nm">Ahmed Mostafa</span><span class="cs">Classical Orders · 16 hours</span><div class="ft"><div><b>Omar Nabil</b>Instructor</div><span class="seal"><i data-i="award" data-s="18"></i></span><div><b>24 Nov 2026</b>Issued</div></div></div></div>
+     <div class="bd"><h4>Classical Orders</h4><div class="id">ID <code>AA-2026-CLO-05230</code> · Grade 84%</div>
+      <div class="act"><a class="btn dark sm"><i data-i="download" data-s="15"></i>Download PDF</a><a class="btn line sm"><i data-i="share-2" data-s="15"></i>Share</a></div>
+      <div class="vf"><i data-i="link" data-s="14"></i><span>atelier.academy/verify/AA-2026-CLO-05230</span><b><i data-i="copy" data-s="13"></i>Copy</b></div></div></div>
+    <div class="card lockc"><span class="i"><i data-i="lock" data-s="20"></i></span><h4>Designing Space</h4><p>Finish the remaining 11 lessons and pass the final exam (70%) to unlock this certificate.</p><div class="bar"><span style="width:62%"></span></div><div class="mut" style="font-size:12.5px;margin-bottom:16px">62% complete</div><a class="btn cta sm" style="align-self:flex-start">Continue course</a></div>
+   </div>
+  </div>
+ </main>
+</div></div>
+<div data-foot></div>
+<script src="academy.js"></script><script src="icons.js"></script></body></html>

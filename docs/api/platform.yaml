@@ -1212,7 +1212,12 @@ components:
       type: object
       required: [license_key, site_url, plugin_version]
       properties:
-        license_key: { type: string, example: YALL-7K2D-9QWE-4MNB }
+        license_key: { type: string, description: 'The license key; with `product: yalla_lms`, the app''s Yalla LMS code (YLMS-…).', example: YALL-7K2D-9QWE-4MNB }
+        product:
+          type: string
+          enum: [yalla_lms]
+          description: Roadmap 237. Set by the Yalla LMS plugin; left out by the Yallapp plugin. Yalla LMS never takes the license's site and has nothing to deactivate.
+        product_version: { type: string, description: 'Roadmap 237. The Yalla LMS plugin''s version.', example: 1.0.0 }
         site_url: { type: string, format: uri, example: 'https://your-academy.com' }
         plugin_version: { type: string, example: 0.1.0 }
         wp_version: { type: string, example: 7.1.3 }
@@ -1444,6 +1449,10 @@ components:
         status:
           type: string
           enum: [active, expired, suspended, invalid]
+        source:
+          type: string
+          enum: [plan, addon]
+          description: "Roadmap 237. Yalla LMS only (`product: yalla_lms`), when active: whether the app has Yalla LMS through its plan (feature `yalla_lms`) or an add-on. Without either, activation answers 403 `license_not_for_site` and a check answers `expired`."
         plan: { type: [string, 'null'], enum: [starter, growth, pro, business, null], description: "The app's plan. Plans before Phase 13 were starter and pro; the old Starter became Growth." }
         features:
           type: array

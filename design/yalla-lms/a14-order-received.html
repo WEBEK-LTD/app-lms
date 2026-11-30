@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="academy.css"><style>
+.top{padding-bottom:56px}
+.ok{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:flex-end;margin-top:34px}
+.ok .bad{width:64px;height:64px;border-radius:50%;background:var(--hi);color:var(--panel);display:grid;place-items:center;margin-bottom:24px}
+.ok p{color:var(--on-panel-mut);font-size:17px;max-width:580px;margin-top:18px}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;border:1px solid var(--panel-line);border-radius:20px}
+.meta div{padding:18px 22px;border-right:1px solid var(--panel-line)}.meta div:last-child{border:0}
+.meta span{font-size:12.5px;color:var(--on-panel-mut)}.meta b{display:block;font-size:17px;margin-top:2px}
+.lay{display:grid;grid-template-columns:1fr 420px;gap:24px;margin-top:40px}
+.c{padding:28px}
+.c h3{font-size:22px;letter-spacing:-.03em;display:flex;align-items:center;gap:12px}
+.c h3 .n{width:36px;height:36px;border-radius:11px;background:var(--soft);color:var(--panel);display:grid;place-items:center}
+.it{display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.it .im{width:84px;height:84px;border-radius:16px;flex:none}
+.it .t{flex:1}.it .t b{display:block;font-size:16px}.it .t span{font-size:13px;color:var(--mut)}
+.it .pr{font-weight:800;font-size:17px;text-align:right;width:130px}.it .pr small{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.ln{display:flex;justify-content:space-between;padding:8px 0;color:var(--mut);font-size:14.5px}.ln b{color:var(--ink)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:16px;margin-top:8px;border-top:1px solid var(--line)}
+.tot b{font-size:34px;letter-spacing:-.05em}
+.trk{display:flex;margin-top:26px;position:relative}
+.trk::before{content:"";position:absolute;left:18px;right:18px;top:17px;height:3px;background:var(--line)}
+.trk::after{content:"";position:absolute;left:18px;width:33%;top:17px;height:3px;background:var(--panel)}
+.trk div{flex:1;position:relative;z-index:2;font-size:13px}
+.trk div:last-child{text-align:right}.trk div:last-child .d{margin-left:auto}
+.trk div:nth-child(2),.trk div:nth-child(3){text-align:center}.trk div:nth-child(2) .d,.trk div:nth-child(3) .d{margin:0 auto}
+.trk .d{width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;color:var(--mut);margin-bottom:10px}
+.trk .d.on{background:var(--panel);border-color:var(--panel);color:#fff}
+.trk b{display:block;font-size:14px}.trk span{color:var(--mut)}
+.addr{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.addr div{background:var(--soft);border-radius:16px;padding:16px 18px;font-size:14px;color:var(--ink-2)}
+.addr .lb{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:6px}
+.learn{background:var(--panel);color:#fff;border-radius:24px;padding:28px;align-self:start}
+.learn .pv{height:200px;border-radius:16px;position:relative;margin:18px 0 20px}
+.learn .pv span{position:absolute;inset:0;display:grid;place-items:center}
+.learn .pv span i{width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--panel)}
+.learn li{list-style:none;display:flex;gap:10px;padding:6px 0;font-size:14px;color:var(--on-panel-mut)}.learn li .ic{color:var(--hi)}
+.fw{margin-top:24px;border:1.5px dashed var(--cta);background:var(--warn-soft)}
+.code{display:flex;align-items:center;gap:18px;margin-top:20px;background:#fff;border-radius:18px;padding:18px 22px;border:1px solid var(--line)}
+.code .num{font-size:44px;font-weight:800;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.steps3 div{display:flex;gap:12px;font-size:13.5px;color:var(--ink-2);background:#fff;border-radius:14px;padding:14px}
+.steps3 .n{width:26px;height:26px;border-radius:50%;background:var(--panel);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.variant{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-top:40px}
+</style></head><body>
+<div class="panel top"><div class="wrap">
+ <div data-hdr="Shop" data-user="Ahmed"></div>
+ <div class="row" style="justify-content:flex-end;margin-top:20px"><div class="steps"><span>1 · Cart</span><span>2 · Checkout</span><span class="on">3 · Done</span></div></div>
+ <div class="ok"><div><span class="bad"><i data-i="check" data-s="30" data-w="2.6"></i></span><div class="h1">Thank you, <span class="hi">Ahmed.</span></div>
+  <p>Your order is confirmed. Designing Space is already unlocked in your dashboard, and your starter kit is being packed in our Cairo studio.</p></div>
+  <div class="row" style="gap:12px"><a class="btn cta">Start learning<span class="ar"><i data-i="arrow-right" data-s="15"></i></span></a><a class="btn ghost"><i data-i="download" data-s="16"></i>Invoice PDF</a></div></div>
+ <div class="meta"><div><span>Order number</span><b>#AT-20418</b></div><div><span>Date</span><b>November 30, 2026</b></div><div><span>Paid with</span><b>Visa •••• 4242 · Paymob</b></div><div><span>Total</span><b>EGP 6,566 <span style="font-size:13px;color:var(--on-panel-mut);font-weight:500">≈ US$134</span></b></div></div>
+</div></div>
+<div class="wrap">
+ <div class="lay"><div>
+  <div class="card c"><h3><span class="n"><i data-i="receipt" data-s="18"></i></span>Order summary<span class="mut" style="margin-left:auto;font-size:13.5px;font-weight:500;letter-spacing:0">Confirmation sent to ahmed.m@example.com</span></h3>
+   <div class="it"><div class="im photo" style="background-image:url(img/art-gallery.webp)"></div><div class="t"><span class="tag dk" style="margin-bottom:6px">Course</span><b>Designing Space</b><span>Layla Nasser · 24 lessons · lifetime access</span></div><span class="tag ok"><i data-i="circle-check" data-s="13"></i>&nbsp;Unlocked</span><div class="pr">EGP 4,450<small>≈ US$91</small></div></div>
+   <div class="it"><div class="im photo" style="background-image:url(img/abstract-geometric-art.webp)"></div><div class="t"><span class="tag or" style="margin-bottom:6px">Product</span><b>Model-making Starter Kit</b><span>Studio · White board · qty 1</span></div><span class="tag lt"><i data-i="package" data-s="13"></i>&nbsp;Packing</span><div class="pr">EGP 1,250<small>≈ US$26</small></div></div>
+   <div style="padding-top:14px"><div class="ln"><span>Subtotal</span><b>EGP 5,700</b></div><div class="ln"><span>Shipping (kit)</span><b>EGP 60</b></div><div class="ln"><span>VAT 14%</span><b>EGP 806</b></div>
+    <div class="tot"><span style="font-weight:700">Total paid</span><div style="text-align:right"><b>EGP 6,566</b><div class="mut" style="font-size:12.5px">≈ US$134</div></div></div></div></div>
+  <div class="card c" style="margin-top:24px"><h3><span class="n"><i data-i="package" data-s="18"></i></span>Delivery tracking<span class="tag lt" style="margin-left:auto;letter-spacing:0">Tracking no. BOS-88213407</span></h3>
+   <div class="trk"><div><span class="d on"><i data-i="check" data-s="16" data-w="2.4"></i></span><b>Order placed</b><span>Today, 11:42</span></div><div><span class="d on"><i data-i="package" data-s="16"></i></span><b>Packing</b><span>Cairo studio</span></div><div><span class="d"><i data-i="send" data-s="16"></i></span><b>Out for delivery</b><span>Expected Wed</span></div><div><span class="d"><i data-i="map-pin" data-s="16"></i></span><b>Delivered</b><span>By Thu, Dec 3</span></div></div>
+   <div class="addr"><div><span class="lb">Shipping to</span>Ahmed Mostafa<br>14 Mahmoud Azmy St, apt 6<br>Zamalek, Cairo</div><div><span class="lb">Updates</span>SMS and WhatsApp to<br>+20 10 1234 5678<br><a style="color:var(--cta);font-weight:700">Change delivery time</a></div></div></div>
+ </div>
+ <div><div class="learn"><div class="eb" style="color:var(--hi);margin:0">Ready now</div><div style="font-size:26px;font-weight:800;letter-spacing:-.03em;margin-top:8px;line-height:1.2">Your first lesson is waiting.</div>
+   <div class="pv photo" style="background-image:url(img/art-gallery.webp)"><span><i><i data-i="play" data-s="22"></i></i></span></div>
+   <b>Lesson 1 · What makes a room feel calm?</b><div style="font-size:13px;color:var(--on-panel-mut);margin:4px 0 16px">14 min · Seeing space</div>
+   <ul><li><i data-i="check" data-s="16"></i>Watch on the web or in the Atelier app</li><li><i data-i="check" data-s="16"></i>Live studio critique on Wed, Dec 9</li><li><i data-i="check" data-s="16"></i>Certificate when you pass the final exam</li></ul>
+   <a class="btn cta wide" style="margin-top:20px">Start learning<i data-i="arrow-right" data-s="16"></i></a><a class="btn ghost wide" style="margin-top:10px">Go to my dashboard</a></div>
+  <div class="card c" style="margin-top:24px"><b style="font-size:16px">Need help with your order?</b><p class="mut" style="font-size:14px;margin:6px 0 16px">Our team answers on WhatsApp from 10:00 to 22:00, every day.</p><div class="row"><a class="btn line sm"><i data-i="message-circle" data-s="16"></i>WhatsApp us</a><a class="btn line sm"><i data-i="mail" data-s="16"></i>Email</a></div></div></div>
+ </div>
+ <div class="variant"><i data-i="info" data-s="15"></i>Variant · when the customer chose Pay at Fawry or Aman</div>
+ <div class="card c fw" style="margin-top:12px"><div class="row" style="align-items:flex-start;gap:30px"><div style="flex:1"><div class="row" style="gap:10px"><span class="tag" style="background:var(--cta);color:#fff">Awaiting payment</span><span class="mut" style="font-size:13.5px">Order #AT-20419 · via Fawaterak</span></div>
+   <div style="font-size:30px;font-weight:800;letter-spacing:-.035em;margin-top:14px">Pay at any Fawry outlet within 48 h</div><p class="mut" style="margin-top:6px;max-width:620px">Your course unlocks automatically the moment the payment reaches us — usually within two minutes. We have also sent the code by SMS and WhatsApp.</p>
+   <div class="code"><div><div class="mut" style="font-size:12.5px;font-weight:600">Fawry reference code</div><div class="num">7382 1194</div></div><a class="btn line sm" style="margin-left:auto"><i data-i="copy" data-s="15"></i>Copy code</a></div></div>
+  <div style="width:300px;text-align:right"><div class="mut" style="font-size:13px">Amount to pay</div><div style="font-size:42px;font-weight:800;letter-spacing:-.05em;line-height:1.1">EGP 6,566</div><div class="mut" style="font-size:13px">No extra fees</div>
+   <div class="row" style="justify-content:flex-end;gap:8px;margin-top:18px;color:var(--warn);font-weight:700;font-size:14px"><i data-i="hourglass" data-s="16"></i>Expires Dec 2, 11:42</div></div></div>
+  <div class="steps3"><div><span class="n">1</span>Go to any Fawry outlet, kiosk or Aman machine, or open the myFawry app.</div><div><span class="n">2</span>Choose “Pay with reference code” and enter 7382 1194.</div><div><span class="n">3</span>Pay EGP 6,566 and keep the receipt. We’ll email you when it’s confirmed.</div></div></div>
+</div>
+<div data-foot></div>
+<script src="academy.js"></script><script src="icons.js"></script></body></html>

@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#3ddc97;--ink:#f5f5f4;--mut:rgba(245,245,244,.6);--line:rgba(255,255,255,.1);--bg:#09090b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1440px;background:var(--bg);color:var(--ink);font-family:'Schibsted Grotesk',sans-serif;-webkit-font-smoothing:antialiased;font-size:15px}
+.ic{flex:none}.fill svg,.ic-star{fill:currentColor}
+.row{display:flex;align-items:center;gap:10px}
+.hero{position:relative;height:1010px;overflow:hidden}
+.hero .ph{position:absolute;inset:0;background:url(img/art-gallery.webp) center/cover;transform:scale(1.04)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(9,9,11,.96) 0%,rgba(9,9,11,.82) 34%,rgba(9,9,11,.2) 66%,rgba(9,9,11,.45) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+nav{position:absolute;top:24px;left:40px;right:40px;z-index:5;height:60px;border-radius:16px;background:rgba(20,20,22,.45);backdrop-filter:blur(18px);border:1px solid var(--line);display:flex;align-items:center;padding:0 10px 0 22px;gap:34px}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.05em;display:flex;gap:9px;align-items:center}
+.logo i{width:22px;height:22px;border-radius:6px;background:var(--ink);display:block;position:relative}
+.logo i::after{content:"";position:absolute;inset:6px;border-radius:50%;border:2.5px solid var(--bg);border-right-color:transparent;transform:rotate(-45deg)}
+nav .l{display:flex;gap:26px;color:var(--mut);font-weight:500;font-size:14.5px}nav .l .on{color:var(--ink)}
+nav .sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:48px;padding:0 22px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid transparent;white-space:nowrap}
+.b-w{background:var(--ink);color:#0a0a0a}.b-g{background:rgba(255,255,255,.08);border-color:var(--line);color:var(--ink);backdrop-filter:blur(12px)}
+.b-sm{height:40px;padding:0 16px;font-size:14px;border-radius:10px}
+.in{position:absolute;z-index:3;left:72px;top:190px;width:700px}
+.kick{display:flex;gap:10px;align-items:center;color:var(--mut);font-size:14px;margin-bottom:26px}
+.kick b{color:var(--brand);font-weight:600}
+.kick .d{width:4px;height:4px;border-radius:50%;background:var(--mut)}
+h1{font-size:88px;line-height:.94;letter-spacing:-.055em;font-weight:700}
+.sub{font-size:19px;line-height:1.55;color:var(--mut);margin:26px 0 34px;max-width:580px}
+.inst{display:flex;align-items:center;gap:14px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line);width:580px}
+.av{width:44px;height:44px;border-radius:50%;background:url(img/man-in-hat.webp) center/cover;border:2px solid var(--bg)}
+.av2{background:#3f3f46;display:grid;place-items:center;font-size:13px;font-weight:600;margin-left:-16px}
+.buy{position:absolute;z-index:3;right:72px;top:190px;width:380px;border-radius:24px;background:rgba(18,18,20,.55);backdrop-filter:blur(30px) saturate(1.4);border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 100px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08);padding:26px}
+.buy .pv{height:170px;border-radius:14px;background:url(img/museum.webp) center/cover;position:relative;overflow:hidden}
+.buy .pv::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.6))}
+.buy .pv span{position:absolute;z-index:2;left:14px;bottom:14px;display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px}
+.buy .pv span i{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#0a0a0a;display:grid;place-items:center}
+.price{display:flex;align-items:baseline;gap:10px;margin:22px 0 4px}.price b{font-size:46px;letter-spacing:-.05em;font-weight:700}.price s{color:var(--mut)}
+.save{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:var(--brand)}
+.buy .cta{display:grid;gap:10px;margin:20px 0}
+.buy .inc{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;padding-top:18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+.buy .inc div{display:flex;gap:8px;align-items:center}
+.bento{position:relative;z-index:4;margin:-110px 72px 0;display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:14px}
+.tile{border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);padding:24px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.tile .k{font-size:13.5px;color:var(--mut)}
+.tile .v{font-size:44px;font-weight:700;letter-spacing:-.05em;line-height:1}
+.tile .v small{font-size:17px;color:var(--mut);letter-spacing:-.01em;font-weight:500}
+.rate .stars{color:#facc15;display:flex;gap:2px}
+.cur{margin:72px 72px 0;display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.cur h2{font-size:44px;letter-spacing:-.045em;line-height:1;font-weight:700;margin-bottom:16px}
+.cur p{color:var(--mut);font-size:17px;line-height:1.6}
+.tp{border-top:1px solid var(--line)}
+.tp .h{display:flex;align-items:center;gap:16px;padding:22px 0;font-weight:600;font-size:17px}
+.tp .h .n{font-size:13px;color:var(--mut);width:28px;font-weight:500}
+.tp .h .m{margin-left:auto;color:var(--mut);font-size:14px;font-weight:500}
+.it{display:flex;align-items:center;gap:14px;padding:12px 0 12px 44px;color:var(--mut);font-size:15px}
+.it .t{flex:1;color:var(--ink)}
+.pill{font-size:12px;font-weight:600;padding:4px 9px;border-radius:7px;background:rgba(61,220,151,.12);color:var(--brand)}
+</style></head><body>
+<div class="hero"><div class="ph"></div>
+ <nav><div class="logo"><i></i>atelier</div><div class="l"><a class="on">Courses</a><a>Paths</a><a>Live</a><a>Exams</a><a>Teach</a></div><div class="sp"></div><i data-i="search" data-s="19"></i><i data-i="shopping-bag" data-s="19"></i><a class="btn b-w b-sm">Sign in</a></nav>
+ <div class="in">
+  <div class="kick"><b>Bestseller</b><span class="d"></span>Architecture<span class="d"></span>Updated Nov 2026</div>
+  <h1>Designing Space. The language of modern interiors.</h1>
+  <p class="sub">Learn how light, proportion and material shape the way people feel in a room — through 24 lessons and four reviewed studio projects.</p>
+  <div class="row" style="gap:12px"><a class="btn b-w">Enroll now — $89</a><a class="btn b-g"><i data-i="play" data-s="16"></i>Watch trailer</a></div>
+  <div class="inst"><span class="av"></span><span class="av av2">KS</span><div><b style="font-weight:600">Layla Nasser &amp; Karim Saad</b><div style="color:var(--mut);font-size:14px">Principal designers · 14 years in practice</div></div></div>
+ </div>
+ <div class="buy"><div class="pv"><span><i><i data-i="play" data-s="15"></i></i>Preview this course</span></div>
+  <div class="price"><b>$89</b><s>$149</s></div><span class="save"><i data-i="timer" data-s="14"></i>Save 40% · ends in 2d 14h</span>
+  <div class="cta"><a class="btn b-w">Enroll now</a><a class="btn b-g">Add to cart</a></div>
+  <div class="inc"><div><i data-i="monitor-play" data-s="16"></i>12h 40m video</div><div><i data-i="clipboard-check" data-s="16"></i>4 exams</div><div><i data-i="video" data-s="16"></i>4 live classes</div><div><i data-i="award" data-s="16"></i>Certificate</div></div></div>
+</div>
+<div class="bento">
+ <div class="tile rate"><span class="k">Student rating</span><div class="row" style="align-items:flex-end;justify-content:space-between"><div class="v">4.9<small> / 5</small></div><div class="stars"><i data-i="star" data-s="17"></i><i data-i="star" data-s="17"></i><i data-i="star" data-s="17"></i><i data-i="star" data-s="17"></i><i data-i="star" data-s="17"></i></div></div></div>
+ <div class="tile"><span class="k">Students</span><div class="v">8,930</div></div>
+ <div class="tile"><span class="k">Duration</span><div class="v">12h<small> 40m</small></div></div>
+ <div class="tile"><span class="k">Level</span><div class="v" style="font-size:34px">All levels</div></div>
+</div>
+<div class="cur"><div><h2>What's inside</h2><p>Six topics, each ending in something you make. Instructors review every project with written critique, and a proctored final exam earns you a verified certificate.</p></div>
+ <div><div class="tp"><div class="h"><span class="n">01</span>Seeing space<span class="m">5 items · 1h 48m</span></div>
+  <div class="it"><i data-i="circle-play" data-s="17"></i><span class="t">What makes a room feel calm?</span><span class="pill">Preview</span>14:20</div>
+  <div class="it"><i data-i="circle-play" data-s="17"></i><span class="t">Light as a building material</span>22:05<i data-i="lock" data-s="15"></i></div>
+  <div class="it" style="padding-bottom:22px"><i data-i="clipboard-check" data-s="17"></i><span class="t">Exam: Reading a plan</span>12 questions<i data-i="lock" data-s="15"></i></div></div>
+  <div class="tp"><div class="h"><span class="n">02</span>Proportion and the body<span class="m">4 items · 2h 10m</span></div></div>
+  <div class="tp" style="border-bottom:1px solid var(--line)"><div class="h"><span class="n">03</span>Materials that age well<span class="m">5 items · 2h 35m</span></div></div></div>
+</div>
+<div style="height:80px"></div>
+<script src="icons.js"></script><script>document.querySelectorAll('.ic-star').forEach(s=>s.style.fill='currentColor')</script></body></html>

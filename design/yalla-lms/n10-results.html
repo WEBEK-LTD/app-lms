@@ -1,0 +1,45 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><link rel="stylesheet" href="v5.css"><style>
+.top{height:72px;display:flex;align-items:center;gap:14px;padding:0 24px;border-bottom:1px solid var(--line);background:var(--bg-2)}
+.qt{display:flex;gap:4px;padding:12px 24px;border-bottom:1px solid var(--line);background:var(--bg-2)}
+.qt a{padding:8px 14px;border-radius:10px;font-weight:600;font-size:14px;color:var(--mut);display:flex;gap:8px;align-items:center}
+.qt a.on{background:var(--pri-bg);color:var(--pri-ink)}
+.body{padding:20px 24px 50px}
+.kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:14px}
+.kpi .tile{padding:22px 24px}
+.kpi b{display:block;font-size:40px;letter-spacing:-.055em;line-height:1;margin:14px 0 8px}
+.kpi small{font-size:13px;color:var(--mut)}
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;margin-bottom:14px}
+.chart{padding:24px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:200px;border-bottom:1px solid var(--line);margin-top:30px}
+.bars div{flex:1;background:var(--chip);border-radius:8px 8px 0 0;position:relative;border:1px solid var(--line);border-bottom:0}
+.bars div.p{background:var(--brand);border-color:var(--brand)}
+.bars div span{position:absolute;top:-22px;left:0;right:0;text-align:center;font-size:12px;color:var(--mut);font-weight:600}
+.lbls{display:flex;gap:10px;padding-top:8px;font-size:12px;color:var(--faint)}.lbls span{flex:1;text-align:center}
+.qa .bar{width:120px;display:inline-block;vertical-align:middle;margin-right:8px}
+.tool{display:flex;gap:8px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+</style></head><body>
+<div class="top"><a class="btn b-glass b-xs"><i data-i="arrow-left" data-s="15"></i></a><div><div class="mut" style="font-size:13px">Results</div><b style="font-size:18px;letter-spacing:-.025em">Reading space — Topic 1 assessment</b></div><div style="flex:1"></div><a class="btn b-glass b-sm"><i data-i="file-spreadsheet" data-s="15"></i>Excel</a><a class="btn b-glass b-sm"><i data-i="file-down" data-s="15"></i>CSV</a><a class="btn b-glass b-sm"><i data-i="file-text" data-s="15"></i>PDF</a></div>
+<div class="qt"><a class="on">Overview</a><a>All results · 1,284</a><a>In review · 17</a><a>Not finished</a><a>Questions</a><a>Categories</a><a>Leaderboard</a><a>Reviews</a></div>
+<div class="body">
+ <div class="kpi"><div class="tile"><span class="mut" style="font-size:14px">Attempts</span><b>1,284</b><small style="color:var(--ok)">+12% this month</small></div><div class="tile"><span class="mut" style="font-size:14px">Average score</span><b>71.4%</b><small>median 74%</small></div><div class="tile"><span class="mut" style="font-size:14px">Pass rate</span><b>68%</b><small>pass mark 70%</small></div><div class="tile"><span class="mut" style="font-size:14px">Average time</span><b>23:41</b><small>of 30:00</small></div><div class="tile"><span class="mut" style="font-size:14px">Rating</span><b>4.6</b><small>312 reviews</small></div></div>
+ <div class="two">
+  <div class="tile chart"><div class="row" style="justify-content:space-between"><b style="font-size:16px">Score distribution</b><span class="row mut" style="gap:14px;font-size:13px"><span class="row" style="gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:var(--chip);border:1px solid var(--line);display:inline-block"></i>Failed</span><span class="row" style="gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:var(--brand);display:inline-block"></i>Passed</span></span></div>
+   <div class="bars"><div style="height:8%"><span>18</span></div><div style="height:14%"><span>41</span></div><div style="height:22%"><span>77</span></div><div style="height:34%"><span>120</span></div><div style="height:48%"><span>155</span></div><div style="height:62%"><span>201</span></div><div class="p" style="height:88%"><span>287</span></div><div class="p" style="height:70%"><span>228</span></div><div class="p" style="height:38%"><span>124</span></div><div class="p" style="height:12%"><span>33</span></div></div>
+   <div class="lbls"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>70</span><span>80</span><span>90</span><span>100</span></div></div>
+  <div class="tile" style="overflow:hidden"><div class="row" style="justify-content:space-between;padding:22px 20px 8px"><b style="font-size:16px">Hardest questions</b><a class="mut row" style="gap:4px;font-size:14px">All 25<i data-i="chevron-right" data-s="14"></i></a></div>
+   <table class="qa"><tr><th>Question</th><th>Correct</th><th>Most chosen wrong</th></tr>
+    <tr><td>Q11 · Patina materials</td><td><span class="bar"><i style="width:31%;background:var(--bad)"></i></span>31%</td><td class="mut">High-gloss lacquer · 52%</td></tr>
+    <tr><td>Q4 · Rank by daylight</td><td><span class="bar"><i style="width:44%;background:var(--warn)"></i></span>44%</td><td class="mut">Avg position off by 1.3</td></tr>
+    <tr><td>Q17 · Axial plans</td><td><span class="bar"><i style="width:49%;background:var(--warn)"></i></span>49%</td><td class="mut">“Radial” · 33%</td></tr>
+    <tr><td style="border:0">Q2 · Glare control</td><td style="border:0"><span class="bar"><i style="width:63%"></i></span>63%</td><td style="border:0" class="mut">Tinted glass · 21%</td></tr></table></div>
+ </div>
+ <div class="tile" style="overflow:hidden">
+  <div class="tool"><div class="field" style="width:280px;height:42px"><i data-i="search" data-s="15" class="mut"></i><span class="mut">Search name, email, code…</span></div><div class="field" style="width:160px;height:42px;justify-content:space-between">All statuses<i data-i="chevron-down" data-s="14"></i></div><div class="field" style="width:170px;height:42px;justify-content:space-between">Last 30 days<i data-i="chevron-down" data-s="14"></i></div><span style="margin-left:auto" class="mut">Bulk actions</span><a class="btn b-glass b-sm">Resend certificates</a></div>
+  <table><tr><th>Student</th><th>Started</th><th>Duration</th><th>Score</th><th>Points</th><th>Violations</th><th>Status</th><th></th></tr>
+   <tr><td><div class="row"><span class="av me" style="width:34px;height:34px"></span><div><b style="font-weight:600">Ahmed Mostafa</b><div class="mut" style="font-size:12.5px">ahmed.m@example.com</div></div></div></td><td class="mut">Nov 30, 14:02</td><td>21:18</td><td><b>84%</b></td><td>42 / 50</td><td><span class="tag t-warn">1</span></td><td><span class="tag t-ok">Passed</span></td><td><a class="btn b-glass b-xs">Details</a></td></tr>
+   <tr><td><div class="row"><span class="av" style="width:34px;height:34px;background:#7c2d12">MA</span><div><b style="font-weight:600">Mariam Adel</b><div class="mut" style="font-size:12.5px">mariam@example.com</div></div></div></td><td class="mut">Nov 30, 13:40</td><td>28:55</td><td>—</td><td>— / 50</td><td><span class="tag">0</span></td><td><span class="tag t-warn">In review · 2 essays</span></td><td><a class="btn b-pri b-xs">Grade now</a></td></tr>
+   <tr><td><div class="row"><span class="av" style="width:34px;height:34px;background:#1e3a8a">KF</span><div><b style="font-weight:600">Karim Fathy</b><div class="mut" style="font-size:12.5px">Guest · karim.f@example.com</div></div></div></td><td class="mut">Nov 30, 12:15</td><td>30:00</td><td><b>58%</b></td><td>29 / 50</td><td><span class="tag t-bad">3 · auto-submitted</span></td><td><span class="tag t-bad">Failed</span></td><td><a class="btn b-glass b-xs">Details</a></td></tr>
+   <tr><td style="border:0"><div class="row"><span class="av" style="width:34px;height:34px;background:#3f6212">YS</span><div><b style="font-weight:600">Youssef Samir</b><div class="mut" style="font-size:12.5px">youssef@example.com</div></div></div></td><td style="border:0" class="mut">Nov 29, 20:31</td><td style="border:0">17:02</td><td style="border:0"><b>98%</b></td><td style="border:0">49 / 50</td><td style="border:0"><span class="tag">0</span></td><td style="border:0"><span class="tag t-ok">Passed</span></td><td style="border:0"><a class="btn b-glass b-xs">Details</a></td></tr>
+  </table></div>
+</div>
+<script src="icons.js"></script></body></html>

@@ -1,0 +1,251 @@
+<?php
+/**
+ * Course page (fallback). The Yalla LMS theme ships its own designs; any
+ * theme can override this with single-yl_course.php.
+ *
+ * @package YallaLMS
+ */
+
+use YallaLMS\UI;
+use YallaLMS\Courses\Course;
+use YallaLMS\Courses\Curriculum;
+use YallaLMS\Courses\Enrolments;
+use YallaLMS\Courses\Learning;
+use YallaLMS\Courses\Video;
+use YallaLMS\Courses\Post_Types;
+use YallaLMS\Courses\Builder_Rest;
+
+defined( 'ABSPATH' ) || exit;
+
+Learning::assets();
+the_post();
+Learning::page_open();
+
+$cid      = get_the_ID();
+$uid      = get_current_user_id();
+$s        = Course::settings( $cid );
+$stats    = Curriculum::stats( $cid );
+$tree     = array_values(
+	array_filter(
+		Curriculum::tree( $cid ),
+		function ( $t ) {
+			return (bool) array_filter(
+				$t['items'],
+				function ( $i ) {
+					return 'publish' === $i['status'];
+				}
+			);
+		}
+	)
+);
+$row      = $uid ? Enrolments::get( $uid, $cid ) : null;
+$enrolled = $row && in_array( $row['status'], Enrolments::ACTIVE, true );
+$open     = Course::enrolment_open( $cid );
+$missing  = $uid ? Enrolments::missing_prerequisites( $uid, $cid ) : (array) $s['prerequisites'];
+$levels   = array(
+	'all'          => __( 'All levels', 'yalla-lms' ),
+	'beginner'     => __( 'Beginner', 'yalla-lms' ),
+	'intermediate' => __( 'Intermediate', 'yalla-lms' ),
+	'expert'       => __( 'Expert', 'yalla-lms' ),
+);
+$currency = function_exists( 'get_woocommerce_currency_symbol' ) ? html_entity_decode( get_woocommerce_currency_symbol() ) : (string) apply_filters( 'yalla_lms_currency_symbol', '$' );
+$duration = $s['duration_minutes'] ? $s['duration_minutes'] * 60 : $stats['runtime'];
+$team     = array_filter( array_map( 'get_userdata', Course::team( $cid ) ) );
+$notice   = isset( $_GET['yl_notice'] ) && 'enrol' === $_GET['yl_notice'] && ! $enrolled; // phpcs:ignore WordPress.Security.NonceVerification
+?>
+<div class="yl-course" data-yl-course="<?php echo (int) $cid; ?>">
+<section class="yl-chero">
+	<div class="yl-cwrap yl-chero-in">
+	<div class="yl-chero-main">
+	<?php $cats = wp_get_object_terms( $cid, Post_Types::CATEGORY ); if ( ! is_wp_error( $cats ) && $cats ) : ?>
+	<div class="yl-ceyebrow"><?php echo esc_html( implode( ' · ', wp_list_pluck( $cats, 'name' ) ) ); ?></div>
+	<?php endif; ?>
+	<h1><?php the_title(); ?></h1>
+	<?php
+	if ( has_excerpt() ) :
+		?>
+		<p class="yl-clead"><?php echo esc_html( get_the_excerpt() ); ?></p><?php endif; ?>
+	<ul class="yl-cfacts">
+	<li><?php UI::e_icon( 'gauge', 16 ); ?><?php echo esc_html( $levels[ $s['level'] ] ); ?></li>
+	<li><?php UI::e_icon( 'play', 16 ); ?><?php /* translators: %d: lessons */ echo esc_html( sprintf( _n( '%d lesson', '%d lessons', $stats['lessons'], 'yalla-lms' ), $stats['lessons'] ) ); ?></li>
+	<?php
+	if ( $duration ) :
+		?>
+			<li><?php UI::e_icon( 'clock', 16 ); ?><?php echo esc_html( Video::runtime_label( $duration ) ); ?></li><?php endif; ?>
+	<?php
+	$n = Course::student_count( $cid ); if ( $n ) :
+		?>
+			<li><?php UI::e_icon( 'users', 16 ); ?><?php /* translators: %s: students */ echo esc_html( sprintf( _n( '%s student', '%s students', $n, 'yalla-lms' ), number_format_i18n( $n ) ) ); ?></li><?php endif; ?>
+	</ul>
+	<?php if ( $team ) : ?>
+	<div class="yl-cteam">
+		<?php
+		foreach ( $team as $u ) :
+			?>
+			<span class="yl-cav" title="<?php echo esc_attr( Builder_Rest::user_name( $u ) ); ?>"><?php echo esc_html( mb_strtoupper( mb_substr( Builder_Rest::user_name( $u ), 0, 1 ) ) ); ?></span><?php endforeach; ?>
+		<span><?php echo esc_html( implode( ', ', array_map( array( Builder_Rest::class, 'user_name' ), $team ) ) ); ?></span></div>
+	<?php endif; ?>
+	</div>
+
+	<aside class="yl-ccta" id="enrol">
+	<?php if ( Video::has( $s['intro_video'] ) ) : ?>
+	<div class="yl-cintro"><?php echo Video::render( $s['intro_video'], get_the_title(), true ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+	<?php elseif ( has_post_thumbnail() ) : ?>
+	<div class="yl-cthumb-lg"><?php the_post_thumbnail( 'large' ); ?></div>
+	<?php endif; ?>
+	<div class="yl-ccta-in">
+	<?php
+	if ( $notice ) :
+		?>
+			<div class="yl-cnote"><?php esc_html_e( 'Enrol in the course to open its lessons.', 'yalla-lms' ); ?></div><?php endif; ?>
+	<?php if ( $enrolled ) : ?>
+		<div class="yl-cprog"><span><?php echo 'completed' === $row['status'] ? esc_html__( 'Completed', 'yalla-lms' ) : esc_html( sprintf( /* translators: %d: percent */ __( '%d%% complete', 'yalla-lms' ), $row['progress'] ) ); ?></span><i class="yl-bar"><i style="width:<?php echo (int) $row['progress']; ?>%"></i></i></div>
+		<a class="yl-cbtn pri" href="<?php echo esc_url( Learning::resume_url( $uid, $cid ) ); ?>"><?php echo $row['progress'] ? esc_html__( 'Continue learning', 'yalla-lms' ) : esc_html__( 'Start learning', 'yalla-lms' ); ?></a>
+			<?php if ( 'completed' === $row['status'] && yalla_lms()->settings()->enabled( 'course.course_retake' ) ) : ?>
+		<button class="yl-cbtn" type="button" data-yl-retake><?php esc_html_e( 'Take the course again', 'yalla-lms' ); ?></button>
+		<?php elseif ( 'active' === $row['status'] && 100 === (int) $row['progress'] ) : ?>
+		<button class="yl-cbtn" type="button" data-yl-complete-course><?php esc_html_e( 'Complete the course', 'yalla-lms' ); ?></button>
+		<?php endif; ?>
+			<?php
+			if ( $row['expires_at'] ) :
+				?>
+				<p class="yl-cfine"><?php /* translators: %s: date */ echo esc_html( sprintf( __( 'Access until %s', 'yalla-lms' ), wp_date( get_option( 'date_format' ), strtotime( $row['expires_at'] . ' UTC' ) ) ) ); ?></p><?php endif; ?>
+	<?php else : ?>
+		<div class="yl-cprice">
+		<?php
+		if ( Course::is_free( $cid ) ) :
+			?>
+				<b><?php esc_html_e( 'Free', 'yalla-lms' ); ?></b>
+			<?php
+		else :
+			?>
+			<b><?php echo esc_html( $currency . number_format_i18n( Course::price( $cid ), 2 ) ); ?></b>
+			<?php
+			if ( '' !== $s['sale_price'] ) :
+				?>
+			<s><?php echo esc_html( $currency . number_format_i18n( (float) $s['price'], 2 ) ); ?></s><?php endif; ?><?php endif; ?>
+		</div>
+		<?php if ( $s['public'] ) : ?>
+		<a class="yl-cbtn pri" href="<?php echo esc_url( Curriculum::items( $cid ) ? Curriculum::items( $cid )[0]['url'] : '#' ); ?>"><?php esc_html_e( 'Start learning', 'yalla-lms' ); ?></a>
+		<p class="yl-cfine"><?php esc_html_e( 'Open to everyone. No enrolment needed.', 'yalla-lms' ); ?></p>
+		<?php elseif ( is_wp_error( $open ) ) : ?>
+		<button class="yl-cbtn pri" type="button" disabled><?php echo esc_html( $open->get_error_message() ); ?></button>
+		<?php elseif ( $missing ) : ?>
+		<button class="yl-cbtn pri" type="button" disabled><?php esc_html_e( 'Finish the required courses first', 'yalla-lms' ); ?></button>
+		<ul class="yl-creq">
+			<?php
+			foreach ( $missing as $m ) :
+				?>
+			<li><a href="<?php echo esc_url( get_permalink( $m ) ); ?>"><?php echo esc_html( get_the_title( $m ) ); ?></a></li><?php endforeach; ?></ul>
+		<?php elseif ( Course::is_free( $cid ) ) : ?>
+		<button class="yl-cbtn pri" type="button" data-yl-enrol><?php esc_html_e( 'Enrol for free', 'yalla-lms' ); ?></button>
+		<?php else : ?>
+			<?php
+			/**
+			 * Checkout button for paid courses (payments module).
+			 *
+			 * @param string $html      Default (no store connected yet).
+			 * @param int    $course_id Course.
+			 */
+			echo apply_filters( 'yalla_lms_buy_button', '<button class="yl-cbtn pri" type="button" disabled>' . esc_html__( 'Sales open soon', 'yalla-lms' ) . '</button>', $cid ); // phpcs:ignore WordPress.Security.EscapeOutput
+			?>
+		<?php endif; ?>
+		<?php
+		$left = Course::seats_left( $cid ); if ( null !== $left && $left > 0 && $left <= 10 ) :
+			?>
+				<p class="yl-cfine"><?php /* translators: %d: seats */ echo esc_html( sprintf( _n( 'Only %d seat left', 'Only %d seats left', $left, 'yalla-lms' ), $left ) ); ?></p><?php endif; ?>
+		<p class="yl-cmsg" role="alert" hidden></p>
+	<?php endif; ?>
+	<?php $mat = Course::lines( $cid, 'materials' ); if ( $mat ) : ?>
+		<ul class="yl-cincl">
+		<?php
+		foreach ( $mat as $m ) :
+			?>
+			<li><?php UI::e_icon( 'check', 15 ); ?><?php echo esc_html( $m ); ?></li><?php endforeach; ?></ul>
+	<?php endif; ?>
+	</div>
+	</aside>
+	</div>
+</section>
+
+<div class="yl-cwrap yl-cbody">
+	<div class="yl-cmain">
+	<?php $learn = Course::lines( $cid, 'benefits' ); if ( $learn ) : ?>
+	<section class="yl-cbox"><h2><?php esc_html_e( 'What you’ll learn', 'yalla-lms' ); ?></h2><ul class="yl-cgrid">
+		<?php
+		foreach ( $learn as $l ) :
+			?>
+		<li><?php UI::e_icon( 'check', 16 ); ?><?php echo esc_html( $l ); ?></li><?php endforeach; ?></ul></section>
+	<?php endif; ?>
+
+	<?php if ( get_the_content() ) : ?>
+	<section class="yl-csec"><h2><?php esc_html_e( 'About this course', 'yalla-lms' ); ?></h2><div class="yl-prose"><?php the_content(); ?></div></section>
+	<?php endif; ?>
+
+	<?php if ( $tree && ( ! $s['coming_soon'] || $s['curriculum_preview'] || 'publish' === get_post_status() ) ) : ?>
+	<section class="yl-csec">
+	<h2><?php esc_html_e( 'Curriculum', 'yalla-lms' ); ?></h2>
+	<p class="yl-cmut"><?php echo esc_html( sprintf( /* translators: 1: topics 2: lessons */ __( '%1$d topics · %2$d lessons', 'yalla-lms' ), count( $tree ), $stats['lessons'] ) . ( $stats['runtime'] ? ' · ' . Video::runtime_label( $stats['runtime'] ) : '' ) ); ?></p>
+	<div class="yl-ccur">
+		<?php foreach ( $tree as $i => $t ) : ?>
+		<details<?php echo 0 === $i ? ' open' : ''; ?>><summary><span class="n"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span><b><?php echo esc_html( $t['title'] ); ?></b><span class="c"><?php echo count( $t['items'] ); ?></span></summary>
+			<?php
+			if ( $t['summary'] ) :
+				?>
+				<p class="yl-cmut"><?php echo esc_html( $t['summary'] ); ?></p><?php endif; ?>
+		<ol>
+			<?php
+			foreach ( $t['items'] as $it ) :
+				if ( 'publish' !== $it['status'] ) {
+					continue;
+				} $can = $enrolled || $s['public'] || ! empty( $it['preview'] );
+				?>
+		<li><?php UI::e_icon( 'assignment' === $it['type'] ? 'notebook-pen' : ( 'exam' === $it['type'] ? 'clipboard-check' : 'play' ), 15 ); ?>
+				<?php
+				if ( $can ) :
+					?>
+				<a href="<?php echo esc_url( $it['url'] ); ?>"><?php echo esc_html( $it['title'] ); ?></a>
+					<?php
+	else :
+		?>
+				<span><?php echo esc_html( $it['title'] ); ?></span><?php endif; ?>
+				<?php
+				if ( ! empty( $it['preview'] ) && ! $enrolled ) :
+					?>
+				<em><?php esc_html_e( 'Preview', 'yalla-lms' ); ?></em><?php endif; ?>
+			<small><?php echo ! empty( $it['runtime'] ) ? esc_html( Video::runtime_label( $it['runtime'] ) ) : ''; ?></small>
+		</li>
+			<?php endforeach; ?></ol>
+		</details>
+		<?php endforeach; ?>
+	</div>
+	</section>
+	<?php endif; ?>
+
+	<?php $req = Course::lines( $cid, 'requirements' ); if ( $req ) : ?>
+	<section class="yl-csec"><h2><?php esc_html_e( 'Requirements', 'yalla-lms' ); ?></h2><ul class="yl-clist">
+		<?php
+		foreach ( $req as $r ) :
+			?>
+		<li><?php echo esc_html( $r ); ?></li><?php endforeach; ?></ul></section>
+	<?php endif; ?>
+	<?php $aud = Course::lines( $cid, 'audience' ); if ( $aud ) : ?>
+	<section class="yl-csec"><h2><?php esc_html_e( 'Who it’s for', 'yalla-lms' ); ?></h2><ul class="yl-clist">
+		<?php
+		foreach ( $aud as $a ) :
+			?>
+		<li><?php echo esc_html( $a ); ?></li><?php endforeach; ?></ul></section>
+	<?php endif; ?>
+	<?php if ( $enrolled && $s['attachments'] && yalla_lms()->protection() ) : ?>
+	<section class="yl-csec"><h2><?php esc_html_e( 'Course files', 'yalla-lms' ); ?></h2><div class="yl-lfiles">
+		<?php
+		foreach ( $s['attachments'] as $f ) {
+			echo yalla_lms()->protection()->render_file( array( 'id' => (int) $f ) ); /* phpcs:ignore WordPress.Security.EscapeOutput */ }
+		?>
+	</div></section>
+	<?php endif; ?>
+	</div>
+</div>
+</div>
+<?php
+Learning::page_close();

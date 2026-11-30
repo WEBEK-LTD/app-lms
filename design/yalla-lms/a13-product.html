@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="academy.css"><style>
+.top{padding-bottom:36px}
+.crumb{font-size:14px;color:var(--on-panel-mut);margin:16px 0 0}.crumb b{color:#fff;font-weight:600}
+.lay{display:grid;grid-template-columns:1fr 520px;gap:56px;margin-top:40px}
+.gal{display:grid;grid-template-columns:96px 1fr;gap:14px}
+.th{display:flex;flex-direction:column;gap:12px}
+.th div{height:96px;border-radius:16px;border:2px solid transparent}
+.th .on{border-color:var(--cta)}
+.main{height:620px;border-radius:26px;position:relative}
+.main .tag{position:absolute;left:18px;top:18px}
+.main .zm{position:absolute;right:18px;bottom:18px;height:40px;padding:0 16px;border-radius:999px;background:#fff;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.info .k{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--eyebrow)}
+.info h1{font-size:44px;line-height:1.05;letter-spacing:-.045em;font-weight:800;margin:10px 0 14px}
+.rating{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}.rating .s{color:var(--cta);display:flex;gap:2px}
+.price{font-size:46px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.opt{margin-top:24px}
+.opt .lbl{display:flex;justify-content:space-between}.opt .lbl span{color:var(--mut);font-weight:500}
+.ch{display:flex;gap:8px;flex-wrap:wrap}
+.ch span{height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.ch span.on{border:1.5px solid var(--panel);background:var(--soft)}
+.ch span.off{color:#b5bfbc;text-decoration:line-through}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.buyrow{display:flex;gap:10px;margin-top:26px}
+.qty{display:flex;align-items:center;gap:16px;padding:5px;border-radius:999px;background:var(--soft);height:50px;font-weight:700}
+.qty span{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.stock{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ok);font-weight:600;margin-top:16px}
+.perks{border:1px solid var(--line);border-radius:20px;margin-top:22px}
+.perks div{display:flex;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+.perks div:last-child{border:0}
+.perks b{display:block;color:var(--ink);font-size:14.5px}
+.perks .ib{width:36px;height:36px;border-radius:11px;background:var(--soft);display:grid;place-items:center;color:var(--panel);flex:none}
+.pay{display:flex;gap:6px;margin-top:14px}
+.pay span{border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:11px;font-weight:700}
+.bt{margin-top:70px;background:var(--panel);color:#fff;border-radius:28px;padding:36px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.bt .set{display:flex;align-items:center;gap:16px}
+.bt .it{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.06);border:1px solid var(--panel-line);border-radius:20px;padding:10px 18px 10px 10px;width:340px}
+.bt .it .im{width:80px;height:80px;border-radius:14px;flex:none}
+.bt .it b{display:block;font-size:15px;line-height:1.3}.bt .it span{font-size:13px;color:var(--on-panel-mut)}
+.bt .pl{width:38px;height:38px;border-radius:50%;background:var(--cta);display:grid;place-items:center;flex:none}
+.tabs{display:flex;gap:6px;padding:5px;border-radius:999px;background:var(--soft);width:max-content;margin-top:80px}
+.tabs span{padding:10px 20px;border-radius:999px;font-weight:600;font-size:14px;color:var(--mut)}.tabs .on{background:var(--panel);color:#fff}
+.desc{display:grid;grid-template-columns:1fr 440px;gap:56px;margin-top:40px}
+.desc p{font-size:16px;line-height:1.7;color:var(--ink-2);margin-top:16px}
+.inbox{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.inbox div{display:flex;gap:12px;padding:14px 16px;border-radius:16px;background:var(--soft);font-size:14px}
+.inbox .ic{color:var(--cta);margin-top:2px}
+.spec{padding:26px}
+.spec .r{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.spec .r:last-child{border:0}.spec .r span{color:var(--mut)}
+.sec{padding-top:90px}
+.rel{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+.pc{padding:10px;border-radius:24px}
+.pc .im{height:220px;border-radius:16px;position:relative}
+.pc .im .tag{position:absolute;left:12px;top:12px}
+.pc .bd{padding:16px 10px 8px}
+.pc .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.pc h4{font-size:17px;letter-spacing:-.02em;line-height:1.3;margin:6px 0 14px}
+.pc .ft{display:flex;justify-content:space-between;align-items:flex-end}
+.pc .pr{font-size:21px;font-weight:800;letter-spacing:-.04em;line-height:1.1}.pc .pr small{display:block;font-size:12px;color:var(--mut);font-weight:600;letter-spacing:0;margin-top:3px}
+.add{width:42px;height:42px;border-radius:50%;background:var(--panel);color:#fff;display:grid;place-items:center}
+</style></head><body>
+<div class="panel top"><div class="wrap">
+ <div data-hdr="Shop" data-cart="2" data-user="Ahmed"></div>
+ <div class="row" style="justify-content:space-between"><div class="crumb">Home / Shop / Kits / <b>Model-making Starter Kit</b></div><div class="row" style="gap:8px;margin-top:16px"><span class="pillbtn"><i data-i="heart" data-s="16"></i>Save</span><span class="pillbtn"><i data-i="share-2" data-s="16"></i>Share</span></div></div>
+</div></div>
+<div class="wrap">
+ <div class="lay">
+  <div class="gal"><div class="th"><div class="photo on" style="background-image:url(img/abstract-geometric-art.webp)"></div><div class="photo" style="background-image:url(img/angular-roof.webp)"></div><div class="photo" style="background-image:url(img/windows.webp)"></div><div class="photo" style="background-image:url(img/green-staircase.webp)"></div><div class="photo" style="background-image:url(img/building-exterior.webp)"></div></div>
+   <div class="main photo" style="background-image:url(img/abstract-geometric-art.webp)"><span class="tag or">Bestseller</span><span class="zm"><i data-i="maximize" data-s="15"></i>1 / 5 · Click to zoom</span></div></div>
+  <div class="info"><div class="k">Kit · Used in Designing Space</div><h1>Model-making Starter Kit</h1>
+   <div class="rating"><span class="s"><i data-i="star" data-s="15"></i><i data-i="star" data-s="15"></i><i data-i="star" data-s="15"></i><i data-i="star" data-s="15"></i><i data-i="star" data-s="15"></i></span><b style="color:var(--ink)">4.8</b>312 reviews · 2,140 sold</div>
+   <p class="mut" style="margin-top:16px;font-size:15.5px">Everything you need to build clean architectural study models at 1:50 — cutting tools, boards and glue chosen by Omar Nabil for our studio weekends.</p>
+   <div class="row" style="gap:12px;align-items:baseline;margin-top:22px"><span class="price">EGP 1,250</span><span class="mut" style="font-size:14px">≈ US$26</span><span class="tag ok">Free delivery over EGP 1,500</span></div>
+   <div class="opt"><span class="lbl">Size <span>Studio — 42 pieces</span></span><div class="ch"><span>Essentials · 24 pcs</span><span class="on">Studio · 42 pcs</span><span>Professional · 68 pcs</span></div></div>
+   <div class="opt"><span class="lbl">Board colour <span>White</span></span><div class="ch"><span class="on"><i class="dot" style="background:#fff"></i>White</span><span><i class="dot" style="background:#d8c3a5"></i>Kraft</span><span><i class="dot" style="background:#3a3a3a"></i>Black</span><span class="off"><i class="dot" style="background:#9aa6a2"></i>Grey</span></div></div>
+   <div class="buyrow"><div class="qty"><span>−</span>1<span>+</span></div><a class="btn cta" style="flex:1"><i data-i="shopping-bag" data-s="17"></i>Add to cart</a><a class="btn dark" style="flex:1">Buy now</a></div>
+   <div class="stock"><i data-i="circle-check" data-s="16"></i>In stock · ships from Cairo within 24 hours</div>
+   <div class="perks"><div><span class="ib"><i data-i="package" data-s="18"></i></span><span><b>Delivery in 2–4 days</b>EGP 60 across Egypt · arrives Thu, Dec 3 in Cairo</span></div><div><span class="ib"><i data-i="refresh-cw" data-s="18"></i></span><span><b>14-day returns</b>Unopened kits, free pick-up from your door</span></div><div><span class="ib"><i data-i="shield-check" data-s="18"></i></span><span><b>Pay your way</b>Card, wallet, Fawry, instalments or cash on delivery</span></div></div>
+   <div class="pay"><span>VISA</span><span>MASTERCARD</span><span>MEEZA</span><span>FAWRY</span><span>WALLETS</span><span>COD</span></div></div>
+ </div>
+ <div class="bt"><div><div class="eb" style="color:var(--hi)">Better together</div><div style="font-size:30px;font-weight:800;letter-spacing:-.035em;line-height:1.15">Build the models from the course.<br><span style="color:var(--on-panel-mut)">Bundle and save EGP 700.</span></div>
+   <div class="set" style="margin-top:24px"><div class="it"><div class="im photo" style="background-image:url(img/abstract-geometric-art.webp)"></div><div><b>Model-making Starter Kit</b><span>Studio · White · EGP 1,250</span></div></div><span class="pl"><i data-i="plus" data-s="17"></i></span><div class="it"><div class="im photo" style="background-image:url(img/art-gallery.webp)"></div><div><b>Designing Space</b><span>Course · Layla Nasser · EGP 4,450</span></div></div></div></div>
+  <div style="text-align:right"><div style="font-size:13px;color:var(--on-panel-mut)"><s>EGP 5,700</s> · bundle price</div><div style="font-size:46px;font-weight:800;letter-spacing:-.05em;line-height:1.1">EGP 5,000</div><div style="font-size:13px;color:var(--on-panel-mut);margin-bottom:18px">≈ US$102 · or 3 × EGP 1,667</div><a class="btn cta">Add both to cart<span class="ar"><i data-i="arrow-right" data-s="15"></i></span></a></div></div>
+ <div class="tabs"><span class="on">Description</span><span>Specifications</span><span>Reviews (312)</span><span>Shipping</span></div>
+ <div class="desc"><div><div class="eb">Description</div><div class="h2" style="font-size:40px">A whole studio <span class="g">in one box.</span></div>
+   <p>Study models are how architects think with their hands. This kit gives you the same tools we hand out at our Cairo studio weekends, so the first model you build at home looks like it came off a professional bench.</p>
+   <p>Each board is pre-cut to A3, the blades are replaceable and the cutting mat is self-healing. A printed guide walks you through three warm-up models before you start the Designing Space projects.</p>
+   <div class="inbox"><div><i data-i="check" data-s="17"></i>A3 self-healing cutting mat</div><div><i data-i="check" data-s="17"></i>Precision knife + 20 spare blades</div><div><i data-i="check" data-s="17"></i>12 foam and grey boards, 2–5 mm</div><div><i data-i="check" data-s="17"></i>Steel ruler, 30 cm, cork-backed</div><div><i data-i="check" data-s="17"></i>PVA and quick-set glue</div><div><i data-i="check" data-s="17"></i>Printed guide with three warm-up models</div></div></div>
+  <div class="card spec"><div class="eb">Specifications</div><div class="r"><span>Pieces</span><b>42 (Studio)</b></div><div class="r"><span>Board size</span><b>A3 · 297 × 420 mm</b></div><div class="r"><span>Board thickness</span><b>2, 3 and 5 mm</b></div><div class="r"><span>Box weight</span><b>2.4 kg</b></div><div class="r"><span>Box dimensions</span><b>45 × 32 × 9 cm</b></div><div class="r"><span>Suitable for</span><b>Ages 14+</b></div><div class="r"><span>SKU</span><b>ATL-KIT-STU-W</b></div></div></div>
+ <div class="sec"><div class="eb">Related products</div><div class="row" style="justify-content:space-between;align-items:flex-end"><div class="h2">You may <span class="g">also need.</span></div><a class="btn line">View the shop</a></div>
+  <div class="rel">
+   <div class="card pc"><div class="im photo" style="background-image:url(img/book-image.webp)"></div><div class="bd"><span class="k">Book</span><h4>The Atelier Sketchbook</h4><div class="ft"><div class="pr">EGP 450<small>≈ US$9</small></div><span class="add"><i data-i="shopping-bag" data-s="17"></i></span></div></div></div>
+   <div class="card pc"><div class="im photo" style="background-image:url(img/green-staircase.webp)"></div><div class="bd"><span class="k">Kit</span><h4>Material Sample Box — 24 finishes</h4><div class="ft"><div class="pr">EGP 980<small>≈ US$20</small></div><span class="add"><i data-i="shopping-bag" data-s="17"></i></span></div></div></div>
+   <div class="card pc"><div class="im photo" style="background-image:url(img/windows.webp)"><span class="tag dk">New</span></div><div class="bd"><span class="k">Prints</span><h4>Light and Shadow Print Set</h4><div class="ft"><div class="pr">EGP 890<small>≈ US$18</small></div><span class="add"><i data-i="shopping-bag" data-s="17"></i></span></div></div></div>
+   <div class="card pc"><div class="im photo" style="background-image:url(img/angular-roof.webp)"><span class="tag dk">Course</span></div><div class="bd"><span class="k">Course · Omar Nabil</span><h4>Form and Light</h4><div class="ft"><div class="pr">EGP 3,990<small>≈ US$81</small></div><span class="add"><i data-i="shopping-bag" data-s="17"></i></span></div></div></div>
+  </div></div>
+</div>
+<div data-foot></div>
+<script src="academy.js"></script><script src="icons.js"></script></body></html>

@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="academy.css"><style>
+.top{padding-bottom:44px}
+.note{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:16px;background:var(--soft);font-size:14px;margin-top:12px}
+.note .i{width:22px;height:22px;border-radius:50%;background:var(--panel);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.lay{display:grid;grid-template-columns:1fr 400px;gap:24px;margin-top:24px}
+.sec{padding:28px;margin-bottom:16px}
+.sec h3{display:flex;align-items:center;gap:14px;font-size:24px;letter-spacing:-.03em;margin-bottom:22px}
+.sec h3 .n{width:36px;height:36px;border-radius:11px;background:var(--panel);color:#fff;display:grid;place-items:center;font-size:15px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pm{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px;display:flex;align-items:center;gap:14px}
+.pm .rd{width:20px;height:20px;border-radius:50%;border:2px solid #c9d2cf;flex:none}
+.pm.on{border:1.5px solid var(--panel)}.pm.on .rd{border:6px solid var(--panel)}
+.pm .t{flex:1}.pm .t b{display:block}.pm .t span{font-size:13px;color:var(--mut)}
+.pm .w{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:8px;background:var(--soft)}
+.cardf{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:-2px 0 12px;padding:16px;border-radius:14px;background:var(--soft)}
+.cardf .field{background:#fff}
+.sum{background:var(--panel);color:#fff;border-radius:24px;padding:28px;align-self:start}
+.sum .li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--panel-line)}
+.sum .li .im{width:48px;height:48px;border-radius:12px;flex:none}
+.sum .ln{display:flex;justify-content:space-between;padding:9px 0;color:var(--on-panel-mut)}.sum .ln b{color:#fff}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-top:1px solid var(--panel-line);margin-top:8px}
+.sum .tot b{font-size:42px;letter-spacing:-.05em}
+.cb{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;margin:14px 0 18px}
+.cb i.b{width:18px;height:18px;border-radius:5px;background:#fff;flex:none;margin-top:2px}
+</style></head><body>
+<div class="panel top"><div class="wrap">
+ <div data-hdr="Shop" data-cart="2" data-user="Ahmed"></div>
+ <div class="row" style="justify-content:space-between;margin-top:20px"><div class="h1">Checkout</div><div class="steps"><span>1 · Cart</span><span class="on">2 · Checkout</span><span>3 · Done</span></div></div>
+</div></div>
+<div class="wrap" style="margin-top:40px">
+ <div class="note"><span class="i">i</span>Already a student? <b>Sign in with WhatsApp, email or password</b></div>
+ <div class="note"><span class="i">i</span>Have a coupon? <b>Click here to enter your code</b></div>
+ <div class="lay"><div>
+  <div class="card sec"><h3><span class="n">1</span>Your details</h3>
+   <div class="g2"><div><span class="lbl">First name <i>*</i></span><div class="field" style="color:var(--ink)">Ahmed</div></div><div><span class="lbl">Last name <i>*</i></span><div class="field" style="color:var(--ink)">Mostafa</div></div>
+    <div><span class="lbl">Email address <i>*</i></span><div class="field" style="color:var(--ink)">ahmed.m@example.com</div></div><div><span class="lbl">Phone <i>*</i></span><div class="field" style="color:var(--ink)">🇪🇬 +20 10 1234 5678 <span class="tag ok" style="margin-left:auto">Verified</span></div></div>
+    <div><span class="lbl">Country <i>*</i></span><div class="field" style="color:var(--ink);justify-content:space-between">Egypt<i data-i="chevron-down" data-s="14"></i></div></div><div><span class="lbl">City <i>*</i></span><div class="field" style="color:var(--ink)">Cairo</div></div></div>
+   <div style="margin-top:16px"><span class="lbl">Delivery address <i>*</i> <span class="mut" style="font-weight:500">— for the kit</span></span><div class="field">Street, building, apartment</div></div></div>
+  <div class="card sec"><h3><span class="n">2</span>Payment<span style="margin-left:auto;display:flex;gap:6px"><span class="tag lt">VISA</span><span class="tag lt">MASTERCARD</span><span class="tag lt">MEEZA</span></span></h3>
+   <div class="pm on"><span class="rd"></span><div class="t"><b>Debit or credit card</b><span>Visa, Mastercard, Meeza</span></div><span class="w">Paymob</span></div>
+   <div class="cardf"><div class="field">4242 4242 4242 4242</div><div class="field">12 / 28</div><div class="field">CVC</div></div>
+   <div class="pm"><span class="rd"></span><div class="t"><b>Mobile wallet</b><span>Vodafone Cash, Orange, Etisalat, WE Pay</span></div><span class="w">Paymob</span></div>
+   <div class="pm"><span class="rd"></span><div class="t"><b>Pay at Fawry or Aman</b><span>Reference code, pay within 48 hours</span></div><span class="w">Fawaterak</span></div>
+   <div class="pm"><span class="rd"></span><div class="t"><b>Instalments</b><span>Bank instalments and buy-now-pay-later</span></div><span class="w">Kashier</span></div>
+   <div class="pm"><span class="rd"></span><div class="t"><b>International card, Apple Pay, Google Pay</b><span>Charged in USD</span></div><span class="w">Stripe</span></div>
+   <div class="pm"><span class="rd"></span><div class="t"><b>Payoneer Checkout</b><span>Cards and local methods worldwide</span></div><span class="w">Payoneer</span></div>
+   <div class="pm"><span class="rd"></span><div class="t"><b>Cash on delivery</b><span>For the kit only · Cairo and Giza</span></div><span class="w">WooCommerce</span></div></div></div>
+  <div class="sum"><div style="font-size:26px;font-weight:800;letter-spacing:-.03em">Your order</div>
+   <div class="li"><div class="im photo" style="background-image:url(img/art-gallery.webp)"></div><div style="flex:1"><b>Designing Space</b><div style="font-size:12.5px;color:var(--on-panel-mut)">Course × 1</div></div><b>EGP 4,450</b></div>
+   <div class="li"><div class="im photo" style="background-image:url(img/abstract-geometric-art.webp)"></div><div style="flex:1"><b>Starter Kit</b><div style="font-size:12.5px;color:var(--on-panel-mut)">Studio × 1</div></div><b>EGP 1,250</b></div>
+   <div class="ln" style="margin-top:6px"><span>Subtotal</span><b>EGP 5,700</b></div><div class="ln"><span>Shipping</span><b>EGP 60</b></div><div class="ln"><span>VAT 14%</span><b>EGP 806</b></div>
+   <div class="tot"><span>Total</span><div style="text-align:right"><b>EGP 6,566</b><div style="font-size:12.5px;color:var(--on-panel-mut)">≈ US$134</div></div></div>
+   <p style="font-size:12.5px;color:var(--on-panel-mut)">Your personal data is used to process your order and support your experience, as described in our privacy policy.</p>
+   <div class="cb"><i class="b"></i><span>I have read and agree to the terms and conditions <span style="color:var(--cta)">*</span></span></div>
+   <a class="btn cta wide">Place order</a>
+   <p style="font-size:12.5px;color:var(--on-panel-mut);text-align:center;margin-top:12px">The course appears in your dashboard as soon as payment is confirmed.</p></div>
+ </div></div>
+<div data-foot></div>
+<script src="academy.js"></script><script src="icons.js"></script></body></html>

@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="academy.css"><style>
+.top{padding-bottom:44px}
+.crumb{font-size:14px;color:var(--on-panel-mut);margin:16px 0 20px}.crumb b{color:#fff;font-weight:600}
+.tt{display:flex;justify-content:space-between;align-items:flex-end}
+.tt p{color:var(--on-panel-mut);font-size:16px;margin-top:14px;max-width:560px}
+.who{display:flex;gap:14px;align-items:center;padding:10px 20px 10px 10px;border:1px solid var(--panel-line);border-radius:999px}
+.who .av{width:46px;height:46px;border-radius:50%}
+.who b{display:block}.who span{font-size:12.5px;color:var(--on-panel-mut)}
+main{min-width:0}
+.acc{display:grid;grid-template-columns:280px 1fr;gap:24px;margin-top:40px;align-items:start}
+.back{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:0 6px 14px}
+.menu{padding:14px}
+.menu .mh{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:8px 14px 10px}
+.menu a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;font-weight:600;font-size:14.5px;color:var(--ink-2)}
+.menu a.on{background:var(--panel);color:#fff}
+.menu a .ch{margin-left:auto;opacity:.6;display:flex}
+.menu .sep{height:1px;background:var(--line);margin:8px 6px}
+.help{margin-top:14px;padding:22px;background:var(--soft);border-color:transparent}
+.help b{display:block;font-size:15px;margin:12px 0 4px}.help p{font-size:13px;color:var(--mut);margin-bottom:14px}
+.sec{padding:30px;margin-bottom:16px}
+.sec .hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px}
+.sec h3{font-size:24px;letter-spacing:-.03em}
+.sec .hd p{font-size:14px;color:var(--mut);margin-top:4px}
+.ph{display:flex;gap:22px;align-items:center;padding:20px;border-radius:18px;background:var(--soft);margin-bottom:26px}
+.ph .av{width:96px;height:96px;border-radius:50%;position:relative;flex:none;border:4px solid #fff}
+.ph .av span{position:absolute;right:-4px;bottom:-4px;width:32px;height:32px;border-radius:50%;background:var(--cta);color:#fff;display:grid;place-items:center;border:3px solid #fff}
+.ph b{display:block;font-size:16px}.ph p{font-size:13px;color:var(--mut);margin:2px 0 12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+.field.v{color:var(--ink)}
+.field.v.ed{background:#fff;border-color:var(--panel)}
+.help2{font-size:12.5px;color:var(--mut);margin-top:6px}
+.vb{display:inline-flex;align-items:center;gap:5px;margin-left:auto;height:24px;padding:0 10px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-size:11.5px;font-weight:700}
+.lk{font-size:13px;font-weight:700;color:var(--ink)}
+.dob{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px}
+.dob .field{justify-content:space-between;color:var(--ink)}
+.sex{display:flex;gap:8px}
+.sex span{flex:1;height:48px;border-radius:14px;border:1px solid var(--line);display:grid;place-items:center;font-weight:600;font-size:14px;color:var(--mut)}
+.sex .on{border:1.5px solid var(--panel);color:var(--ink)}
+.bio{height:96px;align-items:flex-start;padding-top:14px;color:var(--ink);line-height:1.5}
+.ft{display:flex;justify-content:space-between;align-items:center;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.ft span{font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center}
+.pref{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pref .field{justify-content:space-between;color:var(--ink)}
+</style></head><body>
+<div class="panel top"><div class="wrap">
+ <div data-hdr="-" data-cart="2" data-user="Ahmed"></div>
+ <div class="crumb">Dashboard / Settings / <b>Personal info</b></div>
+ <div class="tt"><div><div class="h1">Account</div><p>Your name and photo appear on certificates, in class discussions and on your public profile.</p></div>
+  <div class="who"><span class="av photo" style="background-image:url(img/man-in-hat.webp)"></span><div><b>Ahmed Mostafa</b><span>Student ID AA-48211 · since March 2025</span></div></div></div>
+</div></div>
+
+<div class="wrap"><div class="acc">
+ <aside>
+  <a class="back"><i data-i="arrow-left" data-s="16"></i>Back to dashboard</a>
+  <div class="card menu">
+   <div class="mh">Account settings</div>
+   <a class="on"><i data-i="user" data-s="17"></i>Personal info<span class="ch"><i data-i="chevron-right" data-s="15"></i></span></a>
+   <a><i data-i="key-round" data-s="17"></i>Login &amp; security</a>
+   <a><i data-i="smartphone" data-s="17"></i>Devices &amp; activity</a>
+   <a><i data-i="shield-check" data-s="17"></i>Privacy &amp; data</a>
+   <div class="sep"></div>
+   <a><i data-i="trash-2" data-s="17"></i>Delete account</a>
+  </div>
+  <div class="card help"><i data-i="messages-square" data-s="22"></i><b>Need a name change on a certificate?</b><p>Certificates already issued are updated by our team within 2 working days.</p><a class="btn line sm">Message support</a></div>
+ </aside>
+ <main>
+  <div class="card sec">
+   <div class="hd"><div><h3>Personal info</h3><p>Keep these details current so receipts and certificates are correct.</p></div><span class="tag lt">Last updated 12 Nov 2026</span></div>
+   <div class="ph"><div class="av photo" style="background-image:url(img/man-in-hat.webp)"><span><i data-i="camera" data-s="14"></i></span></div>
+    <div><b>Profile photo</b><p>Square JPG or PNG, at least 400 × 400 px, up to 2 MB.</p><div class="row"><a class="btn dark sm"><i data-i="upload" data-s="15"></i>Upload new photo</a><a class="btn line sm">Remove</a></div></div></div>
+   <div class="g2">
+    <div><span class="lbl">First name <i>*</i></span><div class="field v">Ahmed</div></div>
+    <div><span class="lbl">Last name <i>*</i></span><div class="field v ed">Mostafa</div><div class="help2">Shown on certificates exactly as written here.</div></div>
+    <div><span class="lbl">Email address <i>*</i></span><div class="field v"><i data-i="mail" data-s="15"></i>ahmed.m@example.com<span class="vb"><i data-i="badge-check" data-s="13"></i>Verified</span></div><div class="help2">Change in <b class="lk">Login &amp; security</b></div></div>
+    <div><span class="lbl">Mobile number <i>*</i></span><div class="field v">🇪🇬 +20 10 1234 5678<span class="vb"><i data-i="badge-check" data-s="13"></i>Verified</span></div><div class="help2">Used for WhatsApp login codes · <b class="lk">Change number</b></div></div>
+    <div><span class="lbl">Country <i>*</i></span><div class="field v" style="justify-content:space-between">🇪🇬 Egypt<i data-i="chevron-down" data-s="14"></i></div></div>
+    <div><span class="lbl">City</span><div class="field v" style="justify-content:space-between">Cairo<i data-i="chevron-down" data-s="14"></i></div></div>
+    <div><span class="lbl">Date of birth</span><div class="dob"><div class="field">14<i data-i="chevron-down" data-s="14"></i></div><div class="field">August<i data-i="chevron-down" data-s="14"></i></div><div class="field">1999<i data-i="chevron-down" data-s="14"></i></div></div><div class="help2">Only used to confirm your identity. Never shown publicly.</div></div>
+    <div><span class="lbl">Gender <span class="mut" style="font-weight:500">— optional</span></span><div class="sex"><span class="on">Male</span><span>Female</span><span>Prefer not to say</span></div></div>
+   </div>
+   <div style="margin-top:18px"><span class="lbl">Short bio <span class="mut" style="font-weight:500">— shown on your public profile</span></span><div class="field bio">Junior interior designer at a Heliopolis studio. Learning to draw by hand again and photographing Downtown facades on weekends.</div></div>
+   <div class="ft"><span><i data-i="info" data-s="15"></i>You have unsaved changes</span><div class="row"><a class="btn line">Cancel</a><a class="btn cta">Save changes</a></div></div>
+  </div>
+  <div class="card sec">
+   <div class="hd"><div><h3>Preferences</h3><p>Language and time zone for lessons, live classes and emails.</p></div></div>
+   <div class="pref">
+    <div><span class="lbl">Site language</span><div class="field">English<i data-i="chevron-down" data-s="14"></i></div></div>
+    <div><span class="lbl">Time zone</span><div class="field">Africa/Cairo (GMT+2)<i data-i="chevron-down" data-s="14"></i></div></div>
+    <div><span class="lbl">Currency</span><div class="field">EGP — Egyptian pound<i data-i="chevron-down" data-s="14"></i></div></div>
+   </div>
+  </div>
+ </main>
+</div></div>
+<div data-foot></div>
+<script src="academy.js"></script><script src="icons.js"></script></body></html>

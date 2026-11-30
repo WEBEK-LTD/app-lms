@@ -1,0 +1,96 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><link rel="stylesheet" href="v5.css"><style>
+.hero{position:relative;height:1010px;overflow:hidden}
+.hero .ph{position:absolute;inset:0;background:url(img/art-gallery.webp) center/cover;transform:scale(1.04)}
+.hero .fade{position:absolute;inset:0;z-index:1;background:var(--hero-fade)}
+.in{position:absolute;z-index:3;left:72px;top:190px;width:700px}
+.kick{display:flex;gap:10px;align-items:center;color:var(--mut);font-size:14px;margin-bottom:26px}
+.kick b{color:var(--brand);font-weight:600}.kick .d{width:4px;height:4px;border-radius:50%;background:var(--faint)}
+.sub{font-size:19px;line-height:1.55;color:var(--mut);margin:26px 0 34px;max-width:580px}
+.inst{display:flex;align-items:center;gap:14px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line);width:580px}
+.inst .av{width:44px;height:44px;border:2px solid var(--bg)}.inst .av+.av{margin-left:-16px}
+.buy{position:absolute;z-index:3;right:72px;top:190px;width:380px;padding:26px}
+.buy .pv{height:170px;border-radius:14px;background:url(img/museum.webp) center/cover;position:relative;overflow:hidden}
+.buy .pv::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.6))}
+.buy .pv span{position:absolute;z-index:2;left:14px;bottom:14px;display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px;color:#fff}
+.buy .pv span i{width:36px;height:36px;border-radius:50%;background:#fff;color:#0a0a0a;display:grid;place-items:center}
+.price{display:flex;align-items:baseline;gap:10px;margin:22px 0 4px}.price b{font-size:46px;letter-spacing:-.05em;font-weight:700}.price s{color:var(--mut)}
+.save{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:var(--brand)}
+.cta{display:grid;gap:10px;margin:20px 0}
+.links{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mut);padding:0 6px 18px}
+.links span{display:flex;gap:6px;align-items:center}
+.inc{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;padding-top:18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+.inc div{display:flex;gap:8px;align-items:center}
+.bento{position:relative;z-index:4;margin:-110px 72px 0;display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:14px}
+.bento .tile{padding:24px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.k{font-size:13.5px;color:var(--mut)}
+.v{font-size:44px;font-weight:700;letter-spacing:-.05em;line-height:1}.v small{font-size:17px;color:var(--mut);letter-spacing:-.01em;font-weight:500}
+.tabs{display:flex;gap:30px;margin:72px 72px 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:16px 0;font-weight:600;color:var(--mut)}.tabs .on{color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
+.two{margin:56px 72px 0;display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.two p{color:var(--mut);font-size:17px;line-height:1.65}
+.learn{display:grid;gap:14px;margin-top:26px}
+.learn div{display:flex;gap:14px;font-size:16px;color:var(--ink-2)}.learn .ic{color:var(--brand);margin-top:3px}
+.tp{border-top:1px solid var(--line)}
+.tp .h{display:flex;align-items:center;gap:16px;padding:22px 0;font-weight:600;font-size:17px}
+.tp .h .n{font-size:13px;color:var(--mut);width:28px;font-weight:500}
+.tp .h .m{margin-left:auto;color:var(--mut);font-size:14px;font-weight:500}
+.it{display:flex;align-items:center;gap:14px;padding:12px 0 12px 44px;color:var(--mut);font-size:15px}
+.it .t{flex:1;color:var(--ink)}
+.three{margin:72px 72px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.three .tile{padding:26px}
+.three h4{font-size:18px;letter-spacing:-.02em;margin-bottom:14px}
+.three li{list-style:none;display:flex;gap:10px;padding:6px 0;color:var(--ink-2)}
+.three li .ic{color:var(--brand);margin-top:3px}
+.by{margin:14px 72px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.by .tile{padding:28px}
+.ins{display:flex;gap:20px;align-items:center}
+.ins .p{width:84px;height:84px;border-radius:22px;background:url(img/man-in-hat.webp) center/cover}
+.dist div{display:flex;align-items:center;gap:12px;font-size:13.5px;margin:7px 0;color:var(--mut)}.dist .bar{flex:1;height:6px}.dist .bar i{background:var(--star)}
+</style></head><body>
+<div class="hero"><div class="ph"></div><div class="fade"></div><div class="grain"></div>
+ <div class="nav float"><div class="logo"><i></i>atelier</div><div class="l"><a class="on">Courses</a><a>Paths</a><a>Live</a><a>Exams</a><a>Teach</a></div><div class="sp"></div><i data-i="search" data-s="19"></i><i data-i="shopping-bag" data-s="19"></i><span class="av me"></span></div>
+ <div class="in">
+  <div class="kick"><b>Bestseller</b><span class="d"></span>Architecture<span class="d"></span>Updated Nov 2026</div>
+  <div class="h1">Designing Space. The language of modern interiors.</div>
+  <p class="sub">Learn how light, proportion and material shape the way people feel in a room — through 24 lessons and four reviewed studio projects.</p>
+  <div class="row" style="gap:12px"><a class="btn b-pri">Enroll now — $89</a><a class="btn b-glass"><i data-i="play" data-s="16"></i>Watch trailer</a></div>
+  <div class="inst"><span class="av me"></span><span class="av">KS</span><div><b style="font-weight:600">Layla Nasser &amp; Karim Saad</b><div class="mut" style="font-size:14px">Principal designers · 14 years in practice</div></div></div>
+ </div>
+ <div class="buy glass"><div class="pv"><span><i><i data-i="play" data-s="15"></i></i>Preview this course</span></div>
+  <div class="price"><b>$89</b><s>$149</s></div><span class="save"><i data-i="timer" data-s="14"></i>Save 40% · ends in 2d 14h</span>
+  <div class="cta"><a class="btn b-pri">Enroll now</a><a class="btn b-glass">Add to cart</a></div>
+  <div class="links"><span><i data-i="heart" data-s="15"></i>Wishlist</span><span><i data-i="gift" data-s="15"></i>Gift</span><span><i data-i="share-2" data-s="15"></i>Share</span><span><i data-i="tag" data-s="15"></i>Coupon</span></div>
+  <div class="inc"><div><i data-i="monitor-play" data-s="16"></i>12h 40m video</div><div><i data-i="clipboard-check" data-s="16"></i>4 exams</div><div><i data-i="video" data-s="16"></i>4 live classes</div><div><i data-i="award" data-s="16"></i>Certificate</div></div></div>
+</div>
+<div class="bento">
+ <div class="tile"><span class="k">Student rating</span><div class="row" style="align-items:flex-end;justify-content:space-between"><div class="v">4.9<small> / 5</small></div><div class="stars"><i data-i="star" data-s="17"></i><i data-i="star" data-s="17"></i><i data-i="star" data-s="17"></i><i data-i="star" data-s="17"></i><i data-i="star" data-s="17"></i></div></div></div>
+ <div class="tile"><span class="k">Total enrolled</span><div class="v">8,930</div></div>
+ <div class="tile"><span class="k">Duration</span><div class="v">12h<small> 40m</small></div></div>
+ <div class="tile"><span class="k">Level</span><div class="v" style="font-size:34px">All levels</div></div>
+</div>
+<div class="tabs"><a class="on">Course Info</a><a>Reviews</a><a>Q&amp;A</a><a>Announcements</a></div>
+<div class="two"><div><div class="h2">About this course</div><p style="margin-top:18px">Every lesson ends with something you make. You'll sketch, model and present real rooms — a reading corner, a small apartment, a gallery entrance — and receive written critique on each project.</p>
+  <div class="h3" style="margin-top:44px">What will you learn?</div>
+  <div class="learn"><div><i data-i="check" data-s="18"></i>Read a space the way an architect does — light, axis, threshold</div><div><i data-i="check" data-s="18"></i>Choose materials that age well and feel honest</div><div><i data-i="check" data-s="18"></i>Plan furniture layouts with proportion, not guesswork</div><div><i data-i="check" data-s="18"></i>Present a concept with mood boards and simple models</div></div></div>
+ <div><div class="row" style="justify-content:space-between;align-items:baseline;margin-bottom:18px"><div class="h3">Course content</div><span class="mut" style="font-size:14px">6 topics · 24 lessons · 4 exams</span></div>
+  <div class="tp"><div class="h"><span class="n">01</span>Seeing space<span class="m">5 items · 1h 48m</span></div>
+   <div class="it"><i data-i="circle-play" data-s="17"></i><span class="t">What makes a room feel calm?</span><span class="tag t-brand">Preview</span>14:20</div>
+   <div class="it"><i data-i="circle-play" data-s="17"></i><span class="t">Light as a building material</span>22:05<i data-i="lock" data-s="15"></i></div>
+   <div class="it"><i data-i="video" data-s="17"></i><span class="t">Live studio critique</span>Zoom · Dec 9<i data-i="lock" data-s="15"></i></div>
+   <div class="it"><i data-i="clipboard-check" data-s="17"></i><span class="t">Exam: Reading a plan</span>12 questions<i data-i="lock" data-s="15"></i></div>
+   <div class="it" style="padding-bottom:22px"><i data-i="notebook-pen" data-s="17"></i><span class="t">Assignment: Sketch your own room</span>20 pts<i data-i="lock" data-s="15"></i></div></div>
+  <div class="tp"><div class="h"><span class="n">02</span>Proportion and the body<span class="m">4 items · 2h 10m</span></div></div>
+  <div class="tp" style="border-bottom:1px solid var(--line)"><div class="h"><span class="n">03</span>Materials that age well<span class="m">5 items · 2h 35m</span></div></div></div>
+</div>
+<div class="three">
+ <div class="tile"><h4>Requirements</h4><ul><li><i data-i="check" data-s="15"></i>A sketchbook and pencil</li><li><i data-i="check" data-s="15"></i>Any phone camera</li><li><i data-i="check" data-s="15"></i>No prior design training</li></ul></div>
+ <div class="tile"><h4>Target audience</h4><ul><li><i data-i="check" data-s="15"></i>Aspiring interior designers</li><li><i data-i="check" data-s="15"></i>Architecture students</li><li><i data-i="check" data-s="15"></i>Homeowners planning a renovation</li></ul></div>
+ <div class="tile"><h4>Material includes</h4><ul><li><i data-i="check" data-s="15"></i>12h 40m of video</li><li><i data-i="check" data-s="15"></i>32 downloadable resources</li><li><i data-i="check" data-s="15"></i>Verified certificate</li></ul></div>
+</div>
+<div class="by">
+ <div class="tile"><div class="k" style="margin-bottom:18px">A course by</div><div class="ins"><div class="p"></div><div><div class="h3">Layla Nasser</div><div class="mut" style="font-size:14px;margin-top:4px">Principal, Nasser Studio · 21,400 students · 6 courses</div></div></div><p class="mut" style="margin-top:18px;line-height:1.6">Designs residential and gallery interiors across the Gulf and North Africa. Her teaching focuses on how people actually use space.</p></div>
+ <div class="tile"><div class="k" style="margin-bottom:18px">Student ratings &amp; reviews</div><div class="row" style="gap:36px;align-items:center"><div><div class="v" style="font-size:72px">4.9</div><div class="stars" style="margin-top:8px"><i data-i="star" data-s="16"></i><i data-i="star" data-s="16"></i><i data-i="star" data-s="16"></i><i data-i="star" data-s="16"></i><i data-i="star" data-s="16"></i></div></div>
+  <div class="dist" style="flex:1"><div>5<span class="bar"><i style="width:88%"></i></span>88%</div><div>4<span class="bar"><i style="width:9%"></i></span>9%</div><div>3<span class="bar"><i style="width:2%"></i></span>2%</div><div>2<span class="bar"><i style="width:1%"></i></span>1%</div><div>1<span class="bar"><i style="width:0"></i></span>0%</div></div></div></div>
+</div>
+<div style="height:80px"></div>
+<script src="icons.js"></script></body></html>

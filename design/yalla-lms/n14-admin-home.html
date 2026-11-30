@@ -1,0 +1,102 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><link rel="stylesheet" href="v5.css"><style>
+.app{display:grid;grid-template-columns:256px 1fr;min-height:1300px}
+.sb{border-right:1px solid var(--line);background:var(--bg-2);padding:18px 14px;display:flex;flex-direction:column;gap:2px}
+.sb .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px}
+.sb .brand .m{width:34px;height:34px;border-radius:10px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-weight:800;letter-spacing:-.05em}
+.sb .brand b{display:block;font-size:15px;letter-spacing:-.02em}.sb .brand span{font-size:12px;color:var(--mut)}
+.sb h6{margin:14px 10px 4px;font-size:11.5px;color:var(--faint);font-weight:600;letter-spacing:.06em}
+.sb a{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:10px;font-size:14px;font-weight:500;color:var(--mut)}
+.sb a.on{background:var(--chip);color:var(--ink);font-weight:600}.sb a.on .ic{color:var(--brand)}
+.sb a .c{margin-left:auto;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--brand-soft);color:var(--brand)}
+.sb a .c.w{background:var(--warn-soft);color:var(--warn)}
+.sb .foot{margin-top:auto;padding:12px;border-radius:14px;background:var(--chip);font-size:12.5px;color:var(--mut);display:flex;gap:10px;align-items:center}
+.sb .foot i.d{width:8px;height:8px;border-radius:50%;background:var(--ok);display:block;flex:none}
+.top{height:66px;display:flex;align-items:center;gap:12px;padding:0 28px;border-bottom:1px solid var(--line);background:var(--bg-2)}
+.cmd{display:flex;align-items:center;gap:10px;height:40px;width:380px;border-radius:11px;border:1px solid var(--line);background:var(--input);padding:0 12px;color:var(--mut);font-size:14px}
+.cmd kbd{margin-left:auto;font-family:inherit;font-size:12px;padding:2px 7px;border-radius:6px;border:1px solid var(--line)}
+.main{padding:26px 28px 40px}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.quick{display:flex;gap:8px}
+.kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:14px}
+.kpi .tile{padding:20px 22px}
+.kpi .k{font-size:13.5px;color:var(--mut);display:flex;justify-content:space-between}
+.kpi .d{font-size:12px;font-weight:700;color:var(--ok)}.kpi .d.n{color:var(--bad)}
+.kpi b{display:block;font-size:34px;letter-spacing:-.055em;margin-top:12px;line-height:1}
+.kpi svg.sp{margin-top:12px;width:100%;height:30px}
+.g{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-bottom:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.card{padding:22px}
+.card h3{margin:0 0 14px;font-size:16px;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:center}
+.card h3 a{font-size:13px;color:var(--mut);font-weight:500}
+.chart{height:330px;position:relative}
+.chart svg{width:100%;height:100%}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line-2);font-size:14px}
+.li:last-child{border:0}
+.li .t{flex:1;min-width:0}.li .t b{font-weight:600;display:block}.li .t span{font-size:12.5px;color:var(--mut)}
+.thumb{width:40px;height:40px;border-radius:10px;flex:none}
+.alert{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;background:var(--chip);margin-bottom:8px;font-size:13.5px}
+.alert .ic{margin-top:2px}
+.alert.w{background:var(--warn-soft)}.alert.w .ic{color:var(--warn)}
+.stat2{display:flex;gap:18px;margin-top:8px}.stat2 div b{display:block;font-size:24px;letter-spacing:-.04em}.stat2 div span{font-size:12.5px;color:var(--mut)}
+</style></head><body>
+<div class="app">
+ <aside class="sb">
+  <div class="brand"><span class="m">Y</span><div><b>Atelier Academy</b><span>Yalla LMS · Admin</span></div></div>
+  <a class="on"><i data-i="layout-dashboard" data-s="17"></i>Dashboard</a><a><i data-i="chart-line" data-s="17"></i>Reports</a>
+  <h6>LEARNING</h6><a><i data-i="book-open" data-s="17"></i>Courses</a><a><i data-i="clipboard-check" data-s="17"></i>Exams<span class="c w">17</span></a><a><i data-i="layers" data-s="17"></i>Question Bank</a><a><i data-i="notebook-pen" data-s="17"></i>Assignments<span class="c w">6</span></a><a><i data-i="video" data-s="17"></i>Live Classes</a><a><i data-i="award" data-s="17"></i>Certificates</a>
+  <h6>PEOPLE</h6><a><i data-i="users" data-s="17"></i>Students</a><a><i data-i="graduation-cap" data-s="17"></i>Instructors<span class="c">2</span></a><a><i data-i="messages-square" data-s="17"></i>Q&amp;A<span class="c">5</span></a><a><i data-i="megaphone" data-s="17"></i>Announcements</a>
+  <h6>STORE</h6><a><i data-i="receipt" data-s="17"></i>Orders<span class="c">4</span></a><a><i data-i="package" data-s="17"></i>Products &amp; Bundles</a><a><i data-i="ticket" data-s="17"></i>Coupons</a><a><i data-i="repeat" data-s="17"></i>Subscriptions</a><a><i data-i="wallet" data-s="17"></i>Withdrawals<span class="c">3</span></a>
+  <h6>SITE</h6><a><i data-i="file-text" data-s="17"></i>Pages &amp; Blog</a><a><i data-i="image" data-s="17"></i>Media</a><a><i data-i="palette" data-s="17"></i>Theme</a>
+  <h6>SYSTEM</h6><a><i data-i="shield-check" data-s="17"></i>Content Protection</a><a><i data-i="key-round" data-s="17"></i>Login &amp; OTP</a><a><i data-i="smartphone" data-s="17"></i>Mobile App</a><a><i data-i="settings" data-s="17"></i>Settings</a>
+  <div class="foot"><i class="d"></i><span>All systems normal · Waabek and Yallapp connected</span></div>
+ </aside>
+ <div>
+  <div class="top"><div class="cmd"><i data-i="search" data-s="16"></i>Search courses, students, orders…<kbd>⌘K</kbd></div><div style="flex:1"></div><a class="btn b-ghost b-sm"><i data-i="external-link" data-s="15"></i>View site</a><a class="btn b-pri b-sm"><i data-i="plus" data-s="15"></i>New<i data-i="chevron-down" data-s="14"></i></a><i data-i="bell" data-s="19"></i><span class="av me"></span></div>
+  <div class="main">
+   <div class="hd"><div><div class="mut" style="font-size:14px">Monday, 30 November</div><div class="h2" style="font-size:36px;margin-top:4px">Dashboard</div></div>
+    <div class="quick"><a class="btn b-glass b-sm"><i data-i="book-open" data-s="15"></i>New course</a><a class="btn b-glass b-sm"><i data-i="clipboard-check" data-s="15"></i>New exam</a><a class="btn b-glass b-sm"><i data-i="megaphone" data-s="15"></i>Announcement</a><a class="btn b-glass b-sm"><i data-i="ticket" data-s="15"></i>Coupon</a></div></div>
+   <div class="kpi">
+    <div class="tile"><div class="k">Revenue · 30 days<span class="d">+12%</span></div><b>EGP 412.8K</b><svg class="sp" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline fill="none" stroke="var(--brand)" stroke-width="2" points="0,24 12,20 24,22 36,15 48,17 60,11 72,13 84,7 100,4"/></svg></div>
+    <div class="tile"><div class="k">New enrolments<span class="d">+19%</span></div><b>641</b><svg class="sp" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline fill="none" stroke="var(--brand)" stroke-width="2" points="0,22 12,23 24,18 36,19 48,14 60,15 72,10 84,11 100,6"/></svg></div>
+    <div class="tile"><div class="k">Active students<span class="d">+6%</span></div><b>8,214</b><svg class="sp" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline fill="none" stroke="var(--brand)" stroke-width="2" points="0,18 12,17 24,16 36,16 48,14 60,13 72,12 84,11 100,10"/></svg></div>
+    <div class="tile"><div class="k">Exam pass rate<span class="d n">−3%</span></div><b>68%</b><svg class="sp" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline fill="none" stroke="var(--warn)" stroke-width="2" points="0,10 12,9 24,12 36,11 48,14 60,13 72,15 84,16 100,17"/></svg></div>
+    <div class="tile"><div class="k">Waiting for grading</div><b>23</b><div style="font-size:13px;color:var(--mut);margin-top:12px">17 essays · 6 assignments</div></div>
+   </div>
+   <div class="g">
+    <div class="tile card"><h3>Revenue and enrolments<span class="legend"><span><i style="background:var(--brand)"></i>Revenue</span><span><i style="background:var(--mut)"></i>Enrolments</span></span></h3>
+     <div class="chart"><svg viewBox="0 0 600 220" preserveAspectRatio="none">
+      <g stroke="var(--line)" stroke-width="1"><line x1="0" y1="40" x2="600" y2="40"/><line x1="0" y1="100" x2="600" y2="100"/><line x1="0" y1="160" x2="600" y2="160"/><line x1="0" y1="219" x2="600" y2="219"/></g>
+      <path d="M0,170 L40,160 L80,165 L120,140 L160,148 L200,120 L240,128 L280,105 L320,112 L360,90 L400,96 L440,70 L480,78 L520,55 L560,60 L600,38 L600,220 L0,220Z" fill="var(--brand-soft)"/>
+      <path d="M0,170 L40,160 L80,165 L120,140 L160,148 L200,120 L240,128 L280,105 L320,112 L360,90 L400,96 L440,70 L480,78 L520,55 L560,60 L600,38" fill="none" stroke="var(--brand)" stroke-width="2.5"/>
+      <path d="M0,190 L40,185 L80,188 L120,175 L160,178 L200,165 L240,170 L280,158 L320,160 L360,150 L400,152 L440,140 L480,145 L520,132 L560,135 L600,124" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="4 4"/>
+      <circle cx="600" cy="38" r="5" fill="var(--brand)"/></svg></div>
+     <div class="row mut" style="justify-content:space-between;font-size:12px;margin-top:8px"><span>1 Nov</span><span>8 Nov</span><span>15 Nov</span><span>22 Nov</span><span>30 Nov</span></div></div>
+    <div class="tile card"><h3>Needs your attention</h3>
+     <div class="alert w"><i data-i="clipboard-list" data-s="17"></i><div><b>17 essays waiting for grading</b><div class="mut">Reading space — Topic 1 assessment</div></div></div>
+     <div class="alert w"><i data-i="shield-check" data-s="17"></i><div><b>2 accounts look shared</b><div class="mut">Used from Cairo and Riyadh on the same day</div></div></div>
+     <div class="alert"><i data-i="wallet" data-s="17"></i><div><b>3 withdrawal requests</b><div class="mut">EGP 38,400 in total · Vodafone Cash, InstaPay</div></div></div>
+     <div class="alert"><i data-i="graduation-cap" data-s="17"></i><div><b>2 instructor applications</b><div class="mut">Applied this week</div></div></div>
+     <div class="alert"><i data-i="file-text" data-s="17"></i><div><b>1 course submitted for review</b><div class="mut">Street Photography — Salma Khaled</div></div></div></div>
+   </div>
+   <div class="g3">
+    <div class="tile card"><h3>Recent orders<a>All orders</a></h3>
+     <div class="li"><div class="t"><b>#4821 · Ahmed Mostafa</b><span>Designing Space · Paymob card</span></div><b>EGP 4,473</b><span class="tag t-ok">Paid</span></div>
+     <div class="li"><div class="t"><b>#4820 · Mariam Adel</b><span>Interior Design Path · Fawry code</span></div><b>EGP 11,200</b><span class="tag t-warn">Waiting</span></div>
+     <div class="li"><div class="t"><b>#4819 · Karim Fathy</b><span>Classical Orders · Kashier instalments</span></div><b>EGP 2,890</b><span class="tag t-ok">Paid</span></div>
+     <div class="li"><div class="t"><b>#4818 · Youssef Samir</b><span>Sketchbook kit (WooCommerce)</span></div><b>EGP 650</b><span class="tag t-ok">Paid</span></div></div>
+    <div class="tile card"><h3>Top courses this month<a>Reports</a></h3>
+     <div class="li"><div class="thumb photo" style="background-image:url(img/art-gallery.webp)"></div><div class="t"><b>Designing Space</b><span>212 enrolments · 4.9 ★</span></div><b>38%</b></div>
+     <div class="li"><div class="thumb photo" style="background-image:url(img/angular-roof.webp)"></div><div class="t"><b>Form and Light</b><span>148 enrolments · 4.9 ★</span></div><b>26%</b></div>
+     <div class="li"><div class="thumb photo" style="background-image:url(img/tourist-and-building.webp)"></div><div class="t"><b>Street Photography</b><span>96 enrolments · 4.8 ★</span></div><b>17%</b></div>
+     <div class="li"><div class="thumb photo" style="background-image:url(img/parthenon-square.webp)"></div><div class="t"><b>Classical Orders</b><span>71 enrolments · 4.8 ★</span></div><b>12%</b></div></div>
+    <div class="tile card"><h3>Today<a>Calendar</a></h3>
+     <div class="li"><span class="tag t-brand">19:00</span><div class="t"><b>Live studio critique</b><span>Zoom · 84 registered · reminder sent on WhatsApp</span></div></div>
+     <div class="li"><span class="tag">23:59</span><div class="t"><b>Assignment deadline</b><span>Sketch your own room · 61 of 88 submitted</span></div></div>
+     <div class="stat2" style="border-top:1px solid var(--line-2);padding-top:14px;margin-top:6px"><div><b>312</b><span>WhatsApp codes today</span></div><div><b>99.1%</b><span>Delivered</span></div><div><b>1,904</b><span>App users</span></div></div></div>
+   </div>
+  </div>
+ </div>
+</div>
+<script src="icons.js"></script></body></html>

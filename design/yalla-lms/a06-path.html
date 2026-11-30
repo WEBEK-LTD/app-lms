@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="academy.css"><style>
+.top{padding-bottom:64px}
+.crumb{font-size:14px;color:var(--on-panel-mut);margin:16px 0 22px}.crumb b{color:#fff;font-weight:600}
+.hero{display:grid;grid-template-columns:1fr 520px;gap:56px;align-items:center}
+.hero p{color:var(--on-panel-mut);font-size:17px;max-width:560px;margin:22px 0 30px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:40px}
+.facts div{border:1px solid var(--panel-line);border-radius:16px;padding:16px}
+.facts span{font-size:12px;color:var(--on-panel-mut)}.facts b{display:block;font-size:17px;margin-top:3px}
+.shot{position:relative;height:500px}
+.shot .photo{position:absolute;inset:0;border-radius:24px}
+.fc{position:absolute;background:#fff;color:var(--ink);border-radius:16px;padding:12px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 18px 40px rgba(0,0,0,.25);font-size:13px}
+.fc .i{width:36px;height:36px;border-radius:10px;background:var(--panel);color:#fff;display:grid;place-items:center}
+.fc .i.o{background:var(--cta)}
+.fc b{display:block;font-size:14px}
+section{padding-top:100px}
+.outc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.outc .card{padding:26px}
+.outc .i{width:44px;height:44px;border-radius:13px;background:var(--soft);display:grid;place-items:center;color:var(--panel);margin-bottom:22px}
+.outc h4{font-size:19px;letter-spacing:-.025em}
+.outc p{color:var(--mut);font-size:14px;margin-top:6px}
+.lay{display:grid;grid-template-columns:1fr 400px;gap:40px;align-items:start}
+.tl{position:relative;margin-top:36px}
+.tl::before{content:"";position:absolute;left:27px;top:40px;bottom:120px;width:2px;background:var(--line)}
+.tl::after{content:"";position:absolute;left:27px;top:40px;height:110px;width:2px;background:var(--panel)}
+.st{display:grid;grid-template-columns:56px 1fr;gap:22px;margin-bottom:18px;position:relative}
+.st .dot{width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:16px;position:relative;z-index:2}
+.st.on .dot{background:var(--panel);border-color:var(--panel);color:#fff}
+.st.fin .dot{background:var(--cta);border-color:var(--cta);color:#fff}
+.cr{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:12px;border-radius:22px}
+.cr .im{height:130px;border-radius:15px}
+.cr .bd{padding:6px 8px 4px 0;display:flex;flex-direction:column}
+.cr h4{font-size:19px;letter-spacing:-.025em;line-height:1.25;margin-top:6px}
+.cr p{font-size:13.5px;color:var(--mut);margin-top:4px}
+.cr .mt{display:flex;gap:16px;font-size:12.5px;color:var(--mut);margin-top:auto;padding-top:12px}
+.cr .mt .row{gap:6px}
+.cr .pr{font-weight:800;font-size:16px;margin-left:auto;color:var(--ink)}
+.fin .cr{background:var(--panel);color:#fff;border:0}
+.fin .cr p,.fin .cr .mt{color:var(--on-panel-mut)}
+.cert{height:130px;border-radius:15px;background:#fff;color:var(--ink);padding:14px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.cert::after{content:"";position:absolute;right:-26px;top:-26px;width:64px;height:64px;border-radius:50%;border:8px solid var(--hi);opacity:.5}
+.buy{padding:28px;position:sticky;top:20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.18)}
+.price{font-size:48px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.cmp{margin:22px 0;border-radius:16px;background:var(--soft);padding:6px 16px}
+.cmp div{display:flex;justify-content:space-between;padding:9px 0;font-size:14px;color:var(--ink-2);border-bottom:1px solid var(--line)}
+.cmp div:last-child{border:0}
+.cmp .t{font-weight:700;color:var(--ink)}
+.save{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--ok-soft);color:var(--ok);font-size:14px;font-weight:700;margin-bottom:18px}
+.inc div{display:flex;gap:12px;align-items:center;padding:9px 0;font-size:14px;color:var(--ink-2)}
+.inc .ib{width:32px;height:32px;border-radius:10px;background:var(--soft);display:grid;place-items:center;color:var(--panel)}
+.pay{display:flex;gap:6px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.pay span{border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:11px;font-weight:700}
+.faq{display:grid;grid-template-columns:400px 1fr;gap:60px}
+.faq .q{border-bottom:1px solid var(--line);padding:24px 4px}
+.faq .q .h{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:18px;letter-spacing:-.02em}
+.faq .q p{color:var(--mut);font-size:15px;margin-top:10px;max-width:640px}
+</style></head><body>
+<div class="panel top"><div class="wrap">
+ <div data-hdr="Paths" data-cart="2" data-user="Ahmed"></div>
+ <div class="crumb">Home / Learning paths / <b>Interior Designer</b></div>
+ <div class="hero"><div>
+  <div class="row" style="gap:8px;margin-bottom:22px"><span class="tag or">Learning path</span><span class="chip" style="height:24px;padding:0 10px">Interiors · Beginner to job-ready</span></div>
+  <div class="h1">Become an interior <span class="hi">designer.</span></div>
+  <p>Four courses in a set order take you from reading a room to presenting a client-ready concept — with two studio weekends in Cairo, a final proctored exam and a verified certificate.</p>
+  <div class="row" style="gap:12px"><a class="btn cta">Enroll in the path<span class="ar"><i data-i="arrow-right" data-s="15"></i></span></a><a class="btn ghost"><i data-i="calendar" data-s="17"></i>Next intake Dec 8</a></div>
+  <div class="facts"><div><span>Courses</span><b>4 in order</b></div><div><span>Total time</span><b>46 hours</b></div><div><span>Duration</span><b>4 months</b></div><div><span>Students</span><b>3,180</b></div></div></div>
+  <div class="shot"><div class="photo" style="background-image:url(img/windows.webp)"></div>
+   <div class="fc" style="left:-30px;top:34px"><span class="i"><i data-i="user" data-s="17"></i></span><div><b>Led by Layla Nasser</b>Principal, Nasser Studio</div></div>
+   <div class="fc" style="right:-20px;bottom:60px"><span class="i o"><i data-i="award" data-s="17"></i></span><div><b>Verified certificate</b>Checkable by any employer</div></div></div></div>
+</div></div>
+
+<section class="wrap"><div class="eb">Outcomes</div><div class="h2">What you'll be <span class="g">able to do.</span></div>
+ <div class="outc">
+  <div class="card"><span class="i"><i data-i="ruler" data-s="20"></i></span><h4>Plan a room to scale</h4><p>Measure a space, draw a clean plan and section, and lay out furniture with proportion instead of guesswork.</p></div>
+  <div class="card"><span class="i"><i data-i="swatch-book" data-s="20"></i></span><h4>Specify materials that last</h4><p>Choose floors, walls and finishes for Cairo's climate and budget, and write a finish schedule a contractor can price.</p></div>
+  <div class="card"><span class="i"><i data-i="lightbulb" data-s="20"></i></span><h4>Light a space for mood</h4><p>Combine daylight, ambient and task lighting, and produce a lighting plan with fixtures and colour temperatures.</p></div>
+  <div class="card"><span class="i"><i data-i="presentation" data-s="20"></i></span><h4>Present to a real client</h4><p>Build mood boards, a physical model and a short pitch, then defend your concept in a live critique.</p></div>
+  <div class="card"><span class="i"><i data-i="notebook-pen" data-s="20"></i></span><h4>Leave with a portfolio</h4><p>Four reviewed projects, photographed and laid out, ready to send to studios or your first clients.</p></div>
+  <div class="card"><span class="i"><i data-i="badge-check" data-s="20"></i></span><h4>Prove it with a certificate</h4><p>Pass the final proctored exam and earn a certificate with a public verification link.</p></div></div></section>
+
+<section class="wrap lay">
+ <div><div class="eb">The path</div><div class="h2">Four courses, <span class="g">in order.</span></div>
+  <p class="mut" style="font-size:16px;margin-top:16px;max-width:620px">Each course unlocks when you finish the one before it. Your progress, quizzes and projects carry across the whole path.</p>
+  <div class="tl">
+   <div class="st on"><span class="dot">01</span><div class="card cr"><div class="im photo" style="background-image:url(img/museum.webp)"></div><div class="bd"><span class="tag dk" style="width:max-content">Course 1 · Foundations</span><h4>Designing Space: The Language of Modern Interiors</h4><p>Read a room, plan with proportion, four studio projects.</p><div class="mt"><span class="row"><i data-i="book-open" data-s="14"></i>24 lessons</span><span class="row"><i data-i="clock" data-s="14"></i>12h 40m</span><span class="pr">EGP 4,450</span></div></div></div></div>
+   <div class="st"><span class="dot">02</span><div class="card cr"><div class="im photo" style="background-image:url(img/abstract-geometric-art.webp)"></div><div class="bd"><span class="tag lt" style="width:max-content">Course 2 · Materials</span><h4>Materials and Finishes: Choosing What Lasts</h4><p>Stone, timber, plaster and textiles — what ages well and what it costs.</p><div class="mt"><span class="row"><i data-i="book-open" data-s="14"></i>18 lessons</span><span class="row"><i data-i="clock" data-s="14"></i>9h 30m</span><span class="pr">EGP 3,200</span></div></div></div></div>
+   <div class="st"><span class="dot">03</span><div class="card cr"><div class="im photo" style="background-image:url(img/green-staircase.webp)"></div><div class="bd"><span class="tag lt" style="width:max-content">Course 3 · Light</span><h4>Lighting a Room: Daylight, Lamps and Mood</h4><p>Layered lighting plans, with a hands-on studio weekend in Cairo.</p><div class="mt"><span class="row"><i data-i="book-open" data-s="14"></i>14 lessons</span><span class="row"><i data-i="map-pin" data-s="14"></i>Studio weekend</span><span class="pr">EGP 2,900</span></div></div></div></div>
+   <div class="st"><span class="dot">04</span><div class="card cr"><div class="im photo" style="background-image:url(img/art-gallery.webp)"></div><div class="bd"><span class="tag lt" style="width:max-content">Course 4 · Practice</span><h4>Presenting to Clients: Boards, Models and Pitches</h4><p>Turn your concept into a pitch, with a live critique on the second studio weekend.</p><div class="mt"><span class="row"><i data-i="book-open" data-s="14"></i>12 lessons</span><span class="row"><i data-i="video" data-s="14"></i>Live critique</span><span class="pr">EGP 2,400</span></div></div></div></div>
+   <div class="st fin"><span class="dot"><i data-i="award" data-s="22"></i></span><div class="cr" style="border-radius:22px"><div class="cert"><div><div style="font-size:9px;font-weight:800;letter-spacing:.16em;color:var(--eyebrow)">CERTIFICATE</div><div style="font-weight:800;font-size:13px;line-height:1.2;margin-top:6px">Interior Designer<br>Learning Path</div></div><div style="font-size:10px;color:var(--mut)">No. ATL-ID-0418</div></div><div class="bd"><span class="tag or" style="width:max-content">Final step</span><h4>Final exam and certificate</h4><p>A 60-question proctored exam plus a portfolio review by Layla Nasser. Pass with 70% to earn your verified certificate.</p><div class="mt"><span class="row"><i data-i="timer" data-s="14"></i>90 minutes</span><span class="row"><i data-i="refresh-cw" data-s="14"></i>2 attempts</span><span class="pr" style="color:#fff">Included</span></div></div></div></div>
+  </div></div>
+ <div style="padding-top:150px"><div class="card buy">
+  <div class="mut" style="font-size:13px;font-weight:600">Whole path</div><div class="row" style="gap:10px;align-items:baseline;margin-top:6px"><span class="price">EGP 8,900</span></div><div class="mut" style="font-size:13px;margin:6px 0 0">≈ US$181 · or 4 instalments of EGP 2,225</div>
+  <div class="cmp"><div><span>Designing Space</span><span>EGP 4,450</span></div><div><span>Materials and Finishes</span><span>EGP 3,200</span></div><div><span>Lighting a Room</span><span>EGP 2,900</span></div><div><span>Presenting to Clients</span><span>EGP 2,400</span></div><div class="t"><span>Bought separately</span><s>EGP 12,950</s></div></div>
+  <div class="save"><i data-i="percent" data-s="17"></i>You save EGP 4,050 (31%) with the path</div>
+  <a class="btn cta wide">Enroll in the path</a><a class="btn line wide" style="margin-top:10px">Pay in instalments with Kashier</a>
+  <div class="inc" style="border-top:1px solid var(--line);margin-top:20px;padding-top:10px"><div><span class="ib"><i data-i="map-pin" data-s="16"></i></span>2 studio weekends in Cairo</div><div><span class="ib"><i data-i="video" data-s="16"></i></span>Weekly live critique on Zoom</div><div><span class="ib"><i data-i="award" data-s="16"></i></span>Final exam and verified certificate</div><div><span class="ib"><i data-i="infinity" data-s="16"></i></span>Lifetime access to all 4 courses</div></div>
+  <div class="pay"><span>VISA</span><span>MASTERCARD</span><span>MEEZA</span><span>FAWRY</span><span>WALLETS</span></div></div></div>
+</section>
+
+<section class="wrap faq"><div><div class="eb">Questions</div><div class="h2">About the <span class="g">path.</span></div><p class="mut" style="margin-top:18px;font-size:15.5px">Still deciding? Our advisors answer on WhatsApp every day from 10am to 8pm Cairo time.</p><a class="btn dark" style="margin-top:24px"><i data-i="messages-square" data-s="17"></i>Chat with an advisor</a></div>
+ <div>
+  <div class="q"><div class="h">Do I have to take the courses in order?<i data-i="chevron-up" data-s="20"></i></div><p>Yes. Each course opens when you complete the one before it, because the projects build on each other. If you already own one of the courses, we deduct its price from the path at checkout.</p></div>
+  <div class="q"><div class="h">What if I can't attend a studio weekend?<i data-i="plus" data-s="20"></i></div></div>
+  <div class="q"><div class="h">How long do I have to finish the path?<i data-i="plus" data-s="20"></i></div></div>
+  <div class="q"><div class="h">What happens if I fail the final exam?<i data-i="plus" data-s="20"></i></div></div>
+  <div class="q"><div class="h">Can my company pay for the path?<i data-i="plus" data-s="20"></i></div></div></div></section>
+<div data-foot></div>
+<script src="academy.js"></script><script src="icons.js"></script></body></html>

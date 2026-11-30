@@ -30,6 +30,8 @@ export const en = {
   app: "App: <b>{app}</b>",
   licenseKey: "License key",
   copyKey: "Copy key",
+  yallaLmsCode: "Yalla LMS activation code",
+  copyYallaLmsCode: "Copy the Yalla LMS code",
   plan: "Plan",
   movesTo: "Moves to {plan} on {date}",
   // 94.1 What you pay for: the plan's limits and what this app uses of them, and every app of the account.
@@ -299,6 +301,8 @@ export const ar: Messages = {
   app: "التطبيق: <b>{app}</b>",
   licenseKey: "مفتاح الترخيص",
   copyKey: "انسخ المفتاح",
+  yallaLmsCode: "كود تفعيل Yalla LMS",
+  copyYallaLmsCode: "انسخ كود Yalla LMS",
   plan: "الباقة",
   movesTo: "هتنتقل لـ {plan} يوم {date}",
   // 94.1 What you pay for: the plan's limits and what this app uses of them, and every app of the account.
@@ -558,6 +562,8 @@ export const tr: Messages = {
   app: "Uygulama: <b>{app}</b>",
   licenseKey: "Lisans anahtarı",
   copyKey: "Anahtarı kopyala",
+  yallaLmsCode: "Yalla LMS etkinleştirme kodu",
+  copyYallaLmsCode: "Yalla LMS kodunu kopyala",
   plan: "Paket",
   movesTo: "{date} tarihinde {plan} paketine geçiyor",
   // 94.1 What you pay for: the plan's limits and what this app uses of them, and every app of the account.

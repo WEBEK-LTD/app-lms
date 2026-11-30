@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="mock.css"><style>
+.qt{display:flex;gap:26px;background:var(--surface);padding:0 28px;border-bottom:1px solid var(--line)}
+.qt div{padding:14px 0;font-weight:600;color:var(--muted);font-size:13.5px;display:flex;gap:7px;align-items:center}.qt .on{color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
+.kpi{display:grid;grid-template-columns:repeat(5,1fr);margin-bottom:20px}
+.kpi>div{padding:20px 22px;border-right:1px solid var(--line-2)}.kpi>div:last-child{border:0}
+.kpi b{font-family:var(--serif);font-weight:500;font-size:32px;letter-spacing:-.03em;display:block;line-height:1.15;margin-top:4px}
+.kpi small{font-size:12px;font-weight:600}
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;margin-bottom:20px}
+.chart{padding:20px 22px 16px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:180px;border-bottom:1px solid var(--line);padding:0 4px}
+.bars div{flex:1;background:var(--brand-soft);border-radius:6px 6px 0 0;position:relative}
+.bars div.p{background:var(--brand)}
+.bars div span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted);font-weight:600}
+.lbl{display:flex;gap:10px;padding:8px 4px 0;font-size:11px;color:var(--muted)}.lbl span{flex:1;text-align:center}
+.qa td{vertical-align:middle}
+.qa .bar{width:120px;display:inline-block;vertical-align:middle;margin-right:8px}
+.tool{display:flex;gap:8px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--brand);display:inline-block}
+</style></head><body>
+<div class="wp-bar"><b style="color:#fff">ⓦ</b><span>Academy</span></div>
+<div class="wp">
+ <div class="wp-side"><div>Dashboard</div><div>Posts</div><div>Media</div><div class="on">Masar LMS</div><div class="sub"><div>Courses</div><div>Quizzes &amp; Exams</div><div>Question Bank</div><div class="cur">Results</div><div>Students</div><div>Orders</div><div>Reports</div><div>Settings</div></div><div>Appearance</div></div>
+ <div class="wp-main">
+  <div class="ph"><span class="eyebrow">Results</span><h1>Reading space — Topic 1 assessment</h1><span style="margin-left:auto" class="row"><a class="btn btn-o btn-sm"><i data-i="file-spreadsheet" data-s="15"></i>Excel</a><a class="btn btn-o btn-sm"><i data-i="file-down" data-s="15"></i>CSV</a><a class="btn btn-o btn-sm"><i data-i="file-text" data-s="15"></i>PDF</a></span></div>
+  <div class="qt"><div class="on">Overview</div><div>All results <span class="badge b-gray">1,284</span></div><div>In review <span class="badge b-warn">17</span></div><div>Not finished</div><div>Questions</div><div>Categories</div><div>Leaderboard</div><div>Reviews</div></div>
+  <div class="pbody">
+   <div class="card kpi"><div><span class="eyebrow">Attempts</span><b>1,284</b><small style="color:var(--ok)">+12% this month</small></div><div><span class="eyebrow">Average score</span><b>71.4%</b><small class="mut">median 74%</small></div><div><span class="eyebrow">Pass rate</span><b>68%</b><small class="mut">pass mark 70%</small></div><div><span class="eyebrow">Avg. time</span><b>23:41</b><small class="mut">of 30:00</small></div><div><span class="eyebrow">Rating</span><b>4.6</b><small class="mut">312 reviews</small></div></div>
+   <div class="two">
+    <div class="card chart"><div class="row" style="justify-content:space-between;margin-bottom:28px"><b>Score distribution</b><span class="row mut" style="font-size:12px;gap:14px"><span class="row" style="gap:6px"><span class="dot" style="background:var(--brand-soft)"></span>Failed</span><span class="row" style="gap:6px"><span class="dot"></span>Passed</span></span></div>
+     <div class="bars"><div style="height:8%"><span>18</span></div><div style="height:14%"><span>41</span></div><div style="height:22%"><span>77</span></div><div style="height:34%"><span>120</span></div><div style="height:48%"><span>155</span></div><div style="height:62%"><span>201</span></div><div class="p" style="height:86%"><span>287</span></div><div class="p" style="height:70%"><span>228</span></div><div class="p" style="height:38%"><span>124</span></div><div class="p" style="height:12%"><span>33</span></div></div>
+     <div class="lbl"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60–70</span><span>80</span><span>90</span><span>100</span></div></div>
+    <div class="card"><div class="tool"><b style="flex:1">Hardest questions</b><a class="btn btn-ghost btn-sm">All 25<i data-i="chevron-right" data-s="14"></i></a></div>
+     <table class="qa"><tr><th>Question</th><th>Correct</th><th>Most chosen wrong</th></tr>
+      <tr><td>Q11 · Specificity order</td><td><span class="bar"><i style="width:31%;background:var(--bad)"></i></span>31%</td><td class="mut"><code>.nav .item a</code> · 52%</td></tr>
+      <tr><td>Q4 · Rank the cascade</td><td><span class="bar"><i style="width:44%;background:var(--warn)"></i></span>44%</td><td class="mut">avg position off by 1.3</td></tr>
+      <tr><td>Q17 · grid-auto-flow</td><td><span class="bar"><i style="width:49%;background:var(--warn)"></i></span>49%</td><td class="mut"><code>column</code> · 33%</td></tr>
+      <tr><td style="border:0">Q2 · justify-content</td><td style="border:0"><span class="bar"><i style="width:63%"></i></span>63%</td><td style="border:0" class="mut">stretch-around · 21%</td></tr></table></div>
+   </div>
+   <div class="card">
+    <div class="tool"><div class="f" style="width:260px"><i data-i="search" data-s="15" class="mut"></i><span class="mut">Search name, email, code…</span></div><div class="f" style="width:150px">All statuses<i data-i="chevron-down" data-s="14" style="margin-left:auto"></i></div><div class="f" style="width:170px">Last 30 days<i data-i="chevron-down" data-s="14" style="margin-left:auto"></i></div><span style="margin-left:auto" class="mut">Bulk actions</span><a class="btn btn-o btn-sm">Resend certificates</a></div>
+    <table><tr><th>Student</th><th>Started</th><th>Duration</th><th>Score</th><th>Points</th><th>Violations</th><th>Status</th><th></th></tr>
+     <tr><td><b>Ahmed Mostafa</b><div class="mut" style="font-size:12px">ahmed.m@example.com</div></td><td class="mut">Nov 30, 14:02</td><td>21:18</td><td><b>84%</b></td><td>42 / 50</td><td><span class="badge b-warn">1</span></td><td><span class="badge b-ok">Passed</span></td><td><a class="btn btn-o btn-sm">Details</a></td></tr>
+     <tr><td><b>Mariam Adel</b><div class="mut" style="font-size:12px">mariam@example.com</div></td><td class="mut">Nov 30, 13:40</td><td>28:55</td><td>—</td><td>— / 50</td><td><span class="badge b-gray">0</span></td><td><span class="badge b-warn">In review · 2 essays</span></td><td><a class="btn btn-p btn-sm">Grade now</a></td></tr>
+     <tr><td><b>Karim Fathy</b><div class="mut" style="font-size:12px">Guest · karim.f@example.com</div></td><td class="mut">Nov 30, 12:15</td><td>30:00</td><td><b>58%</b></td><td>29 / 50</td><td><span class="badge b-bad">3 · auto-submitted</span></td><td><span class="badge b-bad">Failed</span></td><td><a class="btn btn-o btn-sm">Details</a></td></tr>
+     <tr><td style="border:0"><b>Youssef Samir</b><div class="mut" style="font-size:12px">youssef@example.com</div></td><td style="border:0" class="mut">Nov 29, 20:31</td><td style="border:0">17:02</td><td style="border:0"><b>98%</b></td><td style="border:0">49 / 50</td><td style="border:0"><span class="badge b-gray">0</span></td><td style="border:0"><span class="badge b-ok">Passed</span></td><td style="border:0"><a class="btn btn-o btn-sm">Details</a></td></tr>
+    </table></div>
+  </div>
+ </div>
+</div>
+<script src="icons.js"></script></body></html>

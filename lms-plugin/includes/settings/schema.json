@@ -1,0 +1,4875 @@
+[
+ {
+  "id": "license",
+  "group": "Platform",
+  "title": "License",
+  "en": "Yalla LMS runs only with an activation code from your Yallapp dashboard.",
+  "ar": "البلاجين مش بيشتغل غير بكود تفعيل من داشبورد Yallapp. الكود لموقع واحد، وبيتأكد منه كل 12 ساعة.",
+  "icon": "key-round",
+  "sub": false,
+  "sections": [
+   {
+    "title": "Activation",
+    "desc": "",
+    "fields": [
+     {
+      "type": "status",
+      "label": "Status",
+      "desc": "",
+      "origin": "N",
+      "key": "license.status",
+      "text": "Active · Growth plan · atelier.academy · checked 3 hours ago",
+      "kind": "ok"
+     },
+     {
+      "type": "secret",
+      "label": "Activation Code",
+      "desc": "From yallapp.com.tr › Your app › Yalla LMS.",
+      "origin": "N",
+      "key": "license.activation_code",
+      "default": "YLMS-7K4P-Q9WD-••••"
+     },
+     {
+      "type": "note",
+      "label": "Connect with Yallapp",
+      "desc": "“Connect with my Yallapp account” fills the code for you after you approve this site in Yallapp.",
+      "origin": "N",
+      "key": "license.connect_with_yallapp"
+     },
+     {
+      "type": "grid",
+      "label": "Included in Your Plan",
+      "desc": "",
+      "origin": "N",
+      "items": [
+       {
+        "key": "license.included_in_your_plan_yalla_lms_and_yalla_theme",
+        "label": "Yalla LMS and Yalla Theme",
+        "default": true
+       },
+       {
+        "key": "license.included_in_your_plan_automatic_updates",
+        "label": "Automatic updates",
+        "default": true
+       },
+       {
+        "key": "license.included_in_your_plan_whatsapp_codes_through_waabek",
+        "label": "WhatsApp codes through Waabek",
+        "default": true
+       },
+       {
+        "key": "license.included_in_your_plan_protected_video_links",
+        "label": "Protected video links",
+        "default": true
+       },
+       {
+        "key": "license.included_in_your_plan_mobile_app_connection",
+        "label": "Mobile app connection",
+        "default": true
+       },
+       {
+        "key": "license.included_in_your_plan_ai_question_generator",
+        "label": "AI question generator",
+        "default": false
+       }
+      ]
+     },
+     {
+      "type": "status",
+      "label": "Move to Another Site",
+      "desc": "",
+      "origin": "N",
+      "key": "license.move_to_another_site",
+      "text": "Deactivating frees the code so you can use it on a new domain. This site stops working until it is activated again.",
+      "kind": "warn"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "general",
+  "group": "Platform",
+  "title": "General",
+  "en": "Core pages, marketplace and instructor permissions.",
+  "ar": "الصفحات الأساسية، تعدد المحاضرين، وصلاحيات المحاضرين.",
+  "icon": "settings",
+  "sub": false,
+  "sections": [
+   {
+    "title": "Pages",
+    "desc": "",
+    "fields": [
+     {
+      "type": "select",
+      "label": "Dashboard Page",
+      "desc": "Page used for the student and instructor dashboard.",
+      "origin": "T",
+      "key": "general.dashboard_page",
+      "default": "Dashboard",
+      "options": [
+       "Dashboard",
+       "Courses",
+       "Cart",
+       "Checkout",
+       "Student Registration",
+       "Instructor Registration",
+       "Terms and Conditions",
+       "Privacy Policy",
+       "Certificate Verification"
+      ]
+     },
+     {
+      "type": "select",
+      "label": "Terms and Conditions Page",
+      "desc": "Linked from registration and checkout.",
+      "origin": "T",
+      "key": "general.terms_and_conditions_page",
+      "default": "Terms and Conditions",
+      "options": [
+       "Dashboard",
+       "Courses",
+       "Cart",
+       "Checkout",
+       "Student Registration",
+       "Instructor Registration",
+       "Terms and Conditions",
+       "Privacy Policy",
+       "Certificate Verification"
+      ]
+     },
+     {
+      "type": "select",
+      "label": "Privacy Policy",
+      "desc": "Page used for the privacy policy.",
+      "origin": "T",
+      "key": "general.privacy_policy",
+      "default": "Privacy Policy",
+      "options": [
+       "Dashboard",
+       "Courses",
+       "Cart",
+       "Checkout",
+       "Student Registration",
+       "Instructor Registration",
+       "Terms and Conditions",
+       "Privacy Policy",
+       "Certificate Verification"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Others",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Enable Marketplace",
+      "desc": "Let multiple instructors sell their courses. Shows the Instructors and Withdraw Requests menus.",
+      "origin": "T",
+      "key": "general.enable_marketplace",
+      "default": false
+     },
+     {
+      "type": "number",
+      "label": "Pagination",
+      "desc": "Rows per page in admin lists.",
+      "origin": "T",
+      "key": "general.pagination",
+      "default": 20
+     }
+    ]
+   },
+   {
+    "title": "Instructor",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Become an Instructor Button",
+      "desc": "Show the button on the student dashboard.",
+      "origin": "T",
+      "key": "general.become_an_instructor_button",
+      "default": false
+     },
+     {
+      "type": "toggle",
+      "label": "Allow Instructors to Publish Courses",
+      "desc": "When off, admins review courses before they go live.",
+      "origin": "T",
+      "key": "general.allow_instructors_to_publish_courses",
+      "default": false
+     },
+     {
+      "type": "toggle",
+      "label": "Allow Instructors to Trash Courses",
+      "desc": "Instructors can delete their own courses.",
+      "origin": "T",
+      "key": "general.allow_instructors_to_trash_courses",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Approve New Instructors Manually",
+      "desc": "New instructor applications wait for admin approval.",
+      "origin": "T",
+      "key": "general.approve_new_instructors_manually",
+      "default": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "course",
+  "group": "Platform",
+  "title": "Course",
+  "en": "Course access, completion, lessons, quizzes and video.",
+  "ar": "الوصول للكورس، إكماله، الدروس، الاختبارات، والفيديو.",
+  "icon": "book-open",
+  "sub": false,
+  "sections": [
+   {
+    "title": "Course",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Course Visibility",
+      "desc": "Students must log in to view a course.",
+      "origin": "T",
+      "key": "course.course_visibility",
+      "default": false
+     },
+     {
+      "type": "toggle",
+      "label": "Course Content Access",
+      "desc": "Instructors and admins can view content without enrolling.",
+      "origin": "T",
+      "key": "course.course_content_access",
+      "default": false
+     },
+     {
+      "type": "toggle",
+      "label": "Content Summary",
+      "desc": "Show a content summary on the course details page.",
+      "origin": "T",
+      "key": "course.content_summary",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Auto Complete Course on All Lesson Completion",
+      "desc": "Complete the course once all lessons, quizzes and assignments are done.",
+      "origin": "T",
+      "key": "course.auto_complete_course_on_all_lesson_completion",
+      "default": false
+     },
+     {
+      "type": "seg",
+      "label": "Course Completion Process",
+      "desc": "When the “Complete Course” button can be clicked.",
+      "origin": "T",
+      "key": "course.course_completion_process",
+      "default": "Flexible",
+      "options": [
+       "Flexible",
+       "Strict"
+      ]
+     },
+     {
+      "type": "toggle",
+      "label": "Course Retake",
+      "desc": "Students can reset progress and start over.",
+      "origin": "T",
+      "key": "course.course_retake",
+      "default": false
+     },
+     {
+      "type": "toggle",
+      "label": "Course Reset Progress",
+      "desc": "Students can reset progress before completing the course.",
+      "origin": "T",
+      "key": "course.course_reset_progress",
+      "default": false
+     },
+     {
+      "type": "toggle",
+      "label": "Publish Course Review on Admin’s Approval",
+      "desc": "Reviews appear only after approval.",
+      "origin": "T",
+      "key": "course.publish_course_review_on_admin_s_approval",
+      "default": false
+     }
+    ]
+   },
+   {
+    "title": "Lesson",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "WP Editor for Lesson",
+      "desc": "Edit lessons in the classic WordPress editor.",
+      "origin": "T",
+      "key": "course.wp_editor_for_lesson",
+      "default": false
+     },
+     {
+      "type": "toggle",
+      "label": "Automatically Load Next Course Content",
+      "desc": "Open the next item when one finishes.",
+      "origin": "T",
+      "key": "course.automatically_load_next_course_content",
+      "default": false
+     },
+     {
+      "type": "toggle",
+      "label": "Enable Lesson Comment",
+      "desc": "Students can comment on lessons.",
+      "origin": "T",
+      "key": "course.enable_lesson_comment",
+      "default": false
+     }
+    ]
+   },
+   {
+    "title": "Quiz",
+    "desc": "",
+    "fields": [
+     {
+      "type": "seg",
+      "label": "When time expires",
+      "desc": "What happens to an attempt when its time runs out.",
+      "origin": "T",
+      "key": "course.when_time_expires",
+      "default": "Auto Submit",
+      "options": [
+       "Auto Submit",
+       "Auto Abandon"
+      ]
+     },
+     {
+      "type": "number",
+      "label": "Correct Answer Display Time",
+      "desc": "Seconds the correct answer is shown in reveal mode.",
+      "origin": "T",
+      "key": "course.correct_answer_display_time",
+      "default": 2,
+      "unit": "seconds"
+     },
+     {
+      "type": "toggle",
+      "label": "Show Quiz Previous Button",
+      "desc": "Show a previous button on each question.",
+      "origin": "T",
+      "key": "course.show_quiz_previous_button",
+      "default": true
+     },
+     {
+      "type": "seg",
+      "label": "Final Grade Calculation",
+      "desc": "Which attempt counts when several are allowed.",
+      "origin": "T",
+      "key": "course.final_grade_calculation",
+      "default": "Highest Grade",
+      "options": [
+       "Highest Grade",
+       "Average Grade",
+       "First Attempt",
+       "Last Attempt"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Video",
+    "desc": "",
+    "fields": [
+     {
+      "type": "checks",
+      "label": "Preferred Video Source",
+      "desc": "Video hosts instructors can use.",
+      "origin": "T",
+      "key": "course.preferred_video_source",
+      "default": [
+       "HTML 5 (mp4)",
+       "YouTube",
+       "Vimeo",
+       "Bunny Stream"
+      ],
+      "options": [
+       "HTML 5 (mp4)",
+       "External URL",
+       "YouTube",
+       "Vimeo",
+       "Embedded",
+       "Shortcode",
+       "Bunny Stream"
+      ]
+     },
+     {
+      "type": "toggle",
+      "label": "Use Yalla Player for YouTube",
+      "desc": "Play YouTube videos in the branded player.",
+      "origin": "T",
+      "key": "course.use_yalla_player_for_youtube",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Use Yalla Player for Vimeo",
+      "desc": "Play Vimeo videos in the branded player.",
+      "origin": "T",
+      "key": "course.use_yalla_player_for_vimeo",
+      "default": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "protection",
+  "group": "Platform",
+  "title": "Content Protection",
+  "en": "Watermarks on videos, files and images, screenshot guards and account-sharing limits.",
+  "ar": "حماية المحتوى: علامة مائية شفافة باسم الطالب وإيميله أو رقمه على الفيديوهات والملفات والصور، وتصعيب الإسكرين شوت، ومنع مشاركة الحساب.",
+  "icon": "shield-check",
+  "sub": false,
+  "sections": [
+   {
+    "title": "Watermark",
+    "desc": "A transparent mark with the student’s details, so any leaked copy shows who it came from.",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Enable Watermark",
+      "desc": "",
+      "origin": "N",
+      "key": "protection.enable_watermark",
+      "default": true
+     },
+     {
+      "type": "checks",
+      "label": "Show On",
+      "desc": "",
+      "origin": "N",
+      "key": "protection.show_on",
+      "default": [
+       "Videos",
+       "PDF files",
+       "Images",
+       "Exams"
+      ],
+      "options": [
+       "Videos",
+       "PDF files",
+       "Images",
+       "Lesson text",
+       "Exams",
+       "Live class page"
+      ]
+     },
+     {
+      "type": "checks",
+      "label": "Student Details in the Mark",
+      "desc": "Phone is masked in the middle, e.g. +20 10•••5678.",
+      "origin": "N",
+      "key": "protection.student_details_in_the_mark",
+      "default": [
+       "Full name",
+       "Email",
+       "Student ID"
+      ],
+      "options": [
+       "Full name",
+       "Email",
+       "Phone",
+       "Student ID",
+       "IP address",
+       "Date and time"
+      ]
+     },
+     {
+      "type": "seg",
+      "label": "Style",
+      "desc": "Moving marks jump to a new place every few seconds so they can’t be cropped out.",
+      "origin": "N",
+      "key": "protection.style",
+      "default": "Moving + tiled",
+      "options": [
+       "Moving",
+       "Tiled",
+       "Moving + tiled"
+      ]
+     },
+     {
+      "type": "number",
+      "label": "Opacity",
+      "desc": "",
+      "origin": "N",
+      "key": "protection.opacity",
+      "default": 18,
+      "unit": "%"
+     },
+     {
+      "type": "number",
+      "label": "Move Every",
+      "desc": "",
+      "origin": "N",
+      "key": "protection.move_every",
+      "default": 8,
+      "unit": "seconds"
+     },
+     {
+      "type": "seg",
+      "label": "Size",
+      "desc": "",
+      "origin": "N",
+      "key": "protection.size",
+      "default": "Medium",
+      "options": [
+       "Small",
+       "Medium",
+       "Large"
+      ]
+     },
+     {
+      "type": "seg",
+      "label": "Color",
+      "desc": "Auto picks light or dark text against the content.",
+      "origin": "N",
+      "key": "protection.color",
+      "default": "Auto",
+      "options": [
+       "Auto",
+       "Light",
+       "Dark"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Videos",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Keep Watermark in Full-screen",
+      "desc": "",
+      "origin": "N",
+      "key": "protection.keep_watermark_in_full_screen",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Hide Download and Block Right-click on the Player",
+      "desc": "",
+      "origin": "N",
+      "key": "protection.hide_download_and_block_right_click_on_the_player",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Expiring Video Links",
+      "desc": "Video URLs work only for the signed-in student and expire.",
+      "origin": "N",
+      "key": "protection.expiring_video_links",
+      "default": true
+     },
+     {
+      "type": "number",
+      "label": "Link Lifetime",
+      "desc": "",
+      "origin": "N",
+      "key": "protection.link_lifetime",
+      "default": 60,
+      "unit": "minutes"
+     },
+     {
+      "type": "toggle",
+      "label": "Secure Streaming with Bunny Stream",
+      "desc": "Encrypted HLS with token links; the strongest option for uploaded videos.",
+      "origin": "N",
+      "key": "protection.secure_streaming_with_bunny_stream",
+      "default": false
+     },
+     {
+      "type": "text",
+      "label": "Bunny Stream Library ID",
+      "desc": "From Bunny › Stream › your library › API. Used when a lesson video comes from Bunny Stream.",
+      "origin": "N",
+      "key": "protection.bunny_library_id",
+      "default": "",
+      "mono": true
+     },
+     {
+      "type": "secret",
+      "label": "Bunny Token Authentication Key",
+      "desc": "Bunny › Stream › Security › Token authentication. Links are signed for each student and expire with the link lifetime above.",
+      "origin": "N",
+      "key": "protection.bunny_token_key",
+      "default": ""
+     },
+     {
+      "type": "toggle",
+      "label": "Hide YouTube and Vimeo Links",
+      "desc": "Cover the logo, title and “Watch on YouTube” links.",
+      "origin": "N",
+      "key": "protection.hide_youtube_and_vimeo_links",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Pause When Developer Tools Open",
+      "desc": "",
+      "origin": "N",
+      "key": "protection.pause_when_developer_tools_open",
+      "default": true
+     }
+    ]
+   },
+   {
+    "title": "Files",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Stamp Watermark on Every PDF Page",
+      "desc": "Each student downloads a copy with their own details on every page.",
+      "origin": "N",
+      "key": "protection.stamp_watermark_on_every_pdf_page",
+      "default": true
+     },
+     {
+      "type": "seg",
+      "label": "How PDFs Open",
+      "desc": "",
+      "origin": "N",
+      "key": "protection.how_pdfs_open",
+      "default": "Protected viewer",
+      "options": [
+       "Protected viewer",
+       "Download"
+      ]
+     },
+     {
+      "type": "toggle",
+      "label": "Allow PDF Download",
+      "desc": "When off, PDFs can only be read in the protected viewer.",
+      "origin": "N",
+      "key": "protection.allow_pdf_download",
+      "default": false
+     },
+     {
+      "type": "text",
+      "label": "PDF Footer Line",
+      "desc": "",
+      "origin": "N",
+      "key": "protection.pdf_footer_line",
+      "default": "Licensed to {name} · {email} · {date}",
+      "mono": true
+     },
+     {
+      "type": "toggle",
+      "label": "Hide Real File Links",
+      "desc": "Files are served through short-lived links, never their real address.",
+      "origin": "N",
+      "key": "protection.hide_real_file_links",
+      "default": true
+     }
+    ]
+   },
+   {
+    "title": "Images",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Stamp Watermark Into Images",
+      "desc": "Course images are re-drawn with the student’s details before they are sent.",
+      "origin": "N",
+      "key": "protection.stamp_watermark_into_images",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Block Dragging and Saving Images",
+      "desc": "",
+      "origin": "N",
+      "key": "protection.block_dragging_and_saving_images",
+      "default": true
+     }
+    ]
+   },
+   {
+    "title": "Screenshot guard (browser)",
+    "desc": "",
+    "fields": [
+     {
+      "type": "note",
+      "label": "What browsers allow",
+      "desc": "No website can fully block screenshots on a computer. These guards make screenshots harder, and the watermark shows who took them. Real blocking works in the Yallapp app below.",
+      "origin": "N",
+      "key": "protection.what_browsers_allow"
+     },
+     {
+      "type": "toggle",
+      "label": "Hide Content When the Window Loses Focus",
+      "desc": "Covers snipping tools and screen recorders that take focus.",
+      "origin": "N",
+      "key": "protection.hide_content_when_the_window_loses_focus",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Hide Content on Screenshot Shortcuts",
+      "desc": "Print Screen, Win+Shift+S and Cmd+Shift+3/4/5.",
+      "origin": "N",
+      "key": "protection.hide_content_on_screenshot_shortcuts",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Block Printing",
+      "desc": "Printing a lesson or exam shows a blank page.",
+      "origin": "N",
+      "key": "protection.block_printing",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Disable Copy and Right-click",
+      "desc": "",
+      "origin": "N",
+      "key": "protection.disable_copy_and_right_click",
+      "default": true
+     }
+    ]
+   },
+   {
+    "title": "Mobile app (Yallapp)",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Block Screenshots and Screen Recording in the App",
+      "desc": "Android and iPhone show a black screen in screenshots and recordings.",
+      "origin": "N",
+      "key": "protection.block_screenshots_and_screen_recording_in_the_app",
+      "default": true
+     }
+    ]
+   },
+   {
+    "title": "Account sharing",
+    "desc": "",
+    "fields": [
+     {
+      "type": "number",
+      "label": "Active Devices per Student",
+      "desc": "0 means unlimited.",
+      "origin": "N",
+      "key": "protection.active_devices_per_student",
+      "default": 2,
+      "unit": "devices"
+     },
+     {
+      "type": "seg",
+      "label": "When a Student Signs In on One Device Too Many",
+      "desc": "",
+      "origin": "N",
+      "key": "protection.when_a_student_signs_in_on_one_device_too_many",
+      "default": "Sign out the oldest device",
+      "options": [
+       "Sign out the oldest device",
+       "Block the new sign-in"
+      ]
+     },
+     {
+      "type": "toggle",
+      "label": "Alert Me About Shared Accounts",
+      "desc": "Flag accounts used from several cities or countries in one day.",
+      "origin": "N",
+      "key": "protection.alert_me_about_shared_accounts",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Hide the Student’s ID in File Data",
+      "desc": "An invisible code in downloaded files that traces a leak even if the visible mark is removed.",
+      "origin": "N",
+      "key": "protection.hide_the_student_s_id_in_file_data",
+      "default": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "monetization",
+  "group": "Platform",
+  "title": "Monetization",
+  "en": "Selling engine, currency, WooCommerce, revenue sharing and withdrawals.",
+  "ar": "طريقة البيع، العملة، ووكومرس، تقسيم الأرباح، وسحب أرباح المحاضرين.",
+  "icon": "wallet",
+  "sub": false,
+  "sections": [
+   {
+    "title": "Options",
+    "desc": "",
+    "fields": [
+     {
+      "type": "seg",
+      "label": "Select eCommerce Engine",
+      "desc": "How courses are sold. Changing it reloads the page.",
+      "origin": "T",
+      "key": "monetization.select_ecommerce_engine",
+      "default": "Native",
+      "options": [
+       "Native",
+       "WooCommerce",
+       "Disable Monetization"
+      ]
+     },
+     {
+      "type": "select",
+      "label": "Cart Page",
+      "desc": "",
+      "origin": "T",
+      "key": "monetization.cart_page",
+      "default": "Cart",
+      "options": [
+       "Dashboard",
+       "Courses",
+       "Cart",
+       "Checkout",
+       "Student Registration",
+       "Instructor Registration",
+       "Terms and Conditions",
+       "Privacy Policy",
+       "Certificate Verification"
+      ]
+     },
+     {
+      "type": "select",
+      "label": "Checkout Page",
+      "desc": "",
+      "origin": "T",
+      "key": "monetization.checkout_page",
+      "default": "Checkout",
+      "options": [
+       "Dashboard",
+       "Courses",
+       "Cart",
+       "Checkout",
+       "Student Registration",
+       "Instructor Registration",
+       "Terms and Conditions",
+       "Privacy Policy",
+       "Certificate Verification"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Currency",
+    "desc": "",
+    "fields": [
+     {
+      "type": "select",
+      "label": "Currency",
+      "desc": "Currency for transactions.",
+      "origin": "T",
+      "key": "monetization.currency",
+      "default": "EGP (E£)",
+      "options": [
+       "USD ($)",
+       "EUR (€)",
+       "GBP (£)",
+       "EGP (E£)",
+       "SAR (﷼)",
+       "AED (د.إ)",
+       "KWD (د.ك)",
+       "QAR (ر.ق)",
+       "TRY (₺)"
+      ]
+     },
+     {
+      "type": "seg",
+      "label": "Currency Position",
+      "desc": "",
+      "origin": "T",
+      "key": "monetization.currency_position",
+      "default": "Left",
+      "options": [
+       "Left",
+       "Right"
+      ]
+     },
+     {
+      "type": "text",
+      "label": "Thousand Separator",
+      "desc": "",
+      "origin": "T",
+      "key": "monetization.thousand_separator",
+      "default": ",",
+      "mono": true
+     },
+     {
+      "type": "text",
+      "label": "Decimal Separator",
+      "desc": "",
+      "origin": "T",
+      "key": "monetization.decimal_separator",
+      "default": ".",
+      "mono": true
+     },
+     {
+      "type": "number",
+      "label": "Number of Decimals",
+      "desc": "",
+      "origin": "T",
+      "key": "monetization.number_of_decimals",
+      "default": 2
+     }
+    ]
+   },
+   {
+    "title": "WooCommerce",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Automatically Complete WooCommerce Orders",
+      "desc": "Course orders are marked completed automatically.",
+      "origin": "T",
+      "key": "monetization.automatically_complete_woocommerce_orders",
+      "default": false
+     },
+     {
+      "type": "toggle",
+      "label": "Auto Redirect to Courses",
+      "desc": "Send buyers to their enrolled courses after an auto-completed order.",
+      "origin": "T",
+      "key": "monetization.auto_redirect_to_courses",
+      "default": false
+     },
+     {
+      "type": "toggle",
+      "label": "Enable Guest Mode",
+      "desc": "Customers can order without an account.",
+      "origin": "T",
+      "key": "monetization.enable_guest_mode",
+      "default": false
+     },
+     {
+      "type": "toggle",
+      "label": "Hide Course Products on Shop Page",
+      "desc": "Keep course products out of the WooCommerce shop.",
+      "origin": "T",
+      "key": "monetization.hide_course_products_on_shop_page",
+      "default": false
+     }
+    ]
+   },
+   {
+    "title": "Revenue Sharing",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Enable Revenue Sharing",
+      "desc": "Share course sales with the course creators.",
+      "origin": "T",
+      "key": "monetization.enable_revenue_sharing",
+      "default": true
+     },
+     {
+      "type": "pair",
+      "label": "Sharing Percentage",
+      "desc": "Admin and instructor shares must total 100% or less.",
+      "origin": "T",
+      "key": "monetization.sharing_percentage",
+      "a": {
+       "key": "monetization.sharing_percentage_a",
+       "label": "Instructor Takes",
+       "default": "80 %"
+      },
+      "b": {
+       "key": "monetization.sharing_percentage_b",
+       "label": "Admin Takes",
+       "default": "20 %"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Fees",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Deduct Fees",
+      "desc": "Take fees off each sale before the split.",
+      "origin": "T",
+      "key": "monetization.deduct_fees",
+      "default": false
+     },
+     {
+      "type": "textarea",
+      "label": "Fee Description",
+      "desc": "Shown to instructors. Up to 200 characters.",
+      "origin": "T",
+      "key": "monetization.fee_description",
+      "default": "Maintenance Fees"
+     },
+     {
+      "type": "pair",
+      "label": "Fee Amount & Type",
+      "desc": "",
+      "origin": "T",
+      "key": "monetization.fee_amount_and_type",
+      "a": {
+       "key": "monetization.fee_amount_and_type_a",
+       "label": "Type",
+       "default": "Fixed"
+      },
+      "b": {
+       "key": "monetization.fee_amount_and_type_b",
+       "label": "Amount",
+       "default": "0"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Withdraw",
+    "desc": "",
+    "fields": [
+     {
+      "type": "number",
+      "label": "Minimum Withdrawal Amount",
+      "desc": "",
+      "origin": "T",
+      "key": "monetization.minimum_withdrawal_amount",
+      "default": 80
+     },
+     {
+      "type": "number",
+      "label": "Minimum Days Before Balance is Available",
+      "desc": "",
+      "origin": "T",
+      "key": "monetization.minimum_days_before_balance_is_available",
+      "default": 7,
+      "unit": "days"
+     },
+     {
+      "type": "checks",
+      "label": "Enable Withdraw Method",
+      "desc": "Bank Transfer, E-Check and PayPal come from Tutor; the rest are new.",
+      "origin": "T",
+      "key": "monetization.enable_withdraw_method",
+      "default": [
+       "Bank Transfer",
+       "Vodafone Cash",
+       "InstaPay"
+      ],
+      "options": [
+       "Bank Transfer",
+       "E-Check",
+       "PayPal",
+       "Vodafone Cash",
+       "InstaPay",
+       "Payoneer"
+      ]
+     },
+     {
+      "type": "textarea",
+      "label": "Bank Instructions",
+      "desc": "Shown to instructors when they request a bank withdrawal.",
+      "origin": "T",
+      "key": "monetization.bank_instructions",
+      "default": "Withdrawals are processed every Sunday."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "payments",
+  "group": "Platform",
+  "title": "Payment Methods",
+  "en": "Gateways for the built-in checkout. Each one has test and live keys.",
+  "ar": "بوابات الدفع: كل بوابة ليها مفاتيح تجريبية وحقيقية، وزرار لاختبار الاتصال.",
+  "icon": "credit-card",
+  "sub": true,
+  "sections": [
+   {
+    "title": "Gateways",
+    "desc": "",
+    "fields": [
+     {
+      "type": "gateways",
+      "label": "",
+      "desc": "",
+      "origin": "T",
+      "key": "payments.gateways",
+      "items": [
+       {
+        "key": "payments.stripe",
+        "name": "Stripe",
+        "desc": "International cards, Apple Pay, Google Pay.",
+        "enabled": true,
+        "fields": [
+         {
+          "key": "payments.stripe.publishable_key",
+          "label": "Publishable key",
+          "secret": true
+         },
+         {
+          "key": "payments.stripe.secret_key",
+          "label": "Secret key",
+          "secret": true
+         },
+         {
+          "key": "payments.stripe.webhook_signing_secret",
+          "label": "Webhook signing secret",
+          "secret": true
+         }
+        ]
+       },
+       {
+        "key": "payments.paymob",
+        "name": "Paymob",
+        "desc": "Cards, Meeza, mobile wallets, Fawry, valU.",
+        "enabled": true,
+        "fields": [
+         {
+          "key": "payments.paymob.api_key",
+          "label": "API key",
+          "secret": true
+         },
+         {
+          "key": "payments.paymob.secret_key",
+          "label": "Secret key",
+          "secret": true
+         },
+         {
+          "key": "payments.paymob.public_key",
+          "label": "Public key",
+          "secret": true
+         },
+         {
+          "key": "payments.paymob.integration_ids_card_wallet",
+          "label": "Integration IDs (card, wallet)",
+          "secret": true
+         },
+         {
+          "key": "payments.paymob.hmac_secret",
+          "label": "HMAC secret",
+          "secret": true
+         }
+        ]
+       },
+       {
+        "key": "payments.fawaterak",
+        "name": "Fawaterak",
+        "desc": "Fawry and Aman reference codes, cards, wallets.",
+        "enabled": true,
+        "fields": [
+         {
+          "key": "payments.fawaterak.api_token",
+          "label": "API token",
+          "secret": true
+         },
+         {
+          "key": "payments.fawaterak.vendor_key",
+          "label": "Vendor key",
+          "secret": true
+         }
+        ]
+       },
+       {
+        "key": "payments.kashier",
+        "name": "Kashier",
+        "desc": "Cards, wallets and bank instalments.",
+        "enabled": true,
+        "fields": [
+         {
+          "key": "payments.kashier.merchant_id",
+          "label": "Merchant ID",
+          "secret": true
+         },
+         {
+          "key": "payments.kashier.api_key",
+          "label": "API key",
+          "secret": true
+         },
+         {
+          "key": "payments.kashier.secret_key",
+          "label": "Secret key",
+          "secret": true
+         }
+        ]
+       },
+       {
+        "key": "payments.payoneer_checkout",
+        "name": "Payoneer Checkout",
+        "desc": "Cards and local methods worldwide.",
+        "enabled": true,
+        "fields": [
+         {
+          "key": "payments.payoneer_checkout.merchant_code",
+          "label": "Merchant code",
+          "secret": true
+         },
+         {
+          "key": "payments.payoneer_checkout.api_username",
+          "label": "API username",
+          "secret": true
+         },
+         {
+          "key": "payments.payoneer_checkout.api_token",
+          "label": "API token",
+          "secret": true
+         },
+         {
+          "key": "payments.payoneer_checkout.division",
+          "label": "Division",
+          "secret": true
+         }
+        ]
+       },
+       {
+        "key": "payments.paypal",
+        "name": "PayPal",
+        "desc": "PayPal balance and cards.",
+        "enabled": false,
+        "fields": [
+         {
+          "key": "payments.paypal.client_id",
+          "label": "Client ID",
+          "secret": true
+         },
+         {
+          "key": "payments.paypal.client_secret",
+          "label": "Client secret",
+          "secret": true
+         }
+        ]
+       },
+       {
+        "key": "payments.manual_payment",
+        "name": "Manual Payment",
+        "desc": "Bank transfer or InstaPay, confirmed by an admin.",
+        "enabled": false,
+        "fields": [
+         {
+          "key": "payments.manual_payment.payment_instructions",
+          "label": "Payment instructions",
+          "secret": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Behaviour",
+    "desc": "",
+    "fields": [
+     {
+      "type": "seg",
+      "label": "Mode",
+      "desc": "Use test keys until you are ready to take real payments.",
+      "origin": "T",
+      "key": "payments.mode",
+      "default": "Test",
+      "options": [
+       "Test",
+       "Live"
+      ]
+     },
+     {
+      "type": "toggle",
+      "label": "Show Prices in the Visitor’s Currency",
+      "desc": "Display an estimate in the visitor’s local currency.",
+      "origin": "N",
+      "key": "payments.show_prices_in_the_visitor_s_currency",
+      "default": true
+     },
+     {
+      "type": "select",
+      "label": "Gateway Shown First",
+      "desc": "",
+      "origin": "N",
+      "key": "payments.gateway_shown_first",
+      "default": "Paymob",
+      "options": [
+       "Stripe",
+       "Paymob",
+       "Fawaterak",
+       "Kashier",
+       "Payoneer Checkout"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "taxes",
+  "group": "Platform",
+  "title": "Taxes",
+  "en": "Tax rates and how prices are shown.",
+  "ar": "الضرائب وطريقة عرض الأسعار.",
+  "icon": "percent",
+  "sub": true,
+  "sections": [
+   {
+    "title": "Tax",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Enable Tax",
+      "desc": "",
+      "origin": "T",
+      "key": "taxes.enable_tax",
+      "default": true
+     },
+     {
+      "type": "seg",
+      "label": "Prices Entered",
+      "desc": "",
+      "origin": "T",
+      "key": "taxes.prices_entered",
+      "default": "Exclusive of tax",
+      "options": [
+       "Inclusive of tax",
+       "Exclusive of tax"
+      ]
+     },
+     {
+      "type": "seg",
+      "label": "Display Prices",
+      "desc": "",
+      "origin": "T",
+      "key": "taxes.display_prices",
+      "default": "Including tax",
+      "options": [
+       "Including tax",
+       "Excluding tax"
+      ]
+     },
+     {
+      "type": "toggle",
+      "label": "Per-course Tax Control",
+      "desc": "Choose per course whether one-time and subscription purchases are taxed.",
+      "origin": "T",
+      "key": "taxes.per_course_tax_control",
+      "default": false
+     },
+     {
+      "type": "table",
+      "label": "Tax Rates",
+      "desc": "",
+      "origin": "T",
+      "key": "taxes.tax_rates",
+      "rows": [
+       [
+        "Egypt",
+        "All",
+        "14%"
+       ],
+       [
+        "Saudi Arabia",
+        "All",
+        "15%"
+       ],
+       [
+        "United Arab Emirates",
+        "All",
+        "5%"
+       ],
+       [
+        "Türkiye",
+        "All",
+        "20%"
+       ]
+      ],
+      "cols": [
+       "Country",
+       "Region",
+       "Rate"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "checkout",
+  "group": "Platform",
+  "title": "Checkout",
+  "en": "Coupons, buy-now and phone verification at checkout.",
+  "ar": "الكوبونات، زرار الشراء المباشر، وتأكيد رقم الموبايل قبل الدفع.",
+  "icon": "shopping-bag",
+  "sub": true,
+  "sections": [
+   {
+    "title": "Checkout Configuration",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Enable Coupon Code",
+      "desc": "Students can apply coupon codes.",
+      "origin": "T",
+      "key": "checkout.enable_coupon_code",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Enable “Buy Now” Button",
+      "desc": "Buy a course without adding it to the cart.",
+      "origin": "T",
+      "key": "checkout.enable_buy_now_button",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Require Phone Number",
+      "desc": "Ask for a phone number on the checkout form.",
+      "origin": "N",
+      "key": "checkout.require_phone_number",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Verify Phone by WhatsApp Before Payment",
+      "desc": "Send a Waabek code to the buyer’s WhatsApp before the payment step.",
+      "origin": "N",
+      "key": "checkout.verify_phone_by_whatsapp_before_payment",
+      "default": false
+     },
+     {
+      "type": "toggle",
+      "label": "Gift a Course",
+      "desc": "Buyers can send a course to someone else’s email.",
+      "origin": "N",
+      "key": "checkout.gift_a_course",
+      "default": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "subscriptions",
+  "group": "Platform",
+  "title": "Subscriptions",
+  "en": "Recurring plans and membership access.",
+  "ar": "الاشتراكات الشهرية والسنوية والعضويات.",
+  "icon": "repeat",
+  "sub": true,
+  "sections": [
+   {
+    "title": "Subscriptions",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Enable Subscriptions",
+      "desc": "Sell courses and bundles as recurring plans. Plans are managed under Subscriptions.",
+      "origin": "TP",
+      "key": "subscriptions.enable_subscriptions",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Membership Only Mode",
+      "desc": "Courses can only be accessed through a membership plan.",
+      "origin": "TP",
+      "key": "subscriptions.membership_only_mode",
+      "default": false
+     },
+     {
+      "type": "number",
+      "label": "Grace Period",
+      "desc": "Days a student keeps access after a failed renewal.",
+      "origin": "TP",
+      "key": "subscriptions.grace_period",
+      "default": 3,
+      "unit": "days"
+     },
+     {
+      "type": "number",
+      "label": "Renewal Reminder",
+      "desc": "Days before renewal to remind the student.",
+      "origin": "N",
+      "key": "subscriptions.renewal_reminder",
+      "default": 3,
+      "unit": "days"
+     },
+     {
+      "type": "toggle",
+      "label": "Remind by WhatsApp",
+      "desc": "Send renewal reminders through Waabek as well as email.",
+      "origin": "N",
+      "key": "subscriptions.remind_by_whatsapp",
+      "default": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "design",
+  "group": "Platform",
+  "title": "Design",
+  "en": "Brand, theme, course grid, layouts and course page sections.",
+  "ar": "هوية المنصة: الألوان، اللوجو، الخطوط، الوضع الفاتح والغامق، وأقسام صفحة الكورس.",
+  "icon": "palette",
+  "sub": false,
+  "sections": [
+   {
+    "title": "Appearance",
+    "desc": "",
+    "fields": [
+     {
+      "type": "cards",
+      "label": "Learning Mode",
+      "desc": "How students experience your courses.",
+      "origin": "T",
+      "key": "design.learning_mode",
+      "default": "Modern",
+      "options": [
+       "Modern",
+       "Kids",
+       "Classic"
+      ]
+     },
+     {
+      "type": "cards",
+      "label": "Default Theme",
+      "desc": "Learners can switch if allowed below.",
+      "origin": "T",
+      "key": "design.default_theme",
+      "default": "Dark",
+      "options": [
+       "Light",
+       "Dark",
+       "Auto"
+      ]
+     },
+     {
+      "type": "toggle",
+      "label": "Let Learners Switch Theme",
+      "desc": "",
+      "origin": "N",
+      "key": "design.let_learners_switch_theme",
+      "default": true
+     },
+     {
+      "type": "color",
+      "label": "Brand Color",
+      "desc": "Buttons, progress and selected answers.",
+      "origin": "T",
+      "key": "design.brand_color",
+      "default": "#3DDC97",
+      "options": [
+       "#3DDC97",
+       "#F5F5F4",
+       "#60A5FA",
+       "#F97316",
+       "#E11D48",
+       "#A78BFA",
+       "#FACC15"
+      ]
+     },
+     {
+      "type": "color",
+      "label": "Secondary Color",
+      "desc": "Ratings, highlights and small accents.",
+      "origin": "N",
+      "key": "design.secondary_color",
+      "default": "#FACC15",
+      "options": [
+       "#FACC15",
+       "#F97316",
+       "#60A5FA",
+       "#F5F5F4"
+      ]
+     },
+     {
+      "type": "uploads",
+      "label": "Brand Logo",
+      "desc": "Used in the dashboard, course builder, exams, certificates and emails.",
+      "origin": "T",
+      "key": "design.brand_logo",
+      "options": [
+       "Light mode",
+       "Dark mode"
+      ]
+     },
+     {
+      "type": "select",
+      "label": "Latin Font",
+      "desc": "",
+      "origin": "N",
+      "key": "design.latin_font",
+      "default": "Schibsted Grotesk",
+      "options": [
+       "Schibsted Grotesk",
+       "Alexandria",
+       "Hanken Grotesk",
+       "Readex Pro",
+       "Theme font"
+      ]
+     },
+     {
+      "type": "select",
+      "label": "Arabic Font",
+      "desc": "",
+      "origin": "N",
+      "key": "design.arabic_font",
+      "default": "IBM Plex Sans Arabic",
+      "options": [
+       "IBM Plex Sans Arabic",
+       "Alexandria",
+       "Noto Kufi Arabic",
+       "Readex Pro",
+       "Theme font"
+      ]
+     },
+     {
+      "type": "seg",
+      "label": "Corner Style",
+      "desc": "",
+      "origin": "N",
+      "key": "design.corner_style",
+      "default": "Soft",
+      "options": [
+       "Sharp",
+       "Soft",
+       "Round"
+      ]
+     },
+     {
+      "type": "seg",
+      "label": "Page Header Style",
+      "desc": "How course and catalog pages open.",
+      "origin": "N",
+      "key": "design.page_header_style",
+      "default": "Cinematic",
+      "options": [
+       "Cinematic",
+       "Split",
+       "Minimal"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Course",
+    "desc": "",
+    "fields": [
+     {
+      "type": "seg",
+      "label": "Column Per Row",
+      "desc": "",
+      "origin": "T",
+      "key": "design.column_per_row",
+      "default": "3",
+      "options": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ]
+     },
+     {
+      "type": "number",
+      "label": "Courses Per Page",
+      "desc": "",
+      "origin": "T",
+      "key": "design.courses_per_page",
+      "default": 12
+     },
+     {
+      "type": "toggle",
+      "label": "Course Filter",
+      "desc": "Show filters and sorting on the course list.",
+      "origin": "T",
+      "key": "design.course_filter",
+      "default": true
+     },
+     {
+      "type": "checks",
+      "label": "Preferred Course Filters",
+      "desc": "",
+      "origin": "T",
+      "key": "design.preferred_course_filters",
+      "default": [
+       "Keyword Search",
+       "Category",
+       "Tag",
+       "Difficulty Level",
+       "Price Type"
+      ],
+      "options": [
+       "Keyword Search",
+       "Category",
+       "Tag",
+       "Difficulty Level",
+       "Price Type"
+      ]
+     },
+     {
+      "type": "toggle",
+      "label": "Course Sorting",
+      "desc": "Sort by name or release date.",
+      "origin": "T",
+      "key": "design.course_sorting",
+      "default": true
+     }
+    ]
+   },
+   {
+    "title": "Layout",
+    "desc": "",
+    "fields": [
+     {
+      "type": "select",
+      "label": "Instructor List Layout",
+      "desc": "",
+      "origin": "T",
+      "key": "design.instructor_list_layout",
+      "default": "Portrait",
+      "options": [
+       "Portrait",
+       "Cover",
+       "Minimal",
+       "Portrait Horizontal",
+       "Minimal Horizontal"
+      ]
+     },
+     {
+      "type": "select",
+      "label": "Instructor Public Profile Layout",
+      "desc": "",
+      "origin": "T",
+      "key": "design.instructor_public_profile_layout",
+      "default": "Classic",
+      "options": [
+       "Private",
+       "Modern",
+       "Minimal",
+       "Classic"
+      ]
+     },
+     {
+      "type": "select",
+      "label": "Student Public Profile Layout",
+      "desc": "",
+      "origin": "T",
+      "key": "design.student_public_profile_layout",
+      "default": "Classic",
+      "options": [
+       "Private",
+       "Modern",
+       "Minimal",
+       "Classic"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Page Elements",
+    "desc": "",
+    "fields": [
+     {
+      "type": "grid",
+      "label": "Header & Footer",
+      "desc": "",
+      "origin": "T",
+      "items": [
+       {
+        "key": "design.header_and_footer_dashboard_site_header",
+        "label": "Dashboard: site header",
+        "default": false
+       },
+       {
+        "key": "design.header_and_footer_dashboard_site_footer",
+        "label": "Dashboard: site footer",
+        "default": false
+       },
+       {
+        "key": "design.header_and_footer_learning_area_site_header",
+        "label": "Learning area: site header",
+        "default": false
+       },
+       {
+        "key": "design.header_and_footer_learning_area_site_footer",
+        "label": "Learning area: site footer",
+        "default": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Course Details",
+    "desc": "Page features: turn sections of the course page on or off.",
+    "fields": [
+     {
+      "type": "grid",
+      "label": "Page Features",
+      "desc": "",
+      "origin": "T",
+      "items": [
+       {
+        "key": "design.page_features_instructor_info",
+        "label": "Instructor Info",
+        "default": true
+       },
+       {
+        "key": "design.page_features_wishlist",
+        "label": "Wishlist",
+        "default": true
+       },
+       {
+        "key": "design.page_features_q_and_a",
+        "label": "Q&A",
+        "default": true
+       },
+       {
+        "key": "design.page_features_author",
+        "label": "Author",
+        "default": false
+       },
+       {
+        "key": "design.page_features_level",
+        "label": "Level",
+        "default": true
+       },
+       {
+        "key": "design.page_features_social_share",
+        "label": "Social Share",
+        "default": true
+       },
+       {
+        "key": "design.page_features_duration",
+        "label": "Duration",
+        "default": true
+       },
+       {
+        "key": "design.page_features_total_enrolled",
+        "label": "Total Enrolled",
+        "default": true
+       },
+       {
+        "key": "design.page_features_update_date",
+        "label": "Update Date",
+        "default": true
+       },
+       {
+        "key": "design.page_features_progress_bar",
+        "label": "Progress Bar",
+        "default": true
+       },
+       {
+        "key": "design.page_features_material",
+        "label": "Material",
+        "default": true
+       },
+       {
+        "key": "design.page_features_about",
+        "label": "About",
+        "default": true
+       },
+       {
+        "key": "design.page_features_description",
+        "label": "Description",
+        "default": true
+       },
+       {
+        "key": "design.page_features_benefits",
+        "label": "Benefits",
+        "default": true
+       },
+       {
+        "key": "design.page_features_requirements",
+        "label": "Requirements",
+        "default": true
+       },
+       {
+        "key": "design.page_features_target_audience",
+        "label": "Target Audience",
+        "default": true
+       },
+       {
+        "key": "design.page_features_announcements",
+        "label": "Announcements",
+        "default": true
+       },
+       {
+        "key": "design.page_features_review",
+        "label": "Review",
+        "default": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "advanced",
+  "group": "Platform",
+  "title": "Advanced",
+  "en": "Editors, registration pages, permalinks and maintenance.",
+  "ar": "المحرر، صفحات التسجيل، روابط الصفحات، ووضع الصيانة.",
+  "icon": "sliders-horizontal",
+  "sub": false,
+  "sections": [
+   {
+    "title": "Course",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Gutenberg Editor",
+      "desc": "Create courses with the block editor.",
+      "origin": "T",
+      "key": "advanced.gutenberg_editor",
+      "default": false
+     },
+     {
+      "type": "select",
+      "label": "Course Archive Page",
+      "desc": "",
+      "origin": "T",
+      "key": "advanced.course_archive_page",
+      "default": "Courses",
+      "options": [
+       "Dashboard",
+       "Courses",
+       "Cart",
+       "Checkout",
+       "Student Registration",
+       "Instructor Registration",
+       "Terms and Conditions",
+       "Privacy Policy",
+       "Certificate Verification"
+      ]
+     },
+     {
+      "type": "select",
+      "label": "Instructor Registration Page",
+      "desc": "",
+      "origin": "T",
+      "key": "advanced.instructor_registration_page",
+      "default": "Instructor Registration",
+      "options": [
+       "Dashboard",
+       "Courses",
+       "Cart",
+       "Checkout",
+       "Student Registration",
+       "Instructor Registration",
+       "Terms and Conditions",
+       "Privacy Policy",
+       "Certificate Verification"
+      ]
+     },
+     {
+      "type": "select",
+      "label": "Student Registration Page",
+      "desc": "",
+      "origin": "T",
+      "key": "advanced.student_registration_page",
+      "default": "Student Registration",
+      "options": [
+       "Dashboard",
+       "Courses",
+       "Cart",
+       "Checkout",
+       "Student Registration",
+       "Instructor Registration",
+       "Terms and Conditions",
+       "Privacy Policy",
+       "Certificate Verification"
+      ]
+     },
+     {
+      "type": "secret",
+      "label": "YouTube API Key",
+      "desc": "Used to read video durations.",
+      "origin": "T",
+      "key": "advanced.youtube_api_key",
+      "default": ""
+     }
+    ]
+   },
+   {
+    "title": "Base Permalink",
+    "desc": "Example: example.com/courses/designing-space/",
+    "fields": [
+     {
+      "type": "text",
+      "label": "Course Permalink",
+      "desc": "",
+      "origin": "T",
+      "key": "advanced.course_permalink",
+      "default": "courses",
+      "mono": true
+     },
+     {
+      "type": "text",
+      "label": "Lesson Permalink",
+      "desc": "",
+      "origin": "T",
+      "key": "advanced.lesson_permalink",
+      "default": "lessons",
+      "mono": true
+     },
+     {
+      "type": "text",
+      "label": "Quiz Permalink",
+      "desc": "",
+      "origin": "T",
+      "key": "advanced.quiz_permalink",
+      "default": "quizzes",
+      "mono": true
+     },
+     {
+      "type": "text",
+      "label": "Assignment Permalink",
+      "desc": "",
+      "origin": "TP",
+      "key": "advanced.assignment_permalink",
+      "default": "assignments",
+      "mono": true
+     }
+    ]
+   },
+   {
+    "title": "Options",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Profile Completion",
+      "desc": "Remind users to complete their profile.",
+      "origin": "T",
+      "key": "advanced.profile_completion",
+      "default": false
+     },
+     {
+      "type": "toggle",
+      "label": "Enable Yalla LMS Login",
+      "desc": "Use the branded login page instead of the WordPress one.",
+      "origin": "T",
+      "key": "advanced.enable_yalla_lms_login",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Erase upon uninstallation",
+      "desc": "Delete all plugin data when it is uninstalled.",
+      "origin": "T",
+      "key": "advanced.erase_upon_uninstallation",
+      "default": false
+     },
+     {
+      "type": "toggle",
+      "label": "Maintenance Mode",
+      "desc": "Visitors see a message; wp-admin stays available.",
+      "origin": "T",
+      "key": "advanced.maintenance_mode",
+      "default": false
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "exams",
+  "group": "Learning tools",
+  "title": "Exams",
+  "en": "Site-wide exam rules. Each exam has its own 8 tabs of settings on top of these.",
+  "ar": "إعدادات الامتحانات العامة للموقع كله. وكل امتحان ليه 8 تابات إعدادات خاصة بيه زي Quiz Maker.",
+  "icon": "clipboard-check",
+  "sub": false,
+  "sections": [
+   {
+    "title": "Permissions",
+    "desc": "",
+    "fields": [
+     {
+      "type": "checks",
+      "label": "Roles That Can Create Exams",
+      "desc": "",
+      "origin": "QM",
+      "key": "exams.roles_that_can_create_exams",
+      "default": [
+       "Administrator",
+       "Instructor"
+      ],
+      "options": [
+       "Administrator",
+       "Editor",
+       "Instructor",
+       "Author"
+      ]
+     },
+     {
+      "type": "checks",
+      "label": "Roles That See All Results",
+      "desc": "",
+      "origin": "QM",
+      "key": "exams.roles_that_see_all_results",
+      "default": [
+       "Administrator"
+      ],
+      "options": [
+       "Administrator",
+       "Editor",
+       "Instructor"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Defaults for new questions",
+    "desc": "",
+    "fields": [
+     {
+      "type": "select",
+      "label": "Default Question Type",
+      "desc": "",
+      "origin": "QM",
+      "key": "exams.default_question_type",
+      "default": "Single choice",
+      "options": [
+       "Single choice",
+       "Multiple choice",
+       "True / False",
+       "Short text",
+       "Essay"
+      ]
+     },
+     {
+      "type": "number",
+      "label": "Default Answer Count",
+      "desc": "",
+      "origin": "QM",
+      "key": "exams.default_answer_count",
+      "default": 4
+     },
+     {
+      "type": "select",
+      "label": "Default Question Category",
+      "desc": "",
+      "origin": "QM",
+      "key": "exams.default_question_category",
+      "default": "Uncategorised",
+      "options": [
+       "Uncategorised",
+       "General"
+      ]
+     },
+     {
+      "type": "number",
+      "label": "Personality Keywords",
+      "desc": "How many keywords (A, B, C…) answers can carry.",
+      "origin": "QM",
+      "key": "exams.personality_keywords",
+      "default": 26
+     },
+     {
+      "type": "toggle",
+      "label": "Allow HTML in Answers",
+      "desc": "",
+      "origin": "QM",
+      "key": "exams.allow_html_in_answers",
+      "default": false
+     },
+     {
+      "type": "toggle",
+      "label": "Case-sensitive Text Answers",
+      "desc": "",
+      "origin": "QM",
+      "key": "exams.case_sensitive_text_answers",
+      "default": false
+     }
+    ]
+   },
+   {
+    "title": "Exam integrity",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Require Full-screen",
+      "desc": "Default for new exams.",
+      "origin": "N",
+      "key": "exams.require_full_screen",
+      "default": true
+     },
+     {
+      "type": "number",
+      "label": "Tab-switch Violations Before Auto-submit",
+      "desc": "0 turns tab detection off.",
+      "origin": "N",
+      "key": "exams.tab_switch_violations_before_auto_submit",
+      "default": 3
+     },
+     {
+      "type": "toggle",
+      "label": "Block Copy, Paste and Right-click",
+      "desc": "",
+      "origin": "QM",
+      "key": "exams.block_copy_paste_and_right_click",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "One Open Attempt per Student",
+      "desc": "Block the same exam in a second tab or device.",
+      "origin": "QM",
+      "key": "exams.one_open_attempt_per_student",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Verify Identity by WhatsApp Before Proctored Exams",
+      "desc": "Send a Waabek code to the student before the exam starts.",
+      "origin": "N",
+      "key": "exams.verify_identity_by_whatsapp_before_proctored_exams",
+      "default": false
+     },
+     {
+      "type": "number",
+      "label": "Grace Period After Time Ends",
+      "desc": "Seconds allowed for answers still in transit.",
+      "origin": "N",
+      "key": "exams.grace_period_after_time_ends",
+      "default": 15,
+      "unit": "seconds"
+     }
+    ]
+   },
+   {
+    "title": "Privacy and storage",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Do Not Store IP Addresses",
+      "desc": "",
+      "origin": "QM",
+      "key": "exams.do_not_store_ip_addresses",
+      "default": false
+     },
+     {
+      "type": "toggle",
+      "label": "Store Unfinished Attempts",
+      "desc": "",
+      "origin": "QM",
+      "key": "exams.store_unfinished_attempts",
+      "default": true
+     },
+     {
+      "type": "number",
+      "label": "Delete Results Older Than",
+      "desc": "0 keeps results forever.",
+      "origin": "QM",
+      "key": "exams.delete_results_older_than",
+      "default": 0,
+      "unit": "months"
+     },
+     {
+      "type": "toggle",
+      "label": "Show Information Form Once per Email",
+      "desc": "",
+      "origin": "QM",
+      "key": "exams.show_information_form_once_per_email",
+      "default": false
+     },
+     {
+      "type": "seg",
+      "label": "Start and End Dates Use",
+      "desc": "",
+      "origin": "QM",
+      "key": "exams.start_and_end_dates_use",
+      "default": "Server time",
+      "options": [
+       "Server time",
+       "Visitor’s time"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Experience",
+    "desc": "",
+    "fields": [
+     {
+      "type": "uploads",
+      "label": "Answer Sounds",
+      "desc": "",
+      "origin": "QM",
+      "key": "exams.answer_sounds",
+      "options": [
+       "Right answer",
+       "Wrong answer"
+      ]
+     },
+     {
+      "type": "toggle",
+      "label": "Lazy-load Question Images",
+      "desc": "",
+      "origin": "QM",
+      "key": "exams.lazy_load_question_images",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Scroll to Exam on Start",
+      "desc": "",
+      "origin": "QM",
+      "key": "exams.scroll_to_exam_on_start",
+      "default": true
+     }
+    ]
+   },
+   {
+    "title": "Result page layout",
+    "desc": "Drag to reorder what students see after submitting.",
+    "fields": [
+     {
+      "type": "order",
+      "label": "Result Page Order",
+      "desc": "",
+      "origin": "QM",
+      "key": "exams.result_page_order",
+      "rows": [
+       "Score and pass/fail",
+       "Result message",
+       "Interval message",
+       "Certificate",
+       "Answer review",
+       "Average score",
+       "Leaderboard",
+       "Rating form",
+       "Share buttons",
+       "Buttons (retake, exit)"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Detailed report",
+    "desc": "",
+    "fields": [
+     {
+      "type": "grid",
+      "label": "Shown in a Result’s Details",
+      "desc": "",
+      "origin": "QM",
+      "items": [
+       {
+        "key": "exams.shown_in_a_result_s_details_user_ip",
+        "label": "User IP",
+        "default": true
+       },
+       {
+        "key": "exams.shown_in_a_result_s_details_user_id",
+        "label": "User ID",
+        "default": true
+       },
+       {
+        "key": "exams.shown_in_a_result_s_details_name",
+        "label": "Name",
+        "default": true
+       },
+       {
+        "key": "exams.shown_in_a_result_s_details_email",
+        "label": "Email",
+        "default": true
+       },
+       {
+        "key": "exams.shown_in_a_result_s_details_phone",
+        "label": "Phone",
+        "default": true
+       },
+       {
+        "key": "exams.shown_in_a_result_s_details_admin_note",
+        "label": "Admin note",
+        "default": true
+       },
+       {
+        "key": "exams.shown_in_a_result_s_details_start_date",
+        "label": "Start date",
+        "default": true
+       },
+       {
+        "key": "exams.shown_in_a_result_s_details_duration",
+        "label": "Duration",
+        "default": true
+       },
+       {
+        "key": "exams.shown_in_a_result_s_details_score_and_points",
+        "label": "Score and points",
+        "default": true
+       },
+       {
+        "key": "exams.shown_in_a_result_s_details_rating",
+        "label": "Rating",
+        "default": true
+       },
+       {
+        "key": "exams.shown_in_a_result_s_details_unique_code",
+        "label": "Unique code",
+        "default": true
+       },
+       {
+        "key": "exams.shown_in_a_result_s_details_keywords",
+        "label": "Keywords",
+        "default": true
+       },
+       {
+        "key": "exams.shown_in_a_result_s_details_results_by_category",
+        "label": "Results by category",
+        "default": true
+       },
+       {
+        "key": "exams.shown_in_a_result_s_details_certificate",
+        "label": "Certificate",
+        "default": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Export",
+    "desc": "",
+    "fields": [
+     {
+      "type": "checks",
+      "label": "Columns in Excel Export",
+      "desc": "",
+      "origin": "QM",
+      "key": "exams.columns_in_excel_export",
+      "default": [
+       "Score",
+       "Points",
+       "Status",
+       "Start/End date",
+       "Duration",
+       "Custom fields",
+       "Questions"
+      ],
+      "options": [
+       "Score",
+       "Points",
+       "Status",
+       "Report ID",
+       "Unique code",
+       "Password",
+       "Coupon",
+       "Keywords",
+       "Start/End date",
+       "Duration",
+       "Custom fields",
+       "Questions"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Leaderboards",
+    "desc": "",
+    "fields": [
+     {
+      "type": "number",
+      "label": "Users Shown",
+      "desc": "",
+      "origin": "QM",
+      "key": "exams.users_shown",
+      "default": 10
+     },
+     {
+      "type": "seg",
+      "label": "Group Users By",
+      "desc": "",
+      "origin": "QM",
+      "key": "exams.group_users_by",
+      "default": "User",
+      "options": [
+       "User",
+       "Email",
+       "No grouping"
+      ]
+     },
+     {
+      "type": "seg",
+      "label": "Score Used",
+      "desc": "",
+      "origin": "QM",
+      "key": "exams.score_used",
+      "default": "Best",
+      "options": [
+       "Average",
+       "Best",
+       "First"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Texts",
+    "desc": "",
+    "fields": [
+     {
+      "type": "table",
+      "label": "Button Texts",
+      "desc": "",
+      "origin": "QM",
+      "key": "exams.button_texts",
+      "rows": [
+       [
+        "Start",
+        "Start exam",
+        "ابدأ الامتحان"
+       ],
+       [
+        "Next",
+        "Next",
+        "التالي"
+       ],
+       [
+        "Previous",
+        "Previous",
+        "السابق"
+       ],
+       [
+        "Finish",
+        "Finish exam",
+        "إنهاء الامتحان"
+       ],
+       [
+        "See result",
+        "See result",
+        "عرض النتيجة"
+       ],
+       [
+        "Restart",
+        "Retake",
+        "إعادة المحاولة"
+       ]
+      ],
+      "cols": [
+       "Button",
+       "English",
+       "Arabic"
+      ]
+     },
+     {
+      "type": "note",
+      "label": "Message variables",
+      "desc": "Result, email and certificate texts accept variables such as {score}, {user_name}, {pass_score}, {correct_count}, {time_taken}, {certificate_link}, {results_by_category}.",
+      "origin": "QM",
+      "key": "exams.message_variables"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "assignments",
+  "group": "Learning tools",
+  "title": "Assignments",
+  "en": "File uploads and grading for assignments.",
+  "ar": "الواجبات: رفع الملفات والتصحيح.",
+  "icon": "notebook-pen",
+  "sub": false,
+  "sections": [
+   {
+    "title": "Submissions",
+    "desc": "",
+    "fields": [
+     {
+      "type": "checks",
+      "label": "Allowed File Types",
+      "desc": "",
+      "origin": "TP",
+      "key": "assignments.allowed_file_types",
+      "default": [
+       "PDF",
+       "DOCX",
+       "JPG",
+       "PNG",
+       "ZIP"
+      ],
+      "options": [
+       "PDF",
+       "DOCX",
+       "PPTX",
+       "XLSX",
+       "JPG",
+       "PNG",
+       "ZIP",
+       "MP4"
+      ]
+     },
+     {
+      "type": "number",
+      "label": "Maximum File Size",
+      "desc": "",
+      "origin": "TP",
+      "key": "assignments.maximum_file_size",
+      "default": 20,
+      "unit": "MB"
+     },
+     {
+      "type": "number",
+      "label": "Maximum Files per Submission",
+      "desc": "",
+      "origin": "TP",
+      "key": "assignments.maximum_files_per_submission",
+      "default": 3
+     },
+     {
+      "type": "toggle",
+      "label": "Allow Resubmission Before Grading",
+      "desc": "",
+      "origin": "TP",
+      "key": "assignments.allow_resubmission_before_grading",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Block Submission After Deadline",
+      "desc": "",
+      "origin": "TP",
+      "key": "assignments.block_submission_after_deadline",
+      "default": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gradebook",
+  "group": "Learning tools",
+  "title": "Gradebook",
+  "en": "Letter grades built from quiz and assignment results.",
+  "ar": "سجل الدرجات: تقديرات بالحروف من الامتحانات والواجبات.",
+  "icon": "trophy",
+  "sub": false,
+  "sections": [
+   {
+    "title": "Grading scale",
+    "desc": "",
+    "fields": [
+     {
+      "type": "table",
+      "label": "Grade Scale",
+      "desc": "",
+      "origin": "TP",
+      "key": "gradebook.grade_scale",
+      "rows": [
+       [
+        "A+",
+        "95",
+        "100",
+        "4.0"
+       ],
+       [
+        "A",
+        "90",
+        "94",
+        "3.7"
+       ],
+       [
+        "B",
+        "80",
+        "89",
+        "3.0"
+       ],
+       [
+        "C",
+        "70",
+        "79",
+        "2.0"
+       ],
+       [
+        "D",
+        "60",
+        "69",
+        "1.0"
+       ],
+       [
+        "F",
+        "0",
+        "59",
+        "0"
+       ]
+      ],
+      "cols": [
+       "Grade",
+       "From",
+       "To",
+       "Points"
+      ]
+     },
+     {
+      "type": "pair",
+      "label": "Weights",
+      "desc": "How the final grade is calculated.",
+      "origin": "TP",
+      "key": "gradebook.weights",
+      "a": {
+       "key": "gradebook.weights_a",
+       "label": "Quizzes and exams",
+       "default": "60 %"
+      },
+      "b": {
+       "key": "gradebook.weights_b",
+       "label": "Assignments",
+       "default": "40 %"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "certificate",
+  "group": "Learning tools",
+  "title": "Certificate",
+  "en": "Templates, signatures and verification.",
+  "ar": "الشهادات: القوالب، التوقيع، والتحقق من الشهادة.",
+  "icon": "award",
+  "sub": false,
+  "sections": [
+   {
+    "title": "Certificate",
+    "desc": "",
+    "fields": [
+     {
+      "type": "select",
+      "label": "Default Template",
+      "desc": "",
+      "origin": "TP",
+      "key": "certificate.default_template",
+      "default": "Noir Landscape",
+      "options": [
+       "Noir Landscape",
+       "Classic Portrait",
+       "Minimal Landscape",
+       "Custom (builder)"
+      ]
+     },
+     {
+      "type": "select",
+      "label": "Verification Page",
+      "desc": "Anyone can check a certificate ID here.",
+      "origin": "TP",
+      "key": "certificate.verification_page",
+      "default": "Certificate Verification",
+      "options": [
+       "Dashboard",
+       "Courses",
+       "Cart",
+       "Checkout",
+       "Student Registration",
+       "Instructor Registration",
+       "Terms and Conditions",
+       "Privacy Policy",
+       "Certificate Verification"
+      ]
+     },
+     {
+      "type": "uploads",
+      "label": "Signature",
+      "desc": "",
+      "origin": "TP",
+      "key": "certificate.signature",
+      "options": [
+       "Signature image"
+      ]
+     },
+     {
+      "type": "pair",
+      "label": "Signer",
+      "desc": "",
+      "origin": "TP",
+      "key": "certificate.signer",
+      "a": {
+       "key": "certificate.signer_a",
+       "label": "Name",
+       "default": "Layla Nasser"
+      },
+      "b": {
+       "key": "certificate.signer_b",
+       "label": "Title",
+       "default": "Academic Director"
+      }
+     },
+     {
+      "type": "toggle",
+      "label": "Show Certificate Section on Course Page",
+      "desc": "",
+      "origin": "TP",
+      "key": "certificate.show_certificate_section_on_course_page",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Email Certificate on Completion",
+      "desc": "",
+      "origin": "TP",
+      "key": "certificate.email_certificate_on_completion",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Send Certificate on WhatsApp",
+      "desc": "Send the certificate link through Waabek.",
+      "origin": "N",
+      "key": "certificate.send_certificate_on_whatsapp",
+      "default": false
+     },
+     {
+      "type": "text",
+      "label": "Certificate ID Format",
+      "desc": "",
+      "origin": "N",
+      "key": "certificate.certificate_id_format",
+      "default": "AT-{year}-{number}",
+      "mono": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "drip",
+  "group": "Learning tools",
+  "title": "Content Drip",
+  "en": "How locked content looks and how students are told when it opens.",
+  "ar": "المحتوى المجدول: شكل الدروس المقفولة وتنبيه الطالب لما تفتح.",
+  "icon": "calendar-days",
+  "sub": false,
+  "sections": [
+   {
+    "title": "Content Drip",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Enable Content Drip",
+      "desc": "",
+      "origin": "TP",
+      "key": "drip.enable_content_drip",
+      "default": true
+     },
+     {
+      "type": "seg",
+      "label": "Locked Lessons in Curriculum",
+      "desc": "",
+      "origin": "TP",
+      "key": "drip.locked_lessons_in_curriculum",
+      "default": "Show with lock",
+      "options": [
+       "Show with lock",
+       "Hide"
+      ]
+     },
+     {
+      "type": "checks",
+      "label": "Notify When Content Unlocks",
+      "desc": "",
+      "origin": "N",
+      "key": "drip.notify_when_content_unlocks",
+      "default": [
+       "Email",
+       "WhatsApp"
+      ],
+      "options": [
+       "Email",
+       "On-site",
+       "WhatsApp"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "live",
+  "group": "Learning tools",
+  "title": "Zoom & Meet",
+  "en": "Live classes with Zoom and Google Meet.",
+  "ar": "الحصص اللايف على Zoom وGoogle Meet.",
+  "icon": "video",
+  "sub": false,
+  "sections": [
+   {
+    "title": "Zoom",
+    "desc": "",
+    "fields": [
+     {
+      "type": "secret",
+      "label": "Account ID",
+      "desc": "",
+      "origin": "TP",
+      "key": "live.account_id",
+      "default": ""
+     },
+     {
+      "type": "secret",
+      "label": "Client ID",
+      "desc": "",
+      "origin": "TP",
+      "key": "live.client_id",
+      "default": ""
+     },
+     {
+      "type": "secret",
+      "label": "Client Secret",
+      "desc": "",
+      "origin": "TP",
+      "key": "live.client_secret",
+      "default": ""
+     },
+     {
+      "type": "grid",
+      "label": "Meeting Defaults",
+      "desc": "",
+      "origin": "TP",
+      "items": [
+       {
+        "key": "live.meeting_defaults_join_before_host",
+        "label": "Join before host",
+        "default": false
+       },
+       {
+        "key": "live.meeting_defaults_host_video_on",
+        "label": "Host video on",
+        "default": true
+       },
+       {
+        "key": "live.meeting_defaults_participants_video_on",
+        "label": "Participants video on",
+        "default": false
+       },
+       {
+        "key": "live.meeting_defaults_mute_on_entry",
+        "label": "Mute on entry",
+        "default": true
+       },
+       {
+        "key": "live.meeting_defaults_waiting_room",
+        "label": "Waiting room",
+        "default": true
+       },
+       {
+        "key": "live.meeting_defaults_record_to_cloud",
+        "label": "Record to cloud",
+        "default": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Google Meet",
+    "desc": "",
+    "fields": [
+     {
+      "type": "uploads",
+      "label": "OAuth Credentials (JSON)",
+      "desc": "",
+      "origin": "TP",
+      "key": "live.oauth_credentials_json",
+      "options": [
+       "Upload credentials file"
+      ]
+     },
+     {
+      "type": "status",
+      "label": "Connection",
+      "desc": "",
+      "origin": "TP",
+      "key": "live.connection",
+      "text": "Not connected. Upload the credentials file, then connect a Google account.",
+      "kind": "warn"
+     }
+    ]
+   },
+   {
+    "title": "Reminders",
+    "desc": "",
+    "fields": [
+     {
+      "type": "number",
+      "label": "Remind Students Before Class",
+      "desc": "",
+      "origin": "N",
+      "key": "live.remind_students_before_class",
+      "default": 30,
+      "unit": "minutes"
+     },
+     {
+      "type": "checks",
+      "label": "Reminder Channels",
+      "desc": "",
+      "origin": "N",
+      "key": "live.reminder_channels",
+      "default": [
+       "Email",
+       "WhatsApp"
+      ],
+      "options": [
+       "Email",
+       "On-site",
+       "WhatsApp",
+       "Push (app)"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "email",
+  "group": "Learning tools",
+  "title": "Email",
+  "en": "Sender details and which emails go out.",
+  "ar": "الإيميلات: بيانات المرسل وأي إيميلات تتبعت لمين.",
+  "icon": "mail",
+  "sub": false,
+  "sections": [
+   {
+    "title": "Sender",
+    "desc": "",
+    "fields": [
+     {
+      "type": "text",
+      "label": "From Name",
+      "desc": "",
+      "origin": "TP",
+      "key": "email.from_name",
+      "default": "Atelier Academy"
+     },
+     {
+      "type": "text",
+      "label": "From Address",
+      "desc": "",
+      "origin": "TP",
+      "key": "email.from_address",
+      "default": "hello@atelier.academy"
+     },
+     {
+      "type": "textarea",
+      "label": "Footer Text",
+      "desc": "",
+      "origin": "TP",
+      "key": "email.footer_text",
+      "default": "You receive this email because you have an account on Atelier Academy."
+     }
+    ]
+   },
+   {
+    "title": "Email to Students",
+    "desc": "",
+    "fields": [
+     {
+      "type": "grid",
+      "label": "Student Emails",
+      "desc": "",
+      "origin": "TP",
+      "items": [
+       {
+        "key": "email.student_emails_course_enrolled",
+        "label": "Course enrolled",
+        "default": true
+       },
+       {
+        "key": "email.student_emails_course_completed",
+        "label": "Course completed",
+        "default": true
+       },
+       {
+        "key": "email.student_emails_quiz_or_exam_completed",
+        "label": "Quiz or exam completed",
+        "default": true
+       },
+       {
+        "key": "email.student_emails_exam_graded_manual_review",
+        "label": "Exam graded (manual review)",
+        "default": true
+       },
+       {
+        "key": "email.student_emails_assignment_graded",
+        "label": "Assignment graded",
+        "default": true
+       },
+       {
+        "key": "email.student_emails_new_announcement",
+        "label": "New announcement",
+        "default": true
+       },
+       {
+        "key": "email.student_emails_question_answered",
+        "label": "Question answered",
+        "default": true
+       },
+       {
+        "key": "email.student_emails_removed_from_course",
+        "label": "Removed from course",
+        "default": true
+       },
+       {
+        "key": "email.student_emails_enrollment_expired",
+        "label": "Enrollment expired",
+        "default": true
+       },
+       {
+        "key": "email.student_emails_new_lesson_published",
+        "label": "New lesson published",
+        "default": false
+       },
+       {
+        "key": "email.student_emails_rate_the_course",
+        "label": "Rate the course",
+        "default": true
+       },
+       {
+        "key": "email.student_emails_certificate_issued",
+        "label": "Certificate issued",
+        "default": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Email to Instructors",
+    "desc": "",
+    "fields": [
+     {
+      "type": "grid",
+      "label": "Instructor Emails",
+      "desc": "",
+      "origin": "TP",
+      "items": [
+       {
+        "key": "email.instructor_emails_student_enrolled",
+        "label": "Student enrolled",
+        "default": true
+       },
+       {
+        "key": "email.instructor_emails_student_completed_course",
+        "label": "Student completed course",
+        "default": true
+       },
+       {
+        "key": "email.instructor_emails_student_completed_lesson",
+        "label": "Student completed lesson",
+        "default": false
+       },
+       {
+        "key": "email.instructor_emails_new_question_in_q_and_a",
+        "label": "New question in Q&A",
+        "default": true
+       },
+       {
+        "key": "email.instructor_emails_essay_waiting_for_grading",
+        "label": "Essay waiting for grading",
+        "default": true
+       },
+       {
+        "key": "email.instructor_emails_assignment_submitted",
+        "label": "Assignment submitted",
+        "default": true
+       },
+       {
+        "key": "email.instructor_emails_application_approved",
+        "label": "Application approved",
+        "default": true
+       },
+       {
+        "key": "email.instructor_emails_withdrawal_processed",
+        "label": "Withdrawal processed",
+        "default": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Email to Admin",
+    "desc": "",
+    "fields": [
+     {
+      "type": "grid",
+      "label": "Admin Emails",
+      "desc": "",
+      "origin": "TP",
+      "items": [
+       {
+        "key": "email.admin_emails_new_instructor_application",
+        "label": "New instructor application",
+        "default": true
+       },
+       {
+        "key": "email.admin_emails_course_submitted_for_review",
+        "label": "Course submitted for review",
+        "default": true
+       },
+       {
+        "key": "email.admin_emails_new_withdrawal_request",
+        "label": "New withdrawal request",
+        "default": true
+       },
+       {
+        "key": "email.admin_emails_new_order",
+        "label": "New order",
+        "default": true
+       },
+       {
+        "key": "email.admin_emails_question_reported_in_an_exam",
+        "label": "Question reported in an exam",
+        "default": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "notifications",
+  "group": "Learning tools",
+  "title": "Notifications",
+  "en": "On-site, push and WhatsApp notifications.",
+  "ar": "الإشعارات: داخل الموقع، على الموبايل، وعلى واتساب عن طريق Waabek.",
+  "icon": "bell",
+  "sub": false,
+  "sections": [
+   {
+    "title": "Channels",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "On-site Notifications",
+      "desc": "",
+      "origin": "TP",
+      "key": "notifications.on_site_notifications",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Browser Push Notifications",
+      "desc": "",
+      "origin": "TP",
+      "key": "notifications.browser_push_notifications",
+      "default": false
+     },
+     {
+      "type": "toggle",
+      "label": "WhatsApp Notifications (Waabek)",
+      "desc": "Uses the Waabek account from Login & OTP.",
+      "origin": "N",
+      "key": "notifications.whatsapp_notifications_waabek",
+      "default": true
+     }
+    ]
+   },
+   {
+    "title": "WhatsApp messages",
+    "desc": "",
+    "fields": [
+     {
+      "type": "grid",
+      "label": "Send on WhatsApp",
+      "desc": "",
+      "origin": "N",
+      "items": [
+       {
+        "key": "notifications.send_on_whatsapp_enrollment_confirmed",
+        "label": "Enrollment confirmed",
+        "default": true
+       },
+       {
+        "key": "notifications.send_on_whatsapp_payment_receipt",
+        "label": "Payment receipt",
+        "default": true
+       },
+       {
+        "key": "notifications.send_on_whatsapp_exam_result",
+        "label": "Exam result",
+        "default": true
+       },
+       {
+        "key": "notifications.send_on_whatsapp_assignment_graded",
+        "label": "Assignment graded",
+        "default": true
+       },
+       {
+        "key": "notifications.send_on_whatsapp_live_class_reminder",
+        "label": "Live class reminder",
+        "default": true
+       },
+       {
+        "key": "notifications.send_on_whatsapp_content_unlocked",
+        "label": "Content unlocked",
+        "default": false
+       },
+       {
+        "key": "notifications.send_on_whatsapp_certificate_issued",
+        "label": "Certificate issued",
+        "default": true
+       },
+       {
+        "key": "notifications.send_on_whatsapp_subscription_renewal_reminder",
+        "label": "Subscription renewal reminder",
+        "default": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "admin",
+  "group": "Suite",
+  "title": "Yalla Admin",
+  "en": "A full-screen admin that replaces the WordPress dashboard for all academy work.",
+  "ar": "داشبورد أدمن خاص بملء الشاشة بدل داشبورد ووردبريس، سايدبار مقسّم، أرقام مباشرة، وتنضيف كل زحمة ووردبريس.",
+  "icon": "layout-dashboard",
+  "sub": false,
+  "sections": [
+   {
+    "title": "Admin",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Use Yalla Admin",
+      "desc": "Courses, exams, students, orders and settings open in the Yalla admin instead of WordPress screens.",
+      "origin": "N",
+      "key": "admin.use_yalla_admin",
+      "default": true
+     },
+     {
+      "type": "checks",
+      "label": "Who Uses It",
+      "desc": "",
+      "origin": "N",
+      "key": "admin.who_uses_it",
+      "default": [
+       "Administrator",
+       "Shop manager",
+       "Instructor"
+      ],
+      "options": [
+       "Administrator",
+       "Editor",
+       "Shop manager",
+       "Instructor"
+      ]
+     },
+     {
+      "type": "toggle",
+      "label": "Open Yalla Admin After Sign-in",
+      "desc": "",
+      "origin": "N",
+      "key": "admin.open_yalla_admin_after_sign_in",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Keep Classic WordPress Reachable",
+      "desc": "A “Classic WordPress” link stays at the bottom of the menu for admins.",
+      "origin": "N",
+      "key": "admin.keep_classic_wordpress_reachable",
+      "default": true
+     },
+     {
+      "type": "seg",
+      "label": "Admin Theme",
+      "desc": "",
+      "origin": "N",
+      "key": "admin.admin_theme",
+      "default": "Dark",
+      "options": [
+       "Dark",
+       "Light",
+       "Auto"
+      ]
+     },
+     {
+      "type": "toggle",
+      "label": "Branded Admin Sign-in Page",
+      "desc": "Replaces wp-login.php with your logo and colours.",
+      "origin": "N",
+      "key": "admin.branded_admin_sign_in_page",
+      "default": true
+     }
+    ]
+   },
+   {
+    "title": "Clean up WordPress",
+    "desc": "",
+    "fields": [
+     {
+      "type": "grid",
+      "label": "Hide",
+      "desc": "",
+      "origin": "N",
+      "items": [
+       {
+        "key": "admin.hide_wordpress_news_and_welcome_panel",
+        "label": "WordPress news and welcome panel",
+        "default": true
+       },
+       {
+        "key": "admin.hide_update_notices_for_non_admins",
+        "label": "Update notices for non-admins",
+        "default": true
+       },
+       {
+        "key": "admin.hide_plugin_ads_and_promo_notices",
+        "label": "Plugin ads and promo notices",
+        "default": true
+       },
+       {
+        "key": "admin.hide_admin_bar_on_the_website_for_students",
+        "label": "Admin bar on the website for students",
+        "default": true
+       },
+       {
+        "key": "admin.hide_unused_menus_comments_tools",
+        "label": "Unused menus (Comments, Tools)",
+        "default": true
+       },
+       {
+        "key": "admin.hide_wordpress_logo_and_footer_text",
+        "label": "WordPress logo and footer text",
+        "default": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Home dashboard",
+    "desc": "Figures are live from Yalla LMS, WooCommerce, Waabek and Yallapp.",
+    "fields": [
+     {
+      "type": "grid",
+      "label": "Widgets",
+      "desc": "",
+      "origin": "N",
+      "items": [
+       {
+        "key": "admin.widgets_revenue",
+        "label": "Revenue",
+        "default": true
+       },
+       {
+        "key": "admin.widgets_new_enrolments",
+        "label": "New enrolments",
+        "default": true
+       },
+       {
+        "key": "admin.widgets_active_students",
+        "label": "Active students",
+        "default": true
+       },
+       {
+        "key": "admin.widgets_exam_pass_rate",
+        "label": "Exam pass rate",
+        "default": true
+       },
+       {
+        "key": "admin.widgets_waiting_for_grading",
+        "label": "Waiting for grading",
+        "default": true
+       },
+       {
+        "key": "admin.widgets_needs_your_attention",
+        "label": "Needs your attention",
+        "default": true
+       },
+       {
+        "key": "admin.widgets_revenue_and_enrolments_chart",
+        "label": "Revenue and enrolments chart",
+        "default": true
+       },
+       {
+        "key": "admin.widgets_recent_orders",
+        "label": "Recent orders",
+        "default": true
+       },
+       {
+        "key": "admin.widgets_top_courses",
+        "label": "Top courses",
+        "default": true
+       },
+       {
+        "key": "admin.widgets_today_live_classes_deadlines",
+        "label": "Today (live classes, deadlines)",
+        "default": true
+       },
+       {
+        "key": "admin.widgets_whatsapp_codes_and_app_users",
+        "label": "WhatsApp codes and app users",
+        "default": true
+       },
+       {
+        "key": "admin.widgets_seo_to_fix",
+        "label": "SEO to fix",
+        "default": false
+       }
+      ]
+     },
+     {
+      "type": "order",
+      "label": "Menu Groups",
+      "desc": "",
+      "origin": "N",
+      "key": "admin.menu_groups",
+      "rows": [
+       "Dashboard and Reports",
+       "Learning",
+       "People",
+       "Store",
+       "Site",
+       "System"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "theme",
+  "group": "Suite",
+  "title": "Theme & Store",
+  "en": "The Yalla theme, its pages and full WooCommerce support.",
+  "ar": "ثيم Yalla: كل صفحات الموقع، ودعم كامل لووكومرس (المتجر، المنتج، السلة، الدفع، حسابي)، ولغتين عربي وإنجليزي.",
+  "icon": "palette",
+  "sub": false,
+  "sections": [
+   {
+    "title": "Theme",
+    "desc": "",
+    "fields": [
+     {
+      "type": "status",
+      "label": "Yalla Theme",
+      "desc": "",
+      "origin": "N",
+      "key": "theme.yalla_theme",
+      "text": "Yalla Theme 1.0 is active. Yalla LMS pages use the theme’s header, footer and colours.",
+      "kind": "ok"
+     },
+     {
+      "type": "seg",
+      "label": "Header Style",
+      "desc": "",
+      "origin": "N",
+      "key": "theme.header_style",
+      "default": "Floating glass",
+      "options": [
+       "Floating glass",
+       "Solid",
+       "Over the hero"
+      ]
+     },
+     {
+      "type": "toggle",
+      "label": "Sticky Header",
+      "desc": "",
+      "origin": "N",
+      "key": "theme.sticky_header",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Language Switcher in Header",
+      "desc": "",
+      "origin": "N",
+      "key": "theme.language_switcher_in_header",
+      "default": true
+     },
+     {
+      "type": "order",
+      "label": "Home Page Sections",
+      "desc": "",
+      "origin": "N",
+      "key": "theme.home_page_sections",
+      "rows": [
+       "Hero with stats",
+       "Learning paths",
+       "Popular courses",
+       "Why us (exams, certificates, live, protection, app)",
+       "From the shop",
+       "Testimonials",
+       "Journal",
+       "App download",
+       "Newsletter"
+      ]
+     },
+     {
+      "type": "checks",
+      "label": "Page Builders",
+      "desc": "",
+      "origin": "N",
+      "key": "theme.page_builders",
+      "default": [
+       "Gutenberg",
+       "Elementor"
+      ],
+      "options": [
+       "Gutenberg",
+       "Elementor"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "WooCommerce",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Use Yalla Templates for WooCommerce",
+      "desc": "Shop, product, cart, checkout and My Account match the theme.",
+      "origin": "N",
+      "key": "theme.use_yalla_templates_for_woocommerce",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Courses and Products in One Cart",
+      "desc": "Students buy a course and a physical kit in one checkout.",
+      "origin": "N",
+      "key": "theme.courses_and_products_in_one_cart",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "“Better Together” Offers",
+      "desc": "Suggest a course on a product page and a product on a course page.",
+      "origin": "N",
+      "key": "theme.better_together_offers",
+      "default": true
+     },
+     {
+      "type": "seg",
+      "label": "Mini Cart",
+      "desc": "",
+      "origin": "N",
+      "key": "theme.mini_cart",
+      "default": "Drawer",
+      "options": [
+       "Drawer",
+       "Dropdown",
+       "Cart page only"
+      ]
+     },
+     {
+      "type": "checks",
+      "label": "Checkout Fields",
+      "desc": "",
+      "origin": "N",
+      "key": "theme.checkout_fields",
+      "default": [
+       "Name",
+       "Email",
+       "Phone",
+       "Country",
+       "Address",
+       "City"
+      ],
+      "options": [
+       "Name",
+       "Email",
+       "Phone",
+       "Country",
+       "Address",
+       "City",
+       "Postcode",
+       "Company"
+      ]
+     },
+     {
+      "type": "toggle",
+      "label": "Cash on Delivery for Physical Products",
+      "desc": "",
+      "origin": "N",
+      "key": "theme.cash_on_delivery_for_physical_products",
+      "default": true
+     }
+    ]
+   },
+   {
+    "title": "Prices and currency",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Show a Second Currency Beside Prices",
+      "desc": "For example EGP with the USD amount, from one exchange rate.",
+      "origin": "N",
+      "key": "theme.show_a_second_currency_beside_prices",
+      "default": false
+     },
+     {
+      "type": "number",
+      "label": "Exchange Rate",
+      "desc": "",
+      "origin": "N",
+      "key": "theme.exchange_rate",
+      "default": 49,
+      "unit": "EGP per USD"
+     }
+    ]
+   },
+   {
+    "title": "Languages",
+    "desc": "",
+    "fields": [
+     {
+      "type": "checks",
+      "label": "Site Languages",
+      "desc": "",
+      "origin": "N",
+      "key": "theme.site_languages",
+      "default": [
+       "English",
+       "Arabic"
+      ],
+      "options": [
+       "English",
+       "Arabic",
+       "Turkish",
+       "French"
+      ]
+     },
+     {
+      "type": "toggle",
+      "label": "Arabic Uses Right-to-left Layout",
+      "desc": "",
+      "origin": "N",
+      "key": "theme.arabic_uses_right_to_left_layout",
+      "default": true
+     },
+     {
+      "type": "checks",
+      "label": "Translation Plugins",
+      "desc": "",
+      "origin": "N",
+      "key": "theme.translation_plugins",
+      "default": [
+       "WPML",
+       "Polylang"
+      ],
+      "options": [
+       "WPML",
+       "Polylang",
+       "TranslatePress"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "login",
+  "group": "Accounts & apps",
+  "title": "Login & Registration",
+  "en": "The Yalla LMS sign-in and sign-up page, the four sign-in methods and WhatsApp codes through Waabek.",
+  "ar": "صفحة الدخول والتسجيل الخاصة بالبلاجين وبتشتغل إجباري مع التامبلت إلا لو قفلتها. 4 طرق: إيميل وباسورد، إيميل وكود، رقم وباسورد، رقم وكود واتساب عن طريق Waabek.",
+  "icon": "key-round",
+  "sub": false,
+  "sections": [
+   {
+    "title": "Login page",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Use the Yalla LMS Login and Registration Page",
+      "desc": "On by default. Replaces the WordPress and theme login everywhere. Turn off to use your own.",
+      "origin": "N",
+      "key": "login.use_the_yalla_lms_login_and_registration_page",
+      "default": true
+     },
+     {
+      "type": "select",
+      "label": "Login Page",
+      "desc": "",
+      "origin": "N",
+      "key": "login.login_page",
+      "default": "Sign in",
+      "options": [
+       "Sign in",
+       "Dashboard",
+       "Student Registration"
+      ]
+     },
+     {
+      "type": "seg",
+      "label": "Who Must Sign In",
+      "desc": "",
+      "origin": "N",
+      "key": "login.who_must_sign_in",
+      "default": "Course content only",
+      "options": [
+       "Whole site",
+       "Course content only",
+       "Nobody"
+      ]
+     },
+     {
+      "type": "select",
+      "label": "After Sign-in Go To",
+      "desc": "",
+      "origin": "N",
+      "key": "login.after_sign_in_go_to",
+      "default": "Dashboard",
+      "options": [
+       "Dashboard",
+       "Last visited page",
+       "Courses"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sign-in methods",
+    "desc": "Students pick Email or Phone, then Password or Code. Turn off any combination you don’t want.",
+    "fields": [
+     {
+      "type": "grid",
+      "label": "Allowed Methods",
+      "desc": "",
+      "origin": "N",
+      "items": [
+       {
+        "key": "login.allowed_methods_email_password",
+        "label": "Email + password",
+        "default": true
+       },
+       {
+        "key": "login.allowed_methods_email_code_sent_by_email",
+        "label": "Email + code (sent by email)",
+        "default": true
+       },
+       {
+        "key": "login.allowed_methods_phone_password",
+        "label": "Phone + password",
+        "default": true
+       },
+       {
+        "key": "login.allowed_methods_phone_code_sent_on_whatsapp",
+        "label": "Phone + code (sent on WhatsApp)",
+        "default": true
+       }
+      ]
+     },
+     {
+      "type": "select",
+      "label": "Method Shown First",
+      "desc": "",
+      "origin": "N",
+      "key": "login.method_shown_first",
+      "default": "Phone + code",
+      "options": [
+       "Email + password",
+       "Email + code",
+       "Phone + password",
+       "Phone + code"
+      ]
+     },
+     {
+      "type": "toggle",
+      "label": "Remember Me",
+      "desc": "Keep students signed in for 30 days on their device.",
+      "origin": "N",
+      "key": "login.remember_me",
+      "default": true
+     }
+    ]
+   },
+   {
+    "title": "Registration",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Allow Registration",
+      "desc": "",
+      "origin": "T",
+      "key": "login.allow_registration",
+      "default": true
+     },
+     {
+      "type": "checks",
+      "label": "Fields on the Sign-up Form",
+      "desc": "",
+      "origin": "N",
+      "key": "login.fields_on_the_sign_up_form",
+      "default": [
+       "Full name",
+       "Email",
+       "Phone",
+       "Password"
+      ],
+      "options": [
+       "Full name",
+       "Email",
+       "Phone",
+       "Password",
+       "Country",
+       "City",
+       "Date of birth",
+       "Job title"
+      ]
+     },
+     {
+      "type": "checks",
+      "label": "Required Fields",
+      "desc": "",
+      "origin": "N",
+      "key": "login.required_fields",
+      "default": [
+       "Full name",
+       "Phone"
+      ],
+      "options": [
+       "Full name",
+       "Email",
+       "Phone",
+       "Password",
+       "Country",
+       "City"
+      ]
+     },
+     {
+      "type": "checks",
+      "label": "Verify on Sign-up",
+      "desc": "The account is active only after the code is entered.",
+      "origin": "N",
+      "key": "login.verify_on_sign_up",
+      "default": [
+       "Phone (WhatsApp code)"
+      ],
+      "options": [
+       "Email (email code)",
+       "Phone (WhatsApp code)"
+      ]
+     },
+     {
+      "type": "toggle",
+      "label": "One Account per Phone Number",
+      "desc": "",
+      "origin": "N",
+      "key": "login.one_account_per_phone_number",
+      "default": true
+     }
+    ]
+   },
+   {
+    "title": "WhatsApp codes — Waabek",
+    "desc": "Codes are generated and sent by waabek.com: 6 digits, valid 10 minutes, single use, 5 attempts.",
+    "fields": [
+     {
+      "type": "secret",
+      "label": "Waabek API Key",
+      "desc": "From waabek.com › API keys. The key needs the “otp” permission.",
+      "origin": "N",
+      "key": "login.waabek_api_key",
+      "default": "wbk_live_••••••••••••3f9a"
+     },
+     {
+      "type": "status",
+      "label": "Connection",
+      "desc": "",
+      "origin": "N",
+      "key": "login.connection",
+      "text": "Connected to Waabek. Last code sent 2 minutes ago.",
+      "kind": "ok"
+     },
+     {
+      "type": "checks",
+      "label": "Also Ask for a Code Before",
+      "desc": "",
+      "origin": "N",
+      "key": "login.also_ask_for_a_code_before",
+      "default": [
+       "Password reset",
+       "Proctored exams"
+      ],
+      "options": [
+       "Password reset",
+       "Checkout",
+       "Proctored exams",
+       "Instructor withdrawals",
+       "Changing phone or email"
+      ]
+     },
+     {
+      "type": "select",
+      "label": "Default Country Code",
+      "desc": "",
+      "origin": "N",
+      "key": "login.default_country_code",
+      "default": "+20 Egypt",
+      "options": [
+       "+20 Egypt",
+       "+966 Saudi Arabia",
+       "+971 UAE",
+       "+965 Kuwait",
+       "+974 Qatar",
+       "+90 Türkiye",
+       "+962 Jordan"
+      ]
+     },
+     {
+      "type": "number",
+      "label": "Resend Wait",
+      "desc": "",
+      "origin": "N",
+      "key": "login.resend_wait",
+      "default": 60,
+      "unit": "seconds"
+     },
+     {
+      "type": "number",
+      "label": "Codes per Number per Hour",
+      "desc": "Protects your Waabek quota from abuse.",
+      "origin": "N",
+      "key": "login.codes_per_number_per_hour",
+      "default": 5
+     },
+     {
+      "type": "seg",
+      "label": "If WhatsApp Fails",
+      "desc": "",
+      "origin": "N",
+      "key": "login.if_whatsapp_fails",
+      "default": "Send code by email",
+      "options": [
+       "Send code by email",
+       "Show an error"
+      ]
+     },
+     {
+      "type": "seg",
+      "label": "Who Makes the Code",
+      "desc": "Waabek’s standard message, or your own text such as “{code} is your Atelier sign-in code”.",
+      "origin": "N",
+      "key": "login.who_makes_the_code",
+      "default": "Waabek creates and checks it",
+      "options": [
+       "Waabek creates and checks it",
+       "The site creates it, custom text"
+      ]
+     },
+     {
+      "type": "select",
+      "label": "Sending Number",
+      "desc": "",
+      "origin": "N",
+      "key": "login.sending_number",
+      "default": "Automatic",
+      "options": [
+       "Automatic",
+       "+20 10 •••• 210",
+       "+20 11 •••• 877"
+      ]
+     },
+     {
+      "type": "text",
+      "label": "API Address",
+      "desc": "Change only for a white-label Waabek domain.",
+      "origin": "N",
+      "key": "login.api_address",
+      "default": "https://waabek.com/api/v1",
+      "mono": true
+     },
+     {
+      "type": "number",
+      "label": "Lock After Wrong Codes",
+      "desc": "",
+      "origin": "N",
+      "key": "login.lock_after_wrong_codes",
+      "default": 15,
+      "unit": "minutes"
+     },
+     {
+      "type": "number",
+      "label": "Requests per IP per Hour",
+      "desc": "",
+      "origin": "N",
+      "key": "login.requests_per_ip_per_hour",
+      "default": 20
+     }
+    ]
+   },
+   {
+    "title": "WordPress sign-in and migration",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Also Protect wp-login.php",
+      "desc": "Admins keep their password plus a code by email.",
+      "origin": "N",
+      "key": "login.also_protect_wp_login_php",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Import Digits Users",
+      "desc": "Students who used Digits keep signing in with the same phone number.",
+      "origin": "N",
+      "key": "login.import_digits_users",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Cloudflare Turnstile",
+      "desc": "Bot check on sign-in and sign-up.",
+      "origin": "N",
+      "key": "login.cloudflare_turnstile",
+      "default": false
+     },
+     {
+      "type": "status",
+      "label": "Failure Log",
+      "desc": "",
+      "origin": "N",
+      "key": "login.failure_log",
+      "text": "7 failures in the last 24 hours, each with the provider’s response and a plain-English explanation. Codes and keys are never logged.",
+      "kind": "ok"
+     }
+    ]
+   },
+   {
+    "title": "Email codes",
+    "desc": "",
+    "fields": [
+     {
+      "type": "number",
+      "label": "Code Length",
+      "desc": "",
+      "origin": "N",
+      "key": "login.code_length",
+      "default": 6,
+      "unit": "digits"
+     },
+     {
+      "type": "number",
+      "label": "Code Valid For",
+      "desc": "",
+      "origin": "N",
+      "key": "login.code_valid_for",
+      "default": 10,
+      "unit": "minutes"
+     }
+    ]
+   },
+   {
+    "title": "Social login",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Google",
+      "desc": "",
+      "origin": "TP",
+      "key": "login.google",
+      "default": true
+     },
+     {
+      "type": "secret",
+      "label": "Google Client ID",
+      "desc": "",
+      "origin": "TP",
+      "key": "login.google_client_id",
+      "default": ""
+     },
+     {
+      "type": "toggle",
+      "label": "Facebook",
+      "desc": "",
+      "origin": "TP",
+      "key": "login.facebook",
+      "default": false
+     },
+     {
+      "type": "secret",
+      "label": "Facebook App ID",
+      "desc": "",
+      "origin": "TP",
+      "key": "login.facebook_app_id",
+      "default": ""
+     },
+     {
+      "type": "toggle",
+      "label": "Apple",
+      "desc": "Needed if the Yallapp iPhone app offers other social logins.",
+      "origin": "N",
+      "key": "login.apple",
+      "default": false
+     }
+    ]
+   },
+   {
+    "title": "Security",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Two-step Login for Admins and Instructors",
+      "desc": "Ask for a WhatsApp code after the password.",
+      "origin": "N",
+      "key": "login.two_step_login_for_admins_and_instructors",
+      "default": true
+     },
+     {
+      "type": "number",
+      "label": "Lock After Failed Attempts",
+      "desc": "",
+      "origin": "N",
+      "key": "login.lock_after_failed_attempts",
+      "default": 5,
+      "unit": "attempts"
+     },
+     {
+      "type": "toggle",
+      "label": "reCAPTCHA on Sign-in, Sign-up and Exams",
+      "desc": "",
+      "origin": "QM",
+      "key": "login.recaptcha_on_sign_in_sign_up_and_exams",
+      "default": false
+     },
+     {
+      "type": "pair",
+      "label": "reCAPTCHA Keys",
+      "desc": "",
+      "origin": "QM",
+      "key": "login.recaptcha_keys",
+      "a": {
+       "key": "login.recaptcha_keys_a",
+       "label": "Site key",
+       "default": ""
+      },
+      "b": {
+       "key": "login.recaptcha_keys_b",
+       "label": "Secret key",
+       "default": ""
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "account",
+  "group": "Accounts & apps",
+  "title": "Account Pages",
+  "en": "What students can manage in their account.",
+  "ar": "صفحات الحساب : البيانات الشخصية، الدخول والأمان، الأجهزة، الخصوصية، وحذف الحساب.",
+  "icon": "user",
+  "sub": false,
+  "sections": [
+   {
+    "title": "Pages",
+    "desc": "",
+    "fields": [
+     {
+      "type": "grid",
+      "label": "Account Sections",
+      "desc": "",
+      "origin": "N",
+      "items": [
+       {
+        "key": "account.account_sections_personal_info",
+        "label": "Personal info",
+        "default": true
+       },
+       {
+        "key": "account.account_sections_login_and_security",
+        "label": "Login & security",
+        "default": true
+       },
+       {
+        "key": "account.account_sections_devices_and_activity",
+        "label": "Devices & activity",
+        "default": true
+       },
+       {
+        "key": "account.account_sections_privacy_and_data",
+        "label": "Privacy & data",
+        "default": true
+       },
+       {
+        "key": "account.account_sections_delete_account",
+        "label": "Delete account",
+        "default": true
+       },
+       {
+        "key": "account.account_sections_orders_and_invoices",
+        "label": "Orders and invoices",
+        "default": true
+       },
+       {
+        "key": "account.account_sections_certificates",
+        "label": "Certificates",
+        "default": true
+       },
+       {
+        "key": "account.account_sections_notifications_preferences",
+        "label": "Notifications preferences",
+        "default": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Login & security",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Students Can Change Phone and Email",
+      "desc": "A code is sent to the new phone or email first.",
+      "origin": "N",
+      "key": "account.students_can_change_phone_and_email",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Students Can Turn On Two-step Login",
+      "desc": "",
+      "origin": "N",
+      "key": "account.students_can_turn_on_two_step_login",
+      "default": true
+     }
+    ]
+   },
+   {
+    "title": "Devices & activity",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Show Signed-in Devices",
+      "desc": "Device, browser, city and last active time, with “Sign out” per device.",
+      "origin": "N",
+      "key": "account.show_signed_in_devices",
+      "default": true
+     },
+     {
+      "type": "number",
+      "label": "Keep Activity History",
+      "desc": "",
+      "origin": "N",
+      "key": "account.keep_activity_history",
+      "default": 90,
+      "unit": "days"
+     }
+    ]
+   },
+   {
+    "title": "Privacy & data",
+    "desc": "",
+    "fields": [
+     {
+      "type": "toggle",
+      "label": "Download My Data",
+      "desc": "Students get a file with their profile, progress, results and orders.",
+      "origin": "N",
+      "key": "account.download_my_data",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Marketing Messages Opt-out",
+      "desc": "Covers email and WhatsApp.",
+      "origin": "N",
+      "key": "account.marketing_messages_opt_out",
+      "default": true
+     }
+    ]
+   },
+   {
+    "title": "Delete account",
+    "desc": "",
+    "fields": [
+     {
+      "type": "number",
+      "label": "Waiting Period Before Deletion",
+      "desc": "The student can cancel during this time.",
+      "origin": "N",
+      "key": "account.waiting_period_before_deletion",
+      "default": 14,
+      "unit": "days"
+     },
+     {
+      "type": "checks",
+      "label": "Confirm Deletion With",
+      "desc": "",
+      "origin": "N",
+      "key": "account.confirm_deletion_with",
+      "default": [
+       "WhatsApp code"
+      ],
+      "options": [
+       "Password",
+       "Email code",
+       "WhatsApp code"
+      ]
+     },
+     {
+      "type": "select",
+      "label": "Public Delete-account Page",
+      "desc": "Required by Google Play and Apple for the Yallapp apps; works without signing in.",
+      "origin": "N",
+      "key": "account.public_delete_account_page",
+      "default": "Delete Account (public)",
+      "options": [
+       "Delete Account (public)",
+       "Create new page"
+      ]
+     },
+     {
+      "type": "seg",
+      "label": "Orders and Certificates After Deletion",
+      "desc": "",
+      "origin": "N",
+      "key": "account.orders_and_certificates_after_deletion",
+      "default": "Keep anonymised",
+      "options": [
+       "Keep anonymised",
+       "Delete"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "yallapp",
+  "group": "Accounts & apps",
+  "title": "Mobile App (Yallapp)",
+  "en": "Yalla LMS exposes everything through one integration API; the Yallapp plugin reads it to build the Android and iOS apps.",
+  "ar": "Yalla LMS بيجهّز كل حاجة في API واحد ثابت، وبلاجين Yallapp بياخد منه كل حاجة بسهولة وسرعة علشان يعمل تطبيق أندرويد وآيفون.",
+  "icon": "smartphone",
+  "sub": false,
+  "sections": [
+   {
+    "title": "Connection",
+    "desc": "",
+    "fields": [
+     {
+      "type": "status",
+      "label": "Yallapp",
+      "desc": "",
+      "origin": "N",
+      "key": "yallapp.yallapp",
+      "text": "Yallapp plugin found. Yalla LMS integration API 1.0 is available to it.",
+      "kind": "ok"
+     },
+     {
+      "type": "toggle",
+      "label": "Allow Yallapp to Connect",
+      "desc": "",
+      "origin": "N",
+      "key": "yallapp.allow_yallapp_to_connect",
+      "default": true
+     },
+     {
+      "type": "note",
+      "label": "How it works",
+      "desc": "Yalla LMS publishes a versioned integration API (PHP and REST). The Yallapp plugin reads courses, lessons, exams, progress, sign-in and protection settings through it, so the app always matches the website.",
+      "origin": "N",
+      "key": "yallapp.how_it_works"
+     }
+    ]
+   },
+   {
+    "title": "Shared with the app",
+    "desc": "",
+    "fields": [
+     {
+      "type": "grid",
+      "label": "Content the App Can Read",
+      "desc": "",
+      "origin": "N",
+      "items": [
+       {
+        "key": "yallapp.content_the_app_can_read_course_catalog_categories_and_bundl",
+        "label": "Course catalog, categories and bundles",
+        "default": true
+       },
+       {
+        "key": "yallapp.content_the_app_can_read_curriculum_lessons_and_attachments",
+        "label": "Curriculum, lessons and attachments",
+        "default": true
+       },
+       {
+        "key": "yallapp.content_the_app_can_read_video_with_watermark",
+        "label": "Video with watermark",
+        "default": true
+       },
+       {
+        "key": "yallapp.content_the_app_can_read_exams_with_all_question_types",
+        "label": "Exams with all question types",
+        "default": true
+       },
+       {
+        "key": "yallapp.content_the_app_can_read_assignments",
+        "label": "Assignments",
+        "default": true
+       },
+       {
+        "key": "yallapp.content_the_app_can_read_progress_completion_and_certificate",
+        "label": "Progress, completion and certificates",
+        "default": true
+       },
+       {
+        "key": "yallapp.content_the_app_can_read_live_classes_zoom_and_meet",
+        "label": "Live classes (Zoom and Meet)",
+        "default": true
+       },
+       {
+        "key": "yallapp.content_the_app_can_read_announcements_and_notifications",
+        "label": "Announcements and notifications",
+        "default": true
+       },
+       {
+        "key": "yallapp.content_the_app_can_read_wishlist_reviews_and_q_and_a",
+        "label": "Wishlist, reviews and Q&A",
+        "default": true
+       },
+       {
+        "key": "yallapp.content_the_app_can_read_orders_and_subscriptions",
+        "label": "Orders and subscriptions",
+        "default": true
+       },
+       {
+        "key": "yallapp.content_the_app_can_read_sign_in_methods_and_whatsapp_codes",
+        "label": "Sign-in methods and WhatsApp codes",
+        "default": true
+       },
+       {
+        "key": "yallapp.content_the_app_can_read_brand_colors_logo_and_fonts",
+        "label": "Brand colors, logo and fonts",
+        "default": true
+       }
+      ]
+     },
+     {
+      "type": "seg",
+      "label": "Exams With Question Types the App Can’t Show Yet",
+      "desc": "",
+      "origin": "N",
+      "key": "yallapp.exams_with_question_types_the_app_can_t_show_yet",
+      "default": "Open in the browser",
+      "options": [
+       "Open in the browser",
+       "Hide in the app"
+      ]
+     },
+     {
+      "type": "seg",
+      "label": "Buying From the App",
+      "desc": "",
+      "origin": "N",
+      "key": "yallapp.buying_from_the_app",
+      "default": "Open website checkout",
+      "options": [
+       "Open website checkout",
+       "Don’t sell in the app"
+      ]
+     },
+     {
+      "type": "toggle",
+      "label": "Send Announcements as App Push Notifications",
+      "desc": "",
+      "origin": "N",
+      "key": "yallapp.send_announcements_as_app_push_notifications",
+      "default": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "integrations",
+  "group": "Accounts & apps",
+  "title": "Integrations",
+  "en": "Email marketing, automation, gamification and add-on plugins.",
+  "ar": "التكاملات: التسويق بالإيميل، الأتمتة، النقاط، والإضافات.",
+  "icon": "plug",
+  "sub": false,
+  "sections": [
+   {
+    "title": "Connected services",
+    "desc": "",
+    "fields": [
+     {
+      "type": "gateways",
+      "label": "",
+      "desc": "",
+      "origin": "QM",
+      "key": "integrations.gateways",
+      "items": [
+       {
+        "key": "integrations.mailchimp",
+        "name": "Mailchimp",
+        "desc": "Add students and exam takers to a list.",
+        "enabled": false,
+        "fields": [
+         {
+          "key": "integrations.mailchimp.api_key",
+          "label": "API key",
+          "secret": true
+         },
+         {
+          "key": "integrations.mailchimp.audience",
+          "label": "Audience",
+          "secret": true
+         }
+        ]
+       },
+       {
+        "key": "integrations.zapier_and_webhooks",
+        "name": "Zapier and Webhooks",
+        "desc": "Send enrollments, results and orders to any URL.",
+        "enabled": true,
+        "fields": [
+         {
+          "key": "integrations.zapier_and_webhooks.webhook_url",
+          "label": "Webhook URL",
+          "secret": true
+         }
+        ]
+       },
+       {
+        "key": "integrations.google_sheets",
+        "name": "Google Sheets",
+        "desc": "Write exam results to a spreadsheet.",
+        "enabled": false,
+        "fields": [
+         {
+          "key": "integrations.google_sheets.client_id",
+          "label": "Client ID",
+          "secret": true
+         },
+         {
+          "key": "integrations.google_sheets.client_secret",
+          "label": "Client secret",
+          "secret": true
+         }
+        ]
+       },
+       {
+        "key": "integrations.slack",
+        "name": "Slack",
+        "desc": "Post results and orders to a channel.",
+        "enabled": false,
+        "fields": [
+         {
+          "key": "integrations.slack.channel",
+          "label": "Channel",
+          "secret": true
+         }
+        ]
+       },
+       {
+        "key": "integrations.activecampaign",
+        "name": "ActiveCampaign",
+        "desc": "Create contacts or start automations.",
+        "enabled": false,
+        "fields": [
+         {
+          "key": "integrations.activecampaign.api_url",
+          "label": "API URL",
+          "secret": true
+         },
+         {
+          "key": "integrations.activecampaign.api_key",
+          "label": "API key",
+          "secret": true
+         }
+        ]
+       },
+       {
+        "key": "integrations.ai_question_generator",
+        "name": "AI question generator",
+        "desc": "Generate questions and course outlines.",
+        "enabled": true,
+        "fields": [
+         {
+          "key": "integrations.ai_question_generator.provider_openai_gemini_deepseek",
+          "label": "Provider (OpenAI, Gemini, DeepSeek)",
+          "secret": true
+         },
+         {
+          "key": "integrations.ai_question_generator.api_key",
+          "label": "API key",
+          "secret": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "WordPress plugins",
+    "desc": "",
+    "fields": [
+     {
+      "type": "grid",
+      "label": "Enable Compatibility",
+      "desc": "",
+      "origin": "TP",
+      "items": [
+       {
+        "key": "integrations.enable_compatibility_buddypress_groups",
+        "label": "BuddyPress groups",
+        "default": false
+       },
+       {
+        "key": "integrations.enable_compatibility_h5p_interactive_content",
+        "label": "H5P interactive content",
+        "default": true
+       },
+       {
+        "key": "integrations.enable_compatibility_google_classroom_import",
+        "label": "Google Classroom import",
+        "default": false
+       },
+       {
+        "key": "integrations.enable_compatibility_gamipress_points",
+        "label": "GamiPress points",
+        "default": false
+       },
+       {
+        "key": "integrations.enable_compatibility_mycred_points",
+        "label": "myCred points",
+        "default": false
+       },
+       {
+        "key": "integrations.enable_compatibility_paid_memberships_pro",
+        "label": "Paid Memberships Pro",
+        "default": false
+       },
+       {
+        "key": "integrations.enable_compatibility_restrict_content_pro",
+        "label": "Restrict Content Pro",
+        "default": false
+       },
+       {
+        "key": "integrations.enable_compatibility_wpml_weglot",
+        "label": "WPML / Weglot",
+        "default": true
+       },
+       {
+        "key": "integrations.enable_compatibility_elementor_widgets",
+        "label": "Elementor widgets",
+        "default": true
+       },
+       {
+        "key": "integrations.enable_compatibility_gutenberg_blocks",
+        "label": "Gutenberg blocks",
+        "default": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "consents",
+  "group": "Accounts & apps",
+  "title": "Legal Consents",
+  "en": "Consent checkboxes on login, registration and checkout.",
+  "ar": "الموافقات القانونية اللي بتظهر في التسجيل والدفع.",
+  "icon": "shield-check",
+  "sub": false,
+  "sections": [
+   {
+    "title": "Consents",
+    "desc": "",
+    "fields": [
+     {
+      "type": "table",
+      "label": "Consent List",
+      "desc": "",
+      "origin": "T",
+      "key": "consents.consent_list",
+      "rows": [
+       [
+        "Terms of service",
+        "Registration, Checkout",
+        "Mandatory checkbox",
+        "On"
+       ],
+       [
+        "Marketing on WhatsApp",
+        "Registration",
+        "Optional checkbox",
+        "On"
+       ],
+       [
+        "Exam rules",
+        "Enrollment",
+        "Display text only",
+        "Off"
+       ]
+      ],
+      "cols": [
+       "Title",
+       "Shown on",
+       "Method",
+       "Status"
+      ]
+     },
+     {
+      "type": "note",
+      "label": "Logs",
+      "desc": "Every acceptance is stored per user and shown in the Users list as “Consent Logs”.",
+      "origin": "T",
+      "key": "consents.logs"
+     }
+    ]
+   }
+  ]
+ }
+]

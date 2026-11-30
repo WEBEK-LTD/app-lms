@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="academy.css"><style>
+.top{padding-bottom:50px}
+.crumb{font-size:14px;color:var(--on-panel-mut);margin:16px 0 22px}.crumb b{color:#fff;font-weight:600}
+.ttl{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.ttl p{color:var(--on-panel-mut);font-size:17px;max-width:520px;margin-top:18px}
+.srch{display:flex;align-items:center;gap:12px;background:#fff;border-radius:999px;padding:6px 6px 6px 22px;width:480px;color:var(--mut);font-size:15px}
+.srch span{flex:1}
+.cats{display:flex;gap:8px;margin-top:34px;padding-top:26px;border-top:1px solid var(--panel-line);flex-wrap:wrap}
+.cats span{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--panel-line);font-size:14px;font-weight:600;color:var(--on-panel-mut)}
+.cats span em{font-style:normal;font-size:12px;opacity:.7}
+.cats .on{background:#fff;color:var(--ink);border-color:#fff}
+.lay{display:grid;grid-template-columns:280px 1fr;gap:34px;margin-top:44px}
+.side{align-self:start}
+.fg{padding:22px 0;border-bottom:1px solid var(--line)}
+.fg:first-child{padding-top:0}
+.fg h5{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin-bottom:14px}
+.opt{display:flex;align-items:center;gap:11px;padding:6px 0;font-size:14px;color:var(--ink-2)}
+.opt .b{width:18px;height:18px;border-radius:5px;border:1.5px solid #c9d2cf;flex:none;display:grid;place-items:center}
+.opt .b.r{border-radius:50%}
+.opt.on .b{background:var(--panel);border-color:var(--panel);color:#fff}
+.opt.on .b.r{background:#fff;border:6px solid var(--panel)}
+.opt em{margin-left:auto;font-style:normal;font-size:12.5px;color:var(--mut)}
+.tgs{display:flex;flex-wrap:wrap;gap:6px}
+.tgs span{height:30px;padding:0 12px;border-radius:999px;background:var(--soft);font-size:12.5px;font-weight:600;color:var(--ink-2);display:inline-flex;align-items:center}
+.tgs .on{background:var(--panel);color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.bar .act{display:flex;gap:8px;flex-wrap:wrap}
+.bar .act span{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 8px 0 12px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:600}
+.sel{height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.sel .mut{font-weight:500}
+.vw{display:flex;padding:4px;border-radius:999px;background:var(--soft)}
+.vw span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--mut)}
+.vw .on{background:var(--panel);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cc{padding:10px;border-radius:24px}
+.cc .im{height:190px;border-radius:16px;position:relative}
+.cc .im .tag{position:absolute;left:12px;top:12px}
+.cc .im .wl{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.cc .bd{padding:16px 10px 8px}
+.cc .mt{display:flex;gap:11px;white-space:nowrap;font-size:12.5px;color:var(--mut);margin-bottom:10px}
+.cc .mt .row{gap:5px}
+.cc h4{font-size:17.5px;letter-spacing:-.025em;line-height:1.28;min-height:45px}
+.cc .by{font-size:13px;color:var(--mut);margin:8px 0 16px}
+.cc .ft{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--line);padding-top:14px}
+.cc .pr{font-size:22px;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.cc .pr small{display:block;font-size:12px;color:var(--mut);font-weight:600;letter-spacing:0;margin-top:3px}
+.cc .pr s{font-size:13px;color:var(--mut);font-weight:600;letter-spacing:0;margin-left:6px}
+.arr{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.pag{display:flex;justify-content:space-between;align-items:center;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.pg{display:flex;gap:6px}
+.pg span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;border:1px solid var(--line)}
+.pg .on{background:var(--panel);color:#fff;border-color:var(--panel)}
+.pg .d{border:0;color:var(--mut)}
+.help{margin-top:26px;padding:22px;border-radius:22px;background:var(--panel);color:#fff}
+.help p{color:var(--on-panel-mut);font-size:13.5px;margin:6px 0 16px}
+</style></head><body>
+<div class="panel top"><div class="wrap">
+ <div data-hdr="Courses" data-cart="2" data-user="Ahmed"></div>
+ <div class="crumb">Home / <b>Courses</b></div>
+ <div class="ttl"><div><div class="eb" style="color:var(--hi)">Course catalogue</div><div class="h1">All courses</div><p>Architecture, interiors and photography — self-paced lessons, live critiques and studio weekends in Cairo.</p></div>
+  <div class="srch"><i data-i="search" data-s="18"></i><span>Search 48 courses, topics or instructors</span><a class="btn cta sm">Search</a></div></div>
+ <div class="cats"><span class="on">All courses <em>48</em></span><span>Interiors <em>14</em></span><span>Architecture <em>12</em></span><span>Photography <em>9</em></span><span>Design writing <em>5</em></span><span>Drawing and models <em>6</em></span><span>Free courses <em>4</em></span><span><i data-i="graduation-cap" data-s="15"></i>Learning paths <em>3</em></span></div>
+</div></div>
+<div class="wrap lay">
+ <aside class="side">
+  <div class="row" style="justify-content:space-between;margin-bottom:22px"><b style="font-size:20px;letter-spacing:-.02em" class="row"><i data-i="filter" data-s="18"></i>Filters</b><a class="mut" style="font-size:13.5px;font-weight:600;text-decoration:underline">Clear all</a></div>
+  <div class="fg"><h5>Category<i data-i="chevron-up" data-s="16"></i></h5>
+   <div class="opt on"><span class="b"><i data-i="check" data-s="12" data-w="3"></i></span>Interiors<em>14</em></div>
+   <div class="opt on"><span class="b"><i data-i="check" data-s="12" data-w="3"></i></span>Architecture<em>12</em></div>
+   <div class="opt"><span class="b"></span>Photography<em>9</em></div>
+   <div class="opt"><span class="b"></span>Design writing<em>5</em></div>
+   <div class="opt"><span class="b"></span>Drawing and models<em>6</em></div></div>
+  <div class="fg"><h5>Level<i data-i="chevron-up" data-s="16"></i></h5>
+   <div class="opt on"><span class="b r"></span>All levels<em>48</em></div>
+   <div class="opt"><span class="b r"></span>Beginner<em>21</em></div>
+   <div class="opt"><span class="b r"></span>Intermediate<em>18</em></div>
+   <div class="opt"><span class="b r"></span>Advanced<em>9</em></div></div>
+  <div class="fg"><h5>Price<i data-i="chevron-up" data-s="16"></i></h5>
+   <div class="opt"><span class="b r"></span>Free<em>4</em></div>
+   <div class="opt on"><span class="b r"></span>Paid<em>44</em></div>
+   <div style="margin-top:12px;position:relative;height:22px"><div style="position:absolute;left:0;right:0;top:9px;height:4px;border-radius:4px;background:var(--line)"></div><div style="position:absolute;left:8%;right:30%;top:9px;height:4px;border-radius:4px;background:var(--panel)"></div><span style="position:absolute;left:calc(8% - 9px);top:2px;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--panel)"></span><span style="position:absolute;right:calc(30% - 9px);top:2px;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--panel)"></span></div>
+   <div class="row" style="justify-content:space-between;font-size:13px;margin-top:8px"><span class="tag lt">EGP 450</span><span class="tag lt">EGP 5,000</span></div></div>
+  <div class="fg"><h5>Language<i data-i="chevron-up" data-s="16"></i></h5>
+   <div class="opt on"><span class="b"><i data-i="check" data-s="12" data-w="3"></i></span>English<em>31</em></div>
+   <div class="opt on"><span class="b"><i data-i="check" data-s="12" data-w="3"></i></span>Arabic<em>29</em></div>
+   <div class="opt"><span class="b"></span>English with Arabic subtitles<em>17</em></div></div>
+  <div class="fg" style="border:0"><h5>Tags<i data-i="chevron-up" data-s="16"></i></h5>
+   <div class="tgs"><span class="on">Lighting</span><span>Floor plans</span><span>Materials</span><span>Sketching</span><span>Model-making</span><span>Phone photography</span><span>Portfolio</span><span>Colour</span><span>Heritage</span><span>Studio weekend</span><span>Certificate</span></div></div>
+  <div class="help"><b style="font-size:17px">Not sure where to start?</b><p>Book a free 15-minute call and an advisor will suggest a course or path for your goals.</p><a class="btn cta sm wide">Talk to an advisor</a></div>
+ </aside>
+ <main>
+  <div class="bar"><div><div style="font-size:15px"><b>Showing 1–9</b> <span class="mut">of 26 results</span></div>
+    <div class="act" style="margin-top:10px"><span>Interiors<i data-i="x" data-s="13"></i></span><span>Architecture<i data-i="x" data-s="13"></i></span><span>Paid<i data-i="x" data-s="13"></i></span><span>Lighting<i data-i="x" data-s="13"></i></span></div></div>
+   <div class="row" style="gap:10px"><div class="sel"><span class="mut">Sort by</span>Most popular<i data-i="chevron-down" data-s="15"></i></div><div class="vw"><span class="on"><i data-i="layout-grid" data-s="16"></i></span><span><i data-i="list" data-s="16"></i></span></div></div></div>
+  <div class="cards">
+   <div class="card cc"><div class="im photo" style="background-image:url(img/museum.webp)"><span class="tag dk">Interiors</span><span class="wl"><i data-i="heart" data-s="15"></i></span></div><div class="bd"><div class="mt"><span class="row"><span style="color:var(--cta);display:flex"><i data-i="star" data-s="13"></i></span><b style="color:var(--ink)">4.9</b> (1,204)</span><span class="row"><i data-i="book-open" data-s="14"></i>24 lessons</span><span class="row"><i data-i="clock" data-s="14"></i>12h 40m</span></div><h4>Designing Space: The Language of Modern Interiors</h4><div class="by">Layla Nasser · All levels</div><div class="ft"><div class="pr">EGP 4,450<s>7,400</s><small>≈ US$91</small></div><span class="arr"><i data-i="arrow-up-right" data-s="16"></i></span></div></div></div>
+   <div class="card cc"><div class="im photo" style="background-image:url(img/angular-roof.webp)"><span class="tag or">Architecture</span><span class="wl"><i data-i="heart" data-s="15"></i></span></div><div class="bd"><div class="mt"><span class="row"><span style="color:var(--cta);display:flex"><i data-i="star" data-s="13"></i></span><b style="color:var(--ink)">4.8</b> (862)</span><span class="row"><i data-i="book-open" data-s="14"></i>20 lessons</span><span class="row"><i data-i="clock" data-s="14"></i>10h 15m</span></div><h4>Form and Light: Foundations of Modern Architecture</h4><div class="by">Omar Nabil · Beginner</div><div class="ft"><div class="pr">EGP 3,990<small>≈ US$81</small></div><span class="arr"><i data-i="arrow-up-right" data-s="16"></i></span></div></div></div>
+   <div class="card cc"><div class="im photo" style="background-image:url(img/abstract-geometric-art.webp)"><span class="tag dk">Interiors</span><span class="wl"><i data-i="heart" data-s="15"></i></span></div><div class="bd"><div class="mt"><span class="row"><span style="color:var(--cta);display:flex"><i data-i="star" data-s="13"></i></span><b style="color:var(--ink)">4.9</b> (540)</span><span class="row"><i data-i="book-open" data-s="14"></i>18 lessons</span><span class="row"><i data-i="clock" data-s="14"></i>9h 30m</span></div><h4>Materials and Finishes: Choosing What Lasts</h4><div class="by">Layla Nasser · Intermediate</div><div class="ft"><div class="pr">EGP 3,200<small>≈ US$65</small></div><span class="arr"><i data-i="arrow-up-right" data-s="16"></i></span></div></div></div>
+   <div class="card cc"><div class="im photo" style="background-image:url(img/parthenon-square.webp)"><span class="tag or">Architecture</span><span class="wl"><i data-i="heart" data-s="15"></i></span></div><div class="bd"><div class="mt"><span class="row"><span style="color:var(--cta);display:flex"><i data-i="star" data-s="13"></i></span><b style="color:var(--ink)">4.7</b> (318)</span><span class="row"><i data-i="book-open" data-s="14"></i>16 lessons</span><span class="row"><i data-i="clock" data-s="14"></i>7h 50m</span></div><h4>Classical Orders: Columns, Proportion and Rhythm</h4><div class="by">Omar Nabil · Intermediate</div><div class="ft"><div class="pr">EGP 2,890<small>≈ US$59</small></div><span class="arr"><i data-i="arrow-up-right" data-s="16"></i></span></div></div></div>
+   <div class="card cc"><div class="im photo" style="background-image:url(img/windows.webp)"><span class="tag dk">Interiors</span><span class="wl"><i data-i="heart" data-s="15"></i></span></div><div class="bd"><div class="mt"><span class="row"><span style="color:var(--cta);display:flex"><i data-i="star" data-s="13"></i></span><b style="color:var(--ink)">4.8</b> (276)</span><span class="row"><i data-i="book-open" data-s="14"></i>14 lessons</span><span class="row"><i data-i="clock" data-s="14"></i>8h 05m</span></div><h4>Lighting a Room: Daylight, Lamps and Mood</h4><div class="by">Layla Nasser · Intermediate</div><div class="ft"><div class="pr">EGP 2,900<small>≈ US$59</small></div><span class="arr"><i data-i="arrow-up-right" data-s="16"></i></span></div></div></div>
+   <div class="card cc"><div class="im photo" style="background-image:url(img/building-exterior.webp)"><span class="tag or">Architecture</span><span class="wl"><i data-i="heart" data-s="15"></i></span></div><div class="bd"><div class="mt"><span class="row"><span style="color:var(--cta);display:flex"><i data-i="star" data-s="13"></i></span><b style="color:var(--ink)">4.8</b> (194)</span><span class="row"><i data-i="book-open" data-s="14"></i>22 lessons</span><span class="row"><i data-i="clock" data-s="14"></i>11h 20m</span></div><h4>Reading Cairo: Facades from Khedivial to Modern</h4><div class="by">Karim Saad · All levels</div><div class="ft"><div class="pr">EGP 3,600<small>≈ US$73</small></div><span class="arr"><i data-i="arrow-up-right" data-s="16"></i></span></div></div></div>
+   <div class="card cc"><div class="im photo" style="background-image:url(img/green-staircase.webp)"><span class="tag dk">Interiors</span><span class="wl"><i data-i="heart" data-s="15"></i></span></div><div class="bd"><div class="mt"><span class="row"><span style="color:var(--cta);display:flex"><i data-i="star" data-s="13"></i></span><b style="color:var(--ink)">4.9</b> (231)</span><span class="row"><i data-i="book-open" data-s="14"></i>12 lessons</span><span class="row"><i data-i="clock" data-s="14"></i>6h 40m</span></div><h4>Presenting to Clients: Boards, Models and Pitches</h4><div class="by">Layla Nasser · Advanced</div><div class="ft"><div class="pr">EGP 2,400<small>≈ US$49</small></div><span class="arr"><i data-i="arrow-up-right" data-s="16"></i></span></div></div></div>
+   <div class="card cc"><div class="im photo" style="background-image:url(img/ruins-image.webp)"><span class="tag or">Architecture</span><span class="tag ok" style="left:auto;right:12px">Studio weekend</span></div><div class="bd"><div class="mt"><span class="row"><span style="color:var(--cta);display:flex"><i data-i="star" data-s="13"></i></span><b style="color:var(--ink)">4.7</b> (143)</span><span class="row"><i data-i="book-open" data-s="14"></i>10 lessons</span><span class="row"><i data-i="clock" data-s="14"></i>5h 30m</span></div><h4>Sketching Buildings: Perspective by Hand</h4><div class="by">Karim Saad · Beginner</div><div class="ft"><div class="pr">EGP 1,950<small>≈ US$40</small></div><span class="arr"><i data-i="arrow-up-right" data-s="16"></i></span></div></div></div>
+   <div class="card cc"><div class="im photo" style="background-image:url(img/art-gallery.webp)"><span class="tag dk">Interiors</span><span class="wl"><i data-i="heart" data-s="15"></i></span></div><div class="bd"><div class="mt"><span class="row"><span style="color:var(--cta);display:flex"><i data-i="star" data-s="13"></i></span><b style="color:var(--ink)">4.8</b> (409)</span><span class="row"><i data-i="book-open" data-s="14"></i>15 lessons</span><span class="row"><i data-i="clock" data-s="14"></i>7h 10m</span></div><h4>Colour in Interiors: Palettes That Work</h4><div class="by">Layla Nasser · Beginner</div><div class="ft"><div class="pr">EGP 2,650<small>≈ US$54</small></div><span class="arr"><i data-i="arrow-up-right" data-s="16"></i></span></div></div></div>
+  </div>
+  <div class="pag"><a class="btn line sm"><i data-i="arrow-left" data-s="15"></i>Previous</a><div class="pg"><span class="on">1</span><span>2</span><span>3</span></div><a class="btn line sm">Next<i data-i="arrow-right" data-s="15"></i></a></div>
+ </main>
+</div>
+<div data-foot></div>
+<script src="academy.js"></script><script src="icons.js"></script></body></html>

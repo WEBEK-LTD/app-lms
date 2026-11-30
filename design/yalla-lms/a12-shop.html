@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="academy.css"><style>
+.top{padding-bottom:50px}
+.crumb{font-size:14px;color:var(--on-panel-mut);margin:16px 0 22px}.crumb b{color:#fff;font-weight:600}
+.ttl{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.ttl p{color:var(--on-panel-mut);font-size:17px;max-width:520px;margin-top:18px}
+.cats{display:flex;gap:2px;padding:5px;border-radius:999px;border:1px solid var(--panel-line);background:rgba(255,255,255,.04);margin-top:34px;width:max-content}
+.cats a{padding:9px 18px;border-radius:999px;font-size:14px;font-weight:600;color:var(--on-panel-mut);display:flex;align-items:center;gap:8px}
+.cats a small{font-size:11.5px;opacity:.7;font-weight:600}
+.cats a.on{background:#fff;color:var(--ink)}
+.filters{display:flex;align-items:center;gap:10px;margin-top:40px}
+.dd{height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;background:#fff}
+.dd span{color:var(--mut);font-weight:500}
+.sw{display:flex;padding:4px;border-radius:999px;background:var(--soft)}
+.sw span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--mut)}.sw .on{background:var(--panel);color:#fff}
+.act{display:flex;gap:8px;margin-top:16px;align-items:center;font-size:13.5px;color:var(--mut)}
+.act .tag{gap:6px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
+.pc{padding:10px;border-radius:24px;display:flex;flex-direction:column}
+.pc .im{height:240px;border-radius:16px;position:relative}
+.pc .im .tag{position:absolute;left:12px;top:12px}
+.pc .im .fav{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--ink)}
+.pc .bd{padding:16px 10px 8px;display:flex;flex-direction:column;flex:1}
+.pc .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.pc h4{font-size:17px;letter-spacing:-.02em;line-height:1.3;margin:6px 0 4px}
+.pc .rt{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}.pc .rt .ic{color:var(--cta)}
+.pc .ft{display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto;padding-top:16px}
+.pc .pr{font-size:21px;font-weight:800;letter-spacing:-.04em;line-height:1.1}.pc .pr small{display:block;font-size:12px;color:var(--mut);font-weight:600;letter-spacing:0;margin-top:3px}
+.pc .pr s{font-size:13px;color:var(--mut);font-weight:600;letter-spacing:0;margin-left:6px}
+.add{width:42px;height:42px;border-radius:50%;background:var(--panel);color:#fff;display:grid;place-items:center}
+.gc{background:var(--panel);display:flex;flex-direction:column;justify-content:space-between;padding:22px;color:#fff}
+.gc .crest{width:44px;height:44px;border-radius:12px;background:var(--cta);display:grid;place-items:center;font-weight:800;font-size:20px}
+.gc .amt{font-size:40px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.pager{display:flex;justify-content:center;gap:8px;margin-top:40px}
+.pager span{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px}
+.pager .on{background:var(--panel);color:#fff;border-color:var(--panel)}
+.bt{margin-top:70px;background:var(--soft);border-radius:28px;padding:40px;display:grid;grid-template-columns:540px 1fr;gap:30px;align-items:center}
+.bt .set{display:flex;align-items:stretch;gap:10px}.bt .set .pl{align-self:center}
+.bt .it{background:#fff;border-radius:20px;padding:10px;flex:1;min-width:0}
+.bt .it .im{height:130px;border-radius:14px}
+.bt .it b{display:block;font-size:14px;margin:10px 4px 2px;line-height:1.3}.bt .it span{font-size:13px;color:var(--mut);margin:0 4px}
+.bt .pl{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.perk{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px}
+.perk div{display:flex;gap:14px;align-items:center;padding:20px;border:1px solid var(--line);border-radius:20px;font-size:13.5px;color:var(--mut)}
+.perk b{display:block;color:var(--ink);font-size:15px}
+.perk .ib{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--panel);flex:none}
+</style></head><body>
+<div class="panel top"><div class="wrap">
+ <div data-hdr="Shop" data-cart="2" data-user="Ahmed"></div>
+ <div class="crumb">Home / <b>Shop</b></div>
+ <div class="ttl"><div><div class="eb" style="color:var(--hi)">The Atelier shop</div><div class="h1">Tools for <span class="hi">making.</span></div>
+  <p>Kits, sketchbooks and prints chosen by our instructors — plus courses and gift cards. Delivered across Egypt in 2–4 days.</p></div>
+  <div class="row" style="gap:12px"><span class="pillbtn" style="height:50px;padding:0 20px;width:340px;color:var(--on-panel-mut)"><i data-i="search" data-s="17"></i>Search the shop</span></div></div>
+ <nav class="cats"><a class="on">All <small>48</small></a><a>Kits <small>9</small></a><a>Books <small>12</small></a><a>Prints <small>14</small></a><a>Gift cards <small>4</small></a><a>Courses <small>9</small></a></nav>
+</div></div>
+<div class="wrap">
+ <div class="filters"><span class="dd"><i data-i="filter" data-s="16"></i>Filters</span><span class="dd"><span>Price</span>Any<i data-i="chevron-down" data-s="14"></i></span><span class="dd"><span>Subject</span>Interiors<i data-i="chevron-down" data-s="14"></i></span><span class="dd"><span>Availability</span>In stock<i data-i="chevron-down" data-s="14"></i></span>
+  <span style="margin-left:auto" class="mut">Showing 1–8 of 48</span><span class="dd"><span>Sort by</span>Most popular<i data-i="chevron-down" data-s="14"></i></span><div class="sw"><span class="on"><i data-i="layout-grid" data-s="16"></i></span><span><i data-i="list" data-s="16"></i></span></div></div>
+ <div class="act">Active:<span class="tag lt">Interiors <i data-i="x" data-s="12"></i></span><span class="tag lt">In stock <i data-i="x" data-s="12"></i></span><a style="color:var(--ink);font-weight:600;margin-left:4px">Clear all</a></div>
+ <div class="grid">
+  <div class="card pc"><div class="im photo" style="background-image:url(img/abstract-geometric-art.webp)"><span class="tag or">Bestseller</span><span class="fav"><i data-i="heart" data-s="16"></i></span></div><div class="bd"><span class="k">Kit</span><h4>Model-making Starter Kit</h4><span class="rt"><i data-i="star" data-s="13"></i><b style="color:var(--ink)">4.8</b> (312)</span><div class="ft"><div class="pr">EGP 1,250<small>≈ US$26</small></div><span class="add"><i data-i="shopping-bag" data-s="17"></i></span></div></div></div>
+  <div class="card pc"><div class="im photo" style="background-image:url(img/book-image.webp)"><span class="fav"><i data-i="heart" data-s="16"></i></span></div><div class="bd"><span class="k">Book</span><h4>The Atelier Sketchbook</h4><span class="rt"><i data-i="star" data-s="13"></i><b style="color:var(--ink)">4.9</b> (540)</span><div class="ft"><div class="pr">EGP 450<small>≈ US$9</small></div><span class="add"><i data-i="shopping-bag" data-s="17"></i></span></div></div></div>
+  <div class="card pc"><div class="im photo" style="background-image:url(img/windows.webp)"><span class="tag dk">New</span><span class="fav"><i data-i="heart" data-s="16"></i></span></div><div class="bd"><span class="k">Prints</span><h4>Light and Shadow Print Set</h4><span class="rt"><i data-i="star" data-s="13"></i><b style="color:var(--ink)">4.7</b> (86)</span><div class="ft"><div class="pr">EGP 890<small>≈ US$18</small></div><span class="add"><i data-i="shopping-bag" data-s="17"></i></span></div></div></div>
+  <div class="card pc"><div class="im photo" style="background-image:url(img/art-gallery.webp)"><span class="tag dk">Course</span><span class="fav"><i data-i="heart" data-s="16"></i></span></div><div class="bd"><span class="k">Course · Layla Nasser</span><h4>Designing Space: The Language of Modern Interiors</h4><span class="rt"><i data-i="star" data-s="13"></i><b style="color:var(--ink)">4.9</b> (1,204) · 24 lessons</span><div class="ft"><div class="pr">EGP 4,450<s>7,400</s><small>≈ US$91</small></div><span class="add"><i data-i="shopping-bag" data-s="17"></i></span></div></div></div>
+  <div class="card pc gc" style="padding:10px"><div style="height:240px;border-radius:16px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,var(--panel-2),var(--panel));border:1px solid var(--panel-line)"><div class="row" style="justify-content:space-between"><span class="crest">A</span><i data-i="gift" data-s="22"></i></div><div><div style="font-size:12px;letter-spacing:.14em;color:var(--on-panel-mut);font-weight:700">ATELIER GIFT CARD</div><div class="amt" style="margin-top:6px">EGP 1,000</div></div></div>
+   <div class="bd" style="color:#fff"><span class="k" style="color:var(--hi)">Gift card</span><h4>Atelier Gift Card</h4><span class="rt" style="color:var(--on-panel-mut)">Sent by email · any course or product</span><div class="ft"><div class="pr">From EGP 500<small style="color:var(--on-panel-mut)">≈ US$10</small></div><span class="add" style="background:var(--cta)"><i data-i="arrow-right" data-s="17"></i></span></div></div></div>
+  <div class="card pc"><div class="im photo" style="background-image:url(img/green-staircase.webp)"><span class="fav"><i data-i="heart" data-s="16"></i></span></div><div class="bd"><span class="k">Kit</span><h4>Material Sample Box — 24 finishes</h4><span class="rt"><i data-i="star" data-s="13"></i><b style="color:var(--ink)">4.8</b> (129)</span><div class="ft"><div class="pr">EGP 980<small>≈ US$20</small></div><span class="add"><i data-i="shopping-bag" data-s="17"></i></span></div></div></div>
+  <div class="card pc"><div class="im photo" style="background-image:url(img/parthenon-square.webp)"><span class="tag ok">−20%</span><span class="fav"><i data-i="heart" data-s="16"></i></span></div><div class="bd"><span class="k">Book</span><h4>Classical Orders: A Drawing Handbook</h4><span class="rt"><i data-i="star" data-s="13"></i><b style="color:var(--ink)">4.6</b> (64)</span><div class="ft"><div class="pr">EGP 520<s>650</s><small>≈ US$11</small></div><span class="add"><i data-i="shopping-bag" data-s="17"></i></span></div></div></div>
+  <div class="card pc"><div class="im photo" style="background-image:url(img/building-exterior.webp)"><span class="fav"><i data-i="heart" data-s="16"></i></span></div><div class="bd"><span class="k">Prints</span><h4>Cairo Facades — A3 Print</h4><span class="rt"><i data-i="star" data-s="13"></i><b style="color:var(--ink)">4.9</b> (41)</span><div class="ft"><div class="pr">EGP 380<small>≈ US$8</small></div><span class="add"><i data-i="shopping-bag" data-s="17"></i></span></div></div></div>
+ </div>
+ <div class="pager"><span><i data-i="chevron-left" data-s="16"></i></span><span class="on">1</span><span>2</span><span>3</span><span>…</span><span>6</span><span><i data-i="chevron-right" data-s="16"></i></span></div>
+ <div class="bt"><div><div class="eb">Frequently bought together</div><div class="h2" style="font-size:44px">Course + kit. <span class="g">Save 15%.</span></div><p class="mut" style="margin-top:14px;max-width:420px">Take Designing Space with the starter kit and sketchbook you use in its four studio projects. The bundle price applies automatically in the cart.</p>
+   <div class="row" style="gap:16px;margin-top:26px"><div><div class="mut" style="font-size:13px"><s>EGP 6,150</s> · bundle price</div><div style="font-size:38px;font-weight:800;letter-spacing:-.05em;line-height:1.1;white-space:nowrap">EGP 5,230</div><div class="mut" style="font-size:12.5px">≈ US$107</div></div><a class="btn cta" style="margin-left:14px">Add all 3 to cart<span class="ar"><i data-i="arrow-right" data-s="15"></i></span></a></div></div>
+  <div class="set"><div class="it"><div class="im photo" style="background-image:url(img/art-gallery.webp)"></div><b>Designing Space</b><span>Course · EGP 4,450</span></div><span class="pl"><i data-i="plus" data-s="16"></i></span><div class="it"><div class="im photo" style="background-image:url(img/abstract-geometric-art.webp)"></div><b>Model-making Starter Kit</b><span>Kit · EGP 1,250</span></div><span class="pl"><i data-i="plus" data-s="16"></i></span><div class="it"><div class="im photo" style="background-image:url(img/book-image.webp)"></div><b>The Atelier Sketchbook</b><span>Book · EGP 450</span></div></div></div>
+ <div class="perk"><div><span class="ib"><i data-i="package" data-s="20"></i></span><span><b>2–4 day delivery</b>Free over EGP 1,500</span></div><div><span class="ib"><i data-i="wallet" data-s="20"></i></span><span><b>Cash on delivery</b>Cairo and Giza</span></div><div><span class="ib"><i data-i="credit-card" data-s="20"></i></span><span><b>Instalments</b>From EGP 417 a month</span></div><div><span class="ib"><i data-i="refresh-cw" data-s="20"></i></span><span><b>14-day returns</b>On unopened products</span></div></div>
+</div>
+<div data-foot></div>
+<script src="academy.js"></script><script src="icons.js"></script></body></html>

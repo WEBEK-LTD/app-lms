@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="academy.css"><style>
+.top{padding-bottom:56px}
+.crumb{font-size:14px;color:var(--on-panel-mut);margin:16px 0 22px}.crumb b{color:#fff;font-weight:600}
+.ttl{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.ttl p{color:var(--on-panel-mut);font-size:17px;max-width:540px;margin-top:18px}
+.resp{display:flex;align-items:center;gap:14px;border:1px solid var(--panel-line);border-radius:18px;padding:16px 20px}
+.resp .dot{width:10px;height:10px;border-radius:50%;background:var(--hi);box-shadow:0 0 0 5px rgba(143,217,191,.2)}
+.resp b{display:block;font-size:15px}.resp span{font-size:13px;color:var(--on-panel-mut)}
+.ch{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.ch .card{padding:26px;display:flex;flex-direction:column}
+.ch .i{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:24px}
+.ch h4{font-size:20px;letter-spacing:-.03em}
+.ch p{color:var(--mut);font-size:14px;margin:4px 0 18px}
+.ch .v{font-weight:700;font-size:16.5px;margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--line)}
+.lay{display:grid;grid-template-columns:1fr 440px;gap:24px;margin-top:24px;align-items:start}
+.form{padding:36px}
+.form .h2{font-size:40px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.ta{height:150px;border-radius:14px;background:var(--soft);padding:14px 16px;color:var(--mut);font-size:14.5px}
+.cb{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink-2);margin:18px 0 22px}
+.cb .b{width:18px;height:18px;border-radius:5px;background:var(--panel);color:#fff;flex:none;margin-top:2px;display:grid;place-items:center}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.topics span{height:30px;padding:0 12px;border-radius:999px;background:var(--soft);font-size:12.5px;font-weight:600;color:var(--ink-2);display:inline-flex;align-items:center}
+.topics .on{background:var(--panel);color:#fff}
+.map{height:260px;border-radius:18px;background:var(--soft);position:relative;overflow:hidden}
+.map .grd{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:34px 34px}
+.map .rd1{position:absolute;left:-20px;right:-20px;top:120px;height:14px;background:#fff;transform:rotate(-14deg)}
+.map .rd2{position:absolute;top:-20px;bottom:-20px;left:210px;width:12px;background:#fff;transform:rotate(18deg)}
+.map .nile{position:absolute;left:-40px;top:-30px;width:110px;height:340px;border-radius:50%;background:var(--ok-soft);transform:rotate(10deg)}
+.map .pin{position:absolute;left:50%;top:44%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.map .pin span{width:46px;height:46px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--cta);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.map .pin span i,.map .pin span svg{transform:rotate(45deg);color:#fff}
+.map .lbl2{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:12px;padding:8px 12px;font-size:12.5px;font-weight:700;display:flex;gap:8px;align-items:center;box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.map .zm{position:absolute;right:14px;top:14px;display:grid;gap:6px}
+.map .zm span{width:32px;height:32px;border-radius:10px;background:#fff;display:grid;place-items:center;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.side .card{padding:26px;margin-bottom:16px}
+.addr{display:flex;gap:14px;align-items:flex-start;margin-top:18px}
+.addr .ib,.hrs .ib{width:36px;height:36px;border-radius:11px;background:var(--soft);display:grid;place-items:center;color:var(--panel);flex:none}
+.hrs .r{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.hrs .r:last-child{border:0}
+.hrs .r.now{font-weight:700}
+.hrs .r .c{color:var(--mut)}
+</style></head><body>
+<div class="panel top"><div class="wrap">
+ <div data-hdr="Contact" data-cart="2" data-user="Ahmed"></div>
+ <div class="crumb">Home / <b>Contact</b></div>
+ <div class="ttl"><div><div class="eb" style="color:var(--hi)">Contact us</div><div class="h1">We're here to <span class="hi">help.</span></div><p>Questions about a course, a payment or your certificate? Message us, call, or drop by the studio in Zamalek.</p></div>
+  <div class="resp"><span class="dot"></span><div><b>Advisors online now</b><span>Average reply on WhatsApp: 6 minutes</span></div></div></div>
+</div></div>
+<div class="wrap">
+ <div class="ch">
+  <div class="card"><span class="i" style="background:var(--ok-soft);color:var(--ok)"><i data-i="message-circle" data-s="22"></i></span><h4>WhatsApp</h4><p>The fastest way to reach an advisor. Send a voice note or a screenshot.</p><div class="v">+20 10 2244 6688<span class="btn cta sm">Chat now</span></div></div>
+  <div class="card"><span class="i" style="background:var(--soft);color:var(--panel)"><i data-i="phone" data-s="22"></i></span><h4>Phone</h4><p>Call the studio during opening hours for enrolment and payments.</p><div class="v">+20 2 2735 4100<span class="btn line sm">Call</span></div></div>
+  <div class="card"><span class="i" style="background:var(--warn-soft);color:var(--cta)"><i data-i="mail" data-s="22"></i></span><h4>Email</h4><p>For invoices, company enrolments and certificate questions. We reply within a day.</p><div class="v">hello@atelier-academy.example<span class="btn line sm">Copy</span></div></div>
+ </div>
+ <div class="lay">
+  <div class="card form"><div class="eb">Send a message</div><div class="h2">Write to <span class="g">us.</span></div>
+   <div class="g2">
+    <div><span class="lbl">Full name <i>*</i></span><div class="field" style="color:var(--ink)">Ahmed Mostafa</div></div>
+    <div><span class="lbl">Email address <i>*</i></span><div class="field" style="color:var(--ink)">ahmed.m@example.com</div></div>
+    <div><span class="lbl">Phone <span class="mut" style="font-weight:500">— optional</span></span><div class="field" style="color:var(--ink)">🇪🇬 +20 10 1234 5678</div></div>
+    <div><span class="lbl">Topic <i>*</i></span><div class="field" style="color:var(--ink);justify-content:space-between;border-color:var(--panel);background:#fff">Payments and instalments<i data-i="chevron-down" data-s="15"></i></div></div></div>
+   <div class="topics"><span>Choosing a course</span><span class="on">Payments and instalments</span><span>Certificates</span><span>Studio weekends</span><span>App and sign-in</span><span>Company enrolment</span></div>
+   <div style="margin-top:18px"><span class="lbl">Message <i>*</i></span><div class="ta" style="color:var(--ink)">I paid for the Interior Designer path with Kashier instalments. Can I move my second payment to next month?</div><div class="mut" style="font-size:12.5px;text-align:right;margin-top:6px">108 / 1000</div></div>
+   <div class="cb"><span class="b"><i data-i="check" data-s="12" data-w="3"></i></span>Send me a copy of this message and replies on WhatsApp (via Waabek)</div>
+   <div class="row" style="justify-content:space-between"><a class="btn cta">Send message<span class="ar"><i data-i="send" data-s="14"></i></span></a><span class="mut row" style="font-size:13px;gap:8px"><i data-i="shield-check" data-s="16"></i>We never share your details</span></div></div>
+  <aside class="side">
+   <div class="card"><div class="eb" style="margin-bottom:14px">Visit the studio</div>
+    <div class="map"><div class="grd"></div><div class="nile"></div><div class="rd1"></div><div class="rd2"></div><div class="pin"><span><i data-i="map-pin" data-s="20"></i></span></div><div class="lbl2"><i data-i="map-pin" data-s="14"></i>Atelier Studio</div><div class="zm"><span>+</span><span>−</span></div></div>
+    <div class="addr"><span class="ib"><i data-i="building-2" data-s="17"></i></span><div><b>14 Brazil Street, Zamalek</b><div class="mut" style="font-size:14px">3rd and 4th floor · Cairo, Egypt 11211</div><div class="mut" style="font-size:13px;margin-top:4px">5 minutes from Safaa Hegazy metro</div></div></div>
+    <a class="btn line wide sm" style="margin-top:18px">Get directions<i data-i="external-link" data-s="14"></i></a></div>
+   <div class="card hrs"><div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="eb" style="margin:0">Opening hours</span><span class="tag ok">Open now</span></div>
+    <div class="r"><span>Saturday – Wednesday</span><span>10:00 – 20:00</span></div>
+    <div class="r now"><span>Thursday</span><span>10:00 – 18:00</span></div>
+    <div class="r"><span>Friday</span><span class="c">Closed</span></div>
+    <div class="r"><span>Studio weekends</span><span>Fri – Sat, 09:00 – 17:00</span></div>
+    <div class="mut" style="font-size:12.5px;margin-top:10px">All times Cairo (EET). WhatsApp replies until 22:00 daily.</div></div>
+  </aside>
+ </div>
+</div>
+<div data-foot></div>
+<script src="academy.js"></script><script src="icons.js"></script></body></html>

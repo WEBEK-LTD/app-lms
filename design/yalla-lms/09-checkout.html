@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="v4.css"><style>
+.wrap{width:1160px;margin:48px auto 80px;display:grid;grid-template-columns:1fr 420px;gap:48px}
+.sec{padding:28px 0;border-bottom:1px solid var(--line)}
+.sec h4{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-bottom:18px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.l{display:block;font-weight:500;font-size:14px;margin-bottom:6px;color:var(--ink-2)}
+.f{height:48px;border:1px solid var(--line);border-radius:8px;padding:0 14px;display:flex;align-items:center;gap:10px}
+.pm{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pmi{display:flex;align-items:center;gap:16px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.pmi:last-child{border:0}
+.pmi .rd{width:20px;height:20px;border-radius:50%;border:1.5px solid #d4d4d8;flex:none}
+.pmi.on{background:var(--soft)}.pmi.on .rd{border:6px solid var(--ink)}
+.pmi .t{flex:1}.pmi .t b{display:block;font-weight:600}.pmi .t span{font-size:13.5px;color:var(--muted)}
+.wm{font-weight:700;font-size:13px;color:var(--ink-2)}
+.cardf{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;padding:0 20px 18px 56px;background:var(--soft);border-bottom:1px solid var(--line)}
+.sum{background:var(--soft);border-radius:16px;padding:28px;align-self:start}
+.li{display:flex;gap:14px;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.li .photo{width:96px;height:72px;border-radius:8px;flex:none}
+.ln{display:flex;justify-content:space-between;padding:6px 0;color:var(--ink-2)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:16px;margin-top:10px;border-top:1px solid var(--line)}
+.tot b{font-size:34px;font-weight:700;letter-spacing:-.04em}
+.coupon{display:flex;gap:8px;margin:18px 0}
+.trust{display:grid;gap:8px;margin-top:18px;font-size:13.5px;color:var(--muted)}
+</style></head><body>
+<div class="hdr"><div class="logo"><span class="m"></span>atelier</div><div class="sp"></div><span class="row mut" style="gap:8px;font-size:14px"><i data-i="lock" data-s="15"></i>Secure checkout</span></div>
+<div class="wrap">
+ <div>
+  <div class="h1" style="font-size:48px">Checkout</div>
+  <div class="sec"><h4>Billing details</h4>
+   <div class="g2"><div><label class="l">First name</label><div class="f">Ahmed</div></div><div><label class="l">Last name</label><div class="f">Mostafa</div></div><div><label class="l">Email</label><div class="f">ahmed.m@example.com</div></div><div><label class="l">Phone</label><div class="f">+20 10 1234 5678</div></div><div><label class="l">Country</label><div class="f" style="justify-content:space-between">Egypt<i data-i="chevron-down" data-s="15"></i></div></div><div><label class="l">City</label><div class="f">Cairo</div></div></div></div>
+  <div class="sec" style="border:0"><h4>Payment method</h4>
+   <div class="pm">
+    <div class="pmi on"><span class="rd"></span><div class="t"><b>Debit or credit card</b><span>Visa · Mastercard · Meeza</span></div><span class="wm">Paymob</span></div>
+    <div class="cardf"><div class="f" style="background:#fff"><i data-i="credit-card" data-s="17" class="mut"></i>4242 4242 4242 4242</div><div class="f" style="background:#fff">12 / 28</div><div class="f" style="background:#fff">CVC</div></div>
+    <div class="pmi"><span class="rd"></span><div class="t"><b>Mobile wallet</b><span>Vodafone Cash · Orange · Etisalat · WE Pay</span></div><span class="wm">Paymob</span></div>
+    <div class="pmi"><span class="rd"></span><div class="t"><b>Pay at Fawry or Aman</b><span>Get a reference code and pay within 48 hours</span></div><span class="wm">Fawaterak</span></div>
+    <div class="pmi"><span class="rd"></span><div class="t"><b>Card or instalments</b><span>Bank instalments and buy-now-pay-later</span></div><span class="wm">Kashier</span></div>
+    <div class="pmi"><span class="rd"></span><div class="t"><b>International card, Apple Pay, Google Pay</b><span>Charged in USD</span></div><span class="wm">Stripe</span></div>
+    <div class="pmi"><span class="rd"></span><div class="t"><b>Payoneer Checkout</b><span>Cards and local methods worldwide</span></div><span class="wm">Payoneer</span></div>
+   </div></div>
+ </div>
+ <div class="sum">
+  <div style="font-weight:700;font-size:17px;margin-bottom:18px;letter-spacing:-.01em">Order summary</div>
+  <div class="li"><div class="photo" style="background-image:url(img/art-gallery.webp)"></div><div><b style="font-weight:600;line-height:1.35;display:block">Designing Space: The Language of Modern Interiors</b><span class="mut" style="font-size:13.5px">Layla Nasser · Lifetime access</span></div></div>
+  <div class="ln"><span>Price</span><span>$149.00</span></div>
+  <div class="ln"><span>Sale discount</span><span>−$60.00</span></div>
+  <div class="ln"><span>Coupon ATELIER10</span><span>−$8.90</span></div>
+  <div class="ln"><span>VAT (14%)</span><span>$11.21</span></div>
+  <div class="tot"><span style="font-weight:600">Total</span><b>$91.31</b></div>
+  <div class="mut" style="font-size:13px;text-align:right">≈ EGP 4,473</div>
+  <div class="coupon"><div class="f" style="flex:1;background:#fff;color:var(--muted)">Coupon code</div><a class="btn btn-line" style="height:48px">Apply</a></div>
+  <a class="btn btn-brand btn-lg" style="width:100%">Pay $91.31</a>
+  <div class="trust"><span class="row" style="gap:8px"><i data-i="shield-check" data-s="15"></i>Card details go straight to the payment provider</span><span class="row" style="gap:8px"><i data-i="receipt" data-s="15"></i>Invoice emailed after payment</span></div>
+ </div>
+</div>
+<script src="icons.js"></script></body></html>

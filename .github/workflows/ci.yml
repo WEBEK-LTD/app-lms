@@ -23,6 +23,7 @@ jobs:
     runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-24.04' || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
     outputs:
       plugin: ${{ steps.files.outputs.plugin }}
+      lms: ${{ steps.files.outputs.lms }}
       pipeline: ${{ steps.files.outputs.pipeline }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -46,7 +47,8 @@ jobs:
           printf '%s\n' "$files"
           match() { [ "$files" = all ] || grep -qE "$1" <<<"$files"; }
           {
-            if match '^(wp-plugin/|\.github/workflows/ci\.yml$)'; then echo plugin=true; else echo plugin=false; fi
+            if match '^(wp-plugin/yallapp/|\.github/workflows/ci\.yml$)'; then echo plugin=true; else echo plugin=false; fi
+            if match '^(lms-plugin/|\.github/workflows/ci\.yml$)'; then echo lms=true; else echo lms=false; fi
             if match '^(build/|business/store/|brand/stores/|\.github/workflows/business-release\.yml$|wp-plugin/yallapp/tests/integration/run\.sh$|wp-plugin/yallapp/bin/plugin-check\.sh$|\.github/workflows/ci\.yml$)'; then echo pipeline=true; else echo pipeline=false; fi
           } >> "$GITHUB_OUTPUT"
 
@@ -64,7 +66,7 @@ jobs:
   plugin-syntax:
     name: Plugin syntax (PHP ${{ matrix.php }})
     needs: changes
-    if: needs.changes.outputs.plugin == 'true'
+    if: needs.changes.outputs.plugin == 'true' || needs.changes.outputs.lms == 'true'
     runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-24.04' || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
     strategy:
       fail-fast: false
@@ -78,7 +80,7 @@ jobs:
           coverage: none
           tools: none
       - name: php -l on every plugin file
-        run: find wp-plugin -name '*.php' -not -path '*/vendor/*' -print0 | xargs -0 -r -n1 php -l
+        run: find wp-plugin lms-plugin -name '*.php' -not -path '*/vendor/*' -print0 | xargs -0 -r -n1 php -l
 
   plugin-standards:
     name: Plugin coding standards
@@ -171,6 +173,77 @@ jobs:
         run: composer install --no-interaction --no-progress
       - name: PHPUnit
         run: composer test
+
+  # Yalla LMS (lms-plugin): the second plugin, for academies on our own LMS. The same checks as the Yallapp plugin's.
+  lms-standards:
+    name: Yalla LMS coding standards
+    needs: changes
+    if: needs.changes.outputs.lms == 'true'
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-24.04' || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
+    defaults:
+      run:
+        working-directory: lms-plugin
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+      - name: Install
+        run: composer install --no-interaction --no-progress
+      - name: WordPress coding standards and PHP 7.4 compatibility
+        run: composer lint
+
+  lms-unit:
+    name: Yalla LMS unit tests (PHP ${{ matrix.php }})
+    needs: changes
+    if: needs.changes.outputs.lms == 'true'
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-24.04' || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.3']
+    defaults:
+      run:
+        working-directory: lms-plugin
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+      - name: Install
+        run: composer install --no-interaction --no-progress
+      - name: PHPUnit
+        run: composer test
+
+  lms-package:
+    name: Yalla LMS zip
+    needs: changes
+    if: needs.changes.outputs.lms == 'true'
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-24.04' || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
+    defaults:
+      run:
+        working-directory: lms-plugin
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Build the installable zip
+        id: zip
+        run: echo "path=$(bin/build-zip.sh "$RUNNER_TEMP/dist")" >> "$GITHUB_OUTPUT"
+      - name: Only runtime files are packaged, with the bundled libraries' licences
+        run: |
+          unzip -Z1 "${{ steps.zip.outputs.path }}" > files.txt
+          grep -qx "yalla-lms/yalla-lms.php" files.txt
+          grep -qx "yalla-lms/assets/vendor/pdfjs/LICENSE" files.txt
+          grep -qx "yalla-lms/assets/fonts/DejaVu-LICENSE.txt" files.txt
+          ! grep -E "^yalla-lms/(tests|vendor|bin|docs)/|composer|phpcs|phpunit" files.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: yalla-lms-plugin
+          path: ${{ steps.zip.outputs.path }}
+          if-no-files-found: error
 
   plugin-integration:
     name: Plugin end-to-end (WordPress + Tutor LMS)

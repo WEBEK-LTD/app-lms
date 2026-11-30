@@ -1,0 +1,59 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><link rel="stylesheet" href="v5.css"><style>
+.lay{display:grid;grid-template-columns:268px 1fr;gap:20px;padding:20px 40px 60px}
+.sb{padding:16px 12px;align-self:start}
+.sb .me{display:flex;gap:12px;align-items:center;padding:6px 10px 18px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.sb a{display:flex;gap:12px;align-items:center;padding:9px 10px;border-radius:10px;font-weight:500;color:var(--mut);font-size:14.5px}
+.sb a.on{background:var(--chip);color:var(--ink);font-weight:600}.sb a.on .ic{color:var(--brand)}
+.sb .c{margin-left:auto;font-size:12px}
+.sb .sep{font-size:12.5px;color:var(--faint);padding:18px 10px 6px}
+.hero{position:relative;border-radius:24px;overflow:hidden;height:300px;padding:34px 36px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero .ph{position:absolute;inset:0;background:url(img/art-gallery.webp) center 60%/cover}
+.hero .fade{position:absolute;inset:0;background:var(--hero-fade)}
+.hero>*{position:relative}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0 40px}
+.stats .tile{padding:22px 24px}
+.stats b{display:block;font-size:46px;letter-spacing:-.06em;line-height:1;margin-top:14px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.cc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:40px}
+.co{padding:10px}
+.co .photo{aspect-ratio:16/10;border-radius:14px}
+.co .b{padding:14px 8px 8px}
+.co .t{font-weight:700;font-size:17px;letter-spacing:-.02em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two .tile{overflow:hidden}
+.ev{display:flex;gap:16px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line-2)}
+.ev .d{width:52px;height:52px;border-radius:14px;background:var(--chip);text-align:center;flex:none;display:flex;flex-direction:column;justify-content:center}
+.ev .d b{font-size:20px;letter-spacing:-.04em;line-height:1}.ev .d small{font-size:11px;color:var(--mut)}
+</style></head><body>
+<div class="nav topbar"><div class="logo"><i></i>atelier</div><div class="l"><a>Courses</a><a>Paths</a><a>Live</a><a>Exams</a></div><div class="sp"></div><i data-i="bell" data-s="19"></i><span class="av me"></span></div>
+<div class="lay">
+ <div class="sb tile">
+  <div class="me"><span class="av me" style="width:44px;height:44px"></span><div><b style="font-weight:600">Ahmed Mostafa</b><div class="mut" style="font-size:13px">Student · Instructor</div></div></div>
+  <a class="on"><i data-i="layout-dashboard" data-s="18"></i>Dashboard</a><a><i data-i="user" data-s="18"></i>My Profile</a><a><i data-i="book-open" data-s="18"></i>Enrolled Courses<span class="c">12</span></a><a><i data-i="heart" data-s="18"></i>Wishlist</a><a><i data-i="star" data-s="18"></i>Reviews</a><a><i data-i="clipboard-check" data-s="18"></i>My Quiz Attempts</a><a><i data-i="receipt" data-s="18"></i>Order History</a><a><i data-i="messages-square" data-s="18"></i>Question &amp; Answer</a><a><i data-i="calendar" data-s="18"></i>Calendar</a><a><i data-i="award" data-s="18"></i>Certificates</a>
+  <div class="sep">Instructor</div><a><i data-i="graduation-cap" data-s="18"></i>My Courses</a><a><i data-i="package" data-s="18"></i>My Bundles</a><a><i data-i="notebook-pen" data-s="18"></i>Assignments</a><a><i data-i="megaphone" data-s="18"></i>Announcements</a><a><i data-i="clipboard-list" data-s="18"></i>Quiz Attempts</a><a><i data-i="chart-line" data-s="18"></i>Analytics</a><a><i data-i="wallet" data-s="18"></i>Withdrawals</a>
+  <div class="sep">Account</div><a><i data-i="settings" data-s="18"></i>Settings</a><a><i data-i="log-out" data-s="18"></i>Logout</a>
+ </div>
+ <div>
+  <div class="hero"><div class="ph"></div><div class="fade"></div><div class="grain"></div>
+   <div class="mut" style="font-size:14px">Continue where you left off</div><div class="h2" style="margin:8px 0 6px">Designing Space</div><div class="mut">Next: Light as a building material · 22 min</div>
+   <div class="row" style="margin-top:20px;gap:16px"><a class="btn b-pri"><i data-i="play" data-s="16"></i>Resume lesson</a><div class="bar" style="width:220px"><i style="width:37%"></i></div><span class="mut" style="font-size:14px">37% complete</span></div></div>
+  <div class="stats"><div class="tile"><span class="mut" style="font-size:14px">Enrolled Courses</span><b>12</b></div><div class="tile"><span class="mut" style="font-size:14px">Active Courses</span><b>4</b></div><div class="tile"><span class="mut" style="font-size:14px">Completed Courses</span><b>8</b></div><div class="tile"><span class="mut" style="font-size:14px">Certificates</span><b>7</b></div></div>
+  <div class="sh"><div class="h3">In progress</div><a class="row mut" style="gap:6px;font-size:14px">View all<i data-i="arrow-right" data-s="15"></i></a></div>
+  <div class="cc">
+   <div class="co tile"><div class="photo" style="background-image:url(img/tourist-and-building.webp)"></div><div class="b"><div class="t">Street and Architectural Photography</div><div class="mut" style="font-size:14px;margin:2px 0 12px">Next: Final exam</div><div class="row"><div class="bar" style="flex:1"><i style="width:92%"></i></div><b style="font-size:13px">92%</b></div></div></div>
+   <div class="co tile"><div class="photo" style="background-image:url(img/parthenon-square.webp)"></div><div class="b"><div class="t">Classical Orders</div><div class="mut" style="font-size:14px;margin:2px 0 12px">Next: The Doric temple</div><div class="row"><div class="bar" style="flex:1"><i style="width:14%"></i></div><b style="font-size:13px">14%</b></div></div></div>
+   <div class="co tile"><div class="photo" style="background-image:url(img/typewriter.webp)"></div><div class="b"><div class="t">Writing About Design</div><div class="mut" style="font-size:14px;margin:2px 0 12px">Next: The review essay</div><div class="row"><div class="bar" style="flex:1"><i style="width:58%"></i></div><b style="font-size:13px">58%</b></div></div></div>
+  </div>
+  <div class="two">
+   <div class="tile"><div style="padding:20px 20px 6px" class="h3">Upcoming</div>
+    <div class="ev"><div class="d"><b>02</b><small>DEC</small></div><div style="flex:1"><b style="font-weight:600">Assignment due: Sketch your own room</b><div class="mut" style="font-size:13.5px">Designing Space · 11:59 PM</div></div><span class="tag t-warn">2 days</span></div>
+    <div class="ev"><div class="d"><b>09</b><small>DEC</small></div><div style="flex:1"><b style="font-weight:600">Live studio critique</b><div class="mut" style="font-size:13.5px">Zoom · 7:00 PM</div></div><a class="btn b-glass b-xs">Join</a></div>
+    <div class="ev" style="border:0"><div class="d"><b>12</b><small>DEC</small></div><div style="flex:1"><b style="font-weight:600">Topic 3 unlocks</b><div class="mut" style="font-size:13.5px">Materials that age well</div></div><span class="tag">Content drip</span></div></div>
+   <div class="tile"><div style="padding:20px 20px 6px" class="h3">My Quiz Attempts</div><table><tr><th>Quiz</th><th>Marks</th><th>Result</th></tr>
+    <tr><td><b style="font-weight:600">Reading a plan</b><div class="mut" style="font-size:13px">Nov 29 · 12 questions</div></td><td>90%</td><td><span class="tag t-ok">Pass</span></td></tr>
+    <tr><td><b style="font-weight:600">Street photography final</b><div class="mut" style="font-size:13px">Nov 27 · 40 questions</div></td><td>—</td><td><span class="tag t-warn">Pending</span></td></tr>
+    <tr><td style="border:0"><b style="font-weight:600">The classical orders</b><div class="mut" style="font-size:13px">Nov 24 · 15 questions</div></td><td style="border:0">40%</td><td style="border:0"><span class="tag t-bad">Fail</span></td></tr></table></div>
+  </div>
+ </div>
+</div>
+<script src="icons.js"></script></body></html>

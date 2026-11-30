@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="mock.css"><style>
+.cols{display:grid;grid-template-columns:470px 1fr;gap:22px}
+.st{display:flex;gap:26px;background:var(--surface);padding:0 28px;border-bottom:1px solid var(--line)}
+.st div{padding:14px 0;font-weight:600;color:var(--muted);font-size:13.5px}.st .on{color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
+.sec{padding:18px 20px;border-bottom:1px solid var(--line-2);display:grid;gap:14px}
+.sec h4{font-size:13px;font-weight:600}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pr{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;font-weight:600}
+.pr.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.pr .sw{display:flex;height:34px;border-radius:7px;overflow:hidden;margin-bottom:8px}.pr .sw i{flex:1}
+.color{display:flex;align-items:center;gap:12px}
+.color .chip{width:40px;height:40px;border-radius:10px;border:1px solid rgba(0,0,0,.08);flex:none}
+.color>div:nth-child(2){flex:1}.color .f{font-family:ui-monospace,monospace;font-size:13px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px;background:var(--canvas)}
+.seg div{flex:1;text-align:center;padding:7px;border-radius:8px;font-weight:600;font-size:12.5px;color:var(--muted)}
+.seg .on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.slider{height:4px;background:var(--line);border-radius:9px;position:relative}.slider i{position:absolute;left:0;top:0;bottom:0;width:45%;background:var(--ink);border-radius:9px}.slider b{position:absolute;left:45%;top:-7px;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.prev{padding:0;overflow:hidden}
+.prev .bar2{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;background:var(--canvas)}
+.prev .bar2 span{width:10px;height:10px;border-radius:50%;background:#ddd8cf}
+.stage{padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:18px;background:var(--canvas)}
+.cc .cover{height:150px;border-radius:var(--r) var(--r) 0 0}
+.cc .b{padding:16px}
+.op{display:flex;gap:12px;align-items:center;padding:13px 14px;border:1px solid var(--line);border-radius:12px;margin-top:8px;font-size:14px;background:#fff}
+.op .k{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--muted)}
+.op.sel{border-color:var(--brand);background:var(--brand-tint)}.op.sel .k{background:var(--brand);border-color:var(--brand);color:#fff}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:22px 26px}
+.th{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.th .tp{height:84px;position:relative;padding:12px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.th .tp b{font-family:var(--serif);font-weight:500;font-size:16px}
+.th .tp small{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.th .bt{padding:10px 12px;display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:600}
+.th .bt span{padding:6px 10px;border-radius:7px;color:#fff}
+</style></head><body>
+<div class="wp-bar"><b style="color:#fff">ⓦ</b><span>Academy</span></div>
+<div class="wp">
+ <div class="wp-side"><div>Dashboard</div><div>Posts</div><div>Media</div><div class="on">Masar LMS</div><div class="sub"><div>Courses</div><div>Quizzes &amp; Exams</div><div>Question Bank</div><div>Results</div><div>Students</div><div>Orders</div><div>Reports</div><div class="cur">Settings</div></div><div>Appearance</div></div>
+ <div class="wp-main">
+  <div class="ph"><span class="eyebrow">Settings</span><h1>Appearance &amp; brand</h1><span style="margin-left:auto" class="row"><a class="btn btn-ghost btn-sm">Reset</a><a class="btn btn-o btn-sm"><i data-i="download" data-s="15"></i>Export theme</a><a class="btn btn-p btn-sm">Save changes</a></span></div>
+  <div class="st"><div>General</div><div>Course</div><div>Learning</div><div>Exams</div><div>Payments</div><div>Instructors</div><div class="on">Appearance</div><div>Emails</div><div>Certificates</div><div>Advanced</div></div>
+  <div class="pbody"><div class="cols">
+   <div class="box" style="margin:0">
+    <div class="sec"><h4>Start from a preset</h4>
+     <div class="presets">
+      <div class="pr on"><div class="sw"><i style="background:#0f4c3a"></i><i style="background:#b08433"></i><i style="background:#f7f5f0"></i></div>Emerald &amp; Brass</div>
+      <div class="pr"><div class="sw"><i style="background:#1c2333"></i><i style="background:#c2643a"></i><i style="background:#f6f4f1"></i></div>Midnight &amp; Copper</div>
+      <div class="pr"><div class="sw"><i style="background:#6b1f2a"></i><i style="background:#c9a66b"></i><i style="background:#f8f4ee"></i></div>Bordeaux &amp; Sand</div>
+      <div class="pr"><div class="sw"><i style="background:#17181a"></i><i style="background:#d4ff3a"></i><i style="background:#f4f4f2"></i></div>Graphite &amp; Lime</div>
+      <div class="pr"><div class="sw"><i style="background:#0b3b5c"></i><i style="background:#e0a526"></i><i style="background:#f5f7f8"></i></div>Harbour &amp; Saffron</div>
+      <div class="pr" style="display:grid;place-items:center;color:var(--muted)"><i data-i="plus" data-s="18"></i>Custom</div>
+     </div></div>
+    <div class="sec"><h4>Brand colors</h4>
+     <div class="color"><span class="chip" style="background:#0f4c3a"></span><div><b style="font-size:13px">Primary</b><div class="mut" style="font-size:12px">Buttons, links, progress, selected answers</div></div><div class="f" style="width:120px;flex:none">#0F4C3A</div></div>
+     <div class="color"><span class="chip" style="background:#b08433"></span><div><b style="font-size:13px">Accent</b><div class="mut" style="font-size:12px">Badges, ratings, highlights, numbering</div></div><div class="f" style="width:120px;flex:none">#B08433</div></div>
+     <div class="color"><span class="chip" style="background:#f7f5f0"></span><div><b style="font-size:13px">Background tone</b><div class="mut" style="font-size:12px">Page canvas behind cards</div></div><div class="f" style="width:120px;flex:none">#F7F5F0</div></div>
+     <div class="color"><span class="chip" style="background:#15171b"></span><div><b style="font-size:13px">Text</b><div class="mut" style="font-size:12px">Headings and body copy</div></div><div class="f" style="width:120px;flex:none">#15171B</div></div>
+     <div class="row mut" style="font-size:12.5px;gap:8px"><i data-i="shield-check" data-s="15" style="color:var(--ok)"></i>Contrast checked: all text passes WCAG AA on these colors.</div>
+    </div>
+    <div class="sec"><h4>Typography</h4>
+     <div><label class="l">Headings</label><div class="seg"><div class="on" style="font-family:var(--serif)">Editorial serif</div><div>Modern sans</div><div>Theme font</div></div></div>
+     <div class="g2" style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label class="l">Latin font</label><div class="f">Inter</div></div><div><label class="l">Arabic font</label><div class="f" style="font-family:'IBM Plex Sans Arabic'">IBM Plex Arabic</div></div></div>
+    </div>
+    <div class="sec"><h4>Shape &amp; mode</h4>
+     <div><label class="l">Corner radius · 14px</label><div class="slider"><i></i><b></b></div></div>
+     <div><label class="l">Color mode</label><div class="seg"><div class="on">Light</div><div>Dark</div><div>Follow visitor</div></div></div>
+     <div class="row" style="justify-content:space-between"><span>Use my theme's colors instead</span><span class="toggle"></span></div>
+    </div>
+    <div class="sec" style="border:0"><h4>Logo</h4><div class="row"><span class="mark" style="width:44px;height:44px;border-radius:11px;background:var(--brand);color:var(--accent);display:grid;place-items:center"><i data-i="graduation-cap" data-s="22"></i></span><a class="btn btn-o btn-sm"><i data-i="upload" data-s="15"></i>Upload logo</a><span class="mut" style="font-size:12px">Used in the learning page, exams, certificates and emails</span></div></div>
+   </div>
+   <div>
+    <div class="card prev">
+     <div class="bar2"><span></span><span></span><span></span><b style="margin-left:10px;font-size:12px" class="mut">Live preview</b></div>
+     <div class="stage">
+      <div class="card cc" style="overflow:hidden"><div class="cover"><div class="k">Development</div><div class="t">Full-Stack Bootcamp</div></div><div class="b"><div class="row" style="justify-content:space-between"><span class="stars"><i data-i="star" data-s="13"></i><i data-i="star" data-s="13"></i><i data-i="star" data-s="13"></i><i data-i="star" data-s="13"></i><i data-i="star" data-s="13"></i></span><span class="badge b-acc">Bestseller</span></div><div style="font-weight:600;margin:8px 0 4px">The Complete Full-Stack Web Development Bootcamp</div><div class="mut" style="font-size:12.5px">96 lessons · 42h 30m</div><div class="row" style="justify-content:space-between;margin-top:14px"><b class="serif" style="font-size:22px">$49.99</b><a class="btn btn-p btn-sm">Enroll now</a></div></div></div>
+      <div class="card" style="padding:20px"><div class="eyebrow" style="color:var(--accent)">Question 7 of 20</div><div class="serif" style="font-size:20px;margin:8px 0 6px;line-height:1.25">Which declaration spaces the boxes evenly between them?</div>
+       <div class="op"><span class="k">A</span>space-around</div><div class="op sel"><span class="k">B</span>space-between</div><div class="op"><span class="k">C</span>stretch</div>
+       <div class="row" style="margin-top:14px"><div class="bar" style="flex:1"><i style="width:35%"></i></div><span class="mut" style="font-size:12px">35%</span></div></div>
+     </div>
+    </div>
+    <div class="box" style="margin-top:20px"><div class="bh">The same platform under four other brands<span class="mut" style="font-weight:400;margin-left:auto;font-size:12.5px">one click each</span></div>
+     <div class="themes">
+      <div class="th"><div class="tp" style="background:#1c2333"><small style="color:#c2643a">Business</small><b>MBA Essentials</b></div><div class="bt"><span style="background:#1c2333">Enroll</span><i style="color:#c2643a" class="fill"><i data-i="star" data-s="13"></i></i></div></div>
+      <div class="th"><div class="tp" style="background:#6b1f2a"><small style="color:#c9a66b">Law</small><b>Contract Law</b></div><div class="bt"><span style="background:#6b1f2a">Enroll</span><i style="color:#c9a66b" class="fill"><i data-i="star" data-s="13"></i></i></div></div>
+      <div class="th"><div class="tp" style="background:#17181a"><small style="color:#d4ff3a">Design</small><b>Motion Design</b></div><div class="bt"><span style="background:#17181a">Enroll</span><i style="color:#7a9a00" class="fill"><i data-i="star" data-s="13"></i></i></div></div>
+      <div class="th"><div class="tp" style="background:#0b3b5c"><small style="color:#e0a526">Medicine</small><b>Clinical Anatomy</b></div><div class="bt"><span style="background:#0b3b5c">Enroll</span><i style="color:#e0a526" class="fill"><i data-i="star" data-s="13"></i></i></div></div>
+     </div></div>
+   </div>
+  </div></div>
+ </div>
+</div>
+<script src="icons.js"></script></body></html>

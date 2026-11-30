@@ -15,7 +15,7 @@ import { requireClient } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { dashboardText, type DashboardText } from "@/lib/dashboard-lang";
 import { encryptionKey } from "@/lib/env";
-import { latestRelease } from "@/lib/license/service";
+import { latestRelease, yallaLmsCode } from "@/lib/license/service";
 import { ACCOUNT_STATE_LABEL } from "@/lib/license/status";
 import { comparePlans, formatStorage, hasFeature, isPlan, lowestPlanWith, planFeaturesFor, planName, planOffered, planPrice, plansInOrder, plansOfFamily, STUDIO_ONLY_FEATURES, lifetimeNoteOf, limitDefName, cleanLimitDefs, formatLimit, mainPeriodOf, type Plan, type PlanInfo, type PlanLimitDef } from "@/lib/plans";
 import { isLifetimeEnd, isPeriodKey, paymentMonthsOf, PERIOD_KEYS, type PeriodKey } from "@/lib/billing/periods";
@@ -198,6 +198,8 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   // and (75) no license key: only an app on WordPress uses it.
   const plugin = usesPlugin(app);
   const key = license && plugin ? revealLicenseKey(license, encryptionKey()) : null;
+  // 237 Yalla LMS's code, when the plan or an add-on has it: the same license, by another name.
+  const lmsCode = key && currentPlan && hasFeature(currentPlan, "yalla_lms") ? yallaLmsCode(key) : null;
   const active = state === "active";
   // 30 What the site runs, as its plugin reports it.
   const site = activation && app ? siteMatch(app, activation) : null;
@@ -300,6 +302,15 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
               {key}
             </code>
             <CopyButton value={key} label={t("license.copyKey")} copiedLabel={t("common.copied")} />
+          </div>
+        ) : null}
+        {lmsCode ? (
+          <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-(--sp-soft) px-4 py-3" data-yalla-lms-code="">
+            <span className="w-full text-[13px] font-semibold text-(--sp-muted)">{t("license.yallaLmsCode")}</span>
+            <code dir="ltr" className="min-w-0 flex-1 font-mono text-lg font-bold tracking-wider break-all" aria-label={t("license.yallaLmsCode")}>
+              {lmsCode}
+            </code>
+            <CopyButton value={lmsCode} label={t("license.copyYallaLmsCode")} copiedLabel={t("common.copied")} />
           </div>
         ) : null}
         <KitFacts columns>

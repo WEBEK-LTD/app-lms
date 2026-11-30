@@ -1,0 +1,90 @@
+/* Yalla LMS content protection: watermark, player, PDF viewer, guards. */
+.yl-protect{--yl-brand:#3ddc97;--yl-ink:#f5f5f4;--yl-panel:rgba(12,12,14,.72);position:relative;isolation:isolate}
+.yl-protect,.yl-protect *{box-sizing:border-box}
+
+/* Watermark ---------------------------------------------------------- */
+.yl-wm{position:absolute!important;inset:0!important;z-index:2147483000!important;pointer-events:none!important;overflow:hidden!important;display:block!important;visibility:visible!important;opacity:1!important;transform:none!important;contain:strict}
+.yl-wm-tile{position:absolute;inset:-60%;background-repeat:repeat;transform:rotate(-24deg)}
+.yl-wm-move{position:absolute;white-space:nowrap;font:600 var(--yl-wm-size,15px)/1.2 'Schibsted Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;letter-spacing:.01em;transition:opacity .6s ease;unicode-bidi:plaintext}
+.yl-wm-move.out{opacity:0!important}
+
+/* Shield (focus loss, screenshot keys, devtools, tamper) ------------ */
+.yl-shield{position:absolute;inset:0;z-index:2147483001;display:none;place-items:center;text-align:center;padding:24px;background:rgba(9,9,11,.82);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);color:#f5f5f4;font:500 15px/1.5 'Schibsted Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;border-radius:inherit}
+.yl-shield .in{display:grid;gap:12px;justify-items:center;max-width:360px}
+.yl-shield svg{opacity:.8}
+.yl-shield button{border:0;border-radius:10px;padding:9px 16px;font-weight:600;font-size:14px;line-height:1;font-family:inherit;background:#f5f5f4;color:#0a0a0a;cursor:pointer}
+.yl-shielded .yl-protect>.yl-shield,.yl-protect.yl-locked>.yl-shield,.yl-protect.yl-shield-on>.yl-shield{display:grid}
+.yl-shielded .yl-protect>:not(.yl-wm):not(.yl-shield),.yl-protect.yl-locked>:not(.yl-wm):not(.yl-shield),.yl-protect.yl-shield-on>:not(.yl-wm):not(.yl-shield){filter:blur(28px)}
+
+/* Text and images ---------------------------------------------------- */
+.yl-protect-text{border-radius:14px}
+html.yl-nocopy .yl-protect,html.yl-nocopy .yl-protect *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.yl-image{margin:0;overflow:hidden;border-radius:14px;line-height:0}
+.yl-image img{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none}
+.yl-image figcaption{line-height:1.5;font-size:13px;opacity:.7;padding:8px 2px 0}
+
+/* Player ------------------------------------------------------------- */
+.yl-player{aspect-ratio:var(--yl-ratio,16/9);width:100%;background:#000;border-radius:16px;overflow:hidden;color:var(--yl-ink);font:500 13px/1 'Schibsted Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+.yl-player video,.yl-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000;object-fit:contain}
+.yl-player:fullscreen,.yl-pdf:fullscreen{border-radius:0;aspect-ratio:auto;width:100vw;height:100vh}
+.yl-player:-webkit-full-screen{border-radius:0;width:100vw;height:100vh}
+.yl-pl-ui{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;transition:opacity .25s ease}
+.yl-player.idle .yl-pl-ui{opacity:0;cursor:none}
+.yl-pl-hit{position:absolute;inset:0;background:transparent;border:0;cursor:pointer}
+.yl-pl-big{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(10,10,12,.62);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px rgba(255,255,255,.14) inset;cursor:pointer;transition:transform .2s ease,background .2s ease}
+.yl-pl-big:hover{transform:scale(1.06);background:var(--yl-brand);color:#06140e}
+.yl-pl-big svg{margin-inline-start:4px}
+.yl-player.playing .yl-pl-big{opacity:0;pointer-events:none;transform:scale(.9)}
+.yl-pl-bar{position:relative;display:flex;align-items:center;gap:6px;padding:28px 12px 10px;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,0));direction:ltr}
+.yl-pl-bar button{width:36px;height:36px;flex:none;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;color:#fff;cursor:pointer;padding:0}
+.yl-pl-bar button:hover,.yl-pl-bar button:focus-visible{background:rgba(255,255,255,.12);outline:0}
+.yl-pl-time{font-variant-numeric:tabular-nums;color:rgba(255,255,255,.86);padding:0 6px;white-space:nowrap}
+.yl-pl-track{position:relative;flex:1;height:22px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.yl-pl-track i{position:absolute;left:0;height:4px;border-radius:4px;top:9px}
+.yl-pl-track .bg{right:0;background:rgba(255,255,255,.2)}
+.yl-pl-track .buf{background:rgba(255,255,255,.34)}
+.yl-pl-track .fill{background:var(--yl-brand)}
+.yl-pl-track .knob{width:13px;height:13px;top:4.5px;margin-left:-6.5px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4);transform:scale(0);transition:transform .15s}
+.yl-pl-track:hover .knob,.yl-pl-track.drag .knob{transform:scale(1)}
+.yl-pl-track:hover i:not(.knob){height:6px;top:8px}
+.yl-pl-speed{width:auto!important;padding:0 10px!important;font-weight:600;font-size:13px;line-height:1;font-family:inherit!important;font-family:inherit!important}
+.yl-pl-vol{width:70px;accent-color:var(--yl-brand)}
+.yl-pl-blockers i{position:absolute;z-index:3;display:block}
+.yl-pl-blockers .top{left:0;right:0;top:0;height:64px}
+.yl-pl-blockers .logo{right:0;bottom:0;width:150px;height:52px}
+.yl-pl-fs{position:absolute;z-index:4;top:12px;right:12px;width:38px;height:38px;border:0;border-radius:10px;display:grid;place-items:center;background:rgba(10,10,12,.55);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.yl-pl-msg{position:absolute;inset:0;z-index:4;display:grid;place-items:center;padding:24px;text-align:center;background:rgba(0,0,0,.7);font-size:14px;line-height:1.5}
+@media (max-width:560px){.yl-pl-vol,.yl-pl-speed{display:none}.yl-pl-big{width:62px;height:62px;margin:-31px 0 0 -31px}}
+
+/* PDF viewer --------------------------------------------------------- */
+.yl-pdf{display:flex;flex-direction:column;height:var(--yl-h,720px);border-radius:16px;overflow:hidden;background:#1a1a1d;color:#f5f5f4;font:500 13px/1 'Schibsted Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;border:1px solid rgba(255,255,255,.08)}
+.yl-pdf-in{display:flex;flex-direction:column;flex:1;min-height:0}
+.yl-pdf-bar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#0f0f11;border-bottom:1px solid rgba(255,255,255,.08);direction:ltr;flex:none}
+.yl-pdf-bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;padding:0 6px}
+.yl-pdf-bar button,.yl-pdf-bar a{height:32px;min-width:32px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:8px;background:transparent;color:inherit;cursor:pointer;text-decoration:none;font-weight:600;font-size:13px;line-height:1;font-family:inherit}
+.yl-pdf-bar button:hover,.yl-pdf-bar a:hover{background:rgba(255,255,255,.1)}
+.yl-pdf-bar .pg{display:inline-flex;align-items:center;gap:6px;color:rgba(245,245,244,.7);font-variant-numeric:tabular-nums}
+.yl-pdf-bar .pg input{width:44px;height:28px;border-radius:7px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;text-align:center;font:inherit}
+.yl-pdf-pages{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;align-items:center;gap:14px;overscroll-behavior:contain}
+.yl-pdf-page{position:relative;background:#fff;box-shadow:0 12px 40px -12px rgba(0,0,0,.6);border-radius:3px;overflow:hidden;flex:none}
+.yl-pdf-page canvas{display:block;width:100%;height:100%}
+.yl-pdf-load{margin:auto;opacity:.6}
+@media (max-width:560px){.yl-pdf-bar .t{display:none}.yl-pdf-pages{padding:10px}}
+
+/* File card + signed-out card ---------------------------------------- */
+.yl-file-card{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;border:1px solid rgba(127,127,127,.22);background:rgba(127,127,127,.06)}
+.yl-file-ic{width:42px;height:42px;flex:none;border-radius:11px;display:grid;place-items:center;background:rgba(61,220,151,.14);color:#0b8a5a}
+.yl-file-meta{flex:1;min-width:0;display:grid;gap:3px}
+.yl-file-meta b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yl-file-meta small{opacity:.6;font-size:12.5px}
+.yl-file-note{font-size:13px;opacity:.6}
+.yl-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;background:#0b0b0c;color:#fff!important;text-decoration:none!important;font-weight:600;font-size:14px}
+.yl-locked-card{display:grid;gap:12px;justify-items:start;padding:22px;border-radius:14px;border:1px dashed rgba(127,127,127,.35)}
+.yl-locked-card p{margin:0}
+
+/* Print -------------------------------------------------------------- */
+@media print{
+	html.yl-noprint body *{visibility:hidden!important}
+	html.yl-noprint body::after{content:attr(data-yl-print);visibility:visible;position:fixed;inset:0;display:grid;place-items:center;font:600 18px/1.4 system-ui,sans-serif;color:#000}
+	html.yl-noprint .yl-protect{display:none!important}
+}

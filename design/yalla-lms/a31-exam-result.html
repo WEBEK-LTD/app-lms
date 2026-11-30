@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="academy.css"><style>
+.bar{border-radius:22px}
+.bar .in{height:78px;display:flex;align-items:center;gap:18px;padding:0 22px}
+.bar .bk{width:42px;height:42px;border-radius:50%;border:1px solid var(--panel-line);display:grid;place-items:center;flex:none}
+.bar .tt small{display:block;font-size:12px;color:var(--on-panel-mut)}
+.bar .tt b{display:block;font-size:16px}
+.bar .rt{margin-left:auto;display:flex;gap:8px}
+.hero{margin-top:24px;border-radius:26px;background:var(--soft);padding:40px;display:grid;grid-template-columns:260px 1fr;gap:44px;align-items:center}
+.ring{width:260px;height:260px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .v b{font-size:76px;letter-spacing:-.06em;line-height:1}
+.ring .v span{font-size:13px;color:var(--mut);font-weight:600;margin-top:4px}
+.hero .h2{font-size:56px}
+.hero p{color:var(--ink-2);font-size:16px;margin:14px 0 0;max-width:640px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:26px}
+.stats div{background:#fff;border-radius:16px;padding:16px}
+.stats b{display:block;font-size:26px;letter-spacing:-.04em;line-height:1.1}
+.stats span{font-size:12.5px;color:var(--mut);font-weight:600}
+.lay{display:grid;grid-template-columns:1fr 400px;gap:24px;margin-top:24px}
+.sec{padding:28px;align-self:start}
+.sec h3{font-size:22px;letter-spacing:-.03em}
+.flt{display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--soft)}
+.flt span{padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600;color:var(--mut)}
+.flt .on{background:var(--panel);color:#fff}
+.ans{border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:14px}
+.ans .hd{display:flex;align-items:center;gap:12px}
+.ans .st{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff}
+.ans .q{flex:1;font-weight:700;font-size:15.5px}
+.ans .pt{font-size:13px;font-weight:700}
+.ans .ln{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:12px;font-size:14px;margin-top:8px}
+.ans .ln small{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;width:110px;flex:none}
+.ex{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--soft);font-size:13.5px;color:var(--ink-2);display:flex;gap:12px}
+.ex .ic{color:var(--cta);flex:none;margin-top:2px}
+.cert{background:var(--panel);color:#fff;border-radius:24px;padding:24px}
+.cert .pv{height:170px;border-radius:14px;background:#fff;color:var(--ink);padding:16px;position:relative;margin:16px 0 18px;border:6px solid #f3f6f5;box-shadow:inset 0 0 0 1px var(--line)}
+.cert .pv small{font-size:9px;letter-spacing:.2em;font-weight:700;color:var(--eyebrow)}
+.cert .pv b{display:block;font-size:22px;letter-spacing:-.03em;margin:6px 0 2px}
+.cert .pv span{font-size:11px;color:var(--mut)}
+.cert .pv .sl{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:var(--cta);display:grid;place-items:center;color:#fff}
+.lb{padding:24px;margin-top:16px}
+.lb .r{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+.lb .r .n{width:26px;font-weight:800;color:var(--mut)}
+.lb .r .av{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:12.5px;background:var(--soft)}
+.lb .r .t{flex:1;font-weight:600}
+.lb .r.me{background:var(--soft);margin:0 -12px;padding:11px 12px;border-radius:12px;border-top-color:transparent}
+.lb .r.me .av{background:var(--cta);color:#fff}
+.rate{padding:24px;margin-top:16px}
+.stars{display:flex;gap:6px;margin:14px 0}
+.stars>.ic{color:var(--cta)}
+.stars .e{color:#d3dbd8}
+.ta{height:96px;border-radius:14px;background:var(--soft);padding:14px 16px;font-size:14px;color:var(--ink-2);margin-bottom:14px}
+</style></head><body>
+<div class="panel bar"><div class="in">
+ <a class="bk"><i data-i="arrow-left" data-s="18"></i></a>
+ <span class="crest" style="width:38px;height:38px;border-radius:11px;background:var(--cta);display:grid;place-items:center;font-weight:800;font-size:17px;flex:none">A</span>
+ <div class="tt"><small>Designing Space · Topic 2 · Attempt 2 of 2</small><b>Result: Proportion and the body</b></div>
+ <div class="rt"><a class="btn ghost sm"><i data-i="download" data-s="16"></i>Download report</a><a class="btn cta sm">Continue to Topic 3<i data-i="arrow-right" data-s="16"></i></a></div>
+</div></div>
+
+<div class="wrap">
+ <div class="hero">
+  <div class="ring"><svg width="260" height="260" viewBox="0 0 260 260"><circle cx="130" cy="130" r="112" fill="none" stroke="#e3e8e6" stroke-width="20"/><circle cx="130" cy="130" r="112" fill="none" stroke="#0f3a32" stroke-width="20" stroke-linecap="round" stroke-dasharray="591 704"/><circle cx="130" cy="130" r="112" fill="none" stroke="#f0803c" stroke-width="4" stroke-dasharray="2 702" stroke-dashoffset="-492"/></svg>
+   <div class="v"><b>84%</b><span>Pass mark 70%</span></div></div>
+  <div>
+   <div class="row" style="gap:8px;margin-bottom:16px"><span class="tag ok" style="height:30px;padding:0 14px;font-size:13px"><span style="display:inline-flex;margin-right:6px"><i data-i="circle-check" data-s="15"></i></span>Passed</span><span class="tag lt" style="height:30px;padding:0 14px;font-size:13px">Submitted Mon 30 Nov, 12:06</span></div>
+   <div class="h2">Well done, Ahmed. <span class="g">Topic 3 is unlocked.</span></div>
+   <p>You scored 16.75 out of 20 points. One essay is still with Layla Nasser — your final score can only go up when it's graded.</p>
+   <div class="stats">
+    <div><b style="color:var(--ok)">17</b><span>Correct</span></div>
+    <div><b style="color:#b4321f">1</b><span>Incorrect · −0.25</span></div>
+    <div><b>1</b><span>Skipped</span></div>
+    <div><b style="color:var(--warn)">1</b><span>Awaiting review</span></div>
+    <div><b>24:10</b><span>Time taken of 30:00</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="lay">
+  <div class="card sec">
+   <div class="row" style="justify-content:space-between"><div><div class="eb" style="margin-bottom:6px">Answer review</div><h3>Go through your answers</h3></div><div class="flt"><span class="on">All 20</span><span>Correct</span><span>Incorrect</span><span>Pending</span></div></div>
+
+   <div class="ans"><div class="hd"><span class="st" style="background:var(--ok)"><i data-i="check" data-s="16" data-w="3"></i></span><span class="q">Q3 · What is the height of the Modulor's reference man?</span><span class="pt" style="color:var(--ok)">+1</span></div>
+    <div class="ln" style="background:var(--ok-soft)"><small style="color:var(--ok)">Your answer</small><b>1.83 m (with raised arm 2.26 m)</b></div></div>
+
+   <div class="ans"><div class="hd"><span class="st" style="background:#b4321f"><i data-i="x" data-s="16" data-w="3"></i></span><span class="q">Q7 · Which of these façades is laid out on golden-section proportions?</span><span class="pt" style="color:#b4321f">−0.25</span></div>
+    <div class="ln" style="background:#fbecea"><small style="color:#b4321f">Your answer</small><span>A · Photo 1 only</span></div>
+    <div class="ln" style="background:var(--ok-soft)"><small style="color:var(--ok)">Correct</small><b>C · Photos 1 and 3</b></div>
+    <div class="ex"><i data-i="lightbulb" data-s="18"></i><span><b style="color:var(--ink)">Why:</b> The Parthenon's front (Photo 1) is the classic example, but the window grid in Photo 3 also uses 1:1.618 — each pane is 62 × 100 cm. Photo 2 is a 1:2 block. Revisit Lesson 8 at 06:24.</span></div></div>
+
+   <div class="ans"><div class="hd"><span class="st" style="background:var(--warn)"><i data-i="hourglass" data-s="16"></i></span><span class="q">Q19 · Essay: Describe a room you know that feels calm.</span><span class="pt" style="color:var(--warn)">— / 10</span></div>
+    <div class="ln" style="background:var(--warn-soft);color:var(--warn)"><small>Awaiting review</small><span>212 words submitted · Layla Nasser usually grades within 3 days</span></div>
+    <div class="ex" style="font-style:italic"><i data-i="quote" data-s="18"></i><span>“My grandmother's sitting room in Heliopolis is almost a perfect square, about 5 by 5.3 metres, with a ceiling just over three metres high…”</span></div></div>
+
+   <a class="btn line wide sm" style="margin-top:16px">Show all 20 questions<i data-i="chevron-down" data-s="16"></i></a>
+  </div>
+
+  <div>
+   <div class="cert"><div class="row" style="justify-content:space-between"><b style="font-size:18px">Certificate progress</b><span class="tag or">2 of 4 exams</span></div>
+    <div class="pv"><small>ATELIER ACADEMY · CERTIFICATE</small><b>Ahmed Mostafa</b><span>Designing Space: The Language of Modern Interiors</span><div class="sl"><i data-i="award" data-s="22"></i></div></div>
+    <div style="font-size:13.5px;color:var(--on-panel-mut);margin-bottom:16px">Pass the last two topic exams and the final project to receive your certificate.</div>
+    <a class="btn cta wide sm"><i data-i="eye" data-s="16"></i>Preview certificate</a></div>
+
+   <div class="card lb"><div class="row" style="justify-content:space-between;margin-bottom:8px"><b style="font-size:18px">Leaderboard</b><span class="mut" style="font-size:12.5px">This exam · 312 students</span></div>
+    <div class="r"><span class="n">1</span><span class="av">NH</span><span class="t">Nour Hamdy</span><b>100%</b></div>
+    <div class="r"><span class="n">2</span><span class="av">YA</span><span class="t">Youssef Adel</span><b>96%</b></div>
+    <div class="r"><span class="n">3</span><span class="av">MF</span><span class="t">Mariam Fouad</span><b>93%</b></div>
+    <div class="r"><span class="n">…</span><span class="av" style="background:none"></span><span class="t mut" style="font-weight:500">Top 15% of students</span></div>
+    <div class="r me"><span class="n" style="color:var(--ink)">41</span><span class="av">AM</span><span class="t">You · Ahmed Mostafa</span><b>84%</b></div>
+   </div>
+
+   <div class="card rate"><b style="font-size:18px">How was this exam?</b><div class="mut" style="font-size:13px">Your rating helps Layla improve the questions.</div>
+    <div class="stars"><i data-i="star" data-s="28"></i><i data-i="star" data-s="28"></i><i data-i="star" data-s="28"></i><i data-i="star" data-s="28"></i><span style="color:#d3dbd8;display:flex"><i data-i="star" data-s="28"></i></span></div>
+    <div class="ta">Fair questions. Q7 was tricky — the photos were small until I opened them full size.</div>
+    <a class="btn dark wide sm">Send feedback</a></div>
+  </div>
+ </div>
+</div>
+<div style="height:60px"></div>
+<script src="academy.js"></script><script src="icons.js"></script></body></html>

@@ -1,0 +1,67 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="v4.css"><style>
+body{background:var(--soft)}
+.top{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 32px;gap:20px}
+.top .t{flex:1}.top .t div{font-size:13.5px;color:var(--muted)}.top .t b{font-size:17px;letter-spacing:-.02em}
+.clock{display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:8px;background:var(--ink);color:#fff;font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:35%;background:var(--brand)}
+.warn{width:1200px;margin:20px auto 0;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:10px;background:#fff;border:1px solid #f1dfb8;color:var(--warn);font-size:14.5px}
+.warn .k{margin-left:auto;font-weight:700}
+.lay{width:1200px;margin:20px auto 60px;display:grid;grid-template-columns:1fr 300px;gap:20px}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:40px 48px}
+.qn{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-size:14px;color:var(--muted)}
+.qtext{font-size:32px;line-height:1.2;letter-spacing:-.03em;font-weight:700;margin-bottom:10px;max-width:820px}
+.hint{color:var(--ink-2);font-size:14px;display:inline-flex;gap:8px;align-items:center;margin-bottom:26px;border-bottom:1px dashed var(--faint);padding-bottom:1px}
+.fig{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.fig .photo{height:190px;border-radius:10px;position:relative}
+.fig .photo b{position:absolute;left:10px;top:10px;width:28px;height:28px;border-radius:6px;background:#fff;display:grid;place-items:center;font-size:14px}
+.opts{display:grid;gap:10px}
+.op{display:flex;align-items:center;gap:14px;padding:17px 18px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.op .k{width:28px;height:28px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--muted);flex:none}
+.op.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.op.sel .k{background:var(--ink);color:#fff;border-color:var(--ink)}
+.foot{display:flex;align-items:center;gap:10px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line-2)}
+.side>div{background:#fff;border:1px solid var(--line);border-radius:14px}
+.nv{padding:22px}
+.nv h4{font-size:15px;font-weight:700;margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.grid span{height:40px;border-radius:8px;display:grid;place-items:center;font-weight:600;font-size:14px;border:1px solid var(--line);color:var(--ink-2);position:relative}
+.grid .a{background:var(--brand-soft);border-color:var(--brand-soft);color:var(--brand)}
+.grid .c{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid .f::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:#d97706}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;border:1px solid var(--line)}
+.kv{padding:16px 22px;border-top:1px solid var(--line-2);display:grid;gap:10px;font-size:14px}
+.kv .row{justify-content:space-between}
+:root{--brand:#1e3a5f;--brand-soft:#e8eef6}
+.qtext{font-size:30px;line-height:1.45;letter-spacing:0}.top .t b{letter-spacing:0}
+.grid .f::after{right:auto;left:4px}.legend i{margin-right:0;margin-left:7px}.fig .photo b{left:auto;right:10px}
+.warn .k{margin-left:0;margin-right:auto}
+</style></head><body>
+<div class="top"><span class="logo"><span class="m"></span></span><div class="t"><div>تصميم المساحات · الوحدة الأولى</div><b>قراءة المساحة — تقييم</b></div>
+ <span class="row mut" style="gap:7px;font-size:14px"><i data-i="shield-check" data-s="16"></i>مراقَب</span>
+ <div class="clock"><i data-i="timer" data-s="18"></i>18:42</div>
+ <a class="btn btn-line btn-sm">إنهاء الامتحان</a></div>
+<div class="prog"><i></i></div>
+<div class="warn"><i data-i="triangle-alert" data-s="17"></i>لقد غادرت نافذة الامتحان. بعد 3 مخالفات سيتم تسليم الامتحان تلقائيًا.<span class="k">1 من 3</span></div>
+<div class="lay">
+ <div class="q">
+  <div class="qn"><b style="color:var(--ink)">السؤال 7</b> من 20<span>·</span>اختيار بالصور<span>·</span>درجتان<span style="margin-left:auto" class="row"><i data-i="bookmark" data-s="16"></i>تعليم للمراجعة</span></div>
+  <div class="qtext">أي من هذه المساحات تستخدم الضوء الطبيعي المنتشر لتجعل الزائر يتمهّل؟</div>
+  <a class="hint"><i data-i="lightbulb" data-s="15"></i>إظهار التلميح</a>
+  <div class="fig"><div class="photo" style="background-image:url(img/museum.webp)"><b>أ</b></div><div class="photo" style="background-image:url(img/building-exterior.webp)"><b>ب</b></div><div class="photo" style="background-image:url(img/windows.webp)"><b>ج</b></div></div>
+  <div class="opts">
+   <div class="op sel"><span class="k">أ</span>ممر المعرض المضاء من السقف</div>
+   <div class="op"><span class="k">ب</span>الواجهة الزجاجية البارزة</div>
+   <div class="op"><span class="k">ج</span>النوافذ المتكررة</div>
+   <div class="op"><span class="k">د</span>لا شيء — جميعها تستخدم الضوء المباشر</div>
+  </div>
+  <div class="foot"><a class="btn btn-line"><i data-i="arrow-right" data-s="16"></i>السابق</a><span class="mut" style="flex:1;text-align:center;font-size:13.5px">تم الحفظ منذ ثانيتين</span><a class="btn btn-line">مسح</a><a class="btn btn-dark">التالي<i data-i="arrow-left" data-s="16"></i></a></div>
+ </div>
+ <div class="side"><div>
+  <div class="nv"><h4>الأسئلة<span class="mut" style="font-size:13px;font-weight:500">7 من 20</span></h4>
+   <div class="grid"><span class="a">1</span><span class="a">2</span><span class="a f">3</span><span class="a">4</span><span class="a">5</span><span class="a">6</span><span class="c">7</span><span>8</span><span class="f">9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span></div>
+   <div class="legend"><div><i style="background:var(--brand-soft);border-color:var(--brand-soft)"></i>تمت الإجابة</div><div><i style="background:var(--ink);border-color:var(--ink)"></i>الحالي</div><div><i style="background:#d97706;border-radius:50%;border:0"></i>للمراجعة</div><div><i></i>بدون إجابة</div></div></div>
+  <div class="kv"><div class="row"><span class="mut">الدرجة الكلية</span><b>50</b></div><div class="row"><span class="mut">درجة النجاح</span><b>70%</b></div><div class="row"><span class="mut">المحاولة</span><b>1 من 2</b></div><div class="row"><span class="mut">الدرجات السالبة</span><b>−25%</b></div></div>
+ </div></div>
+</div>
+<script src="icons.js"></script></body></html>

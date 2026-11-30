@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="academy.css"><style>
+.bar{border-radius:22px}
+.bar .in{height:78px;display:flex;align-items:center;gap:18px;padding:0 22px}
+.bar .bk{width:42px;height:42px;border-radius:50%;border:1px solid var(--panel-line);display:grid;place-items:center;flex:none}
+.bar .tt small{display:block;font-size:12px;color:var(--on-panel-mut)}
+.bar .tt b{display:block;font-size:16px}
+.bar .rt{margin-left:auto;display:flex;gap:8px;align-items:center}
+.head{margin:52px 0 30px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.head .meta{display:flex;gap:22px;color:var(--mut);font-size:14px;margin-top:16px}
+.head .meta .row{gap:7px}
+.lay{display:grid;grid-template-columns:1fr 400px;gap:24px}
+.tag{white-space:nowrap;flex:none}
+.sec{padding:30px;margin-bottom:16px}
+.sec h3{font-size:22px;letter-spacing:-.03em;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.sec h3 .n{width:34px;height:34px;border-radius:11px;background:var(--panel);color:#fff;display:grid;place-items:center;font-size:14px}
+.sec p{color:var(--ink-2);font-size:15px;margin-bottom:12px;max-width:720px}
+.req{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 8px}
+.req div{display:flex;gap:12px;padding:14px 16px;border-radius:16px;background:var(--soft);font-size:14px;color:var(--ink-2)}
+.req .ic{color:var(--cta);flex:none;margin-top:2px}
+.ar{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.ar .fi{width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--panel);display:grid;place-items:center;flex:none}
+.ar .t{flex:1}.ar .t b{display:block;font-size:14px}.ar .t span{font-size:12.5px;color:var(--mut)}
+.ar .dl{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.dz{border:2px dashed #c9d2cf;border-radius:20px;padding:30px;text-align:center;background:var(--soft)}
+.dz .c{width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;margin:0 auto 12px;color:var(--panel)}
+.dz b{font-size:16.5px}
+.uf{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;margin-top:10px}
+.uf .th{width:48px;height:48px;border-radius:12px;flex:none}
+.uf .fi{width:48px;height:48px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--panel);flex:none}
+.uf .t{flex:1}.uf .t b{display:block;font-size:14.5px}.uf .t span{font-size:12.5px;color:var(--mut)}
+.uf .pb{height:5px;border-radius:9px;background:var(--soft);margin-top:7px;overflow:hidden;width:260px}
+.uf .pb span{display:block;height:100%;background:var(--cta)}
+.uf .x{width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--mut)}
+.cm{margin-top:20px}
+.cm .ta{height:110px;border-radius:16px;background:var(--soft);padding:14px 16px;font-size:14.5px;color:var(--ink-2)}
+.sub{display:flex;align-items:center;gap:14px;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.cd{background:var(--panel);color:#fff;border-radius:24px;padding:26px}
+.cd .cl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 18px}
+.cd .cl div{background:rgba(255,255,255,.08);border-radius:16px;padding:14px 6px;text-align:center}
+.cd .cl b{display:block;font-size:32px;letter-spacing:-.04em;line-height:1}
+.cd .cl span{font-size:11.5px;color:var(--on-panel-mut);font-weight:600}
+.cd .ln{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--panel-line);font-size:14px;color:var(--on-panel-mut)}
+.cd .ln b{color:#fff}
+.fbk{padding:26px;margin-top:16px}
+.fbk .who{display:flex;align-items:center;gap:12px}
+.fbk .av{width:46px;height:46px;border-radius:50%;flex:none}
+.fbk .sc{margin-left:auto;text-align:right}
+.fbk .sc b{font-size:28px;letter-spacing:-.04em;line-height:1}
+.fbk .sc span{display:block;font-size:12px;color:var(--mut)}
+.fbk blockquote{margin:16px 0;padding:16px 18px;border-radius:16px;background:var(--soft);font-size:14px;color:var(--ink-2);line-height:1.6}
+.rub div{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:13.5px}
+.rub .t{flex:1;color:var(--ink-2)}
+.rub .tr{width:90px;height:6px;border-radius:9px;background:var(--soft);overflow:hidden}
+.rub .tr span{display:block;height:100%;background:var(--panel)}
+.rub b{width:44px;text-align:right}
+</style></head><body>
+<div class="panel bar"><div class="in">
+ <a class="bk"><i data-i="arrow-left" data-s="18"></i></a>
+ <span class="crest" style="width:38px;height:38px;border-radius:11px;background:var(--cta);display:grid;place-items:center;font-weight:800;font-size:17px;flex:none">A</span>
+ <div class="tt"><small>Designing Space · Topic 2 · Proportion and the body</small><b>Studio exercise: re-plan the room</b></div>
+ <div class="rt"><span class="circle"><i data-i="bell" data-s="17"></i></span><span class="pillbtn"><i data-i="user" data-s="16"></i>Ahmed</span></div>
+</div></div>
+
+<div class="wrap">
+ <div class="head"><div><div class="eb">Assignment · Resubmission</div><div class="h2" style="font-size:58px">Re-plan the Zamalek room <span class="g">on the golden grid.</span></div>
+  <div class="meta"><span class="row"><i data-i="user" data-s="15"></i>Reviewed by Layla Nasser</span><span class="row"><i data-i="award" data-s="15"></i>100 points · pass 60</span><span class="row"><i data-i="repeat" data-s="15"></i>Attempt 2 of 2</span></div></div>
+  <span class="tag" style="background:var(--warn-soft);color:var(--warn);height:32px;padding:0 14px;font-size:13px"><span style="display:inline-flex;margin-right:7px"><i data-i="refresh-cw" data-s="14"></i></span>Resubmission requested</span></div>
+
+ <div class="lay">
+  <div>
+   <div class="card sec"><h3><span class="n">1</span>The brief</h3>
+    <p>Take the 4.2 × 6.8 m living room from Lesson 8 and give it two clear zones — a seating group and a reading corner — using the golden-section grid. Keep the existing door, the window on the long wall and the column near the entrance.</p>
+    <p>Submit one hand-drawn plan at 1:50 and a short note explaining where you broke the grid and why.</p>
+    <div class="req">
+     <div><i data-i="check" data-s="17"></i>Plan at 1:50, drawn by hand, with the grid visible</div>
+     <div><i data-i="check" data-s="17"></i>Rug, sofa and pendant aligned to the same grid lines</div>
+     <div><i data-i="check" data-s="17"></i>At least 90 cm of clear walkway from the door</div>
+     <div><i data-i="check" data-s="17"></i>A note of 150–250 words explaining your choices</div>
+    </div>
+    <div style="margin-top:18px;font-weight:700;font-size:15px;margin-bottom:4px">Attachments</div>
+    <div class="ar"><span class="fi"><i data-i="file-text" data-s="19"></i></span><div class="t"><b>Zamalek living room — plan.pdf</b><span>PDF · 1.2 MB · print at A3</span></div><span class="dl"><i data-i="download" data-s="16"></i></span></div>
+    <div class="ar"><span class="fi"><i data-i="ruler" data-s="19"></i></span><div class="t"><b>Golden-section grid overlay.dwg</b><span>CAD · 640 KB</span></div><span class="dl"><i data-i="download" data-s="16"></i></span></div>
+    <div class="ar"><span class="fi"><i data-i="image" data-s="19"></i></span><div class="t"><b>Example — Layla's sketch of a Garden City flat.jpg</b><span>JPG · 2.8 MB</span></div><span class="dl"><i data-i="download" data-s="16"></i></span></div>
+   </div>
+
+   <div class="card sec"><h3><span class="n">2</span>Your submission</h3>
+    <div class="dz"><div class="c"><i data-i="cloud-upload" data-s="26"></i></div><b>Drag your plan and note here</b><div class="mut" style="font-size:13.5px;margin:4px 0 14px">JPG, PNG, PDF or DOCX · up to 50 MB · up to 5 files</div><a class="btn line sm"><i data-i="upload" data-s="16"></i>Browse files</a></div>
+    <div class="uf"><div class="th photo" style="background-image:url(img/abstract-geometric-art.webp)"></div><div class="t"><b>zamalek-plan-v2.jpg</b><span>4.6 MB · uploaded 11:58</span></div><span style="display:inline-flex;color:var(--ok)"><i data-i="circle-check" data-s="20"></i></span><span class="x"><i data-i="trash-2" data-s="15"></i></span></div>
+    <div class="uf"><span class="fi"><i data-i="file-text" data-s="20"></i></span><div class="t"><b>design-note.pdf</b><span>380 KB of 512 KB · uploading 74%</span><div class="pb"><span style="width:74%"></span></div></div><span class="x"><i data-i="x" data-s="15"></i></span></div>
+    <div class="cm"><label class="lbl">Comment for your instructor</label><div class="ta">I moved the reading corner to the window side as you suggested, and the pendant now sits on the second grid line. The walkway from the door is 95 cm.</div></div>
+    <div class="sub"><div class="row mut" style="gap:8px;font-size:13px"><i data-i="info" data-s="16"></i>After you submit you can't change your files until Layla reviews them.</div><a class="btn line sm" style="margin-left:auto">Save draft</a><a class="btn cta">Submit assignment<i data-i="send" data-s="16"></i></a></div>
+   </div>
+  </div>
+
+  <div>
+   <div class="cd"><div class="row" style="justify-content:space-between"><b style="font-size:18px">Due in</b><span class="tag or">Mon 7 Dec, 23:59</span></div>
+    <div class="cl"><div><b>07</b><span>Days</span></div><div><b>11</b><span>Hours</span></div><div><b>53</b><span>Minutes</span></div><div><b>20</b><span>Seconds</span></div></div>
+    <div class="ln"><span>Points</span><b>100 · pass at 60</b></div>
+    <div class="ln"><span>Late submissions</span><b>−10% per day, up to 3 days</b></div>
+    <div class="ln"><span>Counts towards</span><b>Certificate · 15%</b></div></div>
+
+   <div class="card fbk"><div class="eb" style="margin-bottom:12px">Feedback on attempt 1</div>
+    <div class="who"><div class="av" style="background:var(--panel);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px">LN</div><div><b style="font-size:15px">Layla Nasser</b><div class="mut" style="font-size:12.5px">Reviewed Fri 27 Nov</div></div><div class="sc"><b style="color:var(--warn)">54</b><span>of 100 · below pass</span></div></div>
+    <blockquote>Good instinct splitting the room in two, Ahmed. But the sofa sits across the grid line rather than on it, so the seating group still feels off-centre. Try moving the reading corner to the window side and align the pendant with the second line. See my marks on your plan.</blockquote>
+    <div class="rub">
+     <div><span class="t">Use of the grid</span><span class="tr"><span style="width:45%"></span></span><b>18/40</b></div>
+     <div><span class="t">Circulation and clearances</span><span class="tr"><span style="width:60%"></span></span><b>12/20</b></div>
+     <div><span class="t">Drawing quality</span><span class="tr"><span style="width:80%"></span></span><b>16/20</b></div>
+     <div><span class="t">Design note</span><span class="tr"><span style="width:40%"></span></span><b>8/20</b></div>
+    </div>
+    <div class="ar" style="margin-top:10px"><span class="fi"><i data-i="pen-tool" data-s="19"></i></span><div class="t"><b>zamalek-plan-v1 — marked up.pdf</b><span>Annotated by Layla · 2.1 MB</span></div><span class="dl"><i data-i="download" data-s="16"></i></span></div>
+   </div>
+  </div>
+ </div>
+</div>
+<div style="height:60px"></div>
+<script src="academy.js"></script><script src="icons.js"></script></body></html>

@@ -1,0 +1,68 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><link rel="stylesheet" href="v5.css"><style>
+.top{height:72px;display:flex;align-items:center;gap:14px;padding:0 24px;border-bottom:1px solid var(--line);background:var(--bg-2)}
+.code{font-family:ui-monospace,monospace;font-size:12.5px;padding:5px 9px;border-radius:8px;background:var(--chip);color:var(--mut)}
+.qt{display:flex;gap:4px;padding:12px 24px;border-bottom:1px solid var(--line);background:var(--bg-2)}
+.qt a{padding:8px 14px;border-radius:10px;font-weight:600;font-size:14px;color:var(--mut);display:flex;gap:8px;align-items:center}
+.qt a.on{background:var(--pri-bg);color:var(--pri-ink)}
+.lay{display:grid;grid-template-columns:1fr 600px;gap:16px;padding:20px 24px 50px}
+.tool{display:flex;gap:8px;padding:16px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center}
+.q{display:flex;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line-2);font-size:14.5px}
+.q.sel{background:var(--brand-soft);box-shadow:inset 3px 0 var(--brand)}
+.q .n{color:var(--faint);font-weight:700;width:18px}
+.q .t{flex:1;font-weight:500}
+.q .pts{color:var(--mut);width:22px;text-align:right}
+.q.pool{background:linear-gradient(90deg,var(--warn-soft),transparent 70%)}
+.ed .h{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.ty{border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13px;font-weight:600;color:var(--mut);display:flex;gap:9px;align-items:center;background:var(--input)}
+.ty.on{border-color:var(--brand);color:var(--ink);box-shadow:0 0 0 1px var(--brand)}.ty.on .ic{color:var(--brand)}
+.fb{padding:20px 22px;display:grid;gap:18px}
+.tb{display:flex;gap:16px;padding:9px 14px;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;color:var(--mut);background:var(--input);font-size:14px;align-items:center}
+.ta{border:1px solid var(--line);border-radius:0 0 12px 12px;padding:14px 16px;font-size:15px;background:var(--input);min-height:60px}
+.ans{display:flex;gap:10px;align-items:center}
+.ans .rd{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--faint);flex:none;display:grid;place-items:center;color:var(--brand-ink)}
+.ans .rd.ok{background:var(--brand);border-color:var(--brand)}
+.ans .field{flex:1;height:42px}.ans .w{width:78px;flex:none;justify-content:center}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sw{display:flex;flex-wrap:wrap;gap:14px 22px;font-size:14px}
+</style></head><body>
+<div class="top"><a class="btn b-glass b-xs"><i data-i="arrow-left" data-s="15"></i></a><div><div class="mut" style="font-size:13px">Exam</div><b style="font-size:18px;letter-spacing:-.025em">Reading space — Topic 1 assessment</b></div><span class="code">[masar_quiz id="42"]</span><div style="flex:1"></div><a class="btn b-ghost b-sm"><i data-i="eye" data-s="15"></i>Preview</a><a class="btn b-glass b-sm">Save as default</a><a class="btn b-pri b-sm">Save exam</a></div>
+<div class="qt"><a class="on"><i data-i="list-checks" data-s="15"></i>Questions · 25</a><a>General</a><a>Styles</a><a>Settings</a><a>Results</a><a>Limitations</a><a>User Data</a><a>Email &amp; Certificate</a><a>Integrations</a></div>
+<div class="lay">
+ <div class="tile" style="overflow:hidden;align-self:start">
+  <div class="tool"><a class="btn b-pri b-sm"><i data-i="plus" data-s="15"></i>New question</a><a class="btn b-glass b-sm"><i data-i="layers" data-s="15"></i>From bank</a><a class="btn b-glass b-sm"><i data-i="shuffle" data-s="15"></i>Random pool</a><a class="btn b-glass b-sm"><i data-i="file-spreadsheet" data-s="15"></i>Import</a><a class="btn b-glass b-sm"><i data-i="sparkles" data-s="15"></i>AI</a><span style="margin-left:auto" class="mut">Total <b style="color:var(--ink)">50 pts</b></span></div>
+  <div class="q"><i data-i="grip-vertical" data-s="15" class="faint"></i><span class="n">1</span><span class="t">Which façade element controls glare without blocking the view?</span><span class="tag">Single</span><span class="pts">2</span></div>
+  <div class="q sel"><i data-i="grip-vertical" data-s="15" class="faint"></i><span class="n">2</span><span class="t">Select every material that develops a patina</span><span class="tag t-brand">Multiple</span><span class="pts">3</span></div>
+  <div class="q"><i data-i="grip-vertical" data-s="15" class="faint"></i><span class="n">3</span><span class="t">Match each architect to their signature material</span><span class="tag">Matching</span><span class="pts">4</span></div>
+  <div class="q"><i data-i="grip-vertical" data-s="15" class="faint"></i><span class="n">4</span><span class="t">Rank these rooms from most to least daylight</span><span class="tag">Ranking</span><span class="pts">3</span></div>
+  <div class="q"><i data-i="grip-vertical" data-s="15" class="faint"></i><span class="n">5</span><span class="t">A {blank_1} plan places rooms along a single axis</span><span class="tag">Fill blanks</span><span class="pts">2</span></div>
+  <div class="q"><i data-i="grip-vertical" data-s="15" class="faint"></i><span class="n">6</span><span class="t">Which space uses diffused daylight?</span><span class="tag">Image choice</span><span class="pts">2</span></div>
+  <div class="q"><i data-i="grip-vertical" data-s="15" class="faint"></i><span class="n">7</span><span class="t">Describe a room you know that feels calm, and why</span><span class="tag t-warn">Essay · manual</span><span class="pts">10</span></div>
+  <div class="q"><i data-i="grip-vertical" data-s="15" class="faint"></i><span class="n">8</span><span class="t">Upload your sketch of the reading corner</span><span class="tag t-warn">File upload</span><span class="pts">10</span></div>
+  <div class="q pool"><i data-i="grip-vertical" data-s="15" class="faint"></i><span class="n"><i data-i="shuffle" data-s="15"></i></span><span class="t">10 random from <b>Light › Daylight</b> <span class="mut">· pool of 64</span></span><span class="tag t-warn">Pool</span><span class="pts">10</span></div>
+  <div class="q pool" style="border:0"><i data-i="grip-vertical" data-s="15" class="faint"></i><span class="n"><i data-i="shuffle" data-s="15"></i></span><span class="t">5 random from <b>Materials › Stone</b> <span class="mut">· pool of 31</span></span><span class="tag t-warn">Pool</span><span class="pts">5</span></div>
+ </div>
+ <div class="tile ed" style="overflow:hidden">
+  <div class="h"><b style="font-size:16px">Question 2</b><div class="field" style="height:38px;width:210px;justify-content:space-between"><span class="row" style="gap:8px"><i data-i="layers" data-s="15"></i>Materials</span><i data-i="chevron-down" data-s="14" class="mut"></i></div></div>
+  <div class="types">
+   <div class="ty"><i data-i="radio" data-s="16"></i>Single choice</div><div class="ty on"><i data-i="list-checks" data-s="16"></i>Multiple</div><div class="ty"><i data-i="toggle-left" data-s="16"></i>True / False</div><div class="ty"><i data-i="chevron-down" data-s="16"></i>Dropdown</div>
+   <div class="ty"><i data-i="text-cursor-input" data-s="16"></i>Short text</div><div class="ty"><i data-i="align-left" data-s="16"></i>Long text</div><div class="ty"><i data-i="hash" data-s="16"></i>Number</div><div class="ty"><i data-i="calendar-days" data-s="16"></i>Date</div>
+   <div class="ty"><i data-i="type" data-s="16"></i>Fill blanks</div><div class="ty"><i data-i="list" data-s="16"></i>Dropdown blanks</div><div class="ty"><i data-i="arrow-left-right" data-s="16"></i>Matching</div><div class="ty"><i data-i="arrow-up-down" data-s="16"></i>Ranking</div>
+   <div class="ty"><i data-i="file-up" data-s="16"></i>File upload</div><div class="ty"><i data-i="notebook-pen" data-s="16"></i>Essay</div><div class="ty"><i data-i="sliders-horizontal" data-s="16"></i>Rating scale</div><div class="ty"><i data-i="megaphone" data-s="16"></i>Info banner</div>
+  </div>
+  <div class="fb">
+   <div><div class="tb"><b>B</b><i>I</i><u>U</u><i data-i="image" data-s="15"></i><i data-i="video" data-s="15"></i><i data-i="volume-2" data-s="15"></i><i data-i="code" data-s="15"></i><span style="margin-left:auto;font-size:12.5px">∑ Math</span></div><div class="ta">Select <b>every</b> material that develops a patina rather than wearing out.</div></div>
+   <div><span class="lbl">Answers — tick every correct answer · points per answer optional</span><div style="display:grid;gap:8px">
+    <div class="ans"><i data-i="grip-vertical" data-s="15" class="faint"></i><span class="rd ok"><i data-i="check" data-s="13" data-w="3"></i></span><div class="field">Untreated brass</div><div class="field w">+1</div><i data-i="image" data-s="17" class="mut"></i><i data-i="trash-2" data-s="17" class="mut"></i></div>
+    <div class="ans"><i data-i="grip-vertical" data-s="15" class="faint"></i><span class="rd ok"><i data-i="check" data-s="13" data-w="3"></i></span><div class="field">Oiled oak</div><div class="field w">+1</div><i data-i="image" data-s="17" class="mut"></i><i data-i="trash-2" data-s="17" class="mut"></i></div>
+    <div class="ans"><i data-i="grip-vertical" data-s="15" class="faint"></i><span class="rd"></span><div class="field">High-gloss lacquer</div><div class="field w">−0.5</div><i data-i="image" data-s="17" class="mut"></i><i data-i="trash-2" data-s="17" class="mut"></i></div>
+    <div class="ans"><i data-i="grip-vertical" data-s="15" class="faint"></i><span class="rd ok"><i data-i="check" data-s="13" data-w="3"></i></span><div class="field">Lime plaster</div><div class="field w">+1</div><i data-i="image" data-s="17" class="mut"></i><i data-i="trash-2" data-s="17" class="mut"></i></div>
+    <a class="btn b-glass b-xs" style="width:max-content"><i data-i="plus" data-s="14"></i>Add answer</a></div></div>
+   <div class="g3"><div><span class="lbl">Question weight</span><div class="field">3</div></div><div><span class="lbl">Scoring</span><div class="field">Partial credit</div></div><div><span class="lbl">Selections</span><div class="field">min 2 · max 3</div></div></div>
+   <div><span class="lbl">Explanation</span><div class="field" style="height:auto;padding:12px 14px;color:var(--ink-2)">Living finishes change with use; sealed, glossy finishes only wear.</div></div>
+   <div class="sw"><span class="row"><span class="tg on"></span>Hint</span><span class="row"><span class="tg on"></span>Shuffle answers</span><span class="row"><span class="tg on"></span>Required</span><span class="row"><span class="tg"></span>Student explanation</span><span class="row"><span class="tg"></span>No effect on score</span></div>
+   <div class="row" style="justify-content:flex-end;gap:8px;border-top:1px solid var(--line);padding-top:16px"><a class="btn b-ghost b-sm">Save &amp; new</a><a class="btn b-glass b-sm">Save &amp; close</a><a class="btn b-pri b-sm">Save question</a></div>
+  </div>
+ </div>
+</div>
+<script src="icons.js"></script></body></html>

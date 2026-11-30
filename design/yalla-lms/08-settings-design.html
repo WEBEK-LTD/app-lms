@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="v4.css"><style>
+body{background:#f0f0f1}
+.wpbar{height:32px;background:#1d2327;color:#c3c4c7;font-size:13px;display:flex;align-items:center;padding:0 12px;gap:18px;font-family:-apple-system,sans-serif}
+.shell{display:flex}
+.wps{width:160px;background:#1d2327;min-height:1500px;font-family:-apple-system,sans-serif;font-size:13.5px;color:#c3c4c7;padding-top:10px;flex:none}
+.wps>div{padding:8px 12px}.wps .on{background:var(--ink);color:#fff;font-weight:600}
+.wps .sub{background:#2c3338;padding:6px 0}.wps .sub div{padding:5px 12px 5px 20px;font-size:13px}.wps .sub .cur{color:#fff;font-weight:600}
+.app{flex:1;background:var(--page);min-width:0}
+.top{height:68px;display:flex;align-items:center;gap:16px;padding:0 32px;border-bottom:1px solid var(--line)}
+.top .ttl{font-size:22px;font-weight:700;letter-spacing:-.03em}
+.top .srch{width:320px;background:var(--soft)}
+.lay{display:grid;grid-template-columns:230px 1fr 400px}
+.tabs{border-right:1px solid var(--line);padding:22px 14px;min-height:1400px}
+.tabs a{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:8px;font-weight:500;color:var(--ink-2);font-size:14.5px}
+.tabs a .ic{color:var(--muted)}
+.tabs a.on{background:var(--soft);color:var(--ink);font-weight:600}.tabs a.on .ic{color:var(--ink)}
+.tabs .sub{padding-left:34px;font-size:13.5px;height:32px}
+.tabs .pro{margin-left:auto;font-size:11px;color:var(--faint);font-weight:600}
+.tabs hr{border:0;border-top:1px solid var(--line);margin:14px 6px}
+.form{padding:30px 40px 60px;border-right:1px solid var(--line)}
+.blk{margin-bottom:34px}
+.blk h3{font-size:18px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px}
+.blk .d{color:var(--muted);font-size:14px;margin-bottom:16px}
+.fld{display:grid;grid-template-columns:1fr 300px;gap:30px;align-items:center;padding:18px 0;border-top:1px solid var(--line-2)}
+.fld b{font-weight:600;font-size:14.5px;display:block}
+.fld span.h{color:var(--muted);font-size:13.5px}
+.opts{display:flex;gap:10px}
+.opt{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:13px;font-weight:600;color:var(--ink-2)}
+.opt .pv{height:58px;border-radius:6px;margin-bottom:8px;background:var(--soft);position:relative;overflow:hidden}
+.opt.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 12px;height:44px}
+.sw .c{width:30px;height:30px;border-radius:6px;flex:none}
+.sw span{flex:1;font-family:ui-monospace,monospace;font-size:13px}
+.presets{display:flex;gap:8px;margin-top:10px}
+.presets i{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.presets i.on{box-shadow:0 0 0 2px var(--ink)}
+.tg{width:40px;height:22px;border-radius:99px;background:#d4d4d8;position:relative;justify-self:end}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tg.on{background:var(--ink)}.tg.on::after{left:21px}
+.sel{height:44px;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;padding:0 14px;justify-content:space-between;font-size:14px}
+.logos{display:flex;gap:10px}
+.logos div{flex:1;height:76px;border:1px dashed #d4d4d8;border-radius:10px;display:grid;place-items:center;font-size:12.5px;color:var(--muted)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+.feat div{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line-2);font-size:14px}
+.prev{padding:26px 26px;position:sticky;top:0}
+.prev .lbl{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:12px;display:flex;justify-content:space-between}
+.mock{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mock .ph{height:150px;position:relative}
+.mock .b{padding:16px}
+.mock .q{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:8px;font-size:13.5px;display:flex;gap:10px;align-items:center}
+.mock .q.on{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+.mock .q i{width:16px;height:16px;border-radius:50%;border:1.5px solid #d4d4d8;flex:none}
+.mock .q.on i{border:5px solid var(--brand)}
+</style></head><body>
+<div class="wpbar"><b style="color:#fff">W</b><span>atelier</span><span>+ New</span></div>
+<div class="shell">
+ <div class="wps"><div>Dashboard</div><div>Posts</div><div>Media</div><div>Pages</div><div class="on">Masar LMS</div><div class="sub"><div>Courses</div><div>Categories</div><div>Tags</div><div>Bundles</div><div>Students</div><div>Instructors</div><div>Announcements</div><div>Q&amp;A</div><div>Quiz Attempts</div><div>Exams</div><div>Question Bank</div><div>Assignments</div><div>Gradebook</div><div>Orders</div><div>Coupons</div><div>Subscriptions</div><div>Withdraw Requests</div><div>Reports</div><div>Certificates</div><div>Addons</div><div>Tools</div><div class="cur">Settings</div></div><div>Appearance</div><div>Plugins</div><div>Users</div></div>
+ <div class="app">
+  <div class="top"><span class="ttl">Settings</span><div class="sp" style="flex:1"></div><div class="srch"><i data-i="search" data-s="16"></i>Search any setting…</div><a class="btn btn-line btn-sm"><i data-i="history" data-s="15"></i>History</a><a class="btn btn-line btn-sm"><i data-i="import" data-s="15"></i>Import / Export</a><a class="btn btn-dark btn-sm">Save changes</a></div>
+  <div class="lay">
+   <div class="tabs">
+    <a><i data-i="settings" data-s="17"></i>General</a><a><i data-i="book-open" data-s="17"></i>Course</a><a><i data-i="wallet" data-s="17"></i>Monetization</a><a class="sub">Payment Methods</a><a class="sub">Taxes</a><a class="sub">Checkout</a><a class="on"><i data-i="palette" data-s="17"></i>Design</a><a><i data-i="sliders-horizontal" data-s="17"></i>Advanced</a>
+    <hr><a><i data-i="clipboard-check" data-s="17"></i>Exams</a><a><i data-i="mail" data-s="17"></i>Email</a><a><i data-i="bell" data-s="17"></i>Notifications</a><a><i data-i="award" data-s="17"></i>Certificate</a><a><i data-i="calendar-days" data-s="17"></i>Content Drip</a><a><i data-i="video" data-s="17"></i>Zoom &amp; Meet</a><a><i data-i="key-round" data-s="17"></i>Social Login</a><a><i data-i="plug" data-s="17"></i>Integrations</a>
+    <hr><a><i data-i="shield-check" data-s="17"></i>Legal Consents</a>
+   </div>
+   <div class="form">
+    <div class="blk"><h3>Appearance</h3><div class="d">How your platform looks to students and instructors.</div>
+     <div class="fld"><div><b>Learning Mode</b><span class="h">How students experience your courses.</span></div><div class="opts">
+      <div class="opt on"><div class="pv"><div style="position:absolute;left:6px;top:6px;bottom:6px;width:58%;background:#d4d4d8;border-radius:3px"></div><div style="position:absolute;right:6px;top:6px;bottom:6px;width:26%;background:#e4e4e7;border-radius:3px"></div></div>Modern</div>
+      <div class="opt"><div class="pv" style="background:#fef3c7"><div style="position:absolute;inset:10px;border-radius:10px;background:#fde68a"></div></div>Kids</div>
+      <div class="opt"><div class="pv"><div style="position:absolute;left:6px;top:6px;bottom:6px;width:26%;background:#e4e4e7;border-radius:3px"></div><div style="position:absolute;right:6px;top:6px;bottom:6px;width:58%;background:#d4d4d8;border-radius:3px"></div></div>Classic</div></div></div>
+     <div class="fld"><div><b>Default Theme</b><span class="h">Learners can switch if you allow it.</span></div><div class="opts">
+      <div class="opt on"><div class="pv" style="height:34px;background:#fff;border:1px solid var(--line)"></div>Light</div><div class="opt"><div class="pv" style="height:34px;background:#18181b"></div>Dark</div><div class="opt"><div class="pv" style="height:34px;background:linear-gradient(90deg,#fff 50%,#18181b 50%);border:1px solid var(--line)"></div>Auto</div></div></div>
+     <div class="fld"><div><b>Brand Color</b><span class="h">Buttons, links, progress and selected answers.</span></div><div><div class="sw"><span class="c" style="background:#174b3a"></span><span>#174B3A</span><i data-i="chevron-down" data-s="15" class="mut"></i></div><div class="presets"><i class="on" style="background:#174b3a"></i><i style="background:#0b0b0c"></i><i style="background:#1e3a8a"></i><i style="background:#7f1d1d"></i><i style="background:#9a3412"></i><i style="background:#5b21b6"></i><i style="background:#0e7490"></i></div></div></div>
+     <div class="fld"><div><b>Secondary Color</b><span class="h">Ratings, highlights and small accents.</span></div><div class="sw"><span class="c" style="background:#0b0b0c"></span><span>#0B0B0C</span><i data-i="chevron-down" data-s="15" class="mut"></i></div></div>
+     <div class="fld"><div><b>Brand Logo</b><span class="h">Shown in the course builder, dashboard, exams and certificates.</span></div><div class="logos"><div><span class="row" style="gap:6px"><i data-i="upload" data-s="15"></i>Light mode</span></div><div style="background:#18181b;color:#a1a1aa;border-color:#3f3f46"><span class="row" style="gap:6px"><i data-i="upload" data-s="15"></i>Dark mode</span></div></div></div>
+     <div class="fld"><div><b>Typography</b><span class="h">Separate fonts for English and Arabic pages.</span></div><div style="display:grid;gap:8px"><div class="sel"><span>Schibsted Grotesk</span><i data-i="chevron-down" data-s="15" class="mut"></i></div><div class="sel" style="font-family:var(--font-ar)"><span>IBM Plex Sans Arabic</span><i data-i="chevron-down" data-s="15" class="mut"></i></div></div></div>
+     <div class="fld"><div><b>Corner Style</b><span class="h">Roundness of cards, buttons and inputs.</span></div><div class="opts"><div class="opt" style="padding:12px 8px">Sharp</div><div class="opt on" style="padding:12px 8px">Soft</div><div class="opt" style="padding:12px 8px">Round</div></div></div>
+    </div>
+    <div class="blk"><h3>Course</h3>
+     <div class="fld"><div><b>Column Per Row</b><span class="h">Columns in the course grid.</span></div><div class="opts"><div class="opt" style="padding:10px">1</div><div class="opt" style="padding:10px">2</div><div class="opt on" style="padding:10px">3</div><div class="opt" style="padding:10px">4</div></div></div>
+     <div class="fld"><div><b>Courses Per Page</b></div><div class="sel">12</div></div>
+     <div class="fld"><div><b>Course Filter</b><span class="h">Show filters and sorting on the course list.</span></div><div class="tg on"></div></div>
+     <div class="fld"><div><b>Preferred Course Filters</b></div><div class="row" style="flex-wrap:wrap;gap:6px"><span class="tag t-soft">✓ Keyword Search</span><span class="tag t-soft">✓ Category</span><span class="tag t-soft">✓ Tag</span><span class="tag t-soft">✓ Difficulty Level</span><span class="tag t-soft">✓ Price Type</span></div></div>
+    </div>
+    <div class="blk"><h3>Layout</h3>
+     <div class="fld"><div><b>Instructor List Layout</b></div><div class="sel">Portrait<i data-i="chevron-down" data-s="15" class="mut"></i></div></div>
+     <div class="fld"><div><b>Instructor Public Profile Layout</b></div><div class="sel">Classic<i data-i="chevron-down" data-s="15" class="mut"></i></div></div>
+     <div class="fld"><div><b>Student Public Profile Layout</b></div><div class="sel">Classic<i data-i="chevron-down" data-s="15" class="mut"></i></div></div>
+    </div>
+    <div class="blk"><h3>Course Details</h3><div class="d">Page features — turn sections of the course page on or off.</div>
+     <div class="feat"><div>Instructor Info<span class="tg on"></span></div><div>Wishlist<span class="tg on"></span></div><div>Q&amp;A<span class="tg on"></span></div><div>Author<span class="tg"></span></div><div>Level<span class="tg on"></span></div><div>Social Share<span class="tg on"></span></div><div>Duration<span class="tg on"></span></div><div>Total Enrolled<span class="tg on"></span></div><div>Update Date<span class="tg on"></span></div><div>Progress Bar<span class="tg on"></span></div><div>Material<span class="tg on"></span></div><div>About<span class="tg on"></span></div><div>Description<span class="tg on"></span></div><div>Benefits<span class="tg on"></span></div><div>Requirements<span class="tg on"></span></div><div>Target Audience<span class="tg on"></span></div><div>Announcements<span class="tg on"></span></div><div>Review<span class="tg on"></span></div></div>
+    </div>
+   </div>
+   <div class="prev">
+    <div class="lbl"><span>Live preview</span><span class="row" style="gap:6px"><i data-i="smartphone" data-s="15"></i><i data-i="maximize" data-s="15"></i></span></div>
+    <div class="mock"><div class="ph photo" style="background-image:url(img/art-gallery.webp)"></div><div class="b"><div class="mut" style="font-size:13px">Layla Nasser</div><div style="font-weight:700;font-size:17px;letter-spacing:-.02em;line-height:1.3;margin:2px 0 8px">Designing Space: The Language of Modern Interiors</div><div class="row" style="justify-content:space-between"><b style="font-size:18px">$89</b><a class="btn btn-brand btn-sm">Enroll now</a></div></div></div>
+    <div class="mock" style="margin-top:14px"><div class="b"><div class="mut" style="font-size:13px">Question 7 of 20</div><div style="font-weight:700;font-size:16px;letter-spacing:-.02em;margin:4px 0 6px">Which space uses diffused daylight?</div><div class="q on"><i></i>The top-lit gallery corridor</div><div class="q"><i></i>The glass façade</div><div class="row" style="margin-top:14px"><div class="bar" style="flex:1"><i style="width:35%"></i></div><span class="mut" style="font-size:12px">35%</span></div></div></div>
+   </div>
+  </div>
+ </div>
+</div>
+<script src="icons.js"></script><script>document.querySelectorAll(".ic-star").forEach(s=>s.style.fill="currentColor")</script></body></html>

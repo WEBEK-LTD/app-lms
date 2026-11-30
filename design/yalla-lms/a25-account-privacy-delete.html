@@ -1,0 +1,147 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="academy.css"><style>
+:root{--bad:#b42318;--bad-soft:#fdeeec}
+.top{padding-bottom:44px}
+.crumb{font-size:14px;color:var(--on-panel-mut);margin:16px 0 20px}.crumb b{color:#fff;font-weight:600}
+.tt p{color:var(--on-panel-mut);font-size:16px;margin-top:14px;max-width:620px}
+main{min-width:0}
+.acc{display:grid;grid-template-columns:280px 1fr;gap:24px;margin-top:40px;align-items:start}
+.back{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:0 6px 14px}
+.menu{padding:14px}
+.menu .mh{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:8px 14px 10px}
+.menu a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;font-weight:600;font-size:14.5px;color:var(--ink-2)}
+.menu a.on{background:var(--panel);color:#fff}
+.menu a.bad{color:var(--bad);background:var(--bad-soft)}
+.menu a .ch{margin-left:auto;opacity:.6;display:flex}
+.menu .sep{height:1px;background:var(--line);margin:8px 6px}
+.sec{padding:30px;margin-bottom:16px}
+.sec .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:20px}
+.sec h3{font-size:24px;letter-spacing:-.03em}
+.sec .hd p{font-size:14px;color:var(--mut);margin-top:4px;max-width:600px}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dl .box{border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column}
+.dl .box .i{width:44px;height:44px;border-radius:13px;background:var(--soft);display:grid;place-items:center;margin-bottom:16px}
+.dl .box b{font-size:16px}
+.dl .box p{font-size:13.5px;color:var(--mut);margin:4px 0 14px}
+.inc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.inc span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--ink-2)}
+.dl .box .btn{margin-top:auto;align-self:flex-start}
+.ready{background:var(--soft);border-color:transparent!important}
+.ready .i{background:#fff!important}
+.fl{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#fff;margin-bottom:14px;font-size:13.5px}
+.fl b{display:block;font-size:14px}.fl span{color:var(--mut);font-size:12.5px}
+.m{display:flex;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.m .t{flex:1;min-width:0}
+.m .t b{display:block;font-size:15px}.m .t span{font-size:13px;color:var(--mut)}
+.m .ch{display:flex;gap:6px}
+.m .ch span{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:8px;background:var(--soft);color:var(--ink-2);display:flex;align-items:center;gap:5px}
+.sw{width:46px;height:27px;border-radius:999px;background:#c9d2cf;position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3.5px;left:4px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw.on{background:var(--panel)}.sw.on::after{left:22px}
+.sw.lock{background:var(--panel);opacity:.45}.sw.lock::after{left:22px}
+.note{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mut);margin-top:8px;padding-top:16px;border-top:1px solid var(--line)}
+.del{border:1.5px solid var(--bad);padding:0;overflow:hidden}
+.del .hd2{background:var(--bad-soft);padding:26px 30px;display:flex;gap:18px;align-items:center}
+.del .hd2 .i{width:50px;height:50px;border-radius:15px;background:var(--bad);color:#fff;display:grid;place-items:center;flex:none}
+.del .hd2 h3{font-size:24px;letter-spacing:-.03em;color:var(--bad)}
+.del .hd2 p{font-size:14px;color:var(--ink-2);margin-top:2px}
+.del .bd{padding:28px 30px 30px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.del h4{font-size:16px;margin-bottom:12px}
+.wh li{list-style:none;display:flex;gap:12px;padding:8px 0;font-size:14px;color:var(--ink-2)}
+.wh li .x{color:var(--bad);display:flex;margin-top:2px}
+.wh li .k{color:var(--ok);display:flex;margin-top:2px}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);margin:6px 0 22px;position:relative}
+.tl::before{content:"";position:absolute;left:12px;right:calc(33% - 12px);top:11px;height:2px;background:var(--line)}
+.tl div{position:relative;font-size:12.5px;color:var(--mut);padding-right:10px}
+.tl div::before{content:"";display:block;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--line);margin-bottom:10px;box-sizing:border-box}
+.tl div.on::before{border:7px solid var(--bad)}
+.tl b{display:block;color:var(--ink);font-size:13.5px}
+.wait{display:flex;gap:12px;padding:14px 16px;border-radius:14px;background:var(--warn-soft);color:var(--warn);font-size:13.5px;margin-bottom:20px}
+.wait b{color:var(--ink)}.wait span{color:var(--ink-2)}
+.cf{background:var(--soft);border-radius:18px;padding:22px}
+.cf .field{background:#fff;justify-content:space-between;color:var(--ink)}
+.otp{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.otp span{height:52px;border-radius:13px;background:#fff;display:grid;place-items:center;font-size:22px;font-weight:800;border:1.5px solid var(--line)}
+.otp .on{border-color:var(--cta)}
+.otp .on::after{content:"";width:2px;height:22px;background:var(--cta)}
+.rs{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin:10px 0 16px}
+.rs b{color:var(--ink)}
+.cb{display:flex;gap:11px;align-items:flex-start;font-size:13px;color:var(--ink-2);margin-bottom:18px}
+.cb .b{width:20px;height:20px;border-radius:6px;background:var(--panel);color:#fff;display:grid;place-items:center;flex:none;margin-top:1px}
+.btn.bad{background:var(--bad);color:#fff}
+</style></head><body>
+<div class="panel top"><div class="wrap">
+ <div data-hdr="-" data-cart="2" data-user="Ahmed"></div>
+ <div class="crumb">Dashboard / Settings / <b>Privacy &amp; data</b></div>
+ <div class="tt"><div class="h1">Privacy &amp; data</div><p>Download everything we hold about you, choose what we send you, or close your account for good.</p></div>
+</div></div>
+
+<div class="wrap"><div class="acc">
+ <aside>
+  <a class="back"><i data-i="arrow-left" data-s="16"></i>Back to dashboard</a>
+  <div class="card menu">
+   <div class="mh">Account settings</div>
+   <a><i data-i="user" data-s="17"></i>Personal info</a>
+   <a><i data-i="key-round" data-s="17"></i>Login &amp; security</a>
+   <a><i data-i="smartphone" data-s="17"></i>Devices &amp; activity</a>
+   <a class="on"><i data-i="shield-check" data-s="17"></i>Privacy &amp; data<span class="ch"><i data-i="chevron-right" data-s="15"></i></span></a>
+   <div class="sep"></div>
+   <a class="bad"><i data-i="trash-2" data-s="17"></i>Delete account</a>
+  </div>
+ </aside>
+ <main>
+  <div class="card sec">
+   <div class="hd"><div><h3>Download my data</h3><p>A ZIP file with your profile, enrolments, quiz answers, assignment uploads, certificates and orders. We email you a link when it's ready.</p></div></div>
+   <div class="dl">
+    <div class="box"><span class="i"><i data-i="file-archive" data-s="20"></i></span><b>Request a new copy</b><p>Usually ready within 24 hours. The link works for 7 days.</p>
+     <div class="inc"><span>Profile</span><span>Courses &amp; progress</span><span>Quiz attempts</span><span>Uploads</span><span>Certificates</span><span>Orders</span></div>
+     <a class="btn dark sm"><i data-i="download" data-s="15"></i>Request my data</a></div>
+    <div class="box ready"><span class="i"><i data-i="circle-check" data-s="20"></i></span><b>Your last export is ready</b><p>Requested 26 Nov 2026 · expires 3 Dec 2026</p>
+     <div class="fl"><i data-i="file-archive" data-s="20"></i><div><b>atelier-ahmed-mostafa-2026-11-26.zip</b><span>148 MB · 6 folders</span></div></div>
+     <a class="btn cta sm"><i data-i="download" data-s="15"></i>Download ZIP</a></div>
+   </div>
+  </div>
+
+  <div class="card sec">
+   <div class="hd"><div><h3>Messages we send you</h3><p>Login codes, receipts and class changes are always sent. Everything else is your choice.</p></div></div>
+   <div class="m"><div class="t"><b>Account and class messages</b><span>Login codes, receipts, live class changes, assignment deadlines</span></div><div class="ch"><span><i data-i="message-circle" data-s="12"></i>WhatsApp</span><span><i data-i="mail" data-s="12"></i>Email</span></div><span class="sw lock"></span></div>
+   <div class="m"><div class="t"><b>New courses and cohorts</b><span>About two emails a month — new courses, studio weekends, early-bird prices</span></div><div class="ch"><span><i data-i="mail" data-s="12"></i>Email</span></div><span class="sw on"></span></div>
+   <div class="m"><div class="t"><b>Offers on WhatsApp</b><span>Discounts and limited seats, sent through Waabek</span></div><div class="ch"><span><i data-i="message-circle" data-s="12"></i>WhatsApp</span></div><span class="sw"></span></div>
+   <div class="m"><div class="t"><b>The Atelier Journal</b><span>Weekly essays on architecture, interiors and photography</span></div><div class="ch"><span><i data-i="newspaper" data-s="12"></i>Email</span></div><span class="sw on"></span></div>
+   <div class="m"><div class="t"><b>Personalised recommendations</b><span>Use my courses and wishlist to suggest what to learn next</span></div><span class="sw on"></span></div>
+   <div class="m"><div class="t"><b>Show my name on the public certificate page</b><span>Anyone with the verification link sees your name and course</span></div><span class="sw on"></span></div>
+   <div class="note"><i data-i="info" data-s="15"></i>Changes save automatically. You can also reply STOP to any WhatsApp offer.</div>
+  </div>
+
+  <div class="card del">
+   <div class="hd2"><span class="i"><i data-i="trash-2" data-s="22"></i></span><div><h3>Delete account</h3><p>Permanently close your Atelier Academy account and erase your data.</p></div></div>
+   <div class="bd">
+    <div>
+     <h4>What happens</h4>
+     <ul class="wh">
+      <li><span class="x"><i data-i="circle-x" data-s="17"></i></span>You lose access to 5 courses, including lifetime access you paid for</li>
+      <li><span class="x"><i data-i="circle-x" data-s="17"></i></span>Progress, quiz attempts, assignment uploads and Q&amp;A posts are erased</li>
+      <li><span class="x"><i data-i="circle-x" data-s="17"></i></span>Your 2 certificates stop verifying and their links stop working</li>
+      <li><span class="x"><i data-i="circle-x" data-s="17"></i></span>Your booked studio seat on 6 Dec is released without a refund</li>
+      <li><span class="k"><i data-i="circle-check" data-s="17"></i></span>Invoices are kept for 5 years, as Egyptian tax law requires</li>
+     </ul>
+     <h4 style="margin-top:22px">14-day waiting period</h4>
+     <div class="tl"><div class="on"><b>Today</b>Account locked, you are signed out everywhere</div><div><b>Day 1–14</b>Sign in any time to cancel the deletion</div><div><b>14 Dec 2026</b>Data permanently erased</div></div>
+    </div>
+    <div>
+     <div class="wait"><i data-i="hourglass" data-s="18"></i><div><b>Download your data first.</b> <span>Once the 14 days pass we cannot restore anything.</span></div></div>
+     <div class="cf">
+      <span class="lbl">Why are you leaving? <span class="mut" style="font-weight:500">— optional</span></span>
+      <div class="field" style="margin-bottom:16px">I finished what I came for<i data-i="chevron-down" data-s="14"></i></div>
+      <span class="lbl">Confirm with the code we sent on WhatsApp</span>
+      <div class="otp"><span>3</span><span>0</span><span>5</span><span class="on"></span><span></span><span></span></div>
+      <div class="rs"><span>Sent to +20 10 •••• 5678</span><span>Resend in <b>0:51</b></span></div>
+      <div class="cb"><span class="b"><i data-i="check" data-s="13" data-w="2.6"></i></span><span>I understand my courses and certificates will be deleted after 14 days and cannot be recovered.</span></div>
+      <div class="row"><a class="btn bad"><i data-i="trash-2" data-s="16"></i>Delete my account</a><a class="btn line">Keep my account</a></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </main>
+</div></div>
+<div data-foot></div>
+<script src="academy.js"></script><script src="icons.js"></script></body></html>
