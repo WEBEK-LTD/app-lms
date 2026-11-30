@@ -1,0 +1,17 @@
+Yallapp Community is a free community app for people who build apps with Yallapp: questions and answers, official tutorials and free courses, posts, messages and groups, member profiles, and following and friends.
+
+Sign-in: Continue with Apple, Continue with Google, or email. Use the demo account in the sign-in information (email and password). It has sample questions, answers and a profile with badges. To see the email flows, sign up with any address you can read.
+
+No in-app purchases and no paid content: the app sells nothing, and every tutorial and course is free. There are no prices, no buy buttons, no links to buy anything and nothing locked.
+
+User-generated content (Guideline 1.2):
+- Every question, answer, reply, post and member can be reported (long-press, or the menu on a profile), with reasons.
+- Members can block anyone. A blocked member's content and profile disappear for both.
+- A spam and bad-link filter holds new members' first posts for review, and content reported by several members is held until a moderator decides.
+- Moderators review every report. Contact: info@yallapp.com.tr.
+
+Account deletion (5.1.1(v)): Settings, then Delete account. It deletes the account at once. It can also be deleted on the website at https://community.yallapp.com.tr/settings/delete-account; how to delete, with or without the app, is at https://community.yallapp.com.tr/delete-account.
+
+Privacy policy: https://community.yallapp.com.tr/privacy (also in the app's Settings, About).
+
+Sign in with Apple is offered beside Google (4.8). Linking a Yallapp account (optional) opens yallapp.com.tr in the browser and comes back to the app.
