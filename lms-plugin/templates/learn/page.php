@@ -15,7 +15,7 @@ use YallaLMS\Courses\Enrolments;
 
 defined( 'ABSPATH' ) || exit;
 
-list( $course_id, $type, $item_id ) = Learning::current();
+list( $course_id, $type, $item_id ) = Learning::current()[1] ? Learning::current() : \YallaLMS\Live\Live::current(); // Live classes use this page too.
 $uid                                = get_current_user_id();
 $s                                  = yalla_lms()->settings();
 $brand                              = sanitize_hex_color( (string) $s->get( 'design.brand_color', '#3DDC97' ) );
@@ -104,11 +104,16 @@ the_post();
 		<?php
 		if ( $topic ) {
 			/* translators: 1: topic number 2: type 3: position 4: total */
-			echo esc_html( sprintf( __( 'Topic %1$02d · %2$s %3$d of %4$d', 'yalla-lms' ), $current['topic_i'] + 1, 'assignment' === $type ? __( 'Assignment', 'yalla-lms' ) : __( 'Lesson', 'yalla-lms' ), $index, $in_topic ) );
+			echo esc_html( sprintf( __( 'Topic %1$02d · %2$s %3$d of %4$d', 'yalla-lms' ), $current['topic_i'] + 1, 'assignment' === $type ? __( 'Assignment', 'yalla-lms' ) : ( 'live' === $type ? __( 'Live class', 'yalla-lms' ) : __( 'Lesson', 'yalla-lms' ) ), $index, $in_topic ) );
 		}
 		?>
 		</div>
 	<h1 class="yl-lh1"><?php the_title(); ?></h1>
+		<?php
+		if ( 'live' === $type ) {
+			UI::template( 'learn/live-item', compact( 'item_id', 'is_done' ) );
+		}
+		?>
 
 		<?php
 		$files = array_values( array_filter( array_map( 'intval', (array) $settings['attachments'] ) ) );
@@ -270,6 +275,8 @@ else :
 			$bits = array();
 			if ( ! empty( $it['runtime'] ) ) {
 				$bits[] = Video::runtime_label( $it['runtime'] );
+			} elseif ( 'live' === $it['type'] ) {
+				$bits[] = __( 'Live class', 'yalla-lms' );
 			} elseif ( 'assignment' === $it['type'] ) {
 				$bits[] = __( 'Assignment', 'yalla-lms' );
 			}
@@ -281,6 +288,11 @@ else :
 				$bits[] = __( 'Free preview', 'yalla-lms' );
 			}
 			echo esc_html( implode( ' · ', $bits ) );
+			if ( 'live' === $it['type'] && ! empty( $it['starts_at'] ) ) :
+				?>
+				· <time data-yl-local="short" datetime="<?php echo esc_attr( $it['starts_at'] ); ?>"><?php echo esc_html( wp_date( 'j M, H:i', strtotime( $it['starts_at'] ) ) ); ?></time>
+				<?php
+			endif;
 			?>
 			</small></span>
 		</a>

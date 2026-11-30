@@ -160,7 +160,8 @@ final class Course {
 					return new \WP_Error( 'price', __( 'A paid course needs a regular price above 0.', 'yalla-lms' ), array( 'field' => 'price' ) );
 				}
 			}
-			if ( '' !== $s['sale_price'] && (float) $s['sale_price'] >= (float) $s['price'] && ! (int) $s['wc_product_id'] ) {
+			// Checked whenever both prices are typed; a product linked by hand may leave them empty.
+			if ( '' !== $s['sale_price'] && '' !== $s['price'] && (float) $s['sale_price'] >= (float) $s['price'] ) {
 				return new \WP_Error( 'sale_price', __( 'The sale price has to be lower than the regular price.', 'yalla-lms' ), array( 'field' => 'sale_price' ) );
 			}
 		}

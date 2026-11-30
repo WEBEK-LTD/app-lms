@@ -145,7 +145,7 @@
       var fd = new FormData(); fd.append('file', file); fd.append('id', aid);
       fetch(base + 'assign/upload', { method: 'POST', credentials: 'same-origin', headers: { 'X-WP-Nonce': C.nonce }, body: fd })
         .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw d; return d; }); })
-        .then(function (d) { li.className = ''; li.setAttribute('data-id', d.id); li.innerHTML = '<span></span><button type="button" data-yl-rm aria-label="Remove">×</button>'; li.querySelector('span').textContent = d.name; ssay(''); })
+        .then(function (d) { li.className = ''; li.setAttribute('data-id', d.id); li.innerHTML = '<span></span><button type="button" data-yl-rm>×</button>'; li.querySelector('[data-yl-rm]').setAttribute('aria-label', T.remove || 'Remove'); li.querySelector('span').textContent = d.name; ssay(''); })
         .catch(function (d) { li.remove(); ssay((d && d.message) || T.network); });
     }
     if (drop) {

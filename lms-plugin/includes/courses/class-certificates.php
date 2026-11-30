@@ -154,7 +154,7 @@ final class Certificates {
 				sprintf( __( "Congratulations %1\$s!\n\nYou completed “%2\$s”. Your certificate is ready:\n%3\$s\n\nCertificate ID: %4\$s. Anyone can check it at the same link.", 'yalla-lms' ), $u->first_name ? $u->first_name : $u->display_name, get_the_title( $course_id ), self::url( $row['code'] ), $row['code'] )
 			);
 		}
-		if ( $s->enabled( 'certificate.send_certificate_on_whatsapp' ) && yalla_lms()->waabek() ) {
+		if ( ( $s->enabled( 'certificate.send_certificate_on_whatsapp' ) || \YallaLMS\Core\Notifier::wants( 'certificate_issued' ) ) && yalla_lms()->waabek() ) {
 			$phone = (string) get_user_meta( $user_id, \YallaLMS\Auth\Phone::META, true );
 			if ( '' !== $phone ) {
 				/* translators: 1: course 2: link */

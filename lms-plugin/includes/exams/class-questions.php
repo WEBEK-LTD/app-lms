@@ -103,10 +103,22 @@ final class Questions {
 		return self::get( $id );
 	}
 
+	/**
+	 * Deletes a question from the bank. It's kept as "trash" so past
+	 * attempts can still show it; exams stop serving it.
+	 */
 	public static function delete( $id ) {
 		global $wpdb;
-		$wpdb->delete( self::t(), array( 'id' => (int) $id ) ); // phpcs:ignore WordPress.DB
+		$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the plugin's own questions table.
+			self::t(),
+			array(
+				'status'     => 'trash',
+				'updated_at' => gmdate( 'Y-m-d H:i:s' ),
+			),
+			array( 'id' => (int) $id )
+		);
 		unset( self::$cache[ (int) $id ] );
+		do_action( 'yalla_lms_question_deleted', (int) $id );
 	}
 
 	public static function duplicate( $id ) {
@@ -139,7 +151,7 @@ final class Questions {
 			$where[] = 'type = %s';
 			$vals[]  = $args['type'];
 		}
-		if ( ! empty( $args['category'] ) ) {
+		if ( ! empty( $args['category'] ) && (int) $args['category'] > 0 ) {
 			$cats    = self::category_tree_ids( (int) $args['category'] );
 			$where[] = 'category_id IN (' . implode( ',', array_map( 'intval', $cats ) ) . ')';
 		}
@@ -150,6 +162,19 @@ final class Questions {
 		if ( ! empty( $args['author'] ) ) {
 			$where[] = 'author = %d';
 			$vals[]  = (int) $args['author'];
+		}
+		if ( isset( $args['mine'] ) && is_array( $args['mine'] ) ) {
+			// Instructors: their own questions, and the ones in exams they manage.
+			$ids     = array_map( 'intval', (array) ( $args['mine']['ids'] ?? array() ) );
+			$where[] = '(author = %d' . ( $ids ? ' OR id IN (' . implode( ',', $ids ) . ')' : '' ) . ')';
+			$vals[]  = (int) $args['mine']['author'];
+		}
+		if ( ! empty( $args['status'] ) && in_array( $args['status'], array( 'publish', 'draft' ), true ) ) {
+			$where[] = 'status = %s';
+			$vals[]  = (string) $args['status'];
+		}
+		if ( isset( $args['category'] ) && -1 === (int) $args['category'] ) {
+			$where[] = 'category_id = 0';
 		}
 		if ( ! empty( $args['exclude'] ) ) {
 			$where[] = 'id NOT IN (' . implode( ',', array_map( 'intval', (array) $args['exclude'] ) ) . ')';

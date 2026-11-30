@@ -22,7 +22,7 @@ final class Dashboard {
 	const OPTION_PAGE = 'yalla_lms_dashboard_page_id';
 	const QUERY       = 'yl_tab';
 	const NS          = 'yalla-lms/v1';
-	const TABS        = array( 'home', 'courses', 'wishlist', 'reviews', 'assignments', 'qa', 'certificates', 'orders', 'calendar', 'settings' );
+	const TABS        = array( 'home', 'courses', 'wishlist', 'reviews', 'assignments', 'exams', 'qa', 'certificates', 'orders', 'calendar', 'settings' );
 
 	public function register() {
 		add_action( 'init', array( $this, 'ensure_page' ), 5 );

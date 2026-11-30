@@ -129,6 +129,12 @@ final class Yalla_Admin {
 				'nonce'   => wp_create_nonce( 'wp_rest' ),
 				'courses' => self::url( 'courses' ),
 				'builder' => self::url( 'course' ),
+				'i18n'    => array(
+					'sent'     => __( 'Sent.', 'yalla-lms' ),
+					'failed'   => __( 'Failed.', 'yalla-lms' ),
+					'network'  => __( 'Could not reach the site.', 'yalla-lms' ),
+					'noCourse' => __( 'Could not create the course.', 'yalla-lms' ),
+				),
 			)
 		);
 		// phpcs:ignore WordPress.Security.NonceVerification
@@ -194,14 +200,16 @@ final class Yalla_Admin {
 		}
 
 		$view  = isset( $_GET['view'] ) ? sanitize_key( $_GET['view'] ) : 'dashboard'; // phpcs:ignore WordPress.Security.NonceVerification
-		$views = array( 'dashboard', 'settings', 'students', 'courses', 'course', 'assignments', 'qa', 'announcements' );
+		$views = array( 'dashboard', 'settings', 'students', 'courses', 'course', 'assignments', 'qa', 'announcements', 'exams', 'exam', 'bank', 'results', 'reports', 'instructors', 'certificates', 'live' );
 		if ( ! in_array( $view, $views, true ) ) {
 			$view = 'soon';
 		}
-		if ( in_array( $view, array( 'courses', 'course', 'assignments', 'qa', 'announcements' ), true ) && ! current_user_can( 'teach_yalla_lms' ) ) {
+		if ( in_array( $view, array( 'courses', 'course', 'assignments', 'qa', 'announcements', 'exams', 'exam', 'bank', 'results', 'reports', 'certificates', 'live' ), true ) && ! current_user_can( 'teach_yalla_lms' ) ) {
 			$view = 'dashboard';
 		}
-		if ( in_array( $view, array( 'settings', 'students' ), true ) && ! current_user_can( 'manage_options' ) ) {
+		// Exam screens whose templates have longer names.
+		$view = 'bank' === $view ? 'question-bank' : ( 'results' === $view ? 'exam-results' : $view );
+		if ( in_array( $view, array( 'settings', 'students', 'instructors' ), true ) && ! current_user_can( 'manage_options' ) ) {
 			$view = 'dashboard';
 		}
 
@@ -225,14 +233,20 @@ final class Yalla_Admin {
 	 */
 	public function nav() {
 		$sections = array(
-			''         => array( array( 'dashboard', 'layout-dashboard', __( 'Dashboard', 'yalla-lms' ), true ), array( 'reports', 'chart-line', __( 'Reports', 'yalla-lms' ), false ) ),
-			'Learning' => array( array( 'courses', 'book-open', __( 'Courses', 'yalla-lms' ), true ), array( 'exams', 'clipboard-check', __( 'Exams', 'yalla-lms' ), false ), array( 'bank', 'layers', __( 'Question Bank', 'yalla-lms' ), false ), array( 'assignments', 'notebook-pen', __( 'Assignments', 'yalla-lms' ), true ), array( 'live', 'video', __( 'Live Classes', 'yalla-lms' ), false ), array( 'certificates', 'award', __( 'Certificates', 'yalla-lms' ), false ) ),
-			'People'   => array( array( 'students', 'users', __( 'Students', 'yalla-lms' ), true ), array( 'instructors', 'graduation-cap', __( 'Instructors', 'yalla-lms' ), false ), array( 'qa', 'messages-square', __( 'Q&A', 'yalla-lms' ), true ), array( 'announcements', 'megaphone', __( 'Announcements', 'yalla-lms' ), true ) ),
-			'Store'    => array( array( 'orders', 'receipt', __( 'Orders', 'yalla-lms' ), false ), array( 'products', 'package', __( 'Products & Bundles', 'yalla-lms' ), false ), array( 'coupons', 'ticket', __( 'Coupons', 'yalla-lms' ), false ), array( 'subscriptions', 'repeat', __( 'Subscriptions', 'yalla-lms' ), false ), array( 'withdrawals', 'wallet', __( 'Withdrawals', 'yalla-lms' ), false ) ),
-			'Site'     => array( array( 'pages', 'file-text', __( 'Pages & Blog', 'yalla-lms' ), false, admin_url( 'edit.php?post_type=page' ) ), array( 'media', 'image', __( 'Media', 'yalla-lms' ), false, admin_url( 'upload.php' ) ), array( 'theme', 'palette', __( 'Theme', 'yalla-lms' ), false ) ),
+			''         => array( array( 'dashboard', 'layout-dashboard', __( 'Dashboard', 'yalla-lms' ), true ), array( 'reports', 'chart-line', __( 'Reports', 'yalla-lms' ), true ) ),
+			'Learning' => array( array( 'courses', 'book-open', __( 'Courses', 'yalla-lms' ), true ), array( 'exams', 'clipboard-check', __( 'Exams', 'yalla-lms' ), true ), array( 'bank', 'layers', __( 'Question Bank', 'yalla-lms' ), true ), array( 'results', 'bar-chart', __( 'Exam Results', 'yalla-lms' ), true ), array( 'assignments', 'notebook-pen', __( 'Assignments', 'yalla-lms' ), true ), array( 'live', 'video', __( 'Live Classes', 'yalla-lms' ), true ), array( 'certificates', 'award', __( 'Certificates', 'yalla-lms' ), true ) ),
+			'People'   => array( array( 'students', 'users', __( 'Students', 'yalla-lms' ), true ), array( 'instructors', 'graduation-cap', __( 'Instructors', 'yalla-lms' ), true ), array( 'qa', 'messages-square', __( 'Q&A', 'yalla-lms' ), true ), array( 'announcements', 'megaphone', __( 'Announcements', 'yalla-lms' ), true ) ),
+			'Store'    => \YallaLMS\Payments\WooCommerce::store_nav( array( array( 'orders', 'receipt', __( 'Orders', 'yalla-lms' ), false ), array( 'products', 'package', __( 'Products & Bundles', 'yalla-lms' ), false ), array( 'coupons', 'ticket', __( 'Coupons', 'yalla-lms' ), false ) ) ),
+			'Site'     => array( array( 'pages', 'file-text', __( 'Pages & Blog', 'yalla-lms' ), false, admin_url( 'edit.php?post_type=page' ) ), array( 'media', 'image', __( 'Media', 'yalla-lms' ), false, admin_url( 'upload.php' ) ), array( 'theme', 'palette', __( 'Theme', 'yalla-lms' ), true, self::theme_url() ) ),
 			'System'   => array( array( 'settings', 'shield-check', __( 'Content Protection', 'yalla-lms' ), true, self::url( 'settings', array( 'tab' => 'protection' ) ) ), array( 'settings', 'key-round', __( 'Login & OTP', 'yalla-lms' ), true, self::url( 'settings', array( 'tab' => 'login' ) ) ), array( 'settings', 'smartphone', __( 'Mobile App', 'yalla-lms' ), true, self::url( 'settings', array( 'tab' => 'yallapp' ) ) ), array( 'settings', 'settings', __( 'Settings', 'yalla-lms' ), true, self::url( 'settings' ) ) ),
 		);
 		return $sections;
+	}
+
+	/** Theme: the Customizer when the Yalla theme is active, else Appearance › Themes. */
+	public static function theme_url() {
+		$yalla = 'yalla' === get_template() || 'Yalla' === wp_get_theme( get_template() )->get( 'Name' );
+		return $yalla && current_user_can( 'customize' ) ? admin_url( 'customize.php?return=' . rawurlencode( self::url() ) ) : admin_url( 'themes.php' );
 	}
 
 	/* ------------------------------------------------------------- handlers */

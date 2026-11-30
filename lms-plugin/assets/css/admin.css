@@ -227,3 +227,67 @@ html.yl-html{padding-top:0!important;background:#09090b}
 .yl-qa-areply p{margin:4px 0 0;color:var(--ink-2)}
 .yl-check2{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px}
 .yl-check2 input{accent-color:var(--brand);width:18px;height:18px}
+
+/* reports */
+.yl-rep-custom{flex-wrap:nowrap}
+.yl-rep-custom .yl-field{width:auto;min-width:0;flex:0 1 160px}
+.yl-root .yl-tabsbar .yl-rep-custom .yl-field{min-width:0}
+.yl-delta{font-weight:700;font-size:12px;font-variant-numeric:tabular-nums}.yl-delta.up{color:var(--ok)}.yl-delta.down{color:var(--bad)}
+.yl-legend{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;color:var(--mut)}
+.yl-legend .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-start:8px}
+.yl-legend .sw.brand{background:var(--brand)}.yl-legend .sw.line{height:0;width:14px;border-radius:0;border-top:2px dashed var(--ink-2)}
+.yl-axis{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-top:8px}
+.yl-rep-none{padding-top:56px}
+.yl-tbl th.r,.yl-tbl td.r{text-align:end}
+.yl-tbl td.yl-wrap{white-space:normal;min-width:180px}
+.yl-tbl td.yl-wrap a:hover b{text-decoration:underline;text-underline-offset:3px}
+.yl-rate .t{min-width:0}
+.yl-meter{flex:0 0 110px;height:6px;border-radius:99px;background:var(--chip);overflow:hidden}
+.yl-meter i{display:block;height:100%;border-radius:inherit;background:var(--ink-2)}
+.yl-meter.ok i{background:var(--ok)}.yl-meter.w i{background:var(--warn)}.yl-meter.b i{background:var(--bad)}
+.yl-rate>b{min-width:52px;text-align:end}
+/* forms on live classes and instructors */
+.yl-lf{display:grid;gap:8px;margin-bottom:18px;min-width:0}
+.yl-lf .yl-lab2{margin:0}
+.yl-lrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 14px}
+.yl-hint2{font-size:13px;color:var(--mut)}
+.yl-lsave{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line-2)}
+.yl-live-edit{align-items:start}
+.yl-live-form [data-for=zoom]{display:none}
+.yl-live-form:has(input[name=provider][value=zoom]:checked) [data-for=zoom]{display:grid}
+.yl-live-form:has(input[name=provider][value=zoom]:checked):has(input[name=zoom_auto]:checked) [data-join]{display:none}
+.yl-live-form .yl-check2{margin-top:0;margin-bottom:12px;align-items:flex-start}
+.yl-live-form .yl-check2 input{margin-top:2px;flex:none}
+.yl-live-form .yl-alert{margin:0}
+.yl-ins-add{margin-bottom:14px}
+.yl-row-acts{display:inline-flex;gap:6px;align-items:center;justify-content:flex-end}
+.yl-row-acts form{margin:0}
+.yl-code{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--chip);padding:3px 8px;border-radius:7px;color:var(--ink)}
+/* certificate templates */
+.yl-cert-tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.yl-cert-tpl{padding:14px;display:grid;gap:14px;align-content:start}
+.yl-cert-tpl.is-default{border-color:var(--brand)}
+.yl-cert-prev{border-radius:12px;background:var(--chip);padding:14px;display:grid;place-items:center;aspect-ratio:1.414/1;overflow:hidden}
+.yl-cert-prev .yc-cert{width:100%;pointer-events:none;user-select:none}
+.yl-cert-prev.portrait .yc-cert{width:auto;height:100%;max-height:100%}
+.yl-cert-prev .yc-cert h1,.yl-cert-prev .yc-cert h2,.yl-cert-prev .yc-cert p{margin:0}
+.yl-cert-tpl-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px 2px}
+.yl-cert-tpl-ft b{display:block;font-weight:600}.yl-cert-tpl-ft span{font-size:13px;color:var(--mut)}
+
+@media (max-width:960px){.yl-rep-custom{width:100%;flex-wrap:wrap}.yl-meter{flex-basis:70px}.yl-rep-charts,.yl-rep-lists,.yl-live-edit,.yl-student{grid-template-columns:minmax(0,1fr)}}
+.yl-tbl-min .yl-person{min-width:190px}.yl-tbl-min td.yl-wrap{min-width:180px}
+
+/* Phones and tablets: the menu opens as a drawer from the top bar. */
+.yl-menu-btn{display:none}
+.yl-side-shade{display:none}
+@media (max-width:960px){
+ .yl-menu-btn{display:inline-flex}
+ .yl-top{padding:0 14px;gap:8px}
+ .yl-side.open{display:flex;position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(300px,86vw);z-index:100001;box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}
+}
+@media (max-width:600px){
+ .yl-cmd{flex:1;min-width:0}.yl-cmd input{min-width:0;width:100%}
+ .yl-top .yl-grow{display:none}
+ .yl-hide-sm{display:none}
+ .yl-top .yl-av{display:none}
+}

@@ -26,7 +26,7 @@ final class Media_Server {
 	}
 
 	public function register() {
-		add_action( 'init', array( $this, 'maybe_serve' ), 1 );
+		add_action( 'init', array( $this, 'maybe_serve' ), 20 ); // After every post type is registered: access checks read courses.
 		add_action( 'yalla_lms_cleanup', array( $this, 'purge_cache' ) );
 	}
 

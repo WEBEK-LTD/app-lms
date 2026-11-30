@@ -364,6 +364,10 @@ final class Enrolments {
 					if ( $i['type'] === $type && (int) $i['id'] === (int) $id ) {
 						return true;
 					}
+					// A live class happens at its own time: missing it never blocks the lessons after it.
+					if ( 'live' === $i['type'] ) {
+						continue;
+					}
 					if ( ! isset( $map[ $i['type'] . ':' . $i['id'] ] ) || 'completed' !== $map[ $i['type'] . ':' . $i['id'] ] ) {
 						/* translators: %s: item title */
 						return new \WP_Error( 'locked_sequence', sprintf( __( 'Finish “%s” first', 'yalla-lms' ), $i['title'] ) );

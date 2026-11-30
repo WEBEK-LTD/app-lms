@@ -1,0 +1,16 @@
+/* Yalla LMS live class on the learning page. Uses the learning page tokens (learn.css). */
+.yl-live{margin:0 0 26px;padding:24px;border-radius:18px;background:var(--tile);border:1px solid var(--line);display:grid;gap:20px}
+.yl-live-hd{display:flex;align-items:flex-start;gap:16px}
+.yl-live-ic{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;background:var(--chip);color:var(--brand)}
+.yl-live-when{display:grid;gap:4px;min-width:0}
+.yl-live-state{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.yl-live[data-state=live] .yl-live-state,.yl-live[data-state=open] .yl-live-state{color:var(--brand)}
+.yl-live-when b{font-size:clamp(19px,2.4vw,24px);font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.yl-live-when>span{font-size:14px;color:var(--mut)}
+.yl-live-act{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--line-2)}
+.yl-live-act .yl-lbtn[disabled]{opacity:.5;cursor:not-allowed}
+.yl-live-note{font-size:14px;color:var(--mut)}
+.yl-live-done{display:inline-flex;align-items:center;gap:6px;margin-inline-start:auto;font-size:13.5px;font-weight:600;color:var(--brand)}
+.yl-live-msg{margin:0;font-size:14px;color:var(--ink-2);overflow-wrap:anywhere}
+.yl-live-msg a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:560px){.yl-live{padding:18px}.yl-live-act .yl-lbtn{width:100%}.yl-live-done{margin-inline-start:0}}

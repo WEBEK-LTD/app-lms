@@ -48,6 +48,12 @@ final class Lesson {
 		}
 		$s = array_merge( $s, self::drip_input( $input, $s ) );
 		update_post_meta( $id, self::META, $s );
+		// Flat flag so themes can list free lessons with a meta query.
+		if ( $s['preview'] ) {
+			update_post_meta( $id, '_yl_preview', 1 );
+		} else {
+			delete_post_meta( $id, '_yl_preview' );
+		}
 		return $s;
 	}
 

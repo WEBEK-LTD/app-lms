@@ -4,6 +4,20 @@
   var root = document.querySelector('.yl-root');
   if (!root) return;
   document.documentElement.classList.add('yl-html');
+  var AT = (window.yallaAdmin && window.yallaAdmin.i18n) || { sent: 'Sent.', failed: 'Failed.', network: 'Could not reach the site.', noCourse: 'Could not create the course.' };
+
+  // Phones: the side menu opens as a drawer.
+  var menuBtn = root.querySelector('[data-yl-menu]'), side = root.querySelector('#yl-side');
+  if (menuBtn && side) {
+    var setMenu = function (open) {
+      side.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) { var first = side.querySelector('a'); if (first) first.focus(); }
+    };
+    menuBtn.addEventListener('click', function (e) { e.stopPropagation(); setMenu(!side.classList.contains('open')); });
+    document.addEventListener('click', function (e) { if (side.classList.contains('open') && !side.contains(e.target)) setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && side.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+  }
 
   var toggle = root.querySelector('[data-yl-theme-toggle]');
   if (toggle) {
@@ -64,8 +78,8 @@
         headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': window.yallaAdmin && yallaAdmin.nonce },
         body: JSON.stringify({ phone: phone })
       }).then(function (r) { return r.json(); }).then(function (d) {
-        test.disabled = false; window.alert(d.message || (d.ok ? 'Sent.' : 'Failed.'));
-      }).catch(function () { test.disabled = false; window.alert('Could not reach the site.'); });
+        test.disabled = false; window.alert(d.message || (d.ok ? AT.sent : AT.failed));
+      }).catch(function () { test.disabled = false; window.alert(AT.network); });
     });
   }
 
@@ -82,7 +96,7 @@
     if (nb) {
       nb.disabled = true;
       api('builder/courses', {}).then(function (d) { window.location.href = yallaAdmin.builder + '&id=' + parseInt(d.id, 10); })
-        .catch(function (d) { nb.disabled = false; window.alert((d && d.message) || 'Could not create the course.'); });
+        .catch(function (d) { nb.disabled = false; window.alert((d && d.message) || AT.noCourse); });
       return;
     }
     var act = e.target.closest('[data-yl-course-action]');

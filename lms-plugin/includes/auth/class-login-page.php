@@ -161,6 +161,10 @@ final class Login_Page {
 					'terms'    => get_privacy_policy_url(),
 					'i18n'     => array(
 						'sendWa'    => __( 'Send code on WhatsApp', 'yalla-lms' ),
+						'emailCode' => __( 'Email code', 'yalla-lms' ),
+						'hintWa'    => __( 'We’ll send a 6-digit code to this number on WhatsApp.', 'yalla-lms' ),
+						'hintEmail' => __( 'We’ll email you a 6-digit code.', 'yalla-lms' ),
+						'resetHint' => __( 'Enter your email or number and we’ll send a code to reset your password.', 'yalla-lms' ),
 						'sendEmail' => __( 'Send code by email', 'yalla-lms' ),
 						'signIn'    => __( 'Sign in', 'yalla-lms' ),
 						'resendIn'  => __( 'Resend code in', 'yalla-lms' ),

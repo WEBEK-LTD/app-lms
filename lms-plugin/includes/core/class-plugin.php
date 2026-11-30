@@ -71,6 +71,12 @@ final class Plugin {
 		$this->services['courses']->register();
 		( new \YallaLMS\Exams\Exams() )->register();
 		( new \YallaLMS\Integrations\Yallapp_Bridge() )->register();
+		( new Notifier() )->register();
+		( new \YallaLMS\Payments\WooCommerce() )->register();
+		( new \YallaLMS\Live\Live() )->register();
+		( new \YallaLMS\Courses\Instructors() )->register();
+		( new \YallaLMS\Admin\Reports() )->register();
+		( new \YallaLMS\Admin\Certificates_Admin() )->register();
 
 		/**
 		 * Fires after Yalla LMS loaded with an active licence.

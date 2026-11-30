@@ -33,9 +33,44 @@ final class Exam_Builder_Rest {
 		return $e;
 	}
 
-	/** Question edit rights: its author, or anyone who manages Yalla LMS. */
+	/** Question edit rights: its author, anyone who manages Yalla LMS, or the team of an exam that uses it. */
 	public static function can_edit_question( $q ) {
-		return $q && ( current_user_can( 'manage_yalla_lms' ) || get_current_user_id() === (int) $q['author'] );
+		if ( ! $q ) {
+			return false;
+		}
+		if ( current_user_can( 'manage_yalla_lms' ) || get_current_user_id() === (int) $q['author'] ) {
+			return true;
+		}
+		foreach ( Exam_Admin::exams_using( (int) $q['id'] ) as $exam_id ) {
+			if ( Exam_Admin::can_manage( $exam_id ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** A question with the image addresses the editor shows. */
+	public static function question_for_editor( $q ) {
+		$media = array();
+		$ids   = array( (int) $q['settings']['image'] );
+		foreach ( $q['answers'] as $a ) {
+			foreach ( array( 'image', 'left_image', 'right_image' ) as $k ) {
+				if ( ! empty( $a[ $k ] ) ) {
+					$ids[] = (int) $a[ $k ];
+				}
+			}
+		}
+		foreach ( array_filter( $ids ) as $id ) {
+			$url = wp_get_attachment_image_url( $id, 'medium' );
+			if ( $url ) {
+				$media[ $id ] = $url;
+			}
+		}
+		$q['media']    = (object) $media;
+		$q['can_edit'] = self::can_edit_question( $q );
+		$q['used_in']  = count( Exam_Admin::exams_using( (int) $q['id'] ) );
+		unset( $q['author'] );
+		return $q;
 	}
 
 	public function routes() {
@@ -43,7 +78,7 @@ final class Exam_Builder_Rest {
 			return current_user_can( 'teach_yalla_lms' );
 		};
 		$exam_edit = function ( WP_REST_Request $r ) {
-			return Exam::TYPE === get_post_type( (int) $r['id'] ) && current_user_can( 'edit_post', (int) $r['id'] );
+			return Exam::TYPE === get_post_type( (int) $r['id'] ) && Exam_Admin::can_manage( (int) $r['id'] );
 		};
 
 		register_rest_route(
@@ -82,10 +117,40 @@ final class Exam_Builder_Rest {
 					'methods'             => 'DELETE',
 					'permission_callback' => $exam_edit,
 					'callback'            => function ( WP_REST_Request $r ) {
+						$ok = $this->writable();
+						if ( is_wp_error( $ok ) ) {
+							return $ok;
+						}
 						wp_trash_post( (int) $r['id'] );
 						return array( 'deleted' => true );
 					},
 				),
+			)
+		);
+		register_rest_route(
+			self::NS,
+			'/builder/exams/(?P<id>\d+)/duplicate',
+			array(
+				'methods'             => 'POST',
+				'permission_callback' => $exam_edit,
+				'callback'            => array( $this, 'duplicate_exam' ),
+			)
+		);
+		register_rest_route(
+			self::NS,
+			'/builder/exams/(?P<id>\d+)/as-default',
+			array(
+				'methods'             => 'POST',
+				'permission_callback' => function () {
+					return current_user_can( 'manage_yalla_lms' );
+				},
+				'callback'            => function ( WP_REST_Request $r ) {
+					if ( Exam::TYPE !== get_post_type( (int) $r['id'] ) ) {
+						return new WP_Error( 'not_found', __( 'Exam not found.', 'yalla-lms' ), array( 'status' => 404 ) );
+					}
+					update_option( Exam::DEFAULTS_OPTION, Exam::settings( (int) $r['id'] ), false );
+					return array( 'saved' => true );
+				},
 			)
 		);
 		register_rest_route(
@@ -102,6 +167,11 @@ final class Exam_Builder_Rest {
 								'type'     => (string) $r->get_param( 'type' ),
 								'category' => (int) $r->get_param( 'category' ),
 								'tag'      => (string) $r->get_param( 'tag' ),
+								'status'   => (string) $r->get_param( 'status' ),
+								'mine'     => current_user_can( 'manage_yalla_lms' ) ? null : array(
+									'author' => get_current_user_id(),
+									'ids'    => Exam_Admin::question_ids_for( get_current_user_id() ),
+								),
 								'exclude'  => array_filter( array_map( 'intval', explode( ',', (string) $r->get_param( 'exclude' ) ) ) ),
 								'page'     => (int) $r->get_param( 'page' ),
 								'per_page' => (int) $r->get_param( 'per_page' ) ? (int) $r->get_param( 'per_page' ) : 30,
@@ -121,8 +191,8 @@ final class Exam_Builder_Rest {
 						if ( is_wp_error( $ok ) ) {
 							return $ok;
 						}
-						$q = Questions::save( $r->get_json_params() );
-						return is_wp_error( $q ) ? self::err( $q ) : $q;
+						$q = Questions::save( (array) $r->get_json_params() );
+						return is_wp_error( $q ) ? self::err( $q ) : self::question_for_editor( $q );
 					},
 				),
 			)
@@ -136,7 +206,13 @@ final class Exam_Builder_Rest {
 					'permission_callback' => $teach,
 					'callback'            => function ( WP_REST_Request $r ) {
 						$q = Questions::get( (int) $r['id'] );
-						return $q ? $q : new WP_Error( 'not_found', __( 'Question not found.', 'yalla-lms' ), array( 'status' => 404 ) );
+						if ( ! $q || 'trash' === $q['status'] ) {
+							return new WP_Error( 'not_found', __( 'Question not found.', 'yalla-lms' ), array( 'status' => 404 ) );
+						}
+						if ( ! self::can_edit_question( $q ) ) {
+							return new WP_Error( 'forbidden', __( 'This question belongs to another instructor.', 'yalla-lms' ), array( 'status' => 403 ) );
+						}
+						return self::question_for_editor( $q );
 					},
 				),
 				array(
@@ -151,8 +227,8 @@ final class Exam_Builder_Rest {
 						if ( ! self::can_edit_question( $q ) ) {
 							return new WP_Error( 'forbidden', __( 'Only its author or an admin can change this question.', 'yalla-lms' ), array( 'status' => 403 ) );
 						}
-						$res = Questions::save( $r->get_json_params(), (int) $r['id'] );
-						return is_wp_error( $res ) ? self::err( $res ) : $res;
+						$res = Questions::save( (array) $r->get_json_params(), (int) $r['id'] );
+						return is_wp_error( $res ) ? self::err( $res ) : self::question_for_editor( $res );
 					},
 				),
 				array(
@@ -160,6 +236,10 @@ final class Exam_Builder_Rest {
 					'permission_callback' => $teach,
 					'callback'            => function ( WP_REST_Request $r ) {
 						$q = Questions::get( (int) $r['id'] );
+						$ok = $this->writable();
+						if ( is_wp_error( $ok ) ) {
+							return $ok;
+						}
 						if ( ! self::can_edit_question( $q ) ) {
 							return new WP_Error( 'forbidden', __( 'Only its author or an admin can delete this question.', 'yalla-lms' ), array( 'status' => 403 ) );
 						}
@@ -176,8 +256,15 @@ final class Exam_Builder_Rest {
 				'methods'             => 'POST',
 				'permission_callback' => $teach,
 				'callback'            => function ( WP_REST_Request $r ) {
+					$ok = $this->writable();
+					if ( is_wp_error( $ok ) ) {
+						return $ok;
+					}
+					if ( ! self::can_edit_question( Questions::get( (int) $r['id'] ) ) ) {
+						return new WP_Error( 'forbidden', __( 'This question belongs to another instructor.', 'yalla-lms' ), array( 'status' => 403 ) );
+					}
 					$q = Questions::duplicate( (int) $r['id'] );
-					return $q && ! is_wp_error( $q ) ? $q : new WP_Error( 'copy', __( 'It couldn’t be copied.', 'yalla-lms' ), array( 'status' => 500 ) );
+					return $q && ! is_wp_error( $q ) ? self::question_for_editor( $q ) : new WP_Error( 'copy', __( 'It couldn’t be copied.', 'yalla-lms' ), array( 'status' => 500 ) );
 				},
 			)
 		);
@@ -196,7 +283,26 @@ final class Exam_Builder_Rest {
 					'methods'             => 'POST',
 					'permission_callback' => $teach,
 					'callback'            => function ( WP_REST_Request $r ) {
-						$c = Questions::save_category( (string) $r->get_param( 'name' ), (int) $r->get_param( 'parent' ), (string) $r->get_param( 'description' ), (int) $r->get_param( 'id' ) );
+						$ok = $this->writable();
+						if ( is_wp_error( $ok ) ) {
+							return $ok;
+						}
+						$id     = (int) $r->get_param( 'id' );
+						$parent = (int) $r->get_param( 'parent' );
+						if ( $id && ! current_user_can( 'manage_yalla_lms' ) ) {
+							return new WP_Error( 'forbidden', __( 'Only an admin can rename categories.', 'yalla-lms' ), array( 'status' => 403 ) );
+						}
+						if ( $id && $parent && in_array( $parent, Questions::category_tree_ids( $id ), true ) ) {
+							return new WP_Error(
+								'parent',
+								__( 'A category can’t sit inside itself.', 'yalla-lms' ),
+								array(
+									'status' => 400,
+									'field'  => 'parent',
+								)
+							);
+						}
+						$c = Questions::save_category( (string) $r->get_param( 'name' ), $parent, (string) $r->get_param( 'description' ), $id );
 						return is_wp_error( $c ) ? self::err( $c ) : $c;
 					},
 				),
@@ -221,21 +327,29 @@ final class Exam_Builder_Rest {
 	/* ------------------------------------------------------------------ exams */
 
 	public function list_exams( WP_REST_Request $r ) {
-		$q = new \WP_Query(
+		$scope = Exam_Admin::exam_ids_for( get_current_user_id() );
+		$q     = new \WP_Query(
 			array(
 				'post_type'      => Exam::TYPE,
 				'post_status'    => array( 'publish', 'draft' ),
 				's'              => sanitize_text_field( (string) $r->get_param( 's' ) ),
 				'posts_per_page' => 50,
-				'author'         => current_user_can( 'edit_others_yl_courses' ) ? '' : get_current_user_id(),
+				'orderby'        => 'modified',
+				'order'          => 'DESC',
+				'post__in'       => null === $scope ? array() : ( $scope ? $scope : array( 0 ) ),
 			)
 		);
 		return array_map(
 			function ( $p ) {
+				$course = Exam_Admin::course_of( $p->ID );
+				$tot    = Exam::totals( $p->ID );
 				return array(
-					'id'     => $p->ID,
-					'name'   => $p->post_title,
-					'course' => Curriculum::course_of( 'exam', $p->ID ),
+					'id'          => $p->ID,
+					'name'        => $p->post_title,
+					'status'      => $p->post_status,
+					'course'      => $course,
+					'course_name' => $course ? get_the_title( $course ) : '',
+					'questions'   => $tot['questions'],
 				);
 			},
 			$q->posts
@@ -246,6 +360,13 @@ final class Exam_Builder_Rest {
 		$ok = $this->writable();
 		if ( is_wp_error( $ok ) ) {
 			return $ok;
+		}
+		if ( ! Exam_Admin::can_create() ) {
+			return new WP_Error( 'forbidden', __( 'Your role can’t create exams. An admin can change this in Settings › Exams.', 'yalla-lms' ), array( 'status' => 403 ) );
+		}
+		$course = (int) $r->get_param( 'course' );
+		if ( $course && ! \YallaLMS\Courses\Course::can_edit( $course ) ) {
+			return new WP_Error( 'forbidden', __( 'You can’t add exams to that course.', 'yalla-lms' ), array( 'status' => 403 ) );
 		}
 		$title = sanitize_text_field( (string) $r->get_param( 'title' ) );
 		$id    = wp_insert_post(
@@ -260,10 +381,43 @@ final class Exam_Builder_Rest {
 		if ( is_wp_error( $id ) ) {
 			return $id;
 		}
-		update_post_meta( $id, Exam::META, Exam::defaults() );
-		$course = (int) $r->get_param( 'course' );
+		update_post_meta( $id, Exam::META, Exam::initial_settings() );
 		if ( $course ) {
 			update_post_meta( $id, '_yl_course_id', $course );
+		}
+		return self::exam_payload( $id );
+	}
+
+	public function duplicate_exam( WP_REST_Request $r ) {
+		$ok = $this->writable();
+		if ( is_wp_error( $ok ) ) {
+			return $ok;
+		}
+		$src = get_post( (int) $r['id'] );
+		$id  = wp_insert_post(
+			array(
+				'post_type'    => Exam::TYPE,
+				'post_status'  => 'draft',
+				/* translators: %s: exam title */
+				'post_title'   => sprintf( __( '%s (copy)', 'yalla-lms' ), $src->post_title ),
+				'post_content' => $src->post_content,
+				'post_author'  => get_current_user_id(),
+			),
+			true
+		);
+		if ( is_wp_error( $id ) ) {
+			return $id;
+		}
+		update_post_meta( $id, Exam::META, Exam::settings( $src->ID ) );
+		update_post_meta( $id, Exam::LIST_META, Exam::items( $src->ID ) );
+		$course = (int) $r->get_param( 'course' );
+		$course = $course && \YallaLMS\Courses\Course::can_edit( $course ) ? $course : Exam_Admin::course_of( $src->ID );
+		if ( $course ) {
+			update_post_meta( $id, '_yl_course_id', $course );
+		}
+		$thumb = (int) get_post_thumbnail_id( $src->ID );
+		if ( $thumb ) {
+			set_post_thumbnail( $id, $thumb );
 		}
 		return self::exam_payload( $id );
 	}
@@ -319,14 +473,20 @@ final class Exam_Builder_Rest {
 	public static function exam_payload( $id ) {
 		$p     = get_post( $id );
 		$items = Exam::items( $id );
-		$qs    = Questions::many( array_filter( wp_list_pluck( $items, 'q' ) ) );
-		$cats  = array();
+		$ids   = array();
+		foreach ( $items as $it ) {
+			if ( ! empty( $it['q'] ) ) {
+				$ids[] = (int) $it['q'];
+			}
+		}
+		$qs   = Questions::many( $ids );
+		$cats = array();
 		foreach ( Questions::categories() as $c ) {
 			$cats[ $c['id'] ] = $c;
 		}
 		$rows = array();
 		foreach ( $items as $it ) {
-			if ( ! empty( $it['q'] ) && isset( $qs[ $it['q'] ] ) ) {
+			if ( ! empty( $it['q'] ) && isset( $qs[ $it['q'] ] ) && 'trash' !== $qs[ $it['q'] ]['status'] ) {
 				$rows[] = array( 'kind' => 'q' ) + self::question_row( $qs[ $it['q'] ] );
 			} elseif ( isset( $it['pool'] ) ) {
 				$rows[] = array(
@@ -346,7 +506,8 @@ final class Exam_Builder_Rest {
 			'content'   => $p->post_content,
 			'status'    => $p->post_status,
 			'link'      => get_permalink( $p ),
-			'course'    => Curriculum::course_of( 'exam', $p->ID ),
+			'course'    => Exam_Admin::course_of( $p->ID ),
+			'modified'  => get_the_modified_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $p ),
 			'shortcode' => '[yalla_exam id="' . $p->ID . '"]',
 			'featured'  => $thumb ? array(
 				'id'  => $thumb,
@@ -376,7 +537,11 @@ final class Exam_Builder_Rest {
 			'points'      => Question_Types::scored( $q ) ? $q['points'] : 0,
 			'manual'      => Question_Types::manual( $q ),
 			'category_id' => $q['category_id'],
+			'tags'        => (string) $q['tags'],
 			'status'      => $q['status'],
+			'updated'     => isset( $q['updated_at'] ) ? (string) $q['updated_at'] : '',
+			'used_in'     => count( Exam_Admin::exams_using( (int) $q['id'] ) ),
+			'can_edit'    => self::can_edit_question( $q ),
 		);
 	}
 }

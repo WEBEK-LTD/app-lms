@@ -405,6 +405,7 @@ final class Learning {
 					'complete'    => __( 'Mark as complete', 'yalla-lms' ),
 					'network'     => __( 'We couldn’t reach the site. Check your connection and try again.', 'yalla-lms' ),
 					'courseDone'  => __( 'Course complete. Well done!', 'yalla-lms' ),
+					'remove'      => __( 'Remove', 'yalla-lms' ),
 					'badType'     => __( 'this file type isn’t allowed here.', 'yalla-lms' ),
 					'tooBig'      => __( 'this file is too large.', 'yalla-lms' ),
 					'maxFiles'    => __( 'You’ve reached the file limit for this assignment.', 'yalla-lms' ),

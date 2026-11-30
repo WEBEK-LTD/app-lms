@@ -36,6 +36,7 @@ $menu = array(
 		array( 'wishlist', 'heart', __( 'Wishlist', 'yalla-lms' ) ),
 		array( 'reviews', 'star', __( 'Reviews', 'yalla-lms' ) ),
 		array( 'assignments', 'notebook-pen', __( 'Assignments', 'yalla-lms' ) ),
+		array( 'exams', 'clipboard-check', __( 'Exam attempts', 'yalla-lms' ) ),
 		array( 'orders', 'receipt', __( 'Order history', 'yalla-lms' ) ),
 		array( 'qa', 'messages-square', __( 'Questions & answers', 'yalla-lms' ) ),
 		array( 'calendar', 'calendar', __( 'Calendar', 'yalla-lms' ) ),

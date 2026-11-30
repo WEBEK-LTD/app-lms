@@ -465,6 +465,13 @@ final class Attempts {
 		if ( $a['course_id'] && $a['user_id'] && ( (int) $a['passed'] || ! $s['pass_required'] ) ) {
 			Enrolments::complete_item( $a['user_id'], $a['course_id'], 'exam', $a['exam_id'] );
 		}
+		/**
+		 * Fires when an attempt has its final result (graded automatically or by hand),
+		 * before the emails. Notifications (WhatsApp first) listen here.
+		 *
+		 * @param array $a Attempt.
+		 */
+		do_action( 'yalla_lms_exam_result', $a );
 		$u  = $a['user_id'] ? get_userdata( $a['user_id'] ) : null;
 		$to = $u ? $u->user_email : ( $a['guest']['email'] ?? '' );
 		if ( $s['email_student'] && is_email( $to ) && ( ! $s['email_only_passed'] || (int) $a['passed'] ) ) {

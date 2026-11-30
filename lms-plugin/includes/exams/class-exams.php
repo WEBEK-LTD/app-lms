@@ -36,6 +36,7 @@ final class Exams {
 		add_action( 'rest_api_init', array( $this, 'routes' ) );
 		add_shortcode( 'yalla_exam', array( $this, 'shortcode' ) );
 		( new Exam_Builder_Rest() )->register();
+		( new Exam_Admin() )->register();
 	}
 
 	public function rewrites() {

@@ -16,7 +16,7 @@ use YallaLMS\Admin\Dashboard_Data;
 
 defined( 'ABSPATH' ) || exit;
 
-$schema = $settings->schema();
+$schema = $settings->display_schema();
 $tab_id = isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : 'general'; // phpcs:ignore WordPress.Security.NonceVerification
 $tab    = null;
 foreach ( $schema as $t ) {
@@ -102,7 +102,7 @@ $live = function ( array $f ) use ( $license, $settings ) {
 	<input type="hidden" name="action" value="yalla_save_settings">
 	<input type="hidden" name="tab" value="<?php echo esc_attr( $tab_id ); ?>">
 	<?php wp_nonce_field( 'yalla_save_settings' ); ?>
-	<div class="th"><p><?php echo esc_html( $tab['en'] ); ?></p><p class="ar" dir="rtl"><?php echo esc_html( $tab['ar'] ); ?></p></div>
+	<div class="th"><p><?php echo esc_html( $tab['en'] ); ?></p></div>
 	<fieldset style="border:0;padding:0;margin:0" <?php disabled( $readonly ); ?>>
 	<?php foreach ( $tab['sections'] as $sec ) : ?>
 	<div class="yl-sec"><h2 class="yl-h2"><?php echo esc_html( $sec['title'] ); ?></h2>
@@ -121,23 +121,23 @@ $live = function ( array $f ) use ( $license, $settings ) {
 					break;
 				case 'select':
 					echo '<div class="yl-f" data-k="' . esc_attr( $f['label'] . ' ' . $f['desc'] ) . '">' . $label . '<select class="yl-field" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name( $f['key'] ) ) . '" aria-label="' . esc_attr( $f['label'] ) . '">'; // phpcs:ignore WordPress.Security.EscapeOutput
-					foreach ( $f['options'] as $o ) {
-						echo '<option ' . selected( $v( $f['key'] ), $o, false ) . '>' . esc_html( $o ) . '</option>';
+					foreach ( $f['options'] as $i => $o ) {
+						echo '<option value="' . esc_attr( $o ) . '" ' . selected( $v( $f['key'] ), $o, false ) . '>' . esc_html( $f['option_labels'][ $i ] ) . '</option>';
 					}
 					echo '</select></div>';
 					break;
 				case 'seg':
 				case 'cards':
 					echo '<div class="yl-f" data-k="' . esc_attr( $f['label'] . ' ' . $f['desc'] ) . '">' . $label . '<div class="yl-seg" role="radiogroup" aria-label="' . esc_attr( $f['label'] ) . '">'; // phpcs:ignore WordPress.Security.EscapeOutput
-					foreach ( $f['options'] as $o ) {
-						echo '<label><input type="radio" name="' . esc_attr( $name( $f['key'] ) ) . '" value="' . esc_attr( $o ) . '" ' . checked( $v( $f['key'] ), $o, false ) . '><span>' . esc_html( $o ) . '</span></label>';
+					foreach ( $f['options'] as $i => $o ) {
+						echo '<label><input type="radio" name="' . esc_attr( $name( $f['key'] ) ) . '" value="' . esc_attr( $o ) . '" ' . checked( $v( $f['key'] ), $o, false ) . '><span>' . esc_html( $f['option_labels'][ $i ] ) . '</span></label>';
 					}
 					echo '</div></div>';
 					break;
 				case 'checks':
 					echo '<div class="yl-f" data-k="' . esc_attr( $f['label'] . ' ' . $f['desc'] ) . '">' . $label . '<div class="yl-chips">'; // phpcs:ignore WordPress.Security.EscapeOutput
-					foreach ( $f['options'] as $o ) {
-						echo '<label><input type="checkbox" name="' . esc_attr( $name( $f['key'] ) ) . '[]" value="' . esc_attr( $o ) . '" ' . checked( in_array( $o, (array) $v( $f['key'] ), true ), true, false ) . '>' . esc_html( $o ) . '</label>';
+					foreach ( $f['options'] as $i => $o ) {
+						echo '<label><input type="checkbox" name="' . esc_attr( $name( $f['key'] ) ) . '[]" value="' . esc_attr( $o ) . '" ' . checked( in_array( $o, (array) $v( $f['key'] ), true ), true, false ) . '>' . esc_html( $f['option_labels'][ $i ] ) . '</label>';
 					}
 					echo '</div></div>';
 					break;
