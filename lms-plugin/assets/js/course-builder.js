@@ -7,6 +7,10 @@
   var bootEl = document.getElementById('yl-builder-boot');
   if (!host || !bootEl) return;
   var B = JSON.parse(bootEl.textContent);
+  // Leave the builder only for a page of this site.
+  function backUrl() {
+    try { var u = new URL(String(B.back || ''), window.location.href); return u.origin === window.location.origin && /^https?:$/.test(u.protocol) ? u.href : window.location.pathname; } catch (e) { return window.location.pathname; }
+  }
   var __ = (window.wp && wp.i18n) ? wp.i18n.__ : function (s) { return s; };
   var sprintf = (window.wp && wp.i18n) ? wp.i18n.sprintf : function (s) { var a = arguments, i = 1; return s.replace(/%(\d\$)?[sd]/g, function () { return a[i++]; }); };
 
@@ -21,6 +25,8 @@
   function get(path) { return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, S.c); }
   function set(path, v) {
     var ks = path.split('.'), o = S.c;
+    // Never write through the prototype chain.
+    if (ks.some(function (k) { return k === '__proto__' || k === 'constructor' || k === 'prototype'; })) return;
     for (var i = 0; i < ks.length - 1; i++) { if (o[ks[i]] == null || typeof o[ks[i]] !== 'object') o[ks[i]] = {}; o = o[ks[i]]; }
     o[ks[ks.length - 1]] = v;
   }
@@ -216,15 +222,15 @@
       '<button type="button" class="yb-pick" data-a="intro">' + icon('video', 17) + '<span>' + esc(c.intro_label || __('Add an intro video', 'yalla-lms')) + '</span>' + icon(c.intro_label ? 'pencil' : 'plus', 16) + '</button></section>' +
 
       '<section class="yb-card"><h4>' + esc(__('Categories & Tags', 'yalla-lms')) + '</h4><div class="yb-chips">' +
-        c.categories.map(function (t) { return '<span class="yb-chip brand">' + esc(t.name) + '<button type="button" data-a="rm-term" data-tax="categories" data-id="' + t.id + '" aria-label="' + esc(__('Remove', 'yalla-lms')) + '">' + icon('x', 13) + '</button></span>'; }).join('') +
-        c.tags.map(function (t) { return '<span class="yb-chip">' + esc(t.name) + '<button type="button" data-a="rm-term" data-tax="tags" data-id="' + t.id + '" aria-label="' + esc(__('Remove', 'yalla-lms')) + '">' + icon('x', 13) + '</button></span>'; }).join('') +
+        c.categories.map(function (t) { return '<span class="yb-chip brand">' + esc(t.name) + '<button type="button" data-a="rm-term" data-tax="categories" data-id="' + esc(t.id) + '" aria-label="' + esc(__('Remove', 'yalla-lms')) + '">' + icon('x', 13) + '</button></span>'; }).join('') +
+        c.tags.map(function (t) { return '<span class="yb-chip">' + esc(t.name) + '<button type="button" data-a="rm-term" data-tax="tags" data-id="' + esc(t.id) + '" aria-label="' + esc(__('Remove', 'yalla-lms')) + '">' + icon('x', 13) + '</button></span>'; }).join('') +
         '<button type="button" class="yb-chip add" data-a="add-term" data-tax="categories">' + icon('plus', 13) + esc(__('Category', 'yalla-lms')) + '</button>' +
         '<button type="button" class="yb-chip add" data-a="add-term" data-tax="tags">' + icon('plus', 13) + esc(__('Tag', 'yalla-lms')) + '</button>' +
       '</div></section>' +
 
       '<section class="yb-card"><h4>' + esc(__('Author & Instructors', 'yalla-lms')) + '</h4>' +
         (c.author ? person(c.author, __('Author', 'yalla-lms'), c.can.change_owner ? '<button type="button" class="yb-link" data-a="change-author">' + esc(__('Change', 'yalla-lms')) + '</button>' : '') : '') +
-        c.instructors.map(function (p) { return person(p, __('Co-instructor', 'yalla-lms'), '<button type="button" class="yb-ib sm" data-a="rm-instructor" data-id="' + p.id + '" aria-label="' + esc(__('Remove', 'yalla-lms')) + '">' + icon('x', 15) + '</button>'); }).join('') +
+        c.instructors.map(function (p) { return person(p, __('Co-instructor', 'yalla-lms'), '<button type="button" class="yb-ib sm" data-a="rm-instructor" data-id="' + esc(p.id) + '" aria-label="' + esc(__('Remove', 'yalla-lms')) + '">' + icon('x', 15) + '</button>'); }).join('') +
         '<button type="button" class="yb-btn wide" data-a="add-instructor">' + icon('user-plus', 16) + esc(__('Add instructor', 'yalla-lms')) + '</button></section>';
   }
 
@@ -363,7 +369,7 @@
         '</section>' +
       '</div>' +
       '<aside class="yb-side">' +
-        '<section class="yb-card"><h4>' + esc(__('Prerequisites', 'yalla-lms')) + '</h4><p class="yb-mut sm">' + esc(__('Students must complete these courses before they can enrol.', 'yalla-lms')) + '</p><div class="yb-chips" data-prereqs>' + (S.prereqNames || []).map(function (p) { return '<span class="yb-chip">' + esc(p.name) + '<button type="button" data-a="rm-prereq" data-id="' + p.id + '" aria-label="' + esc(__('Remove', 'yalla-lms')) + '">' + icon('x', 13) + '</button></span>'; }).join('') + '<button type="button" class="yb-chip add" data-a="add-prereq">' + icon('plus', 13) + esc(__('Course', 'yalla-lms')) + '</button></div></section>' +
+        '<section class="yb-card"><h4>' + esc(__('Prerequisites', 'yalla-lms')) + '</h4><p class="yb-mut sm">' + esc(__('Students must complete these courses before they can enrol.', 'yalla-lms')) + '</p><div class="yb-chips" data-prereqs>' + (S.prereqNames || []).map(function (p) { return '<span class="yb-chip">' + esc(p.name) + '<button type="button" data-a="rm-prereq" data-id="' + esc(p.id) + '" aria-label="' + esc(__('Remove', 'yalla-lms')) + '">' + icon('x', 13) + '</button></span>'; }).join('') + '<button type="button" class="yb-chip add" data-a="add-prereq">' + icon('plus', 13) + esc(__('Course', 'yalla-lms')) + '</button></div></section>' +
         '<section class="yb-card"><h4>' + esc(__('Course files', 'yalla-lms')) + '</h4><p class="yb-mut sm">' + esc(__('Downloadable files for enrolled students, such as a syllabus.', 'yalla-lms')) + '</p><div data-files>' + files(S.courseFiles || []) + '</div><button type="button" class="yb-btn wide" data-a="add-course-files">' + icon('paperclip', 16) + esc(__('Add files', 'yalla-lms')) + '</button></section>' +
         '<section class="yb-card"><h4>' + esc(__('Certificate', 'yalla-lms')) + '</h4><select class="yb-in" data-bind="settings.certificate" aria-label="' + esc(__('Certificate', 'yalla-lms')) + '">' + certs + '</select></section>' +
       '</aside></div>';
@@ -371,7 +377,7 @@
 
   function files(list) {
     if (!list.length) return '';
-    return '<ul class="yb-files">' + list.map(function (f) { return '<li>' + icon('file', 16) + '<span>' + esc(f.name) + (f.size ? ' <small>' + esc(f.size) + '</small>' : '') + '</span><button type="button" class="yb-ib sm" data-a="rm-file" data-id="' + f.id + '" aria-label="' + esc(__('Remove', 'yalla-lms')) + '">' + icon('x', 14) + '</button></li>'; }).join('') + '</ul>';
+    return '<ul class="yb-files">' + list.map(function (f) { return '<li>' + icon('file', 16) + '<span>' + esc(f.name) + (f.size ? ' <small>' + esc(f.size) + '</small>' : '') + '</span><button type="button" class="yb-ib sm" data-a="rm-file" data-id="' + esc(f.id) + '" aria-label="' + esc(__('Remove', 'yalla-lms')) + '">' + icon('x', 14) + '</button></li>'; }).join('') + '</ul>';
   }
 
   /* ---------------------------------------------------------------- modal */
@@ -410,7 +416,7 @@
       fetch(B.rest + opts.path + (opts.path.indexOf('?') === -1 ? '?' : '&') + 's=' + encodeURIComponent(q), { credentials: 'same-origin', headers: { 'X-WP-Nonce': B.nonce } })
         .then(function (r) { return r.json(); }).then(function (rows) {
           rows = (rows || []).filter(function (x) { return opts.exclude.indexOf(x.id) === -1; });
-          list.innerHTML = rows.map(function (x) { return '<button type="button" role="option" data-id="' + x.id + '">' + esc(x.name) + (x.email ? '<small>' + esc(x.email) + '</small>' : '') + '</button>'; }).join('') +
+          list.innerHTML = rows.map(function (x) { return '<button type="button" role="option" data-id="' + esc(x.id) + '">' + esc(x.name) + (x.email ? '<small>' + esc(x.email) + '</small>' : '') + '</button>'; }).join('') +
             (opts.create && q && !rows.some(function (x) { return x.name.toLowerCase() === q.toLowerCase(); }) ? '<button type="button" data-create>' + icon('plus', 14) + esc(sprintf(__('Create “%s”', 'yalla-lms'), q)) + '</button>' : '') +
             (!rows.length && !(opts.create && q) ? '<div class="yb-mut sm" style="padding:8px">' + esc(__('Nothing found.', 'yalla-lms')) + '</div>' : '');
           list._rows = rows;
@@ -439,7 +445,7 @@
     var src = v.source || '';
     if (!src) return '';
     var h = '';
-    if (src === 'html5') h += '<div class="yb-f"><button type="button" class="yb-pick" data-a="video-file">' + icon('upload', 17) + '<span data-vname>' + esc(v.id ? (v.name || sprintf(__('Video #%d', 'yalla-lms'), v.id)) : __('Choose or upload a video', 'yalla-lms')) + '</span></button><input type="hidden" data-v="id" value="' + (v.id || '') + '"><span class="yb-hint">' + esc(__('Uploaded videos are protected: watermark, expiring links and no download.', 'yalla-lms')) + '</span></div>';
+    if (src === 'html5') h += '<div class="yb-f"><button type="button" class="yb-pick" data-a="video-file">' + icon('upload', 17) + '<span data-vname>' + esc(v.id ? (v.name || sprintf(__('Video #%d', 'yalla-lms'), v.id)) : __('Choose or upload a video', 'yalla-lms')) + '</span></button><input type="hidden" data-v="id" value="' + esc(v.id || '') + '"><span class="yb-hint">' + esc(__('Uploaded videos are protected: watermark, expiring links and no download.', 'yalla-lms')) + '</span></div>';
     else if (src === 'embedded') h += '<div class="yb-f"><label class="yb-lab">' + esc(__('Embed code', 'yalla-lms')) + '</label><textarea class="yb-in mono" rows="3" data-v="embed" placeholder="&lt;iframe src=&quot;…&quot;&gt;&lt;/iframe&gt;">' + esc(v.embed) + '</textarea></div>';
     else if (src === 'shortcode') h += '<div class="yb-f"><label class="yb-lab">' + esc(__('Shortcode', 'yalla-lms')) + '</label><input class="yb-in mono" data-v="shortcode" value="' + esc(v.shortcode) + '" placeholder="[video src=&quot;…&quot;]"></div>';
     else h += '<div class="yb-f"><label class="yb-lab">' + esc(src === 'bunny' ? __('Bunny video ID', 'yalla-lms') : __('Video link', 'yalla-lms')) + '</label><input class="yb-in mono" data-v="url" value="' + esc(v.url) + '" placeholder="' + esc(src === 'youtube' ? 'https://www.youtube.com/watch?v=…' : src === 'vimeo' ? 'https://vimeo.com/…' : src === 'bunny' ? 'e.g. 1c2f3a4b-…' : 'https://…/lesson.mp4') + '"></div>';
@@ -627,7 +633,7 @@
     $$('.yb-invalid').forEach(function (x) { x.classList.remove('yb-invalid'); });
     return api('POST', 'courses/' + S.c.id, payload(action)).then(function (d) {
       S.busy = false;
-      if (d.trashed) { S.dirty = false; window.location.href = B.back; return; }
+      if (d.trashed) { S.dirty = false; window.location.href = backUrl(); return; }
       var step = S.step; S.c = d; S.dirty = false; S.step = step; render();
       var msg = { publish: d.status === 'pending' ? __('Sent for review', 'yalla-lms') : __('Published', 'yalla-lms'), draft: __('Saved as draft', 'yalla-lms'), schedule: d.status === 'future' ? __('Scheduled', 'yalla-lms') : __('Sent for review', 'yalla-lms') };
       toast(msg[action] || __('Saved', 'yalla-lms'));
@@ -687,7 +693,7 @@
     var a = t.closest('[data-a]'); if (!a) return;
     var act = a.getAttribute('data-a');
     switch (act) {
-      case 'back': if (!S.dirty || window.confirm(__('Leave without saving your changes?', 'yalla-lms'))) { S.dirty = false; window.location.href = B.back; } break;
+      case 'back': if (!S.dirty || window.confirm(__('Leave without saving your changes?', 'yalla-lms'))) { S.dirty = false; window.location.href = backUrl(); } break;
       case 'preview':
         (S.dirty && !B.readOnly ? save() : Promise.resolve(true)).then(function (d) { if (d) window.open(S.c.preview, '_blank', 'noopener'); });
         break;
