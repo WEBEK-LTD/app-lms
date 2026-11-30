@@ -19,7 +19,7 @@ export async function GET(request: Request): Promise<Response> {
     headers: {
       "content-type": "application/zip",
       "content-length": String(file.data.length),
-      "content-disposition": `attachment; filename="yallapp-${release.version}.zip"`,
+      "content-disposition": `attachment; filename="${release.product === "yalla_lms" ? "yalla-lms" : "yallapp"}-${release.version}.zip"`,
       "cache-control": "private, no-store",
     },
   });

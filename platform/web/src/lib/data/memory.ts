@@ -87,6 +87,7 @@ import type {
   OwnerNotice,
   OwnerNoticeKind,
   OwnerNoticePatch,
+  PluginProduct,
   PluginRelease,
   ResetToken,
   User,
@@ -685,7 +686,7 @@ export class MemoryStore implements DataStore {
 
   async createRelease(release: PluginRelease): Promise<void> {
     for (const existing of this.releases.values()) {
-      if (existing.version === release.version) throw new Error("This version already exists");
+      if (existing.version === release.version && existing.product === release.product) throw new Error("This version already exists");
     }
     this.releases.set(release.id, clone(release));
   }
@@ -695,9 +696,9 @@ export class MemoryStore implements DataStore {
     return release ? clone(release) : null;
   }
 
-  async getReleaseByVersion(version: string): Promise<PluginRelease | null> {
+  async getReleaseByVersion(version: string, product: PluginProduct = "yallapp"): Promise<PluginRelease | null> {
     for (const release of this.releases.values()) {
-      if (release.version === version) return clone(release);
+      if (release.version === version && release.product === product) return clone(release);
     }
     return null;
   }

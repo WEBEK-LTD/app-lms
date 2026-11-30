@@ -84,6 +84,7 @@ import type {
   PlatformSetting,
   PlatformSettingKey,
   PlatformSettingValues,
+  PluginProduct,
   PluginRelease,
   ResetToken,
   User,
@@ -504,7 +505,7 @@ export interface DataStore {
   // Plugin releases
   createRelease(release: PluginRelease): Promise<void>;
   getRelease(id: string): Promise<PluginRelease | null>;
-  getReleaseByVersion(version: string): Promise<PluginRelease | null>;
+  getReleaseByVersion(version: string, product?: PluginProduct): Promise<PluginRelease | null>;
   listReleases(): Promise<PluginRelease[]>;
   updateRelease(id: string, patch: ReleasePatch): Promise<void>;
   deleteRelease(id: string): Promise<void>;

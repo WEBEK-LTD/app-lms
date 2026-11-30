@@ -1149,6 +1149,13 @@
       "when": 1796011143662,
       "tag": "0180_community_starter",
       "breakpoints": true
+    },
+    {
+      "idx": 165,
+      "version": "5",
+      "when": 1796053010791,
+      "tag": "0181_plugin_release_product",
+      "breakpoints": true
     }
   ]
 }
