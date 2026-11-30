@@ -52,6 +52,10 @@ final class Plugin {
 		$this->services['admin'] = new Yalla_Admin( $this->settings(), $this->license() );
 		$this->services['admin']->register();
 
+		if ( defined( 'WP_CLI' ) && WP_CLI ) {
+			\WP_CLI::add_command( 'yalla demo', \YallaLMS\Demo\Demo_Cli::class );
+		}
+
 		if ( ! $gate->is_open() ) {
 			return;
 		}

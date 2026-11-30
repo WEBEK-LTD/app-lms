@@ -291,3 +291,19 @@ html.yl-html{padding-top:0!important;background:#09090b}
  .yl-hide-sm{display:none}
  .yl-top .yl-av{display:none}
 }
+
+/* Demo content (view=demo and the dashboard card). */
+.yl-demo{display:grid;gap:14px;max-width:880px}
+.yl-demo-lead{margin:0 0 16px;font-size:14px;line-height:1.55;max-width:68ch}
+.yl-demo-note{margin:14px 0 18px;font-size:13px;line-height:1.5}
+.yl-demo-counts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px 18px;font-size:14px}
+.yl-demo-counts li{padding:8px 0;border-bottom:1px solid var(--line-2)}
+.yl-demo-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-top:6px}
+.yl-demo-form label{display:grid;gap:6px;font-size:13px;color:var(--mut)}
+.yl-demo-form label.yl-demo-check{display:flex;align-items:center;gap:8px;flex:1 1 100%;color:var(--ink);font-size:14px;margin:12px 0 4px}
+.yl-demo-remove .yl-demo-counts{margin-bottom:6px}
+.yl-demo-offer{display:flex;align-items:center;gap:18px;padding:20px 22px;margin-bottom:14px}
+.yl-demo-offer .t{flex:1;min-width:0}.yl-demo-offer .t b{display:block;font-size:16px;margin-bottom:2px}.yl-demo-offer .t span{color:var(--mut);font-size:14px}
+.yl-demo-offer .t a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.yl-demo-offer form{margin:0}
+@media (max-width:600px){.yl-demo-offer{flex-wrap:wrap}.yl-demo-offer form,.yl-demo-offer .yl-btn{width:100%}}

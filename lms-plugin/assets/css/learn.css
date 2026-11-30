@@ -106,7 +106,10 @@ html[dir=rtl] .yl-bar>i{inset:0 0 0 auto}
  .yl-lbody{grid-template-columns:1fr}
  .yl-lside{position:fixed;top:68px;inset-inline-end:0;width:min(420px,100%);z-index:30;transform:translateX(105%);transition:transform .25s ease;box-shadow:-30px 0 60px -30px rgba(0,0,0,.6)}
  html[dir=rtl] .yl-lside{transform:translateX(-105%)}
- .yl-learn.side-open .yl-lside{transform:none}
+ .yl-learn.side-open .yl-lside{transform:none;visibility:visible;transition:transform .25s ease}
+ /* Closed drawer: off-screen, out of the tab order, and never widens the page. */
+ .yl-lside{visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
+ .yl-learn{overflow-x:clip}
  .yl-side-toggle{display:inline-flex}
  .yl-lh-prog em,.yl-lh-prog .yl-bar{display:none}
  .yl-lmain{padding:12px 12px 48px}

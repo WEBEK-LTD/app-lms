@@ -153,14 +153,15 @@ final class Exam {
 		$s['show_score_as']  = in_array( $s['show_score_as'], array( 'percent', 'points', 'both', 'hidden' ), true ) ? $s['show_score_as'] : 'percent';
 		$s['review']         = in_array( $s['review'], array( 'after', 'passed', 'never', 'closed' ), true ) ? $s['review'] : 'after';
 		$s['final_grade']    = in_array( $s['final_grade'], array( '', 'highest', 'average', 'first', 'last' ), true ) ? $s['final_grade'] : '';
-		$s['pass_message']   = wp_kses_post( (string) ( $in['pass_message'] ?? $s['pass_message'] ) );
-		$s['fail_message']   = wp_kses_post( (string) ( $in['fail_message'] ?? $s['fail_message'] ) );
-		$s['roles']          = array_values( array_filter( array_map( 'sanitize_key', $s['roles'] ) ) );
-		$s['drip_after']     = array_values( array_filter( array_map( 'sanitize_text_field', $s['drip_after'] ) ) );
-		$s['accent']         = (string) sanitize_hex_color( (string) $s['accent'] );
-		$s['theme']          = in_array( $s['theme'], array( 'light', 'dark' ), true ) ? $s['theme'] : '';
-		$s['width']          = in_array( $s['width'], array( 'narrow', 'normal', 'wide' ), true ) ? $s['width'] : 'normal';
-		$s['per_page']       = min( 200, (int) $s['per_page'] );
+		// Plain text, edited in plain boxes in the builder; the result page adds the paragraphs.
+		$s['pass_message'] = sanitize_textarea_field( (string) ( $in['pass_message'] ?? $s['pass_message'] ) );
+		$s['fail_message'] = sanitize_textarea_field( (string) ( $in['fail_message'] ?? $s['fail_message'] ) );
+		$s['roles']        = array_values( array_filter( array_map( 'sanitize_key', $s['roles'] ) ) );
+		$s['drip_after']   = array_values( array_filter( array_map( 'sanitize_text_field', $s['drip_after'] ) ) );
+		$s['accent']       = (string) sanitize_hex_color( (string) $s['accent'] );
+		$s['theme']        = in_array( $s['theme'], array( 'light', 'dark' ), true ) ? $s['theme'] : '';
+		$s['width']        = in_array( $s['width'], array( 'narrow', 'normal', 'wide' ), true ) ? $s['width'] : 'normal';
+		$s['per_page']     = min( 200, (int) $s['per_page'] );
 		foreach ( array( 'starts_at', 'ends_at', 'drip_date' ) as $k ) {
 			$t       = strtotime( str_replace( 'T', ' ', (string) $s[ $k ] ) );
 			$s[ $k ] = $s[ $k ] && $t ? gmdate( 'Y-m-d H:i', $t ) : '';
@@ -178,7 +179,7 @@ final class Exam {
 				$iv[] = array(
 					'min'     => max( 0, min( 100, (int) $i['min'] ) ),
 					'max'     => max( 0, min( 100, (int) $i['max'] ) ),
-					'message' => wp_kses_post( (string) ( $i['message'] ?? '' ) ),
+					'message' => sanitize_textarea_field( (string) ( $i['message'] ?? '' ) ),
 				);
 			}
 		}

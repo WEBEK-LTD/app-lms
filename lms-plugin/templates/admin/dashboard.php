@@ -33,6 +33,28 @@ $line     = D::path( $series );
 </div>
 </div>
 
+<?php
+/**
+ * Offer the demo import on the dashboard. By default: administrators, on a site with no courses yet.
+ *
+ * @param bool $offer Show the card.
+ */
+$yl_offer = current_user_can( 'manage_options' ) && (bool) apply_filters( 'yalla_lms_offer_demo', ! \YallaLMS\Demo\Demo::exists() && 0 === \YallaLMS\Demo\Demo::course_count() );
+if ( $yl_offer && ! is_wp_error( \YallaLMS\Demo\Demo::available() ) ) :
+	?>
+<section class="yl-tile yl-demo-offer">
+	<span class="yl-empty-ic" style="margin:0"><?php UI::e_icon( 'book-open', 24 ); ?></span>
+	<div class="t"><b><?php esc_html_e( 'Start with demo content', 'yalla-lms' ); ?></b><span><?php esc_html_e( 'Sample courses, exams, instructors and pages make the site look finished right away. Remove them in one click before you go live.', 'yalla-lms' ); ?> <a href="<?php echo esc_url( Yalla_Admin::url( 'demo' ) ); ?>"><?php esc_html_e( 'What’s included', 'yalla-lms' ); ?></a></span></div>
+	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<input type="hidden" name="action" value="yalla_demo_import">
+		<?php wp_nonce_field( 'yalla_demo_import' ); ?>
+		<button class="yl-btn pri" type="submit"><?php UI::e_icon( 'import', 16 ); ?><?php esc_html_e( 'Import demo content', 'yalla-lms' ); ?></button>
+	</form>
+</section>
+<?php elseif ( current_user_can( 'manage_options' ) && \YallaLMS\Demo\Demo::exists() ) : ?>
+<a class="yl-alert w" href="<?php echo esc_url( Yalla_Admin::url( 'demo' ) ); ?>"><?php UI::e_icon( 'info', 17 ); ?><div><b><?php esc_html_e( 'Demo content is on this site', 'yalla-lms' ); ?></b><div class="yl-mut"><?php esc_html_e( 'Remove it before you go live. Your own courses and students are kept.', 'yalla-lms' ); ?></div></div></a>
+<?php endif; ?>
+
 <div class="yl-kpi">
 <?php if ( $w( 'revenue' ) ) : ?>
 <div class="yl-tile"><div class="k"><?php esc_html_e( 'Revenue · 30 days', 'yalla-lms' ); ?>

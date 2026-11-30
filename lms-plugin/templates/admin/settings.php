@@ -103,6 +103,13 @@ $live = function ( array $f ) use ( $license, $settings ) {
 	<input type="hidden" name="tab" value="<?php echo esc_attr( $tab_id ); ?>">
 	<?php wp_nonce_field( 'yalla_save_settings' ); ?>
 	<div class="th"><p><?php echo esc_html( $tab['en'] ); ?></p></div>
+	<?php if ( 'general' === $tab_id && current_user_can( 'manage_options' ) ) : ?>
+	<div class="yl-sec"><h2 class="yl-h2"><?php esc_html_e( 'Demo content', 'yalla-lms' ); ?></h2></div>
+	<div class="yl-f" data-k="<?php esc_attr_e( 'Demo content import remove sample courses', 'yalla-lms' ); ?>">
+		<div class="lb"><b><?php echo \YallaLMS\Demo\Demo::exists() ? esc_html__( 'Demo content is on this site', 'yalla-lms' ) : esc_html__( 'Import demo content', 'yalla-lms' ); ?></b><span><?php esc_html_e( 'Sample courses, exams, instructors and pages to try the site with. Remove them in one click before you go live.', 'yalla-lms' ); ?></span></div>
+		<a class="yl-btn" href="<?php echo esc_url( Yalla_Admin::url( 'demo' ) ); ?>"><?php UI::e_icon( \YallaLMS\Demo\Demo::exists() ? 'trash-2' : 'import', 16 ); ?><?php echo \YallaLMS\Demo\Demo::exists() ? esc_html__( 'Review or remove', 'yalla-lms' ) : esc_html__( 'Import or review', 'yalla-lms' ); ?></a>
+	</div>
+	<?php endif; ?>
 	<fieldset style="border:0;padding:0;margin:0" <?php disabled( $readonly ); ?>>
 	<?php foreach ( $tab['sections'] as $sec ) : ?>
 	<div class="yl-sec"><h2 class="yl-h2"><?php echo esc_html( $sec['title'] ); ?></h2>

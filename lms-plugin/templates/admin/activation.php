@@ -41,12 +41,18 @@ $host = wp_parse_url( home_url(), PHP_URL_HOST );
 		<?php wp_nonce_field( 'yalla_activate' ); ?>
 	<label for="yl-code" class="yl-h2" style="display:block;font-size:22px"><?php esc_html_e( 'Activation code', 'yalla-lms' ); ?></label>
 	<p class="yl-mut" style="margin:4px 0 12px;font-size:14px"><?php esc_html_e( 'Format: YLMS-XXXX-XXXX-XXXX', 'yalla-lms' ); ?></p>
-	<input id="yl-code" name="code" class="yl-field code" required autocomplete="off" spellcheck="false" placeholder="YLMS-____-____-____" pattern="[Yy][Ll][Mm][Ss]-?[A-Za-z0-9]{4}-?[A-Za-z0-9]{4}-?[A-Za-z0-9]{4}">
+	<input id="yl-code" name="code" class="yl-field code" required autocomplete="off" spellcheck="false" placeholder="YLMS-____-____-____" pattern="\s*(([Yy][Ll][Mm][Ss])|([Yy][Aa][Ll][Ll]))?[\s\-]*[A-Za-z0-9]{4}[\s\-]*[A-Za-z0-9]{4}[\s\-]*[A-Za-z0-9]{4}\s*">
 	<button class="yl-btn pri lg wide" style="margin-top:14px" type="submit"><?php UI::e_icon( 'key-round', 17 ); ?><?php esc_html_e( 'Activate', 'yalla-lms' ); ?></button>
 	</form>
+	<p class="yl-mut" style="font-size:13px;margin:10px 0 0"><?php esc_html_e( 'Find the code in your Yallapp dashboard under License. Your app’s licence key works too.', 'yalla-lms' ); ?></p>
+		<?php
+		/** Connecting with a Yallapp account (claim flow) — off until Yallapp ships it. */
+		if ( apply_filters( 'yalla_lms_show_connect', false ) ) :
+			?>
 	<div class="yl-or"><?php esc_html_e( 'or', 'yalla-lms' ); ?></div>
 	<a class="yl-btn lg wide" href="<?php echo esc_url( $connect ); ?>"><?php UI::e_icon( 'link', 17 ); ?><?php esc_html_e( 'Connect with my Yallapp account', 'yalla-lms' ); ?></a>
 	<p class="yl-mut" style="font-size:13px;margin:10px 0 0;text-align:center"><?php esc_html_e( 'Opens Yallapp, you approve this site, and the code is filled in for you.', 'yalla-lms' ); ?></p>
+		<?php endif; ?>
 	<?php else : ?>
 	<p class="yl-mut"><?php esc_html_e( 'Yalla LMS is not activated yet. Ask the site administrator to activate it with the code from Yallapp.', 'yalla-lms' ); ?></p>
 	<?php endif; ?>

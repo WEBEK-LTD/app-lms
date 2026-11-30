@@ -64,7 +64,7 @@
     if (field) {
       var step = /^(benefits|audience|materials|requirements|duration)/.test(field) ? 'additional' : 'basic';
       if (S.step !== step) go(step);
-      var f = host.querySelector('[data-field="' + field + '"]');
+      var f = host.querySelector('[data-field="' + CSS.escape(String(field)) + '"]');
       if (f) { f.classList.add('yb-invalid'); f.scrollIntoView({ block: 'center', behavior: 'smooth' }); var i = f.querySelector('input,textarea,select,[contenteditable]'); if (i) i.focus(); }
     }
   }

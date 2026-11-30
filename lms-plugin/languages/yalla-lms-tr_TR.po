@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla LMS 1.0.0-alpha.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yalla-lms\n"
-"POT-Creation-Date: 2026-11-30T20:23:56+00:00\n"
+"POT-Creation-Date: 2026-11-30T22:17:45+00:00\n"
 "PO-Revision-Date: 2026-11-30 20:22+0000\n"
 "Last-Translator: Yallapp\n"
 "Language-Team: Turkish\n"
@@ -138,7 +138,7 @@ msgid "Active students"
 msgstr "Aktif öğrenciler"
 
 #: includes/admin/class-reports.php:328
-#: includes/settings/schema-strings.php:603 templates/admin/dashboard.php:88
+#: includes/settings/schema-strings.php:603 templates/admin/dashboard.php:110
 #: templates/admin/reports.php:152 templates/admin/reports.php:166
 #: templates/admin/reports.php:196
 msgid "Revenue"
@@ -165,7 +165,7 @@ msgstr "Dönem başlangıcı"
 #: templates/admin/exam-results.php:227 templates/admin/exams.php:146
 #: templates/admin/live.php:126 templates/admin/live.php:226
 #: templates/admin/reports.php:192 templates/certificate/page.php:132
-#: assets/js/course-builder.js:392 assets/js/exam-builder.js:825
+#: assets/js/course-builder.js:392 assets/js/exam-builder.js:826
 msgid "Course"
 msgstr "Kurs"
 
@@ -187,7 +187,7 @@ msgstr "Değerlendirmeler"
 #: templates/admin/exam-results.php:220 templates/admin/exam-results.php:485
 #: templates/admin/exams.php:172 templates/dashboard/exams.php:65
 #: templates/exam/page.php:338 assets/js/course-builder.js:255
-#: assets/js/course-builder.js:278 assets/js/exam-builder.js:549
+#: assets/js/course-builder.js:278 assets/js/exam-builder.js:550
 msgid "Exam"
 msgstr "Sınav"
 
@@ -207,44 +207,44 @@ msgstr "Notlandırılan denemeler"
 msgid "Passed"
 msgstr "Geçti"
 
-#: includes/admin/class-yalla-admin.php:133
+#: includes/admin/class-yalla-admin.php:134
 msgid "Sent."
 msgstr "Gönderildi."
 
-#: includes/admin/class-yalla-admin.php:134
+#: includes/admin/class-yalla-admin.php:135
 msgid "Failed."
 msgstr "Başarısız oldu."
 
-#: includes/admin/class-yalla-admin.php:135
+#: includes/admin/class-yalla-admin.php:136
 msgid "Could not reach the site."
 msgstr "Siteye ulaşılamadı."
 
-#: includes/admin/class-yalla-admin.php:136
+#: includes/admin/class-yalla-admin.php:137
 msgid "Could not create the course."
 msgstr "Kurs oluşturulamadı."
 
-#: includes/admin/class-yalla-admin.php:158
-#: includes/admin/class-yalla-admin.php:258
+#: includes/admin/class-yalla-admin.php:159
+#: includes/admin/class-yalla-admin.php:259
 msgid "Yalla LMS is active on this site."
 msgstr "Yalla LMS bu sitede etkin."
 
-#: includes/admin/class-yalla-admin.php:182
+#: includes/admin/class-yalla-admin.php:183
 msgid "You do not have access to Yalla Admin."
 msgstr "Yalla Admin’e erişiminiz yok."
 
-#: includes/admin/class-yalla-admin.php:236
+#: includes/admin/class-yalla-admin.php:237
 #: includes/courses/class-dashboard.php:61
 #: includes/settings/schema-strings.php:39 templates/admin/dashboard.php:29
 #: templates/dashboard/page.php:34
 msgid "Dashboard"
 msgstr "Panel"
 
-#: includes/admin/class-yalla-admin.php:236 templates/admin/reports.php:67
+#: includes/admin/class-yalla-admin.php:237 templates/admin/reports.php:67
 msgid "Reports"
 msgstr "Raporlar"
 
 #. translators: %s: number
-#: includes/admin/class-yalla-admin.php:237
+#: includes/admin/class-yalla-admin.php:238
 #: includes/courses/class-post-types.php:81
 #: includes/settings/schema-strings.php:40 templates/admin/courses.php:88
 #: templates/admin/instructors.php:95 templates/admin/instructors.php:108
@@ -253,23 +253,23 @@ msgid "Courses"
 msgstr "Kurslar"
 
 #. translators: %s: number
-#: includes/admin/class-yalla-admin.php:237 includes/exams/class-exam.php:26
+#: includes/admin/class-yalla-admin.php:238 includes/exams/class-exam.php:26
 #: includes/settings/schema-strings.php:132
 #: templates/admin/exam-results.php:204 templates/admin/exams.php:120
 msgid "Exams"
 msgstr "Sınavlar"
 
-#: includes/admin/class-yalla-admin.php:237
+#: includes/admin/class-yalla-admin.php:238
 msgid "Question Bank"
 msgstr "Soru Bankası"
 
-#: includes/admin/class-yalla-admin.php:237
+#: includes/admin/class-yalla-admin.php:238
 msgid "Exam Results"
 msgstr "Sınav Sonuçları"
 
 #. translators: 1: done 2: total
 #. translators: %d: count
-#: includes/admin/class-yalla-admin.php:237
+#: includes/admin/class-yalla-admin.php:238
 #: includes/courses/class-certificates.php:209
 #: includes/courses/class-post-types.php:132
 #: includes/settings/schema-strings.php:449 templates/admin/assignments.php:41
@@ -278,12 +278,12 @@ msgstr "Sınav Sonuçları"
 msgid "Assignments"
 msgstr "Ödevler"
 
-#: includes/admin/class-yalla-admin.php:237 templates/admin/live.php:282
+#: includes/admin/class-yalla-admin.php:238 templates/admin/live.php:282
 msgid "Live Classes"
 msgstr "Canlı Dersler"
 
 #. translators: %s: number
-#: includes/admin/class-yalla-admin.php:237
+#: includes/admin/class-yalla-admin.php:238
 #: includes/settings/schema-strings.php:775 templates/admin/certificates.php:30
 #: templates/admin/certificates.php:39 templates/certificate/page.php:72
 #: templates/dashboard/certificates.php:16 templates/dashboard/home.php:62
@@ -293,25 +293,25 @@ msgstr "Sertifikalar"
 
 #. translators: 1: published 2: all
 #. translators: %s: number
-#: includes/admin/class-yalla-admin.php:238 templates/admin/courses.php:149
+#: includes/admin/class-yalla-admin.php:239 templates/admin/courses.php:149
 #: templates/admin/instructors.php:96 templates/admin/instructors.php:209
 #: templates/admin/students.php:78 templates/admin/students.php:203
 msgid "Students"
 msgstr "Öğrenciler"
 
 #. translators: %s: number
-#: includes/admin/class-yalla-admin.php:238 templates/admin/instructors.php:63
+#: includes/admin/class-yalla-admin.php:239 templates/admin/instructors.php:63
 #: templates/admin/instructors.php:165 templates/admin/instructors.php:187
 msgid "Instructors"
 msgstr "Eğitmenler"
 
-#: includes/admin/class-yalla-admin.php:238
+#: includes/admin/class-yalla-admin.php:239
 #: includes/settings/schema-strings.php:322 templates/learn/page.php:127
 #: assets/js/course-builder.js:180
 msgid "Q&A"
 msgstr "Soru-Cevap"
 
-#: includes/admin/class-yalla-admin.php:238
+#: includes/admin/class-yalla-admin.php:239
 #: includes/courses/class-community.php:39
 #: includes/settings/schema-strings.php:336
 #: templates/admin/announcements.php:28 templates/course/single.php:258
@@ -319,51 +319,52 @@ msgstr "Soru-Cevap"
 msgid "Announcements"
 msgstr "Duyurular"
 
-#: includes/admin/class-yalla-admin.php:239
+#: includes/admin/class-yalla-admin.php:240
 msgid "Orders"
 msgstr "Siparişler"
 
-#: includes/admin/class-yalla-admin.php:239
+#: includes/admin/class-yalla-admin.php:240
 msgid "Products & Bundles"
 msgstr "Ürünler ve Paketler"
 
-#: includes/admin/class-yalla-admin.php:239
+#: includes/admin/class-yalla-admin.php:240
 msgid "Coupons"
 msgstr "Kuponlar"
 
-#: includes/admin/class-yalla-admin.php:240
+#: includes/admin/class-yalla-admin.php:241
 msgid "Pages & Blog"
 msgstr "Sayfalar ve Blog"
 
-#: includes/admin/class-yalla-admin.php:240
+#: includes/admin/class-yalla-admin.php:241
 msgid "Media"
 msgstr "Medya"
 
-#: includes/admin/class-yalla-admin.php:240
-#: includes/settings/schema-strings.php:618 assets/js/exam-builder.js:835
+#: includes/admin/class-yalla-admin.php:241
+#: includes/settings/schema-strings.php:618 assets/js/exam-builder.js:836
 msgid "Theme"
 msgstr "Tema"
 
-#: includes/admin/class-yalla-admin.php:241
+#: includes/admin/class-yalla-admin.php:242
 #: includes/settings/schema-strings.php:122
 msgid "Content Protection"
 msgstr "İçerik Koruma"
 
-#: includes/admin/class-yalla-admin.php:241 templates/admin/dashboard.php:32
+#: includes/admin/class-yalla-admin.php:242 templates/admin/dashboard.php:32
 msgid "Login & OTP"
 msgstr "Giriş ve Doğrulama Kodu"
 
-#: includes/admin/class-yalla-admin.php:241
+#: includes/admin/class-yalla-admin.php:242
 msgid "Mobile App"
 msgstr "Mobil Uygulama"
 
-#: includes/admin/class-yalla-admin.php:241 templates/admin/settings.php:82
-#: templates/dashboard/page.php:55 templates/dashboard/page.php:90
-#: templates/dashboard/settings.php:20 assets/js/exam-builder.js:529
+#: includes/admin/class-yalla-admin.php:242 templates/admin/demo.php:20
+#: templates/admin/settings.php:82 templates/dashboard/page.php:55
+#: templates/dashboard/page.php:90 templates/dashboard/settings.php:20
+#: assets/js/exam-builder.js:530
 msgid "Settings"
 msgstr "Ayarlar"
 
-#: includes/admin/class-yalla-admin.php:266
+#: includes/admin/class-yalla-admin.php:267
 msgid ""
 "The code was released. You can activate it on another site from your Yallapp "
 "dashboard."
@@ -371,11 +372,11 @@ msgstr ""
 "Kod serbest bırakıldı. Yallapp panelinizden başka bir sitede "
 "etkinleştirebilirsiniz."
 
-#: includes/admin/class-yalla-admin.php:274
+#: includes/admin/class-yalla-admin.php:275
 msgid "Checked with Yallapp just now."
 msgstr "Yallapp ile az önce kontrol edildi."
 
-#: includes/admin/class-yalla-admin.php:283
+#: includes/admin/class-yalla-admin.php:284
 msgid ""
 "Your Yallapp plan has ended, so settings are read-only. Renew it from your "
 "Yallapp dashboard."
@@ -383,59 +384,59 @@ msgstr ""
 "Yallapp planınızın süresi doldu, bu nedenle ayarlar salt okunur. Planınızı "
 "Yallapp panelinizden yenileyin."
 
-#: includes/admin/class-yalla-admin.php:287
+#: includes/admin/class-yalla-admin.php:288
 msgid "Settings saved."
 msgstr "Ayarlar kaydedildi."
 
-#: includes/admin/class-yalla-admin.php:299
+#: includes/admin/class-yalla-admin.php:300
 msgid "That device was signed out."
 msgstr "O cihazda oturum kapatıldı."
 
-#: includes/admin/class-yalla-admin.php:299
+#: includes/admin/class-yalla-admin.php:300
 msgid "That device was already signed out."
 msgstr "O cihazda oturum zaten kapalıydı."
 
-#: includes/admin/class-yalla-admin.php:310
+#: includes/admin/class-yalla-admin.php:311
 msgid "The student was signed out on every device."
 msgstr "Öğrencinin tüm cihazlardaki oturumu kapatıldı."
 
-#: includes/admin/class-yalla-admin.php:320
+#: includes/admin/class-yalla-admin.php:321
 msgid "You can’t grade this submission."
 msgstr "Bu teslimi notlandıramazsınız."
 
-#: includes/admin/class-yalla-admin.php:323
+#: includes/admin/class-yalla-admin.php:324
 msgid "Graded: passed. The student was emailed."
 msgstr "Notlandırıldı: geçti. Öğrenciye e-posta gönderildi."
 
-#: includes/admin/class-yalla-admin.php:323
+#: includes/admin/class-yalla-admin.php:324
 msgid "Graded: not passed yet. The student was emailed."
 msgstr "Notlandırıldı: henüz geçmedi. Öğrenciye e-posta gönderildi."
 
-#: includes/admin/class-yalla-admin.php:331
+#: includes/admin/class-yalla-admin.php:332
 msgid "You can’t do this for that course."
 msgstr "Bunu o kurs için yapamazsınız."
 
-#: includes/admin/class-yalla-admin.php:340
+#: includes/admin/class-yalla-admin.php:341
 msgid "Answer posted. The student was emailed."
 msgstr "Cevap yayımlandı. Öğrenciye e-posta gönderildi."
 
-#: includes/admin/class-yalla-admin.php:357
+#: includes/admin/class-yalla-admin.php:358
 msgid "Review updated."
 msgstr "Değerlendirme güncellendi."
 
-#: includes/admin/class-yalla-admin.php:367
+#: includes/admin/class-yalla-admin.php:368
 msgid "Published and emailed to the students."
 msgstr "Yayımlandı ve öğrencilere e-postayla gönderildi."
 
-#: includes/admin/class-yalla-admin.php:367
+#: includes/admin/class-yalla-admin.php:368
 msgid "Published."
 msgstr "Yayımlandı."
 
-#: includes/admin/class-yalla-admin.php:379
+#: includes/admin/class-yalla-admin.php:380
 msgid "Announcement deleted."
 msgstr "Duyuru silindi."
 
-#: includes/admin/class-yalla-admin.php:386
+#: includes/admin/class-yalla-admin.php:387 includes/demo/class-demo.php:951
 msgid "Only administrators can do this."
 msgstr "Bunu yalnızca yöneticiler yapabilir."
 
@@ -861,7 +862,7 @@ msgstr "Devam ediyor"
 
 #. translators: %s: time limit
 #: includes/courses/class-assignments.php:304
-#: includes/settings/schema-strings.php:607 templates/admin/dashboard.php:82
+#: includes/settings/schema-strings.php:607 templates/admin/dashboard.php:104
 #: templates/admin/exam-results.php:295 templates/dashboard/assignments.php:32
 #: templates/dashboard/exams.php:96
 msgid "Waiting for grading"
@@ -930,7 +931,7 @@ msgstr "%1$s · her biri en fazla %2$d MB · en fazla %3$d dosya"
 #: includes/courses/class-learning.php:408 templates/dashboard/wishlist.php:38
 #: assets/js/course-builder.js:236 assets/js/course-builder.js:237
 #: assets/js/course-builder.js:244 assets/js/course-builder.js:392
-#: assets/js/course-builder.js:400 assets/js/exam-builder.js:823
+#: assets/js/course-builder.js:400 assets/js/exam-builder.js:824
 msgid "Remove"
 msgstr "Kaldır"
 
@@ -1034,8 +1035,8 @@ msgid "Give it a name."
 msgstr "Bir ad verin."
 
 #: includes/courses/class-builder-rest.php:594
-#: includes/exams/class-exam-builder-rest.php:267 assets/js/exam-builder.js:667
-#: assets/js/exam-builder.js:1159 assets/js/exam-builder.js:1219
+#: includes/exams/class-exam-builder-rest.php:267 assets/js/exam-builder.js:668
+#: assets/js/exam-builder.js:1160 assets/js/exam-builder.js:1220
 msgid "It couldn’t be copied."
 msgstr "Kopyalanamadı."
 
@@ -1232,33 +1233,33 @@ msgstr "Soru sormak için kursa kaydolun."
 msgid "A paid course needs a regular price above 0."
 msgstr "Ücretli bir kursun normal fiyatı 0’dan büyük olmalı."
 
-#: includes/courses/class-course.php:164
+#: includes/courses/class-course.php:165
 msgid "The sale price has to be lower than the regular price."
 msgstr "İndirimli fiyat normal fiyattan düşük olmalı."
 
-#: includes/courses/class-course.php:168
+#: includes/courses/class-course.php:169
 msgid "Enrolment has to close after it opens."
 msgstr "Kayıt, açıldıktan sonra kapanmalı."
 
-#: includes/courses/class-course.php:280
+#: includes/courses/class-course.php:281
 msgid "This course isn’t open yet."
 msgstr "Bu kurs henüz açılmadı."
 
-#: includes/courses/class-course.php:283
+#: includes/courses/class-course.php:284
 msgid "Enrolment in this course is paused right now."
 msgstr "Bu kursa kayıt şu anda duraklatıldı."
 
 #. translators: %s: date
-#: includes/courses/class-course.php:287
+#: includes/courses/class-course.php:288
 #, php-format
 msgid "Enrolment opens on %s."
 msgstr "Kayıt %s tarihinde açılır."
 
-#: includes/courses/class-course.php:290
+#: includes/courses/class-course.php:291
 msgid "Enrolment in this course has closed."
 msgstr "Bu kursa kayıt kapandı."
 
-#: includes/courses/class-course.php:293
+#: includes/courses/class-course.php:294
 msgid "This course is full."
 msgstr "Bu kurs dolu."
 
@@ -1608,13 +1609,176 @@ msgstr "Gömme kodu"
 #: includes/courses/class-video.php:100
 #: includes/settings/schema-strings.php:116 assets/js/course-builder.js:459
 #: assets/js/course-builder.js:470 assets/js/course-builder.js:512
-#: assets/js/exam-builder.js:827
+#: assets/js/exam-builder.js:828
 msgid "Shortcode"
 msgstr "Kısa kod"
 
 #: includes/courses/class-video.php:162
 msgid "Course introduction"
 msgstr "Kurs tanıtımı"
+
+#: includes/demo/class-demo.php:80
+msgid "Activate Yalla LMS first. Demo content needs the course features."
+msgstr ""
+"Önce Yalla LMS’i etkinleştirin. Demo içerik, kurs özelliklerine ihtiyaç "
+"duyar."
+
+#: includes/demo/class-demo.php:83 includes/demo/class-demo.php:750
+msgid ""
+"Your Yallapp plan has ended, so the site is read-only. Renew it from your "
+"Yallapp dashboard."
+msgstr ""
+"Yallapp planınızın süresi doldu, bu nedenle site salt okunur. Planınızı "
+"Yallapp panelinizden yenileyin."
+
+#. translators: %d: number
+#: includes/demo/class-demo.php:178
+#, php-format
+msgid "%d course"
+msgid_plural "%d courses"
+msgstr[0] "%d kurs"
+msgstr[1] "%d kurs"
+
+#. translators: %d: number
+#. translators: %d: count
+#. translators: %d: lessons
+#: includes/demo/class-demo.php:181 templates/admin/courses.php:172
+#: templates/course/single.php:70
+#, php-format
+msgid "%d lesson"
+msgid_plural "%d lessons"
+msgstr[0] "%d ders"
+msgstr[1] "%d ders"
+
+#. translators: %d: number
+#. translators: %d: count
+#. translators: %d: number of exams
+#: includes/demo/class-demo.php:184 templates/admin/courses.php:175
+#: templates/dashboard/exams.php:55 assets/js/course-builder.js:263
+#: assets/js/exam-builder.js:1146
+#, php-format
+msgid "%d exam"
+msgid_plural "%d exams"
+msgstr[0] "%d sınav"
+msgstr[1] "%d sınav"
+
+#. translators: %d: number
+#. translators: %d: count
+#: includes/demo/class-demo.php:187 assets/js/course-builder.js:292
+#: assets/js/course-builder.js:577 assets/js/exam-builder.js:1134
+#, php-format
+msgid "%d question"
+msgid_plural "%d questions"
+msgstr[0] "%d soru"
+msgstr[1] "%d soru"
+
+#. translators: %d: number
+#. translators: %d: count
+#: includes/demo/class-demo.php:190 templates/admin/courses.php:179
+#, php-format
+msgid "%d assignment"
+msgid_plural "%d assignments"
+msgstr[0] "%d ödev"
+msgstr[1] "%d ödev"
+
+#. translators: %d: number
+#: includes/demo/class-demo.php:193
+#, php-format
+msgid "%d instructor"
+msgid_plural "%d instructors"
+msgstr[0] "%d eğitmen"
+msgstr[1] "%d eğitmen"
+
+#. translators: %d: number
+#: includes/demo/class-demo.php:196
+#, php-format
+msgid "%d category"
+msgid_plural "%d categories"
+msgstr[0] "%d kategori"
+msgstr[1] "%d kategori"
+
+#. translators: %d: number
+#: includes/demo/class-demo.php:199
+#, php-format
+msgid "%d learning path"
+msgid_plural "%d learning paths"
+msgstr[0] "%d öğrenme yolu"
+msgstr[1] "%d öğrenme yolu"
+
+#. translators: %d: number
+#: includes/demo/class-demo.php:202
+#, php-format
+msgid "%d journal post"
+msgid_plural "%d journal posts"
+msgstr[0] "%d blog yazısı"
+msgstr[1] "%d blog yazısı"
+
+#. translators: %d: number
+#: includes/demo/class-demo.php:205
+#, php-format
+msgid "%d page"
+msgid_plural "%d pages"
+msgstr[0] "%d sayfa"
+msgstr[1] "%d sayfa"
+
+#. translators: %d: number
+#: includes/demo/class-demo.php:208
+#, php-format
+msgid "%d menu"
+msgid_plural "%d menus"
+msgstr[0] "%d menü"
+msgstr[1] "%d menü"
+
+#. translators: %d: number
+#: includes/demo/class-demo.php:211
+#, php-format
+msgid "%d image"
+msgid_plural "%d images"
+msgstr[0] "%d görsel"
+msgstr[1] "%d görsel"
+
+#. translators: %d: number
+#: includes/demo/class-demo.php:214
+#, php-format
+msgid "%d WooCommerce product"
+msgid_plural "%d WooCommerce products"
+msgstr[0] "%d WooCommerce ürünü"
+msgstr[1] "%d WooCommerce ürünü"
+
+#: includes/demo/class-demo.php:229
+msgid ""
+"The demo content is already on this site. Remove it first if you want to "
+"import it again."
+msgstr ""
+"Demo içerik bu sitede zaten var. Yeniden içe aktarmak istiyorsanız önce "
+"kaldırın."
+
+#. translators: %s: course, post or path title
+#. translators: %s: instructor name
+#: includes/demo/class-demo.php:410 includes/demo/class-demo.php:456
+#, php-format
+msgid "Demo: %s"
+msgstr "Demo: %s"
+
+#: includes/demo/class-demo.php:747
+msgid "There is no demo content on this site."
+msgstr "Bu sitede demo içerik yok."
+
+#. translators: %s: list such as "6 courses, 22 lessons"
+#: includes/demo/class-demo.php:973
+#, php-format
+msgid "Demo content imported: %s."
+msgstr "Demo içerik içe aktarıldı: %s."
+
+#: includes/demo/class-demo.php:979
+msgid "Tick the box to confirm, then remove the demo content."
+msgstr "Onaylamak için kutuyu işaretleyin, ardından demo içeriği kaldırın."
+
+#. translators: %s: list such as "6 courses, 22 lessons"
+#: includes/demo/class-demo.php:986
+#, php-format
+msgid "Demo content removed: %s."
+msgstr "Demo içerik kaldırıldı: %s."
 
 #: includes/exams/class-attempts.php:82
 msgid "This exam isn’t available."
@@ -1789,7 +1953,7 @@ msgstr "Öğrenci"
 #: templates/admin/exam-results-attempt.php:159
 #: templates/admin/instructors.php:178 templates/auth/card.php:41
 #: templates/certificate/page.php:146 templates/dashboard/settings.php:28
-#: templates/exam/page.php:428 assets/js/exam-builder.js:899
+#: templates/exam/page.php:428 assets/js/exam-builder.js:900
 msgid "Email"
 msgstr "E-posta"
 
@@ -1797,7 +1961,7 @@ msgstr "E-posta"
 #: includes/settings/schema-strings.php:138
 #: templates/admin/exam-results-attempt.php:162
 #: templates/admin/students.php:240 templates/auth/card.php:42
-#: templates/exam/page.php:432 assets/js/exam-builder.js:900
+#: templates/exam/page.php:432 assets/js/exam-builder.js:901
 msgid "Phone"
 msgstr "Telefon"
 
@@ -1809,8 +1973,8 @@ msgstr "Deneme no."
 #: includes/settings/schema-strings.php:20 templates/admin/courses.php:149
 #: templates/admin/exam-results.php:166 templates/admin/exams.php:172
 #: templates/admin/instructors.php:209 templates/admin/live.php:304
-#: templates/dashboard/orders.php:24 assets/js/exam-builder.js:820
-#: assets/js/exam-builder.js:1098
+#: templates/dashboard/orders.php:24 assets/js/exam-builder.js:821
+#: assets/js/exam-builder.js:1099
 msgid "Status"
 msgstr "Durum"
 
@@ -1830,7 +1994,7 @@ msgstr "Puan"
 msgid "Out of"
 msgstr "Toplam"
 
-#: includes/exams/class-exam-admin.php:758 assets/js/exam-builder.js:870
+#: includes/exams/class-exam-admin.php:758 assets/js/exam-builder.js:871
 msgid "Percent"
 msgstr "Yüzde"
 
@@ -1931,22 +2095,22 @@ msgstr "O kursa sınav ekleyemezsiniz."
 msgid "Untitled exam"
 msgstr "Adsız sınav"
 
-#: includes/exams/class-exam-builder-rest.php:437 assets/js/exam-builder.js:947
+#: includes/exams/class-exam-builder-rest.php:437 assets/js/exam-builder.js:948
 msgid "Give the exam a title."
 msgstr "Sınava bir başlık verin."
 
 #: includes/exams/class-exam-builder-rest.php:497
-#: templates/admin/exam-results.php:334 assets/js/exam-builder.js:717
-#: assets/js/exam-builder.js:725 assets/js/exam-builder.js:1121
+#: templates/admin/exam-results.php:334 assets/js/exam-builder.js:718
+#: assets/js/exam-builder.js:726 assets/js/exam-builder.js:1122
 msgid "All questions"
 msgstr "Tüm sorular"
 
-#: includes/exams/class-exam.php:169
+#: includes/exams/class-exam.php:170
 msgid "The exam has to close after it opens."
 msgstr "Sınav, açıldıktan sonra kapanmalı."
 
 #. translators: %d: row number
-#: includes/exams/class-exam.php:176
+#: includes/exams/class-exam.php:177
 #, php-format
 msgid "In result message %d, “from” has to be lower than “to”."
 msgstr ""
@@ -1954,12 +2118,12 @@ msgstr ""
 "olmalı."
 
 #. translators: %s: date
-#: includes/exams/class-exam.php:307
+#: includes/exams/class-exam.php:308
 #, php-format
 msgid "This exam opens on %s."
 msgstr "Bu sınav %s tarihinde açılır."
 
-#: includes/exams/class-exam.php:310
+#: includes/exams/class-exam.php:311
 msgid "This exam has closed."
 msgstr "Bu sınav kapandı."
 
@@ -2071,13 +2235,13 @@ msgstr "Kompozisyon"
 msgid "Rating scale"
 msgstr "Derecelendirme ölçeği"
 
-#: includes/exams/class-question-types.php:36 assets/js/exam-builder.js:658
-#: assets/js/exam-builder.js:700
+#: includes/exams/class-question-types.php:36 assets/js/exam-builder.js:659
+#: assets/js/exam-builder.js:701
 msgid "Info banner"
 msgstr "Bilgi kutusu"
 
-#: includes/exams/class-question-types.php:46 assets/js/exam-builder.js:205
-#: assets/js/exam-builder.js:686
+#: includes/exams/class-question-types.php:46 assets/js/exam-builder.js:206
+#: assets/js/exam-builder.js:687
 msgid "Image choice"
 msgstr "Görselli seçim"
 
@@ -2089,69 +2253,69 @@ msgstr "Bir soru türü seçin."
 msgid "Write the question."
 msgstr "Soruyu yazın."
 
-#: includes/exams/class-question-types.php:186
+#: includes/exams/class-question-types.php:187
 msgid "Add at least two answers."
 msgstr "En az iki cevap ekleyin."
 
-#: includes/exams/class-question-types.php:190
+#: includes/exams/class-question-types.php:191
 msgid "Tick the correct answer."
 msgstr "Doğru cevabı işaretleyin."
 
-#: includes/exams/class-question-types.php:193
+#: includes/exams/class-question-types.php:194
 msgid "Only one answer can be correct here. Use “Multiple” for more."
 msgstr ""
 "Burada yalnızca bir cevap doğru olabilir. Daha fazlası için “Çoklu seçim” "
 "kullanın."
 
-#: includes/exams/class-question-types.php:209
+#: includes/exams/class-question-types.php:210
 msgid "Add at least one accepted answer."
 msgstr "En az bir kabul edilen cevap ekleyin."
 
-#: includes/exams/class-question-types.php:218
+#: includes/exams/class-question-types.php:219
 msgid "Enter the correct number."
 msgstr "Doğru sayıyı girin."
 
-#: includes/exams/class-question-types.php:229
+#: includes/exams/class-question-types.php:230
 msgid "Pick the correct date."
 msgstr "Doğru tarihi seçin."
 
-#: includes/exams/class-question-types.php:238
+#: includes/exams/class-question-types.php:239
 msgid "Mark each blank in the question as {blank_1}, {blank_2}…"
 msgstr "Sorudaki her boşluğu {blank_1}, {blank_2}… şeklinde işaretleyin."
 
 #. translators: %s: blank name
-#: includes/exams/class-question-types.php:247
+#: includes/exams/class-question-types.php:248
 #, php-format
 msgid "Give {%s} its correct answer."
 msgstr "{%s} için doğru cevabı girin."
 
 #. translators: %s: blank name
-#: includes/exams/class-question-types.php:258
+#: includes/exams/class-question-types.php:259
 #, php-format
 msgid "Give {%s} at least one wrong option."
 msgstr "{%s} için en az bir yanlış seçenek ekleyin."
 
-#: includes/exams/class-question-types.php:283
+#: includes/exams/class-question-types.php:284
 msgid "Add at least two pairs."
 msgstr "En az iki eşleşme ekleyin."
 
-#: includes/exams/class-question-types.php:297
+#: includes/exams/class-question-types.php:298
 msgid "Add at least two items, in the correct order."
 msgstr "Doğru sırayla en az iki öğe ekleyin."
 
-#: includes/exams/class-question-types.php:760
-#: includes/exams/class-question-types.php:814
+#: includes/exams/class-question-types.php:761
+#: includes/exams/class-question-types.php:815
 #: includes/integrations/class-yallapp-adapter.php:1044
 #: includes/integrations/class-yallapp-adapter.php:1129
-#: templates/exam/page.php:148 assets/js/exam-builder.js:284
+#: templates/exam/page.php:148 assets/js/exam-builder.js:285
 msgid "True"
 msgstr "Doğru"
 
-#: includes/exams/class-question-types.php:760
-#: includes/exams/class-question-types.php:814
+#: includes/exams/class-question-types.php:761
+#: includes/exams/class-question-types.php:815
 #: includes/integrations/class-yallapp-adapter.php:1049
 #: includes/integrations/class-yallapp-adapter.php:1133
-#: templates/exam/page.php:149 assets/js/exam-builder.js:284
+#: templates/exam/page.php:149 assets/js/exam-builder.js:285
 msgid "False"
 msgstr "Yanlış"
 
@@ -2199,34 +2363,34 @@ msgstr "Süre doldu. Cevaplarınız süre bittiğinde gönderildi."
 msgid "This attempt has already been submitted."
 msgstr "Bu deneme zaten gönderildi."
 
-#: includes/license/class-license-client.php:151
+#: includes/license/class-license-client.php:152
 msgid "Enter the code exactly as it appears in Yallapp: YLMS-XXXX-XXXX-XXXX."
 msgstr "Kodu Yallapp’te göründüğü gibi girin: YLMS-XXXX-XXXX-XXXX."
 
-#: includes/license/class-license-client.php:217
+#: includes/license/class-license-client.php:218
 msgid ""
 "The connection link expired. Try “Connect with my Yallapp account” again."
 msgstr ""
 "Bağlantı linkinin süresi doldu. “Yallapp hesabımla bağlan” seçeneğini tekrar "
 "deneyin."
 
-#: includes/license/class-license-client.php:231
+#: includes/license/class-license-client.php:232
 msgid "Yallapp did not return a code."
 msgstr "Yallapp bir kod döndürmedi."
 
-#: includes/license/class-license-client.php:278
+#: includes/license/class-license-client.php:279
 msgid "Could not reach yallapp.com.tr. Try again in a few minutes."
 msgstr "yallapp.com.tr’ye ulaşılamadı. Birkaç dakika sonra tekrar deneyin."
 
-#: includes/license/class-license-client.php:286
+#: includes/license/class-license-client.php:287
 msgid "Yallapp is not answering right now. Try again in a few minutes."
 msgstr "Yallapp şu anda yanıt vermiyor. Birkaç dakika sonra tekrar deneyin."
 
-#: includes/license/class-license-client.php:295
+#: includes/license/class-license-client.php:296
 msgid "This code was not found. Copy it again from your Yallapp dashboard."
 msgstr "Bu kod bulunamadı. Yallapp panelinizden yeniden kopyalayın."
 
-#: includes/license/class-license-client.php:296
+#: includes/license/class-license-client.php:297
 msgid ""
 "This code is active on another website. Deactivate it there, or move it from "
 "your Yallapp dashboard."
@@ -2234,14 +2398,14 @@ msgstr ""
 "Bu kod başka bir web sitesinde etkin. Orada devre dışı bırakın veya Yallapp "
 "panelinizden taşıyın."
 
-#: includes/license/class-license-client.php:297
+#: includes/license/class-license-client.php:298
 msgid ""
 "Your Yallapp plan does not include Yalla LMS yet. Add it from your Yallapp "
 "dashboard."
 msgstr ""
 "Yallapp planınız henüz Yalla LMS’i içermiyor. Yallapp panelinizden ekleyin."
 
-#: includes/license/class-license-client.php:298
+#: includes/license/class-license-client.php:299
 msgid ""
 "Yallapp could not activate this code. Try again, or contact Yallapp support."
 msgstr ""
@@ -2704,7 +2868,7 @@ msgid "Mute"
 msgstr "Sesi kapat"
 
 #: includes/protection/class-protection.php:158 templates/exam/page.php:368
-#: assets/js/exam-builder.js:863
+#: assets/js/exam-builder.js:864
 msgid "Full screen"
 msgstr "Tam ekran"
 
@@ -2752,8 +2916,8 @@ msgstr "İndir"
 #: includes/protection/class-protection.php:287 templates/admin/exam.php:67
 #: templates/admin/question-bank.php:24 templates/learn/page.php:192
 #: assets/js/course-builder.js:623 assets/js/course-builder.js:728
-#: assets/js/exam-builder.js:649 assets/js/exam-builder.js:746
-#: assets/js/exam-builder.js:1099 assets/js/exam-builder.js:1174
+#: assets/js/exam-builder.js:650 assets/js/exam-builder.js:747
+#: assets/js/exam-builder.js:1100 assets/js/exam-builder.js:1175
 msgid "Loading…"
 msgstr "Yükleniyor…"
 
@@ -2890,7 +3054,7 @@ msgstr ""
 "kullanabilirsiniz. Bu site yeniden etkinleştirilene kadar çalışmaz."
 
 #: includes/settings/schema-strings.php:34 assets/js/course-builder.js:154
-#: assets/js/exam-builder.js:528
+#: assets/js/exam-builder.js:529
 msgid "General"
 msgstr "Genel"
 
@@ -3135,7 +3299,7 @@ msgstr "Doğru Cevabın Gösterilme Süresi"
 msgid "Seconds the correct answer is shown in reveal mode."
 msgstr "Gösterme modunda doğru cevabın ekranda kaldığı saniye."
 
-#: includes/settings/schema-strings.php:99 assets/js/exam-builder.js:844
+#: includes/settings/schema-strings.php:99 assets/js/exam-builder.js:845
 msgid "seconds"
 msgstr "saniye"
 
@@ -3259,7 +3423,7 @@ msgstr "Videolar"
 msgid "PDF files"
 msgstr "PDF dosyaları"
 
-#: includes/settings/schema-strings.php:130 assets/js/exam-builder.js:281
+#: includes/settings/schema-strings.php:130 assets/js/exam-builder.js:282
 msgid "Images"
 msgstr "Görseller"
 
@@ -3296,7 +3460,7 @@ msgstr "IP adresi"
 msgid "Date and time"
 msgstr "Tarih ve saat"
 
-#: includes/settings/schema-strings.php:142 assets/js/exam-builder.js:331
+#: includes/settings/schema-strings.php:142 assets/js/exam-builder.js:332
 msgid "Style"
 msgstr "Stil"
 
@@ -3360,11 +3524,11 @@ msgstr "Otomatik, içeriğe göre açık veya koyu metni seçer."
 msgid "Auto"
 msgstr "Otomatik"
 
-#: includes/settings/schema-strings.php:158 assets/js/exam-builder.js:835
+#: includes/settings/schema-strings.php:158 assets/js/exam-builder.js:836
 msgid "Light"
 msgstr "Açık"
 
-#: includes/settings/schema-strings.php:159 assets/js/exam-builder.js:835
+#: includes/settings/schema-strings.php:159 assets/js/exam-builder.js:836
 msgid "Dark"
 msgstr "Koyu"
 
@@ -3390,7 +3554,7 @@ msgid "Link Lifetime"
 msgstr "Bağlantı Süresi"
 
 #: includes/settings/schema-strings.php:165 templates/admin/live.php:142
-#: assets/js/course-builder.js:385 assets/js/exam-builder.js:844
+#: assets/js/course-builder.js:385 assets/js/exam-builder.js:845
 msgid "minutes"
 msgstr "dakika"
 
@@ -3563,7 +3727,7 @@ msgstr "Hesap paylaşımı"
 msgid "Active Devices per Student"
 msgstr "Öğrenci Başına Aktif Cihaz"
 
-#: includes/settings/schema-strings.php:204 assets/js/exam-builder.js:884
+#: includes/settings/schema-strings.php:204 assets/js/exam-builder.js:885
 msgid "0 means unlimited."
 msgstr "0, sınırsız demektir."
 
@@ -3681,11 +3845,11 @@ msgstr "TRY (₺)"
 msgid "Currency Position"
 msgstr "Para Birimi Konumu"
 
-#: includes/settings/schema-strings.php:232 assets/js/exam-builder.js:304
+#: includes/settings/schema-strings.php:232 assets/js/exam-builder.js:305
 msgid "Left"
 msgstr "Sol"
 
-#: includes/settings/schema-strings.php:233 assets/js/exam-builder.js:305
+#: includes/settings/schema-strings.php:233 assets/js/exam-builder.js:306
 msgid "Right"
 msgstr "Sağ"
 
@@ -3941,8 +4105,8 @@ msgid "Keyword Search"
 msgstr "Anahtar Kelime Araması"
 
 #: includes/settings/schema-strings.php:296 templates/admin/courses.php:123
-#: assets/js/course-builder.js:238 assets/js/exam-builder.js:200
-#: assets/js/exam-builder.js:744 assets/js/exam-builder.js:1140
+#: assets/js/course-builder.js:238 assets/js/exam-builder.js:201
+#: assets/js/exam-builder.js:745 assets/js/exam-builder.js:1141
 msgid "Category"
 msgstr "Kategori"
 
@@ -4088,7 +4252,7 @@ msgid "About"
 msgstr "Hakkımızda"
 
 #: includes/settings/schema-strings.php:332 assets/js/course-builder.js:151
-#: assets/js/exam-builder.js:819 assets/js/exam-builder.js:1185
+#: assets/js/exam-builder.js:820 assets/js/exam-builder.js:1186
 msgid "Description"
 msgstr "Açıklama"
 
@@ -4415,8 +4579,8 @@ msgstr "Kullanıcı IP’si"
 msgid "User ID"
 msgstr "Kullanıcı ID"
 
-#: includes/settings/schema-strings.php:417 assets/js/exam-builder.js:898
-#: assets/js/exam-builder.js:1183
+#: includes/settings/schema-strings.php:417 assets/js/exam-builder.js:899
+#: assets/js/exam-builder.js:1184
 msgid "Name"
 msgstr "Ad"
 
@@ -4460,8 +4624,8 @@ msgstr "Excel Dışa Aktarımındaki Sütunlar"
 #: includes/settings/schema-strings.php:429
 #: templates/admin/exam-results.php:166 templates/admin/exam-results.php:485
 #: templates/dashboard/assignments.php:20 templates/learn/page.php:144
-#: assets/js/exam-builder.js:217 assets/js/exam-builder.js:870
-#: assets/js/exam-builder.js:1140
+#: assets/js/exam-builder.js:218 assets/js/exam-builder.js:871
+#: assets/js/exam-builder.js:1141
 msgid "Points"
 msgstr "Puan"
 
@@ -4472,7 +4636,7 @@ msgstr "Rapor ID"
 #: includes/settings/schema-strings.php:431 templates/auth/card.php:46
 #: templates/auth/card.php:59 templates/auth/card.php:107
 #: templates/dashboard/settings.php:35 assets/js/course-builder.js:218
-#: assets/js/exam-builder.js:890
+#: assets/js/exam-builder.js:891
 msgid "Password"
 msgstr "Şifre"
 
@@ -4491,7 +4655,7 @@ msgstr "Özel alanlar"
 #: includes/settings/schema-strings.php:435 templates/admin/exam-results.php:53
 #: templates/admin/exams.php:172 templates/admin/qa.php:32
 #: templates/exam/page.php:108 templates/exam/page.php:355
-#: assets/js/exam-builder.js:528 assets/js/exam-builder.js:846
+#: assets/js/exam-builder.js:529 assets/js/exam-builder.js:847
 msgid "Questions"
 msgstr "Sorular"
 
@@ -5193,7 +5357,7 @@ msgstr "Yeni kayıtlar"
 msgid "Exam pass rate"
 msgstr "Sınav başarı oranı"
 
-#: includes/settings/schema-strings.php:608 templates/admin/dashboard.php:108
+#: includes/settings/schema-strings.php:608 templates/admin/dashboard.php:130
 msgid "Needs your attention"
 msgstr "İlgilenmeniz gerekenler"
 
@@ -5201,7 +5365,7 @@ msgstr "İlgilenmeniz gerekenler"
 msgid "Revenue and enrolments chart"
 msgstr "Gelir ve kayıt grafiği"
 
-#: includes/settings/schema-strings.php:610 templates/admin/dashboard.php:121
+#: includes/settings/schema-strings.php:610 templates/admin/dashboard.php:143
 msgid "Recent orders"
 msgstr "Son siparişler"
 
@@ -5377,11 +5541,13 @@ msgstr "Diller"
 msgid "Site Languages"
 msgstr "Site Dilleri"
 
-#: includes/settings/schema-strings.php:655
+#: includes/settings/schema-strings.php:655 templates/admin/demo.php:48
+#: templates/admin/demo.php:59
 msgid "English"
 msgstr "İngilizce"
 
-#: includes/settings/schema-strings.php:656
+#: includes/settings/schema-strings.php:656 templates/admin/demo.php:49
+#: templates/admin/demo.php:59
 msgid "Arabic"
 msgstr "Arapça"
 
@@ -5907,7 +6073,7 @@ msgid "Keep Activity History"
 msgstr "Etkinlik Geçmişini Sakla"
 
 #: includes/settings/schema-strings.php:783 assets/js/course-builder.js:815
-#: assets/js/exam-builder.js:828
+#: assets/js/exam-builder.js:829
 msgid "days"
 msgstr "gün"
 
@@ -5976,7 +6142,7 @@ msgstr "Anonim olarak sakla"
 #: templates/admin/announcements.php:58
 #: templates/admin/exam-results-attempt.php:58 templates/admin/live.php:112
 #: templates/admin/qa.php:113 assets/js/course-builder.js:307
-#: assets/js/exam-builder.js:1148
+#: assets/js/exam-builder.js:1149
 msgid "Delete"
 msgstr "Sil"
 
@@ -6299,19 +6465,27 @@ msgid "Activate"
 msgstr "Etkinleştir"
 
 #: templates/admin/activation.php:47
+msgid ""
+"Find the code in your Yallapp dashboard under License. Your app’s licence "
+"key works too."
+msgstr ""
+"Kodu Yallapp panelinizde Lisans bölümünde bulabilirsiniz. Uygulamanızın "
+"lisans anahtarı da çalışır."
+
+#: templates/admin/activation.php:52
 msgid "or"
 msgstr "veya"
 
-#: templates/admin/activation.php:48
+#: templates/admin/activation.php:53
 msgid "Connect with my Yallapp account"
 msgstr "Yallapp hesabımla bağlan"
 
-#: templates/admin/activation.php:49
+#: templates/admin/activation.php:54
 msgid ""
 "Opens Yallapp, you approve this site, and the code is filled in for you."
 msgstr "Yallapp açılır, bu siteyi onaylarsınız ve kod sizin için doldurulur."
 
-#: templates/admin/activation.php:51
+#: templates/admin/activation.php:57
 msgid ""
 "Yalla LMS is not activated yet. Ask the site administrator to activate it "
 "with the code from Yallapp."
@@ -6319,15 +6493,15 @@ msgstr ""
 "Yalla LMS henüz etkinleştirilmedi. Site yöneticisinden Yallapp kodu ile "
 "etkinleştirmesini isteyin."
 
-#: templates/admin/activation.php:53
+#: templates/admin/activation.php:59
 msgid "This site:"
 msgstr "Bu site:"
 
-#: templates/admin/activation.php:53
+#: templates/admin/activation.php:59
 msgid "Not activated"
 msgstr "Etkinleştirilmedi"
 
-#: templates/admin/activation.php:54
+#: templates/admin/activation.php:60
 msgid ""
 "Until it is activated, visitors see a “Coming soon” page and only this "
 "screen works."
@@ -6355,8 +6529,8 @@ msgstr "Duyuruyu yayımla"
 #: templates/admin/courses.php:77 templates/admin/exams.php:25
 #: templates/admin/exams.php:219 assets/js/course-builder.js:123
 #: assets/js/course-builder.js:754 assets/js/course-builder.js:847
-#: assets/js/exam-builder.js:236 assets/js/exam-builder.js:570
-#: assets/js/exam-builder.js:820 assets/js/exam-builder.js:1098
+#: assets/js/exam-builder.js:237 assets/js/exam-builder.js:571
+#: assets/js/exam-builder.js:821 assets/js/exam-builder.js:1099
 msgid "Published"
 msgstr "Yayımlandı"
 
@@ -6542,7 +6716,7 @@ msgstr[0] "%d kurs kullanıyor"
 msgstr[1] "%d kurs kullanıyor"
 
 #: templates/admin/certificates.php:86 templates/admin/certificates.php:94
-#: assets/js/exam-builder.js:835
+#: assets/js/exam-builder.js:836
 msgid "Site default"
 msgstr "Site varsayılanı"
 
@@ -6648,7 +6822,7 @@ msgstr ""
 #: templates/admin/exam-results.php:424 templates/admin/exams.php:246
 #: templates/admin/live.php:340 templates/admin/students.php:282
 #: templates/exam/page.php:95 templates/learn/page.php:200
-#: assets/js/exam-builder.js:1150
+#: assets/js/exam-builder.js:1151
 msgid "Previous"
 msgstr "Önceki"
 
@@ -6656,7 +6830,7 @@ msgstr "Önceki"
 #: templates/admin/certificates.php:172 templates/admin/courses.php:252
 #: templates/admin/exam-results.php:426 templates/admin/exams.php:248
 #: templates/admin/live.php:342 templates/admin/students.php:283
-#: assets/js/exam-builder.js:1150
+#: assets/js/exam-builder.js:1151
 #, php-format
 msgid "Page %1$d of %2$d"
 msgstr "Sayfa %1$d / %2$d"
@@ -6664,7 +6838,7 @@ msgstr "Sayfa %1$d / %2$d"
 #: templates/admin/certificates.php:186 templates/admin/courses.php:269
 #: templates/admin/exam-results.php:439 templates/admin/exams.php:250
 #: templates/admin/live.php:356 templates/admin/students.php:299
-#: assets/js/exam-builder.js:1150
+#: assets/js/exam-builder.js:1151
 msgid "Next"
 msgstr "Sonraki"
 
@@ -6700,9 +6874,9 @@ msgstr "Çöp kutusu"
 #: templates/admin/courses.php:78 templates/admin/exams.php:219
 #: templates/admin/live.php:311 assets/js/course-builder.js:123
 #: assets/js/course-builder.js:300 assets/js/course-builder.js:577
-#: assets/js/course-builder.js:680 assets/js/exam-builder.js:570
-#: assets/js/exam-builder.js:754 assets/js/exam-builder.js:820
-#: assets/js/exam-builder.js:1098 assets/js/exam-builder.js:1143
+#: assets/js/course-builder.js:680 assets/js/exam-builder.js:571
+#: assets/js/exam-builder.js:755 assets/js/exam-builder.js:821
+#: assets/js/exam-builder.js:1099 assets/js/exam-builder.js:1144
 msgid "Draft"
 msgstr "Taslak"
 
@@ -6718,7 +6892,7 @@ msgstr[1] "%s kurs"
 msgid "Course status"
 msgstr "Kurs durumu"
 
-#: templates/admin/courses.php:124 assets/js/exam-builder.js:744
+#: templates/admin/courses.php:124 assets/js/exam-builder.js:745
 msgid "All categories"
 msgstr "Tüm kategoriler"
 
@@ -6758,33 +6932,6 @@ msgstr "Fiyat"
 msgid "Updated"
 msgstr "Güncellendi"
 
-#. translators: %d: count
-#. translators: %d: lessons
-#: templates/admin/courses.php:172 templates/course/single.php:70
-#, php-format
-msgid "%d lesson"
-msgid_plural "%d lessons"
-msgstr[0] "%d ders"
-msgstr[1] "%d ders"
-
-#. translators: %d: count
-#. translators: %d: number of exams
-#: templates/admin/courses.php:175 templates/dashboard/exams.php:55
-#: assets/js/course-builder.js:263 assets/js/exam-builder.js:1145
-#, php-format
-msgid "%d exam"
-msgid_plural "%d exams"
-msgstr[0] "%d sınav"
-msgstr[1] "%d sınav"
-
-#. translators: %d: count
-#: templates/admin/courses.php:179
-#, php-format
-msgid "%d assignment"
-msgid_plural "%d assignments"
-msgstr[0] "%d ödev"
-msgstr[1] "%d ödev"
-
 #: templates/admin/courses.php:193 templates/course/single.php:136
 #: templates/dashboard/wishlist.php:37 assets/js/course-builder.js:198
 msgid "Free"
@@ -6795,7 +6942,7 @@ msgid "Restore"
 msgstr "Geri yükle"
 
 #: templates/admin/courses.php:209 templates/admin/exams.php:222
-#: templates/admin/live.php:316 assets/js/exam-builder.js:1146
+#: templates/admin/live.php:316 assets/js/exam-builder.js:1147
 msgid "Edit"
 msgstr "Düzenle"
 
@@ -6809,12 +6956,12 @@ msgstr "Kursu görüntüle"
 
 #: templates/admin/courses.php:213 templates/admin/exams.php:227
 #: templates/course/single.php:233 assets/js/course-builder.js:104
-#: assets/js/exam-builder.js:552 assets/js/exam-builder.js:928
+#: assets/js/exam-builder.js:553 assets/js/exam-builder.js:929
 msgid "Preview"
 msgstr "Önizle"
 
 #: templates/admin/courses.php:215 templates/admin/exams.php:229
-#: assets/js/course-builder.js:306 assets/js/exam-builder.js:1147
+#: assets/js/course-builder.js:306 assets/js/exam-builder.js:1148
 msgid "Duplicate"
 msgstr "Çoğalt"
 
@@ -6832,134 +6979,232 @@ msgstr "Çöp kutusuna taşı"
 msgid "Content protection"
 msgstr "İçerik koruma"
 
-#: templates/admin/dashboard.php:38
+#: templates/admin/dashboard.php:47
+msgid "Start with demo content"
+msgstr "Demo içerikle başlayın"
+
+#: templates/admin/dashboard.php:47
+msgid ""
+"Sample courses, exams, instructors and pages make the site look finished "
+"right away. Remove them in one click before you go live."
+msgstr ""
+"Örnek kurslar, sınavlar, eğitmenler ve sayfalar siteyi hemen tamamlanmış "
+"gibi gösterir. Yayına almadan önce tek tıkla kaldırın."
+
+#: templates/admin/dashboard.php:47
+msgid "What’s included"
+msgstr "Neler dahil"
+
+#: templates/admin/dashboard.php:51 templates/admin/demo.php:25
+#: templates/admin/demo.php:52 templates/admin/settings.php:109
+msgid "Import demo content"
+msgstr "Demo içeriği içe aktar"
+
+#: templates/admin/dashboard.php:55 templates/admin/demo.php:59
+#: templates/admin/settings.php:109
+msgid "Demo content is on this site"
+msgstr "Bu sitede demo içerik var"
+
+#: templates/admin/dashboard.php:55
+msgid "Remove it before you go live. Your own courses and students are kept."
+msgstr ""
+"Yayına almadan önce kaldırın. Kendi kurslarınız ve öğrencileriniz korunur."
+
+#: templates/admin/dashboard.php:60
 msgid "Revenue · 30 days"
 msgstr "Gelir · 30 gün"
 
 #. translators: %d: orders
-#: templates/admin/dashboard.php:46
+#: templates/admin/dashboard.php:68
 #, php-format
 msgid "%d order"
 msgid_plural "%d orders"
 msgstr[0] "%d sipariş"
 msgstr[1] "%d sipariş"
 
-#: templates/admin/dashboard.php:50
+#: templates/admin/dashboard.php:72
 msgid "Shows after your first sale"
 msgstr "İlk satışınızdan sonra görünür"
 
-#: templates/admin/dashboard.php:53
+#: templates/admin/dashboard.php:75
 msgid "New students · 30 days"
 msgstr "Yeni öğrenciler · 30 gün"
 
 #. translators: %s: total accounts
-#: templates/admin/dashboard.php:57
+#: templates/admin/dashboard.php:79
 #, php-format
 msgid "%s accounts in total"
 msgstr "Toplam %s hesap"
 
-#: templates/admin/dashboard.php:60
+#: templates/admin/dashboard.php:82
 msgid "Sign-in codes · 24 h"
 msgstr "Giriş kodları · 24 sa"
 
-#: templates/admin/dashboard.php:60
+#: templates/admin/dashboard.php:82
 msgid "No codes sent yet"
 msgstr "Henüz kod gönderilmedi"
 
 #. translators: %s: percent
-#: templates/admin/dashboard.php:60
+#: templates/admin/dashboard.php:82
 #, php-format
 msgid "%s%% delivered"
 msgstr "%%%s teslim edildi"
 
-#: templates/admin/dashboard.php:68
+#: templates/admin/dashboard.php:90
 msgid "Exam pass rate · 30 days"
 msgstr "Sınav başarı oranı · 30 gün"
 
 #. translators: %d: attempts
 #. translators: %d: number of attempts
-#: templates/admin/dashboard.php:72 templates/dashboard/exams.php:57
+#: templates/admin/dashboard.php:94 templates/dashboard/exams.php:57
 #, php-format
 msgid "%d attempt"
 msgid_plural "%d attempts"
 msgstr[0] "%d deneme"
 msgstr[1] "%d deneme"
 
-#: templates/admin/dashboard.php:76
+#: templates/admin/dashboard.php:98
 msgid "Shows after your first exam"
 msgstr "İlk sınavınızdan sonra görünür"
 
-#: templates/admin/dashboard.php:82
+#: templates/admin/dashboard.php:104
 msgid "Essays and assignments"
 msgstr "Kompozisyonlar ve ödevler"
 
-#: templates/admin/dashboard.php:88
+#: templates/admin/dashboard.php:110
 msgid "New students"
 msgstr "Yeni öğrenciler"
 
-#: templates/admin/dashboard.php:88 templates/admin/dashboard.php:91
+#: templates/admin/dashboard.php:110 templates/admin/dashboard.php:113
 msgid "Last 30 days"
 msgstr "Son 30 gün"
 
-#: templates/admin/dashboard.php:97
+#: templates/admin/dashboard.php:119
 msgid "Nothing to chart yet"
 msgstr "Henüz grafik için veri yok"
 
-#: templates/admin/dashboard.php:97
+#: templates/admin/dashboard.php:119
 msgid "The line appears as students sign up and buy."
 msgstr "Öğrenciler kaydolup satın aldıkça çizgi görünür."
 
-#: templates/admin/dashboard.php:110
+#: templates/admin/dashboard.php:132
 msgid "All clear"
 msgstr "Her şey yolunda"
 
-#: templates/admin/dashboard.php:110
+#: templates/admin/dashboard.php:132
 msgid "Nothing needs you right now."
 msgstr "Şu anda sizi bekleyen bir şey yok."
 
-#: templates/admin/dashboard.php:125
+#: templates/admin/dashboard.php:147
 msgid "All orders"
 msgstr "Tüm siparişler"
 
-#: templates/admin/dashboard.php:127 templates/dashboard/orders.php:22
+#: templates/admin/dashboard.php:149 templates/dashboard/orders.php:22
 msgid "No orders yet"
 msgstr "Henüz sipariş yok"
 
-#: templates/admin/dashboard.php:127
+#: templates/admin/dashboard.php:149
 msgid "Orders appear here as soon as someone buys."
 msgstr "Biri satın alır almaz siparişler burada görünür."
 
-#: templates/admin/dashboard.php:140
+#: templates/admin/dashboard.php:162
 msgid "Top courses this month"
 msgstr "Bu ayın en iyi kursları"
 
-#: templates/admin/dashboard.php:141 templates/admin/instructors.php:110
+#: templates/admin/dashboard.php:163 templates/admin/instructors.php:110
 msgid "No courses yet"
 msgstr "Henüz kurs yok"
 
-#: templates/admin/dashboard.php:141
+#: templates/admin/dashboard.php:163
 msgid "Your best-selling courses will show here."
 msgstr "En çok satan kurslarınız burada görünecek."
 
-#: templates/admin/dashboard.php:145
+#: templates/admin/dashboard.php:167
 msgid "Today"
 msgstr "Bugün"
 
 #. translators: %d codes
-#: templates/admin/dashboard.php:146
+#: templates/admin/dashboard.php:168
 #, php-format
 msgid "%d sign-in codes sent"
 msgstr "%d giriş kodu gönderildi"
 
 #. translators: %d people
-#: templates/admin/dashboard.php:146
+#: templates/admin/dashboard.php:168
 #, php-format
 msgid "%d people signed in with a code"
 msgstr "%d kişi kodla giriş yaptı"
 
-#: templates/admin/dashboard.php:178
+#: templates/admin/dashboard.php:200
 msgid "No live classes today."
 msgstr "Bugün canlı ders yok."
+
+#: templates/admin/demo.php:20 templates/admin/settings.php:107
+msgid "Demo content"
+msgstr "Demo içerik"
+
+#: templates/admin/demo.php:26
+msgid ""
+"Fills the site with sample courses, lessons, exams, instructors and pages, "
+"so it looks and works like the finished design. Remove all of it in one "
+"click before you go live."
+msgstr ""
+"Siteyi örnek kurslar, dersler, sınavlar, eğitmenler ve sayfalarla doldurur; "
+"böylece site bitmiş tasarım gibi görünür ve çalışır. Yayına almadan önce "
+"hepsini tek tıkla kaldırın."
+
+#: templates/admin/demo.php:32
+msgid "The theme’s pages and menus"
+msgstr "Temanın sayfaları ve menüleri"
+
+#: templates/admin/demo.php:35
+msgid ""
+"Paid courses get their WooCommerce products. Your own courses, students and "
+"orders are never changed."
+msgstr ""
+"Ücretli kurslar kendi WooCommerce ürünlerini alır. Kendi kurslarınız, "
+"öğrencileriniz ve siparişleriniz asla değişmez."
+
+#: templates/admin/demo.php:37
+msgid ""
+"Activate the Yalla theme first to also get its pages, menus and the learning "
+"path."
+msgstr ""
+"Sayfalarını, menülerini ve öğrenme yolunu da almak için önce Yalla temasını "
+"etkinleştirin."
+
+#: templates/admin/demo.php:46
+msgid "Content language"
+msgstr "İçerik dili"
+
+#. translators: %s: date and time
+#: templates/admin/demo.php:63
+#, php-format
+msgid "Imported %s. Remove it before you go live; your own content stays."
+msgstr ""
+"%s tarihinde içe aktarıldı. Yayına almadan önce kaldırın; kendi içeriğiniz "
+"kalır."
+
+#: templates/admin/demo.php:72
+msgid "View the site"
+msgstr "Siteyi görüntüle"
+
+#: templates/admin/demo.php:76 templates/admin/demo.php:87
+msgid "Remove demo content"
+msgstr "Demo içeriği kaldır"
+
+#: templates/admin/demo.php:77
+msgid ""
+"This permanently deletes the following, including their images, WooCommerce "
+"products, enrolments and exam results. Nothing else on the site is touched."
+msgstr ""
+"Bu işlem aşağıdakileri görselleri, WooCommerce ürünleri, kayıtları ve sınav "
+"sonuçlarıyla birlikte kalıcı olarak siler. Sitedeki başka hiçbir şeye "
+"dokunulmaz."
+
+#: templates/admin/demo.php:86
+msgid "Yes, delete the demo content listed above."
+msgstr "Evet, yukarıda listelenen demo içeriği sil."
 
 #: templates/admin/exam-results-attempt.php:22
 msgid "This attempt isn’t available"
@@ -7031,7 +7276,7 @@ msgid "Skipped"
 msgstr "Atlandı"
 
 #: templates/admin/exam-results-attempt.php:115 templates/exam/page.php:296
-#: assets/js/exam-builder.js:274 assets/js/exam-builder.js:284
+#: assets/js/exam-builder.js:275 assets/js/exam-builder.js:285
 msgid "Correct answer"
 msgstr "Doğru cevap"
 
@@ -7129,7 +7374,7 @@ msgstr "Ayrıntılar"
 
 #: templates/admin/exam-results.php:206 templates/admin/exam-results.php:258
 #: templates/admin/exams.php:122 templates/admin/exams.php:226
-#: assets/js/exam-builder.js:529 assets/js/exam-builder.js:553
+#: assets/js/exam-builder.js:530 assets/js/exam-builder.js:554
 msgid "Results"
 msgstr "Sonuçlar"
 
@@ -7179,7 +7424,7 @@ msgid "Clear"
 msgstr "Temizle"
 
 #: templates/admin/exam-results.php:291 templates/admin/exam-results.php:485
-#: templates/admin/exams.php:172 assets/js/exam-builder.js:883
+#: templates/admin/exams.php:172 assets/js/exam-builder.js:884
 msgid "Attempts"
 msgstr "Denemeler"
 
@@ -7265,8 +7510,8 @@ msgid "Shows once students have finished the exam."
 msgstr "Öğrenciler sınavı bitirdikten sonra görünür."
 
 #: templates/admin/exam-results.php:338 templates/admin/exam-results.php:454
-#: templates/exam/page.php:90 assets/js/exam-builder.js:199
-#: assets/js/exam-builder.js:212 assets/js/exam-builder.js:1140
+#: templates/exam/page.php:90 assets/js/exam-builder.js:200
+#: assets/js/exam-builder.js:213 assets/js/exam-builder.js:1141
 msgid "Question"
 msgstr "Soru"
 
@@ -7341,8 +7586,8 @@ msgstr "Henüz cevap yok"
 msgid "How each question did shows once students finish the exam."
 msgstr "Her sorunun performansı, öğrenciler sınavı bitirdikten sonra görünür."
 
-#: templates/admin/exam-results.php:454 assets/js/exam-builder.js:745
-#: assets/js/exam-builder.js:1097 assets/js/exam-builder.js:1140
+#: templates/admin/exam-results.php:454 assets/js/exam-builder.js:746
+#: assets/js/exam-builder.js:1098 assets/js/exam-builder.js:1141
 msgid "Type"
 msgstr "Tür"
 
@@ -7399,7 +7644,7 @@ msgid "%d to grade"
 msgstr "%d notlandırılacak"
 
 #. translators: %d: count
-#: templates/admin/exams.php:127 assets/js/exam-builder.js:1090
+#: templates/admin/exams.php:127 assets/js/exam-builder.js:1091
 msgid "Question bank"
 msgstr "Soru bankası"
 
@@ -7447,8 +7692,8 @@ msgid "pass %d%%"
 msgstr "geçme %%%d"
 
 #. translators: %s: points
-#: templates/admin/exams.php:199 assets/js/exam-builder.js:615
-#: assets/js/exam-builder.js:754
+#: templates/admin/exams.php:199 assets/js/exam-builder.js:616
+#: assets/js/exam-builder.js:755
 #, php-format
 msgid "%s pts"
 msgstr "%s puan"
@@ -7572,8 +7817,8 @@ msgstr "Bir eğitmen ekleyin"
 #: templates/admin/instructors.php:175 templates/admin/live.php:200
 #: assets/js/course-builder.js:502 assets/js/course-builder.js:523
 #: assets/js/course-builder.js:561 assets/js/course-builder.js:657
-#: assets/js/course-builder.js:758 assets/js/exam-builder.js:730
-#: assets/js/exam-builder.js:747 assets/js/exam-builder.js:1186
+#: assets/js/course-builder.js:758 assets/js/exam-builder.js:731
+#: assets/js/exam-builder.js:748 assets/js/exam-builder.js:1187
 msgid "Cancel"
 msgstr "İptal"
 
@@ -7789,9 +8034,9 @@ msgstr "Dersin içeriği"
 
 #: templates/admin/live.php:189 templates/dashboard/settings.php:30
 #: assets/js/course-builder.js:203 assets/js/course-builder.js:522
-#: assets/js/exam-builder.js:222 assets/js/exam-builder.js:223
-#: assets/js/exam-builder.js:227 assets/js/exam-builder.js:308
-#: assets/js/exam-builder.js:1185
+#: assets/js/exam-builder.js:223 assets/js/exam-builder.js:224
+#: assets/js/exam-builder.js:228 assets/js/exam-builder.js:309
+#: assets/js/exam-builder.js:1186
 msgid "optional"
 msgstr "isteğe bağlı"
 
@@ -7810,7 +8055,7 @@ msgstr[1] ""
 msgid "Keep as a draft (hidden from students)"
 msgstr "Taslak olarak tut (öğrencilerden gizli)"
 
-#: templates/admin/live.php:201 templates/admin/settings.php:231
+#: templates/admin/live.php:201 templates/admin/settings.php:238
 msgid "Save changes"
 msgstr "Değişiklikleri kaydet"
 
@@ -7984,7 +8229,7 @@ msgstr "Yanıtlanmamış"
 msgid "Every question is answered"
 msgstr "Tüm sorular yanıtlandı"
 
-#: templates/admin/qa.php:57 assets/js/exam-builder.js:616
+#: templates/admin/qa.php:57 assets/js/exam-builder.js:617
 msgid "No questions yet"
 msgstr "Henüz soru yok"
 
@@ -8049,7 +8294,7 @@ msgstr "Tarih aralığı"
 msgid "Custom"
 msgstr "Özel"
 
-#: templates/admin/reports.php:84 assets/js/exam-builder.js:706
+#: templates/admin/reports.php:84 assets/js/exam-builder.js:707
 msgid "Apply"
 msgstr "Uygula"
 
@@ -8225,11 +8470,31 @@ msgstr ""
 msgid "Settings tabs"
 msgstr "Ayar sekmeleri"
 
-#: templates/admin/settings.php:153
+#: templates/admin/settings.php:108
+msgid "Demo content import remove sample courses"
+msgstr "demo içerik içe aktar kaldır örnek kurslar"
+
+#: templates/admin/settings.php:109
+msgid ""
+"Sample courses, exams, instructors and pages to try the site with. Remove "
+"them in one click before you go live."
+msgstr ""
+"Siteyi denemek için örnek kurslar, sınavlar, eğitmenler ve sayfalar. Yayına "
+"almadan önce tek tıkla kaldırın."
+
+#: templates/admin/settings.php:110
+msgid "Review or remove"
+msgstr "İncele veya kaldır"
+
+#: templates/admin/settings.php:110
+msgid "Import or review"
+msgstr "İçe aktar veya incele"
+
+#: templates/admin/settings.php:160
 msgid "Paste key"
 msgstr "Anahtarı yapıştırın"
 
-#: templates/admin/settings.php:190
+#: templates/admin/settings.php:197
 msgid ""
 "Release the code from this site? Yalla LMS stops working here until it is "
 "activated again."
@@ -8237,19 +8502,19 @@ msgstr ""
 "Kod bu siteden serbest bırakılsın mı? Yalla LMS yeniden etkinleştirilene "
 "kadar burada çalışmaz."
 
-#: templates/admin/settings.php:193
+#: templates/admin/settings.php:200
 msgid "Send test code"
 msgstr "Test kodu gönder"
 
-#: templates/admin/settings.php:213
+#: templates/admin/settings.php:220
 msgid "Editing this list arrives with the next update."
 msgstr "Bu listeyi düzenleme özelliği bir sonraki güncellemeyle gelecek."
 
-#: templates/admin/settings.php:223
+#: templates/admin/settings.php:230
 msgid "Uploads arrive with the next update."
 msgstr "Yükleme özelliği bir sonraki güncellemeyle gelecek."
 
-#: templates/admin/settings.php:231
+#: templates/admin/settings.php:238
 msgid "Changes apply to the whole site as soon as you save."
 msgstr "Değişiklikler kaydettiğiniz anda tüm siteye uygulanır."
 
@@ -8803,7 +9068,7 @@ msgstr ""
 msgid "Or scan the QR code printed on the certificate."
 msgstr "Ya da sertifikanın üzerindeki QR kodunu tarayın."
 
-#: templates/certificate/page.php:180 assets/js/exam-builder.js:978
+#: templates/certificate/page.php:180 assets/js/exam-builder.js:979
 msgid "Copied"
 msgstr "Kopyalandı"
 
@@ -9148,7 +9413,7 @@ msgstr "Kurs satın alımlarınız ve faturaları burada görünür."
 msgid "Order"
 msgstr "Sipariş"
 
-#: templates/dashboard/orders.php:24 assets/js/exam-builder.js:615
+#: templates/dashboard/orders.php:24 assets/js/exam-builder.js:616
 msgid "Total"
 msgstr "Toplam"
 
@@ -9294,7 +9559,7 @@ msgstr "puan"
 msgid "point"
 msgstr "puan"
 
-#: templates/exam/page.php:94 assets/js/exam-builder.js:931
+#: templates/exam/page.php:94 assets/js/exam-builder.js:932
 msgid "Next question"
 msgstr "Sonraki soru"
 
@@ -9303,7 +9568,7 @@ msgstr "Sonraki soru"
 msgid "Finish exam"
 msgstr "Sınavı bitir"
 
-#: templates/exam/page.php:98 assets/js/exam-builder.js:853
+#: templates/exam/page.php:98 assets/js/exam-builder.js:854
 msgid "Mark for review"
 msgstr "İncelemek için işaretle"
 
@@ -9316,7 +9581,7 @@ msgid "Show hint"
 msgstr "İpucunu göster"
 
 #: templates/exam/page.php:101 assets/js/course-builder.js:797
-#: assets/js/course-builder.js:848 assets/js/exam-builder.js:382
+#: assets/js/course-builder.js:848 assets/js/exam-builder.js:383
 msgid "Saved"
 msgstr "Kaydedildi"
 
@@ -9337,8 +9602,8 @@ msgstr "En fazla %d seçin."
 #: templates/exam/page.php:106 assets/js/course-builder.js:318
 #: assets/js/course-builder.js:587 assets/js/course-builder.js:603
 #: assets/js/course-builder.js:718 assets/js/course-builder.js:791
-#: assets/js/exam-builder.js:375 assets/js/exam-builder.js:787
-#: assets/js/exam-builder.js:948
+#: assets/js/exam-builder.js:376 assets/js/exam-builder.js:788
+#: assets/js/exam-builder.js:949
 msgid "Saving…"
 msgstr "Kaydediliyor…"
 
@@ -9370,7 +9635,7 @@ msgstr "Toplam puan"
 
 #. translators: %d: minutes
 #: templates/exam/page.php:116 templates/exam/page.php:357
-#: assets/js/exam-builder.js:868
+#: assets/js/exam-builder.js:869
 msgid "Pass mark"
 msgstr "Geçme notu"
 
@@ -9381,7 +9646,7 @@ msgid "%1$d of %2$d"
 msgstr "%1$d / %2$d"
 
 #: templates/exam/page.php:120 templates/exam/page.php:376
-#: assets/js/exam-builder.js:869
+#: assets/js/exam-builder.js:870
 msgid "Negative marking"
 msgstr "Yanlış cevap cezası"
 
@@ -9443,11 +9708,11 @@ msgstr "Seçin…"
 msgid "Drag to reorder, or use the arrows."
 msgstr "Yeniden sıralamak için sürükleyin veya okları kullanın."
 
-#: templates/exam/page.php:138 assets/js/exam-builder.js:314
+#: templates/exam/page.php:138 assets/js/exam-builder.js:315
 msgid "Move up"
 msgstr "Yukarı taşı"
 
-#: templates/exam/page.php:139 assets/js/exam-builder.js:315
+#: templates/exam/page.php:139 assets/js/exam-builder.js:316
 msgid "Move down"
 msgstr "Aşağı taşı"
 
@@ -9475,7 +9740,7 @@ msgstr "Tam değil"
 msgid "Correct answer:"
 msgstr "Doğru cevap:"
 
-#: templates/exam/page.php:150 assets/js/exam-builder.js:233
+#: templates/exam/page.php:150 assets/js/exam-builder.js:234
 msgid "Required"
 msgstr "Zorunlu"
 
@@ -9573,8 +9838,8 @@ msgstr "Sertifika kazanıldı"
 msgid "Incorrect"
 msgstr "Yanlış"
 
-#: templates/exam/page.php:276 assets/js/exam-builder.js:872
-#: assets/js/exam-builder.js:873
+#: templates/exam/page.php:276 assets/js/exam-builder.js:873
+#: assets/js/exam-builder.js:874
 msgid "Answer review"
 msgstr "Cevap incelemesi"
 
@@ -9596,8 +9861,8 @@ msgstr "Kısmen doğru"
 
 #. translators: %d: number
 #. translators: %d: question number
-#: templates/exam/page.php:287 assets/js/exam-builder.js:658
-#: assets/js/exam-builder.js:700
+#: templates/exam/page.php:287 assets/js/exam-builder.js:659
+#: assets/js/exam-builder.js:701
 #, php-format
 msgid "Question %d"
 msgstr "Soru %d"
@@ -9647,7 +9912,7 @@ msgstr "Soru başına"
 #. translators: %d: minutes
 #. translators: 1: pass 2: total
 #: templates/exam/page.php:356 templates/learn/page.php:145
-#: assets/js/course-builder.js:815 assets/js/exam-builder.js:844
+#: assets/js/course-builder.js:815 assets/js/exam-builder.js:845
 msgid "Time limit"
 msgstr "Süre sınırı"
 
@@ -9877,8 +10142,8 @@ msgid_plural "%d weeks"
 msgstr[0] "%d hafta"
 msgstr[1] "%d hafta"
 
-#: templates/learn/page.php:155 assets/js/exam-builder.js:290
-#: assets/js/exam-builder.js:326
+#: templates/learn/page.php:155 assets/js/exam-builder.js:291
+#: assets/js/exam-builder.js:327
 msgid "No limit"
 msgstr "Sınır yok"
 
@@ -9939,20 +10204,20 @@ msgstr "şimdi"
 msgid "Free preview"
 msgstr "Ücretsiz önizleme"
 
-#: assets/js/course-builder.js:44 assets/js/exam-builder.js:569
+#: assets/js/course-builder.js:44 assets/js/exam-builder.js:570
 msgid "Unsaved changes"
 msgstr "Kaydedilmemiş değişiklikler"
 
 #: assets/js/course-builder.js:62 assets/js/course-builder.js:626
-#: assets/js/course-builder.js:691 assets/js/exam-builder.js:963
+#: assets/js/course-builder.js:691 assets/js/exam-builder.js:964
 msgid "Something went wrong. Try again."
 msgstr "Bir şeyler ters gitti. Tekrar deneyin."
 
-#: assets/js/course-builder.js:73 assets/js/exam-builder.js:67
+#: assets/js/course-builder.js:73 assets/js/exam-builder.js:68
 msgid "The media library could not load."
 msgstr "Ortam kitaplığı yüklenemedi."
 
-#: assets/js/course-builder.js:74 assets/js/exam-builder.js:68
+#: assets/js/course-builder.js:74 assets/js/exam-builder.js:69
 msgid "Use this"
 msgstr "Bunu kullan"
 
@@ -10008,7 +10273,7 @@ msgstr ""
 "kurs salt okunur."
 
 #. translators: %s: date
-#: assets/js/course-builder.js:124 assets/js/exam-builder.js:570
+#: assets/js/course-builder.js:124 assets/js/exam-builder.js:571
 msgid "saved %s"
 msgstr "%s kaydedildi"
 
@@ -10228,7 +10493,7 @@ msgid "Last updated %s"
 msgstr "Son güncelleme %s"
 
 #: assets/js/course-builder.js:221 assets/js/course-builder.js:225
-#: assets/js/exam-builder.js:891
+#: assets/js/exam-builder.js:892
 msgid "Schedule"
 msgstr "Zamanlama"
 
@@ -10263,12 +10528,12 @@ msgid "Featured Image"
 msgstr "Öne Çıkan Görsel"
 
 #: assets/js/course-builder.js:229 assets/js/course-builder.js:807
-#: assets/js/exam-builder.js:823
+#: assets/js/exam-builder.js:824
 msgid "Replace"
 msgstr "Değiştir"
 
 #: assets/js/course-builder.js:229 assets/js/course-builder.js:807
-#: assets/js/exam-builder.js:259
+#: assets/js/exam-builder.js:260
 msgid "Remove image"
 msgstr "Görseli kaldır"
 
@@ -10343,19 +10608,11 @@ msgstr "Bölümü sil"
 msgid "Drag items here, or add one below."
 msgstr "Öğeleri buraya sürükleyin veya aşağıdan ekleyin."
 
-#. translators: %d: count
-#: assets/js/course-builder.js:292 assets/js/course-builder.js:577
-#: assets/js/exam-builder.js:1133
-msgid "%d question"
-msgid_plural "%d questions"
-msgstr[0] "%d soru"
-msgstr[1] "%d soru"
-
 #: assets/js/course-builder.js:312
 msgid "%1$dh %2$dm"
 msgstr "%1$dsa %2$ddk"
 
-#: assets/js/course-builder.js:325 assets/js/exam-builder.js:798
+#: assets/js/course-builder.js:325 assets/js/exam-builder.js:799
 msgid "All changes saved"
 msgstr "Tüm değişiklikler kaydedildi"
 
@@ -10454,8 +10711,8 @@ msgstr "Kayıtlı öğrenciler için indirilebilir dosyalar; örneğin ders plan
 msgid "Add files"
 msgstr "Dosya ekle"
 
-#: assets/js/course-builder.js:409 assets/js/exam-builder.js:77
-#: assets/js/exam-builder.js:704
+#: assets/js/course-builder.js:409 assets/js/exam-builder.js:78
+#: assets/js/exam-builder.js:705
 msgid "Close"
 msgstr "Kapat"
 
@@ -10546,12 +10803,12 @@ msgid "e.g. Week 1 · Inside the cell"
 msgstr "ör. 1. Hafta · Hücrenin içi"
 
 #: assets/js/course-builder.js:523 assets/js/course-builder.js:657
-#: assets/js/course-builder.js:758 assets/js/exam-builder.js:1186
+#: assets/js/course-builder.js:758 assets/js/exam-builder.js:1187
 msgid "Save"
 msgstr "Kaydet"
 
 #: assets/js/course-builder.js:548 assets/js/course-builder.js:905
-#: assets/js/exam-builder.js:1038
+#: assets/js/exam-builder.js:1039
 msgid "Leave without saving your changes?"
 msgstr "Değişiklikleriniz kaydedilmeden çıkılsın mı?"
 
@@ -10756,7 +11013,7 @@ msgstr "Önce müfredata başka öğeler ekleyin."
 msgid "This course unlocks items in order."
 msgstr "Bu kurs öğeleri sırayla açar."
 
-#: assets/js/course-builder.js:754 assets/js/exam-builder.js:820
+#: assets/js/course-builder.js:754 assets/js/exam-builder.js:821
 msgid "Drafts are hidden from students."
 msgstr "Taslaklar öğrencilerden gizlenir."
 
@@ -10776,12 +11033,12 @@ msgstr "Ödev eklendi"
 msgid "Lesson added"
 msgstr "Ders eklendi"
 
-#: assets/js/course-builder.js:801 assets/js/exam-builder.js:388
-#: assets/js/exam-builder.js:1193
+#: assets/js/course-builder.js:801 assets/js/exam-builder.js:389
+#: assets/js/exam-builder.js:1194
 msgid "It couldn’t be saved."
 msgstr "Kaydedilemedi."
 
-#: assets/js/course-builder.js:808 assets/js/exam-builder.js:260
+#: assets/js/course-builder.js:808 assets/js/exam-builder.js:261
 msgid "Add image"
 msgstr "Görsel ekle"
 
@@ -10797,7 +11054,7 @@ msgstr "Toplam puan"
 msgid "Minimum pass points"
 msgstr "Minimum geçme puanı"
 
-#: assets/js/course-builder.js:815 assets/js/exam-builder.js:295
+#: assets/js/course-builder.js:815 assets/js/exam-builder.js:296
 msgid "None"
 msgstr "Yok"
 
@@ -10841,12 +11098,12 @@ msgstr "İncelemeye gönderildi"
 msgid "Saved as draft"
 msgstr "Taslak olarak kaydedildi"
 
-#: assets/js/course-builder.js:895 assets/js/exam-builder.js:454
-#: assets/js/exam-builder.js:1030
+#: assets/js/course-builder.js:895 assets/js/exam-builder.js:455
+#: assets/js/exam-builder.js:1031
 msgid "Link address"
 msgstr "Bağlantı adresi"
 
-#: assets/js/course-builder.js:896 assets/js/exam-builder.js:455
+#: assets/js/course-builder.js:896 assets/js/exam-builder.js:456
 msgid "Insert image"
 msgstr "Görsel ekle"
 
@@ -10882,7 +11139,7 @@ msgstr "“%s” silinsin mi?"
 msgid "Exam copied as a draft"
 msgstr "Sınav taslak olarak kopyalandı"
 
-#: assets/js/course-builder.js:983 assets/js/exam-builder.js:1219
+#: assets/js/course-builder.js:983 assets/js/exam-builder.js:1220
 msgid "Duplicated"
 msgstr "Çoğaltıldı"
 
@@ -10902,379 +11159,380 @@ msgstr ""
 "“%s” bu kurstan kaldırılsın mı? Canlı dersin kendisi korunur; Canlı Dersler "
 "bölümünde bulabilirsiniz."
 
-#: assets/js/course-builder.js:995
+#. translators: %s: item title
+#: assets/js/course-builder.js:996
 msgid "Delete “%s”? It moves to the trash."
 msgstr "“%s” silinsin mi? Çöp kutusuna taşınır."
 
-#: assets/js/exam-builder.js:54
+#: assets/js/exam-builder.js:55
 msgid "The site sent an unexpected answer. Try again."
 msgstr "Site beklenmeyen bir yanıt gönderdi. Tekrar deneyin."
 
-#: assets/js/exam-builder.js:199 assets/js/exam-builder.js:612
-#: assets/js/exam-builder.js:658 assets/js/exam-builder.js:1092
-#: assets/js/exam-builder.js:1157
+#: assets/js/exam-builder.js:200 assets/js/exam-builder.js:613
+#: assets/js/exam-builder.js:659 assets/js/exam-builder.js:1093
+#: assets/js/exam-builder.js:1158
 msgid "New question"
 msgstr "Yeni soru"
 
 #. translators: %d: number of exams
-#: assets/js/exam-builder.js:199
+#: assets/js/exam-builder.js:200
 msgid "Used in %d exams"
 msgstr "%d sınavda kullanılıyor"
 
-#: assets/js/exam-builder.js:200 assets/js/exam-builder.js:754
-#: assets/js/exam-builder.js:1122
+#: assets/js/exam-builder.js:201 assets/js/exam-builder.js:755
+#: assets/js/exam-builder.js:1123
 msgid "No category"
 msgstr "Kategori yok"
 
-#: assets/js/exam-builder.js:201
+#: assets/js/exam-builder.js:202
 msgid "Close the editor"
 msgstr "Düzenleyiciyi kapat"
 
-#: assets/js/exam-builder.js:203
+#: assets/js/exam-builder.js:204
 msgid "This question belongs to another instructor. Make a copy to change it."
 msgstr ""
 "Bu soru başka bir eğitmene ait. Değiştirmek için bir kopyasını oluşturun."
 
-#: assets/js/exam-builder.js:203
+#: assets/js/exam-builder.js:204
 msgid "Make a copy"
 msgstr "Kopya oluştur"
 
-#: assets/js/exam-builder.js:204
+#: assets/js/exam-builder.js:205
 msgid "Question type"
 msgstr "Soru türü"
 
-#: assets/js/exam-builder.js:211
+#: assets/js/exam-builder.js:212
 msgid "Blank"
 msgstr "Boşluk"
 
-#: assets/js/exam-builder.js:212
+#: assets/js/exam-builder.js:213
 msgid "A note shown between questions, for example “Part 2: reading”."
 msgstr "Sorular arasında gösterilen bir not; örneğin “2. Bölüm: okuma”."
 
-#: assets/js/exam-builder.js:212
+#: assets/js/exam-builder.js:213
 msgid "Write the sentence and press “Blank” where a word is missing."
 msgstr "Cümleyi yazın ve eksik kelimenin yerinde “Boşluk”a basın."
 
-#: assets/js/exam-builder.js:212
+#: assets/js/exam-builder.js:213
 msgid "Write the question…"
 msgstr "Soruyu yazın…"
 
-#: assets/js/exam-builder.js:218
+#: assets/js/exam-builder.js:219
 msgid "Scoring"
 msgstr "Puanlama"
 
-#: assets/js/exam-builder.js:218
+#: assets/js/exam-builder.js:219
 msgid "Partial credit"
 msgstr "Kısmi puan"
 
-#: assets/js/exam-builder.js:218
+#: assets/js/exam-builder.js:219
 msgid "All or nothing"
 msgstr "Ya hep ya hiç"
 
-#: assets/js/exam-builder.js:219
+#: assets/js/exam-builder.js:220
 msgid "Selections"
 msgstr "Seçimler"
 
-#: assets/js/exam-builder.js:219
+#: assets/js/exam-builder.js:220
 msgid "min"
 msgstr "min"
 
-#: assets/js/exam-builder.js:219
+#: assets/js/exam-builder.js:220
 msgid "Fewest choices"
 msgstr "En az seçim"
 
-#: assets/js/exam-builder.js:219
+#: assets/js/exam-builder.js:220
 msgid "max"
 msgstr "maks"
 
-#: assets/js/exam-builder.js:219
+#: assets/js/exam-builder.js:220
 msgid "Most choices"
 msgstr "En fazla seçim"
 
-#: assets/js/exam-builder.js:222
+#: assets/js/exam-builder.js:223
 msgid "Hint"
 msgstr "İpucu"
 
-#: assets/js/exam-builder.js:222
+#: assets/js/exam-builder.js:223
 msgid "Shown when the student asks for it"
 msgstr "Öğrenci istediğinde gösterilir"
 
-#: assets/js/exam-builder.js:223
+#: assets/js/exam-builder.js:224
 msgid "Tags"
 msgstr "Etiketler"
 
-#: assets/js/exam-builder.js:223
+#: assets/js/exam-builder.js:224
 msgid "e.g. cells, energy"
 msgstr "ör. hücreler, enerji"
 
-#: assets/js/exam-builder.js:225
+#: assets/js/exam-builder.js:226
 msgid "Explanation"
 msgstr "Açıklama"
 
-#: assets/js/exam-builder.js:225
+#: assets/js/exam-builder.js:226
 msgid "shown in the review"
 msgstr "incelemede gösterilir"
 
-#: assets/js/exam-builder.js:226
+#: assets/js/exam-builder.js:227
 msgid "More options"
 msgstr "Diğer seçenekler"
 
-#: assets/js/exam-builder.js:227
+#: assets/js/exam-builder.js:228
 msgid "Short title for lists"
 msgstr "Listeler için kısa başlık"
 
-#: assets/js/exam-builder.js:227
+#: assets/js/exam-builder.js:228
 msgid "Made from the question when empty"
 msgstr "Boş bırakılırsa sorudan oluşturulur"
 
-#: assets/js/exam-builder.js:228
+#: assets/js/exam-builder.js:229
 msgid "Message when right"
 msgstr "Doğru cevap mesajı"
 
-#: assets/js/exam-builder.js:229
+#: assets/js/exam-builder.js:230
 msgid "Message when wrong"
 msgstr "Yanlış cevap mesajı"
 
-#: assets/js/exam-builder.js:232 assets/js/exam-builder.js:848
+#: assets/js/exam-builder.js:233 assets/js/exam-builder.js:849
 msgid "Shuffle answers"
 msgstr "Cevapları karıştır"
 
-#: assets/js/exam-builder.js:234
+#: assets/js/exam-builder.js:235
 msgid "Student explanation"
 msgstr "Öğrenci açıklaması"
 
-#: assets/js/exam-builder.js:235
+#: assets/js/exam-builder.js:236
 msgid "No effect on score"
 msgstr "Puanı etkilemez"
 
-#: assets/js/exam-builder.js:239
+#: assets/js/exam-builder.js:240
 msgid "Save & new"
 msgstr "Kaydet ve yeni"
 
-#: assets/js/exam-builder.js:240
+#: assets/js/exam-builder.js:241
 msgid "Save & close"
 msgstr "Kaydet ve kapat"
 
-#: assets/js/exam-builder.js:241
+#: assets/js/exam-builder.js:242
 msgid "Save question"
 msgstr "Soruyu kaydet"
 
-#: assets/js/exam-builder.js:264
+#: assets/js/exam-builder.js:265
 msgid "Question image"
 msgstr "Soru görseli"
 
-#: assets/js/exam-builder.js:264
+#: assets/js/exam-builder.js:265
 msgid "Add an image to the question"
 msgstr "Soruya görsel ekleyin"
 
-#: assets/js/exam-builder.js:271
+#: assets/js/exam-builder.js:272
 msgid "Answers — tick every correct answer · points per answer optional"
 msgstr ""
 "Cevaplar — tüm doğru cevapları işaretleyin · cevap başına puan isteğe bağlı"
 
-#: assets/js/exam-builder.js:271
+#: assets/js/exam-builder.js:272
 msgid "Answers — tick the correct answer · points per answer optional"
 msgstr "Cevaplar — doğru cevabı işaretleyin · cevap başına puan isteğe bağlı"
 
 #. translators: %d: answer number
-#: assets/js/exam-builder.js:275
+#: assets/js/exam-builder.js:276
 msgid "Answer %d"
 msgstr "Cevap %d"
 
-#: assets/js/exam-builder.js:276 assets/js/exam-builder.js:355
+#: assets/js/exam-builder.js:277 assets/js/exam-builder.js:356
 msgid "pts"
 msgstr "puan"
 
-#: assets/js/exam-builder.js:276
+#: assets/js/exam-builder.js:277
 msgid "Points for this answer"
 msgstr "Bu cevabın puanı"
 
-#: assets/js/exam-builder.js:278
+#: assets/js/exam-builder.js:279
 msgid "Remove answer"
 msgstr "Cevabı kaldır"
 
-#: assets/js/exam-builder.js:280
+#: assets/js/exam-builder.js:281
 msgid "Add answer"
 msgstr "Cevap ekle"
 
-#: assets/js/exam-builder.js:281
+#: assets/js/exam-builder.js:282
 msgid "Show as"
 msgstr "Görünüm"
 
-#: assets/js/exam-builder.js:281
+#: assets/js/exam-builder.js:282
 msgid "List"
 msgstr "Liste"
 
-#: assets/js/exam-builder.js:281
+#: assets/js/exam-builder.js:282
 msgid "Grid"
 msgstr "Izgara"
 
-#: assets/js/exam-builder.js:287
+#: assets/js/exam-builder.js:288
 msgid "Accepted answers — one per line"
 msgstr "Kabul edilen cevaplar — her satıra bir tane"
 
-#: assets/js/exam-builder.js:288
+#: assets/js/exam-builder.js:289
 msgid "Leave empty to grade it by hand"
 msgstr "Elle notlandırmak için boş bırakın"
 
-#: assets/js/exam-builder.js:288
+#: assets/js/exam-builder.js:289
 msgid "e.g. cell membrane"
 msgstr "ör. hücre zarı"
 
-#: assets/js/exam-builder.js:289
+#: assets/js/exam-builder.js:290
 msgid "With no accepted answers, this question waits for you to grade it."
 msgstr "Kabul edilen cevap yoksa bu soru sizin notlandırmanızı bekler."
 
-#: assets/js/exam-builder.js:290
+#: assets/js/exam-builder.js:291
 msgid "Maximum length"
 msgstr "Maksimum uzunluk"
 
-#: assets/js/exam-builder.js:291
+#: assets/js/exam-builder.js:292
 msgid "Counted in"
 msgstr "Sayım birimi"
 
-#: assets/js/exam-builder.js:291
+#: assets/js/exam-builder.js:292
 msgid "Characters"
 msgstr "Karakter"
 
-#: assets/js/exam-builder.js:291
+#: assets/js/exam-builder.js:292
 msgid "Words"
 msgstr "Kelime"
 
-#: assets/js/exam-builder.js:292
+#: assets/js/exam-builder.js:293
 msgid "Match capital letters"
 msgstr "Büyük harfleri eşleştir"
 
-#: assets/js/exam-builder.js:295
+#: assets/js/exam-builder.js:296
 msgid "Correct number"
 msgstr "Doğru sayı"
 
-#: assets/js/exam-builder.js:295
+#: assets/js/exam-builder.js:296
 msgid "Allowed difference"
 msgstr "İzin verilen fark"
 
-#: assets/js/exam-builder.js:295
+#: assets/js/exam-builder.js:296
 msgid "Lowest allowed"
 msgstr "İzin verilen en düşük"
 
-#: assets/js/exam-builder.js:295
+#: assets/js/exam-builder.js:296
 msgid "Highest allowed"
 msgstr "İzin verilen en yüksek"
 
-#: assets/js/exam-builder.js:298
+#: assets/js/exam-builder.js:299
 msgid "Correct date"
 msgstr "Doğru tarih"
 
-#: assets/js/exam-builder.js:302
+#: assets/js/exam-builder.js:303
 msgid "Pairs — students match each left item to its right item"
 msgstr ""
 "Eşleşmeler — öğrenciler soldaki her öğeyi sağdaki karşılığıyla eşleştirir"
 
-#: assets/js/exam-builder.js:304
+#: assets/js/exam-builder.js:305
 msgid "Left item"
 msgstr "Sol öğe"
 
-#: assets/js/exam-builder.js:305
+#: assets/js/exam-builder.js:306
 msgid "Matching right item"
 msgstr "Eşleşen sağ öğe"
 
-#: assets/js/exam-builder.js:306
+#: assets/js/exam-builder.js:307
 msgid "Remove pair"
 msgstr "Eşleşmeyi kaldır"
 
-#: assets/js/exam-builder.js:307
+#: assets/js/exam-builder.js:308
 msgid "Add pair"
 msgstr "Eşleşme ekle"
 
-#: assets/js/exam-builder.js:308
+#: assets/js/exam-builder.js:309
 msgid "Extra wrong options on the right — one per line"
 msgstr "Sağ tarafta ek yanlış seçenekler — her satıra bir tane"
 
-#: assets/js/exam-builder.js:311
+#: assets/js/exam-builder.js:312
 msgid "Items in the correct order — students see them shuffled"
 msgstr "Doğru sıradaki öğeler — öğrenciler karışık görür"
 
 #. translators: %d: position
-#: assets/js/exam-builder.js:313
+#: assets/js/exam-builder.js:314
 msgid "Item %d"
 msgstr "Öğe %d"
 
-#: assets/js/exam-builder.js:316
+#: assets/js/exam-builder.js:317
 msgid "Remove item"
 msgstr "Öğeyi kaldır"
 
-#: assets/js/exam-builder.js:317
+#: assets/js/exam-builder.js:318
 msgid "Add item"
 msgstr "Öğe ekle"
 
-#: assets/js/exam-builder.js:321
+#: assets/js/exam-builder.js:322
 msgid "Allowed file types"
 msgstr "İzin verilen dosya türleri"
 
-#: assets/js/exam-builder.js:322
+#: assets/js/exam-builder.js:323
 msgid "Largest file (MB)"
 msgstr "En büyük dosya (MB)"
 
-#: assets/js/exam-builder.js:323
+#: assets/js/exam-builder.js:324
 msgid "Uploaded files are protected and wait for you to grade them."
 msgstr "Yüklenen dosyalar korunur ve sizin notlandırmanızı bekler."
 
-#: assets/js/exam-builder.js:326
+#: assets/js/exam-builder.js:327
 msgid "Fewest words"
 msgstr "En az kelime"
 
-#: assets/js/exam-builder.js:326
+#: assets/js/exam-builder.js:327
 msgid "No minimum"
 msgstr "Alt sınır yok"
 
-#: assets/js/exam-builder.js:326
+#: assets/js/exam-builder.js:327
 msgid "Most words"
 msgstr "En fazla kelime"
 
-#: assets/js/exam-builder.js:327
+#: assets/js/exam-builder.js:328
 msgid ""
 "Essays wait for you to grade them. The student is emailed when you finish."
 msgstr ""
 "Kompozisyonlar sizin notlandırmanızı bekler. Bitirdiğinizde öğrenciye e-"
 "posta gönderilir."
 
-#: assets/js/exam-builder.js:330
+#: assets/js/exam-builder.js:331
 msgid "Scale"
 msgstr "Ölçek"
 
-#: assets/js/exam-builder.js:331
+#: assets/js/exam-builder.js:332
 msgid "Stars"
 msgstr "Yıldız"
 
-#: assets/js/exam-builder.js:331
+#: assets/js/exam-builder.js:332
 msgid "Numbers"
 msgstr "Sayı"
 
-#: assets/js/exam-builder.js:332
+#: assets/js/exam-builder.js:333
 msgid "Low end label"
 msgstr "Alt uç etiketi"
 
-#: assets/js/exam-builder.js:332
+#: assets/js/exam-builder.js:333
 msgid "e.g. Very easy"
 msgstr "ör. Çok kolay"
 
-#: assets/js/exam-builder.js:333
+#: assets/js/exam-builder.js:334
 msgid "High end label"
 msgstr "Üst uç etiketi"
 
-#: assets/js/exam-builder.js:333
+#: assets/js/exam-builder.js:334
 msgid "e.g. Very hard"
 msgstr "ör. Çok zor"
 
-#: assets/js/exam-builder.js:334
+#: assets/js/exam-builder.js:335
 msgid "Ratings are a survey: they never change the score."
 msgstr "Derecelendirmeler bir ankettir: puanı asla değiştirmez."
 
-#: assets/js/exam-builder.js:336
+#: assets/js/exam-builder.js:337
 msgid "Info banners have no answer and aren’t numbered."
 msgstr "Bilgi kutularının cevabı yoktur ve numaralandırılmaz."
 
-#: assets/js/exam-builder.js:347
+#: assets/js/exam-builder.js:348
 msgid ""
 "No blanks yet. Put the cursor where a word is missing and press “Blank”. "
 "Each blank shows here so you can give its answer."
@@ -11282,150 +11540,150 @@ msgstr ""
 "Henüz boşluk yok. İmleci eksik kelimenin yerine koyup “Boşluk”a basın. Her "
 "boşluk burada görünür, böylece cevabını girebilirsiniz."
 
-#: assets/js/exam-builder.js:348
+#: assets/js/exam-builder.js:349
 msgid "Blanks — the right option and the wrong ones"
 msgstr "Boşluklar — doğru seçenek ve yanlış seçenekler"
 
-#: assets/js/exam-builder.js:348
+#: assets/js/exam-builder.js:349
 msgid "Blanks — accepted answers, one per line"
 msgstr "Boşluklar — kabul edilen cevaplar, her satıra bir tane"
 
-#: assets/js/exam-builder.js:351
+#: assets/js/exam-builder.js:352
 msgid "Right option"
 msgstr "Doğru seçenek"
 
-#: assets/js/exam-builder.js:352
+#: assets/js/exam-builder.js:353
 msgid "Wrong options, separated by commas"
 msgstr "Virgülle ayrılmış yanlış seçenekler"
 
-#: assets/js/exam-builder.js:352
+#: assets/js/exam-builder.js:353
 msgid "Wrong options"
 msgstr "Yanlış seçenekler"
 
-#: assets/js/exam-builder.js:353
+#: assets/js/exam-builder.js:354
 msgid "Accepted answers"
 msgstr "Kabul edilen cevaplar"
 
-#: assets/js/exam-builder.js:354
+#: assets/js/exam-builder.js:355
 msgid "Hint in the box"
 msgstr "Kutudaki ipucu"
 
-#: assets/js/exam-builder.js:355
+#: assets/js/exam-builder.js:356
 msgid "Points for this blank"
 msgstr "Bu boşluğun puanı"
 
-#: assets/js/exam-builder.js:359
+#: assets/js/exam-builder.js:360
 msgid "Not saved yet"
 msgstr "Henüz kaydedilmedi"
 
-#: assets/js/exam-builder.js:491
+#: assets/js/exam-builder.js:492
 msgid "Choose an image"
 msgstr "Bir görsel seçin"
 
-#: assets/js/exam-builder.js:528
+#: assets/js/exam-builder.js:529
 msgid "Styles"
 msgstr "Stiller"
 
-#: assets/js/exam-builder.js:529
+#: assets/js/exam-builder.js:530
 msgid "Limitations"
 msgstr "Sınırlamalar"
 
-#: assets/js/exam-builder.js:530
+#: assets/js/exam-builder.js:531
 msgid "User data"
 msgstr "Kullanıcı verileri"
 
-#: assets/js/exam-builder.js:530
+#: assets/js/exam-builder.js:531
 msgid "Email & certificate"
 msgstr "E-posta ve sertifika"
 
 #. translators: %s: course
-#: assets/js/exam-builder.js:549
+#: assets/js/exam-builder.js:550
 msgid "Exam · %s"
 msgstr "Sınav · %s"
 
-#: assets/js/exam-builder.js:550
+#: assets/js/exam-builder.js:551
 msgid "Copy the shortcode"
 msgstr "Kısa kodu kopyala"
 
-#: assets/js/exam-builder.js:554
+#: assets/js/exam-builder.js:555
 msgid "New exams start with these settings"
 msgstr "Yeni sınavlar bu ayarlarla başlar"
 
-#: assets/js/exam-builder.js:554
+#: assets/js/exam-builder.js:555
 msgid "Save as default"
 msgstr "Varsayılan olarak kaydet"
 
-#: assets/js/exam-builder.js:555
+#: assets/js/exam-builder.js:556
 msgid "Save exam"
 msgstr "Sınavı kaydet"
 
-#: assets/js/exam-builder.js:558
+#: assets/js/exam-builder.js:559
 msgid "Exam settings"
 msgstr "Sınav ayarları"
 
-#: assets/js/exam-builder.js:562
+#: assets/js/exam-builder.js:563
 msgid ""
 "Your Yallapp plan has ended, so this exam is read-only until you renew it."
 msgstr ""
 "Yallapp planınızın süresi doldu, bu nedenle planınızı yenileyene kadar bu "
 "sınav salt okunur."
 
-#: assets/js/exam-builder.js:583 assets/js/exam-builder.js:1049
-#: assets/js/exam-builder.js:1053
+#: assets/js/exam-builder.js:584 assets/js/exam-builder.js:1050
+#: assets/js/exam-builder.js:1054
 msgid "Leave this question without saving it?"
 msgstr "Bu soru kaydedilmeden çıkılsın mı?"
 
 #. translators: %d: count
-#: assets/js/exam-builder.js:598
+#: assets/js/exam-builder.js:599
 msgid "%d random question from"
 msgid_plural "%d random questions from"
 msgstr[0] "Şu kaynaktan %d rastgele soru:"
 msgstr[1] "Şu kaynaktan %d rastgele soru:"
 
 #. translators: %d: questions in the pool
-#: assets/js/exam-builder.js:598
+#: assets/js/exam-builder.js:599
 msgid "pool of %d"
 msgstr "%d soruluk havuz"
 
-#: assets/js/exam-builder.js:599
+#: assets/js/exam-builder.js:600
 msgid "The category has fewer questions than this pool draws."
 msgstr "Kategoride bu havuzun çektiğinden daha az soru var."
 
-#: assets/js/exam-builder.js:599
+#: assets/js/exam-builder.js:600
 msgid "Too few"
 msgstr "Çok az"
 
-#: assets/js/exam-builder.js:600
+#: assets/js/exam-builder.js:601
 msgid "Pool"
 msgstr "Havuz"
 
-#: assets/js/exam-builder.js:601 assets/js/exam-builder.js:608
+#: assets/js/exam-builder.js:602 assets/js/exam-builder.js:609
 msgid "Remove from the exam"
 msgstr "Sınavdan kaldır"
 
-#: assets/js/exam-builder.js:606 assets/js/exam-builder.js:754
-#: assets/js/exam-builder.js:1142
+#: assets/js/exam-builder.js:607 assets/js/exam-builder.js:755
+#: assets/js/exam-builder.js:1143
 msgid "Untitled question"
 msgstr "Adsız soru"
 
-#: assets/js/exam-builder.js:606
+#: assets/js/exam-builder.js:607
 msgid "Draft — not served"
 msgstr "Taslak — sunulmuyor"
 
-#: assets/js/exam-builder.js:607
+#: assets/js/exam-builder.js:608
 msgid "manual"
 msgstr "elle"
 
-#: assets/js/exam-builder.js:613
+#: assets/js/exam-builder.js:614
 msgid "From bank"
 msgstr "Bankadan"
 
-#: assets/js/exam-builder.js:614 assets/js/exam-builder.js:704
-#: assets/js/exam-builder.js:729
+#: assets/js/exam-builder.js:615 assets/js/exam-builder.js:705
+#: assets/js/exam-builder.js:730
 msgid "Random pool"
 msgstr "Rastgele havuz"
 
-#: assets/js/exam-builder.js:616
+#: assets/js/exam-builder.js:617
 msgid ""
 "Write new questions, pick some from the bank, or draw a random set from a "
 "category each time a student starts."
@@ -11433,654 +11691,654 @@ msgstr ""
 "Yeni sorular yazın, bankadan seçin veya her öğrenci başladığında bir "
 "kategoriden rastgele bir set çekin."
 
-#: assets/js/exam-builder.js:623
+#: assets/js/exam-builder.js:624
 msgid "Add a question"
 msgstr "Soru ekleyin"
 
-#: assets/js/exam-builder.js:623
+#: assets/js/exam-builder.js:624
 msgid "Pick a type to start, or choose a question on the left to edit it."
 msgstr ""
 "Başlamak için bir tür seçin veya düzenlemek için soldaki bir soruyu seçin."
 
-#: assets/js/exam-builder.js:653 assets/js/exam-builder.js:1175
+#: assets/js/exam-builder.js:654 assets/js/exam-builder.js:1176
 msgid "This question couldn’t load."
 msgstr "Bu soru yüklenemedi."
 
-#: assets/js/exam-builder.js:661 assets/js/exam-builder.js:1170
+#: assets/js/exam-builder.js:662 assets/js/exam-builder.js:1171
 msgid "Close without saving this question?"
 msgstr "Bu soru kaydedilmeden kapatılsın mı?"
 
-#: assets/js/exam-builder.js:666 assets/js/exam-builder.js:1159
+#: assets/js/exam-builder.js:667 assets/js/exam-builder.js:1160
 msgid "Copied. You’re editing your copy now."
 msgstr "Kopyalandı. Şu anda kendi kopyanızı düzenliyorsunuz."
 
-#: assets/js/exam-builder.js:675
+#: assets/js/exam-builder.js:676
 msgid "Question added"
 msgstr "Soru eklendi"
 
-#: assets/js/exam-builder.js:675 assets/js/exam-builder.js:1161
+#: assets/js/exam-builder.js:676 assets/js/exam-builder.js:1162
 msgid "Question saved"
 msgstr "Soru kaydedildi"
 
-#: assets/js/exam-builder.js:704
+#: assets/js/exam-builder.js:705
 msgid "Each student gets a different random set."
 msgstr "Her öğrenci farklı bir rastgele set alır."
 
-#: assets/js/exam-builder.js:706
+#: assets/js/exam-builder.js:707
 msgid "Remove pool"
 msgstr "Havuzu kaldır"
 
-#: assets/js/exam-builder.js:712
+#: assets/js/exam-builder.js:713
 msgid "Pool updated"
 msgstr "Havuz güncellendi"
 
-#: assets/js/exam-builder.js:717
+#: assets/js/exam-builder.js:718
 msgid "Draw from"
 msgstr "Çekileceği kategori"
 
-#: assets/js/exam-builder.js:717
+#: assets/js/exam-builder.js:718
 msgid "Sub-categories are included. Drafts and info banners are left out."
 msgstr "Alt kategoriler dahildir. Taslaklar ve bilgi kutuları hariç tutulur."
 
-#: assets/js/exam-builder.js:718
+#: assets/js/exam-builder.js:719
 msgid "Questions to draw"
 msgstr "Çekilecek soru sayısı"
 
-#: assets/js/exam-builder.js:719
+#: assets/js/exam-builder.js:720
 msgid "Points for each"
 msgstr "Her birinin puanı"
 
-#: assets/js/exam-builder.js:719
+#: assets/js/exam-builder.js:720
 msgid "1 point"
 msgstr "1 puan"
 
-#: assets/js/exam-builder.js:729
+#: assets/js/exam-builder.js:730
 msgid ""
 "Each time a student starts, this many questions are drawn at random from the "
 "category."
 msgstr "Her öğrenci başladığında kategoriden bu kadar soru rastgele çekilir."
 
-#: assets/js/exam-builder.js:730
+#: assets/js/exam-builder.js:731
 msgid "Add pool"
 msgstr "Havuz ekle"
 
-#: assets/js/exam-builder.js:742
+#: assets/js/exam-builder.js:743
 msgid "Add from the question bank"
 msgstr "Soru bankasından ekle"
 
-#: assets/js/exam-builder.js:743 assets/js/exam-builder.js:1096
+#: assets/js/exam-builder.js:744 assets/js/exam-builder.js:1097
 msgid "Search questions"
 msgstr "Sorularda ara"
 
-#: assets/js/exam-builder.js:745 assets/js/exam-builder.js:1097
+#: assets/js/exam-builder.js:746 assets/js/exam-builder.js:1098
 msgid "All types"
 msgstr "Tüm türler"
 
-#: assets/js/exam-builder.js:747 assets/js/exam-builder.js:758
+#: assets/js/exam-builder.js:748 assets/js/exam-builder.js:759
 msgid "Add questions"
 msgstr "Soru ekle"
 
 #. translators: 1: shown 2: total
-#: assets/js/exam-builder.js:755
+#: assets/js/exam-builder.js:756
 msgid "Showing %1$d of %2$d. Search to narrow it down."
 msgstr "%2$d sorudan %1$d tanesi gösteriliyor. Daraltmak için arayın."
 
-#: assets/js/exam-builder.js:755
+#: assets/js/exam-builder.js:756
 msgid "Nothing found"
 msgstr "Hiçbir şey bulunamadı"
 
-#: assets/js/exam-builder.js:755
+#: assets/js/exam-builder.js:756
 msgid "Questions already in this exam aren’t listed."
 msgstr "Bu sınavda zaten bulunan sorular listelenmez."
 
-#: assets/js/exam-builder.js:756 assets/js/exam-builder.js:1135
+#: assets/js/exam-builder.js:757 assets/js/exam-builder.js:1136
 msgid "The bank couldn’t load."
 msgstr "Banka yüklenemedi."
 
 #. translators: %d: count
-#: assets/js/exam-builder.js:758
+#: assets/js/exam-builder.js:759
 msgid "Add %d question"
 msgid_plural "Add %d questions"
 msgstr[0] "%d soru ekle"
 msgstr[1] "%d soru ekle"
 
 #. translators: %d: count
-#: assets/js/exam-builder.js:775
+#: assets/js/exam-builder.js:776
 msgid "%d question added"
 msgid_plural "%d questions added"
 msgstr[0] "%d soru eklendi"
 msgstr[1] "%d soru eklendi"
 
-#: assets/js/exam-builder.js:800
+#: assets/js/exam-builder.js:801
 msgid "The question list couldn’t be saved."
 msgstr "Soru listesi kaydedilemedi."
 
-#: assets/js/exam-builder.js:817
+#: assets/js/exam-builder.js:818
 msgid "Basics"
 msgstr "Temel bilgiler"
 
-#: assets/js/exam-builder.js:818
+#: assets/js/exam-builder.js:819
 msgid "Exam title"
 msgstr "Sınav başlığı"
 
-#: assets/js/exam-builder.js:819
+#: assets/js/exam-builder.js:820
 msgid "shown on the start page"
 msgstr "başlangıç sayfasında gösterilir"
 
-#: assets/js/exam-builder.js:819
+#: assets/js/exam-builder.js:820
 msgid "What the exam covers, the rules, what to bring…"
 msgstr "Sınavın kapsamı, kurallar, yanınızda olması gerekenler…"
 
-#: assets/js/exam-builder.js:821
+#: assets/js/exam-builder.js:822
 msgid "Start page"
 msgstr "Başlangıç sayfası"
 
-#: assets/js/exam-builder.js:821
+#: assets/js/exam-builder.js:822
 msgid ""
 "Show the rules, the time and the attempts left before the student starts."
 msgstr ""
 "Öğrenci başlamadan önce kuralları, süreyi ve kalan deneme haklarını gösterin."
 
-#: assets/js/exam-builder.js:822 assets/js/exam-builder.js:1062
+#: assets/js/exam-builder.js:823 assets/js/exam-builder.js:1063
 msgid "Cover image"
 msgstr "Kapak görseli"
 
-#: assets/js/exam-builder.js:822
+#: assets/js/exam-builder.js:823
 msgid "Shown on the start page and in course lists."
 msgstr "Başlangıç sayfasında ve kurs listelerinde gösterilir."
 
-#: assets/js/exam-builder.js:823
+#: assets/js/exam-builder.js:824
 msgid "Add a cover image"
 msgstr "Kapak görseli ekle"
 
-#: assets/js/exam-builder.js:824
+#: assets/js/exam-builder.js:825
 msgid "Where students find it"
 msgstr "Öğrenciler nerede bulur"
 
-#: assets/js/exam-builder.js:825
+#: assets/js/exam-builder.js:826
 msgid "Not in a course yet. Add it from a course’s curriculum."
 msgstr "Henüz bir kursta değil. Bir kursun müfredatından ekleyin."
 
-#: assets/js/exam-builder.js:825
+#: assets/js/exam-builder.js:826
 msgid "Open curriculum"
 msgstr "Müfredatı aç"
 
-#: assets/js/exam-builder.js:826
+#: assets/js/exam-builder.js:827
 msgid "Link"
 msgstr "Bağlantı"
 
-#: assets/js/exam-builder.js:826
+#: assets/js/exam-builder.js:827
 msgid "Copy"
 msgstr "Kopyala"
 
-#: assets/js/exam-builder.js:827
+#: assets/js/exam-builder.js:828
 msgid "Put the exam on any page or post."
 msgstr "Sınavı herhangi bir sayfaya veya yazıya ekleyin."
 
-#: assets/js/exam-builder.js:828
+#: assets/js/exam-builder.js:829
 msgid "Opens after (days)"
 msgstr "Açılma süresi (gün)"
 
-#: assets/js/exam-builder.js:828
+#: assets/js/exam-builder.js:829
 msgid "Used when the course releases content by days after enrolment."
 msgstr "Kurs içeriği kayıttan sonraki günlere göre açtığında kullanılır."
 
-#: assets/js/exam-builder.js:829
+#: assets/js/exam-builder.js:830
 msgid "Opens on"
 msgstr "Açılış tarihi"
 
-#: assets/js/exam-builder.js:829
+#: assets/js/exam-builder.js:830
 msgid "Used when the course releases content by date."
 msgstr "Kurs içeriği tarihe göre açtığında kullanılır."
 
-#: assets/js/exam-builder.js:833
+#: assets/js/exam-builder.js:834
 msgid "Look of the exam page"
 msgstr "Sınav sayfasının görünümü"
 
-#: assets/js/exam-builder.js:833
+#: assets/js/exam-builder.js:834
 msgid "These apply to this exam only. The rest comes from your site design."
 msgstr ""
 "Bunlar yalnızca bu sınav için geçerlidir. Gerisi site tasarımınızdan gelir."
 
-#: assets/js/exam-builder.js:834
+#: assets/js/exam-builder.js:835
 msgid "Accent colour"
 msgstr "Vurgu rengi"
 
-#: assets/js/exam-builder.js:834
+#: assets/js/exam-builder.js:835
 msgid "Buttons, the progress bar and selected answers."
 msgstr "Düğmeler, ilerleme çubuğu ve seçilen cevaplar."
 
-#: assets/js/exam-builder.js:834
+#: assets/js/exam-builder.js:835
 msgid "Uses your site’s brand colour."
 msgstr "Sitenizin marka rengini kullanır."
 
-#: assets/js/exam-builder.js:834
+#: assets/js/exam-builder.js:835
 msgid "Accent colour code"
 msgstr "Vurgu rengi kodu"
 
-#: assets/js/exam-builder.js:834
+#: assets/js/exam-builder.js:835
 msgid "Use site colour"
 msgstr "Site rengini kullan"
 
-#: assets/js/exam-builder.js:836
+#: assets/js/exam-builder.js:837
 msgid "Page width"
 msgstr "Sayfa genişliği"
 
-#: assets/js/exam-builder.js:836
+#: assets/js/exam-builder.js:837
 msgid "How wide the questions run on large screens."
 msgstr "Soruların büyük ekranlarda ne kadar geniş görüneceği."
 
-#: assets/js/exam-builder.js:836
+#: assets/js/exam-builder.js:837
 msgid "Narrow"
 msgstr "Dar"
 
-#: assets/js/exam-builder.js:836
+#: assets/js/exam-builder.js:837
 msgid "Normal"
 msgstr "Normal"
 
-#: assets/js/exam-builder.js:836
+#: assets/js/exam-builder.js:837
 msgid "Wide"
 msgstr "Geniş"
 
-#: assets/js/exam-builder.js:837
+#: assets/js/exam-builder.js:838
 msgid "Progress bar"
 msgstr "İlerleme çubuğu"
 
-#: assets/js/exam-builder.js:837
+#: assets/js/exam-builder.js:838
 msgid "A thin bar under the top bar that fills as questions are answered."
 msgstr "Üst çubuğun altında, sorular cevaplandıkça dolan ince bir çubuk."
 
-#: assets/js/exam-builder.js:842
+#: assets/js/exam-builder.js:843
 msgid "Timer"
 msgstr "Zamanlayıcı"
 
-#: assets/js/exam-builder.js:843
+#: assets/js/exam-builder.js:844
 msgid "Time limit for"
 msgstr "Süre sınırı:"
 
-#: assets/js/exam-builder.js:843
+#: assets/js/exam-builder.js:844
 msgid "The whole exam"
 msgstr "Sınavın tamamı"
 
-#: assets/js/exam-builder.js:843
+#: assets/js/exam-builder.js:844
 msgid "Each question"
 msgstr "Her soru"
 
-#: assets/js/exam-builder.js:844
+#: assets/js/exam-builder.js:845
 msgid "Seconds per question"
 msgstr "Soru başına saniye"
 
-#: assets/js/exam-builder.js:844
+#: assets/js/exam-builder.js:845
 msgid "The exam’s total time is this times the number of questions."
 msgstr "Sınavın toplam süresi, bu değerin soru sayısıyla çarpımıdır."
 
-#: assets/js/exam-builder.js:844
+#: assets/js/exam-builder.js:845
 msgid "0 means no time limit."
 msgstr "0, süre sınırı yok demektir."
 
-#: assets/js/exam-builder.js:845
+#: assets/js/exam-builder.js:846
 msgid "When time runs out"
 msgstr "Süre dolduğunda"
 
-#: assets/js/exam-builder.js:845
+#: assets/js/exam-builder.js:846
 msgid "Submit the answers"
 msgstr "Cevapları gönder"
 
-#: assets/js/exam-builder.js:845
+#: assets/js/exam-builder.js:846
 msgid "End with no score"
 msgstr "Puansız bitir"
 
-#: assets/js/exam-builder.js:847
+#: assets/js/exam-builder.js:848
 msgid "Shuffle questions"
 msgstr "Soruları karıştır"
 
-#: assets/js/exam-builder.js:847
+#: assets/js/exam-builder.js:848
 msgid "Each student sees the questions in a different order."
 msgstr "Her öğrenci soruları farklı bir sırayla görür."
 
-#: assets/js/exam-builder.js:848
+#: assets/js/exam-builder.js:849
 msgid "Answer order changes for every attempt (choice questions)."
 msgstr "Cevap sırası her denemede değişir (seçmeli sorular)."
 
-#: assets/js/exam-builder.js:849
+#: assets/js/exam-builder.js:850
 msgid "Questions per page"
 msgstr "Sayfa başına soru"
 
-#: assets/js/exam-builder.js:849
+#: assets/js/exam-builder.js:850
 msgid "One at a time"
 msgstr "Her seferinde bir soru"
 
-#: assets/js/exam-builder.js:849
+#: assets/js/exam-builder.js:850
 msgid "All on one page"
 msgstr "Hepsi tek sayfada"
 
-#: assets/js/exam-builder.js:849
+#: assets/js/exam-builder.js:850
 msgid "Groups of"
 msgstr "Grup boyutu"
 
-#: assets/js/exam-builder.js:850
+#: assets/js/exam-builder.js:851
 msgid "Moving around"
 msgstr "Gezinme"
 
-#: assets/js/exam-builder.js:851
+#: assets/js/exam-builder.js:852
 msgid "Allow going back"
 msgstr "Geri dönmeye izin ver"
 
-#: assets/js/exam-builder.js:851
+#: assets/js/exam-builder.js:852
 msgid "Students can return to earlier questions."
 msgstr "Öğrenciler önceki sorulara dönebilir."
 
-#: assets/js/exam-builder.js:852
+#: assets/js/exam-builder.js:853
 msgid "Question map"
 msgstr "Soru haritası"
 
-#: assets/js/exam-builder.js:852
+#: assets/js/exam-builder.js:853
 msgid "A grid of question numbers showing answered and marked ones."
 msgstr "Cevaplanan ve işaretlenen soruları gösteren bir soru numarası tablosu."
 
-#: assets/js/exam-builder.js:853
+#: assets/js/exam-builder.js:854
 msgid "Students can flag questions to come back to."
 msgstr "Öğrenciler geri dönmek için soruları işaretleyebilir."
 
-#: assets/js/exam-builder.js:854
+#: assets/js/exam-builder.js:855
 msgid "Finish early"
 msgstr "Erken bitirme"
 
-#: assets/js/exam-builder.js:854
+#: assets/js/exam-builder.js:855
 msgid "Show “Finish exam” before the last question."
 msgstr "Son sorudan önce “Sınavı bitir” düğmesini göster."
 
-#: assets/js/exam-builder.js:855
+#: assets/js/exam-builder.js:856
 msgid "Clear answer button"
 msgstr "Cevabı temizle düğmesi"
 
-#: assets/js/exam-builder.js:856
+#: assets/js/exam-builder.js:857
 msgid "Every question must be answered"
 msgstr "Tüm sorular cevaplanmalı"
 
-#: assets/js/exam-builder.js:856
+#: assets/js/exam-builder.js:857
 msgid "The exam can’t be submitted with empty answers."
 msgstr "Sınav boş cevaplarla gönderilemez."
 
-#: assets/js/exam-builder.js:857
+#: assets/js/exam-builder.js:858
 msgid "While answering"
 msgstr "Cevaplarken"
 
-#: assets/js/exam-builder.js:858
+#: assets/js/exam-builder.js:859
 msgid "Hints"
 msgstr "İpuçları"
 
-#: assets/js/exam-builder.js:858
+#: assets/js/exam-builder.js:859
 msgid "Questions with a hint show a “Show hint” button."
 msgstr "İpucu olan sorularda “İpucunu göster” düğmesi görünür."
 
-#: assets/js/exam-builder.js:859
+#: assets/js/exam-builder.js:860
 msgid "Show points"
 msgstr "Puanları göster"
 
-#: assets/js/exam-builder.js:859
+#: assets/js/exam-builder.js:860
 msgid "Each question shows what it’s worth."
 msgstr "Her soru kaç puan olduğunu gösterir."
 
-#: assets/js/exam-builder.js:860
+#: assets/js/exam-builder.js:861
 msgid "Show question type"
 msgstr "Soru türünü göster"
 
-#: assets/js/exam-builder.js:861
+#: assets/js/exam-builder.js:862
 msgid "Show right or wrong straight away"
 msgstr "Doğru veya yanlışı hemen göster"
 
-#: assets/js/exam-builder.js:861
+#: assets/js/exam-builder.js:862
 msgid "Students see the result of each answer before moving on."
 msgstr "Öğrenciler devam etmeden önce her cevabın sonucunu görür."
 
-#: assets/js/exam-builder.js:862
+#: assets/js/exam-builder.js:863
 msgid "Integrity"
 msgstr "Güvenilirlik"
 
-#: assets/js/exam-builder.js:863
+#: assets/js/exam-builder.js:864
 msgid "The exam runs in full screen."
 msgstr "Sınav tam ekranda çalışır."
 
-#: assets/js/exam-builder.js:864
+#: assets/js/exam-builder.js:865
 msgid "Submit after leaving the window"
 msgstr "Pencereden çıkınca gönder"
 
-#: assets/js/exam-builder.js:864
+#: assets/js/exam-builder.js:865
 msgid "Submit automatically after this many times. 0 turns it off."
 msgstr "Bu kadar seferden sonra otomatik gönderilir. 0 kapatır."
 
-#: assets/js/exam-builder.js:864
+#: assets/js/exam-builder.js:865
 msgid "times"
 msgstr "kez"
 
-#: assets/js/exam-builder.js:867
+#: assets/js/exam-builder.js:868
 msgid "Passing"
 msgstr "Geçme"
 
-#: assets/js/exam-builder.js:869
+#: assets/js/exam-builder.js:870
 msgid ""
 "A wrong answer loses this share of the question’s points. 0 turns it off."
 msgstr "Yanlış cevap, sorunun puanından bu payı kaybettirir. 0 kapatır."
 
-#: assets/js/exam-builder.js:870
+#: assets/js/exam-builder.js:871
 msgid "Show the score as"
 msgstr "Puanı şöyle göster"
 
-#: assets/js/exam-builder.js:870
+#: assets/js/exam-builder.js:871
 msgid "Both"
 msgstr "İkisi de"
 
-#: assets/js/exam-builder.js:870
+#: assets/js/exam-builder.js:871
 msgid "Hidden"
 msgstr "Gizli"
 
-#: assets/js/exam-builder.js:871
+#: assets/js/exam-builder.js:872
 msgid "Retake button"
 msgstr "Yeniden deneme düğmesi"
 
-#: assets/js/exam-builder.js:871
+#: assets/js/exam-builder.js:872
 msgid "Shown on the result page while attempts are left."
 msgstr "Deneme hakkı kaldığı sürece sonuç sayfasında gösterilir."
 
-#: assets/js/exam-builder.js:873
+#: assets/js/exam-builder.js:874
 msgid "Students can review their answers"
 msgstr "Öğrenciler cevaplarını inceleyebilir"
 
-#: assets/js/exam-builder.js:873
+#: assets/js/exam-builder.js:874
 msgid "Right after the exam"
 msgstr "Sınavdan hemen sonra"
 
-#: assets/js/exam-builder.js:873 assets/js/exam-builder.js:906
+#: assets/js/exam-builder.js:874 assets/js/exam-builder.js:907
 msgid "Only when they pass"
 msgstr "Yalnızca geçtiklerinde"
 
-#: assets/js/exam-builder.js:873
+#: assets/js/exam-builder.js:874
 msgid "After the exam closes"
 msgstr "Sınav kapandıktan sonra"
 
-#: assets/js/exam-builder.js:873
+#: assets/js/exam-builder.js:874
 msgid "Never"
 msgstr "Asla"
 
-#: assets/js/exam-builder.js:874
+#: assets/js/exam-builder.js:875
 msgid "Show the correct answers"
 msgstr "Doğru cevapları göster"
 
-#: assets/js/exam-builder.js:875
+#: assets/js/exam-builder.js:876
 msgid "Show explanations"
 msgstr "Açıklamaları göster"
 
-#: assets/js/exam-builder.js:876
+#: assets/js/exam-builder.js:877
 msgid "Messages"
 msgstr "Mesajlar"
 
-#: assets/js/exam-builder.js:876
+#: assets/js/exam-builder.js:877
 msgid "Shown on the result page. A message for a score range replaces these."
 msgstr ""
 "Sonuç sayfasında gösterilir. Bir puan aralığı mesajı bunların yerini alır."
 
-#: assets/js/exam-builder.js:877
+#: assets/js/exam-builder.js:878
 msgid "When they pass"
 msgstr "Geçtiklerinde"
 
-#: assets/js/exam-builder.js:878
+#: assets/js/exam-builder.js:879
 msgid "When they don’t pass"
 msgstr "Geçemediklerinde"
 
-#: assets/js/exam-builder.js:879
+#: assets/js/exam-builder.js:880
 msgid "Messages by score"
 msgstr "Puana göre mesajlar"
 
-#: assets/js/exam-builder.js:879
+#: assets/js/exam-builder.js:880
 msgid "Add a score range"
 msgstr "Puan aralığı ekle"
 
-#: assets/js/exam-builder.js:884
+#: assets/js/exam-builder.js:885
 msgid "Attempts per student"
 msgstr "Öğrenci başına deneme"
 
-#: assets/js/exam-builder.js:885
+#: assets/js/exam-builder.js:886
 msgid "Retakes only until they pass"
 msgstr "Yalnızca geçene kadar yeniden deneme"
 
-#: assets/js/exam-builder.js:885
+#: assets/js/exam-builder.js:886
 msgid "No new attempts once the student has passed."
 msgstr "Öğrenci geçtikten sonra yeni deneme yok."
 
-#: assets/js/exam-builder.js:886
+#: assets/js/exam-builder.js:887
 msgid "Most students"
 msgstr "Maksimum öğrenci"
 
-#: assets/js/exam-builder.js:886
+#: assets/js/exam-builder.js:887
 msgid ""
 "Close the exam once this many different people have taken it. 0 means no "
 "limit."
 msgstr ""
 "Bu kadar farklı kişi girdikten sonra sınavı kapat. 0, sınır yok demektir."
 
-#: assets/js/exam-builder.js:887
+#: assets/js/exam-builder.js:888
 msgid "Who can take it"
 msgstr "Kimler girebilir"
 
-#: assets/js/exam-builder.js:888
+#: assets/js/exam-builder.js:889
 msgid "Signed-in students only"
 msgstr "Yalnızca giriş yapmış öğrenciler"
 
-#: assets/js/exam-builder.js:888
+#: assets/js/exam-builder.js:889
 msgid "Turn off to let guests take it with their name and email."
 msgstr "Misafirlerin adları ve e-postalarıyla girebilmesi için kapatın."
 
-#: assets/js/exam-builder.js:889
+#: assets/js/exam-builder.js:890
 msgid "Only these roles"
 msgstr "Yalnızca bu roller"
 
-#: assets/js/exam-builder.js:889
+#: assets/js/exam-builder.js:890
 msgid "none ticked means everyone"
 msgstr "hiçbiri işaretlenmezse herkes"
 
-#: assets/js/exam-builder.js:890
+#: assets/js/exam-builder.js:891
 msgid "Students type it before they start. Leave empty for none."
 msgstr "Öğrenciler başlamadan önce yazar. Şifre istemiyorsanız boş bırakın."
 
-#: assets/js/exam-builder.js:891
+#: assets/js/exam-builder.js:892
 msgid "Times are in the site’s time zone."
 msgstr "Saatler sitenin saat dilimindedir."
 
-#: assets/js/exam-builder.js:892
+#: assets/js/exam-builder.js:893
 msgid "Opens"
 msgstr "Açılış"
 
-#: assets/js/exam-builder.js:892
+#: assets/js/exam-builder.js:893
 msgid "Empty means open now."
 msgstr "Boş bırakılırsa hemen açılır."
 
-#: assets/js/exam-builder.js:893
+#: assets/js/exam-builder.js:894
 msgid "Closes"
 msgstr "Kapanış"
 
-#: assets/js/exam-builder.js:893
+#: assets/js/exam-builder.js:894
 msgid "Attempts in progress are submitted when it closes."
 msgstr "Devam eden denemeler kapanışta gönderilir."
 
-#: assets/js/exam-builder.js:896
+#: assets/js/exam-builder.js:897
 msgid "Details asked from guests"
 msgstr "Misafirlerden istenen bilgiler"
 
-#: assets/js/exam-builder.js:896
+#: assets/js/exam-builder.js:897
 msgid "Signed-in students are never asked; their account details are used."
 msgstr "Giriş yapmış öğrencilere sorulmaz; hesap bilgileri kullanılır."
 
-#: assets/js/exam-builder.js:897
+#: assets/js/exam-builder.js:898
 msgid "Only signed-in students can take this exam, so this form isn’t shown."
 msgstr ""
 "Bu sınava yalnızca giriş yapmış öğrenciler girebildiği için bu form "
 "gösterilmez."
 
-#: assets/js/exam-builder.js:897
+#: assets/js/exam-builder.js:898
 msgid "Allow guests"
 msgstr "Misafirlere izin ver"
 
-#: assets/js/exam-builder.js:898
+#: assets/js/exam-builder.js:899
 msgid "Required when on."
 msgstr "Açıkken zorunludur."
 
-#: assets/js/exam-builder.js:899
+#: assets/js/exam-builder.js:900
 msgid "Required when on. The result is sent here."
 msgstr "Açıkken zorunludur. Sonuç buraya gönderilir."
 
-#: assets/js/exam-builder.js:900
+#: assets/js/exam-builder.js:901
 msgid "Optional for the student."
 msgstr "Öğrenci için isteğe bağlı."
 
 #. translators: %s: site setting
-#: assets/js/exam-builder.js:903
+#: assets/js/exam-builder.js:904
 msgid "Course setting (%s)"
 msgstr "Kurs ayarı (%s)"
 
-#: assets/js/exam-builder.js:903
+#: assets/js/exam-builder.js:904
 msgid "Highest attempt"
 msgstr "En yüksek deneme"
 
-#: assets/js/exam-builder.js:903
+#: assets/js/exam-builder.js:904
 msgid "Average of attempts"
 msgstr "Denemelerin ortalaması"
 
-#: assets/js/exam-builder.js:903
+#: assets/js/exam-builder.js:904
 msgid "First attempt"
 msgstr "İlk deneme"
 
-#: assets/js/exam-builder.js:903
+#: assets/js/exam-builder.js:904
 msgid "Last attempt"
 msgstr "Son deneme"
 
-#: assets/js/exam-builder.js:904
+#: assets/js/exam-builder.js:905
 msgid "Emails"
 msgstr "E-postalar"
 
-#: assets/js/exam-builder.js:905
+#: assets/js/exam-builder.js:906
 msgid "Email the student their result"
 msgstr "Sonucu öğrenciye e-postayla gönder"
 
-#: assets/js/exam-builder.js:905
+#: assets/js/exam-builder.js:906
 msgid "Sent when the exam is graded, with a link to their answers."
 msgstr ""
 "Sınav notlandırıldığında, cevaplarının bağlantısıyla birlikte gönderilir."
 
-#: assets/js/exam-builder.js:907
+#: assets/js/exam-builder.js:908
 msgid "Email the site admin"
 msgstr "Site yöneticisine e-posta gönder"
 
-#: assets/js/exam-builder.js:907
+#: assets/js/exam-builder.js:908
 msgid "Each finished attempt, with a link to the result."
 msgstr "Tamamlanan her deneme için, sonucun bağlantısıyla."
 
-#: assets/js/exam-builder.js:908
+#: assets/js/exam-builder.js:909
 msgid "Course and certificate"
 msgstr "Kurs ve sertifika"
 
 #. translators: %s: course
-#: assets/js/exam-builder.js:908
+#: assets/js/exam-builder.js:909
 msgid ""
 "Students get the certificate of “%s” when they complete the course. This "
 "exam counts toward it as set below."
@@ -12088,7 +12346,7 @@ msgstr ""
 "Öğrenciler kursu tamamladığında “%s” sertifikasını alır. Bu sınav, aşağıdaki "
 "ayarlara göre buna dahil edilir."
 
-#: assets/js/exam-builder.js:908
+#: assets/js/exam-builder.js:909
 msgid ""
 "Certificates come from courses. Add this exam to a course and it counts "
 "toward the course certificate."
@@ -12096,23 +12354,23 @@ msgstr ""
 "Sertifikalar kurslardan gelir. Bu sınavı bir kursa ekleyin, kurs "
 "sertifikasına dahil edilsin."
 
-#: assets/js/exam-builder.js:909
+#: assets/js/exam-builder.js:910
 msgid "Must pass to complete it"
 msgstr "Tamamlamak için geçmek gerekir"
 
-#: assets/js/exam-builder.js:909
+#: assets/js/exam-builder.js:910
 msgid "Course progress counts this exam only once it’s passed."
 msgstr "Kurs ilerlemesi bu sınavı yalnızca geçildiğinde sayar."
 
-#: assets/js/exam-builder.js:910
+#: assets/js/exam-builder.js:911
 msgid "Grade on the certificate"
 msgstr "Sertifikadaki not"
 
-#: assets/js/exam-builder.js:910
+#: assets/js/exam-builder.js:911
 msgid "Which attempt counts when a student takes it more than once."
 msgstr "Öğrenci birden fazla kez girdiğinde hangi denemenin sayılacağı."
 
-#: assets/js/exam-builder.js:917
+#: assets/js/exam-builder.js:918
 msgid ""
 "No ranges yet. For example: 0–49% “Review chapter 2”, 90–100% “Excellent "
 "work”."
@@ -12120,161 +12378,161 @@ msgstr ""
 "Henüz aralık yok. Örneğin: %0–49 “2. bölümü tekrar et”, %90–100 “Mükemmel "
 "iş”."
 
-#: assets/js/exam-builder.js:919
+#: assets/js/exam-builder.js:920
 msgid "From percent"
 msgstr "Başlangıç yüzdesi"
 
-#: assets/js/exam-builder.js:919
+#: assets/js/exam-builder.js:920
 msgid "To percent"
 msgstr "Bitiş yüzdesi"
 
-#: assets/js/exam-builder.js:920
+#: assets/js/exam-builder.js:921
 msgid "Message for this range"
 msgstr "Bu aralığın mesajı"
 
-#: assets/js/exam-builder.js:921
+#: assets/js/exam-builder.js:922
 msgid "Remove range"
 msgstr "Aralığı kaldır"
 
 #. translators: 1: number 2: total
-#: assets/js/exam-builder.js:930
+#: assets/js/exam-builder.js:931
 msgid "Question %1$d of %2$d"
 msgstr "Soru %1$d / %2$d"
 
-#: assets/js/exam-builder.js:930
+#: assets/js/exam-builder.js:931
 msgid "Which part of the cell makes energy?"
 msgstr "Hücrenin hangi bölümü enerji üretir?"
 
-#: assets/js/exam-builder.js:931
+#: assets/js/exam-builder.js:932
 msgid "Mitochondria"
 msgstr "Mitokondri"
 
-#: assets/js/exam-builder.js:931
+#: assets/js/exam-builder.js:932
 msgid "Ribosome"
 msgstr "Ribozom"
 
-#: assets/js/exam-builder.js:932
+#: assets/js/exam-builder.js:933
 msgid "A sketch of the exam page. Open Preview to see the real one."
 msgstr "Sınav sayfasının bir taslağı. Gerçeğini görmek için Önizle’yi açın."
 
-#: assets/js/exam-builder.js:956
+#: assets/js/exam-builder.js:957
 msgid "Exam saved"
 msgstr "Sınav kaydedildi"
 
-#: assets/js/exam-builder.js:979 assets/js/exam-builder.js:980
+#: assets/js/exam-builder.js:980 assets/js/exam-builder.js:981
 msgid "Copy this:"
 msgstr "Bunu kopyalayın:"
 
-#: assets/js/exam-builder.js:1045
+#: assets/js/exam-builder.js:1046
 msgid "New exams will start with these settings."
 msgstr "Yeni sınavlar bu ayarlarla başlayacak."
 
-#: assets/js/exam-builder.js:1045
+#: assets/js/exam-builder.js:1046
 msgid "That didn’t work."
 msgstr "Bu işe yaramadı."
 
 #. translators: %s: question
-#: assets/js/exam-builder.js:1057
+#: assets/js/exam-builder.js:1058
 msgid "Remove “%s” from this exam? It stays in the question bank."
 msgstr "“%s” bu sınavdan kaldırılsın mı? Soru bankasında kalır."
 
-#: assets/js/exam-builder.js:1091 assets/js/exam-builder.js:1182
+#: assets/js/exam-builder.js:1092 assets/js/exam-builder.js:1183
 msgid "New category"
 msgstr "Yeni kategori"
 
-#: assets/js/exam-builder.js:1098
+#: assets/js/exam-builder.js:1099
 msgid "Any status"
 msgstr "Tüm durumlar"
 
-#: assets/js/exam-builder.js:1102
+#: assets/js/exam-builder.js:1103
 msgid "Question editor"
 msgstr "Soru düzenleyici"
 
 #. translators: %s: category
-#: assets/js/exam-builder.js:1114
+#: assets/js/exam-builder.js:1115
 msgid "Add a category inside %s"
 msgstr "%s içine kategori ekle"
 
 #. translators: %s: category
-#: assets/js/exam-builder.js:1115
+#: assets/js/exam-builder.js:1116
 msgid "Edit %s"
 msgstr "%s düzenle"
 
 #. translators: %s: category
-#: assets/js/exam-builder.js:1115
+#: assets/js/exam-builder.js:1116
 msgid "Delete %s"
 msgstr "%s sil"
 
-#: assets/js/exam-builder.js:1120
+#: assets/js/exam-builder.js:1121
 msgid "Categories"
 msgstr "Kategoriler"
 
-#: assets/js/exam-builder.js:1124
+#: assets/js/exam-builder.js:1125
 msgid "Group questions by topic so exams can draw random sets from them."
 msgstr ""
 "Sınavların rastgele set çekebilmesi için soruları konuya göre gruplayın."
 
-#: assets/js/exam-builder.js:1134
+#: assets/js/exam-builder.js:1135
 msgid "No questions match"
 msgstr "Eşleşen soru yok"
 
-#: assets/js/exam-builder.js:1134
+#: assets/js/exam-builder.js:1135
 msgid "The bank is empty"
 msgstr "Banka boş"
 
-#: assets/js/exam-builder.js:1134
+#: assets/js/exam-builder.js:1135
 msgid "Try another word, type or category."
 msgstr "Başka bir kelime, tür veya kategori deneyin."
 
-#: assets/js/exam-builder.js:1134
+#: assets/js/exam-builder.js:1135
 msgid "Questions you write in exams land here too, ready to reuse."
 msgstr ""
 "Sınavlarda yazdığınız sorular da buraya gelir ve yeniden kullanıma hazır "
 "olur."
 
-#: assets/js/exam-builder.js:1140
+#: assets/js/exam-builder.js:1141
 msgid "Used in"
 msgstr "Kullanıldığı yer"
 
-#: assets/js/exam-builder.js:1145
+#: assets/js/exam-builder.js:1146
 msgid "Not used"
 msgstr "Kullanılmıyor"
 
 #. translators: %d: question id
-#: assets/js/exam-builder.js:1157 assets/js/exam-builder.js:1165
+#: assets/js/exam-builder.js:1158 assets/js/exam-builder.js:1166
 msgid "Question #%d"
 msgstr "Soru #%d"
 
-#: assets/js/exam-builder.js:1181
+#: assets/js/exam-builder.js:1182
 msgid "Top level"
 msgstr "Üst düzey"
 
-#: assets/js/exam-builder.js:1182
+#: assets/js/exam-builder.js:1183
 msgid "Edit category"
 msgstr "Kategoriyi düzenle"
 
-#: assets/js/exam-builder.js:1183
+#: assets/js/exam-builder.js:1184
 msgid "e.g. Cells"
 msgstr "ör. Hücreler"
 
-#: assets/js/exam-builder.js:1184
+#: assets/js/exam-builder.js:1185
 msgid "Inside"
 msgstr "İçinde"
 
-#: assets/js/exam-builder.js:1186
+#: assets/js/exam-builder.js:1187
 msgid "Add category"
 msgstr "Kategori ekle"
 
-#: assets/js/exam-builder.js:1192
+#: assets/js/exam-builder.js:1193
 msgid "Category added"
 msgstr "Kategori eklendi"
 
-#: assets/js/exam-builder.js:1192
+#: assets/js/exam-builder.js:1193
 msgid "Category saved"
 msgstr "Kategori kaydedildi"
 
 #. translators: %d: count
-#: assets/js/exam-builder.js:1222
+#: assets/js/exam-builder.js:1223
 msgid ""
 "Delete this question? It’s used in %d exam and will stop being served there. "
 "Past results keep it."
@@ -12288,23 +12546,23 @@ msgstr[1] ""
 "Bu soru silinsin mi? %d sınavda kullanılıyor ve oralarda artık sunulmayacak. "
 "Geçmiş sonuçlarda korunur."
 
-#: assets/js/exam-builder.js:1222
+#: assets/js/exam-builder.js:1223
 msgid "Delete this question? Past results keep it."
 msgstr "Bu soru silinsin mi? Geçmiş sonuçlarda korunur."
 
-#: assets/js/exam-builder.js:1223
+#: assets/js/exam-builder.js:1224
 msgid "Question deleted"
 msgstr "Soru silindi"
 
-#: assets/js/exam-builder.js:1223 assets/js/exam-builder.js:1232
+#: assets/js/exam-builder.js:1224 assets/js/exam-builder.js:1233
 msgid "It couldn’t be deleted."
 msgstr "Silinemedi."
 
 #. translators: %s: category
-#: assets/js/exam-builder.js:1231
+#: assets/js/exam-builder.js:1232
 msgid "Delete “%s”? Its questions and sub-categories move up one level."
 msgstr "“%s” silinsin mi? Soruları ve alt kategorileri bir üst düzeye taşınır."
 
-#: assets/js/exam-builder.js:1232
+#: assets/js/exam-builder.js:1233
 msgid "Category deleted"
 msgstr "Kategori silindi"
