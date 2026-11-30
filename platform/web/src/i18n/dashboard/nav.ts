@@ -323,7 +323,7 @@ export const ar: Messages = {
     restaurant: "مطعم ومقهى",
     clinic: "عيادة",
     gym: "نادٍ رياضي ولياقة",
-    yourSchool: "أكاديميتك",
+    yourSchool: "مدرستك",
     yourShop: "متجرك",
     yourBookings: "حجوزاتك",
     yourProperties: "عقاراتك",
