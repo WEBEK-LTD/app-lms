@@ -25,11 +25,21 @@
   function get(path) { return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, S.c); }
   function set(path, v) {
     var ks = path.split('.'), o = S.c;
-    // Never write through the prototype chain.
-    if (ks.some(function (k) { return k === '__proto__' || k === 'constructor' || k === 'prototype'; })) return;
-    for (var i = 0; i < ks.length - 1; i++) { if (o[ks[i]] == null || typeof o[ks[i]] !== 'object') o[ks[i]] = {}; o = o[ks[i]]; }
-    o[ks[ks.length - 1]] = v;
+    for (var i = 0; i < ks.length; i++) {
+      // Never write through the prototype chain.
+      if (ks[i] === '__proto__' || ks[i] === 'constructor' || ks[i] === 'prototype') return;
+    }
+    for (var n = 0; n < ks.length - 1; n++) {
+      var k = ks[n];
+      if (k === '__proto__' || k === 'constructor' || k === 'prototype') return;
+      if (!Object.prototype.hasOwnProperty.call(o, k) || o[k] == null || typeof o[k] !== 'object') o[k] = {};
+      o = o[k];
+    }
+    var last = ks[ks.length - 1];
+    if (last === '__proto__' || last === 'constructor' || last === 'prototype') return;
+    o[last] = v;
   }
+
   function dirty() { S.dirty = true; var d = $('[data-dirty]'); if (d) d.textContent = __('Unsaved changes', 'yalla-lms'); }
 
   function api(method, path, body) {
