@@ -181,3 +181,14 @@ export const events = (q: { when?: "upcoming" | "past"; kind?: string; cursor?: 
 export const event = (evId: string) => get<CmEvent>(`/events/${id(evId)}`);
 export const attendees = (evId: string) => page<{ member: MemberRef }>(`/events/${id(evId)}/attendees${qs({ limit: 60 })}`);
 export const eventComments = (evId: string, after?: string) => page<Comment>(`/events/${id(evId)}/comments${qs({ after, limit: 100 })}`);
+
+/** The starter content's preview (Yallapp's team's admins): what an import would create, update or leave. */
+export interface StarterPreview {
+  created: number;
+  updated: number;
+  unchanged: number;
+  items: { key: string; kind: "question" | "tutorial" | "course"; lang: "en" | "ar" | "tr"; title: string; action: "create" | "update" | "unchanged" }[];
+}
+export async function starterPreview(): Promise<StarterPreview | null> {
+  return get<StarterPreview>("/admin/starter");
+}

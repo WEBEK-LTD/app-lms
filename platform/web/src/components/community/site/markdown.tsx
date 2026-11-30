@@ -31,11 +31,32 @@ function inline(nodes: Inline[]): ReactNode {
   });
 }
 
+/**
+ * The Yallapp Team's starter screenshots (public/community/starter), written
+ * as ![alt](…/community/starter/name.png): shown from this site's own
+ * public folder whatever host the address names, so no other image is
+ * ever loaded from what someone writes.
+ */
+const STARTER_IMAGE = /^(?:https?:\/\/[^/]+)?(\/community\/starter\/[a-z0-9-]+\.(?:png|jpe?g|webp))$/;
+
+function starterImage(nodes: Inline[]): { src: string; alt: string } | null {
+  if (nodes.length !== 2 || nodes[0]!.t !== "text" || nodes[0]!.v.trim() !== "!" || nodes[1]!.t !== "link") return null;
+  const link = nodes[1]!;
+  const src = STARTER_IMAGE.exec(link.href)?.[1];
+  if (!src) return null;
+  const alt = link.c.map((n) => (n.t === "text" ? n.v : "")).join("");
+  return { src, alt };
+}
+
 function blocks(list: Block[]): ReactNode {
   return list.map((b, i) => {
     switch (b.t) {
-      case "p":
+      case "p": {
+        const image = starterImage(b.c);
+        // eslint-disable-next-line @next/next/no-img-element
+        if (image) return <figure key={i} className="cm-shot"><img src={image.src} alt={image.alt} loading="lazy" style={{ maxWidth: "100%", height: "auto", borderRadius: 12, border: "1px solid var(--cm-line, #e4ded3)" }} /></figure>;
         return <p key={i}>{inline(b.c)}</p>;
+      }
       case "h":
         return b.level === 2 ? <h2 key={i}>{inline(b.c)}</h2> : b.level === 3 ? <h3 key={i}>{inline(b.c)}</h3> : <h4 key={i}>{inline(b.c)}</h4>;
       case "ul":
