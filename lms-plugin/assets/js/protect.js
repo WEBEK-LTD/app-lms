@@ -278,8 +278,12 @@
 
   function embed(box) {
     function mount(src) {
+      // Only a web address: never javascript: or data: in the frame.
+      var safe;
+      try { safe = new URL(String(src), window.location.href); } catch (e) { return; }
+      if (safe.protocol !== 'https:' && safe.protocol !== 'http:') return;
       var f = document.createElement('iframe');
-      f.src = src;
+      f.src = safe.href;
       f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
       f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
       f.setAttribute('title', 'Video');
