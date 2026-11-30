@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<ruleset name="Yalla LMS">
+	<description>Coding standard for the Yalla LMS WordPress plugin.</description>
+
+	<file>.</file>
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<!-- Third-party files kept as shipped. -->
+	<exclude-pattern>/assets/vendor/*</exclude-pattern>
+	<!-- Dev-site and integration tooling; not shipped in the plugin zip. -->
+	<exclude-pattern>/tests/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<!-- Composer plugins are disabled, so register the standards here. -->
+	<config name="installed_paths" value="vendor/wp-coding-standards/wpcs,vendor/phpcsstandards/phpcsutils,vendor/phpcsstandards/phpcsextra,vendor/phpcompatibility/php-compatibility,vendor/phpcompatibility/phpcompatibility-paragonie,vendor/phpcompatibility/phpcompatibility-wp"/>
+
+	<config name="testVersion" value="7.4-"/>
+	<config name="minimum_wp_version" value="6.0"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="yalla-lms"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="yalla_lms"/>
+				<element value="YallaLMS"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!--
+		Phase 1 (the plugin as it came in): its classes and methods aren't all
+		documented yet, so the doc-comment sniffs are off for now. Security,
+		escaping, sanitizing, i18n and PHP 7.4 compatibility stay on.
+	-->
+	<rule ref="Squiz.Commenting">
+		<severity>0</severity>
+	</rule>
+	<rule ref="Generic.Commenting.DocComment">
+		<severity>0</severity>
+	</rule>
+	<!-- Templates are included inside UI::template(), Login_Page and Gate: their variables are local, not globals. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound">
+		<exclude-pattern>/templates/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.GlobalVariablesOverride.Prohibited">
+		<exclude-pattern>/templates/*</exclude-pattern>
+	</rule>
+	<!-- The plugin's own capabilities, registered by its installer. -->
+	<rule ref="WordPress.WP.Capabilities">
+		<properties>
+			<property name="custom_capabilities" type="array">
+				<element value="manage_yalla_lms"/>
+				<element value="teach_yalla_lms"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- The PDF and image watermarking code: a small PDF parser with its value classes in one file, and tight loops over bytes and tiles. -->
+	<rule ref="Generic.Files.OneObjectStructurePerFile">
+		<exclude-pattern>/includes/protection/class-pdf-reader.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.Files.FileName.InvalidClassFileName">
+		<exclude-pattern>/includes/protection/class-pdf-reader.php</exclude-pattern>
+	</rule>
+	<rule ref="Squiz.PHP.DisallowSizeFunctionsInLoops">
+		<exclude-pattern>/includes/protection/*</exclude-pattern>
+	</rule>
+	<rule ref="Generic.CodeAnalysis.ForLoopWithTestFunctionCall">
+		<exclude-pattern>/includes/protection/*</exclude-pattern>
+	</rule>
+	<rule ref="Squiz.Operators.IncrementDecrementUsage">
+		<exclude-pattern>/includes/protection/*</exclude-pattern>
+	</rule>
+	<rule ref="Squiz.PHP.CommentedOutCode">
+		<exclude-pattern>/includes/protection/*</exclude-pattern>
+	</rule>
+</ruleset>

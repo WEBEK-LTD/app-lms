@@ -1,0 +1,142 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="academy.css"><style>
+.top{padding-bottom:50px}
+.hero{display:grid;grid-template-columns:1fr 620px;gap:50px;align-items:end;padding-top:24px}
+.hero p{color:var(--on-panel-mut);font-size:17px;max-width:500px;margin:20px 0 0}
+.hero .h1{margin-top:22px;font-size:70px}
+.qs{display:flex;gap:10px;margin-top:28px}
+.qs span{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--panel-line);font-size:13.5px;font-weight:600}
+.qs .ic{color:var(--hi)}
+.cont{background:var(--panel-2);border:1px solid var(--panel-line);border-radius:24px;padding:12px;display:grid;grid-template-columns:220px 1fr;gap:22px}
+.cont .im{border-radius:16px;min-height:220px;position:relative}
+.cont .im span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#fff;color:var(--panel);display:grid;place-items:center}
+.cont .bd{padding:14px 12px 10px 0;display:flex;flex-direction:column}
+.cont .k{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--hi)}
+.cont h3{font-size:26px;letter-spacing:-.03em;line-height:1.15;margin-top:8px}
+.cont .ls{font-size:13.5px;color:var(--on-panel-mut);margin-top:6px}
+.cont .pg{margin-top:auto}
+.cont .pg .row{justify-content:space-between;font-size:12.5px;color:var(--on-panel-mut);margin-bottom:8px}
+.cont .pg .row b{color:#fff}
+.bar{height:7px;border-radius:9px;background:var(--soft);overflow:hidden}
+.bar span{display:block;height:100%;border-radius:9px;background:var(--cta)}
+.cont .bar{background:rgba(255,255,255,.12)}
+main{min-width:0}
+.acc{display:grid;grid-template-columns:280px 1fr;gap:24px;margin-top:40px;align-items:start}
+.menu{padding:14px}
+.menu .me{display:flex;gap:12px;align-items:center;padding:8px 8px 18px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.menu .me .av{width:46px;height:46px;border-radius:50%;flex:none}
+.menu .me b{display:block;font-size:15px}.menu .me span{font-size:12.5px;color:var(--mut)}
+.menu a{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;font-weight:600;font-size:14.5px;color:var(--ink-2)}
+.menu a.on{background:var(--panel);color:#fff}
+.menu a .c{margin-left:auto;min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:var(--soft);color:var(--ink-2);font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.menu a .c.o{background:var(--cta);color:#fff}
+.menu .sep{height:1px;background:var(--line);margin:8px 6px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{padding:22px}
+.stat .i{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--panel)}
+.stat b{display:block;font-size:34px;letter-spacing:-.04em;margin-top:18px;line-height:1}
+.stat span{font-size:13px;color:var(--mut)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;margin:40px 0 16px}
+.sh h3{font-size:26px;letter-spacing:-.03em}
+.sh a{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
+.ip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ip .card{padding:10px}
+.ip .im{height:140px;border-radius:15px;position:relative}
+.ip .im .tag{position:absolute;left:10px;top:10px}
+.ip .bd{padding:14px 10px 8px}
+.ip h4{font-size:17px;letter-spacing:-.02em;line-height:1.25}
+.ip .by{font-size:12.5px;color:var(--mut);margin:3px 0 14px}
+.ip .row.pc{justify-content:space-between;font-size:12.5px;color:var(--mut);margin-bottom:7px}
+.ip .row.pc b{color:var(--ink)}
+.ip .nx{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--ink-2);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.ip .nx .ic{color:var(--cta)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two .card{padding:8px 22px}
+.up{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.up:last-child{border:0}
+.dt{width:56px;height:60px;border-radius:14px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;line-height:1.1}
+.dt small{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--mut)}
+.dt b{font-size:21px;letter-spacing:-.03em}
+.dt.dk{background:var(--panel);color:#fff}.dt.dk small{color:var(--on-panel-mut)}
+.up .t{flex:1;min-width:0}
+.up .t b{display:block;font-size:14.5px;line-height:1.3}
+.up .t span{font-size:12.5px;color:var(--mut)}
+.up .k{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--eyebrow);display:block;margin-bottom:2px}
+.tag.wr{background:var(--warn-soft);color:var(--warn)}
+.res{display:flex;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+.res:last-child{border:0}
+.res .ri{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none}
+.res .t{flex:1;min-width:0}
+.res .t b{display:block;font-size:14.5px}.res .t span{font-size:12.5px;color:var(--mut)}
+.res .sc{text-align:right;width:70px}
+.res .sc b{display:block;font-size:20px;letter-spacing:-.03em;line-height:1.1}.res .sc span{font-size:11.5px;color:var(--mut)}
+</style></head><body>
+<div class="panel top"><div class="wrap">
+ <div data-hdr="-" data-cart="2" data-user="Ahmed"></div>
+ <div class="hero"><div>
+  <span class="chip"><b>3</b>things are due this week</span>
+  <div class="h1">Good evening, <span class="hi">Ahmed.</span></div>
+  <p>You're 62% through Designing Space. Finish Module 4 this week and the studio brief unlocks.</p>
+  <div class="qs"><span><i data-i="flame" data-s="15"></i>9-day learning streak</span><span><i data-i="clock" data-s="15"></i>14.5 h this month</span><span><i data-i="award" data-s="15"></i>2 certificates</span></div>
+ </div>
+ <div class="cont"><div class="im photo" style="background-image:url(img/art-gallery.webp)"><span><i data-i="play" data-s="20"></i></span></div>
+  <div class="bd"><span class="k">Continue learning</span><h3>Designing Space</h3><div class="ls">Module 4 · Lesson 3 — Circulation and flow in small apartments · 14 min left</div>
+   <div class="pg"><div class="row"><span>18 of 29 lessons</span><b>62%</b></div><div class="bar"><span style="width:62%"></span></div>
+    <a class="btn cta sm" style="margin-top:16px">Resume lesson<i data-i="arrow-right" data-s="15"></i></a></div></div></div>
+ </div>
+</div></div>
+
+<div class="wrap"><div class="acc">
+ <aside class="card menu">
+  <div class="me"><span class="av photo" style="background-image:url(img/man-in-hat.webp)"></span><div><b>Ahmed Mostafa</b><span>Student since March 2025</span></div></div>
+  <a class="on"><i data-i="layout-dashboard" data-s="17"></i>Dashboard</a>
+  <a><i data-i="book-open" data-s="17"></i>My courses<span class="c">5</span></a>
+  <a><i data-i="heart" data-s="17"></i>Wishlist<span class="c">4</span></a>
+  <a><i data-i="list-checks" data-s="17"></i>Quiz attempts</a>
+  <a><i data-i="clipboard-check" data-s="17"></i>Assignments<span class="c o">1</span></a>
+  <a><i data-i="award" data-s="17"></i>Certificates<span class="c">2</span></a>
+  <a><i data-i="receipt" data-s="17"></i>Orders</a>
+  <a><i data-i="messages-square" data-s="17"></i>Q&amp;A<span class="c">3</span></a>
+  <a><i data-i="calendar" data-s="17"></i>Calendar</a>
+  <a><i data-i="settings" data-s="17"></i>Settings</a>
+  <div class="sep"></div>
+  <a><i data-i="log-out" data-s="17"></i>Log out</a>
+ </aside>
+ <main>
+  <div class="stats">
+   <div class="card stat"><span class="i"><i data-i="book-open" data-s="18"></i></span><b>5</b><span>Enrolled courses</span></div>
+   <div class="card stat"><span class="i"><i data-i="circle-check" data-s="18"></i></span><b>2</b><span>Completed courses</span></div>
+   <div class="card stat"><span class="i"><i data-i="trophy" data-s="18"></i></span><b>86%</b><span>Average quiz score</span></div>
+   <div class="card stat"><span class="i"><i data-i="clock" data-s="18"></i></span><b>38 h</b><span>Total learning time</span></div>
+  </div>
+
+  <div class="sh"><h3>In progress</h3><a>All my courses<i data-i="arrow-right" data-s="15"></i></a></div>
+  <div class="ip">
+   <div class="card"><div class="im photo" style="background-image:url(img/art-gallery.webp)"><span class="tag dk">Interiors</span></div><div class="bd"><h4>Designing Space</h4><div class="by">Layla Nasser · 29 lessons</div><div class="row pc"><span>18 of 29 lessons</span><b>62%</b></div><div class="bar"><span style="width:62%"></span></div><div class="nx"><i data-i="circle-play" data-s="15"></i>Next: Circulation and flow</div></div></div>
+   <div class="card"><div class="im photo" style="background-image:url(img/windows.webp)"><span class="tag dk">Architecture</span></div><div class="bd"><h4>Form and Light</h4><div class="by">Omar Nabil · 24 lessons</div><div class="row pc"><span>7 of 24 lessons</span><b>29%</b></div><div class="bar"><span style="width:29%"></span></div><div class="nx"><i data-i="circle-play" data-s="15"></i>Next: Daylight through a north window</div></div></div>
+   <div class="card"><div class="im photo" style="background-image:url(img/tourist-and-building.webp)"><span class="tag dk">Photography</span></div><div class="bd"><h4>Street and Architectural Photography</h4><div class="by">Salma Khaled · 18 lessons</div><div class="row pc"><span>3 of 18 lessons</span><b>17%</b></div><div class="bar"><span style="width:17%"></span></div><div class="nx"><i data-i="circle-play" data-s="15"></i>Next: Shooting facades at noon</div></div></div>
+  </div>
+
+  <div class="two" style="margin-top:40px">
+   <div>
+    <div class="sh" style="margin-top:0"><h3>Upcoming</h3><a>Calendar<i data-i="arrow-right" data-s="15"></i></a></div>
+    <div class="card">
+     <div class="up"><div class="dt dk"><small>TUE</small><b>02</b></div><div class="t"><span class="k">Live class · 7:00 pm Cairo</span><b>Lighting a small apartment</b><span>Layla Nasser · Online · 90 min</span></div><a class="btn line sm">Add to calendar</a></div>
+     <div class="up"><div class="dt"><small>THU</small><b>04</b></div><div class="t"><span class="k">Assignment due · 11:59 pm</span><b>Measured floor plan of your bedroom</b><span>Designing Space · Module 3</span></div><span class="tag wr">In 4 days</span></div>
+     <div class="up"><div class="dt"><small>SAT</small><b>06</b></div><div class="t"><span class="k">Studio weekend · 10:00 am</span><b>Model-making: cardboard to foam board</b><span>Zamalek studio · Seat 12 of 16</span></div><span class="tag ok">Booked</span></div>
+     <div class="up"><div class="dt"><small>MON</small><b>08</b></div><div class="t"><span class="k">Exam opens</span><b>Form and Light — mid-course exam</b><span>40 questions · 60 min · 2 attempts</span></div><span class="tag lt">Opens 9 am</span></div>
+    </div>
+   </div>
+   <div>
+    <div class="sh" style="margin-top:0"><h3>Recent exam results</h3><a>Quiz attempts<i data-i="arrow-right" data-s="15"></i></a></div>
+    <div class="card">
+     <div class="res"><span class="ri"><i data-i="clipboard-check" data-s="18"></i></span><div class="t"><b>Module 3 quiz — Measuring a room</b><span>Designing Space · 27 Nov</span></div><span class="tag ok">Passed</span><div class="sc"><b>92%</b><span>23 / 25</span></div></div>
+     <div class="res"><span class="ri"><i data-i="clipboard-check" data-s="18"></i></span><div class="t"><b>Orders and proportions</b><span>Classical Orders · 22 Nov</span></div><span class="tag ok">Passed</span><div class="sc"><b>84%</b><span>21 / 25</span></div></div>
+     <div class="res"><span class="ri"><i data-i="clipboard-check" data-s="18"></i></span><div class="t"><b>Light basics check-in</b><span>Form and Light · 18 Nov</span></div><span class="tag wr">Retake</span><div class="sc"><b>58%</b><span>pass 70%</span></div></div>
+     <div class="res"><span class="ri"><i data-i="clipboard-check" data-s="18"></i></span><div class="t"><b>Final exam</b><span>Writing About Design · 9 Nov</span></div><span class="tag ok">Passed</span><div class="sc"><b>95%</b><span>38 / 40</span></div></div>
+    </div>
+   </div>
+  </div>
+ </main>
+</div></div>
+<div data-foot></div>
+<script src="academy.js"></script><script src="icons.js"></script></body></html>

@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="v4.css"><style>
+.top{height:64px;display:flex;align-items:center;padding:0 20px;gap:16px;border-bottom:1px solid var(--line)}
+.top .t{flex:1;font-weight:700;letter-spacing:-.02em;font-size:16px}
+.prog{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px}
+.prog .bar{width:160px}
+.lay{display:grid;grid-template-columns:1fr 380px;min-height:1000px}
+.player{height:620px;position:relative;background:#000}
+.player .photo{position:absolute;inset:0}
+.player::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 70%,rgba(0,0,0,.7))}
+.wm{position:absolute;top:28%;left:56%;color:rgba(255,255,255,.3);font-size:14px;z-index:2}
+.pv{position:absolute;inset:0;display:grid;place-items:center;z-index:2}
+.pv span{width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.ctrl{position:absolute;bottom:0;left:0;right:0;padding:16px 22px;z-index:3;color:#fff;font-size:14px}
+.ctrl .bar{background:rgba(255,255,255,.25);margin-bottom:12px}.ctrl .bar i{background:#fff}
+.body{padding:36px 48px 50px;max-width:980px}
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin:24px 0}
+.tabs div{padding:12px 0;font-weight:600;color:var(--muted)}.tabs .on{color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
+.att{display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+.att .fi{width:40px;height:40px;border-radius:8px;background:var(--soft);display:grid;place-items:center}
+.nx{display:flex;justify-content:space-between;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.side{border-left:1px solid var(--line)}
+.side .h{padding:20px 22px;border-bottom:1px solid var(--line)}
+.tp .th{padding:16px 22px;display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line-2);font-weight:700;letter-spacing:-.01em;font-size:15px;background:var(--soft)}
+.tp .th .c{margin-left:auto;color:var(--muted);font-weight:500;font-size:13px}
+.it{display:flex;gap:12px;padding:13px 22px;align-items:flex-start;font-size:14.5px;color:var(--ink-2);border-bottom:1px solid var(--line-2)}
+.it.cur{background:var(--brand-soft);color:var(--ink);font-weight:600}
+.ck{width:20px;height:20px;border-radius:50%;border:1.5px solid #d4d4d8;flex:none;display:grid;place-items:center;margin-top:1px;color:#fff}
+.ck.d{background:var(--brand);border-color:var(--brand)}
+.it small{display:flex;gap:6px;align-items:center;color:var(--muted);font-weight:400;font-size:13px;margin-top:2px}
+</style></head><body>
+<div class="top"><a class="btn btn-line btn-sm"><i data-i="arrow-left" data-s="15"></i></a><span class="t">Designing Space: The Language of Modern Interiors</span>
+ <div class="prog"><b style="color:var(--ink)">9 of 24</b> completed<span class="bar"><i style="width:37%"></i></span></div>
+ <a class="btn btn-dark btn-sm"><i data-i="check" data-s="15"></i>Mark as complete</a></div>
+<div class="lay">
+ <div>
+  <div class="player"><div class="photo" style="background-image:url(img/museum.webp)"></div><div class="wm">ahmed.m@example.com</div><div class="pv"><span><i data-i="play" data-s="28"></i></span></div>
+   <div class="ctrl"><div class="bar"><i style="width:41%"></i></div><div class="row" style="justify-content:space-between"><span class="row" style="gap:18px"><i data-i="play" data-s="17"></i><i data-i="skip-forward" data-s="17"></i><i data-i="volume-2" data-s="17"></i>09:02 / 22:05</span><span class="row" style="gap:18px">1.25×<i data-i="captions" data-s="17"></i><i data-i="settings" data-s="17"></i><i data-i="maximize" data-s="17"></i></span></div></div></div>
+  <div class="body">
+   <div class="mut" style="font-size:14px">Topic 1 · Lesson 2</div>
+   <div class="h2" style="margin-top:6px">Light as a building material</div>
+   <div class="tabs"><div class="on">Overview</div><div>Exercise Files (2)</div><div>Comments (31)</div><div>Q&amp;A</div><div>Notes</div></div>
+   <p style="color:var(--ink-2);font-size:16.5px;line-height:1.7;margin-bottom:22px">We study how three museums use diffused daylight to slow visitors down — and how you can borrow the same idea for a living room with one window.</p>
+   <div style="max-width:600px"><div class="att"><span class="fi"><i data-i="file-text"></i></span><div style="flex:1"><b style="font-weight:600">daylight-study-sheet.pdf</b><div class="mut" style="font-size:13px">2.4 MB</div></div><a class="btn btn-line btn-sm"><i data-i="download" data-s="15"></i>Download</a></div>
+    <div class="att"><span class="fi"><i data-i="file-archive"></i></span><div style="flex:1"><b style="font-weight:600">reference-plans.zip</b><div class="mut" style="font-size:13px">18 MB</div></div><a class="btn btn-line btn-sm"><i data-i="download" data-s="15"></i>Download</a></div></div>
+   <div class="nx"><a class="btn btn-line"><i data-i="arrow-left" data-s="16"></i>Previous</a><a class="btn btn-dark">Next: Live studio critique<i data-i="arrow-right" data-s="16"></i></a></div>
+  </div>
+ </div>
+ <div class="side">
+  <div class="h"><div class="row" style="justify-content:space-between"><b style="font-size:16px;letter-spacing:-.01em">Course Content</b><i data-i="search" data-s="17"></i></div></div>
+  <div class="tp"><div class="th">1. Seeing space<span class="c">1 / 5</span></div>
+   <div class="it"><span class="ck d"><i data-i="check" data-s="12" data-w="3"></i></span><div>What makes a room feel calm?<small><i data-i="circle-play" data-s="14"></i>14:20</small></div></div>
+   <div class="it cur"><span class="ck" style="border-color:var(--brand)"></span><div>Light as a building material<small><i data-i="circle-play" data-s="14"></i>22:05</small></div></div>
+   <div class="it"><span class="ck"></span><div>Live studio critique<small><i data-i="video" data-s="14"></i>Zoom · Dec 9, 7:00 PM</small></div></div>
+   <div class="it"><span class="ck"></span><div>Quiz: Reading a plan<small><i data-i="clipboard-check" data-s="14"></i>12 questions · 15 min</small></div></div>
+   <div class="it"><span class="ck"></span><div>Assignment: Sketch your own room<small><i data-i="notebook-pen" data-s="14"></i>20 pts · due in 6 days</small></div></div></div>
+  <div class="tp"><div class="th">2. Proportion and the body<span class="c">0 / 4</span></div></div>
+  <div class="tp"><div class="th" style="color:var(--muted)">3. Materials that age well<span class="c row" style="gap:6px"><i data-i="lock" data-s="14"></i>Dec 12</span></div></div>
+  <div class="tp"><div class="th" style="color:var(--muted)">4. Furniture and flow<span class="c row" style="gap:6px"><i data-i="lock" data-s="14"></i>After quiz</span></div></div>
+ </div>
+</div>
+<script src="icons.js"></script></body></html>

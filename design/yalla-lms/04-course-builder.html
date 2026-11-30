@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="v4.css"><style>
+body{background:var(--soft)}
+.top{height:68px;background:#fff;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 24px}
+.steps{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:10px}
+.steps div{padding:8px 16px;border-radius:7px;font-weight:600;font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.steps .on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.steps .n{width:20px;height:20px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:11px}
+.steps .on .n{background:var(--ink);color:#fff}
+.lay{display:grid;grid-template-columns:1fr 380px;gap:24px;width:1260px;margin:28px auto 60px}
+.pan{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin-bottom:20px}
+.l{font-weight:600;font-size:14px;margin-bottom:8px;display:flex;justify-content:space-between}
+.l span{color:var(--faint);font-weight:500}
+.in{height:48px;border:1px solid var(--line);border-radius:10px;padding:0 14px;display:flex;align-items:center;font-size:15px;gap:10px}
+.ttl{font-size:22px;font-weight:700;letter-spacing:-.025em;height:56px}
+.url{font-size:13.5px;color:var(--muted);margin:10px 0 22px}
+.url b{color:var(--brand);font-weight:500}
+.ed .tb{display:flex;gap:16px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;color:var(--ink-2);font-size:14px}
+.ed .tb .r{margin-left:auto;display:flex;gap:6px}
+.ed .tb .r span{padding:4px 10px;border-radius:6px;font-size:12.5px;font-weight:600;color:var(--muted)}.ed .tb .r .on{background:var(--soft);color:var(--ink)}
+.ed .bd{border:1px solid var(--line);border-radius:0 0 10px 10px;padding:16px 18px;min-height:150px;color:var(--ink-2);line-height:1.7}
+.st{display:grid;grid-template-columns:190px 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.st .tabs{background:var(--soft);padding:8px}
+.st .tabs div{padding:10px 12px;border-radius:8px;font-weight:500;color:var(--ink-2);display:flex;gap:10px;align-items:center;font-size:14px}
+.st .tabs .on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.st .bd{padding:22px 24px;display:grid;gap:20px}
+.tg{width:40px;height:22px;border-radius:99px;background:#d4d4d8;position:relative;flex:none}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.tg.on{background:var(--ink)}.tg.on::after{left:21px}
+.seg{display:flex;background:var(--soft);padding:4px;border-radius:10px;gap:4px}
+.seg div{flex:1;text-align:center;padding:9px;border-radius:7px;font-weight:600;font-size:14px;color:var(--muted)}
+.seg .on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.side .pan{padding:20px 22px}
+.side h4{font-size:15px;font-weight:700;letter-spacing:-.01em;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.rad{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.rad i{width:18px;height:18px;border-radius:50%;border:1.5px solid #d4d4d8}.rad.on i{border:5px solid var(--ink)}
+.thumb{height:180px;border-radius:10px;position:relative}
+.thumb .act{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.person{display:flex;align-items:center;gap:10px;padding:8px 0}
+</style></head><body>
+<div class="top"><div class="row" style="gap:14px"><a class="btn btn-line btn-sm"><i data-i="arrow-left" data-s="15"></i></a><span class="logo" style="font-size:19px"><span class="m" style="width:22px;height:22px"></span>Course Builder</span></div>
+ <div class="steps"><div class="on"><span class="n">1</span>Basic</div><div><span class="n">2</span>Curriculum</div><div><span class="n">3</span>Additional</div></div>
+ <div class="row" style="justify-content:flex-end;gap:8px"><a class="btn btn-line btn-sm"><i data-i="eye" data-s="15"></i>Preview</a><a class="btn btn-line btn-sm">Save as draft</a><a class="btn btn-dark btn-sm">Publish<i data-i="chevron-down" data-s="14"></i></a></div></div>
+<div class="lay">
+ <div>
+  <div class="pan">
+   <div class="l">Title <span>58 / 80</span></div><div class="in ttl">Designing Space: The Language of Modern Interiors</div>
+   <div class="url">Course URL: atelier.academy/courses/<b>designing-space</b> <i data-i="pencil" data-s="13"></i></div>
+   <div class="l">Description</div>
+   <div class="ed"><div class="tb"><b>B</b><i>I</i><u>U</u><i data-i="list" data-s="16"></i><i data-i="list-ordered" data-s="16"></i><i data-i="link" data-s="16"></i><i data-i="image" data-s="16"></i><div class="r"><span class="on">Classic</span><span>Gutenberg</span><span>Elementor</span></div></div>
+    <div class="bd">Every lesson ends with something you make. You'll sketch, model and present real rooms — a reading corner, a small apartment, a gallery entrance — and receive written critique from the instructors on each project.</div></div>
+  </div>
+  <div class="pan"><div class="l" style="font-size:16px;margin-bottom:16px">Course Settings</div>
+   <div class="st"><div class="tabs"><div class="on"><i data-i="settings" data-s="16"></i>General</div><div><i data-i="calendar-days" data-s="16"></i>Content Drip</div><div><i data-i="users" data-s="16"></i>Enrollment</div><div><i data-i="layers" data-s="16"></i>BuddyPress</div></div>
+    <div class="bd">
+     <div><div class="l">Difficulty Level</div><div class="seg"><div>All Levels</div><div class="on">Beginner</div><div>Intermediate</div><div>Expert</div></div></div>
+     <div class="row" style="justify-content:space-between"><div><b style="font-weight:600">Public Course</b><div class="mut" style="font-size:13.5px">Make this course public. No enrollment required.</div></div><span class="tg"></span></div>
+     <div class="row" style="justify-content:space-between"><div><b style="font-weight:600">Q&amp;A</b><div class="mut" style="font-size:13.5px">Enable the Q&amp;A section for your course.</div></div><span class="tg on"></span></div>
+    </div></div>
+  </div>
+  <div class="pan"><div class="l" style="font-size:16px;margin-bottom:16px">Pricing</div>
+   <div class="g2"><div><div class="l">Pricing Model</div><div class="seg"><div>Free</div><div class="on">Paid</div></div></div><div><div class="l">Purchase Options</div><div class="in" style="justify-content:space-between">One-time purchase only<i data-i="chevron-down" data-s="15" class="mut"></i></div></div></div>
+   <div class="g2" style="margin-top:16px"><div><div class="l">Regular Price</div><div class="in"><span class="mut">$</span>149.00</div></div><div><div class="l">Sale Price</div><div class="in"><span class="mut">$</span>89.00</div></div></div>
+   <div class="row" style="margin-top:16px;gap:10px;color:var(--muted);font-size:13.5px"><i data-i="info" data-s="15"></i>Sold with the built-in checkout · Stripe, Paymob, Fawaterak, Kashier and Payoneer are active. <a style="color:var(--ink);font-weight:600">Change</a></div>
+  </div>
+ </div>
+ <div class="side">
+  <div class="pan"><h4>Visibility</h4><div class="rad on"><i></i>Public</div><div class="rad"><i></i>Password protected</div><div class="rad"><i></i>Private</div><div class="mut" style="font-size:12.5px;margin-top:8px">Last updated on Nov 30, 2026, 4:12 PM</div></div>
+  <div class="pan"><h4>Schedule<span class="tg"></span></h4><div class="mut" style="font-size:13.5px">Publish later, or show as “Coming soon” with a curriculum preview.</div></div>
+  <div class="pan"><h4>Featured Image</h4><div class="thumb photo" style="background-image:url(img/art-gallery.webp)"><div class="act"><a class="btn btn-white btn-sm" style="height:32px">Replace</a><a class="btn btn-white btn-sm" style="height:32px;padding:0 10px"><i data-i="trash-2" data-s="14"></i></a></div></div></div>
+  <div class="pan"><h4>Intro Video</h4><div class="in" style="justify-content:space-between"><span class="row" style="gap:8px"><i data-i="monitor-play" data-s="16"></i>Vimeo · trailer-v3</span><i data-i="pencil" data-s="15" class="mut"></i></div></div>
+  <div class="pan"><h4>Categories</h4><div class="chips"><span class="tag t-soft">Architecture</span><span class="tag t-soft">Interior design</span><span class="tag t-line">+ Add</span></div></div>
+  <div class="pan"><h4>Tags</h4><div class="chips"><span class="tag t-soft">interiors</span><span class="tag t-soft">light</span><span class="tag t-soft">materials</span><span class="tag t-line">+ Add</span></div></div>
+  <div class="pan"><h4>Author</h4><div class="person"><span class="av photo" style="background-image:url(img/man-in-hat.webp)"></span><div><b style="font-weight:600">Layla Nasser</b><div class="mut" style="font-size:12.5px">layla@atelier.academy</div></div></div>
+   <h4 style="margin-top:14px">Instructors</h4><div class="person"><span class="av" style="background:#57534e">KS</span><div style="flex:1"><b style="font-weight:600">Karim Saad</b><div class="mut" style="font-size:12.5px">Co-instructor</div></div><i data-i="x" data-s="15" class="mut"></i></div><a class="btn btn-line btn-sm" style="width:100%;margin-top:6px"><i data-i="user-plus" data-s="15"></i>Add instructor</a></div>
+ </div>
+</div>
+<script src="icons.js"></script><script>document.querySelectorAll(".ic-star").forEach(s=>s.style.fill="currentColor")</script></body></html>

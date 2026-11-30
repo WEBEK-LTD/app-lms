@@ -1,0 +1,47 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><link rel="stylesheet" href="v5.css"><style>
+body{min-height:1000px}
+.wrap{display:grid;grid-template-columns:1fr 1fr;height:1000px}
+.l{position:relative;overflow:hidden;padding:56px;display:flex;flex-direction:column}
+.l .ph{position:absolute;inset:0;background:url(img/angular-roof.webp) center/cover;opacity:.35}
+.l .fade{position:absolute;inset:0;background:linear-gradient(160deg,rgba(9,9,11,.6),var(--bg) 85%)}
+.l>*{position:relative}
+.logo2{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;letter-spacing:-.04em}
+.logo2 .m{width:40px;height:40px;border-radius:12px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center}
+.steps{margin-top:auto;display:grid;gap:16px;max-width:460px}
+.st{display:flex;gap:16px;align-items:flex-start}
+.st .n{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.st.done .n{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.st b{display:block}.st span{color:var(--mut);font-size:14px}
+.r{display:grid;place-items:center;background:var(--bg-2);border-left:1px solid var(--line)}
+.card{width:520px;padding:36px}
+.key{display:flex;gap:8px;margin:8px 0 6px}
+.key div{flex:1;height:56px;border-radius:12px;border:1px solid var(--line);background:var(--input);display:grid;place-items:center;font-family:ui-monospace,monospace;font-size:17px;font-weight:600;letter-spacing:.08em}
+.key .f{border-color:var(--brand)}
+.key span{align-self:center;color:var(--faint)}
+.or{display:flex;align-items:center;gap:12px;color:var(--faint);font-size:13px;margin:22px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.site{display:flex;gap:12px;align-items:center;padding:14px;border-radius:14px;background:var(--chip);font-size:14px;margin-top:18px}
+.ok{display:grid;gap:10px;margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+.ok div{display:flex;justify-content:space-between;font-size:14px}.ok span{color:var(--mut)}
+</style></head><body>
+<div class="wrap">
+ <div class="l"><div class="ph"></div><div class="fade"></div>
+  <div class="logo2"><span class="m">Y</span>Yalla LMS</div>
+  <div style="margin-top:120px;max-width:540px"><div class="h1" style="font-size:64px">Activate Yalla LMS for this site.</div><p class="mut" style="font-size:17px;margin-top:20px;line-height:1.6">Yalla LMS is included with your Yallapp plan. Copy the activation code from your Yallapp dashboard and paste it here.</p></div>
+  <div class="steps">
+   <div class="st done"><span class="n"><i data-i="check" data-s="15" data-w="3"></i></span><div><b>Plugin installed</b><span>Yalla LMS 1.0.0 and Yalla Theme</span></div></div>
+   <div class="st"><span class="n">2</span><div><b>Open yallapp.com.tr › Your app › Yalla LMS</b><span>Your activation code is shown there with a Copy button.</span></div></div>
+   <div class="st"><span class="n">3</span><div><b>Paste the code and activate</b><span>One code works on one website. Move it any time from Yallapp.</span></div></div>
+  </div></div>
+ <div class="r"><div class="card glass">
+  <div class="h3">Activation code</div><p class="mut" style="font-size:14px;margin-top:4px">Format YLMS-XXXX-XXXX-XXXX</p>
+  <div class="key"><div class="f">YLMS</div><span>–</span><div class="f">7K4P</div><span>–</span><div class="f">Q9WD</div><span>–</span><div>&nbsp;</div></div>
+  <a class="btn b-pri b-lg" style="width:100%;margin-top:16px"><i data-i="key-round" data-s="17"></i>Activate</a>
+  <div class="or">or</div>
+  <a class="btn b-glass b-lg" style="width:100%"><i data-i="link" data-s="17"></i>Connect with my Yallapp account</a>
+  <p class="mut" style="font-size:13px;margin-top:10px;text-align:center">Opens Yallapp, you approve this site, and the code is filled in for you.</p>
+  <div class="site"><i data-i="globe" data-s="18"></i><span style="flex:1">This site: <b>atelier.academy</b></span><span class="tag">Not activated</span></div>
+  <div class="ok"><div><span>Until it's activated</span><b>Only this screen works</b></div><div><span>Need help?</span><b style="color:var(--brand)">Contact Yallapp support</b></div></div>
+ </div></div>
+</div>
+<script src="icons.js"></script></body></html>

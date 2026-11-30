@@ -1,0 +1,157 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="academy.css"><style>
+.top{padding-bottom:44px}
+.crumb{font-size:14px;color:var(--on-panel-mut);margin:16px 0 20px}.crumb b{color:#fff;font-weight:600}
+.tt{display:flex;justify-content:space-between;align-items:flex-end}
+.tt p{color:var(--on-panel-mut);font-size:16px;margin-top:14px;max-width:560px}
+.score{display:flex;gap:16px;align-items:center;padding:14px 22px 14px 14px;border:1px solid var(--panel-line);border-radius:22px;background:rgba(255,255,255,.04)}
+.score .i{width:48px;height:48px;border-radius:14px;background:var(--hi);color:var(--panel);display:grid;place-items:center}
+.score b{display:block;font-size:16px}.score span{font-size:13px;color:var(--on-panel-mut)}
+.acc{display:grid;grid-template-columns:280px 1fr;gap:24px;margin-top:40px;align-items:start}
+.back{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:0 6px 14px}
+.menu{padding:14px}
+.menu .mh{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:8px 14px 10px}
+.menu a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;font-weight:600;font-size:14.5px;color:var(--ink-2)}
+.menu a.on{background:var(--panel);color:#fff}
+.menu a.sub{background:var(--soft)}
+.menu a .ch{margin-left:auto;opacity:.6;display:flex}
+.menu .sep{height:1px;background:var(--line);margin:8px 6px}
+.sec{padding:30px;margin-bottom:16px}
+.sec .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:20px}
+.sec h3{font-size:24px;letter-spacing:-.03em}
+.sec .hd p{font-size:14px;color:var(--mut);margin-top:4px;max-width:560px}
+.m{display:flex;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.m .i{width:44px;height:44px;border-radius:13px;background:var(--soft);display:grid;place-items:center;flex:none}
+.m .t{flex:1;min-width:0}
+.m .t b{display:block;font-size:15px}.m .t span{font-size:13px;color:var(--mut)}
+.sw{width:46px;height:27px;border-radius:999px;background:#c9d2cf;position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3.5px;left:4px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw.on{background:var(--panel)}.sw.on::after{left:22px}
+.st{font-size:12.5px;font-weight:700;width:30px;text-align:right}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two .sec{margin-bottom:0;display:flex;flex-direction:column}
+.fl{display:grid;gap:14px}
+.field.v{color:var(--ink)}
+.field.ed{background:#fff;border-color:var(--panel);color:var(--ink);letter-spacing:.2em}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:10px}
+.meter span{height:5px;border-radius:9px;background:var(--line)}
+.meter .on{background:var(--ok)}
+.mh2{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-top:7px}
+.mh2 b{color:var(--ok)}
+.sent{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--ok-soft);color:var(--ok);font-size:13px;font-weight:600}
+.otp{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.otp span{height:52px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:22px;font-weight:800;border:1.5px solid transparent}
+.otp .on{background:#fff;border-color:var(--cta)}
+.otp .on::after{content:"";width:2px;height:22px;background:var(--cta)}
+.rs{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut)}
+.rs b{color:var(--ink)}
+.act{margin-top:auto;padding-top:20px;display:flex;gap:10px}
+.tfa{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.opt{border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.opt .rd{width:20px;height:20px;border-radius:50%;border:2px solid #c9d2cf;flex:none}
+.opt.on{border:1.5px solid var(--panel)}.opt.on .rd{border:6px solid var(--panel)}
+.opt b{display:block;font-size:14.5px}.opt span{font-size:12.5px;color:var(--mut)}
+.dsec{margin-top:50px}
+.dsec .h2{font-size:40px}
+.lim{display:grid;gap:16px;margin-top:24px}
+main{min-width:0}
+.lim .card{padding:26px}
+.lim .dk{background:var(--panel);color:#fff;border:0;display:grid;grid-template-columns:260px 1fr auto;gap:36px;align-items:center}
+.lim .dk p{color:var(--on-panel-mut);font-size:14px}
+.lim .big{font-size:46px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.lim .big small{font-size:15px;color:var(--on-panel-mut);letter-spacing:0;font-weight:600}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:16px}
+.slots span{height:8px;border-radius:9px;background:var(--cta)}
+.dv{display:flex;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.dv:first-of-type{border-top:0;padding-top:4px}
+.dv .i{width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;flex:none}
+.dv .t{flex:1;min-width:0}
+.dv .t b{display:flex;align-items:center;gap:8px;font-size:15px}
+.dv .t span{font-size:13px;color:var(--mut)}
+.dv .meta{width:240px;font-size:13px;color:var(--ink-2)}
+.dv .meta div{display:flex;gap:7px;align-items:center}
+.dv .meta .ic{color:var(--mut)}
+.dv.old{opacity:.6}
+.tag.wr{background:var(--warn-soft);color:var(--warn)}
+.log{margin-top:16px;padding:8px 26px}
+.lg{display:grid;grid-template-columns:34px 1fr 190px 170px 110px;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.lg:last-child{border:0}
+.lg.h{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding:12px 0}
+.lg .ic{color:var(--panel)}
+.lg b{font-weight:700}
+.lg .mut{font-size:13px}
+</style></head><body>
+<div class="panel top"><div class="wrap">
+ <div data-hdr="-" data-cart="2" data-user="Ahmed"></div>
+ <div class="crumb">Dashboard / Settings / <b>Login &amp; security</b></div>
+ <div class="tt"><div><div class="h1">Login &amp; security</div><p>Choose how you sign in, keep your number up to date and see every device that has access to your courses.</p></div>
+  <div class="score"><span class="i"><i data-i="shield-check" data-s="24"></i></span><div><b>Your account is well protected</b><span>Verified phone · Two-step login on</span></div></div></div>
+</div></div>
+
+<div class="wrap"><div class="acc">
+ <aside>
+  <a class="back"><i data-i="arrow-left" data-s="16"></i>Back to dashboard</a>
+  <div class="card menu">
+   <div class="mh">Account settings</div>
+   <a><i data-i="user" data-s="17"></i>Personal info</a>
+   <a class="on"><i data-i="key-round" data-s="17"></i>Login &amp; security<span class="ch"><i data-i="chevron-right" data-s="15"></i></span></a>
+   <a class="sub"><i data-i="smartphone" data-s="17"></i>Devices &amp; activity</a>
+   <a><i data-i="shield-check" data-s="17"></i>Privacy &amp; data</a>
+   <div class="sep"></div>
+   <a><i data-i="trash-2" data-s="17"></i>Delete account</a>
+  </div>
+ </aside>
+ <main>
+  <div class="card sec">
+   <div class="hd"><div><h3>Sign-in methods</h3><p>Keep at least one method on. Login codes are sent through Waabek and expire after 10 minutes.</p></div></div>
+   <div class="m"><span class="i"><i data-i="key-round" data-s="19"></i></span><div class="t"><b>Email and password</b><span>ahmed.m@example.com · password changed 3 months ago</span></div><a class="btn line sm">Change password</a><span class="sw on"></span><span class="st">On</span></div>
+   <div class="m"><span class="i"><i data-i="mail-check" data-s="19"></i></span><div class="t"><b>Email code</b><span>A 6-digit code sent to your inbox</span></div><span class="sw"></span><span class="st mut">Off</span></div>
+   <div class="m"><span class="i"><i data-i="message-circle" data-s="19"></i></span><div class="t"><b>WhatsApp code</b><span>+20 10 1234 5678 · your most used method</span></div><span class="tag ok">Recommended</span><span class="sw on"></span><span class="st">On</span></div>
+   <div class="m"><span class="i"><i data-i="phone" data-s="19"></i></span><div class="t"><b>Phone number and password</b><span>Same password as your email login</span></div><span class="sw"></span><span class="st mut">Off</span></div>
+   <div class="m"><span class="i" style="font-weight:800">G</span><div class="t"><b>Google</b><span>Connected as ahmed.m@example.com</span></div><a class="btn line sm">Disconnect</a></div>
+  </div>
+
+  <div class="two">
+   <div class="card sec"><div class="hd"><div><h3>Change password</h3><p>At least 10 characters, with a number.</p></div></div>
+    <div class="fl"><div><span class="lbl">Current password</span><div class="field v">••••••••••••</div></div>
+     <div><span class="lbl">New password</span><div class="field ed">••••••••••••••</div><div class="meter"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div><div class="mh2"><span>14 characters · 1 number</span><b>Strong</b></div></div>
+     <div><span class="lbl">Confirm new password</span><div class="field v">••••••••••••••<span style="margin-left:auto;display:flex;color:var(--ok)"><i data-i="circle-check" data-s="16"></i></span></div></div></div>
+    <div class="act"><a class="btn dark">Update password</a><a class="btn line">Forgot it?</a></div></div>
+   <div class="card sec"><div class="hd"><div><h3>Change phone number</h3><p>Your new number becomes your WhatsApp login.</p></div></div>
+    <div class="fl"><div><span class="lbl">New mobile number</span><div class="field v">🇪🇬 +20 11 5550 2210<span style="margin-left:auto;font-size:13px;font-weight:700">Edit</span></div></div>
+     <div class="sent"><i data-i="circle-check" data-s="16"></i>Code sent on WhatsApp to +20 11 5550 2210</div>
+     <div><span class="lbl">Enter the 6-digit code</span><div class="otp"><span>7</span><span>2</span><span>9</span><span>0</span><span class="on"></span><span></span></div></div>
+     <div class="rs"><span class="row" style="gap:6px"><i data-i="timer" data-s="14"></i>Resend in <b>0:37</b></span><b>Send by email instead</b></div></div>
+    <div class="act"><a class="btn cta">Confirm new number</a></div></div>
+  </div>
+
+  <div class="card sec" style="margin-top:16px">
+   <div class="hd"><div><h3>Two-step login</h3><p>When you sign in on a new device with your password, we also ask for a code. Trusted devices are remembered for 30 days.</p></div><div class="row"><span class="sw on"></span><span class="st">On</span></div></div>
+   <div class="tfa"><div class="opt on"><span class="rd"></span><div><b>Code on WhatsApp</b><span>+20 10 1234 5678</span></div></div><div class="opt"><span class="rd"></span><div><b>Code by email</b><span>ahmed.m@example.com</span></div></div></div>
+  </div>
+
+  <div class="dsec">
+   <div class="eb">Devices &amp; activity</div>
+   <div class="h2">Where you're <span class="g">signed in.</span></div>
+   <div class="lim">
+    <div class="card dk"><div><span class="eb" style="color:var(--hi);display:block">Device limit</span><div class="big">2 of 2 <small>devices</small></div><div class="slots"><span></span><span></span></div></div>
+     <p>Your plan allows 2 devices at a time so courses stay personal. Signing in on a third device asks you to sign one out first.</p>
+     <div class="row" style="font-size:13px;color:var(--on-panel-mut);gap:8px;white-space:nowrap"><i data-i="refresh-cw" data-s="14"></i>2 device swaps left this month</div></div>
+    <div class="card">
+     <div class="dv"><span class="i"><i data-i="smartphone" data-s="21"></i></span><div class="t"><b>iPhone 14 · Atelier app <span class="tag ok">This device</span></b><span>iOS 18.1 · app 3.4.0</span></div><div class="meta"><div><i data-i="map-pin" data-s="14"></i>Cairo, Egypt</div><div><i data-i="clock" data-s="14"></i>Active now</div></div><a class="btn line sm" style="visibility:hidden">Sign out</a></div>
+     <div class="dv"><span class="i"><i data-i="monitor-play" data-s="21"></i></span><div class="t"><b>Chrome on Windows</b><span>Windows 11 · Chrome 131</span></div><div class="meta"><div><i data-i="map-pin" data-s="14"></i>Giza, Egypt</div><div><i data-i="clock" data-s="14"></i>Last active 2 hours ago</div></div><a class="btn line sm">Sign out</a></div>
+     <div class="dv old"><span class="i"><i data-i="monitor-play" data-s="21"></i></span><div class="t"><b>Safari on Mac <span class="tag lt">Signed out</span></b><span>macOS 15 · removed to free a slot</span></div><div class="meta"><div><i data-i="map-pin" data-s="14"></i>Alexandria, Egypt</div><div><i data-i="clock" data-s="14"></i>14 Nov 2026</div></div><a class="btn line sm" style="visibility:hidden">Sign out</a></div>
+     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:16px;border-top:1px solid var(--line)"><span class="mut" style="font-size:13px">Don't recognise a device? Sign it out and change your password.</span><a class="btn dark sm"><i data-i="log-out" data-s="15"></i>Sign out all other devices</a></div>
+    </div>
+   </div>
+   <div class="card log">
+    <div class="lg h"><span></span><span>Activity</span><span>Device</span><span>Location</span><span>When</span></div>
+    <div class="lg"><i data-i="message-circle" data-s="17"></i><b>Signed in with WhatsApp code</b><span class="mut">iPhone · Atelier app</span><span class="mut">Cairo, Egypt</span><span class="mut">Today, 8:12 pm</span></div>
+    <div class="lg"><i data-i="key-round" data-s="17"></i><b>Signed in with password + code</b><span class="mut">Chrome on Windows</span><span class="mut">Giza, Egypt</span><span class="mut">Today, 6:40 pm</span></div>
+    <div class="lg"><i data-i="log-out" data-s="17"></i><b>Device signed out — Safari on Mac</b><span class="mut">iPhone · Atelier app</span><span class="mut">Cairo, Egypt</span><span class="mut">14 Nov, 9:03 am</span></div>
+    <div class="lg"><i data-i="triangle-alert" data-s="17"></i><b>Blocked: wrong code 3 times</b><span class="mut">Chrome on Android</span><span class="mut">Tanta, Egypt</span><span class="mut">2 Nov, 11:47 pm</span></div>
+   </div>
+  </div>
+ </main>
+</div></div>
+<div data-foot></div>
+<script src="academy.js"></script><script src="icons.js"></script></body></html>

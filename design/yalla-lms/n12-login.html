@@ -1,0 +1,60 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><link rel="stylesheet" href="v5.css"><style>
+body{height:1000px;overflow:hidden}
+.lay{display:grid;grid-template-columns:1.1fr 1fr;height:1000px}
+.art{position:relative;overflow:hidden}
+.art .ph{position:absolute;inset:0;background:url(img/museum.webp) center/cover}
+.art .fade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,9,11,.92) 0%,rgba(9,9,11,.2) 55%,rgba(9,9,11,.35) 100%)}
+.art .in{position:absolute;left:56px;right:56px;bottom:56px;color:#fff;z-index:2}
+.art .logo{position:absolute;left:56px;top:44px;z-index:2;color:#fff}
+.art .logo i{background:#fff}.art .logo i::after{border-color:#09090b;border-right-color:transparent}
+.q{font-size:44px;font-weight:700;letter-spacing:-.045em;line-height:1.05;max-width:560px}
+.side{display:grid;place-items:center;background:var(--bg);position:relative}
+.card{width:470px;padding:34px}
+.tabs{display:flex;gap:4px;background:var(--chip);padding:4px;border-radius:12px;border:1px solid var(--line);margin-bottom:26px}
+.tabs div{flex:1;text-align:center;padding:9px;border-radius:9px;font-weight:600;font-size:14.5px;color:var(--mut)}
+.tabs .on{background:var(--pri-bg);color:var(--pri-ink)}
+.lbl2{font-size:13px;color:var(--mut);margin:0 0 8px;font-weight:500}
+.seg{display:flex;gap:6px;margin-bottom:18px}
+.seg div{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:12px;border:1px solid var(--line);font-weight:600;font-size:14px;color:var(--mut);background:var(--input)}
+.seg .on{border-color:var(--brand);color:var(--ink);box-shadow:0 0 0 1px var(--brand)}.seg .on .ic{color:var(--brand)}
+.phone{display:flex;gap:8px}
+.cc{width:110px;justify-content:space-between}
+.otp{display:flex;gap:8px;margin:6px 0 10px}
+.otp div{flex:1;height:58px;border-radius:12px;border:1px solid var(--line);background:var(--input);display:grid;place-items:center;font-size:24px;font-weight:700}
+.otp .f{border-color:var(--brand)}
+.otp .c{border-color:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+.wa{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--brand-soft);color:var(--ink-2);font-size:13.5px;margin:16px 0}
+.wa b{color:var(--ink)}
+.or{display:flex;align-items:center;gap:12px;color:var(--faint);font-size:13px;margin:22px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.cons{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mut);margin-top:18px}
+.cons i.cb{width:18px;height:18px;border-radius:5px;background:var(--brand);flex:none;margin-top:1px;display:grid;place-items:center;color:var(--brand-ink)}
+.combos{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;gap:8px;font-size:12.5px;color:var(--mut)}
+.combos span{white-space:nowrap;padding:6px 10px;border-radius:8px;border:1px solid var(--line)}
+.combos .on{border-color:var(--brand);color:var(--brand)}
+</style></head><body>
+<div class="lay">
+ <div class="art"><div class="ph"></div><div class="fade"></div><div class="grain"></div>
+  <div class="logo"><i></i>atelier</div>
+  <div class="in"><div class="q">Pick up exactly where you stopped.</div><p style="color:rgba(255,255,255,.7);font-size:17px;margin-top:14px;max-width:480px">Your courses, exams and certificates — on the web and in the Atelier app.</p></div></div>
+ <div class="side">
+  <div class="card glass">
+   <div class="tabs"><div class="on">Sign in</div><div>Create account</div></div>
+   <div class="lbl2">Sign in with</div>
+   <div class="seg"><div><i data-i="at-sign" data-s="17"></i>Email</div><div class="on"><i data-i="smartphone" data-s="17"></i>Phone</div></div>
+   <div class="seg"><div><i data-i="key-round" data-s="17"></i>Password</div><div class="on"><i data-i="message-circle" data-s="17"></i>WhatsApp code</div></div>
+   <span class="lbl">Phone number</span>
+   <div class="phone"><div class="field cc">🇪🇬 +20<i data-i="chevron-down" data-s="14" class="mut"></i></div><div class="field" style="flex:1">10 1234 5678</div></div>
+   <div class="wa"><i data-i="circle-check" data-s="17" style="color:var(--brand)"></i><span>We sent a 6-digit code to <b>WhatsApp +20 10 •••• 5678</b></span></div>
+   <span class="lbl">Verification code</span>
+   <div class="otp"><div class="f">4</div><div class="f">8</div><div class="f">2</div><div class="c"></div><div></div><div></div></div>
+   <div class="row" style="justify-content:space-between;font-size:13.5px"><span class="mut">Resend code in 0:42</span><a style="font-weight:600">Change number</a></div>
+   <a class="btn b-pri b-lg" style="width:100%;margin-top:20px">Verify and sign in</a>
+   <div class="or">or</div>
+   <a class="btn b-glass" style="width:100%"><b style="font-size:16px">G</b>Continue with Google</a>
+   <div class="cons"><i class="cb"><i data-i="check" data-s="12" data-w="3"></i></i><span>I agree to the Terms of Service and Privacy Policy.</span></div>
+  </div>
+  <div class="combos"><span>Email + password</span><span>Email + code</span><span>Phone + password</span><span class="on">Phone + code</span></div>
+ </div>
+</div>
+<script src="icons.js"></script></body></html>

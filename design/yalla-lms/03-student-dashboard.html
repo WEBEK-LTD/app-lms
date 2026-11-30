@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="v4.css"><style>
+.lay{display:grid;grid-template-columns:260px 1fr;min-height:1180px}
+.sb{border-right:1px solid var(--line);padding:24px 16px}
+.sb .me{display:flex;gap:12px;align-items:center;padding:6px 10px 22px}
+.sb a{display:flex;gap:12px;align-items:center;padding:9px 10px;border-radius:8px;font-weight:500;color:var(--ink-2);font-size:14.5px}
+.sb a .ic{color:var(--muted)}
+.sb a.on{background:var(--soft);color:var(--ink);font-weight:600}.sb a.on .ic{color:var(--ink)}
+.sb .c{margin-left:auto;font-size:12px;color:var(--muted)}
+.sb .sep{font-size:13px;color:var(--faint);padding:20px 10px 6px;font-weight:500}
+.main{padding:36px 48px;background:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:14px;margin:28px 0 44px}
+.stats>div{padding:22px 24px;border-right:1px solid var(--line-2)}.stats>div:last-child{border:0}
+.stats b{font-size:40px;font-weight:700;letter-spacing:-.05em;display:block;line-height:1;margin-top:10px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+.cc{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:48px}
+.co .photo{aspect-ratio:16/10;border-radius:12px}
+.co .t{font-weight:700;font-size:17px;letter-spacing:-.02em;margin:14px 0 2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ev{display:flex;gap:16px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line-2)}
+.ev .d{width:50px;text-align:center;flex:none}
+.ev .d b{font-size:24px;font-weight:700;letter-spacing:-.04em;display:block;line-height:1}
+.ev .d small{font-size:12px;color:var(--muted);font-weight:500}
+</style></head><body>
+<div class="hdr"><div class="logo"><span class="m"></span>atelier</div><nav><a>Courses</a><a>Paths</a><a>Live classes</a><a>Exams</a></nav><div class="sp"></div><i data-i="bell" data-s="20"></i><span class="av photo" style="background-image:url(img/man-in-hat.webp)"></span></div>
+<div class="lay">
+ <div class="sb">
+  <a class="on"><i data-i="layout-dashboard" data-s="18"></i>Dashboard</a><a><i data-i="user" data-s="18"></i>My Profile</a><a><i data-i="book-open" data-s="18"></i>Enrolled Courses<span class="c">12</span></a><a><i data-i="heart" data-s="18"></i>Wishlist</a><a><i data-i="star" data-s="18"></i>Reviews</a><a><i data-i="clipboard-check" data-s="18"></i>My Quiz Attempts</a><a><i data-i="receipt" data-s="18"></i>Order History</a><a><i data-i="messages-square" data-s="18"></i>Question &amp; Answer</a><a><i data-i="calendar" data-s="18"></i>Calendar</a><a><i data-i="award" data-s="18"></i>Certificates</a>
+  <div class="sep">Instructor</div>
+  <a><i data-i="graduation-cap" data-s="18"></i>My Courses</a><a><i data-i="package" data-s="18"></i>My Bundles</a><a><i data-i="notebook-pen" data-s="18"></i>Assignments</a><a><i data-i="megaphone" data-s="18"></i>Announcements</a><a><i data-i="clipboard-list" data-s="18"></i>Quiz Attempts</a><a><i data-i="chart-line" data-s="18"></i>Analytics</a><a><i data-i="wallet" data-s="18"></i>Withdrawals</a>
+  <div class="sep">Account</div><a><i data-i="settings" data-s="18"></i>Settings</a><a><i data-i="log-out" data-s="18"></i>Logout</a>
+ </div>
+ <div class="main">
+  <div class="row" style="justify-content:space-between"><div class="h2">Dashboard</div><a class="btn btn-dark btn-sm"><i data-i="plus" data-s="15"></i>Create a course</a></div>
+  <div class="stats"><div><span class="label">Enrolled Courses</span><b>12</b></div><div><span class="label">Active Courses</span><b>4</b></div><div><span class="label">Completed Courses</span><b>8</b></div><div><span class="label">Certificates</span><b>7</b></div></div>
+  <div class="sh"><div class="h3">In progress</div><a class="row" style="font-weight:600;gap:6px;font-size:14px">View all<i data-i="arrow-right" data-s="15"></i></a></div>
+  <div class="cc">
+   <div class="co"><div class="photo" style="background-image:url(img/art-gallery.webp)"></div><div class="t">Designing Space</div><div class="mut" style="font-size:14px">Next: Light as a building material</div><div class="row" style="margin-top:12px"><div class="bar" style="flex:1"><i style="width:37%"></i></div><span style="font-size:13px;font-weight:600">37%</span></div></div>
+   <div class="co"><div class="photo" style="background-image:url(img/tourist-and-building.webp)"></div><div class="t">Street and Architectural Photography</div><div class="mut" style="font-size:14px">Next: Final exam</div><div class="row" style="margin-top:12px"><div class="bar" style="flex:1"><i style="width:92%"></i></div><span style="font-size:13px;font-weight:600">92%</span></div></div>
+   <div class="co"><div class="photo" style="background-image:url(img/parthenon-square.webp)"></div><div class="t">Classical Orders</div><div class="mut" style="font-size:14px">Next: The Doric temple</div><div class="row" style="margin-top:12px"><div class="bar" style="flex:1"><i style="width:14%"></i></div><span style="font-size:13px;font-weight:600">14%</span></div></div>
+  </div>
+  <div class="two">
+   <div><div class="h3" style="margin-bottom:16px">Upcoming</div><div class="card">
+    <div class="ev"><div class="d"><b>02</b><small>Dec</small></div><div style="flex:1"><b style="font-weight:600">Assignment due: Sketch your own room</b><div class="mut" style="font-size:13.5px">Designing Space · 11:59 PM</div></div><span class="tag t-warn">2 days</span></div>
+    <div class="ev"><div class="d"><b>09</b><small>Dec</small></div><div style="flex:1"><b style="font-weight:600">Live studio critique</b><div class="mut" style="font-size:13.5px">Zoom · 7:00 PM</div></div><a class="btn btn-line btn-sm">Join</a></div>
+    <div class="ev" style="border:0"><div class="d"><b>12</b><small>Dec</small></div><div style="flex:1"><b style="font-weight:600">Topic 3 unlocks</b><div class="mut" style="font-size:13.5px">Materials that age well</div></div><span class="tag t-soft">Content drip</span></div>
+   </div></div>
+   <div><div class="h3" style="margin-bottom:16px">My Quiz Attempts</div><div class="card" style="overflow:hidden"><table>
+    <tr><th>Quiz</th><th>Marks</th><th>Result</th></tr>
+    <tr><td><b style="font-weight:600">Reading a plan</b><div class="mut" style="font-size:13px">Nov 29 · 12 questions</div></td><td>90%</td><td><span class="tag t-ok">Pass</span></td></tr>
+    <tr><td><b style="font-weight:600">Street photography final</b><div class="mut" style="font-size:13px">Nov 27 · 40 questions</div></td><td>—</td><td><span class="tag t-warn">Pending</span></td></tr>
+    <tr><td style="border:0"><b style="font-weight:600">The classical orders</b><div class="mut" style="font-size:13px">Nov 24 · 15 questions</div></td><td style="border:0">40%</td><td style="border:0"><span class="tag t-bad">Fail</span></td></tr>
+   </table></div></div>
+  </div>
+ </div>
+</div>
+<script src="icons.js"></script></body></html>

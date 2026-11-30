@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="academy.css"><style>
+.top{padding-bottom:50px}
+.sbox{display:flex;align-items:center;gap:14px;height:68px;border-radius:999px;background:#fff;color:var(--ink);padding:0 8px 0 26px;margin-top:30px;max-width:860px}
+.sbox .q{flex:1;font-size:22px;font-weight:600;letter-spacing:-.02em}
+.sbox .x{width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--mut)}
+.tabs{display:flex;gap:2px;padding:5px;border-radius:999px;border:1px solid var(--panel-line);margin-top:24px;width:max-content}
+.tabs span{padding:9px 16px;border-radius:999px;font-size:14px;font-weight:600;color:var(--on-panel-mut);display:flex;gap:8px;align-items:center}
+.tabs span small{font-size:11.5px;opacity:.7}
+.tabs .on{background:#fff;color:var(--ink)}
+.sec-label{display:flex;align-items:center;gap:14px;margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.sec-label::after{content:"";flex:1;height:1px;background:var(--line)}
+.grp{margin-top:56px}
+.grp .gh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px}
+.grp .gh h3{font-size:30px;letter-spacing:-.04em;display:flex;align-items:center;gap:12px}
+.grp .gh h3 small{font-size:14px;color:var(--mut);font-weight:600;letter-spacing:0}
+.grp .gh a{font-weight:700;font-size:14px;display:flex;gap:6px;align-items:center}
+mark{background:rgba(240,128,60,.18);color:inherit;border-radius:4px;padding:0 3px}
+.cs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cc{padding:10px;border-radius:24px}
+.cc .im{height:180px;border-radius:16px;position:relative}
+.cc .im .tag{position:absolute;left:12px;top:12px}
+.cc .bd{padding:16px 10px 8px}
+.cc h4{font-size:18px;letter-spacing:-.025em;line-height:1.3}
+.cc p{font-size:13.5px;color:var(--mut);margin:6px 0 14px}
+.cc .ft{display:flex;justify-content:space-between;align-items:center}
+.cc .pr{font-size:20px;font-weight:800;letter-spacing:-.04em}
+.ls{padding:6px 22px}
+.ls .it{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ls .it:last-child{border:0}
+.ls .ib{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--panel);flex:none}
+.ls .t{flex:1}.ls .t b{display:block;font-size:15.5px}.ls .t span{font-size:13px;color:var(--mut)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ar{display:flex;gap:16px;padding:12px;align-items:center}
+.ar .im{width:120px;height:96px;border-radius:14px;flex:none}
+.ar b{display:block;font-size:16px;letter-spacing:-.02em;line-height:1.3}.ar span{font-size:13px;color:var(--mut)}
+.ps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pp{display:flex;gap:14px;padding:12px;align-items:center}
+.pp .im{width:84px;height:84px;border-radius:14px;flex:none}
+.pp b{display:block;font-size:15px;line-height:1.3}.pp .pr{font-weight:800;margin-top:4px}
+.divider{margin:110px 0 0;padding:26px 0;border-top:2px dashed var(--line);border-bottom:2px dashed var(--line);display:flex;justify-content:center;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.nf{margin-top:10px;padding:70px 0 80px;text-align:center;position:relative}
+.nf .num{font-size:260px;line-height:.85;font-weight:800;letter-spacing:-.07em;color:var(--hi)}
+.nf .num span{color:#fff;opacity:.12}
+.nf p{color:var(--on-panel-mut);font-size:18px;max-width:560px;margin:22px auto 0}
+.nf .sbox{margin:34px auto 0;max-width:640px;height:60px}
+.nf .sbox .q{font-size:16px;color:var(--mut);font-weight:500}
+.pop{display:flex;justify-content:center;gap:8px;margin-top:22px;flex-wrap:wrap;font-size:14px}
+.pop span{color:var(--on-panel-mut);margin-right:4px;align-self:center}
+.pop a{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--panel-line);display:flex;align-items:center;font-weight:600}
+.links{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.lk{padding:24px;display:flex;flex-direction:column;gap:16px;min-height:190px}
+.lk .ib{width:46px;height:46px;border-radius:14px;background:var(--soft);display:grid;place-items:center;color:var(--panel)}
+.lk b{font-size:18px;letter-spacing:-.02em;display:block}.lk span{font-size:13.5px;color:var(--mut)}
+.lk .go{margin-top:auto;display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--cta)}
+</style></head><body>
+<div class="panel top"><div class="wrap">
+ <div data-hdr="Courses" data-cart="2" data-user="Ahmed"></div>
+ <div class="eb" style="color:var(--hi);margin-top:24px">Search results</div><div class="h1" style="font-size:64px">24 results for <span class="hi">“lighting”</span></div>
+ <div class="sbox"><i data-i="search" data-s="22"></i><span class="q">lighting</span><span class="x"><i data-i="x" data-s="15"></i></span><a class="btn cta">Search</a></div>
+ <div class="tabs"><span class="on">All <small>24</small></span><span>Courses <small>3</small></span><span>Lessons <small>11</small></span><span>Articles <small>6</small></span><span>Products <small>4</small></span></div>
+</div></div>
+<div class="wrap">
+ <div class="grp"><div class="gh"><h3><i data-i="graduation-cap" data-s="26"></i>Courses <small>3 results</small></h3><a>All courses<i data-i="arrow-right" data-s="15"></i></a></div>
+  <div class="cs"><div class="card cc"><div class="im photo" style="background-image:url(img/windows.webp)"><span class="tag or">Studio weekend</span></div><div class="bd"><h4><mark>Lighting</mark> a Room</h4><p>Layering daylight, ambient and task <mark>lighting</mark> · 14 lessons</p><div class="ft"><span class="pr">EGP 2,900</span><a class="btn line sm">View course</a></div></div></div>
+   <div class="card cc"><div class="im photo" style="background-image:url(img/angular-roof.webp)"><span class="tag dk">Architecture</span></div><div class="bd"><h4>Form and Light</h4><p>How buildings shape light, from sketch to section · 20 lessons</p><div class="ft"><span class="pr">EGP 3,990</span><a class="btn line sm">View course</a></div></div></div>
+   <div class="card cc"><div class="im photo" style="background-image:url(img/art-gallery.webp)"><span class="tag dk">Interiors</span></div><div class="bd"><h4>Designing Space</h4><p>Includes 3 lessons on <mark>lighting</mark> and mood · 24 lessons</p><div class="ft"><span class="pr">EGP 4,450</span><a class="btn line sm">View course</a></div></div></div></div></div>
+ <div class="two">
+  <div class="grp"><div class="gh"><h3><i data-i="circle-play" data-s="26"></i>Lessons <small>11 results</small></h3><a>See all 11<i data-i="arrow-right" data-s="15"></i></a></div>
+   <div class="card ls"><div class="it"><span class="ib"><i data-i="play" data-s="18"></i></span><div class="t"><b>Light as a building material</b><span>Designing Space · lesson 2 · 22:05</span></div><i data-i="lock" data-s="16" class="mut"></i></div>
+    <div class="it"><span class="ib"><i data-i="play" data-s="18"></i></span><div class="t"><b>Three layers of <mark>lighting</mark> in a living room</b><span><mark>Lighting</mark> a Room · lesson 1 · 16:40</span></div><span class="tag ok">Free</span></div>
+    <div class="it"><span class="ib"><i data-i="play" data-s="18"></i></span><div class="t"><b>Drawing a section through light</b><span>Form and Light · lesson 3 · 18:05</span></div><span class="tag ok">Free</span></div>
+    <div class="it"><span class="ib"><i data-i="play" data-s="18"></i></span><div class="t"><b>Shooting interiors in mixed <mark>lighting</mark></b><span>Street and Architectural Photography · lesson 9 · 13:20</span></div><i data-i="lock" data-s="16" class="mut"></i></div></div></div>
+  <div class="grp"><div class="gh"><h3><i data-i="newspaper" data-s="26"></i>Articles <small>6 results</small></h3><a>See all 6<i data-i="arrow-right" data-s="15"></i></a></div>
+   <div style="display:grid;gap:12px"><div class="card ar"><div class="im photo" style="background-image:url(img/windows.webp)"></div><div><b>Why north light is the quiet secret of every calm room</b><span>Journal · Layla Nasser · 9 min</span></div></div>
+    <div class="card ar"><div class="im photo" style="background-image:url(img/tourist-and-building.webp)"></div><div><b>Shooting buildings at blue hour with only your phone</b><span>Journal · Salma Khaled · 5 min</span></div></div>
+    <div class="card ar"><div class="im photo" style="background-image:url(img/museum.webp)"></div><div><b>Gallery <mark>lighting</mark> for small apartments</b><span>Journal · Karim Saad · 6 min</span></div></div></div></div></div>
+ <div class="grp"><div class="gh"><h3><i data-i="shopping-bag" data-s="26"></i>Products <small>4 results</small></h3><a>Open the shop<i data-i="arrow-right" data-s="15"></i></a></div>
+  <div class="ps" style="grid-template-columns:repeat(4,1fr)"><div class="card pp"><div class="im photo" style="background-image:url(img/windows.webp)"></div><div><b>Light and Shadow Print Set</b><div class="pr">EGP 890</div></div></div>
+   <div class="card pp"><div class="im photo" style="background-image:url(img/abstract-geometric-art.webp)"></div><div><b>Model-making Starter Kit</b><div class="pr">EGP 1,250</div></div></div>
+   <div class="card pp"><div class="im photo" style="background-image:url(img/book-image.webp)"></div><div><b>The Atelier Sketchbook</b><div class="pr">EGP 450</div></div></div>
+   <div class="card pp"><div class="im photo" style="background-image:url(img/green-staircase.webp)"></div><div><b>Material Sample Box</b><div class="pr">EGP 980</div></div></div></div></div>
+ <div class="divider"><i data-i="layers" data-s="16"></i>Second template on this sheet · 404 page</div>
+</div>
+<div class="panel nf"><div class="wrap">
+ <div class="eb" style="color:var(--hi)">Error 404 · Page not found</div>
+ <div class="num">4<span>0</span>4</div>
+ <div class="h2" style="font-size:48px;margin-top:20px">This room hasn’t been <span class="hi">built yet.</span></div>
+ <p>The page you’re looking for has moved or never existed. Try a search, or start from one of these.</p>
+ <div class="sbox"><i data-i="search" data-s="20"></i><span class="q">Search courses, lessons and articles</span><a class="btn cta">Search</a></div>
+ <div class="pop"><span>Popular:</span><a>Interior design</a><a>Lighting</a><a>Free lessons</a><a>Model-making</a><a>Certificates</a></div>
+</div></div>
+<div class="wrap"><div class="links">
+ <div class="card lk"><span class="ib"><i data-i="graduation-cap" data-s="22"></i></span><div><b>All courses</b><span>36 courses in architecture, interiors and photography</span></div><span class="go">Browse<i data-i="arrow-right" data-s="15"></i></span></div>
+ <div class="card lk"><span class="ib"><i data-i="circle-play" data-s="22"></i></span><div><b>Free lessons</b><span>62 lessons you can watch without an account</span></div><span class="go">Watch<i data-i="arrow-right" data-s="15"></i></span></div>
+ <div class="card lk"><span class="ib"><i data-i="layout-dashboard" data-s="22"></i></span><div><b>My dashboard</b><span>Your courses, certificates and orders</span></div><span class="go">Open<i data-i="arrow-right" data-s="15"></i></span></div>
+ <div class="card lk"><span class="ib"><i data-i="messages-square" data-s="22"></i></span><div><b>Contact us</b><span>WhatsApp or email, 10:00–22:00 every day</span></div><span class="go">Get help<i data-i="arrow-right" data-s="15"></i></span></div>
+</div></div>
+<div data-foot></div>
+<script src="academy.js"></script><script src="icons.js"></script></body></html>

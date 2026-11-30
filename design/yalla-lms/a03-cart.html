@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="academy.css"><style>
+.top{padding-bottom:44px}
+.lay{display:grid;grid-template-columns:1fr 400px;gap:24px;margin-top:40px}
+.note{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:16px;background:var(--soft);font-size:14px;margin-top:40px}
+.note .ok{width:22px;height:22px;border-radius:50%;background:var(--panel);color:#fff;display:grid;place-items:center}
+.items{padding:12px 22px}
+.it{display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.it .im{width:84px;height:84px;border-radius:16px;flex:none}
+.it .t{flex:1}.it .t b{display:block;font-size:16px}.it .t span{font-size:13px;color:var(--mut)}
+.qty{display:flex;align-items:center;gap:14px;padding:5px;border-radius:999px;background:var(--soft)}
+.qty span{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700}
+.pr{font-weight:800;font-size:17px;text-align:right;width:120px}.pr small{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.x{width:32px;height:32px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.cp{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.cpf{display:flex;align-items:center;background:var(--soft);border-radius:999px;padding:4px 4px 4px 18px;width:340px;color:var(--mut)}
+.sum{background:var(--panel);color:#fff;border-radius:24px;padding:28px;align-self:start}
+.sum .ln{display:flex;justify-content:space-between;padding:10px 0;color:var(--on-panel-mut)}
+.sum .ln b{color:#fff}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;padding:20px 0;border-top:1px solid var(--panel-line);margin-top:10px}
+.sum .tot b{font-size:44px;letter-spacing:-.05em}
+.up{margin-top:24px;padding:22px}
+.up .row2{display:flex;gap:14px;align-items:center}
+.up .im{width:64px;height:64px;border-radius:14px;flex:none}
+</style></head><body>
+<div class="panel top"><div class="wrap">
+ <div data-hdr="Shop" data-cart="2"></div>
+ <div class="row" style="justify-content:space-between;margin-top:20px"><div class="h1">Cart</div><div class="steps"><span class="on">1 · Cart</span><span>2 · Checkout</span><span>3 · Done</span></div></div>
+</div></div>
+<div class="wrap">
+ <div class="note"><span class="ok"><i data-i="check" data-s="13" data-w="3"></i></span><span style="flex:1">“Model-making Starter Kit” has been added to your cart.</span><a class="btn dark sm">Continue shopping</a></div>
+ <div class="lay"><div>
+  <div class="card items">
+   <div class="it"><div class="im photo" style="background-image:url(img/art-gallery.webp)"></div><div class="t"><span class="tag dk" style="margin-bottom:6px">Course</span><b>Designing Space</b><span>Lifetime access · starts right after payment</span></div><div class="qty" style="opacity:.4"><span>−</span>1<span>+</span></div><div class="pr">EGP 4,450<small>≈ US$91</small></div><span class="x"><i data-i="x" data-s="15"></i></span></div>
+   <div class="it"><div class="im photo" style="background-image:url(img/abstract-geometric-art.webp)"></div><div class="t"><span class="tag or" style="margin-bottom:6px">Product</span><b>Model-making Starter Kit</b><span>Studio · White board · ships in 2–4 days</span></div><div class="qty"><span>−</span>1<span>+</span></div><div class="pr">EGP 1,250<small>≈ US$26</small></div><span class="x"><i data-i="x" data-s="15"></i></span></div>
+   <div class="cp"><div class="cpf"><span style="flex:1">Coupon code</span><a class="btn dark sm">Apply coupon</a></div><a class="row" style="font-weight:700;gap:8px"><i data-i="arrow-left" data-s="16"></i>Continue shopping</a></div></div>
+  <div class="card up"><div class="eb">Better together</div><div class="row2"><div class="im photo" style="background-image:url(img/book-image.webp);background-position:center 75%"></div><div style="flex:1"><b>The Atelier Sketchbook</b><div class="mut" style="font-size:13.5px">Used in every Designing Space project</div></div><b>EGP 450</b><a class="btn line sm">Add</a></div></div></div>
+  <div class="sum"><div style="font-size:26px;font-weight:800;letter-spacing:-.03em;margin-bottom:12px">Order summary</div>
+   <div class="ln"><span>Subtotal</span><b>EGP 5,700</b></div><div class="ln"><span>Shipping (kit)</span><b>EGP 60</b></div><div class="ln"><span>VAT 14%</span><b>EGP 806</b></div>
+   <div class="tot"><span>Total</span><div style="text-align:right"><b>EGP 6,566</b><div style="font-size:12.5px;color:var(--on-panel-mut)">≈ US$134</div></div></div>
+   <a class="btn cta wide">Proceed to checkout<i data-i="arrow-right" data-s="16"></i></a>
+   <div class="row" style="justify-content:center;gap:8px;margin-top:14px;font-size:13px;color:var(--on-panel-mut)"><i data-i="lock" data-s="14"></i>Secure checkout · card, wallet, Fawry or instalments</div></div>
+ </div></div>
+<div data-foot></div>
+<script src="academy.js"></script><script src="icons.js"></script></body></html>

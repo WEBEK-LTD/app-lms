@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="academy.css"><style>
+.top{padding-bottom:44px}
+.crumb{font-size:14px;color:var(--on-panel-mut);margin:16px 0 20px}.crumb b{color:#fff;font-weight:600}
+.tt{display:flex;justify-content:space-between;align-items:flex-end}
+.tt p{color:var(--on-panel-mut);font-size:16px;margin-top:14px}
+.ptabs{display:flex;gap:2px;padding:5px;border-radius:999px;border:1px solid var(--panel-line)}
+.ptabs span{display:flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;font-size:14px;font-weight:600;color:var(--on-panel-mut)}
+.ptabs span em{font-style:normal;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.12)}
+.ptabs .on{background:#fff;color:var(--ink)}.ptabs .on em{background:var(--cta);color:#fff}
+main{min-width:0}
+.acc{display:grid;grid-template-columns:280px 1fr;gap:24px;margin-top:40px;align-items:start}
+.menu{padding:14px}
+.menu .me{display:flex;gap:12px;align-items:center;padding:8px 8px 18px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.menu .me .av{width:46px;height:46px;border-radius:50%;flex:none}
+.menu .me b{display:block;font-size:15px}.menu .me span{font-size:12.5px;color:var(--mut)}
+.menu a{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;font-weight:600;font-size:14.5px;color:var(--ink-2)}
+.menu a.on{background:var(--panel);color:#fff}
+.menu a .c{margin-left:auto;min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:var(--soft);color:var(--ink-2);font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.menu a.on .c{background:rgba(255,255,255,.15);color:#fff}
+.menu a .c.o{background:var(--cta);color:#fff}
+.menu .sep{height:1px;background:var(--line);margin:8px 6px}
+.tools{display:flex;gap:10px;align-items:center;margin-bottom:16px}
+.tools .field{flex:1;background:#fff;border:1px solid var(--line)}
+.sel{height:48px;padding:0 16px;border-radius:14px;border:1px solid var(--line);display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.vw{display:flex;padding:4px;border-radius:14px;border:1px solid var(--line)}
+.vw span{width:40px;height:38px;border-radius:10px;display:grid;place-items:center;color:var(--mut)}.vw .on{background:var(--soft);color:var(--ink)}
+.cr{display:grid;grid-template-columns:210px 1fr 240px;gap:24px;padding:12px;margin-bottom:12px;align-items:stretch}
+.cr .im{border-radius:15px;min-height:160px;position:relative}
+.cr .im .tag{position:absolute;left:10px;top:10px}
+.cr .bd{padding:10px 0;display:flex;flex-direction:column}
+.cr h4{font-size:21px;letter-spacing:-.03em;line-height:1.2}
+.cr .by{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mut);margin:6px 0 16px}
+.cr .by span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.bar{height:7px;border-radius:9px;background:var(--soft);overflow:hidden}
+.bar span{display:block;height:100%;border-radius:9px;background:var(--cta)}
+.pc{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-bottom:8px}
+.pc b{color:var(--ink)}
+.cr .bd .pg{margin-top:auto}
+.nx{background:var(--soft);border-radius:16px;padding:18px;display:flex;flex-direction:column}
+.nx .k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--eyebrow)}
+.nx b{font-size:15px;line-height:1.3;margin-top:6px}
+.nx .mt{font-size:12.5px;color:var(--mut);margin-top:4px}
+.nx .btn{margin-top:auto}
+.sh{display:flex;justify-content:space-between;align-items:center;margin:46px 0 16px}
+.sh h3{font-size:26px;letter-spacing:-.03em;display:flex;align-items:center;gap:12px}
+.sh .tag{font-size:11px}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cg .card{padding:10px}
+.cg .im{height:150px;border-radius:15px;position:relative}
+.cg .im .tag{position:absolute;left:10px;top:10px}
+.cg .bd{padding:14px 10px 8px}
+.cg h4{font-size:17px;letter-spacing:-.02em;line-height:1.25}
+.cg .by{font-size:12.5px;color:var(--mut);margin:3px 0 14px}
+.cg .ft{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--line)}
+.cg .pr{font-size:21px;font-weight:800;letter-spacing:-.04em}
+.cg .pr small{display:block;font-size:11.5px;color:var(--mut);font-weight:600;letter-spacing:0}
+.done{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ok);font-weight:700}
+.hrt{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--cta);display:grid;place-items:center}
+.hrt .ic{fill:currentColor}
+</style></head><body>
+<div class="panel top"><div class="wrap">
+ <div data-hdr="-" data-cart="2" data-user="Ahmed"></div>
+ <div class="crumb">Dashboard / <b>My courses</b></div>
+ <div class="tt"><div><div class="h1">My courses</div><p>5 enrolled · 2 completed · 4 saved for later</p></div>
+  <div class="ptabs"><span class="on">In progress<em>3</em></span><span>Completed<em>2</em></span><span>Wishlist<em>4</em></span></div></div>
+</div></div>
+
+<div class="wrap"><div class="acc">
+ <aside class="card menu">
+  <div class="me"><span class="av photo" style="background-image:url(img/man-in-hat.webp)"></span><div><b>Ahmed Mostafa</b><span>Student since March 2025</span></div></div>
+  <a><i data-i="layout-dashboard" data-s="17"></i>Dashboard</a>
+  <a class="on"><i data-i="book-open" data-s="17"></i>My courses<span class="c">5</span></a>
+  <a><i data-i="heart" data-s="17"></i>Wishlist<span class="c">4</span></a>
+  <a><i data-i="list-checks" data-s="17"></i>Quiz attempts</a>
+  <a><i data-i="clipboard-check" data-s="17"></i>Assignments<span class="c o">1</span></a>
+  <a><i data-i="award" data-s="17"></i>Certificates<span class="c">2</span></a>
+  <a><i data-i="receipt" data-s="17"></i>Orders</a>
+  <a><i data-i="messages-square" data-s="17"></i>Q&amp;A<span class="c">3</span></a>
+  <a><i data-i="calendar" data-s="17"></i>Calendar</a>
+  <a><i data-i="settings" data-s="17"></i>Settings</a>
+  <div class="sep"></div>
+  <a><i data-i="log-out" data-s="17"></i>Log out</a>
+ </aside>
+ <main>
+  <div class="tools"><div class="field"><i data-i="search" data-s="16"></i>Search my courses</div><span class="sel"><i data-i="filter" data-s="15"></i>Recently opened<i data-i="chevron-down" data-s="14"></i></span><div class="vw"><span class="on"><i data-i="list" data-s="17"></i></span><span><i data-i="layout-grid" data-s="17"></i></span></div></div>
+
+  <div class="card cr"><div class="im photo" style="background-image:url(img/art-gallery.webp)"><span class="tag dk">Interiors</span></div>
+   <div class="bd"><h4>Designing Space: The Language of Modern Interiors</h4><div class="by"><span><i data-i="user" data-s="14"></i>Layla Nasser</span><span><i data-i="clock" data-s="14"></i>Last opened today</span><span><i data-i="infinity" data-s="14"></i>Lifetime access</span></div>
+    <div class="pg"><div class="pc"><span>18 of 29 lessons · Module 4 of 6</span><b>62%</b></div><div class="bar"><span style="width:62%"></span></div></div></div>
+   <div class="nx"><span class="k">Next lesson</span><b>Circulation and flow in small apartments</b><span class="mt">Video · 14 min left</span><a class="btn cta sm wide">Continue<i data-i="arrow-right" data-s="15"></i></a></div></div>
+
+  <div class="card cr"><div class="im photo" style="background-image:url(img/windows.webp)"><span class="tag dk">Architecture</span></div>
+   <div class="bd"><h4>Form and Light</h4><div class="by"><span><i data-i="user" data-s="14"></i>Omar Nabil</span><span><i data-i="clock" data-s="14"></i>Last opened 3 days ago</span><span><i data-i="calendar" data-s="14"></i>Exam opens 8 Dec</span></div>
+    <div class="pg"><div class="pc"><span>7 of 24 lessons · Module 2 of 5</span><b>29%</b></div><div class="bar"><span style="width:29%"></span></div></div></div>
+   <div class="nx"><span class="k">Next lesson</span><b>Daylight through a north window</b><span class="mt">Video · 22 min</span><a class="btn cta sm wide">Continue<i data-i="arrow-right" data-s="15"></i></a></div></div>
+
+  <div class="card cr"><div class="im photo" style="background-image:url(img/tourist-and-building.webp)"><span class="tag dk">Photography</span></div>
+   <div class="bd"><h4>Street and Architectural Photography</h4><div class="by"><span><i data-i="user" data-s="14"></i>Salma Khaled</span><span><i data-i="clock" data-s="14"></i>Last opened 9 days ago</span><span><i data-i="camera" data-s="14"></i>1 assignment</span></div>
+    <div class="pg"><div class="pc"><span>3 of 18 lessons · Module 1 of 4</span><b>17%</b></div><div class="bar"><span style="width:17%"></span></div></div></div>
+   <div class="nx"><span class="k">Next lesson</span><b>Shooting facades at noon</b><span class="mt">Assignment · upload 6 photos</span><a class="btn cta sm wide">Continue<i data-i="arrow-right" data-s="15"></i></a></div></div>
+
+  <div class="sh"><h3>Completed <span class="tag lt">Tab preview</span></h3><a class="row" style="font-size:14px;font-weight:700;gap:6px">View certificates<i data-i="arrow-right" data-s="15"></i></a></div>
+  <div class="cg">
+   <div class="card"><div class="im photo" style="background-image:url(img/typewriter.webp)"><span class="tag ok">Completed</span></div><div class="bd"><h4>Writing About Design</h4><div class="by">Mona Ramzy · finished 9 Nov</div><div class="ft"><span class="done"><i data-i="award" data-s="16"></i>Final exam 95%</span><a class="btn line sm">Certificate</a></div></div></div>
+   <div class="card"><div class="im photo" style="background-image:url(img/parthenon-square.webp)"><span class="tag ok">Completed</span></div><div class="bd"><h4>Classical Orders</h4><div class="by">Omar Nabil · finished 24 Nov</div><div class="ft"><span class="done"><i data-i="award" data-s="16"></i>Final exam 84%</span><a class="btn line sm">Certificate</a></div></div></div>
+   <div class="card" style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:28px;background:var(--soft);border-color:transparent"><i data-i="graduation-cap" data-s="28"></i><h4 style="font-size:19px;margin-top:16px">Interior Designer path</h4><p class="mut" style="font-size:13.5px;margin:6px 0 18px">Finish Designing Space and Materials and Finishes to earn the path certificate.</p><a class="btn dark sm">See the path</a></div>
+  </div>
+
+  <div class="sh"><h3>Wishlist <span class="tag lt">Tab preview</span></h3><a class="row" style="font-size:14px;font-weight:700;gap:6px">Open wishlist<i data-i="arrow-right" data-s="15"></i></a></div>
+  <div class="cg">
+   <div class="card"><div class="im photo" style="background-image:url(img/building-exterior.webp)"><span class="tag dk">Interiors</span><span class="hrt"><i data-i="heart" data-s="16"></i></span></div><div class="bd"><h4>Materials and Finishes</h4><div class="by">Layla Nasser · 22 lessons</div><div class="ft"><div class="pr">EGP 3,200<small>≈ US$65</small></div><a class="btn cta sm">Add to cart</a></div></div></div>
+   <div class="card"><div class="im photo" style="background-image:url(img/angular-roof.webp)"><span class="tag or">Path</span><span class="hrt"><i data-i="heart" data-s="16"></i></span></div><div class="bd"><h4>Interior Designer path</h4><div class="by">4 courses · Layla Nasser, Omar Nabil</div><div class="ft"><div class="pr">EGP 8,900<small>≈ US$182</small></div><a class="btn cta sm">Add to cart</a></div></div></div>
+   <div class="card"><div class="im photo" style="background-image:url(img/abstract-geometric-art.webp)"><span class="tag dk">Studio kit</span><span class="hrt"><i data-i="heart" data-s="16"></i></span></div><div class="bd"><h4>Model-making Starter Kit</h4><div class="by">Ships in Cairo and Giza in 2 days</div><div class="ft"><div class="pr">EGP 1,250<small>≈ US$26</small></div><a class="btn cta sm">Add to cart</a></div></div></div>
+  </div>
+ </main>
+</div></div>
+<div data-foot></div>
+<script src="academy.js"></script><script src="icons.js"></script></body></html>

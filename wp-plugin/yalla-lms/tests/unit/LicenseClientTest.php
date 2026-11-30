@@ -1,0 +1,38 @@
+<?php
+/**
+ * The activation code's shape and the licence states, as the Yallapp plugin has them.
+ *
+ * @package YallaLMS
+ */
+
+use PHPUnit\Framework\TestCase;
+use YallaLMS\License\License_Client;
+
+final class LicenseClientTest extends TestCase {
+
+	public function test_normalizes_the_code_however_it_is_pasted() {
+		$this->assertSame( 'YLMS-AB12-CD34-EF56', License_Client::normalize_key( 'ylms-ab12-cd34-ef56' ) );
+		$this->assertSame( 'YLMS-AB12-CD34-EF56', License_Client::normalize_key( ' YLMS AB12 CD34 EF56 ' ) );
+		$this->assertSame( 'YLMS-AB12-CD34-EF56', License_Client::normalize_key( 'AB12CD34EF56' ) );
+	}
+
+	public function test_refuses_a_code_of_the_wrong_length() {
+		$this->assertSame( '', License_Client::normalize_key( 'YLMS-AB12-CD34' ) );
+		$this->assertSame( '', License_Client::normalize_key( '' ) );
+	}
+
+	public function test_states() {
+		$now = 1000000;
+		$this->assertSame( 'none', License_Client::state_of( array(), $now ) );
+		$this->assertSame( 'active', License_Client::state_of( array( 'status' => 'active' ), $now ) );
+		$this->assertSame( 'suspended', License_Client::state_of( array( 'status' => 'suspended' ), $now ) );
+		$this->assertSame( 'none', License_Client::state_of( array( 'status' => 'something else' ), $now ) );
+	}
+
+	public function test_an_unreachable_yallapp_keeps_the_site_working_for_72_hours() {
+		$now = 1000000;
+		$this->assertSame( 'grace', License_Client::state_of( array( 'status' => 'active', 'unreachable_since' => $now - 3600 ), $now ) );
+		$this->assertSame( 'grace', License_Client::state_of( array( 'status' => 'active', 'unreachable_since' => $now - License_Client::GRACE ), $now ) );
+		$this->assertSame( 'expired', License_Client::state_of( array( 'status' => 'active', 'unreachable_since' => $now - License_Client::GRACE - 1 ), $now ) );
+	}
+}

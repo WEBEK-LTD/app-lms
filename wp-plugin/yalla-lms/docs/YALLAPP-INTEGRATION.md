@@ -1,0 +1,216 @@
+# Yalla LMS ⇄ Yallapp — integration contract v1
+
+> **ملخص بالعربي:** Yalla LMS هيوفر "Integration API" ثابت وبإصدار (PHP + REST) بيرجّع البيانات **بنفس أشكال
+> `docs/api/openapi.yaml` بتاعة Yallapp**. يعني الـ adapter في بلاجين Yallapp هيبقى مجرد تمرير (pass-through) من غير
+> أي تحويل. بالإضافة لكده: إعدادات حماية المحتوى (العلامة المائية ومنع الإسكرين شوت في التطبيق)، وطرق تسجيل الدخول الأربعة
+> مع أكواد واتساب عن طريق Waabek، وكل أنواع الأسئلة الـ16، وأحداث الإشعارات. آخر الملف فيه الإعدادات المطلوبة في بلاجين Yallapp.
+
+Status: draft for review · Owner: Webek LTD · Applies to Yalla LMS ≥ 1.0 and Yallapp plugin ≥ the release that ships `Lms\YallaLms_Adapter`.
+
+---
+
+## 0. Activation — Yalla LMS runs only with a Yallapp code
+
+> **بالعربي:** البلاجين مش هيشتغل غير بكود تفعيل بيطلع من داشبورد Yallapp. الكود بيتربط بموقع واحد، والبلاجين بيتأكد منه كل 12 ساعة،
+> ولو السيرفر مش بيرد بيستنى 72 ساعة قبل ما يقفل. ده نفس نظام اللايسنس اللي Yallapp شغال بيه دلوقتي، فمش محتاجين نظام جديد.
+
+Reuses the Yallapp platform licence system (`docs/api/platform.yaml`, `/licenses/*`, base `https://yallapp.com.tr/api/v1`).
+
+**Code.** `YLMS-XXXX-XXXX-XXXX`, shown in the Yallapp dashboard under *Your app › Yalla LMS* with a Copy button.
+Two ways to issue it (Yallapp decides):
+- **A. Plan feature (recommended):** the app's existing licence gains feature `yalla_lms` in `LicenseStatus.features`;
+  the Yalla LMS code is that same licence key with the `YLMS-` prefix view. One account, one bill.
+- **B. Separate product:** a second licence per app with `product: "yalla_lms"`.
+
+**Calls Yalla LMS makes** (same shapes as the Yallapp plugin's `License_Client`):
+
+| When | Call | Body |
+|---|---|---|
+| Admin pastes code | `POST /licenses/activate` | `SiteInfo` + `product: "yalla_lms"`, `product_version` |
+| Every 12 h (cron) and on `POST /license/refresh` | `POST /licenses/check` | `SiteInfo` + product fields |
+| Admin moves the site | `POST /licenses/deactivate` | `SiteInfo` |
+| WordPress update check | `GET /plugin/yalla-lms/info` | signed with the licence key |
+
+**"Connect with my Yallapp account"** (one click): Yalla LMS opens
+`https://yallapp.com.tr/connect/yalla-lms?site=<url>&return=<admin url>&state=<nonce>`; the owner approves the site;
+Yallapp redirects back with a one-time `grant`, which Yalla LMS exchanges for the code with `POST /licenses/claim`.
+New endpoint for Yallapp to add. If the Yallapp plugin is already active and licensed on the site, Yalla LMS can call
+`yallapp()->license()->claim_product( 'yalla_lms' )` instead and skip the browser step.
+
+**States and what still works**
+
+| Status | Admin (Yalla Admin) | Students on the site | App (Yallapp) |
+|---|---|---|---|
+| Never activated | Activation screen only | Theme shows a "Coming soon" page; no LMS pages | — |
+| `active` | Everything | Everything | Everything |
+| Check fails (network) | Everything, banner "can't reach Yallapp" | Everything | Everything — 72 h grace |
+| `expired` / `suspended` | Read-only + renew banner; no new courses, exams, sales or settings changes | Enrolled students keep learning; new purchases and enrolments closed | Paused (Yallapp's own rule) |
+| `invalid` (deleted / moved) | Activation screen | Same as expired | Paused |
+
+Students who already paid are never locked out of content they bought — only the business side stops.
+
+**Server-side dependencies that make the licence matter** (PHP source can be edited, so enforcement lives where
+editing the plugin doesn't help): plugin updates, WhatsApp codes relayed through the licence, signed media links for
+protected video, the Yallapp app connection and push, AI question generation and certificate verification pages all
+require a valid licence answer from Yallapp.
+
+**Yallapp side — to add:** feature `yalla_lms` (or product), the code card in the dashboard, `POST /licenses/claim`,
+`GET /plugin/yalla-lms/info` + zip delivery, and the `yalla_lms` row in the admin client page next to "Website runs".
+
+## 1. Detection
+
+```php
+defined( 'YALLA_LMS_VERSION' )                 // plugin loaded, e.g. "1.0.0"
+function_exists( 'yalla_lms' )                 // service container
+yalla_lms()->integration()                     // YallaLMS\Integration\Api instance
+yalla_lms()->integration()->version()          // contract version, e.g. "1.0"
+yalla_lms()->integration()->supports( 'exams.question_types.v2' ) // feature probe
+```
+
+Yalla LMS **does not** register itself through `yallapp_lms_adapter`. Yallapp ships the adapter
+(`Lms\YallaLms_Adapter`) so it stays under Yallapp's versioning (`ADAPTER_VERSION`, CI e2e job), and
+`Detector` finds Yalla LMS with the constant above. If Yallapp prefers, Yalla LMS can also register a
+ready adapter through the filter — both paths call the same `Integration\Api`.
+
+## 2. Principle: contract-shaped data
+
+Every read method of `Integration\Api` returns arrays **already shaped like Yallapp's OpenAPI schemas**
+(the same shapes `Lms_Adapter` methods return). Yallapp's adapter forwards them unchanged:
+
+```php
+final class YallaLms_Adapter extends Base_Adapter {
+    const ADAPTER_VERSION = '1.0.0';
+    private function api() { return yalla_lms()->integration(); }
+    public function id() { return 'yalla-lms'; }
+    public function courses( array $args, $user_id ) { return $this->api()->courses( $args, $user_id ); }
+    public function curriculum( $course_id, $user_id ) { return $this->api()->curriculum( $course_id, $user_id ); }
+    // …one line per Lms_Adapter method
+}
+```
+
+`WP_Error` codes match Yallapp's helpers: `disabled`, `not_enrolled`, `not_found`, `locked` (content drip,
+with `data.unlocks_at`), `limit_reached` (attempts / devices), `requires_purchase`.
+
+## 3. Methods (1:1 with `Lms_Adapter`)
+
+| Lms_Adapter method | Integration\Api method | Notes |
+|---|---|---|
+| id / version / is_pro | `version()`, `edition()` | `edition()` always `pro` (no paid split) |
+| features | `features()` | adds `assignments`, `live_classes`, `bundles`, `subscriptions`, `gradebook`, `content_protection`, `otp_login` |
+| listen | `listen( $on_enrolled, $on_answered )` | plus extra events in §7 |
+| post_types | `post_types()` | `yalla_course`, `yalla_lesson`, `yalla_quiz`, `yalla_assignment`, `yalla_live` |
+| categories / courses / course | same names | `course()` includes `protection` block (§5) |
+| curriculum | `curriculum()` | items carry `type`: lesson, quiz, assignment, live; `locked` + `unlocks_at` for drip |
+| course_visible / is_enrolled / is_free / enroll_free | same | |
+| my_courses / wishlist / set_wishlist | same | |
+| lesson / can_view_lesson / complete_lesson | same | `lesson()` returns signed, expiring media URLs and the watermark text for this user |
+| progress / can_reset_progress / reset_progress | same | |
+| quiz / start_attempt / submit_attempt / attempts | same | full exam engine; see §4 |
+| certificates | `certificates()` | PDF URL + verification URL + ID |
+| checkout_url / sells_courses / orders | same | checkout opens the website (native gateways: Stripe, Paymob, Fawaterak, Kashier, Payoneer) |
+| course_of / student_ids / enrolled_course_ids | same | |
+| reviews / my_review / save_review | same | |
+| qna_enabled / questions / question / ask / answer | same | |
+
+Additional reads Yallapp can add when ready: `assignments()`, `submit_assignment()`, `live_classes()`,
+`announcements()`, `bundles()`, `subscriptions()`, `gradebook()`, `brand()`.
+
+## 4. Exams
+
+Yalla LMS has 16 question types. Mapping to Yallapp's `QuizQuestion.type` and `render_mode`:
+
+| Yalla LMS type | Yallapp type | render_mode |
+|---|---|---|
+| single choice, dropdown | single_choice | native |
+| multiple choice | multiple_choice | native |
+| true / false | true_false | native |
+| image choice | image_answer | native |
+| short text, number | short_answer | native |
+| long text, essay | open_ended | native |
+| fill in the blanks | fill_in_blank | native |
+| ranking | ordering | native |
+| matching | matching | native |
+| dropdown fill in the blanks, date, file upload, rating scale, info banner | other | webview (`webview_url` signed, single attempt) |
+
+Proposed contract additions (contract v1.1, backwards compatible): types `number`, `date`, `file_upload`,
+`rating`, `info`, `dropdown_blanks`, so the app can render them natively later; `render_mode` stays the switch.
+
+Attempt rules the app must respect (sent in `quiz()`):
+`time_limit_seconds`, `per_question_seconds`, `attempts_left`, `navigation` (free | forward_only),
+`shuffle`, `full_screen_required`, `max_violations`, `negative_marking`, `show_answers` (never | after_submit | after_close).
+The app reports violations with `report_violation( attempt_id, kind )` (`app_background`, `screenshot`,
+`screen_recording`); the server auto-submits after `max_violations`.
+
+## 5. Content protection
+
+`course()` and `lesson()` include:
+
+```json
+"protection": {
+  "watermark": { "enabled": true, "text": "Ahmed Mostafa · ahmed.m@example.com · ID 4821",
+                 "style": "moving_tiled", "opacity": 0.18, "move_every_seconds": 8, "size": "medium" },
+  "block_screenshots": true,
+  "block_screen_recording": true,
+  "media_urls_expire_at": "2026-11-30T15:02:00Z",
+  "allow_downloads": false
+}
+```
+
+The app draws the watermark over video, PDF and image views, applies `FLAG_SECURE` on Android and
+hides content during capture on iOS when the flags are true. PDFs and images served to the app are
+already stamped server-side per user.
+
+## 6. Sign-in (four methods + Waabek codes)
+
+The app signs users in **through Yalla LMS**, so the website and the app share one account system:
+
+```php
+$api->auth_methods();  // ["email_password","email_code","phone_password","phone_code"], default, country code
+$api->auth_request_code( 'phone', '+201012345678', 'login' );  // → { challenge_id, channel: "whatsapp", resend_in: 60 }
+$api->auth_verify( $challenge_id, '482913' );                  // → WP_User | WP_Error
+$api->auth_password( 'email', 'a@b.com', 'secret' );           // → WP_User | WP_Error
+$api->auth_register( $fields, $challenge_id_or_null );         // follows the site's required fields and verification
+```
+
+Codes go out through Waabek (`/api/v1/otp`, `/api/v1/otp-verify`) with the site's key; the key never
+leaves the server. Yallapp issues its own JWT after `WP_User` is returned (existing `otp\Sign_In` flow),
+and `yallapp_user_registered` still fires.
+
+## 7. Events for push notifications
+
+Yalla LMS fires WordPress actions; Yallapp hooks them:
+
+| Action | Args |
+|---|---|
+| `yalla_lms_enrolled` | course_id, user_id |
+| `yalla_lms_qna_answered` | question_id, asker_id, course_id, replier_id |
+| `yalla_lms_announcement` | announcement_id, course_id |
+| `yalla_lms_exam_graded` | attempt_id, user_id, quiz_id, passed |
+| `yalla_lms_assignment_graded` | submission_id, user_id |
+| `yalla_lms_live_starting` | live_id, course_id, starts_at (fires N minutes before) |
+| `yalla_lms_content_unlocked` | item_id, course_id, user_id |
+| `yalla_lms_certificate_issued` | certificate_id, user_id, course_id |
+
+## 8. REST mirror (for hosted connectors)
+
+Everything above is also available at `/wp-json/yalla-lms/v1/integration/*`, authenticated with a site
+key generated in Yalla LMS › Settings › Mobile App, for cases where Yallapp reads the site from its
+platform instead of the WordPress plugin.
+
+## 9. Settings the Yallapp plugin should add for Yalla LMS
+
+Shown only when Yalla LMS is detected:
+
+1. **Source**: "Yalla LMS (detected)" with contract version and adapter version.
+2. **Sign-in**: "Use Yalla LMS sign-in methods and WhatsApp codes" (on). When on, Yallapp's own OTP adapter is skipped for this site.
+3. **Content protection**: "Apply Yalla LMS protection in the app" (on): watermark + block screenshots and recording.
+4. **Exams**: "Question types the app can't show": open in web view / hide. "Lock the app during exams" (on).
+5. **Brand**: "Use Yalla LMS brand colors, logo and fonts" (on).
+6. **Notifications**: one toggle per event in §7.
+7. **Purchases**: "Open the website checkout for paid courses" (on).
+
+## 10. Versioning
+
+`Integration\Api::version()` follows major.minor. Minor adds fields or methods; major changes shapes.
+Yalla LMS keeps the previous major working for at least two releases and exposes `supports( $feature )`
+so Yallapp never has to compare version strings.

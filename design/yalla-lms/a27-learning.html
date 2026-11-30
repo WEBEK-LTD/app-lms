@@ -1,0 +1,145 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="academy.css"><style>
+.bar{border-radius:22px}
+.bar .in{height:78px;display:flex;align-items:center;gap:18px;padding:0 22px}
+.bar .bk{width:42px;height:42px;border-radius:50%;border:1px solid var(--panel-line);display:grid;place-items:center;flex:none}
+.bar .tt{min-width:0}
+.bar .tt small{display:block;font-size:12px;color:var(--on-panel-mut);letter-spacing:.02em}
+.bar .tt b{display:block;font-size:16px;letter-spacing:-.01em;white-space:nowrap}
+.prog{display:flex;align-items:center;gap:12px;margin-left:auto;font-size:13px;color:var(--on-panel-mut)}
+.prog .tr{width:200px;height:6px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}
+.prog .tr span{display:block;height:100%;width:42%;background:var(--hi);border-radius:9px}
+.prog b{color:#fff}
+.app{display:grid;grid-template-columns:1fr 400px;gap:24px;padding:24px 10px 60px}
+.player{position:relative;height:560px;border-radius:var(--r);overflow:hidden;background:#000}
+.player .photo{position:absolute;inset:0}
+.player .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.1) 40%,rgba(0,0,0,.7))}
+.player .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:86px;height:86px;border-radius:50%;background:var(--cta);color:#fff;display:grid;place-items:center;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.player .tl{position:absolute;left:24px;top:22px;display:flex;gap:8px}
+.player .tl span{background:rgba(0,0,0,.45);color:#fff;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;display:flex;align-items:center;gap:6px}
+.wm{position:absolute;left:34%;top:30%;color:rgba(255,255,255,.22);font-size:14px;font-weight:600;letter-spacing:.02em;white-space:nowrap;transform:rotate(-8deg);animation:drift 22s linear infinite alternate;pointer-events:none}
+@keyframes drift{0%{left:8%;top:18%}33%{left:46%;top:62%}66%{left:12%;top:70%}100%{left:52%;top:22%}}
+.ctl{position:absolute;left:0;right:0;bottom:0;padding:0 22px 16px;color:#fff}
+.ctl .sc{position:relative;height:5px;border-radius:9px;background:rgba(255,255,255,.25);margin-bottom:14px}
+.ctl .sc .bf{position:absolute;left:0;top:0;bottom:0;width:58%;background:rgba(255,255,255,.35);border-radius:9px}
+.ctl .sc .pg{position:absolute;left:0;top:0;bottom:0;width:36%;background:var(--cta);border-radius:9px}
+.ctl .sc .kn{position:absolute;left:36%;top:50%;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:50%;background:#fff}
+.ctl .sc .ch{position:absolute;top:-1px;width:3px;height:7px;background:rgba(0,0,0,.5)}
+.ctl .rw{display:flex;align-items:center;gap:18px;font-size:13.5px;font-weight:600}
+.ctl .sp{margin-left:auto;display:flex;align-items:center;gap:18px}
+.ctl .q{padding:3px 9px;border-radius:7px;background:rgba(255,255,255,.16);font-size:12px}
+.lh{display:flex;align-items:flex-start;justify-content:space-between;gap:30px;margin:28px 0 0}
+.lh .h2{font-size:40px}
+.lh .meta{display:flex;gap:20px;color:var(--mut);font-size:14px;margin-top:12px}
+.lh .meta .row{gap:7px}
+.tabs{display:flex;gap:6px;padding:5px;border-radius:999px;background:var(--soft);width:max-content;margin:28px 0 0}
+.tabs span{padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;color:var(--mut);display:flex;align-items:center;gap:8px}
+.tabs .on{background:var(--panel);color:#fff}
+.tabs em{font-style:normal;font-size:11px;background:#fff;color:var(--ink);border-radius:999px;padding:1px 7px}
+.ov{display:grid;grid-template-columns:1fr 360px;gap:24px;margin-top:26px}
+.ov p{color:var(--ink-2);font-size:15.5px;margin-bottom:14px;max-width:620px}
+.ov h4{font-size:17px;margin:22px 0 10px}
+.ov li{list-style:none;display:flex;gap:12px;padding:7px 0;color:var(--ink-2);font-size:14.5px}
+.ov li .ic{color:var(--cta);margin-top:3px}
+.att{padding:20px}
+.att h4{margin:0 0 6px;font-size:16px}
+.ar{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.ar .fi{width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--panel);display:grid;place-items:center;flex:none}
+.ar .t{flex:1;min-width:0}.ar .t b{display:block;font-size:14px}.ar .t span{font-size:12.5px;color:var(--mut)}
+.ar .dl{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.pn a{display:flex;align-items:center;gap:16px;padding:18px 20px;border:1px solid var(--line);border-radius:18px}
+.pn a .c{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}
+.pn a small{display:block;font-size:12px;color:var(--mut);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.pn a b{font-size:15.5px}
+.pn a.nx{background:var(--panel);color:#fff;border-color:var(--panel);justify-content:flex-end;text-align:right}
+.pn a.nx small{color:var(--on-panel-mut)}.pn a.nx .c{background:var(--cta);color:#fff}
+.side{align-self:start;overflow:hidden}
+.side .hd{padding:22px 22px 18px;border-bottom:1px solid var(--line)}
+.side .hd b{font-size:19px;letter-spacing:-.02em}
+.side .mini{height:6px;border-radius:9px;background:var(--soft);margin:12px 0 8px;overflow:hidden}
+.side .mini span{display:block;height:100%;width:42%;background:var(--panel)}
+.tp .h{display:flex;align-items:center;gap:12px;padding:16px 22px;font-weight:700;font-size:14.5px;border-bottom:1px solid var(--line)}
+.tp .h .n{width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:12.5px;flex:none}
+.tp .h .n.dn{background:var(--panel);color:#fff}
+.tp .h .t{flex:1}.tp .h .t small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+.li{display:flex;align-items:center;gap:12px;padding:12px 22px 12px 26px;font-size:14px;color:var(--ink-2);border-bottom:1px solid var(--line)}
+.li .ck{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;border:1.5px solid #c9d2cf}
+.li .ck.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.li .t{flex:1;min-width:0}
+.li .d{font-size:12.5px;color:var(--mut)}
+.li.cur{background:var(--soft);box-shadow:inset 3px 0 0 var(--cta);color:var(--ink);font-weight:700}
+.li.cur .ck{border-color:var(--cta);color:var(--cta)}
+.li.lk{color:var(--mut)}
+.drip{margin:12px 22px;padding:12px 14px;border-radius:14px;background:var(--warn-soft);color:var(--warn);font-size:12.5px;display:flex;gap:10px;align-items:center;font-weight:600}
+</style></head><body>
+<div class="panel bar"><div class="in">
+ <a class="bk"><i data-i="arrow-left" data-s="18"></i></a>
+ <span class="crest" style="width:38px;height:38px;border-radius:11px;background:var(--cta);display:grid;place-items:center;font-weight:800;font-size:17px;flex:none">A</span>
+ <div class="tt"><small>Topic 2 · Proportion and the body · Lesson 8 of 24</small><b>Designing Space: The Language of Modern Interiors</b></div>
+ <div class="prog"><span>Your progress</span><div class="tr"><span></span></div><b>42%</b></div>
+ <span class="circle"><i data-i="bell" data-s="17"></i></span>
+ <a class="btn cta sm"><i data-i="circle-check" data-s="17"></i>Mark as complete</a>
+</div></div>
+
+<div class="app">
+ <div>
+  <div class="player">
+   <div class="photo" style="background-image:url(img/green-staircase.webp)"></div><div class="sh"></div>
+   <div class="tl"><span><i data-i="video" data-s="14"></i>Lesson 8</span><span><i data-i="captions" data-s="14"></i>EN · AR subtitles</span></div>
+   <div class="wm">Ahmed Mostafa · ahmed.m@example.com · ID 4821</div>
+   <span class="pl"><span style="display:inline-flex;margin-left:5px"><i data-i="play" data-s="34"></i></span></span>
+   <div class="ctl">
+    <div class="sc"><span class="bf"></span><span class="pg"></span><span class="ch" style="left:22%"></span><span class="ch" style="left:51%"></span><span class="ch" style="left:78%"></span><span class="kn"></span></div>
+    <div class="rw"><i data-i="play" data-s="18"></i><i data-i="skip-forward" data-s="18"></i><i data-i="volume-2" data-s="18"></i><span>06:24 / 17:52</span><span style="opacity:.7;font-weight:500">· The 1:1.618 rectangle</span>
+     <div class="sp"><span class="q">1.25×</span><i data-i="captions" data-s="18"></i><span class="q">1080p</span><i data-i="settings" data-s="18"></i><i data-i="maximize" data-s="18"></i></div></div>
+   </div>
+  </div>
+
+  <div class="lh"><div><div class="eb" style="margin-bottom:10px">Lesson 8 · Video</div><div class="h2">The golden section <span class="g">in a living room</span></div>
+   <div class="meta"><span class="row"><i data-i="clock" data-s="15"></i>17 min 52 s</span><span class="row"><i data-i="user" data-s="15"></i>Layla Nasser</span><span class="row"><i data-i="paperclip" data-s="15"></i>3 exercise files</span><span class="row"><i data-i="messages-square" data-s="15"></i>14 comments</span></div></div>
+   <div class="row" style="gap:8px;margin-top:6px"><a class="btn line sm"><i data-i="bookmark" data-s="16"></i>Save</a><a class="btn line sm"><i data-i="share-2" data-s="16"></i>Share</a></div></div>
+
+  <div class="tabs"><span class="on">Overview</span><span>Exercise files <em>3</em></span><span>Comments <em>14</em></span><span>Q&amp;A <em>6</em></span><span>Notes</span></div>
+
+  <div class="ov">
+   <div>
+    <p>Most living rooms in Cairo apartments are long and narrow. In this lesson Layla takes a real 4.2 × 6.8 m room in Zamalek and uses the golden section to decide where the seating group, the rug and the main light should sit — so the room reads as two calm zones instead of one corridor.</p>
+    <p>You will sketch along with the video, then mark up the plan in the exercise files before the next lesson.</p>
+    <h4>In this lesson</h4>
+    <ul><li><i data-i="check" data-s="17"></i>Drawing a 1:1.618 rectangle by hand, without a calculator</li><li><i data-i="check" data-s="17"></i>Splitting a long room into a primary and a secondary zone</li><li><i data-i="check" data-s="17"></i>Placing the rug, sofa and pendant on the same grid</li><li><i data-i="check" data-s="17"></i>When to break the rule: doors, windows and columns</li></ul>
+   </div>
+   <div class="card att"><h4>Exercise files</h4><div class="mut" style="font-size:13px;margin-bottom:10px">Download before you start sketching</div>
+    <div class="ar"><span class="fi"><i data-i="file-text" data-s="19"></i></span><div class="t"><b>Zamalek living room — plan.pdf</b><span>PDF · 1.2 MB</span></div><span class="dl"><i data-i="download" data-s="16"></i></span></div>
+    <div class="ar"><span class="fi"><i data-i="ruler" data-s="19"></i></span><div class="t"><b>Golden-section grid overlay.dwg</b><span>CAD · 640 KB</span></div><span class="dl"><i data-i="download" data-s="16"></i></span></div>
+    <div class="ar"><span class="fi"><i data-i="file-archive" data-s="19"></i></span><div class="t"><b>Reference photos.zip</b><span>ZIP · 18 photos · 24 MB</span></div><span class="dl"><i data-i="download" data-s="16"></i></span></div>
+   </div>
+  </div>
+
+  <div class="pn">
+   <a><span class="c"><i data-i="chevron-left" data-s="18"></i></span><div><small>Previous</small><b>Measuring with your own body</b></div></a>
+   <a class="nx"><div><small>Next</small><b>Studio exercise: re-plan the room</b></div><span class="c"><i data-i="chevron-right" data-s="18"></i></span></a>
+  </div>
+ </div>
+
+ <div class="card side">
+  <div class="hd"><div class="row" style="justify-content:space-between"><b>Course content</b><span class="tag lt">10 / 24 done</span></div><div class="mini"><span></span></div><div class="mut" style="font-size:12.5px">6 topics · 24 lessons · 4 exams · 12h 40m</div></div>
+  <div class="tp"><div class="h"><span class="n dn"><i data-i="check" data-s="14" data-w="3"></i></span><div class="t">Seeing space<small>5 of 5 complete · 1h 48m</small></div><i data-i="chevron-down" data-s="18"></i></div></div>
+  <div class="tp"><div class="h"><span class="n">2</span><div class="t">Proportion and the body<small>3 of 6 complete · 2h 10m</small></div><i data-i="chevron-up" data-s="18"></i></div>
+   <div class="li"><span class="ck on"><i data-i="check" data-s="12" data-w="3"></i></span><span class="t">Why scale feels right</span><span class="d">14:20</span></div>
+   <div class="li"><span class="ck on"><i data-i="check" data-s="12" data-w="3"></i></span><span class="t">The modulor, explained simply</span><span class="d">21:05</span></div>
+   <div class="li"><span class="ck on"><i data-i="check" data-s="12" data-w="3"></i></span><span class="t">Measuring with your own body</span><span class="d">16:40</span></div>
+   <div class="li cur"><span class="ck"><i data-i="play" data-s="10"></i></span><span class="t">The golden section in a living room</span><span class="d">17:52</span></div>
+   <div class="li"><span class="ck"></span><span class="t">Studio exercise: re-plan the room</span><span class="d"><i data-i="notebook-pen" data-s="15"></i></span></div>
+   <div class="li"><span class="ck"></span><span class="t">Exam: Proportion and the body</span><span class="d"><i data-i="clipboard-check" data-s="15"></i></span></div>
+  </div>
+  <div class="tp"><div class="h"><span class="n"><i data-i="lock" data-s="13"></i></span><div class="t">Materials that age well<small>4 lessons · 1h 55m</small></div><i data-i="chevron-up" data-s="18"></i></div>
+   <div class="drip"><i data-i="calendar" data-s="16"></i>Unlocks on Mon 7 Dec — one topic a week</div>
+   <div class="li lk"><i data-i="lock" data-s="15"></i><span class="t">Stone, timber and patina</span><span class="d">18:30</span></div>
+   <div class="li lk"><i data-i="lock" data-s="15"></i><span class="t">Light as a building material</span><span class="d">22:10</span></div>
+   <div class="li lk"><i data-i="lock" data-s="15"></i><span class="t">Live studio critique</span><span class="d">Dec 10</span></div>
+  </div>
+  <div class="tp"><div class="h"><span class="n"><i data-i="lock" data-s="13"></i></span><div class="t">Light and colour<small>Unlocks Mon 14 Dec · 4 lessons</small></div><i data-i="chevron-down" data-s="18"></i></div></div>
+  <div class="tp"><div class="h" style="border-bottom:0"><span class="n"><i data-i="lock" data-s="13"></i></span><div class="t">Planning the layout<small>Unlocks Mon 21 Dec · 5 lessons</small></div><i data-i="chevron-down" data-s="18"></i></div></div>
+ </div>
+</div>
+<script src="academy.js"></script><script src="icons.js"></script></body></html>

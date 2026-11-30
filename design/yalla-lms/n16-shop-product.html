@@ -1,0 +1,64 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><link rel="stylesheet" href="v5.css"><style>
+.crumb{display:flex;gap:8px;align-items:center;color:var(--mut);font-size:14px;margin:34px 72px 22px}
+.lay{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;padding:0 72px}
+.gal{display:grid;grid-template-columns:96px 1fr;gap:12px}
+.thumbs{display:grid;gap:10px;align-content:start}
+.thumbs div{height:96px;border-radius:12px;border:1px solid var(--line)}
+.thumbs .on{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+.big{height:640px;border-radius:22px;position:relative}
+.big .tag{position:absolute;left:16px;top:16px;background:rgba(10,10,10,.6);color:#fff;backdrop-filter:blur(8px)}
+.info .h2{font-size:46px}
+.price{display:flex;align-items:baseline;gap:12px;margin:18px 0 6px}.price b{font-size:38px;letter-spacing:-.05em}.price s{color:var(--mut)}
+.opt{margin-top:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{padding:10px 14px;border-radius:12px;border:1px solid var(--line);font-weight:600;font-size:14px;background:var(--input)}
+.chips .on{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;height:54px;background:var(--input)}
+.qty span{width:46px;text-align:center;font-weight:700}
+.buy{display:flex;gap:10px;margin-top:26px}
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.perks div{display:flex;gap:10px;align-items:center;padding:14px;border-radius:14px;background:var(--chip);font-size:13.5px;color:var(--ink-2)}
+.perks .ic{color:var(--brand)}
+.bundle{margin-top:24px;padding:16px;display:flex;gap:14px;align-items:center}
+.bundle .photo{width:64px;height:64px;border-radius:12px;flex:none}
+.tabs{display:flex;gap:30px;margin:72px 72px 0;border-bottom:1px solid var(--line)}
+.tabs a{padding:16px 0;font-weight:600;color:var(--mut)}.tabs .on{color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
+.desc{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;padding:36px 72px 0}
+.desc p{color:var(--mut);font-size:16.5px;line-height:1.7}
+.spec div{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line-2);font-size:14.5px}
+.spec span{color:var(--mut)}
+.rel{padding:72px 72px 80px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.p{padding:10px}.p .im{aspect-ratio:1;border-radius:13px}
+.p b{display:block;margin:12px 4px 2px;font-size:15.5px}
+.cart{position:absolute;right:40px;top:96px;width:360px;padding:20px;z-index:20}
+.cart .li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line-2);font-size:14px}
+.cart .li .photo{width:48px;height:48px;border-radius:10px;flex:none}
+</style></head><body style="position:relative">
+<div class="nav topbar"><div class="logo"><i></i>atelier</div><div class="l"><a>Home</a><a>Courses</a><a>Paths</a><a>Live</a><a class="on">Shop</a><a>Journal</a></div><div class="sp"></div><i data-i="search" data-s="19"></i><a class="row" style="gap:6px"><i data-i="shopping-bag" data-s="19"></i><span class="tag t-brand">3</span></a><span class="av me"></span></div>
+<div class="crumb">Shop <i data-i="chevron-right" data-s="14"></i> Kits <i data-i="chevron-right" data-s="14"></i> Model making</div>
+<div class="lay">
+ <div class="gal"><div class="thumbs"><div class="photo on" style="background-image:url(img/abstract-geometric-art.webp)"></div><div class="photo" style="background-image:url(img/windows.webp)"></div><div class="photo" style="background-image:url(img/green-staircase.webp)"></div><div class="photo" style="background-image:url(img/building-exterior.webp)"></div></div>
+  <div class="big photo" style="background-image:url(img/abstract-geometric-art.webp)"><span class="tag t-brand">Pairs with Designing Space</span></div></div>
+ <div class="info">
+  <div class="row" style="gap:8px;margin-bottom:14px"><span class="tag t-ok">In stock</span><span class="mut" style="font-size:14px"><span class="stars"><i data-i="star" data-s="13"></i></span> 4.8 · 126 reviews</span></div>
+  <div class="h2">Model-making Starter Kit</div>
+  <p class="mut" style="font-size:17px;line-height:1.6;margin-top:14px;max-width:540px">Everything you need for the four studio projects: museum board, a precision cutter, a steel rule, PVA glue and a cutting mat.</p>
+  <div class="price"><b>EGP 1,250</b><s>EGP 1,600</s><span class="tag t-bad">−22%</span></div>
+  <div class="opt"><span class="lbl">Size</span><div class="chips"><span>Basic</span><span class="on">Studio</span><span>Professional</span></div></div>
+  <div class="opt"><span class="lbl">Board colour</span><div class="chips"><span class="on">White</span><span>Grey</span><span>Black</span></div></div>
+  <div class="buy"><div class="qty"><span>−</span><span>1</span><span>+</span></div><a class="btn b-pri b-lg" style="flex:1">Add to cart</a><a class="btn b-glass b-lg"><i data-i="heart" data-s="18"></i></a></div>
+  <a class="btn b-glass b-lg" style="width:100%;margin-top:10px">Buy now</a>
+  <div class="perks"><div><i data-i="package" data-s="18"></i>Delivery in 2–4 days across Egypt</div><div><i data-i="repeat" data-s="18"></i>14-day returns</div><div><i data-i="credit-card" data-s="18"></i>Pay by card, wallet or Fawry</div><div><i data-i="banknote" data-s="18"></i>Cash on delivery in Cairo</div></div>
+  <div class="bundle tile"><div class="photo" style="background-image:url(img/art-gallery.webp)"></div><div style="flex:1"><div class="mut" style="font-size:13px">Better together</div><b style="font-weight:600">Kit + Designing Space course</b><div class="mut" style="font-size:13px">Save EGP 700 when bought together</div></div><a class="btn b-pri b-sm">Add both</a></div>
+ </div>
+</div>
+<div class="tabs"><a class="on">Description</a><a>Specifications</a><a>Reviews (126)</a><a>Shipping</a></div>
+<div class="desc"><p>Chosen by our instructors for the Designing Space projects. The museum board cuts cleanly without crushing, and the 3 mm thickness is right for 1:50 room models. Each kit includes a printed guide with the cutting patterns used in Lesson 9.</p>
+ <div class="spec"><div><span>Contents</span>12 boards, cutter, rule, mat, glue</div><div><span>Board size</span>A3 · 3 mm</div><div><span>Weight</span>1.8 kg</div><div><span>SKU</span>ATL-KIT-STU</div></div></div>
+<div class="rel"><div class="h2" style="font-size:32px">You might also like</div>
+ <div class="grid4"><div class="p tile"><div class="im photo" style="background-image:url(img/book-image.webp);background-position:center 75%"></div><b>The Atelier Sketchbook</b><div class="row mut" style="justify-content:space-between;margin:0 4px 4px">A4 · 120 pages<b style="color:var(--ink);margin:0">EGP 450</b></div></div>
+  <div class="p tile"><div class="im photo" style="background-image:url(img/windows.webp)"></div><b>Light and Shadow Print Set</b><div class="row mut" style="justify-content:space-between;margin:0 4px 4px">3 prints<b style="color:var(--ink);margin:0">EGP 890</b></div></div>
+  <div class="p tile"><div class="im photo" style="background-image:url(img/green-staircase.webp)"></div><b>Scale Figures Pack</b><div class="row mut" style="justify-content:space-between;margin:0 4px 4px">1:50 · 40 pcs<b style="color:var(--ink);margin:0">EGP 320</b></div></div>
+  <div class="p tile"><div class="im photo" style="background-image:url(img/art-gallery.webp)"></div><b>Designing Space (course)</b><div class="row mut" style="justify-content:space-between;margin:0 4px 4px">24 lessons<b style="color:var(--ink);margin:0">EGP 4,450</b></div></div></div></div>
+<script src="icons.js"></script></body></html>

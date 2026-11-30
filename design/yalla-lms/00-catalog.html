@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="v4.css"><style>
+.hero{margin:20px 56px 0;height:620px;border-radius:16px;overflow:hidden;position:relative;color:#fff}
+.hero .photo{position:absolute;inset:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.25) 45%,rgba(0,0,0,0) 70%)}
+.hero .in{position:absolute;left:52px;right:52px;bottom:46px;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.hero .in .h1{font-size:72px;max-width:820px}
+.hero .meta{display:flex;gap:22px;margin:18px 0 26px;color:rgba(255,255,255,.82);font-size:15px}
+.hero .dots{display:flex;gap:6px;position:absolute;right:52px;top:40px;z-index:2}
+.hero .dots i{width:28px;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}.hero .dots i:first-child{background:#fff}
+.hero .lbl{position:absolute;left:52px;top:38px;z-index:2;font-size:14px;font-weight:500;color:rgba(255,255,255,.85)}
+.sec{padding:64px 56px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.cat .photo{height:180px;border-radius:12px}
+.cat b{display:block;margin-top:12px;font-size:16px;letter-spacing:-.01em}
+.cat span{font-size:13.5px;color:var(--muted)}
+.body{display:grid;grid-template-columns:240px 1fr;gap:48px;padding:64px 56px 90px}
+.flt h5{font-size:15px;font-weight:700;margin:28px 0 12px;letter-spacing:-.01em}
+.flt h5:first-child{margin-top:4px}
+.ck{display:flex;align-items:center;gap:11px;padding:6px 0;color:var(--ink-2);font-size:14.5px}
+.ck i{width:18px;height:18px;border-radius:4px;border:1.5px solid #d4d4d8;flex:none}
+.ck.on i{background:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 10px #fff}
+.ck.on i{background:var(--ink);box-shadow:none;position:relative}
+.ck .n{margin-left:auto;color:var(--faint);font-size:13px}
+.tb{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.sel{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:8px;font-weight:500;font-size:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px}
+.c .im{aspect-ratio:4/3;border-radius:12px;position:relative;overflow:hidden}
+.c .im .photo{position:absolute;inset:0}
+.c .im .tag{position:absolute;top:12px;left:12px}
+.c .im .wl{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:8px;background:#fff;display:grid;place-items:center}
+.c .inst{margin-top:16px;font-size:14px;color:var(--muted)}
+.c h4{font-size:19px;line-height:1.3;letter-spacing:-.02em;font-weight:700;margin-top:4px}
+.c .meta{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:13.5px;margin-top:10px}
+.c .meta b{color:var(--ink);font-weight:600}
+.c .meta .dot{width:3px;height:3px;border-radius:50%;background:var(--faint)}
+.c .pr{display:flex;align-items:baseline;gap:8px;margin-top:12px;font-size:18px;font-weight:700;letter-spacing:-.02em}
+.c .pr s{font-size:14px;color:var(--faint);font-weight:500}
+</style></head><body>
+<div class="hdr"><div class="logo"><span class="m"></span>atelier</div><nav><a>Courses</a><a>Paths</a><a>Live classes</a><a>Exams</a><a>Teach</a></nav><div class="sp"></div><div class="srch"><i data-i="search" data-s="17"></i>Search courses</div><i data-i="shopping-bag" data-s="20"></i><span class="av photo" style="background-image:url(img/man-in-hat.webp)"></span></div>
+<div class="hero"><div class="photo" style="background-image:url(img/art-gallery.webp)"></div>
+ <div class="lbl">Featured course</div><div class="dots"><i></i><i></i><i></i><i></i></div>
+ <div class="in"><div><div class="h1">Designing Space: The Language of Modern Interiors</div>
+  <div class="meta"><span>Layla Nasser</span><span>24 lessons</span><span>12h 40m</span><span class="row" style="gap:5px"><i data-i="star" data-s="14"></i>4.9 (1,204)</span></div>
+  <div class="row"><a class="btn btn-white btn-lg">View course</a><a class="btn btn-glass btn-lg"><i data-i="play" data-s="16"></i>Watch trailer</a></div></div>
+  <div style="text-align:right;color:rgba(255,255,255,.85)"><div style="font-size:40px;font-weight:700;letter-spacing:-.04em;color:#fff">$89</div><div style="text-decoration:line-through;opacity:.6">$149</div></div></div>
+</div>
+<div class="sec"><div class="sh"><div class="h2">Browse by subject</div><a class="row" style="font-weight:600;gap:6px">All subjects<i data-i="arrow-right" data-s="16"></i></a></div>
+ <div class="cats">
+  <div class="cat"><div class="photo" style="background-image:url(img/angular-roof.webp)"></div><b>Architecture</b><span>38 courses</span></div>
+  <div class="cat"><div class="photo" style="background-image:url(img/museum.webp)"></div><b>Interior design</b><span>24 courses</span></div>
+  <div class="cat"><div class="photo" style="background-image:url(img/tourist-and-building.webp)"></div><b>Photography</b><span>31 courses</span></div>
+  <div class="cat"><div class="photo" style="background-image:url(img/parthenon-square.webp)"></div><b>Art history</b><span>19 courses</span></div>
+  <div class="cat"><div class="photo" style="background-image:url(img/typewriter.webp)"></div><b>Writing</b><span>22 courses</span></div>
+  <div class="cat"><div class="photo" style="background-image:url(img/location.webp)"></div><b>Urban planning</b><span>14 courses</span></div>
+ </div></div>
+<div class="body">
+ <div class="flt">
+  <h5>Category</h5><div class="ck on"><i></i>Architecture<span class="n">38</span></div><div class="ck"><i></i>Interior design<span class="n">24</span></div><div class="ck on"><i></i>Photography<span class="n">31</span></div><div class="ck"><i></i>Art history<span class="n">19</span></div><div class="ck"><i></i>Writing<span class="n">22</span></div>
+  <h5>Level</h5><div class="ck"><i></i>All levels</div><div class="ck on"><i></i>Beginner</div><div class="ck"><i></i>Intermediate</div><div class="ck"><i></i>Expert</div>
+  <h5>Price</h5><div class="ck"><i></i>Free<span class="n">12</span></div><div class="ck"><i></i>Paid<span class="n">228</span></div>
+  <h5>Tags</h5><div class="row" style="flex-wrap:wrap;gap:6px"><span class="tag t-line">Modernism</span><span class="tag t-line">Light</span><span class="tag t-line">Film</span><span class="tag t-line">Sketching</span></div>
+ </div>
+ <div>
+  <div class="tb"><div class="row" style="align-items:baseline;gap:12px"><span class="h2" style="font-size:32px">69 courses</span><span class="mut">Architecture, Photography · Beginner</span></div><div class="row"><span class="sel">Release date (newest)<i data-i="chevron-down" data-s="15"></i></span></div></div>
+  <div class="grid3">
+   <div class="c"><div class="im"><div class="photo" style="background-image:url(img/angular-roof.webp)"></div><span class="tag t-white">Bestseller</span><span class="wl"><i data-i="heart" data-s="16"></i></span></div><div class="inst">Omar Nabil</div><h4>Form and Light: Foundations of Modern Architecture</h4><div class="meta"><i data-i="star" data-s="13" class="fill"></i><b>4.9</b>(812)<span class="dot"></span>32 lessons<span class="dot"></span>14h 20m</div><div class="pr">$89<s>$149</s></div></div>
+   <div class="c"><div class="im"><div class="photo" style="background-image:url(img/tourist-and-building.webp)"></div><span class="tag t-white">New</span><span class="wl"><i data-i="heart" data-s="16"></i></span></div><div class="inst">Salma Khaled</div><h4>Street and Architectural Photography with Your Phone</h4><div class="meta"><i data-i="star" data-s="13"></i><b>4.8</b>(240)<span class="dot"></span>18 lessons<span class="dot"></span>6h 05m</div><div class="pr">$49</div></div>
+   <div class="c"><div class="im"><div class="photo" style="background-image:url(img/museum.webp)"></div><span class="wl"><i data-i="heart" data-s="16"></i></span></div><div class="inst">Youssef Hany</div><h4>Museums of the 21st Century: A Design Study</h4><div class="meta"><i data-i="star" data-s="13"></i><b>4.7</b>(156)<span class="dot"></span>21 lessons<span class="dot"></span>9h 40m</div><div class="pr">$69</div></div>
+   <div class="c"><div class="im"><div class="photo" style="background-image:url(img/typewriter.webp)"></div><span class="tag t-white">Free</span><span class="wl"><i data-i="heart" data-s="16"></i></span></div><div class="inst">Mona Ramzy</div><h4>Writing About Design: Criticism and Essays</h4><div class="meta"><i data-i="star" data-s="13"></i><b>4.9</b>(98)<span class="dot"></span>12 lessons<span class="dot"></span>4h 15m</div><div class="pr">Free</div></div>
+   <div class="c"><div class="im"><div class="photo" style="background-image:url(img/parthenon-square.webp)"></div><span class="wl"><i data-i="heart" data-s="16"></i></span></div><div class="inst">Adel Fouad</div><h4>Classical Orders: Reading Ancient Buildings</h4><div class="meta"><i data-i="star" data-s="13"></i><b>4.8</b>(321)<span class="dot"></span>26 lessons<span class="dot"></span>11h</div><div class="pr">$59</div></div>
+   <div class="c"><div class="im"><div class="photo" style="background-image:url(img/botany-flowers.webp)"></div><span class="wl"><i data-i="heart" data-s="16"></i></span></div><div class="inst">Nadia Ezzat</div><h4>Botanical Illustration: From Observation to Ink</h4><div class="meta"><i data-i="star" data-s="13"></i><b>5.0</b>(74)<span class="dot"></span>16 lessons<span class="dot"></span>7h 30m</div><div class="pr">$12 <span class="mut" style="font-size:14px;font-weight:500">/ month</span></div></div>
+  </div>
+ </div>
+</div>
+<script src="icons.js"></script><script>document.querySelectorAll('.ic-star').forEach(s=>s.style.fill='currentColor')</script></body></html>

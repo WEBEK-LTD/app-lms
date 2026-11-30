@@ -1,0 +1,88 @@
+<?php
+/**
+ * Yalla Admin frame: sidebar, top bar and the current view.
+ *
+ * @var \YallaLMS\Admin\Yalla_Admin       $admin
+ * @var \YallaLMS\Core\Settings           $settings
+ * @var \YallaLMS\License\License_Client  $license
+ * @var string $state
+ * @var string $theme
+ * @var string $view
+ * @var array|null $flash
+ * @var array $nav
+ *
+ * @package YallaLMS
+ */
+
+use YallaLMS\UI;
+use YallaLMS\Admin\Yalla_Admin;
+
+defined( 'ABSPATH' ) || exit;
+
+$current_tab = isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+$cur_view    = isset( $_GET['view'] ) ? sanitize_key( $_GET['view'] ) : 'dashboard'; // phpcs:ignore WordPress.Security.NonceVerification
+$user        = wp_get_current_user();
+?>
+<div class="yl-root" data-yl-theme="<?php echo esc_attr( $theme ); ?>" dir="<?php echo is_rtl() ? 'rtl' : 'ltr'; ?>">
+<aside class="yl-side" aria-label="<?php esc_attr_e( 'Yalla Admin menu', 'yalla-lms' ); ?>">
+	<div class="yl-brand"><img src="<?php echo esc_url( UI::asset( 'img/yalla-icon.svg' ) ); ?>" alt=""><div><b><?php echo esc_html( get_bloginfo( 'name' ) ); ?></b><span><?php esc_html_e( 'Yalla LMS · Admin', 'yalla-lms' ); ?></span></div></div>
+	<?php foreach ( $nav as $group => $items ) : ?>
+		<?php
+		if ( $group ) :
+			?>
+			<h6><?php echo esc_html( $group ); ?></h6><?php endif; ?>
+		<?php
+		foreach ( $items as $it ) :
+			$href = isset( $it[4] ) ? $it[4] : Yalla_Admin::url( $it[0] );
+			$tab  = (string) wp_parse_url( $href, PHP_URL_QUERY );
+			parse_str( $tab, $q );
+			$on = ( $it[0] === $cur_view && ( empty( $q['tab'] ) ? ( 'settings' !== $it[0] || ! in_array( $current_tab, array( 'protection', 'login', 'yallapp' ), true ) ) : $q['tab'] === $current_tab ) );
+			if ( 'settings' === $it[0] && 'Settings' === $it[2] && 'settings' === $cur_view && '' === $current_tab ) {
+				$on = true;
+			}
+			?>
+	<a href="<?php echo esc_url( $href ); ?>" class="<?php echo $on ? 'on' : ''; ?>"<?php echo $on ? ' aria-current="page"' : ''; ?>><?php UI::e_icon( $it[1], 17 ); ?><?php echo esc_html( $it[2] ); ?>
+			<?php
+			if ( ! $it[3] && ! isset( $it[4] ) ) :
+				?>
+		<span class="soon"><?php esc_html_e( 'Soon', 'yalla-lms' ); ?></span><?php endif; ?></a>
+		<?php endforeach; ?>
+	<?php endforeach; ?>
+	<?php if ( $settings->enabled( 'admin.keep_classic_wordpress_reachable' ) && current_user_can( 'manage_options' ) ) : ?>
+	<a href="<?php echo esc_url( admin_url( 'index.php?classic=1' ) ); ?>"><?php UI::e_icon( 'external-link', 17 ); ?><?php esc_html_e( 'Classic WordPress', 'yalla-lms' ); ?></a>
+	<?php endif; ?>
+	<div class="foot">
+	<?php
+	$dot  = in_array( $state, array( 'active' ), true ) ? '' : ( 'grace' === $state ? 'w' : 'b' );
+	$text = array(
+		'active'    => __( 'Activated with Yallapp', 'yalla-lms' ),
+		'grace'     => __( 'Can’t reach Yallapp — still working', 'yalla-lms' ),
+		'expired'   => __( 'Yallapp plan ended — read-only', 'yalla-lms' ),
+		'suspended' => __( 'Yallapp account paused — read-only', 'yalla-lms' ),
+	);
+	?>
+	<i class="yl-dot <?php echo esc_attr( $dot ); ?>"></i><span><?php echo esc_html( isset( $text[ $state ] ) ? $text[ $state ] : '' ); ?></span>
+	</div>
+</aside>
+<div class="yl-col">
+	<header class="yl-top">
+	<label class="yl-cmd" for="yl-cmd"><?php UI::e_icon( 'search', 16 ); ?><input id="yl-cmd" type="search" placeholder="<?php esc_attr_e( 'Search settings…', 'yalla-lms' ); ?>" data-yl-search></label>
+	<span class="yl-grow"></span>
+	<a class="yl-btn ghost" href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" rel="noopener"><?php UI::e_icon( 'external-link', 15 ); ?><?php esc_html_e( 'View site', 'yalla-lms' ); ?></a>
+	<button class="yl-btn ghost" type="button" data-yl-theme-toggle aria-label="<?php esc_attr_e( 'Switch light or dark', 'yalla-lms' ); ?>"><?php UI::e_icon( 'dark' === $theme ? 'sun' : 'moon', 17 ); ?></button>
+	<a class="yl-btn ghost" href="<?php echo esc_url( wp_logout_url( wp_login_url() ) ); ?>" aria-label="<?php esc_attr_e( 'Log out', 'yalla-lms' ); ?>"><?php UI::e_icon( 'log-out', 17 ); ?></a>
+	<span class="yl-av"><?php echo get_avatar( $user->ID, 72 ); ?></span>
+	</header>
+	<main class="yl-main">
+	<?php if ( in_array( $state, array( 'expired', 'suspended' ), true ) ) : ?>
+	<div class="yl-banner b" role="alert"><?php UI::e_icon( 'triangle-alert', 18 ); ?><span><?php esc_html_e( 'Your Yallapp plan has ended. Students keep the courses they bought, but nothing new can be published, sold or changed until you renew it in your Yallapp dashboard.', 'yalla-lms' ); ?></span></div>
+	<?php elseif ( 'grace' === $state ) : ?>
+	<div class="yl-banner w" role="status"><?php UI::e_icon( 'triangle-alert', 18 ); ?><span><?php esc_html_e( 'Yalla LMS can’t reach Yallapp to confirm your plan. Everything keeps working for 72 hours while it retries.', 'yalla-lms' ); ?></span></div>
+	<?php endif; ?>
+	<?php if ( $flash ) : ?>
+	<div class="yl-alert <?php echo esc_attr( $flash[0] ); ?>" role="status"><?php UI::e_icon( 'b' === $flash[0] ? 'triangle-alert' : 'circle-check', 17 ); ?><span><?php echo esc_html( $flash[1] ); ?></span></div>
+	<?php endif; ?>
+	<?php UI::template( 'admin/' . $view, compact( 'settings', 'license', 'state' ) ); ?>
+	</main>
+</div>
+</div>

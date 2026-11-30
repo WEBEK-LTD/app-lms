@@ -1,0 +1,148 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="academy.css"><style>
+.bar{border-radius:22px}
+.bar .in{height:78px;display:flex;align-items:center;gap:18px;padding:0 22px}
+.bar .tt small{display:block;font-size:12px;color:var(--on-panel-mut)}
+.bar .tt b{display:block;font-size:16px}
+.bar .rt{margin-left:auto;display:flex;gap:8px;align-items:center}
+.head{margin:56px 0 34px;display:flex;justify-content:space-between;align-items:flex-end}
+.head p{color:var(--ink-2);font-size:16.5px;max-width:560px;margin-top:16px}
+.lay{display:grid;grid-template-columns:260px 1fr;gap:34px}
+.idx{position:sticky;top:20px;align-self:start;padding:10px}
+.idx a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.idx a .ic{color:var(--mut)}
+.idx a.on{background:var(--panel);color:#fff}.idx a.on .ic{color:var(--hi)}
+.qc{padding:28px 30px;margin-bottom:16px}
+.qc .hd{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.qc .num{width:36px;height:36px;border-radius:11px;background:var(--panel);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.qc .pt{margin-left:auto;font-size:13px;color:var(--mut);font-weight:600}
+.qc h3{font-size:21px;letter-spacing:-.02em;line-height:1.3;margin-bottom:4px}
+.qc .sub{font-size:13.5px;color:var(--mut);margin-bottom:18px}
+.op{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;font-size:14.5px;font-weight:600;margin-bottom:8px}
+.op .cb{width:22px;height:22px;border-radius:7px;border:2px solid #c9d2cf;flex:none;display:grid;place-items:center}
+.op.on{border:1.5px solid var(--panel);background:#f7faf9}.op.on .cb{background:var(--panel);border-color:var(--panel);color:#fff}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tf div{height:72px;border-radius:18px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:12px;font-size:18px;font-weight:800}
+.tf .on{background:var(--panel);color:#fff;border-color:var(--panel)}
+.mt{display:grid;grid-template-columns:1fr 170px 1fr;align-items:start}
+.mt .col{display:flex;flex-direction:column;gap:10px}
+.mt .col div{height:54px;border-radius:14px;background:var(--soft);display:flex;align-items:center;padding:0 16px;font-size:14px;font-weight:600;position:relative}
+.mt .col.l div{padding-right:28px}
+.mt .col.r div{background:#fff;border:1px solid var(--line);padding-left:28px;font-weight:500;color:var(--ink-2)}
+.mt .dot{position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--panel);border:2px solid #fff;box-shadow:0 0 0 1.5px var(--panel)}
+.mt .l .dot{right:-6px}.mt .r .dot{left:-6px}
+.mt .dot.e{background:#fff;box-shadow:0 0 0 1.5px #c9d2cf}
+.rk{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:#fff;font-size:14.5px;font-weight:600}
+.rk .n{width:30px;height:30px;border-radius:9px;background:var(--soft);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
+.rk .gr{color:var(--mut);margin-left:auto}
+.rk.drag{box-shadow:0 18px 34px -12px rgba(13,31,27,.3);border-color:var(--panel);transform:rotate(-.6deg) translateX(10px)}
+.rk.ph{border:1.5px dashed #c9d2cf;background:var(--soft);height:50px}
+.fb{font-size:17px;line-height:2.4;color:var(--ink-2);padding:18px 20px;border-radius:16px;background:var(--soft)}
+.fb .in{display:inline-block;min-width:110px;height:38px;line-height:36px;padding:0 14px;border-radius:10px;background:#fff;border:1.5px solid var(--panel);font-weight:700;color:var(--ink);text-align:center;vertical-align:middle;margin:0 4px}
+.fb .in.e{border:1.5px dashed #c9d2cf;color:var(--mut);font-weight:500}
+.fieldw{height:52px;border-radius:14px;border:1.5px solid var(--panel);display:flex;align-items:center;padding:0 16px;font-size:15px;gap:8px}
+.cnt{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-top:8px}
+.ta{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ta .tb{display:flex;gap:4px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--soft)}
+.ta .tb span{width:32px;height:30px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--ink-2)}
+.ta .tx{padding:16px 18px;font-size:14.5px;color:var(--ink-2);line-height:1.7;height:170px}
+.ta .ft{display:flex;align-items:center;gap:14px;padding:10px 16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+.ta .wc{margin-left:auto;display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink)}
+.ta .wc .tr{width:120px;height:6px;border-radius:9px;background:var(--soft);overflow:hidden}
+.ta .wc .tr span{display:block;height:100%;width:71%;background:var(--ok)}
+.dz{border:2px dashed #c9d2cf;border-radius:18px;padding:30px;text-align:center;background:var(--soft)}
+.dz .c{width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;margin:0 auto 12px;color:var(--panel)}
+.dz b{font-size:16px}
+.uf{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;margin-top:10px}
+.uf .fi{width:40px;height:40px;border-radius:11px;background:var(--soft);display:grid;place-items:center;color:var(--panel)}
+.uf .t{flex:1}.uf .t b{display:block;font-size:14px}.uf .t span{font-size:12px;color:var(--mut)}
+.sc{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.sc div{height:84px;border-radius:16px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.sc b{font-size:24px;letter-spacing:-.03em}.sc span{font-size:12px;color:var(--mut);font-weight:600}
+.sc .on{background:var(--panel);color:#fff;border-color:var(--panel)}.sc .on span{color:var(--on-panel-mut)}
+</style></head><body>
+<div class="panel bar"><div class="in">
+ <span class="crest" style="width:38px;height:38px;border-radius:11px;background:var(--cta);display:grid;place-items:center;font-weight:800;font-size:17px;flex:none">A</span>
+ <div class="tt"><small>Exam player · Preview</small><b>Question types</b></div>
+ <div class="rt"><span class="chip" style="padding:0 12px"><i data-i="eye" data-s="14"></i>Student view</span><span class="pillbtn"><i data-i="user" data-s="16"></i>Ahmed</span></div>
+</div></div>
+
+<div class="wrap">
+ <div class="head"><div><div class="eb">Exam player</div><div class="h2" style="font-size:58px">Nine ways to ask <span class="g">a question.</span></div>
+  <p>Every question type uses the same card, the same points line and the same keyboard controls — so students only have to learn the exam once.</p></div>
+  <div class="row"><span class="tag ok">Auto-graded: 7</span><span class="tag lt">Graded by instructor: 2</span></div></div>
+
+ <div class="lay">
+  <div class="card idx">
+   <a class="on"><i data-i="list-checks" data-s="17"></i>Multiple choice</a>
+   <a><i data-i="toggle-left" data-s="17"></i>True / false</a>
+   <a><i data-i="arrow-left-right" data-s="17"></i>Matching</a>
+   <a><i data-i="arrow-up-down" data-s="17"></i>Ranking</a>
+   <a><i data-i="text-cursor-input" data-s="17"></i>Fill in the blanks</a>
+   <a><i data-i="type" data-s="17"></i>Short answer</a>
+   <a><i data-i="align-left" data-s="17"></i>Essay</a>
+   <a><i data-i="file-up" data-s="17"></i>File upload</a>
+   <a><i data-i="sliders-horizontal" data-s="17"></i>Rating scale</a>
+  </div>
+
+  <div>
+   <div class="card qc"><div class="hd"><span class="num">1</span><span class="tag lt">Multiple choice · several answers</span><span class="pt">2 points · −25% per wrong pick</span></div>
+    <h3>Which of these are Greek classical orders?</h3><div class="sub">Select all that apply.</div>
+    <div class="g2"><div class="op on"><span class="cb"><i data-i="check" data-s="13" data-w="3"></i></span>Doric</div><div class="op on"><span class="cb"><i data-i="check" data-s="13" data-w="3"></i></span>Ionic</div><div class="op"><span class="cb"></span>Tuscan</div><div class="op on"><span class="cb"><i data-i="check" data-s="13" data-w="3"></i></span>Corinthian</div></div>
+   </div>
+
+   <div class="card qc"><div class="hd"><span class="num">2</span><span class="tag lt">True / false</span><span class="pt">1 point</span></div>
+    <h3>A north-facing window in Cairo gets direct sunlight for most of the day.</h3><div class="sub">Choose one.</div>
+    <div class="tf"><div><i data-i="circle-check" data-s="22"></i>True</div><div class="on"><i data-i="circle-x" data-s="22"></i>False</div></div>
+   </div>
+
+   <div class="card qc"><div class="hd"><span class="num">3</span><span class="tag lt">Matching</span><span class="pt">4 points · 1 per pair</span></div>
+    <h3>Match each part of the entablature to its description.</h3><div class="sub">Drag from a dot on the left to a dot on the right. 3 of 4 matched.</div>
+    <div class="mt">
+     <div class="col l"><div>Architrave<span class="dot"></span></div><div>Frieze<span class="dot"></span></div><div>Cornice<span class="dot"></span></div><div>Dentils<span class="dot e"></span></div></div>
+     <svg width="170" height="246" viewBox="0 0 170 246" fill="none" stroke-width="2"><path d="M0 27 C 85 27, 85 155, 170 155" stroke="#0f3a32"/><path d="M0 91 C 85 91, 85 27, 170 27" stroke="#0f3a32"/><path d="M0 155 C 85 155, 85 91, 170 91" stroke="#0f3a32"/><path d="M0 219 C 60 219, 90 200, 120 196" stroke="#f0803c" stroke-dasharray="5 5"/></svg>
+     <div class="col r"><div>Decorated band above the beam<span class="dot"></span></div><div>Projecting crown at the top<span class="dot"></span></div><div>The main beam resting on the columns<span class="dot"></span></div><div>Small blocks under the cornice<span class="dot e"></span></div></div>
+    </div>
+   </div>
+
+   <div class="card qc"><div class="hd"><span class="num">4</span><span class="tag lt">Ranking</span><span class="pt">3 points · all-or-nothing</span></div>
+    <h3>Put the steps of planning a living room in the right order.</h3><div class="sub">Drag the handles to reorder. First step at the top.</div>
+    <div class="rk"><span class="n">1</span>Measure the room and mark doors, windows and columns<span class="gr"><i data-i="grip-vertical" data-s="18"></i></span></div>
+    <div class="rk drag"><span class="n">2</span>Split the room into zones by use<span class="gr"><i data-i="grip-vertical" data-s="18"></i></span></div>
+    <div class="rk ph"></div>
+    <div class="rk"><span class="n">4</span>Choose the main light and its position<span class="gr"><i data-i="grip-vertical" data-s="18"></i></span></div>
+    <div class="rk"><span class="n">5</span>Select finishes and soft furnishings<span class="gr"><i data-i="grip-vertical" data-s="18"></i></span></div>
+   </div>
+
+   <div class="card qc"><div class="hd"><span class="num">5</span><span class="tag lt">Fill in the blanks</span><span class="pt">2 points · 1 per blank</span></div>
+    <h3>Complete the sentence.</h3><div class="sub">Numbers can use a dot or a comma.</div>
+    <div class="fb">The golden ratio is roughly <span class="in">1.618</span>, so a rug that is 2 m wide should be about <span class="in e">— m</span> long to follow it.</div>
+   </div>
+
+   <div class="card qc"><div class="hd"><span class="num">6</span><span class="tag lt">Short answer</span><span class="pt">2 points · checked against accepted answers</span></div>
+    <h3>Which architect developed the Modulor system of proportion?</h3><div class="sub">One or two words.</div>
+    <div class="fieldw">Le Corbusier<span style="width:1.5px;height:20px;background:var(--panel)"></span></div><div class="cnt"><span>Spelling variations are accepted</span><span>12 / 40 characters</span></div>
+   </div>
+
+   <div class="card qc"><div class="hd"><span class="num">7</span><span class="tag lt">Essay</span><span class="pt">10 points · graded by Layla Nasser</span></div>
+    <h3>Describe a room you know that feels calm. What does its proportion have to do with it?</h3><div class="sub">150–300 words. You can format your text.</div>
+    <div class="ta"><div class="tb"><span>B</span><span style="font-style:italic">I</span><span style="text-decoration:underline">U</span><span><i data-i="list" data-s="15"></i></span><span><i data-i="link" data-s="15"></i></span></div>
+     <div class="tx">My grandmother's sitting room in Heliopolis is almost a perfect square, about 5 by 5.3 metres, with a ceiling just over three metres high. The window sits on the long wall and is roughly a third of its width, so light falls on the floor in one wide band in the late afternoon. Because the furniture is low and kept to the edges, the centre of the room stays empty, and that empty square is what makes it feel calm…</div>
+     <div class="ft"><span class="row" style="gap:6px"><i data-i="save" data-s="14"></i>Draft saved 11:52</span><div class="wc"><span>212 / 300 words</span><div class="tr"><span></span></div></div></div></div>
+   </div>
+
+   <div class="card qc"><div class="hd"><span class="num">8</span><span class="tag lt">File upload</span><span class="pt">10 points · graded by Layla Nasser</span></div>
+    <h3>Upload a photo of your sketched plan with the golden-section grid drawn on.</h3><div class="sub">JPG, PNG or PDF · up to 20 MB · 2 files maximum.</div>
+    <div class="dz"><div class="c"><i data-i="cloud-upload" data-s="24"></i></div><b>Drag your files here</b><div class="mut" style="font-size:13.5px;margin:4px 0 14px">or take a photo with your phone camera</div><a class="btn line sm"><i data-i="upload" data-s="16"></i>Browse files</a></div>
+    <div class="uf"><span class="fi"><i data-i="image" data-s="18"></i></span><div class="t"><b>living-room-plan-sketch.jpg</b><span>3.4 MB · uploaded</span></div><span style="display:inline-flex;color:var(--ok)"><i data-i="circle-check" data-s="20"></i></span><span style="display:inline-flex;color:var(--mut)"><i data-i="trash-2" data-s="18"></i></span></div>
+   </div>
+
+   <div class="card qc"><div class="hd"><span class="num">9</span><span class="tag lt">Rating scale</span><span class="pt">Not graded · survey</span></div>
+    <h3>How confident do you feel planning a room with proportion now?</h3><div class="sub">1 = not at all · 5 = very confident</div>
+    <div class="sc"><div><b>1</b><span>Not at all</span></div><div><b>2</b><span>A little</span></div><div><b>3</b><span>Somewhat</span></div><div class="on"><b>4</b><span>Confident</span></div><div><b>5</b><span>Very</span></div></div>
+   </div>
+  </div>
+ </div>
+</div>
+<div style="height:60px"></div>
+<script src="academy.js"></script><script src="icons.js"></script></body></html>

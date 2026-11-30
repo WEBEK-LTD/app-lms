@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="academy.css"><style>
+.bar{border-radius:22px}
+.bar .in{height:78px;display:flex;align-items:center;gap:18px;padding:0 22px}
+.bar .bk{width:42px;height:42px;border-radius:50%;border:1px solid var(--panel-line);display:grid;place-items:center;flex:none}
+.bar .tt small{display:block;font-size:12px;color:var(--on-panel-mut)}
+.bar .tt b{display:block;font-size:16px}
+.bar .rt{margin-left:auto;display:flex;gap:8px}
+.ver{display:flex;align-items:center;gap:18px;margin-top:28px;padding:20px 24px;border-radius:22px;background:var(--ok-soft);color:var(--ok)}
+.ver .b{width:52px;height:52px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;flex:none}
+.ver b{display:block;font-size:19px;color:#0f5129}
+.ver span{font-size:14px;color:#2f6a43}
+.lay{display:grid;grid-template-columns:1fr 360px;gap:24px;margin-top:24px}
+.cert{align-self:start;background:#fff;border-radius:var(--r);padding:16px;box-shadow:0 30px 60px -24px rgba(13,31,27,.28);border:1px solid var(--line)}
+.cert .o{border:2px solid var(--panel);border-radius:12px;padding:8px;height:600px}
+.cert .i{border:1px solid #c7d3cf;border-radius:6px;height:100%;position:relative;padding:44px 56px;display:flex;flex-direction:column;background:radial-gradient(circle at 100% 0,#f3f6f5 0,#fff 46%)}
+.cert .cn{position:absolute;width:30px;height:30px;border:2px solid var(--cta)}
+.cert .tl{left:14px;top:14px;border-right:0;border-bottom:0}.cert .tr{right:14px;top:14px;border-left:0;border-bottom:0}.cert .bl{left:14px;bottom:14px;border-right:0;border-top:0}.cert .br{right:14px;bottom:14px;border-left:0;border-top:0}
+.cert .top{display:flex;justify-content:space-between;align-items:flex-start}
+.cert .brand b{color:var(--ink)}.cert .brand span{color:var(--mut);opacity:1}
+.cert .ttl{font-size:12px;font-weight:800;letter-spacing:.32em;color:var(--eyebrow);margin-top:40px}
+.cert .lead{font-size:15px;color:var(--mut);margin-top:16px}
+.cert .nm{font-size:62px;font-weight:800;letter-spacing:-.045em;line-height:1.05;margin:4px 0 10px;color:var(--panel)}
+.cert .crs{font-size:25px;font-weight:700;letter-spacing:-.02em;max-width:620px;line-height:1.2}
+.cert .dt{display:flex;gap:34px;margin-top:20px;font-size:13px;color:var(--mut)}
+.cert .dt b{display:block;color:var(--ink);font-size:14.5px}
+.cert .bot{margin-top:auto;display:flex;align-items:flex-end;gap:44px}
+.sig{width:210px;border-top:1px solid #c7d3cf;padding-top:8px;font-size:12.5px;color:var(--mut);position:relative}
+.sig b{display:block;color:var(--ink);font-size:14px}
+.sig svg{position:absolute;left:4px;bottom:54px}
+.seal{width:106px;height:106px;border-radius:50%;background:var(--panel);color:#fff;display:grid;place-items:center;margin-left:auto;position:relative;box-shadow:0 0 0 6px #fff,0 0 0 7px #c7d3cf}
+.seal div{text-align:center;font-size:9px;font-weight:800;letter-spacing:.16em}
+.seal div .ic{color:var(--hi);margin-bottom:4px}
+.qr{width:86px;height:86px;display:grid;grid-template-columns:repeat(17,1fr);padding:5px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.qr i{display:block}.qr i.on{background:var(--ink)}
+.side .card{padding:24px;margin-bottom:16px}
+.side h3{font-size:19px;letter-spacing:-.02em;margin-bottom:12px}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}
+.kv span{color:var(--mut)}.kv b{text-align:right}
+.idf{display:flex;align-items:center;gap:8px;height:44px;padding:0 6px 0 14px;border-radius:12px;background:var(--soft);font-weight:700;font-size:13.5px;margin:14px 0 16px;font-variant-numeric:tabular-nums}
+.idf .cp{margin-left:auto;width:32px;height:32px;border-radius:9px;background:#fff;display:grid;place-items:center}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.share{display:flex;gap:8px;margin-top:12px}
+.share span{flex:1;height:40px;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:600}
+.vf{background:var(--panel)!important;color:#fff;border:0!important}
+.vf p{color:var(--on-panel-mut);font-size:13.5px;margin-bottom:16px}
+.vf .f{display:flex;align-items:center;gap:8px;height:50px;padding:0 5px 0 16px;border-radius:999px;background:#fff;color:var(--mut);font-size:14px}
+.vf .f .btn{margin-left:auto;height:40px;padding:0 16px}
+.vf small{display:block;color:var(--on-panel-mut);font-size:12px;margin-top:12px}
+</style></head><body>
+<div class="panel bar"><div class="in">
+ <a class="bk"><i data-i="arrow-left" data-s="18"></i></a>
+ <span class="crest" style="width:38px;height:38px;border-radius:11px;background:var(--cta);display:grid;place-items:center;font-weight:800;font-size:17px;flex:none">A</span>
+ <div class="tt"><small>Atelier Academy · Certificates</small><b>Certificate ATL-2026-04821-SP</b></div>
+ <div class="rt"><span class="pillbtn"><i data-i="globe" data-s="16"></i>EN<i data-i="chevron-down" data-s="14"></i></span><span class="pillbtn"><i data-i="user" data-s="16"></i>Ahmed</span></div>
+</div></div>
+
+<div class="wrap">
+ <div class="ver"><span class="b"><i data-i="badge-check" data-s="26"></i></span><div><b>Verified certificate</b><span>Issued by Atelier Academy to Ahmed Mostafa on 12 October 2026. Checked against our records just now.</span></div><span class="tag ok" style="margin-left:auto;background:#fff;height:30px;padding:0 14px"><span style="display:inline-flex;margin-right:6px"><i data-i="shield-check" data-s="14"></i></span>Valid · does not expire</span></div>
+
+ <div class="lay">
+  <div class="cert"><div class="o"><div class="i">
+   <span class="cn tl"></span><span class="cn tr"></span><span class="cn bl"></span><span class="cn br"></span>
+   <div class="top"><div class="brand"><span class="crest" style="width:48px;height:48px;font-size:21px;border-radius:14px">A</span><div><b>ATELIER</b><span>ACADEMY OF DESIGN · CAIRO</span></div></div><div style="text-align:right;font-size:12px;color:var(--mut)">Certificate ID<b style="display:block;color:var(--ink);font-size:14px;letter-spacing:.02em">ATL-2026-04821-SP</b></div></div>
+   <div class="ttl">CERTIFICATE OF COMPLETION</div>
+   <div class="lead">This certifies that</div>
+   <div class="nm">Ahmed Mostafa</div>
+   <div class="lead" style="margin:0 0 6px">has successfully completed the course</div>
+   <div class="crs">Street and Architectural Photography</div>
+   <div class="dt"><div>Completed<b>12 October 2026</b></div><div>Learning time<b>9 h 20 min</b></div><div>Final grade<b>91% · Distinction</b></div><div>Projects<b>3 of 3 reviewed</b></div></div>
+   <div class="bot">
+    <div class="sig"><svg width="170" height="48" viewBox="0 0 170 48" fill="none" stroke="#0f3a32" stroke-width="2" stroke-linecap="round"><path d="M6 36c10-22 18-30 22-24s-8 28-2 26 14-26 20-24-4 20 2 20 10-14 16-14-2 12 4 12 12-10 18-12 6 8 12 6 10-8 16-10 8 4 14 2 10-6 16-6"/><path d="M40 42c30-4 70-6 110-4"/></svg><b>Salma Khaled</b>Course instructor</div>
+    <div class="sig"><svg width="150" height="48" viewBox="0 0 150 48" fill="none" stroke="#0f3a32" stroke-width="2" stroke-linecap="round"><path d="M8 30c4-18 14-24 14-14s-10 22-4 20 10-18 18-20 0 18 8 16 8-14 14-12-4 10 2 10 12-8 20-6 4 6 12 4 14-6 22-6"/><path d="M20 40c24-2 60-4 100 0"/></svg><b>Karim Saad</b>Academic director</div>
+    <div class="seal"><div><i data-i="award" data-s="26"></i><br>ATELIER<br>VERIFIED</div></div>
+    <div style="text-align:center;font-size:10.5px;color:var(--mut)"><div class="qr" id="qr"></div><div style="margin-top:6px">Scan to verify</div></div>
+   </div>
+  </div></div></div>
+
+  <div class="side">
+   <div class="card"><h3>Certificate details</h3>
+    <div class="kv"><span>Issued to</span><b>Ahmed Mostafa</b></div>
+    <div class="kv"><span>Course</span><b>Street and Architectural Photography</b></div>
+    <div class="kv"><span>Instructor</span><b>Salma Khaled</b></div>
+    <div class="kv"><span>Issue date</span><b>12 Oct 2026</b></div>
+    <div class="idf"><i data-i="id-card" data-s="17"></i>ATL-2026-04821-SP<span class="cp"><i data-i="copy" data-s="15"></i></span></div>
+    <div class="btns"><a class="btn cta sm"><i data-i="download" data-s="16"></i>Download PDF</a><a class="btn dark sm"><i data-i="share-2" data-s="16"></i>Share</a></div>
+    <div class="share"><span><i data-i="link" data-s="15"></i>Copy link</span><span><i data-i="mail" data-s="15"></i>Email</span><span><i data-i="user-check" data-s="15"></i>Add to CV</span></div>
+   </div>
+   <div class="card vf"><div class="eb" style="color:var(--hi)">Public check</div><h3 style="font-size:24px">Verify a certificate</h3>
+    <p>Employers and schools can confirm any Atelier Academy certificate with its ID.</p>
+    <div class="f"><i data-i="search" data-s="16"></i>e.g. ATL-2026-04821-SP<a class="btn cta sm">Verify</a></div>
+    <small>Or scan the QR code printed on the certificate.</small></div>
+  </div>
+ </div>
+</div>
+<div style="height:60px"></div>
+<script src="academy.js"></script><script src="icons.js"></script>
+<script>(function(){const q=document.getElementById('qr');let s=4821;const N=17;const fin=(r,c)=>{const z=(a,b)=>r>=a&&r<a+7&&c>=b&&c<b+7;return z(0,0)||z(0,N-7)||z(N-7,0)};let h='';for(let r=0;r<N;r++)for(let c=0;c<N;c++){let on;const box=[[0,0],[0,N-7],[N-7,0]].find(([a,b])=>r>=a&&r<a+7&&c>=b&&c<b+7);if(box){const y=r-box[0],x=c-box[1];on=(y==0||y==6||x==0||x==6)||(y>=2&&y<=4&&x>=2&&x<=4)}else if((r==7&&c<8)||(c==7&&r<8)||(r==7&&c>=N-8)||(c==N-8&&r<8)||(r==N-8&&c<8)||(c==7&&r>=N-8)){on=false}else{s=(s*9301+49297)%233280;on=s/233280>.52}h+=`<i class="${on?'on':''}"></i>`}q.innerHTML=h})()</script>
+</body></html>

@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="academy.css"><style>
+.top{padding-bottom:64px}
+.crumb{font-size:14px;color:var(--on-panel-mut);margin:16px 0 22px}.crumb b{color:#fff;font-weight:600}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}
+.hero p{color:var(--on-panel-mut);font-size:17px;max-width:540px}
+.hph{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:44px;height:420px}
+.hph .photo{border-radius:22px;position:relative}
+.hph .col{display:grid;gap:14px}
+.fc{position:absolute;background:#fff;color:var(--ink);border-radius:16px;padding:12px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 18px 40px rgba(0,0,0,.25);font-size:13px}
+.fc .i{width:36px;height:36px;border-radius:10px;background:var(--cta);color:#fff;display:grid;place-items:center}
+.fc b{display:block;font-size:14px}
+section{padding-top:100px}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.story p{font-size:16.5px;line-height:1.75;color:var(--ink-2);margin-bottom:18px}
+.tline{margin-top:34px;border-left:2px solid var(--line);padding-left:26px}
+.tline div{position:relative;padding-bottom:22px}
+.tline div::before{content:"";position:absolute;left:-33px;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--panel)}
+.tline div:last-child::before{background:var(--cta);border-color:var(--cta)}
+.tline b{font-size:14px;color:var(--eyebrow)}.tline span{display:block;font-size:15px;color:var(--ink-2)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);margin-top:40px;background:var(--panel);color:#fff;border-radius:26px;padding:44px 0}
+.nums div{padding:0 36px;border-left:1px solid var(--panel-line)}
+.nums div:first-child{border:0}
+.nums b{display:block;font-size:56px;letter-spacing:-.05em;line-height:1}
+.nums b em{font-style:normal;color:var(--hi)}
+.nums span{display:block;color:var(--on-panel-mut);font-size:14px;margin-top:10px}
+.studio{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:40px}
+.studio .ph{border-radius:24px;min-height:500px;position:relative}
+.studio .card{padding:32px;display:flex;flex-direction:column}
+.studio .ln{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink-2)}
+.studio .ln:last-of-type{border:0}
+.studio .ib{width:36px;height:36px;border-radius:11px;background:var(--soft);display:grid;place-items:center;color:var(--panel);flex:none}
+.studio .ln b{display:block;color:var(--ink);font-size:15px}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.team .p{height:300px;border-radius:22px;position:relative;overflow:hidden}
+.team .p::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(0,0,0,.75))}
+.team .p div{position:absolute;left:18px;bottom:16px;color:#fff;z-index:2}
+.team .p b{display:block;font-size:17px}.team .p span{font-size:13px;opacity:.8}
+.vals{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.vals .card{padding:26px}
+.vals .n{font-size:13px;font-weight:800;color:var(--eyebrow);letter-spacing:.08em}
+.vals h4{font-size:20px;letter-spacing:-.03em;margin:40px 0 8px}
+.vals p{color:var(--mut);font-size:14px}
+.partners{margin-top:100px;padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:40px}
+.partners .l{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);width:170px;flex:none}
+.partners .lg{display:flex;justify-content:space-between;flex:1;align-items:center}
+.partners .lg span{font-size:19px;font-weight:800;letter-spacing:-.03em;color:#9aa6a2}
+.partners .lg span.s{font-weight:600;font-style:italic;letter-spacing:0}
+.partners .lg span.u{font-size:14px;letter-spacing:.18em;text-transform:uppercase}
+.ctab{margin-top:100px;border-radius:26px;background:var(--soft);padding:60px;display:flex;justify-content:space-between;align-items:center;gap:40px}
+.ctab p{color:var(--mut);font-size:16px;margin-top:14px;max-width:520px}
+</style></head><body>
+<div class="panel top"><div class="wrap">
+ <div data-hdr="" data-cart="2" data-user="Ahmed"></div>
+ <div class="crumb">Home / <b>About the academy</b></div>
+ <div class="hero"><div><div class="eb" style="color:var(--hi)">About Atelier Academy</div><div class="h1">A design school that <span class="hi">still builds.</span></div></div>
+  <div><p>Atelier started as a Saturday drawing class in a Zamalek apartment. Today it is a school for architecture, interiors and photography — online for students in 31 countries, and in person at our studio in Cairo.</p><div class="row" style="gap:12px;margin-top:26px"><a class="btn cta">Explore courses<span class="ar"><i data-i="arrow-right" data-s="15"></i></span></a><a class="btn ghost">Visit the studio</a></div></div></div>
+ <div class="hph"><div class="photo" style="background-image:url(img/building-exterior.webp)"><div class="fc" style="left:24px;bottom:24px"><span class="i"><i data-i="map-pin" data-s="17"></i></span><div><b>Atelier Studio, Zamalek</b>Open to visitors Saturday to Thursday</div></div></div>
+  <div class="col"><div class="photo" style="background-image:url(img/art-gallery.webp)"></div><div class="photo" style="background-image:url(img/green-staircase.webp)"></div></div></div>
+</div></div>
+
+<section class="wrap story"><div><div class="eb">Our story</div><div class="h2">Started with twelve <span class="g">sketchbooks.</span></div>
+  <div class="tline"><div><b>2016</b><span>First Saturday drawing class, twelve students</span></div><div><b>2018</b><span>Studio opens in Zamalek with a model workshop</span></div><div><b>2020</b><span>First online course, Designing Space</span></div><div><b>2023</b><span>Proctored exams and verifiable certificates</span></div><div><b>2026</b><span>48,000 students and the Atelier mobile app</span></div></div></div>
+ <div style="padding-top:34px"><p>Layla Nasser and Omar Nabil met as junior architects who kept being asked the same question by friends and clients: "Where can I learn this properly?" University courses were long and theoretical; online tutorials were quick but shallow.</p>
+  <p>So they started teaching on Saturdays — twelve students, twelve sketchbooks, one borrowed living room. The rule from day one was that every lesson had to end with something you made, and someone who practises the craft had to look at it.</p>
+  <p>That rule hasn't changed. Our courses are filmed in a working studio, every project is reviewed by a practising designer, and our exams are proctored so a certificate from Atelier means something to the people who read it.</p>
+  <div class="row" style="gap:14px;margin-top:26px"><div class="row" style="gap:-10px"><span class="photo" style="width:46px;height:46px;border-radius:50%;background-image:url(img/man-in-hat.webp);border:3px solid #fff"></span><span class="photo" style="width:46px;height:46px;border-radius:50%;background-image:url(img/hero-podcast.webp);border:3px solid #fff;margin-left:-14px"></span></div><div><b>Layla Nasser and Omar Nabil</b><div class="mut" style="font-size:13.5px">Co-founders</div></div></div></div></section>
+
+<section class="wrap"><div class="eb">In numbers</div><div class="h2">Ten years of <span class="g">teaching.</span></div>
+ <div class="nums"><div><b>48<em>k</em></b><span>Students in 31 countries</span></div><div><b>240<em>+</em></b><span>Courses and live classes</span></div><div><b>18</b><span>Practising instructors</span></div><div><b>4.9</b><span>Average rating from 12,400 reviews</span></div></div></section>
+
+<section class="wrap"><div class="eb">The studio</div><div class="row" style="justify-content:space-between;align-items:flex-end"><div class="h2">Our home <span class="g">in Cairo.</span></div><p class="mut" style="max-width:420px;font-size:15.5px">Where we film every course, run studio weekends and hold live critiques. Students are welcome to drop by.</p></div>
+ <div class="studio"><div class="ph photo" style="background-image:url(img/windows.webp)"></div>
+  <div class="card"><b style="font-size:24px;letter-spacing:-.03em">Atelier Studio</b><p class="mut" style="font-size:14.5px;margin:6px 0 14px">Two floors of a 1930s building, with a model workshop, a photo studio and a critique room for 30.</p>
+   <div class="ln"><span class="ib"><i data-i="map-pin" data-s="17"></i></span><div><b>14 Brazil Street, Zamalek</b>Cairo, Egypt · 3rd and 4th floor</div></div>
+   <div class="ln"><span class="ib"><i data-i="ruler" data-s="17"></i></span><div><b>Model workshop</b>Cutting tables, foam cutters, laser cutter on request</div></div>
+   <div class="ln"><span class="ib"><i data-i="camera" data-s="17"></i></span><div><b>Photo and film studio</b>Where every online lesson is recorded</div></div>
+   <div class="ln"><span class="ib"><i data-i="calendar" data-s="17"></i></span><div><b>Studio weekends</b>Two per month, 16 students per group</div></div>
+   <a class="btn dark" style="margin-top:auto;align-self:flex-start">Book a studio visit<i data-i="arrow-right" data-s="16"></i></a></div></div></section>
+
+<section class="wrap"><div class="eb">Team</div><div class="row" style="justify-content:space-between;align-items:flex-end"><div class="h2">The people <span class="g">behind it.</span></div><a class="btn line sm">Meet all instructors<i data-i="arrow-right" data-s="15"></i></a></div>
+ <div class="team"><div class="p photo" style="background-image:url(img/man-in-hat.webp)"><div><b>Layla Nasser</b><span>Co-founder · Head of interiors</span></div></div><div class="p photo" style="background-image:url(img/hero-podcast.webp)"><div><b>Omar Nabil</b><span>Co-founder · Head of architecture</span></div></div><div class="p photo" style="background-image:url(img/link-in-bio-image.webp)"><div><b>Salma Khaled</b><span>Head of photography</span></div></div><div class="p photo" style="background-image:url(img/typewriter.webp)"><div><b>Mona Ramzy</b><span>Editor · Design writing</span></div></div></div></section>
+
+<section class="wrap"><div class="eb">Values</div><div class="h2">What we <span class="g">believe.</span></div>
+ <div class="vals"><div class="card"><span class="n">01</span><h4>Make, then talk</h4><p>Every lesson ends with something you draw, build or photograph — theory follows the work.</p></div>
+  <div class="card"><span class="n">02</span><h4>Practitioners teach</h4><p>All instructors run a studio, practice or publication. No one teaches only from slides.</p></div>
+  <div class="card"><span class="n">03</span><h4>Honest critique</h4><p>Feedback is specific, kind and written down, so you can act on it after the call ends.</p></div>
+  <div class="card"><span class="n">04</span><h4>Certificates that hold</h4><p>Proctored exams and a public verification link for every certificate we issue.</p></div></div></section>
+
+<div class="wrap"><div class="partners"><span class="l">Studios that hire our graduates</span><div class="lg"><span>NASSER STUDIO</span><span class="s">Nile House Interiors</span><span class="u">Form Collective</span><span>Saad &amp; Partners</span><span class="s">Delta Light Lab</span><span class="u">Zamalek Works</span></div></div>
+ <div class="ctab"><div><div class="eb">Start learning</div><div class="h2">Your first project <span class="g">starts here.</span></div><p>Try a free lesson from any course, or talk to an advisor about which path fits your goals.</p></div>
+  <div class="row" style="gap:12px"><a class="btn cta">Browse courses<span class="ar"><i data-i="arrow-right" data-s="15"></i></span></a><a class="btn line">Talk to an advisor</a></div></div></div>
+<div data-foot></div>
+<script src="academy.js"></script><script src="icons.js"></script></body></html>
