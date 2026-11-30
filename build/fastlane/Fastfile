@@ -142,6 +142,8 @@ RELEASE_APPS = {
   # 214 extensions: the app's extension targets and their bundle IDs, signed with profiles of their own.
   "business" => { id: BUSINESS_ID, name: "Yallapp Business", ipa: "YallappBusiness", keychain: "yallapp-business.keychain", entitlements: false, extensions: { "ShopWidget" => "#{BUSINESS_ID}.ShopWidget" } },
   "courier" => { id: "tr.com.yallapp.courier", name: "Yallapp Courier", ipa: "YallappCourier", keychain: "yallapp-courier.keychain", entitlements: true },
+  # 231 Yallapp Community (community/): its push and Sign in with Apple entitlements are in the project.
+  "community" => { id: "tr.com.yallapp.community", name: "Yallapp Community", ipa: "YallappCommunity", keychain: "yallapp-community.keychain", entitlements: false },
 }.freeze
 
 # 125 Google Play can list one screenshot twice under the same id. supply's sync then deletes it
@@ -166,7 +168,7 @@ def once_per_screenshot
 end
 
 def release_app(options)
-  RELEASE_APPS.fetch((options[:app] || "business").to_s) { |name| UI.user_error!("No app #{name}: business or courier.") }
+  RELEASE_APPS.fetch((options[:app] || "business").to_s) { |name| UI.user_error!("No app #{name}: business, courier or community.") }
 end
 
 # 65 The App Store Connect key for Yallapp Business, from the file the release workflow writes
@@ -585,13 +587,15 @@ platform :ios do
   end
 
   # 65 The App Store listing of Yallapp Business: texts, screenshots, age rating, App Review's
-  # details, and the build chosen for the version. Never submits for review: that stays a click
-  # in App Store Connect. What's new is sent only once a version is live (Apple refuses it on
+  # details, and the build chosen for the version. Submits for review only with submit:true
+  # (the release workflow's `submit` input, off by default): otherwise that stays a click in
+  # App Store Connect. What's new is sent only once a version is live (Apple refuses it on
   # the first one). App Review's details only with the demo account: without it deliver would
   # mark the demo account as not needed.
   #
-  # options: asc, store (business_store.py appstore's folder), version, build, app (as business_play)
+  # options: asc, store (business_store.py appstore's folder), version, build, app (as business_play), submit
   lane :business_appstore do |options|
+    submit = options[:submit].to_s == "true"
     app_id = release_app(options)[:id]
     api_key = business_api_key(options[:asc])
     store = options[:store]
@@ -633,7 +637,9 @@ platform :ios do
       release_notes: release_notes,
       app_review_information: review,
       app_rating_config_path: File.join(store, "age_rating.json"),
-      submit_for_review: false,
+      submit_for_review: submit,
+      build_number: (options[:build].to_s if submit),
+      submission_information: ({ add_id_info_uses_idfa: false, export_compliance_uses_encryption: false } if submit),
       automatic_release: false,
       run_precheck_before_submit: false,
       force: true,

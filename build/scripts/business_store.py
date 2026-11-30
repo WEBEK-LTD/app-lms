@@ -62,14 +62,22 @@ PREFIX = "YB"
 APPS = {
     "business": {"store": ROOT / "business" / "store", "package": "tr.com.yallapp.business", "prefix": "YB"},
     "courier": {"store": ROOT / "mobile" / "store" / "courier", "package": "tr.com.yallapp.courier", "prefix": "YC", "icons": BRAND / "courier"},
+    # 231 Yallapp Community (community/): its own icon and feature graphic, and Google Play's phone
+    # screenshots in a plain phone frame (community_store_art.py).
+    "community": {"store": ROOT / "community" / "store", "package": "tr.com.yallapp.community", "prefix": "YCM", "icons": BRAND / "community", "feature": True, "frame": True},
 }
+# The app's own feature graphic (in its icons folder) and Google Play's framed phone screenshots.
+FEATURE = BRAND
+FRAME = False
 
 
 def use(app):
     """Points the listing, the package and the variables at one of APPS."""
-    global STORE, PACKAGE, PREFIX, ICONS
+    global STORE, PACKAGE, PREFIX, ICONS, FEATURE, FRAME
     STORE, PACKAGE, PREFIX = APPS[app]["store"], APPS[app]["package"], APPS[app]["prefix"]
     ICONS = APPS[app].get("icons", BRAND)
+    FEATURE = ICONS if APPS[app].get("feature") else BRAND
+    FRAME = bool(APPS[app].get("frame"))
 
 # The app's languages: (screenshots folder, Google Play locale, App Store locale).
 LANGUAGES = [("en", "en-US", "en-US"), ("ar", "ar", "ar-SA"), ("tr", "tr-TR", "tr")]
@@ -251,6 +259,14 @@ def copy_screenshot(source, target):
         image.convert("RGB").save(target, "PNG", optimize=True)
 
 
+def frame_screenshot(source, target):
+    """231 A phone screenshot in a plain phone frame on Ivory (community_store_art.py)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from community_store_art import framed
+
+    framed(source).save(target, "PNG", optimize=True)
+
+
 def cmd_play(out, shots):
     out = Path(out)
     for lang, play, _ in LANGUAGES:
@@ -259,14 +275,17 @@ def cmd_play(out, shots):
         images = target / "images"
         images.mkdir(parents=True, exist_ok=True)
         shutil.copy(ICONS / "google-play-icon-512.png", images / "icon.png")
-        shutil.copy(BRAND / "google-play-feature-graphic-1024x500.png", images / "featureGraphic.png")
+        shutil.copy(FEATURE / "google-play-feature-graphic-1024x500.png", images / "featureGraphic.png")
         counts = []
         for device, folders in PLAY_SHOTS.items():
             found = screenshots(shots, device, lang)[:PLAY_MAX_SHOTS]
             for folder in folders if found else []:
                 (images / folder).mkdir(exist_ok=True)
                 for index, shot in enumerate(found, 1):
-                    copy_screenshot(shot, images / folder / f"{index}_{play}.png")
+                    if FRAME and device == "android-phone":
+                        frame_screenshot(shot, images / folder / f"{index}_{play}.png")
+                    else:
+                        copy_screenshot(shot, images / folder / f"{index}_{play}.png")
             counts.append(f"{len(found)} {device}")
         print(f"Google Play {play}: listing, icon, feature graphic, {', '.join(counts)} screenshots")
     return 0
@@ -353,7 +372,7 @@ def problems():
             check(STORE / "ios" / locale / name, limit)
     for name in APPSTORE_SHARED + ["review_notes.txt"]:
         check(STORE / "ios" / name, 4000)
-    for folder, image in ((ICONS, "google-play-icon-512.png"), (BRAND, "google-play-feature-graphic-1024x500.png")):
+    for folder, image in ((ICONS, "google-play-icon-512.png"), (FEATURE, "google-play-feature-graphic-1024x500.png")):
         if not (folder / image).is_file():
             found.append(f"missing: {folder.relative_to(ROOT)}/{image}")
     try:
