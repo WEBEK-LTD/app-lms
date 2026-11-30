@@ -1,37 +1,24 @@
 /* eslint-disable @next/next/no-img-element -- the delivery demo's own courier screenshots and the app's icon, already sized. */
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
-import { MarketingPage } from "@/components/marketing";
+import { MarketingPage, SectionTitle } from "@/components/marketing";
+import { PhoneFrame } from "@/components/device-frame";
+import { StoreMark } from "@/components/brand-marks";
 import { getStore } from "@/lib/data";
 import { siteMetadata } from "@/lib/seo";
 import { platformSetting } from "@/lib/settings/platform";
 import { localePath } from "@/i18n/paths";
-import type { Lang } from "@/i18n";
+import { messagesFor, type Lang } from "@/i18n";
 
 /**
  * 104.8 Yallapp Courier on the website: Yallapp's own app for the couriers
- * of the delivery companies on Yallapp, in the bold look the owner chose
- * (solid courier blue, giant type, big phones). Its store buttons come from
- * Admin › Settings › Yallapp Courier (`courierHub`): a store with no link
- * yet says "Coming soon", never a link that doesn't work.
+ * of the delivery companies on Yallapp, in the site's own look (the night,
+ * ivory and cream, Ember for the numbers) with its type and components. Its
+ * store buttons come from Admin › Settings › Yallapp Courier (`courierHub`):
+ * a store with no link yet says "Coming soon", never a link that doesn't work.
  */
-
-const readex = localFont({
-  src: [
-    { path: "../app/fonts/readex-pro/readex-pro-latin.woff2" },
-    { path: "../app/fonts/readex-pro/readex-pro-latin-ext.woff2" },
-  ],
-  weight: "160 700",
-  variable: "--font-courier-display",
-  display: "swap",
-});
-
-/** Readex Pro for Latin; Arabic falls to the site's Arabic face. */
-const DISPLAY: CSSProperties = { fontFamily: "var(--font-courier-display), var(--font-arabic), var(--font-sans)" };
 
 type Words = {
   title: string;
@@ -43,6 +30,10 @@ type Words = {
   googlePlay: string;
   soonAppStore: string;
   soonGooglePlay: string;
+  soonLine: string;
+  journeyEyebrow: string;
+  featuresEyebrow: string;
+  shotsEyebrow: string;
   journeyTitle: string;
   journey: { name: string; text: string }[];
   featuresTitle: string;
@@ -69,6 +60,10 @@ const WORDS: Record<Lang, Words> = {
     googlePlay: "Get it on Google Play",
     soonAppStore: "Coming soon to the App Store",
     soonGooglePlay: "Coming soon to Google Play",
+    soonLine: "Coming soon to",
+    journeyEyebrow: "Delivery, step by step",
+    featuresEyebrow: "The app",
+    shotsEyebrow: "From the app",
     journeyTitle: "How a delivery works",
     journey: [
       { name: "Take the job", text: "The company's waiting jobs show the pickup, the drop-off and the cash to collect." },
@@ -110,6 +105,10 @@ const WORDS: Record<Lang, Words> = {
     googlePlay: "احصل عليه من Google Play",
     soonAppStore: "قريبًا على App Store",
     soonGooglePlay: "قريبًا على Google Play",
+    soonLine: "قريبًا على",
+    journeyEyebrow: "التوصيل خطوة بخطوة",
+    featuresEyebrow: "التطبيق",
+    shotsEyebrow: "من التطبيق",
     journeyTitle: "كيف تتم التوصيلة",
     journey: [
       { name: "قبول المهمة", text: "تعرض مهام الشركة المنتظرة مكان الاستلام والتسليم والمبلغ المطلوب تحصيله." },
@@ -151,6 +150,10 @@ const WORDS: Record<Lang, Words> = {
     googlePlay: "Google Play’den alın",
     soonAppStore: "Yakında App Store’da",
     soonGooglePlay: "Yakında Google Play’de",
+    soonLine: "Yakında",
+    journeyEyebrow: "Adım adım teslimat",
+    featuresEyebrow: "Uygulama",
+    shotsEyebrow: "Uygulamadan",
     journeyTitle: "Bir teslimat nasıl yapılır",
     journey: [
       { name: "İşi al", text: "Bekleyen işler alış noktasını, teslim noktasını ve tahsil edilecek nakdi gösterir." },
@@ -196,44 +199,55 @@ async function storeLinks(): Promise<{ appStore: string | null; googlePlay: stri
   return { appStore: v?.appStoreUrl || null, googlePlay: v?.playUrl || null };
 }
 
-/** A realistic iPhone: a rounded dark body, side buttons, the dynamic island over the screen. */
-function Phone({ src, alt, className = "", style, eager = false }: { src: string; alt: string; className?: string; style?: CSSProperties; eager?: boolean }) {
+/** A real screen of the app in the site's own phone frame (components/device-frame.tsx). */
+function Phone({ file, alt, className = "", eager = false }: { file: string; alt: string; className?: string; eager?: boolean }) {
   return (
-    <div className={`shrink-0 ${className.includes("absolute") ? "" : "relative"} ${className}`} style={style}>
-      <div className="relative">
-      <span aria-hidden="true" className="absolute top-[22%] -left-[3px] h-[7%] w-[3px] rounded-l bg-[#1b1b20]" />
-      <span aria-hidden="true" className="absolute top-[31%] -left-[3px] h-[7%] w-[3px] rounded-l bg-[#1b1b20]" />
-      <span aria-hidden="true" className="absolute top-[26%] -right-[3px] h-[11%] w-[3px] rounded-r bg-[#1b1b20]" />
-      <div className="rounded-[15%/7%] bg-[#0b0b0f] p-[3.2%] ring-1 ring-white/15">
-        <div className="relative overflow-hidden rounded-[12.5%/5.8%] bg-black">
-          <img src={src} alt={alt} width={1080} height={2340} loading={eager ? "eager" : "lazy"} className="block h-auto w-full" />
-          <span aria-hidden="true" className="absolute top-[1.6%] left-1/2 h-[3.4%] w-[30%] -translate-x-1/2 rounded-full bg-black" />
-        </div>
-      </div>
-      </div>
-    </div>
+    <PhoneFrame className={className}>
+      <img src={`/screens/${file}.png`} alt={alt} width={1080} height={2340} loading={eager ? "eager" : "lazy"} className="absolute inset-0 h-full w-full object-cover" />
+    </PhoneFrame>
   );
 }
 
-function Stores({ links, w }: { links: { appStore: string | null; googlePlay: string | null }; w: Words }) {
-  const pill = "flex h-14 items-center gap-2.5 rounded-full px-6 text-[16px] font-bold no-underline";
-  const one = (url: string | null, label: string, soon: string, icon: IconName, id: string): ReactNode =>
-    url ? (
-      <a key={id} href={url} className={`${pill} bg-white text-[#1a3a8c] hover:text-[#1a3a8c]`} data-courier-store={id}>
-        <Icon name={icon} size={22} />
-        {label}
-      </a>
-    ) : (
-      <span key={id} className={`${pill} border-2 border-white/50 text-white`} data-courier-soon={id}>
-        <Icon name={icon} size={22} />
-        {soon}
-      </span>
-    );
+type Links = { appStore: string | null; googlePlay: string | null };
+
+/** The two store buttons, as Yallapp Business has them (components/business-app.tsx); "Coming soon" for a store with no link yet. */
+function Stores({ links, w, lang }: { links: Links; w: Words; lang: Lang }) {
+  const b = messagesFor(lang).businessApp;
+  const box = "flex h-[56px] items-center gap-3 rounded-[14px] ps-4 pe-5 no-underline";
+  const stores = [
+    { id: "app-store", url: links.appStore, mark: "app_store", name: "App Store", line: b.appStoreLine, soon: w.soonAppStore },
+    { id: "google-play", url: links.googlePlay, mark: "google_play", name: "Google Play", line: b.googlePlayLine, soon: w.soonGooglePlay },
+  ] as const;
   return (
-    <div className="flex flex-wrap gap-3" data-courier-stores="">
-      {one(links.appStore, w.appStore, w.soonAppStore, "phone_iphone", "app-store")}
-      {one(links.googlePlay, w.googlePlay, w.soonGooglePlay, "android", "google-play")}
-    </div>
+    <ul className="m-0 flex list-none flex-wrap gap-3 p-0" data-courier-stores="">
+      {stores.map((s) => (
+        <li key={s.id}>
+          {s.url ? (
+            <a href={s.url} target="_blank" rel="noopener" className={`${box} bg-ivory text-midnight transition-[translate] hover:-translate-y-px hover:text-midnight`} data-courier-store={s.id}>
+              <StoreMark store={s.mark} size={28} />
+              <span className="flex flex-col items-start gap-[3px] leading-none">
+                <span className="text-[11px] font-medium opacity-80">{s.line}</span>
+                <span className="text-[18px] font-bold tracking-[-0.2px]" dir="ltr">
+                  {s.name}
+                </span>
+              </span>
+              <span className="sr-only">{b.newTab}</span>
+            </a>
+          ) : (
+            <span className={`${box} border border-night-line text-white`} data-courier-soon={s.id}>
+              <StoreMark store={s.mark} size={28} className="opacity-70" />
+              <span aria-hidden="true" className="flex flex-col items-start gap-[3px] leading-none">
+                <span className="text-[11px] font-medium text-night-text">{w.soonLine}</span>
+                <span className="text-[18px] font-bold tracking-[-0.2px]" dir="ltr">
+                  {s.name}
+                </span>
+              </span>
+              <span className="sr-only">{s.soon}</span>
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -242,27 +256,39 @@ export async function CourierPage({ lang }: { lang: Lang }) {
   const lp = (path: string) => localePath(lang, path);
   const links = await storeLinks();
   const ar = lang === "ar";
-  const wrap = "mx-auto max-w-[1200px] px-4 sm:px-6";
   const [first, second] = w.shots;
+  const number = (i: number) => String(i + 1).padStart(2, "0");
 
+  // The night, as the pricing page opens: the big title, whose app it is, the stores, and two phones running off its edge.
   const hero = (
-    <section className={`${readex.variable} on-dark relative overflow-hidden bg-[#1a3a8c] text-white in-dark:bg-[#0a1636]`} data-courier-hero="">
-      <div className={`${wrap} relative grid items-start gap-6 pt-14 sm:pt-20 lg:grid-cols-[1.2fr_1fr] lg:gap-10`}>
-        <div className="relative z-[1] flex min-w-0 flex-col gap-6 pb-4 lg:pb-28">
-          <span className="flex items-center gap-3 self-start rounded-full bg-white/12 py-1.5 ps-1.5 pe-4 text-[15px] font-bold">
-            <img src="/brand/yallapp-courier-icon.webp" alt={w.iconAlt} width={36} height={36} className="size-9 rounded-[10px]" />
+    <section aria-labelledby="courier-title" className="on-dark relative overflow-clip bg-[#0e0d24] text-white" data-courier-hero="">
+      <div className="mx-auto grid max-w-[1200px] items-start gap-x-10 gap-y-6 px-4 pt-14 sm:px-6 sm:pt-[88px] min-[900px]:grid-cols-[1.1fr_1fr]">
+        <div className="flex min-w-0 flex-col gap-6 min-[900px]:pt-6 min-[900px]:pb-32">
+          <span className="flex min-h-[34px] items-center gap-2.5 self-start rounded-full border border-night-line bg-night-2 py-1 ps-1 pe-3.5 text-[13px] font-semibold">
+            <img src="/brand/yallapp-courier-icon.webp" alt={w.iconAlt} width={28} height={28} className="size-7 rounded-[8px]" />
             {w.eyebrow}
           </span>
-          <h1 className={`m-0 text-[48px] font-extrabold tracking-[-0.02em] break-words sm:text-[80px] lg:text-[96px] ${ar ? "leading-[1.4]" : "leading-[0.98]"}`} style={{ ...DISPLAY, fontWeight: 800 }}>
+          <h1
+            id="courier-title"
+            className={`m-0 text-[44px] font-extrabold text-balance sm:text-[64px] lg:text-[80px] ${ar ? "leading-[1.35]" : "leading-[1.02] tracking-[-1.4px] sm:tracking-[-2px] lg:tracking-[-2.6px]"}`}
+          >
             {w.headline}
           </h1>
-          <p className="m-0 max-w-[560px] text-[18px] leading-relaxed text-white/85 sm:text-[21px]">{w.sub}</p>
-          <Stores links={links} w={w} />
+          <p className="m-0 max-w-[34em] text-[17px] leading-[1.7] text-night-text sm:text-[19px]">{w.sub}</p>
+          <Stores links={links} w={w} lang={lang} />
         </div>
-        {/* Two big phones, tilted and overlapping, running off the band's bottom edge. */}
-        <div className="relative h-[380px] sm:h-[520px] lg:h-auto lg:min-h-[560px] lg:self-stretch">
-          {second ? <Phone src={`/screens/${second.file}.png`} alt={second.alt} eager className="absolute top-14 start-[0%] w-[54%] max-w-[330px] rotate-[-6deg] lg:top-[40%]" /> : null}
-          {first ? <Phone src={`/screens/${first.file}.png`} alt={first.alt} eager className="absolute top-0 end-[0%] w-[58%] max-w-[350px] rotate-[5deg] lg:top-[32%]" /> : null}
+        {/* Two phones, tilted and overlapping; the band's bottom edge cuts them. */}
+        <div className="relative h-[400px] sm:h-[560px] min-[900px]:h-auto min-[900px]:min-h-[620px] min-[900px]:self-stretch">
+          {second ? (
+            <div className="absolute start-0 top-20 w-[54%] max-w-[340px] -rotate-6 rtl:rotate-6 min-[900px]:top-36">
+              <Phone file={second.file} alt={second.alt} eager className="w-full" />
+            </div>
+          ) : null}
+          {first ? (
+            <div className="absolute end-0 top-0 w-[58%] max-w-[360px] rotate-[5deg] rtl:-rotate-[5deg] min-[900px]:top-12">
+              <Phone file={first.file} alt={first.alt} eager className="w-full" />
+            </div>
+          ) : null}
         </div>
       </div>
     </section>
@@ -270,91 +296,87 @@ export async function CourierPage({ lang }: { lang: Lang }) {
 
   return (
     <MarketingPage hero={hero} eyebrow={w.eyebrow} title={w.title} intro={w.sub} lang={lang} trail={[{ name: w.title, path: "/yallapp-courier" }]}>
-      <div className={readex.variable}>
-        {/* How a delivery works: one journey, four giant steps. */}
-        <section className="bg-white py-20 sm:py-28" aria-labelledby="courier-journey" data-courier-journey="">
-          <div className={wrap}>
-            <h2 id="courier-journey" className="m-0 text-[36px] leading-[1.1] font-extrabold tracking-[-0.02em] text-midnight sm:text-[56px]" style={DISPLAY}>
-              {w.journeyTitle}
-            </h2>
-            <ol className="m-0 mt-12 grid list-none gap-10 p-0 md:grid-cols-4 md:gap-6">
-              {w.journey.map((step, i) => (
-                <li key={step.name} className="flex flex-col gap-3 border-t-2 border-[#1a3a8c] pt-5 in-dark:border-[#8fb0ff]">
-                  <span className="text-[72px] leading-none font-extrabold text-[#1a3a8c] in-dark:text-[#8fb0ff] sm:text-[96px]" style={{ ...DISPLAY, fontWeight: 800 }}>
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <b className="text-[22px] text-midnight">{step.name}</b>
-                  <span className="text-[16px] leading-relaxed text-ink-4">{step.text}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+      {/* How a delivery works: four steps on cream, their numbers in Ember. */}
+      <section aria-label={w.journeyTitle} className="bg-cream" data-courier-journey="">
+        <div className="mx-auto flex max-w-[1160px] flex-col gap-12 px-4 py-16 sm:px-6 sm:py-24">
+          <SectionTitle eyebrow={w.journeyEyebrow} title={w.journeyTitle} />
+          <ol className="m-0 grid list-none gap-x-8 gap-y-10 p-0 sm:grid-cols-2 lg:grid-cols-4">
+            {w.journey.map((step, i) => (
+              <li key={step.name} className="flex flex-col gap-3 border-t border-line-strong pt-6">
+                <span aria-hidden="true" className="text-[72px] leading-[0.9] font-extrabold tracking-[-3px] text-accent sm:text-[88px]" dir="ltr">
+                  {number(i)}
+                </span>
+                <h3 className="m-0 pt-2 text-xl font-bold">{step.name}</h3>
+                <p className="m-0 text-[15px] leading-relaxed text-ink-4">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-        {/* What's in it: a numbered list with hairlines, no cards. */}
-        <section className="bg-sand py-20 sm:py-28" aria-labelledby="courier-features" data-courier-features="">
-          <div className={wrap}>
-            <h2 id="courier-features" className="m-0 text-[36px] leading-[1.1] font-extrabold tracking-[-0.02em] text-midnight sm:text-[56px]" style={DISPLAY}>
-              {w.featuresTitle}
-            </h2>
-            <ul className="m-0 mt-10 grid list-none gap-x-10 p-0 sm:grid-cols-2 lg:grid-cols-3">
-              {w.features.map((f, i) => (
-                <li key={f.name} className="flex gap-5 border-t border-line py-7">
-                  <span className="w-12 shrink-0 text-[34px] leading-none font-extrabold text-[#1a3a8c] in-dark:text-[#8fb0ff]" style={DISPLAY}>
-                    {String(i + 1).padStart(2, "0")}
+      {/* What's in it: a numbered list with hairlines. */}
+      <section aria-label={w.featuresTitle} data-courier-features="">
+        <div className="mx-auto flex max-w-[1160px] flex-col gap-12 px-4 py-16 sm:px-6 sm:py-24">
+          <SectionTitle eyebrow={w.featuresEyebrow} title={w.featuresTitle} />
+          <ul className="m-0 grid list-none gap-x-10 p-0 sm:grid-cols-2 lg:grid-cols-3">
+            {w.features.map((f, i) => (
+              <li key={f.name} className="flex flex-col gap-2.5 border-t border-line pt-6 pb-9">
+                <span className="flex items-center justify-between">
+                  <span className="text-[13px] font-bold tracking-[1px] text-accent" dir="ltr">
+                    {number(i)}
                   </span>
-                  <span className="flex flex-col gap-1.5">
-                    <b className="flex items-center gap-2 text-[19px] text-midnight">
-                      <Icon name={f.icon} size={22} className="text-[#1a3a8c] in-dark:text-[#8fb0ff]" />
-                      {f.name}
-                    </b>
-                    <span className="text-[16px] leading-relaxed text-ink-4">{f.text}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+                  <Icon name={f.icon} size={22} className="text-ink-4" />
+                </span>
+                <h3 className="m-0 text-lg font-bold">{f.name}</h3>
+                <p className="m-0 text-[15px] leading-relaxed text-ink-4">{f.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-        {/* The courier's screens: tall phones, staggered. */}
-        <section className="bg-white py-20 sm:py-28" aria-labelledby="courier-screens" data-courier-shots="">
-          <div className={wrap}>
-            <h2 id="courier-screens" className="m-0 text-[36px] leading-[1.1] font-extrabold tracking-[-0.02em] text-midnight sm:text-[56px]" style={DISPLAY}>
-              {w.shotsTitle}
-            </h2>
-            <p className="m-0 mt-3 text-[18px] text-ink-4">{w.shotsText}</p>
-            <div className="mt-12 grid grid-cols-2 items-start justify-items-center gap-x-5 gap-y-8 lg:grid-cols-4 lg:gap-x-8">
-              {w.shots.map((s, i) => (
-                <Phone key={s.file} src={`/screens/${s.file}.png`} alt={s.alt} className={`w-full max-w-[250px] ${i % 2 ? "mt-10 lg:mt-24" : ""}`} />
-              ))}
-            </div>
+      {/* The courier's screens: four tall phones, staggered, on ivory. */}
+      <section aria-label={w.shotsTitle} className="bg-ivory" data-courier-shots="">
+        <div className="mx-auto flex max-w-[1160px] flex-col gap-12 px-4 py-16 sm:px-6 sm:py-24">
+          <SectionTitle eyebrow={w.shotsEyebrow} title={w.shotsTitle} text={w.shotsText} />
+          <div className="grid grid-cols-2 items-start justify-items-center gap-x-5 gap-y-8 lg:grid-cols-4 lg:gap-x-8">
+            {w.shots.map((s, i) => (
+              <Phone key={s.file} file={s.file} alt={s.alt} className={`w-full max-w-[250px] ${i % 2 ? "mt-12 lg:mt-24" : ""}`} />
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Trust: whose app it is, in big type, with its help and privacy. */}
-        <section className="on-dark bg-[#0e0d24] py-20 text-white sm:py-28" aria-labelledby="courier-trust" data-courier-help="">
-          <div className={`${wrap} flex flex-col gap-8`}>
-            <h2 id="courier-trust" className={`m-0 max-w-[900px] text-[44px] font-extrabold tracking-[-0.02em] sm:text-[72px] ${ar ? "leading-[1.4]" : "leading-[1.02]"}`} style={{ ...DISPLAY, fontWeight: 800 }}>
-              {w.trust}
-            </h2>
-            <p className="m-0 max-w-[680px] text-[18px] leading-relaxed text-white/80">{w.trustText}</p>
-            <div className="flex flex-wrap gap-x-8 gap-y-4 text-[17px]">
-              <Link href={lp("/docs/yallapp-courier")} className="inline-flex items-center gap-2 font-bold text-white underline-offset-4 hover:text-white hover:underline">
-                <Icon name="menu_book" size={22} />
-                {w.guide}
-              </Link>
-              <Link href={lp("/privacy")} className="inline-flex items-center gap-2 font-bold text-white underline-offset-4 hover:text-white hover:underline">
-                <Icon name="shield" size={22} />
-                {w.privacy}
-              </Link>
-              <Link href={lp("/contact")} className="inline-flex items-center gap-2 font-bold text-white underline-offset-4 hover:text-white hover:underline">
-                <Icon name="mail" size={22} />
-                {w.contact}
-              </Link>
-            </div>
+      {/* Whose app it is, in the night as the hero, with its guide, privacy and contact. */}
+      <section aria-labelledby="courier-trust" className="on-dark border-b border-night-line bg-[#0e0d24] text-white" data-courier-help="">
+        <div className="mx-auto flex max-w-[1160px] flex-col gap-6 px-4 py-16 sm:px-6 sm:py-24">
+          <span className="flex items-center gap-2 self-start rounded-full bg-ember px-3 py-1 text-[12px] font-bold tracking-[0.5px] text-white uppercase">
+            <Icon name="verified" size={16} />
+            {w.eyebrow}
+          </span>
+          <h2
+            id="courier-trust"
+            className={`m-0 max-w-[820px] text-[34px] font-extrabold text-balance sm:text-[52px] ${ar ? "leading-[1.35]" : "leading-[1.06] tracking-[-1px] sm:tracking-[-1.6px]"}`}
+          >
+            {w.trust}
+          </h2>
+          <p className="m-0 max-w-[40em] text-[17px] leading-relaxed text-night-text sm:text-lg">{w.trustText}</p>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <Link href={lp("/docs/yallapp-courier")} className="flex h-[50px] items-center gap-2 rounded-xl bg-ivory px-[22px] text-base font-bold text-midnight no-underline hover:bg-white hover:text-midnight">
+              <Icon name="menu_book" size={20} />
+              {w.guide}
+            </Link>
+            <Link href={lp("/privacy")} className="flex h-[50px] items-center gap-2 rounded-xl border border-night-line px-[22px] text-base font-semibold text-white no-underline hover:border-ivory hover:text-white">
+              <Icon name="shield" size={20} />
+              {w.privacy}
+            </Link>
+            <Link href={lp("/contact")} className="flex h-[50px] items-center gap-2 rounded-xl border border-night-line px-[22px] text-base font-semibold text-white no-underline hover:border-ivory hover:text-white">
+              <Icon name="mail" size={20} />
+              {w.contact}
+            </Link>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </MarketingPage>
   );
 }
