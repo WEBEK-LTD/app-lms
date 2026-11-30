@@ -71,14 +71,15 @@ for (const [lang, q, t, c] of [
 ] as const) {
   test(`the official content shows on the site in ${lang}`, async () => {
     await language(lang);
-    await page.goto("/community/questions");
+    // Many official items now: each is found by the site's search.
+    await page.goto(`/community/search?q=${encodeURIComponent(q)}`);
     await shot(`${lang}-questions`);
     const href = await page.getByRole("link", { name: q }).first().getAttribute("href");
     await page.getByRole("link", { name: q }).first().click();
     await expect(page.getByRole("heading", { name: q, level: 1 }), `${href} → ${page.url()}`).toBeVisible();
     await expect(page.locator(".cm").getByText({ en: "Yallapp Team", ar: "فريق Yallapp", tr: /Yallapp/ }[lang]).first()).toBeVisible();
     await shot(`${lang}-question`);
-    await page.goto("/community/tutorials");
+    await page.goto(`/community/search?q=${encodeURIComponent(t)}`);
     await page.getByRole("link", { name: t }).first().click();
     await expect(page.getByRole("heading", { name: t, level: 1 })).toBeVisible();
     await expect(page.locator("main img").first()).toBeVisible();

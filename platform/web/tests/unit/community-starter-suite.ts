@@ -49,16 +49,20 @@ const describeStarter = () => describe("starter content", () => {
     expect(first.status, JSON.stringify(first.body)).toBe(200);
     expect(first.body).toMatchObject({ created: TOTAL, updated: 0 });
 
-    const questions = (await api<Json>(c, "GET", "/qa/questions?limit=50")).body.items;
-    const official = questions.filter((q: Json) => q.author.id === admin.id);
-    expect(official.length).toBeGreaterThanOrEqual(STARTER_QUESTIONS.length);
-    const one = await api<Json>(c, "GET", `/qa/questions/${official[0].slug}`);
+    // Every item became one record; each question has one official answer.
+    const records = await c.deps.store.qa.starter.listStarter("yallapp");
+    expect(records.filter((r) => r.kind === "question")).toHaveLength(STARTER_QUESTIONS.length * PER_LANG);
+    expect(records.filter((r) => r.kind === "answer")).toHaveLength(STARTER_QUESTIONS.length * PER_LANG);
+    const firstQuestion = records.find((r) => r.itemKey === `q:${STARTER_QUESTIONS[0]!.key}:en`)!;
+    const one = await api<Json>(c, "GET", `/qa/questions/${firstQuestion.targetId}`);
     expect(one.body.answers).toMatchObject([{ official: true, author: { id: admin.id } }]);
-    expect((await api<Json>(c, "GET", "/tutorials?limit=50")).body.items.filter((t: Json) => t.official).length).toBeGreaterThanOrEqual(STARTER_TUTORIALS.length);
+    expect(records.filter((r) => r.kind === "tutorial")).toHaveLength(STARTER_TUTORIALS.length * PER_LANG);
+    expect((await api<Json>(c, "GET", "/tutorials?limit=50")).body.items.every((t: Json) => t.official)).toBe(true);
     const courses = (await api<Json>(c, "GET", "/academy/courses")).body.items;
     expect(courses.length).toBe(STARTER_COURSES.length * PER_LANG);
     expect(courses.every((x: Json) => x.access === "open")).toBe(true);
-    const course = (await api<Json>(c, "GET", `/academy/courses/${courses[0].slug}`)).body;
+    const firstCourse = courses.find((x: Json) => x.title === STARTER_COURSES[0]!.title.en);
+    const course = (await api<Json>(c, "GET", `/academy/courses/${firstCourse.slug}`)).body;
     expect(course.lessons).toHaveLength(STARTER_COURSES[0]!.lessons.length);
     expect(course.quizzes).toHaveLength(1);
 
@@ -81,9 +85,8 @@ const describeStarter = () => describe("starter content", () => {
       expect((await api<Json>(c, "GET", "/admin/starter", { token: admin.token })).body.items.filter((i: Json) => i.action === "update")).toEqual([expect.objectContaining({ key: `q:${q.key}:en`, action: "update" })]);
       const run = await api<Json>(c, "POST", "/admin/starter/import", { token: admin.token });
       expect(run.body).toMatchObject({ created: 0, updated: 1 });
-      const list = (await api<Json>(c, "GET", "/qa/questions?limit=50")).body.items;
-      const found = list.find((x: Json) => x.title === q.title.en);
-      const detail = (await api<Json>(c, "GET", `/qa/questions/${found.slug}`)).body;
+      const record = (await c.deps.store.qa.starter.listStarter("yallapp")).find((r) => r.itemKey === `q:${q.key}:en`)!;
+      const detail = (await api<Json>(c, "GET", `/qa/questions/${record.targetId}`)).body;
       expect(detail.answers).toHaveLength(1);
       expect(detail.answers[0].body).toContain("Updated.");
     } finally {

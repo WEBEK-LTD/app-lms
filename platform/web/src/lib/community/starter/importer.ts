@@ -185,8 +185,7 @@ function summarize(items: StarterPreviewItem[]): StarterResult {
  */
 export async function importStarter(ctx: CommunityContext, adminId: string): Promise<StarterResult> {
   // The team's official content earns nobody points.
-  const full = { member: null, session: null, lang: "en", params: {}, query: new URLSearchParams(), json: () => ({}), ...ctx } as CommunityContext;
-  return withQa(ctx.store.qa, { ...qaHooksFor(full), noPoints: true }, async () => {
+  return withQa(ctx.store.qa, { ...qaHooksFor(ctx), noPoints: true }, async () => {
     const records = await recordsOf(ctx);
     const items: StarterPreviewItem[] = [];
     for (const p of plan(ctx, records)) {

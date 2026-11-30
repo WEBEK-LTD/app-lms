@@ -18,6 +18,18 @@ let own: Page;
 
 async function shot(page: Page, name: string) {
   await page.waitForLoadState("networkidle").catch(() => undefined);
+  // Lazy pictures load once scrolled to: scroll through, back to the top, and wait for every picture.
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 600) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 60));
+    }
+    window.scrollTo(0, 0);
+  });
+  await page
+    .waitForFunction(() => [...document.images].every((i) => i.complete), undefined, { timeout: 10_000 })
+    .catch(() => undefined);
+  await page.waitForTimeout(400);
   await page.screenshot({ path: `${OUT}/${name}.jpg`, type: "jpeg", quality: 80 });
 }
 
@@ -82,7 +94,7 @@ test("each Studio kind: its demo, the editor and its dashboard pages", async () 
       .filter((h) => /^\/studio\/project\/[a-z-]+$/.test(h) && !/\/(setup|builds|account|license|languages|analytics|preview|media|stories|notifications|integrations|app-sign-in|command-palette|market|chat|protection|stability|publishing|screens|addons|invoices|in-app-purchases)$/.test(h));
     // Each kind's own pages that the overview doesn't link.
     const extra: Record<string, string[]> = {
-      school: ["school/checkin", "school/people", "school/classes", "school/attendance", "school/fees", "school/homework", "school/bus", "school/staff", "school/grades", "check-in"],
+      school: ["school/checkin", "school/people", "school/classes", "school/attendance", "school/fees", "school/homework", "school/bus", "school/staff", "school/grades"],
       travel: ["travel/hotels", "travel/flights", "travel/bookings", "travel/settings"],
       "multi-vendor": ["market/joining", "market/offers", "market/orders", "market/statements", "market/complaints", "market/settings"],
     };
@@ -99,6 +111,9 @@ test("each Studio kind: its demo, the editor and its dashboard pages", async () 
 /** Card payments (a regular store), the WordPress connection step, and Studio Market. */
 test("payments, WordPress and Studio Market", async () => {
   await own.goto("/studio/project/payments");
+  // A shop's first visit asks the owner to agree that the shop is theirs (shot on its own, clothes-project).
+  const agree = own.getByRole("button", { name: "I read it and agree" });
+  if (await agree.isVisible().catch(() => false)) await agree.click();
   await shot(own, "payments-project");
   for (const path of ["/studio/market", "/studio/market/sell", "/studio/market/purchases", "/studio/project/market"]) {
     const response = await own.goto(path);

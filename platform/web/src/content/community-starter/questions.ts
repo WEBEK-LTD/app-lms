@@ -41,15 +41,15 @@ Guides: [Create your account](/docs/create-account), [Yallapp Studio](/docs/yall
       ar: `أهلًا بك! يصبح حسابك نشطًا فور التسجيل، فتستطيع البدء مباشرة.
 
 **1. التسجيل**
-افتح **إنشاء حساب** وأدخل اسمك الكامل وبريدك الإلكتروني ورقم واتساب (مع رمز الدولة) وكلمة مرور لا تقل عن 10 أحرف. الموقع الإلكتروني اختياري: فالتطبيق يمكن أن يأتي محتواه من Shopify ومنصات أخرى، أو من دون موقع أصلًا. وافق على الشروط ثم اختر **إنشاء حساب**.
+افتح **إنشاء حساب** وأدخل اسمك الكامل وبريدك الإلكتروني ورقم واتساب (مع رمز الدولة) وكلمة مرور لا تقل عن 10 أحرف. الموقع الإلكتروني اختياري: فالتطبيق يمكن أن يأتي محتواه من Shopify ومنصات أخرى، أو من دون موقع أصلًا. وافق على الشروط ثم اختر **إنشاء الحساب**.
 
 **2. اختر من أين تبدأ**
-تصل إلى صفحة **ما نشاطك التجاري؟**. اختر نوع نشاطك لترى العروض التجريبية الحقيقية الخاصة به، أو ابدأ فارغًا:
-- **البدء بتطبيق فارغ** يفتح محرر التطبيق، لتطبيق مبني على موقعك أو متجرك أو أكاديميتك.
-- **البدء بمشروع Studio فارغ** يفتح Yallapp Studio، حيث تصمّم كل شاشة بنفسك.
+تصل إلى صفحة **شغلك إيه؟**. اختر نوع نشاطك لترى العروض التجريبية الحقيقية الخاصة به، أو ابدأ فارغًا:
+- **ابدأ بتطبيق فاضي** يفتح محرر التطبيق، لتطبيق مبني على موقعك أو متجرك أو أكاديميتك.
+- **ابدأ مشروع Studio فاضي** يفتح Yallapp Studio، حيث تصمّم كل شاشة بنفسك.
 
 **3. جرّب عرضًا تجريبيًا ثم اجعله لك**
-يمكنك تجربة كل عرض تجريبي مباشرة أولًا. اختر واحدًا، وأعطِ تطبيقك اسمه، ثم اختر **أنشئ تطبيقي**: يُفتح محرر Studio بكل صفحات العرض وصوره ومحتواه، جاهزًا للتعديل.
+يمكنك تجربة كل عرض تجريبي مباشرة أولًا. اختر واحدًا، وأعطِ تطبيقك اسمه، ثم اختر **اعمل تطبيقي**: يُفتح محرر Studio بكل صفحات العرض وصوره ومحتواه، جاهزًا للتعديل.
 
 **4. أكمل خطوات الإعداد ثم انشر**
 تُضبط الهوية وصفحة المتجر ومفاتيح النشر في خطوات الإعداد. يمكنك التصميم والتجربة قبل اختيار الباقة؛ أما بناء التطبيق ونشره فيحتاجان إلى باقته.
@@ -58,7 +58,7 @@ Guides: [Create your account](/docs/create-account), [Yallapp Studio](/docs/yall
       tr: `Hoş geldiniz! Hesabınız kaydolduğunuz anda etkin olur, yani hemen başlayabilirsiniz.
 
 **1. Kaydolun**
-**Hesap oluştur** sayfasını açın; adınızı ve soyadınızı, e-postanızı, WhatsApp numaranızı (ülke koduyla) ve en az 10 karakterlik bir şifre girin. Web siteniz isteğe bağlıdır: bir uygulama Shopify ve diğer platformlardan ya da hiç web sitesi olmadan da gelebilir. Koşulları kabul edin ve **Hesap oluştur**'u seçin.
+**Hesap oluşturun** sayfasını açın; adınızı ve soyadınızı, e-postanızı, WhatsApp numaranızı (ülke koduyla) ve en az 10 karakterlik bir şifre girin. Web siteniz isteğe bağlıdır: bir uygulama Shopify ve diğer platformlardan ya da hiç web sitesi olmadan da gelebilir. Koşulları kabul edin ve **Hesap oluştur**'u seçin.
 
 **2. Nereden başlayacağınızı seçin**
 **İşletmeniz ne yapıyor?** sayfasına gelirsiniz. İşletme türünüzü seçip ona ait gerçek demolarımızı görün ya da boş başlayın:
@@ -92,46 +92,46 @@ Rehberler: [Hesabınızı oluşturun](/docs/create-account), [Yallapp Studio](/d
       en: `Apps without a website take card payments through **iyzico** (Türkiye), **Kashier** or **Fawaterk** (Egypt), **Stripe** or **PayPal**, into **your own** account. Customers enter their card on the provider's secure page; Yallapp never sees the card and never holds the money.
 
 **Connect your account**
-1. Open the page where you set your prices: **Products**, or **Courses**, **Menu**, **Events**, **Membership plans** or **Campaigns** for your kind of app.
-2. Under **Card payments**, open **Use your own payment account** and choose your provider.
+1. Open **The app** › **Payments** (a regular app has **Payments** in its menu too).
+2. Select **Connect a card gateway** and choose your provider.
 3. Paste your keys:
    - **iyzico**: the **API key** and **Secret key** from the merchant panel (Settings). Prices in TRY, USD or EUR.
    - **Kashier**: the **Merchant ID** (MID-…), **Payment API key** and **Secret key** (Integrate now). Prices in EGP, USD or EUR.
    - **Fawaterk**: the **API key** (Integrations). Prices in EGP, USD, SAR, AED or EUR.
    - **Stripe**: the **Publishable key** and **Secret key**, both test keys or both live keys, then add the webhook endpoint the page shows.
-   - **PayPal**: the **Client ID** and **Secret** of a REST app. Prices in USD or EUR.
+   - **PayPal**: the **Client ID** and **Secret** of a REST app.
 
-An order is marked paid only when the provider confirms the payment.
+Then select **Test connection**. An order is marked paid only when the provider confirms the payment.
 
 Guide: [Card payments](/docs/card-payments).`,
       ar: `تقبل التطبيقات التي ليس لها موقع الدفعَ بالبطاقة عبر **iyzico** (تركيا) أو **Kashier** أو **Fawaterk** (مصر) أو **Stripe** أو **PayPal**، في **حسابك أنت**. يُدخل العميل بطاقته في صفحة المزوّد الآمنة؛ لا ترى Yallapp البطاقة ولا تحتفظ بالأموال أبدًا.
 
 **اربط حسابك**
-1. افتح الصفحة التي تضبط فيها أسعارك: **المنتجات**، أو **الدورات** أو **قائمة الطعام** أو **الفعاليات** أو **خطط العضوية** أو **الحملات** بحسب نوع تطبيقك.
-2. ضمن **الدفع بالبطاقة** افتح **استخدام حساب الدفع الخاص بي** واختر مزوّدك.
+1. افتح **التطبيق** › **المدفوعات** (وفي التطبيق العادي تجد **المدفوعات** في قائمته أيضًا).
+2. اختر **اربط بوابة الدفع بالكارت** ثم اختر مزوّدك.
 3. الصق مفاتيحك:
    - **iyzico**: **مفتاح API** و**المفتاح السري** من لوحة التاجر (الإعدادات). الأسعار بالليرة التركية أو الدولار أو اليورو.
-   - **Kashier**: **معرّف التاجر** (MID-…) و**مفتاح API للدفع** و**المفتاح السري** (Integrate now). الأسعار بالجنيه المصري أو الدولار أو اليورو.
+   - **Kashier**: **معرّف التاجر** (MID-…) و**مفتاح Payment API** و**المفتاح السري** (Integrate now). الأسعار بالجنيه المصري أو الدولار أو اليورو.
    - **Fawaterk**: **مفتاح API** (Integrations). الأسعار بالجنيه المصري أو الدولار أو الريال السعودي أو الدرهم الإماراتي أو اليورو.
-   - **Stripe**: **المفتاح المنشور** و**المفتاح السري**، كلاهما للاختبار أو كلاهما للتشغيل الفعلي، ثم أضف نقطة الـ webhook التي تعرضها الصفحة.
-   - **PayPal**: **Client ID** و**Secret** لتطبيق REST. الأسعار بالدولار أو اليورو.
+   - **Stripe**: **المفتاح العام (Publishable key)** و**المفتاح السري**، كلاهما للاختبار أو كلاهما للتشغيل الفعلي، ثم أضف نقطة الـ webhook التي تعرضها الصفحة.
+   - **PayPal**: **معرّف العميل (Client ID)** و**السر (Secret)** لتطبيق REST.
 
-لا يُعلَّم الطلب مدفوعًا إلا بعد أن يؤكد المزوّد الدفع.
+ثم اختر **جرّب الاتصال**. لا يُعلَّم الطلب مدفوعًا إلا بعد أن يؤكد المزوّد الدفع.
 
 الدليل: [الدفع بالبطاقة](/docs/card-payments).`,
       tr: `Web sitesi olmayan uygulamalar kart ödemelerini **iyzico** (Türkiye), **Kashier** veya **Fawaterk** (Mısır), **Stripe** ya da **PayPal** üzerinden, **kendi** hesabınıza alır. Müşteri kartını sağlayıcının güvenli sayfasına girer; Yallapp kartı hiç görmez ve parayı hiç tutmaz.
 
 **Hesabınızı bağlayın**
-1. Fiyatlarınızı belirlediğiniz sayfayı açın: **Ürünler** ya da uygulama türünüze göre **Kurslar**, **Menü**, **Etkinlikler**, **Üyelik planları** veya **Kampanyalar**.
-2. **Kartla ödemeler** altında **Kendi ödeme hesabımı kullan**'ı açın ve sağlayıcınızı seçin.
+1. **Uygulama** › **Ödemeler** sayfasını açın (normal bir uygulamada da menüde **Ödemeler** bulunur).
+2. **Bir kart ödeme sağlayıcısı bağlayın**'ı seçin ve sağlayıcınızı seçin.
 3. Anahtarlarınızı yapıştırın:
    - **iyzico**: üye işyeri panelinden (Ayarlar) **API anahtarı** ve **Gizli anahtar**. Fiyatlar TRY, USD veya EUR.
-   - **Kashier**: **Merchant ID** (MID-…), **Payment API key** ve **Secret key** (Integrate now). Fiyatlar EGP, USD veya EUR.
+   - **Kashier**: **Üye işyeri kimliği** (MID-…), **Payment API anahtarı** ve **Gizli anahtar** (Integrate now). Fiyatlar EGP, USD veya EUR.
    - **Fawaterk**: **API anahtarı** (Integrations). Fiyatlar EGP, USD, SAR, AED veya EUR.
-   - **Stripe**: **Publishable key** ve **Secret key**, ikisi de test ya da ikisi de canlı anahtar; ardından sayfanın gösterdiği webhook adresini ekleyin.
-   - **PayPal**: bir REST uygulamasının **Client ID** ve **Secret** değerleri. Fiyatlar USD veya EUR.
+   - **Stripe**: **Yayınlanabilir anahtar (Publishable key)** ve **Gizli anahtar**, ikisi de test ya da ikisi de canlı anahtar; ardından sayfanın gösterdiği webhook adresini ekleyin.
+   - **PayPal**: bir REST uygulamasının **Client ID** ve **Secret** değerleri.
 
-Bir sipariş, ancak sağlayıcı ödemeyi onayladığında ödendi olarak işaretlenir.
+Ardından **Bağlantıyı test et**'i seçin. Bir sipariş, ancak sağlayıcı ödemeyi onayladığında ödendi olarak işaretlenir.
 
 Rehber: [Kartla ödemeler](/docs/card-payments).`,
     },

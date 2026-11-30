@@ -35,7 +35,7 @@ Your account is active at once: there is nothing to wait for.
 
 ## 2. Tell us what your business does
 
-The first page asks **What does your business do?** and shows three steps across the top: **Choose**, **Try it** and **Make it yours**. Filter the demos by **All apps**, **App editor** or **Studio**; each one is a real app made for that kind of business. If you'd rather start empty, there are two ways: **Start from an empty app** (the app editor, for an app built on your website, shop or academy) and **Start an empty Studio project** (Yallapp Studio, where you design every screen).
+The first page asks **What does your business do?** and shows three steps across the top: **Choose**, **Try it** and **Make it yours**. **Yallapp Studio** comes first: bigger apps for couriers, drivers, schools and many shops, with every screen designed your way, on the Studio plans. Each card is a real app made for that kind of business. The app editor's types, quick and simple with ready pages you fill in, are under **Other app types** below them. Prefer to start empty? Choose **Start an empty Studio project** or **Start from an empty app**.
 
 ![What does your business do?](/community/starter/start-business.jpg)
 
@@ -80,7 +80,7 @@ Guides: [Create your account](/docs/create-account), [Yallapp Studio](/docs/yall
 
 ## 1. أنشئ حسابك
 
-افتح **إنشاء حساب**. أدخل اسمك الكامل وبريدك الإلكتروني ورقم واتساب مع رمز الدولة وكلمة مرور لا تقل عن 10 أحرف. الموقع الإلكتروني اختياري. وافق على الشروط ثم اختر **إنشاء حساب**.
+افتح **إنشاء حساب**. أدخل اسمك الكامل وبريدك الإلكتروني ورقم واتساب مع رمز الدولة وكلمة مرور لا تقل عن 10 أحرف. الموقع الإلكتروني اختياري. وافق على الشروط ثم اختر **إنشاء الحساب**.
 
 ![صفحة التسجيل](/community/starter/start-sign-up.jpg)
 
@@ -88,9 +88,9 @@ Guides: [Create your account](/docs/create-account), [Yallapp Studio](/docs/yall
 
 ## 2. أخبرنا بنشاطك التجاري
 
-تسألك الصفحة الأولى **ما نشاطك التجاري؟** وتعرض في أعلاها ثلاث خطوات: **اختر** و**جرّب** و**اجعله لك**. صفِّ العروض التجريبية حسب **كل التطبيقات** أو **محرر التطبيق** أو **Studio**؛ وكل عرض تطبيق حقيقي صُنع لذلك النوع من الأنشطة. وإن فضّلت البدء فارغًا فلديك طريقان: **البدء بتطبيق فارغ** (محرر التطبيق، لتطبيق مبني على موقعك أو متجرك أو أكاديميتك) و**البدء بمشروع Studio فارغ** (Yallapp Studio، حيث تصمّم كل شاشة).
+تسألك الصفحة الأولى **شغلك إيه؟** وتعرض في أعلاها ثلاث خطوات: **اختار** و**جرّب** و**خلّيه بتاعك**. يأتي **Yallapp Studio** أولًا: تطبيقات أكبر للمناديب والسائقين والمدارس والمتاجر الكثيرة، تُصمَّم فيها كل شاشة كما تريد، على باقات Studio. وكل بطاقة تطبيق حقيقي صُنع لذلك النوع من الأنشطة. أما أنواع محرر التطبيق، السريعة والسهلة بصفحاتها الجاهزة التي تملؤها، فتجدها تحت **أنواع تطبيقات تانية** أسفلها. وإن فضّلت البدء فارغًا فاختر **ابدأ مشروع Studio فاضي** أو **ابدأ بتطبيق فاضي**.
 
-![ما نشاطك التجاري؟](/community/starter/start-business.jpg)
+![شغلك إيه؟](/community/starter/start-business.jpg)
 
 ## 3. اطّلع على عرض تجريبي أولًا
 
@@ -100,13 +100,13 @@ Guides: [Create your account](/docs/create-account), [Yallapp Studio](/docs/yall
 
 ## 4. اجعله لك
 
-أعطِ تطبيقك اسمه واختر **أنشئ تطبيقي**. يُنشأ المشروع بكل صفحات العرض التجريبي وصوره ومحتواه.
+أعطِ تطبيقك اسمه واختر **اعمل تطبيقي**. يُنشأ المشروع بكل صفحات العرض التجريبي وصوره ومحتواه.
 
 ![تسمية تطبيقك](/community/starter/start-make.jpg)
 
 ## 5. غيّر ما تشاء في محرر Studio
 
-يُفتح المحرر وصفحتك داخل الهاتف في الوسط. على أحد الجانبين **العناصر** و**الأقسام الجاهزة** و**القوالب** و**طبقات الصفحة**، وعلى الجانب الآخر إعدادات العنصر المختار. تظهر قائمة **خطواتك الأولى** بجانب العناصر وتُعلَّم كلما تقدّمت: الاسم والشعار واللون (تكتمل حين أنشأت التطبيق)، ثم إضافة مطاعمك بدل عينات العرض التجريبي، ثم صورك في الصفحة الرئيسية، ثم النشر على المتاجر. اطوِها حين لا تحتاج إليها، واختر **نشر** في الأعلى حين تكون جاهزًا.
+يُفتح المحرر وصفحتك داخل الهاتف في الوسط. على أحد الجانبين **العناصر** و**أقسام جاهزة** و**القوالب** و**طبقات الصفحة**، وعلى الجانب الآخر إعدادات العنصر المختار. تظهر قائمة **أول خطواتك** بجانب العناصر وتُعلَّم كلما تقدّمت: الاسم والشعار واللون (تكتمل حين أنشأت التطبيق)، ثم إضافة مطاعمك بدل عينات العرض التجريبي، ثم صورك في الصفحة الرئيسية، ثم النشر على المتاجر. اطوِها حين لا تحتاج إليها، واختر **نشر** في الأعلى حين تكون جاهزًا.
 
 ![محرر Studio](/community/starter/start-editor.jpg)
 
@@ -124,7 +124,7 @@ Guides: [Create your account](/docs/create-account), [Yallapp Studio](/docs/yall
 
 ## 8. البناء والنشر
 
-أكمل خطوتي صفحة المتجر والنشر، ثم تابع عمليات البناء في **عمليات البناء والتنزيلات**. يُنتج مشروع توصيل الطعام تطبيقين: تطبيق عملائك وتطبيق مندوبيك، لكلٍّ منهما صفحته في المتجر وعمليات بنائه. وتذكّرك الصفحة أيضًا بأي عينات بقيت من العرض التجريبي لتستبدلها قبل أن يصل التطبيق إلى المتاجر. يمكنك التصميم والتجربة قبل اختيار الباقة؛ أما البناء والنشر فيحتاجان إلى إحدى باقات Studio.
+أكمل خطوتي صفحة المتجر والنشر، ثم تابع عمليات البناء في **الإصدارات والتنزيلات**. يُنتج مشروع توصيل الطعام تطبيقين: تطبيق عملائك وتطبيق مندوبيك، لكلٍّ منهما صفحته في المتجر وعمليات بنائه. وتذكّرك الصفحة أيضًا بأي عينات بقيت من العرض التجريبي لتستبدلها قبل أن يصل التطبيق إلى المتاجر. يمكنك التصميم والتجربة قبل اختيار الباقة؛ أما البناء والنشر فيحتاجان إلى إحدى باقات Studio.
 
 ![عمليات البناء والتنزيلات](/community/starter/start-builds.jpg)
 
@@ -133,7 +133,7 @@ Guides: [Create your account](/docs/create-account), [Yallapp Studio](/docs/yall
 
 ## 1. Hesabınızı oluşturun
 
-**Hesap oluştur** sayfasını açın. Adınızı ve soyadınızı, e-postanızı, ülke koduyla WhatsApp numaranızı ve en az 10 karakterlik bir şifre girin. Web siteniz isteğe bağlıdır. Koşulları kabul edin ve **Hesap oluştur**'u seçin.
+**Hesap oluşturun** sayfasını açın. Adınızı ve soyadınızı, e-postanızı, ülke koduyla WhatsApp numaranızı ve en az 10 karakterlik bir şifre girin. Web siteniz isteğe bağlıdır. Koşulları kabul edin ve **Hesap oluştur**'u seçin.
 
 ![Kayıt sayfası](/community/starter/start-sign-up.jpg)
 
@@ -141,7 +141,7 @@ Hesabınız hemen etkin olur: beklenecek bir şey yoktur.
 
 ## 2. İşletmenizin ne yaptığını söyleyin
 
-İlk sayfa **İşletmeniz ne yapıyor?** diye sorar ve üstte üç adım gösterir: **Seçin**, **Deneyin** ve **Kendinize uyarlayın**. Demoları **Tüm uygulamalar**, **Uygulama düzenleyicisi** veya **Studio** ile süzün; her biri o işletme türü için yapılmış gerçek bir uygulamadır. Boş başlamayı tercih ederseniz iki yol vardır: **Boş bir uygulamayla başla** (web sitenize, mağazanıza veya akademinize dayanan bir uygulama için uygulama düzenleyicisi) ve **Boş bir Studio projesiyle başla** (her ekranı tasarladığınız Yallapp Studio).
+İlk sayfa **İşletmeniz ne yapıyor?** diye sorar ve üstte üç adım gösterir: **Seçin**, **Deneyin** ve **Kendinizin yapın**. Önce **Yallapp Studio** gelir: kuryeler, sürücüler, okullar ve birçok mağaza için, her ekranı istediğiniz gibi tasarlanan daha büyük uygulamalar; Studio paketlerinde. Her kart, o işletme türü için yapılmış gerçek bir uygulamadır. Uygulama düzenleyicisinin hazır sayfalarını doldurduğunuz hızlı ve basit türleri ise altta **Diğer uygulama türleri** bölümündedir. Boş başlamayı mı tercih edersiniz? **Boş bir Studio projesiyle başla** ya da **Boş bir uygulamayla başla**'yı seçin.
 
 ![İşletmeniz ne yapıyor?](/community/starter/start-business.jpg)
 

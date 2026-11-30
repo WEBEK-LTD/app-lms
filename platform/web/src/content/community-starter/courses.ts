@@ -28,11 +28,11 @@ export const STARTER_COURSES: StarterCourse[] = [
 Prefer a blank page? **Start an empty Studio project** opens Studio with nothing in it. Regular apps (built on a website, shop or academy) start with **Start from an empty app**.
 
 Guide: [Yallapp Studio](/docs/yallapp-studio).`,
-          ar: `بعد التسجيل تعرض صفحة **ما نشاطك التجاري؟** عروضنا التجريبية الحقيقية لكل نوع من الأنشطة. جرّب العرض مباشرة، ثم اختر **أنشئ تطبيقي** لتحصل على كل صفحاته وصوره ومحتواه مشروعًا خاصًا بك.
+          ar: `بعد التسجيل تعرض صفحة **شغلك إيه؟** عروضنا التجريبية الحقيقية لكل نوع من الأنشطة. جرّب العرض مباشرة، ثم اختر **اعمل تطبيقي** لتحصل على كل صفحاته وصوره ومحتواه مشروعًا خاصًا بك.
 
-![ما نشاطك التجاري؟](/community/starter/start-business.jpg)
+![شغلك إيه؟](/community/starter/start-business.jpg)
 
-تفضّل صفحة بيضاء؟ **البدء بمشروع Studio فارغ** يفتح Studio بلا محتوى. أما التطبيقات العادية (المبنية على موقع أو متجر أو أكاديمية) فتبدأ من **البدء بتطبيق فارغ**.
+تفضّل صفحة بيضاء؟ **ابدأ مشروع Studio فاضي** يفتح Studio بلا محتوى. أما التطبيقات العادية (المبنية على موقع أو متجر أو أكاديمية) فتبدأ من **ابدأ بتطبيق فاضي**.
 
 الدليل: [Yallapp Studio](/docs/yallapp-studio).`,
           tr: `Kaydolduktan sonra **İşletmeniz ne yapıyor?** her işletme türü için gerçek demolarımızı gösterir. Bir demoyu canlı deneyin, ardından tüm sayfalarını, fotoğraflarını ve içeriklerini kendi projeniz olarak almak için **Uygulamamı oluştur**'u seçin.
@@ -56,7 +56,7 @@ Rehber: [Yallapp Studio](/docs/yallapp-studio).`,
 - Colours are set for light and dark mode, and what you design is drawn natively in the Android and iOS app, not shown as a web page.
 
 Guide: [Yallapp Studio](/docs/yallapp-studio).`,
-          ar: `تظهر الصفحة داخل الهاتف في الوسط. على أحد الجانبين **العناصر** و**الأقسام الجاهزة** و**القوالب** و**طبقات الصفحة**، وعلى الجانب الآخر إعدادات العنصر المختار.
+          ar: `تظهر الصفحة داخل الهاتف في الوسط. على أحد الجانبين **العناصر** و**أقسام جاهزة** و**القوالب** و**طبقات الصفحة**، وعلى الجانب الآخر إعدادات العنصر المختار.
 
 ![محرر Studio](/community/starter/start-editor.jpg)
 
@@ -95,7 +95,7 @@ Guides: [The setup steps](/docs/setup-steps) and [Builds and downloads](/docs/bu
 
 تضم **صفحة المتجر** اسم الحزمة ومعرّف الحزمة لـ iOS (ولا يمكن تغييرهما بعد ظهور تطبيقك على Google Play)، والعنوان، والأوصاف، وبريد الدعم، ورابط سياسة الخصوصية، ولقطات الشاشة. لا تُظهر أسعارًا أو أزرار شراء في لقطات شاشة iPhone.
 
-ثم تابع عمليات البناء في **عمليات البناء والتنزيلات**.
+ثم تابع عمليات البناء في **الإصدارات والتنزيلات**.
 
 ![عمليات البناء والتنزيلات](/community/starter/start-builds.jpg)
 
@@ -125,7 +125,7 @@ Rehberler: [Kurulum adımları](/docs/setup-steps) ve [Derlemeler ve indirmeler]
         answer: 0,
       },
       {
-        prompt: { en: "What does Create my app give you when you start from a demo?", ar: "ماذا تمنحك «أنشئ تطبيقي» حين تبدأ من عرض تجريبي؟", tr: "Bir demodan başladığınızda Uygulamamı oluştur size ne verir?" },
+        prompt: { en: "What does Create my app give you when you start from a demo?", ar: "ماذا تمنحك «اعمل تطبيقي» حين تبدأ من عرض تجريبي؟", tr: "Bir demodan başladığınızda Uygulamamı oluştur size ne verir?" },
         options: [
           { en: "An empty project", ar: "مشروعًا فارغًا", tr: "Boş bir proje" },
           { en: "All of the demo's pages, photos and entries", ar: "كل صفحات العرض وصوره ومحتواه", tr: "Demonun tüm sayfaları, fotoğrafları ve içerikleri" },
