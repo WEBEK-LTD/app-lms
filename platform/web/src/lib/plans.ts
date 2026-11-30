@@ -114,9 +114,10 @@ export function plansForSale(plans: Record<Plan, PlanInfo>, family: PlanFamily):
  * 104 `delivery`: delivery and courier apps; `courier_app`: the company's second app for its couriers. Both off on
  * every plan until the team turns them on and prices them (Admin › Plans). 112.3 `courier_app` is the only app
  * delivery, food, ride and taxi companies' couriers and drivers have, so every Studio plan has it unless the team
- * unticks it.
+ * unticks it. 237 `yalla_lms`: the Yalla LMS WordPress plugin (lms-plugin/), included on the plans that have it;
+ * other plans can buy it as a feature add-on (Admin › Add-ons).
  */
-export const PLAN_FEATURE_IDS = ["ios", "push", "offline_downloads", "page_editor", "page_editor_basic", "card_payments", "auto_rebuild", "auto_publish", "chat", "loyalty", "store_billing", "studio", "studio_motion", "studio_templates", "delivery", "courier_app", "food", "rides", "instructors", "school", "taxi", "university", "market", "travel"] as const;
+export const PLAN_FEATURE_IDS = ["ios", "push", "offline_downloads", "page_editor", "page_editor_basic", "card_payments", "auto_rebuild", "auto_publish", "chat", "loyalty", "store_billing", "studio", "studio_motion", "studio_templates", "delivery", "courier_app", "food", "rides", "instructors", "school", "taxi", "university", "market", "travel", "yalla_lms"] as const;
 export type PlanFeature = (typeof PLAN_FEATURE_IDS)[number];
 
 /** 103R Features only Studio plans have, so the regular plans' editor leaves them out (104 delivery companies are Studio projects). */
@@ -157,7 +158,7 @@ export const STUDIO_DEFAULT_FEATURES: readonly PlanFeature[] = [...STUDIO_BASE_F
 export const SECOND_APP_KINDS: readonly PlanFeature[] = ["delivery", "food", "market", "rides", "taxi"];
 
 /** 103R The features the team ticks for each Studio plan, as the admin's design lists them (138 publishing is in every plan, so not a choice). */
-export const STUDIO_PLAN_CHOICES: readonly PlanFeature[] = ["ios", "delivery", "courier_app", "food", "market", "rides", "instructors", "school", "taxi", "university", "travel", "studio_motion", "studio_templates"];
+export const STUDIO_PLAN_CHOICES: readonly PlanFeature[] = ["ios", "delivery", "courier_app", "food", "market", "rides", "instructors", "school", "taxi", "university", "travel", "studio_motion", "studio_templates", "yalla_lms"];
 
 export type SupportLevel = "email" | "whatsapp" | "priority" | "dedicated";
 export const SUPPORT_LEVELS: SupportLevel[] = ["email", "whatsapp", "priority", "dedicated"];
@@ -390,7 +391,7 @@ export const PLAN_INFO: Record<Plan, PlanInfo> = {
     id: "business",
     name: "Business",
     tagline: "A partner for your app",
-    features: ["ios", "push", "offline_downloads", "page_editor", "card_payments", "auto_rebuild", "auto_publish", "chat", "loyalty", "store_billing"],
+    features: ["ios", "push", "offline_downloads", "page_editor", "card_payments", "auto_rebuild", "auto_publish", "chat", "loyalty", "store_billing", "yalla_lms"],
     limits: { ...BASE_LIMITS, appUsers: null, languages: null, sources: null, storageGb: 500, analyticsMonths: 36, teamMembers: 10, support: "dedicated", accountManager: true, customFeatures: true },
     highlights: ["Everything in Pro", "A dedicated account manager", "Custom features on request", "Several team members", "Fastest support"],
     price: "On request",
@@ -597,6 +598,13 @@ export const PLAN_FEATURES: PlanFeatureDef[] = [
     label: "Travel: hotels and flights",
     description: "Hotels, rooms and fixed-seat flights set in the dashboard; people search, book a stay, a flight or both as one trip, pay into your own account or at the hotel, and follow their trip in the app.",
     enforced: "The hosted API's /travel and /me/travel endpoints, and the Hotels, Flights and Bookings pages.",
+  },
+  // 237
+  {
+    id: "yalla_lms",
+    label: "Yalla LMS",
+    description: "Yalla LMS, our WordPress plugin for academies: courses, exams, content protection and WhatsApp sign-in on your own site.",
+    enforced: "The license API's answer for the Yalla LMS plugin (product yalla_lms): active with the feature, from the plan or an add-on.",
   },
   // 113.9
   {
@@ -859,6 +867,9 @@ export function cleanPlanTranslations(value: unknown): PlanTranslations | undefi
  * keeps the plan's default until the team saves the plan again.
  */
 const FEATURES_BEFORE_LOYALTY: readonly string[] = ["ios", "push", "offline_downloads", "page_editor", "card_payments", "auto_rebuild", "auto_publish", "chat"];
+/** 237 The Studio kinds whose plans include Yalla LMS until the team decides (schools, academies with instructors, universities). */
+const YALLA_LMS_KINDS: readonly PlanFeature[] = ["school", "instructors", "university"];
+
 function featuresOf(edit: PlanSetting, base: PlanInfo): PlanFeature[] {
   const known = Array.isArray(edit.knownFeatures) ? edit.knownFeatures : FEATURES_BEFORE_LOYALTY;
   const saved = (edit.features ?? []).filter((f): f is PlanFeature => (PLAN_FEATURE_IDS as readonly string[]).includes(f));
@@ -866,8 +877,10 @@ function featuresOf(edit: PlanSetting, base: PlanInfo): PlanFeature[] {
   // 112.3 A Studio plan saved before, with couriers or drivers, keeps their app (its default) until the team saves it again.
   const secondApp =
     edit.courierAppKnown !== true && base.features.includes("courier_app") && !saved.includes("courier_app") && !later.includes("courier_app") && saved.some((f) => SECOND_APP_KINDS.includes(f));
+  // 237 Yalla LMS, until the team ticks or unticks it: on the Studio plans for schools, academies and courses.
+  const lms = !known.includes("yalla_lms") && !saved.includes("yalla_lms") && !later.includes("yalla_lms") && saved.some((f) => YALLA_LMS_KINDS.includes(f));
   // 138 And what every plan includes, whatever was saved.
-  return withIncludedFeatures([...saved, ...later, ...(secondApp ? (["courier_app"] as const) : [])]) as PlanFeature[];
+  return withIncludedFeatures([...saved, ...later, ...(secondApp ? (["courier_app"] as const) : []), ...(lms ? (["yalla_lms"] as const) : [])]) as PlanFeature[];
 }
 
 export function plansWith(settings: Partial<Record<Plan, PlanSetting>> | null | undefined): Record<Plan, PlanInfo> {

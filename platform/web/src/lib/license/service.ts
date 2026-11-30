@@ -15,11 +15,11 @@ import { downloadsChoice } from "../courses/downloads";
 import { screenProtectionChoice, type ScreenProtection } from "../app/screen-protection";
 import { hidesVideoBranding } from "../app/video-branding";
 import { chosenEmailSignIn, chosenSignInMethods } from "../hosted/sign-in-methods";
-import type { Plan, PlanFeature, PlanInfo } from "../plans";
+import { hasFeature, type Plan, type PlanFeature, type PlanInfo } from "../plans";
 import { currentPlanId } from "../billing/plan-change";
 import { effectivePlans, plansForApp } from "../entitlements";
 import { compareVersions, parseVersion, VERSION_PATTERN } from "../semver";
-import { hashLicenseKey, isWellFormedLicenseKey } from "./key";
+import { hashLicenseKey, isWellFormedLicenseKey, normalizeLicenseKey } from "./key";
 import { normalizeSiteUrl } from "./site-url";
 import { licenseState } from "./status";
 import { licenseUsesSite, NOT_FOR_SITE_MESSAGE } from "./site";
@@ -42,6 +42,8 @@ export interface ApiError {
 
 export interface LicenseStatusBody {
   status: LicenseState;
+  /** 237 Yalla LMS only: whether the app has it through its plan or an add-on. */
+  source?: "plan" | "addon";
   plan: Plan | null;
   features: PlanFeature[];
   /** 13.1 The plan's limits (null: unlimited). */
@@ -122,6 +124,28 @@ export interface SiteInfo {
   adapters?: Partial<Record<"lms" | "bookings" | "store", string>> | null;
   /** 86.4 The shop's totals of the last days; null: the plugin didn't say (before 0.4.13, or no shop). */
   sales?: SiteSalesDay[] | null;
+  /** 237 The plugin asking: the Yallapp plugin (none), or Yalla LMS. */
+  product?: typeof YALLA_LMS_PRODUCT;
+}
+
+/** 237 Yalla LMS (lms-plugin/) asks the license API with this product and a `YLMS-` code. */
+export const YALLA_LMS_PRODUCT = "yalla_lms";
+
+/**
+ * 237 An app's Yalla LMS code: its license key with the `YLMS-` prefix. The
+ * same license, so the plan, the add-ons and the site follow it; the
+ * customer sees it next to the license key.
+ */
+export function yallaLmsCode(licenseKey: string): string {
+  return licenseKey.replace(/^YALL-/, "YLMS-");
+}
+
+/** 237 The license key behind a Yalla LMS code, or null when it isn't one. */
+export function licenseKeyOfYallaLmsCode(code: string): string | null {
+  const key = normalizeLicenseKey(code);
+  if (!key.startsWith("YLMS-")) return null;
+  const licenseKey = `YALL-${key.slice(5)}`;
+  return isWellFormedLicenseKey(licenseKey) ? licenseKey : null;
 }
 
 /** 83.4 `SiteInfo.adapters`: the known kinds with a version like 1.0.0; null when missing or not an object. */
@@ -229,8 +253,14 @@ export function parseSiteInfo(body: unknown): { ok: true; value: SiteInfo } | { 
     return { ok: false, result: bad("Send a JSON object with license_key, site_url and plugin_version.") };
   }
   const input = body as Record<string, unknown>;
-  const { license_key: licenseKey, site_url: siteUrlRaw, plugin_version: pluginVersion } = input;
-  if (typeof licenseKey !== "string" || !licenseKey.trim()) return { ok: false, result: bad("license_key is required.") };
+  const { site_url: siteUrlRaw, plugin_version: pluginVersion } = input;
+  // 237 Yalla LMS sends its product and a YLMS- code, the app's license key by another name.
+  if (input.product !== undefined && input.product !== YALLA_LMS_PRODUCT) return { ok: false, result: bad(`product must be ${YALLA_LMS_PRODUCT} or left out.`) };
+  const product = input.product === YALLA_LMS_PRODUCT ? YALLA_LMS_PRODUCT : undefined;
+  const sent = input.license_key;
+  if (typeof sent !== "string" || !sent.trim()) return { ok: false, result: bad("license_key is required.") };
+  const licenseKey = product ? licenseKeyOfYallaLmsCode(sent) : sent;
+  if (!licenseKey) return { ok: false, result: bad("license_key is not a Yalla LMS code (YLMS-XXXX-XXXX-XXXX).") };
   if (!isWellFormedLicenseKey(licenseKey)) return { ok: false, result: bad("license_key is not a Yallapp license key.") };
   if (typeof siteUrlRaw !== "string") return { ok: false, result: bad("site_url is required.") };
   const siteUrl = normalizeSiteUrl(siteUrlRaw);
@@ -248,7 +278,7 @@ export function parseSiteInfo(body: unknown): { ok: true; value: SiteInfo } | { 
   if (bookings === undefined) return { ok: false, result: bad("bookings must be a string.") };
   return {
     ok: true,
-    value: { licenseKey, siteUrlRaw: siteUrlRaw.trim(), siteUrl, pluginVersion: pluginVersion.trim(), wpVersion, lms, store, bookings, linkPaths: parseLinkPaths(input.link_paths), brand: parseSiteBrand(input.brand), adapters: parseSiteAdapters(input.adapters), sales: parseSiteSales(input.sales) },
+    value: { ...(product ? { product } : {}), licenseKey, siteUrlRaw: siteUrlRaw.trim(), siteUrl, pluginVersion: pluginVersion.trim(), wpVersion, lms, store, bookings, linkPaths: parseLinkPaths(input.link_paths), brand: parseSiteBrand(input.brand), adapters: parseSiteAdapters(input.adapters), sales: parseSiteSales(input.sales) },
   };
 }
 
@@ -505,6 +535,8 @@ export async function saveSitePaths(store: DataStore, app: App, paths: string[] 
 
 export async function deactivateLicense(store: DataStore, body: unknown): Promise<ApiResult<never>> {
   if (!body || typeof body !== "object" || Array.isArray(body)) return bad("Send a JSON object with license_key and site_url.");
+  // 237 Yalla LMS never holds the license's site (the Yallapp plugin does), so it has nothing to release.
+  if ((body as Record<string, unknown>).product === YALLA_LMS_PRODUCT) return { status: 204 };
   const { license_key: key, site_url: siteUrlRaw } = body as Record<string, unknown>;
   if (typeof key !== "string" || !isWellFormedLicenseKey(key)) return bad("license_key is not a Yallapp license key.");
   const siteUrl = typeof siteUrlRaw === "string" ? normalizeSiteUrl(siteUrlRaw) : null;
@@ -601,4 +633,38 @@ export function changelogToHtml(changelog: string): string {
   }
   if (inList) html.push("</ul>");
   return html.join("");
+}
+
+/**
+ * 237 Yalla LMS's activation and check (`product: yalla_lms`): the app's
+ * license, answered for the plugin. Active when the app's plan has
+ * `yalla_lms` (source plan) or an add-on switches it on (source addon);
+ * without either, an activation is refused (403 license_not_for_site) and a
+ * check says expired (the plan went down and no add-on holds it). It never
+ * takes the license's site, which stays the Yallapp plugin's: on another site
+ * than the one the license is active on, it is refused too.
+ */
+export async function yallaLmsLicense(store: DataStore, site: SiteInfo, now: Date, mode: "activate" | "check"): Promise<ApiResult<LicenseStatusBody>> {
+  const found = await findLicense(store, site.licenseKey);
+  if (!found) return notFound;
+  const { license, client } = found;
+  const all = await effectivePlans(store);
+  const plans = await plansForApp(store, all, license, now);
+  const facts = await appFactsOf(store, license);
+  const state = licenseState(client, license, now);
+  if (state !== "active") {
+    return { status: 200, body: statusBody(facts, plans, state, license, now, inactiveMessage(state, license)) };
+  }
+  const activation = await store.getActivation(license.id);
+  if (activation && activation.siteUrl !== site.siteUrl) {
+    const message = `This app's license is active on ${activation.siteUrl}. Use Yalla LMS on that site, or release the license from your Yallapp dashboard.`;
+    return mode === "activate" ? { status: 409, body: { code: "license_in_use", message } } : { status: 200, body: statusBody(facts, plans, "invalid", license, now, message) };
+  }
+  const id = currentPlanId(license, now);
+  const source = hasFeature(all[id] ?? null, "yalla_lms") ? "plan" : hasFeature(plans[id] ?? null, "yalla_lms") ? "addon" : null;
+  if (!source) {
+    const message = "Your Yallapp plan doesn't include Yalla LMS. Add it from your Yallapp dashboard (Add-ons), or choose a plan with it.";
+    return mode === "activate" ? { status: 403, body: { code: "license_not_for_site", message } } : { status: 200, body: statusBody(facts, plans, "expired", license, now, message) };
+  }
+  return { status: 200, body: { ...statusBody(facts, plans, "active", license, now, null), source } };
 }
