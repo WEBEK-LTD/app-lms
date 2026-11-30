@@ -68,4 +68,35 @@
       }).catch(function () { test.disabled = false; window.alert('Could not reach the site.'); });
     });
   }
+
+  /* Courses list: new, duplicate, trash, restore, row menus. */
+  function api(path, body) {
+    return fetch(yallaAdmin.rest + 'yalla-lms/v1/' + path, {
+      method: 'POST', credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': yallaAdmin.nonce },
+      body: JSON.stringify(body || {})
+    }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw d; return d; }); });
+  }
+  root.addEventListener('click', function (e) {
+    var nb = e.target.closest('[data-yl-new-course]');
+    if (nb) {
+      nb.disabled = true;
+      api('builder/courses', {}).then(function (d) { window.location.href = yallaAdmin.builder + '&id=' + d.id; })
+        .catch(function (d) { nb.disabled = false; window.alert((d && d.message) || 'Could not create the course.'); });
+      return;
+    }
+    var act = e.target.closest('[data-yl-course-action]');
+    if (act) {
+      var a = act.getAttribute('data-yl-course-action'), id = act.getAttribute('data-id');
+      if (act.getAttribute('data-yl-ask') && !window.confirm(act.getAttribute('data-yl-ask'))) return;
+      act.disabled = true;
+      var req = a === 'duplicate' ? api('builder/courses/' + id + '/duplicate') : api('builder/courses/' + id, { action: a });
+      req.then(function (d) { if (a === 'duplicate') window.location.href = yallaAdmin.builder + '&id=' + d.id; else window.location.reload(); })
+        .catch(function (d) { act.disabled = false; window.alert((d && d.message) || 'That didn’t work.'); });
+      return;
+    }
+    var mb = e.target.closest('.yl-menu > button');
+    root.querySelectorAll('.yl-menu.open').forEach(function (m) { if (!mb || m !== mb.parentNode) m.classList.remove('open'); });
+    if (mb) { mb.parentNode.classList.toggle('open'); }
+  });
 })();

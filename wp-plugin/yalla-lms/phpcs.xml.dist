@@ -63,6 +63,8 @@
 			<property name="custom_capabilities" type="array">
 				<element value="manage_yalla_lms"/>
 				<element value="teach_yalla_lms"/>
+				<element value="edit_others_yl_courses"/>
+				<element value="publish_yl_courses"/>
 			</property>
 		</properties>
 	</rule>
@@ -85,5 +87,11 @@
 	</rule>
 	<rule ref="Squiz.PHP.CommentedOutCode">
 		<exclude-pattern>/includes/protection/*</exclude-pattern>
+	</rule>
+
+	<!-- The plugin's own tables (curriculum, enrolments, progress), read fresh: no object cache to keep in step. -->
+	<rule ref="WordPress.DB.DirectDatabaseQuery">
+		<exclude-pattern>/includes/courses/class-enrolments.php</exclude-pattern>
+		<exclude-pattern>/includes/courses/class-builder-rest.php</exclude-pattern>
 	</rule>
 </ruleset>

@@ -16,6 +16,7 @@ use YallaLMS\Auth\Auth_Rest;
 use YallaLMS\Auth\Login_Page;
 use YallaLMS\Protection\Protection;
 use YallaLMS\Admin\Yalla_Admin;
+use YallaLMS\Courses\Courses;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -63,6 +64,9 @@ final class Plugin {
 		$this->services['login_page']->register();
 		$this->protection()->register();
 
+		$this->services['courses'] = new Courses();
+		$this->services['courses']->register();
+
 		/**
 		 * Fires after Yalla LMS loaded with an active licence.
 		 *
@@ -99,6 +103,11 @@ final class Plugin {
 	/** @return Login_Page|null */
 	public function login_page() {
 		return isset( $this->services['login_page'] ) ? $this->services['login_page'] : null;
+	}
+
+	/** @return Courses|null */
+	public function courses() {
+		return isset( $this->services['courses'] ) ? $this->services['courses'] : null;
 	}
 
 	/** @return Protection|null */

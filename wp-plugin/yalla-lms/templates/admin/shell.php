@@ -23,7 +23,7 @@ $current_tab = isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : ''; // php
 $cur_view    = isset( $_GET['view'] ) ? sanitize_key( $_GET['view'] ) : 'dashboard'; // phpcs:ignore WordPress.Security.NonceVerification
 $user        = wp_get_current_user();
 ?>
-<div class="yl-root" data-yl-theme="<?php echo esc_attr( $theme ); ?>" dir="<?php echo is_rtl() ? 'rtl' : 'ltr'; ?>">
+<div class="yl-root" data-view="<?php echo esc_attr( $view ); ?>" data-yl-theme="<?php echo esc_attr( $theme ); ?>" dir="<?php echo is_rtl() ? 'rtl' : 'ltr'; ?>">
 <aside class="yl-side" aria-label="<?php esc_attr_e( 'Yalla Admin menu', 'yalla-lms' ); ?>">
 	<div class="yl-brand"><img src="<?php echo esc_url( UI::asset( 'img/yalla-icon.svg' ) ); ?>" alt=""><div><b><?php echo esc_html( get_bloginfo( 'name' ) ); ?></b><span><?php esc_html_e( 'Yalla LMS · Admin', 'yalla-lms' ); ?></span></div></div>
 	<?php foreach ( $nav as $group => $items ) : ?>

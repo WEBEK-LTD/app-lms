@@ -128,7 +128,7 @@ export interface SiteInfo {
   product?: typeof YALLA_LMS_PRODUCT;
 }
 
-/** 237 Yalla LMS (lms-plugin/) asks the license API with this product and a `YLMS-` code. */
+/** 237 Yalla LMS (wp-plugin/yalla-lms) asks the license API with this product and a `YLMS-` code. */
 export const YALLA_LMS_PRODUCT = "yalla_lms";
 
 /**

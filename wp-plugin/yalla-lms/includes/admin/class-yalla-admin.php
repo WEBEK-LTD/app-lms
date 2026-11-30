@@ -120,10 +120,19 @@ final class Yalla_Admin {
 			'yalla-admin',
 			'yallaAdmin',
 			array(
-				'rest'  => esc_url_raw( rest_url() ),
-				'nonce' => wp_create_nonce( 'wp_rest' ),
+				'rest'    => esc_url_raw( rest_url() ),
+				'nonce'   => wp_create_nonce( 'wp_rest' ),
+				'courses' => self::url( 'courses' ),
+				'builder' => self::url( 'course' ),
 			)
 		);
+		// phpcs:ignore WordPress.Security.NonceVerification
+		if ( isset( $_GET['view'] ) && 'course' === $_GET['view'] ) {
+			wp_enqueue_media();
+			wp_enqueue_style( 'yalla-builder', UI::asset( 'css/course-builder.css' ), array( 'yalla-admin' ), YALLA_LMS_VERSION );
+			wp_enqueue_script( 'yalla-builder', UI::asset( 'js/course-builder.js' ), array( 'yalla-admin', 'wp-i18n' ), YALLA_LMS_VERSION, true );
+			wp_set_script_translations( 'yalla-builder', 'yalla-lms', YALLA_LMS_DIR . 'languages' );
+		}
 	}
 
 	/** Sends allowed users from the WordPress dashboard to Yalla Admin; handles the Yallapp connect return. */
@@ -180,9 +189,12 @@ final class Yalla_Admin {
 		}
 
 		$view  = isset( $_GET['view'] ) ? sanitize_key( $_GET['view'] ) : 'dashboard'; // phpcs:ignore WordPress.Security.NonceVerification
-		$views = array( 'dashboard', 'settings', 'students' );
+		$views = array( 'dashboard', 'settings', 'students', 'courses', 'course' );
 		if ( ! in_array( $view, $views, true ) ) {
 			$view = 'soon';
+		}
+		if ( in_array( $view, array( 'courses', 'course' ), true ) && ! current_user_can( 'teach_yalla_lms' ) ) {
+			$view = 'dashboard';
 		}
 		if ( in_array( $view, array( 'settings', 'students' ), true ) && ! current_user_can( 'manage_options' ) ) {
 			$view = 'dashboard';
@@ -209,7 +221,7 @@ final class Yalla_Admin {
 	public function nav() {
 		$sections = array(
 			''         => array( array( 'dashboard', 'layout-dashboard', __( 'Dashboard', 'yalla-lms' ), true ), array( 'reports', 'chart-line', __( 'Reports', 'yalla-lms' ), false ) ),
-			'Learning' => array( array( 'courses', 'book-open', __( 'Courses', 'yalla-lms' ), false ), array( 'exams', 'clipboard-check', __( 'Exams', 'yalla-lms' ), false ), array( 'bank', 'layers', __( 'Question Bank', 'yalla-lms' ), false ), array( 'assignments', 'notebook-pen', __( 'Assignments', 'yalla-lms' ), false ), array( 'live', 'video', __( 'Live Classes', 'yalla-lms' ), false ), array( 'certificates', 'award', __( 'Certificates', 'yalla-lms' ), false ) ),
+			'Learning' => array( array( 'courses', 'book-open', __( 'Courses', 'yalla-lms' ), true ), array( 'exams', 'clipboard-check', __( 'Exams', 'yalla-lms' ), false ), array( 'bank', 'layers', __( 'Question Bank', 'yalla-lms' ), false ), array( 'assignments', 'notebook-pen', __( 'Assignments', 'yalla-lms' ), false ), array( 'live', 'video', __( 'Live Classes', 'yalla-lms' ), false ), array( 'certificates', 'award', __( 'Certificates', 'yalla-lms' ), false ) ),
 			'People'   => array( array( 'students', 'users', __( 'Students', 'yalla-lms' ), true ), array( 'instructors', 'graduation-cap', __( 'Instructors', 'yalla-lms' ), false ), array( 'qa', 'messages-square', __( 'Q&A', 'yalla-lms' ), false ), array( 'announcements', 'megaphone', __( 'Announcements', 'yalla-lms' ), false ) ),
 			'Store'    => array( array( 'orders', 'receipt', __( 'Orders', 'yalla-lms' ), false ), array( 'products', 'package', __( 'Products & Bundles', 'yalla-lms' ), false ), array( 'coupons', 'ticket', __( 'Coupons', 'yalla-lms' ), false ), array( 'subscriptions', 'repeat', __( 'Subscriptions', 'yalla-lms' ), false ), array( 'withdrawals', 'wallet', __( 'Withdrawals', 'yalla-lms' ), false ) ),
 			'Site'     => array( array( 'pages', 'file-text', __( 'Pages & Blog', 'yalla-lms' ), false, admin_url( 'edit.php?post_type=page' ) ), array( 'media', 'image', __( 'Media', 'yalla-lms' ), false, admin_url( 'upload.php' ) ), array( 'theme', 'palette', __( 'Theme', 'yalla-lms' ), false ) ),

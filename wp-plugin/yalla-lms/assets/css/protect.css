@@ -12,7 +12,7 @@
 .yl-shield{position:absolute;inset:0;z-index:2147483001;display:none;place-items:center;text-align:center;padding:24px;background:rgba(9,9,11,.82);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);color:#f5f5f4;font:500 15px/1.5 'Schibsted Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;border-radius:inherit}
 .yl-shield .in{display:grid;gap:12px;justify-items:center;max-width:360px}
 .yl-shield svg{opacity:.8}
-.yl-shield button{border:0;border-radius:10px;padding:9px 16px;font:600 14px/1 inherit;font-family:inherit;background:#f5f5f4;color:#0a0a0a;cursor:pointer}
+.yl-shield button{border:0;border-radius:10px;padding:9px 16px;font-weight:600;font-size:14px;line-height:1;font-family:inherit;background:#f5f5f4;color:#0a0a0a;cursor:pointer}
 .yl-shielded .yl-protect>.yl-shield,.yl-protect.yl-locked>.yl-shield,.yl-protect.yl-shield-on>.yl-shield{display:grid}
 .yl-shielded .yl-protect>:not(.yl-wm):not(.yl-shield),.yl-protect.yl-locked>:not(.yl-wm):not(.yl-shield),.yl-protect.yl-shield-on>:not(.yl-wm):not(.yl-shield){filter:blur(28px)}
 
@@ -47,7 +47,7 @@ html.yl-nocopy .yl-protect,html.yl-nocopy .yl-protect *{-webkit-user-select:none
 .yl-pl-track .knob{width:13px;height:13px;top:4.5px;margin-left:-6.5px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4);transform:scale(0);transition:transform .15s}
 .yl-pl-track:hover .knob,.yl-pl-track.drag .knob{transform:scale(1)}
 .yl-pl-track:hover i:not(.knob){height:6px;top:8px}
-.yl-pl-speed{width:auto!important;padding:0 10px!important;font:600 13px/1 inherit!important;font-family:inherit!important}
+.yl-pl-speed{width:auto!important;padding:0 10px!important;font-weight:600;font-size:13px;line-height:1;font-family:inherit!important;font-family:inherit!important}
 .yl-pl-vol{width:70px;accent-color:var(--yl-brand)}
 .yl-pl-blockers i{position:absolute;z-index:3;display:block}
 .yl-pl-blockers .top{left:0;right:0;top:0;height:64px}
@@ -61,7 +61,7 @@ html.yl-nocopy .yl-protect,html.yl-nocopy .yl-protect *{-webkit-user-select:none
 .yl-pdf-in{display:flex;flex-direction:column;flex:1;min-height:0}
 .yl-pdf-bar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#0f0f11;border-bottom:1px solid rgba(255,255,255,.08);direction:ltr;flex:none}
 .yl-pdf-bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;padding:0 6px}
-.yl-pdf-bar button,.yl-pdf-bar a{height:32px;min-width:32px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:8px;background:transparent;color:inherit;cursor:pointer;text-decoration:none;font:600 13px/1 inherit;font-family:inherit}
+.yl-pdf-bar button,.yl-pdf-bar a{height:32px;min-width:32px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:8px;background:transparent;color:inherit;cursor:pointer;text-decoration:none;font-weight:600;font-size:13px;line-height:1;font-family:inherit}
 .yl-pdf-bar button:hover,.yl-pdf-bar a:hover{background:rgba(255,255,255,.1)}
 .yl-pdf-bar .pg{display:inline-flex;align-items:center;gap:6px;color:rgba(245,245,244,.7);font-variant-numeric:tabular-nums}
 .yl-pdf-bar .pg input{width:44px;height:28px;border-radius:7px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;text-align:center;font:inherit}
