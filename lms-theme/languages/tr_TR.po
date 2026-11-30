@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yalla-theme\n"
-"POT-Creation-Date: 2026-11-30T20:21:40+00:00\n"
+"POT-Creation-Date: 2026-11-30T22:19:14+00:00\n"
 "PO-Revision-Date: 2026-11-30 20:22+0000\n"
 "Last-Translator: Yallapp\n"
 "Language-Team: Turkish\n"
@@ -29,14 +29,14 @@ msgstr "https://yalla-lms.com/theme"
 #. Description of the theme
 #: style.css
 msgid ""
-"The companion theme for Yalla LMS. Two styles, Academy (light editorial) and"
-" Noir (cinematic dark), each with light and dark modes. Course catalogue and"
-" course pages built on Yalla LMS, learning paths, instructors, free lessons,"
-" a journal, WooCommerce shop, cart and checkout, Elementor widgets, and full"
-" Arabic (right-to-left) support."
+"The companion theme for Yalla LMS. Two styles, Academy (light editorial) and "
+"Noir (cinematic dark), each with light and dark modes. Course catalogue and "
+"course pages built on Yalla LMS, learning paths, instructors, free lessons, "
+"a journal, WooCommerce shop, cart and checkout, Elementor widgets, and full "
+"Arabic (right-to-left) support."
 msgstr ""
-"Yalla LMS için tasarlanmış eşlikçi tema. İki stil: Academy (açık, editoryal)"
-" ve Noir (sinematik, koyu); her biri açık ve koyu modlu. Yalla LMS üzerine "
+"Yalla LMS için tasarlanmış eşlikçi tema. İki stil: Academy (açık, editoryal) "
+"ve Noir (sinematik, koyu); her biri açık ve koyu modlu. Yalla LMS üzerine "
 "kurulu kurs kataloğu ve kurs sayfaları, öğrenme yolları, eğitmenler, "
 "ücretsiz dersler, bir blog, WooCommerce mağazası, sepet ve ödeme, Elementor "
 "bileşenleri ve tam Arapça (sağdan sola) desteği."
@@ -57,7 +57,7 @@ msgstr "Ya da şunlardan biriyle başlayın"
 
 #: archive-yalla_path.php:14 archive-yalla_path.php:15 inc/home.php:18
 #: inc/home.php:96 inc/paths.php:22 inc/paths.php:26 inc/paths.php:27
-#: inc/template-tags.php:465 single-yalla_path.php:54
+#: inc/starter.php:155 inc/template-tags.php:465 single-yalla_path.php:54
 #: template-parts/home/paths.php:37
 msgid "Learning paths"
 msgstr "Öğrenme yolları"
@@ -71,8 +71,8 @@ msgid "Curated sequences of courses with one final exam and one certificate."
 msgstr ""
 "Tek bir final sınavı ve tek bir sertifikayla, özenle seçilmiş kurs dizileri."
 
-#: archive-yl_course.php:15 archive-yl_course.php:34 inc/template-tags.php:462
-#: search.php:116 template-parts/home/courses.php:17
+#: archive-yl_course.php:15 archive-yl_course.php:34 inc/starter.php:155
+#: inc/template-tags.php:462 search.php:116 template-parts/home/courses.php:17
 #: template-parts/quick-links.php:13
 msgid "All courses"
 msgstr "Tüm kurslar"
@@ -99,7 +99,7 @@ msgid "Course categories"
 msgstr "Kurs kategorileri"
 
 #. Template Name of the theme
-#: archive-yl_course.php:41 inc/template-tags.php:468
+#: archive-yl_course.php:41 inc/starter.php:41 inc/template-tags.php:468
 #: page-templates/free-lessons.php:46 template-parts/quick-links.php:17
 msgid "Free lessons"
 msgstr "Ücretsiz dersler"
@@ -107,8 +107,9 @@ msgstr "Ücretsiz dersler"
 #: archive-yl_course.php:46 author.php:43 author.php:91
 #: inc/elementor/class-yalla-theme-widget-courses.php:46
 #: inc/elementor/class-yalla-theme-widget-courses.php:47 inc/home.php:99
-#: inc/template-tags.php:52 page-templates/instructors.php:21 search.php:67
-#: search.php:104 single-yalla_path.php:38 single-yl_course.php:21
+#: inc/starter.php:142 inc/template-tags.php:52
+#: page-templates/instructors.php:21 search.php:67 search.php:104
+#: single-yalla_path.php:38 single-yl_course.php:21
 #: template-parts/cards/instructor.php:53 template-parts/home/paths.php:69
 msgid "Courses"
 msgstr "Kurslar"
@@ -185,8 +186,9 @@ msgstr "Filtreleri temizle"
 #: author.php:24 inc/elementor/class-yalla-theme-widget-instructors.php:30
 #: inc/elementor/class-yalla-theme-widget-instructors.php:46
 #: inc/elementor/class-yalla-theme-widget-instructors.php:47 inc/home.php:21
-#: inc/home.php:104 inc/template-tags.php:469 page-templates/about.php:88
-#: page-templates/free-lessons.php:50 page-templates/instructors.php:19
+#: inc/home.php:104 inc/starter.php:40 inc/template-tags.php:469
+#: page-templates/about.php:88 page-templates/free-lessons.php:50
+#: page-templates/instructors.php:19
 msgid "Instructors"
 msgstr "Eğitmenler"
 
@@ -269,7 +271,8 @@ msgstr "Menü"
 msgid "Close menu"
 msgstr "Menüyü kapat"
 
-#: home.php:14 home.php:31 inc/home.php:111 inc/template-tags.php:62
+#: home.php:14 home.php:31 inc/home.php:111 inc/starter.php:36
+#: inc/template-tags.php:62
 msgid "Journal"
 msgstr "Blog"
 
@@ -572,7 +575,7 @@ msgstr ""
 msgid "Home questions come from this page (Details blocks)"
 msgstr "Ana sayfa soruları bu sayfadan gelir (Ayrıntılar blokları)"
 
-#: inc/customizer.php:262
+#: inc/customizer.php:262 inc/starter.php:153
 msgid "Footer"
 msgstr "Alt bilgi"
 
@@ -840,8 +843,8 @@ msgstr "Mağazadan"
 msgid "From the journal"
 msgstr "Blogdan"
 
-#: inc/home.php:25 inc/home.php:113 inc/template-tags.php:472
-#: single-yalla_path.php:157
+#: inc/home.php:25 inc/home.php:113 inc/starter.php:39
+#: inc/template-tags.php:472 single-yalla_path.php:157
 msgid "Questions"
 msgstr "Sorular"
 
@@ -902,7 +905,8 @@ msgstr "{Uygulandığı gibi} öğretilir."
 msgid "Everything a serious academy needs, in one place."
 msgstr "Ciddi bir akademinin ihtiyacı olan her şey tek bir yerde."
 
-#: inc/home.php:106 inc/template-tags.php:58 inc/template-tags.php:497
+#: inc/home.php:106 inc/starter.php:146 inc/starter.php:156
+#: inc/template-tags.php:58 inc/template-tags.php:497
 msgid "Shop"
 msgstr "Mağaza"
 
@@ -931,8 +935,8 @@ msgid ""
 "Download lessons, get reminders before live classes and pick up where you "
 "stopped."
 msgstr ""
-"Dersleri indirin, canlı derslerden önce hatırlatma alın ve kaldığınız yerden"
-" devam edin."
+"Dersleri indirin, canlı derslerden önce hatırlatma alın ve kaldığınız yerden "
+"devam edin."
 
 #: inc/home.php:117
 msgid "One good idea, {every week.}"
@@ -942,8 +946,8 @@ msgstr "Bir iyi fikir, {her hafta.}"
 msgid ""
 "A short email with one essay, one exercise and early access to new cohorts."
 msgstr ""
-"Bir yazı, bir alıştırma ve yeni dönemlere erken erişim içeren kısa bir "
-"e-posta."
+"Bir yazı, bir alıştırma ve yeni dönemlere erken erişim içeren kısa bir e-"
+"posta."
 
 #: inc/home.php:119
 msgid "Skills are learned {by doing.}"
@@ -1162,7 +1166,7 @@ msgstr "Yalla: soru konusu"
 msgid "A heading for the topic and a Details block per question."
 msgstr "Konu için bir başlık ve her soru için bir Ayrıntılar bloğu."
 
-#: inc/patterns/faq.php:18
+#: inc/patterns/faq.php:18 inc/starter.php:43
 msgid "Payments"
 msgstr "Ödemeler"
 
@@ -1196,16 +1200,15 @@ msgstr "Nasıl başladık"
 
 #: inc/patterns/story.php:14
 msgid ""
-"Tell the story of the first class: who taught it, who came, and the one rule"
-" you kept since."
+"Tell the story of the first class: who taught it, who came, and the one rule "
+"you kept since."
 msgstr ""
 "İlk dersin hikâyesini anlatın: kim verdi, kimler geldi ve o günden beri "
 "koruduğunuz tek kural ne."
 
 #: inc/patterns/story.php:14
 msgid ""
-"Then say what changed: online lessons, reviewed projects, exams that hold "
-"up."
+"Then say what changed: online lessons, reviewed projects, exams that hold up."
 msgstr ""
 "Sonra neyin değiştiğini anlatın: çevrimiçi dersler, incelenen projeler, "
 "güvenilir sınavlar."
@@ -1258,7 +1261,7 @@ msgstr "Güvenilir sertifikalar"
 msgid "Timed exams and a public verification link."
 msgstr "Süreli sınavlar ve herkese açık doğrulama bağlantısı."
 
-#: inc/setup.php:47
+#: inc/setup.php:47 inc/starter.php:139
 msgid "Main menu"
 msgstr "Ana menü"
 
@@ -1270,24 +1273,260 @@ msgstr "Alt bilgi sütunları (üst düzey öğeler sütun başlıklarıdır)"
 msgid "Footer legal links"
 msgstr "Alt bilgideki yasal bağlantılar"
 
-#: inc/template-tags.php:50 inc/template-tags.php:259
+#: inc/starter.php:30
+msgid "Write this part for your academy. Ask a lawyer to check the final text."
+msgstr ""
+"Bu bölümü akademiniz için yazın. Son metni bir avukata kontrol ettirin."
+
+#: inc/starter.php:35 inc/template-tags.php:50 inc/template-tags.php:259
 msgid "Home"
 msgstr "Ana sayfa"
 
-#: inc/template-tags.php:55
-msgid "Paths"
-msgstr "Yollar"
-
 #. Template Name of the theme
-#: inc/template-tags.php:65 inc/template-tags.php:470
+#: inc/starter.php:37 inc/template-tags.php:65 inc/template-tags.php:470
 msgid "About"
 msgstr "Hakkımızda"
 
 #. Template Name of the theme
-#: inc/template-tags.php:66 inc/template-tags.php:471
+#: inc/starter.php:38 inc/template-tags.php:66 inc/template-tags.php:471
 #: woocommerce/checkout/thankyou.php:53
 msgid "Contact"
 msgstr "İletişim"
+
+#: inc/starter.php:42
+msgid "Privacy policy"
+msgstr "Gizlilik politikası"
+
+#: inc/starter.php:42
+msgid "What we collect"
+msgstr "Hangi bilgileri topluyoruz"
+
+#: inc/starter.php:42
+msgid "How we use it"
+msgstr "Bu bilgileri nasıl kullanıyoruz"
+
+#: inc/starter.php:42
+msgid "Who we share it with"
+msgstr "Kimlerle paylaşıyoruz"
+
+#: inc/starter.php:42
+msgid "Your rights"
+msgstr "Haklarınız"
+
+#: inc/starter.php:42 page-templates/contact.php:27 page-templates/faq.php:77
+#: template-parts/quick-links.php:24
+msgid "Contact us"
+msgstr "Bize ulaşın"
+
+#: inc/starter.php:43
+msgid "Terms of use"
+msgstr "Kullanım koşulları"
+
+#: inc/starter.php:43
+msgid "Your account"
+msgstr "Hesabınız"
+
+#: inc/starter.php:43
+msgid "Courses and content"
+msgstr "Kurslar ve içerik"
+
+#: inc/starter.php:43
+msgid "Acceptable use"
+msgstr "Kabul edilebilir kullanım"
+
+#: inc/starter.php:43
+msgid "Changes to these terms"
+msgstr "Bu koşullardaki değişiklikler"
+
+#: inc/starter.php:44
+msgid "Refund policy"
+msgstr "İade politikası"
+
+#: inc/starter.php:44
+msgid "When you can ask for a refund"
+msgstr "Ne zaman iade isteyebilirsiniz"
+
+#: inc/starter.php:44
+msgid "How to ask"
+msgstr "Nasıl talep edilir"
+
+#: inc/starter.php:44
+msgid "What happens to your access"
+msgstr "Erişiminize ne olur"
+
+#: inc/starter.php:50 inc/starter.php:248
+msgid "Yalla starter pages"
+msgstr "Yalla başlangıç sayfaları"
+
+#: inc/starter.php:63
+msgid "Yalla theme: create the starter pages and menus in one click."
+msgstr "Yalla teması: başlangıç sayfalarını ve menüleri tek tıkla oluşturun."
+
+#: inc/starter.php:63
+msgid "Set up pages"
+msgstr "Sayfaları kur"
+
+#: inc/starter.php:143 inc/template-tags.php:55
+msgid "Paths"
+msgstr "Yollar"
+
+#: inc/starter.php:155 inc/template-tags.php:502
+msgid "Learn"
+msgstr "Öğren"
+
+#: inc/starter.php:156 inc/template-tags.php:508
+msgid "Academy"
+msgstr "Akademi"
+
+#: inc/starter.php:157 inc/template-tags.php:514
+msgid "Support"
+msgstr "Destek"
+
+#: inc/starter.php:157 inc/template-tags.php:494
+msgid "Student dashboard"
+msgstr "Öğrenci paneli"
+
+#: inc/starter.php:160 page-templates/legal.php:41
+msgid "Legal"
+msgstr "Yasal"
+
+#: inc/starter.php:220
+msgid "You can’t change the site’s pages."
+msgstr "Sitenin sayfalarını değiştiremezsiniz."
+
+#: inc/starter.php:233
+msgid ""
+"Appearance › Customize › Yalla theme › Home page: show, hide, order and "
+"write each section."
+msgstr ""
+"Görünüm › Özelleştir › Yalla teması › Ana sayfa: her bölümü gösterin, "
+"gizleyin, sıralayın ve yazın."
+
+#: inc/starter.php:234
+msgid "Your posts appear here. Write them in Posts › Add New."
+msgstr ""
+"Yazılarınız burada görünür. Onları Yazılar › Yeni ekle bölümünden yazın."
+
+#: inc/starter.php:235
+msgid ""
+"Edit the page: the story, values and call to action are blocks you can "
+"change."
+msgstr ""
+"Sayfayı düzenleyin: hikâye, değerler ve harekete geçirme alanı "
+"değiştirebileceğiniz bloklardır."
+
+#: inc/starter.php:236
+msgid ""
+"Phone, WhatsApp, email, address, map and hours: Appearance › Customize › "
+"Yalla theme › Contact."
+msgstr ""
+"Telefon, WhatsApp, e-posta, adres, harita ve çalışma saatleri: Görünüm › "
+"Özelleştir › Yalla teması › İletişim."
+
+#: inc/starter.php:237
+msgid ""
+"Edit the page: each Heading (H2) is a topic, each Details block is a "
+"question."
+msgstr ""
+"Sayfayı düzenleyin: her Başlık (H2) bir konu, her Ayrıntılar bloğu bir "
+"sorudur."
+
+#: inc/starter.php:238
+msgid ""
+"Filled in by itself from your instructors in Yalla LMS. Photo and bio: Users "
+"› Profile."
+msgstr ""
+"Yalla LMS’teki eğitmenlerinizden kendiliğinden dolar. Fotoğraf ve biyografi: "
+"Kullanıcılar › Profil."
+
+#: inc/starter.php:239
+msgid ""
+"Filled in by itself: lessons marked as free preview in the course builder."
+msgstr ""
+"Kendiliğinden dolar: kurs oluşturucuda ücretsiz önizleme olarak işaretlenen "
+"dersler."
+
+#: inc/starter.php:240
+msgid ""
+"Edit the page and write your own text. Each Heading (H2) becomes a link in "
+"“On this page”."
+msgstr ""
+"Sayfayı düzenleyin ve kendi metninizi yazın. Her Başlık (H2), “Bu sayfada” "
+"bölümünde bir bağlantı olur."
+
+#: inc/starter.php:241 inc/starter.php:242
+msgid "Edit the page and write your own text."
+msgstr "Sayfayı düzenleyin ve kendi metninizi yazın."
+
+#: inc/starter.php:249
+msgid ""
+"Creates the pages the theme uses, with starter text, plus the main, footer "
+"and legal menus, and sets Home as the front page. Pages you already have are "
+"kept as they are."
+msgstr ""
+"Temanın kullandığı sayfaları başlangıç metniyle, ana menü, alt bilgi ve "
+"yasal menülerle birlikte oluşturur ve Ana sayfa’yı ön sayfa yapar. Mevcut "
+"sayfalarınız olduğu gibi kalır."
+
+#. translators: %d: pages
+#: inc/starter.php:251
+#, php-format
+msgid "%d page created. Menus and the home page are set."
+msgid_plural "%d pages created. Menus and the home page are set."
+msgstr[0] "%d sayfa oluşturuldu. Menüler ve ana sayfa ayarlandı."
+msgstr[1] "%d sayfa oluşturuldu. Menüler ve ana sayfa ayarlandı."
+
+#: inc/starter.php:256
+msgid "Create pages and menus"
+msgstr "Sayfaları ve menüleri oluştur"
+
+#: inc/starter.php:259
+msgid "Import demo courses too"
+msgstr "Demo kursları da içe aktar"
+
+#: inc/starter.php:259
+msgid ""
+"Yalla LMS can add sample courses, exams, instructors, a learning path and "
+"journal posts along with these pages, and remove them all again before you "
+"go live."
+msgstr ""
+"Yalla LMS bu sayfalarla birlikte örnek kurslar, sınavlar, eğitmenler, bir "
+"öğrenme yolu ve blog yazıları ekleyebilir ve yayına almadan önce hepsini "
+"yeniden kaldırabilir."
+
+#: inc/starter.php:262 search.php:147
+msgid "Page"
+msgstr "Sayfa"
+
+#: inc/starter.php:262
+msgid "Status"
+msgstr "Durum"
+
+#: inc/starter.php:262
+msgid "How to change it"
+msgstr "Nasıl değiştirilir"
+
+#: inc/starter.php:272
+msgid "View"
+msgstr "Görüntüle"
+
+#: inc/starter.php:272
+msgid "Edit"
+msgstr "Düzenle"
+
+#: inc/starter.php:274
+msgid "Not created yet"
+msgstr "Henüz oluşturulmadı"
+
+#: inc/starter.php:282
+msgid ""
+"Menus: Appearance › Menus. Colours, fonts and the Academy or Noir style: "
+"Appearance › Customize › Yalla theme. Courses, exams and students are in "
+"Yalla Admin."
+msgstr ""
+"Menüler: Görünüm › Menüler. Renkler, yazı tipleri ve Academy ya da Noir "
+"stili: Görünüm › Özelleştir › Yalla teması. Kurslar, sınavlar ve öğrenciler "
+"Yalla Admin’de."
 
 #. translators: 1: number of results 2: search terms
 #: inc/template-tags.php:210 search.php:91 searchform.php:22
@@ -1339,22 +1578,6 @@ msgstr "5 üzerinden %s puan"
 #: inc/template-tags.php:416
 msgid "Your comment is waiting for approval."
 msgstr "Yorumunuz onay bekliyor."
-
-#: inc/template-tags.php:494
-msgid "Student dashboard"
-msgstr "Öğrenci paneli"
-
-#: inc/template-tags.php:502
-msgid "Learn"
-msgstr "Öğren"
-
-#: inc/template-tags.php:508
-msgid "Academy"
-msgstr "Akademi"
-
-#: inc/template-tags.php:514
-msgid "Support"
-msgstr "Destek"
 
 #: inc/template-tags.php:559
 msgid "Get the app"
@@ -1433,11 +1656,6 @@ msgstr "Bize ulaşın"
 #: page-templates/about.php:61
 msgid "About us"
 msgstr "Hakkımızda"
-
-#: page-templates/contact.php:27 page-templates/faq.php:77
-#: template-parts/quick-links.php:24
-msgid "Contact us"
-msgstr "Bize ulaşın"
 
 #: page-templates/contact.php:28
 msgid "We’re here to {help.}"
@@ -1557,8 +1775,8 @@ msgstr "Kart yok, deneme süresi yok — sadece izleyin"
 
 #: page-templates/free-lessons.php:67
 msgid ""
-"Full lessons from our courses, open to everyone. Watch, follow along and see"
-" how each instructor teaches before you enrol."
+"Full lessons from our courses, open to everyone. Watch, follow along and see "
+"how each instructor teaches before you enrol."
 msgstr ""
 "Kurslarımızdan herkese açık tam dersler. Kaydolmadan önce izleyin, birlikte "
 "uygulayın ve her eğitmenin nasıl ders verdiğini görün."
@@ -1632,10 +1850,6 @@ msgstr "Son güncelleme: %s"
 msgid "%d min read"
 msgstr "%d dk okuma"
 
-#: page-templates/legal.php:41
-msgid "Legal"
-msgstr "Yasal"
-
 #: page-templates/legal.php:53 template-parts/course/body.php:55
 msgid "On this page"
 msgstr "Bu sayfada"
@@ -1699,10 +1913,6 @@ msgstr[1] "%d sonuç"
 #: search.php:144
 msgid "Articles and pages"
 msgstr "Yazılar ve sayfalar"
-
-#: search.php:147
-msgid "Page"
-msgstr "Sayfa"
 
 #: search.php:156
 msgid "Open the shop"
@@ -1801,8 +2011,8 @@ msgstr "Final sınavı ve sertifika"
 msgid ""
 "Pass the final exam to earn a certificate with a public verification link."
 msgstr ""
-"Herkese açık doğrulama bağlantılı bir sertifika kazanmak için final sınavını"
-" geçin."
+"Herkese açık doğrulama bağlantılı bir sertifika kazanmak için final sınavını "
+"geçin."
 
 #: single-yalla_path.php:121
 msgid "Included"
@@ -2332,8 +2542,8 @@ msgstr "Teşekkürler. {Siparişiniz alındı.}"
 
 #: template-parts/head/thanks.php:36
 msgid ""
-"The bank or payment provider declined it. You can try again with the same or"
-" another method."
+"The bank or payment provider declined it. You can try again with the same or "
+"another method."
 msgstr ""
 "Banka veya ödeme sağlayıcısı işlemi reddetti. Aynı veya başka bir yöntemle "
 "tekrar deneyebilirsiniz."
@@ -2417,8 +2627,7 @@ msgid "Real projects, real feedback"
 msgstr "Gerçek projeler, gerçek geri bildirim"
 
 #: template-parts/home/why.php:43
-msgid ""
-"Every course ends with something you make, reviewed by your instructor."
+msgid "Every course ends with something you make, reviewed by your instructor."
 msgstr "Her kurs, eğitmeninizin incelediği, sizin yaptığınız bir işle biter."
 
 #: template-parts/home/why.php:46
