@@ -5,13 +5,11 @@ import { describe, expect, it } from "vitest";
 import { newApp } from "@/lib/app/setup";
 import type { App } from "@/lib/data/types";
 import { yallaLmsCode, yallaLmsTemplatePhotosAccess } from "@/lib/license/service";
-import { TEMPLATE_PHOTOS_DIR, templatePhotosManifest, templatePhotosSlug, templatePhotosZip } from "@/lib/license/template-photos";
+import { TEMPLATE_PHOTOS, TEMPLATE_PHOTOS_PATH, templatePhotosEntry, templatePhotosSlug, templatePhotosUrl } from "@/lib/license/template-photos";
 import type { Plan } from "@/lib/plans";
 import { NOW, setupClient } from "./helpers";
 
 /** GET /plugin/yalla-lms/template-photos/{slug}.zip: Yalla LMS's starter-template photos, for licensed sites only. */
-
-const DIR = path.join(process.cwd(), TEMPLATE_PHOTOS_DIR);
 
 async function site(plan: Plan) {
   const setup = await setupClient({ plan });
@@ -28,21 +26,21 @@ describe("template photos: the zips", () => {
     for (const bad of ["business", "Business.zip", "../x.zip", "a b.zip", ".zip", "x.zip.zip"]) expect(templatePhotosSlug(bad)).toBeNull();
   });
 
-  it("has every zip the manifest lists, with the sha256 the plugin checks", async () => {
-    const manifest = await templatePhotosManifest(DIR);
-    expect(manifest.map((e) => e.slug).sort()).toEqual(["business", "code", "exams", "languages", "photo"]);
+  it("has every zip the manifest lists in public/, named by its sha256, the one the plugin checks", async () => {
+    expect(TEMPLATE_PHOTOS.map((e) => e.slug).sort()).toEqual(["business", "code", "exams", "languages", "photo"]);
     const shipped = await readFile(path.join(process.cwd(), "../../lms-plugin/includes/demo/templates/photos-manifest.php"), "utf8");
-    for (const entry of manifest) {
-      const data = await readFile(path.join(DIR, entry.file));
+    for (const entry of TEMPLATE_PHOTOS) {
+      const data = await readFile(path.join(process.cwd(), "public", TEMPLATE_PHOTOS_PATH, `${entry.sha256}.zip`));
       expect(createHash("sha256").update(data).digest("hex")).toBe(entry.sha256);
       expect(data.length).toBe(entry.size);
       expect(shipped).toContain(entry.sha256);
     }
   });
 
-  it("gives nothing for an unknown slug", async () => {
-    expect(await templatePhotosZip("nope", DIR)).toBeNull();
-    expect((await templatePhotosZip("business", DIR))?.entry.file).toBe("yalla-lms-template-photos-business.zip");
+  it("knows no unknown slug, and points a known one at its static file", () => {
+    expect(templatePhotosEntry("nope")).toBeNull();
+    const entry = templatePhotosEntry("business")!;
+    expect(templatePhotosUrl(entry, "https://yallapp.com.tr/")).toBe(`https://yallapp.com.tr/yalla-lms-files/template-photos/${entry.sha256}.zip`);
   });
 });
 

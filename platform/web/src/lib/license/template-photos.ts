@@ -1,15 +1,15 @@
-import "server-only";
-import { readFile } from "node:fs/promises";
-import path from "node:path";
+import manifest from "./template-photos-manifest.json";
 
 /**
  * Yalla LMS's starter-template photos: one zip per template, built by
- * lms-plugin/bin/build-template-photos.sh and kept in
- * platform/web/yalla-lms-template-photos/ with its manifest.json. They are
- * served only to sites with an active Yalla LMS licence, so they live outside
- * public/ (next.config.ts traces them into the server bundle).
+ * lms-plugin/bin/build-template-photos.sh. The zips are static files in
+ * public/yalla-lms-files/template-photos/, named by their sha256, so the
+ * server function carries none of their bytes; the licence-gated route
+ * (GET /api/v1/plugin/yalla-lms/template-photos/{slug}.zip) redirects to one.
+ * The hashes are only handed out inside the licensed plugin, and the photos
+ * are CC0.
  */
-export const TEMPLATE_PHOTOS_DIR = "yalla-lms-template-photos";
+export const TEMPLATE_PHOTOS_PATH = "/yalla-lms-files/template-photos";
 
 export interface TemplatePhotosEntry {
   slug: string;
@@ -20,6 +20,10 @@ export interface TemplatePhotosEntry {
 }
 
 const SLUG = /^[a-z0-9-]{1,40}$/;
+const SHA256 = /^[0-9a-f]{64}$/;
+
+/** The manifest build-template-photos.sh wrote (kept beside this file). */
+export const TEMPLATE_PHOTOS: readonly TemplatePhotosEntry[] = (manifest as TemplatePhotosEntry[]).filter((e) => SLUG.test(e.slug) && SHA256.test(e.sha256));
 
 /** The slug in a request's last path part ("business.zip"), or null when it isn't one. */
 export function templatePhotosSlug(part: string): string | null {
@@ -27,19 +31,12 @@ export function templatePhotosSlug(part: string): string | null {
   return match && SLUG.test(match[1]!) ? match[1]! : null;
 }
 
-/** The manifest, read from the given folder (tests pass their own). */
-export async function templatePhotosManifest(dir = path.join(process.cwd(), TEMPLATE_PHOTOS_DIR)): Promise<TemplatePhotosEntry[]> {
-  const raw = JSON.parse(await readFile(path.join(dir, "manifest.json"), "utf8")) as unknown;
-  if (!Array.isArray(raw)) return [];
-  return raw.filter(
-    (e): e is TemplatePhotosEntry =>
-      !!e && typeof e === "object" && typeof e.slug === "string" && SLUG.test(e.slug) && typeof e.file === "string" && /^yalla-lms-template-photos-[a-z0-9-]+\.zip$/.test(e.file),
-  );
+/** A template's manifest entry, or null for an unknown slug. */
+export function templatePhotosEntry(slug: string): TemplatePhotosEntry | null {
+  return TEMPLATE_PHOTOS.find((e) => e.slug === slug) ?? null;
 }
 
-/** A template's zip and its manifest entry, or null for an unknown slug. */
-export async function templatePhotosZip(slug: string, dir = path.join(process.cwd(), TEMPLATE_PHOTOS_DIR)): Promise<{ entry: TemplatePhotosEntry; data: Buffer } | null> {
-  const entry = (await templatePhotosManifest(dir)).find((e) => e.slug === slug);
-  if (!entry) return null;
-  return { entry, data: await readFile(path.join(dir, entry.file)) };
+/** Where a template's zip is served, on the given site. */
+export function templatePhotosUrl(entry: TemplatePhotosEntry, baseUrl: string): string {
+  return `${baseUrl.replace(/\/+$/, "")}${TEMPLATE_PHOTOS_PATH}/${entry.sha256}.zip`;
 }
