@@ -10,6 +10,7 @@ use PHPUnit\Framework\TestCase;
 use YallaLMS\Seo\Analytics;
 use YallaLMS\Seo\Auto;
 use YallaLMS\Seo\Head;
+use YallaLMS\Seo\Index_Now;
 use YallaLMS\Seo\Meta;
 use YallaLMS\Seo\Redirects;
 use YallaLMS\Seo\Robots;
@@ -169,6 +170,17 @@ final class SeoTest extends TestCase {
 		$this->assertSame( 'http://example.com', Redirects::carry( 'http://example.com', '.evil.example/' ) );
 		$this->assertSame( 'example', Redirects::carry( 'example', '.evil.example/' ) );
 		$this->assertSame( '//', Redirects::carry( '//', 'evil.example/' ) );
+	}
+
+	public function test_baidu_push_is_https_only() {
+		$url = Index_Now::baidu_url( ' Abc12345token ' );
+		$this->assertStringStartsWith( 'https://data.zz.baidu.com/urls?site=', $url );
+		$this->assertStringEndsWith( '&token=Abc12345token', $url );
+		$this->assertStringNotContainsString( 'http://', $url );
+		// No push (and nothing sent) without a token in Baidu's format.
+		$this->assertSame( '', Index_Now::baidu_url( '' ) );
+		$this->assertSame( '', Index_Now::baidu_url( 'short' ) );
+		$this->assertSame( '', Index_Now::baidu_url( 'abc12345&x=1' ) );
 	}
 
 	public function test_robots_blocking_everything() {

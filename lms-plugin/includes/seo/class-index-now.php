@@ -42,6 +42,20 @@ final class Index_Now {
 		return self::key();
 	}
 
+	/**
+	 * Baidu's push address for a token, always over HTTPS; '' when the token is not one.
+	 *
+	 * @param string $token Baidu token (Settings › Yalla SEO).
+	 * @return string
+	 */
+	public static function baidu_url( $token ) {
+		$token = trim( (string) $token );
+		if ( ! preg_match( '/^[A-Za-z0-9]{8,64}$/', $token ) ) {
+			return '';
+		}
+		return 'https://data.zz.baidu.com/urls?site=' . rawurlencode( home_url() ) . '&token=' . rawurlencode( $token );
+	}
+
 	/** Serves /{key}.txt. */
 	public function key_file() {
 		$key = (string) get_option( Seo::KEY );
@@ -121,19 +135,17 @@ final class Index_Now {
 				self::log( sprintf( __( '%d more addresses', 'yalla-lms' ), count( $urls ) - 20 ), 'IndexNow', $code );
 			}
 		}
-		$token = trim( (string) Seo::opt( 'baidu_token' ) );
-		if ( preg_match( '/^[A-Za-z0-9]{8,64}$/', $token ) ) {
-			$query = 'data.zz.baidu.com/urls?site=' . rawurlencode( home_url() ) . '&token=' . rawurlencode( $token );
-			$args  = array(
-				'timeout' => 8,
-				'headers' => array( 'Content-Type' => 'text/plain' ),
-				'body'    => implode( "\n", array_slice( $urls, 0, 2000 ) ),
+		$baidu = self::baidu_url( (string) Seo::opt( 'baidu_token' ) );
+		if ( '' !== $baidu ) {
+			// HTTPS only: a connection that fails is logged as failed, and the token is never sent in clear.
+			$resp         = wp_remote_post(
+				$baidu,
+				array(
+					'timeout' => 8,
+					'headers' => array( 'Content-Type' => 'text/plain' ),
+					'body'    => implode( "\n", array_slice( $urls, 0, 2000 ) ),
+				)
 			);
-			// HTTPS keeps the token private. Baidu documents the plain address, so it is used only when HTTPS cannot connect at all.
-			$resp = wp_remote_post( 'https://' . $query, $args );
-			if ( is_wp_error( $resp ) ) {
-				$resp = wp_remote_post( 'http://' . $query, $args );
-			}
 			$code         = is_wp_error( $resp ) ? $resp->get_error_message() : (string) wp_remote_retrieve_response_code( $resp );
 			$out['Baidu'] = $code;
 			/* translators: %d: number of addresses */
