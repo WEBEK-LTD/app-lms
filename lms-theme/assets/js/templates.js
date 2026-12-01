@@ -118,9 +118,12 @@
 			frame.hidden = false;
 			note.hidden = false;
 			txt( note, cfg.i18n.liveNote );
-			if ( frame.getAttribute( 'data-src' ) !== t.live[ lang ] ) {
-				frame.setAttribute( 'data-src', t.live[ lang ] );
-				frame.src = t.live[ lang ];
+			// Only this site's own preview address goes into the frame.
+			var live = null;
+			try { live = new URL( String( t.live[ 'ar' === lang ? 'ar' : 'en' ] || '' ), window.location.href ); } catch ( e ) { live = null; }
+			if ( live && live.origin === window.location.origin && /^https?:$/.test( live.protocol ) && frame.getAttribute( 'data-src' ) !== live.href ) {
+				frame.setAttribute( 'data-src', live.href );
+				frame.src = live.href; // dom-sink-ok: parsed URL, same origin only
 			}
 			return;
 		}
@@ -148,7 +151,7 @@
 	} );
 	pv.querySelectorAll( '[data-lang]' ).forEach( function ( b ) {
 		b.addEventListener( 'click', function () {
-			lang = b.getAttribute( 'data-lang' );
+			lang = 'ar' === b.getAttribute( 'data-lang' ) ? 'ar' : 'en';
 			showPreview();
 		} );
 	} );

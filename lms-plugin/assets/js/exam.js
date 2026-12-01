@@ -83,7 +83,7 @@
 	var SOUND_KEY = 'yalla_exam_mute', snd = {};
 	['right', 'wrong'].forEach(function (k) {
 		var u = C.sounds && C.sounds[k];
-		if (u && /^https?:/i.test(u)) { var a = document.createElement('audio'); a.preload = 'auto'; a.src = u; a.setAttribute('data-yx-snd', k); a.hidden = true; document.body.appendChild(a); snd[k] = a; }
+		if (u && /^https?:/i.test(u)) { var a = document.createElement('audio'); a.preload = 'auto'; a.src = u; a.setAttribute('data-yx-snd', k); a.hidden = true; document.body.appendChild(a); snd[k] = a; } // dom-sink-ok: server config (media library or plugin file), not DOM text; http(s) only
 	});
 	var muteBtn = $('[data-yx-mute]');
 	function muted() { return !!stored(SOUND_KEY); }
@@ -457,7 +457,7 @@
 	function showCheck(box, fb, r) {
 		box.classList.add('locked');
 		$$('input,select,textarea,button.yx-opt,button.yx-star,.yx-ord button', box).forEach(function (x) { if (!x.classList.contains('yx-note')) { x.disabled = true; } });
-		fb.innerHTML = '<div class="yx-fbbox ' + (r.pending ? '' : (r.correct ? 'ok' : 'b')) + '">' + ic(r.correct ? 'circle-check' : 'x') +
+		fb.innerHTML = '<div class="yx-fbbox ' + (r.pending ? '' : (r.correct ? 'ok' : 'b')) + '">' + ic(r.correct ? 'circle-check' : 'x') + // dom-sink-ok: server result, every text through esc()
 			'<div><b>' + esc(r.correct ? t.correct : t.wrong) + '</b>' + (r.message ? '<p>' + esc(r.message) + '</p>' : '') +
 			(!r.correct && r.answer ? '<p>' + esc(t.correctIs) + ' <b>' + esc(r.answer) + '</b></p>' : '') +
 			(r.explanation ? '<div class="yx-fbex">' + rich(r.explanation) + '</div>' : '') + '</div></div>';

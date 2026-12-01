@@ -759,7 +759,7 @@
         var qs = 'questions?per_page=60&s=' + encodeURIComponent(st.s) + '&category=' + st.cat + '&type=' + encodeURIComponent(st.type) + (used.length ? '&exclude=' + used.join(',') : '');
         api('GET', qs).then(function (d) {
           st.rows = d.items || [];
-          list.innerHTML = st.rows.length ? st.rows.map(function (r) {
+          list.innerHTML = st.rows.length ? st.rows.map(function (r) { // dom-sink-ok: every value is passed through esc()
             return '<label class="ye-bk-row"><input type="checkbox" data-pick="' + esc(r.id) + '"' + (st.picked[r.id] ? ' checked' : '') + '><span class="t"><b>' + esc(txt(r.title) || __('Untitled question', 'yalla-lms')) + '</b><span>' + esc([r.label, catPath(r.category_id) || __('No category', 'yalla-lms'), sprintf(/* translators: %s: points */ __('%s pts', 'yalla-lms'), fmt(r.points))].join(' · ')) + '</span></span>' + (r.status === 'draft' ? '<span class="yl-tag">' + esc(__('Draft', 'yalla-lms')) + '</span>' : '') + '</label>';
           }).join('') + (d.total > st.rows.length ? '<div class="yb-mut sm ye-bk-more">' + esc(sprintf(/* translators: 1: shown 2: total */ __('Showing %1$d of %2$d. Search to narrow it down.', 'yalla-lms'), st.rows.length, d.total)) + '</div>' : '') : '<div class="ye-empty sm"><b>' + esc(__('Nothing found', 'yalla-lms')) + '</b><span>' + esc(__('Questions already in this exam aren’t listed.', 'yalla-lms')) + '</span></div>';
         }).catch(function (e) { list.innerHTML = '<div class="ye-empty sm"><b>' + esc((e && e.message) || __('The bank couldn’t load.', 'yalla-lms')) + '</b></div>'; });
@@ -1150,7 +1150,7 @@
       }
     });
 
-    function go2(u) { var s = sameSite(u); if (s) window.location.href = s; }
+    function go2(u) { var s = sameSite(u); if (s) window.location.href = s; } // dom-sink-ok: sameSite() returns same-origin http(s) only
 
     document.addEventListener('keydown', function (e) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') { e.preventDefault(); if (!document.querySelector('.ye-modal')) save(); }

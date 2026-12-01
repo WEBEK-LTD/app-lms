@@ -435,7 +435,7 @@
 
   function pop(anchor, html) {
     closePop();
-    var p = document.createElement('div'); p.className = 'yb-pop yb-pop-float'; p.innerHTML = html;
+    var p = document.createElement('div'); p.className = 'yb-pop yb-pop-float'; p.innerHTML = html; // dom-sink-ok: every caller builds html with esc()
     host.appendChild(p);
     var r = anchor.getBoundingClientRect(), hr = host.getBoundingClientRect();
     p.style.top = (r.bottom - hr.top + host.scrollTop + 6) + 'px';
@@ -568,7 +568,7 @@
     var u = examUrl(id);
     if (!u) return;
     if (S.dirty && !window.confirm(__('Leave without saving your changes?', 'yalla-lms'))) return;
-    S.dirty = false; window.location.href = u;
+    S.dirty = false; window.location.href = u; // dom-sink-ok: u is examUrl(): a URL object's href on this admin page
   }
 
   /* Exam dialog: a new exam, or one that already exists. */

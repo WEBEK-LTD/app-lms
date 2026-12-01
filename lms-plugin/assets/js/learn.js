@@ -126,7 +126,7 @@
         L.querySelectorAll('[data-done]').forEach(function (x) { x.textContent = d.done; });
         L.querySelectorAll('[data-bar]').forEach(function (x) { x.style.width = Math.round(d.done * 100 / Math.max(1, d.total)) + '%'; });
         var ring = L.querySelector('[data-ring]'); if (ring) { var p = Math.floor(d.done * 100 / Math.max(1, d.total)); ring.style.setProperty('--p', p); ring.querySelector('[data-pct]').textContent = p + '%'; }
-        var li = L.querySelector('.yl-ltopic li.on'); if (li) { li.classList.add('done'); li.querySelector('.st').innerHTML = '<svg width="14" height="14" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"/></svg>'; 
+        var li = L.querySelector('.yl-ltopic li.on'); if (li) { li.classList.add('done'); li.querySelector('.st').innerHTML = '<svg width="14" height="14" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"/></svg>';  // dom-sink-ok: static markup
         // The topic's own count and the "items left" line follow the lesson just finished.
         var tp = li && li.closest('.yl-ltopic');
         if (tp) {
@@ -185,7 +185,7 @@
       var fd = new FormData(); fd.append('file', file); fd.append('id', aid);
       fetch(base + 'assign/upload', { method: 'POST', credentials: 'same-origin', headers: { 'X-WP-Nonce': C.nonce }, body: fd })
         .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw d; return d; }); })
-        .then(function (d) { li.className = ''; li.setAttribute('data-id', d.id); li.innerHTML = '<span></span><button type="button" data-yl-rm>×</button>'; li.querySelector('[data-yl-rm]').setAttribute('aria-label', T.remove || 'Remove'); li.querySelector('span').textContent = d.name; ssay(''); })
+        .then(function (d) { li.className = ''; li.setAttribute('data-id', d.id); li.innerHTML = '<span></span><button type="button" data-yl-rm>×</button>'; li.querySelector('[data-yl-rm]').setAttribute('aria-label', T.remove || 'Remove'); li.querySelector('span').textContent = d.name; ssay(''); }) // dom-sink-ok: static markup; the name is set with textContent
         .catch(function (d) { li.remove(); ssay((d && d.message) || T.network); });
     }
     if (drop) {

@@ -235,7 +235,7 @@
     var vol = $('.yl-pl-vol'), mute = $('[data-a=mute]');
     mute.addEventListener('click', function () { v.muted = !v.muted; });
     vol.addEventListener('input', function () { v.volume = +vol.value; v.muted = v.volume === 0; });
-    v.addEventListener('volumechange', function () { mute.innerHTML = icon(v.muted || v.volume === 0 ? 'volume-x' : 'volume-2'); });
+    v.addEventListener('volumechange', function () { mute.innerHTML = icon(v.muted || v.volume === 0 ? 'volume-x' : 'volume-2'); }); // dom-sink-ok: fixed icon names
     $('[data-a=fs]').addEventListener('click', function () { fullscreen(box); });
     document.addEventListener('fullscreenchange', function () { var f = document.fullscreenElement === box; $('[data-a=fs]').innerHTML = icon(f ? 'minimize' : 'maximize'); });
 
@@ -283,7 +283,7 @@
       var safe;
       try { safe = new URL(String(src), window.location.href); } catch (e) { return; }
       if (safe.protocol !== 'https:' && safe.protocol !== 'http:') return;
-      f.src = safe.href;
+      f.src = safe.href; // dom-sink-ok: parsed URL, http(s) only (video hosts are other origins)
       f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
       f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
       f.setAttribute('title', 'Video');
