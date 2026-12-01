@@ -82,7 +82,7 @@ final class Live {
 	}
 
 	public function link( $link, $post ) {
-		if ( self::TYPE !== $post->post_type ) {
+		if ( self::TYPE !== $post->post_type || ! Post_Types::pretty_links() ) {
 			return $link;
 		}
 		$course = self::course_of( $post->ID );
@@ -149,13 +149,14 @@ final class Live {
 
 	/** Minutes before the start when students can join (Settings › Zoom & Meet). */
 	public static function window() {
-		$w = (int) yalla_lms()->settings()->get( 'live.join_opens_before_class', Schedule::JOIN_WINDOW );
+		$w = yalla_lms()->settings()->get( 'live.join_opens_before_class', Schedule::JOIN_WINDOW );
+		$w = is_numeric( $w ) ? (int) $w : Schedule::JOIN_WINDOW; // 0 = Join opens at the start.
 		/**
 		 * Minutes before a live class when its "Join" button opens.
 		 *
 		 * @param int $w Minutes.
 		 */
-		return max( 0, (int) apply_filters( 'yalla_lms_live_join_window', $w ? $w : Schedule::JOIN_WINDOW ) );
+		return max( 0, (int) apply_filters( 'yalla_lms_live_join_window', $w ) );
 	}
 
 	/** Where a session stands now. */
@@ -764,8 +765,10 @@ final class Live {
 		if ( ! in_array( $state, array( 'open', 'live' ), true ) ) {
 			$msg = in_array( $state, array( 'ended', 'recording' ), true )
 				? __( 'This class has ended.', 'yalla-lms' )
-				/* translators: %d: minutes */
-				: sprintf( _n( 'You can join %d minute before the start.', 'You can join %d minutes before the start.', self::window(), 'yalla-lms' ), self::window() );
+				: ( self::window()
+					/* translators: %d: minutes */
+					? sprintf( _n( 'You can join %d minute before the start.', 'You can join %d minutes before the start.', self::window(), 'yalla-lms' ), self::window() )
+					: __( 'You can join when the class starts.', 'yalla-lms' ) );
 			return new WP_Error( 'not_open', $msg, array( 'status' => 403 ) );
 		}
 		if ( '' === $s['join_url'] ) {

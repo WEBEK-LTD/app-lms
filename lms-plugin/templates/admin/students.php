@@ -161,8 +161,8 @@ else :
 		$traced = $tid ? get_userdata( $tid ) : false;
 	}
 	$args = array(
-		'role__not_in' => array( 'administrator', 'yalla_instructor' ),
-		'number'       => 25,
+		'role__not_in' => array( 'administrator', 'editor', 'shop_manager', 'yalla_instructor' ), // Staff are not students.
+		'number'       => Yalla_Admin::per_page(),
 		'paged'        => $paged,
 		'orderby'      => 'registered',
 		'order'        => 'DESC',
@@ -260,7 +260,7 @@ else :
 </table>
 </div>
 	<?php
-		$pages = (int) ceil( $total / 25 );
+		$pages = (int) ceil( $total / Yalla_Admin::per_page() );
 	if ( $pages > 1 ) :
 		?>
 <div class="yl-pager">

@@ -49,13 +49,15 @@ final class Waabek_Client {
 	/** Waabek generates, sends and later verifies the code. Returns otpId. */
 	public function send_otp( $phone, $purpose = 'login' ) {
 		$purpose = in_array( $purpose, array( 'verification', 'login', 'transaction' ), true ) ? $purpose : 'verification';
-		$r       = $this->post(
-			'/otp',
-			array(
-				'phone'   => $phone,
-				'purpose' => $purpose,
-			)
+		$body    = array(
+			'phone'      => $phone,
+			'purpose'    => $purpose,
+			'brand_name' => $this->brand(),
 		);
+		if ( '' !== $this->instance_id() ) {
+			$body['instance_id'] = $this->instance_id();
+		}
+		$r = $this->post( '/otp', $body );
 		if ( is_wp_error( $r ) ) {
 			return $r;
 		}
@@ -95,9 +97,8 @@ final class Waabek_Client {
 			'message' => $text,
 			'code'    => (string) $code,
 		);
-		$inst = (string) $this->settings->get( 'login.sending_number', 'Automatic' );
-		if ( 'Automatic' !== $inst && preg_match( '/^[A-Za-z0-9_-]{3,64}$/', $inst ) ) {
-			$body['instance_id'] = $inst;
+		if ( '' !== $this->instance_id() ) {
+			$body['instance_id'] = $this->instance_id();
 		}
 		$r = $this->post( '/send', $body );
 		return is_wp_error( $r ) ? $r : true;
@@ -105,17 +106,91 @@ final class Waabek_Client {
 
 	/** Plain notification (enrolment, results, reminders). */
 	public function send_message( $phone, $text, array $extra = array() ) {
-		$r = $this->post(
-			'/send',
-			array_merge(
-				array(
-					'to'      => $phone,
-					'message' => $text,
+		$body = array(
+			'to'      => $phone,
+			'message' => $text,
+		);
+		if ( '' !== $this->instance_id() ) {
+			$body['instance_id'] = $this->instance_id();
+		}
+		$r = $this->post( '/send', array_merge( $body, $extra ) );
+		return is_wp_error( $r ) ? $r : true;
+	}
+
+	/**
+	 * The Waabek number chosen in Settings › Login & Registration › Sending Number,
+	 * or '' for the account's default connected number.
+	 *
+	 * @return string
+	 */
+	public function instance_id() {
+		$id = trim( (string) $this->settings->get( 'login.sending_number', '' ) );
+		return preg_match( '/^[A-Za-z0-9_-]{3,64}$/', $id ) && 'Automatic' !== $id ? $id : '';
+	}
+
+	/** The name shown at the top of Waabek's code message: the site's name. */
+	private function brand() {
+		return wp_strip_all_tags( html_entity_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES, 'UTF-8' ) );
+	}
+
+	/**
+	 * The WhatsApp numbers on the Waabek account (GET /instances), cached for
+	 * ten minutes. Each: id, name, phone, status, type, default.
+	 *
+	 * @param bool $refresh Skip the cache.
+	 * @return array|WP_Error
+	 */
+	public function instances( $refresh = false ) {
+		if ( ! $this->is_configured() ) {
+			return new WP_Error( 'not_configured', __( 'Save your Waabek API key first.', 'yalla-lms' ) );
+		}
+		$cache = 'yalla_lms_waabek_numbers_' . substr( md5( $this->key() . $this->base() ), 0, 12 );
+		$list  = $refresh ? false : get_transient( $cache );
+		if ( is_array( $list ) ) {
+			return $list;
+		}
+		$res = wp_remote_get(
+			$this->base() . '/instances',
+			array(
+				'timeout' => 15,
+				'headers' => array(
+					'X-API-Key' => $this->key(),
+					'Accept'    => 'application/json',
 				),
-				$extra
 			)
 		);
-		return is_wp_error( $r ) ? $r : true;
+		if ( is_wp_error( $res ) ) {
+			return new WP_Error( 'unreachable', __( 'The site could not reach waabek.com. Check the server’s internet connection or try again.', 'yalla-lms' ) );
+		}
+		$code = (int) wp_remote_retrieve_response_code( $res );
+		$data = json_decode( (string) wp_remote_retrieve_body( $res ), true );
+		if ( $code < 200 || $code >= 300 || ! is_array( $data ) || ! isset( $data['instances'] ) || ! is_array( $data['instances'] ) ) {
+			$err = is_array( $data ) && isset( $data['code'] ) ? (string) $data['code'] : ( is_array( $data ) && isset( $data['error'] ) ? (string) $data['error'] : 'http_' . $code );
+			return new WP_Error( 'provider_error', self::explain( $code, $err ) );
+		}
+		$list = array();
+		foreach ( $data['instances'] as $i ) {
+			if ( ! is_array( $i ) || empty( $i['id'] ) || ! preg_match( '/^[A-Za-z0-9_-]{3,64}$/', (string) $i['id'] ) ) {
+				continue;
+			}
+			$list[] = array(
+				'id'      => (string) $i['id'],
+				'name'    => isset( $i['display_name'] ) ? sanitize_text_field( (string) $i['display_name'] ) : '',
+				'phone'   => isset( $i['phone_number'] ) ? preg_replace( '/[^0-9+]/', '', (string) $i['phone_number'] ) : '',
+				'status'  => isset( $i['status'] ) ? sanitize_key( (string) $i['status'] ) : '',
+				'type'    => isset( $i['instance_type'] ) ? sanitize_key( (string) $i['instance_type'] ) : '',
+				'default' => ! empty( $i['is_default'] ),
+			);
+		}
+		set_transient( $cache, $list, 10 * MINUTE_IN_SECONDS );
+		return $list;
+	}
+
+	/** Forget the cached number list (after the key changes, or on "Refresh"). */
+	public function forget_instances() {
+		if ( $this->is_configured() ) {
+			delete_transient( 'yalla_lms_waabek_numbers_' . substr( md5( $this->key() . $this->base() ), 0, 12 ) );
+		}
 	}
 
 	private function post( $path, array $body ) {
@@ -182,6 +257,9 @@ final class Waabek_Client {
 		}
 		if ( 'permission_denied' === $error ) {
 			return __( 'The Waabek key is missing the “otp” or “send” permission.', 'yalla-lms' );
+		}
+		if ( 409 === $status || 404 === $status || 'no_instance' === $error ) {
+			return __( 'The chosen WhatsApp number is not connected in Waabek. Reconnect it, or pick another one in Settings › Login & Registration › Sending Number.', 'yalla-lms' );
 		}
 		if ( 429 === $status ) {
 			return __( 'Too many requests to Waabek. The limit resets in a few minutes.', 'yalla-lms' );

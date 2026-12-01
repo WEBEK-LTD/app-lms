@@ -40,6 +40,10 @@ $manual  = array_filter(
 		return $r['manual'] && $r['scored'];
 	}
 );
+$rv      = $fin ? Exams::result_view( $a ) : null;
+$show    = function ( $item ) {
+	return Exam_Admin::detail_on( $item );
+};
 $reasons = array(
 	'timeout'    => __( 'Submitted when time ran out.', 'yalla-lms' ),
 	'violations' => __( 'Submitted after leaving the exam window too many times.', 'yalla-lms' ),
@@ -148,35 +152,63 @@ $reasons = array(
 	else :
 		?>
 		<span class="yl-tag <?php echo 'pending' === $a['status'] ? 'w' : ''; ?>"><?php echo esc_html( $labels[ $a['status'] ] ?? $a['status'] ); ?></span><?php endif; ?>
+	<?php if ( $show( 'score_and_points' ) ) : ?>
 	<b class="big"><?php echo 'graded' === $a['status'] ? esc_html( ( (float) $a['percent'] + 0 ) . '%' ) : '—'; ?></b>
 	<span class="yl-mut"><?php echo $fin ? esc_html( sprintf( /* translators: 1: score 2: max 3: pass mark */ __( '%1$s of %2$s points · pass mark %3$d%%', 'yalla-lms' ), 'graded' === $a['status'] ? (float) $a['score'] + 0 : '—', (float) $a['max_score'] + 0, $s['pass_mark'] ) ) : esc_html__( 'Not finished', 'yalla-lms' ); ?></span>
+	<?php endif; ?>
 	<?php if ( isset( $reasons[ (string) $a['note'] ] ) ) : ?>
 	<div class="yl-alert w" style="margin:14px 0 0"><?php UI::e_icon( 'triangle-alert', 16 ); ?><span><?php echo esc_html( $reasons[ $a['note'] ] ); ?></span></div>
 	<?php endif; ?>
 	<dl class="yl-dl">
+		<?php if ( $show( 'name' ) ) : ?>
 		<dt><?php esc_html_e( 'Student', 'yalla-lms' ); ?></dt><dd><?php echo esc_html( $p['name'] ); ?></dd>
-		<?php if ( $p['email'] ) : ?>
+		<?php endif; ?>
+		<?php if ( $show( 'user_id' ) && $a['user_id'] ) : ?>
+		<dt><?php esc_html_e( 'User ID', 'yalla-lms' ); ?></dt><dd><?php echo (int) $a['user_id']; ?></dd>
+		<?php endif; ?>
+		<?php if ( $show( 'email' ) && $p['email'] ) : ?>
 		<dt><?php esc_html_e( 'Email', 'yalla-lms' ); ?></dt><dd><?php echo esc_html( $p['email'] ); ?></dd>
 		<?php endif; ?>
-		<?php if ( $p['phone'] ) : ?>
-		<dt><?php esc_html_e( 'Phone', 'yalla-lms' ); ?></dt><dd><?php echo esc_html( $p['phone'] ); ?></dd>
+		<?php if ( $show( 'phone' ) && $p['phone'] ) : ?>
+		<dt><?php esc_html_e( 'Phone', 'yalla-lms' ); ?></dt><dd dir="ltr"><?php echo esc_html( $p['phone'] ); ?></dd>
 		<?php endif; ?>
 		<dt><?php esc_html_e( 'Attempt', 'yalla-lms' ); ?></dt><dd><?php echo (int) $a['attempt']; ?><?php echo $s['max_attempts'] ? esc_html( ' / ' . $s['max_attempts'] ) : ''; ?></dd>
 		<?php if ( $a['course_id'] ) : ?>
 		<dt><?php esc_html_e( 'Course', 'yalla-lms' ); ?></dt><dd><?php echo esc_html( get_the_title( $a['course_id'] ) ); ?></dd>
 		<?php endif; ?>
+		<?php if ( $show( 'start_date' ) ) : ?>
 		<dt><?php esc_html_e( 'Started', 'yalla-lms' ); ?></dt><dd><?php echo esc_html( Exam_Admin::when( $a['started_at'], $fmt ) ); ?></dd>
-		<?php if ( $a['finished_at'] ) : ?>
+			<?php if ( $a['finished_at'] ) : ?>
 		<dt><?php esc_html_e( 'Finished', 'yalla-lms' ); ?></dt><dd><?php echo esc_html( Exam_Admin::when( $a['finished_at'], $fmt ) ); ?></dd>
+			<?php endif; ?>
 		<?php endif; ?>
+		<?php if ( $show( 'duration' ) ) : ?>
 		<dt><?php esc_html_e( 'Time taken', 'yalla-lms' ); ?></dt><dd><?php echo esc_html( Exam_Admin::duration( $a['time_spent'] ) ); ?></dd>
+		<?php endif; ?>
 		<dt><?php esc_html_e( 'Window leaves', 'yalla-lms' ); ?></dt><dd><?php echo (int) $a['violations']; ?></dd>
-		<?php if ( current_user_can( 'manage_yalla_lms' ) && ! empty( $a['ip'] ) ) : ?>
+		<?php if ( $show( 'user_ip' ) && current_user_can( 'manage_yalla_lms' ) && ! empty( $a['ip'] ) ) : ?>
 		<dt><?php esc_html_e( 'IP address', 'yalla-lms' ); ?></dt><dd><code><?php echo esc_html( $a['ip'] ); ?></code></dd>
 		<?php endif; ?>
+		<?php if ( $show( 'keywords' ) && $rv && $rv['keywords'] ) : ?>
+		<dt><?php esc_html_e( 'Keywords', 'yalla-lms' ); ?></dt><dd><?php echo esc_html( Exam_Admin::keyword_text( $a ) ); ?></dd>
+		<?php endif; ?>
+		<?php
+		$yalla_cert = $show( 'certificate' ) ? Exams::certificate_of( $a ) : null;
+		if ( $yalla_cert ) :
+			?>
+		<dt><?php esc_html_e( 'Certificate', 'yalla-lms' ); ?></dt><dd><a href="<?php echo esc_url( \YallaLMS\Courses\Certificates::url( $yalla_cert['code'] ) ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $yalla_cert['code'] ); ?></a></dd>
+		<?php endif; ?>
 	</dl>
+	<?php if ( $show( 'results_by_category' ) && $rv && count( $rv['categories'] ) > 1 ) : ?>
+	<div class="yr-cats">
+		<b><?php esc_html_e( 'Results by category', 'yalla-lms' ); ?></b>
+		<?php foreach ( $rv['categories'] as $yalla_c ) : ?>
+		<div class="yr-cat"><span><?php echo esc_html( $yalla_c['name'] ); ?></span><em><?php echo esc_html( ( $yalla_c['score'] + 0 ) . ' / ' . ( $yalla_c['max'] + 0 ) . ' · ' . $yalla_c['percent'] . '%' ); ?></em><i style="--w:<?php echo (int) $yalla_c['percent']; ?>%"></i></div>
+		<?php endforeach; ?>
 	</div>
-	<?php if ( $can && ! isset( $reasons[ (string) $a['note'] ] ) ) : ?>
+	<?php endif; ?>
+	</div>
+	<?php if ( $show( 'admin_note' ) && $can && ! isset( $reasons[ (string) $a['note'] ] ) ) : ?>
 	<div class="yl-tile yl-card">
 	<label class="yl-lab2" for="yr-note"><?php esc_html_e( 'Note on this attempt', 'yalla-lms' ); ?></label>
 	<textarea id="yr-note" class="yl-field" name="note" rows="3" placeholder="<?php esc_attr_e( 'Only staff see this.', 'yalla-lms' ); ?>"<?php echo $write ? '' : ' disabled'; ?>><?php echo esc_textarea( (string) $a['note'] ); ?></textarea>

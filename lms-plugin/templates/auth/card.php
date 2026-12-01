@@ -17,8 +17,21 @@ $email   = $m['email_password'] || $m['email_code'];
 $phone   = $m['phone_password'] || $m['phone_code'];
 $fields  = (array) $config['fields'];
 $req     = (array) $config['required'];
-$terms   = get_privacy_policy_url();
+$privacy = get_privacy_policy_url();
+$terms   = (int) $settings->get( 'general.terms_and_conditions_page', 0 );
+$terms   = $terms && 'publish' === get_post_status( $terms ) ? get_permalink( $terms ) : '';
 $country = $config['country'];
+$verify  = (array) $config['verify'];
+$yl_ccs  = function ( $name, $id ) use ( $country ) {
+	$def = \YallaLMS\Auth\Phone::default_iso( $country );
+	echo '<span class="cc-wrap"><span class="cc-show" aria-hidden="true" data-cc-show></span><select class="cc" name="' . esc_attr( $name ) . '" id="' . esc_attr( $id ) . '" aria-label="' . esc_attr__( 'Country code', 'yalla-lms' ) . '" autocomplete="tel-country-code">';
+	foreach ( \YallaLMS\Auth\Phone::country_options() as $iso => $c ) {
+		echo '<option value="' . esc_attr( $c[0] ) . '" data-iso="' . esc_attr( $iso ) . '"' . selected( $iso, $def, false ) . '>' . esc_html( $c[0] . '  ' . $c[1] ) . '</option>';
+	}
+	echo '</select></span>';
+};
+$me      = wp_get_current_user();
+$confirm = $me->exists() && yalla_lms()->auth() ? yalla_lms()->auth()->own_target( $me ) : array( '', '' );
 $devices = yalla_lms()->protection() ? yalla_lms()->protection()->devices() : null;
 $notice  = $devices ? $devices->eviction_notice() : '';
 ?>
@@ -53,7 +66,7 @@ $notice  = $devices ? $devices->eviction_notice() : '';
 	</div>
 	<div class="yl-fld" data-show="phone">
 	<label for="yl-phone"><?php esc_html_e( 'Mobile number', 'yalla-lms' ); ?></label>
-	<div class="yl-phone"><input class="cc" name="cc" value="<?php echo esc_attr( $country ); ?>" aria-label="<?php esc_attr_e( 'Country code', 'yalla-lms' ); ?>" inputmode="tel" autocomplete="tel-country-code"><input id="yl-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="10 1234 5678"></div>
+	<div class="yl-phone"><?php $yl_ccs( 'cc', 'yl-cc' ); ?><input id="yl-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="10 1234 5678" dir="ltr"></div>
 	</div>
 	<div class="yl-fld" data-show="password">
 	<label for="yl-pass"><?php esc_html_e( 'Password', 'yalla-lms' ); ?></label>
@@ -68,7 +81,7 @@ $notice  = $devices ? $devices->eviction_notice() : '';
 	<?php
 	if ( $config['registration'] ) :
 		?>
-		<p class="yl-hint" data-show="code"><?php esc_html_e( 'New here? Enter your number or email — if you don’t have an account yet, we’ll create one after the code.', 'yalla-lms' ); ?></p><?php endif; ?>
+		<p class="yl-hint" data-new-hint><?php esc_html_e( 'New here? Enter your number or email — if you don’t have an account yet, we’ll create one after the code.', 'yalla-lms' ); ?></p><?php endif; ?>
 </form>
 
 <!-- Step 2: code -->
@@ -77,12 +90,12 @@ $notice  = $devices ? $devices->eviction_notice() : '';
 	<p class="yl-hint"><span data-sent-label></span> <b data-sent-to></b>. <button type="button" class="yl-link" data-goto="start"><?php esc_html_e( 'Change', 'yalla-lms' ); ?></button></p>
 	<div class="yl-otp" data-otp>
 	<?php
-	for ( $i = 0; $i < 6; $i++ ) :
+	for ( $i = 0; $i < 8; $i++ ) :
 		?>
-		<input inputmode="numeric" autocomplete="<?php echo 0 === $i ? 'one-time-code' : 'off'; ?>" maxlength="<?php echo 0 === $i ? 6 : 1; ?>" aria-label="<?php /* translators: %d digit */ echo esc_attr( sprintf( __( 'Digit %d', 'yalla-lms' ), $i + 1 ) ); ?>"><?php endfor; ?>
+		<input inputmode="numeric" autocomplete="<?php echo 0 === $i ? 'one-time-code' : 'off'; ?>" maxlength="<?php echo 0 === $i ? 8 : 1; ?>"<?php echo $i >= 6 ? ' hidden' : ''; ?> aria-label="<?php /* translators: %d digit */ echo esc_attr( sprintf( __( 'Digit %d', 'yalla-lms' ), $i + 1 ) ); ?>"><?php endfor; ?>
 	</div>
 	<div class="yl-row"><span class="yl-hint" data-timer></span><button type="button" class="yl-link" data-resend hidden><?php esc_html_e( 'Resend code', 'yalla-lms' ); ?></button></div>
-	<button class="yl-primary" type="submit"><?php esc_html_e( 'Verify and sign in', 'yalla-lms' ); ?></button>
+	<button class="yl-primary" type="submit" data-verify-label><?php esc_html_e( 'Verify and sign in', 'yalla-lms' ); ?></button>
 	<div class="yl-fallback" data-fallback hidden>
 	<p><b><?php esc_html_e( 'WhatsApp didn’t deliver.', 'yalla-lms' ); ?></b> <?php esc_html_e( 'We can email the code to', 'yalla-lms' ); ?> <span data-fallback-to></span>.</p>
 	<button type="button" class="yl-secondary" data-email-fallback><?php esc_html_e( 'Email me the code instead', 'yalla-lms' ); ?></button>
@@ -91,31 +104,77 @@ $notice  = $devices ? $devices->eviction_notice() : '';
 
 <!-- Step 3: new account details -->
 <form class="yl-step" data-step="profile" hidden novalidate>
-	<span class="yl-ok"><?php UI::e_icon( 'circle-check', 16 ); ?><span data-verified></span></span>
+	<span class="yl-ok" data-verified-chip><?php UI::e_icon( 'circle-check', 16 ); ?><span data-verified></span></span>
 	<h2 class="yl-h"><?php esc_html_e( 'Welcome! Tell us your name', 'yalla-lms' ); ?></h2>
+	<?php
+	$yl_opt = function ( $label ) use ( $req ) {
+		return in_array( $label, $req, true ) ? '' : ' <span class="yl-opt">' . esc_html__( '(optional)', 'yalla-lms' ) . '</span>';
+	};
+	?>
+	<?php if ( in_array( 'Full name', $fields, true ) || in_array( 'Full name', $req, true ) ) : ?>
 	<div class="yl-two">
 	<div class="yl-fld"><label for="yl-first"><?php esc_html_e( 'First name', 'yalla-lms' ); ?></label><input id="yl-first" name="first_name" autocomplete="given-name" <?php echo in_array( 'Full name', $req, true ) ? 'required' : ''; ?>></div>
 	<div class="yl-fld"><label for="yl-last"><?php esc_html_e( 'Last name', 'yalla-lms' ); ?></label><input id="yl-last" name="last_name" autocomplete="family-name"></div>
 	</div>
-	<?php if ( in_array( 'Email', $fields, true ) ) : ?>
-	<div class="yl-fld" data-profile="email"><label for="yl-pemail"><?php esc_html_e( 'Email address', 'yalla-lms' ); ?><?php echo in_array( 'Email', $req, true ) ? '' : ' <span class="yl-opt">' . esc_html__( '(optional)', 'yalla-lms' ) . '</span>'; ?></label><input id="yl-pemail" name="email" type="email" autocomplete="email"></div>
 	<?php endif; ?>
-	<?php if ( in_array( 'Phone', $fields, true ) ) : ?>
-	<div class="yl-fld" data-profile="phone"><label for="yl-pphone"><?php esc_html_e( 'Mobile number', 'yalla-lms' ); ?></label><input id="yl-pphone" name="phone" type="tel" autocomplete="tel" placeholder="<?php echo esc_attr( $country ); ?> …"></div>
+	<?php if ( in_array( 'Email', $fields, true ) || in_array( 'Email', $req, true ) || in_array( 'email', $verify, true ) ) : ?>
+	<div class="yl-fld" data-profile="email"><label for="yl-pemail"><?php esc_html_e( 'Email address', 'yalla-lms' ); ?><?php echo in_array( 'email', $verify, true ) ? '' : $yl_opt( 'Email' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above. ?></label><input id="yl-pemail" name="email" type="email" autocomplete="email" inputmode="email"></div>
+	<?php endif; ?>
+	<?php if ( in_array( 'Phone', $fields, true ) || in_array( 'Phone', $req, true ) || in_array( 'phone', $verify, true ) ) : ?>
+	<div class="yl-fld" data-profile="phone"><label for="yl-pphone"><?php esc_html_e( 'Mobile number', 'yalla-lms' ); ?><?php echo in_array( 'phone', $verify, true ) ? '' : $yl_opt( 'Phone' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above. ?></label><div class="yl-phone"><?php $yl_ccs( 'pcc', 'yl-pcc' ); ?><input id="yl-pphone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="10 1234 5678" dir="ltr"></div></div>
+	<?php endif; ?>
+	<?php if ( in_array( 'Country', $fields, true ) ) : ?>
+	<div class="yl-fld"><label for="yl-country"><?php esc_html_e( 'Country', 'yalla-lms' ); ?><?php echo $yl_opt( 'Country' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above. ?></label><select id="yl-country" name="country" class="yl-select" autocomplete="country">
+		<option value=""><?php esc_html_e( 'Choose…', 'yalla-lms' ); ?></option>
+		<?php
+		$yl_names = array();
+		foreach ( \YallaLMS\Auth\Phone::country_options() as $yl_iso => $yl_c ) {
+			$yl_names[ $yl_iso ] = $yl_c[1];
+		}
+		foreach ( $yl_names as $yl_iso => $yl_name ) {
+			echo '<option value="' . esc_attr( $yl_iso ) . '"' . selected( $yl_iso, \YallaLMS\Auth\Phone::default_iso( $country ), false ) . '>' . esc_html( $yl_name ) . '</option>';
+		}
+		?>
+	</select></div>
+	<?php endif; ?>
+	<?php if ( in_array( 'City', $fields, true ) ) : ?>
+	<div class="yl-fld"><label for="yl-city"><?php esc_html_e( 'City', 'yalla-lms' ); ?><?php echo $yl_opt( 'City' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above. ?></label><input id="yl-city" name="city" autocomplete="address-level2"></div>
+	<?php endif; ?>
+	<?php if ( in_array( 'Date of birth', $fields, true ) ) : ?>
+	<div class="yl-fld"><label for="yl-dob"><?php esc_html_e( 'Date of birth', 'yalla-lms' ); ?> <span class="yl-opt"><?php esc_html_e( '(optional)', 'yalla-lms' ); ?></span></label><input id="yl-dob" name="birth_date" type="date" autocomplete="bday" max="<?php echo esc_attr( gmdate( 'Y-m-d' ) ); ?>" dir="ltr"></div>
+	<?php endif; ?>
+	<?php if ( in_array( 'Job title', $fields, true ) ) : ?>
+	<div class="yl-fld"><label for="yl-job"><?php esc_html_e( 'Job title', 'yalla-lms' ); ?> <span class="yl-opt"><?php esc_html_e( '(optional)', 'yalla-lms' ); ?></span></label><input id="yl-job" name="job_title" autocomplete="organization-title"></div>
 	<?php endif; ?>
 	<?php if ( in_array( 'Password', $fields, true ) ) : ?>
-	<div class="yl-fld"><label for="yl-ppass"><?php esc_html_e( 'Password', 'yalla-lms' ); ?> <span class="yl-opt"><?php esc_html_e( '(optional — you can always sign in with a code)', 'yalla-lms' ); ?></span></label><input id="yl-ppass" name="password" type="password" autocomplete="new-password" minlength="8"></div>
-	<?php endif; ?>
-	<label class="yl-check"><input type="checkbox" name="agree" value="1" required> 
-	<?php
-	if ( $terms ) :
-		?>
-		<?php /* translators: %s: privacy policy link */ printf( esc_html__( 'I agree to the terms and the %s.', 'yalla-lms' ), '<a href="' . esc_url( $terms ) . '" target="_blank" rel="noopener">' . esc_html__( 'privacy policy', 'yalla-lms' ) . '</a>' ); ?>
+	<div class="yl-fld"><label for="yl-ppass"><?php esc_html_e( 'Password', 'yalla-lms' ); ?>
 		<?php
-else :
-	?>
-		<?php esc_html_e( 'I agree to the terms and privacy policy.', 'yalla-lms' ); ?><?php endif; ?></label>
+		if ( ! in_array( 'Password', $req, true ) ) :
+			?>
+		<span class="yl-opt"><?php esc_html_e( '(optional — you can always sign in with a code)', 'yalla-lms' ); ?></span><?php endif; ?></label><input id="yl-ppass" name="password" type="password" autocomplete="new-password" minlength="8"></div>
+	<?php endif; ?>
+	<?php if ( $config['agreement'] ) : ?>
+	<label class="yl-check"><input type="checkbox" name="agree" value="1" required> <span>
+		<?php
+		$yl_t = $terms ? '<a href="' . esc_url( $terms ) . '" target="_blank" rel="noopener">' . esc_html__( 'terms', 'yalla-lms' ) . '</a>' : esc_html__( 'terms', 'yalla-lms' );
+		$yl_p = $privacy ? '<a href="' . esc_url( $privacy ) . '" target="_blank" rel="noopener">' . esc_html__( 'privacy policy', 'yalla-lms' ) . '</a>' : esc_html__( 'privacy policy', 'yalla-lms' );
+		/* translators: 1: terms (link) 2: privacy policy (link) */
+		printf( esc_html__( 'I agree to the %1$s and the %2$s.', 'yalla-lms' ), $yl_t, $yl_p ); // phpcs:ignore WordPress.Security.EscapeOutput -- links built and escaped above.
+		?>
+	</span></label>
+	<?php endif; ?>
 	<button class="yl-primary" type="submit"><?php esc_html_e( 'Create my account', 'yalla-lms' ); ?></button>
+</form>
+
+<!-- Signed in: confirm it's you before checkout, a proctored exam or changing your phone or email -->
+<form class="yl-step" data-step="confirm" hidden novalidate>
+	<h2 class="yl-h"><?php esc_html_e( 'Confirm it’s you', 'yalla-lms' ); ?></h2>
+	<?php if ( $confirm[0] ) : ?>
+	<p class="yl-hint"><?php echo esc_html( 'phone' === $confirm[0] ? __( 'For your security, we’ll send a code on WhatsApp to', 'yalla-lms' ) : __( 'For your security, we’ll email a code to', 'yalla-lms' ) ); ?> <b dir="ltr"><?php echo esc_html( UI::mask_target( $confirm[1] ) ); ?></b>.</p>
+	<button class="yl-primary" type="submit"><?php esc_html_e( 'Send code', 'yalla-lms' ); ?></button>
+	<?php else : ?>
+	<p class="yl-hint"><?php esc_html_e( 'Your account has no phone number or email to send a code to. Contact the academy.', 'yalla-lms' ); ?></p>
+	<?php endif; ?>
 </form>
 
 <!-- Reset password -->
@@ -125,5 +184,5 @@ else :
 	<button class="yl-primary" type="submit"><?php esc_html_e( 'Save and sign in', 'yalla-lms' ); ?></button>
 </form>
 
-<p class="yl-foot"><?php esc_html_e( 'Codes are single-use and expire after 10 minutes.', 'yalla-lms' ); ?></p>
+<p class="yl-foot"><?php echo esc_html( sprintf( /* translators: %d: minutes */ _n( 'Codes are single-use and expire after %d minute.', 'Codes are single-use and expire after %d minutes.', (int) $config['minutes'], 'yalla-lms' ), (int) $config['minutes'] ) ); ?></p>
 </div>

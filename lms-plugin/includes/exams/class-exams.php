@@ -35,13 +35,14 @@ final class Exams {
 		add_filter( 'yalla_lms_certificate_facts', array( $this, 'certificate_facts' ), 10, 2 );
 		add_action( 'rest_api_init', array( $this, 'routes' ) );
 		add_shortcode( 'yalla_exam', array( $this, 'shortcode' ) );
+		add_action( 'yalla_lms_cleanup', array( Attempts::class, 'delete_old' ) );
 		( new Exam_Builder_Rest() )->register();
 		( new Exam_Admin() )->register();
 	}
 
 	public function rewrites() {
 		$base = Post_Types::course_base();
-		add_rewrite_rule( '^' . $base . '/([^/]+)/exam/([^/]+)/?$', 'index.php?post_type=' . Exam::TYPE . '&name=$matches[2]&yl_item_course=$matches[1]', 'top' );
+		add_rewrite_rule( '^' . $base . '/([^/]+)/' . Post_Types::segment( 'exam' ) . '/([^/]+)/?$', 'index.php?post_type=' . Exam::TYPE . '&name=$matches[2]&yl_item_course=$matches[1]', 'top' );
 	}
 
 	public function query_vars( $v ) {
@@ -51,14 +52,14 @@ final class Exams {
 
 	/** Exam URL inside its course (when it's in one). */
 	public function link( $link, $post ) {
-		if ( Exam::TYPE !== $post->post_type ) {
+		if ( Exam::TYPE !== $post->post_type || ! Post_Types::pretty_links() ) {
 			return $link;
 		}
 		$course = Curriculum::course_of( 'exam', $post->ID );
 		if ( ! $course ) {
 			return $link;
 		}
-		return home_url( user_trailingslashit( Post_Types::course_base() . '/' . get_post_field( 'post_name', $course ) . '/exam/' . $post->post_name ) );
+		return home_url( user_trailingslashit( Post_Types::course_base() . '/' . get_post_field( 'post_name', $course ) . '/' . Post_Types::segment( 'exam' ) . '/' . $post->post_name ) );
 	}
 
 	public static function result_url( array $a ) {
@@ -137,13 +138,124 @@ final class Exams {
 
 	/* ------------------------------------------------------------ player API */
 
-	/** The attempt behind a request, checked against the current user. */
-	private static function attempt_from( WP_REST_Request $r ) {
+	/**
+	 * The attempt behind a request, checked against the current user and, with
+	 * Settings › Exams › One open attempt per student, against the tab that holds it.
+	 */
+	private static function attempt_from( WP_REST_Request $r, $check_seat = true ) {
 		$a = Attempts::by_token( (string) $r->get_param( 'token' ) );
 		if ( ! $a || ( $a['user_id'] && get_current_user_id() !== $a['user_id'] ) ) {
 			return new WP_Error( 'not_found', __( 'This attempt isn’t available. Reload the page.', 'yalla-lms' ), array( 'status' => 404 ) );
 		}
+		if ( $check_seat && 'in_progress' === $a['status'] ) {
+			$ok = self::seat_ok( $a, (string) $r->get_param( 'seat' ) );
+			if ( is_wp_error( $ok ) ) {
+				return $ok;
+			}
+		}
 		return $a;
+	}
+
+	/* ------------------------------------------------- one open attempt */
+
+	const SEAT = 'yalla_exam_seat_';
+
+	private static function seats_on() {
+		return (bool) yalla_lms()->settings()->enabled( 'exams.one_open_attempt_per_student' );
+	}
+
+	/** The tab (seat) that now holds an attempt: the last one to open it. */
+	public static function claim_seat( array $a, $seat ) {
+		if ( self::seats_on() && preg_match( '/^[a-zA-Z0-9]{16,40}$/', (string) $seat ) ) {
+			set_transient( self::SEAT . (int) $a['id'], (string) $seat, DAY_IN_SECONDS );
+		}
+	}
+
+	/** @return true|WP_Error */
+	private static function seat_ok( array $a, $seat ) {
+		if ( ! self::seats_on() ) {
+			return true;
+		}
+		$held = (string) get_transient( self::SEAT . (int) $a['id'] );
+		if ( '' === $held ) {
+			self::claim_seat( $a, $seat );
+			return true;
+		}
+		if ( '' !== (string) $seat && hash_equals( $held, (string) $seat ) ) {
+			return true;
+		}
+		return new WP_Error( 'moved', __( 'This exam is open in another tab or on another device. Continue there, or take it over here.', 'yalla-lms' ), array( 'status' => 409 ) );
+	}
+
+	/* --------------------------------------------- identity by WhatsApp */
+
+	/** Settings › Exams › Verify identity by WhatsApp before proctored exams. */
+	public static function needs_identity( $exam_id ) {
+		return (bool) yalla_lms()->settings()->enabled( 'exams.verify_identity_by_whatsapp_before_proctored_exams' ) && Exam::proctored( $exam_id ) && yalla_lms()->auth();
+	}
+
+	/** The number a code goes to: the account's WhatsApp number, or the one a guest typed. */
+	private static function identity_phone( WP_REST_Request $r ) {
+		$cc = (string) yalla_lms()->settings()->get( 'login.default_country_code' );
+		if ( is_user_logged_in() ) {
+			$p = preg_replace( '/\D/', '', (string) get_user_meta( get_current_user_id(), \YallaLMS\Auth\Phone::META, true ) );
+			return '' !== $p ? \YallaLMS\Auth\Phone::normalize( '+' . $p, $cc ) : '';
+		}
+		$g = (array) $r->get_param( 'guest' );
+		return \YallaLMS\Auth\Phone::normalize( (string) ( $g['phone'] ?? '' ), $cc );
+	}
+
+	/** Sends the identity code on WhatsApp. */
+	public function verify_send( WP_REST_Request $r ) {
+		$exam = (int) $r->get_param( 'exam' );
+		if ( Exam::TYPE !== get_post_type( $exam ) || ! self::needs_identity( $exam ) ) {
+			return new WP_Error( 'not_needed', __( 'This exam doesn’t need a code.', 'yalla-lms' ), array( 'status' => 400 ) );
+		}
+		$ok = Attempts::can_start( get_current_user_id(), $exam, Curriculum::course_of( 'exam', $exam ) );
+		if ( is_wp_error( $ok ) ) {
+			$ok->add_data( array( 'status' => 403 ) );
+			return $ok;
+		}
+		$phone = self::identity_phone( $r );
+		if ( '' === $phone ) {
+			return is_user_logged_in()
+				? new WP_Error( 'no_phone', __( 'Add your WhatsApp number to your account before you take this exam.', 'yalla-lms' ), array( 'status' => 400 ) )
+				: new WP_Error( 'no_phone', __( 'Enter your WhatsApp number to get a code.', 'yalla-lms' ), array( 'status' => 400 ) );
+		}
+		$sent = yalla_lms()->auth()->request_code( 'phone', '+' . $phone, 'exam' );
+		if ( is_wp_error( $sent ) ) {
+			return $sent;
+		}
+		return array(
+			'challenge' => $sent['challenge'],
+			'sent_to'   => $sent['sent_to'],
+			'resend_in' => $sent['resend_in'],
+		);
+	}
+
+	/** @return true|WP_Error */
+	private static function verify_identity( WP_REST_Request $r ) {
+		$challenge = (string) $r->get_param( 'challenge' );
+		$code      = (string) $r->get_param( 'code' );
+		if ( '' === $challenge || '' === trim( $code ) ) {
+			return new WP_Error( 'verify', __( 'Enter the code we sent you on WhatsApp.', 'yalla-lms' ), array( 'status' => 403 ) );
+		}
+		$v = yalla_lms()->auth()->verify_code( $challenge, $code );
+		if ( is_wp_error( $v ) ) {
+			return new WP_Error(
+				'verify',
+				$v->get_error_message(),
+				array(
+					'status' => 403,
+					'reason' => $v->get_error_code(),
+				)
+			);
+		}
+		$phone = self::identity_phone( $r );
+		if ( 'exam' !== $v['purpose'] || 'phone' !== $v['channel'] || '' === $phone || $phone !== $v['target'] ) {
+			return new WP_Error( 'verify', __( 'That code was sent to another number. Ask for a new one.', 'yalla-lms' ), array( 'status' => 403 ) );
+		}
+		return true;
 	}
 
 	/** Everything the player needs for an attempt. */
@@ -173,8 +285,10 @@ final class Exams {
 			$items[] = $p;
 		}
 		$total = 0;
-		foreach ( $qs as $q ) {
-			$total += Question_Types::scored( $q ) ? $q['points'] : 0;
+		foreach ( $a['questions'] as $r ) {
+			if ( isset( $qs[ $r['id'] ] ) && Question_Types::scored( $qs[ $r['id'] ] ) ) {
+				$total += isset( $r['points'] ) ? (float) $r['points'] : (float) $qs[ $r['id'] ]['points'];
+			}
 		}
 		return array(
 			'token'      => $a['token'],
@@ -236,11 +350,21 @@ final class Exams {
 					if ( ! yalla_lms()->gate()->can_write() ) {
 						return new WP_Error( 'closed', __( 'Exams are closed right now.', 'yalla-lms' ), array( 'status' => 403 ) );
 					}
+					$open = is_user_logged_in() ? Attempts::open_attempt( get_current_user_id(), $exam ) : null;
+					if ( ( ! $open || 'in_progress' !== $open['status'] ) && self::needs_identity( $exam ) ) {
+						$ok = Attempts::can_start( get_current_user_id(), $exam, $course, (string) $r->get_param( 'password' ) );
+						$ok = is_wp_error( $ok ) ? $ok : self::verify_identity( $r );
+						if ( is_wp_error( $ok ) ) {
+							$ok->add_data( array( 'status' => 403 ) );
+							return $ok;
+						}
+					}
 					$a = Attempts::start( get_current_user_id(), $exam, $course, (string) $r->get_param( 'password' ), $guest );
 					if ( is_wp_error( $a ) ) {
 						$a->add_data( array( 'status' => 403 ) );
 						return $a;
 					}
+					self::claim_seat( $a, (string) $r->get_param( 'seat' ) );
 					return self::state( $a );
 				},
 			)
@@ -252,7 +376,11 @@ final class Exams {
 				'methods'             => 'GET',
 				'permission_callback' => $any,
 				'callback'            => function ( WP_REST_Request $r ) {
-					$a = self::attempt_from( $r );
+					$claim = (bool) $r->get_param( 'claim' );
+					$a     = self::attempt_from( $r, ! $claim );
+					if ( ! is_wp_error( $a ) && $claim ) {
+						self::claim_seat( $a, (string) $r->get_param( 'seat' ) );
+					}
 					return is_wp_error( $a ) ? $a : self::state( $a );
 				},
 			)
@@ -340,13 +468,30 @@ final class Exams {
 						$saved = Attempts::save( $a, (array) $r->get_param( 'answers' ) );
 						$a     = is_wp_error( $saved ) ? $a : $saved;
 					}
-					$done = Attempts::finish( $a, $r->get_param( 'timeout' ) ? 'timeout' : 'submit' );
+					// "Time is up" from the browser counts only once a timed attempt's clock has run out
+					// (or on a per-question timer). "End with no score" applies then too.
+					$s       = Exam::settings( $a['exam_id'] );
+					$left    = Attempts::seconds_left( $a );
+					$timeout = $r->get_param( 'timeout' ) && null !== $left && ( $left <= 5 || 'question' === $s['time_mode'] );
+					if ( $timeout && 'abandon' === $s['when_time_ends'] && 'in_progress' === $a['status'] ) {
+						return array( 'result' => self::result_url( Attempts::abandon( $a, 'expired' ) ) );
+					}
+					$done = Attempts::finish( $a, $timeout ? 'timeout' : 'submit' );
 					if ( is_wp_error( $done ) ) {
 						$done->add_data( array( 'status' => 400 ) );
 						return $done;
 					}
 					return array( 'result' => self::result_url( $done ) );
 				},
+			)
+		);
+		register_rest_route(
+			self::NS,
+			'/exam/verify',
+			array(
+				'methods'             => 'POST',
+				'permission_callback' => $any,
+				'callback'            => array( $this, 'verify_send' ),
 			)
 		);
 		register_rest_route(
@@ -411,21 +556,23 @@ final class Exams {
 		$s       = Exam::settings( $a['exam_id'] );
 		$qs      = Questions::many( wp_list_pluck( $a['questions'], 'id' ) );
 		$passed  = (int) $a['passed'];
-		$message = $passed ? $s['pass_message'] : $s['fail_message'];
-		foreach ( $s['intervals'] as $iv ) {
-			if ( (float) $a['percent'] >= $iv['min'] && (float) $a['percent'] <= $iv['max'] && '' !== $iv['message'] ) {
-				$message = $iv['message'];
-			}
-		}
-		$review = 'after' === $s['review'] || ( 'passed' === $s['review'] && $passed ) || ( 'closed' === $s['review'] && Exam::is_closed( $a['exam_id'] ) );
-		if ( 'pending' === $a['status'] ) {
+		$pending = 'pending' === $a['status'];
+		$review  = 'after' === $s['review'] || ( 'passed' === $s['review'] && $passed ) || ( 'closed' === $s['review'] && Exam::is_closed( $a['exam_id'] ) );
+		if ( $pending ) {
 			$review = false;
 		}
-		$rows  = array();
-		$n     = 0;
-		$stats = array(
+		$names = array();
+		foreach ( Questions::categories() as $c ) {
+			$names[ $c['id'] ] = $c['path'];
+		}
+		$rows     = array();
+		$n        = 0;
+		$keywords = array();
+		$cats     = array();
+		$stats    = array(
 			'correct' => 0,
 			'wrong'   => 0,
+			'partial' => 0,
 			'skipped' => 0,
 			'pending' => 0,
 		);
@@ -434,16 +581,30 @@ final class Exams {
 			if ( ! $q || 'info' === $q['type'] ) {
 				continue;
 			}
-			$resp = $a['responses'][ $r['id'] ] ?? array();
-			$ans  = Question_Types::answered( $q, $resp['v'] ?? null );
-			if ( ! empty( $resp['pending'] ) ) {
+			$resp     = $a['responses'][ $r['id'] ] ?? array();
+			$ans      = Question_Types::answered( $q, $resp['v'] ?? null );
+			$scored   = Question_Types::scored( $q );
+			$keywords = array_merge( $keywords, Question_Types::keywords( $q, $resp['v'] ?? null ) );
+			// Surveys (ratings, "no effect on score") are neither right nor wrong.
+			if ( ! $scored ) {
+				$stats['survey'] = ( $stats['survey'] ?? 0 ) + 1;
+			} elseif ( ! empty( $resp['pending'] ) ) {
 				++$stats['pending'];
 			} elseif ( ! $ans ) {
 				++$stats['skipped'];
 			} elseif ( ! empty( $resp['correct'] ) ) {
 				++$stats['correct'];
+			} elseif ( (float) ( $resp['score'] ?? 0 ) > 0 ) {
+				++$stats['partial'];
 			} else {
 				++$stats['wrong'];
+			}
+			if ( $scored && empty( $resp['pending'] ) ) {
+				$cats[] = array(
+					'cat'   => $names[ (int) $q['category_id'] ] ?? __( 'Uncategorised', 'yalla-lms' ),
+					'score' => (float) ( $resp['score'] ?? 0 ),
+					'max'   => (float) ( $resp['max'] ?? $q['points'] ),
+				);
 			}
 			$rows[] = array(
 				'num'         => ++$n,
@@ -457,7 +618,7 @@ final class Exams {
 				'max'         => (float) ( $resp['max'] ?? $q['points'] ),
 				'explanation' => $s['show_explanations'] ? $q['settings']['explanation'] : '',
 				'feedback'    => $resp['feedback'] ?? '',
-				'scored'      => Question_Types::scored( $q ),
+				'scored'      => $scored,
 			);
 		}
 		$left = null;
@@ -472,22 +633,75 @@ final class Exams {
 			);
 			$left = max( 0, $s['max_attempts'] - $used );
 		}
-		return array(
-			'passed'  => $passed,
-			'pending' => 'pending' === $a['status'],
-			'percent' => (float) $a['percent'],
-			'score'   => (float) $a['score'],
-			'max'     => (float) $a['max_score'],
-			'pass'    => (int) $s['pass_mark'],
-			'message' => $message,
-			'review'  => $review,
-			'rows'    => $rows,
-			'stats'   => $stats,
-			'show_as' => $s['show_score_as'],
-			'retake'  => $s['retake_button'] && ( null === $left || $left > 0 ) && ! ( $s['only_if_failed'] && $passed ) && ! is_wp_error( Exam::open( $a['exam_id'] ) ),
-			'left'    => $left,
-			'time'    => $a['time_spent'],
-			'reason'  => (string) $a['note'],
+		$tally = Exam_Math::tally( $keywords );
+		$top   = $tally ? (string) array_keys( $tally )[0] : '';
+		$view  = array(
+			'passed'     => $passed,
+			'pending'    => $pending,
+			'percent'    => (float) $a['percent'],
+			'score'      => (float) $a['score'],
+			'max'        => (float) $a['max_score'],
+			'pass'       => (int) $s['pass_mark'],
+			'message'    => '',
+			'review'     => $review,
+			'rows'       => $rows,
+			'stats'      => $stats,
+			'show_as'    => $s['show_score_as'],
+			'retake'     => $s['retake_button'] && ( null === $left || $left > 0 ) && ! ( $s['only_if_failed'] && $passed ) && ! is_wp_error( Exam::open( $a['exam_id'] ) ),
+			'left'       => $left,
+			'time'       => $a['time_spent'],
+			'reason'     => (string) $a['note'],
+			'status'     => (string) $a['status'],
+			'keywords'   => $tally,
+			'keyword'    => $top,
+			'categories' => Exam_Math::by_category( $cats ),
+		);
+		if ( ! $pending && 'expired' !== $a['status'] ) {
+			$view['message'] = self::fill_message( Exam_Math::message( $a['percent'], $passed, $s['pass_message'], $s['fail_message'], (array) $s['intervals'], $top ), $a, $view );
+		}
+		return $view;
+	}
+
+	/** The certificate a result earned (its course's), or null. */
+	public static function certificate_of( array $a ) {
+		$course = $a['course_id'] ? (int) $a['course_id'] : Curriculum::course_of( 'exam', (int) $a['exam_id'] );
+		return $course && $a['user_id'] ? \YallaLMS\Courses\Certificates::of( (int) $a['user_id'], $course ) : null;
+	}
+
+	/** Who took an attempt, by first name. */
+	public static function taker_name( array $a ) {
+		$u = $a['user_id'] ? get_userdata( (int) $a['user_id'] ) : null;
+		if ( $u ) {
+			return trim( (string) $u->first_name ) ? (string) $u->first_name : (string) $u->display_name;
+		}
+		return (string) ( $a['guest']['name'] ?? '' );
+	}
+
+	/** Settings › Exams › Message variables: {score}, {user_name}… in result messages. */
+	private static function fill_message( $text, array $a, array $view ) {
+		if ( false === strpos( (string) $text, '{' ) ) {
+			return $text;
+		}
+		$cert = self::certificate_of( $a );
+		$cats = array();
+		foreach ( $view['categories'] as $c ) {
+			$cats[] = $c['name'] . ': ' . $c['percent'] . '%';
+		}
+		$t = (int) $a['time_spent'];
+		return Exam_Math::fill(
+			$text,
+			array(
+				'user_name'           => self::taker_name( $a ),
+				'score'               => round( (float) $a['percent'] ) . '%',
+				'points'              => ( (float) $a['score'] + 0 ) . ' / ' . ( (float) $a['max_score'] + 0 ),
+				'pass_score'          => $view['pass'] . '%',
+				'correct_count'       => $view['stats']['correct'],
+				'question_count'      => count( $view['rows'] ),
+				'time_taken'          => sprintf( '%d:%02d', intdiv( $t, 60 ), $t % 60 ),
+				'certificate_link'    => $cert ? \YallaLMS\Courses\Certificates::url( $cert['code'] ) : '',
+				'results_by_category' => implode( ' · ', $cats ),
+				'keyword'             => $view['keyword'],
+			)
 		);
 	}
 }

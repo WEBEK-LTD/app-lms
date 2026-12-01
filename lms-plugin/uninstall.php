@@ -1,0 +1,100 @@
+<?php
+/**
+ * Runs when Yalla LMS is deleted from Plugins. Data is erased only when
+ * Settings › Advanced › Erase upon uninstallation is on: tables, settings,
+ * courses, lessons, exams, assignments, live classes, announcements, the
+ * protected files folder, the Instructor role and Yalla LMS user data.
+ * WooCommerce orders and products are left alone.
+ *
+ * @package YallaLMS
+ */
+
+defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
+
+/**
+ * Erases one site's Yalla LMS data when the admin asked for it.
+ */
+function yalla_lms_uninstall_site() {
+	global $wpdb;
+	$settings = get_option( 'yalla_lms_settings', array() );
+	if ( ! is_array( $settings ) || empty( $settings['advanced.erase_upon_uninstallation'] ) ) {
+		return;
+	}
+
+	// Content: every post of the plugin's types, with meta, comments (reviews) and terms.
+	$types = array( 'yl_course', 'yl_lesson', 'yl_assignment', 'yl_exam', 'yl_live', 'yl_announcement' );
+	foreach ( $types as $type ) {
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s", $type ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		foreach ( $ids as $id ) {
+			wp_delete_post( (int) $id, true );
+		}
+	}
+	foreach ( array( 'yl_course_category', 'yl_course_tag' ) as $tax ) {
+		$terms = $wpdb->get_col( $wpdb->prepare( "SELECT term_id FROM {$wpdb->term_taxonomy} WHERE taxonomy = %s", $tax ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		foreach ( $terms as $term ) {
+			$wpdb->delete( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$wpdb->term_taxonomy,
+				array(
+					'term_id'  => (int) $term,
+					'taxonomy' => $tax,
+				)
+			); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->delete( $wpdb->terms, array( 'term_id' => (int) $term ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		}
+	}
+
+	// Pages the plugin made (sign-in, dashboard).
+	foreach ( array( 'yalla_lms_login_page_id', 'yalla_lms_dashboard_page_id' ) as $opt ) {
+		$page = (int) get_option( $opt );
+		if ( $page ) {
+			wp_delete_post( $page, true );
+		}
+	}
+
+	// Tables.
+	foreach ( array( 'codes', 'auth_log', 'devices', 'curriculum', 'enrolments', 'progress', 'submissions', 'certificates', 'qa', 'questions', 'question_cats', 'attempts' ) as $t ) {
+		$wpdb->query( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . 'yalla_' . $t ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.NotPrepared -- fixed table names.
+	}
+
+	// Settings, caches and user data.
+	$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'yalla\\_lms\\_%' OR option_name LIKE '\\_transient\\_yalla\\_%' OR option_name LIKE '\\_transient\\_timeout\\_yalla\\_%' OR option_name LIKE 'yalla\\_dash\\_%' OR option_name LIKE 'yalla\\_report\\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	$wpdb->query( "DELETE FROM {$wpdb->usermeta} WHERE meta_key LIKE '\\_yl\\_%' OR meta_key LIKE 'yalla\\_%' OR meta_key LIKE '\\_yalla\\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	$wpdb->query( "DELETE FROM {$wpdb->postmeta} WHERE meta_key LIKE '\\_yl\\_%' OR meta_key = '_yalla_protected'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+
+	// Protected files.
+	$up  = wp_upload_dir( null, false );
+	$dir = trailingslashit( $up['basedir'] ) . 'yalla-protected';
+	if ( is_dir( $dir ) ) {
+		$it = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $dir, FilesystemIterator::SKIP_DOTS ), RecursiveIteratorIterator::CHILD_FIRST );
+		foreach ( $it as $f ) {
+			$f->isDir() ? rmdir( $f->getPathname() ) : wp_delete_file( $f->getPathname() ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
+		}
+		rmdir( $dir ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
+	}
+
+	// Roles and capabilities.
+	remove_role( 'yalla_instructor' );
+	foreach ( array( 'administrator', 'editor' ) as $name ) {
+		$role = get_role( $name );
+		if ( ! $role ) {
+			continue;
+		}
+		foreach ( array_keys( $role->capabilities ) as $cap ) {
+			if ( 'manage_yalla_lms' === $cap || 'teach_yalla_lms' === $cap || false !== strpos( $cap, 'yl_course' ) ) {
+				$role->remove_cap( $cap );
+			}
+		}
+	}
+	wp_clear_scheduled_hook( 'yalla_lms_license_check' );
+	wp_clear_scheduled_hook( 'yalla_lms_cleanup' );
+}
+
+if ( is_multisite() ) {
+	foreach ( get_sites( array( 'fields' => 'ids' ) ) as $yalla_lms_site ) {
+		switch_to_blog( $yalla_lms_site );
+		yalla_lms_uninstall_site();
+		restore_current_blog();
+	}
+} else {
+	yalla_lms_uninstall_site();
+}

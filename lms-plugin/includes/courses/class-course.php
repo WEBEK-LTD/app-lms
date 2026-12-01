@@ -296,6 +296,16 @@ final class Course {
 		return true;
 	}
 
+	/** Settings › Course › Content Summary: show lesson, exam and length counts on course pages. */
+	public static function show_summary() {
+		return yalla_lms()->settings()->enabled( 'course.content_summary' );
+	}
+
+	/** Settings › Certificate › Show Certificate Section on Course Page, for a course that gives one. */
+	public static function show_certificate( $course_id ) {
+		return yalla_lms()->settings()->enabled( 'certificate.show_certificate_section_on_course_page' ) && '' !== Certificates::template_for( $course_id );
+	}
+
 	/** Lines of a "one per line" field. */
 	public static function lines( $course_id, $key ) {
 		return array_values( array_filter( array_map( 'trim', explode( "\n", (string) self::get( $course_id, $key ) ) ) ) );

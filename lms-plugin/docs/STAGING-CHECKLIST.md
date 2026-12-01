@@ -1,4 +1,4 @@
-# Yalla LMS 1.0.0: staging checklist
+# Yalla LMS 1.2.0: staging checklist
 
 Run this on a staging WordPress site (WordPress 6.0+, PHP 7.4+, HTTPS) with real keys, before the first academy goes live.
 Each step lists what to do and what you should see. If a step doesn't match, note the step number and what you saw.
@@ -14,18 +14,23 @@ Menus below are in **Yalla Admin** (WordPress admin › Yalla LMS) unless they s
 
 ## 1. Install and activate
 
-1. Install the **Yallapp** plugin, then upload **yalla-lms-1.0.0.zip** (WordPress › Plugins › Add New › Upload) and activate it.
+1. Install the **Yallapp** plugin, then upload **yalla-lms-1.2.0.zip** (WordPress › Plugins › Add New › Upload) and activate it.
    - Expected: Yalla LMS asks for an activation code; the rest of Yalla Admin is locked.
 2. In the Yallapp dashboard, open **Dashboard › License** and copy the `YLMS-` code. In Yalla Admin › Settings › **License**, paste it and activate.
    - Expected: status **Active**, with "Included in plan" or "Add-on" as its source. Yalla Admin opens fully.
-3. Optional: upload **yalla-theme-1.0.0.zip** (WordPress › Appearance › Themes › Add New › Upload) and activate it.
+3. Optional: upload **yalla-theme-1.1.0.zip** (WordPress › Appearance › Themes › Add New › Upload) and activate it.
    - Expected: the home page shows the Academy style; Appearance › Customize › *Yalla theme* switches Academy/Noir and light/dark.
+
+## 1b. Links
+
+1. WordPress › Settings › Permalinks: if it is on **Plain**, Yalla Admin shows a notice with *Use Post name links*.
+   - Expected: lessons, exams and the student dashboard open with either setting; after the button, course links look like `/courses/your-course/`.
 
 ## 2. Updates
 
 1. WordPress › Dashboard › Updates › *Check again*.
-   - Expected: no newer Yalla LMS listed (1.0.0 is the latest). No PHP errors.
-2. Later, when Yallapp publishes 1.0.1: the same screen offers it, and *View version details* shows the changelog.
+   - Expected: no newer Yalla LMS listed (1.2.0 is the latest). No PHP errors.
+2. Later, when Yallapp publishes a newer version: the same screen offers it, and *View version details* shows the changelog.
 
 ## 3. A course with a protected video and an exam, in the app
 
@@ -43,9 +48,13 @@ Menus below are in **Yalla Admin** (WordPress admin › Yalla LMS) unless they s
 
 1. Settings › **Login & Registration**: paste the Waabek API key, turn on the phone (WhatsApp code) method, then *Send test code* to your number.
    - Expected: the code arrives on WhatsApp within a minute.
-2. Sign out, then sign in at `/sign-in/` with the phone number and the WhatsApp code.
+2. Settings › **Login & Registration** › *Sending Number*: pick the WhatsApp number that should send the codes, and save.
+   - Expected: the list shows your Waabek numbers with their state (connected or not); the next code comes from the chosen number.
+3. Sign out, then sign in at `/sign-in/` with the phone number and the WhatsApp code.
    - Expected: you're signed in; a wrong code is refused with a clear message.
-3. Settings › **Notifications**: WhatsApp on, "Exam result" on. Take the exam as the student.
+4. On the sign-in page, choose another country in the list (for example Türkiye) and enter a number from that country, or type a number starting with +.
+   - Expected: the code goes to that number with its own country code, not the default one.
+5. Settings › **Notifications**: WhatsApp on, "Exam result" on. Take the exam as the student.
    - Expected: a WhatsApp message with the score and a link to the result, then the email.
 
 ## 5. A real purchase (WooCommerce)

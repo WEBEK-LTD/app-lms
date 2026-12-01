@@ -28,6 +28,16 @@ final class Reports {
 
 	public function register() {
 		add_action( 'admin_post_yalla_reports_export', array( $this, 'handle_export' ) );
+		// New figures show at once: anything that changes a report drops the cached ones.
+		foreach ( array( 'yalla_lms_enrolled', 'yalla_lms_enrolment_cancelled', 'yalla_lms_enrolment_expired', 'yalla_lms_course_completed', 'yalla_lms_progress_reset', 'yalla_lms_exam_graded', 'yalla_lms_exam_result', 'yalla_lms_exam_attempt_deleted', 'yalla_lms_item_completed', 'yalla_lms_review_saved', 'woocommerce_order_status_changed', 'woocommerce_order_refunded', 'woocommerce_new_order' ) as $hook ) {
+			add_action( $hook, array( __CLASS__, 'forget' ) );
+		}
+	}
+
+	/** Drops cached report and dashboard figures. */
+	public static function forget() {
+		update_option( 'yalla_lms_report_ver', (int) get_option( 'yalla_lms_report_ver', 0 ) + 1, false );
+		Dashboard_Data::forget();
 	}
 
 	/** The range asked for in the request (read-only GET filters). */
@@ -101,8 +111,8 @@ final class Reports {
 		}
 		$prev_enr  = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$enr} WHERE enrolled_at >= %s AND enrolled_at < %s AND status NOT IN ('cancelled','refunded'){$in}", $pa, $a ) );
 		$prev_done = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$enr} WHERE completed_at >= %s AND completed_at < %s{$in}", $pa, $a ) );
-		$active    = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(DISTINCT user_id) FROM {$enr} WHERE last_activity >= %s AND last_activity < %s{$in}", $a, $b ) );
-		$prev_act  = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(DISTINCT user_id) FROM {$enr} WHERE last_activity >= %s AND last_activity < %s{$in}", $pa, $a ) );
+		$active    = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(DISTINCT user_id) FROM {$enr} WHERE last_activity >= %s AND last_activity < %s AND status NOT IN ('cancelled','refunded'){$in}", $a, $b ) );
+		$prev_act  = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(DISTINCT user_id) FROM {$enr} WHERE last_activity >= %s AND last_activity < %s AND status NOT IN ('cancelled','refunded'){$in}", $pa, $a ) );
 
 		$per_course = array();
 		foreach ( (array) $wpdb->get_results( $wpdb->prepare( "SELECT course_id, COUNT(*) n FROM {$enr} WHERE enrolled_at >= %s AND enrolled_at < %s AND status NOT IN ('cancelled','refunded'){$in} GROUP BY course_id ORDER BY n DESC LIMIT 50", $a, $b ), ARRAY_A ) as $r ) {

@@ -19,10 +19,11 @@ $students = D::new_students();
 $codes    = D::codes_today();
 $attn     = D::attention( $settings, $license );
 $orders   = D::recent_orders();
+$learn    = D::learning();
 $w        = function ( $k ) use ( $settings ) {
 	return $settings->enabled( 'admin.widgets_' . $k );
 };
-$series   = $rev ? $rev['daily'] : $students['daily'];
+$series   = $rev ? $rev['daily'] : $learn['series']['enrolments'];
 $line     = D::path( $series );
 ?>
 <div class="yl-hd">
@@ -72,11 +73,18 @@ if ( $yl_offer && ! is_wp_error( \YallaLMS\Demo\Demo::available() ) ) :
 		<b>—</b><small><?php esc_html_e( 'Shows after your first sale', 'yalla-lms' ); ?></small><?php endif; ?></div>
 <?php endif; ?>
 <?php if ( $w( 'new_enrolments' ) ) : ?>
-<div class="yl-tile"><div class="k"><?php esc_html_e( 'New students · 30 days', 'yalla-lms' ); ?>
+<div class="yl-tile"><div class="k"><?php esc_html_e( 'New enrolments · 30 days', 'yalla-lms' ); ?>
 	<?php
-	$d = D::delta( $students['count'], $students['prev'] ); if ( null !== $d ) :
+	$d = $learn['kpi']['enrolments_delta']; if ( null !== $d ) :
 		?>
-	<span style="color:var(<?php echo $d >= 0 ? '--ok' : '--bad'; ?>);font-weight:700;font-size:12px"><?php echo esc_html( ( $d >= 0 ? '+' : '' ) . $d . '%' ); ?></span><?php endif; ?></div><b><?php echo esc_html( number_format_i18n( $students['count'] ) ); ?></b><small><?php /* translators: %s: total accounts */ echo esc_html( sprintf( __( '%s accounts in total', 'yalla-lms' ), number_format_i18n( $students['total'] ) ) ); ?></small></div>
+	<span style="color:var(<?php echo $d >= 0 ? '--ok' : '--bad'; ?>);font-weight:700;font-size:12px"><?php echo esc_html( ( $d >= 0 ? '+' : '' ) . $d . '%' ); ?></span><?php endif; ?></div><b><?php echo esc_html( number_format_i18n( $learn['kpi']['enrolments'] ) ); ?></b><small><?php /* translators: %s: new accounts */ echo esc_html( sprintf( _n( '%s new account', '%s new accounts', $students['count'], 'yalla-lms' ), number_format_i18n( $students['count'] ) ) ); ?></small></div>
+<?php endif; ?>
+<?php if ( $w( 'active_students' ) ) : ?>
+<div class="yl-tile"><div class="k"><?php esc_html_e( 'Active students · 30 days', 'yalla-lms' ); ?>
+	<?php
+	$d = $learn['kpi']['active_delta']; if ( null !== $d ) :
+		?>
+	<span style="color:var(<?php echo $d >= 0 ? '--ok' : '--bad'; ?>);font-weight:700;font-size:12px"><?php echo esc_html( ( $d >= 0 ? '+' : '' ) . $d . '%' ); ?></span><?php endif; ?></div><b><?php echo esc_html( number_format_i18n( $learn['kpi']['active'] ) ); ?></b><small><?php esc_html_e( 'Enrolled or studied in the last 30 days', 'yalla-lms' ); ?></small></div>
 <?php endif; ?>
 <?php if ( $w( 'whatsapp_codes_and_app_users' ) ) : ?>
 <div class="yl-tile"><div class="k"><?php esc_html_e( 'Sign-in codes · 24 h', 'yalla-lms' ); ?></div><b><?php echo esc_html( number_format_i18n( $codes['sent'] ) ); ?></b><small><?php echo null === $codes['delivered'] ? esc_html__( 'No codes sent yet', 'yalla-lms' ) : esc_html( sprintf( /* translators: %s: percent */ __( '%s%% delivered', 'yalla-lms' ), $codes['delivered'] ) ); ?></small></div>
@@ -107,7 +115,7 @@ else :
 
 <div class="yl-grid2">
 <?php if ( $w( 'revenue_and_enrolments_chart' ) ) : ?>
-<div class="yl-tile yl-card"><div class="yl-h2"><?php echo $rev ? esc_html__( 'Revenue', 'yalla-lms' ) : esc_html__( 'New students', 'yalla-lms' ); ?><span class="yl-mut" style="font-size:13px;font-weight:500"><?php esc_html_e( 'Last 30 days', 'yalla-lms' ); ?></span></div>
+<div class="yl-tile yl-card"><div class="yl-h2"><?php echo $rev ? esc_html__( 'Revenue', 'yalla-lms' ) : esc_html__( 'New enrolments', 'yalla-lms' ); ?><span class="yl-mut" style="font-size:13px;font-weight:500"><?php esc_html_e( 'Last 30 days', 'yalla-lms' ); ?></span></div>
 	<div class="yl-chart">
 		<?php if ( max( array_merge( array( 0 ), array_values( $series ) ) ) > 0 && $line ) : ?>
 	<svg viewBox="0 0 600 220" preserveAspectRatio="none" role="img" aria-label="<?php esc_attr_e( 'Last 30 days', 'yalla-lms' ); ?>">
@@ -123,7 +131,7 @@ else :
 	<?php
 	$keys = array_keys( $series ); foreach ( array( 0, 7, 14, 21, 29 ) as $i ) :
 		?>
-		<span><?php echo esc_html( isset( $keys[ $i ] ) ? wp_date( 'j M', strtotime( $keys[ $i ] ) ) : '' ); ?></span><?php endforeach; ?></div>
+		<span><?php echo esc_html( isset( $keys[ $i ] ) ? wp_date( 'j M', strtotime( $keys[ $i ] . ' 12:00 UTC' ), new \DateTimeZone( 'UTC' ) ) : '' ); ?></span><?php endforeach; ?></div>
 </div>
 <?php endif; ?>
 <?php if ( $w( 'needs_your_attention' ) ) : ?>
@@ -159,45 +167,47 @@ endif;
 </div>
 <?php endif; ?>
 <?php if ( $w( 'top_courses' ) ) : ?>
-<div class="yl-tile yl-card"><div class="yl-h2"><?php esc_html_e( 'Top courses this month', 'yalla-lms' ); ?></div>
-	<div class="yl-empty"><b><?php esc_html_e( 'No courses yet', 'yalla-lms' ); ?></b><?php esc_html_e( 'Your best-selling courses will show here.', 'yalla-lms' ); ?></div>
+<div class="yl-tile yl-card"><div class="yl-h2"><?php esc_html_e( 'Top courses · 30 days', 'yalla-lms' ); ?><a href="<?php echo esc_url( Yalla_Admin::url( 'reports' ) ); ?>"><?php esc_html_e( 'Reports', 'yalla-lms' ); ?></a></div>
+	<?php
+	$yl_top = array_slice(
+		array_filter(
+			$learn['courses'],
+			function ( $c ) {
+				return $c['enrolments'] || $c['revenue'] || $c['completions'];
+			}
+		),
+		0,
+		5
+	);
+	if ( ! $yl_top ) :
+		?>
+	<div class="yl-empty"><b><?php esc_html_e( 'No enrolments yet', 'yalla-lms' ); ?></b><?php esc_html_e( 'Courses with the most new students in the last 30 days show here.', 'yalla-lms' ); ?></div>
+		<?php
+	else :
+		foreach ( $yl_top as $c ) :
+			?>
+	<a class="yl-li" href="<?php echo esc_url( Yalla_Admin::url( 'course', array( 'id' => $c['id'] ) ) ); ?>"><div class="t"><b><?php echo esc_html( $c['title'] ); ?></b><span><?php echo esc_html( sprintf( /* translators: %s: enrolments */ _n( '%s enrolment', '%s enrolments', $c['enrolments'], 'yalla-lms' ), number_format_i18n( $c['enrolments'] ) ) ); ?></span></div>
+			<?php
+			if ( null !== $c['revenue'] ) :
+				?>
+		<b><?php echo esc_html( D::money( $c['revenue'] ) ); ?></b><?php endif; ?></a>
+			<?php
+		endforeach;
+	endif;
+	?>
 </div>
 <?php endif; ?>
 <?php if ( $w( 'today_live_classes_deadlines' ) ) : ?>
 <div class="yl-tile yl-card"><div class="yl-h2"><?php esc_html_e( 'Today', 'yalla-lms' ); ?></div>
 	<div class="yl-li"><span class="yl-tag brand"><?php UI::e_icon( 'message-circle', 13 ); ?></span><div class="t"><b><?php /* translators: %d codes */ echo esc_html( sprintf( __( '%d sign-in codes sent', 'yalla-lms' ), $codes['sent'] ) ); ?></b><span><?php /* translators: %d people */ echo esc_html( sprintf( __( '%d people signed in with a code', 'yalla-lms' ), $codes['signed_in'] ) ); ?></span></div></div>
 	<?php
-	$yl_day_end = (int) ( new \DateTime( 'tomorrow', wp_timezone() ) )->getTimestamp();
-	$yl_today   = get_posts(
-		array(
-			'post_type'      => \YallaLMS\Live\Live::TYPE,
-			'post_status'    => 'publish',
-			'posts_per_page' => 5,
-			'fields'         => 'ids',
-			'no_found_rows'  => true,
-			'orderby'        => 'meta_value_num',
-			'order'          => 'ASC',
-			'meta_key'       => \YallaLMS\Live\Live::START, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- a handful of live classes, for the admin.
-			'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
-				array(
-					'key'     => \YallaLMS\Live\Live::START,
-					'value'   => array( time() - 3 * HOUR_IN_SECONDS, $yl_day_end ),
-					'compare' => 'BETWEEN',
-					'type'    => 'NUMERIC',
-				),
-			),
-		)
-	);
-	foreach ( $yl_today as $yl_live_id ) :
-		$yl_live = \YallaLMS\Live\Live::get( $yl_live_id );
-		if ( ! $yl_live ) {
-			continue;
-		}
+	$yl_today = D::today();
+	foreach ( $yl_today as $yl_t ) :
 		?>
-	<a class="yl-li" href="<?php echo esc_url( \YallaLMS\Admin\Yalla_Admin::url( 'live', array( 'id' => $yl_live_id ) ) ); ?>"><span class="yl-tag"><?php UI::e_icon( 'video', 13 ); ?></span><div class="t"><b><?php echo esc_html( $yl_live['title'] ); ?></b><span><?php echo esc_html( wp_date( get_option( 'time_format' ), $yl_live['starts_at'] ) . ( $yl_live['course'] ? ' · ' . get_the_title( $yl_live['course'] ) : '' ) ); ?></span></div></a>
+	<a class="yl-li" href="<?php echo esc_url( $yl_t[4] ); ?>"><span class="yl-tag"><?php UI::e_icon( $yl_t[1], 13 ); ?></span><div class="t"><b><?php echo esc_html( $yl_t[2] ); ?></b><span><?php echo esc_html( $yl_t[3] ); ?></span></div></a>
 	<?php endforeach; ?>
 	<?php if ( ! $yl_today ) : ?>
-	<div class="yl-empty" style="padding:18px 10px"><?php esc_html_e( 'No live classes today.', 'yalla-lms' ); ?></div>
+	<div class="yl-empty" style="padding:18px 10px"><?php esc_html_e( 'No live classes or exam deadlines today.', 'yalla-lms' ); ?></div>
 	<?php endif; ?>
 </div>
 <?php endif; ?>

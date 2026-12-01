@@ -14,6 +14,7 @@ use YallaLMS\Courses\Learning;
 use YallaLMS\Courses\Video;
 use YallaLMS\Courses\Post_Types;
 use YallaLMS\Courses\Builder_Rest;
+use YallaLMS\Core\Design;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -62,26 +63,31 @@ $notice   = isset( $_GET['yl_notice'] ) && 'enrol' === $_GET['yl_notice'] && ! $
 	<?php endif; ?>
 	<h1><?php the_title(); ?></h1>
 	<?php
-	if ( has_excerpt() ) :
+	if ( has_excerpt() && Design::feature( 'about' ) ) :
 		?>
 		<p class="yl-clead"><?php echo esc_html( get_the_excerpt() ); ?></p><?php endif; ?>
 	<ul class="yl-cfacts">
+	<?php if ( Design::feature( 'level' ) ) : ?>
 	<li><?php UI::e_icon( 'gauge', 16 ); ?><?php echo esc_html( $levels[ $s['level'] ] ); ?></li>
+	<?php endif; ?>
 	<li><?php UI::e_icon( 'play', 16 ); ?><?php /* translators: %d: lessons */ echo esc_html( sprintf( _n( '%d lesson', '%d lessons', $stats['lessons'], 'yalla-lms' ), $stats['lessons'] ) ); ?></li>
 	<?php
-	if ( $duration ) :
+	if ( $duration && Design::feature( 'duration' ) ) :
 		?>
 			<li><?php UI::e_icon( 'clock', 16 ); ?><?php echo esc_html( Video::runtime_label( $duration ) ); ?></li><?php endif; ?>
 	<?php
-	$rt = \YallaLMS\Courses\Community::rating( $cid ); if ( $rt['count'] ) :
+	$rt = \YallaLMS\Courses\Community::rating( $cid ); if ( $rt['count'] && Design::feature( 'review' ) ) :
 		?>
 			<li class="yl-crate"><span class="yl-stars" style="--r:<?php echo esc_attr( $rt['avg'] ); ?>" aria-hidden="true"></span><b><?php echo esc_html( number_format_i18n( $rt['avg'], 1 ) ); ?></b><?php /* translators: %s: reviews */ echo esc_html( sprintf( _n( '(%s review)', '(%s reviews)', $rt['count'], 'yalla-lms' ), number_format_i18n( $rt['count'] ) ) ); ?></li><?php endif; ?>
 	<?php
-	$n = Course::student_count( $cid ); if ( $n ) :
+	$n = Course::student_count( $cid ); if ( $n && Design::feature( 'total_enrolled' ) ) :
 		?>
 			<li><?php UI::e_icon( 'users', 16 ); ?><?php /* translators: %s: students */ echo esc_html( sprintf( _n( '%s student', '%s students', $n, 'yalla-lms' ), number_format_i18n( $n ) ) ); ?></li><?php endif; ?>
+	<?php if ( Design::feature( 'update_date' ) ) : ?>
+	<li><?php UI::e_icon( 'calendar', 16 ); ?><?php /* translators: %s: date */ echo esc_html( sprintf( __( 'Updated %s', 'yalla-lms' ), wp_date( get_option( 'date_format' ), Course::modified_ts( $cid ) ) ) ); ?></li>
+	<?php endif; ?>
 	</ul>
-	<?php if ( $team ) : ?>
+	<?php if ( $team && Design::feature( 'instructor_info' ) ) : ?>
 	<div class="yl-cteam">
 		<?php
 		foreach ( $team as $u ) :
@@ -99,7 +105,7 @@ $notice   = isset( $_GET['yl_notice'] ) && 'enrol' === $_GET['yl_notice'] && ! $
 	<?php endif; ?>
 	<div class="yl-ccta-in">
 	<?php
-	if ( $uid && ! $enrolled ) :
+	if ( $uid && ! $enrolled && Design::feature( 'wishlist' ) ) :
 			$wished = in_array( $cid, \YallaLMS\Courses\Community::wishlist( $uid ), true );
 		?>
 		<button class="yl-wish<?php echo $wished ? ' on' : ''; ?>" type="button" data-yl-wish aria-pressed="<?php echo $wished ? 'true' : 'false'; ?>" aria-label="<?php esc_attr_e( 'Save to wishlist', 'yalla-lms' ); ?>">
@@ -114,15 +120,18 @@ $notice   = isset( $_GET['yl_notice'] ) && 'enrol' === $_GET['yl_notice'] && ! $
 		?>
 			<div class="yl-cnote"><?php esc_html_e( 'Enrol in the course to open its lessons.', 'yalla-lms' ); ?></div><?php endif; ?>
 	<?php if ( $enrolled ) : ?>
+		<?php if ( Design::feature( 'progress_bar' ) ) : ?>
 		<div class="yl-cprog"><span><?php echo 'completed' === $row['status'] ? esc_html__( 'Completed', 'yalla-lms' ) : esc_html( sprintf( /* translators: %d: percent */ __( '%d%% complete', 'yalla-lms' ), $row['progress'] ) ); ?></span><i class="yl-bar"><i style="width:<?php echo (int) $row['progress']; ?>%"></i></i></div>
+		<?php endif; ?>
 		<a class="yl-cbtn pri" href="<?php echo esc_url( Learning::resume_url( $uid, $cid ) ); ?>"><?php echo $row['progress'] ? esc_html__( 'Continue learning', 'yalla-lms' ) : esc_html__( 'Start learning', 'yalla-lms' ); ?></a>
 			<?php $cert = \YallaLMS\Courses\Certificates::of( $uid, $cid ); if ( $cert ) : ?>
 		<a class="yl-cbtn" href="<?php echo esc_url( \YallaLMS\Courses\Certificates::url( $cert['code'] ) ); ?>"><?php UI::e_icon( 'award', 17 ); ?>&nbsp;<?php esc_html_e( 'View your certificate', 'yalla-lms' ); ?></a>
 		<?php endif; ?>
-			<?php if ( 'completed' === $row['status'] && yalla_lms()->settings()->enabled( 'course.course_retake' ) ) : ?>
-		<button class="yl-cbtn" type="button" data-yl-retake><?php esc_html_e( 'Take the course again', 'yalla-lms' ); ?></button>
-		<?php elseif ( 'active' === $row['status'] && 100 === (int) $row['progress'] ) : ?>
+			<?php if ( Learning::can_complete( $row ) ) : ?>
 		<button class="yl-cbtn" type="button" data-yl-complete-course><?php esc_html_e( 'Complete the course', 'yalla-lms' ); ?></button>
+		<?php endif; ?>
+			<?php if ( Learning::can_restart( $uid, $cid ) ) : ?>
+		<button class="yl-cbtn" type="button" data-yl-retake data-yl-ask="<?php esc_attr_e( 'Reset your progress in this course and start again?', 'yalla-lms' ); ?>"><?php echo 'completed' === $row['status'] ? esc_html__( 'Take the course again', 'yalla-lms' ) : esc_html__( 'Reset progress', 'yalla-lms' ); ?></button>
 		<?php endif; ?>
 			<?php
 			if ( $row['expires_at'] ) :
@@ -174,12 +183,38 @@ $notice   = isset( $_GET['yl_notice'] ) && 'enrol' === $_GET['yl_notice'] && ! $
 				<p class="yl-cfine"><?php /* translators: %d: seats */ echo esc_html( sprintf( _n( 'Only %d seat left', 'Only %d seats left', $left, 'yalla-lms' ), $left ) ); ?></p><?php endif; ?>
 		<p class="yl-cmsg" role="alert" hidden></p>
 	<?php endif; ?>
-	<?php $mat = Course::lines( $cid, 'materials' ); if ( $mat ) : ?>
+	<?php
+	$mat     = Design::feature( 'material' ) ? Course::lines( $cid, 'materials' ) : array();
+	$cert_on = Course::show_certificate( $cid );
+	if ( $mat || $cert_on ) :
+		?>
 		<ul class="yl-cincl">
 		<?php
 		foreach ( $mat as $m ) :
 			?>
-			<li><?php UI::e_icon( 'check', 15 ); ?><?php echo esc_html( $m ); ?></li><?php endforeach; ?></ul>
+			<li><?php UI::e_icon( 'check', 15 ); ?><?php echo esc_html( $m ); ?></li><?php endforeach; ?>
+		<?php if ( $cert_on ) : ?>
+			<li><?php UI::e_icon( 'award', 15 ); ?><?php esc_html_e( 'Certificate of completion', 'yalla-lms' ); ?></li>
+		<?php endif; ?>
+		</ul>
+	<?php endif; ?>
+	<?php if ( Design::feature( 'social_share' ) && 'publish' === get_post_status() ) : ?>
+		<?php
+		$yl_url   = rawurlencode( get_permalink() );
+		$yl_title = rawurlencode( html_entity_decode( get_the_title(), ENT_QUOTES, 'UTF-8' ) );
+		$yl_share = array(
+			'whatsapp' => array( 'WhatsApp', 'https://wa.me/?text=' . $yl_title . '%20' . $yl_url ),
+			'facebook' => array( 'Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' . $yl_url ),
+			'x'        => array( 'X', 'https://x.com/intent/post?url=' . $yl_url . '&text=' . $yl_title ),
+			'linkedin' => array( 'LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' . $yl_url ),
+		);
+		?>
+		<div class="yl-cshare"><span><?php esc_html_e( 'Share', 'yalla-lms' ); ?></span>
+		<?php foreach ( $yl_share as $yl_net => $yl_s ) : ?>
+			<a href="<?php echo esc_url( $yl_s[1] ); ?>" target="_blank" rel="noopener nofollow" data-net="<?php echo esc_attr( $yl_net ); ?>"><?php echo esc_html( $yl_s[0] ); ?></a>
+		<?php endforeach; ?>
+		<button type="button" data-yl-copy="<?php echo esc_url( get_permalink() ); ?>" data-done="<?php esc_attr_e( 'Link copied', 'yalla-lms' ); ?>"><?php UI::e_icon( 'link', 15 ); ?><?php esc_html_e( 'Copy link', 'yalla-lms' ); ?></button>
+		</div>
 	<?php endif; ?>
 	</div>
 	</aside>
@@ -188,7 +223,7 @@ $notice   = isset( $_GET['yl_notice'] ) && 'enrol' === $_GET['yl_notice'] && ! $
 
 <div class="yl-cwrap yl-cbody">
 	<div class="yl-cmain">
-	<?php $learn = Course::lines( $cid, 'benefits' ); if ( $learn ) : ?>
+	<?php $learn = Design::feature( 'benefits' ) ? Course::lines( $cid, 'benefits' ) : array(); if ( $learn ) : ?>
 	<section class="yl-cbox"><h2><?php esc_html_e( 'What you’ll learn', 'yalla-lms' ); ?></h2><ul class="yl-cgrid">
 		<?php
 		foreach ( $learn as $l ) :
@@ -196,14 +231,16 @@ $notice   = isset( $_GET['yl_notice'] ) && 'enrol' === $_GET['yl_notice'] && ! $
 		<li><?php UI::e_icon( 'check', 16 ); ?><?php echo esc_html( $l ); ?></li><?php endforeach; ?></ul></section>
 	<?php endif; ?>
 
-	<?php if ( get_the_content() ) : ?>
+	<?php if ( get_the_content() && Design::feature( 'description' ) ) : ?>
 	<section class="yl-csec"><h2><?php esc_html_e( 'About this course', 'yalla-lms' ); ?></h2><div class="yl-prose"><?php the_content(); ?></div></section>
 	<?php endif; ?>
 
 	<?php if ( $tree && ( ! $s['coming_soon'] || $s['curriculum_preview'] || 'publish' === get_post_status() ) ) : ?>
 	<section class="yl-csec">
 	<h2><?php esc_html_e( 'Curriculum', 'yalla-lms' ); ?></h2>
-	<p class="yl-cmut"><?php echo esc_html( sprintf( /* translators: 1: topics 2: lessons */ __( '%1$d topics · %2$d lessons', 'yalla-lms' ), count( $tree ), $stats['lessons'] ) . ( $stats['runtime'] ? ' · ' . Video::runtime_label( $stats['runtime'] ) : '' ) ); ?></p>
+		<?php if ( Course::show_summary() ) : ?>
+	<p class="yl-cmut"><?php echo esc_html( sprintf( /* translators: %d: topics */ _n( '%d topic', '%d topics', count( $tree ), 'yalla-lms' ), count( $tree ) ) . ' · ' . sprintf( /* translators: %d: lessons */ _n( '%d lesson', '%d lessons', $stats['lessons'], 'yalla-lms' ), $stats['lessons'] ) . ( $stats['runtime'] ? ' · ' . Video::runtime_label( $stats['runtime'] ) : '' ) ); ?></p>
+	<?php endif; ?>
 	<div class="yl-ccur">
 		<?php foreach ( $tree as $i => $t ) : ?>
 		<details<?php echo 0 === $i ? ' open' : ''; ?>><summary><span class="n"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span><b><?php echo esc_html( $t['title'] ); ?></b><span class="c"><?php echo count( $t['items'] ); ?></span></summary>
@@ -240,21 +277,21 @@ $notice   = isset( $_GET['yl_notice'] ) && 'enrol' === $_GET['yl_notice'] && ! $
 	</section>
 	<?php endif; ?>
 
-	<?php $req = Course::lines( $cid, 'requirements' ); if ( $req ) : ?>
+	<?php $req = Design::feature( 'requirements' ) ? Course::lines( $cid, 'requirements' ) : array(); if ( $req ) : ?>
 	<section class="yl-csec"><h2><?php esc_html_e( 'Requirements', 'yalla-lms' ); ?></h2><ul class="yl-clist">
 		<?php
 		foreach ( $req as $r ) :
 			?>
 		<li><?php echo esc_html( $r ); ?></li><?php endforeach; ?></ul></section>
 	<?php endif; ?>
-	<?php $aud = Course::lines( $cid, 'audience' ); if ( $aud ) : ?>
+	<?php $aud = Design::feature( 'target_audience' ) ? Course::lines( $cid, 'audience' ) : array(); if ( $aud ) : ?>
 	<section class="yl-csec"><h2><?php esc_html_e( 'Who it’s for', 'yalla-lms' ); ?></h2><ul class="yl-clist">
 		<?php
 		foreach ( $aud as $a ) :
 			?>
 		<li><?php echo esc_html( $a ); ?></li><?php endforeach; ?></ul></section>
 	<?php endif; ?>
-	<?php $news = $enrolled ? \YallaLMS\Courses\Community::announcements( array( $cid ), 3 ) : array(); if ( $news ) : ?>
+	<?php $news = $enrolled && Design::feature( 'announcements' ) ? \YallaLMS\Courses\Community::announcements( array( $cid ), 3 ) : array(); if ( $news ) : ?>
 	<section class="yl-csec"><h2><?php esc_html_e( 'Announcements', 'yalla-lms' ); ?></h2>
 		<?php
 		foreach ( $news as $a ) :
@@ -273,7 +310,7 @@ $notice   = isset( $_GET['yl_notice'] ) && 'enrol' === $_GET['yl_notice'] && ! $
 		)
 	);
 	$mine    = $uid ? \YallaLMS\Courses\Community::review_of( $uid, $cid ) : null;
-	if ( $reviews || $enrolled ) :
+	if ( ( $reviews || $enrolled ) && Design::feature( 'review' ) ) :
 		?>
 	<section class="yl-csec" id="reviews"><h2><?php esc_html_e( 'Reviews', 'yalla-lms' ); ?></h2>
 		<?php if ( $rt['count'] ) : ?>

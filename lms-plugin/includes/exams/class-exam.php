@@ -114,6 +114,10 @@ final class Exam {
 	public static function initial_settings() {
 		$saved = get_option( self::DEFAULTS_OPTION, array() );
 		$out   = self::defaults();
+		// Settings › Exams › Exam integrity: the starting point for proctoring.
+		$set                   = yalla_lms()->settings();
+		$out['full_screen']    = (bool) $set->enabled( 'exams.require_full_screen' );
+		$out['max_violations'] = max( 0, (int) $set->get( 'exams.tab_switch_violations_before_auto_submit', 0 ) );
 		foreach ( is_array( $saved ) ? $saved : array() as $k => $v ) {
 			if ( array_key_exists( $k, $out ) && ! in_array( $k, array( 'starts_at', 'ends_at', 'drip_date', 'drip_after', 'password' ), true ) ) {
 				$out[ $k ] = $v;
@@ -172,7 +176,8 @@ final class Exam {
 		$iv = array();
 		foreach ( (array) $s['intervals'] as $n => $i ) {
 			if ( is_array( $i ) && isset( $i['min'], $i['max'] ) ) {
-				if ( (int) $i['min'] > (int) $i['max'] ) {
+				$kw = Exam_Math::keyword( $i['keyword'] ?? '' );
+				if ( '' === $kw && (int) $i['min'] > (int) $i['max'] ) {
 					/* translators: %d: row number */
 					return new \WP_Error( 'intervals', sprintf( __( 'In result message %d, “from” has to be lower than “to”.', 'yalla-lms' ), (int) $n + 1 ), array( 'field' => 'intervals' ) );
 				}
@@ -180,6 +185,7 @@ final class Exam {
 					'min'     => max( 0, min( 100, (int) $i['min'] ) ),
 					'max'     => max( 0, min( 100, (int) $i['max'] ) ),
 					'message' => sanitize_textarea_field( (string) ( $i['message'] ?? '' ) ),
+					'keyword' => $kw,
 				);
 			}
 		}
@@ -311,6 +317,12 @@ final class Exam {
 			return new \WP_Error( 'closed', __( 'This exam has closed.', 'yalla-lms' ) );
 		}
 		return true;
+	}
+
+	/** Proctored: full screen, or leaving the window is counted. */
+	public static function proctored( $exam_id ) {
+		$s = self::settings( $exam_id );
+		return (bool) $s['full_screen'] || (int) $s['max_violations'] > 0;
 	}
 
 	public static function is_closed( $exam_id ) {

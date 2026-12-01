@@ -178,7 +178,7 @@ final class Attempts {
 				'questions'   => wp_json_encode( $questions ),
 				'responses'   => wp_json_encode( new \stdClass() ),
 				'guest'       => $guest ? wp_json_encode( $guest ) : null,
-				'ip'          => \YallaLMS\Protection\Watermark::ip(),
+				'ip'          => yalla_lms()->settings()->enabled( 'exams.do_not_store_ip_addresses' ) ? '' : \YallaLMS\Protection\Watermark::ip(),
 				'started_at'  => gmdate( 'Y-m-d H:i:s', $now ),
 				'deadline_at' => $deadline ? gmdate( 'Y-m-d H:i:s', $deadline ) : null,
 			)
@@ -196,9 +196,14 @@ final class Attempts {
 		return $a['deadline_at'] ? max( 0, strtotime( $a['deadline_at'] . ' UTC' ) - time() ) : null;
 	}
 
-	/** Submits (or abandons) an attempt whose time ran out. Small grace for network delay. */
+	/** Settings › Exams › Grace period after time ends, in seconds. */
+	public static function grace() {
+		return max( 0, min( 600, (int) yalla_lms()->settings()->get( 'exams.grace_period_after_time_ends', 15 ) ) );
+	}
+
+	/** Submits (or abandons) an attempt whose time ran out, after the grace period for answers in transit. */
 	public static function expire_if_needed( array $a ) {
-		if ( 'in_progress' === $a['status'] && $a['deadline_at'] && strtotime( $a['deadline_at'] . ' UTC' ) + 15 < time() ) {
+		if ( 'in_progress' === $a['status'] && Exam_Math::expired( $a['deadline_at'] ? strtotime( $a['deadline_at'] . ' UTC' ) : null, time(), self::grace() ) ) {
 			$s = Exam::settings( $a['exam_id'] );
 			return 'abandon' === $s['when_time_ends'] ? self::abandon( $a, 'expired' ) : self::finish( $a, 'timeout' );
 		}
@@ -450,6 +455,7 @@ final class Attempts {
 		);
 		$a = self::get( $a['id'] );
 		if ( $was_pending && 'graded' === $a['status'] ) {
+			$a['graded_by_hand'] = true;
 			self::after_result( $a );
 		}
 		do_action( 'yalla_lms_exam_graded', $a );
@@ -472,10 +478,11 @@ final class Attempts {
 		 * @param array $a Attempt.
 		 */
 		do_action( 'yalla_lms_exam_result', $a );
-		$u  = $a['user_id'] ? get_userdata( $a['user_id'] ) : null;
-		$to = $u ? $u->user_email : ( $a['guest']['email'] ?? '' );
-		if ( $s['email_student'] && is_email( $to ) && ( ! $s['email_only_passed'] || (int) $a['passed'] ) ) {
-			wp_mail(
+		$u   = $a['user_id'] ? get_userdata( $a['user_id'] ) : null;
+		$to  = $u ? $u->user_email : ( $a['guest']['email'] ?? '' );
+		$key = ! empty( $a['graded_by_hand'] ) ? 'student_emails_exam_graded_manual_review' : 'student_emails_quiz_or_exam_completed';
+		if ( $s['email_student'] && is_email( $to ) && ( ! $s['email_only_passed'] || (int) $a['passed'] ) && \YallaLMS\Core\Emails::on( $key, (int) $a['user_id'] ) ) {
+			\YallaLMS\Core\Mailer::send(
 				$to,
 				/* translators: %s: exam */
 				sprintf( __( 'Your result: %s', 'yalla-lms' ), get_the_title( $a['exam_id'] ) ),
@@ -484,7 +491,7 @@ final class Attempts {
 			);
 		}
 		if ( $s['email_admin'] ) {
-			wp_mail( get_option( 'admin_email' ), sprintf( /* translators: 1: student 2: exam */ __( '%1$s finished %2$s', 'yalla-lms' ), $u ? $u->display_name : ( $a['guest']['name'] ?? __( 'A guest', 'yalla-lms' ) ), get_the_title( $a['exam_id'] ) ), sprintf( /* translators: 1: percent 2: link */ __( "Score: %1\$s%%\n%2\$s", 'yalla-lms' ), $a['percent'] + 0, admin_url( 'admin.php?page=yalla&view=results&attempt=' . $a['id'] ) ) );
+			\YallaLMS\Core\Mailer::send( get_option( 'admin_email' ), sprintf( /* translators: 1: student 2: exam */ __( '%1$s finished %2$s', 'yalla-lms' ), $u ? $u->display_name : ( $a['guest']['name'] ?? __( 'A guest', 'yalla-lms' ) ), get_the_title( $a['exam_id'] ) ), sprintf( /* translators: 1: percent 2: link */ __( "Score: %1\$s%%\n%2\$s", 'yalla-lms' ), $a['percent'] + 0, admin_url( 'admin.php?page=yalla&view=results&attempt=' . $a['id'] ) ) );
 		}
 	}
 
@@ -527,6 +534,52 @@ final class Attempts {
 			default:
 				return max( $p );
 		}
+	}
+
+	/**
+	 * Deletes one attempt and the files uploaded for it.
+	 *
+	 * @param array $a Attempt.
+	 */
+	public static function delete( array $a ) {
+		global $wpdb;
+		$files = get_posts(
+			array(
+				'post_type'      => 'attachment',
+				'post_status'    => 'any',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+				'meta_key'       => '_yl_exam_attempt', // phpcs:ignore WordPress.DB.SlowDBQuery
+				'meta_value'     => (int) $a['id'], // phpcs:ignore WordPress.DB.SlowDBQuery
+			)
+		);
+		foreach ( $files as $f ) {
+			wp_delete_attachment( (int) $f, true );
+		}
+		$wpdb->delete( self::t(), array( 'id' => (int) $a['id'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the plugin's own attempts table.
+		do_action( 'yalla_lms_exam_attempt_deleted', $a );
+	}
+
+	/**
+	 * Settings › Exams › Delete results older than: runs with the daily clean-up.
+	 *
+	 * @return int Attempts deleted.
+	 */
+	public static function delete_old() {
+		global $wpdb;
+		$months = (int) yalla_lms()->settings()->get( 'exams.delete_results_older_than', 0 );
+		if ( $months <= 0 ) {
+			return 0;
+		}
+		$before = gmdate( 'Y-m-d H:i:s', strtotime( '-' . $months . ' months' ) );
+		$ids    = $wpdb->get_col( $wpdb->prepare( 'SELECT id FROM ' . self::t() . " WHERE status <> 'in_progress' AND COALESCE(finished_at, started_at) < %s LIMIT 2000", $before ) ); // phpcs:ignore WordPress.DB
+		foreach ( (array) $ids as $id ) {
+			$a = self::get( (int) $id );
+			if ( $a ) {
+				self::delete( $a );
+			}
+		}
+		return count( (array) $ids );
 	}
 
 	/** Attempt list for admin results. */

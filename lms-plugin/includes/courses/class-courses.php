@@ -19,6 +19,10 @@ final class Courses {
 		( new Certificates() )->register();
 		( new Community() )->register();
 		( new Dashboard() )->register();
+		( new Catalog() )->register();
+		( new \YallaLMS\Integrations\Webhooks() )->register();
+		( new Gradebook() )->register();
+		( new Drip_Notices() )->register();
 		add_action( 'init', array( $this, 'maybe_flush_rewrites' ), 99 );
 	}
 
@@ -31,7 +35,7 @@ final class Courses {
 		$base    = Post_Types::course_base();
 		$missing = false;
 		$dash    = Dashboard::page_id() ? get_page_uri( Dashboard::page_id() ) : '';
-		$need    = array( '^certificate/([A-Za-z0-9-]+)/?$', '^' . $base . '/([^/]+)/lesson/([^/]+)/?$' );
+		$need    = array( '^certificate/([A-Za-z0-9-]+)/?$', '^' . $base . '/([^/]+)/' . Post_Types::segment( 'lesson' ) . '/([^/]+)/?$', '^' . $base . '/([^/]+)/' . Post_Types::segment( 'assignment' ) . '/([^/]+)/?$', '^' . $base . '/([^/]+)/' . Post_Types::segment( 'exam' ) . '/([^/]+)/?$', $base . '/?$' );
 		foreach ( $need as $rule ) {
 			if ( ! isset( $rules[ $rule ] ) ) {
 				$missing = true;

@@ -1,6 +1,6 @@
 <?php
 /**
- * Shown to visitors until Yalla LMS is activated.
+ * Shown to visitors until Yalla LMS is activated, and during maintenance mode ($yl_message).
  *
  * @package YallaLMS
  */
@@ -25,7 +25,7 @@ p{color:var(--mut);margin:0 auto;max-width:44ch}
 <body>
 <main>
 <h1><?php echo esc_html( get_bloginfo( 'name' ) ); ?></h1>
-<p><?php esc_html_e( 'Our new learning platform is almost ready. Please check back soon.', 'yalla-lms' ); ?></p>
+<p><?php echo isset( $yl_message ) ? esc_html( $yl_message ) : esc_html__( 'Our new learning platform is almost ready. Please check back soon.', 'yalla-lms' ); ?></p>
 </main>
 </body>
 </html>

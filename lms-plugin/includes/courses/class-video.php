@@ -18,6 +18,28 @@ final class Video {
 
 	const SOURCES = array( 'html5', 'youtube', 'vimeo', 'bunny', 'external', 'embedded', 'shortcode' );
 
+	/** Settings › Course › Preferred Video Source labels => source keys. */
+	const SOURCE_LABELS = array(
+		'HTML 5 (mp4)' => 'html5',
+		'External URL' => 'external',
+		'YouTube'      => 'youtube',
+		'Vimeo'        => 'vimeo',
+		'Embedded'     => 'embedded',
+		'Shortcode'    => 'shortcode',
+		'Bunny Stream' => 'bunny',
+	);
+
+	/** Sources instructors may pick (Settings › Course › Preferred Video Source). */
+	public static function allowed_sources() {
+		$out = array();
+		foreach ( (array) yalla_lms()->settings()->get( 'course.preferred_video_source', array() ) as $label ) {
+			if ( isset( self::SOURCE_LABELS[ $label ] ) ) {
+				$out[] = self::SOURCE_LABELS[ $label ];
+			}
+		}
+		return $out;
+	}
+
 	public static function sanitize( array $v ) {
 		$source = isset( $v['source'] ) && in_array( $v['source'], self::SOURCES, true ) ? $v['source'] : '';
 		$out    = array(
@@ -139,7 +161,13 @@ final class Video {
 				if ( $protection && $s->enabled( 'course.use_yalla_player_for_' . $v['source'] ) ) {
 					return $protection->render_video( $args + array( 'url' => $v['url'] ) );
 				}
-				return (string) wp_oembed_get( $v['url'] );
+				$html = (string) wp_oembed_get( $v['url'] );
+				if ( '' === $html ) {
+					// oEmbed unreachable: the host's own embed address still plays.
+					$embed = \YallaLMS\Protection\Protection::embed_url( $v['url'] );
+					$html  = $embed ? '<div class="yl-public-video"><iframe src="' . esc_url( $embed ) . '" title="' . esc_attr( $title ) . '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>' : '';
+				}
+				return $html;
 			case 'bunny':
 				return $protection ? $protection->render_video( $args + array( 'bunny' => $v['url'] ) ) : '';
 			case 'external':

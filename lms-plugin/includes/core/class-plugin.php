@@ -67,6 +67,9 @@ final class Plugin {
 		( new Auth_Rest( $this->auth() ) )->register();
 		$this->services['login_page'] = new Login_Page( $this->settings(), $this->auth() );
 		$this->services['login_page']->register();
+		( new \YallaLMS\Auth\WP_Login_Guard( $this->settings(), $this->auth() ) )->register();
+		$this->services['account'] = new \YallaLMS\Auth\Account( $this->settings(), $this->auth() );
+		$this->services['account']->register();
 		$this->protection()->register();
 
 		( new Mailer( $this->settings() ) )->register();
@@ -76,11 +79,13 @@ final class Plugin {
 		( new \YallaLMS\Exams\Exams() )->register();
 		( new \YallaLMS\Integrations\Yallapp_Bridge() )->register();
 		( new Notifier() )->register();
+		( new Emails() )->register();
 		( new \YallaLMS\Payments\WooCommerce() )->register();
 		( new \YallaLMS\Live\Live() )->register();
 		( new \YallaLMS\Courses\Instructors() )->register();
 		( new \YallaLMS\Admin\Reports() )->register();
 		( new \YallaLMS\Admin\Certificates_Admin() )->register();
+		( new Site_Options( $this->settings() ) )->register();
 
 		/**
 		 * Fires after Yalla LMS loaded with an active licence.
@@ -118,6 +123,11 @@ final class Plugin {
 	/** @return Login_Page|null */
 	public function login_page() {
 		return isset( $this->services['login_page'] ) ? $this->services['login_page'] : null;
+	}
+
+	/** @return \YallaLMS\Auth\Account|null */
+	public function account() {
+		return isset( $this->services['account'] ) ? $this->services['account'] : null;
 	}
 
 	/** @return Courses|null */

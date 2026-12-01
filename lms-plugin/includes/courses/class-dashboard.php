@@ -34,14 +34,22 @@ final class Dashboard {
 		add_shortcode( 'yalla_dashboard', '__return_empty_string' );
 	}
 
+	/** Settings › General › Dashboard Page, else the page Yalla LMS created. */
 	public static function page_id() {
+		$chosen = (int) yalla_lms()->settings()->get( 'general.dashboard_page', 0 );
+		if ( $chosen && 'page' === get_post_type( $chosen ) && 'publish' === get_post_status( $chosen ) ) {
+			return $chosen;
+		}
 		return (int) get_option( self::OPTION_PAGE, 0 );
 	}
 
 	public static function url( $tab = '' ) {
 		$id   = self::page_id();
 		$base = $id ? get_permalink( $id ) : home_url( '/dashboard/' );
-		return $tab && 'home' !== $tab ? trailingslashit( $base ) . user_trailingslashit( $tab ) : $base;
+		if ( ! $tab || 'home' === $tab ) {
+			return $base;
+		}
+		return Post_Types::pretty_links() ? trailingslashit( $base ) . user_trailingslashit( $tab ) : add_query_arg( self::QUERY, $tab, $base );
 	}
 
 	public function ensure_page() {
@@ -99,7 +107,16 @@ final class Dashboard {
 
 	public static function tab() {
 		$t = (string) get_query_var( self::QUERY );
-		return in_array( $t, self::TABS, true ) ? $t : 'home';
+		return in_array( $t, self::TABS, true ) && self::tab_on( $t ) ? $t : 'home';
+	}
+
+	/** Orders and certificates follow Settings › Account Pages › Account Sections. */
+	public static function tab_on( $tab ) {
+		$map = array(
+			'orders'       => 'orders_and_invoices',
+			'certificates' => 'certificates',
+		);
+		return ! isset( $map[ $tab ] ) || \YallaLMS\Auth\Account::section( $map[ $tab ] );
 	}
 
 	/* ------------------------------------------------------------------ data */
@@ -276,44 +293,40 @@ final class Dashboard {
 				)
 			);
 		}
-		$data  = array(
+		$data = array(
 			'ID'           => $uid,
 			'first_name'   => $first,
 			'last_name'    => $last,
 			'display_name' => trim( $first . ' ' . $last ),
 			'description'  => sanitize_textarea_field( (string) $r->get_param( 'bio' ) ),
 		);
-		$email = sanitize_email( (string) $r->get_param( 'email' ) );
-		$user  = get_userdata( $uid );
-		if ( $email && $email !== $user->user_email ) {
-			if ( ! is_email( $email ) ) {
-				return new WP_Error(
-					'email',
-					__( 'That email address doesn’t look right.', 'yalla-lms' ),
-					array(
-						'status' => 400,
-						'field'  => 'email',
-					)
-				);
-			}
-			if ( email_exists( $email ) ) {
-				return new WP_Error(
-					'email',
-					__( 'Another account already uses this email.', 'yalla-lms' ),
-					array(
-						'status' => 400,
-						'field'  => 'email',
-					)
-				);
-			}
-			$data['user_email'] = $email;
-		}
+		// Email and phone change only through a code (Settings › Account Pages), see Auth\Account.
 		$res = wp_update_user( $data );
 		if ( is_wp_error( $res ) ) {
 			$res->add_data( array( 'status' => 400 ) );
 			return $res;
 		}
-		update_user_meta( $uid, 'yalla_timezone', sanitize_text_field( (string) $r->get_param( 'timezone' ) ) );
+		if ( null !== $r->get_param( 'timezone' ) ) {
+			update_user_meta( $uid, 'yalla_timezone', sanitize_text_field( (string) $r->get_param( 'timezone' ) ) );
+		}
+		foreach ( array(
+			'country'    => 'yalla_country',
+			'city'       => 'yalla_city',
+			'birth_date' => 'yalla_birth_date',
+			'job_title'  => 'yalla_job_title',
+		) as $param => $meta ) {
+			if ( null === $r->get_param( $param ) ) {
+				continue;
+			}
+			$val = substr( sanitize_text_field( (string) $r->get_param( $param ) ), 0, 120 );
+			if ( 'country' === $param && ! isset( Phone::COUNTRIES[ strtoupper( $val ) ] ) ) {
+				$val = '';
+			}
+			if ( 'birth_date' === $param && ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $val ) ) {
+				$val = '';
+			}
+			update_user_meta( $uid, $meta, 'country' === $param ? strtoupper( $val ) : $val );
+		}
 		return array(
 			'ok'      => true,
 			'message' => __( 'Profile saved.', 'yalla-lms' ),

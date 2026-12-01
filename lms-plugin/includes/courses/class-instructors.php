@@ -170,7 +170,7 @@ final class Instructors {
 		}
 		update_user_meta( $u->ID, self::STATUS, 'pending' );
 		if ( $s->enabled( 'email.admin_emails_new_instructor_application' ) ) {
-			wp_mail(
+			\YallaLMS\Core\Mailer::send(
 				get_option( 'admin_email' ),
 				/* translators: %s: applicant */
 				sprintf( __( 'New instructor application: %s', 'yalla-lms' ), Builder_Rest::user_name( $u ) ),
@@ -199,7 +199,7 @@ final class Instructors {
 		}
 		update_user_meta( $u->ID, self::STATUS, 'approved' );
 		if ( $notify && 'pending' === $was && is_email( $u->user_email ) && yalla_lms()->settings()->enabled( 'email.instructor_emails_application_approved' ) ) {
-			wp_mail(
+			\YallaLMS\Core\Mailer::send(
 				$u->user_email,
 				/* translators: %s: site */
 				sprintf( __( 'You can now teach on %s', 'yalla-lms' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ),

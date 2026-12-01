@@ -273,7 +273,8 @@ final class AdapterContractTest extends TestCase {
 			$this->assertSame( 'native', $q['render_mode'] );
 			$this->assertStringNotContainsString( '"correct"', wp_json_encode( $q ), 'no correct answers reach the app' );
 			foreach ( $q['options'] as $o ) {
-				if ( in_array( $o['label'], array( 'B', 'True' ), true ) ) {
+				// The true/false labels follow the site language.
+				if ( in_array( $o['label'], array( 'B', 'True', __( 'True', 'yalla-lms' ) ), true ) ) {
 					$answers[] = array(
 						'question_id' => $q['id'],
 						'option_ids'  => array( $o['id'] ),
@@ -293,6 +294,25 @@ final class AdapterContractTest extends TestCase {
 		$history = self::$a->attempts( self::$f['student'], 1, 10 );
 		$this->assertSame( 1, $history['total'] );
 		$this->shape( $history['items'][0], 'AttemptResult' );
+	}
+
+	/** @depends test_exam_attempt_and_result */
+	public function test_exams_with_a_whatsapp_identity_check_open_on_the_website() {
+		$set  = yalla_lms()->settings();
+		$was  = $set->get( 'exams.verify_identity_by_whatsapp_before_proctored_exams' );
+		$keep = Exam::settings( self::$f['exam'] );
+		$set->update( array( 'exams.verify_identity_by_whatsapp_before_proctored_exams' => true ) );
+		Exam::save_settings( self::$f['exam'], array( 'max_violations' => 3 ) );
+		try {
+			$attempt = self::$a->start_attempt( self::$f['exam'], self::$f['student'] );
+			$this->shape( $attempt, 'Attempt' );
+			$this->assertSame( 0, $attempt['id'], 'no attempt starts without the code' );
+			$this->assertSame( 'webview', $attempt['questions'][0]['render_mode'] );
+			$this->assertNull( \YallaLMS\Exams\Attempts::open_attempt( self::$f['student'], self::$f['exam'] ) );
+		} finally {
+			$set->update( array( 'exams.verify_identity_by_whatsapp_before_proctored_exams' => $was ) );
+			Exam::save_settings( self::$f['exam'], array( 'max_violations' => (int) $keep['max_violations'] ) );
+		}
 	}
 
 	/** @depends test_exam_attempt_and_result */

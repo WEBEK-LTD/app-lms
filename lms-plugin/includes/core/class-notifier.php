@@ -47,7 +47,7 @@ final class Notifier {
 	 * @return bool Whether it was handed to Waabek.
 	 */
 	public static function whatsapp( $user_id, $event, $text ) {
-		if ( ! $user_id || ! self::wants( $event ) || ! yalla_lms()->waabek() ) {
+		if ( ! $user_id || ! self::wants( $event ) || ! yalla_lms()->waabek() || \YallaLMS\Auth\Account::muted( $user_id, 'whatsapp' ) ) {
 			return false;
 		}
 		$phone = preg_replace( '/\D/', '', (string) get_user_meta( (int) $user_id, Phone::META, true ) );

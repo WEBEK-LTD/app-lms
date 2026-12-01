@@ -50,7 +50,7 @@ foreach ( $tabs as $k => $t ) {
 $args = array(
 	'post_type'      => Post_Types::COURSE,
 	'post_status'    => $tabs[ $tab ][1],
-	'posts_per_page' => 20,
+	'posts_per_page' => Yalla_Admin::per_page(),
 	'paged'          => $paged,
 	'orderby'        => 'modified',
 	'order'          => 'DESC',
@@ -243,6 +243,7 @@ $can_write  = yalla_lms()->gate()->can_write();
 						array(
 							'status' => $tab,
 							's'      => $search,
+							'cat'    => $cat ? $cat : null,
 							'p'      => $paged - 1,
 						)
 					)
@@ -261,6 +262,7 @@ $can_write  = yalla_lms()->gate()->can_write();
 						array(
 							'status' => $tab,
 							's'      => $search,
+							'cat'    => $cat ? $cat : null,
 							'p'      => $paged + 1,
 						)
 					)

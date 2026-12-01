@@ -34,6 +34,7 @@
 					if (!keep) { n.removeAttribute(at.name); }
 				});
 				if (n.tagName === 'A') { n.setAttribute('rel', 'noopener nofollow'); n.setAttribute('target', '_blank'); }
+				if (n.tagName === 'IMG' && C.lazy) { n.setAttribute('loading', 'lazy'); }
 				clean(n);
 			});
 		})(tpl.content);
@@ -51,17 +52,22 @@
 
 	var start = $('[data-yx-start]'), play = $('[data-yx-play]'), live = $('[data-yx-live]');
 	var S = null, X = null, pages = [], page = 0, dirty = {}, savedAt = 0, saveTimer = null, saving = false, endAt = 0, qEndAt = 0, finishing = false, checked = {}, lastViolation = 0, ticker = null;
+	var pageEnd = {}, pageGone = {}, moved = false, challenge = '';
+	// This tab's seat: with "one open attempt per student", the last tab to open the attempt holds it.
+	var SEAT = (function () { var a = new Uint8Array(12), s = ''; (window.crypto || window.msCrypto).getRandomValues(a); for (var i = 0; i < a.length; i++) { s += ('0' + a[i].toString(16)).slice(-2); } return s; })();
+	var lazy = C.lazy ? ' loading="lazy"' : '';
 
 	/* ------------------------------------------------------------- network */
 
 	function api(path, data, method) {
 		var opts = { method: method || 'POST', credentials: 'same-origin', headers: { 'X-WP-Nonce': C.nonce } };
+		if (data instanceof FormData) { data.append('seat', SEAT); } else if (data) { data = Object.assign({}, data, { seat: SEAT }); }
 		if (data instanceof FormData) { opts.body = data; } else if (data && opts.method !== 'GET') { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(data); }
 		var url = C.rest + path;
 		if (opts.method === 'GET' && data) { url += (url.indexOf('?') < 0 ? '?' : '&') + new URLSearchParams(data).toString(); }
 		return fetch(url, opts).then(function (r) {
 			return r.json().catch(function () { return {}; }).then(function (j) {
-				if (!r.ok) { var e = new Error(j && j.message ? j.message : t.network); e.code = j && j.code; e.data = j && j.data; e.status = r.status; throw e; }
+				if (!r.ok) { var e = new Error(j && j.message ? j.message : t.network); e.code = j && j.code; e.data = j && j.data; e.status = r.status; if (e.code === 'moved') { showMoved(); } throw e; }
 				return j;
 			});
 		}, function () { var e = new Error(t.network); e.code = 'network'; throw e; });
@@ -70,24 +76,66 @@
 	/* --------------------------------------------------------------- start */
 
 	var form = $('[data-yx-start-form]');
+	var GUEST_KEY = 'yalla_exam_guest';
+	function store(k, v) { try { if (v === null) { localStorage.removeItem(k); } else { localStorage.setItem(k, JSON.stringify(v)); } } catch (e) {} }
+	function stored(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
 	if (form) {
+		// Settings › Exams › Show information form once: a guest's details from last time.
+		var known = C.remember ? stored(GUEST_KEY) : null, fields = $$('input[name=name],input[name=email],input[name=phone]', form);
+		if (known && fields.length && fields.every(function (i) { return !i.required || known[i.name]; })) {
+			fields.forEach(function (i) { i.value = known[i.name] || ''; i.closest('label').hidden = true; });
+			var who = el('p', 'yx-mut yx-known', esc(fmt(t.asGuest, known.name || known.email || '')) + ' ');
+			var ch = el('button', 'yx-link', esc(t.notYou));
+			ch.type = 'button';
+			ch.onclick = function () { store(GUEST_KEY, null); fields.forEach(function (i) { i.value = ''; i.closest('label').hidden = false; }); who.remove(); };
+			who.appendChild(ch);
+			form.insertBefore(who, form.firstChild);
+		}
+		var vbox = $('[data-yx-verify]', form);
 		form.addEventListener('submit', function (ev) {
 			ev.preventDefault();
 			var err = $('.yx-err', form), btn = $('button[type=submit]', form);
 			err.hidden = true;
 			var fd = new FormData(form);
-			if (C.full) { goFull(); }
-			btn.disabled = true;
-			var p = C.resume ? api('state', { token: C.resume }, 'GET') : api('start', {
-				exam: C.exam,
-				password: fd.get('password') || '',
-				guest: { name: fd.get('name') || '', email: fd.get('email') || '', phone: fd.get('phone') || '' }
-			});
-			p.then(boot).catch(function (e) {
+			var guest = { name: fd.get('name') || '', email: fd.get('email') || '', phone: fd.get('phone') || '' };
+			var fail = function (e) {
 				btn.disabled = false;
 				err.textContent = e.message;
 				err.hidden = false;
 				if (document.fullscreenElement) { document.exitFullscreen().catch(function () {}); }
+			};
+			// Settings › Exams › Verify identity by WhatsApp: a code first, then the exam.
+			if (vbox && !C.resume && !challenge) {
+				btn.disabled = true;
+				api('verify', { exam: C.exam, guest: guest }).then(function (r) {
+					challenge = r.challenge;
+					btn.disabled = false;
+					vbox.hidden = false;
+					$('[data-yx-sent]', vbox).textContent = fmt(t.codeSent, '\u2066' + r.sent_to + '\u2069');
+					var ci = $('input[name=code]', vbox); ci.required = true; ci.focus();
+				}).catch(fail);
+				return;
+			}
+			if (C.full) { goFull(); }
+			btn.disabled = true;
+			var p = C.resume ? api('state', { token: C.resume, claim: 1 }, 'GET') : api('start', {
+				exam: C.exam,
+				password: fd.get('password') || '',
+				guest: guest,
+				challenge: challenge,
+				code: fd.get('code') || ''
+			});
+			p.then(function (st) {
+				if (C.remember && (guest.name || guest.email)) { store(GUEST_KEY, guest); }
+				boot(st);
+			}).catch(function (e) {
+				if (e.code === 'verify' && vbox) {
+					var ci = $('input[name=code]', vbox);
+					if (ci) { ci.value = ''; }
+					// An expired or used-up code: the next press sends a new one.
+					if (e.data && ['expired', 'used', 'too_many_attempts', 'locked'].indexOf(e.data.reason) > -1) { challenge = ''; vbox.hidden = true; if (ci) { ci.required = false; } }
+				}
+				fail(e);
 			});
 		});
 		if (C.auto) { form.querySelector('[name=agree]').checked = true; form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit')); }
@@ -131,6 +179,7 @@
 		ticker = setInterval(tick, 500);
 		tick();
 		guards();
+		noCopy();
 		window.addEventListener('beforeunload', function () { flush(true); });
 		setInterval(function () { if (Object.keys(dirty).length) { save(); } }, 15000);
 	}
@@ -185,7 +234,16 @@
 		nav.appendChild(clear);
 		nav.appendChild(next);
 		card.appendChild(nav);
-		if (X.time_mode === 'question' && X.question_time) { qEndAt = Date.now() + X.question_time * 1000; }
+		// Per-question timer: each page gets its questions' time once; coming back doesn't restart it.
+		qEndAt = 0;
+		if (X.time_mode === 'question' && X.question_time) {
+			var n = pages[page].filter(function (q) { return q.type !== 'info'; }).length;
+			if (n && !pageGone[page]) {
+				if (!pageEnd[page]) { pageEnd[page] = Date.now() + X.question_time * n * 1000; }
+				qEndAt = pageEnd[page];
+			}
+			if (pageGone[page]) { lockPage(); }
+		}
 		sideRender();
 		savedLabel();
 		var h = $('h2', card);
@@ -232,7 +290,7 @@
 		var title = el(blanks ? 'div' : 'h2', 'yx-qt' + (blanks ? ' yx-blanks' : ''), rich(q.content));
 		if (!blanks && plainText(q.content).length > 160) { title.classList.add('long'); }
 		box.appendChild(title);
-		if (q.image) { box.appendChild(el('figure', 'yx-qimg', '<img src="' + esc(q.image) + '" alt="">')); }
+		if (q.image) { box.appendChild(el('figure', 'yx-qimg', '<img src="' + esc(q.image) + '" alt=""' + lazy + '>')); }
 		if (X.show_hints && q.hint) {
 			var hb = el('button', 'yx-hintbtn', ic('lightbulb') + '<span>' + esc(t.hint) + '</span>');
 			hb.type = 'button';
@@ -242,7 +300,7 @@
 			box.appendChild(hb);
 			box.appendChild(hint);
 		}
-		if (q.type === 'multiple') { box.appendChild(el('p', 'yx-sub', esc(q.max ? fmt(t.multiMax, q.max) : t.multi))); }
+		if (q.type === 'multiple') { box.appendChild(el('p', 'yx-sub', esc(q.min && q.max ? fmt(t.multiRange, q.min, q.max) : (q.min ? fmt(t.multiMin, q.min) : (q.max ? fmt(t.multiMax, q.max) : t.multi))))); }
 		var body = R[q.type] ? R[q.type](q, title) : null;
 		if (body) { box.appendChild(body); }
 		if (q.note && q.type !== 'info') {
@@ -331,7 +389,7 @@
 	function flush(beacon) {
 		if (!S || finishing || !Object.keys(dirty).length) { return; }
 		if (beacon && navigator.sendBeacon) {
-			var b = new Blob([JSON.stringify({ token: S.token, answers: dirty })], { type: 'application/json' });
+			var b = new Blob([JSON.stringify({ token: S.token, answers: dirty, seat: SEAT })], { type: 'application/json' });
 			navigator.sendBeacon(C.rest + 'save?_wpnonce=' + encodeURIComponent(C.nonce), b);
 		}
 	}
@@ -366,14 +424,14 @@
 		var tiles = imgs ? el('div', 'yx-tiles') : null;
 		q.answers.forEach(function (a, i) {
 			var on = multi ? sel.indexOf(a.id) > -1 : sel === a.id;
-			var b = el('button', 'yx-opt' + (on ? ' on' : ''), '<span class="yx-let">' + (multi && on ? ic('check') : LETTERS[i]) + '</span><span class="yx-otx">' + rich(a.text) + '</span>' + (!imgs && a.image ? '<img src="' + esc(a.image) + '" alt="">' : ''));
+			var b = el('button', 'yx-opt' + (on ? ' on' : ''), '<span class="yx-let">' + (multi && on ? ic('check') : LETTERS[i]) + '</span><span class="yx-otx">' + rich(a.text) + '</span>' + (!imgs && a.image ? '<img src="' + esc(a.image) + '" alt=""' + lazy + '>' : ''));
 			b.type = 'button';
 			b.setAttribute('role', multi ? 'checkbox' : 'radio');
 			b.setAttribute('aria-checked', on ? 'true' : 'false');
 			b.onclick = function () { pick(a.id); };
 			wrap.appendChild(b);
 			if (imgs && a.image) {
-				var tile = el('button', 'yx-tile' + (on ? ' on' : ''), '<img src="' + esc(a.image) + '" alt=""><span class="yx-let">' + LETTERS[i] + '</span>');
+				var tile = el('button', 'yx-tile' + (on ? ' on' : ''), '<img src="' + esc(a.image) + '" alt=""' + lazy + '><span class="yx-let">' + LETTERS[i] + '</span>');
 				tile.type = 'button';
 				tile.tabIndex = -1;
 				tile.setAttribute('aria-hidden', 'true');
@@ -499,7 +557,7 @@
 			var d = el('div', 'yx-match');
 			var v = q.v && typeof q.v === 'object' && !Array.isArray(q.v) ? Object.assign({}, q.v) : {};
 			q.left.forEach(function (l, i) {
-				var row = el('div', 'yx-mrow', '<div class="yx-ml"><span class="yx-let">' + (i + 1) + '</span>' + (l.image ? '<img src="' + esc(l.image) + '" alt="">' : '') + '<span>' + esc(l.text) + '</span></div><span class="yx-marrow yl-dir">' + ic('arrow-right') + '</span>');
+				var row = el('div', 'yx-mrow', '<div class="yx-ml"><span class="yx-let">' + (i + 1) + '</span>' + (l.image ? '<img src="' + esc(l.image) + '" alt=""' + lazy + '>' : '') + '<span>' + esc(l.text) + '</span></div><span class="yx-marrow yl-dir">' + ic('arrow-right') + '</span>');
 				var s = el('select', 'yx-input');
 				s.appendChild(new Option(t.pick, ''));
 				q.right.forEach(function (r) { s.appendChild(new Option(r.text, r.id)); });
@@ -529,7 +587,7 @@
 				order.forEach(function (id, i) {
 					var it = by[id];
 					if (!it) { return; }
-					var li = el('li', 'yx-oi', '<span class="yx-grip">' + ic('grip-vertical') + '</span><span class="yx-let">' + (i + 1) + '</span>' + (it.image ? '<img src="' + esc(it.image) + '" alt="">' : '') + '<span class="yx-otx">' + esc(it.text) + '</span>');
+					var li = el('li', 'yx-oi', '<span class="yx-grip">' + ic('grip-vertical') + '</span><span class="yx-let">' + (i + 1) + '</span>' + (it.image ? '<img src="' + esc(it.image) + '" alt=""' + lazy + '>' : '') + '<span class="yx-otx">' + esc(it.text) + '</span>');
 					li.draggable = true;
 					li.dataset.id = id;
 					var up = el('button', 'yx-mv', ic('chevron-up')); up.type = 'button'; up.setAttribute('aria-label', t.up); up.disabled = i === 0;
@@ -692,12 +750,57 @@
 		if (left !== null && left <= 0) { finish(true); return; }
 		if (qLeft !== null && qLeft <= 0) {
 			qEndAt = 0;
+			pageGone[page] = true;
 			if (page < pages.length - 1) { go(page + 1); } else { finish(true); }
 		}
 		if (now % 5000 < 500) { savedLabel(); }
 	}
 
 	/* -------------------------------------------------------------- guards */
+
+// A page whose question time ran out: answers stay as they were.
+function lockPage() {
+	card.classList.add('yx-gone');
+	$$('input,select,textarea,button.yx-opt,button.yx-tile,button.yx-star,.yx-ord button,.yx-flag,.yx-upload button', card).forEach(function (x) { x.disabled = true; });
+	var c = $('.yx-nav .yl-lbtn.ghost', card); if (c) { c.hidden = true; }
+}
+
+// Settings › Exams › Block copy, paste and right-click.
+function noCopy() {
+	if (!C.noCopy) { return; }
+	document.body.classList.add('yx-nocopy');
+	var stop = function (e) {
+		if (finishing || !S) { return; }
+		e.preventDefault();
+		var now = Date.now();
+		if (!stop.t || now - stop.t > 3000) { stop.t = now; toast(t.copyOff); }
+	};
+	['copy', 'cut', 'paste', 'contextmenu', 'drop'].forEach(function (ev) { document.addEventListener(ev, function (e) { if (ev === 'drop' && e.target.closest && e.target.closest('.yx-ord')) { return; } stop(e); }); });
+}
+
+// Settings › Exams › One open attempt per student: another tab took this attempt over.
+function showMoved() {
+	if (moved || !S) { return; }
+	moved = true;
+	clearTimeout(saveTimer);
+	var m = el('div', 'yx-modal', '<div class="yx-mbox" role="dialog" aria-modal="true"><p></p><div class="yx-mact"><button type="button" class="yl-lbtn pri lg" data-here></button></div></div>');
+	$('p', m).textContent = t.moved;
+	$('[data-here]', m).textContent = t.takeOver;
+	$('[data-here]', m).onclick = function () {
+		api('state', { token: S.token, claim: 1 }, 'GET').then(function (st) {
+			m.remove();
+			moved = false;
+			if (st.status !== 'in_progress') { leave(st.result); return; }
+			var byId = {};
+			st.questions.forEach(function (q) { byId[q.id] = q; });
+			S.questions.forEach(function (q) { if (byId[q.id]) { q.v = byId[q.id].v; q.flag = byId[q.id].flag; q.note_v = byId[q.id].note_v; } });
+			dirty = {};
+			if (st.left !== null && st.left !== undefined) { endAt = Date.now() + st.left * 1000; }
+			render();
+		}).catch(function (e) { m.remove(); moved = false; toast(e.message); });
+	};
+	document.body.appendChild(m);
+}
 
 	function guards() {
 		if (!X.max_violations) { return; }

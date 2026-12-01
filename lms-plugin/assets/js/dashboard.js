@@ -34,4 +34,74 @@
       });
     });
   });
+
+  /* Account settings: change phone or email, preferences, deletion. */
+  var A = (window.yallaAccount && window.yallaAccount.i18n) || {};
+  function fail(msg, d) { msg.className = 'yd-msg bad'; msg.textContent = (d && d.message) || T.network; }
+  function ok(msg, text) { msg.className = 'yd-msg ok'; msg.textContent = text || ''; }
+  function needsConfirm(d) { if (d && d.code === 'needs_confirm' && d.data && d.data.url) { window.location.href = d.data.url; return true; } return false; }
+  root.querySelectorAll('[data-yd-change]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = root.querySelector('[data-yd-change-form="' + b.getAttribute('data-yd-change') + '"]');
+      if (f) { f.hidden = !f.hidden; if (!f.hidden) f.target.focus(); }
+    });
+  });
+  root.querySelectorAll('[data-yd-change-form]').forEach(function (f) {
+    var ch = f.getAttribute('data-yd-change-form'), msg = f.querySelector('.yd-msg'), btn = f.querySelector('button[type=submit]'), codeBox = f.querySelector('[data-code]'), challenge = '';
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); btn.disabled = true; msg.className = 'yd-msg'; msg.textContent = T.working;
+      if (!challenge) {
+        var t = (f.target.value || '').trim();
+        if (ch === 'phone' && t && !/^\+|^00/.test(t)) t = f.cc.value + t.replace(/[^0-9]/g, '').replace(/^0+/, '');
+        post('account/change', { channel: ch, target: t }).then(function (d) {
+          btn.disabled = false; challenge = d.challenge; codeBox.hidden = false; f.target.readOnly = true; f.code.focus();
+          ok(msg, (A.codeSent || '') + ' ' + d.sent_to); btn.textContent = A.confirm || btn.textContent;
+        }).catch(function (d) { btn.disabled = false; if (!needsConfirm(d)) fail(msg, d); });
+        return;
+      }
+      post('account/change/verify', { challenge: challenge, code: f.code.value }).then(function (d) {
+        btn.disabled = false; ok(msg, d.message);
+        var v = root.querySelector('[data-yd-value="' + ch + '"]'); if (v) v.textContent = d.value;
+        challenge = ''; codeBox.hidden = true; f.target.readOnly = false; f.reset(); btn.textContent = A.sendCode || btn.textContent;
+      }).catch(function (d) { btn.disabled = false; fail(msg, d); if (d && /expired|too_many|used/.test(d.code || '')) { challenge = ''; codeBox.hidden = true; f.target.readOnly = false; btn.textContent = A.sendCode || btn.textContent; } });
+    });
+  });
+  root.querySelectorAll('[data-yd-pref]').forEach(function (cb) {
+    cb.addEventListener('change', function () {
+      var body = {}, sec = cb.closest('section'), msg = sec && sec.querySelector('.yd-msg');
+      body[cb.getAttribute('data-yd-pref')] = cb.checked ? 1 : 0; cb.disabled = true;
+      post('account/prefs', body).then(function (d) { cb.disabled = false; if (msg) ok(msg, d.message || A.saved); })
+        .catch(function (d) { cb.disabled = false; cb.checked = !cb.checked; if (msg) fail(msg, d); });
+    });
+  });
+  var cancel = root.querySelector('[data-yd-cancel-delete]');
+  if (cancel) cancel.addEventListener('click', function () {
+    cancel.disabled = true;
+    post('account/delete/cancel', {}).then(function () { window.location.reload(); }).catch(function (d) { cancel.disabled = false; fail(cancel.parentNode.querySelector('.yd-msg'), d); });
+  });
+  var del = root.querySelector('[data-yd-delete]');
+  if (del) {
+    var dmsg = del.querySelector('.yd-msg'), dchallenge = '';
+    var method = function () { var m = del.querySelector('[name=method]:checked') || del.querySelector('[name=method]'); return m ? m.value : ''; };
+    var sync = function () { var m = method(); del.querySelector('[data-for=password]').hidden = m !== 'password'; del.querySelector('[data-for=code]').hidden = m === 'password'; };
+    del.addEventListener('change', function (e) { if (e.target.name === 'method') { dchallenge = ''; del.querySelector('[data-code]').hidden = true; sync(); } });
+    sync();
+    del.querySelector('[data-yd-delete-code]').addEventListener('click', function (e) {
+      var b = e.currentTarget; b.disabled = true; dmsg.className = 'yd-msg'; dmsg.textContent = T.working;
+      post('account/delete/code', { channel: method() }).then(function (d) {
+        b.disabled = false; dchallenge = d.challenge; del.querySelector('[data-code]').hidden = false; del.code.focus(); ok(dmsg, (A.codeSent || '') + ' ' + d.sent_to);
+      }).catch(function (d) { b.disabled = false; fail(dmsg, d); });
+    });
+    del.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var m = method();
+      if (m !== 'password' && !dchallenge) { fail(dmsg, { message: A.enterCode }); return; }
+      if (!window.confirm(A.sureMsg)) return;
+      var b = del.querySelector('button[type=submit]'); b.disabled = true;
+      post('account/delete', { method: m, password: del.password.value, challenge: dchallenge, code: del.code.value }).then(function (d) {
+        ok(dmsg, d.message); setTimeout(function () { window.location.href = d.redirect || '/'; }, 2500);
+      }).catch(function (d) { b.disabled = false; fail(dmsg, d); });
+    });
+  }
 })();
+

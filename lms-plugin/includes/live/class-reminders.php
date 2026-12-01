@@ -143,6 +143,10 @@ final class Reminders {
 			$phone = (string) get_user_meta( $uid, Phone::META, true );
 			$sent  = false;
 			foreach ( self::channels( $settings, '' !== $phone, $ready ) as $ch ) {
+				// The student's own choice on their account page (no WhatsApp, no email).
+				if ( class_exists( '\YallaLMS\Auth\Account' ) && \YallaLMS\Auth\Account::muted( $uid, $ch ) ) {
+					continue;
+				}
 				if ( 'whatsapp' === $ch ) {
 					/* translators: 1: class 2: course 3: date and time 4: link */
 					$ok = $waabek->send_message( '+' . $phone, sprintf( __( 'Reminder: the live class “%1$s” (%2$s) starts %3$s. Join here: %4$s', 'yalla-lms' ), $s['title'], $course, $when, $link ) );
@@ -152,7 +156,7 @@ final class Reminders {
 						break;
 					}
 				} elseif ( is_email( $u->user_email ) ) {
-					$ok = wp_mail(
+					$ok = \YallaLMS\Core\Mailer::send(
 						$u->user_email,
 						/* translators: %s: class */
 						sprintf( __( 'Reminder: “%s” starts soon', 'yalla-lms' ), $s['title'] ),

@@ -31,22 +31,26 @@ endif;
 $payload = ( new Builder_Rest() )->course_payload( $course_id );
 $s       = yalla_lms()->settings();
 $certs   = array();
-foreach ( array( 'Noir Landscape', 'Classic Portrait', 'Minimal Landscape', 'Custom (builder)' ) as $c ) {
-	$certs[ sanitize_key( $c ) ] = $c;
+foreach ( \YallaLMS\Admin\Certificates_Admin::TEMPLATES as $k => $c ) {
+	$certs[ $k ] = \YallaLMS\Core\Settings::t( $c );
 }
 $boot = array(
-	'course'      => $payload,
-	'rest'        => esc_url_raw( rest_url( 'yalla-lms/v1/builder/' ) ),
-	'nonce'       => wp_create_nonce( 'wp_rest' ),
-	'back'        => Yalla_Admin::url( 'courses' ),
-	'site'        => wp_parse_url( home_url(), PHP_URL_HOST ),
-	'elementor'   => did_action( 'elementor/loaded' ) > 0,
-	'editLink'    => admin_url( 'post.php?action=edit&post=' ),
-	'readOnly'    => ! yalla_lms()->gate()->can_write(),
-	'certs'       => $certs,
-	'certDefault' => (string) $s->get( 'certificate.default_template' ),
-	'sources'     => array_values( (array) $s->get( 'course.preferred_video_source', array() ) ),
-	'icons'       => json_decode( (string) file_get_contents( YALLA_LMS_DIR . 'assets/js/builder-icons.json' ), true ), // phpcs:ignore WordPress.WP.AlternativeFunctions
+	'course'       => $payload,
+	'rest'         => esc_url_raw( rest_url( 'yalla-lms/v1/builder/' ) ),
+	'nonce'        => wp_create_nonce( 'wp_rest' ),
+	'back'         => Yalla_Admin::url( 'courses' ),
+	'site'         => wp_parse_url( home_url(), PHP_URL_HOST ),
+	'elementor'    => did_action( 'elementor/loaded' ) > 0,
+	'editLink'     => admin_url( 'post.php?action=edit&post=' ),
+	'readOnly'     => ! yalla_lms()->gate()->can_write(),
+	'certs'        => $certs,
+	'certDefault'  => \YallaLMS\Core\Settings::t( (string) $s->get( 'certificate.default_template' ) ),
+	'videoSources' => \YallaLMS\Courses\Video::allowed_sources(),
+	'itemDefaults' => array(
+		'lesson'     => \YallaLMS\Courses\Lesson::defaults(),
+		'assignment' => \YallaLMS\Courses\Lesson::assignment_defaults(),
+	),
+	'icons'        => json_decode( (string) file_get_contents( YALLA_LMS_DIR . 'assets/js/builder-icons.json' ), true ), // phpcs:ignore WordPress.WP.AlternativeFunctions
 );
 ?>
 <div id="yl-builder" class="yl-builder" aria-busy="true"></div>

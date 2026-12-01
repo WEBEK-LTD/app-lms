@@ -66,7 +66,7 @@ if ( $course ) {
 }
 $crumb = $course ? get_the_title( $course ) . ( $topic ? ' · ' . $topic : '' ) : $site;
 $back  = $course ? get_permalink( $course ) : home_url( '/' );
-wp_enqueue_style( 'yalla-fonts', 'https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters
+\YallaLMS\Core\Design::enqueue_fonts();
 wp_enqueue_style( 'yalla-learn', UI::asset( 'css/learn.css' ), array(), YALLA_LMS_VERSION );
 wp_enqueue_style( 'yalla-exam', UI::asset( 'css/exam.css' ), array( 'yalla-learn' ), YALLA_LMS_VERSION );
 if ( ! $result ) {
@@ -79,14 +79,17 @@ if ( ! $result ) {
 		'yalla-exam',
 		'yallaExam',
 		array(
-			'rest'   => esc_url_raw( rest_url( 'yalla-lms/v1/exam/' ) ),
-			'nonce'  => wp_create_nonce( 'wp_rest' ),
-			'exam'   => $exam_id,
-			'resume' => $open ? $open['token'] : '',
-			'full'   => (bool) $s['full_screen'],
-			'auto'   => ! $s['start_page'] && '' === (string) $s['password'] && $uid && ! is_wp_error( $can ) && ! $s['full_screen'],
-			'icons'  => $yalla_exam_icons,
-			'i18n'   => array(
+			'rest'     => esc_url_raw( rest_url( 'yalla-lms/v1/exam/' ) ),
+			'nonce'    => wp_create_nonce( 'wp_rest' ),
+			'exam'     => $exam_id,
+			'resume'   => $open ? $open['token'] : '',
+			'full'     => (bool) $s['full_screen'],
+			'auto'     => ! $s['start_page'] && '' === (string) $s['password'] && $uid && ! is_wp_error( $can ) && ! $s['full_screen'] && ( $open || ! Exams::needs_identity( $exam_id ) ),
+			'lazy'     => (bool) $set->enabled( 'exams.lazy_load_question_images' ),
+			'noCopy'   => (bool) $set->enabled( 'exams.block_copy_paste_and_right_click' ),
+			'remember' => ! $uid && (bool) $set->enabled( 'exams.show_information_form_once_per_email' ),
+			'icons'    => $yalla_exam_icons,
+			'i18n'     => array(
 				'question'    => __( 'Question', 'yalla-lms' ),
 				'of'          => __( 'of', 'yalla-lms' ),
 				'points'      => __( 'points', 'yalla-lms' ),
@@ -149,9 +152,25 @@ if ( ! $result ) {
 				'false'       => __( 'False', 'yalla-lms' ),
 				'required'    => __( 'Required', 'yalla-lms' ),
 				'info'        => __( 'Information', 'yalla-lms' ),
+				'copyOff'     => __( 'Copying, pasting and right-click are turned off during this exam.', 'yalla-lms' ),
+				'moved'       => __( 'This exam is open in another tab or on another device. Continue there, or take it over here.', 'yalla-lms' ),
+				'takeOver'    => __( 'Continue here', 'yalla-lms' ),
+				/* translators: %s: masked phone number */
+				'codeSent'    => __( 'We sent a code to %s on WhatsApp.', 'yalla-lms' ),
+				/* translators: %s: name or email */
+				'asGuest'     => __( 'Taking the exam as %s.', 'yalla-lms' ),
+				'notYou'      => __( 'Not you?', 'yalla-lms' ),
+				/* translators: %d: fewest choices */
+				'multiMin'    => __( 'Select at least %d.', 'yalla-lms' ),
+				/* translators: 1: fewest choices 2: most choices */
+				'multiRange'  => __( 'Select %1$d to %2$d.', 'yalla-lms' ),
 			),
 		)
 	);
+}
+// Settings › Content Protection › Show On › Exams: the student's mark over the questions.
+if ( is_user_logged_in() && yalla_lms()->protection() ) {
+	yalla_lms()->protection()->activate( 'exam' );
 }
 ?><!doctype html>
 <html <?php language_attributes(); ?> data-yl-theme="<?php echo esc_attr( 'Light' === $theme ? 'light' : ( 'Auto' === $theme ? 'auto' : 'dark' ) ); ?>">
@@ -160,6 +179,7 @@ if ( ! $result ) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <?php wp_head(); ?>
+<?php \YallaLMS\Core\Design::head(); ?>
 <style>:root{--yl-brand:<?php echo esc_html( $brand ? $brand : '#3DDC97' ); ?>}<?php echo 'narrow' === ( $s['width'] ?? '' ) ? '.yx-play,.yx-start{max-width:980px}' : ( 'wide' === ( $s['width'] ?? '' ) ? '.yx-play,.yx-start{max-width:none}' : '' ); ?><?php echo isset( $s['show_progress'] ) && ! $s['show_progress'] ? '.yx-progress{display:none!important}' : ''; ?></style>
 </head>
 <body <?php body_class( 'yl-learn-page yl-exam-page' ); ?>>
@@ -183,17 +203,41 @@ if ( ! $result ) {
 <?php
 if ( $result ) :
 	$rv   = Exams::result_view( $result );
-	$name = $result['user_id'] ? ( trim( $user->first_name ) ? $user->first_name : $user->display_name ) : ( $result['guest']['name'] ?? '' );
-	$cert = $course && $result['user_id'] ? Certificates::of( $result['user_id'], $course ) : null;
+	$name = Exams::taker_name( $result );
+	$cert = Exams::certificate_of( $result );
 	$pct  = round( $rv['percent'] );
 	$head = $rv['pending'] ? __( 'Submitted. Some answers are waiting for review.', 'yalla-lms' ) : ( $rv['passed'] ? ( $pct >= 90 ? sprintf( /* translators: %s: name */ __( 'Excellent work, %s.', 'yalla-lms' ), $name ) : sprintf( /* translators: %s: name */ __( 'Well done, %s.', 'yalla-lms' ), $name ) ) : sprintf( /* translators: %s: name */ __( 'Not this time, %s.', 'yalla-lms' ), $name ) );
-	// Leaderboard: best graded attempt per student.
-	global $wpdb;
-	$board = $wpdb->get_results( $wpdb->prepare( 'SELECT user_id, MAX(percent) p FROM ' . \YallaLMS\Core\Installer::table( 'attempts' ) . " WHERE exam_id = %d AND status = 'graded' AND user_id > 0 GROUP BY user_id ORDER BY p DESC LIMIT 50", $exam_id ), ARRAY_A ); // phpcs:ignore WordPress.DB
+	// Leaderboard: Settings › Exams › Leaderboards (how many, grouped by, which score).
+	// A hidden score hides the leaderboard too.
+	$lb_n  = 'hidden' === $rv['show_as'] ? 0 : max( 0, (int) $set->get( 'exams.users_shown', 10 ) );
+	$board = array();
 	$rank  = 0;
-	foreach ( (array) $board as $i => $b ) {
-		if ( (int) $b['user_id'] === $uid ) {
-			$rank = $i + 1;
+	if ( $lb_n ) {
+		global $wpdb;
+		$lb_rows = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT id, user_id, guest, percent, time_spent FROM ' . \YallaLMS\Core\Installer::table( 'attempts' ) . " WHERE exam_id = %d AND status = 'graded' ORDER BY id DESC LIMIT 5000", $exam_id ), ARRAY_A ); // phpcs:ignore WordPress.DB
+		foreach ( $lb_rows as &$lb_r ) {
+			$lb_g             = json_decode( (string) $lb_r['guest'], true );
+			$lb_u             = (int) $lb_r['user_id'] ? get_userdata( (int) $lb_r['user_id'] ) : null;
+			$lb_r['email']    = $lb_u ? $lb_u->user_email : (string) ( $lb_g['email'] ?? '' );
+			$lb_r['the_name'] = $lb_u ? Builder_Rest::user_name( $lb_u ) : (string) ( $lb_g['name'] ?? '' );
+		}
+		unset( $lb_r );
+		$lb_names = array_column( $lb_rows, 'the_name', 'id' );
+		$board    = \YallaLMS\Exams\Exam_Math::leaderboard(
+			$lb_rows,
+			array(
+				'Email'       => 'email',
+				'No grouping' => 'none',
+			)[ (string) $set->get( 'exams.group_users_by', 'User' ) ] ?? 'user',
+			array(
+				'Average' => 'average',
+				'First'   => 'first',
+			)[ (string) $set->get( 'exams.score_used', 'Best' ) ] ?? 'best'
+		);
+		foreach ( $board as $i => $b ) {
+			if ( in_array( (int) $result['id'], $b['ids'], true ) ) {
+				$rank = $i + 1;
+			}
 		}
 	}
 	$top = $rank && count( $board ) > 3 ? (int) ceil( $rank * 100 / count( $board ) ) : 0;
@@ -216,23 +260,40 @@ if ( $result ) :
 			<?php
 else :
 	?>
-			<?php echo esc_html( $pct ); ?><small>%</small><?php endif; ?></div>
+		<?php echo esc_html( $pct ); ?><small>%</small>
+		<?php
+		if ( 'both' === $rv['show_as'] ) :
+			?>
+			<em class="yx-big-pts"><?php echo esc_html( sprintf( /* translators: 1: score 2: max */ __( '%1$s of %2$s points', 'yalla-lms' ), $rv['score'] + 0, $rv['max'] + 0 ) ); ?></em><?php endif; ?>
+		<?php endif; ?></div>
 	<?php endif; ?>
 	<h1><?php echo esc_html( $head ); ?></h1>
 	<?php
 	if ( $rv['message'] ) :
 		?>
-		<div class="yx-res-msg"><?php echo wp_kses_post( wpautop( $rv['message'] ) ); ?></div>
+		<div class="yx-res-msg"><?php echo wp_kses_post( wpautop( make_clickable( esc_html( $rv['message'] ) ) ) ); ?></div>
 		<?php
 	elseif ( $rv['pending'] ) :
 		?>
 		<p class="yx-res-msg"><?php esc_html_e( 'Your instructor will grade the written answers. You’ll get an email when your final result is ready.', 'yalla-lms' ); ?></p>
 		<?php
-	elseif ( ! $rv['passed'] ) :
+	elseif ( ! $rv['passed'] && 'expired' !== $rv['status'] ) :
 		?>
 		<p class="yx-res-msg"><?php /* translators: %d: pass mark */ echo esc_html( sprintf( __( 'You need %d%% to pass. Review your answers and try again.', 'yalla-lms' ), $rv['pass'] ) ); ?></p><?php endif; ?>
 	<?php
-	if ( 'timeout' === $rv['reason'] ) :
+	if ( $rv['keywords'] ) :
+		?>
+		<div class="yx-kw"><span><?php esc_html_e( 'Your result', 'yalla-lms' ); ?></span><b><?php echo esc_html( $rv['keyword'] ); ?></b>
+		<?php foreach ( $rv['keywords'] as $yalla_k => $yalla_n ) : ?>
+			<i><?php echo esc_html( $yalla_k . ' ×' . $yalla_n ); ?></i>
+		<?php endforeach; ?></div>
+		<?php
+	endif;
+	if ( 'expired' === $rv['status'] ) :
+		?>
+		<p class="yx-res-note"><?php esc_html_e( 'Time ran out before you submitted, so this attempt has no score.', 'yalla-lms' ); ?></p>
+		<?php
+	elseif ( 'timeout' === $rv['reason'] ) :
 		?>
 		<p class="yx-res-note"><?php esc_html_e( 'Time ran out, so your answers were submitted automatically.', 'yalla-lms' ); ?></p>
 		<?php
@@ -257,15 +318,20 @@ elseif ( 'violations' === $rv['reason'] ) :
 	<?php if ( $cert ) : ?>
 	<aside class="yx-cert">
 	<div class="yx-cert-hd"><b><?php esc_html_e( 'Certificate earned', 'yalla-lms' ); ?></b><?php UI::e_icon( 'award', 20 ); ?></div>
-	<a class="yx-cert-card" href="<?php echo esc_url( Certificates::url( $cert['code'] ) ); ?>"><span><?php esc_html_e( 'Certificate of completion', 'yalla-lms' ); ?></span><b><?php echo esc_html( $cert['name'] ); ?></b><small><?php echo esc_html( get_the_title( $course ) ); ?></small><em><?php echo esc_html( 'ID ' . $cert['code'] . ' · ' . wp_date( 'M j, Y', strtotime( $cert['issued_at'] . ' UTC' ) ) ); ?></em></a>
+	<a class="yx-cert-card" href="<?php echo esc_url( Certificates::url( $cert['code'] ) ); ?>"><span><?php esc_html_e( 'Certificate of completion', 'yalla-lms' ); ?></span><b><?php echo esc_html( $cert['name'] ); ?></b><small><?php echo esc_html( get_the_title( (int) $cert['course_id'] ) ); ?></small><em><?php echo esc_html( 'ID ' . $cert['code'] . ' · ' . wp_date( 'M j, Y', strtotime( $cert['issued_at'] . ' UTC' ) ) ); ?></em></a>
 	<a class="yl-lbtn pri" href="<?php echo esc_url( Certificates::url( $cert['code'] ) ); ?>"><?php UI::e_icon( 'download', 16 ); ?><?php esc_html_e( 'View and download', 'yalla-lms' ); ?></a>
 	</aside>
 	<?php endif; ?>
 	</section>
 
 	<section class="yx-stats">
+	<?php if ( 'hidden' !== $rv['show_as'] ) : ?>
 	<div><span><?php esc_html_e( 'Marks', 'yalla-lms' ); ?></span><b><?php echo $rv['pending'] ? '—' : esc_html( ( $rv['score'] + 0 ) . ' / ' . ( $rv['max'] + 0 ) ); ?></b></div>
+	<?php endif; ?>
 	<div><span><?php esc_html_e( 'Correct', 'yalla-lms' ); ?></span><b class="ok"><?php echo (int) $rv['stats']['correct']; ?></b></div>
+	<?php if ( $rv['stats']['partial'] ) : ?>
+	<div><span><?php esc_html_e( 'Partly correct', 'yalla-lms' ); ?></span><b><?php echo (int) $rv['stats']['partial']; ?></b></div>
+	<?php endif; ?>
 	<div><span><?php esc_html_e( 'Incorrect', 'yalla-lms' ); ?></span><b class="bad"><?php echo (int) $rv['stats']['wrong']; ?></b></div>
 	<div><span><?php echo $rv['stats']['pending'] ? esc_html__( 'In review', 'yalla-lms' ) : esc_html__( 'Skipped', 'yalla-lms' ); ?></span><b><?php echo (int) ( $rv['stats']['pending'] ? $rv['stats']['pending'] : $rv['stats']['skipped'] ); ?></b></div>
 	<div><span><?php esc_html_e( 'Time taken', 'yalla-lms' ); ?></span><b><?php echo esc_html( sprintf( '%d:%02d', intdiv( $rv['time'], 60 ), $rv['time'] % 60 ) ); ?></b></div>
@@ -312,28 +378,45 @@ elseif ( 'violations' === $rv['reason'] ) :
 endif;
 	?>
 	</section>
-	<?php if ( $board ) : ?>
+	<?php
+	$yalla_cats = ! $rv['pending'] && count( $rv['categories'] ) > 1 ? $rv['categories'] : array();
+	if ( $board || $yalla_cats ) :
+		?>
+	<div class="yx-res-side">
+		<?php if ( $yalla_cats ) : ?>
+	<section class="yx-panel yx-cats">
+	<h2><?php esc_html_e( 'Results by category', 'yalla-lms' ); ?></h2>
+			<?php foreach ( $yalla_cats as $yalla_c ) : ?>
+		<div class="yx-cat"><span><?php echo esc_html( $yalla_c['name'] ); ?></span><b><?php echo esc_html( $yalla_c['percent'] . '%' ); ?></b><i style="--w:<?php echo (int) $yalla_c['percent']; ?>%"></i></div>
+			<?php endforeach; ?>
+	</section>
+		<?php endif; ?>
+		<?php if ( $board ) : ?>
 	<aside class="yx-panel yx-board">
 	<h2><?php esc_html_e( 'Leaderboard', 'yalla-lms' ); ?></h2>
-		<?php
-		$shown = array_slice( $board, 0, 3, true );
-		if ( $rank > 3 ) {
-			$shown[ $rank - 1 ] = $board[ $rank - 1 ];
-		}
-		foreach ( $shown as $i => $b ) :
-			$bu   = get_userdata( (int) $b['user_id'] );
-			$nm   = $bu ? Builder_Rest::user_name( $bu ) : '?';
-			$w    = preg_split( '/\s+/u', $nm );
-			$disp = (int) $b['user_id'] === $uid ? __( 'You', 'yalla-lms' ) : $w[0] . ( isset( $w[1] ) ? ' ' . mb_substr( $w[1], 0, 1 ) . '.' : '' );
-			?>
-	<div class="yx-lb<?php echo (int) $b['user_id'] === $uid ? ' me' : ''; ?>"><span class="n"><?php echo (int) $i + 1; ?></span><span class="av"><?php echo esc_html( mb_strtoupper( mb_substr( $w[0], 0, 1 ) . ( isset( $w[1] ) ? mb_substr( $w[1], 0, 1 ) : '' ) ) ); ?></span><b><?php echo esc_html( $disp ); ?></b><em><?php echo esc_html( round( $b['p'] ) . '%' ); ?></em></div>
-		<?php endforeach; ?>
+			<?php
+			$shown = array_slice( $board, 0, $lb_n, true );
+			if ( $rank > $lb_n ) {
+				$shown[ $rank - 1 ] = $board[ $rank - 1 ];
+			}
+			foreach ( $shown as $i => $b ) :
+				$me   = in_array( (int) $result['id'], $b['ids'], true );
+				$nm   = (string) ( $lb_names[ $b['ids'][0] ] ?? '' );
+				$nm   = '' !== trim( $nm ) ? $nm : __( 'Guest', 'yalla-lms' );
+				$w    = preg_split( '/\s+/u', trim( $nm ) );
+				$disp = $me ? __( 'You', 'yalla-lms' ) : $w[0] . ( isset( $w[1] ) ? ' ' . mb_substr( $w[1], 0, 1 ) . '.' : '' );
+				?>
+	<div class="yx-lb<?php echo $me ? ' me' : ''; ?>"><span class="n"><?php echo (int) $i + 1; ?></span><span class="av"><?php echo esc_html( mb_strtoupper( mb_substr( $w[0], 0, 1 ) . ( isset( $w[1] ) ? mb_substr( $w[1], 0, 1 ) : '' ) ) ); ?></span><b><?php echo esc_html( $disp ); ?></b><em><?php echo esc_html( round( $b['percent'] ) . '%' ); ?></em></div>
+			<?php endforeach; ?>
 	</aside>
+		<?php endif; ?>
+	</div>
 	<?php endif; ?>
 	</div>
 </main>
 
 <?php else : ?>
+	<?php $yalla_timed = 'question' === $s['time_mode'] ? (bool) $s['question_time'] : (bool) $s['time_limit']; ?>
 <main class="yx-start" data-yx-start>
 	<span class="yx-eyebrow"><?php echo esc_html( ( $course ? __( 'Course exam', 'yalla-lms' ) : __( 'Exam', 'yalla-lms' ) ) . ( $s['max_attempts'] && $uid ? ' · ' . sprintf( /* translators: 1: attempt 2: max */ __( 'Attempt %1$d of %2$d', 'yalla-lms' ), min( $s['max_attempts'], count( $history ) + 1 ), $s['max_attempts'] ) : '' ) ); ?></span>
 	<div class="yx-start-hd">
@@ -353,7 +436,7 @@ endif;
 	<h2><?php esc_html_e( 'Exam rules', 'yalla-lms' ); ?></h2>
 	<div class="yx-facts">
 	<div><?php UI::e_icon( 'list-checks', 18 ); ?><b><?php echo (int) $tot['questions']; ?></b><span><?php esc_html_e( 'Questions', 'yalla-lms' ); ?></span></div>
-	<div><?php UI::e_icon( 'clock', 18 ); ?><b><?php echo $s['time_limit'] ? esc_html( sprintf( /* translators: %d: minutes */ __( '%d min', 'yalla-lms' ), $s['time_limit'] ) ) : ( 'question' === $s['time_mode'] ? esc_html( $s['question_time'] . 's' ) : '—' ); ?></b><span><?php echo 'question' === $s['time_mode'] ? esc_html__( 'Per question', 'yalla-lms' ) : esc_html__( 'Time limit', 'yalla-lms' ); ?></span></div>
+	<div><?php UI::e_icon( 'clock', 18 ); ?><b><?php echo 'question' === $s['time_mode'] ? ( $s['question_time'] ? esc_html( sprintf( /* translators: %d: seconds */ __( '%d s', 'yalla-lms' ), $s['question_time'] ) ) : '—' ) : ( $s['time_limit'] ? esc_html( sprintf( /* translators: %d: minutes */ __( '%d min', 'yalla-lms' ), $s['time_limit'] ) ) : '—' ); ?></b><span><?php echo 'question' === $s['time_mode'] ? esc_html__( 'Per question', 'yalla-lms' ) : esc_html__( 'Time limit', 'yalla-lms' ); ?></span></div>
 	<div><?php UI::e_icon( 'award', 18 ); ?><b><?php echo (int) $s['pass_mark']; ?>%</b><span><?php esc_html_e( 'Pass mark', 'yalla-lms' ); ?></span></div>
 	<div><?php UI::e_icon( 'rotate-ccw', 18 ); ?><b><?php echo $s['max_attempts'] ? (int) $s['max_attempts'] : '∞'; ?></b><span><?php esc_html_e( 'Attempts allowed', 'yalla-lms' ); ?></span></div>
 	<?php
@@ -375,7 +458,7 @@ endif;
 		?>
 			<div><?php UI::e_icon( 'triangle-alert', 18 ); ?><p><b><?php esc_html_e( 'Negative marking', 'yalla-lms' ); ?></b><?php /* translators: %d: percent */ echo esc_html( sprintf( __( 'A wrong answer removes %d%% of its points. Skipping costs nothing.', 'yalla-lms' ), $s['negative'] ) ); ?></p></div><?php endif; ?>
 	<?php
-	if ( $s['time_limit'] ) :
+	if ( $yalla_timed ) :
 		?>
 			<div><?php UI::e_icon( 'clock', 18 ); ?><p><b><?php esc_html_e( 'The timer keeps running', 'yalla-lms' ); ?></b><?php esc_html_e( 'Closing the browser doesn’t stop the clock. Answers are saved as you go.', 'yalla-lms' ); ?></p></div><?php endif; ?>
 	<?php
@@ -398,7 +481,7 @@ endif;
 	<h2><?php esc_html_e( 'Previous attempts', 'yalla-lms' ); ?></h2>
 		<?php foreach ( array_slice( $history, 0, 4 ) as $h ) : ?>
 		<div class="yx-prev"><span class="yx-ring <?php echo 'pending' === $h['status'] ? '' : ( (int) $h['passed'] ? 'ok' : 'b' ); ?>"><?php echo 'pending' === $h['status'] ? '…' : esc_html( round( (float) $h['percent'] ) . '%' ); ?></span>
-		<div><b><?php echo esc_html( sprintf( /* translators: %d: attempt */ __( 'Attempt %d', 'yalla-lms' ), $h['attempt'] ) . ' · ' . ( 'pending' === $h['status'] ? __( 'In review', 'yalla-lms' ) : ( (int) $h['passed'] ? __( 'Passed', 'yalla-lms' ) : __( 'Not passed', 'yalla-lms' ) ) ) ); ?></b><small><?php echo esc_html( wp_date( 'D j M', strtotime( $h['started_at'] . ' UTC' ) ) . ' · ' . sprintf( '%d min %d s', intdiv( $h['time_spent'], 60 ), $h['time_spent'] % 60 ) ); ?></small></div>
+		<div><b><?php echo esc_html( sprintf( /* translators: %d: attempt */ __( 'Attempt %d', 'yalla-lms' ), $h['attempt'] ) . ' · ' . ( 'pending' === $h['status'] ? __( 'In review', 'yalla-lms' ) : ( (int) $h['passed'] ? __( 'Passed', 'yalla-lms' ) : __( 'Not passed', 'yalla-lms' ) ) ) ); ?></b><small><?php echo esc_html( wp_date( 'D j M', strtotime( $h['started_at'] . ' UTC' ) ) . ' · ' . sprintf( /* translators: 1: minutes 2: seconds */ __( '%1$d min %2$d s', 'yalla-lms' ), intdiv( $h['time_spent'], 60 ), $h['time_spent'] % 60 ) ); ?></small></div>
 		<a class="yx-chip" href="<?php echo esc_url( Exams::result_url( $h ) ); ?>"><?php esc_html_e( 'Review', 'yalla-lms' ); ?></a></div>
 	<?php endforeach; ?>
 	<?php else : ?>
@@ -416,6 +499,7 @@ endif;
 			?>
 			<a class="yl-lbtn pri" href="<?php echo esc_url( get_permalink( $course ) ); ?>"><?php esc_html_e( 'Go to the course', 'yalla-lms' ); ?></a><?php endif; ?></div>
 	<?php else : ?>
+		<?php $yalla_verify = ! $open && Exams::needs_identity( $exam_id ); ?>
 	<form class="yx-form" data-yx-start-form>
 		<?php if ( ! $uid ) : ?>
 			<?php
@@ -427,24 +511,28 @@ endif;
 				?>
 				<label><span><?php esc_html_e( 'Email', 'yalla-lms' ); ?></span><input type="email" name="email" required autocomplete="email"></label><?php endif; ?>
 			<?php
-			if ( $s['ask_phone'] ) :
+			if ( $s['ask_phone'] || $yalla_verify ) :
 				?>
-				<label><span><?php esc_html_e( 'Phone', 'yalla-lms' ); ?></span><input type="tel" name="phone" autocomplete="tel"></label><?php endif; ?>
+				<label><span><?php echo $yalla_verify ? esc_html__( 'WhatsApp number', 'yalla-lms' ) : esc_html__( 'Phone', 'yalla-lms' ); ?></span><input type="tel" name="phone" autocomplete="tel" dir="ltr"<?php echo $yalla_verify ? ' required' : ''; ?>></label><?php endif; ?>
 		<?php endif; ?>
 		<?php
 		if ( '' !== (string) $s['password'] && ! $open ) :
 			?>
 			<label><span><?php esc_html_e( 'Exam password', 'yalla-lms' ); ?></span><input type="password" name="password" required autocomplete="off"></label><?php endif; ?>
+		<?php if ( $yalla_verify ) : ?>
+		<div class="yx-verify" data-yx-verify hidden><label><span><?php esc_html_e( 'Code from WhatsApp', 'yalla-lms' ); ?></span><input name="code" inputmode="numeric" autocomplete="one-time-code" dir="ltr" maxlength="8"></label><p class="yx-mut" data-yx-sent></p></div>
+		<p class="yx-fine"><?php UI::e_icon( 'shield-check', 14 ); ?><?php echo $uid ? esc_html__( 'We’ll send a code to your WhatsApp number to confirm it’s you.', 'yalla-lms' ) : esc_html__( 'We’ll send a code to this WhatsApp number to confirm it’s you.', 'yalla-lms' ); ?></p>
+		<?php endif; ?>
 		<label class="yx-agree"><input type="checkbox" name="agree" required> <span><?php esc_html_e( 'I have read the rules and I’ll take this exam on my own, without notes or help.', 'yalla-lms' ); ?></span></label>
 		<p class="yx-err" role="alert" hidden></p>
 		<button class="yl-lbtn pri lg yx-startbtn" type="submit"><?php echo $open ? esc_html__( 'Resume exam', 'yalla-lms' ) : esc_html__( 'Start exam', 'yalla-lms' ); ?> <?php UI::e_icon( 'arrow-right', 17, 'yl-dir' ); ?></button>
-		<p class="yx-fine"><?php UI::e_icon( 'shield-check', 14 ); ?><?php echo $s['time_limit'] ? esc_html__( 'The timer starts as soon as you press Start.', 'yalla-lms' ) : esc_html__( 'Your answers are saved as you go.', 'yalla-lms' ); ?></p>
+		<p class="yx-fine"><?php UI::e_icon( 'shield-check', 14 ); ?><?php echo $yalla_timed ? esc_html__( 'The timer starts as soon as you press Start.', 'yalla-lms' ) : esc_html__( 'Your answers are saved as you go.', 'yalla-lms' ); ?></p>
 	</form>
 	<?php endif; ?>
 	</aside>
 	</div>
 </main>
-<main class="yx-play" data-yx-play hidden></main>
+<div class="yl-protect yx-protect" data-yl-protect="exam" style="--yl-brand:<?php echo esc_attr( $brand ? $brand : '#3DDC97' ); ?>"><main class="yx-play" data-yx-play hidden></main></div>
 <?php endif; ?>
 </div>
 <?php wp_footer(); ?>
