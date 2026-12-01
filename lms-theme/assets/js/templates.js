@@ -274,6 +274,8 @@
 			li.appendChild( dot );
 			li.appendChild( label );
 			list.appendChild( li );
+			li.ylLabel = label;
+			li.ylStep = s;
 			return li;
 		} );
 		txt( progress.querySelector( '.ylt-pr-title' ), t ? t.name : '' );
@@ -316,6 +318,8 @@
 					return;
 				}
 				rows[ i ].className = 'is-done';
+				// A finished step reads as done ("Colours … applied"), not as still running.
+				txt( rows[ i ].ylLabel, cfg.i18n[ rows[ i ].ylStep + 'Ok' ] || cfg.i18n[ rows[ i ].ylStep ] );
 				setBar( i + 1 );
 				if ( 'finish' === steps[ i ] ) {
 					finish( true, 'full' === mode ? cfg.i18n.done : cfg.i18n.doneDesign, r.data && r.data.summary ? r.data.summary : '', r.data ? r.data.photos : '' );
