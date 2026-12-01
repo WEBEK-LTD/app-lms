@@ -65,8 +65,13 @@
         var list = found.querySelector('ul'); list.textContent = '';
         var hits = q.length > 1 ? index.filter(function (r) { return r.tab !== here && (r.k + ' ' + r.title).toLowerCase().indexOf(q) !== -1; }).slice(0, 8) : [];
         hits.forEach(function (r) {
+          // Only this site's own admin links: anything else (another origin, javascript:) is skipped.
+          var u;
+          try { u = new URL(String(r.url), window.location.href); } catch (e) { return; }
+          if (u.origin !== window.location.origin || !/^https?:$/.test(u.protocol)) return;
+          u.searchParams.set('q', search.value.trim());
           var li = document.createElement('li'), a = document.createElement('a');
-          a.href = r.url + '&q=' + encodeURIComponent(search.value.trim());
+          a.href = u.href;
           a.textContent = r.title + ' › ' + r.label;
           li.appendChild(a); list.appendChild(li);
         });

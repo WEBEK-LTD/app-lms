@@ -67,7 +67,7 @@ endif;
 <div class="yl-learn" data-yl-learn data-type="<?php echo esc_attr( $type ); ?>" data-id="<?php echo (int) $item_id; ?>" data-course="<?php echo (int) $course_id; ?>" data-course-url="<?php echo esc_url( get_permalink( $course_id ) ); ?>">
 <header class="yl-lh">
 	<a class="yl-lbtn yl-sq" href="<?php echo esc_url( get_permalink( $course_id ) ); ?>" aria-label="<?php esc_attr_e( 'Back to the course', 'yalla-lms' ); ?>"><?php UI::e_icon( 'arrow-left', 18 ); ?></a>
-	<a class="yl-lh-title" href="<?php echo esc_url( get_permalink( $course_id ) ); ?>"><?php echo esc_html( get_the_title( $course_id ) ); ?></a>
+	<a class="yl-lh-title" dir="auto" href="<?php echo esc_url( get_permalink( $course_id ) ); ?>"><?php echo esc_html( get_the_title( $course_id ) ); ?></a>
 	<?php if ( $enrolled ) : ?>
 	<div class="yl-lh-prog" aria-label="<?php esc_attr_e( 'Your progress', 'yalla-lms' ); ?>">
 	<span><bdi dir="ltr"><b data-done><?php echo (int) $vm['done']; ?></b> / <?php echo (int) $vm['total']; ?></bdi> <em><?php esc_html_e( 'completed', 'yalla-lms' ); ?></em></span>

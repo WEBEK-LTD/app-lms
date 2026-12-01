@@ -40,12 +40,23 @@ final class Auth_Service {
 	/** Which of the four methods are switched on. */
 	public function methods() {
 		$s = $this->settings;
-		return array(
+		$m = array(
 			'email_password' => $s->enabled( 'login.allowed_methods_email_password' ),
 			'email_code'     => $s->enabled( 'login.allowed_methods_email_code_sent_by_email' ),
 			'phone_password' => $s->enabled( 'login.allowed_methods_phone_password' ),
-			'phone_code'     => $s->enabled( 'login.allowed_methods_phone_code_sent_on_whatsapp' ),
+			// WhatsApp codes need a Waabek key; until one is saved, the method is not offered.
+			'phone_code'     => $s->enabled( 'login.allowed_methods_phone_code_sent_on_whatsapp' ) && $this->whatsapp_ready(),
 		);
+		if ( ! array_filter( $m ) ) {
+			// Nothing usable is switched on (for example only WhatsApp codes, with no key yet): codes by email still work.
+			$m['email_code'] = true;
+		}
+		return $m;
+	}
+
+	/** Whether WhatsApp codes can be sent: a Waabek key is saved. */
+	public function whatsapp_ready() {
+		return $this->waabek && $this->waabek->is_configured();
 	}
 
 	public function method_allowed( $channel, $kind ) {
@@ -80,7 +91,7 @@ final class Auth_Service {
 	 */
 	public function verify_channels() {
 		$out = array();
-		if ( $this->settings->has( 'login.verify_on_sign_up', 'Phone (WhatsApp code)' ) ) {
+		if ( $this->settings->has( 'login.verify_on_sign_up', 'Phone (WhatsApp code)' ) && $this->whatsapp_ready() ) {
 			$out[] = 'phone';
 		}
 		if ( $this->settings->has( 'login.verify_on_sign_up', 'Email (email code)' ) ) {
