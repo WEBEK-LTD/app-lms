@@ -145,6 +145,18 @@ final class SeoTest extends TestCase {
 		$this->assertSame( '/دورة/', Redirects::norm( '/%D8%AF%D9%88%D8%B1%D8%A9' ) );
 	}
 
+	public function test_wildcard_target_never_lets_the_request_pick_the_host() {
+		// On this site and on another site with its host fixed, the rest of the request is carried over.
+		$this->assertSame( '/new/a/b/', Redirects::carry( '/new/', 'a/b/' ) );
+		$this->assertSame( 'https://example.com/new/a/', Redirects::carry( 'https://example.com/new/', 'a/' ) );
+		$this->assertSame( 'https://example.com/a/', Redirects::carry( 'https://example.com/', '/a/' ) );
+		// A target that ends before its host is complete keeps only what the administrator typed.
+		$this->assertSame( 'https://', Redirects::carry( 'https://', 'evil.example/' ) );
+		$this->assertSame( 'http://example.com', Redirects::carry( 'http://example.com', '.evil.example/' ) );
+		$this->assertSame( 'example', Redirects::carry( 'example', '.evil.example/' ) );
+		$this->assertSame( '//', Redirects::carry( '//', 'evil.example/' ) );
+	}
+
 	public function test_robots_blocking_everything() {
 		$this->assertTrue( Robots::blocks_all( "User-agent: *\nDisallow: /\n" ) );
 		$this->assertFalse( Robots::blocks_all( "User-agent: *\nDisallow: /wp-admin/\n\nUser-agent: GPTBot\nDisallow: /\n" ) );

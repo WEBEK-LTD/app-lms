@@ -142,12 +142,36 @@ final class Redirects {
 				if ( 0 === strpos( $req, $base ) && ( ! $best || strlen( $base ) > strlen( $best[3] ) ) ) {
 					$rest = substr( $req, strlen( $base ) );
 					$to   = (string) $r['to'];
-					$to   = '*' === substr( $to, -1 ) ? substr( $to, 0, -1 ) . $rest : $to;
+					if ( '*' === substr( $to, -1 ) ) {
+						$to = self::carry( substr( $to, 0, -1 ), $rest );
+					}
 					$best = array( $i, $r, $to, $base );
 				}
 			}
 		}
 		return $best ? array( $best[0], $best[1], $best[2] ) : null;
+	}
+
+	/**
+	 * The "*" part of a request carried over to a target. It may only add to the
+	 * target's path: on this site ("/new/*"), or on another site whose address
+	 * already ends its host ("https://example.com/new/*"). A target such as
+	 * "https://*" or "example*" would let the request choose the host, so the
+	 * request part is dropped there.
+	 *
+	 * @param string $prefix Target before the "*".
+	 * @param string $rest   The request after the rule's "from".
+	 * @return string
+	 */
+	public static function carry( $prefix, $rest ) {
+		$rest = ltrim( (string) $rest, '/' );
+		if ( 0 === strpos( $prefix, '/' ) && 0 !== strpos( $prefix, '//' ) ) {
+			return $prefix . $rest;
+		}
+		if ( preg_match( '#^https?://[^/?\#]+/#i', $prefix ) ) {
+			return $prefix . $rest;
+		}
+		return $prefix;
 	}
 
 	/** Sends a visitor on. */
