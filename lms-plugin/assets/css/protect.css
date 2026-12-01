@@ -49,12 +49,23 @@ html.yl-nocopy .yl-protect,html.yl-nocopy .yl-protect *{-webkit-user-select:none
 .yl-pl-track:hover i:not(.knob){height:6px;top:8px}
 .yl-pl-speed{width:auto!important;padding:0 10px!important;font-weight:600;font-size:13px;line-height:1;font-family:inherit!important;font-family:inherit!important}
 .yl-pl-vol{width:70px;accent-color:var(--yl-brand)}
+/* YouTube and Vimeo in the Yalla player: the host's frame is cropped to the video (its title bar, logo and
+   links fall outside the box) and takes no clicks; the video's still covers it before the first play and at the end. */
+.yl-player .yl-pl-frame{inset:auto;max-width:none;max-height:none;pointer-events:none;background:#000}
+.yl-pl-cover{position:absolute;inset:0;z-index:2;background:#000}
+.yl-pl-cover[hidden]{display:none}
+.yl-pl-cover img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
 .yl-pl-blockers i{position:absolute;z-index:3;display:block}
 .yl-pl-blockers .top{left:0;right:0;top:0;height:64px}
 .yl-pl-blockers .logo{right:0;bottom:0;width:150px;height:52px}
 .yl-pl-fs{position:absolute;z-index:4;top:12px;right:12px;width:38px;height:38px;border:0;border-radius:calc(10px*var(--yl-k,1));display:grid;place-items:center;background:rgba(10,10,12,.55);color:#fff;cursor:pointer}
 .yl-pl-msg{position:absolute;inset:0;z-index:4;display:grid;place-items:center;padding:24px;text-align:center;background:rgba(0,0,0,.7);font-size:14px;line-height:1.5}
 @media (max-width:560px){.yl-pl-vol,.yl-pl-speed{display:none}.yl-pl-big{width:62px;height:62px;margin:-31px 0 0 -31px}}
+/* Narrow players (a side box on the course page): fit the bar to the player's own width. */
+.yl-player{container-type:inline-size}
+.yl-pl-track{min-width:48px}
+@container (max-width:520px){.yl-pl-vol,.yl-pl-speed{display:none}.yl-pl-big{width:62px;height:62px;margin:-31px 0 0 -31px}.yl-pl-bar{gap:2px;padding:22px 6px 6px}.yl-pl-time{padding:0 4px;font-size:12px}}
+@container (max-width:300px){.yl-pl-time{display:none}}
 
 /* PDF viewer --------------------------------------------------------- */
 .yl-pdf{display:flex;flex-direction:column;height:var(--yl-h,720px);border-radius:calc(16px*var(--yl-k,1));overflow:hidden;background:#1a1a1d;color:#f5f5f4;font:500 13px/1 'Schibsted Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;border:1px solid rgba(255,255,255,.08)}

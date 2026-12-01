@@ -83,10 +83,51 @@ final class DemoTemplatesTest extends TestCase {
 			foreach ( $keys as $k ) {
 				$this->assertNotSame( '', Photos::path( $k, $slug ), "$slug photo $k" );
 			}
-			$bytes = array_sum( array_map( 'filesize', (array) glob( Photos::dir( $slug ) . '*.jpg' ) ) );
-			$this->assertLessThan( 3.2e6, $bytes, "$slug photos stay near 3 MB" );
+			$files = (array) glob( Photos::dir( $slug ) . '*.jpg' );
+			$bytes = array_sum( array_map( 'filesize', $files ) );
+			// About 250 KB a photo: near 3 MB for the usual 13, more for a template whose lessons show screenshots.
+			$this->assertLessThan( 250000 * max( 13, count( $files ) ), $bytes, "$slug photos stay near 250 KB each" );
+			foreach ( $files as $f ) {
+				$this->assertLessThan( Photos::MAX_PHOTO, filesize( $f ), "$slug: a download keeps " . basename( $f ) );
+			}
 			$this->assertFileExists( Photos::dir( $slug ) . 'CREDITS.md' );
 		}
+	}
+
+	/** Every text block of a data set the importer turns into HTML. */
+	private static function texts( array $d ) {
+		$out = array();
+		foreach ( $d['courses'] as $c ) {
+			$out = array_merge( $out, $c['content'] );
+			foreach ( $c['topics'] as $t ) {
+				foreach ( $t['items'] as $it ) {
+					if ( isset( $it['body'] ) ) {
+						$out = array_merge( $out, $it['body'] );
+					}
+				}
+			}
+		}
+		foreach ( $d['assignments'] as $a ) {
+			$out = array_merge( $out, $a['body'] );
+		}
+		$out = array_merge( $out, $d['path']['content'] );
+		foreach ( $d['posts'] as $p ) {
+			$out = array_merge( $out, $p['body'] );
+		}
+		return $out;
+	}
+
+	public function test_every_photo_shown_inside_a_lesson_or_post_is_shipped() {
+		foreach ( Demo::templates() as $slug ) {
+			foreach ( array( 'en', 'ar' ) as $lang ) {
+				$lines = preg_grep( '/^!\[/', self::texts( Demo::data( $lang, $slug ) ) );
+				foreach ( $lines as $line ) {
+					$this->assertSame( 1, preg_match( '/^!\[[^\]]+\]\(([a-z0-9-]+)\.jpg\)$/', $line, $m ), "$slug/$lang: $line" );
+					$this->assertNotSame( '', Photos::path( $m[1], $slug ), "$slug/$lang photo {$m[1]}" );
+				}
+			}
+		}
+		$this->assertNotEmpty( preg_grep( '/^!\[/', self::texts( Demo::data( 'ar', 'yalla-academy' ) ) ), 'Yalla Academy lessons show screenshots' );
 	}
 
 	public function test_photo_keys_cannot_leave_the_folder() {

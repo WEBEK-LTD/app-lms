@@ -475,6 +475,14 @@
       "origin": "T",
       "key": "course.use_yalla_player_for_vimeo",
       "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Hide YouTube and Vimeo Branding",
+      "desc": "Off: YouTube and Vimeo videos play in their own player, with their logo and title. On: they play in the Yalla player without them. YouTube's terms do not allow hiding its logo or player, so turning this on can get your videos blocked; for video with no logo, upload it or use Bunny Stream. Vimeo lets you hide its logo from your Vimeo account (paid plans).",
+      "origin": "N",
+      "key": "course.hide_video_host_branding",
+      "default": false
      }
     ]
    }
@@ -2926,6 +2934,22 @@
       "desc": "A “Classic WordPress” link stays at the bottom of the menu for admins.",
       "origin": "N",
       "key": "admin.keep_classic_wordpress_reachable",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "WordPress Screens in Yalla Admin",
+      "desc": "Pages, posts, media, menus, users, plugins and other WordPress screens open inside the Yalla Admin menu, in its light look. The editors that fill the screen (blocks, Elementor, Customizer) keep their own look.",
+      "origin": "N",
+      "key": "admin.wordpress_screens_in_yalla_admin",
+      "default": true
+     },
+     {
+      "type": "toggle",
+      "label": "Branded Toolbar",
+      "desc": "WordPress's top bar (site name and your account, on the website and in WordPress screens) takes the Yalla Admin look: Yalla's fonts and icons, your site icon, a Yalla Admin link, and your name with your photo or initials.",
+      "origin": "N",
+      "key": "admin.branded_toolbar",
       "default": true
      },
      {
