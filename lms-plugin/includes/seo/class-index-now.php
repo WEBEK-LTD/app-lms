@@ -123,14 +123,17 @@ final class Index_Now {
 		}
 		$token = trim( (string) Seo::opt( 'baidu_token' ) );
 		if ( preg_match( '/^[A-Za-z0-9]{8,64}$/', $token ) ) {
-			$resp         = wp_remote_post(
-				'http://data.zz.baidu.com/urls?site=' . rawurlencode( home_url() ) . '&token=' . rawurlencode( $token ),
-				array(
-					'timeout' => 8,
-					'headers' => array( 'Content-Type' => 'text/plain' ),
-					'body'    => implode( "\n", array_slice( $urls, 0, 2000 ) ),
-				)
+			$query = 'data.zz.baidu.com/urls?site=' . rawurlencode( home_url() ) . '&token=' . rawurlencode( $token );
+			$args  = array(
+				'timeout' => 8,
+				'headers' => array( 'Content-Type' => 'text/plain' ),
+				'body'    => implode( "\n", array_slice( $urls, 0, 2000 ) ),
 			);
+			// HTTPS keeps the token private. Baidu documents the plain address, so it is used only when HTTPS cannot connect at all.
+			$resp = wp_remote_post( 'https://' . $query, $args );
+			if ( is_wp_error( $resp ) ) {
+				$resp = wp_remote_post( 'http://' . $query, $args );
+			}
 			$code         = is_wp_error( $resp ) ? $resp->get_error_message() : (string) wp_remote_retrieve_response_code( $resp );
 			$out['Baidu'] = $code;
 			/* translators: %d: number of addresses */

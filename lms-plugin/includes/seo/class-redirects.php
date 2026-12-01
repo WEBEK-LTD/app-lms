@@ -146,7 +146,7 @@ final class Redirects {
 				if ( 0 === strpos( $req, $base ) && ( ! $best || strlen( $base ) > strlen( $best[3] ) ) ) {
 					$rest = substr( $req, strlen( $base ) );
 					$to   = (string) $r['to'];
-					$to   = '*' === substr( $to, -1 ) ? self::fill_star( substr( $to, 0, -1 ), $rest ) : $to;
+					$to   = '*' === substr( $to, -1 ) ? self::carry( substr( $to, 0, -1 ), $rest ) : $to;
 					$best = array( $i, $r, $to, $base );
 				}
 			}
@@ -179,7 +179,7 @@ final class Redirects {
 	 * @param string $rest   Rest of the requested path.
 	 * @return string
 	 */
-	public static function fill_star( $prefix, $rest ) {
+	public static function carry( $prefix, $rest ) {
 		if ( ! self::star_safe( $prefix ) ) {
 			return $prefix;
 		}

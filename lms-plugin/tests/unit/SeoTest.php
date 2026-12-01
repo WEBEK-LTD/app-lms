@@ -153,10 +153,22 @@ final class SeoTest extends TestCase {
 		$this->assertFalse( Redirects::star_safe( '//' ) );
 		$this->assertFalse( Redirects::star_safe( '/\\' ) );
 		$this->assertFalse( Redirects::star_safe( 'https://user@' ) );
-		$this->assertSame( '/new/a/b/', Redirects::fill_star( '/new/', 'a/b/' ) );
-		$this->assertSame( 'https://example.org/new/evil.com/', Redirects::fill_star( 'https://example.org/new/', '//evil.com/' ) );
-		$this->assertSame( 'https://', Redirects::fill_star( 'https://', 'evil.com/' ) );
-		$this->assertSame( 'https://example.org', Redirects::fill_star( 'https://example.org', '.evil.com/' ) );
+		$this->assertSame( '/new/a/b/', Redirects::carry( '/new/', 'a/b/' ) );
+		$this->assertSame( 'https://example.org/new/evil.com/', Redirects::carry( 'https://example.org/new/', '//evil.com/' ) );
+		$this->assertSame( 'https://', Redirects::carry( 'https://', 'evil.com/' ) );
+		$this->assertSame( 'https://example.org', Redirects::carry( 'https://example.org', '.evil.com/' ) );
+	}
+
+	public function test_wildcard_target_never_lets_the_request_pick_the_host() {
+		// On this site and on another site with its host fixed, the rest of the request is carried over.
+		$this->assertSame( '/new/a/b/', Redirects::carry( '/new/', 'a/b/' ) );
+		$this->assertSame( 'https://example.com/new/a/', Redirects::carry( 'https://example.com/new/', 'a/' ) );
+		$this->assertSame( 'https://example.com/a/', Redirects::carry( 'https://example.com/', '/a/' ) );
+		// A target that ends before its host is complete keeps only what the administrator typed.
+		$this->assertSame( 'https://', Redirects::carry( 'https://', 'evil.example/' ) );
+		$this->assertSame( 'http://example.com', Redirects::carry( 'http://example.com', '.evil.example/' ) );
+		$this->assertSame( 'example', Redirects::carry( 'example', '.evil.example/' ) );
+		$this->assertSame( '//', Redirects::carry( '//', 'evil.example/' ) );
 	}
 
 	public function test_robots_blocking_everything() {
