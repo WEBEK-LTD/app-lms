@@ -126,7 +126,16 @@
         L.querySelectorAll('[data-done]').forEach(function (x) { x.textContent = d.done; });
         L.querySelectorAll('[data-bar]').forEach(function (x) { x.style.width = Math.round(d.done * 100 / Math.max(1, d.total)) + '%'; });
         var ring = L.querySelector('[data-ring]'); if (ring) { var p = Math.floor(d.done * 100 / Math.max(1, d.total)); ring.style.setProperty('--p', p); ring.querySelector('[data-pct]').textContent = p + '%'; }
-        var li = L.querySelector('.yl-ltopic li.on'); if (li) { li.classList.add('done'); li.querySelector('.st').innerHTML = '<svg width="14" height="14" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"/></svg>'; }
+        var li = L.querySelector('.yl-ltopic li.on'); if (li) { li.classList.add('done'); li.querySelector('.st').innerHTML = '<svg width="14" height="14" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"/></svg>'; 
+        // The topic's own count and the "items left" line follow the lesson just finished.
+        var tp = li && li.closest('.yl-ltopic');
+        if (tp) {
+          var all = tp.querySelectorAll('ol > li').length, fin2 = tp.querySelectorAll('ol > li.done').length, cnt = tp.querySelector('summary .c');
+          if (cnt) cnt.textContent = fin2 + ' / ' + all;
+          var lf = L.querySelector('[data-yl-left]');
+          if (lf) { if (fin2 >= all) lf.textContent = lf.getAttribute('data-done-text'); else lf.textContent = lf.textContent.replace(/\d+/, String(all - fin2)); }
+        }
+      }
         if (d.course_completed) { showToast(T.courseDone); }
         else if (d.total && d.done >= d.total) { var fb = L.querySelector('[data-yl-finish-box]'); if (fb) fb.hidden = false; }
         if (d.auto && sameSite(d.next)) setTimeout(function () { window.location.href = sameSite(d.next); }, 900);
@@ -215,7 +224,7 @@
       qa.innerHTML = list.map(function (t) {
         return '<article class="yl-qa-t' + (t.status === 'answered' ? ' answered' : '') + '">' + person(t) + '<p>' + esc(t.body).replace(/\n/g, '<br>') + '</p>' +
           (t.replies.length ? '<div class="yl-qa-replies">' + t.replies.map(function (r) { return '<div class="yl-qa-r' + (r.instructor ? ' team' : '') + '">' + person(r) + '<p>' + esc(r.body).replace(/\n/g, '<br>') + '</p></div>'; }).join('') + '</div>' : '') +
-          '<form class="yl-qa-reply" data-parent="' + t.id + '"><input name="body" placeholder="' + esc(T.reply || 'Write a reply') + '" aria-label="' + esc(T.reply || 'Write a reply') + '"><button type="submit">' + esc(T.send || 'Reply') + '</button></form></article>';
+          '<form class="yl-qa-reply" data-parent="' + esc(t.id) + '"><input name="body" placeholder="' + esc(T.reply || 'Write a reply') + '" aria-label="' + esc(T.reply || 'Write a reply') + '"><button type="submit">' + esc(T.send || 'Reply') + '</button></form></article>';
       }).join('');
     }
     function load() {

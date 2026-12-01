@@ -22,7 +22,7 @@ final class Dashboard {
 	const OPTION_PAGE = 'yalla_lms_dashboard_page_id';
 	const QUERY       = 'yl_tab';
 	const NS          = 'yalla-lms/v1';
-	const TABS        = array( 'home', 'courses', 'wishlist', 'reviews', 'assignments', 'exams', 'qa', 'certificates', 'orders', 'calendar', 'settings' );
+	const TABS        = array( 'home', 'courses', 'wishlist', 'reviews', 'assignments', 'exams', 'qa', 'certificates', 'orders', 'calendar', 'notifications', 'membership', 'earnings', 'settings' );
 
 	public function register() {
 		add_action( 'init', array( $this, 'ensure_page' ), 5 );
@@ -116,6 +116,17 @@ final class Dashboard {
 			'orders'       => 'orders_and_invoices',
 			'certificates' => 'certificates',
 		);
+		if ( 'notifications' === $tab ) {
+			return \YallaLMS\Notifications\Center::onsite_on();
+		}
+		// Earnings: instructors, with Settings › General › Enable Marketplace on.
+		if ( 'earnings' === $tab ) {
+			return \YallaLMS\Payments\Marketplace::enabled() && current_user_can( 'teach_yalla_lms' );
+		}
+		// Membership: once there is a plan, or the student has (had) a membership.
+		if ( 'membership' === $tab ) {
+			return (bool) \YallaLMS\Payments\Memberships::plans() || ( get_current_user_id() && \YallaLMS\Payments\Memberships::of_user( get_current_user_id() ) );
+		}
 		return ! isset( $map[ $tab ] ) || \YallaLMS\Auth\Account::section( $map[ $tab ] );
 	}
 

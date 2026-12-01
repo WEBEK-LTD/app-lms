@@ -230,3 +230,11 @@ $to_ts   = strtotime( $range['to'] . ' 12:00:00 UTC' );
 	<?php endif; ?>
 </div>
 </div>
+<?php
+/**
+ * After the reports (the marketplace adds instructor earnings).
+ *
+ * @param array $r     Report data.
+ * @param array $range Date range.
+ */
+do_action( 'yalla_lms_admin_reports_after', $r, $range );

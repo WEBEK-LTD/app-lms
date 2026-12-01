@@ -11,8 +11,20 @@
  * Site settings the import changed (front page, menu locations) go back to
  * their earlier values only while they still hold what the import set.
  *
+ * Starter templates: the default data set is data-en.php / data-ar.php with
+ * the photos in photos/; every other template has its own folder,
+ * templates/<slug>/ (data-en.php, data-ar.php, photos/). The plugin zip ships
+ * only the default template's photos: the others are downloaded from Yallapp
+ * during the import (Photos::ensure()). When a download fails, the import
+ * still completes with drawn covers, the record says so, and
+ * refresh_photos() ("Download photos again") puts the photos in later. The theme's
+ * Appearance › Yalla Templates gallery imports a template's design and then
+ * its content through import(); the record names the template, so switching
+ * templates removes the previous one's content first.
+ *
  * Entry points: Yalla Admin › Settings › Demo content (view=demo), the
- * dashboard card on a site with no courses, and `wp yalla demo import|remove`.
+ * dashboard card on a site with no courses, the theme's template gallery and
+ * `wp yalla demo import|remove|templates`.
  * Admin actions (admin-post, manage_options + nonce): yalla_demo_import,
  * yalla_demo_remove.
  *
@@ -48,6 +60,15 @@ final class Demo {
 	/** The theme whose settings get the demo photos. */
 	const THEME = 'yalla';
 
+	/** The template whose data is data-en.php / data-ar.php (design and architecture school). */
+	const DEFAULT_TEMPLATE = 'design';
+
+	/** Theme settings a template import sets to its own photos (and remove puts back). */
+	const PHOTO_MODS = array(
+		'yalla_hero_image' => 'hero',
+		'yalla_why_image'  => 'why',
+	);
+
 	/** @var array The record being written during an import. */
 	private $rec = array();
 
@@ -60,9 +81,16 @@ final class Demo {
 	/** @var bool Images are mirrored and initials read right-to-left. */
 	private $rtl = false;
 
+	/** @var string Template slug being imported. */
+	private $template = self::DEFAULT_TEMPLATE;
+
+	/** @var array Import options (see import()). */
+	private $args = array();
+
 	public function register() {
 		add_action( 'admin_post_yalla_demo_import', array( $this, 'handle_import' ) );
 		add_action( 'admin_post_yalla_demo_remove', array( $this, 'handle_remove' ) );
+		add_action( 'admin_post_yalla_demo_photos', array( $this, 'handle_photos' ) );
 	}
 
 	/* ------------------------------------------------------------- queries */
@@ -106,19 +134,84 @@ final class Demo {
 		return 0 === strpos( get_locale(), 'ar' ) ? 'ar' : 'en';
 	}
 
-	/** The demo content in one language. */
-	public static function data( $lang ) {
-		return require __DIR__ . '/data-' . ( 'ar' === $lang ? 'ar' : 'en' ) . '.php';
+	/**
+	 * Starter templates that have demo content: the default one, then every
+	 * folder under templates/ with a data file.
+	 *
+	 * @return string[] Slugs.
+	 */
+	public static function templates() {
+		$out = array( self::DEFAULT_TEMPLATE );
+		foreach ( (array) glob( __DIR__ . '/templates/*/data-en.php' ) as $file ) {
+			$slug = basename( dirname( $file ) );
+			if ( preg_match( '/^[a-z0-9-]+$/', $slug ) && self::DEFAULT_TEMPLATE !== $slug ) {
+				$out[] = $slug;
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * A known template slug, or the default one.
+	 *
+	 * @param string $template Slug.
+	 * @return string
+	 */
+	public static function template( $template ) {
+		$template = preg_replace( '/[^a-z0-9-]/', '', strtolower( (string) $template ) );
+		return in_array( $template, self::templates(), true ) ? $template : self::DEFAULT_TEMPLATE;
+	}
+
+	/**
+	 * The demo content in one language.
+	 *
+	 * @param string $lang     'en' or 'ar'.
+	 * @param string $template Starter template slug ('' for the default).
+	 * @return array
+	 */
+	public static function data( $lang, $template = '' ) {
+		$lang     = 'ar' === $lang ? 'ar' : 'en';
+		$template = self::template( $template );
+		if ( self::DEFAULT_TEMPLATE === $template ) {
+			return require __DIR__ . '/data-' . $lang . '.php';
+		}
+		return require __DIR__ . '/templates/' . $template . '/data-' . $lang . '.php';
+	}
+
+	/**
+	 * A template's name, from its data (the slug when it has none).
+	 *
+	 * @param string $template Slug.
+	 * @return string
+	 */
+	public static function template_name( $template ) {
+		$d = self::data( 'en', $template );
+		return ! empty( $d['name'] ) ? (string) $d['name'] : ucfirst( self::template( $template ) );
+	}
+
+	/**
+	 * The template of the content on the site (default for an older record).
+	 *
+	 * @param array|null $record Record, or null for the stored one.
+	 * @return string '' when no demo content is on the site.
+	 */
+	public static function current_template( $record = null ) {
+		$record = null === $record ? self::record() : $record;
+		if ( ! $record ) {
+			return '';
+		}
+		return ! empty( $record['template'] ) ? self::template( $record['template'] ) : self::DEFAULT_TEMPLATE;
 	}
 
 	/**
 	 * What the import makes (from the data) or what remove would delete (from
 	 * the record), as label => count, only non-zero rows.
 	 *
-	 * @param array|null $record A record, or null for what an import makes.
+	 * @param array|null $record   A record, or null for what an import makes.
+	 * @param string     $template With no record: the template to count ('' for the default).
 	 * @return array<string,int>
 	 */
-	public static function counts( $record = null ) {
+	public static function counts( $record = null, $template = '' ) {
 		$n = array(
 			'courses'     => 0,
 			'lessons'     => 0,
@@ -135,7 +228,7 @@ final class Demo {
 			'products'    => 0,
 		);
 		if ( null === $record ) {
-			$d = self::data( 'en' );
+			$d = self::data( 'en', $template );
 			foreach ( $d['courses'] as $c ) {
 				++$n['courses'];
 				foreach ( $c['topics'] as $t ) {
@@ -149,7 +242,7 @@ final class Demo {
 			}
 			$n['instructors'] = count( $d['instructors'] );
 			$n['categories']  = count( $d['categories'] ) + 1; // And the journal's Guides category.
-			$n['paths']       = 1;
+			$n['paths']       = empty( $d['path'] ) ? 0 : 1;
 			$n['posts']       = count( $d['posts'] );
 		} else {
 			$p                = $record['items']['posts'];
@@ -224,10 +317,21 @@ final class Demo {
 	/**
 	 * Creates the demo content.
 	 *
-	 * @param string $lang 'en', 'ar' or '' for the site language.
+	 * @param string $lang     'en', 'ar' or '' for the site language.
+	 * @param string $template Starter template slug ('' for the default).
+	 * @param array  $args {
+	 *     Options.
+	 *
+	 *     @type bool|null $elementor Build Home, About, Contact and Questions with Elementor
+	 *                                (null: whenever Elementor is active).
+	 *     @type bool      $photos    Set the theme's hero and "why us" images to the
+	 *                                template's photos even when the site has its own
+	 *                                (remove puts the earlier ones back). Default false:
+	 *                                only empty settings are filled.
+	 * }
 	 * @return array|WP_Error counts() of what was created.
 	 */
-	public static function import( $lang = '' ) {
+	public static function import( $lang = '', $template = '', array $args = array() ) {
 		if ( self::exists() ) {
 			return new WP_Error( 'exists', __( 'The demo content is already on this site. Remove it first if you want to import it again.', 'yalla-lms' ) );
 		}
@@ -246,7 +350,15 @@ final class Demo {
 		if ( function_exists( 'set_time_limit' ) ) {
 			set_time_limit( 300 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- image generation for about 15 images.
 		}
-		$demo = new self();
+		$demo           = new self();
+		$demo->template = self::template( $template );
+		$demo->args     = wp_parse_args(
+			$args,
+			array(
+				'elementor' => null,
+				'photos'    => false,
+			)
+		);
 		$demo->run( $lang );
 		if ( $switched ) {
 			restore_previous_locale();
@@ -272,12 +384,13 @@ final class Demo {
 	}
 
 	private function run( $lang ) {
-		$d             = self::data( $lang );
+		$d             = self::data( $lang, $this->template );
 		$this->rtl     = 'ar' === $lang;
 		$brand         = function_exists( 'yalla_theme_brand' ) ? yalla_theme_brand() : (string) yalla_lms()->settings()->get( 'design.brand_color', '' );
 		$this->palette = Cover::palette( $brand );
 		$this->rec     = array(
 			'lang'      => $lang,
+			'template'  => $this->template,
 			'at'        => time(),
 			'by'        => get_current_user_id(),
 			'items'     => array(
@@ -296,6 +409,14 @@ final class Demo {
 		);
 		$this->save();
 		wp_defer_term_counting( true );
+
+		// The template's photos: shipped (default template) or downloaded now. Without them, drawn covers.
+		$got                       = Photos::ensure( $this->template );
+		$this->rec['photos']       = is_wp_error( $got ) ? 'failed' : ( Photos::is_bundled( $this->template ) ? 'bundled' : 'downloaded' );
+		$this->rec['photos_error'] = is_wp_error( $got ) ? $got->get_error_code() : '';
+		$this->rec['photos_theme'] = ! empty( $this->args['photos'] );
+		$this->rec['photos_drawn'] = array();
+		$this->save();
 
 		// Categories.
 		$cats = array();
@@ -323,7 +444,7 @@ final class Demo {
 		}
 
 		// Learning path (theme post type).
-		if ( post_type_exists( 'yalla_path' ) ) {
+		if ( post_type_exists( 'yalla_path' ) && ! empty( $d['path'] ) ) {
 			$this->path( $d['path'], $courses );
 		}
 
@@ -333,9 +454,9 @@ final class Demo {
 			$this->post( $p, $guides, ! empty( $people[ $p['author'] ] ) ? $people[ $p['author'] ] : $fallback, $i );
 		}
 
-		// The theme's pages and menus.
+		// The theme's pages and menus, with the template's own About and Questions text.
 		if ( function_exists( 'yalla_theme_starter_run' ) ) {
-			$this->starter();
+			$this->starter( $d );
 		}
 		$this->theme_photos( $d );
 
@@ -408,10 +529,12 @@ final class Demo {
 	private function cover( $post_id, $title, $slug ) {
 		/* translators: %s: course, post or path title */
 		$label = sprintf( __( 'Demo: %s', 'yalla-lms' ), $title );
-		$id    = Photos::attach( $slug, $label, $title, $post_id );
+		$id    = Photos::attach( $slug, $label, $title, $post_id, $this->template );
 		if ( ! $id && Cover::can_draw() ) {
 			$png = Cover::png( Cover::layout( $this->seed++, Cover::WIDTH, Cover::HEIGHT, $this->rtl ), array( Cover::initial( $title ) ), $this->palette, Cover::WIDTH, Cover::HEIGHT );
 			$id  = Cover::attach( $png, 'yalla-demo-' . $slug, $label, $title, $post_id );
+			// A drawn cover in place of the photo: "Download photos again" swaps it later.
+			$this->rec['photos_drawn'][] = array( (int) $post_id, (string) $slug, (string) $title );
 		}
 		if ( $id ) {
 			update_post_meta( $id, self::MARK, 1 );
@@ -673,8 +796,39 @@ final class Demo {
 		}
 	}
 
-	/** Runs the theme's starter and records the pages, menus and settings it made. */
-	private function starter() {
+	/**
+	 * Filters that give the theme's starter the template's own text (About
+	 * story, values and call to action, Questions page) and the Elementor
+	 * choice, as tag => callback.
+	 *
+	 * @param array $d Demo data.
+	 * @return array<string,callable>
+	 */
+	private function starter_filters( array $d ) {
+		$f = array();
+		foreach ( array( 'story', 'values', 'cta', 'faq' ) as $key ) {
+			if ( ! empty( $d[ $key ] ) && is_array( $d[ $key ] ) ) {
+				$value                              = $d[ $key ];
+				$f[ 'yalla_theme_starter_' . $key ] = function () use ( $value ) {
+					return $value;
+				};
+			}
+		}
+		if ( null !== $this->args['elementor'] ) {
+			$on                                 = (bool) $this->args['elementor'];
+			$f['yalla_theme_starter_elementor'] = function ( $active ) use ( $on ) {
+				return $active && $on;
+			};
+		}
+		return $f;
+	}
+
+	/**
+	 * Runs the theme's starter and records the pages, menus and settings it made.
+	 *
+	 * @param array $d Demo data.
+	 */
+	private function starter( array $d = array() ) {
 		$pages          = function () {
 			return array_map(
 				'intval',
@@ -702,7 +856,14 @@ final class Demo {
 		$starter_was    = get_option( 'yalla_theme_starter_pages', null );
 		$before_starter = (array) $starter_was;
 
+		$filters = $this->starter_filters( $d );
+		foreach ( $filters as $tag => $cb ) {
+			add_filter( $tag, $cb, 50 );
+		}
 		yalla_theme_starter_run();
+		foreach ( $filters as $tag => $cb ) {
+			remove_filter( $tag, $cb, 50 );
+		}
 
 		foreach ( array_diff( $pages(), $before_pages ) as $pid ) {
 			update_post_meta( $pid, self::MARK, 1 );
@@ -753,32 +914,36 @@ final class Demo {
 		$mods = get_option( $key );
 		$mods = is_array( $mods ) ? $mods : array();
 		$set  = array();
-		foreach ( array(
-			'yalla_hero_image' => 'hero',
-			'yalla_why_image'  => 'why',
-		) as $mod => $photo ) {
-			if ( ! empty( $mods[ $mod ] ) ) {
+		$was  = array();
+		foreach ( self::PHOTO_MODS as $mod => $photo ) {
+			if ( ! empty( $mods[ $mod ] ) && empty( $this->args['photos'] ) ) {
 				continue;
 			}
-			$id = Photos::attach( $photo, $text( $photo ), $text( $photo ) );
+			$id = Photos::attach( $photo, $text( $photo ), $text( $photo ), 0, $this->template );
 			if ( $id ) {
+				$this->rec['photos_set'] = true;
 				update_post_meta( $id, self::MARK, 1 );
 				$this->track( 'attachments', $id );
+				if ( ! empty( $mods[ $mod ] ) ) {
+					$was[ $mod ] = (int) $mods[ $mod ];
+				}
 				$mods[ $mod ] = $id;
 				$set[ $mod ]  = $id;
 			}
 		}
 		if ( $set ) {
 			update_option( $key, $mods );
-			$this->rec['mods']       = $set;
-			$this->rec['mods_theme'] = self::theme();
+			$this->rec['mods']        = $set;
+			$this->rec['mods_before'] = $was;
+			$this->rec['mods_theme']  = self::theme();
 		}
 		// About: a featured image and two more for the page's photo mosaic.
 		$about = isset( $this->rec['starter']['about'] ) ? (int) $this->rec['starter']['about'] : 0;
 		if ( $about && 'page' === get_post_type( $about ) ) {
 			foreach ( array( 'about-1', 'about-2', 'about-3' ) as $i => $photo ) {
-				$id = Photos::attach( $photo, $text( $photo ), $text( $photo ), $about );
+				$id = Photos::attach( $photo, $text( $photo ), $text( $photo ), $about, $this->template );
 				if ( $id ) {
+					$this->rec['photos_set'] = true;
 					update_post_meta( $id, self::MARK, 1 );
 					$this->track( 'attachments', $id );
 					if ( 0 === $i ) {
@@ -793,6 +958,91 @@ final class Demo {
 	/** The Yalla theme's stylesheet: the active child theme when there is one. */
 	private static function theme() {
 		return self::THEME === get_template() ? get_stylesheet() : self::THEME;
+	}
+
+	/* -------------------------------------------------------------- photos */
+
+	/**
+	 * Whether the demo content on the site was imported without its template's
+	 * photos (the download failed, so drawn covers were used).
+	 *
+	 * @param array|null $record Record, or null for the stored one.
+	 * @return bool
+	 */
+	public static function photos_failed( $record = null ) {
+		$record = null === $record ? self::record() : $record;
+		return is_array( $record ) && isset( $record['photos'] ) && 'failed' === $record['photos'];
+	}
+
+	/**
+	 * "Download photos again": fetches the template's photos and puts them on
+	 * the demo posts that got drawn covers, and on the theme's hero, "why us"
+	 * and About images the import couldn't set.
+	 *
+	 * @return int|WP_Error Number of images put in.
+	 */
+	public static function refresh_photos() {
+		$r = self::record();
+		if ( ! $r ) {
+			return new WP_Error( 'none', __( 'There is no demo content on this site.', 'yalla-lms' ) );
+		}
+		if ( yalla_lms()->gate() && ! yalla_lms()->gate()->can_write() ) {
+			return new WP_Error( 'read_only', __( 'Your Yallapp plan has ended, so the site is read-only. Renew it from your Yallapp dashboard.', 'yalla-lms' ) );
+		}
+		if ( function_exists( 'set_time_limit' ) ) {
+			set_time_limit( 300 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- a download and about 15 images.
+		}
+		$demo           = new self();
+		$demo->rec      = $r;
+		$demo->template = self::current_template( $r );
+		$demo->rtl      = 'ar' === $r['lang'];
+		$demo->args     = array(
+			'elementor' => null,
+			'photos'    => ! empty( $r['photos_theme'] ),
+		);
+		$got            = Photos::ensure( $demo->template );
+		if ( is_wp_error( $got ) ) {
+			$demo->rec['photos']       = 'failed';
+			$demo->rec['photos_error'] = $got->get_error_code();
+			$demo->save();
+			return $got;
+		}
+		$n     = 0;
+		$drawn = isset( $r['photos_drawn'] ) ? (array) $r['photos_drawn'] : array();
+		foreach ( $drawn as $row ) {
+			list( $post_id, $slug, $title ) = array_pad( array_values( (array) $row ), 3, '' );
+			$post_id                        = (int) $post_id;
+			if ( ! $post_id || ! get_post( $post_id ) || ! get_post_meta( $post_id, self::MARK, true ) ) {
+				continue;
+			}
+			/* translators: %s: course, post or path title */
+			$id = Photos::attach( (string) $slug, sprintf( __( 'Demo: %s', 'yalla-lms' ), $title ), (string) $title, $post_id, $demo->template );
+			if ( ! $id ) {
+				continue;
+			}
+			$old = (int) get_post_thumbnail_id( $post_id );
+			update_post_meta( $id, self::MARK, 1 );
+			$demo->track( 'attachments', $id );
+			set_post_thumbnail( $post_id, $id );
+			++$n;
+			if ( $old && get_post_meta( $old, self::MARK, true ) ) {
+				wp_delete_attachment( $old, true );
+				$demo->rec['items']['attachments'] = array_values( array_diff( array_map( 'intval', (array) $demo->rec['items']['attachments'] ), array( $old ) ) );
+			}
+		}
+		$demo->rec['photos_drawn'] = array();
+		if ( empty( $r['photos_set'] ) ) {
+			$before = count( (array) $demo->rec['items']['attachments'] );
+			$demo->theme_photos( self::data( $r['lang'], $demo->template ) );
+			$n += count( (array) $demo->rec['items']['attachments'] ) - $before;
+		}
+		$demo->rec['photos']       = Photos::is_bundled( $demo->template ) ? 'bundled' : 'downloaded';
+		$demo->rec['photos_error'] = '';
+		$demo->save();
+		if ( function_exists( 'yalla_theme_flush_course_cache' ) ) {
+			yalla_theme_flush_course_cache();
+		}
+		return $n;
 	}
 
 	/* -------------------------------------------------------------- remove */
@@ -847,6 +1097,23 @@ final class Demo {
 			}
 		}
 
+		// Notifications about demo courses, lessons, exams, paths, posts and certificates go with them (their pages are about to be deleted).
+		$gone = array();
+		foreach ( array( Post_Types::LESSON, Post_Types::ASSIGNMENT, Exam::TYPE, Post_Types::COURSE, 'yalla_path', 'post' ) as $type ) {
+			foreach ( $ids( $type ) as $id ) {
+				if ( $marked( $id ) ) {
+					$gone[] = get_permalink( $id );
+				}
+			}
+		}
+		if ( $courses ) {
+			$codes = $wpdb->get_col( $wpdb->prepare( 'SELECT code FROM ' . Installer::table( 'certificates' ) . ' WHERE course_id IN (' . implode( ',', array_fill( 0, count( $courses ), '%d' ) ) . ')', $courses ) ); // phpcs:ignore WordPress.DB -- prepared; the placeholders are built from the id count.
+			foreach ( (array) $codes as $code ) {
+				$gone[] = \YallaLMS\Courses\Certificates::url( (string) $code );
+			}
+		}
+		\YallaLMS\Notifications\Store::forget_links( $gone, true );
+
 		// The plugin's own rows that belong to demo courses, exams and assignments.
 		$in   = function ( array $id_list ) {
 			return implode( ',', array_fill( 0, count( $id_list ), '%d' ) );
@@ -860,6 +1127,17 @@ final class Demo {
 			'submissions'  => array( 'assignment_id', $assign ),
 			'attempts'     => array( 'exam_id', $exams ),
 		);
+		// Newer tables: question reports on demo exams, and the demo instructors' notifications and push subscriptions.
+		$demo_users = array_values( array_filter( array_map( 'intval', (array) $items['users'] ) ) );
+		foreach ( array(
+			'question_reports' => array( 'exam_id', $exams ),
+			'notifications'    => array( 'user_id', $demo_users ),
+			'push_subs'        => array( 'user_id', $demo_users ),
+		) as $table => $where ) {
+			if ( $where[1] && Installer::table( $table ) === $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', Installer::table( $table ) ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- a one-off check during remove.
+				$rows[ $table ] = $where;
+			}
+		}
 		foreach ( $rows as $table => $where ) {
 			if ( $where[1] ) {
 				$wpdb->query( $wpdb->prepare( 'DELETE FROM ' . Installer::table( $table ) . ' WHERE ' . $where[0] . ' IN (' . $in( $where[1] ) . ')', $where[1] ) ); // phpcs:ignore WordPress.DB -- prepared; the table and column names are fixed above, the placeholders are built from the id count.
@@ -916,6 +1194,8 @@ final class Demo {
 		}
 
 		self::restore_settings( $r );
+		// Downloaded template photos go too (they are fetched again by the next import).
+		Photos::forget_downloads();
 		Curriculum::flush();
 		if ( function_exists( 'yalla_theme_flush_course_cache' ) ) {
 			yalla_theme_flush_course_cache();
@@ -948,9 +1228,15 @@ final class Demo {
 			$key  = 'theme_mods_' . ( isset( $r['mods_theme'] ) ? $r['mods_theme'] : self::THEME );
 			$mods = get_option( $key );
 			if ( is_array( $mods ) ) {
+				$before = isset( $r['mods_before'] ) ? (array) $r['mods_before'] : array();
 				foreach ( (array) $r['mods'] as $mod => $id ) {
 					if ( isset( $mods[ $mod ] ) && (int) $mods[ $mod ] === (int) $id ) {
-						unset( $mods[ $mod ] );
+						// The site's own image comes back when it is still in the media library.
+						if ( ! empty( $before[ $mod ] ) && 'attachment' === get_post_type( (int) $before[ $mod ] ) ) {
+							$mods[ $mod ] = (int) $before[ $mod ];
+						} else {
+							unset( $mods[ $mod ] );
+						}
 					}
 				}
 				update_option( $key, $mods );
@@ -1035,18 +1321,33 @@ final class Demo {
 		foreach ( $counts as $k => $n ) {
 			$out[] = self::count_label( $k, $n );
 		}
-		return implode( ', ', $out );
+		return implode( function_exists( 'wp_get_list_item_separator' ) ? wp_get_list_item_separator() : ', ', $out );
 	}
 
 	public function handle_import() {
 		self::guard( 'yalla_demo_import' );
-		$lang = isset( $_POST['lang'] ) ? sanitize_key( wp_unslash( $_POST['lang'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() checked the nonce.
-		$res  = self::import( in_array( $lang, array( 'en', 'ar' ), true ) ? $lang : '' );
+		$lang     = isset( $_POST['lang'] ) ? sanitize_key( wp_unslash( $_POST['lang'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() checked the nonce.
+		$template = isset( $_POST['template'] ) ? sanitize_key( wp_unslash( $_POST['template'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() checked the nonce.
+		$res      = self::import( in_array( $lang, array( 'en', 'ar' ), true ) ? $lang : '', $template );
 		if ( is_wp_error( $res ) ) {
 			self::done( 'b', $res->get_error_message() );
 		}
 		/* translators: %s: list such as "6 courses, 22 lessons" */
-		self::done( 'ok', sprintf( __( 'Demo content imported: %s.', 'yalla-lms' ), self::count_line( $res ) ) );
+		$text = sprintf( __( 'Demo content imported: %s.', 'yalla-lms' ), self::count_line( $res ) );
+		if ( self::photos_failed() ) {
+			$text .= ' ' . __( 'Photos for this template could not be downloaded, so drawn covers were used. Try again later with “Download photos again”.', 'yalla-lms' );
+		}
+		self::done( 'ok', $text );
+	}
+
+	public function handle_photos() {
+		self::guard( 'yalla_demo_photos' );
+		$res = self::refresh_photos();
+		if ( is_wp_error( $res ) ) {
+			self::done( 'b', $res->get_error_message() );
+		}
+		/* translators: %d: number of images */
+		self::done( 'ok', sprintf( _n( 'Photos downloaded: %d image updated.', 'Photos downloaded: %d images updated.', $res, 'yalla-lms' ), $res ) );
 	}
 
 	public function handle_remove() {

@@ -22,7 +22,7 @@ function yalla_lms_uninstall_site() {
 	}
 
 	// Content: every post of the plugin's types, with meta, comments (reviews) and terms.
-	$types = array( 'yl_course', 'yl_lesson', 'yl_assignment', 'yl_exam', 'yl_live', 'yl_announcement' );
+	$types = array( 'yl_course', 'yl_lesson', 'yl_assignment', 'yl_exam', 'yl_live', 'yl_announcement', 'yl_plan' );
 	foreach ( $types as $type ) {
 		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s", $type ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		foreach ( $ids as $id ) {
@@ -43,8 +43,8 @@ function yalla_lms_uninstall_site() {
 		}
 	}
 
-	// Pages the plugin made (sign-in, dashboard).
-	foreach ( array( 'yalla_lms_login_page_id', 'yalla_lms_dashboard_page_id' ) as $opt ) {
+	// Pages the plugin made (sign-in, dashboard, delete your account).
+	foreach ( array( 'yalla_lms_login_page_id', 'yalla_lms_dashboard_page_id', 'yalla_lms_delete_page_id' ) as $opt ) {
 		$page = (int) get_option( $opt );
 		if ( $page ) {
 			wp_delete_post( $page, true );
@@ -52,14 +52,14 @@ function yalla_lms_uninstall_site() {
 	}
 
 	// Tables.
-	foreach ( array( 'codes', 'auth_log', 'devices', 'curriculum', 'enrolments', 'progress', 'submissions', 'certificates', 'qa', 'questions', 'question_cats', 'attempts' ) as $t ) {
+	foreach ( array( 'codes', 'auth_log', 'devices', 'curriculum', 'enrolments', 'progress', 'submissions', 'certificates', 'qa', 'questions', 'question_cats', 'attempts', 'question_reports', 'notifications', 'push_subs', 'earnings', 'withdrawals', 'memberships' ) as $t ) {
 		$wpdb->query( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . 'yalla_' . $t ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.NotPrepared -- fixed table names.
 	}
 
 	// Settings, caches and user data.
 	$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'yalla\\_lms\\_%' OR option_name LIKE '\\_transient\\_yalla\\_%' OR option_name LIKE '\\_transient\\_timeout\\_yalla\\_%' OR option_name LIKE 'yalla\\_dash\\_%' OR option_name LIKE 'yalla\\_report\\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	$wpdb->query( "DELETE FROM {$wpdb->usermeta} WHERE meta_key LIKE '\\_yl\\_%' OR meta_key LIKE 'yalla\\_%' OR meta_key LIKE '\\_yalla\\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-	$wpdb->query( "DELETE FROM {$wpdb->postmeta} WHERE meta_key LIKE '\\_yl\\_%' OR meta_key = '_yalla_protected'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	$wpdb->query( "DELETE FROM {$wpdb->postmeta} WHERE meta_key LIKE '\\_yl\\_%' OR meta_key = '_yalla_protected' OR meta_key = '_yalla_lms_demo'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 
 	// Protected files.
 	$up  = wp_upload_dir( null, false );
@@ -70,6 +70,19 @@ function yalla_lms_uninstall_site() {
 			$f->isDir() ? rmdir( $f->getPathname() ) : wp_delete_file( $f->getPathname() ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
 		}
 		rmdir( $dir ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
+	}
+
+	// Starter template photos downloaded by the demo import (uploads/yalla-lms/template-photos).
+	$dir = trailingslashit( $up['basedir'] ) . 'yalla-lms/template-photos';
+	if ( is_dir( $dir ) && ! is_link( $dir ) ) {
+		$it = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $dir, FilesystemIterator::SKIP_DOTS ), RecursiveIteratorIterator::CHILD_FIRST );
+		foreach ( $it as $f ) {
+			$f->isDir() && ! $f->isLink() ? rmdir( $f->getPathname() ) : wp_delete_file( $f->getPathname() ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
+		}
+		rmdir( $dir ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
+		if ( ! array_diff( (array) scandir( dirname( $dir ) ), array( '.', '..' ) ) ) {
+			rmdir( dirname( $dir ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
+		}
 	}
 
 	// Roles and capabilities.
@@ -85,16 +98,25 @@ function yalla_lms_uninstall_site() {
 			}
 		}
 	}
-	wp_clear_scheduled_hook( 'yalla_lms_license_check' );
-	wp_clear_scheduled_hook( 'yalla_lms_cleanup' );
+}
+
+/**
+ * Removes the plugin's scheduled jobs (kept data or not, nothing would run them).
+ */
+function yalla_lms_uninstall_cron() {
+	foreach ( array( 'yalla_lms_license_check', 'yalla_lms_cleanup', 'yalla_lms_exam_sweep', 'yalla_lms_account_tasks', 'yalla_lms_membership_tasks', 'yalla_lms_drip_notices', 'yalla_lms_web_push', 'yalla_lms_service_job', 'yalla_lms_live_reminder', 'yalla_lms_live_recording', 'yalla_lms_rate_course_email' ) as $hook ) {
+		wp_unschedule_hook( $hook );
+	}
 }
 
 if ( is_multisite() ) {
 	foreach ( get_sites( array( 'fields' => 'ids' ) ) as $yalla_lms_site ) {
 		switch_to_blog( $yalla_lms_site );
 		yalla_lms_uninstall_site();
+		yalla_lms_uninstall_cron();
 		restore_current_blog();
 	}
 } else {
 	yalla_lms_uninstall_site();
+	yalla_lms_uninstall_cron();
 }

@@ -16,16 +16,31 @@
   var remember = $('[data-step="start"] [name=remember]');
 
   function say(text, ok) { msg.textContent = text || ''; msg.className = 'yl-msg' + (ok ? ' ok' : ''); msg.hidden = !text; }
-  function step(name) { $$('.yl-step').forEach(function (s) { s.hidden = s.getAttribute('data-step') !== name; }); if (msg.hasAttribute('data-keep')) msg.removeAttribute('data-keep'); else say(''); var f = $('[data-step="' + name + '"] input:not([type=hidden]):not([type=checkbox]):not([hidden])'); if (f) setTimeout(function () { f.focus(); }, 30); }
+  var socialBox = $('[data-yl-social]');
+  function step(name) { $$('.yl-step').forEach(function (s) { s.hidden = s.getAttribute('data-step') !== name; });
+    // Google, Facebook and Apple buttons: on the first step of sign-in and create account only.
+    if (socialBox) socialBox.hidden = !((name === 'start' && (state.tab === 'signin' || state.tab === 'register')) || (name === 'profile' && state.tab === 'register' && !state.token)); if (msg.hasAttribute('data-keep')) msg.removeAttribute('data-keep'); else say(''); var f = $('[data-step="' + name + '"] input:not([type=hidden]):not([type=checkbox]):not([hidden])'); if (f) setTimeout(function () { f.focus(); }, 30); }
   function busy(form, on) { $$('button[type=submit]', form).forEach(function (b) { b.disabled = on; if (on) { b.dataset.t = b.textContent; b.textContent = T.working; } else if (b.dataset.t) b.textContent = b.dataset.t; }); }
   function keep() { return remember ? !!remember.checked : false; }
 
-  function api(path, body) {
-    return fetch(C.rest + path, {
+  var CAP = window.YallaCaptcha;
+  var GUARDED = { code: 1, password: 1, register: 1, 'reset-link': 1 };
+  function post(url, body) {
+    return fetch(url, {
       method: 'POST', credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': C.nonce },
       body: JSON.stringify(body || {})
     }).then(function (r) { return r.json().then(function (d) { d = d || {}; d.__ok = r.ok; return d; }); });
+  }
+  // Sign-in, codes, sign-up and resets carry the bot check (Settings › Security) when it is on.
+  function api(path, body) {
+    body = body || {};
+    if (!CAP || !CAP.on || !GUARDED[path]) return post(C.rest + path, body);
+    var action = path === 'register' ? 'register' : (path === 'reset-link' || body.purpose === 'reset' ? 'reset' : 'login');
+    return CAP.fields(action).then(function (f) {
+      Object.keys(f || {}).forEach(function (k) { if (k === 'captcha' || k === 'human') body[k] = f[k]; });
+      return post(C.rest + path, body);
+    }).then(function (d) { CAP.took(d); return d; });
   }
 
   function allowed(ch, kind) {
@@ -34,6 +49,8 @@
     if (state.tab === 'reset') return kind === 'code' && (!!M[ch + '_password'] || !!M[ch + '_code']);
     return !!M[ch + '_' + kind];
   }
+  // Settings › Also Ask for a Code Before › Password reset off: resets use an emailed link.
+  function byLink() { return state.tab === 'reset' && !C.resetByCode; }
   function firstChannel() { return (C.first || '').indexOf('email') === 0 ? 'email' : 'phone'; }
   function firstKind() { return (C.first || '').indexOf('password') !== -1 ? 'password' : 'code'; }
 
@@ -67,7 +84,8 @@
     $$('[data-new-hint]').forEach(function (el) { el.hidden = state.tab !== 'signin' || state.kind !== 'code'; });
     var hint = $('[data-hint]');
     if (hint) hint.textContent = state.channel === 'phone' ? T.hintWa : T.hintEmail;
-    $('[data-submit]').textContent = state.kind === 'password' ? T.signIn : (state.channel === 'phone' ? T.sendWa : T.sendEmail);
+    $('[data-submit]').textContent = state.kind === 'password' ? T.signIn : (byLink() ? T.sendLink : (state.channel === 'phone' ? T.sendWa : T.sendEmail));
+    if (byLink() && hint) hint.textContent = T.linkHint;
     var pass = $('#yl-pass'); if (pass) pass.required = state.kind === 'password';
   }
 
@@ -110,7 +128,7 @@
   $$('[data-goto]').forEach(function (b) {
     b.addEventListener('click', function () {
       var to = b.getAttribute('data-goto');
-      if (to === 'reset') { state.tab = 'reset'; state.purpose = 'reset'; apply(); step('start'); say(T.resetHint, true); return; }
+      if (to === 'reset') { state.tab = 'reset'; state.purpose = 'reset'; apply(); step('start'); say(byLink() ? T.linkHint : T.resetHint, true); return; }
       if (state.second) { step('profile'); return; }
       step(to);
     });
@@ -122,6 +140,13 @@
     var form = e.currentTarget, t = target();
     state.target = t;
     if (!t) { say(state.channel === 'phone' ? T.needPhone : T.needEmail); return; }
+    if (byLink()) {
+      busy(form, true);
+      api('reset-link', { channel: state.channel, identifier: t })
+        .then(function (d) { busy(form, false); say(d.message, !!d.__ok); })
+        .catch(function () { busy(form, false); say(T.network); });
+      return;
+    }
     if (state.kind === 'password') {
       busy(form, true);
       api('password', { channel: state.channel, identifier: t, password: $('#yl-pass').value, remember: keep() })
@@ -211,19 +236,29 @@
 
   $('[data-step="newpass"]').addEventListener('submit', function (e) {
     e.preventDefault(); var form = e.currentTarget; busy(form, true);
-    api('reset', { challenge: state.challenge, code: code(), password: $('#yl-np').value })
+    api('reset', C.resetKey ? { key: C.resetKey.key, login: C.resetKey.login, password: $('#yl-np').value } : { challenge: state.challenge, code: code(), password: $('#yl-np').value })
       .then(function (d) { busy(form, false); if (d.__ok) say(T.saved, true); else if (d.code && /expired|too_many|used|invalid|wrong|locked/.test(d.code)) { step('code'); clearOtp(); say(d.message); return; } handle(d); })
       .catch(function () { busy(form, false); say(T.network); });
   });
 
   var profile = $('[data-step="profile"]');
+  // Required consent boxes (the agreement and the Consent List's mandatory ones).
+  function consents(form, body) {
+    var missing = $$('[data-required]', form).filter(function (c) { return !c.checked; });
+    if (missing.length) { say(missing[0].name === 'agree' ? T.agree : T.tick); missing[0].focus(); return false; }
+    body.consents = {};
+    $$('[data-consent]', form).forEach(function (c) { var ck = c.getAttribute('data-consent') || ''; if (c.name !== 'agree' && c.checked && /^[A-Za-z0-9_-]+$/.test(ck)) body.consents[ck] = 1; });
+    if (form.agree) body.agree = form.agree.checked ? 1 : 0;
+    return true;
+  }
+  var teach = root.getAttribute('data-as') === 'instructor';
   function submitProfile(form) {
-    if (form.agree && !form.agree.checked) { say(T.agree); return; }
     var body = { token: state.token, remember: keep() };
+    if (!consents(form, body)) return;
+    if (teach) { body.as = 'instructor'; if (form.note) body.note = form.note.value; }
     ['first_name', 'last_name', 'email', 'password', 'country', 'city', 'birth_date', 'job_title'].forEach(function (k) { if (form[k] && !form[k].closest('[hidden]')) body[k] = form[k].value; });
     var ph = form.querySelector('[name=phone]');
     if (ph && !ph.closest('[hidden]')) body.phone = phoneValue(ph, form.querySelector('[name=pcc]'));
-    if (form.agree) body.agree = form.agree.checked ? 1 : 0;
     busy(form, true);
     api('register', body).then(function (d) {
       busy(form, false);
@@ -263,19 +298,44 @@
   var confirmForm = $('[data-step="confirm"]');
   if (confirmForm) confirmForm.addEventListener('submit', function (e) { e.preventDefault(); state.purpose = 'confirm'; sendCode(e.currentTarget, false); });
 
+  /* New account from a social sign-in: consents, then create */
+  var socialForm = $('[data-step="social"]');
+  if (socialForm) socialForm.addEventListener('submit', function (e) {
+    e.preventDefault(); var form = e.currentTarget, body = { token: C.socialNew ? C.socialNew.token : '' };
+    if (!consents(form, body)) return;
+    busy(form, true);
+    post(C.social + 'complete', body)
+      .then(function (d) { busy(form, false); handle(d); })
+      .catch(function () { busy(form, false); say(T.network); });
+  });
+
   /* start */
   var q = new URLSearchParams(window.location.search);
   state.channel = firstChannel(); state.kind = firstKind();
-  if (q.get('tab') === 'confirm' && C.signedIn) {
+  var tabs0 = $('.yl-tabs2');
+  if (C.twostep && C.twostep.challenge) {
+    // Social sign-in for an account with two-step sign-in: the code was sent.
+    if (tabs0) tabs0.hidden = true;
+    state.purpose = 'admin'; state.tab = 'twostep'; codeSent(C.twostep);
+  } else if (C.socialNew && C.socialNew.token && socialForm) {
+    if (tabs0) tabs0.hidden = true;
+    state.tab = 'social';
+    $('[data-social-who]').textContent = C.socialNew.provider + ' · ' + (C.socialNew.name ? C.socialNew.name + ' · ' : '') + C.socialNew.email;
+    step('social');
+  } else if (C.resetKey) {
+    if (tabs0) tabs0.hidden = true;
+    state.tab = 'reset'; step('newpass');
+  } else if (q.get('tab') === 'confirm' && C.signedIn) {
     var tabs = $('.yl-tabs2'); if (tabs) tabs.hidden = true;
     state.purpose = 'confirm'; state.tab = 'confirm';
     $('[data-verify-label]').textContent = T.confirmBtn;
     step('confirm');
-  } else if (q.get('tab') === 'register' && C.registration) {
+  } else if ((q.get('tab') === 'register' || root.getAttribute('data-open') === 'register') && C.registration) {
     openTab('register');
   } else {
     if (q.get('tab') === 'reset') { state.tab = 'reset'; state.purpose = 'reset'; }
     apply(); step('start');
-    if (q.get('tab') === 'reset') say(T.resetHint, true);
+    if (q.get('tab') === 'reset') say(byLink() ? T.linkHint : T.resetHint, true);
   }
+  if (C.notice && C.notice.text) say(C.notice.text, !!C.notice.ok);
 })();

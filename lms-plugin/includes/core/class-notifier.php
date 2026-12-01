@@ -20,11 +20,67 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Notifier {
 
+	/** Locales switched by learner_locale(), undone in order by restore_locale(). */
+	private static $switched = array();
+
+	/**
+	 * Hooks whose messages go to one learner, and where the hook's arguments
+	 * name them: the argument's position, or the key in the first argument.
+	 */
+	const LEARNER_HOOKS = array(
+		'yalla_lms_enrolled'                    => 0,
+		'yalla_lms_course_completed'            => 0,
+		'yalla_lms_item_completed'              => 0,
+		'yalla_lms_enrolment_cancelled'         => 0,
+		'yalla_lms_enrolment_expired'           => 0,
+		'yalla_lms_progress_reset'              => 0,
+		'yalla_lms_content_unlocked'            => 2,
+		'yalla_lms_membership_renewal_reminder' => 0,
+		'yalla_lms_instructor_approved'         => 0,
+		'yalla_lms_exam_result'                 => 'user_id',
+		'yalla_lms_exam_graded'                 => 'user_id',
+		'yalla_lms_assignment_graded'           => 'user_id',
+		'yalla_lms_certificate_issued'          => 'user_id',
+		'yalla_lms_certificate_revoked'         => 'user_id',
+	);
+
 	public function register() {
+		// The WhatsApp messages and emails of these events are written in the learner's own
+		// language (their profile language, else the site's), also when an admin's action in
+		// wp-admin or a scheduled task sends them.
+		foreach ( self::LEARNER_HOOKS as $hook => $who ) {
+			add_action(
+				$hook,
+				function ( ...$args ) use ( $who ) {
+					self::learner_locale( $args, $who );
+				},
+				-1000,
+				4
+			);
+			add_action( $hook, array( __CLASS__, 'restore_locale' ), PHP_INT_MAX, 0 );
+		}
 		// Early priority: WhatsApp goes out before the modules' emails on the same hook.
 		add_action( 'yalla_lms_exam_result', array( $this, 'exam_result' ), 5 );
 		add_action( 'yalla_lms_assignment_graded', array( $this, 'assignment_graded' ), 5 );
 		add_action( 'yalla_lms_enrolled', array( $this, 'enrolled' ), 5, 4 );
+	}
+
+	/**
+	 * Switches to the learner's language for the rest of the hook.
+	 *
+	 * @param array      $args The hook's arguments.
+	 * @param int|string $who  Position of the user id, or its key in the first argument.
+	 */
+	public static function learner_locale( array $args, $who ) {
+		$uid              = is_int( $who ) ? (int) ( $args[ $who ] ?? 0 ) : (int) ( is_array( $args[0] ?? null ) ? ( $args[0][ $who ] ?? 0 ) : 0 );
+		self::$switched[] = $uid && function_exists( 'switch_to_user_locale' ) && get_userdata( $uid ) && switch_to_user_locale( $uid );
+	}
+
+	/** Back to the language from before learner_locale(). */
+	public static function restore_locale() {
+		if ( array_pop( self::$switched ) ) {
+			restore_previous_locale();
+		}
 	}
 
 	/**

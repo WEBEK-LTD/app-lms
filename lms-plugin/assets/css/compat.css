@@ -1,0 +1,12 @@
+/* Yalla LMS course grid (Gutenberg block and Elementor widget). Inherits the theme's colours. */
+.yl-cg{display:grid;grid-template-columns:repeat(var(--yl-cg-cols,3),minmax(0,1fr));gap:20px}
+.yl-cg-card{display:flex;flex-direction:column;border:1px solid color-mix(in srgb,currentColor 14%,transparent);border-radius:16px;overflow:hidden;color:inherit;text-decoration:none;background:transparent}
+.yl-cg-card:hover{border-color:color-mix(in srgb,currentColor 30%,transparent)}
+.yl-cg-card img,.yl-cg-ph{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.yl-cg-ph{display:grid;place-items:center;background:color-mix(in srgb,currentColor 6%,transparent);opacity:.7}
+.yl-cg-tx{display:grid;gap:4px;padding:14px 16px 16px}
+.yl-cg-tx b{font-size:16px;line-height:1.35}
+.yl-cg-meta{font-size:13px;opacity:.65}
+.yl-cg-price{font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:900px){.yl-cg{grid-template-columns:repeat(min(2,var(--yl-cg-cols,3)),minmax(0,1fr))}}
+@media (max-width:560px){.yl-cg{grid-template-columns:1fr}}

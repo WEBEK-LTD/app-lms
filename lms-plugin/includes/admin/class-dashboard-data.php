@@ -45,35 +45,50 @@ final class Dashboard_Data {
 		if ( is_array( $cached ) ) {
 			return $cached;
 		}
-		$orders = wc_get_orders(
-			array(
-				'type'         => 'shop_order',
-				'status'       => array( 'wc-completed', 'wc-processing' ),
-				'date_created' => '>=' . ( time() - 2 * self::DAYS * DAY_IN_SECONDS ),
-				'limit'        => -1,
-				'return'       => 'objects',
-			)
-		);
-		$days   = self::days();
-		$first  = key( $days );
-		$out    = array(
+		$days  = self::days();
+		$first = key( $days );
+		$out   = array(
 			'total' => 0.0,
 			'count' => 0,
 			'prev'  => 0.0,
 			'daily' => array_map( 'floatval', $days ),
 		);
-		foreach ( $orders as $o ) {
-			$t     = $o->get_date_created() ? $o->get_date_created()->getTimestamp() : 0;
-			$total = (float) $o->get_total() - (float) $o->get_total_refunded();
-			$d     = wp_date( 'Y-m-d', $t );
-			if ( $d >= $first ) {
-				$out['total'] += $total;
-				++$out['count'];
-				if ( isset( $out['daily'][ $d ] ) ) {
-					$out['daily'][ $d ] += $total;
+		// A page of orders at a time: a busy store has thousands in 60 days, and
+		// loading them all at once can pass the site's memory limit.
+		for ( $page = 1; $page <= 500; $page++ ) {
+			$orders = wc_get_orders(
+				array(
+					'type'         => 'shop_order',
+					'status'       => array( 'wc-completed', 'wc-processing' ),
+					'date_created' => '>=' . ( time() - 2 * self::DAYS * DAY_IN_SECONDS ),
+					'limit'        => 100,
+					'page'         => $page,
+					'orderby'      => 'ID',
+					'order'        => 'ASC',
+					'return'       => 'objects',
+				)
+			);
+			foreach ( $orders as $o ) {
+				$t     = $o->get_date_created() ? $o->get_date_created()->getTimestamp() : 0;
+				$total = (float) $o->get_total() - (float) $o->get_total_refunded();
+				$d     = wp_date( 'Y-m-d', $t );
+				if ( $d >= $first ) {
+					$out['total'] += $total;
+					++$out['count'];
+					if ( isset( $out['daily'][ $d ] ) ) {
+						$out['daily'][ $d ] += $total;
+					}
+				} elseif ( $t >= time() - 2 * self::DAYS * DAY_IN_SECONDS ) {
+					$out['prev'] += $total;
 				}
-			} elseif ( $t >= time() - 2 * self::DAYS * DAY_IN_SECONDS ) {
-				$out['prev'] += $total;
+			}
+			$n      = count( $orders );
+			$orders = null;
+			if ( $n < 100 ) {
+				break;
+			}
+			if ( function_exists( 'wp_cache_flush_runtime' ) ) {
+				wp_cache_flush_runtime(); // The orders read so far stay out of memory.
 			}
 		}
 		set_transient( $key, $out, 10 * MINUTE_IN_SECONDS );

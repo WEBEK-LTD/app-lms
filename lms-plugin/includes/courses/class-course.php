@@ -54,6 +54,7 @@ final class Course {
 			'curriculum_preview' => false,
 			// People.
 			'instructors'        => array(),         // Co-instructor user ids (author excluded).
+			'shares'             => array(),         // Marketplace: user id => share of the instructor part (admins set it).
 			// Description editor used: classic | gutenberg | elementor.
 			'editor'             => 'classic',
 		);
@@ -132,6 +133,18 @@ final class Course {
 				case 'attachments':
 				case 'instructors':
 					$s[ $k ] = array_values( array_unique( array_filter( array_map( 'absint', (array) $v ) ) ) );
+					break;
+				case 'shares':
+					// Money: only administrators change how a course's earnings are split.
+					if ( current_user_can( 'manage_options' ) ) {
+						$clean = array();
+						foreach ( (array) $v as $uid => $pct ) {
+							if ( absint( $uid ) && is_numeric( $pct ) && (float) $pct > 0 ) {
+								$clean[ absint( $uid ) ] = round( min( 100, (float) $pct ), 2 );
+							}
+						}
+						$s[ $k ] = $clean;
+					}
 					break;
 				case 'intro_video':
 					$s[ $k ] = Video::sanitize( (array) $v );

@@ -72,11 +72,212 @@ final class WooCommerce {
 		add_filter( 'woocommerce_product_query_meta_query', array( $this, 'hide_from_shop' ) );
 		add_action( 'template_redirect', array( $this, 'redirect_to_courses' ), 5 );
 		// Access.
+		add_filter( 'woocommerce_cod_process_payment_order_status', array( $this, 'cod_waits' ), 10, 2 );
 		add_action( 'woocommerce_order_status_processing', array( $this, 'grant' ) );
 		add_action( 'woocommerce_order_status_completed', array( $this, 'grant' ) );
 		add_action( 'woocommerce_order_status_refunded', array( $this, 'revoke_refunded' ) );
 		add_action( 'woocommerce_order_status_cancelled', array( $this, 'revoke' ) );
 		add_action( 'woocommerce_order_status_failed', array( $this, 'revoke' ) );
+		// WooCommerce's own emails to the buyer, in the buyer's language (their profile
+		// language), like Yalla LMS's messages; also when an admin changes the order.
+		foreach ( array( 'pending', 'failed', 'on-hold', 'processing', 'completed', 'refunded', 'cancelled' ) as $st ) {
+			add_action( 'woocommerce_order_status_' . $st, array( __CLASS__, 'email_buyer_start' ), 0 );
+		}
+		add_action( 'woocommerce_order_status_changed', array( __CLASS__, 'email_buyer_end' ), PHP_INT_MAX );
+		foreach ( array( 'woocommerce_order_fully_refunded', 'woocommerce_order_partially_refunded' ) as $hook ) {
+			add_action( $hook, array( __CLASS__, 'email_buyer_start' ), 0 );
+			add_action( $hook, array( __CLASS__, 'email_buyer_end' ), PHP_INT_MAX );
+		}
+		// Plain links: WooCommerce's block checkout builds its "Log in" link as "<My Account address>?redirect_to=…",
+		// which gives "?page_id=8?redirect_to=…". The link is joined with "&", and such an address is repaired.
+		add_action( 'init', array( __CLASS__, 'repair_joined_query' ), 1 );
+		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'fix_block_login_link' ), 30 );
+		// Checkout (classic and block) starts with the student's name, email and phone from their account.
+		foreach ( array( 'billing_first_name', 'billing_last_name', 'billing_email', 'billing_phone' ) as $prop ) {
+			add_filter( 'woocommerce_customer_get_' . $prop, array( __CLASS__, 'customer_default' ), 10, 2 );
+		}
+		add_filter( 'woocommerce_allow_switching_email_locale', array( __CLASS__, 'email_switch_locale' ), 10, 2 );
+		add_filter( 'woocommerce_allow_restoring_email_locale', array( __CLASS__, 'email_restore_locale' ), 10, 2 );
+	}
+
+	/**
+	 * An empty billing name, email or phone of a signed-in customer comes from their
+	 * account (first and last name, email, the phone they sign in with), so checkout
+	 * starts filled in. What they type at checkout is saved as usual.
+	 *
+	 * @param mixed        $value    Value.
+	 * @param \WC_Customer $customer Customer.
+	 * @return mixed
+	 */
+	public static function customer_default( $value, $customer ) {
+		if ( '' !== (string) $value || ! is_object( $customer ) || ! method_exists( $customer, 'get_id' ) || ! $customer->get_id() ) {
+			return $value;
+		}
+		$user = get_userdata( (int) $customer->get_id() );
+		if ( ! $user ) {
+			return $value;
+		}
+		$prop = substr( (string) current_filter(), strlen( 'woocommerce_customer_get_' ) );
+		switch ( $prop ) {
+			case 'billing_first_name':
+				return (string) $user->first_name;
+			case 'billing_last_name':
+				return (string) $user->last_name;
+			case 'billing_email':
+				return (string) $user->user_email;
+			case 'billing_phone':
+				$digits = preg_replace( '/\D/', '', (string) get_user_meta( $user->ID, \YallaLMS\Auth\Phone::META, true ) );
+				return '' !== $digits ? '+' . $digits : $value;
+		}
+		return $value;
+	}
+
+	/**
+	 * Plain links: an address like "?page_id=8?redirect_to=…" (a second "?" where "&" belongs)
+	 * is sent on to the same page with the query joined properly.
+	 */
+	public static function repair_joined_query() {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- only reads the address to correct it.
+		if ( \YallaLMS\Courses\Post_Types::pretty_links() || is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || 'GET' !== ( isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : 'GET' ) ) {
+			return;
+		}
+		foreach ( array( 'page_id', 'p' ) as $key ) {
+			if ( ! isset( $_GET[ $key ] ) || ! is_string( $_GET[ $key ] ) || false === strpos( wp_unslash( $_GET[ $key ] ), '?' ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- split and sanitized below.
+				continue;
+			}
+			list( $id, $rest ) = explode( '?', wp_unslash( $_GET[ $key ] ), 2 ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- split and sanitized below.
+			$args              = array();
+			foreach ( wp_unslash( $_GET ) as $k => $v ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- each value is sanitized here.
+				if ( is_string( $k ) && is_string( $v ) && $k !== $key ) {
+					$args[ sanitize_key( $k ) ] = sanitize_text_field( $v );
+				}
+			}
+			$extra = array();
+			parse_str( $rest, $extra );
+			foreach ( $extra as $k => $v ) {
+				if ( is_string( $k ) && is_string( $v ) ) {
+					$args[ sanitize_key( $k ) ] = 'redirect_to' === $k ? esc_url_raw( $v ) : sanitize_text_field( $v );
+				}
+			}
+			$args[ $key ] = absint( $id );
+			wp_safe_redirect( add_query_arg( array_map( 'rawurlencode', $args ), home_url( '/' ) ) );
+			exit;
+		}
+		// phpcs:enable
+	}
+
+	/** Plain links: the block checkout's "Log in" link joins its query with "&". */
+	public static function fix_block_login_link() {
+		if ( \YallaLMS\Courses\Post_Types::pretty_links() || ! function_exists( 'is_checkout' ) || ! is_checkout() || is_user_logged_in() ) {
+			return;
+		}
+		$fix = '(function(){function fix(r){(r||document).querySelectorAll(\'a[href*="?redirect_to="]\').forEach(function(a){var h=a.getAttribute("href"),i=h.indexOf("?");if(i>-1&&h.indexOf("?",i+1)>i){a.setAttribute("href",h.slice(0,i+1)+h.slice(i+1).replace("?redirect_to=","&redirect_to="));}});}'
+			. 'fix();if(window.MutationObserver){new MutationObserver(function(){fix();}).observe(document.documentElement,{childList:true,subtree:true});}})();';
+		wp_register_script( 'yalla-plain-login-link', '', array(), YALLA_LMS_VERSION, true );
+		wp_enqueue_script( 'yalla-plain-login-link' );
+		wp_add_inline_script( 'yalla-plain-login-link', $fix );
+	}
+
+	/** The buyer of the order whose status is changing (0: none), and the email locales switched. */
+	private static $email_buyer    = 0;
+	private static $email_switched = array();
+
+	/**
+	 * An order's status starts changing: its emails go to this buyer.
+	 *
+	 * @param int $order_id Order.
+	 */
+	public static function email_buyer_start( $order_id ) {
+		$order             = function_exists( 'wc_get_order' ) ? wc_get_order( $order_id ) : null;
+		self::$email_buyer = $order ? (int) $order->get_customer_id() : 0;
+	}
+
+	/** The order's status change is over. */
+	public static function email_buyer_end() {
+		self::$email_buyer = 0;
+	}
+
+	/**
+	 * WooCommerce writes customer emails in the site's language: a buyer with a
+	 * language of their own gets them in it.
+	 *
+	 * @param bool      $allow Whether WooCommerce switches to the site's language.
+	 * @param \WC_Email $email Email.
+	 * @return bool
+	 */
+	public static function email_switch_locale( $allow, $email ) {
+		if ( ! $allow || ! is_object( $email ) || ! method_exists( $email, 'is_customer_email' ) ) {
+			return $allow;
+		}
+		if ( ! $email->is_customer_email() ) {
+			// Emails to the shop (New order, Cancelled order…) are written in the recipient's language, else the site's,
+			// never in the language of the shopper whose checkout sends them.
+			self::$email_switched[] = self::switch_to_staff_locale( $email );
+			return $allow;
+		}
+		$own = self::$email_buyer ? (string) get_user_meta( self::$email_buyer, 'locale', true ) : '';
+		if ( '' === $own || ! function_exists( 'switch_to_user_locale' ) ) {
+			self::$email_switched[] = false;
+			return $allow;
+		}
+		self::$email_switched[] = (bool) switch_to_user_locale( self::$email_buyer );
+		return false;
+	}
+
+	/**
+	 * Back from the buyer's language after their email.
+	 *
+	 * @param bool      $allow Whether WooCommerce restores its own switch.
+	 * @param \WC_Email $email Email.
+	 * @return bool
+	 */
+	public static function email_restore_locale( $allow, $email ) {
+		if ( ! $allow || ! is_object( $email ) || ! method_exists( $email, 'is_customer_email' ) || ! self::$email_switched ) {
+			return $allow;
+		}
+		if ( ! $email->is_customer_email() ) {
+			if ( array_pop( self::$email_switched ) ) {
+				restore_previous_locale();
+				remove_filter( 'plugin_locale', 'get_locale' );
+				self::reload_wc_strings();
+			}
+			return $allow;
+		}
+		if ( array_pop( self::$email_switched ) ) {
+			restore_previous_locale();
+			return false;
+		}
+		return $allow;
+	}
+
+	/**
+	 * Switches to the language of a shop email's recipient: the one user with that
+	 * address and a language of their own, else the site's language.
+	 *
+	 * @param \WC_Email $email Email.
+	 * @return bool Whether the locale was switched.
+	 */
+	private static function switch_to_staff_locale( $email ) {
+		if ( ! function_exists( 'switch_to_locale' ) ) {
+			return false;
+		}
+		$to     = method_exists( $email, 'get_recipient' ) ? array_filter( array_map( 'trim', explode( ',', (string) $email->get_recipient() ) ) ) : array();
+		$u      = 1 === count( $to ) ? get_user_by( 'email', reset( $to ) ) : null;
+		$locale = \YallaLMS\Core\Emails::person_locale( $u ? $u->ID : 0 );
+		if ( ! switch_to_locale( $locale ) ) {
+			return false;
+		}
+		// As wc_switch_to_site_locale() does: WooCommerce's strings follow the switched language.
+		add_filter( 'plugin_locale', 'get_locale' );
+		self::reload_wc_strings();
+		return true;
+	}
+
+	/** WooCommerce loads its own strings once: reloaded for the language just switched to. */
+	private static function reload_wc_strings() {
+		if ( function_exists( 'WC' ) && is_callable( array( WC(), 'load_plugin_textdomain' ) ) ) {
+			WC()->load_plugin_textdomain();
+		}
 	}
 
 	/**
@@ -475,7 +676,9 @@ final class WooCommerce {
 
 	private static function owns_all( $user_id, array $courses ) {
 		foreach ( $courses as $cid ) {
-			if ( ! Enrolments::is_enrolled( $user_id, $cid ) ) {
+			// A course joined through a membership can still be bought, to keep it after the plan ends.
+			$row = Enrolments::is_enrolled( $user_id, $cid ) ? Enrolments::get( $user_id, $cid ) : null;
+			if ( ! $row || 'membership' === $row['source'] ) {
 				return false;
 			}
 		}
@@ -523,6 +726,31 @@ final class WooCommerce {
 			}
 		}
 		return $required;
+	}
+
+	/**
+	 * Cash on delivery: WooCommerce puts the order in "processing" before any
+	 * money is taken, which would open the courses. An order with courses or a
+	 * membership plan waits "on hold" instead, until the admin marks it
+	 * completed once it's paid.
+	 *
+	 * @param string    $status Status WooCommerce would use.
+	 * @param \WC_Order $order  Order.
+	 * @return string
+	 */
+	public function cod_waits( $status, $order = null ) {
+		if ( ! $order instanceof \WC_Order ) {
+			return $status;
+		}
+		if ( self::order_courses( $order ) ) {
+			return 'on-hold';
+		}
+		foreach ( $order->get_items() as $item ) {
+			if ( is_callable( array( $item, 'get_product_id' ) ) && Memberships::plan_of_product( $item->get_product_id() ) ) {
+				return 'on-hold';
+			}
+		}
+		return $status;
 	}
 
 	/** Paid orders of course products only go straight to completed (Settings › Monetization). */

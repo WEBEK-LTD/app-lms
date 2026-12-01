@@ -95,7 +95,8 @@ final class Assignments {
 		$site_max = max( 1, (int) $set->get( 'assignments.maximum_files_per_submission', 3 ) );
 		return array(
 			'exts'  => array_values( array_unique( $exts ) ),
-			'mb'    => min( $site_mb, max( 1, (int) $s['max_file_mb'] ) ),
+			// Never above what the server accepts (upload_max_filesize, post_max_size): a larger file never arrives.
+			'mb'    => min( $site_mb, max( 1, (int) $s['max_file_mb'] ), max( 1, (int) floor( wp_max_upload_size() / MB_IN_BYTES ) ) ),
 			'files' => (int) $s['upload_limit'] ? min( $site_max, (int) $s['upload_limit'] ) : 0,
 		);
 	}
@@ -234,7 +235,10 @@ final class Assignments {
 		$row = self::get( $row['id'] );
 		// WhatsApp (Notifier, on this action) goes out before the email.
 		do_action( 'yalla_lms_assignment_graded', $row );
+		// The email in the student's own language, as the WhatsApp message.
+		\YallaLMS\Core\Notifier::learner_locale( array( $row ), 'user_id' );
 		self::notify_graded( $row );
+		\YallaLMS\Core\Notifier::restore_locale();
 		return $row;
 	}
 

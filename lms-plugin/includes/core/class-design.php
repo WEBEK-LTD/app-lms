@@ -63,9 +63,22 @@ final class Design {
 	 * @return string
 	 */
 	public static function fonts_url() {
-		$f    = self::fonts();
+		$f = self::fonts();
+		return self::font_families_url( array( $f['latin'], $f['arabic'] ) );
+	}
+
+	/**
+	 * Google Fonts stylesheet for any families of the plugin's font set (others are skipped).
+	 *
+	 * @param string[] $families Family names, e.g. the fonts a certificate template uses.
+	 * @return string '' when none is in the set.
+	 */
+	public static function font_families_url( array $families ) {
 		$fams = array();
-		foreach ( array_unique( array_filter( array( $f['latin'], $f['arabic'] ) ) ) as $family ) {
+		foreach ( array_unique( array_filter( array_map( 'strval', $families ) ) ) as $family ) {
+			if ( ! in_array( $family, self::LATIN, true ) && ! in_array( $family, self::ARABIC, true ) ) {
+				continue;
+			}
 			$weights = 'Schibsted Grotesk' === $family ? '400;500;600;700;800' : '400;500;600;700';
 			$fams[]  = 'family=' . str_replace( ' ', '+', $family ) . ':wght@' . $weights;
 		}
@@ -91,7 +104,8 @@ final class Design {
 		$ar    = $f['arabic'] ? "'" . $f['arabic'] . "', " : '';
 		$css   = ':root{--yl-brand:' . self::brand() . ';--yl-brand-ink:' . self::ink( self::brand() ) . ';--yl-accent:' . self::accent()
 			. ';--yl-font:' . $latin . $ar . self::STACK
-			. ';--yl-font-ar:' . $ar . $latin . self::STACK_AR . '}';
+			. ';--yl-font-ar:' . $ar . $latin . self::STACK_AR
+			. ';--yl-k:' . self::corner_k( self::corner() ) . '}';
 		// "Theme font" on pages drawn inside the theme (the course page and list).
 		if ( ! $f['latin'] ) {
 			$css .= 'html:not([dir=rtl]) .yl-course,html:not([dir=rtl]) .yl-catalog{font-family:inherit}';
@@ -145,7 +159,8 @@ final class Design {
 	public static function head() {
 		echo '<style id="yalla-design">' . wp_strip_all_tags( self::css() ) . '</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- whitelisted font names and sanitised hex colours.
 		if ( self::can_switch() ) {
-			echo '<script>(function(d){try{var s=JSON.parse(localStorage.getItem("yl-learn-theme")||"null");if(s&&s.base===d.getAttribute("data-yl-theme")&&(s.theme==="light"||s.theme==="dark"))d.setAttribute("data-yl-theme",s.theme);}catch(e){}})(document.documentElement);</script>' . "\n";
+			// No choice here yet: the light or dark the visitor picked on the site (Yalla theme) carries over.
+			echo '<script>(function(d){try{var s=JSON.parse(localStorage.getItem("yl-learn-theme")||"null"),m=localStorage.getItem("yl-mode");if(s&&s.base===d.getAttribute("data-yl-theme")&&(s.theme==="light"||s.theme==="dark"))m=s.theme;if(m==="light"||m==="dark")d.setAttribute("data-yl-theme",m);}catch(e){}})(document.documentElement);</script>' . "\n";
 		}
 	}
 
@@ -169,6 +184,10 @@ final class Design {
 	 * @return bool
 	 */
 	public static function site_part( $area, $part ) {
+		// Learning Mode › Classic: the learning page always sits inside the site's header and footer.
+		if ( 'learning_area' === $area && 'classic' === self::learning_mode() ) {
+			return true;
+		}
 		return (bool) self::s( 'design.header_and_footer_' . $area . '_site_' . $part, false );
 	}
 
@@ -232,6 +251,212 @@ final class Design {
 		echo $block ? '</div>' : '';
 		wp_footer();
 		echo '</body></html>';
+	}
+
+	/* ------------------------------------------------------------ corners */
+
+	/** Corner styles and their radius multiplier (the Yalla theme uses the same scale). */
+	const CORNERS = array(
+		'Sharp' => 0.35,
+		'Soft'  => 1,
+		'Round' => 1.25,
+	);
+
+	/** Is the Yalla theme the active (parent) theme? */
+	public static function yalla_theme() {
+		return function_exists( 'get_template' ) && 'yalla' === get_template();
+	}
+
+	/**
+	 * Settings › Design › Corner Style. With the Yalla theme, a corner style
+	 * chosen in the Customizer (theme mod yalla_corners) is the same setting.
+	 *
+	 * @return string Sharp | Soft | Round.
+	 */
+	public static function corner() {
+		$c = '';
+		if ( self::yalla_theme() ) {
+			$c = (string) get_theme_mod( 'yalla_corners', '' );
+		}
+		if ( ! isset( self::CORNERS[ $c ] ) ) {
+			$c = (string) self::s( 'design.corner_style', 'Soft' );
+		}
+		return isset( self::CORNERS[ $c ] ) ? $c : 'Soft';
+	}
+
+	/**
+	 * Radius multiplier for a corner style (CSS --yl-k).
+	 *
+	 * @param string $style Sharp | Soft | Round.
+	 * @return string
+	 */
+	public static function corner_k( $style ) {
+		return (string) ( isset( self::CORNERS[ $style ] ) ? self::CORNERS[ $style ] : 1 );
+	}
+
+	/**
+	 * Keeps Corner Style and the Yalla theme's Customizer corners the same:
+	 * saving one writes the other. An empty theme mod ("Follow Yalla LMS")
+	 * is left empty, since it already follows this setting.
+	 */
+	public static function register_sync() {
+		add_action(
+			'yalla_lms_settings_saved',
+			function ( $tab ) {
+				if ( 'design' !== $tab || ! self::yalla_theme() || '' === (string) get_theme_mod( 'yalla_corners', '' ) ) {
+					return;
+				}
+				set_theme_mod( 'yalla_corners', (string) self::s( 'design.corner_style', 'Soft' ) );
+			}
+		);
+		add_action(
+			'customize_save_after',
+			function () {
+				$c = (string) get_theme_mod( 'yalla_corners', '' );
+				if ( isset( self::CORNERS[ $c ] ) && function_exists( 'yalla_lms' ) && yalla_lms()->settings() && self::s( 'design.corner_style', 'Soft' ) !== $c ) {
+					yalla_lms()->settings()->update( array( 'design.corner_style' => $c ) );
+				}
+			}
+		);
+	}
+
+	/* --------------------------------------------------------------- logo */
+
+	/**
+	 * The logo's attachment id: Settings › Design › Brand Logo (or its dark
+	 * version), else the WordPress Site Logo.
+	 *
+	 * @param bool $dark For a dark background.
+	 * @return int 0 when there is none.
+	 */
+	public static function logo_id( $dark = false ) {
+		$id = $dark ? (int) self::s( 'design.brand_logo_dark', 0 ) : 0;
+		if ( ! $id ) {
+			$id = (int) self::s( 'design.brand_logo', 0 );
+		}
+		if ( ! $id ) {
+			$id = (int) get_theme_mod( 'custom_logo', 0 );
+			if ( ! $id ) {
+				$id = (int) get_option( 'site_logo', 0 );
+			}
+		}
+		return $id && wp_attachment_is_image( $id ) ? $id : 0;
+	}
+
+	/**
+	 * Logo URL ('' when there is no logo).
+	 *
+	 * @param bool   $dark For a dark background.
+	 * @param string $size Image size.
+	 * @return string
+	 */
+	public static function logo_url( $dark = false, $size = 'medium' ) {
+		$id = self::logo_id( $dark );
+		return $id ? (string) wp_get_attachment_image_url( $id, $size ) : '';
+	}
+
+	/**
+	 * Logo <img> tags for a page that can be light or dark: the dark version
+	 * shows when the page is dark (data-yl-theme on <html>, see learn.css).
+	 *
+	 * @param string $css_class Class on the images.
+	 * @param string $alt       Alt text.
+	 * @return string HTML ('' when there is no logo).
+	 */
+	public static function logo_img( $css_class = 'yl-logo', $alt = '' ) {
+		$light = self::logo_url( false );
+		if ( '' === $light ) {
+			return '';
+		}
+		$dark = self::logo_url( true );
+		if ( $dark === $light ) {
+			return '<img class="' . esc_attr( $css_class ) . '" src="' . esc_url( $light ) . '" alt="' . esc_attr( $alt ) . '">';
+		}
+		return '<img class="' . esc_attr( $css_class . ' yl-logo-l' ) . '" src="' . esc_url( $light ) . '" alt="' . esc_attr( $alt ) . '"><img class="' . esc_attr( $css_class . ' yl-logo-d' ) . '" src="' . esc_url( $dark ) . '" alt="' . esc_attr( $alt ) . '">';
+	}
+
+	/* ------------------------------------------------------ learning mode */
+
+	/** Learning page layouts (Settings › Design › Learning Mode). */
+	const MODES = array( 'modern', 'kids', 'classic' );
+
+	/** User meta and cookie with a learner's own layout choice. */
+	const MODE_META = 'yalla_learning_mode';
+
+	/**
+	 * The learning page layout for a learner: their own choice when learners
+	 * may switch (Let Learners Switch Theme), else the site's.
+	 *
+	 * @param int $user_id Learner (0: the current visitor).
+	 * @return string modern | kids | classic.
+	 */
+	public static function learning_mode( $user_id = 0 ) {
+		$site = strtolower( (string) self::s( 'design.learning_mode', 'Modern' ) );
+		$site = in_array( $site, self::MODES, true ) ? $site : 'modern';
+		if ( ! self::can_switch() ) {
+			return $site;
+		}
+		$user_id = $user_id ? $user_id : get_current_user_id();
+		$own     = $user_id ? (string) get_user_meta( $user_id, self::MODE_META, true ) : ( isset( $_COOKIE[ self::MODE_META ] ) ? sanitize_key( wp_unslash( $_COOKIE[ self::MODE_META ] ) ) : '' );
+		return in_array( $own, self::MODES, true ) ? $own : $site;
+	}
+
+	/** Translated names of the learning page layouts. */
+	public static function mode_labels() {
+		return array(
+			'modern'  => __( 'Modern', 'yalla-lms' ),
+			'kids'    => __( 'Kids', 'yalla-lms' ),
+			'classic' => __( 'Classic', 'yalla-lms' ),
+		);
+	}
+
+	/**
+	 * ?yl_layout=modern|kids|classic on a learning page: the learner's own
+	 * choice of layout, kept in their account (or a cookie for visitors).
+	 */
+	public static function maybe_switch_mode() {
+		if ( ! isset( $_GET['yl_layout'] ) || ! self::can_switch() ) { // phpcs:ignore WordPress.Security.NonceVerification -- a display preference.
+			return;
+		}
+		$mode = sanitize_key( wp_unslash( $_GET['yl_layout'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+		if ( ! in_array( $mode, self::MODES, true ) ) {
+			return;
+		}
+		if ( is_user_logged_in() ) {
+			update_user_meta( get_current_user_id(), self::MODE_META, $mode );
+		} elseif ( ! headers_sent() ) {
+			setcookie( self::MODE_META, $mode, time() + YEAR_IN_SECONDS, COOKIEPATH ? COOKIEPATH : '/', COOKIE_DOMAIN, is_ssl(), true );
+		}
+		wp_safe_redirect( remove_query_arg( 'yl_layout' ) );
+		exit;
+	}
+
+	/**
+	 * The layout menu on the learning page, when learners may switch.
+	 *
+	 * @param string $current Current layout.
+	 */
+	public static function mode_menu( $current ) {
+		if ( ! self::can_switch() ) {
+			return;
+		}
+		echo '<details class="yl-lmode"><summary class="yl-lbtn yl-sq" aria-label="' . esc_attr__( 'Page layout', 'yalla-lms' ) . '">' . UI::icon( 'layout-dashboard', 18 ) . '</summary><div class="yl-lmode-menu" role="menu"><b>' . esc_html__( 'Page layout', 'yalla-lms' ) . '</b>'; // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG from UI::icon().
+		foreach ( self::mode_labels() as $k => $label ) {
+			echo '<a role="menuitemradio" aria-checked="' . ( $k === $current ? 'true' : 'false' ) . '" href="' . esc_url( add_query_arg( 'yl_layout', $k ) ) . '">' . esc_html( $label ) . ( $k === $current ? UI::icon( 'check', 15 ) : '' ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		}
+		echo '</div></details>';
+	}
+
+	/* ------------------------------------------------------- page header */
+
+	/**
+	 * Settings › Design › Page Header Style for the plugin's own course page and list.
+	 *
+	 * @return string cinematic | split | minimal.
+	 */
+	public static function header_style() {
+		$h = strtolower( (string) self::s( 'design.page_header_style', 'Cinematic' ) );
+		return in_array( $h, array( 'cinematic', 'split', 'minimal' ), true ) ? $h : 'cinematic';
 	}
 
 	/**

@@ -4,7 +4,7 @@
  *
  *   POST /yalla-lms/v1/account/change          { channel, target }      code to the new phone or email
  *   POST /yalla-lms/v1/account/change/verify   { challenge, code }      saves it
- *   POST /yalla-lms/v1/account/prefs           { email?, whatsapp?, two_step? }
+ *   POST /yalla-lms/v1/account/prefs           { email?, whatsapp?, onsite?, two_step? }
  *   POST /yalla-lms/v1/account/delete/code     { channel }              code to the user's own phone or email
  *   POST /yalla-lms/v1/account/delete          { method, password?, challenge?, code? }
  *   POST /yalla-lms/v1/account/delete/cancel
@@ -34,12 +34,14 @@ defined( 'ABSPATH' ) || exit;
 
 final class Account {
 
-	const NS          = 'yalla-lms/v1';
-	const CRON        = 'yalla_lms_account_tasks';
-	const DELETE_AT   = 'yalla_delete_at';
-	const NO_EMAIL    = 'yalla_no_email';
-	const NO_WHATSAPP = 'yalla_no_whatsapp';
-	const PAGE_OPTION = 'yalla_lms_delete_page_id';
+	const NS           = 'yalla-lms/v1';
+	const CRON         = 'yalla_lms_account_tasks';
+	const DELETE_AT    = 'yalla_delete_at';
+	const NO_EMAIL     = 'yalla_no_email';
+	const NO_WHATSAPP  = 'yalla_no_whatsapp';
+	const NO_MARKETING = 'yalla_no_marketing';
+	const NO_ONSITE    = 'yalla_no_onsite';
+	const PAGE_OPTION  = 'yalla_lms_delete_page_id';
 
 	/** @var Settings */
 	private $settings;
@@ -82,12 +84,58 @@ final class Account {
 		return (bool) yalla_lms()->settings()->get( 'account.account_sections_' . $section, true );
 	}
 
-	/** Whether a student turned off emails (true) or WhatsApp messages about their courses. */
+	/**
+	 * Settings › Account Pages › Marketing Messages Opt-out: may this user get
+	 * promotional messages (news, offers, promotional announcements, newsletter
+	 * lists)? True unless the student turned them off on their account page or
+	 * at checkout. Course messages, codes and receipts don't ask this.
+	 *
+	 * @param int $user_id User.
+	 * @return bool
+	 */
+	public static function marketing_allowed( $user_id ) {
+		$user_id = (int) $user_id;
+		$allowed = ! ( $user_id && yalla_lms()->settings()->enabled( 'account.marketing_messages_opt_out' ) && get_user_meta( $user_id, self::NO_MARKETING, true ) );
+		/**
+		 * Filters whether a user may get promotional messages.
+		 *
+		 * @param bool $allowed Allowed.
+		 * @param int  $user_id User.
+		 */
+		return (bool) apply_filters( 'yalla_lms_marketing_allowed', $allowed, $user_id );
+	}
+
+	/**
+	 * Saves the student's choice and tells listeners (newsletter sync).
+	 *
+	 * @param int  $user_id User.
+	 * @param bool $allowed News and offers allowed.
+	 */
+	public static function set_marketing( $user_id, $allowed ) {
+		$before = ! get_user_meta( (int) $user_id, self::NO_MARKETING, true );
+		update_user_meta( (int) $user_id, self::NO_MARKETING, $allowed ? 0 : 1 );
+		update_user_meta( (int) $user_id, self::NO_MARKETING . '_at', time() );
+		if ( $before !== (bool) $allowed ) {
+			/**
+			 * Fires when a student turns news and offers on or off.
+			 *
+			 * @param int  $user_id User.
+			 * @param bool $allowed Now allowed.
+			 */
+			do_action( 'yalla_lms_marketing_changed', (int) $user_id, (bool) $allowed );
+		}
+	}
+
+	/** Whether a student turned off emails, WhatsApp messages or on-site notifications (onsite) about their courses. */
 	public static function muted( $user_id, $channel ) {
 		if ( ! $user_id || ! self::section( 'notifications_preferences' ) ) {
 			return false;
 		}
-		return (bool) get_user_meta( (int) $user_id, 'email' === $channel ? self::NO_EMAIL : self::NO_WHATSAPP, true );
+		$meta = array(
+			'email'  => self::NO_EMAIL,
+			'onsite' => self::NO_ONSITE,
+		);
+		return (bool) get_user_meta( (int) $user_id, isset( $meta[ $channel ] ) ? $meta[ $channel ] : self::NO_WHATSAPP, true );
 	}
 
 	/** Staff can't delete themselves here: their courses and grading would go with them. */
@@ -238,12 +286,15 @@ final class Account {
 				return self::fail( 'exists', __( 'Another account already uses this email.', 'yalla-lms' ), 409 );
 			}
 			$old = wp_get_current_user()->user_email;
+			// The notice to the old address is ours (below): WordPress's own would be a second email.
+			add_filter( 'send_email_change_email', '__return_false' );
 			$res = wp_update_user(
 				array(
 					'ID'         => $uid,
 					'user_email' => $v['target'],
 				)
 			);
+			remove_filter( 'send_email_change_email', '__return_false' );
 			if ( is_wp_error( $res ) ) {
 				return self::fail( 'failed', __( 'We couldn’t save it. Try again.', 'yalla-lms' ), 500 );
 			}
@@ -277,6 +328,15 @@ final class Account {
 		}
 		if ( null !== $r['whatsapp'] && self::section( 'notifications_preferences' ) ) {
 			update_user_meta( $uid, self::NO_WHATSAPP, empty( $r['whatsapp'] ) ? 1 : 0 );
+		}
+		if ( null !== $r['onsite'] && self::section( 'notifications_preferences' ) ) {
+			update_user_meta( $uid, self::NO_ONSITE, empty( $r['onsite'] ) ? 1 : 0 );
+		}
+		if ( null !== $r['marketing'] ) {
+			if ( ! $this->settings->enabled( 'account.marketing_messages_opt_out' ) ) {
+				return self::fail( 'off', __( 'This isn’t available on this site.', 'yalla-lms' ), 403 );
+			}
+			self::set_marketing( $uid, ! empty( $r['marketing'] ) );
 		}
 		if ( null !== $r['two_step'] ) {
 			if ( ! $this->settings->enabled( 'account.students_can_turn_on_two_step_login' ) || ! self::section( 'login_and_security' ) ) {
@@ -531,6 +591,15 @@ final class Account {
 				'registered_at'  => $u->user_registered,
 				'consents'       => array_values( (array) get_user_meta( $u->ID, 'yalla_consents', true ) ),
 				'two_step_login' => (bool) get_user_meta( $u->ID, 'yalla_two_step', true ),
+				'news_offers'    => self::marketing_allowed( $u->ID ),
+				'connected'      => array_values(
+					array_filter(
+						Social_Login::PROVIDERS,
+						function ( $p ) use ( $u ) {
+							return '' !== (string) get_user_meta( $u->ID, Social_Login::META . $p, true );
+						}
+					)
+				),
 			),
 			'courses'      => array(),
 			'progress'     => $q( 'progress', 'course_id, item_type, item_id, status, completed_at, updated_at' ),
@@ -693,12 +762,10 @@ final class Account {
 		if ( 'yalla_consent' !== $col ) {
 			return $out;
 		}
-		$log = array_filter( (array) get_user_meta( $user_id, 'yalla_consents', true ) );
-		if ( ! $log ) {
-			return '—';
+		$lines = Consents::summary( $user_id );
+		if ( yalla_lms()->settings()->enabled( 'account.marketing_messages_opt_out' ) && ! self::marketing_allowed( $user_id ) ) {
+			$lines[] = __( 'News and offers turned off', 'yalla-lms' );
 		}
-		$last = end( $log );
-		/* translators: %s: date and time */
-		return esc_html( sprintf( __( 'Terms accepted %s', 'yalla-lms' ), wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), strtotime( $last['at'] . ' UTC' ) ) ) );
+		return $lines ? implode( '<br>', array_map( 'esc_html', $lines ) ) : '—';
 	}
 }

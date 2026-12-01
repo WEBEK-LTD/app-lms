@@ -178,7 +178,11 @@ final class Builder_Rest {
 		if ( is_wp_error( $id ) ) {
 			return $id;
 		}
-		update_post_meta( $id, Course::META, Course::defaults() );
+		$defaults = Course::defaults();
+		if ( yalla_lms()->settings()->enabled( 'advanced.gutenberg_editor' ) ) {
+			$defaults['editor'] = 'gutenberg'; // Settings › Advanced › Gutenberg Editor: new courses start in the block editor.
+		}
+		update_post_meta( $id, Course::META, $defaults );
 		return $this->course_payload( $id );
 	}
 
@@ -487,6 +491,11 @@ final class Builder_Rest {
 				'note'        => (string) apply_filters( 'yalla_lms_builder_pricing_note', '' ),
 			),
 			'drip_enabled' => yalla_lms()->settings()->enabled( 'drip.enable_content_drip' ),
+			// Settings › General › Enable Marketplace: earnings split between the course's instructors (admins edit it).
+			'marketplace'  => array(
+				'on'   => \YallaLMS\Payments\Marketplace::enabled(),
+				'edit' => current_user_can( 'manage_options' ),
+			),
 		);
 	}
 
@@ -700,7 +709,7 @@ final class Builder_Rest {
 			'content'     => $p->post_content,
 			'status'      => $p->post_status,
 			'link'        => get_permalink( $p ),
-			'edit_link'   => get_edit_post_link( $p->ID, 'raw' ),
+			'edit_link'   => Editors::item_edit_link( $p ), // Settings › Course › WP Editor for Lesson.
 			'featured'    => $thumb ? array(
 				'id'  => $thumb,
 				'url' => (string) wp_get_attachment_image_url( $thumb, 'medium' ),

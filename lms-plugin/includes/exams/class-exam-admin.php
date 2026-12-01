@@ -258,6 +258,7 @@ final class Exam_Admin {
 				'rest'      => esc_url_raw( rest_url( 'yalla-lms/v1/builder/' ) ),
 				'nonce'     => wp_create_nonce( 'wp_rest' ),
 				'readOnly'  => ! yalla_lms()->gate()->can_write(),
+				'perPage'   => \YallaLMS\Admin\Yalla_Admin::per_page(), // Settings › General › Pagination (the question bank list).
 				'isAdmin'   => current_user_can( 'manage_yalla_lms' ),
 				'canCreate' => self::can_create(),
 				'icons'     => $icons,
@@ -272,7 +273,12 @@ final class Exam_Admin {
 					'answers'  => max( 2, min( 10, (int) $set->get( 'exams.default_answer_count', 4 ) ) ),
 					'case'     => (bool) $set->enabled( 'exams.case_sensitive_text_answers' ),
 					'keywords' => max( 0, min( 26, (int) $set->get( 'exams.personality_keywords', 0 ) ) ),
+					// Settings › Exams › Default question category.
+					'cat'      => (int) $set->get( 'exams.default_question_category', 0 ),
 				),
+				// Exam › Email › Issue a certificate when passed: the templates to pick from.
+				'certs'     => \YallaLMS\Admin\Certificates_Admin::templates(),
+				'certDef'   => \YallaLMS\Core\Settings::t( (string) $set->get( 'certificate.default_template', 'Noir Landscape' ) ),
 			),
 			$extra
 		);
@@ -357,6 +363,12 @@ final class Exam_Admin {
 				$or[]   = 'id = %d';
 				$vals[] = (int) $args['s'];
 			}
+			// The attempt's unique code (Settings › Exams › Shown in a result's details › Unique code).
+			$code = Exam_Extras::clean_code( (string) $args['s'] );
+			if ( preg_match( '/^[A-Z0-9]{4}-[A-Z0-9]{4}$/', $code ) ) {
+				$or[]   = 'code = %s';
+				$vals[] = $code;
+			}
 			$where[] = '(' . implode( ' OR ', $or ) . ')';
 		}
 		$sqlw  = implode( ' AND ', $where );
@@ -436,7 +448,7 @@ final class Exam_Admin {
 
 	public static function initials( $name ) {
 		$w = preg_split( '/\s+/u', trim( (string) $name ) );
-		return mb_strtoupper( mb_substr( (string) $w[0], 0, 1 ) . ( isset( $w[1] ) ? mb_substr( $w[1], 0, 1 ) : '' ) );
+		return mb_strtoupper( mb_substr( (string) $w[0], 0, 1 ) . ( isset( $w[1] ) ? "\u{200C}" . mb_substr( $w[1], 0, 1 ) : '' ) );
 	}
 
 	/** 12:05 or 1:02:05. */
@@ -769,8 +781,22 @@ final class Exam_Admin {
 			$on( 'Keywords' ) ? array( __( 'Keywords', 'yalla-lms' ) ) : array(),
 			$on( 'Start/End date' ) ? array( __( 'Started', 'yalla-lms' ), __( 'Finished', 'yalla-lms' ) ) : array(),
 			$on( 'Duration' ) ? array( __( 'Time (seconds)', 'yalla-lms' ) ) : array(),
+			$on( 'Unique code' ) ? array( __( 'Unique code', 'yalla-lms' ) ) : array(),
+			$on( 'Password' ) ? array( __( 'Exam password used', 'yalla-lms' ) ) : array(),
+			$on( 'Coupon' ) ? array( __( 'Coupon or access code', 'yalla-lms' ) ) : array(),
+			$on( 'Rating' ) ? array( __( 'Rating', 'yalla-lms' ), __( 'Rating comment', 'yalla-lms' ) ) : array(),
 			array( __( 'Window leaves', 'yalla-lms' ) )
 		);
+		// Custom fields: one column per field label found in these attempts.
+		$fields = array();
+		if ( $on( 'Custom fields' ) ) {
+			foreach ( $res['rows'] as $a ) {
+				foreach ( array_keys( (array) ( Exam_Extras::extra( $a )['fields'] ?? array() ) ) as $label ) {
+					$fields[ (string) $label ] = true;
+				}
+			}
+			$head = array_merge( $head, array_map( 'strval', array_keys( $fields ) ) );
+		}
 		$cols = array();
 		if ( $exam && $on( 'Questions' ) ) {
 			// One column per question with the student's answer.
@@ -788,13 +814,7 @@ final class Exam_Admin {
 				$head[] = $qs[ $qid ]['title'];
 			}
 		}
-		$name = sanitize_file_name( ( $exam ? get_the_title( $exam ) : 'exam' ) . '-results-' . wp_date( 'Y-m-d' ) . '.csv' );
-		nocache_headers();
-		header( 'Content-Type: text/csv; charset=utf-8' );
-		header( 'Content-Disposition: attachment; filename="' . $name . '"' );
-		$out = fopen( 'php://output', 'w' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
-		fwrite( $out, "\xEF\xBB\xBF" ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- UTF-8 mark for spreadsheet apps.
-		fputcsv( $out, array_map( array( __CLASS__, 'cell' ), $head ) );
+		$table  = array( $head );
 		$labels = self::status_labels();
 		foreach ( $res['rows'] as $a ) {
 			$p    = self::person( $a );
@@ -802,18 +822,60 @@ final class Exam_Admin {
 				$on( 'Report ID' ) ? array( $a['id'] ) : array(),
 				array( get_the_title( $a['exam_id'] ), $a['course_id'] ? get_the_title( $a['course_id'] ) : '', $p['name'], $p['email'], $p['phone'], $a['attempt'] ),
 				$on( 'Status' ) ? array( $labels[ $a['status'] ] ?? $a['status'], 'graded' === $a['status'] ? ( (int) $a['passed'] ? __( 'Passed', 'yalla-lms' ) : __( 'Failed', 'yalla-lms' ) ) : '' ) : array(),
-				$on( 'Points' ) ? array( null !== $a['score'] ? $a['score'] + 0 : '', null !== $a['max_score'] ? $a['max_score'] + 0 : '' ) : array(),
-				$on( 'Score' ) ? array( null !== $a['percent'] ? $a['percent'] + 0 : '' ) : array(),
+				// Not graded yet (in review, in progress): no score, as on the screen.
+				$on( 'Points' ) ? array( null !== $a['score'] && 'graded' === $a['status'] ? $a['score'] + 0 : '', null !== $a['max_score'] ? $a['max_score'] + 0 : '' ) : array(),
+				$on( 'Score' ) ? array( null !== $a['percent'] && 'graded' === $a['status'] ? $a['percent'] + 0 : '' ) : array(),
 				$on( 'Keywords' ) ? array( self::keyword_text( $a ) ) : array(),
 				$on( 'Start/End date' ) ? array( self::when( $a['started_at'], 'Y-m-d H:i' ), self::when( $a['finished_at'], 'Y-m-d H:i' ) ) : array(),
 				$on( 'Duration' ) ? array( $a['time_spent'] ) : array(),
+				$on( 'Unique code' ) ? array( (string) ( $a['code'] ?? '' ) ) : array(),
+				$on( 'Password' ) ? array( Exam_Extras::used_password( $a ) ? __( 'Yes', 'yalla-lms' ) : __( 'No', 'yalla-lms' ) ) : array(),
+				$on( 'Coupon' ) ? array( Exam_Extras::coupon( $a ) ) : array(),
+				$on( 'Rating' ) ? array( isset( $a['rating'] ) && null !== $a['rating'] ? (int) $a['rating'] : '', (string) ( $a['rating_note'] ?? '' ) ) : array(),
 				array( $a['violations'] )
 			);
+			if ( $fields ) {
+				$vals = (array) ( Exam_Extras::extra( $a )['fields'] ?? array() );
+				foreach ( array_keys( $fields ) as $label ) {
+					$line[] = isset( $vals[ $label ] ) ? (string) $vals[ $label ] : '';
+				}
+			}
 			if ( $cols ) {
 				foreach ( array_keys( $cols ) as $qid ) {
 					$line[] = isset( $qs[ $qid ] ) && isset( $a['responses'][ $qid ] ) ? Question_Types::response_text( $qs[ $qid ], $a['responses'][ $qid ]['v'] ?? null ) : '';
 				}
 			}
+			$table[] = $line;
+		}
+		$base = sanitize_file_name( ( $exam ? get_the_title( $exam ) : 'exam' ) . '-results-' . wp_date( 'Y-m-d' ) );
+		nocache_headers();
+		// Excel (.xlsx) or CSV.
+		if ( isset( $_GET['format'] ) && 'xlsx' === $_GET['format'] ) { // phpcs:ignore WordPress.Security.NonceVerification -- check_admin_referer() above.
+			$cells = array();
+			foreach ( $table as $i => $line ) {
+				$cells[] = array_map(
+					function ( $v ) use ( $i ) {
+						return $i && ( is_int( $v ) || is_float( $v ) || ( is_string( $v ) && preg_match( '/^-?(0|[1-9]\d{0,8})(\.\d+)?$/', $v ) ) ) ? 0 + $v : wp_strip_all_tags( (string) $v ); // Inline strings are never formulas: no leading quote (a phone like +20… stays as typed).
+					},
+					$line
+				);
+			}
+			$tmp = wp_tempnam( 'yalla-xlsx' );
+			if ( \YallaLMS\Admin\Xlsx_Writer::write( $tmp, $cells, $exam ? get_the_title( $exam ) : __( 'Results', 'yalla-lms' ), is_rtl() ) ) {
+				header( 'Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' );
+				header( 'Content-Disposition: attachment; filename="' . $base . '.xlsx"' );
+				header( 'Content-Length: ' . filesize( $tmp ) );
+				readfile( $tmp ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+				wp_delete_file( $tmp );
+				exit;
+			}
+			wp_delete_file( $tmp );
+		}
+		header( 'Content-Type: text/csv; charset=utf-8' );
+		header( 'Content-Disposition: attachment; filename="' . $base . '.csv"' );
+		$out = fopen( 'php://output', 'w' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		fwrite( $out, "\xEF\xBB\xBF" ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- UTF-8 mark for spreadsheet apps.
+		foreach ( $table as $line ) {
 			fputcsv( $out, array_map( array( __CLASS__, 'cell' ), $line ) );
 		}
 		fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions
@@ -854,6 +916,15 @@ final class Exam_Admin {
 			'in_progress' => __( 'In progress', 'yalla-lms' ),
 			'abandoned'   => __( 'Abandoned', 'yalla-lms' ),
 			'expired'     => __( 'Time ran out', 'yalla-lms' ),
+		);
+	}
+
+	/** An attempt's information-form answers and how it was opened (password or access code). */
+	public static function extras( array $a ) {
+		$x = Exam_Extras::extra( $a );
+		return array(
+			'fields' => (array) ( $x['fields'] ?? array() ),
+			'access' => (array) ( $x['access'] ?? array() ),
 		);
 	}
 

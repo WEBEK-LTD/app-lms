@@ -170,12 +170,18 @@ final class Instructors {
 		}
 		update_user_meta( $u->ID, self::STATUS, 'pending' );
 		if ( $s->enabled( 'email.admin_emails_new_instructor_application' ) ) {
-			\YallaLMS\Core\Mailer::send(
+			// In the admin's language, not the applicant's.
+			\YallaLMS\Core\Emails::as_recipient(
 				get_option( 'admin_email' ),
-				/* translators: %s: applicant */
-				sprintf( __( 'New instructor application: %s', 'yalla-lms' ), Builder_Rest::user_name( $u ) ),
-				/* translators: 1: applicant 2: email 3: link */
-				sprintf( __( "%1\$s (%2\$s) applied to teach.\n\nReview the application:\n%3\$s", 'yalla-lms' ), Builder_Rest::user_name( $u ), $u->user_email, Yalla_Admin::url( 'instructors', array( 'tab' => 'pending' ) ) )
+				function () use ( $u ) {
+					return \YallaLMS\Core\Mailer::send(
+						get_option( 'admin_email' ),
+						/* translators: %s: applicant */
+						sprintf( __( 'New instructor application: %s', 'yalla-lms' ), Builder_Rest::user_name( $u ) ),
+						/* translators: 1: applicant 2: email 3: link */
+						sprintf( __( "%1\$s (%2\$s) applied to teach.\n\nReview the application:\n%3\$s", 'yalla-lms' ), Builder_Rest::user_name( $u ), $u->user_email, Yalla_Admin::url( 'instructors', array( 'tab' => 'pending' ) ) )
+					);
+				}
 			);
 		}
 		/**
@@ -199,15 +205,27 @@ final class Instructors {
 		}
 		update_user_meta( $u->ID, self::STATUS, 'approved' );
 		if ( $notify && 'pending' === $was && is_email( $u->user_email ) && yalla_lms()->settings()->enabled( 'email.instructor_emails_application_approved' ) ) {
-			\YallaLMS\Core\Mailer::send(
+			// In the applicant's language, not the admin's.
+			\YallaLMS\Core\Emails::as_recipient(
 				$u->user_email,
-				/* translators: %s: site */
-				sprintf( __( 'You can now teach on %s', 'yalla-lms' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ),
-				/* translators: 1: name 2: link */
-				sprintf( __( "Hi %1\$s,\n\nYour instructor application was approved. Create your first course here:\n%2\$s", 'yalla-lms' ), $u->first_name ? $u->first_name : $u->display_name, Yalla_Admin::url( 'courses' ) )
+				function () use ( $u ) {
+					return \YallaLMS\Core\Mailer::send(
+						$u->user_email,
+						/* translators: %s: site */
+						sprintf( __( 'You can now teach on %s', 'yalla-lms' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ),
+						/* translators: 1: name 2: link */
+						sprintf( __( "Hi %1\$s,\n\nYour instructor application was approved. Create your first course here:\n%2\$s", 'yalla-lms' ), $u->first_name ? $u->first_name : $u->display_name, Yalla_Admin::url( 'courses' ) )
+					);
+				}
 			);
 		}
-		do_action( 'yalla_lms_instructor_approved', (int) $u->ID );
+		/**
+		 * Fires when someone becomes an instructor (approved, or restored).
+		 *
+		 * @param int    $user_id Instructor.
+		 * @param string $was     Their status before: pending (an application), suspended, or ''.
+		 */
+		do_action( 'yalla_lms_instructor_approved', (int) $u->ID, $was );
 		return true;
 	}
 
@@ -328,8 +346,33 @@ final class Instructors {
 				self::done( 'ok', __( 'Application approved. The instructor can create courses now.', 'yalla-lms' ), $back );
 				break;
 			case 'reject':
+				$was = (string) get_user_meta( $uid, self::STATUS, true );
 				delete_user_meta( $uid, self::STATUS );
 				delete_user_meta( $uid, self::APPLIED );
+				// The applicant was told "We'll email you when the team has looked at it".
+				if ( 'pending' === $was && is_email( $u->user_email ) && yalla_lms()->settings()->enabled( 'email.instructor_emails_application_declined' ) ) {
+					// In the applicant's language, not the admin's.
+					\YallaLMS\Core\Emails::as_recipient(
+						$u->user_email,
+						function () use ( $u ) {
+							return \YallaLMS\Core\Mailer::send(
+								$u->user_email,
+								/* translators: %s: site */
+								sprintf( __( 'Your instructor application on %s', 'yalla-lms' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ),
+								/* translators: %s: name */
+								sprintf( __( "Hi %s,\n\nThank you for applying to teach. The team looked at your application and can’t accept it for now. You can keep learning with your account as before.", 'yalla-lms' ), $u->first_name ? $u->first_name : $u->display_name )
+							);
+						}
+					);
+				}
+				if ( 'pending' === $was ) {
+					/**
+					 * Fires when an instructor application is declined.
+					 *
+					 * @param int $user_id Applicant.
+					 */
+					do_action( 'yalla_lms_instructor_declined', (int) $uid );
+				}
 				self::done( 'ok', __( 'Application declined.', 'yalla-lms' ), array( 'tab' => 'pending' ) );
 				break;
 			case 'suspend':

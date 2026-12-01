@@ -31,8 +31,9 @@ endif;
 $payload = ( new Builder_Rest() )->course_payload( $course_id );
 $s       = yalla_lms()->settings();
 $certs   = array();
-foreach ( \YallaLMS\Admin\Certificates_Admin::TEMPLATES as $k => $c ) {
-	$certs[ $k ] = \YallaLMS\Core\Settings::t( $c );
+// Built-in templates and the certificate builder's own.
+foreach ( \YallaLMS\Admin\Certificates_Admin::templates() as $k => $c ) {
+	$certs[ $k ] = $c;
 }
 $boot = array(
 	'course'       => $payload,
@@ -42,6 +43,7 @@ $boot = array(
 	'site'         => wp_parse_url( home_url(), PHP_URL_HOST ),
 	'elementor'    => did_action( 'elementor/loaded' ) > 0,
 	'editLink'     => admin_url( 'post.php?action=edit&post=' ),
+	'gutenberg'    => $s->enabled( 'advanced.gutenberg_editor' ), // Settings › Advanced › Gutenberg Editor.
 	'readOnly'     => ! yalla_lms()->gate()->can_write(),
 	'certs'        => $certs,
 	'certDefault'  => \YallaLMS\Core\Settings::t( (string) $s->get( 'certificate.default_template' ) ),

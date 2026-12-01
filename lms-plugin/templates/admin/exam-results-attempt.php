@@ -47,7 +47,9 @@ $show    = function ( $item ) {
 $reasons = array(
 	'timeout'    => __( 'Submitted when time ran out.', 'yalla-lms' ),
 	'violations' => __( 'Submitted after leaving the exam window too many times.', 'yalla-lms' ),
+	'discarded'  => __( 'Left unfinished and discarded (Settings › Exams › Store unfinished attempts is off). It still counts as an attempt.', 'yalla-lms' ),
 );
+$yalla_x = Exam_Admin::extras( $a );
 ?>
 <div class="yl-hd yr-hd">
 <div><a class="yr-crumb" href="<?php echo esc_url( Yalla_Admin::url( 'results', array( 'exam' => $a['exam_id'] ) ) ); ?>"><?php UI::e_icon( 'arrow-left', 15 ); ?><?php echo esc_html( get_the_title( $a['exam_id'] ) ); ?></a>
@@ -186,6 +188,18 @@ $reasons = array(
 		<dt><?php esc_html_e( 'Time taken', 'yalla-lms' ); ?></dt><dd><?php echo esc_html( Exam_Admin::duration( $a['time_spent'] ) ); ?></dd>
 		<?php endif; ?>
 		<dt><?php esc_html_e( 'Window leaves', 'yalla-lms' ); ?></dt><dd><?php echo (int) $a['violations']; ?></dd>
+		<?php if ( $show( 'unique_code' ) && ! empty( $a['code'] ) ) : ?>
+		<dt><?php esc_html_e( 'Unique code', 'yalla-lms' ); ?></dt><dd><code data-yl-code><?php echo esc_html( $a['code'] ); ?></code></dd>
+		<?php endif; ?>
+		<?php if ( $show( 'rating' ) && null !== $a['rating'] ) : ?>
+		<dt><?php esc_html_e( 'Rating', 'yalla-lms' ); ?></dt><dd data-yl-rating><?php echo esc_html( str_repeat( '★', (int) $a['rating'] ) . str_repeat( '☆', 5 - (int) $a['rating'] ) . ' ' . (int) $a['rating'] . '/5' ); ?><?php echo '' !== (string) $a['rating_note'] ? '<div class="yl-mut" dir="auto" style="font-size:13px;margin-top:4px">' . esc_html( $a['rating_note'] ) . '</div>' : ''; ?></dd>
+		<?php endif; ?>
+		<?php if ( ! empty( $yalla_x['access']['type'] ) ) : ?>
+		<dt><?php esc_html_e( 'Opened with', 'yalla-lms' ); ?></dt><dd><?php echo 'code' === $yalla_x['access']['type'] ? esc_html( sprintf( /* translators: %s: access code */ __( 'Access code %s', 'yalla-lms' ), $yalla_x['access']['code'] ?? '' ) ) : esc_html__( 'The exam password', 'yalla-lms' ); ?></dd>
+		<?php endif; ?>
+		<?php foreach ( $yalla_x['fields'] as $yalla_l => $yalla_v ) : ?>
+		<dt><?php echo esc_html( $yalla_l ); ?></dt><dd dir="auto"><?php echo '' !== (string) $yalla_v ? esc_html( $yalla_v ) : '—'; ?></dd>
+		<?php endforeach; ?>
 		<?php if ( $show( 'user_ip' ) && current_user_can( 'manage_yalla_lms' ) && ! empty( $a['ip'] ) ) : ?>
 		<dt><?php esc_html_e( 'IP address', 'yalla-lms' ); ?></dt><dd><code><?php echo esc_html( $a['ip'] ); ?></code></dd>
 		<?php endif; ?>

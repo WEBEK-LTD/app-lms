@@ -29,6 +29,7 @@ $results   = Dashboard::my_submissions( $user->ID, 5 );
 $news      = Community::announcements( $all, 3 );
 $first     = trim( $user->first_name ) ? $user->first_name : $user->display_name;
 ?>
+<?php UI::template( 'dashboard/deletion-notice', array( 'user' => $user ) ); ?>
 <?php if ( $hero ) : ?>
 <section class="yd-hero"<?php echo $hero['image'] ? ' style="--img:url(' . esc_url( $hero['image'] ) . ')"' : ''; ?>>
 	<div class="yd-hero-in">

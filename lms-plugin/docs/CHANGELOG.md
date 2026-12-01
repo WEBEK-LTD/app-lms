@@ -1,5 +1,62 @@
 # Yalla LMS changelog
 
+## 1.3.0
+
+Every option removed in 1.2.0 is back and works, and the product was reviewed end to end as visitor, student, instructor and admin.
+
+**Sign-in and security**
+- Sign in with Google, Facebook and Apple. Students link or unlink providers from their account.
+- reCAPTCHA (v2 checkbox or v3 score) and Cloudflare Turnstile on sign-in, codes, sign-up, password reset and guest exams.
+- "Who Must Sign In: Nobody", password reset by link, and a branded wp-login.php.
+- Pages for sign-in, student registration, instructor registration and privacy policy.
+- A list of consents with versions, logged per student. Students can opt out of marketing messages.
+- WhatsApp codes are offered only after a Waabek key is saved.
+
+**Selling**
+- Marketplace: instructor commissions, co-instructor shares, an earnings ledger, a holding period, and withdrawals (bank transfer, Vodafone Cash, InstaPay, PayPal or a custom method) approved in Yalla Admin.
+- Memberships: plans sold through WooCommerce, with access by period, renewal orders and reminders, and support for WooCommerce Subscriptions.
+- Currency settings are synced with WooCommerce.
+- Admin "new order" notice.
+- The licence's "Included in your plan": the features list when Yallapp sends one, else one line ("Included in your Yallapp plan" or "Bought as an add-on") with everything available while the licence is active.
+- "Connect with Yallapp" in one click, off until Yallapp's connect page is live (filter `yalla_lms_show_connect`); paste the activation code meanwhile.
+- Cash-on-delivery orders with courses open access only when the order is completed.
+
+**Notifications and integrations**
+- A notification bell on the site and in Yalla Admin, browser push notifications, and an app push hook (`yalla_lms_app_push`). The app push choices (announcements, live reminders, content drip) are off by default and say they need the Yallapp app update that receives them.
+- Mailchimp, ActiveCampaign, Slack and Google Sheets, each with "Test the connection".
+- Compatibility options for WPML, Polylang, Yoast, Rank Math, LiteSpeed, WP Rocket, BuddyPress, H5P, Google Classroom, GamiPress, myCred, PMPro, Elementor and blocks.
+- Google Meet meetings are created automatically.
+- The Yallapp "content the app can read" switches.
+
+**Exams and certificates**
+- A drag-and-drop certificate builder (Arabic fonts, QR code) and certificates for standalone exams.
+- Answer sounds, result page order, button texts, an exam rating, a code for each attempt, and access codes.
+- Custom information-form fields, real .xlsx export, question reports, and the student's time zone.
+- Quiz defaults for exams created inside courses. A certificate verification page.
+
+**Size**
+- The plugin zip is under 8 MB: only the default starter template's photos are inside. The other templates' photos are downloaded from Yallapp during their import (checked against hashes shipped in the plugin, kept in the uploads folder); if that fails, drawn covers are used and "Download photos again" puts the photos in later.
+
+**Design and courses**
+- Learning modes: Modern, Kids and Classic.
+- Logos for light and dark, corner style, and course page header styles.
+- Public profiles for instructors and students.
+- Lesson comments, the block editor for lessons and courses, and a course list page.
+- Staff preview as a student, the order of menu groups, hiding other plugins' notices, and an SEO widget.
+
+**Theme (Yalla 1.2.0)**
+- Yalla Templates: 6 complete starter templates (Atelier, Terminal, Ledger, Lisan, Aperture, Revision), in Arabic and English, with CC0 photos, preview, import, switching and removal.
+- The Theme & Store settings tab synced with the Customizer. Header styles, and a built-in language switcher (Arabic, English, Turkish).
+- A mini cart, "Better together" offers, a separate checkout for courses and products, checkout fields, cash on delivery for physical products, and a second currency.
+
+**Fixes from the end-to-end review**
+- Memory: the admin dashboard and reports no longer load every order at once, the settings schema is cached, and there are fewer database queries.
+- Plain permalinks: REST calls with query strings, WooCommerce endpoints after switching link style, menu links, and GET forms.
+- Messages, emails and notifications are sent in each recipient's own language.
+- Instructors see only their own data in Yalla Admin.
+- Upgrades from 1.1 map old settings. Uninstall removes all new data when erase is on.
+- Mobile layouts for admin tables, the course builder and the header. RTL text order, and Arabic line height.
+
 ## 1.2.0
 
 A review of every setting and every page. Each option in Yalla LMS › Settings now does what it says and was tested. Options with nothing behind them were removed.

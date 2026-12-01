@@ -40,4 +40,17 @@ final class LicenseClientTest extends TestCase {
 		$this->assertSame( 'grace', License_Client::state_of( array( 'status' => 'active', 'unreachable_since' => $now - License_Client::GRACE ), $now ) );
 		$this->assertSame( 'expired', License_Client::state_of( array( 'status' => 'active', 'unreachable_since' => $now - License_Client::GRACE - 1 ), $now ) );
 	}
+
+	public function test_with_no_features_list_everything_is_included() {
+		// Today's /licenses/check: status and source, no features list.
+		$this->assertTrue( License_Client::feature_in( array( 'status' => 'active', 'source' => 'plan' ), 'whatsapp' ) );
+		$this->assertTrue( License_Client::feature_in( array( 'features' => array() ), 'updates' ) );
+		$this->assertTrue( License_Client::feature_in( array( 'features' => array( '' ) ), 'updates' ) );
+	}
+
+	public function test_with_a_features_list_only_listed_features_are_included() {
+		$s = array( 'features' => array( 'yalla_lms', 'push' ) );
+		$this->assertTrue( License_Client::feature_in( $s, 'push' ) );
+		$this->assertFalse( License_Client::feature_in( $s, 'whatsapp' ) );
+	}
 }

@@ -32,3 +32,26 @@ On any WooCommerce product, go to **Product data › General › Yalla LMS cours
 ## Testing
 
 Enable *Cash on delivery* in WooCommerce › Settings › Payments, buy a course as a student, and check that its page shows **Continue course**. Then refund the order in WooCommerce, and check that the access is gone.
+
+## Currency
+
+Settings › Monetization › **Currency** and **Currency Position** are the same values as WooCommerce's *Currency* and *Currency position* (`woocommerce_currency`, `woocommerce_currency_pos`): saving either screen changes both. The Currency list holds every currency WooCommerce knows. Without WooCommerce, the two settings drive Yalla LMS's own prices (course pages, catalogue, wishlist, the theme's prices).
+
+## Marketplace (instructor earnings)
+
+Settings › General › **Marketplace**: Enable Marketplace, Instructor Commission Rate (empty or 0 = instructors earn nothing), Holding Period (days), Minimum Withdrawal, Withdrawal Methods (bank transfer, Vodafone Cash, InstaPay, PayPal email, a custom method with its own name and fields).
+
+- **What is counted:** each course line of an order that reaches *processing* or *completed*, after coupon discounts and without tax. Order fees (gateway surcharges, negative "discount" fees) and shipping are not part of a course price and stay with the site. A bundle line is split between its courses by their prices. Membership plan sales stay with the site.
+- **Rate and split:** the course author's own rate (Yalla Admin › Instructors › the instructor › Commission rate) or the site rate. Co-instructors share the instructor part by the **Earnings split** in the course builder (admins set it; equal parts when empty). Administrators on a course team earn nothing; their part stays with the site.
+- **Refunds:** a refund takes back the refunded line's share (or the same part of every line for an amount-only refund); *refunded*, *cancelled* or *failed* takes back what is left. A refund after a payout can leave a balance below 0, which later sales fill.
+- **Withdrawals:** the instructor saves payout details and requests an amount from Dashboard › Earnings. When Settings › Login & Registration › Also Ask for a Code Before › *Instructor withdrawals* is ticked, a fresh code (WhatsApp, or email) is asked first (`Auth_Service::require_fresh_code()`, filter `yalla_lms_withdrawal_needs_code`). The admin approves, rejects (with a note) or marks it paid (with a reference) in Yalla Admin › Withdrawals; the instructor hears on WhatsApp, then by email. Payouts themselves are sent by the admin outside the site.
+- **Statement:** Dashboard › Earnings › Download statement (CSV); admins download any instructor's from Withdrawals › Balances. Reports shows instructor earnings for the range.
+
+## Memberships
+
+Yalla Admin › Memberships › Plans: a plan gives all courses, chosen categories or chosen courses for some days, months, a year or a lifetime, at the admin's price. Each plan is a virtual WooCommerce product kept in step with it (a plan without a price is not on sale).
+
+- Paying starts the period; a renewal paid early adds to the end. Courses joined through the plan ("Start with your membership" on the course page) end with it; a course bought separately stays.
+- **Without WooCommerce Subscriptions:** Settings › Monetization › Renewal Reminder days before the end, a pending renewal order is created and the student is reminded on WhatsApp, then by email, with its payment link (also the *Renew* button in Dashboard › Membership). Paying it extends the plan.
+- **With WooCommerce Subscriptions** (`WC_Subscriptions` and the `wcs_` functions present): plans with a period are sold as subscription products; `woocommerce_subscription_status_active`, `_renewal_payment_complete` and `_pending-cancel` keep the membership running until the next payment (plus a day), `_on-hold` pauses it and `_cancelled` / `_expired` end it. Tested against a stub only.
+- Refunding or cancelling the order that started a membership ends it.

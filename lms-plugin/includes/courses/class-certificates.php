@@ -10,6 +10,7 @@
 namespace YallaLMS\Courses;
 
 use YallaLMS\Core\Installer;
+use YallaLMS\UI;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -23,6 +24,72 @@ final class Certificates {
 		add_filter( 'template_include', array( $this, 'template' ), 60 );
 		add_action( 'yalla_lms_course_completed', array( $this, 'on_completed' ), 10, 2 );
 		add_shortcode( 'yalla_verify_certificate', array( $this, 'verify_shortcode' ) );
+		add_shortcode( 'yalla_certificate_verify', array( $this, 'verify_shortcode' ) );
+		// Exams outside (or inside) courses: Exam › Issue a certificate when passed.
+		add_action( 'yalla_lms_exam_result', array( $this, 'on_exam_result' ), 20 );
+		add_action( 'yalla_lms_settings_saved', array( __CLASS__, 'verification_page_sync' ) );
+		add_action( 'wp_enqueue_scripts', array( $this, 'verify_style_early' ) );
+		( new Certificate_Builder() )->register();
+	}
+
+	/** The verify form's look: it sits on any theme's page, so it brings its own (the theme's colours when it has them). */
+	const VERIFY_CSS = '.yl-verify{margin:24px 0;max-width:560px}.yl-verify label{display:block;font-weight:600;font-size:14px;margin-bottom:8px}.yl-verify div{display:flex;gap:8px}.yl-verify input{flex:1;min-width:0;height:48px;padding:0 16px;border-radius:var(--yl-radius,12px);border:1px solid var(--line,rgba(127,127,127,.35));background:var(--surface,transparent);color:inherit;font:inherit;direction:ltr;text-align:start}.yl-verify input:focus{outline:2px solid var(--brand,currentColor);outline-offset:1px}.yl-verify button{height:48px;padding:0 22px;border:0;border-radius:var(--yl-radius,12px);background:var(--ink,#111);color:var(--bg,#fff);font:inherit;font-weight:700;cursor:pointer}.yl-verify-ok,.yl-verify-bad{max-width:560px;padding:14px 16px;border-radius:12px;border:1px solid var(--line,rgba(127,127,127,.35))}.yl-verify-ok{border-color:#2e8b57}.yl-verify-bad{border-color:#c0392b}';
+
+	/** Loads the verify form's look on a page that has the form. */
+	public function verify_style_early() {
+		$p = is_singular() ? get_post() : null;
+		if ( $p && ( has_shortcode( $p->post_content, 'yalla_certificate_verify' ) || has_shortcode( $p->post_content, 'yalla_verify_certificate' ) ) ) {
+			self::verify_style();
+		}
+	}
+
+	/** Registers and prints the verify form's look once. */
+	private static function verify_style() {
+		if ( wp_style_is( 'yalla-verify', 'enqueued' ) ) {
+			return;
+		}
+		wp_register_style( 'yalla-verify', false, array(), YALLA_LMS_VERSION );
+		wp_enqueue_style( 'yalla-verify' );
+		wp_add_inline_style( 'yalla-verify', self::VERIFY_CSS );
+	}
+
+	/**
+	 * Settings › Certificate › Verification page: the chosen page gets the
+	 * [yalla_certificate_verify] form when it doesn't have one yet.
+	 *
+	 * @param string $tab Settings tab saved.
+	 */
+	public static function verification_page_sync( $tab ) {
+		if ( 'certificate' !== $tab ) {
+			return;
+		}
+		$id = (int) yalla_lms()->settings()->get( 'certificate.verification_page', 0 );
+		$p  = $id ? get_post( $id ) : null;
+		if ( ! $p || 'page' !== $p->post_type ) {
+			return;
+		}
+		if ( ! has_shortcode( $p->post_content, 'yalla_certificate_verify' ) && ! has_shortcode( $p->post_content, 'yalla_verify_certificate' ) ) {
+			wp_update_post(
+				array(
+					'ID'           => $id,
+					'post_content' => trim( $p->post_content . "\n\n[yalla_certificate_verify]" ),
+				)
+			);
+		}
+	}
+
+	/** The verification page's address ('' when none is set). */
+	public static function verify_url( $code = '' ) {
+		$id = (int) yalla_lms()->settings()->get( 'certificate.verification_page', 0 );
+		if ( ! $id || 'publish' !== get_post_status( $id ) ) {
+			return '';
+		}
+		return '' !== $code ? add_query_arg( 'code', rawurlencode( $code ), get_permalink( $id ) ) : get_permalink( $id );
+	}
+
+	/** Is this certificate for an exam (not a course)? */
+	public static function is_exam( $row ) {
+		return ! empty( $row['exam_id'] ) || \YallaLMS\Exams\Exam::TYPE === get_post_type( (int) $row['course_id'] );
 	}
 
 	private static function t() {
@@ -68,10 +135,85 @@ final class Certificates {
 		if ( 'none' === $c ) {
 			return '';
 		}
+		return self::resolve_template( $c );
+	}
+
+	/**
+	 * A template key that exists: a built-in one, or "custom-{id}" from the builder.
+	 * '' means the site default (Settings › Certificate › Default template).
+	 *
+	 * @param string $c Key.
+	 * @return string
+	 */
+	public static function resolve_template( $c ) {
+		$c = sanitize_key( (string) $c );
 		if ( '' === $c ) {
 			$c = sanitize_key( (string) yalla_lms()->settings()->get( 'certificate.default_template', 'Noir Landscape' ) );
 		}
+		if ( 'custombuilder' === $c ) {
+			$d = Certificate_Builder::default_id();
+			$c = $d ? 'custom-' . $d : 'noirlandscape';
+		}
+		if ( 0 === strpos( $c, 'custom-' ) && Certificate_Builder::get( (int) substr( $c, 7 ) ) ) {
+			return $c;
+		}
 		return in_array( $c, array( 'noirlandscape', 'classicportrait', 'minimallandscape' ), true ) ? $c : 'noirlandscape';
+	}
+
+	/**
+	 * Issues an exam's own certificate (once per student and exam). Stored with the
+	 * exam's id in course_id and exam_id (post ids never clash), plus the attempt and score.
+	 *
+	 * @return array|null
+	 */
+	public static function issue_exam( $user_id, $exam_id, array $attempt ) {
+		global $wpdb;
+		$have = self::of( $user_id, $exam_id );
+		if ( $have ) {
+			return $have;
+		}
+		$s    = \YallaLMS\Exams\Exam::settings( $exam_id );
+		$tpl  = self::resolve_template( (string) $s['cert_template'] );
+		$u    = get_userdata( $user_id );
+		$name = $u ? Builder_Rest::user_name( $u ) : '';
+		for ( $i = 0; $i < 5; $i++ ) {
+			$code = self::new_code( $exam_id );
+			$ok   = $wpdb->insert( // phpcs:ignore WordPress.DB
+				self::t(),
+				array(
+					'code'       => $code,
+					'user_id'    => $user_id,
+					'course_id'  => $exam_id,
+					'exam_id'    => $exam_id,
+					'attempt_id' => (int) $attempt['id'],
+					'percent'    => (float) $attempt['percent'],
+					'template'   => $tpl,
+					'name'       => $name,
+					'issued_at'  => gmdate( 'Y-m-d H:i:s' ),
+				)
+			);
+			if ( $ok ) {
+				$row = self::by_code( $code );
+				do_action( 'yalla_lms_certificate_issued', $row );
+				return $row;
+			}
+		}
+		return null;
+	}
+
+	/** A passed exam with Issue a certificate when passed on. */
+	public function on_exam_result( $a ) {
+		if ( empty( $a['user_id'] ) || ! (int) $a['passed'] || 'graded' !== $a['status'] ) {
+			return;
+		}
+		$s = \YallaLMS\Exams\Exam::settings( (int) $a['exam_id'] );
+		if ( empty( $s['cert_on'] ) || self::of( (int) $a['user_id'], (int) $a['exam_id'] ) ) {
+			return;
+		}
+		$row = self::issue_exam( (int) $a['user_id'], (int) $a['exam_id'], $a );
+		if ( $row ) {
+			self::announce( $row );
+		}
 	}
 
 	/**
@@ -146,19 +288,28 @@ final class Certificates {
 		if ( ! $row ) {
 			return;
 		}
-		$s = yalla_lms()->settings();
-		$u = get_userdata( $user_id );
-		// WhatsApp first, then the email.
-		// Settings › Notifications › WhatsApp › Certificate issued (the student's mute choice too).
-		/* translators: 1: course 2: link */
-		\YallaLMS\Core\Notifier::whatsapp( $user_id, 'certificate_issued', sprintf( __( 'Congratulations! Your certificate for “%1$s” is ready: %2$s', 'yalla-lms' ), get_the_title( $course_id ), self::url( $row['code'] ) ) );
+		self::announce( $row );
+	}
+
+	/** WhatsApp first, then the email, for a new certificate. */
+	public static function announce( array $row ) {
+		$user_id   = (int) $row['user_id'];
+		$course_id = (int) $row['course_id'];
+		$s         = yalla_lms()->settings();
+		$u         = get_userdata( $user_id );
+		// Settings › Certificate › Send certificate on WhatsApp AND Settings › Notifications ›
+		// WhatsApp › Certificate issued (and the student's mute choice): both have to be on.
+		if ( $s->enabled( 'certificate.send_certificate_on_whatsapp' ) ) {
+			/* translators: 1: course 2: link */
+			\YallaLMS\Core\Notifier::whatsapp( $user_id, 'certificate_issued', sprintf( __( 'Congratulations! Your certificate for “%1$s” is ready: %2$s', 'yalla-lms' ), get_the_title( $course_id ), self::url( $row['code'] ) ) );
+		}
 		if ( $u && is_email( $u->user_email ) && $s->enabled( 'certificate.email_certificate_on_completion' ) && \YallaLMS\Core\Emails::on( 'student_emails_certificate_issued', $u->ID ) ) {
 			\YallaLMS\Core\Mailer::send(
 				$u->user_email,
 				/* translators: %s: course */
 				sprintf( __( 'Your certificate for “%s”', 'yalla-lms' ), get_the_title( $course_id ) ),
 				/* translators: 1: name 2: course 3: link 4: code */
-				sprintf( __( "Congratulations %1\$s!\n\nYou completed “%2\$s”. Your certificate is ready:\n%3\$s\n\nCertificate ID: %4\$s. Anyone can check it at the same link.", 'yalla-lms' ), $u->first_name ? $u->first_name : $u->display_name, get_the_title( $course_id ), self::url( $row['code'] ), $row['code'] )
+				sprintf( self::is_exam( $row ) ? __( "Congratulations %1\$s!\n\nYou passed “%2\$s”. Your certificate is ready:\n%3\$s\n\nCertificate ID: %4\$s. Anyone can check it at the same link.", 'yalla-lms' ) : __( "Congratulations %1\$s!\n\nYou completed “%2\$s”. Your certificate is ready:\n%3\$s\n\nCertificate ID: %4\$s. Anyone can check it at the same link.", 'yalla-lms' ), $u->first_name ? $u->first_name : $u->display_name, get_the_title( $course_id ), self::url( $row['code'] ), $row['code'] )
 			);
 		}
 	}
@@ -176,8 +327,10 @@ final class Certificates {
 
 	/** [yalla_verify_certificate]: a box that checks a certificate ID. */
 	public function verify_shortcode() {
+		self::verify_style(); // Shortcodes in page builders: printed in the footer.
 		$code = isset( $_GET['code'] ) ? sanitize_text_field( wp_unslash( $_GET['code'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-		$out  = '<form class="yl-verify" method="get"><label for="yl-vc">' . esc_html__( 'Certificate ID', 'yalla-lms' ) . '</label><div><input id="yl-vc" name="code" value="' . esc_attr( $code ) . '" placeholder="YL-2026-00001" autocomplete="off" spellcheck="false"><button type="submit">' . esc_html__( 'Verify', 'yalla-lms' ) . '</button></div></form>';
+		$here = get_permalink();
+		$out  = '<form class="yl-verify" method="get"' . ( $here ? ' action="' . esc_url( $here ) . '"' : '' ) . '>' . UI::query_fields( $here ? $here : '', array( 'code' ) ) . '<label for="yl-vc">' . esc_html__( 'Certificate ID', 'yalla-lms' ) . '</label><div><input id="yl-vc" name="code" value="' . esc_attr( $code ) . '" placeholder="YL-2026-00001" autocomplete="off" spellcheck="false"><button type="submit">' . esc_html__( 'Verify', 'yalla-lms' ) . '</button></div></form>';
 		if ( '' !== $code ) {
 			$row  = self::by_code( $code );
 			$out .= $row
@@ -189,6 +342,14 @@ final class Certificates {
 
 	/** Facts printed on the certificate. */
 	public static function facts( $row ) {
+		if ( self::is_exam( $row ) ) {
+			$facts = array(
+				__( 'Passed', 'yalla-lms' ) => wp_date( 'j F Y', strtotime( $row['issued_at'] . ' UTC' ) ),
+				__( 'Score', 'yalla-lms' )  => ( isset( $row['percent'] ) && null !== $row['percent'] ? round( (float) $row['percent'] ) : '—' ) . '%',
+			);
+			/** This filter is documented below. */
+			return apply_filters( 'yalla_lms_certificate_facts', $facts, $row );
+		}
 		$course = (int) $row['course_id'];
 		$s      = Course::settings( $course );
 		$stats  = Curriculum::stats( $course );

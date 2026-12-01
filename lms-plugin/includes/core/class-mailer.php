@@ -56,10 +56,35 @@ final class Mailer {
 		foreach ( $headers as $h ) {
 			$is_html = $is_html || false !== stripos( (string) $h, 'text/html' );
 		}
+		// Settings › Design › Brand Logo (else the Site Logo) at the top: plain-text emails become simple HTML for it.
+		$logo = Design::logo_url( false, 'medium' );
+		if ( '' !== $logo && ! preg_grep( '/^content-type:\s*text\/plain/i', $headers ) ) {
+			$message = self::with_logo( (string) $message, $logo, $is_html );
+			$is_html = true;
+		}
 		if ( $is_html && ! preg_grep( '/^content-type:/i', $headers ) ) {
 			$headers[] = 'Content-Type: text/html; charset=UTF-8';
 		}
 		return wp_mail( $to, $subject, self::with_footer( (string) $message, $is_html ), $headers );
+	}
+
+	/**
+	 * A body with the logo above it. Plain text is escaped, its links made
+	 * clickable and its lines kept.
+	 *
+	 * @param string $message Body.
+	 * @param string $logo    Logo URL.
+	 * @param bool   $is_html Whether the body is already HTML.
+	 * @return string HTML.
+	 */
+	public static function with_logo( $message, $logo, $is_html ) {
+		$site = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+		$head = '<div style="max-width:480px;margin:0 auto;padding:24px 24px 0"><img src="' . esc_url( $logo ) . '" alt="' . esc_attr( $site ) . '" style="max-height:40px;max-width:200px;height:auto;width:auto;border:0;display:block"></div>';
+		if ( ! $is_html ) {
+			$dir     = is_rtl() ? 'rtl' : 'ltr';
+			$message = '<div dir="' . $dir . '" style="font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;font-size:15px;line-height:1.6;color:#0b0b0c;max-width:480px;margin:0 auto;padding:20px 24px">' . make_clickable( nl2br( esc_html( trim( (string) $message ) ) ) ) . '</div>';
+		}
+		return $head . $message;
 	}
 
 	/**

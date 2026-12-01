@@ -57,6 +57,51 @@
 	var SEAT = (function () { var a = new Uint8Array(12), s = ''; (window.crypto || window.msCrypto).getRandomValues(a); for (var i = 0; i < a.length; i++) { s += ('0' + a[i].toString(16)).slice(-2); } return s; })();
 	var lazy = C.lazy ? ' loading="lazy"' : '';
 
+	/* ------------------------------------------- dates, embed and sounds */
+
+	// Settings › Exams › Start and end dates use › Student's time zone: the same moment in this browser's zone.
+	$$('time[data-yl-when="student"]').forEach(function (tm) {
+		var d = new Date(tm.getAttribute('datetime'));
+		if (isNaN(d.getTime()) || !window.Intl) { return; }
+		try {
+			tm.textContent = new Intl.DateTimeFormat(document.documentElement.lang || undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, numberingSystem: 'latn', timeZoneName: 'short' }).format(d);
+			tm.title = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+		} catch (e) {}
+	});
+
+	// [yalla_exam] inside a lesson or page: tell the page our height, and when the exam starts.
+	function tellParent(extra) {
+		if (!C.embed || window.parent === window) { return; }
+		try { window.parent.postMessage(Object.assign({ yl: 'exam', h: Math.ceil(document.documentElement.scrollHeight) }, extra || {}), location.origin); } catch (e) {}
+	}
+	if (C.embed) {
+		tellParent();
+		if (window.ResizeObserver) { new ResizeObserver(function () { tellParent(); }).observe(document.body); } else { setInterval(tellParent, 1000); }
+	}
+
+	// Settings › Exams › Answer sounds: played when an answer is checked; the student can mute them.
+	var SOUND_KEY = 'yalla_exam_mute', snd = {};
+	['right', 'wrong'].forEach(function (k) {
+		var u = C.sounds && C.sounds[k];
+		if (u && /^https?:/i.test(u)) { var a = document.createElement('audio'); a.preload = 'auto'; a.src = u; a.setAttribute('data-yx-snd', k); a.hidden = true; document.body.appendChild(a); snd[k] = a; }
+	});
+	var muteBtn = $('[data-yx-mute]');
+	function muted() { return !!stored(SOUND_KEY); }
+	function paintMute() {
+		if (!muteBtn) { return; }
+		var m = muted();
+		muteBtn.setAttribute('aria-pressed', m ? 'true' : 'false');
+		muteBtn.setAttribute('aria-label', m ? t.unmute : t.mute);
+		muteBtn.title = m ? t.unmute : t.mute;
+		muteBtn.innerHTML = ic(m ? 'volume-x' : 'volume-2');
+	}
+	if (muteBtn) { paintMute(); muteBtn.onclick = function () { store(SOUND_KEY, muted() ? null : 1); paintMute(); }; }
+	function playSound(ok) {
+		var a = snd[ok ? 'right' : 'wrong'];
+		if (!a || muted()) { return; }
+		try { a.currentTime = 0; var p = a.play(); if (p && p.catch) { p.catch(function () {}); } } catch (e) {}
+	}
+
 	/* ------------------------------------------------------------- network */
 
 	function api(path, data, method) {
@@ -77,6 +122,16 @@
 
 	var form = $('[data-yx-start-form]');
 	var GUEST_KEY = 'yalla_exam_guest';
+	// Resuming a timed attempt: the time left keeps counting down on the start page.
+	var leftEl = $('[data-yx-left]');
+	if (leftEl) {
+		var leftEnd = Date.now() + (parseInt(leftEl.getAttribute('data-yx-left'), 10) || 0) * 1000;
+		var leftTick = setInterval(function () {
+			var l = (leftEnd - Date.now()) / 1000;
+			if (!leftEl.isConnected || l <= 0) { clearInterval(leftTick); }
+			leftEl.textContent = clock(l);
+		}, 1000);
+	}
 	function store(k, v) { try { if (v === null) { localStorage.removeItem(k); } else { localStorage.setItem(k, JSON.stringify(v)); } } catch (e) {} }
 	function stored(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
 	if (form) {
@@ -98,6 +153,9 @@
 			err.hidden = true;
 			var fd = new FormData(form);
 			var guest = { name: fd.get('name') || '', email: fd.get('email') || '', phone: fd.get('phone') || '' };
+			// The exam's own information-form fields: fields[id].
+			var fields = {};
+			fd.forEach(function (v, k) { var m = /^fields\[([a-z0-9_-]+)\]$/.exec(k); if (m) { fields[m[1]] = String(v); } });
 			var fail = function (e) {
 				btn.disabled = false;
 				err.textContent = e.message;
@@ -118,12 +176,17 @@
 			}
 			if (C.full) { goFull(); }
 			btn.disabled = true;
-			var p = C.resume ? api('state', { token: C.resume, claim: 1 }, 'GET') : api('start', {
-				exam: C.exam,
-				password: fd.get('password') || '',
-				guest: guest,
-				challenge: challenge,
-				code: fd.get('code') || ''
+			// Settings › Login › reCAPTCHA / Turnstile (guests and exams with an information form).
+			var cap = window.YallaCaptcha && window.YallaCaptcha.on && !C.resume ? window.YallaCaptcha.fields('exam') : Promise.resolve({});
+			var p = C.resume ? api('state', { token: C.resume, claim: 1 }, 'GET') : cap.then(function (h) {
+				return api('start', Object.assign({
+					exam: C.exam,
+					password: fd.get('password') || '',
+					guest: guest,
+					fields: fields,
+					challenge: challenge,
+					code: fd.get('code') || ''
+				}, h || {})).catch(function (e) { if (window.YallaCaptcha) { window.YallaCaptcha.took({ code: e.code }); } throw e; });
 			});
 			p.then(function (st) {
 				if (C.remember && (guest.name || guest.email)) { store(GUEST_KEY, guest); }
@@ -176,6 +239,9 @@
 		if (S.left !== null && S.left !== undefined) { endAt = Date.now() + S.left * 1000; }
 		layout();
 		render();
+		tellParent({ started: 1 });
+		// The first question takes the focus (and with it the frame), once the page has moved to the exam.
+		if (C.scroll) { setTimeout(function () { var fq = $('.yx-q', card); if (fq) { fq.setAttribute('tabindex', '-1'); fq.focus({ preventScroll: true }); } }, 150); }
 		ticker = setInterval(tick, 500);
 		tick();
 		guards();
@@ -248,7 +314,7 @@
 		savedLabel();
 		var h = $('h2', card);
 		if (h && document.activeElement && document.activeElement !== document.body) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
-		window.scrollTo({ top: 0, behavior: 'smooth' });
+		if (C.embed) { tellParent({ started: C.scroll ? 1 : 0 }); } else { window.scrollTo({ top: 0, behavior: 'smooth' }); }
 	}
 
 	function go(p) {
@@ -282,6 +348,7 @@
 				};
 				hd.appendChild(fl);
 			}
+			hd.appendChild(reportBtn(q, box));
 			box.appendChild(hd);
 		} else {
 			box.appendChild(el('div', 'yx-qhd', '<span><b>' + esc(t.info) + '</b></span>'));
@@ -323,6 +390,8 @@
 					delete dirty[q.id];
 					checked[q.id] = r;
 					showCheck(box, fb, r);
+					if (!r.pending) { playSound(!!r.correct); }
+					autoNext(fb);
 				}).catch(function (e) { cb.disabled = false; toast(e.message); });
 			};
 			fb.appendChild(cb);
@@ -330,6 +399,59 @@
 			if (checked[q.id]) { showCheck(box, fb, checked[q.id]); }
 		}
 		return box;
+	}
+
+	// Correct answer display time: after this many seconds the next question opens (one question per page).
+	var nextTimer = null;
+	function autoNext(fb) {
+		clearInterval(nextTimer);
+		var secs = +X.feedback_time || 0;
+		if (!secs || X.per_page !== 1 || page >= pages.length - 1) { return; }
+		var at = page, left = secs, note = el('p', 'yx-nextin');
+		note.setAttribute('role', 'status');
+		note.textContent = fmt(t.nextIn, left);
+		fb.appendChild(note);
+		nextTimer = setInterval(function () {
+			left--;
+			if (page !== at || finishing) { clearInterval(nextTimer); return; }
+			if (left <= 0) { clearInterval(nextTimer); go(at + 1); return; }
+			note.textContent = fmt(t.nextIn, left);
+		}, 1000);
+	}
+
+	// "Report this question": a reason and a few words, sent to the instructor.
+	var reported = {};
+	function reportBtn(q, box) {
+		var b = el('button', 'yx-report', ic('flag') + '<span></span>');
+		b.type = 'button';
+		$('span', b).textContent = reported[q.id] ? t.reported : t.report;
+		b.title = t.report;
+		b.setAttribute('aria-label', t.report);
+		b.disabled = !!reported[q.id];
+		b.onclick = function () {
+			if ($('.yx-repbox', box)) { return; }
+			var f = el('form', 'yx-repbox');
+			var lab = el('b'); lab.textContent = t.reportTitle; f.appendChild(lab);
+			var sel = el('select'); sel.name = 'reason'; sel.setAttribute('aria-label', t.reportTitle);
+			Object.keys(C.reasons || {}).forEach(function (k) { sel.appendChild(new Option(C.reasons[k], k)); });
+			f.appendChild(sel);
+			var ta = el('textarea'); ta.rows = 3; ta.maxLength = 2000; ta.setAttribute('dir', 'auto'); ta.placeholder = t.reportText; ta.setAttribute('aria-label', t.reportText);
+			f.appendChild(ta);
+			var row = el('div'), send = el('button', 'yl-lbtn pri'), no = el('button', 'yl-lbtn');
+			send.type = 'submit'; send.textContent = t.reportSend; no.type = 'button'; no.textContent = t.cancel;
+			no.onclick = function () { box.removeChild(f); };
+			row.appendChild(send); row.appendChild(no); f.appendChild(row);
+			f.onsubmit = function (ev) {
+				ev.preventDefault();
+				send.disabled = true;
+				api('report', { token: S.token, question: q.id, reason: sel.value, text: ta.value }).then(function (r) {
+					reported[q.id] = true; box.removeChild(f); b.disabled = true; $('span', b).textContent = t.reported; b.title = t.reported; b.setAttribute('aria-label', t.reported); toast(r.message);
+				}).catch(function (e) { send.disabled = false; toast(e.message); });
+			};
+			box.appendChild(f);
+			sel.focus();
+		};
+		return b;
 	}
 
 	function showCheck(box, fb, r) {
@@ -658,6 +780,8 @@
 			inp.onchange = function () {
 				var f = inp.files[0];
 				if (!f) { return; }
+				// Larger than the limit: the server would never receive it, so say the limit now.
+				if (q.max_mb && f.size > q.max_mb * 1048576) { toast(hint.textContent); inp.value = ''; return; }
 				var fd = new FormData();
 				fd.append('token', S.token);
 				fd.append('question', q.id);

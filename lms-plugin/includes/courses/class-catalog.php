@@ -103,6 +103,16 @@ final class Catalog {
 		if ( is_admin() || ! $q->is_main_query() || ! self::is_catalog( $q ) || self::theme_handles() ) {
 			return;
 		}
+		self::apply( $q );
+	}
+
+	/**
+	 * Page size, filters and sorting from Settings › Design › Course List on a
+	 * course query (the course list, or [yalla_courses] on a page).
+	 *
+	 * @param \WP_Query $q Query.
+	 */
+	public static function apply( $q ) {
 		$per = (int) self::s( 'design.courses_per_page', 12 );
 		$q->set( 'posts_per_page', $per > 0 ? min( 60, $per ) : 12 );
 		$f   = self::request();

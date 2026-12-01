@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # Builds the installable plugin: dist/yalla-lms-<version>.zip with a single yalla-lms/ folder.
 # Only runtime files go in; tests, docs, Composer and coding-standard files stay out.
+# The default starter template's photos (includes/demo/photos/) are in the zip; the
+# other templates' photos are not: they are separate downloads built by
+# bin/build-template-photos.sh (run first, into <out-dir>/template-photos/, so the
+# manifest in the zip matches the photo zips Yallapp hosts).
 #
 # Usage: bin/build-zip.sh [out-dir]
 set -euo pipefail
@@ -14,12 +18,16 @@ if [ -z "$VERSION" ] || [ "$VERSION" != "$CONSTANT" ]; then
 	exit 1
 fi
 
+"$PLUGIN_DIR/bin/build-template-photos.sh" "$OUT/template-photos" >/dev/null
+
 STAGE=$(mktemp -d)
 trap 'rm -rf "$STAGE"' EXIT
 mkdir "$STAGE/yalla-lms"
 cp -R "$PLUGIN_DIR/yalla-lms.php" "$PLUGIN_DIR/uninstall.php" "$PLUGIN_DIR/includes" "$PLUGIN_DIR/assets" "$PLUGIN_DIR/templates" "$STAGE/yalla-lms/"
 if [ -d "$PLUGIN_DIR/languages" ]; then cp -R "$PLUGIN_DIR/languages" "$STAGE/yalla-lms/"; fi
 find "$STAGE/yalla-lms" -name '.DS_Store' -delete
+# Starter template photos are downloaded at import time (includes/demo/class-photos.php).
+rm -rf "$STAGE"/yalla-lms/includes/demo/templates/*/photos
 
 ZIP="$OUT/yalla-lms-$VERSION.zip"
 rm -f "$ZIP"

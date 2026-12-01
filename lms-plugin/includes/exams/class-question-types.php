@@ -128,7 +128,8 @@ final class Question_Types {
 			'title'       => mb_substr( $title, 0, 250 ),
 			'content'     => $content,
 			'points'      => max( 0, round( (float) ( $in['points'] ?? 1 ), 2 ) ),
-			'category_id' => absint( $in['category_id'] ?? 0 ),
+			// Settings › Exams › Default question category when none is given.
+			'category_id' => array_key_exists( 'category_id', $in ) ? absint( $in['category_id'] ) : absint( function_exists( 'yalla_lms' ) ? yalla_lms()->settings()->get( 'exams.default_question_category', 0 ) : 0 ),
 			'tags'        => sanitize_text_field( (string) ( $in['tags'] ?? '' ) ),
 			'status'      => 'draft' === ( $in['status'] ?? '' ) ? 'draft' : 'publish',
 			'answers'     => array(),
@@ -473,7 +474,7 @@ final class Question_Types {
 				break;
 			case 'file_upload':
 				$out['file_types'] = $s['file_types'];
-				$out['max_mb']     = (int) $s['max_mb'];
+				$out['max_mb']     = min( (int) $s['max_mb'], max( 1, (int) floor( wp_max_upload_size() / MB_IN_BYTES ) ) ); // What the server accepts.
 				break;
 			case 'rating':
 				$out['scale'] = (int) $s['scale'];

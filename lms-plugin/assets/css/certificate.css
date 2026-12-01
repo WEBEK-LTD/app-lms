@@ -7,15 +7,15 @@ html[data-yl-theme=light] .yl-cert-page{--bg:#f4f4f1;--bg-2:#fff;--ink:#0b0b0c;-
 .yl-cert-page a{color:inherit}
 .yl-cert-page #wpadminbar{display:none}
 
-.yc-top{display:flex;align-items:center;gap:14px;margin:14px max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));padding:12px 18px;border-radius:20px;background:var(--bg-2);border:1px solid var(--line)}
+.yc-top{display:flex;align-items:center;gap:14px;margin:14px max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));padding:12px 18px;border-radius:calc(20px*var(--yl-k,1));background:var(--bg-2);border:1px solid var(--line)}
 .yc-back{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);text-decoration:none}
-.yc-logo{width:42px;height:42px;flex:none;border-radius:11px;display:grid;place-items:center;background:var(--brand);color:#06140e;font-weight:800;font-size:18px;overflow:hidden}
+.yc-logo{width:42px;height:42px;flex:none;border-radius:calc(11px*var(--yl-k,1));display:grid;place-items:center;background:var(--brand);color:#06140e;font-weight:800;font-size:18px;overflow:hidden}
 .yc-logo img{width:100%;height:100%;object-fit:contain;background:#fff}
 .yc-logo.sm{width:46px;height:46px}
 .yc-tt{display:grid;min-width:0}.yc-tt span{font-size:12.5px;color:var(--mut)}.yc-tt b{font-size:17px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 .yc-wrap{max-width:1360px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right)) 70px max(16px,env(safe-area-inset-left))}
-.yc-banner{display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:20px;background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 24%,transparent);margin-bottom:22px}
+.yc-banner{display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:calc(20px*var(--yl-k,1));background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 24%,transparent);margin-bottom:22px}
 .yc-banner.bad{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 24%,transparent)}
 .yc-bic{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#06140e}
 .yc-banner.bad .yc-bic{background:var(--bad);color:#fff}
@@ -24,23 +24,23 @@ html[data-yl-theme=light] .yl-cert-page{--bg:#f4f4f1;--bg-2:#fff;--ink:#0b0b0c;-
 .yc-valid{display:inline-flex!important;align-items:center;gap:7px;padding:8px 14px;border-radius:99px;background:var(--bg-2);color:var(--ok)!important;font-weight:600;font-size:13.5px!important;white-space:nowrap}
 
 .yc-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:22px;align-items:start}
-.yc-stage{padding:18px;border-radius:24px;background:var(--bg-2);border:1px solid var(--line);box-shadow:0 40px 80px -50px rgba(0,0,0,.6)}
+.yc-stage{padding:18px;border-radius:calc(24px*var(--yl-k,1));background:var(--bg-2);border:1px solid var(--line);box-shadow:0 40px 80px -50px rgba(0,0,0,.6)}
 .yc-side{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;min-width:0}.yc-stage{min-width:0}
-.yc-card{padding:24px;border-radius:22px;background:var(--bg-2);border:1px solid var(--line)}
+.yc-card{padding:24px;border-radius:calc(22px*var(--yl-k,1));background:var(--bg-2);border:1px solid var(--line)}
 .yc-card h3{margin:0 0 14px;font-size:20px;letter-spacing:-.025em;font-weight:700}
 .yc-dl{margin:0;display:grid}
 .yc-dl div{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px}
 .yc-dl dt{color:var(--mut)}.yc-dl dd{margin:0;font-weight:600;text-align:end}
 .yc-dl a{text-decoration:none}
-.yc-code{display:flex;align-items:center;gap:10px;margin:8px 0 14px;padding:10px 12px;border-radius:12px;background:var(--chip);font:600 14px ui-monospace,SFMono-Regular,Menlo,monospace}
+.yc-code{display:flex;align-items:center;gap:10px;margin:8px 0 14px;padding:10px 12px;border-radius:calc(12px*var(--yl-k,1));background:var(--chip);font:600 14px ui-monospace,SFMono-Regular,Menlo,monospace}
 .yc-code span{flex:1}
-.yc-code button{width:32px;height:32px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);background:var(--bg-2);color:var(--ink);cursor:pointer}
+.yc-code button{width:32px;height:32px;display:grid;place-items:center;border-radius:calc(8px*var(--yl-k,1));border:1px solid var(--line);background:var(--bg-2);color:var(--ink);cursor:pointer}
 .yc-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
 .yc-acts.three{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}.yc-acts .yc-btn{min-width:0;white-space:normal;text-align:center;line-height:1.15}
 .yc-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:600;font-size:14.5px;line-height:1;font-family:inherit;text-decoration:none;cursor:pointer;white-space:nowrap}
 .yc-btn.brand{background:var(--brand);border-color:var(--brand);color:#06140e}
 .yc-btn.dark{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.yc-btn.ghost{height:40px;font-size:13.5px;border-radius:12px}
+.yc-btn.ghost{height:40px;font-size:13.5px;border-radius:calc(12px*var(--yl-k,1))}
 .yc-toast{margin:6px 0 0;font-size:13.5px;color:var(--ok)}
 .yc-check{background:color-mix(in srgb,var(--brand) 14%,var(--bg-2))}
 .yc-eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
@@ -52,8 +52,8 @@ html[data-yl-theme=light] .yl-cert-page{--bg:#f4f4f1;--bg-2:#fff;--ink:#0b0b0c;-
 .yc-check small{display:block;margin-top:10px;color:var(--mut);font-size:12.5px}
 
 /* ---------------------------------------------------------- certificate */
-.yc-cert{--c-bg:#fff;--c-ink:#0e1110;--c-mut:#5f6664;--c-acc:var(--brand);--c-acc-text:color-mix(in srgb,var(--c-acc) 62%,#000);--c-frame:color-mix(in srgb,var(--c-acc) 60%,#0e1110);position:relative;aspect-ratio:1.414/1;padding:6.5% 7.5%;background:var(--c-bg);color:var(--c-ink);border-radius:10px;display:flex;flex-direction:column;overflow:hidden;container-type:inline-size;font-family:'Schibsted Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif}
-.yc-cert::before{content:"";position:absolute;inset:1.6%;border:1.5px solid var(--c-frame);border-radius:6px;pointer-events:none}
+.yc-cert{--c-bg:#fff;--c-ink:#0e1110;--c-mut:#5f6664;--c-acc:var(--brand);--c-acc-text:color-mix(in srgb,var(--c-acc) 62%,#000);--c-frame:color-mix(in srgb,var(--c-acc) 60%,#0e1110);position:relative;aspect-ratio:1.414/1;padding:6.5% 7.5%;background:var(--c-bg);color:var(--c-ink);border-radius:calc(10px*var(--yl-k,1));display:flex;flex-direction:column;overflow:hidden;container-type:inline-size;font-family:'Schibsted Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif}
+.yc-cert::before{content:"";position:absolute;inset:1.6%;border:1.5px solid var(--c-frame);border-radius:calc(6px*var(--yl-k,1));pointer-events:none}
 .yc-cert::after{content:"";position:absolute;inset:2.4%;border:1px solid color-mix(in srgb,var(--c-frame) 35%,transparent);border-radius:4px;pointer-events:none}
 .yc-c{position:absolute;width:4.5%;aspect-ratio:1;border:2.5px solid var(--c-acc);z-index:1}
 .yc-c.tl{top:5%;left:5%;border-right:0;border-bottom:0}.yc-c.tr{top:5%;right:5%;border-left:0;border-bottom:0}
@@ -114,7 +114,7 @@ html[data-yl-theme=light] .yl-cert-page{--bg:#f4f4f1;--bg-2:#fff;--ink:#0b0b0c;-
 .yc-cert.t-minimallandscape .yc-seal{background:none;color:var(--c-acc-text);box-shadow:inset 0 0 0 .25cqw var(--c-acc)}
 
 @media (max-width:1080px){.yc-grid{grid-template-columns:minmax(0,1fr)}.yc-side{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media (max-width:720px){.yc-side{grid-template-columns:minmax(0,1fr)}.yc-banner{flex-wrap:wrap}.yc-stage{padding:8px;border-radius:16px}.yc-top{border-radius:16px}}
+@media (max-width:720px){.yc-side{grid-template-columns:minmax(0,1fr)}.yc-banner{flex-wrap:wrap}.yc-stage{padding:8px;border-radius:calc(16px*var(--yl-k,1))}.yc-top{border-radius:calc(16px*var(--yl-k,1))}}
 
 /* Print = the certificate alone, full page. */
 @media print{
@@ -126,3 +126,20 @@ html[data-yl-theme=light] .yl-cert-page{--bg:#f4f4f1;--bg-2:#fff;--ink:#0b0b0c;-
  .yc-cert.t-classicportrait{width:210mm;height:297mm;page:yl-portrait}
 }
 @page yl-portrait{size:A4 portrait;margin:0}
+/* Certificates from the builder (Certificate_Builder::render). Sizes are in percent of the canvas. */
+.ycb-canvas{position:relative;width:100%;container-type:inline-size;overflow:hidden;border-radius:6px;color:#141414;box-shadow:0 1px 0 rgba(0,0,0,.06),0 20px 60px -30px rgba(0,0,0,.35);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.yc-stage.is-custom{display:block}
+.ycb-el{position:absolute;box-sizing:border-box}
+.ycb-text{display:flex;align-items:center;line-height:1.2;white-space:pre-wrap;overflow-wrap:anywhere}
+.ycb-text span{display:block;width:100%}
+.ycb-el img{display:block;width:100%;height:100%}
+.ycb-line{position:absolute;left:0;right:0;top:50%;display:block}
+.ycb-qr>div,.ycb-qr svg{display:block;width:100%;height:100%}
+@media print{.yc-stage.is-custom{padding:0!important}}
+/* Settings › Design › Brand Logo: a wide logo keeps its shape (the box widens on a white ground). */
+.yc-logo:has(img){width:auto;min-width:42px;max-width:200px;padding:5px 9px;background:#fff}
+.yc-logo:has(img) img{width:auto;max-width:100%;height:100%;background:none}
+.yc-org .yc-logo:has(img){width:auto;max-width:24cqw;padding:.6cqw 1.1cqw;background:#fff}
+
+/* Arabic (an Arabic page, text marked lang="ar", or a heading whose direction comes from Arabic text): taller lines than the tight Latin display leading, and no negative tracking. */
+:is(.yc-name):is(:lang(ar),:dir(rtl)){letter-spacing:0;line-height:1.3}

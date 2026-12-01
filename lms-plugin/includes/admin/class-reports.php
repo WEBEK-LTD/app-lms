@@ -29,7 +29,7 @@ final class Reports {
 	public function register() {
 		add_action( 'admin_post_yalla_reports_export', array( $this, 'handle_export' ) );
 		// New figures show at once: anything that changes a report drops the cached ones.
-		foreach ( array( 'yalla_lms_enrolled', 'yalla_lms_enrolment_cancelled', 'yalla_lms_enrolment_expired', 'yalla_lms_course_completed', 'yalla_lms_progress_reset', 'yalla_lms_exam_graded', 'yalla_lms_exam_result', 'yalla_lms_exam_attempt_deleted', 'yalla_lms_item_completed', 'yalla_lms_review_saved', 'woocommerce_order_status_changed', 'woocommerce_order_refunded', 'woocommerce_new_order' ) as $hook ) {
+		foreach ( array( 'yalla_lms_enrolled', 'yalla_lms_enrolment_cancelled', 'yalla_lms_enrolment_expired', 'yalla_lms_course_completed', 'yalla_lms_progress_reset', 'yalla_lms_exam_graded', 'yalla_lms_exam_result', 'yalla_lms_exam_attempt_deleted', 'yalla_lms_item_completed', 'yalla_lms_review_saved', 'woocommerce_order_status_changed', 'woocommerce_order_refunded', 'woocommerce_new_order', 'woocommerce_delete_order', 'woocommerce_trash_order', 'woocommerce_untrash_order' ) as $hook ) {
 			add_action( $hook, array( __CLASS__, 'forget' ) );
 		}
 	}
@@ -266,6 +266,28 @@ final class Reports {
 		$stats  = $wpdb->prefix . 'wc_order_stats';
 		$have   = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $lookup ) ) ) === $lookup && $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $stats ) ) ) === $stats; // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		if ( $have ) {
+			// WooCommerce fills its analytics tables in the background. Until the newest paid
+			// order is in them, read the orders instead, so Reports and the dashboard agree.
+			$latest = wc_get_orders(
+				array(
+					'type'    => 'shop_order',
+					'status'  => array_map(
+						function ( $s ) {
+							return substr( $s, 3 );
+						},
+						self::PAID
+					),
+					'limit'   => 1,
+					'orderby' => 'ID',
+					'order'   => 'DESC',
+					'return'  => 'ids',
+				)
+			);
+			if ( $latest && ! $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$stats} WHERE order_id = %d", (int) $latest[0] ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- WooCommerce's table name.
+				$have = false;
+			}
+		}
+		if ( $have ) {
 			$ids    = implode( ',', array_map( 'intval', array_keys( $map ) ) );
 			$status = "'" . implode( "','", array_map( 'esc_sql', self::PAID ) ) . "'";
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- WooCommerce's analytics tables; ids and statuses are fixed above.
@@ -282,37 +304,51 @@ final class Reports {
 				}
 			}
 		} else {
-			// No analytics tables: read the orders (at most 2000 in a range).
-			$list = wc_get_orders(
-				array(
-					'status'       => array_map(
-						function ( $s ) {
-							return substr( $s, 3 );
-						},
-						self::PAID
-					),
-					'date_created' => strtotime( $a . ' UTC' ) . '...' . ( strtotime( $b . ' UTC' ) - 1 ),
-					'limit'        => 2000,
-					'return'       => 'objects',
-				)
-			);
-			foreach ( $list as $o ) {
-				$t   = $o->get_date_created() ? $o->get_date_created()->getTimestamp() : 0;
-				$day = gmdate( 'Y-m-d', $t + $off );
-				foreach ( $o->get_items() as $item ) {
-					if ( ! is_callable( array( $item, 'get_product_id' ) ) ) {
-						continue;
+			// No analytics tables: read the orders (at most 2000 in a range), 100 at a
+			// time so a busy range stays inside the site's memory limit.
+			for ( $page = 1; $page <= 20; $page++ ) {
+				$list = wc_get_orders(
+					array(
+						'status'       => array_map(
+							function ( $s ) {
+								return substr( $s, 3 );
+							},
+							self::PAID
+						),
+						'date_created' => strtotime( $a . ' UTC' ) . '...' . ( strtotime( $b . ' UTC' ) - 1 ),
+						'limit'        => 100,
+						'page'         => $page,
+						'orderby'      => 'ID',
+						'order'        => 'ASC',
+						'return'       => 'objects',
+					)
+				);
+				foreach ( $list as $o ) {
+					$t   = $o->get_date_created() ? $o->get_date_created()->getTimestamp() : 0;
+					$day = gmdate( 'Y-m-d', $t + $off );
+					foreach ( $o->get_items() as $item ) {
+						if ( ! is_callable( array( $item, 'get_product_id' ) ) ) {
+							continue;
+						}
+						$refunded = (float) $o->get_total_refunded_for_item( $item->get_id() );
+						$lines[]  = array(
+							'product_id'   => (int) $item->get_product_id(),
+							'variation_id' => (int) $item->get_variation_id(),
+							'revenue'      => (float) $item->get_total() - $refunded,
+							'day'          => $day,
+						);
+						if ( isset( $map[ (int) $item->get_product_id() ] ) || isset( $map[ (int) $item->get_variation_id() ] ) ) {
+							$orders[ $o->get_id() ] = true;
+						}
 					}
-					$refunded = (float) $o->get_total_refunded_for_item( $item->get_id() );
-					$lines[]  = array(
-						'product_id'   => (int) $item->get_product_id(),
-						'variation_id' => (int) $item->get_variation_id(),
-						'revenue'      => (float) $item->get_total() - $refunded,
-						'day'          => $day,
-					);
-					if ( isset( $map[ (int) $item->get_product_id() ] ) || isset( $map[ (int) $item->get_variation_id() ] ) ) {
-						$orders[ $o->get_id() ] = true;
-					}
+				}
+				$n    = count( $list );
+				$list = null;
+				if ( $n < 100 ) {
+					break;
+				}
+				if ( function_exists( 'wp_cache_flush_runtime' ) ) {
+					wp_cache_flush_runtime();
 				}
 			}
 		}

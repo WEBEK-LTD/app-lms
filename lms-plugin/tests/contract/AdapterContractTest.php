@@ -316,6 +316,88 @@ final class AdapterContractTest extends TestCase {
 	}
 
 	/** @depends test_exam_attempt_and_result */
+	public function test_web_only_exams_hidden_in_the_app_when_set() {
+		$set  = yalla_lms()->settings();
+		$was  = $set->get( 'yallapp.exams_with_question_types_the_app_can_t_show_yet' );
+		$keep = Exam::settings( self::$f['exam'] );
+		Exam::save_settings( self::$f['exam'], array( 'full_screen' => true ) );
+		try {
+			// Default "Open in the browser": the exam stays, its attempt opens as a web view.
+			$set->update( array( 'yallapp.exams_with_question_types_the_app_can_t_show_yet' => 'Open in the browser' ) );
+			$ids = $this->item_ids( self::$a->curriculum( self::$f['course'], self::$f['student'] ) );
+			$this->assertContains( self::$f['exam'], $ids );
+			$this->shape( self::$a->quiz( self::$f['exam'], self::$f['student'] ), 'Quiz' );
+			// "Hide in the app": left out of the content list, and 403 when asked for.
+			$set->update( array( 'yallapp.exams_with_question_types_the_app_can_t_show_yet' => 'Hide in the app' ) );
+			$ids = $this->item_ids( self::$a->curriculum( self::$f['course'], self::$f['student'] ) );
+			$this->assertNotContains( self::$f['exam'], $ids );
+			$this->assertContains( self::$f['lesson1'], $ids );
+			$quiz = self::$a->quiz( self::$f['exam'], self::$f['student'] );
+			$this->assertInstanceOf( 'WP_Error', $quiz );
+			$this->assertSame( 403, $quiz->get_error_data()['status'] );
+			$this->assertInstanceOf( 'WP_Error', self::$a->start_attempt( self::$f['exam'], self::$f['student'] ) );
+		} finally {
+			$set->update( array( 'yallapp.exams_with_question_types_the_app_can_t_show_yet' => $was ) );
+			Exam::save_settings( self::$f['exam'], array( 'full_screen' => (bool) $keep['full_screen'] ) );
+		}
+	}
+
+	/** @depends test_exam_attempt_and_result */
+	public function test_content_the_app_can_read_switches() {
+		$set   = yalla_lms()->settings();
+		$parts = array( 'course_catalog_categories_and_bundl', 'curriculum_lessons_and_attachments', 'video_with_watermark', 'exams_with_all_question_types', 'progress_completion_and_certificate', 'orders_and_subscriptions', 'brand_colors_logo_and_fonts', 'sign_in_methods_and_whatsapp_codes', 'wishlist_reviews_and_q_and_a' );
+		$was   = array();
+		foreach ( $parts as $p ) {
+			$was[ 'yallapp.content_the_app_can_read_' . $p ] = $set->get( 'yallapp.content_the_app_can_read_' . $p );
+		}
+		try {
+			$this->assertIsArray( self::$a->brand() );
+			$this->assertIsArray( self::$a->sign_in_methods() );
+			$off = array();
+			foreach ( $parts as $p ) {
+				$off[ 'yallapp.content_the_app_can_read_' . $p ] = false;
+			}
+			$set->update( $off );
+			$this->assertSame( 0, self::$a->courses( array(), self::$f['student'] )['total'], 'catalog left out' );
+			$this->assertSame( array(), self::$a->categories() );
+			$this->assertSame( 403, self::$a->course( self::$f['course'], self::$f['outsider'] )->get_error_data()['status'], 'not enrolled: no course page' );
+			$this->shape( self::$a->course( self::$f['course'], self::$f['student'] ), 'CourseDetail', array( 'purchase' ) );
+			$this->assertSame( 403, self::$a->curriculum( self::$f['course'], self::$f['student'] )->get_error_data()['status'] );
+			$this->assertSame( 403, self::$a->lesson( self::$f['lesson1'], self::$f['student'] )->get_error_data()['status'] );
+			$this->assertSame( 403, self::$a->quiz( self::$f['exam'], self::$f['student'] )->get_error_data()['status'] );
+			$this->assertSame( 403, self::$a->progress( self::$f['course'], self::$f['student'] )->get_error_data()['status'] );
+			$this->assertSame( array(), self::$a->certificates( self::$f['student'] ) );
+			$this->assertSame( 0, self::$a->orders( self::$f['student'], 1, 10 )['total'] );
+			$this->assertSame( 0, self::$a->attempts( self::$f['student'], 1, 10 )['total'] );
+			$this->assertFalse( self::$a->features()['reviews'] );
+			$this->assertInstanceOf( 'WP_Error', self::$a->brand() );
+			$this->assertInstanceOf( 'WP_Error', self::$a->sign_in_methods() );
+			$mine = self::$a->my_courses( self::$f['student'], 'in_progress', 1, 10 );
+			foreach ( $mine['items'] as $it ) {
+				$this->shape( $it, 'MyCourse' );
+			}
+			// Curriculum back on, exams still off: the exam is left out.
+			$set->update( array( 'yallapp.content_the_app_can_read_curriculum_lessons_and_attachments' => true ) );
+			$ids = $this->item_ids( self::$a->curriculum( self::$f['course'], self::$f['student'] ) );
+			$this->assertNotContains( self::$f['exam'], $ids );
+			$this->assertNull( self::$a->lesson( self::$f['lesson1'], self::$f['student'] )['video'], 'video off' );
+		} finally {
+			$set->update( $was );
+		}
+	}
+
+	/** Item ids of a curriculum. */
+	private function item_ids( $topics ) {
+		$ids = array();
+		foreach ( (array) $topics as $t ) {
+			foreach ( $t['items'] as $i ) {
+				$ids[] = (int) $i['id'];
+			}
+		}
+		return $ids;
+	}
+
+	/** @depends test_exam_attempt_and_result */
 	public function test_courses_sold_as_woocommerce_products() {
 		if ( ! function_exists( 'wc_get_product' ) ) {
 			$this->markTestSkipped( 'WooCommerce is not active.' );

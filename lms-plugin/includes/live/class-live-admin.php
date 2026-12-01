@@ -54,6 +54,7 @@ final class Live_Admin {
 		}
 		$in['description'] = isset( $_POST['description'] ) ? wp_kses_post( wp_unslash( $_POST['description'] ) ) : '';
 		$in['zoom_auto']   = ! empty( $_POST['zoom_auto'] );
+		$in['meet_auto']   = ! empty( $_POST['meet_auto'] );
 		$in['reminder']    = ! empty( $_POST['reminder'] );
 		$res               = Live::save( $id, $in, get_current_user_id() );
 		if ( is_wp_error( $res ) ) {

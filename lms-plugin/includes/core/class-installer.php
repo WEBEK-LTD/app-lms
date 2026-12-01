@@ -16,6 +16,16 @@ final class Installer {
 		self::create_roles();
 		update_option( 'yalla_lms_db_version', YALLA_LMS_DB_VERSION );
 		\YallaLMS\Protection\Vault::ensure_dir();
+		// An update runs this on plugins_loaded; scheduling reads the cron schedules, which
+		// WooCommerce translates, so it waits for init there.
+		if ( did_action( 'init' ) ) {
+			self::schedule();
+		} else {
+			add_action( 'init', array( __CLASS__, 'schedule' ) );
+		}
+	}
+
+	public static function schedule() {
 		if ( ! wp_next_scheduled( 'yalla_lms_license_check' ) ) {
 			wp_schedule_event( time() + 300, 'twicedaily', 'yalla_lms_license_check' );
 		}
@@ -27,6 +37,11 @@ final class Installer {
 	public static function deactivate() {
 		wp_clear_scheduled_hook( 'yalla_lms_license_check' );
 		wp_clear_scheduled_hook( 'yalla_lms_cleanup' );
+		wp_clear_scheduled_hook( 'yalla_lms_exam_sweep' );
+		// Daily and hourly jobs; they are scheduled again when the plugin runs.
+		wp_clear_scheduled_hook( 'yalla_lms_account_tasks' );
+		wp_clear_scheduled_hook( 'yalla_lms_membership_tasks' );
+		wp_clear_scheduled_hook( 'yalla_lms_drip_notices' );
 	}
 
 	public static function maybe_upgrade() {
@@ -44,6 +59,9 @@ final class Installer {
 		global $wpdb;
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 		$c = $wpdb->get_charset_collate();
+
+		// On-site notifications and browser push subscriptions (DB version 6).
+		\YallaLMS\Notifications\Store::create_tables( $c );
 
 		// Sign-in codes made by the site (email codes and custom-text WhatsApp codes). Waabek-made codes live at Waabek.
 		dbDelta(

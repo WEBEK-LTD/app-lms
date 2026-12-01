@@ -271,7 +271,7 @@
       var at = v.currentTime, was = !v.paused || at > 0;
       fetch(C.rest + 'link', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': C.nonce }, body: JSON.stringify({ id: +id }) })
         .then(function (r) { return r.json(); })
-        .then(function (d) { if (!d.src) return; v.src = d.src; v.addEventListener('loadedmetadata', function f() { v.removeEventListener('loadedmetadata', f); v.currentTime = at; if (was) v.play().catch(function () {}); }); });
+        .then(function (d) { var src = d && /^https?:\/\//i.test(String(d.src || '')) ? String(d.src) : ''; if (!src) return; v.src = src; v.addEventListener('loadedmetadata', function f() { v.removeEventListener('loadedmetadata', f); v.currentTime = at; if (was) v.play().catch(function () {}); }); });
     });
     setState(); sync();
   }

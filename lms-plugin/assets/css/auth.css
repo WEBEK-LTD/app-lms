@@ -14,31 +14,31 @@ html[dir=rtl] .yl-auth-page,.yl-auth-page:lang(ar){font-family:var(--yl-font-ar,
 .yl-auth-art>*{position:relative;z-index:1}
 .yl-auth-logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:21px;letter-spacing:-.04em}
 .yl-auth-logo img{max-height:40px;width:auto}
-.yl-auth-logo .m{width:34px;height:34px;border-radius:9px;background:var(--brand);color:#06140e;display:grid;place-items:center;font-size:18px}
+.yl-auth-logo .m{width:34px;height:34px;border-radius:calc(9px*var(--yl-k,1));background:var(--brand);color:#06140e;display:grid;place-items:center;font-size:18px}
 .yl-auth-quote h1{font-size:clamp(34px,4vw,48px);line-height:1.05;letter-spacing:-.045em;margin:0 0 12px;max-width:560px;color:#fff}
 .yl-auth-quote p{color:rgba(255,255,255,.72);font-size:17px;margin:0;max-width:480px}
 .yl-auth-side{display:flex;align-items:center;justify-content:center;min-width:0;padding:56px 24px;position:relative;background:var(--bg)}
 .yl-auth-back{position:absolute;top:22px;inset-inline-start:24px;color:var(--mut);text-decoration:none;font-size:14px}
-.yl-card{width:min(460px,100%);padding:32px;border-radius:24px;background:var(--bg-2);border:1px solid var(--line);box-shadow:0 40px 100px -40px rgba(0,0,0,.6)}
-.yl-tabs2{display:flex;gap:4px;background:var(--chip);padding:4px;border-radius:12px;border:1px solid var(--line);margin-bottom:22px}
-.yl-tabs2 button{flex:1;border:0;background:transparent;color:var(--mut);padding:9px;border-radius:9px;font-weight:600;font-size:14.5px;font-family:inherit;line-height:1.2;cursor:pointer}
+.yl-card{width:min(460px,100%);padding:32px;border-radius:calc(24px*var(--yl-k,1));background:var(--bg-2);border:1px solid var(--line);box-shadow:0 40px 100px -40px rgba(0,0,0,.6)}
+.yl-tabs2{display:flex;gap:4px;background:var(--chip);padding:4px;border-radius:calc(12px*var(--yl-k,1));border:1px solid var(--line);margin-bottom:22px}
+.yl-tabs2 button{flex:1;border:0;background:transparent;color:var(--mut);padding:9px;border-radius:calc(9px*var(--yl-k,1));font-weight:600;font-size:14.5px;font-family:inherit;line-height:1.2;cursor:pointer}
 .yl-tabs2 .on{background:var(--pri);color:var(--pri-ink)}
 .yl-lbl{font-size:13px;color:var(--mut);margin:0 0 8px;font-weight:500}
 .yl-switch{display:flex;gap:6px;margin-bottom:16px}
-.yl-switch button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:12px;border:1px solid var(--line);font-weight:600;font-size:14px;font-family:inherit;line-height:1.2;color:var(--mut);background:var(--input);cursor:pointer}
+.yl-switch button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:calc(12px*var(--yl-k,1));border:1px solid var(--line);font-weight:600;font-size:14px;font-family:inherit;line-height:1.2;color:var(--mut);background:var(--input);cursor:pointer}
 .yl-switch .on{border-color:var(--brand);color:var(--ink);box-shadow:0 0 0 1px var(--brand)}.yl-switch .on .yl-ic{color:var(--brand)}
 .yl-fld{display:grid;gap:7px;margin-bottom:14px}
 .yl-fld label{font-size:13.5px;font-weight:500;color:var(--mut)}
-.yl-fld input,.yl-phone input{height:48px;border-radius:12px;border:1px solid var(--line);background:var(--input);color:var(--ink);padding:0 14px;font-size:15px;font-family:inherit;width:100%;outline:0}
+.yl-fld input,.yl-phone input{height:48px;border-radius:calc(12px*var(--yl-k,1));border:1px solid var(--line);background:var(--input);color:var(--ink);padding:0 14px;font-size:15px;font-family:inherit;width:100%;outline:0}
 .yl-fld input:focus,.yl-phone input:focus,.yl-otp input:focus{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 20%,transparent)}
-.yl-phone{display:flex;gap:8px;direction:ltr}.yl-phone .cc-wrap{position:relative;width:104px;flex:none}.yl-phone .cc-show{display:flex;align-items:center;justify-content:center;gap:6px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--input);color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums;pointer-events:none}.yl-phone .cc-show::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.6}.yl-phone .cc{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}.yl-phone .cc:focus-visible+.cc-show,.yl-phone .cc-wrap:focus-within .cc-show{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 20%,transparent)}
+.yl-phone{display:flex;gap:8px;direction:ltr}.yl-phone .cc-wrap{position:relative;width:104px;flex:none}.yl-phone .cc-show{display:flex;align-items:center;justify-content:center;gap:6px;height:48px;border-radius:calc(12px*var(--yl-k,1));border:1px solid var(--line);background:var(--input);color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums;pointer-events:none}.yl-phone .cc-show::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.6}.yl-phone .cc{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}.yl-phone .cc:focus-visible+.cc-show,.yl-phone .cc-wrap:focus-within .cc-show{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 20%,transparent)}
 .yl-opt{color:var(--faint);font-weight:400}
-.yl-fld select.yl-select{height:48px;border-radius:12px;border:1px solid var(--line);background:var(--input);color:var(--ink);padding:0 12px;font-size:15px;font-family:inherit;width:100%;outline:0}.yl-fld select.yl-select:focus{border-color:var(--brand)}.yl-fld select.yl-select option{background:var(--bg-2);color:var(--ink)}
+.yl-fld select.yl-select{height:48px;border-radius:calc(12px*var(--yl-k,1));border:1px solid var(--line);background:var(--input);color:var(--ink);padding:0 12px;font-size:15px;font-family:inherit;width:100%;outline:0}.yl-fld select.yl-select:focus{border-color:var(--brand)}.yl-fld select.yl-select option{background:var(--bg-2);color:var(--ink)}
 .yl-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .yl-check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--mut);margin:4px 0 16px}
 .yl-check input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--brand);flex:none}
 .yl-check a{color:var(--ink)}
-.yl-primary,.yl-secondary{width:100%;height:52px;border-radius:12px;border:0;font-weight:700;font-size:15px;font-family:inherit;line-height:1.2;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.yl-primary,.yl-secondary{width:100%;height:52px;border-radius:calc(12px*var(--yl-k,1));border:0;font-weight:700;font-size:15px;font-family:inherit;line-height:1.2;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .yl-primary{background:var(--pri);color:var(--pri-ink)}
 .yl-secondary{background:var(--chip);color:var(--ink);border:1px solid var(--line);margin-top:8px}
 .yl-primary[disabled],.yl-secondary[disabled]{opacity:.55;cursor:wait}
@@ -46,16 +46,51 @@ html[dir=rtl] .yl-auth-page,.yl-auth-page:lang(ar){font-family:var(--yl-font-ar,
 .yl-hint{font-size:13.5px;color:var(--mut);margin:0 0 14px}
 .yl-h{font-size:24px;letter-spacing:-.03em;margin:0 0 6px}
 .yl-otp{display:flex;gap:8px;margin:10px 0 12px;direction:ltr}
-.yl-otp input{flex:1;min-width:0;height:58px;border-radius:12px;border:1px solid var(--line);background:var(--input);color:var(--ink);text-align:center;font-weight:700;font-size:22px;font-family:inherit;line-height:1.2;outline:0}
+.yl-otp input{flex:1;min-width:0;height:58px;border-radius:calc(12px*var(--yl-k,1));border:1px solid var(--line);background:var(--input);color:var(--ink);text-align:center;font-weight:700;font-size:22px;font-family:inherit;line-height:1.2;outline:0}
 .yl-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
 .yl-row .yl-hint{margin:0}
-.yl-msg{padding:12px 14px;border-radius:12px;font-size:14px;margin-bottom:16px;background:var(--bad-soft);color:var(--bad)}
+.yl-msg{padding:12px 14px;border-radius:calc(12px*var(--yl-k,1));font-size:14px;margin-bottom:16px;background:var(--bad-soft);color:var(--bad)}
 .yl-msg.ok{background:var(--ok-soft);color:var(--ok)}
-.yl-ok{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:9px;background:var(--ok-soft);color:var(--ok);font-size:13px;font-weight:600;margin-bottom:12px}
-.yl-fallback{margin-top:16px;padding:14px;border-radius:14px;background:var(--warn-soft);color:var(--ink)}
+.yl-ok{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:calc(9px*var(--yl-k,1));background:var(--ok-soft);color:var(--ok);font-size:13px;font-weight:600;margin-bottom:12px}
+.yl-fallback{margin-top:16px;padding:14px;border-radius:calc(14px*var(--yl-k,1));background:var(--warn-soft);color:var(--ink)}
 .yl-fallback p{margin:0 0 8px;font-size:13.5px}
 .yl-foot{text-align:center;color:var(--faint);font-size:12.5px;margin:18px 0 0}
 .yl-ic{flex:none}
 [data-yl-auth] [hidden]{display:none!important}
-@media (max-width:880px){.yl-auth{grid-template-columns:1fr}.yl-auth-art{display:none}.yl-card{padding:24px;border-radius:20px}}
+@media (max-width:880px){.yl-auth{grid-template-columns:1fr}.yl-auth-art{display:none}.yl-card{padding:24px;border-radius:calc(20px*var(--yl-k,1))}}
 @media (prefers-reduced-motion:reduce){.yl-auth-page *{transition:none!important}}
+/* Settings › Design › Brand Logo above the card on phones (the art panel is hidden there). */
+.yl-auth-mlogo{display:none}
+.yl-auth-mlogo img{max-height:36px;width:auto;display:block}
+.yl-auth-mlogo .yl-logo-d{display:none}
+html[data-yl-theme=dark] .yl-auth-mlogo .yl-logo-l{display:none}html[data-yl-theme=dark] .yl-auth-mlogo .yl-logo-d{display:block}
+@media (prefers-color-scheme:dark){html[data-yl-theme=auto] .yl-auth-mlogo .yl-logo-l{display:none}html[data-yl-theme=auto] .yl-auth-mlogo .yl-logo-d{display:block}}
+@media (max-width:880px){.yl-auth-side{flex-direction:column}.yl-auth-mlogo{display:inline-flex;margin:0 0 18px}}
+/* Social sign-in (Google, Facebook and Apple, styled as their guidelines ask) */
+.yl-social{display:grid;gap:10px;margin:0 0 18px}
+.yl-sbtn{display:flex;align-items:center;justify-content:center;gap:10px;height:48px;border-radius:12px;font:500 15px/1.2 var(--yl-font,'Roboto',system-ui,-apple-system,'Segoe UI',sans-serif);text-decoration:none;border:1px solid transparent;cursor:pointer}
+.yl-sbtn .yl-slogo{flex:none}
+.yl-sbtn.google{background:#131314;color:#e3e3e3;border-color:#8e918f;font-family:'Roboto',system-ui,-apple-system,'Segoe UI',sans-serif}
+.yl-sbtn.facebook{background:#1877f2;color:#fff}
+.yl-sbtn.apple{background:#fff;color:#000}
+html[data-yl-theme="light"] .yl-sbtn.google{background:#fff;color:#1f1f1f;border-color:#747775}
+html[data-yl-theme="light"] .yl-sbtn.apple{background:#000;color:#fff}
+@media (prefers-color-scheme:light){html[data-yl-theme="auto"] .yl-sbtn.google{background:#fff;color:#1f1f1f;border-color:#747775}html[data-yl-theme="auto"] .yl-sbtn.apple{background:#000;color:#fff}}
+.yl-sbtn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.yl-or{display:flex;align-items:center;gap:12px;color:var(--faint);font-size:12.5px;margin-top:4px}
+.yl-or::before,.yl-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.yl-captcha{margin:0 0 14px;min-height:65px;display:flex;justify-content:center}
+.yl-captcha[hidden]{display:none}
+.yl-teach{display:flex;gap:10px;align-items:center;margin:0 0 16px;padding:10px 12px;border-radius:12px;background:var(--chip);border:1px solid var(--line);font-size:13.5px;color:var(--ink)}
+.yl-consent-note{font-size:13px}
+.yl-ta{width:100%;min-height:84px;border-radius:12px;border:1px solid var(--line);background:var(--input);color:var(--ink);padding:10px 14px;font:inherit;outline:0;resize:vertical}
+.yl-ta:focus{border-color:var(--brand)}
+.yl-apply{margin:0 auto}
+/* The card inside a normal page (shortcode or block): its own light tokens. */
+body:not(.yl-auth-page) .yl-card{--bg:#f6f6f3;--bg-2:#fff;--ink:#0b0b0c;--mut:rgba(11,11,12,.58);--faint:rgba(11,11,12,.34);--line:rgba(11,11,12,.12);--input:#fff;--chip:rgba(11,11,12,.05);--pri:#0b0b0c;--pri-ink:#fff;--ok:#15803d;--ok-soft:#e8f5ec;--bad:#b91c1c;--bad-soft:#fdeeee;--warn:#a16207;--warn-soft:#fdf5e4;--brand:var(--yl-brand,#3ddc97);color:var(--ink);margin:24px auto;box-shadow:none;font-size:15px;line-height:1.5;box-sizing:border-box}
+body:not(.yl-auth-page) .yl-card *{box-sizing:border-box}
+body:not(.yl-auth-page) .yl-sbtn.google{background:#fff;color:#1f1f1f;border-color:#747775}
+body:not(.yl-auth-page) .yl-sbtn.apple{background:#000;color:#fff}
+
+/* Arabic (an Arabic page, text marked lang="ar", or a heading whose direction comes from Arabic text): taller lines than the tight Latin display leading, and no negative tracking. */
+:is(.yl-auth-quote h1):is(:lang(ar),:dir(rtl)){letter-spacing:0;line-height:1.3}

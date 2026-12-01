@@ -49,13 +49,15 @@ $levels   = array(
 	'intermediate' => __( 'Intermediate', 'yalla-lms' ),
 	'expert'       => __( 'Expert', 'yalla-lms' ),
 );
-$currency = function_exists( 'get_woocommerce_currency_symbol' ) ? html_entity_decode( get_woocommerce_currency_symbol() ) : (string) apply_filters( 'yalla_lms_currency_symbol', '$' );
 $duration = $s['duration_minutes'] ? $s['duration_minutes'] * 60 : $stats['runtime'];
 $team     = array_filter( array_map( 'get_userdata', Course::team( $cid ) ) );
 $notice   = isset( $_GET['yl_notice'] ) && 'enrol' === $_GET['yl_notice'] && ! $enrolled; // phpcs:ignore WordPress.Security.NonceVerification
 ?>
-<div class="yl-course" data-yl-course="<?php echo (int) $cid; ?>">
+<div class="yl-course yl-hs-<?php echo esc_attr( Design::header_style() ); ?>" data-yl-course="<?php echo (int) $cid; ?>">
 <section class="yl-chero">
+	<?php if ( 'cinematic' === Design::header_style() && has_post_thumbnail() ) : // Settings › Design › Page Header Style › Cinematic: the course image behind the band. ?>
+	<div class="yl-chero-bg" aria-hidden="true"><?php the_post_thumbnail( 'large', array( 'alt' => '' ) ); ?></div>
+	<?php endif; ?>
 	<div class="yl-cwrap yl-chero-in">
 	<div class="yl-chero-main">
 	<?php $cats = wp_get_object_terms( $cid, Post_Types::CATEGORY ); if ( ! is_wp_error( $cats ) && $cats ) : ?>
@@ -66,6 +68,15 @@ $notice   = isset( $_GET['yl_notice'] ) && 'enrol' === $_GET['yl_notice'] && ! $
 	if ( has_excerpt() && Design::feature( 'about' ) ) :
 		?>
 		<p class="yl-clead"><?php echo esc_html( get_the_excerpt() ); ?></p><?php endif; ?>
+	<?php
+	// Settings › Design › Page Features › Author: who created the course, apart from the Instructor Info block.
+	$yl_author = get_userdata( (int) get_post_field( 'post_author', $cid ) );
+	if ( $yl_author && Design::feature( 'author' ) ) :
+		$yl_au_url = \YallaLMS\Courses\Profiles::instructor_url( $yl_author->ID );
+		$yl_au     = $yl_au_url ? '<a href="' . esc_url( $yl_au_url ) . '">' . esc_html( Builder_Rest::user_name( $yl_author ) ) . '</a>' : esc_html( Builder_Rest::user_name( $yl_author ) );
+		?>
+	<p class="yl-cauthor"><?php echo wp_kses( sprintf( /* translators: %s: course author's name */ __( 'Created by %s', 'yalla-lms' ), $yl_au ), array( 'a' => array( 'href' => array() ) ) ); ?></p>
+	<?php endif; ?>
 	<ul class="yl-cfacts">
 	<?php if ( Design::feature( 'level' ) ) : ?>
 	<li><?php UI::e_icon( 'gauge', 16 ); ?><?php echo esc_html( $levels[ $s['level'] ] ); ?></li>
@@ -93,7 +104,24 @@ $notice   = isset( $_GET['yl_notice'] ) && 'enrol' === $_GET['yl_notice'] && ! $
 		foreach ( $team as $u ) :
 			?>
 			<span class="yl-cav" title="<?php echo esc_attr( Builder_Rest::user_name( $u ) ); ?>"><?php echo esc_html( mb_strtoupper( mb_substr( Builder_Rest::user_name( $u ), 0, 1 ) ) ); ?></span><?php endforeach; ?>
-		<span><?php echo esc_html( implode( ', ', array_map( array( Builder_Rest::class, 'user_name' ), $team ) ) ); ?></span></div>
+		<span>
+		<?php
+		// Names link to the instructors' public pages (Settings › Design › Instructor Public Profile Layout).
+		echo wp_kses(
+			implode(
+				', ',
+				array_map(
+					function ( $u ) {
+						$url = \YallaLMS\Courses\Profiles::instructor_url( $u->ID );
+						return $url ? '<a href="' . esc_url( $url ) . '">' . esc_html( Builder_Rest::user_name( $u ) ) . '</a>' : esc_html( Builder_Rest::user_name( $u ) );
+					},
+					$team
+				)
+			),
+			array( 'a' => array( 'href' => array() ) )
+		);
+		?>
+		</span></div>
 	<?php endif; ?>
 	</div>
 
@@ -146,11 +174,11 @@ $notice   = isset( $_GET['yl_notice'] ) && 'enrol' === $_GET['yl_notice'] && ! $
 			<?php
 		else :
 			?>
-			<b><?php echo esc_html( $currency . number_format_i18n( Course::price( $cid ), 2 ) ); ?></b>
+			<b><?php echo esc_html( \YallaLMS\Payments\Currency::format( Course::price( $cid ) ) ); ?></b>
 			<?php
 			if ( '' !== $s['sale_price'] ) :
 				?>
-			<s><?php echo esc_html( $currency . number_format_i18n( (float) $s['price'], 2 ) ); ?></s><?php endif; ?><?php endif; ?>
+			<s><?php echo esc_html( \YallaLMS\Payments\Currency::format( (float) $s['price'] ) ); ?></s><?php endif; ?><?php endif; ?>
 		</div>
 		<?php if ( $s['public'] ) : ?>
 		<a class="yl-cbtn pri" href="<?php echo esc_url( Curriculum::items( $cid ) ? Curriculum::items( $cid )[0]['url'] : '#' ); ?>"><?php esc_html_e( 'Start learning', 'yalla-lms' ); ?></a>
