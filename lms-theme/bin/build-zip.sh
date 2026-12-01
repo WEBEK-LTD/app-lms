@@ -21,5 +21,7 @@ find "$STAGE/yalla" -name '.DS_Store' -delete
 
 ZIP="$OUT/yalla-$VERSION.zip"
 rm -f "$ZIP"
-(cd "$STAGE" && find yalla -type f | LC_ALL=C sort | zip -q -X -@ "$ZIP")
+# Reproducible: fixed dates, sorted names, no directory entries.
+find "$STAGE/yalla" -type f -exec touch -d '2026-01-01 00:00:00 UTC' {} +
+(cd "$STAGE" && find yalla -type f | LC_ALL=C sort | TZ=UTC zip -q -X -D -9 "$ZIP" -@)
 echo "$ZIP"
