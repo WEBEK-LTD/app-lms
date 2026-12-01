@@ -1,0 +1,157 @@
+{
+ "learner-laptop": {
+  "file": "yalla-academy-learner-laptop-typing.jpg",
+  "alt": "Learner typing on a laptop at a bright white desk",
+  "title": "Learning at your own pace",
+  "caption": "Lessons you can take at any hour, from any device.",
+  "alt_ar": "متعلّمة تكتب على حاسوبها المحمول على مكتب أبيض مضيء",
+  "title_ar": "التعلّم بالسرعة التي تناسبك",
+  "width": 1000,
+  "height": 1000
+ },
+ "learner-notes": {
+  "file": "yalla-academy-learner-laptop-window.jpg",
+  "alt": "Hands typing on a laptop at a desk by the window",
+  "title": "Working through a lesson",
+  "alt_ar": "يدان تكتبان على حاسوب محمول على مكتب بجوار النافذة",
+  "title_ar": "خطوة بخطوة في الدرس",
+  "width": 1600,
+  "height": 1000
+ },
+ "graduate": {
+  "file": "yalla-academy-graduate-smiling.jpg",
+  "alt": "Smiling graduate in a cap looking up",
+  "title": "Finishing a course",
+  "alt_ar": "خرّيجة مبتسمة بقبعة التخرّج تنظر إلى الأعلى",
+  "title_ar": "إتمام الدورة",
+  "width": 1500,
+  "height": 938
+ },
+ "live-session": {
+  "file": "yalla-academy-live-session-laptop.jpg",
+  "alt": "Learner on a laptop and a phone at night, joining a session from home",
+  "title": "Joining a live session",
+  "alt_ar": "متعلّم أمام حاسوبه وهاتفه ليلًا يتابع جلسة من بيته",
+  "title_ar": "متابعة جلسة مباشرة",
+  "width": 1000,
+  "height": 1000
+ },
+ "learner-phone": {
+  "file": "yalla-academy-learner-phone-mug.jpg",
+  "alt": "Learner checking a lesson on her phone, with a mug and biscuits on the table",
+  "title": "Learning on the phone",
+  "alt_ar": "متعلّمة تتابع درسًا على هاتفها وأمامها كوب وبسكويت",
+  "title_ar": "التعلّم من الهاتف",
+  "width": 1000,
+  "height": 1000
+ },
+ "graduates-celebrating": {
+  "file": "yalla-academy-graduates-celebrating.jpg",
+  "alt": "Group of graduates throwing their caps in the air at sunset",
+  "title": "Celebrating together",
+  "alt_ar": "مجموعة من الخرّيجين يرمون قبعاتهم في الهواء عند الغروب",
+  "title_ar": "احتفال جماعي",
+  "width": 1600,
+  "height": 1000
+ },
+ "studio-editor": {
+  "file": "yallapp-studio-editor.jpg",
+  "alt": "Yallapp Studio editor with a food app's home page in the phone, elements on one side and settings on the other",
+  "title": "The Yallapp Studio editor",
+  "caption": "The page sits in the phone in the middle, with Elements on one side and the chosen element's settings on the other.",
+  "alt_ar": "محرر Yallapp Studio وفيه الصفحة الرئيسية لتطبيق طعام داخل الهاتف، والعناصر على جانب والإعدادات على الجانب الآخر",
+  "title_ar": "محرر Yallapp Studio",
+  "width": 1440,
+  "height": 900
+ },
+ "business-choice": {
+  "file": "yallapp-what-does-your-business-do.jpg",
+  "alt": "The What does your business do? page with Yallapp Studio's demos for each kind of business",
+  "title": "What does your business do?",
+  "alt_ar": "صفحة «شغلك إيه؟» وفيها عروض Yallapp Studio لكل نوع من الأنشطة",
+  "title_ar": "شغلك إيه؟",
+  "width": 1440,
+  "height": 900
+ },
+ "studio-demo": {
+  "file": "yallapp-studio-demo-page.jpg",
+  "alt": "A Studio demo's page with its screens and its two looks to start from",
+  "title": "A Studio demo and its two looks",
+  "alt_ar": "صفحة عرض من عروض Studio مع شاشاته وشكليه اللذين يمكن البدء منهما",
+  "title_ar": "عرض Studio وشكلاه",
+  "width": 1440,
+  "height": 900
+ },
+ "make-it-yours": {
+  "file": "yallapp-make-it-yours.jpg",
+  "alt": "The Make it yours step: the app's name, logo and colour beside a live preview in a phone",
+  "title": "Make it yours",
+  "alt_ar": "خطوة «خلّيه بتاعك»: اسم التطبيق وشعاره ولونه بجانب معاينة مباشرة داخل هاتف",
+  "title_ar": "خلّيه بتاعك",
+  "width": 1440,
+  "height": 900
+ },
+ "studio-academy-editor": {
+  "file": "yallapp-studio-academy-editor.jpg",
+  "alt": "Studio editor showing a premium academy's home page, with the Your first steps guide",
+  "title": "An academy in the Studio editor",
+  "alt_ar": "محرر Studio يعرض الصفحة الرئيسية لأكاديمية مميزة، مع قائمة «أول خطواتك»",
+  "title_ar": "أكاديمية في محرر Studio",
+  "width": 1440,
+  "height": 900
+ },
+ "academy-courses": {
+  "file": "yallapp-academy-courses-dashboard.jpg",
+  "alt": "The Courses page of an academy project's dashboard, with course cards",
+  "title": "Courses in the dashboard",
+  "alt_ar": "صفحة الدورات في لوحة تحكم مشروع أكاديمية، مع بطاقات الدورات",
+  "title_ar": "الدورات في لوحة التحكم",
+  "width": 1440,
+  "height": 900
+ },
+ "studio-market": {
+  "file": "yallapp-studio-market.jpg",
+  "alt": "Studio Market's home page: Designs worth opening",
+  "title": "Studio Market",
+  "alt_ar": "الصفحة الرئيسية لماركت Studio",
+  "title_ar": "ماركت Studio",
+  "width": 1440,
+  "height": 900
+ },
+ "app-types": {
+  "file": "yallapp-app-types.jpg",
+  "alt": "The What kind of app do you want? page with Academy, Store, Restaurant and café, Bookings, Clinic and Gym and fitness",
+  "title": "Choosing the app type",
+  "alt_ar": "صفحة اختيار نوع التطبيق: أكاديمية ومتجر ومطعم ومقهى وحجوزات وعيادة وصالة رياضية",
+  "title_ar": "اختيار نوع التطبيق",
+  "width": 1440,
+  "height": 900
+ },
+ "setup-branding": {
+  "file": "yallapp-app-setup-branding.jpg",
+  "alt": "App setup in the dashboard, on the Branding step",
+  "title": "App setup: branding",
+  "alt_ar": "إعداد التطبيق في لوحة التحكم، عند خطوة الهوية",
+  "title_ar": "إعداد التطبيق: الهوية",
+  "width": 1440,
+  "height": 900
+ },
+ "builds-downloads": {
+  "file": "yallapp-builds-and-downloads.jpg",
+  "alt": "The Builds and downloads page of the dashboard",
+  "title": "Builds and downloads",
+  "alt_ar": "صفحة الإصدارات والتنزيلات في لوحة التحكم",
+  "title_ar": "الإصدارات والتنزيلات",
+  "width": 1440,
+  "height": 900
+ },
+ "create-account": {
+  "file": "yallapp-create-account.jpg",
+  "alt": "The Create your account page of Yallapp",
+  "title": "Create your account",
+  "alt_ar": "صفحة إنشاء الحساب في Yallapp",
+  "title_ar": "أنشئ حسابك",
+  "width": 1440,
+  "height": 900
+ }
+}

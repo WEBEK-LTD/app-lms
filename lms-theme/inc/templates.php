@@ -45,7 +45,7 @@ function yalla_theme_tpl_all() {
 	static $all = null;
 	if ( null === $all ) {
 		$all = array();
-		foreach ( array( 'design', 'code', 'business', 'languages', 'photo', 'exams' ) as $slug ) {
+		foreach ( array( 'design', 'code', 'business', 'languages', 'photo', 'exams', 'yalla-academy' ) as $slug ) {
 			$def = require YALLA_THEME_DIR . 'inc/templates/' . $slug . '.php';
 			if ( is_array( $def ) ) {
 				$all[ $slug ] = $def;
@@ -212,6 +212,13 @@ function yalla_theme_tpl_apply( $slug, $lang ) {
 			set_theme_mod( $mod, $value );
 		}
 	}
+	/**
+	 * After a template's design was applied.
+	 *
+	 * @param string $slug Template.
+	 * @param string $lang en or ar.
+	 */
+	do_action( 'yalla_theme_tpl_applied', $slug, $lang );
 	return true;
 }
 
@@ -238,6 +245,10 @@ function yalla_theme_tpl_restore() {
 		$cur['design_restored'] = time();
 		update_option( YALLA_THEME_TPL_OPTION, $cur, false );
 	}
+	/**
+	 * After "Restore my earlier design".
+	 */
+	do_action( 'yalla_theme_tpl_restored' );
 	return true;
 }
 
@@ -506,6 +517,15 @@ function yalla_theme_tpl_step() {
 			if ( is_wp_error( $res ) ) {
 				wp_send_json_error( array( 'message' => $res->get_error_message() ) );
 			}
+			/**
+			 * After a template's content was imported: a look with pages of its own
+			 * (Yalla Academy) builds them here.
+			 *
+			 * @param string $slug Template.
+			 * @param string $lang en or ar.
+			 * @param bool   $el   Build pages with Elementor.
+			 */
+			do_action( 'yalla_theme_tpl_content_imported', $slug, $lang, $el );
 			break;
 		case 'finish':
 			update_option(
@@ -594,7 +614,7 @@ add_action( 'admin_post_yalla_tpl_manage', 'yalla_theme_tpl_post' );
 function yalla_theme_tpl_labels( array $t ) {
 	$d = isset( $t['design'] ) ? (array) $t['design'] : array();
 	return array(
-		'style' => isset( $d['style'] ) && 'noir' === $d['style'] ? _x( 'Noir', 'theme style name', 'yalla' ) : _x( 'Academy', 'theme style name', 'yalla' ),
+		'style' => isset( $d['style'] ) && 'yalla-academy' === $d['style'] ? 'Yalla Academy' : ( isset( $d['style'] ) && 'noir' === $d['style'] ? _x( 'Noir', 'theme style name', 'yalla' ) : _x( 'Academy', 'theme style name', 'yalla' ) ),
 		'mode'  => isset( $d['mode'] ) && 'dark' === $d['mode'] ? __( 'Dark', 'yalla' ) : __( 'Light', 'yalla' ),
 	);
 }
@@ -698,6 +718,7 @@ function yalla_theme_tpl_screen() {
 			<button type="button" class="ylt-chip is-on" data-filter="all" aria-pressed="true"><?php esc_html_e( 'All', 'yalla' ); ?></button>
 			<button type="button" class="ylt-chip" data-filter="academy" aria-pressed="false"><?php echo esc_html_x( 'Academy', 'theme style name', 'yalla' ); ?></button>
 			<button type="button" class="ylt-chip" data-filter="noir" aria-pressed="false"><?php esc_html_e( 'Noir', 'yalla' ); ?></button>
+			<button type="button" class="ylt-chip" data-filter="yalla-academy" aria-pressed="false">Yalla Academy</button>
 			<button type="button" class="ylt-chip" data-filter="light" aria-pressed="false"><?php esc_html_e( 'Light', 'yalla' ); ?></button>
 			<button type="button" class="ylt-chip" data-filter="dark" aria-pressed="false"><?php esc_html_e( 'Dark', 'yalla' ); ?></button>
 		</div>
@@ -711,7 +732,7 @@ function yalla_theme_tpl_screen() {
 				$webp  = yalla_theme_tpl_image( $slug, 'card', 'webp' );
 				$using = ! empty( $cur['slug'] ) && $slug === $cur['slug'];
 				?>
-			<article class="ylt-card" data-slug="<?php echo esc_attr( $slug ); ?>" data-style="<?php echo esc_attr( 'noir' === $d['style'] ? 'noir' : 'academy' ); ?>" data-mode="<?php echo esc_attr( 'dark' === $d['mode'] ? 'dark' : 'light' ); ?>">
+			<article class="ylt-card" data-slug="<?php echo esc_attr( $slug ); ?>" data-style="<?php echo esc_attr( in_array( $d['style'], array( 'noir', 'yalla-academy' ), true ) ? $d['style'] : 'academy' ); ?>" data-mode="<?php echo esc_attr( 'dark' === $d['mode'] ? 'dark' : 'light' ); ?>">
 				<button type="button" class="ylt-shot" data-open="preview" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: template name */ __( 'Preview %s', 'yalla' ), $t['name'] ) ); ?>">
 					<?php if ( $jpg ) : ?>
 					<picture>
@@ -752,7 +773,7 @@ function yalla_theme_tpl_screen() {
 			<?php endforeach; ?>
 		</div>
 
-		<p class="ylt-foot"><?php esc_html_e( 'Photos: Negative Space, public domain (CC0). Instructors are invented and shown with drawn initials.', 'yalla' ); ?> <a href="<?php echo esc_url( admin_url( 'themes.php?page=yalla-starter' ) ); ?>"><?php esc_html_e( 'Starter pages only', 'yalla' ); ?></a> · <a href="<?php echo esc_url( admin_url( 'customize.php' ) ); ?>"><?php esc_html_e( 'Customize', 'yalla' ); ?></a></p>
+		<p class="ylt-foot"><?php esc_html_e( 'Photos: Negative Space, public domain (CC0); Yalla Academy uses Yallapp screenshots and photos whose credits are in its CREDITS.md files. Instructors are invented and shown with drawn initials.', 'yalla' ); ?> <a href="<?php echo esc_url( admin_url( 'themes.php?page=yalla-starter' ) ); ?>"><?php esc_html_e( 'Starter pages only', 'yalla' ); ?></a> · <a href="<?php echo esc_url( admin_url( 'customize.php' ) ); ?>"><?php esc_html_e( 'Customize', 'yalla' ); ?></a></p>
 
 		<?php /* Preview dialog. */ ?>
 		<dialog class="ylt-dialog ylt-preview" id="ylt-preview" aria-labelledby="ylt-pv-title">

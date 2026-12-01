@@ -8,6 +8,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// The Yalla Academy look has its own header.
+if ( function_exists( 'yalla_ac_active' ) && yalla_ac_active() && is_readable( YALLA_AC_DIR . '/header.php' ) ) {
+	require YALLA_AC_DIR . '/header.php';
+	return;
+}
+
 $yalla_args  = isset( $args ) && is_array( $args ) ? $args : array();
 $yalla_head  = isset( $yalla_args['head'] ) ? sanitize_key( $yalla_args['head'] ) : '';
 $yalla_media = isset( $yalla_args['media'] ) ? (int) $yalla_args['media'] : 0;

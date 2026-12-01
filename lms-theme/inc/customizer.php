@@ -150,8 +150,9 @@ function yalla_theme_customize( $wp ) {
 		'academy',
 		array(
 			'choices' => array(
-				'academy' => __( 'Academy: light editorial, dark rounded panels', 'yalla' ),
-				'noir'    => __( 'Noir: cinematic, full-bleed and dark-first', 'yalla' ),
+				'academy'       => __( 'Academy: light editorial, dark rounded panels', 'yalla' ),
+				'noir'          => __( 'Noir: cinematic, full-bleed and dark-first', 'yalla' ),
+				'yalla-academy' => __( 'Yalla Academy: navy and red, rounded panels, with its own header, pages, shop and checkout (settings under Yalla Academy)', 'yalla' ),
 			),
 		)
 	);

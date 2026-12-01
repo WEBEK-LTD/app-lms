@@ -3,7 +3,7 @@ Contributors: yallalms
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,16 @@ Fonts (Schibsted Grotesk, IBM Plex Sans Arabic and the other choices) are loaded
 screenshot.png shows the theme's own front page with placeholder content.
 
 == Changelog ==
+
+= 1.3.1 =
+* Yalla Academy: the three photos that needed a credit line (CC BY 2.0) are replaced with public-domain (CC0) photos, and the template previews show the new photos.
+* Yalla Academy: Appearance › Yalla Academy pages, the editor notes on the Free lessons, Practice exams and My past results pages, and the default texts of the nine Elementor widgets are translated (Arabic and Turkish). The widget defaults now speak about Yalla Academy.
+
+= 1.3.0 =
+* New look and starter template: Yalla Academy (Appearance › Yalla Templates). Navy and red, rounded panels, with its own header, home page, Studio and Publishing pages, About and Contact pages, course list and course page, shop, product page, cart, checkout, journal, contact button and footer. Its settings are under Customizer › Yalla Academy (brand, header, prices, footer, app links, journal, student dashboard pages, checkout fields), and Appearance › Yalla Academy pages creates or rebuilds the pages, menus and photos.
+* Yalla Academy runs on Yalla LMS: enrolment, buying, wishlist, reviews, retake and the course video player keep working, and the curriculum, instructors and reviews follow the course page sections of Yalla LMS. Prices show in the store currency with the second currency line.
+* The designed pages are built with blocks, or with Elementor when it is active (nine Yalla Academy widgets).
+* Its content (courses, lessons with screenshots, exams, journal guides, questions) comes from Yallapp's tutorials and documentation, in English and Arabic.
 
 = 1.2.2 =
 * Fixed: tag filters and the course rating picker kept their hidden inputs outside the control, which could make the page jump on click.

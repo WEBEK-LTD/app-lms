@@ -1,0 +1,50 @@
+/* Contact button admin. */
+.wca-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#0A2A47}
+.wca-stack{display:grid;gap:16px}
+.wca-card{background:#fff;border:1px solid #E3E8EF;border-radius:24px;padding:22px 24px}
+.wca-card h2{margin:0 0 14px;font-size:18px;letter-spacing:-.02em;font-weight:700}
+.wca-card-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.wca-card-h h2{margin:0}
+.wca-card-h span{font-size:13px;color:#56657A}
+.wca-card-h a{font-weight:700;font-size:13px;color:#0A2A47;text-decoration:none}
+.wca-sticky{position:sticky;top:46px}
+.wca-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.wca-field{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:700;color:#33475C;margin:10px 0}
+.wca-field em{font-style:normal;font-weight:500;font-size:12px;color:#56657A}
+.wca-field input,.wca-field textarea,.wca-row input,.wca-row select,.wca-gtitle,.wca-multi{width:100%;min-height:46px;border:1.5px solid transparent;border-radius:12px;background:#F0F3F7;padding:0 14px;font:inherit;font-size:14px;font-weight:500;color:#0A2A47;box-shadow:none}
+.wca-field textarea{padding:10px 14px}
+.wca-multi{min-height:160px;padding:8px;border:1.5px solid #E3E8EF !important;background:#fff !important}
+.wca-field input:focus,.wca-field textarea:focus,.wca-row input:focus,.wca-row select:focus,.wca-gtitle:focus{border-color:#0A2A47;background:#fff;outline:none;box-shadow:none}
+.wca-toggle{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #EDF1F5;cursor:pointer}
+.wca-toggle:first-of-type{border-top:0;padding-top:0}
+.wca-toggle input{margin-top:3px;width:18px;height:18px;accent-color:#0A2A47}
+.wca-toggle b{display:block;font-size:14.5px}
+.wca-toggle i{display:block;font-style:normal;font-size:13px;color:#56657A}
+.wca-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#F0F3F7;align-self:flex-start}
+.wca-seg label{cursor:pointer}
+.wca-seg input{position:absolute;opacity:0;pointer-events:none}
+.wca-seg span{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;font-weight:700;font-size:13px;color:#56657A}
+.wca-seg input:checked+span{background:#0A2A47;color:#fff}
+.wca-seg input:focus-visible+span{outline:3px solid rgba(75,137,188,.5)}
+.wca-group{border:1px solid #E3E8EF;border-radius:18px;padding:12px;margin-bottom:12px;background:#FBFCFD}
+.wca-group-h{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.wca-gtitle{font-weight:700}
+.wca-row{display:grid;grid-template-columns:40px 170px minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid #EDF1F5}
+.wca-row:first-child{border-top:0}
+.wca-row .wca-url{grid-column:2 / 5;grid-row:2}
+.wca-row .wca-ctl{grid-column:5;grid-row:1}
+.wca-ico{width:40px;height:40px;border-radius:12px;background:#0A2A47;color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.wca-ctl{display:inline-flex;gap:4px}
+.wca-ctl button{width:32px;height:32px;border-radius:10px;border:0;background:#F0F3F7;color:#0A2A47;cursor:pointer;font-weight:700}
+.wca-ctl button:hover{background:#E3E8EF}
+.wca-ctl button[data-del]:hover,.wca-ctl button[data-gdel]:hover{background:#FDECEE;color:#B81A24}
+.wca-add{border:1.5px dashed #B8C3CF;background:transparent;border-radius:12px;height:40px;padding:0 14px;font:inherit;font-weight:700;font-size:13px;color:#0A2A47;cursor:pointer;margin-top:6px}
+.wca-add:hover{border-color:#0A2A47}
+.wca-add--group{width:100%}
+.wca-note{font-size:13px;color:#56657A;margin:0 0 10px}
+.wca-preview{background:#0A2A47;border-radius:20px;padding:20px;display:flex;justify-content:flex-end;min-height:200px}
+.wca-preview .yac-fab{width:100%}
+.wca-save{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;position:sticky;bottom:0;padding:12px 0;background:linear-gradient(180deg,rgba(244,247,250,0),#F4F7FA 40%)}
+@media (max-width:1200px){.wca-grid{grid-template-columns:1fr}.wca-sticky{position:static}}
+@media (max-width:782px){.wca-row{grid-template-columns:40px minmax(0,1fr) auto}.wca-row select{grid-column:2;grid-row:1}.wca-row .wca-ctl{grid-column:3;grid-row:1}.wca-row input{grid-column:1 / 4 !important;grid-row:auto !important}}
+@media (max-width:700px){.wca-2{grid-template-columns:1fr}}
