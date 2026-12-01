@@ -9,8 +9,19 @@ html[dir=rtl] .yl-auth-page,.yl-auth-page:lang(ar){font-family:var(--yl-font-ar,
 .yl-auth-page button{text-transform:none;letter-spacing:normal}
 .yl-auth-page input{font-family:inherit}
 .yl-auth{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:100vh;min-height:100dvh}
-.yl-auth-art{position:relative;overflow:hidden;color:#fff;padding:44px 56px;display:flex;flex-direction:column;justify-content:space-between;background:#111 var(--yl-art,linear-gradient(140deg,#1b2b25,#09090b)) center/cover}
-.yl-auth-art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,9,11,.92),rgba(9,9,11,.2) 55%,rgba(9,9,11,.35))}
+.yl-auth-art{position:relative;overflow:hidden;color:#fff;padding:44px 56px;display:flex;flex-direction:column;justify-content:space-between;background:color-mix(in srgb,var(--brand,#1f4d3f) 30%,#0b0b0c) var(--yl-art,none) center/cover no-repeat}
+.yl-auth-art::after{content:"";position:absolute;inset:0;background:rgba(9,9,11,var(--yl-shade,.6))}
+.yl-auth.no-img .yl-auth-art::after{display:none}
+/* Settings › Login & Registration › Sign-in Page Look */
+.yl-auth.is-end .yl-auth-art{order:2}
+.yl-auth.is-form{grid-template-columns:minmax(0,1fr)}
+.yl-auth.is-behind{grid-template-columns:minmax(0,1fr);position:relative}
+.yl-auth.is-behind .yl-auth-art{position:fixed;inset:0;z-index:0}
+.yl-auth.is-behind .yl-auth-side{background:transparent;z-index:1}
+.yl-auth.is-behind .yl-auth-back{color:rgba(255,255,255,.8);inset-inline-start:auto;inset-inline-end:24px}
+@media (min-width:1181px){.yl-auth.is-behind .yl-auth-side{justify-content:flex-end;padding-inline-end:clamp(24px,7vw,120px)}}
+.yl-auth.is-behind .yl-auth-quote{max-width:min(520px,40vw)}
+@media (max-width:1180px){.yl-auth.is-behind .yl-auth-quote{display:none}}
 .yl-auth-art>*{position:relative;z-index:1}
 .yl-auth-logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:21px;letter-spacing:-.04em}
 .yl-auth-logo img{max-height:40px;width:auto}
@@ -57,7 +68,14 @@ html[dir=rtl] .yl-auth-page,.yl-auth-page:lang(ar){font-family:var(--yl-font-ar,
 .yl-foot{text-align:center;color:var(--faint);font-size:12.5px;margin:18px 0 0}
 .yl-ic{flex:none}
 [data-yl-auth] [hidden]{display:none!important}
-@media (max-width:880px){.yl-auth{grid-template-columns:1fr}.yl-auth-art{display:none}.yl-card{padding:24px;border-radius:calc(20px*var(--yl-k,1))}}
+@media (max-width:880px){.yl-auth{grid-template-columns:1fr}.yl-auth-art{display:none}
+.yl-auth.img-phones:not(.is-form) .yl-auth-art{display:flex;min-height:190px;padding:20px max(20px,env(safe-area-inset-left,0px)) 22px;justify-content:space-between;gap:16px}
+.yl-auth.img-phones.is-beside .yl-auth-art{order:0}
+.yl-auth.img-phones.is-behind .yl-auth-art{min-height:0;position:fixed}
+.yl-auth.img-phones .yl-auth-quote h1{font-size:26px;margin-bottom:0}
+.yl-auth.img-phones .yl-auth-quote p{display:none}
+.yl-auth.img-phones.is-behind .yl-auth-quote{display:none}
+.yl-auth.img-phones:not(.is-form) .yl-auth-mlogo{display:none}.yl-card{padding:24px;border-radius:calc(20px*var(--yl-k,1))}}
 @media (prefers-reduced-motion:reduce){.yl-auth-page *{transition:none!important}}
 /* Settings › Design › Brand Logo above the card on phones (the art panel is hidden there). */
 .yl-auth-mlogo{display:none}

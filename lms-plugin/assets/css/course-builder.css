@@ -102,7 +102,7 @@ p.yb-mut{margin:-8px 0 16px;font-size:14px}
 .yb-f>.yb-row:first-child{border-top:0;padding-top:0}
 .yb-vis{display:grid;gap:12px}
 .yb-rad{display:flex;align-items:center;gap:12px;font-size:15px;cursor:pointer}
-.yb-rad input{position:absolute;opacity:0;pointer-events:none}
+.yb-rad{position:relative}.yb-rad input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
 .yb-rad i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}
 .yb-rad.on i{border-color:var(--brand)}.yb-rad.on i::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--brand)}
 .yb-rad:has(input:focus-visible) i{outline:2px solid var(--brand);outline-offset:2px}

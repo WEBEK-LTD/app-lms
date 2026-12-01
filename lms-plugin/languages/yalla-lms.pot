@@ -2,14 +2,14 @@
 # This file is distributed under the Proprietary.
 msgid ""
 msgstr ""
-"Project-Id-Version: Yalla LMS 1.3.1\n"
+"Project-Id-Version: Yalla LMS 1.3.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yalla-lms\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T09:50:48+00:00\n"
+"POT-Creation-Date: 2026-12-01T17:54:02+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: yalla-lms\n"
@@ -35,7 +35,7 @@ msgstr ""
 
 #. Author of the plugin
 #: yalla-lms.php
-#: includes/settings/schema-strings.php:945
+#: includes/settings/schema-strings.php:969
 msgid "Yallapp"
 msgstr ""
 
@@ -127,7 +127,7 @@ msgid "Summary"
 msgstr ""
 
 #: includes/admin/class-reports.php:371
-#: includes/settings/schema-strings.php:995
+#: includes/settings/schema-strings.php:1019
 #: templates/admin/reports.php:113
 #: templates/admin/reports.php:192
 msgid "Enrolments"
@@ -383,7 +383,7 @@ msgstr ""
 
 #. translators: %s: number
 #: includes/admin/class-yalla-admin.php:259
-#: includes/settings/schema-strings.php:917
+#: includes/settings/schema-strings.php:941
 #: templates/admin/certificates.php:33
 #: templates/admin/certificates.php:42
 #: templates/certificate/page.php:88
@@ -432,7 +432,7 @@ msgstr ""
 
 #: includes/admin/class-yalla-admin.php:261
 #: includes/payments/class-marketplace.php:877
-#: includes/settings/schema-strings.php:999
+#: includes/settings/schema-strings.php:1023
 msgid "Orders"
 msgstr ""
 
@@ -1063,7 +1063,7 @@ msgstr ""
 
 #: includes/auth/class-consents.php:447
 #: includes/auth/class-consents.php:471
-#: includes/settings/schema-strings.php:1031
+#: includes/settings/schema-strings.php:1055
 msgid "Consents"
 msgstr ""
 
@@ -1205,7 +1205,7 @@ msgid "Send code on WhatsApp"
 msgstr ""
 
 #: includes/auth/class-login-page.php:537
-#: includes/settings/schema-strings.php:935
+#: includes/settings/schema-strings.php:959
 #: templates/dashboard/settings.php:292
 msgid "Email code"
 msgstr ""
@@ -1241,7 +1241,7 @@ msgid "Email me a reset link"
 msgstr ""
 
 #: includes/auth/class-login-page.php:548
-#: includes/settings/schema-strings.php:827
+#: includes/settings/schema-strings.php:851
 msgid "Send code by email"
 msgstr ""
 
@@ -2900,6 +2900,7 @@ msgid "Public profile (Yalla LMS)"
 msgstr ""
 
 #: includes/courses/class-profiles.php:520
+#: includes/settings/schema-strings.php:793
 #: templates/profile/account-panel.php:25
 msgid "Headline"
 msgstr ""
@@ -8778,657 +8779,751 @@ msgid "Last visited page"
 msgstr ""
 
 #: includes/settings/schema-strings.php:778
-msgid "Sign-in methods"
+msgid "Sign-in Page Look"
 msgstr ""
 
 #: includes/settings/schema-strings.php:779
-msgid "Students pick Email or Phone, then Password or Code. Turn off any combination you don’t want."
+msgid "How the sign-in and registration page looks. Colours and fonts follow Settings › Design."
 msgstr ""
 
 #: includes/settings/schema-strings.php:780
-msgid "Allowed Methods"
+msgid "Sign-in Page Image"
 msgstr ""
 
 #: includes/settings/schema-strings.php:781
-msgid "Email + password"
+msgid "Shown beside the form, or behind it. Empty uses the sign-in page's featured image, then a plain panel in your brand colour."
 msgstr ""
 
 #: includes/settings/schema-strings.php:782
-msgid "Email + code (sent by email)"
+msgid "Image beside the form, the image filling the page behind the form, or the form alone."
 msgstr ""
 
 #: includes/settings/schema-strings.php:783
-msgid "Phone + password"
+msgid "Image beside the form"
 msgstr ""
 
 #: includes/settings/schema-strings.php:784
-msgid "Phone + code (sent on WhatsApp)"
+msgid "Image behind the form"
 msgstr ""
 
 #: includes/settings/schema-strings.php:785
-msgid "Method Shown First"
+msgid "Form only"
 msgstr ""
 
 #: includes/settings/schema-strings.php:786
-msgid "Email + code"
+msgid "Image Side"
 msgstr ""
 
 #: includes/settings/schema-strings.php:787
-msgid "Phone + code"
+msgid "Where the image sits when it is beside the form. Start is the right in Arabic and the left in English."
 msgstr ""
 
 #: includes/settings/schema-strings.php:788
-msgid "Remember Me"
+#: assets/js/cert-builder.js:275
+msgid "Start"
 msgstr ""
 
 #: includes/settings/schema-strings.php:789
-msgid "Keep students signed in for 30 days on their device."
+#: assets/js/cert-builder.js:275
+msgid "End"
 msgstr ""
 
 #: includes/settings/schema-strings.php:790
-msgid "Registration"
+msgid "Image Darkening"
 msgstr ""
 
 #: includes/settings/schema-strings.php:791
-msgid "Allow Registration"
+msgid "A plain dark layer over the image so the text on it stays readable."
 msgstr ""
 
 #: includes/settings/schema-strings.php:792
+msgid "Strong"
+msgstr ""
+
+#: includes/settings/schema-strings.php:794
+msgid "The large line over the image. Empty: “Pick up exactly where you stopped.” in the visitor's language."
+msgstr ""
+
+#: includes/settings/schema-strings.php:795
+msgid "Text Under the Headline"
+msgstr ""
+
+#: includes/settings/schema-strings.php:796
+msgid "Empty uses the site's tagline (Settings › General)."
+msgstr ""
+
+#: includes/settings/schema-strings.php:797
+msgid "Show the Image on Phones"
+msgstr ""
+
+#: includes/settings/schema-strings.php:798
+msgid "A short banner with the image and your logo above the form. Off: phones show the logo and the form only."
+msgstr ""
+
+#: includes/settings/schema-strings.php:799
+msgid "Sign-in Page Colours"
+msgstr ""
+
+#: includes/settings/schema-strings.php:800
+msgid "Follow Settings › Design › Default Theme, or always light or always dark."
+msgstr ""
+
+#: includes/settings/schema-strings.php:801
+msgid "Follow the design settings"
+msgstr ""
+
+#: includes/settings/schema-strings.php:802
+msgid "Sign-in methods"
+msgstr ""
+
+#: includes/settings/schema-strings.php:803
+msgid "Students pick Email or Phone, then Password or Code. Turn off any combination you don’t want."
+msgstr ""
+
+#: includes/settings/schema-strings.php:804
+msgid "Allowed Methods"
+msgstr ""
+
+#: includes/settings/schema-strings.php:805
+msgid "Email + password"
+msgstr ""
+
+#: includes/settings/schema-strings.php:806
+msgid "Email + code (sent by email)"
+msgstr ""
+
+#: includes/settings/schema-strings.php:807
+msgid "Phone + password"
+msgstr ""
+
+#: includes/settings/schema-strings.php:808
+msgid "Phone + code (sent on WhatsApp)"
+msgstr ""
+
+#: includes/settings/schema-strings.php:809
+msgid "Method Shown First"
+msgstr ""
+
+#: includes/settings/schema-strings.php:810
+msgid "Email + code"
+msgstr ""
+
+#: includes/settings/schema-strings.php:811
+msgid "Phone + code"
+msgstr ""
+
+#: includes/settings/schema-strings.php:812
+msgid "Remember Me"
+msgstr ""
+
+#: includes/settings/schema-strings.php:813
+msgid "Keep students signed in for 30 days on their device."
+msgstr ""
+
+#: includes/settings/schema-strings.php:814
+msgid "Registration"
+msgstr ""
+
+#: includes/settings/schema-strings.php:815
+msgid "Allow Registration"
+msgstr ""
+
+#: includes/settings/schema-strings.php:816
 msgid "Fields on the Sign-up Form"
 msgstr ""
 
-#: includes/settings/schema-strings.php:793
+#: includes/settings/schema-strings.php:817
 #: templates/auth/card.php:159
 #: templates/dashboard/settings.php:35
 msgid "Date of birth"
 msgstr ""
 
-#: includes/settings/schema-strings.php:794
+#: includes/settings/schema-strings.php:818
 #: templates/auth/card.php:162
 #: templates/dashboard/settings.php:36
 msgid "Job title"
 msgstr ""
 
-#: includes/settings/schema-strings.php:795
+#: includes/settings/schema-strings.php:819
 msgid "Required Fields"
 msgstr ""
 
-#: includes/settings/schema-strings.php:796
+#: includes/settings/schema-strings.php:820
 msgid "A required field must also be ticked in Fields on the Sign-up Form."
 msgstr ""
 
-#: includes/settings/schema-strings.php:797
+#: includes/settings/schema-strings.php:821
 msgid "Verify on Sign-up"
 msgstr ""
 
-#: includes/settings/schema-strings.php:798
+#: includes/settings/schema-strings.php:822
 msgid "The account is created only after each ticked code is entered. With none ticked, students sign up with the form alone."
 msgstr ""
 
-#: includes/settings/schema-strings.php:799
+#: includes/settings/schema-strings.php:823
 msgid "Email (email code)"
 msgstr ""
 
-#: includes/settings/schema-strings.php:800
+#: includes/settings/schema-strings.php:824
 msgid "Phone (WhatsApp code)"
 msgstr ""
 
-#: includes/settings/schema-strings.php:801
+#: includes/settings/schema-strings.php:825
 msgid "One Account per Phone Number"
 msgstr ""
 
-#: includes/settings/schema-strings.php:802
+#: includes/settings/schema-strings.php:826
 msgid "WhatsApp codes — Waabek"
 msgstr ""
 
-#: includes/settings/schema-strings.php:803
+#: includes/settings/schema-strings.php:827
 msgid "Codes are generated and sent by waabek.com: 6 digits, valid 10 minutes, single use, 5 attempts."
 msgstr ""
 
-#: includes/settings/schema-strings.php:804
+#: includes/settings/schema-strings.php:828
 msgid "Waabek API Key"
 msgstr ""
 
-#: includes/settings/schema-strings.php:805
+#: includes/settings/schema-strings.php:829
 msgid "From waabek.com › API keys. The key needs the “otp” and “send” permissions."
 msgstr ""
 
-#: includes/settings/schema-strings.php:806
+#: includes/settings/schema-strings.php:830
 msgid "Connected to Waabek. Last code sent 2 minutes ago."
 msgstr ""
 
-#: includes/settings/schema-strings.php:807
+#: includes/settings/schema-strings.php:831
 msgid "Also Ask for a Code Before"
 msgstr ""
 
-#: includes/settings/schema-strings.php:808
+#: includes/settings/schema-strings.php:832
 msgid "Students confirm with a code (WhatsApp, or email when they have no number) before these steps; one code covers 30 minutes. Password reset off: a reset link is emailed instead of a code. Proctored exams is the same switch as Exams › Verify Identity by WhatsApp Before Proctored Exams."
 msgstr ""
 
-#: includes/settings/schema-strings.php:809
+#: includes/settings/schema-strings.php:833
 msgid "Password reset"
 msgstr ""
 
-#: includes/settings/schema-strings.php:810
+#: includes/settings/schema-strings.php:834
 msgid "Checkout"
 msgstr ""
 
-#: includes/settings/schema-strings.php:811
+#: includes/settings/schema-strings.php:835
 msgid "Proctored exams"
 msgstr ""
 
-#: includes/settings/schema-strings.php:812
+#: includes/settings/schema-strings.php:836
 msgid "Instructor withdrawals"
 msgstr ""
 
-#: includes/settings/schema-strings.php:813
+#: includes/settings/schema-strings.php:837
 msgid "Changing phone or email"
 msgstr ""
 
-#: includes/settings/schema-strings.php:814
+#: includes/settings/schema-strings.php:838
 msgid "Default Country Code"
 msgstr ""
 
-#: includes/settings/schema-strings.php:815
+#: includes/settings/schema-strings.php:839
 msgid "Chosen first in the phone field. Students from other countries pick theirs from the list, or type the number with + and the country code."
 msgstr ""
 
-#: includes/settings/schema-strings.php:816
+#: includes/settings/schema-strings.php:840
 msgid "+20 Egypt"
 msgstr ""
 
-#: includes/settings/schema-strings.php:817
+#: includes/settings/schema-strings.php:841
 msgid "+966 Saudi Arabia"
 msgstr ""
 
-#: includes/settings/schema-strings.php:818
+#: includes/settings/schema-strings.php:842
 msgid "+971 UAE"
 msgstr ""
 
-#: includes/settings/schema-strings.php:819
+#: includes/settings/schema-strings.php:843
 msgid "+965 Kuwait"
 msgstr ""
 
-#: includes/settings/schema-strings.php:820
+#: includes/settings/schema-strings.php:844
 msgid "+974 Qatar"
 msgstr ""
 
-#: includes/settings/schema-strings.php:821
+#: includes/settings/schema-strings.php:845
 msgid "+90 Türkiye"
 msgstr ""
 
-#: includes/settings/schema-strings.php:822
+#: includes/settings/schema-strings.php:846
 msgid "+962 Jordan"
 msgstr ""
 
-#: includes/settings/schema-strings.php:823
+#: includes/settings/schema-strings.php:847
 msgid "Resend Wait"
 msgstr ""
 
-#: includes/settings/schema-strings.php:824
+#: includes/settings/schema-strings.php:848
 msgid "Codes per Number per Hour"
 msgstr ""
 
-#: includes/settings/schema-strings.php:825
+#: includes/settings/schema-strings.php:849
 msgid "Protects your Waabek quota from abuse."
 msgstr ""
 
-#: includes/settings/schema-strings.php:826
+#: includes/settings/schema-strings.php:850
 msgid "If WhatsApp Fails"
 msgstr ""
 
-#: includes/settings/schema-strings.php:828
+#: includes/settings/schema-strings.php:852
 msgid "Show an error"
 msgstr ""
 
-#: includes/settings/schema-strings.php:829
+#: includes/settings/schema-strings.php:853
 msgid "Who Makes the Code"
 msgstr ""
 
-#: includes/settings/schema-strings.php:830
+#: includes/settings/schema-strings.php:854
 msgid "Waabek’s standard message, or the site makes the code and sends the Code Message below."
 msgstr ""
 
-#: includes/settings/schema-strings.php:831
+#: includes/settings/schema-strings.php:855
 msgid "Waabek creates and checks it"
 msgstr ""
 
-#: includes/settings/schema-strings.php:832
+#: includes/settings/schema-strings.php:856
 msgid "The site creates it, custom text"
 msgstr ""
 
-#: includes/settings/schema-strings.php:833
+#: includes/settings/schema-strings.php:857
 msgid "Code Message"
 msgstr ""
 
-#: includes/settings/schema-strings.php:834
+#: includes/settings/schema-strings.php:858
 msgid "Used when the site creates the code. {code} is the code, {site} the site name and {minutes} how long it lasts. Leave empty for the standard text."
 msgstr ""
 
-#: includes/settings/schema-strings.php:835
+#: includes/settings/schema-strings.php:859
 msgid "Sending Number"
 msgstr ""
 
-#: includes/settings/schema-strings.php:836
+#: includes/settings/schema-strings.php:860
 msgid "The WhatsApp number in your Waabek account that sends codes and messages. Empty uses your default connected number."
 msgstr ""
 
-#: includes/settings/schema-strings.php:837
+#: includes/settings/schema-strings.php:861
 msgid "API Address"
 msgstr ""
 
-#: includes/settings/schema-strings.php:838
+#: includes/settings/schema-strings.php:862
 msgid "Change only for a white-label Waabek domain."
 msgstr ""
 
-#: includes/settings/schema-strings.php:839
+#: includes/settings/schema-strings.php:863
 msgid "Lock After Wrong Codes"
 msgstr ""
 
-#: includes/settings/schema-strings.php:840
+#: includes/settings/schema-strings.php:864
 msgid "After 5 wrong codes, no new code is sent to that number or email for this long."
 msgstr ""
 
-#: includes/settings/schema-strings.php:841
+#: includes/settings/schema-strings.php:865
 msgid "Requests per IP per Hour"
 msgstr ""
 
-#: includes/settings/schema-strings.php:842
+#: includes/settings/schema-strings.php:866
 msgid "Codes sent from one network to any number or email."
 msgstr ""
 
-#: includes/settings/schema-strings.php:843
+#: includes/settings/schema-strings.php:867
 msgid "WordPress sign-in and migration"
 msgstr ""
 
-#: includes/settings/schema-strings.php:844
+#: includes/settings/schema-strings.php:868
 msgid "Also Protect wp-login.php"
 msgstr ""
 
-#: includes/settings/schema-strings.php:845
+#: includes/settings/schema-strings.php:869
 msgid "Anyone who signs in on wp-login.php with a password also enters a code sent by email."
 msgstr ""
 
-#: includes/settings/schema-strings.php:846
+#: includes/settings/schema-strings.php:870
 msgid "Import Digits Users"
 msgstr ""
 
-#: includes/settings/schema-strings.php:847
+#: includes/settings/schema-strings.php:871
 msgid "Students who used Digits keep signing in with the same phone number."
 msgstr ""
 
-#: includes/settings/schema-strings.php:848
+#: includes/settings/schema-strings.php:872
 msgid "Failure Log"
 msgstr ""
 
-#: includes/settings/schema-strings.php:849
+#: includes/settings/schema-strings.php:873
 msgid "7 failures in the last 24 hours, each with the provider’s response and a plain-English explanation. Codes and keys are never logged."
 msgstr ""
 
-#: includes/settings/schema-strings.php:850
+#: includes/settings/schema-strings.php:874
 msgid "Email codes"
 msgstr ""
 
-#: includes/settings/schema-strings.php:851
+#: includes/settings/schema-strings.php:875
 msgid "Code Length"
 msgstr ""
 
-#: includes/settings/schema-strings.php:852
+#: includes/settings/schema-strings.php:876
 msgid "For codes the site makes: 4 to 8 digits. Waabek’s WhatsApp codes are always 6 digits."
 msgstr ""
 
-#: includes/settings/schema-strings.php:853
+#: includes/settings/schema-strings.php:877
 msgid "digits"
 msgstr ""
 
-#: includes/settings/schema-strings.php:854
+#: includes/settings/schema-strings.php:878
 msgid "Code Valid For"
 msgstr ""
 
-#: includes/settings/schema-strings.php:855
+#: includes/settings/schema-strings.php:879
 msgid "For codes the site makes. Waabek’s WhatsApp codes last 10 minutes."
 msgstr ""
 
-#: includes/settings/schema-strings.php:856
+#: includes/settings/schema-strings.php:880
 msgid "Social login"
 msgstr ""
 
-#: includes/settings/schema-strings.php:857
+#: includes/settings/schema-strings.php:881
 msgid "Buttons on the sign-in card. Each one appears only when it is on and its keys are saved. Accounts are matched by verified email."
 msgstr ""
 
-#: includes/settings/schema-strings.php:858
+#: includes/settings/schema-strings.php:882
 msgid "Google"
 msgstr ""
 
-#: includes/settings/schema-strings.php:859
+#: includes/settings/schema-strings.php:883
 msgid "Sign in with Google (OAuth 2.0 with PKCE)."
 msgstr ""
 
-#: includes/settings/schema-strings.php:860
+#: includes/settings/schema-strings.php:884
 msgid "Google Client ID"
 msgstr ""
 
-#: includes/settings/schema-strings.php:861
+#: includes/settings/schema-strings.php:885
 msgid "Google Cloud › APIs & Services › Credentials › OAuth client ID (Web application)."
 msgstr ""
 
-#: includes/settings/schema-strings.php:862
+#: includes/settings/schema-strings.php:886
 msgid "Google Client Secret"
 msgstr ""
 
-#: includes/settings/schema-strings.php:863
+#: includes/settings/schema-strings.php:887
 msgid "Shown next to the Client ID in Google Cloud."
 msgstr ""
 
-#: includes/settings/schema-strings.php:864
+#: includes/settings/schema-strings.php:888
 msgid "Google Redirect URI"
 msgstr ""
 
-#: includes/settings/schema-strings.php:865
+#: includes/settings/schema-strings.php:889
 msgid "Facebook"
 msgstr ""
 
-#: includes/settings/schema-strings.php:866
+#: includes/settings/schema-strings.php:890
 msgid "Facebook Login."
 msgstr ""
 
-#: includes/settings/schema-strings.php:867
+#: includes/settings/schema-strings.php:891
 msgid "Facebook App ID"
 msgstr ""
 
-#: includes/settings/schema-strings.php:868
+#: includes/settings/schema-strings.php:892
 msgid "developers.facebook.com › Your app › App settings › Basic."
 msgstr ""
 
-#: includes/settings/schema-strings.php:869
+#: includes/settings/schema-strings.php:893
 msgid "Facebook App Secret"
 msgstr ""
 
-#: includes/settings/schema-strings.php:870
+#: includes/settings/schema-strings.php:894
 msgid "Shown under the App ID. Never share it."
 msgstr ""
 
-#: includes/settings/schema-strings.php:871
+#: includes/settings/schema-strings.php:895
 msgid "Facebook Redirect URI"
 msgstr ""
 
-#: includes/settings/schema-strings.php:872
+#: includes/settings/schema-strings.php:896
 msgid "Apple"
 msgstr ""
 
-#: includes/settings/schema-strings.php:873
+#: includes/settings/schema-strings.php:897
 msgid "Needed if the Yallapp iPhone app offers other social logins."
 msgstr ""
 
-#: includes/settings/schema-strings.php:874
+#: includes/settings/schema-strings.php:898
 msgid "Apple Services ID"
 msgstr ""
 
-#: includes/settings/schema-strings.php:875
+#: includes/settings/schema-strings.php:899
 msgid "Apple Developer › Identifiers › Services IDs, for example com.example.signin."
 msgstr ""
 
-#: includes/settings/schema-strings.php:876
+#: includes/settings/schema-strings.php:900
 msgid "Apple Team ID"
 msgstr ""
 
-#: includes/settings/schema-strings.php:877
+#: includes/settings/schema-strings.php:901
 msgid "10 characters, top right of your Apple Developer account."
 msgstr ""
 
-#: includes/settings/schema-strings.php:878
+#: includes/settings/schema-strings.php:902
 msgid "Apple Key ID"
 msgstr ""
 
-#: includes/settings/schema-strings.php:879
+#: includes/settings/schema-strings.php:903
 msgid "The ID of the Sign in with Apple key (Certificates, Identifiers & Profiles › Keys)."
 msgstr ""
 
-#: includes/settings/schema-strings.php:880
+#: includes/settings/schema-strings.php:904
 msgid "Apple Private Key"
 msgstr ""
 
-#: includes/settings/schema-strings.php:881
+#: includes/settings/schema-strings.php:905
 msgid "The contents of the .p8 file you downloaded with the key."
 msgstr ""
 
-#: includes/settings/schema-strings.php:882
+#: includes/settings/schema-strings.php:906
 msgid "Apple Return URL"
 msgstr ""
 
-#: includes/settings/schema-strings.php:883
+#: includes/settings/schema-strings.php:907
 msgid "Security"
 msgstr ""
 
-#: includes/settings/schema-strings.php:884
+#: includes/settings/schema-strings.php:908
 msgid "Two-step Login for Admins and Instructors"
 msgstr ""
 
-#: includes/settings/schema-strings.php:885
+#: includes/settings/schema-strings.php:909
 msgid "After the password, ask for a code: on WhatsApp when the account has a number, otherwise by email."
 msgstr ""
 
-#: includes/settings/schema-strings.php:886
+#: includes/settings/schema-strings.php:910
 msgid "Lock After Failed Attempts"
 msgstr ""
 
-#: includes/settings/schema-strings.php:887
+#: includes/settings/schema-strings.php:911
 msgid "Wrong passwords in a row before password sign-in pauses for 15 minutes. Codes still work."
 msgstr ""
 
-#: includes/settings/schema-strings.php:888
+#: includes/settings/schema-strings.php:912
 msgid "attempts"
 msgstr ""
 
-#: includes/settings/schema-strings.php:889
+#: includes/settings/schema-strings.php:913
 msgid "reCAPTCHA on Sign-in, Sign-up and Exams"
 msgstr ""
 
-#: includes/settings/schema-strings.php:890
+#: includes/settings/schema-strings.php:914
 msgid "Google reCAPTCHA on sign-in, code requests, sign-up, password reset, and when a guest (or an exam with an information form) starts an exam."
 msgstr ""
 
-#: includes/settings/schema-strings.php:891
+#: includes/settings/schema-strings.php:915
 msgid "reCAPTCHA Keys"
 msgstr ""
 
-#: includes/settings/schema-strings.php:892
+#: includes/settings/schema-strings.php:916
 msgid "From google.com/recaptcha/admin, for the version chosen below."
 msgstr ""
 
-#: includes/settings/schema-strings.php:893
+#: includes/settings/schema-strings.php:917
 msgid "Site key"
 msgstr ""
 
-#: includes/settings/schema-strings.php:894
+#: includes/settings/schema-strings.php:918
 msgid "Secret key"
 msgstr ""
 
-#: includes/settings/schema-strings.php:895
+#: includes/settings/schema-strings.php:919
 msgid "reCAPTCHA Version"
 msgstr ""
 
-#: includes/settings/schema-strings.php:896
+#: includes/settings/schema-strings.php:920
 msgid "v2 shows the “I’m not a robot” box. v3 is invisible and gives each request a score."
 msgstr ""
 
-#: includes/settings/schema-strings.php:897
+#: includes/settings/schema-strings.php:921
 msgid "v2 checkbox"
 msgstr ""
 
-#: includes/settings/schema-strings.php:898
+#: includes/settings/schema-strings.php:922
 msgid "v3 score"
 msgstr ""
 
-#: includes/settings/schema-strings.php:899
+#: includes/settings/schema-strings.php:923
 msgid "v3 Minimum Score"
 msgstr ""
 
-#: includes/settings/schema-strings.php:900
+#: includes/settings/schema-strings.php:924
 msgid "From 0 (bot) to 1 (person). Requests below it are refused. Google suggests 0.5."
 msgstr ""
 
-#: includes/settings/schema-strings.php:901
+#: includes/settings/schema-strings.php:925
 msgid "Cloudflare Turnstile"
 msgstr ""
 
-#: includes/settings/schema-strings.php:902
+#: includes/settings/schema-strings.php:926
 msgid "Bot check on sign-in, code requests, sign-up, password reset and guest exams."
 msgstr ""
 
-#: includes/settings/schema-strings.php:903
+#: includes/settings/schema-strings.php:927
 msgid "Turnstile Keys"
 msgstr ""
 
-#: includes/settings/schema-strings.php:904
+#: includes/settings/schema-strings.php:928
 msgid "From the Cloudflare dashboard › Turnstile › your site."
 msgstr ""
 
-#: includes/settings/schema-strings.php:905
+#: includes/settings/schema-strings.php:929
 msgid "When Both Are On, Use"
 msgstr ""
 
-#: includes/settings/schema-strings.php:906
+#: includes/settings/schema-strings.php:930
 msgid "Only one check is shown to students."
 msgstr ""
 
-#: includes/settings/schema-strings.php:907
+#: includes/settings/schema-strings.php:931
 msgid "reCAPTCHA"
 msgstr ""
 
-#: includes/settings/schema-strings.php:908
+#: includes/settings/schema-strings.php:932
 msgid "Account Pages"
 msgstr ""
 
-#: includes/settings/schema-strings.php:909
+#: includes/settings/schema-strings.php:933
 msgid "What students can manage in their account."
 msgstr ""
 
-#: includes/settings/schema-strings.php:910
+#: includes/settings/schema-strings.php:934
 msgid "Account Sections"
 msgstr ""
 
-#: includes/settings/schema-strings.php:911
+#: includes/settings/schema-strings.php:935
 #: templates/dashboard/settings.php:58
 msgid "Personal info"
 msgstr ""
 
-#: includes/settings/schema-strings.php:912
+#: includes/settings/schema-strings.php:936
 msgid "Login & security"
 msgstr ""
 
-#: includes/settings/schema-strings.php:913
+#: includes/settings/schema-strings.php:937
 msgid "Devices & activity"
 msgstr ""
 
-#: includes/settings/schema-strings.php:914
+#: includes/settings/schema-strings.php:938
 msgid "Privacy & data"
 msgstr ""
 
-#: includes/settings/schema-strings.php:915
+#: includes/settings/schema-strings.php:939
 #: templates/dashboard/settings.php:267
 msgid "Delete account"
 msgstr ""
 
-#: includes/settings/schema-strings.php:916
+#: includes/settings/schema-strings.php:940
 msgid "Orders and invoices"
 msgstr ""
 
-#: includes/settings/schema-strings.php:918
+#: includes/settings/schema-strings.php:942
 msgid "Notifications preferences"
 msgstr ""
 
-#: includes/settings/schema-strings.php:919
+#: includes/settings/schema-strings.php:943
 msgid "Students Can Change Phone and Email"
 msgstr ""
 
-#: includes/settings/schema-strings.php:920
+#: includes/settings/schema-strings.php:944
 msgid "A code is sent to the new phone or email first."
 msgstr ""
 
-#: includes/settings/schema-strings.php:921
+#: includes/settings/schema-strings.php:945
 msgid "Students Can Turn On Two-step Login"
 msgstr ""
 
-#: includes/settings/schema-strings.php:922
+#: includes/settings/schema-strings.php:946
 msgid "Students can ask for a code after their password every time they sign in."
 msgstr ""
 
-#: includes/settings/schema-strings.php:923
+#: includes/settings/schema-strings.php:947
 msgid "Show Signed-in Devices"
 msgstr ""
 
-#: includes/settings/schema-strings.php:924
+#: includes/settings/schema-strings.php:948
 msgid "Device, browser, city and last active time, with “Sign out” per device, and recent sign-ins."
 msgstr ""
 
-#: includes/settings/schema-strings.php:925
+#: includes/settings/schema-strings.php:949
 msgid "Keep Activity History"
 msgstr ""
 
-#: includes/settings/schema-strings.php:926
+#: includes/settings/schema-strings.php:950
 msgid "Sign-ins and code requests older than this are deleted every day."
 msgstr ""
 
-#: includes/settings/schema-strings.php:927
+#: includes/settings/schema-strings.php:951
 msgid "Download My Data"
 msgstr ""
 
-#: includes/settings/schema-strings.php:928
+#: includes/settings/schema-strings.php:952
 msgid "Students download a file with their profile, courses, progress, results, certificates and orders."
 msgstr ""
 
-#: includes/settings/schema-strings.php:929
+#: includes/settings/schema-strings.php:953
 msgid "Marketing Messages Opt-out"
 msgstr ""
 
-#: includes/settings/schema-strings.php:930
+#: includes/settings/schema-strings.php:954
 msgid "Students can turn off news and offers by email and WhatsApp in their account, and at checkout. Course messages, codes and receipts are always sent."
 msgstr ""
 
-#: includes/settings/schema-strings.php:931
+#: includes/settings/schema-strings.php:955
 msgid "Waiting Period Before Deletion"
 msgstr ""
 
-#: includes/settings/schema-strings.php:932
+#: includes/settings/schema-strings.php:956
 msgid "The student can cancel during this time by signing in. 0 deletes at once."
 msgstr ""
 
-#: includes/settings/schema-strings.php:933
+#: includes/settings/schema-strings.php:957
 msgid "Confirm Deletion With"
 msgstr ""
 
-#: includes/settings/schema-strings.php:934
+#: includes/settings/schema-strings.php:958
 msgid "Students confirm with any one of the ticked ways they have."
 msgstr ""
 
-#: includes/settings/schema-strings.php:936
+#: includes/settings/schema-strings.php:960
 #: templates/dashboard/settings.php:291
 msgid "WhatsApp code"
 msgstr ""
 
-#: includes/settings/schema-strings.php:937
+#: includes/settings/schema-strings.php:961
 msgid "Public Delete-account Page"
 msgstr ""
 
-#: includes/settings/schema-strings.php:938
+#: includes/settings/schema-strings.php:962
 msgid "A page anyone can open without signing in to delete their account with a code. Google Play and Apple require it for the Yallapp apps."
 msgstr ""
 
-#: includes/settings/schema-strings.php:939
+#: includes/settings/schema-strings.php:963
 msgid "Delete-account Page Link"
 msgstr ""
 
-#: includes/settings/schema-strings.php:940
+#: includes/settings/schema-strings.php:964
 msgid "Orders and Certificates After Deletion"
 msgstr ""
 
-#: includes/settings/schema-strings.php:941
+#: includes/settings/schema-strings.php:965
 msgid "Keep anonymised"
 msgstr ""
 
-#: includes/settings/schema-strings.php:942
+#: includes/settings/schema-strings.php:966
 #: templates/admin/announcements.php:59
 #: templates/admin/exam-results-attempt.php:64
 #: templates/admin/live.php:113
@@ -9441,405 +9536,405 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: includes/settings/schema-strings.php:943
+#: includes/settings/schema-strings.php:967
 msgid "Mobile App (Yallapp)"
 msgstr ""
 
-#: includes/settings/schema-strings.php:944
+#: includes/settings/schema-strings.php:968
 msgid "Yalla LMS exposes everything through one integration API; the Yallapp plugin reads it to build the Android and iOS apps."
 msgstr ""
 
-#: includes/settings/schema-strings.php:946
+#: includes/settings/schema-strings.php:970
 msgid "Yallapp plugin found. Yalla LMS integration API 1.0 is available to it."
 msgstr ""
 
-#: includes/settings/schema-strings.php:947
+#: includes/settings/schema-strings.php:971
 msgid "Allow Yallapp to Connect"
 msgstr ""
 
-#: includes/settings/schema-strings.php:948
+#: includes/settings/schema-strings.php:972
 msgid "Off: the Yallapp plugin can’t read courses, lessons or progress from this site."
 msgstr ""
 
-#: includes/settings/schema-strings.php:949
+#: includes/settings/schema-strings.php:973
 msgid "How it works"
 msgstr ""
 
-#: includes/settings/schema-strings.php:950
+#: includes/settings/schema-strings.php:974
 msgid "Yalla LMS publishes a versioned integration API (PHP and REST). The Yallapp plugin reads courses, lessons, exams, progress, sign-in and protection settings through it, so the app always matches the website."
 msgstr ""
 
-#: includes/settings/schema-strings.php:951
+#: includes/settings/schema-strings.php:975
 msgid "Shared with the app"
 msgstr ""
 
-#: includes/settings/schema-strings.php:952
+#: includes/settings/schema-strings.php:976
 msgid "Content the App Can Read"
 msgstr ""
 
-#: includes/settings/schema-strings.php:953
+#: includes/settings/schema-strings.php:977
 msgid "What the Yallapp app may read from this site. A part that is off is left out of the app (its screens get “not available” instead)."
 msgstr ""
 
-#: includes/settings/schema-strings.php:954
+#: includes/settings/schema-strings.php:978
 msgid "Course catalog, categories and bundles"
 msgstr ""
 
-#: includes/settings/schema-strings.php:955
+#: includes/settings/schema-strings.php:979
 msgid "Curriculum, lessons and attachments"
 msgstr ""
 
-#: includes/settings/schema-strings.php:956
+#: includes/settings/schema-strings.php:980
 msgid "Video with watermark"
 msgstr ""
 
-#: includes/settings/schema-strings.php:957
+#: includes/settings/schema-strings.php:981
 msgid "Exams with all question types"
 msgstr ""
 
-#: includes/settings/schema-strings.php:958
+#: includes/settings/schema-strings.php:982
 msgid "Progress, completion and certificates"
 msgstr ""
 
-#: includes/settings/schema-strings.php:959
+#: includes/settings/schema-strings.php:983
 msgid "Live classes (Zoom and Meet)"
 msgstr ""
 
-#: includes/settings/schema-strings.php:960
+#: includes/settings/schema-strings.php:984
 msgid "Announcements and notifications"
 msgstr ""
 
-#: includes/settings/schema-strings.php:961
+#: includes/settings/schema-strings.php:985
 msgid "Wishlist, reviews and Q&A"
 msgstr ""
 
-#: includes/settings/schema-strings.php:962
+#: includes/settings/schema-strings.php:986
 msgid "Orders and subscriptions"
 msgstr ""
 
-#: includes/settings/schema-strings.php:963
+#: includes/settings/schema-strings.php:987
 msgid "Sign-in methods and WhatsApp codes"
 msgstr ""
 
-#: includes/settings/schema-strings.php:964
+#: includes/settings/schema-strings.php:988
 msgid "Brand colors, logo and fonts"
 msgstr ""
 
-#: includes/settings/schema-strings.php:965
+#: includes/settings/schema-strings.php:989
 msgid "Exams With Question Types the App Can’t Show Yet"
 msgstr ""
 
-#: includes/settings/schema-strings.php:966
+#: includes/settings/schema-strings.php:990
 msgid "Exams that use a question type the app can’t draw yet (fill in the blanks, matching, ordering, file upload…), or need full screen or a WhatsApp identity check: open them on the website inside the app, or leave them out of the app."
 msgstr ""
 
-#: includes/settings/schema-strings.php:967
+#: includes/settings/schema-strings.php:991
 msgid "Open in the browser"
 msgstr ""
 
-#: includes/settings/schema-strings.php:968
+#: includes/settings/schema-strings.php:992
 msgid "Hide in the app"
 msgstr ""
 
-#: includes/settings/schema-strings.php:969
+#: includes/settings/schema-strings.php:993
 msgid "Send Announcements as App Push Notifications"
 msgstr ""
 
-#: includes/settings/schema-strings.php:970
+#: includes/settings/schema-strings.php:994
 msgid "When on, each new announcement is handed to the Yallapp plugin (action yalla_lms_app_push) to push to the course’s students’ phones."
 msgstr ""
 
-#: includes/settings/schema-strings.php:971
+#: includes/settings/schema-strings.php:995
 msgid "Selling in the app"
 msgstr ""
 
-#: includes/settings/schema-strings.php:972
+#: includes/settings/schema-strings.php:996
 msgid "Buying From the App"
 msgstr ""
 
-#: includes/settings/schema-strings.php:973
+#: includes/settings/schema-strings.php:997
 msgid "Paid courses in the app either open the website checkout or show no buy button."
 msgstr ""
 
-#: includes/settings/schema-strings.php:974
+#: includes/settings/schema-strings.php:998
 msgid "Open website checkout"
 msgstr ""
 
-#: includes/settings/schema-strings.php:975
+#: includes/settings/schema-strings.php:999
 msgid "Don’t sell in the app"
 msgstr ""
 
-#: includes/settings/schema-strings.php:976
+#: includes/settings/schema-strings.php:1000
 msgid "Integrations"
 msgstr ""
 
-#: includes/settings/schema-strings.php:977
+#: includes/settings/schema-strings.php:1001
 msgid "Send students, enrolments, results and orders to other apps, and turn on compatibility with other WordPress plugins."
 msgstr ""
 
-#: includes/settings/schema-strings.php:978
+#: includes/settings/schema-strings.php:1002
 msgid "Connected services"
 msgstr ""
 
-#: includes/settings/schema-strings.php:979
+#: includes/settings/schema-strings.php:1003
 msgid "Mailchimp"
 msgstr ""
 
-#: includes/settings/schema-strings.php:980
+#: includes/settings/schema-strings.php:1004
 msgid "Add students to an audience when they sign up or enrol, tagged with each course’s name. Students who said no to marketing emails are never added."
 msgstr ""
 
-#: includes/settings/schema-strings.php:981
+#: includes/settings/schema-strings.php:1005
 msgid "API key"
 msgstr ""
 
-#: includes/settings/schema-strings.php:982
+#: includes/settings/schema-strings.php:1006
 msgid "Audience"
 msgstr ""
 
-#: includes/settings/schema-strings.php:983
+#: includes/settings/schema-strings.php:1007
 msgid "Add students when"
 msgstr ""
 
-#: includes/settings/schema-strings.php:984
+#: includes/settings/schema-strings.php:1008
 msgid "They sign up"
 msgstr ""
 
-#: includes/settings/schema-strings.php:985
+#: includes/settings/schema-strings.php:1009
 msgid "They enrol in a course"
 msgstr ""
 
-#: includes/settings/schema-strings.php:986
+#: includes/settings/schema-strings.php:1010
 msgid "Zapier and Webhooks"
 msgstr ""
 
-#: includes/settings/schema-strings.php:987
+#: includes/settings/schema-strings.php:1011
 msgid "Send enrolments, exam results, assignment grades and orders as JSON to any URL, such as a Zapier or Make webhook."
 msgstr ""
 
-#: includes/settings/schema-strings.php:988
+#: includes/settings/schema-strings.php:1012
 msgid "Webhook URL"
 msgstr ""
 
-#: includes/settings/schema-strings.php:989
+#: includes/settings/schema-strings.php:1013
 msgid "Google Sheets"
 msgstr ""
 
-#: includes/settings/schema-strings.php:990
+#: includes/settings/schema-strings.php:1014
 msgid "Add a row to a spreadsheet for each chosen event (exam results by default). Share the spreadsheet with the service account’s email as an editor."
 msgstr ""
 
-#: includes/settings/schema-strings.php:991
+#: includes/settings/schema-strings.php:1015
 msgid "Service account key (JSON)"
 msgstr ""
 
-#: includes/settings/schema-strings.php:992
+#: includes/settings/schema-strings.php:1016
 msgid "Spreadsheet ID"
 msgstr ""
 
-#: includes/settings/schema-strings.php:993
+#: includes/settings/schema-strings.php:1017
 msgid "Sheet name"
 msgstr ""
 
-#: includes/settings/schema-strings.php:994
+#: includes/settings/schema-strings.php:1018
 msgid "Add a row for"
 msgstr ""
 
-#: includes/settings/schema-strings.php:996
+#: includes/settings/schema-strings.php:1020
 msgid "Course completions"
 msgstr ""
 
-#: includes/settings/schema-strings.php:997
+#: includes/settings/schema-strings.php:1021
 #: templates/admin/exam-results.php:210
 #: templates/admin/reports.php:216
 msgid "Exam results"
 msgstr ""
 
-#: includes/settings/schema-strings.php:998
+#: includes/settings/schema-strings.php:1022
 msgid "Assignment grades"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1000
+#: includes/settings/schema-strings.php:1024
 msgid "New questions"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1001
+#: includes/settings/schema-strings.php:1025
 msgid "Slack"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1002
+#: includes/settings/schema-strings.php:1026
 msgid "Post results and orders to a channel through a Slack incoming webhook."
 msgstr ""
 
-#: includes/settings/schema-strings.php:1003
+#: includes/settings/schema-strings.php:1027
 msgid "Incoming webhook URL"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1004
+#: includes/settings/schema-strings.php:1028
 msgid "Post about"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1005
+#: includes/settings/schema-strings.php:1029
 msgid "ActiveCampaign"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1006
+#: includes/settings/schema-strings.php:1030
 msgid "Create or update contacts, add them to a list and tag them with each course’s name, so your automations can start. Students who said no to marketing emails are never added."
 msgstr ""
 
-#: includes/settings/schema-strings.php:1007
+#: includes/settings/schema-strings.php:1031
 msgid "API URL"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1008
+#: includes/settings/schema-strings.php:1032
 #: assets/js/exam-builder.js:290
 msgid "List"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1009
+#: includes/settings/schema-strings.php:1033
 msgid "WordPress plugins"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1010
+#: includes/settings/schema-strings.php:1034
 msgid "Enable Compatibility"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1011
+#: includes/settings/schema-strings.php:1035
 msgid "Each switch only acts while that plugin is active on this site."
 msgstr ""
 
-#: includes/settings/schema-strings.php:1012
+#: includes/settings/schema-strings.php:1036
 msgid "BuddyPress groups"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1013
+#: includes/settings/schema-strings.php:1037
 msgid "H5P interactive content"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1014
+#: includes/settings/schema-strings.php:1038
 msgid "Google Classroom import"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1015
+#: includes/settings/schema-strings.php:1039
 msgid "GamiPress points"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1016
+#: includes/settings/schema-strings.php:1040
 msgid "myCred points"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1017
+#: includes/settings/schema-strings.php:1041
 msgid "Paid Memberships Pro"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1018
+#: includes/settings/schema-strings.php:1042
 msgid "Restrict Content Pro"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1019
+#: includes/settings/schema-strings.php:1043
 msgid "WPML, Polylang and Weglot"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1020
+#: includes/settings/schema-strings.php:1044
 msgid "SEO plugins (Yoast SEO, Rank Math)"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1021
+#: includes/settings/schema-strings.php:1045
 msgid "Cache plugins (LiteSpeed Cache, WP Rocket, W3 Total Cache)"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1022
+#: includes/settings/schema-strings.php:1046
 msgid "Elementor widgets"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1023
+#: includes/settings/schema-strings.php:1047
 msgid "Gutenberg blocks"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1024
+#: includes/settings/schema-strings.php:1048
 msgid "Google Classroom"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1025
+#: includes/settings/schema-strings.php:1049
 msgid "Imports your Google Classroom classes as draft courses, with their topics. Uses the Google account connected in Zoom & Meet."
 msgstr ""
 
-#: includes/settings/schema-strings.php:1026
+#: includes/settings/schema-strings.php:1050
 msgid "Legal Consents"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1027
+#: includes/settings/schema-strings.php:1051
 msgid "The agreement students accept when they create an account."
 msgstr ""
 
-#: includes/settings/schema-strings.php:1028
+#: includes/settings/schema-strings.php:1052
 msgid "Sign-up"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1029
+#: includes/settings/schema-strings.php:1053
 msgid "Agreement Checkbox on Sign-up"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1030
+#: includes/settings/schema-strings.php:1054
 msgid "Students tick “I agree to the terms and privacy policy” before the account is created. The links come from Settings › General › Terms and Conditions Page and the WordPress privacy page."
 msgstr ""
 
-#: includes/settings/schema-strings.php:1032
+#: includes/settings/schema-strings.php:1056
 msgid "More checkboxes or notices for sign-up and checkout. The agreement checkbox above is always the first consent. Changing a title, link or method makes a new version, and students are asked again."
 msgstr ""
 
-#: includes/settings/schema-strings.php:1033
+#: includes/settings/schema-strings.php:1057
 msgid "Consent List"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1034
+#: includes/settings/schema-strings.php:1058
 msgid "Link: optional address the title links to. Method: Mandatory checkbox must be ticked; Optional checkbox may be left; Display text only shows the line."
 msgstr ""
 
-#: includes/settings/schema-strings.php:1035
+#: includes/settings/schema-strings.php:1059
 #: assets/js/exam-builder.js:835
 msgid "Link"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1036
+#: includes/settings/schema-strings.php:1060
 msgid "Shown on"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1037
+#: includes/settings/schema-strings.php:1061
 #: templates/dashboard/earnings.php:88
 #: templates/dashboard/earnings.php:149
 msgid "Method"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1038
+#: includes/settings/schema-strings.php:1062
 msgid "Sign-up and checkout"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1039
+#: includes/settings/schema-strings.php:1063
 msgid "Mandatory checkbox"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1040
+#: includes/settings/schema-strings.php:1064
 msgid "Optional checkbox"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1041
+#: includes/settings/schema-strings.php:1065
 msgid "Display text only"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1042
+#: includes/settings/schema-strings.php:1066
 msgid "On"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1043
+#: includes/settings/schema-strings.php:1067
 msgid "Off"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1044
+#: includes/settings/schema-strings.php:1068
 msgid "Consent Log"
 msgstr ""
 
-#: includes/settings/schema-strings.php:1045
+#: includes/settings/schema-strings.php:1069
 msgid "Each acceptance is stored with its date, version and IP, and shown in Users › All Users (Consent column), in the student’s data download and in the WordPress personal data export. Checkout answers are also kept on the order."
 msgstr ""
 
@@ -13054,11 +13149,11 @@ msgid_plural "Codes are single-use and expire after %d minutes."
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/auth/page.php:41
+#: templates/auth/page.php:65
 msgid "Pick up exactly where you stopped."
 msgstr ""
 
-#: templates/auth/page.php:42
+#: templates/auth/page.php:66
 msgid "Your courses, exams and certificates — on the web and in the app."
 msgstr ""
 
@@ -15227,15 +15322,7 @@ msgid "Alignment"
 msgstr ""
 
 #: assets/js/cert-builder.js:275
-msgid "Start"
-msgstr ""
-
-#: assets/js/cert-builder.js:275
 msgid "Center"
-msgstr ""
-
-#: assets/js/cert-builder.js:275
-msgid "End"
 msgstr ""
 
 #: assets/js/cert-builder.js:277

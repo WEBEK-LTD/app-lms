@@ -706,8 +706,8 @@ ul.yl-learn .yl-i{color:var(--brand-t);margin-top:1px}
 .yl-dist small{text-align:end}
 .yl-reviews .yl-h3{margin-bottom:18px}
 .yl-rform{padding:22px;display:grid;gap:12px;margin-bottom:18px}
-.yl-rpick{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
-.yl-rpick input{position:absolute;opacity:0;width:1px;height:1px}
+.yl-rpick{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px;position:relative}
+.yl-rpick input{position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;margin:0;opacity:0}
 .yl-rpick label{color:var(--line);cursor:pointer;transition:color .15s}
 .yl-rpick label:hover,.yl-rpick label:hover~label,.yl-rpick input:checked~label{color:var(--star)}
 .yl-rpick input:focus-visible+label{outline:2px solid var(--brand-t);outline-offset:2px;border-radius:4px}
@@ -740,8 +740,8 @@ ul.yl-learn .yl-i{color:var(--brand-t);margin-top:1px}
 .yl-check span{flex:1}
 .yl-check small{font-size:12px;color:var(--faint)}
 .yl-tagpick{display:flex;flex-wrap:wrap;gap:6px}
-.yl-tagpick label{cursor:pointer}
-.yl-tagpick input{position:absolute;opacity:0;width:1px;height:1px}
+.yl-tagpick label{cursor:pointer;position:relative}
+.yl-tagpick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0}
 .yl-tagpick span{display:inline-block;padding:5px 11px;border-radius:999px;background:var(--soft);font-size:12.5px;font-weight:600;color:var(--ink-2)}
 .yl-tagpick input:checked+span{background:var(--panel);color:var(--on-panel)}
 [data-yl-style=noir] .yl-tagpick input:checked+span{background:var(--pri-bg);color:var(--pri-ink)}

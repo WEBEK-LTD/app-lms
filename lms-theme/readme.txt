@@ -3,7 +3,7 @@ Contributors: yallalms
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,9 @@ Fonts (Schibsted Grotesk, IBM Plex Sans Arabic and the other choices) are loaded
 screenshot.png shows the theme's own front page with placeholder content.
 
 == Changelog ==
+
+= 1.2.2 =
+* Fixed: tag filters and the course rating picker kept their hidden inputs outside the control, which could make the page jump on click.
 
 = 1.2.1 =
 * Yalla Templates: when an import finishes, each step reads as done ("Colours, fonts and the front page applied") instead of still running.
