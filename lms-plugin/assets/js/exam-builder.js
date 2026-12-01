@@ -930,7 +930,11 @@
     }
 
     // Access codes and custom fields: rows edited in place (data-rw = list, data-i = row, data-k = key).
-    function rows(list) {
+    // The two lists edited in rows; a name read back from the page is only ever one of these.
+    function rowList(name) { return name === 'access_codes' ? 'access_codes' : (name === 'custom_fields' ? 'custom_fields' : ''); }
+    function rows(name) {
+      var list = rowList(name);
+      if (!list) return '';
       var r = S.e.settings[list] || [];
       if (!r.length) return '<p class="yb-mut sm ye-ivnone">' + esc(list === 'access_codes' ? __('No access codes. Add some to sell or hand out entry to this exam.', 'yalla-lms') : __('No extra fields yet. For example: “School”, “Student ID” or “City”.', 'yalla-lms')) + '</p>';
       var used = (S.e.code_uses || {});
@@ -951,7 +955,7 @@
           (x.type === 'select' ? '<input class="yb-in ye-cf-opts" data-k="options"' + at + ' value="' + esc((x.options || []).join(', ')) + '" placeholder="' + esc(__('Choices, separated by commas', 'yalla-lms')) + '" aria-label="' + esc(__('Choices, separated by commas', 'yalla-lms')) + '">' : '') + '</div>';
       }).join('');
     }
-    function redrawRows(list) { var b = $('[data-rwl="' + list + '"]'); if (b) b.innerHTML = rows(list); }
+    function redrawRows(name) { var list = rowList(name); var b = list && $('[data-rwl="' + list + '"]'); if (b) b.innerHTML = rows(list); }
     function randomCode() { var a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', c = '', r = new Uint8Array(8); (window.crypto || window.msCrypto).getRandomValues(r); for (var i = 0; i < 8; i++) c += a[r[i] % a.length]; return c; }
 
     function intervals() {
@@ -1040,7 +1044,7 @@
       var ev = el.getAttribute('data-ev');
       if (ev === 'title') { S.e.title = el.value; markDirty(); var tt = $('[data-top-title]'); if (tt) tt.textContent = el.value; return; }
       if (el.hasAttribute('data-ehtml')) { S.e.content = el.innerHTML; markDirty(); return; }
-      var rw = el.getAttribute('data-rw');
+      var rw = rowList(el.getAttribute('data-rw'));
       if (rw) {
         var row = (S.e.settings[rw] || [])[+el.getAttribute('data-i')], k2 = el.getAttribute('data-k');
         if (row) {
@@ -1078,7 +1082,7 @@
       var el = e.target;
       if (el.closest('.ye-edbox')) return;
       if (el.matches('select[data-s],input[type=datetime-local][data-s]')) { S.e.settings[el.getAttribute('data-s')] = el.value; markDirty(); }
-      if (el.matches('[data-rw][data-k=type],[data-rw][data-k=required]')) { var rr = (S.e.settings[el.getAttribute('data-rw')] || [])[+el.getAttribute('data-i')]; if (rr) { if (el.getAttribute('data-k') === 'type') { rr.type = el.value; redrawRows(el.getAttribute('data-rw')); } else rr.required = el.checked; markDirty(); } }
+      if (el.matches('[data-rw][data-k=type],[data-rw][data-k=required]')) { var rr = (S.e.settings[rowList(el.getAttribute('data-rw'))] || [])[+el.getAttribute('data-i')]; if (rr) { if (el.getAttribute('data-k') === 'type') { rr.type = el.value; redrawRows(el.getAttribute('data-rw')); } else rr.required = el.checked; markDirty(); } }
       if (el.matches('[data-s=instant_feedback],[data-s=cert_on]')) drawTab();
       if (el.matches('[data-s=logged_in_only],[data-s=time_mode]')) drawTab();
     });
@@ -1132,10 +1136,11 @@
         case 'feat-rm': S.e.featured = null; markDirty(); drawTab(); break;
         case 'accent-reset': S.e.settings.accent = ''; markDirty(); drawTab(); break;
         case 'rw-add':
-          var ln = a.getAttribute('data-list');
+          var ln = rowList(a.getAttribute('data-list'));
+          if (!ln) break;
           S.e.settings[ln] = (S.e.settings[ln] || []).concat([ln === 'access_codes' ? { code: randomCode(), uses: 1 } : { label: '', type: 'text', required: false, options: [] }]);
           markDirty(); redrawRows(ln); break;
-        case 'rw-rm': S.e.settings[a.getAttribute('data-list')].splice(i, 1); markDirty(); redrawRows(a.getAttribute('data-list')); break;
+        case 'rw-rm': var rl = rowList(a.getAttribute('data-list')); if (rl && S.e.settings[rl]) { S.e.settings[rl].splice(i, 1); markDirty(); redrawRows(rl); } break;
         case 'code-gen':
           for (var gi = 0; gi < 10; gi++) S.e.settings.access_codes = (S.e.settings.access_codes || []).concat([{ code: randomCode(), uses: 1 }]);
           markDirty(); redrawRows('access_codes'); break;

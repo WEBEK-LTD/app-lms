@@ -258,7 +258,10 @@
     var set = function (id, url, label) {
       input.value = String(id);
       name.textContent = label;
-      if (url && /^https?:/i.test(url)) { audio.setAttribute('src', url); play.disabled = false; } else { audio.removeAttribute('src'); play.disabled = true; }
+      // Only this site's own http(s) files play here: anything else (another origin, javascript:) is dropped.
+      var u = null;
+      try { u = url ? new URL(String(url), window.location.href) : null; } catch (x) { u = null; }
+      if (u && u.origin === window.location.origin && /^https?:$/.test(u.protocol)) { audio.src = u.href; play.disabled = false; } else { audio.removeAttribute('src'); play.disabled = true; }
     };
     if (b.hasAttribute('data-yl-snd-play')) { try { audio.currentTime = 0; var p = audio.play(); if (p && p.catch) p.catch(function () {}); } catch (x) {} return; }
     if (b.hasAttribute('data-yl-snd-set')) {
