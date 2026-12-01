@@ -53,6 +53,34 @@ final class Staff_Preview {
 	}
 
 	/**
+	 * May this person open the course's lessons without enrolling? Administrators: every
+	 * course. Instructors: only the courses they teach (author or co-instructor), never
+	 * another instructor's. Both only while Course Content Access is on (or, for an
+	 * administrator, while "Open every lesson as admin" is on).
+	 *
+	 * @param int $user_id   User.
+	 * @param int $course_id Course.
+	 * @return bool
+	 */
+	public static function can_skip( $user_id, $course_id ) {
+		return $user_id && $course_id && self::on_team( $user_id, $course_id ) && self::staff_open( $user_id );
+	}
+
+	/**
+	 * An administrator, or the course's author or co-instructor.
+	 *
+	 * @param int $user_id   User.
+	 * @param int $course_id Course.
+	 * @return bool
+	 */
+	public static function on_team( $user_id, $course_id ) {
+		if ( user_can( $user_id, 'manage_options' ) ) {
+			return true;
+		}
+		return in_array( (int) $user_id, Course::team( (int) $course_id ), true );
+	}
+
+	/**
 	 * Is this person on the course team (or an admin) but seeing the course as a student?
 	 *
 	 * @param int $user_id   User.
@@ -60,7 +88,7 @@ final class Staff_Preview {
 	 * @return bool
 	 */
 	public static function previewing( $user_id, $course_id ) {
-		return $user_id && $course_id && user_can( $user_id, 'edit_post', $course_id ) && ! self::staff_open( $user_id );
+		return $user_id && $course_id && self::on_team( $user_id, $course_id ) && ! self::staff_open( $user_id );
 	}
 
 	/**

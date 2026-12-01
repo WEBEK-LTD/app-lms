@@ -1,5 +1,17 @@
 # Yalla LMS changelog
 
+## 1.3.1
+
+Owner's decisions:
+- **Withdrawals need a code.** Instructors confirm every withdrawal with a code (WhatsApp, or email when they have no number). This is on by default, and switched on once on existing sites; an administrator can still turn it off in Settings › Login & Registration › Also Ask for a Code Before.
+- **Course Content Access.** Administrators open every lesson without enrolling. An instructor opens only the lessons of the courses they teach (author or co-instructor), never another instructor's.
+- **SEO widget.** A missing featured image is flagged for courses only; lessons don't show one.
+
+Also:
+- A CodeQL-style DOM-sink check (`bin/check-dom-sinks.py`) runs on every build.
+- Hardened the sound field in settings and the access-code and custom-field rows in the exam builder.
+- Zips are byte-reproducible.
+
 ## 1.3.0
 
 Every option removed in 1.2.0 is back and works, and the product was reviewed end to end as visitor, student, instructor and admin.
