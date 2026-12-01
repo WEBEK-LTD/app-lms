@@ -303,7 +303,13 @@ function yalla_ac_contact_admin_page() {
 	<div class="wca-save"><button type="submit" name="reset" value="1" class="yacs-btn" data-wca-reset><?php esc_html_e( 'Reset to defaults', 'yalla' ); ?></button> <button type="submit" class="yacs-btn yacs-btn--red"><?php esc_html_e( 'Save changes', 'yalla' ); ?></button></div>
 	<template id="wca-tpl-row"><?php echo yalla_ac_contact_admin_row( '__G__', '__L__', array( 'icon' => 'link' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></template>
 	<template id="wca-tpl-group"><?php echo yalla_ac_contact_admin_group( '__G__', array() ); // phpcs:ignore WordPress.Security.EscapeOutput ?></template>
-	<script type="application/json" id="wca-icons"><?php echo wp_json_encode( array_combine( array_keys( yalla_ac_contact_icon_choices() ), array_map( 'yalla_ac_contact_icon', array_keys( yalla_ac_contact_icon_choices() ) ) ) ); ?></script>
+	<template id="wca-icons">
+	<?php
+	foreach ( array_keys( yalla_ac_contact_icon_choices() ) as $yalla_ac_icon_key ) {
+		echo '<span data-icon="' . esc_attr( $yalla_ac_icon_key ) . '">' . yalla_ac_contact_icon( $yalla_ac_icon_key ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput -- the theme's own static SVG icons, as on line 150.
+	}
+	?>
+	</template>
 </form>
 	<?php
 	if ( $suite ) {

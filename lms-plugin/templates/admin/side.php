@@ -89,7 +89,7 @@ $cur_view    = isset( $_GET['view'] ) ? sanitize_key( $_GET['view'] ) : 'dashboa
 	<a href="<?php echo esc_url( wp_logout_url( wp_login_url() ) ); ?>"><?php UI::e_icon( 'log-out', 17 ); ?><?php esc_html_e( 'Log out', 'yalla-lms' ); ?></a>
 	<?php endif; ?>
 	<?php if ( $frame ? $frame['classic'] : ( $settings->enabled( 'admin.keep_classic_wordpress_reachable' ) && current_user_can( 'manage_options' ) ) ) : ?>
-	<a href="<?php echo esc_url( admin_url( 'index.php?classic=1' ) ); ?>"><?php UI::e_icon( 'external-link', 17 ); ?><?php esc_html_e( 'Classic WordPress', 'yalla-lms' ); ?></a>
+	<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'index.php?classic=1' ), \YallaLMS\Admin\WP_Frame::CLASSIC_NONCE ) ); ?>"><?php UI::e_icon( 'external-link', 17 ); ?><?php esc_html_e( 'Classic WordPress', 'yalla-lms' ); ?></a>
 	<?php endif; ?>
 	<div class="foot">
 	<?php

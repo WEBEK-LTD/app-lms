@@ -6,16 +6,39 @@
 		return;
 	}
 	var groupsBox = form.querySelector( '[data-groups]' );
-	var icons = {};
-	try {
-		icons = JSON.parse( document.getElementById( 'wca-icons' ).textContent );
-	} catch ( e ) {}
 	var uid = Date.now();
+	/* A group or link index: digits, or n and digits for a new one; anything else becomes a new index. */
+	function idx( v ) {
+		v = String( v == null ? '' : v );
+		return /^n?[0-9]{1,20}$/.test( v ) ? v : 'n' + uid++;
+	}
+	/* A copy of a <template>, with __G__ / __L__ filled in its attributes (the inputs' names); no HTML is parsed. */
 	function tpl( id, g, l ) {
-		var html = document.getElementById( id ).innerHTML.split( '__G__' ).join( g ).split( '__L__' ).join( l || 0 );
-		var d = document.createElement( 'div' );
-		d.innerHTML = html.trim();
-		return d.firstChild;
+		var t = document.getElementById( id );
+		var node = t && t.content && t.content.firstElementChild ? t.content.firstElementChild.cloneNode( true ) : null;
+		if ( ! node ) {
+			return document.createElement( 'div' );
+		}
+		var gi = idx( g ), li = idx( l || 0 );
+		[ node ].concat( Array.prototype.slice.call( node.querySelectorAll( '*' ) ) ).forEach( function ( el ) {
+			Array.prototype.slice.call( el.attributes ).forEach( function ( a ) {
+				if ( a.value.indexOf( '__G__' ) !== -1 || a.value.indexOf( '__L__' ) !== -1 ) {
+					el.setAttribute( a.name, a.value.split( '__G__' ).join( gi ).split( '__L__' ).join( li ) );
+				}
+			} );
+		} );
+		return node;
+	}
+	/* The icon for a choice: a copy of the server's own SVG in <template id="wca-icons">. */
+	function iconFor( key ) {
+		var box = document.getElementById( 'wca-icons' );
+		var all = box && box.content ? box.content.querySelectorAll( '[data-icon]' ) : [];
+		for ( var i = 0; i < all.length; i++ ) {
+			if ( all[ i ].getAttribute( 'data-icon' ) === key ) {
+				return all[ i ];
+			}
+		}
+		return null;
 	}
 	/* Inputs inside a group keep their group index in the name; read it from the title input. */
 	function gIndex( group ) {
@@ -66,8 +89,9 @@
 	form.addEventListener( 'change', function ( e ) {
 		if ( e.target.matches( '.wca-row select' ) ) {
 			var ico = e.target.closest( '[data-row]' ).querySelector( '.wca-ico' );
-			if ( icons[ e.target.value ] ) {
-				ico.innerHTML = icons[ e.target.value ];
+			var src = iconFor( e.target.value );
+			if ( ico && src ) {
+				ico.replaceChildren.apply( ico, Array.prototype.map.call( src.childNodes, function ( n ) { return n.cloneNode( true ); } ) );
 			}
 		}
 	} );

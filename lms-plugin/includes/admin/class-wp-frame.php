@@ -79,15 +79,24 @@ final class WP_Frame {
 		add_action( 'in_admin_header', array( $this, 'render' ), 0 );
 	}
 
-	/** "Classic WordPress" turns the frame off for this user; opening Yalla Admin turns it back on. */
+	/** The nonce action of the "Classic WordPress" link (templates/admin/side.php). */
+	const CLASSIC_NONCE = 'yalla_lms_classic_wp';
+
+	/**
+	 * "Classic WordPress" turns the frame off for this user; opening Yalla Admin turns it back on.
+	 * The choice is kept only from the link's own nonce, so another site can't switch a user's view.
+	 */
 	private function remember_choice() {
-		// phpcs:disable WordPress.Security.NonceVerification -- only a display preference of the current user.
 		$uid = get_current_user_id();
 		if ( ! $uid ) {
 			return;
 		}
+		// phpcs:disable WordPress.Security.NonceVerification -- the nonce is checked right here; the page check only clears a display preference.
 		if ( ! empty( $_GET['classic'] ) ) {
-			update_user_meta( $uid, self::CLASSIC, 1 );
+			$nonce = isset( $_GET['_wpnonce'] ) ? sanitize_key( wp_unslash( $_GET['_wpnonce'] ) ) : '';
+			if ( wp_verify_nonce( $nonce, self::CLASSIC_NONCE ) ) {
+				update_user_meta( $uid, self::CLASSIC, 1 );
+			}
 		} elseif ( isset( $_GET['page'] ) && Yalla_Admin::SLUG === $_GET['page'] && get_user_meta( $uid, self::CLASSIC, true ) ) {
 			delete_user_meta( $uid, self::CLASSIC );
 		}
