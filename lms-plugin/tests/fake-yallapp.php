@@ -12,10 +12,10 @@ add_filter( 'pre_http_request', function ( $pre, $args, $url ) {
 	if ( false !== strpos( $url, 'yallapp.com.tr/api/v1/plugin/yalla-lms/info' ) ) {
 		update_option( 'yalla_test_last_update_url', $url );
 		parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $q );
-		if ( empty( $q['license_key'] ) || version_compare( $q['version'] ?? '0', '1.3.2', '>=' ) ) {
+		if ( empty( $q['license_key'] ) || version_compare( $q['version'] ?? '0', '1.3.3', '>=' ) ) {
 			return $json( 204, null );
 		}
-		return $json( 200, array( 'version' => '1.3.2', 'download_url' => 'https://yallapp.com.tr/dl/yalla-lms-1.3.2.zip?sig=test', 'requires' => '6.0', 'requires_php' => '7.4', 'tested' => '6.8', 'changelog_html' => '<p>Exam builder.</p>' ) );
+		return $json( 200, array( 'version' => '1.3.3', 'download_url' => 'https://yallapp.com.tr/dl/yalla-lms-1.3.3.zip?sig=test', 'requires' => '6.0', 'requires_php' => '7.4', 'tested' => '6.8', 'changelog_html' => '<p>Exam builder.</p>' ) );
 	}
 	if ( false !== strpos( $url, 'yallapp.com.tr/api/v1/licenses/' ) ) {
 		$key = $body['license_key'] ?? '';

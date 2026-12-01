@@ -1,5 +1,10 @@
 # Yalla LMS changelog
 
+## 1.3.3
+
+- Fixed for good: the dark screen in Yalla Admin settings. The Yalla Admin frame is no longer scrolled by the browser when an option is clicked, whatever version of the style file a server or browser cache still serves. The fix for hidden inputs is also printed in the page itself.
+- Checked: every option on all 22 settings tabs was clicked and typed in at desktop and phone width (1,438 actions, no issues). The main tabs were also checked in Arabic with Elementor active, and on a site updated from 1.3.0 with the zip.
+
 ## 1.3.2
 
 - Fixed: in Yalla Admin settings, clicking a choice made of chips or segments (for example Settings › Course › Preferred Video Source) could scroll the screen to an empty dark area. The cause was that the hidden inputs sat outside their labels. The same fix applies to the course builder, the exam builder, exam and course ratings.

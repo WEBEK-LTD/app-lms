@@ -154,6 +154,14 @@ final class Yalla_Admin {
 				),
 			)
 		);
+		/*
+		 * The Yalla Admin frame is a fixed, overflow:hidden layer: it must never scroll. A browser still scrolls
+		 * it when it focuses a control placed outside the visible area, which shows an empty dark screen. These
+		 * two lines are printed in the page itself, so they apply even where a server or browser cache still
+		 * serves an older admin.css or admin.js.
+		 */
+		wp_add_inline_style( 'yalla-admin', '.yl-seg label,.yl-chips label,.yb-rad,.ye-chip{position:relative}.yl-root .yl-seg input,.yl-root .yl-chips input,.yl-root .yb-rad input,.yl-root .ye-chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}' );
+		wp_add_inline_script( 'yalla-admin', '(function(){var r=document.querySelector(".yl-root");if(!r)return;function k(){if(r.scrollTop||r.scrollLeft){r.scrollTop=0;r.scrollLeft=0;}}r.addEventListener("scroll",k);r.addEventListener("focusin",function(){setTimeout(k,0);});k();})();', 'before' );
 		// Settings: image fields pick from the media library.
 		if ( isset( $_GET['view'] ) && 'settings' === $_GET['view'] && current_user_can( 'upload_files' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 			wp_enqueue_media();
