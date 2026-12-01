@@ -1,5 +1,17 @@
 # Yalla LMS changelog
 
+## 1.3.2
+
+- Fixed: in Yalla Admin settings, clicking a choice made of chips or segments (for example Settings › Course › Preferred Video Source) could scroll the screen to an empty dark area. The cause was that the hidden inputs sat outside their labels. The same fix applies to the course builder, the exam builder, exam and course ratings.
+- New: Settings › Login & Registration › **Sign-in Page Look**:
+  - an image from the media library;
+  - layout: image beside the form, image behind the form, or the form alone;
+  - which side the image sits on, and how dark the layer over the image is (a solid layer, no gradient);
+  - the headline and the text under it;
+  - the image on phones;
+  - light, dark or the design colours.
+- Checked: every option on all 22 settings tabs was clicked and saved at desktop and phone width (577 actions, no issues).
+
 ## 1.3.1
 
 Owner's decisions:

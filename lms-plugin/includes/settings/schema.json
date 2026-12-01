@@ -3444,6 +3444,95 @@
     ]
    },
    {
+    "title": "Sign-in Page Look",
+    "desc": "How the sign-in and registration page looks. Colours and fonts follow Settings › Design.",
+    "fields": [
+     {
+      "type": "image",
+      "label": "Sign-in Page Image",
+      "desc": "Shown beside the form, or behind it. Empty uses the sign-in page's featured image, then a plain panel in your brand colour.",
+      "origin": "N",
+      "key": "login.page_image",
+      "default": 0
+     },
+     {
+      "type": "seg",
+      "label": "Layout",
+      "desc": "Image beside the form, the image filling the page behind the form, or the form alone.",
+      "origin": "N",
+      "key": "login.page_layout",
+      "default": "Image beside the form",
+      "options": [
+       "Image beside the form",
+       "Image behind the form",
+       "Form only"
+      ]
+     },
+     {
+      "type": "seg",
+      "label": "Image Side",
+      "desc": "Where the image sits when it is beside the form. Start is the right in Arabic and the left in English.",
+      "origin": "N",
+      "key": "login.page_image_side",
+      "default": "Start",
+      "options": [
+       "Start",
+       "End"
+      ]
+     },
+     {
+      "type": "seg",
+      "label": "Image Darkening",
+      "desc": "A plain dark layer over the image so the text on it stays readable.",
+      "origin": "N",
+      "key": "login.page_image_shade",
+      "default": "Medium",
+      "options": [
+       "Light",
+       "Medium",
+       "Strong"
+      ]
+     },
+     {
+      "type": "text",
+      "label": "Headline",
+      "desc": "The large line over the image. Empty: “Pick up exactly where you stopped.” in the visitor's language.",
+      "origin": "N",
+      "key": "login.page_headline",
+      "default": ""
+     },
+     {
+      "type": "textarea",
+      "label": "Text Under the Headline",
+      "desc": "Empty uses the site's tagline (Settings › General).",
+      "origin": "N",
+      "key": "login.page_subtitle",
+      "default": ""
+     },
+     {
+      "type": "toggle",
+      "label": "Show the Image on Phones",
+      "desc": "A short banner with the image and your logo above the form. Off: phones show the logo and the form only.",
+      "origin": "N",
+      "key": "login.page_image_on_phones",
+      "default": true
+     },
+     {
+      "type": "seg",
+      "label": "Sign-in Page Colours",
+      "desc": "Follow Settings › Design › Default Theme, or always light or always dark.",
+      "origin": "N",
+      "key": "login.page_theme",
+      "default": "Follow the design settings",
+      "options": [
+       "Follow the design settings",
+       "Light",
+       "Dark"
+      ]
+     }
+    ]
+   },
+   {
     "title": "Sign-in methods",
     "desc": "Students pick Email or Phone, then Password or Code. Turn off any combination you don’t want.",
     "fields": [

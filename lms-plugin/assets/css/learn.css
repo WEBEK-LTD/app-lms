@@ -246,7 +246,7 @@ html[data-yl-theme=light] .yl-chipx.ok{color:#15803d}html[data-yl-theme=light] .
 .yl-rmsg{font-size:14px;color:var(--c-mut)}
 .yl-cbtn.sm{height:42px;width:auto;padding:0 18px;font-size:15px}
 .yl-rpick{display:inline-flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
-.yl-rpick input{position:absolute;opacity:0;pointer-events:none}
+.yl-rpick{position:relative}.yl-rpick input{position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
 .yl-rpick label{font-size:28px;line-height:1;color:color-mix(in srgb,currentColor 20%,transparent);cursor:pointer}
 .yl-rpick input:checked~label,.yl-rpick label:hover,.yl-rpick label:hover~label{color:var(--yl-accent,#f5b301)}
 .yl-rpick input:focus-visible+label{outline:2px solid var(--c-brand);outline-offset:2px;border-radius:4px}

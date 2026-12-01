@@ -350,7 +350,7 @@ html[dir=rtl] .yx-avg-row i::before{inset:0 0 0 auto}
 .yx-rate-form{display:grid;gap:12px;max-width:560px}
 .yx-stars{display:flex;gap:4px}
 .yx-stars label{cursor:pointer;color:var(--mut);display:inline-flex}
-.yx-stars input{position:absolute;opacity:0;width:1px;height:1px}
+.yx-stars label{position:relative}.yx-stars input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0}
 .yx-stars .on{display:none}
 .yx-stars label:has(~ label input:checked) .on,.yx-stars label:has(input:checked) .on{display:inline}
 .yx-stars label:has(~ label input:checked) .off,.yx-stars label:has(input:checked) .off{display:none}
