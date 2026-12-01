@@ -303,6 +303,51 @@ paths:
         '204': { description: 'Up to date, or no active Yalla LMS' }
         '400': { $ref: '#/components/responses/BadRequest' }
 
+  /plugin/yalla-lms/template-photos/{slug}.zip:
+    get:
+      tags: [Updates]
+      operationId: getYallaLmsTemplatePhotos
+      summary: Download a Yalla LMS starter template's photos
+      description: |
+        The photos of one Yalla LMS starter template, as one zip built by
+        lms-plugin/bin/build-template-photos.sh. Only for a site with an active
+        Yalla LMS licence, checked as /plugin/yalla-lms/info checks it. The
+        plugin checks the zip against the sha256 it ships
+        (includes/demo/templates/photos-manifest.php); the same hash is in the
+        `x-content-sha256` header.
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string, pattern: '^[a-z0-9-]{1,40}$', example: business }
+        - name: license_key
+          in: query
+          required: true
+          description: The app's Yalla LMS code.
+          schema: { type: string, example: YLMS-7K2D-9QWE-4MNB }
+        - name: site_url
+          in: query
+          required: true
+          schema: { type: string, format: uri }
+        - name: version
+          in: query
+          required: false
+          schema: { type: string, example: 1.3.0 }
+      responses:
+        '200':
+          description: The template's photos and their CREDITS.md
+          content:
+            application/zip:
+              schema: { type: string, format: binary }
+        '204': { description: Rate-limited; try again later }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403':
+          description: The site has no active Yalla LMS licence
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
   /apps/layout:
     post:
       tags: [Layout]

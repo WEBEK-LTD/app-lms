@@ -707,3 +707,26 @@ export async function yallaLmsUpdate(
     },
   };
 }
+
+/**
+ * Whether a site may download Yalla LMS's starter-template photos
+ * (GET /plugin/yalla-lms/template-photos/{slug}.zip): its Yalla LMS code and
+ * site, checked as /plugin/yalla-lms/info checks them. 200 with no body when
+ * the licence is active; 400 without a YLMS- code and site; 403 otherwise.
+ */
+export async function yallaLmsTemplatePhotosAccess(store: DataStore, params: URLSearchParams, now: Date): Promise<ApiResult<null>> {
+  const code = params.get("license_key") ?? "";
+  const siteUrlRaw = params.get("site_url") ?? "";
+  const licenseKey = licenseKeyOfYallaLmsCode(code);
+  const siteUrl = normalizeSiteUrl(siteUrlRaw);
+  if (!licenseKey || !siteUrl) {
+    return { status: 400, body: { code: "invalid_request", message: "license_key (a YLMS- code) and site_url are required." } };
+  }
+  const version = (params.get("version") ?? "").split("-")[0]!;
+  const site: SiteInfo = { product: YALLA_LMS_PRODUCT, licenseKey, siteUrl, siteUrlRaw, pluginVersion: parseVersion(version) ? version : "0.0.0", wpVersion: null, lms: null, store: null, bookings: null };
+  const answer = await yallaLmsLicense(store, site, now, "check");
+  if (answer.status !== 200 || answer.body.status !== "active") {
+    return { status: 403, body: { code: "license_not_for_site", message: "This site has no active Yalla LMS licence." } };
+  }
+  return { status: 200, body: null };
+}

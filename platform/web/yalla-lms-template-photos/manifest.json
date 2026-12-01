@@ -1,0 +1,7 @@
+[
+  { "slug": "business", "file": "yalla-lms-template-photos-business.zip", "sha256": "ea194769c55fdfcb92c420827c1e99779e21ed11dbb05e294719c8d7f9c8f288", "size": 2124459, "photos": 13 },
+  { "slug": "code", "file": "yalla-lms-template-photos-code.zip", "sha256": "977cc81c5524a6e15c5b492db48ec21c45568e6bac16644eb2f9ca3542e93f7b", "size": 2634203, "photos": 13 },
+  { "slug": "exams", "file": "yalla-lms-template-photos-exams.zip", "sha256": "a0d3a76467def7937a31b1dd74660df6c9771b0e06161ffaada6297c627cfc81", "size": 2465270, "photos": 13 },
+  { "slug": "languages", "file": "yalla-lms-template-photos-languages.zip", "sha256": "fdaf4eebe014f707761dc7606f209f6ee6ad6d3cd8610d060c56ee8c450f1f5a", "size": 2939369, "photos": 13 },
+  { "slug": "photo", "file": "yalla-lms-template-photos-photo.zip", "sha256": "4efa9eadf5d29f0fbcc5e5180febff95d0c3a0e7bf50b5bec8397cb919a95aa6", "size": 2528994, "photos": 13 }
+]

@@ -472,6 +472,19 @@ void main() {
       expect(e.message, 'Too many codes requested.');
     });
 
+    test('keeps a feature_disabled 403 from the LMS as it is', () {
+      // Yalla LMS 1.3.0 answers 403 feature_disabled for reads its site turned
+      // off (exams, certificates, Q&A); the app shows the site's message.
+      final e = ApiException.fromResponse(403, {
+        'code': 'feature_disabled',
+        'message': 'Exams are turned off on this site.',
+        'data': {'status': 403},
+      });
+      expect(e.code, 'feature_disabled');
+      expect(e.statusCode, 403);
+      expect(e.message, 'Exams are turned off on this site.');
+    });
+
     test('falls back when the body is not an Error', () {
       final e = ApiException.fromResponse(503, '<html>');
       expect(e.code, 'unavailable');
