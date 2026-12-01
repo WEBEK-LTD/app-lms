@@ -289,7 +289,7 @@ html[dir=rtl] .yl-brand-txt b,html[dir=rtl] .yl-brand-txt span{letter-spacing:0}
 /* Fixed header after scrolling */
 .yl-sticky .yl-hdr.is-fixed{position:fixed;top:8px;inset-inline:8px;width:auto;height:72px;margin:0;padding-inline:max(18px,calc((100vw - var(--wrap)) / 2 - 8px));background:var(--panel);border-radius:20px;box-shadow:0 20px 40px -20px rgba(0,0,0,.45);animation:yl-drop .28s var(--ease)}
 [data-yl-style=noir].yl-sticky .yl-hdr.is-fixed,[data-yl-style=noir] .yl-sticky .yl-hdr.is-fixed{inset-inline:40px;padding-inline:22px 10px;height:60px;top:12px;background:var(--nav-bg);border-radius:16px}
-.admin-bar.yl-sticky .yl-hdr.is-fixed{top:40px}
+.admin-bar.yl-sticky .yl-hdr.is-fixed{top:calc(var(--wp-admin--admin-bar--height,32px) + 8px)}
 @keyframes yl-drop{from{transform:translateY(-110%)}to{transform:none}}
 /* Drawer */
 .yl-drawer{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.5)}
@@ -305,7 +305,7 @@ html[dir=rtl] .yl-brand-txt b,html[dir=rtl] .yl-brand-txt span{letter-spacing:0}
 .yl-drawer .yl-act{color:var(--ink);border-color:var(--line)}
 .yl-drawer .yl-pop{inset-inline-start:0;inset-inline-end:auto}
 .yl-drawer .yl-search{max-width:none;height:50px}
-.admin-bar .yl-drawer{top:32px}
+.admin-bar .yl-drawer{top:var(--wp-admin--admin-bar--height,32px)}
 
 /* ------------------------------------------------------------- page heads */
 .yl-phead{padding:14px 0 60px;position:relative;z-index:1}

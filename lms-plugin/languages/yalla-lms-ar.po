@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla LMS 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yalla-lms\n"
-"POT-Creation-Date: 2026-12-01T21:48:49+00:00\n"
+"POT-Creation-Date: 2026-12-01T22:40:57+00:00\n"
 "PO-Revision-Date: 2026-12-01 05:48+0000\n"
 "Last-Translator: Yallapp\n"
 "Language-Team: Arabic\n"
@@ -43,7 +43,8 @@ msgstr ""
 msgid "Yallapp"
 msgstr "Yallapp"
 
-#: includes/admin/class-admin-bar.php:79
+#: includes/admin/class-admin-bar.php:224
+#: includes/admin/class-admin-bar.php:339
 #: includes/settings/schema-strings.php:661
 msgid "Yalla Admin"
 msgstr "Yalla Admin"
@@ -138,7 +139,7 @@ msgstr "لا تملك صلاحية تصدير التقارير."
 msgid "Report"
 msgstr "التقرير"
 
-#: includes/admin/class-reports.php:370 assets/js/course-builder.js:543
+#: includes/admin/class-reports.php:370 assets/js/course-builder.js:563
 msgid "Summary"
 msgstr "الملخص"
 
@@ -245,31 +246,32 @@ msgstr "المحاولات المصحّحة"
 msgid "Passed"
 msgstr "ناجح"
 
-#: includes/admin/class-seo-check.php:125
+#: includes/admin/class-seo-check.php:137 templates/admin/seo.php:255
 msgid "No description"
 msgstr "لا يوجد وصف"
 
-#: includes/admin/class-seo-check.php:126
+#: includes/admin/class-seo-check.php:138
 msgid "Description too short"
 msgstr "الوصف قصير جدًا"
 
-#: includes/admin/class-seo-check.php:127
+#: includes/admin/class-seo-check.php:139
 msgid "No featured image"
 msgstr "لا توجد صورة بارزة"
 
-#: includes/admin/class-seo-check.php:128
+#: includes/admin/class-seo-check.php:140
 msgid "Same title as another page"
 msgstr "العنوان نفسه مستخدم في صفحة أخرى"
 
-#: includes/admin/class-seo-check.php:129
+#: includes/admin/class-seo-check.php:141
 msgid "Hidden from search (noindex)"
 msgstr "مخفية عن محركات البحث (noindex)"
 
-#: includes/admin/class-wp-frame.php:253
+#: includes/admin/class-wp-frame.php:262
 msgid "Updates"
 msgstr "التحديثات"
 
 #: includes/admin/class-yalla-admin.php:150
+#: includes/seo/class-seo-admin.php:352
 msgid "Sent."
 msgstr "تم الإرسال."
 
@@ -293,58 +295,111 @@ msgstr "الصوت الافتراضي"
 msgid "No sound"
 msgstr "بدون صوت"
 
+#: includes/admin/class-yalla-admin.php:183
+#: includes/courses/class-learning.php:450
+msgid "Working…"
+msgstr "جارٍ التنفيذ…"
+
+#. translators: 1: done, 2: total
+#. translators: 1: done 2: total
+#. translators: 1: number 2: total
+#: includes/admin/class-yalla-admin.php:185 templates/admin/gradebook.php:74
+#: templates/admin/gradebook.php:75 templates/exam/page.php:130
+#, php-format
+msgid "%1$d of %2$d"
+msgstr "%1$d من %2$d"
+
+#: includes/admin/class-yalla-admin.php:186
+msgid "Done."
+msgstr "تم."
+
+#: includes/admin/class-yalla-admin.php:187
+msgid "The scan stopped: the site did not answer. Try again."
+msgstr "توقف الفحص: الموقع لم يستجب. حاول مرة أخرى."
+
+#: includes/admin/class-yalla-admin.php:188
+msgid "Nothing was missing."
+msgstr "لم يكن هناك شيء ناقص."
+
 #: includes/admin/class-yalla-admin.php:189
-#: includes/admin/class-yalla-admin.php:370
+msgid "title"
+msgstr "العنوان"
+
+#: includes/admin/class-yalla-admin.php:190
+msgid "description"
+msgstr "الوصف"
+
+#: includes/admin/class-yalla-admin.php:191
+msgid "keywords"
+msgstr "الكلمات المفتاحية"
+
+#: includes/admin/class-yalla-admin.php:192
+msgid "alt text"
+msgstr "النص البديل"
+
+#: includes/admin/class-yalla-admin.php:193 templates/admin/courses.php:208
+#: templates/admin/exams.php:222 templates/admin/live.php:331
+#: templates/admin/memberships.php:225 assets/js/exam-builder.js:1228
+msgid "Edit"
+msgstr "تعديل"
+
+#: includes/admin/class-yalla-admin.php:194
+msgid "Choose at least one thing to fill in."
+msgstr "اختر عنصرًا واحدًا على الأقل لتعبئته."
+
+#: includes/admin/class-yalla-admin.php:217
+#: includes/admin/class-yalla-admin.php:399
 msgid "Yalla LMS is active on this site."
 msgstr "Yalla LMS مفعّل على هذا الموقع."
 
-#: includes/admin/class-yalla-admin.php:213
+#: includes/admin/class-yalla-admin.php:241
 msgid "You do not have access to Yalla Admin."
 msgstr "ليس لديك صلاحية الدخول إلى Yalla Admin."
 
-#: includes/admin/class-yalla-admin.php:268
+#: includes/admin/class-yalla-admin.php:296
 #: includes/courses/class-dashboard.php:69 includes/demo/class-demo.php:412
 #: includes/settings/schema-strings.php:781 templates/admin/dashboard.php:37
 #: templates/dashboard/page.php:34
 msgid "Dashboard"
 msgstr "لوحة التحكم"
 
-#: includes/admin/class-yalla-admin.php:268 templates/admin/dashboard.php:181
+#: includes/admin/class-yalla-admin.php:296 templates/admin/dashboard.php:181
 #: templates/admin/exam-results.php:55 templates/admin/reports.php:67
 msgid "Reports"
 msgstr "التقارير"
 
 #. translators: %s: number
-#: includes/admin/class-yalla-admin.php:269
+#: includes/admin/class-yalla-admin.php:297
 #: includes/courses/class-post-types.php:114
 #: includes/integrations/compat/class-yallalms-elementor-courses.php:34
-#: includes/settings/schema-strings.php:783 templates/admin/courses.php:87
-#: templates/admin/instructors.php:95 templates/admin/instructors.php:108
-#: templates/admin/instructors.php:215 templates/admin/memberships.php:145
+#: includes/seo/class-robots.php:138 includes/settings/schema-strings.php:783
+#: templates/admin/courses.php:87 templates/admin/instructors.php:95
+#: templates/admin/instructors.php:108 templates/admin/instructors.php:215
+#: templates/admin/memberships.php:145 templates/admin/seo.php:555
 #: templates/course/archive.php:35 templates/dashboard/page.php:106
 #: assets/js/blocks.js:18
 msgid "Courses"
 msgstr "الكورسات"
 
 #. translators: %s: number
-#: includes/admin/class-yalla-admin.php:269 includes/exams/class-exam.php:26
+#: includes/admin/class-yalla-admin.php:297 includes/exams/class-exam.php:26
 #: includes/settings/schema-strings.php:147
 #: templates/admin/exam-results.php:206 templates/admin/exams.php:120
 #: templates/admin/gradebook.php:66
 msgid "Exams"
 msgstr "الامتحانات"
 
-#: includes/admin/class-yalla-admin.php:269
+#: includes/admin/class-yalla-admin.php:297
 msgid "Question Bank"
 msgstr "بنك الأسئلة"
 
-#: includes/admin/class-yalla-admin.php:269
+#: includes/admin/class-yalla-admin.php:297
 msgid "Exam Results"
 msgstr "نتائج الامتحانات"
 
 #. translators: 1: done 2: total
 #. translators: %d: count
-#: includes/admin/class-yalla-admin.php:269
+#: includes/admin/class-yalla-admin.php:297
 #: includes/courses/class-certificates.php:370
 #: includes/courses/class-post-types.php:165
 #: includes/settings/schema-strings.php:505 templates/admin/assignments.php:41
@@ -354,17 +409,17 @@ msgid "Assignments"
 msgstr "الواجبات"
 
 #. translators: 1: exams weight 2: assignments weight
-#: includes/admin/class-yalla-admin.php:269
+#: includes/admin/class-yalla-admin.php:297
 #: includes/settings/schema-strings.php:522 templates/admin/gradebook.php:40
 msgid "Gradebook"
 msgstr "سجل الدرجات"
 
-#: includes/admin/class-yalla-admin.php:269 templates/admin/live.php:297
+#: includes/admin/class-yalla-admin.php:297 templates/admin/live.php:297
 msgid "Live Classes"
 msgstr "الحصص المباشرة"
 
 #. translators: %s: number
-#: includes/admin/class-yalla-admin.php:269
+#: includes/admin/class-yalla-admin.php:297
 #: includes/settings/schema-strings.php:947
 #: templates/admin/certificates.php:33 templates/admin/certificates.php:42
 #: templates/certificate/page.php:88 templates/dashboard/certificates.php:16
@@ -375,26 +430,27 @@ msgstr "الشهادات"
 
 #. translators: 1: published 2: all
 #. translators: %s: number
-#: includes/admin/class-yalla-admin.php:270 templates/admin/courses.php:148
+#: includes/admin/class-yalla-admin.php:298 templates/admin/courses.php:148
 #: templates/admin/instructors.php:96 templates/admin/instructors.php:215
 #: templates/admin/students.php:78 templates/admin/students.php:203
 msgid "Students"
 msgstr "الطلاب"
 
 #. translators: %s: number
-#: includes/admin/class-yalla-admin.php:270
-#: includes/courses/class-profiles.php:473 templates/admin/instructors.php:63
-#: templates/admin/instructors.php:171 templates/admin/instructors.php:193
+#: includes/admin/class-yalla-admin.php:298
+#: includes/courses/class-profiles.php:473 includes/seo/class-sitemap.php:509
+#: templates/admin/instructors.php:63 templates/admin/instructors.php:171
+#: templates/admin/instructors.php:193 templates/admin/seo.php:500
 msgid "Instructors"
 msgstr "المدرّسون"
 
-#: includes/admin/class-yalla-admin.php:270
+#: includes/admin/class-yalla-admin.php:298
 #: includes/settings/schema-strings.php:353 templates/learn/page.php:174
 #: assets/js/course-builder.js:183
 msgid "Q&A"
 msgstr "الأسئلة والأجوبة"
 
-#: includes/admin/class-yalla-admin.php:270
+#: includes/admin/class-yalla-admin.php:298
 #: includes/courses/class-community.php:39
 #: includes/settings/schema-strings.php:367
 #: templates/admin/announcements.php:28 templates/course/single.php:323
@@ -402,85 +458,90 @@ msgstr "الأسئلة والأجوبة"
 msgid "Announcements"
 msgstr "الإعلانات"
 
-#: includes/admin/class-yalla-admin.php:271
+#: includes/admin/class-yalla-admin.php:299
 #: includes/payments/class-marketplace.php:877
 #: includes/settings/schema-strings.php:1029
 msgid "Orders"
 msgstr "الطلبات"
 
-#: includes/admin/class-yalla-admin.php:271
+#: includes/admin/class-yalla-admin.php:299
 msgid "Products & Bundles"
 msgstr "المنتجات والباقات"
 
-#: includes/admin/class-yalla-admin.php:271
+#: includes/admin/class-yalla-admin.php:299
 msgid "Coupons"
 msgstr "الكوبونات"
 
-#: includes/admin/class-yalla-admin.php:272
+#: includes/admin/class-yalla-admin.php:300
 msgid "Pages & Blog"
 msgstr "الصفحات والمدونة"
 
-#: includes/admin/class-yalla-admin.php:272 assets/js/cert-builder.js:282
+#: includes/admin/class-yalla-admin.php:300 assets/js/cert-builder.js:282
 msgid "Media"
 msgstr "الوسائط"
 
-#: includes/admin/class-yalla-admin.php:272
+#: includes/admin/class-yalla-admin.php:300
 #: includes/settings/schema-strings.php:705 assets/js/exam-builder.js:844
 msgid "Theme"
 msgstr "القالب"
 
-#: includes/admin/class-yalla-admin.php:272
+#: includes/admin/class-yalla-admin.php:300
 #: templates/admin/certificates.php:44
 msgid "Templates"
 msgstr "القوالب"
 
-#: includes/admin/class-yalla-admin.php:273
+#: includes/admin/class-yalla-admin.php:300 includes/seo/class-metabox.php:66
+#: includes/seo/class-metabox.php:347
+msgid "SEO"
+msgstr "SEO"
+
+#: includes/admin/class-yalla-admin.php:301
 #: includes/settings/schema-strings.php:137
 msgid "Content Protection"
 msgstr "حماية المحتوى"
 
-#: includes/admin/class-yalla-admin.php:273 templates/admin/dashboard.php:41
+#: includes/admin/class-yalla-admin.php:301 templates/admin/dashboard.php:41
 msgid "Login & OTP"
 msgstr "الدخول ورموز التحقق"
 
-#: includes/admin/class-yalla-admin.php:273
+#: includes/admin/class-yalla-admin.php:301
 msgid "Mobile App"
 msgstr "تطبيق الجوال"
 
-#: includes/admin/class-yalla-admin.php:273 templates/admin/demo.php:22
-#: templates/admin/settings.php:176 templates/dashboard/page.php:71
-#: templates/dashboard/page.php:110 templates/dashboard/settings.php:53
-#: assets/js/exam-builder.js:538
+#: includes/admin/class-yalla-admin.php:301 templates/admin/demo.php:22
+#: templates/admin/seo.php:37 templates/admin/settings.php:176
+#: templates/dashboard/page.php:71 templates/dashboard/page.php:110
+#: templates/dashboard/settings.php:53 assets/js/exam-builder.js:538
 msgid "Settings"
 msgstr "الإعدادات"
 
-#: includes/admin/class-yalla-admin.php:277
+#: includes/admin/class-yalla-admin.php:305
 #: includes/settings/schema-strings.php:258 templates/admin/memberships.php:42
 #: templates/admin/memberships.php:67
 msgid "Memberships"
 msgstr "العضويات"
 
-#: includes/admin/class-yalla-admin.php:279 templates/admin/withdrawals.php:47
+#: includes/admin/class-yalla-admin.php:307 templates/admin/withdrawals.php:47
 #: templates/admin/withdrawals.php:58
 msgid "Withdrawals"
 msgstr "طلبات السحب"
 
-#: includes/admin/class-yalla-admin.php:378
+#: includes/admin/class-yalla-admin.php:407
 msgid ""
 "The code was released. You can activate it on another site from your Yallapp"
 " dashboard."
 msgstr "تم تحرير الكود. يمكنك تفعيله على موقع آخر من لوحة تحكم Yallapp."
 
-#: includes/admin/class-yalla-admin.php:386
+#: includes/admin/class-yalla-admin.php:415
 msgid "Checked with Yallapp just now."
 msgstr "تم التحقق مع Yallapp الآن."
 
-#: includes/admin/class-yalla-admin.php:411
+#: includes/admin/class-yalla-admin.php:440
 msgid "Links now use post names, for example /courses/your-course/."
 msgstr "الروابط تستخدم الآن أسماء المقالات، مثل /courses/your-course/."
 
 #. translators: %d: number of WhatsApp numbers
-#: includes/admin/class-yalla-admin.php:427
+#: includes/admin/class-yalla-admin.php:456
 #, php-format
 msgid "%d WhatsApp number loaded from Waabek."
 msgid_plural "%d WhatsApp numbers loaded from Waabek."
@@ -491,8 +552,8 @@ msgstr[3] "تم تحميل %d أرقام WhatsApp من Waabek."
 msgstr[4] "تم تحميل %d رقمًا لـ WhatsApp من Waabek."
 msgstr[5] "تم تحميل %d رقم WhatsApp من Waabek."
 
-#: includes/admin/class-yalla-admin.php:438
-#: includes/admin/class-yalla-admin.php:454
+#: includes/admin/class-yalla-admin.php:467
+#: includes/admin/class-yalla-admin.php:483
 msgid ""
 "Your Yallapp plan has ended, so settings are read-only. Renew it from your "
 "Yallapp dashboard."
@@ -500,69 +561,70 @@ msgstr ""
 "انتهى اشتراكك في Yallapp، لذا أصبحت الإعدادات للعرض فقط. جدّده من لوحة تحكم "
 "Yallapp."
 
-#: includes/admin/class-yalla-admin.php:442
+#: includes/admin/class-yalla-admin.php:471
 msgid "Settings saved."
 msgstr "تم حفظ الإعدادات."
 
-#: includes/admin/class-yalla-admin.php:457
+#: includes/admin/class-yalla-admin.php:486
 msgid "This tab is back to its default settings."
 msgstr "عاد هذا التبويب إلى إعداداته الافتراضية."
 
-#: includes/admin/class-yalla-admin.php:469
+#: includes/admin/class-yalla-admin.php:498
 msgid "That device was signed out."
 msgstr "تم تسجيل خروج ذلك الجهاز."
 
-#: includes/admin/class-yalla-admin.php:469
+#: includes/admin/class-yalla-admin.php:498
 msgid "That device was already signed out."
 msgstr "ذلك الجهاز مسجّل خروجه بالفعل."
 
-#: includes/admin/class-yalla-admin.php:480
+#: includes/admin/class-yalla-admin.php:509
 msgid "The student was signed out on every device."
 msgstr "تم تسجيل خروج الطالب من كل الأجهزة."
 
-#: includes/admin/class-yalla-admin.php:490
+#: includes/admin/class-yalla-admin.php:519
 msgid "You can’t grade this submission."
 msgstr "لا يمكنك تصحيح هذا التسليم."
 
-#: includes/admin/class-yalla-admin.php:493
+#: includes/admin/class-yalla-admin.php:522
 msgid "Graded: passed. The student was emailed."
 msgstr "تم التصحيح: ناجح. أُرسل بريد إلى الطالب."
 
-#: includes/admin/class-yalla-admin.php:493
+#: includes/admin/class-yalla-admin.php:522
 msgid "Graded: not passed yet. The student was emailed."
 msgstr "تم التصحيح: لم ينجح بعد. أُرسل بريد إلى الطالب."
 
-#: includes/admin/class-yalla-admin.php:501
+#: includes/admin/class-yalla-admin.php:530
 #: includes/courses/class-lesson-comments.php:302
 msgid "You can’t do this for that course."
 msgstr "لا يمكنك تنفيذ هذا الإجراء على ذلك الكورس."
 
-#: includes/admin/class-yalla-admin.php:510
+#: includes/admin/class-yalla-admin.php:539
 msgid "Answer posted. The student was emailed."
 msgstr "تم نشر الإجابة وإرسال بريد إلى الطالب."
 
-#: includes/admin/class-yalla-admin.php:527
+#: includes/admin/class-yalla-admin.php:556
 msgid "Review updated."
 msgstr "تم تحديث التقييم."
 
-#: includes/admin/class-yalla-admin.php:537
+#: includes/admin/class-yalla-admin.php:566
 msgid "Published and emailed to the students."
 msgstr "تم النشر وإرساله بالبريد إلى الطلاب."
 
-#: includes/admin/class-yalla-admin.php:537
+#: includes/admin/class-yalla-admin.php:566
 msgid "Published."
 msgstr "تم النشر."
 
-#: includes/admin/class-yalla-admin.php:549
+#: includes/admin/class-yalla-admin.php:578
 msgid "Announcement deleted."
 msgstr "تم حذف الإعلان."
 
-#: includes/admin/class-yalla-admin.php:556
+#: includes/admin/class-yalla-admin.php:585
 #: includes/courses/class-staff-preview.php:118
 #: includes/demo/class-demo.php:1632
 #: includes/payments/class-marketplace.php:576
 #: includes/payments/class-marketplace.php:644
 #: includes/payments/class-memberships.php:849
+#: includes/seo/class-seo-admin.php:71
 msgid "Only administrators can do this."
 msgstr "هذا الإجراء متاح للمديرين فقط."
 
@@ -656,7 +718,7 @@ msgstr "أضف رقم هاتف أو بريدًا إلكترونيًا أولًا
 
 #: includes/auth/class-account.php:352 includes/courses/class-profiles.php:588
 #: includes/integrations/class-settings-fields.php:46
-#: templates/dashboard/settings.php:47
+#: includes/seo/class-seo-admin.php:296 templates/dashboard/settings.php:47
 msgid "Saved."
 msgstr "تم الحفظ."
 
@@ -1068,7 +1130,7 @@ msgstr "الإصدار"
 #: includes/payments/class-marketplace.php:674
 #: templates/admin/exam-results.php:506 templates/admin/live.php:141
 #: templates/dashboard/earnings.php:149 templates/dashboard/earnings.php:173
-#: templates/dashboard/orders.php:24 assets/js/course-builder.js:664
+#: templates/dashboard/orders.php:24 assets/js/course-builder.js:684
 #: assets/js/exam-builder.js:950
 msgid "Date"
 msgstr "تاريخ"
@@ -2032,12 +2094,14 @@ msgid "%1$s · up to %2$d MB each · %3$d max"
 msgstr "%1$s · حتى %2$d ميجابايت للملف · %3$d كحد أقصى"
 
 #: includes/courses/class-assignments.php:344
-#: includes/courses/class-learning.php:455 templates/admin/settings.php:455
-#: templates/dashboard/wishlist.php:37 assets/js/cert-builder.js:94
-#: assets/js/course-builder.js:238 assets/js/course-builder.js:239
-#: assets/js/course-builder.js:246 assets/js/course-builder.js:410
-#: assets/js/course-builder.js:418 assets/js/exam-builder.js:832
-#: assets/js/exam-builder.js:948 assets/js/exam-builder.js:954
+#: includes/courses/class-learning.php:455 includes/seo/class-metabox.php:294
+#: templates/admin/seo.php:78 templates/admin/seo.php:614
+#: templates/admin/settings.php:455 templates/dashboard/wishlist.php:37
+#: assets/js/cert-builder.js:94 assets/js/course-builder.js:238
+#: assets/js/course-builder.js:239 assets/js/course-builder.js:246
+#: assets/js/course-builder.js:410 assets/js/course-builder.js:438
+#: assets/js/exam-builder.js:832 assets/js/exam-builder.js:948
+#: assets/js/exam-builder.js:954
 msgid "Remove"
 msgstr "إزالة"
 
@@ -2111,15 +2175,15 @@ msgstr "كورس بدون عنوان"
 msgid "Give the course a title."
 msgstr "أضف عنوانًا للكورس."
 
-#: includes/courses/class-builder-rest.php:239
+#: includes/courses/class-builder-rest.php:252
 msgid "Enter a password, or choose another visibility."
 msgstr "أدخل كلمة مرور، أو اختر خيار ظهور آخر."
 
-#: includes/courses/class-builder-rest.php:264
+#: includes/courses/class-builder-rest.php:277
 msgid "You can’t move this course to the trash."
 msgstr "لا يمكنك نقل هذا الكورس إلى سلة المهملات."
 
-#: includes/courses/class-builder-rest.php:276
+#: includes/courses/class-builder-rest.php:289
 msgid "Pick a date and time in the future."
 msgstr "اختر تاريخًا ووقتًا في المستقبل."
 
@@ -2127,39 +2191,39 @@ msgstr "اختر تاريخًا ووقتًا في المستقبل."
 #. translators: %s: title
 #. translators: %s: exam title
 #. translators: %s: question title
-#: includes/courses/class-builder-rest.php:362
-#: includes/courses/class-builder-rest.php:669
+#: includes/courses/class-builder-rest.php:375
+#: includes/courses/class-builder-rest.php:683
 #: includes/exams/class-exam-builder-rest.php:402
 #: includes/exams/class-questions.php:130
 #, php-format
 msgid "%s (copy)"
 msgstr "%s (نسخة)"
 
-#: includes/courses/class-builder-rest.php:520
+#: includes/courses/class-builder-rest.php:534
 msgid "You can’t add to this course."
 msgstr "لا يمكنك الإضافة إلى هذا الكورس."
 
-#: includes/courses/class-builder-rest.php:527
-#: includes/courses/class-builder-rest.php:573
+#: includes/courses/class-builder-rest.php:541
+#: includes/courses/class-builder-rest.php:587
 msgid "Give it a name."
 msgstr "أضف اسمًا."
 
-#: includes/courses/class-builder-rest.php:606
+#: includes/courses/class-builder-rest.php:620
 msgid "This video source is switched off in Settings › Course."
 msgstr "مصدر الفيديو هذا متوقف من الإعدادات › الكورس."
 
-#: includes/courses/class-builder-rest.php:656
+#: includes/courses/class-builder-rest.php:670
 #: includes/exams/class-exam-builder-rest.php:267
 #: assets/js/exam-builder.js:676 assets/js/exam-builder.js:1241
 #: assets/js/exam-builder.js:1301
 msgid "It couldn’t be copied."
 msgstr "تعذّر النسخ."
 
-#: includes/courses/class-builder-rest.php:773
+#: includes/courses/class-builder-rest.php:787
 msgid "Type a name."
 msgstr "اكتب اسمًا."
 
-#: includes/courses/class-builder-rest.php:776
+#: includes/courses/class-builder-rest.php:790
 msgid "Only admins can add categories."
 msgstr "إضافة التصنيفات متاحة للمديرين فقط."
 
@@ -2193,8 +2257,9 @@ msgid "Custom certificate"
 msgstr "شهادة مخصّصة"
 
 #: includes/courses/class-certificate-builder.php:237
-#: templates/admin/certificates.php:112 templates/certificate/page.php:124
-#: templates/course/single.php:225 templates/exam/page.php:328
+#: includes/seo/class-schema.php:379 templates/admin/certificates.php:112
+#: templates/certificate/page.php:124 templates/course/single.php:225
+#: templates/exam/page.php:328
 msgid "Certificate of completion"
 msgstr "شهادة إتمام"
 
@@ -2366,10 +2431,12 @@ msgstr "مستخدم محذوف"
 #. translators: %s: time span
 #. translators: %s: time, e.g. 5 mins
 #. translators: %s: time
+#. translators: %s: time, like "3 hours"
 #: includes/courses/class-community.php:213
 #: includes/notifications/class-store.php:130
 #: templates/admin/assignments.php:136 templates/admin/courses.php:203
-#: templates/admin/exams.php:220 templates/admin/students.php:39
+#: templates/admin/exams.php:220 templates/admin/seo.php:108
+#: templates/admin/students.php:39
 #, php-format
 msgid "%s ago"
 msgstr "منذ %s"
@@ -2733,10 +2800,6 @@ msgstr "تكتمل الواجبات عند تصحيحها."
 msgid "This course can’t be retaken."
 msgstr "لا يمكن إعادة هذا الكورس."
 
-#: includes/courses/class-learning.php:450
-msgid "Working…"
-msgstr "جارٍ التنفيذ…"
-
 #: includes/courses/class-learning.php:452 templates/learn/page.php:87
 msgid "Mark as complete"
 msgstr "تحديد كمكتمل"
@@ -3014,22 +3077,22 @@ msgstr "أنت تفتح الدروس كمدير، دون التسجيل في ا�
 msgid "Preview as a student again"
 msgstr "عاين كطالب مرة أخرى"
 
-#: includes/courses/class-video.php:116 assets/js/course-builder.js:533
+#: includes/courses/class-video.php:116 assets/js/course-builder.js:553
 msgid "Uploaded video"
 msgstr "فيديو مرفوع"
 
-#: includes/courses/class-video.php:120 assets/js/course-builder.js:533
+#: includes/courses/class-video.php:120 assets/js/course-builder.js:553
 msgid "External file"
 msgstr "ملف خارجي"
 
-#: includes/courses/class-video.php:121 assets/js/course-builder.js:477
-#: assets/js/course-builder.js:490 assets/js/course-builder.js:533
+#: includes/courses/class-video.php:121 assets/js/course-builder.js:497
+#: assets/js/course-builder.js:510 assets/js/course-builder.js:553
 msgid "Embed code"
 msgstr "كود التضمين"
 
 #: includes/courses/class-video.php:122
-#: includes/settings/schema-strings.php:129 assets/js/course-builder.js:477
-#: assets/js/course-builder.js:491 assets/js/course-builder.js:533
+#: includes/settings/schema-strings.php:129 assets/js/course-builder.js:497
+#: assets/js/course-builder.js:511 assets/js/course-builder.js:553
 #: assets/js/exam-builder.js:836
 msgid "Shortcode"
 msgstr "كود مختصر"
@@ -3099,7 +3162,7 @@ msgstr[5] "%d امتحان"
 #. translators: %d: number
 #. translators: %d: count
 #: includes/demo/class-demo.php:289 assets/js/course-builder.js:310
-#: assets/js/course-builder.js:599 assets/js/exam-builder.js:1215
+#: assets/js/course-builder.js:619 assets/js/exam-builder.js:1215
 #, php-format
 msgid "%d question"
 msgid_plural "%d questions"
@@ -3483,15 +3546,16 @@ msgstr[5] "طالب"
 #: includes/settings/schema-strings.php:152
 #: templates/account/delete-public.php:53
 #: templates/admin/exam-results-attempt.php:172
-#: templates/admin/instructors.php:184 templates/auth/card.php:68
-#: templates/certificate/page.php:176 templates/dashboard/settings.php:93
-#: templates/exam/page.php:695 assets/js/exam-builder.js:911
+#: templates/admin/instructors.php:184 templates/admin/seo.php:550
+#: templates/auth/card.php:68 templates/certificate/page.php:176
+#: templates/dashboard/settings.php:93 templates/exam/page.php:695
+#: assets/js/exam-builder.js:911
 msgid "Email"
 msgstr "البريد الإلكتروني"
 
 #: includes/exams/class-exam-admin.php:777
 #: includes/settings/schema-strings.php:153
-#: templates/admin/exam-results-attempt.php:175
+#: templates/admin/exam-results-attempt.php:175 templates/admin/seo.php:551
 #: templates/admin/students.php:240 templates/auth/card.php:69
 #: templates/exam/page.php:699 assets/js/exam-builder.js:912
 msgid "Phone"
@@ -3530,7 +3594,8 @@ msgstr "النسبة"
 
 #: includes/exams/class-exam-admin.php:781
 #: includes/settings/schema-strings.php:472
-#: templates/admin/exam-results-attempt.php:207
+#: templates/admin/exam-results-attempt.php:207 templates/admin/seo.php:28
+#: templates/admin/seo.php:305
 msgid "Keywords"
 msgstr "الكلمات المفتاحية"
 
@@ -3705,6 +3770,7 @@ msgid "Check answer"
 msgstr "تحقّق من الإجابة"
 
 #: includes/exams/class-exam-extras.php:38
+#: includes/seo/class-seo-admin.php:634
 #: includes/settings/schema-strings.php:368
 msgid "Review"
 msgstr "مراجعة"
@@ -3881,6 +3947,8 @@ msgid "Something else"
 msgstr "شيء آخر"
 
 #: includes/exams/class-question-reports.php:70
+#: includes/seo/class-seo-admin.php:684 templates/admin/seo.php:213
+#: templates/admin/seo.php:518
 msgid "Open"
 msgstr "مفتوح"
 
@@ -4126,7 +4194,7 @@ msgstr "كورس في Yalla LMS"
 #: includes/protection/class-protection.php:206
 #: includes/protection/class-protection.php:363 templates/admin/exam.php:67
 #: templates/admin/question-bank.php:24 templates/learn/page.php:240
-#: assets/js/course-builder.js:645 assets/js/course-builder.js:755
+#: assets/js/course-builder.js:665 assets/js/course-builder.js:775
 #: assets/js/exam-builder.js:658 assets/js/exam-builder.js:755
 #: assets/js/exam-builder.js:1181 assets/js/exam-builder.js:1256
 msgid "Loading…"
@@ -4496,9 +4564,10 @@ msgid "No courses yet."
 msgstr "لا توجد كورسات بعد."
 
 #: includes/integrations/compat/class-course-grid.php:74
-#: templates/admin/courses.php:192 templates/course/archive.php:90
-#: templates/course/archive.php:148 templates/course/single.php:173
-#: templates/dashboard/wishlist.php:36 assets/js/course-builder.js:201
+#: includes/seo/class-meta.php:298 templates/admin/courses.php:192
+#: templates/course/archive.php:90 templates/course/archive.php:148
+#: templates/course/single.php:173 templates/dashboard/wishlist.php:36
+#: assets/js/course-builder.js:201
 msgid "Free"
 msgstr "مجاني"
 
@@ -4589,7 +4658,7 @@ msgstr "أقصى عدد من الطلاب"
 #: includes/settings/schema-strings.php:551
 #: templates/admin/announcements.php:42 templates/admin/live.php:123
 #: assets/js/blocks.js:22 assets/js/course-builder.js:149
-#: assets/js/course-builder.js:662
+#: assets/js/course-builder.js:682
 msgid "Title"
 msgstr "العنوان"
 
@@ -4753,7 +4822,7 @@ msgstr "حصة مباشرة"
 msgid "Live class not found."
 msgstr "لم يُعثر على الحصة المباشرة."
 
-#: includes/live/class-live.php:236 assets/js/course-builder.js:737
+#: includes/live/class-live.php:236 assets/js/course-builder.js:757
 msgid "Give the live class a title."
 msgstr "أضف عنوانًا للحصة المباشرة."
 
@@ -5287,8 +5356,10 @@ msgid "Commission rate saved. It applies to sales from now on."
 msgstr "تم حفظ نسبة العمولة، وتُطبّق على المبيعات من الآن فصاعدًا."
 
 #: includes/payments/class-marketplace.php:674
-#: templates/admin/exam-results.php:475 assets/js/exam-builder.js:754
-#: assets/js/exam-builder.js:1179 assets/js/exam-builder.js:1222
+#: templates/admin/exam-results.php:475 templates/admin/seo.php:531
+#: templates/admin/seo.php:582 templates/admin/seo.php:607
+#: assets/js/exam-builder.js:754 assets/js/exam-builder.js:1179
+#: assets/js/exam-builder.js:1222
 msgid "Type"
 msgstr "النوع"
 
@@ -6025,7 +6096,7 @@ msgid "Volume"
 msgstr "مستوى الصوت"
 
 #: includes/protection/class-protection.php:227
-#: includes/settings/schema-strings.php:121 assets/js/course-builder.js:772
+#: includes/settings/schema-strings.php:121 assets/js/course-builder.js:792
 msgid "Video"
 msgstr "الفيديو"
 
@@ -6082,6 +6153,881 @@ msgstr "محمي"
 #, php-format
 msgid "ID %s"
 msgstr "الرقم %s"
+
+#: includes/seo/class-auto.php:766
+msgid "You are not allowed to do this."
+msgstr "غير مسموح لك بهذا الإجراء."
+
+#: includes/seo/class-auto.php:947
+msgid "Frequently asked questions"
+msgstr "الأسئلة الشائعة"
+
+#: includes/seo/class-auto.php:949 templates/admin/live.php:221
+msgid "At a glance"
+msgstr "نظرة سريعة"
+
+#: includes/seo/class-auto.php:949
+msgid "The key differences"
+msgstr "أهم الفروق"
+
+#: includes/seo/class-auto.php:949
+msgid "Which one is right for you"
+msgstr "أيّهما يناسبك"
+
+#: includes/seo/class-auto.php:952
+msgid "What you need before you start"
+msgstr "ما تحتاجه قبل أن تبدأ"
+
+#: includes/seo/class-auto.php:952 includes/seo/class-auto.php:955
+msgid "Step by step"
+msgstr "خطوة بخطوة"
+
+#: includes/seo/class-auto.php:952
+msgid "Tips from our instructors"
+msgstr "نصائح من مدرّسينا"
+
+#: includes/seo/class-auto.php:952 includes/seo/class-auto.php:955
+msgid "Common mistakes"
+msgstr "أخطاء شائعة"
+
+#: includes/seo/class-auto.php:955
+msgid "The short answer"
+msgstr "الإجابة المختصرة"
+
+#: includes/seo/class-auto.php:955
+msgid "Why it matters"
+msgstr "لماذا يهم ذلك"
+
+#: includes/seo/class-auto.php:959
+msgid "Who this course is for"
+msgstr "لمن هذا الكورس"
+
+#: includes/seo/class-auto.php:959 includes/seo/class-auto.php:967
+msgid "What you will learn"
+msgstr "ماذا ستتعلم"
+
+#: includes/seo/class-auto.php:959
+msgid "How the course works"
+msgstr "كيف يسير الكورس"
+
+#: includes/seo/class-auto.php:959
+msgid "Your instructor"
+msgstr "مدرّسك"
+
+#: includes/seo/class-auto.php:959
+msgid "Price and enrolment"
+msgstr "السعر والتسجيل"
+
+#: includes/seo/class-auto.php:961
+msgid "What the work involves"
+msgstr "طبيعة العمل"
+
+#: includes/seo/class-auto.php:961
+msgid "The skills you need"
+msgstr "المهارات التي تحتاجها"
+
+#: includes/seo/class-auto.php:961
+msgid "How to get started"
+msgstr "كيف تبدأ"
+
+#: includes/seo/class-auto.php:961
+msgid "How our courses help"
+msgstr "كيف تساعدك كورساتنا"
+
+#: includes/seo/class-auto.php:963
+msgid "Learning near you"
+msgstr "التعلّم بالقرب منك"
+
+#: includes/seo/class-auto.php:963
+msgid "Online or in person"
+msgstr "أونلاين أو حضوري"
+
+#: includes/seo/class-auto.php:963
+msgid "Dates and how to enrol"
+msgstr "المواعيد وطريقة التسجيل"
+
+#: includes/seo/class-auto.php:965
+msgid "About us"
+msgstr "من نحن"
+
+#: includes/seo/class-auto.php:965
+msgid "Our courses"
+msgstr "كورساتنا"
+
+#: includes/seo/class-auto.php:965
+msgid "Our instructors"
+msgstr "مدرّسونا"
+
+#: includes/seo/class-auto.php:965
+msgid "Contact us"
+msgstr "تواصل معنا"
+
+#: includes/seo/class-auto.php:967
+msgid "What it is"
+msgstr "ما هو"
+
+#: includes/seo/class-auto.php:967
+msgid "Who it is for"
+msgstr "لمن هو"
+
+#: includes/seo/class-auto.php:967
+msgid "How to start"
+msgstr "كيف تبدأ"
+
+#. translators: %s: search words
+#: includes/seo/class-head.php:97 includes/seo/class-schema.php:710
+#, php-format
+msgid "Search results for “%s”"
+msgstr "نتائج البحث عن «%s»"
+
+#: includes/seo/class-head.php:100
+msgid "Page not found"
+msgstr "الصفحة غير موجودة"
+
+#. translators: %d: number of addresses
+#: includes/seo/class-index-now.php:121
+#, php-format
+msgid "%d more addresses"
+msgstr "روابط أخرى: %d"
+
+#. translators: %d: number of addresses
+#: includes/seo/class-index-now.php:137
+#, php-format
+msgid "%d address"
+msgid_plural "%d addresses"
+msgstr[0] "%d رابط"
+msgstr[1] "رابط واحد"
+msgstr[2] "رابطان"
+msgstr[3] "%d روابط"
+msgstr[4] "%d رابطًا"
+msgstr[5] "%d رابط"
+
+#. translators: %d: page number
+#: includes/seo/class-meta.php:309
+#, php-format
+msgid "Page %d"
+msgstr "صفحة %d"
+
+#. translators: 1: characters, 2: low end, 3: high end
+#: includes/seo/class-metabox.php:94 assets/js/course-builder.js:425
+#: assets/js/course-builder.js:911
+#, php-format
+msgid "%1$d characters (best %2$d–%3$d)"
+msgstr "عدد الأحرف: %1$d (الأفضل %2$d–%3$d)"
+
+#: includes/seo/class-metabox.php:95 includes/seo/class-metabox.php:293
+#: templates/admin/seo.php:78 templates/admin/settings.php:455
+msgid "Choose image"
+msgstr "اختر صورة"
+
+#: includes/seo/class-metabox.php:96
+msgid "Use this image"
+msgstr "استخدم هذه الصورة"
+
+#: includes/seo/class-metabox.php:97
+msgid "Good"
+msgstr "جيد"
+
+#: includes/seo/class-metabox.php:98
+msgid "Can be better"
+msgstr "يمكن تحسينه"
+
+#: includes/seo/class-metabox.php:140
+msgid "The SEO title is 30 to 60 characters long."
+msgstr "طول عنوان SEO بين 30 و60 حرفًا."
+
+#: includes/seo/class-metabox.php:141
+msgid "The meta description is 120 to 160 characters long."
+msgstr "طول الوصف التعريفي (meta description) بين 120 و160 حرفًا."
+
+#: includes/seo/class-metabox.php:142
+msgid "A focus keyword is set."
+msgstr "تم تحديد الكلمة المفتاحية الرئيسية."
+
+#: includes/seo/class-metabox.php:143
+msgid "The focus keyword is in the SEO title."
+msgstr "الكلمة المفتاحية الرئيسية موجودة في عنوان SEO."
+
+#: includes/seo/class-metabox.php:144
+msgid "The focus keyword is in the meta description."
+msgstr "الكلمة المفتاحية الرئيسية موجودة في الوصف التعريفي."
+
+#: includes/seo/class-metabox.php:145
+msgid "The focus keyword is in the address."
+msgstr "الكلمة المفتاحية الرئيسية موجودة في رابط الصفحة."
+
+#: includes/seo/class-metabox.php:146
+msgid "The focus keyword is in the first paragraph."
+msgstr "الكلمة المفتاحية الرئيسية موجودة في الفقرة الأولى."
+
+#: includes/seo/class-metabox.php:147
+msgid "The text has at least 300 words."
+msgstr "يحتوي النص على 300 كلمة على الأقل."
+
+#: includes/seo/class-metabox.php:148
+msgid "Every image has alt text."
+msgstr "كل الصور لها نص بديل."
+
+#: includes/seo/class-metabox.php:149
+msgid "The text links to another page of the site."
+msgstr "يحتوي النص على رابط لصفحة أخرى في الموقع."
+
+#: includes/seo/class-metabox.php:150
+msgid "There is an image for sharing (featured or social image)."
+msgstr "توجد صورة للمشاركة (صورة بارزة أو صورة مشاركة)."
+
+#: includes/seo/class-metabox.php:180
+msgid "Filled by Auto SEO. Edit it and it becomes yours."
+msgstr "عبّأه SEO التلقائي. عدّله ليصبح من كتابتك."
+
+#: includes/seo/class-metabox.php:180 templates/admin/seo.php:610
+msgid "auto"
+msgstr "تلقائي"
+
+#: includes/seo/class-metabox.php:185 includes/seo/class-metabox.php:186
+#: assets/js/course-builder.js:427
+msgid "Google preview"
+msgstr "معاينة Google"
+
+#: includes/seo/class-metabox.php:191
+msgid "SEO score: checks passed"
+msgstr "درجة SEO: الفحوصات الناجحة"
+
+#: includes/seo/class-metabox.php:191
+msgid "SEO score"
+msgstr "درجة SEO"
+
+#: includes/seo/class-metabox.php:195 includes/seo/class-metabox.php:349
+#: assets/js/course-builder.js:428
+msgid "SEO title"
+msgstr "عنوان SEO"
+
+#: includes/seo/class-metabox.php:198
+msgid "Variables:"
+msgstr "المتغيرات:"
+
+#: includes/seo/class-metabox.php:201 includes/seo/class-metabox.php:353
+#: assets/js/course-builder.js:429
+msgid "Meta description"
+msgstr "الوصف التعريفي (meta description)"
+
+#: includes/seo/class-metabox.php:207 assets/js/course-builder.js:430
+msgid "Focus keyword"
+msgstr "الكلمة المفتاحية الرئيسية"
+
+#: includes/seo/class-metabox.php:211
+msgid "Also the focus keyword of:"
+msgstr "وهي أيضًا الكلمة المفتاحية الرئيسية لـ:"
+
+#: includes/seo/class-metabox.php:219
+msgid "Two pages chasing one phrase compete with each other."
+msgstr "صفحتان تستهدفان العبارة نفسها تتنافسان مع بعضهما."
+
+#: includes/seo/class-metabox.php:222
+msgid "The main phrase this page should rank for. One page per phrase."
+msgstr ""
+"العبارة الأساسية التي يجب أن تظهر بها هذه الصفحة في نتائج البحث. صفحة واحدة "
+"لكل عبارة."
+
+#: includes/seo/class-metabox.php:231 assets/js/course-builder.js:431
+msgid "Secondary keywords"
+msgstr "كلمات مفتاحية ثانوية"
+
+#: includes/seo/class-metabox.php:233 assets/js/course-builder.js:431
+msgid "Separated by commas."
+msgstr "مفصولة بفواصل."
+
+#. translators: 1: checks passed, 2: all checks
+#: includes/seo/class-metabox.php:240
+#, php-format
+msgid "Checklist: %1$d of %2$d"
+msgstr "قائمة الفحص: %1$d من %2$d"
+
+#: includes/seo/class-metabox.php:250
+msgid "Advanced and social"
+msgstr "إعدادات متقدمة ومواقع التواصل"
+
+#: includes/seo/class-metabox.php:253
+msgid "Canonical address"
+msgstr "الرابط الأساسي (canonical)"
+
+#: includes/seo/class-metabox.php:255
+msgid "Only when this text was first published at another address."
+msgstr "فقط إذا نُشر هذا النص أولًا على رابط آخر."
+
+#: includes/seo/class-metabox.php:258 includes/seo/class-metabox.php:358
+msgid "Hide from search engines (noindex)"
+msgstr "إخفاء عن محركات البحث (noindex)"
+
+#: includes/seo/class-metabox.php:259
+msgid "Also leaves it out of the sitemap."
+msgstr "ويستبعدها أيضًا من خريطة الموقع."
+
+#: includes/seo/class-metabox.php:261
+msgid "Article type"
+msgstr "نوع المقال"
+
+#: includes/seo/class-metabox.php:265
+msgid "Blog post (default)"
+msgstr "تدوينة (افتراضي)"
+
+#: includes/seo/class-metabox.php:266
+msgid "Article"
+msgstr "مقال"
+
+#: includes/seo/class-metabox.php:267
+msgid "News"
+msgstr "خبر"
+
+#: includes/seo/class-metabox.php:268
+msgid "How-to guide"
+msgstr "دليل إرشادي"
+
+#: includes/seo/class-metabox.php:269
+msgid "Technical article"
+msgstr "مقال تقني"
+
+#: includes/seo/class-metabox.php:281
+msgid "Social title"
+msgstr "عنوان المشاركة"
+
+#: includes/seo/class-metabox.php:285
+msgid "Social description"
+msgstr "وصف المشاركة"
+
+#: includes/seo/class-metabox.php:290
+msgid "Social image"
+msgstr "صورة المشاركة"
+
+#: includes/seo/class-metabox.php:295
+msgid "1200 × 630 pixels works everywhere. Empty: the featured image."
+msgstr ""
+"مقاس 1200 × 630 بكسل يناسب كل المنصات. إذا تُرك فارغًا: الصورة البارزة."
+
+#: includes/seo/class-metabox.php:357 templates/admin/seo.php:29
+#: templates/admin/seo.php:202 assets/js/course-builder.js:426
+msgid "Search engines"
+msgstr "محركات البحث"
+
+#: includes/seo/class-redirects.php:174
+msgid "This page is gone."
+msgstr "هذه الصفحة لم تعد موجودة."
+
+#: includes/seo/class-redirects.php:174
+msgid "Go to the home page"
+msgstr "اذهب إلى الصفحة الرئيسية"
+
+#: includes/seo/class-robots.php:139
+msgid "Learning paths"
+msgstr "المسارات التعليمية"
+
+#: includes/seo/class-robots.php:140 includes/settings/schema-strings.php:36
+#: templates/admin/seo.php:254 templates/notifications/list.php:54
+msgid "Pages"
+msgstr "الصفحات"
+
+#: includes/seo/class-robots.php:141
+msgid "Articles"
+msgstr "المقالات"
+
+#: includes/seo/class-robots.php:142 templates/admin/memberships.php:42
+#: templates/admin/side.php:37
+msgid "Store"
+msgstr "المتجر"
+
+#: includes/seo/class-robots.php:173
+msgid "Optional"
+msgstr "اختياري"
+
+#: includes/seo/class-robots.php:174 templates/admin/seo.php:125
+#: templates/admin/seo.php:210 templates/admin/seo.php:494
+msgid "Sitemap"
+msgstr "خريطة الموقع"
+
+#: includes/seo/class-schema.php:605
+msgid "Home"
+msgstr "الرئيسية"
+
+#. translators: %s: list of fields
+#: includes/seo/class-seo-admin.php:291
+#, php-format
+msgid "Saved. These were not valid and were left empty: %s."
+msgstr "تم الحفظ. هذه الحقول غير صالحة وتُركت فارغة: %s."
+
+#: includes/seo/class-seo-admin.php:332
+msgid "Fixed."
+msgstr "تم الإصلاح."
+
+#: includes/seo/class-seo-admin.php:343
+msgid "Nothing was sent: turn on IndexNow or add a Baidu token first."
+msgstr "لم يُرسل شيء: فعّل IndexNow أو أضف رمز Baidu أولًا."
+
+#: includes/seo/class-seo-admin.php:343
+msgid ""
+"Nothing was sent: the site asks search engines not to index it (Settings › "
+"Reading)."
+msgstr ""
+"لم يُرسل شيء: الموقع يطلب من محركات البحث عدم أرشفته (الإعدادات › القراءة)."
+
+#: includes/seo/class-seo-admin.php:374
+msgid "Add one or more addresses of this site, one per line."
+msgstr "أضف رابطًا أو أكثر من هذا الموقع، رابطًا في كل سطر."
+
+#: includes/seo/class-seo-admin.php:385
+msgid ""
+"A new key was made. Search engines check it the next time an address is "
+"sent."
+msgstr "تم إنشاء مفتاح جديد. ستتحقق منه محركات البحث عند إرسال الرابط التالي."
+
+#: includes/seo/class-seo-admin.php:393
+msgid "The log is empty."
+msgstr "السجل فارغ."
+
+#: includes/seo/class-seo-admin.php:407
+msgid "Fill in the old address and where it should go (or choose 410 Gone)."
+msgstr "أدخل الرابط القديم والوجهة الجديدة (أو اختر «410 حُذف نهائيًا»)."
+
+#: includes/seo/class-seo-admin.php:409
+msgid "Redirect added."
+msgstr "تمت إضافة التحويل."
+
+#: includes/seo/class-seo-admin.php:411
+msgid "Not added: an address cannot lead to itself."
+msgstr "لم تتم الإضافة: لا يمكن تحويل رابط إلى نفسه."
+
+#: includes/seo/class-seo-admin.php:420
+msgid "Redirect removed."
+msgstr "تمت إزالة التحويل."
+
+#: includes/seo/class-seo-admin.php:437
+msgid "Cleared."
+msgstr "تم المسح."
+
+#: includes/seo/class-seo-admin.php:447
+msgid "That keyword is not in the library."
+msgstr "هذه الكلمة المفتاحية غير موجودة في المكتبة."
+
+#. translators: %d: number of keywords
+#: includes/seo/class-seo-admin.php:468
+#, php-format
+msgid "%d keyword added to \"Courses and topics\"."
+msgid_plural "%d keywords added to \"Courses and topics\"."
+msgstr[0] "تمت إضافة %d كلمة مفتاحية إلى «الكورسات والموضوعات»."
+msgstr[1] "تمت إضافة كلمة مفتاحية واحدة إلى «الكورسات والموضوعات»."
+msgstr[2] "تمت إضافة كلمتين مفتاحيتين إلى «الكورسات والموضوعات»."
+msgstr[3] "تمت إضافة %d كلمات مفتاحية إلى «الكورسات والموضوعات»."
+msgstr[4] "تمت إضافة %d كلمة مفتاحية إلى «الكورسات والموضوعات»."
+msgstr[5] "تمت إضافة %d كلمة مفتاحية إلى «الكورسات والموضوعات»."
+
+#: includes/seo/class-seo-admin.php:470
+msgid "The library already has every course, path and category name."
+msgstr "المكتبة تحتوي بالفعل على أسماء كل الكورسات والمسارات والتصنيفات."
+
+#: includes/seo/class-seo-admin.php:531
+msgid "The XML sitemap is live"
+msgstr "خريطة الموقع XML تعمل"
+
+#: includes/seo/class-seo-admin.php:531
+msgid "The XML sitemap is off"
+msgstr "خريطة الموقع XML متوقفة"
+
+#. translators: 1: sitemap files, 2: addresses
+#: includes/seo/class-seo-admin.php:533
+#, php-format
+msgid "%1$d sitemap, %2$s addresses"
+msgid_plural "%1$d sitemaps, %2$s addresses"
+msgstr[0] "%1$d خريطة موقع، عدد الروابط: %2$s"
+msgstr[1] "خريطة موقع واحدة، عدد الروابط: %2$s"
+msgstr[2] "خريطتا موقع، عدد الروابط: %2$s"
+msgstr[3] "%1$d خرائط موقع، عدد الروابط: %2$s"
+msgstr[4] "%1$d خريطة موقع، عدد الروابط: %2$s"
+msgstr[5] "%1$d خريطة موقع، عدد الروابط: %2$s"
+
+#. translators: 1: sitemap files, 2: addresses
+#: includes/seo/class-seo-admin.php:533
+msgid "Search engines find new pages much more slowly without it."
+msgstr "بدونها تكتشف محركات البحث الصفحات الجديدة ببطء أكبر بكثير."
+
+#: includes/seo/class-seo-admin.php:535 includes/seo/class-seo-admin.php:578
+#: templates/admin/seo.php:130
+msgid "Turn on"
+msgstr "تفعيل"
+
+#: includes/seo/class-seo-admin.php:543
+msgid "The site asks search engines not to index it"
+msgstr "الموقع يطلب من محركات البحث عدم أرشفته"
+
+#: includes/seo/class-seo-admin.php:543
+msgid "robots.txt blocks every search engine"
+msgstr "robots.txt يحجب كل محركات البحث"
+
+#: includes/seo/class-seo-admin.php:543
+msgid "robots.txt lets search engines in"
+msgstr "robots.txt يسمح لمحركات البحث بالدخول"
+
+#: includes/seo/class-seo-admin.php:544
+msgid "Settings › Reading › \"Discourage search engines\" is on."
+msgstr ""
+"خيار الإعدادات › القراءة › «منع محركات البحث من أرشفة هذا الموقع» مفعّل."
+
+#: includes/seo/class-seo-admin.php:544
+msgid "The custom robots.txt has \"Disallow: /\" for every crawler."
+msgstr "ملف robots.txt المخصص يحتوي على «Disallow: /» لكل الزواحف."
+
+#: includes/seo/class-seo-admin.php:546
+msgid "Let them in"
+msgstr "السماح لها"
+
+#: includes/seo/class-seo-admin.php:546
+msgid "Let search engines index this site? Only do this on the live site."
+msgstr ""
+"هل تسمح لمحركات البحث بأرشفة هذا الموقع؟ افعل ذلك على الموقع الفعلي فقط."
+
+#: includes/seo/class-seo-admin.php:546
+msgid "Use automatic"
+msgstr "استخدام التلقائي"
+
+#. translators: %s: search engine names
+#: includes/seo/class-seo-admin.php:564
+msgid "Google, Bing and Yandex know the site is yours"
+msgstr "تعرف Google وBing وYandex أن الموقع ملكك"
+
+#. translators: %s: search engine names
+#: includes/seo/class-seo-admin.php:564
+#, php-format
+msgid "Not verified: %s"
+msgstr "لم يتم التحقق: %s"
+
+#: includes/seo/class-seo-admin.php:565
+msgid ""
+"Add the codes on the Search engines tab to see your pages in their tools."
+msgstr "أضف الأكواد في تبويب «محركات البحث» لترى صفحاتك في أدواتها."
+
+#: includes/seo/class-seo-admin.php:567
+msgid "Add codes"
+msgstr "إضافة الأكواد"
+
+#. translators: %d: number of addresses
+#: includes/seo/class-seo-admin.php:575
+#, php-format
+msgid "Instant indexing sent %d address this week"
+msgid_plural "Instant indexing sent %d addresses this week"
+msgstr[0] "أرسلت الأرشفة الفورية %d رابط هذا الأسبوع"
+msgstr[1] "أرسلت الأرشفة الفورية رابطًا واحدًا هذا الأسبوع"
+msgstr[2] "أرسلت الأرشفة الفورية رابطين هذا الأسبوع"
+msgstr[3] "أرسلت الأرشفة الفورية %d روابط هذا الأسبوع"
+msgstr[4] "أرسلت الأرشفة الفورية %d رابطًا هذا الأسبوع"
+msgstr[5] "أرسلت الأرشفة الفورية %d رابط هذا الأسبوع"
+
+#. translators: %d: number of addresses
+#: includes/seo/class-seo-admin.php:575
+msgid "Instant indexing (IndexNow) is off"
+msgstr "الأرشفة الفورية (IndexNow) متوقفة"
+
+#: includes/seo/class-seo-admin.php:576
+msgid ""
+"With it, Bing, Yandex, Yahoo and DuckDuckGo learn about new pages in "
+"minutes."
+msgstr ""
+"بتفعيلها تعرف Bing وYandex وYahoo وDuckDuckGo بالصفحات الجديدة خلال دقائق."
+
+#: includes/seo/class-seo-admin.php:585
+msgid "The home page has a title and a description"
+msgstr "للصفحة الرئيسية عنوان ووصف"
+
+#: includes/seo/class-seo-admin.php:585
+msgid "The home page has no description"
+msgstr "الصفحة الرئيسية بلا وصف"
+
+#: includes/seo/class-seo-admin.php:586
+msgid "Search results show it under your site name."
+msgstr "تعرضه نتائج البحث تحت اسم موقعك."
+
+#: includes/seo/class-seo-admin.php:588
+msgid "Write it"
+msgstr "اكتبه"
+
+#. translators: %d: number of pages
+#: includes/seo/class-seo-admin.php:594
+msgid "Every page has a meta description"
+msgstr "كل الصفحات لها وصف تعريفي (meta description)"
+
+#. translators: %d: number of pages
+#: includes/seo/class-seo-admin.php:594
+#, php-format
+msgid "%d page has no meta description"
+msgid_plural "%d pages have no meta description"
+msgstr[0] "%d صفحة بلا وصف تعريفي (meta description)"
+msgstr[1] "صفحة واحدة بلا وصف تعريفي (meta description)"
+msgstr[2] "صفحتان بلا وصف تعريفي (meta description)"
+msgstr[3] "%d صفحات بلا وصف تعريفي (meta description)"
+msgstr[4] "%d صفحة بلا وصف تعريفي (meta description)"
+msgstr[5] "%d صفحة بلا وصف تعريفي (meta description)"
+
+#: includes/seo/class-seo-admin.php:595
+msgid "Auto SEO writes one from the text."
+msgstr "يكتب SEO التلقائي وصفًا من النص."
+
+#: includes/seo/class-seo-admin.php:597 includes/seo/class-seo-admin.php:606
+#: includes/seo/class-seo-admin.php:615 includes/seo/class-seo-admin.php:625
+msgid "Fill in"
+msgstr "تعبئة"
+
+#. translators: %d: number of pages
+#: includes/seo/class-seo-admin.php:603
+msgid "Every page has an SEO title"
+msgstr "كل الصفحات لها عنوان SEO"
+
+#. translators: %d: number of pages
+#: includes/seo/class-seo-admin.php:603
+#, php-format
+msgid "%d page uses only its type's title template"
+msgid_plural "%d pages use only their type's title template"
+msgstr[0] "%d صفحة تعتمد فقط على قالب العنوان الخاص بنوعها"
+msgstr[1] "صفحة واحدة تعتمد فقط على قالب العنوان الخاص بنوعها"
+msgstr[2] "صفحتان تعتمدان فقط على قالب العنوان الخاص بنوعهما"
+msgstr[3] "%d صفحات تعتمد فقط على قالب العنوان الخاص بنوعها"
+msgstr[4] "%d صفحة تعتمد فقط على قالب العنوان الخاص بنوعها"
+msgstr[5] "%d صفحة تعتمد فقط على قالب العنوان الخاص بنوعها"
+
+#. translators: %d: number of pages
+#: includes/seo/class-seo-admin.php:612
+msgid "The keyword library is empty"
+msgstr "مكتبة الكلمات المفتاحية فارغة"
+
+#. translators: %d: number of pages
+#: includes/seo/class-seo-admin.php:612
+msgid "Every page targets a keyword"
+msgstr "كل الصفحات تستهدف كلمة مفتاحية"
+
+#. translators: %d: number of pages
+#: includes/seo/class-seo-admin.php:612
+#, php-format
+msgid "%d page has no focus keyword"
+msgid_plural "%d pages have no focus keyword"
+msgstr[0] "%d صفحة بلا كلمة مفتاحية رئيسية"
+msgstr[1] "صفحة واحدة بلا كلمة مفتاحية رئيسية"
+msgstr[2] "صفحتان بلا كلمة مفتاحية رئيسية"
+msgstr[3] "%d صفحات بلا كلمة مفتاحية رئيسية"
+msgstr[4] "%d صفحة بلا كلمة مفتاحية رئيسية"
+msgstr[5] "%d صفحة بلا كلمة مفتاحية رئيسية"
+
+#: includes/seo/class-seo-admin.php:613
+msgid ""
+"Add the phrases your students search for; Auto SEO matches them with your "
+"pages."
+msgstr "أضف العبارات التي يبحث عنها طلابك، وسيطابقها SEO التلقائي مع صفحاتك."
+
+#: includes/seo/class-seo-admin.php:615
+msgid "Add keywords"
+msgstr "إضافة كلمات مفتاحية"
+
+#. translators: %d: number of images
+#: includes/seo/class-seo-admin.php:622
+msgid "Every image has alt text"
+msgstr "كل الصور لها نص بديل"
+
+#. translators: %d: number of images
+#: includes/seo/class-seo-admin.php:622
+#, php-format
+msgid "%d image has no alt text"
+msgid_plural "%d images have no alt text"
+msgstr[0] "%d صورة بلا نص بديل"
+msgstr[1] "صورة واحدة بلا نص بديل"
+msgstr[2] "صورتان بلا نص بديل"
+msgstr[3] "%d صور بلا نص بديل"
+msgstr[4] "%d صورة بلا نص بديل"
+msgstr[5] "%d صورة بلا نص بديل"
+
+#: includes/seo/class-seo-admin.php:623
+msgid "Image search and screen readers rely on it."
+msgstr "يعتمد عليه البحث عن الصور وقارئات الشاشة."
+
+#. translators: %d: number of keywords
+#: includes/seo/class-seo-admin.php:631
+msgid "No two pages chase the same keyword"
+msgstr "لا توجد صفحتان تستهدفان الكلمة المفتاحية نفسها"
+
+#. translators: %d: number of keywords
+#: includes/seo/class-seo-admin.php:631
+#, php-format
+msgid "%d keyword is the focus of two or more pages"
+msgid_plural "%d keywords are the focus of two or more pages"
+msgstr[0] "%d كلمة مفتاحية رئيسية لصفحتين أو أكثر"
+msgstr[1] "كلمة مفتاحية واحدة رئيسية لصفحتين أو أكثر"
+msgstr[2] "كلمتان مفتاحيتان رئيسيتان لصفحتين أو أكثر"
+msgstr[3] "%d كلمات مفتاحية رئيسية لصفحتين أو أكثر"
+msgstr[4] "%d كلمة مفتاحية رئيسية لصفحتين أو أكثر"
+msgstr[5] "%d كلمة مفتاحية رئيسية لصفحتين أو أكثر"
+
+#: includes/seo/class-seo-admin.php:642
+msgid "logo"
+msgstr "الشعار"
+
+#: includes/seo/class-seo-admin.php:643
+msgid "email or phone"
+msgstr "البريد الإلكتروني أو الهاتف"
+
+#: includes/seo/class-seo-admin.php:644
+msgid "social profiles"
+msgstr "حسابات التواصل الاجتماعي"
+
+#: includes/seo/class-seo-admin.php:651
+msgid "The organisation's details are complete"
+msgstr "بيانات المؤسسة مكتملة"
+
+#: includes/seo/class-seo-admin.php:651
+msgid "The organisation's details are not complete"
+msgstr "بيانات المؤسسة غير مكتملة"
+
+#. translators: %s: missing details
+#: includes/seo/class-seo-admin.php:653
+#, php-format
+msgid "Missing: %s. Google shows them in its knowledge panel."
+msgstr "ينقص: %s. تعرضها Google في لوحة المعرفة."
+
+#: includes/seo/class-seo-admin.php:655
+msgid "Complete"
+msgstr "إكمال"
+
+#: includes/seo/class-seo-admin.php:660
+msgid "Media pages lead straight to the file"
+msgstr "صفحات الوسائط تحوّل مباشرة إلى الملف"
+
+#: includes/seo/class-seo-admin.php:660
+msgid "Thin media pages can be indexed"
+msgstr "صفحات الوسائط الفقيرة بالمحتوى قابلة للأرشفة"
+
+#: includes/seo/class-seo-admin.php:663
+msgid "Fix"
+msgstr "إصلاح"
+
+#. translators: %d: number of redirects
+#: includes/seo/class-seo-admin.php:671
+msgid "No redirect leads to another redirect"
+msgstr "لا يوجد تحويل يؤدي إلى تحويل آخر"
+
+#. translators: %d: number of redirects
+#: includes/seo/class-seo-admin.php:671
+#, php-format
+msgid "%d redirect leads to another redirect"
+msgid_plural "%d redirects lead to another redirect"
+msgstr[0] "%d تحويل يؤدي إلى تحويل آخر"
+msgstr[1] "تحويل واحد يؤدي إلى تحويل آخر"
+msgstr[2] "تحويلان يؤديان إلى تحويل آخر"
+msgstr[3] "%d تحويلات تؤدي إلى تحويل آخر"
+msgstr[4] "%d تحويلًا يؤدي إلى تحويل آخر"
+msgstr[5] "%d تحويل يؤدي إلى تحويل آخر"
+
+#: includes/seo/class-seo-admin.php:674
+msgid "Straighten"
+msgstr "اختصار"
+
+#. translators: %d: number of addresses
+#: includes/seo/class-seo-admin.php:681
+msgid "No missing pages asked for"
+msgstr "لم يطلب أحد صفحات غير موجودة"
+
+#. translators: %d: number of addresses
+#: includes/seo/class-seo-admin.php:681
+#, php-format
+msgid "%d missing address was asked for"
+msgid_plural "%d missing addresses were asked for"
+msgstr[0] "طُلب %d رابط غير موجود"
+msgstr[1] "طُلب رابط واحد غير موجود"
+msgstr[2] "طُلب رابطان غير موجودين"
+msgstr[3] "طُلبت %d روابط غير موجودة"
+msgstr[4] "طُلب %d رابطًا غير موجود"
+msgstr[5] "طُلب %d رابط غير موجود"
+
+#: includes/seo/class-seo-admin.php:682
+msgid "Redirect them to a page that works."
+msgstr "حوّلها إلى صفحة تعمل."
+
+#: includes/seo/class-seo-admin.php:690
+msgid "Visits are measured"
+msgstr "الزيارات تُقاس"
+
+#: includes/seo/class-seo-admin.php:690
+msgid "No analytics tag is set"
+msgstr "لم يُضبط أي كود تحليلات"
+
+#: includes/seo/class-seo-admin.php:691
+msgid "Add Google Analytics, Tag Manager, Yandex Metrica or Clarity."
+msgstr "أضف Google Analytics أو Tag Manager أو Yandex Metrica أو Clarity."
+
+#: includes/seo/class-seo-admin.php:693 templates/admin/seo.php:589
+#: templates/dashboard/settings.php:95 templates/dashboard/settings.php:112
+msgid "Add"
+msgstr "إضافة"
+
+#: includes/seo/class-seo-admin.php:728
+msgid "Verified, sitemap in robots.txt"
+msgstr "تم التحقق، وخريطة الموقع مذكورة في robots.txt"
+
+#: includes/seo/class-seo-admin.php:728 includes/seo/class-seo-admin.php:729
+#: includes/seo/class-seo-admin.php:732 includes/seo/class-seo-admin.php:733
+#: includes/seo/class-seo-admin.php:734 includes/seo/class-seo-admin.php:735
+msgid "Verified"
+msgstr "تم التحقق"
+
+#: includes/seo/class-seo-admin.php:728 includes/seo/class-seo-admin.php:729
+#: includes/seo/class-seo-admin.php:732 includes/seo/class-seo-admin.php:733
+#: includes/seo/class-seo-admin.php:734
+msgid "Verification code not set"
+msgstr "لم يُضبط كود التحقق"
+
+#: includes/seo/class-seo-admin.php:729 includes/seo/class-seo-admin.php:732
+msgid "Verified, instant indexing on"
+msgstr "تم التحقق، والأرشفة الفورية مفعّلة"
+
+#: includes/seo/class-seo-admin.php:730
+msgid "Uses Bing's index"
+msgstr "يستخدم فهرس Bing"
+
+#: includes/seo/class-seo-admin.php:731
+msgid "Uses Bing's index and IndexNow"
+msgstr "يستخدم فهرس Bing وIndexNow"
+
+#: includes/seo/class-seo-admin.php:733 includes/seo/class-seo-admin.php:734
+msgid "Reached through IndexNow"
+msgstr "يصله الإشعار عبر IndexNow"
+
+#: includes/seo/class-seo-admin.php:735
+msgid "Verified, link push on"
+msgstr "تم التحقق، وإرسال الروابط مفعّل"
+
+#: includes/seo/class-seo-admin.php:735
+msgid "Optional: for visitors in China"
+msgstr "اختياري: للزوار من الصين"
+
+#: includes/seo/class-seo.php:154
+msgid "Core: what you teach"
+msgstr "الأساس: ما تدرّسه"
+
+#: includes/seo/class-seo.php:155
+msgid "Courses and topics"
+msgstr "الكورسات والموضوعات"
+
+#: includes/seo/class-seo.php:156 templates/dashboard/page.php:64
+msgid "Student questions"
+msgstr "أسئلة الطلاب"
+
+#: includes/seo/class-seo.php:157
+msgid "Careers and outcomes"
+msgstr "المهن والنتائج"
+
+#: includes/seo/class-seo.php:158 templates/admin/seo.php:554
+msgid "Places"
+msgstr "الأماكن"
+
+#: includes/seo/class-seo.php:159
+msgid "Brand"
+msgstr "العلامة التجارية"
+
+#: includes/seo/class-seo.php:160 templates/admin/live.php:94
+msgid "Other"
+msgstr "أخرى"
 
 #: includes/settings/schema-strings.php:16
 msgid "Platform"
@@ -6172,10 +7118,6 @@ msgstr "عام"
 #: includes/settings/schema-strings.php:35
 msgid "Core pages, admin lists, the marketplace and instructor permissions."
 msgstr "الصفحات الأساسية وقوائم الإدارة والسوق وصلاحيات المدرّسين."
-
-#: includes/settings/schema-strings.php:36 templates/notifications/list.php:54
-msgid "Pages"
-msgstr "الصفحات"
 
 #: includes/settings/schema-strings.php:37
 msgid "Dashboard Page"
@@ -6270,7 +7212,7 @@ msgstr ""
 "عدد الأيام التي ينتظرها الربح قبل أن يتمكن المدرّس من سحبه، حتى تصل طلبات "
 "الاسترداد أولًا. 0 يجعله متاحًا فورًا."
 
-#: includes/settings/schema-strings.php:55 assets/js/course-builder.js:842
+#: includes/settings/schema-strings.php:55 assets/js/course-builder.js:862
 #: assets/js/exam-builder.js:837
 msgid "days"
 msgstr "أيام"
@@ -6660,7 +7602,8 @@ msgstr "الفيديوهات"
 msgid "PDF files"
 msgstr "ملفات PDF"
 
-#: includes/settings/schema-strings.php:145 assets/js/exam-builder.js:290
+#: includes/settings/schema-strings.php:145 templates/admin/seo.php:498
+#: assets/js/exam-builder.js:290
 msgid "Images"
 msgstr "صور"
 
@@ -7001,7 +7944,7 @@ msgid ""
 msgstr ""
 "بيع الكورسات والعضويات عبر WooCommerce، والعملة التي تُعرض بها الأسعار."
 
-#: includes/settings/schema-strings.php:228
+#: includes/settings/schema-strings.php:228 templates/admin/seo.php:210
 msgid "Options"
 msgstr "الخيارات"
 
@@ -7943,7 +8886,7 @@ msgstr ""
 " غير المكتملة»."
 
 #: includes/settings/schema-strings.php:440 assets/js/course-builder.js:403
-#: assets/js/course-builder.js:842
+#: assets/js/course-builder.js:862
 msgid "hours"
 msgstr "ساعات"
 
@@ -8071,8 +9014,9 @@ msgid "User ID"
 msgstr "رقم المستخدم"
 
 #: includes/settings/schema-strings.php:466
-#: templates/admin/memberships.php:122 assets/js/cert-builder.js:88
-#: assets/js/exam-builder.js:910 assets/js/exam-builder.js:1265
+#: templates/admin/memberships.php:122 templates/admin/seo.php:547
+#: assets/js/cert-builder.js:88 assets/js/exam-builder.js:910
+#: assets/js/exam-builder.js:1265
 msgid "Name"
 msgstr "الاسم"
 
@@ -8532,7 +9476,7 @@ msgid "Live classes with Zoom and Google Meet."
 msgstr "حصص مباشرة عبر Zoom وGoogle Meet."
 
 #: includes/settings/schema-strings.php:574 templates/admin/live.php:33
-#: templates/learn/live-item.php:26 assets/js/course-builder.js:659
+#: templates/learn/live-item.php:26 assets/js/course-builder.js:679
 msgid "Zoom"
 msgstr "Zoom"
 
@@ -8581,7 +9525,7 @@ msgid "Record to cloud"
 msgstr "التسجيل على السحابة"
 
 #: includes/settings/schema-strings.php:586 templates/admin/live.php:34
-#: templates/learn/live-item.php:27 assets/js/course-builder.js:659
+#: templates/learn/live-item.php:27 assets/js/course-builder.js:679
 msgid "Google Meet"
 msgstr "Google Meet"
 
@@ -9309,7 +10253,8 @@ msgstr ""
 msgid "Country"
 msgstr "الدولة"
 
-#: includes/settings/schema-strings.php:741
+#: includes/settings/schema-strings.php:741 templates/admin/seo.php:234
+#: templates/admin/seo.php:437 templates/admin/seo.php:635
 msgid "Address"
 msgstr "العنوان"
 
@@ -9322,7 +10267,7 @@ msgstr "المدينة"
 msgid "Postcode"
 msgstr "الرمز البريدي"
 
-#: includes/settings/schema-strings.php:744
+#: includes/settings/schema-strings.php:744 templates/admin/seo.php:539
 msgid "Company"
 msgstr "الشركة"
 
@@ -10864,11 +11809,11 @@ msgstr "مربع اختياري"
 msgid "Display text only"
 msgstr "نص للعرض فقط"
 
-#: includes/settings/schema-strings.php:1072
+#: includes/settings/schema-strings.php:1072 templates/admin/seo.php:123
 msgid "On"
 msgstr "مفعّل"
 
-#: includes/settings/schema-strings.php:1073
+#: includes/settings/schema-strings.php:1073 templates/admin/seo.php:114
 msgid "Off"
 msgstr "متوقف"
 
@@ -11073,7 +12018,7 @@ msgstr "نشر الإعلان"
 #: templates/admin/announcements.php:52 templates/admin/courses.php:26
 #: templates/admin/courses.php:77 templates/admin/exams.php:25
 #: templates/admin/exams.php:219 assets/js/course-builder.js:124
-#: assets/js/course-builder.js:781 assets/js/course-builder.js:874
+#: assets/js/course-builder.js:801 assets/js/course-builder.js:895
 #: assets/js/exam-builder.js:244 assets/js/exam-builder.js:579
 #: assets/js/exam-builder.js:829 assets/js/exam-builder.js:1180
 msgid "Published"
@@ -11105,7 +12050,8 @@ msgstr "متأخر"
 
 #: templates/admin/assignments.php:53
 #: templates/admin/exam-results-attempt.php:119 templates/admin/qa.php:81
-#: templates/admin/qa.php:82
+#: templates/admin/qa.php:82 templates/admin/seo.php:234
+#: templates/admin/seo.php:437
 msgid "Answer"
 msgstr "الإجابة"
 
@@ -11412,7 +12358,7 @@ msgid "Waiting for review"
 msgstr "بانتظار المراجعة"
 
 #: templates/admin/courses.php:29 templates/admin/courses.php:80
-#: assets/js/course-builder.js:124 assets/js/course-builder.js:874
+#: assets/js/course-builder.js:124 assets/js/course-builder.js:895
 msgid "Scheduled"
 msgstr "مجدول"
 
@@ -11424,7 +12370,7 @@ msgstr "المهملات"
 #: templates/admin/courses.php:78 templates/admin/exams.php:219
 #: templates/admin/live.php:326 templates/admin/memberships.php:123
 #: assets/js/course-builder.js:124 assets/js/course-builder.js:318
-#: assets/js/course-builder.js:599 assets/js/course-builder.js:707
+#: assets/js/course-builder.js:619 assets/js/course-builder.js:727
 #: assets/js/exam-builder.js:579 assets/js/exam-builder.js:763
 #: assets/js/exam-builder.js:829 assets/js/exam-builder.js:1180
 #: assets/js/exam-builder.js:1225
@@ -11436,7 +12382,7 @@ msgid "Course status"
 msgstr "حالة الكورس"
 
 #: templates/admin/courses.php:130 templates/course/archive.php:64
-#: assets/js/course-builder.js:970
+#: assets/js/course-builder.js:1002
 msgid "Search courses"
 msgstr "البحث في الكورسات"
 
@@ -11475,12 +12421,6 @@ msgstr "آخر تحديث"
 msgid "Restore"
 msgstr "استعادة"
 
-#: templates/admin/courses.php:208 templates/admin/exams.php:222
-#: templates/admin/live.php:331 templates/admin/memberships.php:225
-#: assets/js/exam-builder.js:1228
-msgid "Edit"
-msgstr "تعديل"
-
 #: templates/admin/courses.php:210 templates/admin/exams.php:224
 msgid "More actions"
 msgstr "إجراءات أخرى"
@@ -11501,7 +12441,7 @@ msgstr "معاينة"
 msgid "Duplicate"
 msgstr "تكرار"
 
-#: templates/admin/courses.php:218 assets/js/course-builder.js:866
+#: templates/admin/courses.php:218 assets/js/course-builder.js:887
 msgid "Move this course to the trash? Enrolled students keep their records."
 msgstr "نقل هذا الكورس إلى المهملات؟ يحتفظ الطلاب المسجّلون بسجلاتهم."
 
@@ -12044,8 +12984,8 @@ msgstr "يراها فريق العمل فقط."
 msgid "Save note"
 msgstr "حفظ الملاحظة"
 
-#: templates/admin/exam-results.php:49 templates/learn/page.php:167
-#: assets/js/course-builder.js:400
+#: templates/admin/exam-results.php:49 templates/admin/seo.php:26
+#: templates/learn/page.php:167 assets/js/course-builder.js:400
 msgid "Overview"
 msgstr "نظرة عامة"
 
@@ -12131,7 +13071,8 @@ msgstr "البحث في المحاولات"
 msgid "Filter"
 msgstr "تصفية"
 
-#: templates/admin/exam-results.php:266 templates/exam/page.php:109
+#: templates/admin/exam-results.php:266 templates/admin/seo.php:432
+#: templates/admin/seo.php:642 templates/exam/page.php:109
 msgid "Clear"
 msgstr "مسح"
 
@@ -12360,7 +13301,7 @@ msgid "Question bank"
 msgstr "بنك الأسئلة"
 
 #: templates/admin/exams.php:131 templates/admin/exams.php:167
-#: assets/js/course-builder.js:580
+#: assets/js/course-builder.js:600
 msgid "New exam"
 msgstr "امتحان جديد"
 
@@ -12458,14 +13399,6 @@ msgstr "النهائية"
 #, php-format
 msgid "%d%% complete"
 msgstr "مكتمل بنسبة %d%%"
-
-#. translators: 1: done 2: total
-#. translators: 1: number 2: total
-#: templates/admin/gradebook.php:74 templates/admin/gradebook.php:75
-#: templates/exam/page.php:130
-#, php-format
-msgid "%1$d of %2$d"
-msgstr "%1$d من %2$d"
 
 #: templates/admin/instructors.php:32 templates/admin/memberships.php:29
 #: templates/admin/settings.php:85 templates/dashboard/courses.php:22
@@ -12587,9 +13520,9 @@ msgstr "أضف مدرّسًا"
 
 #: templates/admin/instructors.php:181 templates/admin/live.php:215
 #: templates/admin/memberships.php:120 templates/exam/page.php:164
-#: assets/js/course-builder.js:523 assets/js/course-builder.js:544
-#: assets/js/course-builder.js:583 assets/js/course-builder.js:682
-#: assets/js/course-builder.js:785 assets/js/exam-builder.js:739
+#: assets/js/course-builder.js:543 assets/js/course-builder.js:564
+#: assets/js/course-builder.js:603 assets/js/course-builder.js:702
+#: assets/js/course-builder.js:805 assets/js/exam-builder.js:739
 #: assets/js/exam-builder.js:756 assets/js/exam-builder.js:1268
 msgid "Cancel"
 msgstr "إلغاء"
@@ -12658,7 +13591,7 @@ msgstr "أضف مدرّسًا، أو اسمح للناس بالتقديم من �
 msgid "Manage"
 msgstr "إدارة"
 
-#: templates/admin/live.php:35 assets/js/course-builder.js:659
+#: templates/admin/live.php:35 assets/js/course-builder.js:679
 msgid "Other link"
 msgstr "رابط آخر"
 
@@ -12687,12 +13620,8 @@ msgstr "لم يُعثر على الحصة المباشرة"
 msgid "All live classes"
 msgstr "كل الحصص المباشرة"
 
-#: templates/admin/live.php:94
-msgid "Other"
-msgstr "أخرى"
-
 #: templates/admin/live.php:104 templates/admin/live.php:298
-#: assets/js/course-builder.js:660
+#: assets/js/course-builder.js:680
 msgid "New live class"
 msgstr "حصة مباشرة جديدة"
 
@@ -12708,7 +13637,7 @@ msgstr ""
 "حذف هذه الحصة المباشرة؟ ستُزال من الكورس، وإذا كان اجتماع Zoom قد أُنشئ من "
 "هنا فسيُحذف من Zoom أيضًا."
 
-#: templates/admin/live.php:124 assets/js/course-builder.js:662
+#: templates/admin/live.php:124 assets/js/course-builder.js:682
 msgid "e.g. Week 2 review session"
 msgstr "مثلًا: حصة مراجعة الأسبوع 2"
 
@@ -12726,7 +13655,7 @@ msgid ""
 "builder)"
 msgstr "أضفها إلى محتوى الكورس (في النهاية؛ يمكنك نقلها من منشئ الكورس)"
 
-#: templates/admin/live.php:142 assets/js/course-builder.js:665
+#: templates/admin/live.php:142 assets/js/course-builder.js:685
 msgid "Start time"
 msgstr "وقت البداية"
 
@@ -12735,7 +13664,7 @@ msgid "Length"
 msgstr "المدة"
 
 #: templates/admin/live.php:146 templates/admin/live.php:231
-#: assets/js/course-builder.js:668
+#: assets/js/course-builder.js:688
 msgid "Time zone"
 msgstr "المنطقة الزمنية"
 
@@ -12744,7 +13673,7 @@ msgid ""
 "The time you type is in this zone. Students see it in their own time zone."
 msgstr "الوقت الذي تكتبه بهذه المنطقة الزمنية. ويراه الطلاب بتوقيتهم المحلي."
 
-#: templates/admin/live.php:159 assets/js/course-builder.js:670
+#: templates/admin/live.php:159 assets/js/course-builder.js:690
 msgid "Where it happens"
 msgstr "مكان الحصة"
 
@@ -12798,7 +13727,7 @@ msgstr ""
 msgid "Connect Google"
 msgstr "ربط Google"
 
-#: templates/admin/live.php:195 assets/js/course-builder.js:677
+#: templates/admin/live.php:195 assets/js/course-builder.js:697
 msgid "Join link"
 msgstr "رابط الانضمام"
 
@@ -12809,11 +13738,11 @@ msgid ""
 msgstr ""
 "لا يرى الطلاب هذا الرابط قبل الحصة أبدًا: يطلبه زر الانضمام عند إتاحته."
 
-#: templates/admin/live.php:200 assets/js/course-builder.js:678
+#: templates/admin/live.php:200 assets/js/course-builder.js:698
 msgid "Recording link"
 msgstr "رابط التسجيل"
 
-#: templates/admin/live.php:200 assets/js/course-builder.js:678
+#: templates/admin/live.php:200 assets/js/course-builder.js:698
 msgid "after the class"
 msgstr "بعد الحصة"
 
@@ -12823,7 +13752,7 @@ msgstr "ماذا تتناول الحصة"
 
 #: templates/admin/live.php:204 templates/admin/memberships.php:168
 #: templates/dashboard/settings.php:70 templates/dashboard/settings.php:84
-#: assets/js/course-builder.js:205 assets/js/course-builder.js:543
+#: assets/js/course-builder.js:205 assets/js/course-builder.js:563
 #: assets/js/exam-builder.js:230 assets/js/exam-builder.js:231
 #: assets/js/exam-builder.js:235 assets/js/exam-builder.js:317
 #: assets/js/exam-builder.js:1267
@@ -12847,17 +13776,14 @@ msgstr[5] "ذكّر الطلاب المسجّلين قبل %d دقيقة (WhatsA
 msgid "Keep as a draft (hidden from students)"
 msgstr "احفظها كمسودة (مخفية عن الطلاب)"
 
-#: templates/admin/live.php:216 templates/admin/settings.php:467
+#: templates/admin/live.php:216 templates/admin/seo.php:89
+#: templates/admin/settings.php:467
 msgid "Save changes"
 msgstr "حفظ التغييرات"
 
 #: templates/admin/live.php:216
 msgid "Create live class"
 msgstr "إنشاء الحصة المباشرة"
-
-#: templates/admin/live.php:221
-msgid "At a glance"
-msgstr "نظرة سريعة"
 
 #: templates/admin/live.php:227
 msgid ""
@@ -12991,7 +13917,8 @@ msgstr "جدول حصة من هنا أو من إحدى الوحدات في من�
 msgid "Class"
 msgstr "الحصة"
 
-#: templates/admin/live.php:319
+#: templates/admin/live.php:319 templates/admin/seo.php:234
+#: templates/admin/seo.php:293 templates/admin/seo.php:437
 msgid "When"
 msgstr "الموعد"
 
@@ -13007,10 +13934,6 @@ msgstr "انتهت"
 #: templates/admin/memberships.php:32 templates/dashboard/membership.php:22
 msgid "Cancelled"
 msgstr "ملغاة"
-
-#: templates/admin/memberships.php:42 templates/admin/side.php:37
-msgid "Store"
-msgstr "المتجر"
 
 #: templates/admin/memberships.php:44
 msgid "Renewal settings"
@@ -13094,7 +14017,7 @@ msgstr "لـ «كورسات مختارة»"
 msgid "Period"
 msgstr "المدة"
 
-#: templates/admin/memberships.php:155 assets/js/course-builder.js:842
+#: templates/admin/memberships.php:155 assets/js/course-builder.js:862
 msgid "Unit"
 msgstr "الوحدة الزمنية"
 
@@ -13111,6 +14034,7 @@ msgid "Years"
 msgstr "سنوات"
 
 #: templates/admin/memberships.php:167 templates/admin/memberships.php:209
+#: templates/admin/seo.php:205
 msgid "Not set"
 msgstr "غير محدد"
 
@@ -13444,6 +14368,1077 @@ msgstr "لا توجد محاولات مصحّحة في هذه الفترة"
 #: templates/admin/reports.php:218
 msgid "Attempts count once they are graded."
 msgstr "تُحتسب المحاولات بعد تصحيحها."
+
+#: templates/admin/seo.php:27
+msgid "Auto SEO"
+msgstr "SEO التلقائي"
+
+#: templates/admin/seo.php:30
+msgid "Titles and descriptions"
+msgstr "العناوين والأوصاف"
+
+#: templates/admin/seo.php:31
+msgid "Social sharing"
+msgstr "المشاركة على مواقع التواصل"
+
+#: templates/admin/seo.php:32
+msgid "Sitemaps"
+msgstr "خرائط الموقع"
+
+#: templates/admin/seo.php:33
+msgid "robots.txt and llms.txt"
+msgstr "robots.txt وllms.txt"
+
+#: templates/admin/seo.php:34
+msgid "Structured data"
+msgstr "البيانات المنظمة"
+
+#: templates/admin/seo.php:35
+msgid "Redirects and 404"
+msgstr "التحويلات و404"
+
+#: templates/admin/seo.php:36
+msgid "Analytics"
+msgstr "التحليلات"
+
+#: templates/admin/seo.php:89
+msgid "Search engines see the change the next time they visit."
+msgstr "سترى محركات البحث التغيير في زيارتها التالية."
+
+#: templates/admin/seo.php:111 templates/admin/seo.php:673
+#: templates/admin/seo.php:674
+msgid "Yalla SEO"
+msgstr "Yalla SEO"
+
+#. translators: %s: plugin name
+#: templates/admin/seo.php:119
+#, php-format
+msgid "Beside %s"
+msgstr "إلى جانب %s"
+
+#: templates/admin/seo.php:130
+msgid "Yalla SEO is off"
+msgstr "Yalla SEO متوقف"
+
+#: templates/admin/seo.php:130
+msgid ""
+"No titles, descriptions, structured data, sitemaps, redirects or analytics "
+"come from it until it is on again."
+msgstr ""
+"لن يصدر عنه أي عناوين أو أوصاف أو بيانات منظمة أو خرائط موقع أو تحويلات أو "
+"تحليلات حتى يُفعَّل مرة أخرى."
+
+#. translators: %s: plugin name
+#: templates/admin/seo.php:136
+#, php-format
+msgid "%s is active"
+msgstr "%s مفعّل"
+
+#: templates/admin/seo.php:139
+msgid ""
+"Yalla SEO leaves the page titles and descriptions, structured data, sitemaps"
+" and robots.txt to it, so nothing is printed twice. Redirects, the 404 log, "
+"instant indexing, analytics and Auto SEO keep working. Change this on the "
+"Settings tab."
+msgstr ""
+"يترك Yalla SEO له عناوين الصفحات وأوصافها والبيانات المنظمة وخرائط الموقع "
+"وrobots.txt حتى لا يُطبع شيء مرتين. أما التحويلات وسجل 404 والأرشفة الفورية "
+"والتحليلات وSEO التلقائي فتستمر في العمل. يمكنك تغيير ذلك من تبويب "
+"«الإعدادات»."
+
+#: templates/admin/seo.php:144
+msgid "SEO tabs"
+msgstr "تبويبات SEO"
+
+#. translators: %d: score
+#: templates/admin/seo.php:166
+#, php-format
+msgid "SEO health %d out of 100"
+msgstr "صحة SEO: %d من 100"
+
+#: templates/admin/seo.php:171
+msgid "Site SEO health"
+msgstr "صحة SEO للموقع"
+
+#. translators: 1: checks passed, 2: all checks
+#: templates/admin/seo.php:175
+#, php-format
+msgid ""
+"%1$d of %2$d checks passed. Fix the ones at the top first: they matter most."
+msgstr "الفحوصات الناجحة: %1$d من %2$d. ابدأ بإصلاح ما في الأعلى، فهو الأهم."
+
+#: templates/admin/seo.php:202
+msgid "Codes"
+msgstr "الأكواد"
+
+#: templates/admin/seo.php:205
+msgid "Ready"
+msgstr "جاهز"
+
+#. translators: %s: number of addresses
+#: templates/admin/seo.php:222
+#, php-format
+msgid ""
+"%s addresses search engines are invited to read. Private and hidden pages "
+"are left out."
+msgstr ""
+"عدد الروابط المتاحة لمحركات البحث: %s. الصفحات الخاصة والمخفية مستبعدة."
+
+#: templates/admin/seo.php:226
+msgid "The sitemap is not served by Yalla SEO"
+msgstr "خريطة الموقع لا يقدّمها Yalla SEO"
+
+#: templates/admin/seo.php:226
+msgid "Turn it on on the Sitemaps tab."
+msgstr "فعّلها من تبويب «خرائط الموقع»."
+
+#. translators: %s: plugin name
+#: templates/admin/seo.php:226
+#, php-format
+msgid "%s serves it."
+msgstr "يقدّمها %s."
+
+#: templates/admin/seo.php:231 templates/admin/seo.php:404
+msgid "Instant indexing"
+msgstr "الأرشفة الفورية"
+
+#: templates/admin/seo.php:231
+msgid "All activity"
+msgstr "كل النشاط"
+
+#: templates/admin/seo.php:234 templates/admin/seo.php:437
+msgid "Sent to"
+msgstr "أُرسل إلى"
+
+#: templates/admin/seo.php:237 templates/admin/seo.php:440
+msgid "error"
+msgstr "خطأ"
+
+#: templates/admin/seo.php:241 templates/admin/seo.php:444
+msgid "Nothing sent yet"
+msgstr "لم يُرسل شيء بعد"
+
+#: templates/admin/seo.php:241 templates/admin/seo.php:444
+msgid "New and changed pages are sent the moment you publish them."
+msgstr "تُرسل الصفحات الجديدة والمعدّلة فور نشرها."
+
+#: templates/admin/seo.php:256
+msgid "No SEO title"
+msgstr "بلا عنوان SEO"
+
+#: templates/admin/seo.php:257
+msgid "No focus keyword"
+msgstr "بلا كلمة مفتاحية رئيسية"
+
+#: templates/admin/seo.php:258
+msgid "Images without alt"
+msgstr "صور بلا نص بديل"
+
+#: templates/admin/seo.php:261
+msgid "Fill in what is missing"
+msgstr "تعبئة الناقص"
+
+#: templates/admin/seo.php:262
+msgid ""
+"Goes through every published page and image and fills only what is empty. "
+"What a person wrote is never changed; a value Auto SEO wrote is marked "
+"\"auto\" until someone edits it."
+msgstr ""
+"يمر على كل صفحة وصورة منشورة ويعبّئ الفارغ فقط. لا يغيّر أبدًا ما كتبه شخص؛ "
+"والقيمة التي كتبها SEO التلقائي تحمل علامة «تلقائي» حتى يعدّلها أحد."
+
+#: templates/admin/seo.php:263
+msgid "What to fill in"
+msgstr "ما الذي يُعبّأ"
+
+#: templates/admin/seo.php:266 templates/admin/seo.php:303
+msgid "SEO titles"
+msgstr "عناوين SEO"
+
+#: templates/admin/seo.php:267 templates/admin/seo.php:304
+msgid "Meta descriptions"
+msgstr "الأوصاف التعريفية (meta description)"
+
+#: templates/admin/seo.php:268
+msgid "Keywords from the library"
+msgstr "كلمات مفتاحية من المكتبة"
+
+#: templates/admin/seo.php:269 templates/admin/seo.php:306
+msgid "Image alt text"
+msgstr "النص البديل للصور"
+
+#: templates/admin/seo.php:276
+msgid "Run Auto SEO now"
+msgstr "تشغيل SEO التلقائي الآن"
+
+#. translators: 1: time ago, 2: pages and images, 3: values filled
+#: templates/admin/seo.php:283
+#, php-format
+msgid "Last run %1$s: %2$d items checked, %3$d values filled."
+msgstr "آخر تشغيل %1$s: تم فحص %2$d من العناصر وتعبئة %3$d من القيم."
+
+#: templates/admin/seo.php:292
+msgid "When Auto SEO runs by itself, and on what."
+msgstr "متى يعمل SEO التلقائي من تلقاء نفسه، وعلى ماذا."
+
+#: templates/admin/seo.php:294
+msgid "When content is saved"
+msgstr "عند حفظ المحتوى"
+
+#: templates/admin/seo.php:294
+msgid "Fills what a page is missing each time it is saved."
+msgstr "يعبّئ ما ينقص الصفحة في كل مرة تُحفظ فيها."
+
+#: templates/admin/seo.php:295
+msgid "When an image is uploaded"
+msgstr "عند رفع صورة"
+
+#: templates/admin/seo.php:295
+msgid ""
+"Alt text from the file name (my-course-cover.jpg becomes \"My course "
+"cover\")."
+msgstr "نص بديل من اسم الملف (my-course-cover.jpg يصبح «My course cover»)."
+
+#: templates/admin/seo.php:296
+msgid "Once a day"
+msgstr "مرة يوميًا"
+
+#: templates/admin/seo.php:296
+msgid "Goes over the whole site in the background."
+msgstr "يمر على الموقع كله في الخلفية."
+
+#: templates/admin/seo.php:297
+msgid "What"
+msgstr "ماذا"
+
+#: templates/admin/seo.php:298 templates/admin/seo.php:496
+msgid "Content"
+msgstr "المحتوى"
+
+#: templates/admin/seo.php:301
+msgid "Fields"
+msgstr "الحقول"
+
+#: templates/admin/seo.php:319
+msgid ""
+"The phrases your students type into search engines, one per line, grouped by"
+" what they want. Auto SEO gives each page the phrases it matches, one focus "
+"keyword per page."
+msgstr ""
+"العبارات التي يكتبها طلابك في محركات البحث، عبارة في كل سطر، مجمّعة حسب ما "
+"يريدونه. يعطي SEO التلقائي كل صفحة العبارات التي تطابقها، مع كلمة مفتاحية "
+"رئيسية واحدة لكل صفحة."
+
+#: templates/admin/seo.php:328
+msgid "From your courses"
+msgstr "من كورساتك"
+
+#: templates/admin/seo.php:330
+msgid ""
+"Course, learning path and category names the library does not hold yet."
+msgstr ""
+"أسماء الكورسات والمسارات التعليمية والتصنيفات غير الموجودة في المكتبة بعد."
+
+#: templates/admin/seo.php:336
+msgid "Add them to \"Courses and topics\""
+msgstr "أضفها إلى «الكورسات والموضوعات»"
+
+#: templates/admin/seo.php:338
+msgid "Nothing to add"
+msgstr "لا يوجد ما يُضاف"
+
+#: templates/admin/seo.php:338
+msgid "The library already holds every course, path and category name."
+msgstr "المكتبة تضم بالفعل أسماء كل الكورسات والمسارات والتصنيفات."
+
+#: templates/admin/seo.php:342
+msgid "Pages chasing the same phrase"
+msgstr "صفحات تستهدف العبارة نفسها"
+
+#: templates/admin/seo.php:344
+msgid ""
+"Two pages with one focus keyword compete with each other in search results. "
+"Give one of them another phrase."
+msgstr ""
+"الصفحتان اللتان تشتركان في كلمة مفتاحية رئيسية واحدة تتنافسان في نتائج "
+"البحث. أعطِ إحداهما عبارة أخرى."
+
+#: templates/admin/seo.php:359 templates/admin/settings.php:447
+#: assets/js/course-builder.js:862 assets/js/exam-builder.js:304
+msgid "None"
+msgstr "لا يوجد"
+
+#: templates/admin/seo.php:359
+msgid "Every focus keyword belongs to one page."
+msgstr "كل كلمة مفتاحية رئيسية مرتبطة بصفحة واحدة."
+
+#: templates/admin/seo.php:363
+msgid "Phrases no page targets yet"
+msgstr "عبارات لا تستهدفها أي صفحة بعد"
+
+#: templates/admin/seo.php:365
+msgid ""
+"Each is a page you could write. \"Create a draft\" makes a post with the "
+"phrase as its focus keyword and an outline of headings to fill in."
+msgstr ""
+"كل عبارة منها صفحة يمكنك كتابتها. «إنشاء مسودة» ينشئ مقالًا كلمته المفتاحية "
+"الرئيسية هي هذه العبارة، مع مخطط من العناوين لتملأه."
+
+#: templates/admin/seo.php:366 assets/js/exam-builder.js:966
+msgid "Keyword"
+msgstr "الكلمة المفتاحية"
+
+#: templates/admin/seo.php:366
+msgid "Group"
+msgstr "المجموعة"
+
+#: templates/admin/seo.php:372
+msgid "Create a draft"
+msgstr "إنشاء مسودة"
+
+#: templates/admin/seo.php:385
+msgid "Every phrase has a page"
+msgstr "لكل عبارة صفحة"
+
+#: templates/admin/seo.php:385
+msgid "The library is empty"
+msgstr "المكتبة فارغة"
+
+#: templates/admin/seo.php:385
+msgid "Add phrases above to see which ones still need a page."
+msgstr "أضف عبارات في الأعلى لترى أيها ما زال يحتاج إلى صفحة."
+
+#: templates/admin/seo.php:393
+msgid ""
+"Prove to each search engine that the site is yours, so you can see your "
+"pages, searches and problems in its tools. Paste the code, or the whole meta"
+" tag."
+msgstr ""
+"أثبت لكل محرك بحث أن الموقع ملكك، لترى صفحاتك وعمليات البحث والمشكلات في "
+"أدواته. الصق الكود أو وسم meta كاملًا."
+
+#: templates/admin/seo.php:394
+msgid "Verification codes"
+msgstr "أكواد التحقق"
+
+#: templates/admin/seo.php:395
+msgid ""
+"search.google.com/search-console › Add property › URL prefix › HTML tag."
+msgstr ""
+"search.google.com/search-console › Add property › URL prefix › HTML tag."
+
+#: templates/admin/seo.php:396
+msgid ""
+"bing.com/webmasters › Add a site › HTML Meta Tag. Bing's index also serves "
+"Yahoo and DuckDuckGo."
+msgstr ""
+"bing.com/webmasters › Add a site › HTML Meta Tag. فهرس Bing يخدم أيضًا Yahoo"
+" وDuckDuckGo."
+
+#: templates/admin/seo.php:397
+msgid "webmaster.yandex.com › Add site › Meta tag."
+msgstr "webmaster.yandex.com › Add site › Meta tag."
+
+#: templates/admin/seo.php:398
+msgid ""
+"ziyuan.baidu.com › Site verification › HTML tag. For visitors in China."
+msgstr "ziyuan.baidu.com › Site verification › HTML tag. للزوار من الصين."
+
+#: templates/admin/seo.php:399
+msgid ""
+"searchadvisor.naver.com › Site registration › HTML tag. For visitors in "
+"Korea."
+msgstr ""
+"searchadvisor.naver.com › Site registration › HTML tag. للزوار من كوريا."
+
+#: templates/admin/seo.php:400
+msgid ""
+"search.seznam.cz/wmt › Add site › Meta tag. For visitors in the Czech "
+"Republic."
+msgstr "search.seznam.cz/wmt › Add site › Meta tag. للزوار من التشيك."
+
+#: templates/admin/seo.php:401
+msgid "Pinterest › Settings › Claimed accounts › Website › HTML tag."
+msgstr "Pinterest › Settings › Claimed accounts › Website › HTML tag."
+
+#: templates/admin/seo.php:402
+msgid "Meta Business Suite › Brand safety › Domains › Meta tag."
+msgstr "Meta Business Suite › Brand safety › Domains › Meta tag."
+
+#: templates/admin/seo.php:403
+msgid "Other meta tags"
+msgstr "وسوم meta أخرى"
+
+#: templates/admin/seo.php:403
+msgid "Any other verification <meta> tag, as given. Only meta tags are kept."
+msgstr "أي وسم تحقق <meta> آخر كما هو. لا يُحفظ إلا وسوم meta."
+
+#: templates/admin/seo.php:404
+msgid ""
+"IndexNow tells Bing, Yandex, Seznam, Naver and Yep about a page the moment "
+"it is published, changed or removed; Yahoo and DuckDuckGo read Bing's index."
+" Google reads the sitemap instead."
+msgstr ""
+"يُبلغ IndexNow محركات Bing وYandex وSeznam وNaver وYep بالصفحة فور نشرها أو "
+"تعديلها أو حذفها؛ ويقرأ Yahoo وDuckDuckGo فهرس Bing. أما Google فيقرأ خريطة "
+"الموقع بدلًا من ذلك."
+
+#: templates/admin/seo.php:405
+msgid "IndexNow"
+msgstr "IndexNow"
+
+#: templates/admin/seo.php:406
+msgid "When a page is published"
+msgstr "عند نشر صفحة"
+
+#: templates/admin/seo.php:407
+msgid "When a page changes"
+msgstr "عند تعديل صفحة"
+
+#: templates/admin/seo.php:408
+msgid "When a page is removed"
+msgstr "عند حذف صفحة"
+
+#: templates/admin/seo.php:409
+msgid "Baidu link push token"
+msgstr "رمز إرسال الروابط في Baidu"
+
+#: templates/admin/seo.php:409
+msgid ""
+"ziyuan.baidu.com › Resource submission › API submission: the token= part of "
+"the address."
+msgstr ""
+"ziyuan.baidu.com › Resource submission › API submission: الجزء token= من "
+"الرابط."
+
+#: templates/admin/seo.php:414
+msgid "Send pages now"
+msgstr "إرسال الصفحات الآن"
+
+#: templates/admin/seo.php:415
+msgid "IndexNow key"
+msgstr "مفتاح IndexNow"
+
+#: templates/admin/seo.php:415
+msgid "Key file"
+msgstr "ملف المفتاح"
+
+#: templates/admin/seo.php:415
+msgid "New key"
+msgstr "مفتاح جديد"
+
+#: templates/admin/seo.php:415
+msgid ""
+"Make a new key? Search engines check the new one the next time an address is"
+" sent."
+msgstr ""
+"إنشاء مفتاح جديد؟ ستتحقق محركات البحث من المفتاح الجديد عند إرسال الرابط "
+"التالي."
+
+#: templates/admin/seo.php:417
+msgid "Send every page in the sitemap"
+msgstr "إرسال كل صفحات خريطة الموقع"
+
+#: templates/admin/seo.php:418
+msgid "Useful after a launch or a big change. Up to 10,000 addresses."
+msgstr "مفيد بعد الإطلاق أو بعد تغيير كبير. حتى 10,000 رابط."
+
+#: templates/admin/seo.php:422
+msgid "Send some addresses"
+msgstr "إرسال روابط محددة"
+
+#: templates/admin/seo.php:422
+msgid "Addresses of this site, one per line."
+msgstr "روابط من هذا الموقع، رابط في كل سطر."
+
+#: templates/admin/seo.php:424
+msgid "Send"
+msgstr "إرسال"
+
+#: templates/admin/seo.php:429
+msgid "Activity"
+msgstr "النشاط"
+
+#: templates/admin/seo.php:452
+msgid ""
+"How pages are named in search results and browser tabs, and which pages stay"
+" out of search."
+msgstr ""
+"كيف تظهر أسماء الصفحات في نتائج البحث وتبويبات المتصفح، وأي الصفحات تبقى "
+"خارج البحث."
+
+#: templates/admin/seo.php:453
+msgid "Home page"
+msgstr "الصفحة الرئيسية"
+
+#: templates/admin/seo.php:454
+msgid "Home page title"
+msgstr "عنوان الصفحة الرئيسية"
+
+#: templates/admin/seo.php:454
+msgid "Empty: the site name and tagline."
+msgstr "إذا تُرك فارغًا: اسم الموقع ووصفه المختصر."
+
+#: templates/admin/seo.php:455
+msgid "Home page description"
+msgstr "وصف الصفحة الرئيسية"
+
+#: templates/admin/seo.php:455
+msgid "About 150 characters: what students learn here and why with you."
+msgstr "حوالي 150 حرفًا: ماذا يتعلم الطلاب هنا ولماذا معك."
+
+#: templates/admin/seo.php:456
+msgid "Separator"
+msgstr "الفاصل"
+
+#: templates/admin/seo.php:456
+msgid "Between a page title and the site name."
+msgstr "بين عنوان الصفحة واسم الموقع."
+
+#: templates/admin/seo.php:457
+msgid "Title templates"
+msgstr "قوالب العناوين"
+
+#: templates/admin/seo.php:457
+msgid "Used when a page has no SEO title of its own. Variables:"
+msgstr "تُستخدم عندما لا يكون للصفحة عنوان SEO خاص بها. المتغيرات:"
+
+#: templates/admin/seo.php:464 templates/admin/seo.php:497
+msgid "Categories and tags"
+msgstr "التصنيفات والوسوم"
+
+#: templates/admin/seo.php:465
+msgid "Lists (course list, shop)"
+msgstr "القوائم (قائمة الكورسات، المتجر)"
+
+#: templates/admin/seo.php:466
+msgid "Instructors and authors"
+msgstr "المدرّسون والكتّاب"
+
+#: templates/admin/seo.php:467
+msgid "Keep out of search results"
+msgstr "استبعاد من نتائج البحث"
+
+#: templates/admin/seo.php:467
+msgid ""
+"These pages stay reachable; search engines only leave them out. Lessons, "
+"exams, the student dashboard, cart and checkout are always left out."
+msgstr ""
+"تبقى هذه الصفحات متاحة للزوار؛ محركات البحث فقط تستبعدها. الدروس والامتحانات"
+" ولوحة تحكم الطالب والسلة وإتمام الشراء مستبعدة دائمًا."
+
+#: templates/admin/seo.php:468
+msgid "Search results pages"
+msgstr "صفحات نتائج البحث"
+
+#: templates/admin/seo.php:469
+msgid "Media pages (they lead to the file instead)"
+msgstr "صفحات الوسائط (تحوّل إلى الملف بدلًا منها)"
+
+#: templates/admin/seo.php:470 templates/admin/seo.php:660
+#: assets/js/exam-builder.js:231
+msgid "Tags"
+msgstr "الوسوم"
+
+#: templates/admin/seo.php:471
+msgid "Blog categories"
+msgstr "تصنيفات المدونة"
+
+#: templates/admin/seo.php:472
+msgid "Empty categories"
+msgstr "التصنيفات الفارغة"
+
+#: templates/admin/seo.php:473
+msgid "Author pages of the blog"
+msgstr "صفحات كتّاب المدونة"
+
+#: templates/admin/seo.php:473
+msgid "Instructor profiles are not affected."
+msgstr "الملفات التعريفية للمدرّسين لا تتأثر."
+
+#: templates/admin/seo.php:474
+msgid "Date archives"
+msgstr "أرشيف التواريخ"
+
+#: templates/admin/seo.php:475
+msgid "Page 2 and later of lists"
+msgstr "الصفحة 2 وما بعدها من القوائم"
+
+#: templates/admin/seo.php:481
+msgid ""
+"What a link to the site looks like on Facebook, WhatsApp, LinkedIn, X and "
+"Telegram. Each page can have its own title, text and image in its SEO box."
+msgstr ""
+"شكل رابط الموقع عند مشاركته على Facebook وWhatsApp وLinkedIn وX وTelegram. "
+"يمكن لكل صفحة أن يكون لها عنوان ونص وصورة خاصة بها من مربع SEO الخاص بها."
+
+#: templates/admin/seo.php:482
+msgid "Default image"
+msgstr "الصورة الافتراضية"
+
+#: templates/admin/seo.php:483
+msgid "Sharing image"
+msgstr "صورة المشاركة"
+
+#: templates/admin/seo.php:483
+msgid "For pages without an image of their own. 1200 × 630 pixels."
+msgstr "للصفحات التي ليس لها صورة خاصة. 1200 × 630 بكسل."
+
+#: templates/admin/seo.php:484
+msgid "Accounts"
+msgstr "الحسابات"
+
+#: templates/admin/seo.php:485
+msgid "X (Twitter) account"
+msgstr "حساب X (Twitter)"
+
+#: templates/admin/seo.php:485
+msgid "The @name of the site's account."
+msgstr "اسم حساب الموقع بصيغة @name."
+
+#: templates/admin/seo.php:486
+msgid "Facebook page"
+msgstr "صفحة Facebook"
+
+#: templates/admin/seo.php:486
+msgid "The page's address."
+msgstr "رابط الصفحة."
+
+#: templates/admin/seo.php:487
+msgid "Facebook app ID"
+msgstr "معرّف تطبيق Facebook"
+
+#: templates/admin/seo.php:487
+msgid "Optional: for Facebook's sharing reports."
+msgstr "اختياري: لتقارير المشاركة في Facebook."
+
+#: templates/admin/seo.php:493
+msgid ""
+"The XML sitemaps list every public page for search engines, with their "
+"images and course videos. They replace WordPress's own and are listed in "
+"robots.txt."
+msgstr ""
+"تعرض خرائط الموقع XML كل الصفحات العامة لمحركات البحث مع صورها وفيديوهات "
+"الكورسات. وهي تحل محل خرائط WordPress الافتراضية وتُذكر في robots.txt."
+
+#: templates/admin/seo.php:495
+msgid "XML sitemaps"
+msgstr "خرائط الموقع XML"
+
+#: templates/admin/seo.php:498
+msgid "Each page's images, for image search."
+msgstr "صور كل صفحة، للبحث عن الصور."
+
+#: templates/admin/seo.php:499
+msgid "Course videos"
+msgstr "فيديوهات الكورسات"
+
+#: templates/admin/seo.php:499
+msgid "Each course's introduction video, for video search."
+msgstr "الفيديو التعريفي لكل كورس، للبحث عن الفيديوهات."
+
+#: templates/admin/seo.php:500
+msgid "Public instructor profiles."
+msgstr "الملفات التعريفية العامة للمدرّسين."
+
+#: templates/admin/seo.php:501
+msgid "Leave out"
+msgstr "استبعاد"
+
+#: templates/admin/seo.php:501
+msgid ""
+"Page IDs, separated by commas. A page set to noindex is left out by itself."
+msgstr ""
+"معرّفات الصفحات (IDs) مفصولة بفواصل. الصفحة المضبوطة على منع الأرشفة "
+"(noindex) تُستبعد تلقائيًا."
+
+#: templates/admin/seo.php:507
+msgid ""
+"robots.txt tells crawlers where not to go; llms.txt is a short guide to the "
+"site for AI assistants and AI search."
+msgstr ""
+"يخبر robots.txt الزواحف بالأماكن التي لا تدخلها؛ أما llms.txt فدليل مختصر "
+"للموقع موجّه إلى مساعدات الذكاء الاصطناعي ومحركات البحث بالذكاء الاصطناعي."
+
+#: templates/admin/seo.php:509
+msgid "Keep crawlers out of private pages"
+msgstr "منع الزواحف من الصفحات الخاصة"
+
+#: templates/admin/seo.php:509
+msgid ""
+"Cart, checkout, account, the student dashboard, sign-in and search results."
+msgstr ""
+"السلة وإتمام الشراء والحساب ولوحة تحكم الطالب وتسجيل الدخول ونتائج البحث."
+
+#: templates/admin/seo.php:510
+msgid "Turn away AI training crawlers"
+msgstr "منع زواحف تدريب الذكاء الاصطناعي"
+
+#: templates/admin/seo.php:510
+msgid "Blocks: "
+msgstr "يحجب: "
+
+#: templates/admin/seo.php:510
+msgid "AI search stays open: "
+msgstr "يبقى مفتوحًا لبحث الذكاء الاصطناعي: "
+
+#: templates/admin/seo.php:511
+msgid "Custom robots.txt"
+msgstr "ملف robots.txt مخصص"
+
+#: templates/admin/seo.php:511
+msgid ""
+"Replaces the automatic file. Leave empty to use the automatic one "
+"(recommended)."
+msgstr ""
+"يحل محل الملف التلقائي. اتركه فارغًا لاستخدام الملف التلقائي (موصى به)."
+
+#: templates/admin/seo.php:513
+msgid "llms.txt"
+msgstr "llms.txt"
+
+#: templates/admin/seo.php:513
+msgid ""
+"Lists your courses, learning paths and main pages with a line about each."
+msgstr "يعرض كورساتك ومساراتك التعليمية وصفحاتك الرئيسية مع سطر عن كل منها."
+
+#: templates/admin/seo.php:514
+msgid "Introduction"
+msgstr "المقدمة"
+
+#: templates/admin/seo.php:514
+msgid ""
+"One or two sentences about the academy. Empty: the home page description."
+msgstr "جملة أو جملتان عن الأكاديمية. إذا تُرك فارغًا: وصف الصفحة الرئيسية."
+
+#: templates/admin/seo.php:518
+msgid "The robots.txt served now"
+msgstr "ملف robots.txt المعروض حاليًا"
+
+#: templates/admin/seo.php:521
+msgid "Open llms.txt"
+msgstr "فتح llms.txt"
+
+#: templates/admin/seo.php:529
+msgid ""
+"Who runs the site, for Google's knowledge panel and the structured data of "
+"every page. Courses, learning paths, articles, instructors and breadcrumbs "
+"are described by themselves."
+msgstr ""
+"من يدير الموقع، للوحة المعرفة في Google وللبيانات المنظمة في كل صفحة. أما "
+"الكورسات والمسارات التعليمية والمقالات والمدرّسون ومسارات التنقل "
+"(breadcrumbs) فتُوصف تلقائيًا."
+
+#: templates/admin/seo.php:530 templates/admin/seo.php:534
+msgid "Organisation"
+msgstr "المؤسسة"
+
+#: templates/admin/seo.php:533
+msgid "Educational organisation (academy)"
+msgstr "مؤسسة تعليمية (أكاديمية)"
+
+#: templates/admin/seo.php:535
+msgid "College or university"
+msgstr "كلية أو جامعة"
+
+#: templates/admin/seo.php:536
+msgid "School"
+msgstr "مدرسة"
+
+#: templates/admin/seo.php:537
+msgid "High school"
+msgstr "مدرسة ثانوية"
+
+#: templates/admin/seo.php:538
+msgid "Local business"
+msgstr "نشاط تجاري محلي"
+
+#: templates/admin/seo.php:540
+msgid "Online business"
+msgstr "نشاط تجاري أونلاين"
+
+#: templates/admin/seo.php:541
+msgid "A person (a single teacher)"
+msgstr "شخص (مدرّس فرد)"
+
+#: templates/admin/seo.php:547
+msgid "Empty: the site name."
+msgstr "إذا تُرك فارغًا: اسم الموقع."
+
+#: templates/admin/seo.php:548
+msgid "Legal name"
+msgstr "الاسم القانوني"
+
+#: templates/admin/seo.php:549 assets/js/cert-builder.js:60
+#: assets/js/cert-builder.js:282
+msgid "Logo"
+msgstr "الشعار"
+
+#: templates/admin/seo.php:549
+msgid "Square or wide, at least 112 pixels. Empty: the site logo."
+msgstr "مربع أو عريض، 112 بكسل على الأقل. إذا تُرك فارغًا: شعار الموقع."
+
+#: templates/admin/seo.php:551
+msgid "With the country code: +20 100 000 0000."
+msgstr "مع رمز الدولة: +20 100 000 0000."
+
+#: templates/admin/seo.php:552
+msgid "Founded"
+msgstr "تاريخ التأسيس"
+
+#: templates/admin/seo.php:552
+msgid "Year, or year-month-day."
+msgstr "السنة، أو السنة-الشهر-اليوم."
+
+#: templates/admin/seo.php:553
+msgid "Profiles elsewhere"
+msgstr "حساباتك على المواقع الأخرى"
+
+#: templates/admin/seo.php:553
+msgid ""
+"Addresses of your pages on Facebook, Instagram, YouTube, LinkedIn, TikTok "
+"and others, one per line."
+msgstr ""
+"روابط صفحاتك على Facebook وInstagram وYouTube وLinkedIn وTikTok وغيرها، رابط"
+" في كل سطر."
+
+#: templates/admin/seo.php:554
+msgid ""
+"One per line: Name | Street | City | Region | Postcode | Country code. Leave"
+" empty for an online-only academy."
+msgstr ""
+"عنوان في كل سطر: الاسم | الشارع | المدينة | المنطقة | الرمز البريدي | رمز "
+"الدولة. اتركه فارغًا إذا كانت الأكاديمية أونلاين فقط."
+
+#: templates/admin/seo.php:558
+msgid "How courses are taught"
+msgstr "طريقة تقديم الكورسات"
+
+#: templates/admin/seo.php:560 templates/learn/live-item.php:28
+msgid "Online"
+msgstr "أونلاين"
+
+#: templates/admin/seo.php:561
+msgid "In person"
+msgstr "حضوري"
+
+#: templates/admin/seo.php:562 assets/js/exam-builder.js:880
+msgid "Both"
+msgstr "كلاهما"
+
+#: templates/admin/seo.php:564
+msgid "Shown in Google's course results."
+msgstr "يظهر في نتائج الكورسات في Google."
+
+#: templates/admin/seo.php:578
+msgid "Add a redirect"
+msgstr "إضافة تحويل"
+
+#: templates/admin/seo.php:583
+msgid "301 Moved for good"
+msgstr "301 نُقل نهائيًا"
+
+#: templates/admin/seo.php:584
+msgid "302 Moved for now"
+msgstr "302 نُقل مؤقتًا"
+
+#: templates/admin/seo.php:585
+msgid "307 Moved for now (keeps the method)"
+msgstr "307 نُقل مؤقتًا (مع الاحتفاظ بنوع الطلب)"
+
+#: templates/admin/seo.php:586
+msgid "308 Moved for good (keeps the method)"
+msgstr "308 نُقل نهائيًا (مع الاحتفاظ بنوع الطلب)"
+
+#: templates/admin/seo.php:587
+msgid "410 Gone"
+msgstr "410 حُذف نهائيًا"
+
+#: templates/admin/seo.php:591
+msgid ""
+"A path of this site or a full address. End \"From\" with * for everything "
+"under it: /old/* to /new/* keeps the rest of the address. Campaign tags "
+"(utm_…) travel with the visitor."
+msgstr ""
+"مسار في هذا الموقع أو رابط كامل. أنهِ حقل «من» بـ * ليشمل كل ما تحته: /old/*"
+" إلى /new/* يحتفظ ببقية الرابط. وسوم الحملات (utm_…) تنتقل مع الزائر."
+
+#. translators: %d: number of redirects
+#: templates/admin/seo.php:597
+#, php-format
+msgid "Redirects (%d)"
+msgstr "التحويلات (%d)"
+
+#: templates/admin/seo.php:599
+msgid "Straighten chains"
+msgstr "اختصار سلاسل التحويل"
+
+#: templates/admin/seo.php:604
+msgid ""
+"When a published page's address changes, a 301 from the old address is added"
+" here by itself (marked \"auto\"); it only works while nothing else lives at"
+" the old address."
+msgstr ""
+"عند تغيير رابط صفحة منشورة، يُضاف هنا تلقائيًا تحويل 301 من الرابط القديم "
+"(بعلامة «تلقائي»)؛ ولا يعمل إلا ما دام الرابط القديم غير مستخدم لشيء آخر."
+
+#: templates/admin/seo.php:607
+msgid "Visits"
+msgstr "الزيارات"
+
+#: templates/admin/seo.php:614
+msgid "Remove this redirect?"
+msgstr "إزالة هذا التحويل؟"
+
+#: templates/admin/seo.php:619
+msgid "No redirects yet"
+msgstr "لا توجد تحويلات بعد"
+
+#: templates/admin/seo.php:619
+msgid "Add one when a page moves, so visitors and search engines follow it."
+msgstr "أضف تحويلًا عند نقل صفحة، ليتبعها الزوار ومحركات البحث."
+
+#. translators: %d: number of addresses
+#: templates/admin/seo.php:626
+#, php-format
+msgid "Missing pages asked for (%d)"
+msgstr "صفحات غير موجودة تم طلبها (%d)"
+
+#: templates/admin/seo.php:628
+msgid "Clear all"
+msgstr "مسح الكل"
+
+#: templates/admin/seo.php:628
+msgid "Clear the whole list?"
+msgstr "مسح القائمة بالكامل؟"
+
+#: templates/admin/seo.php:633
+msgid "The 404 monitor is off."
+msgstr "مراقبة 404 متوقفة."
+
+#: templates/admin/seo.php:635
+msgid "Times"
+msgstr "عدد المرات"
+
+#: templates/admin/seo.php:635
+msgid "Last"
+msgstr "آخر مرة"
+
+#: templates/admin/seo.php:635
+msgid "Came from"
+msgstr "قادم من"
+
+#: templates/admin/seo.php:642
+msgid "Redirect"
+msgstr "تحويل"
+
+#: templates/admin/seo.php:647
+msgid "Nothing missing"
+msgstr "لا يوجد شيء ناقص"
+
+#: templates/admin/seo.php:647
+msgid "Addresses that do not exist show here when someone asks for them."
+msgstr "تظهر هنا الروابط غير الموجودة عندما يطلبها أحد."
+
+#: templates/admin/seo.php:651
+msgid "Redirects that look after themselves."
+msgstr "تحويلات تعمل تلقائيًا."
+
+#: templates/admin/seo.php:652
+msgid "Redirect when an address changes"
+msgstr "التحويل عند تغيير الرابط"
+
+#: templates/admin/seo.php:652
+msgid "A 301 from the old address of a published page."
+msgstr "تحويل 301 من الرابط القديم لصفحة منشورة."
+
+#: templates/admin/seo.php:653
+msgid "404 monitor"
+msgstr "مراقبة 404"
+
+#: templates/admin/seo.php:653
+msgid "Lists the missing addresses visitors and crawlers ask for."
+msgstr "يعرض الروابط غير الموجودة التي يطلبها الزوار والزواحف."
+
+#: templates/admin/seo.php:659
+msgid ""
+"Measure visits with the tools you use. Each ID is checked before anything is"
+" added to the pages."
+msgstr ""
+"قِس الزيارات بالأدوات التي تستخدمها. يُتحقق من كل معرّف قبل إضافة أي شيء إلى"
+" الصفحات."
+
+#: templates/admin/seo.php:661
+msgid "Measurement ID, like G-XXXXXXXXXX."
+msgstr "معرّف القياس، مثل G-XXXXXXXXXX."
+
+#: templates/admin/seo.php:662
+msgid ""
+"Container ID, like GTM-XXXXXXX. Use it instead of the GA4 ID if Tag Manager "
+"loads Analytics."
+msgstr ""
+"معرّف الحاوية، مثل GTM-XXXXXXX. استخدمه بدلًا من معرّف GA4 إذا كان Tag "
+"Manager يحمّل Analytics."
+
+#: templates/admin/seo.php:663
+msgid "Counter number."
+msgstr "رقم العدّاد."
+
+#: templates/admin/seo.php:664
+msgid "Project ID (heatmaps and recordings)."
+msgstr "معرّف المشروع (الخرائط الحرارية والتسجيلات)."
+
+#: templates/admin/seo.php:665
+msgid "Who is counted"
+msgstr "من تُحسب زياراته"
+
+#: templates/admin/seo.php:666
+msgid "Leave out administrators and editors"
+msgstr "استبعاد المديرين والمحررين"
+
+#: templates/admin/seo.php:666
+msgid "Your own visits do not count."
+msgstr "زياراتك أنت لا تُحسب."
+
+#: templates/admin/seo.php:672
+msgid "Yalla SEO as a whole."
+msgstr "Yalla SEO بالكامل."
+
+#: templates/admin/seo.php:674
+msgid ""
+"Titles, descriptions, structured data, sitemaps, robots.txt, redirects, "
+"instant indexing, analytics and Auto SEO."
+msgstr ""
+"العناوين والأوصاف والبيانات المنظمة وخرائط الموقع وrobots.txt والتحويلات "
+"والأرشفة الفورية والتحليلات وSEO التلقائي."
+
+#. translators: %s: plugin name
+#: templates/admin/seo.php:676
+msgid "Step aside for another SEO plugin"
+msgstr "إفساح المجال لإضافة SEO أخرى"
+
+#. translators: %s: plugin name
+#: templates/admin/seo.php:676
+#, php-format
+msgid ""
+"%s is active. With this on, it prints the page head, structured data, "
+"sitemaps and robots.txt, and Yalla SEO keeps redirects, instant indexing, "
+"analytics and Auto SEO."
+msgstr ""
+"%s مفعّل. عند تفعيل هذا الخيار، يتولى هو رأس الصفحة (head) والبيانات المنظمة"
+" وخرائط الموقع وrobots.txt، ويحتفظ Yalla SEO بالتحويلات والأرشفة الفورية "
+"والتحليلات وSEO التلقائي."
+
+#. translators: %s: plugin name
+#: templates/admin/seo.php:676
+msgid ""
+"No other SEO plugin is active now. With this on, Yalla SEO makes room for "
+"Yoast SEO, Rank Math, All in One SEO, SEOPress and others when one is turned"
+" on."
+msgstr ""
+"لا توجد إضافة SEO أخرى مفعّلة الآن. عند تفعيل هذا الخيار، يفسح Yalla SEO "
+"المجال لـ Yoast SEO وRank Math وAll in One SEO وSEOPress وغيرها عند تفعيل "
+"إحداها."
 
 #: templates/admin/settings.php:51
 msgid "Default connected number (automatic)"
@@ -13792,15 +15787,6 @@ msgstr "ارفع أو اختر"
 #: templates/admin/settings.php:447 assets/js/cert-builder.js:79
 msgid "Default"
 msgstr "الافتراضي"
-
-#: templates/admin/settings.php:447 assets/js/course-builder.js:842
-#: assets/js/exam-builder.js:304
-msgid "None"
-msgstr "لا يوجد"
-
-#: templates/admin/settings.php:455
-msgid "Choose image"
-msgstr "اختر صورة"
 
 #: templates/admin/settings.php:463
 msgid "Changes apply to the whole site as soon as you save."
@@ -14660,7 +16646,7 @@ msgid "%d out of 5"
 msgstr "%d من 5"
 
 #: templates/course/single.php:381 assets/js/course-builder.js:411
-#: assets/js/course-builder.js:977
+#: assets/js/course-builder.js:1009
 msgid "Course files"
 msgstr "ملفات الكورس"
 
@@ -15119,10 +17105,6 @@ msgstr "كورساتي"
 msgid "Grade assignments"
 msgstr "تصحيح الواجبات"
 
-#: templates/dashboard/page.php:64
-msgid "Student questions"
-msgstr "أسئلة الطلاب"
-
 #: templates/dashboard/page.php:70
 msgid "Account"
 msgstr "الحساب"
@@ -15163,18 +17145,14 @@ msgid "About you"
 msgstr "نبذة عنك"
 
 #: templates/dashboard/settings.php:85 templates/profile/account-panel.php:29
-#: assets/js/course-builder.js:544 assets/js/course-builder.js:682
-#: assets/js/course-builder.js:785 assets/js/exam-builder.js:1268
+#: assets/js/course-builder.js:564 assets/js/course-builder.js:702
+#: assets/js/course-builder.js:805 assets/js/exam-builder.js:1268
 msgid "Save"
 msgstr "حفظ"
 
 #: templates/dashboard/settings.php:91
 msgid "Sign-in and security"
 msgstr "تسجيل الدخول والأمان"
-
-#: templates/dashboard/settings.php:95 templates/dashboard/settings.php:112
-msgid "Add"
-msgstr "إضافة"
 
 #: templates/dashboard/settings.php:100
 msgid "New email"
@@ -15466,7 +17444,7 @@ msgid "Show hint"
 msgstr "إظهار تلميح"
 
 #: templates/exam/page.php:113 assets/js/cert-builder.js:127
-#: assets/js/course-builder.js:824 assets/js/course-builder.js:875
+#: assets/js/course-builder.js:844 assets/js/course-builder.js:896
 #: assets/js/exam-builder.js:391
 msgid "Saved"
 msgstr "تم الحفظ"
@@ -15486,9 +17464,9 @@ msgid "Select up to %d."
 msgstr "اختر حتى %d."
 
 #: templates/exam/page.php:118 assets/js/cert-builder.js:118
-#: assets/js/course-builder.js:336 assets/js/course-builder.js:609
-#: assets/js/course-builder.js:625 assets/js/course-builder.js:745
-#: assets/js/course-builder.js:818 assets/js/exam-builder.js:384
+#: assets/js/course-builder.js:336 assets/js/course-builder.js:629
+#: assets/js/course-builder.js:645 assets/js/course-builder.js:765
+#: assets/js/course-builder.js:838 assets/js/exam-builder.js:384
 #: assets/js/exam-builder.js:796 assets/js/exam-builder.js:996
 msgid "Saving…"
 msgstr "جارٍ الحفظ…"
@@ -15931,7 +17909,7 @@ msgstr "لكل سؤال"
 #. translators: %d: minutes
 #. translators: 1: pass 2: total
 #: templates/exam/page.php:602 templates/learn/page.php:192
-#: assets/js/course-builder.js:842 assets/js/exam-builder.js:853
+#: assets/js/course-builder.js:862 assets/js/exam-builder.js:853
 msgid "Time limit"
 msgstr "الوقت المحدد"
 
@@ -16077,10 +18055,6 @@ msgstr "يبدأ المؤقت فور الضغط على «ابدأ»."
 #: templates/exam/page.php:762
 msgid "Your answers are saved as you go."
 msgstr "تُحفظ إجاباتك أولًا بأول."
-
-#: templates/learn/live-item.php:28
-msgid "Online"
-msgstr "أونلاين"
 
 #: templates/learn/live-item.php:31
 msgid "Upcoming live class"
@@ -16269,7 +18243,7 @@ msgid "now"
 msgstr "الآن"
 
 #: templates/learn/page.php:346 assets/js/course-builder.js:323
-#: assets/js/course-builder.js:774
+#: assets/js/course-builder.js:794
 msgid "Free preview"
 msgstr "معاينة مجانية"
 
@@ -16419,10 +18393,6 @@ msgstr "أضف متغيرًا"
 #: assets/js/cert-builder.js:57
 msgid "Add a variable…"
 msgstr "أضف متغيرًا…"
-
-#: assets/js/cert-builder.js:60 assets/js/cert-builder.js:282
-msgid "Logo"
-msgstr "الشعار"
 
 #: assets/js/cert-builder.js:61 assets/js/cert-builder.js:191
 #: assets/js/cert-builder.js:266
@@ -16657,8 +18627,8 @@ msgstr "إرجاع للخلف"
 msgid "Backward"
 msgstr "للخلف"
 
-#: assets/js/course-builder.js:62 assets/js/course-builder.js:648
-#: assets/js/course-builder.js:718 assets/js/exam-builder.js:1011
+#: assets/js/course-builder.js:62 assets/js/course-builder.js:668
+#: assets/js/course-builder.js:738 assets/js/exam-builder.js:1011
 msgid "Something went wrong. Try again."
 msgstr "حدث خطأ ما. حاول مرة أخرى."
 
@@ -16956,12 +18926,12 @@ msgstr "انشر لاحقًا، أو اعرضه بحالة «قريبًا» مع
 msgid "Featured Image"
 msgstr "الصورة البارزة"
 
-#: assets/js/course-builder.js:231 assets/js/course-builder.js:834
+#: assets/js/course-builder.js:231 assets/js/course-builder.js:854
 #: assets/js/exam-builder.js:832
 msgid "Replace"
 msgstr "استبدال"
 
-#: assets/js/course-builder.js:231 assets/js/course-builder.js:834
+#: assets/js/course-builder.js:231 assets/js/course-builder.js:854
 #: assets/js/exam-builder.js:267
 msgid "Remove image"
 msgstr "إزالة الصورة"
@@ -17030,7 +19000,7 @@ msgid ""
 msgstr "الوحدات تجمع دروسك وامتحاناتك وواجباتك، مثل «الأسبوع 1» أو «مقدمة»."
 
 #: assets/js/course-builder.js:284 assets/js/course-builder.js:301
-#: assets/js/course-builder.js:541 assets/js/course-builder.js:544
+#: assets/js/course-builder.js:561 assets/js/course-builder.js:564
 msgid "Add topic"
 msgstr "إضافة وحدة"
 
@@ -17042,7 +19012,7 @@ msgstr "عنصر واحد"
 msgid "%d items"
 msgstr "%d عناصر"
 
-#: assets/js/course-builder.js:290 assets/js/course-builder.js:541
+#: assets/js/course-builder.js:290 assets/js/course-builder.js:561
 msgid "Edit topic"
 msgstr "تعديل الوحدة"
 
@@ -17104,11 +19074,11 @@ msgstr "طلاب الصف الأول الثانوي المستعدون للام�
 msgid "Total course duration"
 msgstr "المدة الإجمالية للكورس"
 
-#: assets/js/course-builder.js:403 assets/js/course-builder.js:494
+#: assets/js/course-builder.js:403 assets/js/course-builder.js:514
 msgid "Hours"
 msgstr "الساعات"
 
-#: assets/js/course-builder.js:403 assets/js/course-builder.js:494
+#: assets/js/course-builder.js:403 assets/js/course-builder.js:514
 msgid "Minutes"
 msgstr "الدقائق"
 
@@ -17148,187 +19118,210 @@ msgstr "يجب أن يُتمّ الطلاب هذه الكورسات قبل ال�
 msgid "Downloadable files for enrolled students, such as a syllabus."
 msgstr "ملفات قابلة للتنزيل للطلاب المسجّلين، مثل خطة الكورس."
 
-#: assets/js/course-builder.js:411 assets/js/course-builder.js:775
-#: assets/js/course-builder.js:790
+#: assets/js/course-builder.js:411 assets/js/course-builder.js:795
+#: assets/js/course-builder.js:810
 msgid "Add files"
 msgstr "إضافة ملفات"
 
-#: assets/js/course-builder.js:427 assets/js/exam-builder.js:85
+#: assets/js/course-builder.js:426
+msgid ""
+"How the course shows in Google and other search engines. Empty fields are "
+"filled from the course."
+msgstr ""
+"كيف يظهر الكورس في Google ومحركات البحث الأخرى. تُعبّأ الحقول الفارغة من "
+"بيانات الكورس."
+
+#: assets/js/course-builder.js:430
+msgid "The main phrase this course should rank for."
+msgstr "العبارة الأساسية التي يجب أن يظهر بها هذا الكورس في نتائج البحث."
+
+#: assets/js/course-builder.js:432
+msgid "Hide from search engines"
+msgstr "إخفاء عن محركات البحث"
+
+#: assets/js/course-builder.js:432
+msgid ""
+"The course page stays open to visitors but asks search engines not to list "
+"it."
+msgstr ""
+"تبقى صفحة الكورس مفتوحة للزوار، لكنها تطلب من محركات البحث عدم إدراجها."
+
+#: assets/js/course-builder.js:447 assets/js/exam-builder.js:85
 #: assets/js/exam-builder.js:713
 msgid "Close"
 msgstr "إغلاق"
 
-#: assets/js/course-builder.js:458
+#: assets/js/course-builder.js:478
 msgid "Create “%s”"
 msgstr "إنشاء «%s»"
 
-#: assets/js/course-builder.js:459
+#: assets/js/course-builder.js:479
 msgid "Nothing found."
 msgstr "لم يُعثر على شيء."
 
-#: assets/js/course-builder.js:477
+#: assets/js/course-builder.js:497
 msgid "Upload"
 msgstr "رفع"
 
-#: assets/js/course-builder.js:477
+#: assets/js/course-builder.js:497
 msgid "External file URL"
 msgstr "رابط الملف الخارجي"
 
-#: assets/js/course-builder.js:481
+#: assets/js/course-builder.js:501
 msgid "Video source"
 msgstr "مصدر الفيديو"
 
-#: assets/js/course-builder.js:481
+#: assets/js/course-builder.js:501
 msgid "No video"
 msgstr "بدون فيديو"
 
-#: assets/js/course-builder.js:489
+#: assets/js/course-builder.js:509
 msgid "Video #%d"
 msgstr "فيديو رقم %d"
 
-#: assets/js/course-builder.js:489
+#: assets/js/course-builder.js:509
 msgid "Choose or upload a video"
 msgstr "اختر فيديو أو ارفعه"
 
-#: assets/js/course-builder.js:489
+#: assets/js/course-builder.js:509
 msgid ""
 "Uploaded videos are protected: watermark, expiring links and no download."
 msgstr ""
 "الفيديوهات المرفوعة محمية: علامة مائية، وروابط تنتهي صلاحيتها، وبدون تنزيل."
 
-#: assets/js/course-builder.js:492
+#: assets/js/course-builder.js:512
 msgid "Bunny video ID"
 msgstr "معرّف فيديو Bunny"
 
-#: assets/js/course-builder.js:492
+#: assets/js/course-builder.js:512
 msgid "Video link"
 msgstr "رابط الفيديو"
 
-#: assets/js/course-builder.js:494
+#: assets/js/course-builder.js:514
 msgid "Video length"
 msgstr "مدة الفيديو"
 
-#: assets/js/course-builder.js:494
+#: assets/js/course-builder.js:514
 msgid "h"
 msgstr "س"
 
-#: assets/js/course-builder.js:494
+#: assets/js/course-builder.js:514
 msgid "m"
 msgstr "د"
 
-#: assets/js/course-builder.js:494
+#: assets/js/course-builder.js:514
 msgid "Seconds"
 msgstr "الثواني"
 
-#: assets/js/course-builder.js:494
+#: assets/js/course-builder.js:514
 msgid "s"
 msgstr "ث"
 
-#: assets/js/course-builder.js:511
+#: assets/js/course-builder.js:531
 msgid "Choose a video"
 msgstr "اختر فيديو"
 
-#: assets/js/course-builder.js:523
+#: assets/js/course-builder.js:543
 msgid "Intro video"
 msgstr "الفيديو التعريفي"
 
-#: assets/js/course-builder.js:523
+#: assets/js/course-builder.js:543
 msgid "Use this video"
 msgstr "استخدم هذا الفيديو"
 
-#: assets/js/course-builder.js:542
+#: assets/js/course-builder.js:562
 msgid "Topic name"
 msgstr "اسم الوحدة"
 
-#: assets/js/course-builder.js:542
+#: assets/js/course-builder.js:562
 msgid "e.g. Week 1 · Inside the cell"
 msgstr "مثلًا: الأسبوع 1 · داخل الخلية"
 
-#: assets/js/course-builder.js:570 assets/js/course-builder.js:932
+#: assets/js/course-builder.js:590 assets/js/course-builder.js:964
 #: assets/js/exam-builder.js:1111
 msgid "Leave without saving your changes?"
 msgstr "المغادرة دون حفظ تغييراتك؟"
 
-#: assets/js/course-builder.js:579
+#: assets/js/course-builder.js:599
 msgid "Add an exam"
 msgstr "أضف امتحانًا"
 
-#: assets/js/course-builder.js:580
+#: assets/js/course-builder.js:600
 msgid "Existing exam"
 msgstr "امتحان موجود"
 
-#: assets/js/course-builder.js:581
+#: assets/js/course-builder.js:601
 msgid "Exam name"
 msgstr "اسم الامتحان"
 
-#: assets/js/course-builder.js:581
+#: assets/js/course-builder.js:601
 msgid "e.g. Topic 1 check"
 msgstr "مثلًا: اختبار الوحدة 1"
 
-#: assets/js/course-builder.js:581
+#: assets/js/course-builder.js:601
 msgid "You add the questions and rules in the exam builder."
 msgstr "تضيف الأسئلة والقواعد من منشئ الامتحان."
 
-#: assets/js/course-builder.js:582
+#: assets/js/course-builder.js:602
 msgid "Search your exams"
 msgstr "ابحث في امتحاناتك"
 
-#: assets/js/course-builder.js:583
+#: assets/js/course-builder.js:603
 msgid "Add exam"
 msgstr "إضافة امتحان"
 
-#: assets/js/course-builder.js:583
+#: assets/js/course-builder.js:603
 msgid "Add and build"
 msgstr "إضافة وبناء"
 
-#: assets/js/course-builder.js:599 assets/js/course-builder.js:707
+#: assets/js/course-builder.js:619 assets/js/course-builder.js:727
 msgid "Already in this course"
 msgstr "موجود في هذا الكورس بالفعل"
 
-#: assets/js/course-builder.js:599 assets/js/course-builder.js:707
+#: assets/js/course-builder.js:619 assets/js/course-builder.js:727
 msgid "In “%s”"
 msgstr "في «%s»"
 
-#: assets/js/course-builder.js:601
+#: assets/js/course-builder.js:621
 msgid "No exams match."
 msgstr "لا توجد امتحانات مطابقة."
 
-#: assets/js/course-builder.js:601
+#: assets/js/course-builder.js:621
 msgid "You have no exams yet. Make a new one."
 msgstr "ليس لديك امتحانات بعد. أنشئ امتحانًا جديدًا."
 
-#: assets/js/course-builder.js:607
+#: assets/js/course-builder.js:627
 msgid "Exam added"
 msgstr "تمت إضافة الامتحان"
 
-#: assets/js/course-builder.js:645
+#: assets/js/course-builder.js:665
 msgid "Edit live class"
 msgstr "تعديل الحصة المباشرة"
 
-#: assets/js/course-builder.js:645
+#: assets/js/course-builder.js:665
 msgid "Add a live class"
 msgstr "أضف حصة مباشرة"
 
-#: assets/js/course-builder.js:660
+#: assets/js/course-builder.js:680
 msgid "Existing live class"
 msgstr "حصة مباشرة موجودة"
 
-#: assets/js/course-builder.js:666
+#: assets/js/course-builder.js:686
 msgid "Length (minutes)"
 msgstr "المدة (بالدقائق)"
 
-#: assets/js/course-builder.js:669
+#: assets/js/course-builder.js:689
 msgid ""
 "Students see the time in their own time zone. Join opens %d minutes before "
 "the start."
 msgstr ""
 "يرى الطلاب الوقت بتوقيتهم المحلي. يُتاح الانضمام قبل البداية بـ %d دقيقة."
 
-#: assets/js/course-builder.js:672
+#: assets/js/course-builder.js:692
 msgid "Create the Zoom meeting for me"
 msgstr "أنشئ اجتماع Zoom نيابةً عني"
 
-#: assets/js/course-builder.js:672
+#: assets/js/course-builder.js:692
 msgid ""
 "Uses Settings › Zoom & Meet › Meeting defaults. Changes to the title or time"
 " update it in Zoom."
@@ -17336,7 +19329,7 @@ msgstr ""
 "يستخدم الإعدادات › Zoom وMeet › إعدادات الاجتماع الافتراضية. أي تغيير في "
 "العنوان أو الوقت يُحدَّث في Zoom."
 
-#: assets/js/course-builder.js:673
+#: assets/js/course-builder.js:693
 msgid ""
 "Paste the Zoom link below, or connect Zoom in Settings › Zoom & Meet to "
 "create meetings automatically."
@@ -17344,11 +19337,11 @@ msgstr ""
 "الصق رابط Zoom أدناه، أو اربط Zoom من الإعدادات › Zoom وMeet لإنشاء "
 "الاجتماعات تلقائيًا."
 
-#: assets/js/course-builder.js:675
+#: assets/js/course-builder.js:695
 msgid "Create the Meet meeting for me"
 msgstr "أنشئ اجتماع Meet نيابةً عني"
 
-#: assets/js/course-builder.js:675
+#: assets/js/course-builder.js:695
 msgid ""
 "Adds an event to the connected Google Calendar with a Meet link. Changes to "
 "the title or time update it."
@@ -17356,7 +19349,7 @@ msgstr ""
 "يضيف حدثًا إلى Google Calendar المربوط مع رابط Meet. أي تغيير في العنوان أو "
 "الوقت يحدّثه."
 
-#: assets/js/course-builder.js:676
+#: assets/js/course-builder.js:696
 msgid ""
 "Paste the Meet link below, or connect a Google account in Settings › Zoom & "
 "Meet to create Meet links automatically."
@@ -17364,218 +19357,218 @@ msgstr ""
 "الصق رابط Meet أدناه، أو اربط حساب Google من الإعدادات › Zoom وMeet لإنشاء "
 "روابط Meet تلقائيًا."
 
-#: assets/js/course-builder.js:677
+#: assets/js/course-builder.js:697
 msgid "Students only get the link when Join opens."
 msgstr "لا يحصل الطلاب على الرابط إلا عند إتاحة الانضمام."
 
-#: assets/js/course-builder.js:680
+#: assets/js/course-builder.js:700
 msgid "Search live classes"
 msgstr "البحث في الحصص المباشرة"
 
-#: assets/js/course-builder.js:682
+#: assets/js/course-builder.js:702
 msgid "Add live class"
 msgstr "إضافة حصة مباشرة"
 
-#: assets/js/course-builder.js:709
+#: assets/js/course-builder.js:729
 msgid "No live classes match."
 msgstr "لا توجد حصص مباشرة مطابقة."
 
-#: assets/js/course-builder.js:709
+#: assets/js/course-builder.js:729
 msgid "No live classes yet. Make a new one."
 msgstr "لا توجد حصص مباشرة بعد. أنشئ حصة جديدة."
 
-#: assets/js/course-builder.js:715
+#: assets/js/course-builder.js:735
 msgid "Live class saved"
 msgstr "تم حفظ الحصة المباشرة"
 
-#: assets/js/course-builder.js:715
+#: assets/js/course-builder.js:735
 msgid "Live class added"
 msgstr "تمت إضافة الحصة المباشرة"
 
-#: assets/js/course-builder.js:745
+#: assets/js/course-builder.js:765
 msgid "Creating the Zoom meeting…"
 msgstr "جارٍ إنشاء اجتماع Zoom…"
 
-#: assets/js/course-builder.js:745
+#: assets/js/course-builder.js:765
 msgid "Creating the Meet meeting…"
 msgstr "جارٍ إنشاء اجتماع Meet…"
 
-#: assets/js/course-builder.js:755
+#: assets/js/course-builder.js:775
 msgid "Edit assignment"
 msgstr "تعديل الواجب"
 
-#: assets/js/course-builder.js:755
+#: assets/js/course-builder.js:775
 msgid "Edit lesson"
 msgstr "تعديل الدرس"
 
-#: assets/js/course-builder.js:755
+#: assets/js/course-builder.js:775
 msgid "New assignment"
 msgstr "واجب جديد"
 
-#: assets/js/course-builder.js:755
+#: assets/js/course-builder.js:775
 msgid "New lesson"
 msgstr "درس جديد"
 
-#: assets/js/course-builder.js:769
+#: assets/js/course-builder.js:789
 msgid "Assignment name"
 msgstr "اسم الواجب"
 
-#: assets/js/course-builder.js:769
+#: assets/js/course-builder.js:789
 msgid "Lesson name"
 msgstr "اسم الدرس"
 
-#: assets/js/course-builder.js:770
+#: assets/js/course-builder.js:790
 msgid "Instructions"
 msgstr "التعليمات"
 
-#: assets/js/course-builder.js:770
+#: assets/js/course-builder.js:790
 msgid "Lesson content"
 msgstr "محتوى الدرس"
 
-#: assets/js/course-builder.js:771
+#: assets/js/course-builder.js:791
 msgid "Edit in WordPress editor"
 msgstr "التحرير في محرر WordPress"
 
-#: assets/js/course-builder.js:774
+#: assets/js/course-builder.js:794
 msgid "Anyone can watch this lesson without enrolling."
 msgstr "يمكن لأي شخص مشاهدة هذا الدرس دون تسجيل."
 
-#: assets/js/course-builder.js:775
+#: assets/js/course-builder.js:795
 msgid "Attachments"
 msgstr "المرفقات"
 
-#: assets/js/course-builder.js:775
+#: assets/js/course-builder.js:795
 msgid "Exercise files"
 msgstr "ملفات التمارين"
 
-#: assets/js/course-builder.js:776 assets/js/course-builder.js:798
-#: assets/js/course-builder.js:945
+#: assets/js/course-builder.js:796 assets/js/course-builder.js:818
+#: assets/js/course-builder.js:977
 msgid "Featured image"
 msgstr "الصورة البارزة"
 
-#: assets/js/course-builder.js:777
+#: assets/js/course-builder.js:797
 msgid "Unlocks on"
 msgstr "يُفتح في"
 
-#: assets/js/course-builder.js:778
+#: assets/js/course-builder.js:798
 msgid "Unlocks after (days from enrolment)"
 msgstr "يُفتح بعد (أيام من التسجيل)"
 
-#: assets/js/course-builder.js:779
+#: assets/js/course-builder.js:799
 msgid "Unlocks after finishing"
 msgstr "يُفتح بعد إنهاء"
 
-#: assets/js/course-builder.js:779
+#: assets/js/course-builder.js:799
 msgid "Add other items to the curriculum first."
 msgstr "أضف عناصر أخرى إلى المنهج أولًا."
 
-#: assets/js/course-builder.js:780
+#: assets/js/course-builder.js:800
 msgid "This course unlocks items in order."
 msgstr "هذا الكورس يفتح العناصر بالترتيب."
 
-#: assets/js/course-builder.js:781 assets/js/exam-builder.js:829
+#: assets/js/course-builder.js:801 assets/js/exam-builder.js:829
 msgid "Drafts are hidden from students."
 msgstr "المسودات مخفية عن الطلاب."
 
-#: assets/js/course-builder.js:785
+#: assets/js/course-builder.js:805
 msgid "Add assignment"
 msgstr "إضافة واجب"
 
-#: assets/js/course-builder.js:785
+#: assets/js/course-builder.js:805
 msgid "Add lesson"
 msgstr "إضافة درس"
 
-#: assets/js/course-builder.js:824
+#: assets/js/course-builder.js:844
 msgid "Assignment added"
 msgstr "تمت إضافة الواجب"
 
-#: assets/js/course-builder.js:824
+#: assets/js/course-builder.js:844
 msgid "Lesson added"
 msgstr "تمت إضافة الدرس"
 
-#: assets/js/course-builder.js:828 assets/js/exam-builder.js:397
+#: assets/js/course-builder.js:848 assets/js/exam-builder.js:397
 #: assets/js/exam-builder.js:1275
 msgid "It couldn’t be saved."
 msgstr "تعذّر الحفظ."
 
-#: assets/js/course-builder.js:835 assets/js/exam-builder.js:268
+#: assets/js/course-builder.js:855 assets/js/exam-builder.js:268
 msgid "Add image"
 msgstr "إضافة صورة"
 
-#: assets/js/course-builder.js:840
+#: assets/js/course-builder.js:860
 msgid "Rules"
 msgstr "القواعد"
 
-#: assets/js/course-builder.js:841
+#: assets/js/course-builder.js:861
 msgid "Total points"
 msgstr "مجموع الدرجات"
 
-#: assets/js/course-builder.js:841
+#: assets/js/course-builder.js:861
 msgid "Minimum pass points"
 msgstr "الحد الأدنى لدرجة النجاح"
 
-#: assets/js/course-builder.js:842
+#: assets/js/course-builder.js:862
 msgid "weeks"
 msgstr "أسابيع"
 
-#: assets/js/course-builder.js:843
+#: assets/js/course-builder.js:863
 msgid "Deadline starts when opened"
 msgstr "يبدأ الموعد النهائي عند الفتح"
 
-#: assets/js/course-builder.js:843
+#: assets/js/course-builder.js:863
 msgid "Otherwise it counts from enrolment."
 msgstr "وإلا فيُحسب من تاريخ التسجيل."
 
-#: assets/js/course-builder.js:844
+#: assets/js/course-builder.js:864
 msgid "Files per submission (0 = text only)"
 msgstr "عدد الملفات لكل تسليم (0 = نص فقط)"
 
-#: assets/js/course-builder.js:844
+#: assets/js/course-builder.js:864
 msgid "Maximum file size (MB)"
 msgstr "أقصى حجم للملف (ميجابايت)"
 
-#: assets/js/course-builder.js:845
+#: assets/js/course-builder.js:865
 msgid "Allow resubmission"
 msgstr "السماح بإعادة التسليم"
 
-#: assets/js/course-builder.js:845
+#: assets/js/course-builder.js:865
 msgid "Maximum resubmissions"
 msgstr "أقصى عدد لإعادة التسليم"
 
-#: assets/js/course-builder.js:874
+#: assets/js/course-builder.js:895
 msgid "Sent for review"
 msgstr "أُرسل للمراجعة"
 
-#: assets/js/course-builder.js:874
+#: assets/js/course-builder.js:895
 msgid "Saved as draft"
 msgstr "حُفظ كمسودة"
 
-#: assets/js/course-builder.js:922 assets/js/exam-builder.js:463
+#: assets/js/course-builder.js:954 assets/js/exam-builder.js:463
 #: assets/js/exam-builder.js:1103
 msgid "Link address"
 msgstr "عنوان الرابط"
 
-#: assets/js/course-builder.js:923 assets/js/exam-builder.js:464
+#: assets/js/course-builder.js:955 assets/js/exam-builder.js:464
 msgid "Insert image"
 msgstr "إدراج صورة"
 
-#: assets/js/course-builder.js:940
+#: assets/js/course-builder.js:972
 msgid "Pick a date and time in the future, then press Schedule."
 msgstr "اختر تاريخًا ووقتًا في المستقبل، ثم اضغط «جدولة»."
 
-#: assets/js/course-builder.js:952
+#: assets/js/course-builder.js:984
 msgid "Find or create a tag"
 msgstr "ابحث عن وسم أو أنشئه"
 
-#: assets/js/course-builder.js:952
+#: assets/js/course-builder.js:984
 msgid "Find or create a category"
 msgstr "ابحث عن تصنيف أو أنشئه"
 
-#: assets/js/course-builder.js:962
+#: assets/js/course-builder.js:994
 msgid "Search instructors by name or email"
 msgstr "ابحث عن المدرّسين بالاسم أو البريد الإلكتروني"
 
-#: assets/js/course-builder.js:990
+#: assets/js/course-builder.js:1022
 msgid ""
 "Delete “%s”? Its %d items move out of the curriculum (lessons are kept and "
 "can be added again)."
@@ -17583,26 +19576,26 @@ msgstr ""
 "حذف «%s»؟ ستخرج عناصرها البالغة %d من المنهج (تبقى الدروس ويمكن إضافتها مرة "
 "أخرى)."
 
-#: assets/js/course-builder.js:990
+#: assets/js/course-builder.js:1022
 msgid "Delete “%s”?"
 msgstr "حذف «%s»؟"
 
-#: assets/js/course-builder.js:1006
+#: assets/js/course-builder.js:1038
 msgid "Exam copied as a draft"
 msgstr "تم نسخ الامتحان كمسودة"
 
-#: assets/js/course-builder.js:1010 assets/js/exam-builder.js:1301
+#: assets/js/course-builder.js:1042 assets/js/exam-builder.js:1301
 msgid "Duplicated"
 msgstr "تم التكرار"
 
-#: assets/js/course-builder.js:1015
+#: assets/js/course-builder.js:1047
 msgid ""
 "Remove “%s” from this course? The exam and its results are kept; you’ll find"
 " it under Exams."
 msgstr ""
 "إزالة «%s» من هذا الكورس؟ يبقى الامتحان ونتائجه، وستجده في قسم الامتحانات."
 
-#: assets/js/course-builder.js:1019
+#: assets/js/course-builder.js:1051
 msgid ""
 "Remove “%s” from this course? The live class itself is kept; you’ll find it "
 "under Live Classes."
@@ -17611,7 +19604,7 @@ msgstr ""
 "المباشرة."
 
 #. translators: %s: item title
-#: assets/js/course-builder.js:1023
+#: assets/js/course-builder.js:1055
 msgid "Delete “%s”? It moves to the trash."
 msgstr "حذف «%s»؟ سيُنقل إلى المهملات."
 
@@ -17706,10 +19699,6 @@ msgstr "تلميح"
 #: assets/js/exam-builder.js:230
 msgid "Shown when the student asks for it"
 msgstr "يظهر عندما يطلبه الطالب"
-
-#: assets/js/exam-builder.js:231
-msgid "Tags"
-msgstr "الوسوم"
 
 #: assets/js/exam-builder.js:231
 msgid "e.g. cells, energy"
@@ -18589,10 +20578,6 @@ msgid "Show the score as"
 msgstr "عرض الدرجة كـ"
 
 #: assets/js/exam-builder.js:880
-msgid "Both"
-msgstr "كلاهما"
-
-#: assets/js/exam-builder.js:880
 msgid "Hidden"
 msgstr "مخفية"
 
@@ -18928,10 +20913,6 @@ msgid ""
 "No ranges yet. For example: 0–49% “Review chapter 2”, 90–100% “Excellent "
 "work”."
 msgstr "لا توجد نطاقات بعد. مثال: 0–49% «راجع الفصل 2»، و90–100% «عمل ممتاز»."
-
-#: assets/js/exam-builder.js:966
-msgid "Keyword"
-msgstr "الكلمة المفتاحية"
 
 #: assets/js/exam-builder.js:967
 msgid "From percent"

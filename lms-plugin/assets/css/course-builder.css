@@ -243,3 +243,9 @@ p.yb-mut{margin:-8px 0 16px;font-size:14px}
 .yb-lv-row .yb-f{min-width:0;margin-bottom:18px}
 .yb-modal [data-lzoom] .yb-row{border-top:0;padding-top:4px}
 @media (max-width:560px){.yb-lv-row{grid-template-columns:1fr}}
+/* Search engines card (Yalla SEO): the Google preview. */
+.yb-serp{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px;background:var(--input);font-family:arial,sans-serif}
+.yb-serp-u{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yb-serp-t{font-size:18px;line-height:1.3;color:#8ab4f8;margin:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-yl-theme="light"] .yb-serp-t{color:#1a0dab}
+.yb-serp-d{font-size:13px;line-height:1.55;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}

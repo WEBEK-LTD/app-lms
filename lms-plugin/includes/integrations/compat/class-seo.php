@@ -99,7 +99,8 @@ final class Seo {
 
 	/** Course structured data, and the description when no SEO plugin prints one. */
 	public function head() {
-		if ( ! is_singular( Post_Types::COURSE ) ) {
+		// Yalla SEO (Yalla Admin › SEO) prints the full course description and structured data itself.
+		if ( ! is_singular( Post_Types::COURSE ) || ! apply_filters( 'yalla_lms_print_course_seo', true ) ) {
 			return;
 		}
 		$post = get_queried_object();

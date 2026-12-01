@@ -404,13 +404,33 @@
           (S.c.stats.runtime ? '<span class="yb-hint">' + esc(sprintf(__('Lesson videos add up to %s.', 'yalla-lms'), runtime(S.c.stats.runtime))) + '</span>' : '') + '</div>' +
           ta('settings.materials', __('Materials included', 'yalla-lms'), __('One item per line.', 'yalla-lms'), __('12 hours of video\nPrintable revision sheets', 'yalla-lms')) +
           ta('settings.requirements', __('Requirements', 'yalla-lms'), __('One item per line.', 'yalla-lms'), __('Basic biology from Grade 9', 'yalla-lms')) +
-        '</section>' +
+        '</section>' + seoCard() +
       '</div>' +
       '<aside class="yb-side">' +
         '<section class="yb-card"><h4>' + esc(__('Prerequisites', 'yalla-lms')) + '</h4><p class="yb-mut sm">' + esc(__('Students must complete these courses before they can enrol.', 'yalla-lms')) + '</p><div class="yb-chips" data-prereqs>' + (S.prereqNames || []).map(function (p) { return '<span class="yb-chip">' + esc(p.name) + '<button type="button" data-a="rm-prereq" data-id="' + esc(p.id) + '" aria-label="' + esc(__('Remove', 'yalla-lms')) + '">' + icon('x', 13) + '</button></span>'; }).join('') + '<button type="button" class="yb-chip add" data-a="add-prereq">' + icon('plus', 13) + esc(__('Course', 'yalla-lms')) + '</button></div></section>' +
         '<section class="yb-card"><h4>' + esc(__('Course files', 'yalla-lms')) + '</h4><p class="yb-mut sm">' + esc(__('Downloadable files for enrolled students, such as a syllabus.', 'yalla-lms')) + '</p><div data-files>' + files(S.courseFiles || []) + '</div><button type="button" class="yb-btn wide" data-a="add-course-files">' + icon('paperclip', 16) + esc(__('Add files', 'yalla-lms')) + '</button></section>' +
         '<section class="yb-card"><h4>' + esc(__('Certificate', 'yalla-lms')) + '</h4><select class="yb-in" data-bind="settings.certificate" aria-label="' + esc(__('Certificate', 'yalla-lms')) + '">' + certs + '</select></section>' +
       '</aside></div>';
+  }
+
+  /* Search engines (Yalla SEO): title, description, keywords, noindex, and how the course looks in Google. */
+  function seoVars(v) {
+    var o = S.c.seo || {};
+    return String(v || '').replace(/%sep%/g, o.sep || '|').replace(/%sitename%/g, o.site || '').replace(/%title%/g, S.c.title || '').replace(/%[a-z_]+%/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function seoCard() {
+    var o = S.c.seo;
+    if (!o) return '';
+    var title = seoVars(o.title || o.auto_title || S.c.title), desc = o.desc || o.auto_desc || '';
+    function cnt(v, lo, hi) { var n = (v || '').length; return '<span class="yb-hint" data-seo-count="' + lo + ',' + hi + '">' + esc(sprintf(__('%1$d characters (best %2$d–%3$d)', 'yalla-lms'), n, lo, hi)) + '</span>'; }
+    return '<section class="yb-card yb-seo"><h3>' + esc(__('Search engines', 'yalla-lms')) + '</h3><p class="yb-mut">' + esc(__('How the course shows in Google and other search engines. Empty fields are filled from the course.', 'yalla-lms')) + '</p>' +
+      '<div class="yb-serp" aria-label="' + esc(__('Google preview', 'yalla-lms')) + '"><div class="yb-serp-u">' + esc((S.c.link || '').replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</div><div class="yb-serp-t" data-seo-out="title">' + esc(title) + '</div><div class="yb-serp-d" data-seo-out="desc">' + esc(desc) + '</div></div>' +
+      '<div class="yb-f"><label class="yb-lab" for="yb-seo-t">' + esc(__('SEO title', 'yalla-lms')) + '</label><input id="yb-seo-t" class="yb-in" data-bind="seo.title" data-seo-in="title" value="' + esc(o.title || '') + '" placeholder="' + esc(o.auto_title || '') + '">' + cnt(o.title || o.auto_title, 30, 60) + '</div>' +
+      '<div class="yb-f"><label class="yb-lab" for="yb-seo-d">' + esc(__('Meta description', 'yalla-lms')) + '</label><textarea id="yb-seo-d" class="yb-in" rows="3" data-bind="seo.desc" data-seo-in="desc" placeholder="' + esc(o.auto_desc || '') + '">' + esc(o.desc || '') + '</textarea>' + cnt(o.desc || o.auto_desc, 120, 160) + '</div>' +
+      '<div class="yb-two"><div class="yb-f"><label class="yb-lab" for="yb-seo-k">' + esc(__('Focus keyword', 'yalla-lms')) + '</label><input id="yb-seo-k" class="yb-in" data-bind="seo.focus" value="' + esc(o.focus || '') + '"><span class="yb-hint">' + esc(__('The main phrase this course should rank for.', 'yalla-lms')) + '</span></div>' +
+      '<div class="yb-f"><label class="yb-lab" for="yb-seo-k2">' + esc(__('Secondary keywords', 'yalla-lms')) + '</label><input id="yb-seo-k2" class="yb-in" data-bind="seo.keywords" value="' + esc(o.keywords || '') + '"><span class="yb-hint">' + esc(__('Separated by commas.', 'yalla-lms')) + '</span></div></div>' +
+      '<div class="yb-f">' + row(__('Hide from search engines', 'yalla-lms'), __('The course page stays open to visitors but asks search engines not to list it.', 'yalla-lms'), toggle('seo.noindex', !!o.noindex, __('Hide from search engines', 'yalla-lms'))) + '</div>' +
+      '</section>';
   }
 
   function files(list) {
@@ -854,6 +874,7 @@
       categories: c.categories.map(function (t) { return t.id; }), tags: c.tags.map(function (t) { return t.id; }),
       settings: Object.assign({}, c.settings, { instructors: c.instructors.map(function (p) { return p.id; }) })
     };
+    if (c.seo) body.seo = { title: c.seo.title || '', desc: c.seo.desc || '', focus: c.seo.focus || '', keywords: c.seo.keywords || '', noindex: !!c.seo.noindex };
     if (c.settings.editor === 'classic') body.content = c.content;
     if (c.author && c.can.change_owner) body.author = c.author.id;
     if (action) body.action = action;
@@ -878,6 +899,17 @@
   }
 
   /* ----------------------------------------------------------- bindings */
+
+  // Search engines card: the live Google preview and the character counts.
+  host.addEventListener('input', function (e) {
+    var el = e.target, k = el.getAttribute && el.getAttribute('data-seo-in');
+    if (!k) return;
+    var card = el.closest('.yb-seo'), v = el.value.trim() || el.getAttribute('placeholder') || '';
+    var out = card && card.querySelector('[data-seo-out="' + k + '"]');
+    if (out) out.textContent = seoVars(v);
+    var c = el.parentNode.querySelector('[data-seo-count]');
+    if (c) { var r = c.getAttribute('data-seo-count').split(','); c.textContent = sprintf(__('%1$d characters (best %2$d–%3$d)', 'yalla-lms'), v.length, +r[0], +r[1]); }
+  });
 
   host.addEventListener('input', function (e) {
     var el = e.target, path = el.getAttribute('data-bind');

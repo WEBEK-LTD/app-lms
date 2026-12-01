@@ -3,7 +3,7 @@
  * Plugin Name:       Yalla LMS
  * Plugin URI:        https://yallapp.com.tr
  * Description:       Courses, exams, content protection, WhatsApp sign-in and a full admin for academies. Activated with a code from your Yallapp dashboard.
- * Version:           1.3.6
+ * Version:           1.3.7
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Yallapp
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'YALLA_LMS_VERSION', '1.3.6' );
+define( 'YALLA_LMS_VERSION', '1.3.7' );
 define( 'YALLA_LMS_DB_VERSION', 6 );
 define( 'YALLA_LMS_FILE', __FILE__ );
 define( 'YALLA_LMS_DIR', plugin_dir_path( __FILE__ ) );
