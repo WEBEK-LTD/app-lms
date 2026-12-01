@@ -105,13 +105,20 @@ final class Exam {
 			'theme'             => '',         // '' = site default | light | dark.
 			'width'             => 'normal',   // narrow | normal | wide.
 			'show_progress'     => true,       // Progress bar under the top bar.
+			// Extras (Exam_Extras).
+			'feedback_time'     => 0,          // Seconds instant feedback stays before the next question (0 = wait).
+			'rating'            => false,      // Ask for a 1–5 star rating at the end.
+			'cert_on'           => false,      // Issue a certificate when passed.
+			'cert_template'     => '',         // '' = site default template.
+			'custom_fields'     => array(),    // Information form: [ { id, label, type, required, options } ].
+			'access_codes'      => array(),    // [ { code, uses } ] (uses 0 = unlimited).
 		);
 	}
 
 	const DEFAULTS_OPTION = 'yalla_lms_exam_defaults';
 
 	/** Settings for a new exam: the defaults, plus what an admin saved as the site's starting point. */
-	public static function initial_settings() {
+	public static function initial_settings( $in_course = false ) {
 		$saved = get_option( self::DEFAULTS_OPTION, array() );
 		$out   = self::defaults();
 		// Settings › Exams › Exam integrity: the starting point for proctoring.
@@ -119,9 +126,15 @@ final class Exam {
 		$out['full_screen']    = (bool) $set->enabled( 'exams.require_full_screen' );
 		$out['max_violations'] = max( 0, (int) $set->get( 'exams.tab_switch_violations_before_auto_submit', 0 ) );
 		foreach ( is_array( $saved ) ? $saved : array() as $k => $v ) {
-			if ( array_key_exists( $k, $out ) && ! in_array( $k, array( 'starts_at', 'ends_at', 'drip_date', 'drip_after', 'password' ), true ) ) {
+			if ( array_key_exists( $k, $out ) && ! in_array( $k, array( 'starts_at', 'ends_at', 'drip_date', 'drip_after', 'password', 'access_codes' ), true ) ) {
 				$out[ $k ] = $v;
 			}
+		}
+		// Settings › Course › Quiz: the starting point for exams made inside a course.
+		if ( $in_course ) {
+			$out['when_time_ends'] = 'Auto Abandon' === (string) $set->get( 'course.when_time_expires', 'Auto Submit' ) ? 'abandon' : 'submit';
+			$out['feedback_time']  = max( 0, min( 60, (int) $set->get( 'course.correct_answer_display_time', 2 ) ) );
+			$out['allow_back']     = (bool) $set->get( 'course.show_quiz_previous_button', true );
 		}
 		return $out;
 	}
@@ -189,7 +202,11 @@ final class Exam {
 				);
 			}
 		}
-		$s['intervals'] = $iv;
+		$s['intervals']     = $iv;
+		$s['feedback_time'] = min( 60, (int) $s['feedback_time'] );
+		$s['cert_template'] = sanitize_key( (string) $s['cert_template'] );
+		$s['custom_fields'] = Exam_Extras::clean_field_defs( $s['custom_fields'] );
+		$s['access_codes']  = Exam_Extras::clean_codes( $s['access_codes'] );
 		update_post_meta( $exam_id, self::META, $s );
 		return $s;
 	}

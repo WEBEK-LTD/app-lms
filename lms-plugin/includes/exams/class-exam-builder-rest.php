@@ -381,7 +381,7 @@ final class Exam_Builder_Rest {
 		if ( is_wp_error( $id ) ) {
 			return $id;
 		}
-		update_post_meta( $id, Exam::META, Exam::initial_settings() );
+		update_post_meta( $id, Exam::META, Exam::initial_settings( (bool) $course ) );
 		if ( $course ) {
 			update_post_meta( $id, '_yl_course_id', $course );
 		}
@@ -514,6 +514,7 @@ final class Exam_Builder_Rest {
 				'url' => (string) wp_get_attachment_image_url( $thumb, 'medium_large' ),
 			) : null,
 			'settings'  => Exam::settings( $id ),
+			'code_uses' => (object) Exam_Extras::code_uses( $id ),
 			'items'     => $rows,
 			'totals'    => Exam::totals( $id ),
 			'item'      => apply_filters(

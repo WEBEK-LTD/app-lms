@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Yalla theme: the Customizer texts that WPML and Polylang offer for translation (String Translation, "admin texts"). Both plugins read this file while they are active; the theme also registers these texts, and shows their language switcher, when they are ticked in Translation plugins. -->
+<wpml-config>
+	<admin-texts>
+		<key name="theme_mods_yalla">
+			<key name="yalla_hero_chip_tag" />
+			<key name="yalla_hero_chip" />
+			<key name="yalla_hero_title" />
+			<key name="yalla_hero_lead" />
+			<key name="yalla_hero_btn1" />
+			<key name="yalla_hero_btn2" />
+			<key name="yalla_paths_eyebrow" />
+			<key name="yalla_paths_title" />
+			<key name="yalla_paths_lead" />
+			<key name="yalla_courses_eyebrow" />
+			<key name="yalla_courses_title" />
+			<key name="yalla_why_eyebrow" />
+			<key name="yalla_why_title" />
+			<key name="yalla_why_lead" />
+			<key name="yalla_instructors_eyebrow" />
+			<key name="yalla_instructors_title" />
+			<key name="yalla_shop_eyebrow" />
+			<key name="yalla_shop_title" />
+			<key name="yalla_shop_lead" />
+			<key name="yalla_testimonials_eyebrow" />
+			<key name="yalla_testimonials_title" />
+			<key name="yalla_journal_eyebrow" />
+			<key name="yalla_journal_title" />
+			<key name="yalla_faq_eyebrow" />
+			<key name="yalla_faq_title" />
+			<key name="yalla_app_title" />
+			<key name="yalla_app_lead" />
+			<key name="yalla_newsletter_title" />
+			<key name="yalla_newsletter_lead" />
+			<key name="yalla_cta_title" />
+			<key name="yalla_cta_btn1" />
+			<key name="yalla_cta_btn2" />
+			<key name="yalla_footer_about" />
+			<key name="yalla_courses_lead" />
+			<key name="yalla_about_title" />
+			<key name="yalla_contact_title" />
+			<key name="yalla_copyright" />
+			<key name="yalla_address" />
+			<key name="yalla_hours" />
+			<key name="yalla_stat1_label" />
+			<key name="yalla_stat2_label" />
+			<key name="yalla_stat3_label" />
+			<key name="yalla_stat4_label" />
+		</key>
+	</admin-texts>
+</wpml-config>

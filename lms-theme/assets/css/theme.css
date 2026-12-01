@@ -67,7 +67,7 @@ html[dir=rtl] body.yl-theme{font-family:var(--yl-font-ar,Tahoma,sans-serif)}
 .yl-theme a{color:inherit;text-decoration:none}
 .yl-theme img,.yl-theme svg,.yl-theme video,.yl-theme iframe{max-width:100%}
 .yl-theme img{height:auto;display:block}
-.yl-theme button,.yl-theme input,.yl-theme select,.yl-theme textarea{font:inherit;color:inherit}
+:where(.yl-theme) :where(button,input,select,textarea){font:inherit;color:inherit}
 .yl-theme button{cursor:pointer}
 .yl-i{flex:none;display:inline-block;vertical-align:middle}
 html[dir=rtl] .yl-flip{transform:scaleX(-1)}
@@ -110,7 +110,15 @@ html[dir=rtl] .yl-flip{transform:scaleX(-1)}
 .yl-h4{font-size:18px;line-height:1.3;letter-spacing:-.02em;font-weight:700}
 [data-yl-style=noir] .yl-h1{font-size:clamp(42px,6.3vw,88px);line-height:.95;letter-spacing:-.055em;font-weight:700}
 [data-yl-style=noir] .yl-h2{font-size:clamp(28px,3.1vw,44px);line-height:1.02;font-weight:700}
-html[dir=rtl] .yl-h1,html[dir=rtl] .yl-h2,html[dir=rtl] .yl-h3,html[dir=rtl] .yl-h4{letter-spacing:0;line-height:1.25}
+html[dir=rtl] .yl-h1,html[dir=rtl] .yl-h2,html[dir=rtl] .yl-h3,html[dir=rtl] .yl-h4{letter-spacing:0;line-height:1.35}
+/* Arabic needs taller lines than the tight Latin display leading (its letters rise and fall further): Arabic pages,
+   text marked lang="ar", and headings that take their direction from Arabic text (dir="auto" or dir="rtl") on an English page. */
+:is(.yl-h1,.yl-h2,.yl-h3,.yl-h4,.yl-chero-t,.yl-foot-title,.yl-pathcard-t b,.yl-ccard-t,.yl-pcard-t,.yl-prog-t):is(:lang(ar),[dir=rtl],[dir=auto]:dir(rtl)){letter-spacing:0;line-height:1.35}
+:is(h1,h2,h3,h4,h5,h6):is(:lang(ar),[dir=rtl],[dir=auto]:dir(rtl)){letter-spacing:0}
+.yl-prose :is(h2,h3,h4):lang(ar){line-height:1.45}
+:is(.yl-lead,.yl-slead):is(:lang(ar),[dir=auto]:dir(rtl)){line-height:1.75}
+/* An Arabic lead under an Arabic heading on an English page lines up with the heading's right edge. */
+:is(.yl-lead,.yl-slead)[dir=auto]:dir(rtl){margin-inline-end:auto}
 .yl-g{color:var(--g)}
 .yl-hi{color:var(--hi)}
 .yl-eb{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--eb);margin-bottom:14px}
@@ -357,6 +365,19 @@ html[dir=rtl] .yl-scrim{background:linear-gradient(270deg,rgba(var(--scrim),.96)
 [data-yl-style=noir] .yl-hero-g{grid-template-columns:minmax(0,760px);padding-top:0}
 [data-yl-style=noir] .yl-top--home.has-media{min-height:min(1000px,100vh)}
 [data-yl-style=noir] .yl-top--home .yl-hero{min-height:calc(min(1000px,100vh) - var(--hdr-h));display:flex;flex-direction:column;justify-content:space-between}
+/* No hero image yet (a fresh site): Noir's hero is a compact single column instead of a screen of empty black. */
+[data-yl-style=noir] .yl-top--home:not(.has-media) .yl-hero{min-height:0;padding-bottom:40px}
+/* No picture yet (a fresh site): a flat tone block with a composition of the theme's icons. */
+.yl-art{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:12px;padding:22px;color:var(--ink)}
+.yl-hero-shot>.yl-art{color:#fff}
+.yl-art-t{display:grid;place-items:center;border-radius:16px;background:color-mix(in srgb,currentColor 7%,transparent);color:inherit;min-height:0}
+.yl-art-t>svg{opacity:.55;width:clamp(26px,3.4vw,44px);height:auto}
+.yl-art-t.is-wide{grid-column:span 2}
+.yl-art-t.is-tall{grid-row:span 2}
+.yl-art-t.is-brand{background:var(--brand);color:var(--brand-ink)}
+.yl-art-t.is-light{background:#fff;color:var(--panel)}
+.yl-art-t.is-brand>svg,.yl-art-t.is-light>svg{opacity:1}
+.yl-why-ph>.yl-art .yl-art-t.is-light{background:var(--surface);color:var(--ink)}
 [data-yl-style=noir] .yl-hero-chip{border:0;padding:0;color:var(--mut);font-size:14px;font-weight:500;gap:10px}
 [data-yl-style=noir] .yl-hero-chip span{color:var(--brand-t);font-weight:600}
 
@@ -388,7 +409,7 @@ html[dir=rtl] .yl-scrim{background:linear-gradient(270deg,rgba(var(--scrim),.96)
 .yl-prog-list b{display:block;font-size:15px}
 .yl-prog-list .yl-grow span{font-size:12.5px;color:var(--mut)}
 .yl-num{width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:12.5px;font-weight:700;flex:none}
-.yl-pathcard{position:relative;display:block;height:340px;border-radius:22px;overflow:hidden;color:#fff}
+.yl-pathcard,.yl-theme a.yl-pathcard{position:relative;display:block;height:340px;border-radius:22px;overflow:hidden;color:#fff}
 .yl-pathcard-media{position:absolute;inset:0}
 .yl-pathcard::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.82))}
 .yl-pathcard-t{position:absolute;inset-inline:22px;bottom:20px;z-index:2}
@@ -471,7 +492,7 @@ html[dir=rtl] .yl-scrim{background:linear-gradient(270deg,rgba(var(--scrim),.96)
 .yl-miniq .on i{border:5px solid var(--brand)}
 
 /* ------------------------------------------------------------- instructors */
-.yl-icard-photo{position:relative;display:block;height:300px;border-radius:22px;overflow:hidden;color:#fff}
+.yl-icard-photo,.yl-theme a.yl-icard-photo{position:relative;display:block;height:300px;border-radius:22px;overflow:hidden;color:#fff}
 .yl-icard-photo .yl-photo{position:absolute;inset:0}
 .yl-icard-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(0,0,0,.75))}
 .yl-icard-photo:has(.is-initials)::after{display:none}
@@ -636,11 +657,11 @@ html[dir=rtl] .yl-scrim{background:linear-gradient(270deg,rgba(var(--scrim),.96)
 .yl-csec .yl-h2{font-size:clamp(28px,3vw,38px)}
 .yl-cgrid{display:grid;gap:0}
 [data-yl-style=noir] .yl-cgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
-.yl-learn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
-.yl-learn li{display:flex;gap:12px;padding:16px;border-radius:16px;background:var(--soft);font-size:14.5px}
-.yl-learn .yl-i{color:var(--brand-t);margin-top:1px}
-[data-yl-style=noir] .yl-learn{grid-template-columns:1fr;gap:4px}
-[data-yl-style=noir] .yl-learn li{background:none;padding:6px 0;color:var(--ink-2);font-size:15.5px}
+ul.yl-learn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+ul.yl-learn li{display:flex;gap:12px;padding:16px;border-radius:16px;background:var(--soft);font-size:14.5px}
+ul.yl-learn .yl-i{color:var(--brand-t);margin-top:1px}
+[data-yl-style=noir] ul.yl-learn{grid-template-columns:1fr;gap:4px}
+[data-yl-style=noir] ul.yl-learn li{background:none;padding:6px 0;color:var(--ink-2);font-size:15.5px}
 .yl-csec .yl-prose{margin-top:14px}
 .yl-curr-hd{align-items:flex-end;margin-bottom:8px}
 .yl-topic{border:1px solid var(--line);border-radius:18px;margin-top:12px;overflow:hidden;background:var(--surface)}
@@ -972,7 +993,7 @@ html[dir=rtl] .alignleft{float:right;margin:0 0 1em 1.4em}html[dir=rtl] .alignri
 .yl-outcome{padding:24px;display:grid;gap:8px;align-content:start}
 .yl-outcome .yl-ib{margin-bottom:10px}
 .yl-path-about{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:60px}
-.yl-freehero{position:relative;display:block;width:520px;max-width:100%;height:340px;border-radius:24px;overflow:hidden;color:#fff}
+.yl-freehero,.yl-theme a.yl-freehero{position:relative;display:block;width:520px;max-width:100%;height:340px;border-radius:24px;overflow:hidden;color:#fff}
 .yl-freehero-media{position:absolute;inset:0}
 .yl-freehero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.7))}
 .yl-freehero-cap{position:absolute;inset-inline-start:20px;bottom:18px;z-index:2}
@@ -1014,6 +1035,13 @@ html[dir=rtl] .alignleft{float:right;margin:0 0 1em 1.4em}html[dir=rtl] .alignri
 [data-yl-style=noir] .yl-foot-langs .yl-chip.on{background:var(--pri-bg);color:var(--pri-ink)}
 
 /* --------------------------------------------------------------- responsive */
+@media (min-width:601px){
+  .yl-hdr-snug .yl-hdr{gap:12px}.yl-hdr-snug .yl-nav{margin-inline-start:0}:not([data-yl-style=noir]).yl-hdr-snug .yl-nav .yl-menu>li>a{padding-inline:10px}.yl-hdr-snug .yl-acts{gap:4px}
+  [data-yl-style=noir].yl-hdr-snug .yl-nav .yl-menu{gap:14px}
+}
+.yl-hdr-tight .yl-nav,.yl-hdr-tight .yl-hdr>.yl-acts .yl-lang,.yl-hdr-tight .yl-hdr>.yl-acts .yl-act-user span:not(.yl-av),.yl-hdr-tight .yl-hdr>.yl-acts .yl-act-mode{display:none}
+.yl-hdr-tight .yl-burger{display:inline-flex}
+.yl-hdr-min .yl-hdr>.yl-acts .yl-act-search{display:none}
 @media (max-width:1200px){
   .yl-nav .yl-menu>li>a{padding:9px 12px}
   [data-yl-style=noir] .yl-nav .yl-menu{gap:18px}
@@ -1022,7 +1050,7 @@ html[dir=rtl] .alignleft{float:right;margin:0 0 1em 1.4em}html[dir=rtl] .alignri
   .yl-catcards{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:1100px){
-  .yl-nav,.yl-hdr>.yl-acts .yl-lang,.yl-hdr>.yl-acts .yl-act-user span,.yl-hdr>.yl-acts .yl-act-mode{display:none}
+  .yl-nav,.yl-hdr>.yl-acts .yl-lang,.yl-hdr>.yl-acts .yl-act-user span:not(.yl-av),.yl-hdr>.yl-acts .yl-act-mode{display:none}
   .yl-burger{display:inline-flex}
   [data-yl-style=noir] .yl-hdr{gap:12px}
   .yl-hero-g{grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:36px}
@@ -1078,13 +1106,21 @@ html[dir=rtl] .alignleft{float:right;margin:0 0 1em 1.4em}html[dir=rtl] .alignri
   [data-yl-style=academy] .yl-top{margin:6px 6px 0;border-radius:20px}
   .yl-foot{margin-inline:6px;border-radius:20px}
   .yl-brand-txt span{display:none}
+  .yl-brand{flex:0 1 auto;min-width:0}
+  .yl-brand-txt{min-width:0}
+  .yl-brand-txt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;unicode-bidi:plaintext}
+  [data-yl-style=noir] .yl-brand-txt b{font-size:18px}
+  [data-yl-style=noir] .yl-hdr{gap:8px;padding-inline:16px 8px}
+  [data-yl-style=noir] .yl-brand{gap:8px}
+  [data-yl-style=noir] .yl-act{height:36px;min-width:36px}
+  [data-yl-style=noir] .yl-act.is-icon,[data-yl-style=noir] .yl-hdr>.yl-acts .yl-act-user{width:36px}
   .yl-hdr{gap:8px}
   .yl-acts{gap:4px}
   .yl-act{height:38px;min-width:38px;padding:0 10px}
   .yl-act.is-icon{width:38px}
   .yl-hdr>.yl-acts .yl-act-user{padding:0;width:38px}
   .yl-hdr>.yl-acts .yl-act-login{display:none}
-  .yl-grid.g2,.yl-grid.g3,.yl-grid.g4,.yl-learn,.yl-mini{grid-template-columns:minmax(0,1fr)}
+  .yl-grid.g2,.yl-grid.g3,.yl-grid.g4,ul.yl-learn,.yl-mini{grid-template-columns:minmax(0,1fr)}
   .yl-scroller{grid-auto-columns:86%}
   .yl-stats{gap:24px}
   .yl-stats dd{font-size:24px}
@@ -1219,3 +1255,6 @@ html[dir=rtl] .yl-tnum,html[dir=rtl] .yl-dur{direction:ltr;unicode-bidi:isolate}
 /* Mixed Arabic and English: each heading and paragraph takes the direction of its own first letter,
    so an English title on an Arabic site keeps its full stop at the end. */
 h1,h2,h3,h4,h5,h6,p,li,dt,dd,blockquote,figcaption,label,summary{unicode-bidi:plaintext}
+/* Yalla LMS › Page Features › Author on the course hero. */
+.yl-chero .yl-cauthor{margin:14px 0 0;font-size:15px;color:var(--on-panel-mut)}
+.yl-chero .yl-cauthor a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}

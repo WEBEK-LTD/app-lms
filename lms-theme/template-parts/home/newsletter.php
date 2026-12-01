@@ -28,7 +28,7 @@ if ( ! $yalla_form && ! get_theme_mod( 'yalla_newsletter_shortcode', '' ) && ! g
 			<?php if ( $yalla_a['icon'] ) : ?>
 			<span class="yl-ib"><?php yalla_theme_e_icon( 'mail', 20 ); ?></span>
 			<?php endif; ?>
-			<h2 class="yl-h2"><?php echo yalla_theme_accent( $yalla_a['title'], 'yl-g' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by yalla_theme_accent(). ?></h2>
+			<h2 class="yl-h2"<?php yalla_theme_e_lang_attr( $yalla_a['title'] ); ?>><?php echo yalla_theme_accent( $yalla_a['title'], 'yl-g' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by yalla_theme_accent(). ?></h2>
 			<?php if ( $yalla_a['lead'] ) : ?>
 			<p class="yl-mut"><?php echo esc_html( $yalla_a['lead'] ); ?></p>
 			<?php endif; ?>

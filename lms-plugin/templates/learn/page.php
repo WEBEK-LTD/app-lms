@@ -49,6 +49,7 @@ if ( yalla_lms()->protection() ) {
 	yalla_lms()->protection()->activate( 'text' );
 }
 the_post();
+$yl_mode   = \YallaLMS\Core\Design::learning_mode(); // Settings › Design › Learning Mode, or the learner's own choice.
 $yl_framed = \YallaLMS\Core\Design::open( 'learning_area', 'yl-learn-page' );
 if ( ! $yl_framed ) :
 	?><!doctype html>
@@ -64,9 +65,13 @@ if ( ! $yl_framed ) :
 	wp_body_open();
 endif;
 ?>
-<div class="yl-learn" data-yl-learn data-type="<?php echo esc_attr( $type ); ?>" data-id="<?php echo (int) $item_id; ?>" data-course="<?php echo (int) $course_id; ?>" data-course-url="<?php echo esc_url( get_permalink( $course_id ) ); ?>">
+<div class="yl-learn yl-mode-<?php echo esc_attr( $yl_mode ); ?>" data-yl-learn data-mode="<?php echo esc_attr( $yl_mode ); ?>" data-type="<?php echo esc_attr( $type ); ?>" data-id="<?php echo (int) $item_id; ?>" data-course="<?php echo (int) $course_id; ?>" data-course-url="<?php echo esc_url( get_permalink( $course_id ) ); ?>">
 <header class="yl-lh">
 	<a class="yl-lbtn yl-sq" href="<?php echo esc_url( get_permalink( $course_id ) ); ?>" aria-label="<?php esc_attr_e( 'Back to the course', 'yalla-lms' ); ?>"><?php UI::e_icon( 'arrow-left', 18 ); ?></a>
+	<?php $yl_logo = \YallaLMS\Core\Design::logo_img( 'yl-lh-logo-img', get_bloginfo( 'name' ) ); ?>
+	<?php if ( $yl_logo ) : ?>
+	<a class="yl-lh-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo $yl_logo; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in Design::logo_img(). ?></a>
+	<?php endif; ?>
 	<a class="yl-lh-title" dir="auto" href="<?php echo esc_url( get_permalink( $course_id ) ); ?>"><?php echo esc_html( get_the_title( $course_id ) ); ?></a>
 	<?php if ( $enrolled ) : ?>
 	<div class="yl-lh-prog" aria-label="<?php esc_attr_e( 'Your progress', 'yalla-lms' ); ?>">
@@ -74,6 +79,8 @@ endif;
 	<i class="yl-bar"><i data-bar style="width:<?php echo (int) $vm['pct']; ?>%"></i></i>
 	</div>
 	<?php endif; ?>
+	<?php \YallaLMS\Core\Design::mode_menu( $yl_mode ); ?>
+	<?php \YallaLMS\Notifications\Bell::e_html( 'yl-lbtn yl-sq', 18 ); ?>
 	<?php \YallaLMS\Core\Design::switch_button( 'yl-lbtn yl-sq' ); ?>
 	<button class="yl-lbtn yl-side-toggle" type="button" data-yl-toggle-side aria-label="<?php esc_attr_e( 'Course content', 'yalla-lms' ); ?>"><?php UI::e_icon( 'list', 18 ); ?></button>
 	<?php if ( $enrolled && 'lesson' === $type && ! $locked ) : ?>
@@ -85,6 +92,16 @@ endif;
 
 <div class="yl-lbody">
 	<main class="yl-lmain" id="yl-main">
+	<?php
+	/**
+	 * Notes above the lesson (for example the staff "preview as a student" note).
+	 *
+	 * @param int    $course_id Course.
+	 * @param string $type      lesson | assignment | live.
+	 * @param int    $item_id   Item.
+	 */
+	do_action( 'yalla_lms_learn_notices', $course_id, $type, $item_id );
+	?>
 	<?php if ( $preview ) : ?>
 	<div class="yl-lnote"><?php UI::e_icon( 'eye', 17 ); ?><span><?php esc_html_e( 'You’re watching a free preview. Enrol to open every lesson and track your progress.', 'yalla-lms' ); ?></span></div>
 	<?php endif; ?>
@@ -114,6 +131,16 @@ endif;
 	<?php endif; ?>
 
 	<div class="yl-lcontent">
+		<?php
+		if ( 'kids' === $yl_mode && $topic && count( $topic['items'] ) > 1 ) :
+			// Kids: the topic as numbered steps, the current one marked.
+			?>
+	<ol class="yl-ksteps" aria-label="<?php esc_attr_e( 'Steps in this topic', 'yalla-lms' ); ?>">
+			<?php foreach ( $topic['items'] as $yl_si => $yl_it ) : ?>
+		<li class="<?php echo esc_attr( trim( ( $yl_it['current'] ? 'on ' : '' ) . ( $yl_it['done'] ? 'done ' : '' ) . ( $yl_it['locked'] ? 'locked' : '' ) ) ); ?>"><a href="<?php echo esc_url( $yl_it['locked'] ? '#' : $yl_it['url'] ); ?>" title="<?php echo esc_attr( $yl_it['title'] ); ?>"<?php echo $yl_it['current'] ? ' aria-current="step"' : ''; ?><?php echo $yl_it['locked'] ? ' aria-disabled="true" tabindex="-1"' : ''; ?>><?php echo $yl_it['done'] ? UI::icon( 'check', 18 ) : '<span dir="ltr">' . (int) ( $yl_si + 1 ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput ?></a></li>
+			<?php endforeach; ?>
+	</ol>
+		<?php endif; ?>
 	<div class="yl-lmeta">
 		<?php
 		if ( $topic ) {
@@ -122,7 +149,7 @@ endif;
 		}
 		?>
 		</div>
-	<h1 class="yl-lh1"><?php the_title(); ?></h1>
+	<h1 class="yl-lh1" dir="auto"><?php the_title(); ?></h1>
 		<?php
 		if ( 'live' === $type ) {
 			// Settings › Content Protection › Show On › Live class page.
@@ -179,7 +206,7 @@ endforeach;
 		<div><span><?php esc_html_e( 'Files', 'yalla-lms' ); ?></span><b><?php echo $lim['files'] ? esc_html( sprintf( /* translators: 1: files 2: MB */ _n( 'Up to %1$d file, %2$d MB each', 'Up to %1$d files, %2$d MB each', $lim['files'], 'yalla-lms' ), $lim['files'], $lim['mb'] ) ) : esc_html__( 'Text answer only', 'yalla-lms' ); ?></b></div>
 		</div>
 		<?php endif; ?>
-		<div class="yl-prose yl-protect yl-protect-text" data-yl-protect="text"><?php the_content(); ?></div>
+		<div class="yl-prose yl-protect yl-protect-text" data-yl-protect="text" dir="auto"><?php the_content(); ?></div>
 		<?php if ( 'assignment' === $type ) : ?>
 			<?php
 			/**
@@ -214,6 +241,16 @@ endforeach;
 	</section>
 	<?php endif; ?>
 
+		<?php
+		/**
+		 * Under the lesson, before previous/next (for example lesson comments).
+		 *
+		 * @param int    $item_id   Item.
+		 * @param int    $course_id Course.
+		 * @param string $type      lesson | assignment | live.
+		 */
+		do_action( 'yalla_lms_after_lesson', $item_id, $course_id, $type );
+		?>
 	<nav class="yl-lnav" aria-label="<?php esc_attr_e( 'Lessons', 'yalla-lms' ); ?>">
 		<?php
 		if ( $vm['prev'] ) :
@@ -255,7 +292,7 @@ else :
 				)
 			);
 			/* translators: 1: count 2: topic number */
-			echo esc_html( $left ? sprintf( _n( '%1$d item left in topic %2$d', '%1$d items left in topic %2$d', $left, 'yalla-lms' ), $left, $current['topic_i'] + 1 ) : __( 'This topic is done', 'yalla-lms' ) );
+			echo '<span data-yl-left data-done-text="' . esc_attr__( 'This topic is done', 'yalla-lms' ) . '">' . esc_html( $left ? sprintf( _n( '%1$d item left in topic %2$d', '%1$d items left in topic %2$d', $left, 'yalla-lms' ), $left, $current['topic_i'] + 1 ) : __( 'This topic is done', 'yalla-lms' ) ) . '</span>';
 		}
 		?>
 	</span></div>

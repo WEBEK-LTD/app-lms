@@ -12,7 +12,7 @@ $s     = yalla_lms()->settings();
 $brand = sanitize_hex_color( (string) $s->get( 'design.brand_color', '#3DDC97' ) );
 $theme = (string) $s->get( 'design.default_theme', 'Dark' );
 $img   = get_the_post_thumbnail_url( get_queried_object_id(), 'full' );
-$logo  = get_theme_mod( 'custom_logo' ) ? wp_get_attachment_image_url( get_theme_mod( 'custom_logo' ), 'medium' ) : '';
+$logo  = \YallaLMS\Core\Design::logo_url( true ); // Settings › Design › Brand Logo (the art panel is dark), else the Site Logo.
 yalla_lms()->login_page()->assets();
 ?><!doctype html>
 <html <?php language_attributes(); ?> data-yl-theme="<?php echo esc_attr( 'Light' === $theme ? 'light' : ( 'Auto' === $theme ? 'auto' : 'dark' ) ); ?>">
@@ -44,6 +44,10 @@ else :
 </aside>
 <main class="yl-auth-side">
 	<a class="yl-auth-back" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo is_rtl() ? '→' : '←'; ?> <?php echo esc_html( wp_parse_url( home_url(), PHP_URL_HOST ) ); ?></a>
+	<?php $yl_mlogo = \YallaLMS\Core\Design::logo_img( 'yl-auth-mlogo-img', get_bloginfo( 'name' ) ); ?>
+	<?php if ( $yl_mlogo ) : // Phones: the art panel (with the logo) is hidden, so the logo sits above the card. ?>
+	<a class="yl-auth-mlogo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo $yl_mlogo; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in Design::logo_img(). ?></a>
+	<?php endif; ?>
 	<?php yalla_lms()->login_page()->render_card(); ?>
 </main>
 </div>

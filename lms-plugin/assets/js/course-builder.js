@@ -163,7 +163,9 @@
   }
 
   function editor(path, mode) {
-    var modes = [['classic', __('Classic', 'yalla-lms')], ['gutenberg', __('Block editor', 'yalla-lms')]];
+    var modes = [['classic', __('Classic', 'yalla-lms')]];
+    // Settings › Advanced › Gutenberg Editor: the block editor is offered when it is on (or already in use for this course).
+    if (B.gutenberg !== false || mode === 'gutenberg') modes.push(['gutenberg', __('Block editor', 'yalla-lms')]);
     if (B.elementor) modes.push(['elementor', 'Elementor']);
     var tools = [['bold', 'bold'], ['italic', 'italic'], ['underline', 'underline'], ['insertUnorderedList', 'list'], ['insertOrderedList', 'list-ordered'], ['link', 'link'], ['image', 'image']];
     var bar = '<div class="yb-ed-bar"><div class="yb-ed-tools">' + (mode === 'classic' ? tools.map(function (t) { return '<button type="button" data-cmd="' + t[0] + '" aria-label="' + esc(t[0]) + '">' + icon(t[1], 17) + '</button>'; }).join('') : '') + '</div>' +
@@ -242,7 +244,23 @@
       '<section class="yb-card"><h4>' + esc(__('Author & Instructors', 'yalla-lms')) + '</h4>' +
         (c.author ? person(c.author, __('Author', 'yalla-lms'), c.can.change_owner ? '<button type="button" class="yb-link" data-a="change-author">' + esc(__('Change', 'yalla-lms')) + '</button>' : '') : '') +
         c.instructors.map(function (p) { return person(p, __('Co-instructor', 'yalla-lms'), '<button type="button" class="yb-ib sm" data-a="rm-instructor" data-id="' + esc(p.id) + '" aria-label="' + esc(__('Remove', 'yalla-lms')) + '">' + icon('x', 15) + '</button>'); }).join('') +
+        splitBox(c) +
         '<button type="button" class="yb-btn wide" data-a="add-instructor">' + icon('user-plus', 16) + esc(__('Add instructor', 'yalla-lms')) + '</button></section>';
+  }
+
+  // Settings › General › Enable Marketplace: how the instructor part of each sale is split (admins edit, others see it).
+  function splitBox(c) {
+    var m = c.marketplace, team = (c.author ? [c.author] : []).concat(c.instructors);
+    if (!m || !m.on || team.length < 2) return '';
+    if (!c.settings.shares || Array.isArray(c.settings.shares)) c.settings.shares = {};
+    var sh = c.settings.shares;
+    return '<div class="yb-f" style="margin-top:12px"><label class="yb-lab">' + esc(__('Earnings split', 'yalla-lms')) + '</label>' +
+      '<div class="yb-mut" style="font-size:13px;margin-bottom:6px">' + esc(m.edit ? __('Share of the instructor part of each sale. Empty for all means equal parts.', 'yalla-lms') : __('Set by the site administrator.', 'yalla-lms')) + '</div>' +
+      team.map(function (p) {
+        var v = Object.prototype.hasOwnProperty.call(sh, String(p.id)) ? sh[p.id] : '';
+        return '<label style="display:flex;align-items:center;gap:8px;margin:4px 0"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(p.name) + '</span>' +
+          '<input class="yb-in" style="width:84px" type="number" min="0" max="100" step="any" inputmode="decimal" data-bind="settings.shares.' + esc(String(parseInt(p.id, 10))) + '" value="' + esc(v) + '" placeholder="' + esc(__('Equal', 'yalla-lms')) + '"' + (m.edit ? '' : ' disabled') + ' aria-label="' + esc(p.name) + '"><span>%</span></label>';
+      }).join('') + '</div>';
   }
 
   function initials(n) { var w = String(n || '?').trim().split(/\s+/); return (w[0][0] + (w[1] ? w[1][0] : '')).toUpperCase(); }
@@ -417,7 +435,7 @@
 
   function pop(anchor, html) {
     closePop();
-    var p = document.createElement('div'); p.className = 'yb-pop yb-pop-float'; p.innerHTML = html;
+    var p = document.createElement('div'); p.className = 'yb-pop yb-pop-float'; p.innerHTML = html; // dom-sink-ok: every caller builds html with esc()
     host.appendChild(p);
     var r = anchor.getBoundingClientRect(), hr = host.getBoundingClientRect();
     p.style.top = (r.bottom - hr.top + host.scrollTop + 6) + 'px';
@@ -545,11 +563,12 @@
       return u.href;
     } catch (e) { return ''; }
   }
+  function sameSite(url) { var u; try { u = new URL(String(url || ''), window.location.href); } catch (e) { return ''; } return u.origin === window.location.origin && /^https?:$/.test(u.protocol) ? u.href : ''; }
   function openExam(id) {
     var u = examUrl(id);
     if (!u) return;
     if (S.dirty && !window.confirm(__('Leave without saving your changes?', 'yalla-lms'))) return;
-    S.dirty = false; window.location.href = u;
+    S.dirty = false; window.location.href = u; // dom-sink-ok: u is examUrl(): a URL object's href on this admin page
   }
 
   /* Exam dialog: a new exam, or one that already exists. */
@@ -635,7 +654,7 @@
     var tz = d ? d.timezone : (zones.indexOf(mine) !== -1 ? mine : cfg.timezone);
     var later = new Date(Date.now() + 86400000); later.setMinutes(0, 0, 0);
     function pad(n) { return (n < 10 ? '0' : '') + n; }
-    var v = d || { title: '', date: later.getFullYear() + '-' + pad(later.getMonth() + 1) + '-' + pad(later.getDate()), time: pad(later.getHours()) + ':00', duration: 60, provider: cfg.zoom ? 'zoom' : 'meet', join_url: '', recording_url: '', zoom_auto: !!cfg.zoom, description: '' };
+    var v = d || { title: '', date: later.getFullYear() + '-' + pad(later.getMonth() + 1) + '-' + pad(later.getDate()), time: pad(later.getHours()) + ':00', duration: 60, provider: cfg.zoom ? 'zoom' : 'meet', join_url: '', recording_url: '', zoom_auto: !!cfg.zoom, meet_auto: !!cfg.meet, description: '' };
     var st = { mode: 'new', provider: v.provider };
     var prov = [['zoom', __('Zoom', 'yalla-lms')], ['meet', __('Google Meet', 'yalla-lms')], ['custom', __('Other link', 'yalla-lms')]];
     var body = (d ? '' : '<div class="yb-seg" role="radiogroup"><button type="button" role="radio" aria-checked="true" class="on" data-lm="new">' + esc(__('New live class', 'yalla-lms')) + '</button><button type="button" role="radio" aria-checked="false" data-lm="pick">' + esc(__('Existing live class', 'yalla-lms')) + '</button></div>') +
@@ -652,6 +671,9 @@
       '<div class="yb-f" data-lzoom>' + (cfg.zoom
         ? row(__('Create the Zoom meeting for me', 'yalla-lms'), __('Uses Settings › Zoom & Meet › Meeting defaults. Changes to the title or time update it in Zoom.', 'yalla-lms'), '<input class="yb-tg" type="checkbox" role="switch" data-lauto' + (v.zoom_auto ? ' checked' : '') + ' aria-label="' + esc(__('Create the Zoom meeting for me', 'yalla-lms')) + '">')
         : '<span class="yb-hint">' + icon('info', 15) + esc(__('Paste the Zoom link below, or connect Zoom in Settings › Zoom & Meet to create meetings automatically.', 'yalla-lms')) + '</span>') + '</div>' +
+      '<div class="yb-f" data-lmeet>' + (cfg.meet
+        ? row(__('Create the Meet meeting for me', 'yalla-lms'), __('Adds an event to the connected Google Calendar with a Meet link. Changes to the title or time update it.', 'yalla-lms'), '<input class="yb-tg" type="checkbox" role="switch" data-lmauto' + (v.meet_auto ? ' checked' : '') + ' aria-label="' + esc(__('Create the Meet meeting for me', 'yalla-lms')) + '">')
+        : '<span class="yb-hint">' + icon('info', 15) + esc(__('Paste the Meet link below, or connect a Google account in Settings › Zoom & Meet to create Meet links automatically.', 'yalla-lms')) + '</span>') + '</div>' +
       '<div class="yb-f" data-field="join_url" data-ljoin><label class="yb-lab" for="yb-lv-u">' + esc(__('Join link', 'yalla-lms')) + '</label><input id="yb-lv-u" class="yb-in mono" type="url" value="' + esc(v.join_url) + '" placeholder="https://meet.google.com/abc-defg-hij" spellcheck="false"><span class="yb-hint">' + icon('lock', 15) + esc(__('Students only get the link when Join opens.', 'yalla-lms')) + '</span></div>' +
       (d ? '<div class="yb-f" data-field="recording_url"><label class="yb-lab" for="yb-lv-r">' + esc(__('Recording link', 'yalla-lms')) + ' <span class="yb-opt">' + esc(__('after the class', 'yalla-lms')) + '</span></label><input id="yb-lv-r" class="yb-in mono" type="url" value="' + esc(v.recording_url) + '" placeholder="https://" spellcheck="false"></div>' : '') +
       '</div>' +
@@ -664,7 +686,9 @@
     function sync() {
       var auto = m.querySelector('[data-lauto]');
       m.querySelector('[data-lzoom]').hidden = st.provider !== 'zoom';
-      m.querySelector('[data-ljoin]').hidden = st.provider === 'zoom' && !!auto && auto.checked;
+      var mauto = m.querySelector('[data-lmauto]');
+      m.querySelector('[data-lmeet]').hidden = st.provider !== 'meet';
+      m.querySelector('[data-ljoin]').hidden = (st.provider === 'zoom' && !!auto && auto.checked) || (st.provider === 'meet' && !!mauto && mauto.checked);
       var u = m.querySelector('#yb-lv-u'); if (u) u.placeholder = st.provider === 'zoom' ? 'https://zoom.us/j/…' : (st.provider === 'meet' ? 'https://meet.google.com/abc-defg-hij' : 'https://');
     }
     function setMode(mode) {
@@ -702,7 +726,7 @@
       var pick = e.target.closest('[data-lv]');
       if (pick && !pick.disabled) { pick.disabled = true; api('GET', 'live/' + parseInt(pick.getAttribute('data-lv'), 10)).then(function (x) { put(x.item); }).catch(function (er) { pick.disabled = false; bad(er); }); }
     });
-    m.addEventListener('change', function (e) { if (e.target.matches('[data-lauto]')) sync(); });
+    m.addEventListener('change', function (e) { if (e.target.matches('[data-lauto],[data-lmauto]')) sync(); });
     m.addEventListener('input', function (e) {
       var f = e.target.closest('.yb-invalid'); if (f) f.classList.remove('yb-invalid');
       if (e.target.matches('[data-lv-s]')) { clearTimeout(timer); timer = setTimeout(load, 220); }
@@ -711,14 +735,14 @@
     ok.addEventListener('click', function () {
       var title = m.querySelector('#yb-lv-t').value.trim();
       if (!title) { bad({ message: __('Give the live class a title.', 'yalla-lms'), data: { field: 'title' } }); return; }
-      var auto = m.querySelector('[data-lauto]'), rec = m.querySelector('#yb-lv-r');
+      var auto = m.querySelector('[data-lauto]'), mauto = m.querySelector('[data-lmauto]'), rec = m.querySelector('#yb-lv-r');
       var payload = {
         title: title, course: S.c.id, date: m.querySelector('#yb-lv-d').value, time: m.querySelector('#yb-lv-h').value,
         timezone: m.querySelector('#yb-lv-z').value, duration: +m.querySelector('#yb-lv-m').value || 60, provider: st.provider,
-        join_url: m.querySelector('#yb-lv-u').value.trim(), zoom_auto: st.provider === 'zoom' && !!auto && auto.checked,
+        join_url: m.querySelector('#yb-lv-u').value.trim(), zoom_auto: st.provider === 'zoom' && !!auto && auto.checked, meet_auto: st.provider === 'meet' && !!mauto && mauto.checked,
         recording_url: rec ? rec.value.trim() : (d ? d.recording_url : ''), description: d ? d.description : '', status: d ? d.status : 'publish'
       };
-      ok.disabled = true; msg.textContent = payload.zoom_auto ? __('Creating the Zoom meeting…', 'yalla-lms') : __('Saving…', 'yalla-lms');
+      ok.disabled = true; msg.textContent = payload.zoom_auto ? __('Creating the Zoom meeting…', 'yalla-lms') : (payload.meet_auto ? __('Creating the Meet meeting…', 'yalla-lms') : __('Saving…', 'yalla-lms'));
       api('POST', d ? 'live/' + parseInt(d.id, 10) : 'live', payload).then(function (x) { put(x.item); }).catch(bad);
     });
     sync();
@@ -744,7 +768,7 @@
       '<div class="yb-item-form"><div class="yb-item-main">' +
         '<div class="yb-f" data-field="title"><label class="yb-lab" for="yb-it">' + esc(isA ? __('Assignment name', 'yalla-lms') : __('Lesson name', 'yalla-lms')) + '</label><input id="yb-it" class="yb-in" value="' + esc(d.title) + '" maxlength="160"></div>' +
         '<div class="yb-f"><label class="yb-lab">' + esc(isA ? __('Instructions', 'yalla-lms') : __('Lesson content', 'yalla-lms')) + '</label><div class="yb-ed"><div class="yb-ed-bar"><div class="yb-ed-tools">' + [['bold', 'bold'], ['italic', 'italic'], ['insertUnorderedList', 'list'], ['insertOrderedList', 'list-ordered'], ['link', 'link'], ['image', 'image']].map(function (t) { return '<button type="button" data-cmd="' + t[0] + '" aria-label="' + t[0] + '">' + icon(t[1], 16) + '</button>'; }).join('') + '</div>' +
-          (d.edit_link ? '<a class="yb-link" href="' + esc(d.edit_link) + '" target="_blank" rel="noopener">' + esc(__('Open in block editor', 'yalla-lms')) + '</a>' : '') + '</div><div class="yb-ed-area sm" contenteditable="true" data-item-content role="textbox" aria-multiline="true"></div></div></div>' +
+          (d.edit_link ? '<a class="yb-link" href="' + esc(d.edit_link) + '" target="_blank" rel="noopener">' + esc(__('Edit in WordPress editor', 'yalla-lms')) + '</a>' : '') + '</div><div class="yb-ed-area sm" contenteditable="true" data-item-content role="textbox" aria-multiline="true"></div></div></div>' +
         (isA ? assignmentFields(s) : '<div class="yb-sub">' + esc(__('Video', 'yalla-lms')) + '</div><div data-video>' + videoFields(st.video, 'yb-lv') + '</div>') +
       '</div><div class="yb-item-side">' +
         (isA ? '' : '<div class="yb-f">' + row(__('Free preview', 'yalla-lms'), __('Anyone can watch this lesson without enrolling.', 'yalla-lms'), '<input class="yb-tg" type="checkbox" role="switch" data-preview' + (s.preview ? ' checked' : '') + ' aria-label="' + esc(__('Free preview', 'yalla-lms')) + '">') + '</div>') +
@@ -907,7 +931,7 @@
     switch (act) {
       case 'back': if (!S.dirty || window.confirm(__('Leave without saving your changes?', 'yalla-lms'))) { S.dirty = false; window.location.href = backUrl(); } break;
       case 'preview':
-        (S.dirty && !B.readOnly ? save() : Promise.resolve(true)).then(function (d) { if (d) window.open(S.c.preview, '_blank', 'noopener'); });
+        (S.dirty && !B.readOnly ? save() : Promise.resolve(true)).then(function (d) { var pv = sameSite(S.c.preview); if (d && pv) window.open(pv, '_blank', 'noopener'); });
         break;
       case 'draft': save('draft'); break;
       case 'primary': save(S.c.status === 'publish' || S.c.status === 'private' || S.c.status === 'future' ? '' : 'publish'); break;
@@ -1008,6 +1032,11 @@
     if (e.key === 'Escape') { closePop(); closeModal(); }
   });
   window.addEventListener('beforeunload', function (e) { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } });
+  // Block editor in another tab: coming back picks up the description saved there, so the builder never writes an old copy over it.
+  window.addEventListener('focus', function () {
+    if (!S.c || !S.c.id || !S.c.settings || S.c.settings.editor !== 'gutenberg') return;
+    api('GET', 'courses/' + parseInt(S.c.id, 10)).then(function (d) { if (d && typeof d.content === 'string') S.c.content = d.content; }).catch(function () {});
+  });
 
   function slugify(s) { return String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 80); }
 

@@ -78,13 +78,128 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 	}
 
 	public function features() {
+		$set    = yalla_lms()->settings();
+		$social = self::reads( 'wishlist_reviews_and_q_and_a' );
+		return array(
+			'certificates' => self::reads( 'progress_completion_and_certificate' ),
+			'quizzes'      => self::reads( 'exams_with_all_question_types' ),
+			'wishlist'     => $social && $set->enabled( 'design.page_features_wishlist' ),
+			'reviews'      => $social && $set->enabled( 'design.page_features_review' ),
+			'qna'          => $social && $set->enabled( 'design.page_features_q_and_a' ),
+		);
+	}
+
+	/* ------------------------------------------- Settings › Mobile App sharing */
+
+	/**
+	 * Settings › Mobile App › Content the App Can Read: is this part shared?
+	 *
+	 * @param string $part Key after "yallapp.content_the_app_can_read_".
+	 * @return bool
+	 */
+	public static function reads( $part ) {
+		return (bool) yalla_lms()->settings()->get( 'yallapp.content_the_app_can_read_' . $part, true );
+	}
+
+	/** The 403 the app shows as "not available in the app". */
+	private static function off() {
+		return self::disabled( __( 'This isn’t available in the app. Open it on the website.', 'yalla-lms' ) );
+	}
+
+	/** Settings › Mobile App › Exams With Question Types the App Can’t Show Yet: hide them. */
+	public static function hides_web_exams() {
+		return 'Hide in the app' === yalla_lms()->settings()->get( 'yallapp.exams_with_question_types_the_app_can_t_show_yet', 'Open in the browser' );
+	}
+
+	/**
+	 * Whether an exam needs the website: a question type the app can't draw (also in
+	 * its random pools), full screen or violation counting, a password or a WhatsApp
+	 * identity check.
+	 *
+	 * @param int $exam_id Exam.
+	 * @return bool
+	 */
+	public static function needs_web( $exam_id ) {
+		$s = Exam::settings( $exam_id );
+		if ( $s['full_screen'] || $s['max_violations'] || '' !== (string) $s['password'] || Exams::needs_identity( $exam_id ) ) {
+			return true;
+		}
+		$ids  = array();
+		$cats = array();
+		foreach ( Exam::items( $exam_id ) as $it ) {
+			if ( ! empty( $it['q'] ) ) {
+				$ids[] = (int) $it['q'];
+			} elseif ( isset( $it['pool'] ) ) {
+				$cats = array_merge( $cats, Questions::category_tree_ids( (int) $it['pool'] ) );
+			}
+		}
+		$types = wp_list_pluck( Questions::many( $ids ), 'type' );
+		if ( $cats ) {
+			global $wpdb;
+			$types = array_merge( $types, (array) $wpdb->get_col( 'SELECT DISTINCT type FROM ' . Installer::table( 'questions' ) . ' WHERE category_id IN (' . implode( ',', array_map( 'intval', $cats ) ) . ')' ) ); // phpcs:ignore WordPress.DB
+		}
+		foreach ( $types as $t ) {
+			if ( ! isset( self::NATIVE[ $t ] ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** An exam the app leaves out: exams aren't shared, or it needs the website and those are hidden. */
+	public static function exam_hidden( $exam_id ) {
+		return ! self::reads( 'exams_with_all_question_types' ) || ( self::hides_web_exams() && self::needs_web( $exam_id ) );
+	}
+
+	/**
+	 * Settings › Mobile App › Brand colors, logo and fonts.
+	 *
+	 * @return array|WP_Error { brand_color, accent_color, logo_url, fonts { latin, arabic }, name }
+	 */
+	public function brand() {
+		if ( ! self::reads( 'brand_colors_logo_and_fonts' ) ) {
+			return self::off();
+		}
+		$set  = yalla_lms()->settings();
+		$logo = (int) $set->get( 'design.brand_logo', 0 );
+		$logo = $logo ? $logo : (int) get_theme_mod( 'custom_logo' );
+		return array(
+			'name'         => get_bloginfo( 'name' ),
+			'brand_color'  => \YallaLMS\Core\Design::brand(),
+			'accent_color' => (string) $set->get( 'design.secondary_color', '' ),
+			'logo_url'     => $logo ? (string) wp_get_attachment_image_url( $logo, 'medium' ) : null,
+			'fonts'        => array(
+				'latin'  => (string) $set->get( 'design.latin_font', '' ),
+				'arabic' => (string) $set->get( 'design.arabic_font', '' ),
+			),
+		);
+	}
+
+	/**
+	 * Settings › Mobile App › Sign-in methods and WhatsApp codes: the site's
+	 * sign-in options for the app (codes go out through Waabek from the server).
+	 *
+	 * @return array|WP_Error
+	 */
+	public function sign_in_methods() {
+		if ( ! self::reads( 'sign_in_methods_and_whatsapp_codes' ) ) {
+			return self::off();
+		}
 		$set = yalla_lms()->settings();
 		return array(
-			'certificates' => true,
-			'quizzes'      => true,
-			'wishlist'     => $set->enabled( 'design.page_features_wishlist' ),
-			'reviews'      => $set->enabled( 'design.page_features_review' ),
-			'qna'          => $set->enabled( 'design.page_features_q_and_a' ),
+			'methods'              => array_values(
+				array_filter(
+					array(
+						$set->get( 'login.allowed_methods_email_password', true ) ? 'email_password' : '',
+						$set->get( 'login.allowed_methods_email_code_sent_by_email', true ) ? 'email_code' : '',
+						$set->get( 'login.allowed_methods_phone_password', true ) ? 'phone_password' : '',
+						$set->get( 'login.allowed_methods_phone_code_sent_on_whatsapp', true ) ? 'phone_code' : '',
+					)
+				)
+			),
+			'shown_first'          => (string) $set->get( 'login.method_shown_first', '' ),
+			'default_country_code' => (string) $set->get( 'login.default_country_code', '' ),
+			'whatsapp_codes'       => (bool) ( yalla_lms()->waabek() && yalla_lms()->waabek()->is_configured() ),
 		);
 	}
 
@@ -124,12 +239,15 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 	}
 
 	public function categories() {
-		return $this->terms( Post_Types::CATEGORY );
+		return self::reads( 'course_catalog_categories_and_bundl' ) ? $this->terms( Post_Types::CATEGORY ) : array();
 	}
 
 	/* ---------------------------------------------------------------- courses */
 
 	public function courses( array $args, $user_id ) {
+		if ( ! self::reads( 'course_catalog_categories_and_bundl' ) ) {
+			return self::empty_page();
+		}
 		$query = self::course_query( $args, Post_Types::COURSE, Post_Types::CATEGORY );
 		$price = $args['price'] ?? 'all';
 		if ( in_array( $price, array( 'free', 'paid' ), true ) ) {
@@ -170,6 +288,9 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 		if ( ! $post ) {
 			return null;
 		}
+		if ( ! self::reads( 'course_catalog_categories_and_bundl' ) && ! ( $user_id && Enrolments::is_enrolled( (int) $user_id, $post->ID ) ) ) {
+			return self::off();
+		}
 		$s       = Course::settings( $post->ID );
 		$levels  = array(
 			'all'          => __( 'All levels', 'yalla-lms' ),
@@ -191,7 +312,7 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 			$this->summary( $post, $user_id ),
 			array(
 				'description_html'   => wp_kses_post( wpautop( do_shortcode( $post->post_content ) ) ),
-				'intro_video'        => $this->video( (array) $s['intro_video'], $user_id, true ),
+				'intro_video'        => self::reads( 'video_with_watermark' ) ? $this->video( (array) $s['intro_video'], $user_id, true ) : null,
 				'duration_minutes'   => $s['duration_minutes'] ? (int) $s['duration_minutes'] : null,
 				'level'              => $levels[ $s['level'] ] ?? null,
 				'has_certificate'    => '' !== Certificates::template_for( $post->ID ),
@@ -213,7 +334,7 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 			)
 		);
 		if ( $row && in_array( $row['status'], Enrolments::ACTIVE, true ) ) {
-			$out['progress']        = $this->progress( $post->ID, $user_id );
+			$out['progress']        = self::reads( 'progress_completion_and_certificate' ) ? $this->progress( $post->ID, $user_id ) : self::progress_shape( $post->ID, 0, 0, false );
 			$out['certificate_url'] = $this->certificate_url( $post->ID, $user_id );
 			$out['access_ends_at']  = self::iso( $row['expires_at'] );
 		}
@@ -225,6 +346,15 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 		if ( ! $post ) {
 			return null;
 		}
+		if ( ! self::reads( 'curriculum_lessons_and_attachments' ) ) {
+			return self::off();
+		}
+		// Parts the app doesn't read are left out of the content list.
+		$skip   = array(
+			'exam'       => ! self::reads( 'exams_with_all_question_types' ),
+			'assignment' => ! self::reads( 'assignments' ),
+			'live'       => ! self::reads( 'live_classes_zoom_and_meet' ),
+		);
 		$map    = $user_id ? Enrolments::progress_map( $user_id, $post->ID ) : array();
 		$learn  = Enrolments::can_learn( $user_id, $post->ID );
 		$row    = $user_id ? Enrolments::get( $user_id, $post->ID ) : null;
@@ -233,7 +363,7 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 		foreach ( Curriculum::tree( $post->ID ) as $topic ) {
 			$items = array();
 			foreach ( $topic['items'] as $item ) {
-				if ( 'publish' !== $item['status'] ) {
+				if ( 'publish' !== $item['status'] || ! empty( $skip[ $item['type'] ] ) || ( 'exam' === $item['type'] && self::exam_hidden( (int) $item['id'] ) ) ) {
 					continue;
 				}
 				$items[] = $this->curriculum_item( $post->ID, $item, $user_id, $learn, $ended, $map );
@@ -302,7 +432,18 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 	}
 
 	protected function my_course( WP_Post $post, $user_id ) {
-		$out = parent::my_course( $post, $user_id );
+		if ( self::reads( 'progress_completion_and_certificate' ) && self::reads( 'curriculum_lessons_and_attachments' ) ) {
+			$out = parent::my_course( $post, $user_id );
+		} else {
+			// Parts the app doesn't read stay empty (Settings › Mobile App).
+			$tree = self::reads( 'curriculum_lessons_and_attachments' ) ? $this->curriculum( $post->ID, $user_id ) : null;
+			$out  = array(
+				'course'          => $this->summary( $post, $user_id ),
+				'progress'        => self::reads( 'progress_completion_and_certificate' ) ? $this->progress( $post->ID, $user_id ) : self::progress_shape( $post->ID, 0, 0, false ),
+				'next_item'       => is_array( $tree ) ? \Yallapp\Lms\Next_Item::pick( $tree ) : null,
+				'certificate_url' => $this->certificate_url( $post->ID, $user_id ),
+			);
+		}
 		$row = Enrolments::get( $user_id, $post->ID );
 		if ( $row ) {
 			$out['access_ends_at'] = self::iso( $row['expires_at'] );
@@ -337,6 +478,9 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 	/* ---------------------------------------------------------------- lessons */
 
 	public function lesson( $lesson_id, $user_id ) {
+		if ( ! self::reads( 'curriculum_lessons_and_attachments' ) ) {
+			return self::off();
+		}
 		$post = $this->published( $lesson_id, Post_Types::LESSON );
 		if ( ! $post ) {
 			return null;
@@ -356,7 +500,7 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 			'course_id'   => (int) $course_id,
 			'title'       => (string) $post->post_title,
 			'post'        => $post,
-			'video'       => $this->video( (array) $s['video'], $user_id ),
+			'video'       => self::reads( 'video_with_watermark' ) ? $this->video( (array) $s['video'], $user_id ) : null,
 			'attachments' => $files,
 			'preview'     => (bool) $s['preview'],
 			'completed'   => $user_id > 0 && 'completed' === Enrolments::item_status( $user_id, 'lesson', $post->ID ),
@@ -372,6 +516,9 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 	}
 
 	public function complete_lesson( $lesson_id, $user_id ) {
+		if ( ! self::reads( 'progress_completion_and_certificate' ) || ! self::reads( 'curriculum_lessons_and_attachments' ) ) {
+			return self::off();
+		}
 		$course_id = Curriculum::course_of( 'lesson', (int) $lesson_id );
 		if ( ! $course_id || ! $this->is_enrolled( $course_id, $user_id ) ) {
 			return self::not_enrolled();
@@ -385,6 +532,9 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 	}
 
 	public function progress( $course_id, $user_id ) {
+		if ( ! self::reads( 'progress_completion_and_certificate' ) ) {
+			return self::off();
+		}
 		$items = Curriculum::items( $course_id );
 		$map   = $user_id ? Enrolments::progress_map( $user_id, $course_id ) : array();
 		$done  = 0;
@@ -415,6 +565,9 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 	/* ------------------------------------------------------------------ exams */
 
 	public function quiz( $quiz_id, $user_id ) {
+		if ( self::exam_hidden( (int) $quiz_id ) ) {
+			return self::off();
+		}
 		$exam = $this->exam_access( $quiz_id, $user_id );
 		if ( is_wp_error( $exam ) ) {
 			return $exam;
@@ -460,6 +613,9 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 	}
 
 	public function start_attempt( $quiz_id, $user_id ) {
+		if ( self::exam_hidden( (int) $quiz_id ) ) {
+			return self::off();
+		}
 		$exam = $this->exam_access( $quiz_id, $user_id );
 		if ( is_wp_error( $exam ) ) {
 			return $exam;
@@ -501,6 +657,9 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 	}
 
 	public function submit_attempt( $quiz_id, $attempt_id, $user_id, array $answers ) {
+		if ( self::exam_hidden( (int) $quiz_id ) ) {
+			return self::off();
+		}
 		$a = Attempts::get( (int) $attempt_id );
 		if ( ! $a || (int) $a['user_id'] !== (int) $user_id || (int) $a['exam_id'] !== (int) $quiz_id ) {
 			return self::not_found( __( 'Exam attempt not found.', 'yalla-lms' ) );
@@ -546,6 +705,9 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 	}
 
 	public function attempts( $user_id, $page, $per_page ) {
+		if ( ! self::reads( 'exams_with_all_question_types' ) ) {
+			return self::empty_page();
+		}
 		global $wpdb;
 		$t     = Installer::table( 'attempts' );
 		$total = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$t} WHERE user_id = %d AND status NOT IN ('in_progress','abandoned')", $user_id ) ); // phpcs:ignore WordPress.DB
@@ -566,6 +728,9 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 	/* ----------------------------------------------------------- certificates */
 
 	public function certificates( $user_id ) {
+		if ( ! self::reads( 'progress_completion_and_certificate' ) ) {
+			return array();
+		}
 		$items = array();
 		foreach ( Certificates::for_user( $user_id ) as $row ) {
 			$items[] = array(
@@ -579,6 +744,9 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 	}
 
 	protected function certificate_url( $course_id, $user_id ) {
+		if ( ! self::reads( 'progress_completion_and_certificate' ) ) {
+			return null;
+		}
 		$row = $user_id ? Certificates::of( $user_id, $course_id ) : null;
 		return $row ? Certificates::url( $row['code'] ) : null;
 	}
@@ -627,6 +795,9 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 	}
 
 	public function orders( $user_id, $page, $per_page ) {
+		if ( ! self::reads( 'orders_and_subscriptions' ) ) {
+			return self::empty_page();
+		}
 		/** The payments module's orders, as Order shapes, newest first. */
 		$all = (array) apply_filters( 'yalla_lms_user_orders', array(), (int) $user_id );
 		return array(

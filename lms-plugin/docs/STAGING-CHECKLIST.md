@@ -1,4 +1,4 @@
-# Yalla LMS 1.2.0: staging checklist
+# Yalla LMS 1.3.0: staging checklist
 
 Run this on a staging WordPress site (WordPress 6.0+, PHP 7.4+, HTTPS) with real keys, before the first academy goes live.
 Each step lists what to do and what you should see. If a step doesn't match, note the step number and what you saw.
@@ -14,11 +14,11 @@ Menus below are in **Yalla Admin** (WordPress admin › Yalla LMS) unless they s
 
 ## 1. Install and activate
 
-1. Install the **Yallapp** plugin, then upload **yalla-lms-1.2.0.zip** (WordPress › Plugins › Add New › Upload) and activate it.
+1. Install the **Yallapp** plugin, then upload **yalla-lms-1.3.0.zip** (WordPress › Plugins › Add New › Upload) and activate it.
    - Expected: Yalla LMS asks for an activation code; the rest of Yalla Admin is locked.
 2. In the Yallapp dashboard, open **Dashboard › License** and copy the `YLMS-` code. In Yalla Admin › Settings › **License**, paste it and activate.
    - Expected: status **Active**, with "Included in plan" or "Add-on" as its source. Yalla Admin opens fully.
-3. Optional: upload **yalla-theme-1.1.0.zip** (WordPress › Appearance › Themes › Add New › Upload) and activate it.
+3. Optional: upload **yalla-theme-1.2.0.zip** (WordPress › Appearance › Themes › Add New › Upload) and activate it.
    - Expected: the home page shows the Academy style; Appearance › Customize › *Yalla theme* switches Academy/Noir and light/dark.
 
 ## 1b. Links
@@ -29,7 +29,7 @@ Menus below are in **Yalla Admin** (WordPress admin › Yalla LMS) unless they s
 ## 2. Updates
 
 1. WordPress › Dashboard › Updates › *Check again*.
-   - Expected: no newer Yalla LMS listed (1.2.0 is the latest). No PHP errors.
+   - Expected: no newer Yalla LMS listed (1.3.0 is the latest). No PHP errors.
 2. Later, when Yallapp publishes a newer version: the same screen offers it, and *View version details* shows the changelog.
 
 ## 3. A course with a protected video and an exam, in the app
@@ -77,6 +77,36 @@ Menus below are in **Yalla Admin** (WordPress admin › Yalla LMS) unless they s
    - Expected: the start time in the student's own time zone and a countdown. *Join* turns on 10 minutes before the start (Settings › Zoom & Meet › *Join Button Opens Before Class*). A WhatsApp reminder arrives at the reminder time (or an email if there's no phone).
 4. Join, hold the meeting for a few minutes with cloud recording on, then end it.
    - Expected: after Zoom finishes processing, *Get the recording from Zoom* (on the class) fills the recording link, and the student sees *Watch the recording*.
+
+## 7. Templates (Yalla theme)
+
+1. Appearance › **Yalla Templates**: preview two templates (screenshots and *Live on your site*), then import one in Arabic.
+   - Expected: the home page, menus, courses, articles and photos match the preview. Your own pages and posts are untouched.
+2. Import a second template (it asks to replace the first), then *Remove template content* with *also restore my earlier design*.
+   - Expected: the site is back to how it was before the first import.
+
+## 8. Sign in with Google, Facebook or Apple
+
+1. Create the app in each provider's developer console, using the redirect address shown under Settings › **Login & Registration** › Social login. Paste the keys there.
+   - Expected: the buttons appear on the sign-in card; signing in creates the account (or matches it by email) and opens the dashboard. Apple needs the site on HTTPS.
+2. Settings › Login & Registration › Security: turn on reCAPTCHA or Turnstile with your keys.
+   - Expected: sign-in, codes and sign-up work only after the check.
+
+## 9. Marketplace and memberships
+
+1. Settings › **General** › Marketplace: on, with the commission you choose and the withdrawal methods you accept. As an instructor, sell a course through a real test order.
+   - Expected: the instructor's Dashboard › Earnings shows the earning (after the holding period); a withdrawal request appears in Yalla Admin › Withdrawals; approving and paying it sends WhatsApp and email.
+2. Yalla Admin › **Memberships**: create a plan with your price. Buy it as a student.
+   - Expected: the plan's courses open; a renewal order and WhatsApp reminder arrive before the end date (or WooCommerce Subscriptions renews it if installed).
+
+## 10. Notifications and integrations
+
+1. As a student, open the bell in the dashboard; on Dashboard › Notifications, turn on browser notifications in Chrome or Firefox.
+   - Expected: enrolment, results and certificates show in the bell and as browser notifications.
+2. Settings › **Integrations**: paste the keys you use (Mailchimp, ActiveCampaign, Slack, Google Sheets) and press *Test the connection* on each.
+   - Expected: a success line on each card; new sign-ups or enrolments reach the service within a few minutes (it runs on WP-Cron).
+3. Settings › **Zoom & Meet**: upload the Google OAuth client file, *Connect Google account*, then create a live class with "Create the Meet meeting".
+   - Expected: the event and Meet link appear in your Google Calendar.
 
 ## Report
 

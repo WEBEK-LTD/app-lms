@@ -37,10 +37,17 @@ final class Plugin {
 
 	public function boot() {
 		load_plugin_textdomain( 'yalla-lms', false, dirname( plugin_basename( YALLA_LMS_FILE ) ) . '/languages' );
+		// A number and its unit never break across lines ("24 h", "%d min").
+		\YallaLMS\UI::keep_units_for( 'yalla-lms' );
 		Installer::maybe_upgrade();
 
+		// Monetization › Currency reads WooCommerce's currency: hooked before the settings are first read.
+		\YallaLMS\Payments\Currency::early();
 		$this->services['settings'] = new Settings();
-		$this->services['license']  = new License_Client( $this->settings() );
+		$this->services['settings']->maybe_migrate();
+		// Settings › Theme & Store read and write the Yalla theme's mods (the Customizer's options), so this goes first.
+		( new \YallaLMS\Integrations\Theme_Bridge() )->register();
+		$this->services['license'] = new License_Client( $this->settings() );
 		( new \YallaLMS\License\Updater( $this->services['license'] ) )->register();
 		$this->services['license']->register();
 
@@ -70,6 +77,11 @@ final class Plugin {
 		( new \YallaLMS\Auth\WP_Login_Guard( $this->settings(), $this->auth() ) )->register();
 		$this->services['account'] = new \YallaLMS\Auth\Account( $this->settings(), $this->auth() );
 		$this->services['account']->register();
+		// Social sign-in, consents and the branded wp-login.php (Settings › Login, Legal Consents, Yalla Admin).
+		$this->services['social'] = new \YallaLMS\Auth\Social_Login( $this->settings(), $this->auth() );
+		$this->services['social']->register();
+		( new \YallaLMS\Auth\Consents() )->register();
+		( new \YallaLMS\Auth\Admin_Login_Brand( $this->settings() ) )->register();
 		$this->protection()->register();
 
 		( new Mailer( $this->settings() ) )->register();
@@ -80,7 +92,14 @@ final class Plugin {
 		( new \YallaLMS\Integrations\Yallapp_Bridge() )->register();
 		( new Notifier() )->register();
 		( new Emails() )->register();
+		( new \YallaLMS\Notifications\Center() )->register();
+		( new \YallaLMS\Integrations\Connect() )->register();
 		( new \YallaLMS\Payments\WooCommerce() )->register();
+		\YallaLMS\Payments\Money_Store::maybe_install();
+		( new \YallaLMS\Payments\Currency() )->register();
+		( new \YallaLMS\Payments\Marketplace() )->register();
+		( new \YallaLMS\Payments\Memberships() )->register();
+		( new \YallaLMS\Payments\Order_Notice() )->register();
 		( new \YallaLMS\Live\Live() )->register();
 		( new \YallaLMS\Courses\Instructors() )->register();
 		( new \YallaLMS\Admin\Reports() )->register();

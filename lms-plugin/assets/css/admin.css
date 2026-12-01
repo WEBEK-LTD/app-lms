@@ -69,7 +69,7 @@ html.yl-html{padding-top:0!important;background:#09090b}
 /* tiles */
 .yl-tile{border-radius:18px;background:var(--tile);border:1px solid var(--line)}
 .yl-root[data-yl-theme="light"] .yl-tile{box-shadow:0 1px 2px rgba(0,0,0,.03),0 12px 30px -22px rgba(0,0,0,.25)}
-.yl-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:14px}
+.yl-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:14px}
 .yl-kpi .yl-tile{padding:20px 22px}
 .yl-kpi .k{font-size:13.5px;color:var(--mut);display:flex;justify-content:space-between;gap:8px}
 .yl-kpi b{display:block;font-size:32px;letter-spacing:-.055em;margin-top:12px;line-height:1;white-space:nowrap}
@@ -126,6 +126,7 @@ html.yl-html{padding-top:0!important;background:#09090b}
 .yl-f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:12px 28px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line-2)}
 .yl-f.wide{grid-template-columns:minmax(0,1fr)}
 .yl-f .lb b{font-weight:600;font-size:14.5px;display:block}.yl-f .lb span{color:var(--mut);font-size:13.5px}
+.yl-f .lb .yl-app-pending{display:flex;align-items:flex-start;gap:6px;margin-top:6px;color:var(--ink-2,var(--mut));font-size:13px}.yl-f .lb .yl-app-pending svg{flex:none;margin-top:2px}.yl-f .lb .yl-app-pending span{color:inherit;font-size:13px}.yl-f .lb .yl-app-pending b{display:inline;font-size:13px;font-weight:600}
 .yl-f .yl-tg{justify-self:end}
 .yl-grid-tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
 .yl-grid-tg label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-2);font-size:14px}
@@ -256,6 +257,9 @@ html.yl-html{padding-top:0!important;background:#09090b}
 .yl-live-form [data-for=zoom]{display:none}
 .yl-live-form:has(input[name=provider][value=zoom]:checked) [data-for=zoom]{display:grid}
 .yl-live-form:has(input[name=provider][value=zoom]:checked):has(input[name=zoom_auto]:checked) [data-join]{display:none}
+.yl-live-form [data-for=meet]{display:none}
+.yl-live-form:has(input[name=provider][value=meet]:checked) [data-for=meet]{display:grid}
+.yl-live-form:has(input[name=provider][value=meet]:checked):has(input[name=meet_auto]:checked) [data-join]{display:none}
 .yl-live-form .yl-check2{margin-top:0;margin-bottom:12px;align-items:flex-start}
 .yl-live-form .yl-check2 input{margin-top:2px;flex:none}
 .yl-live-form .yl-alert{margin:0}
@@ -320,3 +324,61 @@ html.yl-html{padding-top:0!important;background:#09090b}
 .yl-set-found a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 .yl-root [hidden]{display:none!important}
 @media (max-width:600px){.yl-savebar .note{display:none}.yl-savebar{gap:8px;flex-wrap:wrap}}
+/* Settings: sortable lists and sound fields. */
+.yl-order{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.yl-order-i{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--chip);font-size:14px;cursor:grab;user-select:none}
+.yl-order-grip{display:inline-flex;touch-action:none;padding:4px;margin:-4px}
+.yl-order-i>span:not(.yl-order-grip){flex:1;min-width:0}
+.yl-order-grip{color:var(--mut);flex:none}
+.yl-order-i.drag{opacity:.45}
+.yl-snd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line);border-radius:12px}
+.yl-snd b{min-width:110px;font-weight:600;font-size:14px}
+.yl-snd [data-yl-snd-name]{flex:1;min-width:120px;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Settings › Design › Brand Logo in the menu: the dark version on the dark admin, the light one on light. */
+.yl-brand.has-logo{flex-wrap:wrap}
+.yl-brand img.yl-brand-logo{width:auto;height:auto;max-height:34px;max-width:150px;border-radius:0;object-fit:contain}
+.yl-brand.has-logo>div{flex-basis:100%}
+.yl-brand .yl-logo-l{display:none}
+.yl-root[data-yl-theme="light"] .yl-brand .yl-logo-l{display:block}.yl-root[data-yl-theme="light"] .yl-brand .yl-logo-d{display:none}
+
+/* Courses list on phones: each course is a stacked row (title, then price, students, status and actions), no sideways scroll. */
+@media (max-width:600px){
+ .yl-tbl-wrap:has(> .yl-courses){overflow:visible}
+ .yl-courses thead{display:none}
+ .yl-courses tbody tr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 6px;border-bottom:1px solid var(--line-2)}
+ .yl-courses tbody tr:last-child{border-bottom:0}
+ .yl-courses tbody td{display:block;padding:0;border:0;white-space:normal}
+ .yl-courses tbody td:first-child{flex:1 1 100%}
+ .yl-courses tbody td.yl-actions{margin-inline-start:auto}
+ .yl-courses tbody tr:hover td{background:none}
+}
+
+/* Every other wide table on phones (Students, Results, Withdrawals, Memberships…): the same stacked rows, each value under
+   its column's name (admin.js copies the heading into data-label), so nothing scrolls sideways. */
+@media (max-width:600px){
+ .yl-tbl-wrap:has(> .yl-stack){overflow:visible;margin:0}
+ .yl-stack,.yl-stack tbody{display:block;width:100%}
+ .yl-stack thead{display:none}
+ .yl-stack tbody tr{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 18px;padding:12px 2px;border-bottom:1px solid var(--line-2)}
+ .yl-stack tbody tr:last-child{border-bottom:0}
+ .yl-stack tbody td{display:block;padding:0;border:0;white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere;text-align:start}
+ .yl-stack tbody td:first-child{flex:1 1 100%}
+ .yl-stack tbody td:empty{display:none}
+ .yl-stack tbody td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;margin-bottom:2px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+ .yl-stack tbody td:last-child:not([data-label]){margin-inline-start:auto;align-self:center}
+ .yl-stack tbody td[colspan],.yl-stack tbody td.yl-actions{flex:1 1 100%}
+ .yl-stack td.yl-actions{white-space:normal;text-align:start}
+ .yl-stack td form.yl-inline{flex-wrap:wrap!important}
+ .yl-stack td .yl-field{min-width:0!important;max-width:100%}
+ .yl-stack tbody tr:hover td{background:none}
+ .yl-stack .yl-person,.yl-stack td.yl-wrap,.yl-tbl-min.yl-stack .yl-person,.yl-tbl-min.yl-stack td.yl-wrap{min-width:0}
+ .yl-stack .yl-person .t{min-width:0}
+}
+
+/* Read-only settings (Yallapp plan ended): disabled fields keep the admin look, not WordPress's light grey. */
+.yl-root .yl-field:disabled,.yl-root .yl-field[disabled]{background:var(--input);color:var(--mut);border-color:var(--line);opacity:.65;cursor:not-allowed;box-shadow:none}
+.yl-root .yl-chips input,.yl-root .yl-chips input:disabled{position:absolute;opacity:0;pointer-events:none}
+.yl-root fieldset:disabled .yl-chips label,.yl-root fieldset:disabled .yl-seg label{cursor:not-allowed;opacity:.65}
+
+/* Arabic (an Arabic page, text marked lang="ar", or a heading whose direction comes from Arabic text): taller lines than the tight Latin display leading, and no negative tracking. */
+:is(.yl-h1):is(:lang(ar),:dir(rtl)){letter-spacing:0;line-height:1.3}

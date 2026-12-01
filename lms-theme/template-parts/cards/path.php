@@ -19,5 +19,5 @@ if ( $yalla_p['price'] > 0 ) {
 ?>
 <a class="yl-pathcard" href="<?php echo esc_url( $yalla_p['url'] ); ?>">
 	<?php yalla_theme_media( $yalla_p['id'], 'yalla-card', 'yl-pathcard-media' ); ?>
-	<span class="yl-pathcard-t"><b><?php echo esc_html( $yalla_p['title'] ); ?></b><span><?php echo esc_html( implode( ' · ', $yalla_m ) ); ?></span></span>
+	<span class="yl-pathcard-t"><b><?php echo esc_html( $yalla_p['title'] ); ?></b><span><?php echo wp_kses( yalla_theme_bidi_join( $yalla_m ), array( 'bdi' => array() ) ); ?></span></span>
 </a>

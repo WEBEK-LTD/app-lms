@@ -13,17 +13,23 @@ use YallaLMS\Courses\Builder_Rest;
 
 defined( 'ABSPATH' ) || exit;
 
-$code         = (string) get_query_var( Certificates::QUERY );
-$row          = Certificates::by_code( $code );
-$s            = yalla_lms()->settings();
-$brand        = sanitize_hex_color( (string) $s->get( 'design.brand_color', '#3DDC97' ) );
-$brand        = $brand ? $brand : '#3DDC97';
-$theme        = (string) $s->get( 'design.default_theme', 'Dark' );
-$site         = get_bloginfo( 'name' );
-$logo         = get_theme_mod( 'custom_logo' ) ? wp_get_attachment_image_url( get_theme_mod( 'custom_logo' ), 'medium' ) : '';
-$mine         = $row && get_current_user_id() === (int) $row['user_id'];
-$url          = $row ? Certificates::url( $row['code'] ) : '';
-$tpl          = $row ? $row['template'] : 'noirlandscape';
+$code    = (string) get_query_var( Certificates::QUERY );
+$row     = Certificates::by_code( $code );
+$s       = yalla_lms()->settings();
+$brand   = sanitize_hex_color( (string) $s->get( 'design.brand_color', '#3DDC97' ) );
+$brand   = $brand ? $brand : '#3DDC97';
+$theme   = (string) $s->get( 'design.default_theme', 'Dark' );
+$site    = get_bloginfo( 'name' );
+$logo    = \YallaLMS\Core\Design::logo_url(); // Settings › Design › Brand Logo, else the Site Logo.
+$mine    = $row && get_current_user_id() === (int) $row['user_id'];
+$url     = $row ? Certificates::url( $row['code'] ) : '';
+$tpl     = $row ? $row['template'] : 'noirlandscape';
+$is_exam = $row && Certificates::is_exam( $row );
+// A template from the certificate builder ("custom-{id}"); a deleted one falls back to Noir Landscape.
+$custom = 0 === strpos( (string) $tpl, 'custom-' ) ? \YallaLMS\Courses\Certificate_Builder::get( (int) substr( $tpl, 7 ) ) : null;
+if ( ! $custom && ! in_array( $tpl, array( 'noirlandscape', 'classicportrait', 'minimallandscape' ), true ) ) {
+	$tpl = 'noirlandscape';
+}
 $course_title = $row ? get_the_title( (int) $row['course_id'] ) : '';
 $author       = $row ? get_userdata( (int) get_post_field( 'post_author', (int) $row['course_id'] ) ) : null;
 $signer       = trim( (string) $s->get( 'certificate.signer_a', '' ) );
@@ -42,6 +48,13 @@ $linkedin     = $row ? add_query_arg(
 	'https://www.linkedin.com/profile/add'
 ) : '';
 \YallaLMS\Core\Design::enqueue_fonts();
+if ( $custom ) {
+	// The fonts this builder template's texts use (they can differ from the site fonts).
+	$yl_cert_fonts = \YallaLMS\Core\Design::font_families_url( wp_list_pluck( wp_list_filter( (array) $custom['elements'], array( 'type' => 'text' ) ), 'font' ) );
+	if ( $yl_cert_fonts ) {
+		wp_enqueue_style( 'yalla-cert-fonts', $yl_cert_fonts, array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts.
+	}
+}
 wp_enqueue_style( 'yalla-cert', UI::asset( 'css/certificate.css' ), array(), YALLA_LMS_VERSION );
 wp_enqueue_script( 'yalla-qr', UI::asset( 'vendor/qrcode/qrcode.js' ), array(), '1.4.4', true );
 ?><!doctype html>
@@ -56,6 +69,9 @@ wp_enqueue_script( 'yalla-qr', UI::asset( 'vendor/qrcode/qrcode.js' ), array(), 
 <?php endif; ?>
 <?php wp_head(); ?>
 <?php \YallaLMS\Core\Design::head(); ?>
+<?php if ( $custom ) : ?>
+<style><?php echo wp_strip_all_tags( \YallaLMS\Courses\Certificate_Builder::print_css( $custom ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- numbers from a cleaned template. ?></style>
+<?php endif; ?>
 </head>
 <body <?php body_class( 'yl-cert-page' ); ?>>
 <header class="yc-top">
@@ -81,16 +97,21 @@ else :
 
 <div class="yc-grid">
 	<?php if ( $row ) : ?>
-	<div class="yc-stage">
+	<div class="yc-stage<?php echo $custom ? ' is-custom' : ''; ?>">
+		<?php
+		if ( $custom ) :
+			echo \YallaLMS\Courses\Certificate_Builder::render( $custom, \YallaLMS\Courses\Certificate_Builder::values( $row, $custom ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
+		else :
+			?>
 	<article class="yc-cert t-<?php echo esc_attr( $tpl ); ?>" id="yl-certificate" aria-label="<?php esc_attr_e( 'Certificate', 'yalla-lms' ); ?>">
 	<i class="yc-c tl"></i><i class="yc-c tr"></i><i class="yc-c bl"></i><i class="yc-c br"></i>
 	<div class="yc-head">
 	<div class="yc-org"><span class="yc-logo sm">
-		<?php
-		if ( $logo ) :
-			?>
-			<img src="<?php echo esc_url( $logo ); ?>" alt="">
 			<?php
+			if ( $logo ) :
+				?>
+			<img src="<?php echo esc_url( $logo ); ?>" alt="">
+				<?php
 else :
 	?>
 			<?php echo esc_html( mb_strtoupper( mb_substr( $site, 0, 1 ) ) ); ?><?php endif; ?></span><div><b><?php echo esc_html( $site ); ?></b>
@@ -102,32 +123,33 @@ else :
 	</div>
 	<div class="yc-kicker"><?php esc_html_e( 'Certificate of completion', 'yalla-lms' ); ?></div>
 	<p class="yc-small"><?php esc_html_e( 'This certifies that', 'yalla-lms' ); ?></p>
-	<h1 class="yc-name"><?php echo esc_html( $row['name'] ); ?></h1>
-	<p class="yc-small"><?php esc_html_e( 'has successfully completed the course', 'yalla-lms' ); ?></p>
+	<h1 class="yc-name"<?php echo UI::lang_attr( $row['name'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- a fixed attribute. ?>><?php echo esc_html( $row['name'] ); ?></h1>
+	<p class="yc-small"><?php echo $is_exam ? esc_html__( 'has passed the exam', 'yalla-lms' ) : esc_html__( 'has successfully completed the course', 'yalla-lms' ); ?></p>
 	<h2 class="yc-course"><?php echo esc_html( $course_title ); ?></h2>
 	<dl class="yc-facts">
-		<?php
-		foreach ( Certificates::facts( $row ) as $k => $v ) :
-			?>
+			<?php
+			foreach ( Certificates::facts( $row ) as $k => $v ) :
+				?>
 		<div><dt><?php echo esc_html( $k ); ?></dt><dd><?php echo esc_html( $v ); ?></dd></div><?php endforeach; ?></dl>
 	<div class="yc-foot">
-		<?php
-		if ( $author ) :
-			?>
+			<?php
+			if ( $author ) :
+				?>
 			<div class="yc-sign"><b><?php echo esc_html( Builder_Rest::user_name( $author ) ); ?></b><span><?php esc_html_e( 'Course instructor', 'yalla-lms' ); ?></span></div><?php endif; ?>
 	<div class="yc-sign">
-		<?php
-		$sig = (int) $s->get( 'certificate.signature', 0 );
-		$sig = $sig ? wp_get_attachment_image_url( $sig, 'medium' ) : '';
-		if ( $sig ) :
-			?>
+			<?php
+			$sig = (int) $s->get( 'certificate.signature', 0 );
+			$sig = $sig ? wp_get_attachment_image_url( $sig, 'medium' ) : '';
+			if ( $sig ) :
+				?>
 		<img class="yc-sig" src="<?php echo esc_url( $sig ); ?>" alt="<?php esc_attr_e( 'Signature', 'yalla-lms' ); ?>">
-		<?php endif; ?>
+			<?php endif; ?>
 		<b><?php echo esc_html( '' !== $signer ? $signer : $site ); ?></b><span><?php echo esc_html( '' !== $signer_title ? $signer_title : __( 'Issued by', 'yalla-lms' ) ); ?></span></div>
 	<div class="yc-seal" aria-hidden="true"><?php UI::e_icon( 'award', 26 ); ?><span><?php echo esc_html( mb_strtoupper( $site ) ); ?><br><?php esc_html_e( 'VERIFIED', 'yalla-lms' ); ?></span></div>
 	<div class="yc-qr"><div data-yl-qr="<?php echo esc_attr( $url ); ?>"></div><span><?php esc_html_e( 'Scan to verify', 'yalla-lms' ); ?></span></div>
 	</div>
 	</article>
+		<?php endif; ?>
 	</div>
 	<?php endif; ?>
 
@@ -137,7 +159,7 @@ else :
 	<h3><?php esc_html_e( 'Certificate details', 'yalla-lms' ); ?></h3>
 	<dl class="yc-dl">
 	<div><dt><?php esc_html_e( 'Issued to', 'yalla-lms' ); ?></dt><dd><?php echo esc_html( $row['name'] ); ?></dd></div>
-	<div><dt><?php esc_html_e( 'Course', 'yalla-lms' ); ?></dt><dd><a href="<?php echo esc_url( get_permalink( (int) $row['course_id'] ) ); ?>"><?php echo esc_html( $course_title ); ?></a></dd></div>
+	<div><dt><?php echo $is_exam ? esc_html__( 'Exam', 'yalla-lms' ) : esc_html__( 'Course', 'yalla-lms' ); ?></dt><dd><a href="<?php echo esc_url( get_permalink( (int) $row['course_id'] ) ); ?>"><?php echo esc_html( $course_title ); ?></a></dd></div>
 		<?php
 		if ( $author ) :
 			?>
@@ -167,7 +189,10 @@ else :
 	<form class="yc-vform" data-yl-verify data-url="<?php echo esc_attr( Certificates::url( 'YLCODE' ) ); ?>">
 	<?php UI::e_icon( 'search', 17 ); ?><input type="text" name="code" placeholder="<?php echo esc_attr( $row ? $row['code'] : 'YL-2026-00001' ); ?>" aria-label="<?php esc_attr_e( 'Certificate ID', 'yalla-lms' ); ?>" autocomplete="off" spellcheck="false"><button type="submit"><?php esc_html_e( 'Verify', 'yalla-lms' ); ?></button>
 	</form>
-	<small><?php esc_html_e( 'Or scan the QR code printed on the certificate.', 'yalla-lms' ); ?></small>
+	<small><?php esc_html_e( 'Or scan the QR code printed on the certificate.', 'yalla-lms' ); ?>
+	<?php if ( Certificates::verify_url() ) : ?>
+		<a href="<?php echo esc_url( Certificates::verify_url() ); ?>"><?php esc_html_e( 'Open the verification page', 'yalla-lms' ); ?></a>
+	<?php endif; ?></small>
 	</section>
 	</aside>
 </div>

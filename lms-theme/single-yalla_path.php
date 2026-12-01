@@ -111,7 +111,7 @@ get_header(
 							<?php if ( $yalla_c['excerpt'] ) : ?>
 							<p class="yl-mut yl-sm"><?php echo esc_html( wp_trim_words( $yalla_c['excerpt'], 16 ) ); ?></p>
 							<?php endif; ?>
-							<p class="yl-row yl-between yl-sm"><span class="yl-mut"><?php echo esc_html( implode( ' · ', array_filter( array( sprintf( /* translators: %d: lessons */ _n( '%d lesson', '%d lessons', $yalla_c['lessons'], 'yalla' ), $yalla_c['lessons'] ), yalla_theme_runtime( $yalla_c['runtime'] ) ) ) ) ); ?></span><b><?php echo esc_html( $yalla_c['price_label'] ); ?></b></p>
+							<p class="yl-row yl-between yl-sm"><span class="yl-mut"><?php echo wp_kses( yalla_theme_bidi_join( array_filter( array( sprintf( /* translators: %d: lessons */ _n( '%d lesson', '%d lessons', $yalla_c['lessons'], 'yalla' ), $yalla_c['lessons'] ), yalla_theme_runtime( $yalla_c['runtime'] ) ) ) ), array( 'bdi' => array() ) ); ?></span><b><?php echo esc_html( $yalla_c['price_label'] ); ?></b></p>
 						</div>
 					</article>
 				</li>

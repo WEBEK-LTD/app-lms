@@ -81,7 +81,6 @@ $status_tag = array(
 	'private' => array( '', __( 'Private', 'yalla-lms' ) ),
 	'trash'   => array( 'b', __( 'Trash', 'yalla-lms' ) ),
 );
-$currency   = function_exists( 'get_woocommerce_currency_symbol' ) ? html_entity_decode( get_woocommerce_currency_symbol() ) : (string) apply_filters( 'yalla_lms_currency_symbol', '$' );
 $can_write  = yalla_lms()->gate()->can_write();
 ?>
 <div class="yl-hd">
@@ -192,9 +191,9 @@ $can_write  = yalla_lms()->gate()->can_write();
 			if ( 'paid' !== $s['price_type'] ) {
 				echo '<span class="yl-tag">' . esc_html__( 'Free', 'yalla-lms' ) . '</span>';
 			} elseif ( '' !== $s['sale_price'] ) {
-				echo '<b>' . esc_html( $currency . number_format_i18n( (float) $s['sale_price'], 2 ) ) . '</b> <s class="yl-mut">' . esc_html( $currency . number_format_i18n( (float) $s['price'], 2 ) ) . '</s>';
+				echo '<b>' . esc_html( \YallaLMS\Payments\Currency::format( (float) $s['sale_price'] ) ) . '</b> <s class="yl-mut">' . esc_html( \YallaLMS\Payments\Currency::format( (float) $s['price'] ) ) . '</s>';
 			} else {
-				echo '<b>' . esc_html( $currency . number_format_i18n( (float) $s['price'], 2 ) ) . '</b>';
+				echo '<b>' . esc_html( \YallaLMS\Payments\Currency::format( (float) $s['price'] ) ) . '</b>';
 			}
 			?>
 	</td>

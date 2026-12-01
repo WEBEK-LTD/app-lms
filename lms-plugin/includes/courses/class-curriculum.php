@@ -38,6 +38,16 @@ final class Curriculum {
 		$rows   = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM ' . self::table() . ' WHERE course_id = %d ORDER BY sort ASC, id ASC', $course_id ), ARRAY_A ); // phpcs:ignore WordPress.DB
 		$topics = array();
 		$index  = array();
+		// Every item's post and meta in two queries, not two per item.
+		$ids = array();
+		foreach ( (array) $rows as $r ) {
+			if ( 'topic' !== $r['item_type'] && (int) $r['item_id'] ) {
+				$ids[] = (int) $r['item_id'];
+			}
+		}
+		if ( $ids ) {
+			_prime_post_caches( array_unique( $ids ), false, true );
+		}
 		foreach ( (array) $rows as $r ) {
 			if ( 'topic' === $r['item_type'] ) {
 				$index[ (int) $r['id'] ] = count( $topics );

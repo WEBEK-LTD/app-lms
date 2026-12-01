@@ -29,6 +29,7 @@ $yalla_ids  = is_array( $yalla_a['ids'] ) ? $yalla_a['ids'] : yalla_theme_popula
 if ( ! $yalla_ids ) {
 	return;
 }
+yalla_theme_prime_courses( $yalla_ids );
 $yalla_cols    = (int) min( 4, max( 2, (int) $yalla_a['columns'] ) );
 $yalla_all     = yalla_theme_courses_url();
 $yalla_actions = $yalla_grid

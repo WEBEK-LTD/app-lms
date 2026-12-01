@@ -77,6 +77,28 @@ Downgrading to a plan without it and without an add-on → `expired` (read-only 
 Yallapp redirects back with a one-time `grant`, which Yalla LMS exchanges for the code with `POST /licenses/claim`.
 New endpoint for Yallapp to add. If the Yallapp plugin is already active and licensed on the site, Yalla LMS can call
 `yallapp()->license()->claim_product( 'yalla_lms' )` instead and skip the browser step.
+**Off in 1.3.0:** the connect page and `POST /licenses/claim` don't exist yet, so `apply_filters( 'yalla_lms_show_connect', false )`
+hides the button on the activation screen and in Settings › License (which says "One-click connect arrives with a Yallapp
+update. For now, paste your activation code above."). The code path is kept: once Yallapp ships both, a site (or the next
+release) returns `true` from that filter and the button appears; the return with `yallapp_grant` is always handled.
+
+**Included in Your Plan** (Settings › License), read-only.
+- **Today** `/licenses/check` answers `status` and `source: plan | addon` for `yalla_lms`, and **no `features` list**. Yalla LMS
+  then shows one line from `source`, "Included in your Yallapp plan" or "Bought as an add-on", with no feature list and no
+  "not included" tags, and **everything is available while the licence is active** (`License_Client::feature_in()` treats a
+  missing or empty list as "all included"; nothing in Yalla LMS 1.3.0 turns a feature off on its own).
+- **When Yallapp sends `features`** (an array of the names below), the tab lists each row as Included or Not included, and
+  `License_Client::has_feature()` follows the list.
+
+Feature names Yalla LMS reads — **proposed, pending owner approval** (any one name of a row turns that row on):
+
+| Name | What it covers |
+|---|---|
+| `yalla_lms` | Yalla LMS and the Yalla theme |
+| `updates` (or `auto_updates`) | Automatic plugin updates |
+| `whatsapp` (or `waabek`, `whatsapp_otp`) | WhatsApp codes through Waabek |
+| `protected_video` (or `signed_media`) | Protected video links |
+| `app` (or `mobile_app`, `push`) | Mobile app connection |
 
 **States and what still works**
 
@@ -96,7 +118,7 @@ protected video, the Yallapp app connection and push, and certificate verificati
 require a valid licence answer from Yallapp.
 
 **Yallapp side — to add:** feature `yalla_lms` on the plans that include it, the Yalla LMS add-on (price) for the others, the code card in the dashboard, `POST /licenses/claim`,
-`GET /plugin/yalla-lms/info` + zip delivery, and the `yalla_lms` row in the admin client page next to "Website runs".
+`GET /plugin/yalla-lms/info` + zip delivery, the starter template photo zips (§11), and the `yalla_lms` row in the admin client page next to "Website runs".
 
 ## 1. Detection
 
@@ -232,6 +254,37 @@ Yalla LMS fires WordPress actions; Yallapp hooks them:
 | `yalla_lms_content_unlocked` | item_id, course_id, user_id |
 | `yalla_lms_certificate_issued` | certificate_id, user_id, course_id |
 
+**Push to phones: `yalla_lms_app_push`** (Yalla LMS ≥ 1.2). The Yallapp plugin holds the device tokens, so Yalla LMS
+cannot push by itself: it fires this action and **the Yallapp plugin must listen to it** and send the push
+(`License_Client::send_push()` / its Push_Service):
+
+```php
+do_action( 'yalla_lms_app_push', int[] $user_ids, array $notification, array $data );
+// $notification = [ 'title' => string, 'body' => string ]            plain text, in the student's language
+// $data         = [ 'type' => 'announcement'|'live_reminder'|'drip'|'enrolled'|'completed'|'exam_result'|'graded'
+//                   |'assignment_graded'|'certificate'|'qa_answer'|'order_paid'|'renewal'|'access_ended',
+//                   'url' => string, 'course_id' => int, 'item_id' => int, 'site' => string ]
+```
+
+When it fires: only while Settings › Mobile App › Allow Yallapp to Connect and "Announcements and notifications"
+(Content the App Can Read) are on. Announcements also need "Send Announcements as App Push Notifications";
+live-class reminders and content-drip notices need "Push (app)" ticked in their channel lists. Other student
+notifications go with the student's on-site notifications.
+
+**Not received yet (1.3.0).** Yallapp's push service doesn't listen to `yalla_lms_app_push` yet. So those three choices
+are kept but **off by default** (not ticked), and each says "Needs the Yallapp app update that receives these. Until
+then nothing is sent to phones." The action still fires whenever they are on, so pushes start the day the Yallapp
+plugin listens; the next release can then turn the defaults back on and drop the note (`app_pending` in schema.json). Also fired: `yalla_lms_live_starting` (live_id,
+course_id, starts_at) when reminders go out, and `yalla_lms_content_unlocked` (item_id, course_id, user_id, items).
+
+**What the app may read** (Settings › Mobile App › Content the App Can Read). Each part that is off is left out by
+the adapter: catalog (courses/categories empty; course detail 403 unless enrolled), curriculum and lessons (403),
+video (null), exams (left out of the curriculum; quiz/attempt 403; attempts empty), assignments and live classes
+(left out of the curriculum), progress and certificates (403 / empty), wishlist, reviews and Q&A (features off),
+orders (empty), sign-in methods (`sign_in_methods()` 403) and brand (`brand()` 403). "Exams With Question Types the
+App Can't Show Yet" = "Hide in the app" leaves such exams (other question types, full screen, violation counting,
+password, WhatsApp identity check) out of the curriculum and answers 403; "Open in the browser" keeps `render_mode: webview`.
+
 ## 8. REST mirror (for hosted connectors)
 
 Everything above is also available at `/wp-json/yalla-lms/v1/integration/*`, authenticated with a site
@@ -255,3 +308,40 @@ Shown only when Yalla LMS is detected:
 `Integration\Api::version()` follows major.minor. Minor adds fields or methods; major changes shapes.
 Yalla LMS keeps the previous major working for at least two releases and exposes `supports( $feature )`
 so Yallapp never has to compare version strings.
+
+## 11. Starter template photos (downloads)
+
+> **بالعربي:** صور القوالب الجاهزة (غير القالب الافتراضي) مش جوه zip البلاجين عشان حجمه يفضل أقل من 8 ميجا. Yallapp
+> لازم يستضيف zip لكل قالب على العنوان اللي تحت، والبلاجين بيتأكد من الـ sha256 قبل ما يستخدمه.
+
+The plugin zip (`yalla-lms-1.3.0.zip`) holds only the default template's photos (`includes/demo/photos/`). Every other
+starter template's photos are a separate zip that Yalla LMS downloads while it imports that template (from Appearance ›
+Yalla Templates, Yalla Admin › Demo content, or `wp yalla demo import --template=<slug>`).
+
+**What Yallapp must host.** Each file of `dist/template-photos/` (built by `bin/build-template-photos.sh`, also run by
+`bin/build-zip.sh`) at:
+
+    GET {platform}/plugin/yalla-lms/template-photos/{slug}.zip?license_key=…&site_url=…&version=1.3.0
+
+`{platform}` is the same base as the licence and update calls (`https://yallapp.com.tr/api/v1`, or `YALLA_LMS_PLATFORM_URL`);
+`license_key` and `site_url` are sent the way the updater sends them (left out on a site with no code). Answer `200` with the
+zip bytes (`application/zip`); a site may also point elsewhere with the filter `yalla_lms_template_photos_url`. The zip is
+`yalla-lms-template-photos-{slug}.zip` served under the name `{slug}.zip`; `manifest.json` lists slug, file, sha256 and size.
+
+**Integrity.** The plugin ships its own copy of the hashes (`includes/demo/templates/photos-manifest.php`) and refuses a
+download whose size or sha256 differs, so a hosted file can't be swapped. The zips are reproducible (sorted names, fixed
+dates): rebuilding from the same photos gives the same hashes. Host the files from the same build as the plugin zip.
+
+| Slug | File | Size (bytes) | sha256 |
+|---|---|---|---|
+| `business` | yalla-lms-template-photos-business.zip | 2124459 | `ea194769c55fdfcb92c420827c1e99779e21ed11dbb05e294719c8d7f9c8f288` |
+| `code` | yalla-lms-template-photos-code.zip | 2634203 | `977cc81c5524a6e15c5b492db48ec21c45568e6bac16644eb2f9ca3542e93f7b` |
+| `exams` | yalla-lms-template-photos-exams.zip | 2465270 | `a0d3a76467def7937a31b1dd74660df6c9771b0e06161ffaada6297c627cfc81` |
+| `languages` | yalla-lms-template-photos-languages.zip | 2939369 | `fdaf4eebe014f707761dc7606f209f6ee6ad6d3cd8610d060c56ee8c450f1f5a` |
+| `photo` | yalla-lms-template-photos-photo.zip | 2528994 | `4efa9eadf5d29f0fbcc5e5180febff95d0c3a0e7bf50b5bec8397cb919a95aa6` |
+
+**On the site.** The zip is unzipped into `wp-content/uploads/yalla-lms/template-photos/<slug>/` (never the plugin folder,
+which updates replace), keeping only `.jpg`, `.webp` and `.md` files (photos up to 2 MB, text up to 64 KB, real images
+only). Demo remove and uninstall (with erase on) delete that folder. If the download fails (no network, 404, wrong hash),
+the import still completes with drawn covers, and "Download photos again" (gallery, Demo content page, or
+`wp yalla demo photos`) puts the photos on that template's demo posts later.

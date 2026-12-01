@@ -57,6 +57,7 @@ final class Yalla_Admin {
 		add_action( 'admin_post_yalla_announce', array( $this, 'handle_announce' ) );
 		add_action( 'admin_post_yalla_announce_delete', array( $this, 'handle_announce_delete' ) );
 		add_action( 'admin_init', array( $this, 'maybe_route' ) );
+		add_action( 'admin_init', array( __CLASS__, 'flush_after_switch' ) );
 		add_filter( 'login_redirect', array( $this, 'login_redirect' ), 20, 3 );
 		( new Cleanup( $this->settings ) )->register();
 		( new \YallaLMS\Demo\Demo() )->register();
@@ -144,10 +145,12 @@ final class Yalla_Admin {
 				'courses' => self::url( 'courses' ),
 				'builder' => self::url( 'course' ),
 				'i18n'    => array(
-					'sent'     => __( 'Sent.', 'yalla-lms' ),
-					'failed'   => __( 'Failed.', 'yalla-lms' ),
-					'network'  => __( 'Could not reach the site.', 'yalla-lms' ),
-					'noCourse' => __( 'Could not create the course.', 'yalla-lms' ),
+					'sent'         => __( 'Sent.', 'yalla-lms' ),
+					'failed'       => __( 'Failed.', 'yalla-lms' ),
+					'network'      => __( 'Could not reach the site.', 'yalla-lms' ),
+					'noCourse'     => __( 'Could not create the course.', 'yalla-lms' ),
+					'defaultSound' => __( 'Default sound', 'yalla-lms' ),
+					'noSound'      => __( 'No sound', 'yalla-lms' ),
 				),
 			)
 		);
@@ -219,7 +222,7 @@ final class Yalla_Admin {
 		}
 
 		$view  = isset( $_GET['view'] ) ? sanitize_key( $_GET['view'] ) : 'dashboard'; // phpcs:ignore WordPress.Security.NonceVerification
-		$views = array( 'dashboard', 'settings', 'students', 'courses', 'course', 'assignments', 'qa', 'announcements', 'exams', 'exam', 'bank', 'results', 'reports', 'instructors', 'certificates', 'live', 'demo', 'gradebook' );
+		$views = array( 'dashboard', 'settings', 'students', 'courses', 'course', 'assignments', 'qa', 'announcements', 'exams', 'exam', 'bank', 'results', 'reports', 'instructors', 'certificates', 'live', 'demo', 'gradebook', 'notifications', 'withdrawals', 'memberships' );
 		if ( ! in_array( $view, $views, true ) ) {
 			$view = 'soon';
 		}
@@ -228,7 +231,7 @@ final class Yalla_Admin {
 		}
 		// Exam screens whose templates have longer names.
 		$view = 'bank' === $view ? 'question-bank' : ( 'results' === $view ? 'exam-results' : $view );
-		if ( in_array( $view, array( 'settings', 'students', 'instructors', 'demo' ), true ) && ! current_user_can( 'manage_options' ) ) {
+		if ( in_array( $view, array( 'settings', 'students', 'instructors', 'demo', 'withdrawals', 'memberships' ), true ) && ! current_user_can( 'manage_options' ) ) {
 			$view = 'dashboard';
 		}
 
@@ -256,10 +259,90 @@ final class Yalla_Admin {
 			'Learning' => array( array( 'courses', 'book-open', __( 'Courses', 'yalla-lms' ), true ), array( 'exams', 'clipboard-check', __( 'Exams', 'yalla-lms' ), true ), array( 'bank', 'layers', __( 'Question Bank', 'yalla-lms' ), true ), array( 'results', 'bar-chart', __( 'Exam Results', 'yalla-lms' ), true ), array( 'assignments', 'notebook-pen', __( 'Assignments', 'yalla-lms' ), true ), array( 'gradebook', 'trophy', __( 'Gradebook', 'yalla-lms' ), true ), array( 'live', 'video', __( 'Live Classes', 'yalla-lms' ), true ), array( 'certificates', 'award', __( 'Certificates', 'yalla-lms' ), true ) ),
 			'People'   => array( array( 'students', 'users', __( 'Students', 'yalla-lms' ), true ), array( 'instructors', 'graduation-cap', __( 'Instructors', 'yalla-lms' ), true ), array( 'qa', 'messages-square', __( 'Q&A', 'yalla-lms' ), true ), array( 'announcements', 'megaphone', __( 'Announcements', 'yalla-lms' ), true ) ),
 			'Store'    => \YallaLMS\Payments\WooCommerce::store_nav( array( array( 'orders', 'receipt', __( 'Orders', 'yalla-lms' ), false ), array( 'products', 'package', __( 'Products & Bundles', 'yalla-lms' ), false ), array( 'coupons', 'ticket', __( 'Coupons', 'yalla-lms' ), false ) ) ),
-			'Site'     => array( array( 'pages', 'file-text', __( 'Pages & Blog', 'yalla-lms' ), false, admin_url( 'edit.php?post_type=page' ) ), array( 'media', 'image', __( 'Media', 'yalla-lms' ), false, admin_url( 'upload.php' ) ), array( 'theme', 'palette', __( 'Theme', 'yalla-lms' ), true, self::theme_url() ) ),
+			'Site'     => array( array( 'pages', 'file-text', __( 'Pages & Blog', 'yalla-lms' ), false, admin_url( 'edit.php?post_type=page' ) ), array( 'media', 'image', __( 'Media', 'yalla-lms' ), false, admin_url( 'upload.php' ) ), array( 'theme', 'palette', __( 'Theme', 'yalla-lms' ), true, self::theme_url() ), array( 'templates', 'layers', __( 'Templates', 'yalla-lms' ), true, self::templates_url() ) ),
 			'System'   => array( array( 'settings', 'shield-check', __( 'Content Protection', 'yalla-lms' ), true, self::url( 'settings', array( 'tab' => 'protection' ) ) ), array( 'settings', 'key-round', __( 'Login & OTP', 'yalla-lms' ), true, self::url( 'settings', array( 'tab' => 'login' ) ) ), array( 'settings', 'smartphone', __( 'Mobile App', 'yalla-lms' ), true, self::url( 'settings', array( 'tab' => 'yallapp' ) ) ), array( 'settings', 'settings', __( 'Settings', 'yalla-lms' ), true, self::url( 'settings' ) ) ),
 		);
-		return $sections;
+		// Memberships and, with the marketplace on, instructor withdrawals (administrators only).
+		if ( current_user_can( 'manage_options' ) ) {
+			$sections['Store'][] = array( 'memberships', 'repeat', __( 'Memberships', 'yalla-lms' ), true );
+			if ( \YallaLMS\Payments\Marketplace::enabled() ) {
+				$sections['Store'][] = array( 'withdrawals', 'wallet', __( 'Withdrawals', 'yalla-lms' ), true );
+			}
+		}
+		// Only what this user can open: an instructor isn't sent to screens that bounce them back to the dashboard.
+		foreach ( $sections as $group => $items ) {
+			$sections[ $group ] = array_values(
+				array_filter(
+					$items,
+					function ( $it ) {
+						return self::can_open( $it[0] );
+					}
+				)
+			);
+			if ( ! $sections[ $group ] ) {
+				unset( $sections[ $group ] );
+			}
+		}
+		// Settings › Yalla Admin › Menu Groups: the admin's order.
+		return self::order_groups( $sections, (array) $this->settings->get( 'admin.menu_groups', array() ) );
+	}
+
+	/**
+	 * Whether the current user can open a menu item's screen.
+	 *
+	 * @param string $item Menu item key (a view, or a store/site screen).
+	 * @return bool
+	 */
+	public static function can_open( $item ) {
+		$caps = array(
+			'settings'    => 'manage_options',
+			'students'    => 'manage_options',
+			'instructors' => 'manage_options',
+			'memberships' => 'manage_options',
+			'withdrawals' => 'manage_options',
+			'demo'        => 'manage_options',
+			'orders'      => 'edit_shop_orders',
+			'products'    => 'edit_products',
+			'coupons'     => 'edit_shop_coupons',
+			'pages'       => 'edit_pages',
+			'media'       => 'upload_files',
+			'theme'       => 'edit_theme_options',
+			'templates'   => 'edit_theme_options',
+		);
+		if ( in_array( $item, array( 'dashboard', 'reports', 'notifications' ), true ) ) {
+			return true; // Open to everyone who can use Yalla Admin (a shop manager, too).
+		}
+		return isset( $caps[ $item ] ) ? current_user_can( $caps[ $item ] ) : current_user_can( 'teach_yalla_lms' ) || current_user_can( 'manage_options' );
+	}
+
+	/**
+	 * Puts the menu groups in the order chosen in Settings › Yalla Admin ›
+	 * Menu Groups ("Dashboard and Reports" is the group without a heading).
+	 * Groups left out of the order keep their place after the ordered ones.
+	 *
+	 * @param array    $sections Group => items.
+	 * @param string[] $order    Group names, e.g. "People", "Learning".
+	 * @return array
+	 */
+	public static function order_groups( array $sections, array $order ) {
+		$out = array();
+		foreach ( $order as $name ) {
+			$key = 'Dashboard and Reports' === $name ? '' : (string) $name;
+			if ( array_key_exists( $key, $sections ) && ! array_key_exists( $key, $out ) ) {
+				$out[ $key ] = $sections[ $key ];
+			}
+		}
+		foreach ( $sections as $key => $items ) {
+			if ( ! array_key_exists( $key, $out ) ) {
+				$out[ $key ] = $items;
+			}
+		}
+		return $out;
+	}
+
+	/** Starter templates: the theme's gallery when the Yalla theme is active, else this plugin's demo content screen. */
+	public static function templates_url() {
+		return function_exists( 'yalla_theme_tpl_all' ) && current_user_can( 'edit_theme_options' ) ? admin_url( 'themes.php?page=yalla-templates' ) : self::url( 'demo' );
 	}
 
 	/** Theme: the Customizer when the Yalla theme is active, else Appearance › Themes. */
@@ -296,12 +379,24 @@ final class Yalla_Admin {
 	}
 
 	/** The banner's "Use Post name links": Settings › Permalinks › Post name. */
+	/** Writes the rewrite rules (and .htaccess) asked for by handle_pretty_links(). */
+	public static function flush_after_switch() {
+		if ( get_option( 'yalla_lms_flush_rewrites' ) && current_user_can( 'manage_options' ) ) {
+			delete_option( 'yalla_lms_flush_rewrites' );
+			flush_rewrite_rules( true );
+		}
+	}
+
 	public function handle_pretty_links() {
 		$this->guard( 'yalla_pretty_links' );
 		if ( '' === (string) get_option( 'permalink_structure' ) ) {
 			global $wp_rewrite;
 			$wp_rewrite->set_permalink_structure( '/%postname%/' );
-			flush_rewrite_rules( true );
+			// set_permalink_structure() drops the endpoints added on this request
+			// (WooCommerce's order-received and account pages), so the rules and
+			// .htaccess are written on the next admin page, once every plugin added them.
+			delete_option( 'rewrite_rules' );
+			update_option( 'yalla_lms_flush_rewrites', 1, true );
 		}
 		$this->flash( array( 'ok', __( 'Links now use post names, for example /courses/your-course/.', 'yalla-lms' ) ) );
 		wp_safe_redirect( self::url( 'dashboard' ) );
@@ -428,7 +523,7 @@ final class Yalla_Admin {
 		check_admin_referer( 'yalla_announce' );
 		$course = isset( $_POST['course'] ) ? absint( $_POST['course'] ) : 0;
 		$this->team_guard( $course );
-		$res = \YallaLMS\Courses\Community::announce( $course, isset( $_POST['title'] ) ? sanitize_text_field( wp_unslash( $_POST['title'] ) ) : '', isset( $_POST['body'] ) ? wp_kses_post( wp_unslash( $_POST['body'] ) ) : '', ! empty( $_POST['notify'] ) );
+		$res = \YallaLMS\Courses\Community::announce( $course, isset( $_POST['title'] ) ? sanitize_text_field( wp_unslash( $_POST['title'] ) ) : '', isset( $_POST['body'] ) ? wp_kses_post( wp_unslash( $_POST['body'] ) ) : '', ! empty( $_POST['notify'] ), ! empty( $_POST['promo'] ) );
 		$this->flash( is_wp_error( $res ) ? array( 'b', $res->get_error_message() ) : array( 'ok', ! empty( $_POST['notify'] ) ? __( 'Published and emailed to the students.', 'yalla-lms' ) : __( 'Published.', 'yalla-lms' ) ) );
 		wp_safe_redirect( self::url( 'announcements' ) );
 		exit;

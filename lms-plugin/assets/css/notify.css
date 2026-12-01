@@ -1,0 +1,46 @@
+/* Yalla LMS notifications: bell, dropdown, full list, browser opt-in.
+ * Uses each surface's own tokens (--ink, --mut, --line, --brand, panel colours). */
+.yl-bell{position:relative;display:inline-flex}
+.yl-bell-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.yl-bell-btn:not([class*=" yd-"]):not([class*=" yl-"]){width:40px;height:40px;border-radius:999px;border:1px solid var(--line,rgba(0,0,0,.12));background:transparent;color:inherit}
+.yl-bell-n{position:absolute;top:-3px;inset-inline-end:-3px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--brand,#0b8a5a);color:var(--brand-ink,#fff);font:600 11px/18px system-ui,sans-serif;text-align:center;font-variant-numeric:tabular-nums;pointer-events:none}
+.yl-bell-n[hidden]{display:none}
+.yl-bell-pop{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:100000;width:min(380px,calc(100vw - 24px));max-height:min(520px,75vh);display:flex;flex-direction:column;background:var(--glass,var(--surface,var(--bg-2,#fff)));color:var(--ink,#111);border:1px solid var(--glass-line,var(--line,rgba(0,0,0,.12)));border-radius:16px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45);overflow:hidden;text-align:start;font-size:14px;line-height:1.45}
+.yl-bell-pop[hidden]{display:none}
+.yl-bell-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line,rgba(0,0,0,.1))}
+.yl-bell-hd b{font-size:15px}
+.yl-bell-link{background:none;border:0;padding:4px 0;color:var(--mut,#666);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.yl-bell-link:hover{color:var(--ink,#111)}
+.yl-bell-list{list-style:none;margin:0;padding:6px;overflow:auto;flex:1}
+.yl-bell-foot{display:block;padding:12px 16px;border-top:1px solid var(--line,rgba(0,0,0,.1));color:var(--ink,#111);text-align:center;font-size:13.5px;font-weight:500;text-decoration:none}
+.yl-bell-foot:hover{background:var(--chip,rgba(0,0,0,.04))}
+.yl-ntf{margin:0;padding:0}
+.yl-ntf-a{display:flex;align-items:flex-start;gap:12px;padding:10px;border-radius:12px;color:inherit;text-decoration:none;cursor:pointer}
+.yl-ntf-a:hover,.yl-ntf-a:focus-visible{background:var(--chip,rgba(0,0,0,.05))}
+.yl-ntf-a.nolink{cursor:default}
+.yl-ntf.unread .yl-ntf-a.nolink{cursor:pointer}
+.yl-ntf-ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--chip,rgba(0,0,0,.05));color:var(--mut,#666)}
+.yl-ntf.unread .yl-ntf-ic{color:var(--brand,#0b8a5a);background:var(--brand-soft,rgba(11,138,90,.1))}
+.yl-ntf-tx{flex:1;min-width:0;display:grid;gap:2px}
+.yl-ntf-tx b{font-weight:500;overflow-wrap:anywhere}
+.yl-ntf.unread .yl-ntf-tx b{font-weight:600}
+.yl-ntf-body{color:var(--mut,#666);font-size:13px;overflow-wrap:anywhere}
+.yl-ntf-at{color:var(--faint,#999);font-size:12px}
+.yl-ntf-dot{flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--brand,#0b8a5a)}
+.yl-ntf-empty{padding:28px 16px;text-align:center;color:var(--mut,#666)}
+/* Full list page. */
+.yl-ntfs{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.yl-ntfs .yl-ntf{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line-2,var(--line,rgba(0,0,0,.06)))}
+.yl-ntfs .yl-ntf:last-child{border-bottom:0}
+.yl-ntfs .yl-ntf-a{flex:1;min-width:0}
+.yl-ntfs-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.yl-ntfs-pager{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.yl-push-opt{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.yl-push-opt button[hidden]{display:none}
+.yl-push-msg{color:var(--mut,#666);font-size:13px}
+/* The learning page header is full on small phones: the bell stays in the dashboard there. */
+@media (max-width:420px){.yl-lh .yl-bell{display:none}}
+@media (max-width:560px){
+ .yl-bell{position:static}
+ .yl-bell-pop{position:fixed;top:84px;inset-inline:12px;width:auto}
+}

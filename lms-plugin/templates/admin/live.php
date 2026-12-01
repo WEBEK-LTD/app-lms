@@ -71,6 +71,7 @@ if ( $live_id || $is_new ) :
 		'recording_url' => $s ? $s['recording_url'] : '',
 		'description'   => $s ? $s['description'] : '',
 		'zoom_auto'     => $s ? $s['zoom_auto'] : $connected,
+		'meet_auto'     => $s ? $s['meet_auto'] : \YallaLMS\Live\Google_Meet::connected(),
 		'reminder'      => $s ? $s['reminder'] : true,
 		'status'        => $s ? $s['status'] : 'publish',
 	);
@@ -176,6 +177,20 @@ if ( $live_id || $is_new ) :
 	</div></div>
 	<?php endif; ?>
 	</div>
+	<div class="yl-lf" data-for="meet">
+		<?php if ( \YallaLMS\Live\Google_Meet::connected() ) : ?>
+	<label class="yl-check2" style="margin-top:0"><input type="checkbox" name="meet_auto" value="1" <?php checked( $v['meet_auto'] ); ?>><span><?php esc_html_e( 'Create the Meet meeting for me (an event in the connected Google Calendar)', 'yalla-lms' ); ?></span></label>
+			<?php if ( $s && $s['meet_event_id'] ) : ?>
+	<span class="yl-hint2"><?php esc_html_e( 'Made in Google Calendar. Changes to the title or time update the event; deleting the class deletes it.', 'yalla-lms' ); ?></span>
+			<?php endif; ?>
+		<?php else : ?>
+	<div class="yl-alert"><?php UI::e_icon( 'info', 17 ); ?><div><?php esc_html_e( 'Paste your Google Meet link below, or connect a Google account to create Meet links automatically.', 'yalla-lms' ); ?>
+			<?php if ( current_user_can( 'manage_options' ) ) : ?>
+		<a href="<?php echo esc_url( Yalla_Admin::url( 'settings', array( 'tab' => 'live' ) ) ); ?>" style="text-decoration:underline;text-underline-offset:3px"><?php esc_html_e( 'Connect Google', 'yalla-lms' ); ?></a>
+		<?php endif; ?>
+	</div></div>
+		<?php endif; ?>
+	</div>
 	<div class="yl-lf" data-join>
 	<label class="yl-lab2" for="yl-live-join"><?php esc_html_e( 'Join link', 'yalla-lms' ); ?></label>
 	<input class="yl-field mono" id="yl-live-join" type="url" name="join_url" value="<?php echo esc_attr( $v['join_url'] ); ?>" placeholder="https://meet.google.com/abc-defg-hij" spellcheck="false">
@@ -219,7 +234,7 @@ if ( $live_id || $is_new ) :
 	<?php endif; ?>
 	<dt><?php esc_html_e( 'Join opens', 'yalla-lms' ); ?></dt><dd><?php echo esc_html( wp_date( 'H:i', Schedule::opens_at( $s['starts_at'], Live::window() ), new DateTimeZone( $s['timezone'] ) ) . ' · ' . sprintf( /* translators: %d: minutes */ _n( '%d minute before', '%d minutes before', Live::window(), 'yalla-lms' ), Live::window() ) ); ?></dd>
 	<dt><?php esc_html_e( 'Ends', 'yalla-lms' ); ?></dt><dd><?php echo esc_html( wp_date( 'H:i', Schedule::ends_at( $s['starts_at'], $s['duration'] ), new DateTimeZone( $s['timezone'] ) ) ); ?></dd>
-	<dt><?php esc_html_e( 'Where', 'yalla-lms' ); ?></dt><dd><?php echo esc_html( $providers[ $s['provider'] ] . ( $s['zoom_auto'] ? ' · ' . __( 'made by Yalla LMS', 'yalla-lms' ) : '' ) ); ?></dd>
+	<dt><?php esc_html_e( 'Where', 'yalla-lms' ); ?></dt><dd><?php echo esc_html( $providers[ $s['provider'] ] . ( $s['zoom_auto'] || $s['meet_auto'] ? ' · ' . __( 'made by Yalla LMS', 'yalla-lms' ) : '' ) ); ?></dd>
 		<?php if ( '' !== $s['zoom_password'] ) : ?>
 	<dt><?php esc_html_e( 'Zoom passcode', 'yalla-lms' ); ?></dt><dd><code><?php echo esc_html( $s['zoom_password'] ); ?></code></dd>
 	<?php endif; ?>
@@ -252,7 +267,7 @@ $now   = time();
 $args  = array(
 	'post_type'      => Live::TYPE,
 	'post_status'    => array( 'publish', 'draft' ),
-	'posts_per_page' => 25,
+	'posts_per_page' => Yalla_Admin::per_page(), // Settings › General › Pagination.
 	'paged'          => $paged,
 	'meta_key'       => Live::START, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- sorted by start time.
 	'orderby'        => 'meta_value_num',
@@ -320,7 +335,7 @@ $total = (int) $q->found_posts;
 </table>
 </div>
 	<?php
-	$pages = (int) ceil( $total / 25 );
+	$pages = (int) ceil( $total / Yalla_Admin::per_page() );
 	if ( $pages > 1 ) :
 		?>
 <div class="yl-pager">

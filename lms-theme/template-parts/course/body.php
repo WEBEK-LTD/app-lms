@@ -114,7 +114,7 @@ if ( $yalla_news ) {
 						/* translators: %d: exams */
 						$yalla_bits[] = sprintf( _n( '%d exam', '%d exams', $yalla_c['exams'], 'yalla' ), $yalla_c['exams'] );
 					}
-					echo esc_html( implode( ' · ', $yalla_bits ) );
+					echo wp_kses( yalla_theme_bidi_join( $yalla_bits ), array( 'bdi' => array() ) );
 					?>
 				</span>
 				<?php endif; ?>
@@ -139,7 +139,7 @@ if ( $yalla_news ) {
 					<summary>
 						<span class="yl-topic-n"><?php echo esc_html( $yalla_noir ? sprintf( '%02d', $yalla_i + 1 ) : (string) ( $yalla_i + 1 ) ); ?></span>
 						<b><?php echo esc_html( $yalla_t['title'] ); ?></b>
-						<span class="yl-mut yl-sm"><?php echo esc_html( implode( ' · ', array_filter( array( sprintf( /* translators: %d: items */ _n( '%d item', '%d items', count( $yalla_items ), 'yalla' ), count( $yalla_items ) ), yalla_theme_runtime( $yalla_secs ) ) ) ) ); ?></span>
+						<span class="yl-mut yl-sm"><?php echo wp_kses( yalla_theme_bidi_join( array_filter( array( sprintf( /* translators: %d: items */ _n( '%d item', '%d items', count( $yalla_items ), 'yalla' ), count( $yalla_items ) ), yalla_theme_runtime( $yalla_secs ) ) ) ), array( 'bdi' => array() ) ); ?></span>
 						<?php yalla_theme_e_icon( 'chevron-down', 18, 'yl-topic-c' ); ?>
 					</summary>
 					<?php if ( $yalla_t['summary'] ) : ?>
@@ -200,6 +200,15 @@ if ( $yalla_news ) {
 	</div>
 	<?php endif; ?>
 
+	<?php
+	/**
+	 * After the course's main sections ("Better together" offers hook in here).
+	 *
+	 * @param int $course_id Course.
+	 */
+	do_action( 'yalla_theme_course_after_grid', $yalla_cid );
+	?>
+
 	<div class="yl-cpeople">
 		<?php if ( $yalla_c['team'] && $yalla_f( 'instructor_info' ) ) : ?>
 		<section class="yl-card yl-cins" id="instructor">
@@ -223,7 +232,7 @@ if ( $yalla_news ) {
 				<?php echo yalla_theme_person_photo( $yalla_u->ID, 'yl-cins-img', 'thumbnail' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 				<div>
 					<h2 class="yl-h4"><a href="<?php echo esc_url( yalla_theme_instructor_url( $yalla_u->ID ) ); ?>"><?php echo esc_html( $yalla_u->display_name ); ?></a></h2>
-					<p class="yl-mut"><?php echo esc_html( implode( ' · ', $yalla_bits ) ); ?></p>
+					<p class="yl-mut"><?php echo wp_kses( yalla_theme_bidi_join( $yalla_bits ), array( 'bdi' => array() ) ); ?></p>
 				</div>
 			</div>
 				<?php if ( $yalla_u->description ) : ?>

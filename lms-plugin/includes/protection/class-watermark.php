@@ -83,7 +83,7 @@ final class Watermark {
 					}
 					break;
 				case 'Student ID':
-					$parts['id'] = 'ID ' . self::code( $user->ID );
+					$parts['id'] = sprintf( /* translators: %s: student or certificate code */ __( 'ID %s', 'yalla-lms' ), self::code( $user->ID ) );
 					break;
 				case 'IP address':
 					$parts['ip'] = self::ip();
@@ -96,7 +96,7 @@ final class Watermark {
 			}
 		}
 		if ( ! $parts ) {
-			$parts['id'] = 'ID ' . self::code( $user->ID );
+			$parts['id'] = sprintf( /* translators: %s: student or certificate code */ __( 'ID %s', 'yalla-lms' ), self::code( $user->ID ) );
 		}
 		return apply_filters( 'yalla_lms_watermark_parts', $parts, $user );
 	}

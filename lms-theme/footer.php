@@ -21,7 +21,7 @@ $yalla_copy  = $yalla_copy ? $yalla_copy : '© ' . gmdate( 'Y' ) . ' ' . get_blo
 		<div class="yl-foot-cta">
 			<div>
 				<span class="yl-crest lg" aria-hidden="true"><?php echo esc_html( mb_strtoupper( mb_substr( get_bloginfo( 'name' ), 0, 1 ) ) ); ?></span>
-				<p class="yl-h1 yl-foot-title"><?php echo yalla_theme_accent( yalla_theme_copy( 'cta_title' ), 'yl-hi' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by yalla_theme_accent(). ?></p>
+				<p class="yl-h1 yl-foot-title"<?php yalla_theme_e_lang_attr( yalla_theme_copy( 'cta_title' ) ); ?>><?php echo yalla_theme_accent( yalla_theme_copy( 'cta_title' ), 'yl-hi' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by yalla_theme_accent(). ?></p>
 			</div>
 			<div class="yl-row">
 				<?php

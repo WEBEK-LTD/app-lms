@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  * @return array{title:string,paragraphs:string[],quote:string,cite:string}
  */
 function yalla_theme_starter_story() {
-	return array(
+	$text = array(
 		'title'      => __( 'How we started', 'yalla' ),
 		'paragraphs' => array(
 			__( 'Tell the story of the first class: who taught it, who came, and the one rule you kept since.', 'yalla' ),
@@ -23,6 +23,12 @@ function yalla_theme_starter_story() {
 		'quote'      => __( 'Teach the way it is practised, and check that it was learned.', 'yalla' ),
 		'cite'       => __( 'The founders', 'yalla' ),
 	);
+	/**
+	 * Starter text (about: our story), for example a starter template's own words.
+	 *
+	 * @param array $text Same shape as the default.
+	 */
+	return (array) apply_filters( 'yalla_theme_starter_story', $text );
 }
 
 /**
@@ -31,7 +37,7 @@ function yalla_theme_starter_story() {
  * @return array{title:string,items:array<int,array{0:string,1:string}>}
  */
 function yalla_theme_starter_values() {
-	return array(
+	$text = array(
 		'title' => __( 'What we believe', 'yalla' ),
 		'items' => array(
 			array( __( 'Make, then talk', 'yalla' ), __( 'Every lesson ends with something you do.', 'yalla' ) ),
@@ -40,6 +46,12 @@ function yalla_theme_starter_values() {
 			array( __( 'Certificates that hold', 'yalla' ), __( 'Timed exams and a public verification link.', 'yalla' ) ),
 		),
 	);
+	/**
+	 * Starter text (about: values), for example a starter template's own words.
+	 *
+	 * @param array $text Same shape as the default.
+	 */
+	return (array) apply_filters( 'yalla_theme_starter_values', $text );
 }
 
 /**
@@ -48,12 +60,18 @@ function yalla_theme_starter_values() {
  * @return array{title:string,text:string,btn1:string,btn2:string}
  */
 function yalla_theme_starter_cta() {
-	return array(
+	$text = array(
 		'title' => __( 'Your first project starts here.', 'yalla' ),
 		'text'  => __( 'Try a free lesson from any course, or talk to an advisor about which path fits your goals.', 'yalla' ),
 		'btn1'  => __( 'Browse courses', 'yalla' ),
 		'btn2'  => __( 'Talk to an advisor', 'yalla' ),
 	);
+	/**
+	 * Starter text (about: closing call to action), for example a starter template's own words.
+	 *
+	 * @param array $text Same shape as the default.
+	 */
+	return (array) apply_filters( 'yalla_theme_starter_cta', $text );
 }
 
 /**
@@ -62,7 +80,7 @@ function yalla_theme_starter_cta() {
  * @return array<int,array{title:string,items:array<int,array{0:string,1:string}>}>
  */
 function yalla_theme_starter_faq() {
-	return array(
+	$text = array(
 		array(
 			'title' => __( 'Courses', 'yalla' ),
 			'items' => array(
@@ -79,6 +97,12 @@ function yalla_theme_starter_faq() {
 			),
 		),
 	);
+	/**
+	 * Starter text (questions page: topics with their questions), for example a starter template's own words.
+	 *
+	 * @param array $text Same shape as the default.
+	 */
+	return (array) apply_filters( 'yalla_theme_starter_faq', $text );
 }
 
 /**

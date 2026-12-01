@@ -59,8 +59,12 @@ function yalla_theme_starter_notice() {
 	if ( ! current_user_can( 'edit_theme_options' ) || get_option( YALLA_THEME_STARTER_OPTION ) ) {
 		return;
 	}
+	// The templates welcome notice offers the same pages; one notice at a time.
+	if ( function_exists( 'yalla_theme_tpl_welcome_due' ) && yalla_theme_tpl_welcome_due() ) {
+		return;
+	}
 	$screen = get_current_screen();
-	if ( $screen && 'appearance_page_yalla-starter' === $screen->id ) {
+	if ( $screen && in_array( $screen->id, array( 'appearance_page_yalla-starter', 'appearance_page_yalla-templates' ), true ) ) {
 		return;
 	}
 	echo '<div class="notice notice-info"><p>' . esc_html__( 'Yalla theme: create the starter pages and menus in one click.', 'yalla' ) . ' <a class="button button-primary" href="' . esc_url( admin_url( 'themes.php?page=yalla-starter' ) ) . '">' . esc_html__( 'Set up pages', 'yalla' ) . '</a></p></div>';
@@ -95,6 +99,22 @@ function yalla_theme_starter_find( $key, array $page ) {
 	return 0;
 }
 
+/**
+ * Are new starter pages made as Elementor pages? Yes while Elementor runs,
+ * unless a filter (a starter template imported without Elementor) says no.
+ *
+ * @return bool
+ */
+function yalla_theme_starter_elementor() {
+	$on = yalla_theme_elementor_active();
+	/**
+	 * Build new Home, About, Contact and Questions pages with Elementor.
+	 *
+	 * @param bool $on Elementor is active.
+	 */
+	return $on && (bool) apply_filters( 'yalla_theme_starter_elementor', $on );
+}
+
 /** Creates what's missing: pages, home page settings and menus. */
 function yalla_theme_starter_run() {
 	$made = (array) get_option( YALLA_THEME_STARTER_OPTION, array() );
@@ -117,7 +137,7 @@ function yalla_theme_starter_run() {
 			if ( $id && '' !== $page[2] ) {
 				update_post_meta( $id, '_wp_page_template', $page[2] );
 			}
-			if ( $id && yalla_theme_elementor_active() ) {
+			if ( $id && yalla_theme_starter_elementor() ) {
 				yalla_theme_elementor_build( $id, $key );
 			}
 			++$new;
@@ -138,26 +158,40 @@ function yalla_theme_starter_run() {
 	}
 
 	// Menus, only where a location has none yet.
-	$courses   = get_post_type_archive_link( 'yl_course' );
-	$paths     = post_type_exists( 'yalla_path' ) ? get_post_type_archive_link( 'yalla_path' ) : '';
-	$shop      = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : '';
-	$dash      = class_exists( '\YallaLMS\Courses\Dashboard' ) ? \YallaLMS\Courses\Dashboard::url() : '';
-	$page      = function ( $key ) use ( $ids ) {
-		return array( 'page', $ids[ $key ] );
+	$courses = get_post_type_archive_link( 'yl_course' );
+	$paths   = post_type_exists( 'yalla_path' ) ? get_post_type_archive_link( 'yalla_path' ) : '';
+	$shop    = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : '';
+	$dash    = class_exists( '\YallaLMS\Courses\Dashboard' ) ? \YallaLMS\Courses\Dashboard::url() : '';
+	$titles  = wp_list_pluck( yalla_theme_starter_pages(), 0 );
+	$page    = function ( $key ) use ( $ids, $titles ) {
+		return array( 'page', $ids[ $key ], $titles[ $key ] );
 	};
-	$link      = function ( $title, $url ) {
+	$link    = function ( $title, $url ) {
 		return array( 'link', $url, $title );
+	};
+	// Archives and pages are menu items of their own type, not fixed addresses,
+	// so the links follow a later switch between Plain and Post name links.
+	$archive   = function ( $title, $type ) {
+		return array( 'archive', $type, $title );
+	};
+	$shop_id   = function_exists( 'wc_get_page_id' ) ? (int) wc_get_page_id( 'shop' ) : 0;
+	$dash_id   = class_exists( '\YallaLMS\Courses\Dashboard' ) ? (int) get_option( 'yalla_lms_dashboard_page_id' ) : 0;
+	$to_shop   = function ( $title ) use ( $shop_id, $shop, $link ) {
+		return $shop_id > 0 && 'publish' === get_post_status( $shop_id ) ? array( 'page', $shop_id, $title ) : $link( $title, $shop );
+	};
+	$to_dash   = function ( $title ) use ( $dash_id, $dash, $link ) {
+		return $dash_id > 0 && 'publish' === get_post_status( $dash_id ) ? array( 'page', $dash_id, $title ) : $link( $title, $dash );
 	};
 	$menus     = array(
 		'primary' => array(
 			__( 'Main menu', 'yalla' ),
 			array_filter(
 				array(
-					$courses ? $link( __( 'Courses', 'yalla' ), $courses ) : null,
-					$paths ? $link( __( 'Paths', 'yalla' ), $paths ) : null,
+					$courses ? $archive( __( 'Courses', 'yalla' ), 'yl_course' ) : null,
+					$paths ? $archive( __( 'Paths', 'yalla' ), 'yalla_path' ) : null,
 					$page( 'free-lessons' ),
 					$page( 'instructors' ),
-					$shop ? $link( __( 'Shop', 'yalla' ), $shop ) : null,
+					$shop ? $to_shop( __( 'Shop', 'yalla' ) ) : null,
 					$page( 'journal' ),
 					$page( 'contact' ),
 				)
@@ -166,9 +200,9 @@ function yalla_theme_starter_run() {
 		'footer'  => array(
 			__( 'Footer', 'yalla' ),
 			array(
-				array( 'column', __( 'Learn', 'yalla' ), array_filter( array( $courses ? $link( __( 'All courses', 'yalla' ), $courses ) : null, $paths ? $link( __( 'Learning paths', 'yalla' ), $paths ) : null, $page( 'free-lessons' ), $page( 'instructors' ) ) ) ),
-				array( 'column', __( 'Academy', 'yalla' ), array_filter( array( $page( 'about' ), $page( 'journal' ), $shop ? $link( __( 'Shop', 'yalla' ), $shop ) : null ) ) ),
-				array( 'column', __( 'Support', 'yalla' ), array_filter( array( $dash ? $link( __( 'Student dashboard', 'yalla' ), $dash ) : null, $page( 'faq' ), $page( 'contact' ), $page( 'refunds' ) ) ) ),
+				array( 'column', __( 'Learn', 'yalla' ), array_filter( array( $courses ? $archive( __( 'All courses', 'yalla' ), 'yl_course' ) : null, $paths ? $archive( __( 'Learning paths', 'yalla' ), 'yalla_path' ) : null, $page( 'free-lessons' ), $page( 'instructors' ) ) ) ),
+				array( 'column', __( 'Academy', 'yalla' ), array_filter( array( $page( 'about' ), $page( 'journal' ), $shop ? $to_shop( __( 'Shop', 'yalla' ) ) : null ) ) ),
+				array( 'column', __( 'Support', 'yalla' ), array_filter( array( $dash ? $to_dash( __( 'Student dashboard', 'yalla' ) ) : null, $page( 'faq' ), $page( 'contact' ), $page( 'refunds' ) ) ) ),
 			),
 		),
 		'legal'   => array( __( 'Legal', 'yalla' ), array( $page( 'privacy' ), $page( 'terms' ), $page( 'refunds' ) ) ),
@@ -176,13 +210,27 @@ function yalla_theme_starter_run() {
 	$locations = (array) get_theme_mod( 'nav_menu_locations', array() );
 	$add       = function ( $menu_id, $item, $parent_id = 0 ) {
 		if ( 'page' === $item[0] ) {
+			$args = array(
+				'menu-item-object-id' => (int) $item[1],
+				'menu-item-object'    => 'page',
+				'menu-item-type'      => 'post_type',
+				'menu-item-status'    => 'publish',
+				'menu-item-parent-id' => $parent_id,
+			);
+			// A page made earlier (by Yalla LMS or WooCommerce) keeps its own title: the menu shows the label in the menu's language.
+			if ( get_the_title( (int) $item[1] ) !== $item[2] ) {
+				$args['menu-item-title'] = $item[2];
+			}
+			return wp_update_nav_menu_item( $menu_id, 0, $args );
+		}
+		if ( 'archive' === $item[0] ) {
 			return wp_update_nav_menu_item(
 				$menu_id,
 				0,
 				array(
-					'menu-item-object-id' => (int) $item[1],
-					'menu-item-object'    => 'page',
-					'menu-item-type'      => 'post_type',
+					'menu-item-title'     => $item[2],
+					'menu-item-object'    => $item[1],
+					'menu-item-type'      => 'post_type_archive',
 					'menu-item-status'    => 'publish',
 					'menu-item-parent-id' => $parent_id,
 				)
@@ -340,6 +388,7 @@ function yalla_theme_starter_screen() {
 			<?php wp_nonce_field( 'yalla_theme_starter' ); ?>
 			<?php submit_button( __( 'Create pages and menus', 'yalla' ) ); ?>
 		</form>
+		<p><a class="button" href="<?php echo esc_url( admin_url( 'themes.php?page=yalla-templates' ) ); ?>"><?php esc_html_e( 'Browse Yalla Templates', 'yalla' ); ?></a> <?php esc_html_e( 'Complete designs with sample courses and pages for different kinds of academies.', 'yalla' ); ?></p>
 		<?php if ( class_exists( '\YallaLMS\Demo\Demo' ) && current_user_can( 'manage_options' ) ) : ?>
 			<p><a href="<?php echo esc_url( admin_url( 'admin.php?page=yalla&view=demo' ) ); ?>"><?php esc_html_e( 'Import demo courses too', 'yalla' ); ?></a> · <?php esc_html_e( 'Yalla LMS can add sample courses, exams, instructors, a learning path and journal posts along with these pages, and remove them all again before you go live.', 'yalla' ); ?></p>
 		<?php endif; ?>

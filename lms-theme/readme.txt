@@ -3,7 +3,7 @@ Contributors: yallalms
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,13 @@ Fonts (Schibsted Grotesk, IBM Plex Sans Arabic and the other choices) are loaded
 screenshot.png shows the theme's own front page with placeholder content.
 
 == Changelog ==
+
+= 1.2.0 =
+* Yalla Templates (Appearance › Yalla Templates): six complete starter templates, each with its own design, sample courses, pages and CC0 photos in Arabic and English. Preview, import (full or design only, with Elementor pages if you like), switch and remove.
+* Header styles (Floating, Solid, Over the hero), a built-in language switcher for Arabic, English and Turkish, and the theme options mirrored in Yalla LMS › Settings › Theme & Store.
+* Shop: mini cart (drawer or dropdown), "Better together" offers, separate checkout for courses and physical products, checkout fields, cash on delivery for physical products.
+* Notification bell in the header, public instructor profiles, block patterns.
+* Fixes: header width at 1280, sideways scrolling on phones, Arabic text order and line height, empty hero without an image, links that led nowhere.
 
 = 1.1.0 =
 * Elementor: 18 Yalla widgets that print the theme's own sections, ready-made Elementor pages for Home, About, Contact and FAQ, a "Convert to Elementor" button, and Yalla sections in the Elementor library.

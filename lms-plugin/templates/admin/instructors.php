@@ -26,7 +26,7 @@ $adding  = ! empty( $_GET['add'] );
 // phpcs:enable
 $initials   = function ( WP_User $u ) {
 	$w = preg_split( '/\s+/u', Builder_Rest::user_name( $u ) );
-	return mb_strtoupper( mb_substr( $w[0], 0, 1 ) . ( isset( $w[1] ) ? mb_substr( $w[1], 0, 1 ) : '' ) );
+	return mb_strtoupper( mb_substr( $w[0], 0, 1 ) . ( isset( $w[1] ) ? "\u{200C}" . mb_substr( $w[1], 0, 1 ) : '' ) );
 };
 $status_tag = array(
 	'approved'  => array( 'ok', __( 'Active', 'yalla-lms' ) ),
@@ -125,6 +125,12 @@ if ( $u ) :
 </div>
 </div>
 	<?php
+	/**
+	 * After one instructor's details (the marketplace adds their earnings and commission rate).
+	 *
+	 * @param WP_User $u Instructor.
+	 */
+	do_action( 'yalla_lms_admin_instructor_detail', $u );
 	return;
 endif;
 

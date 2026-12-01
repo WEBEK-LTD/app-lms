@@ -33,6 +33,7 @@ final class Attempts {
 		foreach ( array( 'id', 'exam_id', 'course_id', 'user_id', 'attempt', 'pending', 'violations', 'time_spent' ) as $k ) {
 			$r[ $k ] = (int) $r[ $k ];
 		}
+		$r['rating']    = isset( $r['rating'] ) && null !== $r['rating'] ? (int) $r['rating'] : null;
 		$q              = json_decode( (string) $r['questions'], true );
 		$a              = json_decode( (string) $r['responses'], true );
 		$g              = json_decode( (string) $r['guest'], true );
@@ -128,14 +129,18 @@ final class Attempts {
 				return new WP_Error( 'full', __( 'This exam has reached its number of takers.', 'yalla-lms' ) );
 			}
 		}
-		if ( '' !== (string) $s['password'] && null !== $password && ! hash_equals( (string) $s['password'], (string) $password ) ) {
-			return new WP_Error( 'password', __( 'That password isn’t right.', 'yalla-lms' ) );
+		// The exam password or one of its access codes (Exam_Extras).
+		if ( null !== $password && Exam_Extras::locked( $exam_id ) ) {
+			$acc = Exam_Extras::access( $exam_id, (string) $password, $user_id ? (string) $user_id : '' );
+			if ( is_wp_error( $acc ) ) {
+				return $acc;
+			}
 		}
 		return true;
 	}
 
 	/** @return array|WP_Error */
-	public static function start( $user_id, $exam_id, $course_id = 0, $password = '', array $guest = array() ) {
+	public static function start( $user_id, $exam_id, $course_id = 0, $password = '', array $guest = array(), $fields = null ) {
 		global $wpdb;
 		$open = $user_id ? self::open_attempt( $user_id, $exam_id ) : null;
 		if ( $open && 'in_progress' === $open['status'] ) {
@@ -145,9 +150,16 @@ final class Attempts {
 		if ( is_wp_error( $ok ) ) {
 			return $ok;
 		}
-		$s = Exam::settings( $exam_id );
-		if ( '' !== (string) $s['password'] && ! hash_equals( (string) $s['password'], (string) $password ) ) {
-			return new WP_Error( 'password', __( 'Enter the exam password.', 'yalla-lms' ) );
+		$s      = Exam::settings( $exam_id );
+		$who    = $user_id ? (string) $user_id : strtolower( (string) ( $guest['email'] ?? '' ) );
+		$access = Exam_Extras::access( $exam_id, (string) $password, $who );
+		if ( is_wp_error( $access ) ) {
+			return $access;
+		}
+		// The exam's own information-form fields.
+		$values = null === $fields ? array() : Exam_Extras::field_values( $exam_id, $fields );
+		if ( is_wp_error( $values ) ) {
+			return $values;
 		}
 		$questions = Exam::draw( $exam_id );
 		if ( ! $questions ) {
@@ -179,11 +191,22 @@ final class Attempts {
 				'responses'   => wp_json_encode( new \stdClass() ),
 				'guest'       => $guest ? wp_json_encode( $guest ) : null,
 				'ip'          => yalla_lms()->settings()->enabled( 'exams.do_not_store_ip_addresses' ) ? '' : \YallaLMS\Protection\Watermark::ip(),
+				'code'        => Exam_Extras::new_code(),
+				'extra'       => wp_json_encode(
+					array(
+						'fields' => (object) $values,
+						'access' => (object) $access,
+					)
+				),
+				'last_seen'   => gmdate( 'Y-m-d H:i:s', $now ),
 				'started_at'  => gmdate( 'Y-m-d H:i:s', $now ),
 				'deadline_at' => $deadline ? gmdate( 'Y-m-d H:i:s', $deadline ) : null,
 			)
 		);
 		$a = self::get( (int) $wpdb->insert_id );
+		if ( isset( $access['code'] ) ) {
+			Exam_Extras::use_code( $exam_id, $access['code'], '' !== $who ? $who : 'attempt-' . $a['id'] );
+		}
 		if ( $course_id && $user_id ) {
 			Enrolments::touch( $user_id, $course_id, 'exam', $exam_id );
 		}
@@ -205,7 +228,11 @@ final class Attempts {
 	public static function expire_if_needed( array $a ) {
 		if ( 'in_progress' === $a['status'] && Exam_Math::expired( $a['deadline_at'] ? strtotime( $a['deadline_at'] . ' UTC' ) : null, time(), self::grace() ) ) {
 			$s = Exam::settings( $a['exam_id'] );
-			return 'abandon' === $s['when_time_ends'] ? self::abandon( $a, 'expired' ) : self::finish( $a, 'timeout' );
+			return 'abandon' === $s['when_time_ends'] ? Exam_Extras::lighten( self::abandon( $a, 'expired' ) ) : self::finish( $a, 'timeout' );
+		}
+		// Settings › Exams › Store unfinished attempts off: an idle attempt is discarded, but still counts.
+		if ( Exam_Extras::is_idle( $a ) ) {
+			return Exam_Extras::lighten( self::abandon( $a, 'abandoned' ) );
 		}
 		return $a;
 	}
@@ -246,7 +273,14 @@ final class Attempts {
 			}
 			$a['responses'][ $qid ] = $cur;
 		}
-		$wpdb->update( self::t(), array( 'responses' => wp_json_encode( (object) $a['responses'] ) ), array( 'id' => $a['id'] ) ); // phpcs:ignore WordPress.DB
+		$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			self::t(),
+			array(
+				'responses' => wp_json_encode( (object) $a['responses'] ),
+				'last_seen' => gmdate( 'Y-m-d H:i:s' ),
+			),
+			array( 'id' => $a['id'] )
+		);
 		return $a;
 	}
 
@@ -478,6 +512,8 @@ final class Attempts {
 		 * @param array $a Attempt.
 		 */
 		do_action( 'yalla_lms_exam_result', $a );
+		// The student's email in their own language, also when an instructor grades by hand.
+		\YallaLMS\Core\Notifier::learner_locale( array( $a ), 'user_id' );
 		$u   = $a['user_id'] ? get_userdata( $a['user_id'] ) : null;
 		$to  = $u ? $u->user_email : ( $a['guest']['email'] ?? '' );
 		$key = ! empty( $a['graded_by_hand'] ) ? 'student_emails_exam_graded_manual_review' : 'student_emails_quiz_or_exam_completed';
@@ -490,8 +526,15 @@ final class Attempts {
 				sprintf( __( "You finished “%1\$s”.\n\nScore: %2\$s%%. %3\$s\n\nSee your answers: %4\$s", 'yalla-lms' ), get_the_title( $a['exam_id'] ), $a['percent'] + 0, (int) $a['passed'] ? __( 'You passed.', 'yalla-lms' ) : __( 'You didn’t pass this time.', 'yalla-lms' ), Exams::result_url( $a ) )
 			);
 		}
+		\YallaLMS\Core\Notifier::restore_locale();
 		if ( $s['email_admin'] ) {
-			\YallaLMS\Core\Mailer::send( get_option( 'admin_email' ), sprintf( /* translators: 1: student 2: exam */ __( '%1$s finished %2$s', 'yalla-lms' ), $u ? $u->display_name : ( $a['guest']['name'] ?? __( 'A guest', 'yalla-lms' ) ), get_the_title( $a['exam_id'] ) ), sprintf( /* translators: 1: percent 2: link */ __( "Score: %1\$s%%\n%2\$s", 'yalla-lms' ), $a['percent'] + 0, admin_url( 'admin.php?page=yalla&view=results&attempt=' . $a['id'] ) ) );
+			// In the admin's language, not the student's.
+			\YallaLMS\Core\Emails::as_recipient(
+				get_option( 'admin_email' ),
+				function () use ( $a, $u ) {
+					return \YallaLMS\Core\Mailer::send( get_option( 'admin_email' ), sprintf( /* translators: 1: student 2: exam */ __( '%1$s finished %2$s', 'yalla-lms' ), $u ? $u->display_name : ( $a['guest']['name'] ?? __( 'A guest', 'yalla-lms' ) ), get_the_title( $a['exam_id'] ) ), sprintf( /* translators: 1: percent 2: link */ __( "Score: %1\$s%%\n%2\$s", 'yalla-lms' ), $a['percent'] + 0, admin_url( 'admin.php?page=yalla&view=results&attempt=' . $a['id'] ) ) );
+				}
+			);
 		}
 	}
 

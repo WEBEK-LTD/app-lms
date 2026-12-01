@@ -235,7 +235,7 @@
     var vol = $('.yl-pl-vol'), mute = $('[data-a=mute]');
     mute.addEventListener('click', function () { v.muted = !v.muted; });
     vol.addEventListener('input', function () { v.volume = +vol.value; v.muted = v.volume === 0; });
-    v.addEventListener('volumechange', function () { mute.innerHTML = icon(v.muted || v.volume === 0 ? 'volume-x' : 'volume-2'); });
+    v.addEventListener('volumechange', function () { mute.innerHTML = icon(v.muted || v.volume === 0 ? 'volume-x' : 'volume-2'); }); // dom-sink-ok: fixed icon names
     $('[data-a=fs]').addEventListener('click', function () { fullscreen(box); });
     document.addEventListener('fullscreenchange', function () { var f = document.fullscreenElement === box; $('[data-a=fs]').innerHTML = icon(f ? 'minimize' : 'maximize'); });
 
@@ -271,7 +271,7 @@
       var at = v.currentTime, was = !v.paused || at > 0;
       fetch(C.rest + 'link', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': C.nonce }, body: JSON.stringify({ id: +id }) })
         .then(function (r) { return r.json(); })
-        .then(function (d) { if (!d.src) return; v.src = d.src; v.addEventListener('loadedmetadata', function f() { v.removeEventListener('loadedmetadata', f); v.currentTime = at; if (was) v.play().catch(function () {}); }); });
+        .then(function (d) { var src = d && /^https?:\/\//i.test(String(d.src || '')) ? String(d.src) : ''; if (!src) return; v.src = src; v.addEventListener('loadedmetadata', function f() { v.removeEventListener('loadedmetadata', f); v.currentTime = at; if (was) v.play().catch(function () {}); }); });
     });
     setState(); sync();
   }
@@ -283,7 +283,7 @@
       var safe;
       try { safe = new URL(String(src), window.location.href); } catch (e) { return; }
       if (safe.protocol !== 'https:' && safe.protocol !== 'http:') return;
-      f.src = safe.href;
+      f.src = safe.href; // dom-sink-ok: parsed URL, http(s) only (video hosts are other origins)
       f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
       f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
       f.setAttribute('title', 'Video');

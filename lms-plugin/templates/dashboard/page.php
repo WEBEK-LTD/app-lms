@@ -21,7 +21,7 @@ $s     = yalla_lms()->settings();
 $brand = sanitize_hex_color( (string) $s->get( 'design.brand_color', '#3DDC97' ) );
 $theme = (string) $s->get( 'design.default_theme', 'Dark' );
 $site  = get_bloginfo( 'name' );
-$logo  = get_theme_mod( 'custom_logo' ) ? wp_get_attachment_image_url( get_theme_mod( 'custom_logo' ), 'medium' ) : '';
+$logo  = \YallaLMS\Core\Design::logo_img( 'yd-logo-img' ); // Settings › Design › Brand Logo, else the Site Logo.
 $name  = Builder_Rest::user_name( $user );
 $teach = user_can( $user, 'teach_yalla_lms' );
 $count = count( Enrolments::courses_of( $user->ID ) );
@@ -38,9 +38,11 @@ $menu     = array(
 		array( 'assignments', 'notebook-pen', __( 'Assignments', 'yalla-lms' ) ),
 		array( 'exams', 'clipboard-check', __( 'Exam attempts', 'yalla-lms' ) ),
 		array( 'orders', 'receipt', __( 'Order history', 'yalla-lms' ) ),
+		array( 'membership', 'repeat', __( 'Membership', 'yalla-lms' ) ),
 		array( 'qa', 'messages-square', __( 'Questions & answers', 'yalla-lms' ) ),
 		array( 'calendar', 'calendar', __( 'Calendar', 'yalla-lms' ) ),
 		array( 'certificates', 'award', __( 'Certificates', 'yalla-lms' ) ),
+		array( 'notifications', 'bell', __( 'Notifications', 'yalla-lms' ), \YallaLMS\Notifications\Center::onsite_on() ? \YallaLMS\Notifications\Store::unread( $user->ID ) : 0 ),
 	),
 );
 $menu[''] = array_values(
@@ -58,6 +60,9 @@ if ( $teach && class_exists( Yalla_Admin::class ) ) {
 		array( Yalla_Admin::url( 'announcements' ), 'megaphone', __( 'Announcements', 'yalla-lms' ) ),
 		array( Yalla_Admin::url( 'qa' ), 'messages-square', __( 'Student questions', 'yalla-lms' ) ),
 	);
+	if ( Dashboard::tab_on( 'earnings' ) ) {
+		$menu[ __( 'Instructor', 'yalla-lms' ) ][] = array( 'earnings', 'wallet', __( 'Earnings', 'yalla-lms' ) );
+	}
 }
 $menu[ __( 'Account', 'yalla-lms' ) ] = array(
 	array( 'settings', 'settings', __( 'Settings', 'yalla-lms' ) ),
@@ -65,7 +70,7 @@ $menu[ __( 'Account', 'yalla-lms' ) ] = array(
 );
 $initials                             = function ( $n ) {
 	$w = preg_split( '/\s+/u', trim( $n ) );
-	return mb_strtoupper( mb_substr( $w[0], 0, 1 ) . ( isset( $w[1] ) ? mb_substr( $w[1], 0, 1 ) : '' ) );
+	return mb_strtoupper( mb_substr( $w[0], 0, 1 ) . ( isset( $w[1] ) ? "\u{200C}" . mb_substr( $w[1], 0, 1 ) : '' ) );
 };
 Learning::assets();
 wp_enqueue_style( 'yalla-dashboard', UI::asset( 'css/dashboard.css' ), array( 'yalla-learn' ), YALLA_LMS_VERSION );
@@ -91,14 +96,13 @@ endif;
 	<a class="yd-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>"><span class="yd-logo">
 	<?php
 	if ( $logo ) :
-		?>
-		<img src="<?php echo esc_url( $logo ); ?>" alt="">
-		<?php
+		echo $logo; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in Design::logo_img().
 else :
 	?>
 		<?php echo esc_html( mb_strtoupper( mb_substr( $site, 0, 1 ) ) ); ?><?php endif; ?></span><b><?php echo esc_html( $site ); ?></b></a>
 	<nav class="yd-nav"><a href="<?php echo esc_url( get_post_type_archive_link( Post_Types::COURSE ) ); ?>"><?php esc_html_e( 'Courses', 'yalla-lms' ); ?></a></nav>
 	<span class="yd-grow"></span>
+	<?php \YallaLMS\Notifications\Bell::e_html( 'yd-mode yd-bell', 19 ); ?>
 	<?php \YallaLMS\Core\Design::switch_button( 'yd-mode' ); ?>
 	<a class="yd-me" href="<?php echo esc_url( Dashboard::url( 'settings' ) ); ?>" aria-label="<?php esc_attr_e( 'Settings', 'yalla-lms' ); ?>"><?php echo esc_html( $initials( $name ) ); ?></a>
 </header>
@@ -119,7 +123,7 @@ else :
 			<?php
 			if ( ! empty( $it[3] ) ) :
 				?>
-			<em><?php echo (int) $it[3]; ?></em><?php endif; ?></a>
+			<em<?php echo 'notifications' === $it[0] ? ' data-yl-bell-total' : ''; ?>><?php echo (int) $it[3]; ?></em><?php endif; ?></a>
 	<?php endforeach; ?>
 	<?php endforeach; ?>
 	</aside>

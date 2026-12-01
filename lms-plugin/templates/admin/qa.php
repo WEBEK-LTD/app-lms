@@ -13,7 +13,7 @@ use YallaLMS\Courses\Course;
 defined( 'ABSPATH' ) || exit;
 
 // phpcs:disable WordPress.Security.NonceVerification -- read-only filters.
-$tab  = isset( $_GET['tab'] ) && 'reviews' === $_GET['tab'] ? 'reviews' : 'questions';
+$tab  = isset( $_GET['tab'] ) && in_array( $_GET['tab'], array( 'reviews', 'comments' ), true ) ? sanitize_key( $_GET['tab'] ) : 'questions';
 $show = isset( $_GET['show'] ) && 'all' === $_GET['show'] ? 'all' : 'open';
 // phpcs:enable
 $scope   = Course::ids_for( get_current_user_id(), array( 'publish', 'draft', 'pending', 'future', 'private' ) );
@@ -31,6 +31,13 @@ $open    = Community::unanswered_count( $scope );
 <div class="yl-tabsbar"><nav class="yl-ptabs">
 <a class="<?php echo 'questions' === $tab ? 'on' : ''; ?>" href="<?php echo esc_url( Yalla_Admin::url( 'qa' ) ); ?>"><?php esc_html_e( 'Questions', 'yalla-lms' ); ?><span><?php echo (int) $open; ?></span></a>
 <a class="<?php echo 'reviews' === $tab ? 'on' : ''; ?>" href="<?php echo esc_url( Yalla_Admin::url( 'qa', array( 'tab' => 'reviews' ) ) ); ?>"><?php esc_html_e( 'Reviews', 'yalla-lms' ); ?></a>
+<?php
+// Settings › Course › Enable Lesson Comment: comments waiting for approval.
+$yl_lc_wait = \YallaLMS\Courses\Lesson_Comments::for_courses( $scope, 'hold' );
+if ( \YallaLMS\Courses\Lesson_Comments::on() || $yl_lc_wait ) :
+	?>
+<a class="<?php echo 'comments' === $tab ? 'on' : ''; ?>" href="<?php echo esc_url( Yalla_Admin::url( 'qa', array( 'tab' => 'comments' ) ) ); ?>"><?php esc_html_e( 'Lesson comments', 'yalla-lms' ); ?><span><?php echo (int) count( $yl_lc_wait ); ?></span></a>
+<?php endif; ?>
 </nav>
 <?php if ( 'questions' === $tab ) : ?>
 <nav class="yl-ptabs"><a class="<?php echo 'open' === $show ? 'on' : ''; ?>" href="<?php echo esc_url( Yalla_Admin::url( 'qa' ) ); ?>"><?php esc_html_e( 'Unanswered', 'yalla-lms' ); ?></a><a class="<?php echo 'all' === $show ? 'on' : ''; ?>" href="<?php echo esc_url( Yalla_Admin::url( 'qa', array( 'show' => 'all' ) ) ); ?>"><?php esc_html_e( 'All', 'yalla-lms' ); ?></a></nav>
@@ -78,7 +85,7 @@ if ( 'questions' === $tab ) :
 <?php endforeach; ?>
 </div>
 	<?php
-else :
+elseif ( 'reviews' === $tab ) :
 	$reviews = $courses ? get_comments(
 		array(
 			'type'     => Community::REVIEW,
@@ -115,5 +122,32 @@ else :
 	</div>
 	<?php endforeach; ?>
 <?php endif; ?>
+</div>
+<?php else : ?>
+	<?php $yl_lc = array_merge( $yl_lc_wait, \YallaLMS\Courses\Lesson_Comments::for_courses( $scope, 'approve' ) ); ?>
+<div class="yl-tile yl-card">
+	<?php if ( ! $yl_lc ) : ?>
+	<div class="yl-empty yl-empty-lg"><span class="yl-empty-ic"><?php UI::e_icon( 'message-circle', 26 ); ?></span><b><?php esc_html_e( 'No lesson comments yet', 'yalla-lms' ); ?></b><?php esc_html_e( 'Enrolled students comment under each lesson. Their comments wait here for your approval.', 'yalla-lms' ); ?></div>
+	<?php else : ?>
+		<?php
+		foreach ( $yl_lc as $yl_c ) :
+			$yl_wait = '0' === (string) $yl_c->comment_approved;
+			$yl_cid  = (int) get_post_meta( (int) $yl_c->comment_post_ID, '_yl_course_id', true );
+			?>
+	<div class="yl-li">
+	<span class="yl-tag <?php echo $yl_wait ? 'w' : 'ok'; ?>"><?php echo $yl_wait ? esc_html__( 'Waiting', 'yalla-lms' ) : esc_html__( 'Approved', 'yalla-lms' ); ?></span>
+	<div class="t"><b><?php echo esc_html( $yl_c->comment_author . ' · ' . get_the_title( (int) $yl_c->comment_post_ID ) ); ?></b><span><?php echo esc_html( wp_trim_words( $yl_c->comment_content, 40 ) . ' · ' . get_the_title( $yl_cid ) ); ?></span></div>
+	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:flex;gap:6px">
+	<input type="hidden" name="action" value="yalla_lesson_comment"><input type="hidden" name="id" value="<?php echo (int) $yl_c->comment_ID; ?>"><?php wp_nonce_field( 'yalla_lesson_comment' ); ?>
+			<?php if ( $yl_wait ) : ?>
+	<button class="yl-btn pri" name="to" value="approve"><?php esc_html_e( 'Approve', 'yalla-lms' ); ?></button>
+	<?php else : ?>
+	<button class="yl-btn ghost" name="to" value="hold"><?php esc_html_e( 'Hide', 'yalla-lms' ); ?></button>
+	<?php endif; ?>
+	<button class="yl-btn ghost danger" name="to" value="trash" data-yl-confirm="<?php esc_attr_e( 'Delete this comment?', 'yalla-lms' ); ?>"><?php esc_html_e( 'Delete', 'yalla-lms' ); ?></button>
+	</form>
+	</div>
+		<?php endforeach; ?>
+	<?php endif; ?>
 </div>
 <?php endif; ?>

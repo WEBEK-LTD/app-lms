@@ -73,7 +73,7 @@ $q        = new WP_Query(
 	array(
 		'post_type'      => Exam::TYPE,
 		'post_status'    => $tabs[ $tab ][1],
-		'posts_per_page' => 20,
+		'posts_per_page' => Yalla_Admin::per_page(), // Settings › General › Pagination.
 		'paged'          => $paged,
 		'orderby'        => 'modified',
 		'order'          => 'DESC',

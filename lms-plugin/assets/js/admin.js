@@ -6,6 +6,24 @@
   document.documentElement.classList.add('yl-html');
   var AT = (window.yallaAdmin && window.yallaAdmin.i18n) || { sent: 'Sent.', failed: 'Failed.', network: 'Could not reach the site.', noCourse: 'Could not create the course.' };
 
+  // Phones: wide tables stack each row (CSS), with each cell labelled by its column's heading (text only).
+  root.querySelectorAll('table.yl-tbl:not(.yl-courses)').forEach(function (tbl) {
+    var heads = [];
+    tbl.querySelectorAll('thead tr:first-child th').forEach(function (th) {
+      var n = parseInt(th.getAttribute('colspan'), 10) || 1, t = (th.textContent || '').replace(/\s+/g, ' ').trim();
+      for (var i = 0; i < n; i++) heads.push(i ? '' : t);
+    });
+    if (!heads.length) return;
+    tbl.classList.add('yl-stack');
+    tbl.querySelectorAll('tbody tr').forEach(function (tr) {
+      var col = 0;
+      Array.prototype.forEach.call(tr.children, function (td) {
+        if (heads[col] && !td.hasAttribute('data-label')) td.setAttribute('data-label', heads[col]);
+        col += parseInt(td.getAttribute('colspan'), 10) || 1;
+      });
+    });
+  });
+
   // Phones: the side menu opens as a drawer.
   var menuBtn = root.querySelector('[data-yl-menu]'), side = root.querySelector('#yl-side');
   if (menuBtn && side) {
@@ -167,7 +185,7 @@
       var box = add.closest('[data-yl-rows]'), tpl = box && box.querySelector('template'), body = box && box.querySelector('tbody');
       if (!tpl || !body) return;
       var row = tpl.content.firstElementChild.cloneNode(true), n = 'n' + Date.now();
-      row.querySelectorAll('input[name]').forEach(function (i) { i.setAttribute('name', i.getAttribute('name').replace('__i__', n)); });
+      row.querySelectorAll('input[name], select[name]').forEach(function (i) { i.setAttribute('name', i.getAttribute('name').replace('__i__', n)); });
       body.appendChild(row);
       var first = row.querySelector('input'); if (first) first.focus();
       return;
@@ -190,6 +208,73 @@
       input.value = String(parseInt(a.id, 10) || '');
       if (/^https?:/i.test(url)) { view.setAttribute('src', url); view.hidden = false; }
       clear.hidden = false;
+    });
+    frame.open();
+  });
+  /* Settings: sortable lists (type "order"). Drag a row, or move it with its arrow buttons. */
+  root.querySelectorAll('[data-yl-order]').forEach(function (list) {
+    // Pointer events, so it works with a mouse, a pen and a finger alike.
+    var drag = null;
+    list.addEventListener('pointerdown', function (e) {
+      var li = e.target.closest('li');
+      if (!li || e.target.closest('button, input, a, label') || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      // On touch screens the grip starts a drag; the rest of the row still scrolls the page.
+      if (e.pointerType !== 'mouse' && !e.target.closest('.yl-order-grip')) return;
+      e.preventDefault();
+      drag = { li: li, id: e.pointerId };
+      li.classList.add('drag');
+      try { list.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    list.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var items = Array.prototype.slice.call(list.children).filter(function (x) { return x !== drag.li; });
+      var before = null;
+      for (var i = 0; i < items.length; i++) {
+        var r = items[i].getBoundingClientRect();
+        if (e.clientY < r.top + r.height / 2) { before = items[i]; break; }
+      }
+      if (before !== drag.li.nextElementSibling || (!before && drag.li !== list.lastElementChild)) list.insertBefore(drag.li, before);
+    });
+    var end = function () { if (drag) { drag.li.classList.remove('drag'); drag = null; } };
+    list.addEventListener('pointerup', end);
+    list.addEventListener('pointercancel', end);
+    list.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-yl-order-mv]');
+      if (!b) return;
+      var li = b.closest('li'), up = b.getAttribute('data-yl-order-mv') === '-1';
+      var to = up ? li.previousElementSibling : li.nextElementSibling;
+      if (!to) return;
+      list.insertBefore(li, up ? to : to.nextSibling);
+      b.focus();
+    });
+  });
+  /* Settings: sound fields (media library audio, the built-in sound, or none). */
+  var SND = (window.yallaAdmin && yallaAdmin.i18n) || {};
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-yl-snd-play],[data-yl-snd-pick],[data-yl-snd-set]');
+    var box = b && b.closest('[data-yl-snd]');
+    if (!box) return;
+    var input = box.querySelector('input[type=hidden]'), audio = box.querySelector('audio'), name = box.querySelector('[data-yl-snd-name]'), play = box.querySelector('[data-yl-snd-play]');
+    var set = function (id, url, label) {
+      input.value = String(id);
+      name.textContent = label;
+      // Only this site's own http(s) files play here: anything else (another origin, javascript:) is dropped.
+      var u = null;
+      try { u = url ? new URL(String(url), window.location.href) : null; } catch (x) { u = null; }
+      if (u && u.origin === window.location.origin && /^https?:$/.test(u.protocol)) { audio.src = u.href; play.disabled = false; } else { audio.removeAttribute('src'); play.disabled = true; }
+    };
+    if (b.hasAttribute('data-yl-snd-play')) { try { audio.currentTime = 0; var p = audio.play(); if (p && p.catch) p.catch(function () {}); } catch (x) {} return; }
+    if (b.hasAttribute('data-yl-snd-set')) {
+      var v = b.getAttribute('data-yl-snd-set');
+      set(v, v === '0' ? box.getAttribute('data-default') : '', v === '0' ? (SND.defaultSound || 'Default sound') : (SND.noSound || 'No sound'));
+      return;
+    }
+    if (!window.wp || !wp.media) return;
+    var frame = wp.media({ title: b.getAttribute('data-title') || '', library: { type: 'audio' }, multiple: false });
+    frame.on('select', function () {
+      var a = frame.state().get('selection').first().toJSON();
+      if (String(a.type) !== 'audio') return;
+      set(parseInt(a.id, 10) || 0, a.url, a.title || a.filename || '');
     });
     frame.open();
   });

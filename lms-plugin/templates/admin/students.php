@@ -42,7 +42,7 @@ $initials    = function ( WP_User $u ) {
 	$n = trim( $u->first_name . ' ' . $u->last_name );
 	$n = '' !== $n ? $n : $u->display_name;
 	$w = preg_split( '/\s+/u', $n );
-	return mb_strtoupper( mb_substr( $w[0], 0, 1 ) . ( isset( $w[1] ) ? mb_substr( $w[1], 0, 1 ) : '' ) );
+	return mb_strtoupper( mb_substr( $w[0], 0, 1 ) . ( isset( $w[1] ) ? "\u{200C}" . mb_substr( $w[1], 0, 1 ) : '' ) );
 };
 $name_of     = function ( WP_User $u ) {
 	$n = trim( $u->first_name . ' ' . $u->last_name );
@@ -222,7 +222,7 @@ else :
 		<?php if ( $traced ) : ?>
 	<a class="yl-li yl-trace-hit" href="<?php echo esc_url( Yalla_Admin::url( 'students', array( 'user' => $traced->ID ) ) ); ?>">
 	<span class="yl-av"><?php echo esc_html( $initials( $traced ) ); ?></span>
-	<div class="t"><b><?php echo esc_html( $name_of( $traced ) ); ?></b><span><?php echo esc_html( implode( ' · ', array_filter( array( is_email( $traced->user_email ) ? $traced->user_email : '', $phone_of( $traced->ID ), 'ID ' . Watermark::code( $traced->ID ) ) ) ) ); ?></span></div>
+	<div class="t"><b><?php echo esc_html( $name_of( $traced ) ); ?></b><span><?php echo esc_html( implode( ' · ', array_filter( array( is_email( $traced->user_email ) ? $traced->user_email : '', $phone_of( $traced->ID ), sprintf( /* translators: %s: student or certificate code */ __( 'ID %s', 'yalla-lms' ), Watermark::code( $traced->ID ) ) ) ) ) ); ?></span></div>
 	<span class="yl-tag ok"><?php UI::e_icon( 'check', 13 ); ?><?php esc_html_e( 'Genuine ID', 'yalla-lms' ); ?></span>
 	</a>
 	<?php else : ?>

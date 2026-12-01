@@ -52,6 +52,7 @@ $tabs = array(
 	'unfinished'  => __( 'Not finished', 'yalla-lms' ),
 	'questions'   => __( 'Questions', 'yalla-lms' ),
 	'leaderboard' => __( 'Leaderboard', 'yalla-lms' ),
+	'reports'     => __( 'Reports', 'yalla-lms' ),
 );
 $tab  = isset( $tabs[ $tab ] ) ? $tab : 'overview';
 
@@ -67,6 +68,7 @@ $counts = array(
 	'all'        => Exam_Admin::count( $base ),
 	'pending'    => Exam_Admin::count( $base + array( 'group' => 'pending' ) ),
 	'unfinished' => Exam_Admin::count( $base + array( 'group' => 'unfinished' ) ),
+	'reports'    => array_sum( $f['exam'] ? array_intersect_key( \YallaLMS\Exams\Question_Reports::open_counts( $scope ), array( $f['exam'] => 1 ) ) : \YallaLMS\Exams\Question_Reports::open_counts( $scope ) ),
 );
 $url    = function ( array $args = array() ) use ( $f, $tab ) {
 	$a = array_merge(
@@ -211,9 +213,20 @@ $rows_table = function ( array $rows, $show_exam ) use ( $status_tag ) {
 	<?php if ( $exam && Exam_Admin::can_manage( $exam->ID ) ) : ?>
 	<a class="yl-btn" href="<?php echo esc_url( Yalla_Admin::url( 'exam', array( 'id' => $exam->ID ) ) ); ?>"><?php UI::e_icon( 'pencil', 15 ); ?><?php esc_html_e( 'Edit exam', 'yalla-lms' ); ?></a>
 	<?php endif; ?>
+	<a class="yl-btn" href="<?php echo esc_url( add_query_arg( 'format', 'xlsx', $export ) ); ?>"><?php UI::e_icon( 'download', 15 ); ?><?php esc_html_e( 'Excel', 'yalla-lms' ); ?></a>
 	<a class="yl-btn" href="<?php echo esc_url( $export ); ?>"><?php UI::e_icon( 'download', 15 ); ?><?php esc_html_e( 'CSV', 'yalla-lms' ); ?></a>
 </div>
 </div>
+<?php
+if ( $exam ) :
+	$yalla_rt = \YallaLMS\Exams\Exam_Extras::rating_summary( $exam->ID );
+	if ( $yalla_rt['count'] ) :
+		?>
+<div class="yl-alert" style="margin:0 0 14px" data-yl-rating><?php UI::e_icon( 'star-fill', 17 ); ?><span><?php echo esc_html( sprintf( /* translators: 1: average 2: count */ _n( 'Average rating %1$s out of 5, from %2$d student.', 'Average rating %1$s out of 5, from %2$d students.', $yalla_rt['count'], 'yalla-lms' ), number_format( $yalla_rt['average'], 1 ), $yalla_rt['count'] ) ); ?></span></div>
+		<?php
+	endif;
+endif;
+?>
 
 <form class="yr-filters" method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>" style="margin-bottom:14px">
 	<input type="hidden" name="page" value="yalla"><input type="hidden" name="view" value="results"><input type="hidden" name="tab" value="<?php echo esc_attr( $tab ); ?>">
@@ -278,7 +291,15 @@ $rows_table = function ( array $rows, $show_exam ) use ( $status_tag ) {
 </div>
 
 <?php
-if ( 'overview' === $tab ) :
+if ( 'reports' === $tab ) :
+	UI::template(
+		'admin/exam-question-reports',
+		array(
+			'exam_id' => $f['exam'],
+			'scope'   => $scope,
+		)
+	);
+elseif ( 'overview' === $tab ) :
 	$all  = Exam_Admin::find( $base + array( 'limit' => 5000 ) )['rows'];
 	$st   = Exam_Admin::stats( $all, $s ? $s['pass_mark'] : null );
 	$hard = array_slice( Exam_Admin::question_stats( $all ), 0, 5 );
@@ -291,7 +312,7 @@ if ( 'overview' === $tab ) :
 	<div class="yl-tile"><span class="k"><?php esc_html_e( 'Attempts', 'yalla-lms' ); ?></span><b><?php echo esc_html( number_format_i18n( $st['attempts'] ) ); ?></b><small><?php echo esc_html( sprintf( /* translators: %d: count */ _n( '%d student', '%d students', $st['students'], 'yalla-lms' ), $st['students'] ) ); ?></small></div>
 	<div class="yl-tile"><span class="k"><?php esc_html_e( 'Average score', 'yalla-lms' ); ?></span><b><?php echo null !== $st['average'] ? esc_html( $st['average'] . '%' ) : '—'; ?></b><small><?php echo null !== $st['median'] ? esc_html( sprintf( /* translators: %s: percent */ __( 'median %s%%', 'yalla-lms' ), $st['median'] ) ) : esc_html__( 'No graded attempts yet', 'yalla-lms' ); ?></small></div>
 	<div class="yl-tile"><span class="k"><?php esc_html_e( 'Pass rate', 'yalla-lms' ); ?></span><b><?php echo null !== $st['pass_rate'] ? esc_html( $st['pass_rate'] . '%' ) : '—'; ?></b><small><?php echo $s ? esc_html( sprintf( /* translators: %d: percent */ __( 'pass mark %d%%', 'yalla-lms' ), $s['pass_mark'] ) ) : esc_html__( 'across these exams', 'yalla-lms' ); ?></small></div>
-	<div class="yl-tile"><span class="k"><?php esc_html_e( 'Average time', 'yalla-lms' ); ?></span><b><?php echo null !== $st['time'] ? esc_html( Exam_Admin::duration( $st['time'] ) ) : '—'; ?></b><small><?php echo $s && $s['time_limit'] ? esc_html( sprintf( /* translators: %s: time limit */ __( 'of %s', 'yalla-lms' ), Exam_Admin::duration( $s['time_limit'] * 60 ) ) ) : esc_html__( 'no time limit', 'yalla-lms' ); ?></small></div>
+	<div class="yl-tile"><span class="k"><?php esc_html_e( 'Average time', 'yalla-lms' ); ?></span><b><?php echo null !== $st['time'] ? esc_html( Exam_Admin::duration( $st['time'] ) ) : '—'; ?></b><small><?php echo $s && $s['time_limit'] ? esc_html( sprintf( /* translators: %s: time limit */ __( 'of %s', 'yalla-lms' ), Exam_Admin::duration( $s['time_limit'] * 60 ) ) ) : ( $s ? esc_html__( 'no time limit', 'yalla-lms' ) : '' ); /* Several exams: no single limit to name. */ ?></small></div>
 	<div class="yl-tile"><span class="k"><?php esc_html_e( 'Waiting for grading', 'yalla-lms' ); ?></span><b><?php echo esc_html( number_format_i18n( $st['pending'] ) ); ?></b><small>
 	<?php
 	if ( $st['pending'] ) :

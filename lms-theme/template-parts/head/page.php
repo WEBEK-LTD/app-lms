@@ -39,9 +39,9 @@ $yalla_a = wp_parse_args(
 			<?php if ( $yalla_a['eyebrow'] ) : ?>
 			<p class="yl-eb"><?php echo esc_html( $yalla_a['eyebrow'] ); ?></p>
 			<?php endif; ?>
-			<h1 class="yl-h1"><?php echo yalla_theme_accent( $yalla_a['title'], 'yl-hi' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by yalla_theme_accent(). ?></h1>
+			<h1 class="yl-h1"<?php yalla_theme_e_lang_attr( $yalla_a['title'] ); ?>><?php echo yalla_theme_accent( $yalla_a['title'], 'yl-hi' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by yalla_theme_accent(). ?></h1>
 			<?php if ( $yalla_a['lead'] ) : ?>
-			<p class="yl-lead"><?php echo esc_html( $yalla_a['lead'] ); ?></p>
+			<p class="yl-lead"<?php yalla_theme_e_lang_attr( $yalla_a['lead'] ); ?>><?php echo esc_html( $yalla_a['lead'] ); ?></p>
 			<?php endif; ?>
 			<?php
 			if ( $yalla_a['meta'] ) {

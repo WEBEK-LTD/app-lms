@@ -42,7 +42,7 @@ $yalla_inner = $yalla_badge ? '<span class="yl-tag' . ( $yalla_c['free'] ? ' is-
 		<?php if ( $yalla_c['excerpt'] && ! empty( $args['excerpt'] ) ) : ?>
 		<p class="yl-ccard-x"><?php echo esc_html( wp_trim_words( $yalla_c['excerpt'], 14 ) ); ?></p>
 		<?php endif; ?>
-		<p class="yl-ccard-sub"><?php echo esc_html( implode( ' · ', array_filter( array( $yalla_c['instructor'], $yalla_c['level'] ) ) ) ); ?></p>
+		<p class="yl-ccard-sub"><?php echo wp_kses( yalla_theme_bidi_join( array_filter( array( $yalla_c['instructor'], $yalla_c['level'] ) ) ), array( 'bdi' => array() ) ); ?></p>
 		<div class="yl-ccard-ft">
 			<p class="yl-price">
 				<b><?php echo esc_html( $yalla_c['price_label'] ); ?></b>

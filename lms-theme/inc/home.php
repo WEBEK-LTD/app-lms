@@ -216,6 +216,39 @@ function yalla_theme_hero_media() {
 }
 
 /**
+ * The picture spot of the front page when it has no image yet (a fresh site):
+ * a flat tone block with a composition of the theme's own icons, instead of an
+ * empty panel.
+ *
+ * @param string $tone Tone class of the block (t1 for the hero, t2 for Why us).
+ * @return string HTML.
+ */
+function yalla_theme_tone_art( $tone = 't1' ) {
+	// Three by three; the plain tiles sit under the floating notes (the hero's two corners, Why us's lower left).
+	$tiles = 't2' === $tone ? array(
+		array( 'school', 'is-wide' ),
+		array( 'award', 'is-brand' ),
+		array( 'exam', '' ),
+		array( 'route', '' ),
+		array( 'play-circle', 'is-tall is-light' ),
+		array( '', 'is-wide' ),
+	) : array(
+		array( '', '' ),
+		array( 'award', 'is-brand' ),
+		array( 'play-circle', 'is-tall is-light' ),
+		array( 'school', 'is-wide' ),
+		array( 'exam', '' ),
+		array( 'route', '' ),
+		array( '', '' ),
+	);
+	$out   = '';
+	foreach ( $tiles as $t ) {
+		$out .= '<span class="' . esc_attr( trim( 'yl-art-t ' . $t[1] ) ) . '">' . ( $t[0] ? yalla_theme_icon( $t[0], 44 ) : '' ) . '</span>';
+	}
+	return '<div class="yl-media yl-tone ' . esc_attr( sanitize_html_class( $tone ) ) . ' yl-art" aria-hidden="true">' . $out . '</div>';
+}
+
+/**
  * The feature tiles of the "Why us" section.
  *
  * @param bool $bento The Noir bento (five tiles) rather than the Academy pair.

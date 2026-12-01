@@ -26,6 +26,7 @@ final class Post_Types {
 		add_action( 'init', array( $this, 'item_rewrites' ), 6 );
 		add_filter( 'map_meta_cap', array( $this, 'co_instructors' ), 10, 4 );
 		add_filter( 'user_has_cap', array( $this, 'instructor_rules' ), 10, 3 );
+		add_action( 'parse_request', array( __CLASS__, 'plain_rest_query' ), 0 );
 	}
 
 	/** Every capability the course types use. Granted to roles on install. */
@@ -219,6 +220,34 @@ final class Post_Types {
 	 */
 	public static function pretty_links() {
 		return '' !== (string) get_option( 'permalink_structure' );
+	}
+
+	/**
+	 * With Plain links the REST base is "index.php?rest_route=/yalla-lms/v1/", so a
+	 * script that adds "path?a=1&b=2" to it sends "rest_route=/yalla-lms/v1/path?a=1".
+	 * Moves that "?a=1" back into the query, so the route matches on every site.
+	 *
+	 * @param \WP $wp Current request.
+	 */
+	public static function plain_rest_query( $wp ) {
+		if ( empty( $wp->query_vars['rest_route'] ) || ! is_string( $wp->query_vars['rest_route'] ) ) {
+			return;
+		}
+		$route = $wp->query_vars['rest_route'];
+		$at    = strpos( $route, '?' );
+		if ( false === $at || 0 !== strpos( $route, '/yalla-lms/v1/' ) ) {
+			return;
+		}
+		wp_parse_str( substr( $route, $at + 1 ), $extra );
+		$wp->query_vars['rest_route'] = substr( $route, 0, $at );
+		foreach ( $extra as $k => $v ) {
+			if ( ! isset( $_GET[ $k ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- moves query args, reads nothing.
+				$_GET[ $k ] = $v; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- REST sanitises its own params.
+			}
+			if ( ! isset( $_REQUEST[ $k ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- REST checks _wpnonce here.
+				$_REQUEST[ $k ] = $v; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- as above.
+			}
+		}
 	}
 
 	public function item_link( $link, $post ) {

@@ -38,6 +38,7 @@ final class Exams {
 		add_action( 'yalla_lms_cleanup', array( Attempts::class, 'delete_old' ) );
 		( new Exam_Builder_Rest() )->register();
 		( new Exam_Admin() )->register();
+		( new Exam_Extras() )->register();
 	}
 
 	public function rewrites() {
@@ -130,6 +131,10 @@ final class Exams {
 		$id = isset( $atts['id'] ) ? (int) $atts['id'] : 0;
 		if ( Exam::TYPE !== get_post_type( $id ) ) {
 			return '';
+		}
+		// The exam itself, unless display="card" asks for the link card.
+		if ( ! isset( $atts['display'] ) || 'card' !== $atts['display'] ) {
+			return Exam_Extras::embed( $id );
 		}
 		$s   = Exam::settings( $id );
 		$tot = Exam::totals( $id );
@@ -318,6 +323,7 @@ final class Exams {
 				'pass_mark'      => (int) $s['pass_mark'],
 				'negative'       => (int) $s['negative'],
 				'max_attempts'   => (int) $s['max_attempts'],
+				'feedback_time'  => (int) $s['feedback_time'],
 				'total'          => round( $total, 2 ),
 			),
 		);
@@ -351,6 +357,13 @@ final class Exams {
 						return new WP_Error( 'closed', __( 'Exams are closed right now.', 'yalla-lms' ), array( 'status' => 403 ) );
 					}
 					$open = is_user_logged_in() ? Attempts::open_attempt( get_current_user_id(), $exam ) : null;
+					// Settings › Login › reCAPTCHA / Turnstile: guests, and exams with an information form, pass the bot check first.
+					if ( ( ! $open || 'in_progress' !== $open['status'] ) && \YallaLMS\Auth\Captcha::exam_needs_check( $exam ) ) {
+						$human = \YallaLMS\Auth\Captcha::instance()->check( (string) $r->get_param( 'captcha' ), (string) $r->get_param( 'human' ), 'exam' );
+						if ( is_wp_error( $human ) ) {
+							return $human;
+						}
+					}
 					if ( ( ! $open || 'in_progress' !== $open['status'] ) && self::needs_identity( $exam ) ) {
 						$ok = Attempts::can_start( get_current_user_id(), $exam, $course, (string) $r->get_param( 'password' ) );
 						$ok = is_wp_error( $ok ) ? $ok : self::verify_identity( $r );
@@ -359,7 +372,7 @@ final class Exams {
 							return $ok;
 						}
 					}
-					$a = Attempts::start( get_current_user_id(), $exam, $course, (string) $r->get_param( 'password' ), $guest );
+					$a = Attempts::start( get_current_user_id(), $exam, $course, (string) $r->get_param( 'password' ), $guest, (array) $r->get_param( 'fields' ) );
 					if ( is_wp_error( $a ) ) {
 						$a->add_data( array( 'status' => 403 ) );
 						return $a;
@@ -525,9 +538,10 @@ final class Exams {
 			/* translators: %s: types */
 			return new WP_Error( 'type', sprintf( __( 'Use one of these file types: %s.', 'yalla-lms' ), strtoupper( implode( ', ', $q['settings']['file_types'] ) ) ), array( 'status' => 400 ) );
 		}
-		if ( (int) $f['size'] > (int) $q['settings']['max_mb'] * MB_IN_BYTES ) {
+		$max = min( (int) $q['settings']['max_mb'], max( 1, (int) floor( wp_max_upload_size() / MB_IN_BYTES ) ) );
+		if ( (int) $f['size'] > $max * MB_IN_BYTES ) {
 			/* translators: %d: MB */
-			return new WP_Error( 'size', sprintf( __( 'That file is larger than %d MB.', 'yalla-lms' ), $q['settings']['max_mb'] ), array( 'status' => 400 ) );
+			return new WP_Error( 'size', sprintf( __( 'That file is larger than %d MB.', 'yalla-lms' ), $max ), array( 'status' => 400 ) );
 		}
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		require_once ABSPATH . 'wp-admin/includes/media.php';
@@ -636,6 +650,12 @@ final class Exams {
 		$tally = Exam_Math::tally( $keywords );
 		$top   = $tally ? (string) array_keys( $tally )[0] : '';
 		$view  = array(
+			'code'       => (string) ( $a['code'] ?? '' ),
+			'rating'     => $a['rating'] ?? null,
+			'rating_on'  => ! empty( $s['rating'] ),
+			'discarded'  => 'discarded' === (string) $a['note'],
+			'base_msg'   => '',
+			'range_msg'  => '',
 			'passed'     => $passed,
 			'pending'    => $pending,
 			'percent'    => (float) $a['percent'],
@@ -658,14 +678,26 @@ final class Exams {
 		);
 		if ( ! $pending && 'expired' !== $a['status'] ) {
 			$view['message'] = self::fill_message( Exam_Math::message( $a['percent'], $passed, $s['pass_message'], $s['fail_message'], (array) $s['intervals'], $top ), $a, $view );
+			// Settings › Exams › Result page order shows the two kinds apart: a score-range message
+			// replaces the pass or fail message, as the builder says.
+			$view['range_msg'] = self::fill_message( Exam_Math::interval_message( $a['percent'], (array) $s['intervals'], $top ), $a, $view );
+			$view['base_msg']  = '' === $view['range_msg'] ? $view['message'] : '';
 		}
 		return $view;
 	}
 
 	/** The certificate a result earned (its course's), or null. */
 	public static function certificate_of( array $a ) {
+		if ( ! $a['user_id'] ) {
+			return null;
+		}
+		// The exam's own certificate (Exam › Issue a certificate when passed) comes first.
+		$own = \YallaLMS\Courses\Certificates::of( (int) $a['user_id'], (int) $a['exam_id'] );
+		if ( $own ) {
+			return $own;
+		}
 		$course = $a['course_id'] ? (int) $a['course_id'] : Curriculum::course_of( 'exam', (int) $a['exam_id'] );
-		return $course && $a['user_id'] ? \YallaLMS\Courses\Certificates::of( (int) $a['user_id'], $course ) : null;
+		return $course ? \YallaLMS\Courses\Certificates::of( (int) $a['user_id'], $course ) : null;
 	}
 
 	/** Who took an attempt, by first name. */

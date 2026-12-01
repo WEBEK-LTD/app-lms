@@ -81,6 +81,8 @@ final class Auth_Service {
 			'agreement'     => $this->settings->enabled( 'consents.agreement_on_sign_up' ),
 			'remember'      => $this->settings->enabled( 'login.remember_me' ),
 			'emailFallback' => 'Send code by email' === $this->settings->get( 'login.if_whatsapp_fails' ),
+			'resetByCode'   => $this->reset_by_code(),
+			'captcha'       => Captcha::instance()->public_config(),
 		);
 	}
 
@@ -124,6 +126,9 @@ final class Auth_Service {
 	public function request_code( $channel, $target, $purpose = 'login', $fallback = false ) {
 		$purpose = in_array( $purpose, self::PURPOSES, true ) ? $purpose : 'login';
 		$ip      = self::ip();
+		if ( 'reset' === $purpose && ! $this->reset_by_code() ) {
+			return new WP_Error( 'use_link', __( 'Password resets use an emailed link on this site.', 'yalla-lms' ), array( 'status' => 400 ) );
+		}
 
 		if ( 'phone' === $channel ) {
 			if ( ! $this->method_allowed( 'phone', 'code' ) && 'login' === $purpose ) {
@@ -376,10 +381,71 @@ final class Auth_Service {
 	 */
 	public function needs_confirm( $what ) {
 		$uid = get_current_user_id();
-		if ( ! $uid || ! $this->settings->has( 'login.also_ask_for_a_code_before', $what ) ) {
+		if ( ! $uid || ! $this->asks_code_before( $what ) ) {
 			return false;
 		}
 		return ! $this->is_confirmed( $uid );
+	}
+
+	/**
+	 * Whether Settings › Also Ask for a Code Before has this step ticked.
+	 * "Proctored exams" is the same switch as Settings › Exams › Verify Identity
+	 * by WhatsApp Before Proctored Exams (kept in sync when either is saved).
+	 *
+	 * @param string $what Option text.
+	 * @return bool
+	 */
+	public function asks_code_before( $what ) {
+		if ( 'Proctored exams' === $what ) {
+			return $this->settings->enabled( 'exams.verify_identity_by_whatsapp_before_proctored_exams' );
+		}
+		return $this->settings->has( 'login.also_ask_for_a_code_before', $what );
+	}
+
+	/** Password reset by code (ticked) or by an emailed link (not ticked). */
+	public function reset_by_code() {
+		return $this->asks_code_before( 'Password reset' );
+	}
+
+	/**
+	 * For other modules (instructor withdrawals, checkout, …): does the
+	 * signed-in user need to confirm with a fresh code before this step?
+	 *
+	 *     $ok = yalla_lms()->auth()->require_fresh_code( wp_get_current_user(), 'withdrawal', $back_url );
+	 *     if ( is_wp_error( $ok ) ) { // send them to $ok->get_error_data()['url'] }
+	 *
+	 * @param \WP_User|int|null $user Signed-in user (a code proves this browser session).
+	 * @param string            $step withdrawal | checkout | change | exam.
+	 * @param string            $back Same-site page to come back to after the code.
+	 * @return true|WP_Error WP_Error code needs_confirm with data { status: 403, url }.
+	 */
+	public function require_fresh_code( $user = null, $step = 'withdrawal', $back = '' ) {
+		$steps = array(
+			'withdrawal' => 'Instructor withdrawals',
+			'checkout'   => 'Checkout',
+			'change'     => 'Changing phone or email',
+			'exam'       => 'Proctored exams',
+		);
+		$what  = isset( $steps[ $step ] ) ? $steps[ $step ] : (string) $step;
+		$uid   = $user instanceof WP_User ? $user->ID : (int) $user;
+		if ( ! $this->asks_code_before( $what ) ) {
+			return true;
+		}
+		if ( ! $uid || get_current_user_id() !== $uid ) {
+			return new WP_Error( 'signed_out', __( 'Sign in first.', 'yalla-lms' ), array( 'status' => 401 ) );
+		}
+		if ( $this->is_confirmed( $uid ) ) {
+			return true;
+		}
+		$back = $back ? $back : ( wp_get_referer() ? wp_get_referer() : home_url( '/' ) );
+		return new WP_Error(
+			'needs_confirm',
+			__( 'For your security, confirm it’s you with a code first.', 'yalla-lms' ),
+			array(
+				'status' => 403,
+				'url'    => $this->confirm_url( $back ),
+			)
+		);
 	}
 
 	/** Whether this browser session entered a code in the last 30 minutes. */
@@ -606,15 +672,16 @@ final class Auth_Service {
 				)
 			);
 		}
-		if ( $this->settings->enabled( 'consents.agreement_on_sign_up' ) && empty( $fields['agree'] ) ) {
-			return new WP_Error(
-				'agree',
-				__( 'Please accept the terms to continue.', 'yalla-lms' ),
-				array(
-					'status' => 400,
-					'field'  => 'agree',
-				)
-			);
+		// Settings › Legal Consents: the agreement checkbox and the Consent List's sign-up boxes.
+		$consents = Consents::from_request(
+			array(
+				'agree'    => ! empty( $fields['agree'] ),
+				'consents' => isset( $fields['consents'] ) ? (array) $fields['consents'] : array(),
+			)
+		);
+		$agreed   = Consents::validate( 'signup', $consents );
+		if ( is_wp_error( $agreed ) ) {
+			return $agreed;
 		}
 		if ( $email && email_exists( $email ) ) {
 			return new WP_Error(
@@ -694,9 +761,7 @@ final class Auth_Service {
 		foreach ( array_filter( $extra ) as $key => $val ) {
 			update_user_meta( $user_id, $key, $val );
 		}
-		if ( $this->settings->enabled( 'consents.agreement_on_sign_up' ) ) {
-			self::record_consent( $user_id, 'terms' );
-		}
+		Consents::record( $user_id, 'signup', $consents );
 		if ( $token ) {
 			delete_transient( 'yalla_reg_' . $token );
 		}
@@ -738,6 +803,83 @@ final class Auth_Service {
 	}
 
 	/** Password reset after a verified code. */
+	/**
+	 * Password reset by link (Settings › Also Ask for a Code Before › Password reset
+	 * not ticked): emails a WordPress reset key that opens the sign-in page's
+	 * "Choose a new password" step. The answer is the same whether an account
+	 * exists or not.
+	 *
+	 * @param string $channel    email | phone.
+	 * @param string $identifier Email or number.
+	 * @return array|WP_Error
+	 */
+	public function send_reset_link( $channel, $identifier ) {
+		$user = 'phone' === $channel
+			? Phone::user_by_phone( Phone::normalize( $identifier, (string) $this->settings->get( 'login.default_country_code' ) ) )
+			: get_user_by( 'email', sanitize_email( (string) $identifier ) );
+		$done = array(
+			'status'  => 'link_sent',
+			'message' => __( 'If there is an account with these details, we’ve emailed it a link to choose a new password. The link works for 24 hours.', 'yalla-lms' ),
+		);
+		if ( ! $user || ! is_email( $user->user_email ) ) {
+			$this->log( 'reset_link', $channel, (string) $identifier, 0, false, 404, 'no_account' );
+			return $done;
+		}
+		$limited = $this->check_send_limits( $user->user_email, self::ip() );
+		if ( is_wp_error( $limited ) ) {
+			return $limited;
+		}
+		$key = get_password_reset_key( $user );
+		if ( is_wp_error( $key ) ) {
+			return new WP_Error( 'reset_off', __( 'Password resets are turned off for this account. Contact the academy.', 'yalla-lms' ), array( 'status' => 403 ) );
+		}
+		$url  = Login_Page::url(
+			array(
+				'tab'   => 'newpass',
+				'key'   => $key,
+				'login' => rawurlencode( $user->user_login ),
+			)
+		);
+		$site = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+		$html = '<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:480px;margin:0 auto;padding:32px 24px;color:#0b0b0c">'
+			. '<p style="font-size:15px;margin:0 0 16px">' . esc_html__( 'Someone asked to reset the password for your account. If it was you, choose a new password:', 'yalla-lms' ) . '</p>'
+			. '<p style="margin:0 0 20px"><a href="' . esc_url( $url ) . '" style="display:inline-block;background:#0b0b0c;color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:600">' . esc_html__( 'Choose a new password', 'yalla-lms' ) . '</a></p>'
+			. '<p style="font-size:14px;color:#6b6b70;margin:0">' . esc_html__( 'The link works for 24 hours. If you didn’t ask for it, ignore this email; your password stays the same.', 'yalla-lms' ) . '</p>'
+			. '<p style="font-size:13px;color:#a1a1aa;margin:28px 0 0">' . esc_html( $site ) . '</p></div>';
+		/* translators: %s: site name */
+		$ok = \YallaLMS\Core\Mailer::send( $user->user_email, sprintf( __( 'Reset your %s password', 'yalla-lms' ), $site ), $html );
+		$this->bump_send_counters( $user->user_email, self::ip() );
+		$this->log( 'reset_link', 'email', $user->user_email, $user->ID, (bool) $ok, $ok ? 200 : 0 );
+		return $done;
+	}
+
+	/**
+	 * Sets the new password from an emailed reset link, then signs in.
+	 *
+	 * @return array|WP_Error
+	 */
+	public function reset_with_key( $login, $key, $new_password ) {
+		if ( strlen( (string) $new_password ) < 8 ) {
+			return new WP_Error( 'weak', __( 'Use at least 8 characters for your password.', 'yalla-lms' ), array( 'status' => 400 ) );
+		}
+		$user = check_password_reset_key( (string) $key, (string) $login );
+		if ( is_wp_error( $user ) ) {
+			return new WP_Error( 'expired', __( 'This link has expired or was already used. Ask for a new one.', 'yalla-lms' ), array( 'status' => 400 ) );
+		}
+		reset_password( $user, (string) $new_password );
+		delete_user_meta( $user->ID, 'yalla_no_password' );
+		update_user_meta( $user->ID, 'yalla_email_verified', 1 );
+		$this->log( 'password_reset', 'email', $user->user_email, $user->ID, true );
+		$signed = $this->login( $user, false, 'reset' );
+		if ( is_wp_error( $signed ) ) {
+			return $signed;
+		}
+		return array(
+			'status'   => 'signed_in',
+			'redirect' => $this->redirect_for( $user ),
+		);
+	}
+
 	public function reset_password( $challenge, $code, $new_password ) {
 		if ( strlen( (string) $new_password ) < 8 ) {
 			return new WP_Error( 'weak', __( 'Use at least 8 characters for your password.', 'yalla-lms' ), array( 'status' => 400 ) );
@@ -772,6 +914,18 @@ final class Auth_Service {
 	 * @param bool    $with_code Whether a code was just entered: counts as "confirm it's you" for 30 minutes.
 	 * @return true|WP_Error
 	 */
+	/**
+	 * Signs a user in after another check proved who they are (social sign-in).
+	 *
+	 * @param WP_User $user     User.
+	 * @param bool    $remember Keep signed in.
+	 * @param string  $how      e.g. google_social (the part before _ is logged as the channel).
+	 * @return true|WP_Error
+	 */
+	public function sign_in_user( WP_User $user, $remember, $how ) {
+		return $this->login( $user, $remember, $how );
+	}
+
 	private function login( WP_User $user, $remember, $how, $with_code = false ) {
 		$allowed = apply_filters( 'yalla_lms_can_sign_in', true, $user, $how );
 		if ( is_wp_error( $allowed ) ) {

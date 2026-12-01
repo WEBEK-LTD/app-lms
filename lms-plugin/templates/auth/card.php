@@ -4,6 +4,7 @@
  *
  * @var array                   $config
  * @var \YallaLMS\Core\Settings $settings
+ * @var array                   $args     tab (register), as (instructor).
  *
  * @package YallaLMS
  */
@@ -17,9 +18,6 @@ $email   = $m['email_password'] || $m['email_code'];
 $phone   = $m['phone_password'] || $m['phone_code'];
 $fields  = (array) $config['fields'];
 $req     = (array) $config['required'];
-$privacy = get_privacy_policy_url();
-$terms   = (int) $settings->get( 'general.terms_and_conditions_page', 0 );
-$terms   = $terms && 'publish' === get_post_status( $terms ) ? get_permalink( $terms ) : '';
 $country = $config['country'];
 $verify  = (array) $config['verify'];
 $yl_ccs  = function ( $name, $id ) use ( $country ) {
@@ -34,8 +32,23 @@ $me      = wp_get_current_user();
 $confirm = $me->exists() && yalla_lms()->auth() ? yalla_lms()->auth()->own_target( $me ) : array( '', '' );
 $devices = yalla_lms()->protection() ? yalla_lms()->protection()->devices() : null;
 $notice  = $devices ? $devices->eviction_notice() : '';
+$args    = isset( $args ) ? (array) $args : array();
+$teach   = isset( $args['as'] ) && 'instructor' === $args['as'];
+$social  = new \YallaLMS\Auth\Social_Login( $settings, yalla_lms()->auth() );
+$yl_red  = isset( $_GET['redirect_to'] ) ? wp_validate_redirect( esc_url_raw( wp_unslash( $_GET['redirect_to'] ) ), '' ) : ''; // phpcs:ignore WordPress.Security.NonceVerification -- display only.
+$buttons = $social->buttons(
+	array(
+		'redirect_to' => $yl_red,
+		'as'          => $teach ? 'instructor' : '',
+	)
+);
+$cap     = isset( $config['captcha'] ) ? (array) $config['captcha'] : array();
+$cap_box = ! empty( $cap['provider'] ) && 'v3' !== $cap['version'] ? '<div class="yl-captcha" data-yl-captcha></div>' : '';
 ?>
-<div class="yl-card" data-yl-auth>
+<div class="yl-card" data-yl-auth<?php echo $teach ? ' data-as="instructor"' : ''; ?><?php echo ! empty( $args['tab'] ) ? ' data-open="' . esc_attr( $args['tab'] ) . '"' : ''; ?>>
+<?php if ( $teach ) : ?>
+<p class="yl-teach"><?php UI::e_icon( 'graduation-cap', 17 ); ?><span><?php esc_html_e( 'Create your account and apply to teach in one step.', 'yalla-lms' ); ?></span></p>
+<?php endif; ?>
 <div class="yl-tabs2" role="tablist">
 	<button type="button" role="tab" class="on" data-tab="signin"><?php esc_html_e( 'Sign in', 'yalla-lms' ); ?></button>
 	<?php
@@ -45,6 +58,7 @@ $notice  = $devices ? $devices->eviction_notice() : '';
 </div>
 
 <div class="yl-msg" role="alert"<?php echo $notice ? ' data-keep' : ' hidden'; ?>><?php echo esc_html( $notice ); ?></div>
+<?php echo $buttons; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in Social_Login::buttons(). ?>
 
 <!-- Step 1: identify -->
 <form class="yl-step" data-step="start" novalidate>
@@ -71,12 +85,13 @@ $notice  = $devices ? $devices->eviction_notice() : '';
 	<div class="yl-fld" data-show="password">
 	<label for="yl-pass"><?php esc_html_e( 'Password', 'yalla-lms' ); ?></label>
 	<input id="yl-pass" name="password" type="password" autocomplete="current-password">
-	<button type="button" class="yl-link" data-goto="reset"><?php esc_html_e( 'Forgot password? Get a code instead', 'yalla-lms' ); ?></button>
+	<button type="button" class="yl-link" data-goto="reset"><?php echo empty( $config['resetByCode'] ) ? esc_html__( 'Forgot password?', 'yalla-lms' ) : esc_html__( 'Forgot password? Get a code instead', 'yalla-lms' ); ?></button>
 	</div>
 	<p class="yl-hint" data-show="code" data-hint></p>
 	<?php if ( $config['remember'] ) : ?>
 	<label class="yl-check"><input type="checkbox" name="remember" value="1" checked> <?php esc_html_e( 'Keep me signed in', 'yalla-lms' ); ?></label>
 	<?php endif; ?>
+	<?php echo $cap_box; // phpcs:ignore WordPress.Security.EscapeOutput -- static markup. ?>
 	<button class="yl-primary" type="submit" data-submit><?php esc_html_e( 'Continue', 'yalla-lms' ); ?></button>
 	<?php
 	if ( $config['registration'] ) :
@@ -153,16 +168,20 @@ $notice  = $devices ? $devices->eviction_notice() : '';
 			?>
 		<span class="yl-opt"><?php esc_html_e( '(optional — you can always sign in with a code)', 'yalla-lms' ); ?></span><?php endif; ?></label><input id="yl-ppass" name="password" type="password" autocomplete="new-password" minlength="8"></div>
 	<?php endif; ?>
-	<?php if ( $config['agreement'] ) : ?>
-	<label class="yl-check"><input type="checkbox" name="agree" value="1" required> <span>
-		<?php
-		$yl_t = $terms ? '<a href="' . esc_url( $terms ) . '" target="_blank" rel="noopener">' . esc_html__( 'terms', 'yalla-lms' ) . '</a>' : esc_html__( 'terms', 'yalla-lms' );
-		$yl_p = $privacy ? '<a href="' . esc_url( $privacy ) . '" target="_blank" rel="noopener">' . esc_html__( 'privacy policy', 'yalla-lms' ) . '</a>' : esc_html__( 'privacy policy', 'yalla-lms' );
-		/* translators: 1: terms (link) 2: privacy policy (link) */
-		printf( esc_html__( 'I agree to the %1$s and the %2$s.', 'yalla-lms' ), $yl_t, $yl_p ); // phpcs:ignore WordPress.Security.EscapeOutput -- links built and escaped above.
-		?>
-	</span></label>
+	<?php if ( $teach ) : ?>
+	<div class="yl-fld"><label for="yl-note"><?php esc_html_e( 'What would you like to teach?', 'yalla-lms' ); ?> <span class="yl-opt"><?php esc_html_e( '(optional)', 'yalla-lms' ); ?></span></label><textarea id="yl-note" name="note" rows="3" class="yl-ta"></textarea></div>
 	<?php endif; ?>
+	<?php echo \YallaLMS\Auth\Consents::render( 'signup' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in Consents::render(). ?>
+	<?php echo $cap_box; // phpcs:ignore WordPress.Security.EscapeOutput -- static markup. ?>
+	<button class="yl-primary" type="submit"><?php echo $teach ? esc_html__( 'Create my account and apply', 'yalla-lms' ) : esc_html__( 'Create my account', 'yalla-lms' ); ?></button>
+</form>
+
+<!-- New account from Google, Facebook or Apple: the sign-up consents first -->
+<form class="yl-step" data-step="social" hidden novalidate>
+	<span class="yl-ok"><?php UI::e_icon( 'circle-check', 16 ); ?><span data-social-who></span></span>
+	<h2 class="yl-h"><?php esc_html_e( 'One last step', 'yalla-lms' ); ?></h2>
+	<p class="yl-hint"><?php esc_html_e( 'We’ll create your account with these details.', 'yalla-lms' ); ?></p>
+	<?php echo \YallaLMS\Auth\Consents::render( 'signup' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in Consents::render(). ?>
 	<button class="yl-primary" type="submit"><?php esc_html_e( 'Create my account', 'yalla-lms' ); ?></button>
 </form>
 

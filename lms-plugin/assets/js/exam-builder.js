@@ -151,7 +151,7 @@
 
   function blankQuestion(type, cat) {
     type = T[type] ? type : 'single';
-    var q = { id: 0, type: type, title: '', content: '', points: 1, category_id: +cat || 0, tags: '', status: 'publish', answers: [], settings: { case_sensitive: !!(B.defaults && B.defaults.case), partial: true }, media: {}, can_edit: true };
+    var q = { id: 0, type: type, title: '', content: '', points: 1, category_id: +cat || +(B.defaults && B.defaults.cat) || 0, tags: '', status: 'publish', answers: [], settings: { case_sensitive: !!(B.defaults && B.defaults.case), partial: true }, media: {}, can_edit: true };
     shape(q, null);
     return q;
   }
@@ -612,7 +612,7 @@
         var n = 0; for (var j = 0; j <= i; j++) if (S.e.items[j].kind !== 'pool' && S.e.items[j].type !== 'info') n++;
         var tagc = it.manual ? 'w' : (sel ? 'brand' : '');
         return '<div class="ye-q' + (sel ? ' sel' : '') + (it.status === 'draft' ? ' draft' : '') + '" draggable="true" data-i="' + i + '"><span class="yb-grip" aria-hidden="true">' + icon('grip-vertical', 16) + '</span><span class="n">' + (it.type === 'info' ? icon('info', 15) : n) + '</span>' +
-          '<button type="button" class="t" data-a="pick" data-i="' + i + '">' + esc(txt(it.title) || __('Untitled question', 'yalla-lms')) + (it.status === 'draft' ? ' <span class="yb-mut sm">· ' + esc(__('Draft — not served', 'yalla-lms')) + '</span>' : '') + '</button>' +
+          '<button type="button" class="t" dir="auto" data-a="pick" data-i="' + i + '">' + esc(txt(it.title) || __('Untitled question', 'yalla-lms')) + (it.status === 'draft' ? ' <span class="yb-mut sm">· ' + esc(__('Draft — not served', 'yalla-lms')) + '</span>' : '') + '</button>' +
           '<span class="yl-tag ' + tagc + '">' + esc(it.label) + (it.manual ? ' · ' + esc(__('manual', 'yalla-lms')) : '') + '</span><span class="pts">' + esc(fmt(it.points)) + '</span>' +
           '<button type="button" class="yb-ib sm" data-a="rm" data-i="' + i + '" aria-label="' + esc(__('Remove from the exam', 'yalla-lms')) + '">' + icon('x', 15) + '</button></div>';
       }).join('');
@@ -759,7 +759,7 @@
         var qs = 'questions?per_page=60&s=' + encodeURIComponent(st.s) + '&category=' + st.cat + '&type=' + encodeURIComponent(st.type) + (used.length ? '&exclude=' + used.join(',') : '');
         api('GET', qs).then(function (d) {
           st.rows = d.items || [];
-          list.innerHTML = st.rows.length ? st.rows.map(function (r) {
+          list.innerHTML = st.rows.length ? st.rows.map(function (r) { // dom-sink-ok: every value is passed through esc()
             return '<label class="ye-bk-row"><input type="checkbox" data-pick="' + esc(r.id) + '"' + (st.picked[r.id] ? ' checked' : '') + '><span class="t"><b>' + esc(txt(r.title) || __('Untitled question', 'yalla-lms')) + '</b><span>' + esc([r.label, catPath(r.category_id) || __('No category', 'yalla-lms'), sprintf(/* translators: %s: points */ __('%s pts', 'yalla-lms'), fmt(r.points))].join(' · ')) + '</span></span>' + (r.status === 'draft' ? '<span class="yl-tag">' + esc(__('Draft', 'yalla-lms')) + '</span>' : '') + '</label>';
           }).join('') + (d.total > st.rows.length ? '<div class="yb-mut sm ye-bk-more">' + esc(sprintf(/* translators: 1: shown 2: total */ __('Showing %1$d of %2$d. Search to narrow it down.', 'yalla-lms'), st.rows.length, d.total)) + '</div>' : '') : '<div class="ye-empty sm"><b>' + esc(__('Nothing found', 'yalla-lms')) + '</b><span>' + esc(__('Questions already in this exam aren’t listed.', 'yalla-lms')) + '</span></div>';
         }).catch(function (e) { list.innerHTML = '<div class="ye-empty sm"><b>' + esc((e && e.message) || __('The bank couldn’t load.', 'yalla-lms')) + '</b></div>'; });
@@ -867,7 +867,8 @@
             tg('show_hints', __('Hints', 'yalla-lms'), __('Questions with a hint show a “Show hint” button.', 'yalla-lms')) +
             tg('show_points', __('Show points', 'yalla-lms'), __('Each question shows what it’s worth.', 'yalla-lms')) +
             tg('show_type', __('Show question type', 'yalla-lms'), '') +
-            tg('instant_feedback', __('Show right or wrong straight away', 'yalla-lms'), __('Students see the result of each answer before moving on.', 'yalla-lms'))) +
+            tg('instant_feedback', __('Show right or wrong straight away', 'yalla-lms'), __('Students see the result of each answer before moving on.', 'yalla-lms')) +
+            (s.instant_feedback ? nm('feedback_time', __('Correct answer display time', 'yalla-lms'), __('Seconds the result stays before the next question opens, when questions show one at a time. 0 waits for the student.', 'yalla-lms'), __('seconds', 'yalla-lms'), 'max="60"') : '')) +
           card(__('Integrity', 'yalla-lms'), '',
             tg('full_screen', __('Full screen', 'yalla-lms'), __('The exam runs in full screen.', 'yalla-lms')) +
             nm('max_violations', __('Submit after leaving the window', 'yalla-lms'), __('Submit automatically after this many times. 0 turns it off.', 'yalla-lms'), __('times', 'yalla-lms')));
@@ -877,7 +878,8 @@
             nm('pass_mark', __('Pass mark', 'yalla-lms'), '', '%', 'max="100"') +
             nm('negative', __('Negative marking', 'yalla-lms'), __('A wrong answer loses this share of the question’s points. 0 turns it off.', 'yalla-lms'), '%', 'max="100"') +
             sg('show_score_as', __('Show the score as', 'yalla-lms'), '', [['percent', __('Percent', 'yalla-lms')], ['points', __('Points', 'yalla-lms')], ['both', __('Both', 'yalla-lms')], ['hidden', __('Hidden', 'yalla-lms')]]) +
-            tg('retake_button', __('Retake button', 'yalla-lms'), __('Shown on the result page while attempts are left.', 'yalla-lms'))) +
+            tg('retake_button', __('Retake button', 'yalla-lms'), __('Shown on the result page while attempts are left.', 'yalla-lms')) +
+            tg('rating', __('Ask for a rating', 'yalla-lms'), __('Students rate the exam from 1 to 5 stars, with an optional comment, on the result page. The average shows in Exam Results.', 'yalla-lms'))) +
           card(__('Answer review', 'yalla-lms'), '',
             '<div class="yb-row" data-field="review"><div><b>' + esc(__('Students can review their answers', 'yalla-lms')) + '</b></div><select class="yb-in ye-sel" data-s="review" aria-label="' + esc(__('Answer review', 'yalla-lms')) + '">' + [['after', __('Right after the exam', 'yalla-lms')], ['passed', __('Only when they pass', 'yalla-lms')], ['closed', __('After the exam closes', 'yalla-lms')], ['never', __('Never', 'yalla-lms')]].map(function (o) { return '<option value="' + o[0] + '"' + (s.review === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></div>' +
             tg('review_correct', __('Show the correct answers', 'yalla-lms'), '') +
@@ -896,7 +898,8 @@
           card(__('Who can take it', 'yalla-lms'), '',
             tg('logged_in_only', __('Signed-in students only', 'yalla-lms'), __('Turn off to let guests take it with their name and email.', 'yalla-lms')) +
             '<div class="yb-f ye-roles" data-field="roles"><label class="yb-lab">' + esc(__('Only these roles', 'yalla-lms')) + ' <span class="yb-opt">' + esc(__('none ticked means everyone', 'yalla-lms')) + '</span></label><div class="ye-chips">' + Object.keys(roles).map(function (k) { return '<label class="ye-chip"><input type="checkbox" data-role value="' + esc(k) + '"' + ((s.roles || []).indexOf(k) !== -1 ? ' checked' : '') + '><span>' + esc(roles[k]) + '</span></label>'; }).join('') + '</div></div>' +
-            '<div class="yb-row" data-field="password"><div><b>' + esc(__('Password', 'yalla-lms')) + '</b><span>' + esc(__('Students type it before they start. Leave empty for none.', 'yalla-lms')) + '</span></div><input class="yb-in ye-short" data-s="password" value="' + esc(s.password) + '" autocomplete="off" spellcheck="false" aria-label="' + esc(__('Password', 'yalla-lms')) + '"></div>') +
+            '<div class="yb-row" data-field="password"><div><b>' + esc(__('Password', 'yalla-lms')) + '</b><span>' + esc(__('Students type it before they start. Leave empty for none.', 'yalla-lms')) + '</span></div><input class="yb-in ye-short" data-s="password" value="' + esc(s.password) + '" autocomplete="off" spellcheck="false" aria-label="' + esc(__('Password', 'yalla-lms')) + '"></div>' +
+            '<div class="yb-f" data-field="access_codes"><label class="yb-lab">' + esc(__('Access codes', 'yalla-lms')) + ' <span class="yb-opt">' + esc(__('like coupons: each opens the exam for a set number of students', 'yalla-lms')) + '</span></label><div class="ye-iv" data-rwl="access_codes">' + rows('access_codes') + '</div><div class="ye-rwbtns"><button type="button" class="yb-btn sm" data-a="rw-add" data-list="access_codes">' + icon('plus', 15) + esc(__('Add a code', 'yalla-lms')) + '</button><button type="button" class="yb-btn sm" data-a="code-gen">' + icon('sparkles', 15) + esc(__('Make 10 codes', 'yalla-lms')) + '</button></div></div>') +
           card(__('Schedule', 'yalla-lms'), __('Times are in the site’s time zone.', 'yalla-lms'),
             '<div class="yb-row" data-field="starts_at"><div><b>' + esc(__('Opens', 'yalla-lms')) + '</b><span>' + esc(__('Empty means open now.', 'yalla-lms')) + '</span></div><input class="yb-in ye-short" type="datetime-local" data-s="starts_at" value="' + esc(dt(s.starts_at)) + '" aria-label="' + esc(__('Opens', 'yalla-lms')) + '"></div>' +
             '<div class="yb-row" data-field="ends_at"><div><b>' + esc(__('Closes', 'yalla-lms')) + '</b><span>' + esc(__('Attempts in progress are submitted when it closes.', 'yalla-lms')) + '</span></div><input class="yb-in ye-short" type="datetime-local" data-s="ends_at" value="' + esc(dt(s.ends_at)) + '" aria-label="' + esc(__('Closes', 'yalla-lms')) + '"></div>');
@@ -906,20 +909,54 @@
           (s.logged_in_only ? '<div class="yb-note">' + icon('info', 16) + '<span>' + esc(__('Only signed-in students can take this exam, so this form isn’t shown.', 'yalla-lms')) + ' <button type="button" class="yb-link" data-a="allow-guests">' + esc(__('Allow guests', 'yalla-lms')) + '</button></span></div>' : '') +
           tg('ask_name', __('Name', 'yalla-lms'), __('Required when on.', 'yalla-lms')) +
           tg('ask_email', __('Email', 'yalla-lms'), __('Required when on. The result is sent here.', 'yalla-lms')) +
-          tg('ask_phone', __('Phone', 'yalla-lms'), __('Optional for the student.', 'yalla-lms')));
+          tg('ask_phone', __('Phone', 'yalla-lms'), __('Optional for the student.', 'yalla-lms'))) +
+          card(__('Your own questions', 'yalla-lms'), __('Extra fields on the start page, for every student, signed in or not. Answers show in the result and in the Excel export.', 'yalla-lms'),
+          '<div class="yb-f" data-field="custom_fields"><div class="ye-iv" data-rwl="custom_fields">' + rows('custom_fields') + '</div><button type="button" class="yb-btn sm" data-a="rw-add" data-list="custom_fields">' + icon('plus', 15) + esc(__('Add a field', 'yalla-lms')) + '</button></div>');
       }
       if (tab === 'email') {
         var fg = { '': sprintf(/* translators: %s: site setting */ __('Course setting (%s)', 'yalla-lms'), B.finalGrade || ''), highest: __('Highest attempt', 'yalla-lms'), average: __('Average of attempts', 'yalla-lms'), first: __('First attempt', 'yalla-lms'), last: __('Last attempt', 'yalla-lms') };
+        var certOpts = '<option value="">' + esc(sprintf(/* translators: %s: template */ __('Site default (%s)', 'yalla-lms'), B.certDef || '')) + '</option>' + Object.keys(B.certs || {}).map(function (k) { return '<option value="' + esc(k) + '"' + (s.cert_template === k ? ' selected' : '') + '>' + esc(B.certs[k]) + '</option>'; }).join('');
         return card(__('Emails', 'yalla-lms'), '',
             tg('email_student', __('Email the student their result', 'yalla-lms'), __('Sent when the exam is graded, with a link to their answers.', 'yalla-lms')) +
             tg('email_only_passed', __('Only when they pass', 'yalla-lms'), '') +
             tg('email_admin', __('Email the site admin', 'yalla-lms'), __('Each finished attempt, with a link to the result.', 'yalla-lms'))) +
-          card(__('Course and certificate', 'yalla-lms'), e.course ? sprintf(/* translators: %s: course */ __('Students get the certificate of “%s” when they complete the course. This exam counts toward it as set below.', 'yalla-lms'), B.courseName) : __('Certificates come from courses. Add this exam to a course and it counts toward the course certificate.', 'yalla-lms'),
+          card(__('Course and certificate', 'yalla-lms'), e.course ? sprintf(/* translators: %s: course */ __('Students get the certificate of “%s” when they complete the course. This exam counts toward it as set below.', 'yalla-lms'), B.courseName) : __('Add this exam to a course to count it toward the course certificate, or give it its own certificate below.', 'yalla-lms'),
             tg('pass_required', __('Must pass to complete it', 'yalla-lms'), __('Course progress counts this exam only once it’s passed.', 'yalla-lms')) +
+            tg('cert_on', __('Issue a certificate when passed', 'yalla-lms'), __('The exam’s own certificate, with its title and the score, verifiable like course certificates. Works for exams outside courses too.', 'yalla-lms')) +
+            (s.cert_on ? '<div class="yb-row" data-field="cert_template"><div><b>' + esc(__('Certificate template', 'yalla-lms')) + '</b><span>' + esc(__('Make your own in Certificates › Builder.', 'yalla-lms')) + '</span></div><select class="yb-in ye-sel" data-s="cert_template" aria-label="' + esc(__('Certificate template', 'yalla-lms')) + '">' + certOpts + '</select></div>' : '') +
             '<div class="yb-row" data-field="final_grade"><div><b>' + esc(__('Grade on the certificate', 'yalla-lms')) + '</b><span>' + esc(__('Which attempt counts when a student takes it more than once.', 'yalla-lms')) + '</span></div><select class="yb-in ye-sel" data-s="final_grade" aria-label="' + esc(__('Grade on the certificate', 'yalla-lms')) + '">' + Object.keys(fg).map(function (k) { return '<option value="' + esc(k) + '"' + ((s.final_grade || '') === k ? ' selected' : '') + '>' + esc(fg[k]) + '</option>'; }).join('') + '</select></div>');
       }
       return '';
     }
+
+    // Access codes and custom fields: rows edited in place (data-rw = list, data-i = row, data-k = key).
+    // The two lists edited in rows; a name read back from the page is only ever one of these.
+    function rowList(name) { return name === 'access_codes' ? 'access_codes' : (name === 'custom_fields' ? 'custom_fields' : ''); }
+    function rows(name) {
+      var list = rowList(name);
+      if (!list) return '';
+      var r = S.e.settings[list] || [];
+      if (!r.length) return '<p class="yb-mut sm ye-ivnone">' + esc(list === 'access_codes' ? __('No access codes. Add some to sell or hand out entry to this exam.', 'yalla-lms') : __('No extra fields yet. For example: “School”, “Student ID” or “City”.', 'yalla-lms')) + '</p>';
+      var used = (S.e.code_uses || {});
+      return r.map(function (x, i) {
+        var at = ' data-rw="' + list + '" data-i="' + i + '"';
+        if (list === 'access_codes') {
+          var n = (used[x.code] || []).length;
+          return '<div class="ye-ivr ye-rw"><input class="yb-in ye-mono" data-k="code"' + at + ' value="' + esc(x.code) + '" maxlength="40" spellcheck="false" aria-label="' + esc(__('Code', 'yalla-lms')) + '" placeholder="' + esc(__('Code', 'yalla-lms')) + '">' +
+            '<input class="yb-in ye-xs" type="number" min="0" data-k="uses"' + at + ' value="' + esc(x.uses || 0) + '" aria-label="' + esc(__('Students it opens for (0 = no limit)', 'yalla-lms')) + '" title="' + esc(__('Students it opens for (0 = no limit)', 'yalla-lms')) + '">' +
+            '<span class="yb-mut sm">' + esc(sprintf(/* translators: %d: students */ __('used by %d', 'yalla-lms'), n)) + '</span>' +
+            '<button type="button" class="yb-ib" data-a="rw-rm" data-list="' + list + '" data-i="' + i + '" aria-label="' + esc(__('Remove', 'yalla-lms')) + '">' + icon('trash-2', 16) + '</button></div>';
+        }
+        var types = [['text', __('Text', 'yalla-lms')], ['textarea', __('Long text', 'yalla-lms')], ['number', __('Number', 'yalla-lms')], ['date', __('Date', 'yalla-lms')], ['select', __('Choice', 'yalla-lms')]];
+        return '<div class="ye-ivr ye-rw ye-cf"><input class="yb-in" data-k="label"' + at + ' value="' + esc(x.label) + '" maxlength="120" placeholder="' + esc(__('Field name', 'yalla-lms')) + '" aria-label="' + esc(__('Field name', 'yalla-lms')) + '">' +
+          '<select class="yb-in ye-sel" data-k="type"' + at + ' aria-label="' + esc(__('Field type', 'yalla-lms')) + '">' + types.map(function (o) { return '<option value="' + o[0] + '"' + (x.type === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>' +
+          '<label class="ye-chip"><input type="checkbox" data-k="required"' + at + (x.required ? ' checked' : '') + '><span>' + esc(__('Required', 'yalla-lms')) + '</span></label>' +
+          '<button type="button" class="yb-ib" data-a="rw-rm" data-list="' + list + '" data-i="' + i + '" aria-label="' + esc(__('Remove', 'yalla-lms')) + '">' + icon('trash-2', 16) + '</button>' +
+          (x.type === 'select' ? '<input class="yb-in ye-cf-opts" data-k="options"' + at + ' value="' + esc((x.options || []).join(', ')) + '" placeholder="' + esc(__('Choices, separated by commas', 'yalla-lms')) + '" aria-label="' + esc(__('Choices, separated by commas', 'yalla-lms')) + '">' : '') + '</div>';
+      }).join('');
+    }
+    function redrawRows(name) { var list = rowList(name); var b = list && $('[data-rwl="' + list + '"]'); if (b) b.innerHTML = rows(list); }
+    function randomCode() { var a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', c = '', r = new Uint8Array(8); (window.crypto || window.msCrypto).getRandomValues(r); for (var i = 0; i < 8; i++) c += a[r[i] % a.length]; return c; }
 
     function intervals() {
       var iv = S.e.settings.intervals || [];
@@ -980,7 +1017,7 @@
       if (el) { el.classList.add('yb-invalid'); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); var i = el.querySelector('input,textarea,select,[contenteditable]'); if (i) i.focus(); }
     }
     function findTab(f) {
-      var map = { styles: ['accent', 'theme', 'width', 'show_progress'], settings: ['time_limit', 'time_mode', 'question_time', 'when_time_ends', 'shuffle_questions', 'shuffle_answers', 'per_page', 'allow_back', 'nav_map', 'mark_review', 'show_hints', 'show_points', 'show_type', 'instant_feedback', 'finish_early', 'clear_button', 'require_all', 'full_screen', 'max_violations'], results: ['pass_mark', 'negative', 'show_score_as', 'review', 'review_correct', 'show_explanations', 'pass_message', 'fail_message', 'retake_button'], limits: ['max_attempts', 'only_if_failed', 'logged_in_only', 'roles', 'password', 'max_takers'], userdata: ['ask_name', 'ask_email', 'ask_phone'], email: ['email_student', 'email_only_passed', 'email_admin', 'final_grade', 'pass_required'] };
+      var map = { styles: ['accent', 'theme', 'width', 'show_progress'], settings: ['time_limit', 'time_mode', 'question_time', 'when_time_ends', 'shuffle_questions', 'shuffle_answers', 'per_page', 'allow_back', 'nav_map', 'mark_review', 'show_hints', 'show_points', 'show_type', 'instant_feedback', 'finish_early', 'clear_button', 'require_all', 'full_screen', 'max_violations'], results: ['pass_mark', 'negative', 'show_score_as', 'review', 'review_correct', 'show_explanations', 'pass_message', 'fail_message', 'retake_button'], limits: ['max_attempts', 'only_if_failed', 'logged_in_only', 'roles', 'password', 'max_takers', 'access_codes'], userdata: ['ask_name', 'ask_email', 'ask_phone', 'custom_fields'], email: ['email_student', 'email_only_passed', 'email_admin', 'final_grade', 'pass_required', 'cert_on', 'cert_template'] };
       for (var k in map) if (Object.prototype.hasOwnProperty.call(map, k) && map[k].indexOf(f) !== -1) return k;
       return 'general';
     }
@@ -1007,6 +1044,20 @@
       var ev = el.getAttribute('data-ev');
       if (ev === 'title') { S.e.title = el.value; markDirty(); var tt = $('[data-top-title]'); if (tt) tt.textContent = el.value; return; }
       if (el.hasAttribute('data-ehtml')) { S.e.content = el.innerHTML; markDirty(); return; }
+      var rw = rowList(el.getAttribute('data-rw'));
+      if (rw) {
+        var row = (S.e.settings[rw] || [])[+el.getAttribute('data-i')], k2 = el.getAttribute('data-k');
+        if (row) {
+          if (k2 === 'uses') row.uses = Math.max(0, parseInt(el.value, 10) || 0);
+          else if (k2 === 'code') row.code = el.value.toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+          else if (k2 === 'required') row.required = el.checked;
+          else if (k2 === 'options') row.options = el.value.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+          else if (k2 === 'type') { row.type = el.value; redrawRows(rw); }
+          else if (k2 === 'label') row.label = el.value;
+          markDirty();
+        }
+        return;
+      }
       var iv = el.getAttribute('data-iv');
       if (iv) {
         var r = S.e.settings.intervals[+el.getAttribute('data-i')];
@@ -1031,6 +1082,8 @@
       var el = e.target;
       if (el.closest('.ye-edbox')) return;
       if (el.matches('select[data-s],input[type=datetime-local][data-s]')) { S.e.settings[el.getAttribute('data-s')] = el.value; markDirty(); }
+      if (el.matches('[data-rw][data-k=type],[data-rw][data-k=required]')) { var rr = (S.e.settings[rowList(el.getAttribute('data-rw'))] || [])[+el.getAttribute('data-i')]; if (rr) { if (el.getAttribute('data-k') === 'type') { rr.type = el.value; redrawRows(el.getAttribute('data-rw')); } else rr.required = el.checked; markDirty(); } }
+      if (el.matches('[data-s=instant_feedback],[data-s=cert_on]')) drawTab();
       if (el.matches('[data-s=logged_in_only],[data-s=time_mode]')) drawTab();
     });
 
@@ -1082,13 +1135,22 @@
         case 'feat': media({ title: __('Cover image', 'yalla-lms'), type: 'image' }, function (img) { S.e.featured = { id: img.id, url: img.url }; markDirty(); drawTab(); }); break;
         case 'feat-rm': S.e.featured = null; markDirty(); drawTab(); break;
         case 'accent-reset': S.e.settings.accent = ''; markDirty(); drawTab(); break;
+        case 'rw-add':
+          var ln = rowList(a.getAttribute('data-list'));
+          if (!ln) break;
+          S.e.settings[ln] = (S.e.settings[ln] || []).concat([ln === 'access_codes' ? { code: randomCode(), uses: 1 } : { label: '', type: 'text', required: false, options: [] }]);
+          markDirty(); redrawRows(ln); break;
+        case 'rw-rm': var rl = rowList(a.getAttribute('data-list')); if (rl && S.e.settings[rl]) { S.e.settings[rl].splice(i, 1); markDirty(); redrawRows(rl); } break;
+        case 'code-gen':
+          for (var gi = 0; gi < 10; gi++) S.e.settings.access_codes = (S.e.settings.access_codes || []).concat([{ code: randomCode(), uses: 1 }]);
+          markDirty(); redrawRows('access_codes'); break;
         case 'iv-add': S.e.settings.intervals = (S.e.settings.intervals || []).concat([{ min: 0, max: 100, message: '' }]); markDirty(); $('[data-iv]').innerHTML = intervals(); break;
         case 'iv-rm': S.e.settings.intervals.splice(i, 1); markDirty(); $('[data-iv]').innerHTML = intervals(); break;
         case 'allow-guests': S.e.settings.logged_in_only = false; markDirty(); drawTab(); break;
       }
     });
 
-    function go2(u) { var s = sameSite(u); if (s) window.location.href = s; }
+    function go2(u) { var s = sameSite(u); if (s) window.location.href = s; } // dom-sink-ok: sameSite() returns same-origin http(s) only
 
     document.addEventListener('keydown', function (e) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') { e.preventDefault(); if (!document.querySelector('.ye-modal')) save(); }
@@ -1102,7 +1164,7 @@
   /* ============================================================ bank mode */
 
   function bank() {
-    var S = { s: '', cat: 0, type: '', status: '', page: 1, per: 25, rows: [], total: 0, E: null };
+    var S = { s: '', cat: 0, type: '', status: '', page: 1, per: +B.perPage || 25, rows: [], total: 0, E: null };
     var timer;
 
     function render() {

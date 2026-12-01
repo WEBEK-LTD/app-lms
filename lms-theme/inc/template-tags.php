@@ -128,13 +128,16 @@ function yalla_theme_menu_current( $classes, $item ) {
 add_filter( 'nav_menu_css_class', 'yalla_theme_menu_current', 10, 2 );
 
 /**
- * Languages for the switcher: WPML, Polylang, or the yalla_theme_languages filter.
+ * Languages for the switcher: WPML or Polylang (when turned on in Translation
+ * plugins), TranslatePress or the built-in switcher (inc/language.php), or
+ * the yalla_theme_languages filter.
  *
  * @return array<int,array{code:string,name:string,url:string,active:bool}>
  */
 function yalla_theme_languages() {
-	$out = array();
-	if ( function_exists( 'pll_the_languages' ) ) {
+	$out     = array();
+	$plugins = yalla_theme_running_translation_plugins();
+	if ( in_array( 'polylang', $plugins, true ) && function_exists( 'pll_the_languages' ) ) {
 		$raw = pll_the_languages(
 			array(
 				'raw'           => 1,
@@ -149,7 +152,7 @@ function yalla_theme_languages() {
 				'active' => ! empty( $l['current_lang'] ),
 			);
 		}
-	} elseif ( has_filter( 'wpml_active_languages' ) ) {
+	} elseif ( in_array( 'wpml', $plugins, true ) && has_filter( 'wpml_active_languages' ) ) {
 		$raw = apply_filters( 'wpml_active_languages', null, array( 'skip_missing' => 0 ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own filter.
 		foreach ( (array) $raw as $l ) {
 			$out[] = array(
@@ -214,7 +217,15 @@ function yalla_theme_header_actions( $context = 'header' ) {
 		$n = yalla_theme_cart_count();
 		/* translators: %d: items in the cart */
 		$label = sprintf( _n( 'Cart, %d item', 'Cart, %d items', $n, 'yalla' ), $n );
-		echo '<a class="yl-act is-icon yl-act-cart" href="' . esc_url( wc_get_cart_url() ) . '" aria-label="' . esc_attr( $label ) . '">' . yalla_theme_icon( 'bag', 18 ) . '<span class="yl-count" data-yl-cart-count' . ( $n ? '' : ' hidden' ) . '>' . (int) $n . '</span></a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon markup.
+		// Mini cart (Theme & Store › Mini cart): the icon opens a dropdown or a drawer; "cart page only" keeps a plain link.
+		$mini = function_exists( 'yalla_theme_minicart' ) ? yalla_theme_minicart() : 'page';
+		$mini = 'drawer' === $context || is_cart() || is_checkout() ? 'page' : $mini;
+		$attr = 'page' === $mini ? '' : ' data-yl-minicart-toggle aria-controls="yl-minicart" aria-expanded="false" aria-haspopup="dialog"';
+		echo 'dropdown' === $mini ? '<div class="yl-cartwrap">' : '';
+		echo '<a class="yl-act is-icon yl-act-cart" href="' . esc_url( wc_get_cart_url() ) . '" aria-label="' . esc_attr( $label ) . '"' . $attr . '>' . yalla_theme_icon( 'bag', 18 ) . '<span class="yl-count" data-yl-cart-count' . ( $n ? '' : ' hidden' ) . '>' . (int) $n . '</span></a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon markup; $attr is fixed text.
+		if ( 'dropdown' === $mini ) {
+			echo yalla_theme_minicart_panel( 'dropdown' ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+		}
 	}
 	$langs = yalla_theme_languages();
 	if ( $langs && get_theme_mod( 'yalla_lang_switch', true ) ) {
@@ -232,6 +243,9 @@ function yalla_theme_header_actions( $context = 'header' ) {
 	}
 	if ( yalla_theme_mode_switch() ) {
 		echo '<button class="yl-act is-icon yl-act-mode" type="button" data-yl-mode-toggle aria-label="' . esc_attr__( 'Switch colour mode', 'yalla' ) . '">' . yalla_theme_icon( 'moon', 18, 'yl-when-light' ) . yalla_theme_icon( 'sun', 18, 'yl-when-dark' ) . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon markup.
+	}
+	if ( is_user_logged_in() && 'drawer' !== $context ) {
+		yalla_theme_notification_bell();
 	}
 	if ( is_user_logged_in() ) {
 		$u    = wp_get_current_user();
@@ -292,9 +306,9 @@ function yalla_theme_section_head( array $args ) {
 	if ( $a['eyebrow'] ) {
 		echo '<p class="yl-eb">' . esc_html( $a['eyebrow'] ) . '</p>';
 	}
-	echo '<' . esc_attr( $tag ) . ' class="yl-h2"' . ( $a['id'] ? ' id="' . esc_attr( $a['id'] ) . '"' : '' ) . '>' . yalla_theme_accent( $a['title'], 'yl-g' ) . '</' . esc_attr( $tag ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- yalla_theme_accent() escapes.
+	echo '<' . esc_attr( $tag ) . ' class="yl-h2"' . yalla_theme_lang_attr( $a['title'] ) . ( $a['id'] ? ' id="' . esc_attr( $a['id'] ) . '"' : '' ) . '>' . yalla_theme_accent( $a['title'], 'yl-g' ) . '</' . esc_attr( $tag ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- yalla_theme_accent() escapes.
 	if ( $a['lead'] ) {
-		echo '<p class="yl-slead">' . esc_html( $a['lead'] ) . '</p>';
+		echo '<p class="yl-slead"' . yalla_theme_lang_attr( $a['lead'] ) . '>' . esc_html( $a['lead'] ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- a fixed attribute.
 	}
 	echo '</div>';
 	if ( $a['actions'] ) {
@@ -694,7 +708,7 @@ function yalla_theme_steps( $current ) {
  * @return string Escaped HTML.
  */
 function yalla_theme_head_aside( $lead, array $buttons ) {
-	$out = $lead ? '<p class="yl-lead">' . esc_html( $lead ) . '</p>' : '';
+	$out = $lead ? '<p class="yl-lead"' . yalla_theme_lang_attr( $lead ) . '>' . esc_html( $lead ) . '</p>' : '';
 	$row = '';
 	foreach ( $buttons as $b ) {
 		if ( ! empty( $b[0] ) && ! empty( $b[1] ) ) {

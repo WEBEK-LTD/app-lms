@@ -23,6 +23,14 @@ final class Courses {
 		( new \YallaLMS\Integrations\Webhooks() )->register();
 		( new Gradebook() )->register();
 		( new Drip_Notices() )->register();
+		// Settings › Design, › Course and › Advanced: layouts, public profiles, staff access, editors, lesson comments and the course list page.
+		\YallaLMS\Core\Design::register_sync();
+		add_action( 'template_redirect', array( \YallaLMS\Core\Design::class, 'maybe_switch_mode' ), 1 );
+		( new Profiles() )->register();
+		( new Staff_Preview() )->register();
+		( new Editors() )->register();
+		( new Lesson_Comments() )->register();
+		( new Archive_Page() )->register();
 		add_action( 'init', array( $this, 'maybe_flush_rewrites' ), 99 );
 	}
 

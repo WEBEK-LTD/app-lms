@@ -362,6 +362,15 @@ final class Devices {
 		}
 	}
 
+	/** Why an account looks shared, in the current language. */
+	private static function why_text( $kind, $count ) {
+		return 'networks' === $kind
+			/* translators: %d: count */
+			? sprintf( __( 'signed in from %d different networks in 24 hours', 'yalla-lms' ), $count )
+			/* translators: %d: count */
+			: sprintf( __( 'hit the device limit %d times in 24 hours', 'yalla-lms' ), $count );
+	}
+
 	/** Logs a possible shared account and emails the admin (once a day per student). */
 	private function alert( $user, $kind, $count ) {
 		if ( ! $user || ! $this->settings->enabled( 'protection.alert_me_about_shared_accounts' ) ) {
@@ -372,11 +381,7 @@ final class Devices {
 			return;
 		}
 		set_transient( $once, 1, DAY_IN_SECONDS );
-		$why = 'networks' === $kind
-			/* translators: %d: count */
-			? sprintf( __( 'signed in from %d different networks in 24 hours', 'yalla-lms' ), $count )
-			/* translators: %d: count */
-			: sprintf( __( 'hit the device limit %d times in 24 hours', 'yalla-lms' ), $count );
+		$why = self::why_text( $kind, $count );
 
 		global $wpdb;
 		$wpdb->insert( // phpcs:ignore WordPress.DB
@@ -397,12 +402,18 @@ final class Devices {
 		do_action( 'yalla_lms_shared_account_suspected', $user, $kind, $count );
 		$to = get_option( 'admin_email' );
 		if ( is_email( $to ) ) {
-			\YallaLMS\Core\Mailer::send(
+			// In the admin's language, not the student's.
+			\YallaLMS\Core\Emails::as_recipient(
 				$to,
-				/* translators: %s: student name */
-				sprintf( __( 'Possible shared account: %s', 'yalla-lms' ), $user->display_name ),
-				/* translators: 1: student, 2: reason, 3: link */
-				sprintf( __( "%1\$s %2\$s.\n\nThis can mean the account is being shared. You can review the student's devices and reset them from Yalla Admin:\n%3\$s", 'yalla-lms' ), $user->display_name, $why, admin_url( 'admin.php?page=yalla&view=students&user=' . $user->ID ) )
+				function () use ( $to, $user, $kind, $count ) {
+					return \YallaLMS\Core\Mailer::send(
+						$to,
+						/* translators: %s: student name */
+						sprintf( __( 'Possible shared account: %s', 'yalla-lms' ), $user->display_name ),
+						/* translators: 1: student, 2: reason, 3: link */
+						sprintf( __( "%1\$s %2\$s.\n\nThis can mean the account is being shared. You can review the student's devices and reset them from Yalla Admin:\n%3\$s", 'yalla-lms' ), $user->display_name, self::why_text( $kind, $count ), admin_url( 'admin.php?page=yalla&view=students&user=' . $user->ID ) )
+					);
+				}
 			);
 		}
 	}

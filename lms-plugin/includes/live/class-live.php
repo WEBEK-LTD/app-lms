@@ -104,6 +104,8 @@ final class Live {
 			'zoom_id'       => '',
 			'zoom_password' => '',
 			'zoom_auto'     => false,
+			'meet_auto'     => false,
+			'meet_event_id' => '',
 			'reminder'      => true,
 		);
 	}
@@ -252,13 +254,15 @@ final class Live {
 		$rec      = self::https( isset( $in['recording_url'] ) ? $in['recording_url'] : '' );
 		$zoom     = new Zoom( yalla_lms()->settings() );
 		$auto     = 'zoom' === $provider && ! empty( $in['zoom_auto'] ) && $zoom->connected();
+		// Settings › Zoom & Meet › Google Meet: the Meet link from the connected Google Calendar.
+		$meet_auto = 'meet' === $provider && ! empty( $in['meet_auto'] ) && Google_Meet::connected();
 		if ( false === $join || false === $rec ) {
 			return new WP_Error( 'url', __( 'Links must start with https://.', 'yalla-lms' ), array( 'field' => false === $join ? 'join_url' : 'recording_url' ) );
 		}
 		if ( 'meet' === $provider && '' !== $join && 'meet.google.com' !== wp_parse_url( $join, PHP_URL_HOST ) ) {
 			return new WP_Error( 'url', __( 'A Google Meet link looks like https://meet.google.com/abc-defg-hij.', 'yalla-lms' ), array( 'field' => 'join_url' ) );
 		}
-		if ( ! $auto && '' === $join ) {
+		if ( ! $auto && ! $meet_auto && '' === $join ) {
 			return new WP_Error( 'url', 'zoom' === $provider ? __( 'Paste the Zoom meeting link, or connect Zoom in Settings › Zoom & Meet to create meetings automatically.', 'yalla-lms' ) : __( 'Paste the link students use to join.', 'yalla-lms' ), array( 'field' => 'join_url' ) );
 		}
 		$course = isset( $in['course'] ) ? absint( $in['course'] ) : ( $old ? (int) $old['course'] : 0 );
@@ -275,6 +279,7 @@ final class Live {
 				'recording_url' => (string) $rec,
 				'reminder'      => ! isset( $in['reminder'] ) || ! empty( $in['reminder'] ),
 				'zoom_auto'     => $auto,
+				'meet_auto'     => $meet_auto,
 			)
 		);
 		$session = array(
@@ -311,6 +316,35 @@ final class Live {
 			$zoom->delete( $old['zoom_id'] );
 			$meta['zoom_id']       = '';
 			$meta['zoom_password'] = '';
+		}
+		// Google Meet: create, update or remove the Calendar event.
+		if ( $meet_auto ) {
+			if ( '' !== $meta['meet_event_id'] ) {
+				$changed = ! $old || $old['title'] !== $title || (int) $old['starts_at'] !== $start || (int) $old['duration'] !== $duration || $old['timezone'] !== $tz;
+				$res     = $changed ? Google_Meet::update( $meta['meet_event_id'], $session ) : true;
+				if ( is_wp_error( $res ) && in_array( (int) ( $res->get_error_data()['status'] ?? 0 ), array( 404, 410 ), true ) ) {
+					$meta['meet_event_id'] = '';
+				} elseif ( is_wp_error( $res ) ) {
+					return $res;
+				}
+			}
+			if ( '' === $meta['meet_event_id'] ) {
+				$m = Google_Meet::create( $session );
+				if ( is_wp_error( $m ) ) {
+					return $m;
+				}
+				$meta['meet_event_id'] = $m['id'];
+				$join                  = $m['join_url'];
+			} else {
+				$join = $old && '' !== $old['join_url'] ? $old['join_url'] : $join;
+			}
+		} elseif ( $old && '' !== (string) $old['meet_event_id'] && Google_Meet::connected() ) {
+			// No longer a Meet made here: remove the Calendar event.
+			Google_Meet::delete( $old['meet_event_id'] );
+			$meta['meet_event_id'] = '';
+			if ( $old['join_url'] === $join && 'meet' !== $provider ) {
+				$join = '';
+			}
 		}
 		$meta['join_url'] = (string) $join;
 
@@ -382,6 +416,9 @@ final class Live {
 			if ( $zoom->connected() ) {
 				$zoom->delete( $s['zoom_id'] );
 			}
+		}
+		if ( $s && '' !== (string) $s['meet_event_id'] && Google_Meet::connected() ) {
+			Google_Meet::delete( $s['meet_event_id'] );
 		}
 		if ( $s && $s['course'] ) {
 			self::detach( (int) $post_id, (int) $s['course'] );
@@ -646,6 +683,7 @@ final class Live {
 				'callback'            => function () {
 					return array(
 						'zoom'      => ( new Zoom( yalla_lms()->settings() ) )->connected(),
+						'meet'      => Google_Meet::connected(),
 						'timezone'  => self::site_timezone(),
 						'timezones' => \DateTimeZone::listIdentifiers(),
 						'window'    => self::window(),
@@ -710,6 +748,7 @@ final class Live {
 			'join_url'      => $s['join_url'],
 			'recording_url' => $s['recording_url'],
 			'zoom_auto'     => (bool) $s['zoom_auto'],
+			'meet_auto'     => (bool) $s['meet_auto'],
 			'zoom_id'       => $s['zoom_id'],
 			'reminder'      => (bool) $s['reminder'],
 			'state'         => self::state( $s ),

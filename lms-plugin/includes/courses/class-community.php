@@ -290,7 +290,17 @@ final class Community {
 	/* ------------------------------------------------------------ announcements */
 
 	/** @return int|WP_Error */
-	public static function announce( $course_id, $title, $body, $notify = true ) {
+	/**
+	 * Publishes an announcement.
+	 *
+	 * @param int    $course_id Course.
+	 * @param string $title     Title.
+	 * @param string $body      Message.
+	 * @param bool   $notify    Email the course's students.
+	 * @param bool   $promo     Promotional (news or an offer): skipped for students who turned off news and offers.
+	 * @return int|WP_Error
+	 */
+	public static function announce( $course_id, $title, $body, $notify = true, $promo = false ) {
 		$title = sanitize_text_field( (string) $title );
 		if ( '' === $title ) {
 			return new WP_Error( 'title', __( 'Give the announcement a title.', 'yalla-lms' ) );
@@ -309,10 +319,13 @@ final class Community {
 		if ( is_wp_error( $id ) ) {
 			return $id;
 		}
+		if ( $promo ) {
+			update_post_meta( $id, '_yl_promotional', 1 );
+		}
 		if ( $notify ) {
 			self::notify_announcement( $id );
 		}
-		do_action( 'yalla_lms_announcement_published', $id, $course_id );
+		do_action( 'yalla_lms_announcement_published', $id, $course_id, (bool) $notify );
 		return $id;
 	}
 
@@ -323,6 +336,10 @@ final class Community {
 		$users  = $wpdb->get_col( $wpdb->prepare( 'SELECT user_id FROM ' . Installer::table( 'enrolments' ) . " WHERE course_id = %d AND status IN ('active','completed')", $course ) ); // phpcs:ignore WordPress.DB
 		foreach ( (array) $users as $uid ) {
 			$u = get_userdata( (int) $uid );
+			// Settings › Account Pages › Marketing Messages Opt-out: promotional announcements respect it.
+			if ( $u && get_post_meta( $id, '_yl_promotional', true ) && ! \YallaLMS\Auth\Account::marketing_allowed( $u->ID ) ) {
+				continue;
+			}
 			if ( $u && is_email( $u->user_email ) && \YallaLMS\Core\Emails::on( 'student_emails_new_announcement', $u->ID ) ) {
 				/* translators: 1: course 2: title */
 				\YallaLMS\Core\Mailer::send( $u->user_email, sprintf( __( '%1$s: %2$s', 'yalla-lms' ), get_the_title( $course ), $p->post_title ), wp_strip_all_tags( $p->post_content ) . "\n\n" . get_permalink( $course ) );

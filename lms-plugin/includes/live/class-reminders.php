@@ -124,6 +124,16 @@ final class Reminders {
 		if ( ! empty( $state['done'] ) || (int) $after < (int) $state['last'] ) {
 			return;
 		}
+		if ( 0 === (int) $state['last'] ) {
+			/**
+			 * Fires once when a live class's reminders start going out.
+			 *
+			 * @param int $id        Session.
+			 * @param int $course    Course.
+			 * @param int $starts_at Start (Unix).
+			 */
+			do_action( 'yalla_lms_live_starting', (int) $id, (int) $s['course'], (int) $s['starts_at'] );
+		}
 		global $wpdb;
 		$t     = Installer::table( 'enrolments' );
 		$users = array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( "SELECT user_id FROM {$t} WHERE course_id = %d AND status IN ('active','completed') AND user_id > %d ORDER BY user_id ASC LIMIT %d", $s['course'], (int) $state['last'], self::BATCH ) ) ); // phpcs:ignore WordPress.DB
@@ -140,6 +150,9 @@ final class Reminders {
 			if ( ! $u || ! Enrolments::is_enrolled( $uid, $s['course'] ) ) {
 				continue;
 			}
+			// Each student's reminder in their own language (their profile language, else the site's).
+			\YallaLMS\Core\Notifier::learner_locale( array( $uid ), 0 );
+			$when  = self::when_text( $s );
 			$phone = (string) get_user_meta( $uid, Phone::META, true );
 			$sent  = false;
 			foreach ( self::channels( $settings, '' !== $phone, $ready ) as $ch ) {
@@ -170,6 +183,33 @@ final class Reminders {
 					}
 				}
 			}
+			// The bell (with browser push) and the app, besides WhatsApp or email.
+			$extra = array(
+				'onsite' => $settings->has( 'live.reminder_channels', 'On-site' ),
+				'app'    => $settings->has( 'live.reminder_channels', 'Push (app)' ),
+			);
+			if ( $extra['onsite'] || $extra['app'] ) {
+				$used = \YallaLMS\Notifications\Center::send(
+					$uid,
+					'live_reminder',
+					array(
+						/* translators: %s: class */
+						'title'     => sprintf( __( 'Live class soon: “%s”', 'yalla-lms' ), $s['title'] ),
+						/* translators: 1: course 2: date and time */
+						'body'      => sprintf( __( '%1$s · starts %2$s', 'yalla-lms' ), $course, $when ),
+						'url'       => $link,
+						'icon'      => 'video',
+						'course_id' => (int) $s['course'],
+						'item_id'   => (int) $s['id'],
+					),
+					$extra
+				);
+				if ( $used ) {
+					$state['onsite'] = (int) ( $state['onsite'] ?? 0 ) + 1;
+					$sent            = true;
+				}
+			}
+			\YallaLMS\Core\Notifier::restore_locale();
 			if ( ! $sent ) {
 				++$state['failed'];
 			}

@@ -87,6 +87,29 @@ function yalla_theme_accent( $text, $css_class = 'yl-accent' ) {
 }
 
 /**
+ * ' lang="ar"' for Arabic text shown on a page in another language (an Arabic
+ * template on an English site), so it gets Arabic line height; '' otherwise.
+ *
+ * @param string $text Text shown.
+ * @return string
+ */
+function yalla_theme_lang_attr( $text ) {
+	if ( ! preg_match( '/\p{Arabic}/u', (string) $text ) || 'ar' === substr( (string) determine_locale(), 0, 2 ) ) {
+		return '';
+	}
+	return ' lang="ar"';
+}
+
+/**
+ * Echoes yalla_theme_lang_attr().
+ *
+ * @param string $text Text shown.
+ */
+function yalla_theme_e_lang_attr( $text ) {
+	echo yalla_theme_lang_attr( $text ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- a fixed attribute.
+}
+
+/**
  * Number with Western digits in every language.
  *
  * @param float|int $n        Number.
@@ -147,15 +170,19 @@ function yalla_theme_money( $amount ) {
 	$decimals = abs( $amount - round( $amount ) ) > 0.001 ? 2 : 0;
 	$label    = yalla_theme_currency();
 	$num      = yalla_theme_num( $amount, $decimals );
-	if ( 1 === mb_strlen( $label ) || in_array( $label, array( 'US$', 'A$', 'C$', '£', '€' ), true ) ) {
-		return $label . $num;
+	$tight    = 1 === mb_strlen( $label ) || in_array( $label, array( 'US$', 'A$', 'C$', '£', '€' ), true );
+	// Yalla LMS › Monetization › Currency Position (WooCommerce's position when it is active).
+	$pos = function_exists( 'get_woocommerce_currency' ) ? (string) get_option( 'woocommerce_currency_pos', 'left' ) : (string) apply_filters( 'yalla_lms_currency_position', 'left' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- the plugin's filter.
+	if ( 0 === strpos( $pos, 'right' ) ) {
+		return $num . ( $tight && 'right' === $pos ? '' : ' ' ) . $label;
 	}
-	return $label . ' ' . $num;
+	return $tight && 'left_space' !== $pos ? $label . $num : $label . ' ' . $num;
 }
 
 /**
- * Second currency line ("≈ US$91") when Customizer › Yalla theme › Shop and
- * prices sets a second currency and its exchange rate.
+ * Second currency line ("≈ US$91") when the second currency is on (Customizer ›
+ * Yalla theme › Shop and prices, or Yalla LMS › Settings › Theme & Store) with a
+ * symbol and an exchange rate.
  *
  * @param float $amount Amount in the store currency.
  * @return string Plain text or ''.
@@ -163,6 +190,9 @@ function yalla_theme_money( $amount ) {
 function yalla_theme_second_currency( $amount ) {
 	$label = trim( (string) get_theme_mod( 'yalla_second_currency', '' ) );
 	$rate  = (float) get_theme_mod( 'yalla_second_rate', '' );
+	if ( function_exists( 'yalla_theme_second_on' ) && ! yalla_theme_second_on() ) {
+		return '';
+	}
 	if ( '' === $label || $rate <= 0 || (float) $amount <= 0 ) {
 		return '';
 	}
@@ -182,7 +212,7 @@ function yalla_theme_initials( $name ) {
 	$parts = preg_split( '/\s+/u', trim( (string) $name ) );
 	$out   = '';
 	foreach ( array_slice( array_filter( (array) $parts ), 0, 2 ) as $p ) {
-		$out .= mb_substr( $p, 0, 1 );
+		$out .= ( '' === $out ? '' : "\u{200C}" ) . mb_substr( $p, 0, 1 );
 	}
 	return mb_strtoupper( $out );
 }
@@ -281,11 +311,18 @@ function yalla_theme_template_url( $template ) {
  * Id of the first published page that uses a page template.
  *
  * @param string $template Template file.
+ * @param bool   $forget   Empty the cache (a page was added or changed).
  * @return int
  */
-function yalla_theme_template_page( $template ) {
+function yalla_theme_template_page( $template, $forget = false ) {
 	static $cache = array();
-	if ( isset( $cache[ $template ] ) ) {
+	if ( $forget ) {
+		$cache = array();
+		return 0;
+	}
+	// A page found earlier in this request may have been deleted since (a template switch removes
+	// the old pages and makes new ones in one go): only a page that is still published counts.
+	if ( isset( $cache[ $template ] ) && ( 0 === $cache[ $template ] || 'publish' === get_post_status( $cache[ $template ] ) ) ) {
 		return $cache[ $template ];
 	}
 	$ids                = get_posts(
@@ -314,6 +351,14 @@ function yalla_theme_template_page( $template ) {
 }
 
 /**
+ * A page was saved: the template page lookup starts over.
+ */
+function yalla_theme_template_page_forget() {
+	yalla_theme_template_page( '', true );
+}
+add_action( 'save_post_page', 'yalla_theme_template_page_forget' );
+
+/**
  * Course archive URL ('' without Yalla LMS).
  *
  * @return string
@@ -324,4 +369,51 @@ function yalla_theme_courses_url() {
 	}
 	$url = get_post_type_archive_link( 'yl_course' );
 	return $url ? $url : '';
+}
+
+/**
+ * Picture for a course category card: the category's own image, else the
+ * cover of its newest course (0 when neither has one).
+ *
+ * @param int $term_id Category id.
+ * @return int Attachment id.
+ */
+function yalla_theme_term_image( $term_id ) {
+	$img = (int) get_term_meta( $term_id, 'thumbnail_id', true );
+	if ( $img ) {
+		return $img;
+	}
+	$ids = get_posts(
+		array(
+			'post_type'      => 'yl_course',
+			'post_status'    => 'publish',
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+			'meta_key'       => '_thumbnail_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- one small lookup per category card.
+			'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- one small lookup per category card.
+				array(
+					'taxonomy' => 'yl_course_category',
+					'terms'    => (int) $term_id,
+				),
+			),
+		)
+	);
+	return $ids ? (int) get_post_thumbnail_id( $ids[0] ) : 0;
+}
+
+/**
+ * Joins short facts with " · ", each in its own <bdi>, so a line that mixes
+ * Arabic and English (an Arabic name, then "2 lessons") keeps every part in
+ * its own order. Escaped; allow 'bdi' when printing.
+ *
+ * @param array $parts Plain-text parts.
+ * @return string
+ */
+function yalla_theme_bidi_join( array $parts ) {
+	$out = array();
+	foreach ( $parts as $part ) {
+		$out[] = '<bdi>' . esc_html( (string) $part ) . '</bdi>';
+	}
+	return implode( ' · ', $out );
 }

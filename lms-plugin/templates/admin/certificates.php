@@ -17,11 +17,14 @@ use YallaLMS\Courses\Course;
 defined( 'ABSPATH' ) || exit;
 
 // phpcs:disable WordPress.Security.NonceVerification -- read-only filters.
-$cert_tab = isset( $_GET['tab'] ) && 'templates' === $_GET['tab'] ? 'templates' : 'issued';
+$cert_tab = isset( $_GET['tab'] ) && in_array( $_GET['tab'], array( 'templates', 'builder' ), true ) ? sanitize_key( $_GET['tab'] ) : 'issued';
+$cert_tab = 'builder' === $cert_tab && ! current_user_can( 'manage_yalla_lms' ) ? 'templates' : $cert_tab;
 $search   = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
 $paged    = isset( $_GET['p'] ) ? max( 1, absint( $_GET['p'] ) ) : 1;
 // phpcs:enable
-$scope   = Course::ids_for( get_current_user_id(), array( 'publish', 'draft', 'pending', 'private', 'future' ) );
+$scope = Course::ids_for( get_current_user_id(), array( 'publish', 'draft', 'pending', 'private', 'future' ) );
+// Exam certificates (Exam › Issue a certificate when passed) of the exams this person manages.
+$scope   = null === $scope ? null : array_merge( (array) $scope, (array) \YallaLMS\Exams\Exam_Admin::result_scope( get_current_user_id() ) );
 $default = CA::default_template();
 $brand   = sanitize_hex_color( (string) $settings->get( 'design.brand_color', '#3DDC97' ) );
 $all     = CA::find( '', $scope, 1, 1 );
@@ -38,7 +41,10 @@ $all     = CA::find( '', $scope, 1, 1 );
 <div class="yl-tabsbar">
 <nav class="yl-ptabs" aria-label="<?php esc_attr_e( 'Certificates', 'yalla-lms' ); ?>">
 	<a class="<?php echo 'issued' === $cert_tab ? 'on' : ''; ?>" href="<?php echo esc_url( Yalla_Admin::url( 'certificates' ) ); ?>"><?php esc_html_e( 'Issued', 'yalla-lms' ); ?> <span><?php echo esc_html( (string) $all['total'] ); ?></span></a>
-	<a class="<?php echo 'templates' === $cert_tab ? 'on' : ''; ?>" href="<?php echo esc_url( Yalla_Admin::url( 'certificates', array( 'tab' => 'templates' ) ) ); ?>"><?php esc_html_e( 'Templates', 'yalla-lms' ); ?> <span>3</span></a>
+	<a class="<?php echo 'templates' === $cert_tab ? 'on' : ''; ?>" href="<?php echo esc_url( Yalla_Admin::url( 'certificates', array( 'tab' => 'templates' ) ) ); ?>"><?php esc_html_e( 'Templates', 'yalla-lms' ); ?> <span><?php echo (int) count( CA::templates() ); ?></span></a>
+	<?php if ( current_user_can( 'manage_yalla_lms' ) ) : ?>
+	<a class="<?php echo 'builder' === $cert_tab ? 'on' : ''; ?>" href="<?php echo esc_url( Yalla_Admin::url( 'certificates', array( 'tab' => 'builder' ) ) ); ?>"><?php esc_html_e( 'Builder', 'yalla-lms' ); ?> <span><?php echo (int) count( \YallaLMS\Courses\Certificate_Builder::all() ); ?></span></a>
+	<?php endif; ?>
 </nav>
 <?php if ( 'issued' === $cert_tab ) : ?>
 <form class="yl-inline" method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>">
@@ -50,6 +56,48 @@ $all     = CA::find( '', $scope, 1, 1 );
 </div>
 
 <?php
+if ( 'builder' === $cert_tab ) :
+	// Certificate builder: the editor is drawn by assets/js/cert-builder.js.
+	$yl_boot = array(
+		'rest'      => esc_url_raw( rest_url( 'yalla-lms/v1/builder/cert-templates' ) ),
+		'nonce'     => wp_create_nonce( 'wp_rest' ),
+		'templates' => \YallaLMS\Courses\Certificate_Builder::for_editor_all(),
+		'default'   => \YallaLMS\Courses\Certificate_Builder::default_id(),
+		'starter'   => \YallaLMS\Courses\Certificate_Builder::starter(),
+		'fonts'     => \YallaLMS\Courses\Certificate_Builder::fonts(),
+		'readOnly'  => ! yalla_lms()->gate()->can_write(),
+		'brand'     => $brand ? $brand : '#3DDC97',
+		'images'    => array(
+			'logo'      => get_theme_mod( 'custom_logo' ) ? (string) wp_get_attachment_image_url( (int) get_theme_mod( 'custom_logo' ), 'medium' ) : UI::asset( 'img/yalla-icon.svg' ),
+			'signature' => (int) $settings->get( 'certificate.signature', 0 ) ? (string) wp_get_attachment_image_url( (int) $settings->get( 'certificate.signature', 0 ), 'medium' ) : '',
+		),
+		'sample'    => array(
+			'student_name' => is_rtl() ? 'سارة أحمد' : 'Sara Ahmed',
+			'course_title' => __( 'Course title', 'yalla-lms' ),
+			'date'         => wp_date( 'j F Y' ),
+			'grade'        => '92%',
+			'code'         => 'YL-2026-00042',
+			'instructor'   => __( 'Instructor name', 'yalla-lms' ),
+			'signature'    => trim( (string) $settings->get( 'certificate.signer_a', '' ) ) ? trim( (string) $settings->get( 'certificate.signer_a', '' ) ) : get_bloginfo( 'name' ),
+			'qr'           => Certificates::url( 'YL-2026-00042' ),
+			'site_name'    => get_bloginfo( 'name' ),
+		),
+		'icons'     => array_map(
+			function ( $n ) {
+				return UI::icon( $n, 16 );
+			},
+			array_combine(
+				array( 'type', 'image', 'line', 'rect', 'ellipse', 'qr', 'signature', 'trash', 'copy', 'plus', 'up', 'down', 'check', 'star' ),
+				array( 'type', 'image', 'horizontal-rule', 'rectangle', 'circle', 'qr-code', 'pencil', 'trash-2', 'copy', 'plus', 'arrow-up', 'arrow-down', 'check', 'star' )
+			)
+		),
+	);
+	?>
+<div id="yl-cert-builder" class="ycbx" aria-busy="true"></div>
+	<?php
+	wp_add_inline_script( 'yalla-cert-builder', 'window.yallaCertBuilder = ' . wp_json_encode( $yl_boot, JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
+	return;
+endif;
 if ( 'templates' === $cert_tab ) :
 	$use  = CA::template_use();
 	$site = get_bloginfo( 'name' );
@@ -133,8 +181,8 @@ $res = CA::find( $search, $scope, $paged, Yalla_Admin::per_page() );
 	<tr>
 	<td><code class="yl-code"><?php echo esc_html( $c['code'] ); ?></code></td>
 	<td><span class="yl-person sm"><span class="t"><b><?php echo esc_html( $c['name'] ); ?></b><span><?php echo esc_html( $stu ? $stu->user_email : __( 'Account deleted', 'yalla-lms' ) ); ?></span></span></span></td>
-	<td class="yl-wrap"><?php echo esc_html( get_the_title( (int) $c['course_id'] ) ); ?></td>
-	<td><span class="yl-tag"><?php echo esc_html( CA::TEMPLATES[ $c['template'] ] ?? $c['template'] ); ?></span></td>
+	<td class="yl-wrap"><?php echo esc_html( get_the_title( (int) $c['course_id'] ) ); ?><?php echo Certificates::is_exam( $c ) ? ' <span class="yl-tag">' . esc_html__( 'Exam', 'yalla-lms' ) . '</span>' : ''; ?></td>
+	<td><span class="yl-tag"><?php echo esc_html( CA::templates()[ $c['template'] ] ?? $c['template'] ); ?></span></td>
 	<td><?php echo esc_html( wp_date( 'j M Y', strtotime( $c['issued_at'] . ' UTC' ) ) ); ?></td>
 	<td class="yl-actions">
 		<div class="yl-row-acts">

@@ -35,16 +35,27 @@ $yalla_has_video = class_exists( '\YallaLMS\Courses\Video' ) && \YallaLMS\Course
 					<?php elseif ( $yalla_c['free'] ) : ?>
 					<span class="yl-tag is-brand"><?php esc_html_e( 'Free course', 'yalla' ); ?></span>
 					<?php endif; ?>
-					<span class="yl-chip is-panel"><?php echo esc_html( implode( ' · ', array_filter( array( $yalla_c['cat'], $yalla_f( 'level' ) ? $yalla_c['level'] : '' ) ) ) ); ?></span>
+					<span class="yl-chip is-panel"><?php echo wp_kses( yalla_theme_bidi_join( array_filter( array( $yalla_c['cat'], $yalla_f( 'level' ) ? $yalla_c['level'] : '' ) ) ), array( 'bdi' => array() ) ); ?></span>
 				<?php endif; ?>
 			</p>
-			<h1 class="yl-h1 yl-chero-t"><?php the_title(); ?></h1>
+			<h1 class="yl-h1 yl-chero-t"<?php yalla_theme_e_lang_attr( get_the_title() ); ?>><?php the_title(); ?></h1>
 			<?php if ( has_excerpt() ) : ?>
-			<p class="yl-lead"><?php echo esc_html( get_the_excerpt() ); ?></p>
+			<p class="yl-lead"<?php yalla_theme_e_lang_attr( get_the_excerpt() ); ?>><?php echo esc_html( get_the_excerpt() ); ?></p>
+			<?php endif; ?>
+			<?php
+			// Yalla LMS › Design › Page Features › Author: "Created by …", apart from the instructors.
+			$yalla_au = (int) get_post_field( 'post_author', $yalla_cid );
+			if ( $yalla_f( 'author' ) && $yalla_au && get_userdata( $yalla_au ) ) :
+				?>
+			<p class="yl-cauthor yl-mut"><?php echo wp_kses( sprintf( /* translators: %s: author name, linked */ __( 'Created by %s', 'yalla' ), '<a href="' . esc_url( yalla_theme_instructor_url( $yalla_au ) ) . '">' . esc_html( get_userdata( $yalla_au )->display_name ) . '</a>' ), array( 'a' => array( 'href' => array() ) ) ); ?></p>
 			<?php endif; ?>
 			<?php if ( $yalla_noir ) : ?>
 			<div class="yl-row yl-chero-btns">
+				<?php if ( $yalla_st['enrolled'] && class_exists( '\YallaLMS\Courses\Learning' ) ) : // Enrolled: straight to the next lesson, as the card's button. ?>
+				<a class="yl-btn is-pri is-lg" href="<?php echo esc_url( \YallaLMS\Courses\Learning::resume_url( $yalla_st['uid'], $yalla_cid ) ); ?>"><?php echo ! empty( $yalla_st['row']['progress'] ) ? esc_html__( 'Continue learning', 'yalla' ) : esc_html__( 'Start learning', 'yalla' ); ?></a>
+				<?php else : ?>
 				<a class="yl-btn is-pri is-lg" href="#enrol"><?php echo esc_html( $yalla_st['enrolled'] ? __( 'Continue learning', 'yalla' ) : ( $yalla_c['free'] ? __( 'Enrol for free', 'yalla' ) : sprintf( /* translators: %s: price */ __( 'Enrol now — %s', 'yalla' ), $yalla_c['price_label'] ) ) ); ?></a>
+				<?php endif; ?>
 				<a class="yl-btn is-ghost is-lg" href="#curriculum"><?php yalla_theme_e_icon( 'list', 17 ); ?><?php esc_html_e( 'See the curriculum', 'yalla' ); ?></a>
 			</div>
 			<?php endif; ?>

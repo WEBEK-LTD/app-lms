@@ -44,6 +44,7 @@ $list    = Community::announcements( $ids, 50 );
 	<label class="yl-lab2" for="yl-an-b" style="margin-top:14px"><?php esc_html_e( 'Message', 'yalla-lms' ); ?></label>
 	<textarea id="yl-an-b" class="yl-field" name="body" rows="6"></textarea>
 	<label class="yl-check2"><input type="checkbox" name="notify" value="1" checked> <?php esc_html_e( 'Email it to the course’s students', 'yalla-lms' ); ?></label>
+	<label class="yl-check2"><input type="checkbox" name="promo" value="1"> <?php esc_html_e( 'Promotional (news or an offer): not sent to students who turned off news and offers', 'yalla-lms' ); ?></label>
 	<button class="yl-btn pri" type="submit" style="width:100%;margin-top:14px"><?php esc_html_e( 'Publish announcement', 'yalla-lms' ); ?></button>
 	<?php endif; ?>
 </form>

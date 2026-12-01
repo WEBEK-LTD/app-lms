@@ -74,7 +74,7 @@ class Yalla_Theme_Widget_Categories extends Yalla_Theme_Widget {
 		);
 		echo '<nav class="yl-catcards" aria-label="' . esc_attr__( 'Course categories', 'yalla' ) . '">';
 		foreach ( $terms as $t ) {
-			$img = (int) get_term_meta( $t->term_id, 'thumbnail_id', true );
+			$img = yalla_theme_term_image( (int) $t->term_id );
 			echo '<a class="yl-catcard yl-tile" href="' . esc_url( get_term_link( $t ) ) . '">';
 			echo $img ? '<span class="yl-media">' . wp_get_attachment_image( $img, 'yalla-card', false, array( 'alt' => '' ) ) . '</span>' : '<span class="yl-media yl-tone t' . (int) yalla_theme_tone( $t->term_id ) . '" aria-hidden="true"></span>';
 			/* translators: %d: courses */

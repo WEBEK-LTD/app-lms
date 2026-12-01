@@ -934,4 +934,53 @@ return array(
 		'about-2' => 'Gilded arches seen from below',
 		'about-3' => 'The edge of a modern building against the sky',
 	),
+	'name'        => 'Atelier',
+	'story'       => array(
+		'title'      => 'How the studio started',
+		'paragraphs' => array(
+			'The academy began as an evening class in a small design studio: eight people, one long table and a rule that every session ended with a drawing on the wall.',
+			'Today the lessons are online, but the rule holds. Every course ends with something you make, reviewed by a designer or architect who still does this work every week.',
+		),
+		'quote'      => 'Look carefully, draw honestly, and the design follows.',
+		'cite'       => 'Leen Haddad, interior designer',
+	),
+	'values'      => array(
+		'title' => 'What we believe',
+		'items' => array(
+			array( 'Look before you design', 'Every course starts by observing a real room or building.' ),
+			array( 'Practitioners teach', 'Our instructors design and build for a living.' ),
+			array( 'Drawings over words', 'A clear sketch settles more questions than a long meeting.' ),
+			array( 'Honest feedback', 'Specific notes on your work, written down and kind.' ),
+		),
+	),
+	'cta'         => array(
+		'title' => 'Your first room starts here.',
+		'text'  => 'Try a free lesson from any course, or ask us which one fits the project you have in mind.',
+		'btn1'  => 'Browse courses',
+		'btn2'  => 'Ask a question',
+	),
+	'faq'         => array(
+		array(
+			'title' => 'Courses',
+			'items' => array(
+				array( 'Do I need design experience?', 'No. The beginner courses start from observing and measuring a room, and tell you what you need before the first lesson.' ),
+				array( 'What do I need at home?', 'A tape measure, a pencil and squared paper for most courses. The photography course works with a phone camera.' ),
+				array( 'How long do I keep access?', 'As long as the course page says; most courses have lifetime access, including future updates.' ),
+			),
+		),
+		array(
+			'title' => 'Exams and certificates',
+			'items' => array(
+				array( 'Are the exams timed?', 'Some are. The course page shows the time limit and pass mark, and you can retake an exam.' ),
+				array( 'Can an employer check my certificate?', 'Yes. Every certificate has an ID and a public link that shows it is genuine.' ),
+			),
+		),
+		array(
+			'title' => 'Payments',
+			'items' => array(
+				array( 'Which payment methods can I use?', 'The methods shown at checkout: cards, wallets and others offered in your country.' ),
+				array( 'Can I try before I pay?', 'Yes. The first lesson of every course is free to watch.' ),
+			),
+		),
+	),
 );

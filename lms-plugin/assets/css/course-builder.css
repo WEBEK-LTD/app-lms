@@ -48,7 +48,7 @@
 /* Layout */
 .yb-body{flex:1;padding:26px 24px 80px}
 .yb-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;max-width:1360px;margin:0 auto;align-items:start}
-.yb-main,.yb-side{display:grid;gap:18px;min-width:0}
+.yb-main,.yb-side{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;min-width:0}
 .yb-side{position:sticky;top:96px}
 .yb-card{padding:26px;border-radius:22px;background:var(--tile);border:1px solid var(--line)}
 .yb-side .yb-card{padding:22px}
@@ -226,7 +226,7 @@ p.yb-mut{margin:-8px 0 16px;font-size:14px}
 @media (max-width:960px){
  .yb-grid,.yb-item-form{grid-template-columns:1fr}.yb-side{position:static}
  .yb-top{grid-template-columns:1fr auto;padding:12px 16px}.yb-steps{grid-column:1/-1;grid-row:2;justify-self:stretch}.yb-steps button{flex:1;justify-content:center}
- .yb-set{grid-template-columns:1fr}.yb-set-nav{grid-auto-flow:column;overflow:auto;border-inline-end:0;border-bottom:1px solid var(--line)}
+ .yb-set{grid-template-columns:minmax(0,1fr)}.yb-set-nav{grid-auto-flow:column;overflow:auto;border-inline-end:0;border-bottom:1px solid var(--line)}
  .yb-body{padding:18px 16px 70px}.yb-card{padding:20px}.yb-two{grid-template-columns:1fr}
  .yb-r .ghost{display:none}
 }

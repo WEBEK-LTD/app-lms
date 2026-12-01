@@ -46,7 +46,10 @@ $host = wp_parse_url( home_url(), PHP_URL_HOST );
 	</form>
 	<p class="yl-mut" style="font-size:13px;margin:10px 0 0"><?php esc_html_e( 'Find the code in your Yallapp dashboard under License. Your app’s licence key works too.', 'yalla-lms' ); ?></p>
 		<?php
-		/** Connecting with a Yallapp account (claim flow) — off until Yallapp ships it. */
+		/**
+		 * Connecting with a Yallapp account (the claim flow). Off until Yallapp's
+		 * connect page and POST /licenses/claim are live; return true to show it.
+		 */
 		if ( apply_filters( 'yalla_lms_show_connect', false ) ) :
 			?>
 	<div class="yl-or"><?php esc_html_e( 'or', 'yalla-lms' ); ?></div>

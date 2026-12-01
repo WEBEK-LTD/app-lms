@@ -8,10 +8,29 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * Keeps a number and its unit on one line: the space after a digit or a %d or %s placeholder
+ * in the theme's translated strings becomes a no-break space.
+ *
+ * @param string $text Translated text.
+ * @return string
+ */
+function yalla_theme_keep_units( $text ) {
+	if ( ! is_string( $text ) || false === strpos( $text, ' ' ) ) {
+		return $text;
+	}
+	$out = preg_replace( '/(?<=\d|%d|\$d|%s|\$s) (?=\p{L})/u', "\xC2\xA0", $text );
+	return is_string( $out ) ? $out : $text;
+}
+
+/**
  * Registers theme features.
  */
 function yalla_theme_setup() {
 	load_theme_textdomain( 'yalla', YALLA_THEME_DIR . 'languages' );
+	// A number and its unit never break across lines ("%d min read", "6 weeks").
+	foreach ( array( 'gettext_yalla', 'ngettext_yalla', 'gettext_with_context_yalla', 'ngettext_with_context_yalla' ) as $yalla_hook ) {
+		add_filter( $yalla_hook, 'yalla_theme_keep_units', 20 );
+	}
 
 	add_theme_support( 'automatic-feed-links' );
 	add_theme_support( 'title-tag' );
@@ -80,13 +99,36 @@ function yalla_theme_is_plugin_screen() {
 function yalla_theme_watch_template( $template ) {
 	if ( defined( 'YALLA_LMS_DIR' ) && is_string( $template ) && 0 === strpos( wp_normalize_path( $template ), wp_normalize_path( YALLA_LMS_DIR . 'templates/' ) ) ) {
 		$rel = substr( wp_normalize_path( $template ), strlen( wp_normalize_path( YALLA_LMS_DIR . 'templates/' ) ) );
-		if ( 'course/single.php' !== $rel ) {
+		if ( ! yalla_theme_plugin_page_in_theme( $rel ) ) {
 			$GLOBALS['yalla_theme_plugin_screen'] = true;
 		}
 	}
 	return $template;
 }
 add_filter( 'template_include', 'yalla_theme_watch_template', 9999 );
+
+/**
+ * Plugin templates drawn inside the theme's header and footer, which need the
+ * theme's styles: the course page, public profiles, and the learning page or
+ * dashboard when Yalla LMS › Design puts them inside the site's header
+ * (Learning Mode › Classic, or Header & Footer).
+ *
+ * @param string $rel Template path inside the plugin's templates/ folder.
+ * @return bool
+ */
+function yalla_theme_plugin_page_in_theme( $rel ) {
+	if ( 'course/single.php' === $rel || 0 === strpos( $rel, 'profile/' ) ) {
+		return true;
+	}
+	$areas = array(
+		'learn/page.php'     => 'learning_area',
+		'dashboard/page.php' => 'dashboard',
+	);
+	if ( isset( $areas[ $rel ] ) && method_exists( '\\YallaLMS\\Core\\Design', 'site_part' ) ) {
+		return \YallaLMS\Core\Design::site_part( $areas[ $rel ], 'header' );
+	}
+	return false;
+}
 
 /**
  * Body classes for the style and layout.
@@ -103,6 +145,12 @@ function yalla_theme_body_class( $classes ) {
 	if ( get_theme_mod( 'yalla_sticky', true ) ) {
 		$classes[] = 'yl-sticky';
 	}
+	// Header style: floating, solid, or over the home hero (solid elsewhere and once the page scrolls).
+	$header = yalla_theme_header_style();
+	if ( 'overlay' === $header && ! ( is_front_page() && ! yalla_theme_home_uses_content() && in_array( 'hero', yalla_theme_home_sections(), true ) ) ) {
+		$header = 'solid';
+	}
+	$classes[] = 'yl-hdr-' . $header;
 	return $classes;
 }
 add_filter( 'body_class', 'yalla_theme_body_class' );
@@ -138,7 +186,8 @@ function yalla_theme_pingback() {
 add_action( 'wp_head', 'yalla_theme_pingback' );
 
 /**
- * Block patterns for the About, FAQ and legal pages.
+ * Block patterns for the About, FAQ and legal pages, a page introduction and
+ * an image with text (Page builders › Gutenberg; see inc/builders.php).
  */
 function yalla_theme_patterns() {
 	if ( ! function_exists( 'register_block_pattern' ) ) {
@@ -146,7 +195,7 @@ function yalla_theme_patterns() {
 	}
 	register_block_pattern_category( 'yalla', array( 'label' => __( 'Yalla', 'yalla' ) ) );
 	$dir = YALLA_THEME_DIR . 'inc/patterns/';
-	foreach ( array( 'story', 'values', 'faq', 'cta' ) as $p ) {
+	foreach ( array( 'intro', 'feature', 'story', 'values', 'faq', 'cta' ) as $p ) {
 		$file = $dir . $p . '.php';
 		if ( is_readable( $file ) ) {
 			$pattern = require $file;

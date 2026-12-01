@@ -58,7 +58,8 @@ final class Learning {
 			return new WP_Error( $user_id ? 'not_enrolled' : 'sign_in', $user_id ? __( 'Enrol in the course to open this lesson.', 'yalla-lms' ) : __( 'Sign in and enrol to open this lesson.', 'yalla-lms' ) );
 		}
 		if ( $preview && ! Enrolments::can_learn( $user_id, $course_id ) ) {
-			return true;
+			// Settings › Login › Who Must Sign In: previews need an account unless it is "Nobody".
+			return $user_id || \YallaLMS\Auth\Login_Page::guest_can_preview() ? true : new WP_Error( 'sign_in', __( 'Sign in to watch this preview.', 'yalla-lms' ) );
 		}
 		return Enrolments::unlocked( $user_id, $course_id, $type, $id );
 	}
@@ -149,11 +150,12 @@ final class Learning {
 		if ( ! $courses ) {
 			return $allowed;
 		}
-		if ( get_post_meta( $attachment_id, '_yl_preview_file', true ) ) {
+		if ( get_post_meta( $attachment_id, '_yl_preview_file', true ) && ( $user->ID || \YallaLMS\Auth\Login_Page::guest_can_preview() ) ) {
 			return true;
 		}
 		foreach ( $courses as $c ) {
-			if ( Enrolments::can_learn( $user->ID, $c ) ) {
+			// The course team always reaches its files (the builder, previews), whatever Course Content Access says.
+			if ( Enrolments::can_learn( $user->ID, $c ) || user_can( $user->ID, 'edit_post', $c ) ) {
 				return true;
 			}
 		}
@@ -429,10 +431,13 @@ final class Learning {
 	public static function assets() {
 		\YallaLMS\Core\Design::enqueue_fonts();
 		wp_enqueue_style( 'yalla-learn', UI::asset( 'css/learn.css' ), array(), YALLA_LMS_VERSION );
+		// Learning modes, page header styles, public profiles, lesson comments and the brand logo.
+		wp_enqueue_style( 'yalla-layouts', UI::asset( 'css/layouts.css' ), array(), YALLA_LMS_VERSION ); // No dependency: the Yalla theme dequeues learn.css on its course page.
 		if ( ! has_action( 'wp_head', array( \YallaLMS\Core\Design::class, 'head' ) ) ) {
 			add_action( 'wp_head', array( \YallaLMS\Core\Design::class, 'head' ), 99 );
 		}
 		wp_enqueue_script( 'yalla-learn', UI::asset( 'js/learn.js' ), array(), YALLA_LMS_VERSION, true );
+		wp_enqueue_script( 'yalla-layouts', UI::asset( 'js/layouts.js' ), array( 'yalla-learn' ), YALLA_LMS_VERSION, true );
 		wp_localize_script(
 			'yalla-learn',
 			'yallaLearn',

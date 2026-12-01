@@ -17,8 +17,12 @@ use YallaLMS\Core\Design;
 
 defined( 'ABSPATH' ) || exit;
 
+// [yalla_courses] (Settings › Advanced › Course Archive Page) draws the list inside a page: no page frame or title then.
+$yl_embed = ! empty( $GLOBALS['yalla_lms_course_list_embedded'] );
 Learning::assets();
-Learning::page_open();
+if ( ! $yl_embed ) {
+	Learning::page_open();
+}
 
 global $wp_query;
 $yl_f     = Catalog::request();
@@ -29,7 +33,6 @@ $yl_cols  = max( 1, min( 4, $yl_cols ? $yl_cols : 3 ) );
 $yl_term  = is_tax() ? get_queried_object() : null;
 $yl_base  = $yl_term ? get_term_link( $yl_term ) : get_post_type_archive_link( Post_Types::COURSE );
 $yl_title = $yl_term ? $yl_term->name : __( 'Courses', 'yalla-lms' );
-$yl_cur   = function_exists( 'get_woocommerce_currency_symbol' ) ? html_entity_decode( get_woocommerce_currency_symbol() ) : (string) apply_filters( 'yalla_lms_currency_symbol', '$' );
 $yl_lv    = Catalog::levels();
 $yl_terms = function ( $tax ) {
 	$t = get_terms(
@@ -42,8 +45,9 @@ $yl_terms = function ( $tax ) {
 };
 $yl_any   = '' !== $yl_f['q'] || $yl_f['cat'] || $yl_f['tag'] || $yl_f['level'] || $yl_f['price'];
 ?>
-<div class="yl-course yl-catalog">
+<div class="yl-course yl-catalog <?php echo esc_attr( $yl_embed ? 'yl-cat-embed' : 'yl-hs-' . Design::header_style() ); ?>">
 <div class="yl-cwrap">
+	<?php if ( ! $yl_embed ) : ?>
 	<header class="yl-cat-hd">
 		<h1><?php echo esc_html( $yl_title ); ?></h1>
 		<?php if ( $yl_term && $yl_term->description ) : ?>
@@ -51,9 +55,11 @@ $yl_any   = '' !== $yl_f['q'] || $yl_f['cat'] || $yl_f['tag'] || $yl_f['level'] 
 		<?php endif; ?>
 		<p class="yl-cmut"><?php echo esc_html( sprintf( /* translators: %s: number of courses */ _n( '%s course', '%s courses', (int) $wp_query->found_posts, 'yalla-lms' ), number_format_i18n( (int) $wp_query->found_posts ) ) ); ?></p>
 	</header>
+	<?php endif; ?>
 
 	<?php if ( $yl_on || $yl_sort ) : ?>
 	<form class="yl-cat-filters" method="get" action="<?php echo esc_url( is_wp_error( $yl_base ) ? home_url( '/' ) : $yl_base ); ?>" role="search">
+		<?php echo UI::query_fields( is_wp_error( $yl_base ) ? '' : $yl_base, array( 'yl_q', 'yl_cat', 'yl_tag', 'yl_level', 'yl_price', 'yl_sort', 'paged' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 		<?php if ( in_array( 'q', $yl_on, true ) ) : ?>
 		<label class="yl-cat-q"><span class="screen-reader-text"><?php esc_html_e( 'Search courses', 'yalla-lms' ); ?></span><?php UI::e_icon( 'search', 16 ); ?><input type="search" name="yl_q" value="<?php echo esc_attr( $yl_f['q'] ); ?>" placeholder="<?php esc_attr_e( 'Search courses', 'yalla-lms' ); ?>"></label>
 		<?php endif; ?>
@@ -141,7 +147,7 @@ $yl_any   = '' !== $yl_f['q'] || $yl_f['cat'] || $yl_f['tag'] || $yl_f['level'] 
 					if ( Course::is_free( $yl_id ) ) {
 						esc_html_e( 'Free', 'yalla-lms' );
 					} else {
-						echo esc_html( $yl_cur . number_format_i18n( Course::price( $yl_id ), 2 ) );
+						echo esc_html( \YallaLMS\Payments\Currency::format( Course::price( $yl_id ) ) );
 					}
 					?>
 					</b>
@@ -173,4 +179,6 @@ $yl_any   = '' !== $yl_f['q'] || $yl_f['cat'] || $yl_f['tag'] || $yl_f['level'] 
 </div>
 </div>
 <?php
-Learning::page_close();
+if ( ! $yl_embed ) {
+	Learning::page_close();
+}

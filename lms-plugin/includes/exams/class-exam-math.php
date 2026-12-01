@@ -85,6 +85,61 @@ final class Exam_Math {
 	}
 
 	/**
+	 * Only the score-range or keyword message ('' when none applies).
+	 *
+	 * @param float  $percent   Score.
+	 * @param array  $intervals [ { min, max, message, keyword? } ].
+	 * @param string $top       Top keyword.
+	 * @return string
+	 */
+	public static function interval_message( $percent, array $intervals, $top = '' ) {
+		return self::message( $percent, true, '', '', $intervals, $top );
+	}
+
+	/**
+	 * Has an unfinished attempt been idle too long?
+	 *
+	 * @param int $last  Last activity (timestamp).
+	 * @param int $now   Now.
+	 * @param int $hours Hours allowed.
+	 * @return bool
+	 */
+	public static function idle( $last, $now, $hours ) {
+		return $last > 0 && $hours > 0 && $now - $last > $hours * 3600;
+	}
+
+	/**
+	 * Result page blocks in the saved order: known rows only, missing ones appended.
+	 *
+	 * @param mixed    $saved Saved order.
+	 * @param string[] $all   Every block, in the default order.
+	 * @return string[]
+	 */
+	public static function block_order( $saved, array $all ) {
+		$out = array();
+		foreach ( is_array( $saved ) ? $saved : array() as $b ) {
+			if ( is_string( $b ) && in_array( $b, $all, true ) && ! in_array( $b, $out, true ) ) {
+				$out[] = $b;
+			}
+		}
+		return array_merge( $out, array_values( array_diff( $all, $out ) ) );
+	}
+
+	/**
+	 * Spreadsheet column letters: 0 => A, 25 => Z, 26 => AA.
+	 *
+	 * @param int $i Zero-based column.
+	 * @return string
+	 */
+	public static function column_name( $i ) {
+		$s = '';
+		for ( $i = (int) $i + 1; $i > 0; $i = intdiv( $i - 1, 26 ) ) {
+			$s = chr( 65 + ( $i - 1 ) % 26 ) . $s;
+		}
+		return $s;
+	}
+
+	/**
 	 * Replaces {variables} in a message. Unknown ones stay as they are.
 	 *
 	 * @param string               $text Message.

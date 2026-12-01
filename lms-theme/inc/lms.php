@@ -75,6 +75,29 @@ function yalla_theme_clock( $seconds ) {
 }
 
 /**
+ * Loads a row of course cards' posts, meta, cover images and store products
+ * in a few queries, before the cards read them one by one.
+ *
+ * @param int[] $ids Courses.
+ */
+function yalla_theme_prime_courses( array $ids ) {
+	$ids = array_filter( array_map( 'intval', $ids ) );
+	if ( ! $ids ) {
+		return;
+	}
+	_prime_post_caches( $ids, true, true );
+	$more = array();
+	foreach ( $ids as $id ) {
+		$more[] = (int) get_post_meta( $id, '_thumbnail_id', true );
+		$more[] = (int) get_post_meta( $id, '_yl_wc_product', true );
+	}
+	$more = array_filter( $more );
+	if ( $more ) {
+		_prime_post_caches( array_unique( $more ), false, true );
+	}
+}
+
+/**
  * Everything a course card shows.
  *
  * @param int $id Course.
@@ -379,6 +402,13 @@ function yalla_theme_instructor_role( $user_id ) {
  * @return string
  */
 function yalla_theme_instructor_url( $user_id ) {
+	// Yalla LMS's public instructor page (Settings › Design › Instructor Public Profile Layout), when it is on.
+	if ( class_exists( '\\YallaLMS\\Courses\\Profiles' ) ) {
+		$url = \YallaLMS\Courses\Profiles::instructor_url( $user_id );
+		if ( $url ) {
+			return $url;
+		}
+	}
 	return get_author_posts_url( $user_id );
 }
 
@@ -727,4 +757,20 @@ function yalla_theme_course_state( $cid ) {
 			return (bool) yalla_theme_lms_setting( 'design.page_features_' . $key, true );
 		},
 	);
+}
+
+/**
+ * The Yalla LMS notification bell (unread count and the latest notifications) in the
+ * header, for signed-in people, while the plugin is active and on-site notifications
+ * are on (Yalla Admin › Settings › Notifications).
+ */
+function yalla_theme_notification_bell() {
+	if ( ! class_exists( '\\YallaLMS\\Notifications\\Bell' ) || ! is_user_logged_in() ) {
+		return;
+	}
+	$html = \YallaLMS\Notifications\Bell::html( 'yl-act is-icon yl-act-bell', 19 );
+	if ( '' === $html ) {
+		return;
+	}
+	echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by the plugin.
 }

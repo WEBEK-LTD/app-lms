@@ -86,7 +86,7 @@ $yalla_u   = sanitize_key( $yalla_a['uid'] );
 			<p class="yl-on-mut"><?php echo esc_html( $yalla_p['excerpt'] ); ?></p>
 			<?php endif; ?>
 			<dl class="yl-mini">
-				<div><dt><?php esc_html_e( 'Courses', 'yalla' ); ?></dt><dd><?php echo esc_html( implode( ' · ', array_filter( array( sprintf( /* translators: %d: courses */ _n( '%d course', '%d courses', count( $yalla_p['courses'] ), 'yalla' ), count( $yalla_p['courses'] ) ), $yalla_p['runtime'] ? yalla_theme_runtime( $yalla_p['runtime'] ) : '' ) ) ) ); ?></dd></div>
+				<div><dt><?php esc_html_e( 'Courses', 'yalla' ); ?></dt><dd><?php echo wp_kses( yalla_theme_bidi_join( array_filter( array( sprintf( /* translators: %d: courses */ _n( '%d course', '%d courses', count( $yalla_p['courses'] ), 'yalla' ), count( $yalla_p['courses'] ) ), $yalla_p['runtime'] ? yalla_theme_runtime( $yalla_p['runtime'] ) : '' ) ) ), array( 'bdi' => array() ) ); ?></dd></div>
 				<?php foreach ( array_slice( $yalla_p['facts'], 0, 3 ) as $yalla_f ) : ?>
 				<div><dt><?php echo esc_html( $yalla_f[0] ); ?></dt><dd><?php echo esc_html( $yalla_f[1] ); ?></dd></div>
 				<?php endforeach; ?>
@@ -103,7 +103,7 @@ $yalla_u   = sanitize_key( $yalla_a['uid'] );
 			<div class="yl-row yl-between"><b><?php esc_html_e( 'Courses in this path', 'yalla' ); ?></b><span class="yl-mut yl-sm"><?php echo esc_html( sprintf( /* translators: %d: courses */ _n( '%d course', '%d courses', count( $yalla_p['courses'] ), 'yalla' ), count( $yalla_p['courses'] ) ) ); ?></span></div>
 			<ol>
 				<?php foreach ( $yalla_p['courses'] as $yalla_n => $yalla_c ) : ?>
-				<li><a href="<?php echo esc_url( $yalla_c['url'] ); ?>"><span class="yl-num"><?php echo esc_html( sprintf( '%02d', $yalla_n + 1 ) ); ?></span><span class="yl-grow"><b><?php echo esc_html( $yalla_c['title'] ); ?></b><span><?php echo esc_html( implode( ' · ', array_filter( array( $yalla_c['price_label'], $yalla_c['lessons'] ? sprintf( /* translators: %d: lessons */ _n( '%d lesson', '%d lessons', $yalla_c['lessons'], 'yalla' ), $yalla_c['lessons'] ) : '' ) ) ) ); ?></span></span><?php yalla_theme_e_icon( 'chevron-right', 16, 'yl-flip yl-mut' ); ?></a></li>
+				<li><a href="<?php echo esc_url( $yalla_c['url'] ); ?>"><span class="yl-num"><?php echo esc_html( sprintf( '%02d', $yalla_n + 1 ) ); ?></span><span class="yl-grow"><b><?php echo esc_html( $yalla_c['title'] ); ?></b><span><?php echo wp_kses( yalla_theme_bidi_join( array_filter( array( $yalla_c['price_label'], $yalla_c['lessons'] ? sprintf( /* translators: %d: lessons */ _n( '%d lesson', '%d lessons', $yalla_c['lessons'], 'yalla' ), $yalla_c['lessons'] ) : '' ) ) ), array( 'bdi' => array() ) ); ?></span></span><?php yalla_theme_e_icon( 'chevron-right', 16, 'yl-flip yl-mut' ); ?></a></li>
 				<?php endforeach; ?>
 				<?php if ( ! empty( $yalla_p['final'] ) ) : ?>
 				<li><a href="<?php echo esc_url( $yalla_p['url'] ); ?>"><span class="yl-num"><?php yalla_theme_e_icon( 'award', 15 ); ?></span><span class="yl-grow"><b><?php esc_html_e( 'Final exam and certificate', 'yalla' ); ?></b><span><?php esc_html_e( 'Included · verified certificate', 'yalla' ); ?></span></span><?php yalla_theme_e_icon( 'chevron-right', 16, 'yl-flip yl-mut' ); ?></a></li>

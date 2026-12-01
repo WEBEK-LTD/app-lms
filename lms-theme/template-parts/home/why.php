@@ -65,7 +65,7 @@ $yalla_tile = function ( $i ) use ( $yalla_items ) {
 			if ( $yalla_img ) {
 				echo '<div class="yl-media">' . wp_get_attachment_image( $yalla_img, 'yalla-wide', false, array( 'alt' => '' ) ) . '</div>';
 			} else {
-				echo '<div class="yl-media yl-tone t2" aria-hidden="true"></div>';
+				echo yalla_theme_tone_art( 't2' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
 			}
 			?>
 			<?php if ( $yalla_a['note_title'] || $yalla_a['note_text'] ) : ?>

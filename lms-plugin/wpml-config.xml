@@ -1,0 +1,22 @@
+<wpml-config>
+	<custom-types>
+		<custom-type translate="1">yl_course</custom-type>
+		<custom-type translate="1">yl_lesson</custom-type>
+		<custom-type translate="1">yl_assignment</custom-type>
+		<custom-type translate="1">yl_exam</custom-type>
+		<custom-type translate="1">yl_live</custom-type>
+		<custom-type translate="1">yl_announcement</custom-type>
+	</custom-types>
+	<taxonomies>
+		<taxonomy translate="1">yl_course_category</taxonomy>
+		<taxonomy translate="1">yl_course_tag</taxonomy>
+	</taxonomies>
+	<custom-fields>
+		<custom-field action="copy">_yl_course_id</custom-field>
+		<custom-field action="copy">_yl_price</custom-field>
+		<custom-field action="copy">_yl_live_start</custom-field>
+		<custom-field action="copy">_yl_live</custom-field>
+		<custom-field action="copy">_yl_exam</custom-field>
+		<custom-field action="copy">_yl_exam_items</custom-field>
+	</custom-fields>
+</wpml-config>

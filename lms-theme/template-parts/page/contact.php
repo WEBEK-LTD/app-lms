@@ -65,7 +65,7 @@ $yalla_side = $yalla_a['side'] && ( $yalla_addr || $yalla_hours );
 			<?php if ( $yalla_a['form_eyebrow'] ) : ?>
 			<p class="yl-eb"><?php echo esc_html( $yalla_a['form_eyebrow'] ); ?></p>
 			<?php endif; ?>
-			<h2 class="yl-h2"><?php echo yalla_theme_accent( $yalla_a['form_title'], 'yl-g' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by yalla_theme_accent(). ?></h2>
+			<h2 class="yl-h2"<?php yalla_theme_e_lang_attr( $yalla_a['form_title'] ); ?>><?php echo yalla_theme_accent( $yalla_a['form_title'], 'yl-g' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by yalla_theme_accent(). ?></h2>
 			<div class="yl-prose yl-entry">
 				<?php
 				$yalla_text = (string) $yalla_a['content'];

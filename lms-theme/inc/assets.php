@@ -39,6 +39,7 @@ function yalla_theme_assets() {
 	}
 	wp_enqueue_style( 'yalla-theme', YALLA_THEME_URI . 'assets/css/theme.css', array(), YALLA_THEME_VERSION );
 	wp_add_inline_style( 'yalla-theme', yalla_theme_tokens_css() );
+	wp_enqueue_style( 'yalla-theme-features', YALLA_THEME_URI . 'assets/css/features.css', array( 'yalla-theme' ), YALLA_THEME_VERSION );
 
 	if ( class_exists( 'WooCommerce' ) && yalla_theme_woo_templates() ) {
 		wp_enqueue_style( 'yalla-theme-shop', YALLA_THEME_URI . 'assets/css/shop.css', array( 'yalla-theme' ), YALLA_THEME_VERSION );

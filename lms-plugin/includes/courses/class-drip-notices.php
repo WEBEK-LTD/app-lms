@@ -121,7 +121,10 @@ final class Drip_Notices {
 					continue;
 				}
 				update_user_meta( $uid, self::SENT . (int) $cid, array_values( array_unique( array_merge( $sent, wp_list_pluck( $new, 'key' ) ) ) ) );
+				// In the student's own language (their profile language, else the site's).
+				\YallaLMS\Core\Notifier::learner_locale( array( $uid ), 0 );
 				$sent_count += self::notify( $uid, (int) $cid, $new, $channels ) ? 1 : 0;
+				\YallaLMS\Core\Notifier::restore_locale();
 			}
 		}
 		return $sent_count;
@@ -150,7 +153,37 @@ final class Drip_Notices {
 		$muted = function ( $ch ) use ( $user_id ) {
 			return class_exists( '\YallaLMS\Auth\Account' ) && \YallaLMS\Auth\Account::muted( $user_id, $ch );
 		};
-		if ( in_array( 'WhatsApp', $channels, true ) && $set->enabled( 'notifications.whatsapp_notifications_waabek' ) && yalla_lms()->waabek() && ! $muted( 'whatsapp' ) ) {
+		// On-site (and browser push) and the app: in addition to WhatsApp or email.
+		$note = array(
+			/* translators: %s: course */
+			'title'     => 1 === count( $items ) ? sprintf( __( '“%1$s” is open now', 'yalla-lms' ), $first['title'] ) : sprintf( __( 'New lessons are open in “%s”', 'yalla-lms' ), $course ),
+			'body'      => 1 === count( $items ) ? $course : $titles,
+			'url'       => $first['url'],
+			'icon'      => 'calendar-days',
+			'course_id' => (int) $course_id,
+			'item_id'   => (int) $first['id'],
+		);
+		if ( in_array( 'On-site', $channels, true ) || in_array( 'Push (app)', $channels, true ) ) {
+			$done = (bool) \YallaLMS\Notifications\Center::send(
+				$user_id,
+				'drip',
+				$note,
+				array(
+					'onsite' => in_array( 'On-site', $channels, true ),
+					'app'    => in_array( 'Push (app)', $channels, true ),
+				)
+			) || $done;
+		}
+		/**
+		 * Fires when lessons of a course open for a student (content drip).
+		 *
+		 * @param int   $item_id   First item that opened.
+		 * @param int   $course_id Course.
+		 * @param int   $user_id   Student.
+		 * @param array $items     Every item that opened.
+		 */
+		do_action( 'yalla_lms_content_unlocked', (int) $first['id'], (int) $course_id, (int) $user_id, $items );
+		if ( in_array( 'WhatsApp', $channels, true ) && $set->enabled( 'notifications.whatsapp_notifications_waabek' ) && $set->get( 'notifications.send_on_whatsapp_content_unlocked', true ) && yalla_lms()->waabek() && ! $muted( 'whatsapp' ) ) {
 			$phone = preg_replace( '/\D/', '', (string) get_user_meta( $user_id, \YallaLMS\Auth\Phone::META, true ) );
 			if ( '' !== $phone ) {
 				$done = ! is_wp_error( yalla_lms()->waabek()->send_message( '+' . $phone, $text ) ) || $done;

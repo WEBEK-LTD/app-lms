@@ -69,6 +69,11 @@ final class License_Client {
 		return rest_ensure_response( array( 'queued' => true ) );
 	}
 
+	/** The Yallapp website (dashboard, connect page): the platform URL without its /api/v1 path. */
+	public static function site_url() {
+		return trailingslashit( (string) preg_replace( '#/api/v\d+$#', '', self::base_url() ) );
+	}
+
 	public static function base_url() {
 		$url = defined( 'YALLA_LMS_PLATFORM_URL' ) ? (string) YALLA_LMS_PLATFORM_URL : self::DEFAULT_URL;
 		return untrailingslashit( $url );
@@ -142,8 +147,22 @@ final class License_Client {
 		return in_array( $this->state(), array( 'active', 'grace' ), true );
 	}
 
+	/**
+	 * Whether a licence status includes a feature. Yallapp's /licenses/check
+	 * answers status and source (plan or add-on) but no `features` list yet:
+	 * with no list, everything is included while the licence is active.
+	 *
+	 * @param array  $status  Stored status (status()).
+	 * @param string $feature Feature name (docs/YALLAPP-INTEGRATION.md).
+	 * @return bool
+	 */
+	public static function feature_in( array $status, $feature ) {
+		$list = isset( $status['features'] ) ? array_filter( (array) $status['features'] ) : array();
+		return ! $list || in_array( $feature, $list, true );
+	}
+
 	public function has_feature( $feature ) {
-		return self::dev_override() || ( $this->is_active() && in_array( $feature, (array) $this->status()['features'], true ) );
+		return self::dev_override() || ( $this->is_active() && self::feature_in( $this->status(), $feature ) );
 	}
 
 	public function activate( $key ) {
@@ -206,7 +225,7 @@ final class License_Client {
 				'return' => rawurlencode( $return_url ),
 				'state'  => $state,
 			),
-			'https://yallapp.com.tr/connect/yalla-lms'
+			self::site_url() . 'connect/yalla-lms'
 		);
 	}
 
