@@ -270,6 +270,36 @@ void main() {
       expect(overridden.embedHeightFor(rules), EmbedHeightMode.asSet);
     });
 
+    test('a lesson with the optional protection block parses as before', () {
+      // Yalla LMS 1.2.0's adapter adds `protection` (docs/api/openapi.yaml,
+      // LessonProtection); the app doesn't use it yet and must tolerate it.
+      final json = textLessonJson()
+        ..['protection'] = {
+          'watermark': {
+            'enabled': true,
+            'text': 'student@example.com',
+            'style': 'moving_tiled',
+            'opacity': 0.18,
+            'move_every_seconds': 8,
+            'size': 'medium',
+          },
+          'block_screenshots': true,
+          'block_screen_recording': true,
+          'allow_downloads': false,
+          'later_field': 'ignored',
+        };
+      final l = Lesson.fromJson(json);
+      final plain = Lesson.fromJson(textLessonJson());
+      expect(l.id, plain.id);
+      expect(l.renderMode, plain.renderMode);
+      expect(l.embeds, hasLength(plain.embeds.length));
+      expect(l.nextId, plain.nextId);
+      expect(
+        Lesson.fromJson(textLessonJson()..['protection'] = null).id,
+        plain.id,
+      );
+    });
+
     test('video lesson and signed URL expiry', () {
       final l = Lesson.fromJson(
         videoLessonJson(expiresAt: '2026-10-12T10:00:00Z'),

@@ -48,6 +48,10 @@ final class Post_Types {
 		}
 		$course = self::COURSE === $post->post_type ? $post->ID : (int) get_post_meta( $post->ID, '_yl_course_id', true );
 		if ( $course && in_array( (int) $user_id, Course::instructors( $course ), true ) && user_can( $user_id, 'teach_yalla_lms' ) ) {
+			// Co-instructors edit the course and its items; only its author (or an admin) may trash the course itself.
+			if ( 'delete_post' === $cap && self::COURSE === $post->post_type ) {
+				return array( 'do_not_allow' );
+			}
 			return 'delete_post' === $cap ? array( 'delete_yl_courses' ) : array( 'edit_yl_courses' );
 		}
 		return $caps;
@@ -70,7 +74,35 @@ final class Post_Types {
 	}
 
 	public static function course_base() {
-		return (string) apply_filters( 'yalla_lms_course_base', 'courses' );
+		return (string) apply_filters( 'yalla_lms_course_base', self::slug_setting( 'advanced.course_permalink', 'courses' ) );
+	}
+
+	/**
+	 * The word before an item's name in its address (Settings › Advanced › Base Permalink).
+	 *
+	 * @param string $type lesson | assignment | exam.
+	 * @return string
+	 */
+	public static function segment( $type ) {
+		$keys = array(
+			'lesson'     => 'advanced.lesson_permalink',
+			'assignment' => 'advanced.assignment_permalink',
+			'exam'       => 'advanced.quiz_permalink',
+		);
+		$all  = array();
+		foreach ( $keys as $t => $k ) {
+			$all[ $t ] = self::slug_setting( $k, $t );
+		}
+		// Two item types can't share a word: both fall back to the defaults.
+		if ( count( array_unique( $all ) ) < count( $all ) ) {
+			return $type;
+		}
+		return isset( $all[ $type ] ) ? $all[ $type ] : $type;
+	}
+
+	private static function slug_setting( $key, $fallback ) {
+		$v = function_exists( 'yalla_lms' ) && yalla_lms()->settings() ? sanitize_title( (string) yalla_lms()->settings()->get( $key, $fallback ) ) : '';
+		return '' !== $v ? $v : $fallback;
 	}
 
 	public static function register_types() {
@@ -175,12 +207,22 @@ final class Post_Types {
 	public function item_rewrites() {
 		$base = self::course_base();
 		add_rewrite_tag( '%yl_item_course%', '([^/]+)' );
-		add_rewrite_rule( '^' . $base . '/([^/]+)/lesson/([^/]+)/?$', 'index.php?post_type=' . self::LESSON . '&name=$matches[2]&yl_item_course=$matches[1]', 'top' );
-		add_rewrite_rule( '^' . $base . '/([^/]+)/assignment/([^/]+)/?$', 'index.php?post_type=' . self::ASSIGNMENT . '&name=$matches[2]&yl_item_course=$matches[1]', 'top' );
+		add_rewrite_rule( '^' . $base . '/([^/]+)/' . self::segment( 'lesson' ) . '/([^/]+)/?$', 'index.php?post_type=' . self::LESSON . '&name=$matches[2]&yl_item_course=$matches[1]', 'top' );
+		add_rewrite_rule( '^' . $base . '/([^/]+)/' . self::segment( 'assignment' ) . '/([^/]+)/?$', 'index.php?post_type=' . self::ASSIGNMENT . '&name=$matches[2]&yl_item_course=$matches[1]', 'top' );
+	}
+
+	/**
+	 * Whether the site uses pretty links (Settings › Permalinks is not "Plain").
+	 * With Plain links, item URLs stay WordPress's own ?post_type=slug form.
+	 *
+	 * @return bool
+	 */
+	public static function pretty_links() {
+		return '' !== (string) get_option( 'permalink_structure' );
 	}
 
 	public function item_link( $link, $post ) {
-		if ( ! in_array( $post->post_type, array( self::LESSON, self::ASSIGNMENT ), true ) ) {
+		if ( ! in_array( $post->post_type, array( self::LESSON, self::ASSIGNMENT ), true ) || ! self::pretty_links() ) {
 			return $link;
 		}
 		$course = (int) get_post_meta( $post->ID, '_yl_course_id', true );
@@ -188,7 +230,7 @@ final class Post_Types {
 			return $link;
 		}
 		$slug = get_post_field( 'post_name', $course );
-		$type = self::LESSON === $post->post_type ? 'lesson' : 'assignment';
+		$type = self::segment( self::LESSON === $post->post_type ? 'lesson' : 'assignment' );
 		return home_url( user_trailingslashit( self::course_base() . '/' . $slug . '/' . $type . '/' . $post->post_name ) );
 	}
 }

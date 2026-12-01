@@ -1,6 +1,7 @@
 <?php
 /**
- * Front page: products from the WooCommerce shop.
+ * Front page: products from the WooCommerce shop. $args (from the Elementor
+ * widget) can set the texts, how many products, their order and a category.
  *
  * @package Yalla
  */
@@ -10,27 +11,43 @@ defined( 'ABSPATH' ) || exit;
 if ( ! function_exists( 'wc_get_products' ) ) {
 	return;
 }
-$yalla_products = wc_get_products(
+$yalla_a     = wp_parse_args(
+	isset( $args ) ? (array) $args : array(),
 	array(
-		'status'     => 'publish',
-		'limit'      => 4,
-		'visibility' => 'catalog',
-		'orderby'    => 'popularity',
+		'count'    => 4,
+		'orderby'  => 'popularity',
+		'category' => '',
+		'eyebrow'  => yalla_theme_copy( 'shop_eyebrow' ),
+		'title'    => yalla_theme_copy( 'shop_title' ),
+		'lead'     => yalla_theme_copy( 'shop_lead' ),
+		'button'   => __( 'Visit the shop', 'yalla' ),
+		'hid'      => 'yl-h-shop',
 	)
 );
+$yalla_query = array(
+	'status'     => 'publish',
+	'limit'      => max( 1, min( 12, (int) $yalla_a['count'] ) ),
+	'visibility' => 'catalog',
+	'orderby'    => in_array( $yalla_a['orderby'], array( 'popularity', 'date', 'rating', 'price' ), true ) ? $yalla_a['orderby'] : 'popularity',
+	'order'      => 'price' === $yalla_a['orderby'] ? 'ASC' : 'DESC',
+);
+if ( $yalla_a['category'] ) {
+	$yalla_query['category'] = array( sanitize_title( $yalla_a['category'] ) );
+}
+$yalla_products = wc_get_products( $yalla_query );
 if ( ! $yalla_products ) {
 	return;
 }
 ?>
-<section class="yl-sec yl-wrap yl-home-shop" aria-labelledby="yl-h-shop">
+<section class="yl-sec yl-wrap yl-home-shop" aria-labelledby="<?php echo esc_attr( $yalla_a['hid'] ); ?>">
 	<?php
 	yalla_theme_section_head(
 		array(
-			'id'      => 'yl-h-shop',
-			'eyebrow' => yalla_theme_copy( 'shop_eyebrow' ),
-			'title'   => yalla_theme_copy( 'shop_title' ),
-			'lead'    => yalla_theme_copy( 'shop_lead' ),
-			'actions' => yalla_theme_button( __( 'Visit the shop', 'yalla' ), wc_get_page_permalink( 'shop' ), 'is-soft is-sm', 'arrow-right' ),
+			'id'      => $yalla_a['hid'],
+			'eyebrow' => $yalla_a['eyebrow'],
+			'title'   => $yalla_a['title'],
+			'lead'    => $yalla_a['lead'],
+			'actions' => $yalla_a['button'] ? yalla_theme_button( $yalla_a['button'], wc_get_page_permalink( 'shop' ), 'is-soft is-sm', 'arrow-right' ) : '',
 		)
 	);
 	?>

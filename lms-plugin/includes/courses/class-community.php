@@ -237,7 +237,7 @@ final class Community {
 		if ( mb_strlen( trim( $body ) ) < 3 ) {
 			return new WP_Error( 'empty', __( 'Write a little more.', 'yalla-lms' ) );
 		}
-		if ( ! Course::get( $course_id, 'qa' ) ) {
+		if ( ! Course::get( $course_id, 'qa' ) || ! \YallaLMS\Core\Design::feature( 'q_and_a' ) ) {
 			return new WP_Error( 'off', __( 'Q&A is turned off for this course.', 'yalla-lms' ) );
 		}
 		if ( $parent_id ) {
@@ -272,9 +272,9 @@ final class Community {
 		global $wpdb;
 		$q = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . self::qa_t() . ' WHERE id = %d', $question_id ), ARRAY_A ); // phpcs:ignore WordPress.DB
 		$u = $q ? get_userdata( (int) $q['user_id'] ) : null;
-		if ( $u && is_email( $u->user_email ) && get_current_user_id() !== (int) $u->ID ) {
+		if ( $u && is_email( $u->user_email ) && get_current_user_id() !== (int) $u->ID && \YallaLMS\Core\Emails::on( 'student_emails_question_answered', $u->ID ) ) {
 			/* translators: %s: course */
-			wp_mail( $u->user_email, sprintf( __( 'Your question in “%s” was answered', 'yalla-lms' ), get_the_title( $course_id ) ), /* translators: 1: question 2: link */ sprintf( __( "Your question:\n“%1\$s”\n\nhas a new answer. Read it here: %2\$s", 'yalla-lms' ), wp_trim_words( $q['body'], 30 ), $q['item_id'] ? get_permalink( (int) $q['item_id'] ) : get_permalink( $course_id ) ) );
+			\YallaLMS\Core\Mailer::send( $u->user_email, sprintf( __( 'Your question in “%s” was answered', 'yalla-lms' ), get_the_title( $course_id ) ), /* translators: 1: question 2: link */ sprintf( __( "Your question:\n“%1\$s”\n\nhas a new answer. Read it here: %2\$s", 'yalla-lms' ), wp_trim_words( $q['body'], 30 ), $q['item_id'] ? get_permalink( (int) $q['item_id'] ) : get_permalink( $course_id ) ) );
 		}
 	}
 
@@ -323,9 +323,9 @@ final class Community {
 		$users  = $wpdb->get_col( $wpdb->prepare( 'SELECT user_id FROM ' . Installer::table( 'enrolments' ) . " WHERE course_id = %d AND status IN ('active','completed')", $course ) ); // phpcs:ignore WordPress.DB
 		foreach ( (array) $users as $uid ) {
 			$u = get_userdata( (int) $uid );
-			if ( $u && is_email( $u->user_email ) ) {
+			if ( $u && is_email( $u->user_email ) && \YallaLMS\Core\Emails::on( 'student_emails_new_announcement', $u->ID ) ) {
 				/* translators: 1: course 2: title */
-				wp_mail( $u->user_email, sprintf( __( '%1$s: %2$s', 'yalla-lms' ), get_the_title( $course ), $p->post_title ), wp_strip_all_tags( $p->post_content ) . "\n\n" . get_permalink( $course ) );
+				\YallaLMS\Core\Mailer::send( $u->user_email, sprintf( __( '%1$s: %2$s', 'yalla-lms' ), get_the_title( $course ), $p->post_title ), wp_strip_all_tags( $p->post_content ) . "\n\n" . get_permalink( $course ) );
 			}
 		}
 	}

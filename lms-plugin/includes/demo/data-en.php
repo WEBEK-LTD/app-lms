@@ -927,4 +927,11 @@ return array(
 			),
 		),
 	),
+	'photos'      => array(
+		'hero'    => 'A bright room with tall doors open onto a garden balcony',
+		'why'     => 'Concrete stairs with open risers',
+		'about-1' => 'A dining room with a chandelier in soft daylight',
+		'about-2' => 'Gilded arches seen from below',
+		'about-3' => 'The edge of a modern building against the sky',
+	),
 );

@@ -30,6 +30,9 @@ final class Cleanup {
 		}
 		if ( $this->settings->enabled( 'admin.hide_admin_bar_on_the_website_for_students' ) ) {
 			add_filter( 'show_admin_bar', array( $this, 'admin_bar' ) );
+		} else {
+			// Off: students get WordPress's toolbar back, which WooCommerce would otherwise hide from customers.
+			add_filter( 'woocommerce_disable_admin_bar', '__return_false', 20 );
 		}
 		if ( $this->settings->enabled( 'admin.hide_unused_menus_comments_tools' ) ) {
 			add_action( 'admin_menu', array( $this, 'menus' ), 999 );

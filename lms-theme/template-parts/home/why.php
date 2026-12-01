@@ -1,16 +1,36 @@
 <?php
 /**
  * Front page: why us. Academy pairs a photo with two tiles; Noir draws a
- * bento of the platform's features.
+ * bento of the platform's features. $args (from the Elementor widget) can set
+ * the texts, the layout ('photo' or 'bento'), the image and the feature tiles.
  *
  * @package Yalla
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$yalla_noir = 'noir' === yalla_theme_style();
-$yalla_img  = (int) get_theme_mod( 'yalla_why_image', 0 );
-if ( ! $yalla_img ) {
+$yalla_a     = wp_parse_args(
+	isset( $args ) ? (array) $args : array(),
+	array(
+		'layout'     => '',
+		'eyebrow'    => yalla_theme_copy( 'why_eyebrow' ),
+		'title'      => yalla_theme_copy( 'why_title' ),
+		'lead'       => yalla_theme_copy( 'why_lead' ),
+		'image'      => 0,
+		'note_title' => __( 'Real projects, real feedback', 'yalla' ),
+		'note_text'  => __( 'Every course ends with something you make, reviewed by your instructor.', 'yalla' ),
+		'items'      => null,
+		'quiz'       => true,
+		'hid'        => 'yl-h-why',
+	)
+);
+$yalla_items = is_array( $yalla_a['items'] ) ? array_values( $yalla_a['items'] ) : null;
+// As the theme style, unless the tiles given are too few for the bento.
+$yalla_bento = 'bento' === $yalla_a['layout'] || ( '' === $yalla_a['layout'] && 'noir' === yalla_theme_style() && ( null === $yalla_items || count( $yalla_items ) > 2 ) );
+$yalla_items = null === $yalla_items ? yalla_theme_why_items( $yalla_bento ) : $yalla_items;
+$yalla_img   = (int) $yalla_a['image'];
+$yalla_img   = $yalla_img ? $yalla_img : (int) get_theme_mod( 'yalla_why_image', 0 );
+if ( ! $yalla_img && ! $yalla_bento ) {
 	foreach ( array_reverse( yalla_theme_popular_courses( 4 ) ) as $yalla_cid ) {
 		if ( has_post_thumbnail( $yalla_cid ) ) {
 			$yalla_img = get_post_thumbnail_id( $yalla_cid );
@@ -18,18 +38,26 @@ if ( ! $yalla_img ) {
 		}
 	}
 }
+$yalla_tile = function ( $i ) use ( $yalla_items ) {
+	$it = isset( $yalla_items[ $i ] ) ? (array) $yalla_items[ $i ] : array();
+	return array(
+		isset( $it[0] ) ? (string) $it[0] : 'check',
+		isset( $it[1] ) ? (string) $it[1] : '',
+		isset( $it[2] ) ? (string) $it[2] : '',
+	);
+};
 ?>
-<section class="yl-sec yl-wrap yl-home-why" aria-labelledby="yl-h-why">
+<section class="yl-sec yl-wrap yl-home-why" aria-labelledby="<?php echo esc_attr( $yalla_a['hid'] ); ?>">
 	<?php
 	yalla_theme_section_head(
 		array(
-			'id'      => 'yl-h-why',
-			'eyebrow' => yalla_theme_copy( 'why_eyebrow' ),
-			'title'   => yalla_theme_copy( 'why_title' ),
-			'lead'    => yalla_theme_copy( 'why_lead' ),
+			'id'      => $yalla_a['hid'],
+			'eyebrow' => $yalla_a['eyebrow'],
+			'title'   => $yalla_a['title'],
+			'lead'    => $yalla_a['lead'],
 		)
 	);
-	if ( ! $yalla_noir ) :
+	if ( ! $yalla_bento ) :
 		?>
 	<div class="yl-why">
 		<div class="yl-why-ph">
@@ -40,28 +68,43 @@ if ( ! $yalla_img ) {
 				echo '<div class="yl-media yl-tone t2" aria-hidden="true"></div>';
 			}
 			?>
-			<div class="yl-float yl-why-note"><div><b><?php esc_html_e( 'Real projects, real feedback', 'yalla' ); ?></b><span><?php esc_html_e( 'Every course ends with something you make, reviewed by your instructor.', 'yalla' ); ?></span></div></div>
+			<?php if ( $yalla_a['note_title'] || $yalla_a['note_text'] ) : ?>
+			<div class="yl-float yl-why-note"><div><b><?php echo esc_html( $yalla_a['note_title'] ); ?></b><span><?php echo esc_html( $yalla_a['note_text'] ); ?></span></div></div>
+			<?php endif; ?>
 		</div>
 		<div class="yl-why-r">
-			<div class="yl-why-b is-dark"><span class="yl-ib"><?php yalla_theme_e_icon( 'users', 20 ); ?></span><h3><?php esc_html_e( 'Taught by working professionals', 'yalla' ); ?></h3><p><?php esc_html_e( 'Instructors who still practise what they teach, every week.', 'yalla' ); ?></p></div>
-			<div class="yl-why-b is-soft"><span class="yl-ib"><?php yalla_theme_e_icon( 'exam', 20 ); ?></span><h3><?php esc_html_e( 'Exams that mean something', 'yalla' ); ?></h3><p><?php esc_html_e( 'Timed exams and certificates anyone can verify online.', 'yalla' ); ?></p></div>
+			<?php
+			foreach ( array( 'is-dark', 'is-soft' ) as $yalla_i => $yalla_tone ) :
+				$yalla_t = $yalla_tile( $yalla_i );
+				if ( '' === $yalla_t[1] && '' === $yalla_t[2] ) {
+					continue;
+				}
+				?>
+			<div class="yl-why-b <?php echo esc_attr( $yalla_tone ); ?>"><span class="yl-ib"><?php yalla_theme_e_icon( $yalla_t[0], 20 ); ?></span><h3><?php echo esc_html( $yalla_t[1] ); ?></h3><p><?php echo esc_html( $yalla_t[2] ); ?></p></div>
+			<?php endforeach; ?>
 		</div>
 	</div>
 	<?php else : ?>
 	<div class="yl-bento">
+		<?php $yalla_t = $yalla_tile( 0 ); ?>
 		<div class="yl-tile yl-bento-b is-exam">
-			<div><span class="yl-ib"><?php yalla_theme_e_icon( 'exam', 22 ); ?></span><h3><?php esc_html_e( 'Real exams, not quizzes', 'yalla' ); ?></h3><p><?php esc_html_e( 'Timed exams with question banks, many question types, negative marking and instant results.', 'yalla' ); ?></p></div>
+			<div><span class="yl-ib"><?php yalla_theme_e_icon( $yalla_t[0], 22 ); ?></span><h3><?php echo esc_html( $yalla_t[1] ); ?></h3><p><?php echo esc_html( $yalla_t[2] ); ?></p></div>
+			<?php if ( $yalla_a['quiz'] ) : ?>
 			<div class="yl-miniq" aria-hidden="true">
-				<p class="yl-mut yl-sm"><?php echo esc_html( sprintf( /* translators: 1: question 2: total */ __( 'Question %1$d of %2$d', 'yalla' ), 7, 20 ) ); ?></p>
+				<p class="yl-mut yl-sm"><?php esc_html_e( 'Sample question', 'yalla' ); ?></p>
 				<span class="on"><i></i><?php esc_html_e( 'The answer you are sure about', 'yalla' ); ?></span>
 				<span><i></i><?php esc_html_e( 'The answer that looks right', 'yalla' ); ?></span>
 				<span><i></i><?php esc_html_e( 'The answer that is close', 'yalla' ); ?></span>
 			</div>
+			<?php endif; ?>
 		</div>
-		<div class="yl-tile yl-bento-b"><span class="yl-ib"><?php yalla_theme_e_icon( 'award', 22 ); ?></span><div><h3><?php esc_html_e( 'Verified certificates', 'yalla' ); ?></h3><p><?php esc_html_e( 'Every certificate has an ID anyone can check online.', 'yalla' ); ?></p></div></div>
-		<div class="yl-tile yl-bento-b"><span class="yl-ib"><?php yalla_theme_e_icon( 'video', 22 ); ?></span><div><h3><?php esc_html_e( 'Live classes', 'yalla' ); ?></h3><p><?php esc_html_e( 'Scheduled sessions with reminders before they start.', 'yalla' ); ?></p></div></div>
-		<div class="yl-tile yl-bento-b"><span class="yl-ib"><?php yalla_theme_e_icon( 'shield', 22 ); ?></span><div><h3><?php esc_html_e( 'Protected content', 'yalla' ); ?></h3><p><?php esc_html_e( 'Videos and files carry each student’s mark.', 'yalla' ); ?></p></div></div>
-		<div class="yl-tile yl-bento-b"><span class="yl-ib"><?php yalla_theme_e_icon( 'smartphone', 22 ); ?></span><div><h3><?php esc_html_e( 'Learn on your phone', 'yalla' ); ?></h3><p><?php esc_html_e( 'Pick up where you stopped, on any device.', 'yalla' ); ?></p></div></div>
+		<?php
+		$yalla_n = min( 5, count( $yalla_items ) );
+		for ( $yalla_i = 1; $yalla_i < $yalla_n; $yalla_i++ ) :
+			$yalla_t = $yalla_tile( $yalla_i );
+			?>
+		<div class="yl-tile yl-bento-b"><span class="yl-ib"><?php yalla_theme_e_icon( $yalla_t[0], 22 ); ?></span><div><h3><?php echo esc_html( $yalla_t[1] ); ?></h3><p><?php echo esc_html( $yalla_t[2] ); ?></p></div></div>
+		<?php endfor; ?>
 	</div>
 	<?php endif; ?>
 </section>

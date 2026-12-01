@@ -139,6 +139,9 @@ function yalla_theme_course_assets() {
 	}
 	wp_dequeue_style( 'yalla-learn' );
 	wp_dequeue_style( 'yalla-fonts' );
+	// The theme prints its own colours and fonts (Customizer first, then the
+	// Yalla LMS design settings); the plugin's defaults would override them here.
+	remove_action( 'wp_head', array( 'YallaLMS\Core\Design', 'head' ), 99 );
 }
 add_action( 'wp_enqueue_scripts', 'yalla_theme_course_assets', 30 );
 

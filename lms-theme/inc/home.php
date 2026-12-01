@@ -181,8 +181,58 @@ function yalla_theme_home_uses_content() {
 	if ( ! $id ) {
 		return false;
 	}
-	if ( 'builder' === get_post_meta( $id, '_elementor_edit_mode', true ) ) {
+	if ( yalla_theme_is_elementor_page( $id ) ) {
 		return true;
 	}
 	return 'content' === get_theme_mod( 'yalla_home_mode', 'sections' );
+}
+
+/**
+ * Is this page built with Elementor (and Elementor is running)?
+ *
+ * @param int $id Post id.
+ * @return bool
+ */
+function yalla_theme_is_elementor_page( $id ) {
+	return $id && did_action( 'elementor/loaded' ) && 'builder' === get_post_meta( (int) $id, '_elementor_edit_mode', true );
+}
+
+/**
+ * The hero image: the Customizer's, else the cover of a popular course.
+ *
+ * @return int Attachment or course id (0 for none).
+ */
+function yalla_theme_hero_media() {
+	$media = (int) get_theme_mod( 'yalla_hero_image', 0 );
+	if ( ! $media ) {
+		foreach ( yalla_theme_popular_courses( 4 ) as $cid ) {
+			if ( has_post_thumbnail( $cid ) ) {
+				$media = (int) $cid;
+				break;
+			}
+		}
+	}
+	return $media;
+}
+
+/**
+ * The feature tiles of the "Why us" section.
+ *
+ * @param bool $bento The Noir bento (five tiles) rather than the Academy pair.
+ * @return array<int,array{0:string,1:string,2:string}> Icon key, title and text.
+ */
+function yalla_theme_why_items( $bento ) {
+	if ( ! $bento ) {
+		return array(
+			array( 'users', __( 'Taught by working professionals', 'yalla' ), __( 'Instructors who still practise what they teach, every week.', 'yalla' ) ),
+			array( 'exam', __( 'Exams that mean something', 'yalla' ), __( 'Timed exams and certificates anyone can verify online.', 'yalla' ) ),
+		);
+	}
+	return array(
+		array( 'exam', __( 'Real exams, not quizzes', 'yalla' ), __( 'Timed exams with question banks, many question types, negative marking and instant results.', 'yalla' ) ),
+		array( 'award', __( 'Verified certificates', 'yalla' ), __( 'Every certificate has an ID anyone can check online.', 'yalla' ) ),
+		array( 'video', __( 'Live classes', 'yalla' ), __( 'Scheduled sessions with reminders before they start.', 'yalla' ) ),
+		array( 'shield', __( 'Protected content', 'yalla' ), __( 'Videos and files carry each student’s mark.', 'yalla' ) ),
+		array( 'smartphone', __( 'Learn on your phone', 'yalla' ), __( 'Pick up where you stopped, on any device.', 'yalla' ) ),
+	);
 }

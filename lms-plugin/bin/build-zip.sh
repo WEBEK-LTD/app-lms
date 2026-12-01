@@ -17,7 +17,7 @@ fi
 STAGE=$(mktemp -d)
 trap 'rm -rf "$STAGE"' EXIT
 mkdir "$STAGE/yalla-lms"
-cp -R "$PLUGIN_DIR/yalla-lms.php" "$PLUGIN_DIR/includes" "$PLUGIN_DIR/assets" "$PLUGIN_DIR/templates" "$STAGE/yalla-lms/"
+cp -R "$PLUGIN_DIR/yalla-lms.php" "$PLUGIN_DIR/uninstall.php" "$PLUGIN_DIR/includes" "$PLUGIN_DIR/assets" "$PLUGIN_DIR/templates" "$STAGE/yalla-lms/"
 if [ -d "$PLUGIN_DIR/languages" ]; then cp -R "$PLUGIN_DIR/languages" "$STAGE/yalla-lms/"; fi
 find "$STAGE/yalla-lms" -name '.DS_Store' -delete
 

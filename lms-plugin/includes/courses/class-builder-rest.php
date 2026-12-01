@@ -365,25 +365,63 @@ final class Builder_Rest {
 		if ( is_wp_error( $new ) ) {
 			return $new;
 		}
-		update_post_meta( $new, Course::META, Course::settings( $src->ID ) );
+		// The copy gets its own WooCommerce product when it is saved; it never sells the original's.
+		$settings                  = Course::settings( $src->ID );
+		$settings['wc_product_id'] = 0;
+		update_post_meta( $new, Course::META, $settings );
 		set_post_thumbnail( $new, (int) get_post_thumbnail_id( $src->ID ) );
 		foreach ( array( Post_Types::CATEGORY, Post_Types::TAG ) as $tax ) {
 			wp_set_object_terms( $new, wp_get_object_terms( $src->ID, $tax, array( 'fields' => 'ids' ) ), $tax );
 		}
-		// Copy lessons and assignments so the copy can be edited on its own.
+		// Copy lessons, assignments and exams so the copy can be edited on its own. Live
+		// classes happen once, at their own time: they stay with the original course.
 		$tree = Curriculum::tree( $src->ID );
 		foreach ( $tree as &$topic ) {
 			$topic['id'] = 0;
-			foreach ( $topic['items'] as &$item ) {
+			$items       = array();
+			foreach ( $topic['items'] as $item ) {
 				if ( in_array( $item['type'], array( 'lesson', 'assignment' ), true ) ) {
 					$item['id'] = $this->copy_item_post( $item['id'], $new );
+				} elseif ( 'exam' === $item['type'] ) {
+					$item['id'] = $this->copy_exam( $item['id'], $new );
+				} else {
+					continue;
+				}
+				if ( $item['id'] ) {
+					$items[] = $item;
 				}
 			}
-			unset( $item );
+			$topic['items'] = $items;
 		}
 		unset( $topic );
 		Curriculum::save( $new, $tree );
+		Course::save_settings( $new, array() );
 		return $this->course_payload( $new );
+	}
+
+	/** A copy of an exam (settings and question list) for a copied course. */
+	private function copy_exam( $id, $course ) {
+		$src = get_post( $id );
+		if ( ! $src || \YallaLMS\Exams\Exam::TYPE !== $src->post_type ) {
+			return 0;
+		}
+		$new = wp_insert_post(
+			array(
+				'post_type'    => $src->post_type,
+				'post_status'  => $src->post_status,
+				'post_title'   => $src->post_title,
+				'post_content' => $src->post_content,
+				'post_author'  => get_current_user_id(),
+			)
+		);
+		if ( ! $new || is_wp_error( $new ) ) {
+			return 0;
+		}
+		update_post_meta( $new, \YallaLMS\Exams\Exam::META, \YallaLMS\Exams\Exam::settings( $src->ID ) );
+		update_post_meta( $new, \YallaLMS\Exams\Exam::LIST_META, \YallaLMS\Exams\Exam::items( $src->ID ) );
+		update_post_meta( $new, '_yl_course_id', (int) $course );
+		set_post_thumbnail( $new, (int) get_post_thumbnail_id( $src->ID ) );
+		return (int) $new;
 	}
 
 	/** Everything the builder shows for one course. */
@@ -416,7 +454,7 @@ final class Builder_Rest {
 			'id'           => $p->ID,
 			'title'        => $p->post_title,
 			'slug'         => $p->post_name ? $p->post_name : sanitize_title( $p->post_title ),
-			'base'         => trailingslashit( home_url( Post_Types::course_base() ) ),
+			'base'         => Post_Types::pretty_links() ? trailingslashit( home_url( Post_Types::course_base() ) ) : add_query_arg( Post_Types::COURSE, '', home_url( '/' ) ) . '=',
 			'link'         => get_permalink( $p ),
 			'preview'      => 'publish' === $p->post_status ? get_permalink( $p ) : get_preview_post_link( $p ),
 			'content'      => $p->post_content,
@@ -549,6 +587,21 @@ final class Builder_Rest {
 			$fid && wp_attachment_is_image( $fid ) ? set_post_thumbnail( $id, $fid ) : delete_post_thumbnail( $id );
 		}
 		$settings = $r->get_param( 'settings' );
+		if ( is_array( $settings ) && isset( $settings['video']['source'] ) && '' !== (string) $settings['video']['source'] && 'lesson' === $this->item_type_of( $post ) ) {
+			// Settings › Course › Preferred Video Source; a video saved earlier may keep its source.
+			$was = (string) ( Lesson::settings( $id )['video']['source'] ?? '' );
+			$src = (string) $settings['video']['source'];
+			if ( $src !== $was && ! in_array( $src, Video::allowed_sources(), true ) ) {
+				return new WP_Error(
+					'video',
+					__( 'This video source is switched off in Settings › Course.', 'yalla-lms' ),
+					array(
+						'status' => 400,
+						'field'  => 'video',
+					)
+				);
+			}
+		}
 		if ( is_array( $settings ) ) {
 			$saved = 'assignment' === $this->item_type_of( $post ) ? Lesson::save_assignment( $id, $settings ) : Lesson::save_settings( $id, $settings );
 			if ( is_wp_error( $saved ) ) {
@@ -620,6 +673,8 @@ final class Builder_Rest {
 		}
 		update_post_meta( $new, '_yl_course_id', $course );
 		set_post_thumbnail( $new, (int) get_post_thumbnail_id( $id ) );
+		// Its video and files now belong to this course too (students of a copied course can open them).
+		do_action( 'yalla_lms_item_saved', (int) $new, $this->item_type_of( $src ), (int) $course );
 		return (int) $new;
 	}
 

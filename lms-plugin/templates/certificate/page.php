@@ -41,7 +41,7 @@ $linkedin     = $row ? add_query_arg(
 	),
 	'https://www.linkedin.com/profile/add'
 ) : '';
-wp_enqueue_style( 'yalla-fonts', 'https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters
+\YallaLMS\Core\Design::enqueue_fonts();
 wp_enqueue_style( 'yalla-cert', UI::asset( 'css/certificate.css' ), array(), YALLA_LMS_VERSION );
 wp_enqueue_script( 'yalla-qr', UI::asset( 'vendor/qrcode/qrcode.js' ), array(), '1.4.4', true );
 ?><!doctype html>
@@ -55,7 +55,7 @@ wp_enqueue_script( 'yalla-qr', UI::asset( 'vendor/qrcode/qrcode.js' ), array(), 
 <meta property="og:description" content="<?php echo esc_attr( sprintf( /* translators: 1: name 2: site */ __( 'Issued to %1$s by %2$s', 'yalla-lms' ), $row['name'], $site ) ); ?>">
 <?php endif; ?>
 <?php wp_head(); ?>
-<style>:root{--yl-brand:<?php echo esc_html( $brand ); ?>}</style>
+<?php \YallaLMS\Core\Design::head(); ?>
 </head>
 <body <?php body_class( 'yl-cert-page' ); ?>>
 <header class="yc-top">
@@ -76,7 +76,7 @@ else :
 <?php if ( ! $row ) : ?>
 <section class="yc-banner bad"><span class="yc-bic"><?php UI::e_icon( 'x', 22 ); ?></span><div><b><?php esc_html_e( 'We couldn’t find this certificate', 'yalla-lms' ); ?></b><span><?php echo esc_html( sprintf( /* translators: %s: code */ __( 'No certificate has the ID %s. Check it for typos and try again.', 'yalla-lms' ), strtoupper( $code ) ) ); ?></span></div></section>
 <?php else : ?>
-<section class="yc-banner"><span class="yc-bic"><?php UI::e_icon( 'circle-check', 22 ); ?></span><div><b><?php esc_html_e( 'Verified certificate', 'yalla-lms' ); ?></b><span><?php echo esc_html( sprintf( /* translators: 1: site 2: name 3: date */ __( 'Issued by %1$s to %2$s on %3$s. Checked against our records just now.', 'yalla-lms' ), $site, $row['name'], wp_date( 'j F Y', $issued ) ) ); ?></span></div><span class="yc-valid"><?php UI::e_icon( 'shield-check', 15 ); ?><?php esc_html_e( 'Valid · does not expire', 'yalla-lms' ); ?></span></section>
+<section class="yc-banner"><span class="yc-bic"><?php UI::e_icon( 'circle-check', 22 ); ?></span><div><b><?php esc_html_e( 'Verified certificate', 'yalla-lms' ); ?></b><span><?php echo esc_html( sprintf( /* translators: 1: site 2: name 3: date */ __( 'Issued by %1$s to %2$s on %3$s. Checked against our records just now.', 'yalla-lms' ), "\u{2068}" . $site . "\u{2069}", "\u{2068}" . $row['name'] . "\u{2069}", "\u{2068}" . wp_date( 'j F Y', $issued ) . "\u{2069}" ) ); ?></span></div><span class="yc-valid"><?php UI::e_icon( 'shield-check', 15 ); ?><?php esc_html_e( 'Valid · does not expire', 'yalla-lms' ); ?></span></section>
 <?php endif; ?>
 
 <div class="yc-grid">
@@ -115,7 +115,15 @@ else :
 		if ( $author ) :
 			?>
 			<div class="yc-sign"><b><?php echo esc_html( Builder_Rest::user_name( $author ) ); ?></b><span><?php esc_html_e( 'Course instructor', 'yalla-lms' ); ?></span></div><?php endif; ?>
-	<div class="yc-sign"><b><?php echo esc_html( '' !== $signer ? $signer : $site ); ?></b><span><?php echo esc_html( '' !== $signer_title ? $signer_title : __( 'Issued by', 'yalla-lms' ) ); ?></span></div>
+	<div class="yc-sign">
+		<?php
+		$sig = (int) $s->get( 'certificate.signature', 0 );
+		$sig = $sig ? wp_get_attachment_image_url( $sig, 'medium' ) : '';
+		if ( $sig ) :
+			?>
+		<img class="yc-sig" src="<?php echo esc_url( $sig ); ?>" alt="<?php esc_attr_e( 'Signature', 'yalla-lms' ); ?>">
+		<?php endif; ?>
+		<b><?php echo esc_html( '' !== $signer ? $signer : $site ); ?></b><span><?php echo esc_html( '' !== $signer_title ? $signer_title : __( 'Issued by', 'yalla-lms' ) ); ?></span></div>
 	<div class="yc-seal" aria-hidden="true"><?php UI::e_icon( 'award', 26 ); ?><span><?php echo esc_html( mb_strtoupper( $site ) ); ?><br><?php esc_html_e( 'VERIFIED', 'yalla-lms' ); ?></span></div>
 	<div class="yc-qr"><div data-yl-qr="<?php echo esc_attr( $url ); ?>"></div><span><?php esc_html_e( 'Scan to verify', 'yalla-lms' ); ?></span></div>
 	</div>
@@ -156,7 +164,7 @@ else :
 	<span class="yc-eyebrow"><?php esc_html_e( 'Public check', 'yalla-lms' ); ?></span>
 	<h3><?php esc_html_e( 'Verify a certificate', 'yalla-lms' ); ?></h3>
 	<p><?php echo esc_html( sprintf( /* translators: %s: site */ __( 'Employers and schools can confirm any %s certificate with its ID.', 'yalla-lms' ), $site ) ); ?></p>
-	<form class="yc-vform" data-yl-verify data-base="<?php echo esc_attr( trailingslashit( home_url( 'certificate' ) ) ); ?>">
+	<form class="yc-vform" data-yl-verify data-url="<?php echo esc_attr( Certificates::url( 'YLCODE' ) ); ?>">
 	<?php UI::e_icon( 'search', 17 ); ?><input type="text" name="code" placeholder="<?php echo esc_attr( $row ? $row['code'] : 'YL-2026-00001' ); ?>" aria-label="<?php esc_attr_e( 'Certificate ID', 'yalla-lms' ); ?>" autocomplete="off" spellcheck="false"><button type="submit"><?php esc_html_e( 'Verify', 'yalla-lms' ); ?></button>
 	</form>
 	<small><?php esc_html_e( 'Or scan the QR code printed on the certificate.', 'yalla-lms' ); ?></small>
@@ -193,7 +201,7 @@ else :
 	var vf = document.querySelector('[data-yl-verify]');
 	if (vf) vf.addEventListener('submit', function (e) {
 	e.preventDefault(); var v = vf.code.value.trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
-	if (v) window.location.href = vf.getAttribute('data-base') + encodeURIComponent(v) + '/';
+	if (v) window.location.href = vf.getAttribute('data-url').replace('YLCODE', encodeURIComponent(v));
 	});
 })();
 </script>

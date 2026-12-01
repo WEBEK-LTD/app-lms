@@ -33,7 +33,7 @@ if ( ! $yalla_links ) {
 	<?php endif; ?>
 	<div class="yl-grid g4">
 		<?php foreach ( $yalla_links as $yalla_l ) : ?>
-		<a class="yl-quick-c yl-card" href="<?php echo esc_url( $yalla_l[3] ); ?>"><span class="yl-ib"><?php yalla_theme_e_icon( $yalla_l[0], 18 ); ?></span><b><?php echo esc_html( $yalla_l[1] ); ?></b><span class="yl-mut yl-sm"><?php echo esc_html( $yalla_l[2] ); ?></span><span class="yl-brand-t yl-sm"><?php echo esc_html( $yalla_l[4] ); ?> &rarr;</span></a>
+		<a class="yl-quick-c yl-card" href="<?php echo esc_url( $yalla_l[3] ); ?>"><span class="yl-ib"><?php yalla_theme_e_icon( $yalla_l[0], 18 ); ?></span><b><?php echo esc_html( $yalla_l[1] ); ?></b><span class="yl-mut yl-sm"><?php echo esc_html( $yalla_l[2] ); ?></span><span class="yl-brand-t yl-sm"><?php echo esc_html( $yalla_l[4] ); ?><?php yalla_theme_e_icon( 'arrow-right', 14, 'yl-flip' ); ?></span></a>
 		<?php endforeach; ?>
 	</div>
 </section>

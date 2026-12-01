@@ -207,7 +207,10 @@ p.ye-mp{margin:0 0 16px}
 .ye-iv{display:grid;gap:8px;margin-bottom:10px}
 .ye-ivr{display:flex;align-items:center;gap:8px}
 .ye-ivr>span{color:var(--mut)}
+.ye-ivr [hidden]{display:none}
 .ye-ivr .yb-in:not(.ye-xs){flex:1;min-width:0}
+.yl-root .ye-a .ye-kw,.yl-root .ye-kw{width:64px;flex:none;padding:0 6px}
+.yl-root .ye-ivr .ye-kw{width:96px;flex:none}
 .ye-ivnone{margin:0 0 4px}
 .ye-roles{padding:16px 0;border-top:1px solid var(--line-2);margin:0}
 
@@ -301,6 +304,12 @@ html.ye-noscroll .yl-main{overflow:hidden}
 .yr-side{display:grid;gap:14px;position:sticky;top:0}
 .yr-score{padding:22px}
 .yr-score b.big{display:block;font-size:44px;letter-spacing:-.045em;line-height:1;margin:10px 0 6px}
+.yr-cats{display:grid;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line-2);font-size:13.5px}
+.yr-cat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+.yr-cat span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yr-cat em{font-style:normal;color:var(--mut);font-variant-numeric:tabular-nums}
+.yr-cat i{grid-column:1/-1;height:4px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
+.yr-cat i::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:var(--w);background:var(--brand,#3ddc97)}
 .yr-ans{display:grid;gap:0}
 .yr-a{padding:20px 22px;border-bottom:1px solid var(--line-2)}
 .yr-a:last-child{border-bottom:0}
@@ -363,7 +372,7 @@ html.ye-noscroll .yl-main{overflow:hidden}
  .ye-blank{grid-template-columns:minmax(0,1fr) 74px}
  .ye-blank code{grid-column:1/-1;height:28px;justify-self:start}
  .ye-a{flex-wrap:wrap}
- .ye-a>.yb-in:not(.ye-w){flex:1 1 calc(100% - 80px)}
+ .ye-a>.yb-in:not(.ye-w):not(.ye-kw){flex:1 1 calc(100% - 80px)}
  .ye-tool .yb-btn{flex:1 1 auto}
  .ye-total{flex:1 1 100%;margin:0}
  .ye-q{padding:12px}
@@ -375,6 +384,9 @@ html.ye-noscroll .yl-main{overflow:hidden}
  .yl-root .yr-filters .yl-field,.yl-root .yr-filters input[type=search].yl-field,.yl-root .yr-filters input[type=date].yl-field{flex:1 1 140px;width:auto;max-width:none}
  .yr-kpi .yl-tile{padding:16px}
  .ye-ivr{flex-wrap:wrap}
+ .yl-root .ye-ivr input[data-iv=message]{order:5;flex:1 1 100%}
+ .ye-ivr>.yb-ib{order:4;margin-inline-start:auto}
+ .yl-root .ye-ivr .ye-xs{width:72px;padding-inline:8px}
  .yl-root .ye-sel{min-width:0;width:100%;max-width:none}
 }
 @media (prefers-reduced-motion:reduce){.ye-pv-q{transition:none}}
@@ -387,3 +399,4 @@ html.ye-noscroll .yl-main{overflow:hidden}
 .ye-tabn{margin-inline-start:-3px}
 .yr-list .yl-tbl .num,.yr-hq .yl-tbl .num,.ye-exams .num,.ye-bank-tbl .num{font-variant-numeric:normal}
 .ye-bank-tbl .yl-btn.danger{color:var(--mut)}.ye-bank-tbl .yl-btn.danger:hover{color:var(--bad)}
+.yr-a-q .qt img{display:block;max-width:min(100%,360px);height:auto;margin:8px 0;border-radius:10px}

@@ -61,7 +61,7 @@ p.yb-mut{margin:-8px 0 16px;font-size:14px}
 .yb-sub{margin:22px 0 10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 
 /* Fields */
-.yb-f{display:grid;gap:8px;margin-bottom:18px}
+.yb-f{display:grid;gap:8px;margin-bottom:18px;align-content:start}
 .yb-f:last-child{margin-bottom:0}
 .yb-lab{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;color:var(--ink)}
 .yb-opt{font-weight:400;color:var(--faint)}
@@ -229,6 +229,11 @@ p.yb-mut{margin:-8px 0 16px;font-size:14px}
  .yb-set{grid-template-columns:1fr}.yb-set-nav{grid-auto-flow:column;overflow:auto;border-inline-end:0;border-bottom:1px solid var(--line)}
  .yb-body{padding:18px 16px 70px}.yb-card{padding:20px}.yb-two{grid-template-columns:1fr}
  .yb-r .ghost{display:none}
+}
+.yb-pop button.yb-m-only{display:none}
+@media (max-width:600px){
+ .yb-r>[data-a=draft]{display:none}.yb-pop button.yb-m-only{display:flex}
+ .yb-title b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 @media (prefers-reduced-motion:reduce){.yb-toast,.yl-root .yb-tg::after{transition:none}}
 /* Live class item and dialog */

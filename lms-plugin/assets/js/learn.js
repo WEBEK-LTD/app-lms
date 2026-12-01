@@ -15,6 +15,25 @@
     }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw d; return d; }); });
   }
 
+  /* -------------------------------------------- learner's light / dark switch */
+  document.querySelectorAll('[data-yl-mode]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var html = document.documentElement, cur = html.getAttribute('data-yl-theme');
+      if (cur === 'auto') cur = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      var next = cur === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-yl-theme', next);
+      try { localStorage.setItem('yl-learn-theme', JSON.stringify({ base: btn.getAttribute('data-base'), theme: next })); } catch (e) {}
+    });
+  });
+
+  document.querySelectorAll('[data-yl-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var url = sameSite(btn.getAttribute('data-yl-copy'));
+      if (!url || !navigator.clipboard) return;
+      navigator.clipboard.writeText(url).then(function () { showToast(btn.getAttribute('data-done') || ''); }).catch(function () {});
+    });
+  });
+
   /* ------------------------------------------------------- course page */
   var course = document.querySelector('[data-yl-course]');
   if (course) {
@@ -41,6 +60,7 @@
       var b = e.target.closest('[data-yl-enrol],[data-yl-retake],[data-yl-complete-course]');
       if (!b) return;
       if (b.hasAttribute('data-yl-enrol') && !document.body.classList.contains('logged-in')) { window.location.href = C.login; return; }
+      if (b.getAttribute('data-yl-ask') && !window.confirm(b.getAttribute('data-yl-ask'))) return;
       var path = b.hasAttribute('data-yl-enrol') ? 'enrol' : (b.hasAttribute('data-yl-retake') ? 'retake' : 'complete-course');
       var label = b.textContent; b.disabled = true; b.textContent = T.working; say('');
       api(path, { course: cid }).then(function (d) {
@@ -86,6 +106,16 @@
   }
 
   // Mark as complete.
+  // All items done: complete the course (certificate, completion emails).
+  var fin = L.querySelector('[data-yl-finish]');
+  if (fin) {
+    fin.addEventListener('click', function () {
+      var label = fin.textContent; fin.disabled = true; fin.textContent = T.working;
+      api('complete-course', { course: +L.getAttribute('data-course') }).then(function () {
+        window.location.href = sameSite(L.getAttribute('data-course-url')) || window.location.href;
+      }).catch(function (d) { fin.disabled = false; fin.textContent = label; showToast((d && d.message) || T.network); });
+    });
+  }
   var done = L.querySelector('[data-yl-complete]');
   if (done) {
     done.addEventListener('click', function () {
@@ -98,6 +128,7 @@
         var ring = L.querySelector('[data-ring]'); if (ring) { var p = Math.floor(d.done * 100 / Math.max(1, d.total)); ring.style.setProperty('--p', p); ring.querySelector('[data-pct]').textContent = p + '%'; }
         var li = L.querySelector('.yl-ltopic li.on'); if (li) { li.classList.add('done'); li.querySelector('.st').innerHTML = '<svg width="14" height="14" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"/></svg>'; }
         if (d.course_completed) { showToast(T.courseDone); }
+        else if (d.total && d.done >= d.total) { var fb = L.querySelector('[data-yl-finish-box]'); if (fb) fb.hidden = false; }
         if (d.auto && sameSite(d.next)) setTimeout(function () { window.location.href = sameSite(d.next); }, 900);
       }).catch(function (d) { done.disabled = false; label.textContent = T.complete; showToast((d && d.message) || T.network); });
     });

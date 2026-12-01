@@ -4,9 +4,10 @@
  *
  *   GET  /yalla-lms/v1/auth/config
  *   POST /yalla-lms/v1/auth/code       { channel, target, purpose?, fallback? }
- *   POST /yalla-lms/v1/auth/verify     { challenge, code, remember? }
+ *   POST /yalla-lms/v1/auth/verify     { challenge, code, remember?, token? }
+ *   POST /yalla-lms/v1/auth/confirm    {}  (signed in: code to the user's own phone or email)
  *   POST /yalla-lms/v1/auth/password   { channel, identifier, password, remember? }
- *   POST /yalla-lms/v1/auth/register   { token?, first_name, last_name, email, phone, password }
+ *   POST /yalla-lms/v1/auth/register   { token?, first_name, last_name, email, phone, password, country, city, birth_date, job_title, agree, remember? }
  *   POST /yalla-lms/v1/auth/reset      { challenge, code, password }
  *   POST /yalla-lms/v1/admin/test-otp  { phone }   (administrators)
  *
@@ -64,6 +65,17 @@ final class Auth_Rest {
 				'methods'             => 'POST',
 				'permission_callback' => $public,
 				'callback'            => array( $this, 'verify' ),
+			)
+		);
+		register_rest_route(
+			self::NS,
+			'/auth/confirm',
+			array(
+				'methods'             => 'POST',
+				'permission_callback' => function ( WP_REST_Request $request ) {
+					return is_user_logged_in() ? $this->public_permission( $request ) : false;
+				},
+				'callback'            => array( $this, 'confirm' ),
 			)
 		);
 		register_rest_route(
@@ -127,7 +139,11 @@ final class Auth_Rest {
 	}
 
 	public function verify( WP_REST_Request $r ) {
-		return $this->respond( $this->auth->sign_in_with_code( (string) $r['challenge'], (string) $r['code'], ! empty( $r['remember'] ) ) );
+		return $this->respond( $this->auth->sign_in_with_code( (string) $r['challenge'], (string) $r['code'], ! empty( $r['remember'] ), (string) $r['token'] ) );
+	}
+
+	public function confirm() {
+		return $this->respond( $this->auth->request_confirm_code() );
 	}
 
 	public function password( WP_REST_Request $r ) {
@@ -136,10 +152,11 @@ final class Auth_Rest {
 
 	public function register_user( WP_REST_Request $r ) {
 		$fields = array();
-		foreach ( array( 'first_name', 'last_name', 'email', 'phone', 'password' ) as $k ) {
+		foreach ( array( 'first_name', 'last_name', 'email', 'phone', 'password', 'country', 'city', 'birth_date', 'job_title' ) as $k ) {
 			$fields[ $k ] = (string) $r[ $k ];
 		}
-		return $this->respond( $this->auth->register( (string) $r['token'], $fields, true ) );
+		$fields['agree'] = ! empty( $r['agree'] );
+		return $this->respond( $this->auth->register( (string) $r['token'], $fields, null === $r['remember'] ? true : ! empty( $r['remember'] ) ) );
 	}
 
 	public function reset( WP_REST_Request $r ) {

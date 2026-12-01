@@ -95,7 +95,7 @@ $to_ts   = strtotime( $range['to'] . ' 12:00:00 UTC' );
 </div>
 <div class="yl-tile"><div class="k"><?php esc_html_e( 'New enrolments', 'yalla-lms' ); ?><?php $delta( $k['enrolments_delta'] ); ?></div><b><?php echo esc_html( number_format( $k['enrolments'] ) ); ?></b><small><?php esc_html_e( 'Free and paid', 'yalla-lms' ); ?></small></div>
 <div class="yl-tile"><div class="k"><?php esc_html_e( 'Completions', 'yalla-lms' ); ?><?php $delta( $k['completions_delta'] ); ?></div><b><?php echo esc_html( number_format( $k['completions'] ) ); ?></b><small><?php esc_html_e( 'Courses finished in the range', 'yalla-lms' ); ?></small></div>
-<div class="yl-tile"><div class="k"><?php esc_html_e( 'Active students', 'yalla-lms' ); ?><?php $delta( $k['active_delta'] ); ?></div><b><?php echo esc_html( number_format( $k['active'] ) ); ?></b><small><?php esc_html_e( 'Opened a course in the range', 'yalla-lms' ); ?></small></div>
+<div class="yl-tile"><div class="k"><?php esc_html_e( 'Active students', 'yalla-lms' ); ?><?php $delta( $k['active_delta'] ); ?></div><b><?php echo esc_html( number_format( $k['active'] ) ); ?></b><small><?php esc_html_e( 'Enrolled or studied in the range', 'yalla-lms' ); ?></small></div>
 <div class="yl-tile"><div class="k"><?php esc_html_e( 'Exam pass rate', 'yalla-lms' ); ?>
 	<?php
 	if ( null !== $k['pass_rate'] && null !== $k['pass_rate_prev'] ) {

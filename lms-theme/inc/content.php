@@ -102,6 +102,12 @@ add_filter( 'render_block', 'yalla_theme_heading_ids', 10, 2 );
  * @return array<int,array{title:string,items:array<int,array{q:string,a:string}>}>
  */
 function yalla_theme_faq_groups( $page_id ) {
+	if ( 'builder' === get_post_meta( (int) $page_id, '_elementor_edit_mode', true ) ) {
+		$groups = yalla_theme_elementor_faq_groups( $page_id );
+		if ( $groups ) {
+			return $groups;
+		}
+	}
 	$groups = array();
 	$cur    = -1;
 	foreach ( yalla_theme_flat_blocks( parse_blocks( (string) get_post_field( 'post_content', $page_id ) ) ) as $b ) {

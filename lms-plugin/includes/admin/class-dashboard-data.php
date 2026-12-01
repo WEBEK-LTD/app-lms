@@ -20,63 +20,163 @@ final class Dashboard_Data {
 		return function_exists( 'wc_get_orders' );
 	}
 
-	/** @return array{total:float,count:int,prev:float,daily:array<string,float>}|null */
+	/** The last 30 days as site-time dates (Y-m-d), oldest first, each set to 0. */
+	public static function days() {
+		$days = array();
+		$now  = time();
+		for ( $i = self::DAYS - 1; $i >= 0; $i-- ) {
+			$days[ wp_date( 'Y-m-d', $now - $i * DAY_IN_SECONDS ) ] = 0;
+		}
+		return $days;
+	}
+
+	/**
+	 * Paid orders (completed or processing) in the last 30 days and the 30 before,
+	 * net of refunds. Refunds are not orders of their own here.
+	 *
+	 * @return array{total:float,count:int,prev:float,daily:array<string,float>}|null
+	 */
 	public static function revenue() {
 		if ( ! self::has_store() ) {
 			return null;
 		}
-		$cached = get_transient( 'yalla_dash_revenue' );
+		$key    = 'yalla_dash_revenue_' . wp_date( 'Ymd' );
+		$cached = get_transient( $key );
 		if ( is_array( $cached ) ) {
 			return $cached;
 		}
-		$since  = gmdate( 'Y-m-d', time() - 2 * self::DAYS * DAY_IN_SECONDS );
 		$orders = wc_get_orders(
 			array(
+				'type'         => 'shop_order',
 				'status'       => array( 'wc-completed', 'wc-processing' ),
-				'date_created' => '>=' . $since,
+				'date_created' => '>=' . ( time() - 2 * self::DAYS * DAY_IN_SECONDS ),
 				'limit'        => -1,
 				'return'       => 'objects',
 			)
 		);
-		$cut    = time() - self::DAYS * DAY_IN_SECONDS;
+		$days   = self::days();
+		$first  = key( $days );
 		$out    = array(
 			'total' => 0.0,
 			'count' => 0,
 			'prev'  => 0.0,
-			'daily' => array(),
+			'daily' => array_map( 'floatval', $days ),
 		);
-		for ( $i = self::DAYS - 1; $i >= 0; $i-- ) {
-			$out['daily'][ gmdate( 'Y-m-d', time() - $i * DAY_IN_SECONDS ) ] = 0.0;
-		}
 		foreach ( $orders as $o ) {
 			$t     = $o->get_date_created() ? $o->get_date_created()->getTimestamp() : 0;
-			$total = (float) $o->get_total();
-			if ( $t >= $cut ) {
+			$total = (float) $o->get_total() - (float) $o->get_total_refunded();
+			$d     = wp_date( 'Y-m-d', $t );
+			if ( $d >= $first ) {
 				$out['total'] += $total;
 				++$out['count'];
-				$d = gmdate( 'Y-m-d', $t );
 				if ( isset( $out['daily'][ $d ] ) ) {
 					$out['daily'][ $d ] += $total;
 				}
-			} else {
+			} elseif ( $t >= time() - 2 * self::DAYS * DAY_IN_SECONDS ) {
 				$out['prev'] += $total;
 			}
 		}
-		set_transient( 'yalla_dash_revenue', $out, 10 * MINUTE_IN_SECONDS );
+		set_transient( $key, $out, 10 * MINUTE_IN_SECONDS );
 		return $out;
 	}
 
+	/** Forgets the cached revenue (an order changed). */
+	public static function forget() {
+		delete_transient( 'yalla_dash_revenue_' . wp_date( 'Ymd' ) );
+	}
+
+	/** The latest real orders: no checkout drafts, no refunds. */
 	public static function recent_orders( $limit = 5 ) {
 		if ( ! self::has_store() ) {
 			return null;
 		}
+		$statuses = array_diff( array_keys( wc_get_order_statuses() ), array( 'wc-checkout-draft' ) );
 		return wc_get_orders(
 			array(
+				'type'    => 'shop_order',
+				'status'  => array_values( $statuses ),
 				'limit'   => $limit,
 				'orderby' => 'date',
 				'order'   => 'DESC',
 			)
 		);
+	}
+
+	/**
+	 * Enrolments, active students and top courses for the last 30 days: the
+	 * same figures as Reports for that range, so the two screens agree.
+	 *
+	 * @return array
+	 */
+	public static function learning() {
+		return Reports::data( Report_Math::range( '30', '', '', wp_date( 'Y-m-d' ) ), get_current_user_id() );
+	}
+
+	/**
+	 * Exams that close today and live classes starting today, soonest first.
+	 *
+	 * @return array<int,array{0:int,1:string,2:string,3:string,4:string}> time, icon, title, detail, url
+	 */
+	public static function today() {
+		$tz    = wp_timezone();
+		$start = ( new \DateTimeImmutable( 'today', $tz ) )->getTimestamp();
+		$end   = $start + DAY_IN_SECONDS;
+		$out   = array();
+		$lives = get_posts(
+			array(
+				'post_type'      => \YallaLMS\Live\Live::TYPE,
+				'post_status'    => 'publish',
+				'posts_per_page' => 10,
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
+				'meta_key'       => \YallaLMS\Live\Live::START, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- a handful of live classes, for the admin.
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+					array(
+						'key'     => \YallaLMS\Live\Live::START,
+						'value'   => array( max( $start, time() - 3 * HOUR_IN_SECONDS ), $end ),
+						'compare' => 'BETWEEN',
+						'type'    => 'NUMERIC',
+					),
+				),
+			)
+		);
+		foreach ( $lives as $id ) {
+			$l = \YallaLMS\Live\Live::get( $id );
+			if ( $l ) {
+				$out[] = array( (int) $l['starts_at'], 'video', $l['title'], wp_date( get_option( 'time_format' ), $l['starts_at'] ) . ( $l['course'] ? ' · ' . get_the_title( $l['course'] ) : '' ), Yalla_Admin::url( 'live', array( 'id' => $id ) ) );
+			}
+		}
+		$exams = get_posts(
+			array(
+				'post_type'      => \YallaLMS\Exams\Exam::TYPE,
+				'post_status'    => 'publish',
+				'posts_per_page' => 200, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- ids only, to find today's exam deadlines.
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
+			)
+		);
+		foreach ( $exams as $id ) {
+			$ends = (string) \YallaLMS\Exams\Exam::settings( $id )['ends_at'];
+			if ( '' === $ends ) {
+				continue;
+			}
+			try {
+				$at = ( new \DateTimeImmutable( $ends, $tz ) )->getTimestamp();
+			} catch ( \Exception $e ) {
+				continue;
+			}
+			if ( $at >= $start && $at < $end ) {
+				/* translators: %s: time */
+				$out[] = array( $at, 'clipboard-check', get_the_title( $id ), sprintf( __( 'Closes at %s', 'yalla-lms' ), wp_date( get_option( 'time_format' ), $at ) ), Yalla_Admin::url( 'exam', array( 'id' => $id ) ) );
+			}
+		}
+		usort(
+			$out,
+			function ( $a, $b ) {
+				return $a[0] - $b[0];
+			}
+		);
+		return $out;
 	}
 
 	/** New accounts in the last 30 days and the 30 before. */
@@ -109,7 +209,7 @@ final class Dashboard_Data {
 		global $wpdb;
 		$t     = Installer::table( 'auth_log' );
 		$since = gmdate( 'Y-m-d H:i:s', time() - DAY_IN_SECONDS );
-		$row   = $wpdb->get_row( $wpdb->prepare( "SELECT SUM(event='code_sent' AND ok=1) sent, SUM(event='code_sent' AND ok=0) failed, SUM(event='signed_in' AND ok=1) signed FROM {$t} WHERE created_at >= %s", $since ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$row   = $wpdb->get_row( $wpdb->prepare( "SELECT SUM(event='code_sent' AND ok=1) sent, SUM(event='code_sent' AND ok=0) failed, COUNT(DISTINCT CASE WHEN event='signed_in' AND ok=1 AND channel='code' THEN user_id END) signed FROM {$t} WHERE created_at >= %s", $since ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$sent  = (int) ( $row['sent'] ?? 0 );
 		$fail  = (int) ( $row['failed'] ?? 0 );
 		return array(

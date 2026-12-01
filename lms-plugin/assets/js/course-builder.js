@@ -106,6 +106,7 @@
           '<div class="yb-split"><button type="button" class="yb-btn pri" data-a="primary"' + (B.readOnly ? ' disabled' : '') + '>' + esc(primary) + '</button>' +
           '<button type="button" class="yb-btn pri yb-caret" data-a="more" aria-label="' + esc(__('More publishing options', 'yalla-lms')) + '" aria-haspopup="true"' + (B.readOnly ? ' disabled' : '') + '>' + icon('chevron-down', 16) + '</button>' +
           '<div class="yb-pop" data-pop="more" hidden>' +
+            (st !== 'publish' && st !== 'private' && st !== 'future' ? '<button type="button" class="yb-m-only" data-a="draft">' + icon('pencil', 16) + esc(__('Save draft', 'yalla-lms')) + '</button>' : '') +
             (st !== 'publish' && canPub ? '<button type="button" data-a="schedule">' + icon('calendar', 16) + esc(__('Schedule…', 'yalla-lms')) + '</button>' : '') +
             (st === 'publish' || st === 'future' || st === 'pending' || st === 'private' ? '<button type="button" data-a="draft">' + icon('pencil', 16) + esc(__('Switch to draft', 'yalla-lms')) + '</button>' : '') +
             (c.can.trash ? '<button type="button" class="danger" data-a="trash">' + icon('trash-2', 16) + esc(__('Move to trash', 'yalla-lms')) + '</button>' : '') +
@@ -197,10 +198,9 @@
     if (s['public']) return '<div class="yb-note">' + icon('info', 16) + esc(__('This course is public, so it’s free. Turn off “Public Course” to sell it.', 'yalla-lms')) + '</div>';
     var h = '<div class="yb-two"><div class="yb-f"><label class="yb-lab">' + esc(__('Pricing Model', 'yalla-lms')) + '</label>' + seg('settings.price_type', [['free', __('Free', 'yalla-lms')], ['paid', __('Paid', 'yalla-lms')]], s.price_type) + '</div>';
     if (s.price_type === 'paid') {
-      h += '<div class="yb-f"><label class="yb-lab" for="yb-pur">' + esc(__('Purchase Options', 'yalla-lms')) + '</label><select id="yb-pur" class="yb-in" data-bind="settings.purchase">' +
-        [['one_time', __('One-time purchase only', 'yalla-lms')], ['subscription', __('Subscription only', 'yalla-lms')], ['both', __('Subscription and one-time purchase', 'yalla-lms')], ['membership', __('Membership only', 'yalla-lms')], ['all', __('All of the above', 'yalla-lms')]].map(function (o) { return '<option value="' + o[0] + '"' + (s.purchase === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></div></div>' +
-        '<div class="yb-two"><div class="yb-f" data-field="price"><label class="yb-lab" for="yb-price">' + esc(__('Regular Price', 'yalla-lms')) + '</label><div class="yb-money"><span>' + esc(cur) + '</span>' + input('settings.price', money(s.price), 'id="yb-price" type="number" min="0" step="0.01" inputmode="decimal"') + '</div></div>' +
-        '<div class="yb-f" data-field="sale_price"><label class="yb-lab" for="yb-sale">' + esc(__('Sale Price', 'yalla-lms')) + ' <span class="yb-opt">' + esc(__('optional', 'yalla-lms')) + '</span></label><div class="yb-money"><span>' + esc(cur) + '</span>' + input('settings.sale_price', money(s.sale_price), 'id="yb-sale" type="number" min="0" step="0.01" inputmode="decimal"') + '</div></div></div>';
+      h += '<div class="yb-f"><label class="yb-lab">' + esc(__('WooCommerce product', 'yalla-lms')) + '</label><div class="yb-hint" style="min-height:48px">' + icon('info', 15) + (+s.wc_product_id ? '<span>' + esc(sprintf(__('Sold through WooCommerce product #%d.', 'yalla-lms'), +s.wc_product_id)) + ' <a href="' + esc(B.editLink + (+s.wc_product_id)) + '" target="_blank" rel="noopener">' + esc(__('Open product', 'yalla-lms')) + '</a></span>' : '<span>' + esc(S.c.store.woocommerce ? __('A WooCommerce product is made for this course when you save it.', 'yalla-lms') : __('Activate WooCommerce to sell this course.', 'yalla-lms')) + '</span>') + '</div></div></div>' +
+        '<div class="yb-two"><div class="yb-f" data-field="price"><label class="yb-lab" for="yb-price">' + esc(__('Regular Price', 'yalla-lms')) + '</label><div class="yb-money"><span>' + esc(cur) + '</span>' + input('settings.price', money(s.price), 'id="yb-price" type="number" min="0" step="0.01" inputmode="decimal" style="padding-inline-start:calc(24px + ' + String(cur).length + 'ch)"') + '</div></div>' +
+        '<div class="yb-f" data-field="sale_price"><label class="yb-lab" for="yb-sale">' + esc(__('Sale Price', 'yalla-lms')) + ' <span class="yb-opt">' + esc(__('optional', 'yalla-lms')) + '</span></label><div class="yb-money"><span>' + esc(cur) + '</span>' + input('settings.sale_price', money(s.sale_price), 'id="yb-sale" type="number" min="0" step="0.01" inputmode="decimal" style="padding-inline-start:calc(24px + ' + String(cur).length + 'ch)"') + '</div></div></div>';
       if (S.c.store.note) h += '<div class="yb-hint">' + icon('info', 15) + esc(S.c.store.note) + '</div>';
     } else {
       h += '<div></div></div><div class="yb-hint">' + icon('info', 15) + esc(__('Students enrol with one click.', 'yalla-lms')) + '</div>';
@@ -260,7 +260,7 @@
   function curriculum() {
     var tree = S.c.curriculum, st = S.c.stats;
     var h = '<div class="yb-cur">' +
-      '<div class="yb-cur-hd"><div><h2>' + esc(__('Curriculum', 'yalla-lms')) + '</h2><span class="yb-mut">' + esc(sprintf(__('%1$d topics · %2$d lessons · %3$d assignments', 'yalla-lms'), tree.length, st.lessons, st.assignments) + (st.exams ? ' · ' + sprintf(_n('%d exam', '%d exams', st.exams, 'yalla-lms'), st.exams) : '') + (st.live ? ' · ' + sprintf(_n('%d live class', '%d live classes', st.live, 'yalla-lms'), st.live) : '')) + (st.runtime ? ' · ' + esc(runtime(st.runtime)) : '') + '</span></div>' +
+      '<div class="yb-cur-hd"><div><h2>' + esc(__('Curriculum', 'yalla-lms')) + '</h2><span class="yb-mut">' + esc(sprintf(_n('%d topic', '%d topics', tree.length, 'yalla-lms'), tree.length) + ' · ' + sprintf(_n('%d lesson', '%d lessons', st.lessons, 'yalla-lms'), st.lessons) + ' · ' + sprintf(_n('%d assignment', '%d assignments', st.assignments, 'yalla-lms'), st.assignments) + (st.exams ? ' · ' + sprintf(_n('%d exam', '%d exams', st.exams, 'yalla-lms'), st.exams) : '') + (st.live ? ' · ' + sprintf(_n('%d live class', '%d live classes', st.live, 'yalla-lms'), st.live) : '')) + (st.runtime ? ' · ' + esc(runtime(st.runtime)) : '') + '</span></div>' +
       '<span class="yb-saved" data-cur-state></span></div>';
     if (!tree.length) {
       h += '<div class="yb-card yb-empty">' + icon('layers', 26) + '<b>' + esc(__('Start with a topic', 'yalla-lms')) + '</b><span>' + esc(__('Topics group your lessons, exams and assignments, for example “Week 1” or “Introduction”.', 'yalla-lms')) + '</span><button type="button" class="yb-btn pri" data-a="add-topic">' + icon('plus', 16) + esc(__('Add topic', 'yalla-lms')) + '</button></div>';
@@ -457,6 +457,9 @@
     v = v || {};
     var src = v.source || '';
     var all = [['html5', __('Upload', 'yalla-lms')], ['youtube', 'YouTube'], ['vimeo', 'Vimeo'], ['bunny', 'Bunny Stream'], ['external', __('External file URL', 'yalla-lms')], ['embedded', __('Embed code', 'yalla-lms')], ['shortcode', __('Shortcode', 'yalla-lms')]];
+    // Settings › Course › Preferred Video Source (a video saved earlier keeps its own source).
+    var allowed = Array.isArray(B.videoSources) ? B.videoSources : null;
+    if (allowed) all = all.filter(function (o) { return allowed.indexOf(o[0]) !== -1 || o[0] === src; });
     var h = '<div class="yb-f"><label class="yb-lab" for="' + prefix + '-src">' + esc(__('Video source', 'yalla-lms')) + '</label><select id="' + prefix + '-src" class="yb-in" data-v="source"><option value="">' + esc(__('No video', 'yalla-lms')) + '</option>' + all.map(function (o) { return '<option value="' + o[0] + '"' + (src === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></div>';
     h += '<div data-vsrc>' + videoSource(v) + '</div>';
     return h;
@@ -726,7 +729,7 @@
   function itemDialog(type, ti, ii) {
     var existing = ii != null ? S.c.curriculum[ti].items[ii] : null;
     var m = modal(existing ? (type === 'assignment' ? __('Edit assignment', 'yalla-lms') : __('Edit lesson', 'yalla-lms')) : (type === 'assignment' ? __('New assignment', 'yalla-lms') : __('New lesson', 'yalla-lms')), '<div class="yb-loading">' + esc(__('Loading…', 'yalla-lms')) + '</div>', '', true);
-    var load = existing ? api('GET', 'items/' + existing.id) : Promise.resolve({ type: type, title: '', content: '', settings: {}, files: [], featured: null, status: 'publish' });
+    var load = existing ? api('GET', 'items/' + existing.id) : Promise.resolve({ type: type, title: '', content: '', settings: JSON.parse(JSON.stringify((B.itemDefaults || {})[type] || {})), files: [], featured: null, status: 'publish' });
     load.then(function (d) { fillItem(m, d, ti, ii); }).catch(function (e) { closeModal(); fail(e); });
   }
 

@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Closing panel with a headline and two buttons.
+ * A banner with a headline and two buttons.
  */
 class Yalla_Theme_Widget_Cta extends Yalla_Theme_Widget {
 
@@ -45,75 +45,86 @@ class Yalla_Theme_Widget_Cta extends Yalla_Theme_Widget {
 	protected function register_controls() {
 		$d = yalla_theme_copy_defaults();
 		$this->start_controls_section( 'content', array( 'label' => __( 'Call to action', 'yalla' ) ) );
-		$this->add_control(
-			'eyebrow',
+		$this->text_controls(
 			array(
-				'label'   => __( 'Eyebrow', 'yalla' ),
-				'type'    => \Elementor\Controls_Manager::TEXT,
-				'default' => __( 'Start learning', 'yalla' ),
+				'eyebrow' => array( __( 'Eyebrow', 'yalla' ), __( 'Start learning', 'yalla' ) ),
+				'title'   => array( __( 'Headline ({accent})', 'yalla' ), $d['cta_title'], \Elementor\Controls_Manager::TEXT, $this->accent_help() ),
+				'text'    => array( __( 'Text', 'yalla' ), '', \Elementor\Controls_Manager::TEXTAREA ),
+				'btn1'    => array( __( 'First button', 'yalla' ), $d['cta_btn1'] ),
 			)
 		);
-		$this->add_control(
-			'title',
+		$this->select_control(
+			'btn1_kind',
+			__( 'First button opens', 'yalla' ),
 			array(
-				'label'   => __( 'Headline ({accent})', 'yalla' ),
-				'type'    => \Elementor\Controls_Manager::TEXT,
-				'default' => $d['cta_title'],
-			)
+				'link'     => __( 'The link below', 'yalla' ),
+				'whatsapp' => __( 'WhatsApp (number from the Customizer)', 'yalla' ),
+			),
+			'link'
 		);
 		$this->add_control(
-			'text',
+			'btn1_url',
 			array(
-				'label' => __( 'Text', 'yalla' ),
-				'type'  => \Elementor\Controls_Manager::TEXTAREA,
+				'label'       => __( 'Link', 'yalla' ),
+				'type'        => \Elementor\Controls_Manager::URL,
+				'description' => __( 'Empty: the course catalogue.', 'yalla' ),
 			)
 		);
-		foreach ( array(
-			'btn1' => $d['cta_btn1'],
-			'btn2' => $d['cta_btn2'],
-		) as $id => $label ) {
-			$this->add_control(
-				$id,
-				array(
-					/* translators: %s: button */
-					'label'   => 'btn1' === $id ? __( 'First button', 'yalla' ) : __( 'Second button', 'yalla' ),
-					'type'    => \Elementor\Controls_Manager::TEXT,
-					'default' => $label,
-				)
-			);
-			$this->add_control(
-				$id . '_url',
-				array(
-					'label' => __( 'Link', 'yalla' ),
-					'type'  => \Elementor\Controls_Manager::URL,
-				)
-			);
-		}
+		$this->text_controls( array( 'btn2' => array( __( 'Second button', 'yalla' ), $d['cta_btn2'] ) ) );
+		$this->add_control(
+			'btn2_url',
+			array(
+				'label'       => __( 'Link', 'yalla' ),
+				'type'        => \Elementor\Controls_Manager::URL,
+				'description' => __( 'Empty: the contact page.', 'yalla' ),
+			)
+		);
+		$this->select_control(
+			'background',
+			__( 'Background', 'yalla' ),
+			array(
+				'panel' => __( 'Panel', 'yalla' ),
+				'soft'  => __( 'Soft', 'yalla' ),
+			),
+			'panel'
+		);
 		$this->end_controls_section();
+		$this->style_controls( false );
 	}
 
 	/**
 	 * Output.
 	 */
 	protected function render() {
-		$s  = $this->get_settings_for_display();
-		$u1 = ! empty( $s['btn1_url']['url'] ) ? $s['btn1_url']['url'] : yalla_theme_courses_url();
-		$u2 = ! empty( $s['btn2_url']['url'] ) ? $s['btn2_url']['url'] : yalla_theme_template_url( 'page-templates/contact.php' );
-		echo '<section class="yl-banner yl-panel-card yl-el-cta"><div>';
-		if ( $s['eyebrow'] ) {
-			echo '<p class="yl-eb is-hi">' . esc_html( $s['eyebrow'] ) . '</p>';
-		}
-		echo '<h2 class="yl-h2">' . yalla_theme_accent( (string) $s['title'], 'yl-hi' ) . '</h2>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by yalla_theme_accent().
-		if ( $s['text'] ) {
-			echo '<p class="yl-on-mut">' . esc_html( $s['text'] ) . '</p>';
-		}
-		echo '</div><div class="yl-row">';
-		if ( $s['btn1'] && $u1 ) {
-			echo yalla_theme_button( (string) $s['btn1'], $u1, 'is-cta', 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+		$s    = $this->get_settings_for_display();
+		$soft = isset( $s['background'] ) && 'soft' === $s['background'];
+		$u1   = $this->url( $s, 'btn1_url' );
+		$u2   = $this->url( $s, 'btn2_url' );
+		$u2   = $u2 ? $u2 : yalla_theme_template_url( 'page-templates/contact.php' );
+		$btns = '';
+		if ( isset( $s['btn1_kind'] ) && 'whatsapp' === $s['btn1_kind'] ) {
+			$wa = preg_replace( '/[^0-9]/', '', (string) get_theme_mod( 'yalla_whatsapp', '' ) );
+			if ( $wa && $s['btn1'] ) {
+				$btns .= '<a class="yl-btn is-cta" href="' . esc_url( 'https://wa.me/' . $wa ) . '">' . yalla_theme_icon( 'chat', 17 ) . esc_html( $s['btn1'] ) . '</a>';
+			}
+		} else {
+			$u1 = $u1 ? $u1 : yalla_theme_courses_url();
+			if ( $s['btn1'] && $u1 ) {
+				$btns .= yalla_theme_button( (string) $s['btn1'], $u1, 'is-cta', 'arrow' );
+			}
 		}
 		if ( $s['btn2'] && $u2 ) {
-			echo yalla_theme_button( (string) $s['btn2'], $u2, 'is-ghost' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+			$btns .= yalla_theme_button( (string) $s['btn2'], $u2, $soft ? 'is-line' : 'is-ghost' );
 		}
-		echo '</div></section>';
+		$this->part(
+			'template-parts/page/banner',
+			array(
+				'eyebrow' => (string) $s['eyebrow'],
+				'title'   => $this->txt( $s, 'title' ),
+				'text'    => (string) $s['text'],
+				'buttons' => $btns,
+				'tone'    => $soft ? 'soft' : 'panel',
+			)
+		);
 	}
 }

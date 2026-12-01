@@ -45,7 +45,10 @@ final class Yalla_Admin {
 		add_action( 'admin_post_yalla_activate', array( $this, 'handle_activate' ) );
 		add_action( 'admin_post_yalla_deactivate', array( $this, 'handle_deactivate' ) );
 		add_action( 'admin_post_yalla_check', array( $this, 'handle_check' ) );
+		add_action( 'admin_post_yalla_waabek_numbers', array( $this, 'handle_waabek_numbers' ) );
+		add_action( 'admin_post_yalla_pretty_links', array( $this, 'handle_pretty_links' ) );
 		add_action( 'admin_post_yalla_save_settings', array( $this, 'handle_save' ) );
+		add_action( 'admin_post_yalla_reset_settings', array( $this, 'handle_reset' ) );
 		add_action( 'admin_post_yalla_device_signout', array( $this, 'handle_device_signout' ) );
 		add_action( 'admin_post_yalla_devices_reset', array( $this, 'handle_devices_reset' ) );
 		add_action( 'admin_post_yalla_grade', array( $this, 'handle_grade' ) );
@@ -72,6 +75,12 @@ final class Yalla_Admin {
 		);
 	}
 
+	/** Rows per page in Yalla Admin lists (Settings › General › Pagination). */
+	public static function per_page() {
+		$n = (int) yalla_lms()->settings()->get( 'general.pagination', 20 );
+		return max( 5, min( 100, $n > 0 ? $n : 20 ) );
+	}
+
 	public function user_can_use( $user = null ) {
 		$user = $user ? $user : wp_get_current_user();
 		if ( ! $user || ! $user->exists() ) {
@@ -93,6 +102,10 @@ final class Yalla_Admin {
 	}
 
 	public function menu() {
+		// Settings › Yalla Admin › Who Uses It: no menu item for roles that can't open it.
+		if ( ! $this->user_can_use() ) {
+			return;
+		}
 		$cap = current_user_can( 'manage_options' ) ? 'manage_options' : 'read';
 		add_menu_page(
 			'Yalla LMS',
@@ -138,6 +151,10 @@ final class Yalla_Admin {
 				),
 			)
 		);
+		// Settings: image fields pick from the media library.
+		if ( isset( $_GET['view'] ) && 'settings' === $_GET['view'] && current_user_can( 'upload_files' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			wp_enqueue_media();
+		}
 		// phpcs:ignore WordPress.Security.NonceVerification
 		if ( isset( $_GET['view'] ) && 'course' === $_GET['view'] ) {
 			wp_enqueue_media();
@@ -183,7 +200,8 @@ final class Yalla_Admin {
 			wp_die( esc_html__( 'You do not have access to Yalla Admin.', 'yalla-lms' ) );
 		}
 		$state = $this->license->state();
-		$theme = 'Light' === $this->settings->get( 'admin.admin_theme' ) ? 'light' : 'dark';
+		$theme = strtolower( (string) $this->settings->get( 'admin.admin_theme', 'Dark' ) );
+		$theme = in_array( $theme, array( 'light', 'dark', 'auto' ), true ) ? $theme : 'dark';
 		$flash = $this->take_flash();
 
 		if ( in_array( $state, array( 'none', 'invalid' ), true ) ) {
@@ -201,11 +219,11 @@ final class Yalla_Admin {
 		}
 
 		$view  = isset( $_GET['view'] ) ? sanitize_key( $_GET['view'] ) : 'dashboard'; // phpcs:ignore WordPress.Security.NonceVerification
-		$views = array( 'dashboard', 'settings', 'students', 'courses', 'course', 'assignments', 'qa', 'announcements', 'exams', 'exam', 'bank', 'results', 'reports', 'instructors', 'certificates', 'live', 'demo' );
+		$views = array( 'dashboard', 'settings', 'students', 'courses', 'course', 'assignments', 'qa', 'announcements', 'exams', 'exam', 'bank', 'results', 'reports', 'instructors', 'certificates', 'live', 'demo', 'gradebook' );
 		if ( ! in_array( $view, $views, true ) ) {
 			$view = 'soon';
 		}
-		if ( in_array( $view, array( 'courses', 'course', 'assignments', 'qa', 'announcements', 'exams', 'exam', 'bank', 'results', 'reports', 'certificates', 'live' ), true ) && ! current_user_can( 'teach_yalla_lms' ) ) {
+		if ( in_array( $view, array( 'courses', 'course', 'assignments', 'qa', 'announcements', 'exams', 'exam', 'bank', 'results', 'reports', 'certificates', 'live', 'gradebook' ), true ) && ! current_user_can( 'teach_yalla_lms' ) ) {
 			$view = 'dashboard';
 		}
 		// Exam screens whose templates have longer names.
@@ -235,7 +253,7 @@ final class Yalla_Admin {
 	public function nav() {
 		$sections = array(
 			''         => array( array( 'dashboard', 'layout-dashboard', __( 'Dashboard', 'yalla-lms' ), true ), array( 'reports', 'chart-line', __( 'Reports', 'yalla-lms' ), true ) ),
-			'Learning' => array( array( 'courses', 'book-open', __( 'Courses', 'yalla-lms' ), true ), array( 'exams', 'clipboard-check', __( 'Exams', 'yalla-lms' ), true ), array( 'bank', 'layers', __( 'Question Bank', 'yalla-lms' ), true ), array( 'results', 'bar-chart', __( 'Exam Results', 'yalla-lms' ), true ), array( 'assignments', 'notebook-pen', __( 'Assignments', 'yalla-lms' ), true ), array( 'live', 'video', __( 'Live Classes', 'yalla-lms' ), true ), array( 'certificates', 'award', __( 'Certificates', 'yalla-lms' ), true ) ),
+			'Learning' => array( array( 'courses', 'book-open', __( 'Courses', 'yalla-lms' ), true ), array( 'exams', 'clipboard-check', __( 'Exams', 'yalla-lms' ), true ), array( 'bank', 'layers', __( 'Question Bank', 'yalla-lms' ), true ), array( 'results', 'bar-chart', __( 'Exam Results', 'yalla-lms' ), true ), array( 'assignments', 'notebook-pen', __( 'Assignments', 'yalla-lms' ), true ), array( 'gradebook', 'trophy', __( 'Gradebook', 'yalla-lms' ), true ), array( 'live', 'video', __( 'Live Classes', 'yalla-lms' ), true ), array( 'certificates', 'award', __( 'Certificates', 'yalla-lms' ), true ) ),
 			'People'   => array( array( 'students', 'users', __( 'Students', 'yalla-lms' ), true ), array( 'instructors', 'graduation-cap', __( 'Instructors', 'yalla-lms' ), true ), array( 'qa', 'messages-square', __( 'Q&A', 'yalla-lms' ), true ), array( 'announcements', 'megaphone', __( 'Announcements', 'yalla-lms' ), true ) ),
 			'Store'    => \YallaLMS\Payments\WooCommerce::store_nav( array( array( 'orders', 'receipt', __( 'Orders', 'yalla-lms' ), false ), array( 'products', 'package', __( 'Products & Bundles', 'yalla-lms' ), false ), array( 'coupons', 'ticket', __( 'Coupons', 'yalla-lms' ), false ) ) ),
 			'Site'     => array( array( 'pages', 'file-text', __( 'Pages & Blog', 'yalla-lms' ), false, admin_url( 'edit.php?post_type=page' ) ), array( 'media', 'image', __( 'Media', 'yalla-lms' ), false, admin_url( 'upload.php' ) ), array( 'theme', 'palette', __( 'Theme', 'yalla-lms' ), true, self::theme_url() ) ),
@@ -277,6 +295,37 @@ final class Yalla_Admin {
 		exit;
 	}
 
+	/** The banner's "Use Post name links": Settings › Permalinks › Post name. */
+	public function handle_pretty_links() {
+		$this->guard( 'yalla_pretty_links' );
+		if ( '' === (string) get_option( 'permalink_structure' ) ) {
+			global $wp_rewrite;
+			$wp_rewrite->set_permalink_structure( '/%postname%/' );
+			flush_rewrite_rules( true );
+		}
+		$this->flash( array( 'ok', __( 'Links now use post names, for example /courses/your-course/.', 'yalla-lms' ) ) );
+		wp_safe_redirect( self::url( 'dashboard' ) );
+		exit;
+	}
+
+	/** Settings › Login & Registration › Sending Number › Refresh the list. */
+	public function handle_waabek_numbers() {
+		$this->guard( 'yalla_waabek_numbers' );
+		$client = yalla_lms()->waabek();
+		if ( $client ) {
+			$client->forget_instances();
+			$list = $client->instances( true );
+			if ( is_wp_error( $list ) ) {
+				$this->flash( array( 'b', $list->get_error_message() ) );
+			} else {
+				/* translators: %d: number of WhatsApp numbers */
+				$this->flash( array( 'ok', sprintf( _n( '%d WhatsApp number loaded from Waabek.', '%d WhatsApp numbers loaded from Waabek.', count( $list ), 'yalla-lms' ), count( $list ) ) ) );
+			}
+		}
+		wp_safe_redirect( self::url( 'settings', array( 'tab' => 'login' ) ) );
+		exit;
+	}
+
 	public function handle_save() {
 		$this->guard( 'yalla_save_settings' );
 		$tab = isset( $_POST['tab'] ) ? sanitize_key( $_POST['tab'] ) : 'general'; // phpcs:ignore WordPress.Security.NonceVerification
@@ -286,6 +335,21 @@ final class Yalla_Admin {
 			$input = isset( $_POST['s'] ) && is_array( $_POST['s'] ) ? $_POST['s'] : array(); // phpcs:ignore WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput -- sanitised per field by the schema.
 			$this->settings->update( $this->settings->sanitize_tab( $tab, $input ) );
 			$this->flash( array( 'ok', __( 'Settings saved.', 'yalla-lms' ) ) );
+			do_action( 'yalla_lms_settings_saved', $tab );
+		}
+		wp_safe_redirect( self::url( 'settings', array( 'tab' => $tab ) ) );
+		exit;
+	}
+
+	/** Settings › any tab › Reset to defaults. */
+	public function handle_reset() {
+		$this->guard( 'yalla_reset_settings' );
+		$tab = isset( $_POST['tab'] ) ? sanitize_key( $_POST['tab'] ) : 'general'; // phpcs:ignore WordPress.Security.NonceVerification -- guard() checked it.
+		if ( ! yalla_lms()->gate()->can_write() ) {
+			$this->flash( array( 'b', __( 'Your Yallapp plan has ended, so settings are read-only. Renew it from your Yallapp dashboard.', 'yalla-lms' ) ) );
+		} elseif ( 'license' !== $tab ) {
+			$this->settings->reset_tab( $tab );
+			$this->flash( array( 'ok', __( 'This tab is back to its default settings.', 'yalla-lms' ) ) );
 			do_action( 'yalla_lms_settings_saved', $tab );
 		}
 		wp_safe_redirect( self::url( 'settings', array( 'tab' => $tab ) ) );

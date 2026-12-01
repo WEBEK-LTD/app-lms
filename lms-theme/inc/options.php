@@ -115,7 +115,7 @@ function yalla_theme_fonts() {
 function yalla_theme_corners() {
 	$c = (string) get_theme_mod( 'yalla_corners', '' );
 	if ( '' === $c ) {
-		$c = (string) yalla_theme_lms_setting( 'design.corner_style', 'Soft' );
+		$c = 'Soft';
 	}
 	$map = array(
 		'Sharp' => 0.35,

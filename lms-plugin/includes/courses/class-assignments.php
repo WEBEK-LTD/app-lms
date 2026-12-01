@@ -232,19 +232,20 @@ final class Assignments {
 			Enrolments::complete_item( (int) $row['user_id'], (int) $row['course_id'], 'assignment', (int) $row['assignment_id'] );
 		}
 		$row = self::get( $row['id'] );
-		self::notify_graded( $row );
+		// WhatsApp (Notifier, on this action) goes out before the email.
 		do_action( 'yalla_lms_assignment_graded', $row );
+		self::notify_graded( $row );
 		return $row;
 	}
 
 	private static function notify_graded( $row ) {
 		$u = get_userdata( (int) $row['user_id'] );
-		if ( ! $u || ! is_email( $u->user_email ) ) {
+		if ( ! $u || ! is_email( $u->user_email ) || ! \YallaLMS\Core\Emails::on( 'student_emails_assignment_graded', $u->ID ) ) {
 			return;
 		}
 		$s     = Lesson::assignment( (int) $row['assignment_id'] );
 		$title = get_the_title( (int) $row['assignment_id'] );
-		wp_mail(
+		\YallaLMS\Core\Mailer::send(
 			$u->user_email,
 			/* translators: %s: assignment */
 			sprintf( __( 'Your assignment “%s” was graded', 'yalla-lms' ), $title ),

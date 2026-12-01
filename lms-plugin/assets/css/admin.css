@@ -307,3 +307,16 @@ html.yl-html{padding-top:0!important;background:#09090b}
 .yl-demo-offer .t a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 .yl-demo-offer form{margin:0}
 @media (max-width:600px){.yl-demo-offer{flex-wrap:wrap}.yl-demo-offer form,.yl-demo-offer .yl-btn{width:100%}}
+/* Light/dark switch shows the mode it switches to. */
+.yl-root[data-yl-theme="light"] .yl-ic-sun,.yl-root:not([data-yl-theme="light"]) .yl-ic-moon{display:none}
+/* Phones: settings tabs scroll sideways above the form instead of filling the first screen. */
+@media (max-width:960px){
+ .yl-tabs{position:static;display:flex;gap:4px;overflow-x:auto;padding:6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+ .yl-tabs h6{display:none}
+ .yl-tabs a,.yl-tabs a.sub{flex:none;white-space:nowrap;padding:8px 12px}
+}
+.yl-set-found{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--chip);font-size:14px}
+.yl-set-found ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.yl-set-found a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.yl-root [hidden]{display:none!important}
+@media (max-width:600px){.yl-savebar .note{display:none}.yl-savebar{gap:8px;flex-wrap:wrap}}

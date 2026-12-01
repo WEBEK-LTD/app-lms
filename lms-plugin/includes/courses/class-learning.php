@@ -66,6 +66,11 @@ final class Learning {
 	/** Sends people who can't open a lesson back to the course page with the reason. */
 	public function guard() {
 		list( $course, $type, $id ) = self::current();
+		// Settings › Course › Course Visibility: visitors sign in to see course pages.
+		if ( $course && ! $type && ! is_user_logged_in() && is_singular( Post_Types::COURSE ) && yalla_lms()->settings()->enabled( 'course.course_visibility' ) ) {
+			wp_safe_redirect( wp_login_url( get_permalink( $course ) ) );
+			exit;
+		}
 		if ( ! $type ) {
 			return;
 		}
@@ -324,7 +329,7 @@ final class Learning {
 				'permission_callback' => $signed_in,
 				'callback'            => function ( WP_REST_Request $r ) {
 					$course = (int) $r->get_param( 'course' );
-					if ( ! yalla_lms()->settings()->enabled( 'course.course_retake' ) || ! Enrolments::is_enrolled( get_current_user_id(), $course ) ) {
+					if ( ! self::can_restart( get_current_user_id(), $course ) ) {
 						return new WP_Error( 'no_retake', __( 'This course can’t be retaken.', 'yalla-lms' ), array( 'status' => 403 ) );
 					}
 					Enrolments::reset_progress( get_current_user_id(), $course );
@@ -332,6 +337,40 @@ final class Learning {
 				},
 			)
 		);
+	}
+
+	/**
+	 * May the student reset their progress? Course Retake covers completed courses,
+	 * Course Reset Progress covers courses still in progress (with some progress).
+	 *
+	 * @param int $user_id   Student.
+	 * @param int $course_id Course.
+	 * @return bool
+	 */
+	public static function can_restart( $user_id, $course_id ) {
+		$row = $user_id ? Enrolments::get( $user_id, $course_id ) : null;
+		if ( ! $row || ! in_array( $row['status'], Enrolments::ACTIVE, true ) ) {
+			return false;
+		}
+		$set = yalla_lms()->settings();
+		if ( 'completed' === $row['status'] ) {
+			return $set->enabled( 'course.course_retake' );
+		}
+		return $set->enabled( 'course.course_reset_progress' ) && ( (int) $row['progress'] > 0 || Enrolments::progress_map( $user_id, $course_id ) );
+	}
+
+	/**
+	 * Settings › Course › Course Completion Process: may the student press
+	 * "Complete the course" now? Flexible: any time; Strict: at 100%.
+	 *
+	 * @param array $row Enrolment.
+	 * @return bool
+	 */
+	public static function can_complete( $row ) {
+		if ( ! $row || 'active' !== $row['status'] ) {
+			return false;
+		}
+		return 100 === (int) $row['progress'] || 'Strict' !== yalla_lms()->settings()->get( 'course.course_completion_process' );
 	}
 
 	/** Where "Continue learning" goes: the last opened item, else the first open one. */
@@ -388,8 +427,11 @@ final class Learning {
 
 	/** Assets for course and learning pages. */
 	public static function assets() {
-		wp_enqueue_style( 'yalla-fonts', 'https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters
+		\YallaLMS\Core\Design::enqueue_fonts();
 		wp_enqueue_style( 'yalla-learn', UI::asset( 'css/learn.css' ), array(), YALLA_LMS_VERSION );
+		if ( ! has_action( 'wp_head', array( \YallaLMS\Core\Design::class, 'head' ) ) ) {
+			add_action( 'wp_head', array( \YallaLMS\Core\Design::class, 'head' ), 99 );
+		}
 		wp_enqueue_script( 'yalla-learn', UI::asset( 'js/learn.js' ), array(), YALLA_LMS_VERSION, true );
 		wp_localize_script(
 			'yalla-learn',

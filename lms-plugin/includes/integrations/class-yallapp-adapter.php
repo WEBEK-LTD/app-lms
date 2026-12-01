@@ -203,7 +203,7 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 					'includes'     => Course::lines( $post->ID, 'materials' ),
 				),
 				'categories'         => $this->terms( Post_Types::CATEGORY, $post->ID ),
-				'has_checkout'       => ! $this->is_free( $post->ID ),
+				'has_checkout'       => ! $this->is_free( $post->ID ) && 'Open website checkout' === yalla_lms()->settings()->get( 'yallapp.buying_from_the_app', 'Open website checkout' ),
 				'qna'                => $this->qna_enabled( $post->ID ),
 				'website_url'        => get_permalink( $post ),
 				'can_restart'        => $user_id ? $this->can_reset_progress( $post->ID, $user_id ) : false,
@@ -362,6 +362,7 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 			'completed'   => $user_id > 0 && 'completed' === Enrolments::item_status( $user_id, 'lesson', $post->ID ),
 			'previous_id' => $p,
 			'next_id'     => $n,
+			'protection'  => yalla_lms()->protection() ? yalla_lms()->protection()->app_policy( (int) $user_id ) : null,
 		);
 	}
 
@@ -400,7 +401,7 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 	}
 
 	public function can_reset_progress( $course_id, $user_id ) {
-		return yalla_lms()->settings()->enabled( 'course.course_retake' ) && $this->is_enrolled( $course_id, $user_id );
+		return \YallaLMS\Courses\Learning::can_restart( (int) $user_id, (int) $course_id );
 	}
 
 	public function reset_progress( $course_id, $user_id ) {
@@ -434,7 +435,7 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 			'course_id'          => Curriculum::course_of( 'exam', $exam->ID ),
 			'title'              => (string) $exam->post_title,
 			'question_count'     => (int) $tot['questions'],
-			'time_limit_seconds' => $s['time_limit'] ? (int) $s['time_limit'] * MINUTE_IN_SECONDS : null,
+			'time_limit_seconds' => 'question' === $s['time_mode'] ? ( $s['question_time'] ? (int) $s['question_time'] * (int) $tot['questions'] : null ) : ( $s['time_limit'] ? (int) $s['time_limit'] * MINUTE_IN_SECONDS : null ),
 			'pass_percent'       => (int) $s['pass_mark'],
 			'attempts_allowed'   => $s['max_attempts'] ? (int) $s['max_attempts'] : null,
 			'attempts_used'      => count( $all ),
@@ -464,8 +465,8 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 			return $exam;
 		}
 		$s = Exam::settings( $exam->ID );
-		if ( '' !== (string) $s['password'] && ! Attempts::open_attempt( $user_id, $exam->ID ) ) {
-			// The app never asks for passwords: the exam opens on the website.
+		if ( ( '' !== (string) $s['password'] || Exams::needs_identity( $exam->ID ) ) && ! Attempts::open_attempt( $user_id, $exam->ID ) ) {
+			// The app never asks for passwords or WhatsApp identity codes: the exam opens on the website.
 			return $this->webview_attempt( $exam );
 		}
 		$a = Attempts::start( (int) $user_id, $exam->ID, Curriculum::course_of( 'exam', $exam->ID ) );
@@ -836,10 +837,9 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 			$currency = (string) get_woocommerce_currency();
 			$symbol   = html_entity_decode( (string) get_woocommerce_currency_symbol( $currency ), ENT_QUOTES, 'UTF-8' );
 		} else {
-			// The setting reads like "EGP (E£)": the ISO code, then the symbol.
-			$setting  = (string) yalla_lms()->settings()->get( 'monetization.currency', 'EGP (E£)' );
-			$currency = strtoupper( substr( $setting, 0, 3 ) );
-			$symbol   = preg_match( '/\(([^)]+)\)/u', $setting, $m ) ? $m[1] : $currency;
+			// Courses are sold only through WooCommerce; without it the price is shown as the course page shows it.
+			$symbol   = (string) apply_filters( 'yalla_lms_currency_symbol', '$' );
+			$currency = (string) apply_filters( 'yalla_lms_currency_code', 'USD' );
 		}
 		$regular = (float) $s['price'];
 		$sale    = '' !== $s['sale_price'] ? (float) $s['sale_price'] : 0.0;
@@ -851,7 +851,7 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 		}
 		$now    = $sale > 0 && $sale < $regular ? $sale : $regular;
 		$amount = number_format( $now, floor( $now ) === $now ? 0 : 2, '.', ',' );
-		$text   = 'Right' !== yalla_lms()->settings()->get( 'monetization.currency_position', 'Left' ) ? $symbol . $amount : $amount . ' ' . $symbol;
+		$text   = $symbol . $amount;
 		if ( function_exists( 'wc_price' ) ) {
 			// As the store shows it (position, separators, decimals). The text of its HTML, without tags.
 			$text = trim( html_entity_decode( wp_strip_all_tags( wc_price( $now ) ), ENT_QUOTES, 'UTF-8' ) );

@@ -101,21 +101,23 @@ if ( $yalla_news ) {
 			<?php endif; ?>
 			<div class="yl-row yl-between yl-curr-hd">
 				<h2 class="<?php echo $yalla_noir ? 'yl-h3' : 'yl-h2'; ?>"><?php esc_html_e( 'Course content', 'yalla' ); ?></h2>
+				<?php if ( ! method_exists( '\\YallaLMS\\Courses\\Course', 'show_summary' ) || \YallaLMS\Courses\Course::show_summary() ) : ?>
 				<span class="yl-mut yl-sm">
-				<?php
-				$yalla_bits = array(
-					/* translators: %d: topics */
-					sprintf( _n( '%d topic', '%d topics', count( $yalla_tree ), 'yalla' ), count( $yalla_tree ) ),
-					/* translators: %d: lessons */
-					sprintf( _n( '%d lesson', '%d lessons', $yalla_c['lessons'], 'yalla' ), $yalla_c['lessons'] ),
-				);
-				if ( $yalla_c['exams'] ) {
-					/* translators: %d: exams */
-					$yalla_bits[] = sprintf( _n( '%d exam', '%d exams', $yalla_c['exams'], 'yalla' ), $yalla_c['exams'] );
-				}
-				echo esc_html( implode( ' · ', $yalla_bits ) );
-				?>
+					<?php
+					$yalla_bits = array(
+						/* translators: %d: topics */
+						sprintf( _n( '%d topic', '%d topics', count( $yalla_tree ), 'yalla' ), count( $yalla_tree ) ),
+						/* translators: %d: lessons */
+						sprintf( _n( '%d lesson', '%d lessons', $yalla_c['lessons'], 'yalla' ), $yalla_c['lessons'] ),
+					);
+					if ( $yalla_c['exams'] ) {
+						/* translators: %d: exams */
+						$yalla_bits[] = sprintf( _n( '%d exam', '%d exams', $yalla_c['exams'], 'yalla' ), $yalla_c['exams'] );
+					}
+					echo esc_html( implode( ' · ', $yalla_bits ) );
+					?>
 				</span>
+				<?php endif; ?>
 			</div>
 			<div class="yl-topics">
 				<?php

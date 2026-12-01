@@ -206,7 +206,8 @@ function yalla_theme_account_url() {
 function yalla_theme_header_actions( $context = 'header' ) {
 	$noir = 'noir' === yalla_theme_style();
 	echo '<div class="yl-acts">';
-	if ( $noir || 'drawer' === $context ) {
+	// The drawer carries a search form of its own.
+	if ( $noir && 'drawer' !== $context ) {
 		echo '<a class="yl-act is-icon yl-act-search" href="' . esc_url( home_url( '/?s=' ) ) . '" data-yl-search-open aria-label="' . esc_attr__( 'Search', 'yalla' ) . '">' . yalla_theme_icon( 'search', 19 ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon markup.
 	}
 	if ( function_exists( 'wc_get_cart_url' ) ) {
@@ -216,7 +217,7 @@ function yalla_theme_header_actions( $context = 'header' ) {
 		echo '<a class="yl-act is-icon yl-act-cart" href="' . esc_url( wc_get_cart_url() ) . '" aria-label="' . esc_attr( $label ) . '">' . yalla_theme_icon( 'bag', 18 ) . '<span class="yl-count" data-yl-cart-count' . ( $n ? '' : ' hidden' ) . '>' . (int) $n . '</span></a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon markup.
 	}
 	$langs = yalla_theme_languages();
-	if ( $langs && yalla_theme_lms_setting( 'theme.language_switcher_in_header', true ) ) {
+	if ( $langs && get_theme_mod( 'yalla_lang_switch', true ) ) {
 		$cur = $langs[0];
 		foreach ( $langs as $l ) {
 			if ( $l['active'] ) {
@@ -440,7 +441,7 @@ function yalla_theme_comment( $comment, $args, $depth ) {
 function yalla_theme_footer_columns() {
 	$locations = get_nav_menu_locations();
 	if ( ! empty( $locations['footer'] ) ) {
-		$items = wp_get_nav_menu_items( $locations['footer'] );
+		$items = yalla_theme_menu_without_paths( (array) wp_get_nav_menu_items( $locations['footer'] ) );
 		$cols  = array();
 		foreach ( (array) $items as $it ) {
 			if ( ! $it->menu_item_parent ) {
@@ -548,11 +549,62 @@ function yalla_theme_legal_fallback() {
 }
 
 /**
- * App store badges (only the links that are set).
+ * WhatsApp, phone and email in the footer (Customizer › Contact details),
+ * unless the footer option turns them off.
  */
-function yalla_theme_app_badges() {
-	$ios     = get_theme_mod( 'yalla_app_ios', '' );
-	$android = get_theme_mod( 'yalla_app_android', '' );
+function yalla_theme_footer_contact() {
+	if ( ! get_theme_mod( 'yalla_footer_contact', true ) ) {
+		return;
+	}
+	$wa_in = trim( (string) get_theme_mod( 'yalla_whatsapp', '' ) );
+	$wa    = preg_replace( '/[^0-9]/', '', $wa_in );
+	$phone = trim( (string) get_theme_mod( 'yalla_phone', '' ) );
+	$email = sanitize_email( (string) get_theme_mod( 'yalla_email', get_option( 'admin_email' ) ) );
+	$items = array();
+	if ( $wa ) {
+		$items[] = array( 'chat', __( 'WhatsApp', 'yalla' ), 0 === strpos( $wa_in, '+' ) ? $wa_in : '+' . $wa, 'https://wa.me/' . $wa );
+	}
+	if ( $phone ) {
+		$items[] = array( 'phone', __( 'Phone', 'yalla' ), $phone, 'tel:' . preg_replace( '/[^0-9+]/', '', $phone ) );
+	}
+	if ( $email ) {
+		$items[] = array( 'mail', __( 'Email', 'yalla' ), $email, 'mailto:' . $email );
+	}
+	if ( ! $items ) {
+		return;
+	}
+	echo '<ul class="yl-foot-contact">';
+	foreach ( $items as $it ) {
+		echo '<li><a href="' . esc_url( $it[3], array( 'https', 'tel', 'mailto' ) ) . '">' . yalla_theme_icon( $it[0], 16 ) . '<span class="screen-reader-text">' . esc_html( $it[1] ) . ' </span><span dir="ltr">' . esc_html( $it[2] ) . '</span></a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon markup.
+	}
+	echo '</ul>';
+}
+
+/**
+ * Social links set in Customizer › Yalla theme › Footer, as plain text links.
+ */
+function yalla_theme_social_links() {
+	$links = array();
+	foreach ( yalla_theme_social_networks() as $net => $name ) {
+		$url = (string) get_theme_mod( 'yalla_social_' . $net, '' );
+		if ( $url ) {
+			$links[] = '<li><a href="' . esc_url( $url ) . '" rel="noopener me" target="_blank">' . esc_html( $name ) . '</a></li>';
+		}
+	}
+	if ( $links ) {
+		echo '<ul class="yl-foot-social" aria-label="' . esc_attr__( 'Follow us', 'yalla' ) . '">' . implode( '', $links ) . '</ul>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+	}
+}
+
+/**
+ * App store badges (only the links that are set).
+ *
+ * @param string|null $ios     App Store link (null: the Customizer's).
+ * @param string|null $android Google Play link (null: the Customizer's).
+ */
+function yalla_theme_app_badges( $ios = null, $android = null ) {
+	$ios     = null === $ios ? get_theme_mod( 'yalla_app_ios', '' ) : $ios;
+	$android = null === $android ? get_theme_mod( 'yalla_app_android', '' ) : $android;
 	if ( ! $ios && ! $android ) {
 		return;
 	}
@@ -592,6 +644,31 @@ function yalla_theme_newsletter_form( $title = '' ) {
 }
 
 /**
+ * Hidden fields for the query arguments of a GET form's action URL. Browsers
+ * drop the query string of a GET form's action, so with Plain permalinks
+ * (?post_type=yl_course, ?yl_course_category=x) the form would land on the
+ * home page without them.
+ *
+ * @param string   $url  The form's action URL.
+ * @param string[] $skip Arguments the form sets itself.
+ * @return string Escaped HTML.
+ */
+function yalla_theme_action_fields( $url, array $skip = array() ) {
+	$query = (string) wp_parse_url( (string) $url, PHP_URL_QUERY );
+	if ( '' === $query ) {
+		return '';
+	}
+	wp_parse_str( $query, $vars );
+	$out = '';
+	foreach ( $vars as $k => $v ) {
+		if ( is_scalar( $v ) && ! in_array( (string) $k, $skip, true ) ) {
+			$out .= '<input type="hidden" name="' . esc_attr( (string) $k ) . '" value="' . esc_attr( (string) $v ) . '">';
+		}
+	}
+	return $out;
+}
+
+/**
  * Cart › Checkout › Done steps.
  *
  * @param int $current Current step (1-3).
@@ -607,4 +684,42 @@ function yalla_theme_steps( $current ) {
 		echo '<li' . ( $n === (int) $current ? ' class="on" aria-current="step"' : '' ) . '>' . esc_html( $n . ' · ' . $label ) . '</li>';
 	}
 	echo '</ol>';
+}
+
+/**
+ * Side block of a page head: an intro line and buttons (About).
+ *
+ * @param string $lead    Intro.
+ * @param array  $buttons Label, URL, classes and icon per button; buttons without a URL are skipped.
+ * @return string Escaped HTML.
+ */
+function yalla_theme_head_aside( $lead, array $buttons ) {
+	$out = $lead ? '<p class="yl-lead">' . esc_html( $lead ) . '</p>' : '';
+	$row = '';
+	foreach ( $buttons as $b ) {
+		if ( ! empty( $b[0] ) && ! empty( $b[1] ) ) {
+			$row .= yalla_theme_button( $b[0], $b[1], $b[2], $b[3] );
+		}
+	}
+	return $out . ( $row ? '<div class="yl-row yl-hero-btns">' . $row . '</div>' : '' );
+}
+
+/**
+ * Three images in a mosaic (About). Missing images become flat tone blocks.
+ *
+ * @param int[] $images Attachment ids.
+ * @return string Escaped HTML.
+ */
+function yalla_theme_mosaic( array $images ) {
+	$images = array_values( array_filter( array_map( 'intval', $images ) ) );
+	$out    = '<div class="yl-mosaic">';
+	for ( $i = 0; $i < 3; $i++ ) {
+		$img  = isset( $images[ $i ] ) ? $images[ $i ] : 0;
+		$out .= '<div class="yl-media yl-mosaic-' . (int) $i . ( $img ? '' : ' yl-tone t' . (int) ( $i + 1 ) ) . '">';
+		if ( $img ) {
+			$out .= wp_get_attachment_image( $img, 0 === $i ? 'yalla-wide' : 'yalla-card', false, array( 'alt' => '' ) );
+		}
+		$out .= '</div>';
+	}
+	return $out . '</div>';
 }

@@ -79,7 +79,7 @@ $user        = wp_get_current_user();
 	<label class="yl-cmd" for="yl-cmd"><?php UI::e_icon( 'search', 16 ); ?><input id="yl-cmd" type="search" placeholder="<?php esc_attr_e( 'Search settings…', 'yalla-lms' ); ?>" data-yl-search></label>
 	<span class="yl-grow"></span>
 	<a class="yl-btn ghost" href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" rel="noopener"><?php UI::e_icon( 'external-link', 15 ); ?><span class="yl-hide-sm"><?php esc_html_e( 'View site', 'yalla-lms' ); ?></span></a>
-	<button class="yl-btn ghost" type="button" data-yl-theme-toggle aria-label="<?php esc_attr_e( 'Switch light or dark', 'yalla-lms' ); ?>"><?php UI::e_icon( 'dark' === $theme ? 'sun' : 'moon', 17 ); ?></button>
+	<button class="yl-btn ghost" type="button" data-yl-theme-toggle aria-label="<?php esc_attr_e( 'Switch light or dark', 'yalla-lms' ); ?>"><?php UI::e_icon( 'sun', 17, 'yl-ic-sun' ); ?><?php UI::e_icon( 'moon', 17, 'yl-ic-moon' ); ?></button>
 	<a class="yl-btn ghost" href="<?php echo esc_url( wp_logout_url( wp_login_url() ) ); ?>" aria-label="<?php esc_attr_e( 'Log out', 'yalla-lms' ); ?>"><?php UI::e_icon( 'log-out', 17 ); ?></a>
 	<?php
 	$yl_n  = trim( $user->first_name . ' ' . $user->last_name );
@@ -94,6 +94,9 @@ $user        = wp_get_current_user();
 	<div class="yl-banner b" role="alert"><?php UI::e_icon( 'triangle-alert', 18 ); ?><span><?php esc_html_e( 'Your Yallapp plan has ended. Students keep the courses they bought, but nothing new can be published, sold or changed until you renew it in your Yallapp dashboard.', 'yalla-lms' ); ?></span></div>
 	<?php elseif ( 'grace' === $state ) : ?>
 	<div class="yl-banner w" role="status"><?php UI::e_icon( 'triangle-alert', 18 ); ?><span><?php esc_html_e( 'Yalla LMS can’t reach Yallapp to confirm your plan. Everything keeps working for 72 hours while it retries.', 'yalla-lms' ); ?></span></div>
+	<?php endif; ?>
+	<?php if ( ! \YallaLMS\Courses\Post_Types::pretty_links() && current_user_can( 'manage_options' ) ) : ?>
+	<div class="yl-banner w" role="status"><?php UI::e_icon( 'triangle-alert', 18 ); ?><span style="flex:1"><?php esc_html_e( 'Your site uses Plain links (Settings › Permalinks). Courses still work, but links look like ?yl_lesson=… and some servers and caches handle them badly. Switch to Post name links for clean course addresses.', 'yalla-lms' ); ?></span><a class="yl-btn" style="flex:none" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=yalla_pretty_links' ), 'yalla_pretty_links' ) ); ?>"><?php esc_html_e( 'Use Post name links', 'yalla-lms' ); ?></a></div>
 	<?php endif; ?>
 	<?php if ( $flash ) : ?>
 	<div class="yl-alert <?php echo esc_attr( $flash[0] ); ?>" role="status"><?php UI::e_icon( 'b' === $flash[0] ? 'triangle-alert' : 'circle-check', 17 ); ?><span><?php echo esc_html( $flash[1] ); ?></span></div>

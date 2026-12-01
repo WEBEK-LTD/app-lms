@@ -49,27 +49,32 @@ if ( yalla_lms()->protection() ) {
 	yalla_lms()->protection()->activate( 'text' );
 }
 the_post();
-?><!doctype html>
+$yl_framed = \YallaLMS\Core\Design::open( 'learning_area', 'yl-learn-page' );
+if ( ! $yl_framed ) :
+	?><!doctype html>
 <html <?php language_attributes(); ?> data-yl-theme="<?php echo esc_attr( 'Light' === $theme ? 'light' : ( 'Auto' === $theme ? 'auto' : 'dark' ) ); ?>">
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<?php wp_head(); ?>
-<style>:root{--yl-brand:<?php echo esc_html( $brand ? $brand : '#3DDC97' ); ?>}</style>
+	<?php wp_head(); ?>
 </head>
 <body <?php body_class( 'yl-learn-page' ); ?>>
-<?php wp_body_open(); ?>
-<div class="yl-learn" data-yl-learn data-type="<?php echo esc_attr( $type ); ?>" data-id="<?php echo (int) $item_id; ?>" data-course="<?php echo (int) $course_id; ?>">
+	<?php
+	wp_body_open();
+endif;
+?>
+<div class="yl-learn" data-yl-learn data-type="<?php echo esc_attr( $type ); ?>" data-id="<?php echo (int) $item_id; ?>" data-course="<?php echo (int) $course_id; ?>" data-course-url="<?php echo esc_url( get_permalink( $course_id ) ); ?>">
 <header class="yl-lh">
 	<a class="yl-lbtn yl-sq" href="<?php echo esc_url( get_permalink( $course_id ) ); ?>" aria-label="<?php esc_attr_e( 'Back to the course', 'yalla-lms' ); ?>"><?php UI::e_icon( 'arrow-left', 18 ); ?></a>
-	<a class="yl-lh-title" href="<?php echo esc_url( get_permalink( $course_id ) ); ?>"><?php echo esc_html( get_the_title( $course_id ) ); ?></a>
+	<a class="yl-lh-title" dir="auto" href="<?php echo esc_url( get_permalink( $course_id ) ); ?>"><?php echo esc_html( get_the_title( $course_id ) ); ?></a>
 	<?php if ( $enrolled ) : ?>
 	<div class="yl-lh-prog" aria-label="<?php esc_attr_e( 'Your progress', 'yalla-lms' ); ?>">
-	<span><b data-done><?php echo (int) $vm['done']; ?></b> / <?php echo (int) $vm['total']; ?> <em><?php esc_html_e( 'completed', 'yalla-lms' ); ?></em></span>
+	<span><bdi dir="ltr"><b data-done><?php echo (int) $vm['done']; ?></b> / <?php echo (int) $vm['total']; ?></bdi> <em><?php esc_html_e( 'completed', 'yalla-lms' ); ?></em></span>
 	<i class="yl-bar"><i data-bar style="width:<?php echo (int) $vm['pct']; ?>%"></i></i>
 	</div>
 	<?php endif; ?>
+	<?php \YallaLMS\Core\Design::switch_button( 'yl-lbtn yl-sq' ); ?>
 	<button class="yl-lbtn yl-side-toggle" type="button" data-yl-toggle-side aria-label="<?php esc_attr_e( 'Course content', 'yalla-lms' ); ?>"><?php UI::e_icon( 'list', 18 ); ?></button>
 	<?php if ( $enrolled && 'lesson' === $type && ! $locked ) : ?>
 	<button class="yl-lbtn pri<?php echo $is_done ? ' done' : ''; ?>" type="button" data-yl-complete <?php disabled( $is_done ); ?>><?php UI::e_icon( 'check', 17 ); ?><span><?php echo $is_done ? esc_html__( 'Completed', 'yalla-lms' ) : esc_html__( 'Mark as complete', 'yalla-lms' ); ?></span></button>
@@ -82,6 +87,15 @@ the_post();
 	<main class="yl-lmain" id="yl-main">
 	<?php if ( $preview ) : ?>
 	<div class="yl-lnote"><?php UI::e_icon( 'eye', 17 ); ?><span><?php esc_html_e( 'You’re watching a free preview. Enrol to open every lesson and track your progress.', 'yalla-lms' ); ?></span></div>
+	<?php endif; ?>
+
+	<?php
+	// Every item done but the course not completed yet (auto-complete off): one clear way to finish.
+	$erow = $enrolled ? Enrolments::get( $uid, $course_id ) : null;
+	if ( $erow && 'active' === $erow['status'] ) :
+		$ready = $vm['total'] && $vm['done'] >= $vm['total'] && Learning::can_complete( array_merge( $erow, array( 'progress' => 100 ) ) );
+		?>
+	<div class="yl-lnote yl-lfinish" data-yl-finish-box<?php echo $ready ? '' : ' hidden'; ?>><?php UI::e_icon( 'award', 17 ); ?><span><?php esc_html_e( 'You finished every item in this course.', 'yalla-lms' ); ?></span><button class="yl-lbtn pri" type="button" data-yl-finish><?php esc_html_e( 'Complete the course', 'yalla-lms' ); ?></button></div>
 	<?php endif; ?>
 
 	<?php if ( $locked ) : ?>
@@ -111,7 +125,13 @@ the_post();
 	<h1 class="yl-lh1"><?php the_title(); ?></h1>
 		<?php
 		if ( 'live' === $type ) {
+			// Settings › Content Protection › Show On › Live class page.
+			if ( yalla_lms()->protection() ) {
+				yalla_lms()->protection()->activate( 'live' );
+			}
+			echo '<div class="yl-protect yl-protect-text" data-yl-protect="live">';
 			UI::template( 'learn/live-item', compact( 'item_id', 'is_done' ) );
+			echo '</div>';
 		}
 		?>
 
@@ -122,7 +142,7 @@ the_post();
 			/* translators: %d: number of files */
 			$tabs['files'] = sprintf( __( 'Exercise files (%d)', 'yalla-lms' ), count( $files ) );
 		}
-		$qa_on = Course::get( $course_id, 'qa' ) && \YallaLMS\Courses\Community::can_see_qa( $uid, $course_id );
+		$qa_on = \YallaLMS\Core\Design::feature( 'q_and_a' ) && Course::get( $course_id, 'qa' ) && \YallaLMS\Courses\Community::can_see_qa( $uid, $course_id );
 		if ( $qa_on ) {
 			$tabs['qa'] = __( 'Q&A', 'yalla-lms' );
 		}
@@ -155,7 +175,8 @@ endforeach;
 			echo $settings['time_value'] ? esc_html( sprintf( $units[ $settings['time_unit'] ], $settings['time_value'] ) ) : esc_html__( 'No limit', 'yalla-lms' );
 			?>
 		</b></div>
-		<div><span><?php esc_html_e( 'Files', 'yalla-lms' ); ?></span><b><?php echo $settings['upload_limit'] ? esc_html( sprintf( /* translators: 1: files 2: MB */ _n( 'Up to %1$d file, %2$d MB each', 'Up to %1$d files, %2$d MB each', $settings['upload_limit'], 'yalla-lms' ), $settings['upload_limit'], $settings['max_file_mb'] ) ) : esc_html__( 'Text answer only', 'yalla-lms' ); ?></b></div>
+			<?php $lim = \YallaLMS\Courses\Assignments::limits( $item_id ); // The site's caps (Settings › Assignments) apply too. ?>
+		<div><span><?php esc_html_e( 'Files', 'yalla-lms' ); ?></span><b><?php echo $lim['files'] ? esc_html( sprintf( /* translators: 1: files 2: MB */ _n( 'Up to %1$d file, %2$d MB each', 'Up to %1$d files, %2$d MB each', $lim['files'], 'yalla-lms' ), $lim['files'], $lim['mb'] ) ) : esc_html__( 'Text answer only', 'yalla-lms' ); ?></b></div>
 		</div>
 		<?php endif; ?>
 		<div class="yl-prose yl-protect yl-protect-text" data-yl-protect="text"><?php the_content(); ?></div>
@@ -258,11 +279,11 @@ else :
 		<?php
 		if ( $all_locked ) :
 			?>
-			<span class="yl-lockhint"><?php UI::e_icon( 'lock', 13 ); ?><?php echo esc_html( preg_replace( '/^(Unlocks on|Finish) /', '', $t['items'][0]['locked'] ) ); ?></span>
+			<span class="yl-lockhint"><?php UI::e_icon( 'lock', 13 ); ?><?php echo esc_html( $t['items'][0]['locked'] ); ?></span>
 			<?php
 		else :
 			?>
-			<span class="c"><?php echo (int) $t['done']; ?> / <?php echo count( $t['items'] ); ?></span><?php endif; ?>
+			<span class="c" dir="ltr"><?php echo (int) $t['done']; ?> / <?php echo count( $t['items'] ); ?></span><?php endif; ?>
 		</summary>
 		<ol>
 		<?php foreach ( $t['items'] as $it ) : ?>
@@ -305,6 +326,12 @@ else :
 	</aside>
 </div>
 </div>
-<?php wp_footer(); ?>
+<?php
+if ( $yl_framed ) :
+	\YallaLMS\Core\Design::close( 'learning_area' );
+else :
+	wp_footer();
+	?>
 </body>
 </html>
+<?php endif; ?>

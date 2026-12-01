@@ -34,6 +34,48 @@ final class Devices {
 		add_filter( 'wp_authenticate_user', array( $this, 'classic_login_check' ), 99 );
 		add_action( 'init', array( $this, 'touch' ), 20 );
 		add_action( 'clear_auth_cookie', array( $this, 'on_logout' ) );
+		// A new password ends every session (WordPress only invalidates the cookies): the device list follows.
+		add_action( 'wp_set_password', array( $this, 'on_password_set' ), 10, 2 );
+		add_action( 'profile_update', array( $this, 'on_profile_update' ), 10, 2 );
+	}
+
+	/**
+	 * Ends every session and clears the device list. A browser that signs in
+	 * again right after (the one that changed the password) is recorded anew.
+	 *
+	 * @param int $user_id User.
+	 */
+	public function forget_all( $user_id ) {
+		global $wpdb;
+		$user_id = (int) $user_id;
+		if ( ! $user_id ) {
+			return;
+		}
+		\WP_Session_Tokens::get_instance( $user_id )->destroy_all();
+		$wpdb->delete( Installer::table( 'devices' ), array( 'user_id' => $user_id ) ); // phpcs:ignore WordPress.DB
+	}
+
+	/**
+	 * After wp_set_password() (password reset, dashboard password change).
+	 *
+	 * @param string $password Unused.
+	 * @param int    $user_id  User.
+	 */
+	public function on_password_set( $password, $user_id ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundBeforeLastUsed -- the wp_set_password action's arguments.
+		$this->forget_all( $user_id );
+	}
+
+	/**
+	 * After wp_update_user() with a new password (profile screens).
+	 *
+	 * @param int     $user_id  User.
+	 * @param WP_User $old_user The user before the update.
+	 */
+	public function on_profile_update( $user_id, $old_user ) {
+		$now = get_userdata( (int) $user_id );
+		if ( $now && $old_user instanceof WP_User && $old_user->user_pass !== $now->user_pass ) {
+			$this->forget_all( $user_id );
+		}
 	}
 
 	/** Students only: admins and instructors are never limited. */
@@ -355,7 +397,7 @@ final class Devices {
 		do_action( 'yalla_lms_shared_account_suspected', $user, $kind, $count );
 		$to = get_option( 'admin_email' );
 		if ( is_email( $to ) ) {
-			wp_mail(
+			\YallaLMS\Core\Mailer::send(
 				$to,
 				/* translators: %s: student name */
 				sprintf( __( 'Possible shared account: %s', 'yalla-lms' ), $user->display_name ),

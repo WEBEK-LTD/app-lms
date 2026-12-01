@@ -45,6 +45,9 @@ final class Demo {
 	/** Site options the theme's starter may set. */
 	const READING = array( 'show_on_front', 'page_on_front', 'page_for_posts', 'wp_page_for_privacy_policy' );
 
+	/** The theme whose settings get the demo photos. */
+	const THEME = 'yalla';
+
 	/** @var array The record being written during an import. */
 	private $rec = array();
 
@@ -334,6 +337,7 @@ final class Demo {
 		if ( function_exists( 'yalla_theme_starter_run' ) ) {
 			$this->starter();
 		}
+		$this->theme_photos( $d );
 
 		wp_defer_term_counting( false );
 		if ( function_exists( 'yalla_theme_flush_course_cache' ) ) {
@@ -402,12 +406,13 @@ final class Demo {
 
 	/** A cover image for a post, set as its featured image. */
 	private function cover( $post_id, $title, $slug ) {
-		if ( ! Cover::can_draw() ) {
-			return 0;
-		}
-		$png = Cover::png( Cover::layout( $this->seed++, Cover::WIDTH, Cover::HEIGHT, $this->rtl ), array( Cover::initial( $title ) ), $this->palette, Cover::WIDTH, Cover::HEIGHT );
 		/* translators: %s: course, post or path title */
-		$id = Cover::attach( $png, 'yalla-demo-' . $slug, sprintf( __( 'Demo: %s', 'yalla-lms' ), $title ), $title, $post_id );
+		$label = sprintf( __( 'Demo: %s', 'yalla-lms' ), $title );
+		$id    = Photos::attach( $slug, $label, $title, $post_id );
+		if ( ! $id && Cover::can_draw() ) {
+			$png = Cover::png( Cover::layout( $this->seed++, Cover::WIDTH, Cover::HEIGHT, $this->rtl ), array( Cover::initial( $title ) ), $this->palette, Cover::WIDTH, Cover::HEIGHT );
+			$id  = Cover::attach( $png, 'yalla-demo-' . $slug, $label, $title, $post_id );
+		}
 		if ( $id ) {
 			update_post_meta( $id, self::MARK, 1 );
 			$this->track( 'attachments', $id );
@@ -732,6 +737,64 @@ final class Demo {
 		$this->save();
 	}
 
+	/**
+	 * Photos for the theme's home hero, the "why us" section and the About
+	 * page. The theme's own settings are only filled where they are empty,
+	 * and remove puts them back.
+	 *
+	 * @param array $d Demo data.
+	 */
+	private function theme_photos( array $d ) {
+		$alt  = isset( $d['photos'] ) ? (array) $d['photos'] : array();
+		$text = function ( $key ) use ( $alt ) {
+			return isset( $alt[ $key ] ) ? (string) $alt[ $key ] : '';
+		};
+		$key  = 'theme_mods_' . self::theme();
+		$mods = get_option( $key );
+		$mods = is_array( $mods ) ? $mods : array();
+		$set  = array();
+		foreach ( array(
+			'yalla_hero_image' => 'hero',
+			'yalla_why_image'  => 'why',
+		) as $mod => $photo ) {
+			if ( ! empty( $mods[ $mod ] ) ) {
+				continue;
+			}
+			$id = Photos::attach( $photo, $text( $photo ), $text( $photo ) );
+			if ( $id ) {
+				update_post_meta( $id, self::MARK, 1 );
+				$this->track( 'attachments', $id );
+				$mods[ $mod ] = $id;
+				$set[ $mod ]  = $id;
+			}
+		}
+		if ( $set ) {
+			update_option( $key, $mods );
+			$this->rec['mods']       = $set;
+			$this->rec['mods_theme'] = self::theme();
+		}
+		// About: a featured image and two more for the page's photo mosaic.
+		$about = isset( $this->rec['starter']['about'] ) ? (int) $this->rec['starter']['about'] : 0;
+		if ( $about && 'page' === get_post_type( $about ) ) {
+			foreach ( array( 'about-1', 'about-2', 'about-3' ) as $i => $photo ) {
+				$id = Photos::attach( $photo, $text( $photo ), $text( $photo ), $about );
+				if ( $id ) {
+					update_post_meta( $id, self::MARK, 1 );
+					$this->track( 'attachments', $id );
+					if ( 0 === $i ) {
+						set_post_thumbnail( $about, $id );
+					}
+				}
+			}
+		}
+		$this->save();
+	}
+
+	/** The Yalla theme's stylesheet: the active child theme when there is one. */
+	private static function theme() {
+		return self::THEME === get_template() ? get_stylesheet() : self::THEME;
+	}
+
 	/* -------------------------------------------------------------- remove */
 
 	/**
@@ -881,9 +944,22 @@ final class Demo {
 
 	/** Front page, menu locations and the starter's page list, back to how they were. */
 	private static function restore_settings( array $r ) {
+		if ( ! empty( $r['mods'] ) ) {
+			$key  = 'theme_mods_' . ( isset( $r['mods_theme'] ) ? $r['mods_theme'] : self::THEME );
+			$mods = get_option( $key );
+			if ( is_array( $mods ) ) {
+				foreach ( (array) $r['mods'] as $mod => $id ) {
+					if ( isset( $mods[ $mod ] ) && (int) $mods[ $mod ] === (int) $id ) {
+						unset( $mods[ $mod ] );
+					}
+				}
+				update_option( $key, $mods );
+			}
+		}
 		$demo_pages = isset( $r['items']['posts']['page'] ) ? array_map( 'intval', $r['items']['posts']['page'] ) : array();
 		foreach ( (array) $r['options'] as $o => $pair ) {
-			if ( in_array( $o, self::READING, true ) && get_option( $o ) === $pair[1] ) {
+			// Compared as text: the import recorded ids as numbers, the database gives them back as strings.
+			if ( in_array( $o, self::READING, true ) && (string) get_option( $o ) === (string) $pair[1] ) {
 				update_option( $o, $pair[0] );
 			}
 		}

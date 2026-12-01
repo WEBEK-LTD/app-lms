@@ -40,6 +40,10 @@ final class Yallapp_Bridge {
 		if ( ! interface_exists( '\Yallapp\Lms\Lms_Adapter' ) || ! class_exists( '\Yallapp\Lms\Base_Adapter' ) ) {
 			return;
 		}
+		// Settings › Mobile App › Allow Yallapp to Connect.
+		if ( ! yalla_lms()->settings()->enabled( 'yallapp.allow_yallapp_to_connect' ) ) {
+			return;
+		}
 		add_filter( self::ADAPTER_FILTER, array( __CLASS__, 'adapter' ), 5 );
 	}
 

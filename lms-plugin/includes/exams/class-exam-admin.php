@@ -268,9 +268,10 @@ final class Exam_Admin {
 				'bankUrl'   => Yalla_Admin::url( 'bank' ),
 				'examUrl'   => Yalla_Admin::url( 'exam' ),
 				'defaults'  => array(
-					'type'    => $def_type[ (string) $set->get( 'exams.default_question_type', 'Single choice' ) ] ?? 'single',
-					'answers' => max( 2, min( 10, (int) $set->get( 'exams.default_answer_count', 4 ) ) ),
-					'case'    => (bool) $set->enabled( 'exams.case_sensitive_text_answers' ),
+					'type'     => $def_type[ (string) $set->get( 'exams.default_question_type', 'Single choice' ) ] ?? 'single',
+					'answers'  => max( 2, min( 10, (int) $set->get( 'exams.default_answer_count', 4 ) ) ),
+					'case'     => (bool) $set->enabled( 'exams.case_sensitive_text_answers' ),
+					'keywords' => max( 0, min( 26, (int) $set->get( 'exams.personality_keywords', 0 ) ) ),
 				),
 			),
 			$extra
@@ -417,10 +418,11 @@ final class Exam_Admin {
 	public static function person( array $a ) {
 		$u = $a['user_id'] ? get_userdata( $a['user_id'] ) : null;
 		if ( $u ) {
+			$phone = preg_replace( '/\D/', '', (string) get_user_meta( $u->ID, \YallaLMS\Auth\Phone::META, true ) );
 			return array(
 				'name'  => Builder_Rest::user_name( $u ),
 				'email' => $u->user_email,
-				'phone' => '',
+				'phone' => '' !== $phone ? '+' . $phone : '',
 				'guest' => false,
 			);
 		}
@@ -722,9 +724,7 @@ final class Exam_Admin {
 		if ( ! $a || ! self::can_manage( $a['exam_id'] ) || ! current_user_can( 'manage_yalla_lms' ) ) {
 			wp_die( esc_html__( 'Only an admin can delete results.', 'yalla-lms' ), 403 );
 		}
-		global $wpdb;
-		$wpdb->delete( self::t(), array( 'id' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the plugin's own attempts table.
-		do_action( 'yalla_lms_exam_attempt_deleted', $a );
+		Attempts::delete( $a );
 		self::flash( array( 'ok', __( 'The attempt was deleted.', 'yalla-lms' ) ) );
 		wp_safe_redirect( Yalla_Admin::url( 'results', array( 'exam' => $a['exam_id'] ) ) );
 		exit;
@@ -755,9 +755,24 @@ final class Exam_Admin {
 			)
 		);
 		// phpcs:enable
-		$head = array( __( 'Attempt', 'yalla-lms' ), __( 'Exam', 'yalla-lms' ), __( 'Course', 'yalla-lms' ), __( 'Student', 'yalla-lms' ), __( 'Email', 'yalla-lms' ), __( 'Phone', 'yalla-lms' ), __( 'Try', 'yalla-lms' ), __( 'Status', 'yalla-lms' ), __( 'Result', 'yalla-lms' ), __( 'Score', 'yalla-lms' ), __( 'Out of', 'yalla-lms' ), __( 'Percent', 'yalla-lms' ), __( 'Started', 'yalla-lms' ), __( 'Finished', 'yalla-lms' ), __( 'Time (seconds)', 'yalla-lms' ), __( 'Window leaves', 'yalla-lms' ) );
+		// Settings › Exams › Columns in Excel export.
+		$want = (array) yalla_lms()->settings()->get( 'exams.columns_in_excel_export', array() );
+		$on   = function ( $col ) use ( $want ) {
+			return in_array( $col, $want, true );
+		};
+		$head = array_merge(
+			$on( 'Report ID' ) ? array( __( 'Attempt', 'yalla-lms' ) ) : array(),
+			array( __( 'Exam', 'yalla-lms' ), __( 'Course', 'yalla-lms' ), __( 'Student', 'yalla-lms' ), __( 'Email', 'yalla-lms' ), __( 'Phone', 'yalla-lms' ), __( 'Try', 'yalla-lms' ) ),
+			$on( 'Status' ) ? array( __( 'Status', 'yalla-lms' ), __( 'Result', 'yalla-lms' ) ) : array(),
+			$on( 'Points' ) ? array( __( 'Score', 'yalla-lms' ), __( 'Out of', 'yalla-lms' ) ) : array(),
+			$on( 'Score' ) ? array( __( 'Percent', 'yalla-lms' ) ) : array(),
+			$on( 'Keywords' ) ? array( __( 'Keywords', 'yalla-lms' ) ) : array(),
+			$on( 'Start/End date' ) ? array( __( 'Started', 'yalla-lms' ), __( 'Finished', 'yalla-lms' ) ) : array(),
+			$on( 'Duration' ) ? array( __( 'Time (seconds)', 'yalla-lms' ) ) : array(),
+			array( __( 'Window leaves', 'yalla-lms' ) )
+		);
 		$cols = array();
-		if ( $exam ) {
+		if ( $exam && $on( 'Questions' ) ) {
 			// One column per question with the student's answer.
 			foreach ( $res['rows'] as $a ) {
 				foreach ( $a['questions'] as $r ) {
@@ -783,23 +798,16 @@ final class Exam_Admin {
 		$labels = self::status_labels();
 		foreach ( $res['rows'] as $a ) {
 			$p    = self::person( $a );
-			$line = array(
-				$a['id'],
-				get_the_title( $a['exam_id'] ),
-				$a['course_id'] ? get_the_title( $a['course_id'] ) : '',
-				$p['name'],
-				$p['email'],
-				$p['phone'],
-				$a['attempt'],
-				$labels[ $a['status'] ] ?? $a['status'],
-				'graded' === $a['status'] ? ( (int) $a['passed'] ? __( 'Passed', 'yalla-lms' ) : __( 'Failed', 'yalla-lms' ) ) : '',
-				null !== $a['score'] ? $a['score'] + 0 : '',
-				null !== $a['max_score'] ? $a['max_score'] + 0 : '',
-				null !== $a['percent'] ? $a['percent'] + 0 : '',
-				self::when( $a['started_at'], 'Y-m-d H:i' ),
-				self::when( $a['finished_at'], 'Y-m-d H:i' ),
-				$a['time_spent'],
-				$a['violations'],
+			$line = array_merge(
+				$on( 'Report ID' ) ? array( $a['id'] ) : array(),
+				array( get_the_title( $a['exam_id'] ), $a['course_id'] ? get_the_title( $a['course_id'] ) : '', $p['name'], $p['email'], $p['phone'], $a['attempt'] ),
+				$on( 'Status' ) ? array( $labels[ $a['status'] ] ?? $a['status'], 'graded' === $a['status'] ? ( (int) $a['passed'] ? __( 'Passed', 'yalla-lms' ) : __( 'Failed', 'yalla-lms' ) ) : '' ) : array(),
+				$on( 'Points' ) ? array( null !== $a['score'] ? $a['score'] + 0 : '', null !== $a['max_score'] ? $a['max_score'] + 0 : '' ) : array(),
+				$on( 'Score' ) ? array( null !== $a['percent'] ? $a['percent'] + 0 : '' ) : array(),
+				$on( 'Keywords' ) ? array( self::keyword_text( $a ) ) : array(),
+				$on( 'Start/End date' ) ? array( self::when( $a['started_at'], 'Y-m-d H:i' ), self::when( $a['finished_at'], 'Y-m-d H:i' ) ) : array(),
+				$on( 'Duration' ) ? array( $a['time_spent'] ) : array(),
+				array( $a['violations'] )
 			);
 			if ( $cols ) {
 				foreach ( array_keys( $cols ) as $qid ) {
@@ -810,6 +818,27 @@ final class Exam_Admin {
 		}
 		fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		exit;
+	}
+
+	/** Personality keywords of an attempt, e.g. "B ×3, A ×1". */
+	public static function keyword_text( array $a ) {
+		$qs  = Questions::many( wp_list_pluck( $a['questions'], 'id' ) );
+		$all = array();
+		foreach ( $a['questions'] as $r ) {
+			if ( isset( $qs[ $r['id'] ] ) ) {
+				$all = array_merge( $all, Question_Types::keywords( $qs[ $r['id'] ], $a['responses'][ $r['id'] ]['v'] ?? null ) );
+			}
+		}
+		$out = array();
+		foreach ( Exam_Math::tally( $all ) as $k => $n ) {
+			$out[] = $k . ' ×' . $n;
+		}
+		return implode( ', ', $out );
+	}
+
+	/** Settings › Exams › Shown in a result's details. */
+	public static function detail_on( $item ) {
+		return (bool) yalla_lms()->settings()->enabled( 'exams.shown_in_a_result_s_details_' . $item );
 	}
 
 	/** Spreadsheet-safe cell: text that starts like a formula is quoted. */

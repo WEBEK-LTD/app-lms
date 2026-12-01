@@ -1,6 +1,6 @@
 <?php
 /**
- * Elementor: course grid.
+ * Elementor: courses.
  *
  * @package Yalla
  */
@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Course cards from Yalla LMS.
+ * Course cards from Yalla LMS: the front page's scrolling row, or a grid.
  */
 class Yalla_Theme_Widget_Courses extends Yalla_Theme_Widget {
 
@@ -44,48 +44,45 @@ class Yalla_Theme_Widget_Courses extends Yalla_Theme_Widget {
 	 */
 	protected function register_controls() {
 		$this->start_controls_section( 'content', array( 'label' => __( 'Courses', 'yalla' ) ) );
-		$this->heading_controls( __( 'Courses', 'yalla' ), __( 'Start with a {single course.}', 'yalla' ) );
-		$this->number_control( 'count', __( 'Number of courses', 'yalla' ), 3, 24 );
-		$this->add_control(
-			'columns',
+		$this->heading_controls( yalla_theme_copy( 'courses_eyebrow' ), yalla_theme_copy( 'courses_title' ) );
+		$this->select_control(
+			'layout',
+			__( 'Layout', 'yalla' ),
 			array(
-				'label'   => __( 'Columns', 'yalla' ),
-				'type'    => \Elementor\Controls_Manager::SELECT,
-				'default' => '3',
-				'options' => array(
-					'2' => '2',
-					'3' => '3',
-					'4' => '4',
-				),
+				''         => __( 'As the theme style', 'yalla' ),
+				'scroller' => __( 'Row with arrows', 'yalla' ),
+				'grid'     => __( 'Grid', 'yalla' ),
 			)
+		);
+		$this->number_control( 'count', __( 'Number of courses', 'yalla' ), 8, 24 );
+		$this->select_control(
+			'columns',
+			__( 'Columns (grid)', 'yalla' ),
+			array(
+				'2' => '2',
+				'3' => '3',
+				'4' => '4',
+			),
+			'4'
 		);
 		$cats = array( '' => __( 'All categories', 'yalla' ) );
 		foreach ( yalla_theme_course_categories( 50 ) as $t ) {
 			$cats[ $t->slug ] = $t->name;
 		}
-		$this->add_control(
-			'category',
-			array(
-				'label'   => __( 'Category', 'yalla' ),
-				'type'    => \Elementor\Controls_Manager::SELECT,
-				'default' => '',
-				'options' => $cats,
-			)
-		);
-		$this->add_control(
+		$this->select_control( 'category', __( 'Category', 'yalla' ), $cats );
+		$this->select_control(
 			'order',
+			__( 'Order', 'yalla' ),
 			array(
-				'label'   => __( 'Order', 'yalla' ),
-				'type'    => \Elementor\Controls_Manager::SELECT,
-				'default' => 'popular',
-				'options' => array(
-					'popular' => __( 'Most enrolled', 'yalla' ),
-					'newest'  => __( 'Newest', 'yalla' ),
-					'title'   => __( 'Name', 'yalla' ),
-				),
-			)
+				'popular' => __( 'Most enrolled', 'yalla' ),
+				'newest'  => __( 'Newest', 'yalla' ),
+				'title'   => __( 'Name', 'yalla' ),
+			),
+			'popular'
 		);
+		$this->text_controls( array( 'button' => array( __( 'Button (grid)', 'yalla' ), __( 'All courses', 'yalla' ) ) ) );
 		$this->end_controls_section();
+		$this->style_controls();
 	}
 
 	/**
@@ -116,19 +113,18 @@ class Yalla_Theme_Widget_Courses extends Yalla_Theme_Widget {
 			}
 			$ids = yalla_theme_course_ids( $args );
 		}
-		echo '<div class="yl-el">';
-		$this->heading( $s );
-		echo '<div class="yl-grid g' . (int) min( 4, max( 2, (int) $s['columns'] ) ) . '">';
-		foreach ( $ids as $id ) {
-			get_template_part(
-				'template-parts/cards/course',
-				null,
-				array(
-					'id'      => $id,
-					'excerpt' => true,
-				)
-			);
+		$args = array(
+			'layout'  => isset( $s['layout'] ) ? (string) $s['layout'] : '',
+			'ids'     => $ids,
+			'columns' => (int) $s['columns'],
+			'eyebrow' => (string) $s['eyebrow'],
+			'title'   => $this->txt( $s, 'title' ),
+			'button'  => (string) $s['button'],
+			'hid'     => $this->hid(),
+		);
+		if ( ! empty( $s['tone'] ) ) {
+			$args['band'] = false;
 		}
-		echo '</div></div>';
+		$this->part( 'template-parts/home/courses', $args, __( 'No courses to show yet.', 'yalla' ) );
 	}
 }

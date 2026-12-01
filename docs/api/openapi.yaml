@@ -14225,6 +14225,31 @@ components:
         bookmarked: { type: boolean, description: "Roadmap 113.7. The enrolled student bookmarked it (`/lessons/{lesson_id}/bookmark`)." }
         note_count: { type: integer, description: "Roadmap 113.7. The student's own notes on it (`/lessons/{lesson_id}/notes`)." }
         discussion_count: { type: integer, description: "Roadmap 113.7. Questions in the lesson's discussion (`GET /courses/{course_id}/questions?lesson_id=`)." }
+        protection:
+          $ref: '#/components/schemas/LessonProtection'
+
+    LessonProtection:
+      type: [object, 'null']
+      description: |
+        Optional. The content-protection policy a site's LMS gives for this
+        student (Yalla LMS 1.2.0 sends it from its adapter's `lesson()`).
+        Missing or null on other LMSs and older servers. The app doesn't act
+        on it yet and must tolerate it, and any field in it, being there.
+      additionalProperties: true
+      properties:
+        watermark:
+          type: object
+          additionalProperties: true
+          properties:
+            enabled: { type: boolean }
+            text: { type: string, description: "The student's own mark (name, email or phone) as the site sets it." }
+            style: { type: string, enum: [moving, tiled, moving_tiled] }
+            opacity: { type: number }
+            move_every_seconds: { type: integer, minimum: 3 }
+            size: { type: string, example: medium }
+        block_screenshots: { type: boolean }
+        block_screen_recording: { type: boolean }
+        allow_downloads: { type: boolean }
 
     LessonOffline:
       type: object

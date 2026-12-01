@@ -46,6 +46,13 @@
     try { var x = new URL(String(u || ''), window.location.href); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch (e) { return ''; }
   }
   function lines(v) { return String(v || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean); }
+  // Settings › Exams › Personality keywords: A, B, C… up to the number set there (0 = off).
+  var KW = Math.max(0, Math.min(26, +((B.defaults || {}).keywords) || 0));
+  function kwSelect(attrs, cur, label, none) {
+    var h = '<select class="yb-in ye-kw" ' + attrs + ' aria-label="' + esc(label) + '"><option value="">' + esc(none) + '</option>';
+    for (var k = 0; k < KW; k++) { var L = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.charAt(k); h += '<option value="' + L + '"' + (cur === L ? ' selected' : '') + '>' + L + '</option>'; }
+    return h + '</select>';
+  }
 
   function api(method, path, body) {
     return fetch(B.rest + path, {
@@ -230,7 +237,7 @@
             '<div class="ye-f"><label class="ye-lbl" for="ye-wm">' + esc(__('Message when wrong', 'yalla-lms')) + '</label><input id="ye-wm" class="yb-in" data-q="settings.wrong_msg" value="' + esc(txt(s.wrong_msg)) + '"></div></div>' +
           '</div></details>' : '') +
           '<div class="ye-sw">' +
-            (isChoice(t) || t === 'ordering' || t === 'matching' ? sw('settings.shuffle', s.shuffle, __('Shuffle answers', 'yalla-lms')) : '') +
+            (isChoice(t) ? sw('settings.shuffle', s.shuffle, __('Shuffle answers', 'yalla-lms')) : '') +
             (t !== 'info' ? sw('settings.required', s.required, __('Required', 'yalla-lms')) : '') +
             (t !== 'info' ? sw('settings.student_note', s.student_note, __('Student explanation', 'yalla-lms')) : '') +
             (t !== 'info' && t !== 'rating' ? sw('settings.no_score', s.no_score, __('No effect on score', 'yalla-lms')) : '') +
@@ -275,6 +282,7 @@
               '<button type="button" class="ye-ok' + (a.correct ? ' on' : '') + (multi ? '' : ' round') + '" role="' + (multi ? 'checkbox' : 'radio') + '" aria-checked="' + !!a.correct + '" data-e="ok" data-i="' + i + '" aria-label="' + esc(__('Correct answer', 'yalla-lms')) + '">' + icon('check', 14) + '</button>' +
               '<input class="yb-in" data-af="text" data-i="' + i + '" value="' + esc(a.text) + '" placeholder="' + esc(sprintf(/* translators: %d: answer number */ __('Answer %d', 'yalla-lms'), i + 1)) + '" aria-label="' + esc(sprintf(/* translators: %d: answer number */ __('Answer %d', 'yalla-lms'), i + 1)) + '">' +
               '<input class="yb-in ye-w" type="number" step="0.5" data-af="points" data-i="' + i + '" value="' + esc(a.points == null ? '' : fmt(a.points)) + '" placeholder="' + esc(__('pts', 'yalla-lms')) + '" aria-label="' + esc(__('Points for this answer', 'yalla-lms')) + '">' +
+              (KW ? kwSelect('data-af="keyword" data-i="' + i + '"', a.keyword || '', __('Keyword for this answer', 'yalla-lms'), '—') : '') +
               thumb(+a.image || 0, 'data-img="a" data-i="' + i + '"') +
               '<button type="button" class="yb-ib" data-e="ans-rm" data-i="' + i + '" aria-label="' + esc(__('Remove answer', 'yalla-lms')) + '">' + icon('trash-2', 17) + '</button></div>';
           }).join('') + '</div>' +
@@ -877,7 +885,7 @@
           card(__('Messages', 'yalla-lms'), __('Shown on the result page. A message for a score range replaces these.', 'yalla-lms'),
             '<div class="yb-two"><div class="yb-f"><label class="yb-lab" for="ye-pm">' + esc(__('When they pass', 'yalla-lms')) + '</label><textarea id="ye-pm" class="yb-in" rows="3" data-s="pass_message">' + esc(txt(s.pass_message)) + '</textarea></div>' +
             '<div class="yb-f"><label class="yb-lab" for="ye-fm">' + esc(__('When they don’t pass', 'yalla-lms')) + '</label><textarea id="ye-fm" class="yb-in" rows="3" data-s="fail_message">' + esc(txt(s.fail_message)) + '</textarea></div></div>' +
-            '<div class="yb-f" data-field="intervals"><label class="yb-lab">' + esc(__('Messages by score', 'yalla-lms')) + '</label><div class="ye-iv" data-iv>' + intervals() + '</div><button type="button" class="yb-btn sm" data-a="iv-add">' + icon('plus', 15) + esc(__('Add a score range', 'yalla-lms')) + '</button></div>');
+            '<div class="yb-f" data-field="intervals"><label class="yb-lab">' + esc(KW ? __('Messages by score or keyword', 'yalla-lms') : __('Messages by score', 'yalla-lms')) + '</label><div class="ye-iv" data-iv>' + intervals() + '</div><button type="button" class="yb-btn sm" data-a="iv-add">' + icon('plus', 15) + esc(__('Add a score range', 'yalla-lms')) + '</button></div>');
       }
       if (tab === 'limits') {
         var roles = B.roles || {};
@@ -917,7 +925,9 @@
       var iv = S.e.settings.intervals || [];
       if (!iv.length) return '<p class="yb-mut sm ye-ivnone">' + esc(__('No ranges yet. For example: 0–49% “Review chapter 2”, 90–100% “Excellent work”.', 'yalla-lms')) + '</p>';
       return iv.map(function (r, i) {
-        return '<div class="ye-ivr"><input class="yb-in ye-xs" type="number" min="0" max="100" data-iv="min" data-i="' + i + '" value="' + esc(r.min) + '" aria-label="' + esc(__('From percent', 'yalla-lms')) + '"><span>–</span><input class="yb-in ye-xs" type="number" min="0" max="100" data-iv="max" data-i="' + i + '" value="' + esc(r.max) + '" aria-label="' + esc(__('To percent', 'yalla-lms')) + '"><span>%</span>' +
+        var byKw = !!(KW && r.keyword);
+        return '<div class="ye-ivr' + (byKw ? ' kw' : '') + '">' + (KW ? kwSelect('data-iv="keyword" data-i="' + i + '"', r.keyword || '', __('Keyword', 'yalla-lms'), __('Score', 'yalla-lms')) : '') +
+          '<input class="yb-in ye-xs" type="number" min="0" max="100" data-iv="min" data-i="' + i + '" value="' + esc(r.min) + '" aria-label="' + esc(__('From percent', 'yalla-lms')) + '"' + (byKw ? ' hidden' : '') + '><span' + (byKw ? ' hidden' : '') + '>–</span><input class="yb-in ye-xs" type="number" min="0" max="100" data-iv="max" data-i="' + i + '" value="' + esc(r.max) + '" aria-label="' + esc(__('To percent', 'yalla-lms')) + '"' + (byKw ? ' hidden' : '') + '><span' + (byKw ? ' hidden' : '') + '>%</span>' +
           '<input class="yb-in" data-iv="message" data-i="' + i + '" value="' + esc(txt(r.message)) + '" placeholder="' + esc(__('Message for this range', 'yalla-lms')) + '" aria-label="' + esc(__('Message for this range', 'yalla-lms')) + '">' +
           '<button type="button" class="yb-ib" data-a="iv-rm" data-i="' + i + '" aria-label="' + esc(__('Remove range', 'yalla-lms')) + '">' + icon('trash-2', 16) + '</button></div>';
       }).join('');
@@ -998,7 +1008,16 @@
       if (ev === 'title') { S.e.title = el.value; markDirty(); var tt = $('[data-top-title]'); if (tt) tt.textContent = el.value; return; }
       if (el.hasAttribute('data-ehtml')) { S.e.content = el.innerHTML; markDirty(); return; }
       var iv = el.getAttribute('data-iv');
-      if (iv) { var r = S.e.settings.intervals[+el.getAttribute('data-i')]; if (r) { r[iv] = iv === 'message' ? el.value : Math.max(0, Math.min(100, parseInt(el.value, 10) || 0)); markDirty(); } return; }
+      if (iv) {
+        var r = S.e.settings.intervals[+el.getAttribute('data-i')];
+        if (r) {
+          if (iv === 'keyword') { r.keyword = /^[A-Z]$/.test(el.value) ? el.value : ''; $('[data-iv]').innerHTML = intervals(); }
+          else if (iv === 'message') r.message = el.value;
+          else if (iv === 'min' || iv === 'max') r[iv] = Math.max(0, Math.min(100, parseInt(el.value, 10) || 0));
+          markDirty();
+        }
+        return;
+      }
       if (el.hasAttribute('data-accent') || el.hasAttribute('data-accent-t')) {
         var v = el.value.trim();
         if (el.hasAttribute('data-accent-t') && v && !/^#[0-9a-f]{6}$/i.test(v)) return;

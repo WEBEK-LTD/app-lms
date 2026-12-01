@@ -30,6 +30,12 @@ $done = 'completed' === $c['status'];
 	</p>
 	<div class="yd-card-prog"><i class="yl-bar"><i style="width:<?php echo (int) $c['progress']; ?>%"></i></i><b><?php echo (int) $c['progress']; ?>%</b></div>
 	<?php
+	$grade = \YallaLMS\Courses\Gradebook::grade( get_current_user_id(), (int) $c['id'] );
+	if ( null !== $grade['final'] && '' !== $grade['letter'] ) :
+		?>
+	<p class="yd-card-grade"><?php echo esc_html( sprintf( /* translators: 1: letter grade 2: percent */ __( 'Grade: %1$s · %2$s%%', 'yalla-lms' ), $grade['letter'], number_format( (float) $grade['final'], 0 ) ) ); ?></p>
+	<?php endif; ?>
+	<?php
 	if ( $done ) :
 		$cert = Certificates::of( get_current_user_id(), $c['id'] ); if ( $cert ) :
 			?>

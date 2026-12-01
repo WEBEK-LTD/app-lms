@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Auth_Service {
 
-	const PURPOSES = array( 'login', 'register', 'reset', 'checkout', 'exam', 'withdrawal', 'change', 'admin' );
+	const PURPOSES = array( 'login', 'register', 'reset', 'checkout', 'exam', 'change', 'admin', 'confirm', 'delete' );
 
 	/** @var Settings */
 	private $settings;
@@ -40,12 +40,23 @@ final class Auth_Service {
 	/** Which of the four methods are switched on. */
 	public function methods() {
 		$s = $this->settings;
-		return array(
+		$m = array(
 			'email_password' => $s->enabled( 'login.allowed_methods_email_password' ),
 			'email_code'     => $s->enabled( 'login.allowed_methods_email_code_sent_by_email' ),
 			'phone_password' => $s->enabled( 'login.allowed_methods_phone_password' ),
-			'phone_code'     => $s->enabled( 'login.allowed_methods_phone_code_sent_on_whatsapp' ),
+			// WhatsApp codes need a Waabek key; until one is saved, the method is not offered.
+			'phone_code'     => $s->enabled( 'login.allowed_methods_phone_code_sent_on_whatsapp' ) && $this->whatsapp_ready(),
 		);
+		if ( ! array_filter( $m ) ) {
+			// Nothing usable is switched on (for example only WhatsApp codes, with no key yet): codes by email still work.
+			$m['email_code'] = true;
+		}
+		return $m;
+	}
+
+	/** Whether WhatsApp codes can be sent: a Waabek key is saved. */
+	public function whatsapp_ready() {
+		return $this->waabek && $this->waabek->is_configured();
 	}
 
 	public function method_allowed( $channel, $kind ) {
@@ -62,12 +73,41 @@ final class Auth_Service {
 			'country'       => preg_replace( '/[^0-9+]/', '', strtok( (string) $this->settings->get( 'login.default_country_code', '+20 Egypt' ), ' ' ) ),
 			'resend'        => (int) $this->settings->get( 'login.resend_wait', 60 ),
 			'codeLength'    => 6,
+			'minutes'       => $this->code_minutes(),
 			'registration'  => $this->settings->enabled( 'login.allow_registration' ),
 			'fields'        => (array) $this->settings->get( 'login.fields_on_the_sign_up_form', array() ),
 			'required'      => (array) $this->settings->get( 'login.required_fields', array() ),
+			'verify'        => $this->verify_channels(),
+			'agreement'     => $this->settings->enabled( 'consents.agreement_on_sign_up' ),
 			'remember'      => $this->settings->enabled( 'login.remember_me' ),
 			'emailFallback' => 'Send code by email' === $this->settings->get( 'login.if_whatsapp_fails' ),
 		);
+	}
+
+	/**
+	 * Settings › Verify on Sign-up as channels, phone first.
+	 *
+	 * @return string[] Subset of [ 'phone', 'email' ].
+	 */
+	public function verify_channels() {
+		$out = array();
+		if ( $this->settings->has( 'login.verify_on_sign_up', 'Phone (WhatsApp code)' ) && $this->whatsapp_ready() ) {
+			$out[] = 'phone';
+		}
+		if ( $this->settings->has( 'login.verify_on_sign_up', 'Email (email code)' ) ) {
+			$out[] = 'email';
+		}
+		return $out;
+	}
+
+	/** Minutes a site-made code lasts (Settings › Code Valid For, at least 2). */
+	public function code_minutes() {
+		return max( 2, (int) $this->settings->get( 'login.code_valid_for', 10 ) );
+	}
+
+	/** Digits in a site-made email code (Settings › Code Length, 4 to 8). */
+	public function email_code_length() {
+		return min( 8, max( 4, (int) $this->settings->get( 'login.code_length', 6 ) ) );
 	}
 
 	/* -------------------------------------------------------------- codes */
@@ -120,7 +160,8 @@ final class Auth_Service {
 		}
 
 		$challenge = bin2hex( random_bytes( 16 ) );
-		$ttl       = max( 2, (int) $this->settings->get( 'login.code_valid_for', 10 ) ) * MINUTE_IN_SECONDS;
+		$ttl       = $this->code_minutes() * MINUTE_IN_SECONDS;
+		$length    = 6;
 		$row       = array(
 			'challenge'  => $challenge,
 			'channel'    => $channel,
@@ -137,11 +178,12 @@ final class Auth_Service {
 			}
 			$row['provider_ref'] = substr( $otp_id, 0, 64 );
 		} else {
-			$code             = self::make_code( 'email' === $channel ? (int) $this->settings->get( 'login.code_length', 6 ) : 6 );
+			$length           = 'email' === $channel ? $this->email_code_length() : 6;
+			$code             = self::make_code( $length );
 			$row['code_hash'] = self::hash_code( $challenge, $code );
 			$sent             = 'phone' === $channel
 				? $this->waabek->send_code_message( $target, $code, $this->code_text( $code ) )
-				: $this->send_email_code( $target, $code, $ttl );
+				: $this->send_email_code( $target, $code, $ttl, $purpose );
 			if ( is_wp_error( $sent ) ) {
 				return $this->send_failed( $channel, $target, $sent );
 			}
@@ -158,6 +200,7 @@ final class Auth_Service {
 			'sent_to'    => UI::mask_target( $target ),
 			'resend_in'  => (int) $this->settings->get( 'login.resend_wait', 60 ),
 			'expires_in' => $ttl,
+			'length'     => $length,
 		);
 	}
 
@@ -233,26 +276,58 @@ final class Auth_Service {
 
 	/**
 	 * Code sign-in. Existing account → signed in. New → a registration token.
+	 * Also completes a sign-up's second verification ($token) and the
+	 * "confirm it's you" step for signed-in students (purpose confirm).
 	 *
+	 * @param string $challenge Challenge from request_code().
+	 * @param string $code      What the person typed.
+	 * @param bool   $remember  Keep me signed in.
+	 * @param string $token     Registration token, when this code verifies the second channel of a sign-up.
 	 * @return array|WP_Error
 	 */
-	public function sign_in_with_code( $challenge, $code, $remember = false ) {
+	public function sign_in_with_code( $challenge, $code, $remember = false, $token = '' ) {
 		$v = $this->verify_code( $challenge, $code );
 		if ( is_wp_error( $v ) ) {
 			return $v;
+		}
+		if ( in_array( $v['purpose'], array( 'change', 'delete' ), true ) ) {
+			return new WP_Error( 'wrong_code', __( 'That code isn’t right. Check the message and try again.', 'yalla-lms' ), array( 'status' => 400 ) );
+		}
+		if ( 'confirm' === $v['purpose'] ) {
+			return $this->confirm_with( $v );
+		}
+		$reg = $token ? get_transient( 'yalla_reg_' . $token ) : false;
+		if ( 'register' === $v['purpose'] && is_array( $reg ) ) {
+			// Second code of a sign-up that verifies both phone and email.
+			$reg                  = self::reg_channels( $reg );
+			$reg[ $v['channel'] ] = $v['target'];
+			set_transient( 'yalla_reg_' . $token, $reg, 30 * MINUTE_IN_SECONDS );
+			return array(
+				'status'   => 'verified',
+				'token'    => $token,
+				'channel'  => $v['channel'],
+				'verified' => UI::mask_target( $v['target'] ),
+			);
 		}
 		$user = 'phone' === $v['channel'] ? Phone::user_by_phone( $v['target'] ) : get_user_by( 'email', $v['target'] );
 		if ( 'admin' === $v['purpose'] ) {
 			$pending = get_transient( 'yalla_2fa_' . $challenge );
 			delete_transient( 'yalla_2fa_' . $challenge );
 			$user = $pending ? get_user_by( 'id', (int) $pending ) : null;
+			if ( ! $user ) {
+				return new WP_Error( 'expired', __( 'This code has expired. Ask for a new one.', 'yalla-lms' ), array( 'status' => 400 ) );
+			}
+			$remember = (bool) get_transient( 'yalla_2fa_r_' . $challenge );
+			delete_transient( 'yalla_2fa_r_' . $challenge );
 		}
 		if ( $user ) {
 			if ( 'phone' === $v['channel'] ) {
 				update_user_meta( $user->ID, Phone::META, $v['target'] );
 				update_user_meta( $user->ID, 'yalla_phone_verified', 1 );
+			} else {
+				update_user_meta( $user->ID, 'yalla_email_verified', 1 );
 			}
-			$signed = $this->login( $user, $remember, 'code_' . $v['channel'] );
+			$signed = $this->login( $user, $remember, 'code_' . $v['channel'], true );
 			if ( is_wp_error( $signed ) ) {
 				return $signed;
 			}
@@ -265,19 +340,124 @@ final class Auth_Service {
 			return new WP_Error( 'no_account', __( 'There is no account with this number or email.', 'yalla-lms' ), array( 'status' => 404 ) );
 		}
 		$token = bin2hex( random_bytes( 16 ) );
-		set_transient(
-			'yalla_reg_' . $token,
-			array(
-				'channel' => $v['channel'],
-				'target'  => $v['target'],
-			),
-			30 * MINUTE_IN_SECONDS
-		);
+		set_transient( 'yalla_reg_' . $token, array( $v['channel'] => $v['target'] ), 30 * MINUTE_IN_SECONDS );
 		return array(
 			'status'   => 'needs_profile',
 			'token'    => $token,
 			'verified' => UI::mask_target( $v['target'] ),
 			'channel'  => $v['channel'],
+		);
+	}
+
+	/**
+	 * A sign-up's verified channels, [ 'phone' => digits, 'email' => address ].
+	 *
+	 * @param mixed $reg Stored transient (older format: { channel, target }).
+	 * @return array
+	 */
+	private static function reg_channels( $reg ) {
+		if ( ! is_array( $reg ) ) {
+			return array();
+		}
+		if ( isset( $reg['channel'], $reg['target'] ) ) {
+			return array( (string) $reg['channel'] => (string) $reg['target'] );
+		}
+		return array_intersect_key( $reg, array_flip( array( 'phone', 'email' ) ) );
+	}
+
+	/* ------------------------------------------------- confirm it's you */
+
+	/**
+	 * Settings › Also Ask for a Code Before: does this step need a fresh code
+	 * from the signed-in user?
+	 *
+	 * @param string $what 'Checkout', 'Proctored exams' or 'Changing phone or email'.
+	 * @return bool
+	 */
+	public function needs_confirm( $what ) {
+		$uid = get_current_user_id();
+		if ( ! $uid || ! $this->settings->has( 'login.also_ask_for_a_code_before', $what ) ) {
+			return false;
+		}
+		return ! $this->is_confirmed( $uid );
+	}
+
+	/** Whether this browser session entered a code in the last 30 minutes. */
+	public function is_confirmed( $user_id ) {
+		$token = wp_get_session_token();
+		return $token && (int) get_transient( 'yalla_su_' . md5( (int) $user_id . '|' . $token ) ) > time();
+	}
+
+	/**
+	 * Marks a session as confirmed for 30 minutes.
+	 *
+	 * @param int    $user_id User.
+	 * @param string $token   Session token (default: this request's).
+	 */
+	public function mark_confirmed( $user_id, $token = '' ) {
+		$token = $token ? $token : wp_get_session_token();
+		if ( $token ) {
+			set_transient( 'yalla_su_' . md5( (int) $user_id . '|' . $token ), time() + 30 * MINUTE_IN_SECONDS, 30 * MINUTE_IN_SECONDS );
+		}
+	}
+
+	/**
+	 * The sign-in page's "Confirm it's you" step, returning to $back afterwards.
+	 *
+	 * @param string $back Same-site URL.
+	 * @return string
+	 */
+	public function confirm_url( $back ) {
+		return Login_Page::url(
+			array(
+				'tab'         => 'confirm',
+				'redirect_to' => rawurlencode( wp_validate_redirect( $back, home_url( '/' ) ) ),
+			)
+		);
+	}
+
+	/**
+	 * Where a signed-in user's codes go: their phone on WhatsApp when they have one
+	 * and Waabek is set up, otherwise their email.
+	 *
+	 * @param \WP_User $user User.
+	 * @return array{0:string,1:string} [ channel, target ] or [ '', '' ].
+	 */
+	public function own_target( $user ) {
+		$phone = (string) get_user_meta( $user->ID, Phone::META, true );
+		if ( '' !== $phone && $this->waabek->is_configured() ) {
+			return array( 'phone', '+' . $phone );
+		}
+		return is_email( $user->user_email ) ? array( 'email', $user->user_email ) : array( '', '' );
+	}
+
+	/** Sends the "confirm it's you" code to the signed-in user. */
+	public function request_confirm_code() {
+		$user = wp_get_current_user();
+		if ( ! $user->exists() ) {
+			return new WP_Error( 'signed_out', __( 'Sign in first.', 'yalla-lms' ), array( 'status' => 401 ) );
+		}
+		list( $channel, $target ) = $this->own_target( $user );
+		if ( '' === $channel ) {
+			return new WP_Error( 'no_target', __( 'Your account has no phone number or email to send a code to. Contact the academy.', 'yalla-lms' ), array( 'status' => 400 ) );
+		}
+		return $this->request_code( $channel, $target, 'confirm' );
+	}
+
+	/** Verified "confirm" code: must belong to the signed-in user. */
+	private function confirm_with( array $v ) {
+		$user = wp_get_current_user();
+		$mine = $user->exists() && ( 'phone' === $v['channel']
+			? (string) get_user_meta( $user->ID, Phone::META, true ) === $v['target']
+			: strtolower( $user->user_email ) === strtolower( $v['target'] ) );
+		if ( ! $mine ) {
+			return new WP_Error( 'wrong_code', __( 'That code isn’t right. Check the message and try again.', 'yalla-lms' ), array( 'status' => 400 ) );
+		}
+		$this->mark_confirmed( $user->ID );
+		$this->log( 'confirmed', $v['channel'], $v['target'], $user->ID, true );
+		return array(
+			'status'   => 'signed_in',
+			'redirect' => $this->redirect_for( $user ),
 		);
 	}
 
@@ -307,14 +487,20 @@ final class Auth_Service {
 		}
 		delete_transient( $key );
 
-		// Two-step for admins and instructors: send a code before the cookie is set.
-		if ( $this->settings->enabled( 'login.two_step_login_for_admins_and_instructors' ) && ( user_can( $user, 'manage_options' ) || user_can( $user, 'teach_yalla_lms' ) ) ) {
-			$phone  = (string) get_user_meta( $user->ID, Phone::META, true );
-			$result = '' !== $phone && $this->waabek->is_configured() ? $this->request_code( 'phone', '+' . $phone, 'admin' ) : $this->request_code( 'email', $user->user_email, 'admin' );
+		// Two-step for admins and instructors (and students who turned it on): send a code before the cookie is set.
+		if ( $this->wants_two_step( $user ) ) {
+			list( $ch, $target ) = $this->own_target( $user );
+			if ( '' === $ch ) {
+				return new WP_Error( 'no_target', __( 'Your account has no phone number or email to send a code to. Contact the academy.', 'yalla-lms' ), array( 'status' => 400 ) );
+			}
+			$result = $this->request_code( $ch, $target, 'admin' );
 			if ( is_wp_error( $result ) ) {
 				return $result;
 			}
 			set_transient( 'yalla_2fa_' . $result['challenge'], $user->ID, 15 * MINUTE_IN_SECONDS );
+			if ( $remember ) {
+				set_transient( 'yalla_2fa_r_' . $result['challenge'], 1, 15 * MINUTE_IN_SECONDS );
+			}
 			return array_merge( array( 'status' => 'needs_code' ), $result );
 		}
 
@@ -329,45 +515,88 @@ final class Auth_Service {
 	}
 
 	/**
-	 * Creates the account after a verified code (or directly, when no verification is required).
+	 * Two-step sign-in: admins and instructors (Settings › Two-step Login), and
+	 * students who turned it on in their account (when Account Pages allows it).
 	 *
+	 * @param WP_User $user User.
+	 * @return bool
+	 */
+	public function wants_two_step( WP_User $user ) {
+		if ( user_can( $user, 'manage_options' ) || user_can( $user, 'teach_yalla_lms' ) ) {
+			return $this->settings->enabled( 'login.two_step_login_for_admins_and_instructors' );
+		}
+		return $this->settings->enabled( 'account.students_can_turn_on_two_step_login' ) && (bool) get_user_meta( $user->ID, 'yalla_two_step', true );
+	}
+
+	/**
+	 * Creates the account after the verified code(s), or straight from the form
+	 * when Settings › Verify on Sign-up has nothing ticked.
+	 *
+	 * When both phone and email must be verified and only one is, the code for
+	 * the other one is sent and { status: needs_verify } comes back; the form is
+	 * sent again with the same token once that code is entered.
+	 *
+	 * @param string $token    Registration token from sign_in_with_code().
+	 * @param array  $fields   first_name, last_name, email, phone, password, country, city, birth_date, job_title, agree.
+	 * @param bool   $remember Keep me signed in.
 	 * @return array|WP_Error
 	 */
 	public function register( $token, array $fields, $remember = true ) {
 		if ( ! $this->settings->enabled( 'login.allow_registration' ) ) {
 			return new WP_Error( 'closed', __( 'New accounts are closed on this site.', 'yalla-lms' ), array( 'status' => 403 ) );
 		}
-		$verified = $token ? get_transient( 'yalla_reg_' . $token ) : false;
-		$needs    = (array) $this->settings->get( 'login.verify_on_sign_up', array() );
-		if ( ! $verified && $needs ) {
+		$verified = self::reg_channels( $token ? get_transient( 'yalla_reg_' . $token ) : false );
+		$needs    = $this->verify_channels();
+		if ( $needs && ! $verified ) {
 			return new WP_Error( 'not_verified', __( 'Verify your number or email first.', 'yalla-lms' ), array( 'status' => 403 ) );
 		}
 
+		$form  = (array) $this->settings->get( 'login.fields_on_the_sign_up_form', array() );
 		$first = sanitize_text_field( $fields['first_name'] ?? '' );
 		$last  = sanitize_text_field( $fields['last_name'] ?? '' );
 		$email = sanitize_email( $fields['email'] ?? '' );
 		$phone = Phone::normalize( $fields['phone'] ?? '', (string) $this->settings->get( 'login.default_country_code' ) );
 		$pass  = (string) ( $fields['password'] ?? '' );
-
-		if ( $verified ) {
-			if ( 'phone' === $verified['channel'] ) {
-				$phone = $verified['target'];
-			} else {
-				$email = $verified['target'];
+		$extra = array();
+		foreach ( self::EXTRA_FIELDS as $label => $meta ) {
+			$val = in_array( $label, $form, true ) ? sanitize_text_field( (string) ( $fields[ $meta[0] ] ?? '' ) ) : '';
+			if ( 'birth_date' === $meta[0] && '' !== $val && ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $val ) ) {
+				$val = '';
 			}
+			if ( 'country' === $meta[0] ) {
+				$val = isset( Phone::COUNTRIES[ strtoupper( $val ) ] ) ? strtoupper( $val ) : '';
+			}
+			$extra[ $meta[1] ] = substr( $val, 0, 120 );
+		}
+
+		if ( isset( $verified['phone'] ) ) {
+			$phone = $verified['phone'];
+		}
+		if ( isset( $verified['email'] ) ) {
+			$email = $verified['email'];
 		}
 		$required = (array) $this->settings->get( 'login.required_fields', array() );
-		if ( in_array( 'Full name', $required, true ) && '' === trim( $first . $last ) ) {
-			return new WP_Error(
-				'missing',
-				__( 'Enter your name.', 'yalla-lms' ),
-				array(
-					'status' => 400,
-					'field'  => 'first_name',
-				)
-			);
+		$missing  = array(
+			'first_name' => in_array( 'Full name', $required, true ) && '' === trim( $first . $last ) ? __( 'Enter your name.', 'yalla-lms' ) : '',
+			'email'      => ( in_array( 'Email', $required, true ) || in_array( 'email', $needs, true ) ) && ! is_email( $email ) ? __( 'Enter a valid email address.', 'yalla-lms' ) : '',
+			'phone'      => ( in_array( 'Phone', $required, true ) || in_array( 'phone', $needs, true ) ) && '' === $phone ? __( 'Enter your mobile number.', 'yalla-lms' ) : '',
+			'password'   => in_array( 'Password', $required, true ) && in_array( 'Password', $form, true ) && '' === $pass ? __( 'Choose a password.', 'yalla-lms' ) : '',
+			'country'    => in_array( 'Country', $required, true ) && in_array( 'Country', $form, true ) && '' === $extra['yalla_country'] ? __( 'Choose your country.', 'yalla-lms' ) : '',
+			'city'       => in_array( 'City', $required, true ) && in_array( 'City', $form, true ) && '' === $extra['yalla_city'] ? __( 'Enter your city.', 'yalla-lms' ) : '',
+		);
+		foreach ( $missing as $field => $message ) {
+			if ( '' !== $message ) {
+				return new WP_Error(
+					'missing',
+					$message,
+					array(
+						'status' => 400,
+						'field'  => $field,
+					)
+				);
+			}
 		}
-		if ( in_array( 'Email', $required, true ) && ! is_email( $email ) ) {
+		if ( '' !== trim( (string) ( $fields['email'] ?? '' ) ) && ! isset( $verified['email'] ) && ! is_email( $email ) ) {
 			return new WP_Error(
 				'missing',
 				__( 'Enter a valid email address.', 'yalla-lms' ),
@@ -377,13 +606,13 @@ final class Auth_Service {
 				)
 			);
 		}
-		if ( in_array( 'Phone', $required, true ) && '' === $phone ) {
+		if ( $this->settings->enabled( 'consents.agreement_on_sign_up' ) && empty( $fields['agree'] ) ) {
 			return new WP_Error(
-				'missing',
-				__( 'Enter your mobile number.', 'yalla-lms' ),
+				'agree',
+				__( 'Please accept the terms to continue.', 'yalla-lms' ),
 				array(
 					'status' => 400,
-					'field'  => 'phone',
+					'field'  => 'agree',
 				)
 			);
 		}
@@ -418,6 +647,24 @@ final class Auth_Service {
 			);
 		}
 
+		// Both channels must be verified: send the code for the one still open.
+		foreach ( $needs as $channel ) {
+			if ( isset( $verified[ $channel ] ) ) {
+				continue;
+			}
+			$sent = $this->request_code( $channel, 'phone' === $channel ? '+' . $phone : $email, 'register' );
+			if ( is_wp_error( $sent ) ) {
+				return $sent;
+			}
+			return array_merge(
+				array(
+					'status' => 'needs_verify',
+					'token'  => $token,
+				),
+				$sent
+			);
+		}
+
 		$login   = self::unique_login( $email ? strstr( $email, '@', true ) : ( $first ? $first : 'student' ) );
 		$user_id = wp_insert_user(
 			array(
@@ -439,18 +686,24 @@ final class Auth_Service {
 		}
 		if ( $phone ) {
 			update_user_meta( $user_id, Phone::META, $phone );
-			update_user_meta( $user_id, 'yalla_phone_verified', $verified && 'phone' === $verified['channel'] ? 1 : 0 );
+			update_user_meta( $user_id, 'yalla_phone_verified', isset( $verified['phone'] ) ? 1 : 0 );
 		}
-		if ( $verified && 'email' === $verified['channel'] ) {
+		if ( isset( $verified['email'] ) ) {
 			update_user_meta( $user_id, 'yalla_email_verified', 1 );
+		}
+		foreach ( array_filter( $extra ) as $key => $val ) {
+			update_user_meta( $user_id, $key, $val );
+		}
+		if ( $this->settings->enabled( 'consents.agreement_on_sign_up' ) ) {
+			self::record_consent( $user_id, 'terms' );
 		}
 		if ( $token ) {
 			delete_transient( 'yalla_reg_' . $token );
 		}
 		$user = get_user_by( 'id', $user_id );
-		$this->log( 'registered', $verified ? $verified['channel'] : 'form', $phone ? $phone : $email, $user_id, true );
+		$this->log( 'registered', $verified ? implode( '+', array_keys( $verified ) ) : 'form', $phone ? $phone : $email, $user_id, true );
 		do_action( 'yalla_lms_user_registered', $user_id );
-		$signed = $this->login( $user, $remember, 'register' );
+		$signed = $this->login( $user, $remember, 'register', (bool) $verified );
 		if ( is_wp_error( $signed ) ) {
 			return $signed;
 		}
@@ -458,6 +711,30 @@ final class Auth_Service {
 			'status'   => 'signed_in',
 			'redirect' => $this->redirect_for( $user ),
 		);
+	}
+
+	/** Optional sign-up fields: form label => [ request key, user meta key ]. */
+	const EXTRA_FIELDS = array(
+		'Country'       => array( 'country', 'yalla_country' ),
+		'City'          => array( 'city', 'yalla_city' ),
+		'Date of birth' => array( 'birth_date', 'yalla_birth_date' ),
+		'Job title'     => array( 'job_title', 'yalla_job_title' ),
+	);
+
+	/**
+	 * Stores an accepted agreement on the user: date and IP, for the consent log.
+	 *
+	 * @param int    $user_id User.
+	 * @param string $what    Agreement key, e.g. terms.
+	 */
+	public static function record_consent( $user_id, $what ) {
+		$log   = (array) get_user_meta( $user_id, 'yalla_consents', true );
+		$log[] = array(
+			'what' => sanitize_key( $what ),
+			'at'   => gmdate( 'Y-m-d H:i:s' ),
+			'ip'   => self::ip(),
+		);
+		update_user_meta( $user_id, 'yalla_consents', array_values( array_filter( $log ) ) );
 	}
 
 	/** Password reset after a verified code. */
@@ -489,29 +766,75 @@ final class Auth_Service {
 	/**
 	 * Sets the auth cookie. Returns WP_Error when a guard (e.g. the device limit) refuses the sign-in.
 	 *
+	 * @param WP_User $user      User.
+	 * @param bool    $remember  Keep me signed in (30 days when Settings › Remember Me is on).
+	 * @param string  $how       e.g. code_phone, password_email.
+	 * @param bool    $with_code Whether a code was just entered: counts as "confirm it's you" for 30 minutes.
 	 * @return true|WP_Error
 	 */
-	private function login( WP_User $user, $remember, $how ) {
+	private function login( WP_User $user, $remember, $how, $with_code = false ) {
 		$allowed = apply_filters( 'yalla_lms_can_sign_in', true, $user, $how );
 		if ( is_wp_error( $allowed ) ) {
 			$this->log( 'sign_in_refused', strtok( $how, '_' ), '', $user->ID, false, 0, $allowed->get_error_code() );
 			return $allowed;
 		}
+		$remember = (bool) $remember && $this->settings->enabled( 'login.remember_me' );
+		$days     = function () {
+			return 30 * DAY_IN_SECONDS;
+		};
+		$token    = '';
+		$grab     = function ( $cookie, $expire, $expiration, $user_id, $scheme, $session ) use ( &$token ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundBeforeLastUsed -- the set_logged_in_cookie arguments.
+			$token = (string) $session;
+		};
+		if ( $remember ) {
+			add_filter( 'auth_cookie_expiration', $days, 99 );
+		}
+		add_action( 'set_logged_in_cookie', $grab, 10, 6 );
 		wp_clear_auth_cookie();
 		wp_set_current_user( $user->ID );
-		wp_set_auth_cookie( $user->ID, (bool) $remember && $this->settings->enabled( 'login.remember_me' ), is_ssl() );
+		wp_set_auth_cookie( $user->ID, $remember, is_ssl() );
+		remove_action( 'set_logged_in_cookie', $grab, 10 );
+		remove_filter( 'auth_cookie_expiration', $days, 99 );
+		if ( $with_code && $token ) {
+			$this->mark_confirmed( $user->ID, $token );
+		}
 		$this->log( 'signed_in', strtok( $how, '_' ), '', $user->ID, true );
 		do_action( 'wp_login', $user->user_login, $user ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- core hook.
 		do_action( 'yalla_lms_signed_in', $user, $how );
 		return true;
 	}
 
+	/**
+	 * Where to go after signing in (Settings › After Sign-in Go To). A redirect_to
+	 * on the sign-in page itself wins; the browser handles that.
+	 *
+	 * @param WP_User $user User.
+	 * @return string
+	 */
 	public function redirect_for( WP_User $user ) {
 		$to = apply_filters( 'login_redirect', home_url( '/' ), '', $user ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- core filter.
-		if ( home_url( '/' ) === $to && 'Dashboard' === $this->settings->get( 'login.after_sign_in_go_to' ) ) {
-			$to = class_exists( '\\YallaLMS\\Courses\\Dashboard' ) && \YallaLMS\Courses\Dashboard::page_id() ? \YallaLMS\Courses\Dashboard::url() : home_url( '/' );
+		if ( home_url( '/' ) === $to ) {
+			$go = (string) $this->settings->get( 'login.after_sign_in_go_to', 'Dashboard' );
+			if ( 'Courses' === $go && get_post_type_archive_link( 'yl_course' ) ) {
+				$to = get_post_type_archive_link( 'yl_course' );
+			} elseif ( 'Last visited page' === $go && '' !== self::last_page() ) {
+				$to = self::last_page();
+			} elseif ( class_exists( '\\YallaLMS\\Courses\\Dashboard' ) && \YallaLMS\Courses\Dashboard::page_id() ) {
+				$to = \YallaLMS\Courses\Dashboard::url();
+			}
 		}
 		return wp_validate_redirect( $to, home_url( '/' ) );
+	}
+
+	/**
+	 * The page the student came from to the sign-in page (kept in a cookie by
+	 * Login_Page), for "Last visited page". Same site only.
+	 *
+	 * @return string
+	 */
+	public static function last_page() {
+		$url = isset( $_COOKIE['yalla_last_page'] ) ? esc_url_raw( wp_unslash( $_COOKIE['yalla_last_page'] ) ) : '';
+		return $url ? (string) wp_validate_redirect( $url, '' ) : '';
 	}
 
 	/* ------------------------------------------------------- limits + log */
@@ -592,22 +915,57 @@ final class Auth_Service {
 		return hash_hmac( 'sha256', $challenge . '|' . $code, wp_salt( 'auth' ) );
 	}
 
+	/**
+	 * The WhatsApp text for a site-made code: Settings › Code Message, or the standard text.
+	 *
+	 * @param string $code Code.
+	 * @return string
+	 */
 	private function code_text( $code ) {
-		/* translators: 1: code 2: site name */
-		return sprintf( __( '%1$s is your %2$s sign-in code. It expires in 10 minutes. Don’t share it with anyone.', 'yalla-lms' ), $code, wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) );
+		$site    = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+		$minutes = $this->code_minutes();
+		$custom  = trim( (string) $this->settings->get( 'login.code_message', '' ) );
+		if ( '' !== $custom ) {
+			return self::fill_code_message( $custom, $code, $site, $minutes );
+		}
+		/* translators: 1: code 2: site name 3: minutes */
+		return sprintf( __( '%1$s is your %2$s sign-in code. It expires in %3$d minutes. Don’t share it with anyone.', 'yalla-lms' ), $code, $site, $minutes );
 	}
 
-	private function send_email_code( $email, $code, $ttl ) {
+	/**
+	 * Settings › Code Message with {code}, {site} and {minutes} filled in. The
+	 * code is always in the message, even when the text forgot {code}.
+	 *
+	 * @param string $template Text.
+	 * @param string $code     Code.
+	 * @param string $site     Site name.
+	 * @param int    $minutes  Minutes the code lasts.
+	 * @return string
+	 */
+	public static function fill_code_message( $template, $code, $site, $minutes ) {
+		$text = strtr(
+			(string) $template,
+			array(
+				'{code}'    => (string) $code,
+				'{site}'    => (string) $site,
+				'{minutes}' => (string) (int) $minutes,
+			)
+		);
+		return false === strpos( $text, (string) $code ) ? $code . ' ' . $text : $text;
+	}
+
+	private function send_email_code( $email, $code, $ttl, $purpose = 'login' ) {
 		$site = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
 		/* translators: 1: code 2: site name */
 		$subject = sprintf( __( '%1$s is your %2$s code', 'yalla-lms' ), $code, $site );
+		$intro   = in_array( $purpose, array( 'login', 'register', 'admin' ), true ) ? __( 'Your sign-in code:', 'yalla-lms' ) : __( 'Your verification code:', 'yalla-lms' );
 		$html    = '<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:480px;margin:0 auto;padding:32px 24px;color:#0b0b0c">'
-			. '<p style="font-size:15px;margin:0 0 16px">' . esc_html__( 'Your sign-in code:', 'yalla-lms' ) . '</p>'
-			. '<p style="font-size:36px;font-weight:700;letter-spacing:.2em;margin:0 0 16px">' . esc_html( $code ) . '</p>'
+			. '<p style="font-size:15px;margin:0 0 16px">' . esc_html( $intro ) . '</p>'
+			. '<p style="font-size:36px;font-weight:700;letter-spacing:.2em;margin:0 0 16px" dir="ltr">' . esc_html( $code ) . '</p>'
 			/* translators: %d minutes */
 			. '<p style="font-size:14px;color:#6b6b70;margin:0">' . esc_html( sprintf( __( 'It expires in %d minutes. If you didn’t ask for it, ignore this email.', 'yalla-lms' ), (int) ( $ttl / 60 ) ) ) . '</p>'
 			. '<p style="font-size:13px;color:#a1a1aa;margin:28px 0 0">' . esc_html( $site ) . '</p></div>';
-		$ok = wp_mail( $email, $subject, $html, array( 'Content-Type: text/html; charset=UTF-8' ) );
+		$ok = \YallaLMS\Core\Mailer::send( $email, $subject, $html );
 		return $ok ? true : new WP_Error(
 			'mail_failed',
 			'wp_mail returned false',

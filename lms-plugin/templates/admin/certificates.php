@@ -68,7 +68,11 @@ if ( 'templates' === $cert_tab ) :
 		<h2 class="yc-course"><?php esc_html_e( 'Course title', 'yalla-lms' ); ?></h2>
 		<dl class="yc-facts"><div><dt><?php esc_html_e( 'Completed', 'yalla-lms' ); ?></dt><dd><?php echo esc_html( wp_date( 'j F Y' ) ); ?></dd></div><div><dt><?php esc_html_e( 'Learning time', 'yalla-lms' ); ?></dt><dd>12 h 30 min</dd></div></dl>
 		<div class="yc-foot">
-		<div class="yc-sign"><b><?php echo esc_html( trim( (string) $settings->get( 'certificate.signer_a', '' ) ) ? trim( (string) $settings->get( 'certificate.signer_a', '' ) ) : $site ); ?></b><span><?php echo esc_html( trim( (string) $settings->get( 'certificate.signer_b', '' ) ) ? trim( (string) $settings->get( 'certificate.signer_b', '' ) ) : __( 'Issued by', 'yalla-lms' ) ); ?></span></div>
+		<div class="yc-sign">
+		<?php
+		$yl_sig = (int) $settings->get( 'certificate.signature', 0 ); if ( $yl_sig && wp_get_attachment_image_url( $yl_sig, 'medium' ) ) :
+			?>
+			<img class="yc-sig" src="<?php echo esc_url( wp_get_attachment_image_url( $yl_sig, 'medium' ) ); ?>" alt=""><?php endif; ?><b><?php echo esc_html( trim( (string) $settings->get( 'certificate.signer_a', '' ) ) ? trim( (string) $settings->get( 'certificate.signer_a', '' ) ) : $site ); ?></b><span><?php echo esc_html( trim( (string) $settings->get( 'certificate.signer_b', '' ) ) ? trim( (string) $settings->get( 'certificate.signer_b', '' ) ) : __( 'Issued by', 'yalla-lms' ) ); ?></span></div>
 		<div class="yc-seal"><?php UI::e_icon( 'award', 26 ); ?><span><?php echo esc_html( mb_strtoupper( $site ) ); ?><br><?php esc_html_e( 'VERIFIED', 'yalla-lms' ); ?></span></div>
 		<div class="yc-qr"><div data-yl-qr="<?php echo esc_attr( Certificates::url( 'YL-2026-00042' ) ); ?>"></div><span><?php esc_html_e( 'Scan to verify', 'yalla-lms' ); ?></span></div>
 		</div>
@@ -99,7 +103,7 @@ if ( 'templates' === $cert_tab ) :
 	<div class="yl-li"><span class="yl-tag"><?php UI::e_icon( 'shield-check', 13 ); ?></span><div class="t"><b><?php esc_html_e( 'Verification', 'yalla-lms' ); ?></b><span>
 	<?php
 	/* translators: 1: example address 2: shortcode */
-	echo esc_html( sprintf( __( 'Every certificate has its own public page, %1$s, that confirms it. Put %2$s on any page for an ID check box.', 'yalla-lms' ), home_url( '/certificate/{ID}/' ), '[yalla_verify_certificate]' ) );
+	echo esc_html( sprintf( __( 'Every certificate has its own public page, %1$s, that confirms it. Put %2$s on any page for an ID check box.', 'yalla-lms' ), str_replace( 'YLID', '{ID}', \YallaLMS\Courses\Certificates::url( 'YLID' ) ), '[yalla_verify_certificate]' ) );
 	?>
 	</span></div></div>
 	<?php if ( (int) ( $use['none'] ?? 0 ) ) : ?>
@@ -111,7 +115,7 @@ if ( 'templates' === $cert_tab ) :
 endif;
 
 /* ------------------------------------------------------------------ issued */
-$res = CA::find( $search, $scope, $paged );
+$res = CA::find( $search, $scope, $paged, Yalla_Admin::per_page() );
 ?>
 <div class="yl-tile yl-card">
 <?php if ( ! $res['rows'] ) : ?>
@@ -150,7 +154,7 @@ $res = CA::find( $search, $scope, $paged );
 </table>
 </div>
 	<?php
-	$pages = (int) ceil( $res['total'] / 25 );
+	$pages = (int) ceil( $res['total'] / Yalla_Admin::per_page() );
 	if ( $pages > 1 ) :
 		?>
 <div class="yl-pager">

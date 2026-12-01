@@ -44,10 +44,11 @@ class Yalla_Theme_Widget_Testimonials extends Yalla_Theme_Widget {
 	 */
 	protected function register_controls() {
 		$this->start_controls_section( 'content', array( 'label' => __( 'Testimonials', 'yalla' ) ) );
-		$this->heading_controls( __( 'Students', 'yalla' ), __( 'Our graduates {say it best.}', 'yalla' ) );
+		$this->heading_controls( yalla_theme_copy( 'testimonials_eyebrow' ), yalla_theme_copy( 'testimonials_title' ) );
 		$this->number_control( 'count', __( 'Number of reviews', 'yalla' ), 3, 12 );
 		$this->number_control( 'min', __( 'Minimum stars', 'yalla' ), 4, 5 );
 		$this->end_controls_section();
+		$this->style_controls();
 	}
 
 	/**
@@ -57,14 +58,17 @@ class Yalla_Theme_Widget_Testimonials extends Yalla_Theme_Widget {
 		if ( $this->needs_lms() ) {
 			return;
 		}
-		$s       = $this->get_settings_for_display();
-		$reviews = yalla_theme_reviews( max( 1, (int) $s['count'] ), max( 1, min( 5, (int) $s['min'] ) ) );
-		echo '<div class="yl-el">';
-		$this->heading( $s );
-		echo '<div class="yl-grid g3">';
-		foreach ( $reviews as $r ) {
-			get_template_part( 'template-parts/cards/review', null, array( 'review' => $r ) );
-		}
-		echo '</div></div>';
+		$s = $this->get_settings_for_display();
+		$this->part(
+			'template-parts/home/testimonials',
+			array(
+				'count'   => max( 1, (int) $s['count'] ),
+				'min'     => max( 1, min( 5, (int) $s['min'] ) ),
+				'eyebrow' => (string) $s['eyebrow'],
+				'title'   => $this->txt( $s, 'title' ),
+				'hid'     => $this->hid(),
+			),
+			__( 'No approved reviews yet.', 'yalla' )
+		);
 	}
 }

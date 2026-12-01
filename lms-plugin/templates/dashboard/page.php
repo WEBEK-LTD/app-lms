@@ -29,7 +29,7 @@ $roles = array( __( 'Student', 'yalla-lms' ) );
 if ( $teach ) {
 	$roles[] = __( 'Instructor', 'yalla-lms' );
 }
-$menu = array(
+$menu     = array(
 	'' => array(
 		array( 'home', 'layout-dashboard', __( 'Dashboard', 'yalla-lms' ) ),
 		array( 'courses', 'book-open', __( 'Enrolled courses', 'yalla-lms' ), $count ),
@@ -42,6 +42,14 @@ $menu = array(
 		array( 'calendar', 'calendar', __( 'Calendar', 'yalla-lms' ) ),
 		array( 'certificates', 'award', __( 'Certificates', 'yalla-lms' ) ),
 	),
+);
+$menu[''] = array_values(
+	array_filter(
+		$menu[''],
+		function ( $it ) {
+			return Dashboard::tab_on( $it[0] );
+		}
+	)
 );
 if ( $teach && class_exists( Yalla_Admin::class ) ) {
 	$menu[ __( 'Instructor', 'yalla-lms' ) ] = array(
@@ -62,17 +70,21 @@ $initials                             = function ( $n ) {
 Learning::assets();
 wp_enqueue_style( 'yalla-dashboard', UI::asset( 'css/dashboard.css' ), array( 'yalla-learn' ), YALLA_LMS_VERSION );
 wp_enqueue_script( 'yalla-dashboard', UI::asset( 'js/dashboard.js' ), array( 'yalla-learn' ), YALLA_LMS_VERSION, true );
-?><!doctype html>
+$yl_framed = \YallaLMS\Core\Design::open( 'dashboard', 'yl-learn-page yl-dash-page' );
+if ( ! $yl_framed ) :
+	?><!doctype html>
 <html <?php language_attributes(); ?> data-yl-theme="<?php echo esc_attr( 'Light' === $theme ? 'light' : ( 'Auto' === $theme ? 'auto' : 'dark' ) ); ?>">
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<?php wp_head(); ?>
-<style>:root{--yl-brand:<?php echo esc_html( $brand ? $brand : '#3DDC97' ); ?>}</style>
+	<?php wp_head(); ?>
 </head>
 <body <?php body_class( 'yl-learn-page yl-dash-page' ); ?>>
-<?php wp_body_open(); ?>
+	<?php
+	wp_body_open();
+endif;
+?>
 <div class="yd">
 <header class="yd-top">
 	<button class="yd-menu-btn" type="button" data-yd-menu aria-label="<?php esc_attr_e( 'Menu', 'yalla-lms' ); ?>"><?php UI::e_icon( 'list', 20 ); ?></button>
@@ -87,6 +99,7 @@ else :
 		<?php echo esc_html( mb_strtoupper( mb_substr( $site, 0, 1 ) ) ); ?><?php endif; ?></span><b><?php echo esc_html( $site ); ?></b></a>
 	<nav class="yd-nav"><a href="<?php echo esc_url( get_post_type_archive_link( Post_Types::COURSE ) ); ?>"><?php esc_html_e( 'Courses', 'yalla-lms' ); ?></a></nav>
 	<span class="yd-grow"></span>
+	<?php \YallaLMS\Core\Design::switch_button( 'yd-mode' ); ?>
 	<a class="yd-me" href="<?php echo esc_url( Dashboard::url( 'settings' ) ); ?>" aria-label="<?php esc_attr_e( 'Settings', 'yalla-lms' ); ?>"><?php echo esc_html( $initials( $name ) ); ?></a>
 </header>
 <div class="yd-body">
@@ -112,6 +125,13 @@ else :
 	</aside>
 	<main class="yd-main" id="yd-main">
 	<?php
+	/**
+	 * Before the dashboard section: notices such as the profile reminder.
+	 *
+	 * @param string  $tab  Section.
+	 * @param WP_User $user Student.
+	 */
+	do_action( 'yalla_lms_dashboard_before', $tab, $user );
 	$file = YALLA_LMS_DIR . 'templates/dashboard/' . $tab . '.php';
 	if ( file_exists( $file ) ) {
 		include $file;
@@ -120,6 +140,12 @@ else :
 	</main>
 </div>
 </div>
-<?php wp_footer(); ?>
+<?php
+if ( $yl_framed ) :
+	\YallaLMS\Core\Design::close( 'dashboard' );
+else :
+	wp_footer();
+	?>
 </body>
 </html>
+<?php endif; ?>

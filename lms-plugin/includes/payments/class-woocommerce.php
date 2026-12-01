@@ -55,6 +55,9 @@ final class WooCommerce {
 		if ( ! self::active() ) {
 			return;
 		}
+		// Instructors work in Yalla Admin (wp-admin): WooCommerce would send them to My Account.
+		add_filter( 'woocommerce_prevent_admin_access', array( $this, 'let_instructors_in' ) );
+		add_filter( 'woocommerce_disable_admin_bar', array( $this, 'let_instructors_in' ) );
 		// Products.
 		add_action( 'yalla_lms_course_settings_saved', array( $this, 'sync_product' ), 10, 2 );
 		add_action( 'transition_post_status', array( $this, 'course_status_changed' ), 10, 3 );
@@ -67,12 +70,24 @@ final class WooCommerce {
 		add_filter( 'woocommerce_checkout_registration_required', array( $this, 'registration_required' ) );
 		add_filter( 'woocommerce_payment_complete_order_status', array( $this, 'auto_complete' ), 10, 3 );
 		add_filter( 'woocommerce_product_query_meta_query', array( $this, 'hide_from_shop' ) );
+		add_action( 'template_redirect', array( $this, 'redirect_to_courses' ), 5 );
 		// Access.
 		add_action( 'woocommerce_order_status_processing', array( $this, 'grant' ) );
 		add_action( 'woocommerce_order_status_completed', array( $this, 'grant' ) );
 		add_action( 'woocommerce_order_status_refunded', array( $this, 'revoke_refunded' ) );
 		add_action( 'woocommerce_order_status_cancelled', array( $this, 'revoke' ) );
 		add_action( 'woocommerce_order_status_failed', array( $this, 'revoke' ) );
+	}
+
+	/**
+	 * WooCommerce keeps customers out of wp-admin and hides their toolbar; instructors
+	 * (who build courses in Yalla Admin) are let in.
+	 *
+	 * @param bool $prevent WooCommerce's decision.
+	 * @return bool
+	 */
+	public function let_instructors_in( $prevent ) {
+		return $prevent && ! current_user_can( 'teach_yalla_lms' );
 	}
 
 	/** WooCommerce is installed and active. */
@@ -541,6 +556,32 @@ final class WooCommerce {
 		return $meta_query;
 	}
 
+	/**
+	 * Settings › Monetization › Auto Redirect to Courses: once an order with courses
+	 * is completed (access given), its "order received" page opens the student's courses.
+	 */
+	public function redirect_to_courses() {
+		if ( ! yalla_lms()->settings()->enabled( 'monetization.auto_redirect_to_courses' ) || ! function_exists( 'is_order_received_page' ) || ! is_order_received_page() ) {
+			return;
+		}
+		$order = wc_get_order( absint( get_query_var( 'order-received' ) ) );
+		$key   = isset( $_GET['key'] ) ? sanitize_text_field( wp_unslash( $_GET['key'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification -- WooCommerce's own order key check.
+		if ( ! $order || ! $order->key_is_valid( $key ) || ! $order->has_status( 'completed' ) ) {
+			return;
+		}
+		$uid = get_current_user_id();
+		if ( ! $uid || (int) $order->get_customer_id() !== $uid ) {
+			return;
+		}
+		$courses = array_values( array_filter( self::order_courses( $order ), array( Course::class, 'is_course' ) ) );
+		if ( ! $courses ) {
+			return;
+		}
+		$to = 1 === count( $courses ) && Enrolments::is_enrolled( $uid, $courses[0] ) ? Learning::resume_url( $uid, $courses[0] ) : \YallaLMS\Courses\Dashboard::url( 'courses' );
+		wp_safe_redirect( $to );
+		exit;
+	}
+
 	/* ----------------------------------------------------------------- access */
 
 	private static function line( $item ) {
@@ -725,6 +766,9 @@ final class WooCommerce {
 				'order'       => 'DESC',
 			)
 		) as $order ) {
+			if ( 'checkout-draft' === $order->get_status() ) {
+				continue; // An unfinished checkout, not an order the student placed.
+			}
 			$shape = self::order_shape( $order );
 			if ( $shape ) {
 				$out[] = $shape;

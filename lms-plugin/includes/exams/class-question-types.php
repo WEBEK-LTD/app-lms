@@ -147,29 +147,36 @@ final class Question_Types {
 
 		$answers = isset( $in['answers'] ) && is_array( $in['answers'] ) ? array_values( $in['answers'] ) : array();
 		$ids     = array();
-		$clean_a = function ( $a, $i ) use ( &$ids ) {
+		$set     = yalla_lms()->settings();
+		$html    = (bool) $set->enabled( 'exams.allow_html_in_answers' );
+		$kws     = max( 0, min( 26, (int) $set->get( 'exams.personality_keywords', 0 ) ) );
+		$clean_a = function ( $a, $i ) use ( &$ids, $html, $kws ) {
 			$id         = isset( $a['id'] ) && preg_match( '/^[a-z0-9]{1,12}$/', (string) $a['id'] ) && ! isset( $ids[ $a['id'] ] ) ? (string) $a['id'] : 'a' . $i . wp_generate_password( 4, false, false );
 			$id         = strtolower( $id );
 			$ids[ $id ] = true;
+			$text       = (string) ( $a['text'] ?? '' );
+			// Settings › Exams › Allow HTML in answers: a few formatting tags, or plain text.
+			$text = $html ? wp_kses(
+				$text,
+				array(
+					'b'      => array(),
+					'strong' => array(),
+					'em'     => array(),
+					'i'      => array(),
+					'u'      => array(),
+					'sup'    => array(),
+					'sub'    => array(),
+					'code'   => array(),
+					'br'     => array(),
+				)
+			) : wp_strip_all_tags( $text );
 			return array(
 				'id'      => $id,
-				'text'    => wp_kses(
-					(string) ( $a['text'] ?? '' ),
-					array(
-						'b'      => array(),
-						'strong' => array(),
-						'em'     => array(),
-						'i'      => array(),
-						'u'      => array(),
-						'sup'    => array(),
-						'sub'    => array(),
-						'code'   => array(),
-						'br'     => array(),
-					)
-				),
+				'text'    => $text,
 				'image'   => absint( $a['image'] ?? 0 ),
 				'correct' => ! empty( $a['correct'] ),
 				'points'  => isset( $a['points'] ) && '' !== $a['points'] ? round( (float) $a['points'], 2 ) : null,
+				'keyword' => Exam_Math::keyword( $a['keyword'] ?? '', $kws ),
 			);
 		};
 
@@ -290,7 +297,7 @@ final class Question_Types {
 				foreach ( $answers as $i => $a ) {
 					$a = $clean_a( $a, $i );
 					if ( '' !== trim( wp_strip_all_tags( $a['text'] ) ) || $a['image'] ) {
-						unset( $a['correct'], $a['points'] );
+						unset( $a['correct'], $a['points'], $a['keyword'] );
 						$out['answers'][] = $a;
 					}
 				}
@@ -558,6 +565,10 @@ final class Question_Types {
 
 			case 'multiple':
 				$picked = array_map( 'strval', (array) $value );
+				// Fewer or more choices than the question allows: no points.
+				if ( ( (int) $s['min_select'] && count( $picked ) < (int) $s['min_select'] ) || ( (int) $s['max_select'] && count( $picked ) > (int) $s['max_select'] ) ) {
+					break;
+				}
 				$right  = array_values(
 					wp_list_pluck(
 						array_filter(
@@ -687,6 +698,25 @@ final class Question_Types {
 			$res['score'] = -round( $max * (float) $exam['negative'] / 100, 2 );
 		}
 		return $res;
+	}
+
+	/**
+	 * Personality keywords of the answers a student picked (choice questions).
+	 *
+	 * @return string[]
+	 */
+	public static function keywords( array $q, $value ) {
+		if ( ! in_array( $q['type'], array( 'single', 'multiple', 'dropdown' ), true ) || null === $value || (int) yalla_lms()->settings()->get( 'exams.personality_keywords', 0 ) <= 0 ) {
+			return array();
+		}
+		$picked = array_map( 'strval', (array) $value );
+		$out    = array();
+		foreach ( $q['answers'] as $a ) {
+			if ( ! empty( $a['keyword'] ) && in_array( (string) $a['id'], $picked, true ) ) {
+				$out[] = (string) $a['keyword'];
+			}
+		}
+		return $out;
 	}
 
 	/** Has the student given a usable answer? */

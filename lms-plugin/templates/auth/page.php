@@ -21,7 +21,7 @@ yalla_lms()->login_page()->assets();
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <?php wp_head(); ?>
-<style>:root{--yl-brand:<?php echo esc_html( $brand ? $brand : '#3DDC97' ); ?>}</style>
+<?php \YallaLMS\Core\Design::head(); ?>
 </head>
 <body <?php body_class( 'yl-auth-page' ); ?>>
 <?php wp_body_open(); ?>
@@ -43,7 +43,7 @@ else :
 	</div>
 </aside>
 <main class="yl-auth-side">
-	<a class="yl-auth-back" href="<?php echo esc_url( home_url( '/' ) ); ?>">← <?php echo esc_html( wp_parse_url( home_url(), PHP_URL_HOST ) ); ?></a>
+	<a class="yl-auth-back" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo is_rtl() ? '→' : '←'; ?> <?php echo esc_html( wp_parse_url( home_url(), PHP_URL_HOST ) ); ?></a>
 	<?php yalla_lms()->login_page()->render_card(); ?>
 </main>
 </div>

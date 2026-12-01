@@ -1,28 +1,47 @@
 <?php
 /**
  * Front page: learning paths. Academy shows one path at a time with tabs,
- * Noir a row of path cards.
+ * Noir a row of path cards. $args (from the Elementor widget) can set the
+ * texts, the layout ('tabs' or 'cards'), how many paths and the heading id.
  *
  * @package Yalla
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$yalla_ids = yalla_theme_path_ids( 'noir' === yalla_theme_style() ? 3 : 4 );
+$yalla_a     = wp_parse_args(
+	isset( $args ) ? (array) $args : array(),
+	array(
+		'layout'  => '',
+		'count'   => 0,
+		'eyebrow' => null,
+		'title'   => yalla_theme_copy( 'paths_title' ),
+		'lead'    => null,
+		'button'  => __( 'All paths', 'yalla' ),
+		'hid'     => 'yl-h-paths',
+		'uid'     => '',
+	)
+);
+$yalla_cards = 'cards' === $yalla_a['layout'] || ( 'tabs' !== $yalla_a['layout'] && 'noir' === yalla_theme_style() );
+$yalla_ids   = yalla_theme_path_ids( $yalla_a['count'] ? (int) $yalla_a['count'] : ( $yalla_cards ? 3 : 4 ) );
 if ( ! $yalla_ids ) {
 	return;
 }
 $yalla_all = get_post_type_archive_link( 'yalla_path' );
+$yalla_eb  = null === $yalla_a['eyebrow'] ? yalla_theme_copy( 'paths_eyebrow' ) : (string) $yalla_a['eyebrow'];
+$yalla_ld  = null === $yalla_a['lead'] ? yalla_theme_copy( 'paths_lead' ) : (string) $yalla_a['lead'];
+$yalla_u   = sanitize_key( $yalla_a['uid'] );
 ?>
-<section class="yl-sec yl-wrap yl-home-paths" aria-labelledby="yl-h-paths">
+<section class="yl-sec yl-wrap yl-home-paths" aria-labelledby="<?php echo esc_attr( $yalla_a['hid'] ); ?>">
 	<?php
-	if ( 'noir' === yalla_theme_style() ) {
+	if ( $yalla_cards ) {
 		yalla_theme_section_head(
 			array(
-				'id'      => 'yl-h-paths',
-				'title'   => yalla_theme_copy( 'paths_title' ),
-				'lead'    => yalla_theme_copy( 'paths_lead' ),
-				'actions' => yalla_theme_button( __( 'All paths', 'yalla' ), $yalla_all, 'is-soft is-sm', 'arrow-right' ),
+				'id'      => $yalla_a['hid'],
+				'eyebrow' => $yalla_eb,
+				'title'   => $yalla_a['title'],
+				'lead'    => $yalla_ld,
+				'actions' => $yalla_a['button'] && $yalla_all ? yalla_theme_button( $yalla_a['button'], $yalla_all, 'is-soft is-sm', 'arrow-right' ) : '',
 			)
 		);
 		echo '<div class="yl-grid g3">';
@@ -36,15 +55,16 @@ $yalla_all = get_post_type_archive_link( 'yalla_path' );
 	if ( count( $yalla_ids ) > 1 ) {
 		$yalla_tabs = '<div class="yl-toggle" role="tablist" aria-label="' . esc_attr__( 'Learning paths', 'yalla' ) . '">';
 		foreach ( $yalla_ids as $yalla_i => $yalla_id ) {
-			$yalla_tabs .= '<button type="button" role="tab" id="yl-pt-' . (int) $yalla_id . '" aria-controls="yl-pp-' . (int) $yalla_id . '" aria-selected="' . ( 0 === $yalla_i ? 'true' : 'false' ) . '"' . ( 0 === $yalla_i ? '' : ' tabindex="-1"' ) . ' data-yl-tab>' . esc_html( get_the_title( $yalla_id ) ) . '</button>';
+			$yalla_tabs .= '<button type="button" role="tab" id="yl-pt-' . esc_attr( $yalla_u ) . (int) $yalla_id . '" aria-controls="yl-pp-' . esc_attr( $yalla_u ) . (int) $yalla_id . '" aria-selected="' . ( 0 === $yalla_i ? 'true' : 'false' ) . '"' . ( 0 === $yalla_i ? '' : ' tabindex="-1"' ) . ' data-yl-tab>' . esc_html( get_the_title( $yalla_id ) ) . '</button>';
 		}
 		$yalla_tabs .= '</div>';
 	}
 	yalla_theme_section_head(
 		array(
-			'id'      => 'yl-h-paths',
-			'eyebrow' => yalla_theme_copy( 'paths_eyebrow' ),
-			'title'   => yalla_theme_copy( 'paths_title' ),
+			'id'      => $yalla_a['hid'],
+			'eyebrow' => $yalla_eb,
+			'title'   => $yalla_a['title'],
+			'lead'    => $yalla_ld,
 		)
 	);
 	if ( $yalla_tabs ) {
@@ -53,7 +73,7 @@ $yalla_all = get_post_type_archive_link( 'yalla_path' );
 	foreach ( $yalla_ids as $yalla_i => $yalla_id ) :
 		$yalla_p = yalla_theme_path( $yalla_id );
 		?>
-	<div class="yl-prog" role="tabpanel" id="yl-pp-<?php echo (int) $yalla_id; ?>" aria-labelledby="yl-pt-<?php echo (int) $yalla_id; ?>"<?php echo 0 === $yalla_i ? '' : ' hidden'; ?>>
+	<div class="yl-prog" role="tabpanel" id="yl-pp-<?php echo esc_attr( $yalla_u ) . (int) $yalla_id; ?>" aria-labelledby="yl-pt-<?php echo esc_attr( $yalla_u ) . (int) $yalla_id; ?>"<?php echo 0 === $yalla_i ? '' : ' hidden'; ?>>
 		<div class="yl-prog-card yl-panel-card">
 			<div class="yl-row yl-between">
 				<p class="yl-eb is-hi"><?php echo esc_html( sprintf( /* translators: %s: path */ __( 'Path · %s', 'yalla' ), $yalla_p['title'] ) ); ?></p>

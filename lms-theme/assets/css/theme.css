@@ -189,6 +189,16 @@ html[dir=rtl].yl-theme select,html[dir=rtl] .yl-theme select{background-position
 [data-yl-style=noir] .yl-top .yl-search{background:var(--nav-bg);border-color:var(--line)}
 [data-yl-style=noir] .yl-search .yl-btn.is-cta{background:var(--pri-bg);color:var(--pri-ink)}
 .yl-note{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--brand-soft);font-size:14px;margin-bottom:14px}
+.yl-note.is-err{background:var(--soft);border:1px solid var(--line)}
+.yl-note p{margin:0}
+#yl-contact-form{scroll-margin-top:120px}
+.yl-cform{display:grid;gap:14px;margin-top:8px}
+.yl-cform p{margin:0}
+.yl-cform label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.yl-cform-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.yl-cform .yl-btn{justify-self:start}
+.yl-hp{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:760px){.yl-cform-row{grid-template-columns:1fr}}
 .yl-pills{display:flex;gap:4px;flex-wrap:wrap;padding:5px;border-radius:999px;border:1px solid var(--panel-line);width:max-content;max-width:100%}
 .yl-pills a,.yl-pills button{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;font-size:14px;font-weight:600;color:var(--on-panel-mut);border:0;background:none;white-space:nowrap}
 .yl-pills a:hover,.yl-pills button:hover{color:var(--on-panel)}
@@ -447,6 +457,8 @@ html[dir=rtl] .yl-scrim{background:linear-gradient(270deg,rgba(var(--scrim),.96)
 .yl-why-b.is-soft{background:var(--soft)}
 .yl-why-b.is-soft p{color:var(--mut)}
 .yl-why-b.is-soft .yl-ib{background:var(--surface)}
+[data-yl-style=noir] .yl-why-b.is-dark{background:var(--surface);border:1px solid var(--line)}
+[data-yl-style=noir] .yl-why-b.is-dark .yl-ib{background:var(--brand-soft);color:var(--brand-t)}
 .yl-bento{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:240px 240px;gap:14px}
 .yl-bento-b{padding:26px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
 .yl-bento-b h3{font-size:22px;letter-spacing:-.035em;font-weight:700}
@@ -886,7 +898,7 @@ html[dir=rtl] .alignleft{float:right;margin:0 0 1em 1.4em}html[dir=rtl] .alignri
 .yl-legal-body h2{padding-top:28px;border-top:1px solid var(--line);font-size:24px}
 .yl-legal-body>h2:first-child{border:0;padding:0;margin-top:0}
 .yl-legal-end{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;margin-top:40px!important;font-size:14px}
-.yl-legal-end a{color:var(--ink);text-decoration:none;font-weight:600}
+.yl-legal-end a{color:var(--ink);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:4px}
 .yl-legal-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
 .yl-404{text-align:center;display:grid;justify-items:center;padding:30px 0 80px}
 .yl-404-n{font-size:clamp(120px,18vw,240px);font-weight:800;letter-spacing:-.06em;line-height:.9;color:var(--hi)}
@@ -905,7 +917,8 @@ html[dir=rtl] .alignleft{float:right;margin:0 0 1em 1.4em}html[dir=rtl] .alignri
 .yl-rgroup-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
 .yl-rgroup-hd h2{display:flex;gap:10px;align-items:center}
 .yl-rgroup-hd small{font-size:13px;font-weight:500}
-.yl-rgroup-hd a{font-weight:600}
+.yl-rgroup-hd a{font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.yl-quick-c .yl-brand-t{display:inline-flex;align-items:center;gap:4px}
 .yl-rgroup-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:30px}
 .yl-rgroup-pair:empty{display:none}
 .yl-rlist2{display:grid;gap:10px}
@@ -978,6 +991,11 @@ html[dir=rtl] .alignleft{float:right;margin:0 0 1em 1.4em}html[dir=rtl] .alignri
 .yl-foot-cols{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:30px;padding:44px 0}
 .yl-foot-about p{color:var(--on-panel-mut);font-size:14px;margin-top:14px;max-width:300px}
 .yl-foot-app{margin:22px 0 0;color:var(--on-panel);letter-spacing:.12em}
+.yl-foot-contact{list-style:none;margin-top:16px;display:grid;gap:2px}
+.yl-foot-contact a{display:inline-flex;align-items:center;gap:8px;color:var(--on-panel-mut);font-size:14px;padding:3px 0}
+.yl-foot-contact a:hover,.yl-foot-social a:hover{color:var(--on-panel)}
+.yl-foot-social{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px}
+.yl-foot-social a{color:var(--on-panel-mut);font-size:13.5px;font-weight:600;text-decoration:underline;text-decoration-color:var(--panel-line);text-underline-offset:4px}
 .yl-foot-h{font-size:14px;margin-bottom:14px;font-weight:700}
 .yl-foot-col ul{list-style:none}
 .yl-foot-col a{display:block;color:var(--on-panel-mut);font-size:14px;padding:5px 0}
@@ -1131,11 +1149,69 @@ html[dir=rtl] .yl-toast.on{transform:translate(50%,0)}
 .yl-theme .woocommerce-Price-currencySymbol{margin-inline-end:.15em}
 .yl-public-video{aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden}
 .yl-public-video iframe,.yl-public-video video{width:100%;height:100%;border:0;display:block}
-/* Elementor widgets */
+/* About: story and values (Elementor widgets) */
+.yl-story-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:60px;align-items:start}
+.yl-story .yl-shead{margin-bottom:0}
+.yl-story-t>:first-child{margin-top:0}
+.yl-timeline{margin-top:36px;display:grid;gap:18px;border-inline-start:1px solid var(--line);padding-inline-start:22px}
+.yl-timeline li{position:relative;display:grid;gap:2px}
+.yl-timeline li::before{content:"";position:absolute;inset-inline-start:-27px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1.5px solid var(--faint)}
+.yl-timeline li.is-now::before{background:var(--brand);border-color:var(--brand)}
+.yl-timeline b{font-size:13px;color:var(--brand-t)}
+.yl-timeline span{font-size:14px;color:var(--ink-2)}
+.yl-value{padding:26px}
+.yl-value-n{display:block;font-size:13px;font-weight:700;color:var(--brand-t);margin-bottom:28px}
+.yl-value h3{font-size:19px;letter-spacing:-.025em}
+.yl-value p{margin-top:6px;color:var(--mut);font-size:14.5px}
+.yl-contact-g.is-single{grid-template-columns:minmax(0,1fr)}
+.yl-prose a.yl-btn{text-decoration:none}
+
+/* Elementor: Yalla widgets are whole theme sections that draw their own width and spacing */
 .yl-el{padding-block:36px}
-.yl-el-cta{margin-block:36px}
-.yl-el-top{margin:0!important;border-radius:var(--r-lg)}
 .elementor .yl-el .yl-shead{margin-bottom:28px}
+.elementor-element[class*="elementor-widget-yalla-"]{margin-block-end:0}
+.e-con.yl-el-row{--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;--gap:0px 0px;--row-gap:0px;--column-gap:0px}
+.e-con-boxed .yl-wrap,.elementor-widget-wrap .yl-wrap{width:100%}
+.e-con-boxed .yl-el-top,.elementor-widget-wrap .yl-el-top{margin:0}
+.yl-el-note{margin:0;color:var(--mut);font-size:14px;padding:28px}
+/* Elementor resets images inside its content; keep the theme's covers and rounded images */
+.elementor :is(.yl-media,.yl-top-media,.yl-photo,.yl-insthead-cover) img{height:100%}
+.elementor .yl-prose img{border-radius:16px}
+.elementor img.yl-cins-img{border-radius:24px}
+.elementor img.yl-author-img{border-radius:18px}
+.elementor img.yl-insthead-img{border-radius:26px;border:5px solid var(--panel)}
+/* A hero or page header as a page's first section joins the site header, as on the theme's own pages */
+.yl-site:has(.yl-page-content>.elementor>.e-con:first-child .yl-el-top,.yl-page-content>.elementor>.elementor-section-wrap>.e-con:first-child .yl-el-top){position:relative}
+.yl-site:has(.yl-page-content>.elementor>.e-con:first-child .yl-el-top,.yl-page-content>.elementor>.elementor-section-wrap>.e-con:first-child .yl-el-top)>.yl-top{position:absolute;top:0;inset-inline:0;z-index:10;background:transparent;pointer-events:none}
+.yl-site:has(.yl-page-content>.elementor>.e-con:first-child .yl-el-top,.yl-page-content>.elementor>.elementor-section-wrap>.e-con:first-child .yl-el-top)>.yl-top .yl-hdr{pointer-events:auto}
+.yl-page-content>.elementor>.e-con:first-child .yl-el-top,.yl-page-content>.elementor>.elementor-section-wrap>.e-con:first-child .yl-el-top{padding-top:var(--hdr-h)}
+/* Section background (Style › Background): tones from the theme's tokens */
+.yl-band>.yl-sec,.yl-band>.yl-wrap>.yl-sec{padding-top:0}
+.yl-band.is-panel{background:var(--panel);color:var(--on-panel)}
+[data-yl-style=noir] .yl-band.is-panel{background:var(--surface);border-block:1px solid var(--line)}
+.yl-band.is-brand{background:var(--brand);color:var(--brand-ink)}
+[data-yl-style=academy] .yl-band.is-panel,[data-yl-style=academy] .yl-band.is-brand{margin-inline:10px;border-radius:var(--r-lg)}
+.yl-band.is-panel :is(.yl-shead,.yl-home-faq .yl-faq,.yl-story-h,.yl-story-t){--ink:var(--on-panel);--ink-2:var(--on-panel-mut);--mut:var(--on-panel-mut);--g:var(--on-panel-mut);--line:var(--panel-line);color:var(--on-panel)}
+[data-yl-style=academy] .yl-band.is-panel .yl-shead{--g:var(--hi);--eb:var(--hi)}
+.yl-band.is-brand :is(.yl-shead,.yl-home-faq .yl-faq,.yl-story-h,.yl-story-t){--ink:var(--brand-ink);--ink-2:var(--brand-ink);--mut:color-mix(in srgb,var(--brand-ink) 75%,transparent);--g:color-mix(in srgb,var(--brand-ink) 70%,transparent);--eb:var(--brand-ink);--line:color-mix(in srgb,var(--brand-ink) 24%,transparent);color:var(--brand-ink)}
+.yl-band:is(.is-panel,.is-brand) .yl-shead .yl-btn:is(.is-line,.is-soft){background:transparent;border-color:var(--line);color:var(--ink)}
+.yl-band:is(.is-panel,.is-brand) :is(.yl-card,.yl-tile){color:var(--ink)}
+/* Section space (Style › Space above) */
+.yl-sp-sm>.yl-sec:not(.yl-band),.yl-sp-sm>.yl-wrap>.yl-sec,.yl-sp-sm>.yl-sec-sm{padding-top:calc(var(--sec) * .4)}
+.yl-sp-sm>.yl-band{margin-top:calc(var(--sec) * .4)}
+.yl-sp-none>.yl-sec:not(.yl-band),.yl-sp-none>.yl-wrap>.yl-sec,.yl-sp-none>.yl-sec-sm{padding-top:0}
+.yl-sp-none>.yl-band{margin-top:0}
+/* Elementor's own widgets (Heading, Text Editor, Button) take the theme's colours and fonts */
+body.yl-theme[class*="elementor-kit-"]{--e-global-color-primary:var(--ink);--e-global-color-secondary:var(--ink-2);--e-global-color-text:var(--ink-2);--e-global-color-accent:var(--brand);--e-global-typography-primary-font-family:var(--font);--e-global-typography-secondary-font-family:var(--font);--e-global-typography-text-font-family:var(--font);--e-global-typography-accent-font-family:var(--font)}
+html[dir=rtl] body.yl-theme[class*="elementor-kit-"]{--e-global-typography-primary-font-family:var(--yl-font-ar,Tahoma,sans-serif);--e-global-typography-secondary-font-family:var(--yl-font-ar,Tahoma,sans-serif);--e-global-typography-text-font-family:var(--yl-font-ar,Tahoma,sans-serif);--e-global-typography-accent-font-family:var(--yl-font-ar,Tahoma,sans-serif)}
+.elementor-widget.yl-el-text{width:min(var(--wrap),100% - var(--gx) * 2)!important;max-width:none!important;margin-inline:auto!important;padding-top:var(--sec)}
+.yl-el-text>*{max-width:900px}
+@media (max-width:900px){
+  .yl-story-g{grid-template-columns:minmax(0,1fr);gap:28px}
+}
+@media (max-width:600px){
+  [data-yl-style=academy] .yl-band.is-panel,[data-yl-style=academy] .yl-band.is-brand{margin-inline:6px;border-radius:20px}
+}
 /* Numbers like "4.9 / 5" keep their order in right-to-left text */
 html[dir=rtl] .yl-stats dd,html[dir=rtl] .yl-numbers dd,html[dir=rtl] .yl-glance dd,html[dir=rtl] .yl-icard-nums dd,html[dir=rtl] .yl-ostrip dd{direction:ltr;text-align:right}
 html[dir=rtl] .yl-tnum,html[dir=rtl] .yl-dur{direction:ltr;unicode-bidi:isolate}

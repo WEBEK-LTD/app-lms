@@ -39,6 +39,9 @@ final class Certificates {
 	}
 
 	public static function url( $code ) {
+		if ( ! Post_Types::pretty_links() ) {
+			return add_query_arg( self::QUERY, rawurlencode( $code ), home_url( '/' ) );
+		}
 		return home_url( user_trailingslashit( 'certificate/' . rawurlencode( $code ) ) );
 	}
 
@@ -145,21 +148,18 @@ final class Certificates {
 		}
 		$s = yalla_lms()->settings();
 		$u = get_userdata( $user_id );
-		if ( $u && is_email( $u->user_email ) && $s->enabled( 'certificate.email_certificate_on_completion' ) ) {
-			wp_mail(
+		// WhatsApp first, then the email.
+		// Settings › Notifications › WhatsApp › Certificate issued (the student's mute choice too).
+		/* translators: 1: course 2: link */
+		\YallaLMS\Core\Notifier::whatsapp( $user_id, 'certificate_issued', sprintf( __( 'Congratulations! Your certificate for “%1$s” is ready: %2$s', 'yalla-lms' ), get_the_title( $course_id ), self::url( $row['code'] ) ) );
+		if ( $u && is_email( $u->user_email ) && $s->enabled( 'certificate.email_certificate_on_completion' ) && \YallaLMS\Core\Emails::on( 'student_emails_certificate_issued', $u->ID ) ) {
+			\YallaLMS\Core\Mailer::send(
 				$u->user_email,
 				/* translators: %s: course */
 				sprintf( __( 'Your certificate for “%s”', 'yalla-lms' ), get_the_title( $course_id ) ),
 				/* translators: 1: name 2: course 3: link 4: code */
 				sprintf( __( "Congratulations %1\$s!\n\nYou completed “%2\$s”. Your certificate is ready:\n%3\$s\n\nCertificate ID: %4\$s. Anyone can check it at the same link.", 'yalla-lms' ), $u->first_name ? $u->first_name : $u->display_name, get_the_title( $course_id ), self::url( $row['code'] ), $row['code'] )
 			);
-		}
-		if ( ( $s->enabled( 'certificate.send_certificate_on_whatsapp' ) || \YallaLMS\Core\Notifier::wants( 'certificate_issued' ) ) && yalla_lms()->waabek() ) {
-			$phone = (string) get_user_meta( $user_id, \YallaLMS\Auth\Phone::META, true );
-			if ( '' !== $phone ) {
-				/* translators: 1: course 2: link */
-				yalla_lms()->waabek()->send_message( '+' . $phone, sprintf( __( 'Congratulations! Your certificate for “%1$s” is ready: %2$s', 'yalla-lms' ), get_the_title( $course_id ), self::url( $row['code'] ) ) );
-			}
 		}
 	}
 

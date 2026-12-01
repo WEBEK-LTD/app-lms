@@ -100,7 +100,7 @@ function yalla_theme_body_class( $classes ) {
 	}
 	$classes[] = 'yl-theme';
 	$classes[] = 'yl-style-' . yalla_theme_style();
-	if ( yalla_theme_lms_setting( 'theme.sticky_header', true ) && get_theme_mod( 'yalla_sticky', true ) ) {
+	if ( get_theme_mod( 'yalla_sticky', true ) ) {
 		$classes[] = 'yl-sticky';
 	}
 	return $classes;

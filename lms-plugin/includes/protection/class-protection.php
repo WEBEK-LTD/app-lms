@@ -97,6 +97,37 @@ final class Protection {
 		wp_enqueue_script( 'yalla-protect' );
 	}
 
+	/**
+	 * What the Yallapp app applies on this student's lessons (docs/YALLAPP-INTEGRATION.md § 5):
+	 * the watermark, and blocking screenshots and screen recording.
+	 *
+	 * @param int $user_id Student.
+	 * @return array
+	 */
+	public function app_policy( $user_id ) {
+		$user  = get_userdata( (int) $user_id );
+		$s     = $this->settings;
+		$block = $s->enabled( 'protection.block_screenshots_and_screen_recording_in_the_app' ) && ! user_can( (int) $user_id, 'manage_options' );
+		$style = array(
+			'Moving'         => 'moving',
+			'Tiled'          => 'tiled',
+			'Moving + tiled' => 'moving_tiled',
+		);
+		return array(
+			'watermark'              => array(
+				'enabled'            => $user && $this->mark->enabled(),
+				'text'               => $user ? $this->mark->text( $user ) : '',
+				'style'              => isset( $style[ $s->get( 'protection.style' ) ] ) ? $style[ $s->get( 'protection.style' ) ] : 'moving_tiled',
+				'opacity'            => $this->mark->opacity(),
+				'move_every_seconds' => max( 3, (int) $s->get( 'protection.move_every', 8 ) ),
+				'size'               => strtolower( (string) $s->get( 'protection.size', 'Medium' ) ),
+			),
+			'block_screenshots'      => $block,
+			'block_screen_recording' => $block,
+			'allow_downloads'        => $this->server->pdf_download_allowed(),
+		);
+	}
+
 	/** Watermark kinds as named in settings. */
 	private static function setting_kind( $kind ) {
 		$map = array(

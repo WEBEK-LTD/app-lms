@@ -28,6 +28,7 @@ $yalla_advisor = yalla_theme_template_url( 'page-templates/contact.php' );
 	<details class="yl-filters-box yl-card" open data-yl-filters>
 		<summary class="yl-filters-hd"><span id="yl-filters-h"><?php yalla_theme_e_icon( 'filter', 17 ); ?><?php esc_html_e( 'Filters', 'yalla' ); ?></span><a class="yl-sm yl-mut" href="<?php echo esc_url( $yalla_base ); ?>"><?php esc_html_e( 'Clear all', 'yalla' ); ?></a></summary>
 		<form method="get" action="<?php echo esc_url( $yalla_base ); ?>" data-yl-filter-form>
+			<?php echo yalla_theme_action_fields( $yalla_base, array( 's', in_array( 'Keyword Search', $yalla_want, true ) ? 'post_type' : '', 'yl_cat', 'yl_tag', 'yl_level', 'yl_price', 'yl_sort' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 			<?php if ( in_array( 'Keyword Search', $yalla_want, true ) ) : ?>
 			<div class="yl-fgroup">
 				<label class="yl-fgroup-t" for="yl-fq"><?php esc_html_e( 'Keyword', 'yalla' ); ?></label>

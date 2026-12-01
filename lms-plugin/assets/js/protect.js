@@ -349,7 +349,7 @@
     document.addEventListener('keyup', function (e) {
       if (G.keys && (e.key || '').toLowerCase() === 'printscreen') {
         shieldAll(T.shot, 2500);
-        try { navigator.clipboard && navigator.clipboard.writeText(' '); } catch (x) {}
+        try { if (navigator.clipboard) navigator.clipboard.writeText(' ').catch(function () {}); } catch (x) {}
       }
     }, true);
 
@@ -391,7 +391,7 @@
   function boot() {
     document.querySelectorAll('.yl-protect').forEach(function (box) {
       if (box.__yl) return; box.__yl = 1; boxes.push(box);
-      box.style.setProperty('--yl-brand', C.brand || '#3ddc97');
+      if (!box.style.getPropertyValue('--yl-brand')) box.style.setProperty('--yl-brand', C.brand || '#3ddc97');
       var kind = box.getAttribute('data-yl-protect');
       if (kind === 'video') { if (box.classList.contains('yl-embed')) embed(box); else player(box); }
       if (M && C.marks && C.marks[kind]) guardMark(box);

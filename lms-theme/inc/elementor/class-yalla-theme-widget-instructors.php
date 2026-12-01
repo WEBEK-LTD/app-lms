@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Instructor portraits or profile cards.
+ * Instructor cards (the front page and About team section).
  */
 class Yalla_Theme_Widget_Instructors extends Yalla_Theme_Widget {
 
@@ -44,42 +44,38 @@ class Yalla_Theme_Widget_Instructors extends Yalla_Theme_Widget {
 	 */
 	protected function register_controls() {
 		$this->start_controls_section( 'content', array( 'label' => __( 'Instructors', 'yalla' ) ) );
-		$this->heading_controls( __( 'Instructors', 'yalla' ), __( 'Learn from people {who build.}', 'yalla' ) );
+		$this->heading_controls( yalla_theme_copy( 'instructors_eyebrow' ), yalla_theme_copy( 'instructors_title' ) );
 		$this->number_control( 'count', __( 'Number of instructors', 'yalla' ), 4, 24 );
-		$this->add_control(
+		$this->select_control(
 			'variant',
+			__( 'Card', 'yalla' ),
 			array(
-				'label'   => __( 'Card', 'yalla' ),
-				'type'    => \Elementor\Controls_Manager::SELECT,
-				'default' => 'photo',
-				'options' => array(
-					'photo'   => __( 'Portrait', 'yalla' ),
-					'profile' => __( 'Profile with numbers', 'yalla' ),
-				),
-			)
+				'photo'   => __( 'Portrait', 'yalla' ),
+				'profile' => __( 'Profile with numbers', 'yalla' ),
+			),
+			'photo'
 		);
+		$this->text_controls( array( 'button' => array( __( 'Button', 'yalla' ), __( 'Meet all instructors', 'yalla' ) ) ) );
 		$this->end_controls_section();
+		$this->style_controls();
 	}
 
 	/**
 	 * Output.
 	 */
 	protected function render() {
-		$s   = $this->get_settings_for_display();
-		$ids = array_slice( yalla_theme_instructor_ids(), 0, max( 1, (int) $s['count'] ) );
-		echo '<div class="yl-el">';
-		$this->heading( $s );
-		echo '<div class="yl-grid ' . ( 'photo' === $s['variant'] ? 'g4' : 'g3' ) . '">';
-		foreach ( $ids as $id ) {
-			get_template_part(
-				'template-parts/cards/instructor',
-				null,
-				array(
-					'id'      => $id,
-					'variant' => 'photo' === $s['variant'] ? 'photo' : 'profile',
-				)
-			);
-		}
-		echo '</div></div>';
+		$s = $this->get_settings_for_display();
+		$this->part(
+			'template-parts/home/instructors',
+			array(
+				'count'   => max( 1, (int) $s['count'] ),
+				'variant' => (string) $s['variant'],
+				'eyebrow' => (string) $s['eyebrow'],
+				'title'   => $this->txt( $s, 'title' ),
+				'button'  => isset( $s['button'] ) ? (string) $s['button'] : '',
+				'hid'     => $this->hid(),
+			),
+			__( 'No instructors yet. Give a user the Instructor role in Yalla LMS.', 'yalla' )
+		);
 	}
 }

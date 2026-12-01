@@ -21,15 +21,7 @@ if ( yalla_theme_home_uses_content() ) {
 }
 
 $yalla_sections = yalla_theme_home_sections();
-$yalla_media    = (int) get_theme_mod( 'yalla_hero_image', 0 );
-if ( ! $yalla_media ) {
-	foreach ( yalla_theme_popular_courses( 4 ) as $yalla_cid ) {
-		if ( has_post_thumbnail( $yalla_cid ) ) {
-			$yalla_media = $yalla_cid;
-			break;
-		}
-	}
-}
+$yalla_media    = yalla_theme_hero_media();
 get_header(
 	null,
 	in_array( 'hero', $yalla_sections, true ) ? array(
