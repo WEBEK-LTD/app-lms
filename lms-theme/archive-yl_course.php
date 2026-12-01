@@ -113,6 +113,7 @@ if ( $yalla_noir ) {
 				<?php if ( yalla_theme_lms_setting( 'design.course_sorting', true ) ) : ?>
 				<form class="yl-sort" method="get" action="<?php echo esc_url( $yalla_term ? get_term_link( $yalla_term ) : $yalla_base ); ?>">
 					<?php
+					echo yalla_theme_action_fields( $yalla_term ? get_term_link( $yalla_term ) : $yalla_base, array( 's', $yalla_f['q'] ? 'post_type' : '', 'yl_cat', 'yl_tag', 'yl_level', 'yl_price', 'yl_sort' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
 					foreach ( array( 'yl_cat', 'yl_tag', 'yl_level' ) as $yalla_k ) {
 						foreach ( $yalla_f[ str_replace( 'yl_', '', $yalla_k ) ] as $yalla_v ) {
 							echo '<input type="hidden" name="' . esc_attr( $yalla_k ) . '[]" value="' . esc_attr( $yalla_v ) . '">';

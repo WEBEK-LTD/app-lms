@@ -8,6 +8,19 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * The icon set (Material Symbols Rounded paths), by key.
+ *
+ * @return array<string,string>
+ */
+function yalla_theme_icons() {
+	static $icons = null;
+	if ( null === $icons ) {
+		$icons = require YALLA_THEME_DIR . 'inc/icons.php';
+	}
+	return $icons;
+}
+
+/**
  * Inline SVG icon (Material Symbols Rounded).
  *
  * @param string $name      Icon key from inc/icons.php.
@@ -16,10 +29,7 @@ defined( 'ABSPATH' ) || exit;
  * @return string
  */
 function yalla_theme_icon( $name, $size = 18, $css_class = '' ) {
-	static $icons = null;
-	if ( null === $icons ) {
-		$icons = require YALLA_THEME_DIR . 'inc/icons.php';
-	}
+	$icons = yalla_theme_icons();
 	if ( ! isset( $icons[ $name ] ) ) {
 		return '';
 	}
@@ -144,21 +154,22 @@ function yalla_theme_money( $amount ) {
 }
 
 /**
- * Second currency line ("≈ US$91") when the Yalla LMS setting asks for it.
+ * Second currency line ("≈ US$91") when Customizer › Yalla theme › Shop and
+ * prices sets a second currency and its exchange rate.
  *
  * @param float $amount Amount in the store currency.
  * @return string Plain text or ''.
  */
 function yalla_theme_second_currency( $amount ) {
-	if ( ! yalla_theme_lms_setting( 'theme.show_a_second_currency_beside_prices', false ) ) {
+	$label = trim( (string) get_theme_mod( 'yalla_second_currency', '' ) );
+	$rate  = (float) get_theme_mod( 'yalla_second_rate', '' );
+	if ( '' === $label || $rate <= 0 || (float) $amount <= 0 ) {
 		return '';
 	}
-	$rate = (float) yalla_theme_lms_setting( 'theme.exchange_rate', 0 );
-	if ( $rate <= 0 || (float) $amount <= 0 ) {
-		return '';
-	}
-	/* translators: %s: amount in US dollars */
-	return sprintf( __( '≈ US$%s', 'yalla' ), yalla_theme_num( round( (float) $amount / $rate ) ) );
+	$value = (float) $amount / $rate;
+	$value = yalla_theme_num( $value, $value < 10 && abs( $value - round( $value ) ) > 0.001 ? 2 : 0 );
+	/* translators: 1: currency symbol, 2: amount */
+	return sprintf( __( '≈ %1$s%2$s', 'yalla' ), $label, $value );
 }
 
 /**
@@ -284,8 +295,18 @@ function yalla_theme_template_page( $template ) {
 			'posts_per_page' => 1,
 			'fields'         => 'ids',
 			'no_found_rows'  => true,
-			'meta_key'       => '_wp_page_template', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- one small lookup, cached per request.
-			'meta_value'     => $template, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+			// Elementor pages made from a theme template keep its name in _yalla_template.
+			'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- one small lookup, cached per request.
+				'relation' => 'OR',
+				array(
+					'key'   => '_wp_page_template',
+					'value' => $template,
+				),
+				array(
+					'key'   => '_yalla_template',
+					'value' => $template,
+				),
+			),
 		)
 	);
 	$cache[ $template ] = $ids ? (int) $ids[0] : 0;

@@ -49,10 +49,15 @@ $yalla_noir = 'noir' === yalla_theme_style();
 			?>
 		<a class="yl-cbtn yl-btn is-line is-wide" href="<?php echo esc_url( \YallaLMS\Courses\Certificates::url( $yalla_cert['code'] ) ); ?>"><?php yalla_theme_e_icon( 'award', 17 ); ?><?php esc_html_e( 'View your certificate', 'yalla' ); ?></a>
 		<?php endif; ?>
-		<?php if ( 'completed' === $yalla_row['status'] && yalla_lms()->settings()->enabled( 'course.course_retake' ) ) : ?>
-		<button class="yl-cbtn yl-btn is-line is-wide" type="button" data-yl-retake><?php esc_html_e( 'Take the course again', 'yalla' ); ?></button>
-		<?php elseif ( 'active' === $yalla_row['status'] && 100 === (int) $yalla_row['progress'] ) : ?>
+		<?php
+		$yalla_can_done  = method_exists( Learning::class, 'can_complete' ) ? Learning::can_complete( $yalla_row ) : ( 'active' === $yalla_row['status'] && 100 === (int) $yalla_row['progress'] );
+		$yalla_can_reset = method_exists( Learning::class, 'can_restart' ) ? Learning::can_restart( $yalla_st['uid'], $yalla_cid ) : ( 'completed' === $yalla_row['status'] && yalla_lms()->settings()->enabled( 'course.course_retake' ) );
+		?>
+		<?php if ( $yalla_can_done ) : ?>
 		<button class="yl-cbtn yl-btn is-line is-wide" type="button" data-yl-complete-course><?php esc_html_e( 'Complete the course', 'yalla' ); ?></button>
+		<?php endif; ?>
+		<?php if ( $yalla_can_reset ) : ?>
+		<button class="yl-cbtn yl-btn is-line is-wide" type="button" data-yl-retake data-yl-ask="<?php esc_attr_e( 'Reset your progress in this course and start again?', 'yalla' ); ?>"><?php echo 'completed' === $yalla_row['status'] ? esc_html__( 'Take the course again', 'yalla' ) : esc_html__( 'Reset progress', 'yalla' ); ?></button>
 		<?php endif; ?>
 		<?php if ( $yalla_row['expires_at'] ) : ?>
 		<p class="yl-cfine"><?php echo esc_html( sprintf( /* translators: %s: date */ __( 'Access until %s', 'yalla' ), wp_date( get_option( 'date_format' ), strtotime( $yalla_row['expires_at'] . ' UTC' ) ) ) ); ?></p>
@@ -112,13 +117,16 @@ $yalla_noir = 'noir' === yalla_theme_style();
 	<?php endif; ?>
 	<ul class="yl-buy-inc">
 		<li><span class="yl-ib"><?php yalla_theme_e_icon( 'infinity', 16 ); ?></span><?php echo (int) $yalla_s['expiry_days'] ? esc_html( sprintf( /* translators: %d: days */ _n( '%d day of access', '%d days of access', (int) $yalla_s['expiry_days'], 'yalla' ), (int) $yalla_s['expiry_days'] ) ) : esc_html__( 'Lifetime access', 'yalla' ); ?></li>
-		<?php if ( $yalla_c['lessons'] ) : ?>
+		<?php
+		$yalla_summary = ! method_exists( Course::class, 'show_summary' ) || Course::show_summary();
+		if ( $yalla_c['lessons'] && $yalla_summary ) :
+			?>
 		<li><span class="yl-ib"><?php yalla_theme_e_icon( 'monitor-play', 16 ); ?></span><?php echo esc_html( implode( ' · ', array_filter( array( sprintf( /* translators: %d: lessons */ _n( '%d lesson', '%d lessons', $yalla_c['lessons'], 'yalla' ), $yalla_c['lessons'] ), $yalla_c['runtime'] ? yalla_theme_runtime( $yalla_c['runtime'] ) : '' ) ) ) ); ?></li>
 		<?php endif; ?>
-		<?php if ( $yalla_c['exams'] ) : ?>
+		<?php if ( $yalla_c['exams'] && $yalla_summary ) : ?>
 		<li><span class="yl-ib"><?php yalla_theme_e_icon( 'exam', 16 ); ?></span><?php echo esc_html( sprintf( /* translators: %d: exams */ _n( '%d exam', '%d exams', $yalla_c['exams'], 'yalla' ), $yalla_c['exams'] ) ); ?></li>
 		<?php endif; ?>
-		<?php if ( 'none' !== $yalla_s['certificate'] ) : ?>
+		<?php if ( method_exists( Course::class, 'show_certificate' ) ? Course::show_certificate( $yalla_cid ) : 'none' !== $yalla_s['certificate'] ) : ?>
 		<li><span class="yl-ib"><?php yalla_theme_e_icon( 'award', 16 ); ?></span><?php esc_html_e( 'Verified certificate', 'yalla' ); ?></li>
 		<?php endif; ?>
 		<li><span class="yl-ib"><?php yalla_theme_e_icon( 'smartphone', 16 ); ?></span><?php esc_html_e( 'On the web and on your phone', 'yalla' ); ?></li>

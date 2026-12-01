@@ -3,7 +3,7 @@ Contributors: yallalms
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,7 +19,7 @@ Yalla is a classic theme built for online academies that run Yalla LMS.
 * Course catalogue with search, category, level, price and tag filters and sorting; course pages with the enrol card, curriculum, instructors and reviews, using the plugin's hooks and scripts.
 * Learning paths (a small post type that orders courses), instructor list and profiles, free lessons (lessons marked as a free preview), journal and posts, About, Contact, Questions and Legal page templates, search grouped by type, and a 404 page.
 * WooCommerce shop, product, cart, checkout, order received and My Account styled to match (classic templates and the Cart/Checkout blocks).
-* Elementor widgets under a "Yalla" category: course grid, course categories, hero, numbers, testimonials, call to action and instructors.
+* Elementor widgets under a "Yalla" category, one per theme section: hero, page header, learning paths, courses, why us, instructors, shop, testimonials, journal, questions, app, newsletter, contact, story, values, numbers, call to action and course categories. With Elementor active, the starter pages (Home, About, Contact, Questions) are made as ready-made Elementor pages, existing ones can be converted, and the sections can be added to the Elementor library.
 * Arabic and other right-to-left languages through logical CSS properties; Latin and Arabic fonts; Western digits everywhere.
 * Translation ready (text domain "yalla", languages/yalla.pot).
 
@@ -68,6 +68,16 @@ Fonts (Schibsted Grotesk, IBM Plex Sans Arabic and the other choices) are loaded
 screenshot.png shows the theme's own front page with placeholder content.
 
 == Changelog ==
+
+= 1.1.0 =
+* Elementor: 18 Yalla widgets that print the theme's own sections, ready-made Elementor pages for Home, About, Contact and FAQ, a "Convert to Elementor" button, and Yalla sections in the Elementor library.
+* Contact page: a built-in contact form (name, WhatsApp or phone, email, message) with spam protection.
+* Customizer: shop look, second currency, language switcher, social links, footer contact details and the "Why us" image.
+* Demo content uses real photographs (CC0).
+* Fixes: catalogue filters and sorting with Plain permalinks, legal menu links, course page colours, right-to-left arrows and scrolling, links that led nowhere.
+
+= 1.0.1 =
+* Starter pages and menus, learning paths final step, repository build files.
 
 = 1.0.0 =
 * First release.

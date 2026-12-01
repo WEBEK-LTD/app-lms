@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Site numbers (courses, students, rating) or your own.
+ * The academy in numbers (About).
  */
 class Yalla_Theme_Widget_Stats extends Yalla_Theme_Widget {
 
@@ -70,7 +70,16 @@ class Yalla_Theme_Widget_Stats extends Yalla_Theme_Widget {
 				'title_field' => '{{{ value }}} {{{ label }}}',
 			)
 		);
+		$this->add_control(
+			'instructors',
+			array(
+				'label'   => __( 'Add the number of instructors', 'yalla' ),
+				'type'    => \Elementor\Controls_Manager::SWITCHER,
+				'default' => 'yes',
+			)
+		);
 		$this->end_controls_section();
+		$this->style_controls();
 	}
 
 	/**
@@ -84,18 +93,16 @@ class Yalla_Theme_Widget_Stats extends Yalla_Theme_Widget {
 				$items[] = array( (string) $it['value'], (string) $it['label'] );
 			}
 		}
-		if ( ! $items && yalla_theme_lms() ) {
-			$items = yalla_theme_hero_stats();
-		}
-		if ( ! $items ) {
-			return;
-		}
-		echo '<div class="yl-el">';
-		$this->heading( $s );
-		echo '<dl class="yl-numbers yl-panel-card">';
-		foreach ( $items as $it ) {
-			echo '<div><dt>' . esc_html( $it[1] ) . '</dt><dd>' . esc_html( $it[0] ) . '</dd></div>';
-		}
-		echo '</dl></div>';
+		$this->part(
+			'template-parts/page/numbers',
+			array(
+				'items'       => $items,
+				'instructors' => isset( $s['instructors'] ) && 'yes' === $s['instructors'],
+				'eyebrow'     => (string) $s['eyebrow'],
+				'title'       => $this->txt( $s, 'title' ),
+				'hid'         => $this->hid(),
+			),
+			__( 'Add your own numbers, or activate Yalla LMS to count your courses.', 'yalla' )
+		);
 	}
 }

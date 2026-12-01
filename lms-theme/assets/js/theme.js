@@ -106,56 +106,64 @@
     if (mq.addEventListener) mq.addEventListener('change', onChange);
   }
 
-  /* Tabs */
-  $all('[data-yl-tabs]').forEach(function (box) {
-    var tabs = $all('[data-yl-tab]', box);
-    function select(tab, focus) {
-      tabs.forEach(function (t) {
-        var on = t === tab;
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        t.tabIndex = on ? 0 : -1;
-        var panel = doc.getElementById(t.getAttribute('aria-controls'));
-        if (panel) panel.hidden = !on;
-      });
-      if (focus) tab.focus();
-    }
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { select(t); });
-      t.addEventListener('keydown', function (e) {
-        var rtl = root.dir === 'rtl', n = null;
-        if (e.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) n = tabs[(i + 1) % tabs.length];
-        if (e.key === (rtl ? 'ArrowRight' : 'ArrowLeft')) n = tabs[(i - 1 + tabs.length) % tabs.length];
-        if (e.key === 'Home') n = tabs[0];
-        if (e.key === 'End') n = tabs[tabs.length - 1];
-        if (n) { e.preventDefault(); select(n, true); }
+  /* Tabs and card rows. Also run again on a section the page builder re-renders. */
+  function initParts(ctx) {
+    $all('[data-yl-tabs]', ctx).forEach(function (box) {
+      if (box.hasAttribute('data-yl-ready')) return;
+      box.setAttribute('data-yl-ready', '');
+      var tabs = $all('[data-yl-tab]', box);
+      function select(tab, focus) {
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          var panel = doc.getElementById(t.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !on;
+        });
+        if (focus) tab.focus();
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { select(t); });
+        t.addEventListener('keydown', function (e) {
+          var rtl = root.dir === 'rtl', n = null;
+          if (e.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) n = tabs[(i + 1) % tabs.length];
+          if (e.key === (rtl ? 'ArrowRight' : 'ArrowLeft')) n = tabs[(i - 1 + tabs.length) % tabs.length];
+          if (e.key === 'Home') n = tabs[0];
+          if (e.key === 'End') n = tabs[tabs.length - 1];
+          if (n) { e.preventDefault(); select(n, true); }
+        });
       });
     });
-  });
 
-  /* Card rows with previous / next */
-  $all('[data-yl-scroller]').forEach(function (row) {
-    var sec = row.closest('section');
-    var nav = sec && sec.querySelector('[data-yl-scroller-nav]');
-    if (!nav) return;
-    var prev = nav.querySelector('[data-yl-prev]'), next = nav.querySelector('[data-yl-next]');
-    function step(dir) {
-      var card = row.firstElementChild;
-      var w = card ? card.getBoundingClientRect().width + 18 : row.clientWidth;
-      var rtl = getComputedStyle(row).direction === 'rtl';
-      row.scrollBy({ left: dir * w * (rtl ? -1 : 1), behavior: 'smooth' });
-    }
-    function sync() {
-      var max = row.scrollWidth - row.clientWidth - 2, x = Math.abs(row.scrollLeft);
-      prev.disabled = x <= 2;
-      next.disabled = x >= max;
-      nav.hidden = row.scrollWidth <= row.clientWidth + 2;
-    }
-    prev.addEventListener('click', function () { step(-1); });
-    next.addEventListener('click', function () { step(1); });
-    row.addEventListener('scroll', function () { window.requestAnimationFrame(sync); }, { passive: true });
-    window.addEventListener('resize', sync);
-    sync();
-  });
+    /* Card rows with previous / next */
+    $all('[data-yl-scroller]', ctx).forEach(function (row) {
+      if (row.hasAttribute('data-yl-ready')) return;
+      row.setAttribute('data-yl-ready', '');
+      var sec = row.closest('section');
+      var nav = sec && sec.querySelector('[data-yl-scroller-nav]');
+      if (!nav) return;
+      var prev = nav.querySelector('[data-yl-prev]'), next = nav.querySelector('[data-yl-next]');
+      function step(dir) {
+        var card = row.firstElementChild;
+        var w = card ? card.getBoundingClientRect().width + 18 : row.clientWidth;
+        var rtl = getComputedStyle(row).direction === 'rtl';
+        row.scrollBy({ left: dir * w * (rtl ? -1 : 1), behavior: 'smooth' });
+      }
+      function sync() {
+        var max = row.scrollWidth - row.clientWidth - 2, x = Math.abs(row.scrollLeft);
+        prev.disabled = x <= 2;
+        next.disabled = x >= max;
+        nav.hidden = row.scrollWidth <= row.clientWidth + 2;
+      }
+      prev.addEventListener('click', function () { step(-1); });
+      next.addEventListener('click', function () { step(1); });
+      row.addEventListener('scroll', function () { window.requestAnimationFrame(sync); }, { passive: true });
+      window.addEventListener('resize', sync);
+      sync();
+    });
+  }
+  initParts(doc);
+  window.yallaThemeInit = function (el) { initParts(el && el.querySelectorAll ? el : doc); };
 
   /* Filters and sorting submit on change */
   doc.addEventListener('change', function (e) {

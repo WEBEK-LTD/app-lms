@@ -61,7 +61,7 @@ get_header(
 	<?php endif; ?>
 	<article class="yl-prose yl-entry yl-legal-body">
 		<?php the_content(); ?>
-		<p class="yl-legal-end yl-card"><span class="yl-mut yl-sm"><?php echo esc_html( sprintf( /* translators: %s: date */ __( 'Effective %s', 'yalla' ), get_the_modified_date() ) ); ?></span><a class="yl-sm" href="#main"><?php esc_html_e( 'Back to top', 'yalla' ); ?> &uarr;</a></p>
+		<p class="yl-legal-end yl-card"><span class="yl-mut yl-sm"><?php echo esc_html( sprintf( /* translators: %s: date */ __( 'Effective %s', 'yalla' ), get_the_modified_date() ) ); ?></span><a class="yl-sm" href="#main"><?php esc_html_e( 'Back to top', 'yalla' ); ?><?php yalla_theme_e_icon( 'arrow-up', 14 ); ?></a></p>
 	</article>
 </div>
 <?php

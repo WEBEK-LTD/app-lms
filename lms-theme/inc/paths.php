@@ -13,6 +13,10 @@ defined( 'ABSPATH' ) || exit;
  */
 function yalla_theme_register_paths() {
 	if ( ! post_type_exists( 'yl_course' ) || ! get_theme_mod( 'yalla_paths', true ) ) {
+		// Check the rewrite rules again when paths come back.
+		if ( false !== get_option( 'yalla_theme_paths_rules' ) ) {
+			delete_option( 'yalla_theme_paths_rules' );
+		}
 		return;
 	}
 	register_post_type(
@@ -64,6 +68,39 @@ function yalla_theme_paths_rules_check() {
 	update_option( 'yalla_theme_paths_rules', 1, true );
 }
 add_action( 'init', 'yalla_theme_paths_rules_check', 99 );
+
+/**
+ * Menu links to the paths list go away while learning paths are off
+ * (Customizer › Style and colours › Enable learning paths), and links to the
+ * course catalogue while Yalla LMS is off, instead of leading nowhere.
+ *
+ * @param WP_Post[] $items Menu items.
+ * @return WP_Post[]
+ */
+function yalla_theme_menu_without_paths( $items ) {
+	$dead = array();
+	foreach ( array(
+		'yalla_path' => 'paths',
+		'yl_course'  => 'courses',
+	) as $type => $slug ) {
+		if ( ! post_type_exists( $type ) ) {
+			$dead[] = untrailingslashit( home_url( '/' . $slug ) );
+			$dead[] = untrailingslashit( home_url( '/?post_type=' . $type ) );
+		}
+	}
+	if ( ! $dead ) {
+		return $items;
+	}
+	$gone = array();
+	foreach ( $items as $i => $item ) {
+		if ( in_array( untrailingslashit( (string) $item->url ), $dead, true ) || in_array( (int) $item->menu_item_parent, $gone, true ) ) {
+			$gone[] = (int) $item->ID;
+			unset( $items[ $i ] );
+		}
+	}
+	return $items;
+}
+add_filter( 'wp_nav_menu_objects', 'yalla_theme_menu_without_paths' );
 
 /**
  * Meta box.

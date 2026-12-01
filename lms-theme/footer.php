@@ -41,6 +41,8 @@ $yalla_copy  = $yalla_copy ? $yalla_copy : '© ' . gmdate( 'Y' ) . ' ' . get_blo
 			<div class="yl-foot-about">
 				<?php yalla_theme_logo( 'footer' ); ?>
 				<p><?php echo esc_html( yalla_theme_copy( 'footer_about' ) ); ?></p>
+				<?php yalla_theme_footer_contact(); ?>
+				<?php yalla_theme_social_links(); ?>
 				<?php yalla_theme_app_badges(); ?>
 			</div>
 			<?php foreach ( $yalla_cols as $yalla_col ) : ?>
@@ -53,11 +55,16 @@ $yalla_copy  = $yalla_copy ? $yalla_copy : '© ' . gmdate( 'Y' ) . ' ' . get_blo
 				</ul>
 			</div>
 			<?php endforeach; ?>
-			<?php if ( $yalla_noir ) : ?>
-			<div class="yl-foot-col yl-foot-news">
-				<?php yalla_theme_newsletter_form( __( 'Newsletter', 'yalla' ) ); ?>
-			</div>
-			<?php endif; ?>
+			<?php
+			if ( $yalla_noir ) {
+				ob_start();
+				$yalla_news = yalla_theme_newsletter_form( __( 'Newsletter', 'yalla' ) );
+				$yalla_html = ob_get_clean();
+				if ( $yalla_news ) {
+					echo '<div class="yl-foot-col yl-foot-news">' . $yalla_html . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts by yalla_theme_newsletter_form().
+				}
+			}
+			?>
 		</div>
 		<?php if ( $yalla_langs && count( $yalla_langs ) > 1 ) : ?>
 		<div class="yl-foot-langs">

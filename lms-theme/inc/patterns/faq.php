@@ -7,13 +7,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$yalla_q = function ( $q, $a ) {
-	return '<!-- wp:details --><details class="wp-block-details"><summary>' . esc_html( $q ) . '</summary><!-- wp:paragraph --><p>' . esc_html( $a ) . '</p><!-- /wp:paragraph --></details><!-- /wp:details -->';
-};
+$yalla_topics = yalla_theme_starter_faq();
 
 return array(
 	'title'       => __( 'Yalla: questions topic', 'yalla' ),
 	'categories'  => array( 'yalla' ),
 	'description' => __( 'A heading for the topic and a Details block per question.', 'yalla' ),
-	'content'     => '<!-- wp:heading --><h2 class="wp-block-heading">' . esc_html__( 'Payments', 'yalla' ) . '</h2><!-- /wp:heading -->' . $yalla_q( __( 'Which payment methods can I use?', 'yalla' ), __( 'Cards, wallets and the other methods shown at checkout.', 'yalla' ) ) . $yalla_q( __( 'Can I pay in instalments?', 'yalla' ), __( 'When the payment provider offers it, you will see it at checkout.', 'yalla' ) ),
+	'content'     => yalla_theme_starter_faq_blocks( array( end( $yalla_topics ) ) ),
 );

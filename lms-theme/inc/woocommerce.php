@@ -1,7 +1,8 @@
 <?php
 /**
  * WooCommerce: theme support, the shop/product/cart/checkout look, rating
- * stars, cart count, checkout fields and payment rules from Yalla LMS.
+ * stars and the cart count. Checkout fields and payment methods stay in
+ * WooCommerce's own settings.
  * Loaded only when WooCommerce is active.
  *
  * @package Yalla
@@ -11,12 +12,12 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Should the theme's WooCommerce templates and styles be used?
- * (Yalla LMS › Theme & Store › Use Yalla Templates for WooCommerce.)
+ * (Customizer › Yalla theme › Shop and prices.)
  *
  * @return bool
  */
 function yalla_theme_woo_templates() {
-	return (bool) yalla_theme_lms_setting( 'theme.use_yalla_templates_for_woocommerce', true ) && (bool) get_theme_mod( 'yalla_woo', true );
+	return (bool) get_theme_mod( 'yalla_woo', true );
 }
 
 /**
@@ -241,59 +242,6 @@ function yalla_theme_woo_fragments( $fragments ) {
 	return $fragments;
 }
 add_filter( 'woocommerce_add_to_cart_fragments', 'yalla_theme_woo_fragments' );
-
-/**
- * Checkout fields chosen in Yalla LMS › Theme & Store › Checkout Fields.
- *
- * @param array $fields Fields.
- * @return array
- */
-function yalla_theme_woo_fields( $fields ) {
-	if ( ! yalla_theme_lms() ) {
-		return $fields;
-	}
-	$keep           = (array) yalla_theme_lms_setting( 'theme.checkout_fields', array( 'Name', 'Email', 'Phone', 'Country', 'Address', 'City' ) );
-	$map            = array(
-		'Postcode' => array( 'billing_postcode' ),
-		'Company'  => array( 'billing_company' ),
-		'Phone'    => array( 'billing_phone' ),
-		'Address'  => array( 'billing_address_1', 'billing_address_2' ),
-		'City'     => array( 'billing_city' ),
-	);
-	$needs_shipping = WC()->cart && WC()->cart->needs_shipping();
-	foreach ( $map as $label => $keys ) {
-		if ( in_array( $label, $keep, true ) ) {
-			continue;
-		}
-		// Addresses stay when something has to be delivered.
-		if ( $needs_shipping && in_array( $label, array( 'Address', 'City', 'Postcode' ), true ) ) {
-			continue;
-		}
-		foreach ( $keys as $k ) {
-			unset( $fields['billing'][ $k ] );
-		}
-	}
-	return $fields;
-}
-add_filter( 'woocommerce_checkout_fields', 'yalla_theme_woo_fields', 20 );
-
-/**
- * Cash on delivery only for carts with something to deliver (Yalla LMS ›
- * Theme & Store › Cash on Delivery for Physical Products).
- *
- * @param array $gateways Gateways.
- * @return array
- */
-function yalla_theme_woo_cod( $gateways ) {
-	if ( is_admin() || ! isset( $gateways['cod'] ) || ! WC()->cart || ! yalla_theme_lms_setting( 'theme.cash_on_delivery_for_physical_products', true ) ) {
-		return $gateways;
-	}
-	if ( ! WC()->cart->needs_shipping() ) {
-		unset( $gateways['cod'] );
-	}
-	return $gateways;
-}
-add_filter( 'woocommerce_available_payment_gateways', 'yalla_theme_woo_cod' );
 
 /**
  * Products per page and columns follow the theme grid.

@@ -3,6 +3,9 @@
  * Starter pages: one click creates the pages the theme's templates need (with
  * starter content to edit), the three menus and the home page settings.
  * Appearance › Yalla starter pages. Existing pages are kept, never duplicated.
+ * With Elementor active, Home, About, Contact and Questions are made as
+ * Elementor pages built from the Yalla widgets; an existing page is converted
+ * only when someone presses its "Convert to Elementor" button.
  *
  * @package Yalla
  */
@@ -36,7 +39,7 @@ function yalla_theme_starter_pages() {
 		'journal'      => array( __( 'Journal', 'yalla' ), 'journal', '', '' ),
 		'about'        => array( __( 'About', 'yalla' ), 'about', 'page-templates/about.php', $pattern( 'story' ) . $pattern( 'values' ) . $pattern( 'cta' ) ),
 		'contact'      => array( __( 'Contact', 'yalla' ), 'contact', 'page-templates/contact.php', '' ),
-		'faq'          => array( __( 'Questions', 'yalla' ), 'faq', 'page-templates/faq.php', $pattern( 'faq' ) ),
+		'faq'          => array( __( 'Questions', 'yalla' ), 'faq', 'page-templates/faq.php', yalla_theme_starter_faq_blocks( yalla_theme_starter_faq() ) ),
 		'instructors'  => array( __( 'Instructors', 'yalla' ), 'instructors', 'page-templates/instructors.php', '' ),
 		'free-lessons' => array( __( 'Free lessons', 'yalla' ), 'free-lessons', 'page-templates/free-lessons.php', '' ),
 		'privacy'      => array( __( 'Privacy policy', 'yalla' ), 'privacy-policy', 'page-templates/legal.php', $legal( array( __( 'What we collect', 'yalla' ), __( 'How we use it', 'yalla' ), __( 'Who we share it with', 'yalla' ), __( 'Your rights', 'yalla' ), __( 'Contact us', 'yalla' ) ) ) ),
@@ -76,8 +79,14 @@ function yalla_theme_starter_find( $key, array $page ) {
 	if ( ! empty( $made[ $key ] ) && 'trash' !== get_post_status( (int) $made[ $key ] ) && get_post( (int) $made[ $key ] ) ) {
 		return (int) $made[ $key ];
 	}
+	// The site's privacy page, once it is published (WordPress makes it as a draft).
+	$privacy = 'privacy' === $key ? (int) get_option( 'wp_page_for_privacy_policy' ) : 0;
+	if ( $privacy && 'publish' === get_post_status( $privacy ) ) {
+		return $privacy;
+	}
+	// Only published pages count: a draft would leave the menus pointing at a page visitors can't open.
 	$by_slug = get_page_by_path( $page[1] );
-	if ( $by_slug && 'trash' !== $by_slug->post_status ) {
+	if ( $by_slug && 'publish' === $by_slug->post_status ) {
 		return (int) $by_slug->ID;
 	}
 	if ( '' !== $page[2] && 'page-templates/legal.php' !== $page[2] && function_exists( 'yalla_theme_template_page' ) ) {
@@ -94,17 +103,22 @@ function yalla_theme_starter_run() {
 	foreach ( yalla_theme_starter_pages() as $key => $page ) {
 		$id = yalla_theme_starter_find( $key, $page );
 		if ( ! $id ) {
-			$id = (int) wp_insert_post(
+			// WordPress keeps its own draft privacy page on "privacy-policy": take a clean address instead of "privacy-policy-2".
+			$slug = 'privacy' === $key && get_page_by_path( $page[1] ) && ! get_page_by_path( 'privacy' ) ? 'privacy' : $page[1];
+			$id   = (int) wp_insert_post(
 				array(
 					'post_type'    => 'page',
 					'post_status'  => 'publish',
 					'post_title'   => $page[0],
-					'post_name'    => $page[1],
+					'post_name'    => $slug,
 					'post_content' => $page[3],
 				)
 			);
 			if ( $id && '' !== $page[2] ) {
 				update_post_meta( $id, '_wp_page_template', $page[2] );
+			}
+			if ( $id && yalla_theme_elementor_active() ) {
+				yalla_theme_elementor_build( $id, $key );
 			}
 			++$new;
 		}
@@ -119,7 +133,7 @@ function yalla_theme_starter_run() {
 		update_option( 'page_on_front', $ids['home'] );
 		update_option( 'page_for_posts', $ids['journal'] );
 	}
-	if ( ! (int) get_option( 'wp_page_for_privacy_policy' ) ) {
+	if ( 'publish' !== get_post_status( (int) get_option( 'wp_page_for_privacy_policy' ) ) ) {
 		update_option( 'wp_page_for_privacy_policy', $ids['privacy'] );
 	}
 
@@ -226,14 +240,47 @@ function yalla_theme_starter_post() {
 }
 add_action( 'admin_post_yalla_theme_starter', 'yalla_theme_starter_post' );
 
+/** Converts one existing starter page to an Elementor page (its button). */
+function yalla_theme_starter_convert_post() {
+	if ( ! current_user_can( 'edit_theme_options' ) ) {
+		wp_die( esc_html__( 'You can’t change the site’s pages.', 'yalla' ), 403 );
+	}
+	check_admin_referer( 'yalla_theme_starter_convert' );
+	$key   = isset( $_POST['page'] ) ? sanitize_key( wp_unslash( $_POST['page'] ) ) : '';
+	$pages = yalla_theme_starter_pages();
+	$done  = 0;
+	if ( isset( $pages[ $key ] ) ) {
+		$id = yalla_theme_starter_find( $key, $pages[ $key ] );
+		if ( $id && current_user_can( 'edit_post', $id ) && ! yalla_theme_is_elementor_page( $id ) ) {
+			$done = yalla_theme_elementor_build( $id, $key, true ) ? $id : 0;
+		}
+	}
+	wp_safe_redirect( add_query_arg( 'converted', (int) $done, admin_url( 'themes.php?page=yalla-starter' ) ) );
+	exit;
+}
+add_action( 'admin_post_yalla_theme_starter_convert', 'yalla_theme_starter_convert_post' );
+
+/** Adds the Yalla sections to the Elementor library, or removes them. */
+function yalla_theme_starter_library_post() {
+	if ( ! current_user_can( 'edit_theme_options' ) ) {
+		wp_die( esc_html__( 'You can’t change the site’s pages.', 'yalla' ), 403 );
+	}
+	check_admin_referer( 'yalla_theme_starter_library' );
+	$remove = isset( $_POST['op'] ) && 'remove' === sanitize_key( wp_unslash( $_POST['op'] ) );
+	$n      = $remove ? yalla_theme_elementor_library_remove() : yalla_theme_elementor_library_add();
+	wp_safe_redirect( add_query_arg( $remove ? 'library_removed' : 'library_added', (int) $n, admin_url( 'themes.php?page=yalla-starter' ) ) );
+	exit;
+}
+add_action( 'admin_post_yalla_theme_starter_library', 'yalla_theme_starter_library_post' );
+
 /** The screen: what exists, the button, and where to edit each page. */
 function yalla_theme_starter_screen() {
-	$pages = yalla_theme_starter_pages();
-	$where = array(
-		'home'         => __( 'Appearance › Customize › Yalla theme › Home page: show, hide, order and write each section.', 'yalla' ),
+	$pages     = yalla_theme_starter_pages();
+	$where     = array(
+		'home'         => __( 'Appearance › Customize › Yalla theme › Front page sections: show, hide, order and write each section.', 'yalla' ),
 		'journal'      => __( 'Your posts appear here. Write them in Posts › Add New.', 'yalla' ),
 		'about'        => __( 'Edit the page: the story, values and call to action are blocks you can change.', 'yalla' ),
-		'contact'      => __( 'Phone, WhatsApp, email, address, map and hours: Appearance › Customize › Yalla theme › Contact.', 'yalla' ),
+		'contact'      => __( 'Phone, WhatsApp, email, address, map and hours: Appearance › Customize › Yalla theme › Contact details.', 'yalla' ),
 		'faq'          => __( 'Edit the page: each Heading (H2) is a topic, each Details block is a question.', 'yalla' ),
 		'instructors'  => __( 'Filled in by itself from your instructors in Yalla LMS. Photo and bio: Users › Profile.', 'yalla' ),
 		'free-lessons' => __( 'Filled in by itself: lessons marked as free preview in the course builder.', 'yalla' ),
@@ -241,14 +288,52 @@ function yalla_theme_starter_screen() {
 		'terms'        => __( 'Edit the page and write your own text.', 'yalla' ),
 		'refunds'      => __( 'Edit the page and write your own text.', 'yalla' ),
 	);
-	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only, after the nonce-checked redirect.
-	$created = isset( $_GET['created'] ) ? absint( $_GET['created'] ) : null;
+	$elementor = yalla_theme_elementor_active();
+	$el_where  = array(
+		'home'    => __( 'Drag, drop and edit every section of the front page.', 'yalla' ),
+		'about'   => __( 'Change the texts, images and sections of the page.', 'yalla' ),
+		'contact' => __( 'Change the texts and the form. Contact details come from the Customizer unless you type them in the widget.', 'yalla' ),
+		'faq'     => __( 'Add, change and remove questions in the Questions widget. Questions with the same topic share a tab.', 'yalla' ),
+	);
+	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- display only, after the nonce-checked redirects.
+	$created   = isset( $_GET['created'] ) ? absint( $_GET['created'] ) : null;
+	$converted = isset( $_GET['converted'] ) ? absint( $_GET['converted'] ) : null;
+	$lib_add   = isset( $_GET['library_added'] ) ? absint( $_GET['library_added'] ) : null;
+	$lib_del   = isset( $_GET['library_removed'] ) ? absint( $_GET['library_removed'] ) : null;
+	// phpcs:enable WordPress.Security.NonceVerification.Recommended
 	?>
 	<div class="wrap">
 		<h1><?php esc_html_e( 'Yalla starter pages', 'yalla' ); ?></h1>
 		<p><?php esc_html_e( 'Creates the pages the theme uses, with starter text, plus the main, footer and legal menus, and sets Home as the front page. Pages you already have are kept as they are.', 'yalla' ); ?></p>
 		<?php if ( null !== $created ) : ?>
 			<div class="notice notice-success"><p><?php echo esc_html( sprintf( /* translators: %d: pages */ _n( '%d page created. Menus and the home page are set.', '%d pages created. Menus and the home page are set.', $created, 'yalla' ), $created ) ); ?></p></div>
+		<?php endif; ?>
+		<?php if ( null !== $converted ) : ?>
+			<div class="notice <?php echo $converted ? 'notice-success' : 'notice-error'; ?>"><p>
+			<?php
+			if ( $converted ) {
+				echo esc_html__( 'The page is now an Elementor page. Its own text was kept.', 'yalla' ) . ' <a href="' . esc_url( admin_url( 'post.php?post=' . $converted . '&action=elementor' ) ) . '">' . esc_html__( 'Edit with Elementor', 'yalla' ) . '</a>';
+			} else {
+				esc_html_e( 'The page could not be converted.', 'yalla' );
+			}
+			?>
+			</p></div>
+		<?php endif; ?>
+		<?php if ( null !== $lib_add || null !== $lib_del ) : ?>
+			<div class="notice notice-success"><p>
+			<?php
+			if ( null !== $lib_add ) {
+				/* translators: %d: templates */
+				echo esc_html( sprintf( _n( '%d Yalla section added to the Elementor library.', '%d Yalla sections added to the Elementor library.', $lib_add, 'yalla' ), $lib_add ) );
+			} else {
+				/* translators: %d: templates */
+				echo esc_html( sprintf( _n( '%d Yalla section removed from the Elementor library.', '%d Yalla sections removed from the Elementor library.', $lib_del, 'yalla' ), $lib_del ) );
+			}
+			?>
+			</p></div>
+		<?php endif; ?>
+		<?php if ( $elementor ) : ?>
+			<p><?php esc_html_e( 'Elementor is active: new Home, About, Contact and Questions pages are made as Elementor pages built from the Yalla widgets. Pages that already exist stay as they are until you convert them.', 'yalla' ); ?></p>
 		<?php endif; ?>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="yalla_theme_starter">
@@ -274,11 +359,43 @@ function yalla_theme_starter_screen() {
 							<?php esc_html_e( 'Not created yet', 'yalla' ); ?>
 						<?php endif; ?>
 					</td>
-					<td><?php echo esc_html( $where[ $key ] ); ?></td>
+					<td>
+						<?php if ( $id && yalla_theme_is_elementor_page( $id ) ) : ?>
+							<a class="button button-primary" href="<?php echo esc_url( admin_url( 'post.php?post=' . $id . '&action=elementor' ) ); ?>"><?php esc_html_e( 'Edit with Elementor', 'yalla' ); ?></a>
+							<?php echo esc_html( isset( $el_where[ $key ] ) ? $el_where[ $key ] : '' ); ?>
+						<?php else : ?>
+							<?php echo esc_html( $where[ $key ] ); ?>
+							<?php if ( $id && $elementor && isset( $el_where[ $key ] ) && current_user_can( 'edit_post', $id ) ) : ?>
+							<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-top:6px">
+								<input type="hidden" name="action" value="yalla_theme_starter_convert">
+								<input type="hidden" name="page" value="<?php echo esc_attr( $key ); ?>">
+								<?php wp_nonce_field( 'yalla_theme_starter_convert' ); ?>
+								<button type="submit" class="button"><?php esc_html_e( 'Convert to Elementor', 'yalla' ); ?></button>
+								<span class="description"><?php esc_html_e( 'Rebuilds the page with the Yalla widgets and keeps its text. Undo with “Back to WordPress Editor” in Elementor.', 'yalla' ); ?></span>
+							</form>
+							<?php endif; ?>
+						<?php endif; ?>
+					</td>
 				</tr>
 			<?php endforeach; ?>
 			</tbody>
 		</table>
+		<?php if ( $elementor ) : ?>
+			<?php $lib = yalla_theme_elementor_library_count(); ?>
+			<h2><?php esc_html_e( 'Yalla sections in Elementor', 'yalla' ); ?></h2>
+			<p><?php esc_html_e( 'Every Yalla section as a saved template, so you can insert it into any page from Elementor’s library (My Templates).', 'yalla' ); ?></p>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<input type="hidden" name="action" value="yalla_theme_starter_library">
+				<?php wp_nonce_field( 'yalla_theme_starter_library' ); ?>
+				<?php if ( $lib ) : ?>
+					<p><?php echo esc_html( sprintf( /* translators: %d: templates */ _n( '%d Yalla section is in the library.', '%d Yalla sections are in the library.', $lib, 'yalla' ), $lib ) ); ?></p>
+					<button type="submit" name="op" value="add" class="button"><?php esc_html_e( 'Add missing sections', 'yalla' ); ?></button>
+					<button type="submit" name="op" value="remove" class="button"><?php esc_html_e( 'Remove Yalla sections from the library', 'yalla' ); ?></button>
+				<?php else : ?>
+					<button type="submit" name="op" value="add" class="button button-secondary"><?php esc_html_e( 'Add Yalla sections to the Elementor library', 'yalla' ); ?></button>
+				<?php endif; ?>
+			</form>
+		<?php endif; ?>
 		<p><?php esc_html_e( 'Menus: Appearance › Menus. Colours, fonts and the Academy or Noir style: Appearance › Customize › Yalla theme. Courses, exams and students are in Yalla Admin.', 'yalla' ); ?></p>
 	</div>
 	<?php

@@ -113,7 +113,7 @@ get_header(
 			)
 		);
 		?>
-													"><?php esc_html_e( 'All courses', 'yalla' ); ?> &rarr;</a></div>
+													"><?php esc_html_e( 'All courses', 'yalla' ); ?><?php yalla_theme_e_icon( 'arrow-right', 14, 'yl-flip' ); ?></a></div>
 		<div class="yl-grid g3">
 			<?php
 			foreach ( array_slice( $yalla_groups['courses'], 0, 3 ) as $yalla_id ) {
@@ -153,7 +153,7 @@ get_header(
 
 	<?php if ( ! empty( $yalla_groups['products'] ) ) : ?>
 	<section class="yl-rgroup" id="r-products">
-		<div class="yl-rgroup-hd"><h2 class="yl-h4"><?php yalla_theme_e_icon( 'bag', 20 ); ?><?php esc_html_e( 'Products', 'yalla' ); ?></h2><a class="yl-sm" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php esc_html_e( 'Open the shop', 'yalla' ); ?> &rarr;</a></div>
+		<div class="yl-rgroup-hd"><h2 class="yl-h4"><?php yalla_theme_e_icon( 'bag', 20 ); ?><?php esc_html_e( 'Products', 'yalla' ); ?></h2><a class="yl-sm" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php esc_html_e( 'Open the shop', 'yalla' ); ?><?php yalla_theme_e_icon( 'arrow-right', 14, 'yl-flip' ); ?></a></div>
 		<div class="yl-grid g4">
 			<?php foreach ( $yalla_groups['products'] as $yalla_p ) : ?>
 			<a class="yl-mini-prod yl-card" href="<?php echo esc_url( $yalla_p->get_permalink() ); ?>"><?php yalla_theme_media( $yalla_p->get_id(), 'thumbnail', 'yl-rthumb' ); ?><span><b><?php echo esc_html( $yalla_p->get_name() ); ?></b><span class="yl-sm"><?php echo wp_kses_post( $yalla_p->get_price_html() ); ?></span></span></a>

@@ -2,20 +2,20 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Yalla 1.0.0\n"
+"Project-Id-Version: Yalla 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yalla-theme\n"
-"POT-Creation-Date: 2026-11-30T22:19:14+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Domain: yalla\n"
+"POT-Creation-Date: 2026-12-01T00:49:39+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: yalla\n"
 
 #. Theme Name of the theme
-#: style.css inc/elementor.php:21 inc/setup.php:147
+#: style.css inc/elementor-pages.php:660 inc/elementor.php:23 inc/setup.php:147
 msgid "Yalla"
 msgstr ""
 
@@ -26,12 +26,7 @@ msgstr ""
 
 #. Description of the theme
 #: style.css
-msgid ""
-"The companion theme for Yalla LMS. Two styles, Academy (light editorial) and "
-"Noir (cinematic dark), each with light and dark modes. Course catalogue and "
-"course pages built on Yalla LMS, learning paths, instructors, free lessons, "
-"a journal, WooCommerce shop, cart and checkout, Elementor widgets, and full "
-"Arabic (right-to-left) support."
+msgid "The companion theme for Yalla LMS. Two styles, Academy (light editorial) and Noir (cinematic dark), each with light and dark modes. Course catalogue and course pages built on Yalla LMS, learning paths, instructors, free lessons, a journal, WooCommerce shop, cart and checkout, Elementor widgets, and full Arabic (right-to-left) support."
 msgstr ""
 
 #. Author of the theme
@@ -48,10 +43,13 @@ msgstr ""
 msgid "Or start from one of these"
 msgstr ""
 
-#: archive-yalla_path.php:14 archive-yalla_path.php:15 inc/home.php:18
-#: inc/home.php:96 inc/paths.php:22 inc/paths.php:26 inc/paths.php:27
-#: inc/starter.php:155 inc/template-tags.php:465 single-yalla_path.php:54
-#: template-parts/home/paths.php:37
+#: archive-yalla_path.php:14 archive-yalla_path.php:15
+#: inc/elementor-pages.php:254
+#: inc/elementor/class-yalla-theme-widget-paths.php:30
+#: inc/elementor/class-yalla-theme-widget-paths.php:46 inc/home.php:18
+#: inc/home.php:96 inc/paths.php:26 inc/paths.php:30 inc/paths.php:31
+#: inc/starter.php:169 inc/template-tags.php:466 single-yalla_path.php:54
+#: template-parts/home/paths.php:56
 msgid "Learning paths"
 msgstr ""
 
@@ -63,15 +61,16 @@ msgstr ""
 msgid "Curated sequences of courses with one final exam and one certificate."
 msgstr ""
 
-#: archive-yl_course.php:15 archive-yl_course.php:34 inc/starter.php:155
-#: inc/template-tags.php:462 search.php:116 template-parts/home/courses.php:17
+#: archive-yl_course.php:15 archive-yl_course.php:34
+#: inc/elementor-pages.php:272
+#: inc/elementor/class-yalla-theme-widget-courses.php:83 inc/starter.php:169
+#: inc/template-tags.php:463 search.php:116 template-parts/home/courses.php:23
 #: template-parts/quick-links.php:13
 msgid "All courses"
 msgstr ""
 
-#: archive-yl_course.php:16
-msgid ""
-"Self-paced lessons, live classes and exams with certificates you can verify."
+#: archive-yl_course.php:16 inc/customizer.php:302
+msgid "Self-paced lessons, live classes and exams with certificates you can verify."
 msgstr ""
 
 #. translators: %s: number of courses
@@ -83,24 +82,24 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: archive-yl_course.php:33 archive-yl_course.php:80
+#: inc/elementor-pages.php:416
 #: inc/elementor/class-yalla-theme-widget-categories.php:30
-#: inc/elementor/class-yalla-theme-widget-categories.php:62
+#: inc/elementor/class-yalla-theme-widget-categories.php:75
 msgid "Course categories"
 msgstr ""
 
 #. Template Name of the theme
-#: archive-yl_course.php:41 inc/starter.php:41 inc/template-tags.php:468
+#: archive-yl_course.php:41 inc/starter.php:44 inc/template-tags.php:469
 #: page-templates/free-lessons.php:46 template-parts/quick-links.php:17
 msgid "Free lessons"
 msgstr ""
 
 #: archive-yl_course.php:46 author.php:43 author.php:91
-#: inc/elementor/class-yalla-theme-widget-courses.php:46
-#: inc/elementor/class-yalla-theme-widget-courses.php:47 inc/home.php:99
-#: inc/starter.php:142 inc/template-tags.php:52
+#: inc/elementor/class-yalla-theme-widget-courses.php:46 inc/home.php:99
+#: inc/starter-content.php:67 inc/starter.php:156 inc/template-tags.php:52
 #: page-templates/instructors.php:21 search.php:67 search.php:104
 #: single-yalla_path.php:38 single-yl_course.php:21
-#: template-parts/cards/instructor.php:53 template-parts/home/paths.php:69
+#: template-parts/cards/instructor.php:53 template-parts/home/paths.php:89
 msgid "Courses"
 msgstr ""
 
@@ -111,9 +110,9 @@ msgstr ""
 #. translators: %d: courses
 #. translators: %d: number of courses
 #: archive-yl_course.php:92 archive-yl_course.php:107
-#: inc/elementor/class-yalla-theme-widget-categories.php:68
-#: template-parts/cards/path.php:11 template-parts/course/body.php:214
-#: template-parts/home/paths.php:69 template-parts/home/paths.php:83
+#: inc/elementor/class-yalla-theme-widget-categories.php:81
+#: template-parts/cards/path.php:11 template-parts/course/body.php:216
+#: template-parts/home/paths.php:89 template-parts/home/paths.php:103
 #, php-format
 msgid "%d course"
 msgid_plural "%d courses"
@@ -134,51 +133,52 @@ msgid_plural "of %d results"
 msgstr[0] ""
 msgstr[1] ""
 
-#: archive-yl_course.php:128
+#: archive-yl_course.php:129
 msgid "Sort by"
 msgstr ""
 
-#: archive-yl_course.php:132
-#: inc/elementor/class-yalla-theme-widget-courses.php:83
+#: archive-yl_course.php:133
+#: inc/elementor/class-yalla-theme-widget-courses.php:78
+#: inc/elementor/class-yalla-theme-widget-shop.php:55
 msgid "Newest"
 msgstr ""
 
-#: archive-yl_course.php:133
+#: archive-yl_course.php:134
 msgid "Most popular"
 msgstr ""
 
-#: archive-yl_course.php:134
-#: inc/elementor/class-yalla-theme-widget-courses.php:84
+#: archive-yl_course.php:135
+#: inc/elementor/class-yalla-theme-widget-courses.php:79
 msgid "Name"
 msgstr ""
 
-#: archive-yl_course.php:135
+#: archive-yl_course.php:136
 msgid "Oldest"
 msgstr ""
 
-#: archive-yl_course.php:141
+#: archive-yl_course.php:142
 msgid "Sort"
 msgstr ""
 
-#: archive-yl_course.php:158
+#: archive-yl_course.php:159
 msgid "No courses match these filters"
 msgstr ""
 
-#: archive-yl_course.php:159
+#: archive-yl_course.php:160
 msgid "Try fewer filters or another search."
 msgstr ""
 
-#: archive-yl_course.php:160
+#: archive-yl_course.php:161
 msgid "Clear filters"
 msgstr ""
 
 #. Template Name of the theme
-#: author.php:24 inc/elementor/class-yalla-theme-widget-instructors.php:30
-#: inc/elementor/class-yalla-theme-widget-instructors.php:46
-#: inc/elementor/class-yalla-theme-widget-instructors.php:47 inc/home.php:21
-#: inc/home.php:104 inc/starter.php:40 inc/template-tags.php:469
-#: page-templates/about.php:88 page-templates/free-lessons.php:50
-#: page-templates/instructors.php:19
+#: author.php:24 inc/elementor-pages.php:289
+#: inc/elementor/class-yalla-theme-widget-instructors.php:30
+#: inc/elementor/class-yalla-theme-widget-instructors.php:46 inc/home.php:21
+#: inc/home.php:104 inc/starter.php:43 inc/template-tags.php:470
+#: page-templates/free-lessons.php:50 page-templates/instructors.php:19
+#: template-parts/page/numbers.php:27
 msgid "Instructors"
 msgstr ""
 
@@ -195,7 +195,7 @@ msgid "Courses by {%s}"
 msgstr ""
 
 #: author.php:64 author.php:93 template-parts/course/body.php:46
-#: template-parts/course/body.php:254
+#: template-parts/course/body.php:256
 msgid "Reviews"
 msgstr ""
 
@@ -207,8 +207,7 @@ msgstr ""
 msgid "At a glance"
 msgstr ""
 
-#: author.php:90 inc/elementor/class-yalla-theme-widget-testimonials.php:47
-#: inc/home.php:109 single-yalla_path.php:44
+#: author.php:90 inc/home.php:109 single-yalla_path.php:44
 #: template-parts/cards/instructor.php:52
 msgid "Students"
 msgstr ""
@@ -221,11 +220,11 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
-#: author.php:116 inc/paths.php:23 single-yalla_path.php:49
+#: author.php:116 inc/paths.php:27 single-yalla_path.php:49
 msgid "Learning path"
 msgstr ""
 
-#: author.php:121 template-parts/home/paths.php:79
+#: author.php:121 template-parts/home/paths.php:99
 msgid "See the path"
 msgstr ""
 
@@ -237,11 +236,13 @@ msgid_plural "%s comments"
 msgstr[0] ""
 msgstr[1] ""
 
-#: footer.php:58 inc/home.php:27
+#: footer.php:61 inc/elementor-pages.php:352
+#: inc/elementor/class-yalla-theme-widget-newsletter.php:30
+#: inc/elementor/class-yalla-theme-widget-newsletter.php:46 inc/home.php:27
 msgid "Newsletter"
 msgstr ""
 
-#: footer.php:64
+#: footer.php:71
 msgid "Language"
 msgstr ""
 
@@ -261,8 +262,9 @@ msgstr ""
 msgid "Close menu"
 msgstr ""
 
-#: home.php:14 home.php:31 inc/home.php:111 inc/starter.php:36
-#: inc/template-tags.php:62
+#: home.php:14 home.php:31
+#: inc/elementor/class-yalla-theme-widget-journal.php:46 inc/home.php:111
+#: inc/starter.php:39 inc/template-tags.php:62
 msgid "Journal"
 msgstr ""
 
@@ -315,445 +317,1145 @@ msgstr ""
 msgid "Sign in to save courses."
 msgstr ""
 
-#: inc/content.php:192 page-templates/contact.php:34 page-templates/faq.php:74
-msgid "WhatsApp"
+#: inc/contact.php:29
+msgid "Thank you. Your message was sent and we will reply soon."
 msgstr ""
 
-#: inc/content.php:193
-msgid "LinkedIn"
+#: inc/contact.php:33
+msgid "Please write your name, a message, and an email or a phone number."
 msgstr ""
 
-#: inc/content.php:194 inc/customizer.php:289 page-templates/contact.php:40
+#: inc/contact.php:34
+msgid "That email address doesn’t look right."
+msgstr ""
+
+#: inc/contact.php:35
+msgid "The message could not be sent. Please try again, or reach us another way above."
+msgstr ""
+
+#: inc/contact.php:36
+msgid "Please wait a minute before sending another message."
+msgstr ""
+
+#: inc/contact.php:47
+msgid "Your name"
+msgstr ""
+
+#: inc/contact.php:48
+msgid "WhatsApp or phone"
+msgstr ""
+
+#: inc/contact.php:49 inc/content.php:200 inc/customizer.php:357
+#: inc/elementor/class-yalla-theme-widget-contact.php:75
+#: inc/template-tags.php:571 template-parts/page/contact.php:45
 msgid "Email"
 msgstr ""
 
-#: inc/content.php:200
+#: inc/contact.php:56
+msgid "Message"
+msgstr ""
+
+#: inc/contact.php:58
+msgid "Leave this empty"
+msgstr ""
+
+#: inc/contact.php:59
+msgid "Give us an email or a phone number so we can reply."
+msgstr ""
+
+#: inc/contact.php:60
+msgid "Send message"
+msgstr ""
+
+#. translators: %s: visitor's name
+#: inc/contact.php:101
+#, php-format
+msgid "Name: %s"
+msgstr ""
+
+#. translators: %s: phone number
+#: inc/contact.php:105
+#, php-format
+msgid "WhatsApp or phone: %s"
+msgstr ""
+
+#. translators: %s: email address
+#: inc/contact.php:109
+#, php-format
+msgid "Email: %s"
+msgstr ""
+
+#. translators: %s: page address
+#: inc/contact.php:112
+#, php-format
+msgid "Sent from: %s"
+msgstr ""
+
+#. translators: 1: site name, 2: visitor's name
+#: inc/contact.php:115
+#, php-format
+msgid "[%1$s] Message from %2$s"
+msgstr ""
+
+#: inc/content.php:198 inc/elementor-pages.php:573 inc/template-tags.php:565
+#: page-templates/faq.php:46 template-parts/page/contact.php:39
+msgid "WhatsApp"
+msgstr ""
+
+#: inc/content.php:199
+msgid "LinkedIn"
+msgstr ""
+
+#: inc/content.php:206
 msgid "Copy link"
 msgstr ""
 
-#: inc/customizer.php:53
+#: inc/customizer.php:81
 msgid "Yalla theme"
 msgstr ""
 
-#: inc/customizer.php:103
+#: inc/customizer.php:134
 msgid "Style and colours"
 msgstr ""
 
-#: inc/customizer.php:105
-msgid ""
-"Empty fields follow the Yalla LMS design settings (brand colour, light or "
-"dark, fonts, corners), then the style’s own defaults."
+#: inc/customizer.php:136
+msgid "Empty fields follow the Yalla LMS design settings (brand colour, light or dark, fonts), then the style’s own defaults."
 msgstr ""
 
-#: inc/customizer.php:111
+#: inc/customizer.php:142
 msgid "Style"
 msgstr ""
 
-#: inc/customizer.php:116
+#: inc/customizer.php:147
 msgid "Academy: light editorial, dark rounded panels"
 msgstr ""
 
-#: inc/customizer.php:117
+#: inc/customizer.php:148
 msgid "Noir: cinematic, full-bleed and dark-first"
 msgstr ""
 
-#: inc/customizer.php:124
+#: inc/customizer.php:155
 msgid "Colour mode"
 msgstr ""
 
-#: inc/customizer.php:129
+#: inc/customizer.php:160
 msgid "Follow Yalla LMS (Default theme)"
 msgstr ""
 
-#: inc/customizer.php:130
+#: inc/customizer.php:161
 msgid "Light"
 msgstr ""
 
-#: inc/customizer.php:131
+#: inc/customizer.php:162
 msgid "Dark"
 msgstr ""
 
-#: inc/customizer.php:132
+#: inc/customizer.php:163
 msgid "Auto (follows the device)"
 msgstr ""
 
-#: inc/customizer.php:136
+#: inc/customizer.php:167
 msgid "Let visitors switch light and dark"
 msgstr ""
 
-#: inc/customizer.php:137
+#: inc/customizer.php:168
 msgid "Brand colour (buttons and highlights)"
 msgstr ""
 
-#: inc/customizer.php:138
+#: inc/customizer.php:169
 msgid "Academy panel colour (header and footer panels)"
 msgstr ""
 
-#: inc/customizer.php:139 inc/customizer.php:144 inc/customizer.php:157
+#: inc/customizer.php:170 inc/customizer.php:175 inc/customizer.php:188
 msgid "Follow Yalla LMS"
 msgstr ""
 
-#: inc/customizer.php:143
+#: inc/customizer.php:174
 msgid "Latin font"
 msgstr ""
 
-#: inc/customizer.php:148
+#: inc/customizer.php:179
 msgid "Arabic font"
 msgstr ""
 
-#: inc/customizer.php:152
+#: inc/customizer.php:183
 msgid "Corners"
 msgstr ""
 
-#: inc/customizer.php:158
+#: inc/customizer.php:189
 msgid "Sharp"
 msgstr ""
 
-#: inc/customizer.php:159
+#: inc/customizer.php:190 inc/elementor/class-yalla-theme-widget-cta.php:87
+#: inc/elementor/class-yalla-theme-widget.php:182
 msgid "Soft"
 msgstr ""
 
-#: inc/customizer.php:160
+#: inc/customizer.php:191
 msgid "Round"
 msgstr ""
 
-#: inc/customizer.php:164
+#: inc/customizer.php:195
 msgid "Load fonts from Google Fonts"
 msgstr ""
 
-#: inc/customizer.php:164
+#: inc/customizer.php:195
 msgid "Off uses the visitor’s system fonts."
 msgstr ""
 
-#: inc/customizer.php:165
+#: inc/customizer.php:196
 msgid "Sticky header"
 msgstr ""
 
-#: inc/customizer.php:166
+#: inc/customizer.php:197
+msgid "Language switcher in the header"
+msgstr ""
+
+#: inc/customizer.php:197
+msgid "Shown when WPML or Polylang is active."
+msgstr ""
+
+#: inc/customizer.php:198
 msgid "Show breadcrumbs"
 msgstr ""
 
-#: inc/customizer.php:167
+#: inc/customizer.php:199
 msgid "Show the site name next to the logo image"
 msgstr ""
 
-#: inc/customizer.php:168
+#: inc/customizer.php:200
 msgid "Enable learning paths"
 msgstr ""
 
-#: inc/customizer.php:174
+#: inc/customizer.php:206
 msgid "Front page sections"
 msgstr ""
 
-#: inc/customizer.php:176
-msgid ""
-"Turn sections on or off and set their order (lower numbers first). Sections "
-"without content (no paths, products or posts yet) hide themselves."
+#: inc/customizer.php:208
+msgid "Turn sections on or off and set their order (lower numbers first). Sections without content (no paths, products or posts yet) hide themselves."
 msgstr ""
 
-#: inc/customizer.php:182
+#: inc/customizer.php:214
 msgid "A static front page shows"
 msgstr ""
 
-#: inc/customizer.php:187
+#: inc/customizer.php:219
 msgid "The theme sections"
 msgstr ""
 
-#: inc/customizer.php:188
+#: inc/customizer.php:220
 msgid "The page content (block editor or Elementor)"
 msgstr ""
 
+#: inc/customizer.php:224
+msgid "“Why us” image (Academy)"
+msgstr ""
+
+#: inc/customizer.php:224
+msgid "Empty uses a popular course’s image."
+msgstr ""
+
 #. translators: %s: section name
-#: inc/customizer.php:196
+#: inc/customizer.php:229
 #, php-format
 msgid "Show: %s"
 msgstr ""
 
 #. translators: %s: section name
-#: inc/customizer.php:201
+#: inc/customizer.php:234
 #, php-format
 msgid "Order: %s"
 msgstr ""
 
-#: inc/customizer.php:217
+#: inc/customizer.php:250
 msgid "Front page hero"
 msgstr ""
 
-#: inc/customizer.php:219
-msgid ""
-"Wrap words in {braces} to give them the accent colour. Numbers come from "
-"your courses unless you type your own."
+#: inc/customizer.php:252
+msgid "Wrap words in {braces} to give them the accent colour. Numbers come from your courses unless you type your own."
 msgstr ""
 
-#: inc/customizer.php:223 inc/elementor/class-yalla-theme-widget-hero.php:49
+#: inc/customizer.php:256 inc/elementor/class-yalla-theme-widget-hero.php:51
 msgid "Announcement tag"
 msgstr ""
 
-#: inc/customizer.php:224 inc/elementor/class-yalla-theme-widget-hero.php:50
+#: inc/customizer.php:257 inc/elementor/class-yalla-theme-widget-hero.php:52
 msgid "Announcement"
 msgstr ""
 
-#: inc/customizer.php:225 inc/lms.php:658
+#: inc/customizer.php:258 inc/lms.php:658
 msgid "Headline"
 msgstr ""
 
-#: inc/customizer.php:226 inc/elementor/class-yalla-theme-widget-hero.php:68
+#: inc/customizer.php:259 inc/elementor/class-yalla-theme-widget-app.php:50
+#: inc/elementor/class-yalla-theme-widget-hero.php:54
+#: inc/elementor/class-yalla-theme-widget-newsletter.php:50
+#: inc/elementor/class-yalla-theme-widget-page-header.php:61
+#: inc/elementor/class-yalla-theme-widget-paths.php:48
+#: inc/elementor/class-yalla-theme-widget-shop.php:48
+#: inc/elementor/class-yalla-theme-widget-why.php:49
 msgid "Intro"
 msgstr ""
 
-#. translators: %s: button
-#: inc/customizer.php:227 inc/customizer.php:269
-#: inc/elementor/class-yalla-theme-widget-cta.php:79
-#: inc/elementor/class-yalla-theme-widget-hero.php:52
+#: inc/customizer.php:260 inc/customizer.php:318
+#: inc/elementor/class-yalla-theme-widget-cta.php:53
+#: inc/elementor/class-yalla-theme-widget-hero.php:55
+#: inc/elementor/class-yalla-theme-widget-page-header.php:86
 msgid "First button"
 msgstr ""
 
-#: inc/customizer.php:228
+#: inc/customizer.php:261
 msgid "First button link (empty: course catalogue)"
 msgstr ""
 
-#. translators: %s: button
-#: inc/customizer.php:229 inc/customizer.php:270
-#: inc/elementor/class-yalla-theme-widget-cta.php:79
-#: inc/elementor/class-yalla-theme-widget-hero.php:53
+#: inc/customizer.php:262 inc/customizer.php:319
+#: inc/elementor/class-yalla-theme-widget-cta.php:73
+#: inc/elementor/class-yalla-theme-widget-hero.php:66
+#: inc/elementor/class-yalla-theme-widget-page-header.php:97
 msgid "Second button"
 msgstr ""
 
-#: inc/customizer.php:230
+#: inc/customizer.php:263
 msgid "Second button link (empty: free lessons page)"
 msgstr ""
 
-#: inc/customizer.php:231
+#: inc/customizer.php:264
 msgid "Hero image"
 msgstr ""
 
-#: inc/customizer.php:231
+#: inc/customizer.php:264
 msgid "Empty uses the most popular course’s image, or a plain tone."
 msgstr ""
 
 #. translators: %d: number position
-#: inc/customizer.php:234
+#: inc/customizer.php:267
 #, php-format
 msgid "Number %d (empty: automatic)"
 msgstr ""
 
 #. translators: %d: number position
-#: inc/customizer.php:236
+#: inc/customizer.php:269
 #, php-format
 msgid "Number %d label"
 msgstr ""
 
-#: inc/customizer.php:243
+#: inc/customizer.php:276
 msgid "Section headings"
 msgstr ""
 
-#: inc/customizer.php:245
+#: inc/customizer.php:278
 msgid "Wrap the second half of a heading in {braces} for the softer colour."
 msgstr ""
 
-#: inc/customizer.php:256
-msgid "Home questions come from this page (Details blocks)"
-msgstr ""
-
-#: inc/customizer.php:262 inc/starter.php:153
-msgid "Footer"
-msgstr ""
-
-#: inc/customizer.php:266
-msgid "About text"
-msgstr ""
-
-#: inc/customizer.php:267
-msgid "Show the call to action (Academy)"
-msgstr ""
-
-#: inc/customizer.php:268
-msgid "Call to action headline"
-msgstr ""
-
-#: inc/customizer.php:271
-msgid "Second button link (empty: contact page)"
-msgstr ""
-
-#: inc/customizer.php:272
-msgid "App Store link"
-msgstr ""
-
-#: inc/customizer.php:273
-msgid "Google Play link"
-msgstr ""
-
-#: inc/customizer.php:274
-msgid "Newsletter form shortcode (from your email plugin)"
-msgstr ""
-
-#: inc/customizer.php:275
-msgid "Or: newsletter form address (receives “email”)"
-msgstr ""
-
-#: inc/customizer.php:276
-msgid "Copyright line (empty: © year and site name)"
-msgstr ""
-
-#: inc/customizer.php:282
-msgid "Contact details"
+#: inc/customizer.php:283
+msgid "small heading"
 msgstr ""
 
 #: inc/customizer.php:284
+msgid "headline"
+msgstr ""
+
+#: inc/customizer.php:285
+msgid "intro"
+msgstr ""
+
+#. translators: 1: front page section, 2: which text (headline, intro ...)
+#: inc/customizer.php:296
+#, php-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#: inc/customizer.php:302
+msgid "Course catalogue: intro"
+msgstr ""
+
+#: inc/customizer.php:303
+msgid "About page: headline (empty: the page title)"
+msgstr ""
+
+#: inc/customizer.php:304
+msgid "Contact page: headline"
+msgstr ""
+
+#: inc/customizer.php:304 inc/elementor-pages.php:531
+#: page-templates/contact.php:21
+msgid "We’re here to {help.}"
+msgstr ""
+
+#: inc/customizer.php:305
+msgid "Home questions come from this page (Details blocks)"
+msgstr ""
+
+#: inc/customizer.php:311 inc/starter.php:167
+msgid "Footer"
+msgstr ""
+
+#: inc/customizer.php:315
+msgid "About text"
+msgstr ""
+
+#: inc/customizer.php:316
+msgid "Show the call to action (Academy)"
+msgstr ""
+
+#: inc/customizer.php:317
+msgid "Call to action headline"
+msgstr ""
+
+#: inc/customizer.php:320
+msgid "Second button link (empty: contact page)"
+msgstr ""
+
+#: inc/customizer.php:321 inc/elementor/class-yalla-theme-widget-app.php:51
+msgid "App Store link"
+msgstr ""
+
+#: inc/customizer.php:322 inc/elementor/class-yalla-theme-widget-app.php:52
+msgid "Google Play link"
+msgstr ""
+
+#: inc/customizer.php:323
+msgid "Newsletter form shortcode (from your email plugin)"
+msgstr ""
+
+#: inc/customizer.php:324
+msgid "Or: newsletter form address (receives “email”)"
+msgstr ""
+
+#: inc/customizer.php:325
+msgid "Copyright line (empty: © year and site name)"
+msgstr ""
+
+#: inc/customizer.php:326
+msgid "Show WhatsApp, phone and email in the footer"
+msgstr ""
+
+#: inc/customizer.php:326
+msgid "From Contact details."
+msgstr ""
+
+#. translators: %s: social network
+#: inc/customizer.php:329
+#, php-format
+msgid "%s link"
+msgstr ""
+
+#: inc/customizer.php:336
+msgid "Shop and prices"
+msgstr ""
+
+#: inc/customizer.php:341
+msgid "Use the Yalla look for the shop, product, cart, checkout and My Account pages"
+msgstr ""
+
+#: inc/customizer.php:341
+msgid "Off uses WooCommerce’s own templates. Checkout fields and payment methods are set in WooCommerce › Settings."
+msgstr ""
+
+#: inc/customizer.php:343
+msgid "Second currency shown beside prices"
+msgstr ""
+
+#: inc/customizer.php:343
+msgid "Its symbol, for example US$. Empty: off."
+msgstr ""
+
+#: inc/customizer.php:344
+msgid "Exchange rate"
+msgstr ""
+
+#: inc/customizer.php:344
+msgid "How much of your store currency makes 1 of the second currency."
+msgstr ""
+
+#: inc/customizer.php:350 inc/elementor/class-yalla-theme-widget-contact.php:56
+msgid "Contact details"
+msgstr ""
+
+#: inc/customizer.php:352
 msgid "Used by the Contact page template and the footer."
 msgstr ""
 
-#: inc/customizer.php:287
+#: inc/customizer.php:355
 msgid "WhatsApp number (international format)"
 msgstr ""
 
-#: inc/customizer.php:288 page-templates/contact.php:37
+#: inc/customizer.php:356 inc/elementor/class-yalla-theme-widget-contact.php:74
+#: inc/template-tags.php:568 template-parts/page/contact.php:42
 msgid "Phone"
 msgstr ""
 
-#: inc/customizer.php:290
+#: inc/customizer.php:358 inc/elementor/class-yalla-theme-widget-contact.php:76
 msgid "Address"
 msgstr ""
 
-#: inc/customizer.php:291
+#: inc/customizer.php:359
 msgid "Directions link (maps)"
 msgstr ""
 
-#: inc/customizer.php:292
+#: inc/customizer.php:360
 msgid "Opening hours, one per line as “Days: hours”"
 msgstr ""
 
-#: inc/customizer.php:293
-msgid "Contact form shortcode (empty: the page content)"
+#: inc/customizer.php:361
+msgid "Contact form shortcode (empty: the theme’s form, sent to the email above)"
 msgstr ""
 
+#: inc/elementor-pages.php:241
+#: inc/elementor/class-yalla-theme-widget-hero.php:31
+msgid "Hero with numbers"
+msgstr ""
+
+#: inc/elementor-pages.php:261
+#: inc/elementor/class-yalla-theme-widget-paths.php:59
+#: template-parts/home/paths.php:20
+msgid "All paths"
+msgstr ""
+
+#: inc/elementor-pages.php:265 inc/home.php:19
+msgid "Popular courses"
+msgstr ""
+
+#: inc/elementor-pages.php:276
+#: inc/elementor/class-yalla-theme-widget-why.php:47 inc/home.php:20
+#: inc/home.php:101
+msgid "Why us"
+msgstr ""
+
+#: inc/elementor-pages.php:283
+#: inc/elementor/class-yalla-theme-widget-why.php:112
+#: template-parts/home/why.php:20
+msgid "Real projects, real feedback"
+msgstr ""
+
+#: inc/elementor-pages.php:284
+#: inc/elementor/class-yalla-theme-widget-why.php:113
+#: template-parts/home/why.php:21
+msgid "Every course ends with something you make, reviewed by your instructor."
+msgstr ""
+
+#: inc/elementor-pages.php:296
+#: inc/elementor/class-yalla-theme-widget-instructors.php:58
+#: template-parts/home/instructors.php:18
+msgid "Meet all instructors"
+msgstr ""
+
+#: inc/elementor-pages.php:300 inc/home.php:22 inc/home.php:107
+msgid "From the shop"
+msgstr ""
+
+#: inc/elementor-pages.php:307
+#: inc/elementor/class-yalla-theme-widget-shop.php:74
+#: template-parts/home/shop.php:23
+msgid "Visit the shop"
+msgstr ""
+
+#: inc/elementor-pages.php:311
+#: inc/elementor/class-yalla-theme-widget-testimonials.php:30
+#: inc/elementor/class-yalla-theme-widget-testimonials.php:46 inc/home.php:23
+msgid "Testimonials"
+msgstr ""
+
+#: inc/elementor-pages.php:321 inc/home.php:24
+msgid "From the journal"
+msgstr ""
+
+#: inc/elementor-pages.php:327
+#: inc/elementor/class-yalla-theme-widget-journal.php:54 single.php:79
+#: template-parts/home/journal.php:18
+msgid "All articles"
+msgstr ""
+
+#: inc/elementor-pages.php:331
+#: inc/elementor/class-yalla-theme-widget-faq.php:47
+#: inc/elementor/class-yalla-theme-widget-faq.php:60
+#: inc/elementor/class-yalla-theme-widget-faq.php:104 inc/home.php:25
+#: inc/home.php:113 inc/starter.php:42 inc/template-tags.php:473
+#: single-yalla_path.php:161
+msgid "Questions"
+msgstr ""
+
+#: inc/elementor-pages.php:340
+#: inc/elementor/class-yalla-theme-widget-faq.php:112
+#: template-parts/home/faq.php:19
+msgid "All questions"
+msgstr ""
+
+#: inc/elementor-pages.php:344
+#: inc/elementor/class-yalla-theme-widget-app.php:30
+#: inc/elementor/class-yalla-theme-widget-app.php:46 inc/home.php:26
+msgid "App download"
+msgstr ""
+
+#: inc/elementor-pages.php:360
+#: inc/elementor/class-yalla-theme-widget-page-header.php:32
+#: inc/elementor/class-yalla-theme-widget-page-header.php:48
+msgid "Page header"
+msgstr ""
+
+#: inc/elementor-pages.php:363 inc/elementor-pages.php:506
+#: page-templates/about.php:38
+msgid "About us"
+msgstr ""
+
+#: inc/elementor-pages.php:369
+#: inc/elementor/class-yalla-theme-widget-story.php:30
+msgid "About: our story"
+msgstr ""
+
+#: inc/elementor-pages.php:379
+#: inc/elementor/class-yalla-theme-widget-values.php:30
+msgid "About: values"
+msgstr ""
+
+#: inc/elementor-pages.php:387
+#: inc/elementor/class-yalla-theme-widget-cta.php:30
+#: inc/elementor/class-yalla-theme-widget-cta.php:47
+msgid "Call to action"
+msgstr ""
+
+#: inc/elementor-pages.php:390
+#: inc/elementor/class-yalla-theme-widget-cta.php:50
+#: template-parts/course/buy.php:45 template-parts/course/buy.php:90
+#: template-parts/head/thanks.php:52
+msgid "Start learning"
+msgstr ""
+
+#: inc/elementor-pages.php:399
+#: inc/elementor/class-yalla-theme-widget-stats.php:30
+#: inc/elementor/class-yalla-theme-widget-stats.php:46
+msgid "Numbers"
+msgstr ""
+
+#: inc/elementor-pages.php:402
+#: inc/elementor/class-yalla-theme-widget-stats.php:47
+#: template-parts/page/numbers.php:17
+msgid "In numbers"
+msgstr ""
+
+#: inc/elementor-pages.php:403
+#: inc/elementor/class-yalla-theme-widget-stats.php:47
+#: template-parts/page/numbers.php:18
+msgid "The academy {today.}"
+msgstr ""
+
+#: inc/elementor-pages.php:408
+#: inc/elementor/class-yalla-theme-widget-contact.php:30
+msgid "Contact details and form"
+msgstr ""
+
+#: inc/elementor-pages.php:411
+#: inc/elementor/class-yalla-theme-widget-contact.php:49
+#: template-parts/page/contact.php:25
+msgid "Send a message"
+msgstr ""
+
+#: inc/elementor-pages.php:412
+#: inc/elementor/class-yalla-theme-widget-contact.php:50
+#: template-parts/page/contact.php:26
+msgid "Write to {us.}"
+msgstr ""
+
+#: inc/elementor-pages.php:419
 #: inc/elementor/class-yalla-theme-widget-categories.php:47
 msgid "Browse by subject"
+msgstr ""
+
+#: inc/elementor-pages.php:510
+#: inc/elementor/class-yalla-theme-widget-page-header.php:86 inc/home.php:92
+#: page-templates/about.php:19
+msgid "Explore courses"
+msgstr ""
+
+#: inc/elementor-pages.php:511
+#: inc/elementor/class-yalla-theme-widget-page-header.php:97
+#: page-templates/about.php:20
+msgid "Get in touch"
+msgstr ""
+
+#: inc/elementor-pages.php:530 inc/elementor-pages.php:575 inc/starter.php:45
+#: page-templates/contact.php:20 page-templates/faq.php:46
+#: template-parts/quick-links.php:24
+msgid "Contact us"
+msgstr ""
+
+#: inc/elementor-pages.php:532 page-templates/contact.php:22
+msgid "Questions about a course, a payment or your certificate? Message us, call, or visit."
+msgstr ""
+
+#: inc/elementor-pages.php:555 page-templates/faq.php:25
+msgid "Help centre"
+msgstr ""
+
+#: inc/elementor-pages.php:557 page-templates/faq.php:27
+msgid "Everything about courses, payments and certificates."
+msgstr ""
+
+#: inc/elementor-pages.php:570 page-templates/faq.php:44
+msgid "Still need help?"
+msgstr ""
+
+#: inc/elementor-pages.php:571 page-templates/faq.php:45
+msgid "Talk to a {person.}"
+msgstr ""
+
+#. translators: %s: section name
+#: inc/elementor-pages.php:677
+#, php-format
+msgid "Yalla: %s"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-app.php:49
+#: inc/elementor/class-yalla-theme-widget-contact.php:50
+#: inc/elementor/class-yalla-theme-widget-newsletter.php:49
+#: inc/elementor/class-yalla-theme-widget.php:73
+msgid "Heading"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-app.php:51
+#: inc/elementor/class-yalla-theme-widget-app.php:52
+msgid "Empty: the link from the Customizer."
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-app.php:72
+msgid "Add an App Store or Google Play link here or in the Customizer."
 msgstr ""
 
 #: inc/elementor/class-yalla-theme-widget-categories.php:48
 msgid "Number of categories"
 msgstr ""
 
+#: inc/elementor/class-yalla-theme-widget-categories.php:63
+msgid "No course categories yet."
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-contact.php:46
+msgid "Form"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-contact.php:49
+#: inc/elementor/class-yalla-theme-widget-cta.php:50
+#: inc/elementor/class-yalla-theme-widget-page-header.php:59
+#: inc/elementor/class-yalla-theme-widget.php:64
+msgid "Eyebrow"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-contact.php:51
+#: inc/elementor/class-yalla-theme-widget-newsletter.php:51
+msgid "Form shortcode"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-contact.php:51
+msgid "Your form plugin’s shortcode. Empty: the form from the Customizer."
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-contact.php:52
+msgid "Text above the form"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-contact.php:58
+msgid "WhatsApp, phone and email cards"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-contact.php:59
+msgid "Address and opening hours"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-contact.php:70
+msgid "Empty: from Appearance › Customize › Yalla theme › Contact details."
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-contact.php:73
+msgid "WhatsApp number"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-contact.php:77
+msgid "Map link"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-contact.php:78
+msgid "Opening hours, one per line (Day: hours)"
+msgstr ""
+
 #: inc/elementor/class-yalla-theme-widget-courses.php:30
 msgid "Course grid"
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget-courses.php:47 inc/home.php:100
-msgid "Start with a {single course.}"
-msgstr ""
-
-#: inc/elementor/class-yalla-theme-widget-courses.php:48
-msgid "Number of courses"
+#: inc/elementor/class-yalla-theme-widget-courses.php:50
+#: inc/elementor/class-yalla-theme-widget-faq.php:50
+#: inc/elementor/class-yalla-theme-widget-paths.php:51
+#: inc/elementor/class-yalla-theme-widget-why.php:52
+msgid "Layout"
 msgstr ""
 
 #: inc/elementor/class-yalla-theme-widget-courses.php:52
-msgid "Columns"
+#: inc/elementor/class-yalla-theme-widget-paths.php:53
+#: inc/elementor/class-yalla-theme-widget-why.php:54
+msgid "As the theme style"
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget-courses.php:62
+#: inc/elementor/class-yalla-theme-widget-courses.php:53
+msgid "Row with arrows"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-courses.php:54
+msgid "Grid"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-courses.php:57
+msgid "Number of courses"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-courses.php:60
+msgid "Columns (grid)"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-courses.php:68
+#: inc/elementor/class-yalla-theme-widget-journal.php:49
+#: inc/elementor/class-yalla-theme-widget-shop.php:61
 msgid "All categories"
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget-courses.php:69
-#: template-parts/course/filters.php:40
+#: inc/elementor/class-yalla-theme-widget-courses.php:72
+#: inc/elementor/class-yalla-theme-widget-journal.php:53
+#: inc/elementor/class-yalla-theme-widget-shop.php:73
+#: template-parts/course/filters.php:41
 msgid "Category"
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget-courses.php:78
+#: inc/elementor/class-yalla-theme-widget-courses.php:75
+#: inc/elementor/class-yalla-theme-widget-shop.php:52
 msgid "Order"
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget-courses.php:82
+#: inc/elementor/class-yalla-theme-widget-courses.php:77
 msgid "Most enrolled"
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget-cta.php:30
-#: inc/elementor/class-yalla-theme-widget-cta.php:47
-msgid "Call to action"
+#: inc/elementor/class-yalla-theme-widget-courses.php:83
+msgid "Button (grid)"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-courses.php:128
+msgid "No courses to show yet."
 msgstr ""
 
 #: inc/elementor/class-yalla-theme-widget-cta.php:51
-#: inc/elementor/class-yalla-theme-widget.php:43
-msgid "Eyebrow"
-msgstr ""
-
-#: inc/elementor/class-yalla-theme-widget-cta.php:53
-#: template-parts/course/buy.php:45 template-parts/course/buy.php:85
-#: template-parts/head/thanks.php:52
-msgid "Start learning"
-msgstr ""
-
-#: inc/elementor/class-yalla-theme-widget-cta.php:59
-#: inc/elementor/class-yalla-theme-widget-hero.php:51
+#: inc/elementor/class-yalla-theme-widget-hero.php:53
 msgid "Headline ({accent})"
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget-cta.php:67
+#: inc/elementor/class-yalla-theme-widget-cta.php:52
+#: inc/elementor/class-yalla-theme-widget-story.php:51
+#: inc/elementor/class-yalla-theme-widget-values.php:61
+#: inc/elementor/class-yalla-theme-widget-why.php:80
 msgid "Text"
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget-cta.php:87
+#: inc/elementor/class-yalla-theme-widget-cta.php:58
+msgid "First button opens"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-cta.php:60
+msgid "The link below"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-cta.php:61
+msgid "WhatsApp (number from the Customizer)"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-cta.php:68
+#: inc/elementor/class-yalla-theme-widget-cta.php:77
 msgid "Link"
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget-hero.php:30
-msgid "Hero with numbers"
+#: inc/elementor/class-yalla-theme-widget-cta.php:70
+#: inc/elementor/class-yalla-theme-widget-hero.php:63
+#: inc/elementor/class-yalla-theme-widget-page-header.php:94
+msgid "Empty: the course catalogue."
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget-hero.php:47
+#: inc/elementor/class-yalla-theme-widget-cta.php:79
+#: inc/elementor/class-yalla-theme-widget-page-header.php:103
+msgid "Empty: the contact page."
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-cta.php:84
+#: inc/elementor/class-yalla-theme-widget.php:179
+msgid "Background"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-cta.php:86
+#: inc/elementor/class-yalla-theme-widget.php:183
+msgid "Panel"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-faq.php:31
+msgid "Questions (accordion)"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-faq.php:52
+msgid "List with a heading"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-faq.php:53
+msgid "Topics with tabs (Questions page)"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-faq.php:62
+msgid "The list below"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-faq.php:63
+msgid "From the Questions page"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-faq.php:71
+msgid "Question"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-faq.php:79
+msgid "Answer"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-faq.php:86
+msgid "Topic"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-faq.php:88
+msgid "Questions with the same topic share a tab."
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-faq.php:111
+msgid "How many (list)"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-faq.php:112
+msgid "Button (list)"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-faq.php:116
+msgid "Button link"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-faq.php:118
+msgid "Empty: the Questions page."
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-faq.php:146
+msgid "Add questions in the list, or write them on the Questions page."
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-hero.php:48
 msgid "Hero"
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget-hero.php:74
+#: inc/elementor/class-yalla-theme-widget-hero.php:61
+#: inc/elementor/class-yalla-theme-widget-page-header.php:92
 msgid "First button link"
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget-hero.php:75
+#: inc/elementor/class-yalla-theme-widget-hero.php:70
+#: inc/elementor/class-yalla-theme-widget-page-header.php:101
 msgid "Second button link"
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget-hero.php:88
+#: inc/elementor/class-yalla-theme-widget-hero.php:72
+msgid "Empty: the free lessons page."
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-hero.php:78
 msgid "Image"
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget-hero.php:95
+#: inc/elementor/class-yalla-theme-widget-hero.php:80
+msgid "Empty: the hero image from the Customizer, or a course cover."
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-hero.php:86
 msgid "Show numbers"
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget-instructors.php:47 inc/home.php:105
-msgid "Learn from people {who build.}"
+#: inc/elementor/class-yalla-theme-widget-hero.php:94
+#: inc/elementor/class-yalla-theme-widget-page-header.php:125
+#: inc/elementor/class-yalla-theme-widget.php:170
+msgid "Accent colour in headings"
 msgstr ""
 
 #: inc/elementor/class-yalla-theme-widget-instructors.php:48
 msgid "Number of instructors"
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget-instructors.php:52
+#: inc/elementor/class-yalla-theme-widget-instructors.php:51
 msgid "Card"
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget-instructors.php:56
+#: inc/elementor/class-yalla-theme-widget-instructors.php:53
 msgid "Portrait"
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget-instructors.php:57
+#: inc/elementor/class-yalla-theme-widget-instructors.php:54
 msgid "Profile with numbers"
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget-stats.php:30
-#: inc/elementor/class-yalla-theme-widget-stats.php:46
-msgid "Numbers"
+#: inc/elementor/class-yalla-theme-widget-instructors.php:58
+#: inc/elementor/class-yalla-theme-widget-journal.php:54
+#: inc/elementor/class-yalla-theme-widget-shop.php:74
+msgid "Button"
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget-stats.php:47
-#: page-templates/about.php:78
-msgid "In numbers"
+#: inc/elementor/class-yalla-theme-widget-instructors.php:78
+msgid "No instructors yet. Give a user the Instructor role in Yalla LMS."
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget-stats.php:47
-#: page-templates/about.php:79
-msgid "The academy {today.}"
+#: inc/elementor/class-yalla-theme-widget-journal.php:30
+msgid "Journal (latest posts)"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-journal.php:48
+msgid "Number of posts"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-journal.php:74
+msgid "No posts yet. Write one in Posts › Add New."
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-newsletter.php:51
+msgid "Your email plugin’s shortcode. Empty: the form set in Appearance › Customize › Yalla theme."
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-newsletter.php:57
+msgid "Show the icon"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-newsletter.php:79
+msgid "Add a form shortcode here, or set the newsletter form in Appearance › Customize › Yalla theme."
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-page-header.php:52
+msgid "Breadcrumbs"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-page-header.php:60
+#: inc/elementor/class-yalla-theme-widget-values.php:53
+#: inc/elementor/class-yalla-theme-widget-why.php:72
+msgid "Title"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-page-header.php:60
+msgid "Empty: the page title. Wrap words in {braces} for the accent colour."
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-page-header.php:66
+msgid "Title size"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-page-header.php:68
+msgid "Large"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-page-header.php:69
+msgid "Medium"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-page-header.php:75
+msgid "At the side"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-page-header.php:77
+#: inc/elementor/class-yalla-theme-widget-page-header.php:110
+msgid "Nothing"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-page-header.php:78
+msgid "Search box"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-page-header.php:79
+msgid "Intro and buttons"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-page-header.php:84
+msgid "Search placeholder"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-page-header.php:84
+#: page-templates/faq.php:18
+msgid "Search the help centre"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-page-header.php:85
+msgid "Side intro"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-page-header.php:108
+msgid "Below"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-page-header.php:111
+msgid "Three images"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-page-header.php:117
+msgid "Images"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-page-header.php:119
+msgid "Up to three. Empty: the page’s featured image and the images attached to it."
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-paths.php:54
+msgid "Tabs, one path at a time"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-paths.php:55
+msgid "Cards"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-paths.php:58
+msgid "Number of paths"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-paths.php:59
+msgid "Button (cards)"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-paths.php:81
+msgid "No learning paths yet. Add one in Paths › Add New."
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-shop.php:30
+msgid "Shop products"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-shop.php:46 inc/home.php:106
+#: inc/starter.php:160 inc/starter.php:170 inc/template-tags.php:58
+#: inc/template-tags.php:498
+msgid "Shop"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-shop.php:49
+msgid "Number of products"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-shop.php:54
+msgid "Best selling"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-shop.php:56
+msgid "Top rated"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-shop.php:57
+msgid "Price, low to high"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-shop.php:84
+msgid "Activate WooCommerce to show products here."
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-shop.php:100
+msgid "No products in the shop yet."
 msgstr ""
 
 #: inc/elementor/class-yalla-theme-widget-stats.php:52
@@ -768,13 +1470,40 @@ msgstr ""
 msgid "Your own numbers (empty: from your courses)"
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget-testimonials.php:30
-#: inc/elementor/class-yalla-theme-widget-testimonials.php:46 inc/home.php:23
-msgid "Testimonials"
+#: inc/elementor/class-yalla-theme-widget-stats.php:76
+msgid "Add the number of instructors"
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget-testimonials.php:47 inc/home.php:110
-msgid "Our graduates {say it best.}"
+#: inc/elementor/class-yalla-theme-widget-stats.php:105
+msgid "Add your own numbers, or activate Yalla LMS to count your courses."
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-story.php:47
+msgid "Our story"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-story.php:52
+msgid "Quote"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-story.php:53
+msgid "Quote by"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-story.php:60
+msgid "Year"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-story.php:67
+msgid "What happened"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-story.php:75
+msgid "Timeline (optional)"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-story.php:108
+msgid "Write the story in the panel."
 msgstr ""
 
 #: inc/elementor/class-yalla-theme-widget-testimonials.php:48
@@ -785,51 +1514,104 @@ msgstr ""
 msgid "Minimum stars"
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget.php:51
-msgid "Heading"
+#: inc/elementor/class-yalla-theme-widget-testimonials.php:71
+msgid "No approved reviews yet."
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget.php:54
+#: inc/elementor/class-yalla-theme-widget-values.php:47
+#: inc/elementor/class-yalla-theme-widget-values.php:75
+msgid "Values"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-values.php:105
+msgid "Add values in the panel."
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-why.php:30
+msgid "Why us (features)"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-why.php:55
+msgid "Photo and two tiles"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-why.php:56
+msgid "Five tiles"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-why.php:63
+msgid "Icon"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-why.php:95
+msgid "Tiles (two with a photo, five as tiles; the first is the large one)"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-why.php:105
+msgid "Photo"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-why.php:107
+msgid "Empty: the image from the Customizer, or a course cover."
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-why.php:112
+msgid "Note on the photo"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-why.php:113
+msgid "Note text"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget-why.php:119
+msgid "Sample question in the large tile"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget.php:51
 msgid "Wrap words in {braces} for the softer colour."
 msgstr ""
 
-#: inc/elementor/class-yalla-theme-widget.php:107
+#: inc/elementor/class-yalla-theme-widget.php:163
+msgid "Section"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget.php:173
+msgid "Off: the words in {braces} take the heading colour."
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget.php:181
+#: inc/elementor/class-yalla-theme-widget.php:192
+msgid "Default"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget.php:184
+msgid "Brand colour"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget.php:190
+msgid "Space above"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget.php:193
+msgid "Small"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget.php:194
+msgid "None"
+msgstr ""
+
+#: inc/elementor/class-yalla-theme-widget.php:265
 msgid "Activate Yalla LMS to show courses here."
 msgstr ""
 
-#. translators: %s: amount in US dollars
-#: inc/helpers.php:161
+#. translators: 1: currency symbol, 2: amount
+#: inc/helpers.php:172
 #, php-format
-msgid "≈ US$%s"
+msgid "≈ %1$s%2$s"
 msgstr ""
 
 #: inc/home.php:17
 msgid "Hero with stats"
-msgstr ""
-
-#: inc/home.php:19
-msgid "Popular courses"
-msgstr ""
-
-#: inc/home.php:20 inc/home.php:101
-msgid "Why us"
-msgstr ""
-
-#: inc/home.php:22 inc/home.php:107
-msgid "From the shop"
-msgstr ""
-
-#: inc/home.php:24
-msgid "From the journal"
-msgstr ""
-
-#: inc/home.php:25 inc/home.php:113 inc/starter.php:39
-#: inc/template-tags.php:472 single-yalla_path.php:157
-msgid "Questions"
-msgstr ""
-
-#: inc/home.php:26
-msgid "App download"
 msgstr ""
 
 #: inc/home.php:88 template-parts/head/course.php:85
@@ -850,13 +1632,7 @@ msgid "Learn from people who {do the work.}"
 msgstr ""
 
 #: inc/home.php:91
-msgid ""
-"Practical courses taught by people who practise what they teach. Real "
-"projects, timed exams and certificates anyone can verify."
-msgstr ""
-
-#: inc/home.php:92 page-templates/about.php:23
-msgid "Explore courses"
+msgid "Practical courses taught by people who practise what they teach. Real projects, timed exams and certificates anyone can verify."
 msgstr ""
 
 #: inc/home.php:94
@@ -871,6 +1647,10 @@ msgstr ""
 msgid "Popular this month"
 msgstr ""
 
+#: inc/home.php:100
+msgid "Start with a {single course.}"
+msgstr ""
+
 #: inc/home.php:102
 msgid "Learning that holds up"
 msgstr ""
@@ -883,9 +1663,8 @@ msgstr ""
 msgid "Everything a serious academy needs, in one place."
 msgstr ""
 
-#: inc/home.php:106 inc/starter.php:146 inc/starter.php:156
-#: inc/template-tags.php:58 inc/template-tags.php:497
-msgid "Shop"
+#: inc/home.php:105
+msgid "Learn from people {who build.}"
 msgstr ""
 
 #: inc/home.php:108
@@ -894,6 +1673,10 @@ msgstr ""
 
 #: inc/home.php:110
 msgid "What students say"
+msgstr ""
+
+#: inc/home.php:110
+msgid "Our graduates {say it best.}"
 msgstr ""
 
 #: inc/home.php:112
@@ -909,9 +1692,7 @@ msgid "Keep learning {on your phone.}"
 msgstr ""
 
 #: inc/home.php:116
-msgid ""
-"Download lessons, get reminders before live classes and pick up where you "
-"stopped."
+msgid "Download lessons, get reminders before live classes and pick up where you stopped."
 msgstr ""
 
 #: inc/home.php:117
@@ -919,8 +1700,7 @@ msgid "One good idea, {every week.}"
 msgstr ""
 
 #: inc/home.php:118
-msgid ""
-"A short email with one essay, one exercise and early access to new cohorts."
+msgid "A short email with one essay, one exercise and early access to new cohorts."
 msgstr ""
 
 #: inc/home.php:119
@@ -931,14 +1711,13 @@ msgstr ""
 msgid "Start a course"
 msgstr ""
 
-#: inc/home.php:121 inc/patterns/cta.php:13
-#: template-parts/course/filters.php:88
+#: inc/home.php:121 inc/starter-content.php:55
+#: template-parts/course/filters.php:89
 msgid "Talk to an advisor"
 msgstr ""
 
 #: inc/home.php:123
-msgid ""
-"Online courses, live classes and exams with certificates you can verify."
+msgid "Online courses, live classes and exams with certificates you can verify."
 msgstr ""
 
 #: inc/home.php:136
@@ -947,7 +1726,7 @@ msgid_plural "Courses"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/home.php:139 template-parts/course/body.php:281
+#: inc/home.php:139 template-parts/course/body.php:283
 msgid "Student"
 msgid_plural "Students"
 msgstr[0] ""
@@ -966,6 +1745,62 @@ msgid "Free lesson"
 msgid_plural "Free lessons"
 msgstr[0] ""
 msgstr[1] ""
+
+#: inc/home.php:227
+msgid "Taught by working professionals"
+msgstr ""
+
+#: inc/home.php:227
+msgid "Instructors who still practise what they teach, every week."
+msgstr ""
+
+#: inc/home.php:228
+msgid "Exams that mean something"
+msgstr ""
+
+#: inc/home.php:228
+msgid "Timed exams and certificates anyone can verify online."
+msgstr ""
+
+#: inc/home.php:232
+msgid "Real exams, not quizzes"
+msgstr ""
+
+#: inc/home.php:232
+msgid "Timed exams with question banks, many question types, negative marking and instant results."
+msgstr ""
+
+#: inc/home.php:233 template-parts/head/home.php:70
+msgid "Verified certificates"
+msgstr ""
+
+#: inc/home.php:233
+msgid "Every certificate has an ID anyone can check online."
+msgstr ""
+
+#: inc/home.php:234
+msgid "Live classes"
+msgstr ""
+
+#: inc/home.php:234
+msgid "Scheduled sessions with reminders before they start."
+msgstr ""
+
+#: inc/home.php:235
+msgid "Protected content"
+msgstr ""
+
+#: inc/home.php:235
+msgid "Videos and files carry each student’s mark."
+msgstr ""
+
+#: inc/home.php:236
+msgid "Learn on your phone"
+msgstr ""
+
+#: inc/home.php:236
+msgid "Pick up where you stopped, on any device."
+msgstr ""
 
 #: inc/lms.php:24
 msgid "All levels"
@@ -1001,9 +1836,9 @@ msgstr ""
 msgid "%dm"
 msgstr ""
 
-#: inc/lms.php:111 inc/lms.php:147 search.php:137 single-yalla_path.php:127
+#: inc/lms.php:111 inc/lms.php:147 search.php:137 single-yalla_path.php:129
 #: template-parts/course/active-filters.php:29
-#: template-parts/course/filters.php:60 template-parts/home/paths.php:78
+#: template-parts/course/filters.php:61 template-parts/home/paths.php:98
 msgid "Free"
 msgstr ""
 
@@ -1021,7 +1856,7 @@ msgstr ""
 msgid "Enrol"
 msgstr ""
 
-#: inc/lms.php:171 inc/template-tags.php:590
+#: inc/lms.php:171 inc/template-tags.php:642
 msgid "Subscribe"
 msgstr ""
 
@@ -1044,9 +1879,7 @@ msgid "Public profile (Yalla theme)"
 msgstr ""
 
 #: inc/lms.php:660
-msgid ""
-"Shown under the name on instructor cards, for example “Principal, Studio "
-"North · 14 years”."
+msgid "Shown under the name on instructor cards, for example “Principal, Studio North · 14 years”."
 msgstr ""
 
 #: inc/lms.php:663
@@ -1054,175 +1887,78 @@ msgid "Photo (media library ID)"
 msgstr ""
 
 #: inc/lms.php:665
-msgid ""
-"Upload a portrait to the media library and enter its ID. Empty shows "
-"initials."
+msgid "Upload a portrait to the media library and enter its ID. Empty shows initials."
 msgstr ""
 
-#: inc/paths.php:24
+#: inc/paths.php:28
 msgid "New learning path"
 msgstr ""
 
-#: inc/paths.php:25
+#: inc/paths.php:29
 msgid "Edit learning path"
 msgstr ""
 
-#: inc/paths.php:56 template-parts/home/paths.php:83
+#: inc/paths.php:109 template-parts/home/paths.php:103
 msgid "Courses in this path"
 msgstr ""
 
-#: inc/paths.php:77
+#: inc/paths.php:130
 msgid "Tick the courses and give each a position (1 = first)."
 msgstr ""
 
-#: inc/paths.php:80
+#: inc/paths.php:133
 msgid "Position"
 msgstr ""
 
-#: inc/paths.php:84
+#: inc/paths.php:137
 msgid "Path price (leave empty to show the sum of the courses)"
 msgstr ""
 
-#: inc/paths.php:85
+#: inc/paths.php:138
 msgid "Short note, e.g. “Next intake 8 December”"
 msgstr ""
 
-#: inc/paths.php:86
+#: inc/paths.php:139
 msgid "Level label, e.g. “Beginner to job-ready”"
 msgstr ""
 
-#: inc/paths.php:87
+#: inc/paths.php:140
 msgid "Enrol link (optional, e.g. a bundle product)"
 msgstr ""
 
-#: inc/paths.php:92
-msgid ""
-"Key facts, one per line as “Label: value” (e.g. “Support: Weekly live "
-"critique”)"
+#: inc/paths.php:145
+msgid "Key facts, one per line as “Label: value” (e.g. “Support: Weekly live critique”)"
 msgstr ""
 
-#: inc/paths.php:93
+#: inc/paths.php:146
 msgid "Outcomes, one per line as “Title: description”"
 msgstr ""
 
-#: inc/patterns/cta.php:11
+#: inc/patterns/cta.php:13
 msgid "Yalla: call to action"
 msgstr ""
 
-#: inc/patterns/cta.php:13
-msgid "Your first project starts here."
-msgstr ""
-
-#: inc/patterns/cta.php:13
-msgid ""
-"Try a free lesson from any course, or talk to an advisor about which path "
-"fits your goals."
-msgstr ""
-
-#: inc/patterns/cta.php:13
-msgid "Browse courses"
-msgstr ""
-
-#: inc/patterns/faq.php:15
+#: inc/patterns/faq.php:13
 msgid "Yalla: questions topic"
 msgstr ""
 
-#: inc/patterns/faq.php:17
+#: inc/patterns/faq.php:15
 msgid "A heading for the topic and a Details block per question."
 msgstr ""
 
-#: inc/patterns/faq.php:18 inc/starter.php:43
-msgid "Payments"
-msgstr ""
-
-#: inc/patterns/faq.php:18
-msgid "Which payment methods can I use?"
-msgstr ""
-
-#: inc/patterns/faq.php:18 inc/woocommerce.php:172
-msgid "Cards, wallets and the other methods shown at checkout."
-msgstr ""
-
-#: inc/patterns/faq.php:18
-msgid "Can I pay in instalments?"
-msgstr ""
-
-#: inc/patterns/faq.php:18
-msgid "When the payment provider offers it, you will see it at checkout."
-msgstr ""
-
-#: inc/patterns/story.php:11
+#: inc/patterns/story.php:17
 msgid "Yalla: our story"
 msgstr ""
 
-#: inc/patterns/story.php:13
+#: inc/patterns/story.php:19
 msgid "How the academy started, with a quote."
 msgstr ""
 
-#: inc/patterns/story.php:14
-msgid "How we started"
-msgstr ""
-
-#: inc/patterns/story.php:14
-msgid ""
-"Tell the story of the first class: who taught it, who came, and the one rule "
-"you kept since."
-msgstr ""
-
-#: inc/patterns/story.php:14
-msgid ""
-"Then say what changed: online lessons, reviewed projects, exams that hold up."
-msgstr ""
-
-#: inc/patterns/story.php:14
-msgid "Teach the way it is practised, and check that it was learned."
-msgstr ""
-
-#: inc/patterns/story.php:14
-msgid "The founders"
-msgstr ""
-
-#: inc/patterns/values.php:15
+#: inc/patterns/values.php:17
 msgid "Yalla: values"
 msgstr ""
 
-#: inc/patterns/values.php:17
-msgid "What we believe"
-msgstr ""
-
-#: inc/patterns/values.php:17
-msgid "Make, then talk"
-msgstr ""
-
-#: inc/patterns/values.php:17
-msgid "Every lesson ends with something you do."
-msgstr ""
-
-#: inc/patterns/values.php:17
-msgid "Practitioners teach"
-msgstr ""
-
-#: inc/patterns/values.php:17
-msgid "Instructors still do the work they teach."
-msgstr ""
-
-#: inc/patterns/values.php:17
-msgid "Honest feedback"
-msgstr ""
-
-#: inc/patterns/values.php:17
-msgid "Specific, written down, and kind."
-msgstr ""
-
-#: inc/patterns/values.php:17
-msgid "Certificates that hold"
-msgstr ""
-
-#: inc/patterns/values.php:17
-msgid "Timed exams and a public verification link."
-msgstr ""
-
-#: inc/setup.php:47 inc/starter.php:139
+#: inc/setup.php:47 inc/starter.php:153
 msgid "Main menu"
 msgstr ""
 
@@ -1234,457 +1970,533 @@ msgstr ""
 msgid "Footer legal links"
 msgstr ""
 
-#: inc/starter.php:30
+#: inc/starter-content.php:18
+msgid "How we started"
+msgstr ""
+
+#: inc/starter-content.php:20
+msgid "Tell the story of the first class: who taught it, who came, and the one rule you kept since."
+msgstr ""
+
+#: inc/starter-content.php:21
+msgid "Then say what changed: online lessons, reviewed projects, exams that hold up."
+msgstr ""
+
+#: inc/starter-content.php:23
+msgid "Teach the way it is practised, and check that it was learned."
+msgstr ""
+
+#: inc/starter-content.php:24
+msgid "The founders"
+msgstr ""
+
+#: inc/starter-content.php:35
+msgid "What we believe"
+msgstr ""
+
+#: inc/starter-content.php:37
+msgid "Make, then talk"
+msgstr ""
+
+#: inc/starter-content.php:37
+msgid "Every lesson ends with something you do."
+msgstr ""
+
+#: inc/starter-content.php:38
+msgid "Practitioners teach"
+msgstr ""
+
+#: inc/starter-content.php:38
+msgid "Instructors still do the work they teach."
+msgstr ""
+
+#: inc/starter-content.php:39
+msgid "Honest feedback"
+msgstr ""
+
+#: inc/starter-content.php:39
+msgid "Specific, written down, and kind."
+msgstr ""
+
+#: inc/starter-content.php:40
+msgid "Certificates that hold"
+msgstr ""
+
+#: inc/starter-content.php:40
+msgid "Timed exams and a public verification link."
+msgstr ""
+
+#: inc/starter-content.php:52
+msgid "Your first project starts here."
+msgstr ""
+
+#: inc/starter-content.php:53
+msgid "Try a free lesson from any course, or talk to an advisor about which path fits your goals."
+msgstr ""
+
+#: inc/starter-content.php:54
+msgid "Browse courses"
+msgstr ""
+
+#: inc/starter-content.php:69
+msgid "Do I need any experience?"
+msgstr ""
+
+#: inc/starter-content.php:69
+msgid "No. Every course starts from the basics and tells you what you need before the first lesson."
+msgstr ""
+
+#: inc/starter-content.php:70
+msgid "How long do I keep access?"
+msgstr ""
+
+#: inc/starter-content.php:70
+msgid "Most courses come with lifetime access. The course page shows the exact access period."
+msgstr ""
+
+#: inc/starter-content.php:71
+msgid "Can I watch on my phone?"
+msgstr ""
+
+#: inc/starter-content.php:71
+msgid "Yes. Lessons work on any phone, tablet or computer, and pick up where you stopped."
+msgstr ""
+
+#: inc/starter-content.php:75 inc/starter.php:46
+msgid "Payments"
+msgstr ""
+
+#: inc/starter-content.php:77
+msgid "Which payment methods can I use?"
+msgstr ""
+
+#: inc/starter-content.php:77 inc/woocommerce.php:173
+msgid "Cards, wallets and the other methods shown at checkout."
+msgstr ""
+
+#: inc/starter-content.php:78
+msgid "Can I pay in instalments?"
+msgstr ""
+
+#: inc/starter-content.php:78
+msgid "When the payment provider offers it, you will see it at checkout."
+msgstr ""
+
+#: inc/starter.php:33
 msgid "Write this part for your academy. Ask a lawyer to check the final text."
 msgstr ""
 
-#: inc/starter.php:35 inc/template-tags.php:50 inc/template-tags.php:259
+#: inc/starter.php:38 inc/template-tags.php:50 inc/template-tags.php:260
 msgid "Home"
 msgstr ""
 
 #. Template Name of the theme
-#: inc/starter.php:37 inc/template-tags.php:65 inc/template-tags.php:470
+#: inc/starter.php:40 inc/template-tags.php:65 inc/template-tags.php:471
 msgid "About"
 msgstr ""
 
 #. Template Name of the theme
-#: inc/starter.php:38 inc/template-tags.php:66 inc/template-tags.php:471
+#: inc/starter.php:41 inc/template-tags.php:66 inc/template-tags.php:472
 #: woocommerce/checkout/thankyou.php:53
 msgid "Contact"
 msgstr ""
 
-#: inc/starter.php:42
+#: inc/starter.php:45
 msgid "Privacy policy"
 msgstr ""
 
-#: inc/starter.php:42
+#: inc/starter.php:45
 msgid "What we collect"
 msgstr ""
 
-#: inc/starter.php:42
+#: inc/starter.php:45
 msgid "How we use it"
 msgstr ""
 
-#: inc/starter.php:42
+#: inc/starter.php:45
 msgid "Who we share it with"
 msgstr ""
 
-#: inc/starter.php:42
+#: inc/starter.php:45
 msgid "Your rights"
 msgstr ""
 
-#: inc/starter.php:42 page-templates/contact.php:27 page-templates/faq.php:77
-#: template-parts/quick-links.php:24
-msgid "Contact us"
-msgstr ""
-
-#: inc/starter.php:43
+#: inc/starter.php:46
 msgid "Terms of use"
 msgstr ""
 
-#: inc/starter.php:43
+#: inc/starter.php:46
 msgid "Your account"
 msgstr ""
 
-#: inc/starter.php:43
+#: inc/starter.php:46
 msgid "Courses and content"
 msgstr ""
 
-#: inc/starter.php:43
+#: inc/starter.php:46
 msgid "Acceptable use"
 msgstr ""
 
-#: inc/starter.php:43
+#: inc/starter.php:46
 msgid "Changes to these terms"
 msgstr ""
 
-#: inc/starter.php:44
+#: inc/starter.php:47
 msgid "Refund policy"
 msgstr ""
 
-#: inc/starter.php:44
+#: inc/starter.php:47
 msgid "When you can ask for a refund"
 msgstr ""
 
-#: inc/starter.php:44
+#: inc/starter.php:47
 msgid "How to ask"
 msgstr ""
 
-#: inc/starter.php:44
+#: inc/starter.php:47
 msgid "What happens to your access"
 msgstr ""
 
-#: inc/starter.php:50 inc/starter.php:248
+#: inc/starter.php:53 inc/starter.php:306
 msgid "Yalla starter pages"
 msgstr ""
 
-#: inc/starter.php:63
+#: inc/starter.php:66
 msgid "Yalla theme: create the starter pages and menus in one click."
 msgstr ""
 
-#: inc/starter.php:63
+#: inc/starter.php:66
 msgid "Set up pages"
 msgstr ""
 
-#: inc/starter.php:143 inc/template-tags.php:55
+#: inc/starter.php:157 inc/template-tags.php:55
 msgid "Paths"
 msgstr ""
 
-#: inc/starter.php:155 inc/template-tags.php:502
+#: inc/starter.php:169 inc/template-tags.php:503
 msgid "Learn"
 msgstr ""
 
-#: inc/starter.php:156 inc/template-tags.php:508
+#: inc/starter.php:170 inc/template-tags.php:509
 msgid "Academy"
 msgstr ""
 
-#: inc/starter.php:157 inc/template-tags.php:514
+#: inc/starter.php:171 inc/template-tags.php:515
 msgid "Support"
 msgstr ""
 
-#: inc/starter.php:157 inc/template-tags.php:494
+#: inc/starter.php:171 inc/template-tags.php:495
 msgid "Student dashboard"
 msgstr ""
 
-#: inc/starter.php:160 page-templates/legal.php:41
+#: inc/starter.php:174 page-templates/legal.php:41
 msgid "Legal"
 msgstr ""
 
-#: inc/starter.php:220
+#: inc/starter.php:234 inc/starter.php:246 inc/starter.php:266
 msgid "You can’t change the site’s pages."
 msgstr ""
 
-#: inc/starter.php:233
-msgid ""
-"Appearance › Customize › Yalla theme › Home page: show, hide, order and "
-"write each section."
+#: inc/starter.php:280
+msgid "Appearance › Customize › Yalla theme › Front page sections: show, hide, order and write each section."
 msgstr ""
 
-#: inc/starter.php:234
+#: inc/starter.php:281
 msgid "Your posts appear here. Write them in Posts › Add New."
 msgstr ""
 
-#: inc/starter.php:235
-msgid ""
-"Edit the page: the story, values and call to action are blocks you can "
-"change."
+#: inc/starter.php:282
+msgid "Edit the page: the story, values and call to action are blocks you can change."
 msgstr ""
 
-#: inc/starter.php:236
-msgid ""
-"Phone, WhatsApp, email, address, map and hours: Appearance › Customize › "
-"Yalla theme › Contact."
+#: inc/starter.php:283
+msgid "Phone, WhatsApp, email, address, map and hours: Appearance › Customize › Yalla theme › Contact details."
 msgstr ""
 
-#: inc/starter.php:237
-msgid ""
-"Edit the page: each Heading (H2) is a topic, each Details block is a "
-"question."
+#: inc/starter.php:284
+msgid "Edit the page: each Heading (H2) is a topic, each Details block is a question."
 msgstr ""
 
-#: inc/starter.php:238
-msgid ""
-"Filled in by itself from your instructors in Yalla LMS. Photo and bio: Users "
-"› Profile."
+#: inc/starter.php:285
+msgid "Filled in by itself from your instructors in Yalla LMS. Photo and bio: Users › Profile."
 msgstr ""
 
-#: inc/starter.php:239
-msgid ""
-"Filled in by itself: lessons marked as free preview in the course builder."
+#: inc/starter.php:286
+msgid "Filled in by itself: lessons marked as free preview in the course builder."
 msgstr ""
 
-#: inc/starter.php:240
-msgid ""
-"Edit the page and write your own text. Each Heading (H2) becomes a link in "
-"“On this page”."
+#: inc/starter.php:287
+msgid "Edit the page and write your own text. Each Heading (H2) becomes a link in “On this page”."
 msgstr ""
 
-#: inc/starter.php:241 inc/starter.php:242
+#: inc/starter.php:288 inc/starter.php:289
 msgid "Edit the page and write your own text."
 msgstr ""
 
-#: inc/starter.php:249
-msgid ""
-"Creates the pages the theme uses, with starter text, plus the main, footer "
-"and legal menus, and sets Home as the front page. Pages you already have are "
-"kept as they are."
+#: inc/starter.php:293
+msgid "Drag, drop and edit every section of the front page."
+msgstr ""
+
+#: inc/starter.php:294
+msgid "Change the texts, images and sections of the page."
+msgstr ""
+
+#: inc/starter.php:295
+msgid "Change the texts and the form. Contact details come from the Customizer unless you type them in the widget."
+msgstr ""
+
+#: inc/starter.php:296
+msgid "Add, change and remove questions in the Questions widget. Questions with the same topic share a tab."
+msgstr ""
+
+#: inc/starter.php:307
+msgid "Creates the pages the theme uses, with starter text, plus the main, footer and legal menus, and sets Home as the front page. Pages you already have are kept as they are."
 msgstr ""
 
 #. translators: %d: pages
-#: inc/starter.php:251
+#: inc/starter.php:309
 #, php-format
 msgid "%d page created. Menus and the home page are set."
 msgid_plural "%d pages created. Menus and the home page are set."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/starter.php:256
+#: inc/starter.php:315
+msgid "The page is now an Elementor page. Its own text was kept."
+msgstr ""
+
+#: inc/starter.php:315 inc/starter.php:364
+msgid "Edit with Elementor"
+msgstr ""
+
+#: inc/starter.php:317
+msgid "The page could not be converted."
+msgstr ""
+
+#. translators: %d: templates
+#: inc/starter.php:327
+#, php-format
+msgid "%d Yalla section added to the Elementor library."
+msgid_plural "%d Yalla sections added to the Elementor library."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: templates
+#: inc/starter.php:330
+#, php-format
+msgid "%d Yalla section removed from the Elementor library."
+msgid_plural "%d Yalla sections removed from the Elementor library."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/starter.php:336
+msgid "Elementor is active: new Home, About, Contact and Questions pages are made as Elementor pages built from the Yalla widgets. Pages that already exist stay as they are until you convert them."
+msgstr ""
+
+#: inc/starter.php:341
 msgid "Create pages and menus"
 msgstr ""
 
-#: inc/starter.php:259
+#: inc/starter.php:344
 msgid "Import demo courses too"
 msgstr ""
 
-#: inc/starter.php:259
-msgid ""
-"Yalla LMS can add sample courses, exams, instructors, a learning path and "
-"journal posts along with these pages, and remove them all again before you "
-"go live."
+#: inc/starter.php:344
+msgid "Yalla LMS can add sample courses, exams, instructors, a learning path and journal posts along with these pages, and remove them all again before you go live."
 msgstr ""
 
-#: inc/starter.php:262 search.php:147
+#: inc/starter.php:347 search.php:147
 msgid "Page"
 msgstr ""
 
-#: inc/starter.php:262
+#: inc/starter.php:347
 msgid "Status"
 msgstr ""
 
-#: inc/starter.php:262
+#: inc/starter.php:347
 msgid "How to change it"
 msgstr ""
 
-#: inc/starter.php:272
+#: inc/starter.php:357
 msgid "View"
 msgstr ""
 
-#: inc/starter.php:272
+#: inc/starter.php:357
 msgid "Edit"
 msgstr ""
 
-#: inc/starter.php:274
+#: inc/starter.php:359
 msgid "Not created yet"
 msgstr ""
 
-#: inc/starter.php:282
-msgid ""
-"Menus: Appearance › Menus. Colours, fonts and the Academy or Noir style: "
-"Appearance › Customize › Yalla theme. Courses, exams and students are in "
-"Yalla Admin."
+#: inc/starter.php:373
+msgid "Convert to Elementor"
+msgstr ""
+
+#: inc/starter.php:374
+msgid "Rebuilds the page with the Yalla widgets and keeps its text. Undo with “Back to WordPress Editor” in Elementor."
+msgstr ""
+
+#: inc/starter.php:385
+msgid "Yalla sections in Elementor"
+msgstr ""
+
+#: inc/starter.php:386
+msgid "Every Yalla section as a saved template, so you can insert it into any page from Elementor’s library (My Templates)."
+msgstr ""
+
+#. translators: %d: templates
+#: inc/starter.php:391
+#, php-format
+msgid "%d Yalla section is in the library."
+msgid_plural "%d Yalla sections are in the library."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: templates
+#: inc/starter.php:392
+msgid "Add missing sections"
+msgstr ""
+
+#: inc/starter.php:393
+msgid "Remove Yalla sections from the library"
+msgstr ""
+
+#: inc/starter.php:395
+msgid "Add Yalla sections to the Elementor library"
+msgstr ""
+
+#: inc/starter.php:399
+msgid "Menus: Appearance › Menus. Colours, fonts and the Academy or Noir style: Appearance › Customize › Yalla theme. Courses, exams and students are in Yalla Admin."
 msgstr ""
 
 #. translators: 1: number of results 2: search terms
-#: inc/template-tags.php:210 search.php:91 searchform.php:22
+#: inc/template-tags.php:211 search.php:91 searchform.php:23
 msgid "Search"
 msgstr ""
 
 #. translators: %d: items in the cart
-#: inc/template-tags.php:215
+#: inc/template-tags.php:216
 #, php-format
 msgid "Cart, %d item"
 msgid_plural "Cart, %d items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/template-tags.php:233
+#: inc/template-tags.php:234
 msgid "Switch colour mode"
 msgstr ""
 
-#: inc/template-tags.php:242
+#: inc/template-tags.php:243
 msgid "Sign in"
 msgstr ""
 
-#: inc/template-tags.php:244 page-templates/free-lessons.php:112
+#: inc/template-tags.php:245 page-templates/free-lessons.php:112
 msgid "Log in"
 msgstr ""
 
-#: inc/template-tags.php:260
+#: inc/template-tags.php:261
 msgid "Breadcrumb"
 msgstr ""
 
-#: inc/template-tags.php:342
+#: inc/template-tags.php:343
 msgid "Previous"
 msgstr ""
 
-#: inc/template-tags.php:343
+#: inc/template-tags.php:344
 msgid "Next"
 msgstr ""
 
-#: inc/template-tags.php:349
+#: inc/template-tags.php:350
 msgid "Pages"
 msgstr ""
 
 #. translators: %s: rating
-#: inc/template-tags.php:367
+#: inc/template-tags.php:368
 #, php-format
 msgid "Rated %s out of 5"
 msgstr ""
 
-#: inc/template-tags.php:416
+#: inc/template-tags.php:417
 msgid "Your comment is waiting for approval."
 msgstr ""
 
-#: inc/template-tags.php:559
+#: inc/template-tags.php:595
+msgid "Follow us"
+msgstr ""
+
+#: inc/template-tags.php:611
 msgid "Get the app"
 msgstr ""
 
-#: inc/template-tags.php:561
+#: inc/template-tags.php:613
 msgid "Download on the"
 msgstr ""
 
-#: inc/template-tags.php:564
+#: inc/template-tags.php:616
 msgid "Get it on"
 msgstr ""
 
-#: inc/template-tags.php:590
+#: inc/template-tags.php:642
 msgid "Your email"
 msgstr ""
 
-#: inc/template-tags.php:601
+#: inc/template-tags.php:678
 msgid "Cart"
 msgstr ""
 
-#: inc/template-tags.php:602
+#: inc/template-tags.php:679
 msgid "Checkout"
 msgstr ""
 
-#: inc/template-tags.php:603
+#: inc/template-tags.php:680
 msgid "Done"
 msgstr ""
 
-#: inc/template-tags.php:605
+#: inc/template-tags.php:682
 msgid "Checkout steps"
 msgstr ""
 
-#: inc/woocommerce.php:142 template-parts/head/thanks.php:62
+#: inc/woocommerce.php:143 template-parts/head/thanks.php:62
 msgid "Payment"
 msgstr ""
 
-#: inc/woocommerce.php:167
+#: inc/woocommerce.php:168
 msgid "Delivered to your door"
 msgstr ""
 
-#: inc/woocommerce.php:167
+#: inc/woocommerce.php:168
 msgid "Shipping is calculated at checkout."
 msgstr ""
 
-#: inc/woocommerce.php:168 woocommerce/archive-product.php:86
+#: inc/woocommerce.php:169 woocommerce/archive-product.php:86
 msgid "Easy returns"
 msgstr ""
 
-#: inc/woocommerce.php:168
+#: inc/woocommerce.php:169
 msgid "Unopened items can be returned."
 msgstr ""
 
-#: inc/woocommerce.php:170
+#: inc/woocommerce.php:171
 msgid "Instant access"
 msgstr ""
 
-#: inc/woocommerce.php:170
+#: inc/woocommerce.php:171
 msgid "Available in your account right after payment."
 msgstr ""
 
-#: inc/woocommerce.php:172 woocommerce/archive-product.php:84
+#: inc/woocommerce.php:173 woocommerce/archive-product.php:84
 msgid "Pay your way"
 msgstr ""
 
 #. translators: %s: name
-#: inc/woocommerce.php:373
+#: inc/woocommerce.php:321
 #, php-format
 msgid "Hello, {%s.}"
 msgstr ""
 
-#: page-templates/about.php:26
-msgid "Get in touch"
-msgstr ""
-
-#: page-templates/about.php:61
-msgid "About us"
-msgstr ""
-
-#: page-templates/contact.php:28
-msgid "We’re here to {help.}"
-msgstr ""
-
-#: page-templates/contact.php:29
-msgid ""
-"Questions about a course, a payment or your certificate? Message us, call, "
-"or visit."
-msgstr ""
-
-#: page-templates/contact.php:34
-msgid "The fastest way to reach an advisor."
-msgstr ""
-
-#: page-templates/contact.php:34
-msgid "Chat now"
-msgstr ""
-
-#: page-templates/contact.php:37
-msgid "Call during opening hours."
-msgstr ""
-
-#: page-templates/contact.php:37
-msgid "Call"
-msgstr ""
-
-#: page-templates/contact.php:40
-msgid "For invoices and longer questions."
-msgstr ""
-
-#: page-templates/contact.php:40
-msgid "Write"
-msgstr ""
-
-#: page-templates/contact.php:58
-msgid "Send a message"
-msgstr ""
-
-#: page-templates/contact.php:59
-msgid "Write to {us.}"
-msgstr ""
-
-#: page-templates/contact.php:73
-msgid "Visit us"
-msgstr ""
-
-#: page-templates/contact.php:76
-msgid "Get directions"
-msgstr ""
-
-#: page-templates/contact.php:82
-msgid "Opening hours"
-msgstr ""
-
 #. Template Name of the theme
 msgid "Questions (FAQ)"
-msgstr ""
-
-#: page-templates/faq.php:18
-msgid "Search the help centre"
-msgstr ""
-
-#: page-templates/faq.php:25
-msgid "Help centre"
-msgstr ""
-
-#: page-templates/faq.php:27
-msgid "Everything about courses, payments and certificates."
-msgstr ""
-
-#: page-templates/faq.php:36
-msgid "Topics"
-msgstr ""
-
-#: page-templates/faq.php:38 page-templates/faq.php:46
-msgid "General"
-msgstr ""
-
-#. translators: %d: questions
-#: page-templates/faq.php:47
-#, php-format
-msgid "%d question"
-msgid_plural "%d questions"
-msgstr[0] ""
-msgstr[1] ""
-
-#: page-templates/faq.php:68
-msgid "Still need help?"
-msgstr ""
-
-#: page-templates/faq.php:69
-msgid "Talk to a {person.}"
 msgstr ""
 
 #: page-templates/free-lessons.php:35
@@ -1708,9 +2520,7 @@ msgid "No card, no trial — just watch"
 msgstr ""
 
 #: page-templates/free-lessons.php:67
-msgid ""
-"Full lessons from our courses, open to everyone. Watch, follow along and see "
-"how each instructor teaches before you enrol."
+msgid "Full lessons from our courses, open to everyone. Watch, follow along and see how each instructor teaches before you enrol."
 msgstr ""
 
 #: page-templates/free-lessons.php:77
@@ -1798,7 +2608,7 @@ msgid "Back to top"
 msgstr ""
 
 #: search.php:68 search.php:130 single-yalla_path.php:42
-#: template-parts/home/paths.php:74
+#: template-parts/home/paths.php:94
 msgid "Lessons"
 msgstr ""
 
@@ -1864,7 +2674,7 @@ msgstr ""
 msgid "Led by %s"
 msgstr ""
 
-#: single-yalla_path.php:21 template-parts/course/buy.php:122
+#: single-yalla_path.php:21 template-parts/course/buy.php:130
 msgid "Verified certificate"
 msgstr ""
 
@@ -1872,7 +2682,7 @@ msgstr ""
 msgid "Anyone can check it"
 msgstr ""
 
-#: single-yalla_path.php:30 single-yalla_path.php:144
+#: single-yalla_path.php:30 single-yalla_path.php:146
 msgid "Start the path"
 msgstr ""
 
@@ -1907,9 +2717,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: single-yalla_path.php:98
-msgid ""
-"Each course opens when you finish the one before it. Your progress carries "
-"across the whole path."
+msgid "Each course opens when you finish the one before it. Your progress carries across the whole path."
 msgstr ""
 
 #. translators: 1: number 2: category
@@ -1920,51 +2728,50 @@ msgstr ""
 
 #. translators: %d: lessons
 #: single-yalla_path.php:114 template-parts/cards/course.php:36
-#: template-parts/course/body.php:110 template-parts/course/buy.php:116
+#: template-parts/course/body.php:111 template-parts/course/buy.php:124
 #: template-parts/head/course.php:59 template-parts/head/course.php:87
-#: template-parts/head/courses.php:40 template-parts/home/paths.php:86
+#: template-parts/head/courses.php:40 template-parts/home/paths.php:106
 #, php-format
 msgid "%d lesson"
 msgid_plural "%d lessons"
 msgstr[0] ""
 msgstr[1] ""
 
-#: single-yalla_path.php:121
+#: single-yalla_path.php:122
 msgid "Final step"
 msgstr ""
 
-#: single-yalla_path.php:121 template-parts/home/paths.php:88
+#: single-yalla_path.php:122 template-parts/home/paths.php:109
 msgid "Final exam and certificate"
 msgstr ""
 
-#: single-yalla_path.php:121
-msgid ""
-"Pass the final exam to earn a certificate with a public verification link."
+#: single-yalla_path.php:122
+msgid "Pass the final exam to earn a certificate with a public verification link."
 msgstr ""
 
-#: single-yalla_path.php:121
+#: single-yalla_path.php:122
 msgid "Included"
 msgstr ""
 
-#: single-yalla_path.php:126
+#: single-yalla_path.php:128
 msgid "Whole path"
 msgstr ""
 
-#: single-yalla_path.php:136
+#: single-yalla_path.php:138
 msgid "Bought separately"
 msgstr ""
 
 #. translators: %s: amount
-#: single-yalla_path.php:140
+#: single-yalla_path.php:142
 #, php-format
 msgid "You save %s with the path"
 msgstr ""
 
-#: single-yalla_path.php:151
+#: single-yalla_path.php:154
 msgid "Final exam and verified certificate"
 msgstr ""
 
-#: single-yalla_path.php:157
+#: single-yalla_path.php:161
 msgid "About the {path.}"
 msgstr ""
 
@@ -1980,11 +2787,7 @@ msgstr ""
 msgid "About the author"
 msgstr ""
 
-#: single.php:79 template-parts/home/journal.php:31
-msgid "All articles"
-msgstr ""
-
-#: single.php:88 single.php:89 template-parts/course/buy.php:128
+#: single.php:88 single.php:89 template-parts/course/buy.php:136
 #: template-parts/head/crumbs.php:14 template-parts/head/instructor.php:30
 msgid "Share"
 msgstr ""
@@ -2040,7 +2843,7 @@ msgid "%s ago"
 msgstr ""
 
 #: template-parts/course/active-filters.php:29
-#: template-parts/course/filters.php:61
+#: template-parts/course/filters.php:62
 msgid "Paid"
 msgstr ""
 
@@ -2064,7 +2867,7 @@ msgstr ""
 msgid "Curriculum"
 msgstr ""
 
-#: template-parts/course/body.php:50 template-parts/course/body.php:292
+#: template-parts/course/body.php:50 template-parts/course/body.php:294
 msgid "Announcements"
 msgstr ""
 
@@ -2082,7 +2885,7 @@ msgid "Course content"
 msgstr ""
 
 #. translators: %d: topics
-#: template-parts/course/body.php:108
+#: template-parts/course/body.php:109
 #, php-format
 msgid "%d topic"
 msgid_plural "%d topics"
@@ -2090,7 +2893,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: exams
-#: template-parts/course/body.php:114 template-parts/course/buy.php:119
+#: template-parts/course/body.php:115 template-parts/course/buy.php:127
 #, php-format
 msgid "%d exam"
 msgid_plural "%d exams"
@@ -2098,43 +2901,43 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: items
-#: template-parts/course/body.php:140
+#: template-parts/course/body.php:142
 #, php-format
 msgid "%d item"
 msgid_plural "%d items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: template-parts/course/body.php:159
+#: template-parts/course/body.php:161
 msgid "Free preview"
 msgstr ""
 
-#: template-parts/course/body.php:165
+#: template-parts/course/body.php:167
 msgid "Locked"
 msgstr ""
 
-#: template-parts/course/body.php:181
+#: template-parts/course/body.php:183
 msgid "Requirements"
 msgstr ""
 
-#: template-parts/course/body.php:182
+#: template-parts/course/body.php:184
 msgid "Who it’s for"
 msgstr ""
 
-#: template-parts/course/body.php:183
+#: template-parts/course/body.php:185
 msgid "Material includes"
 msgstr ""
 
-#: template-parts/course/body.php:204
+#: template-parts/course/body.php:206
 msgid "Your instructors"
 msgstr ""
 
-#: template-parts/course/body.php:204
+#: template-parts/course/body.php:206
 msgid "Your instructor"
 msgstr ""
 
 #. translators: %s: students
-#: template-parts/course/body.php:211 template-parts/head/course.php:56
+#: template-parts/course/body.php:213 template-parts/head/course.php:56
 #, php-format
 msgid "%s student"
 msgid_plural "%s students"
@@ -2142,60 +2945,60 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: rating
-#: template-parts/course/body.php:217
+#: template-parts/course/body.php:219
 #, php-format
 msgid "%s rating"
 msgstr ""
 
-#: template-parts/course/body.php:235
+#: template-parts/course/body.php:237
 msgid "Student ratings"
 msgstr ""
 
-#: template-parts/course/body.php:236
+#: template-parts/course/body.php:238
 msgid "Student ratings and reviews"
 msgstr ""
 
 #. translators: %s: reviews
-#: template-parts/course/body.php:238
+#: template-parts/course/body.php:240
 #, php-format
 msgid "%s review"
 msgid_plural "%s reviews"
 msgstr[0] ""
 msgstr[1] ""
 
-#: template-parts/course/body.php:261 template-parts/course/body.php:267
+#: template-parts/course/body.php:263 template-parts/course/body.php:269
 msgid "Your review"
 msgstr ""
 
-#: template-parts/course/body.php:261
+#: template-parts/course/body.php:263
 msgid "Rate this course"
 msgstr ""
 
-#: template-parts/course/body.php:262
+#: template-parts/course/body.php:264
 msgid "Rating"
 msgstr ""
 
 #. translators: %d: stars
-#: template-parts/course/body.php:264
+#: template-parts/course/body.php:266
 #, php-format
 msgid "%d star"
 msgid_plural "%d stars"
 msgstr[0] ""
 msgstr[1] ""
 
-#: template-parts/course/body.php:268
+#: template-parts/course/body.php:270
 msgid "What did you like? What could be better?"
 msgstr ""
 
-#: template-parts/course/body.php:269
+#: template-parts/course/body.php:271
 msgid "Update review"
 msgstr ""
 
-#: template-parts/course/body.php:269
+#: template-parts/course/body.php:271
 msgid "Post review"
 msgstr ""
 
-#: template-parts/course/body.php:301
+#: template-parts/course/body.php:303
 msgid "Course files"
 msgstr ""
 
@@ -2229,52 +3032,60 @@ msgstr ""
 msgid "View your certificate"
 msgstr ""
 
-#: template-parts/course/buy.php:53
-msgid "Take the course again"
-msgstr ""
-
-#: template-parts/course/buy.php:55
+#: template-parts/course/buy.php:57
 msgid "Complete the course"
 msgstr ""
 
+#: template-parts/course/buy.php:60
+msgid "Reset your progress in this course and start again?"
+msgstr ""
+
+#: template-parts/course/buy.php:60
+msgid "Take the course again"
+msgstr ""
+
+#: template-parts/course/buy.php:60
+msgid "Reset progress"
+msgstr ""
+
 #. translators: %s: date
-#: template-parts/course/buy.php:58
+#: template-parts/course/buy.php:63
 #, php-format
 msgid "Access until %s"
 msgstr ""
 
-#: template-parts/course/buy.php:62 template-parts/course/filters.php:56
+#: template-parts/course/buy.php:67 template-parts/course/filters.php:57
 msgid "Price"
 msgstr ""
 
-#: template-parts/course/buy.php:62
+#: template-parts/course/buy.php:67
 msgid "Course fee"
 msgstr ""
 
 #. translators: %d: percent
-#: template-parts/course/buy.php:75
+#: template-parts/course/buy.php:80
 #, php-format
 msgid "Save %d%%"
 msgstr ""
 
-#: template-parts/course/buy.php:86
+#: template-parts/course/buy.php:91
 msgid "Open to everyone. No enrolment needed."
 msgstr ""
 
-#: template-parts/course/buy.php:90
+#: template-parts/course/buy.php:95
 msgid "Finish the required courses first"
 msgstr ""
 
-#: template-parts/course/buy.php:97 template-parts/head/course.php:47
+#: template-parts/course/buy.php:102 template-parts/head/course.php:47
 msgid "Enrol for free"
 msgstr ""
 
-#: template-parts/course/buy.php:101
+#: template-parts/course/buy.php:106
 msgid "Sales open soon"
 msgstr ""
 
 #. translators: %d: seats
-#: template-parts/course/buy.php:109
+#: template-parts/course/buy.php:114
 #, php-format
 msgid "Only %d seat left"
 msgid_plural "Only %d seats left"
@@ -2282,7 +3093,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: days
-#: template-parts/course/buy.php:114
+#: template-parts/course/buy.php:119
 #, php-format
 msgid "%d day of access"
 msgid_plural "%d days of access"
@@ -2290,11 +3101,11 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: days
-#: template-parts/course/buy.php:114
+#: template-parts/course/buy.php:119
 msgid "Lifetime access"
 msgstr ""
 
-#: template-parts/course/buy.php:124
+#: template-parts/course/buy.php:132
 msgid "On the web and on your phone"
 msgstr ""
 
@@ -2306,39 +3117,37 @@ msgstr ""
 msgid "Clear all"
 msgstr ""
 
-#: template-parts/course/filters.php:33
+#: template-parts/course/filters.php:34
 msgid "Keyword"
 msgstr ""
 
-#: template-parts/course/filters.php:34
+#: template-parts/course/filters.php:35
 msgid "Course or topic"
 msgstr ""
 
 #. translators: %d: lessons
-#: template-parts/course/filters.php:48 template-parts/head/course.php:88
+#: template-parts/course/filters.php:49 template-parts/head/course.php:88
 msgid "Level"
 msgstr ""
 
-#: template-parts/course/filters.php:59
+#: template-parts/course/filters.php:60
 msgid "Any"
 msgstr ""
 
-#: template-parts/course/filters.php:70
+#: template-parts/course/filters.php:71
 msgid "Tags"
 msgstr ""
 
-#: template-parts/course/filters.php:81
+#: template-parts/course/filters.php:82
 msgid "Show courses"
 msgstr ""
 
-#: template-parts/course/filters.php:86
+#: template-parts/course/filters.php:87
 msgid "Not sure where to start?"
 msgstr ""
 
-#: template-parts/course/filters.php:87
-msgid ""
-"Tell us what you want to learn and an advisor will suggest a course or a "
-"path."
+#: template-parts/course/filters.php:88
+msgid "Tell us what you want to learn and an advisor will suggest a course or a path."
 msgstr ""
 
 #: template-parts/empty.php:12
@@ -2358,9 +3167,7 @@ msgid "This page hasn’t been {built yet.}"
 msgstr ""
 
 #: template-parts/head/404.php:14
-msgid ""
-"The page you’re looking for has moved or never existed. Try a search, or "
-"start from one of the links below."
+msgid "The page you’re looking for has moved or never existed. Try a search, or start from one of the links below."
 msgstr ""
 
 #: template-parts/head/blog.php:28 template-parts/head/courses.php:34
@@ -2432,10 +3239,6 @@ msgstr ""
 msgid "Learn at your own pace"
 msgstr ""
 
-#: template-parts/head/home.php:70 template-parts/home/why.php:61
-msgid "Verified certificates"
-msgstr ""
-
 #: template-parts/head/home.php:70
 msgid "Anyone can check them"
 msgstr ""
@@ -2465,15 +3268,11 @@ msgid "Thank you. {Your order is in.}"
 msgstr ""
 
 #: template-parts/head/thanks.php:36
-msgid ""
-"The bank or payment provider declined it. You can try again with the same or "
-"another method."
+msgid "The bank or payment provider declined it. You can try again with the same or another method."
 msgstr ""
 
 #: template-parts/head/thanks.php:38
-msgid ""
-"Your order is confirmed and your courses are already unlocked in your "
-"dashboard."
+msgid "Your order is confirmed and your courses are already unlocked in your dashboard."
 msgstr ""
 
 #: template-parts/head/thanks.php:40
@@ -2481,8 +3280,7 @@ msgid "Your order is confirmed. We’ve sent the details to your email."
 msgstr ""
 
 #: template-parts/head/thanks.php:42
-msgid ""
-"We’ve received your order. It unlocks as soon as the payment is confirmed."
+msgid "We’ve received your order. It unlocks as soon as the payment is confirmed."
 msgstr ""
 
 #: template-parts/head/thanks.php:50
@@ -2501,129 +3299,100 @@ msgstr ""
 msgid "Total"
 msgstr ""
 
-#: template-parts/home/courses.php:18
+#: template-parts/home/courses.php:36
 msgid "Previous courses"
 msgstr ""
 
-#: template-parts/home/courses.php:18
+#: template-parts/home/courses.php:36
 msgid "Next courses"
 msgstr ""
 
-#: template-parts/home/faq.php:31
-msgid "All questions"
-msgstr ""
-
-#: template-parts/home/instructors.php:23
-msgid "Meet all instructors"
-msgstr ""
-
-#: template-parts/home/paths.php:25
-msgid "All paths"
-msgstr ""
-
 #. translators: %s: path
-#: template-parts/home/paths.php:59
+#: template-parts/home/paths.php:79
 #, php-format
 msgid "Path · %s"
 msgstr ""
 
-#: template-parts/home/paths.php:78
+#: template-parts/home/paths.php:98
 msgid "Path from"
 msgstr ""
 
-#: template-parts/home/paths.php:88
+#: template-parts/home/paths.php:109
 msgid "Included · verified certificate"
 msgstr ""
 
-#: template-parts/home/shop.php:33
-msgid "Visit the shop"
-msgstr ""
-
 #. translators: %d: discount percent
-#: template-parts/home/shop.php:40 woocommerce/content-product.php:23
+#: template-parts/home/shop.php:57 woocommerce/content-product.php:23
 msgid "Sale"
 msgstr ""
 
-#: template-parts/home/why.php:43
-msgid "Real projects, real feedback"
+#: template-parts/home/why.php:94
+msgid "Sample question"
 msgstr ""
 
-#: template-parts/home/why.php:43
-msgid "Every course ends with something you make, reviewed by your instructor."
-msgstr ""
-
-#: template-parts/home/why.php:46
-msgid "Taught by working professionals"
-msgstr ""
-
-#: template-parts/home/why.php:46
-msgid "Instructors who still practise what they teach, every week."
-msgstr ""
-
-#: template-parts/home/why.php:47
-msgid "Exams that mean something"
-msgstr ""
-
-#: template-parts/home/why.php:47
-msgid "Timed exams and certificates anyone can verify online."
-msgstr ""
-
-#: template-parts/home/why.php:53
-msgid "Real exams, not quizzes"
-msgstr ""
-
-#: template-parts/home/why.php:53
-msgid ""
-"Timed exams with question banks, many question types, negative marking and "
-"instant results."
-msgstr ""
-
-#. translators: 1: question 2: total
-#: template-parts/home/why.php:55
-#, php-format
-msgid "Question %1$d of %2$d"
-msgstr ""
-
-#. translators: 1: question 2: total
-#: template-parts/home/why.php:56
+#: template-parts/home/why.php:95
 msgid "The answer you are sure about"
 msgstr ""
 
-#: template-parts/home/why.php:57
+#: template-parts/home/why.php:96
 msgid "The answer that looks right"
 msgstr ""
 
-#: template-parts/home/why.php:58
+#: template-parts/home/why.php:97
 msgid "The answer that is close"
 msgstr ""
 
-#: template-parts/home/why.php:61
-msgid "Every certificate has an ID anyone can check online."
+#: template-parts/page/contact.php:39
+msgid "The fastest way to reach an advisor."
 msgstr ""
 
-#: template-parts/home/why.php:62
-msgid "Live classes"
+#: template-parts/page/contact.php:39
+msgid "Chat now"
 msgstr ""
 
-#: template-parts/home/why.php:62
-msgid "Scheduled sessions with reminders before they start."
+#: template-parts/page/contact.php:42
+msgid "Call during opening hours."
 msgstr ""
 
-#: template-parts/home/why.php:63
-msgid "Protected content"
+#: template-parts/page/contact.php:42
+msgid "Call"
 msgstr ""
 
-#: template-parts/home/why.php:63
-msgid "Videos and files carry each student’s mark."
+#: template-parts/page/contact.php:45
+msgid "For invoices and longer questions."
 msgstr ""
 
-#: template-parts/home/why.php:64
-msgid "Learn on your phone"
+#: template-parts/page/contact.php:45
+msgid "Write"
 msgstr ""
 
-#: template-parts/home/why.php:64
-msgid "Pick up where you stopped, on any device."
+#: template-parts/page/contact.php:88
+msgid "Visit us"
 msgstr ""
+
+#: template-parts/page/contact.php:91
+msgid "Get directions"
+msgstr ""
+
+#: template-parts/page/contact.php:97
+msgid "Opening hours"
+msgstr ""
+
+#: template-parts/page/faq.php:29
+msgid "Topics"
+msgstr ""
+
+#: template-parts/page/faq.php:31 template-parts/page/faq.php:39
+msgid "General"
+msgstr ""
+
+#. translators: %d: questions
+#: template-parts/page/faq.php:40
+#, php-format
+msgid "%d question"
+msgid_plural "%d questions"
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: %d: courses
 #: template-parts/quick-links.php:13

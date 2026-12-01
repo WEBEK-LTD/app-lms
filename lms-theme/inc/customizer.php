@@ -42,6 +42,34 @@ function yalla_theme_sanitize_color( $v ) {
 }
 
 /**
+ * Sanitizes a positive decimal number that may be empty (exchange rate).
+ *
+ * @param mixed $v Value.
+ * @return string
+ */
+function yalla_theme_sanitize_decimal( $v ) {
+	$v = str_replace( ',', '.', trim( (string) $v ) );
+	return is_numeric( $v ) && (float) $v > 0 ? (string) (float) $v : '';
+}
+
+/**
+ * Social networks the footer can link to: key => name.
+ *
+ * @return array<string,string>
+ */
+function yalla_theme_social_networks() {
+	return array(
+		'facebook'  => 'Facebook',
+		'instagram' => 'Instagram',
+		'youtube'   => 'YouTube',
+		'tiktok'    => 'TikTok',
+		'x'         => 'X',
+		'linkedin'  => 'LinkedIn',
+		'telegram'  => 'Telegram',
+	);
+}
+
+/**
  * Registers Customizer settings.
  *
  * @param WP_Customize_Manager $wp Manager.
@@ -69,6 +97,9 @@ function yalla_theme_customize( $wp ) {
 			$sanitize = 'absint';
 		} elseif ( 'color' === $type ) {
 			$sanitize = 'yalla_theme_sanitize_color';
+		} elseif ( 'decimal' === $type ) {
+			$sanitize = 'yalla_theme_sanitize_decimal';
+			$type     = 'text';
 		}
 		$wp->add_setting(
 			'yalla_' . $id,
@@ -102,7 +133,7 @@ function yalla_theme_customize( $wp ) {
 		array(
 			'title'       => __( 'Style and colours', 'yalla' ),
 			'panel'       => 'yalla',
-			'description' => __( 'Empty fields follow the Yalla LMS design settings (brand colour, light or dark, fonts, corners), then the style’s own defaults.', 'yalla' ),
+			'description' => __( 'Empty fields follow the Yalla LMS design settings (brand colour, light or dark, fonts), then the style’s own defaults.', 'yalla' ),
 		)
 	);
 	$add(
@@ -163,6 +194,7 @@ function yalla_theme_customize( $wp ) {
 	);
 	$add( 'google_fonts', 'style', __( 'Load fonts from Google Fonts', 'yalla' ), 'checkbox', true, array( 'description' => __( 'Off uses the visitor’s system fonts.', 'yalla' ) ) );
 	$add( 'sticky', 'style', __( 'Sticky header', 'yalla' ), 'checkbox', true );
+	$add( 'lang_switch', 'style', __( 'Language switcher in the header', 'yalla' ), 'checkbox', true, array( 'description' => __( 'Shown when WPML or Polylang is active.', 'yalla' ) ) );
 	$add( 'crumbs', 'style', __( 'Show breadcrumbs', 'yalla' ), 'checkbox', true );
 	$add( 'logo_text', 'style', __( 'Show the site name next to the logo image', 'yalla' ), 'checkbox', false );
 	$add( 'paths', 'style', __( 'Enable learning paths', 'yalla' ), 'checkbox', true );
@@ -189,6 +221,7 @@ function yalla_theme_customize( $wp ) {
 			),
 		)
 	);
+	$add( 'why_image', 'home', __( '“Why us” image (Academy)', 'yalla' ), 'media', 0, array( 'description' => __( 'Empty uses a popular course’s image.', 'yalla' ) ) );
 	$i = 0;
 	foreach ( yalla_theme_home_registry() as $key => $label ) {
 		++$i;
@@ -245,14 +278,30 @@ function yalla_theme_customize( $wp ) {
 			'description' => __( 'Wrap the second half of a heading in {braces} for the softer colour.', 'yalla' ),
 		)
 	);
+	$sections = yalla_theme_home_registry();
+	$parts    = array(
+		'eyebrow' => __( 'small heading', 'yalla' ),
+		'title'   => __( 'headline', 'yalla' ),
+		'lead'    => __( 'intro', 'yalla' ),
+	);
 	foreach ( $d as $key => $value ) {
 		if ( 0 === strpos( $key, 'hero_' ) || 0 === strpos( $key, 'cta_' ) || 'footer_about' === $key ) {
 			continue;
 		}
-		$label = ucfirst( str_replace( '_', ' ', $key ) );
-		$type  = false === strpos( $key, 'lead' ) ? 'text' : 'textarea';
-		$add( $key, 'copy', $label, $type, $value );
+		$at      = strrpos( $key, '_' );
+		$section = substr( $key, 0, $at );
+		$part    = substr( $key, $at + 1 );
+		$label   = sprintf(
+			/* translators: 1: front page section, 2: which text (headline, intro ...) */
+			__( '%1$s: %2$s', 'yalla' ),
+			isset( $sections[ $section ] ) ? $sections[ $section ] : $section,
+			isset( $parts[ $part ] ) ? $parts[ $part ] : $part
+		);
+		$add( $key, 'copy', $label, 'lead' === $part ? 'textarea' : 'text', $value );
 	}
+	$add( 'courses_lead', 'copy', __( 'Course catalogue: intro', 'yalla' ), 'textarea', __( 'Self-paced lessons, live classes and exams with certificates you can verify.', 'yalla' ) );
+	$add( 'about_title', 'copy', __( 'About page: headline (empty: the page title)', 'yalla' ), 'text', '' );
+	$add( 'contact_title', 'copy', __( 'Contact page: headline', 'yalla' ), 'text', __( 'We’re here to {help.}', 'yalla' ) );
 	$add( 'faq_page', 'copy', __( 'Home questions come from this page (Details blocks)', 'yalla' ), 'dropdown-pages', 0 );
 
 	/* Footer */
@@ -274,6 +323,25 @@ function yalla_theme_customize( $wp ) {
 	$add( 'newsletter_shortcode', 'footer', __( 'Newsletter form shortcode (from your email plugin)', 'yalla' ), 'text', '' );
 	$add( 'newsletter_action', 'footer', __( 'Or: newsletter form address (receives “email”)', 'yalla' ), 'url', '' );
 	$add( 'copyright', 'footer', __( 'Copyright line (empty: © year and site name)', 'yalla' ), 'text', '' );
+	$add( 'footer_contact', 'footer', __( 'Show WhatsApp, phone and email in the footer', 'yalla' ), 'checkbox', true, array( 'description' => __( 'From Contact details.', 'yalla' ) ) );
+	foreach ( yalla_theme_social_networks() as $net => $name ) {
+		/* translators: %s: social network */
+		$add( 'social_' . $net, 'footer', sprintf( __( '%s link', 'yalla' ), $name ), 'url', '' );
+	}
+
+	/* Shop and prices */
+	$wp->add_section(
+		'yalla_shop',
+		array(
+			'title' => __( 'Shop and prices', 'yalla' ),
+			'panel' => 'yalla',
+		)
+	);
+	if ( class_exists( 'WooCommerce' ) ) {
+		$add( 'woo', 'shop', __( 'Use the Yalla look for the shop, product, cart, checkout and My Account pages', 'yalla' ), 'checkbox', true, array( 'description' => __( 'Off uses WooCommerce’s own templates. Checkout fields and payment methods are set in WooCommerce › Settings.', 'yalla' ) ) );
+	}
+	$add( 'second_currency', 'shop', __( 'Second currency shown beside prices', 'yalla' ), 'text', '', array( 'description' => __( 'Its symbol, for example US$. Empty: off.', 'yalla' ) ) );
+	$add( 'second_rate', 'shop', __( 'Exchange rate', 'yalla' ), 'decimal', '', array( 'description' => __( 'How much of your store currency makes 1 of the second currency.', 'yalla' ) ) );
 
 	/* Contact */
 	$wp->add_section(
@@ -290,6 +358,6 @@ function yalla_theme_customize( $wp ) {
 	$add( 'address', 'contact', __( 'Address', 'yalla' ), 'textarea', '' );
 	$add( 'map_url', 'contact', __( 'Directions link (maps)', 'yalla' ), 'url', '' );
 	$add( 'hours', 'contact', __( 'Opening hours, one per line as “Days: hours”', 'yalla' ), 'textarea', '' );
-	$add( 'contact_form', 'contact', __( 'Contact form shortcode (empty: the page content)', 'yalla' ), 'text', '' );
+	$add( 'contact_form', 'contact', __( 'Contact form shortcode (empty: the theme’s form, sent to the email above)', 'yalla' ), 'text', '' );
 }
 add_action( 'customize_register', 'yalla_theme_customize' );
