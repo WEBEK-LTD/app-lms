@@ -24,7 +24,7 @@ $yalla_cov = (int) get_user_meta( $yalla_uid, 'yalla_cover', true );
 		<?php echo yalla_theme_person_photo( $yalla_uid, 'yl-insthead-img' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 		<div class="yl-grow">
 			<p class="yl-row"><span class="yl-tag is-brand"><?php esc_html_e( 'Instructor', 'yalla' ); ?></span><span class="yl-on-mut yl-sm"><?php yalla_theme_e_icon( 'verified', 15 ); ?><?php esc_html_e( 'Verified instructor', 'yalla' ); ?></span></p>
-			<h1 class="yl-h1"><?php echo esc_html( $yalla_u->display_name ); ?></h1>
+			<h1 class="yl-h1"<?php yalla_theme_e_lang_attr( $yalla_u->display_name ); ?>><?php echo esc_html( $yalla_u->display_name ); ?></h1>
 			<p class="yl-lead"><?php echo esc_html( yalla_theme_instructor_role( $yalla_uid ) ); ?></p>
 		</div>
 		<button class="yl-btn is-ghost is-sm" type="button" data-yl-copy="<?php echo esc_url( get_author_posts_url( $yalla_uid ) ); ?>"><?php yalla_theme_e_icon( 'share', 16 ); ?><?php esc_html_e( 'Share', 'yalla' ); ?></button>

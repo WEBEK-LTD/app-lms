@@ -115,7 +115,8 @@ function yalla_theme_fonts() {
 function yalla_theme_corners() {
 	$c = (string) get_theme_mod( 'yalla_corners', '' );
 	if ( '' === $c ) {
-		$c = 'Soft';
+		// "Follow Yalla LMS": Settings › Design › Corner Style (the plugin keeps the two in sync).
+		$c = (string) yalla_theme_lms_setting( 'design.corner_style', 'Soft' );
 	}
 	$map = array(
 		'Sharp' => 0.35,

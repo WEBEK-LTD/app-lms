@@ -14,10 +14,10 @@ $yalla_au  = (int) get_post_field( 'post_author', $yalla_id );
 <div class="yl-wrap yl-phead yl-posthead">
 	<?php yalla_theme_crumbs( $args['crumbs'] ); ?>
 	<div class="yl-posthead-c">
-		<p><span class="yl-chip is-panel"><?php echo esc_html( implode( ' · ', array_filter( array( $yalla_cat ? $yalla_cat[0]->name : '', sprintf( /* translators: %d: minutes */ __( '%d min read', 'yalla' ), yalla_theme_reading_time( $yalla_id ) ) ) ) ) ); ?></span></p>
-		<h1 class="yl-h1"><?php echo esc_html( get_the_title( $yalla_id ) ); ?></h1>
+		<p><span class="yl-chip is-panel"><?php echo wp_kses( yalla_theme_bidi_join( array_filter( array( $yalla_cat ? $yalla_cat[0]->name : '', sprintf( /* translators: %d: minutes */ __( '%d min read', 'yalla' ), yalla_theme_reading_time( $yalla_id ) ) ) ) ), array( 'bdi' => array() ) ); ?></span></p>
+		<h1 class="yl-h1"<?php yalla_theme_e_lang_attr( get_the_title( $yalla_id ) ); ?>><?php echo esc_html( get_the_title( $yalla_id ) ); ?></h1>
 		<?php if ( has_excerpt( $yalla_id ) ) : ?>
-		<p class="yl-lead"><?php echo esc_html( get_the_excerpt( $yalla_id ) ); ?></p>
+		<p class="yl-lead"<?php yalla_theme_e_lang_attr( get_the_excerpt( $yalla_id ) ); ?>><?php echo esc_html( get_the_excerpt( $yalla_id ) ); ?></p>
 		<?php endif; ?>
 		<p class="yl-byline">
 			<span class="yl-av sm" aria-hidden="true"><?php echo esc_html( yalla_theme_initials( get_the_author_meta( 'display_name', $yalla_au ) ) ); ?></span>

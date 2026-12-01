@@ -20,12 +20,12 @@ const YALLA_THEME_LIBRARY_OPTION = 'yalla_theme_elementor_library';
 const YALLA_THEME_ELEMENTOR_PAGES = array( 'home', 'about', 'contact', 'faq' );
 
 /**
- * Is Elementor running?
+ * Is Elementor running, with its Yalla integration ticked in Page builders?
  *
  * @return bool
  */
 function yalla_theme_elementor_active() {
-	return did_action( 'elementor/loaded' ) && class_exists( '\Elementor\Plugin' );
+	return did_action( 'elementor/loaded' ) && class_exists( '\Elementor\Plugin' ) && ( ! function_exists( 'yalla_theme_builder_on' ) || yalla_theme_builder_on( 'elementor' ) );
 }
 
 /**

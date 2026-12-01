@@ -27,8 +27,8 @@ $yalla_chip  = $yalla_v( 'chip' );
 			<?php if ( $yalla_chip ) : ?>
 			<p class="yl-chip is-panel yl-hero-chip"><?php echo $yalla_tag ? '<b>' . esc_html( $yalla_tag ) . '</b>' : ''; ?><span><?php echo esc_html( $yalla_chip ); ?></span></p>
 			<?php endif; ?>
-			<h1 class="yl-h1 yl-hero-title"><?php echo yalla_theme_accent( $yalla_v( 'title' ), 'yl-hi' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by yalla_theme_accent(). ?></h1>
-			<p class="yl-lead"><?php echo esc_html( $yalla_v( 'lead' ) ); ?></p>
+			<h1 class="yl-h1 yl-hero-title" dir="auto"><?php echo yalla_theme_accent( $yalla_v( 'title' ), 'yl-hi' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by yalla_theme_accent(). ?></h1>
+			<p class="yl-lead" dir="auto"><?php echo esc_html( $yalla_v( 'lead' ) ); ?></p>
 			<div class="yl-row yl-hero-btns">
 				<?php
 				if ( $yalla_b1 && $yalla_v( 'btn1' ) ) {
@@ -63,7 +63,7 @@ $yalla_chip  = $yalla_v( 'chip' );
 					)
 				) . '</div>';
 			} else {
-				echo '<div class="yl-media yl-tone t1" aria-hidden="true"></div>';
+				echo yalla_theme_tone_art( 't1' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
 			}
 			?>
 			<div class="yl-float yl-float-a"><span class="yl-float-i"><?php yalla_theme_e_icon( 'monitor-play', 17 ); ?></span><div><b><?php esc_html_e( 'Online courses', 'yalla' ); ?></b><span><?php esc_html_e( 'Learn at your own pace', 'yalla' ); ?></span></div></div>

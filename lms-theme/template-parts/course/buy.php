@@ -80,7 +80,7 @@ $yalla_noir = 'noir' === yalla_theme_style();
 					$yalla_c['regular'] ? sprintf( /* translators: %d: percent */ __( 'Save %d%%', 'yalla' ), (int) round( 100 - $yalla_c['price'] * 100 / $yalla_c['regular'] ) ) : '',
 				)
 			);
-			echo esc_html( implode( ' · ', $yalla_bits ) );
+			echo wp_kses( yalla_theme_bidi_join( $yalla_bits ), array( 'bdi' => array() ) );
 			?>
 		</p>
 		<?php endif; ?>
@@ -121,7 +121,7 @@ $yalla_noir = 'noir' === yalla_theme_style();
 		$yalla_summary = ! method_exists( Course::class, 'show_summary' ) || Course::show_summary();
 		if ( $yalla_c['lessons'] && $yalla_summary ) :
 			?>
-		<li><span class="yl-ib"><?php yalla_theme_e_icon( 'monitor-play', 16 ); ?></span><?php echo esc_html( implode( ' · ', array_filter( array( sprintf( /* translators: %d: lessons */ _n( '%d lesson', '%d lessons', $yalla_c['lessons'], 'yalla' ), $yalla_c['lessons'] ), $yalla_c['runtime'] ? yalla_theme_runtime( $yalla_c['runtime'] ) : '' ) ) ) ); ?></li>
+		<li><span class="yl-ib"><?php yalla_theme_e_icon( 'monitor-play', 16 ); ?></span><?php echo wp_kses( yalla_theme_bidi_join( array_filter( array( sprintf( /* translators: %d: lessons */ _n( '%d lesson', '%d lessons', $yalla_c['lessons'], 'yalla' ), $yalla_c['lessons'] ), $yalla_c['runtime'] ? yalla_theme_runtime( $yalla_c['runtime'] ) : '' ) ) ), array( 'bdi' => array() ) ); ?></li>
 		<?php endif; ?>
 		<?php if ( $yalla_c['exams'] && $yalla_summary ) : ?>
 		<li><span class="yl-ib"><?php yalla_theme_e_icon( 'exam', 16 ); ?></span><?php echo esc_html( sprintf( /* translators: %d: exams */ _n( '%d exam', '%d exams', $yalla_c['exams'], 'yalla' ), $yalla_c['exams'] ) ); ?></li>

@@ -162,6 +162,36 @@
       sync();
     });
   }
+  /* Header: when the menu and the buttons don't fit on one line (a long menu,
+   * longer Arabic or Turkish labels), use the compact header with the menu
+   * button, as on narrower screens. */
+  var hdr = doc.querySelector('[data-yl-header]');
+  function headerOver() {
+    var h = hdr.getBoundingClientRect(), over = hdr.scrollWidth > hdr.clientWidth + 1;
+    var name = hdr.querySelector('.yl-brand-txt b');
+    if (name && name.scrollWidth > name.clientWidth + 1) over = true; // the site name is cut short
+    Array.prototype.forEach.call(hdr.children, function (k) {
+      var r = k.getBoundingClientRect();
+      if (r.width && (r.left < h.left - 1 || r.right > h.right + 1)) over = true;
+    });
+    return over;
+  }
+  function fitHeader() {
+    if (!hdr) return;
+    root.classList.remove('yl-hdr-snug', 'yl-hdr-tight', 'yl-hdr-min');
+    if (!headerOver()) return;
+    root.classList.add('yl-hdr-snug');
+    if (!headerOver()) return;
+    root.classList.add('yl-hdr-tight');
+    // Phones with the account and bell buttons: the search moves to the menu (it is in the drawer too).
+    if (headerOver()) root.classList.add('yl-hdr-min');
+  }
+  if (hdr) {
+    fitHeader();
+    window.addEventListener('resize', fitHeader);
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fitHeader);
+  }
+
   initParts(doc);
   window.yallaThemeInit = function (el) { initParts(el && el.querySelectorAll ? el : doc); };
 

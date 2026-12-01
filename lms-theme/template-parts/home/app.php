@@ -26,7 +26,7 @@ if ( ! $yalla_ios && ! $yalla_android ) {
 <section class="yl-sec yl-wrap yl-home-app">
 	<div class="yl-banner yl-panel-card">
 		<div>
-			<h2 class="yl-h2"><?php echo yalla_theme_accent( $yalla_a['title'], 'yl-hi' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by yalla_theme_accent(). ?></h2>
+			<h2 class="yl-h2"<?php yalla_theme_e_lang_attr( $yalla_a['title'] ); ?>><?php echo yalla_theme_accent( $yalla_a['title'], 'yl-hi' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by yalla_theme_accent(). ?></h2>
 			<?php if ( $yalla_a['lead'] ) : ?>
 			<p class="yl-on-mut"><?php echo esc_html( $yalla_a['lead'] ); ?></p>
 			<?php endif; ?>

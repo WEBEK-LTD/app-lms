@@ -30,7 +30,7 @@ if ( $yalla_a['wrap'] ) {
 		<?php if ( $yalla_a['eyebrow'] ) : ?>
 		<p class="yl-eb<?php echo $yalla_soft ? '' : ' is-hi'; ?>"><?php echo esc_html( $yalla_a['eyebrow'] ); ?></p>
 		<?php endif; ?>
-		<h2 class="yl-h2"><?php echo yalla_theme_accent( $yalla_a['title'], $yalla_soft ? 'yl-g' : 'yl-hi' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by yalla_theme_accent(). ?></h2>
+		<h2 class="yl-h2"<?php yalla_theme_e_lang_attr( $yalla_a['title'] ); ?>><?php echo yalla_theme_accent( $yalla_a['title'], $yalla_soft ? 'yl-g' : 'yl-hi' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by yalla_theme_accent(). ?></h2>
 		<?php if ( $yalla_a['text'] ) : ?>
 		<p class="<?php echo $yalla_soft ? 'yl-mut' : 'yl-on-mut'; ?>"><?php echo esc_html( $yalla_a['text'] ); ?></p>
 		<?php endif; ?>

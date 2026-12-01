@@ -81,7 +81,7 @@ if ( $yalla_noir ) {
 		<?php foreach ( array_slice( $yalla_cats, 0, 6 ) as $yalla_cat ) : ?>
 		<a class="yl-catcard yl-tile<?php echo $yalla_term && (int) $yalla_term->term_id === (int) $yalla_cat->term_id ? ' on' : ''; ?>" href="<?php echo esc_url( get_term_link( $yalla_cat ) ); ?>">
 			<?php
-			$yalla_img = (int) get_term_meta( $yalla_cat->term_id, 'thumbnail_id', true );
+			$yalla_img = yalla_theme_term_image( (int) $yalla_cat->term_id );
 			if ( $yalla_img ) {
 				echo '<span class="yl-media">' . wp_get_attachment_image( $yalla_img, 'yalla-card', false, array( 'alt' => '' ) ) . '</span>';
 			} else {
@@ -146,6 +146,7 @@ if ( $yalla_noir ) {
 			<?php if ( have_posts() ) : ?>
 			<div class="yl-grid g<?php echo (int) min( 4, max( 1, (int) yalla_theme_lms_setting( 'design.column_per_row', 3 ) ) ); ?> yl-cgrid-list">
 				<?php
+				yalla_theme_prime_courses( wp_list_pluck( $GLOBALS['wp_query']->posts, 'ID' ) );
 				while ( have_posts() ) {
 					the_post();
 					get_template_part( 'template-parts/cards/course', null, array( 'id' => get_the_ID() ) );

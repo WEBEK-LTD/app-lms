@@ -75,6 +75,8 @@ function yalla_theme_social_networks() {
  * @param WP_Customize_Manager $wp Manager.
  */
 function yalla_theme_customize( $wp ) {
+	require_once YALLA_THEME_DIR . 'inc/class-yalla-theme-checks-control.php';
+	$synced = __( 'Also in Yalla LMS › Settings › Theme & Store.', 'yalla' );
 	$wp->add_panel(
 		'yalla',
 		array(
@@ -100,6 +102,8 @@ function yalla_theme_customize( $wp ) {
 		} elseif ( 'decimal' === $type ) {
 			$sanitize = 'yalla_theme_sanitize_decimal';
 			$type     = 'text';
+		} elseif ( 'checks' === $type ) {
+			$sanitize = 'yalla_theme_sanitize_list';
 		}
 		$wp->add_setting(
 			'yalla_' . $id,
@@ -118,6 +122,8 @@ function yalla_theme_customize( $wp ) {
 		);
 		if ( 'color' === $type ) {
 			$wp->add_control( new WP_Customize_Color_Control( $wp, 'yalla_' . $id, $args ) );
+		} elseif ( 'checks' === $type ) {
+			$wp->add_control( new Yalla_Theme_Checks_Control( $wp, 'yalla_' . $id, $args ) );
 		} elseif ( 'media' === $type ) {
 			$args['mime_type'] = 'image';
 			$wp->add_control( new WP_Customize_Media_Control( $wp, 'yalla_' . $id, $args ) );
@@ -133,7 +139,7 @@ function yalla_theme_customize( $wp ) {
 		array(
 			'title'       => __( 'Style and colours', 'yalla' ),
 			'panel'       => 'yalla',
-			'description' => __( 'Empty fields follow the Yalla LMS design settings (brand colour, light or dark, fonts), then the style’s own defaults.', 'yalla' ),
+			'description' => __( 'Empty fields follow the Yalla LMS design settings (brand colour, light or dark, fonts, corners), then the style’s own defaults.', 'yalla' ),
 		)
 	);
 	$add(
@@ -193,8 +199,23 @@ function yalla_theme_customize( $wp ) {
 		)
 	);
 	$add( 'google_fonts', 'style', __( 'Load fonts from Google Fonts', 'yalla' ), 'checkbox', true, array( 'description' => __( 'Off uses the visitor’s system fonts.', 'yalla' ) ) );
-	$add( 'sticky', 'style', __( 'Sticky header', 'yalla' ), 'checkbox', true );
-	$add( 'lang_switch', 'style', __( 'Language switcher in the header', 'yalla' ), 'checkbox', true, array( 'description' => __( 'Shown when WPML or Polylang is active.', 'yalla' ) ) );
+	$add(
+		'header',
+		'style',
+		__( 'Header style', 'yalla' ),
+		'radio',
+		'floating',
+		array(
+			'description' => $synced,
+			'choices'     => array(
+				'floating' => __( 'Floating: an inset bar with rounded corners', 'yalla' ),
+				'solid'    => __( 'Solid: a full-width bar', 'yalla' ),
+				'overlay'  => __( 'Over the hero: on the front page hero, solid once the page scrolls', 'yalla' ),
+			),
+		)
+	);
+	$add( 'sticky', 'style', __( 'Sticky header', 'yalla' ), 'checkbox', true, array( 'description' => $synced ) );
+	$add( 'lang_switch', 'style', __( 'Language switcher in the header', 'yalla' ), 'checkbox', true, array( 'description' => __( 'Shown with two or more site languages (Languages below), or with WPML, Polylang or TranslatePress.', 'yalla' ) . ' ' . $synced ) );
 	$add( 'crumbs', 'style', __( 'Show breadcrumbs', 'yalla' ), 'checkbox', true );
 	$add( 'logo_text', 'style', __( 'Show the site name next to the logo image', 'yalla' ), 'checkbox', false );
 	$add( 'paths', 'style', __( 'Enable learning paths', 'yalla' ), 'checkbox', true );
@@ -205,7 +226,7 @@ function yalla_theme_customize( $wp ) {
 		array(
 			'title'       => __( 'Front page sections', 'yalla' ),
 			'panel'       => 'yalla',
-			'description' => __( 'Turn sections on or off and set their order (lower numbers first). Sections without content (no paths, products or posts yet) hide themselves.', 'yalla' ),
+			'description' => __( 'Turn sections on or off and set their order (lower numbers first). Sections without content (no paths, products or posts yet) hide themselves.', 'yalla' ) . ' ' . __( 'Yalla LMS › Settings › Theme & Store has the same list to drag into order.', 'yalla' ),
 		)
 	);
 	$add(
@@ -338,10 +359,102 @@ function yalla_theme_customize( $wp ) {
 		)
 	);
 	if ( class_exists( 'WooCommerce' ) ) {
-		$add( 'woo', 'shop', __( 'Use the Yalla look for the shop, product, cart, checkout and My Account pages', 'yalla' ), 'checkbox', true, array( 'description' => __( 'Off uses WooCommerce’s own templates. Checkout fields and payment methods are set in WooCommerce › Settings.', 'yalla' ) ) );
+		$add( 'woo', 'shop', __( 'Use the Yalla look for the shop, product, cart, checkout and My Account pages', 'yalla' ), 'checkbox', true, array( 'description' => __( 'Off uses WooCommerce’s own templates.', 'yalla' ) . ' ' . $synced ) );
+		$add( 'one_cart', 'shop', __( 'Courses and products in one cart', 'yalla' ), 'checkbox', true, array( 'description' => __( 'Off: a course and a physical product are checked out separately; the shopper chooses which comes first and the rest waits in the cart.', 'yalla' ) ) );
+		$add( 'offers', 'shop', __( '“Better together” offers', 'yalla' ), 'checkbox', true, array( 'description' => __( 'Items bought together, with a discount you set on each product (Product data › Better together).', 'yalla' ) ) );
+		$add(
+			'minicart',
+			'shop',
+			__( 'Mini cart', 'yalla' ),
+			'select',
+			'drawer',
+			array(
+				'choices' => array(
+					'drawer'   => __( 'Side drawer', 'yalla' ),
+					'dropdown' => __( 'Dropdown', 'yalla' ),
+					'page'     => __( 'Cart page only', 'yalla' ),
+				),
+			)
+		);
+		$add(
+			'checkout_fields',
+			'shop',
+			__( 'Checkout fields', 'yalla' ),
+			'checks',
+			'name,email,phone,country,address,city',
+			array(
+				'description' => __( 'Billing fields asked for, on the classic and the block checkout. Carts with physical products always ask for the name and the full address. Phone and Company are WooCommerce’s own settings and change there too.', 'yalla' ),
+				'choices'     => array(
+					'name'     => __( 'Name', 'yalla' ),
+					'email'    => __( 'Email', 'yalla' ),
+					'phone'    => __( 'Phone', 'yalla' ),
+					'country'  => __( 'Country', 'yalla' ),
+					'address'  => __( 'Address', 'yalla' ),
+					'city'     => __( 'City', 'yalla' ),
+					'postcode' => __( 'Postcode', 'yalla' ),
+					'company'  => __( 'Company', 'yalla' ),
+				),
+			)
+		);
+		$add( 'cod_physical', 'shop', __( 'Cash on delivery for physical products', 'yalla' ), 'checkbox', true, array( 'description' => __( 'Cash on delivery shows only for carts with physical products. Off: WooCommerce’s own Cash on delivery settings decide.', 'yalla' ) ) );
 	}
+	$add( 'second_on', 'shop', __( 'Show a second currency beside prices', 'yalla' ), 'checkbox', yalla_theme_second_on(), array( 'description' => $synced ) );
 	$add( 'second_currency', 'shop', __( 'Second currency shown beside prices', 'yalla' ), 'text', '', array( 'description' => __( 'Its symbol, for example US$. Empty: off.', 'yalla' ) ) );
 	$add( 'second_rate', 'shop', __( 'Exchange rate', 'yalla' ), 'decimal', '', array( 'description' => __( 'How much of your store currency makes 1 of the second currency.', 'yalla' ) ) );
+
+	/* Languages */
+	$wp->add_section(
+		'yalla_lang',
+		array(
+			'title'       => __( 'Languages', 'yalla' ),
+			'panel'       => 'yalla',
+			'description' => __( 'With two or more languages, visitors switch the site’s language from the header; WPML, Polylang and TranslatePress take over when one of them is active.', 'yalla' ) . ' ' . $synced,
+		)
+	);
+	$langs = array();
+	foreach ( yalla_theme_language_table() as $key => $l ) {
+		$langs[ $key ] = $l[1];
+	}
+	$add( 'languages', 'lang', __( 'Site languages', 'yalla' ), 'checks', 'en,ar', array( 'choices' => $langs ) );
+	$add( 'rtl', 'lang', __( 'Arabic uses the right-to-left layout', 'yalla' ), 'checkbox', true );
+	$add(
+		'translation',
+		'lang',
+		__( 'Translation plugins', 'yalla' ),
+		'checks',
+		'wpml,polylang',
+		array(
+			'description' => __( 'Works with these plugins when they are active: their language switcher in the header, the texts above in their string translations, and a menu per language.', 'yalla' ),
+			'choices'     => array(
+				'wpml'           => 'WPML',
+				'polylang'       => 'Polylang',
+				'translatepress' => 'TranslatePress',
+			),
+		)
+	);
+
+	/* Page builders */
+	$wp->add_section(
+		'yalla_builders',
+		array(
+			'title' => __( 'Page builders', 'yalla' ),
+			'panel' => 'yalla',
+		)
+	);
+	$add(
+		'builders',
+		'builders',
+		__( 'Page builders', 'yalla' ),
+		'checks',
+		'gutenberg,elementor',
+		array(
+			'description' => __( 'Block editor: the Yalla block patterns and the full-width template. Elementor: the Yalla widgets, ready-made Elementor pages and the Yalla sections in its library. Unticked integrations are off.', 'yalla' ) . ' ' . $synced,
+			'choices'     => array(
+				'gutenberg' => __( 'Block editor (Gutenberg)', 'yalla' ),
+				'elementor' => 'Elementor',
+			),
+		)
+	);
 
 	/* Contact */
 	$wp->add_section(
@@ -361,3 +474,12 @@ function yalla_theme_customize( $wp ) {
 	$add( 'contact_form', 'contact', __( 'Contact form shortcode (empty: the theme’s form, sent to the email above)', 'yalla' ), 'text', '' );
 }
 add_action( 'customize_register', 'yalla_theme_customize' );
+
+/**
+ * Keeps the hidden field of each checkbox list in step with its boxes.
+ */
+function yalla_theme_checks_control_script() {
+	$js = '(function(){document.addEventListener("change",function(e){var box=e.target.closest&&e.target.closest("[data-yalla-checks]");if(!box||e.target.type!=="checkbox")return;var v=[];box.querySelectorAll("input[type=checkbox]").forEach(function(c){if(c.checked)v.push(c.value);});var h=box.querySelector("input[type=hidden]");h.value=v.join(",");h.dispatchEvent(new Event("change",{bubbles:true}));});})();';
+	wp_print_inline_script_tag( $js );
+}
+add_action( 'customize_controls_print_footer_scripts', 'yalla_theme_checks_control_script' );
