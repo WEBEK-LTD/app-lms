@@ -462,7 +462,19 @@ final class Settings {
 	 * turned into what the current fields hold, so the choice the admin made stays.
 	 */
 	public function maybe_migrate() {
-		if ( 2 <= (int) get_option( 'yalla_lms_settings_migrated', 0 ) ) {
+		$done = (int) get_option( 'yalla_lms_settings_migrated', 0 );
+		if ( 3 <= $done ) {
+			return;
+		}
+		// 1.3.0 (owner's decision): instructors confirm every withdrawal with a code. Switched on once; an admin may turn it off later.
+		$codes = get_option( self::OPTION, array() );
+		if ( is_array( $codes ) && isset( $codes['login.also_ask_for_a_code_before'] ) && is_array( $codes['login.also_ask_for_a_code_before'] ) && ! in_array( 'Instructor withdrawals', $codes['login.also_ask_for_a_code_before'], true ) ) {
+			$codes['login.also_ask_for_a_code_before'][] = 'Instructor withdrawals';
+			update_option( self::OPTION, $codes );
+			$this->values = null;
+		}
+		if ( 2 === $done ) {
+			update_option( 'yalla_lms_settings_migrated', 3, true );
 			return;
 		}
 		$stored = get_option( self::OPTION, array() );
@@ -501,7 +513,7 @@ final class Settings {
 				$this->values = null;
 			}
 		}
-		update_option( 'yalla_lms_settings_migrated', 2, true );
+		update_option( 'yalla_lms_settings_migrated', 3, true );
 	}
 
 	public function field( $key ) {

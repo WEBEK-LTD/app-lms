@@ -52,7 +52,7 @@ final class Enrolments {
 			return \YallaLMS\Auth\Login_Page::guest_can_learn( $course_id );
 		}
 		// Settings › Course › Course Content Access: the course team and admins skip enrolment (off: they preview as students).
-		if ( user_can( $user_id, 'edit_post', $course_id ) && Staff_Preview::staff_open( $user_id ) ) {
+		if ( Staff_Preview::can_skip( $user_id, $course_id ) ) {
 			return true;
 		}
 		return self::is_enrolled( $user_id, $course_id );
@@ -325,7 +325,7 @@ final class Enrolments {
 	 * @return true|\WP_Error
 	 */
 	public static function unlocked( $user_id, $course_id, $type, $id ) {
-		if ( ! yalla_lms()->settings()->enabled( 'drip.enable_content_drip' ) || ( $user_id && user_can( $user_id, 'edit_post', $course_id ) && Staff_Preview::staff_open( $user_id ) ) ) {
+		if ( ! yalla_lms()->settings()->enabled( 'drip.enable_content_drip' ) || Staff_Preview::can_skip( $user_id, $course_id ) ) {
 			return true;
 		}
 		$drip = (string) Course::get( $course_id, 'drip' );

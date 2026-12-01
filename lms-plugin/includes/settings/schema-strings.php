@@ -80,7 +80,7 @@ function yalla_lms_schema_strings() {
 		__( 'Course Visibility', 'yalla-lms' ),
 		__( 'Visitors must sign in to see course pages.', 'yalla-lms' ),
 		__( 'Course Content Access', 'yalla-lms' ),
-		__( 'Admins and course instructors can open every lesson without enrolling. Off: they see courses as a student would (enrolment and drip rules apply), and admins get a link to open them anyway.', 'yalla-lms' ),
+		__( 'Administrators can open every lesson without enrolling; an instructor only the lessons of the courses they teach (as author or co-instructor), never another instructor’s. Off: they see courses as a student would (enrolment and drip rules apply), and administrators get a link to open them anyway.', 'yalla-lms' ),
 		__( 'Content Summary', 'yalla-lms' ),
 		__( 'Show a content summary on the course details page.', 'yalla-lms' ),
 		__( 'Auto Complete Course on All Lesson Completion', 'yalla-lms' ),

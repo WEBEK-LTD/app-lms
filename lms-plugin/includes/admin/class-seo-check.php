@@ -89,7 +89,8 @@ final class Seo_Check {
 			} elseif ( $len < $min ) {
 				$p[] = 'short_desc';
 			}
-			if ( empty( $r['image'] ) ) {
+			// Only courses need a featured image (course cards and link previews); lessons don't show one.
+			if ( empty( $r['image'] ) && ( ! isset( $r['type'] ) || 'course' === $r['type'] ) ) {
 				$p[] = 'no_image';
 			}
 			$k = function_exists( 'mb_strtolower' ) ? mb_strtolower( trim( $r['title'] ) ) : strtolower( trim( $r['title'] ) );

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla LMS 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yalla-lms\n"
-"POT-Creation-Date: 2026-12-01T05:46:45+00:00\n"
+"POT-Creation-Date: 2026-12-01T09:49:45+00:00\n"
 "PO-Revision-Date: 2026-12-01 05:48+0000\n"
 "Last-Translator: Yallapp\n"
 "Language-Team: Arabic\n"
@@ -239,23 +239,23 @@ msgstr "المحاولات المصحّحة"
 msgid "Passed"
 msgstr "ناجح"
 
-#: includes/admin/class-seo-check.php:124
+#: includes/admin/class-seo-check.php:125
 msgid "No description"
 msgstr "لا يوجد وصف"
 
-#: includes/admin/class-seo-check.php:125
+#: includes/admin/class-seo-check.php:126
 msgid "Description too short"
 msgstr "الوصف قصير جدًا"
 
-#: includes/admin/class-seo-check.php:126
+#: includes/admin/class-seo-check.php:127
 msgid "No featured image"
 msgstr "لا توجد صورة بارزة"
 
-#: includes/admin/class-seo-check.php:127
+#: includes/admin/class-seo-check.php:128
 msgid "Same title as another page"
 msgstr "العنوان نفسه مستخدم في صفحة أخرى"
 
-#: includes/admin/class-seo-check.php:128
+#: includes/admin/class-seo-check.php:129
 msgid "Hidden from search (noindex)"
 msgstr "مخفية عن محركات البحث (noindex)"
 
@@ -546,7 +546,7 @@ msgid "Announcement deleted."
 msgstr "تم حذف الإعلان."
 
 #: includes/admin/class-yalla-admin.php:546
-#: includes/courses/class-staff-preview.php:90
+#: includes/courses/class-staff-preview.php:118
 #: includes/demo/class-demo.php:1313
 #: includes/payments/class-marketplace.php:576
 #: includes/payments/class-marketplace.php:644
@@ -1054,7 +1054,7 @@ msgstr "الإصدار"
 #: templates/admin/exam-results.php:506 templates/admin/live.php:141
 #: templates/dashboard/earnings.php:149 templates/dashboard/earnings.php:173
 #: templates/dashboard/orders.php:24 assets/js/course-builder.js:664
-#: assets/js/exam-builder.js:946
+#: assets/js/exam-builder.js:950
 msgid "Date"
 msgstr "تاريخ"
 
@@ -1453,7 +1453,7 @@ msgstr "أرسلنا رمز الدخول إلى %s. أدخله لإكمال تس
 #: includes/auth/class-wp-login-guard.php:96
 #: templates/account/delete-public.php:75 templates/auth/card.php:74
 #: templates/dashboard/settings.php:101 templates/dashboard/settings.php:124
-#: templates/dashboard/settings.php:305 assets/js/exam-builder.js:941
+#: templates/dashboard/settings.php:305 assets/js/exam-builder.js:945
 msgid "Code"
 msgstr "الرمز"
 
@@ -2018,7 +2018,7 @@ msgstr "%1$s · حتى %2$d ميجابايت للملف · %3$d كحد أقصى"
 #: assets/js/course-builder.js:238 assets/js/course-builder.js:239
 #: assets/js/course-builder.js:246 assets/js/course-builder.js:410
 #: assets/js/course-builder.js:418 assets/js/exam-builder.js:832
-#: assets/js/exam-builder.js:944 assets/js/exam-builder.js:950
+#: assets/js/exam-builder.js:948 assets/js/exam-builder.js:954
 msgid "Remove"
 msgstr "إزالة"
 
@@ -2131,7 +2131,7 @@ msgstr "مصدر الفيديو هذا متوقف من الإعدادات › ا
 
 #: includes/courses/class-builder-rest.php:656
 #: includes/exams/class-exam-builder-rest.php:267 assets/js/exam-builder.js:676
-#: assets/js/exam-builder.js:1236 assets/js/exam-builder.js:1296
+#: assets/js/exam-builder.js:1241 assets/js/exam-builder.js:1301
 msgid "It couldn’t be copied."
 msgstr "تعذّر النسخ."
 
@@ -2183,7 +2183,7 @@ msgstr "شهادة إتمام"
 #: includes/exams/class-exam-admin.php:779
 #: includes/settings/schema-strings.php:476
 #: templates/admin/exam-results.php:168 templates/dashboard/exams.php:65
-#: assets/js/exam-builder.js:962
+#: assets/js/exam-builder.js:966
 msgid "Score"
 msgstr "الدرجة"
 
@@ -2975,7 +2975,7 @@ msgstr "الملف الشخصي للطالب"
 msgid "Show a public page with completed courses and certificates"
 msgstr "عرض صفحة عامة بالكورسات المكتملة والشهادات"
 
-#: includes/courses/class-staff-preview.php:114
+#: includes/courses/class-staff-preview.php:142
 msgid ""
 "You’re previewing this course as a student: enrolment and drip rules apply "
 "to you too (Settings › Course › Course Content Access is off)."
@@ -2983,15 +2983,15 @@ msgstr ""
 "أنت تعاين هذا الكورس كطالب: تنطبق عليك قواعد التسجيل والإتاحة التدريجية أيضًا "
 "(خيار الإعدادات › الكورس › الوصول إلى محتوى الكورس متوقف)."
 
-#: includes/courses/class-staff-preview.php:116
+#: includes/courses/class-staff-preview.php:144
 msgid "Open every lesson as admin"
 msgstr "افتح كل الدروس كمدير"
 
-#: includes/courses/class-staff-preview.php:120
+#: includes/courses/class-staff-preview.php:148
 msgid "You’re opening lessons as admin, without enrolling."
 msgstr "أنت تفتح الدروس كمدير، دون التسجيل في الكورس."
 
-#: includes/courses/class-staff-preview.php:120
+#: includes/courses/class-staff-preview.php:148
 msgid "Preview as a student again"
 msgstr "عاين كطالب مرة أخرى"
 
@@ -3066,7 +3066,7 @@ msgstr[5] "%d درس"
 #. translators: %d: number of exams
 #: includes/demo/class-demo.php:280 templates/admin/courses.php:174
 #: templates/dashboard/exams.php:55 assets/js/course-builder.js:281
-#: assets/js/exam-builder.js:1222
+#: assets/js/exam-builder.js:1227
 #, php-format
 msgid "%d exam"
 msgid_plural "%d exams"
@@ -3080,7 +3080,7 @@ msgstr[5] "%d امتحان"
 #. translators: %d: number
 #. translators: %d: count
 #: includes/demo/class-demo.php:283 assets/js/course-builder.js:310
-#: assets/js/course-builder.js:599 assets/js/exam-builder.js:1210
+#: assets/js/course-builder.js:599 assets/js/exam-builder.js:1215
 #, php-format
 msgid "%d question"
 msgid_plural "%d questions"
@@ -3490,7 +3490,7 @@ msgstr "رقم المحاولة"
 #: templates/admin/memberships.php:181 templates/admin/memberships.php:254
 #: templates/admin/withdrawals.php:104 templates/dashboard/earnings.php:149
 #: templates/dashboard/orders.php:24 assets/js/exam-builder.js:829
-#: assets/js/exam-builder.js:1175
+#: assets/js/exam-builder.js:1180
 msgid "Status"
 msgstr "الحالة"
 
@@ -3644,13 +3644,13 @@ msgstr "لا يمكنك إضافة امتحانات إلى ذلك الكورس."
 msgid "Untitled exam"
 msgstr "امتحان بدون عنوان"
 
-#: includes/exams/class-exam-builder-rest.php:437 assets/js/exam-builder.js:991
+#: includes/exams/class-exam-builder-rest.php:437 assets/js/exam-builder.js:995
 msgid "Give the exam a title."
 msgstr "أضف عنوانًا للامتحان."
 
 #: includes/exams/class-exam-builder-rest.php:497
 #: templates/admin/exam-results.php:355 assets/js/exam-builder.js:726
-#: assets/js/exam-builder.js:734 assets/js/exam-builder.js:1198
+#: assets/js/exam-builder.js:734 assets/js/exam-builder.js:1203
 msgid "All questions"
 msgstr "كل الأسئلة"
 
@@ -3662,7 +3662,7 @@ msgstr "ابدأ الامتحان"
 msgid "Resume exam"
 msgstr "استئناف الامتحان"
 
-#: includes/exams/class-exam-extras.php:34 assets/js/exam-builder.js:975
+#: includes/exams/class-exam-extras.php:34 assets/js/exam-builder.js:979
 msgid "Next question"
 msgstr "السؤال التالي"
 
@@ -3670,7 +3670,7 @@ msgstr "السؤال التالي"
 #: templates/admin/courses.php:251 templates/admin/exam-results.php:445
 #: templates/admin/exams.php:246 templates/admin/live.php:355
 #: templates/admin/students.php:282 templates/course/archive.php:167
-#: templates/learn/page.php:258 assets/js/exam-builder.js:1227
+#: templates/learn/page.php:258 assets/js/exam-builder.js:1232
 msgid "Previous"
 msgstr "السابق"
 
@@ -3953,11 +3953,11 @@ msgstr "قائمة منسدلة"
 msgid "Short text"
 msgstr "نص قصير"
 
-#: includes/exams/class-question-types.php:26 assets/js/exam-builder.js:946
+#: includes/exams/class-question-types.php:26 assets/js/exam-builder.js:950
 msgid "Long text"
 msgstr "نص طويل"
 
-#: includes/exams/class-question-types.php:27 assets/js/exam-builder.js:946
+#: includes/exams/class-question-types.php:27 assets/js/exam-builder.js:950
 msgid "Number"
 msgstr "رقم"
 
@@ -4105,7 +4105,7 @@ msgstr "كورس في Yalla LMS"
 #: templates/admin/question-bank.php:24 templates/learn/page.php:240
 #: assets/js/course-builder.js:645 assets/js/course-builder.js:755
 #: assets/js/exam-builder.js:658 assets/js/exam-builder.js:755
-#: assets/js/exam-builder.js:1176 assets/js/exam-builder.js:1251
+#: assets/js/exam-builder.js:1181 assets/js/exam-builder.js:1256
 msgid "Loading…"
 msgstr "جارٍ التحميل…"
 
@@ -4538,7 +4538,7 @@ msgstr "كل التصنيفات"
 #: includes/settings/schema-strings.php:321 templates/admin/courses.php:122
 #: templates/course/archive.php:67 assets/js/course-builder.js:240
 #: assets/js/exam-builder.js:208 assets/js/exam-builder.js:753
-#: assets/js/exam-builder.js:1217
+#: assets/js/exam-builder.js:1222
 msgid "Category"
 msgstr "التصنيف"
 
@@ -5261,7 +5261,7 @@ msgstr "تم حفظ نسبة العمولة، وتُطبّق على المبيع
 
 #: includes/payments/class-marketplace.php:674
 #: templates/admin/exam-results.php:475 assets/js/exam-builder.js:754
-#: assets/js/exam-builder.js:1174 assets/js/exam-builder.js:1217
+#: assets/js/exam-builder.js:1179 assets/js/exam-builder.js:1222
 msgid "Type"
 msgstr "النوع"
 
@@ -6341,13 +6341,15 @@ msgstr "الوصول إلى محتوى الكورس"
 
 #: includes/settings/schema-strings.php:83
 msgid ""
-"Admins and course instructors can open every lesson without enrolling. Off: "
-"they see courses as a student would (enrolment and drip rules apply), and "
-"admins get a link to open them anyway."
+"Administrators can open every lesson without enrolling; an instructor only "
+"the lessons of the courses they teach (as author or co-instructor), never "
+"another instructor’s. Off: they see courses as a student would (enrolment "
+"and drip rules apply), and administrators get a link to open them anyway."
 msgstr ""
-"يمكن للمديرين ومدرّسي الكورس فتح كل درس دون التسجيل. عند الإيقاف: يرون "
-"الكورسات كما يراها الطالب (تنطبق قواعد التسجيل والإتاحة التدريجية)، ويحصل "
-"المديرون على رابط لفتحها رغم ذلك."
+"يفتح المسؤولون كل الدروس بدون اشتراك، أما المدرّس فيفتح دروس الكورسات التي "
+"يدرّسها فقط (كمؤلف أو مدرّس مشارك)، ولا يفتح أبدًا كورسات مدرّس آخر. عند "
+"الإيقاف: يرون الكورسات كما يراها الطالب (تنطبق قواعد الاشتراك والإتاحة "
+"التدريجية)، ويظهر للمسؤولين رابط لفتحها رغم ذلك."
 
 #: includes/settings/schema-strings.php:84
 msgid "Content Summary"
@@ -7547,7 +7549,7 @@ msgstr "من نحن"
 
 #: includes/settings/schema-strings.php:361 templates/admin/memberships.php:125
 #: assets/js/course-builder.js:152 assets/js/exam-builder.js:828
-#: assets/js/exam-builder.js:1262
+#: assets/js/exam-builder.js:1267
 msgid "Description"
 msgstr "الوصف"
 
@@ -8018,7 +8020,7 @@ msgstr "رقم المستخدم"
 
 #: includes/settings/schema-strings.php:464 templates/admin/memberships.php:122
 #: assets/js/cert-builder.js:88 assets/js/exam-builder.js:910
-#: assets/js/exam-builder.js:1260
+#: assets/js/exam-builder.js:1265
 msgid "Name"
 msgstr "الاسم"
 
@@ -8059,7 +8061,7 @@ msgstr ""
 #: templates/admin/exam-results.php:168 templates/admin/exam-results.php:506
 #: templates/dashboard/assignments.php:20 templates/learn/page.php:191
 #: assets/js/exam-builder.js:225 assets/js/exam-builder.js:880
-#: assets/js/exam-builder.js:1217
+#: assets/js/exam-builder.js:1222
 msgid "Points"
 msgstr "الدرجات"
 
@@ -10195,7 +10197,7 @@ msgstr "الاحتفاظ بها مجهولة الهوية"
 #: templates/admin/exam-results-attempt.php:64 templates/admin/live.php:113
 #: templates/admin/qa.php:120 templates/admin/qa.php:147
 #: assets/js/cert-builder.js:100 assets/js/cert-builder.js:310
-#: assets/js/course-builder.js:325 assets/js/exam-builder.js:1225
+#: assets/js/course-builder.js:325 assets/js/exam-builder.js:1230
 msgid "Delete"
 msgstr "حذف"
 
@@ -10865,7 +10867,7 @@ msgstr "نشر الإعلان"
 #: templates/admin/exams.php:219 assets/js/course-builder.js:124
 #: assets/js/course-builder.js:781 assets/js/course-builder.js:874
 #: assets/js/exam-builder.js:244 assets/js/exam-builder.js:579
-#: assets/js/exam-builder.js:829 assets/js/exam-builder.js:1175
+#: assets/js/exam-builder.js:829 assets/js/exam-builder.js:1180
 msgid "Published"
 msgstr "منشور"
 
@@ -11168,7 +11170,7 @@ msgstr ""
 #: templates/admin/certificates.php:224 templates/admin/courses.php:252
 #: templates/admin/exam-results.php:447 templates/admin/exams.php:248
 #: templates/admin/live.php:357 templates/admin/students.php:283
-#: assets/js/exam-builder.js:1227
+#: assets/js/exam-builder.js:1232
 #, php-format
 msgid "Page %1$d of %2$d"
 msgstr "الصفحة %1$d من %2$d"
@@ -11176,7 +11178,7 @@ msgstr "الصفحة %1$d من %2$d"
 #: templates/admin/certificates.php:238 templates/admin/courses.php:270
 #: templates/admin/exam-results.php:460 templates/admin/exams.php:250
 #: templates/admin/live.php:371 templates/admin/students.php:299
-#: templates/course/archive.php:168 assets/js/exam-builder.js:1227
+#: templates/course/archive.php:168 assets/js/exam-builder.js:1232
 msgid "Next"
 msgstr "التالي"
 
@@ -11215,8 +11217,8 @@ msgstr "المهملات"
 #: assets/js/course-builder.js:124 assets/js/course-builder.js:318
 #: assets/js/course-builder.js:599 assets/js/course-builder.js:707
 #: assets/js/exam-builder.js:579 assets/js/exam-builder.js:763
-#: assets/js/exam-builder.js:829 assets/js/exam-builder.js:1175
-#: assets/js/exam-builder.js:1220
+#: assets/js/exam-builder.js:829 assets/js/exam-builder.js:1180
+#: assets/js/exam-builder.js:1225
 msgid "Draft"
 msgstr "مسودة"
 
@@ -11266,7 +11268,7 @@ msgstr "استعادة"
 
 #: templates/admin/courses.php:208 templates/admin/exams.php:222
 #: templates/admin/live.php:331 templates/admin/memberships.php:225
-#: assets/js/exam-builder.js:1223
+#: assets/js/exam-builder.js:1228
 msgid "Edit"
 msgstr "تعديل"
 
@@ -11280,13 +11282,13 @@ msgstr "عرض الكورس"
 
 #: templates/admin/courses.php:212 templates/admin/exams.php:227
 #: templates/course/single.php:298 assets/js/course-builder.js:104
-#: assets/js/exam-builder.js:561 assets/js/exam-builder.js:972
+#: assets/js/exam-builder.js:561 assets/js/exam-builder.js:976
 msgid "Preview"
 msgstr "معاينة"
 
 #: templates/admin/courses.php:214 templates/admin/exams.php:229
 #: assets/js/cert-builder.js:99 assets/js/cert-builder.js:309
-#: assets/js/course-builder.js:324 assets/js/exam-builder.js:1224
+#: assets/js/course-builder.js:324 assets/js/exam-builder.js:1229
 msgid "Duplicate"
 msgstr "تكرار"
 
@@ -11652,7 +11654,7 @@ msgstr ""
 #: templates/admin/exam-question-reports.php:51
 #: templates/admin/exam-results.php:359 templates/admin/exam-results.php:475
 #: templates/exam/page.php:102 assets/js/exam-builder.js:207
-#: assets/js/exam-builder.js:220 assets/js/exam-builder.js:1217
+#: assets/js/exam-builder.js:220 assets/js/exam-builder.js:1222
 msgid "Question"
 msgstr "السؤال"
 
@@ -12141,7 +12143,7 @@ msgid "%d to grade"
 msgstr "%d للتصحيح"
 
 #. translators: %d: count
-#: templates/admin/exams.php:127 assets/js/exam-builder.js:1167
+#: templates/admin/exams.php:127 assets/js/exam-builder.js:1172
 msgid "Question bank"
 msgstr "بنك الأسئلة"
 
@@ -12376,7 +12378,7 @@ msgstr "أضف مدرّسًا"
 #: assets/js/course-builder.js:523 assets/js/course-builder.js:544
 #: assets/js/course-builder.js:583 assets/js/course-builder.js:682
 #: assets/js/course-builder.js:785 assets/js/exam-builder.js:739
-#: assets/js/exam-builder.js:756 assets/js/exam-builder.js:1263
+#: assets/js/exam-builder.js:756 assets/js/exam-builder.js:1268
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -12610,7 +12612,7 @@ msgstr "ماذا تتناول الحصة"
 #: assets/js/course-builder.js:205 assets/js/course-builder.js:543
 #: assets/js/exam-builder.js:230 assets/js/exam-builder.js:231
 #: assets/js/exam-builder.js:235 assets/js/exam-builder.js:317
-#: assets/js/exam-builder.js:1262
+#: assets/js/exam-builder.js:1267
 msgid "optional"
 msgstr "اختياري"
 
@@ -12833,7 +12835,7 @@ msgstr "الخطة"
 msgid "All plans"
 msgstr "كل الخطط"
 
-#: templates/admin/memberships.php:79 assets/js/exam-builder.js:1175
+#: templates/admin/memberships.php:79 assets/js/exam-builder.js:1180
 msgid "Any status"
 msgstr "أي حالة"
 
@@ -12862,7 +12864,7 @@ msgstr "تصنيفات مختارة"
 msgid "Chosen courses"
 msgstr "كورسات مختارة"
 
-#: templates/admin/memberships.php:139 assets/js/exam-builder.js:1197
+#: templates/admin/memberships.php:139 assets/js/exam-builder.js:1202
 msgid "Categories"
 msgstr "التصنيفات"
 
@@ -14213,7 +14215,7 @@ msgid "Open the verification page"
 msgstr "افتح صفحة التحقق"
 
 #: templates/certificate/page.php:213 templates/exam/page.php:560
-#: assets/js/exam-builder.js:1022
+#: assets/js/exam-builder.js:1026
 msgid "Copied"
 msgstr "تم النسخ"
 
@@ -14934,7 +14936,7 @@ msgstr "نبذة عنك"
 
 #: templates/dashboard/settings.php:85 templates/profile/account-panel.php:29
 #: assets/js/course-builder.js:544 assets/js/course-builder.js:682
-#: assets/js/course-builder.js:785 assets/js/exam-builder.js:1263
+#: assets/js/course-builder.js:785 assets/js/exam-builder.js:1268
 msgid "Save"
 msgstr "حفظ"
 
@@ -15257,7 +15259,7 @@ msgstr "اختر حتى %d."
 #: assets/js/course-builder.js:336 assets/js/course-builder.js:609
 #: assets/js/course-builder.js:625 assets/js/course-builder.js:745
 #: assets/js/course-builder.js:818 assets/js/exam-builder.js:384
-#: assets/js/exam-builder.js:796 assets/js/exam-builder.js:992
+#: assets/js/exam-builder.js:796 assets/js/exam-builder.js:996
 msgid "Saving…"
 msgstr "جارٍ الحفظ…"
 
@@ -15405,7 +15407,7 @@ msgid "Correct answer:"
 msgstr "الإجابة الصحيحة:"
 
 #: templates/exam/page.php:172 assets/js/exam-builder.js:241
-#: assets/js/exam-builder.js:949
+#: assets/js/exam-builder.js:953
 msgid "Required"
 msgstr "إلزامي"
 
@@ -16170,7 +16172,7 @@ msgid "Certificate canvas"
 msgstr "لوحة الشهادة"
 
 #: assets/js/cert-builder.js:56 assets/js/cert-builder.js:266
-#: assets/js/cert-builder.js:268 assets/js/exam-builder.js:946
+#: assets/js/cert-builder.js:268 assets/js/exam-builder.js:950
 msgid "Text"
 msgstr "نص"
 
@@ -16432,7 +16434,7 @@ msgid "Backward"
 msgstr "للخلف"
 
 #: assets/js/course-builder.js:62 assets/js/course-builder.js:648
-#: assets/js/course-builder.js:718 assets/js/exam-builder.js:1007
+#: assets/js/course-builder.js:718 assets/js/exam-builder.js:1011
 msgid "Something went wrong. Try again."
 msgstr "حدث خطأ ما. حاول مرة أخرى."
 
@@ -17019,7 +17021,7 @@ msgid "e.g. Week 1 · Inside the cell"
 msgstr "مثلًا: الأسبوع 1 · داخل الخلية"
 
 #: assets/js/course-builder.js:570 assets/js/course-builder.js:932
-#: assets/js/exam-builder.js:1107
+#: assets/js/exam-builder.js:1111
 msgid "Leave without saving your changes?"
 msgstr "المغادرة دون حفظ تغييراتك؟"
 
@@ -17268,7 +17270,7 @@ msgid "Lesson added"
 msgstr "تمت إضافة الدرس"
 
 #: assets/js/course-builder.js:828 assets/js/exam-builder.js:397
-#: assets/js/exam-builder.js:1270
+#: assets/js/exam-builder.js:1275
 msgid "It couldn’t be saved."
 msgstr "تعذّر الحفظ."
 
@@ -17325,7 +17327,7 @@ msgid "Saved as draft"
 msgstr "حُفظ كمسودة"
 
 #: assets/js/course-builder.js:922 assets/js/exam-builder.js:463
-#: assets/js/exam-builder.js:1099
+#: assets/js/exam-builder.js:1103
 msgid "Link address"
 msgstr "عنوان الرابط"
 
@@ -17365,7 +17367,7 @@ msgstr "حذف «%s»؟"
 msgid "Exam copied as a draft"
 msgstr "تم نسخ الامتحان كمسودة"
 
-#: assets/js/course-builder.js:1010 assets/js/exam-builder.js:1296
+#: assets/js/course-builder.js:1010 assets/js/exam-builder.js:1301
 msgid "Duplicated"
 msgstr "تم التكرار"
 
@@ -17394,8 +17396,8 @@ msgid "The site sent an unexpected answer. Try again."
 msgstr "أرسل الموقع ردًا غير متوقع. حاول مرة أخرى."
 
 #: assets/js/exam-builder.js:207 assets/js/exam-builder.js:621
-#: assets/js/exam-builder.js:667 assets/js/exam-builder.js:1169
-#: assets/js/exam-builder.js:1234
+#: assets/js/exam-builder.js:667 assets/js/exam-builder.js:1174
+#: assets/js/exam-builder.js:1239
 msgid "New question"
 msgstr "سؤال جديد"
 
@@ -17405,7 +17407,7 @@ msgid "Used in %d exams"
 msgstr "مستخدم في %d امتحانات"
 
 #: assets/js/exam-builder.js:208 assets/js/exam-builder.js:763
-#: assets/js/exam-builder.js:1199
+#: assets/js/exam-builder.js:1204
 msgid "No category"
 msgstr "بدون تصنيف"
 
@@ -17847,8 +17849,8 @@ msgid ""
 "Your Yallapp plan has ended, so this exam is read-only until you renew it."
 msgstr "انتهى اشتراكك في Yallapp، لذا أصبح هذا الامتحان للعرض فقط حتى تجدّده."
 
-#: assets/js/exam-builder.js:592 assets/js/exam-builder.js:1118
-#: assets/js/exam-builder.js:1122
+#: assets/js/exam-builder.js:592 assets/js/exam-builder.js:1122
+#: assets/js/exam-builder.js:1126
 msgid "Leave this question without saving it?"
 msgstr "المغادرة دون حفظ هذا السؤال؟"
 
@@ -17885,7 +17887,7 @@ msgid "Remove from the exam"
 msgstr "إزالة من الامتحان"
 
 #: assets/js/exam-builder.js:615 assets/js/exam-builder.js:763
-#: assets/js/exam-builder.js:1219
+#: assets/js/exam-builder.js:1224
 msgid "Untitled question"
 msgstr "سؤال بدون عنوان"
 
@@ -17922,15 +17924,15 @@ msgstr "أضف سؤالًا"
 msgid "Pick a type to start, or choose a question on the left to edit it."
 msgstr "اختر نوعًا للبدء، أو اختر سؤالًا من القائمة لتعديله."
 
-#: assets/js/exam-builder.js:662 assets/js/exam-builder.js:1252
+#: assets/js/exam-builder.js:662 assets/js/exam-builder.js:1257
 msgid "This question couldn’t load."
 msgstr "تعذّر تحميل هذا السؤال."
 
-#: assets/js/exam-builder.js:670 assets/js/exam-builder.js:1247
+#: assets/js/exam-builder.js:670 assets/js/exam-builder.js:1252
 msgid "Close without saving this question?"
 msgstr "الإغلاق دون حفظ هذا السؤال؟"
 
-#: assets/js/exam-builder.js:675 assets/js/exam-builder.js:1236
+#: assets/js/exam-builder.js:675 assets/js/exam-builder.js:1241
 msgid "Copied. You’re editing your copy now."
 msgstr "تم النسخ. أنت تعدّل نسختك الآن."
 
@@ -17938,7 +17940,7 @@ msgstr "تم النسخ. أنت تعدّل نسختك الآن."
 msgid "Question added"
 msgstr "تمت إضافة السؤال"
 
-#: assets/js/exam-builder.js:684 assets/js/exam-builder.js:1238
+#: assets/js/exam-builder.js:684 assets/js/exam-builder.js:1243
 msgid "Question saved"
 msgstr "تم حفظ السؤال"
 
@@ -17989,11 +17991,11 @@ msgstr "إضافة مجموعة"
 msgid "Add from the question bank"
 msgstr "إضافة من بنك الأسئلة"
 
-#: assets/js/exam-builder.js:752 assets/js/exam-builder.js:1173
+#: assets/js/exam-builder.js:752 assets/js/exam-builder.js:1178
 msgid "Search questions"
 msgstr "البحث في الأسئلة"
 
-#: assets/js/exam-builder.js:754 assets/js/exam-builder.js:1174
+#: assets/js/exam-builder.js:754 assets/js/exam-builder.js:1179
 msgid "All types"
 msgstr "كل الأنواع"
 
@@ -18014,7 +18016,7 @@ msgstr "لم يُعثر على شيء"
 msgid "Questions already in this exam aren’t listed."
 msgstr "الأسئلة الموجودة في هذا الامتحان لا تظهر في القائمة."
 
-#: assets/js/exam-builder.js:765 assets/js/exam-builder.js:1212
+#: assets/js/exam-builder.js:765 assets/js/exam-builder.js:1217
 msgid "The bank couldn’t load."
 msgstr "تعذّر تحميل البنك."
 
@@ -18069,7 +18071,7 @@ msgid ""
 "Show the rules, the time and the attempts left before the student starts."
 msgstr "اعرض القواعد والوقت والمحاولات المتبقية قبل أن يبدأ الطالب."
 
-#: assets/js/exam-builder.js:831 assets/js/exam-builder.js:1131
+#: assets/js/exam-builder.js:831 assets/js/exam-builder.js:1135
 msgid "Cover image"
 msgstr "صورة الغلاف"
 
@@ -18663,195 +18665,195 @@ msgstr "الدرجة على الشهادة"
 msgid "Which attempt counts when a student takes it more than once."
 msgstr "أي محاولة تُحتسب عندما يؤدي الطالب الامتحان أكثر من مرة."
 
-#: assets/js/exam-builder.js:935
+#: assets/js/exam-builder.js:939
 msgid "No access codes. Add some to sell or hand out entry to this exam."
 msgstr "لا توجد أكواد دخول. أضف بعضها لبيع الدخول إلى هذا الامتحان أو توزيعه."
 
-#: assets/js/exam-builder.js:935
+#: assets/js/exam-builder.js:939
 msgid "No extra fields yet. For example: “School”, “Student ID” or “City”."
 msgstr ""
 "لا توجد حقول إضافية بعد. مثال: «المدرسة» أو «الرقم الجامعي» أو «المدينة»."
 
-#: assets/js/exam-builder.js:942
+#: assets/js/exam-builder.js:946
 msgid "Students it opens for (0 = no limit)"
 msgstr "عدد الطلاب الذين يفتحه لهم (0 = بلا حد)"
 
 #. translators: %d: students
-#: assets/js/exam-builder.js:943
+#: assets/js/exam-builder.js:947
 msgid "used by %d"
 msgstr "استخدمه %d"
 
-#: assets/js/exam-builder.js:946
+#: assets/js/exam-builder.js:950
 msgid "Choice"
 msgstr "خيار"
 
-#: assets/js/exam-builder.js:947
+#: assets/js/exam-builder.js:951
 msgid "Field name"
 msgstr "اسم الحقل"
 
-#: assets/js/exam-builder.js:948
+#: assets/js/exam-builder.js:952
 msgid "Field type"
 msgstr "نوع الحقل"
 
-#: assets/js/exam-builder.js:951
+#: assets/js/exam-builder.js:955
 msgid "Choices, separated by commas"
 msgstr "الخيارات، مفصولة بفواصل"
 
-#: assets/js/exam-builder.js:959
+#: assets/js/exam-builder.js:963
 msgid ""
 "No ranges yet. For example: 0–49% “Review chapter 2”, 90–100% “Excellent "
 "work”."
 msgstr "لا توجد نطاقات بعد. مثال: 0–49% «راجع الفصل 2»، و90–100% «عمل ممتاز»."
 
-#: assets/js/exam-builder.js:962
+#: assets/js/exam-builder.js:966
 msgid "Keyword"
 msgstr "الكلمة المفتاحية"
 
-#: assets/js/exam-builder.js:963
+#: assets/js/exam-builder.js:967
 msgid "From percent"
 msgstr "من نسبة"
 
-#: assets/js/exam-builder.js:963
+#: assets/js/exam-builder.js:967
 msgid "To percent"
 msgstr "إلى نسبة"
 
-#: assets/js/exam-builder.js:964
+#: assets/js/exam-builder.js:968
 msgid "Message for this range"
 msgstr "رسالة هذا النطاق"
 
-#: assets/js/exam-builder.js:965
+#: assets/js/exam-builder.js:969
 msgid "Remove range"
 msgstr "إزالة النطاق"
 
 #. translators: 1: number 2: total
-#: assets/js/exam-builder.js:974
+#: assets/js/exam-builder.js:978
 msgid "Question %1$d of %2$d"
 msgstr "السؤال %1$d من %2$d"
 
-#: assets/js/exam-builder.js:974
+#: assets/js/exam-builder.js:978
 msgid "Which part of the cell makes energy?"
 msgstr "أي جزء من الخلية ينتج الطاقة؟"
 
-#: assets/js/exam-builder.js:975
+#: assets/js/exam-builder.js:979
 msgid "Mitochondria"
 msgstr "الميتوكوندريا"
 
-#: assets/js/exam-builder.js:975
+#: assets/js/exam-builder.js:979
 msgid "Ribosome"
 msgstr "الريبوسوم"
 
-#: assets/js/exam-builder.js:976
+#: assets/js/exam-builder.js:980
 msgid "A sketch of the exam page. Open Preview to see the real one."
 msgstr "رسم مبسّط لصفحة الامتحان. افتح «معاينة» لترى الصفحة الفعلية."
 
-#: assets/js/exam-builder.js:1000
+#: assets/js/exam-builder.js:1004
 msgid "Exam saved"
 msgstr "تم حفظ الامتحان"
 
-#: assets/js/exam-builder.js:1023 assets/js/exam-builder.js:1024
+#: assets/js/exam-builder.js:1027 assets/js/exam-builder.js:1028
 msgid "Copy this:"
 msgstr "انسخ هذا:"
 
-#: assets/js/exam-builder.js:1114
+#: assets/js/exam-builder.js:1118
 msgid "New exams will start with these settings."
 msgstr "ستبدأ الامتحانات الجديدة بهذه الإعدادات."
 
-#: assets/js/exam-builder.js:1114
+#: assets/js/exam-builder.js:1118
 msgid "That didn’t work."
 msgstr "لم ينجح ذلك."
 
 #. translators: %s: question
-#: assets/js/exam-builder.js:1126
+#: assets/js/exam-builder.js:1130
 msgid "Remove “%s” from this exam? It stays in the question bank."
 msgstr "إزالة «%s» من هذا الامتحان؟ سيبقى في بنك الأسئلة."
 
-#: assets/js/exam-builder.js:1168 assets/js/exam-builder.js:1259
+#: assets/js/exam-builder.js:1173 assets/js/exam-builder.js:1264
 msgid "New category"
 msgstr "تصنيف جديد"
 
-#: assets/js/exam-builder.js:1179
+#: assets/js/exam-builder.js:1184
 msgid "Question editor"
 msgstr "محرر الأسئلة"
 
 #. translators: %s: category
-#: assets/js/exam-builder.js:1191
+#: assets/js/exam-builder.js:1196
 msgid "Add a category inside %s"
 msgstr "أضف تصنيفًا داخل %s"
 
 #. translators: %s: category
-#: assets/js/exam-builder.js:1192
+#: assets/js/exam-builder.js:1197
 msgid "Edit %s"
 msgstr "تعديل %s"
 
 #. translators: %s: category
-#: assets/js/exam-builder.js:1192
+#: assets/js/exam-builder.js:1197
 msgid "Delete %s"
 msgstr "حذف %s"
 
-#: assets/js/exam-builder.js:1201
+#: assets/js/exam-builder.js:1206
 msgid "Group questions by topic so exams can draw random sets from them."
 msgstr "جمّع الأسئلة حسب الموضوع لتسحب منها الامتحانات مجموعات عشوائية."
 
-#: assets/js/exam-builder.js:1211
+#: assets/js/exam-builder.js:1216
 msgid "No questions match"
 msgstr "لا توجد أسئلة مطابقة"
 
-#: assets/js/exam-builder.js:1211
+#: assets/js/exam-builder.js:1216
 msgid "The bank is empty"
 msgstr "البنك فارغ"
 
-#: assets/js/exam-builder.js:1211
+#: assets/js/exam-builder.js:1216
 msgid "Try another word, type or category."
 msgstr "جرّب كلمة أو نوعًا أو تصنيفًا آخر."
 
-#: assets/js/exam-builder.js:1211
+#: assets/js/exam-builder.js:1216
 msgid "Questions you write in exams land here too, ready to reuse."
 msgstr ""
 "الأسئلة التي تكتبها في الامتحانات تُحفظ هنا أيضًا، جاهزة لإعادة الاستخدام."
 
-#: assets/js/exam-builder.js:1217
+#: assets/js/exam-builder.js:1222
 msgid "Used in"
 msgstr "مستخدم في"
 
-#: assets/js/exam-builder.js:1222
+#: assets/js/exam-builder.js:1227
 msgid "Not used"
 msgstr "غير مستخدم"
 
 #. translators: %d: question id
-#: assets/js/exam-builder.js:1234 assets/js/exam-builder.js:1242
+#: assets/js/exam-builder.js:1239 assets/js/exam-builder.js:1247
 msgid "Question #%d"
 msgstr "السؤال رقم %d"
 
-#: assets/js/exam-builder.js:1258
+#: assets/js/exam-builder.js:1263
 msgid "Top level"
 msgstr "المستوى الأعلى"
 
-#: assets/js/exam-builder.js:1259
+#: assets/js/exam-builder.js:1264
 msgid "Edit category"
 msgstr "تعديل التصنيف"
 
-#: assets/js/exam-builder.js:1260
+#: assets/js/exam-builder.js:1265
 msgid "e.g. Cells"
 msgstr "مثلًا: الخلايا"
 
-#: assets/js/exam-builder.js:1261
+#: assets/js/exam-builder.js:1266
 msgid "Inside"
 msgstr "داخل"
 
-#: assets/js/exam-builder.js:1263
+#: assets/js/exam-builder.js:1268
 msgid "Add category"
 msgstr "إضافة تصنيف"
 
-#: assets/js/exam-builder.js:1269
+#: assets/js/exam-builder.js:1274
 msgid "Category added"
 msgstr "تمت إضافة التصنيف"
 
-#: assets/js/exam-builder.js:1269
+#: assets/js/exam-builder.js:1274
 msgid "Category saved"
 msgstr "تم حفظ التصنيف"
 
 #. translators: %d: count
-#: assets/js/exam-builder.js:1299
+#: assets/js/exam-builder.js:1304
 msgid ""
 "Delete this question? It’s used in %d exam and will stop being served there. "
 "Past results keep it."
@@ -18877,23 +18879,23 @@ msgstr[5] ""
 "حذف هذا السؤال؟ إنه مستخدم في %d امتحان وسيتوقف عرضه فيها. تحتفظ النتائج "
 "السابقة به."
 
-#: assets/js/exam-builder.js:1299
+#: assets/js/exam-builder.js:1304
 msgid "Delete this question? Past results keep it."
 msgstr "حذف هذا السؤال؟ تحتفظ النتائج السابقة به."
 
-#: assets/js/exam-builder.js:1300
+#: assets/js/exam-builder.js:1305
 msgid "Question deleted"
 msgstr "تم حذف السؤال"
 
-#: assets/js/exam-builder.js:1300 assets/js/exam-builder.js:1309
+#: assets/js/exam-builder.js:1305 assets/js/exam-builder.js:1314
 msgid "It couldn’t be deleted."
 msgstr "تعذّر الحذف."
 
 #. translators: %s: category
-#: assets/js/exam-builder.js:1308
+#: assets/js/exam-builder.js:1313
 msgid "Delete “%s”? Its questions and sub-categories move up one level."
 msgstr "حذف «%s»؟ ستنتقل أسئلته وتصنيفاته الفرعية مستوى واحدًا للأعلى."
 
-#: assets/js/exam-builder.js:1309
+#: assets/js/exam-builder.js:1314
 msgid "Category deleted"
 msgstr "تم حذف التصنيف"

@@ -294,7 +294,7 @@
      {
       "type": "toggle",
       "label": "Course Content Access",
-      "desc": "Admins and course instructors can open every lesson without enrolling. Off: they see courses as a student would (enrolment and drip rules apply), and admins get a link to open them anyway.",
+      "desc": "Administrators can open every lesson without enrolling; an instructor only the lessons of the courses they teach (as author or co-instructor), never another instructor’s. Off: they see courses as a student would (enrolment and drip rules apply), and administrators get a link to open them anyway.",
       "origin": "T",
       "key": "course.course_content_access",
       "default": true
@@ -3605,7 +3605,8 @@
       "origin": "N",
       "key": "login.also_ask_for_a_code_before",
       "default": [
-       "Password reset"
+       "Password reset",
+       "Instructor withdrawals"
       ],
       "options": [
        "Password reset",
