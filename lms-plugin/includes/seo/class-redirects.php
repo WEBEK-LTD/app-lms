@@ -67,6 +67,10 @@ final class Redirects {
 		if ( 410 !== $code && '' === $to ) {
 			return false;
 		}
+		// A * target must fix the host before the *: "/new/*" or "https://example.com/new/*".
+		if ( '*' === substr( $to, -1 ) && ! self::star_safe( substr( $to, 0, -1 ) ) ) {
+			return false;
+		}
 		$all = self::all();
 		if ( $auto ) {
 			foreach ( $all as $r ) {
@@ -142,9 +146,7 @@ final class Redirects {
 				if ( 0 === strpos( $req, $base ) && ( ! $best || strlen( $base ) > strlen( $best[3] ) ) ) {
 					$rest = substr( $req, strlen( $base ) );
 					$to   = (string) $r['to'];
-					if ( '*' === substr( $to, -1 ) ) {
-						$to = self::carry( substr( $to, 0, -1 ), $rest );
-					}
+					$to   = '*' === substr( $to, -1 ) ? self::fill_star( substr( $to, 0, -1 ), $rest ) : $to;
 					$best = array( $i, $r, $to, $base );
 				}
 			}
@@ -153,25 +155,35 @@ final class Redirects {
 	}
 
 	/**
-	 * The "*" part of a request carried over to a target. It may only add to the
-	 * target's path: on this site ("/new/*"), or on another site whose address
-	 * already ends its host ("https://example.com/new/*"). A target such as
-	 * "https://*" or "example*" would let the request choose the host, so the
-	 * request part is dropped there.
+	 * Whether a target's part before its * fixes where the visitor lands: an
+	 * address on this site ("/new/"), or another site's host followed by a
+	 * slash ("https://example.com/new/"). Anything shorter ("https://*",
+	 * "https://example.com*") would let the requested path choose the host.
 	 *
-	 * @param string $prefix Target before the "*".
-	 * @param string $rest   The request after the rule's "from".
+	 * @param string $prefix Target before the *.
+	 * @return bool
+	 */
+	public static function star_safe( $prefix ) {
+		$prefix = (string) $prefix;
+		if ( '' !== $prefix && '/' === $prefix[0] ) {
+			return ! isset( $prefix[1] ) || ( '/' !== $prefix[1] && '\\' !== $prefix[1] );
+		}
+		return (bool) preg_match( '#^https?://[^/?\#\\\\@*\s]+/#i', $prefix );
+	}
+
+	/**
+	 * A wildcard target with the rest of the requested path in place of its *.
+	 * When the target's start does not fix the host, the rest is left out.
+	 *
+	 * @param string $prefix Target before the *.
+	 * @param string $rest   Rest of the requested path.
 	 * @return string
 	 */
-	public static function carry( $prefix, $rest ) {
-		$rest = ltrim( (string) $rest, '/' );
-		if ( 0 === strpos( $prefix, '/' ) && 0 !== strpos( $prefix, '//' ) ) {
-			return $prefix . $rest;
+	public static function fill_star( $prefix, $rest ) {
+		if ( ! self::star_safe( $prefix ) ) {
+			return $prefix;
 		}
-		if ( preg_match( '#^https?://[^/?\#]+/#i', $prefix ) ) {
-			return $prefix . $rest;
-		}
-		return $prefix;
+		return $prefix . ltrim( str_replace( '\\', '/', (string) $rest ), '/' );
 	}
 
 	/** Sends a visitor on. */

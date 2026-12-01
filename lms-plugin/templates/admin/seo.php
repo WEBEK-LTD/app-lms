@@ -504,10 +504,10 @@ switch ( $ys_tab ) :
 
 	/* ================================================================ ROBOTS */
 	case 'robots':
-		$ys_form_open( 'robots', __( 'robots.txt tells crawlers where not to go; llms.txt is a short guide to the site for AI assistants and AI search.', 'yalla-lms' ) );
+		$ys_form_open( 'robots', __( 'robots.txt tells crawlers where not to go; llms.txt is a short guide to the site for assistants and answer engines.', 'yalla-lms' ) );
 		$ys_section( 'robots.txt' );
 		$ys_toggle( 'robots_private', __( 'Keep crawlers out of private pages', 'yalla-lms' ), __( 'Cart, checkout, account, the student dashboard, sign-in and search results.', 'yalla-lms' ) );
-		$ys_toggle( 'robots_ai', __( 'Turn away AI training crawlers', 'yalla-lms' ), __( 'Blocks: ', 'yalla-lms' ) . implode( ', ', Robots::ai_training_bots() ) . '. ' . __( 'AI search stays open: ', 'yalla-lms' ) . implode( ', ', Robots::ai_search_bots() ) . '.' );
+		$ys_toggle( 'robots_training', __( 'Turn away crawlers that collect pages for model training', 'yalla-lms' ), __( 'Blocks: ', 'yalla-lms' ) . implode( ', ', Robots::training_bots() ) . '. ' . __( 'Search assistants stay open: ', 'yalla-lms' ) . implode( ', ', Robots::assistant_bots() ) . '.' );
 		$ys_area( 'robots_custom', __( 'Custom robots.txt', 'yalla-lms' ), __( 'Replaces the automatic file. Leave empty to use the automatic one (recommended).', 'yalla-lms' ), '', true );
 		$ys_section( 'llms.txt' );
 		$ys_toggle( 'llms', __( 'llms.txt', 'yalla-lms' ), __( 'Lists your courses, learning paths and main pages with a line about each.', 'yalla-lms' ) );

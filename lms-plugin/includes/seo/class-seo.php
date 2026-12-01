@@ -102,7 +102,7 @@ final class Seo {
 			// robots.txt and llms.txt.
 			'robots_custom'        => '',
 			'robots_private'       => 1,
-			'robots_ai'            => 0,
+			'robots_training'      => 0,
 			'llms'                 => 1,
 			'llms_intro'           => '',
 			// Structured data.
@@ -175,8 +175,17 @@ final class Seo {
 	/** @return array Every setting, saved values over defaults. */
 	public static function all() {
 		if ( null === self::$opts ) {
-			$saved      = get_option( self::OPTION, array() );
-			self::$opts = array_merge( self::defaults(), is_array( $saved ) ? $saved : array() );
+			$saved = get_option( self::OPTION, array() );
+			$saved = is_array( $saved ) ? $saved : array();
+			// The crawler switch was saved as robots_ai in 1.3.7 before the rename: carry it over once.
+			if ( array_key_exists( 'robots_ai', $saved ) ) {
+				if ( ! array_key_exists( 'robots_training', $saved ) ) {
+					$saved['robots_training'] = $saved['robots_ai'];
+				}
+				unset( $saved['robots_ai'] );
+				update_option( self::OPTION, $saved, true );
+			}
+			self::$opts = array_merge( self::defaults(), $saved );
 		}
 		return self::$opts;
 	}

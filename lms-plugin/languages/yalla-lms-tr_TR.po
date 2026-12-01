@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla LMS 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yalla-lms\n"
-"POT-Creation-Date: 2026-12-01T22:40:57+00:00\n"
+"POT-Creation-Date: 2026-12-01T22:51:00+00:00\n"
 "PO-Revision-Date: 2026-12-01 05:48+0000\n"
 "Last-Translator: Yallapp\n"
 "Language-Team: Turkish\n"
@@ -364,7 +364,7 @@ msgstr "Raporlar"
 #: includes/admin/class-yalla-admin.php:297
 #: includes/courses/class-post-types.php:114
 #: includes/integrations/compat/class-yallalms-elementor-courses.php:34
-#: includes/seo/class-robots.php:138 includes/settings/schema-strings.php:783
+#: includes/seo/class-robots.php:139 includes/settings/schema-strings.php:783
 #: templates/admin/courses.php:87 templates/admin/instructors.php:95
 #: templates/admin/instructors.php:108 templates/admin/instructors.php:215
 #: templates/admin/memberships.php:145 templates/admin/seo.php:555
@@ -430,7 +430,7 @@ msgstr "Öğrenciler"
 
 #. translators: %s: number
 #: includes/admin/class-yalla-admin.php:298
-#: includes/courses/class-profiles.php:473 includes/seo/class-sitemap.php:509
+#: includes/courses/class-profiles.php:473 includes/seo/class-sitemap.php:532
 #: templates/admin/instructors.php:63 templates/admin/instructors.php:171
 #: templates/admin/instructors.php:193 templates/admin/seo.php:500
 msgid "Instructors"
@@ -3716,7 +3716,7 @@ msgid "Check answer"
 msgstr "Cevabı kontrol et"
 
 #: includes/exams/class-exam-extras.php:38
-#: includes/seo/class-seo-admin.php:634
+#: includes/seo/class-seo-admin.php:636
 #: includes/settings/schema-strings.php:368
 msgid "Review"
 msgstr "İncele"
@@ -3896,7 +3896,7 @@ msgid "Something else"
 msgstr "Başka bir sorun"
 
 #: includes/exams/class-question-reports.php:70
-#: includes/seo/class-seo-admin.php:684 templates/admin/seo.php:213
+#: includes/seo/class-seo-admin.php:686 templates/admin/seo.php:213
 #: templates/admin/seo.php:518
 msgid "Open"
 msgstr "Açık"
@@ -6458,37 +6458,37 @@ msgstr "1200 × 630 piksel her yerde uygundur. Boşsa: öne çıkan görsel."
 msgid "Search engines"
 msgstr "Arama motorları"
 
-#: includes/seo/class-redirects.php:174
+#: includes/seo/class-redirects.php:210
 msgid "This page is gone."
 msgstr "Bu sayfa artık yok."
 
-#: includes/seo/class-redirects.php:174
+#: includes/seo/class-redirects.php:210
 msgid "Go to the home page"
 msgstr "Ana sayfaya git"
 
-#: includes/seo/class-robots.php:139
+#: includes/seo/class-robots.php:140
 msgid "Learning paths"
 msgstr "Öğrenme yolları"
 
-#: includes/seo/class-robots.php:140 includes/settings/schema-strings.php:36
+#: includes/seo/class-robots.php:141 includes/settings/schema-strings.php:36
 #: templates/admin/seo.php:254 templates/notifications/list.php:54
 msgid "Pages"
 msgstr "Sayfalar"
 
-#: includes/seo/class-robots.php:141
+#: includes/seo/class-robots.php:142
 msgid "Articles"
 msgstr "Makaleler"
 
-#: includes/seo/class-robots.php:142 templates/admin/memberships.php:42
+#: includes/seo/class-robots.php:143 templates/admin/memberships.php:42
 #: templates/admin/side.php:37
 msgid "Store"
 msgstr "Mağaza"
 
-#: includes/seo/class-robots.php:173
+#: includes/seo/class-robots.php:174
 msgid "Optional"
 msgstr "İsteğe bağlı"
 
-#: includes/seo/class-robots.php:174 templates/admin/seo.php:125
+#: includes/seo/class-robots.php:175 templates/admin/seo.php:125
 #: templates/admin/seo.php:210 templates/admin/seo.php:494
 msgid "Sitemap"
 msgstr "Site haritası"
@@ -6546,47 +6546,55 @@ msgstr ""
 "seçin)."
 
 #: includes/seo/class-seo-admin.php:409
+msgid ""
+"Not added: put the full address before the * (for example /new/* or "
+"https://example.com/new/*)."
+msgstr ""
+"Eklenmedi: * işaretinden önce adresin tamamını yazın (örneğin /new/* veya "
+"https://example.com/new/*)."
+
+#: includes/seo/class-seo-admin.php:411
 msgid "Redirect added."
 msgstr "Yönlendirme eklendi."
 
-#: includes/seo/class-seo-admin.php:411
+#: includes/seo/class-seo-admin.php:413
 msgid "Not added: an address cannot lead to itself."
 msgstr "Eklenmedi: bir adres kendisine yönlendirilemez."
 
-#: includes/seo/class-seo-admin.php:420
+#: includes/seo/class-seo-admin.php:422
 msgid "Redirect removed."
 msgstr "Yönlendirme kaldırıldı."
 
-#: includes/seo/class-seo-admin.php:437
+#: includes/seo/class-seo-admin.php:439
 msgid "Cleared."
 msgstr "Temizlendi."
 
-#: includes/seo/class-seo-admin.php:447
+#: includes/seo/class-seo-admin.php:449
 msgid "That keyword is not in the library."
 msgstr "Bu anahtar kelime kütüphanede yok."
 
 #. translators: %d: number of keywords
-#: includes/seo/class-seo-admin.php:468
+#: includes/seo/class-seo-admin.php:470
 #, php-format
 msgid "%d keyword added to \"Courses and topics\"."
 msgid_plural "%d keywords added to \"Courses and topics\"."
 msgstr[0] "“Kurslar ve konular” grubuna %d anahtar kelime eklendi."
 msgstr[1] "“Kurslar ve konular” grubuna %d anahtar kelime eklendi."
 
-#: includes/seo/class-seo-admin.php:470
+#: includes/seo/class-seo-admin.php:472
 msgid "The library already has every course, path and category name."
 msgstr "Kütüphanede tüm kurs, yol ve kategori adları zaten var."
 
-#: includes/seo/class-seo-admin.php:531
+#: includes/seo/class-seo-admin.php:533
 msgid "The XML sitemap is live"
 msgstr "XML site haritası yayında"
 
-#: includes/seo/class-seo-admin.php:531
+#: includes/seo/class-seo-admin.php:533
 msgid "The XML sitemap is off"
 msgstr "XML site haritası kapalı"
 
 #. translators: 1: sitemap files, 2: addresses
-#: includes/seo/class-seo-admin.php:533
+#: includes/seo/class-seo-admin.php:535
 #, php-format
 msgid "%1$d sitemap, %2$s addresses"
 msgid_plural "%1$d sitemaps, %2$s addresses"
@@ -6594,76 +6602,76 @@ msgstr[0] "%1$d site haritası, %2$s adres"
 msgstr[1] "%1$d site haritası, %2$s adres"
 
 #. translators: 1: sitemap files, 2: addresses
-#: includes/seo/class-seo-admin.php:533
+#: includes/seo/class-seo-admin.php:535
 msgid "Search engines find new pages much more slowly without it."
 msgstr ""
 "Site haritası olmadan arama motorları yeni sayfaları çok daha yavaş bulur."
 
-#: includes/seo/class-seo-admin.php:535 includes/seo/class-seo-admin.php:578
+#: includes/seo/class-seo-admin.php:537 includes/seo/class-seo-admin.php:580
 #: templates/admin/seo.php:130
 msgid "Turn on"
 msgstr "Aç"
 
-#: includes/seo/class-seo-admin.php:543
+#: includes/seo/class-seo-admin.php:545
 msgid "The site asks search engines not to index it"
 msgstr "Site, arama motorlarından kendisini dizine eklememelerini istiyor"
 
-#: includes/seo/class-seo-admin.php:543
+#: includes/seo/class-seo-admin.php:545
 msgid "robots.txt blocks every search engine"
 msgstr "robots.txt tüm arama motorlarını engelliyor"
 
-#: includes/seo/class-seo-admin.php:543
+#: includes/seo/class-seo-admin.php:545
 msgid "robots.txt lets search engines in"
 msgstr "robots.txt arama motorlarına izin veriyor"
 
-#: includes/seo/class-seo-admin.php:544
+#: includes/seo/class-seo-admin.php:546
 msgid "Settings › Reading › \"Discourage search engines\" is on."
 msgstr ""
 "Ayarlar › Okuma › “Arama motorlarının bu siteyi dizine eklemesini engelle” "
 "açık."
 
-#: includes/seo/class-seo-admin.php:544
+#: includes/seo/class-seo-admin.php:546
 msgid "The custom robots.txt has \"Disallow: /\" for every crawler."
 msgstr "Özel robots.txt dosyasında her tarayıcı (bot) için “Disallow: /” var."
 
-#: includes/seo/class-seo-admin.php:546
+#: includes/seo/class-seo-admin.php:548
 msgid "Let them in"
 msgstr "İzin ver"
 
-#: includes/seo/class-seo-admin.php:546
+#: includes/seo/class-seo-admin.php:548
 msgid "Let search engines index this site? Only do this on the live site."
 msgstr ""
 "Arama motorlarının bu siteyi dizine eklemesine izin verilsin mi? Bunu "
 "yalnızca canlı sitede yapın."
 
-#: includes/seo/class-seo-admin.php:546
+#: includes/seo/class-seo-admin.php:548
 msgid "Use automatic"
 msgstr "Otomatik olanı kullan"
 
 #. translators: %s: search engine names
-#: includes/seo/class-seo-admin.php:564
+#: includes/seo/class-seo-admin.php:566
 msgid "Google, Bing and Yandex know the site is yours"
 msgstr "Google, Bing ve Yandex sitenin size ait olduğunu biliyor"
 
 #. translators: %s: search engine names
-#: includes/seo/class-seo-admin.php:564
+#: includes/seo/class-seo-admin.php:566
 #, php-format
 msgid "Not verified: %s"
 msgstr "Doğrulanmadı: %s"
 
-#: includes/seo/class-seo-admin.php:565
+#: includes/seo/class-seo-admin.php:567
 msgid ""
 "Add the codes on the Search engines tab to see your pages in their tools."
 msgstr ""
 "Sayfalarınızı bu araçlarda görmek için Arama motorları sekmesindeki kodları "
 "ekleyin."
 
-#: includes/seo/class-seo-admin.php:567
+#: includes/seo/class-seo-admin.php:569
 msgid "Add codes"
 msgstr "Kod ekle"
 
 #. translators: %d: number of addresses
-#: includes/seo/class-seo-admin.php:575
+#: includes/seo/class-seo-admin.php:577
 #, php-format
 msgid "Instant indexing sent %d address this week"
 msgid_plural "Instant indexing sent %d addresses this week"
@@ -6671,11 +6679,11 @@ msgstr[0] "Anında dizine ekleme bu hafta %d adres gönderdi"
 msgstr[1] "Anında dizine ekleme bu hafta %d adres gönderdi"
 
 #. translators: %d: number of addresses
-#: includes/seo/class-seo-admin.php:575
+#: includes/seo/class-seo-admin.php:577
 msgid "Instant indexing (IndexNow) is off"
 msgstr "Anında dizine ekleme (IndexNow) kapalı"
 
-#: includes/seo/class-seo-admin.php:576
+#: includes/seo/class-seo-admin.php:578
 msgid ""
 "With it, Bing, Yandex, Yahoo and DuckDuckGo learn about new pages in "
 "minutes."
@@ -6683,51 +6691,51 @@ msgstr ""
 "Bu özellikle Bing, Yandex, Yahoo ve DuckDuckGo yeni sayfalardan dakikalar "
 "içinde haberdar olur."
 
-#: includes/seo/class-seo-admin.php:585
+#: includes/seo/class-seo-admin.php:587
 msgid "The home page has a title and a description"
 msgstr "Ana sayfanın bir başlığı ve açıklaması var"
 
-#: includes/seo/class-seo-admin.php:585
+#: includes/seo/class-seo-admin.php:587
 msgid "The home page has no description"
 msgstr "Ana sayfanın açıklaması yok"
 
-#: includes/seo/class-seo-admin.php:586
+#: includes/seo/class-seo-admin.php:588
 msgid "Search results show it under your site name."
 msgstr "Arama sonuçları bunu site adınızın altında gösterir."
 
-#: includes/seo/class-seo-admin.php:588
+#: includes/seo/class-seo-admin.php:590
 msgid "Write it"
 msgstr "Yaz"
 
 #. translators: %d: number of pages
-#: includes/seo/class-seo-admin.php:594
+#: includes/seo/class-seo-admin.php:596
 msgid "Every page has a meta description"
 msgstr "Her sayfanın meta açıklaması var"
 
 #. translators: %d: number of pages
-#: includes/seo/class-seo-admin.php:594
+#: includes/seo/class-seo-admin.php:596
 #, php-format
 msgid "%d page has no meta description"
 msgid_plural "%d pages have no meta description"
 msgstr[0] "%d sayfanın meta açıklaması yok"
 msgstr[1] "%d sayfanın meta açıklaması yok"
 
-#: includes/seo/class-seo-admin.php:595
+#: includes/seo/class-seo-admin.php:597
 msgid "Auto SEO writes one from the text."
 msgstr "Otomatik SEO metinden bir açıklama yazar."
 
-#: includes/seo/class-seo-admin.php:597 includes/seo/class-seo-admin.php:606
-#: includes/seo/class-seo-admin.php:615 includes/seo/class-seo-admin.php:625
+#: includes/seo/class-seo-admin.php:599 includes/seo/class-seo-admin.php:608
+#: includes/seo/class-seo-admin.php:617 includes/seo/class-seo-admin.php:627
 msgid "Fill in"
 msgstr "Doldur"
 
 #. translators: %d: number of pages
-#: includes/seo/class-seo-admin.php:603
+#: includes/seo/class-seo-admin.php:605
 msgid "Every page has an SEO title"
 msgstr "Her sayfanın SEO başlığı var"
 
 #. translators: %d: number of pages
-#: includes/seo/class-seo-admin.php:603
+#: includes/seo/class-seo-admin.php:605
 #, php-format
 msgid "%d page uses only its type's title template"
 msgid_plural "%d pages use only their type's title template"
@@ -6735,24 +6743,24 @@ msgstr[0] "%d sayfa yalnızca kendi türünün başlık şablonunu kullanıyor"
 msgstr[1] "%d sayfa yalnızca kendi türünün başlık şablonunu kullanıyor"
 
 #. translators: %d: number of pages
-#: includes/seo/class-seo-admin.php:612
+#: includes/seo/class-seo-admin.php:614
 msgid "The keyword library is empty"
 msgstr "Anahtar kelime kütüphanesi boş"
 
 #. translators: %d: number of pages
-#: includes/seo/class-seo-admin.php:612
+#: includes/seo/class-seo-admin.php:614
 msgid "Every page targets a keyword"
 msgstr "Her sayfa bir anahtar kelimeyi hedefliyor"
 
 #. translators: %d: number of pages
-#: includes/seo/class-seo-admin.php:612
+#: includes/seo/class-seo-admin.php:614
 #, php-format
 msgid "%d page has no focus keyword"
 msgid_plural "%d pages have no focus keyword"
 msgstr[0] "%d sayfanın odak anahtar kelimesi yok"
 msgstr[1] "%d sayfanın odak anahtar kelimesi yok"
 
-#: includes/seo/class-seo-admin.php:613
+#: includes/seo/class-seo-admin.php:615
 msgid ""
 "Add the phrases your students search for; Auto SEO matches them with your "
 "pages."
@@ -6760,170 +6768,170 @@ msgstr ""
 "Öğrencilerinizin aradığı ifadeleri ekleyin; Otomatik SEO bunları "
 "sayfalarınızla eşleştirir."
 
-#: includes/seo/class-seo-admin.php:615
+#: includes/seo/class-seo-admin.php:617
 msgid "Add keywords"
 msgstr "Anahtar kelime ekle"
 
 #. translators: %d: number of images
-#: includes/seo/class-seo-admin.php:622
+#: includes/seo/class-seo-admin.php:624
 msgid "Every image has alt text"
 msgstr "Her görselin alt metni var"
 
 #. translators: %d: number of images
-#: includes/seo/class-seo-admin.php:622
+#: includes/seo/class-seo-admin.php:624
 #, php-format
 msgid "%d image has no alt text"
 msgid_plural "%d images have no alt text"
 msgstr[0] "%d görselin alt metni yok"
 msgstr[1] "%d görselin alt metni yok"
 
-#: includes/seo/class-seo-admin.php:623
+#: includes/seo/class-seo-admin.php:625
 msgid "Image search and screen readers rely on it."
 msgstr "Görsel arama ve ekran okuyucular buna dayanır."
 
 #. translators: %d: number of keywords
-#: includes/seo/class-seo-admin.php:631
+#: includes/seo/class-seo-admin.php:633
 msgid "No two pages chase the same keyword"
 msgstr "Aynı anahtar kelimeyi hedefleyen iki sayfa yok"
 
 #. translators: %d: number of keywords
-#: includes/seo/class-seo-admin.php:631
+#: includes/seo/class-seo-admin.php:633
 #, php-format
 msgid "%d keyword is the focus of two or more pages"
 msgid_plural "%d keywords are the focus of two or more pages"
 msgstr[0] "%d anahtar kelime iki veya daha fazla sayfanın odağında"
 msgstr[1] "%d anahtar kelime iki veya daha fazla sayfanın odağında"
 
-#: includes/seo/class-seo-admin.php:642
+#: includes/seo/class-seo-admin.php:644
 msgid "logo"
 msgstr "logo"
 
-#: includes/seo/class-seo-admin.php:643
+#: includes/seo/class-seo-admin.php:645
 msgid "email or phone"
 msgstr "e-posta veya telefon"
 
-#: includes/seo/class-seo-admin.php:644
+#: includes/seo/class-seo-admin.php:646
 msgid "social profiles"
 msgstr "sosyal medya profilleri"
 
-#: includes/seo/class-seo-admin.php:651
+#: includes/seo/class-seo-admin.php:653
 msgid "The organisation's details are complete"
 msgstr "Kuruluş bilgileri eksiksiz"
 
-#: includes/seo/class-seo-admin.php:651
+#: includes/seo/class-seo-admin.php:653
 msgid "The organisation's details are not complete"
 msgstr "Kuruluş bilgileri eksik"
 
 #. translators: %s: missing details
-#: includes/seo/class-seo-admin.php:653
+#: includes/seo/class-seo-admin.php:655
 #, php-format
 msgid "Missing: %s. Google shows them in its knowledge panel."
 msgstr "Eksik: %s. Google bunları bilgi panelinde gösterir."
 
-#: includes/seo/class-seo-admin.php:655
+#: includes/seo/class-seo-admin.php:657
 msgid "Complete"
 msgstr "Tamamla"
 
-#: includes/seo/class-seo-admin.php:660
+#: includes/seo/class-seo-admin.php:662
 msgid "Media pages lead straight to the file"
 msgstr "Medya sayfaları doğrudan dosyaya gidiyor"
 
-#: includes/seo/class-seo-admin.php:660
+#: includes/seo/class-seo-admin.php:662
 msgid "Thin media pages can be indexed"
 msgstr "İçeriği zayıf medya sayfaları dizine eklenebilir"
 
-#: includes/seo/class-seo-admin.php:663
+#: includes/seo/class-seo-admin.php:665
 msgid "Fix"
 msgstr "Düzelt"
 
 #. translators: %d: number of redirects
-#: includes/seo/class-seo-admin.php:671
+#: includes/seo/class-seo-admin.php:673
 msgid "No redirect leads to another redirect"
 msgstr "Hiçbir yönlendirme başka bir yönlendirmeye gitmiyor"
 
 #. translators: %d: number of redirects
-#: includes/seo/class-seo-admin.php:671
+#: includes/seo/class-seo-admin.php:673
 #, php-format
 msgid "%d redirect leads to another redirect"
 msgid_plural "%d redirects lead to another redirect"
 msgstr[0] "%d yönlendirme başka bir yönlendirmeye gidiyor"
 msgstr[1] "%d yönlendirme başka bir yönlendirmeye gidiyor"
 
-#: includes/seo/class-seo-admin.php:674
+#: includes/seo/class-seo-admin.php:676
 msgid "Straighten"
 msgstr "Düzleştir"
 
 #. translators: %d: number of addresses
-#: includes/seo/class-seo-admin.php:681
+#: includes/seo/class-seo-admin.php:683
 msgid "No missing pages asked for"
 msgstr "İstenen eksik sayfa yok"
 
 #. translators: %d: number of addresses
-#: includes/seo/class-seo-admin.php:681
+#: includes/seo/class-seo-admin.php:683
 #, php-format
 msgid "%d missing address was asked for"
 msgid_plural "%d missing addresses were asked for"
 msgstr[0] "%d eksik adres istendi"
 msgstr[1] "%d eksik adres istendi"
 
-#: includes/seo/class-seo-admin.php:682
+#: includes/seo/class-seo-admin.php:684
 msgid "Redirect them to a page that works."
 msgstr "Bunları çalışan bir sayfaya yönlendirin."
 
-#: includes/seo/class-seo-admin.php:690
+#: includes/seo/class-seo-admin.php:692
 msgid "Visits are measured"
 msgstr "Ziyaretler ölçülüyor"
 
-#: includes/seo/class-seo-admin.php:690
+#: includes/seo/class-seo-admin.php:692
 msgid "No analytics tag is set"
 msgstr "Analitik etiketi ayarlanmamış"
 
-#: includes/seo/class-seo-admin.php:691
+#: includes/seo/class-seo-admin.php:693
 msgid "Add Google Analytics, Tag Manager, Yandex Metrica or Clarity."
 msgstr "Google Analytics, Tag Manager, Yandex Metrica veya Clarity ekleyin."
 
-#: includes/seo/class-seo-admin.php:693 templates/admin/seo.php:589
+#: includes/seo/class-seo-admin.php:695 templates/admin/seo.php:589
 #: templates/dashboard/settings.php:95 templates/dashboard/settings.php:112
 msgid "Add"
 msgstr "Ekle"
 
-#: includes/seo/class-seo-admin.php:728
+#: includes/seo/class-seo-admin.php:730
 msgid "Verified, sitemap in robots.txt"
 msgstr "Doğrulandı, site haritası robots.txt dosyasında"
 
-#: includes/seo/class-seo-admin.php:728 includes/seo/class-seo-admin.php:729
-#: includes/seo/class-seo-admin.php:732 includes/seo/class-seo-admin.php:733
+#: includes/seo/class-seo-admin.php:730 includes/seo/class-seo-admin.php:731
 #: includes/seo/class-seo-admin.php:734 includes/seo/class-seo-admin.php:735
+#: includes/seo/class-seo-admin.php:736 includes/seo/class-seo-admin.php:737
 msgid "Verified"
 msgstr "Doğrulandı"
 
-#: includes/seo/class-seo-admin.php:728 includes/seo/class-seo-admin.php:729
-#: includes/seo/class-seo-admin.php:732 includes/seo/class-seo-admin.php:733
-#: includes/seo/class-seo-admin.php:734
+#: includes/seo/class-seo-admin.php:730 includes/seo/class-seo-admin.php:731
+#: includes/seo/class-seo-admin.php:734 includes/seo/class-seo-admin.php:735
+#: includes/seo/class-seo-admin.php:736
 msgid "Verification code not set"
 msgstr "Doğrulama kodu ayarlanmamış"
 
-#: includes/seo/class-seo-admin.php:729 includes/seo/class-seo-admin.php:732
+#: includes/seo/class-seo-admin.php:731 includes/seo/class-seo-admin.php:734
 msgid "Verified, instant indexing on"
 msgstr "Doğrulandı, anında dizine ekleme açık"
 
-#: includes/seo/class-seo-admin.php:730
+#: includes/seo/class-seo-admin.php:732
 msgid "Uses Bing's index"
 msgstr "Bing’in dizinini kullanır"
 
-#: includes/seo/class-seo-admin.php:731
+#: includes/seo/class-seo-admin.php:733
 msgid "Uses Bing's index and IndexNow"
 msgstr "Bing’in dizinini ve IndexNow’u kullanır"
 
-#: includes/seo/class-seo-admin.php:733 includes/seo/class-seo-admin.php:734
+#: includes/seo/class-seo-admin.php:735 includes/seo/class-seo-admin.php:736
 msgid "Reached through IndexNow"
 msgstr "IndexNow üzerinden ulaşılır"
 
-#: includes/seo/class-seo-admin.php:735
+#: includes/seo/class-seo-admin.php:737
 msgid "Verified, link push on"
 msgstr "Doğrulandı, bağlantı gönderimi açık"
 
-#: includes/seo/class-seo-admin.php:735
+#: includes/seo/class-seo-admin.php:737
 msgid "Optional: for visitors in China"
 msgstr "İsteğe bağlı: Çin’deki ziyaretçiler için"
 
@@ -15063,11 +15071,10 @@ msgstr ""
 #: templates/admin/seo.php:507
 msgid ""
 "robots.txt tells crawlers where not to go; llms.txt is a short guide to the "
-"site for AI assistants and AI search."
+"site for assistants and answer engines."
 msgstr ""
-"robots.txt, tarayıcılara (botlara) nereye gitmemeleri gerektiğini söyler; "
-"llms.txt ise yapay zekâ asistanları ve yapay zekâ araması için siteye dair "
-"kısa bir rehberdir."
+"robots.txt tarayıcılara nereye girmeyeceklerini söyler; llms.txt asistanlar "
+"ve yanıt motorları için siteye dair kısa bir rehberdir."
 
 #: templates/admin/seo.php:509
 msgid "Keep crawlers out of private pages"
@@ -15079,16 +15086,16 @@ msgid ""
 msgstr "Sepet, ödeme, hesap, öğrenci paneli, giriş ve arama sonuçları."
 
 #: templates/admin/seo.php:510
-msgid "Turn away AI training crawlers"
-msgstr "Yapay zekâ eğitim tarayıcılarını (botlarını) engelle"
+msgid "Turn away crawlers that collect pages for model training"
+msgstr "Model eğitimi için sayfa toplayan tarayıcıları engelle"
 
 #: templates/admin/seo.php:510
 msgid "Blocks: "
 msgstr "Engellenenler: "
 
 #: templates/admin/seo.php:510
-msgid "AI search stays open: "
-msgstr "Yapay zekâ araması açık kalır: "
+msgid "Search assistants stay open: "
+msgstr "Arama asistanları açık kalır: "
 
 #: templates/admin/seo.php:511
 msgid "Custom robots.txt"
@@ -15244,6 +15251,16 @@ msgstr "Google’ın kurs sonuçlarında gösterilir."
 #: templates/admin/seo.php:578
 msgid "Add a redirect"
 msgstr "Yönlendirme ekle"
+
+#: templates/admin/seo.php:580 templates/admin/seo.php:607
+msgctxt "redirect: old address"
+msgid "From"
+msgstr "Kaynak"
+
+#: templates/admin/seo.php:581 templates/admin/seo.php:607
+msgctxt "redirect: new address"
+msgid "To"
+msgstr "Hedef"
 
 #: templates/admin/seo.php:583
 msgid "301 Moved for good"

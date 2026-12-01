@@ -145,22 +145,24 @@ final class SeoTest extends TestCase {
 		$this->assertSame( '/دورة/', Redirects::norm( '/%D8%AF%D9%88%D8%B1%D8%A9' ) );
 	}
 
-	public function test_wildcard_target_never_lets_the_request_pick_the_host() {
-		// On this site and on another site with its host fixed, the rest of the request is carried over.
-		$this->assertSame( '/new/a/b/', Redirects::carry( '/new/', 'a/b/' ) );
-		$this->assertSame( 'https://example.com/new/a/', Redirects::carry( 'https://example.com/new/', 'a/' ) );
-		$this->assertSame( 'https://example.com/a/', Redirects::carry( 'https://example.com/', '/a/' ) );
-		// A target that ends before its host is complete keeps only what the administrator typed.
-		$this->assertSame( 'https://', Redirects::carry( 'https://', 'evil.example/' ) );
-		$this->assertSame( 'http://example.com', Redirects::carry( 'http://example.com', '.evil.example/' ) );
-		$this->assertSame( 'example', Redirects::carry( 'example', '.evil.example/' ) );
-		$this->assertSame( '//', Redirects::carry( '//', 'evil.example/' ) );
+	public function test_wildcard_targets_keep_the_host() {
+		$this->assertTrue( Redirects::star_safe( '/new/' ) );
+		$this->assertTrue( Redirects::star_safe( 'https://example.org/new/' ) );
+		$this->assertFalse( Redirects::star_safe( 'https://' ) );
+		$this->assertFalse( Redirects::star_safe( 'https://example.org' ) );
+		$this->assertFalse( Redirects::star_safe( '//' ) );
+		$this->assertFalse( Redirects::star_safe( '/\\' ) );
+		$this->assertFalse( Redirects::star_safe( 'https://user@' ) );
+		$this->assertSame( '/new/a/b/', Redirects::fill_star( '/new/', 'a/b/' ) );
+		$this->assertSame( 'https://example.org/new/evil.com/', Redirects::fill_star( 'https://example.org/new/', '//evil.com/' ) );
+		$this->assertSame( 'https://', Redirects::fill_star( 'https://', 'evil.com/' ) );
+		$this->assertSame( 'https://example.org', Redirects::fill_star( 'https://example.org', '.evil.com/' ) );
 	}
 
 	public function test_robots_blocking_everything() {
 		$this->assertTrue( Robots::blocks_all( "User-agent: *\nDisallow: /\n" ) );
 		$this->assertFalse( Robots::blocks_all( "User-agent: *\nDisallow: /wp-admin/\n\nUser-agent: GPTBot\nDisallow: /\n" ) );
-		$this->assertContains( 'GPTBot', Robots::ai_training_bots() );
-		$this->assertNotContains( 'OAI-SearchBot', Robots::ai_training_bots() );
+		$this->assertContains( 'GPTBot', Robots::training_bots() );
+		$this->assertNotContains( 'OAI-SearchBot', Robots::training_bots() );
 	}
 }

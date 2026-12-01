@@ -26,7 +26,7 @@ final class Seo_Admin {
 		'titles'    => array( 'separator', 'home_title', 'home_desc', 'tpl_post', 'tpl_page', 'tpl_yl_course', 'tpl_yalla_path', 'tpl_product', 'tpl_term', 'tpl_archive', 'tpl_author', 'noindex_category', 'noindex_tag', 'noindex_author', 'noindex_date', 'noindex_search', 'noindex_attachment', 'noindex_paged', 'noindex_empty_terms' ),
 		'social'    => array( 'og_image', 'twitter_site', 'facebook_page', 'facebook_app' ),
 		'sitemaps'  => array( 'sitemap', 'sitemap_types', 'sitemap_tax', 'sitemap_images', 'sitemap_video', 'sitemap_people', 'sitemap_exclude' ),
-		'robots'    => array( 'robots_private', 'robots_ai', 'robots_custom', 'llms', 'llms_intro' ),
+		'robots'    => array( 'robots_private', 'robots_training', 'robots_custom', 'llms', 'llms_intro' ),
 		'schema'    => array( 'org_type', 'org_name', 'org_legal', 'org_logo', 'org_email', 'org_phone', 'org_founded', 'org_same_as', 'org_locations', 'course_mode' ),
 		'redirects' => array( 'auto_redirect_slug', 'monitor_404' ),
 		'analytics' => array( 'ga4', 'gtm', 'yandex_metrica', 'clarity', 'analytics_skip_admin' ),
@@ -405,6 +405,8 @@ final class Seo_Admin {
 		}
 		if ( '' === $from || ( 410 !== $code && '' === $to ) ) {
 			self::flash( 'b', __( 'Fill in the old address and where it should go (or choose 410 Gone).', 'yalla-lms' ) );
+		} elseif ( 410 !== $code && '*' === substr( $to, -1 ) && ! Redirects::star_safe( substr( $to, 0, -1 ) ) ) {
+			self::flash( 'b', __( 'Not added: put the full address before the * (for example /new/* or https://example.com/new/*).', 'yalla-lms' ) );
 		} elseif ( Redirects::add( $from, $to, $code ) ) {
 			self::flash( 'ok', __( 'Redirect added.', 'yalla-lms' ) );
 		} else {

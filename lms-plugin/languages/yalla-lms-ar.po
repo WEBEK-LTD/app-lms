@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla LMS 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yalla-lms\n"
-"POT-Creation-Date: 2026-12-01T22:40:57+00:00\n"
+"POT-Creation-Date: 2026-12-01T22:51:00+00:00\n"
 "PO-Revision-Date: 2026-12-01 05:48+0000\n"
 "Last-Translator: Yallapp\n"
 "Language-Team: Arabic\n"
@@ -372,7 +372,7 @@ msgstr "التقارير"
 #: includes/admin/class-yalla-admin.php:297
 #: includes/courses/class-post-types.php:114
 #: includes/integrations/compat/class-yallalms-elementor-courses.php:34
-#: includes/seo/class-robots.php:138 includes/settings/schema-strings.php:783
+#: includes/seo/class-robots.php:139 includes/settings/schema-strings.php:783
 #: templates/admin/courses.php:87 templates/admin/instructors.php:95
 #: templates/admin/instructors.php:108 templates/admin/instructors.php:215
 #: templates/admin/memberships.php:145 templates/admin/seo.php:555
@@ -438,7 +438,7 @@ msgstr "الطلاب"
 
 #. translators: %s: number
 #: includes/admin/class-yalla-admin.php:298
-#: includes/courses/class-profiles.php:473 includes/seo/class-sitemap.php:509
+#: includes/courses/class-profiles.php:473 includes/seo/class-sitemap.php:532
 #: templates/admin/instructors.php:63 templates/admin/instructors.php:171
 #: templates/admin/instructors.php:193 templates/admin/seo.php:500
 msgid "Instructors"
@@ -3770,7 +3770,7 @@ msgid "Check answer"
 msgstr "تحقّق من الإجابة"
 
 #: includes/exams/class-exam-extras.php:38
-#: includes/seo/class-seo-admin.php:634
+#: includes/seo/class-seo-admin.php:636
 #: includes/settings/schema-strings.php:368
 msgid "Review"
 msgstr "مراجعة"
@@ -3947,7 +3947,7 @@ msgid "Something else"
 msgstr "شيء آخر"
 
 #: includes/exams/class-question-reports.php:70
-#: includes/seo/class-seo-admin.php:684 templates/admin/seo.php:213
+#: includes/seo/class-seo-admin.php:686 templates/admin/seo.php:213
 #: templates/admin/seo.php:518
 msgid "Open"
 msgstr "مفتوح"
@@ -6509,37 +6509,37 @@ msgstr ""
 msgid "Search engines"
 msgstr "محركات البحث"
 
-#: includes/seo/class-redirects.php:174
+#: includes/seo/class-redirects.php:210
 msgid "This page is gone."
 msgstr "هذه الصفحة لم تعد موجودة."
 
-#: includes/seo/class-redirects.php:174
+#: includes/seo/class-redirects.php:210
 msgid "Go to the home page"
 msgstr "اذهب إلى الصفحة الرئيسية"
 
-#: includes/seo/class-robots.php:139
+#: includes/seo/class-robots.php:140
 msgid "Learning paths"
 msgstr "المسارات التعليمية"
 
-#: includes/seo/class-robots.php:140 includes/settings/schema-strings.php:36
+#: includes/seo/class-robots.php:141 includes/settings/schema-strings.php:36
 #: templates/admin/seo.php:254 templates/notifications/list.php:54
 msgid "Pages"
 msgstr "الصفحات"
 
-#: includes/seo/class-robots.php:141
+#: includes/seo/class-robots.php:142
 msgid "Articles"
 msgstr "المقالات"
 
-#: includes/seo/class-robots.php:142 templates/admin/memberships.php:42
+#: includes/seo/class-robots.php:143 templates/admin/memberships.php:42
 #: templates/admin/side.php:37
 msgid "Store"
 msgstr "المتجر"
 
-#: includes/seo/class-robots.php:173
+#: includes/seo/class-robots.php:174
 msgid "Optional"
 msgstr "اختياري"
 
-#: includes/seo/class-robots.php:174 templates/admin/seo.php:125
+#: includes/seo/class-robots.php:175 templates/admin/seo.php:125
 #: templates/admin/seo.php:210 templates/admin/seo.php:494
 msgid "Sitemap"
 msgstr "خريطة الموقع"
@@ -6588,27 +6588,35 @@ msgid "Fill in the old address and where it should go (or choose 410 Gone)."
 msgstr "أدخل الرابط القديم والوجهة الجديدة (أو اختر «410 حُذف نهائيًا»)."
 
 #: includes/seo/class-seo-admin.php:409
+msgid ""
+"Not added: put the full address before the * (for example /new/* or "
+"https://example.com/new/*)."
+msgstr ""
+"لم يُضف: اكتب العنوان كاملًا قبل علامة * (مثل /new/* أو "
+"https://example.com/new/*)."
+
+#: includes/seo/class-seo-admin.php:411
 msgid "Redirect added."
 msgstr "تمت إضافة التحويل."
 
-#: includes/seo/class-seo-admin.php:411
+#: includes/seo/class-seo-admin.php:413
 msgid "Not added: an address cannot lead to itself."
 msgstr "لم تتم الإضافة: لا يمكن تحويل رابط إلى نفسه."
 
-#: includes/seo/class-seo-admin.php:420
+#: includes/seo/class-seo-admin.php:422
 msgid "Redirect removed."
 msgstr "تمت إزالة التحويل."
 
-#: includes/seo/class-seo-admin.php:437
+#: includes/seo/class-seo-admin.php:439
 msgid "Cleared."
 msgstr "تم المسح."
 
-#: includes/seo/class-seo-admin.php:447
+#: includes/seo/class-seo-admin.php:449
 msgid "That keyword is not in the library."
 msgstr "هذه الكلمة المفتاحية غير موجودة في المكتبة."
 
 #. translators: %d: number of keywords
-#: includes/seo/class-seo-admin.php:468
+#: includes/seo/class-seo-admin.php:470
 #, php-format
 msgid "%d keyword added to \"Courses and topics\"."
 msgid_plural "%d keywords added to \"Courses and topics\"."
@@ -6619,20 +6627,20 @@ msgstr[3] "تمت إضافة %d كلمات مفتاحية إلى «الكورس�
 msgstr[4] "تمت إضافة %d كلمة مفتاحية إلى «الكورسات والموضوعات»."
 msgstr[5] "تمت إضافة %d كلمة مفتاحية إلى «الكورسات والموضوعات»."
 
-#: includes/seo/class-seo-admin.php:470
+#: includes/seo/class-seo-admin.php:472
 msgid "The library already has every course, path and category name."
 msgstr "المكتبة تحتوي بالفعل على أسماء كل الكورسات والمسارات والتصنيفات."
 
-#: includes/seo/class-seo-admin.php:531
+#: includes/seo/class-seo-admin.php:533
 msgid "The XML sitemap is live"
 msgstr "خريطة الموقع XML تعمل"
 
-#: includes/seo/class-seo-admin.php:531
+#: includes/seo/class-seo-admin.php:533
 msgid "The XML sitemap is off"
 msgstr "خريطة الموقع XML متوقفة"
 
 #. translators: 1: sitemap files, 2: addresses
-#: includes/seo/class-seo-admin.php:533
+#: includes/seo/class-seo-admin.php:535
 #, php-format
 msgid "%1$d sitemap, %2$s addresses"
 msgid_plural "%1$d sitemaps, %2$s addresses"
@@ -6644,71 +6652,71 @@ msgstr[4] "%1$d خريطة موقع، عدد الروابط: %2$s"
 msgstr[5] "%1$d خريطة موقع، عدد الروابط: %2$s"
 
 #. translators: 1: sitemap files, 2: addresses
-#: includes/seo/class-seo-admin.php:533
+#: includes/seo/class-seo-admin.php:535
 msgid "Search engines find new pages much more slowly without it."
 msgstr "بدونها تكتشف محركات البحث الصفحات الجديدة ببطء أكبر بكثير."
 
-#: includes/seo/class-seo-admin.php:535 includes/seo/class-seo-admin.php:578
+#: includes/seo/class-seo-admin.php:537 includes/seo/class-seo-admin.php:580
 #: templates/admin/seo.php:130
 msgid "Turn on"
 msgstr "تفعيل"
 
-#: includes/seo/class-seo-admin.php:543
+#: includes/seo/class-seo-admin.php:545
 msgid "The site asks search engines not to index it"
 msgstr "الموقع يطلب من محركات البحث عدم أرشفته"
 
-#: includes/seo/class-seo-admin.php:543
+#: includes/seo/class-seo-admin.php:545
 msgid "robots.txt blocks every search engine"
 msgstr "robots.txt يحجب كل محركات البحث"
 
-#: includes/seo/class-seo-admin.php:543
+#: includes/seo/class-seo-admin.php:545
 msgid "robots.txt lets search engines in"
 msgstr "robots.txt يسمح لمحركات البحث بالدخول"
 
-#: includes/seo/class-seo-admin.php:544
+#: includes/seo/class-seo-admin.php:546
 msgid "Settings › Reading › \"Discourage search engines\" is on."
 msgstr ""
 "خيار الإعدادات › القراءة › «منع محركات البحث من أرشفة هذا الموقع» مفعّل."
 
-#: includes/seo/class-seo-admin.php:544
+#: includes/seo/class-seo-admin.php:546
 msgid "The custom robots.txt has \"Disallow: /\" for every crawler."
 msgstr "ملف robots.txt المخصص يحتوي على «Disallow: /» لكل الزواحف."
 
-#: includes/seo/class-seo-admin.php:546
+#: includes/seo/class-seo-admin.php:548
 msgid "Let them in"
 msgstr "السماح لها"
 
-#: includes/seo/class-seo-admin.php:546
+#: includes/seo/class-seo-admin.php:548
 msgid "Let search engines index this site? Only do this on the live site."
 msgstr ""
 "هل تسمح لمحركات البحث بأرشفة هذا الموقع؟ افعل ذلك على الموقع الفعلي فقط."
 
-#: includes/seo/class-seo-admin.php:546
+#: includes/seo/class-seo-admin.php:548
 msgid "Use automatic"
 msgstr "استخدام التلقائي"
 
 #. translators: %s: search engine names
-#: includes/seo/class-seo-admin.php:564
+#: includes/seo/class-seo-admin.php:566
 msgid "Google, Bing and Yandex know the site is yours"
 msgstr "تعرف Google وBing وYandex أن الموقع ملكك"
 
 #. translators: %s: search engine names
-#: includes/seo/class-seo-admin.php:564
+#: includes/seo/class-seo-admin.php:566
 #, php-format
 msgid "Not verified: %s"
 msgstr "لم يتم التحقق: %s"
 
-#: includes/seo/class-seo-admin.php:565
+#: includes/seo/class-seo-admin.php:567
 msgid ""
 "Add the codes on the Search engines tab to see your pages in their tools."
 msgstr "أضف الأكواد في تبويب «محركات البحث» لترى صفحاتك في أدواتها."
 
-#: includes/seo/class-seo-admin.php:567
+#: includes/seo/class-seo-admin.php:569
 msgid "Add codes"
 msgstr "إضافة الأكواد"
 
 #. translators: %d: number of addresses
-#: includes/seo/class-seo-admin.php:575
+#: includes/seo/class-seo-admin.php:577
 #, php-format
 msgid "Instant indexing sent %d address this week"
 msgid_plural "Instant indexing sent %d addresses this week"
@@ -6720,40 +6728,40 @@ msgstr[4] "أرسلت الأرشفة الفورية %d رابطًا هذا ال�
 msgstr[5] "أرسلت الأرشفة الفورية %d رابط هذا الأسبوع"
 
 #. translators: %d: number of addresses
-#: includes/seo/class-seo-admin.php:575
+#: includes/seo/class-seo-admin.php:577
 msgid "Instant indexing (IndexNow) is off"
 msgstr "الأرشفة الفورية (IndexNow) متوقفة"
 
-#: includes/seo/class-seo-admin.php:576
+#: includes/seo/class-seo-admin.php:578
 msgid ""
 "With it, Bing, Yandex, Yahoo and DuckDuckGo learn about new pages in "
 "minutes."
 msgstr ""
 "بتفعيلها تعرف Bing وYandex وYahoo وDuckDuckGo بالصفحات الجديدة خلال دقائق."
 
-#: includes/seo/class-seo-admin.php:585
+#: includes/seo/class-seo-admin.php:587
 msgid "The home page has a title and a description"
 msgstr "للصفحة الرئيسية عنوان ووصف"
 
-#: includes/seo/class-seo-admin.php:585
+#: includes/seo/class-seo-admin.php:587
 msgid "The home page has no description"
 msgstr "الصفحة الرئيسية بلا وصف"
 
-#: includes/seo/class-seo-admin.php:586
+#: includes/seo/class-seo-admin.php:588
 msgid "Search results show it under your site name."
 msgstr "تعرضه نتائج البحث تحت اسم موقعك."
 
-#: includes/seo/class-seo-admin.php:588
+#: includes/seo/class-seo-admin.php:590
 msgid "Write it"
 msgstr "اكتبه"
 
 #. translators: %d: number of pages
-#: includes/seo/class-seo-admin.php:594
+#: includes/seo/class-seo-admin.php:596
 msgid "Every page has a meta description"
 msgstr "كل الصفحات لها وصف تعريفي (meta description)"
 
 #. translators: %d: number of pages
-#: includes/seo/class-seo-admin.php:594
+#: includes/seo/class-seo-admin.php:596
 #, php-format
 msgid "%d page has no meta description"
 msgid_plural "%d pages have no meta description"
@@ -6764,22 +6772,22 @@ msgstr[3] "%d صفحات بلا وصف تعريفي (meta description)"
 msgstr[4] "%d صفحة بلا وصف تعريفي (meta description)"
 msgstr[5] "%d صفحة بلا وصف تعريفي (meta description)"
 
-#: includes/seo/class-seo-admin.php:595
+#: includes/seo/class-seo-admin.php:597
 msgid "Auto SEO writes one from the text."
 msgstr "يكتب SEO التلقائي وصفًا من النص."
 
-#: includes/seo/class-seo-admin.php:597 includes/seo/class-seo-admin.php:606
-#: includes/seo/class-seo-admin.php:615 includes/seo/class-seo-admin.php:625
+#: includes/seo/class-seo-admin.php:599 includes/seo/class-seo-admin.php:608
+#: includes/seo/class-seo-admin.php:617 includes/seo/class-seo-admin.php:627
 msgid "Fill in"
 msgstr "تعبئة"
 
 #. translators: %d: number of pages
-#: includes/seo/class-seo-admin.php:603
+#: includes/seo/class-seo-admin.php:605
 msgid "Every page has an SEO title"
 msgstr "كل الصفحات لها عنوان SEO"
 
 #. translators: %d: number of pages
-#: includes/seo/class-seo-admin.php:603
+#: includes/seo/class-seo-admin.php:605
 #, php-format
 msgid "%d page uses only its type's title template"
 msgid_plural "%d pages use only their type's title template"
@@ -6791,17 +6799,17 @@ msgstr[4] "%d صفحة تعتمد فقط على قالب العنوان الخا
 msgstr[5] "%d صفحة تعتمد فقط على قالب العنوان الخاص بنوعها"
 
 #. translators: %d: number of pages
-#: includes/seo/class-seo-admin.php:612
+#: includes/seo/class-seo-admin.php:614
 msgid "The keyword library is empty"
 msgstr "مكتبة الكلمات المفتاحية فارغة"
 
 #. translators: %d: number of pages
-#: includes/seo/class-seo-admin.php:612
+#: includes/seo/class-seo-admin.php:614
 msgid "Every page targets a keyword"
 msgstr "كل الصفحات تستهدف كلمة مفتاحية"
 
 #. translators: %d: number of pages
-#: includes/seo/class-seo-admin.php:612
+#: includes/seo/class-seo-admin.php:614
 #, php-format
 msgid "%d page has no focus keyword"
 msgid_plural "%d pages have no focus keyword"
@@ -6812,23 +6820,23 @@ msgstr[3] "%d صفحات بلا كلمة مفتاحية رئيسية"
 msgstr[4] "%d صفحة بلا كلمة مفتاحية رئيسية"
 msgstr[5] "%d صفحة بلا كلمة مفتاحية رئيسية"
 
-#: includes/seo/class-seo-admin.php:613
+#: includes/seo/class-seo-admin.php:615
 msgid ""
 "Add the phrases your students search for; Auto SEO matches them with your "
 "pages."
 msgstr "أضف العبارات التي يبحث عنها طلابك، وسيطابقها SEO التلقائي مع صفحاتك."
 
-#: includes/seo/class-seo-admin.php:615
+#: includes/seo/class-seo-admin.php:617
 msgid "Add keywords"
 msgstr "إضافة كلمات مفتاحية"
 
 #. translators: %d: number of images
-#: includes/seo/class-seo-admin.php:622
+#: includes/seo/class-seo-admin.php:624
 msgid "Every image has alt text"
 msgstr "كل الصور لها نص بديل"
 
 #. translators: %d: number of images
-#: includes/seo/class-seo-admin.php:622
+#: includes/seo/class-seo-admin.php:624
 #, php-format
 msgid "%d image has no alt text"
 msgid_plural "%d images have no alt text"
@@ -6839,17 +6847,17 @@ msgstr[3] "%d صور بلا نص بديل"
 msgstr[4] "%d صورة بلا نص بديل"
 msgstr[5] "%d صورة بلا نص بديل"
 
-#: includes/seo/class-seo-admin.php:623
+#: includes/seo/class-seo-admin.php:625
 msgid "Image search and screen readers rely on it."
 msgstr "يعتمد عليه البحث عن الصور وقارئات الشاشة."
 
 #. translators: %d: number of keywords
-#: includes/seo/class-seo-admin.php:631
+#: includes/seo/class-seo-admin.php:633
 msgid "No two pages chase the same keyword"
 msgstr "لا توجد صفحتان تستهدفان الكلمة المفتاحية نفسها"
 
 #. translators: %d: number of keywords
-#: includes/seo/class-seo-admin.php:631
+#: includes/seo/class-seo-admin.php:633
 #, php-format
 msgid "%d keyword is the focus of two or more pages"
 msgid_plural "%d keywords are the focus of two or more pages"
@@ -6860,55 +6868,55 @@ msgstr[3] "%d كلمات مفتاحية رئيسية لصفحتين أو أكث�
 msgstr[4] "%d كلمة مفتاحية رئيسية لصفحتين أو أكثر"
 msgstr[5] "%d كلمة مفتاحية رئيسية لصفحتين أو أكثر"
 
-#: includes/seo/class-seo-admin.php:642
+#: includes/seo/class-seo-admin.php:644
 msgid "logo"
 msgstr "الشعار"
 
-#: includes/seo/class-seo-admin.php:643
+#: includes/seo/class-seo-admin.php:645
 msgid "email or phone"
 msgstr "البريد الإلكتروني أو الهاتف"
 
-#: includes/seo/class-seo-admin.php:644
+#: includes/seo/class-seo-admin.php:646
 msgid "social profiles"
 msgstr "حسابات التواصل الاجتماعي"
 
-#: includes/seo/class-seo-admin.php:651
+#: includes/seo/class-seo-admin.php:653
 msgid "The organisation's details are complete"
 msgstr "بيانات المؤسسة مكتملة"
 
-#: includes/seo/class-seo-admin.php:651
+#: includes/seo/class-seo-admin.php:653
 msgid "The organisation's details are not complete"
 msgstr "بيانات المؤسسة غير مكتملة"
 
 #. translators: %s: missing details
-#: includes/seo/class-seo-admin.php:653
+#: includes/seo/class-seo-admin.php:655
 #, php-format
 msgid "Missing: %s. Google shows them in its knowledge panel."
 msgstr "ينقص: %s. تعرضها Google في لوحة المعرفة."
 
-#: includes/seo/class-seo-admin.php:655
+#: includes/seo/class-seo-admin.php:657
 msgid "Complete"
 msgstr "إكمال"
 
-#: includes/seo/class-seo-admin.php:660
+#: includes/seo/class-seo-admin.php:662
 msgid "Media pages lead straight to the file"
 msgstr "صفحات الوسائط تحوّل مباشرة إلى الملف"
 
-#: includes/seo/class-seo-admin.php:660
+#: includes/seo/class-seo-admin.php:662
 msgid "Thin media pages can be indexed"
 msgstr "صفحات الوسائط الفقيرة بالمحتوى قابلة للأرشفة"
 
-#: includes/seo/class-seo-admin.php:663
+#: includes/seo/class-seo-admin.php:665
 msgid "Fix"
 msgstr "إصلاح"
 
 #. translators: %d: number of redirects
-#: includes/seo/class-seo-admin.php:671
+#: includes/seo/class-seo-admin.php:673
 msgid "No redirect leads to another redirect"
 msgstr "لا يوجد تحويل يؤدي إلى تحويل آخر"
 
 #. translators: %d: number of redirects
-#: includes/seo/class-seo-admin.php:671
+#: includes/seo/class-seo-admin.php:673
 #, php-format
 msgid "%d redirect leads to another redirect"
 msgid_plural "%d redirects lead to another redirect"
@@ -6919,17 +6927,17 @@ msgstr[3] "%d تحويلات تؤدي إلى تحويل آخر"
 msgstr[4] "%d تحويلًا يؤدي إلى تحويل آخر"
 msgstr[5] "%d تحويل يؤدي إلى تحويل آخر"
 
-#: includes/seo/class-seo-admin.php:674
+#: includes/seo/class-seo-admin.php:676
 msgid "Straighten"
 msgstr "اختصار"
 
 #. translators: %d: number of addresses
-#: includes/seo/class-seo-admin.php:681
+#: includes/seo/class-seo-admin.php:683
 msgid "No missing pages asked for"
 msgstr "لم يطلب أحد صفحات غير موجودة"
 
 #. translators: %d: number of addresses
-#: includes/seo/class-seo-admin.php:681
+#: includes/seo/class-seo-admin.php:683
 #, php-format
 msgid "%d missing address was asked for"
 msgid_plural "%d missing addresses were asked for"
@@ -6940,64 +6948,64 @@ msgstr[3] "طُلبت %d روابط غير موجودة"
 msgstr[4] "طُلب %d رابطًا غير موجود"
 msgstr[5] "طُلب %d رابط غير موجود"
 
-#: includes/seo/class-seo-admin.php:682
+#: includes/seo/class-seo-admin.php:684
 msgid "Redirect them to a page that works."
 msgstr "حوّلها إلى صفحة تعمل."
 
-#: includes/seo/class-seo-admin.php:690
+#: includes/seo/class-seo-admin.php:692
 msgid "Visits are measured"
 msgstr "الزيارات تُقاس"
 
-#: includes/seo/class-seo-admin.php:690
+#: includes/seo/class-seo-admin.php:692
 msgid "No analytics tag is set"
 msgstr "لم يُضبط أي كود تحليلات"
 
-#: includes/seo/class-seo-admin.php:691
+#: includes/seo/class-seo-admin.php:693
 msgid "Add Google Analytics, Tag Manager, Yandex Metrica or Clarity."
 msgstr "أضف Google Analytics أو Tag Manager أو Yandex Metrica أو Clarity."
 
-#: includes/seo/class-seo-admin.php:693 templates/admin/seo.php:589
+#: includes/seo/class-seo-admin.php:695 templates/admin/seo.php:589
 #: templates/dashboard/settings.php:95 templates/dashboard/settings.php:112
 msgid "Add"
 msgstr "إضافة"
 
-#: includes/seo/class-seo-admin.php:728
+#: includes/seo/class-seo-admin.php:730
 msgid "Verified, sitemap in robots.txt"
 msgstr "تم التحقق، وخريطة الموقع مذكورة في robots.txt"
 
-#: includes/seo/class-seo-admin.php:728 includes/seo/class-seo-admin.php:729
-#: includes/seo/class-seo-admin.php:732 includes/seo/class-seo-admin.php:733
+#: includes/seo/class-seo-admin.php:730 includes/seo/class-seo-admin.php:731
 #: includes/seo/class-seo-admin.php:734 includes/seo/class-seo-admin.php:735
+#: includes/seo/class-seo-admin.php:736 includes/seo/class-seo-admin.php:737
 msgid "Verified"
 msgstr "تم التحقق"
 
-#: includes/seo/class-seo-admin.php:728 includes/seo/class-seo-admin.php:729
-#: includes/seo/class-seo-admin.php:732 includes/seo/class-seo-admin.php:733
-#: includes/seo/class-seo-admin.php:734
+#: includes/seo/class-seo-admin.php:730 includes/seo/class-seo-admin.php:731
+#: includes/seo/class-seo-admin.php:734 includes/seo/class-seo-admin.php:735
+#: includes/seo/class-seo-admin.php:736
 msgid "Verification code not set"
 msgstr "لم يُضبط كود التحقق"
 
-#: includes/seo/class-seo-admin.php:729 includes/seo/class-seo-admin.php:732
+#: includes/seo/class-seo-admin.php:731 includes/seo/class-seo-admin.php:734
 msgid "Verified, instant indexing on"
 msgstr "تم التحقق، والأرشفة الفورية مفعّلة"
 
-#: includes/seo/class-seo-admin.php:730
+#: includes/seo/class-seo-admin.php:732
 msgid "Uses Bing's index"
 msgstr "يستخدم فهرس Bing"
 
-#: includes/seo/class-seo-admin.php:731
+#: includes/seo/class-seo-admin.php:733
 msgid "Uses Bing's index and IndexNow"
 msgstr "يستخدم فهرس Bing وIndexNow"
 
-#: includes/seo/class-seo-admin.php:733 includes/seo/class-seo-admin.php:734
+#: includes/seo/class-seo-admin.php:735 includes/seo/class-seo-admin.php:736
 msgid "Reached through IndexNow"
 msgstr "يصله الإشعار عبر IndexNow"
 
-#: includes/seo/class-seo-admin.php:735
+#: includes/seo/class-seo-admin.php:737
 msgid "Verified, link push on"
 msgstr "تم التحقق، وإرسال الروابط مفعّل"
 
-#: includes/seo/class-seo-admin.php:735
+#: includes/seo/class-seo-admin.php:737
 msgid "Optional: for visitors in China"
 msgstr "اختياري: للزوار من الصين"
 
@@ -15055,10 +15063,10 @@ msgstr ""
 #: templates/admin/seo.php:507
 msgid ""
 "robots.txt tells crawlers where not to go; llms.txt is a short guide to the "
-"site for AI assistants and AI search."
+"site for assistants and answer engines."
 msgstr ""
-"يخبر robots.txt الزواحف بالأماكن التي لا تدخلها؛ أما llms.txt فدليل مختصر "
-"للموقع موجّه إلى مساعدات الذكاء الاصطناعي ومحركات البحث بالذكاء الاصطناعي."
+"يحدد robots.txt للزواحف الأماكن الممنوعة، وllms.txt دليل قصير للموقع موجّه "
+"للمساعدات ومحركات الإجابة."
 
 #: templates/admin/seo.php:509
 msgid "Keep crawlers out of private pages"
@@ -15071,16 +15079,16 @@ msgstr ""
 "السلة وإتمام الشراء والحساب ولوحة تحكم الطالب وتسجيل الدخول ونتائج البحث."
 
 #: templates/admin/seo.php:510
-msgid "Turn away AI training crawlers"
-msgstr "منع زواحف تدريب الذكاء الاصطناعي"
+msgid "Turn away crawlers that collect pages for model training"
+msgstr "منع الزواحف التي تجمع الصفحات لتدريب النماذج"
 
 #: templates/admin/seo.php:510
 msgid "Blocks: "
 msgstr "يحجب: "
 
 #: templates/admin/seo.php:510
-msgid "AI search stays open: "
-msgstr "يبقى مفتوحًا لبحث الذكاء الاصطناعي: "
+msgid "Search assistants stay open: "
+msgstr "تبقى مساعدات البحث مسموحًا لها: "
 
 #: templates/admin/seo.php:511
 msgid "Custom robots.txt"
@@ -15233,6 +15241,16 @@ msgstr "يظهر في نتائج الكورسات في Google."
 #: templates/admin/seo.php:578
 msgid "Add a redirect"
 msgstr "إضافة تحويل"
+
+#: templates/admin/seo.php:580 templates/admin/seo.php:607
+msgctxt "redirect: old address"
+msgid "From"
+msgstr "من"
+
+#: templates/admin/seo.php:581 templates/admin/seo.php:607
+msgctxt "redirect: new address"
+msgid "To"
+msgstr "إلى"
 
 #: templates/admin/seo.php:583
 msgid "301 Moved for good"

@@ -7,7 +7,7 @@
   - **Every search engine**: verification codes for Google, Bing, Yandex, Baidu, Naver, Seznam, Pinterest and Facebook; canonical addresses; robots rules with large image previews; previous and next links; Open Graph and X cards with image sizes and alt text; product prices for paid courses.
   - **Structured data (JSON-LD)**: the organisation and its campuses, the site with its search box, the page, breadcrumbs, articles, and **courses with everything Google's course results read**: free or paid offer with the price, course instance (online, workload from the course length), rating, instructors, what it teaches, requirements, the syllabus from the curriculum, the certificate, the number of students and the introduction video. Learning paths, course lists (the course archive and categories) and instructor profiles get their own data.
   - **XML sitemaps** (`/sitemap_index.xml`) with images, course videos, instructor profiles and, with WPML or Polylang, every language of each page; private and noindexed content stays out; `/sitemap.xml` leads to it.
-  - **robots.txt** that keeps crawlers out of private pages and can turn away AI training crawlers while AI search stays open, and **llms.txt** (a guide to the site for AI assistants and AI search).
+  - **robots.txt** that keeps crawlers out of private pages and can turn away crawlers that collect pages for model training while search assistants stay open, and **llms.txt** (a guide to the site for assistants and answer engines).
   - **Instant indexing**: IndexNow (Bing, Yandex, Seznam, Naver; Yahoo and DuckDuckGo through Bing) and Baidu, on publish, update and removal, with "Submit all".
   - **Redirects** (301, 302, 307, 308, 410, and `/old/*` for everything under an address), an automatic redirect when a page's address changes, and a **404 monitor**.
   - **Analytics**: Google Analytics 4, Google Tag Manager, Yandex Metrica and Microsoft Clarity, with each ID checked.
@@ -16,6 +16,7 @@
   - Values written by Yoast SEO, Rank Math or the Yalla Academy look are read when Yalla SEO has none. With another SEO plugin active, Yalla SEO steps aside for the page head, structured data, sitemaps and robots.txt.
 - **Toolbar redesigned.** WordPress's top bar now takes the look of the site: the active Yalla theme's panel and brand colours, its fonts and corners, Yalla's icons on every item and menu entry, the site's mark, "Edit" as the main button, a store status pill, an account chip and an account card with the photo or initials, the name and the role. On the website with the Yalla theme it is a little taller.
 - Security: "Classic WordPress" keeps the choice only from its own link (nonce).
+- Security: a redirect target ending in `*` must give the full address before the `*` (`/new/*` or `https://example.com/new/*`), so the requested path can never choose the site a visitor is sent to.
 
 ## 1.3.6
 

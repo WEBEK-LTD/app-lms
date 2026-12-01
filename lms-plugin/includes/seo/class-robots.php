@@ -4,12 +4,13 @@
  *
  * robots.txt keeps crawlers out of wp-admin, search results and the private
  * pages (cart, checkout, account, the student dashboard), points to the
- * sitemap, and can turn away AI training crawlers while AI search crawlers
- * (which bring visitors) stay welcome. A custom file replaces it.
+ * sitemap, and can turn away crawlers that collect pages for model training
+ * while search assistants (which bring visitors) stay welcome. A custom file
+ * replaces it.
  *
- * llms.txt (llmstxt.org) is a short Markdown guide to the site for AI
- * assistants and AI search: what the site is, its courses, learning paths
- * and main pages, with a line about each.
+ * llms.txt (llmstxt.org) is a short Markdown guide to the site for
+ * assistants and answer engines: what the site is, its courses, learning
+ * paths and main pages, with a line about each.
  *
  * @package YallaLMS
  */
@@ -25,13 +26,13 @@ final class Robots {
 		add_action( 'parse_request', array( $this, 'llms_txt' ), 0 );
 	}
 
-	/** @return string[] Crawlers that collect pages to train AI models (blocking them does not change search results). */
-	public static function ai_training_bots() {
+	/** @return string[] Crawlers that collect pages for model training (blocking them does not change search results). */
+	public static function training_bots() {
 		return array( 'GPTBot', 'CCBot', 'Google-Extended', 'Applebot-Extended', 'ClaudeBot', 'anthropic-ai', 'Bytespider', 'meta-externalagent', 'cohere-training-data-crawler', 'Diffbot', 'Omgilibot', 'img2dataset' );
 	}
 
-	/** @return string[] AI search crawlers and assistants fetching a page for a person: never blocked by the AI switch. */
-	public static function ai_search_bots() {
+	/** @return string[] Search assistants fetching a page for a person: never blocked by the training switch. */
+	public static function assistant_bots() {
 		return array( 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User', 'Claude-SearchBot', 'Claude-User', 'DuckAssistBot', 'MistralAI-User' );
 	}
 
@@ -58,12 +59,12 @@ final class Robots {
 			$lines[] = 'Disallow: /*?replytocom=';
 		}
 		$out = implode( "\n", $lines ) . "\n";
-		if ( Seo::opt( 'robots_ai' ) ) {
-			$out .= "\n# AI training crawlers: turned away (Yalla Admin › SEO › robots.txt). AI search stays open.\n";
-			foreach ( self::ai_training_bots() as $bot ) {
+		if ( Seo::opt( 'robots_training' ) ) {
+			$out .= "\n# Training crawlers: turned away (Yalla Admin › SEO › robots.txt). Search assistants stay open.\n";
+			foreach ( self::training_bots() as $bot ) {
 				$out .= "User-agent: {$bot}\nDisallow: /\n\n";
 			}
-			foreach ( self::ai_search_bots() as $bot ) {
+			foreach ( self::assistant_bots() as $bot ) {
 				$out .= "User-agent: {$bot}\nAllow: /\n\n";
 			}
 		}
