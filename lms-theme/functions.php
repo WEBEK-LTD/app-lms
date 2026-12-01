@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'YALLA_THEME_VERSION', '1.2.0' );
+define( 'YALLA_THEME_VERSION', '1.2.1' );
 define( 'YALLA_THEME_DIR', trailingslashit( get_template_directory() ) );
 define( 'YALLA_THEME_URI', trailingslashit( get_template_directory_uri() ) );
 

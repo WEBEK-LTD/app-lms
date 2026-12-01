@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yalla-theme\n"
-"POT-Creation-Date: 2026-12-01T05:46:46+00:00\n"
+"POT-Creation-Date: 2026-12-01T17:28:03+00:00\n"
 "PO-Revision-Date: 2026-12-01 05:48+0000\n"
 "Last-Translator: Yallapp\n"
 "Language-Team: Arabic\n"
@@ -307,7 +307,7 @@ msgstr "مقالات وأدلة وملاحظات من المدرّسين هنا.
 msgid "Categories"
 msgstr "التصنيفات"
 
-#: home.php:48 inc/templates.php:694 page-templates/instructors.php:61
+#: home.php:48 inc/templates.php:698 page-templates/instructors.php:61
 #: search.php:77 woocommerce/archive-product.php:26
 msgid "All"
 msgstr "الكل"
@@ -316,7 +316,7 @@ msgstr "الكل"
 msgid "Search articles"
 msgstr "البحث في المقالات"
 
-#: inc/assets.php:52 inc/templates.php:767 inc/templates.php:780
+#: inc/assets.php:52 inc/templates.php:771 inc/templates.php:784
 msgid "Close"
 msgstr "إغلاق"
 
@@ -485,11 +485,11 @@ msgstr "وضع الألوان"
 msgid "Follow Yalla LMS (Default theme)"
 msgstr "اتبع Yalla LMS (القالب الافتراضي)"
 
-#: inc/customizer.php:167 inc/templates.php:594 inc/templates.php:697
+#: inc/customizer.php:167 inc/templates.php:598 inc/templates.php:701
 msgid "Light"
 msgstr "فاتح"
 
-#: inc/customizer.php:168 inc/templates.php:594 inc/templates.php:698
+#: inc/customizer.php:168 inc/templates.php:598 inc/templates.php:702
 msgid "Dark"
 msgstr "داكن"
 
@@ -886,7 +886,7 @@ msgstr ""
 
 #: inc/customizer.php:390 inc/customizer.php:469
 #: inc/elementor/class-yalla-theme-widget-contact.php:74
-#: inc/template-tags.php:582 inc/templates.php:759
+#: inc/template-tags.php:582 inc/templates.php:763
 #: template-parts/page/contact.php:42
 msgid "Phone"
 msgstr "الهاتف"
@@ -3089,7 +3089,7 @@ msgstr "احصل عليه من"
 msgid "Your email"
 msgstr "بريدك الإلكتروني"
 
-#: inc/template-tags.php:694
+#: inc/template-tags.php:694 inc/templates.php:429
 msgid "Done"
 msgstr "تم"
 
@@ -3112,11 +3112,11 @@ msgid ""
 "Photos for this template (%s) are downloaded from Yallapp during import."
 msgstr "تُنزَّل صور هذا القالب (%s) من Yallapp أثناء الاستيراد."
 
-#: inc/templates.php:188 inc/templates.php:457
+#: inc/templates.php:188 inc/templates.php:461
 msgid "That template does not exist."
 msgstr "هذا القالب غير موجود."
 
-#: inc/templates.php:330 inc/templates.php:623
+#: inc/templates.php:330 inc/templates.php:627
 msgid "Yalla Templates"
 msgstr "قوالب Yalla"
 
@@ -3145,7 +3145,7 @@ msgstr "أنشئ الصفحات فقط"
 msgid "Not now"
 msgstr "ليس الآن"
 
-#: inc/templates.php:372 inc/templates.php:445 inc/templates.php:538
+#: inc/templates.php:372 inc/templates.php:449 inc/templates.php:542
 msgid "You can’t change the site’s design."
 msgstr "لا يمكنك تغيير تصميم الموقع."
 
@@ -3166,35 +3166,47 @@ msgid "Finishing"
 msgstr "جارٍ الإنهاء"
 
 #: inc/templates.php:426
+msgid "Previous template’s content removed"
+msgstr "تم حذف محتوى القالب السابق"
+
+#: inc/templates.php:427
+msgid "Colours, fonts and the front page applied"
+msgstr "تم تطبيق الألوان والخطوط والصفحة الرئيسية"
+
+#: inc/templates.php:428
+msgid "Courses, pages, menus and photos imported"
+msgstr "تم استيراد الكورسات والصفحات والقوائم والصور"
+
+#: inc/templates.php:430
 msgid "Your site now uses this template."
 msgstr "يستخدم موقعك الآن هذا القالب."
 
-#: inc/templates.php:427
+#: inc/templates.php:431
 msgid "The design is applied. Your content was not changed."
 msgstr "تم تطبيق التصميم، ولم يتغيّر محتواك."
 
-#: inc/templates.php:428
+#: inc/templates.php:432
 msgid "The import stopped. Nothing after this step was changed."
 msgstr "توقّف الاستيراد. لم يتغيّر شيء بعد هذه الخطوة."
 
-#: inc/templates.php:429
+#: inc/templates.php:433
 msgid "The server did not answer. Check your connection and try again."
 msgstr "لم يستجب الخادم. تحقق من اتصالك وحاول مجددًا."
 
-#: inc/templates.php:430
+#: inc/templates.php:434
 msgid "Working…"
 msgstr "جارٍ العمل…"
 
-#: inc/templates.php:431
+#: inc/templates.php:435
 msgid "No screenshot for this view."
 msgstr "لا توجد لقطة شاشة لهذا العرض."
 
-#: inc/templates.php:432
+#: inc/templates.php:436
 msgid ""
 "Live preview: this template’s design on your own content. Nothing is saved."
 msgstr "معاينة مباشرة: تصميم هذا القالب على محتواك. لن يُحفظ شيء."
 
-#: inc/templates.php:433 inc/templates.php:576 inc/templates.php:654
+#: inc/templates.php:437 inc/templates.php:580 inc/templates.php:658
 msgid ""
 "Photos for this template could not be downloaded, so drawn covers were used. "
 "Try again later from Yalla Templates."
@@ -3202,7 +3214,7 @@ msgstr ""
 "تعذّر تنزيل صور هذا القالب، فاستُخدمت أغلفة مرسومة بدلًا منها. حاول مرة أخرى "
 "لاحقًا من قوالب Yalla."
 
-#: inc/templates.php:461
+#: inc/templates.php:465
 msgid ""
 "Importing courses and pages needs Yalla LMS and an administrator account. "
 "Choose “Design only” instead."
@@ -3210,40 +3222,40 @@ msgstr ""
 "استيراد الكورسات والصفحات يتطلب Yalla LMS وحساب مدير. اختر «التصميم فقط» "
 "بدلًا من ذلك."
 
-#: inc/templates.php:473
+#: inc/templates.php:477
 msgid "Confirm that the previous template’s content may be deleted."
 msgstr "أكّد أنه يمكن حذف محتوى القالب السابق."
 
-#: inc/templates.php:492
+#: inc/templates.php:496
 msgid "Other sample content is still on the site. Remove it first."
 msgstr "لا يزال محتوى نموذجي آخر على الموقع. احذفه أولًا."
 
-#: inc/templates.php:529
+#: inc/templates.php:533
 msgid "Unknown step."
 msgstr "خطوة غير معروفة."
 
-#: inc/templates.php:545
+#: inc/templates.php:549
 msgid ""
 "Only administrators can remove sample content, and Yalla LMS must be active."
 msgstr "يمكن للمديرين فقط حذف المحتوى النموذجي، ويجب أن يكون Yalla LMS مفعّلًا."
 
-#: inc/templates.php:571
+#: inc/templates.php:575
 msgid ""
 "Only administrators can download template photos, and Yalla LMS must be "
 "active."
 msgstr "يمكن للمديرين فقط تنزيل صور القوالب، ويجب أن يكون Yalla LMS مفعّلًا."
 
-#: inc/templates.php:593
+#: inc/templates.php:597
 msgctxt "theme style name"
 msgid "Noir"
 msgstr "Noir"
 
-#: inc/templates.php:593 inc/templates.php:695
+#: inc/templates.php:597 inc/templates.php:699
 msgctxt "theme style name"
 msgid "Academy"
 msgstr "Academy"
 
-#: inc/templates.php:624
+#: inc/templates.php:628
 msgid ""
 "Complete starting points for different kinds of academies. Each template "
 "sets the style, colours, fonts and front page, and adds sample courses, "
@@ -3257,28 +3269,28 @@ msgstr ""
 "وقت، إذ يُستبدل المحتوى النموذجي بشكل نظيف ولا يُمسّ محتواك الخاص أبدًا."
 
 #. translators: %s: list such as "4 courses, 12 lessons"
-#: inc/templates.php:629
+#: inc/templates.php:633
 #, php-format
 msgid "Template content removed: %s."
 msgstr "تم حذف محتوى القالب: %s."
 
-#: inc/templates.php:631
+#: inc/templates.php:635
 msgid "The template’s photos are in place."
 msgstr "أصبحت صور القالب في مكانها."
 
-#: inc/templates.php:633
+#: inc/templates.php:637
 msgid "Your earlier colours, fonts and front page settings are back."
 msgstr "عادت إعدادات الألوان والخطوط والصفحة الرئيسية السابقة."
 
-#: inc/templates.php:635
+#: inc/templates.php:639
 msgid "Tick the box to confirm, then remove the template content."
 msgstr "حدّد المربع للتأكيد، ثم احذف محتوى القالب."
 
-#: inc/templates.php:637
+#: inc/templates.php:641
 msgid "Nothing was changed."
 msgstr "لم يتغيّر شيء."
 
-#: inc/templates.php:641
+#: inc/templates.php:645
 msgid ""
 "Yalla LMS is not active, so templates can be imported as design only: "
 "colours, fonts and the front page. Sample courses, lessons, exams and "
@@ -3289,82 +3301,82 @@ msgstr ""
 "إلى إضافة Yalla LMS."
 
 #. translators: 1: template name, 2: language
-#: inc/templates.php:648
+#: inc/templates.php:652
 #, php-format
 msgid "Sample content on this site: %1$s (%2$s)"
 msgstr "المحتوى النموذجي على هذا الموقع: %1$s (%2$s)"
 
 #. translators: 1: template name, 2: language
-#: inc/templates.php:648 inc/templates.php:804
+#: inc/templates.php:652 inc/templates.php:808
 msgid "Arabic"
 msgstr "العربية"
 
 #. translators: 1: template name, 2: language
-#: inc/templates.php:648 inc/templates.php:803
+#: inc/templates.php:652 inc/templates.php:807
 msgid "English"
 msgstr "الإنجليزية"
 
 #. translators: %s: template name
-#: inc/templates.php:651
+#: inc/templates.php:655
 #, php-format
 msgid "Design in use: %s"
 msgstr "التصميم المستخدم: %s"
 
 #. translators: %s: date
-#: inc/templates.php:657
+#: inc/templates.php:661
 #, php-format
 msgid ""
 "Your settings from before the first template (%s) are kept and can be "
 "restored."
 msgstr "إعداداتك قبل القالب الأول (%s) محفوظة ويمكن استعادتها."
 
-#: inc/templates.php:666
+#: inc/templates.php:670
 msgid "Delete the sample content listed here"
 msgstr "احذف المحتوى النموذجي المذكور هنا"
 
-#: inc/templates.php:668
+#: inc/templates.php:672
 msgid "Also restore my earlier design"
 msgstr "استعد تصميمي السابق أيضًا"
 
-#: inc/templates.php:670
+#: inc/templates.php:674
 msgid "Remove template content"
 msgstr "احذف محتوى القالب"
 
-#: inc/templates.php:678
+#: inc/templates.php:682
 msgid "Download photos again"
 msgstr "نزّل الصور مرة أخرى"
 
-#: inc/templates.php:686
+#: inc/templates.php:690
 msgid "Restore my earlier design"
 msgstr "استعد تصميمي السابق"
 
-#: inc/templates.php:693
+#: inc/templates.php:697
 msgid "Filter templates"
 msgstr "تصفية القوالب"
 
-#: inc/templates.php:696
+#: inc/templates.php:700
 msgid "Noir"
 msgstr "Noir"
 
 #. translators: %s: template name
-#: inc/templates.php:711
+#: inc/templates.php:715
 #, php-format
 msgid "Preview %s"
 msgstr "معاينة %s"
 
-#: inc/templates.php:721
+#: inc/templates.php:725
 msgid "In use"
 msgstr "مستخدم"
 
-#: inc/templates.php:743
+#: inc/templates.php:747
 msgid "Preview"
 msgstr "معاينة"
 
-#: inc/templates.php:744 inc/templates.php:766
+#: inc/templates.php:748 inc/templates.php:770
 msgid "Import"
 msgstr "استيراد"
 
-#: inc/templates.php:751
+#: inc/templates.php:755
 msgid ""
 "Photos: Negative Space, public domain (CC0). Instructors are invented and "
 "shown with drawn initials."
@@ -3372,47 +3384,47 @@ msgstr ""
 "الصور: Negative Space، ملكية عامة (CC0). المدرّسون شخصيات متخيَّلة وتظهر بأحرف "
 "أولى مرسومة."
 
-#: inc/templates.php:751
+#: inc/templates.php:755
 msgid "Starter pages only"
 msgstr "الصفحات الأساسية فقط"
 
-#: inc/templates.php:751 inc/templates.php:845
+#: inc/templates.php:755 inc/templates.php:849
 msgid "Customize"
 msgstr "تخصيص"
 
-#: inc/templates.php:757
+#: inc/templates.php:761
 msgid "Device"
 msgstr "الجهاز"
 
-#: inc/templates.php:758
+#: inc/templates.php:762
 msgid "Desktop"
 msgstr "الحاسوب"
 
-#: inc/templates.php:760
+#: inc/templates.php:764
 msgid "Live on your site"
 msgstr "مباشر على موقعك"
 
-#: inc/templates.php:762 inc/templates.php:801
+#: inc/templates.php:766 inc/templates.php:805
 msgid "Content language"
 msgstr "لغة المحتوى"
 
-#: inc/templates.php:771
+#: inc/templates.php:775
 msgid "Live preview"
 msgstr "معاينة مباشرة"
 
-#: inc/templates.php:779
+#: inc/templates.php:783
 msgid "Import options"
 msgstr "خيارات الاستيراد"
 
-#: inc/templates.php:784
+#: inc/templates.php:788
 msgid "What to import"
 msgstr "ما الذي تريد استيراده"
 
-#: inc/templates.php:787
+#: inc/templates.php:791
 msgid "Full template"
 msgstr "القالب كاملًا"
 
-#: inc/templates.php:787
+#: inc/templates.php:791
 msgid ""
 "Design plus sample courses, lessons, exams, an assignment, instructors, a "
 "learning path, journal posts, pages, menus and photos."
@@ -3420,19 +3432,19 @@ msgstr ""
 "التصميم مع كورسات ودروس وامتحانات وواجب ومدرّسين ومسار تعليمي ومقالات في "
 "المدونة وصفحات وقوائم وصور نموذجية."
 
-#: inc/templates.php:789
+#: inc/templates.php:793
 msgid "Needs the Yalla LMS plugin."
 msgstr "يتطلب إضافة Yalla LMS."
 
-#: inc/templates.php:791
+#: inc/templates.php:795
 msgid "Only administrators can import content."
 msgstr "يمكن للمديرين فقط استيراد المحتوى."
 
-#: inc/templates.php:797
+#: inc/templates.php:801
 msgid "Design only"
 msgstr "التصميم فقط"
 
-#: inc/templates.php:797
+#: inc/templates.php:801
 msgid ""
 "Style, colours, fonts, corners, and the front page sections, order and "
 "texts. Your content stays as it is."
@@ -3440,11 +3452,11 @@ msgstr ""
 "النمط والألوان والخطوط والزوايا، وأقسام الصفحة الرئيسية وترتيبها ونصوصها. "
 "يبقى محتواك كما هو."
 
-#: inc/templates.php:809
+#: inc/templates.php:813
 msgid "Build the pages with Elementor"
 msgstr "أنشئ الصفحات باستخدام Elementor"
 
-#: inc/templates.php:810
+#: inc/templates.php:814
 msgid ""
 "Home, About, Contact and Questions become Elementor pages made of Yalla "
 "widgets, ready to edit."
@@ -3452,7 +3464,7 @@ msgstr ""
 "تصبح صفحات الرئيسية ومن نحن والتواصل والأسئلة صفحات Elementor مكوّنة من عناصر "
 "Yalla، وجاهزة للتحرير."
 
-#: inc/templates.php:810
+#: inc/templates.php:814
 msgid ""
 "Elementor is not active. Pages use the theme’s own templates; you can "
 "convert them later."
@@ -3460,13 +3472,13 @@ msgstr ""
 "Elementor غير مفعّل. تستخدم الصفحات قوالب القالب نفسه، ويمكنك تحويلها لاحقًا."
 
 #. translators: %s: template name
-#: inc/templates.php:818
+#: inc/templates.php:822
 #, php-format
 msgid "This replaces the sample content of %s."
 msgstr "يستبدل هذا المحتوى النموذجي لـ %s."
 
 #. translators: %s: list such as "4 courses, 12 lessons"
-#: inc/templates.php:821
+#: inc/templates.php:825
 #, php-format
 msgid ""
 "Deleted first: %s, with their enrolments and results. Your own courses, "
@@ -3476,11 +3488,11 @@ msgstr ""
 "وطلباتك الخاصة."
 
 #. translators: %s: list such as "4 courses, 12 lessons"
-#: inc/templates.php:822
+#: inc/templates.php:826
 msgid "Yes, delete the previous sample content"
 msgstr "نعم، احذف المحتوى النموذجي السابق"
 
-#: inc/templates.php:826
+#: inc/templates.php:830
 msgid ""
 "Your Customizer colours, fonts and front page texts are replaced. The values "
 "from before your first template are kept, so you can restore them from this "
@@ -3489,19 +3501,19 @@ msgstr ""
 "تُستبدل ألوان أداة التخصيص وخطوطها ونصوص الصفحة الرئيسية. القيم السابقة "
 "لقالبك الأول محفوظة، لذا يمكنك استعادتها من هذه الصفحة."
 
-#: inc/templates.php:829
+#: inc/templates.php:833
 msgid "Cancel"
 msgstr "إلغاء"
 
-#: inc/templates.php:830
+#: inc/templates.php:834
 msgid "Import template"
 msgstr "استورد القالب"
 
-#: inc/templates.php:844
+#: inc/templates.php:848
 msgid "Back to templates"
 msgstr "العودة إلى القوالب"
 
-#: inc/templates.php:846
+#: inc/templates.php:850
 msgid "View the site"
 msgstr "عرض الموقع"
 
