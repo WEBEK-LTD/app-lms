@@ -37,6 +37,7 @@ final class License_Client {
 	public function register() {
 		add_action( self::CHECK_HOOK, array( $this, 'check' ) );
 		add_action( 'rest_api_init', array( $this, 'routes' ) );
+		add_action( 'admin_init', array( $this, 'maybe_rebind' ) );
 	}
 
 	/** POST /yalla-lms/v1/license/refresh — Yallapp asks the site to check now (signed with the key). */
@@ -79,11 +80,27 @@ final class License_Client {
 		return untrailingslashit( $url );
 	}
 
-	/** Local development only: define YALLA_LMS_DEV_LICENSE true on a development environment. */
+	/**
+	 * Local development only: YALLA_LMS_DEV_LICENSE on a development
+	 * environment whose address is a local one (localhost, 127.0.0.1, *.test,
+	 * *.local, *.localhost). A public website can never switch the licence off.
+	 */
 	public static function dev_override() {
 		return defined( 'YALLA_LMS_DEV_LICENSE' ) && YALLA_LMS_DEV_LICENSE
 			&& function_exists( 'wp_get_environment_type' )
-			&& in_array( wp_get_environment_type(), array( 'local', 'development' ), true );
+			&& in_array( wp_get_environment_type(), array( 'local', 'development' ), true )
+			&& self::is_local_host( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+	}
+
+	/**
+	 * Whether an address is only reachable on the developer's own computer.
+	 *
+	 * @param string $host Host.
+	 * @return bool
+	 */
+	public static function is_local_host( $host ) {
+		$host = strtolower( trim( (string) $host, '[]' ) );
+		return in_array( $host, array( 'localhost', '127.0.0.1', '::1' ), true ) || (bool) preg_match( '/\.(test|local|localhost)$/', $host );
 	}
 
 	public function key() {
@@ -94,16 +111,19 @@ final class License_Client {
 		return '' !== $this->key();
 	}
 
+	/**
+	 * Tidies a pasted code (case, spaces, dashes). The code itself is Yallapp's:
+	 * it is never derived from or converted into another key here.
+	 *
+	 * @param string $key Pasted code.
+	 * @return string YLMS-XXXX-XXXX-XXXX, or '' when it is not one.
+	 */
 	public static function normalize_key( $key ) {
 		$key = strtoupper( preg_replace( '/[^A-Za-z0-9]/', '', (string) $key ) );
-		// The Yalla LMS code is the app's licence key with a YLMS- prefix, so a pasted YALL- key works too.
-		if ( 0 === strpos( $key, 'YLMS' ) || ( 0 === strpos( $key, 'YALL' ) && 16 === strlen( $key ) ) ) {
-			$key = substr( $key, 4 );
-		}
-		if ( 12 !== strlen( $key ) ) {
+		if ( 16 !== strlen( $key ) || 0 !== strpos( $key, 'YLMS' ) ) {
 			return '';
 		}
-		return 'YLMS-' . implode( '-', str_split( $key, 4 ) );
+		return 'YLMS-' . implode( '-', str_split( substr( $key, 4 ), 4 ) );
 	}
 
 	public function status() {
@@ -113,6 +133,8 @@ final class License_Client {
 				'status'     => 'none',
 				'plan'       => null,
 				'features'   => array(),
+				'products'   => array(),
+				'source'     => null,
 				'expires_at' => null,
 				'checked_at' => 0,
 				'message'    => null,
@@ -129,7 +151,30 @@ final class License_Client {
 		if ( self::dev_override() ) {
 			return 'active';
 		}
-		return self::state_of( $this->status(), time() );
+		$status = $this->status();
+		// Activated for another address (a copy of this site, or the site moved): closed here until Yallapp says
+		// this address holds the code (the next check) or an administrator activates it here.
+		if ( 'none' !== $status['status'] && '' !== (string) $status['site_url'] && ! self::same_site( (string) $status['site_url'], home_url( '/' ) ) ) {
+			return 'invalid';
+		}
+		return self::state_of( $status, time() );
+	}
+
+	/**
+	 * Whether two addresses are the same website (scheme and a leading www. aside).
+	 *
+	 * @param string $a Address.
+	 * @param string $b Address.
+	 * @return bool
+	 */
+	public static function same_site( $a, $b ) {
+		$norm = function ( $u ) {
+			$host = strtolower( (string) wp_parse_url( (string) $u, PHP_URL_HOST ) );
+			$host = 0 === strpos( $host, 'www.' ) ? substr( $host, 4 ) : $host;
+			$port = wp_parse_url( (string) $u, PHP_URL_PORT );
+			return $host . ( $port ? ':' . $port : '' ) . untrailingslashit( strtolower( (string) wp_parse_url( (string) $u, PHP_URL_PATH ) ) );
+		};
+		return $norm( $a ) === $norm( $b );
 	}
 
 	public static function state_of( array $status, $now ) {
@@ -161,6 +206,29 @@ final class License_Client {
 		return ! $list || in_array( $feature, $list, true );
 	}
 
+	/**
+	 * Whether a licence status owns a product. An answer without a products
+	 * list (an older Yallapp) means Yalla LMS only.
+	 *
+	 * @param array  $status  Stored status.
+	 * @param string $product yalla_lms | yalla_theme.
+	 * @return bool
+	 */
+	public static function products_in( array $status, $product ) {
+		$list = isset( $status['products'] ) ? array_filter( (array) $status['products'] ) : array();
+		return $list ? in_array( $product, $list, true ) : self::PRODUCT === $product;
+	}
+
+	/**
+	 * Whether this site's code owns a product right now (yalla_theme: the Yalla theme).
+	 *
+	 * @param string $product Product.
+	 * @return bool
+	 */
+	public function owns( $product ) {
+		return self::dev_override() || ( $this->is_active() && self::products_in( $this->status(), (string) $product ) );
+	}
+
 	public function has_feature( $feature ) {
 		return self::dev_override() || ( $this->is_active() && self::feature_in( $this->status(), $feature ) );
 	}
@@ -174,6 +242,9 @@ final class License_Client {
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
+		if ( ! self::is_status( $result ) ) {
+			return new WP_Error( 'platform_unreachable', __( 'Yallapp is not answering right now. Try again in a few minutes.', 'yalla-lms' ) );
+		}
 		update_option( self::KEY_OPTION, $key, false );
 		$status = $this->save_status( $result );
 		do_action( 'yalla_lms_license_activated', $status );
@@ -185,10 +256,16 @@ final class License_Client {
 		if ( '' === $key ) {
 			return $this->status();
 		}
+		// One code, one website. A copy of the site on another address (or a site that moved) never takes the
+		// code over by itself: Yallapp answers for this address, and anything but "active" closes it until an
+		// administrator activates the code here (Yallapp refuses while it is bound to the other site).
 		$result = $this->call( 'POST', '/licenses/check', $this->site_info( $key ) );
+		if ( ! is_wp_error( $result ) && ! self::is_status( $result ) ) {
+			$result = new WP_Error( 'platform_unreachable', __( 'Yallapp is not answering right now. Try again in a few minutes.', 'yalla-lms' ) );
+		}
 		if ( is_wp_error( $result ) ) {
 			$status = $this->status();
-			if ( 'license_not_found' === $result->get_error_code() ) {
+			if ( in_array( $result->get_error_code(), array( 'license_not_found', 'license_in_use', 'license_not_for_site' ), true ) ) {
 				$status['status']  = 'invalid';
 				$status['message'] = $result->get_error_message();
 				unset( $status['unreachable_since'] );
@@ -203,14 +280,65 @@ final class License_Client {
 		return $status;
 	}
 
+	/**
+	 * Releases this site on Yallapp but keeps the code here (the plugin was
+	 * deactivated; activating it again binds the site again). Skipped while the
+	 * Yalla theme still uses the same code on this site.
+	 */
+	public function release_site() {
+		$key = $this->key();
+		if ( '' === $key || 'yalla' === get_template() ) {
+			return;
+		}
+		$this->call( 'POST', '/licenses/deactivate', $this->site_info( $key ), 5 );
+		update_option( 'yalla_lms_license_rebind', 1, false );
+	}
+
+	/** Binds the site again after the plugin was reactivated (admin_init). */
+	public function maybe_rebind() {
+		if ( ! get_option( 'yalla_lms_license_rebind' ) || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		delete_option( 'yalla_lms_license_rebind' );
+		if ( $this->has_key() ) {
+			$this->activate( $this->key() );
+		}
+	}
+
+	/**
+	 * Releases the code from this site and forgets it here. The code is kept
+	 * (and the site keeps working) unless Yallapp confirms the release or no
+	 * longer knows the code: after 3 releases in 30 days Yallapp answers 429,
+	 * and while Yallapp is away nothing can be released.
+	 *
+	 * @return true|WP_Error
+	 */
 	public function deactivate() {
 		$key = $this->key();
 		if ( '' !== $key ) {
-			$this->call( 'POST', '/licenses/deactivate', $this->site_info( $key ) );
+			$r = $this->call( 'POST', '/licenses/deactivate', $this->site_info( $key ) );
+			if ( is_wp_error( $r ) && ! in_array( $r->get_error_code(), array( 'license_not_found', 'license_not_for_site' ), true ) ) {
+				return self::release_error( $r );
+			}
 		}
 		delete_option( self::KEY_OPTION );
 		delete_option( self::OPTION );
 		do_action( 'yalla_lms_license_deactivated' );
+		return true;
+	}
+
+	/**
+	 * The message for a release Yallapp didn't make.
+	 *
+	 * @param WP_Error $r Answer.
+	 * @return WP_Error
+	 */
+	public static function release_error( WP_Error $r ) {
+		$data = (array) $r->get_error_data();
+		if ( isset( $data['status'] ) && 429 === (int) $data['status'] ) {
+			return new WP_Error( 'release_limit', __( 'This code was already released 3 times in the last 30 days, so Yallapp can’t release it again yet. It stays active on this site. After the wait, release it from your Yallapp dashboard.', 'yalla-lms' ) );
+		}
+		return new WP_Error( $r->get_error_code(), __( 'Yallapp could not release the code right now, so it stays active on this site. Try again in a few minutes.', 'yalla-lms' ) );
 	}
 
 	/**
@@ -268,10 +396,12 @@ final class License_Client {
 		$allowed = array( 'active', 'expired', 'suspended', 'invalid' );
 		$status  = array(
 			'status'     => in_array( isset( $result['status'] ) ? $result['status'] : '', $allowed, true ) ? $result['status'] : 'invalid',
-			'plan'       => in_array( isset( $result['plan'] ) ? $result['plan'] : null, array( 'starter', 'growth', 'pro', 'business' ), true ) ? $result['plan'] : null,
+			'plan'       => isset( $result['plan'] ) && is_string( $result['plan'] ) && '' !== sanitize_key( $result['plan'] ) ? substr( sanitize_key( $result['plan'] ), 0, 40 ) : null,
 			'features'   => array_values( array_filter( array_map( 'sanitize_key', (array) ( isset( $result['features'] ) ? $result['features'] : array() ) ) ) ),
-			// Included in the Yallapp plan, or bought as a separate add-on (Yallapp decides per plan).
-			'source'     => isset( $result['source'] ) && in_array( $result['source'], array( 'plan', 'addon' ), true ) ? $result['source'] : null,
+			// Included in the Yallapp plan, bought as an add-on to a plan, or bought on its own without a plan.
+			'source'     => isset( $result['source'] ) && in_array( $result['source'], array( 'plan', 'addon', 'purchase' ), true ) ? $result['source'] : null,
+			// What this code owns: yalla_lms (this plugin), yalla_theme (the Yalla theme). The bundle owns both.
+			'products'   => array_values( array_intersect( array( 'yalla_lms', 'yalla_theme' ), array_map( 'strval', (array) ( isset( $result['products'] ) ? $result['products'] : array() ) ) ) ),
 			'expires_at' => isset( $result['expires_at'] ) ? sanitize_text_field( (string) $result['expires_at'] ) : null,
 			'message'    => isset( $result['message'] ) ? sanitize_text_field( (string) $result['message'] ) : null,
 			'checked_at' => time(),
@@ -279,6 +409,18 @@ final class License_Client {
 		);
 		update_option( self::OPTION, $status, false );
 		return $status;
+	}
+
+	/**
+	 * Whether an answer is a licence status. An empty or malformed answer says
+	 * nothing about the code, so it counts as Yallapp being away (the last
+	 * known state stays), never as "invalid".
+	 *
+	 * @param mixed $r Decoded answer.
+	 * @return bool
+	 */
+	public static function is_status( $r ) {
+		return is_array( $r ) && isset( $r['status'] ) && in_array( $r['status'], array( 'active', 'expired', 'suspended', 'invalid' ), true );
 	}
 
 	private function call( $method, $path, $body = null, $timeout = 15 ) {
@@ -314,7 +456,7 @@ final class License_Client {
 		$messages = array(
 			'license_not_found'    => __( 'This code was not found. Copy it again from your Yallapp dashboard.', 'yalla-lms' ),
 			'license_in_use'       => __( 'This code is active on another website. Deactivate it there, or move it from your Yallapp dashboard.', 'yalla-lms' ),
-			'license_not_for_site' => __( 'Your Yallapp plan does not include Yalla LMS yet. Add it from your Yallapp dashboard.', 'yalla-lms' ),
+			'license_not_for_site' => __( 'This code is not valid for Yalla LMS on this site. Check it in your Yallapp dashboard, or get Yalla LMS below.', 'yalla-lms' ),
 			'platform_error'       => __( 'Yallapp could not activate this code. Try again, or contact Yallapp support.', 'yalla-lms' ),
 		);
 		return isset( $messages[ $code ] ) ? $messages[ $code ] : $messages['platform_error'];

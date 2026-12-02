@@ -7,11 +7,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'YALLA_THEME_VERSION', '1.3.2' );
+define( 'YALLA_THEME_VERSION', '1.4.0' );
 define( 'YALLA_THEME_DIR', trailingslashit( get_template_directory() ) );
 define( 'YALLA_THEME_URI', trailingslashit( get_template_directory_uri() ) );
 
 require YALLA_THEME_DIR . 'inc/helpers.php';
+require YALLA_THEME_DIR . 'inc/license.php';
 require YALLA_THEME_DIR . 'inc/options.php';
 require YALLA_THEME_DIR . 'inc/features.php';
 require YALLA_THEME_DIR . 'inc/language.php';

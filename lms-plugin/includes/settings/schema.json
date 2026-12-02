@@ -44,7 +44,7 @@
       "items": [
        {
         "key": "license.included_in_your_plan_yalla_lms_and_yalla_theme",
-        "label": "Yalla LMS and Yalla Theme",
+        "label": "Yalla LMS",
         "feature": [
          "yalla_lms"
         ]

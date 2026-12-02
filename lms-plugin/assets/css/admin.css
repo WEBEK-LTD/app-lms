@@ -393,3 +393,23 @@ html.yl-html{padding-top:0!important;background:#09090b}
 .yl-team-presets{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-4px 0 16px;font-size:13.5px}
 .yl-team-presets .yl-btn{height:32px;padding:0 11px;font-size:13px}
 .yl-team-chips{display:flex;flex-wrap:wrap;gap:6px}
+/* Offer from Yallapp: Yalla LMS, the Yalla theme, or both */
+.yl-offer{margin-top:20px;border:1px solid var(--line);border-radius:16px;background:var(--tile);padding:18px}
+.yl-act .r{overflow:auto;align-content:center;gap:0}
+.yl-act .yl-offer{width:min(520px,100%);box-sizing:border-box}
+.yl-act .yl-offer-grid{grid-template-columns:1fr}
+.yl-offer-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:14px}
+.yl-offer-hd b{font-size:16px;color:var(--ink)}
+.yl-offer-hd span{font-size:13px;color:var(--mut)}
+.yl-offer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.yl-offer-item{display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--input)}
+.yl-offer-item.is-best{border-color:var(--brand)}
+.yl-offer-name{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.yl-offer-name b{font-size:15px;color:var(--ink)}
+.yl-offer-item p{margin:0;font-size:13px;line-height:1.5;color:var(--mut);flex:1}
+.yl-offer-price{font-size:13px;color:var(--mut)}
+.yl-offer-price b{font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.yl-offer-price s{color:var(--faint);margin-inline-end:4px}
+.yl-offer-off{font-size:12.5px;font-weight:600;color:var(--ok)}
+.yl-offer-item .yl-btn{margin-top:4px}
+.yl-offer-own{margin-top:auto}

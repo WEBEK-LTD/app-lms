@@ -13,12 +13,12 @@ final class LicenseClientTest extends TestCase {
 	public function test_normalizes_the_code_however_it_is_pasted() {
 		$this->assertSame( 'YLMS-AB12-CD34-EF56', License_Client::normalize_key( 'ylms-ab12-cd34-ef56' ) );
 		$this->assertSame( 'YLMS-AB12-CD34-EF56', License_Client::normalize_key( ' YLMS AB12 CD34 EF56 ' ) );
-		$this->assertSame( 'YLMS-AB12-CD34-EF56', License_Client::normalize_key( 'AB12CD34EF56' ) );
 	}
 
-	public function test_accepts_the_app_licence_key() {
-		$this->assertSame( 'YLMS-AB12-CD34-EF56', License_Client::normalize_key( 'YALL-AB12-CD34-EF56' ) );
-		$this->assertSame( 'YLMS-AB12-CD34-EF56', License_Client::normalize_key( 'yall ab12 cd34 ef56' ) );
+	/** Codes are Yallapp's: an app licence key is never turned into a Yalla LMS code here (2026-12-02 contract). */
+	public function test_never_converts_another_key() {
+		$this->assertSame( '', License_Client::normalize_key( 'YALL-AB12-CD34-EF56' ) );
+		$this->assertSame( '', License_Client::normalize_key( 'AB12CD34EF56' ) );
 	}
 
 	public function test_refuses_a_code_of_the_wrong_length() {

@@ -94,7 +94,7 @@ Feature names Yalla LMS reads — **proposed, pending owner approval** (any one 
 
 | Name | What it covers |
 |---|---|
-| `yalla_lms` | Yalla LMS and the Yalla theme |
+| `yalla_lms` | Yalla LMS (the theme is its own product, `yalla_theme`, see §0) |
 | `updates` (or `auto_updates`) | Automatic plugin updates |
 | `whatsapp` (or `waabek`, `whatsapp_otp`) | WhatsApp codes through Waabek |
 | `protected_video` (or `signed_media`) | Protected video links |
@@ -119,6 +119,45 @@ require a valid licence answer from Yallapp.
 
 **Yallapp side — to add:** feature `yalla_lms` on the plans that include it, the Yalla LMS add-on (price) for the others, the code card in the dashboard, `POST /licenses/claim`,
 `GET /plugin/yalla-lms/info` + zip delivery, the starter template photo zips (§11), and the `yalla_lms` row in the admin client page next to "Website runs".
+
+### 0.1 Products, prices and the theme (owner's decision, 2026-12-02)
+
+> **بالعربي:** منتجين: Yalla LMS (`yalla_lms`) وقالب Yalla (`yalla_theme`). باقة Business فيها الاتنين. أي حد يقدر يشتري
+> من غير باقة: الإضافة 300 دولار سنويًا، القالب 300، الاتنين 400. أصحاب الباقات التانية ليهم خصم من 10% لـ40% حسب الباقة
+> على أي اختيار. كود واحد لكل عميل، وYallapp بيقول الكود ده بيفتح أنهي منتجات.
+
+- **Entitlements:** `yalla_lms` (this plugin) and `yalla_theme` (the Yalla theme). The bundle grants both. The Business plan
+  includes both; other plans include neither.
+- **Prices, yearly:** Yalla LMS 300 USD, Yalla theme 300 USD, both 400 USD. Holders of other Yallapp plans get a discount
+  of 10–40% set per plan on Yallapp (40% at most, enforced there), on any of the three. Buying without a plan is allowed,
+  at list price. Prices and discounts live on Yallapp only.
+- **Codes:** one `YLMS-…` code per customer (derived from the app's licence for plan holders, standalone for buyers
+  without a plan). The plugin and the theme treat it as opaque: no deriving or converting.
+- **Check:** `POST /licenses/{activate,check}` with `product: "yalla_lms" | "yalla_theme"` answers `status`, `source:
+  plan | addon | purchase`, `products: [...]` (what the code owns) and `expires_at`; `403 license_not_for_site` when the
+  code doesn't own that product (or is bound to another site).
+- **Release:** `POST /licenses/deactivate` with `product` releases the site for standalone codes (204 no-op for plan
+  codes). Yalla LMS calls it when it is deactivated, unless the Yalla theme is active (same code); the theme calls it when
+  another theme is activated, unless Yalla LMS uses the same code.
+- **One code, one website (owner, 2026-12-02).** A code is bound to one site address for both products together; Yallapp
+  refuses activation elsewhere (`license_in_use`) and answers checks from any other address with `license_in_use` /
+  `license_not_for_site`. Plan-derived codes too. The plugin and the theme never move a code by themselves: a copy of the
+  site on another address closes at once (the stored address differs) and stays closed until Yallapp says that address
+  holds the code; a real move goes through releasing the old site (or the Yallapp dashboard) and activating on the new one.
+  The development override works only on a local address (localhost, 127.0.0.1, *.test, *.local, *.localhost).
+- **Theme:** with Yalla LMS active and activated, the theme follows that code (licensed when `products` has
+  `yalla_theme`); otherwise its own code in Appearance › Theme licence (`inc/license.php`). Not activated, or a code
+  without the theme: visitors see "Coming soon" (503); administrators see the site and a notice. Ended licence: the site
+  keeps running, updates and the template gallery pause. Only an explicit answer closes the theme (404,
+  `license_not_for_site`, `license_in_use`, or an answer without `yalla_theme`); timeouts, DNS/TLS errors, 5xx and bad or
+  empty JSON keep the last good state indefinitely (no grace cut-off), and a code saved during an outage keeps the site
+  open (`pending`) until the next check activates it. The plugin also treats empty or malformed answers as an outage.
+- **Theme updates:** `GET /theme/yalla/info?license_key&site_url&version` (same shape as the plugin's info, 204 when
+  nothing is newer); the download is licence-gated for `yalla_theme`.
+- **Offer card:** `GET /plugin/yalla-lms/offer?license_key=` (key optional) → `{ currency, items: [{ product:
+  "yalla_lms" | "yalla_theme" | "bundle", owned, included, price{amount, currency, billing}, discount{percent} | null,
+  final{amount, currency}, buy_url }] }`. Shown as sent (`License\Offer`, the theme's licence screen): amounts must be
+  decimal strings, `buy_url` must be https on Yallapp's own host, anything else is dropped.
 
 ## 1. Detection
 

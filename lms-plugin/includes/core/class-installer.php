@@ -35,6 +35,10 @@ final class Installer {
 	}
 
 	public static function deactivate() {
+		// Release this site on Yallapp (kept while the Yalla theme uses the same code here).
+		if ( function_exists( 'yalla_lms' ) && yalla_lms()->license() ) {
+			yalla_lms()->license()->release_site();
+		}
 		wp_clear_scheduled_hook( 'yalla_lms_license_check' );
 		wp_clear_scheduled_hook( 'yalla_lms_cleanup' );
 		wp_clear_scheduled_hook( 'yalla_lms_exam_sweep' );
