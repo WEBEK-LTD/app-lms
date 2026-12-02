@@ -38,6 +38,8 @@ export type ClientEmailKey = Extract<
   // 133
   | "addon_added"
   | "addon_ends_soon"
+  | "yalla_bought"
+  | "yalla_ends_soon"
   | "chat_expiring"
   | "integration_failed"
   | "own_whatsapp_failed"
@@ -182,6 +184,14 @@ const AR: Record<ClientEmailKey, TemplateText> = {
   addon_added: {
     subject: "{{app_name}}: أُضيف {{addon}}",
     body: "مرحبًا {{name}}،\n\nشكرًا على الدفع. أصبح لدى {{app_name}} الآن {{addon}} ({{period}}).\n\n{{until_line}}{{payment_line}}إضافاتك: {{addons_url}}" + SIGNATURE_AR,
+  },
+  yalla_bought: {
+    subject: "{{item}}: شكرًا على الدفع",
+    body: "مرحبًا {{name}}،\n\nشكرًا على الدفع. أصبح لديك {{item}} لمدة سنة.\n\n{{until_line}}{{payment_line}}الكود والموقع المرتبط به والتنزيلات: {{page_url}}" + SIGNATURE_AR,
+  },
+  yalla_ends_soon: {
+    subject: "ينتهي {{item}} في {{end_date}}",
+    body: "مرحبًا {{name}}،\n\nينتهي {{item}} في {{end_date}}. للإبقاء على التحديثات والترخيص، جدّده لسنة أخرى:\n{{page_url}}" + SIGNATURE_AR,
   },
   addon_ends_soon: {
     subject: "{{app_name}}: ينتهي {{addon}} في {{end_date}}",
@@ -460,6 +470,14 @@ const TR: Record<ClientEmailKey, TemplateText> = {
   addon_added: {
     subject: "{{app_name}}: {{addon}} eklendi",
     body: "Merhaba {{name}},\n\nÖdemeniz için teşekkürler. {{app_name}} artık {{addon}} ({{period}}) içeriyor.\n\n{{until_line}}{{payment_line}}Eklentileriniz: {{addons_url}}" + SIGNATURE_TR,
+  },
+  yalla_bought: {
+    subject: "{{item}}: ödemeniz için teşekkürler",
+    body: "Merhaba {{name}},\n\nÖdemeniz için teşekkürler. Artık bir yıl boyunca {{item}} sizde.\n\n{{until_line}}{{payment_line}}Kodunuz, bağlı olduğu site ve indirmeleriniz: {{page_url}}" + SIGNATURE_TR,
+  },
+  yalla_ends_soon: {
+    subject: "{{item}} {{end_date}} tarihinde bitiyor",
+    body: "Merhaba {{name}},\n\n{{item}} {{end_date}} tarihinde bitiyor. Güncellemeleri ve lisansı korumak için bir yıl daha yenileyin:\n{{page_url}}" + SIGNATURE_TR,
   },
   addon_ends_soon: {
     subject: "{{app_name}}: {{addon}} {{end_date}} tarihinde bitiyor",

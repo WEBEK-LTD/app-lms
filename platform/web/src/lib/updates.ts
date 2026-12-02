@@ -186,7 +186,7 @@ export function accountItems(sources: AccountSources, now: Date): Omit<UpdateIte
   }
   for (const p of sources.payments) {
     if (p.status !== "paid" || !p.paidAt || p.paidAt.getTime() < since(PAYMENT_DAYS)) continue;
-    const text = `${paymentWhat(p, sources.planNames?.[p.plan] ?? planName(p.plan))}: ${formatAmount(p.amountCents, p.currency)}.`;
+    const text = `${paymentWhat(p, p.plan ? (sources.planNames?.[p.plan] ?? planName(p.plan)) : "")}: ${formatAmount(p.amountCents, p.currency)}.`;
     items.push({
       key: `payment:${p.id}`,
       kind: "account",

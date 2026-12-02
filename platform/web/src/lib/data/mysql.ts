@@ -217,6 +217,7 @@ import type { UniAttendance, UniCourse, UniDepartment, UniEnrolment, UniEnrolmen
 // 51 Media and storage
 import type { MediaFile, MediaFilePatch, MediaKind, MediaStatus, StoragePack, StoragePackPatch } from "./types";
 import type { AddonTaskStatus, AppAddon, AppAddonPatch } from "../addons/types";
+import type { YallaCode, YallaCodePatch, YallaEntitlement } from "../yalla/types";
 import type { OwnerNotice, OwnerNoticeKind, OwnerNoticePatch } from "./types";
 import type { DemoPurgeCounts } from "./types";
 // 46 Links and crash reports
@@ -8348,6 +8349,67 @@ export class MysqlStore implements DataStore {
     await this.run((db) => db.update(schema.appAddons).set(patch).where(eq(schema.appAddons.id, id)));
   }
 
+  // 238 Yalla LMS & theme bought for the account
+  async createYallaCode(code: YallaCode): Promise<boolean> {
+    try {
+      await this.run((db) => db.insert(schema.yallaCodes).values(yallaCodeRow(code)));
+      return true;
+    } catch (error) {
+      if (errorCode(error) === "ER_DUP_ENTRY") return false;
+      throw error;
+    }
+  }
+
+  async getYallaCode(id: string): Promise<YallaCode | null> {
+    const c = schema.yallaCodes;
+    const [row] = await this.run((db) => db.select().from(c).where(eq(c.id, id)).limit(1));
+    return row ? yallaCodeOf(row) : null;
+  }
+
+  async getYallaCodeOfClient(clientId: string): Promise<YallaCode | null> {
+    const c = schema.yallaCodes;
+    const [row] = await this.run((db) => db.select().from(c).where(eq(c.clientId, clientId)).limit(1));
+    return row ? yallaCodeOf(row) : null;
+  }
+
+  async getYallaCodeByHash(codeHash: string): Promise<YallaCode | null> {
+    const c = schema.yallaCodes;
+    const [row] = await this.run((db) => db.select().from(c).where(eq(c.codeHash, codeHash)).limit(1));
+    return row ? yallaCodeOf(row) : null;
+  }
+
+  async updateYallaCode(id: string, patch: YallaCodePatch, ifSite?: string | null): Promise<boolean> {
+    const c = schema.yallaCodes;
+    const { releases, ...rest } = patch;
+    const set = { ...rest, ...(releases !== undefined ? { releases: releases.map((d) => d.toISOString()) } : {}) };
+    if (!Object.keys(set).length) return true;
+    const where = and(eq(c.id, id), ifSite === undefined ? undefined : ifSite === null ? isNull(c.siteUrl) : eq(c.siteUrl, ifSite));
+    const [result] = await this.run((db) => db.update(c).set(set).where(where));
+    return result.affectedRows === 1;
+  }
+
+  async listYallaCodes(filter: { limit?: number } = {}): Promise<YallaCode[]> {
+    const c = schema.yallaCodes;
+    const rows = await this.run((db) => db.select().from(c).orderBy(desc(c.createdAt), desc(c.id)).limit(filter.limit ?? 200));
+    return rows.map(yallaCodeOf);
+  }
+
+  async listYallaEntitlements(filter: { clientId?: string; endingBefore?: Date; limit?: number }): Promise<YallaEntitlement[]> {
+    const e = schema.yallaEntitlements;
+    const where = and(
+      filter.clientId !== undefined ? eq(e.clientId, filter.clientId) : undefined,
+      filter.endingBefore !== undefined ? and(eq(e.renew, true), lt(e.activeUntil, filter.endingBefore)) : undefined,
+    );
+    const rows = await this.run((db) => db.select().from(e).where(where).orderBy(asc(e.product), asc(e.activeUntil)).limit(filter.limit ?? 200));
+    return rows.map((row) => ({ ...row, renew: Boolean(row.renew) }));
+  }
+
+  async saveYallaEntitlement(entitlement: YallaEntitlement): Promise<void> {
+    const e = entitlement;
+    const set = { activeUntil: e.activeUntil, boughtAs: e.boughtAs, source: e.source, renew: e.renew, lastPaymentId: e.lastPaymentId, grantedBy: e.grantedBy, remindedFor: e.remindedFor, updatedAt: e.updatedAt };
+    await this.run((db) => db.insert(schema.yallaEntitlements).values(entitlement).onDuplicateKeyUpdate({ set }));
+  }
+
   async listEndedStoragePacks(now: Date, limit: number): Promise<StoragePack[]> {
     const p = schema.storagePacks;
     return this.run((db) =>
@@ -12128,6 +12190,15 @@ function vendorDefaults<T extends RestaurantInput>(input: T): T & Required<Pick<
 }
 
 /** 133 An add-on row as the store returns it (the amount as a number). */
+function yallaCodeRow(code: YallaCode): typeof schema.yallaCodes.$inferInsert {
+  return { ...code, releases: code.releases.map((d) => d.toISOString()) };
+}
+
+function yallaCodeOf(row: typeof schema.yallaCodes.$inferSelect): YallaCode {
+  const releases = Array.isArray(row.releases) ? row.releases.map((d) => new Date(d)).filter((d) => !Number.isNaN(d.getTime())) : [];
+  return { ...row, releases };
+}
+
 function appAddonOf(row: typeof schema.appAddons.$inferSelect): AppAddon {
   return { ...row, amount: row.amount === null ? null : Number(row.amount) };
 }

@@ -61,10 +61,15 @@ describe("237 Yalla LMS's activation and check", () => {
     expect(await a.store.getActivation(a.license.id)).toBeNull();
   });
 
-  it("is refused on a plan without it, and a check says expired", async () => {
+  it("is refused on a plan without it (238: activation and check alike, as for an unknown code)", async () => {
     const a = await academy("growth");
-    expect(await yallaLmsLicense(a.store, a.site(a.code), NOW, "activate")).toMatchObject({ status: 403, body: { code: "license_not_for_site" } });
-    expect(await yallaLmsLicense(a.store, a.site(a.code), NOW, "check")).toMatchObject({ status: 200, body: { status: "expired" } });
+    expect(await yallaLmsLicense(a.store, a.site(a.code), NOW, "activate", { floorMs: 0 })).toMatchObject({ status: 403, body: { code: "license_not_for_site" } });
+    expect(await yallaLmsLicense(a.store, a.site(a.code), NOW, "check", { floorMs: 0 })).toMatchObject({ status: 403, body: { code: "license_not_for_site" } });
+  });
+
+  it("238 says expired when the plan has it but the licence ended", async () => {
+    const a = await academy("business");
+    expect(await yallaLmsLicense(a.store, a.site(a.code), days(60), "check", { floorMs: 0 })).toMatchObject({ status: 200, body: { status: "expired" } });
   });
 
   it("is active from an add-on on a plan without it, with source addon", async () => {
@@ -73,22 +78,28 @@ describe("237 Yalla LMS's activation and check", () => {
     expect(await yallaLmsLicense(a.store, a.site(a.code), NOW, "check")).toMatchObject({ status: 200, body: { status: "active", source: "addon" } });
   });
 
-  it("answers 404 for a code that isn't any app's", async () => {
-    const a = await academy("business");
-    expect(await yallaLmsLicense(a.store, a.site("YLMS-2345-6789-ABCD"), NOW, "activate")).toMatchObject({ status: 404, body: { code: "license_not_found" } });
+  it("238 answers a code that isn't anyone's as it answers a product the code doesn't have: 403, taking at least the floor", async () => {
+    const a = await academy("growth");
+    const started = Date.now();
+    const unknown = await yallaLmsLicense(a.store, a.site("YLMS-2345-6789-ABCD"), NOW, "activate", { floorMs: 60 });
+    expect(Date.now() - started).toBeGreaterThanOrEqual(55);
+    const notOwned = await yallaLmsLicense(a.store, a.site(a.code), NOW, "activate", { floorMs: 60 });
+    expect(unknown).toEqual(notOwned);
+    expect(unknown).toMatchObject({ status: 403, body: { code: "license_not_for_site" } });
   });
 
   it("works only on the site the license is active on", async () => {
     const same = await academy("business", { activeSite: "academy.test" });
     expect(await yallaLmsLicense(same.store, same.site(same.code), NOW, "activate")).toMatchObject({ status: 200, body: { status: "active" } });
     const other = await academy("business", { activeSite: "elsewhere.test" });
-    expect(await yallaLmsLicense(other.store, other.site(other.code), NOW, "activate")).toMatchObject({ status: 409, body: { code: "license_in_use" } });
-    expect(await yallaLmsLicense(other.store, other.site(other.code), NOW, "check")).toMatchObject({ status: 200, body: { status: "invalid" } });
+    // 238 Another site: an activation is told the code is in use; a check gets license_not_for_site.
+    expect(await yallaLmsLicense(other.store, other.site(other.code), NOW, "activate", { floorMs: 0 })).toMatchObject({ status: 403, body: { code: "license_in_use" } });
+    expect(await yallaLmsLicense(other.store, other.site(other.code), NOW, "check", { floorMs: 0 })).toMatchObject({ status: 403, body: { code: "license_not_for_site" } });
   });
 });
 
-describe("237 the plans that include Yalla LMS until the team decides", () => {
-  it("are Business and the Studio plans for schools, academies and courses; the team's choice wins", () => {
+describe("238 the plans that include Yalla LMS and the theme", () => {
+  it("are Business, and any plan the team ticks them on: no Studio plan has them by default any more", () => {
     const known = ["studio", "school", "instructors", "university", "push"];
     const plans = plansWith({
       studio_1: { version: 2, features: ["studio", "school"], knownFeatures: known },
@@ -96,8 +107,9 @@ describe("237 the plans that include Yalla LMS until the team decides", () => {
       studio_3: { version: 2, features: ["studio", "instructors"], knownFeatures: [...known, "yalla_lms"] },
     } as Parameters<typeof plansWith>[0]);
     expect(plans.business.features).toContain("yalla_lms");
+    expect(plans.business.features).toContain("yalla_theme");
     expect(plans.growth.features).not.toContain("yalla_lms");
-    expect(plans.studio_1.features).toContain("yalla_lms");
+    expect(plans.studio_1.features).not.toContain("yalla_lms");
     expect(plans.studio_2.features).not.toContain("yalla_lms");
     // Saved knowing Yalla LMS and left unticked: off.
     expect(plans.studio_3.features).not.toContain("yalla_lms");

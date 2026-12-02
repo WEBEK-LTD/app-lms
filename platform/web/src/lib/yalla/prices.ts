@@ -1,0 +1,76 @@
+import { offerFor, type DisplayCurrency, type Offer, type YallappPrice } from "../billing/prices";
+import type { PaymentProviderId } from "../data/types";
+import type { YallaItem, YallaItemPrice, YallaProductsSetting } from "./types";
+import { YALLA_ITEMS } from "./types";
+
+/**
+ * 238 Yalla LMS & theme prices: a year each, set by the team in dollars
+ * (Admin › Yalla LMS & theme), with the pounds charged by Yallapp's gateway
+ * when the team sets them, else the dollars at the team's rate, the same
+ * way as add-ons. A plan holder gets their plan's discount (Admin › Plans,
+ * 0–40%) on every item; anyone without an active plan pays the list price.
+ */
+export const DEFAULT_YALLA_PRICES: Record<YallaItem, YallaItemPrice> = {
+  yalla_lms: { usdCents: 30000, egpCents: null },
+  yalla_theme: { usdCents: 30000, egpCents: null },
+  bundle: { usdCents: 40000, egpCents: null },
+};
+
+export const MAX_YALLA_DISCOUNT = 40;
+const MAX_USD_CENTS = 100_000_00;
+
+/** A whole percent from 0 to 40; anything else (missing, negative, not a number) is 0, and more than 40 is 40. */
+export function clampYallaDiscount(value: unknown): number {
+  const n = typeof value === "number" ? value : typeof value === "string" && value.trim() !== "" ? Number(value) : NaN;
+  if (!Number.isFinite(n) || n <= 0) return 0;
+  return Math.min(MAX_YALLA_DISCOUNT, Math.floor(n));
+}
+
+/** A plan's discount on Yalla LMS & theme (Admin › Plans); 0 when unset. */
+export function planYallaDiscount(setting: Pick<YallaProductsSetting, "discounts"> | null | undefined, plan: string): number {
+  return clampYallaDiscount(setting?.discounts?.[plan]);
+}
+
+function cleanCents(value: unknown, max: number): number | null {
+  return typeof value === "number" && Number.isInteger(value) && value > 0 && value <= max ? value : null;
+}
+
+/** The team's prices, each item falling back to its default when unset or not a valid price. */
+export function yallaPricesOf(setting: YallaProductsSetting | null | undefined): Record<YallaItem, YallaItemPrice> {
+  const out = { ...DEFAULT_YALLA_PRICES };
+  for (const item of YALLA_ITEMS) {
+    const saved = setting?.prices?.[item];
+    const usd = cleanCents(saved?.usdCents, MAX_USD_CENTS);
+    if (usd !== null) out[item] = { usdCents: usd, egpCents: cleanCents(saved?.egpCents, MAX_USD_CENTS * 1000) };
+  }
+  return out;
+}
+
+/** The price after a discount, to the cent (rounded down, never below a cent). */
+export function discounted(cents: number, percent: number): number {
+  const p = clampYallaDiscount(percent);
+  return p === 0 ? cents : Math.max(1, Math.floor((cents * (100 - p)) / 100));
+}
+
+/**
+ * As a Yallapp price (pounds charged, dollars shown), after the discount:
+ * the team's pounds, else the dollars at `egpPerUsd`; null when neither
+ * can be charged (no pounds set and no rate).
+ */
+export function yallaPriceAsYallapp(price: YallaItemPrice, percent: number, egpPerUsd: number | null | undefined): YallappPrice | null {
+  const usd = discounted(price.usdCents, percent);
+  const egpFull = price.egpCents ?? (egpPerUsd && Number.isFinite(egpPerUsd) && egpPerUsd > 0 ? Math.round((price.usdCents * egpPerUsd) / 100) * 100 : null);
+  if (egpFull === null) return null;
+  return { egpCents: discounted(egpFull, percent), usdCents: usd };
+}
+
+/** What a client sees and pays for an item with Yallapp's gateway; null when it can't be charged right now. */
+export function yallaItemOffer(price: YallaItemPrice, percent: number, display: DisplayCurrency, provider: PaymentProviderId, egpPerUsd: number | null | undefined): Offer | null {
+  const yallapp = yallaPriceAsYallapp(price, percent, egpPerUsd);
+  return yallapp ? offerFor(yallapp, display, provider, egpPerUsd) : null;
+}
+
+/** Cents as the API's amount: "400.00". */
+export function amountText(cents: number): string {
+  return (cents / 100).toFixed(2);
+}

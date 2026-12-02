@@ -41,6 +41,8 @@ import { formatMoney, usdCentsOf } from "@/lib/billing/prices";
 import { getSwitches, isStudioSwitch, LICENSE_FEATURE_SWITCHES, switchGroups, switchKey } from "@/lib/switches";
 import { PlanAvailabilityForm, type AvailabilityGroup } from "./availability";
 import { PlanForm, PlanLimitsForm, StoragePacksForm, StudioPlanForm } from "./forms";
+import { YallaDiscountForm } from "../yalla/forms";
+import { planYallaDiscount } from "@/lib/yalla/prices";
 import { packOffers } from "@/lib/media/packs";
 
 export const metadata: Metadata = { title: "Plans" };
@@ -52,13 +54,15 @@ export default async function PlansPage({ searchParams }: PageProps<"/admin/plan
   const query = await searchParams;
   const family = query.family === "studio" ? "studio" : query.family === "packs" ? "packs" : query.family === "limits" ? "limits" : "regular";
   const store = await getStore();
-  const [plans, edits, switches, billing, packs, extras] = await Promise.all([
+  const [plans, edits, switches, billing, packs, extras, yallaProducts] = await Promise.all([
     getPlans(store),
     platformSetting(store, "plans", { fresh: true }),
     getSwitches(store, { fresh: true }),
     yallappBilling(store, { fresh: true }),
     platformSetting(store, "storagePacks", { fresh: true }),
     platformSetting(store, "planExtras", { fresh: true }),
+    // 238 Each plan's discount on Yalla LMS & theme.
+    platformSetting(store, "yallaProducts", { fresh: true }),
   ]);
   const limitDefs = cleanLimitDefs(extras?.value);
   // 103R The Studio plans: the first three, and those the team added (each saved once added); 133 the regular ones the same way, in the team's order.
@@ -67,7 +71,7 @@ export default async function PlansPage({ searchParams }: PageProps<"/admin/plan
   // 133 Plans a client is on now or next, or was ever paid for: archived, never removed.
   const licenses = await store.listLicenses();
   const payments = family === "regular" || family === "studio" ? await store.listPlanPayments({ limit: 100_000 }) : [];
-  const inUse = new Set<string>([...licenses.flatMap((l) => [l.plan, l.nextPlan ?? ""]), ...payments.map((p) => p.plan)]);
+  const inUse = new Set<string>([...licenses.flatMap((l) => [l.plan, l.nextPlan ?? ""]), ...payments.flatMap((p) => (p.plan ? [p.plan] : []))]);
   const onPlan = (id: Plan) => licenses.filter((l) => l.plan === id || l.nextPlan === id).length;
   // One plan at a time, picked from the row of plans.
   const selected: Plan = regularShown.find((p) => p === query.plan) ?? regularShown[0]!;
@@ -173,6 +177,7 @@ export default async function PlansPage({ searchParams }: PageProps<"/admin/plan
             <PlanPanels
               key={studioSelected}
               id={studioSelected}
+              yallaDiscount={planYallaDiscount(yallaProducts?.value, studioSelected)}
               family="studio"
               plan={plans[studioSelected]}
               edited={Boolean(edits?.value[studioSelected]) && STUDIO_PLANS.indexOf(studioSelected as (typeof STUDIO_PLANS)[number]) < STUDIO_PLANS_SHOWN}
@@ -268,6 +273,7 @@ export default async function PlansPage({ searchParams }: PageProps<"/admin/plan
             <PlanPanels
               key={selected}
               id={selected}
+              yallaDiscount={planYallaDiscount(yallaProducts?.value, selected)}
               family="regular"
               plan={plans[selected]}
               // 133 An added plan has no default to go back to: it's archived or removed instead.
@@ -304,8 +310,11 @@ function PlanPanels({
   clients,
   everUsed,
   limitDefs,
+  yallaDiscount,
 }: {
   id: Plan;
+  /** 238 Its holders' discount on Yalla LMS & theme (0–40%). */
+  yallaDiscount: number;
   family: "regular" | "studio";
   plan: PlanInfo;
   edited: boolean;
@@ -409,6 +418,16 @@ function PlanPanels({
       </div>
       {/* 133 Its place, a copy, archiving and removing. */}
       <PlanStatusPanel id={id} plan={plan} order={order} clients={clients} everUsed={everUsed} />
+      {/* 238 Its holders' discount on Yalla LMS, the theme and the bundle (a plan that includes them doesn't need it). */}
+      <div className={panel}>
+        <div className="flex flex-col gap-1">
+          <h3 className="m-0 text-base font-bold">Yalla LMS &amp; theme discount</h3>
+          <p className="m-0 text-[13px] text-muted">
+            Off every Yalla LMS, theme and bundle purchase for clients on {plan.name}, from 0 to 40%. Clients without a plan pay the list price (Admin › Yalla LMS &amp; theme).
+          </p>
+        </div>
+        <YallaDiscountForm plan={id} percent={yallaDiscount} />
+      </div>
       {studio ? (
         <StudioPlanForm id={id} name={plan.name} offer={{ offered: studio.offered, studioPages: studio.studioPages, removable: studio.removable }} texts={texts} limits={limits} groups={groups} />
       ) : (

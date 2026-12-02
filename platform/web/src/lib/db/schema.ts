@@ -100,6 +100,7 @@ import type { AnnouncementAudience, AnnouncementKind, AnnouncementSeverity, Coup
 import type { Plan, PlanFeature } from "../plans";
 // 133 Add-ons
 import type { AddonBilling, AddonKind, AddonLimit, AddonTaskStatus, AppAddonStatus, PaidAddon } from "../addons/types";
+import type { PaidYalla, YallaCodeStatus, YallaEntitlementSource, YallaProduct } from "../yalla/types";
 import type { PeriodMonths } from "../billing/periods";
 import type { ArabicTag, MatchedStep, PhraseLang } from "../bot/intents";
 import type { BotUnmatchedStatus } from "../bot/types";
@@ -541,7 +542,7 @@ export const pluginReleases = mysqlTable(
   {
     id: id("id").primaryKey(),
     /** 237 The plugin the release is of: the Yallapp plugin, or Yalla LMS. */
-    product: varchar("product", { length: 32 }).$type<"yallapp" | "yalla_lms">().notNull().default("yallapp"),
+    product: varchar("product", { length: 32 }).$type<"yallapp" | "yalla_lms" | "yalla_theme">().notNull().default("yallapp"),
     version: varchar("version", { length: 32 }).notNull(),
     changelog: text("changelog").notNull(),
     requiresWp: varchar("requires_wp", { length: 16 }).notNull(),
@@ -987,7 +988,8 @@ export const planPayments = mysqlTable(
       .references(() => clients.id, { onDelete: "cascade" }),
     /** The app whose plan it pays; null for a payment before the account's first app (creating it fills this in). */
     appId: id("app_id").references(() => apps.id, { onDelete: "set null" }),
-    plan: varchar("plan", { length: 16 }).notNull().$type<Plan>(),
+    // 238 Null for a Yalla LMS & theme purchase, which needs no plan.
+    plan: varchar("plan", { length: 16 }).$type<Plan>(),
     // 133 1, 6, 12, 24 or 36 months, or 0 for life (an add-on's one-time payment too).
     months: int("months").notNull().$type<PeriodMonths>(),
     amountCents: bigint("amount_cents", { mode: "number", unsigned: true }).notNull(),
@@ -1016,6 +1018,8 @@ export const planPayments = mysqlTable(
     showOnSite: boolean("show_on_site"),
     // 133 An add-on payment: which add-on and how it's paid (null: a plan or storage packs).
     addon: jsonText<PaidAddon>("addon"),
+    // 238 A Yalla LMS & theme payment: the item, its list price and the plan discount (null: anything else).
+    yalla: jsonText<PaidYalla>("yalla"),
   },
   (t) => [
     uniqueIndex("plan_payments_token_unique").on(t.tokenHash),
@@ -3160,6 +3164,54 @@ export const storagePacks = mysqlTable(
  * card through Yallapp's plan gateway, or given by the team. A service's
  * task for the team is kept on its row.
  */
+/**
+ * 238 An account's standalone Yalla LMS & theme code (one per account),
+ * stored like licence keys: hashed for lookup, encrypted to show its owner.
+ * Bound to one WordPress site on its first activation.
+ */
+export const yallaCodes = mysqlTable(
+  "yalla_codes",
+  {
+    id: id("id").primaryKey(),
+    clientId: id("client_id")
+      .notNull()
+      .references(() => clients.id, { onDelete: "cascade" }),
+    codeHash: varchar("code_hash", { length: 64 }).notNull(),
+    codeEncrypted: text("code_encrypted").notNull(),
+    codeLast4: varchar("code_last4", { length: 4 }).notNull(),
+    siteUrl: varchar("site_url", { length: 512 }),
+    siteBoundAt: time("site_bound_at"),
+    // When the owner released its site, newest first (at most a few kept).
+    releases: jsonText<string[]>("releases").notNull(),
+    status: varchar("status", { length: 12 }).notNull().$type<YallaCodeStatus>(),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+  },
+  (t) => [uniqueIndex("yalla_codes_client_unique").on(t.clientId), uniqueIndex("yalla_codes_hash_unique").on(t.codeHash)],
+);
+
+/** 238 How long an account has Yalla LMS or the theme: one row per account and product. */
+export const yallaEntitlements = mysqlTable(
+  "yalla_entitlements",
+  {
+    id: id("id").primaryKey(),
+    clientId: id("client_id")
+      .notNull()
+      .references(() => clients.id, { onDelete: "cascade" }),
+    product: varchar("product", { length: 16 }).notNull().$type<YallaProduct>(),
+    activeUntil: time("active_until").notNull(),
+    boughtAs: varchar("bought_as", { length: 8 }).notNull().$type<"single" | "bundle">(),
+    source: varchar("source", { length: 12 }).notNull().$type<YallaEntitlementSource>(),
+    renew: boolean("renew").notNull(),
+    lastPaymentId: id("last_payment_id"),
+    grantedBy: varchar("granted_by", { length: 191 }),
+    remindedFor: time("reminded_for"),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+  },
+  (t) => [uniqueIndex("yalla_entitlements_client_product_unique").on(t.clientId, t.product), index("yalla_entitlements_until_idx").on(t.activeUntil)],
+);
+
 export const appAddons = mysqlTable(
   "app_addons",
   {

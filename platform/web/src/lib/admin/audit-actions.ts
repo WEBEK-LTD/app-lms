@@ -77,6 +77,13 @@ export const AUDIT_ACTIONS = {
   "addon.grant": "Add-on given to a client",
   "addon.cancel": "Client's add-on ended by the team",
   "addon.task": "Add-on task updated",
+  // 238 Yalla LMS & theme
+  "yalla.prices": "Yalla LMS & theme prices saved",
+  "yalla.discount": "Plan discount on Yalla LMS & theme changed",
+  "yalla.grant": "Yalla LMS & theme year given to a client",
+  "yalla.suspend": "Yalla LMS & theme code suspended",
+  "yalla.unsuspend": "Yalla LMS & theme code restored",
+  "yalla.release": "Yalla LMS & theme code's site released by the team",
   "switches.save": "Switches changed",
   "team.invite": "Team member invited",
   "team.role": "Team role changed",
@@ -229,6 +236,8 @@ export const AUDIT_TARGETS = {
   addon: "Add-on",
   // 136
   firebase_project: "Yallapp Firebase project",
+  // 238
+  yalla_code: "Yalla LMS & theme code",
 } as const;
 
 export type AuditTargetType = keyof typeof AUDIT_TARGETS;

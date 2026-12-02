@@ -2,6 +2,8 @@ import type { OrderMoney } from "../market/money";
 import type { Plan, PlanExtrasSetting, PlanSetting } from "../plans";
 import type { PeriodMonths } from "../billing/periods";
 import type { AddonsSetting, PaidAddon } from "../addons/types";
+import type { PaidYalla, YallaProductsSetting } from "../yalla/types";
+export type { PaidYalla, YallaCode, YallaCodePatch, YallaEntitlement, YallaProductsSetting } from "../yalla/types";
 export type { AppAddon, AppAddonPatch, AddonTaskStatus } from "../addons/types";
 import type { BuildConfig } from "../build-config/types";
 import type { AppDefaultsSetting, Layout, LayoutBlock, LayoutContent, StudioPage } from "../pages/types";
@@ -1097,8 +1099,9 @@ export interface BuildFailure {
 }
 
 /** 237 The WordPress plugins Yallapp releases: the Yallapp plugin and Yalla LMS. */
-export type PluginProduct = "yallapp" | "yalla_lms";
-export const PLUGIN_PRODUCTS: readonly PluginProduct[] = ["yallapp", "yalla_lms"];
+/** What a release zip is: the Yallapp plugin, Yalla LMS, or 238 the Yalla theme. */
+export type PluginProduct = "yallapp" | "yalla_lms" | "yalla_theme";
+export const PLUGIN_PRODUCTS: readonly PluginProduct[] = ["yallapp", "yalla_lms", "yalla_theme"];
 
 export interface PluginRelease {
   id: string;
@@ -2636,6 +2639,8 @@ export interface PlatformSettingValues {
   planExtras: PlanExtrasSetting;
   /** 133 The add-ons (Admin › Add-ons) and the top plan of each family. */
   addons: AddonsSetting;
+  /** 238 The list prices of Yalla LMS, the theme and the bundle (lib/yalla); unset: the defaults there. */
+  yallaProducts: YallaProductsSetting;
   /** Shops selling through Yallapp's iyzico account; off until set. */
   marketplace: MarketplaceSetting;
   /** How clients reach Yallapp, shown across the website and the dashboard. */
@@ -2676,7 +2681,8 @@ export interface PlanPayment {
   clientId: string;
   /** The app whose plan it pays; null when paid before the account's first app existed (creating that app fills it in). */
   appId: string | null;
-  plan: Plan;
+  /** The plan it pays, or the app's plan for storage and add-ons; 238 null for a Yalla LMS & theme purchase (an account may buy one without any plan). */
+  plan: Plan | null;
   /** How long the payment extends the license: 133 1, 6, 12, 24 or 36 months, or 0 for life (an add-on's: 0 also for a one-time payment). */
   months: PeriodMonths;
   amountCents: number;
@@ -2718,6 +2724,8 @@ export interface PlanPayment {
   showOnSite?: boolean | null;
   /** 133 An add-on payment (purpose "addon"): the add-on and how it's paid. */
   addon?: PaidAddon | null;
+  /** 238 A Yalla LMS & theme payment (purpose "yalla"): the item, its list price and the plan discount. */
+  yalla?: PaidYalla | null;
 }
 
 /** 95.2 "bank_transfer": the client paid into Yallapp's bank account and the team recorded it. */
@@ -6022,7 +6030,8 @@ export interface StoragePack {
 export type StoragePackPatch = Partial<Pick<StoragePack, "activeUntil" | "paymentId" | "updatedAt" | "endedNoticeAt">>;
 
 /** 133 "addon": one of the app's add-ons (lib/addons). */
-export type PlanPaymentPurpose = "plan" | "storage" | "addon";
+/** 238 "yalla": Yalla LMS and/or the Yalla theme, bought for the account (no app, no plan). */
+export type PlanPaymentPurpose = "plan" | "storage" | "addon" | "yalla";
 
 /** One storage pack a card payment pays for. */
 export interface PaidStoragePack {

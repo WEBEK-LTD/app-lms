@@ -94,6 +94,12 @@ async function signUp(formData: FormData, lang: Lang): Promise<FormState> {
     jar.delete(MARKET_NEXT_COOKIE);
     redirect(market);
   }
+  // 238 Someone who came from a Yalla LMS & theme buy link goes back to it (an account needs no plan for it).
+  const yalla = safeNext(jar.get(NEXT_COOKIE)?.value);
+  if (yalla?.startsWith("/dashboard/yalla")) {
+    jar.delete(NEXT_COOKIE);
+    redirect(yalla);
+  }
   // 121 Active at once: the person chooses the regular editor or Yallapp Studio.
   redirect("/start");
 }

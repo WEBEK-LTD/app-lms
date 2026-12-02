@@ -3,6 +3,7 @@ import { verifySignedUrl } from "@/lib/crypto/signed-url";
 import { getStore } from "@/lib/data";
 import { signingSecret } from "@/lib/env";
 import { errorResponse } from "@/lib/http";
+import { releaseFileBase } from "@/lib/license/service";
 
 /** Serves a plugin release zip from a signed, expiring link. */
 export async function GET(request: Request): Promise<Response> {
@@ -19,7 +20,7 @@ export async function GET(request: Request): Promise<Response> {
     headers: {
       "content-type": "application/zip",
       "content-length": String(file.data.length),
-      "content-disposition": `attachment; filename="${release.product === "yalla_lms" ? "yalla-lms" : "yallapp"}-${release.version}.zip"`,
+      "content-disposition": `attachment; filename="${releaseFileBase(release.product)}-${release.version}.zip"`,
       "cache-control": "private, no-store",
     },
   });

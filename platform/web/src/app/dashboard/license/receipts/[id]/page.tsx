@@ -28,6 +28,8 @@ export default async function PlanReceiptPage({ params }: PageProps<"/dashboard/
   const store = await getStore();
   const payment = (await store.listPlanPayments({ clientId: client.id, limit: 200 })).find((p) => p.id === id && p.status === "paid");
   if (!payment) notFound();
+  // 238 An account without a plan opens its Yalla LMS & theme receipts only.
+  if (client.status !== "active" && payment.purpose !== "yalla") notFound();
   const [plans, app, redemptions] = await Promise.all([
     getPlans(store),
     payment.appId ? store.getAppById(payment.appId) : null,
@@ -63,7 +65,7 @@ export default async function PlanReceiptPage({ params }: PageProps<"/dashboard/
         title={
           <span className="flex items-center gap-2">
             <Icon name="receipt_long" size={22} />
-            {payment.purpose === "storage" ? t("license.storagePayment") : payment.purpose === "addon" ? t("addons.payment") : t("license.planPayment")}
+            {payment.purpose === "storage" ? t("license.storagePayment") : payment.purpose === "addon" ? t("addons.payment") : payment.purpose === "yalla" ? t("yalla.payment") : t("license.planPayment")}
           </span>
         }
         flush

@@ -91,6 +91,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
                 { href: "/admin/plans", label: "Plans", icon: "workspace_premium" },
                 // 133 What clients buy on top of their plan, and the services to do.
                 { href: "/admin/addons", label: "Add-ons", icon: "widgets", badge: { count: addonTasks, label: addonTasks === 1 ? "service to do" : "services to do" } },
+                // 238 Our WordPress plugin and theme, sold on their own.
+                { href: "/admin/yalla", label: "Yalla LMS & theme", icon: "school" },
                 { href: "/admin/payments", label: "Payments", icon: "payments" },
                 { href: "/admin/invoices", label: "Invoices", icon: "receipt_long" },
                 { href: "/admin/coupons", label: "Coupons", icon: "local_offer" },

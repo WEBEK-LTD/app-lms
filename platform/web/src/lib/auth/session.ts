@@ -1,4 +1,5 @@
 import "server-only";
+import { planlessPath } from "../yalla/paths";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
@@ -329,6 +330,16 @@ export function mayUseDashboard(context: ClientContext): boolean {
 }
 
 /**
+ * 238 An account without a plan (pending, never suspended) that buys Yalla
+ * LMS & theme opens exactly these dashboard pages: Dashboard › Yalla LMS &
+ * theme and its receipts. The path is the proxy's own `x-yallapp-path`
+ * (a visitor's header of that name never gets through).
+ */
+export function planlessMayOpen(context: Pick<ClientContext, "client">, path: string | null | undefined): boolean {
+  return context.client.status === "pending" && planlessPath(path);
+}
+
+/**
  * 60 For server actions: the client context when the signed-in person may do
  * `permission` on the current app; null when nobody is signed in to a
  * client (the action's own redirect follows); a team member without it goes
@@ -380,6 +391,8 @@ export async function homeFor(user: User): Promise<string> {
   // 60 Their own client and the teams they joined: someone on several picks one first.
   const businesses = await businessesOf(store, user);
   if (businesses.length > 1) return "/dashboard/businesses";
+  // 238 An account without a plan that bought Yalla LMS & theme goes to them.
+  if (businesses[0]?.client.status === "pending" && (await store.getYallaCodeOfClient(businesses[0].client.id))) return "/dashboard/yalla";
   if (!businesses[0] || businesses[0].client.status !== "active") return "/pending";
   return "/dashboard";
 }
@@ -411,7 +424,7 @@ export async function requireClient(permission: TeamPermission = "dashboard"): P
     if (!user && asked) redirect(`/api/app-moves/sign-in?to=${encodeURIComponent(asked)}`);
     redirect(user ? "/sign-in" : await signInPath());
   }
-  if (!mayUseDashboard(context)) redirect("/pending");
+  if (!mayUseDashboard(context) && !planlessMayOpen(context, (await headers()).get("x-yallapp-path"))) redirect("/pending");
   if (!contextCan(context, permission)) redirect(`/dashboard?denied=${permission}`);
   return context;
 }
