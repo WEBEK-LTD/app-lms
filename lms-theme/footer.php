@@ -8,6 +8,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// The Yalla Academy look has its own footer.
+if ( function_exists( 'yalla_ac_active' ) && yalla_ac_active() && is_readable( YALLA_AC_DIR . '/footer.php' ) ) {
+	require YALLA_AC_DIR . '/footer.php';
+	return;
+}
+
 $yalla_cols  = yalla_theme_footer_columns();
 $yalla_langs = yalla_theme_languages();
 $yalla_noir  = 'noir' === yalla_theme_style();

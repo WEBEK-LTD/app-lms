@@ -27,7 +27,7 @@ describe("template photos: the zips", () => {
   });
 
   it("has every zip the manifest lists in public/, named by its sha256, the one the plugin checks", async () => {
-    expect(TEMPLATE_PHOTOS.map((e) => e.slug).sort()).toEqual(["business", "code", "exams", "languages", "photo"]);
+    expect(TEMPLATE_PHOTOS.map((e) => e.slug).sort()).toEqual(["business", "code", "exams", "languages", "photo", "yalla-academy"]);
     const shipped = await readFile(path.join(process.cwd(), "../../lms-plugin/includes/demo/templates/photos-manifest.php"), "utf8");
     for (const entry of TEMPLATE_PHOTOS) {
       const data = await readFile(path.join(process.cwd(), "public", TEMPLATE_PHOTOS_PATH, `${entry.sha256}.zip`));

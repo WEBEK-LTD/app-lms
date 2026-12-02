@@ -1,5 +1,29 @@
 # Yalla LMS changelog
 
+## 1.3.6
+
+- **WordPress screens inside Yalla Admin.** Pages, posts, media, menus, users, plugins, WooCommerce and other plugins' screens keep the Yalla Admin side menu and take its light look (buttons, fields, tables, boxes, notices), in English and Arabic. Below the Yalla items, a "WordPress" group lists every other WordPress menu, so nothing goes out of reach. The editors that fill the screen (blocks, Elementor, the Customizer) keep their own look, and phones keep WordPress's menu. Settings › Yalla Admin › **WordPress Screens in Yalla Admin** (on by default); "Classic WordPress" in the menu shows WordPress's own screens until Yalla Admin is opened again.
+- **Branded toolbar.** WordPress's top bar (on the website and in WordPress screens) takes the Yalla Admin look: Yalla's fonts and icons, the site icon, a Yalla Admin link, and your name with your photo or initials instead of "Howdy" and a Gravatar. Settings › Yalla Admin › **Branded Toolbar** (on by default).
+- **YouTube and Vimeo branding is now your choice.** New Settings › Course › Video › **Hide YouTube and Vimeo Branding**, off by default: videos play in their host's own player, with its logo and title, inside the Yalla frame (watermark and protection stay). Turned on, they play in the Yalla player without them, as in 1.3.4; the setting explains that YouTube's terms do not allow hiding its player and that this can get videos blocked. For video with no logo at all, upload it or use Bunny Stream.
+- Importing a template in Arabic (or English) now also names the pages WooCommerce, WordPress and Yalla LMS made in the other language: Shop, Cart, Checkout, My account, Refund and Returns Policy, Privacy Policy, Dashboard, Sign in, Delete your account and the registration pages, and the empty-cart text on the cart page. Pages someone renamed or edited are left alone, and removing the template content puts the earlier names back.
+- Yalla Academy template photos: the three that needed a credit line (CC BY 2.0) are replaced with public-domain (CC0) photos. The photos zip to host changes (yalla-lms-template-photos-yalla-academy.zip).
+- Translations (Arabic and Turkish) cover every new text.
+
+## 1.3.5
+
+- New starter content: **Yalla Academy** (an academy for building and publishing apps). Its 4 courses with 18 lessons, 4 exams, 3 assignments, a learning path, 16 journal guides and 19 questions come from Yallapp's own tutorials and documentation, in English and Arabic. Lessons and guides keep their screenshots (85, imported once each). The photos are downloaded from Yallapp during the import, like the other templates.
+- Lesson and post text in templates can hold screenshots, bold text, numbered steps and links to Yallapp's documentation.
+- The student dashboard accepts extra sections from a theme or plugin (filter `yalla_lms_dashboard_extra_tabs`); the Yalla Academy look uses it for "Practice exams", "My past results" and "Free lessons".
+- A theme can add the pages and photos it builds for a template to the template content (`Demo::adopt()`), so "Remove template content" removes them too.
+
+## 1.3.4
+
+- **Videos in your own player.** YouTube and Vimeo videos in lessons and the course introduction play in the Yalla player: your colours and controls (play, seek, speed, sound, full screen), with no YouTube or Vimeo logo, title, "Watch on" link, suggested videos or end screen. The video's still covers the host's play button before playing and at the end, with "Play again".
+- Visitors see the course introduction in the Yalla player too (without a watermark).
+- Embed code that holds a YouTube or Vimeo video plays in the Yalla player like a pasted link. "External URL" videos use the Yalla player for visitors as well.
+- The player bar fits narrow places (the side box on the course page): the volume and speed controls step aside so the seek bar stays usable.
+- Settings › Course › Video › Use Yalla Player for YouTube / Vimeo still turns this off per host. Bunny Stream keeps its own player, which shows no host logo.
+
 ## 1.3.3
 
 - Fixed for good: the dark screen in Yalla Admin settings. The Yalla Admin frame is no longer scrolled by the browser when an option is clicked, whatever version of the style file a server or browser cache still serves. The fix for hidden inputs is also printed in the page itself.

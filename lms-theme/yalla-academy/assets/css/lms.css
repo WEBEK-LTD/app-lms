@@ -1,0 +1,147 @@
+/* ==========================================================================
+   Yalla Academy — Yalla LMS (course page, course list, dashboard sections)
+   ========================================================================== */
+
+/* ---------- Course page ---------- */
+.yac-hero-page--course { padding-bottom: 72px; }
+.yac-hero-page--course .yac-hero-page__title { font-size: clamp(40px, 5vw, 72px); max-width: 900px; margin-top: 22px; }
+.yac-course-badge { margin-top: 0; }
+.yac-course-meta { list-style: none; margin: 26px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.yac-course-meta li { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); color: var(--yac-soft-2); font-size: 13px; font-weight: 600; line-height: 1.2; }
+.yac-course { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 48px; align-items: start; padding-top: 48px; padding-bottom: 120px; }
+.yac-course__media { position: relative; border-radius: var(--yac-r-lg); overflow: hidden; aspect-ratio: 16 / 9; background: var(--yac-navy-2); margin-bottom: 64px; }
+.yac-course__media > img, .yac-course__media > iframe, .yac-course__media > video, .yac-course__media > .yac-grid-bg { width: 100%; height: 100%; object-fit: cover; display: block; border: 0; }
+.yac-course__media .yl-player, .yac-course__media .yl-public-video { width: 100%; height: 100%; border-radius: 0; }
+.yac-course__about .yac-h2, .yac-course__sec .yac-h2 { margin-bottom: 28px; }
+.yac-course__desc { max-width: 760px; }
+.yac-course__desc > p:first-of-type { font-size: 18px; font-weight: 400; color: var(--yac-text); }
+.yac-course__desc ul { list-style: none; padding-inline-start: 0; }
+.yac-course__desc ul > li { position: relative; padding-inline-start: 32px; margin-bottom: 10px; }
+.yac-course__desc ul > li::before { content: ''; position: absolute; inset-inline-start: 2px; top: .38em; width: 18px; height: 18px; background: var(--yac-sky); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+.yac-course__desc h3 { font-size: 22px; letter-spacing: -0.02em; margin-top: 1.8em; }
+.yac-course__sec { margin-top: 72px; }
+.yac-checks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; }
+.yac-checks li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; color: var(--yac-text); }
+.yac-checks .yac-ico { flex: none; width: 28px; height: 28px; padding: 5px; border-radius: 50%; background: var(--yac-chip); color: var(--yac-sky); }
+/* Curriculum */
+.yac-curr { border-top: 1px solid var(--yac-line); }
+.yac-curr__topic { border-bottom: 1px solid var(--yac-line); }
+.yac-curr__topic summary { list-style: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 16px; padding: 22px 12px; cursor: pointer; border-radius: 14px; }
+.yac-curr__topic summary::-webkit-details-marker { display: none; }
+.yac-curr__topic summary:hover { background: var(--yac-mist); }
+.yac-curr__n { width: 40px; height: 40px; border-radius: 12px; background: var(--yac-chip); color: var(--yac-navy); display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+.yac-curr__t { font-weight: 700; font-size: 18px; color: var(--yac-ink); letter-spacing: -0.01em; }
+.yac-curr__c { font-size: 13px; font-weight: 600; color: var(--yac-muted); white-space: nowrap; }
+.yac-curr__topic summary .yac-ico { color: var(--yac-muted); transition: transform .25s; }
+.yac-curr__topic[open] summary .yac-ico { transform: rotate(90deg); }
+[dir="rtl"] .yac-curr__topic summary .yac-ico { transform: scaleX(-1); }
+[dir="rtl"] .yac-curr__topic[open] summary .yac-ico { transform: rotate(90deg); }
+.yac-curr__list { list-style: none; margin: 0 0 14px; padding: 0 12px 0 68px; display: grid; gap: 4px; }
+[dir="rtl"] .yac-curr__list { padding: 0 68px 0 12px; }
+.yac-curr__item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; font-size: 15px; color: var(--yac-text); }
+.yac-curr__item a { color: var(--yac-ink); font-weight: 600; }
+.yac-curr__item a:hover { color: var(--yac-red); }
+.yac-curr__item > span:nth-child(2), .yac-curr__item > a { flex: 1; min-width: 0; }
+.yac-curr__item.is-locked { color: var(--yac-muted); }
+.yac-curr__ic .yac-ico { color: var(--yac-sky); }
+.yac-curr__free { font-style: normal; font-size: 12px; font-weight: 700; color: var(--yac-red); background: rgba(212,32,43,.08); padding: 4px 10px; border-radius: 999px; }
+.yac-curr__lock { color: var(--yac-soft); }
+/* Requirements, audience, materials */
+.yac-course__lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.yac-course__list { background: var(--yac-mist); border-radius: var(--yac-r-md); padding: 26px; }
+.yac-course__list h3 { font-size: 18px; margin-bottom: 14px; }
+.yac-course__list ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 8px; color: var(--yac-text); font-size: 15px; }
+/* Tutors */
+.yac-tutors { display: grid; gap: 18px; }
+.yac-tutor { display: flex; gap: 18px; align-items: flex-start; padding: 24px; border: 1px solid var(--yac-line); border-radius: var(--yac-r-md); }
+.yac-tutor__ava { width: 64px; height: 64px; border-radius: 50%; flex: none; object-fit: cover; background: var(--yac-navy); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 20px; }
+.yac-tutor div > b { display: block; font-size: 18px; color: var(--yac-ink); }
+.yac-tutor div > span { display: block; font-size: 13px; font-weight: 700; color: var(--yac-red); margin-top: 2px; }
+.yac-tutor p { margin: 10px 0 0; color: var(--yac-muted); font-size: 15px; }
+/* Reviews */
+.yac-reviews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.yac-review { margin: 0; padding: 26px; border-radius: var(--yac-r-md); background: var(--yac-mist); }
+.yac-review__stars { color: #E9A23B; letter-spacing: 2px; font-size: 16px; }
+.yac-review blockquote { margin: 12px 0 16px; color: var(--yac-text); font-size: 15px; }
+.yac-review figcaption b { display: block; color: var(--yac-ink); }
+.yac-review figcaption span { font-size: 13px; color: var(--yac-muted); }
+.yac-rform { margin-top: 24px; padding: 26px; border: 1px solid var(--yac-line); border-radius: var(--yac-r-md); display: grid; gap: 14px; }
+.yac-rform__h { margin: 0; font-weight: 700; color: var(--yac-ink); }
+.yac-rform__stars { display: flex; gap: 6px; flex-direction: row-reverse; justify-content: flex-end; }
+.yac-rform__stars label { cursor: pointer; font-size: 28px; color: var(--yac-soft-2); line-height: 1; }
+.yac-rform__stars input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.yac-rform__stars label:hover, .yac-rform__stars label:hover ~ label, .yac-rform__stars label:has(input:checked), .yac-rform__stars label:has(input:checked) ~ label { color: #E9A23B; }
+.yac-rform__stars label:has(input:focus-visible) { outline: 2px solid var(--yac-sky); outline-offset: 2px; border-radius: 4px; }
+.yac-rform textarea { width: 100%; border: 1.5px solid var(--yac-line); border-radius: 14px; padding: 14px; resize: vertical; }
+.yac-rform .yac-btn { justify-self: start; }
+
+/* ---------- Enrolment box ---------- */
+.yac-course__side { position: sticky; top: 24px; margin-top: -170px; }
+.admin-bar .yac-course__side { top: 56px; }
+.yac-enrol { background: #fff; border-radius: var(--yac-r-lg); padding: 28px; box-shadow: 0 40px 80px -40px rgba(6,27,48,.5); border: 1px solid var(--yac-line); }
+.yac-enrol__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.yac-enrol__label { font-size: 13px; font-weight: 700; color: var(--yac-muted); }
+.yac-enrol__head .yac-tag { padding: 5px 11px; font-size: 12px; }
+.yac-enrol__pct { font-size: 28px; color: var(--yac-navy); letter-spacing: -0.03em; }
+.yac-enrol__bar { height: 8px; border-radius: 99px; background: var(--yac-chip); overflow: hidden; margin-bottom: 6px; }
+.yac-enrol__bar i { display: block; height: 100%; background: var(--yac-red); border-radius: inherit; }
+.yac-enrol__price .yac-price__row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; }
+.yac-enrol__price .yac-price__now { font-size: 52px; font-weight: 700; letter-spacing: -0.045em; color: var(--yac-navy); line-height: 1; }
+.yac-enrol__price ins { text-decoration: none; }
+.yac-enrol__price .yac-price__old { font-size: 18px; color: #8A97A8; }
+.yac-enrol__price .yac-price__cur { font-size: 14px; letter-spacing: .06em; font-weight: 700; color: var(--yac-muted); }
+.yac-enrol__price .yac-price__usd { display: block; font-size: 14px; margin: 12px 0 4px; font-weight: 500; line-height: 1.4; color: var(--yac-muted); }
+.yac-enrol__ctas { display: grid; gap: 10px; margin-top: 18px; }
+.yac-btn--block { width: 100%; }
+.yac-btn[disabled] { opacity: .55; cursor: not-allowed; }
+/* The plugin's own buy button (yalla_lms_buy_button) in the Yalla Academy look. */
+.yac-enrol__ctas .yl-cbtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 60px; padding: 0 24px; border-radius: 999px; border: 1.5px solid var(--yac-navy); background: #fff; color: var(--yac-navy); font: 700 16px/1.2 var(--yac-font); text-decoration: none; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+.yac-enrol__ctas .yl-cbtn.pri { background: var(--yac-red); border-color: var(--yac-red); color: #fff; }
+.yac-enrol__ctas .yl-cbtn.pri:hover { background: var(--yac-red-d); border-color: var(--yac-red-d); color: #fff; }
+.yac-enrol__ctas .yl-cbtn[disabled] { opacity: .55; cursor: not-allowed; }
+.yac-enrol__ctas form, .yac-enrol__ctas .yl-buy-box { display: grid; gap: 10px; }
+.yac-wish .on, .yac-wish.on .off { display: none; }
+.yac-wish.on .on { display: inline; }
+.yac-wish.on { background: var(--yac-chip); }
+.yac-enrol__note { margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background: rgba(212,32,43,.08); color: var(--yac-red-d); font-size: 14px; font-weight: 600; }
+.yac-enrol__fine { margin: 10px 0 0; font-size: 13px; color: var(--yac-muted); text-align: center; }
+.yac-enrol__req { margin: 6px 0 0; padding-inline-start: 18px; font-size: 14px; }
+.yac-enrol__msg { margin: 12px 0 0; font-size: 14px; color: var(--yac-red-d); font-weight: 600; }
+.yac-enrol__notes { list-style: none; margin: 24px 0 0; padding: 22px 0 0; border-top: 1px solid var(--yac-line-2); display: grid; gap: 14px; font-size: 14px; color: #33475C; font-weight: 500; }
+.yac-enrol__notes li { display: flex; gap: 12px; align-items: center; }
+.yac-enrol__notes .yac-ico { width: 36px; height: 36px; padding: 9px; border-radius: 12px; background: var(--yac-chip); color: var(--yac-navy); }
+.yac-enrol__share { margin-top: 18px; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; border-radius: 999px; border: 1px dashed var(--yac-line); background: transparent; color: var(--yac-muted); font-weight: 700; font-size: 13px; cursor: pointer; }
+.yac-enrol__share:hover { color: var(--yac-navy); border-color: var(--yac-navy); }
+.yac-price--free .yac-price__now { color: var(--yac-navy); }
+.yac-cards { display: flex; gap: 6px; flex-wrap: wrap; }
+.yac-cards span { padding: 5px 10px; border: 1px solid var(--yac-line); border-radius: 8px; font-size: 11px; font-weight: 800; letter-spacing: .04em; color: var(--yac-navy); line-height: 1.2; }
+
+/* ---------- Course list ---------- */
+.yac-hero-page--courses .yac-pills { margin-top: 36px; }
+.yac-hero-page--courses .yac-pill__n { opacity: .6; font-weight: 600; margin-inline-start: 4px; }
+.yac-course-archive { padding-top: 56px; padding-bottom: 120px; }
+.yac-csearch { display: flex; align-items: center; gap: 10px; max-width: 560px; margin: 0 0 40px; padding: 6px 6px 6px 18px; border: 1.5px solid var(--yac-line); border-radius: 999px; background: #fff; }
+[dir="rtl"] .yac-csearch { padding: 6px 18px 6px 6px; }
+.yac-csearch .yac-ico { color: var(--yac-muted); }
+.yac-csearch input[type="search"] { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 15px; padding: 8px 0; }
+.yac-course-archive .yac-ccard { border: 1px solid var(--yac-line); transition: transform .5s var(--yac-ease), box-shadow .5s var(--yac-ease); }
+.yac-course-archive .yac-ccard:hover { transform: translateY(-6px); box-shadow: 0 36px 60px -36px rgba(6,27,48,.45); }
+.yac-course-archive .yac-pagination { margin-top: 64px; }
+.yac-ccard { position: relative; }
+.yac-ccard > .yac-tag { position: absolute; top: 26px; inset-inline-start: 26px; z-index: 1; }
+
+/* ---------- Student dashboard sections ---------- */
+.yac-dash-empty { padding: 24px; border: 1.5px dashed var(--yac-line); border-radius: 16px; color: var(--yac-muted); }
+
+@media (max-width: 1100px) {
+	.yac-course { grid-template-columns: 1fr; }
+	.yac-course__side { position: static; margin-top: 0; order: -1; }
+	.yac-course__media { margin-bottom: 40px; }
+}
+@media (max-width: 700px) {
+	.yac-checks, .yac-reviews { grid-template-columns: 1fr; }
+	.yac-curr__list, [dir="rtl"] .yac-curr__list { padding: 0 4px 0 4px; }
+	.yac-curr__topic summary { grid-template-columns: auto minmax(0, 1fr) auto; }
+	.yac-curr__c { display: none; }
+	.yac-course__sec { margin-top: 56px; }
+}

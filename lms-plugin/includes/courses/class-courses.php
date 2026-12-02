@@ -51,7 +51,7 @@ final class Courses {
 			}
 		}
 		if ( $dash ) {
-			$key = '^' . preg_quote( $dash, '#' ) . '/(' . implode( '|', Dashboard::TABS ) . ')/?$';
+			$key = '^' . preg_quote( $dash, '#' ) . '/([a-z0-9-]{1,40})/?$';
 			// The rule must point at the current dashboard page.
 			if ( ! isset( $rules[ $key ] ) || false === strpos( $rules[ $key ], 'page_id=' . Dashboard::page_id() . '&' ) ) {
 				$missing = true;

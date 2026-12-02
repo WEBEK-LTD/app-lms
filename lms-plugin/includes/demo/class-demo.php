@@ -63,6 +63,9 @@ final class Demo {
 	/** The template whose data is data-en.php / data-ar.php (design and architecture school). */
 	const DEFAULT_TEMPLATE = 'design';
 
+	/** Where links to Yallapp pages ("/docs/…") in demo text go. */
+	const LINK_BASE = 'https://yallapp.com.tr';
+
 	/** Theme settings a template import sets to its own photos (and remove puts back). */
 	const PHOTO_MODS = array(
 		'yalla_hero_image' => 'hero',
@@ -86,6 +89,9 @@ final class Demo {
 
 	/** @var array Import options (see import()). */
 	private $args = array();
+
+	/** @var array Photos already put in lesson and post text during this import, by key. */
+	private $figures = array();
 
 	public function register() {
 		add_action( 'admin_post_yalla_demo_import', array( $this, 'handle_import' ) );
@@ -360,10 +366,183 @@ final class Demo {
 			)
 		);
 		$demo->run( $lang );
+		self::localize_pages( $lang );
 		if ( $switched ) {
 			restore_previous_locale();
 		}
 		return self::counts( self::record() );
+	}
+
+	/**
+	 * The store's and Yalla LMS's own pages in the template's language. A site
+	 * whose language was changed after WooCommerce or Yalla LMS made their pages
+	 * keeps their first titles ("Cart", "Sign in"): a page whose title, or whose
+	 * cart or checkout blocks, are still exactly what was made in the other
+	 * language is switched to this one. Pages someone renamed or edited are left
+	 * as they are; removing the template content puts the earlier texts back.
+	 *
+	 * @param string $lang en or ar (the template's locale is already active).
+	 */
+	private static function localize_pages( $lang ) {
+		$r = self::record();
+		if ( ! $r || ! function_exists( 'switch_to_locale' ) ) {
+			return;
+		}
+		$s     = yalla_lms()->settings();
+		$pages = array(
+			'dashboard'  => array( (int) get_option( 'yalla_lms_dashboard_page_id' ), 'Dashboard', '' ),
+			'sign-in'    => array( (int) get_option( 'yalla_lms_login_page_id' ), 'Sign in', '' ),
+			'delete'     => array( (int) get_option( 'yalla_lms_delete_page_id' ), 'Delete your account', '' ),
+			'student'    => array( (int) $s->get( 'advanced.student_registration_page', 0 ), 'Student Registration', '' ),
+			'instructor' => array( (int) $s->get( 'advanced.instructor_registration_page', 0 ), 'Instructor Registration', '' ),
+			'privacy'    => array( (int) get_option( 'wp_page_for_privacy_policy' ), 'Privacy Policy', '' ),
+		);
+		if ( function_exists( 'wc_get_page_id' ) ) {
+			$pages['shop']      = array( (int) wc_get_page_id( 'shop' ), 'Shop', '' );
+			$pages['cart']      = array( (int) wc_get_page_id( 'cart' ), 'Cart', 'get_cart_block_content' );
+			$pages['checkout']  = array( (int) wc_get_page_id( 'checkout' ), 'Checkout', 'get_checkout_block_content' );
+			$pages['myaccount'] = array( (int) wc_get_page_id( 'myaccount' ), 'My account', '' );
+			$pages['refunds']   = array( (int) get_option( 'woocommerce_refund_returns_page_id' ), 'Refund and Returns Policy', '' );
+		}
+		$other = 'ar' === $lang ? 'en_US' : 'ar';
+		$texts = function ( $locale ) use ( $pages ) {
+			$switched = determine_locale() !== $locale && switch_to_locale( $locale );
+			// phpcs:disable WordPress.WP.I18n.TextDomainMismatch -- WooCommerce's own page titles, in its translations.
+			$titles = array(
+				'dashboard'  => __( 'Dashboard', 'yalla-lms' ),
+				'sign-in'    => __( 'Sign in', 'yalla-lms' ),
+				'delete'     => __( 'Delete your account', 'yalla-lms' ),
+				'student'    => __( 'Student Registration', 'yalla-lms' ),
+				'instructor' => __( 'Instructor Registration', 'yalla-lms' ),
+				'shop'       => _x( 'Shop', 'Page title', 'woocommerce' ),
+				'cart'       => _x( 'Cart', 'Page title', 'woocommerce' ),
+				'checkout'   => _x( 'Checkout', 'Page title', 'woocommerce' ),
+				'myaccount'  => _x( 'My account', 'Page title', 'woocommerce' ),
+				'refunds'    => _x( 'Refund and Returns Policy', 'Page title', 'woocommerce' ),
+				'privacy'    => __( 'Privacy Policy' ), // phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- WordPress's own page title.
+			);
+			// phpcs:enable
+			$out = array();
+			foreach ( $pages as $key => $p ) {
+				$content = '';
+				if ( $p[2] && class_exists( '\WC_Install' ) && method_exists( '\WC_Install', $p[2] ) ) {
+					$m = new \ReflectionMethod( '\WC_Install', $p[2] );
+					$m->setAccessible( true );
+					$content = (string) $m->invoke( null );
+				}
+				$out[ $key ] = array( $titles[ $key ], $content );
+			}
+			if ( $switched ) {
+				restore_previous_locale();
+			}
+			return $out;
+		};
+		$now   = $texts( determine_locale() );
+		$then  = $texts( $other );
+		$done  = isset( $r['retitled'] ) ? (array) $r['retitled'] : array();
+		foreach ( $pages as $i => $p ) {
+			$post = $p[0] > 0 ? get_post( $p[0] ) : null;
+			if ( ! $post || 'page' !== $post->post_type || isset( $done[ $post->ID ] ) ) {
+				continue;
+			}
+			$up = array();
+			if ( $now[ $i ][0] !== $post->post_title && in_array( $post->post_title, array( $p[1], $then[ $i ][0] ), true ) ) {
+				$up['post_title'] = $now[ $i ][0];
+			}
+			if ( '' !== $then[ $i ][1] && $now[ $i ][1] !== $then[ $i ][1] && trim( $post->post_content ) === trim( $then[ $i ][1] ) ) {
+				$up['post_content'] = $now[ $i ][1];
+			}
+			if ( ! $up ) {
+				continue;
+			}
+			$done[ $post->ID ] = array(
+				'title'   => $post->post_title,
+				'content' => isset( $up['post_content'] ) ? $post->post_content : null,
+				'now'     => $up,
+			);
+
+			$up['ID'] = $post->ID;
+			wp_update_post( wp_slash( $up ) );
+		}
+		if ( $done ) {
+			$r['retitled'] = $done;
+			update_option( self::OPTION, $r, false );
+		}
+	}
+
+	/**
+	 * Puts back the page titles and texts localize_pages() changed, where nobody
+	 * changed them since.
+	 *
+	 * @param array $r Record.
+	 */
+	private static function unlocalize_pages( array $r ) {
+		foreach ( isset( $r['retitled'] ) ? (array) $r['retitled'] : array() as $id => $was ) {
+			$post = get_post( (int) $id );
+			if ( ! $post || ! is_array( $was ) || empty( $was['now'] ) ) {
+				continue;
+			}
+			$up = array();
+			if ( isset( $was['now']['post_title'] ) && $post->post_title === $was['now']['post_title'] ) {
+				$up['post_title'] = (string) $was['title'];
+			}
+			if ( isset( $was['now']['post_content'], $was['content'] ) && trim( $post->post_content ) === trim( $was['now']['post_content'] ) ) {
+				$up['post_content'] = (string) $was['content'];
+			}
+			if ( $up ) {
+				$up['ID'] = $post->ID;
+				wp_update_post( wp_slash( $up ) );
+			}
+		}
+	}
+
+	/**
+	 * Adds something a theme made for the template (a designed page, a photo, a
+	 * menu) to the template's content, so "Remove template content" removes it
+	 * too. Only works while template content is on the site.
+	 *
+	 * @param string $kind post (any post type), attachment or menu.
+	 * @param int    $id   Id.
+	 * @return bool
+	 */
+	public static function adopt( $kind, $id ) {
+		$id = (int) $id;
+		$r  = self::record();
+		if ( ! $r || ! $id || empty( $r['items'] ) ) {
+			return false;
+		}
+		if ( 'menu' === $kind ) {
+			if ( ! wp_get_nav_menu_object( $id ) ) {
+				return false;
+			}
+			update_term_meta( $id, self::MARK, 1 );
+			$r['items']['menus'][] = $id;
+		} elseif ( 'attachment' === $kind ) {
+			if ( 'attachment' !== get_post_type( $id ) ) {
+				return false;
+			}
+			update_post_meta( $id, self::MARK, 1 );
+			$r['items']['attachments'][] = $id;
+		} else {
+			$type = get_post_type( $id );
+			if ( ! $type ) {
+				return false;
+			}
+			update_post_meta( $id, self::MARK, 1 );
+			$r['items']['posts'][ $type ][] = $id;
+		}
+		update_option( self::OPTION, $r, false );
+		return true;
+	}
+
+	/**
+	 * Whether a post is part of the template content on the site.
+	 *
+	 * @param int $id Post.
+	 * @return bool
+	 */
+	public static function is_demo( $id ) {
+		return (bool) get_post_meta( (int) $id, self::MARK, true );
 	}
 
 	/** Writes the record so far (an interrupted import can still be removed). */
@@ -469,27 +648,166 @@ final class Demo {
 		$this->save();
 	}
 
-	/** Paragraphs, "## " headings and "- " lists to HTML. */
-	public static function html( array $blocks ) {
+	/**
+	 * Demo text blocks to HTML: paragraphs, "## " headings, "- " and "1. "
+	 * list items, and image lines ("![Alt text](photo-key.jpg)"). Inside
+	 * the text, **bold** and [links](https://…) work; a link to a Yallapp
+	 * page ("/docs/…") goes to the Yallapp site. Everything is escaped.
+	 *
+	 * @param array         $blocks Text blocks, one paragraph, heading, list item or image each.
+	 * @param callable|null $image  Gets a photo key and its alt text, returns the image as
+	 *                              array( id, url, width, height ), or null to leave it out.
+	 *                              Without it, image lines are left out.
+	 * @return string
+	 */
+	public static function html( array $blocks, $image = null ) {
 		$out   = array();
 		$list  = array();
-		$flush = function () use ( &$list, &$out ) {
+		$tag   = '';
+		$flush = function () use ( &$list, &$out, &$tag ) {
 			if ( $list ) {
-				$out[] = '<ul>' . implode( '', $list ) . '</ul>';
+				$out[] = '<' . $tag . '>' . implode( '', $list ) . '</' . $tag . '>';
 				$list  = array();
 			}
 		};
 		foreach ( $blocks as $b ) {
-			$b = (string) $b;
+			$b    = (string) $b;
+			$item = '';
 			if ( 0 === strpos( $b, '- ' ) ) {
-				$list[] = '<li>' . esc_html( substr( $b, 2 ) ) . '</li>';
+				$item = 'ul';
+				$b    = substr( $b, 2 );
+			} elseif ( preg_match( '/^\d+\. /', $b, $m ) ) {
+				$item = 'ol';
+				$b    = substr( $b, strlen( $m[0] ) );
+			}
+			if ( '' !== $item ) {
+				if ( $item !== $tag ) {
+					$flush();
+					$tag = $item;
+				}
+				$list[] = '<li>' . self::inline( $b ) . '</li>';
 				continue;
 			}
 			$flush();
-			$out[] = 0 === strpos( $b, '## ' ) ? '<h2>' . esc_html( substr( $b, 3 ) ) . '</h2>' : '<p>' . esc_html( $b ) . '</p>';
+			if ( preg_match( '/^!\[([^\]]*)\]\(([^()\s]+)\)$/', $b, $m ) ) {
+				$figure = self::figure_html( $m[1], $m[2], $image );
+				if ( '' !== $figure ) {
+					$out[] = $figure;
+				}
+				continue;
+			}
+			$out[] = 0 === strpos( $b, '## ' ) ? '<h2>' . self::inline( substr( $b, 3 ) ) . '</h2>' : '<p>' . self::inline( $b ) . '</p>';
 		}
 		$flush();
 		return implode( "\n\n", $out );
+	}
+
+	/**
+	 * One line of demo text: escaped, with **bold** and [links](address).
+	 *
+	 * @param string $text Text.
+	 * @return string HTML.
+	 */
+	private static function inline( $text ) {
+		$text = (string) $text;
+		if ( ! preg_match_all( '/\[([^\[\]]+)\]\(([^()\s]+)\)|\*\*(.+?)\*\*/u', $text, $found, PREG_SET_ORDER | PREG_OFFSET_CAPTURE ) ) {
+			return esc_html( $text );
+		}
+		$out = '';
+		$at  = 0;
+		foreach ( $found as $m ) {
+			$out .= esc_html( substr( $text, $at, $m[0][1] - $at ) );
+			$at   = $m[0][1] + strlen( $m[0][0] );
+			if ( isset( $m[3] ) && '' !== $m[3][0] ) {
+				$out .= '<strong>' . self::inline( $m[3][0] ) . '</strong>';
+				continue;
+			}
+			$url   = self::link_url( $m[2][0] );
+			$label = self::inline( $m[1][0] );
+			$out  .= '' === $url ? $label : '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . $label . '</a>';
+		}
+		return $out . esc_html( substr( $text, $at ) );
+	}
+
+	/**
+	 * A link's address: a Yallapp page ("/docs/…") on the Yallapp site, an
+	 * http(s) address as it is, anything else '' (the text stays, unlinked).
+	 *
+	 * @param string $href Address from the text.
+	 * @return string
+	 */
+	private static function link_url( $href ) {
+		if ( preg_match( '#^/[a-z0-9]#i', $href ) ) {
+			return self::LINK_BASE . $href;
+		}
+		return preg_match( '#^https?://[^/\s]#i', $href ) ? $href : '';
+	}
+
+	/**
+	 * An image line as a figure, or '' when there is no image for it.
+	 *
+	 * @param string        $alt   Alt text.
+	 * @param string        $src   File name in the template's photos ("shot-editor.jpg").
+	 * @param callable|null $image See html().
+	 * @return string
+	 */
+	private static function figure_html( $alt, $src, $image ) {
+		$key = strtolower( (string) pathinfo( $src, PATHINFO_FILENAME ) );
+		if ( ! is_callable( $image ) || ! preg_match( '/^[a-z0-9-]+$/', $key ) ) {
+			return '';
+		}
+		$img = call_user_func( $image, $key, $alt );
+		if ( ! is_array( $img ) || empty( $img['url'] ) ) {
+			return '';
+		}
+		$size = ! empty( $img['width'] ) && ! empty( $img['height'] ) ? ' width="' . (int) $img['width'] . '" height="' . (int) $img['height'] . '"' : '';
+		$id   = ! empty( $img['id'] ) ? ' class="wp-image-' . (int) $img['id'] . '"' : '';
+		return '<figure class="wp-block-image size-large"><img src="' . esc_url( $img['url'] ) . '" alt="' . esc_attr( $alt ) . '"' . $size . $id . ' /></figure>';
+	}
+
+	/**
+	 * Demo text to HTML with the template's photos in it (see html()).
+	 *
+	 * @param array $blocks Text blocks.
+	 * @return string
+	 */
+	private function body( array $blocks ) {
+		return self::html(
+			$blocks,
+			function ( $key, $alt ) {
+				return $this->figure( $key, $alt );
+			}
+		);
+	}
+
+	/**
+	 * A photo shown inside demo text: copied into the media library the
+	 * first time it is used in this import, recorded like the covers.
+	 *
+	 * @param string $key Photo key.
+	 * @param string $alt Alt text.
+	 * @return array|null array( id, url, width, height ), or null when the photo isn't there.
+	 */
+	private function figure( $key, $alt ) {
+		if ( ! array_key_exists( $key, $this->figures ) ) {
+			/* translators: %s: alt text of a picture in a lesson or post */
+			$id                    = Photos::attach( $key, sprintf( __( 'Demo: %s', 'yalla-lms' ), $alt ), $alt, 0, $this->template );
+			$this->figures[ $key ] = null;
+			if ( $id ) {
+				update_post_meta( $id, self::MARK, 1 );
+				$this->track( 'attachments', $id );
+				$src = wp_get_attachment_image_src( $id, 'large' );
+				if ( $src ) {
+					$this->figures[ $key ] = array(
+						'id'     => $id,
+						'url'    => $src[0],
+						'width'  => $src[1],
+						'height' => $src[2],
+					);
+				}
+			}
+		}
+		return $this->figures[ $key ];
 	}
 
 	/** An existing term with this slug, or a new one (recorded). */
@@ -599,7 +917,7 @@ final class Demo {
 				'post_status'  => 'publish',
 				'post_title'   => $c['title'],
 				'post_name'    => $slug,
-				'post_content' => self::html( $c['content'] ),
+				'post_content' => $this->body( $c['content'] ),
 				'post_excerpt' => $c['excerpt'],
 				'post_author'  => $author,
 			)
@@ -625,7 +943,7 @@ final class Demo {
 							'post_status'  => 'publish',
 							'post_title'   => $it['title'],
 							'post_name'    => $it['slug'],
-							'post_content' => self::html( $it['body'] ),
+							'post_content' => $this->body( $it['body'] ),
 							'post_author'  => $author,
 						)
 					);
@@ -654,7 +972,7 @@ final class Demo {
 							'post_status'  => 'publish',
 							'post_title'   => $a['title'],
 							'post_name'    => $it['key'],
-							'post_content' => self::html( $a['body'] ),
+							'post_content' => $this->body( $a['body'] ),
 							'post_author'  => $author,
 						)
 					);
@@ -757,7 +1075,7 @@ final class Demo {
 				'post_status'  => 'publish',
 				'post_title'   => $p['title'],
 				'post_name'    => $p['slug'],
-				'post_content' => self::html( $p['content'] ),
+				'post_content' => $this->body( $p['content'] ),
 				'post_excerpt' => $p['excerpt'],
 			)
 		);
@@ -783,7 +1101,7 @@ final class Demo {
 				'post_status'   => 'publish',
 				'post_title'    => $p['title'],
 				'post_name'     => $p['slug'],
-				'post_content'  => self::html( $p['body'] ),
+				'post_content'  => $this->body( $p['body'] ),
 				'post_excerpt'  => $p['excerpt'],
 				'post_author'   => $author,
 				'post_category' => $cat ? array( (int) $cat ) : array(),
@@ -1194,6 +1512,7 @@ final class Demo {
 		}
 
 		self::restore_settings( $r );
+		self::unlocalize_pages( $r );
 		// Downloaded template photos go too (they are fetched again by the next import).
 		Photos::forget_downloads();
 		Curriculum::flush();

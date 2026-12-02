@@ -1,0 +1,127 @@
+/*
+ * WordPress screens inside Yalla Admin (class WP_Frame): the Yalla side menu instead of WordPress's menu
+ * and toolbar, and Yalla Admin's light look for the screen itself. Phones and tablets keep WordPress's menu.
+ */
+body.yl-wpframe{
+ --yf-brand:#0b8a5a;--yf-brand-dk:#087249;--yf-brand-soft:rgba(11,138,90,.1);
+ --yf-bg:#f6f6f3;--yf-card:#fff;--yf-ink:#0b0b0c;--yf-mut:rgba(11,11,12,.6);--yf-faint:rgba(11,11,12,.38);
+ --yf-line:rgba(11,11,12,.1);--yf-line-2:rgba(11,11,12,.16);--yf-chip:rgba(11,11,12,.05);
+ --yf-font:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--yf-font-ar:'IBM Plex Sans Arabic',Tahoma,sans-serif;
+ background:var(--yf-bg);
+}
+body.yl-wpframe.rtl,body.yl-wpframe:lang(ar){--yf-font:var(--yf-font-ar)}
+
+/* The side menu: a fixed column, the same as in Yalla Admin. */
+.yl-root.yl-frame{position:fixed;top:0;bottom:0;inset-inline-start:0;inset-inline-end:auto;width:256px;display:block;z-index:9990;background:var(--bg-2);overflow:visible}
+.yl-frame .yl-side{display:flex;height:100%;font-size:14px}
+.yl-frame .yl-side a{text-decoration:none;box-shadow:none}
+.yl-frame .yl-side a:focus{box-shadow:none}
+.yl-frame .yl-side-sub{display:flex;flex-direction:column;gap:1px;margin:2px 0 6px;padding-inline-start:38px}
+.yl-frame .yl-side-sub a{padding:6px 10px;font-size:13px}
+.yl-frame .yl-side-sub a.on{background:none;color:var(--brand)}
+.yl-frame [dir=rtl] .yl-flip,.yl-frame[dir=rtl] .yl-flip{transform:scaleX(-1)}
+
+@media (min-width:961px){
+ html.wp-toolbar:has(body.yl-wpframe){padding-top:0}
+ body.yl-wpframe #wpadminbar,body.yl-wpframe #adminmenumain{display:none}
+ body.yl-wpframe #wpcontent,body.yl-wpframe #wpfooter{margin-left:0;margin-right:0;margin-inline-start:256px}
+ body.yl-wpframe #wpcontent{padding-left:0;padding-right:0;padding-inline:32px}
+ body.yl-wpframe #wpfooter{padding-inline:32px}
+ /* Screens with a bar of their own, placed beside WordPress's menu (WooCommerce, Elementor). */
+ body.yl-wpframe .woocommerce-layout__header{top:0;left:auto;right:auto;inset-inline-start:256px;inset-inline-end:0;width:auto}
+ body.yl-wpframe #wpbody .woocommerce-layout{padding-top:0}
+ body.yl-wpframe .e-admin-top-bar,body.yl-wpframe #e-admin-top-bar-root .e-admin-top-bar{top:0;left:auto;right:auto;inset-inline-start:256px;inset-inline-end:0;width:auto}
+ body.yl-wpframe .interface-interface-skeleton{top:0;left:0;right:0;inset-inline-start:256px}
+ body.yl-wpframe .edit-post-header,body.yl-wpframe .media-frame.mode-grid{top:0}
+}
+@media (max-width:960px){.yl-root.yl-frame{display:none}}
+
+/* The screen: Yalla Admin's light look. */
+body.yl-wpframe #wpcontent,body.yl-wpframe #wpfooter{color:var(--yf-ink);font-family:var(--yf-font)}
+body.yl-wpframe #wpbody-content{font-family:var(--yf-font);padding-bottom:80px}
+body.yl-wpframe #wpbody-content :is(p,td,th,label,li,input,select,textarea,button,.button,h1,h2,h3,h4,h5,h6){font-family:var(--yf-font)}
+body.yl-wpframe #wpbody-content a{color:var(--yf-brand)}
+body.yl-wpframe #wpbody-content a:hover{color:var(--yf-brand-dk)}
+body.yl-wpframe #wpbody-content a:focus{box-shadow:0 0 0 2px var(--yf-brand-soft);outline:0}
+body.yl-wpframe .wrap{margin:28px 0 0}
+body.yl-wpframe .wrap h1,body.yl-wpframe .wrap .wp-heading-inline{font-size:26px;line-height:1.25;font-weight:700;letter-spacing:-.02em;color:var(--yf-ink);padding-top:4px}
+body.yl-wpframe .wrap h2{color:var(--yf-ink);font-weight:650;letter-spacing:-.01em}
+body.yl-wpframe hr.wp-header-end{margin-bottom:14px;border:0}
+
+/* Buttons. */
+body.yl-wpframe #wpbody .button,body.yl-wpframe #wpbody .button-secondary,body.yl-wpframe #wpbody .page-title-action,body.yl-wpframe #wpbody .add-new-h2{min-height:36px;line-height:20px;padding:7px 15px;border-radius:10px;border:1px solid var(--yf-line-2);background:var(--yf-card);color:var(--yf-ink);font-size:13.5px;font-weight:550;box-shadow:none;text-shadow:none;vertical-align:middle}
+body.yl-wpframe #wpbody .button:hover,body.yl-wpframe #wpbody .button-secondary:hover{border-color:rgba(11,11,12,.3);background:var(--yf-card);color:var(--yf-ink)}
+body.yl-wpframe #wpbody .button:focus{border-color:var(--yf-brand);box-shadow:0 0 0 3px var(--yf-brand-soft);outline:0}
+body.yl-wpframe #wpbody .button-primary,body.yl-wpframe #wpbody .page-title-action,body.yl-wpframe #wpbody .add-new-h2{background:var(--yf-ink);border-color:var(--yf-ink);color:#fff;top:-3px;margin-inline-start:10px}
+body.yl-wpframe #wpbody .button-primary:hover,body.yl-wpframe #wpbody .page-title-action:hover,body.yl-wpframe #wpbody .add-new-h2:hover{background:#26262a;border-color:#26262a;color:#fff}
+body.yl-wpframe #wpbody .button-primary:focus,body.yl-wpframe #wpbody .page-title-action:focus{color:#fff}
+body.yl-wpframe #wpbody .button-link-delete,body.yl-wpframe #wpbody .submitdelete{color:#b91c1c}
+body.yl-wpframe #wpbody .button.button-small{min-height:28px;line-height:20px;padding:3px 10px;font-size:12.5px}
+body.yl-wpframe #wpbody .button.button-large,body.yl-wpframe #wpbody .button.button-hero{min-height:42px;padding:9px 18px}
+body.yl-wpframe #wpbody .button[disabled],body.yl-wpframe #wpbody .button:disabled,body.yl-wpframe #wpbody .button.disabled{opacity:.5}
+
+/* Fields. */
+body.yl-wpframe #wpbody :is(input[type=text],input[type=search],input[type=email],input[type=url],input[type=password],input[type=number],input[type=tel],input[type=date],input[type=datetime-local],input[type=time],select,textarea){border:1px solid var(--yf-line-2);border-radius:10px;background-color:var(--yf-card);color:var(--yf-ink);box-shadow:none;min-height:36px}
+body.yl-wpframe #wpbody :is(input[type=text],input[type=search],input[type=email],input[type=url],input[type=password],input[type=number],input[type=tel],select,textarea):focus{border-color:var(--yf-brand);box-shadow:0 0 0 3px var(--yf-brand-soft);outline:0}
+body.yl-wpframe #wpbody select{padding-inline-end:28px}
+body.yl-wpframe #wpbody :is(input[type=checkbox],input[type=radio]){border-color:rgba(11,11,12,.3);box-shadow:none}
+body.yl-wpframe #wpbody input[type=checkbox]:checked::before{filter:hue-rotate(-60deg) saturate(.8)}
+body.yl-wpframe #wpbody :is(input[type=checkbox],input[type=radio]):focus{border-color:var(--yf-brand);box-shadow:0 0 0 3px var(--yf-brand-soft)}
+body.yl-wpframe #wpbody input[type=radio]:checked::before{background:var(--yf-brand)}
+
+/* Lists. */
+body.yl-wpframe .subsubsub{font-size:13.5px;color:var(--yf-faint)}
+body.yl-wpframe .subsubsub a{color:var(--yf-mut)}
+body.yl-wpframe .subsubsub a.current{color:var(--yf-ink);font-weight:650}
+body.yl-wpframe .subsubsub .count{color:var(--yf-faint)}
+body.yl-wpframe .wp-list-table,body.yl-wpframe .widefat{border:1px solid var(--yf-line);border-radius:14px;background:var(--yf-card);box-shadow:none;border-collapse:separate;border-spacing:0;overflow:hidden}
+body.yl-wpframe .widefat thead th,body.yl-wpframe .widefat thead td,body.yl-wpframe .widefat tfoot th,body.yl-wpframe .widefat tfoot td{background:var(--yf-card);color:var(--yf-mut);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;border-color:var(--yf-line)}
+body.yl-wpframe #wpbody-content .widefat thead th a,body.yl-wpframe #wpbody-content .widefat tfoot th a{color:var(--yf-mut)}
+body.yl-wpframe .widefat td,body.yl-wpframe .widefat th{padding-top:12px;padding-bottom:12px}
+body.yl-wpframe .widefat tbody td,body.yl-wpframe .widefat tbody th{border-top:1px solid var(--yf-line-2)}
+body.yl-wpframe .widefat tbody tr:first-child td,body.yl-wpframe .widefat tbody tr:first-child th{border-top:0}
+body.yl-wpframe .striped>tbody>:nth-child(odd),body.yl-wpframe .alternate{background:var(--yf-card)}
+body.yl-wpframe .wp-list-table tbody tr:hover{background:#fafaf8}
+body.yl-wpframe #wpbody-content .wp-list-table a{color:var(--yf-ink)}
+body.yl-wpframe #wpbody-content .wp-list-table .row-actions a{color:var(--yf-brand)}
+body.yl-wpframe #wpbody-content .wp-list-table .row-actions .trash a,body.yl-wpframe #wpbody-content .wp-list-table .row-actions .delete a{color:#b91c1c}
+body.yl-wpframe #wpbody-content .wp-list-table .row-title{color:var(--yf-ink);font-weight:600;font-size:14px}
+body.yl-wpframe .wp-list-table .row-actions{color:var(--yf-faint)}
+body.yl-wpframe .wp-list-table .post-state{color:var(--yf-mut);font-weight:500}
+body.yl-wpframe .tablenav{margin:10px 0}
+body.yl-wpframe .tablenav .tablenav-pages a,body.yl-wpframe .tablenav-pages-navspan{min-width:32px;min-height:32px;border-radius:9px;border-color:var(--yf-line-2);background:var(--yf-card)}
+body.yl-wpframe .tablenav .displaying-num{color:var(--yf-mut)}
+body.yl-wpframe .search-box{display:flex;gap:6px;align-items:center}
+
+/* Boxes and messages. */
+body.yl-wpframe .postbox,body.yl-wpframe .card,body.yl-wpframe .stuffbox,body.yl-wpframe .welcome-panel,body.yl-wpframe .health-check-accordion,body.yl-wpframe .site-health-issues-wrapper .health-check-accordion{border:1px solid var(--yf-line);border-radius:14px;box-shadow:none;background:var(--yf-card)}
+body.yl-wpframe .postbox{overflow:hidden}
+body.yl-wpframe .postbox .postbox-header{border-bottom-color:var(--yf-line-2)}
+body.yl-wpframe .postbox .hndle{font-weight:650}
+body.yl-wpframe .card{max-width:none}
+body.yl-wpframe #wpbody .notice,body.yl-wpframe #wpbody div.updated,body.yl-wpframe #wpbody div.error{border:1px solid var(--yf-line);border-inline-start-width:4px;border-radius:12px;box-shadow:none;background:var(--yf-card)}
+body.yl-wpframe #wpbody .notice-success,body.yl-wpframe #wpbody div.updated{border-inline-start-color:#15803d}
+body.yl-wpframe #wpbody .notice-error,body.yl-wpframe #wpbody div.error{border-inline-start-color:#b91c1c}
+body.yl-wpframe #wpbody .notice-warning{border-inline-start-color:#a16207}
+body.yl-wpframe #wpbody .notice-info{border-inline-start-color:var(--yf-brand)}
+body.yl-wpframe .form-table th{color:var(--yf-ink);font-weight:600}
+body.yl-wpframe .form-table td .description,body.yl-wpframe p.description{color:var(--yf-mut)}
+body.yl-wpframe .nav-tab-wrapper,body.yl-wpframe .wrap h2.nav-tab-wrapper{border-bottom-color:var(--yf-line-2)}
+body.yl-wpframe .nav-tab{border-radius:10px 10px 0 0;border-color:var(--yf-line-2);background:var(--yf-chip);color:var(--yf-mut);font-weight:550}
+body.yl-wpframe .nav-tab-active,body.yl-wpframe .nav-tab-active:hover{background:var(--yf-bg);border-bottom-color:var(--yf-bg);color:var(--yf-ink)}
+
+/* Screen options and help. */
+body.yl-wpframe #screen-meta{border:1px solid var(--yf-line);border-radius:14px;box-shadow:none;margin:12px 0 0}
+body.yl-wpframe #screen-meta-links .show-settings{border:1px solid var(--yf-line-2);border-radius:10px;background:var(--yf-card);color:var(--yf-mut);margin-top:12px}
+body.yl-wpframe #screen-meta-links .screen-meta-toggle{margin-top:0}
+
+/* Media library, menus, plugins and themes. */
+body.yl-wpframe .media-frame.mode-grid .media-toolbar,body.yl-wpframe .wp-filter{border:1px solid var(--yf-line);border-radius:14px;box-shadow:none}
+body.yl-wpframe .attachments-browser .attachment-preview{border-radius:10px;overflow:hidden}
+body.yl-wpframe #menu-management .menu-edit,body.yl-wpframe #menu-settings-column .accordion-container,body.yl-wpframe .manage-menus{border-radius:14px;border-color:var(--yf-line);box-shadow:none;overflow:hidden}
+body.yl-wpframe .menu-item-handle{border-radius:10px;border-color:var(--yf-line-2)}
+body.yl-wpframe .theme-browser .theme{border-radius:14px;overflow:hidden;box-shadow:none;border:1px solid var(--yf-line)}
+body.yl-wpframe .plugins .active th.check-column,body.yl-wpframe .plugins .active td{background:var(--yf-card)}
+body.yl-wpframe .plugins .active th.check-column{border-inline-start:3px solid var(--yf-brand)}
+body.yl-wpframe #wpfooter{color:var(--yf-faint)}
+body.yl-wpframe #wpfooter a{color:var(--yf-mut)}

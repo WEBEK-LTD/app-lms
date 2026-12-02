@@ -1,0 +1,85 @@
+/* Floating contact button. Uses logical properties so it moves to the left in RTL. */
+.yac-fab{--n:#0A2A47;--r:#D4202B;--s:#4B89BC;--bg:#D4202B;position:fixed;inset-inline-end:24px;bottom:24px;z-index:9990;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-family:var(--yac-font,'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif);color:var(--n)}
+.yac-fab *{box-sizing:border-box}
+.yac-fab [hidden]{display:none !important}
+.yac-fab__btn{display:inline-flex;align-items:center;gap:10px;height:60px;padding:0 24px 0 18px;border:0;border-radius:999px;background:var(--r);color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 18px 40px -14px rgba(6,27,48,.55),0 0 0 3px rgba(255,255,255,.9);transition:transform .15s,background .15s}
+.yac-fab__btn:hover{background:#B81A24;transform:translateY(-1px)}
+.yac-fab__btn:focus-visible,.yac-fab a:focus-visible,.yac-fab__x:focus-visible{outline:3px solid rgba(75,137,188,.6);outline-offset:3px}
+.yac-fab__btn-i{display:inline-flex;position:relative}
+.yac-fab__btn-i--open:after{content:"";position:absolute;top:-2px;inset-inline-end:-3px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--r)}
+.yac-fab__btn-i--close{display:none}
+.yac-fab.is-open .yac-fab__btn-i--open{display:none}
+.yac-fab.is-open .yac-fab__btn-i--close{display:inline-flex}
+.yac-fab.is-open .yac-fab__btn{background:var(--n)}
+.yac-fab__mini{width:52px;height:52px;border-radius:50%;background:#fff;color:#25D366;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 14px 30px -12px rgba(6,27,48,.45),0 0 0 1px rgba(10,42,71,.06);transition:transform .15s}
+.yac-fab__mini:hover{transform:translateY(-1px)}
+.yac-fab.is-open .yac-fab__mini{display:none}
+.yac-fab__panel{width:360px;max-width:calc(100vw - 32px);max-height:calc(100vh - 120px);overflow:auto;background:#fff;border-radius:26px;padding:20px;box-shadow:0 40px 80px -30px rgba(6,27,48,.55),0 0 0 1px rgba(10,42,71,.06);transform-origin:bottom right;animation:yac-fab-in .18s ease-out}
+[dir=rtl] .yac-fab__panel{transform-origin:bottom left}
+@keyframes yac-fab-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.yac-fab__head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:16px}
+.yac-fab__title{font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.yac-fab__sub{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:#56657A}
+.yac-fab__x{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:#F0F3F7;color:#56657A;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.yac-fab__x svg{width:18px;height:18px}
+.yac-fab a{text-decoration:none;color:inherit}
+.yac-fab__wa{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:var(--n);color:#fff !important;margin-bottom:16px;transition:background .15s}
+.yac-fab__wa:hover{background:#0F3C63}
+.yac-fab__wa-i{width:44px;height:44px;border-radius:14px;background:#fff;color:#25D366;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.yac-fab__wa-t{flex:1;display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.yac-fab__wa-t b{font-size:15px}
+.yac-fab__wa-t span{font-size:13px;color:#C9D6E4;unicode-bidi:isolate}
+.yac-fab__go{display:inline-flex;opacity:.55;flex:none}
+[dir=rtl] .yac-fab__go{transform:scaleX(-1)}
+.yac-fab__group{margin-top:4px}
+.yac-fab__glabel{font-size:11px;font-weight:800;letter-spacing:.12em;color:#8A97A8;text-transform:uppercase;padding:10px 4px 6px}
+.yac-fab__row{display:flex;align-items:center;gap:12px;padding:10px;border-radius:16px;transition:background .15s}
+.yac-fab__row:hover{background:#F4F7FA}
+.yac-fab__ri{width:40px;height:40px;border-radius:12px;background:#F0F3F7;color:var(--n);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.yac-fab__ri--fb{background:var(--n);color:#fff}
+.yac-fab__rt{flex:1;display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.yac-fab__rt b{font-size:14px;font-weight:700}
+.yac-fab__rt span{font-size:12.5px;color:#56657A;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:700px){
+	.yac-fab{inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom))}
+	.yac-fab__label{display:none}
+	.yac-fab__btn{width:58px;height:58px;padding:0;justify-content:center}
+	.yac-fab__mini{width:48px;height:48px}
+	.yac-fab.is-open{inset:auto 0 0 0;align-items:stretch;gap:0}
+	.yac-fab.is-open .yac-fab__panel{width:auto;max-width:none;max-height:82vh;border-radius:28px 28px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));animation:yac-fab-up .22s ease-out}
+	.yac-fab.is-open .yac-fab__btn{display:none}
+	.yac-fab.is-open:before{content:"";position:fixed;inset:0;background:rgba(6,27,48,.45);z-index:-1}
+}
+@keyframes yac-fab-up{from{transform:translateY(30px);opacity:.5}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.yac-fab *{animation:none !important;transition:none !important}}
+@media print{.yac-fab{display:none}}
+.yac-fab a.yac-fab__mini{color:#25D366}
+/* Variants (set in Appearance › Contact button). */
+.yac-fab--navy .yac-fab__btn{background:var(--n)}
+.yac-fab--navy .yac-fab__btn:hover{background:#0F3C63}
+.yac-fab--navy .yac-fab__btn-i--open:after{background:var(--r);box-shadow:0 0 0 2px var(--n)}
+.yac-fab--round .yac-fab__label{display:none}
+.yac-fab--round .yac-fab__btn{width:60px;padding:0;justify-content:center}
+.yac-fab--pos-start{inset-inline-end:auto;inset-inline-start:24px;align-items:flex-start}
+.yac-fab--pos-start .yac-fab__panel{transform-origin:bottom left}
+@media (max-width:700px){.yac-fab--no-mobile{display:none}.yac-fab--pos-start{inset-inline-start:16px}}
+/* Admin preview: static, no overlay. */
+.yac-fab--preview{position:static;align-items:flex-end}
+.yac-fab--preview.yac-fab--pos-start{align-items:flex-start}
+.yac-fab--preview .yac-fab__panel{animation:none;max-height:none}
+.yac-fab--preview:before{display:none !important}
+
+/* Chat icon: two bubbles, dots in the button colour. */
+.yac-fab__dot{fill:var(--bg)}
+.yac-fab--navy{--bg:#0A2A47}
+.yac-fab__btn-i--open:after{display:none}
+.yac-fab__btn{gap:11px}
+.yac-fab--navy .yac-fab__btn{box-shadow:0 18px 40px -14px rgba(6,27,48,.6),0 0 0 3px rgba(255,255,255,.95)}
+.yac-fab__btn .yac-fab__chat{transition:transform .2s}
+.yac-fab__btn:hover .yac-fab__chat{transform:rotate(-6deg) scale(1.05)}
+/* Cart & checkout: compact round button so it never covers the order summary. */
+.woocommerce-cart .yac-fab__label,.woocommerce-checkout .yac-fab__label{display:none}
+.woocommerce-cart .yac-fab__btn,.woocommerce-checkout .yac-fab__btn{width:56px;height:56px;padding:0;justify-content:center}
+.woocommerce-cart .yac-fab__mini,.woocommerce-checkout .yac-fab__mini{display:none}
+/* Phones: leave room at the end of the page so the button never hides the last line. */
+@media (max-width:700px){body:has(.yac-fab:not(.yac-fab--no-mobile)){padding-bottom:84px}}

@@ -53,6 +53,9 @@ $menu[''] = array_values(
 		}
 	)
 );
+foreach ( Dashboard::extra_tabs() as $extra_key => $extra ) {
+	$menu[''][] = array( $extra_key, $extra['icon'], $extra['label'] );
+}
 if ( $teach && class_exists( Yalla_Admin::class ) ) {
 	$menu[ __( 'Instructor', 'yalla-lms' ) ] = array(
 		array( Yalla_Admin::url( 'courses' ), 'graduation-cap', __( 'My courses', 'yalla-lms' ) ),
@@ -136,9 +139,16 @@ else :
 	 * @param WP_User $user Student.
 	 */
 	do_action( 'yalla_lms_dashboard_before', $tab, $user );
-	$file = YALLA_LMS_DIR . 'templates/dashboard/' . $tab . '.php';
-	if ( file_exists( $file ) ) {
-		include $file;
+	$extras = Dashboard::extra_tabs();
+	if ( isset( $extras[ $tab ] ) ) {
+		echo '<div class="yd-head"><h1>' . esc_html( $extras[ $tab ]['label'] ) . '</h1></div><section class="yd-extra">';
+		call_user_func( $extras[ $tab ]['render'] );
+		echo '</section>';
+	} else {
+		$file = YALLA_LMS_DIR . 'templates/dashboard/' . $tab . '.php';
+		if ( file_exists( $file ) ) {
+			include $file;
+		}
 	}
 	?>
 	</main>

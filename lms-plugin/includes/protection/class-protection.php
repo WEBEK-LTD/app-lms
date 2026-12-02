@@ -143,7 +143,21 @@ final class Protection {
 
 	/** Browser config; printed once, only for signed-in students. */
 	public function footer() {
-		if ( ! $this->active || ! is_user_logged_in() ) {
+		if ( ! $this->active ) {
+			return;
+		}
+		if ( ! is_user_logged_in() ) {
+			// Visitors: only the Yalla player (course intro videos). No watermark, no guards.
+			$config = array(
+				'mark'   => null,
+				'marks'  => array(),
+				'guards' => array( 'player' => $this->settings->enabled( 'protection.hide_download_and_block_right_click_on_the_player' ) ),
+				'rest'   => esc_url_raw( rest_url( self::NS . '/protect/' ) ),
+				'nonce'  => '',
+				'brand'  => (string) $this->settings->get( 'design.brand_color', '#3ddc97' ),
+				'i18n'   => $this->player_i18n(),
+			);
+			echo '<script id="yalla-protect-config">window.yallaProtect=' . wp_json_encode( $config ) . ';</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 			return;
 		}
 		$s     = $this->settings;
@@ -177,33 +191,41 @@ final class Protection {
 				'footer' => $this->pdf_footer( $user ),
 			),
 			'i18n'   => array(
-				'hidden'     => __( 'Content is hidden while this window isn’t active.', 'yalla-lms' ),
-				'shot'       => __( 'Screenshots aren’t allowed for this content.', 'yalla-lms' ),
-				'print'      => __( 'Printing is turned off for this content.', 'yalla-lms' ),
-				'devtools'   => __( 'Close the developer tools to keep watching.', 'yalla-lms' ),
-				'tamper'     => __( 'The page’s protection was changed. Reload the page to continue.', 'yalla-lms' ),
-				'reload'     => __( 'Reload', 'yalla-lms' ),
-				'play'       => __( 'Play', 'yalla-lms' ),
-				'pause'      => __( 'Pause', 'yalla-lms' ),
-				'mute'       => __( 'Mute', 'yalla-lms' ),
-				'fullscreen' => __( 'Full screen', 'yalla-lms' ),
-				'speed'      => __( 'Speed', 'yalla-lms' ),
-				'seek'       => __( 'Seek', 'yalla-lms' ),
-				'volume'     => __( 'Volume', 'yalla-lms' ),
-				'fit'        => __( 'Fit to width', 'yalla-lms' ),
-				'page'       => __( 'Page', 'yalla-lms' ),
-				'of'         => __( 'of', 'yalla-lms' ),
-				'zoomIn'     => __( 'Zoom in', 'yalla-lms' ),
-				'zoomOut'    => __( 'Zoom out', 'yalla-lms' ),
-				'download'   => __( 'Download', 'yalla-lms' ),
-				'loading'    => __( 'Loading…', 'yalla-lms' ),
-				'pdfError'   => __( 'This file couldn’t be opened. Reload the page and try again.', 'yalla-lms' ),
-			),
+				'hidden'   => __( 'Content is hidden while this window isn’t active.', 'yalla-lms' ),
+				'shot'     => __( 'Screenshots aren’t allowed for this content.', 'yalla-lms' ),
+				'print'    => __( 'Printing is turned off for this content.', 'yalla-lms' ),
+				'devtools' => __( 'Close the developer tools to keep watching.', 'yalla-lms' ),
+				'tamper'   => __( 'The page’s protection was changed. Reload the page to continue.', 'yalla-lms' ),
+				'reload'   => __( 'Reload', 'yalla-lms' ),
+				'fit'      => __( 'Fit to width', 'yalla-lms' ),
+				'page'     => __( 'Page', 'yalla-lms' ),
+				'of'       => __( 'of', 'yalla-lms' ),
+				'zoomIn'   => __( 'Zoom in', 'yalla-lms' ),
+				'zoomOut'  => __( 'Zoom out', 'yalla-lms' ),
+				'download' => __( 'Download', 'yalla-lms' ),
+				'loading'  => __( 'Loading…', 'yalla-lms' ),
+				'pdfError' => __( 'This file couldn’t be opened. Reload the page and try again.', 'yalla-lms' ),
+			) + $this->player_i18n(),
 		);
 		echo '<script id="yalla-protect-config">window.yallaProtect=' . wp_json_encode( $config ) . ';</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 		if ( $this->pdf_needed ) {
 			echo '<script type="module" src="' . esc_url( UI::asset( 'js/pdf-viewer.js' ) . '?ver=' . YALLA_LMS_VERSION ) . '"></script>' . "\n"; // phpcs:ignore WordPress.WP.EnqueuedResources
 		}
+	}
+
+	/** Words in the Yalla player. */
+	private function player_i18n() {
+		return array(
+			'play'       => __( 'Play', 'yalla-lms' ),
+			'pause'      => __( 'Pause', 'yalla-lms' ),
+			'replay'     => __( 'Play again', 'yalla-lms' ),
+			'mute'       => __( 'Mute', 'yalla-lms' ),
+			'fullscreen' => __( 'Full screen', 'yalla-lms' ),
+			'speed'      => __( 'Speed', 'yalla-lms' ),
+			'seek'       => __( 'Seek', 'yalla-lms' ),
+			'volume'     => __( 'Volume', 'yalla-lms' ),
+			'video'      => __( 'Video', 'yalla-lms' ),
+		);
 	}
 
 	private function pdf_footer( \WP_User $user ) {
@@ -242,7 +264,8 @@ final class Protection {
 	 * Stream video id.
 	 */
 	public function render_video( array $a ) {
-		if ( ! is_user_logged_in() ) {
+		$public = ! empty( $a['public'] );
+		if ( ! $public && ! is_user_logged_in() ) {
 			return $this->signed_out_card();
 		}
 		$this->activate( 'video' );
@@ -274,22 +297,44 @@ final class Protection {
 			);
 		}
 
+		if ( ! empty( $a['file'] ) ) {
+			// A direct video file address (Video source "External URL"), in the Yalla player.
+			return sprintf(
+				'<div class="yl-protect yl-player" id="%1$s" data-yl-protect="video" style="--yl-ratio:%2$s"><video playsinline preload="metadata" controlslist="nodownload nofullscreen noremoteplayback" disablepictureinpicture disableremoteplayback%3$s src="%4$s" aria-label="%5$s"></video></div>',
+				esc_attr( $id ),
+				esc_attr( $ratio ),
+				$poster ? ' poster="' . $poster . '"' : '',
+				esc_url( (string) $a['file'] ),
+				esc_attr( $title )
+			);
+		}
+
 		$embed = '';
 		if ( ! empty( $a['bunny'] ) ) {
 			$embed = $this->bunny_url( (string) $a['bunny'] );
 		} elseif ( ! empty( $a['url'] ) ) {
-			$embed = self::embed_url( (string) $a['url'] );
+			// Settings › Course › Video › Hide YouTube and Vimeo Branding (off by default: the hosts' terms ask for their player).
+			$embed = self::embed_url( (string) $a['url'], $this->settings->enabled( 'course.hide_video_host_branding' ) );
 		}
 		if ( ! $embed ) {
 			return '';
 		}
-		$hide = $this->settings->enabled( 'protection.hide_youtube_and_vimeo_links' );
+		$host = self::host_of( $embed );
+		$bare = 'bunny' !== $host && $this->settings->enabled( 'course.hide_video_host_branding' );
+		// Signed-in pages may hide the video address; visitors get it directly (the sealed link needs a session).
+		$hide = ! $public && $this->settings->enabled( 'protection.hide_youtube_and_vimeo_links' );
+		if ( $bare && ! $poster ) {
+			$poster = esc_url( self::thumbnail( (string) $a['url'] ) );
+		}
 		return sprintf(
-			'<div class="yl-protect yl-player yl-embed" id="%1$s" data-yl-protect="video" data-yl-host="%2$s" %3$s style="--yl-ratio:%4$s"></div>',
+			'<div class="yl-protect yl-player yl-embed%1$s" id="%2$s" data-yl-protect="video" data-yl-host="%3$s" %4$s%5$s style="--yl-ratio:%6$s" aria-label="%7$s"></div>',
+			$bare ? ' yl-hosted' : '',
 			esc_attr( $id ),
-			esc_attr( self::host_of( $embed ) ),
+			esc_attr( $host ),
 			$hide ? 'data-yl-embed="' . esc_attr( Secret_Box::seal( $embed ) ) . '"' : 'data-yl-src="' . esc_url( $embed ) . '"',
-			esc_attr( $ratio )
+			$poster ? ' data-yl-poster="' . $poster . '"' : '',
+			esc_attr( $ratio ),
+			esc_attr( $title )
 		);
 	}
 
@@ -394,16 +439,55 @@ final class Protection {
 
 	/* --------------------------------------------------------------- embeds */
 
-	/** YouTube / Vimeo URL → privacy-friendly embed URL without links out. */
-	public static function embed_url( $url ) {
-		$url = trim( $url );
-		if ( preg_match( '~(?:youtube(?:-nocookie)?\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/)|youtu\.be/)([A-Za-z0-9_-]{11})~', $url, $m ) ) {
-			return 'https://www.youtube-nocookie.com/embed/' . $m[1] . '?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&fs=0&disablekb=0&enablejsapi=1&color=white';
+	/**
+	 * YouTube / Vimeo URL → privacy-friendly embed URL without links out.
+	 *
+	 * @param string $url        Video page, short or embed address.
+	 * @param bool   $chromeless For the Yalla player: the host's own controls, logo and title are turned off and
+	 *                           the Yalla player's controls drive the video.
+	 */
+	public static function embed_url( $url, $chromeless = false ) {
+		$url = trim( (string) $url );
+		$id  = self::youtube_id( $url );
+		if ( $id ) {
+			return 'https://www.youtube-nocookie.com/embed/' . $id . '?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&enablejsapi=1&color=white&cc_load_policy=0' . ( $chromeless ? '&controls=0&fs=0&disablekb=1&showinfo=0' : '&fs=0&disablekb=0' );
 		}
-		if ( preg_match( '~vimeo\.com/(?:video/)?(\d+)(?:/([0-9a-f]+))?~', $url, $m ) ) {
-			return 'https://player.vimeo.com/video/' . $m[1] . '?' . ( ! empty( $m[2] ) ? 'h=' . $m[2] . '&' : '' ) . 'title=0&byline=0&portrait=0&dnt=1&pip=0';
+		if ( preg_match( '~vimeo\.com/(?:video/|channels/[^/]+/|groups/[^/]+/videos/)?(\d+)(?:/([0-9a-f]+)|\?(?:.*&)?h=([0-9a-f]+))?~', $url, $m ) ) {
+			$hash = ! empty( $m[2] ) ? $m[2] : ( ! empty( $m[3] ) ? $m[3] : '' );
+			return 'https://player.vimeo.com/video/' . $m[1] . '?' . ( $hash ? 'h=' . $hash . '&' : '' ) . 'title=0&byline=0&portrait=0&dnt=1&pip=0' . ( $chromeless ? '&controls=0&keyboard=0&autopause=0&playsinline=1&api=1' : '' );
 		}
 		return '';
+	}
+
+	private static function youtube_id( $url ) {
+		return preg_match( '~(?:youtube(?:-nocookie)?\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/|v/)|youtu\.be/)([A-Za-z0-9_-]{11})~', (string) $url, $m ) ? $m[1] : '';
+	}
+
+	/**
+	 * The video's own still, shown by the Yalla player before playing and at the end (it covers the host's
+	 * play button and suggestions). YouTube: its thumbnail address. Vimeo: looked up once and kept.
+	 */
+	public static function thumbnail( $url ) {
+		$yt = self::youtube_id( $url );
+		if ( $yt ) {
+			return 'https://i.ytimg.com/vi/' . $yt . '/hqdefault.jpg';
+		}
+		if ( ! preg_match( '~vimeo\.com/~', (string) $url ) ) {
+			return '';
+		}
+		$key  = 'yalla_vthumb_' . md5( (string) $url );
+		$have = get_transient( $key );
+		if ( false !== $have ) {
+			return (string) $have;
+		}
+		$thumb = '';
+		$res   = wp_remote_get( 'https://vimeo.com/api/oembed.json?width=1280&url=' . rawurlencode( (string) $url ), array( 'timeout' => 4 ) );
+		if ( ! is_wp_error( $res ) && 200 === (int) wp_remote_retrieve_response_code( $res ) ) {
+			$d     = json_decode( (string) wp_remote_retrieve_body( $res ), true );
+			$thumb = is_array( $d ) && ! empty( $d['thumbnail_url'] ) && 0 === strpos( (string) $d['thumbnail_url'], 'https://' ) ? esc_url_raw( (string) $d['thumbnail_url'] ) : '';
+		}
+		set_transient( $key, $thumb, $thumb ? WEEK_IN_SECONDS : DAY_IN_SECONDS );
+		return $thumb;
 	}
 
 	private static function host_of( $embed ) {

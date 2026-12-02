@@ -33,6 +33,7 @@
 				<element value="yalla_theme"/>
 				<element value="Yalla_Theme"/>
 				<element value="yalla"/>
+				<element value="yacp"/>
 			</property>
 		</properties>
 	</rule>
@@ -48,6 +49,16 @@
 		<exclude-pattern>/archive-*.php</exclude-pattern>
 		<exclude-pattern>/single-*.php</exclude-pattern>
 		<exclude-pattern>/taxonomy-*.php</exclude-pattern>
+	</rule>
+
+	<!-- WooCommerce templates and their Yalla Academy copies use WooCommerce's own hooks and translations. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound">
+		<exclude-pattern>/yalla-academy/woocommerce/*</exclude-pattern>
+		<exclude-pattern>/yalla-academy/inc/woocommerce.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.I18n.TextDomainMismatch">
+		<exclude-pattern>/yalla-academy/woocommerce/*</exclude-pattern>
+		<exclude-pattern>/yalla-academy/inc/woocommerce.php</exclude-pattern>
 	</rule>
 
 	<!-- The theme lists a site's courses and paths by id for menus and filters (a few hundred at most); never a page of posts. -->

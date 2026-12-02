@@ -157,8 +157,7 @@ final class Video {
 				return $protection ? $protection->render_video( $args + array( 'id' => $v['id'] ) ) : wp_video_shortcode( array( 'src' => wp_get_attachment_url( $v['id'] ) ) );
 			case 'youtube':
 			case 'vimeo':
-				$s = yalla_lms()->settings();
-				if ( $protection && $s->enabled( 'course.use_yalla_player_for_' . $v['source'] ) ) {
+				if ( $protection && self::yalla_player_for( $v['source'] ) ) {
 					return $protection->render_video( $args + array( 'url' => $v['url'] ) );
 				}
 				$html = (string) wp_oembed_get( $v['url'] );
@@ -171,8 +170,24 @@ final class Video {
 			case 'bunny':
 				return $protection ? $protection->render_video( $args + array( 'bunny' => $v['url'] ) ) : '';
 			case 'external':
-				return '<div class="yl-protect yl-player" data-yl-protect="video" style="--yl-ratio:16/9"><video playsinline preload="metadata" controlslist="nodownload nofullscreen noremoteplayback" disablepictureinpicture src="' . esc_url( $v['url'] ) . '"' . ( $poster ? ' poster="' . esc_url( $poster ) . '"' : '' ) . '></video></div>' . ( $protection ? self::activate( $protection ) : '' );
+				if ( $protection ) {
+					return $protection->render_video( $args + array( 'file' => $v['url'] ) );
+				}
+				return '<div class="yl-public-video"><video controls playsinline preload="metadata" src="' . esc_url( $v['url'] ) . '"' . ( $poster ? ' poster="' . esc_url( $poster ) . '"' : '' ) . '></video></div>';
 			case 'embedded':
+				$hosted = self::hosted_in_embed( $v['embed'] );
+				if ( $protection && $hosted ) {
+					return self::render(
+						array_merge(
+							$v,
+							array(
+								'source' => $hosted['source'],
+								'url'    => $hosted['url'],
+							)
+						),
+						$title
+					);
+				}
 				return '<div class="yl-protect yl-player yl-embed-raw" data-yl-protect="video" style="--yl-ratio:16/9">' . $v['embed'] . '</div>' . ( $protection ? self::activate( $protection ) : '' );
 			case 'shortcode':
 				return do_shortcode( $v['shortcode'] );
@@ -180,9 +195,63 @@ final class Video {
 		return '';
 	}
 
-	/** Visitors: plain players (no watermark; there is no student to mark). */
+	/**
+	 * Embed code that is only a YouTube or Vimeo frame plays in the Yalla player like a pasted link.
+	 *
+	 * @param string $embed Sanitised embed code.
+	 * @return array|null { source, url }
+	 */
+	private static function hosted_in_embed( $embed ) {
+		if ( ! preg_match( '~<iframe[^>]+src=["\']([^"\']+)["\']~i', (string) $embed, $m ) ) {
+			return null;
+		}
+		$src = html_entity_decode( $m[1], ENT_QUOTES );
+		if ( preg_match( '~(youtube(?:-nocookie)?\.com|youtu\.be)/~i', $src ) ) {
+			return array(
+				'source' => 'youtube',
+				'url'    => $src,
+			);
+		}
+		if ( preg_match( '~player\.vimeo\.com/video/\d+~i', $src ) ) {
+			return array(
+				'source' => 'vimeo',
+				'url'    => $src,
+			);
+		}
+		return null;
+	}
+
+	/** Whether the Yalla player plays this host (Settings › Course › Video). */
+	private static function yalla_player_for( $source ) {
+		return in_array( $source, array( 'youtube', 'vimeo' ), true ) && yalla_lms()->settings()->enabled( 'course.use_yalla_player_for_' . $source );
+	}
+
+	/** Visitors: the Yalla player without a watermark (there is no student to mark). */
 	private static function render_public( $v ) {
-		$poster = ! empty( $v['poster'] ) ? (string) wp_get_attachment_image_url( $v['poster'], 'large' ) : '';
+		$poster     = ! empty( $v['poster'] ) ? (string) wp_get_attachment_image_url( $v['poster'], 'large' ) : '';
+		$protection = yalla_lms()->protection();
+		$args       = array(
+			'title'  => __( 'Course introduction', 'yalla-lms' ),
+			'poster' => $poster,
+			'public' => true,
+		);
+		if ( 'embedded' === $v['source'] ) {
+			$hosted = self::hosted_in_embed( $v['embed'] );
+			if ( $hosted ) {
+				$v = array_merge( $v, $hosted );
+			}
+		}
+		if ( $protection ) {
+			if ( self::yalla_player_for( $v['source'] ) ) {
+				return $protection->render_video( $args + array( 'url' => $v['url'] ) );
+			}
+			if ( 'html5' === $v['source'] && ! \YallaLMS\Protection\Vault::is_protected( $v['id'] ) ) {
+				return $protection->render_video( $args + array( 'file' => (string) wp_get_attachment_url( $v['id'] ) ) );
+			}
+			if ( 'external' === $v['source'] ) {
+				return $protection->render_video( $args + array( 'file' => $v['url'] ) );
+			}
+		}
 		switch ( $v['source'] ) {
 			case 'youtube':
 			case 'vimeo':

@@ -9,17 +9,18 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Active style: academy (light editorial) or noir (cinematic dark).
+ * Active style: academy (light editorial), noir (cinematic dark) or
+ * yalla-academy (its own complete look, in yalla-academy/).
  *
  * @return string
  */
 function yalla_theme_style() {
 	$style = get_theme_mod( 'yalla_style', 'academy' );
-	$style = in_array( $style, array( 'academy', 'noir' ), true ) ? $style : 'academy';
+	$style = in_array( $style, array( 'academy', 'noir', 'yalla-academy' ), true ) ? $style : 'academy';
 	/**
 	 * Active theme style.
 	 *
-	 * @param string $style academy | noir.
+	 * @param string $style academy | noir | yalla-academy (a complete look of its own, in yalla-academy/).
 	 */
 	return (string) apply_filters( 'yalla_theme_style', $style );
 }

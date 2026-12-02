@@ -60,6 +60,8 @@ final class Yalla_Admin {
 		add_action( 'admin_init', array( __CLASS__, 'flush_after_switch' ) );
 		add_filter( 'login_redirect', array( $this, 'login_redirect' ), 20, 3 );
 		( new Cleanup( $this->settings ) )->register();
+		( new WP_Frame( $this, $this->settings, $this->license ) )->register();
+		( new Admin_Bar( $this->settings, $this ) )->register();
 		( new \YallaLMS\Demo\Demo() )->register();
 	}
 

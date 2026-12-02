@@ -189,11 +189,180 @@
     });
   }
 
-  function player(box) {
+  /* Media adapters: one shape for a <video> element and for YouTube / Vimeo frames driven by messages.
+   * { play, pause, paused, ended, time, duration, loaded, seek, volume, muted, setVolume, setMuted, setRate, on } */
+  function emitter() {
+    var subs = {};
+    return {
+      on: function (ev, fn) { (subs[ev] = subs[ev] || []).push(fn); },
+      emit: function (ev) { (subs[ev] || []).forEach(function (fn) { try { fn(); } catch (e) {} }); }
+    };
+  }
+
+  function fileMedia(v) {
+    var E = emitter();
+    ['timeupdate', 'progress', 'loadedmetadata', 'durationchange'].forEach(function (ev) { v.addEventListener(ev, function () { E.emit('time'); }); });
+    ['play', 'pause'].forEach(function (ev) { v.addEventListener(ev, function () { E.emit('state'); }); });
+    v.addEventListener('ended', function () { E.emit('state'); E.emit('ended'); });
+    v.addEventListener('volumechange', function () { E.emit('volume'); });
+    return {
+      play: function () { v.play().catch(function () {}); },
+      pause: function () { v.pause(); },
+      paused: function () { return v.paused; },
+      ended: function () { return v.ended; },
+      time: function () { return v.currentTime; },
+      duration: function () { return v.duration; },
+      loaded: function () { return v.buffered.length && v.duration ? v.buffered.end(v.buffered.length - 1) / v.duration : 0; },
+      seek: function (t) { v.currentTime = t; },
+      volume: function () { return v.volume; },
+      muted: function () { return v.muted; },
+      setVolume: function (x) { v.volume = x; v.muted = x === 0; },
+      setMuted: function (m) { v.muted = m; },
+      setRate: function (r) { v.playbackRate = r; },
+      on: E.on
+    };
+  }
+
+  var frameSeq = 0;
+  // YouTube (widget messages) and Vimeo (player messages). Only messages from that frame's own window count.
+  function frameMedia(f, host) {
+    var E = emitter(), id = ++frameSeq, origin = '', heard = false;
+    var st = { paused: true, ended: false, time: 0, at: 0, dur: 0, loaded: 0, vol: 1, muted: false, rate: 1 };
+    try { origin = new URL(f.src).origin; } catch (e) { return null; }
+    function post(o) { try { f.contentWindow.postMessage(JSON.stringify(o), origin); } catch (e) {} }
+    function yt(func, args) { post({ event: 'command', func: func, args: args || [], id: id, channel: 'widget' }); }
+    function vm(method, value) { post(value === undefined ? { method: method } : { method: method, value: value }); }
+    function setTime(t) { st.time = t; st.at = Date.now(); }
+    function setPlaying(p, ended) {
+      var was = st.paused;
+      st.paused = !p; st.ended = !!ended; st.at = Date.now();
+      if (was !== st.paused || ended) E.emit('state');
+      if (ended) E.emit('ended');
+    }
+    window.addEventListener('message', function (e) {
+      if (e.source !== f.contentWindow || e.origin !== origin) return;
+      var d = e.data;
+      if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { return; } }
+      if (!d || typeof d !== 'object') return;
+      heard = true;
+      if (host === 'youtube') {
+        var info = d.event === 'onStateChange' ? { playerState: d.info } : d.info;
+        if (!info || typeof info !== 'object') return;
+        if (typeof info.currentTime === 'number') setTime(info.currentTime);
+        if (typeof info.duration === 'number' && info.duration > 0) st.dur = info.duration;
+        if (typeof info.videoLoadedFraction === 'number') st.loaded = info.videoLoadedFraction;
+        if (typeof info.playbackRate === 'number') st.rate = info.playbackRate;
+        if (typeof info.volume === 'number' || typeof info.muted === 'boolean') {
+          if (typeof info.volume === 'number') st.vol = info.volume / 100;
+          if (typeof info.muted === 'boolean') st.muted = info.muted;
+          E.emit('volume');
+        }
+        if (typeof info.playerState === 'number') {
+          var p = info.playerState;
+          if (p === 1 || p === 3) setPlaying(true);
+          else if (p === 0) setPlaying(false, true);
+          else if (p === 2) setPlaying(false);
+        }
+        E.emit('time');
+      } else {
+        var ev = d.event, data = d.data || {};
+        if (ev === 'ready') {
+          ['play', 'playing', 'pause', 'ended', 'timeupdate', 'progress', 'volumechange'].forEach(function (x) { vm('addEventListener', x); });
+          vm('getDuration');
+          return;
+        }
+        if (d.method === 'getDuration' && typeof d.value === 'number') { st.dur = d.value; E.emit('time'); return; }
+        if (ev === 'timeupdate') { if (typeof data.seconds === 'number') setTime(data.seconds); if (data.duration) st.dur = data.duration; E.emit('time'); }
+        else if (ev === 'progress') { if (typeof data.percent === 'number') st.loaded = data.percent; E.emit('time'); }
+        else if (ev === 'play' || ev === 'playing') setPlaying(true);
+        else if (ev === 'pause') setPlaying(false);
+        else if (ev === 'ended') setPlaying(false, true);
+        else if (ev === 'volumechange') { if (typeof data.volume === 'number') st.vol = data.volume; E.emit('volume'); }
+      }
+    });
+    // YouTube answers once the page says it is listening; ask until it does.
+    var tries = 0;
+    function hello() { if (host === 'youtube') post({ event: 'listening', id: id, channel: 'widget' }); else vm('getDuration'); }
+    f.addEventListener('load', function () {
+      hello();
+      var t = setInterval(function () { if (heard || ++tries > 40) { clearInterval(t); return; } hello(); }, 250);
+    });
+    // While playing, the clock runs between the host's updates.
+    setInterval(function () { if (!st.paused) E.emit('time'); }, 250);
+    var api = {
+      play: function () { if (host === 'youtube') yt('playVideo'); else vm('play'); },
+      pause: function () { if (host === 'youtube') yt('pauseVideo'); else vm('pause'); },
+      paused: function () { return st.paused; },
+      ended: function () { return st.ended; },
+      time: function () { var t = st.paused ? st.time : st.time + (Date.now() - st.at) / 1000 * st.rate; return st.dur ? Math.min(t, st.dur) : t; },
+      duration: function () { return st.dur; },
+      loaded: function () { return st.loaded; },
+      seek: function (t) { setTime(t); st.ended = false; if (host === 'youtube') yt('seekTo', [t, true]); else vm('setCurrentTime', t); E.emit('time'); },
+      volume: function () { return st.vol; },
+      muted: function () { return st.muted || st.vol === 0; },
+      setVolume: function (x) {
+        st.vol = x; st.muted = x === 0;
+        if (host === 'youtube') { yt('setVolume', [Math.round(x * 100)]); yt(x === 0 ? 'mute' : 'unMute'); } else vm('setVolume', x);
+        E.emit('volume');
+      },
+      setMuted: function (m) {
+        st.muted = m;
+        if (host === 'youtube') yt(m ? 'mute' : 'unMute'); else vm('setVolume', m ? 0 : (st.vol || 1));
+        E.emit('volume');
+      },
+      setRate: function (r) { st.rate = r; if (host === 'youtube') yt('setPlaybackRate', [r]); else vm('setPlaybackRate', r); },
+      on: E.on
+    };
+    return api;
+  }
+
+  // The host's frame is taller than the box and centred on it: the video fills the box, while the host's title
+  // bar, logo and links sit above and below it, outside the box. Nothing in the frame takes clicks.
+  function fitFrame(box, f) {
+    var r = (getComputedStyle(box).getPropertyValue('--yl-ratio') || '16/9').split('/');
+    var ar = (parseFloat(r[0]) || 16) / (parseFloat(r[1]) || 9);
+    function layout() {
+      var W = box.clientWidth, H = box.clientHeight;
+      if (!W || !H) return;
+      // The frame reaches well past the box above and below, even when the box is taller than the video
+      // (a phone held upright in full screen); the host centres the video in it.
+      var w = Math.min(W, H * ar), h = w / ar, fh = Math.max(h * 3, H + 2 * Math.max(h, 160));
+      f.style.width = w + 'px';
+      f.style.height = fh + 'px';
+      f.style.left = ((W - w) / 2) + 'px';
+      f.style.top = ((H - fh) / 2) + 'px';
+    }
+    layout();
+    if (window.ResizeObserver) new ResizeObserver(layout).observe(box); else window.addEventListener('resize', layout);
+    document.addEventListener('fullscreenchange', layout);
+  }
+
+  function player(box, media) {
     var v = box.querySelector('video');
-    if (!v) return;
-    v.removeAttribute('controls');
-    v.addEventListener('contextmenu', function (e) { if (G.player) e.preventDefault(); });
+    if (!media) {
+      if (!v) return;
+      v.removeAttribute('controls');
+      v.addEventListener('contextmenu', function (e) { if (G.player) e.preventDefault(); });
+      media = fileMedia(v);
+    }
+    var hosted = box.classList.contains('yl-hosted');
+    var cover = null;
+    if (hosted) {
+      // Before the first play and at the end: the video's still covers the host's play button and suggestions.
+      cover = el('div', 'yl-pl-cover');
+      var still = box.getAttribute('data-yl-poster');
+      if (still && /^https:\/\//i.test(still)) {
+        var img = new Image();
+        img.alt = '';
+        img.decoding = 'async';
+        var hq = still, max = still.replace(/\/hqdefault\.jpg$/, '/maxresdefault.jpg');
+        img.onload = function () { if (img.naturalWidth <= 120 && img.src !== hq) img.src = hq; }; // dom-sink-ok: https still from the server
+        img.onerror = function () { if (img.src !== hq) img.src = hq; }; // dom-sink-ok: https still from the server
+        img.src = max; // dom-sink-ok: https still from the server
+        cover.appendChild(img);
+      }
+      box.appendChild(cover);
+    }
     var ui = el('div', 'yl-pl-ui');
     ui.innerHTML =
       '<button type="button" class="yl-pl-hit" aria-hidden="true" tabindex="-1"></button>' +
@@ -208,40 +377,56 @@
         '<button type="button" data-a="fs" aria-label="' + esc(T.fullscreen) + '">' + icon('maximize') + '</button>' +
       '</div>';
     box.appendChild(ui);
+    ui.addEventListener('contextmenu', function (e) { if (G.player || hosted) e.preventDefault(); });
     var $ = function (s) { return ui.querySelector(s); };
-    var playBtn = $('[data-a=play]'), time = $('.yl-pl-time'), track = $('.yl-pl-track'), fill = $('.fill'), knob = $('.knob'), buf = $('.buf');
-    var speeds = [1, 1.25, 1.5, 1.75, 2, 0.75], si = 0, idle;
+    var playBtn = $('[data-a=play]'), big = $('.yl-pl-big'), time = $('.yl-pl-time'), track = $('.yl-pl-track'), fill = $('.fill'), knob = $('.knob'), buf = $('.buf');
+    var speeds = [1, 1.25, 1.5, 1.75, 2, 0.75], si = 0, idle, started = false, asked = 0;
 
-    function toggle() { if (v.paused) v.play().catch(function () {}); else v.pause(); }
+    function toggle() {
+      if (!media.paused()) { media.pause(); return; }
+      if (media.ended()) media.seek(0);
+      media.play();
+      if (hosted && !started) {
+        // Some phones only let a frame start on its own; muted, it may. The sound button turns it back on.
+        asked = Date.now();
+        setTimeout(function () { if (!started && Date.now() - asked >= 1400) { media.setMuted(true); media.play(); } }, 1500);
+      }
+    }
     function sync() {
-      var p = v.duration ? v.currentTime / v.duration : 0;
+      var d = media.duration(), t = media.time(), p = d ? t / d : 0;
       fill.style.width = (p * 100) + '%'; knob.style.left = (p * 100) + '%';
-      time.textContent = fmt(v.currentTime) + ' / ' + fmt(v.duration);
-      if (v.buffered.length && v.duration) buf.style.width = (v.buffered.end(v.buffered.length - 1) / v.duration * 100) + '%';
+      time.textContent = fmt(t) + ' / ' + fmt(d);
+      buf.style.width = (Math.min(1, media.loaded() || 0) * 100) + '%';
     }
     function setState() {
-      box.classList.toggle('playing', !v.paused);
-      playBtn.innerHTML = icon(v.paused ? 'play' : 'pause');
-      playBtn.setAttribute('aria-label', v.paused ? T.play : T.pause);
+      var paused = media.paused();
+      if (!paused) started = true;
+      box.classList.toggle('playing', !paused);
+      box.classList.toggle('yl-ended', media.ended());
+      if (cover) cover.hidden = started && !media.ended();
+      playBtn.innerHTML = icon(paused ? 'play' : 'pause'); // dom-sink-ok: fixed icon names
+      playBtn.setAttribute('aria-label', paused ? T.play : T.pause);
+      big.innerHTML = icon(media.ended() ? 'rotate-ccw' : 'play', 30); // dom-sink-ok: fixed icon names
+      big.setAttribute('aria-label', media.ended() ? (T.replay || T.play) : T.play);
     }
     function wake() {
       box.classList.remove('idle'); clearTimeout(idle);
-      idle = setTimeout(function () { if (!v.paused) box.classList.add('idle'); }, 2600);
+      idle = setTimeout(function () { if (!media.paused()) box.classList.add('idle'); }, 2600);
     }
     $('.yl-pl-hit').addEventListener('click', toggle);
-    $('.yl-pl-big').addEventListener('click', toggle);
+    big.addEventListener('click', toggle);
     playBtn.addEventListener('click', toggle);
-    $('[data-a=speed]').addEventListener('click', function () { si = (si + 1) % speeds.length; v.playbackRate = speeds[si]; this.textContent = speeds[si] + '×'; });
+    $('[data-a=speed]').addEventListener('click', function () { si = (si + 1) % speeds.length; media.setRate(speeds[si]); this.textContent = speeds[si] + '×'; });
     var vol = $('.yl-pl-vol'), mute = $('[data-a=mute]');
-    mute.addEventListener('click', function () { v.muted = !v.muted; });
-    vol.addEventListener('input', function () { v.volume = +vol.value; v.muted = v.volume === 0; });
-    v.addEventListener('volumechange', function () { mute.innerHTML = icon(v.muted || v.volume === 0 ? 'volume-x' : 'volume-2'); }); // dom-sink-ok: fixed icon names
+    mute.addEventListener('click', function () { media.setMuted(!media.muted()); });
+    vol.addEventListener('input', function () { media.setVolume(+vol.value); });
+    media.on('volume', function () { mute.innerHTML = icon(media.muted() ? 'volume-x' : 'volume-2'); if (!media.muted()) vol.value = String(media.volume()); }); // dom-sink-ok: fixed icon names
     $('[data-a=fs]').addEventListener('click', function () { fullscreen(box); });
     document.addEventListener('fullscreenchange', function () { var f = document.fullscreenElement === box; $('[data-a=fs]').innerHTML = icon(f ? 'minimize' : 'maximize'); });
 
     function seekTo(e) {
-      var r = track.getBoundingClientRect(), x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
-      if (v.duration) v.currentTime = Math.max(0, Math.min(1, x / r.width)) * v.duration;
+      var r = track.getBoundingClientRect(), x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left, d = media.duration();
+      if (d) media.seek(Math.max(0, Math.min(1, x / r.width)) * d);
     }
     track.addEventListener('pointerdown', function (e) {
       track.classList.add('drag'); seekTo(e); track.setPointerCapture(e.pointerId);
@@ -250,21 +435,21 @@
     });
     box.tabIndex = 0;
     box.addEventListener('keydown', function (e) {
-      var k = e.key;
+      var k = e.key, d = media.duration();
       if (k === ' ' || k === 'k') { e.preventDefault(); toggle(); }
-      else if (k === 'ArrowRight') { v.currentTime += 5; }
-      else if (k === 'ArrowLeft') { v.currentTime -= 5; }
+      else if (k === 'ArrowRight') { media.seek(Math.min(d || Infinity, media.time() + 5)); }
+      else if (k === 'ArrowLeft') { media.seek(Math.max(0, media.time() - 5)); }
       else if (k === 'f') { fullscreen(box); }
-      else if (k === 'm') { v.muted = !v.muted; }
+      else if (k === 'm') { media.setMuted(!media.muted()); }
       wake();
     });
-    ['timeupdate', 'progress', 'loadedmetadata', 'durationchange'].forEach(function (ev) { v.addEventListener(ev, sync); });
-    ['play', 'pause', 'ended'].forEach(function (ev) { v.addEventListener(ev, function () { setState(); wake(); }); });
+    media.on('time', sync);
+    media.on('state', function () { setState(); wake(); });
     box.addEventListener('pointermove', wake);
 
     // Expired link while watching: get a fresh one and carry on from the same second.
     var retried = 0;
-    v.addEventListener('error', function () {
+    if (v) v.addEventListener('error', function () {
       var id = box.getAttribute('data-yl-att');
       if (!id || retried > 2) return;
       retried++;
@@ -277,21 +462,37 @@
   }
 
   function embed(box) {
+    var host = box.getAttribute('data-yl-host');
+    var hosted = box.classList.contains('yl-hosted') && (host === 'youtube' || host === 'vimeo');
     function mount(src) {
       var f = document.createElement('iframe');
       // Only a web address: never javascript: or data: in the frame.
       var safe;
       try { safe = new URL(String(src), window.location.href); } catch (e) { return; }
       if (safe.protocol !== 'https:' && safe.protocol !== 'http:') return;
+      if (hosted) {
+        if (host === 'youtube') { safe.searchParams.set('origin', window.location.origin); safe.searchParams.set('widget_referrer', window.location.origin); }
+        f.className = 'yl-pl-frame';
+        f.setAttribute('tabindex', '-1');
+        f.setAttribute('aria-hidden', 'true');
+      }
       f.src = safe.href; // dom-sink-ok: parsed URL, http(s) only (video hosts are other origins)
       f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
       f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-      f.setAttribute('title', 'Video');
-      box.appendChild(f);
-      // Covers the links to the video site (title, share, logo).
-      var b = el('div', 'yl-pl-blockers', '<i class="top"></i><i class="logo"></i>');
-      b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-      box.appendChild(b);
+      f.setAttribute('title', box.getAttribute('aria-label') || T.video || 'Video');
+      box.insertBefore(f, box.firstChild);
+      if (hosted) {
+        fitFrame(box, f);
+        var media = frameMedia(f, host);
+        if (media) { player(box, media); return; }
+      }
+      // Bunny Stream plays in its own player; the corners that link out are covered. YouTube and Vimeo keep
+      // their own player, logo and title untouched (Settings › Course › Video › Hide YouTube and Vimeo Branding).
+      if (host === 'bunny') {
+        var b = el('div', 'yl-pl-blockers', '<i class="top"></i><i class="logo"></i>');
+        b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+        box.appendChild(b);
+      }
       var fs = el('button', 'yl-pl-fs', icon('maximize', 18));
       fs.type = 'button'; fs.setAttribute('aria-label', T.fullscreen);
       fs.addEventListener('click', function () { fullscreen(box); });

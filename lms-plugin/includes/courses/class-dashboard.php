@@ -82,7 +82,8 @@ final class Dashboard {
 			return; // Added once the page exists (the rewrite check flushes then).
 		}
 		$slug = get_page_uri( $id );
-		add_rewrite_rule( '^' . preg_quote( $slug, '#' ) . '/(' . implode( '|', self::TABS ) . ')/?$', 'index.php?page_id=' . $id . '&' . self::QUERY . '=$matches[1]', 'top' );
+		// Any section name: tab() keeps the known ones (the built-in sections and those added with yalla_lms_dashboard_extra_tabs).
+		add_rewrite_rule( '^' . preg_quote( $slug, '#' ) . '/([a-z0-9-]{1,40})/?$', 'index.php?page_id=' . $id . '&' . self::QUERY . '=$matches[1]', 'top' );
 	}
 
 	public function query_vars( $v ) {
@@ -107,7 +108,38 @@ final class Dashboard {
 
 	public static function tab() {
 		$t = (string) get_query_var( self::QUERY );
+		if ( isset( self::extra_tabs()[ $t ] ) ) {
+			return $t;
+		}
 		return in_array( $t, self::TABS, true ) && self::tab_on( $t ) ? $t : 'home';
+	}
+
+	/**
+	 * Sections that a theme or plugin adds to the dashboard menu (for example
+	 * the Yalla Academy look's "Practice exams"): key => label, icon, render.
+	 *
+	 * @return array<string,array{label:string,icon:string,render:callable}>
+	 */
+	public static function extra_tabs() {
+		/**
+		 * Extra dashboard sections, shown after the student's own sections.
+		 *
+		 * @param array $tabs key (lowercase letters, digits and hyphens) => array( 'label' => string, 'icon' => icon name (optional), 'render' => callable that prints the section ).
+		 */
+		$raw = (array) apply_filters( 'yalla_lms_dashboard_extra_tabs', array() );
+		$out = array();
+		foreach ( $raw as $key => $t ) {
+			$key = (string) $key;
+			if ( ! preg_match( '/^[a-z0-9-]{1,40}$/', $key ) || in_array( $key, self::TABS, true ) || ! is_array( $t ) || empty( $t['label'] ) || empty( $t['render'] ) || ! is_callable( $t['render'] ) ) {
+				continue;
+			}
+			$out[ $key ] = array(
+				'label'  => (string) $t['label'],
+				'icon'   => ! empty( $t['icon'] ) ? sanitize_key( (string) $t['icon'] ) : 'file-text',
+				'render' => $t['render'],
+			);
+		}
+		return $out;
 	}
 
 	/** Orders and certificates follow Settings › Account Pages › Account Sections. */
