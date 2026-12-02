@@ -148,3 +148,10 @@ test("the owner releases the site, and the team sees the code", async () => {
   await expect(row).toContainText("Yalla LMS until");
   await shot(admin, "admin");
 });
+
+test("the team puts the payment settings back: Kashier removed", async () => {
+  // Other specs start from no Kashier account (yallapp-prices.spec.ts checks it).
+  await admin.goto("/admin/settings/payments");
+  await admin.getByRole("region", { name: "Yallapp's Kashier account" }).getByRole("button", { name: "Remove keys" }).click();
+  await expect(admin.getByRole("region", { name: "Yallapp's Kashier account" })).toContainText("Now: not set.");
+});

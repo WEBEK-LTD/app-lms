@@ -5,7 +5,11 @@ import { saveYallaDiscountAction, saveYallaPricesAction } from "@/app/actions/ad
 import { Field, FormMessage, SubmitButton } from "@/components/form";
 import { initialFormState } from "@/lib/forms";
 
-/** 238 A plan's discount on Yalla LMS & theme (Admin › Plans): a whole percent, 0–40 (the server clamps it too). */
+/**
+ * 238 A plan's discount on Yalla LMS & theme (Admin › Plans): a whole
+ * percent, 0–40 (the server clamps it too). Its button isn't a "Save…": a
+ * Studio plan's panel has one Save button for the plan itself.
+ */
 export function YallaDiscountForm({ plan, percent }: { plan: string; percent: number }) {
   const [state, action] = useActionState(saveYallaDiscountAction, initialFormState);
   return (
@@ -15,7 +19,7 @@ export function YallaDiscountForm({ plan, percent }: { plan: string; percent: nu
         <Field label="Discount (%)" name="percent" inputMode="numeric" defaultValue={state.values?.percent ?? String(percent)} error={state.errors?.percent} small />
       </div>
       <SubmitButton variant="secondary" className="h-10 px-4 text-sm">
-        Save discount
+        Set discount
       </SubmitButton>
       <div className="basis-full">
         <FormMessage message={state.message} ok={state.ok} />
