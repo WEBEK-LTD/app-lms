@@ -146,8 +146,51 @@ describe("238 the account's own code on a site", () => {
     expect((first as { body: { expires_at: string } }).body.expires_at.slice(0, 10)).toBe("2027-10-12");
     expect(await store.getYallaCodeByHash(hashYallaCode(plain!))).toMatchObject({ siteUrl: "academy.test" });
     expect(await yallaLicense(store, siteInfo(plain!, "yalla_theme"), NOW, "check", NO_FLOOR)).toMatchObject({ status: 200, body: { status: "active", source: "purchase" } });
-    expect(await yallaLicense(store, siteInfo(plain!, "yalla_lms", "https://other.test/"), NOW, "activate", NO_FLOOR)).toMatchObject({ status: 403, body: { code: "license_not_for_site" } });
+    expect(await yallaLicense(store, siteInfo(plain!, "yalla_lms", "https://other.test/"), NOW, "activate", NO_FLOOR)).toMatchObject({ status: 403, body: { code: "license_in_use" } });
     expect(await yallaLicense(store, siteInfo(plain!, "yalla_lms", "https://other.test/"), NOW, "check", NO_FLOOR)).toMatchObject({ status: 403, body: { code: "license_not_for_site" } });
+  });
+
+  it("is one website for both products: the theme can't go to a second site, and the same site written another way is the same", async () => {
+    const { store, plain } = await planless("bundle");
+    expect(await yallaLicense(store, siteInfo(plain!, "yalla_lms", "https://academy.test/"), NOW, "activate", NO_FLOOR)).toMatchObject({ status: 200 });
+    expect(await yallaLicense(store, siteInfo(plain!, "yalla_theme", "https://second.test/"), NOW, "activate", NO_FLOOR)).toMatchObject({ status: 403, body: { code: "license_in_use" } });
+    expect(await yallaLicense(store, siteInfo(plain!, "yalla_theme", "https://second.test/"), NOW, "check", NO_FLOOR)).toMatchObject({ status: 403, body: { code: "license_not_for_site" } });
+    for (const same of ["http://www.academy.test", "https://ACADEMY.test", "academy.test/"]) {
+      expect(await yallaLicense(store, siteInfo(plain!, "yalla_theme", same), NOW, "activate", NO_FLOOR)).toMatchObject({ status: 200, body: { status: "active" } });
+      expect(await yallaLicense(store, siteInfo(plain!, "yalla_lms", same), NOW, "check", NO_FLOOR)).toMatchObject({ status: 200, body: { status: "active" } });
+    }
+    // Nothing moved it: only a release frees the code.
+    expect((await store.getYallaCodeByHash(hashYallaCode(plain!)))!.siteUrl).toBe("academy.test");
+  });
+
+  it("lets one of two first activations from two sites at once win; the other is told the code is in use", async () => {
+    for (let round = 0; round < 5; round += 1) {
+      const { store, plain } = await planless("bundle");
+      const answers = await Promise.all([
+        yallaLicense(store, siteInfo(plain!, "yalla_lms", "https://first.test/"), NOW, "activate", NO_FLOOR),
+        yallaLicense(store, siteInfo(plain!, "yalla_theme", "https://second.test/"), NOW, "activate", NO_FLOOR),
+      ]);
+      expect(answers.map((a) => a.status).sort()).toEqual([200, 403]);
+      expect(answers.find((a) => a.status === 403)).toMatchObject({ body: { code: "license_in_use" } });
+      const winner = answers[0]!.status === 200 ? "first.test" : "second.test";
+      expect((await store.getYallaCodeByHash(hashYallaCode(plain!)))!.siteUrl).toBe(winner);
+    }
+  });
+
+  it("keeps an app's code on its licence's site, for Yalla LMS and the theme, and its deactivation changes nothing", async () => {
+    const business = await setupClient({ plan: "business" });
+    const app: App = { ...newApp(business.client.id, "https://academy.test", NOW, "store"), backend: "wordpress" };
+    await business.store.createApp(app);
+    const license = (await business.store.getLicenseForApp(business.client.id, app.id))!;
+    await business.store.claimActivation({ licenseId: license.id, siteUrl: "academy.test", siteUrlRaw: "https://academy.test/", pluginVersion: "0.5.0", wpVersion: "7.1.3", lms: "tutor", store: "", bookings: "", activatedAt: NOW, lastCheckedAt: NOW });
+    const code = yallaLmsCode(business.licenseKey!);
+    for (const product of ["yalla_lms", "yalla_theme"] as const) {
+      expect(await yallaLicense(business.store, siteInfo(code, product), NOW, "check", NO_FLOOR)).toMatchObject({ status: 200, body: { status: "active", source: "plan" } });
+      expect(await yallaLicense(business.store, siteInfo(code, product, "https://other.test/"), NOW, "check", NO_FLOOR)).toMatchObject({ status: 403, body: { code: "license_not_for_site" } });
+      expect(await yallaLicense(business.store, siteInfo(code, product, "https://other.test/"), NOW, "activate", NO_FLOOR)).toMatchObject({ status: 403, body: { code: "license_in_use" } });
+      expect(await deactivateLicense(business.store, { license_key: code, site_url: "https://academy.test/", product }, NOW)).toEqual({ status: 204 });
+    }
+    expect((await business.store.getActivation(license.id))?.siteUrl).toBe("academy.test");
   });
 
   it("is refused for a product it doesn't have, exactly as an unknown code is, and a check before any activation binds nothing", async () => {
@@ -319,6 +362,9 @@ describe("238 the answers match docs/api/platform.yaml", () => {
     expectPlatformContract("POST", "/licenses/check", await yallaLicense(store, siteInfo(plain!, "yalla_theme"), days(400), "check", NO_FLOOR));
     expectPlatformContract("POST", "/licenses/activate", await yallaLicense(store, siteInfo("YLMS-2345-6789-ABCD", "yalla_lms"), NOW, "activate", NO_FLOOR));
     expectPlatformContract("POST", "/licenses/check", await yallaLicense(store, siteInfo(plain!, "yalla_lms", "https://other.test/"), NOW, "check", NO_FLOOR));
+    const inUse = await yallaLicense(store, siteInfo(plain!, "yalla_theme", "https://other.test/"), NOW, "activate", NO_FLOOR);
+    expect(inUse).toMatchObject({ status: 403, body: { code: "license_in_use" } });
+    expectPlatformContract("POST", "/licenses/activate", inUse);
     expectPlatformContract("POST", "/licenses/deactivate", await deactivateLicense(store, { license_key: plain, site_url: "https://academy.test/", product: "yalla_lms" }, NOW));
     const query = new URLSearchParams({ license_key: plain!, site_url: "https://academy.test/", version: "1.0.0" });
     await yallaLicense(store, siteInfo(plain!, "yalla_theme"), NOW, "activate", NO_FLOOR);

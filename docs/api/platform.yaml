@@ -249,7 +249,7 @@ paths:
                     releases: 3 in 30 days, then 429). An app's code, another
                     site, or an unknown code: 204, nothing changes.
       responses:
-        '204': { description: Released, or nothing to release }
+        '204': { description: 'Released, or nothing to release' }
         '400': { $ref: '#/components/responses/BadRequest' }
         '404': { $ref: '#/components/responses/NotFound' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
@@ -1334,7 +1334,7 @@ components:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
     NotForSite:
-      description: 75 The license's app doesn't run on a WordPress site (`license_not_for_site`). 238 With a `product`, also an unknown `YLMS-` code, a product the code doesn't have, or another site than the code's.
+      description: 75 The license's app doesn't run on a WordPress site (`license_not_for_site`). 238 With a `product`, also an unknown `YLMS-` code, a product the code doesn't have, or a check from another site than the code's; an activation from another site answers `license_in_use`.
       content:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
@@ -1389,10 +1389,16 @@ components:
             license's site; and 238 an account's own code, bought without a
             plan, which its first activation binds to the site.
 
-            238 With a product, an unknown code, a product the code doesn't
-            have, and another site than the code's all answer the same 403
-            `license_not_for_site` (never 404 or 409), taking at least a
-            quarter of a second, so codes can't be found by trying.
+            238 One code works on one website, for both products together
+            (the Yalla LMS plugin and the theme on one site share it). With a
+            product, an activation from another site than the code's answers
+            403 `license_in_use`; a check from another site, an unknown code
+            and a product the code doesn't have all answer the same 403
+            `license_not_for_site` (never 404 or 409). Each refusal takes at
+            least a quarter of a second, so codes can't be found by trying.
+            Only a release (deactivate, or "Release site" on the dashboard or
+            by Yallapp's team) frees a code; an app's code goes with its
+            license's site.
         product_version: { type: string, description: 'Roadmap 237. The Yalla LMS plugin''s version.', example: 1.0.0 }
         site_url: { type: string, format: uri, example: 'https://your-academy.com' }
         plugin_version: { type: string, example: 0.1.0 }
@@ -1911,7 +1917,7 @@ components:
       required: [currency, items]
       description: Roadmap 238. Yalla LMS, the Yalla theme and both together, a year each.
       properties:
-        currency: { type: string, enum: [USD, EGP], description: Dollars, or pounds for an account in Egypt. }
+        currency: { type: string, enum: [USD, EGP], description: 'Dollars, or pounds for an account in Egypt.' }
         items:
           type: array
           minItems: 3

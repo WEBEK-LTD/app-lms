@@ -118,11 +118,14 @@ test("the site activates the code, checks both products, and another site is ref
   expect(await activate.json()).toMatchObject({ status: "active", source: "purchase", products: ["yalla_lms", "yalla_theme"] });
   const theme = await request.post("/api/v1/licenses/check", { data: body("yalla_theme") });
   expect(await theme.json()).toMatchObject({ status: "active", source: "purchase" });
-  const other = await request.post("/api/v1/licenses/activate", { data: body("yalla_lms", "https://elsewhere.example.test/") });
+  // One code, one website: another site is refused, for either product.
+  const other = await request.post("/api/v1/licenses/activate", { data: body("yalla_theme", "https://elsewhere.example.test/") });
   expect(other.status()).toBe(403);
-  const unknown = await request.post("/api/v1/licenses/activate", { data: { ...body("yalla_lms"), license_key: "YLMS-2345-6789-ABCD" } });
-  expect(unknown.status()).toBe(403);
-  expect(await unknown.json()).toEqual(await other.json());
+  expect((await other.json()).code).toBe("license_in_use");
+  const otherCheck = await request.post("/api/v1/licenses/check", { data: body("yalla_lms", "https://elsewhere.example.test/") });
+  const unknown = await request.post("/api/v1/licenses/check", { data: { ...body("yalla_lms"), license_key: "YLMS-2345-6789-ABCD" } });
+  expect([otherCheck.status(), unknown.status()]).toEqual([403, 403]);
+  expect(await unknown.json()).toEqual(await otherCheck.json());
   const offer = await request.get(`/api/v1/plugin/yalla-lms/offer?license_key=${encodeURIComponent(code)}`);
   expect((await offer.json()).items.map((i: { product: string; owned: boolean }) => [i.product, i.owned])).toEqual([["yalla_lms", true], ["yalla_theme", true], ["bundle", true]]);
 });

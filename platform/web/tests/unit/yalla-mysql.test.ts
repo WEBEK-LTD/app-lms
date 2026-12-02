@@ -43,6 +43,15 @@ describe.skipIf(!url)("238 Yalla LMS & theme on MySQL", () => {
     expect((await store.listYallaCodes({ limit: 1000 })).some((c) => c.id === first.id)).toBe(true);
   });
 
+  it("binds a code to one of two sites when both bind it at once (WHERE site_url IS NULL)", async () => {
+    const c = code((await account()).id);
+    await store.createYallaCode(c);
+    const sites = ["first.test", "second.test", "third.test"];
+    const won = await Promise.all(sites.map((site) => store.updateYallaCode(c.id, { siteUrl: site, siteBoundAt: at, updatedAt: at }, null)));
+    expect(won.filter(Boolean)).toHaveLength(1);
+    expect((await store.getYallaCodeByHash(c.codeHash))?.siteUrl).toBe(sites[won.indexOf(true)]);
+  });
+
   it("keeps one row per account and product, and lists the renewing ones ending soon", async () => {
     const client = await account();
     const row = (until: Date, renew = true): YallaEntitlement => ({ id: newId(), clientId: client.id, product: "yalla_lms", activeUntil: until, boughtAs: "single", source: "purchase", renew, lastPaymentId: null, grantedBy: null, remindedFor: null, createdAt: at, updatedAt: at });

@@ -660,6 +660,18 @@ function notForYallaSite(): ApiResult<never> {
   return { status: 403, body: { code: "license_not_for_site", message: YALLA_NOT_FOR_SITE_MESSAGE } };
 }
 
+/** 238 One code, one website: an activation from another site than the one the code is bound to (both products share the binding). */
+export const YALLA_IN_USE_MESSAGE = "This code is in use on another website. A code works on one website at a time: release it from your Yallapp dashboard (Yalla LMS & theme) first.";
+
+function yallaInUse(): ApiResult<never> {
+  return { status: 403, body: { code: "license_in_use", message: YALLA_IN_USE_MESSAGE } };
+}
+
+/** Another site than the code's: an activation is told the code is in use; a check gets the same answer as any code without the product here. */
+function otherSite(mode: "activate" | "check"): ApiResult<never> {
+  return mode === "activate" ? yallaInUse() : notForYallaSite();
+}
+
 async function atLeast<T>(startedAt: number, floorMs: number, value: T): Promise<T> {
   const wait = floorMs - (Date.now() - startedAt);
   if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
@@ -684,11 +696,14 @@ function productsOf(...holdings: Partial<Record<YallaProduct, unknown>>[]): Yall
  *   bought, and what its active plans include. Its first activation binds
  *   it to the site; the owner releases it from the dashboard.
  *
- * Active: 200 with the source, the products and when this one ends. On
- * another site than the code's, or for a code that doesn't have the
- * product (and never had it), or an unknown code: the same 403
- * license_not_for_site, taking at least YALLA_ANSWER_FLOOR_MS. A product
- * the code had: 200 with status expired (or suspended).
+ * Active: 200 with the source, the products and when this one ends. One
+ * code works on one website: an activation from another site than the
+ * code's answers 403 license_in_use (both products share the binding,
+ * and only a release frees it). A check from another site, a code that
+ * doesn't have the product (and never had it), or an unknown code: the
+ * same 403 license_not_for_site. Each refusal takes at least
+ * YALLA_ANSWER_FLOOR_MS. A product the code had: 200 with status expired
+ * (or suspended).
  */
 export async function yallaLicense(store: DataStore, site: SiteInfo, now: Date, mode: "activate" | "check", options: YallaAnswerOptions = {}): Promise<ApiResult<LicenseStatusBody>> {
   const startedAt = Date.now();
@@ -711,7 +726,8 @@ async function appCodeAnswer(store: DataStore, license: License, client: Client,
   const all = await effectivePlans(store);
   const plans = await plansForApp(store, all, license, now);
   const [facts, activation, entitlements, ownCode] = await Promise.all([appFactsOf(store, license), store.getActivation(license.id), store.listYallaEntitlements({ clientId: client.id }), store.getYallaCodeOfClient(client.id)]);
-  if (activation && activation.siteUrl !== site.siteUrl) return notForYallaSite();
+  // The app's code goes with its licence's site (the Yallapp plugin's); it never moves on its own.
+  if (activation && activation.siteUrl !== site.siteUrl) return otherSite(mode);
   const state = licenseState(client, license, now);
   const byLicense = await includedByLicense(store, client, license, all, now);
   const bought = ownedOf(entitlements, ownCode, client, now);
@@ -747,7 +763,8 @@ async function ownCodeAnswer(store: DataStore, code: YallaCode, product: YallaPr
     products: productsOf(account.included, account.owned),
     expires_at: until ? until.toISOString() : null,
   });
-  if (code.siteUrl && code.siteUrl !== site.siteUrl) return notForYallaSite();
+  // One code, one website, for both products: only a release frees it.
+  if (code.siteUrl && code.siteUrl !== site.siteUrl) return otherSite(mode);
   if (client.status === "suspended" || code.status === "suspended") return { status: 200, body: body("suspended", "This code is suspended. Contact Yallapp support.", null) };
   const included = account.included[product];
   const purchase = account.owned[product];
@@ -759,9 +776,10 @@ async function ownCodeAnswer(store: DataStore, code: YallaCode, product: YallaPr
   if (!code.siteUrl) {
     // Only an activation binds a code; a check from a site it isn't bound to is refused.
     if (mode !== "activate") return notForYallaSite();
+    // Bound only while unbound (WHERE site_url IS NULL): of two first activations at once, one wins and the other is told the code is in use.
     if (!(await store.updateYallaCode(code.id, { siteUrl: site.siteUrl, siteBoundAt: now, updatedAt: now }, null))) {
-      const now2 = await store.getYallaCodeByHash(code.codeHash);
-      if (!now2 || now2.siteUrl !== site.siteUrl) return notForYallaSite();
+      const bound = await store.getYallaCodeByHash(code.codeHash);
+      if (!bound || bound.siteUrl !== site.siteUrl) return yallaInUse();
     }
   }
   const source: YallaSource = included ? included.source : "purchase";

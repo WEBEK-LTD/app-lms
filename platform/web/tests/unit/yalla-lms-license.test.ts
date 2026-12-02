@@ -92,8 +92,8 @@ describe("237 Yalla LMS's activation and check", () => {
     const same = await academy("business", { activeSite: "academy.test" });
     expect(await yallaLmsLicense(same.store, same.site(same.code), NOW, "activate")).toMatchObject({ status: 200, body: { status: "active" } });
     const other = await academy("business", { activeSite: "elsewhere.test" });
-    // 238 Another site: 403 license_not_for_site, for activation and check.
-    expect(await yallaLmsLicense(other.store, other.site(other.code), NOW, "activate", { floorMs: 0 })).toMatchObject({ status: 403, body: { code: "license_not_for_site" } });
+    // 238 Another site: an activation is told the code is in use; a check gets license_not_for_site.
+    expect(await yallaLmsLicense(other.store, other.site(other.code), NOW, "activate", { floorMs: 0 })).toMatchObject({ status: 403, body: { code: "license_in_use" } });
     expect(await yallaLmsLicense(other.store, other.site(other.code), NOW, "check", { floorMs: 0 })).toMatchObject({ status: 403, body: { code: "license_not_for_site" } });
   });
 });
