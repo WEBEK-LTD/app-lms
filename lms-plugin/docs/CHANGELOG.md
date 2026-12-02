@@ -1,5 +1,9 @@
 # Yalla LMS changelog
 
+## 1.4.2
+
+- A 404 page without Yallapp's own error code (a proxy or CDN page, a wrong address) no longer counts as "unknown code": it is treated like Yallapp being away, so an active licence stays active. A 404 naming `license_not_found` still closes the site.
+
 ## 1.4.1
 
 - **Selling Yalla LMS and the Yalla theme from Yallapp.** Two products, one code: Yallapp tells which products a code owns (`yalla_lms`, `yalla_theme`; the bundle owns both), and how the site has it (included in the Business plan, an add-on, or bought on its own).

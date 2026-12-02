@@ -287,7 +287,7 @@ function yalla_theme_lic_call( $method, $path, $body = null ) {
 		// A code can be released 3 times in 30 days; a release after that is refused (never retried here).
 		return new WP_Error( 'release_limit', __( 'This code was already released 3 times in the last 30 days, so Yallapp can’t release it again yet. It stays active on this site. After the wait, release it from your Yallapp dashboard.', 'yalla' ) );
 	}
-	$err      = is_array( $data ) && ! empty( $data['code'] ) ? sanitize_key( (string) $data['code'] ) : ( 404 === $code ? 'license_not_found' : 'platform_error' );
+	$err      = yalla_theme_lic_error_code( $data );
 	$messages = array(
 		'license_not_found'    => __( 'This code was not found. Copy it again from your Yallapp dashboard.', 'yalla' ),
 		'license_in_use'       => __( 'This code is active on another website. Release it there, or move it from your Yallapp dashboard.', 'yalla' ),
@@ -295,6 +295,18 @@ function yalla_theme_lic_call( $method, $path, $body = null ) {
 		'platform_error'       => __( 'Yallapp could not check this code. Try again, or contact Yallapp support.', 'yalla' ),
 	);
 	return new WP_Error( $err, isset( $messages[ $err ] ) ? $messages[ $err ] : $messages['platform_error'] );
+}
+
+/**
+ * The error a refusal names. Only Yallapp's own answer names one: a bare 404
+ * or any page without a "code" (a proxy or CDN error page, a wrong API
+ * address) says nothing about the code, so it counts as Yallapp being away.
+ *
+ * @param mixed $data Decoded body.
+ * @return string
+ */
+function yalla_theme_lic_error_code( $data ) {
+	return is_array( $data ) && ! empty( $data['code'] ) && is_string( $data['code'] ) ? sanitize_key( $data['code'] ) : 'platform_error';
 }
 
 /**

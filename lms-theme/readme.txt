@@ -3,7 +3,7 @@ Contributors: yallalms
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,9 @@ Fonts (Schibsted Grotesk, IBM Plex Sans Arabic and the other choices) are loaded
 screenshot.png shows the theme's own front page with placeholder content.
 
 == Changelog ==
+
+= 1.4.1 =
+* A 404 page without Yallapp's own error code (a proxy or CDN page) no longer closes the site: it counts as Yallapp being away. A 404 naming an unknown code still does.
 
 = 1.4.0 =
 * Activation from Yallapp. The Yalla theme is for Yallapp customers: it comes with the Business plan, with Yalla LMS, or on its own, with the YLMS code from the Yallapp dashboard. With Yalla LMS active, the theme uses the same code by itself; otherwise the code goes in Appearance › Theme licence.

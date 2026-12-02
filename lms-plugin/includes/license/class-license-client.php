@@ -447,9 +447,21 @@ final class License_Client {
 		if ( $code >= 500 ) {
 			return new WP_Error( 'platform_unreachable', __( 'Yallapp is not answering right now. Try again in a few minutes.', 'yalla-lms' ), array( 'status' => $code ) );
 		}
-		$error = is_array( $data ) && ! empty( $data['code'] ) ? (string) $data['code'] : ( 404 === $code ? 'license_not_found' : 'platform_error' );
+		$error = self::error_code( $data );
 		$msg   = is_array( $data ) && ! empty( $data['message'] ) ? (string) $data['message'] : self::message_for( $error );
 		return new WP_Error( $error, sanitize_text_field( $msg ), array( 'status' => $code ) );
+	}
+
+	/**
+	 * The error a refusal names. Only Yallapp's own answer names one: a bare
+	 * 404 or any page without a "code" (a proxy or CDN error page, a wrong API
+	 * address) says nothing about the code, so it counts as Yallapp being away.
+	 *
+	 * @param mixed $data Decoded body.
+	 * @return string
+	 */
+	public static function error_code( $data ) {
+		return is_array( $data ) && ! empty( $data['code'] ) && is_string( $data['code'] ) ? sanitize_key( $data['code'] ) : 'platform_error';
 	}
 
 	public static function message_for( $code ) {

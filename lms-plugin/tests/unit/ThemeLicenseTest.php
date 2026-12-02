@@ -34,6 +34,12 @@ if ( ! function_exists( 'untrailingslashit' ) ) {
 	}
 }
 
+if ( ! function_exists( 'sanitize_key' ) ) {
+	function sanitize_key( $k ) { // phpcs:ignore
+		return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $k ) );
+	}
+}
+
 final class ThemeLicenseTest extends TestCase {
 
 	const SITE = 'https://academy.example.com/';
@@ -133,5 +139,22 @@ final class ThemeLicenseTest extends TestCase {
 	public function test_codes_are_tidied_never_converted() {
 		$this->assertSame( 'YLMS-AB12-CD34-EF56', yalla_theme_lic_normalize( 'ylms ab12 cd34 ef56' ) );
 		$this->assertSame( '', yalla_theme_lic_normalize( 'YALL-AB12-CD34-EF56' ) );
+	}
+
+	/** A 404 with an HTML body (a proxy or CDN page) keeps an active licence; a 404 naming license_not_found closes. */
+	public function test_bare_404_is_transient_named_404_is_explicit() {
+		$bare = yalla_theme_lic_error_code( json_decode( '<html>404 Not Found</html>', true ) );
+		$this->assertSame( 'platform_error', $bare );
+		$this->assertSame( 'transient', yalla_theme_lic_classify( new WP_Error( $bare ) ) );
+		$named = yalla_theme_lic_error_code( array( 'code' => 'license_not_found' ) );
+		$this->assertSame( 'explicit', yalla_theme_lic_classify( new WP_Error( $named ) ) );
+		// The stored active state is untouched by a transient answer.
+		$st = array(
+			'status'            => 'active',
+			'products'          => array( 'yalla_theme' ),
+			'site_url'          => self::SITE,
+			'unreachable_since' => time(),
+		);
+		$this->assertSame( 'grace', yalla_theme_lic_state_of( $st, true, self::SITE ) );
 	}
 }
