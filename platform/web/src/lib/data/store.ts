@@ -1925,6 +1925,7 @@ export interface DataStore {
   // 238 Yalla LMS & theme bought for the account (lib/yalla)
   /** Saves a new code; false when the account has one already or the hash is taken (nothing saved). */
   createYallaCode(code: YallaCode): Promise<boolean>;
+  getYallaCode(id: string): Promise<YallaCode | null>;
   getYallaCodeOfClient(clientId: string): Promise<YallaCode | null>;
   getYallaCodeByHash(codeHash: string): Promise<YallaCode | null>;
   /**

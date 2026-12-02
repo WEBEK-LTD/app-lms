@@ -32,6 +32,8 @@ describe.skipIf(!url)("238 Yalla LMS & theme on MySQL", () => {
     expect(await store.createYallaCode(code(client.id))).toBe(false);
     expect(await store.createYallaCode(code((await account()).id, first.codeHash))).toBe(false);
     expect((await store.getYallaCodeByHash(first.codeHash))?.id).toBe(first.id);
+    expect((await store.getYallaCode(first.id))?.clientId).toBe(client.id);
+    expect(await store.getYallaCode(newId())).toBeNull();
     // The first activation binds; a second one from another site doesn't.
     expect(await store.updateYallaCode(first.id, { siteUrl: "academy.test", siteBoundAt: at, updatedAt: at }, null)).toBe(true);
     expect(await store.updateYallaCode(first.id, { siteUrl: "other.test", siteBoundAt: at, updatedAt: at }, null)).toBe(false);

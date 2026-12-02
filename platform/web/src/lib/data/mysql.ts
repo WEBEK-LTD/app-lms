@@ -8360,6 +8360,12 @@ export class MysqlStore implements DataStore {
     }
   }
 
+  async getYallaCode(id: string): Promise<YallaCode | null> {
+    const c = schema.yallaCodes;
+    const [row] = await this.run((db) => db.select().from(c).where(eq(c.id, id)).limit(1));
+    return row ? yallaCodeOf(row) : null;
+  }
+
   async getYallaCodeOfClient(clientId: string): Promise<YallaCode | null> {
     const c = schema.yallaCodes;
     const [row] = await this.run((db) => db.select().from(c).where(eq(c.clientId, clientId)).limit(1));

@@ -6711,6 +6711,11 @@ export class MemoryStore implements DataStore {
     return true;
   }
 
+  async getYallaCode(id: string): Promise<YallaCode | null> {
+    const code = this.yallaCodes.get(id);
+    return code && this.clients.has(code.clientId) ? clone(code) : null;
+  }
+
   async getYallaCodeOfClient(clientId: string): Promise<YallaCode | null> {
     const code = [...this.yallaCodes.values()].find((c) => c.clientId === clientId && this.clients.has(c.clientId));
     return code ? clone(code) : null;

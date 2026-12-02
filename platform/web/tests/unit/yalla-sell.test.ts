@@ -53,6 +53,7 @@ describe("238 the account's own code", () => {
     expect(code!.codeEncrypted).not.toContain(plain!);
     expect(code!.codeHash).toBe(hashYallaCode(plain!));
     expect((await ensureYallaCode(store, client.id, KEY, NOW)).id).toBe(code!.id);
+    expect((await store.getYallaCode(code!.id))?.codeHash).toBe(code!.codeHash);
     // A plan holder uses their app's code: no second code.
     const holder = await setupClient({ plan: "growth" });
     await giveYallaYear(holder.store, { clientId: holder.client.id, item: "yalla_theme", now: NOW, encryptionKey: KEY });

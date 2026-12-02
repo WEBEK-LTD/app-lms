@@ -91,7 +91,8 @@ export async function saveYallaDiscountAction(_: FormState, formData: FormData):
 export async function adminReleaseYallaSiteAction(formData: FormData): Promise<void> {
   const admin = await requireAdmin("clients.edit");
   const store = await getStore();
-  const code = (await store.listYallaCodes({ limit: 5000 })).find((c) => c.id === String(formData.get("code") ?? ""));
+  const id = String(formData.get("code") ?? "");
+  const code = id ? await store.getYallaCode(id) : null;
   if (code?.siteUrl) {
     const now = new Date();
     if (await store.updateYallaCode(code.id, { siteUrl: null, siteBoundAt: null, updatedAt: now }, code.siteUrl)) {
@@ -106,7 +107,8 @@ export async function adminReleaseYallaSiteAction(formData: FormData): Promise<v
 export async function adminSuspendYallaCodeAction(formData: FormData): Promise<void> {
   const admin = await requireAdmin("clients.edit");
   const store = await getStore();
-  const code = (await store.listYallaCodes({ limit: 5000 })).find((c) => c.id === String(formData.get("code") ?? ""));
+  const id = String(formData.get("code") ?? "");
+  const code = id ? await store.getYallaCode(id) : null;
   const suspend = String(formData.get("suspend") ?? "") === "1";
   if (code && (code.status === "suspended") !== suspend) {
     const status = suspend ? "suspended" : "active";
