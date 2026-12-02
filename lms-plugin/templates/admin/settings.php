@@ -91,6 +91,8 @@ $live = function ( array $f ) use ( $license, $settings ) {
 			$plan  = $s['plan'] ? ucfirst( $s['plan'] ) . ' · ' : '';
 			if ( isset( $s['source'] ) && 'addon' === $s['source'] ) {
 				$plan .= __( 'Add-on', 'yalla-lms' ) . ' · ';
+			} elseif ( isset( $s['source'] ) && 'purchase' === $s['source'] ) {
+				$plan .= __( 'Bought on Yallapp', 'yalla-lms' ) . ' · ';
 			} elseif ( isset( $s['source'] ) && 'plan' === $s['source'] ) {
 				$plan .= __( 'Included in plan', 'yalla-lms' ) . ' · ';
 			}
@@ -354,7 +356,12 @@ foreach ( $schema as $t ) {
 						// Yallapp sent no features list (today's /licenses/check): one line from the
 						// licence's source, and everything is available while the licence is active.
 						$yl_src = isset( $license->status()['source'] ) ? (string) $license->status()['source'] : '';
-						echo '<div class="yl-f wide" data-k="' . esc_attr( $f['label'] ) . '">' . $label . '<ul class="yl-plan-feats" style="list-style:none;margin:0;padding:0;display:grid;gap:8px"><li data-yl-plan-source="' . esc_attr( $yl_src ) . '" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px"' . ( $on ? '' : ' class="yl-mut"' ) . '>' . UI::icon( $on ? 'circle-check' : 'lock', 17 ) . '<span style="flex:1">' . ( 'addon' === $yl_src ? esc_html__( 'Bought as an add-on', 'yalla-lms' ) : esc_html__( 'Included in your Yallapp plan', 'yalla-lms' ) ) . '</span>' . ( $on ? '' : '<span class="yl-tag">' . esc_html__( 'Plan ended', 'yalla-lms' ) . '</span>' ) . '</li></ul></div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+						echo '<div class="yl-f wide" data-k="' . esc_attr( $f['label'] ) . '">' . $label . '<ul class="yl-plan-feats" style="list-style:none;margin:0;padding:0;display:grid;gap:8px"><li data-yl-plan-source="' . esc_attr( $yl_src ) . '" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px"' . ( $on ? '' : ' class="yl-mut"' ) . '>' . UI::icon( $on ? 'circle-check' : 'lock', 17 ) . '<span style="flex:1">' . ( 'addon' === $yl_src ? esc_html__( 'Bought as an add-on', 'yalla-lms' ) : ( 'purchase' === $yl_src ? esc_html__( 'Bought on Yallapp', 'yalla-lms' ) : esc_html__( 'Included in your Yallapp plan', 'yalla-lms' ) ) ) . '</span>' . ( $on ? '' : '<span class="yl-tag">' . esc_html__( 'Plan ended', 'yalla-lms' ) . '</span>' ) . '</li></ul></div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+						if ( current_user_can( 'manage_options' ) ) {
+							echo '<div class="yl-f wide">';
+							\YallaLMS\License\Offer::render( $license->key() );
+							echo '</div>';
+						}
 						break;
 					}
 					echo '<div class="yl-f wide" data-k="' . esc_attr( $f['label'] . ' ' . implode( ' ', wp_list_pluck( $f['items'], 'label' ) ) ) . '">' . $label . '<ul class="yl-plan-feats" style="list-style:none;margin:0;padding:0;display:grid;gap:8px">'; // phpcs:ignore WordPress.Security.EscapeOutput
@@ -369,6 +376,11 @@ foreach ( $schema as $t ) {
 						echo '<p class="yl-mut" style="font-size:13px;margin:10px 0 0">' . esc_html__( 'To add what isn’t included, upgrade your plan in your Yallapp dashboard, then press “Check now” above.', 'yalla-lms' ) . ' <a href="' . esc_url( \YallaLMS\License\License_Client::site_url() ) . '" target="_blank" rel="noopener">' . esc_html__( 'Open the Yallapp dashboard', 'yalla-lms' ) . '</a></p>';
 					}
 					echo '</div>';
+					if ( current_user_can( 'manage_options' ) ) {
+						echo '<div class="yl-f wide">';
+						\YallaLMS\License\Offer::render( $license->key() );
+						echo '</div>';
+					}
 					break;
 				case 'table':
 					// Editable rows: each cell is a text field; rows can be added and removed.

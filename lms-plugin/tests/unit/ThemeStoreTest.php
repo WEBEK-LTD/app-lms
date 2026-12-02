@@ -14,8 +14,9 @@ use YallaLMS\Integrations\Theme_Bridge;
 final class ThemeStoreTest extends TestCase {
 
 	public static function setUpBeforeClass(): void {
-		$dir = dirname( YALLA_LMS_DIR ) . '/yalla-theme/';
-		if ( ! is_readable( $dir . 'inc/features.php' ) ) {
+		require_once __DIR__ . '/theme-stubs.php';
+		$dir = yalla_test_theme_dir();
+		if ( '' === $dir || ! is_readable( $dir . 'inc/features.php' ) ) {
 			return;
 		}
 		if ( ! defined( 'YALLA_THEME_DIR' ) ) {

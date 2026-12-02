@@ -459,6 +459,9 @@ function yalla_theme_tpl_step() {
 	if ( ! current_user_can( 'edit_theme_options' ) ) {
 		wp_send_json_error( array( 'message' => __( 'You can’t change the site’s design.', 'yalla' ) ), 403 );
 	}
+	if ( function_exists( 'yalla_theme_licensed' ) && ! yalla_theme_licensed() ) {
+		wp_send_json_error( array( 'message' => __( 'The template gallery opens once the Yalla theme is activated for this site.', 'yalla' ) ), 403 );
+	}
 	// phpcs:disable WordPress.Security.NonceVerification.Missing -- check_ajax_referer() above.
 	$slug  = isset( $_POST['template'] ) ? sanitize_key( wp_unslash( $_POST['template'] ) ) : '';
 	$step  = isset( $_POST['step'] ) ? sanitize_key( wp_unslash( $_POST['step'] ) ) : '';
@@ -621,6 +624,10 @@ function yalla_theme_tpl_labels( array $t ) {
 
 /** The gallery screen. */
 function yalla_theme_tpl_screen() {
+	if ( function_exists( 'yalla_theme_licensed' ) && ! yalla_theme_licensed() ) {
+		echo '<div class="wrap"><h1>' . esc_html__( 'Yalla Templates', 'yalla' ) . '</h1><div class="notice notice-warning inline"><p>' . esc_html__( 'The template gallery opens once the Yalla theme is activated for this site.', 'yalla' ) . ' <a href="' . esc_url( admin_url( 'themes.php?page=yalla-license' ) ) . '">' . esc_html__( 'Open the theme licence', 'yalla' ) . '</a></p></div></div>';
+		return;
+	}
 	$all      = yalla_theme_tpl_all();
 	$lms      = yalla_theme_tpl_lms();
 	$admin    = current_user_can( 'manage_options' );

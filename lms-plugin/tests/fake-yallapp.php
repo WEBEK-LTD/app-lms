@@ -12,20 +12,61 @@ add_filter( 'pre_http_request', function ( $pre, $args, $url ) {
 	if ( false !== strpos( $url, 'yallapp.com.tr/api/v1/plugin/yalla-lms/info' ) ) {
 		update_option( 'yalla_test_last_update_url', $url );
 		parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $q );
-		if ( empty( $q['license_key'] ) || version_compare( $q['version'] ?? '0', '1.4.0', '>=' ) ) {
+		if ( empty( $q['license_key'] ) || version_compare( $q['version'] ?? '0', '1.4.1', '>=' ) ) {
 			return $json( 204, null );
 		}
-		return $json( 200, array( 'version' => '1.4.0', 'download_url' => 'https://yallapp.com.tr/dl/yalla-lms-1.4.0.zip?sig=test', 'requires' => '6.0', 'requires_php' => '7.4', 'tested' => '6.8', 'changelog_html' => '<p>Exam builder.</p>' ) );
+		return $json( 200, array( 'version' => '1.4.1', 'download_url' => 'https://yallapp.com.tr/dl/yalla-lms-1.4.1.zip?sig=test', 'requires' => '6.0', 'requires_php' => '7.4', 'tested' => '6.8', 'changelog_html' => '<p>Exam builder.</p>' ) );
+	}
+	if ( false !== strpos( $url, 'yallapp.com.tr/api/v1/theme/yalla/info' ) ) {
+		update_option( 'yalla_test_last_theme_update_url', $url );
+		parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $q );
+		if ( empty( $q['license_key'] ) || version_compare( $q['version'] ?? '0', '1.4.1', '>=' ) ) {
+			return $json( 204, null );
+		}
+		return $json( 200, array( 'version' => '1.4.1', 'download_url' => 'https://yallapp.com.tr/dl/yalla-1.4.1.zip?sig=test', 'requires' => '6.0', 'requires_php' => '7.4', 'tested' => '6.8', 'changelog_html' => '<p>Theme activation.</p>' ) );
+	}
+	if ( false !== strpos( $url, 'yallapp.com.tr/api/v1/plugin/yalla-lms/offer' ) ) {
+		parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $q );
+		$key   = $q['license_key'] ?? '';
+		$owns  = array(
+			'YLMS-LMSO-0000-0000' => array( 'yalla_lms' ),
+			'YLMS-THMO-0000-0000' => array( 'yalla_theme' ),
+		);
+		$have  = $owns[ $key ] ?? array();
+		$pct   = '' !== $key ? 20 : 0; // A plan holder's discount (the owner sets it per plan on Yallapp).
+		$item  = function ( $product, $list ) use ( $have, $pct ) {
+			$owned = 'bundle' === $product ? 2 === count( $have ) : in_array( $product, $have, true );
+			$final = number_format( $list * ( 100 - $pct ) / 100, 2, '.', '' );
+			return array( 'product' => $product, 'owned' => $owned, 'included' => false, 'price' => array( 'amount' => number_format( $list, 2, '.', '' ), 'currency' => 'USD', 'billing' => 'year' ), 'discount' => $pct ? array( 'percent' => $pct ) : null, 'final' => array( 'amount' => $final, 'currency' => 'USD' ), 'buy_url' => 'https://yallapp.com.tr/buy/' . $product );
+		};
+		return $json( 200, array( 'currency' => 'USD', 'items' => array( $item( 'yalla_lms', 300 ), $item( 'yalla_theme', 300 ), $item( 'bundle', 400 ) ) ) );
+	}
+	if ( false !== strpos( $url, 'yallapp.com.tr/api/v1/licenses/deactivate' ) ) {
+		$log   = (array) get_option( 'yalla_test_deactivations', array() );
+		$log[] = array( $body['product'] ?? '', $body['site_url'] ?? '' );
+		update_option( 'yalla_test_deactivations', array_slice( $log, -20 ), false );
+		return $json( 204, null );
 	}
 	if ( false !== strpos( $url, 'yallapp.com.tr/api/v1/licenses/' ) ) {
 		$key = $body['license_key'] ?? '';
+		// Codes that own one product only (bought without a plan).
+		$only = array(
+			'YLMS-LMSO-0000-0000' => 'yalla_lms',
+			'YLMS-THMO-0000-0000' => 'yalla_theme',
+		);
+		if ( isset( $only[ $key ] ) ) {
+			if ( ( $body['product'] ?? 'yalla_lms' ) !== $only[ $key ] ) {
+				return $json( 403, array( 'code' => 'license_not_for_site', 'message' => 'This code does not own that product.' ) );
+			}
+			return $json( 200, array( 'status' => 'active', 'source' => 'purchase', 'products' => array( $only[ $key ] ), 'expires_at' => '2027-12-01T00:00:00Z' ) );
+		}
 		if ( 'YLMS-TEST-0000-0000' === $key ) {
 			return $json( 404, array( 'code' => 'license_not_found', 'message' => 'This code was not found.' ) );
 		}
 		if ( 'YLMS-DOWN-0000-0000' === $key ) {
 			return new WP_Error( 'http_request_failed', 'timeout' );
 		}
-		return $json( 200, array( 'status' => 'YLMS-EXPD-0000-0000' === $key ? 'expired' : 'active', 'plan' => 'growth', 'features' => array( 'yalla_lms', 'push' ), 'expires_at' => '2027-11-30T00:00:00Z' ) );
+		return $json( 200, array( 'status' => 'YLMS-EXPD-0000-0000' === $key ? 'expired' : 'active', 'plan' => 'business', 'source' => 'plan', 'products' => array( 'yalla_lms', 'yalla_theme' ), 'features' => array( 'yalla_lms', 'push' ), 'expires_at' => '2027-11-30T00:00:00Z' ) );
 	}
 	if ( false !== strpos( $url, 'waabek.com/api/v1/instances' ) ) {
 		return $json(

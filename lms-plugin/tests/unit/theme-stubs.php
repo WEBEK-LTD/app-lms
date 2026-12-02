@@ -7,6 +7,23 @@
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals, Universal.Files.SeparateFunctionsFromOO -- test doubles of WordPress functions.
 
+if ( ! function_exists( 'yalla_test_theme_dir' ) ) {
+	/**
+	 * The Yalla theme next to the plugin: yalla-theme/ in development, lms-theme/ in the app-lms repository.
+	 *
+	 * @return string Directory with a trailing slash, or '' when the theme is not there.
+	 */
+	function yalla_test_theme_dir() {
+		foreach ( array( 'yalla-theme', 'lms-theme' ) as $d ) {
+			$dir = dirname( YALLA_LMS_DIR ) . '/' . $d . '/';
+			if ( is_readable( $dir . 'functions.php' ) ) {
+				return $dir;
+			}
+		}
+		return '';
+	}
+}
+
 if ( ! function_exists( 'add_action' ) ) {
 	function add_action() {}
 }

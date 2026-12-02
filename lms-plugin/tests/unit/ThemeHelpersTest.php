@@ -15,8 +15,9 @@ final class ThemeHelpersTest extends TestCase {
 	public static $mods = array();
 
 	public static function setUpBeforeClass(): void {
-		$dir = dirname( YALLA_LMS_DIR ) . '/yalla-theme/';
-		if ( ! is_readable( $dir . 'inc/helpers.php' ) ) {
+		require_once __DIR__ . '/theme-stubs.php';
+		$dir = yalla_test_theme_dir();
+		if ( '' === $dir || ! is_readable( $dir . 'inc/helpers.php' ) ) {
 			return;
 		}
 		if ( ! defined( 'YALLA_THEME_DIR' ) ) {

@@ -1,5 +1,18 @@
 # Yalla LMS changelog
 
+## 1.4.2
+
+- A 404 page without Yallapp's own error code (a proxy or CDN page, a wrong address) no longer counts as "unknown code": it is treated like Yallapp being away, so an active licence stays active. A 404 naming `license_not_found` still closes the site.
+
+## 1.4.1
+
+- **Selling Yalla LMS and the Yalla theme from Yallapp.** Two products, one code: Yallapp tells which products a code owns (`yalla_lms`, `yalla_theme`; the bundle owns both), and how the site has it (included in the Business plan, an add-on, or bought on its own).
+- **A "Get it from Yallapp" card** on the activation screen and in Settings › License: Yalla LMS, the Yalla theme, or both together, each with the yearly price, the discount the owner's Yallapp plan gives and the price to pay, and a button to buy on Yallapp. Prices and discounts come from Yallapp as they are; nothing is calculated in the plugin, and a buy link is only shown when it leads to Yallapp itself.
+- A code that doesn't include Yalla LMS says so and shows the card with that code's discount.
+- Codes are taken as Yallapp makes them: an app licence key (`YALL-…`) is no longer turned into a Yalla LMS code.
+- **One code, one website.** A copy of the site on another address closes at once and is never moved over by itself; Yallapp's "active on another website" or "not for this site" answer closes the site too. Deactivating Yalla LMS releases the site on Yallapp (kept while the Yalla theme uses the same code); activating it again binds the site again.
+- The development switch (`YALLA_LMS_DEV_LICENSE`) works only on a local address (localhost, 127.0.0.1, *.test, *.local).
+
 ## 1.4.0
 
 - **Email campaigns** (Yalla Admin › People › Email Campaigns). Promotional emails made in Yalla's own editor or written as HTML code:

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla LMS 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yalla-lms\n"
-"POT-Creation-Date: 2026-12-02T00:23:29+00:00\n"
+"POT-Creation-Date: 2026-12-02T06:51:38+00:00\n"
 "PO-Revision-Date: 2026-12-01 05:48+0000\n"
 "Last-Translator: Yallapp\n"
 "Language-Team: Turkish\n"
@@ -19,7 +19,9 @@ msgstr ""
 #. Plugin Name of the plugin
 #: yalla-lms.php includes/integrations/compat/class-elementor.php:24
 #: includes/integrations/compat/class-mycred.php:25
+#: includes/license/class-offer.php:148
 #: includes/protection/class-vault.php:238
+#: includes/settings/schema-strings.php:27
 msgid "Yalla LMS"
 msgstr "Yalla LMS"
 
@@ -517,11 +519,11 @@ msgstr "Siteye ulaşılamadı."
 msgid "Could not create the course."
 msgstr "Kurs oluşturulamadı."
 
-#: includes/admin/class-yalla-admin.php:154 templates/admin/settings.php:446
+#: includes/admin/class-yalla-admin.php:154 templates/admin/settings.php:458
 msgid "Default sound"
 msgstr "Varsayılan ses"
 
-#: includes/admin/class-yalla-admin.php:155 templates/admin/settings.php:446
+#: includes/admin/class-yalla-admin.php:155 templates/admin/settings.php:458
 msgid "No sound"
 msgstr "Ses yok"
 
@@ -579,7 +581,7 @@ msgid "Choose at least one thing to fill in."
 msgstr "Doldurulacak en az bir şey seçin."
 
 #: includes/admin/class-yalla-admin.php:217
-#: includes/admin/class-yalla-admin.php:411
+#: includes/admin/class-yalla-admin.php:416
 msgid "Yalla LMS is active on this site."
 msgstr "Yalla LMS bu sitede etkin."
 
@@ -704,7 +706,7 @@ msgid "Mobile App"
 msgstr "Mobil Uygulama"
 
 #: includes/admin/class-yalla-admin.php:298 templates/admin/demo.php:22
-#: templates/admin/seo.php:37 templates/admin/settings.php:176
+#: templates/admin/seo.php:37 templates/admin/settings.php:178
 #: templates/dashboard/page.php:71 templates/dashboard/page.php:110
 #: templates/dashboard/settings.php:53 assets/js/exam-builder.js:538
 msgid "Settings"
@@ -724,7 +726,7 @@ msgstr "E-posta Kampanyaları"
 msgid "Team & Permissions"
 msgstr "Ekip ve İzinler"
 
-#: includes/admin/class-yalla-admin.php:419
+#: includes/admin/class-yalla-admin.php:424
 msgid ""
 "The code was released. You can activate it on another site from your Yallapp"
 " dashboard."
@@ -732,25 +734,25 @@ msgstr ""
 "Kod serbest bırakıldı. Yallapp panelinizden başka bir sitede "
 "etkinleştirebilirsiniz."
 
-#: includes/admin/class-yalla-admin.php:427
+#: includes/admin/class-yalla-admin.php:433
 msgid "Checked with Yallapp just now."
 msgstr "Yallapp ile az önce kontrol edildi."
 
-#: includes/admin/class-yalla-admin.php:452
+#: includes/admin/class-yalla-admin.php:458
 msgid "Links now use post names, for example /courses/your-course/."
 msgstr ""
 "Bağlantılar artık yazı adlarını kullanıyor; örneğin /courses/your-course/."
 
 #. translators: %d: number of WhatsApp numbers
-#: includes/admin/class-yalla-admin.php:468
+#: includes/admin/class-yalla-admin.php:474
 #, php-format
 msgid "%d WhatsApp number loaded from Waabek."
 msgid_plural "%d WhatsApp numbers loaded from Waabek."
 msgstr[0] "Waabek’ten %d WhatsApp numarası yüklendi."
 msgstr[1] "Waabek’ten %d WhatsApp numarası yüklendi."
 
-#: includes/admin/class-yalla-admin.php:479
-#: includes/admin/class-yalla-admin.php:495
+#: includes/admin/class-yalla-admin.php:485
+#: includes/admin/class-yalla-admin.php:501
 msgid ""
 "Your Yallapp plan has ended, so settings are read-only. Renew it from your "
 "Yallapp dashboard."
@@ -758,67 +760,67 @@ msgstr ""
 "Yallapp planınızın süresi doldu, bu nedenle ayarlar salt okunur. Planınızı "
 "Yallapp panelinizden yenileyin."
 
-#: includes/admin/class-yalla-admin.php:483
+#: includes/admin/class-yalla-admin.php:489
 msgid "Settings saved."
 msgstr "Ayarlar kaydedildi."
 
-#: includes/admin/class-yalla-admin.php:498
+#: includes/admin/class-yalla-admin.php:504
 msgid "This tab is back to its default settings."
 msgstr "Bu sekme varsayılan ayarlarına döndü."
 
-#: includes/admin/class-yalla-admin.php:510
+#: includes/admin/class-yalla-admin.php:516
 msgid "That device was signed out."
 msgstr "O cihazda oturum kapatıldı."
 
-#: includes/admin/class-yalla-admin.php:510
+#: includes/admin/class-yalla-admin.php:516
 msgid "That device was already signed out."
 msgstr "O cihazda oturum zaten kapalıydı."
 
-#: includes/admin/class-yalla-admin.php:519
-#: includes/admin/class-yalla-admin.php:606
+#: includes/admin/class-yalla-admin.php:525
+#: includes/admin/class-yalla-admin.php:612
 #: includes/payments/class-memberships.php:849
 #: includes/seo/class-seo-admin.php:99
 msgid "You do not have permission to do this."
 msgstr "Bunu yapma izniniz yok."
 
-#: includes/admin/class-yalla-admin.php:524
+#: includes/admin/class-yalla-admin.php:530
 msgid "The student was signed out on every device."
 msgstr "Öğrencinin tüm cihazlardaki oturumu kapatıldı."
 
-#: includes/admin/class-yalla-admin.php:534
+#: includes/admin/class-yalla-admin.php:540
 msgid "You can’t grade this submission."
 msgstr "Bu teslimi notlandıramazsınız."
 
-#: includes/admin/class-yalla-admin.php:537
+#: includes/admin/class-yalla-admin.php:543
 msgid "Graded: passed. The student was emailed."
 msgstr "Notlandırıldı: geçti. Öğrenciye e-posta gönderildi."
 
-#: includes/admin/class-yalla-admin.php:537
+#: includes/admin/class-yalla-admin.php:543
 msgid "Graded: not passed yet. The student was emailed."
 msgstr "Notlandırıldı: henüz geçmedi. Öğrenciye e-posta gönderildi."
 
-#: includes/admin/class-yalla-admin.php:545
+#: includes/admin/class-yalla-admin.php:551
 #: includes/courses/class-lesson-comments.php:302
 msgid "You can’t do this for that course."
 msgstr "Bunu o kurs için yapamazsınız."
 
-#: includes/admin/class-yalla-admin.php:554
+#: includes/admin/class-yalla-admin.php:560
 msgid "Answer posted. The student was emailed."
 msgstr "Cevap yayımlandı. Öğrenciye e-posta gönderildi."
 
-#: includes/admin/class-yalla-admin.php:571
+#: includes/admin/class-yalla-admin.php:577
 msgid "Review updated."
 msgstr "Değerlendirme güncellendi."
 
-#: includes/admin/class-yalla-admin.php:581
+#: includes/admin/class-yalla-admin.php:587
 msgid "Published and emailed to the students."
 msgstr "Yayımlandı ve öğrencilere e-postayla gönderildi."
 
-#: includes/admin/class-yalla-admin.php:581
+#: includes/admin/class-yalla-admin.php:587
 msgid "Published."
 msgstr "Yayımlandı."
 
-#: includes/admin/class-yalla-admin.php:593
+#: includes/admin/class-yalla-admin.php:599
 msgid "Announcement deleted."
 msgstr "Duyuru silindi."
 
@@ -2047,7 +2049,7 @@ msgstr ""
 "%4$s"
 
 #. translators: %s: average rating
-#: includes/core/class-installer.php:323
+#: includes/core/class-installer.php:327
 #: includes/courses/class-learning.php:460
 #: includes/courses/class-lesson-comments.php:236
 #: includes/courses/class-profiles.php:428
@@ -2320,7 +2322,7 @@ msgstr "%1$s · her biri en fazla %2$d MB · en fazla %3$d dosya"
 #: includes/courses/class-learning.php:455
 #: includes/marketing/class-campaigns.php:1100
 #: includes/seo/class-metabox.php:294 templates/admin/seo.php:81
-#: templates/admin/seo.php:619 templates/admin/settings.php:455
+#: templates/admin/seo.php:619 templates/admin/settings.php:467
 #: templates/dashboard/wishlist.php:37 assets/js/cert-builder.js:94
 #: assets/js/course-builder.js:238 assets/js/course-builder.js:239
 #: assets/js/course-builder.js:246 assets/js/course-builder.js:410
@@ -4083,7 +4085,7 @@ msgstr "Bu soru dosya kabul etmiyor."
 msgid "Use one of these file types: %s."
 msgstr "Şu dosya türlerinden birini kullanın: %s."
 
-#: includes/exams/class-exams.php:618 templates/admin/settings.php:434
+#: includes/exams/class-exams.php:618 templates/admin/settings.php:446
 msgid "Uncategorised"
 msgstr "Kategorisiz"
 
@@ -4861,34 +4863,54 @@ msgstr "Bir sertifika kazandı"
 msgid "Log template"
 msgstr "Kayıt şablonu"
 
-#: includes/license/class-license-client.php:171
+#: includes/license/class-license-client.php:239
 msgid "Enter the code exactly as it appears in Yallapp: YLMS-XXXX-XXXX-XXXX."
 msgstr "Kodu Yallapp’te göründüğü gibi girin: YLMS-XXXX-XXXX-XXXX."
 
-#: includes/license/class-license-client.php:237
+#: includes/license/class-license-client.php:246
+#: includes/license/class-license-client.php:264
+#: includes/license/class-license-client.php:448
+msgid "Yallapp is not answering right now. Try again in a few minutes."
+msgstr "Yallapp şu anda yanıt vermiyor. Birkaç dakika sonra tekrar deneyin."
+
+#: includes/license/class-license-client.php:339
+msgid ""
+"This code was already released 3 times in the last 30 days, so Yallapp can’t"
+" release it again yet. It stays active on this site. After the wait, release"
+" it from your Yallapp dashboard."
+msgstr ""
+"Bu kod son 30 günde 3 kez serbest bırakıldı, bu yüzden Yallapp şimdilik "
+"yeniden serbest bırakamaz. Bu sitede etkin kalır. Bekleme süresinden sonra "
+"Yallapp panelinizden serbest bırakın."
+
+#: includes/license/class-license-client.php:341
+msgid ""
+"Yallapp could not release the code right now, so it stays active on this "
+"site. Try again in a few minutes."
+msgstr ""
+"Yallapp kodu şu anda serbest bırakamadı, bu yüzden bu sitede etkin kalır. "
+"Birkaç dakika sonra tekrar deneyin."
+
+#: includes/license/class-license-client.php:365
 msgid ""
 "The connection link expired. Try “Connect with my Yallapp account” again."
 msgstr ""
 "Bağlantı linkinin süresi doldu. “Yallapp hesabımla bağlan” seçeneğini tekrar"
 " deneyin."
 
-#: includes/license/class-license-client.php:251
+#: includes/license/class-license-client.php:379
 msgid "Yallapp did not return a code."
 msgstr "Yallapp bir kod döndürmedi."
 
-#: includes/license/class-license-client.php:298
+#: includes/license/class-license-client.php:440
 msgid "Could not reach yallapp.com.tr. Try again in a few minutes."
 msgstr "yallapp.com.tr’ye ulaşılamadı. Birkaç dakika sonra tekrar deneyin."
 
-#: includes/license/class-license-client.php:306
-msgid "Yallapp is not answering right now. Try again in a few minutes."
-msgstr "Yallapp şu anda yanıt vermiyor. Birkaç dakika sonra tekrar deneyin."
-
-#: includes/license/class-license-client.php:315
+#: includes/license/class-license-client.php:457
 msgid "This code was not found. Copy it again from your Yallapp dashboard."
 msgstr "Bu kod bulunamadı. Yallapp panelinizden yeniden kopyalayın."
 
-#: includes/license/class-license-client.php:316
+#: includes/license/class-license-client.php:458
 msgid ""
 "This code is active on another website. Deactivate it there, or move it from"
 " your Yallapp dashboard."
@@ -4896,19 +4918,87 @@ msgstr ""
 "Bu kod başka bir web sitesinde etkin. Orada devre dışı bırakın veya Yallapp "
 "panelinizden taşıyın."
 
-#: includes/license/class-license-client.php:317
+#: includes/license/class-license-client.php:459
 msgid ""
-"Your Yallapp plan does not include Yalla LMS yet. Add it from your Yallapp "
-"dashboard."
+"This code is not valid for Yalla LMS on this site. Check it in your Yallapp "
+"dashboard, or get Yalla LMS below."
 msgstr ""
-"Yallapp planınız henüz Yalla LMS’i içermiyor. Yallapp panelinizden ekleyin."
+"Bu kod bu sitede Yalla LMS için geçerli değil. Yallapp panelinizden kontrol "
+"edin ya da Yalla LMS'i aşağıdan alın."
 
-#: includes/license/class-license-client.php:318
+#: includes/license/class-license-client.php:460
 msgid ""
 "Yallapp could not activate this code. Try again, or contact Yallapp support."
 msgstr ""
 "Yallapp bu kodu etkinleştiremedi. Tekrar deneyin veya Yallapp desteğiyle "
 "iletişime geçin."
+
+#: includes/license/class-offer.php:147
+msgid "Yalla LMS and the Yalla theme"
+msgstr "Yalla LMS ve Yalla teması"
+
+#: includes/license/class-offer.php:147
+msgid ""
+"The full academy: courses, exams, protection and payments, with the theme "
+"made for them."
+msgstr ""
+"Eksiksiz akademi: kurslar, sınavlar, koruma ve ödemeler, onlar için yapılmış"
+" temayla."
+
+#: includes/license/class-offer.php:148
+msgid ""
+"Courses, exams, content protection, sign-in and payments, on any theme."
+msgstr "Kurslar, sınavlar, içerik koruma, giriş ve ödemeler, her temada."
+
+#: includes/license/class-offer.php:149
+msgid "Yalla theme"
+msgstr "Yalla teması"
+
+#: includes/license/class-offer.php:149
+msgid "The Noir and Academy looks with the ready-made academy templates."
+msgstr "Noir ve Academy görünümleri, hazır akademi şablonlarıyla."
+
+#: includes/license/class-offer.php:165
+msgid "a year"
+msgstr "yıllık"
+
+#: includes/license/class-offer.php:166
+msgid "a month"
+msgstr "aylık"
+
+#: includes/license/class-offer.php:167
+msgid "once"
+msgstr "tek sefer"
+
+#: includes/license/class-offer.php:170
+msgid "Get it from Yallapp"
+msgstr "Yallapp'tan alın"
+
+#: includes/license/class-offer.php:170
+msgid "Prices come from Yallapp, with the discount your Yallapp plan gives."
+msgstr "Fiyatlar Yallapp'tan gelir, Yallapp planınızın verdiği indirimle."
+
+#: includes/license/class-offer.php:177
+msgid "Best value"
+msgstr "En avantajlı"
+
+#: includes/license/class-offer.php:181
+msgid "Included in your plan"
+msgstr "Planınıza dahil"
+
+#: includes/license/class-offer.php:183
+msgid "You have it"
+msgstr "Sizde var"
+
+#. translators: %s: percent, e.g. 20
+#: includes/license/class-offer.php:192
+#, php-format
+msgid "%s%% off with your Yallapp plan"
+msgstr "Yallapp planınızla %%%s indirim"
+
+#: includes/license/class-offer.php:195
+msgid "Buy on Yallapp"
+msgstr "Yallapp'ta satın al"
 
 #: includes/live/class-google-meet.php:94
 msgid ""
@@ -5463,13 +5553,13 @@ msgid "Footer note"
 msgstr "Alt bilgi notu"
 
 #: includes/marketing/class-campaigns.php:1098
-#: templates/admin/settings.php:428 templates/exam/page.php:150
+#: templates/admin/settings.php:440 templates/exam/page.php:150
 #: assets/js/exam-builder.js:323
 msgid "Move up"
 msgstr "Yukarı taşı"
 
 #: includes/marketing/class-campaigns.php:1099
-#: templates/admin/settings.php:428 templates/exam/page.php:151
+#: templates/admin/settings.php:440 templates/exam/page.php:151
 #: assets/js/exam-builder.js:324
 msgid "Move down"
 msgstr "Aşağı taşı"
@@ -5577,7 +5667,7 @@ msgstr "Telefonda tam genişlik"
 
 #: includes/marketing/class-campaigns.php:1125
 #: includes/seo/class-metabox.php:95 includes/seo/class-metabox.php:293
-#: templates/admin/seo.php:81 templates/admin/settings.php:455
+#: templates/admin/seo.php:81 templates/admin/settings.php:467
 msgid "Choose image"
 msgstr "Görsel seç"
 
@@ -6183,7 +6273,7 @@ msgstr "Ayrıntılar"
 msgid "courses"
 msgstr "kurs"
 
-#: includes/marketing/class-templates.php:463 templates/admin/settings.php:282
+#: includes/marketing/class-templates.php:463 templates/admin/settings.php:284
 msgid "saved"
 msgstr "kaydedildi"
 
@@ -7459,7 +7549,7 @@ msgid "This file couldn’t be opened. Reload the page and try again."
 msgstr "Bu dosya açılamadı. Sayfayı yeniden yükleyip tekrar deneyin."
 
 #: includes/protection/class-protection.php:219
-#: templates/admin/settings.php:447
+#: templates/admin/settings.php:459
 msgid "Play"
 msgstr "Oynat"
 
@@ -8462,10 +8552,6 @@ msgid ""
 msgstr ""
 "Son lisans kontrolünde Yallapp’ten okundu. Planınızda olmayan özellikleri "
 "eklemek için Yallapp panelinizden planınızı yükseltin."
-
-#: includes/settings/schema-strings.php:27
-msgid "Yalla LMS and Yalla Theme"
-msgstr "Yalla LMS ve Yalla Teması"
 
 #: includes/settings/schema-strings.php:28
 msgid "Automatic updates"
@@ -13324,11 +13410,11 @@ msgstr "Bu site için Yalla LMS’i etkinleştirin."
 
 #: templates/admin/activation.php:24
 msgid ""
-"Yalla LMS is included with your Yallapp plan. Copy the activation code from "
-"your Yallapp dashboard and paste it here."
+"Yalla LMS comes with the Yallapp Business plan, or on its own. Copy the "
+"activation code from your Yallapp dashboard and paste it here."
 msgstr ""
-"Yalla LMS, Yallapp planınıza dahildir. Etkinleştirme kodunu Yallapp "
-"panelinizden kopyalayıp buraya yapıştırın."
+"Yalla LMS, Yallapp Business planıyla ya da tek başına gelir. Etkinleştirme "
+"kodunu Yallapp panelinizden kopyalayıp buraya yapıştırın."
 
 #: templates/admin/activation.php:26
 msgid "Plugin installed"
@@ -13365,14 +13451,10 @@ msgid "Activate"
 msgstr "Etkinleştir"
 
 #: templates/admin/activation.php:47
-msgid ""
-"Find the code in your Yallapp dashboard under License. Your app’s licence "
-"key works too."
-msgstr ""
-"Kodu Yallapp panelinizde Lisans bölümünde bulabilirsiniz. Uygulamanızın "
-"lisans anahtarı da çalışır."
+msgid "Find the code in your Yallapp dashboard under License."
+msgstr "Kodu Yallapp panelinizde Lisans altında bulabilirsiniz."
 
-#: templates/admin/activation.php:56 templates/admin/settings.php:345
+#: templates/admin/activation.php:56 templates/admin/settings.php:347
 msgid "Connect with my Yallapp account"
 msgstr "Yallapp hesabımla bağlan"
 
@@ -14307,12 +14389,12 @@ msgid "What’s included"
 msgstr "Neler dahil"
 
 #: templates/admin/dashboard.php:80 templates/admin/demo.php:30
-#: templates/admin/demo.php:76 templates/admin/settings.php:205
+#: templates/admin/demo.php:76 templates/admin/settings.php:207
 msgid "Import demo content"
 msgstr "Demo içeriği içe aktar"
 
 #: templates/admin/dashboard.php:84 templates/admin/demo.php:83
-#: templates/admin/settings.php:205
+#: templates/admin/settings.php:207
 msgid "Demo content is on this site"
 msgstr "Bu sitede demo içerik var"
 
@@ -14514,7 +14596,7 @@ msgid "And %d more. Fix these first; the list updates as you go."
 msgstr ""
 "Ve %d sayfa daha. Önce bunları düzeltin; liste siz ilerledikçe güncellenir."
 
-#: templates/admin/demo.php:22 templates/admin/settings.php:203
+#: templates/admin/demo.php:22 templates/admin/settings.php:205
 msgid "Demo content"
 msgstr "Demo içerik"
 
@@ -15572,7 +15654,7 @@ msgid "Keep as a draft (hidden from students)"
 msgstr "Taslak olarak tut (öğrencilerden gizli)"
 
 #: templates/admin/live.php:216 templates/admin/seo.php:92
-#: templates/admin/settings.php:467
+#: templates/admin/settings.php:479
 msgid "Save changes"
 msgstr "Değişiklikleri kaydet"
 
@@ -16450,7 +16532,7 @@ msgstr ""
 "Aynı odak anahtar kelimeye sahip iki sayfa arama sonuçlarında birbiriyle "
 "rekabet eder. Bunlardan birine başka bir ifade verin."
 
-#: templates/admin/seo.php:362 templates/admin/settings.php:447
+#: templates/admin/seo.php:362 templates/admin/settings.php:459
 #: assets/js/course-builder.js:862 assets/js/exam-builder.js:304
 msgid "None"
 msgstr "Yok"
@@ -17310,7 +17392,7 @@ msgstr "Listeyi yeniden yüklemeyi deneyin"
 msgid "Active — can’t reach Yallapp, retrying"
 msgstr "Etkin — Yallapp’e ulaşılamıyor, yeniden deneniyor"
 
-#: templates/admin/settings.php:87 templates/admin/settings.php:357
+#: templates/admin/settings.php:87 templates/admin/settings.php:359
 msgid "Plan ended"
 msgstr "Planın süresi doldu"
 
@@ -17322,26 +17404,30 @@ msgstr "Hesap duraklatıldı"
 msgid "Add-on"
 msgstr "Eklenti"
 
-#: templates/admin/settings.php:95
+#: templates/admin/settings.php:95 templates/admin/settings.php:359
+msgid "Bought on Yallapp"
+msgstr "Yallapp'tan satın alındı"
+
+#: templates/admin/settings.php:97
 msgid "Included in plan"
 msgstr "Plana dahil"
 
 #. translators: 1: state 2: plan 3: host 4: time ago
-#: templates/admin/settings.php:99
+#: templates/admin/settings.php:101
 #, php-format
 msgid "%1$s · %2$s%3$s · checked %4$s ago"
 msgstr "%1$s · %2$s%3$s · %4$s önce kontrol edildi"
 
 #. translators: 1: state 2: plan 3: host 4: time ago
-#: templates/admin/settings.php:99
+#: templates/admin/settings.php:101
 msgid "Check now"
 msgstr "Şimdi kontrol et"
 
-#: templates/admin/settings.php:101
+#: templates/admin/settings.php:103
 msgid "Deactivate"
 msgstr "Devre dışı bırak"
 
-#: templates/admin/settings.php:104
+#: templates/admin/settings.php:106
 msgid ""
 "Not connected. Paste your Waabek API key above, save, then send a test code."
 msgstr ""
@@ -17349,13 +17435,13 @@ msgstr ""
 "test kodu gönderin."
 
 #. translators: %d codes
-#: templates/admin/settings.php:108
+#: templates/admin/settings.php:110
 #, php-format
 msgid "Key saved. %d codes sent in the last 24 hours."
 msgstr "Anahtar kaydedildi. Son 24 saatte %d kod gönderildi."
 
 #. translators: %d failures
-#: templates/admin/settings.php:112
+#: templates/admin/settings.php:114
 #, php-format
 msgid ""
 "%d failures in the last 24 hours, each with the provider’s answer and a "
@@ -17365,7 +17451,7 @@ msgstr ""
 "açıklamayla. Kodlar ve anahtarlar asla kaydedilmez."
 
 #. translators: %s: theme version
-#: templates/admin/settings.php:117
+#: templates/admin/settings.php:119
 #, php-format
 msgid ""
 "The Yalla theme %s is active. The options below are the same as in "
@@ -17377,7 +17463,7 @@ msgstr ""
 "görünür."
 
 #. translators: %s: name of the active theme
-#: templates/admin/settings.php:120
+#: templates/admin/settings.php:122
 #, php-format
 msgid ""
 "The Yalla theme is not active (the site uses %s), so the options below do "
@@ -17390,7 +17476,7 @@ msgstr ""
 "etkinleştirdiğiniz anda uygulanırlar. Yalla LMS her temayla çalışır; bu "
 "durumda kurs sayfaları o temanın üst ve alt bilgisini kullanır."
 
-#: templates/admin/settings.php:123
+#: templates/admin/settings.php:125
 msgid ""
 "Offers are set on each product (Products › Edit › Product data › Better "
 "together) while the Yalla theme and WooCommerce are active."
@@ -17398,7 +17484,7 @@ msgstr ""
 "Teklifler, Yalla teması ve WooCommerce etkinken her ürüne ayrı ayrı eklenir "
 "(Ürünler › Düzenle › Ürün verileri › Birlikte al)."
 
-#: templates/admin/settings.php:130
+#: templates/admin/settings.php:132
 msgid ""
 "No offers yet. Add one on a product: Products › Edit › Product data › Better"
 " together. A course’s offer goes on the product that sells it."
@@ -17407,7 +17493,7 @@ msgstr ""
 "Birlikte al. Bir kursun teklifi, o kursu satan ürüne eklenir."
 
 #. translators: 1: number of products, 2: their names
-#: templates/admin/settings.php:133
+#: templates/admin/settings.php:135
 #, php-format
 msgid ""
 "%1$d product has an offer: %2$s. Change offers on each product: Products › "
@@ -17423,17 +17509,17 @@ msgstr[1] ""
 "Düzenle › Ürün verileri › Birlikte al."
 
 #. translators: %s: page address
-#: templates/admin/settings.php:137
+#: templates/admin/settings.php:139
 #, php-format
 msgid "Give this address to Google Play and Apple: %s"
 msgstr "Bu adresi Google Play ve Apple’a verin: %s"
 
 #. translators: %s: page address
-#: templates/admin/settings.php:137
+#: templates/admin/settings.php:139
 msgid "The page is off. Turn on Public Delete-account Page and save."
 msgstr "Sayfa kapalı. Herkese Açık Hesap Silme Sayfası’nı açın ve kaydedin."
 
-#: templates/admin/settings.php:141
+#: templates/admin/settings.php:143
 msgid ""
 "Yallapp plugin found, but it can’t read Yalla LMS: “Allow Yallapp to "
 "Connect” is off."
@@ -17441,13 +17527,13 @@ msgstr ""
 "Yallapp eklentisi bulundu ancak Yalla LMS’i okuyamıyor: “Yallapp’in "
 "Bağlanmasına İzin Ver” kapalı."
 
-#: templates/admin/settings.php:143
+#: templates/admin/settings.php:145
 msgid ""
 "Yallapp plugin found. The Yalla LMS integration API 1.0 is available to it."
 msgstr ""
 "Yallapp eklentisi bulundu. Yalla LMS entegrasyon API 1.0 bu eklentiye açık."
 
-#: templates/admin/settings.php:143
+#: templates/admin/settings.php:145
 msgid ""
 "The Yallapp plugin is not installed on this site yet. Install it from your "
 "Yallapp dashboard to build your apps."
@@ -17455,27 +17541,27 @@ msgstr ""
 "Yallapp eklentisi bu sitede henüz kurulu değil. Uygulamalarınızı oluşturmak "
 "için Yallapp panelinizden kurun."
 
-#: templates/admin/settings.php:178
+#: templates/admin/settings.php:180
 msgid "Settings tabs"
 msgstr "Ayar sekmeleri"
 
-#: templates/admin/settings.php:200
+#: templates/admin/settings.php:202
 msgid "Also found on other tabs"
 msgstr "Diğer sekmelerde de bulundu"
 
-#: templates/admin/settings.php:201
+#: templates/admin/settings.php:203
 msgid "No settings match"
 msgstr "Eşleşen ayar yok"
 
-#: templates/admin/settings.php:201
+#: templates/admin/settings.php:203
 msgid "Try another word, like “watermark” or “WhatsApp”."
 msgstr "“filigran” veya “WhatsApp” gibi başka bir kelime deneyin."
 
-#: templates/admin/settings.php:204
+#: templates/admin/settings.php:206
 msgid "Demo content import remove sample courses"
 msgstr "demo içerik içe aktar kaldır örnek kurslar"
 
-#: templates/admin/settings.php:205
+#: templates/admin/settings.php:207
 msgid ""
 "Sample courses, exams, instructors and pages to try the site with. Remove "
 "them in one click before you go live."
@@ -17483,15 +17569,15 @@ msgstr ""
 "Siteyi denemek için örnek kurslar, sınavlar, eğitmenler ve sayfalar. Yayına "
 "almadan önce tek tıkla kaldırın."
 
-#: templates/admin/settings.php:206
+#: templates/admin/settings.php:208
 msgid "Review or remove"
 msgstr "İncele veya kaldır"
 
-#: templates/admin/settings.php:206
+#: templates/admin/settings.php:208
 msgid "Import or review"
 msgstr "İçe aktar veya incele"
 
-#: templates/admin/settings.php:223
+#: templates/admin/settings.php:225
 msgid ""
 "Needs the Yallapp app update that receives these. Until then nothing is sent"
 " to phones."
@@ -17499,23 +17585,23 @@ msgstr ""
 "Bunları alan Yallapp uygulama güncellemesini gerektirir. O zamana kadar "
 "telefonlara hiçbir şey gönderilmez."
 
-#: templates/admin/settings.php:266
+#: templates/admin/settings.php:268
 msgid "— Not set —"
 msgstr "— Ayarlanmadı —"
 
-#: templates/admin/settings.php:282
+#: templates/admin/settings.php:284
 msgid "Paste the whole file, including the BEGIN and END lines"
 msgstr "BEGIN ve END satırları dahil dosyanın tamamını yapıştırın"
 
-#: templates/admin/settings.php:285 templates/admin/settings.php:300
+#: templates/admin/settings.php:287 templates/admin/settings.php:302
 msgid "Paste key"
 msgstr "Anahtarı yapıştırın"
 
-#: templates/admin/settings.php:294
+#: templates/admin/settings.php:296
 msgid "A colour like #3DDC97"
 msgstr "#3DDC97 gibi bir renk"
 
-#: templates/admin/settings.php:326
+#: templates/admin/settings.php:328
 msgid ""
 "Release the code from this site? Yalla LMS stops working here until it is "
 "activated again."
@@ -17523,11 +17609,11 @@ msgstr ""
 "Kod bu siteden serbest bırakılsın mı? Yalla LMS yeniden etkinleştirilene "
 "kadar burada çalışmaz."
 
-#: templates/admin/settings.php:330
+#: templates/admin/settings.php:332
 msgid "Send test code"
 msgstr "Test kodu gönder"
 
-#: templates/admin/settings.php:341
+#: templates/admin/settings.php:343
 msgid ""
 "One-click connect arrives with a Yallapp update. For now, paste your "
 "activation code above."
@@ -17535,23 +17621,23 @@ msgstr ""
 "Tek tıkla bağlanma bir Yallapp güncellemesiyle gelecek. Şimdilik "
 "etkinleştirme kodunuzu yukarıya yapıştırın."
 
-#: templates/admin/settings.php:357
+#: templates/admin/settings.php:359
 msgid "Bought as an add-on"
 msgstr "Eklenti olarak satın alındı"
 
-#: templates/admin/settings.php:357
+#: templates/admin/settings.php:359
 msgid "Included in your Yallapp plan"
 msgstr "Yallapp planınıza dahil"
 
-#: templates/admin/settings.php:365
+#: templates/admin/settings.php:372
 msgid "Included"
 msgstr "Dahil"
 
-#: templates/admin/settings.php:365
+#: templates/admin/settings.php:372
 msgid "Not included"
 msgstr "Dahil değil"
 
-#: templates/admin/settings.php:369
+#: templates/admin/settings.php:376
 msgid ""
 "To add what isn’t included, upgrade your plan in your Yallapp dashboard, "
 "then press “Check now” above."
@@ -17559,37 +17645,37 @@ msgstr ""
 "Dahil olmayanları eklemek için Yallapp panelinizden planınızı yükseltin, "
 "ardından yukarıdaki “Şimdi kontrol et” düğmesine basın."
 
-#: templates/admin/settings.php:369
+#: templates/admin/settings.php:376
 msgid "Open the Yallapp dashboard"
 msgstr "Yallapp panelini aç"
 
-#: templates/admin/settings.php:388
+#: templates/admin/settings.php:400
 msgid "Remove row"
 msgstr "Satırı kaldır"
 
-#: templates/admin/settings.php:417
+#: templates/admin/settings.php:429
 msgid "Add row"
 msgstr "Satır ekle"
 
 #. translators: %s: name of a list row, e.g. a home page section
-#: templates/admin/settings.php:427
+#: templates/admin/settings.php:439
 #, php-format
 msgid "Show: %s"
 msgstr "Göster: %s"
 
-#: templates/admin/settings.php:447
+#: templates/admin/settings.php:459
 msgid "Upload or choose"
 msgstr "Yükle veya seç"
 
-#: templates/admin/settings.php:447 assets/js/cert-builder.js:79
+#: templates/admin/settings.php:459 assets/js/cert-builder.js:79
 msgid "Default"
 msgstr "Varsayılan"
 
-#: templates/admin/settings.php:463
+#: templates/admin/settings.php:475
 msgid "Changes apply to the whole site as soon as you save."
 msgstr "Değişiklikler kaydettiğiniz anda tüm siteye uygulanır."
 
-#: templates/admin/settings.php:467
+#: templates/admin/settings.php:479
 msgid ""
 "Put every option on this tab back to its default? Saved keys and codes are "
 "kept."
@@ -17597,7 +17683,7 @@ msgstr ""
 "Bu sekmedeki tüm seçenekler varsayılana döndürülsün mü? Kayıtlı anahtarlar "
 "ve kodlar korunur."
 
-#: templates/admin/settings.php:467
+#: templates/admin/settings.php:479
 msgid "Reset to defaults"
 msgstr "Varsayılanlara sıfırla"
 

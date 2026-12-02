@@ -24,7 +24,7 @@ function yalla_lms_schema_strings() {
 		__( '“Connect with my Yallapp account” fills the code for you after you approve this site in Yallapp. No code to copy or paste.', 'yalla-lms' ),
 		__( 'Included in Your Plan', 'yalla-lms' ),
 		__( 'Read from Yallapp at the last licence check. To add what your plan doesn’t include, upgrade it in your Yallapp dashboard.', 'yalla-lms' ),
-		__( 'Yalla LMS and Yalla Theme', 'yalla-lms' ),
+		__( 'Yalla LMS', 'yalla-lms' ),
 		__( 'Automatic updates', 'yalla-lms' ),
 		__( 'WhatsApp codes through Waabek', 'yalla-lms' ),
 		__( 'Protected video links', 'yalla-lms' ),

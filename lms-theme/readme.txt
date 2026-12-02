@@ -3,7 +3,7 @@ Contributors: yallalms
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.3.2
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,18 @@ Fonts (Schibsted Grotesk, IBM Plex Sans Arabic and the other choices) are loaded
 screenshot.png shows the theme's own front page with placeholder content.
 
 == Changelog ==
+
+= 1.4.1 =
+* A 404 page without Yallapp's own error code (a proxy or CDN page) no longer closes the site: it counts as Yallapp being away. A 404 naming an unknown code still does.
+
+= 1.4.0 =
+* Activation from Yallapp. The Yalla theme is for Yallapp customers: it comes with the Business plan, with Yalla LMS, or on its own, with the YLMS code from the Yallapp dashboard. With Yalla LMS active, the theme uses the same code by itself; otherwise the code goes in Appearance › Theme licence.
+* Until it is activated, or when Yallapp says the code is unknown, not for this site or without the theme, visitors see a "Coming soon" page and administrators see the site with a notice. A licence that ended keeps the site running; updates and the template gallery wait for the renewal.
+* Yallapp being unreachable never closes a site: timeouts, network or certificate errors, server errors and empty answers keep the last known state for as long as it takes, and a code entered during an outage keeps the site open until Yallapp confirms it.
+* Updates come from Yallapp (Dashboard › Updates), for an activated theme.
+* A "Get it from Yallapp" card with the yearly prices of the theme, Yalla LMS and both together, the discount the Yallapp plan gives, and a button to buy on Yallapp. Prices come from Yallapp as they are.
+* Switching to another theme releases the site on Yallapp (kept while Yalla LMS uses the same code); switching back binds it again.
+* One code, one website: a copy of the site on another address closes at once and never takes the code over.
 
 = 1.3.2 =
 * Yalla Academy leaves the meta tags and structured data to Yalla SEO (Yalla LMS 1.3.7) and its SEO panel's values are read there.

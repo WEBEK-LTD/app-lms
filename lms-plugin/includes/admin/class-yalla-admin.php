@@ -408,6 +408,11 @@ final class Yalla_Admin {
 		$this->guard( 'yalla_activate' );
 		$code   = isset( $_POST['code'] ) ? sanitize_text_field( wp_unslash( $_POST['code'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification -- guard() checked it.
 		$result = $this->license->activate( $code );
+		// A real code that doesn't own Yalla LMS: show what it can buy, with this code's plan discount.
+		if ( is_wp_error( $result ) && 'license_not_for_site' === $result->get_error_code() ) {
+			set_transient( 'yalla_lms_offer_key_' . get_current_user_id(), \YallaLMS\License\License_Client::normalize_key( $code ), HOUR_IN_SECONDS );
+		}
+		\YallaLMS\License\Offer::forget();
 		$this->flash( is_wp_error( $result ) ? array( 'b', $result->get_error_message() ) : array( 'ok', __( 'Yalla LMS is active on this site.', 'yalla-lms' ) ) );
 		wp_safe_redirect( self::url() );
 		exit;
@@ -415,14 +420,15 @@ final class Yalla_Admin {
 
 	public function handle_deactivate() {
 		$this->guard( 'yalla_deactivate' );
-		$this->license->deactivate();
-		$this->flash( array( 'ok', __( 'The code was released. You can activate it on another site from your Yallapp dashboard.', 'yalla-lms' ) ) );
+		$released = $this->license->deactivate();
+		$this->flash( is_wp_error( $released ) ? array( 'b', $released->get_error_message() ) : array( 'ok', __( 'The code was released. You can activate it on another site from your Yallapp dashboard.', 'yalla-lms' ) ) );
 		wp_safe_redirect( self::url() );
 		exit;
 	}
 
 	public function handle_check() {
 		$this->guard( 'yalla_check' );
+		\YallaLMS\License\Offer::forget();
 		$result = $this->license->check();
 		$this->flash( is_wp_error( $result ) ? array( 'b', $result->get_error_message() ) : array( 'ok', __( 'Checked with Yallapp just now.', 'yalla-lms' ) ) );
 		wp_safe_redirect( self::url( 'settings', array( 'tab' => 'license' ) ) );
