@@ -95,7 +95,8 @@ final class Account {
 	 */
 	public static function marketing_allowed( $user_id ) {
 		$user_id = (int) $user_id;
-		$allowed = ! ( $user_id && yalla_lms()->settings()->enabled( 'account.marketing_messages_opt_out' ) && get_user_meta( $user_id, self::NO_MARKETING, true ) );
+		// A refusal always counts. Settings › Account Pages › Marketing Messages Opt-out only shows or hides the student's switch.
+		$allowed = ! ( $user_id && get_user_meta( $user_id, self::NO_MARKETING, true ) );
 		/**
 		 * Filters whether a user may get promotional messages.
 		 *
@@ -140,7 +141,7 @@ final class Account {
 
 	/** Staff can't delete themselves here: their courses and grading would go with them. */
 	private static function is_staff( $user ) {
-		return user_can( $user, 'manage_options' ) || user_can( $user, 'teach_yalla_lms' ) || user_can( $user, 'manage_yalla_lms' );
+		return user_can( $user, 'manage_options' ) || user_can( $user, 'teach_yalla_lms' ) || user_can( $user, 'manage_yalla_lms' ) || \YallaLMS\Admin\Access::is_team( $user );
 	}
 
 	/** Ways the user can confirm deletion: Settings › Confirm Deletion With, limited to what they have. */

@@ -1,5 +1,17 @@
 # Yalla LMS changelog
 
+## 1.4.0
+
+- **Email campaigns** (Yalla Admin › People › Email Campaigns). Promotional emails made in Yalla's own editor or written as HTML code:
+  - **11 ready-made designs** to start from: new course, limited offer with coupon, weekly digest, welcome, course bundle, live class invitation, announcement, "we miss you", certificate congratulations, student stories and a personal letter. Each takes the site's brand colour and logo, reads right-to-left in Arabic, stacks on phones and holds up in Gmail, Outlook and Apple Mail.
+  - **The editor**: hero, heading, text, list, button, image, course cards, coupon, numbers, date, quote, signature, social links, divider and spacer blocks, with a live desktop and phone preview. **HTML mode** with a code editor; scripts, frames, forms and event handlers are always removed, and only people allowed unfiltered HTML keep everything else as written.
+  - **Who gets it**: everyone, students of chosen courses (any or all), not in a course, finished a course, buyers or non-buyers, instructors, new or inactive accounts, by language, with a live count. People who refused news and offers, or unsubscribed, are always left out.
+  - Merge tags (`{first_name}`, `{unsubscribe_url}`…), a test email, send now or schedule, sending in batches every minute (speed set on the screen), pause, resume and cancel, never twice to the same person.
+  - A one-click unsubscribe link and `List-Unsubscribe` headers in every email; signed open and click tracking that only leads to links in that email; a report with opens, clicks, top links and unsubscribes.
+- **Team & Permissions** (Yalla Admin › People). Administrators make roles from what the academy needs (courses and learning, students, instructors, email campaigns, reports, orders, products and coupons, memberships, pages and media, the theme, SEO), start from ready-made ones (course manager, email marketer, designer, student support, store manager, academy manager), and give one or several to each team member. Team members see only the screens their roles open, with a "Your work" card on the dashboard. No role can reach settings, the licence, withdrawals, user editing or the team itself, and a guard removes such powers even if a role is changed elsewhere. Team members act on students and instructors only, never on administrators or each other.
+- SEO, memberships, reports, students and instructors screens now follow these permissions instead of being for administrators only.
+- Review fixes (22b): on the SEO area, analytics and tag manager IDs, raw head meta tags, "let search engines in" and redirects to other websites stay with administrators, and article drafts need the pages permission. Campaign sending claims each batch atomically under a database lock, stops after 45 seconds, and marks rows a crashed run left behind as failed rather than sending them twice. A "no news and offers" choice always counts, whatever the opt-out switch in Settings says. Active content is stripped until nothing is left to strip. Team members send tests to their own email only, at most 20 an hour. The campaign queue, campaigns and team roles are removed on uninstall; the sending job is cleared on deactivation. The team roles list ignores anything that is not a team role.
+
 ## 1.3.7
 
 - **Yalla SEO, built in** (Yalla Admin › SEO). A complete search engine toolkit for the whole site, made for courses:

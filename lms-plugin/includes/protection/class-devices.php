@@ -81,7 +81,7 @@ final class Devices {
 	/** Students only: admins and instructors are never limited. */
 	private function limited( $user ) {
 		$user = $user instanceof WP_User ? $user : get_userdata( (int) $user );
-		if ( ! $user || user_can( $user, 'manage_options' ) || user_can( $user, 'teach_yalla_lms' ) ) {
+		if ( ! $user || user_can( $user, 'manage_options' ) || user_can( $user, 'teach_yalla_lms' ) || \YallaLMS\Admin\Access::is_team( $user ) ) {
 			return false;
 		}
 		return (bool) apply_filters( 'yalla_lms_device_limit_applies', $this->limit() > 0, $user );

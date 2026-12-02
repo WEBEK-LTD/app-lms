@@ -66,6 +66,9 @@ final class Reports {
 
 	/** Courses in the report: null for all (admins), else the user's own. */
 	public static function course_scope( $user_id ) {
+		if ( \YallaLMS\Admin\Access::can( 'reports', (int) $user_id ) ) {
+			return null; // Administrators and team roles with Reports see the whole academy.
+		}
 		return \YallaLMS\Courses\Course::ids_for( $user_id, array( 'publish', 'draft', 'pending', 'private', 'future' ) );
 	}
 
@@ -132,7 +135,7 @@ final class Reports {
 		}
 
 		// Exams: graded attempts finished in the range.
-		$exam_scope = \YallaLMS\Exams\Exam_Admin::result_scope( $user_id );
+		$exam_scope = \YallaLMS\Admin\Access::can( 'reports', (int) $user_id ) ? null : \YallaLMS\Exams\Exam_Admin::result_scope( $user_id );
 		$att        = Installer::table( 'attempts' );
 		$ein        = self::in_courses( $exam_scope, 'exam_id' );
 		$exams      = array();
@@ -361,7 +364,7 @@ final class Reports {
 
 	public function handle_export() {
 		check_admin_referer( 'yalla_reports_export' );
-		if ( ! current_user_can( 'teach_yalla_lms' ) ) {
+		if ( ! current_user_can( 'teach_yalla_lms' ) && ! \YallaLMS\Admin\Access::can( 'reports' ) ) {
 			wp_die( esc_html__( 'You can’t export reports.', 'yalla-lms' ), 403 );
 		}
 		$r      = self::data( self::request_range(), get_current_user_id() );

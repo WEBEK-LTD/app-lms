@@ -22,7 +22,7 @@ function yalla_lms_uninstall_site() {
 	}
 
 	// Content: every post of the plugin's types, with meta, comments (reviews) and terms.
-	$types = array( 'yl_course', 'yl_lesson', 'yl_assignment', 'yl_exam', 'yl_live', 'yl_announcement', 'yl_plan' );
+	$types = array( 'yl_course', 'yl_lesson', 'yl_assignment', 'yl_exam', 'yl_live', 'yl_announcement', 'yl_plan', 'yl_campaign' );
 	foreach ( $types as $type ) {
 		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s", $type ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		foreach ( $ids as $id ) {
@@ -52,7 +52,7 @@ function yalla_lms_uninstall_site() {
 	}
 
 	// Tables.
-	foreach ( array( 'codes', 'auth_log', 'devices', 'curriculum', 'enrolments', 'progress', 'submissions', 'certificates', 'qa', 'questions', 'question_cats', 'attempts', 'question_reports', 'notifications', 'push_subs', 'earnings', 'withdrawals', 'memberships' ) as $t ) {
+	foreach ( array( 'codes', 'auth_log', 'devices', 'curriculum', 'enrolments', 'progress', 'submissions', 'certificates', 'qa', 'questions', 'question_cats', 'attempts', 'question_reports', 'notifications', 'push_subs', 'earnings', 'withdrawals', 'memberships', 'campaign_queue' ) as $t ) {
 		$wpdb->query( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . 'yalla_' . $t ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.NotPrepared -- fixed table names.
 	}
 
@@ -85,7 +85,22 @@ function yalla_lms_uninstall_site() {
 		}
 	}
 
-	// Roles and capabilities.
+	// Roles and capabilities: team roles first (their members keep their account, as subscribers if nothing else is left).
+	// Read from WordPress's role list: the options holding the team roles were deleted above.
+	foreach ( array_keys( wp_roles()->roles ) as $yl_role ) {
+		if ( 0 !== strpos( (string) $yl_role, 'yl_team_' ) ) {
+			continue;
+		}
+		foreach ( get_users( array( 'role' => $yl_role ) ) as $yl_user ) {
+			$yl_user->remove_role( $yl_role );
+			if ( ! array_filter( (array) $yl_user->roles ) ) {
+				$yl_user->add_role( 'subscriber' );
+			}
+		}
+		remove_role( $yl_role );
+	}
+	delete_option( 'yalla_lms_team_roles' );
+	delete_option( 'yalla_lms_team_caps' );
 	remove_role( 'yalla_instructor' );
 	foreach ( array( 'administrator', 'editor' ) as $name ) {
 		$role = get_role( $name );

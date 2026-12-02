@@ -762,7 +762,7 @@ final class Auto {
 	/** The scanner (Yalla Admin › SEO › Auto SEO), in batches. */
 	public static function ajax_scan() {
 		check_ajax_referer( 'yalla_lms_seo_scan', 'nonce' );
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! \YallaLMS\Admin\Access::can( 'seo' ) ) {
 			wp_send_json_error( array( 'message' => __( 'You are not allowed to do this.', 'yalla-lms' ) ), 403 );
 		}
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- checked above.

@@ -24,8 +24,16 @@ $orders   = $yl_admin ? D::recent_orders() : null;
 $learn    = D::learning();
 $yl_scope = \YallaLMS\Admin\Reports::course_scope( get_current_user_id() );
 $yl_in    = null === $yl_scope ? '' : ' AND course_id IN (' . ( $yl_scope ? implode( ',', array_map( 'intval', $yl_scope ) ) : '0' ) . ')';
-$w        = function ( $k ) use ( $settings, $yl_admin ) {
+// A team member whose roles leave out courses and reports (an email marketer, say) gets no learning numbers.
+$yl_learn = $yl_admin || Yalla_Admin::can_open( 'courses' ) || Yalla_Admin::can_open( 'reports' );
+$w        = function ( $k ) use ( $settings, $yl_admin, $yl_learn ) {
 	if ( ! $yl_admin && in_array( $k, array( 'revenue', 'whatsapp_codes_and_app_users', 'needs_your_attention', 'recent_orders' ), true ) ) {
+		return false;
+	}
+	if ( ! $yl_learn && in_array( $k, array( 'active_students', 'exam_pass_rate', 'new_enrolments', 'revenue_and_enrolments_chart', 'top_courses', 'waiting_for_grading', 'today_live_classes_deadlines' ), true ) ) {
+		return false;
+	}
+	if ( 'seo_to_fix' === $k && ! \YallaLMS\Admin\Access::can( 'seo' ) && ! current_user_can( 'teach_yalla_lms' ) ) {
 		return false;
 	}
 	return $settings->enabled( 'admin.widgets_' . $k );
@@ -42,6 +50,17 @@ $line     = D::path( $series );
 </div>
 <?php endif; ?>
 </div>
+
+<?php if ( ! current_user_can( 'manage_options' ) && \YallaLMS\Admin\Access::is_team() ) : ?>
+<div class="yl-tile yl-card" style="margin-bottom:18px">
+	<div class="yl-h2"><?php esc_html_e( 'Your work', 'yalla-lms' ); ?></div>
+	<div class="yl-team-areas" style="margin-bottom:0">
+	<?php foreach ( \YallaLMS\Admin\Access::my_links() as $yl_a ) : ?>
+		<a class="yl-team-opt" href="<?php echo esc_url( $yl_a['url'] ); ?>"><span class="ic"><?php UI::e_icon( $yl_a['icon'], 16 ); ?></span><span><b><?php echo esc_html( $yl_a['label'] ); ?></b><small><?php echo esc_html( $yl_a['desc'] ); ?></small></span></a>
+	<?php endforeach; ?>
+	</div>
+</div>
+<?php endif; ?>
 
 <?php
 /**
@@ -178,7 +197,11 @@ endif;
 </div>
 <?php endif; ?>
 <?php if ( $w( 'top_courses' ) ) : ?>
-<div class="yl-tile yl-card"><div class="yl-h2"><?php esc_html_e( 'Top courses · 30 days', 'yalla-lms' ); ?><a href="<?php echo esc_url( Yalla_Admin::url( 'reports' ) ); ?>"><?php esc_html_e( 'Reports', 'yalla-lms' ); ?></a></div>
+<div class="yl-tile yl-card"><div class="yl-h2"><?php esc_html_e( 'Top courses · 30 days', 'yalla-lms' ); ?>
+	<?php
+	if ( Yalla_Admin::can_open( 'reports' ) ) :
+		?>
+	<a href="<?php echo esc_url( Yalla_Admin::url( 'reports' ) ); ?>"><?php esc_html_e( 'Reports', 'yalla-lms' ); ?></a><?php endif; ?></div>
 	<?php
 	$yl_top = array_slice(
 		array_filter(

@@ -42,6 +42,8 @@ final class Installer {
 		wp_clear_scheduled_hook( 'yalla_lms_account_tasks' );
 		wp_clear_scheduled_hook( 'yalla_lms_membership_tasks' );
 		wp_clear_scheduled_hook( 'yalla_lms_drip_notices' );
+		wp_clear_scheduled_hook( 'yalla_lms_campaigns_tick' );
+		wp_clear_scheduled_hook( 'yalla_lms_seo_daily' );
 	}
 
 	public static function maybe_upgrade() {
@@ -62,6 +64,9 @@ final class Installer {
 
 		// On-site notifications and browser push subscriptions (DB version 6).
 		\YallaLMS\Notifications\Store::create_tables( $c );
+
+		// Email campaigns: the send queue (its own version, see Marketing\Queue).
+		\YallaLMS\Marketing\Queue::create_table( $c );
 
 		// Sign-in codes made by the site (email codes and custom-text WhatsApp codes). Waabek-made codes live at Waabek.
 		dbDelta(
