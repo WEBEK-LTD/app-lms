@@ -41,6 +41,8 @@ export function paymentLine(payment: PlanPayment, base: string, lang: Lang = "en
 export async function sendPlanPaidMail(store: DataStore, client: Client, outcome: Extract<PlanPaymentOutcome, { kind: "paid" }>): Promise<void> {
   const user = await store.getUserById(client.userId);
   if (!user) return;
+  // 238 A plan payment always names its plan; a Yalla LMS & theme purchase never comes here.
+  if (!outcome.payment.plan) return;
   const plan = (await getPlans(store))[outcome.payment.plan].name;
   const lang0 = emailLangOf(user);
   // 133 A lifetime plan has no last day.

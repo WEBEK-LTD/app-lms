@@ -264,6 +264,7 @@ import type { PaymentRefund, RefundKind } from "./types";
 // 51 Media and storage
 import type { MediaFile, MediaFilePatch, MediaKind, MediaStatus, StoragePack, StoragePackPatch } from "./types";
 import type { AddonTaskStatus, AppAddon, AppAddonPatch } from "../addons/types";
+import type { YallaCode, YallaCodePatch, YallaEntitlement } from "../yalla/types";
 // 10.7 Listings
 // 58 Yallapp Business
 import type { OwnerDevice, OwnerDevicePatch } from "./types";
@@ -1920,6 +1921,24 @@ export interface DataStore {
    */
   listAppAddons(filter: { appId?: string; clientId?: string; addonId?: string; taskStatus?: AddonTaskStatus[]; endingBefore?: Date; limit?: number }): Promise<AppAddon[]>;
   updateAppAddon(id: string, patch: AppAddonPatch): Promise<void>;
+
+  // 238 Yalla LMS & theme bought for the account (lib/yalla)
+  /** Saves a new code; false when the account has one already or the hash is taken (nothing saved). */
+  createYallaCode(code: YallaCode): Promise<boolean>;
+  getYallaCodeOfClient(clientId: string): Promise<YallaCode | null>;
+  getYallaCodeByHash(codeHash: string): Promise<YallaCode | null>;
+  /**
+   * Changes a code. With `ifSite` (a site, or null for none), only while the
+   * code is bound to that site: false when it isn't (nothing changed), so two
+   * first activations from different sites can't both bind it.
+   */
+  updateYallaCode(id: string, patch: YallaCodePatch, ifSite?: string | null): Promise<boolean>;
+  /** Codes, newest first, at most `limit` (default 200). */
+  listYallaCodes(filter?: { limit?: number }): Promise<YallaCode[]>;
+  /** An account's products, or (`endingBefore`) every product still renewing whose end is before that date. */
+  listYallaEntitlements(filter: { clientId?: string; endingBefore?: Date; limit?: number }): Promise<YallaEntitlement[]>;
+  /** Saves an account's product (one row per account and product: an existing one is replaced). */
+  saveYallaEntitlement(entitlement: YallaEntitlement): Promise<void>;
 
   // 58 Yallapp Business: devices signed in with the dashboard's account (lib/owner)
   createOwnerDevice(device: OwnerDevice): Promise<void>;

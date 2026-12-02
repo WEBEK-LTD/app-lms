@@ -106,6 +106,9 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   studio_market_discounts: "account",
   // 106.14 Buyers' ratings of templates (the buyer's and the designer's accounts', never an app's).
   studio_market_ratings: "account",
+  // 238 Yalla LMS & theme bought for the account: its code and what it owns, never an app's.
+  yalla_codes: "account",
+  yalla_entitlements: "account",
 
   apps: "app",
 

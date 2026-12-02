@@ -78,6 +78,8 @@ export const RATE_LIMITS = {
   resetEmail: { name: "reset:email", limit: 3, windowSeconds: 60 * 60 },
   licenseIp: { name: "license:ip", limit: 30, windowSeconds: 60 },
   updateIp: { name: "update:ip", limit: 60, windowSeconds: 60 },
+  // 238 The Yalla theme's update and download, and the offer with a code: codes can't be tried in bulk.
+  yallaCodeIp: { name: "yalla-code:ip", limit: 20, windowSeconds: 60 },
   pipelineIp: { name: "pipeline:ip", limit: 600, windowSeconds: 60 },
   hostedNotify: { name: "hosted-notify:app", limit: 10, windowSeconds: 60 * 60 },
   planPayment: { name: "plan-payment:client", limit: 10, windowSeconds: 60 * 60 },

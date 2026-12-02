@@ -13,7 +13,8 @@ export function isStudioProject(app: Pick<App, "section"> | null | undefined): b
 
 /** Dashboard pages that belong to the account rather than one app (the guide makes a new app): a Studio project leaves them where they are. */
 /** 106 Studio Market's pages (the market, a template, My templates) belong to the account too: templates go on Studio projects (191 their old addresses open /studio/market). */
-const ACCOUNT_PAGES = new Set(["app-type", "builder", "businesses", "account", "team", "open", "studio-market", "app-moves"]);
+// 238 Yalla LMS & theme are the account's, bought apart from any project.
+const ACCOUNT_PAGES = new Set(["app-type", "builder", "businesses", "account", "team", "open", "studio-market", "app-moves", "yalla"]);
 
 /**
  * Where a dashboard address opens for a Studio project: the same page in

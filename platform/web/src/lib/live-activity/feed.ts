@@ -80,7 +80,7 @@ async function subscriptions(store: DataStore, since: Date, demoId: string | nul
     const client = await store.getClientById(payment.clientId);
     const user = client ? await store.getUserById(client.userId) : null;
     const name = maskFullName(user?.name);
-    const plan = plans[payment.plan]?.name;
+    const plan = payment.plan ? plans[payment.plan]?.name : undefined;
     if (!client || client.status === "suspended" || !name || !plan) continue;
     out.push({ kind: "subscription", name, plan, city: null, country: client.country ?? null, at: payment.paidAt! });
   }

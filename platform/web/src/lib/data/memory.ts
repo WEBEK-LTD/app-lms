@@ -27,6 +27,7 @@ import type {
 // 106.12 Studio Market discounts
 import type { ProductReview, ProductReviewInput, ProductReviewPatch, ShopWishlistItem, StockAlert } from "./types";
 import type { MarketDiscount, MarketDiscountKind } from "./types";
+import type { YallaCode, YallaCodePatch, YallaEntitlement } from "../yalla/types";
 import { clientAccountState, longestLicense } from "../license/status";
 import { newId } from "../crypto/tokens";
 import { SAMPLE_RIDER_NAME } from "../rides/sample";
@@ -6698,6 +6699,60 @@ export class MemoryStore implements DataStore {
   async updateAppAddon(id: string, patch: AppAddonPatch): Promise<void> {
     const addon = this.appAddons.get(id);
     if (addon) this.appAddons.set(id, { ...addon, ...clone(patch) });
+  }
+
+  // 238 Yalla LMS & theme bought for the account
+  private yallaCodes = new Map<string, YallaCode>();
+  private yallaEntitlements = new Map<string, YallaEntitlement>();
+
+  async createYallaCode(code: YallaCode): Promise<boolean> {
+    for (const c of this.yallaCodes.values()) if (c.clientId === code.clientId || c.codeHash === code.codeHash) return false;
+    this.yallaCodes.set(code.id, clone(code));
+    return true;
+  }
+
+  async getYallaCodeOfClient(clientId: string): Promise<YallaCode | null> {
+    const code = [...this.yallaCodes.values()].find((c) => c.clientId === clientId && this.clients.has(c.clientId));
+    return code ? clone(code) : null;
+  }
+
+  async getYallaCodeByHash(codeHash: string): Promise<YallaCode | null> {
+    const code = [...this.yallaCodes.values()].find((c) => c.codeHash === codeHash && this.clients.has(c.clientId));
+    return code ? clone(code) : null;
+  }
+
+  async updateYallaCode(id: string, patch: YallaCodePatch, ifSite?: string | null): Promise<boolean> {
+    const code = this.yallaCodes.get(id);
+    if (!code) return false;
+    if (ifSite !== undefined && code.siteUrl !== ifSite) return false;
+    this.yallaCodes.set(id, { ...code, ...clone(patch) });
+    return true;
+  }
+
+  async listYallaCodes(filter: { limit?: number } = {}): Promise<YallaCode[]> {
+    return [...this.yallaCodes.values()]
+      .filter((c) => this.clients.has(c.clientId))
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime() || b.id.localeCompare(a.id))
+      .slice(0, filter.limit ?? 200)
+      .map(clone);
+  }
+
+  async listYallaEntitlements(filter: { clientId?: string; endingBefore?: Date; limit?: number }): Promise<YallaEntitlement[]> {
+    return [...this.yallaEntitlements.values()]
+      .filter(
+        (e) =>
+          this.clients.has(e.clientId) &&
+          (filter.clientId === undefined || e.clientId === filter.clientId) &&
+          (filter.endingBefore === undefined || (e.renew && e.activeUntil.getTime() < filter.endingBefore.getTime())),
+      )
+      .sort((a, b) => a.product.localeCompare(b.product) || a.activeUntil.getTime() - b.activeUntil.getTime())
+      .slice(0, filter.limit ?? 200)
+      .map(clone);
+  }
+
+  async saveYallaEntitlement(entitlement: YallaEntitlement): Promise<void> {
+    for (const [key, e] of this.yallaEntitlements) if (e.clientId === entitlement.clientId && e.product === entitlement.product) this.yallaEntitlements.delete(key);
+    this.yallaEntitlements.set(entitlement.id, clone(entitlement));
   }
 
   async listEndedStoragePacks(now: Date, limit: number): Promise<StoragePack[]> {

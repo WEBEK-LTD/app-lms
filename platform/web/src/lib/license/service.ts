@@ -29,6 +29,9 @@ import { licenseAppLinks } from "../links/well-known";
 import { chatBaseUrl, chatAvailable, chatGroupsOn } from "../chat/access";
 import { appUrl } from "../env";
 import { screensConfig, type StudioScreens } from "../studio/screens";
+import { accountYalla, includedByLicense, ownedOf, type YallaSource } from "../yalla/access";
+import { hashYallaCode, releaseYallaSite } from "../yalla/codes";
+import { isYallaProduct, YALLA_PRODUCTS, type YallaCode, type YallaProduct } from "../yalla/types";
 
 /**
  * The license and update API from docs/api/platform.yaml, independent of HTTP
@@ -42,8 +45,10 @@ export interface ApiError {
 
 export interface LicenseStatusBody {
   status: LicenseState;
-  /** 237 Yalla LMS only: whether the app has it through its plan or an add-on. */
-  source?: "plan" | "addon";
+  /** 237 Yalla LMS and 238 the theme only: whether the code has it through its plan, an add-on, or a purchase. */
+  source?: YallaSource;
+  /** 238 Yalla LMS and the theme only: every product the code has now. */
+  products?: YallaProduct[];
   plan: Plan | null;
   features: PlanFeature[];
   /** 13.1 The plan's limits (null: unlimited). */
@@ -124,8 +129,8 @@ export interface SiteInfo {
   adapters?: Partial<Record<"lms" | "bookings" | "store", string>> | null;
   /** 86.4 The shop's totals of the last days; null: the plugin didn't say (before 0.4.13, or no shop). */
   sales?: SiteSalesDay[] | null;
-  /** 237 The plugin asking: the Yallapp plugin (none), or Yalla LMS. */
-  product?: typeof YALLA_LMS_PRODUCT;
+  /** 237 The plugin asking: the Yallapp plugin (none), Yalla LMS, or 238 the Yalla theme. */
+  product?: YallaProduct;
 }
 
 /** 237 Yalla LMS (lms-plugin) asks the license API with this product and a `YLMS-` code. */
@@ -254,9 +259,9 @@ export function parseSiteInfo(body: unknown): { ok: true; value: SiteInfo } | { 
   }
   const input = body as Record<string, unknown>;
   const { site_url: siteUrlRaw, plugin_version: pluginVersion } = input;
-  // 237 Yalla LMS sends its product and a YLMS- code, the app's license key by another name.
-  if (input.product !== undefined && input.product !== YALLA_LMS_PRODUCT) return { ok: false, result: bad(`product must be ${YALLA_LMS_PRODUCT} or left out.`) };
-  const product = input.product === YALLA_LMS_PRODUCT ? YALLA_LMS_PRODUCT : undefined;
+  // 237 Yalla LMS (238 and the Yalla theme) send their product and a YLMS- code: an app's license key by another name, or 238 an account's own code.
+  if (input.product !== undefined && !isYallaProduct(input.product)) return { ok: false, result: bad("product must be yalla_lms, yalla_theme or left out.") };
+  const product = isYallaProduct(input.product) ? input.product : undefined;
   const sent = input.license_key;
   if (typeof sent !== "string" || !sent.trim()) return { ok: false, result: bad("license_key is required.") };
   const licenseKey = product ? licenseKeyOfYallaLmsCode(sent) : sent;
@@ -533,10 +538,11 @@ export async function saveSitePaths(store: DataStore, app: App, paths: string[] 
   return true;
 }
 
-export async function deactivateLicense(store: DataStore, body: unknown): Promise<ApiResult<never>> {
+export async function deactivateLicense(store: DataStore, body: unknown, now: Date = new Date()): Promise<ApiResult<never>> {
   if (!body || typeof body !== "object" || Array.isArray(body)) return bad("Send a JSON object with license_key and site_url.");
-  // 237 Yalla LMS never holds the license's site (the Yallapp plugin does), so it has nothing to release.
-  if ((body as Record<string, unknown>).product === YALLA_LMS_PRODUCT) return { status: 204 };
+  // 237 With an app's code, Yalla LMS never holds the license's site (the Yallapp plugin does), so it has nothing to release;
+  // 238 an account's own code lets its site go.
+  if (isYallaProduct((body as Record<string, unknown>).product)) return deactivateYallaCode(store, body as Record<string, unknown>, now);
   const { license_key: key, site_url: siteUrlRaw } = body as Record<string, unknown>;
   if (typeof key !== "string" || !isWellFormedLicenseKey(key)) return bad("license_key is not a Yallapp license key.");
   const siteUrl = typeof siteUrlRaw === "string" ? normalizeSiteUrl(siteUrlRaw) : null;
@@ -570,6 +576,11 @@ export function parseUpdateQuery(params: URLSearchParams): { ok: true; value: Up
 }
 
 /** The newest published release, by version number. */
+/** 238 A release zip's file name: yallapp-…, yalla-lms-… or yalla-… (the theme, as WordPress names its folder). */
+export function releaseFileBase(product: PluginProduct | null | undefined): string {
+  return product === "yalla_lms" ? "yalla-lms" : product === "yalla_theme" ? "yalla" : "yallapp";
+}
+
 export function latestRelease(releases: PluginRelease[], product: PluginProduct = "yallapp"): PluginRelease | null {
   return (
     releases
@@ -635,38 +646,183 @@ export function changelogToHtml(changelog: string): string {
   return html.join("");
 }
 
+/** 238 Unknown codes and products a code doesn't have get this same answer (and take as long), so codes can't be found by trying. */
+export const YALLA_NOT_FOR_SITE_MESSAGE = "This code doesn't hold this product for this site. Check the code and its site on your Yallapp dashboard (Yalla LMS & theme).";
+/** 238 The shortest time a Yalla licence answer takes (unknown code or not), so its timing tells nothing; tests pass 0. */
+export const YALLA_ANSWER_FLOOR_MS = 250;
+
+export interface YallaAnswerOptions {
+  /** The shortest answer time; default YALLA_ANSWER_FLOOR_MS. */
+  floorMs?: number;
+}
+
+function notForYallaSite(): ApiResult<never> {
+  return { status: 403, body: { code: "license_not_for_site", message: YALLA_NOT_FOR_SITE_MESSAGE } };
+}
+
+async function atLeast<T>(startedAt: number, floorMs: number, value: T): Promise<T> {
+  const wait = floorMs - (Date.now() - startedAt);
+  if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+  return value;
+}
+
+const NO_APP_FACTS: AppFacts = { methods: null, emailSignIn: null, appType: null, vertical: null, appLinks: null, reviewPrompt: true, crashReports: true, offlineDownloads: null, screenProtection: null, hideVideoBranding: false, app: null };
+
+function productsOf(...holdings: Partial<Record<YallaProduct, unknown>>[]): YallaProduct[] {
+  return YALLA_PRODUCTS.filter((p) => holdings.some((h) => h[p] !== undefined));
+}
+
 /**
- * 237 Yalla LMS's activation and check (`product: yalla_lms`): the app's
- * license, answered for the plugin. Active when the app's plan has
- * `yalla_lms` (source plan) or an add-on switches it on (source addon);
- * without either, an activation is refused (403 license_not_for_site) and a
- * check says expired (the plan went down and no add-on holds it). It never
- * takes the license's site, which stays the Yallapp plugin's: on another site
- * than the one the license is active on, it is refused too.
+ * 237 Yalla LMS's and 238 the Yalla theme's activation and check (`product`
+ * yalla_lms or yalla_theme, a `YLMS-` code). Two kinds of code:
+ *
+ * - An app's code (its licence key by another name): the app's plan
+ *   (source plan) or an add-on (source addon) gives the product, and so does
+ *   anything the account bought (source purchase). It never takes the
+ *   licence's site, which stays the Yallapp plugin's.
+ * - 238 An account's own code (bought without a plan): what the account
+ *   bought, and what its active plans include. Its first activation binds
+ *   it to the site; the owner releases it from the dashboard.
+ *
+ * Active: 200 with the source, the products and when this one ends. On
+ * another site than the code's, or for a code that doesn't have the
+ * product (and never had it), or an unknown code: the same 403
+ * license_not_for_site, taking at least YALLA_ANSWER_FLOOR_MS. A product
+ * the code had: 200 with status expired (or suspended).
  */
-export async function yallaLmsLicense(store: DataStore, site: SiteInfo, now: Date, mode: "activate" | "check"): Promise<ApiResult<LicenseStatusBody>> {
-  const found = await findLicense(store, site.licenseKey);
-  if (!found) return notFound;
-  const { license, client } = found;
+export async function yallaLicense(store: DataStore, site: SiteInfo, now: Date, mode: "activate" | "check", options: YallaAnswerOptions = {}): Promise<ApiResult<LicenseStatusBody>> {
+  const startedAt = Date.now();
+  const floorMs = options.floorMs ?? YALLA_ANSWER_FLOOR_MS;
+  const product = site.product ?? "yalla_lms";
+  // Both lookups always run, so a known code and an unknown one take the same work.
+  const [found, own] = await Promise.all([findLicense(store, site.licenseKey), store.getYallaCodeByHash(hashYallaCode(yallaLmsCode(site.licenseKey)))]);
+  const answer = own
+    ? await ownCodeAnswer(store, own, product, site, now, mode)
+    : found
+      ? await appCodeAnswer(store, found.license, found.client, product, site, now, mode)
+      : notForYallaSite();
+  return answer.status === 200 ? answer : atLeast(startedAt, floorMs, answer);
+}
+
+/** 237 The earlier name, for Yalla LMS. */
+export const yallaLmsLicense = yallaLicense;
+
+async function appCodeAnswer(store: DataStore, license: License, client: Client, product: YallaProduct, site: SiteInfo, now: Date, mode: "activate" | "check"): Promise<ApiResult<LicenseStatusBody>> {
   const all = await effectivePlans(store);
   const plans = await plansForApp(store, all, license, now);
-  const facts = await appFactsOf(store, license);
+  const [facts, activation, entitlements, ownCode] = await Promise.all([appFactsOf(store, license), store.getActivation(license.id), store.listYallaEntitlements({ clientId: client.id }), store.getYallaCodeOfClient(client.id)]);
+  if (activation && activation.siteUrl !== site.siteUrl) return notForYallaSite();
   const state = licenseState(client, license, now);
-  if (state !== "active") {
-    return { status: 200, body: statusBody(facts, plans, state, license, now, inactiveMessage(state, license)) };
+  const byLicense = await includedByLicense(store, client, license, all, now);
+  const bought = ownedOf(entitlements, ownCode, client, now);
+  const products = productsOf(byLicense, bought);
+  const fromLicense = byLicense[product];
+  const purchase = bought[product];
+  const source: YallaSource | null = fromLicense ? fromLicense.source : purchase ? "purchase" : null;
+  if (source) {
+    const until = fromLicense ? license.expiresAt : purchase!.activeUntil;
+    return { status: 200, body: { ...statusBody(facts, plans, "active", license, now, null), source, products, expires_at: until.toISOString() } };
   }
-  const activation = await store.getActivation(license.id);
-  if (activation && activation.siteUrl !== site.siteUrl) {
-    const message = `This app's license is active on ${activation.siteUrl}. Use Yalla LMS on that site, or release the license from your Yallapp dashboard.`;
-    return mode === "activate" ? { status: 409, body: { code: "license_in_use", message } } : { status: 200, body: statusBody(facts, plans, "invalid", license, now, message) };
-  }
+  // Had it: the plan has it but the licence isn't active, or a purchase ended.
   const id = currentPlanId(license, now);
-  const source = hasFeature(all[id] ?? null, "yalla_lms") ? "plan" : hasFeature(plans[id] ?? null, "yalla_lms") ? "addon" : null;
-  if (!source) {
-    const message = "Your Yallapp plan doesn't include Yalla LMS. Add it from your Yallapp dashboard (Add-ons), or choose a plan with it.";
-    return mode === "activate" ? { status: 403, body: { code: "license_not_for_site", message } } : { status: 200, body: statusBody(facts, plans, "expired", license, now, message) };
+  const ended = entitlements.find((e) => e.product === product);
+  if (state !== "active" && hasFeature(all[id] ?? null, product)) {
+    return { status: 200, body: { ...statusBody(facts, plans, state, license, now, inactiveMessage(state, license)), products } };
   }
-  return { status: 200, body: { ...statusBody(facts, plans, "active", license, now, null), source } };
+  if (ended) {
+    const message = `Your ${productName(product)} licence ended on ${formatDate(ended.activeUntil)}. Renew it from your Yallapp dashboard (Yalla LMS & theme).`;
+    return { status: 200, body: { ...statusBody(facts, plans, "expired", license, now, message), products, expires_at: ended.activeUntil.toISOString() } };
+  }
+  void mode;
+  return notForYallaSite();
+}
+
+async function ownCodeAnswer(store: DataStore, code: YallaCode, product: YallaProduct, site: SiteInfo, now: Date, mode: "activate" | "check"): Promise<ApiResult<LicenseStatusBody>> {
+  const client = await store.getClientById(code.clientId);
+  if (!client) return notForYallaSite();
+  const account = await accountYalla(store, client, now);
+  const plans = await effectivePlans(store);
+  const body = (state: LicenseState, message: string | null, until: Date | null): LicenseStatusBody => ({
+    ...statusBody(NO_APP_FACTS, plans, state, null, now, message),
+    products: productsOf(account.included, account.owned),
+    expires_at: until ? until.toISOString() : null,
+  });
+  if (code.siteUrl && code.siteUrl !== site.siteUrl) return notForYallaSite();
+  if (client.status === "suspended" || code.status === "suspended") return { status: 200, body: body("suspended", "This code is suspended. Contact Yallapp support.", null) };
+  const included = account.included[product];
+  const purchase = account.owned[product];
+  if (!included && !purchase) {
+    const ended = account.entitlements.find((e) => e.product === product);
+    if (!ended) return notForYallaSite();
+    return { status: 200, body: body("expired", `Your ${productName(product)} licence ended on ${formatDate(ended.activeUntil)}. Renew it from your Yallapp dashboard (Yalla LMS & theme).`, ended.activeUntil) };
+  }
+  if (!code.siteUrl) {
+    // Only an activation binds a code; a check from a site it isn't bound to is refused.
+    if (mode !== "activate") return notForYallaSite();
+    if (!(await store.updateYallaCode(code.id, { siteUrl: site.siteUrl, siteBoundAt: now, updatedAt: now }, null))) {
+      const now2 = await store.getYallaCodeByHash(code.codeHash);
+      if (!now2 || now2.siteUrl !== site.siteUrl) return notForYallaSite();
+    }
+  }
+  const source: YallaSource = included ? included.source : "purchase";
+  const until = included ? included.until : purchase!.activeUntil;
+  return { status: 200, body: { ...body("active", null, until), source } };
+}
+
+/** 238 The account behind a `YLMS-` code (an app's or the account's own), for the offer; null for anything else. */
+export async function yallaClientOfCode(store: DataStore, code: string): Promise<Client | null> {
+  const licenseKey = licenseKeyOfYallaLmsCode(code);
+  if (!licenseKey) return null;
+  const [found, own] = await Promise.all([findLicense(store, licenseKey), store.getYallaCodeByHash(hashYallaCode(code))]);
+  if (own) return store.getClientById(own.clientId);
+  return found?.client ?? null;
+}
+
+function productName(product: YallaProduct): string {
+  return product === "yalla_theme" ? "Yalla theme" : "Yalla LMS";
+}
+
+/**
+ * 238 POST /licenses/deactivate with a Yalla product: an account's own code
+ * bound to this site lets it go (counted against its releases: 429 when none
+ * is left). Anything else (an app's code, another site, an unknown code) is
+ * a 204 no-op.
+ */
+export async function deactivateYallaCode(store: DataStore, input: Record<string, unknown>, now: Date): Promise<ApiResult<never>> {
+  const key = typeof input.license_key === "string" ? input.license_key : "";
+  const siteUrl = typeof input.site_url === "string" ? normalizeSiteUrl(input.site_url) : null;
+  if (!key.trim() || !siteUrl) return bad("Send license_key (a YLMS- code) and site_url.");
+  const code = await store.getYallaCodeByHash(hashYallaCode(key));
+  if (!code) return { status: 204 };
+  const released = await releaseYallaSite(store, code, now, siteUrl);
+  if (!released.ok && released.reason === "limit") {
+    return { status: 429, body: { code: "rate_limited", message: "This code's site was released 3 times in the last 30 days. Release it again from your Yallapp dashboard later." } };
+  }
+  return { status: 204 };
+}
+
+/**
+ * 238 GET /theme/yalla/download: the newest published theme release (null:
+ * none yet) for a site whose code has the theme; the same 403 as any code
+ * without it, 400 without a `YLMS-` code and site.
+ */
+export async function yallaThemeDownload(store: DataStore, params: URLSearchParams, now: Date, options: YallaAnswerOptions = {}): Promise<ApiResult<PluginRelease | null>> {
+  const siteUrlRaw = params.get("site_url") ?? "";
+  const licenseKey = licenseKeyOfYallaLmsCode(params.get("license_key") ?? "");
+  const siteUrl = normalizeSiteUrl(siteUrlRaw);
+  if (!licenseKey || !siteUrl) return { status: 400, body: { code: "invalid_request", message: "license_key (a YLMS- code) and site_url are required." } };
+  const site: SiteInfo = { product: "yalla_theme", licenseKey, siteUrl, siteUrlRaw, pluginVersion: "0.0.0", wpVersion: null, lms: null, store: null, bookings: null };
+  const answer = await yallaLicense(store, site, now, "check", options);
+  if (answer.status !== 200) return answer;
+  if (answer.body.status !== "active") return notForYallaSite();
+  return { status: 200, body: latestRelease(await store.listReleases(), "yalla_theme") };
+}
+
+/**
+ * 238 GET /theme/yalla/info: the same for the Yalla theme (product yalla_theme, its releases in Admin › Plugin releases).
+ */
+export function yallaThemeUpdate(store: DataStore, params: URLSearchParams, now: Date, downloadUrl: (release: PluginRelease) => string, options: YallaAnswerOptions = {}): Promise<ApiResult<PluginReleaseBody>> {
+  return yallaLmsUpdate(store, params, now, downloadUrl, { ...options, product: "yalla_theme" });
 }
 
 /**
@@ -680,7 +836,9 @@ export async function yallaLmsUpdate(
   params: URLSearchParams,
   now: Date,
   downloadUrl: (release: PluginRelease) => string,
+  options: YallaAnswerOptions & { product?: YallaProduct } = {},
 ): Promise<ApiResult<PluginReleaseBody>> {
+  const product = options.product ?? YALLA_LMS_PRODUCT;
   const code = params.get("license_key") ?? "";
   const siteUrlRaw = params.get("site_url") ?? "";
   // The plugin's own version may carry a pre-release (1.0.0-alpha.1): its numbers are compared.
@@ -690,10 +848,10 @@ export async function yallaLmsUpdate(
   if (!licenseKey || !siteUrl || !parseVersion(version)) {
     return { status: 400, body: { code: "invalid_request", message: "license_key (a YLMS- code), site_url and version are required." } };
   }
-  const site: SiteInfo = { product: YALLA_LMS_PRODUCT, licenseKey, siteUrl, siteUrlRaw, pluginVersion: version, wpVersion: null, lms: null, store: null, bookings: null };
-  const answer = await yallaLmsLicense(store, site, now, "check");
+  const site: SiteInfo = { product, licenseKey, siteUrl, siteUrlRaw, pluginVersion: version, wpVersion: null, lms: null, store: null, bookings: null };
+  const answer = await yallaLicense(store, site, now, "check", options);
   if (answer.status !== 200 || answer.body.status !== "active") return { status: 204 };
-  const release = latestRelease(await store.listReleases(), YALLA_LMS_PRODUCT);
+  const release = latestRelease(await store.listReleases(), product);
   if (!release || compareVersions(release.version, version) <= 0) return { status: 204 };
   return {
     status: 200,
@@ -714,7 +872,7 @@ export async function yallaLmsUpdate(
  * site, checked as /plugin/yalla-lms/info checks them. 200 with no body when
  * the licence is active; 400 without a YLMS- code and site; 403 otherwise.
  */
-export async function yallaLmsTemplatePhotosAccess(store: DataStore, params: URLSearchParams, now: Date): Promise<ApiResult<null>> {
+export async function yallaLmsTemplatePhotosAccess(store: DataStore, params: URLSearchParams, now: Date, options: YallaAnswerOptions = {}): Promise<ApiResult<null>> {
   const code = params.get("license_key") ?? "";
   const siteUrlRaw = params.get("site_url") ?? "";
   const licenseKey = licenseKeyOfYallaLmsCode(code);
@@ -724,7 +882,7 @@ export async function yallaLmsTemplatePhotosAccess(store: DataStore, params: URL
   }
   const version = (params.get("version") ?? "").split("-")[0]!;
   const site: SiteInfo = { product: YALLA_LMS_PRODUCT, licenseKey, siteUrl, siteUrlRaw, pluginVersion: parseVersion(version) ? version : "0.0.0", wpVersion: null, lms: null, store: null, bookings: null };
-  const answer = await yallaLmsLicense(store, site, now, "check");
+  const answer = await yallaLicense(store, site, now, "check", options);
   if (answer.status !== 200 || answer.body.status !== "active") {
     return { status: 403, body: { code: "license_not_for_site", message: "This site has no active Yalla LMS licence." } };
   }

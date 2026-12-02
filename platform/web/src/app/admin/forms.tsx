@@ -177,6 +177,7 @@ export function ReleaseForm() {
         >
           <option value="yallapp">Yallapp plugin</option>
           <option value="yalla_lms">Yalla LMS</option>
+          <option value="yalla_theme">Yalla theme</option>
         </select>
       </div>
       <div className="flex flex-col gap-1.5">

@@ -1,5 +1,6 @@
 "use server";
 
+import { releaseFileBase } from "@/lib/license/service";
 import { createHash } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -398,7 +399,7 @@ export async function uploadReleaseAction(_: FormState, formData: FormData): Pro
     return { errors: { version: "This version already exists." }, values };
   }
   const id = newId();
-  const blobKey = `plugin/${parsed.data.product === "yalla_lms" ? "yalla-lms" : "yallapp"}-${parsed.data.version}-${id}.zip`;
+  const blobKey = `plugin/${releaseFileBase(parsed.data.product)}-${parsed.data.version}-${id}.zip`;
   await getBlobStore().put(blobKey, data, "application/zip");
   const release = {
     id,

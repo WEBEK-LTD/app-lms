@@ -221,6 +221,7 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/LicenseStatus' }
         '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/NotForSite' }
         '404': { $ref: '#/components/responses/NotFound' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
 
@@ -239,10 +240,19 @@ paths:
               properties:
                 license_key: { type: string }
                 site_url: { type: string, format: uri }
+                product:
+                  type: string
+                  enum: [yalla_lms, yalla_theme]
+                  description: |
+                    Roadmap 238. With a `YLMS-` code: an account's own code
+                    bound to this site lets it go (counted against its
+                    releases: 3 in 30 days, then 429). An app's code, another
+                    site, or an unknown code: 204, nothing changes.
       responses:
-        '204': { description: Released }
+        '204': { description: Released, or nothing to release }
         '400': { $ref: '#/components/responses/BadRequest' }
         '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
 
   /plugin/update:
     get:
@@ -302,6 +312,85 @@ paths:
               schema: { $ref: '#/components/schemas/PluginRelease' }
         '204': { description: 'Up to date, or no active Yalla LMS' }
         '400': { $ref: '#/components/responses/BadRequest' }
+
+  /plugin/yalla-lms/offer:
+    get:
+      tags: [Updates]
+      operationId: getYallaOffer
+      summary: Yalla LMS, the theme and the bundle with their prices
+      description: |
+        Roadmap 238. What can be bought, for the plugin and the theme to show:
+        Yalla LMS, the Yalla theme and both together, a year each. Without a
+        `license_key`, the list prices in dollars. With one (a `YLMS-` code,
+        an app's or an account's own), the account's currency, whether it
+        owns each item or its plan includes it, and its plan's discount
+        (0–40%, every item, while the plan is active). Nothing else about
+        the account: no name, email, plan or site. An unknown code gets the
+        list prices. Rate-limited per IP.
+      parameters:
+        - name: license_key
+          in: query
+          required: false
+          schema: { type: string, example: YLMS-7K2D-9QWE-4MNB }
+      responses:
+        '200':
+          description: The three items
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/YallaOffer' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /theme/yalla/info:
+    get:
+      tags: [Updates]
+      operationId: getYallaThemeUpdate
+      summary: Get the latest Yalla theme version
+      description: Roadmap 238. The Yalla theme's update check, answered like /plugin/yalla-lms/info, for a site whose code has the theme (its plan, or a purchase). Returns 204 when the site has the latest release, the code doesn't have the theme on this site, or the caller is rate-limited. The download link is signed and expires after a day.
+      parameters:
+        - name: license_key
+          in: query
+          required: true
+          description: A `YLMS-` code.
+          schema: { type: string, example: YLMS-7K2D-9QWE-4MNB }
+        - name: site_url
+          in: query
+          required: true
+          schema: { type: string, format: uri }
+        - name: version
+          in: query
+          required: true
+          description: The installed theme version; a pre-release suffix is ignored.
+          schema: { type: string, example: 1.3.2 }
+      responses:
+        '200':
+          description: A newer version is available
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PluginRelease' }
+        '204': { description: 'Up to date, or no active Yalla theme on this site' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+
+  /theme/yalla/download:
+    get:
+      tags: [Updates]
+      operationId: downloadYallaTheme
+      summary: Download the latest Yalla theme
+      description: Roadmap 238. For a site whose code has the theme, a 302 to a signed link to the newest published theme zip, valid for ten minutes. A code without the theme on this site, or an unknown code, answers 403 `license_not_for_site`. Rate-limited per IP.
+      parameters:
+        - name: license_key
+          in: query
+          required: true
+          schema: { type: string, example: YLMS-7K2D-9QWE-4MNB }
+        - name: site_url
+          in: query
+          required: true
+          schema: { type: string, format: uri }
+      responses:
+        '302': { description: To the signed zip link }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/NotForSite' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
 
   /plugin/yalla-lms/template-photos/{slug}.zip:
     get:
@@ -1245,7 +1334,7 @@ components:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
     NotForSite:
-      description: 75 The license's app doesn't run on a WordPress site (`license_not_for_site`).
+      description: 75 The license's app doesn't run on a WordPress site (`license_not_for_site`). 238 With a `product`, also an unknown `YLMS-` code, a product the code doesn't have, or another site than the code's.
       content:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
@@ -1291,8 +1380,19 @@ components:
         license_key: { type: string, description: 'The license key; with `product: yalla_lms`, the app''s Yalla LMS code (YLMS-…).', example: YALL-7K2D-9QWE-4MNB }
         product:
           type: string
-          enum: [yalla_lms]
-          description: Roadmap 237. Set by the Yalla LMS plugin; left out by the Yallapp plugin. Yalla LMS never takes the license's site and has nothing to deactivate.
+          enum: [yalla_lms, yalla_theme]
+          description: |
+            Roadmap 237. Set by the Yalla LMS plugin (`yalla_lms`) and 238 the
+            Yalla theme (`yalla_theme`), with a `YLMS-` code as `license_key`;
+            left out by the Yallapp plugin. Two kinds of code: an app's code
+            (its license key by another name), which never takes the
+            license's site; and 238 an account's own code, bought without a
+            plan, which its first activation binds to the site.
+
+            238 With a product, an unknown code, a product the code doesn't
+            have, and another site than the code's all answer the same 403
+            `license_not_for_site` (never 404 or 409), taking at least a
+            quarter of a second, so codes can't be found by trying.
         product_version: { type: string, description: 'Roadmap 237. The Yalla LMS plugin''s version.', example: 1.0.0 }
         site_url: { type: string, format: uri, example: 'https://your-academy.com' }
         plugin_version: { type: string, example: 0.1.0 }
@@ -1527,8 +1627,12 @@ components:
           enum: [active, expired, suspended, invalid]
         source:
           type: string
-          enum: [plan, addon]
-          description: "Roadmap 237. Yalla LMS only (`product: yalla_lms`), when active: whether the app has Yalla LMS through its plan (feature `yalla_lms`) or an add-on. Without either, activation answers 403 `license_not_for_site` and a check answers `expired`."
+          enum: [plan, addon, purchase]
+          description: "Roadmap 237/238. With a `product`, when active: where the code has the product from: its plan (features `yalla_lms`, `yalla_theme`; Business has both), an add-on (Yalla LMS), or a purchase (Dashboard › Yalla LMS & theme, a year at a time). A product the code never had answers 403 `license_not_for_site`; one it had answers `expired`."
+        products:
+          type: array
+          description: Roadmap 238. With a `product`, every product the code has now (whatever was asked).
+          items: { type: string, enum: [yalla_lms, yalla_theme] }
         plan: { type: [string, 'null'], enum: [starter, growth, pro, business, null], description: "The app's plan. Plans before Phase 13 were starter and pro; the old Starter became Growth." }
         features:
           type: array
@@ -1561,7 +1665,7 @@ components:
             `market`: food apps grown into marketplaces (the hosted API
             only). Unknown values are
             ignored.
-          items: { type: string, enum: [push, offline_downloads, auto_publish, ios, page_editor, page_editor_basic, card_payments, auto_rebuild, chat, loyalty, store_billing, studio, delivery, courier_app, food, rides, instructors, school, taxi, university, market] }
+          items: { type: string, enum: [push, offline_downloads, auto_publish, ios, page_editor, page_editor_basic, card_payments, auto_rebuild, chat, loyalty, store_billing, studio, delivery, courier_app, food, rides, instructors, school, taxi, university, market, travel, studio_motion, studio_templates, yalla_lms, yalla_theme] }
         chat:
           type: [object, 'null']
           description: |
@@ -1686,8 +1790,8 @@ components:
             The layout endpoint and `chat` already leave out what they turn off.
           additionalProperties: { type: boolean }
         limits:
-          type: object
-          description: The plan's limits; null means unlimited. Missing on older platforms.
+          type: [object, 'null']
+          description: The plan's limits; a null limit means unlimited. Missing on older platforms. Roadmap 238 null for an account's own Yalla code (no plan).
           properties:
             app_users: { type: [integer, 'null'], description: "App users on the hosted API. A WordPress site keeps its own users: no limit applies there." }
             languages: { type: [integer, 'null'], description: "App languages, the default included; any language counts, whoever translates it. The layout endpoint already sends at most this many." }
@@ -1795,9 +1899,53 @@ components:
           description: |
             When the plan ends. Roadmap 68: from plugin 0.4.6 the plugin pauses
             the app once this time has passed, even when its last answer said
-            `active` and the platform can't be reached.
+            `active` and the platform can't be reached. Roadmap 238: with a
+            `product`, when that product ends (its plan's end, or the bought
+            year's).
         checked_at: { type: string, format: date-time }
         message: { type: [string, 'null'], description: Shown to the site admin. }
+
+    YallaOffer:
+      type: object
+      additionalProperties: false
+      required: [currency, items]
+      description: Roadmap 238. Yalla LMS, the Yalla theme and both together, a year each.
+      properties:
+        currency: { type: string, enum: [USD, EGP], description: Dollars, or pounds for an account in Egypt. }
+        items:
+          type: array
+          minItems: 3
+          maxItems: 3
+          items:
+            type: object
+            additionalProperties: false
+            required: [product, owned, included, price, discount, final, buy_url]
+            properties:
+              product: { type: string, enum: [yalla_lms, yalla_theme, bundle] }
+              owned: { type: boolean, description: 'Bought and running (the bundle: both).' }
+              included: { type: boolean, description: 'Included by the plan, or an add-on (the bundle: both).' }
+              price:
+                type: object
+                additionalProperties: false
+                required: [amount, currency, billing]
+                properties:
+                  amount: { type: [string, 'null'], pattern: '^[0-9]+\.[0-9]{2}$', example: '400.00', description: The list price; null when it can't be shown in this currency yet. }
+                  currency: { type: string, enum: [USD, EGP] }
+                  billing: { type: string, enum: [year] }
+              discount:
+                type: [object, 'null']
+                additionalProperties: false
+                required: [percent]
+                properties:
+                  percent: { type: integer, minimum: 1, maximum: 40 }
+              final:
+                type: object
+                additionalProperties: false
+                required: [amount, currency]
+                properties:
+                  amount: { type: [string, 'null'], pattern: '^[0-9]+\.[0-9]{2}$', example: '320.00' }
+                  currency: { type: string, enum: [USD, EGP] }
+              buy_url: { type: string, format: uri, description: Dashboard › Yalla LMS & theme with this item chosen. }
 
     PluginRelease:
       type: object

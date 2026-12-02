@@ -1156,6 +1156,13 @@
       "when": 1796053010791,
       "tag": "0181_plugin_release_product",
       "breakpoints": true
+    },
+    {
+      "idx": 166,
+      "version": "5",
+      "when": 1796188614904,
+      "tag": "0182_yalla_products",
+      "breakpoints": true
     }
   ]
 }

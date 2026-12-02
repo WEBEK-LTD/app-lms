@@ -6,6 +6,7 @@ import { sendPlanPaidMail } from "../billing/plan-mail";
 import { completePlanPayment } from "../billing/plan-payment";
 import { sendStoragePaidMail } from "../media/mail";
 import { afterAddonPaid } from "../addons/notify";
+import { afterYallaPaid, YALLA_PAGE } from "../yalla/notify";
 import { fulfilmentOf } from "../catalog/fulfilment";
 import { completePayment, deliverPaidOrder, newOrderMailValues } from "../catalog/payment";
 import { accountForOrder } from "../catalog/settings";
@@ -71,7 +72,8 @@ export async function settlePlanPayment(token: string, trigger: Trigger): Promis
 export async function settlePlanRecord(store: DataStore, payment: PlanPayment, trigger: Trigger): Promise<Settled> {
   const client = await store.getClientById(payment.clientId);
   // 51 Storage packs come back to the Media page; 133 add-ons to the Add-ons page.
-  const page = client?.status !== "active" ? "/pending" : payment.purpose === "storage" ? "/dashboard/media" : payment.purpose === "addon" ? "/dashboard/addons" : "/dashboard/license";
+  // 238 Yalla LMS & theme back to their page, also for an account without a plan.
+  const page = payment.purpose === "yalla" ? YALLA_PAGE : client?.status !== "active" ? "/pending" : payment.purpose === "storage" ? "/dashboard/media" : payment.purpose === "addon" ? "/dashboard/addons" : "/dashboard/license";
   const failed: Settled = { status: "failed", path: `${page}?payment=failed` };
   if ((payment.paymentProvider ?? "iyzico") !== trigger.provider) return failed;
   const account = await yallappAccountFor(store, trigger.provider, encryptionKey());
@@ -98,6 +100,12 @@ export async function settlePlanRecord(store: DataStore, payment: PlanPayment, t
     await sendStoragePaidMail(store, client, outcome);
     return { status: "paid", path: "/dashboard/media?payment=paid", paidApp: payment.appId };
   }
+  // 238 Yalla LMS & theme: the client's email (the code is on the page) and phone.
+  if (outcome.kind === "yalla_paid") {
+    await afterYallaPaid(store, client, outcome.payment, outcome.entitlements);
+    return { status: "paid", path: `${YALLA_PAGE}?payment=paid`, paidApp: null };
+  }
+  if (payment.purpose === "yalla") return { status: outcome.kind === "already_paid" ? "already_paid" : "paid", path: `${YALLA_PAGE}?payment=paid`, paidApp: null };
   // 133 An add-on: the client's email and phone, and the team's task for a service.
   if (outcome.kind === "addon_paid") {
     const app = payment.appId ? await store.getAppById(payment.appId) : null;

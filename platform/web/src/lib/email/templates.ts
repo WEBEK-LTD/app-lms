@@ -85,6 +85,9 @@ export type EmailTemplateKey =
   // 133 Add-ons
   | "addon_added"
   | "addon_ends_soon"
+  // 238
+  | "yalla_bought"
+  | "yalla_ends_soon"
   | "addon_task"
   // 86.4 The weekly summary
   | "weekly_summary"
@@ -858,6 +861,34 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     ],
     subject: "{{app_name}}: {{addon}} ends on {{end_date}}",
     body: "Hello {{name}},\n\n{{addon}} of {{app_name}} ends on {{end_date}}. To keep it, renew it on your Add-ons page:\n{{addons_url}}" + SIGNATURE,
+  },
+  // 238 Yalla LMS & theme
+  {
+    key: "yalla_bought",
+    name: "Yalla LMS & theme bought",
+    description: "To a client when Yalla LMS, the Yalla theme or both are paid by card (bought or renewed). The code itself is never in the email: the dashboard shows it.",
+    placeholders: [
+      NAME,
+      { name: "item", description: "What was bought", sample: "Yalla LMS and the Yalla theme" },
+      { name: "until_line", description: "Until when it runs, and a blank line", sample: "It runs until 2 Dec 2027.\n\n" },
+      { name: "payment_line", description: "The payment and its receipt, and a blank line", sample: "Paid: USD 400 by card through iyzico.\nReceipt: https://yallapp.com.tr/dashboard/license/receipts/0f8e\n\n" },
+      { name: "page_url", description: "Dashboard › Yalla LMS & theme, where the code and the site are", sample: "https://yallapp.com.tr/dashboard/yalla" },
+    ],
+    subject: "{{item}}: thanks for your payment",
+    body: "Hello {{name}},\n\nThanks for your payment. You now have {{item}} for a year.\n\n{{until_line}}{{payment_line}}Your code, the site it's on and your downloads: {{page_url}}" + SIGNATURE,
+  },
+  {
+    key: "yalla_ends_soon",
+    name: "Yalla LMS & theme ends soon",
+    description: "To a client 7 days before Yalla LMS or the Yalla theme they bought ends, unless they cancelled the renewal.",
+    placeholders: [
+      NAME,
+      { name: "item", description: "What ends", sample: "Yalla LMS" },
+      { name: "end_date", description: "When it ends", sample: "2 Dec 2027" },
+      { name: "page_url", description: "Dashboard › Yalla LMS & theme, to renew", sample: "https://yallapp.com.tr/dashboard/yalla" },
+    ],
+    subject: "{{item}} ends on {{end_date}}",
+    body: "Hello {{name}},\n\n{{item}} ends on {{end_date}}. To keep its updates and licence, renew it for another year:\n{{page_url}}" + SIGNATURE,
   },
   {
     key: "addon_task",

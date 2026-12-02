@@ -336,12 +336,14 @@ export function readCouponForm(input: {
 
 /** 11.6 A coupon's use on a payment, recorded with it (133 a plan's or an add-on's). */
 export function redemptionOf(coupon: Extract<CouponCheck, { ok: true }>, payment: PlanPayment, status: "pending" | "redeemed", now: Date) {
+  // 238 Coupons apply to plans and add-ons only, which always carry a plan; a Yalla LMS & theme purchase takes none.
+  if (!payment.plan) throw new Error("A coupon applies only to a payment with a plan");
   return {
     couponId: coupon.coupon.id,
     paymentId: payment.id,
     clientId: payment.clientId,
     code: coupon.coupon.code,
-    plan: payment.plan,
+    plan: payment.plan as Plan,
     fullCents: coupon.fullCents,
     discountCents: coupon.discountCents,
     currency: payment.currency,

@@ -10,6 +10,7 @@ import { appUrl, internalJobSecret } from "@/lib/env";
 import { errorResponse, hasBearerToken, json } from "@/lib/http";
 import { runDailyNotices } from "@/lib/notices";
 import { remindEndingAddons } from "@/lib/addons/notify";
+import { remindEndingYalla } from "@/lib/yalla/notify";
 import { effectivePlans } from "@/lib/entitlements";
 import { cancelStaleUploads } from "@/lib/media/files";
 import { getMediaStorage } from "@/lib/media/storage";
@@ -106,6 +107,10 @@ async function runDaily(store: DataStore, now: Date) {
   const addonReminders = await remindEndingAddons(deps).then((made) => made.length).catch((e: unknown) => {
     console.error(`[daily] add-ons: ${e instanceof Error ? e.message : String(e)}`);
     return null;
+  });
+  // 238 Yalla LMS & theme ending in 7 days (still renewing): an email to renew them.
+  await remindEndingYalla(deps).catch((e: unknown) => {
+    console.error(`[daily] Yalla LMS & theme: ${e instanceof Error ? e.message : String(e)}`);
   });
   // 77 Chat messages kept a year, with a notice 30 days before.
   const chat = await runChatRetention({ ...deps, storage: getMediaStorage() }).catch((e: unknown) => {

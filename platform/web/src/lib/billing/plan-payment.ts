@@ -1,4 +1,5 @@
 import { activateClient, type ActivationOutcome } from "../admin/clients";
+import { applyPaidYalla, type YallaApplied } from "../yalla/payment";
 import { newId, randomToken, sha256Hex } from "../crypto/tokens";
 import type { DataStore } from "../data/store";
 import type { App, Client, PlanPayment, StoragePack, User } from "../data/types";
@@ -171,6 +172,8 @@ export type PlanPaymentOutcome =
   | { kind: "storage_paid"; payment: PlanPayment; packs: StoragePack[] }
   /** 133 An add-on bought or renewed. */
   | { kind: "addon_paid"; payment: PlanPayment; addon: AppAddon }
+  /** 238 Yalla LMS, the theme or both bought or renewed for the account. */
+  | ({ kind: "yalla_paid"; payment: PlanPayment } & YallaApplied)
   | { kind: "already_paid" }
   /** 37 Kashier or Fawaterk haven't confirmed it (yet): it stays pending, and their webhook may still confirm it. */
   | { kind: "pending" }
@@ -232,12 +235,18 @@ export async function completePlanPayment(
     const packs = await applyPaidPacks(deps.store, paid, license?.expiresAt ?? deps.now, deps.now);
     return { kind: "storage_paid", payment: paid, packs };
   }
+  // 238 Yalla LMS & theme: a year of each product it buys, for the account.
+  if (payment.purpose === "yalla") {
+    const applied = await applyPaidYalla(deps.store, paid, deps.now, deps.encryptionKey);
+    return { kind: "yalla_paid", payment: paid, ...applied };
+  }
   // 133 An add-on runs for its own period from today (or from its end, when it's renewed).
   if (payment.purpose === "addon") {
     const addon = await applyPaidAddon(deps.store, paid, deps.now);
     return { kind: "addon_paid", payment: paid, addon };
   }
   // 13.3 An upgrade starts now with the old plan's days credited; a downgrade starts when the paid period ends.
+  if (!payment.plan) throw new Error(`Plan payment ${payment.id} has no plan`);
   const plans = await getPlans(deps.store);
   const change = planChangeFor(license, plans[payment.plan], payment.months, plans, deps.now);
   const activation = await activateClient(

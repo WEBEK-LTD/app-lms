@@ -17,6 +17,7 @@ export default async function ReleasesPage() {
   const latest = latestRelease(releases);
   // 237 Yalla LMS's releases sit in the same list, each named.
   const latestLms = latestRelease(releases, "yalla_lms");
+  const latestTheme = latestRelease(releases, "yalla_theme");
 
   return (
     <>
@@ -26,6 +27,7 @@ export default async function ReleasesPage() {
           The newest published plugin version is what sites get from the update API and what clients download.
           {latest ? ` Now: ${latest.version}.` : " Nothing is published yet."}
           {latestLms ? ` Yalla LMS: ${latestLms.version}.` : ""}
+          {latestTheme ? ` Yalla theme: ${latestTheme.version}.` : ""}
         </span>
       </div>
 
@@ -50,7 +52,7 @@ export default async function ReleasesPage() {
                 <li key={release.id} className="flex flex-wrap items-start gap-3 border-b border-line-soft px-5 py-4 last:border-b-0">
                   <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-1">
                     <span className="flex flex-wrap items-center gap-2 text-[15px] font-bold">
-                      {release.product === "yalla_lms" ? "Yalla LMS " : ""}
+                      {release.product === "yalla_lms" ? "Yalla LMS " : release.product === "yalla_theme" ? "Yalla theme " : ""}
                       {release.version}
                       {release.published ? <Badge tone="success">Published</Badge> : <Badge tone="neutral">Draft</Badge>}
                       {latest?.id === release.id ? <Badge tone="info">Latest</Badge> : null}
