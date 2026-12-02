@@ -271,8 +271,10 @@ final class Instructors {
 
 	/** Capability (the caller checked the nonce). */
 	private static function guard( $action ) {
-		if ( ! current_user_can( 'manage_options' ) || ( 'yalla_instructor_add' === $action && ! current_user_can( 'create_users' ) ) ) {
-			wp_die( esc_html__( 'Only administrators can manage instructors.', 'yalla-lms' ), 403 );
+		// Administrators, or a team role with Instructors (the team adds only instructor accounts, see handle_add()).
+		$admin = current_user_can( 'manage_options' ) && ( 'yalla_instructor_add' !== $action || current_user_can( 'create_users' ) );
+		if ( ! $admin && ! ( ! current_user_can( 'manage_options' ) && \YallaLMS\Admin\Access::can( 'instructors' ) ) ) {
+			wp_die( esc_html__( 'You do not have permission to manage instructors.', 'yalla-lms' ), 403 );
 		}
 	}
 
@@ -294,6 +296,9 @@ final class Instructors {
 		if ( $u ) {
 			if ( user_can( $u, 'manage_options' ) ) {
 				self::done( 'b', __( 'Administrators can already teach.', 'yalla-lms' ) );
+			}
+			if ( ! Yalla_Admin::may_act_on( $u->ID ) ) {
+				self::done( 'b', __( 'You can’t change this account here.', 'yalla-lms' ) );
 			}
 			self::approve( $u->ID, false );
 			/* translators: %s: name */
@@ -336,7 +341,7 @@ final class Instructors {
 		$uid = isset( $_POST['user'] ) ? absint( $_POST['user'] ) : 0;
 		$to  = isset( $_POST['to'] ) ? sanitize_key( wp_unslash( $_POST['to'] ) ) : '';
 		$u   = get_userdata( $uid );
-		if ( ! $u || user_can( $u, 'manage_options' ) || get_current_user_id() === $uid ) {
+		if ( ! $u || user_can( $u, 'manage_options' ) || get_current_user_id() === $uid || ! Yalla_Admin::may_act_on( $uid ) ) {
 			self::done( 'b', __( 'You can’t change this account here.', 'yalla-lms' ) );
 		}
 		$back = isset( $_POST['back'] ) && 'user' === $_POST['back'] ? array( 'user' => $uid ) : array();

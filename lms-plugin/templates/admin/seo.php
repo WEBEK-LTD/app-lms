@@ -37,6 +37,9 @@ $ys_tabs = array(
 	'settings'  => array( 'settings', __( 'Settings', 'yalla-lms' ) ),
 );
 $ys_tab  = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'overview'; // phpcs:ignore WordPress.Security.NonceVerification
+if ( ! current_user_can( 'manage_options' ) ) {
+	unset( $ys_tabs['analytics'] ); // Administrators only (Seo_Admin::ADMIN_TABS).
+}
 $ys_tab  = isset( $ys_tabs[ $ys_tab ] ) ? $ys_tab : 'overview';
 $ys_o    = Seo::all();
 $ys_on   = Seo::enabled();
@@ -183,7 +186,7 @@ switch ( $ys_tab ) :
 				<span class="ys-dot" aria-hidden="true"><?php UI::e_icon( $ys_c['ok'] ? 'check' : ( $ys_c['weight'] >= 1.5 ? 'x' : 'info' ), 14 ); ?></span>
 				<div class="ys-check-t"><b><?php echo esc_html( $ys_c['label'] ); ?></b><?php echo '' !== $ys_c['detail'] ? '<span>' . esc_html( $ys_c['detail'] ) . '</span>' : ''; ?></div>
 				<?php
-				if ( ! $ys_c['ok'] ) {
+				if ( ! $ys_c['ok'] && ! empty( $ys_c['fix'] ) ) {
 					$ys_f = $ys_c['fix'];
 					if ( 'post' === $ys_f['type'] ) {
 						$ys_action( 'fix', $ys_f['label'], array( 'fix' => $ys_f['fix'] ), 'yl-btn', '', (string) $ys_f['confirm'] );
@@ -400,7 +403,9 @@ switch ( $ys_tab ) :
 		$ys_text( 'verify_seznam', 'Seznam', __( 'search.seznam.cz/wmt › Add site › Meta tag. For visitors in the Czech Republic.', 'yalla-lms' ), '', true );
 		$ys_text( 'verify_pinterest', 'Pinterest', __( 'Pinterest › Settings › Claimed accounts › Website › HTML tag.', 'yalla-lms' ), '', true );
 		$ys_text( 'verify_facebook', 'Facebook', __( 'Meta Business Suite › Brand safety › Domains › Meta tag.', 'yalla-lms' ), '', true );
-		$ys_area( 'verify_extra', __( 'Other meta tags', 'yalla-lms' ), __( 'Any other verification <meta> tag, as given. Only meta tags are kept.', 'yalla-lms' ), '<meta name="…" content="…">', true );
+		if ( current_user_can( 'manage_options' ) ) {
+			$ys_area( 'verify_extra', __( 'Other meta tags', 'yalla-lms' ), __( 'Any other verification <meta> tag, as given. Only meta tags are kept.', 'yalla-lms' ), '<meta name="…" content="…">', true );
+		}
 		$ys_section( __( 'Instant indexing', 'yalla-lms' ), __( 'IndexNow tells Bing, Yandex, Seznam, Naver and Yep about a page the moment it is published, changed or removed; Yahoo and DuckDuckGo read Bing\'s index. Google reads the sitemap instead.', 'yalla-lms' ) );
 		$ys_toggle( 'indexnow', __( 'IndexNow', 'yalla-lms' ) );
 		$ys_toggle( 'indexnow_publish', __( 'When a page is published', 'yalla-lms' ) );

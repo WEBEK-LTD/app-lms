@@ -845,8 +845,8 @@ final class Memberships {
 	}
 
 	private static function admin_guard( $action ) {
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Only administrators can do this.', 'yalla-lms' ), 403 );
+		if ( ! \YallaLMS\Admin\Access::can( 'memberships' ) ) {
+			wp_die( esc_html__( 'You do not have permission to do this.', 'yalla-lms' ), 403 );
 		}
 		check_admin_referer( $action );
 	}

@@ -1,0 +1,143 @@
+/* Yalla Admin › Email Campaigns (templates/admin/campaigns.php). Built on admin.css tokens: light and dark, LTR and RTL. */
+.yl-root .ylc-hd-act,.yl-root .ylc-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.yl-root .ylc-act{display:inline-flex;margin:0}
+.yl-root .ylc-small{font-size:13px}
+.yl-root .ylc-lead{margin:-6px 0 18px;max-width:720px}
+.yl-root [dir="rtl"] .ylc-flip,.yl-root[dir="rtl"] .ylc-flip{transform:scaleX(-1)}
+.yl-root .ylc-default{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);border:0;padding:0;margin:-1px}
+
+/* Template gallery. */
+.yl-root .ylc-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.yl-root .ylc-tpl{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.yl-root .ylc-thumb{position:relative;height:300px;overflow:hidden;background:#f2f2f4;border-bottom:1px solid var(--line)}
+.yl-root .ylc-thumb iframe{position:absolute;top:0;left:50%;width:680px;height:1000px;border:0;transform:translateX(-50%) scale(.42);transform-origin:top center;pointer-events:none;background:#f2f2f4}
+.yl-root .ylc-thumb-empty{display:grid;place-items:center;color:var(--mut)}
+.yl-root .ylc-tpl-t{padding:14px 16px 6px;display:flex;flex-direction:column;gap:3px;flex:1}
+.yl-root .ylc-tpl-t b{font-size:15px;font-weight:600}
+.yl-root .ylc-tpl-t span{font-size:13px;line-height:1.5}
+.yl-root .ylc-tpl-a{display:flex;gap:8px;flex-wrap:wrap;padding:10px 16px 16px}
+.yl-root .ylc-tpl-a .yl-btn{height:36px;padding:0 14px;font-size:13.5px}
+
+/* List. */
+.yl-root .ylc-list{padding:6px 0;margin-bottom:14px}
+.yl-root .ylc-tbl td{vertical-align:top}
+.yl-root .ylc-name{min-width:220px;white-space:normal}
+.yl-root .ylc-name a{color:var(--ink);text-decoration:none}
+.yl-root .ylc-name a:hover b{text-decoration:underline}
+.yl-root .ylc-name>span{display:block;font-size:13px;margin-top:2px}
+.yl-root .ylc-num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.yl-root .ylc-bad{color:var(--bad)}
+.yl-root .ylc-end{text-align:end}
+.yl-root .ylc-end .ylc-row{justify-content:flex-end;flex-wrap:nowrap}
+.yl-root .ylc-tbl .yl-btn{height:34px;padding:0 12px;font-size:13px}
+.yl-root .ylc-icon-only{width:34px;padding:0!important;justify-content:center}
+.yl-root .ylc-empty{padding:40px 24px;text-align:center}
+.yl-root .ylc-empty p{max-width:520px;margin:6px auto 18px}
+.yl-root .ylc-speed{padding:4px 22px}
+.yl-root .ylc-speed .yl-f{border-bottom:0}
+.yl-root .ylc-narrow{max-width:120px}
+
+/* Editor. */
+.yl-root .ylc-edit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:16px;align-items:start}
+.yl-root .ylc-main{display:grid;gap:14px;min-width:0}
+.yl-root .ylc-main>.yl-tile{padding:6px 22px 18px}
+.yl-root .ylc-main .yl-h2{margin:14px 0 4px}
+.yl-root .ylc-design-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0 6px}
+.yl-root .ylc-design-hd .yl-h2{margin:4px 0}
+.yl-root .ylc-more{margin-top:6px;border-top:1px solid var(--line-2);padding-top:10px}
+.yl-root .ylc-more summary,.yl-root .ylc-tpls summary{cursor:pointer;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;padding:6px 0;list-style:none}
+.yl-root .ylc-more summary::-webkit-details-marker,.yl-root .ylc-tpls summary::-webkit-details-marker,.yl-root .ylc-block>summary::-webkit-details-marker{display:none}
+.yl-root .ylc-tpls{border:1px solid var(--line);border-radius:12px;padding:6px 14px;margin:6px 0 14px;background:var(--bg-2)}
+.yl-root .ylc-tpl-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;padding:6px 0 12px}
+.yl-root .ylc-tpl-btn{display:flex;flex-direction:column;gap:6px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--tile);color:var(--ink);cursor:pointer;font:inherit;text-align:start}
+.yl-root .ylc-tpl-btn:hover,.yl-root .ylc-tpl-btn:focus-visible{border-color:var(--ink-2);outline:none}
+.yl-root .ylc-tpl-btn b{font-size:12.5px;font-weight:600;line-height:1.35}
+.yl-root .ylc-mini{position:relative;display:block;height:140px;overflow:hidden;border-radius:6px;background:#f2f2f4}
+.yl-root .ylc-mini iframe{position:absolute;top:0;left:50%;width:680px;height:800px;border:0;transform:translateX(-50%) scale(.17);transform-origin:top center;pointer-events:none}
+
+/* Blocks. */
+.yl-root .ylc-blocks{display:grid;gap:8px}
+.yl-root .ylc-none{margin:8px 0}
+.yl-root .ylc-block{border:1px solid var(--line);border-radius:12px;background:var(--bg-2)}
+.yl-root .ylc-block[open]{background:var(--tile)}
+.yl-root .ylc-block>summary{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;cursor:pointer;list-style:none;min-height:44px}
+.yl-root[dir="rtl"] .ylc-block>summary{padding:8px 14px 8px 8px}
+.yl-root .ylc-block>summary b{font-size:14px;font-weight:600;flex:none}
+.yl-root .ylc-peek{flex:1;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yl-root .ylc-tools{display:flex;gap:2px;flex:none}
+.yl-root .ylc-mv{width:32px;height:32px;padding:0!important;justify-content:center;font-size:16px;line-height:1}
+.yl-root .ylc-mv:disabled{opacity:.35;cursor:default}
+.yl-root .ylc-block-b{display:grid;gap:12px;padding:4px 14px 16px;border-top:1px solid var(--line-2)}
+.yl-root .ylc-fld{display:grid;gap:6px;padding-top:10px}
+.yl-root .ylc-fld-l{font-size:13px;font-weight:600;color:var(--ink-2)}
+.yl-root .ylc-fld small{font-size:12.5px;line-height:1.5}
+.yl-root .ylc-fld textarea{min-height:96px;resize:vertical}
+.yl-root .ylc-fld .yl-tg{justify-self:start}
+.yl-root .ylc-imgf{display:flex;gap:8px}
+.yl-root .ylc-imgf .yl-field{flex:1;min-width:0}
+.yl-root .ylc-color{width:56px;height:38px;padding:2px;border:1px solid var(--line);border-radius:10px;background:var(--input)}
+.yl-root .ylc-cards{display:grid;gap:10px}
+.yl-root .ylc-card{border:1px dashed var(--line);border-radius:10px;padding:4px 12px 12px}
+.yl-root .ylc-card-hd{display:flex;align-items:center;justify-content:space-between;padding-top:8px}
+.yl-root .ylc-card-hd .yl-btn{height:30px;padding:0 10px;font-size:12.5px}
+.yl-root .ylc-add{display:flex;gap:8px;margin-top:12px}
+.yl-root .ylc-add select{max-width:240px}
+.yl-root .ylc-style{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line-2)}
+.yl-root .ylc-style label{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-2)}
+.yl-root .ylc-style input[type="color"]{width:44px;height:32px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--input)}
+.yl-root .ylc-style select{height:34px;width:auto}
+.yl-root .ylc-code{min-height:420px;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr;text-align:left}
+.yl-root .ylc-html .CodeMirror{height:460px;border:1px solid var(--line);border-radius:10px;font-size:12.5px;direction:ltr;text-align:left}
+.yl-root .ylc-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px}
+.yl-root .ylc-tags code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--chip);padding:3px 7px;border-radius:6px;color:var(--ink-2);direction:ltr}
+
+/* Audience. */
+.yl-root .ylc-count{font-size:13.5px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-variant-numeric:tabular-nums}
+.yl-root .ylc-count:empty{display:none}
+.yl-root .ylc-count.is-zero{background:var(--warn-soft);color:var(--warn)}
+.yl-root .ylc-courses{display:grid;gap:8px}
+.yl-root .ylc-multi{height:auto;min-height:120px;padding:6px;background:var(--input);color:var(--ink);border:1px solid var(--line);border-radius:12px}
+.yl-root .ylc-multi option{padding:6px 8px;border-radius:6px;background:transparent;color:var(--ink)}
+.yl-root .ylc-multi option:checked{background:var(--chip);color:var(--ink)}
+
+/* Send. */
+.yl-root .ylc-send{padding:16px 22px!important;display:grid;gap:12px}
+.yl-root .ylc-send-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.yl-root .ylc-grow{flex:1}
+.yl-root .ylc-test{max-width:240px}
+.yl-root .ylc-when{max-width:220px}
+
+/* Preview. */
+.yl-root .ylc-pv{position:sticky;top:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.yl-root .ylc-pv-hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.yl-root .ylc-pv-hd .yl-seg span{display:inline-flex;align-items:center;gap:6px}
+.yl-root .ylc-pv-frame{height:calc(100vh - 190px);min-height:520px;border-radius:12px;overflow:hidden;background:#f2f2f4;border:1px solid var(--line);display:flex;justify-content:center}
+.yl-root .ylc-pv-frame iframe{width:100%;height:100%;border:0;background:#f2f2f4;transition:width .2s}
+.yl-root .ylc-pv-frame.is-mobile iframe{width:380px;border-inline:1px solid var(--line)}
+.yl-root .ylc-pv-static{position:static}
+
+/* Report. */
+.yl-root .ylc-report-hd{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 20px;margin-bottom:14px}
+.yl-root .ylc-progress{padding:16px 20px;margin-bottom:14px;display:grid;gap:8px}
+.yl-root .ylc-bar{height:8px;border-radius:99px;background:var(--chip);overflow:hidden}
+.yl-root .ylc-bar span{display:block;height:100%;background:var(--brand);border-radius:99px}
+.yl-root .ylc-note{margin:-4px 0 14px}
+.yl-root .ylc-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:16px;align-items:start}
+.yl-root .ylc-split>.yl-tile:first-child{padding:6px 20px 18px}
+.yl-root .ylc-url code{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;direction:ltr}
+.yl-root .ylc-gap-top{margin-top:22px}
+
+@media (max-width:1180px){
+	.yl-root .ylc-edit,.yl-root .ylc-split{grid-template-columns:minmax(0,1fr)}
+	.yl-root .ylc-pv{position:static}
+	.yl-root .ylc-pv-frame{height:640px}
+}
+@media (max-width:640px){
+	.yl-root .ylc-main>.yl-tile{padding:4px 16px 16px}
+	.yl-root .ylc-add{flex-wrap:wrap}
+	.yl-root .ylc-test,.yl-root .ylc-when{max-width:none;flex:1}
+}
+.yl-root .ylc-main>.yl-tile,.yl-root .ylc-html,.yl-root .ylc-builder{min-width:0;max-width:100%}
+.yl-root .ylc-design{overflow:hidden}
+.yl-root .ylc-html .CodeMirror{width:100%;max-width:100%;box-sizing:border-box}
+.yl-root .ylc-html .CodeMirror-code{text-align:left}

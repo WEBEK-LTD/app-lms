@@ -588,7 +588,7 @@ final class Auth_Service {
 	 * @return bool
 	 */
 	public function wants_two_step( WP_User $user ) {
-		if ( user_can( $user, 'manage_options' ) || user_can( $user, 'teach_yalla_lms' ) ) {
+		if ( user_can( $user, 'manage_options' ) || user_can( $user, 'teach_yalla_lms' ) || \YallaLMS\Admin\Access::is_team( $user ) ) {
 			return $this->settings->enabled( 'login.two_step_login_for_admins_and_instructors' );
 		}
 		return $this->settings->enabled( 'account.students_can_turn_on_two_step_login' ) && (bool) get_user_meta( $user->ID, 'yalla_two_step', true );

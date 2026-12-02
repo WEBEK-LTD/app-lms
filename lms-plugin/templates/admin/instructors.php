@@ -64,9 +64,11 @@ if ( $u ) :
 	<h1 class="yl-h1"><?php echo esc_html( Builder_Rest::user_name( $u ) ); ?></h1>
 </div>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
+	<?php if ( current_user_can( 'edit_user', $u->ID ) ) : ?>
 	<a class="yl-btn" href="<?php echo esc_url( get_edit_user_link( $u->ID ) ); ?>"><?php UI::e_icon( 'user-pen', 15 ); ?><?php esc_html_e( 'Edit profile', 'yalla-lms' ); ?></a>
+	<?php endif; ?>
 	<?php
-	if ( ! $is_adm && get_current_user_id() !== $u->ID ) {
+	if ( ! $is_adm && get_current_user_id() !== $u->ID && Yalla_Admin::may_act_on( $u->ID ) ) {
 		if ( 'pending' === $st ) {
 			$action_btn( $u->ID, 'reject', __( 'Decline', 'yalla-lms' ), '', __( 'Decline this application?', 'yalla-lms' ) );
 			$action_btn( $u->ID, 'approve', __( 'Approve', 'yalla-lms' ), 'pri', '', 'user' );
@@ -170,7 +172,9 @@ $approval = $settings->enabled( 'general.approve_new_instructors_manually' );
 <div class="yl-hd">
 <div><div class="yl-mut" style="font-size:14px"><?php echo esc_html( sprintf( /* translators: %s: number */ _n( '%s instructor', '%s instructors', $counts['all'], 'yalla-lms' ), number_format( $counts['all'] ) ) ); ?></div><h1 class="yl-h1"><?php esc_html_e( 'Instructors', 'yalla-lms' ); ?></h1></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
+	<?php if ( current_user_can( 'manage_options' ) ) : ?>
 	<a class="yl-btn" href="<?php echo esc_url( Yalla_Admin::url( 'settings', array( 'tab' => 'general' ) ) ); ?>"><?php UI::e_icon( 'settings', 15 ); ?><?php esc_html_e( 'Instructor settings', 'yalla-lms' ); ?></a>
+	<?php endif; ?>
 	<a class="yl-btn pri" href="<?php echo esc_url( Yalla_Admin::url( 'instructors', array( 'add' => 1 ) ) ); ?>"><?php UI::e_icon( 'user-plus', 16 ); ?><?php esc_html_e( 'Add instructor', 'yalla-lms' ); ?></a>
 </div>
 </div>

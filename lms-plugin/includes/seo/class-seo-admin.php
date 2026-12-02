@@ -33,6 +33,34 @@ final class Seo_Admin {
 		'settings'  => array( 'enabled', 'step_aside' ),
 	);
 
+	/**
+	 * Tabs only administrators save: analytics loads outside scripts (a tag
+	 * manager container can run any code) on every page an administrator opens.
+	 */
+	const ADMIN_TABS = array( 'analytics' );
+
+	/** Settings only administrators change on tabs the SEO team area can save: raw head markup. */
+	const ADMIN_KEYS = array( 'verify_extra', 'ga4', 'gtm', 'yandex_metrica', 'clarity', 'analytics_skip_admin' );
+
+	/**
+	 * Whether the current person may make a redirect lead to this target:
+	 * administrators anywhere, the team only within this site.
+	 *
+	 * @param string $to Target (a path, or a full address).
+	 * @return bool
+	 */
+	public static function target_allowed( $to ) {
+		if ( current_user_can( 'manage_options' ) || '' === (string) $to ) {
+			return true;
+		}
+		$to = (string) $to;
+		if ( 0 === strpos( $to, '/' ) ) {
+			return 0 !== strpos( $to, '//' ) && 0 !== strpos( $to, '/\\' );
+		}
+		$host = strtolower( (string) wp_parse_url( $to, PHP_URL_HOST ) );
+		return '' !== $host && strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) === $host;
+	}
+
 	/** Separators a title can use. */
 	const SEPARATORS = array( '|', '–', '—', '·', '•', ':', '/' );
 
@@ -67,8 +95,8 @@ final class Seo_Admin {
 	 * @param string $action Action (without the prefix).
 	 */
 	private function guard( $action ) {
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Only administrators can do this.', 'yalla-lms' ), 403 );
+		if ( ! \YallaLMS\Admin\Access::can( 'seo' ) ) {
+			wp_die( esc_html__( 'You do not have permission to do this.', 'yalla-lms' ), 403 );
 		}
 		check_admin_referer( 'yalla_lms_seo_' . $action );
 	}
@@ -268,11 +296,18 @@ final class Seo_Admin {
 		if ( ! isset( self::TAB_KEYS[ $tab ] ) ) {
 			$this->back( 'overview' );
 		}
+		if ( in_array( $tab, self::ADMIN_TABS, true ) && ! current_user_can( 'manage_options' ) ) {
+			self::flash( 'b', __( 'Only administrators can change this.', 'yalla-lms' ) );
+			$this->back( 'overview' );
+		}
 		$in     = isset( $_POST['seo'] ) && is_array( $_POST['seo'] ) ? wp_unslash( $_POST['seo'] ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce checked in guard(); every value is cleaned in clean().
 		$before = Seo::all();
 		$bad    = array();
 		$save   = array();
 		foreach ( self::TAB_KEYS[ $tab ] as $key ) {
+			if ( in_array( $key, self::ADMIN_KEYS, true ) && ! current_user_can( 'manage_options' ) ) {
+				continue; // Code that runs or is printed on every page stays with administrators.
+			}
 			$save[ $key ] = self::clean( $key, $in[ $key ] ?? ( is_array( Seo::defaults()[ $key ] ) ? array() : '' ), $bad );
 		}
 		Seo::save( $save );
@@ -308,6 +343,11 @@ final class Seo_Admin {
 				Seo::request_flush();
 				break;
 			case 'public':
+				// Reading › Search engine visibility is a WordPress setting: administrators only.
+				if ( ! current_user_can( 'manage_options' ) ) {
+					self::flash( 'b', __( 'Only administrators can change this.', 'yalla-lms' ) );
+					$this->back( 'overview' );
+				}
 				update_option( 'blog_public', '1' );
 				break;
 			case 'robots_reset':
@@ -405,6 +445,8 @@ final class Seo_Admin {
 		}
 		if ( '' === $from || ( 410 !== $code && '' === $to ) ) {
 			self::flash( 'b', __( 'Fill in the old address and where it should go (or choose 410 Gone).', 'yalla-lms' ) );
+		} elseif ( 410 !== $code && ! self::target_allowed( $to ) ) {
+			self::flash( 'b', __( 'Not added: only administrators can send visitors to another website.', 'yalla-lms' ) );
 		} elseif ( 410 !== $code && '*' === substr( $to, -1 ) && ! Redirects::star_safe( substr( $to, 0, -1 ) ) ) {
 			self::flash( 'b', __( 'Not added: put the full address before the * (for example /new/* or https://example.com/new/*).', 'yalla-lms' ) );
 		} elseif ( Redirects::add( $from, $to, $code ) ) {
@@ -443,6 +485,10 @@ final class Seo_Admin {
 	/** A draft post for a keyword no page targets yet. */
 	public function handle_draft() {
 		$this->guard( 'draft' );
+		if ( ! current_user_can( 'edit_posts' ) ) {
+			self::flash( 'b', __( 'Writing articles needs the Pages, blog and media permission.', 'yalla-lms' ) );
+			$this->back( 'keywords' );
+		}
 		$kw    = trim( sanitize_text_field( self::post( 'kw' ) ) );
 		$group = sanitize_key( self::post( 'group' ) );
 		if ( '' === $kw || ! isset( Auto::index()[ mb_strtolower( $kw ) ] ) ) {
@@ -545,7 +591,7 @@ final class Seo_Admin {
 			'label'  => ! $public ? __( 'The site asks search engines not to index it', 'yalla-lms' ) : ( $blocked ? __( 'robots.txt blocks every search engine', 'yalla-lms' ) : __( 'robots.txt lets search engines in', 'yalla-lms' ) ),
 			'detail' => ! $public ? __( 'Settings › Reading › "Discourage search engines" is on.', 'yalla-lms' ) : ( $blocked ? __( 'The custom robots.txt has "Disallow: /" for every crawler.', 'yalla-lms' ) : '' ),
 			'weight' => 3,
-			'fix'    => ! $public ? $post( 'public', __( 'Let them in', 'yalla-lms' ), __( 'Let search engines index this site? Only do this on the live site.', 'yalla-lms' ) ) : $post( 'robots_reset', __( 'Use automatic', 'yalla-lms' ) ),
+			'fix'    => ! $public ? ( ! current_user_can( 'manage_options' ) ? null : $post( 'public', __( 'Let them in', 'yalla-lms' ), __( 'Let search engines index this site? Only do this on the live site.', 'yalla-lms' ) ) ) : $post( 'robots_reset', __( 'Use automatic', 'yalla-lms' ) ),
 		);
 		$g        = '' !== (string) Seo::opt( 'verify_google' );
 		$b        = '' !== (string) Seo::opt( 'verify_bing' );

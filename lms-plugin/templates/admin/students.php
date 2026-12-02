@@ -66,7 +66,7 @@ $event_label = array(
 ?>
 <?php
 /* ---------------------------------------------------------------- one student */
-$u = $user_id ? get_userdata( $user_id ) : false;
+$u = $user_id && Yalla_Admin::may_act_on( $user_id ) ? get_userdata( $user_id ) : false; // The team sees students only, never staff accounts.
 if ( $u ) :
 	$rows = $devices ? $devices->active( $user_id ) : array();
 	$log  = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$log_table} WHERE user_id = %d ORDER BY id DESC LIMIT 20", $user_id ) ); // phpcs:ignore WordPress.DB
@@ -158,10 +158,10 @@ else :
 	$traced = null;
 	if ( '' !== $trace ) {
 		$tid    = Watermark::decode( preg_replace( '/^ID\s*/i', '', $trace ) );
-		$traced = $tid ? get_userdata( $tid ) : false;
+		$traced = $tid && Yalla_Admin::may_act_on( $tid ) ? get_userdata( $tid ) : false;
 	}
 	$args = array(
-		'role__not_in' => array( 'administrator', 'editor', 'shop_manager', 'yalla_instructor' ), // Staff are not students.
+		'role__not_in' => array_merge( array( 'administrator', 'editor', 'shop_manager', 'yalla_instructor' ), array_keys( \YallaLMS\Admin\Access::roles() ) ), // Staff and the team are not students.
 		'number'       => Yalla_Admin::per_page(),
 		'paged'        => $paged,
 		'orderby'      => 'registered',

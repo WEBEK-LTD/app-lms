@@ -89,7 +89,7 @@ final class Yalla_Admin {
 		if ( ! $user || ! $user->exists() ) {
 			return false;
 		}
-		if ( user_can( $user, 'manage_options' ) ) {
+		if ( user_can( $user, 'manage_options' ) || Access::is_team( $user ) ) {
 			return true;
 		}
 		foreach ( (array) $this->settings->get( 'admin.who_uses_it', array() ) as $label ) {
@@ -169,7 +169,7 @@ final class Yalla_Admin {
 			wp_enqueue_media();
 		}
 		// Yalla SEO: images from the media library, the Auto SEO scanner.
-		if ( isset( $_GET['view'] ) && 'seo' === $_GET['view'] && current_user_can( 'manage_options' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		if ( isset( $_GET['view'] ) && 'seo' === $_GET['view'] && Access::can( 'seo' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 			wp_enqueue_media();
 			wp_enqueue_style( 'yalla-seo-admin', UI::asset( 'css/seo-admin.css' ), array( 'yalla-admin' ), YALLA_LMS_VERSION );
 			wp_enqueue_script( 'yalla-seo-admin', UI::asset( 'js/seo-admin.js' ), array( 'yalla-admin' ), YALLA_LMS_VERSION, true );
@@ -260,18 +260,15 @@ final class Yalla_Admin {
 		}
 
 		$view  = isset( $_GET['view'] ) ? sanitize_key( $_GET['view'] ) : 'dashboard'; // phpcs:ignore WordPress.Security.NonceVerification
-		$views = array( 'dashboard', 'settings', 'students', 'courses', 'course', 'assignments', 'qa', 'announcements', 'exams', 'exam', 'bank', 'results', 'reports', 'instructors', 'certificates', 'live', 'demo', 'gradebook', 'notifications', 'withdrawals', 'memberships', 'seo' );
+		$views = array( 'dashboard', 'settings', 'students', 'courses', 'course', 'assignments', 'qa', 'announcements', 'exams', 'exam', 'bank', 'results', 'reports', 'instructors', 'certificates', 'live', 'demo', 'gradebook', 'notifications', 'withdrawals', 'memberships', 'seo', 'campaigns', 'team' );
 		if ( ! in_array( $view, $views, true ) ) {
 			$view = 'soon';
 		}
-		if ( in_array( $view, array( 'courses', 'course', 'assignments', 'qa', 'announcements', 'exams', 'exam', 'bank', 'results', 'reports', 'certificates', 'live', 'gradebook' ), true ) && ! current_user_can( 'teach_yalla_lms' ) ) {
+		if ( 'soon' !== $view && ! self::can_open( $view ) ) {
 			$view = 'dashboard';
 		}
 		// Exam screens whose templates have longer names.
 		$view = 'bank' === $view ? 'question-bank' : ( 'results' === $view ? 'exam-results' : $view );
-		if ( in_array( $view, array( 'settings', 'students', 'instructors', 'demo', 'withdrawals', 'memberships', 'seo' ), true ) && ! current_user_can( 'manage_options' ) ) {
-			$view = 'dashboard';
-		}
 
 		UI::template(
 			'admin/shell',
@@ -301,12 +298,13 @@ final class Yalla_Admin {
 			'System'   => array( array( 'settings', 'shield-check', __( 'Content Protection', 'yalla-lms' ), true, self::url( 'settings', array( 'tab' => 'protection' ) ) ), array( 'settings', 'key-round', __( 'Login & OTP', 'yalla-lms' ), true, self::url( 'settings', array( 'tab' => 'login' ) ) ), array( 'settings', 'smartphone', __( 'Mobile App', 'yalla-lms' ), true, self::url( 'settings', array( 'tab' => 'yallapp' ) ) ), array( 'settings', 'settings', __( 'Settings', 'yalla-lms' ), true, self::url( 'settings' ) ) ),
 		);
 		// Memberships and, with the marketplace on, instructor withdrawals (administrators only).
-		if ( current_user_can( 'manage_options' ) ) {
-			$sections['Store'][] = array( 'memberships', 'repeat', __( 'Memberships', 'yalla-lms' ), true );
-			if ( \YallaLMS\Payments\Marketplace::enabled() ) {
-				$sections['Store'][] = array( 'withdrawals', 'wallet', __( 'Withdrawals', 'yalla-lms' ), true );
-			}
+		$sections['Store'][] = array( 'memberships', 'repeat', __( 'Memberships', 'yalla-lms' ), true );
+		if ( \YallaLMS\Payments\Marketplace::enabled() ) {
+			$sections['Store'][] = array( 'withdrawals', 'wallet', __( 'Withdrawals', 'yalla-lms' ), true );
 		}
+		// Promotional emails, and the team with its roles.
+		$sections['People'][] = array( 'campaigns', 'mail', __( 'Email Campaigns', 'yalla-lms' ), true );
+		$sections['People'][] = array( 'team', 'shield-check', __( 'Team & Permissions', 'yalla-lms' ), true );
 		// Only what this user can open: an instructor isn't sent to screens that bounce them back to the dashboard.
 		foreach ( $sections as $group => $items ) {
 			$sections[ $group ] = array_values(
@@ -333,25 +331,39 @@ final class Yalla_Admin {
 	 */
 	public static function can_open( $item ) {
 		$caps = array(
-			'settings'    => 'manage_options',
-			'students'    => 'manage_options',
-			'instructors' => 'manage_options',
-			'memberships' => 'manage_options',
-			'withdrawals' => 'manage_options',
-			'demo'        => 'manage_options',
-			'orders'      => 'edit_shop_orders',
-			'products'    => 'edit_products',
-			'coupons'     => 'edit_shop_coupons',
-			'pages'       => 'edit_pages',
-			'media'       => 'upload_files',
-			'theme'       => 'edit_theme_options',
-			'templates'   => 'edit_theme_options',
-			'seo'         => 'manage_options',
+			'orders'    => 'edit_shop_orders',
+			'products'  => 'edit_products',
+			'coupons'   => 'edit_shop_coupons',
+			'pages'     => 'edit_pages',
+			'media'     => 'upload_files',
+			'theme'     => 'edit_theme_options',
+			'templates' => 'edit_theme_options',
 		);
-		if ( in_array( $item, array( 'dashboard', 'reports', 'notifications' ), true ) ) {
+		// Areas a team role can be given (Yalla Admin › Team & Permissions); administrators have them all.
+		$areas = array(
+			'students'    => 'students',
+			'instructors' => 'instructors',
+			'memberships' => 'memberships',
+			'seo'         => 'seo',
+			'campaigns'   => 'campaigns',
+		);
+		if ( in_array( $item, array( 'dashboard', 'notifications' ), true ) ) {
 			return true; // Open to everyone who can use Yalla Admin (a shop manager, too).
 		}
-		return isset( $caps[ $item ] ) ? current_user_can( $caps[ $item ] ) : current_user_can( 'teach_yalla_lms' ) || current_user_can( 'manage_options' );
+		if ( in_array( $item, array( 'settings', 'demo', 'withdrawals', 'team' ), true ) ) {
+			return current_user_can( 'manage_options' );
+		}
+		if ( 'reports' === $item ) {
+			return current_user_can( 'teach_yalla_lms' ) || Access::can( 'reports' );
+		}
+		if ( isset( $areas[ $item ] ) ) {
+			return Access::can( $areas[ $item ] );
+		}
+		if ( isset( $caps[ $item ] ) ) {
+			return current_user_can( $caps[ $item ] );
+		}
+		// The learning screens: courses, exams, question bank, results, assignments, gradebook, live classes, certificates, Q&A, announcements.
+		return current_user_can( 'teach_yalla_lms' ) || current_user_can( 'manage_options' );
 	}
 
 	/**
@@ -491,18 +503,21 @@ final class Yalla_Admin {
 	}
 
 	public function handle_device_signout() {
-		$this->guard( 'yalla_device_signout' );
+		$this->guard( 'yalla_device_signout', 'students' );
 		$user   = isset( $_POST['user'] ) ? absint( $_POST['user'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification -- guard() checked it.
 		$device = isset( $_POST['device'] ) ? absint( $_POST['device'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification
-		$ok     = yalla_lms()->protection() && yalla_lms()->protection()->devices()->sign_out( $user, $device, 'admin' );
+		$ok     = self::may_act_on( $user ) && yalla_lms()->protection() && yalla_lms()->protection()->devices()->sign_out( $user, $device, 'admin' );
 		$this->flash( $ok ? array( 'ok', __( 'That device was signed out.', 'yalla-lms' ) ) : array( 'b', __( 'That device was already signed out.', 'yalla-lms' ) ) );
 		wp_safe_redirect( self::url( 'students', array( 'user' => $user ) ) );
 		exit;
 	}
 
 	public function handle_devices_reset() {
-		$this->guard( 'yalla_devices_reset' );
+		$this->guard( 'yalla_devices_reset', 'students' );
 		$user = isset( $_POST['user'] ) ? absint( $_POST['user'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification -- guard() checked it.
+		if ( ! self::may_act_on( $user ) ) {
+			wp_die( esc_html__( 'You do not have permission to do this.', 'yalla-lms' ), 403 );
+		}
 		if ( $user && yalla_lms()->protection() ) {
 			yalla_lms()->protection()->devices()->reset( $user );
 		}
@@ -580,11 +595,37 @@ final class Yalla_Admin {
 		exit;
 	}
 
-	private function guard( $action ) {
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Only administrators can do this.', 'yalla-lms' ), 403 );
+	/**
+	 * Checks the person and the nonce of an action.
+	 *
+	 * @param string $action Action (its nonce).
+	 * @param string $area   A team area that may do it too ('' for administrators only).
+	 */
+	private function guard( $action, $area = '' ) {
+		if ( ! ( '' === $area ? current_user_can( 'manage_options' ) : Access::can( $area ) ) ) {
+			wp_die( esc_html__( 'You do not have permission to do this.', 'yalla-lms' ), 403 );
 		}
 		check_admin_referer( $action );
+	}
+
+	/**
+	 * Whether the current person may act on another account from the Students
+	 * or Instructors screen: administrators on anyone, the team only on
+	 * students and instructors (never on an administrator, an editor, a shop
+	 * manager, a team member or themselves).
+	 *
+	 * @param int $user_id Account.
+	 * @return bool
+	 */
+	public static function may_act_on( $user_id ) {
+		if ( current_user_can( 'manage_options' ) ) {
+			return true;
+		}
+		$u = get_userdata( (int) $user_id );
+		if ( ! $u || user_can( $u, 'manage_options' ) || Access::is_team( $u ) || get_current_user_id() === (int) $u->ID ) {
+			return false;
+		}
+		return ! array_diff( (array) $u->roles, array( 'subscriber', 'customer', 'yalla_instructor' ) );
 	}
 
 	private function flash( array $message ) {

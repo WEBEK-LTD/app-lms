@@ -382,3 +382,14 @@ html.yl-html{padding-top:0!important;background:#09090b}
 
 /* Arabic (an Arabic page, text marked lang="ar", or a heading whose direction comes from Arabic text): taller lines than the tight Latin display leading, and no negative tracking. */
 :is(.yl-h1):is(:lang(ar),:dir(rtl)){letter-spacing:0;line-height:1.3}
+/* Team & Permissions */
+.yl-team-pick,.yl-team-areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:8px 0 16px}
+.yl-team-opt{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--input);cursor:pointer}
+.yl-team-opt:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+.yl-team-opt input{margin:3px 0 0;flex:none;accent-color:var(--brand)}
+.yl-team-opt .ic{flex:none;display:inline-flex;color:var(--brand);margin-top:1px}
+.yl-team-opt b{display:block;font-size:14px;color:var(--ink)}
+.yl-team-opt small{display:block;margin-top:3px;font-size:12.5px;line-height:1.45;color:var(--mut)}
+.yl-team-presets{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-4px 0 16px;font-size:13.5px}
+.yl-team-presets .yl-btn{height:32px;padding:0 11px;font-size:13px}
+.yl-team-chips{display:flex;flex-wrap:wrap;gap:6px}
