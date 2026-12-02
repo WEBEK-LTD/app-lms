@@ -49,7 +49,8 @@ jobs:
           match() { [ "$files" = all ] || grep -qE "$1" <<<"$files"; }
           {
             if match '^(wp-plugin/yallapp/|\.github/workflows/ci\.yml$)'; then echo plugin=true; else echo plugin=false; fi
-            if match '^(lms-plugin/|\.github/workflows/ci\.yml$)'; then echo lms=true; else echo lms=false; fi
+            # The theme's licence is tested by lms-plugin's unit tests (LicenseRefusalTest, ThemeLicenseTest).
+            if match '^(lms-plugin/|lms-theme/inc/license\.php$|\.github/workflows/ci\.yml$)'; then echo lms=true; else echo lms=false; fi
             if match '^(lms-theme/|\.github/workflows/ci\.yml$)'; then echo theme=true; else echo theme=false; fi
             if match '^(build/|business/store/|brand/stores/|\.github/workflows/business-release\.yml$|wp-plugin/yallapp/tests/integration/run\.sh$|wp-plugin/yallapp/bin/plugin-check\.sh$|\.github/workflows/ci\.yml$)'; then echo pipeline=true; else echo pipeline=false; fi
           } >> "$GITHUB_OUTPUT"

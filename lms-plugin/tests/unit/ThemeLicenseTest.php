@@ -45,10 +45,16 @@ final class ThemeLicenseTest extends TestCase {
 	const SITE = 'https://academy.example.com/';
 
 	public static function setUpBeforeClass(): void {
-		$dir = dirname( YALLA_LMS_DIR ) . '/yalla-theme/';
 		require_once __DIR__ . '/theme-stubs.php';
-		if ( is_readable( $dir . 'inc/license.php' ) && ! function_exists( 'yalla_theme_lic_classify' ) ) {
-			require_once $dir . 'inc/license.php';
+		// The theme in this repository (lms-theme), else an installed copy beside the plugin (yalla-theme).
+		foreach ( array( 'lms-theme', 'yalla-theme' ) as $folder ) {
+			$dir = dirname( YALLA_LMS_DIR ) . '/' . $folder . '/';
+			if ( is_readable( $dir . 'inc/license.php' ) ) {
+				if ( ! function_exists( 'yalla_theme_lic_classify' ) ) {
+					require_once $dir . 'inc/license.php';
+				}
+				break;
+			}
 		}
 	}
 
