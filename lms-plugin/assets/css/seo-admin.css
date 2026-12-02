@@ -1,0 +1,101 @@
+/* Yalla Admin › SEO (templates/admin/seo.php). Built on admin.css tokens: light and dark, LTR and RTL. */
+.yl-root .ys-state{display:flex;align-items:center;gap:8px}
+.yl-root .ys-alert{margin-bottom:14px;align-items:center}
+.yl-root .ys-alert .ys-act{margin-inline-start:auto}
+.yl-root .ys-main{display:grid;gap:14px;min-width:0}
+.yl-root .ys-main>.yl-kpi{margin-bottom:0}
+.yl-root .ys-act{display:inline-flex;margin:0}
+.yl-root .ys-small{font-size:13px}
+.yl-root .ys-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.yl-root .ys-end{text-align:end}
+.yl-root .ys-end .ys-row{justify-content:flex-end;flex-wrap:nowrap}
+.yl-root .ys-tbl td.ys-wrap{white-space:normal;word-break:break-word;min-width:160px}
+.yl-root .ys-tbl code,.yl-root .ys-url code{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--chip);padding:2px 6px;border-radius:6px;color:var(--ink-2)}
+.yl-root .ys-tbl .yl-btn{height:34px;padding:0 12px;font-size:13px}
+
+/* Health. */
+.yl-root .ys-health{display:flex;align-items:center;gap:22px;padding:20px 22px}
+.yl-root .ys-ring{position:relative;width:112px;height:112px;flex:none}
+.yl-root .ys-ring svg{display:block;transform:rotate(-90deg)}
+.yl-root .ys-ring circle{fill:none;stroke-width:9}
+.yl-root .ys-ring .bg{stroke:var(--chip)}
+.yl-root .ys-ring .fg{stroke:var(--ok);stroke-linecap:round}
+.yl-root .ys-ring .fg.w{stroke:var(--warn)}
+.yl-root .ys-ring .fg.b{stroke:var(--bad)}
+.yl-root .ys-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.yl-root .ys-health-t p{margin:6px 0 0}
+.yl-root .ys-checks{padding:6px 22px}
+.yl-root .ys-check{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line-2)}
+.yl-root .ys-check:last-child{border-bottom:0}
+.yl-root .ys-check-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.yl-root .ys-check-t b{font-weight:600;font-size:14.5px}
+.yl-root .ys-check-t span{color:var(--mut);font-size:13.5px}
+.yl-root .ys-check .yl-btn{height:34px;padding:0 13px;font-size:13px;flex:none}
+.yl-root .ys-dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--ok-soft);color:var(--ok)}
+.yl-root .ys-dot.w,.yl-root .ys-check.w .ys-dot{background:var(--warn-soft);color:var(--warn)}
+.yl-root .ys-check.b .ys-dot{background:var(--bad-soft);color:var(--bad)}
+
+/* Engines and sitemap. */
+.yl-root .ys-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.yl-root .ys-engines{display:grid;gap:2px}
+.yl-root .ys-eng{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line-2)}
+.yl-root .ys-eng:last-child{border-bottom:0}
+.yl-root .ys-eng>div{flex:1;min-width:0;display:flex;flex-direction:column}
+.yl-root .ys-eng>div span{color:var(--mut);font-size:13px}
+.yl-root .ys-letter{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--chip);border:1px solid var(--line);font-weight:700;font-size:14px;color:var(--ink)}
+.yl-root .ys-url{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.yl-root .ys-url code{direction:ltr;word-break:break-all}
+.yl-root .ys-counts{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.yl-root .ys-counts li{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line-2)}
+.yl-root .ys-counts b{font-variant-numeric:tabular-nums}
+
+/* Auto SEO scanner. */
+.yl-root .ys-scan p{margin:-6px 0 14px}
+.yl-root .ys-fields{margin-bottom:14px}
+.yl-root .ys-scan-go{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.yl-root .ys-scan-msg{font-size:13.5px}
+.yl-root .ys-bar{height:8px;border-radius:99px;background:var(--chip);overflow:hidden;margin-top:14px}
+.yl-root .ys-bar span{display:block;height:100%;width:0;background:var(--brand);border-radius:99px;transition:width .3s}
+.yl-root .ys-done{list-style:none;margin:14px 0 0;padding:0;max-height:320px;overflow:auto;border-top:1px solid var(--line-2)}
+.yl-root .ys-done li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-2);font-size:14px}
+.yl-root .ys-done li b{flex:1;min-width:0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yl-root .ys-done li a{color:var(--brand);font-size:13px;font-weight:600}
+
+/* Keywords. */
+.yl-root .ys-kw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px 0 4px}
+.yl-root .ys-kw-g{display:flex;flex-direction:column;gap:8px}
+.yl-root .ys-kw-g>span{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.yl-root .ys-kw-g em{font-style:normal;color:var(--mut);font-size:12.5px;font-variant-numeric:tabular-nums}
+.yl-root .ys-kw-g .yl-field{height:auto;min-height:132px}
+.yl-root .ys-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.yl-root .ys-tags .yl-tag{height:auto;min-height:26px;white-space:normal;padding:3px 9px}
+.yl-root .ys-list{list-style:none;margin:0;padding:0}
+.yl-root .ys-list li{display:flex;flex-direction:column;gap:3px;padding:10px 0;border-bottom:1px solid var(--line-2)}
+.yl-root .ys-list li:last-child{border-bottom:0}
+.yl-root .ys-list a{color:var(--brand)}
+
+/* Indexing, robots, redirects. */
+.yl-root .ys-urls{display:grid;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line-2)}
+.yl-root .ys-urls label{display:flex;flex-direction:column;gap:2px}
+.yl-root .ys-urls .yl-btn{justify-self:start}
+.yl-root .ys-pre{margin:0;padding:14px 16px;border-radius:12px;background:var(--chip);border:1px solid var(--line);font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;max-height:360px;overflow:auto;color:var(--ink-2);text-align:left}
+.yl-root .ys-redir-f{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+.yl-root .ys-redir-f label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--mut)}
+.yl-root .ys-redir p{margin:12px 0 0}
+.yl-root .ys-img{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.yl-root .ys-img img{max-height:64px;max-width:200px;border-radius:8px;border:1px solid var(--line);background:#fff;padding:4px}
+.yl-root .yl-form .yl-f select.yl-field{height:42px}
+
+@media (max-width:960px){
+ .yl-root .ys-grid,.yl-root .ys-kw{grid-template-columns:minmax(0,1fr)}
+ .yl-root .ys-redir-f{grid-template-columns:minmax(0,1fr)}
+ .yl-root .ys-redir-f .yl-btn{justify-self:start}
+}
+@media (max-width:600px){
+ .yl-root .ys-health{flex-direction:column;align-items:flex-start;gap:14px}
+ .yl-root .ys-checks{padding:4px 16px}
+ .yl-root .ys-check{flex-wrap:wrap}
+ .yl-root .ys-check-t{flex:1 1 calc(100% - 40px)}
+ .yl-root .ys-check .ys-act,.yl-root .ys-check>.yl-btn{margin-inline-start:36px}
+ .yl-root .ys-alert{flex-wrap:wrap}
+}

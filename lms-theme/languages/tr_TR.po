@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yalla\n"
-"POT-Creation-Date: 2026-12-01T21:16:14+00:00\n"
+"POT-Creation-Date: 2026-12-01T22:37:23+00:00\n"
 "PO-Revision-Date: 2026-12-01 05:48+0000\n"
 "Last-Translator: Yallapp\n"
 "Language-Team: Turkish\n"
@@ -17,8 +17,7 @@ msgstr ""
 "X-Generator: WP-CLI 2.12.0\n"
 
 #. Theme Name of the theme
-#: style.css inc/elementor-pages.php:660 inc/elementor.php:23
-#: inc/setup.php:196
+#: style.css inc/elementor-pages.php:660 inc/elementor.php:23 inc/setup.php:196
 msgid "Yalla"
 msgstr "Yalla"
 
@@ -30,14 +29,14 @@ msgstr "https://yalla-lms.com/theme"
 #. Description of the theme
 #: style.css
 msgid ""
-"The companion theme for Yalla LMS. Two styles, Academy (light editorial) and"
-" Noir (cinematic dark), each with light and dark modes. Course catalogue and"
-" course pages built on Yalla LMS, learning paths, instructors, free lessons,"
-" a journal, WooCommerce shop, cart and checkout, Elementor widgets, and full"
-" Arabic (right-to-left) support."
+"The companion theme for Yalla LMS. Two styles, Academy (light editorial) and "
+"Noir (cinematic dark), each with light and dark modes. Course catalogue and "
+"course pages built on Yalla LMS, learning paths, instructors, free lessons, "
+"a journal, WooCommerce shop, cart and checkout, Elementor widgets, and full "
+"Arabic (right-to-left) support."
 msgstr ""
-"Yalla LMS için tasarlanmış eşlikçi tema. İki stil: Academy (açık, editoryal)"
-" ve Noir (sinematik, koyu); her biri açık ve koyu modlu. Yalla LMS üzerine "
+"Yalla LMS için tasarlanmış eşlikçi tema. İki stil: Academy (açık, editoryal) "
+"ve Noir (sinematik, koyu); her biri açık ve koyu modlu. Yalla LMS üzerine "
 "kurulu kurs kataloğu ve kurs sayfaları, öğrenme yolları, eğitmenler, "
 "ücretsiz dersler, bir blog, WooCommerce mağazası, sepet ve ödeme, Elementor "
 "bileşenleri ve tam Arapça (sağdan sola) desteği."
@@ -389,8 +388,7 @@ msgid "WhatsApp or phone"
 msgstr "WhatsApp veya telefon"
 
 #: inc/contact.php:49 inc/content.php:200 inc/customizer.php:390
-#: inc/customizer.php:471
-#: inc/elementor/class-yalla-theme-widget-contact.php:75
+#: inc/customizer.php:471 inc/elementor/class-yalla-theme-widget-contact.php:75
 #: inc/template-tags.php:585 template-parts/page/contact.php:45
 #: yalla-academy/inc/pages/admin.php:182
 msgid "Email"
@@ -856,8 +854,7 @@ msgstr "Mağaza ve fiyatlar"
 
 #: inc/customizer.php:363
 msgid ""
-"Use the Yalla look for the shop, product, cart, checkout and My Account "
-"pages"
+"Use the Yalla look for the shop, product, cart, checkout and My Account pages"
 msgstr ""
 "Mağaza, ürün, sepet, ödeme ve Hesabım sayfalarında Yalla görünümünü kullan"
 
@@ -871,8 +868,8 @@ msgstr "Kurslar ve ürünler tek sepette"
 
 #: inc/customizer.php:364
 msgid ""
-"Off: a course and a physical product are checked out separately; the shopper"
-" chooses which comes first and the rest waits in the cart."
+"Off: a course and a physical product are checked out separately; the shopper "
+"chooses which comes first and the rest waits in the cart."
 msgstr ""
 "Kapalı: bir kurs ve fiziksel bir ürünün ödemesi ayrı yapılır; alışveriş "
 "yapan kişi hangisinin önce geleceğini seçer, geri kalanı sepette bekler."
@@ -883,8 +880,8 @@ msgstr "“Birlikte al” teklifleri"
 
 #: inc/customizer.php:365
 msgid ""
-"Items bought together, with a discount you set on each product (Product data"
-" › Better together)."
+"Items bought together, with a discount you set on each product (Product data "
+"› Better together)."
 msgstr ""
 "Birlikte satın alınan ürünler, her ürüne belirlediğiniz bir indirimle (Ürün "
 "verileri › Birlikte al)."
@@ -979,8 +976,7 @@ msgstr "Döviz kuru"
 
 #: inc/customizer.php:404
 msgid "How much of your store currency makes 1 of the second currency."
-msgstr ""
-"İkinci para biriminin 1 biriminin mağaza para biriminizdeki karşılığı."
+msgstr "İkinci para biriminin 1 biriminin mağaza para biriminizdeki karşılığı."
 
 #: inc/customizer.php:410
 msgid "Languages"
@@ -1036,8 +1032,7 @@ msgstr ""
 msgid "Block editor (Gutenberg)"
 msgstr "Blok düzenleyici (Gutenberg)"
 
-#: inc/customizer.php:464
-#: inc/elementor/class-yalla-theme-widget-contact.php:56
+#: inc/customizer.php:464 inc/elementor/class-yalla-theme-widget-contact.php:56
 #: yalla-academy/inc/pages/admin.php:178
 msgid "Contact details"
 msgstr "İletişim bilgileri"
@@ -1095,8 +1090,7 @@ msgstr "Gerçek projeler, gerçek geri bildirim"
 #: inc/elementor-pages.php:284
 #: inc/elementor/class-yalla-theme-widget-why.php:113
 #: template-parts/home/why.php:21
-msgid ""
-"Every course ends with something you make, reviewed by your instructor."
+msgid "Every course ends with something you make, reviewed by your instructor."
 msgstr "Her kurs, eğitmeninizin incelediği, sizin yaptığınız bir işle biter."
 
 #: inc/elementor-pages.php:296
@@ -1625,11 +1619,11 @@ msgstr "Henüz yazı yok. Yazılar › Yeni ekle’den bir tane yazın."
 
 #: inc/elementor/class-yalla-theme-widget-newsletter.php:51
 msgid ""
-"Your email plugin’s shortcode. Empty: the form set in Appearance › Customize"
-" › Yalla theme."
+"Your email plugin’s shortcode. Empty: the form set in Appearance › Customize "
+"› Yalla theme."
 msgstr ""
-"E-posta eklentinizin kısa kodu. Boş: Görünüm › Özelleştir › Yalla teması’nda"
-" ayarlanan form."
+"E-posta eklentinizin kısa kodu. Boş: Görünüm › Özelleştir › Yalla teması’nda "
+"ayarlanan form."
 
 #: inc/elementor/class-yalla-theme-widget-newsletter.php:57
 msgid "Show the icon"
@@ -1650,8 +1644,7 @@ msgstr "İçerik haritası"
 #: inc/elementor/class-yalla-theme-widget-page-header.php:60
 #: inc/elementor/class-yalla-theme-widget-values.php:53
 #: inc/elementor/class-yalla-theme-widget-why.php:72
-#: yalla-academy/inc/contact-admin.php:276
-#: yalla-academy/inc/customizer.php:254
+#: yalla-academy/inc/contact-admin.php:276 yalla-academy/inc/customizer.php:254
 #: yalla-academy/inc/elementor/class-yalla-ac-widget-base.php:93
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:137
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-courses.php:105
@@ -1927,7 +1920,7 @@ msgid "Small"
 msgstr "Küçük"
 
 #: inc/elementor/class-yalla-theme-widget.php:194
-#: yalla-academy/inc/blog/article-meta.php:148
+#: yalla-academy/inc/blog/article-meta.php:149
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:111
 msgid "None"
 msgstr "Yok"
@@ -2032,8 +2025,8 @@ msgid ""
 "Download lessons, get reminders before live classes and pick up where you "
 "stopped."
 msgstr ""
-"Dersleri indirin, canlı derslerden önce hatırlatma alın ve kaldığınız yerden"
-" devam edin."
+"Dersleri indirin, canlı derslerden önce hatırlatma alın ve kaldığınız yerden "
+"devam edin."
 
 #: inc/home.php:117
 msgid "One good idea, {every week.}"
@@ -2043,8 +2036,8 @@ msgstr "Bir iyi fikir, {her hafta.}"
 msgid ""
 "A short email with one essay, one exercise and early access to new cohorts."
 msgstr ""
-"Bir yazı, bir alıştırma ve yeni dönemlere erken erişim içeren kısa bir "
-"e-posta."
+"Bir yazı, bir alıştırma ve yeni dönemlere erken erişim içeren kısa bir e-"
+"posta."
 
 #: inc/home.php:119
 msgid "Skills are learned {by doing.}"
@@ -2277,8 +2270,7 @@ msgid "View course"
 msgstr "Kursu görüntüle"
 
 #: inc/lms.php:395 template-parts/course/body.php:43
-#: template-parts/head/instructor.php:26
-#: yalla-academy/single-yl_course.php:193
+#: template-parts/head/instructor.php:26 yalla-academy/single-yl_course.php:193
 msgid "Instructor"
 msgid_plural "Instructors"
 msgstr[0] "Eğitmen"
@@ -2387,8 +2379,8 @@ msgid ""
 "Up to 3 products or courses shown with this one on its page, with one “Add "
 "all to cart” button."
 msgstr ""
-"Bu ürünle birlikte kendi sayfasında, tek bir “Tümünü sepete ekle” düğmesiyle"
-" gösterilecek en fazla 3 ürün veya kurs."
+"Bu ürünle birlikte kendi sayfasında, tek bir “Tümünü sepete ekle” düğmesiyle "
+"gösterilecek en fazla 3 ürün veya kurs."
 
 #: inc/offers.php:404
 msgid "Discount type"
@@ -2417,8 +2409,8 @@ msgid ""
 "Taken off while every item of the offer is in the cart. Leave empty to "
 "suggest the items without a discount."
 msgstr ""
-"Teklifteki tüm ürünler sepetteyken düşülür. Ürünleri indirimsiz önermek için"
-" boş bırakın."
+"Teklifteki tüm ürünler sepetteyken düşülür. Ürünleri indirimsiz önermek için "
+"boş bırakın."
 
 #: inc/paths.php:28
 msgid "New learning path"
@@ -2518,16 +2510,15 @@ msgstr "Nasıl başladık"
 
 #: inc/starter-content.php:20
 msgid ""
-"Tell the story of the first class: who taught it, who came, and the one rule"
-" you kept since."
+"Tell the story of the first class: who taught it, who came, and the one rule "
+"you kept since."
 msgstr ""
 "İlk dersin hikâyesini anlatın: kim verdi, kimler geldi ve o günden beri "
 "koruduğunuz tek kural ne."
 
 #: inc/starter-content.php:21
 msgid ""
-"Then say what changed: online lessons, reviewed projects, exams that hold "
-"up."
+"Then say what changed: online lessons, reviewed projects, exams that hold up."
 msgstr ""
 "Sonra neyin değiştiğini anlatın: çevrimiçi dersler, incelenen projeler, "
 "güvenilir sınavlar."
@@ -2649,8 +2640,7 @@ msgid "When the payment provider offers it, you will see it at checkout."
 msgstr "Ödeme sağlayıcısı sunuyorsa ödeme sayfasında görürsünüz."
 
 #: inc/starter.php:33
-msgid ""
-"Write this part for your academy. Ask a lawyer to check the final text."
+msgid "Write this part for your academy. Ask a lawyer to check the final text."
 msgstr ""
 "Bu bölümü akademiniz için yazın. Son metni bir avukata kontrol ettirin."
 
@@ -2814,11 +2804,11 @@ msgstr ""
 
 #: inc/starter.php:333
 msgid ""
-"Filled in by itself from your instructors in Yalla LMS. Photo and bio: Users"
-" › Profile."
+"Filled in by itself from your instructors in Yalla LMS. Photo and bio: Users "
+"› Profile."
 msgstr ""
-"Yalla LMS’teki eğitmenlerinizden kendiliğinden dolar. Fotoğraf ve biyografi:"
-" Kullanıcılar › Profil."
+"Yalla LMS’teki eğitmenlerinizden kendiliğinden dolar. Fotoğraf ve biyografi: "
+"Kullanıcılar › Profil."
 
 #: inc/starter.php:334
 msgid ""
@@ -2857,17 +2847,17 @@ msgstr ""
 
 #: inc/starter.php:344
 msgid ""
-"Add, change and remove questions in the Questions widget. Questions with the"
-" same topic share a tab."
+"Add, change and remove questions in the Questions widget. Questions with the "
+"same topic share a tab."
 msgstr ""
-"Sorular bileşeninde soru ekleyin, değiştirin ve silin. Aynı konudaki sorular"
-" aynı sekmede görünür."
+"Sorular bileşeninde soru ekleyin, değiştirin ve silin. Aynı konudaki sorular "
+"aynı sekmede görünür."
 
 #: inc/starter.php:355
 msgid ""
 "Creates the pages the theme uses, with starter text, plus the main, footer "
-"and legal menus, and sets Home as the front page. Pages you already have are"
-" kept as they are."
+"and legal menus, and sets Home as the front page. Pages you already have are "
+"kept as they are."
 msgstr ""
 "Temanın kullandığı sayfaları başlangıç metniyle, ana menü, alt bilgi ve "
 "yasal menülerle birlikte oluşturur ve Ana sayfa’yı ön sayfa yapar. Mevcut "
@@ -2916,8 +2906,8 @@ msgid ""
 "stay as they are until you convert them."
 msgstr ""
 "Elementor etkin: yeni Ana sayfa, Hakkımızda, İletişim ve Sorular sayfaları "
-"Yalla bileşenleriyle kurulmuş Elementor sayfaları olarak oluşturulur. Mevcut"
-" sayfalar siz dönüştürene kadar olduğu gibi kalır."
+"Yalla bileşenleriyle kurulmuş Elementor sayfaları olarak oluşturulur. Mevcut "
+"sayfalar siz dönüştürene kadar olduğu gibi kalır."
 
 #: inc/starter.php:389
 msgid "Create pages and menus"
@@ -2979,11 +2969,11 @@ msgstr "Elementor’a dönüştür"
 
 #: inc/starter.php:423
 msgid ""
-"Rebuilds the page with the Yalla widgets and keeps its text. Undo with “Back"
-" to WordPress Editor” in Elementor."
+"Rebuilds the page with the Yalla widgets and keeps its text. Undo with “Back "
+"to WordPress Editor” in Elementor."
 msgstr ""
-"Sayfayı Yalla bileşenleriyle yeniden kurar ve metnini korur. Geri almak için"
-" Elementor’da “WordPress düzenleyicisine dön”ü kullanın."
+"Sayfayı Yalla bileşenleriyle yeniden kurar ve metnini korur. Geri almak için "
+"Elementor’da “WordPress düzenleyicisine dön”ü kullanın."
 
 #: inc/starter.php:434
 msgid "Yalla sections in Elementor"
@@ -3030,8 +3020,8 @@ msgstr ""
 
 #: inc/store.php:120
 msgid ""
-"Courses are checked out on their own, and your cart has shop products. Check"
-" out one of them first: the other waits in your cart."
+"Courses are checked out on their own, and your cart has shop products. Check "
+"out one of them first: the other waits in your cart."
 msgstr ""
 "Kursların ödemesi ayrı yapılır ve sepetinizde mağaza ürünleri var. Önce "
 "birinin ödemesini yapın: diğeri sepetinizde bekler."
@@ -3253,8 +3243,8 @@ msgstr "Yalla’ya hoş geldiniz."
 
 #: inc/templates.php:369
 msgid ""
-"Start from a ready-made template: pick a design for your kind of academy and"
-" import its courses, pages and menus in one go. You can switch templates or "
+"Start from a ready-made template: pick a design for your kind of academy and "
+"import its courses, pages and menus in one go. You can switch templates or "
 "remove the sample content later."
 msgstr ""
 "Hazır bir şablonla başlayın: akademinizin türüne uygun bir tasarım seçin ve "
@@ -3338,8 +3328,8 @@ msgstr ""
 
 #: inc/templates.php:448 inc/templates.php:600 inc/templates.php:678
 msgid ""
-"Photos for this template could not be downloaded, so drawn covers were used."
-" Try again later from Yalla Templates."
+"Photos for this template could not be downloaded, so drawn covers were used. "
+"Try again later from Yalla Templates."
 msgstr ""
 "Bu şablonun fotoğrafları indirilemedi, bu yüzden çizilmiş kapaklar "
 "kullanıldı. Daha sonra Yalla Şablonları’ndan tekrar deneyin."
@@ -3368,16 +3358,16 @@ msgstr "Bilinmeyen adım."
 msgid ""
 "Only administrators can remove sample content, and Yalla LMS must be active."
 msgstr ""
-"Örnek içeriği yalnızca yöneticiler kaldırabilir ve Yalla LMS’in etkin olması"
-" gerekir."
+"Örnek içeriği yalnızca yöneticiler kaldırabilir ve Yalla LMS’in etkin olması "
+"gerekir."
 
 #: inc/templates.php:595
 msgid ""
 "Only administrators can download template photos, and Yalla LMS must be "
 "active."
 msgstr ""
-"Şablon fotoğraflarını yalnızca yöneticiler indirebilir ve Yalla LMS’in etkin"
-" olması gerekir."
+"Şablon fotoğraflarını yalnızca yöneticiler indirebilir ve Yalla LMS’in etkin "
+"olması gerekir."
 
 #: inc/templates.php:617
 msgctxt "theme style name"
@@ -3400,8 +3390,8 @@ msgstr ""
 "Farklı türdeki akademiler için eksiksiz başlangıç noktaları. Her şablon "
 "stili, renkleri, yazı tiplerini ve ana sayfayı ayarlar; İngilizce veya "
 "Arapça örnek kurslar, dersler, sınavlar, eğitmenler, bir öğrenme yolu, blog "
-"yazıları ve sayfalar ekler. İstediğiniz zaman değiştirin; örnek içerik temiz"
-" bir şekilde değiştirilir ve kendi içeriğinize asla dokunulmaz."
+"yazıları ve sayfalar ekler. İstediğiniz zaman değiştirin; örnek içerik temiz "
+"bir şekilde değiştirilir ve kendi içeriğinize asla dokunulmaz."
 
 #. translators: %s: list such as "4 courses, 12 lessons"
 #: inc/templates.php:653
@@ -3420,8 +3410,7 @@ msgstr ""
 
 #: inc/templates.php:659
 msgid "Tick the box to confirm, then remove the template content."
-msgstr ""
-"Onaylamak için kutuyu işaretleyin, ardından şablon içeriğini kaldırın."
+msgstr "Onaylamak için kutuyu işaretleyin, ardından şablon içeriğini kaldırın."
 
 #: inc/templates.php:661
 msgid "Nothing was changed."
@@ -3465,8 +3454,7 @@ msgstr "Kullanılan tasarım: %s"
 msgid ""
 "Your settings from before the first template (%s) are kept and can be "
 "restored."
-msgstr ""
-"İlk şablondan önceki ayarlarınız (%s) saklanıyor ve geri yüklenebilir."
+msgstr "İlk şablondan önceki ayarlarınız (%s) saklanıyor ve geri yüklenebilir."
 
 #: inc/templates.php:690
 msgid "Delete the sample content listed here"
@@ -3610,8 +3598,8 @@ msgid ""
 "Elementor is not active. Pages use the theme’s own templates; you can "
 "convert them later."
 msgstr ""
-"Elementor etkin değil. Sayfalar temanın kendi şablonlarını kullanır; bunları"
-" daha sonra dönüştürebilirsiniz."
+"Elementor etkin değil. Sayfalar temanın kendi şablonlarını kullanır; bunları "
+"daha sonra dönüştürebilirsiniz."
 
 #. translators: %s: template name
 #: inc/templates.php:843
@@ -3637,9 +3625,9 @@ msgstr "Evet, önceki örnek içeriği sil"
 
 #: inc/templates.php:851
 msgid ""
-"Your Customizer colours, fonts and front page texts are replaced. The values"
-" from before your first template are kept, so you can restore them from this"
-" page."
+"Your Customizer colours, fonts and front page texts are replaced. The values "
+"from before your first template are kept, so you can restore them from this "
+"page."
 msgstr ""
 "Özelleştirici’deki renkleriniz, yazı tipleriniz ve ana sayfa metinleriniz "
 "değiştirilir. İlk şablondan önceki değerler saklanır; böylece bunları bu "
@@ -3670,8 +3658,8 @@ msgid ""
 "Marketing, finance, sales and content for small business owners. Crisp "
 "editorial pages with an ochre accent on charcoal."
 msgstr ""
-"Küçük işletme sahipleri için pazarlama, finans, satış ve içerik. Kömür grisi"
-" üzerinde aşı boyası vurgulu, net editoryal sayfalar."
+"Küçük işletme sahipleri için pazarlama, finans, satış ve içerik. Kömür grisi "
+"üzerinde aşı boyası vurgulu, net editoryal sayfalar."
 
 #: inc/templates/code.php:12
 msgid "Programming and tech bootcamp"
@@ -3739,13 +3727,13 @@ msgstr "Uygulama geliştirme akademisi"
 
 #: inc/templates/yalla-academy.php:17
 msgid ""
-"Free courses and step-by-step guides for building, publishing and growing an"
-" app. Navy and red, rounded panels, with designed home, Studio, Publishing, "
+"Free courses and step-by-step guides for building, publishing and growing an "
+"app. Navy and red, rounded panels, with designed home, Studio, Publishing, "
 "About and Contact pages, a full shop and checkout."
 msgstr ""
 "Uygulama geliştirmek, yayınlamak ve büyütmek için ücretsiz kurslar ve adım "
-"adım rehberler. Lacivert ve kırmızı, yuvarlatılmış paneller; tasarlanmış Ana"
-" sayfa, Studio, Yayınlama, Hakkımızda ve İletişim sayfaları, eksiksiz bir "
+"adım rehberler. Lacivert ve kırmızı, yuvarlatılmış paneller; tasarlanmış Ana "
+"sayfa, Studio, Yayınlama, Hakkımızda ve İletişim sayfaları, eksiksiz bir "
 "mağaza ve ödeme sayfası."
 
 #: inc/woocommerce.php:143 template-parts/head/thanks.php:62
@@ -3813,8 +3801,8 @@ msgstr "Kart yok, deneme süresi yok — sadece izleyin"
 
 #: page-templates/free-lessons.php:67
 msgid ""
-"Full lessons from our courses, open to everyone. Watch, follow along and see"
-" how each instructor teaches before you enrol."
+"Full lessons from our courses, open to everyone. Watch, follow along and see "
+"how each instructor teaches before you enrol."
 msgstr ""
 "Kurslarımızdan herkese açık tam dersler. Kaydolmadan önce izleyin, birlikte "
 "uygulayın ve her eğitmenin nasıl ders verdiğini görün."
@@ -4055,8 +4043,8 @@ msgstr "Final sınavı ve sertifika"
 msgid ""
 "Pass the final exam to earn a certificate with a public verification link."
 msgstr ""
-"Herkese açık doğrulama bağlantılı bir sertifika kazanmak için final sınavını"
-" geçin."
+"Herkese açık doğrulama bağlantılı bir sertifika kazanmak için final sınavını "
+"geçin."
 
 #: single-yalla_path.php:122
 msgid "Included"
@@ -4604,8 +4592,8 @@ msgstr "Teşekkürler. {Siparişiniz alındı.}"
 
 #: template-parts/head/thanks.php:36
 msgid ""
-"The bank or payment provider declined it. You can try again with the same or"
-" another method."
+"The bank or payment provider declined it. You can try again with the same or "
+"another method."
 msgstr ""
 "Banka veya ödeme sağlayıcısı işlemi reddetti. Aynı veya başka bir yöntemle "
 "tekrar deneyebilirsiniz."
@@ -4903,8 +4891,7 @@ msgstr "Henüz makale yok."
 msgid "ADA"
 msgstr "ADA"
 
-#: yalla-academy/inc/blog/blocks.php:94
-#: yalla-academy/assets/admin/blocks.js:41
+#: yalla-academy/inc/blog/blocks.php:94 yalla-academy/assets/admin/blocks.js:41
 msgid "Key takeaways"
 msgstr "Önemli noktalar"
 
@@ -5125,8 +5112,8 @@ msgid ""
 "Always hidden on the student dashboard, lessons, quizzes and assignments. "
 "Hold Ctrl / ⌘ to choose more pages where it should be hidden too."
 msgstr ""
-"Öğrenci paneli, dersler, quizler ve ödevlerde her zaman gizlidir. Gizlenmesi"
-" gereken başka sayfaları seçmek için Ctrl / ⌘ tuşunu basılı tutun."
+"Öğrenci paneli, dersler, quizler ve ödevlerde her zaman gizlidir. Gizlenmesi "
+"gereken başka sayfaları seçmek için Ctrl / ⌘ tuşunu basılı tutun."
 
 #: yalla-academy/inc/contact-admin.php:297
 msgid "View on site ↗"
@@ -5135,8 +5122,8 @@ msgstr "Sitede görüntüle ↗"
 #: yalla-academy/inc/contact-admin.php:299
 msgid "Texts update as you type; save to see new links and styles."
 msgstr ""
-"Metinler siz yazdıkça güncellenir; yeni bağlantıları ve stilleri görmek için"
-" kaydedin."
+"Metinler siz yazdıkça güncellenir; yeni bağlantıları ve stilleri görmek için "
+"kaydedin."
 
 #: yalla-academy/inc/contact-admin.php:303
 msgid "Reset to defaults"
@@ -5151,8 +5138,8 @@ msgid ""
 "Questions about a course or your account? Message us and we usually reply "
 "the same day."
 msgstr ""
-"Bir kurs veya hesabınızla ilgili sorunuz mu var? Bize yazın; genellikle aynı"
-" gün yanıt veriyoruz."
+"Bir kurs veya hesabınızla ilgili sorunuz mu var? Bize yazın; genellikle aynı "
+"gün yanıt veriyoruz."
 
 #: yalla-academy/inc/contact.php:51
 msgid "Chat on WhatsApp"
@@ -5301,8 +5288,8 @@ msgid ""
 "The two lines beside the crest. With a logo (Site Identity › Logo) the logo "
 "replaces the crest; leave both lines empty to show the logo alone."
 msgstr ""
-"Amblemin yanındaki iki satır. Logo varsa (Site Kimliği › Logo) logo amblemin"
-" yerini alır; yalnızca logoyu göstermek için iki satırı da boş bırakın."
+"Amblemin yanındaki iki satır. Logo varsa (Site Kimliği › Logo) logo amblemin "
+"yerini alır; yalnızca logoyu göstermek için iki satırı da boş bırakın."
 
 #: yalla-academy/inc/customizer.php:178
 msgid "Wordmark line 1"
@@ -5366,8 +5353,8 @@ msgstr "Fiyatlar"
 
 #: yalla-academy/inc/customizer.php:202
 msgid ""
-"Prices show in the store currency. The second currency line (for example \"≈"
-" US$91\") uses the symbol and rate under Yalla theme › Shop and prices."
+"Prices show in the store currency. The second currency line (for example \"≈ "
+"US$91\") uses the symbol and rate under Yalla theme › Shop and prices."
 msgstr ""
 "Fiyatlar mağaza para biriminde gösterilir. İkinci para birimi satırı "
 "(örneğin “≈ US$91”), Yalla teması › Mağaza ve fiyatlar altındaki sembolü ve "
@@ -5395,8 +5382,8 @@ msgstr "Örneğin “USD olarak tahsil edilir”. İstemiyorsanız boş bırakı
 
 #: yalla-academy/inc/customizer.php:215
 msgid ""
-"Column links come from the menus \"Yalla Academy footer: column 1 to 3\" "
-"(Appearance › Menus). Empty links go to the course list and the contact "
+"Column links come from the menus \"Yalla Academy footer: column 1 to "
+"3\" (Appearance › Menus). Empty links go to the course list and the contact "
 "page."
 msgstr ""
 "Sütun bağlantıları “Yalla Academy alt bilgisi: 1.–3. sütun” menülerinden "
@@ -5546,8 +5533,8 @@ msgstr "Öğrenci paneli sayfaları"
 #: yalla-academy/inc/customizer.php:276
 msgid ""
 "Extra sections in the Yalla LMS student dashboard. Each one shows the "
-"content of the WordPress page you choose (for example a page holding an exam"
-" shortcode), inside the dashboard."
+"content of the WordPress page you choose (for example a page holding an exam "
+"shortcode), inside the dashboard."
 msgstr ""
 "Yalla LMS öğrenci panelinde ek bölümler. Her biri, seçtiğiniz WordPress "
 "sayfasının içeriğini (örneğin bir sınav kısa kodu içeren bir sayfa) panelin "
@@ -5693,8 +5680,8 @@ msgid ""
 "Replaces the icon. Best on a wide tile (7, 8 or 12 columns)."
 msgstr ""
 "Başlığın ve metnin yanında gösterilen bir veya iki fotoğraf (ör. iki "
-"kampüs). Simgenin yerini alır. En iyi sonucu geniş bir kutucukta verir (7, 8"
-" veya 12 sütun)."
+"kampüs). Simgenin yerini alır. En iyi sonucu geniş bir kutucukta verir (7, 8 "
+"veya 12 sütun)."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:139
 msgid "Short, practical lessons"
@@ -6217,8 +6204,7 @@ msgstr "Menüler zaten güncel."
 
 #: yalla-academy/inc/pages/admin.php:80
 msgid ""
-"Contact details saved. Rebuild the Contact page and the policies to use "
-"them."
+"Contact details saved. Rebuild the Contact page and the policies to use them."
 msgstr ""
 "İletişim bilgileri kaydedildi. Bunları kullanmak için İletişim sayfasını ve "
 "politikaları yeniden oluşturun."
@@ -6246,8 +6232,8 @@ msgid ""
 "(the old version stays in its revisions)."
 msgstr ""
 "“Eksik sayfaları ve menüleri oluştur” yalnızca eksik olanları ekler: mevcut "
-"sayfalar asla değiştirilmez. “Yeniden oluştur” ise bir sayfayı Yalla Academy"
-" sürümüyle değiştirir (eski sürüm revizyonlarında kalır)."
+"sayfalar asla değiştirilmez. “Yeniden oluştur” ise bir sayfayı Yalla Academy "
+"sürümüyle değiştirir (eski sürüm revizyonlarında kalır)."
 
 #: yalla-academy/inc/pages/admin.php:133
 msgid "Designed pages are built with Elementor."
@@ -6269,8 +6255,8 @@ msgstr "İşlemler"
 #: yalla-academy/inc/pages/admin.php:156
 #, php-format
 msgid ""
-"Rebuild “%s”? Its current content will be replaced (the old version stays in"
-" its revisions)."
+"Rebuild “%s”? Its current content will be replaced (the old version stays in "
+"its revisions)."
 msgstr ""
 "“%s” yeniden oluşturulsun mu? Mevcut içeriği değiştirilecek (eski sürüm "
 "revizyonlarında kalır)."
@@ -6571,8 +6557,7 @@ msgstr "Tanesi %s"
 msgid "Continue shopping"
 msgstr "Alışverişe devam et"
 
-#: yalla-academy/inc/woocommerce.php:342
-#: yalla-academy/single-yl_course.php:333
+#: yalla-academy/inc/woocommerce.php:342 yalla-academy/single-yl_course.php:333
 msgid "Secure checkout"
 msgstr "Güvenli ödeme"
 
@@ -6927,8 +6912,7 @@ msgid "Add a meta description to control this text."
 msgstr "Bu metni kontrol etmek için bir meta açıklama ekleyin."
 
 #: yalla-academy/assets/admin/article-panel.js:236
-msgid ""
-"is active, so it prints the meta tags. The checklist below still works."
+msgid "is active, so it prints the meta tags. The checklist below still works."
 msgstr ""
 "etkin olduğu için meta etiketlerini o yazdırıyor. Aşağıdaki kontrol listesi "
 "yine de çalışır."
@@ -7005,8 +6989,7 @@ msgstr "Kenar çubuğunda öne çıkar"
 msgid ""
 "Tip: add the “Key takeaways” and “FAQ” blocks from the ADA block category."
 msgstr ""
-"İpucu: ADA blok kategorisinden “Önemli noktalar” ve “SSS” bloklarını "
-"ekleyin."
+"İpucu: ADA blok kategorisinden “Önemli noktalar” ve “SSS” bloklarını ekleyin."
 
 #: yalla-academy/assets/admin/article-panel.js:278
 msgid "Article type"
@@ -7138,8 +7121,7 @@ msgstr "SSS"
 msgid ""
 "Questions and answers. Adds FAQ structured data for Google automatically."
 msgstr ""
-"Sorular ve cevaplar. Google için SSS yapılandırılmış verisini otomatik "
-"ekler."
+"Sorular ve cevaplar. Google için SSS yapılandırılmış verisini otomatik ekler."
 
 #: yalla-academy/assets/admin/blocks.js:83
 msgid "Adds FAQ schema automatically"

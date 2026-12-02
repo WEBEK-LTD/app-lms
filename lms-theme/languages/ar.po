@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yalla\n"
-"POT-Creation-Date: 2026-12-01T21:16:14+00:00\n"
+"POT-Creation-Date: 2026-12-01T22:37:23+00:00\n"
 "PO-Revision-Date: 2026-12-01 05:48+0000\n"
 "Last-Translator: Yallapp\n"
 "Language-Team: Arabic\n"
@@ -12,13 +12,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 "X-Domain: yalla\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
 #. Theme Name of the theme
-#: style.css inc/elementor-pages.php:660 inc/elementor.php:23
-#: inc/setup.php:196
+#: style.css inc/elementor-pages.php:660 inc/elementor.php:23 inc/setup.php:196
 msgid "Yalla"
 msgstr "Yalla"
 
@@ -30,17 +30,17 @@ msgstr "https://yalla-lms.com/theme"
 #. Description of the theme
 #: style.css
 msgid ""
-"The companion theme for Yalla LMS. Two styles, Academy (light editorial) and"
-" Noir (cinematic dark), each with light and dark modes. Course catalogue and"
-" course pages built on Yalla LMS, learning paths, instructors, free lessons,"
-" a journal, WooCommerce shop, cart and checkout, Elementor widgets, and full"
-" Arabic (right-to-left) support."
+"The companion theme for Yalla LMS. Two styles, Academy (light editorial) and "
+"Noir (cinematic dark), each with light and dark modes. Course catalogue and "
+"course pages built on Yalla LMS, learning paths, instructors, free lessons, "
+"a journal, WooCommerce shop, cart and checkout, Elementor widgets, and full "
+"Arabic (right-to-left) support."
 msgstr ""
 "القالب المرافق لـ Yalla LMS. بأسلوبين: Academy (تحريري فاتح) وNoir (داكن "
 "سينمائي)، ولكل منهما وضع فاتح وداكن. كتالوج كورسات وصفحات كورسات مبنية على "
-"Yalla LMS، ومسارات تعليمية، ومدرّسون، ودروس مجانية، ومدونة، ومتجر "
-"WooCommerce مع السلة وإتمام الشراء، وعناصر Elementor، ودعم كامل للعربية (من "
-"اليمين إلى اليسار)."
+"Yalla LMS، ومسارات تعليمية، ومدرّسون، ودروس مجانية، ومدونة، ومتجر WooCommerce "
+"مع السلة وإتمام الشراء، وعناصر Elementor، ودعم كامل للعربية (من اليمين إلى "
+"اليسار)."
 
 #. Author of the theme
 #: style.css
@@ -385,8 +385,8 @@ msgid ""
 "The message could not be sent. Please try again, or reach us another way "
 "above."
 msgstr ""
-"تعذّر إرسال الرسالة. يُرجى المحاولة مرة أخرى، أو التواصل معنا بطريقة أخرى من"
-" الأعلى."
+"تعذّر إرسال الرسالة. يُرجى المحاولة مرة أخرى، أو التواصل معنا بطريقة أخرى من "
+"الأعلى."
 
 #: inc/contact.php:36
 msgid "Please wait a minute before sending another message."
@@ -401,8 +401,7 @@ msgid "WhatsApp or phone"
 msgstr "WhatsApp أو الهاتف"
 
 #: inc/contact.php:49 inc/content.php:200 inc/customizer.php:390
-#: inc/customizer.php:471
-#: inc/elementor/class-yalla-theme-widget-contact.php:75
+#: inc/customizer.php:471 inc/elementor/class-yalla-theme-widget-contact.php:75
 #: inc/template-tags.php:585 template-parts/page/contact.php:45
 #: yalla-academy/inc/pages/admin.php:182
 msgid "Email"
@@ -506,8 +505,8 @@ msgid ""
 "Yalla Academy: navy and red, rounded panels, with its own header, pages, "
 "shop and checkout (settings under Yalla Academy)"
 msgstr ""
-"Yalla Academy: كحلي وأحمر، بلوحات مستديرة الزوايا، مع رأس وصفحات ومتجر وصفحة"
-" إتمام شراء خاصة به (الإعدادات ضمن Yalla Academy)"
+"Yalla Academy: كحلي وأحمر، بلوحات مستديرة الزوايا، مع رأس وصفحات ومتجر وصفحة "
+"إتمام شراء خاصة به (الإعدادات ضمن Yalla Academy)"
 
 #: inc/customizer.php:162
 msgid "Colour mode"
@@ -609,8 +608,8 @@ msgid ""
 "Shown with two or more site languages (Languages below), or with WPML, "
 "Polylang or TranslatePress."
 msgstr ""
-"يظهر عند وجود لغتين أو أكثر للموقع (اللغات أدناه)، أو مع WPML أو Polylang أو"
-" TranslatePress."
+"يظهر عند وجود لغتين أو أكثر للموقع (اللغات أدناه)، أو مع WPML أو Polylang أو "
+"TranslatePress."
 
 #: inc/customizer.php:220
 msgid "Show breadcrumbs"
@@ -861,8 +860,7 @@ msgstr "المتجر والأسعار"
 
 #: inc/customizer.php:363
 msgid ""
-"Use the Yalla look for the shop, product, cart, checkout and My Account "
-"pages"
+"Use the Yalla look for the shop, product, cart, checkout and My Account pages"
 msgstr "استخدام تصميم Yalla لصفحات المتجر والمنتج والسلة وإتمام الشراء وحسابي"
 
 #: inc/customizer.php:363
@@ -875,11 +873,11 @@ msgstr "الكورسات والمنتجات في سلة واحدة"
 
 #: inc/customizer.php:364
 msgid ""
-"Off: a course and a physical product are checked out separately; the shopper"
-" chooses which comes first and the rest waits in the cart."
+"Off: a course and a physical product are checked out separately; the shopper "
+"chooses which comes first and the rest waits in the cart."
 msgstr ""
-"عند الإيقاف: يتم إتمام شراء الكورس والمنتج المادي بشكل منفصل، ويختار المشتري"
-" ما يبدأ به ويبقى الباقي في السلة."
+"عند الإيقاف: يتم إتمام شراء الكورس والمنتج المادي بشكل منفصل، ويختار المشتري "
+"ما يبدأ به ويبقى الباقي في السلة."
 
 #: inc/customizer.php:365
 msgid "“Better together” offers"
@@ -887,8 +885,8 @@ msgstr "عروض «أفضل معًا»"
 
 #: inc/customizer.php:365
 msgid ""
-"Items bought together, with a discount you set on each product (Product data"
-" › Better together)."
+"Items bought together, with a discount you set on each product (Product data "
+"› Better together)."
 msgstr "منتجات تُشترى معًا، بخصم تحدده لكل منتج (بيانات المنتج › أفضل معًا)."
 
 #: inc/customizer.php:369
@@ -918,8 +916,8 @@ msgid ""
 "Company are WooCommerce’s own settings and change there too."
 msgstr ""
 "حقول الفوترة المطلوبة، في صفحة إتمام الشراء الكلاسيكية وصفحة المكوّنات. "
-"السلال التي تحتوي على منتجات مادية تطلب دائمًا الاسم والعنوان الكامل. الهاتف"
-" والشركة من إعدادات WooCommerce نفسه وتتغيّر هناك أيضًا."
+"السلال التي تحتوي على منتجات مادية تطلب دائمًا الاسم والعنوان الكامل. الهاتف "
+"والشركة من إعدادات WooCommerce نفسه وتتغيّر هناك أيضًا."
 
 #: inc/customizer.php:391 inc/customizer.php:470
 #: inc/elementor/class-yalla-theme-widget-contact.php:74
@@ -960,8 +958,8 @@ msgid ""
 "Cash on delivery shows only for carts with physical products. Off: "
 "WooCommerce’s own Cash on delivery settings decide."
 msgstr ""
-"يظهر الدفع عند الاستلام فقط للسلال التي تحتوي على منتجات مادية. عند الإيقاف:"
-" تتحكم إعدادات الدفع عند الاستلام في WooCommerce."
+"يظهر الدفع عند الاستلام فقط للسلال التي تحتوي على منتجات مادية. عند الإيقاف: "
+"تتحكم إعدادات الدفع عند الاستلام في WooCommerce."
 
 #: inc/customizer.php:402
 msgid "Show a second currency beside prices"
@@ -1027,16 +1025,15 @@ msgid ""
 "Elementor: the Yalla widgets, ready-made Elementor pages and the Yalla "
 "sections in its library. Unticked integrations are off."
 msgstr ""
-"محرر المكوّنات: أنماط مكوّنات Yalla والقالب بعرض كامل. Elementor: عناصر "
-"Yalla وصفحات Elementor الجاهزة وأقسام Yalla في مكتبته. التكاملات غير المحددة"
-" متوقفة."
+"محرر المكوّنات: أنماط مكوّنات Yalla والقالب بعرض كامل. Elementor: عناصر Yalla "
+"وصفحات Elementor الجاهزة وأقسام Yalla في مكتبته. التكاملات غير المحددة "
+"متوقفة."
 
 #: inc/customizer.php:454
 msgid "Block editor (Gutenberg)"
 msgstr "محرر المكوّنات (Gutenberg)"
 
-#: inc/customizer.php:464
-#: inc/elementor/class-yalla-theme-widget-contact.php:56
+#: inc/customizer.php:464 inc/elementor/class-yalla-theme-widget-contact.php:56
 #: yalla-academy/inc/pages/admin.php:178
 msgid "Contact details"
 msgstr "بيانات التواصل"
@@ -1094,8 +1091,7 @@ msgstr "مشاريع حقيقية، وملاحظات حقيقية"
 #: inc/elementor-pages.php:284
 #: inc/elementor/class-yalla-theme-widget-why.php:113
 #: template-parts/home/why.php:21
-msgid ""
-"Every course ends with something you make, reviewed by your instructor."
+msgid "Every course ends with something you make, reviewed by your instructor."
 msgstr "كل كورس ينتهي بشيء تصنعه بنفسك، ويراجعه مدرّسك."
 
 #: inc/elementor-pages.php:296
@@ -1619,8 +1615,8 @@ msgstr "لا توجد مقالات بعد. اكتب مقالًا من المقا
 
 #: inc/elementor/class-yalla-theme-widget-newsletter.php:51
 msgid ""
-"Your email plugin’s shortcode. Empty: the form set in Appearance › Customize"
-" › Yalla theme."
+"Your email plugin’s shortcode. Empty: the form set in Appearance › Customize "
+"› Yalla theme."
 msgstr ""
 "الكود المختصر من إضافة البريد. فارغ: النموذج المضبوط في المظهر › تخصيص › "
 "قالب Yalla."
@@ -1644,8 +1640,7 @@ msgstr "مسار التنقل"
 #: inc/elementor/class-yalla-theme-widget-page-header.php:60
 #: inc/elementor/class-yalla-theme-widget-values.php:53
 #: inc/elementor/class-yalla-theme-widget-why.php:72
-#: yalla-academy/inc/contact-admin.php:276
-#: yalla-academy/inc/customizer.php:254
+#: yalla-academy/inc/contact-admin.php:276 yalla-academy/inc/customizer.php:254
 #: yalla-academy/inc/elementor/class-yalla-ac-widget-base.php:93
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:137
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-courses.php:105
@@ -1918,7 +1913,7 @@ msgid "Small"
 msgstr "صغير"
 
 #: inc/elementor/class-yalla-theme-widget.php:194
-#: yalla-academy/inc/blog/article-meta.php:148
+#: yalla-academy/inc/blog/article-meta.php:149
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:111
 msgid "None"
 msgstr "بدون"
@@ -1959,8 +1954,8 @@ msgid ""
 "Practical courses taught by people who practise what they teach. Real "
 "projects, timed exams and certificates anyone can verify."
 msgstr ""
-"كورسات عملية يقدّمها أشخاص يمارسون ما يدرّسونه. مشاريع حقيقية، وامتحانات "
-"بوقت محدد، وشهادات يمكن لأي شخص التحقق منها."
+"كورسات عملية يقدّمها أشخاص يمارسون ما يدرّسونه. مشاريع حقيقية، وامتحانات بوقت "
+"محدد، وشهادات يمكن لأي شخص التحقق منها."
 
 #: inc/home.php:94 inc/patterns/intro.php:16
 msgid "Watch a free lesson"
@@ -2022,8 +2017,7 @@ msgstr "واصل التعلّم {على هاتفك.}"
 msgid ""
 "Download lessons, get reminders before live classes and pick up where you "
 "stopped."
-msgstr ""
-"نزّل الدروس، واحصل على تذكيرات قبل الحصص المباشرة، وأكمل من حيث توقفت."
+msgstr "نزّل الدروس، واحصل على تذكيرات قبل الحصص المباشرة، وأكمل من حيث توقفت."
 
 #: inc/home.php:117
 msgid "One good idea, {every week.}"
@@ -2120,8 +2114,8 @@ msgid ""
 "Timed exams with question banks, many question types, negative marking and "
 "instant results."
 msgstr ""
-"امتحانات بوقت محدد مع بنوك أسئلة، وأنواع أسئلة متعددة، وخصم درجات على الخطأ،"
-" ونتائج فورية."
+"امتحانات بوقت محدد مع بنوك أسئلة، وأنواع أسئلة متعددة، وخصم درجات على الخطأ، "
+"ونتائج فورية."
 
 #: inc/home.php:266 template-parts/head/home.php:70
 msgid "Verified certificates"
@@ -2279,8 +2273,7 @@ msgid "View course"
 msgstr "عرض الكورس"
 
 #: inc/lms.php:395 template-parts/course/body.php:43
-#: template-parts/head/instructor.php:26
-#: yalla-academy/single-yl_course.php:193
+#: template-parts/head/instructor.php:26 yalla-academy/single-yl_course.php:193
 msgid "Instructor"
 msgid_plural "Instructors"
 msgstr[0] "مدرّس"
@@ -2298,8 +2291,7 @@ msgstr "الملف الشخصي العام (قالب Yalla)"
 msgid ""
 "Shown under the name on instructor cards, for example “Principal, Studio "
 "North · 14 years”."
-msgstr ""
-"يظهر تحت الاسم في بطاقات المدرّسين، مثل «مدير Studio North · 14 عامًا»."
+msgstr "يظهر تحت الاسم في بطاقات المدرّسين، مثل «مدير Studio North · 14 عامًا»."
 
 #: inc/lms.php:693
 msgid "Photo (media library ID)"
@@ -2391,8 +2383,8 @@ msgid ""
 "Up to 3 products or courses shown with this one on its page, with one “Add "
 "all to cart” button."
 msgstr ""
-"حتى 3 منتجات أو كورسات تُعرض مع هذا المنتج في صفحته، مع زر واحد «أضف الكل "
-"إلى السلة»."
+"حتى 3 منتجات أو كورسات تُعرض مع هذا المنتج في صفحته، مع زر واحد «أضف الكل إلى "
+"السلة»."
 
 #: inc/offers.php:404
 msgid "Discount type"
@@ -2421,8 +2413,7 @@ msgid ""
 "Taken off while every item of the offer is in the cart. Leave empty to "
 "suggest the items without a discount."
 msgstr ""
-"يُخصم ما دامت كل منتجات العرض في السلة. اتركه فارغًا لاقتراح المنتجات دون "
-"خصم."
+"يُخصم ما دامت كل منتجات العرض في السلة. اتركه فارغًا لاقتراح المنتجات دون خصم."
 
 #: inc/paths.php:28
 msgid "New learning path"
@@ -2465,8 +2456,8 @@ msgid ""
 "Key facts, one per line as “Label: value” (e.g. “Support: Weekly live "
 "critique”)"
 msgstr ""
-"معلومات أساسية، معلومة في كل سطر بصيغة «العنوان: القيمة» (مثل «الدعم: مراجعة"
-" مباشرة أسبوعية»)"
+"معلومات أساسية، معلومة في كل سطر بصيغة «العنوان: القيمة» (مثل «الدعم: مراجعة "
+"مباشرة أسبوعية»)"
 
 #: inc/paths.php:146
 msgid "Outcomes, one per line as “Title: description”"
@@ -2522,18 +2513,16 @@ msgstr "كيف بدأنا"
 
 #: inc/starter-content.php:20
 msgid ""
-"Tell the story of the first class: who taught it, who came, and the one rule"
-" you kept since."
+"Tell the story of the first class: who taught it, who came, and the one rule "
+"you kept since."
 msgstr ""
-"احكِ قصة أول حصة: من درّسها، ومن حضرها، والقاعدة الوحيدة التي التزمتم بها "
-"منذ ذلك الحين."
+"احكِ قصة أول حصة: من درّسها، ومن حضرها، والقاعدة الوحيدة التي التزمتم بها منذ "
+"ذلك الحين."
 
 #: inc/starter-content.php:21
 msgid ""
-"Then say what changed: online lessons, reviewed projects, exams that hold "
-"up."
-msgstr ""
-"ثم اذكر ما تغيّر: دروس أونلاين، ومشاريع تتم مراجعتها، وامتحانات موثوقة."
+"Then say what changed: online lessons, reviewed projects, exams that hold up."
+msgstr "ثم اذكر ما تغيّر: دروس أونلاين، ومشاريع تتم مراجعتها، وامتحانات موثوقة."
 
 #: inc/starter-content.php:23
 msgid "Teach the way it is practised, and check that it was learned."
@@ -2588,8 +2577,7 @@ msgid ""
 "Try a free lesson from any course, or talk to an advisor about which path "
 "fits your goals."
 msgstr ""
-"جرّب درسًا مجانيًا من أي كورس، أو تحدّث مع مستشار لتعرف المسار المناسب "
-"لأهدافك."
+"جرّب درسًا مجانيًا من أي كورس، أو تحدّث مع مستشار لتعرف المسار المناسب لأهدافك."
 
 #: inc/starter-content.php:66
 msgid "Browse courses"
@@ -2648,10 +2636,8 @@ msgid "When the payment provider offers it, you will see it at checkout."
 msgstr "إذا كان مزوّد الدفع يتيح ذلك، فستجده عند إتمام الشراء."
 
 #: inc/starter.php:33
-msgid ""
-"Write this part for your academy. Ask a lawyer to check the final text."
-msgstr ""
-"اكتب هذا الجزء بما يناسب أكاديميتك، واطلب من محامٍ مراجعة النص النهائي."
+msgid "Write this part for your academy. Ask a lawyer to check the final text."
+msgstr "اكتب هذا الجزء بما يناسب أكاديميتك، واطلب من محامٍ مراجعة النص النهائي."
 
 #: inc/starter.php:38 inc/template-tags.php:50 inc/template-tags.php:274
 #: yalla-academy/inc/helpers.php:128 yalla-academy/inc/setup.php:75
@@ -2808,8 +2794,8 @@ msgstr "عدّل الصفحة: كل عنوان (H2) موضوع، وكل مكوّ
 
 #: inc/starter.php:333
 msgid ""
-"Filled in by itself from your instructors in Yalla LMS. Photo and bio: Users"
-" › Profile."
+"Filled in by itself from your instructors in Yalla LMS. Photo and bio: Users "
+"› Profile."
 msgstr ""
 "تمتلئ تلقائيًا من مدرّسيك في Yalla LMS. الصورة والنبذة: المستخدمون › الملف "
 "الشخصي."
@@ -2848,17 +2834,17 @@ msgstr ""
 
 #: inc/starter.php:344
 msgid ""
-"Add, change and remove questions in the Questions widget. Questions with the"
-" same topic share a tab."
+"Add, change and remove questions in the Questions widget. Questions with the "
+"same topic share a tab."
 msgstr ""
-"أضف الأسئلة وغيّرها واحذفها في عنصر الأسئلة. الأسئلة ذات الموضوع نفسه تظهر "
-"في تبويب واحد."
+"أضف الأسئلة وغيّرها واحذفها في عنصر الأسئلة. الأسئلة ذات الموضوع نفسه تظهر في "
+"تبويب واحد."
 
 #: inc/starter.php:355
 msgid ""
 "Creates the pages the theme uses, with starter text, plus the main, footer "
-"and legal menus, and sets Home as the front page. Pages you already have are"
-" kept as they are."
+"and legal menus, and sets Home as the front page. Pages you already have are "
+"kept as they are."
 msgstr ""
 "ينشئ الصفحات التي يستخدمها القالب مع نص مبدئي، والقائمة الرئيسية وقائمة "
 "التذييل والقائمة القانونية، ويجعل «الرئيسية» الصفحة الأولى للموقع. وتبقى "
@@ -2918,9 +2904,8 @@ msgid ""
 "as Elementor pages built from the Yalla widgets. Pages that already exist "
 "stay as they are until you convert them."
 msgstr ""
-"Elementor مفعّل: صفحات الرئيسية ومن نحن والتواصل والأسئلة الجديدة تُنشأ "
-"كصفحات Elementor مبنية من عناصر Yalla. الصفحات الموجودة تبقى كما هي حتى "
-"تحوّلها."
+"Elementor مفعّل: صفحات الرئيسية ومن نحن والتواصل والأسئلة الجديدة تُنشأ كصفحات "
+"Elementor مبنية من عناصر Yalla. الصفحات الموجودة تبقى كما هي حتى تحوّلها."
 
 #: inc/starter.php:389
 msgid "Create pages and menus"
@@ -2979,8 +2964,8 @@ msgstr "التحويل إلى Elementor"
 
 #: inc/starter.php:423
 msgid ""
-"Rebuilds the page with the Yalla widgets and keeps its text. Undo with “Back"
-" to WordPress Editor” in Elementor."
+"Rebuilds the page with the Yalla widgets and keeps its text. Undo with “Back "
+"to WordPress Editor” in Elementor."
 msgstr ""
 "يعيد بناء الصفحة بعناصر Yalla ويحتفظ بنصها. للتراجع استخدم «العودة إلى محرر "
 "WordPress» في Elementor."
@@ -2994,8 +2979,7 @@ msgid ""
 "Every Yalla section as a saved template, so you can insert it into any page "
 "from Elementor’s library (My Templates)."
 msgstr ""
-"كل أقسام Yalla كقوالب محفوظة، لتدرجها في أي صفحة من مكتبة Elementor "
-"(قوالبي)."
+"كل أقسام Yalla كقوالب محفوظة، لتدرجها في أي صفحة من مكتبة Elementor (قوالبي)."
 
 #. translators: %d: templates
 #: inc/starter.php:440
@@ -3033,8 +3017,8 @@ msgstr ""
 
 #: inc/store.php:120
 msgid ""
-"Courses are checked out on their own, and your cart has shop products. Check"
-" out one of them first: the other waits in your cart."
+"Courses are checked out on their own, and your cart has shop products. Check "
+"out one of them first: the other waits in your cart."
 msgstr ""
 "يتم إتمام شراء الكورسات وحدها، وفي سلتك منتجات من المتجر. أتمم شراء أحدهما "
 "أولًا، وسينتظرك الآخر في سلتك."
@@ -3258,8 +3242,8 @@ msgstr "مرحبًا بك في Yalla."
 
 #: inc/templates.php:369
 msgid ""
-"Start from a ready-made template: pick a design for your kind of academy and"
-" import its courses, pages and menus in one go. You can switch templates or "
+"Start from a ready-made template: pick a design for your kind of academy and "
+"import its courses, pages and menus in one go. You can switch templates or "
 "remove the sample content later."
 msgstr ""
 "ابدأ من قالب جاهز: اختر تصميمًا يناسب نوع أكاديميتك واستورد كورساته وصفحاته "
@@ -3340,11 +3324,11 @@ msgstr "معاينة مباشرة: تصميم هذا القالب على محت�
 
 #: inc/templates.php:448 inc/templates.php:600 inc/templates.php:678
 msgid ""
-"Photos for this template could not be downloaded, so drawn covers were used."
-" Try again later from Yalla Templates."
+"Photos for this template could not be downloaded, so drawn covers were used. "
+"Try again later from Yalla Templates."
 msgstr ""
-"تعذّر تنزيل صور هذا القالب، فاستُخدمت أغلفة مرسومة بدلًا منها. حاول مرة أخرى"
-" لاحقًا من قوالب Yalla."
+"تعذّر تنزيل صور هذا القالب، فاستُخدمت أغلفة مرسومة بدلًا منها. حاول مرة أخرى "
+"لاحقًا من قوالب Yalla."
 
 #: inc/templates.php:476
 msgid ""
@@ -3369,8 +3353,7 @@ msgstr "خطوة غير معروفة."
 #: inc/templates.php:569
 msgid ""
 "Only administrators can remove sample content, and Yalla LMS must be active."
-msgstr ""
-"يمكن للمديرين فقط حذف المحتوى النموذجي، ويجب أن يكون Yalla LMS مفعّلًا."
+msgstr "يمكن للمديرين فقط حذف المحتوى النموذجي، ويجب أن يكون Yalla LMS مفعّلًا."
 
 #: inc/templates.php:595
 msgid ""
@@ -3398,8 +3381,8 @@ msgid ""
 msgstr ""
 "نقاط بداية كاملة لأنواع مختلفة من الأكاديميات. يحدد كل قالب النمط والألوان "
 "والخطوط والصفحة الرئيسية، ويضيف كورسات ودروسًا وامتحانات ومدرّسين ومسارًا "
-"تعليميًا ومقالات في المدونة وصفحات نموذجية بالإنجليزية أو العربية. بدّل في "
-"أي وقت، إذ يُستبدل المحتوى النموذجي بشكل نظيف ولا يُمسّ محتواك الخاص أبدًا."
+"تعليميًا ومقالات في المدونة وصفحات نموذجية بالإنجليزية أو العربية. بدّل في أي "
+"وقت، إذ يُستبدل المحتوى النموذجي بشكل نظيف ولا يُمسّ محتواك الخاص أبدًا."
 
 #. translators: %s: list such as "4 courses, 12 lessons"
 #: inc/templates.php:653
@@ -3517,8 +3500,8 @@ msgid ""
 "Instructors are invented and shown with drawn initials."
 msgstr ""
 "الصور: Negative Space، ملكية عامة (CC0)؛ ويستخدم Yalla Academy لقطات شاشة "
-"وصورًا من Yallapp توجد بيانات أصحابها في ملفات CREDITS.md الخاصة به. "
-"المدرّسون أسماء افتراضية ويظهرون بالحروف الأولى من أسمائهم."
+"وصورًا من Yallapp توجد بيانات أصحابها في ملفات CREDITS.md الخاصة به. المدرّسون "
+"أسماء افتراضية ويظهرون بالحروف الأولى من أسمائهم."
 
 #: inc/templates.php:776
 msgid "Starter pages only"
@@ -3597,16 +3580,15 @@ msgid ""
 "Home, About, Contact and Questions become Elementor pages made of Yalla "
 "widgets, ready to edit."
 msgstr ""
-"تصبح صفحات الرئيسية ومن نحن والتواصل والأسئلة صفحات Elementor مكوّنة من "
-"عناصر Yalla، وجاهزة للتحرير."
+"تصبح صفحات الرئيسية ومن نحن والتواصل والأسئلة صفحات Elementor مكوّنة من عناصر "
+"Yalla، وجاهزة للتحرير."
 
 #: inc/templates.php:835
 msgid ""
 "Elementor is not active. Pages use the theme’s own templates; you can "
 "convert them later."
 msgstr ""
-"Elementor غير مفعّل. تستخدم الصفحات قوالب القالب نفسه، ويمكنك تحويلها "
-"لاحقًا."
+"Elementor غير مفعّل. تستخدم الصفحات قوالب القالب نفسه، ويمكنك تحويلها لاحقًا."
 
 #. translators: %s: template name
 #: inc/templates.php:843
@@ -3621,8 +3603,8 @@ msgid ""
 "Deleted first: %s, with their enrolments and results. Your own courses, "
 "posts, pages, students and orders are kept."
 msgstr ""
-"يُحذف أولًا: %s، مع تسجيلاتها ونتائجها. تبقى كورساتك ومقالاتك وصفحاتك وطلابك"
-" وطلباتك الخاصة."
+"يُحذف أولًا: %s، مع تسجيلاتها ونتائجها. تبقى كورساتك ومقالاتك وصفحاتك وطلابك "
+"وطلباتك الخاصة."
 
 #. translators: %s: list such as "4 courses, 12 lessons"
 #: inc/templates.php:847
@@ -3631,9 +3613,9 @@ msgstr "نعم، احذف المحتوى النموذجي السابق"
 
 #: inc/templates.php:851
 msgid ""
-"Your Customizer colours, fonts and front page texts are replaced. The values"
-" from before your first template are kept, so you can restore them from this"
-" page."
+"Your Customizer colours, fonts and front page texts are replaced. The values "
+"from before your first template are kept, so you can restore them from this "
+"page."
 msgstr ""
 "تُستبدل ألوان أداة التخصيص وخطوطها ونصوص الصفحة الرئيسية. القيم السابقة "
 "لقالبك الأول محفوظة، لذا يمكنك استعادتها من هذه الصفحة."
@@ -3687,8 +3669,8 @@ msgid ""
 "Interiors, drawing, light and photography taught by working designers. Warm "
 "editorial look with a deep green panel."
 msgstr ""
-"التصميم الداخلي والرسم والإضاءة والتصوير يدرّسها مصممون محترفون. مظهر تحريري"
-" دافئ مع لوحة خضراء داكنة."
+"التصميم الداخلي والرسم والإضاءة والتصوير يدرّسها مصممون محترفون. مظهر تحريري "
+"دافئ مع لوحة خضراء داكنة."
 
 #: inc/templates/exams.php:13
 msgid "Exam preparation and tutoring"
@@ -3711,8 +3693,8 @@ msgid ""
 "Arabic, English and Turkish for beginners and working adults. Light, open "
 "and rounded, with a deep teal accent."
 msgstr ""
-"العربية والإنجليزية والتركية للمبتدئين والموظفين. فاتح ومنفتح بزوايا دائرية،"
-" بلمسة أزرق مخضر داكن."
+"العربية والإنجليزية والتركية للمبتدئين والموظفين. فاتح ومنفتح بزوايا دائرية، "
+"بلمسة أزرق مخضر داكن."
 
 #: inc/templates/photo.php:12
 msgid "Photography and creative"
@@ -3732,13 +3714,13 @@ msgstr "أكاديمية بناء التطبيقات"
 
 #: inc/templates/yalla-academy.php:17
 msgid ""
-"Free courses and step-by-step guides for building, publishing and growing an"
-" app. Navy and red, rounded panels, with designed home, Studio, Publishing, "
+"Free courses and step-by-step guides for building, publishing and growing an "
+"app. Navy and red, rounded panels, with designed home, Studio, Publishing, "
 "About and Contact pages, a full shop and checkout."
 msgstr ""
-"كورسات مجانية وأدلة خطوة بخطوة لبناء تطبيق ونشره وتنميته. كحلي وأحمر، بلوحات"
-" مستديرة الزوايا، مع صفحات مصمَّمة للرئيسية وStudio والنشر ومن نحن والتواصل،"
-" ومتجر كامل وصفحة إتمام شراء."
+"كورسات مجانية وأدلة خطوة بخطوة لبناء تطبيق ونشره وتنميته. كحلي وأحمر، بلوحات "
+"مستديرة الزوايا، مع صفحات مصمَّمة للرئيسية وStudio والنشر ومن نحن والتواصل، "
+"ومتجر كامل وصفحة إتمام شراء."
 
 #: inc/woocommerce.php:143 template-parts/head/thanks.php:62
 #: yalla-academy/inc/woocommerce.php:381
@@ -3805,11 +3787,11 @@ msgstr "بدون بطاقة ولا فترة تجريبية — شاهد فقط"
 
 #: page-templates/free-lessons.php:67
 msgid ""
-"Full lessons from our courses, open to everyone. Watch, follow along and see"
-" how each instructor teaches before you enrol."
+"Full lessons from our courses, open to everyone. Watch, follow along and see "
+"how each instructor teaches before you enrol."
 msgstr ""
-"دروس كاملة من كورساتنا، متاحة للجميع. شاهد وطبّق وتعرّف على أسلوب كل مدرّس "
-"قبل أن تشترك."
+"دروس كاملة من كورساتنا، متاحة للجميع. شاهد وطبّق وتعرّف على أسلوب كل مدرّس قبل "
+"أن تشترك."
 
 #: page-templates/free-lessons.php:77
 msgid "Subjects"
@@ -4025,8 +4007,7 @@ msgstr[5] "%d كورس، {بالترتيب.}"
 msgid ""
 "Each course opens when you finish the one before it. Your progress carries "
 "across the whole path."
-msgstr ""
-"يُفتح كل كورس عندما تنهي الكورس الذي قبله. ويُحتسب تقدّمك على المسار كله."
+msgstr "يُفتح كل كورس عندما تنهي الكورس الذي قبله. ويُحتسب تقدّمك على المسار كله."
 
 #. translators: 1: number 2: category
 #: single-yalla_path.php:109
@@ -4531,8 +4512,8 @@ msgid ""
 "The page you’re looking for has moved or never existed. Try a search, or "
 "start from one of the links below."
 msgstr ""
-"الصفحة التي تبحث عنها نُقلت أو لم تكن موجودة أصلًا. جرّب البحث، أو ابدأ من "
-"أحد الروابط أدناه."
+"الصفحة التي تبحث عنها نُقلت أو لم تكن موجودة أصلًا. جرّب البحث، أو ابدأ من أحد "
+"الروابط أدناه."
 
 #: template-parts/head/blog.php:28 template-parts/head/courses.php:34
 #: yalla-academy/template-parts/post-featured.php:32
@@ -4647,8 +4628,8 @@ msgstr "شكرًا لك. {تم استلام طلبك.}"
 
 #: template-parts/head/thanks.php:36
 msgid ""
-"The bank or payment provider declined it. You can try again with the same or"
-" another method."
+"The bank or payment provider declined it. You can try again with the same or "
+"another method."
 msgstr ""
 "رفض البنك أو مزوّد الدفع العملية. يمكنك المحاولة مرة أخرى بالطريقة نفسها أو "
 "بطريقة أخرى."
@@ -4905,8 +4886,8 @@ msgstr "نُقلت."
 msgid ""
 "The link may be old or mistyped. Try the home page or search the journal."
 msgstr ""
-"ربما يكون الرابط قديمًا أو مكتوبًا بشكل خاطئ. جرّب الصفحة الرئيسية أو ابحث "
-"في المدوّنة."
+"ربما يكون الرابط قديمًا أو مكتوبًا بشكل خاطئ. جرّب الصفحة الرئيسية أو ابحث في "
+"المدوّنة."
 
 #: yalla-academy/archive-yl_course.php:42
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-courses.php:51
@@ -4958,8 +4939,7 @@ msgstr "لا توجد مقالات بعد."
 msgid "ADA"
 msgstr "ADA"
 
-#: yalla-academy/inc/blog/blocks.php:94
-#: yalla-academy/assets/admin/blocks.js:41
+#: yalla-academy/inc/blog/blocks.php:94 yalla-academy/assets/admin/blocks.js:41
 msgid "Key takeaways"
 msgstr "أهم النقاط"
 
@@ -5313,8 +5293,7 @@ msgstr "انشر على المتاجر"
 #: yalla-academy/inc/customizer.php:68
 msgid ""
 "Developer accounts, store listings and your first release, step by step."
-msgstr ""
-"حسابات المطوّرين، وصفحات التطبيق في المتاجر، وأول إصدار لك، خطوة بخطوة."
+msgstr "حسابات المطوّرين، وصفحات التطبيق في المتاجر، وأول إصدار لك، خطوة بخطوة."
 
 #: yalla-academy/inc/customizer.php:69
 msgid "See the courses"
@@ -5338,8 +5317,8 @@ msgid ""
 "Settings of the Yalla Academy look. They apply when Yalla theme › Style is "
 "Yalla Academy (or the Yalla Academy template is in use)."
 msgstr ""
-"إعدادات تصميم Yalla Academy. تُطبَّق عندما يكون قالب Yalla › الشكل مضبوطًا "
-"على Yalla Academy (أو عند استخدام قالب Yalla Academy)."
+"إعدادات تصميم Yalla Academy. تُطبَّق عندما يكون قالب Yalla › الشكل مضبوطًا على "
+"Yalla Academy (أو عند استخدام قالب Yalla Academy)."
 
 #: yalla-academy/inc/customizer.php:173
 msgid "Brand"
@@ -5390,8 +5369,8 @@ msgid ""
 "Shown when the account menu is off; signed-in students otherwise see their "
 "name and the account menu."
 msgstr ""
-"يظهر عند إيقاف قائمة الحساب؛ وفي غير ذلك يرى الطلاب الذين سجّلوا الدخول "
-"اسمهم وقائمة الحساب."
+"يظهر عند إيقاف قائمة الحساب؛ وفي غير ذلك يرى الطلاب الذين سجّلوا الدخول اسمهم "
+"وقائمة الحساب."
 
 #: yalla-academy/inc/customizer.php:192
 msgid "Show cart icon"
@@ -5415,8 +5394,8 @@ msgstr "الأسعار"
 
 #: yalla-academy/inc/customizer.php:202
 msgid ""
-"Prices show in the store currency. The second currency line (for example \"≈"
-" US$91\") uses the symbol and rate under Yalla theme › Shop and prices."
+"Prices show in the store currency. The second currency line (for example \"≈ "
+"US$91\") uses the symbol and rate under Yalla theme › Shop and prices."
 msgstr ""
 "تظهر الأسعار بعملة المتجر. ويستخدم سطر العملة الثانية (مثل «≈ US$91») الرمز "
 "وسعر الصرف المضبوطين في قالب Yalla › المتجر والأسعار."
@@ -5443,8 +5422,8 @@ msgstr "مثل «يُدفع بـ USD». اتركه فارغًا لعدم إظه�
 
 #: yalla-academy/inc/customizer.php:215
 msgid ""
-"Column links come from the menus \"Yalla Academy footer: column 1 to 3\" "
-"(Appearance › Menus). Empty links go to the course list and the contact "
+"Column links come from the menus \"Yalla Academy footer: column 1 to "
+"3\" (Appearance › Menus). Empty links go to the course list and the contact "
 "page."
 msgstr ""
 "تأتي روابط الأعمدة من القوائم «تذييل Yalla Academy: العمود 1 إلى 3» (المظهر "
@@ -5593,8 +5572,8 @@ msgstr "صفحات لوحة تحكم الطالب"
 #: yalla-academy/inc/customizer.php:276
 msgid ""
 "Extra sections in the Yalla LMS student dashboard. Each one shows the "
-"content of the WordPress page you choose (for example a page holding an exam"
-" shortcode), inside the dashboard."
+"content of the WordPress page you choose (for example a page holding an exam "
+"shortcode), inside the dashboard."
 msgstr ""
 "أقسام إضافية في لوحة تحكم الطالب في Yalla LMS. يعرض كل قسم محتوى صفحة "
 "WordPress التي تختارها (مثل صفحة تحتوي على الكود المختصر لامتحان) داخل لوحة "
@@ -5624,8 +5603,7 @@ msgid ""
 "and address. Switch a field back on here if your payment provider needs it."
 msgstr ""
 "لا تطلب صفحة الدفع إلا الاسم الأول واسم العائلة والبريد الإلكتروني والهاتف "
-"والبلد والمدينة والعنوان. أعِد تفعيل أي حقل من هنا إذا احتاجه مزوّد خدمة "
-"الدفع."
+"والبلد والمدينة والعنوان. أعِد تفعيل أي حقل من هنا إذا احتاجه مزوّد خدمة الدفع."
 
 #: yalla-academy/inc/customizer.php:297
 msgid "Ask for postcode"
@@ -5906,8 +5884,8 @@ msgid ""
 "Free online courses and step-by-step guides: build your app, make it yours "
 "and publish it to the stores."
 msgstr ""
-"كورسات أونلاين مجانية وأدلة خطوة بخطوة: ابنِ تطبيقك، واجعله يعبّر عنك، "
-"وانشره على المتاجر."
+"كورسات أونلاين مجانية وأدلة خطوة بخطوة: ابنِ تطبيقك، واجعله يعبّر عنك، وانشره "
+"على المتاجر."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:96
 msgid "Explore the courses"
@@ -6258,8 +6236,7 @@ msgstr "القوائم محدَّثة بالفعل."
 
 #: yalla-academy/inc/pages/admin.php:80
 msgid ""
-"Contact details saved. Rebuild the Contact page and the policies to use "
-"them."
+"Contact details saved. Rebuild the Contact page and the policies to use them."
 msgstr ""
 "تم حفظ بيانات التواصل. أعد بناء صفحة التواصل وصفحات السياسات لاستخدامها."
 
@@ -6285,9 +6262,9 @@ msgid ""
 "are never changed. Rebuild replaces one page with the Yalla Academy version "
 "(the old version stays in its revisions)."
 msgstr ""
-"«إنشاء الصفحات والقوائم الناقصة» يضيف ما ينقص فقط، ولا يغيّر الصفحات "
-"الموجودة أبدًا. أما «إعادة البناء» فتستبدل صفحة واحدة بنسخة Yalla Academy "
-"(وتبقى النسخة القديمة في مراجعاتها)."
+"«إنشاء الصفحات والقوائم الناقصة» يضيف ما ينقص فقط، ولا يغيّر الصفحات الموجودة "
+"أبدًا. أما «إعادة البناء» فتستبدل صفحة واحدة بنسخة Yalla Academy (وتبقى "
+"النسخة القديمة في مراجعاتها)."
 
 #: yalla-academy/inc/pages/admin.php:133
 msgid "Designed pages are built with Elementor."
@@ -6309,8 +6286,8 @@ msgstr "الإجراءات"
 #: yalla-academy/inc/pages/admin.php:156
 #, php-format
 msgid ""
-"Rebuild “%s”? Its current content will be replaced (the old version stays in"
-" its revisions)."
+"Rebuild “%s”? Its current content will be replaced (the old version stays in "
+"its revisions)."
 msgstr ""
 "هل تريد إعادة بناء «%s»؟ سيُستبدل محتواها الحالي (وتبقى النسخة القديمة في "
 "مراجعاتها)."
@@ -6609,8 +6586,7 @@ msgstr "%s للوحدة"
 msgid "Continue shopping"
 msgstr "متابعة التسوّق"
 
-#: yalla-academy/inc/woocommerce.php:342
-#: yalla-academy/single-yl_course.php:333
+#: yalla-academy/inc/woocommerce.php:342 yalla-academy/single-yl_course.php:333
 msgid "Secure checkout"
 msgstr "إتمام شراء آمن"
 
@@ -6977,8 +6953,7 @@ msgid "Add a meta description to control this text."
 msgstr "أضف وصفًا تعريفيًا للتحكم في هذا النص."
 
 #: yalla-academy/assets/admin/article-panel.js:236
-msgid ""
-"is active, so it prints the meta tags. The checklist below still works."
+msgid "is active, so it prints the meta tags. The checklist below still works."
 msgstr "مُفعَّل، لذا فهو يُخرج وسوم meta. وتظل قائمة التحقق أدناه تعمل."
 
 #: yalla-academy/assets/admin/article-panel.js:238
@@ -7091,8 +7066,8 @@ msgid ""
 "is active: article schema and meta tags are handed over to it so nothing is "
 "duplicated. FAQ schema from the FAQ block is still added."
 msgstr ""
-"مُفعَّل: تُسلَّم إليه مخطّطات المقال (schema) ووسوم meta حتى لا يتكرّر شيء. "
-"ويظل مخطّط الأسئلة الشائعة من كتلة الأسئلة الشائعة يُضاف."
+"مُفعَّل: تُسلَّم إليه مخطّطات المقال (schema) ووسوم meta حتى لا يتكرّر شيء. ويظل "
+"مخطّط الأسئلة الشائعة من كتلة الأسئلة الشائعة يُضاف."
 
 #: yalla-academy/assets/admin/article-panel.js:306
 msgid "Share preview"

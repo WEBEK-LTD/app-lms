@@ -3,7 +3,7 @@ Contributors: yallalms
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,12 @@ Fonts (Schibsted Grotesk, IBM Plex Sans Arabic and the other choices) are loaded
 screenshot.png shows the theme's own front page with placeholder content.
 
 == Changelog ==
+
+= 1.3.2 =
+* Yalla Academy leaves the meta tags and structured data to Yalla SEO (Yalla LMS 1.3.7) and its SEO panel's values are read there.
+* Sticky headers, side panels and drawers follow the toolbar's height (the taller Yalla toolbar on the website).
+* The Yalla Academy header sits below the toolbar.
+* Contact button screen: rows, groups and icons are built from templates without parsing HTML.
 
 = 1.3.1 =
 * Yalla Academy: the three photos that needed a credit line (CC BY 2.0) are replaced with public-domain (CC0) photos, and the template previews show the new photos.

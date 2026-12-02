@@ -306,7 +306,7 @@ function yalla_ac_contact_admin_page() {
 	<template id="wca-icons">
 	<?php
 	foreach ( array_keys( yalla_ac_contact_icon_choices() ) as $yalla_ac_icon_key ) {
-		echo '<span data-icon="' . esc_attr( $yalla_ac_icon_key ) . '">' . yalla_ac_contact_icon( $yalla_ac_icon_key ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput -- the theme's own static SVG icons, as on line 150.
+		echo '<span data-icon="' . esc_attr( $yalla_ac_icon_key ) . '">' . yalla_ac_contact_icon( $yalla_ac_icon_key ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput -- the theme's own static SVG icons.
 	}
 	?>
 	</template>

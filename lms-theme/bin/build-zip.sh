@@ -16,7 +16,7 @@ fi
 # CodeQL-style self-check (js/xss-through-dom and URL sinks), shared with the plugin repo when it sits next to this one.
 CHECK="$THEME_DIR/../yalla-lms/bin/check-dom-sinks.py"
 if [ -f "$CHECK" ] && command -v python3 >/dev/null 2>&1; then
-	python3 -I "$CHECK" "$THEME_DIR/assets/js" >/dev/null || { python3 -I "$CHECK" "$THEME_DIR/assets/js" >&2; echo "DOM sink check failed." >&2; exit 1; }
+	python3 -I "$CHECK" "$THEME_DIR/assets/js" "$THEME_DIR/yalla-academy/assets/js" >/dev/null || { python3 -I "$CHECK" "$THEME_DIR/assets/js" "$THEME_DIR/yalla-academy/assets/js" >&2; echo "DOM sink check failed." >&2; exit 1; }
 fi
 
 STAGE=$(mktemp -d)

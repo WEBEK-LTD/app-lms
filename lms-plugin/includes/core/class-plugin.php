@@ -88,6 +88,8 @@ final class Plugin {
 
 		$this->services['courses'] = new Courses();
 		$this->services['courses']->register();
+		// Yalla SEO (Yalla Admin › SEO): titles, structured data, sitemaps, robots, redirects, indexing, analytics.
+		( new \YallaLMS\Seo\Seo() )->register();
 		( new \YallaLMS\Exams\Exams() )->register();
 		( new \YallaLMS\Integrations\Yallapp_Bridge() )->register();
 		( new Notifier() )->register();

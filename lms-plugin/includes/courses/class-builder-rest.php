@@ -224,6 +224,19 @@ final class Builder_Rest {
 		if ( null !== $r->get_param( 'excerpt' ) ) {
 			$post['post_excerpt'] = sanitize_textarea_field( (string) $r->get_param( 'excerpt' ) );
 		}
+		// Search engines (Yalla SEO): title, description, keywords, noindex.
+		$seo = $r->get_param( 'seo' );
+		if ( is_array( $seo ) && class_exists( '\YallaLMS\Seo\Meta' ) ) {
+			foreach ( array( 'title', 'desc', 'focus', 'keywords' ) as $f ) {
+				if ( isset( $seo[ $f ] ) && is_scalar( $seo[ $f ] ) ) {
+					\YallaLMS\Seo\Meta::set( $id, $f, (string) $seo[ $f ] );
+				}
+			}
+			if ( isset( $seo['noindex'] ) ) {
+				\YallaLMS\Seo\Meta::set( $id, 'noindex', rest_sanitize_boolean( $seo['noindex'] ) ? '1' : '' );
+			}
+			\YallaLMS\Seo\Meta::auto_map( $id );
+		}
 		if ( null !== $r->get_param( 'author' ) && current_user_can( 'edit_others_yl_courses' ) ) {
 			$author = (int) $r->get_param( 'author' );
 			if ( $author && user_can( $author, 'teach_yalla_lms' ) ) {
@@ -490,6 +503,7 @@ final class Builder_Rest {
 				'currency'    => function_exists( 'get_woocommerce_currency_symbol' ) ? html_entity_decode( get_woocommerce_currency_symbol() ) : (string) apply_filters( 'yalla_lms_currency_symbol', '$' ),
 				'note'        => (string) apply_filters( 'yalla_lms_builder_pricing_note', '' ),
 			),
+			'seo'          => self::seo_payload( $p ),
 			'drip_enabled' => yalla_lms()->settings()->enabled( 'drip.enable_content_drip' ),
 			// Settings › General › Enable Marketplace: earnings split between the course's instructors (admins edit it).
 			'marketplace'  => array(
@@ -806,6 +820,30 @@ final class Builder_Rest {
 				);
 			},
 			$q->posts
+		);
+	}
+
+	/**
+	 * The course's search engine fields for the builder (null when Yalla SEO is off or another SEO plugin runs).
+	 *
+	 * @param \WP_Post $p Course.
+	 * @return array|null
+	 */
+	public static function seo_payload( $p ) {
+		if ( ! class_exists( '\YallaLMS\Seo\Seo' ) || ! \YallaLMS\Seo\Seo::owns_head() ) {
+			return null;
+		}
+		$m = \YallaLMS\Seo\Meta::fields( $p->ID );
+		return array(
+			'title'      => (string) \YallaLMS\Seo\Meta::get( $p->ID, 'title' ),
+			'desc'       => (string) $m['desc'],
+			'focus'      => (string) $m['focus'],
+			'keywords'   => (string) $m['keywords'],
+			'noindex'    => (bool) $m['noindex'],
+			'auto_title' => \YallaLMS\Seo\Auto::title( $p ),
+			'auto_desc'  => \YallaLMS\Seo\Meta::auto_description( $p ),
+			'sep'        => \YallaLMS\Seo\Meta::sep(),
+			'site'       => wp_strip_all_tags( get_bloginfo( 'name' ) ),
 		);
 	}
 }

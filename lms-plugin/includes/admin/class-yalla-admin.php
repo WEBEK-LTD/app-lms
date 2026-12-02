@@ -168,6 +168,34 @@ final class Yalla_Admin {
 		if ( isset( $_GET['view'] ) && 'settings' === $_GET['view'] && current_user_can( 'upload_files' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 			wp_enqueue_media();
 		}
+		// Yalla SEO: images from the media library, the Auto SEO scanner.
+		if ( isset( $_GET['view'] ) && 'seo' === $_GET['view'] && current_user_can( 'manage_options' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			wp_enqueue_media();
+			wp_enqueue_style( 'yalla-seo-admin', UI::asset( 'css/seo-admin.css' ), array( 'yalla-admin' ), YALLA_LMS_VERSION );
+			wp_enqueue_script( 'yalla-seo-admin', UI::asset( 'js/seo-admin.js' ), array( 'yalla-admin' ), YALLA_LMS_VERSION, true );
+			wp_localize_script(
+				'yalla-seo-admin',
+				'yallaSeo',
+				array(
+					'ajax'  => admin_url( 'admin-ajax.php' ),
+					'nonce' => wp_create_nonce( 'yalla_lms_seo_scan' ),
+					'i18n'  => array(
+						'running'  => __( 'Working…', 'yalla-lms' ),
+						/* translators: 1: done, 2: total */
+						'progress' => __( '%1$d of %2$d', 'yalla-lms' ),
+						'done'     => __( 'Done.', 'yalla-lms' ),
+						'failed'   => __( 'The scan stopped: the site did not answer. Try again.', 'yalla-lms' ),
+						'nothing'  => __( 'Nothing was missing.', 'yalla-lms' ),
+						'title'    => __( 'title', 'yalla-lms' ),
+						'desc'     => __( 'description', 'yalla-lms' ),
+						'kw'       => __( 'keywords', 'yalla-lms' ),
+						'alt'      => __( 'alt text', 'yalla-lms' ),
+						'edit'     => __( 'Edit', 'yalla-lms' ),
+						'pickOne'  => __( 'Choose at least one thing to fill in.', 'yalla-lms' ),
+					),
+				)
+			);
+		}
 		// phpcs:ignore WordPress.Security.NonceVerification
 		if ( isset( $_GET['view'] ) && 'course' === $_GET['view'] ) {
 			wp_enqueue_media();
@@ -232,7 +260,7 @@ final class Yalla_Admin {
 		}
 
 		$view  = isset( $_GET['view'] ) ? sanitize_key( $_GET['view'] ) : 'dashboard'; // phpcs:ignore WordPress.Security.NonceVerification
-		$views = array( 'dashboard', 'settings', 'students', 'courses', 'course', 'assignments', 'qa', 'announcements', 'exams', 'exam', 'bank', 'results', 'reports', 'instructors', 'certificates', 'live', 'demo', 'gradebook', 'notifications', 'withdrawals', 'memberships' );
+		$views = array( 'dashboard', 'settings', 'students', 'courses', 'course', 'assignments', 'qa', 'announcements', 'exams', 'exam', 'bank', 'results', 'reports', 'instructors', 'certificates', 'live', 'demo', 'gradebook', 'notifications', 'withdrawals', 'memberships', 'seo' );
 		if ( ! in_array( $view, $views, true ) ) {
 			$view = 'soon';
 		}
@@ -241,7 +269,7 @@ final class Yalla_Admin {
 		}
 		// Exam screens whose templates have longer names.
 		$view = 'bank' === $view ? 'question-bank' : ( 'results' === $view ? 'exam-results' : $view );
-		if ( in_array( $view, array( 'settings', 'students', 'instructors', 'demo', 'withdrawals', 'memberships' ), true ) && ! current_user_can( 'manage_options' ) ) {
+		if ( in_array( $view, array( 'settings', 'students', 'instructors', 'demo', 'withdrawals', 'memberships', 'seo' ), true ) && ! current_user_can( 'manage_options' ) ) {
 			$view = 'dashboard';
 		}
 
@@ -269,7 +297,7 @@ final class Yalla_Admin {
 			'Learning' => array( array( 'courses', 'book-open', __( 'Courses', 'yalla-lms' ), true ), array( 'exams', 'clipboard-check', __( 'Exams', 'yalla-lms' ), true ), array( 'bank', 'layers', __( 'Question Bank', 'yalla-lms' ), true ), array( 'results', 'bar-chart', __( 'Exam Results', 'yalla-lms' ), true ), array( 'assignments', 'notebook-pen', __( 'Assignments', 'yalla-lms' ), true ), array( 'gradebook', 'trophy', __( 'Gradebook', 'yalla-lms' ), true ), array( 'live', 'video', __( 'Live Classes', 'yalla-lms' ), true ), array( 'certificates', 'award', __( 'Certificates', 'yalla-lms' ), true ) ),
 			'People'   => array( array( 'students', 'users', __( 'Students', 'yalla-lms' ), true ), array( 'instructors', 'graduation-cap', __( 'Instructors', 'yalla-lms' ), true ), array( 'qa', 'messages-square', __( 'Q&A', 'yalla-lms' ), true ), array( 'announcements', 'megaphone', __( 'Announcements', 'yalla-lms' ), true ) ),
 			'Store'    => \YallaLMS\Payments\WooCommerce::store_nav( array( array( 'orders', 'receipt', __( 'Orders', 'yalla-lms' ), false ), array( 'products', 'package', __( 'Products & Bundles', 'yalla-lms' ), false ), array( 'coupons', 'ticket', __( 'Coupons', 'yalla-lms' ), false ) ) ),
-			'Site'     => array( array( 'pages', 'file-text', __( 'Pages & Blog', 'yalla-lms' ), false, admin_url( 'edit.php?post_type=page' ) ), array( 'media', 'image', __( 'Media', 'yalla-lms' ), false, admin_url( 'upload.php' ) ), array( 'theme', 'palette', __( 'Theme', 'yalla-lms' ), true, self::theme_url() ), array( 'templates', 'layers', __( 'Templates', 'yalla-lms' ), true, self::templates_url() ) ),
+			'Site'     => array( array( 'pages', 'file-text', __( 'Pages & Blog', 'yalla-lms' ), false, admin_url( 'edit.php?post_type=page' ) ), array( 'media', 'image', __( 'Media', 'yalla-lms' ), false, admin_url( 'upload.php' ) ), array( 'theme', 'palette', __( 'Theme', 'yalla-lms' ), true, self::theme_url() ), array( 'templates', 'layers', __( 'Templates', 'yalla-lms' ), true, self::templates_url() ), array( 'seo', 'search', __( 'SEO', 'yalla-lms' ), true ) ),
 			'System'   => array( array( 'settings', 'shield-check', __( 'Content Protection', 'yalla-lms' ), true, self::url( 'settings', array( 'tab' => 'protection' ) ) ), array( 'settings', 'key-round', __( 'Login & OTP', 'yalla-lms' ), true, self::url( 'settings', array( 'tab' => 'login' ) ) ), array( 'settings', 'smartphone', __( 'Mobile App', 'yalla-lms' ), true, self::url( 'settings', array( 'tab' => 'yallapp' ) ) ), array( 'settings', 'settings', __( 'Settings', 'yalla-lms' ), true, self::url( 'settings' ) ) ),
 		);
 		// Memberships and, with the marketplace on, instructor withdrawals (administrators only).
@@ -318,6 +346,7 @@ final class Yalla_Admin {
 			'media'       => 'upload_files',
 			'theme'       => 'edit_theme_options',
 			'templates'   => 'edit_theme_options',
+			'seo'         => 'manage_options',
 		);
 		if ( in_array( $item, array( 'dashboard', 'reports', 'notifications' ), true ) ) {
 			return true; // Open to everyone who can use Yalla Admin (a shop manager, too).

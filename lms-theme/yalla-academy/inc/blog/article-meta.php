@@ -124,7 +124,8 @@ add_action(
 				'homeUrl'    => home_url( '/' ),
 				'host'       => wp_parse_url( home_url(), PHP_URL_HOST ),
 				'logo'       => YALLA_AC_URI . '/assets/img/emblem.png',
-				'seoPlugin'  => yalla_ac_seo_plugin_active() ? yalla_ac_seo_plugin_name() : '',
+				// Yalla SEO (Yalla LMS) reads this panel's values, so it needs no notice.
+				'seoPlugin'  => yalla_ac_seo_plugin_active() && 'Yalla SEO' !== yalla_ac_seo_plugin_name() ? yalla_ac_seo_plugin_name() : '',
 				'categories' => array_map(
 					function ( $c ) {
 						return array(

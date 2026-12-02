@@ -47,6 +47,18 @@ final class Seo_Check {
 	 * @return array
 	 */
 	public static function row( $p ) {
+		// Yalla SEO runs the site's SEO (no other SEO plugin): its own fields, set in the course builder.
+		if ( Post_Types::COURSE === $p->post_type && class_exists( '\\YallaLMS\\Seo\\Seo' ) && \YallaLMS\Seo\Seo::owns_head() ) {
+			$own_desc = \YallaLMS\Seo\Meta::get( $p->ID, 'desc' );
+			return array(
+				'id'      => (int) $p->ID,
+				'type'    => 'course',
+				'title'   => wp_strip_all_tags( \YallaLMS\Seo\Meta::post_title( $p ) ),
+				'desc'    => wp_strip_all_tags( '' !== trim( $own_desc ) ? $own_desc : (string) $p->post_excerpt ),
+				'image'   => has_post_thumbnail( $p ),
+				'noindex' => '1' === \YallaLMS\Seo\Meta::get( $p->ID, 'noindex' ),
+			);
+		}
 		$yoast_desc = (string) get_post_meta( $p->ID, '_yoast_wpseo_metadesc', true );
 		$rm_desc    = (string) get_post_meta( $p->ID, 'rank_math_description', true );
 		$robots     = (array) get_post_meta( $p->ID, 'rank_math_robots', true );

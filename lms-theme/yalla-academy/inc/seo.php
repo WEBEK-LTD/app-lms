@@ -26,6 +26,15 @@ function yalla_ac_seo_plugin_active() {
  * @return string
  */
 function yalla_ac_seo_plugin_name() {
+	/**
+	 * Whether another part of the site prints the meta tags and structured data
+	 * (Yalla LMS's Yalla SEO answers true).
+	 *
+	 * @param bool $handled Handled.
+	 */
+	if ( apply_filters( 'yalla_theme_seo_handled', false ) ) {
+		return 'Yalla SEO';
+	}
 	if ( defined( 'WPSEO_VERSION' ) ) {
 		return 'Yoast SEO';
 	}

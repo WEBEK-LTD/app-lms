@@ -14,7 +14,7 @@
 .yl-sticky.yl-hdr-overlay .yl-hdr.is-fixed{top:0;inset-inline:0;width:auto;height:68px;border-radius:0;box-shadow:0 1px 0 var(--panel-line);padding-inline:max(var(--gx),calc((100vw - var(--wrap)) / 2))}
 [data-yl-style=noir] .yl-hdr-solid.yl-sticky .yl-hdr.is-fixed,
 [data-yl-style=noir] .yl-hdr-overlay.yl-sticky .yl-hdr.is-fixed{inset-inline:0;top:0;height:64px;border-radius:0;border:0;border-bottom:1px solid var(--line);background:var(--bg);padding-inline:max(var(--gx),calc((100vw - var(--wrap)) / 2))}
-.admin-bar.yl-sticky.yl-hdr-solid .yl-hdr.is-fixed,.admin-bar.yl-sticky.yl-hdr-overlay .yl-hdr.is-fixed{top:32px}
+.admin-bar.yl-sticky.yl-hdr-solid .yl-hdr.is-fixed,.admin-bar.yl-sticky.yl-hdr-overlay .yl-hdr.is-fixed{top:var(--wp-admin--admin-bar--height,32px)}
 
 /* Over the hero: the front page's hero starts at the very top and the header
  * sits on it without a bar of its own; it turns solid once the page scrolls. */
@@ -42,7 +42,7 @@
 html[dir=rtl] .yl-mc.is-drawer .yl-mc-in{animation-name:yl-mc-in-rtl}
 @keyframes yl-mc-in{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
 @keyframes yl-mc-in-rtl{from{transform:translateX(-30px);opacity:0}to{transform:none;opacity:1}}
-.admin-bar .yl-mc.is-drawer{top:32px}
+.admin-bar .yl-mc.is-drawer{top:var(--wp-admin--admin-bar--height,32px)}
 .yl-mc-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 14px 12px 18px;border-bottom:1px solid var(--line)}
 .yl-mc-hd b{font-size:16px}
 .yl-mc .yl-act{color:var(--ink);border-color:transparent}
