@@ -1,9 +1,12 @@
 "use client";
 
-import { useActionState } from "react";
-import { activateClientAction, addClientAction, saveClientDetailsAction, uploadReleaseAction } from "@/app/actions/admin";
+import { useActionState, useState, type FormEvent } from "react";
+import { activateClientAction, addClientAction, finishReleaseUploadAction, saveClientDetailsAction, startReleaseUploadAction, uploadReleasePartAction } from "@/app/actions/admin";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
-import { initialFormState } from "@/lib/forms";
+import { initialFormState, type FormState } from "@/lib/forms";
+import { RELEASE_MAX_BYTES } from "@/lib/releases/limits";
+import { Icon } from "@/components/icon";
+import { btn } from "@/components/ui";
 import { plansOfFamily, type Plan, type PlanFamily } from "@/lib/plans";
 
 /** Activates or extends one app's plan (each app of an account has its own). */
@@ -157,11 +160,113 @@ export function ClientDetailsForm({
   );
 }
 
+type Upload = { id: string; parts: number; partBytes: number; file: File; next: number; fields: FormData };
+
+/** A part sent again up to three times (a dropped connection), then the team member can retry from it. */
+async function sendPart(upload: Upload, index: number): Promise<string | null> {
+  const start = index * upload.partBytes;
+  let error = "This part couldn't be sent.";
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt) await new Promise((done) => setTimeout(done, 1000 * attempt));
+    const body = new FormData();
+    body.set("id", upload.id);
+    body.set("index", String(index));
+    body.set("part", upload.file.slice(start, start + upload.partBytes), "part");
+    try {
+      const sent = await uploadReleasePartAction(body);
+      if (sent.ok) return null;
+      error = sent.error;
+    } catch {
+      error = "The connection dropped while sending the file.";
+    }
+  }
+  return error;
+}
+
+async function sha256Hex(file: File): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/**
+ * 239 The release form sends the zip in parts: hashed here, an upload opened,
+ * each part sent (and sent again when the connection drops), then finished,
+ * where the server checks the whole file. Zips up to 30 MB.
+ */
 export function ReleaseForm() {
-  const [state, action] = useActionState(uploadReleaseAction, initialFormState);
+  const [state, setState] = useState<FormState>(initialFormState);
+  const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState<{ done: number; parts: number; label: string } | null>(null);
+  const [stalled, setStalled] = useState<Upload | null>(null);
+  const [round, setRound] = useState(0);
   const v = state.values ?? {};
+
+  async function run(upload: Upload) {
+    setStalled(null);
+    for (let index = upload.next; index < upload.parts; index++) {
+      setProgress({ done: index, parts: upload.parts, label: `Uploading part ${index + 1} of ${upload.parts}…` });
+      const error = await sendPart(upload, index);
+      if (error) {
+        setStalled({ ...upload, next: index });
+        setState({ errors: { file: `${error} Part ${index + 1} of ${upload.parts} wasn't sent.` }, values: state.values });
+        setProgress(null);
+        return;
+      }
+    }
+    setProgress({ done: upload.parts, parts: upload.parts, label: "Checking the file…" });
+    const fields = new FormData();
+    upload.fields.forEach((value, key) => fields.set(key, value));
+    fields.set("id", upload.id);
+    const finished = await finishReleaseUploadAction(fields).catch(() => ({ message: "The connection dropped. Try again." }) as FormState);
+    setProgress(null);
+    setState(finished);
+    if (finished.ok) setRound((n) => n + 1);
+  }
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy) return;
+    const form = new FormData(event.currentTarget);
+    const file = form.get("file");
+    form.delete("file");
+    const values = Object.fromEntries([...form.entries()].map(([k, value]) => [k, String(value)]));
+    if (!(file instanceof File) || file.size === 0) return setState({ errors: { file: "Choose the .zip file." }, values });
+    if (file.size > RELEASE_MAX_BYTES) return setState({ errors: { file: "The file is larger than 30 MB." }, values });
+    setBusy(true);
+    setState({ values });
+    try {
+      setProgress({ done: 0, parts: 1, label: "Reading the file…" });
+      const opening = new FormData();
+      form.forEach((value, key) => opening.set(key, value));
+      opening.set("size", String(file.size));
+      opening.set("sha256", await sha256Hex(file));
+      const started = await startReleaseUploadAction(opening);
+      if (!started.ok) {
+        setProgress(null);
+        setState({ ...started, values });
+        return;
+      }
+      await run({ id: started.id, parts: started.parts, partBytes: started.partBytes, file, next: 0, fields: form });
+    } catch {
+      setProgress(null);
+      setState({ message: "The connection dropped. Try again.", values });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function retry() {
+    if (!stalled || busy) return;
+    setBusy(true);
+    try {
+      await run(stalled);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
-    <form action={action} noValidate className="flex flex-col gap-3.5" key={state.ok ? state.message : "form"}>
+    <form onSubmit={submit} noValidate className="flex flex-col gap-3.5" key={round} aria-busy={busy}>
       <FormMessage message={state.message} ok={state.ok} />
       {/* 237 Which plugin the release is of. */}
       <div className="flex flex-col gap-1.5">
@@ -191,9 +296,12 @@ export function ReleaseForm() {
           accept=".zip,application/zip"
           required
           aria-invalid={state.errors?.file ? true : undefined}
-          aria-describedby={state.errors?.file ? "f-file-error" : undefined}
+          aria-describedby={state.errors?.file ? "f-file-hint f-file-error" : "f-file-hint"}
           className="block w-full min-w-0 rounded-[10px] border border-line-strong bg-white p-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-ivory file:px-3 file:py-2 file:font-semibold file:text-midnight"
         />
+        <span id="f-file-hint" className="text-xs text-muted">
+          Up to 30 MB, built with bin/build-zip.sh: one folder named like the product (yallapp/, yalla-lms/ or yalla/).
+        </span>
         <FieldError id="f-file-error" error={state.errors?.file} />
       </div>
       <div className="flex flex-wrap gap-3">
@@ -224,9 +332,31 @@ export function ReleaseForm() {
         <input type="checkbox" name="published" defaultChecked={v.published === "on"} className="h-[18px] w-[18px] accent-midnight" />
         Publish now (sites get the update on their next check)
       </label>
-      <SubmitButton className="h-11 self-start" pendingText="Uploading…">
-        Upload release
-      </SubmitButton>
+      {progress ? (
+        <div className="flex flex-col gap-1.5" data-release-progress="">
+          <span className="text-sm font-semibold" role="status">
+            {progress.label}
+          </span>
+          <progress max={progress.parts} value={progress.done} aria-label="Upload progress" className="h-2 w-full overflow-hidden rounded-full accent-midnight" />
+        </div>
+      ) : null}
+      <div className="flex flex-wrap gap-2.5">
+        <button type="submit" disabled={busy} className={`${btn.primary} h-11`}>
+          {busy ? (
+            <>
+              <Icon name="progress_activity" size={20} className="animate-spin" />
+              Uploading…
+            </>
+          ) : (
+            "Upload release"
+          )}
+        </button>
+        {stalled && !busy ? (
+          <button type="button" onClick={retry} className={`${btn.secondary} h-11`}>
+            Retry from part {stalled.next + 1}
+          </button>
+        ) : null}
+      </div>
     </form>
   );
 }

@@ -1,7 +1,6 @@
 "use server";
 
 import { releaseFileBase } from "@/lib/license/service";
-import { createHash } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { planFitsSection } from "@/lib/plans";
@@ -30,8 +29,8 @@ import { formatDate } from "@/components/ui";
 import { activateSchema, addClientSchema, clientDetailsSchema, releaseSchema } from "@/lib/validation";
 import { parseCountry } from "@/lib/account/country";
 import { recordSignUp } from "@/lib/milestones/record";
-
-const PLUGIN_MAX_BYTES = 5.5 * 1024 * 1024;
+import { hitRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
+import { assembleUpload, discardUpload, PART_BYTES, putPart, startUpload } from "@/lib/releases/upload";
 
 /**
  * Where a client action goes back to: the client's own page when the form
@@ -383,26 +382,89 @@ export async function addClientAction(_: FormState, formData: FormData): Promise
   redirect(clientUrl(clientId, "added"));
 }
 
-export async function uploadReleaseAction(_: FormState, formData: FormData): Promise<FormState> {
+/** 239 What the release form sends with each step: its fields, checked the same way at the start and at the end. */
+function releaseFields(formData: FormData) {
+  return releaseSchema.safeParse(Object.fromEntries([...formData.entries()].filter(([, value]) => typeof value === "string")));
+}
+
+export type ReleaseUploadStart = { ok: true; id: string; parts: number; partBytes: number } | (FormState & { ok?: false });
+
+/**
+ * 239 Opens a release upload: the form's fields (so a mistake shows before
+ * any part is sent), the file's size and SHA-256, computed in the browser.
+ * The zip then comes in parts (uploadReleasePartAction), each well under a
+ * request's limit, and finishReleaseUploadAction makes the release.
+ */
+export async function startReleaseUploadAction(formData: FormData): Promise<ReleaseUploadStart> {
   const admin = await requireAdmin("releases.manage");
   const values = formValues(formData);
-  const parsed = releaseSchema.safeParse(Object.fromEntries(formData));
+  const parsed = releaseFields(formData);
   if (!parsed.success) return { errors: fieldErrors(parsed.error), values };
-  const file = formData.get("file");
-  if (!file || typeof file === "string" || file.size === 0) return { errors: { file: "Choose the plugin .zip file." }, values };
-  if (file.size > PLUGIN_MAX_BYTES) return { errors: { file: "The file is larger than 5.5 MB." }, values };
-  const data = Buffer.from(await file.arrayBuffer());
-  if (data.length < 4 || data.readUInt32LE(0) !== 0x04034b50) return { errors: { file: "This isn't a .zip file." }, values };
+  const store = await getStore();
+  const now = new Date();
+  if (!(await hitRateLimit(store, RATE_LIMITS.releaseUploads, admin.id, now)).allowed) {
+    return { message: "Too many uploads this hour. Try again later.", values };
+  }
+  if (await store.getReleaseByVersion(parsed.data.version, parsed.data.product)) return { errors: { version: "This version already exists." }, values };
+  const started = await startUpload(getBlobStore(), {
+    id: newId(),
+    adminId: admin.id,
+    product: parsed.data.product,
+    size: Number(formData.get("size")),
+    sha256: String(formData.get("sha256") ?? ""),
+    now,
+  });
+  if (!started.ok) return { errors: { file: started.error }, values };
+  return { ok: true, id: started.id, parts: started.parts, partBytes: started.partBytes };
+}
+
+/** 239 One part of a release upload (at most PART_BYTES): only its uploader can send it, within the hour. */
+export async function uploadReleasePartAction(formData: FormData): Promise<{ ok: true } | { ok: false; error: string }> {
+  const admin = await requireAdmin("releases.manage");
+  const store = await getStore();
+  const now = new Date();
+  if (!(await hitRateLimit(store, RATE_LIMITS.releaseUploadParts, admin.id, now)).allowed) return { ok: false, error: "Too many uploads this hour. Try again later." };
+  const part = formData.get("part");
+  if (!part || typeof part === "string" || part.size > PART_BYTES) return { ok: false, error: "This part arrived incomplete. Try again." };
+  const stored = await putPart(getBlobStore(), {
+    id: String(formData.get("id") ?? ""),
+    adminId: admin.id,
+    index: Number(formData.get("index")),
+    data: Buffer.from(await part.arrayBuffer()),
+    now,
+  });
+  return stored.ok ? { ok: true } : stored;
+}
+
+/**
+ * 239 Finishes a release upload: the parts joined and checked (size, SHA-256,
+ * the product's folder, the version in its main file matching the form),
+ * then the release is made as a single upload always made it, with the same
+ * audit entry, and the parts are removed.
+ */
+export async function finishReleaseUploadAction(formData: FormData): Promise<FormState> {
+  const admin = await requireAdmin("releases.manage");
+  const values = formValues(formData);
+  const parsed = releaseFields(formData);
+  if (!parsed.success) return { errors: fieldErrors(parsed.error), values };
+  const id = String(formData.get("id") ?? "");
+  const blobs = getBlobStore();
+  const joined = await assembleUpload(blobs, { id, adminId: admin.id, product: parsed.data.product, now: new Date() });
+  if (!joined.ok) return { errors: { file: joined.error }, values };
+  if (joined.version !== parsed.data.version) {
+    return { errors: { version: `The zip is version ${joined.version}, not ${parsed.data.version}.` }, values };
+  }
 
   const store = await getStore();
   if (await store.getReleaseByVersion(parsed.data.version, parsed.data.product)) {
+    await discardUpload(blobs, id);
     return { errors: { version: "This version already exists." }, values };
   }
-  const id = newId();
-  const blobKey = `plugin/${releaseFileBase(parsed.data.product)}-${parsed.data.version}-${id}.zip`;
-  await getBlobStore().put(blobKey, data, "application/zip");
+  const releaseId = newId();
+  const blobKey = `plugin/${releaseFileBase(parsed.data.product)}-${parsed.data.version}-${releaseId}.zip`;
+  await blobs.put(blobKey, joined.data, "application/zip");
   const release = {
-    id,
+    id: releaseId,
     product: parsed.data.product,
     version: parsed.data.version,
     changelog: parsed.data.changelog,
@@ -410,8 +472,8 @@ export async function uploadReleaseAction(_: FormState, formData: FormData): Pro
     requiresPhp: parsed.data.requiresPhp,
     testedWp: parsed.data.testedWp,
     blobKey,
-    size: data.length,
-    sha256: createHash("sha256").update(data).digest("hex"),
+    size: joined.data.length,
+    sha256: joined.sha256,
     published: parsed.data.published,
     createdAt: new Date(),
   };
@@ -419,10 +481,11 @@ export async function uploadReleaseAction(_: FormState, formData: FormData): Pro
   await recordAudit({
     actor: admin,
     action: "release.upload",
-    target: { type: "release", id },
+    target: { type: "release", id: releaseId },
     summary: `Uploaded plugin ${release.version}${release.published ? " and published it" : " as a draft"}`,
     after: { version: release.version, published: release.published, size: release.size, sha256: release.sha256 },
   });
+  await discardUpload(blobs, id);
   revalidatePath("/admin/releases");
   return { ok: true, message: `Version ${parsed.data.version} uploaded${parsed.data.published ? " and published" : " as a draft"}.` };
 }

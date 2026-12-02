@@ -1,5 +1,5 @@
 import "server-only";
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { blobsDir, blobsMode } from "./env";
 
@@ -13,9 +13,14 @@ export interface BlobStore {
   delete(key: string): Promise<void>;
 }
 
+/** 239 A store that can also list the keys under a prefix (temporary release upload parts, cleaned up by the frequent job). */
+export interface ListableBlobStore extends BlobStore {
+  list(prefix: string): Promise<string[]>;
+}
+
 const STORE_NAME = "yallapp-files";
 
-class NetlifyBlobStore implements BlobStore {
+class NetlifyBlobStore implements ListableBlobStore {
   private async store() {
     const { getStore } = await import("@netlify/blobs");
     return getStore({ name: STORE_NAME, consistency: "strong" });
@@ -39,9 +44,15 @@ class NetlifyBlobStore implements BlobStore {
     const store = await this.store();
     await store.delete(key);
   }
+
+  async list(prefix: string): Promise<string[]> {
+    const store = await this.store();
+    const { blobs } = await store.list({ prefix });
+    return blobs.map((blob) => blob.key);
+  }
 }
 
-class FileBlobStore implements BlobStore {
+class FileBlobStore implements ListableBlobStore {
   constructor(private readonly root: string) {}
 
   private file(key: string): string {
@@ -71,11 +82,28 @@ class FileBlobStore implements BlobStore {
     await rm(file, { force: true });
     await rm(`${file}.meta.json`, { force: true });
   }
+
+  async list(prefix: string): Promise<string[]> {
+    const slash = prefix.lastIndexOf("/");
+    const dir = slash < 0 ? "" : prefix.slice(0, slash + 1);
+    const base = path.join(this.root, dir);
+    let names: string[];
+    try {
+      const entries = await readdir(base, { recursive: true, withFileTypes: true });
+      names = entries.filter((entry) => entry.isFile()).map((entry) => path.relative(base, path.join(entry.parentPath, entry.name)));
+    } catch {
+      return [];
+    }
+    return names
+      .map((name) => dir + name.split(path.sep).join("/"))
+      .filter((key) => key.startsWith(prefix) && !key.endsWith(".meta.json"))
+      .filter((key) => /^[a-z0-9][a-z0-9/_.-]*$/i.test(key));
+  }
 }
 
-let instance: BlobStore | null = null;
+let instance: ListableBlobStore | null = null;
 
-export function getBlobStore(): BlobStore {
+export function getBlobStore(): ListableBlobStore {
   instance ??= blobsMode() === "netlify" ? new NetlifyBlobStore() : new FileBlobStore(path.resolve(blobsDir()));
   return instance;
 }
