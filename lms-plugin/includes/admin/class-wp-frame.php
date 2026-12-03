@@ -26,6 +26,7 @@ final class WP_Frame {
 	/** WordPress menus and the icon they get in the side menu. */
 	const ICONS = array(
 		'index.php'                            => 'layout-dashboard',
+		'yallapp'                              => 'smartphone',
 		'edit.php'                             => 'pencil',
 		'upload.php'                           => 'image',
 		'edit.php?post_type=page'              => 'file-text',
@@ -159,7 +160,7 @@ final class WP_Frame {
 				'nav'      => $nav,
 				'frame'    => array(
 					'on'      => $on,
-					'wp'      => $this->wordpress_menu( $nav, '' !== $on ),
+					'wp'      => self::wordpress_menu( $nav, '' !== $on ),
 					'classic' => $this->settings->enabled( 'admin.keep_classic_wordpress_reachable' ) && current_user_can( 'manage_options' ),
 				),
 			)
@@ -238,7 +239,16 @@ final class WP_Frame {
 	 * @param bool  $yalla_open Whether a Yalla item is this screen's.
 	 * @return array[] { title, href, icon, count, on, subs[] }
 	 */
-	private function wordpress_menu( array $nav, $yalla_open ) {
+	/**
+	 * The other WordPress menus (core screens and every other plugin's, such as
+	 * Yallapp's), minus what Yalla's own menu already links to. Shown under
+	 * "WordPress" in the side menu, on WordPress screens and in Yalla Admin.
+	 *
+	 * @param array $nav        Yalla_Admin::nav().
+	 * @param bool  $yalla_open Whether a Yalla screen is the current one (nothing here is marked current).
+	 * @return array[]
+	 */
+	public static function wordpress_menu( array $nav, $yalla_open ) {
 		global $menu, $submenu, $parent_file, $submenu_file, $plugin_page, $self;
 		$have = array();
 		foreach ( $nav as $items ) {

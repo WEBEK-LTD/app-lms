@@ -7,6 +7,7 @@
  * @var string     $state Licence state.
  * @var array      $nav   Yalla_Admin::nav().
  * @var array|null $frame On a WordPress screen: { on: href of the Yalla item for this screen, wp: other WordPress menus }.
+ * @var array      $wp_menu In Yalla Admin: the other WordPress menus (WP_Frame::wordpress_menu()).
  *
  * @package YallaLMS
  */
@@ -70,9 +71,13 @@ $cur_view    = isset( $_GET['view'] ) ? sanitize_key( $_GET['view'] ) : 'dashboa
 		<span class="soon"><?php esc_html_e( 'Soon', 'yalla-lms' ); ?></span><?php endif; ?></a>
 		<?php endforeach; ?>
 	<?php endforeach; ?>
-	<?php if ( $frame && $frame['wp'] ) : ?>
+	<?php
+	// Other WordPress menus (core screens and other plugins, such as Yallapp): on WordPress screens and in Yalla Admin.
+	$yl_wp_items = $frame ? (array) $frame['wp'] : ( isset( $wp_menu ) ? (array) $wp_menu : array() );
+	?>
+	<?php if ( $yl_wp_items ) : ?>
 		<h6><?php esc_html_e( 'WordPress', 'yalla-lms' ); ?></h6>
-		<?php foreach ( $frame['wp'] as $wp_item ) : ?>
+		<?php foreach ( $yl_wp_items as $wp_item ) : ?>
 	<a href="<?php echo esc_url( $wp_item['href'] ); ?>" class="<?php echo $wp_item['on'] ? 'on' : ''; ?>"<?php echo $wp_item['on'] && ! $wp_item['subs'] ? ' aria-current="page"' : ''; ?>><?php UI::e_icon( $wp_item['icon'], 17 ); ?><?php echo esc_html( $wp_item['title'] ); ?><?php echo $wp_item['count'] ? '<span class="c">' . (int) $wp_item['count'] . '</span>' : ''; ?></a>
 			<?php if ( $wp_item['subs'] ) : ?>
 	<div class="yl-side-sub">
