@@ -149,7 +149,7 @@ check( 'its embed', 'youtube' === ( $body['embeds'][0]['provider'] ?? '' ) && 'h
 wp_eval( '$o = (array) get_option( "yallapp_settings", array() ); $o["render_mode"] = "webview"; update_option( "yallapp_settings", $o );' );
 $r    = call( 'GET', '/news/articles/' . $s['ferry'] );
 $body = $r['json'] ?? array();
-check( 'a post never opens as the website', 200 === $r['status'] && 'native' === ( $body['render_mode'] ?? '' ) && null === ( $body['webview_url'] ?? 'missing' ) && '' !== (string) ( $body['html'] ?? '' ), $r['raw'] );
+check( 'a post never opens as the website', 200 === $r['status'] && 'native' === ( $body['render_mode'] ?? '' ) && array_key_exists( 'webview_url', $body ) && null === $body['webview_url'] && '' !== (string) ( $body['html'] ?? '' ), $r['raw'] );
 wp_eval( '$o = (array) get_option( "yallapp_settings", array() ); unset( $o["render_mode"] ); update_option( "yallapp_settings", $o );' );
 foreach ( array( 'private', 'locked', 'draft', 'page' ) as $key ) {
 	$r = call( 'GET', '/news/articles/' . $s[ $key ] );
