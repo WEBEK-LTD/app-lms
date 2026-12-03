@@ -6,6 +6,7 @@ import type { DataStore } from "../data/store";
 import type { App } from "../data/types";
 import { pinnedFetch } from "../net/safe-fetch";
 import { normalizeLicenseKey } from "./key";
+import { pluginRouteUrl } from "../app/rest-base";
 
 /**
  * 85.4 A campaign of a WordPress app goes through its site: the site keeps
@@ -53,7 +54,7 @@ export async function sendCampaignToSite(deps: SiteDeps, app: App, campaign: Sit
   const activation = license ? await deps.store.getActivation(license.id) : null;
   const base = deps.testSiteUrl ? deps.testSiteUrl.replace(/\/+$/, "") : activation ? httpsSiteAddress(activation.siteUrlRaw) : null;
   if (!license || !activation || !base) return { ok: false, reason: "no_site" };
-  const url = `${base}${CAMPAIGN_PATH}`;
+  const url = pluginRouteUrl(base, CAMPAIGN_PATH, app);
   if (!deps.testSiteUrl) {
     const addresses = await (deps.resolve ?? resolveHost)(new URL(url).hostname);
     if (addresses.length === 0 || addresses.some(isPrivateAddress)) return { ok: false, reason: "private_address" };

@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import '../auth/token_manager.dart';
 import 'api_exception.dart';
 import 'offline_cache.dart';
+import 'rest_route.dart';
 
 /// Whether a request sends the student's access token.
 enum AuthMode {
@@ -37,6 +38,7 @@ Dio createHttpClient({
   String Function()? language,
   OfflineCache? offline,
   String? Function()? currency,
+  RestRouteSwitch? onRestRoute,
 }) {
   final dio = Dio(
     BaseOptions(
@@ -50,11 +52,16 @@ Dio createHttpClient({
     ),
   );
   if (adapter != null) dio.httpClientAdapter = adapter;
+  // 241 A query-form base (`?rest_route=`) and the fallback to it.
+  useRestRoute(dio);
   if (language != null) dio.interceptors.add(LanguageInterceptor(language));
   if (currency != null) dio.interceptors.add(CurrencyInterceptor(currency));
   dio.interceptors.add(AuthInterceptor(dio: dio, tokens: tokens));
   if (offline != null) dio.interceptors.add(OfflineCacheInterceptor(offline));
   if (onGateError != null) dio.interceptors.add(GateInterceptor(onGateError));
+  // First, so a request the host's 404 page answered is retried before the
+  // other interceptors or the caller see the error.
+  dio.interceptors.insert(0, RestRouteFallback(dio, onSwitch: onRestRoute));
   return dio;
 }
 
@@ -190,7 +197,7 @@ class FailureLogInterceptor extends Interceptor {
 String describeFailure(DioException err) {
   final options = err.requestOptions;
   final uri = options.uri;
-  final address = '${uri.scheme}://${uri.authority}${uri.path}';
+  final address = '${uri.scheme}://${uri.authority}${routePathOf(uri)}';
   final status = err.response?.statusCode;
   final inner = err.error;
   final reason = inner == null

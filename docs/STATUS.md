@@ -271,6 +271,13 @@ by side with every other template's home (header, hero, card shape, section
 order, tab bar, type scale) before it ships; one that could be made by
 recolouring another has failed.
 
+Roadmap 241: sites whose host doesn't serve /wp-json/ (a LiteSpeed HTML
+404) work on WordPress's `?rest_route=` form: plugin 0.4.56 reports its REST
+base, Yallapp finds the form the site answers on and keeps it for its own
+calls, the build (`rest_base`) and the preview, the License page says so,
+and the app falls back to `?rest_route=` by itself. Plugin 0.4.56 not
+released yet (ROADMAP 241.7); store apps get the app's part with release 16.
+
 Roadmap 240: plugin 0.4.55 recognises Yalla LMS as the site's LMS (its
 bridge adapter's `ADAPTER_ID`, `yalla_lms`, from Yalla LMS 1.4.5): Settings ›
 Compatibility shows it as compatible, the license check sends it, and the

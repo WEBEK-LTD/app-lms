@@ -38,6 +38,7 @@ import { planFor, plansIn } from "@/lib/marketing-lang";
 import { planUsage } from "@/lib/billing/usage";
 import { appStorage } from "@/lib/media/usage";
 import { wordsOf } from "@/lib/app/kinds";
+import { usesRestRoute } from "@/lib/app/rest-base";
 import { UsageSection, type AccountAppRow } from "./usage";
 import { PROVIDER_NAME } from "@/lib/payments/provider";
 import { getVisitorContact } from "@/lib/contact";
@@ -333,6 +334,8 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
                     {t("license.pluginCheck", { version: activation.pluginVersion ?? "", date: formatDateTime(activation.lastCheckedAt, lang) })}
                   </span>
                   {site?.reported ? <span className="text-[13px] font-normal text-(--sp-muted)">{k(siteRunsLine(site))}</span> : null}
+                  {/* 241 The host doesn't serve /wp-json/: Yallapp and the app use ?rest_route= instead. */}
+                  {app && usesRestRoute(app) ? <span className="text-[13px] font-normal text-(--sp-muted)">{t("license.restRouteHint")}</span> : null}
                 </span>
               ) : (
                 <span className="text-[15px] font-normal text-(--sp-muted)">{t("license.notActivatedSite")}</span>

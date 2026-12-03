@@ -1435,6 +1435,19 @@ components:
             lms: { type: string, pattern: '^\d+\.\d+\.\d+$', example: 1.0.0 }
             bookings: { type: string, pattern: '^\d+\.\d+\.\d+$', example: 1.0.0 }
             store: { type: string, pattern: '^\d+\.\d+\.\d+$', example: 1.0.0 }
+        rest_base:
+          type: string
+          maxLength: 2048
+          description: |
+            Roadmap 241. Where the app reaches the plugin, as WordPress builds
+            it (`rest_url( 'yallapp/v1' )`, plugin 0.4.56): `<site>/wp-json/yallapp/v1`,
+            or `<site>/?rest_route=/yallapp/v1` under plain permalinks. Kept
+            only on the site's own host. A new value (or, the first time, none)
+            makes Yallapp ask the site's `/config` once on each form: a host
+            that answers `/wp-json/` with its own HTML 404 gets the
+            `?rest_route=` form, for Yallapp's calls to the site and the app's
+            build (`rest_base`). Missing on older plugins.
+          example: https://your-academy.com/wp-json/yallapp/v1
         sales:
           type: array
           maxItems: 14

@@ -6,6 +6,7 @@ import type { DataStore } from "../data/store";
 import type { App } from "../data/types";
 import { normalizeLicenseKey } from "../license/key";
 import { pinnedFetch } from "../net/safe-fetch";
+import { pluginRouteUrl } from "../app/rest-base";
 
 /**
  * 134 Yallapp asks the store's WordPress site, through the Yallapp plugin,
@@ -48,7 +49,7 @@ export async function callPaidOrders(deps: WooSiteDeps, app: App, payload: Recor
   const testSite = deps.site?.testSiteUrl;
   const base = testSite ? testSite.replace(/\/+$/, "") : activation ? httpsSiteAddress(activation.siteUrlRaw) : null;
   if (!license || !activation || !base) return unreachable("The app's WordPress site isn't connected with its license.");
-  const url = `${base}${PAID_ORDERS_PATH}`;
+  const url = pluginRouteUrl(base, PAID_ORDERS_PATH, app);
   if (!testSite) {
     const addresses = await (deps.site?.resolve ?? resolveHost)(new URL(url).hostname).catch(() => [] as string[]);
     if (addresses.length === 0 || addresses.some(isPrivateAddress)) return unreachable("The site's address can't be reached.");

@@ -2,6 +2,7 @@ import { ENGINES, type EngineInfo } from "./kinds";
 import type { AppType, SignInMethod } from "../data/types";
 import { isPrivateAddress, resolveHost } from "../net/addresses";
 import { pinnedFetch } from "../net/safe-fetch";
+import { isRestRouteBase, restRouteBase, restUrl, wpJsonBase } from "./rest-base";
 
 // 69, 70 The address checks moved to lib/net/addresses.ts; kept here for the code that imports them from this file.
 export { isPrivateAddress, privateHostProblem, resolveHost } from "../net/addresses";
@@ -115,11 +116,11 @@ export function configProblems(config: unknown, options: { yallappSignIn?: boole
   return problems;
 }
 
-async function getJson(fetcher: Fetch, url: string, init?: RequestInit): Promise<{ status: number; body: unknown }> {
+async function getJson(fetcher: Fetch, url: string, init?: RequestInit, timeoutMs = TIMEOUT_MS): Promise<{ status: number; body: unknown }> {
   const response = await fetcher(url, {
     ...init,
     redirect: "error",
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+    signal: AbortSignal.timeout(timeoutMs),
     headers: { accept: "application/json", ...(init?.headers ?? {}) },
   });
   const text = await response.text();
@@ -148,16 +149,52 @@ export async function readApiList(
   const base = baseUrl.trim().replace(/\/+$/, "");
   try {
     const url = new URL(base);
-    if (url.protocol !== "https:" || url.search || url.hash) return [];
+    if (url.protocol !== "https:" || (url.search && !isRestRouteBase(base)) || url.hash) return [];
     const addresses = await resolve(url.hostname);
     if (addresses.length === 0 || addresses.some(isPrivateAddress)) return [];
-    const { status, body } = await getJson(fetcher, `${base}${path}`);
+    const { status, body } = await getJson(fetcher, restUrl(base, path));
     const items = status === 200 && isObject(body) ? body.items : null;
     return Array.isArray(items) ? items.filter(isObject) : [];
   } catch {
     return [];
   }
 }
+
+/**
+ * 241 Which form of the plugin's REST base a WordPress site answers: `/wp-json/` when
+ * its /config answers JSON there; else `?rest_route=` when /config answers JSON there
+ * (a host that doesn't serve /wp-json/, often with its own HTML 404); else null (the
+ * site doesn't answer either way, so nothing is learnt). https only, never a private
+ * address, no redirects.
+ */
+export async function findRestBase(
+  site: string,
+  options: { fetcher?: Fetch; resolve?: Resolve; timeoutMs?: number } = {},
+): Promise<string | null> {
+  const resolve = options.resolve ?? resolveHost;
+  const fetcher = pinnedFetch(options.fetcher, resolve);
+  try {
+    const url = new URL(site);
+    if (url.protocol !== "https:" || url.search || url.hash) return null;
+    const addresses = await resolve(url.hostname);
+    if (addresses.length === 0 || addresses.some(isPrivateAddress)) return null;
+  } catch {
+    return null;
+  }
+  for (const base of [wpJsonBase(site), restRouteBase(site)]) {
+    try {
+      const { body } = await getJson(fetcher, restUrl(base, "/config?platform=android&app_version=1.0.0"), undefined, options.timeoutMs);
+      // Any JSON answer is WordPress's (a JSON 404 or 403 included): the form works.
+      if (body !== undefined && body !== null && typeof body === "object") return base;
+    } catch {
+      // No answer, or a redirect: try the other form.
+    }
+  }
+  return null;
+}
+
+/** 241 The license check's finder: 3 seconds a form at most, so the plugin's 15-second call still gets its answer. */
+export const siteRestBaseFinder = (site: string): Promise<string | null> => findRestBase(site, { timeoutMs: 3000 });
 
 /** What /config must have for the app's engine (lib/app/kinds.ts). */
 function typeCheckOk(rule: EngineInfo["configCheck"], config: Record<string, unknown>): boolean {
@@ -195,7 +232,8 @@ export async function checkApi(
     checks.push({ id: "reachable", label: "The address is valid", ok: false, detail: "Enter a full https address." });
     return done();
   }
-  if (url.protocol !== "https:" || url.search || url.hash) {
+  // 241 A WordPress site's `?rest_route=` base is the one query allowed.
+  if (url.protocol !== "https:" || (url.search && !isRestRouteBase(base)) || url.hash) {
     checks.push({ id: "reachable", label: "The address is valid", ok: false, detail: "Use https, without ? or #." });
     return done();
   }
@@ -212,7 +250,7 @@ export async function checkApi(
 
   let config: { status: number; body: unknown };
   try {
-    config = await getJson(fetcher, `${base}/config?platform=android&app_version=1.0.0`);
+    config = await getJson(fetcher, restUrl(base, "/config?platform=android&app_version=1.0.0"));
   } catch {
     checks.push({ id: "reachable", label: "Your API answers", ok: false, detail: "No answer within 8 seconds, or it redirected." });
     return done();
@@ -235,7 +273,7 @@ export async function checkApi(
   checks.push({ id: "app_type", label: rule.label, ok: typeOk, detail: typeOk ? undefined : rule.fix });
 
   try {
-    const home = await getJson(fetcher, `${base}${engine.homePath}`);
+    const home = await getJson(fetcher, restUrl(base, engine.homePath));
     const ok = home.status === 200 && isObject(home.body) && Array.isArray(home.body.sections);
     checks.push({
       id: "home",
@@ -263,7 +301,7 @@ export async function checkApi(
   for (const probe of probes) {
     const label = probes.length === 1 ? "Errors use the contract's shape" : `POST ${probe.path} errors use the contract's shape`;
     try {
-      const error = await getJson(fetcher, `${base}${probe.path}`, {
+      const error = await getJson(fetcher, restUrl(base, probe.path), {
         method: "POST",
         body: "{}",
         headers: { "content-type": "application/json" },
@@ -294,7 +332,7 @@ async function checkTokens(fetcher: Fetch, base: string, path: string | null, to
   if (!path) return;
   const noTokenLabel = `GET ${path} without a token answers 401`;
   try {
-    const answer = await getJson(fetcher, `${base}${path}`);
+    const answer = await getJson(fetcher, restUrl(base, path));
     const ok = answer.status === 401;
     checks.push({ id: "no_token", label: noTokenLabel, ok, detail: ok ? undefined : `It answered ${answer.status}. Answer 401 when the token is missing, expired or not Yallapp's.` });
   } catch {
@@ -303,7 +341,7 @@ async function checkTokens(fetcher: Fetch, base: string, path: string | null, to
   if (!token) return;
   const label = `GET ${path} with a test token from Yallapp answers 200`;
   try {
-    const answer = await getJson(fetcher, `${base}${path}`, { headers: { authorization: `Bearer ${token}` } });
+    const answer = await getJson(fetcher, restUrl(base, path), { headers: { authorization: `Bearer ${token}` } });
     const ok = answer.status === 200;
     checks.push({
       id: "test_token",
