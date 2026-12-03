@@ -56,6 +56,15 @@ class LiteSpeedHost implements HttpClientAdapter {
     }
     final route = uri.queryParameters['rest_route'];
     if (route == null) return json(404, {'code': 'rest_no_route'});
+    if (route.endsWith('/missing')) {
+      return ResponseBody.fromString(
+        '<html>404</html>',
+        404,
+        headers: {
+          Headers.contentTypeHeader: ['text/html'],
+        },
+      );
+    }
     final rest = Map.of(uri.queryParameters)..remove('rest_route');
     return json(200, {'route': route, 'query': rest});
   }
@@ -256,7 +265,10 @@ void main() {
       ]) {
         expect(
           apiUrlOf(
-            buildConfigFromJson({'site_url': 'https://site.test', 'rest_base': rest}),
+            buildConfigFromJson({
+              'site_url': 'https://site.test',
+              'rest_base': rest,
+            }),
           ),
           'https://site.test/wp-json/yallapp/v1',
         );
