@@ -314,6 +314,7 @@ test("the owner buys a storage pack by card, then uploads", async () => {
   // The team sees the pack and the payment.
   await admin.goto(`/admin?q=${encodeURIComponent(client.email)}`);
   await admin.getByRole("link", { name: client.name }).first().click();
+  await admin.waitForURL(/\/admin\/clients\/[0-9a-f-]{36}$/);
   const clientPage = admin.url();
   // The app's Media storage is on its own page.
   await admin.getByRole("link", { name: /^Media storage/ }).click();

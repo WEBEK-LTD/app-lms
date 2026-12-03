@@ -261,7 +261,7 @@ test("the owner approves a move on their own page, and declines another", async 
 test("the team moves a plan to another app with the owner's code", async () => {
   await admin.goto(`/admin/clients/${omarId}`);
   // The app's card shows its panel, with its plan.
-  await admin.getByRole("button", { name: /^Petal House: show/ }).click();
+  await admin.getByRole("button", { name: /^Petal House(?! Copy)/ }).click();
   const petal = admin.getByRole("region", { name: "Petal House", exact: true });
   await petal.getByRole("region", { name: "Plan and license" }).getByRole("button", { name: "Activate & send license" }).click();
   await expect(admin.getByText(/^Activated\./).first()).toBeVisible();

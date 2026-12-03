@@ -175,7 +175,6 @@ export function AppBrowser({ apps, panels, initial }: { apps: AppTile[]; panels:
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <strong className="truncate text-[15px] font-bold">
                   {a.name}
-                  <span className="sr-only">: show this app</span>
                 </strong>
                 <span className="truncate text-[12.5px] text-muted">
                   {a.type}

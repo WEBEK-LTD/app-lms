@@ -123,6 +123,7 @@ test("the client sees what the team set", async ({ browser }) => {
 test("the team sends the app's users a notification from the client's page", async () => {
   await page.goto(`/admin/clients?q=${encodeURIComponent(client.email)}`);
   await page.getByRole("link", { name: client.name, exact: true }).click();
+  await page.waitForURL(/\/admin\/clients\/[0-9a-f-]{36}$/);
   const clientPage = page.url();
   // An app's users and notifications are on the app's own page.
   await page.getByRole("link", { name: /^App users/ }).click();

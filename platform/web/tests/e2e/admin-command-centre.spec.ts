@@ -122,7 +122,7 @@ test("a client's page: the column, the team's note and the tabs keep their forms
 
   // The team's note, never shown to the client.
   await column.getByRole("button", { name: "Add a note" }).click();
-  await column.getByLabel("Note from the team").fill("Prefers WhatsApp, evenings.");
+  await column.getByRole("textbox", { name: "Note from the team" }).fill("Prefers WhatsApp, evenings.");
   await column.getByRole("button", { name: "Save note" }).click();
   await expect(column).toContainText("Prefers WhatsApp, evenings.");
   await page.reload();
@@ -160,7 +160,8 @@ test("a client's page: the column, the team's note and the tabs keep their forms
 test("the team makes an app; its card opens the app panel, and the app's page has its sections", async () => {
   await page.goto(`${clientUrl}?tab=apps`);
   const card = page.getByRole("region", { name: "Apps: create, move, copy" });
-  await card.getByText("Create an app for this client").click();
+  // Open already for a client without an app.
+  await expect(card.getByLabel("Starts from")).toBeVisible();
   await card.getByLabel("Starts from").selectOption("kind:store");
   await card.getByLabel("App name").fill("Sofra Shop");
   await card.getByRole("button", { name: "Create it and open it as the client" }).click();
@@ -170,7 +171,7 @@ test("the team makes an app; its card opens the app panel, and the app's page ha
 
   // The app's card and its panel: the phone, Manage app, the plan.
   await expect(page.getByRole("tab", { name: /^Apps/ })).toHaveAttribute("aria-selected", "true");
-  const tile = page.getByRole("button", { name: /^Sofra Shop: show/ });
+  const tile = page.getByRole("button", { name: /^Sofra Shop/ });
   await expect(tile).toHaveAttribute("aria-pressed", "true");
   await expect(tile).toContainText("No plan yet");
   const panel = page.getByRole("region", { name: "Sofra Shop", exact: true });
