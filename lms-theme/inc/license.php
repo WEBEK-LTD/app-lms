@@ -61,6 +61,16 @@ function yalla_theme_lic_site() {
 	return trailingslashit( (string) preg_replace( '#/api/v\d+$#', '', yalla_theme_lic_api() ) );
 }
 
+/**
+ * This site's own address, never with a language code (the site's identity
+ * for the licence and updates).
+ *
+ * @return string With a trailing slash.
+ */
+function yalla_theme_site_home() {
+	return function_exists( 'yalla_lms_site_home' ) ? (string) yalla_lms_site_home() : home_url( '/' );
+}
+
 /** Development sites only (the same switch as Yalla LMS). */
 function yalla_theme_lic_dev() {
 	if ( ! ( ( defined( 'YALLA_THEME_DEV_LICENSE' ) && YALLA_THEME_DEV_LICENSE ) || ( defined( 'YALLA_LMS_DEV_LICENSE' ) && YALLA_LMS_DEV_LICENSE ) ) ) {
@@ -232,7 +242,7 @@ function yalla_theme_lic_state() {
 		}
 		return $s;
 	}
-	return yalla_theme_lic_state_of( yalla_theme_lic_status(), '' !== yalla_theme_lic_own_key(), home_url( '/' ) );
+	return yalla_theme_lic_state_of( yalla_theme_lic_status(), '' !== yalla_theme_lic_own_key(), yalla_theme_site_home() );
 }
 
 /** Whether the theme is licensed right now (updates, templates, no notice). */
@@ -319,7 +329,7 @@ function yalla_theme_lic_error_code( $data ) {
 function yalla_theme_lic_body( $key, $site_url = '' ) {
 	return array(
 		'license_key' => $key,
-		'site_url'    => '' !== $site_url ? $site_url : home_url( '/' ),
+		'site_url'    => '' !== $site_url ? $site_url : yalla_theme_site_home(),
 		'product'     => YALLA_THEME_LIC_PRODUCT,
 		'version'     => YALLA_THEME_VERSION,
 		'wp_version'  => get_bloginfo( 'version' ),
@@ -340,7 +350,7 @@ function yalla_theme_lic_save( array $r ) {
 		'expires_at' => isset( $r['expires_at'] ) ? sanitize_text_field( (string) $r['expires_at'] ) : null,
 		'checked_at' => time(),
 		'message'    => null,
-		'site_url'   => home_url( '/' ),
+		'site_url'   => yalla_theme_site_home(),
 	);
 	update_option( YALLA_THEME_LIC_STATUS, $st, false );
 	delete_transient( YALLA_THEME_LIC_RELEASE );
@@ -375,7 +385,7 @@ function yalla_theme_lic_activate( $key ) {
 				'status'            => 'pending',
 				'checked_at'        => time(),
 				'unreachable_since' => time(),
-				'site_url'          => home_url( '/' ),
+				'site_url'          => yalla_theme_site_home(),
 			),
 			false
 		);
@@ -546,7 +556,7 @@ function yalla_theme_lic_release_info() {
 		yalla_theme_lic_api() . '/theme/yalla/info?' . http_build_query(
 			array(
 				'license_key' => $key,
-				'site_url'    => home_url( '/' ),
+				'site_url'    => yalla_theme_site_home(),
 				'version'     => YALLA_THEME_VERSION,
 			)
 		),
@@ -663,7 +673,7 @@ function yalla_theme_lic_offer( $key ) {
 	if ( class_exists( '\YallaLMS\License\Offer' ) ) {
 		return \YallaLMS\License\Offer::get( $key );
 	}
-	$cache = 'yalla_theme_offer_' . md5( $key . '|' . home_url() );
+	$cache = 'yalla_theme_offer_' . md5( $key . '|' . yalla_theme_site_home() );
 	$hit   = get_transient( $cache );
 	if ( is_array( $hit ) ) {
 		return $hit ? $hit : null;

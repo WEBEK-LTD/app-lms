@@ -1,5 +1,6 @@
 "use server";
 
+import { sendsBreakingNews, writesArticles } from "@/lib/app/areas";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { changeArticleStatus } from "@/lib/news/status";
@@ -31,7 +32,7 @@ async function requireArticlesApp(): Promise<ClientContext & { app: App }> {
   const context = await clientFor("catalog");
   if (!context) redirect("/sign-in");
   if (!mayUseDashboard(context)) redirect("/pending");
-  if (!context.app || context.app.connector?.kind !== "articles") redirect("/dashboard");
+  if (!context.app || !writesArticles(context.app)) redirect("/dashboard");
   return context as ClientContext & { app: App };
 }
 
@@ -117,7 +118,7 @@ export async function saveArticleAction(_: FormState, formData: FormData): Promi
     );
   }
   const newlyPublished = publish && existing?.status !== "published";
-  const breaking = newlyPublished && formData.get("breaking") === "on" ? await sendBreakingNews(context, store, article, now) : null;
+  const breaking = newlyPublished && formData.get("breaking") === "on" && sendsBreakingNews(context.app) ? await sendBreakingNews(context, store, article, now) : null;
   refresh();
   const query = new URLSearchParams({ saved: article.title });
   if (newlyPublished) query.set("published", "1");
@@ -138,7 +139,7 @@ export async function setArticleStatusAction(formData: FormData): Promise<void> 
   let breaking: string | null = null;
   const now = new Date();
   const patch = article ? await changeArticleStatus(store, article, status, now) : null;
-  if (article && patch && status === "published" && formData.get("breaking") === "on") breaking = await sendBreakingNews(context, store, { ...article, ...patch }, now);
+  if (article && patch && status === "published" && formData.get("breaking") === "on" && sendsBreakingNews(context.app)) breaking = await sendBreakingNews(context, store, { ...article, ...patch }, now);
   refresh();
   redirect(`/dashboard/articles/${id}${breaking ? `?breaking=${encodeURIComponent(breaking)}` : ""}`);
 }

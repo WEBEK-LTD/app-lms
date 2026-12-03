@@ -953,6 +953,78 @@ paths:
               schema: { $ref: '#/components/schemas/Error' }
         '404': { $ref: '#/components/responses/NotFound' }
 
+  /licenses/articles:
+    post:
+      tags: [Licenses]
+      operationId: siteArticles
+      summary: The app's articles written in the dashboard, for its WordPress site
+      description: |
+        Roadmap 242.9. A WordPress app's blog is its site's posts and the
+        articles written on the dashboard's Articles page: the plugin asks
+        here with its license (at most every 5 minutes, cached), and shows
+        them with the site's posts in `/news/*`, newest first. Only the
+        license's own app's published articles (sample entries only in a
+        demo app), the 100 newest, in the app contract's `Article` shape:
+        bodies cleaned as the hosted API serves them (`render_mode` always
+        `native`, `webview_url` null), pictures only on Yallapp's own
+        address, and IDs `y-<id>` (categories too) so they never meet a
+        post's. The license must be active on this site. A POST with the
+        key in the body, as every license call, so the key never sits in an
+        address. Limits: 60 requests a minute per IP, 60 an hour per
+        license.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SiteInfo' }
+      responses:
+        '200':
+          description: The articles, newest first
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    maxItems: 100
+                    items:
+                      type: object
+                      description: The app contract's Article (docs/api/openapi.yaml), with `id` `y-<id>`.
+                      required: [id, title, published_at, render_mode, html, webview_url, embeds]
+                      properties:
+                        id: { type: string, pattern: '^y-[0-9]+$', example: y-12 }
+                        title: { type: string }
+                        excerpt: { type: [string, 'null'] }
+                        author: { type: [string, 'null'] }
+                        published_at: { type: [string, 'null'], format: date-time }
+                        image_url: { type: [string, 'null'], format: uri }
+                        categories:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              id: { type: string, pattern: '^y-[0-9]+$' }
+                              name: { type: string }
+                        url: { type: [string, 'null'] }
+                        featured: { type: boolean }
+                        render_mode: { type: string, enum: [native] }
+                        html: { type: [string, 'null'] }
+                        webview_url: { type: 'null' }
+                        embeds: { type: array, items: { type: object } }
+        '400':
+          description: The request is invalid (`invalid_request`).
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '403':
+          description: The license isn't active, or not on this site (`license_inactive`).
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
   /licenses/media:
     post:
       tags: [Media]

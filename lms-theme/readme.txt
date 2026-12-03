@@ -3,7 +3,7 @@ Contributors: yallalms
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,10 @@ Fonts (Schibsted Grotesk, IBM Plex Sans Arabic and the other choices) are loaded
 screenshot.png shows the theme's own front page with placeholder content.
 
 == Changelog ==
+
+= 1.4.2 =
+* Works with Yalla LMS's content in several languages (Yalla LMS 1.4.7): the header's language switcher lists the site's languages, each language can have its own menus, and the titles of the shop, cart, checkout and account pages show in the visitor's language until you translate them yourself.
+* The theme's licence and updates always use the site's own address, never one with a language code.
 
 = 1.4.1 =
 * A 404 page without Yallapp's own error code (a proxy or CDN page) no longer closes the site: it counts as Yallapp being away. A 404 naming an unknown code still does.

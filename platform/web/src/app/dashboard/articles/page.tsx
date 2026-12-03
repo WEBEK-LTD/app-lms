@@ -1,3 +1,4 @@
+import { sendsBreakingNews, writesArticles } from "@/lib/app/areas";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { changeArticleCategoryAction } from "@/app/actions/articles";
@@ -28,7 +29,7 @@ export default async function ArticlesPage({
 }) {
   const { app } = await requireClient("catalog");
   const { t, k, date } = await dashboardText();
-  if (!app || app.connector?.kind !== "articles") {
+  if (!app || !writesArticles(app)) {
     return (
       <div className="flex flex-col gap-6">
         <PageHeader title={t("articles.title")} description={richText(t("articles.notHere"), { link: (chunk) => <Link href="/dashboard/app-type">{chunk}</Link> })} />
@@ -53,7 +54,7 @@ export default async function ArticlesPage({
   return (
     <div className="flex flex-col gap-6">
       {/* The page kit: the header and its one main action, the numbers, the articles, then the sections and how they show. */}
-      <PageHeader title={t("articles.title")} description={t("articles.intro")} actions={has ? writeLink : null} />
+      <PageHeader title={t("articles.title")} description={t(sendsBreakingNews(app) ? "articles.intro" : "articles.introSite")} actions={has ? writeLink : null} />
 
       {saved ? (
         <p role="status" className="m-0 rounded-xl bg-success-bg px-4 py-3 text-[15px] font-semibold text-success">

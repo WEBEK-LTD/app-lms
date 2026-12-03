@@ -27,6 +27,8 @@ class Articles {
 	const HOME_LATEST   = 20;
 	const HOME_RAIL     = 10;
 	const MAX_IDS       = 30;
+	// 242.9 The most site posts read for a page merged with the dashboard's articles.
+	const MERGE_MAX = 500;
 
 	/**
 	 * Settings.
@@ -43,14 +45,23 @@ class Articles {
 	private $renderer;
 
 	/**
+	 * 242.9 The articles written in the Yallapp dashboard; null for the site's posts alone.
+	 *
+	 * @var Site_Articles|null
+	 */
+	private $site_articles;
+
+	/**
 	 * Constructor.
 	 *
-	 * @param Settings        $settings Settings.
-	 * @param Lesson_Renderer $renderer Lesson renderer.
+	 * @param Settings           $settings      Settings.
+	 * @param Lesson_Renderer    $renderer      Lesson renderer.
+	 * @param Site_Articles|null $site_articles The articles written in the Yallapp dashboard.
 	 */
-	public function __construct( Settings $settings, Lesson_Renderer $renderer ) {
-		$this->settings = $settings;
-		$this->renderer = $renderer;
+	public function __construct( Settings $settings, Lesson_Renderer $renderer, $site_articles = null ) {
+		$this->settings      = $settings;
+		$this->renderer      = $renderer;
+		$this->site_articles = $site_articles;
 	}
 
 	/**
@@ -60,7 +71,8 @@ class Articles {
 	 * @return array|null Query arguments, or null when nothing can match (featured without sticky posts).
 	 */
 	public static function query_args( array $args ) {
-		$per_page = max( 1, min( 50, (int) ( $args['per_page'] ?? 20 ) ) );
+		// 242.9 Merged with the dashboard's articles, a page needs the posts before it too.
+		$per_page = max( 1, min( empty( $args['merging'] ) ? 50 : self::MERGE_MAX, (int) ( $args['per_page'] ?? 20 ) ) );
 		$query    = array(
 			'post_type'           => 'post',
 			'post_status'         => 'publish',
@@ -137,12 +149,50 @@ class Articles {
 	}
 
 	/**
-	 * Published articles.
+	 * Published articles: the site's posts and, 242.9, the articles written in the Yallapp
+	 * dashboard, newest first (by popularity, the site's posts alone).
 	 *
 	 * @param array $args page, per_page, category, search, featured, ids, orderby.
 	 * @return array{items: array[], total: int} ArticleSummary shapes.
 	 */
 	public function articles( array $args ) {
+		$extra = $this->site_articles && 'popular' !== ( $args['orderby'] ?? 'newest' ) ? Site_Articles::matching( $this->site_articles->all(), $args ) : array();
+		if ( ! $extra ) {
+			return $this->site_posts( $args );
+		}
+		$page     = max( 1, (int) ( $args['page'] ?? 1 ) );
+		$per_page = max( 1, min( 50, (int) ( $args['per_page'] ?? 20 ) ) );
+		$numeric  = array_filter(
+			(array) ( $args['ids'] ?? array() ),
+			function ( $id ) {
+				return is_scalar( $id ) && ctype_digit( (string) $id );
+			}
+		);
+		// Only dashboard IDs asked for: none of the site's posts.
+		$site = ! empty( $args['ids'] ) && ! $numeric ? array(
+			'items' => array(),
+			'total' => 0,
+		) : $this->site_posts(
+			array_merge(
+				$args,
+				array(
+					'ids'      => array_values( $numeric ),
+					'page'     => 1,
+					'per_page' => min( $page * $per_page, self::MERGE_MAX ),
+					'merging'  => true,
+				)
+			)
+		);
+		return Site_Articles::merge( $site['items'], $site['total'], $extra, $page, $per_page );
+	}
+
+	/**
+	 * The site's published posts.
+	 *
+	 * @param array $args page, per_page, category, search, featured, ids, orderby, merging.
+	 * @return array{items: array[], total: int} ArticleSummary shapes.
+	 */
+	private function site_posts( array $args ) {
 		$args['sticky'] = get_option( 'sticky_posts', array() );
 		$query          = self::query_args( $args );
 		if ( null === $query ) {
@@ -165,12 +215,16 @@ class Articles {
 	}
 
 	/**
-	 * A published article with its body, or null.
+	 * A published article with its body, or null: 242.9 a `y-<id>` one is written in the
+	 * Yallapp dashboard.
 	 *
-	 * @param int $id Post ID.
+	 * @param int|string $id Post ID, or a dashboard article's ID.
 	 * @return array|null Article shape.
 	 */
 	public function article( $id ) {
+		if ( Site_Articles::is_id( $id ) ) {
+			return $this->site_articles ? $this->site_articles->find( $id ) : null;
+		}
 		$post = get_post( (int) $id );
 		if ( ! self::readable( $post ) ) {
 			return null;

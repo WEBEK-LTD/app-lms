@@ -47,12 +47,15 @@ export function ArticleForm({
   categories,
   limits,
   push,
+  breaking = true,
 }: {
   article: ArticleFormValues;
   categories: { id: number; name: string }[];
   limits: { title: number; excerpt: number; author: number; body: number; imageMb: number };
   /** Whether breaking news reaches phones (else only the inboxes). */
   push: boolean;
+  /** 242.9 Whether breaking news goes out from here (not for a WordPress app's articles). */
+  breaking?: boolean;
 }) {
   const t = useDashT();
   const [state, action] = useActionState(saveArticleAction, initialFormState);
@@ -154,7 +157,7 @@ export function ArticleForm({
         </div>
       </Group>
 
-      {!article.published ? (
+      {!article.published && breaking ? (
         <Check
           name="breaking"
           label={t("articles.breakingCheck")}
