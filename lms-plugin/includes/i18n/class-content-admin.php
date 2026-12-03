@@ -23,6 +23,7 @@ final class Content_Admin {
 		add_action( 'admin_post_yalla_lms_tr_langs', array( $this, 'save_languages' ) );
 		add_action( 'admin_post_yalla_lms_tr_save', array( $this, 'save_item' ) );
 		add_action( 'admin_post_yalla_lms_tr_site', array( $this, 'save_site' ) );
+		add_action( 'admin_post_yalla_lms_tr_fill', array( $this, 'fill' ) );
 	}
 
 	/**
@@ -62,8 +63,21 @@ final class Content_Admin {
 		}
 		$kept = Languages::save( $on, $langs );
 		self::install_packs( array_keys( $kept ) );
+		Fill::run( array_keys( $kept ) );
 		$msg = $on && ! $kept ? __( 'Choose at least one more language so visitors can switch.', 'yalla-lms' ) : __( 'Languages saved.', 'yalla-lms' );
 		self::back( $on && ! $kept ? 'b' : 'ok', $msg, array( 'tab' => 'languages' ) );
+	}
+
+	/** Fills the site's languages from Yalla LMS's and the theme's own texts (Translations › Content). */
+	public function fill() {
+		if ( ! Translations_Admin::allowed() ) {
+			wp_die( esc_html__( 'You can’t edit translations.', 'yalla-lms' ), 403 );
+		}
+		check_admin_referer( 'yalla_lms_tr_fill' );
+		$n = Fill::run();
+		/* translators: %d: number of pages, courses, menu items and other texts */
+		$msg = $n ? sprintf( _n( '%d item filled in. Translations someone wrote or changed were kept.', '%d items filled in. Translations someone wrote or changed were kept.', $n, 'yalla-lms' ), $n ) : __( 'Everything Yalla can fill in is already translated.', 'yalla-lms' );
+		self::back( 'ok', $msg, array( 'tab' => 'content' ) );
 	}
 
 	/**
@@ -115,16 +129,69 @@ final class Content_Admin {
 		if ( 'term' === $object && get_term( $id ) instanceof \WP_Term ) {
 			Content::set_term( $id, $locale, $data );
 		} elseif ( 'post' === $object && get_post( $id ) ) {
-			Content::set( $id, $locale, $data );
-			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- checked above; cleaned by Content::set_topics().
+			// phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- checked above; every text is cleaned by Content.
+			$el   = isset( $_POST['tr_el'] ) && is_array( $_POST['tr_el'] ) ? wp_unslash( $_POST['tr_el'] ) : null;
+			$data = self::form_fields( $data );
+			if ( null !== $el ) {
+				$data['elementor'] = self::elementor_from_texts( $id, $el );
+			}
+			// Fields the form doesn't show (filled in by Yalla) are kept.
+			Content::set( $id, $locale, $data, true );
 			$topics = isset( $_POST['tr_topics'] ) && is_array( $_POST['tr_topics'] ) ? wp_unslash( $_POST['tr_topics'] ) : null;
+			$sums   = isset( $_POST['tr_sums'] ) && is_array( $_POST['tr_sums'] ) ? wp_unslash( $_POST['tr_sums'] ) : array();
+			// phpcs:enable
 			if ( null !== $topics && \YallaLMS\Courses\Post_Types::COURSE === get_post_type( $id ) ) {
-				Content::set_topics( $id, $locale, $topics );
+				$rows = array();
+				foreach ( $topics as $tid => $title ) {
+					$rows[ (int) $tid ] = array( is_scalar( $title ) ? (string) $title : '', isset( $sums[ $tid ] ) && is_scalar( $sums[ $tid ] ) ? (string) $sums[ $tid ] : '' );
+				}
+				Content::set_topic_rows( $id, $locale, $rows );
 			}
 		} else {
 			self::back( 'b', __( 'That item was not found.', 'yalla-lms' ), array( 'tab' => 'content' ) );
 		}
 		self::back( 'ok', __( 'Translation saved.', 'yalla-lms' ), $args );
+	}
+
+	/**
+	 * The posted fields a translation form may set. An Elementor page's
+	 * translation is only built from its texts (tr_el) on the original's
+	 * elements, never taken as posted: links, attributes, styles and
+	 * template ids stay the original's.
+	 *
+	 * @param array $data Posted fields.
+	 * @return array
+	 */
+	public static function form_fields( array $data ) {
+		unset( $data['elementor'] );
+		return $data;
+	}
+
+	/**
+	 * An Elementor page's translation from its texts, place by place, on the
+	 * original's elements ('' when no text was translated).
+	 *
+	 * @param int   $id    Page.
+	 * @param array $texts Place => text.
+	 * @return string JSON.
+	 */
+	private static function elementor_from_texts( $id, array $texts ) {
+		$orig  = json_decode( (string) Content::raw_meta( $id, '_elementor_data' ), true );
+		$html  = current_user_can( 'unfiltered_html' );
+		$texts = array_filter(
+			array_map(
+				function ( $t ) use ( $html ) {
+					$t = is_scalar( $t ) ? trim( (string) $t ) : '';
+					return $html ? $t : trim( wp_kses_post( $t ) );
+				},
+				$texts
+			),
+			'strlen'
+		);
+		if ( ! is_array( $orig ) || ! $texts ) {
+			return '';
+		}
+		return (string) wp_json_encode( Elementor_Texts::apply( $orig, $texts ) );
 	}
 
 	/** The site name, tagline and theme texts in a language. */

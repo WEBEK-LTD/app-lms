@@ -1,5 +1,19 @@
 # Yalla LMS changelog
 
+## 1.4.9
+
+- **Security:** Translations › Content no longer stores an Elementor page's translation as posted. It is always built from its texts on the original's elements, so links, attributes, styles and template ids stay the original's. For someone who may not post unfiltered HTML, each text is cleaned before it is saved.
+
+## 1.4.8
+
+- **The other language comes with the site.** Importing a starter template or the demo content, or making the theme's starter pages, now brings the site's other language with it, fully worded: Arabic for an English site, English for an Arabic one. When the site's languages were never chosen, that language is turned on by itself (with its `/ar/` or `/en/` addresses); a site whose languages were chosen keeps its choice.
+- What is filled: the demo's courses (title, description, text, what you'll learn, requirements, audience, materials, section titles and summaries, the course product's title), lessons, assignments, exams' titles and text, the learning path (with its note, facts and outcomes), journal posts, categories, instructors (name, headline and bio), the theme's starter pages and menus, the Yalla Academy pages (title, excerpt, search title and description, blocks and Elementor layout) and their menus, the starter template's front page texts, and the titles of Yalla LMS's and WooCommerce's own pages (Sign in, Dashboard, Shop, Cart…) with the cart and checkout blocks' words. Other languages the theme speaks (Turkish) get the starter pages and menus.
+- Nothing someone wrote is overwritten: a field is filled only while it is empty or still holds what Yalla filled in last time, and only while the original still says Yalla's own words. Fill again any time from Translations › Content › "Fill in Yalla's own texts", or by saving the languages.
+- **Elementor pages in every language.** A translated Elementor page keeps the original's design and element ids (so its styles apply), and Elementor's caches are never mixed between languages. Translations › Content shows an Elementor page's texts one by one, beside the original, to translate by hand.
+- Links inside a translated page to the site's own pages lead to the same language.
+- The translation screen also shows a course's lists (what you'll learn, requirements, audience, materials), section summaries and a learning path's note, facts and outcomes. Saving it keeps the fields it doesn't show.
+- Exam questions keep the language they were written in.
+
 ## 1.4.7
 
 - **The site in several languages, with no other plugin.** Yalla Admin › Translations › Languages (administrators): turn on content in several languages and choose the languages and the code each has in addresses (`/ar/`, `/tr/`…). The site's own language (Settings › General) keeps addresses without a code.
@@ -9,7 +23,7 @@
 - Search engines: `hreflang` links (with `x-default`) only for the languages a page is translated into; a page not yet translated points its canonical address to the original; translated search title and description; untranslated pages don't show the original language's search texts.
 - Translations is now an area in Team & Permissions: a translator can translate content and interface texts; choosing the languages stays with administrators.
 - Licences, updates, webhooks and the offer card always use the site's own address, never one with a language code.
-- Not translated (shown in the original): Elementor and other page-builder content, lesson and quiz settings other than titles, the XML sitemap (it lists the main language).
+- Not translated (shown in the original): page-builder content (Elementor from 1.4.8), lesson and quiz settings other than titles, the XML sitemap (it lists the main language).
 
 ## 1.4.6
 

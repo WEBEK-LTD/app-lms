@@ -417,3 +417,18 @@ function yalla_theme_bidi_join( array $parts ) {
 	}
 	return implode( ' · ', $out );
 }
+
+/**
+ * A person's name in the language the visitor reads (an instructor's name
+ * can be written in each language with Yalla LMS's content translation).
+ *
+ * @param WP_User|int $user User.
+ * @return string
+ */
+function yalla_theme_person_name( $user ) {
+	$u = $user instanceof WP_User ? $user : get_userdata( (int) $user );
+	if ( ! $u ) {
+		return '';
+	}
+	return function_exists( 'yalla_lms_person_name' ) ? (string) yalla_lms_person_name( $u ) : (string) $u->display_name;
+}

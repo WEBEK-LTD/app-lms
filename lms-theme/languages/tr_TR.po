@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yalla\n"
-"POT-Creation-Date: 2026-12-03T20:00:08+00:00\n"
+"POT-Creation-Date: 2026-12-03T21:46:37+00:00\n"
 "PO-Revision-Date: 2026-12-01 05:48+0000\n"
 "Last-Translator: Yallapp\n"
 "Language-Team: Turkish\n"
@@ -60,8 +60,8 @@ msgstr "Ya da şunlardan biriyle başlayın"
 #: inc/elementor/class-yalla-theme-widget-paths.php:30
 #: inc/elementor/class-yalla-theme-widget-paths.php:46 inc/home.php:18
 #: inc/home.php:96 inc/paths.php:26 inc/paths.php:30 inc/paths.php:31
-#: inc/starter.php:203 inc/template-tags.php:480 single-yalla_path.php:54
-#: template-parts/home/paths.php:56
+#: inc/starter.php:203 inc/template-tags.php:480 inc/translations-fill.php:111
+#: single-yalla_path.php:54 template-parts/home/paths.php:56
 msgid "Learning paths"
 msgstr "Öğrenme yolları"
 
@@ -77,8 +77,8 @@ msgstr ""
 #: archive-yl_course.php:15 archive-yl_course.php:34
 #: inc/elementor-pages.php:272
 #: inc/elementor/class-yalla-theme-widget-courses.php:83 inc/starter.php:203
-#: inc/template-tags.php:477 search.php:116 template-parts/home/courses.php:23
-#: template-parts/quick-links.php:13
+#: inc/template-tags.php:477 inc/translations-fill.php:110 search.php:116
+#: template-parts/home/courses.php:23 template-parts/quick-links.php:13
 msgid "All courses"
 msgstr "Tüm kurslar"
 
@@ -115,8 +115,9 @@ msgstr "Ücretsiz dersler"
 #: archive-yl_course.php:46 author.php:43 author.php:91
 #: inc/elementor/class-yalla-theme-widget-courses.php:46 inc/home.php:99
 #: inc/patterns/intro.php:16 inc/starter-content.php:85 inc/starter.php:190
-#: inc/template-tags.php:52 page-templates/instructors.php:21 search.php:67
-#: search.php:104 single-yalla_path.php:38 single-yl_course.php:21
+#: inc/template-tags.php:52 inc/translations-fill.php:106
+#: page-templates/instructors.php:21 search.php:67 search.php:104
+#: single-yalla_path.php:38 single-yl_course.php:21
 #: template-parts/cards/instructor.php:53 template-parts/home/paths.php:89
 #: yalla-academy/archive-yl_course.php:17
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-courses.php:57
@@ -390,7 +391,7 @@ msgstr "WhatsApp veya telefon"
 #: inc/contact.php:49 inc/content.php:200 inc/customizer.php:390
 #: inc/customizer.php:471 inc/elementor/class-yalla-theme-widget-contact.php:75
 #: inc/template-tags.php:585 template-parts/page/contact.php:45
-#: yalla-academy/inc/pages/admin.php:182
+#: yalla-academy/inc/pages/admin.php:187
 msgid "Email"
 msgstr "E-posta"
 
@@ -919,7 +920,7 @@ msgstr ""
 #: inc/customizer.php:391 inc/customizer.php:470
 #: inc/elementor/class-yalla-theme-widget-contact.php:74
 #: inc/template-tags.php:582 inc/templates.php:791
-#: template-parts/page/contact.php:42 yalla-academy/inc/pages/admin.php:184
+#: template-parts/page/contact.php:42 yalla-academy/inc/pages/admin.php:189
 msgid "Phone"
 msgstr "Telefon"
 
@@ -929,7 +930,7 @@ msgstr "Ülke"
 
 #: inc/customizer.php:393 inc/customizer.php:472
 #: inc/elementor/class-yalla-theme-widget-contact.php:76
-#: yalla-academy/inc/pages/admin.php:135 yalla-academy/inc/woocommerce.php:214
+#: yalla-academy/inc/pages/admin.php:140 yalla-academy/inc/woocommerce.php:214
 #: yalla-academy/inc/woocommerce.php:262
 msgid "Address"
 msgstr "Adres"
@@ -1033,7 +1034,7 @@ msgid "Block editor (Gutenberg)"
 msgstr "Blok düzenleyici (Gutenberg)"
 
 #: inc/customizer.php:464 inc/elementor/class-yalla-theme-widget-contact.php:56
-#: yalla-academy/inc/pages/admin.php:178
+#: yalla-academy/inc/pages/admin.php:183
 msgid "Contact details"
 msgstr "İletişim bilgileri"
 
@@ -1747,6 +1748,7 @@ msgstr "Mağaza ürünleri"
 #: inc/elementor/class-yalla-theme-widget-shop.php:46 inc/home.php:106
 #: inc/language.php:502 inc/starter.php:194 inc/starter.php:204
 #: inc/template-tags.php:58 inc/template-tags.php:512
+#: inc/translations-fill.php:108
 msgid "Shop"
 msgstr "Mağaza"
 
@@ -3022,7 +3024,7 @@ msgstr "Nasıl talep edilir"
 msgid "What happens to your access"
 msgstr "Erişiminize ne olur"
 
-#: inc/starter.php:53 inc/starter.php:354
+#: inc/starter.php:53 inc/starter.php:355
 msgid "Yalla starter pages"
 msgstr "Yalla başlangıç sayfaları"
 
@@ -3034,25 +3036,25 @@ msgstr "Yalla teması: başlangıç sayfalarını ve menüleri tek tıkla oluşt
 msgid "Set up pages"
 msgstr "Sayfaları kur"
 
-#: inc/starter.php:191 inc/template-tags.php:55
+#: inc/starter.php:191 inc/template-tags.php:55 inc/translations-fill.php:107
 msgid "Paths"
 msgstr "Yollar"
 
-#: inc/starter.php:203 inc/template-tags.php:517
+#: inc/starter.php:203 inc/template-tags.php:517 inc/translations-fill.php:109
 #: yalla-academy/inc/customizer.php:45
 msgid "Learn"
 msgstr "Öğren"
 
-#: inc/starter.php:204 inc/template-tags.php:523
+#: inc/starter.php:204 inc/template-tags.php:523 inc/translations-fill.php:112
 #: yalla-academy/inc/customizer.php:46
 msgid "Academy"
 msgstr "Akademi"
 
-#: inc/starter.php:205 inc/template-tags.php:529
+#: inc/starter.php:205 inc/template-tags.php:529 inc/translations-fill.php:113
 msgid "Support"
 msgstr "Destek"
 
-#: inc/starter.php:205 inc/template-tags.php:509
+#: inc/starter.php:205 inc/template-tags.php:509 inc/translations-fill.php:114
 #: yalla-academy/inc/pages/registry.php:187
 #: yalla-academy/inc/pages/registry.php:201
 #: yalla-academy/inc/pages/registry.php:209
@@ -3067,11 +3069,11 @@ msgstr "Öğrenci paneli"
 msgid "Legal"
 msgstr "Yasal"
 
-#: inc/starter.php:282 inc/starter.php:294 inc/starter.php:314
+#: inc/starter.php:282 inc/starter.php:295 inc/starter.php:315
 msgid "You can’t change the site’s pages."
 msgstr "Sitenin sayfalarını değiştiremezsiniz."
 
-#: inc/starter.php:328
+#: inc/starter.php:329
 msgid ""
 "Appearance › Customize › Yalla theme › Front page sections: show, hide, "
 "order and write each section."
@@ -3079,12 +3081,12 @@ msgstr ""
 "Görünüm › Özelleştir › Yalla teması › Ana sayfa bölümleri: her bölümü "
 "gösterin, gizleyin, sıralayın ve yazın."
 
-#: inc/starter.php:329
+#: inc/starter.php:330
 msgid "Your posts appear here. Write them in Posts › Add New."
 msgstr ""
 "Yazılarınız burada görünür. Onları Yazılar › Yeni ekle bölümünden yazın."
 
-#: inc/starter.php:330
+#: inc/starter.php:331
 msgid ""
 "Edit the page: the story, values and call to action are blocks you can "
 "change."
@@ -3092,7 +3094,7 @@ msgstr ""
 "Sayfayı düzenleyin: hikâye, değerler ve harekete geçirme alanı "
 "değiştirebileceğiniz bloklardır."
 
-#: inc/starter.php:331
+#: inc/starter.php:332
 msgid ""
 "Phone, WhatsApp, email, address, map and hours: Appearance › Customize › "
 "Yalla theme › Contact details."
@@ -3100,7 +3102,7 @@ msgstr ""
 "Telefon, WhatsApp, e-posta, adres, harita ve çalışma saatleri: Görünüm › "
 "Özelleştir › Yalla teması › İletişim bilgileri."
 
-#: inc/starter.php:332
+#: inc/starter.php:333
 msgid ""
 "Edit the page: each Heading (H2) is a topic, each Details block is a "
 "question."
@@ -3108,7 +3110,7 @@ msgstr ""
 "Sayfayı düzenleyin: her Başlık (H2) bir konu, her Ayrıntılar bloğu bir "
 "sorudur."
 
-#: inc/starter.php:333
+#: inc/starter.php:334
 msgid ""
 "Filled in by itself from your instructors in Yalla LMS. Photo and bio: Users "
 "› Profile."
@@ -3116,14 +3118,14 @@ msgstr ""
 "Yalla LMS’teki eğitmenlerinizden kendiliğinden dolar. Fotoğraf ve biyografi: "
 "Kullanıcılar › Profil."
 
-#: inc/starter.php:334
+#: inc/starter.php:335
 msgid ""
 "Filled in by itself: lessons marked as free preview in the course builder."
 msgstr ""
 "Kendiliğinden dolar: kurs oluşturucuda ücretsiz önizleme olarak işaretlenen "
 "dersler."
 
-#: inc/starter.php:335
+#: inc/starter.php:336
 msgid ""
 "Edit the page and write your own text. Each Heading (H2) becomes a link in "
 "“On this page”."
@@ -3131,19 +3133,19 @@ msgstr ""
 "Sayfayı düzenleyin ve kendi metninizi yazın. Her Başlık (H2), “Bu sayfada” "
 "bölümünde bir bağlantı olur."
 
-#: inc/starter.php:336 inc/starter.php:337
+#: inc/starter.php:337 inc/starter.php:338
 msgid "Edit the page and write your own text."
 msgstr "Sayfayı düzenleyin ve kendi metninizi yazın."
 
-#: inc/starter.php:341
+#: inc/starter.php:342
 msgid "Drag, drop and edit every section of the front page."
 msgstr "Ana sayfanın her bölümünü sürükleyip bırakın ve düzenleyin."
 
-#: inc/starter.php:342
+#: inc/starter.php:343
 msgid "Change the texts, images and sections of the page."
 msgstr "Sayfanın metinlerini, görsellerini ve bölümlerini değiştirin."
 
-#: inc/starter.php:343
+#: inc/starter.php:344
 msgid ""
 "Change the texts and the form. Contact details come from the Customizer "
 "unless you type them in the widget."
@@ -3151,7 +3153,7 @@ msgstr ""
 "Metinleri ve formu değiştirin. İletişim bilgileri, bileşene yazmadığınız "
 "sürece Özelleştirici’den gelir."
 
-#: inc/starter.php:344
+#: inc/starter.php:345
 msgid ""
 "Add, change and remove questions in the Questions widget. Questions with the "
 "same topic share a tab."
@@ -3159,7 +3161,7 @@ msgstr ""
 "Sorular bileşeninde soru ekleyin, değiştirin ve silin. Aynı konudaki sorular "
 "aynı sekmede görünür."
 
-#: inc/starter.php:355
+#: inc/starter.php:356
 msgid ""
 "Creates the pages the theme uses, with starter text, plus the main, footer "
 "and legal menus, and sets Home as the front page. Pages you already have are "
@@ -3170,27 +3172,27 @@ msgstr ""
 "sayfalarınız olduğu gibi kalır."
 
 #. translators: %d: pages
-#: inc/starter.php:357
+#: inc/starter.php:358
 #, php-format
 msgid "%d page created. Menus and the home page are set."
 msgid_plural "%d pages created. Menus and the home page are set."
 msgstr[0] "%d sayfa oluşturuldu. Menüler ve ana sayfa ayarlandı."
 msgstr[1] "%d sayfa oluşturuldu. Menüler ve ana sayfa ayarlandı."
 
-#: inc/starter.php:363
+#: inc/starter.php:364
 msgid "The page is now an Elementor page. Its own text was kept."
 msgstr "Sayfa artık bir Elementor sayfası. Kendi metni korundu."
 
-#: inc/starter.php:363 inc/starter.php:413
+#: inc/starter.php:364 inc/starter.php:414
 msgid "Edit with Elementor"
 msgstr "Elementor ile düzenle"
 
-#: inc/starter.php:365
+#: inc/starter.php:366
 msgid "The page could not be converted."
 msgstr "Sayfa dönüştürülemedi."
 
 #. translators: %d: templates
-#: inc/starter.php:375
+#: inc/starter.php:376
 #, php-format
 msgid "%d Yalla section added to the Elementor library."
 msgid_plural "%d Yalla sections added to the Elementor library."
@@ -3198,14 +3200,14 @@ msgstr[0] "%d Yalla bölümü Elementor kitaplığına eklendi."
 msgstr[1] "%d Yalla bölümü Elementor kitaplığına eklendi."
 
 #. translators: %d: templates
-#: inc/starter.php:378
+#: inc/starter.php:379
 #, php-format
 msgid "%d Yalla section removed from the Elementor library."
 msgid_plural "%d Yalla sections removed from the Elementor library."
 msgstr[0] "%d Yalla bölümü Elementor kitaplığından kaldırıldı."
 msgstr[1] "%d Yalla bölümü Elementor kitaplığından kaldırıldı."
 
-#: inc/starter.php:384
+#: inc/starter.php:385
 msgid ""
 "Elementor is active: new Home, About, Contact and Questions pages are made "
 "as Elementor pages built from the Yalla widgets. Pages that already exist "
@@ -3215,15 +3217,15 @@ msgstr ""
 "Yalla bileşenleriyle kurulmuş Elementor sayfaları olarak oluşturulur. Mevcut "
 "sayfalar siz dönüştürene kadar olduğu gibi kalır."
 
-#: inc/starter.php:389
+#: inc/starter.php:390
 msgid "Create pages and menus"
 msgstr "Sayfaları ve menüleri oluştur"
 
-#: inc/starter.php:391
+#: inc/starter.php:392
 msgid "Browse Yalla Templates"
 msgstr "Yalla Şablonlarına göz atın"
 
-#: inc/starter.php:391
+#: inc/starter.php:392
 msgid ""
 "Complete designs with sample courses and pages for different kinds of "
 "academies."
@@ -3231,11 +3233,11 @@ msgstr ""
 "Farklı türdeki akademiler için örnek kurslar ve sayfalarla eksiksiz "
 "tasarımlar."
 
-#: inc/starter.php:393
+#: inc/starter.php:394
 msgid "Import demo courses too"
 msgstr "Demo kursları da içe aktar"
 
-#: inc/starter.php:393
+#: inc/starter.php:394
 msgid ""
 "Yalla LMS can add sample courses, exams, instructors, a learning path and "
 "journal posts along with these pages, and remove them all again before you "
@@ -3245,35 +3247,35 @@ msgstr ""
 "öğrenme yolu ve blog yazıları ekleyebilir ve yayına almadan önce hepsini "
 "yeniden kaldırabilir."
 
-#: inc/starter.php:396 search.php:147 yalla-academy/inc/pages/admin.php:135
+#: inc/starter.php:397 search.php:147 yalla-academy/inc/pages/admin.php:140
 msgid "Page"
 msgstr "Sayfa"
 
-#: inc/starter.php:396 yalla-academy/inc/pages/admin.php:135
+#: inc/starter.php:397 yalla-academy/inc/pages/admin.php:140
 msgid "Status"
 msgstr "Durum"
 
-#: inc/starter.php:396
+#: inc/starter.php:397
 msgid "How to change it"
 msgstr "Nasıl değiştirilir"
 
-#: inc/starter.php:406 yalla-academy/inc/pages/admin.php:149
+#: inc/starter.php:407 yalla-academy/inc/pages/admin.php:154
 msgid "View"
 msgstr "Görüntüle"
 
-#: inc/starter.php:406 yalla-academy/inc/pages/admin.php:151
+#: inc/starter.php:407 yalla-academy/inc/pages/admin.php:156
 msgid "Edit"
 msgstr "Düzenle"
 
-#: inc/starter.php:408
+#: inc/starter.php:409
 msgid "Not created yet"
 msgstr "Henüz oluşturulmadı"
 
-#: inc/starter.php:422
+#: inc/starter.php:423
 msgid "Convert to Elementor"
 msgstr "Elementor’a dönüştür"
 
-#: inc/starter.php:423
+#: inc/starter.php:424
 msgid ""
 "Rebuilds the page with the Yalla widgets and keeps its text. Undo with “Back "
 "to WordPress Editor” in Elementor."
@@ -3281,11 +3283,11 @@ msgstr ""
 "Sayfayı Yalla bileşenleriyle yeniden kurar ve metnini korur. Geri almak için "
 "Elementor’da “WordPress düzenleyicisine dön”ü kullanın."
 
-#: inc/starter.php:434
+#: inc/starter.php:435
 msgid "Yalla sections in Elementor"
 msgstr "Elementor’da Yalla bölümleri"
 
-#: inc/starter.php:435
+#: inc/starter.php:436
 msgid ""
 "Every Yalla section as a saved template, so you can insert it into any page "
 "from Elementor’s library (My Templates)."
@@ -3294,7 +3296,7 @@ msgstr ""
 "(Şablonlarım) istediğiniz sayfaya ekleyebilirsiniz."
 
 #. translators: %d: templates
-#: inc/starter.php:440
+#: inc/starter.php:441
 #, php-format
 msgid "%d Yalla section is in the library."
 msgid_plural "%d Yalla sections are in the library."
@@ -3302,19 +3304,19 @@ msgstr[0] "Kitaplıkta %d Yalla bölümü var."
 msgstr[1] "Kitaplıkta %d Yalla bölümü var."
 
 #. translators: %d: templates
-#: inc/starter.php:441
+#: inc/starter.php:442
 msgid "Add missing sections"
 msgstr "Eksik bölümleri ekle"
 
-#: inc/starter.php:442
+#: inc/starter.php:443
 msgid "Remove Yalla sections from the library"
 msgstr "Yalla bölümlerini kitaplıktan kaldır"
 
-#: inc/starter.php:444
+#: inc/starter.php:445
 msgid "Add Yalla sections to the Elementor library"
 msgstr "Yalla bölümlerini Elementor kitaplığına ekle"
 
-#: inc/starter.php:448
+#: inc/starter.php:449
 msgid ""
 "Menus: Appearance › Menus. Colours, fonts and the Academy or Noir style: "
 "Appearance › Customize › Yalla theme. Courses, exams and students are in "
@@ -6496,7 +6498,7 @@ msgstr ""
 "Bu bölüm için Görünüm › Özelleştir › Yalla Academy › Öğrenci paneli "
 "sayfaları bölümünden bir sayfa seçin."
 
-#: yalla-academy/inc/pages/admin.php:16 yalla-academy/inc/pages/admin.php:117
+#: yalla-academy/inc/pages/admin.php:16 yalla-academy/inc/pages/admin.php:122
 msgid "Yalla Academy pages"
 msgstr "Yalla Academy sayfaları"
 
@@ -6519,11 +6521,11 @@ msgstr ""
 msgid "Unknown action."
 msgstr "Bilinmeyen işlem."
 
-#: yalla-academy/inc/pages/admin.php:118
+#: yalla-academy/inc/pages/admin.php:123
 msgid "Create missing pages and menus"
 msgstr "Eksik sayfaları ve menüleri oluştur"
 
-#: yalla-academy/inc/pages/admin.php:121
+#: yalla-academy/inc/pages/admin.php:126
 msgid ""
 "The Yalla Academy look is not active. Choose it under Appearance › Yalla "
 "Templates, or Customizer › Yalla theme › Style."
@@ -6531,7 +6533,7 @@ msgstr ""
 "Yalla Academy görünümü etkin değil. Görünüm › Yalla Şablonları’ndan ya da "
 "Özelleştirici › Yalla teması › Stil bölümünden seçin."
 
-#: yalla-academy/inc/pages/admin.php:132
+#: yalla-academy/inc/pages/admin.php:137
 msgid ""
 "“Create missing pages and menus” only adds what is missing: existing pages "
 "are never changed. Rebuild replaces one page with the Yalla Academy version "
@@ -6541,24 +6543,24 @@ msgstr ""
 "sayfalar asla değiştirilmez. “Yeniden oluştur” ise bir sayfayı Yalla Academy "
 "sürümüyle değiştirir (eski sürüm revizyonlarında kalır)."
 
-#: yalla-academy/inc/pages/admin.php:133
+#: yalla-academy/inc/pages/admin.php:138
 msgid "Designed pages are built with Elementor."
 msgstr "Tasarlanmış sayfalar Elementor ile oluşturulur."
 
-#: yalla-academy/inc/pages/admin.php:133
+#: yalla-academy/inc/pages/admin.php:138
 msgid "Designed pages are built with blocks (Elementor is off)."
 msgstr "Tasarlanmış sayfalar bloklarla oluşturulur (Elementor kapalı)."
 
-#: yalla-academy/inc/pages/admin.php:135
+#: yalla-academy/inc/pages/admin.php:140
 msgid "Built with"
 msgstr "Oluşturma aracı"
 
-#: yalla-academy/inc/pages/admin.php:135
+#: yalla-academy/inc/pages/admin.php:140
 msgid "Actions"
 msgstr "İşlemler"
 
 #. translators: %s: page title.
-#: yalla-academy/inc/pages/admin.php:156
+#: yalla-academy/inc/pages/admin.php:161
 #, php-format
 msgid ""
 "Rebuild “%s”? Its current content will be replaced (the old version stays in "
@@ -6567,47 +6569,47 @@ msgstr ""
 "“%s” yeniden oluşturulsun mu? Mevcut içeriği değiştirilecek (eski sürüm "
 "revizyonlarında kalır)."
 
-#: yalla-academy/inc/pages/admin.php:157
+#: yalla-academy/inc/pages/admin.php:162
 msgid "Rebuild"
 msgstr "Yeniden oluştur"
 
-#: yalla-academy/inc/pages/admin.php:159
+#: yalla-academy/inc/pages/admin.php:164
 msgid "Create"
 msgstr "Oluştur"
 
-#: yalla-academy/inc/pages/admin.php:167
+#: yalla-academy/inc/pages/admin.php:172
 msgid "Menus"
 msgstr "Menüler"
 
-#: yalla-academy/inc/pages/admin.php:168
+#: yalla-academy/inc/pages/admin.php:173
 msgid "Assign the Yalla Academy menus to every location"
 msgstr "Yalla Academy menülerini tüm konumlara ata"
 
-#: yalla-academy/inc/pages/admin.php:169
+#: yalla-academy/inc/pages/admin.php:174
 msgid "Empty the Yalla Academy menus and add the default items again?"
 msgstr ""
 "Yalla Academy menüleri boşaltılıp varsayılan öğeler yeniden eklensin mi?"
 
-#: yalla-academy/inc/pages/admin.php:169
+#: yalla-academy/inc/pages/admin.php:174
 msgid "Reset the Yalla Academy menus"
 msgstr "Yalla Academy menülerini sıfırla"
 
-#: yalla-academy/inc/pages/admin.php:174
+#: yalla-academy/inc/pages/admin.php:179
 msgid "Photos"
 msgstr "Fotoğraflar"
 
 #. translators: 1: imported, 2: total
-#: yalla-academy/inc/pages/admin.php:174
+#: yalla-academy/inc/pages/admin.php:179
 #, php-format
 msgid "%1$d of %2$d Yalla Academy photos are in the Media Library."
 msgstr "%2$d Yalla Academy fotoğrafından %1$d tanesi Ortam Kitaplığı’nda."
 
 #. translators: 1: imported, 2: total
-#: yalla-academy/inc/pages/admin.php:175
+#: yalla-academy/inc/pages/admin.php:180
 msgid "Import photos"
 msgstr "Fotoğrafları içe aktar"
 
-#: yalla-academy/inc/pages/admin.php:178
+#: yalla-academy/inc/pages/admin.php:183
 msgid ""
 "Used on the Contact page and in the policies. Rebuild those pages after a "
 "change."
@@ -6615,31 +6617,31 @@ msgstr ""
 "İletişim sayfasında ve politikalarda kullanılır. Bir değişiklikten sonra bu "
 "sayfaları yeniden oluşturun."
 
-#: yalla-academy/inc/pages/admin.php:183
+#: yalla-academy/inc/pages/admin.php:188
 msgid "WhatsApp number (with the country code)"
 msgstr "WhatsApp numarası (ülke koduyla)"
 
-#: yalla-academy/inc/pages/admin.php:185
+#: yalla-academy/inc/pages/admin.php:190
 msgid "Community link"
 msgstr "Topluluk bağlantısı"
 
-#: yalla-academy/inc/pages/admin.php:186
+#: yalla-academy/inc/pages/admin.php:191
 msgid "YouTube link"
 msgstr "YouTube bağlantısı"
 
-#: yalla-academy/inc/pages/admin.php:187
+#: yalla-academy/inc/pages/admin.php:192
 msgid "Facebook link"
 msgstr "Facebook bağlantısı"
 
-#: yalla-academy/inc/pages/admin.php:188
+#: yalla-academy/inc/pages/admin.php:193
 msgid "Instagram link"
 msgstr "Instagram bağlantısı"
 
-#: yalla-academy/inc/pages/admin.php:189
+#: yalla-academy/inc/pages/admin.php:194
 msgid "Company name (shown in the policies)"
 msgstr "Şirket adı (politikalarda gösterilir)"
 
-#: yalla-academy/inc/pages/admin.php:194
+#: yalla-academy/inc/pages/admin.php:199
 msgid "Save details"
 msgstr "Bilgileri kaydet"
 

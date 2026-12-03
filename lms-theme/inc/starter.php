@@ -283,6 +283,7 @@ function yalla_theme_starter_post() {
 	}
 	check_admin_referer( 'yalla_theme_starter' );
 	$new = yalla_theme_starter_run();
+	yalla_theme_fill_after_starter();
 	wp_safe_redirect( add_query_arg( 'created', (int) $new, admin_url( 'themes.php?page=yalla-starter' ) ) );
 	exit;
 }

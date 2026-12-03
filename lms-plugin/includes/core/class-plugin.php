@@ -98,6 +98,8 @@ final class Plugin {
 		( new \YallaLMS\I18n\Translations_Admin() )->register();
 		( new \YallaLMS\I18n\Content() )->register();
 		( new \YallaLMS\I18n\Content_Admin() )->register();
+		\YallaLMS\I18n\Fill::register();
+		\YallaLMS\Demo\Demo_Fill::register();
 		if ( class_exists( '\\YallaLMS\\Marketing\\Campaigns' ) ) {
 			( new \YallaLMS\Marketing\Campaigns() )->register();
 		}

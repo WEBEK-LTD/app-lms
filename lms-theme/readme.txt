@@ -3,7 +3,7 @@ Contributors: yallalms
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.4.2
+Stable tag: 1.4.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,10 @@ Fonts (Schibsted Grotesk, IBM Plex Sans Arabic and the other choices) are loaded
 screenshot.png shows the theme's own front page with placeholder content.
 
 == Changelog ==
+
+= 1.4.3 =
+* The other language comes with the site (Yalla LMS 1.4.8): the starter pages (their blocks or Elementor layout), the Yalla Academy pages, their menus and a starter template's front page texts get their wording in the site's other language (Arabic for an English site, English for an Arabic one) from the theme's own texts, when the pages are made or a template is imported, and from Translations › Content any time. Whatever you changed or translated yourself is kept.
+* Instructor names show in the visitor's language where they were written in it.
 
 = 1.4.2 =
 * Works with Yalla LMS's content in several languages (Yalla LMS 1.4.7): the header's language switcher lists the site's languages, each language can have its own menus, and the titles of the shop, cart, checkout and account pages show in the visitor's language until you translate them yourself.

@@ -20,7 +20,7 @@ if ( 'photo' === $yalla_var ) :
 	?>
 <a class="yl-icard-photo" href="<?php echo esc_url( $yalla_url ); ?>">
 	<?php echo yalla_theme_person_photo( $yalla_uid, 'yl-icard-img' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
-	<span class="yl-icard-cap"><b><?php echo esc_html( $yalla_u->display_name ); ?></b><span><?php echo esc_html( $yalla_hl ); ?></span></span>
+	<span class="yl-icard-cap"><b><?php echo esc_html( yalla_theme_person_name( $yalla_u ) ); ?></b><span><?php echo esc_html( $yalla_hl ); ?></span></span>
 </a>
 	<?php
 	return;
@@ -46,7 +46,7 @@ foreach ( $yalla_st['courses'] as $yalla_cid ) {
 		<?php endif; ?>
 	</div>
 	<div class="yl-icard-body">
-		<h3 class="yl-icard-t"><a class="yl-stretch" href="<?php echo esc_url( $yalla_url ); ?>"><?php echo esc_html( $yalla_u->display_name ); ?></a></h3>
+		<h3 class="yl-icard-t"><a class="yl-stretch" href="<?php echo esc_url( $yalla_url ); ?>"><?php echo esc_html( yalla_theme_person_name( $yalla_u ) ); ?></a></h3>
 		<p class="yl-mut"><?php echo esc_html( $yalla_hl ); ?></p>
 		<dl class="yl-icard-nums">
 			<div><dt><?php esc_html_e( 'Students', 'yalla' ); ?></dt><dd><?php echo esc_html( yalla_theme_num( $yalla_st['students'] ) ); ?></dd></div>
