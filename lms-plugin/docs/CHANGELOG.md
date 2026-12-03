@@ -1,5 +1,9 @@
 # Yalla LMS changelog
 
+## 1.4.9
+
+- **Security:** Translations › Content no longer stores an Elementor page's translation as posted. It is always built from its texts on the original's elements, so links, attributes, styles and template ids stay the original's. For someone who may not post unfiltered HTML, each text is cleaned before it is saved.
+
 ## 1.4.8
 
 - **The other language comes with the site.** Importing a starter template or the demo content, or making the theme's starter pages, now brings the site's other language with it, fully worded: Arabic for an English site, English for an Arabic one. When the site's languages were never chosen, that language is turned on by itself (with its `/ar/` or `/en/` addresses); a site whose languages were chosen keeps its choice.

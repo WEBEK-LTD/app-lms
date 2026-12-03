@@ -7,6 +7,7 @@
  */
 
 use PHPUnit\Framework\TestCase;
+use YallaLMS\I18n\Content_Admin;
 use YallaLMS\I18n\Elementor_Texts;
 
 final class ElementorTextsTest extends TestCase {
@@ -127,5 +128,14 @@ final class ElementorTextsTest extends TestCase {
 		$other = self::page( 'X', 'zz' );
 		array_pop( $other[0]['elements'] );
 		$this->assertSame( $other, Elementor_Texts::adopt_ids( self::page(), $other ) );
+	}
+
+	public function test_a_posted_layout_is_never_taken_as_is() {
+		$posted = array(
+			'title'     => 'تعلّم',
+			'elementor' => '[{"id":"a1","elType":"widget","settings":{"link":{"url":"javascript:alert(1)"}}}]',
+		);
+		$this->assertSame( array( 'title' => 'تعلّم' ), Content_Admin::form_fields( $posted ) );
+		$this->assertSame( array(), Content_Admin::form_fields( array( 'elementor' => '[]' ) ) );
 	}
 }

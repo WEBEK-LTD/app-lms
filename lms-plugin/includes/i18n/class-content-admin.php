@@ -130,7 +130,8 @@ final class Content_Admin {
 			Content::set_term( $id, $locale, $data );
 		} elseif ( 'post' === $object && get_post( $id ) ) {
 			// phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- checked above; every text is cleaned by Content.
-			$el = isset( $_POST['tr_el'] ) && is_array( $_POST['tr_el'] ) ? wp_unslash( $_POST['tr_el'] ) : null;
+			$el   = isset( $_POST['tr_el'] ) && is_array( $_POST['tr_el'] ) ? wp_unslash( $_POST['tr_el'] ) : null;
+			$data = self::form_fields( $data );
 			if ( null !== $el ) {
 				$data['elementor'] = self::elementor_from_texts( $id, $el );
 			}
@@ -153,6 +154,20 @@ final class Content_Admin {
 	}
 
 	/**
+	 * The posted fields a translation form may set. An Elementor page's
+	 * translation is only built from its texts (tr_el) on the original's
+	 * elements, never taken as posted: links, attributes, styles and
+	 * template ids stay the original's.
+	 *
+	 * @param array $data Posted fields.
+	 * @return array
+	 */
+	public static function form_fields( array $data ) {
+		unset( $data['elementor'] );
+		return $data;
+	}
+
+	/**
 	 * An Elementor page's translation from its texts, place by place, on the
 	 * original's elements ('' when no text was translated).
 	 *
@@ -162,10 +177,12 @@ final class Content_Admin {
 	 */
 	private static function elementor_from_texts( $id, array $texts ) {
 		$orig  = json_decode( (string) Content::raw_meta( $id, '_elementor_data' ), true );
+		$html  = current_user_can( 'unfiltered_html' );
 		$texts = array_filter(
 			array_map(
-				function ( $t ) {
-					return is_scalar( $t ) ? trim( (string) $t ) : '';
+				function ( $t ) use ( $html ) {
+					$t = is_scalar( $t ) ? trim( (string) $t ) : '';
+					return $html ? $t : trim( wp_kses_post( $t ) );
 				},
 				$texts
 			),
