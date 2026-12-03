@@ -14,6 +14,7 @@ import 'pay_sheet_view.dart';
 import 'web_files.dart';
 import 'site_sign_in.dart';
 import 'stripe_pay_sheet.dart';
+import 'url_policy.dart';
 import 'web_view.dart';
 import '../providers.dart';
 import '../l10n/l10n.dart';
@@ -27,6 +28,7 @@ class WebPageArgs {
     this.look,
     this.ownerPage = false,
     this.onCompleted,
+    this.checkout = false,
   });
 
   final String url;
@@ -50,6 +52,13 @@ class WebPageArgs {
   /// 134 Told the page that matched [completesOn] (a payment inside the
   /// app reads how it ended from its address).
   final void Function(Uri url)? onCompleted;
+
+  /// 242 A payment (also any page with [completesOn]): it may go wherever
+  /// the payment takes it, as before. Every other page stays on its own
+  /// address, the app's site and Yallapp's ([webNavigation]).
+  final bool checkout;
+
+  bool get isCheckout => checkout || completesOn != null || onCompleted != null;
 }
 
 /// A page of the website shown in the app (for example the checkout).
@@ -152,6 +161,15 @@ class _WebPageScreenState extends ConsumerState<WebPageScreen> {
     openLinksOutside:
         widget.args.look != null && !widget.args.look!.linksInside,
     pageHost: url == _page ? null : _page.host,
+    allowNavigation: widget.args.isCheckout
+        ? null
+        : webNavigationPolicy(
+            context,
+            ref,
+            pageHosts: {_page.host, url.host},
+            linksOutside:
+                widget.args.look != null && !widget.args.look!.linksInside,
+          ),
     onMediaRequest: widget.args.ownerPage
         ? pageMediaRequests(context, ref)
         : null,

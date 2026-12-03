@@ -42,7 +42,8 @@ void main() {
     usePhone(tester);
     final opened = <String>[];
     final shared = <String>[];
-    const url = 'https://yallapp.test/a/app/certificate/1-10-abc';
+    // 242 On Yallapp's own address, which the app may open.
+    const url = 'https://yallapp.com.tr/a/app/certificate/1-10-abc';
     final api = FakeApi()
       ..certificates = [
         {

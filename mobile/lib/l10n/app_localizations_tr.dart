@@ -2560,6 +2560,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get articleOpenOnSite => 'Web sitesinde oku';
 
   @override
+  String get linkBlocked =>
+      'Bu bağlantı uygulamanın dışında açılıyor, bu yüzden engellendi.';
+
+  @override
   String get notifyBreakingNews => 'Son dakika haberleri';
 
   @override

@@ -24,6 +24,7 @@ import 'screens/product_screen.dart';
 import 'screens/shop_screen.dart';
 import 'screens/store_home_screen.dart';
 import 'screens/wishlist_screen.dart';
+import '../news/news_routes.dart' show articlesTabScreen;
 
 /// The Store module: home, shop, cart and the account as tabs, and the
 /// product pages.
@@ -32,6 +33,8 @@ final storeModule = AppModule(
   screens: _screens,
   defaultTabs: (_) => _defaultTabs,
   screenLocation: (screen, config) => switch (screen) {
+    // 242 The site's blog.
+    BuiltInScreen.articles => Paths.articles,
     BuiltInScreen.courses => Paths.shop,
     // 26 A restaurant's Menu tab (the layout's search screen) opens its menu.
     BuiltInScreen.search =>
@@ -49,7 +52,6 @@ final storeModule = AppModule(
     BuiltInScreen.messages ||
     BuiltInScreen.services ||
     BuiltInScreen.appointments ||
-    BuiltInScreen.articles ||
     BuiltInScreen.bookmarks => null,
     BuiltInScreen.classes || BuiltInScreen.memberships => null,
     BuiltInScreen.events || BuiltInScreen.tickets => null,
@@ -110,6 +112,8 @@ final _defaultTabs = [
 
 List<TabScreen> _screens() => [
   TabScreen(Paths.home, (state) => const StoreHomeScreen()),
+  // 242 The site's blog: its posts, natively.
+  articlesTabScreen(),
   TabScreen(Paths.shop, (state) {
     final q = state.uri.queryParameters;
     // 26 A restaurant's Shop tab is its menu; search and filters stay the shop's.

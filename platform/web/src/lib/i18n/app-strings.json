@@ -683,6 +683,7 @@
 {"key":"articleShare","en":"Share","ar":"مشاركة","tr":"Paylaş"},
 {"key":"articleBy","en":"By {author}","ar":"بقلم {author}","tr":"Yazan: {author}","placeholders":{"author":"String"}},
 {"key":"articleOpenOnSite","en":"Read on the website","ar":"اقرأ على الموقع","tr":"Web sitesinde oku"},
+{"key":"linkBlocked","en":"This link opens outside the app, so it's blocked.","ar":"اللينك ده بيفتح برّه التطبيق، فمش هيتفتح.","tr":"Bu bağlantı uygulamanın dışında açılıyor, bu yüzden engellendi."},
 {"key":"notifyBreakingNews","en":"Breaking news","ar":"الأخبار العاجلة","tr":"Son dakika haberleri"},
 {"key":"wordingRestaurant","en":"Restaurant","ar":"المطعم","tr":"Restoran","description":"What a restaurant app calls the business that owns it (vertical_wording.dart)."},
 {"key":"menuTitle","en":"Menu","ar":"القائمة","tr":"Menü","description":"The tab and screen with a restaurant's dishes. lib/core/l10n/vertical_wording.dart uses it in restaurant apps (Config.vertical restaurant) instead of Shop."},

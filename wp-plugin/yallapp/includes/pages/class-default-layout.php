@@ -292,7 +292,8 @@ class Default_Layout {
 			}
 			$blocks[] = self::items( 'services', 'services', __( 'Services', 'yallapp' ), array(), self::screen( 'services' ) );
 		}
-		$blocks[] = self::items( 'latest-posts', 'posts', __( 'Latest posts', 'yallapp' ), array(), null );
+		// 242 The posts open in the app's own article screen, and "See all" in its articles list.
+		$blocks[] = self::items( 'latest-posts', 'posts', __( 'Latest posts', 'yallapp' ), array(), self::screen( 'articles' ) );
 		return array_values( array_filter( $blocks ) );
 	}
 

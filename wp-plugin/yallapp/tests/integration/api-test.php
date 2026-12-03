@@ -624,7 +624,8 @@ check( 'category filter', array( (string) $seed['english'] ) === block_item_ids(
 check( 'limit', 1 === count( page_block( $page, 'newest' )['items'] ?? array() ), page_block( $page, 'newest' ) );
 check( 'featured without featured courses is dropped', null === page_block( $page, 'featured' ), page_block_ids( $page ) );
 $news = page_block( $page, 'news' );
-check( 'posts open on the website', 'posts' === ( $news['items'][0]['source'] ?? '' ) && 'url' === ( $news['items'][0]['action']['type'] ?? '' ) && 0 === strpos( (string) ( $news['items'][0]['action']['url'] ?? '' ), 'http' ), $news );
+// 242 Posts open in the app's own article screen, never on the website.
+check( 'posts open in the article screen', 'posts' === ( $news['items'][0]['source'] ?? '' ) && 'item' === ( $news['items'][0]['action']['type'] ?? '' ) && 'articles' === ( $news['items'][0]['action']['item']['source'] ?? '' ) && $news['items'][0]['id'] === ( $news['items'][0]['action']['item']['id'] ?? null ) && ! isset( $news['items'][0]['action']['url'] ), $news );
 $cats = page_block( $page, 'cats' );
 check( 'categories block', 'tiles' === ( $cats['style'] ?? '' ) && 2 === count( $cats['categories'] ?? array() ) && array( 'id', 'name', 'count' ) === array_values( array_diff( array_keys( $cats['categories'][0] ), array( 'image_url' ) ) ), $cats );
 check( 'spacer and embed', 'large' === ( page_block( $page, 'gap' )['size'] ?? '' ) && 300 === ( page_block( $page, 'tour' )['height'] ?? 0 ), $page );

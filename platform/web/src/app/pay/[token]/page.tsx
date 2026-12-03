@@ -184,7 +184,7 @@ export default async function PayPage({
         {/* 135.10 The rates' source, as its terms ask where the rates are used; its site opens in a new tab. */}
         {cc ? (
           <p className="m-0 text-right" data-pay-rates-source="">
-            <RatesAttribution />
+            <RatesAttribution plain />
           </p>
         ) : null}
         {/* 91.5 A tax inside the prices. */}

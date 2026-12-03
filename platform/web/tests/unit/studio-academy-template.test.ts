@@ -69,9 +69,10 @@ describe("123 the premium academy template", () => {
     expect(layout.tab_bar).toMatchObject({ design: "float", margin: 12, radius: 22, background: "#1D2B4F", dark_background: "#EEF0F7", active: "#E6C26E", labels: "active" });
     expect(layout.tab_bar).toMatchObject({ dark_active: "#E6C26E", inactive: "#AFB6CC", dark_inactive: "#59607A" });
     expect(layout.appearance).toMatchObject({ secondary_color: "#B8893A", font: "Manrope", arabic_font: "Alexandria" });
-    // Every tab after the home opens its page around the screen, the blog the site's blog in the app.
+    // Every tab after the home opens its page around the screen; 242 the blog is the app's own articles screen (the site's posts, read natively).
     const blog = layout.tabs.find((t) => t.id === "blog")!;
-    expect(blog.target).toEqual({ type: "url", url: "https://nour.academy/blog/", open_in: "in_app", web: { hide_header: true, hide_footer: true, links_inside: true } });
+    expect(blog.target).toEqual({ type: "page", page_slug: "blog" });
+    expect(layout.pages.find((p) => p.slug === "blog")?.studio?.screen).toBe("articles");
     for (const id of ["courses", "learning", "account"]) {
       const tab = layout.tabs.find((t) => t.id === id)!;
       expect(tab.target).toEqual({ type: "page", page_slug: id });

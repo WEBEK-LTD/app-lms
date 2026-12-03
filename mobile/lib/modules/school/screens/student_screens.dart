@@ -8,7 +8,6 @@ import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
 import '../../../core/routing/paths.dart';
-import '../../../core/services/external_links.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/web/web_page_screen.dart';
@@ -22,6 +21,7 @@ import '../data/school_providers.dart';
 import '../widgets/school_widgets.dart';
 import 'checkin_screens.dart' show StudentGateDays;
 import '../../../core/widgets/studio_screen_scope.dart';
+import '../../../core/web/url_policy.dart';
 
 /// 105.4 Each part of a student's school, for them and their parents: the
 /// week's timetable, homework (handed in by the student), grades,
@@ -297,7 +297,7 @@ class FileTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => SettingsTile(
     icon: file.kind == SchoolFileKind.image ? AppIcons.gallery : AppIcons.file,
     title: file.name,
-    onTap: () => ref.read(openExternalProvider)(file.url),
+    onTap: () => openAllowedUrl(context, file.url),
   );
 }
 

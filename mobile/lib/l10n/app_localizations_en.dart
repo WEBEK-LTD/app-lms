@@ -2555,6 +2555,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get articleOpenOnSite => 'Read on the website';
 
   @override
+  String get linkBlocked =>
+      'This link opens outside the app, so it\'s blocked.';
+
+  @override
   String get notifyBreakingNews => 'Breaking news';
 
   @override

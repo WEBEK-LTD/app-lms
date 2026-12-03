@@ -9,6 +9,7 @@ import '../../../core/providers.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/routing/paths.dart';
 import '../../../core/services/external_links.dart';
+import '../../../core/web/url_policy.dart';
 import '../../../core/web/web_page_screen.dart';
 import '../../../core/auth/auth_controller.dart';
 import '../../travel/travel_paths.dart';
@@ -64,6 +65,14 @@ bool runPageAction(BuildContext context, WidgetRef ref, PageAction? action) {
       final url = action.url;
       final uri = _linkOf(url);
       if (uri == null) return false;
+      // 242 A link the owner typed in the dashboard (a tab's, a button's,
+      // a banner's): allowed as theirs, still through the one check.
+      if (!isAllowedUrl(
+        uri,
+        ref.read(urlContextProvider).copyWith(ownerSet: true),
+      )) {
+        return false;
+      }
       if (action.openIn == OpenIn.browser ||
           !(uri.scheme == 'https' || uri.scheme == 'http')) {
         openExternal(url!);
@@ -356,11 +365,24 @@ List<PageItem> openableItems(WidgetRef ref, List<PageItem> items) => [
     if (item.tapAction == null || canOpenAction(ref, item.tapAction!)) item,
 ];
 
+/// 242 The app types with the articles' list: news, and the blog of a
+/// WordPress academy, shop or booking site.
+const articleListTypes = {
+  AppType.news,
+  AppType.lms,
+  AppType.store,
+  AppType.booking,
+};
+
 /// The detail screen of a list entry, when this app type has one.
 String? itemLocation(ItemRef item, AppType appType) {
-  // 23 Articles keep their ID as it is (a feed's are long numbers).
-  if (item.source == ItemSource.articles && appType == AppType.news) {
-    return item.id.isEmpty ? null : Paths.article(item.id);
+  // 23 Articles keep their ID as it is (a feed's are long numbers). 242 In
+  // every app type: a site's posts (`articles`, or `posts` from an older
+  // plugin) open natively, never their page.
+  if (item.source == ItemSource.articles || item.source == ItemSource.posts) {
+    return RegExp(r'^[A-Za-z0-9_-]{1,64}$').hasMatch(item.id)
+        ? Paths.article(item.id)
+        : null;
   }
   if (item.source == ItemSource.events && appType == AppType.events) {
     final event = int.tryParse(item.id);
@@ -391,19 +413,18 @@ String? itemLocation(ItemRef item, AppType appType) {
 }
 
 /// The search screen for a list source, when this app type has one.
-String? searchLocation(ItemSource? source, AppType appType) => switch ((
-  source,
-  appType,
-)) {
-  (ItemSource.courses, AppType.lms) => '${Paths.courses}?focus=1',
-  (ItemSource.products, AppType.store) => '${Paths.shop}?focus=1',
-  (ItemSource.services, AppType.booking) => Paths.services,
-  (ItemSource.listings, AppType.realEstate) => '${Paths.search}?focus=1',
-  (ItemSource.articles, AppType.news) => Paths.articlesFiltered(focus: true),
-  (ItemSource.events, AppType.events) => Paths.eventsFiltered(focus: true),
-  (ItemSource.hotels, AppType.travel) => TravelPaths.hotels,
-  _ => null,
-};
+String? searchLocation(ItemSource? source, AppType appType) =>
+    switch ((source, appType)) {
+      (ItemSource.courses, AppType.lms) => '${Paths.courses}?focus=1',
+      (ItemSource.products, AppType.store) => '${Paths.shop}?focus=1',
+      (ItemSource.services, AppType.booking) => Paths.services,
+      (ItemSource.listings, AppType.realEstate) => '${Paths.search}?focus=1',
+      (ItemSource.articles, final type) when articleListTypes.contains(type) =>
+        Paths.articlesFiltered(focus: true),
+      (ItemSource.events, AppType.events) => Paths.eventsFiltered(focus: true),
+      (ItemSource.hotels, AppType.travel) => TravelPaths.hotels,
+      _ => null,
+    };
 
 /// The catalog filtered to a category, when this app type has one.
 String? categoryLocation(ItemSource? source, AppType appType, int id) =>
@@ -413,9 +434,8 @@ String? categoryLocation(ItemSource? source, AppType appType, int id) =>
       (ItemSource.services, AppType.booking) => Paths.servicesFiltered(
         category: id,
       ),
-      (ItemSource.articles, AppType.news) => Paths.articlesFiltered(
-        category: '$id',
-      ),
+      (ItemSource.articles, final type) when articleListTypes.contains(type) =>
+        Paths.articlesFiltered(category: '$id'),
       _ => null,
     };
 

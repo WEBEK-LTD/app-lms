@@ -93,7 +93,8 @@ describe("124.6 the premium academy in App setup", () => {
     // Which App setup shows as chosen there too.
     expect(chosenProjectDesign((await store.getAppById(made.id))!)).toBe("studio-academy_premium");
     expect(draft.pages.map((p) => p.slug)).toEqual(fresh.pages.map((p) => p.slug));
-    expect(draft.tabs.map((t) => t.id)).toEqual(["home", "courses", "blog", "learning", "account"]);
+    // 242 A Studio project on the hosted API has no site posts to read: no Blog tab (a WordPress academy has one, studio-academy-template.test.ts).
+    expect(draft.tabs.map((t) => t.id)).toEqual(["home", "courses", "learning", "account"]);
     expect(draft.tabs).toEqual(fresh.tabs);
     expect(draft.tab_bar).toEqual(fresh.tab_bar);
     // 128.8 The approved bar: a floating navy pill, the open tab on gold.

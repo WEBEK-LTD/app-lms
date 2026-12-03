@@ -112,7 +112,11 @@ class _BundleScreenState extends ConsumerState<BundleScreen>
       if (inApp) {
         await context.push(
           Paths.web,
-          extra: WebPageArgs(url: link.url, title: context.l10n.checkout),
+          extra: WebPageArgs(
+            url: link.url,
+            title: context.l10n.checkout,
+            checkout: true,
+          ),
         );
         if (mounted) invalidateBundle(ref);
       } else {

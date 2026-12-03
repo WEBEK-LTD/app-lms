@@ -29,8 +29,10 @@ export function startLayout(app: App, template: TemplateInfo, ready: LayoutConte
   const ctx: SectionContext = template.demo ? { ...made, demo: template.demo, ...(template.look ? { look: template.look } : {}) } : made;
   const designed = template.demo ? designLayout(app, demoDesign(template.demo), ready, now) : ready;
   // 123 A template for the whole project: its tabs (a Blog tab with the site's blog, when the site is known) and its look.
+  // 242 The Blog tab is the site's posts in the app's own articles screen: only a WordPress app has them to read.
+  const blogSite = app.backend === "wordpress" || app.backend === "setup_requested" ? site : null;
   const layout = project
-    ? { ...designed, tabs: project.tabs(designed.tabs, site), appearance: withProjectLook(designed.appearance, project.appearance) }
+    ? { ...designed, tabs: project.tabs(designed.tabs, blogSite), appearance: withProjectLook(designed.appearance, project.appearance) }
     : designed;
   const home = template.make(ctx);
   const pages = layout.pages.some((p) => p.slug === "home")

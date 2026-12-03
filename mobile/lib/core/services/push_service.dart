@@ -11,6 +11,7 @@ import '../../modules/travel/travel_paths.dart';
 import '../api/models/models.dart';
 import '../config/build_config.dart';
 import '../routing/paths.dart';
+import '../web/url_policy.dart';
 
 /// Push notifications through Firebase Cloud Messaging, or (36) Huawei Push
 /// Kit on Huawei phones without Google Play services.
@@ -265,10 +266,17 @@ String pushTargetLocation(Map<String, dynamic> data) {
 
 /// 85.2 A campaign's web address (an `https` link that isn't one of the
 /// app's own `<base>/<kind>/<id>` links): opened in the browser. Null otherwise.
-String? pushOutsideLink(Map<String, dynamic> data) {
+///
+/// 242 A notification's link is one the owner typed (Dashboard ›
+/// Notifications, or a campaign): checked by [isAllowedUrl] as owner-set, so
+/// only an https address is followed.
+String? pushOutsideLink(Map<String, dynamic> data, [UrlContext? ctx]) {
   final link = Uri.tryParse('${data['link'] ?? ''}'.trim());
   if (link == null || link.scheme != 'https' || link.host.isEmpty) return null;
   if (link.pathSegments.contains('a')) return null;
+  if (ctx != null && !isAllowedUrl(link, ctx.copyWith(ownerSet: true))) {
+    return null;
+  }
   return link.toString();
 }
 

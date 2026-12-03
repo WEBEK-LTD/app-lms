@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
 import '../../../core/providers.dart';
-import '../../../core/services/external_links.dart';
 import '../../../core/services/share_links.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/palette.dart';
@@ -18,6 +17,7 @@ import '../../../core/l10n/l10n.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/routing/paths.dart';
+import '../../../core/web/url_policy.dart';
 
 String _date(DateTime d) => shortDate(d);
 
@@ -141,8 +141,7 @@ class CertificatesScreen extends ConsumerWidget {
                       IconButton(
                         key: ValueKey('certificate-pdf-${c.courseId}'),
                         tooltip: context.l10n.certificatePdf,
-                        onPressed: () =>
-                            ref.read(openExternalProvider)(c.pdfUrl!),
+                        onPressed: () => openAllowedUrl(context, c.pdfUrl!),
                         icon: AppIcon(
                           AppIcons.download,
                           size: 20,
@@ -164,7 +163,7 @@ class CertificatesScreen extends ConsumerWidget {
                   ],
                 ),
                 chevron: false,
-                onTap: () => openExternal(c.url),
+                onTap: () => openAllowedUrl(context, c.url),
               ),
             ],
           ],

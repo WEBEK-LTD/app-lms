@@ -18,7 +18,8 @@ export const LINK_KINDS: readonly { kind: LinkKind; route: string; id: IdShape; 
   { kind: "product", route: "/product/{id}", id: "number", appTypes: ["store"] },
   { kind: "service", route: "/service/{id}", id: "number", appTypes: ["booking"] },
   { kind: "listing", route: "/listing/{id}", id: "number", appTypes: ["real_estate"] },
-  { kind: "article", route: "/article/{id}", id: "text", appTypes: ["news"] },
+  // 242 Every app reads its site's posts in its own article screen.
+  { kind: "article", route: "/article/{id}", id: "text", appTypes: ALL_TYPES },
   { kind: "event", route: "/event/{id}", id: "number", appTypes: ["events"] },
   { kind: "campaign", route: "/campaign/{id}", id: "number", appTypes: ["donations"] },
   { kind: "page", route: "/page/{id}", id: "slug", appTypes: ALL_TYPES },

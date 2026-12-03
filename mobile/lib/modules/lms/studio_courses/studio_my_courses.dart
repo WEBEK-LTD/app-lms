@@ -7,7 +7,6 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../../core/api/models/models.dart';
 import '../../../core/api/yallapp_api.dart' show MyCoursesStatus;
 import '../../../core/l10n/l10n.dart';
-import '../../../core/services/external_links.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/widgets/app_nav_bar.dart';
 import '../../../core/widgets/common.dart';
@@ -19,6 +18,7 @@ import '../my_courses/premium_my_courses.dart' show myCoursesTitle;
 import '../navigation.dart';
 import 'course_look_kit.dart';
 import '../../../core/format/text_case.dart';
+import '../../../core/web/url_policy.dart';
 
 /// 130.52 My courses in Studio's course screens' look (`Config.screens.
 /// courses.my_courses`): the tab's name large with the owner's line under
@@ -510,7 +510,7 @@ class _Finished extends StatelessWidget {
                   key: ValueKey(
                     'studio-my-course-certificate-${course.course.id}',
                   ),
-                  onTap: () => openExternal(url),
+                  onTap: () => openAllowedUrl(context, url),
                   child: Text(
                     l10n.viewCertificate,
                     style: TextStyle(

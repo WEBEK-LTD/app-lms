@@ -4210,6 +4210,12 @@ abstract class AppLocalizations {
   /// **'Read on the website'**
   String get articleOpenOnSite;
 
+  /// No description provided for @linkBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This link opens outside the app, so it\'s blocked.'**
+  String get linkBlocked;
+
   /// No description provided for @notifyBreakingNews.
   ///
   /// In en, this message translates to:
