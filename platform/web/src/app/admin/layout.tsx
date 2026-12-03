@@ -154,7 +154,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             {openAlerts > 0 ? <span aria-hidden="true" className="absolute -top-1.5 -right-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-ember px-1 text-[11px] font-bold text-white">{openAlerts}</span> : null}
           </Link>
           {/* Light or dark for the whole admin, kept for this team member on this computer (cookie and browser). */}
-          <ThemeSwitch label="Switch light or dark" icon="sun-moon" look="bare" className="flex h-11 w-11 flex-none cursor-pointer items-center justify-center rounded-xl border border-line bg-white text-midnight hover:border-midnight" />
+          <ThemeSwitch label="Dark mode" icon="sun-moon" look="bare" className="flex h-11 w-11 flex-none cursor-pointer items-center justify-center rounded-xl border border-line bg-white text-midnight hover:border-midnight" />
           <a href="/" target="_blank" rel="noopener noreferrer" className="hidden h-11 items-center gap-1.5 rounded-xl border border-line bg-white px-3 text-[14px] font-semibold text-ink no-underline hover:border-midnight hover:text-midnight sm:flex">
             <Icon name="open_in_new" size={18} />
             The website

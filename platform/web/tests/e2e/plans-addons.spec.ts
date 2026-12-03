@@ -258,7 +258,7 @@ test("a client chooses 6 months on the Plan page, pays EGP 650 on Kashier and ge
   await expect(receipt).toContainText(/Amount charged\s*EGP\s650/);
 
   await admin.goto(`/admin/clients?q=${encodeURIComponent(client.email)}`);
-  await expect(admin.getByRole("row").filter({ hasText: client.name })).toContainText("Scale");
+  await expect(admin.locator("[data-client-row]", { hasText: client.name })).toContainText("Scale");
 });
 
 test("the team defines the add-on +10 pages; the client buys it and the app's page limit rises", async () => {

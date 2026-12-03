@@ -19,8 +19,11 @@ const client = {
 let page: Page;
 let clientUrl = "";
 
+/** Its own address: sign-ups and sign-ins are limited per IP across the suite. */
+const extraHTTPHeaders = { "x-forwarded-for": "203.0.113.201" };
+
 test.beforeAll(async ({ browser }) => {
-  const signUp = await browser.newPage();
+  const signUp = await (await browser.newContext({ extraHTTPHeaders })).newPage();
   await signUp.goto("/sign-up");
   await signUp.getByLabel("Full name").fill(client.name);
   await signUp.getByLabel("Email").fill(client.email);
@@ -30,9 +33,9 @@ test.beforeAll(async ({ browser }) => {
   await signUp.getByRole("checkbox").check();
   await signUp.getByRole("button", { name: "Create account" }).click();
   await expect(signUp).toHaveURL(/\/start$/);
-  await signUp.close();
+  await signUp.context().close();
 
-  page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  page = await (await browser.newContext({ extraHTTPHeaders, viewport: { width: 1440, height: 900 } })).newPage();
   await page.goto("/sign-in");
   await page.getByLabel("Email").fill(E2E.commandCentreAdminEmail);
   await page.getByLabel("Password", { exact: true }).fill(E2E.adminPassword);
@@ -41,7 +44,7 @@ test.beforeAll(async ({ browser }) => {
 });
 
 test.afterAll(async () => {
-  await page.close();
+  await page.context().close();
 });
 
 test("the list groups clients by what to do next, with the business at a glance", async () => {
@@ -220,7 +223,7 @@ test("the team makes an app; its card opens the app panel, and the app's page ha
 test("light or dark is kept for the team member", async () => {
   await page.goto("/admin/clients");
   const html = page.locator("html");
-  const toggle = page.getByRole("button", { name: "Switch light or dark" });
+  const toggle = page.getByRole("button", { name: "Dark mode" });
   const before = await toggle.getAttribute("aria-pressed");
   await toggle.click();
   const theme = before === "true" ? "light" : "dark";
