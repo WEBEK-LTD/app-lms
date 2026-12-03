@@ -5241,7 +5241,7 @@ The team couldn't upload Yalla LMS 1.4.2 (7.9 MB) or the Yalla theme 1.4.1 (8.3 
 
 ## Phase 240: Yalla LMS is the site's LMS (plugin 0.4.55)
 
-On a site with Yalla LMS and the Yallapp plugin, the plugin used Yalla LMS's courses (through the `yallapp_lms_adapter` filter, `Plugin::lms()`), but two places read only the Detector, which doesn't know Yalla LMS: Settings › Compatibility said "LMS plugin: Not found", and the license check sent an empty `lms`, so the dashboard said the website had no course plugin. Yalla LMS 1.4.4 declares `ADAPTER_ID` (`yalla_lms`), `ADAPTER_NAME` and `ADAPTER_VERSION` on its bridge adapter.
+On a site with Yalla LMS and the Yallapp plugin, the plugin used Yalla LMS's courses (through the `yallapp_lms_adapter` filter, `Plugin::lms()`), but two places read only the Detector, which doesn't know Yalla LMS: Settings › Compatibility said "LMS plugin: Not found", and the license check sent an empty `lms`, so the dashboard said the website had no course plugin. Yalla LMS 1.4.5 (#555) declares `ADAPTER_ID` (`yalla_lms`), `ADAPTER_NAME` (Yalla LMS) and `ADAPTER_VERSION` on its bridge adapter, and since 1.4.4 offers it as soon as it starts, so the Yallapp plugin's own boot sees it.
 
 | Done | What | Tests |
 | --- | --- | --- |
@@ -5249,4 +5249,4 @@ On a site with Yalla LMS and the Yallapp plugin, the plugin used Yalla LMS's cou
 | [x] | 240.2 `Plugin::lms_status()`: Settings › Compatibility shows a filtered adapter as "LMS plugin (detected)", compatible, by its `ADAPTER_NAME` (else its class's short name) and `ADAPTER_VERSION`, without the premium add-ons row. A detected plugin still wins | `FilteredLms240Test.php` |
 | [x] | 240.3 Platform: `yalla_lms` is named "Yalla LMS" in what the website runs, and counts as a course plugin, so an Academy app fits it (`lib/app/site-match.ts`). `docs/api/platform.yaml` describes SiteInfo `lms`; the app contract's `features.lms` lists `yalla` (the adapter's `id()`) | `site-match.test.ts` |
 | [x] | 240.4 Plugin 0.4.55: `yallapp.php` (header and `YALLAPP_VERSION`) and `readme.txt` (stable tag, changelog) | `composer test` |
-| [ ] | 240.5 For the owner: release plugin 0.4.55 in Admin › App & plugin versions; on a site with Yalla LMS 1.4.4, Settings › Compatibility shows "Yalla LMS 1.0.0 · Compatible", and after the next license check the dashboard lists Yalla LMS under what the website runs | — |
+| [ ] | 240.5 For the owner: release plugin 0.4.55 in Admin › App & plugin versions; on a site with Yalla LMS 1.4.5, Settings › Compatibility shows "Yalla LMS 1.0.0 · Compatible", and after the next license check the dashboard lists Yalla LMS under what the website runs | — |
