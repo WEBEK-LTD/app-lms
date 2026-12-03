@@ -278,6 +278,13 @@ content are blocked (checkout and live classes excepted); an RSS feed must
 be on the app's site. Dashboard articles as a second source for WordPress
 apps follow in their own PR (242.9).
 
+Roadmap 241: sites whose host doesn't serve /wp-json/ (a LiteSpeed HTML
+404) work on WordPress's `?rest_route=` form: plugin 0.4.56 reports its REST
+base, Yallapp finds the form the site answers on and keeps it for its own
+calls, the build (`rest_base`) and the preview, the License page says so,
+and the app falls back to `?rest_route=` by itself. Plugin 0.4.56 not
+released yet (ROADMAP 241.7); store apps get the app's part with release 16.
+
 Roadmap 240: plugin 0.4.55 recognises Yalla LMS as the site's LMS (its
 bridge adapter's `ADAPTER_ID`, `yalla_lms`, from Yalla LMS 1.4.5): Settings ›
 Compatibility shows it as compatible, the license check sends it, and the

@@ -1,4 +1,5 @@
 import { checkConnection } from "../admin/connection";
+import { siteRestBaseFinder } from "../app/api-check";
 import { ownPaymentAccount } from "../catalog/settings";
 import type { Activation, App, AppError, IntegrationCheck, IntegrationChecks, IntegrationKey } from "../data/types";
 import type { DataStore } from "../data/store";
@@ -200,7 +201,8 @@ export async function testIntegration(key: IntegrationKey, app: App, deps: TestD
     case "website": {
       const shape = website(app, null);
       if (!shape.testable && app.backend !== "wordpress") return null;
-      const status = await checkConnection(deps.store, app, deps.encryptionKey);
+      // 241 A WordPress site: the REST base form it answers on is found again and kept.
+      const status = await checkConnection(deps.store, app, deps.encryptionKey, { findRestBase: siteRestBaseFinder, now: deps.now });
       return result(status.ok, status.ok ? "website_answers" : "website_fails", app.connector?.kind === "shopify" ? app.connector.shopDomain : (app.apiBaseUrl ?? app.siteUrl ?? shape.subject), status.ok ? [] : [status.message, ...status.problems]);
     }
     case "payments": {

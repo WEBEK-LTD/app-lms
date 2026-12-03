@@ -10,6 +10,7 @@ import { FLIGHT_SOURCES, HOTEL_SOURCES } from "@/lib/travel/sources";
 import { refreshSitesSoon } from "@/lib/license/refresh-soon";
 import { revealLicenseKey } from "@/lib/admin/clients";
 import { checkConnection, type ConnectionStatus } from "@/lib/admin/connection";
+import { findRestBase } from "@/lib/app/api-check";
 import type { AdminPermission } from "@/lib/admin/permissions";
 import { activationEmail, appLabel, usesPlugin } from "@/lib/app/label";
 import { queueBuild } from "@/lib/app/setup";
@@ -260,13 +261,13 @@ export interface ConnectionCheckState {
   status: ConnectionStatus | null;
 }
 
-/** Asks the app's website or platform whether it answers now. Changes nothing. */
+/** Asks the app's website or platform whether it answers now. Changes nothing but, 241, the REST base form a WordPress site answers on. */
 export async function checkConnectionAction(_: ConnectionCheckState, formData: FormData): Promise<ConnectionCheckState> {
   const { store, client, app } = await clientFrom(formData, "view");
   if (!app) return { status: { ok: false, message: "This client has no app yet.", problems: [] } };
   const limited = await hitRateLimit(store, RATE_LIMITS.apiCheck, client.id);
   if (!limited.allowed) return { status: { ok: false, message: "Too many checks. Try again in a few minutes.", problems: [] } };
-  return { status: await checkConnection(store, app, encryptionKey()) };
+  return { status: await checkConnection(store, app, encryptionKey(), { findRestBase: (site) => findRestBase(site) }) };
 }
 
 // 51 Storage packs the team adds by hand (paid on WhatsApp) or removes.

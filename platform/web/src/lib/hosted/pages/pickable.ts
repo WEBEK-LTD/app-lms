@@ -35,6 +35,7 @@ import { facultyOf, type FacultyMember } from "../../teachers/faculty";
 import { isPublished, isTeachersApp } from "../../teachers/service";
 import { isReviewTeacher } from "../../teachers/review";
 import { courseSetup } from "../../courses/setup";
+import { siteRestBase } from "../../app/rest-base";
 
 /** An entry as the app's list card shows it: its picture, its line under the title, its price and its badge (`Item`). */
 export interface PickableEntry {
@@ -191,9 +192,10 @@ async function items(connector: Connector, path: string[], now: Date): Promise<R
 }
 
 /** Where a WordPress site (the Yallapp plugin) or a client's own API answers; null for other apps. */
-export function ownApiBase(app: Pick<App, "backend" | "siteUrl" | "apiBaseUrl">): string | null {
+export function ownApiBase(app: Pick<App, "backend" | "siteUrl" | "apiBaseUrl"> & Partial<Pick<App, "hostedSettings">>): string | null {
   if (app.backend === "custom_api") return app.apiBaseUrl ?? null;
-  if (app.backend === "wordpress" && app.siteUrl) return `${app.siteUrl.replace(/\/+$/, "")}/wp-json/yallapp/v1`;
+  // 241 In the form the site answers on.
+  if (app.backend === "wordpress" && app.siteUrl) return siteRestBase({ siteUrl: app.siteUrl, hostedSettings: app.hostedSettings ?? null });
   return null;
 }
 

@@ -7,6 +7,7 @@ import { screenTextForms } from "../demo/screen-text-forms";
 import { appSwitches, type AppSwitches } from "../app/switches";
 import { licenseStoreBilling } from "../store-billing/config";
 import { httpsSiteAddress, moveToWordpress } from "../app/wordpress-ready";
+import { isRestRouteBase, parseRestBase } from "../app/rest-base";
 import type { DataStore } from "../data/store";
 import type { Mailer } from "../notices";
 import { DEFAULT_HOSTED_SETTINGS, type App, type AppType, type AppVertical, type Client, type License, type LicenseState, type PluginProduct, type PluginRelease, type SignInMethod, type SiteBrandReport, type StoreProduct } from "../data/types";
@@ -131,6 +132,8 @@ export interface SiteInfo {
   sales?: SiteSalesDay[] | null;
   /** 237 The plugin asking: the Yallapp plugin (none), Yalla LMS, or 238 the Yalla theme. */
   product?: YallaProduct;
+  /** 241 The plugin's REST base (`rest_url( 'yallapp/v1' )`); null: the plugin didn't say (before 0.4.56). */
+  restBase?: string | null;
 }
 
 /** 237 Yalla LMS (lms-plugin) asks the license API with this product and a `YLMS-` code. */
@@ -283,7 +286,7 @@ export function parseSiteInfo(body: unknown): { ok: true; value: SiteInfo } | { 
   if (bookings === undefined) return { ok: false, result: bad("bookings must be a string.") };
   return {
     ok: true,
-    value: { ...(product ? { product } : {}), licenseKey, siteUrlRaw: siteUrlRaw.trim(), siteUrl, pluginVersion: pluginVersion.trim(), wpVersion, lms, store, bookings, linkPaths: parseLinkPaths(input.link_paths), brand: parseSiteBrand(input.brand), adapters: parseSiteAdapters(input.adapters), sales: parseSiteSales(input.sales) },
+    value: { ...(product ? { product } : {}), licenseKey, siteUrlRaw: siteUrlRaw.trim(), siteUrl, pluginVersion: pluginVersion.trim(), wpVersion, lms, store, bookings, linkPaths: parseLinkPaths(input.link_paths), brand: parseSiteBrand(input.brand), adapters: parseSiteAdapters(input.adapters), sales: parseSiteSales(input.sales), restBase: typeof input.rest_base === "string" && input.rest_base.length <= 2048 ? input.rest_base.trim() : null },
   };
 }
 
@@ -405,7 +408,12 @@ async function findLicense(store: DataStore, key: string): Promise<{ license: Li
 export interface ActivationOptions {
   mail?: Mailer;
   baseUrl?: string;
+  /** 241 Finds which REST base the site answers on (lib/app/api-check.ts findRestBase); without it, the reported one is kept. */
+  findRestBase?: RestBaseFinder;
 }
+
+/** 241 The REST base a site answers on, or null when it answers on neither form. */
+export type RestBaseFinder = (site: string) => Promise<string | null>;
 
 export async function activateLicense(store: DataStore, site: SiteInfo, now: Date, options: ActivationOptions = {}): Promise<ApiResult<LicenseStatusBody>> {
   const found = await findLicense(store, site.licenseKey);
@@ -444,7 +452,7 @@ export async function activateLicense(store: DataStore, site: SiteInfo, now: Dat
   }
   // 19 The app waited for its WordPress site: this is it.
   const app = license.appId ? await store.getAppById(license.appId) : null;
-  if (app) await saveSiteReport(store, app, site, now);
+  if (app) await saveSiteReport(store, app, site, now, options.findRestBase);
   const siteUrl = httpsSiteAddress(site.siteUrlRaw);
   if (app?.backend === "setup_requested" && siteUrl) {
     try {
@@ -457,7 +465,7 @@ export async function activateLicense(store: DataStore, site: SiteInfo, now: Dat
   return { status: 200, body: statusBody(facts, plans, "active", license, now, null) };
 }
 
-export async function checkLicense(store: DataStore, site: SiteInfo, now: Date): Promise<ApiResult<LicenseStatusBody>> {
+export async function checkLicense(store: DataStore, site: SiteInfo, now: Date, findRestBase?: RestBaseFinder): Promise<ApiResult<LicenseStatusBody>> {
   const found = await findLicense(store, site.licenseKey);
   if (!found) return notFound;
   const { license, client } = found;
@@ -490,7 +498,7 @@ export async function checkLicense(store: DataStore, site: SiteInfo, now: Date):
     lastCheckedAt: now,
   });
   const app = license.appId ? await store.getAppById(license.appId) : null;
-  if (app) await saveSiteReport(store, app, site, now);
+  if (app) await saveSiteReport(store, app, site, now, findRestBase);
   // 86.4 The shop's totals, for Analytics and the weekly summary.
   if (app && site.sales?.length) await saveSiteSales(store, app, site.sales, now);
   return { status: 200, body: statusBody(facts, plans, "active", license, now, null) };
@@ -504,7 +512,13 @@ export async function checkLicense(store: DataStore, site: SiteInfo, now: Date):
  * 48, 81.2 Keeps what the site reported for the app (its paths for the next build, its look
  * for a draft), only when it changed: a license check every 12 hours writes nothing.
  */
-export async function saveSiteReport(store: DataStore, app: App, site: Pick<SiteInfo, "linkPaths" | "brand" | "adapters">, now: Date): Promise<boolean> {
+export async function saveSiteReport(
+  store: DataStore,
+  app: App,
+  site: Pick<SiteInfo, "linkPaths" | "brand" | "adapters" | "restBase">,
+  now: Date,
+  findRestBase?: RestBaseFinder,
+): Promise<boolean> {
   if (app.backend !== "wordpress" && app.backend !== "setup_requested") return false;
   const settings = app.hostedSettings;
   const paths = site.linkPaths ?? null;
@@ -513,7 +527,8 @@ export async function saveSiteReport(store: DataStore, app: App, site: Pick<Site
   const pathsChanged = paths !== null && app.backend === "wordpress" && JSON.stringify(settings?.sitePaths ?? null) !== JSON.stringify(paths);
   const brandChanged = brand !== null && JSON.stringify(settings?.siteBrand ?? null) !== JSON.stringify(brand);
   const adaptersChanged = adapters !== null && JSON.stringify(settings?.siteAdapters ?? null) !== JSON.stringify(adapters);
-  if (!pathsChanged && !brandChanged && !adaptersChanged) return false;
+  const rest = await restBaseReport(app, site.restBase ?? null, findRestBase);
+  if (!pathsChanged && !brandChanged && !adaptersChanged && !rest) return false;
   await store.updateApp(
     app.id,
     {
@@ -523,11 +538,39 @@ export async function saveSiteReport(store: DataStore, app: App, site: Pick<Site
         ...(pathsChanged ? { sitePaths: paths } : {}),
         ...(brandChanged ? { siteBrand: brand } : {}),
         ...(adaptersChanged ? { siteAdapters: adapters } : {}),
+        ...(rest ?? {}),
       },
     },
     now,
   );
   return true;
+}
+
+/**
+ * 241 The REST base to keep for the app's site, when the plugin reports a new one (or,
+ * the first time, none): a `?rest_route=` base as it is (plain permalinks); otherwise
+ * the form the site answers on, found once per report (a host that doesn't serve
+ * /wp-json/ answers on `?rest_route=`). Null when nothing changes.
+ */
+async function restBaseReport(
+  app: App,
+  reported: string | null,
+  findRestBase: RestBaseFinder | undefined,
+): Promise<{ siteRestBase: string | null; siteRestReported: string } | null> {
+  const site = app.siteUrl ? httpsSiteAddress(app.siteUrl) : null;
+  if (!site || !findRestBase) return null;
+  const sent = reported ?? "";
+  if (app.hostedSettings?.siteRestReported === sent) return null;
+  const parsed = parseRestBase(reported, site);
+  if (parsed && isRestRouteBase(parsed)) return { siteRestBase: parsed, siteRestReported: sent };
+  let found: string | null = null;
+  try {
+    found = parseRestBase(await findRestBase(site), site);
+  } catch {
+    found = null;
+  }
+  // The site answered on neither form (down for a moment): asked again at its next check.
+  return found ? { siteRestBase: found, siteRestReported: sent } : null;
 }
 
 export async function saveSitePaths(store: DataStore, app: App, paths: string[] | null, now: Date): Promise<boolean> {

@@ -508,6 +508,14 @@ export interface HostedSettings {
   /** 83.4 The versions of the plugin's adapters the site uses (`SiteInfo.adapters`): lms, bookings, store. */
   siteAdapters?: Partial<Record<"lms" | "bookings" | "store", string>> | null;
   /**
+   * 241 WordPress apps: the plugin's REST base that answers (`/wp-json/yallapp/v1`, or
+   * `?rest_route=/yallapp/v1` on a host that doesn't serve /wp-json/), found by Yallapp's
+   * check (lib/app/rest-base.ts). Missing: /wp-json/.
+   */
+  siteRestBase?: string | null;
+  /** 241 The base the plugin last reported (`SiteInfo.rest_base`): a new one is checked again. */
+  siteRestReported?: string | null;
+  /**
    * 53 Screenshots and screen recording in the app, as the owner chose on the
    * Screen protection page: `off`, `content` (course content only, academies)
    * or `app` (every screen). Missing until they choose: off, or the plugin's
