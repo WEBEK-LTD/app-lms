@@ -5306,3 +5306,22 @@ The Studio audit (243, 3 December 2026) found problems the owner asked to fix, t
 | [x] | 247.6 #36: a shop type's own elements (Build your PC, trade-in, specs, compare, shop by spec, size chart, size finder, delivery days) only in its own shops and the general store, never in a restaurant, a flower shop or another type's shop (`shopElementsOf`, `ElementInfo.shops`) | `studio-audit-247.test.ts` |
 | [x] | 247.7 #47: a shop type's project (and the flower shop's) starts its whole designs with its own demo's looks, under its own name ("Whole designs for your project (Furniture)"), not the general store's only (`shopDemoOf`) | `studio-audit-247.test.ts` |
 | [ ] | 247.8 #38, #39: the Clinic and Gym & fitness designs' photos (a hotel suite, fruit, Santorini). No licensed photo of a clinic or a gym is in the repository: waiting for the owner's photos | — |
+
+## Phase 248: the Studio audit's mediums
+
+The Studio audit's (243) mediums, each with the smallest change that fixes it. #16 (the designs' words) waits for the designs' rewrite (wip-studio-fix-designs), which owns `lib/studio/designs.ts`, `premium-designs.ts` and `words/design-voices.ts`.
+
+| Done | What | Tests |
+| --- | --- | --- |
+| [x] | 248.1 #5: a notice ("Published. The app shows it the next time it opens.") shows under the editor's top bar, over the board, at every width, never in the bar's line: Publish stays where it was after the click; the save state keeps its place in the bar (`role="status"` holds both) | — |
+| [x] | 248.2 #8: the left panel's four tabs on one line in English, Arabic and Turkish: "Sections" on the tab ("Ready sections" is still its name read out and on hover), 13px words sized to fit | `studio-audit-248.test.ts` |
+| [x] | 248.3 #9: the page's layers keep room under their last row for the folded "Your first steps" pill, so every layer scrolls above it | — |
+| [x] | 248.4 #10: open, "Your first steps" is as wide as the elements' panel (never over the canvas), a little tighter, and as tall as the panel below its tabs and search; on a 900px window three steps show whole and the fourth is a scroll away | — |
+| [x] | 248.5 #11: the page's layers are docked under the elements, sections or templates, at most 36% of the panel with their own scroll, so the list above keeps most of the panel at 1280×720 | — |
+| [x] | 248.6 #15: the chosen design's line says its pages and its font, named ("4 pages · Font: Cairo"), with no header type's number and no dash for what it lacks | `studio-audit-248.test.ts` |
+| [x] | 248.7 #19: the Whole designs window fits 1280×720: its title on one line (its two actions as their icons below 1536px, their words read out and on hover), as tall as the window allows, the phones a little smaller on a short window so two rows show whole | — |
+| [x] | 248.8 #22: "Fit to the window" in the zoom menu beside 50, 75, 100 and 125, and the editor starts there: the whole phone shows (74% at 1280×720, 97% at 1440×900), 100% when it fits (`lib/studio/zoom.ts`) | `studio-audit-248.test.ts` |
+| [x] | 248.9 #23: a new Text is "Your text here" in the project's language with Studio's other languages as translations (they go once the owner writes their own words), in the colour of the texts where it lands, white over a photo or a dark colour (`lib/studio/new-text.ts`) | `studio-audit-248.test.ts` |
+| [x] | 248.10 #24: a page with nothing on it says so on the canvas, with how to fill it ("Drag an element or a ready section here from the side panel, or click one to add it."); drops go through it | `studio-audit-248.test.ts` |
+| [x] | 248.11 #25: the inspector's field names are whole, on two lines when they need them ("Top and bottom", "Lowest height", "فوق وتحت") | — |
+| [x] | 248.12 #30: a layer's name in Latin letters is cut at its own end in Arabic (`dir="auto"`) | `studio-audit-248.test.ts` |

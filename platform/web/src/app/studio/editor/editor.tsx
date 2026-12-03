@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type DragEvent, type MouseEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type DragEvent, type MouseEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { deleteStudioDesignAction, deleteStudioTemplateAction, loadStudioDesignAction, saveStudioDesignAction, saveStudioTemplateAction, uploadDesignPictureAction } from "@/app/actions/studio";
 import { publishLayoutAction, restoreLayoutVersionAction, saveLayoutDraftAction, uploadOwnFontAction, type LayoutSaveResult } from "@/app/actions/pages";
@@ -61,6 +61,8 @@ import { applyDemoScreensAction, applyDesignLookAction } from "@/app/actions/stu
 import { saveSystemLookAction } from "@/app/actions/studio-screens";
 import { sourcesIn } from "@/lib/samples/lists";
 import { appShows, type SaveStatus } from "./publish-state";
+import { fitZoom, ZOOM_STEPS, zoomOf, type ZoomChoice } from "@/lib/studio/zoom";
+import { textColourFor, wordTranslations } from "@/lib/studio/new-text";
 import type { ShopTypeId } from "@/lib/studio/shop-types";
 import type { StudioDemoId } from "@/lib/demo/constants";
 
@@ -80,7 +82,6 @@ const DEVICES: Record<Device, { width: number; height: number; radius: number; i
   phone: { width: 360, height: 760, radius: 44, icon: "smartphone", iconSize: 20 },
   tablet: { width: 620, height: 860, radius: 32, icon: "tablet", iconSize: 20 },
 };
-const ZOOMS = [50, 75, 100, 125] as const;
 const AUTOSAVE_MS = 1200;
 /** Editor audit 3.1: a failed save is sent again after 4 s, then 8, 16, 32, and at most every minute. */
 const RETRY_MS = 4000;
@@ -172,7 +173,9 @@ export function StudioEditor(props: StudioEditorProps) {
   const [dark, setDark] = useState(false);
   // 180.11 Signed out first: what a new customer sees.
   const [signedIn, setSignedIn] = useState(false);
-  const [zoom, setZoom] = useState<number>(100);
+  // 248 The phone fitted to the board's space at first (lib/studio/zoom.ts), 50 to 125 percent when chosen.
+  const [zoomChoice, setZoomChoice] = useState<ZoomChoice>("fit");
+  const [fit, setFit] = useState(100);
   const [zoomOpen, setZoomOpen] = useState(false);
   const [leftTab, setLeftTab] = useState<LeftTab>("elements");
   const [inspectorTab, setInspectorTab] = useState<InspectorTab>("design");
@@ -223,6 +226,25 @@ export function StudioEditor(props: StudioEditorProps) {
   const edits = useRef(0);
   const lastChange = useRef<{ at: number; key: string }>({ at: 0, key: "" });
   const board = useRef<HTMLDivElement>(null);
+  // 248 The zoom that fits the phone in the board, under its tools, kept as the window or the phone's size changes.
+  useLayoutEffect(() => {
+    const el = board.current;
+    if (!el) return;
+    const measure = () => {
+      const style = getComputedStyle(el);
+      const tools = el.querySelector<HTMLElement>("[data-studio-canvas-tools]");
+      const toolsHeight = tools ? tools.offsetHeight + parseFloat(getComputedStyle(tools).marginBottom || "0") : 0;
+      const space = {
+        width: el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight),
+        height: el.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) - toolsHeight,
+      };
+      setFit(fitZoom(DEVICES[device], space));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [device]);
   // 108.2 The draft as it is now, for work that waits (an import saving its pictures).
   const latest = useRef(history.present);
   useEffect(() => {
@@ -556,11 +578,17 @@ export function StudioEditor(props: StudioEditorProps) {
 
   function add(payload: DragPayload, at?: { parentId: string; index?: number }) {
     if (!studio) return;
-    const node = nodeFor(payload);
-    if (!node) return;
+    const made = nodeFor(payload);
+    if (!made) return;
+    const where = at ?? placeForNew(studio);
+    // 248 A new Text: its words in the project's language (the others as translations) and the colour of the texts where it lands.
+    const translations = wordTranslations("newText", def, layout.languages.available, app.name);
+    const node: StudioNode =
+      payload.kind === "new" && made.type === "text" && !payload.preset
+        ? { ...made, text: appWord(def, "newText", app.name), ...(translations ? { translations } : {}), ...(made.color ? {} : textColourFor(studio.body, where.parentId)) }
+        : made;
     // A project's own picture is made public as the media picker does, so the app can show it.
     if (payload.kind === "picture" && payload.share) void shareMediaAction({ id: payload.share }).catch(() => undefined);
-    const where = at ?? placeForNew(studio);
     changePage((p) => insertNode(p, where.parentId, node, where.index));
     setSelectedId(node.id);
     setInspectorTab("design");
@@ -1286,6 +1314,7 @@ export function StudioEditor(props: StudioEditorProps) {
   })();
 
   const frame = DEVICES[device];
+  const zoom = zoomOf(zoomChoice, fit);
   // 132.73 Every step kept: those undone, the one on screen, those that can be done again.
   const timeline = [...history.past, history.present, ...history.future];
   const languages = layout.languages.available;
@@ -1442,13 +1471,20 @@ export function StudioEditor(props: StudioEditorProps) {
         <TextStylesPanel styles={textStyles} use={textStyleCount} fontLabels={fontLabels} onChange={(style, font) => change((l) => applyTextStyle(l, style, font), `text_style:${style}`)} />
         <PublishHistory entries={publishes} busy={restoring} onRestore={(entry) => void restorePublish(entry)} />
         {/* 174.1 A long problem stays on one line (the whole of it on hover), so Publish never moves to a second row. */}
-        <div role="status" aria-live="polite" title={notice ?? savedText} className="flex min-w-0 max-w-[320px] shrink items-center gap-1.5 whitespace-nowrap text-[13px]" style={{ color: status === "invalid" ? "#FFB49A" : C.barMuted }}>
+        <div role="status" aria-live="polite" title={notice ?? savedText} className="relative flex min-w-0 max-w-[320px] shrink items-center gap-1.5 whitespace-nowrap text-[13px]" style={{ color: status === "invalid" ? "#FFB49A" : C.barMuted }}>
           <Glyph name={status === "saved" ? "cloud_done" : status === "saving" ? "cloud_sync" : status === "invalid" ? "error" : "cloud_upload"} size={16} />
           {/* 247 Below 1366px the save state is its icon alone (its words in the title and read out), whatever the state, so the bar
               never changes its width as it saves and Publish stays on the first line; a problem keeps its words. */}
-          <span className={`min-w-0 truncate${!notice && status !== "invalid" ? " max-[1365px]:sr-only" : ""}`} suppressHydrationWarning>
-            {notice ?? savedText}
+          <span className={`min-w-0 truncate${status !== "invalid" ? " max-[1365px]:sr-only" : ""}`} suppressHydrationWarning>
+            {savedText}
           </span>
+          {/* 248 A notice ("Published. The app shows it…") under the bar, over the board, at every width: never in the bar's
+              line, so nothing in the bar moves under the pointer after a click. */}
+          {notice ? (
+            <span className="pointer-events-none absolute end-0 top-full z-30 mt-2.5 w-max max-w-[min(360px,calc(100vw-32px))] rounded-[10px] px-3 py-2 text-[13px] leading-snug whitespace-normal shadow-[0_10px_24px_rgba(14,13,36,0.25)]" style={{ background: C.bar, color: C.barText }} data-studio-notice="" suppressHydrationWarning>
+              {notice}
+            </span>
+          ) : null}
         </div>
         {status === "unsaved" && problem ? (
           <button type="button" onClick={() => void save(layout)} className="flex h-[30px] items-center gap-1 rounded-lg px-2.5 text-[13px] font-semibold" style={{ border: `1px solid ${C.barLine}`, background: "transparent", color: C.barText }}>
@@ -1623,7 +1659,7 @@ export function StudioEditor(props: StudioEditorProps) {
           }}
           onDrop={dropHere}
         >
-          <div className="mb-3.5 flex flex-wrap items-center justify-center gap-2 text-[13px]">
+          <div className="mb-3.5 flex flex-wrap items-center justify-center gap-2 text-[13px]" data-studio-canvas-tools="">
             <Chip icon="pan_tool">{t("studio.dragHint")}</Chip>
             <div className="relative">
               <Chip icon="zoom_in" onClick={(e) => {
@@ -1634,22 +1670,29 @@ export function StudioEditor(props: StudioEditorProps) {
               </Chip>
               {zoomOpen ? (
                 <div role="menu" className="absolute top-full z-20 mt-1 flex flex-col rounded-xl bg-white p-1 shadow-[0_10px_24px_rgba(14,13,36,0.18)]" style={{ insetInlineStart: 0, border: `1px solid ${C.line}` }}>
-                  {ZOOMS.map((z) => (
+                  {(["fit", ...ZOOM_STEPS] as const).map((z) => (
                     <button
                       key={z}
                       type="button"
                       role="menuitemradio"
-                      aria-checked={zoom === z}
-                      dir="ltr"
+                      aria-checked={zoomChoice === z}
+                      dir={z === "fit" ? undefined : "ltr"}
                       onClick={(e) => {
                         e.stopPropagation();
-                        setZoom(z);
+                        setZoomChoice(z);
                         setZoomOpen(false);
                       }}
-                      className="rounded-lg border-0 px-4 py-1.5 text-[13px]"
-                      style={{ background: zoom === z ? C.ivory : "transparent", fontWeight: zoom === z ? 700 : 400 }}
+                      className="rounded-lg border-0 px-4 py-1.5 text-start text-[13px] whitespace-nowrap"
+                      style={{ background: zoomChoice === z ? C.ivory : "transparent", fontWeight: zoomChoice === z ? 700 : 400 }}
+                      data-studio-zoom={z}
                     >
-                      {z}%
+                      {z === "fit" ? (
+                        <>
+                          {t("studio.zoomFit")} · <span dir="ltr">{fit}%</span>
+                        </>
+                      ) : (
+                        `${z}%`
+                      )}
                     </button>
                   ))}
                 </div>
@@ -1685,6 +1728,16 @@ export function StudioEditor(props: StudioEditorProps) {
                   <StudioView page={studio} lang={editLang} defaultLang={def} dark={dark} signedIn={signedIn} look={look} pickable={props.pickable} market={props.market} editing={editing} words={words} learningWords={learningWords} liveWords={liveWords} schoolWords={{ ...schoolWords, date: greeting.date }} greeting={greeting} tablet={device === "tablet"} screenPart={screenPart} premiumWords={premiumWords} commerceWords={commerceWords} quickAdd={quickAdd} />
                 ) : page ? (
                   <StartPage title={pageTitle(page)} regular={page.blocks.length > 0} onPick={applyTemplate} templates={kindTemplates} dark={dark} />
+                ) : null}
+                {/* 248 A page with nothing on it yet says how to fill it; drops go through it to the page. */}
+                {studio && !studio.body.children?.length ? (
+                  <div className="pointer-events-none absolute inset-x-6 top-[38%] flex flex-col items-center gap-2 rounded-2xl px-5 py-5 text-center" style={{ border: `1.5px dashed ${dark ? "#4A4766" : "#C9C2B2"}`, background: dark ? "rgba(30,28,46,0.92)" : "rgba(255,255,255,0.88)", color: dark ? "#ECE8F4" : C.ink, fontFamily: "var(--font-studio), 'Cairo', system-ui, sans-serif" }} dir={dashLang === "ar" ? "rtl" : "ltr"} data-studio-empty-page="">
+                    <Glyph name="pan_tool" size={26} />
+                    <b className="text-[15px]">{t("studio.emptyPageTitle")}</b>
+                    <span className="text-[13px] leading-snug" style={{ color: dark ? "#B8B3C8" : C.muted }}>
+                      {t("studio.emptyPageHint")}
+                    </span>
+                  </div>
                 ) : null}
               </div>
               {/* 174.2 The selection's corners and size, over the screen and its frame so nothing inside clips them. */}

@@ -280,6 +280,16 @@ visible on Studio's dark bars, the designs' previews draw in Arabic, a shop
 type's own elements stay in its own shops, and a shop type's project gets
 its own demo's designs. The Clinic and Gym photos wait for licensed photos.
 
+Roadmap 248 (the Studio audit's mediums): the editor's notices show under
+its top bar, so Publish never moves after a click; the phone fits the
+window from the start ("Fit to the window" in the zoom, 50 to 125 kept);
+the left panel's tabs on one line, its layers docked under the list with
+room for the first-steps pill, and the first steps as wide as the panel; a
+new Text in the project's languages and readable where it lands; an empty
+page says how to fill it; the designs' line names its font; the designs
+window fits 1280×720; field names are never cut, nor Latin layer names in
+Arabic. #16 waits for the designs' rewrite.
+
 Roadmap 242 (the owner's rule): an app opens its own site only. A
 WordPress app's blog is its site's posts in the app's own article screen,
 on every app type; links to other sites in articles, lessons, web pages and

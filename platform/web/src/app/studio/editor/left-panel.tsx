@@ -94,9 +94,10 @@ export function LeftPanel(props: {
   const [query, setQuery] = useState("");
   const [folded, setFolded] = useState<Set<string>>(new Set());
   const q = query.trim().toLowerCase();
-  const tabs: { id: LeftTab; label: string }[] = [
+  // 248 Each tab's word short enough for the four to stay on one line; "Ready sections" is still its name read out.
+  const tabs: { id: LeftTab; label: string; name?: string }[] = [
     { id: "elements", label: t("studio.elements") },
-    { id: "sections", label: t("studio.sections") },
+    { id: "sections", label: t("studio.sectionsTab"), name: t("studio.sections") },
     { id: "templates", label: t("studio.templates") },
     { id: "pictures", label: t("studio.pictures") },
   ];
@@ -134,8 +135,10 @@ export function LeftPanel(props: {
             role="tab"
             type="button"
             aria-selected={props.tab === tab.id}
+            aria-label={tab.name}
+            title={tab.name}
             onClick={() => props.onTab(tab.id)}
-            className="h-[38px] flex-1 border-0 bg-transparent text-sm"
+            className="h-[38px] min-w-0 flex-auto border-0 bg-transparent px-1 text-[13px] whitespace-nowrap"
             style={{ borderBottom: `2px solid ${props.tab === tab.id ? "var(--sf-ink)" : "transparent"}`, fontWeight: props.tab === tab.id ? 700 : 400, color: props.tab === tab.id ? "var(--sf-ink)" : "var(--sf-muted)" }}
           >
             {tab.label}
@@ -150,7 +153,7 @@ export function LeftPanel(props: {
         </label>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="min-h-0 flex-1 overflow-y-auto" data-studio-left-list="">
         {props.tab === "elements"
           ? groups.map((group) => {
               const items = ELEMENTS.filter((e) => offered(e, props) && e.group === group.id && matches(elementLabel(t, e.type, props.source, e.preset), e.keywords));
@@ -289,7 +292,11 @@ export function LeftPanel(props: {
           </div>
         ) : null}
 
-        {/* The page's layers. */}
+      </div>
+
+      {/* The page's layers. 248 Docked under the list, at most about a third of the panel (with its own scroll), so the
+          elements, sections or templates above keep most of it on a 720-pixel window. */}
+      <div className="flex max-h-[36%] min-h-[96px] flex-none flex-col" data-studio-layers-dock="">
         <div className="flex justify-between px-3 pt-3 pb-1.5 text-xs font-bold" style={{ borderTop: "1px solid var(--sf-line)", color: "var(--sf-muted)" }}>
           <span id="studio-layers">{t("studio.layers")}</span>
           <button
@@ -316,7 +323,7 @@ export function LeftPanel(props: {
           </button>
         </div>
         {props.page ? (
-          <ul role="tree" aria-labelledby="studio-layers" className="m-0 flex list-none flex-col gap-0.5 px-2 pb-4 text-[13px]">
+          <ul role="tree" aria-labelledby="studio-layers" className="m-0 flex min-h-0 list-none flex-col gap-0.5 overflow-y-auto px-2 pb-4 text-[13px]" data-studio-layers-list="">
             {props.page.header ? <HeaderLayer header={props.page.header} selected={props.selectedId === "header"} folded={folded.has("header")} onFold={() => toggle("header")} onSelect={() => props.onSelect("header")} /> : null}
             {(props.page.body.children ?? []).map((child) => (
               <Layer key={child.id} node={child} depth={0} {...props} folded={folded} onFold={toggle} />
@@ -416,7 +423,8 @@ function Layer(props: {
         ) : null}
         <button type="button" onClick={() => props.onSelect(node.id)} className="flex min-w-0 flex-1 items-center gap-1.5 border-0 bg-transparent p-0 text-start" style={{ color: "inherit", fontWeight: "inherit" }}>
           <Glyph name={element?.icon ?? "crop_square"} size={16} />
-          <span className="truncate" style={node.hidden ? { opacity: 0.55 } : undefined}>
+          {/* 248 dir="auto": a name in Latin letters is cut at its end in Arabic too. */}
+          <span dir="auto" className="truncate" style={node.hidden ? { opacity: 0.55 } : undefined}>
             {label}
           </span>
         </button>
