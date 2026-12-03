@@ -138,7 +138,7 @@ export async function alertNoMac(store: DataStore, build: Build, now: Date, mail
         `${adminFailureDetail(build)} ` +
         (androidReady ? "The Android app of this build is ready. " : "") +
         (build.logUrl ? `Run: ${build.logUrl}` : "The run's link wasn't reported."),
-      link: `/admin/clients/${build.clientId}#app-${build.appId}`,
+      link: `/admin/clients/${build.clientId}/apps/${build.appId}`,
     },
     now,
     mail,

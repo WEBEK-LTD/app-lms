@@ -1163,6 +1163,13 @@
       "when": 1796188614904,
       "tag": "0182_yalla_products",
       "breakpoints": true
+    },
+    {
+      "idx": 167,
+      "version": "5",
+      "when": 1796325405582,
+      "tag": "0183_client_team_note",
+      "breakpoints": true
     }
   ]
 }

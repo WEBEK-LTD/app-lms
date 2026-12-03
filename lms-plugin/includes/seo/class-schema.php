@@ -567,7 +567,7 @@ final class Schema {
 		$node = array(
 			'@type' => 'Person',
 			'@id'   => home_url( '/' ) . '#person-' . (int) $u->ID,
-			'name'  => $u->display_name,
+			'name'  => \YallaLMS\I18n\Content::person_name( $u ),
 			'url'   => $url,
 		);
 		if ( $full && class_exists( '\YallaLMS\Courses\Profiles' ) ) {
@@ -695,7 +695,7 @@ final class Schema {
 		$user = Head::profile_user();
 		if ( $user ) {
 			$items[] = array(
-				'name' => $user->display_name,
+				'name' => \YallaLMS\I18n\Content::person_name( $user ),
 				'url'  => '',
 			);
 		} elseif ( is_post_type_archive() ) {

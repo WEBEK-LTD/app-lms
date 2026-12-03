@@ -278,6 +278,8 @@ test("83.3 the team switches the side menu off for this app; the app reads it at
   await admin.waitForURL((url) => url.pathname.startsWith("/admin"));
   await admin.goto(`/admin?q=${encodeURIComponent(client.email)}`);
   await admin.getByRole("link", { name: client.name, exact: true }).first().click();
+  // The app's switches are on its own page.
+  await admin.getByRole("link", { name: /^App switches/ }).click();
   const appId = (await admin.locator("section[id^='app-']").first().getAttribute("id"))!.replace(/^app-/, "");
   const config = async () =>
     ((await (await request.get(`/api/app/${appId}/config?platform=android&app_version=1.0.0`, { headers: extraHTTPHeaders })).json()) as { switches: Record<string, boolean> }).switches;

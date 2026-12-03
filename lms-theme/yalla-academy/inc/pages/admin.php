@@ -84,6 +84,11 @@ function yacp_handle() {
 			$msgs[] = __( 'Unknown action.', 'yalla' );
 	}
 
+	// The site's other language comes with the pages and menus.
+	if ( $ok && in_array( $do, array( 'create', 'rebuild', 'menus', 'refill_menus' ), true ) && function_exists( 'yalla_theme_fill_after_starter' ) ) {
+		yalla_theme_fill_after_starter();
+	}
+
 	set_transient(
 		'yac_setup_result_' . get_current_user_id(),
 		array(

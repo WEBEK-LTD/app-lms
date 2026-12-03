@@ -63,8 +63,17 @@ async function clientFrom(formData: FormData, permission: AdminPermission) {
 /** " (App name)" in audit summaries of an account with several apps. */
 const onApp = (app: { appName: string | null } | null, apps: unknown[]) => (app && apps.length > 1 ? ` (${appLabel(app)})` : "");
 
-const back = (clientId: string, query: string): never => {
+/**
+ * Back to the client's page, or to the app's own page (Admin › Clients ›
+ * a client › an app) when the form came from it (`from=app` with its `appId`).
+ */
+const back = (clientId: string, formData: FormData, query: string): never => {
   revalidatePath(`/admin/clients/${clientId}`);
+  const appId = String(formData.get("appId") ?? "");
+  if (formData.get("from") === "app" && ID.test(appId)) {
+    revalidatePath(`/admin/clients/${clientId}/apps/${appId}`);
+    redirect(`/admin/clients/${clientId}/apps/${appId}?${query}`);
+  }
   redirect(`/admin/clients/${clientId}?${query}`);
 };
 
@@ -74,10 +83,10 @@ export async function rerunBuildAction(formData: FormData): Promise<void> {
   const build = await store.getBuild(String(formData.get("buildId") ?? ""));
   // The build's own app, on that app's own plan.
   const app = build && build.clientId === client.id ? await store.getAppById(build.appId) : null;
-  if (!app || !build) back(client.id, "done=rerun-failed");
+  if (!app || !build) back(client.id, formData, "done=rerun-failed");
   const license = await store.getLicenseForApp(client.id, app!.id);
   const result = await queueBuild(store, { client, app: app!, license, versionName: build!.versionName }, new Date(), assetUrl);
-  if (!result.ok) back(client.id, `rerun=${result.reason}`);
+  if (!result.ok) back(client.id, formData, `rerun=${result.reason}`);
   if (result.ok) {
     await startPipeline();
     await recordAudit({
@@ -88,7 +97,7 @@ export async function rerunBuildAction(formData: FormData): Promise<void> {
       summary: `Ran ${user?.name ?? "the client"}'s build #${build!.number} (${build!.versionName}) again as #${result.build.number} (${appLabel(app)})`,
     });
   }
-  back(client.id, "done=rerun");
+  back(client.id, formData, "done=rerun");
 }
 
 /** Signs an app customer out of every device. */
@@ -96,7 +105,7 @@ export async function signOutAppUserAction(formData: FormData): Promise<void> {
   const { admin, store, client, app, apps } = await clientFrom(formData, "clients.edit");
   const userId = Number(formData.get("userId"));
   const customer = app && Number.isSafeInteger(userId) ? await store.getHostedUser(app.id, userId) : null;
-  if (!app || !customer) back(client.id, "");
+  if (!app || !customer) back(client.id, formData, "");
   const devices = await store.listHostedDevices(app!.id, customer!.id);
   for (const device of devices) await store.deleteHostedDevice(app!.id, device.id);
   await recordAudit({
@@ -106,7 +115,7 @@ export async function signOutAppUserAction(formData: FormData): Promise<void> {
     clientId: client.id,
     summary: `Signed app user #${customer!.id} out of ${devices.length} ${devices.length === 1 ? "device" : "devices"}${onApp(app, apps)}`,
   });
-  back(client.id, "done=signed-out#app-users");
+  back(client.id, formData, "done=signed-out#app-users");
 }
 
 /** Deletes an app customer with their devices, sign-ins and notifications. */
@@ -114,7 +123,7 @@ export async function deleteAppUserAction(formData: FormData): Promise<void> {
   const { admin, store, client, app, apps } = await clientFrom(formData, "clients.edit");
   const userId = Number(formData.get("userId"));
   const customer = app && Number.isSafeInteger(userId) ? await store.getHostedUser(app.id, userId) : null;
-  if (!app || !customer) back(client.id, "");
+  if (!app || !customer) back(client.id, formData, "");
   await store.deleteHostedUser(app!.id, customer!.id);
   await recordAudit({
     actor: admin,
@@ -124,7 +133,7 @@ export async function deleteAppUserAction(formData: FormData): Promise<void> {
     summary: `Deleted app user #${customer!.id} (${customer!.name})${onApp(app, apps)}`,
     before: { id: customer!.id, name: customer!.name, createdAt: customer!.createdAt },
   });
-  back(client.id, "done=user-deleted#app-users");
+  back(client.id, formData, "done=user-deleted#app-users");
 }
 
 /** A notification to everyone using the app, like the client sends from their dashboard. */
@@ -226,7 +235,7 @@ export async function setTravelPartsAction(_: FormState, formData: FormData): Pr
 /** The activation email again: with the license key for an app on WordPress (75). */
 export async function resendLicenseEmailAction(formData: FormData): Promise<void> {
   const { admin, store, client, user, app, apps, license } = await clientFrom(formData, "clients.email");
-  if (!user || !license) back(client.id, "");
+  if (!user || !license) back(client.id, formData, "");
   const plan = (await getPlans(store))[license!.plan].name;
   await sendTemplate(activationEmail(app), user!.email, {
     name: user!.name,
@@ -238,13 +247,13 @@ export async function resendLicenseEmailAction(formData: FormData): Promise<void
     payment_line: "",
   }, { lang: emailLangOf(user!) }).catch((error: unknown) => console.error("[mail] license email failed", error));
   await recordAudit({ actor: admin, action: "client.email", target: { type: "client", id: client.id }, clientId: client.id, summary: `Emailed the ${usesPlugin(app) ? "license key" : "activation"} to ${user!.email} again${onApp(app, apps)}` });
-  back(client.id, "done=license-sent");
+  back(client.id, formData, "done=license-sent");
 }
 
 /** A link to set or reset the client's password, by email. */
 export async function sendPasswordLinkAction(formData: FormData): Promise<void> {
   const { admin, store, client, user } = await clientFrom(formData, "clients.email");
-  if (!user) back(client.id, "");
+  if (!user) back(client.id, formData, "");
   const reset = await createPasswordReset(store, user!.email, new Date(), { adminEmails: [] });
   if (reset) {
     const lang = emailLangOf(reset.user);
@@ -254,7 +263,7 @@ export async function sendPasswordLinkAction(formData: FormData): Promise<void> 
     );
   }
   await recordAudit({ actor: admin, action: "client.email", target: { type: "client", id: client.id }, clientId: client.id, summary: `Emailed a password link to ${user!.email}` });
-  back(client.id, "done=password-sent");
+  back(client.id, formData, "done=password-sent");
 }
 
 export interface ConnectionCheckState {
@@ -275,12 +284,12 @@ export async function checkConnectionAction(_: ConnectionCheckState, formData: F
 /** Adds a storage pack to the app until a date (the plan's end by default). */
 export async function addStoragePackAction(formData: FormData): Promise<void> {
   const { admin, store, client, app, apps, license } = await clientFrom(formData, "clients.license");
-  if (!app) back(client.id, "done=storage-refused");
+  if (!app) back(client.id, formData, "done=storage-refused");
   const offer = packOffers((await platformSetting(store, "storagePacks", { fresh: true }))?.value).find((o) => o.id === String(formData.get("offer") ?? ""));
   const untilText = String(formData.get("until") ?? "");
   const until = /^\d{4}-\d{2}-\d{2}$/.test(untilText) ? new Date(`${untilText}T23:59:59.999Z`) : (license?.expiresAt ?? null);
   const now = new Date();
-  if (!offer || !until || Number.isNaN(until.getTime()) || until.getTime() <= now.getTime()) back(client.id, "done=storage-refused");
+  if (!offer || !until || Number.isNaN(until.getTime()) || until.getTime() <= now.getTime()) back(client.id, formData, "done=storage-refused");
   await store.createStoragePack({
     id: newId(),
     appId: app!.id,
@@ -301,15 +310,15 @@ export async function addStoragePackAction(formData: FormData): Promise<void> {
     clientId: client.id,
     summary: `Added a +${offer!.gb} GB storage pack until ${until!.toISOString().slice(0, 10)}${onApp(app, apps)}`,
   });
-  back(client.id, "done=storage-added");
+  back(client.id, formData, "done=storage-added");
 }
 
 export async function removeStoragePackAction(formData: FormData): Promise<void> {
   const { admin, store, client, app, apps } = await clientFrom(formData, "clients.license");
   const id = String(formData.get("packId") ?? "");
-  if (!app || !ID.test(id)) back(client.id, "done=storage-refused");
+  if (!app || !ID.test(id)) back(client.id, formData, "done=storage-refused");
   const pack = (await store.listStoragePacks(app!.id)).find((p) => p.id === id);
-  if (!pack) back(client.id, "done=storage-refused");
+  if (!pack) back(client.id, formData, "done=storage-refused");
   await store.deleteStoragePack(app!.id, id);
   await recordAudit({
     actor: admin,
@@ -318,5 +327,5 @@ export async function removeStoragePackAction(formData: FormData): Promise<void>
     clientId: client.id,
     summary: `Removed a +${pack!.gb} GB storage pack${onApp(app, apps)}`,
   });
-  back(client.id, "done=storage-removed");
+  back(client.id, formData, "done=storage-removed");
 }

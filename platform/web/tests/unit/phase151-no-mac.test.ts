@@ -206,7 +206,7 @@ describe("151 what our team sees", () => {
     expect(adminFailureDetail({ failure: { code: "ios_no_mac_runner", stage: "ios" } })).toMatch(/^ios_no_mac_runner \(ios\): GitHub had no macOS runner for the iOS job/);
     expect(adminFailureDetail({ failure: { code: "unknown", stage: "android" } })).toBe("unknown (android)");
     expect(adminFailureDetail({ failure: null })).toBeNull();
-    for (const file of ["src/app/admin/builds/page.tsx", "src/app/admin/clients/[id]/page.tsx"]) {
+    for (const file of ["src/app/admin/builds/page.tsx", "src/app/admin/clients/[id]/app-sections.tsx"]) {
       expect(readFileSync(path.join(ROOT, "platform/web", file), "utf8"), file).toContain("<BuildCause build={build} />");
     }
   });
@@ -222,7 +222,7 @@ describe("151 what our team sees", () => {
     let open = (await s.store.listTeamAlerts({ open: true, limit: 50 })).filter((a) => a.kind === "build_no_mac");
     expect(open).toHaveLength(1);
     expect(mailed).toHaveLength(1);
-    expect(open[0]).toMatchObject({ key: `${NO_MAC_ALERT}${build.id}`, link: `/admin/clients/${s.client.id}#app-${s.app.id}` });
+    expect(open[0]).toMatchObject({ key: `${NO_MAC_ALERT}${build.id}`, link: `/admin/clients/${s.client.id}/apps/${s.app.id}` });
     expect(open[0]!.title).toBe("Build Kech Flora #1: GitHub had no Mac for the iPhone app");
     expect(open[0]!.detail).toContain("ios_no_mac_runner (ios)");
     expect(open[0]!.detail).toContain(`Run: ${RUN}`);

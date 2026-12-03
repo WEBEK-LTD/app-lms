@@ -146,7 +146,7 @@ function yalla_theme_course( $id ) {
 		'level'        => isset( $levels[ $s['level'] ] ) ? $levels[ $s['level'] ] : '',
 		'level_key'    => (string) $s['level'],
 		'team'         => array_values( $team ),
-		'instructor'   => $team ? reset( $team )->display_name : '',
+		'instructor'   => $team ? yalla_theme_person_name( reset( $team ) ) : '',
 		'cats'         => is_array( $cats ) ? $cats : array(),
 		'cat'          => is_array( $cats ) && $cats ? $cats[0]->name : '',
 		'settings'     => $s,

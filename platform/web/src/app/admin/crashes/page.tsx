@@ -78,7 +78,7 @@ export default async function CrashesPage({ searchParams }: PageProps<"/admin/cr
                       {app ? (
                         <>
                           {" · "}
-                          <Link href={`/admin/clients/${app.clientId}#app-${app.id}`}>Client</Link>
+                          <Link href={`/admin/clients/${app.clientId}/apps/${app.id}`}>Client</Link>
                         </>
                       ) : null}
                       {issue.screen ? ` · on ${issue.screen}` : ""}

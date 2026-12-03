@@ -370,6 +370,8 @@ final class Demo {
 		if ( $switched ) {
 			restore_previous_locale();
 		}
+		// The other language comes with it (Arabic for an English site, English for an Arabic one).
+		\YallaLMS\I18n\Fill::after_setup();
 		return self::counts( self::record() );
 	}
 

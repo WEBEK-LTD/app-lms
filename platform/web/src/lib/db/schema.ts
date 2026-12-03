@@ -289,6 +289,8 @@ export const clients = mysqlTable(
     country: varchar("country", { length: 2 }),
     // 125 The account manager Yallapp chose from its team (VIP).
     accountManagerId: id("account_manager_id").references((): AnyMySqlColumn => users.id, { onDelete: "set null" }),
+    // The team's own note on the client (Admin › Clients › a client), never shown to the client.
+    teamNote: text("team_note"),
     createdAt: time("created_at").notNull(),
     updatedAt: time("updated_at").notNull(),
   },

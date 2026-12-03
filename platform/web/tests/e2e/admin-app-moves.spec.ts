@@ -97,7 +97,7 @@ test.afterAll(async () => {
 test("the team opens a client's account and makes an app from /start as the client, with no bounce to the admin", async () => {
   await admin.goto(`/admin/clients/${omarId}`);
   // No app yet: the client's own start, in their account.
-  await admin.getByRole("button", { name: /Manage their app|Edit their app settings/ }).first().click();
+  await admin.getByRole("button", { name: "Open as the client", exact: true }).click();
   await expect(admin).toHaveURL(/\/start$/);
   const banner = admin.locator("[data-working-in-account]");
   await expect(banner).toContainText(`You're working in ${omar.name}'s account`);
@@ -123,6 +123,7 @@ test("the team opens a client's account and makes an app from /start as the clie
   // Back to the admin: the client's page, with both the opening and the app in the log.
   await admin.locator("[data-working-in-account]").getByRole("button", { name: "Back to Admin" }).click();
   await expect(admin).toHaveURL(new RegExp(`/admin/clients/${omarId}$`));
+  await admin.getByRole("tab", { name: "Activity" }).click();
   await expect(admin.getByRole("region", { name: "Changes by the team" })).toContainText("Started an app from the");
   // Outside a client's account, a client page says why instead of bouncing silently.
   await admin.goto("/start");
@@ -140,6 +141,7 @@ test("the team makes an app for the client from their admin page and opens it as
   await expect(admin).toHaveURL(/\/dashboard\/setup\?step=website$/);
   await expect(admin.locator("[data-working-in-account]")).toContainText(omar.name);
   await admin.locator("[data-working-in-account]").getByRole("button", { name: "Back to Admin" }).click();
+  await admin.getByRole("tab", { name: "Activity" }).click();
   await expect(admin.getByRole("region", { name: "Changes by the team" })).toContainText(`Created Petal House for ${omar.name}`);
 });
 
@@ -202,6 +204,7 @@ test("the team moves an app from Omar to Lina with the code Omar gives them; fiv
   await admin.getByRole("button", { name: "Move it now" }).click();
   await expect(admin).toHaveURL(new RegExp(`/admin/clients/${linaId}\\?done=moved$`));
   await expect(appRow("Haddad Flowers")).toBeVisible();
+  await admin.getByRole("tab", { name: "Activity" }).click();
   await expect(admin.getByRole("region", { name: "Changes by the team" })).toContainText("Moved Haddad Flowers from");
   // Omar keeps a record of it, to read; both were told.
   await admin.goto(`/admin/clients/${omarId}`);
@@ -257,6 +260,8 @@ test("the owner approves a move on their own page, and declines another", async 
 
 test("the team moves a plan to another app with the owner's code", async () => {
   await admin.goto(`/admin/clients/${omarId}`);
+  // The app's card shows its panel, with its plan.
+  await admin.getByRole("button", { name: /^Petal House(?! Copy)/ }).click();
   const petal = admin.getByRole("region", { name: "Petal House", exact: true });
   await petal.getByRole("region", { name: "Plan and license" }).getByRole("button", { name: "Activate & send license" }).click();
   await expect(admin.getByText(/^Activated\./).first()).toBeVisible();

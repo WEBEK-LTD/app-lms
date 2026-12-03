@@ -61,11 +61,17 @@ vi.mock("next/headers", () => ({
 }));
 
 const { default: ClientPage } = await import("@/app/admin/clients/[id]/page");
+const { default: ClientAppPage } = await import("@/app/admin/clients/[id]/apps/[appId]/page");
 const { renderToReadableStream } = await import("react-dom/server");
 
-/** The page's HTML as the server renders it: its reads, then every panel. Throws what the page throws. */
-async function render(clientId: string): Promise<string> {
-  const element = await ClientPage({ params: Promise.resolve({ id: clientId }), searchParams: Promise.resolve({}) } as never);
+/**
+ * The page's HTML as the server renders it: its reads, then every panel. Throws what the page throws.
+ * With `appId`, the app's own page (Admin › Clients › a client › an app), which has the app's sections.
+ */
+async function render(clientId: string, appId?: string): Promise<string> {
+  const element = appId
+    ? await ClientAppPage({ params: Promise.resolve({ id: clientId, appId }), searchParams: Promise.resolve({}) } as never)
+    : await ClientPage({ params: Promise.resolve({ id: clientId }), searchParams: Promise.resolve({}) } as never);
   let failure: unknown = null;
   const stream = await renderToReadableStream(element, {
     onError: (error) => {
@@ -84,6 +90,9 @@ function failedPanels(html: string): string[] {
     .filter((m) => m[0].includes("This part of the page couldn&#x27;t load"))
     .map((m) => m[1]!);
 }
+
+/** An app's own page's panels. */
+const APP_PANELS = ["Plan and license", "App", "Builds", "App switches", "Analytics, last 30 days", "Media storage", "App users"];
 
 /** The account's panels, after the apps'. */
 const PANELS = ["Profile and contact", "Account", "Payments", "Set-up requests", "The client&#x27;s team", "Errors", "Timeline", "Changes by the team"];
@@ -136,10 +145,13 @@ describe("admin › a client's page, in a new account's states", () => {
     const app = await zadProject(client.id);
     expect(await sampleTotal(state.store, app)).toBeGreaterThan(0);
     const html = await renderedWhole(client.id);
-    expect(html).toContain("YALLAPP STUDIO");
     expect(html).toContain(">Zad<");
-    // On the hosted API: its users and notifications.
-    expect(html).toContain("App users (<!-- -->0<!-- -->)");
+    // On the hosted API: its users and notifications, on the app's own page.
+    const appHtml = await render(client.id, app.id);
+    expect(failedPanels(appHtml)).toEqual([]);
+    expect(appHtml).toContain("YALLAPP STUDIO");
+    expect(appHtml).toContain("App users (<!-- -->0<!-- -->)");
+    for (const title of APP_PANELS) expect(appHtml).toContain(`>${title}`);
   });
 
   it.each(["studio_1", "studio_3"] as const)("an active Zad project on %s", async (plan) => {
@@ -216,10 +228,6 @@ describe("admin › a client's page: a panel that fails doesn't take the page do
     ["listTeamMembers", "The client&#x27;s team"],
     ["listAuditEntries", "Changes by the team"],
     ["countHostedUsers", "Plan and license"],
-    ["listHostedUsers", "App users and notifications"],
-    ["listStoragePacks", "Media storage"],
-    ["listAnalyticsDaily", "Analytics, last 30 days"],
-    ["listBuildsByApp", "Builds"],
   ] as const)("%s fails: its panel says so, the others show", async (method, panel) => {
     const client = await account();
     await zadProject(client.id);
@@ -235,9 +243,29 @@ describe("admin › a client's page: a panel that fails doesn't take the page do
     expect(logged.mock.calls.some((call) => String(call[0]).startsWith("[admin/client]") && call[1] instanceof Error && call[1].message === `${method} failed`)).toBe(true);
   });
 
+  it.each([
+    ["listHostedUsers", "App users and notifications"],
+    ["listStoragePacks", "Media storage"],
+    ["listAnalyticsDaily", "Analytics, last 30 days"],
+    ["listBuildsByApp", "Builds"],
+  ] as const)("%s fails on the app's page: its panel says so, the others show", async (method, panel) => {
+    const client = await account();
+    const app = await zadProject(client.id);
+    vi.spyOn(state.store, method).mockRejectedValue(new Error(`${method} failed`));
+    const html = await render(client.id, app.id);
+    const failed = failedPanels(html);
+    expect(failed).toContain(panel);
+    expect(failed.filter((f) => f !== panel)).toEqual([]);
+    expect(html).toContain(">Zad<");
+    for (const title of APP_PANELS.filter((t) => !panel.startsWith(t))) expect(html).toContain(`>${title}`);
+    expect(logged.mock.calls.some((call) => String(call[0]).startsWith("[admin/client]") && call[1] instanceof Error && call[1].message === `${method} failed`)).toBe(true);
+    // The client's page still shows.
+    expect(await render(client.id)).toContain(">Zad<");
+  });
+
   it("the platform settings can't be read: the built-in plans and switches, the client's page shows", async () => {
     const client = await account();
-    await zadProject(client.id);
+    const app = await zadProject(client.id);
     vi.spyOn(state.store, "listPlatformSettings").mockRejectedValue(new Error("settings failed"));
     // Read again, not from the copy kept for 30 seconds.
     clearPlatformSettingsCache();
@@ -245,7 +273,11 @@ describe("admin › a client's page: a panel that fails doesn't take the page do
     expect(html).toContain(">Zad<");
     for (const title of PANELS) expect(html).toContain(`>${title}`);
     // The panels that read a setting of their own say so.
-    expect(failedPanels(html)).toEqual(expect.arrayContaining(["Plan and license", "Media storage"]));
+    expect(failedPanels(html)).toEqual(expect.arrayContaining(["Plan and license"]));
     expect(failedPanels(html)).not.toContain("Profile and contact");
+    clearPlatformSettingsCache();
+    const appHtml = await render(client.id, app.id);
+    expect(failedPanels(appHtml)).toEqual(expect.arrayContaining(["Plan and license", "Media storage"]));
+    expect(appHtml).toContain(">Zad<");
   });
 });

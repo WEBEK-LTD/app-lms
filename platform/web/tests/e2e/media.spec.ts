@@ -314,8 +314,13 @@ test("the owner buys a storage pack by card, then uploads", async () => {
   // The team sees the pack and the payment.
   await admin.goto(`/admin?q=${encodeURIComponent(client.email)}`);
   await admin.getByRole("link", { name: client.name }).first().click();
+  await admin.waitForURL(/\/admin\/clients\/[0-9a-f-]{36}$/);
+  const clientPage = admin.url();
+  // The app's Media storage is on its own page.
+  await admin.getByRole("link", { name: /^Media storage/ }).click();
   await expect(admin.locator("[data-admin-storage]")).toContainText("12 MB used of 25 GB");
   await expect(admin.getByRole("region", { name: "Media storage" })).toContainText("paid by card");
+  await admin.goto(`${clientPage.split("?")[0]}?tab=payments`);
   await expect(admin.getByRole("region", { name: "Payments" }).first()).toContainText("Storage +25 GB");
 });
 

@@ -70,7 +70,7 @@ export default async function PublishingAccountsPage() {
                           .filter((app) => !app.deletedAt && appAccountId(app) === a.id)
                           .map((app) => (
                             <li key={app.id} className="flex flex-wrap items-end justify-between gap-2 border-t border-line-soft pt-2 first:border-t-0 first:pt-0">
-                              <Link href={`/admin/clients/${app.clientId}#app-${app.id}`}>{appLabel(app)}</Link>
+                              <Link href={`/admin/clients/${app.clientId}/apps/${app.id}`}>{appLabel(app)}</Link>
                               {mayMove ? <MoveAccountForm appId={app.id} current={a.id} accounts={choices} /> : null}
                             </li>
                           ))}

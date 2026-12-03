@@ -29,7 +29,7 @@ export function ActivateForm({
   pending: boolean;
   planNames: Record<Plan, string>;
   /** "client": the form is on the client's own page, which it goes back to. */
-  from?: "client";
+  from?: "client" | "app";
   /** 103R A Studio project's plans, or a regular app's. */
   family?: PlanFamily;
   /** The plans offered in the list; all the family's when left out. */

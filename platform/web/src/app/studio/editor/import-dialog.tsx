@@ -680,7 +680,8 @@ function OwnFontBox({ onAdded }: { onAdded: (family: string) => void }) {
 function MiniPhone({ children }: { children: ReactNode }) {
   const scale = 0.3;
   return (
-    <span aria-hidden="true" className="block overflow-hidden" style={{ width: 360 * scale, height: 640 * scale, borderRadius: 14, border: `5px solid ${C.bar}`, background: "#FBF8F2", pointerEvents: "none" }}>
+    <span aria-hidden="true" dir="ltr" className="block overflow-hidden" style={{ width: 360 * scale, height: 640 * scale, borderRadius: 14, border: `5px solid ${C.bar}`, background: "#FBF8F2", pointerEvents: "none" }}>
+      {/* 247 Scaled from its top left, so laid out from the left in Arabic too (the page inside keeps its own direction), as the editor's phone. */}
       <span className="block" style={{ width: 360, height: 640, transform: `scale(${scale})`, transformOrigin: "top left", overflow: "hidden" }}>
         {children}
       </span>

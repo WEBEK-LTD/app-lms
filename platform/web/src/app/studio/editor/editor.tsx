@@ -61,6 +61,8 @@ import { applyDemoScreensAction, applyDesignLookAction } from "@/app/actions/stu
 import { saveSystemLookAction } from "@/app/actions/studio-screens";
 import { sourcesIn } from "@/lib/samples/lists";
 import { appShows, type SaveStatus } from "./publish-state";
+import type { ShopTypeId } from "@/lib/studio/shop-types";
+import type { StudioDemoId } from "@/lib/demo/constants";
 
 /**
  * 103R.4 Yallapp Studio's editor, as the owner approved it: the dark bar on
@@ -120,6 +122,10 @@ export interface StudioEditorProps {
   motionOff?: { plans: string[]; href: string } | null;
   /** 103R.7 The project's type: its own templates and sections come first. */
   kind: ProjectKind;
+  /** 247 The shop types whose own elements are offered (lib/studio/shop-types.ts shopElementsOf); missing: none. */
+  shopElements?: ShopTypeId | "any" | null;
+  /** 247 The shop type's demo (or the flower shop's) its whole designs start with (lib/studio/shop-types.ts shopDemoOf). */
+  shopDemo?: StudioDemoId | null;
   /** Templates = demos: the tabs of the kind's Studio demo, set with its whole design; null without a demo. */
   demoTabs: LayoutTab[] | null;
   /** 108.2 The project's own fonts, with their files (exported with a design). */
@@ -1097,7 +1103,7 @@ export function StudioEditor(props: StudioEditorProps) {
   const designWords = { home: t("studio.designHome"), template: (id: string) => t(`studio.tpl_${id}` as DashKey), theme: (id: string) => t(`studio.design_${id}` as DashKey), demo: (name: string) => t("studio.design_demo", { name }) };
   const galleryDesigns: GalleryDesign[] = useMemo(
     () => [
-      ...designsFor(props.kind).map((d) => ({
+      ...designsFor(props.kind, props.shopDemo ?? null).map((d) => ({
         id: d.id,
         name: designName(d, designWords),
         kind: "yallapp" as const,
@@ -1112,7 +1118,7 @@ export function StudioEditor(props: StudioEditorProps) {
     ],
     // Made when the window opens, for the project as it is then.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [designsOpen, ownDesigns, props.kind],
+    [designsOpen, ownDesigns, props.kind, props.shopDemo],
   );
 
   async function loadOwnDesign(id: string): Promise<DesignFile | null> {
@@ -1287,7 +1293,8 @@ export function StudioEditor(props: StudioEditorProps) {
   return (
     <div data-site-theme="" data-studio-frame="" className="studio flex min-h-dvh flex-col lg:h-[calc(100dvh-var(--team-bar,0px))] lg:overflow-hidden" style={{ fontFamily: "var(--font-studio), 'Cairo', system-ui, sans-serif", color: C.ink, background: C.board }} onDragEnd={endDrag}>
       {/* 132.52 One line at 1280px and wider: gaps a little tighter, Help and Preview as their icons below 1536px (132.73 the history beside Undo and Redo). */}
-      <header className="flex flex-wrap items-center gap-2 px-4 py-2.5 min-[1366px]:gap-3 min-[1366px]:px-5" style={{ background: C.bar, color: C.barText }}>
+      {/* 247 The dark bar: an ivory focus ring (globals.css [data-studio-bar]). */}
+      <header data-studio-bar="" className="flex flex-wrap items-center gap-2 px-4 py-2.5 min-[1366px]:gap-3 min-[1366px]:px-5" style={{ background: C.bar, color: C.barText }}>
         <Link href="/studio/project" className="flex items-center gap-2.5 no-underline" style={{ color: C.barText }} title={t("studio.back")}>
           <StudioMark />
         </Link>
@@ -1301,7 +1308,7 @@ export function StudioEditor(props: StudioEditorProps) {
         <div className="relative">
           <button type="button" aria-expanded={pagesOpen} aria-haspopup="true" onClick={() => setPagesOpen((v) => !v)} className="flex items-center gap-1.5 rounded-[10px] border-0 px-3 py-1.5 text-sm" style={{ background: C.barSoft, color: C.barText }}>
             <Glyph name="description" size={18} />
-            <span>{t("studio.page", { page: page ? pageTitle(page) : "" })}</span>
+            <span className="max-w-[200px] truncate">{t("studio.page", { page: page ? pageTitle(page) : "" })}</span>
             <Glyph name="expand_more" size={18} />
           </button>
           {pagesOpen ? (
@@ -1406,7 +1413,7 @@ export function StudioEditor(props: StudioEditorProps) {
               type="button"
               lang={code}
               aria-pressed={editLang === code}
-              title={code === def ? t("studio.mainLanguage", { lang: appLanguageName(code, dashLang) }) : undefined}
+              title={code === def ? t("studio.mainLanguage", { lang: appLanguageName(code, dashLang) }) : t("studio.translationOf", { lang: appLanguageName(code, dashLang), main: appLanguageName(def, dashLang) })}
               onClick={() => setLang(code)}
               className="h-8 rounded-lg border-0 px-2.5 text-[13px]"
               style={{ background: editLang === code ? C.barText : "transparent", color: editLang === code ? C.bar : C.barMuted, fontWeight: editLang === code ? 700 : 400 }}
@@ -1415,9 +1422,10 @@ export function StudioEditor(props: StudioEditorProps) {
             </button>
           ))}
         </div>
-        {/* 156 Which language is the main one: an edit in another is a translation of its texts. */}
+        {/* 156 Which language is the main one: an edit in another is a translation of its texts.
+            247 Written out from 1536px; below, it's each language button's title and read out, so the bar stays on one line. */}
         {languages.length > 1 ? (
-          <span className="text-[12px] leading-tight" style={{ color: C.barMuted, maxWidth: 190 }} data-main-language={def}>
+          <span className="text-[12px] leading-tight max-2xl:sr-only" style={{ color: C.barMuted, maxWidth: 190 }} data-main-language={def}>
             {editLang === def ? t("studio.mainLanguage", { lang: appLanguageName(def, dashLang) }) : t("studio.translationOf", { lang: appLanguageName(editLang, dashLang), main: appLanguageName(def, dashLang) })}
           </span>
         ) : null}
@@ -1436,7 +1444,9 @@ export function StudioEditor(props: StudioEditorProps) {
         {/* 174.1 A long problem stays on one line (the whole of it on hover), so Publish never moves to a second row. */}
         <div role="status" aria-live="polite" title={notice ?? savedText} className="flex min-w-0 max-w-[320px] shrink items-center gap-1.5 whitespace-nowrap text-[13px]" style={{ color: status === "invalid" ? "#FFB49A" : C.barMuted }}>
           <Glyph name={status === "saved" ? "cloud_done" : status === "saving" ? "cloud_sync" : status === "invalid" ? "error" : "cloud_upload"} size={16} />
-          <span className="min-w-0 truncate" suppressHydrationWarning>
+          {/* 247 Below 1366px the save state is its icon alone (its words in the title and read out), whatever the state, so the bar
+              never changes its width as it saves and Publish stays on the first line; a problem keeps its words. */}
+          <span className={`min-w-0 truncate${!notice && status !== "invalid" ? " max-[1365px]:sr-only" : ""}`} suppressHydrationWarning>
             {notice ?? savedText}
           </span>
         </div>
@@ -1574,6 +1584,7 @@ export function StudioEditor(props: StudioEditorProps) {
           trips={props.kind.type === "delivery" || props.kind.type === "rides"}
           school={props.kind.type === "school"}
           store={source === "products"}
+          shop={props.shopElements ?? null}
           page={studio}
           selectedId={selectedId}
           onSelect={(id) => setSelectedId(id)}
@@ -1597,7 +1608,7 @@ export function StudioEditor(props: StudioEditorProps) {
           onLayerDrop={dropHere}
           drop={drop}
           onOpenDesigns={() => setDesignsOpen(true)}
-          designsCount={designsFor(props.kind).length + ownDesigns.length}
+          designsCount={designsFor(props.kind, props.shopDemo ?? null).length + ownDesigns.length}
         />
 
         <main

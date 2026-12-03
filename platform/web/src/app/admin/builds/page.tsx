@@ -103,7 +103,7 @@ export default async function BuildQueuePage({ searchParams }: PageProps<"/admin
                 return (
                   <tr key={build.id} className="border-t border-line-soft align-top">
                     <td className="px-4 py-3">
-                      <Link href={`/admin/clients/${build.clientId}#app-${build.appId}`}>{name}</Link>
+                      <Link href={`/admin/clients/${build.clientId}/apps/${build.appId}`}>{name}</Link>
                       <span className="block text-xs text-muted">{appName}</span>
                     </td>
                     <td className="px-4 py-3">

@@ -174,26 +174,36 @@ test("the switcher changes which app the dashboard edits", async () => {
 
 test("the team activates only the second app, on another plan, from the client's page", async () => {
   await admin.goto(`/admin/clients?q=${encodeURIComponent(client.email)}`);
-  await expect(admin.getByRole("row", { name: new RegExp(client.name) })).toContainText("2 apps");
+  // The list shows how many apps, never their names.
+  await expect(admin.locator("[data-client-row]", { hasText: client.name })).toContainText("2 apps");
+  await expect(admin.locator("[data-client-row]", { hasText: client.name })).not.toContainText("Maple Bookings");
   await admin.getByRole("link", { name: client.name, exact: true }).click();
   await admin.waitForURL(/\/admin\/clients\/[0-9a-f-]{36}$/);
   clientUrl = admin.url();
   const bookings = admin.getByRole("region", { name: "Maple Bookings" });
   const store = admin.getByRole("region", { name: "Maple Store Online" });
+  // One app's panel at a time: its card chooses it.
+  const show = (name: string) => admin.getByRole("button", { name: new RegExp(`^${name}`) }).click();
+  await show("Maple Bookings");
   await expect(bookings).toContainText("Pending activation");
+  await show("Maple Store Online");
   await expect(store.getByRole("region", { name: "Plan and license" })).toContainText("Pro until");
   // The team still sees every app's key.
   storeKey = (await store.getByRole("region", { name: "Plan and license" }).textContent())!.match(/YALL-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}/)![0];
 
+  await show("Maple Bookings");
   const plan = bookings.getByRole("region", { name: "Plan and license" });
   await plan.getByLabel("Plan").selectOption("starter");
   await plan.getByRole("button", { name: "Activate & send license" }).click();
   await expect(admin.getByRole("status")).toContainText("Activated");
+  await show("Maple Bookings");
   await expect(bookings.getByRole("region", { name: "Plan and license" })).toContainText("Starter until");
+  const bookingsKey = (await bookings.getByRole("region", { name: "Plan and license" }).textContent())!.match(/YALL-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}/)![0];
+  await show("Maple Store Online");
   await expect(store.getByRole("region", { name: "Plan and license" })).toContainText("Pro until");
   await expect(store.getByRole("region", { name: "Plan and license" })).toContainText(storeKey);
-  const bookingsKey = (await bookings.getByRole("region", { name: "Plan and license" }).textContent())!.match(/YALL-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}/)![0];
   expect(bookingsKey).not.toBe(storeKey);
+  await admin.getByRole("tab", { name: "Activity" }).click();
   await expect(admin.getByRole("region", { name: "Changes by the team" })).toContainText("(Maple Bookings)");
 });
 
@@ -258,8 +268,10 @@ test("a card payment for one app doesn't change the other", async () => {
   expect(await activeUntil()).toBe(storeUntil);
   await expect(own.getByLabel("License key")).toHaveCount(0);
 
-  await admin.goto(clientUrl);
+  await admin.goto(`${clientUrl}?tab=payments`);
   await expect(admin.getByRole("region", { name: "Payments" })).toContainText("Maple Bookings");
+  await admin.getByRole("tab", { name: /^Apps/ }).click();
+  await admin.getByRole("button", { name: /^Maple Store Online/ }).click();
   await expect(admin.getByRole("region", { name: "Maple Store Online" }).getByRole("region", { name: "Plan and license" })).toContainText("Pro until");
 });
 

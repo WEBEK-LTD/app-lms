@@ -101,6 +101,8 @@ export interface Client {
   country?: string | null;
   /** 125 The account manager Yallapp chose from its own team (a user with a `StaffProfile` marked account manager); null for none. */
   accountManagerId?: string | null;
+  /** The team's own note on the client, shown on their admin page only; null or missing: none. */
+  teamNote?: string | null;
   createdAt: Date;
   updatedAt: Date;
 }

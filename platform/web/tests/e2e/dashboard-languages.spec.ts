@@ -164,7 +164,7 @@ test("Turkish works the same way, left to right", async () => {
 
 test("our team member sees the client's dashboard in their own language, and the admin stays English", async () => {
   await admin.goto(`/admin/clients/${clientId}`);
-  await admin.getByRole("button", { name: "Edit their app settings" }).click();
+  await admin.getByRole("button", { name: "Open as the client", exact: true }).click();
   await expect(admin).toHaveURL(/\/dashboard$/);
   // The client chose Turkish; our team member hasn't chosen yet.
   await expect(html(admin)).toHaveAttribute("lang", "en");
@@ -176,7 +176,7 @@ test("our team member sees the client's dashboard in their own language, and the
   await expect(admin).toHaveURL(/\/admin\/clients\//);
   await expect(html(admin)).toHaveAttribute("lang", "en");
   await expect(html(admin)).not.toHaveAttribute("dir", "rtl");
-  await expect(admin.getByRole("button", { name: "Edit their app settings" })).toBeVisible();
+  await expect(admin.getByRole("button", { name: "Open as the client", exact: true })).toBeVisible();
   await admin.goto("/admin");
   await expect(html(admin)).toHaveAttribute("lang", "en");
   await expect(admin.getByRole("link", { name: "Clients" }).first()).toBeVisible();

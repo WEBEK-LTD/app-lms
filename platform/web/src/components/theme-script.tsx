@@ -7,7 +7,11 @@
  */
 export const THEME_KEY = "yallapp-theme";
 
-export const THEME_SCRIPT = `try{var t=localStorage.getItem("${THEME_KEY}");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}`;
+/**
+ * The choice is kept in a cookie too (theme-switch.tsx), so a team member's
+ * admin keeps it when this browser's storage was cleared.
+ */
+export const THEME_SCRIPT = `try{var t=null;try{t=localStorage.getItem("${THEME_KEY}")}catch(e){}if(t!=="dark"&&t!=="light"){var m=document.cookie.match(/(?:^|; )${THEME_KEY}=(dark|light)/);t=m?m[1]:null}if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}`;
 
 export function ThemeScript() {
   return <script id="yallapp-theme" dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />;

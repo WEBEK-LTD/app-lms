@@ -284,13 +284,13 @@ test("the users limit: new users are refused with the owner's contact, the owner
 });
 
 test("a paused app tells its users to contact the owner", async ({ request }) => {
-  await admin.goto(clientUrl);
+  await admin.goto(`${clientUrl}?tab=overview`);
   await admin.getByRole("button", { name: /^Suspend/ }).first().click();
   await expect(admin.getByRole("status")).toBeVisible();
   const paused = await request.get(`${api}/config?platform=android&app_version=1.0.0`);
   expect(paused.status()).toBe(503);
   expect(await paused.json()).toMatchObject({ code: "account_suspended", contact: { name: "Olive Market", whatsapp: "+905321112233" } });
-  await admin.goto(clientUrl);
+  await admin.goto(`${clientUrl}?tab=overview`);
   await admin.getByRole("button", { name: /^Reinstate/ }).first().click();
   await expect(admin.getByRole("status")).toBeVisible();
   expect((await request.get(`${api}/config?platform=android&app_version=1.0.0`)).status()).toBe(200);

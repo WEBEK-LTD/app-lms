@@ -1,37 +1,41 @@
 import type { Metadata } from "next";
-import { isLifetimeEnd } from "@/lib/billing/periods";
 import Link from "next/link";
-import {
-  manageClientAction,
-  regenerateKeyAction,
-  reinstateClientAction,
-  releaseClientSiteAction,
-  setHostedApiAction,
-  suspendClientAction,
-} from "@/app/actions/admin";
-import { BuildStatusText } from "@/components/build-status";
-import { SubmitButton } from "@/components/form";
+import { manageClientAction } from "@/app/actions/admin";
 import { Icon } from "@/components/icon";
-import { Badge, Notice, btn, formatDate, formatDateTime } from "@/components/ui";
+import type { IconName } from "@/components/icon-names";
+import { Notice, formatDate } from "@/components/ui";
+import {
+  appCountLabel,
+  avatarTone,
+  filterClients,
+  groupClients,
+  initials,
+  lastPlanPayments,
+  renewalDays,
+  revenueByMonth,
+  sumCents,
+  type ClientFilters,
+  type ClientGroup,
+  type GroupedRow,
+  type Tone,
+} from "@/lib/admin/command-centre";
+import { searchClients } from "@/lib/admin/client-search";
 import { shownLicenseKey } from "@/lib/admin/clients";
-import { contentSource } from "@/lib/admin/labels";
 import { can, type AdminPermission } from "@/lib/admin/permissions";
-import { appTypeName } from "@/lib/app/kinds";
-import { SETUP_STEPS, stepStatus } from "@/lib/app/setup";
+import { appTypeName, kindOf } from "@/lib/app/kinds";
 import { requireAdmin } from "@/lib/auth/session";
-import { getStore } from "@/lib/data";
-import type { ClientAppRow, ClientFilter, ClientRow } from "@/lib/data/store";
-import { encryptionKey } from "@/lib/env";
-import { ACCOUNT_STATE_LABEL, appState, clientAccountState, type AccountState } from "@/lib/license/status";
-import { appLabel } from "@/lib/app/label";
-import { planName, planNamesOf, plansShown } from "@/lib/plans";
-import { ActivateForm, AddClientForm, ClientDetailsForm } from "../forms";
-import { countryOptions } from "@/lib/account/country";
-import { getPlans, platformSetting } from "@/lib/settings/platform";
-import { PAYMENT_STATUS, PAYMENT_TONE } from "../payments/labels";
 import { formatAmount } from "@/lib/billing/prices";
+import { getStore } from "@/lib/data";
+import type { ClientFilter } from "@/lib/data/store";
+import { encryptionKey } from "@/lib/env";
+import { planName } from "@/lib/plans";
+import { getPlans } from "@/lib/settings/platform";
+import { AddClientForm } from "../forms";
+import { AVATAR_TILE } from "../search-palette";
+import { ClientPanel } from "./panel";
 
 export const metadata: Metadata = { title: "Clients" };
+export const dynamic = "force-dynamic";
 
 const FILTERS: { id: ClientFilter; label: string }[] = [
   { id: "all", label: "All" },
@@ -52,38 +56,46 @@ const DONE: Record<string, string> = {
   unhosted: "The app no longer uses the hosted API. The client chooses a website on their Website step.",
 };
 
-
-function stateTone(state: AccountState) {
-  return state === "active" ? "success" : state === "pending" ? "warn" : "danger";
-}
+const TONE_TEXT: Record<Tone, string> = { info: "text-info", warn: "text-warn", bad: "text-danger", ok: "text-success", muted: "text-muted" };
+const TONE_DOT: Record<Tone, string> = { info: "bg-info", warn: "bg-warn", bad: "bg-danger", ok: "bg-success", muted: "bg-faint" };
+const TONE_BAR: Record<Tone, string> = { info: "bg-info", warn: "bg-warn", bad: "bg-danger", ok: "bg-midnight", muted: "bg-faint" };
+const SIGNAL_ICON: Record<string, IconName> = {
+  "build-failed": "error",
+  building: "progress_activity",
+  waiting: "hourglass_top",
+  seen: "schedule",
+  "never-seen": "person_off",
+  "build-ready": "check_circle",
+};
 
 function hostOf(url: string): string {
   try {
-    return new URL(url).host;
+    return new URL(url).host.replace(/^www\./, "");
   } catch {
     return url;
   }
 }
 
-function isoDate(date: Date): string {
-  return date.toISOString().slice(0, 10);
+const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
+function countryName(code: string | null | undefined): string {
+  if (!code) return "Country not set";
+  try {
+    return regionNames.of(code.toUpperCase()) ?? code;
+  } catch {
+    return code;
+  }
 }
 
-/** The account's state, from every app's license. */
-function rowState(row: ClientRow, now: Date): AccountState {
-  return clientAccountState(row.client, row.apps.flatMap((e) => (e.license ? [e.license] : [])), now);
+/** Amounts in several currencies, never added together: "$6,120 · E£12,000". */
+function money(cents: Record<string, number>, main: string | null): string {
+  const keys = Object.keys(cents).filter((c) => cents[c]! > 0);
+  if (!keys.length) return "";
+  keys.sort((a, b) => (a === main ? -1 : b === main ? 1 : a.localeCompare(b)));
+  return keys.map((c) => formatAmount(cents[c]!, c)).join(" · ");
 }
 
-/** The newest build of any of the client's apps. */
-function latestBuildOf(row: ClientRow) {
-  return row.apps.reduce<ClientAppRow["latestBuild"]>((latest, e) => (e.latestBuild && (!latest || e.latestBuild.createdAt > latest.createdAt) ? e.latestBuild : latest), null);
-}
-
-function query(params: Record<string, string | undefined>): string {
-  const search = new URLSearchParams();
-  for (const [key, value] of Object.entries(params)) if (value) search.set(key, value);
-  const text = search.toString();
-  return text ? `/admin/clients?${text}` : "/admin/clients";
+function one(value: string | string[] | undefined): string | undefined {
+  return typeof value === "string" && value ? value.slice(0, 100) : undefined;
 }
 
 export default async function ClientsPage({ searchParams }: PageProps<"/admin/clients">) {
@@ -91,93 +103,124 @@ export default async function ClientsPage({ searchParams }: PageProps<"/admin/cl
   const may = (permission: AdminPermission) => can(adminRole, permission);
   const params = await searchParams;
   const filter = (FILTERS.find((f) => f.id === params.filter)?.id ?? "all") as ClientFilter;
-  const q = typeof params.q === "string" ? params.q.slice(0, 100) : "";
+  const q = one(params.q) ?? "";
+  const filters: ClientFilters = {
+    plan: one(params.plan),
+    type: one(params.type),
+    country: one(params.country),
+    family: params.family === "studio" || params.family === "regular" ? params.family : undefined,
+  };
   const selectedId = typeof params.client === "string" ? params.client : null;
   const adding = params.add === "1" && may("clients.edit");
   const done = typeof params.done === "string" ? DONE[params.done] : undefined;
   // 132.110 A client page opened when the team member isn't working in a client's account any more.
   const workingEnded = params.working === "ended";
 
+  /** This page's address with the current filters, changed by `change` (undefined removes one). */
+  const here = (change: Record<string, string | undefined> = {}) => {
+    const search = new URLSearchParams();
+    const all = { filter: filter === "all" ? undefined : filter, q: q || undefined, ...filters, ...change };
+    for (const [key, value] of Object.entries(all)) if (value) search.set(key, value);
+    const text = search.toString();
+    return text ? `/admin/clients?${text}` : "/admin/clients";
+  };
+
   const store = await getStore();
-  const plans = await getPlans(store);
   const now = new Date();
-  const [rows, counts, setupRequests] = await Promise.all([
-    store.listClients({ filter, query: q, now }),
+  const [plans, all, counts, setupRequests, payments] = await Promise.all([
+    getPlans(store),
+    store.listClients({ filter: "all", now }),
     store.countClients(now),
     store.listSetupRequests(),
+    // Plans, storage, add-ons and Yalla LMS & theme: what clients paid Yallapp.
+    store.listPlanPayments({ status: "paid", limit: 20_000 }),
   ]);
-  let selected: ClientRow | null = rows.find((row) => row.client.id === selectedId) ?? null;
-  if (!selected && selectedId) {
-    const all = await store.listClients({ filter: "all", now });
-    selected = all.find((row) => row.client.id === selectedId) ?? null;
+  const lastPaid = lastPlanPayments(payments);
+  const periodStart = (clientId: string, appId: string | null) => {
+    const p = lastPaid.get(`${clientId}:${appId ?? ""}`);
+    return p ? (p.paidAt ?? p.createdAt) : null;
+  };
+
+  // The business at a glance: every client, whatever the filters.
+  const everyone = groupClients(all, now, periodStart);
+  const count = (id: ClientGroup["id"]) => everyone.find((g) => g.id === id)?.items.length ?? 0;
+  const revenue = revenueByMonth(payments, now);
+  const days = renewalDays(all, now, lastPaid);
+  const dueSoon = sumCents(days.map((d) => d.cents));
+  const busy = days.filter((d) => d.names.length);
+  const maxMonth = Math.max(1, ...revenue.months.map((m) => (revenue.main ? (m.cents[revenue.main] ?? 0) : 0)));
+
+  // The list: the state filter, the search and the filters.
+  let rows = all;
+  if (filter !== "all") {
+    const ids = new Set((await store.listClients({ filter, now })).map((r) => r.client.id));
+    rows = rows.filter((r) => ids.has(r.client.id));
   }
+  if (q) {
+    const key = encryptionKey();
+    const ids = new Set(searchClients(rows, q, "all", (l) => shownLicenseKey(l, key), 500).map((h) => h.row.client.id));
+    rows = rows.filter((r) => ids.has(r.client.id));
+  }
+  rows = filterClients(rows, filters);
+  const groups = groupClients(rows, now, periodStart);
+  const filtered = Boolean(q || filter !== "all" || filters.plan || filters.type || filters.country || filters.family);
+
+  const selected = selectedId ? (all.find((row) => row.client.id === selectedId) ?? null) : null;
+  const panelOpen = adding || selected !== null;
+
+  // The filters' choices, from the clients there are.
+  const planChoices = [...new Set(all.flatMap((r) => r.apps.flatMap((e) => (e.license ? [e.license.plan] : []))))].sort();
+  const typeChoices = [...new Map(all.flatMap((r) => r.apps.flatMap((e) => (e.app ? [[kindOf(e.app).id, appTypeName(e.app)] as const] : [])))).entries()].sort((a, b) => a[1].localeCompare(b[1]));
+  const countryChoices = [...new Set(all.flatMap((r) => (r.client.country ? [r.client.country.toUpperCase()] : [])))].sort((a, b) => countryName(a).localeCompare(countryName(b)));
+
+  const groupHint = (g: ClientGroup): string => {
+    if (g.id === "waiting") {
+      const oldest = g.items[0]!.row.client.createdAt;
+      const d = Math.floor((now.getTime() - oldest.getTime()) / 86_400_000);
+      return d < 1 ? "The oldest asked today" : `The oldest waited ${d === 1 ? "1 day" : `${d} days`}`;
+    }
+    const last = (items: GroupedRow[]) =>
+      sumCents(items.flatMap((i) => i.row.apps.flatMap((e) => {
+        const p = e.license ? lastPaid.get(`${i.row.client.id}:${e.license.appId ?? ""}`) : undefined;
+        return p ? [{ [p.currency]: p.amountCents }] : [];
+      })));
+    if (g.id === "renew") {
+      const due = money(last(g.items), revenue.main);
+      return due ? `${due} last paid, due within 30 days` : "Due within 30 days";
+    }
+    if (g.id === "expired") {
+      const risk = money(last(g.items), revenue.main);
+      return risk ? `${risk} last paid, at risk` : "Win them back";
+    }
+    if (g.id === "suspended") return "Paused by the team";
+    const apps = g.items.reduce((n, i) => n + i.health.apps, 0);
+    return `${apps === 1 ? "1 app" : `${apps} apps`} live`;
+  };
+
+  const selectStyle = "h-9 rounded-[10px] border border-line bg-white px-2.5 text-[13px] text-midnight";
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="m-0 text-[28px] font-extrabold">Clients</h1>
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="flex min-w-0 flex-col gap-1">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-[13px] font-semibold text-muted">
+            <Link href="/admin" className="text-muted no-underline hover:text-midnight">
+              Admin
+            </Link>
+            <Icon name="chevron_right" size={16} />
+            <span aria-current="page" className="text-midnight">
+              Clients
+            </span>
+          </nav>
+          <h1 className="m-0 text-[28px] font-extrabold">Clients</h1>
+        </div>
         {may("clients.edit") ? (
-          <Link href={query({ filter, q, add: "1" })} className={`${btn.primary} h-11`}>
-            <Icon name="add" size={20} />
+          <Link href={here({ add: "1", client: undefined })} className="ms-auto inline-flex h-11 items-center gap-2 rounded-xl bg-midnight px-[18px] text-[14px] font-bold text-ivory no-underline hover:text-ivory">
+            <Icon name="person_add" size={20} />
             Add client
           </Link>
         ) : null}
       </div>
-
-      <div className="flex flex-wrap items-center gap-2.5">
-        <nav aria-label="Filter clients" className="flex flex-wrap gap-2.5">
-          {FILTERS.map((f) => (
-            <Link
-              key={f.id}
-              href={query({ filter: f.id === "all" ? undefined : f.id, q })}
-              aria-current={filter === f.id ? "page" : undefined}
-              className={`flex h-9 items-center rounded-[18px] px-3.5 text-sm no-underline ${
-                filter === f.id
-                  ? "bg-midnight font-semibold text-white hover:text-white"
-                  : "border border-line bg-white text-midnight hover:border-midnight hover:text-midnight"
-              }`}
-            >
-              {f.label} <span className="ml-1.5 opacity-70">{counts[f.id]}</span>
-            </Link>
-          ))}
-        </nav>
-        <form role="search" action="/admin/clients" className="ml-auto flex w-full max-w-[320px] flex-[1_1_240px] gap-2">
-          {filter !== "all" ? <input type="hidden" name="filter" value={filter} /> : null}
-          <label className="flex-1">
-            <span className="sr-only">Search clients</span>
-            <input name="q" type="search" defaultValue={q} placeholder="Name, phone or website" className="input input-sm" />
-          </label>
-          <button type="submit" className={`${btn.secondary} h-11 px-3`} aria-label="Search">
-            <Icon name="search" size={20} />
-          </button>
-        </form>
-      </div>
-
-      {setupRequests.length ? (
-        <section aria-labelledby="h-setup-requests" className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-5">
-          <h2 id="h-setup-requests" className="m-0 text-[17px] font-bold">
-            WordPress set-up requests <span className="font-normal text-muted">{setupRequests.length}</span>
-          </h2>
-          <p className="m-0 text-sm text-muted">
-            These clients asked us to set up WordPress for their app. Message them on WhatsApp; when their site is ready, they choose
-            &ldquo;My WordPress site&rdquo; on their Website step.
-          </p>
-          <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
-            {setupRequests.map(({ client, user, app }) => (
-              <li key={app.id} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t border-line pt-2.5 text-sm">
-                <Link href={`/admin/clients/${client.id}`} className="font-semibold">
-                  {user.name}
-                </Link>
-                <span>{client.whatsapp}</span>
-                <span className="text-muted">{app.siteUrl ? hostOf(app.siteUrl) : hostOf(client.siteUrl)}</span>
-                <span className="text-muted">{appTypeName(app)}</span>
-                <span className="text-muted">Asked {formatDate(app.setupRequestedAt)}</span>
-                {app.setupNote ? <span className="basis-full text-ink-4">{app.setupNote}</span> : null}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
 
       {done ? (
         <Notice tone="success" icon="check_circle" role="status">
@@ -190,340 +233,317 @@ export default async function ClientsPage({ searchParams }: PageProps<"/admin/cl
         </Notice>
       ) : null}
 
-      <div className="flex flex-wrap items-start gap-5">
-        <section aria-label="Client list" className="relative min-w-0 flex-[999_1_560px] overflow-x-auto rounded-2xl border border-line bg-white">
-          {rows.length === 0 ? (
-            <p className="m-0 p-6 text-[15px] text-muted">{q ? `No clients match “${q}”.` : "No clients here yet."}</p>
-          ) : (
-            <table className="w-full min-w-[760px] border-collapse text-sm">
-              <thead>
-                <tr className="bg-sand text-left text-muted">
-                  <th scope="col" className="px-4 py-3 font-semibold">Client</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Website</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Apps</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Plan</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Status</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Latest build</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">
-                    <span className="sr-only">Actions</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => {
-                  const state = rowState(row, now);
-                  const isSelected = selected?.client.id === row.client.id;
-                  const appRows = row.apps.filter((e) => e.app);
-                  const planNames = [...new Set(row.apps.flatMap((e) => (e.license ? [planName(e.license.plan, plans)] : [])))];
-                  const latestBuild = latestBuildOf(row);
-                  return (
-                    <tr key={row.client.id} className={`border-t border-line-soft ${state === "pending" || isSelected ? "bg-peach-soft" : ""}`}>
-                      <td className="px-4 py-3.5">
-                        <div className="flex flex-col">
-                          <Link href={`/admin/clients/${row.client.id}`} className="font-bold">
-                            {row.user.name}
-                          </Link>
-                          <span className="text-xs text-muted">{row.client.whatsapp}</span>
-                        </div>
-                      </td>
-                      <td className="max-w-[220px] px-4 py-3.5">
-                        <span className="block truncate" title={hostOf(row.client.siteUrl)}>
-                          {hostOf(row.client.siteUrl)}
-                        </span>
-                      </td>
-                      <td className="px-4 py-3.5">
-                        {appRows.length === 0 ? (
-                          <span className="text-muted">None yet</span>
-                        ) : (
-                          <div className="flex flex-col gap-0.5">
-                            {appRows.length > 1 ? <span className="font-semibold">{appRows.length} apps</span> : null}
-                            {appRows.map((e) => (
-                              <span key={e.app!.id} className="flex flex-wrap items-center gap-1.5 text-xs text-muted">
-                                {/* 103R A Yallapp Studio project, apart from the regular apps. */}
-                                {e.app!.section === "studio" ? <span className="rounded-md bg-midnight px-1.5 py-px text-[10px] font-bold tracking-wide text-white">STUDIO</span> : null}
-                                {appLabel(e.app)} · {ACCOUNT_STATE_LABEL[appState(row.client, e.license, now)]}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-                      </td>
-                      <td className={`px-4 py-3.5 ${planNames.length ? "" : "text-muted"}`}>{planNames.length ? planNames.join(", ") : planName(null, plans)}</td>
-                      <td className="px-4 py-3.5">
-                        <Badge tone={stateTone(state)}>{ACCOUNT_STATE_LABEL[state]}</Badge>
-                      </td>
-                      <td className="px-4 py-3.5">
-                        {latestBuild ? (
-                          <>
-                            <BuildStatusText status={latestBuild.status} /> · {latestBuild.versionName}
-                          </>
-                        ) : (
-                          <span className="text-muted">None</span>
-                        )}
-                      </td>
-                      <td className="px-4 py-3.5">
-                        <Link
-                          href={query({ filter: filter === "all" ? undefined : filter, q, client: row.client.id })}
-                          aria-label={`${state === "pending" ? "Activate" : state === "expired" ? "Renew" : "Manage"} ${row.user.name}`}
-                          className={`inline-flex h-[34px] items-center rounded-lg px-3.5 text-[13px] no-underline ${
-                            state === "pending"
-                              ? "bg-midnight font-bold text-white hover:text-white"
-                              : "border border-line-strong bg-white font-semibold text-midnight hover:border-midnight hover:text-midnight"
-                          }`}
-                        >
-                          {state === "pending" ? "Activate" : state === "expired" ? "Renew" : "Manage"}
-                        </Link>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          )}
-        </section>
-
-        <aside aria-labelledby="h-panel" className="flex min-w-0 flex-[1_1_300px] flex-col gap-3.5 rounded-2xl border border-line bg-white p-5">
-          {adding ? (
-            <>
-              <h2 id="h-panel" className="m-0 text-[17px] font-bold">
-                Add a client
-              </h2>
-              <AddClientForm />
-            </>
-          ) : selected ? (
-            <ClientPanel
-              row={selected}
-              now={now}
-              may={{ license: may("clients.license"), suspend: may("clients.suspend"), edit: may("clients.edit") }}
-            />
-          ) : (
-            <>
-              <h2 id="h-panel" className="m-0 text-[17px] font-bold">
-                Activate or manage
-              </h2>
-              <p className="m-0 text-sm leading-relaxed text-muted">
-                Choose a client in the list. Pending clients show up here after they sign up and message us on WhatsApp.
-              </p>
-            </>
-          )}
-        </aside>
-      </div>
-    </>
-  );
-}
-
-async function ClientPanel({ row, now, may }: { row: ClientRow; now: Date; may: { license: boolean; suspend: boolean; edit: boolean } }) {
-  const { client, user } = row;
-  // With one app (or none yet) the panel handles its plan; several apps are each handled on the client's page.
-  const several = row.apps.filter((e) => e.app).length > 1;
-  const only = several ? null : (row.apps[0] ?? null);
-  const app = only?.app ?? null;
-  const license = only?.license ?? null;
-  const activation = only?.activation ?? null;
-  const state = several ? rowState(row, now) : appState(client, license, now);
-  const store = await getStore();
-  const plans = await getPlans(store);
-  const payments = await store.listPlanPayments({ clientId: client.id, limit: 5 });
-  const steps = stepStatus(app, license?.plan ?? null);
-  const stepsDone = SETUP_STEPS.filter((s) => steps[s]).length;
-  const base = license && license.expiresAt > now ? license.expiresAt : now;
-  const nextYear = new Date(base);
-  nextYear.setUTCFullYear(nextYear.getUTCFullYear() + 1);
-  const key = license ? (shownLicenseKey(license, encryptionKey()) ?? "Can't be shown: make a new license key to replace it.") : null;
-  const accountWide = rowState(row, now);
-  const title = accountWide === "pending" ? "Activate" : accountWide === "expired" ? "Renew" : "Manage";
-
-  return (
-    <>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="h-panel" className="m-0 text-[17px] font-bold">
-          {title} {user.name}
-        </h2>
-        <Badge tone={stateTone(state)}>{ACCOUNT_STATE_LABEL[state]}</Badge>
-      </div>
-      <Link href={`/admin/clients/${client.id}`} className="text-sm font-semibold">
-        Open {user.name}&apos;s page
-      </Link>
-      {may.edit ? (
-        <form action={manageClientAction} className="flex flex-col gap-1.5">
-          <input type="hidden" name="clientId" value={client.id} />
-          <SubmitButton className="h-11">
-            <Icon name="key" size={20} />
-            Manage their app
-          </SubmitButton>
-          <span className="text-xs leading-normal text-muted">
-            Opens {user.name}&apos;s dashboard: app type, website, branding, store listing, publishing, products, payments, app sign-in and
-            notifications.
-          </span>
-        </form>
-      ) : null}
-      <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-sm">
-        <dt className="text-muted">Email</dt>
-        <dd className="m-0 break-all">
-          <a href={`mailto:${user.email}`}>{user.email}</a>
-        </dd>
-        <dt className="text-muted">WhatsApp</dt>
-        <dd className="m-0">
-          <a href={`https://wa.me/${client.whatsapp.replace(/\D/g, "")}`}>{client.whatsapp}</a>
-        </dd>
-        <dt className="text-muted">Website</dt>
-        <dd className="m-0 break-all">{client.siteUrl}</dd>
-        <dt className="text-muted">Signed up</dt>
-        <dd className="m-0">{formatDate(client.createdAt)}</dd>
-        {several ? (
-          <>
-            <dt className="text-muted">Apps</dt>
-            <dd className="m-0">
-              <ul className="m-0 flex list-none flex-col gap-1 p-0">
-                {row.apps
-                  .filter((e) => e.app)
-                  .map((e) => {
-                    const appStateNow = appState(client, e.license, now);
-                    return (
-                      <li key={e.app!.id} className="flex flex-wrap items-center gap-1.5">
-                        <span className="font-semibold">{appLabel(e.app)}</span>
-                        <Badge tone={stateTone(appStateNow)}>{ACCOUNT_STATE_LABEL[appStateNow]}</Badge>
-                        <span className="text-muted">{e.license ? `${planName(e.license.plan, plans)} ${isLifetimeEnd(e.license.expiresAt) ? "for life" : `until ${formatDate(e.license.expiresAt)}`}` : "No plan yet"}</span>
-                      </li>
-                    );
-                  })}
-              </ul>
-            </dd>
-          </>
-        ) : app ? (
-          <>
-            <dt className="text-muted">App</dt>
-            <dd className="m-0">{appLabel(app)}</dd>
-          </>
-        ) : null}
-        {license ? (
-          <>
-            <dt className="text-muted">Plan</dt>
-            <dd className="m-0">
-              {planName(license.plan, plans)} {isLifetimeEnd(license.expiresAt) ? "for life" : `until ${formatDate(license.expiresAt)}`}
-            </dd>
-            <dt className="text-muted">License</dt>
-            <dd className="m-0 font-mono text-[13px] break-all">{key}</dd>
-            <dt className="text-muted">Site</dt>
-            <dd className="m-0 break-all">
-              {activation ? `${activation.siteUrl} · plugin ${activation.pluginVersion} · checked ${formatDateTime(activation.lastCheckedAt)}` : "Not activated"}
-            </dd>
-          </>
-        ) : null}
-        {app ? (
-          <>
-            <dt className="text-muted">Content from</dt>
-            <dd className="m-0">
-              {contentSource(app)}
-            </dd>
-          </>
-        ) : null}
-        {several ? null : (
-          <>
-            <dt className="text-muted">App setup</dt>
-            <dd className="m-0">
-              {stepsDone} of {SETUP_STEPS.length} steps
-            </dd>
-          </>
-        )}
-      </dl>
-
-      {several ? (
-        <p className="m-0 border-t border-line-soft pt-3.5 text-sm leading-relaxed text-muted">
-          Each app has its own plan and license. Activate, renew or change them on{" "}
-          <Link href={`/admin/clients/${client.id}`} className="font-semibold">
-            {user.name}&apos;s page
-          </Link>
-          .
-        </p>
-      ) : state !== "suspended" && may.license ? (
-        <div className="flex flex-col gap-3.5 border-t border-line-soft pt-3.5">
-          <ActivateForm
-            clientId={client.id}
-            appId={app?.id ?? null}
-            plan={license?.plan ?? (app?.section === "studio" ? "studio_1" : "pro")}
-            activeUntil={isoDate(nextYear)}
-            pending={!license}
-            planNames={planNamesOf(plans)}
-            family={app?.section === "studio" ? "studio" : "regular"}
-            shown={plansShown(app?.section === "studio" ? "studio" : "regular", (await platformSetting(store, "plans"))?.value, license?.plan)}
-          />
+      <section aria-label="Business at a glance" className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))] lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <div className="flex min-w-0 flex-col gap-3.5 rounded-[18px] border border-line bg-white px-5 py-[18px]">
+          <div className="flex flex-wrap items-end gap-x-7 gap-y-3">
+            <div>
+              <h2 className="m-0 text-[12px] font-semibold tracking-[0.06em] text-muted uppercase">Revenue · last 12 months</h2>
+              <div className="mt-1 text-[32px] font-extrabold tracking-[-0.02em] tabular-nums" data-revenue="">
+                {revenue.main ? formatAmount(revenue.totals[revenue.main]!, revenue.main) : formatAmount(0, "USD")}
+              </div>
+              {Object.keys(revenue.totals).length > 1 ? (
+                <div className="text-[12.5px] text-muted">
+                  Also {money(Object.fromEntries(Object.entries(revenue.totals).filter(([c]) => c !== revenue.main)), null)}
+                </div>
+              ) : null}
+            </div>
+            <dl className="m-0 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-muted">
+              {(
+                [
+                  ["Active", count("live") + count("renew"), "text-midnight"],
+                  ["Waiting", count("waiting"), "text-info"],
+                  ["Renew ≤30d", count("renew"), "text-warn"],
+                  ["Expired", count("expired"), "text-danger"],
+                ] as const
+              ).map(([label, value, color]) => (
+                <div key={label} className="flex flex-col-reverse">
+                  <dt>{label}</dt>
+                  <dd className={`m-0 text-[18px] font-bold tabular-nums ${color}`}>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="grid h-[110px] grid-cols-12 items-end gap-1.5 sm:gap-2" role="img" aria-label={`Revenue by month${revenue.main ? ` in ${revenue.main}` : ""}: ${revenue.months.map((m) => `${m.label} ${revenue.main ? formatAmount(m.cents[revenue.main] ?? 0, revenue.main) : 0}`).join(", ")}`}>
+            {revenue.months.map((m, i) => {
+              const v = revenue.main ? (m.cents[revenue.main] ?? 0) : 0;
+              return (
+                <div key={m.key} className="flex h-full flex-col justify-end gap-1.5">
+                  <div className={`rounded-md ${i === 11 ? "bg-midnight" : "bg-line-strong"}`} style={{ height: `${Math.max(v ? 4 : 2, Math.round((v / maxMonth) * 84))}px` }} />
+                  <span className="text-center text-[10.5px] text-muted">{m.label}</span>
+                </div>
+              );
+            })}
+          </div>
         </div>
-      ) : null}
 
-      {may.edit ? (
-        <details className="border-t border-line-soft pt-3.5">
-          <summary className="cursor-pointer text-sm font-semibold">Edit details</summary>
-          <div className="pt-3">
-            <ClientDetailsForm clientId={client.id} name={user.name} whatsapp={client.whatsapp} siteUrl={client.siteUrl} country={client.country ?? null} countries={countryOptions("en")} />
+        <div className="flex min-w-0 flex-col gap-3 rounded-[18px] border border-line bg-white px-5 py-[18px]">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="m-0 text-[12px] font-semibold tracking-[0.06em] text-muted uppercase">Renewals · next 14 days</h2>
+            <span className="text-[13px] font-bold text-warn">{money(dueSoon, revenue.main) || "Nothing due"}</span>
+          </div>
+          <ol className="m-0 grid list-none grid-cols-7 gap-1.5 p-0">
+            {days.map((d) => {
+              const hot = d.names.length > 0;
+              return (
+                <li
+                  key={d.date.toISOString()}
+                  title={hot ? `${d.names.join(", ")}${money(d.cents, revenue.main) ? ` · ${money(d.cents, revenue.main)}` : ""}` : undefined}
+                  className={`flex h-11 flex-col items-center justify-center rounded-[9px] border ${hot ? "border-warn/40 bg-warn-bg" : "border-line bg-sand"}`}
+                >
+                  <span className="text-[10px] text-muted">{d.weekday}</span>
+                  <span className={`text-[13px] font-bold ${hot ? "text-warn" : "text-ink-3"}`}>
+                    {d.day}
+                    {hot ? <span className="sr-only">: {d.names.join(", ")}</span> : null}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+          <p className="m-0 text-[12.5px] leading-normal text-muted">
+            {busy.length === 0
+              ? "No plan ends in the next 14 days."
+              : busy.slice(0, 4).map((d, i) => (
+                  <span key={d.date.toISOString()}>
+                    {i > 0 ? " · " : ""}
+                    {d.weekday} {d.day}:{" "}
+                    {d.names.map((name, j) => (
+                      <span key={name}>
+                        {j > 0 ? ", " : ""}
+                        <strong className="text-midnight">{name}</strong>
+                      </span>
+                    ))}
+                  </span>
+                ))}
+            {busy.length > 4 ? ` · and ${busy.length - 4} more days` : ""}
+          </p>
+        </div>
+      </section>
+
+      {setupRequests.length ? (
+        <details open className="group/setup rounded-2xl border border-line bg-white">
+          <summary className="flex cursor-pointer list-none items-center gap-2.5 px-5 py-3.5">
+            <Icon name="chevron_right" size={18} className="text-muted transition-transform group-open/setup:rotate-90" />
+            <h2 id="h-setup-requests" className="m-0 text-[15px] font-bold">
+              WordPress set-up requests <span className="font-normal text-muted">{setupRequests.length}</span>
+            </h2>
+          </summary>
+          <div className="flex flex-col gap-3 border-t border-line px-5 py-4">
+            <p className="m-0 text-sm text-muted">
+              These clients asked us to set up WordPress for their app. Message them on WhatsApp; when their site is ready, they choose &ldquo;My WordPress site&rdquo; on their Website step.
+            </p>
+            <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
+              {setupRequests.map(({ client, user, app }) => (
+                <li key={app.id} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t border-line-soft pt-2.5 text-sm">
+                  <Link href={`/admin/clients/${client.id}`} className="font-semibold">
+                    {user.name}
+                  </Link>
+                  <a href={`https://wa.me/${client.whatsapp.replace(/\D/g, "")}`}>{client.whatsapp}</a>
+                  <span className="text-muted">{app.siteUrl ? hostOf(app.siteUrl) : hostOf(client.siteUrl)}</span>
+                  <span className="text-muted">{appTypeName(app)}</span>
+                  <span className="text-muted">Asked {formatDate(app.setupRequestedAt)}</span>
+                  {app.setupNote ? <span className="basis-full text-ink-4">{app.setupNote}</span> : null}
+                </li>
+              ))}
+            </ul>
           </div>
         </details>
       ) : null}
 
-      {payments.length ? (
-        <div className="flex flex-col gap-1.5 border-t border-line-soft pt-3.5">
-          <span className="text-sm font-semibold">Card payments</span>
-          <ul className="m-0 flex list-none flex-col gap-1 p-0 text-[13px]">
-            {payments.map((p) => (
-              <li key={p.id} className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                <Badge tone={PAYMENT_TONE[p.status]}>{PAYMENT_STATUS[p.status]}</Badge>
-                <span>
-                  {formatAmount(p.amountCents, p.currency)} · {planName(p.plan, plans)} · {formatDateTime(p.paidAt ?? p.createdAt)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-
-      {client.paymentNote ? (
-        <div className="flex flex-col gap-1 border-t border-line-soft pt-3.5">
-          <span className="text-sm font-semibold">Payment notes</span>
-          <p className="m-0 text-[13px] leading-relaxed whitespace-pre-wrap text-ink-4">{client.paymentNote}</p>
-        </div>
-      ) : null}
-
-      {accountWide !== "pending" && (may.license || may.suspend || may.edit) ? (
-        <div className="flex flex-col gap-2 border-t border-line-soft pt-3.5">
-          <span className="text-sm font-semibold">More actions</span>
-          <div className="flex flex-wrap gap-2">
-            {!may.suspend ? null : client.status === "suspended" ? (
-              <form action={reinstateClientAction}>
-                <input type="hidden" name="clientId" value={client.id} />
-                <SubmitButton variant="secondary" className="h-9 px-3 text-sm">Reinstate</SubmitButton>
-              </form>
-            ) : (
-              <form action={suspendClientAction}>
-                <input type="hidden" name="clientId" value={client.id} />
-                <SubmitButton variant="danger" className="h-9 px-3 text-sm">Suspend</SubmitButton>
-              </form>
-            )}
-            {app && may.edit ? (
-              <form action={setHostedApiAction}>
-                <input type="hidden" name="clientId" value={client.id} />
-                <input type="hidden" name="appId" value={app.id} />
-                <input type="hidden" name="hosted" value={app.backend === "hosted" ? "0" : "1"} />
-                <SubmitButton variant="secondary" className="h-9 px-3 text-sm">
-                  {app.backend === "hosted" ? "Stop the hosted API" : "Use the hosted API"}
-                </SubmitButton>
-              </form>
-            ) : null}
-            {activation && may.license ? (
-              <form action={releaseClientSiteAction}>
-                <input type="hidden" name="clientId" value={client.id} />
-                {app ? <input type="hidden" name="appId" value={app.id} /> : null}
-                <SubmitButton variant="secondary" className="h-9 px-3 text-sm">Release website</SubmitButton>
-              </form>
-            ) : null}
-            {license && may.license ? (
-              <form action={regenerateKeyAction}>
-                <input type="hidden" name="clientId" value={client.id} />
-                {app ? <input type="hidden" name="appId" value={app.id} /> : null}
-                <SubmitButton variant="secondary" className="h-9 px-3 text-sm">New license key</SubmitButton>
-              </form>
-            ) : null}
+      <div className="flex flex-wrap items-start gap-5">
+        <section aria-label="Client list" className="min-w-0 flex-[999_1_560px] overflow-hidden rounded-[20px] border border-line bg-white">
+          <div className="flex flex-col gap-3 border-b border-line px-[18px] py-3.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="m-0 me-2 text-[16px] font-bold">Clients</h2>
+              <nav aria-label="Filter clients" className="flex flex-wrap gap-1.5">
+                {FILTERS.map((f) => (
+                  <Link
+                    key={f.id}
+                    href={here({ filter: f.id === "all" ? undefined : f.id })}
+                    aria-current={filter === f.id ? "page" : undefined}
+                    className={`flex h-[34px] items-center rounded-[10px] px-3 text-[13px] no-underline ${filter === f.id ? "bg-midnight font-semibold text-ivory hover:text-ivory" : "border border-line text-ink-3 hover:border-midnight hover:text-midnight"}`}
+                  >
+                    {f.label} <span className="ms-1.5 opacity-70">{counts[f.id]}</span>
+                  </Link>
+                ))}
+              </nav>
+              <span className="ms-auto text-[12.5px] text-muted">Grouped by what to do next · sorted by urgency</span>
+            </div>
+            <form role="search" action="/admin/clients" className="flex flex-wrap items-center gap-2">
+              {filter !== "all" ? <input type="hidden" name="filter" value={filter} /> : null}
+              <label className="flex min-w-[200px] flex-[1_1_220px]">
+                <span className="sr-only">Search clients</span>
+                <input name="q" type="search" defaultValue={q} placeholder="Name, phone, website, app or key" className="h-9 w-full rounded-[10px] border border-line bg-white px-3 text-[13px] text-midnight" />
+              </label>
+              <label className="flex items-center gap-1.5 text-[13px] text-ink-3">
+                <Icon name="sell" size={17} />
+                <span className="sr-only">Plan</span>
+                <select name="plan" defaultValue={filters.plan ?? ""} className={selectStyle}>
+                  <option value="">Every plan</option>
+                  {planChoices.map((p) => (
+                    <option key={p} value={p}>
+                      {planName(p, plans)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="flex items-center gap-1.5 text-[13px] text-ink-3">
+                <Icon name="apps" size={17} />
+                <span className="sr-only">App type</span>
+                <select name="type" defaultValue={filters.type ?? ""} className={selectStyle}>
+                  <option value="">Every app type</option>
+                  {typeChoices.map(([id, name]) => (
+                    <option key={id} value={id}>
+                      {name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="flex items-center gap-1.5 text-[13px] text-ink-3">
+                <Icon name="public" size={17} />
+                <span className="sr-only">Country</span>
+                <select name="country" defaultValue={filters.country?.toUpperCase() ?? ""} className={selectStyle}>
+                  <option value="">Every country</option>
+                  {countryChoices.map((c) => (
+                    <option key={c} value={c}>
+                      {countryName(c)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="flex items-center gap-1.5 text-[13px] text-ink-3">
+                <Icon name="deployed_code" size={17} />
+                <span className="sr-only">Studio or regular</span>
+                <select name="family" defaultValue={filters.family ?? ""} className={selectStyle}>
+                  <option value="">Studio and regular</option>
+                  <option value="studio">Studio projects</option>
+                  <option value="regular">Regular apps</option>
+                </select>
+              </label>
+              <button type="submit" aria-label="Search" className="flex h-9 cursor-pointer items-center gap-1.5 rounded-[10px] border border-line bg-white px-3 text-[13px] font-semibold text-midnight hover:border-midnight">
+                <Icon name="search" size={17} />
+                Apply
+              </button>
+              {filtered ? (
+                <Link href="/admin/clients" className="text-[13px] font-semibold">
+                  Clear
+                </Link>
+              ) : null}
+            </form>
           </div>
-        </div>
-      ) : null}
+
+          {groups.length === 0 ? (
+            <p className="m-0 p-6 text-[15px] text-muted">{q ? `No clients match “${q}”.` : filtered ? "No clients match these filters." : "No clients here yet."}</p>
+          ) : (
+            groups.map((g) => (
+              <details key={g.id} open className="group/g border-t border-line first:border-t-0" data-group={g.id}>
+                <summary className="flex cursor-pointer list-none items-center gap-2.5 bg-sand px-[18px] py-3 text-midnight">
+                  <Icon name="chevron_right" size={18} className="text-muted transition-transform group-open/g:rotate-90" />
+                  <span aria-hidden="true" className={`h-2 w-2 rounded-full ${TONE_DOT[g.tone]}`} />
+                  <h3 className="m-0 text-[13.5px] font-bold">{g.title}</h3>
+                  <span className="text-[12.5px] text-muted">{g.items.length}</span>
+                  <span className="ms-auto hidden text-[12.5px] text-muted sm:inline">{groupHint(g)}</span>
+                </summary>
+                <ul className="m-0 list-none p-0">
+                  {g.items.map(({ row, health }) => {
+                    const name = row.user.name;
+                    const planNames = [...new Set(row.apps.flatMap((e) => (e.license ? [planName(e.license.plan, plans)] : [])))];
+                    const isSelected = selected?.client.id === row.client.id;
+                    const primary = health.action;
+                    return (
+                      <li
+                        key={row.client.id}
+                        data-client-row={row.client.id}
+                        className={`grid items-center gap-x-4 gap-y-2.5 border-t border-line px-[18px] py-3 [grid-template-columns:minmax(0,1fr)_auto] md:[grid-template-columns:minmax(200px,2.2fr)_minmax(110px,1fr)_minmax(150px,1.4fr)_minmax(120px,1.2fr)_auto] ${isSelected ? "bg-peach-soft" : ""}`}
+                      >
+                        <div className="flex min-w-0 items-center gap-3">
+                          <span aria-hidden="true" className={`flex h-[38px] w-[38px] flex-none items-center justify-center rounded-xl text-[13px] font-extrabold text-[#12131f] ${AVATAR_TILE[avatarTone(row.client.id)]}`}>
+                            {initials(name)}
+                          </span>
+                          <span className="min-w-0">
+                            <Link href={`/admin/clients/${row.client.id}`} className="block truncate text-[14px] font-bold text-midnight no-underline hover:underline">
+                              {name}
+                            </Link>
+                            <span className="block truncate text-[12.5px] text-muted">
+                              {hostOf(row.client.siteUrl)} · {countryName(row.client.country)}
+                            </span>
+                          </span>
+                        </div>
+                        <div className="order-last col-span-2 flex flex-wrap items-center gap-x-4 gap-y-2 md:order-none md:col-span-1 md:block">
+                          <span className="flex items-center gap-2 text-[13px]">
+                            <Icon name="apps" size={18} className="text-muted" />
+                            <span className="font-semibold">{appCountLabel(health.apps)}</span>
+                            {/* 103R Yallapp Studio projects, apart from the regular apps. */}
+                            {health.studio ? <span className="rounded-[5px] bg-midnight px-1.5 py-px text-[9.5px] font-extrabold tracking-[0.06em] text-ivory">STUDIO</span> : null}
+                          </span>
+                        </div>
+                        <div className="order-last col-span-2 md:order-none md:col-span-1">
+                          <div className="text-[13px] font-semibold">{planNames.length ? planNames.join(", ") : "No plan yet"}</div>
+                          <div className="mt-1.5 flex items-center gap-2">
+                            <div className="h-1 max-w-[120px] flex-1 rounded bg-line-soft" aria-hidden="true">
+                              <div className={`h-1 rounded ${TONE_BAR[health.group === "live" ? "ok" : health.dueTone === "muted" ? "muted" : health.dueTone]}`} style={{ width: `${Math.round((health.group === "waiting" ? 0.08 : health.used) * 100)}%` }} />
+                            </div>
+                            <span className={`text-[11.5px] font-semibold ${TONE_TEXT[health.dueTone]}`}>{health.due}</span>
+                          </div>
+                        </div>
+                        <div className="order-last col-span-2 flex items-center gap-1.5 text-[12.5px] text-muted md:order-none md:col-span-1">
+                          <Icon name={SIGNAL_ICON[health.signal.kind] ?? "info"} size={16} className={TONE_TEXT[health.signal.tone]} />
+                          <span className={health.signal.tone === "bad" ? "font-semibold text-danger" : ""}>{health.signal.text}</span>
+                        </div>
+                        <div className="flex items-center justify-end gap-1.5">
+                          <a
+                            href={`https://wa.me/${row.client.whatsapp.replace(/\D/g, "")}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`WhatsApp ${name}`}
+                            title={`WhatsApp ${row.client.whatsapp}`}
+                            className="flex h-[34px] w-[34px] items-center justify-center rounded-[10px] border border-line text-ink-3 no-underline hover:border-midnight hover:text-midnight"
+                          >
+                            <Icon name="chat" size={18} />
+                          </a>
+                          {may("clients.edit") ? (
+                            <form action={manageClientAction}>
+                              <input type="hidden" name="clientId" value={row.client.id} />
+                              <button type="submit" aria-label={`Open ${name}'s account as the client`} title="Open as the client" className="flex h-[34px] w-[34px] cursor-pointer items-center justify-center rounded-[10px] border border-line bg-transparent text-ink-3 hover:border-midnight hover:text-midnight">
+                                <Icon name="login" size={18} />
+                              </button>
+                            </form>
+                          ) : null}
+                          <Link
+                            href={here({ client: row.client.id, add: undefined })}
+                            aria-label={`${primary} ${name}`}
+                            className={`inline-flex h-[34px] min-w-[84px] items-center justify-center rounded-[10px] px-3 text-[12.5px] font-bold no-underline ${primary === "Manage" ? "border border-line text-midnight hover:border-midnight hover:text-midnight" : "bg-midnight text-ivory hover:text-ivory"}`}
+                          >
+                            {primary}
+                          </Link>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </details>
+            ))
+          )}
+        </section>
+
+        {panelOpen ? (
+          <aside aria-labelledby="h-panel" className="flex min-w-0 flex-[1_1_300px] flex-col gap-3.5 rounded-2xl border border-line bg-white p-5 md:sticky md:top-20">
+            <Link href={here({ client: undefined, add: undefined })} className="flex items-center gap-1 self-end text-[13px] font-semibold no-underline">
+              <Icon name="close" size={18} />
+              Close
+            </Link>
+            {adding ? (
+              <>
+                <h2 id="h-panel" className="m-0 text-[17px] font-bold">
+                  Add a client
+                </h2>
+                <AddClientForm />
+              </>
+            ) : selected ? (
+              <ClientPanel row={selected} now={now} may={{ license: may("clients.license"), suspend: may("clients.suspend"), edit: may("clients.edit") }} />
+            ) : null}
+          </aside>
+        ) : null}
+      </div>
     </>
   );
 }
