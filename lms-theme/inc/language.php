@@ -2,7 +2,10 @@
 /**
  * Site languages: a light built-in language switcher (English, Arabic,
  * Turkish, French) for the interface language, chosen with ?lang= and kept in
- * a cookie; WPML, Polylang and TranslatePress take over when they run. Also
+ * a cookie. When Yalla LMS translates the site's content (Yalla Admin ›
+ * Translations), it owns the language: addresses per language, the switcher's
+ * links and the theme's texts; WPML, Polylang and TranslatePress take over
+ * when they run. Also
  * the "Arabic uses right-to-left" option, Customizer texts registered with
  * the translation plugins, and a main, footer and legal menu per language.
  *
@@ -43,7 +46,58 @@ function yalla_theme_running_translation_plugins() {
  * @return bool
  */
 function yalla_theme_translation_plugin_present() {
-	return defined( 'ICL_SITEPRESS_VERSION' ) || function_exists( 'pll_current_language' ) || class_exists( 'TRP_Translate_Press' );
+	return yalla_theme_lms_languages() || defined( 'ICL_SITEPRESS_VERSION' ) || function_exists( 'pll_current_language' ) || class_exists( 'TRP_Translate_Press' );
+}
+
+/**
+ * Does Yalla LMS translate the site's content (and so own the language)?
+ *
+ * @return bool
+ */
+function yalla_theme_lms_languages() {
+	return function_exists( 'yalla_lms_languages_active' ) && yalla_lms_languages_active();
+}
+
+/**
+ * Extra languages that get their own menus: key => name.
+ *
+ * @return array<string,string>
+ */
+function yalla_theme_menu_languages() {
+	$out = array();
+	if ( yalla_theme_lms_languages() && function_exists( 'yalla_lms_languages' ) ) {
+		foreach ( (array) yalla_lms_languages() as $l ) {
+			if ( empty( $l['default'] ) ) {
+				$out[ (string) $l['slug'] ] = (string) $l['name'];
+			}
+		}
+		return $out;
+	}
+	if ( ! yalla_theme_builtin_languages() ) {
+		return $out;
+	}
+	$table   = yalla_theme_language_table();
+	$default = yalla_theme_default_language();
+	foreach ( yalla_theme_site_languages() as $key ) {
+		if ( $key !== $default ) {
+			$out[ $key ] = $table[ $key ][1];
+		}
+	}
+	return $out;
+}
+
+/**
+ * Key of the extra language read now ('' for the site's own).
+ *
+ * @return string
+ */
+function yalla_theme_other_language() {
+	if ( yalla_theme_lms_languages() && function_exists( 'yalla_lms_current_locale' ) && function_exists( 'yalla_lms_languages' ) ) {
+		$all = (array) yalla_lms_languages();
+		$cur = (string) yalla_lms_current_locale();
+		return isset( $all[ $cur ] ) && empty( $all[ $cur ]['default'] ) ? (string) $all[ $cur ]['slug'] : '';
+	}
+	return yalla_theme_visitor_language();
 }
 
 /**
@@ -155,6 +209,12 @@ function yalla_theme_visitor_language() {
  * @return string
  */
 function yalla_theme_current_language() {
+	if ( yalla_theme_lms_languages() && function_exists( 'yalla_lms_current_locale' ) ) {
+		$lms = yalla_theme_lang_of_locale( (string) yalla_lms_current_locale() );
+		if ( '' !== $lms ) {
+			return $lms;
+		}
+	}
 	if ( function_exists( 'pll_current_language' ) ) {
 		$pll = yalla_theme_lang_of_locale( (string) pll_current_language( 'locale' ) );
 		if ( '' !== $pll ) {
@@ -304,24 +364,20 @@ add_filter( 'yalla_theme_languages', 'yalla_theme_builtin_language_list', 5 );
  * and legal menu locations (Appearance › Menus). Empty ones use the main menu.
  */
 function yalla_theme_language_menus() {
-	if ( ! yalla_theme_builtin_languages() ) {
+	$langs = yalla_theme_menu_languages();
+	if ( ! $langs ) {
 		return;
 	}
-	$table   = yalla_theme_language_table();
-	$default = yalla_theme_default_language();
-	$names   = array(
+	$names = array(
 		'primary' => __( 'Main menu', 'yalla' ),
 		'footer'  => __( 'Footer columns', 'yalla' ),
 		'legal'   => __( 'Footer legal links', 'yalla' ),
 	);
-	$extra   = array();
-	foreach ( yalla_theme_site_languages() as $key ) {
-		if ( $key === $default ) {
-			continue;
-		}
+	$extra = array();
+	foreach ( $langs as $key => $lang_name ) {
 		foreach ( $names as $loc => $label ) {
 			/* translators: 1: menu location, 2: language name */
-			$extra[ $loc . '__' . $key ] = sprintf( __( '%1$s (%2$s)', 'yalla' ), $label, $table[ $key ][1] );
+			$extra[ $loc . '__' . $key ] = sprintf( __( '%1$s (%2$s)', 'yalla' ), $label, $lang_name );
 		}
 	}
 	if ( $extra ) {
@@ -337,7 +393,7 @@ add_action( 'after_setup_theme', 'yalla_theme_language_menus', 20 );
  * @return array|false
  */
 function yalla_theme_language_menu_locations( $locations ) {
-	$key = yalla_theme_visitor_language();
+	$key = yalla_theme_other_language();
 	if ( '' === $key || ! is_array( $locations ) || is_admin() || is_customize_preview() ) {
 		return $locations;
 	}
@@ -439,7 +495,7 @@ add_action( 'wp', 'yalla_theme_translate_mods' );
  * @return string
  */
 function yalla_theme_system_page_title( $title, $post_id = 0 ) {
-	if ( is_admin() || ! $post_id || '' === yalla_theme_visitor_language() || 'page' !== get_post_type( $post_id ) ) {
+	if ( is_admin() || ! $post_id || '' === yalla_theme_other_language() || 'page' !== get_post_type( $post_id ) ) {
 		return $title;
 	}
 	$map = array(

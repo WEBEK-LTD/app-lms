@@ -86,7 +86,7 @@ final class Exams {
 		}
 		$s                 = Exam::settings( $id );
 		$tot               = Exam::totals( $id );
-		$item['title']     = $p->post_title;
+		$item['title']     = \YallaLMS\I18n\Content::title( $p );
 		$item['status']    = $p->post_status;
 		$item['url']       = get_permalink( $p );
 		$item['questions'] = $tot['questions'];

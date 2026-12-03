@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla LMS 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yalla-lms\n"
-"POT-Creation-Date: 2026-12-02T06:51:38+00:00\n"
+"POT-Creation-Date: 2026-12-03T19:59:22+00:00\n"
 "PO-Revision-Date: 2026-12-01 05:48+0000\n"
 "Last-Translator: Yallapp\n"
 "Language-Team: Turkish\n"
@@ -61,7 +61,7 @@ msgstr ""
 
 #. translators: 1: published 2: all
 #. translators: %s: number
-#: includes/admin/class-access.php:58 includes/admin/class-yalla-admin.php:295
+#: includes/admin/class-access.php:58 includes/admin/class-yalla-admin.php:334
 #: templates/admin/courses.php:148 templates/admin/instructors.php:98
 #: templates/admin/instructors.php:219 templates/admin/students.php:78
 #: templates/admin/students.php:203
@@ -77,7 +77,7 @@ msgstr ""
 "sızdırılan ekran görüntülerinin izini sürme."
 
 #. translators: %s: number
-#: includes/admin/class-access.php:63 includes/admin/class-yalla-admin.php:295
+#: includes/admin/class-access.php:63 includes/admin/class-yalla-admin.php:334
 #: includes/courses/class-profiles.php:473
 #: includes/marketing/class-audience.php:291
 #: includes/seo/class-sitemap.php:532 templates/admin/instructors.php:63
@@ -105,7 +105,7 @@ msgid ""
 msgstr ""
 "Almayı kabul eden öğrencilere tanıtım e-postaları yazma, deneme ve gönderme."
 
-#: includes/admin/class-access.php:73 includes/admin/class-yalla-admin.php:293
+#: includes/admin/class-access.php:73 includes/admin/class-yalla-admin.php:332
 #: templates/admin/dashboard.php:204 templates/admin/exam-results.php:55
 #: templates/admin/reports.php:67
 msgid "Reports"
@@ -117,7 +117,7 @@ msgid ""
 msgstr ""
 "Tüm akademi için satış, kayıt ve ilerleme raporları, dışa aktarma ile."
 
-#: includes/admin/class-access.php:78 includes/admin/class-yalla-admin.php:296
+#: includes/admin/class-access.php:78 includes/admin/class-yalla-admin.php:335
 #: includes/payments/class-marketplace.php:877
 #: includes/settings/schema-strings.php:1029
 msgid "Orders"
@@ -135,7 +135,7 @@ msgstr "Ürünler ve kuponlar"
 msgid "Add and edit products, bundles and coupons."
 msgstr "Ürün, paket ve kupon ekleme ve düzenleme."
 
-#: includes/admin/class-access.php:88 includes/admin/class-yalla-admin.php:301
+#: includes/admin/class-access.php:88 includes/admin/class-yalla-admin.php:340
 #: includes/settings/schema-strings.php:258 templates/admin/memberships.php:42
 #: templates/admin/memberships.php:67
 msgid "Memberships"
@@ -155,7 +155,7 @@ msgid ""
 msgstr ""
 "Sayfa ve yazı yazma ve yayımlama, medya yükleme ve yorumları denetleme."
 
-#: includes/admin/class-access.php:98 includes/admin/class-yalla-admin.php:297
+#: includes/admin/class-access.php:98 includes/admin/class-yalla-admin.php:336
 #: includes/settings/schema-strings.php:705 assets/js/exam-builder.js:844
 msgid "Theme"
 msgstr "Tema"
@@ -166,7 +166,7 @@ msgstr ""
 "Temanın görünümünü, menüleri, bileşenleri, üst ve alt bilgiyi değiştirme."
 
 #: includes/admin/class-access.php:103
-#: includes/admin/class-yalla-admin.php:297 includes/seo/class-metabox.php:66
+#: includes/admin/class-yalla-admin.php:336 includes/seo/class-metabox.php:66
 #: includes/seo/class-metabox.php:347
 msgid "SEO"
 msgstr "SEO"
@@ -177,39 +177,55 @@ msgstr ""
 "Yalla SEO ayarları, yönlendirmeler, site haritaları ve arama motoru "
 "araçları."
 
-#: includes/admin/class-access.php:118 templates/admin/team.php:190
+#: includes/admin/class-access.php:108
+#: includes/admin/class-yalla-admin.php:336
+#: templates/admin/translations.php:28
+msgid "Translations"
+msgstr "Çeviriler"
+
+#: includes/admin/class-access.php:109
+msgid ""
+"Translate pages, courses, products, categories, menus and the site’s texts "
+"into the site’s languages, and change interface texts. Choosing the "
+"languages stays with administrators."
+msgstr ""
+"Sayfaları, kursları, ürünleri, kategorileri, menüleri ve sitenin metinlerini"
+" sitenin dillerine çevirin ve arayüz metinlerini değiştirin. Dilleri seçmek "
+"yöneticilere kalır."
+
+#: includes/admin/class-access.php:123 templates/admin/team.php:190
 msgid "Course manager"
 msgstr "Kurs yöneticisi"
 
-#: includes/admin/class-access.php:122
+#: includes/admin/class-access.php:127
 msgid "Email marketer"
 msgstr "E-posta pazarlamacısı"
 
-#: includes/admin/class-access.php:126
+#: includes/admin/class-access.php:131
 msgid "Designer"
 msgstr "Tasarımcı"
 
-#: includes/admin/class-access.php:130
+#: includes/admin/class-access.php:135
 msgid "Student support"
 msgstr "Öğrenci desteği"
 
-#: includes/admin/class-access.php:134
+#: includes/admin/class-access.php:139
 msgid "Store manager"
 msgstr "Mağaza yöneticisi"
 
-#: includes/admin/class-access.php:138
+#: includes/admin/class-access.php:143
 msgid "Academy manager"
 msgstr "Akademi yöneticisi"
 
-#: includes/admin/class-access.php:321
+#: includes/admin/class-access.php:328
 msgid "Give the role a name."
 msgstr "Role bir ad verin."
 
-#: includes/admin/class-access.php:324
+#: includes/admin/class-access.php:331
 msgid "Choose at least one thing this role can do."
 msgstr "Bu rolün yapabileceği en az bir şey seçin."
 
-#: includes/admin/class-access.php:337 includes/admin/class-team.php:100
+#: includes/admin/class-access.php:344 includes/admin/class-team.php:100
 msgid "That role no longer exists."
 msgstr "Bu rol artık yok."
 
@@ -498,7 +514,7 @@ msgstr "Bu hesap artık yok."
 msgid "%s is no longer on the team. Their account stays."
 msgstr "%s artık ekipte değil. Hesabı duruyor."
 
-#: includes/admin/class-wp-frame.php:262
+#: includes/admin/class-wp-frame.php:272
 msgid "Updates"
 msgstr "Güncellemeler"
 
@@ -572,7 +588,8 @@ msgstr "alt metin"
 #: includes/admin/class-yalla-admin.php:193 templates/admin/campaigns.php:185
 #: templates/admin/courses.php:208 templates/admin/exams.php:222
 #: templates/admin/live.php:331 templates/admin/memberships.php:225
-#: templates/admin/team.php:255 assets/js/exam-builder.js:1228
+#: templates/admin/team.php:255 templates/admin/translations-content.php:163
+#: assets/js/exam-builder.js:1228
 msgid "Edit"
 msgstr "Düzenle"
 
@@ -580,16 +597,146 @@ msgstr "Düzenle"
 msgid "Choose at least one thing to fill in."
 msgstr "Doldurulacak en az bir şey seçin."
 
+#: includes/admin/class-yalla-admin.php:210
+#: includes/integrations/class-connect.php:55
+#: includes/protection/class-protection.php:206
+#: includes/protection/class-protection.php:363 templates/admin/exam.php:67
+#: templates/admin/question-bank.php:24 templates/learn/page.php:240
+#: assets/js/course-builder.js:665 assets/js/course-builder.js:775
+#: assets/js/exam-builder.js:658 assets/js/exam-builder.js:755
+#: assets/js/exam-builder.js:1181 assets/js/exam-builder.js:1256
+msgid "Loading…"
+msgstr "Yükleniyor…"
+
+#: includes/admin/class-yalla-admin.php:211
+msgid "No texts match."
+msgstr "Eşleşen metin yok."
+
+#: includes/admin/class-yalla-admin.php:212
+msgid "The site did not answer. Try again."
+msgstr "Site yanıt vermedi. Tekrar deneyin."
+
+#: includes/admin/class-yalla-admin.php:213 templates/exam/page.php:113
+#: assets/js/cert-builder.js:127 assets/js/course-builder.js:844
+#: assets/js/course-builder.js:896 assets/js/exam-builder.js:391
+msgid "Saved"
+msgstr "Kaydedildi"
+
+#: includes/admin/class-yalla-admin.php:214 templates/exam/page.php:118
+#: assets/js/cert-builder.js:118 assets/js/course-builder.js:336
+#: assets/js/course-builder.js:629 assets/js/course-builder.js:645
+#: assets/js/course-builder.js:765 assets/js/course-builder.js:838
+#: assets/js/exam-builder.js:384 assets/js/exam-builder.js:796
+#: assets/js/exam-builder.js:996
+msgid "Saving…"
+msgstr "Kaydediliyor…"
+
+#: includes/admin/class-yalla-admin.php:215
+msgid "Not saved. Try again."
+msgstr "Kaydedilmedi. Tekrar deneyin."
+
+#: includes/admin/class-yalla-admin.php:216
+#: templates/admin/translations-content.php:128
+#: templates/admin/translations-edit.php:95
+msgid "Original"
+msgstr "Orijinal"
+
 #: includes/admin/class-yalla-admin.php:217
-#: includes/admin/class-yalla-admin.php:416
+msgid "Current translation"
+msgstr "Mevcut çeviri"
+
+#: includes/admin/class-yalla-admin.php:218
+#: templates/admin/translations-content.php:81
+#: templates/admin/translations-content.php:159
+#: templates/admin/translations-texts.php:71
+msgid "Not translated yet"
+msgstr "Henüz çevrilmedi"
+
+#: includes/admin/class-yalla-admin.php:219
+msgid "Your wording"
+msgstr "Sizin ifadeniz"
+
+#: includes/admin/class-yalla-admin.php:220
+msgid "Changed"
+msgstr "Değiştirildi"
+
+#: includes/admin/class-yalla-admin.php:221
+msgid "Back to the original"
+msgstr "Orijinale dön"
+
+#: includes/admin/class-yalla-admin.php:222
+#: includes/marketing/class-campaigns.php:1154 templates/admin/live.php:237
+#: templates/admin/live.php:319
+msgid "Where"
+msgstr "Nerede"
+
+#. translators: %s: example numbers, e.g. "3, 4, 5"
+#: includes/admin/class-yalla-admin.php:224
+#, php-format
+msgid "For numbers like %s"
+msgstr "%s gibi sayılar için"
+
+#: includes/admin/class-yalla-admin.php:225
+#: includes/exams/class-exam-extras.php:35
+#: templates/admin/certificates.php:222 templates/admin/courses.php:251
+#: templates/admin/exam-results.php:445 templates/admin/exams.php:246
+#: templates/admin/live.php:355 templates/admin/students.php:282
+#: templates/admin/translations-content.php:192
+#: templates/course/archive.php:167 templates/learn/page.php:258
+#: assets/js/exam-builder.js:1232
+msgid "Previous"
+msgstr "Önceki"
+
+#: includes/admin/class-yalla-admin.php:226
+#: templates/admin/certificates.php:238 templates/admin/courses.php:270
+#: templates/admin/exam-results.php:460 templates/admin/exams.php:250
+#: templates/admin/live.php:371 templates/admin/students.php:299
+#: templates/admin/translations-content.php:217
+#: templates/course/archive.php:168 assets/js/exam-builder.js:1232
+msgid "Next"
+msgstr "Sonraki"
+
+#. translators: 1: page, 2: pages
+#. translators: 1: page 2: pages
+#: includes/admin/class-yalla-admin.php:228
+#: templates/admin/certificates.php:224 templates/admin/courses.php:252
+#: templates/admin/exam-results.php:447 templates/admin/exams.php:248
+#: templates/admin/live.php:357 templates/admin/students.php:283
+#: templates/admin/translations-content.php:197 assets/js/exam-builder.js:1232
+#, php-format
+msgid "Page %1$d of %2$d"
+msgstr "Sayfa %1$d / %2$d"
+
+#. translators: 1: translated, 2: total
+#: includes/admin/class-yalla-admin.php:230
+#, php-format
+msgid "%1$d of %2$d translated"
+msgstr "%2$d metnin %1$d tanesi çevrildi"
+
+#. translators: %d: number of texts
+#: includes/admin/class-yalla-admin.php:232
+#, php-format
+msgid "%d changed by you"
+msgstr "%d tanesini siz değiştirdiniz"
+
+#: includes/admin/class-yalla-admin.php:233
+msgid ""
+"Keep the codes that start with a percent sign as they are: the site puts "
+"names and numbers in their place."
+msgstr ""
+"Yüzde işaretiyle başlayan kodları olduğu gibi bırakın: site onların yerine "
+"adları ve sayıları koyar."
+
+#: includes/admin/class-yalla-admin.php:256
+#: includes/admin/class-yalla-admin.php:456
 msgid "Yalla LMS is active on this site."
 msgstr "Yalla LMS bu sitede etkin."
 
-#: includes/admin/class-yalla-admin.php:241
+#: includes/admin/class-yalla-admin.php:280
 msgid "You do not have access to Yalla Admin."
 msgstr "Yalla Admin’e erişiminiz yok."
 
-#: includes/admin/class-yalla-admin.php:293
+#: includes/admin/class-yalla-admin.php:332
 #: includes/courses/class-dashboard.php:69 includes/demo/class-demo.php:412
 #: includes/settings/schema-strings.php:781 templates/admin/dashboard.php:45
 #: templates/dashboard/page.php:34
@@ -597,7 +744,7 @@ msgid "Dashboard"
 msgstr "Panel"
 
 #. translators: %s: number
-#: includes/admin/class-yalla-admin.php:294
+#: includes/admin/class-yalla-admin.php:333
 #: includes/courses/class-post-types.php:114
 #: includes/integrations/compat/class-yallalms-elementor-courses.php:34
 #: includes/seo/class-robots.php:139 includes/settings/schema-strings.php:783
@@ -611,24 +758,24 @@ msgid "Courses"
 msgstr "Kurslar"
 
 #. translators: %s: number
-#: includes/admin/class-yalla-admin.php:294 includes/exams/class-exam.php:26
+#: includes/admin/class-yalla-admin.php:333 includes/exams/class-exam.php:26
 #: includes/settings/schema-strings.php:147
 #: templates/admin/exam-results.php:206 templates/admin/exams.php:120
 #: templates/admin/gradebook.php:66
 msgid "Exams"
 msgstr "Sınavlar"
 
-#: includes/admin/class-yalla-admin.php:294
+#: includes/admin/class-yalla-admin.php:333
 msgid "Question Bank"
 msgstr "Soru Bankası"
 
-#: includes/admin/class-yalla-admin.php:294
+#: includes/admin/class-yalla-admin.php:333
 msgid "Exam Results"
 msgstr "Sınav Sonuçları"
 
 #. translators: 1: done 2: total
 #. translators: %d: count
-#: includes/admin/class-yalla-admin.php:294
+#: includes/admin/class-yalla-admin.php:333
 #: includes/courses/class-certificates.php:370
 #: includes/courses/class-post-types.php:165
 #: includes/settings/schema-strings.php:505 templates/admin/assignments.php:41
@@ -638,17 +785,17 @@ msgid "Assignments"
 msgstr "Ödevler"
 
 #. translators: 1: exams weight 2: assignments weight
-#: includes/admin/class-yalla-admin.php:294
+#: includes/admin/class-yalla-admin.php:333
 #: includes/settings/schema-strings.php:522 templates/admin/gradebook.php:40
 msgid "Gradebook"
 msgstr "Not Defteri"
 
-#: includes/admin/class-yalla-admin.php:294 templates/admin/live.php:297
+#: includes/admin/class-yalla-admin.php:333 templates/admin/live.php:297
 msgid "Live Classes"
 msgstr "Canlı Dersler"
 
 #. translators: %s: number
-#: includes/admin/class-yalla-admin.php:294
+#: includes/admin/class-yalla-admin.php:333
 #: includes/settings/schema-strings.php:947
 #: templates/admin/certificates.php:33 templates/admin/certificates.php:42
 #: templates/certificate/page.php:88 templates/dashboard/certificates.php:16
@@ -657,13 +804,13 @@ msgstr "Canlı Dersler"
 msgid "Certificates"
 msgstr "Sertifikalar"
 
-#: includes/admin/class-yalla-admin.php:295
+#: includes/admin/class-yalla-admin.php:334
 #: includes/settings/schema-strings.php:353 templates/learn/page.php:174
 #: assets/js/course-builder.js:183
 msgid "Q&A"
 msgstr "Soru-Cevap"
 
-#: includes/admin/class-yalla-admin.php:295
+#: includes/admin/class-yalla-admin.php:334
 #: includes/courses/class-community.php:39
 #: includes/settings/schema-strings.php:367
 #: templates/admin/announcements.php:28 templates/course/single.php:323
@@ -671,62 +818,62 @@ msgstr "Soru-Cevap"
 msgid "Announcements"
 msgstr "Duyurular"
 
-#: includes/admin/class-yalla-admin.php:296
+#: includes/admin/class-yalla-admin.php:335
 msgid "Products & Bundles"
 msgstr "Ürünler ve Paketler"
 
-#: includes/admin/class-yalla-admin.php:296
+#: includes/admin/class-yalla-admin.php:335
 msgid "Coupons"
 msgstr "Kuponlar"
 
-#: includes/admin/class-yalla-admin.php:297
+#: includes/admin/class-yalla-admin.php:336
 msgid "Pages & Blog"
 msgstr "Sayfalar ve Blog"
 
-#: includes/admin/class-yalla-admin.php:297 assets/js/cert-builder.js:282
+#: includes/admin/class-yalla-admin.php:336 assets/js/cert-builder.js:282
 msgid "Media"
 msgstr "Medya"
 
-#: includes/admin/class-yalla-admin.php:297
+#: includes/admin/class-yalla-admin.php:336
 #: templates/admin/certificates.php:44
 msgid "Templates"
 msgstr "Şablonlar"
 
-#: includes/admin/class-yalla-admin.php:298
+#: includes/admin/class-yalla-admin.php:337
 #: includes/settings/schema-strings.php:137
 msgid "Content Protection"
 msgstr "İçerik Koruma"
 
-#: includes/admin/class-yalla-admin.php:298 templates/admin/dashboard.php:49
+#: includes/admin/class-yalla-admin.php:337 templates/admin/dashboard.php:49
 msgid "Login & OTP"
 msgstr "Giriş ve Doğrulama Kodu"
 
-#: includes/admin/class-yalla-admin.php:298
+#: includes/admin/class-yalla-admin.php:337
 msgid "Mobile App"
 msgstr "Mobil Uygulama"
 
-#: includes/admin/class-yalla-admin.php:298 templates/admin/demo.php:22
+#: includes/admin/class-yalla-admin.php:337 templates/admin/demo.php:22
 #: templates/admin/seo.php:37 templates/admin/settings.php:178
 #: templates/dashboard/page.php:71 templates/dashboard/page.php:110
 #: templates/dashboard/settings.php:53 assets/js/exam-builder.js:538
 msgid "Settings"
 msgstr "Ayarlar"
 
-#: includes/admin/class-yalla-admin.php:303 templates/admin/withdrawals.php:47
+#: includes/admin/class-yalla-admin.php:342 templates/admin/withdrawals.php:47
 #: templates/admin/withdrawals.php:58
 msgid "Withdrawals"
 msgstr "Para Çekme"
 
-#: includes/admin/class-yalla-admin.php:306 templates/admin/campaigns.php:57
+#: includes/admin/class-yalla-admin.php:345 templates/admin/campaigns.php:57
 msgid "Email Campaigns"
 msgstr "E-posta Kampanyaları"
 
 #. translators: %s: number
-#: includes/admin/class-yalla-admin.php:307 templates/admin/team.php:63
+#: includes/admin/class-yalla-admin.php:346 templates/admin/team.php:63
 msgid "Team & Permissions"
 msgstr "Ekip ve İzinler"
 
-#: includes/admin/class-yalla-admin.php:424
+#: includes/admin/class-yalla-admin.php:464
 msgid ""
 "The code was released. You can activate it on another site from your Yallapp"
 " dashboard."
@@ -734,25 +881,25 @@ msgstr ""
 "Kod serbest bırakıldı. Yallapp panelinizden başka bir sitede "
 "etkinleştirebilirsiniz."
 
-#: includes/admin/class-yalla-admin.php:433
+#: includes/admin/class-yalla-admin.php:473
 msgid "Checked with Yallapp just now."
 msgstr "Yallapp ile az önce kontrol edildi."
 
-#: includes/admin/class-yalla-admin.php:458
+#: includes/admin/class-yalla-admin.php:498
 msgid "Links now use post names, for example /courses/your-course/."
 msgstr ""
 "Bağlantılar artık yazı adlarını kullanıyor; örneğin /courses/your-course/."
 
 #. translators: %d: number of WhatsApp numbers
-#: includes/admin/class-yalla-admin.php:474
+#: includes/admin/class-yalla-admin.php:514
 #, php-format
 msgid "%d WhatsApp number loaded from Waabek."
 msgid_plural "%d WhatsApp numbers loaded from Waabek."
 msgstr[0] "Waabek’ten %d WhatsApp numarası yüklendi."
 msgstr[1] "Waabek’ten %d WhatsApp numarası yüklendi."
 
-#: includes/admin/class-yalla-admin.php:485
-#: includes/admin/class-yalla-admin.php:501
+#: includes/admin/class-yalla-admin.php:525
+#: includes/admin/class-yalla-admin.php:541
 msgid ""
 "Your Yallapp plan has ended, so settings are read-only. Renew it from your "
 "Yallapp dashboard."
@@ -760,67 +907,67 @@ msgstr ""
 "Yallapp planınızın süresi doldu, bu nedenle ayarlar salt okunur. Planınızı "
 "Yallapp panelinizden yenileyin."
 
-#: includes/admin/class-yalla-admin.php:489
+#: includes/admin/class-yalla-admin.php:529
 msgid "Settings saved."
 msgstr "Ayarlar kaydedildi."
 
-#: includes/admin/class-yalla-admin.php:504
+#: includes/admin/class-yalla-admin.php:544
 msgid "This tab is back to its default settings."
 msgstr "Bu sekme varsayılan ayarlarına döndü."
 
-#: includes/admin/class-yalla-admin.php:516
+#: includes/admin/class-yalla-admin.php:556
 msgid "That device was signed out."
 msgstr "O cihazda oturum kapatıldı."
 
-#: includes/admin/class-yalla-admin.php:516
+#: includes/admin/class-yalla-admin.php:556
 msgid "That device was already signed out."
 msgstr "O cihazda oturum zaten kapalıydı."
 
-#: includes/admin/class-yalla-admin.php:525
-#: includes/admin/class-yalla-admin.php:612
+#: includes/admin/class-yalla-admin.php:565
+#: includes/admin/class-yalla-admin.php:652
 #: includes/payments/class-memberships.php:849
 #: includes/seo/class-seo-admin.php:99
 msgid "You do not have permission to do this."
 msgstr "Bunu yapma izniniz yok."
 
-#: includes/admin/class-yalla-admin.php:530
+#: includes/admin/class-yalla-admin.php:570
 msgid "The student was signed out on every device."
 msgstr "Öğrencinin tüm cihazlardaki oturumu kapatıldı."
 
-#: includes/admin/class-yalla-admin.php:540
+#: includes/admin/class-yalla-admin.php:580
 msgid "You can’t grade this submission."
 msgstr "Bu teslimi notlandıramazsınız."
 
-#: includes/admin/class-yalla-admin.php:543
+#: includes/admin/class-yalla-admin.php:583
 msgid "Graded: passed. The student was emailed."
 msgstr "Notlandırıldı: geçti. Öğrenciye e-posta gönderildi."
 
-#: includes/admin/class-yalla-admin.php:543
+#: includes/admin/class-yalla-admin.php:583
 msgid "Graded: not passed yet. The student was emailed."
 msgstr "Notlandırıldı: henüz geçmedi. Öğrenciye e-posta gönderildi."
 
-#: includes/admin/class-yalla-admin.php:551
+#: includes/admin/class-yalla-admin.php:591
 #: includes/courses/class-lesson-comments.php:302
 msgid "You can’t do this for that course."
 msgstr "Bunu o kurs için yapamazsınız."
 
-#: includes/admin/class-yalla-admin.php:560
+#: includes/admin/class-yalla-admin.php:600
 msgid "Answer posted. The student was emailed."
 msgstr "Cevap yayımlandı. Öğrenciye e-posta gönderildi."
 
-#: includes/admin/class-yalla-admin.php:577
+#: includes/admin/class-yalla-admin.php:617
 msgid "Review updated."
 msgstr "Değerlendirme güncellendi."
 
-#: includes/admin/class-yalla-admin.php:587
+#: includes/admin/class-yalla-admin.php:627
 msgid "Published and emailed to the students."
 msgstr "Yayımlandı ve öğrencilere e-postayla gönderildi."
 
-#: includes/admin/class-yalla-admin.php:587
+#: includes/admin/class-yalla-admin.php:627
 msgid "Published."
 msgstr "Yayımlandı."
 
-#: includes/admin/class-yalla-admin.php:599
+#: includes/admin/class-yalla-admin.php:639
 msgid "Announcement deleted."
 msgstr "Duyuru silindi."
 
@@ -1774,7 +1921,7 @@ msgstr "Kod"
 msgid "You have logged in successfully."
 msgstr "Başarıyla giriş yaptınız."
 
-#: includes/core/class-design.php:176 templates/admin/shell.php:35
+#: includes/core/class-design.php:176 templates/admin/shell.php:43
 msgid "Switch light or dark"
 msgstr "Açık veya koyu moda geç"
 
@@ -2452,25 +2599,25 @@ msgid "Only admins can add categories."
 msgstr "Kategori yalnızca yöneticiler ekleyebilir."
 
 #: includes/courses/class-catalog.php:67
-#: includes/integrations/class-yallapp-adapter.php:296
+#: includes/integrations/class-yallapp-adapter.php:300
 #: templates/course/single.php:47
 msgid "All levels"
 msgstr "Tüm seviyeler"
 
 #: includes/courses/class-catalog.php:68
-#: includes/integrations/class-yallapp-adapter.php:297
+#: includes/integrations/class-yallapp-adapter.php:301
 #: templates/course/single.php:48 assets/js/course-builder.js:181
 msgid "Beginner"
 msgstr "Başlangıç"
 
 #: includes/courses/class-catalog.php:69
-#: includes/integrations/class-yallapp-adapter.php:298
+#: includes/integrations/class-yallapp-adapter.php:302
 #: templates/course/single.php:49 assets/js/course-builder.js:181
 msgid "Intermediate"
 msgstr "Orta"
 
 #: includes/courses/class-catalog.php:70
-#: includes/integrations/class-yallapp-adapter.php:299
+#: includes/integrations/class-yallapp-adapter.php:303
 #: templates/course/single.php:50 assets/js/course-builder.js:181
 msgid "Expert"
 msgstr "İleri"
@@ -2673,7 +2820,7 @@ msgid "Q&A is turned off for this course."
 msgstr "Bu kursta Soru-Cevap kapalı."
 
 #: includes/courses/class-community.php:246
-#: includes/integrations/class-yallapp-adapter.php:936
+#: includes/integrations/class-yallapp-adapter.php:940
 msgid "That question no longer exists."
 msgstr "Bu soru artık mevcut değil."
 
@@ -2712,9 +2859,9 @@ msgstr "%1$s: %2$s"
 
 #: includes/courses/class-community.php:394
 #: includes/courses/class-learning.php:240
-#: includes/integrations/class-yallapp-adapter.php:392
-#: includes/integrations/class-yallapp-adapter.php:409
-#: includes/integrations/class-yallapp-adapter.php:470
+#: includes/integrations/class-yallapp-adapter.php:396
+#: includes/integrations/class-yallapp-adapter.php:413
+#: includes/integrations/class-yallapp-adapter.php:474
 msgid "Course not found."
 msgstr "Kurs bulunamadı."
 
@@ -3849,7 +3996,7 @@ msgstr ""
 "Yallapp panelinizden yenileyin."
 
 #: includes/exams/class-exam-builder-rest.php:149
-#: includes/integrations/class-yallapp-adapter.php:1164
+#: includes/integrations/class-yallapp-adapter.php:1168
 msgid "Exam not found."
 msgstr "Sınav bulunamadı."
 
@@ -3911,15 +4058,6 @@ msgstr "Sınava devam et"
 #: includes/exams/class-exam-extras.php:34 assets/js/exam-builder.js:979
 msgid "Next question"
 msgstr "Sonraki soru"
-
-#: includes/exams/class-exam-extras.php:35
-#: templates/admin/certificates.php:222 templates/admin/courses.php:251
-#: templates/admin/exam-results.php:445 templates/admin/exams.php:246
-#: templates/admin/live.php:355 templates/admin/students.php:282
-#: templates/course/archive.php:167 templates/learn/page.php:258
-#: assets/js/exam-builder.js:1232
-msgid "Previous"
-msgstr "Önceki"
 
 #: includes/exams/class-exam-extras.php:36
 msgid "Finish exam"
@@ -4313,16 +4451,16 @@ msgstr "Doğru sırayla en az iki öğe ekleyin."
 
 #: includes/exams/class-question-types.php:792
 #: includes/exams/class-question-types.php:846
-#: includes/integrations/class-yallapp-adapter.php:1215
-#: includes/integrations/class-yallapp-adapter.php:1300
+#: includes/integrations/class-yallapp-adapter.php:1219
+#: includes/integrations/class-yallapp-adapter.php:1304
 #: templates/exam/page.php:170 assets/js/exam-builder.js:293
 msgid "True"
 msgstr "Doğru"
 
 #: includes/exams/class-question-types.php:792
 #: includes/exams/class-question-types.php:846
-#: includes/integrations/class-yallapp-adapter.php:1220
-#: includes/integrations/class-yallapp-adapter.php:1304
+#: includes/integrations/class-yallapp-adapter.php:1224
+#: includes/integrations/class-yallapp-adapter.php:1308
 #: templates/exam/page.php:171 assets/js/exam-builder.js:293
 msgid "False"
 msgstr "Yanlış"
@@ -4330,6 +4468,126 @@ msgstr "Yanlış"
 #: includes/exams/class-questions.php:278
 msgid "Give the category a name."
 msgstr "Kategoriye bir ad verin."
+
+#: includes/i18n/class-content-admin.php:44
+msgid "Only administrators can change the site’s languages."
+msgstr "Sitenin dillerini yalnızca yöneticiler değiştirebilir."
+
+#: includes/i18n/class-content-admin.php:65
+msgid "Choose at least one more language so visitors can switch."
+msgstr "Ziyaretçilerin dil değiştirebilmesi için en az bir dil daha seçin."
+
+#: includes/i18n/class-content-admin.php:65
+msgid "Languages saved."
+msgstr "Diller kaydedildi."
+
+#: includes/i18n/class-content-admin.php:95
+#: includes/i18n/class-content-admin.php:133
+#: includes/i18n/class-translations-admin.php:55
+#: includes/i18n/class-translations-admin.php:77
+#: includes/i18n/class-translations-admin.php:105
+msgid "You can’t edit translations."
+msgstr "Çevirileri düzenleyemezsiniz."
+
+#: includes/i18n/class-content-admin.php:113
+#: includes/i18n/class-content-admin.php:142
+msgid "Choose one of the site’s other languages."
+msgstr "Sitenin diğer dillerinden birini seçin."
+
+#: includes/i18n/class-content-admin.php:125
+#: templates/admin/translations-edit.php:25
+msgid "That item was not found."
+msgstr "Bu öğe bulunamadı."
+
+#: includes/i18n/class-content-admin.php:127
+#: includes/i18n/class-content-admin.php:148
+msgid "Translation saved."
+msgstr "Çeviri kaydedildi."
+
+#: includes/i18n/class-content-admin.php:188
+msgid "Home page title in search results"
+msgstr "Arama sonuçlarında ana sayfa başlığı"
+
+#: includes/i18n/class-content-admin.php:189
+msgid "Home page description in search results"
+msgstr "Arama sonuçlarında ana sayfa açıklaması"
+
+#: includes/i18n/class-content-admin.php:218
+msgid "Menus"
+msgstr "Menüler"
+
+#: includes/i18n/class-content-admin.php:219
+msgid "Site name and theme texts"
+msgstr "Site adı ve tema metinleri"
+
+#: includes/i18n/class-content-admin.php:265 templates/admin/dashboard.php:272
+msgid "(no title)"
+msgstr "(başlıksız)"
+
+#. translators: %s: language name
+#: includes/i18n/class-content.php:865
+#, php-format
+msgid ""
+"You are translating into %s. Saving keeps this translation; the original "
+"stays as it is."
+msgstr ""
+"%s diline çeviriyorsunuz. Kaydetmek bu çeviriyi saklar; orijinal olduğu gibi"
+" kalır."
+
+#: includes/i18n/class-content.php:875
+msgid "Back to Translations"
+msgstr "Çevirilere dön"
+
+#: includes/i18n/class-languages.php:726 templates/admin/campaigns.php:413
+#: templates/admin/translations-content.php:61
+#: templates/admin/translations-texts.php:52
+msgid "Language"
+msgstr "Dil"
+
+#: includes/i18n/class-overrides.php:61 includes/license/class-offer.php:149
+msgid "Yalla theme"
+msgstr "Yalla teması"
+
+#: includes/i18n/class-translations-admin.php:60
+#: includes/i18n/class-translations-admin.php:145
+#: includes/i18n/class-translations-admin.php:189
+msgid "Choose a language."
+msgstr "Bir dil seçin."
+
+#: includes/i18n/class-translations-admin.php:86
+msgid "That text was not found."
+msgstr "Bu metin bulunamadı."
+
+#: includes/i18n/class-translations-admin.php:135
+msgid "Write the language code, for example fr_FR or de_DE."
+msgstr "Dil kodunu yazın, örneğin fr_FR veya de_DE."
+
+#. translators: %s: language code
+#: includes/i18n/class-translations-admin.php:138
+#, php-format
+msgid "%s added. Its texts start from English; translate what you need."
+msgstr "%s eklendi. Metinleri İngilizce başlar; ihtiyacınız olanı çevirin."
+
+#: includes/i18n/class-translations-admin.php:167
+msgid "Choose a translations file exported from Yalla Admin."
+msgstr "Yalla Admin'den dışa aktarılmış bir çeviri dosyası seçin."
+
+#: includes/i18n/class-translations-admin.php:171
+msgid "That file is not a translations file from Yalla Admin."
+msgstr "Bu dosya Yalla Admin'den bir çeviri dosyası değil."
+
+#. translators: %d: number of texts
+#: includes/i18n/class-translations-admin.php:177
+#, php-format
+msgid "%d text imported."
+msgid_plural "%d texts imported."
+msgstr[0] "%d metin içe aktarıldı."
+msgstr[1] "%d metin içe aktarıldı."
+
+#: includes/i18n/class-translations-admin.php:194
+msgid ""
+"Every change in this language was removed; the original translation is back."
+msgstr "Bu dildeki tüm değişiklikler kaldırıldı; orijinal çeviri geri geldi."
 
 #: includes/integrations/class-activecampaign.php:63
 msgid "Add the ActiveCampaign API URL and key, then save."
@@ -4352,16 +4610,6 @@ msgstr "ActiveCampaign kişiyi döndürmedi."
 #: includes/integrations/class-activecampaign.php:201
 msgid "Course in Yalla LMS"
 msgstr "Yalla LMS’teki kurs"
-
-#: includes/integrations/class-connect.php:55
-#: includes/protection/class-protection.php:206
-#: includes/protection/class-protection.php:363 templates/admin/exam.php:67
-#: templates/admin/question-bank.php:24 templates/learn/page.php:240
-#: assets/js/course-builder.js:665 assets/js/course-builder.js:775
-#: assets/js/exam-builder.js:658 assets/js/exam-builder.js:755
-#: assets/js/exam-builder.js:1181 assets/js/exam-builder.js:1256
-msgid "Loading…"
-msgstr "Yükleniyor…"
 
 #: includes/integrations/class-connect.php:56
 msgid "— Choose —"
@@ -4692,27 +4940,27 @@ msgstr "Slack’e ulaşılamadı."
 msgid "Slack answered %1$d: %2$s"
 msgstr "Slack %1$d yanıtını verdi: %2$s"
 
-#: includes/integrations/class-yallapp-adapter.php:106
+#: includes/integrations/class-yallapp-adapter.php:110
 msgid "This isn’t available in the app. Open it on the website."
 msgstr "Bu, uygulamada kullanılamıyor. Web sitesinde açın."
 
-#: includes/integrations/class-yallapp-adapter.php:395
+#: includes/integrations/class-yallapp-adapter.php:399
 msgid "This course isn’t free."
 msgstr "Bu kurs ücretsiz değil."
 
-#: includes/integrations/class-yallapp-adapter.php:398
+#: includes/integrations/class-yallapp-adapter.php:402
 msgid "Finish the required courses first."
 msgstr "Önce gerekli kursları bitirin."
 
-#: includes/integrations/class-yallapp-adapter.php:665
+#: includes/integrations/class-yallapp-adapter.php:669
 msgid "Exam attempt not found."
 msgstr "Sınav denemesi bulunamadı."
 
-#: includes/integrations/class-yallapp-adapter.php:670
+#: includes/integrations/class-yallapp-adapter.php:674
 msgid "Time is up. Your answers were submitted when the clock ran out."
 msgstr "Süre doldu. Cevaplarınız süre bittiğinde gönderildi."
 
-#: includes/integrations/class-yallapp-adapter.php:671
+#: includes/integrations/class-yallapp-adapter.php:675
 msgid "This attempt has already been submitted."
 msgstr "Bu deneme zaten gönderildi."
 
@@ -4830,8 +5078,8 @@ msgstr "Maksimum öğrenci"
 #: includes/marketing/class-campaigns.php:1115
 #: includes/settings/schema-strings.php:551
 #: templates/admin/announcements.php:42 templates/admin/live.php:123
-#: assets/js/blocks.js:22 assets/js/course-builder.js:149
-#: assets/js/course-builder.js:682
+#: templates/admin/translations-edit.php:108 assets/js/blocks.js:22
+#: assets/js/course-builder.js:149 assets/js/course-builder.js:682
 msgid "Title"
 msgstr "Başlık"
 
@@ -4906,11 +5154,11 @@ msgstr "Yallapp bir kod döndürmedi."
 msgid "Could not reach yallapp.com.tr. Try again in a few minutes."
 msgstr "yallapp.com.tr’ye ulaşılamadı. Birkaç dakika sonra tekrar deneyin."
 
-#: includes/license/class-license-client.php:457
+#: includes/license/class-license-client.php:469
 msgid "This code was not found. Copy it again from your Yallapp dashboard."
 msgstr "Bu kod bulunamadı. Yallapp panelinizden yeniden kopyalayın."
 
-#: includes/license/class-license-client.php:458
+#: includes/license/class-license-client.php:470
 msgid ""
 "This code is active on another website. Deactivate it there, or move it from"
 " your Yallapp dashboard."
@@ -4918,7 +5166,7 @@ msgstr ""
 "Bu kod başka bir web sitesinde etkin. Orada devre dışı bırakın veya Yallapp "
 "panelinizden taşıyın."
 
-#: includes/license/class-license-client.php:459
+#: includes/license/class-license-client.php:471
 msgid ""
 "This code is not valid for Yalla LMS on this site. Check it in your Yallapp "
 "dashboard, or get Yalla LMS below."
@@ -4926,7 +5174,7 @@ msgstr ""
 "Bu kod bu sitede Yalla LMS için geçerli değil. Yallapp panelinizden kontrol "
 "edin ya da Yalla LMS'i aşağıdan alın."
 
-#: includes/license/class-license-client.php:460
+#: includes/license/class-license-client.php:472
 msgid ""
 "Yallapp could not activate this code. Try again, or contact Yallapp support."
 msgstr ""
@@ -4949,10 +5197,6 @@ msgstr ""
 msgid ""
 "Courses, exams, content protection, sign-in and payments, on any theme."
 msgstr "Kurslar, sınavlar, içerik koruma, giriş ve ödemeler, her temada."
-
-#: includes/license/class-offer.php:149
-msgid "Yalla theme"
-msgstr "Yalla teması"
 
 #: includes/license/class-offer.php:149
 msgid "The Noir and Academy looks with the ready-made academy templates."
@@ -5759,8 +6003,8 @@ msgstr "Ne dedi"
 #: includes/marketing/class-campaigns.php:1146
 #: includes/settings/schema-strings.php:466
 #: templates/admin/memberships.php:122 templates/admin/seo.php:552
-#: assets/js/cert-builder.js:88 assets/js/exam-builder.js:910
-#: assets/js/exam-builder.js:1265
+#: templates/admin/translations-edit.php:101 assets/js/cert-builder.js:88
+#: assets/js/exam-builder.js:910 assets/js/exam-builder.js:1265
 msgid "Name"
 msgstr "Ad"
 
@@ -5792,11 +6036,6 @@ msgstr "Tarih satırı"
 #: templates/admin/exam-results.php:506
 msgid "Time"
 msgstr "Süre"
-
-#: includes/marketing/class-campaigns.php:1154 templates/admin/live.php:237
-#: templates/admin/live.php:319
-msgid "Where"
-msgstr "Nerede"
 
 #: includes/marketing/class-campaigns.php:1156
 msgid "Note under the code"
@@ -7877,7 +8116,7 @@ msgid "SEO score"
 msgstr "SEO puanı"
 
 #: includes/seo/class-metabox.php:195 includes/seo/class-metabox.php:349
-#: assets/js/course-builder.js:428
+#: templates/admin/translations-edit.php:163 assets/js/course-builder.js:428
 msgid "SEO title"
 msgstr "SEO başlığı"
 
@@ -8005,7 +8244,7 @@ msgid "Articles"
 msgstr "Makaleler"
 
 #: includes/seo/class-robots.php:143 templates/admin/memberships.php:42
-#: templates/admin/side.php:37
+#: templates/admin/side.php:38
 msgid "Store"
 msgstr "Mağaza"
 
@@ -8430,6 +8669,7 @@ msgid "Add Google Analytics, Tag Manager, Yandex Metrica or Clarity."
 msgstr "Google Analytics, Tag Manager, Yandex Metrica veya Clarity ekleyin."
 
 #: includes/seo/class-seo-admin.php:741 templates/admin/seo.php:594
+#: templates/admin/translations-texts.php:58
 #: templates/dashboard/settings.php:95 templates/dashboard/settings.php:112
 msgid "Add"
 msgstr "Ekle"
@@ -10019,7 +10259,8 @@ msgid "About"
 msgstr "Hakkımızda"
 
 #: includes/settings/schema-strings.php:363
-#: templates/admin/memberships.php:125 assets/js/course-builder.js:152
+#: templates/admin/memberships.php:125
+#: templates/admin/translations-edit.php:103 assets/js/course-builder.js:152
 #: assets/js/exam-builder.js:828 assets/js/exam-builder.js:1267
 msgid "Description"
 msgstr "Açıklama"
@@ -10510,6 +10751,7 @@ msgid "Results by category"
 msgstr "Kategoriye göre sonuçlar"
 
 #: includes/settings/schema-strings.php:475
+#: templates/admin/translations-texts.php:43
 msgid "Export"
 msgstr "Dışa aktarma"
 
@@ -11810,6 +12052,7 @@ msgid "per 1 of the second currency"
 msgstr "ikinci para biriminin 1 birimi başına"
 
 #: includes/settings/schema-strings.php:755
+#: templates/admin/translations.php:21
 msgid "Languages"
 msgstr "Diller"
 
@@ -13601,6 +13844,7 @@ msgstr "Notlandırılacak"
 #: templates/admin/assignments.php:112 templates/admin/courses.php:25
 #: templates/admin/exam-question-reports.php:43 templates/admin/exams.php:24
 #: templates/admin/instructors.php:198 templates/admin/qa.php:43
+#: templates/admin/translations-content.php:80
 #: templates/admin/withdrawals.php:31 templates/dashboard/courses.php:21
 msgid "All"
 msgstr "Tümü"
@@ -13622,6 +13866,7 @@ msgid "Submitted"
 msgstr "Teslim edildi"
 
 #: templates/admin/assignments.php:146 templates/admin/certificates.php:189
+#: templates/admin/translations-content.php:165
 msgid "View"
 msgstr "Görüntüle"
 
@@ -14017,10 +14262,6 @@ msgstr "Şu kadar gündür öğrenmiyor"
 msgid "Days without opening a lesson. 0 for anyone."
 msgstr "Hiç ders açılmayan gün sayısı. Herkes için 0."
 
-#: templates/admin/campaigns.php:413
-msgid "Language"
-msgstr "Dil"
-
 #: templates/admin/campaigns.php:415
 msgid "Any language"
 msgstr "Herhangi bir dil"
@@ -14262,22 +14503,6 @@ msgid ""
 msgstr ""
 "Bu sertifika iptal edilsin mi? Sayfası artık onu doğrulamaz. Bu işlem geri "
 "alınamaz."
-
-#. translators: 1: page 2: pages
-#: templates/admin/certificates.php:224 templates/admin/courses.php:252
-#: templates/admin/exam-results.php:447 templates/admin/exams.php:248
-#: templates/admin/live.php:357 templates/admin/students.php:283
-#: assets/js/exam-builder.js:1232
-#, php-format
-msgid "Page %1$d of %2$d"
-msgstr "Sayfa %1$d / %2$d"
-
-#: templates/admin/certificates.php:238 templates/admin/courses.php:270
-#: templates/admin/exam-results.php:460 templates/admin/exams.php:250
-#: templates/admin/live.php:371 templates/admin/students.php:299
-#: templates/course/archive.php:168 assets/js/exam-builder.js:1232
-msgid "Next"
-msgstr "Sonraki"
 
 #: templates/admin/course.php:22
 msgid "This course isn’t available"
@@ -14580,10 +14805,6 @@ msgid ""
 msgstr ""
 "Yayımlanan her kursun ve dersin bir açıklaması, bir görseli ve kendine ait "
 "bir başlığı var."
-
-#: templates/admin/dashboard.php:272
-msgid "(no title)"
-msgstr "(başlıksız)"
 
 #: templates/admin/dashboard.php:275
 msgid "Fix it"
@@ -15256,6 +15477,9 @@ msgid "Grades show here once a course has students."
 msgstr "Bir kursun öğrencileri olduğunda notlar burada görünür."
 
 #: templates/admin/gradebook.php:59
+#: templates/admin/translations-content.php:79
+#: templates/admin/translations-content.php:84
+#: templates/admin/translations-texts.php:68
 msgid "Show"
 msgstr "Göster"
 
@@ -16482,6 +16706,10 @@ msgid "What"
 msgstr "Ne"
 
 #: templates/admin/seo.php:301 templates/admin/seo.php:501
+#: templates/admin/translations-edit.php:120
+#: templates/admin/translations-edit.php:132
+#: templates/admin/translations-edit.php:135
+#: templates/admin/translations.php:17
 msgid "Content"
 msgstr "İçerik"
 
@@ -17687,23 +17915,23 @@ msgstr ""
 msgid "Reset to defaults"
 msgstr "Varsayılanlara sıfırla"
 
-#: templates/admin/shell.php:28 templates/dashboard/page.php:98
+#: templates/admin/shell.php:36 templates/dashboard/page.php:98
 msgid "Menu"
 msgstr "Menü"
 
-#: templates/admin/shell.php:30
+#: templates/admin/shell.php:38
 msgid "Search settings…"
 msgstr "Ayarlarda ara…"
 
-#: templates/admin/shell.php:33 templates/admin/side.php:88
+#: templates/admin/shell.php:41 templates/admin/side.php:93
 msgid "View site"
 msgstr "Siteyi görüntüle"
 
-#: templates/admin/shell.php:36 templates/admin/side.php:89
+#: templates/admin/shell.php:44 templates/admin/side.php:94
 msgid "Log out"
 msgstr "Çıkış yap"
 
-#: templates/admin/shell.php:47
+#: templates/admin/shell.php:55
 msgid ""
 "Your Yallapp plan has ended. Students keep the courses they bought, but "
 "nothing new can be published, sold or changed until you renew it in your "
@@ -17713,7 +17941,7 @@ msgstr ""
 "ancak planınızı Yallapp panelinizden yenileyene kadar yeni bir şey "
 "yayımlanamaz, satılamaz veya değiştirilemez."
 
-#: templates/admin/shell.php:49
+#: templates/admin/shell.php:57
 msgid ""
 "Yalla LMS can’t reach Yallapp to confirm your plan. Everything keeps working"
 " for 72 hours while it retries."
@@ -17721,7 +17949,7 @@ msgstr ""
 "Yalla LMS planınızı doğrulamak için Yallapp’e ulaşamıyor. Yeniden denerken "
 "her şey 72 saat boyunca çalışmaya devam eder."
 
-#: templates/admin/shell.php:52
+#: templates/admin/shell.php:60
 msgid ""
 "Your site uses Plain links (Settings › Permalinks). Courses still work, but "
 "links look like ?yl_lesson=… and some servers and caches handle them badly. "
@@ -17732,67 +17960,67 @@ msgstr ""
 "ile önbellekler bunları iyi işlemez. Temiz kurs adresleri için Yazı adı "
 "bağlantılarına geçin."
 
-#: templates/admin/shell.php:52
+#: templates/admin/shell.php:60
 msgid "Use Post name links"
 msgstr "Yazı adı bağlantılarını kullan"
 
-#: templates/admin/side.php:22
+#: templates/admin/side.php:23
 msgid "Yalla Admin menu"
 msgstr "Yalla Admin menüsü"
 
-#: templates/admin/side.php:32
+#: templates/admin/side.php:33
 msgid "Yalla LMS · Admin"
 msgstr "Yalla LMS · Yönetim"
 
-#: templates/admin/side.php:35
+#: templates/admin/side.php:36
 msgid "Learning"
 msgstr "Öğrenme"
 
-#: templates/admin/side.php:36
+#: templates/admin/side.php:37
 msgid "People"
 msgstr "Kişiler"
 
-#: templates/admin/side.php:38
+#: templates/admin/side.php:39
 msgid "Site"
 msgstr "Site"
 
-#: templates/admin/side.php:39
+#: templates/admin/side.php:40
 msgid "System"
 msgstr "Sistem"
 
-#: templates/admin/side.php:46
+#: templates/admin/side.php:47
 msgid "Dashboard and Reports"
 msgstr "Panel ve Raporlar"
 
-#: templates/admin/side.php:70
+#: templates/admin/side.php:71
 msgid "Soon"
 msgstr "Yakında"
 
-#: templates/admin/side.php:74
+#: templates/admin/side.php:79
 msgid "WordPress"
 msgstr "WordPress"
 
-#: templates/admin/side.php:87
+#: templates/admin/side.php:92
 msgid "Back to Yalla Admin"
 msgstr "Yalla Admin'e dön"
 
-#: templates/admin/side.php:92
+#: templates/admin/side.php:97
 msgid "Classic WordPress"
 msgstr "Klasik WordPress"
 
-#: templates/admin/side.php:98
+#: templates/admin/side.php:103
 msgid "Activated with Yallapp"
 msgstr "Yallapp ile etkinleştirildi"
 
-#: templates/admin/side.php:99
+#: templates/admin/side.php:104
 msgid "Can’t reach Yallapp — still working"
 msgstr "Yallapp’e ulaşılamıyor — çalışmaya devam ediyor"
 
-#: templates/admin/side.php:100
+#: templates/admin/side.php:105
 msgid "Yallapp plan ended — read-only"
 msgstr "Yallapp planı sona erdi — salt okunur"
 
-#: templates/admin/side.php:101
+#: templates/admin/side.php:106
 msgid "Yallapp account paused — read-only"
 msgstr "Yallapp hesabı duraklatıldı — salt okunur"
 
@@ -18147,6 +18375,273 @@ msgstr "Önce bir rol oluşturun, sonra ona kişiler ekleyin."
 #: templates/admin/team.php:272
 msgid "Member"
 msgstr "Üye"
+
+#: templates/admin/translations-content.php:21
+msgid "Your site is in one language"
+msgstr "Siteniz tek dilde"
+
+#: templates/admin/translations-content.php:22
+msgid ""
+"Choose the languages your site is read in, then translate pages, courses, "
+"products and menus here. Nothing else to install."
+msgstr ""
+"Sitenizin okunacağı dilleri seçin, ardından sayfaları, kursları, ürünleri ve"
+" menüleri burada çevirin. Kurulacak başka bir şey yok."
+
+#: templates/admin/translations-content.php:24
+msgid "Choose languages"
+msgstr "Dilleri seçin"
+
+#: templates/admin/translations-content.php:26
+msgid "Ask an administrator to choose the site’s languages."
+msgstr "Sitenin dillerini seçmesi için bir yöneticiye başvurun."
+
+#: templates/admin/translations-content.php:78
+msgid "Find by title"
+msgstr "Başlığa göre bul"
+
+#: templates/admin/translations-content.php:82
+#: templates/admin/translations-content.php:157
+msgid "Translated"
+msgstr "Çevrildi"
+
+#: templates/admin/translations-content.php:93
+msgid "Site name"
+msgstr "Site adı"
+
+#: templates/admin/translations-content.php:94
+msgid "Tagline"
+msgstr "Slogan"
+
+#: templates/admin/translations-content.php:113
+msgid "Leave a field empty to show the original."
+msgstr "Orijinali göstermek için alanı boş bırakın."
+
+#: templates/admin/translations-content.php:114
+#: templates/admin/translations-edit.php:171
+msgid "Save translation"
+msgstr "Çeviriyi kaydet"
+
+#: templates/admin/translations-content.php:124
+msgid "Nothing here."
+msgstr "Burada bir şey yok."
+
+#: templates/admin/translations-content.php:163
+msgid "Translate"
+msgstr "Çevir"
+
+#: templates/admin/translations-edit.php:50
+#: templates/admin/translations-edit.php:121
+msgid "Empty"
+msgstr "Boş"
+
+#: templates/admin/translations-edit.php:61
+msgid "Back to the list"
+msgstr "Listeye dön"
+
+#: templates/admin/translations-edit.php:96
+msgid "Start from the original"
+msgstr "Orijinalden başla"
+
+#: templates/admin/translations-edit.php:102
+#: templates/admin/translations-edit.php:111
+msgid "Address word"
+msgstr "Adresteki kelime"
+
+#: templates/admin/translations-edit.php:108
+msgid "Menu label"
+msgstr "Menü etiketi"
+
+#: templates/admin/translations-edit.php:114
+msgid "Short description"
+msgstr "Kısa açıklama"
+
+#: templates/admin/translations-edit.php:114
+msgid "Excerpt"
+msgstr "Özet"
+
+#: templates/admin/translations-edit.php:125
+msgid ""
+"This content is made of blocks. Translate it in the block editor: you see "
+"the page as it looks and change only the words. Saving there keeps the "
+"translation; the original stays as it is."
+msgstr ""
+"Bu içerik bloklardan oluşur. Blok düzenleyicide çevirin: sayfayı göründüğü "
+"gibi görür ve yalnızca kelimeleri değiştirirsiniz. Orada kaydetmek çeviriyi "
+"saklar; orijinal olduğu gibi kalır."
+
+#: templates/admin/translations-edit.php:126
+msgid "Translate in the block editor"
+msgstr "Blok düzenleyicide çevir"
+
+#: templates/admin/translations-edit.php:128
+msgid "Content translated"
+msgstr "İçerik çevrildi"
+
+#: templates/admin/translations-edit.php:131
+msgid "Edit the content’s code instead"
+msgstr "Bunun yerine içeriğin kodunu düzenleyin"
+
+#: templates/admin/translations-edit.php:136
+msgid ""
+"Keep the lines that start with <!-- wp: as they are; translate the words "
+"between them."
+msgstr ""
+"<!-- wp: ile başlayan satırları olduğu gibi bırakın; aralarındaki kelimeleri"
+" çevirin."
+
+#: templates/admin/translations-edit.php:159
+msgid "Section"
+msgstr "Bölüm"
+
+#: templates/admin/translations-edit.php:164
+msgid "SEO description"
+msgstr "SEO açıklaması"
+
+#: templates/admin/translations-edit.php:169
+msgid "Leave a field empty to show the original there."
+msgstr "Orada orijinalin görünmesi için alanı boş bırakın."
+
+#: templates/admin/translations-edit.php:176
+msgid "View in this language"
+msgstr "Bu dilde görüntüle"
+
+#: templates/admin/translations-languages.php:26
+msgid "Translate the site’s content"
+msgstr "Sitenin içeriğini çevir"
+
+#: templates/admin/translations-languages.php:26
+msgid ""
+"Pages, posts, courses, lessons, products, categories, menus and the site’s "
+"name, each in every language you choose. Visitors switch language from the "
+"header; each language has its own address for search engines."
+msgstr ""
+"Sayfalar, yazılar, kurslar, dersler, ürünler, kategoriler, menüler ve "
+"sitenin adı, seçtiğiniz her dilde. Ziyaretçiler dili üst kısımdan "
+"değiştirir; her dilin arama motorları için kendi adresi vardır."
+
+#. translators: %s: language name
+#: templates/admin/translations-languages.php:35
+#, php-format
+msgid "Main language: %s"
+msgstr "Ana dil: %s"
+
+#: templates/admin/translations-languages.php:38
+msgid ""
+"The language you write the site in (Settings › General › Site Language). Its"
+" addresses have no language code."
+msgstr ""
+"Siteyi yazdığınız dil (Ayarlar › Genel › Site Dili). Adreslerinde dil kodu "
+"yoktur."
+
+#: templates/admin/translations-languages.php:42
+msgid "Other languages"
+msgstr "Diğer diller"
+
+#: templates/admin/translations-languages.php:54
+msgid "Code in addresses"
+msgstr "Adreslerdeki kod"
+
+#: templates/admin/translations-languages.php:58
+msgid "Another language"
+msgstr "Başka bir dil"
+
+#: templates/admin/translations-languages.php:58
+#: templates/admin/translations-texts.php:58
+msgid "Language code"
+msgstr "Dil kodu"
+
+#: templates/admin/translations-languages.php:59
+msgid ""
+"Write its code (for example de_DE or es_ES) and save; it is added and turned"
+" on."
+msgstr ""
+"Kodunu yazın (örneğin de_DE veya es_ES) ve kaydedin; eklenir ve açılır."
+
+#: templates/admin/translations-languages.php:62
+msgid ""
+"When you save, WordPress’s own texts for a new language are downloaded where"
+" the server allows it. Yalla LMS and the Yalla theme come in Arabic, English"
+" and Turkish; other languages start from English and you translate them in "
+"Interface texts."
+msgstr ""
+"Kaydettiğinizde, sunucu izin veriyorsa yeni dil için WordPress'in kendi "
+"metinleri indirilir. Yalla LMS ve Yalla teması Arapça, İngilizce ve Türkçe "
+"gelir; diğer diller İngilizceden başlar ve onları Arayüz metinlerinde "
+"çevirirsiniz."
+
+#: templates/admin/translations-languages.php:63
+msgid "Save languages"
+msgstr "Dilleri kaydet"
+
+#: templates/admin/translations-texts.php:40
+msgid ""
+"The words of buttons, menus, messages and emails of Yalla LMS and the Yalla "
+"theme."
+msgstr "Yalla LMS ve Yalla temasının düğme, menü, mesaj ve e-posta metinleri."
+
+#: templates/admin/translations-texts.php:44
+msgid "Import"
+msgstr "İçe aktar"
+
+#: templates/admin/translations-texts.php:49
+msgid ""
+"Change any text of Yalla LMS and the Yalla theme: buttons, menus, emails, "
+"messages. Your wording replaces the original at once, in this language only,"
+" and stays through updates. Clear a field to go back to the original."
+msgstr ""
+"Yalla LMS ve Yalla temasındaki herhangi bir metni değiştirin: düğmeler, "
+"menüler, e-postalar, mesajlar. İfadeniz orijinalin yerini hemen alır, "
+"yalnızca bu dilde, ve güncellemelerden sonra da kalır. Orijinale dönmek için"
+" alanı temizleyin."
+
+#: templates/admin/translations-texts.php:57
+msgid "Add a language"
+msgstr "Dil ekle"
+
+#: templates/admin/translations-texts.php:62
+msgid "Part"
+msgstr "Bölüm"
+
+#: templates/admin/translations-texts.php:67
+msgid "Find a text, in any language"
+msgstr "Bir metin bulun, herhangi bir dilde"
+
+#: templates/admin/translations-texts.php:67
+msgid "Find a text"
+msgstr "Metin bul"
+
+#: templates/admin/translations-texts.php:69
+msgid "All texts"
+msgstr "Tüm metinler"
+
+#: templates/admin/translations-texts.php:70
+msgid "Changed by you"
+msgstr "Sizin değiştirdikleriniz"
+
+#: templates/admin/translations-texts.php:83
+msgid "Remove all my changes in this language"
+msgstr "Bu dildeki tüm değişikliklerimi kaldır"
+
+#: templates/admin/translations-texts.php:83
+msgid ""
+"Remove every change you made in this language? The original translation "
+"comes back."
+msgstr ""
+"Bu dilde yaptığınız tüm değişiklikler kaldırılsın mı? Orijinal çeviri geri "
+"gelir."
+
+#: templates/admin/translations.php:18
+msgid "Interface texts"
+msgstr "Arayüz metinleri"
+
+#: templates/admin/translations.php:28
+msgid "Your site, in every language"
+msgstr "Siteniz, her dilde"
+
+#: templates/admin/translations.php:30
+msgid "Content in several languages"
+msgstr "Birden çok dilde içerik"
 
 #: templates/admin/withdrawals.php:32
 msgid "Balances"
@@ -19455,12 +19950,6 @@ msgstr "İncelemek için işaretlendi"
 msgid "Show hint"
 msgstr "İpucunu göster"
 
-#: templates/exam/page.php:113 assets/js/cert-builder.js:127
-#: assets/js/course-builder.js:844 assets/js/course-builder.js:896
-#: assets/js/exam-builder.js:391
-msgid "Saved"
-msgstr "Kaydedildi"
-
 #: templates/exam/page.php:114
 msgid "Saved just now"
 msgstr "Az önce kaydedildi"
@@ -19474,14 +19963,6 @@ msgstr "Uygun olanların tümünü seçin."
 #, php-format
 msgid "Select up to %d."
 msgstr "En fazla %d seçin."
-
-#: templates/exam/page.php:118 assets/js/cert-builder.js:118
-#: assets/js/course-builder.js:336 assets/js/course-builder.js:629
-#: assets/js/course-builder.js:645 assets/js/course-builder.js:765
-#: assets/js/course-builder.js:838 assets/js/exam-builder.js:384
-#: assets/js/exam-builder.js:796 assets/js/exam-builder.js:996
-msgid "Saving…"
-msgstr "Kaydediliyor…"
 
 #: templates/exam/page.php:119
 msgid "Not saved yet. We’ll keep trying."

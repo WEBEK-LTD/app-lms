@@ -36,6 +36,8 @@ final class Plugin {
 	}
 
 	public function boot() {
+		// The language of the request, before anything is translated.
+		\YallaLMS\I18n\Languages::boot();
 		load_plugin_textdomain( 'yalla-lms', false, dirname( plugin_basename( YALLA_LMS_FILE ) ) . '/languages' );
 		// A number and its unit never break across lines ("24 h", "%d min").
 		\YallaLMS\UI::keep_units_for( 'yalla-lms' );
@@ -92,6 +94,10 @@ final class Plugin {
 		( new \YallaLMS\Seo\Seo() )->register();
 		( new \YallaLMS\Admin\Access() )->register();
 		( new \YallaLMS\Admin\Team() )->register();
+		( new \YallaLMS\I18n\Overrides() )->register();
+		( new \YallaLMS\I18n\Translations_Admin() )->register();
+		( new \YallaLMS\I18n\Content() )->register();
+		( new \YallaLMS\I18n\Content_Admin() )->register();
 		if ( class_exists( '\\YallaLMS\\Marketing\\Campaigns' ) ) {
 			( new \YallaLMS\Marketing\Campaigns() )->register();
 		}
