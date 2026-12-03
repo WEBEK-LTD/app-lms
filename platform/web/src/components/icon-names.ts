@@ -41,6 +41,7 @@ export const ICON_NAMES = [
   "delete_forever",
   "delivery_dining",
   "deployed_code",
+  "design_services",
   "developer_board",
   "download",
   "drag_indicator",
