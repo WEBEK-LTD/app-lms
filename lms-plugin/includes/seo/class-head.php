@@ -169,6 +169,10 @@ final class Head {
 
 	/** Canonical address of the current view ('' when there is none). */
 	public static function canonical() {
+		if ( \YallaLMS\I18n\Languages::reading_other() && ! \YallaLMS\I18n\Languages::translated_here( \YallaLMS\I18n\Languages::current() ) ) {
+			// Not translated into this language yet: the original is the address to keep.
+			return \YallaLMS\I18n\Languages::url_for( \YallaLMS\I18n\Languages::default_locale() );
+		}
 		$post = self::current_post();
 		if ( is_singular() && $post ) {
 			$custom = Meta::get( $post->ID, 'canonical' );
@@ -485,14 +489,16 @@ final class Head {
 	}
 
 	/**
-	 * Other languages of the site (WPML, Polylang), for og:locale:alternate.
+	 * Other languages of the site (Yalla's own, WPML, Polylang), for og:locale:alternate.
 	 *
 	 * @return string[]
 	 */
 	private static function alternate_locales() {
 		$out  = array();
 		$self = self::locale();
-		if ( function_exists( 'pll_languages_list' ) ) {
+		if ( \YallaLMS\I18n\Languages::active() ) {
+			$out = array_keys( \YallaLMS\I18n\Languages::all() );
+		} elseif ( function_exists( 'pll_languages_list' ) ) {
 			foreach ( (array) pll_languages_list( array( 'fields' => 'locale' ) ) as $l ) {
 				$out[] = (string) $l;
 			}

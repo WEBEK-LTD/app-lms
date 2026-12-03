@@ -1,5 +1,23 @@
 # Yalla LMS changelog
 
+## 1.4.7
+
+- **The site in several languages, with no other plugin.** Yalla Admin › Translations › Languages (administrators): turn on content in several languages and choose the languages and the code each has in addresses (`/ar/`, `/tr/`…). The site's own language (Settings › General) keeps addresses without a code.
+- Translations › Content: translate pages, posts, courses (with their section titles), lessons, exams, products, categories and tags, menu items, the site name and tagline, the theme's texts and the home page's search title and description. Each item is shown beside its original; an empty field shows the original. Block content opens in the block editor in translation mode: saving there keeps the translation and leaves the original as it is.
+- One item for every language: enrolments, progress, orders, prices and reviews stay shared; only the wording changes. Translated address words (`/ar/courses/بيع-اونلاين/`), with the original word still working.
+- Visitors switch language from the Yalla theme's header (or the `[yalla_languages]` shortcode). Every link on the page keeps the language; search, categories, menus and breadcrumbs follow it. A learner's language is kept on their account for emails.
+- Search engines: `hreflang` links (with `x-default`) only for the languages a page is translated into; a page not yet translated points its canonical address to the original; translated search title and description; untranslated pages don't show the original language's search texts.
+- Translations is now an area in Team & Permissions: a translator can translate content and interface texts; choosing the languages stays with administrators.
+- Licences, updates, webhooks and the offer card always use the site's own address, never one with a language code.
+- Not translated (shown in the original): Elementor and other page-builder content, lesson and quiz settings other than titles, the XML sitemap (it lists the main language).
+
+## 1.4.6
+
+- Yalla Admin › Translations (administrators only): change any text of Yalla LMS and the Yalla theme, in any language, without another plugin. Search in any language, show only what you changed or what is not translated yet, edit plural texts per form (with example numbers for each form), and go back to the original with one click.
+- The site's wording replaces the shipped translation at once (PHP and JavaScript texts), only in that language, and is kept through updates (stored in the site's options, not in the language files).
+- Add a language by its code (for example fr_FR); its texts start from English.
+- Export a language's changes as a file, import it on another site, or remove every change of a language.
+
 ## 1.4.5
 
 - The Yalla LMS adapter names itself to the Yallapp plugin (`ADAPTER_ID` = `yalla_lms`, `ADAPTER_NAME` = Yalla LMS, with `ADAPTER_VERSION`), so the Yallapp plugin's screen and Yallapp's records show "Yalla LMS" (with Yallapp plugin 0.4.55 or later).

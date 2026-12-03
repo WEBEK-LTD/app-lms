@@ -30,7 +30,7 @@ final class Offer {
 	 */
 	public static function get( $key ) {
 		$key   = (string) $key;
-		$cache = self::CACHE . md5( $key . '|' . home_url() );
+		$cache = self::CACHE . md5( $key . '|' . \YallaLMS\I18n\Languages::site_home() );
 		$hit   = get_transient( $cache );
 		if ( is_array( $hit ) ) {
 			return $hit ? $hit : null;

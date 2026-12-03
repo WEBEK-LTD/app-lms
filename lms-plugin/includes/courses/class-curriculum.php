@@ -53,7 +53,7 @@ final class Curriculum {
 				$index[ (int) $r['id'] ] = count( $topics );
 				$topics[]                = array(
 					'id'      => (int) $r['id'],
-					'title'   => $r['title'],
+					'title'   => \YallaLMS\I18n\Content::topic_title( $course_id, (int) $r['id'], (string) $r['title'] ),
 					'summary' => (string) $r['summary'],
 					'items'   => array(),
 				);
@@ -82,7 +82,7 @@ final class Curriculum {
 			if ( ! $post || 'trash' === $post->post_status ) {
 				return null;
 			}
-			$item['title']  = $post->post_title;
+			$item['title']  = \YallaLMS\I18n\Content::title( $post );
 			$item['status'] = $post->post_status;
 			$item['url']    = get_permalink( $post );
 			if ( 'lesson' === $type ) {

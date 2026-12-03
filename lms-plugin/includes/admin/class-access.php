@@ -30,7 +30,7 @@ final class Access {
 	const CAP_PREFIX  = 'yalla_lms_area_';
 
 	/** Areas a team role can be given, in the order they are listed. */
-	const AREAS = array( 'courses', 'students', 'instructors', 'campaigns', 'reports', 'orders', 'products', 'memberships', 'pages', 'theme', 'seo' );
+	const AREAS = array( 'courses', 'students', 'instructors', 'campaigns', 'reports', 'orders', 'products', 'memberships', 'pages', 'theme', 'seo', 'translations' );
 
 	/** Capabilities WordPress may never hand to a team role, whatever an area asks for. */
 	const NEVER = array( 'manage_options', 'manage_yalla_lms', 'edit_users', 'create_users', 'delete_users', 'promote_users', 'list_users', 'remove_users', 'unfiltered_html', 'unfiltered_upload', 'edit_plugins', 'activate_plugins', 'install_plugins', 'update_plugins', 'delete_plugins', 'edit_themes', 'install_themes', 'update_themes', 'delete_themes', 'switch_themes', 'edit_files', 'update_core', 'export', 'import', 'manage_woocommerce', 'manage_network', 'manage_sites' );
@@ -49,60 +49,65 @@ final class Access {
 	 */
 	public static function areas() {
 		return array(
-			'courses'     => array(
+			'courses'      => array(
 				'label' => __( 'Courses and learning', 'yalla-lms' ),
 				'desc'  => __( 'Add, edit, publish and delete any course and its lessons, exams, question bank, assignments, grades, live classes, certificates, Q&A and announcements.', 'yalla-lms' ),
 				'icon'  => 'book-open',
 			),
-			'students'    => array(
+			'students'     => array(
 				'label' => __( 'Students', 'yalla-lms' ),
 				'desc'  => __( 'See students with their sign-ins and devices, sign them out of devices and trace leaked screenshots.', 'yalla-lms' ),
 				'icon'  => 'users',
 			),
-			'instructors' => array(
+			'instructors'  => array(
 				'label' => __( 'Instructors', 'yalla-lms' ),
 				'desc'  => __( 'Add instructors, approve or turn down applications, and suspend or remove instructors.', 'yalla-lms' ),
 				'icon'  => 'graduation-cap',
 			),
-			'campaigns'   => array(
+			'campaigns'    => array(
 				'label' => __( 'Email campaigns', 'yalla-lms' ),
 				'desc'  => __( 'Write, test and send promotional emails to students who agreed to receive them.', 'yalla-lms' ),
 				'icon'  => 'mail',
 			),
-			'reports'     => array(
+			'reports'      => array(
 				'label' => __( 'Reports', 'yalla-lms' ),
 				'desc'  => __( 'Sales, enrolment and progress reports for the whole academy, with exports.', 'yalla-lms' ),
 				'icon'  => 'chart-line',
 			),
-			'orders'      => array(
+			'orders'       => array(
 				'label' => __( 'Orders', 'yalla-lms' ),
 				'desc'  => __( 'See and update store orders, including refunds.', 'yalla-lms' ),
 				'icon'  => 'receipt',
 			),
-			'products'    => array(
+			'products'     => array(
 				'label' => __( 'Products and coupons', 'yalla-lms' ),
 				'desc'  => __( 'Add and edit products, bundles and coupons.', 'yalla-lms' ),
 				'icon'  => 'package',
 			),
-			'memberships' => array(
+			'memberships'  => array(
 				'label' => __( 'Memberships', 'yalla-lms' ),
 				'desc'  => __( 'Create and edit membership plans and manage members.', 'yalla-lms' ),
 				'icon'  => 'repeat',
 			),
-			'pages'       => array(
+			'pages'        => array(
 				'label' => __( 'Pages, blog and media', 'yalla-lms' ),
 				'desc'  => __( 'Write and publish pages and articles, upload media and moderate comments.', 'yalla-lms' ),
 				'icon'  => 'file-text',
 			),
-			'theme'       => array(
+			'theme'        => array(
 				'label' => __( 'Theme', 'yalla-lms' ),
 				'desc'  => __( 'Change the theme’s look, menus, widgets and header and footer.', 'yalla-lms' ),
 				'icon'  => 'palette',
 			),
-			'seo'         => array(
+			'seo'          => array(
 				'label' => __( 'SEO', 'yalla-lms' ),
 				'desc'  => __( 'Yalla SEO settings, redirects, sitemaps and search engine tools.', 'yalla-lms' ),
 				'icon'  => 'search',
+			),
+			'translations' => array(
+				'label' => __( 'Translations', 'yalla-lms' ),
+				'desc'  => __( 'Translate pages, courses, products, categories, menus and the site’s texts into the site’s languages, and change interface texts. Choosing the languages stays with administrators.', 'yalla-lms' ),
+				'icon'  => 'globe',
 			),
 		);
 	}
@@ -150,17 +155,18 @@ final class Access {
 	public static function wp_caps( $area ) {
 		$pages = array( 'edit_pages', 'edit_others_pages', 'edit_published_pages', 'edit_private_pages', 'read_private_pages', 'publish_pages', 'delete_pages', 'delete_others_pages', 'delete_published_pages', 'delete_private_pages', 'edit_posts', 'edit_others_posts', 'edit_published_posts', 'edit_private_posts', 'read_private_posts', 'publish_posts', 'delete_posts', 'delete_others_posts', 'delete_published_posts', 'delete_private_posts', 'manage_categories', 'moderate_comments', 'upload_files' );
 		$map   = array(
-			'courses'     => array_merge( \YallaLMS\Courses\Post_Types::caps( true ), array( 'teach_yalla_lms', 'manage_categories' ) ),
-			'students'    => array(),
-			'instructors' => array(),
-			'campaigns'   => array( 'upload_files' ),
-			'reports'     => array( 'view_woocommerce_reports' ),
-			'orders'      => array( 'edit_shop_orders', 'edit_others_shop_orders', 'edit_published_shop_orders', 'edit_private_shop_orders', 'read_private_shop_orders', 'publish_shop_orders', 'read_shop_order', 'view_woocommerce_reports' ),
-			'products'    => array( 'edit_products', 'edit_others_products', 'edit_published_products', 'edit_private_products', 'read_private_products', 'publish_products', 'delete_products', 'delete_others_products', 'delete_published_products', 'delete_private_products', 'manage_product_terms', 'edit_product_terms', 'delete_product_terms', 'assign_product_terms', 'edit_shop_coupons', 'edit_others_shop_coupons', 'edit_published_shop_coupons', 'edit_private_shop_coupons', 'read_private_shop_coupons', 'publish_shop_coupons', 'delete_shop_coupons', 'delete_others_shop_coupons', 'delete_published_shop_coupons', 'delete_private_shop_coupons', 'upload_files' ),
-			'memberships' => array(),
-			'pages'       => $pages,
-			'theme'       => array( 'edit_theme_options' ),
-			'seo'         => array(),
+			'courses'      => array_merge( \YallaLMS\Courses\Post_Types::caps( true ), array( 'teach_yalla_lms', 'manage_categories' ) ),
+			'students'     => array(),
+			'instructors'  => array(),
+			'campaigns'    => array( 'upload_files' ),
+			'reports'      => array( 'view_woocommerce_reports' ),
+			'orders'       => array( 'edit_shop_orders', 'edit_others_shop_orders', 'edit_published_shop_orders', 'edit_private_shop_orders', 'read_private_shop_orders', 'publish_shop_orders', 'read_shop_order', 'view_woocommerce_reports' ),
+			'products'     => array( 'edit_products', 'edit_others_products', 'edit_published_products', 'edit_private_products', 'read_private_products', 'publish_products', 'delete_products', 'delete_others_products', 'delete_published_products', 'delete_private_products', 'manage_product_terms', 'edit_product_terms', 'delete_product_terms', 'assign_product_terms', 'edit_shop_coupons', 'edit_others_shop_coupons', 'edit_published_shop_coupons', 'edit_private_shop_coupons', 'read_private_shop_coupons', 'publish_shop_coupons', 'delete_shop_coupons', 'delete_others_shop_coupons', 'delete_published_shop_coupons', 'delete_private_shop_coupons', 'upload_files' ),
+			'memberships'  => array(),
+			'pages'        => $pages,
+			'theme'        => array( 'edit_theme_options' ),
+			'seo'          => array(),
+			'translations' => array(),
 		);
 		return isset( $map[ $area ] ) ? array_values( array_diff( $map[ $area ], self::NEVER ) ) : array();
 	}
@@ -174,17 +180,18 @@ final class Access {
 	public static function my_links() {
 		$hpos = class_exists( '\Automattic\WooCommerce\Utilities\OrderUtil' ) && \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled();
 		$urls = array(
-			'courses'     => Yalla_Admin::url( 'courses' ),
-			'students'    => Yalla_Admin::url( 'students' ),
-			'instructors' => Yalla_Admin::url( 'instructors' ),
-			'campaigns'   => Yalla_Admin::url( 'campaigns' ),
-			'reports'     => Yalla_Admin::url( 'reports' ),
-			'orders'      => $hpos ? admin_url( 'admin.php?page=wc-orders' ) : admin_url( 'edit.php?post_type=shop_order' ),
-			'products'    => admin_url( 'edit.php?post_type=product' ),
-			'memberships' => Yalla_Admin::url( 'memberships' ),
-			'pages'       => admin_url( 'edit.php?post_type=page' ),
-			'theme'       => Yalla_Admin::theme_url(),
-			'seo'         => Yalla_Admin::url( 'seo' ),
+			'courses'      => Yalla_Admin::url( 'courses' ),
+			'students'     => Yalla_Admin::url( 'students' ),
+			'instructors'  => Yalla_Admin::url( 'instructors' ),
+			'campaigns'    => Yalla_Admin::url( 'campaigns' ),
+			'reports'      => Yalla_Admin::url( 'reports' ),
+			'orders'       => $hpos ? admin_url( 'admin.php?page=wc-orders' ) : admin_url( 'edit.php?post_type=shop_order' ),
+			'products'     => admin_url( 'edit.php?post_type=product' ),
+			'memberships'  => Yalla_Admin::url( 'memberships' ),
+			'pages'        => admin_url( 'edit.php?post_type=page' ),
+			'theme'        => Yalla_Admin::theme_url(),
+			'seo'          => Yalla_Admin::url( 'seo' ),
+			'translations' => Yalla_Admin::url( 'translations' ),
 		);
 		$out  = array();
 		foreach ( self::areas() as $a => $info ) {
