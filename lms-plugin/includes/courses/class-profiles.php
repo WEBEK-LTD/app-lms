@@ -314,7 +314,7 @@ final class Profiles {
 	public function title( $parts ) {
 		$r = self::requested();
 		if ( $r && $r[1] ) {
-			$parts['title'] = $r[1]->display_name;
+			$parts['title'] = \YallaLMS\I18n\Content::person_name( $r[1] );
 		}
 		return $parts;
 	}

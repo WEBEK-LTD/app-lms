@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-foreach ( array( 'render', 'media', 'registry', 'content', 'policies', 'pages', 'front' ) as $yacp_file ) {
+foreach ( array( 'render', 'media', 'registry', 'content', 'policies', 'pages', 'front', 'translations' ) as $yacp_file ) {
 	if ( is_readable( YALLA_AC_DIR . '/inc/pages/' . $yacp_file . '.php' ) ) {
 		require_once YALLA_AC_DIR . '/inc/pages/' . $yacp_file . '.php';
 	}

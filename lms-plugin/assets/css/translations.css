@@ -17,6 +17,8 @@
 .yli-add[open] .yli-inline{margin-top:8px}
 .yli-add .yl-field{width:140px}
 .yli-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.yli-fill{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:12px;border-top:1px solid var(--line)}
+.yli-fill .yl-mut{flex:1 1 280px;font-size:13px}
 .yli-tools .yl-seg{flex:0 0 auto}
 .yli-tools .yl-seg button{border:0;background:transparent;padding:7px 14px;border-radius:9px;font:600 13.5px/1.2 var(--font);color:var(--mut);cursor:pointer}
 .yli-tools .yl-seg button.on{background:var(--pri-bg);color:var(--pri-ink)}
@@ -107,3 +109,5 @@ a.yli-lang{text-decoration:none}
 	.yli-pairhd,.yli-pair{grid-template-columns:1fr;gap:8px}
 	.yli-pairhd>div:first-child{display:none}
 }
+.yli-el{margin:8px 0 4px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.yli-el>summary{cursor:pointer;font-weight:600;padding:4px 0}

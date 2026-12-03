@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla LMS 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yalla-lms\n"
-"POT-Creation-Date: 2026-12-03T19:59:22+00:00\n"
+"POT-Creation-Date: 2026-12-03T21:46:35+00:00\n"
 "PO-Revision-Date: 2026-12-01 05:48+0000\n"
 "Last-Translator: Yallapp\n"
 "Language-Team: Turkish\n"
@@ -321,7 +321,8 @@ msgstr "Raporları dışa aktarma yetkiniz yok."
 msgid "Report"
 msgstr "Rapor"
 
-#: includes/admin/class-reports.php:373 assets/js/course-builder.js:563
+#: includes/admin/class-reports.php:373
+#: templates/admin/translations-edit.php:194 assets/js/course-builder.js:563
 msgid "Summary"
 msgstr "Özet"
 
@@ -588,7 +589,7 @@ msgstr "alt metin"
 #: includes/admin/class-yalla-admin.php:193 templates/admin/campaigns.php:185
 #: templates/admin/courses.php:208 templates/admin/exams.php:222
 #: templates/admin/live.php:331 templates/admin/memberships.php:225
-#: templates/admin/team.php:255 templates/admin/translations-content.php:163
+#: templates/admin/team.php:255 templates/admin/translations-content.php:169
 #: assets/js/exam-builder.js:1228
 msgid "Edit"
 msgstr "Düzenle"
@@ -636,7 +637,7 @@ msgid "Not saved. Try again."
 msgstr "Kaydedilmedi. Tekrar deneyin."
 
 #: includes/admin/class-yalla-admin.php:216
-#: templates/admin/translations-content.php:128
+#: templates/admin/translations-content.php:134
 #: templates/admin/translations-edit.php:95
 msgid "Original"
 msgstr "Orijinal"
@@ -647,7 +648,7 @@ msgstr "Mevcut çeviri"
 
 #: includes/admin/class-yalla-admin.php:218
 #: templates/admin/translations-content.php:81
-#: templates/admin/translations-content.php:159
+#: templates/admin/translations-content.php:165
 #: templates/admin/translations-texts.php:71
 msgid "Not translated yet"
 msgstr "Henüz çevrilmedi"
@@ -681,7 +682,7 @@ msgstr "%s gibi sayılar için"
 #: templates/admin/certificates.php:222 templates/admin/courses.php:251
 #: templates/admin/exam-results.php:445 templates/admin/exams.php:246
 #: templates/admin/live.php:355 templates/admin/students.php:282
-#: templates/admin/translations-content.php:192
+#: templates/admin/translations-content.php:198
 #: templates/course/archive.php:167 templates/learn/page.php:258
 #: assets/js/exam-builder.js:1232
 msgid "Previous"
@@ -691,7 +692,7 @@ msgstr "Önceki"
 #: templates/admin/certificates.php:238 templates/admin/courses.php:270
 #: templates/admin/exam-results.php:460 templates/admin/exams.php:250
 #: templates/admin/live.php:371 templates/admin/students.php:299
-#: templates/admin/translations-content.php:217
+#: templates/admin/translations-content.php:223
 #: templates/course/archive.php:168 assets/js/exam-builder.js:1232
 msgid "Next"
 msgstr "Sonraki"
@@ -702,7 +703,7 @@ msgstr "Sonraki"
 #: templates/admin/certificates.php:224 templates/admin/courses.php:252
 #: templates/admin/exam-results.php:447 templates/admin/exams.php:248
 #: templates/admin/live.php:357 templates/admin/students.php:283
-#: templates/admin/translations-content.php:197 assets/js/exam-builder.js:1232
+#: templates/admin/translations-content.php:203 assets/js/exam-builder.js:1232
 #, php-format
 msgid "Page %1$d of %2$d"
 msgstr "Sayfa %1$d / %2$d"
@@ -737,9 +738,9 @@ msgid "You do not have access to Yalla Admin."
 msgstr "Yalla Admin’e erişiminiz yok."
 
 #: includes/admin/class-yalla-admin.php:332
-#: includes/courses/class-dashboard.php:69 includes/demo/class-demo.php:412
-#: includes/settings/schema-strings.php:781 templates/admin/dashboard.php:45
-#: templates/dashboard/page.php:34
+#: includes/courses/class-dashboard.php:69 includes/demo/class-demo.php:414
+#: includes/i18n/class-fill.php:201 includes/settings/schema-strings.php:781
+#: templates/admin/dashboard.php:45 templates/dashboard/page.php:34
 msgid "Dashboard"
 msgstr "Panel"
 
@@ -1144,7 +1145,8 @@ msgstr ""
 "Hesabınız %s tarihinde silinecek. İptal etmek için bu tarihten önce giriş "
 "yapın."
 
-#: includes/auth/class-account.php:489 includes/demo/class-demo.php:414
+#: includes/auth/class-account.php:489 includes/demo/class-demo.php:416
+#: includes/i18n/class-fill.php:203
 msgid "Delete your account"
 msgstr "Hesabınızı silin"
 
@@ -1521,17 +1523,20 @@ msgstr "Güvenliğiniz için ödemeden önce kimliğinizi doğrulayın: %s"
 #: includes/auth/class-login-page.php:165
 #: includes/auth/class-login-page.php:418
 #: includes/auth/class-login-page.php:549
-#: includes/auth/class-wp-login-guard.php:101 includes/demo/class-demo.php:413
+#: includes/auth/class-wp-login-guard.php:101 includes/demo/class-demo.php:415
+#: includes/i18n/class-fill.php:202
 #: includes/protection/class-protection.php:254 templates/auth/card.php:53
 #: templates/exam/page.php:679
 msgid "Sign in"
 msgstr "Giriş yap"
 
-#: includes/auth/class-login-page.php:185 includes/demo/class-demo.php:415
+#: includes/auth/class-login-page.php:185 includes/demo/class-demo.php:417
+#: includes/i18n/class-fill.php:204
 msgid "Student Registration"
 msgstr "Öğrenci Kaydı"
 
-#: includes/auth/class-login-page.php:186 includes/demo/class-demo.php:416
+#: includes/auth/class-login-page.php:186 includes/demo/class-demo.php:418
+#: includes/i18n/class-fill.php:205
 msgid "Instructor Registration"
 msgstr "Eğitmen Kaydı"
 
@@ -2908,7 +2913,7 @@ msgstr "Bu kursa kayıt kapandı."
 msgid "This course is full."
 msgstr "Bu kurs dolu."
 
-#: includes/courses/class-curriculum.php:166
+#: includes/courses/class-curriculum.php:182
 msgid "Every topic needs a title."
 msgstr "Her bölümün bir başlığı olmalı."
 
@@ -3415,7 +3420,7 @@ msgstr ""
 "Tamamlanan kursları ve sertifikaları gösteren herkese açık bir sayfa göster"
 
 #: includes/courses/class-staff-preview.php:118
-#: includes/demo/class-demo.php:1632
+#: includes/demo/class-demo.php:1634
 #: includes/payments/class-marketplace.php:576
 #: includes/payments/class-marketplace.php:644
 msgid "Only administrators can do this."
@@ -3471,8 +3476,8 @@ msgstr ""
 "Önce Yalla LMS’i etkinleştirin. Demo içerik, kurs özelliklerine ihtiyaç "
 "duyar."
 
-#: includes/demo/class-demo.php:120 includes/demo/class-demo.php:1308
-#: includes/demo/class-demo.php:1381
+#: includes/demo/class-demo.php:120 includes/demo/class-demo.php:1310
+#: includes/demo/class-demo.php:1383
 msgid ""
 "Your Yallapp plan has ended, so the site is read-only. Renew it from your "
 "Yallapp dashboard."
@@ -3609,23 +3614,23 @@ msgstr ""
 #. translators: %s: alt text of a picture in a lesson or post
 #. translators: %s: course, post or path title
 #. translators: %s: instructor name
-#: includes/demo/class-demo.php:794 includes/demo/class-demo.php:849
-#: includes/demo/class-demo.php:902 includes/demo/class-demo.php:1337
+#: includes/demo/class-demo.php:796 includes/demo/class-demo.php:851
+#: includes/demo/class-demo.php:904 includes/demo/class-demo.php:1339
 #, php-format
 msgid "Demo: %s"
 msgstr "Demo: %s"
 
-#: includes/demo/class-demo.php:1305 includes/demo/class-demo.php:1378
+#: includes/demo/class-demo.php:1307 includes/demo/class-demo.php:1380
 msgid "There is no demo content on this site."
 msgstr "Bu sitede demo içerik yok."
 
 #. translators: %s: list such as "6 courses, 22 lessons"
-#: includes/demo/class-demo.php:1655
+#: includes/demo/class-demo.php:1657
 #, php-format
 msgid "Demo content imported: %s."
 msgstr "Demo içerik içe aktarıldı: %s."
 
-#: includes/demo/class-demo.php:1657
+#: includes/demo/class-demo.php:1659
 msgid ""
 "Photos for this template could not be downloaded, so drawn covers were used."
 " Try again later with “Download photos again”."
@@ -3634,19 +3639,19 @@ msgstr ""
 "kullanıldı. Daha sonra “Fotoğrafları yeniden indir” ile tekrar deneyin."
 
 #. translators: %d: number of images
-#: includes/demo/class-demo.php:1669
+#: includes/demo/class-demo.php:1671
 #, php-format
 msgid "Photos downloaded: %d image updated."
 msgid_plural "Photos downloaded: %d images updated."
 msgstr[0] "Fotoğraflar indirildi: %d görsel güncellendi."
 msgstr[1] "Fotoğraflar indirildi: %d görsel güncellendi."
 
-#: includes/demo/class-demo.php:1675
+#: includes/demo/class-demo.php:1677
 msgid "Tick the box to confirm, then remove the demo content."
 msgstr "Onaylamak için kutuyu işaretleyin, ardından demo içeriği kaldırın."
 
 #. translators: %s: list such as "6 courses, 22 lessons"
-#: includes/demo/class-demo.php:1682
+#: includes/demo/class-demo.php:1684
 #, php-format
 msgid "Demo content removed: %s."
 msgstr "Demo içerik kaldırıldı: %s."
@@ -4469,63 +4474,80 @@ msgstr "Yanlış"
 msgid "Give the category a name."
 msgstr "Kategoriye bir ad verin."
 
-#: includes/i18n/class-content-admin.php:44
+#: includes/i18n/class-content-admin.php:45
 msgid "Only administrators can change the site’s languages."
 msgstr "Sitenin dillerini yalnızca yöneticiler değiştirebilir."
 
-#: includes/i18n/class-content-admin.php:65
+#: includes/i18n/class-content-admin.php:67
 msgid "Choose at least one more language so visitors can switch."
 msgstr "Ziyaretçilerin dil değiştirebilmesi için en az bir dil daha seçin."
 
-#: includes/i18n/class-content-admin.php:65
+#: includes/i18n/class-content-admin.php:67
 msgid "Languages saved."
 msgstr "Diller kaydedildi."
 
-#: includes/i18n/class-content-admin.php:95
-#: includes/i18n/class-content-admin.php:133
+#: includes/i18n/class-content-admin.php:74
+#: includes/i18n/class-content-admin.php:109
+#: includes/i18n/class-content-admin.php:183
 #: includes/i18n/class-translations-admin.php:55
 #: includes/i18n/class-translations-admin.php:77
 #: includes/i18n/class-translations-admin.php:105
 msgid "You can’t edit translations."
 msgstr "Çevirileri düzenleyemezsiniz."
 
-#: includes/i18n/class-content-admin.php:113
-#: includes/i18n/class-content-admin.php:142
+#. translators: %d: number of pages, courses, menu items and other texts
+#: includes/i18n/class-content-admin.php:79
+#, php-format
+msgid "%d item filled in. Translations someone wrote or changed were kept."
+msgid_plural ""
+"%d items filled in. Translations someone wrote or changed were kept."
+msgstr[0] ""
+"%d öğe dolduruldu. Birinin yazdığı veya değiştirdiği çeviriler korundu."
+msgstr[1] ""
+"%d öğe dolduruldu. Birinin yazdığı veya değiştirdiği çeviriler korundu."
+
+#. translators: %d: number of pages, courses, menu items and other texts
+#: includes/i18n/class-content-admin.php:79
+msgid "Everything Yalla can fill in is already translated."
+msgstr "Yalla’nın doldurabileceği her şey zaten çevrildi."
+
+#: includes/i18n/class-content-admin.php:127
+#: includes/i18n/class-content-admin.php:192
 msgid "Choose one of the site’s other languages."
 msgstr "Sitenin diğer dillerinden birini seçin."
 
-#: includes/i18n/class-content-admin.php:125
+#: includes/i18n/class-content-admin.php:150
 #: templates/admin/translations-edit.php:25
 msgid "That item was not found."
 msgstr "Bu öğe bulunamadı."
 
-#: includes/i18n/class-content-admin.php:127
-#: includes/i18n/class-content-admin.php:148
+#: includes/i18n/class-content-admin.php:152
+#: includes/i18n/class-content-admin.php:198
 msgid "Translation saved."
 msgstr "Çeviri kaydedildi."
 
-#: includes/i18n/class-content-admin.php:188
+#: includes/i18n/class-content-admin.php:238
 msgid "Home page title in search results"
 msgstr "Arama sonuçlarında ana sayfa başlığı"
 
-#: includes/i18n/class-content-admin.php:189
+#: includes/i18n/class-content-admin.php:239
 msgid "Home page description in search results"
 msgstr "Arama sonuçlarında ana sayfa açıklaması"
 
-#: includes/i18n/class-content-admin.php:218
+#: includes/i18n/class-content-admin.php:268
 msgid "Menus"
 msgstr "Menüler"
 
-#: includes/i18n/class-content-admin.php:219
+#: includes/i18n/class-content-admin.php:269
 msgid "Site name and theme texts"
 msgstr "Site adı ve tema metinleri"
 
-#: includes/i18n/class-content-admin.php:265 templates/admin/dashboard.php:272
+#: includes/i18n/class-content-admin.php:315 templates/admin/dashboard.php:272
 msgid "(no title)"
 msgstr "(başlıksız)"
 
 #. translators: %s: language name
-#: includes/i18n/class-content.php:865
+#: includes/i18n/class-content.php:1454
 #, php-format
 msgid ""
 "You are translating into %s. Saving keeps this translation; the original "
@@ -4534,11 +4556,11 @@ msgstr ""
 "%s diline çeviriyorsunuz. Kaydetmek bu çeviriyi saklar; orijinal olduğu gibi"
 " kalır."
 
-#: includes/i18n/class-content.php:875
+#: includes/i18n/class-content.php:1464
 msgid "Back to Translations"
 msgstr "Çevirilere dön"
 
-#: includes/i18n/class-languages.php:726 templates/admin/campaigns.php:413
+#: includes/i18n/class-languages.php:804 templates/admin/campaigns.php:413
 #: templates/admin/translations-content.php:61
 #: templates/admin/translations-texts.php:52
 msgid "Language"
@@ -6284,7 +6306,7 @@ msgstr ""
 "öğrenin; sonunda sertifika alın."
 
 #: includes/marketing/class-templates.php:224 includes/seo/class-auto.php:959
-#: includes/seo/class-auto.php:967
+#: includes/seo/class-auto.php:967 templates/admin/translations-edit.php:198
 msgid "What you will learn"
 msgstr "Neler öğreneceksiniz"
 
@@ -7928,7 +7950,7 @@ msgstr "Kısa cevap"
 msgid "Why it matters"
 msgstr "Neden önemli"
 
-#: includes/seo/class-auto.php:959
+#: includes/seo/class-auto.php:959 templates/admin/translations-edit.php:200
 msgid "Who this course is for"
 msgstr "Bu kurs kimler için"
 
@@ -8116,7 +8138,7 @@ msgid "SEO score"
 msgstr "SEO puanı"
 
 #: includes/seo/class-metabox.php:195 includes/seo/class-metabox.php:349
-#: templates/admin/translations-edit.php:163 assets/js/course-builder.js:428
+#: templates/admin/translations-edit.php:224 assets/js/course-builder.js:428
 msgid "SEO title"
 msgstr "SEO başlığı"
 
@@ -10269,7 +10291,8 @@ msgstr "Açıklama"
 msgid "Benefits"
 msgstr "Kazanımlar"
 
-#: includes/settings/schema-strings.php:365 templates/course/single.php:309
+#: includes/settings/schema-strings.php:365
+#: templates/admin/translations-edit.php:199 templates/course/single.php:309
 #: assets/js/course-builder.js:406
 msgid "Requirements"
 msgstr "Gereksinimler"
@@ -13866,7 +13889,7 @@ msgid "Submitted"
 msgstr "Teslim edildi"
 
 #: templates/admin/assignments.php:146 templates/admin/certificates.php:189
-#: templates/admin/translations-content.php:165
+#: templates/admin/translations-content.php:171
 msgid "View"
 msgstr "Görüntüle"
 
@@ -16706,9 +16729,9 @@ msgid "What"
 msgstr "Ne"
 
 #: templates/admin/seo.php:301 templates/admin/seo.php:501
-#: templates/admin/translations-edit.php:120
-#: templates/admin/translations-edit.php:132
-#: templates/admin/translations-edit.php:135
+#: templates/admin/translations-edit.php:151
+#: templates/admin/translations-edit.php:163
+#: templates/admin/translations-edit.php:166
 #: templates/admin/translations.php:17
 msgid "Content"
 msgstr "İçerik"
@@ -18401,37 +18424,51 @@ msgid "Find by title"
 msgstr "Başlığa göre bul"
 
 #: templates/admin/translations-content.php:82
-#: templates/admin/translations-content.php:157
+#: templates/admin/translations-content.php:163
 msgid "Translated"
 msgstr "Çevrildi"
 
-#: templates/admin/translations-content.php:93
+#: templates/admin/translations-content.php:90
+msgid "Fill in Yalla’s own texts"
+msgstr "Yalla’nın kendi metinlerini doldur"
+
+#: templates/admin/translations-content.php:91
+msgid ""
+"The starter pages, menus, theme texts and demo content get their wording in "
+"each language from Yalla LMS and the theme. What someone translated or "
+"changed is kept."
+msgstr ""
+"Başlangıç sayfaları, menüler, tema metinleri ve örnek içerik her dildeki "
+"metinlerini Yalla LMS ve temadan alır. Birinin çevirdiği veya değiştirdiği "
+"korunur."
+
+#: templates/admin/translations-content.php:99
 msgid "Site name"
 msgstr "Site adı"
 
-#: templates/admin/translations-content.php:94
+#: templates/admin/translations-content.php:100
 msgid "Tagline"
 msgstr "Slogan"
 
-#: templates/admin/translations-content.php:113
+#: templates/admin/translations-content.php:119
 msgid "Leave a field empty to show the original."
 msgstr "Orijinali göstermek için alanı boş bırakın."
 
-#: templates/admin/translations-content.php:114
-#: templates/admin/translations-edit.php:171
+#: templates/admin/translations-content.php:120
+#: templates/admin/translations-edit.php:232
 msgid "Save translation"
 msgstr "Çeviriyi kaydet"
 
-#: templates/admin/translations-content.php:124
+#: templates/admin/translations-content.php:130
 msgid "Nothing here."
 msgstr "Burada bir şey yok."
 
-#: templates/admin/translations-content.php:163
+#: templates/admin/translations-content.php:169
 msgid "Translate"
 msgstr "Çevir"
 
 #: templates/admin/translations-edit.php:50
-#: templates/admin/translations-edit.php:121
+#: templates/admin/translations-edit.php:152
 msgid "Empty"
 msgstr "Boş"
 
@@ -18460,7 +18497,23 @@ msgstr "Kısa açıklama"
 msgid "Excerpt"
 msgstr "Özet"
 
+#: templates/admin/translations-edit.php:124
+msgid "Page built with Elementor: its texts"
+msgstr "Elementor ile yapılmış sayfa: metinleri"
+
 #: templates/admin/translations-edit.php:125
+msgid ""
+"Each text of the page, in order. The design stays the original’s; leave a "
+"text empty to show the original there."
+msgstr ""
+"Sayfanın her metni, sırasıyla. Tasarım orijinalinki olarak kalır; orada "
+"orijinalin görünmesi için metni boş bırakın."
+
+#: templates/admin/translations-edit.php:148
+msgid "Content shown without Elementor"
+msgstr "Elementor olmadan gösterilen içerik"
+
+#: templates/admin/translations-edit.php:156
 msgid ""
 "This content is made of blocks. Translate it in the block editor: you see "
 "the page as it looks and change only the words. Saving there keeps the "
@@ -18470,19 +18523,19 @@ msgstr ""
 "gibi görür ve yalnızca kelimeleri değiştirirsiniz. Orada kaydetmek çeviriyi "
 "saklar; orijinal olduğu gibi kalır."
 
-#: templates/admin/translations-edit.php:126
+#: templates/admin/translations-edit.php:157
 msgid "Translate in the block editor"
 msgstr "Blok düzenleyicide çevir"
 
-#: templates/admin/translations-edit.php:128
+#: templates/admin/translations-edit.php:159
 msgid "Content translated"
 msgstr "İçerik çevrildi"
 
-#: templates/admin/translations-edit.php:131
+#: templates/admin/translations-edit.php:162
 msgid "Edit the content’s code instead"
 msgstr "Bunun yerine içeriğin kodunu düzenleyin"
 
-#: templates/admin/translations-edit.php:136
+#: templates/admin/translations-edit.php:167
 msgid ""
 "Keep the lines that start with <!-- wp: as they are; translate the words "
 "between them."
@@ -18490,19 +18543,35 @@ msgstr ""
 "<!-- wp: ile başlayan satırları olduğu gibi bırakın; aralarındaki kelimeleri"
 " çevirin."
 
-#: templates/admin/translations-edit.php:159
+#: templates/admin/translations-edit.php:192
 msgid "Section"
 msgstr "Bölüm"
 
-#: templates/admin/translations-edit.php:164
+#: templates/admin/translations-edit.php:201 assets/js/course-builder.js:405
+msgid "Materials included"
+msgstr "Dahil olan materyaller"
+
+#: templates/admin/translations-edit.php:212
+msgid "Note under the price"
+msgstr "Fiyatın altındaki not"
+
+#: templates/admin/translations-edit.php:213
+msgid "Facts (one per line)"
+msgstr "Bilgiler (her satıra bir tane)"
+
+#: templates/admin/translations-edit.php:214
+msgid "What you will be able to do (one per line)"
+msgstr "Neler yapabileceksiniz (her satıra bir tane)"
+
+#: templates/admin/translations-edit.php:225
 msgid "SEO description"
 msgstr "SEO açıklaması"
 
-#: templates/admin/translations-edit.php:169
+#: templates/admin/translations-edit.php:230
 msgid "Leave a field empty to show the original there."
 msgstr "Orada orijinalin görünmesi için alanı boş bırakın."
 
-#: templates/admin/translations-edit.php:176
+#: templates/admin/translations-edit.php:237
 msgid "View in this language"
 msgstr "Bu dilde görüntüle"
 
@@ -21545,10 +21614,6 @@ msgstr "Dakika"
 #: assets/js/course-builder.js:404
 msgid "Lesson videos add up to %s."
 msgstr "Ders videolarının toplamı %s."
-
-#: assets/js/course-builder.js:405
-msgid "Materials included"
-msgstr "Dahil olan materyaller"
 
 #: assets/js/course-builder.js:405 assets/js/course-builder.js:406
 msgid "One item per line."

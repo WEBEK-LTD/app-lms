@@ -47,7 +47,7 @@ $yalla_has_video = class_exists( '\YallaLMS\Courses\Video' ) && \YallaLMS\Course
 			$yalla_au = (int) get_post_field( 'post_author', $yalla_cid );
 			if ( $yalla_f( 'author' ) && $yalla_au && get_userdata( $yalla_au ) ) :
 				?>
-			<p class="yl-cauthor yl-mut"><?php echo wp_kses( sprintf( /* translators: %s: author name, linked */ __( 'Created by %s', 'yalla' ), '<a href="' . esc_url( yalla_theme_instructor_url( $yalla_au ) ) . '">' . esc_html( get_userdata( $yalla_au )->display_name ) . '</a>' ), array( 'a' => array( 'href' => array() ) ) ); ?></p>
+			<p class="yl-cauthor yl-mut"><?php echo wp_kses( sprintf( /* translators: %s: author name, linked */ __( 'Created by %s', 'yalla' ), '<a href="' . esc_url( yalla_theme_instructor_url( $yalla_au ) ) . '">' . esc_html( yalla_theme_person_name( $yalla_au ) ) . '</a>' ), array( 'a' => array( 'href' => array() ) ) ); ?></p>
 			<?php endif; ?>
 			<?php if ( $yalla_noir ) : ?>
 			<div class="yl-row yl-chero-btns">
@@ -73,7 +73,7 @@ $yalla_has_video = class_exists( '\YallaLMS\Courses\Video' ) && \YallaLMS\Course
 				<li><?php yalla_theme_e_icon( 'clock', 16 ); ?><?php echo esc_html( yalla_theme_runtime( $yalla_c['runtime'] ) ); ?></li>
 				<?php endif; ?>
 				<?php if ( $yalla_c['team'] && $yalla_f( 'instructor_info' ) && ! $yalla_noir ) : ?>
-				<li><?php yalla_theme_e_icon( 'user', 16 ); ?><?php echo esc_html( implode( ', ', wp_list_pluck( $yalla_c['team'], 'display_name' ) ) ); ?></li>
+				<li><?php yalla_theme_e_icon( 'user', 16 ); ?><?php echo esc_html( implode( ', ', array_map( 'yalla_theme_person_name', $yalla_c['team'] ) ) ); ?></li>
 				<?php endif; ?>
 			</ul>
 			<?php if ( $yalla_noir && $yalla_c['team'] && $yalla_f( 'instructor_info' ) ) : ?>
@@ -85,7 +85,7 @@ $yalla_has_video = class_exists( '\YallaLMS\Courses\Video' ) && \YallaLMS\Course
 				}
 				?>
 				</span>
-				<span><b><?php echo esc_html( implode( ' & ', wp_list_pluck( $yalla_c['team'], 'display_name' ) ) ); ?></b><span class="yl-mut"><?php echo esc_html( yalla_theme_instructor_role( $yalla_c['team'][0]->ID ) ); ?></span></span>
+				<span><b><?php echo esc_html( implode( ' & ', array_map( 'yalla_theme_person_name', $yalla_c['team'] ) ) ); ?></b><span class="yl-mut"><?php echo esc_html( yalla_theme_instructor_role( $yalla_c['team'][0]->ID ) ); ?></span></span>
 			</div>
 			<?php endif; ?>
 		</div>

@@ -21,7 +21,7 @@ get_header(
 	array(
 		'head'   => 'instructor',
 		'user'   => $yalla_uid,
-		'crumbs' => array_filter( array( $yalla_list ? array( __( 'Instructors', 'yalla' ), $yalla_list ) : null, array( $yalla_u->display_name, '' ) ) ),
+		'crumbs' => array_filter( array( $yalla_list ? array( __( 'Instructors', 'yalla' ), $yalla_list ) : null, array( yalla_theme_person_name( $yalla_u ), '' ) ) ),
 	)
 );
 $yalla_reviews = $yalla_st['courses'] ? yalla_theme_reviews( 4, 1, $yalla_st['courses'] ) : array();
@@ -29,7 +29,7 @@ $yalla_reviews = $yalla_st['courses'] ? yalla_theme_reviews( 4, 1, $yalla_st['co
 <div class="yl-wrap yl-profile">
 	<div class="yl-profile-main">
 		<section class="yl-csec">
-			<p class="yl-eb"><?php echo esc_html( sprintf( /* translators: %s: first name */ __( 'About %s', 'yalla' ), $yalla_u->first_name ? $yalla_u->first_name : $yalla_u->display_name ) ); ?></p>
+			<p class="yl-eb"><?php echo esc_html( sprintf( /* translators: %s: first name */ __( 'About %s', 'yalla' ), $yalla_u->first_name ? $yalla_u->first_name : yalla_theme_person_name( $yalla_u ) ) ); ?></p>
 			<?php if ( $yalla_u->description ) : ?>
 			<div class="yl-prose"><?php echo wp_kses_post( wpautop( $yalla_u->description ) ); ?></div>
 			<?php endif; ?>
@@ -42,7 +42,7 @@ $yalla_reviews = $yalla_st['courses'] ? yalla_theme_reviews( 4, 1, $yalla_st['co
 					'id'      => 'yl-h-pc',
 					'eyebrow' => __( 'Courses', 'yalla' ),
 					/* translators: %s: name */
-					'title'   => sprintf( __( 'Courses by {%s}', 'yalla' ), $yalla_u->display_name ),
+					'title'   => sprintf( __( 'Courses by {%s}', 'yalla' ), yalla_theme_person_name( $yalla_u ) ),
 				)
 			);
 			?>
