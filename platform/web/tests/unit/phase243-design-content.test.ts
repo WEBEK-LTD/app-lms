@@ -41,8 +41,8 @@ function shape(page: StudioPage): unknown {
 
 describe("243 each whole design has its own photos, words and pages (Studio audit #4, #5)", () => {
   it("covers the first kinds; a clinic and a gym wait for photos the owner licenses", () => {
-    expect([...DESIGNED_PACKS].sort()).toEqual(["Ac", "In", "Re", "Sc", "St"]);
-    expect(designed.map((k) => k.id).sort()).toEqual(expect.arrayContaining(["academy", "instructors", "school", "store", "restaurant"]));
+    expect([...DESIGNED_PACKS].sort()).toEqual(["Ac", "Bo", "Ch", "Es", "Ev", "In", "Ne", "Re", "Sc", "Se", "St"]);
+    expect(designed.map((k) => k.id).sort()).toEqual(expect.arrayContaining(["academy", "instructors", "school", "store", "restaurant", "bookings", "services", "real_estate", "news", "events", "charity"]));
     for (const id of ["clinic", "fitness"]) expect(designed.some((k) => k.id === id), id).toBe(false);
   });
 

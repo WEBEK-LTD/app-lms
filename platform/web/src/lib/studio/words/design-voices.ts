@@ -188,4 +188,202 @@ export const DESIGN_VOICES: Partial<Record<Pack, Record<VoiceDesign, Voice>>> = 
       tr: ["Ye", "Pişir.\nSun.\nTekrarla.", "Menü. Sipariş. Gel-al.", "Dizin"],
     },
   },
+  // Bookings.
+  Bo: {
+    fresh: {
+      en: ["Easy booking", "Pick a time\nthat suits you", "See the free times and book the one you want.", "Book a service"],
+      ar: ["حجز سهل", "اختر وقتًا\nيناسبك", "اطّلع على الأوقات المتاحة واحجز ما تريد.", "احجز خدمة"],
+      tr: ["Kolay randevu", "Size uyan\nbir saat seçin", "Boş saatleri görün, istediğinizi ayırtın.", "Hizmet ayırtın"],
+    },
+    evening: {
+      en: ["After work", "Your evening,\nbooked", "Book a time after work, in a few taps.", "For the evening"],
+      ar: ["بعد العمل", "مساؤك\nمحجوز", "احجز موعدًا بعد العمل ببضع لمسات.", "للمساء"],
+      tr: ["İşten sonra", "Akşamınız\nayrıldı", "İşten sonrası için birkaç dokunuşla randevu alın.", "Akşam için"],
+    },
+    ocean: {
+      en: ["Clear times", "No calls,\nno waiting", "Every service with its times, clearly shown.", "All services"],
+      ar: ["أوقات واضحة", "بلا اتصالات\nولا انتظار", "كل خدمة بأوقاتها، معروضة بوضوح.", "كل الخدمات"],
+      tr: ["Net saatler", "Arama yok,\nbekleme yok", "Her hizmet saatleriyle, açıkça.", "Tüm hizmetler"],
+    },
+    classic: {
+      en: ["By appointment", "Time,\nwell kept", "Book ahead and we keep your time for you.", "The services"],
+      ar: ["بموعد مسبق", "وقتك\nمحفوظ", "احجز مسبقًا ونحفظ لك وقتك.", "الخدمات"],
+      tr: ["Randevuyla", "Özenle\nkorunan zaman", "Önceden ayırtın, zamanınızı sizin için tutalım.", "Hizmetler"],
+    },
+    rose: {
+      en: ["Time for you", "A moment\njust for you", "Book the time you deserve, whenever suits you.", "Treat yourself"],
+      ar: ["وقت لك", "لحظة\nلك وحدك", "احجز الوقت الذي تستحقه متى ناسبك.", "دلّل نفسك"],
+      tr: ["Size zaman", "Yalnızca sizin\nbir an", "Hak ettiğiniz zamanı size uyduğunda ayırtın.", "Kendinizi şımartın"],
+    },
+    mono: {
+      en: ["Book", "Pick.\nBook.\nDone.", "Service. Time. Confirmed.", "Index"],
+      ar: ["احجز", "اختر.\nاحجز.\nانتهى.", "خدمة. موعد. تأكيد.", "الفهرس"],
+      tr: ["Ayırt", "Seç.\nAyırt.\nBitti.", "Hizmet. Saat. Onay.", "Dizin"],
+    },
+  },
+  // Services and companies.
+  Se: {
+    fresh: {
+      en: ["Simple service", "Tell us what\nyou need", "Ask for a service and follow it from start to finish.", "Our services"],
+      ar: ["خدمة بسيطة", "أخبرنا\nبما تحتاج إليه", "اطلب خدمة وتابعها من البداية حتى النهاية.", "خدماتنا"],
+      tr: ["Sade hizmet", "Neye ihtiyacınız\nolduğunu söyleyin", "Hizmet isteyin, baştan sona takip edin.", "Hizmetlerimiz"],
+    },
+    evening: {
+      en: ["When you're free", "We work\naround your day", "Book a time that fits around your work.", "Book a time"],
+      ar: ["حين تتفرّغ", "نعمل\nوفق يومك", "احجز وقتًا يناسب عملك.", "احجز وقتًا"],
+      tr: ["Boş olduğunuzda", "Gününüze göre\nçalışırız", "İşinize uyan bir saat ayırtın.", "Saat ayırtın"],
+    },
+    ocean: {
+      en: ["Clear from the start", "Know what\nhappens next", "Each service, its steps and your messages in one place.", "What we offer"],
+      ar: ["واضح من البداية", "اعرف\nما يأتي بعد ذلك", "كل خدمة وخطواتها ورسائلك في مكان واحد.", "ما نقدّمه لك"],
+      tr: ["Baştan net", "Sırada ne var,\nbilin", "Her hizmet, adımları ve mesajlarınız tek yerde.", "Sunduklarımız"],
+    },
+    classic: {
+      en: ["The firm", "Work we\nput our name to", "Our services, each done with care.", "The services"],
+      ar: ["الشركة", "عمل\nنضع عليه اسمنا", "خدماتنا، كلٌّ منها يُنجَز بعناية.", "الخدمات"],
+      tr: ["Firma", "Adımızı\nkoyduğumuz iş", "Hizmetlerimiz, her biri özenle.", "Hizmetler"],
+    },
+    rose: {
+      en: ["We're listening", "Here to help,\nyour way", "Tell us what matters to you and we'll take it from there.", "How we can help"],
+      ar: ["نصغي إليك", "لمساعدتك\nبطريقتك", "أخبرنا بما يهمك ونتولّى الباقي.", "كيف نساعدك"],
+      tr: ["Sizi dinliyoruz", "Size göre\nyardıma hazırız", "Sizin için önemli olanı söyleyin, gerisini biz üstlenelim.", "Nasıl yardımcı oluruz"],
+    },
+    mono: {
+      en: ["Services", "Ask.\nWe do it.", "Services. Times. Messages.", "Index"],
+      ar: ["الخدمات", "اطلب.\nوننجزه.", "خدمات. مواعيد. رسائل.", "الفهرس"],
+      tr: ["Hizmetler", "İsteyin.\nBiz yapalım.", "Hizmetler. Saatler. Mesajlar.", "Dizin"],
+    },
+  },
+  // Real estate.
+  Es: {
+    fresh: {
+      en: ["New listings", "A fresh start,\nat home", "Browse the homes and save the ones you like.", "Just listed"],
+      ar: ["عروض جديدة", "بداية جديدة\nفي بيتك", "تصفّح المنازل واحفظ ما يعجبك.", "أُضيف حديثًا"],
+      tr: ["Yeni ilanlar", "Evde\nyeni bir başlangıç", "Evlere göz atın, beğendiklerinizi kaydedin.", "Yeni eklenenler"],
+    },
+    evening: {
+      en: ["City lights", "Come home\nto the view", "Homes for the way you live, day and night.", "Homes to see"],
+      ar: ["أضواء المدينة", "عُد إلى بيتٍ\nبإطلالة", "منازل تناسب حياتك، ليلًا ونهارًا.", "منازل للمعاينة"],
+      tr: ["Şehir ışıkları", "Manzaralı\nbir eve dönün", "Yaşamınıza uygun evler, gece gündüz.", "Görülecek evler"],
+    },
+    ocean: {
+      en: ["Clear listings", "See it clearly\nbefore you visit", "Photos, details and the place, before you call.", "Our listings"],
+      ar: ["عروض واضحة", "اطّلع بوضوح\nقبل أن تزور", "الصور والتفاصيل والموقع قبل أن تتصل.", "عروضنا"],
+      tr: ["Net ilanlar", "Ziyaretten önce\nnet görün", "Aramadan önce fotoğraflar, ayrıntılar ve konum.", "İlanlarımız"],
+    },
+    classic: {
+      en: ["The portfolio", "Addresses\nof distinction", "A considered selection of homes and spaces.", "From the portfolio"],
+      ar: ["المحفظة العقارية", "عناوين\nمميزة", "تشكيلة مختارة بعناية من المنازل والمساحات.", "من المحفظة"],
+      tr: ["Portföy", "Seçkin\nadresler", "Özenle seçilmiş evler ve mekânlar.", "Portföyden"],
+    },
+    rose: {
+      en: ["Feel at home", "A place\nto call yours", "Find the home where your story continues.", "Homes to love"],
+      ar: ["كأنك في بيتك", "مكان\nتسمّيه بيتك", "اعثر على البيت الذي تكمل فيه حكايتك.", "منازل ستحبها"],
+      tr: ["Evinizde hissedin", "Size ait\nbir yer", "Hikâyenizin süreceği evi bulun.", "Seveceğiniz evler"],
+    },
+    mono: {
+      en: ["Homes", "Rooms.\nLight.\nAddress.", "Listings. Saved. Visits.", "Index"],
+      ar: ["منازل", "غرف.\nضوء.\nعنوان.", "عروض. محفوظات. زيارات.", "الفهرس"],
+      tr: ["Evler", "Odalar.\nIşık.\nAdres.", "İlanlar. Kayıtlılar. Ziyaretler.", "Dizin"],
+    },
+  },
+  // News and blogs.
+  Ne: {
+    fresh: {
+      en: ["This morning", "Start your day\ninformed", "The latest stories, short and easy to read.", "Fresh stories"],
+      ar: ["هذا الصباح", "ابدأ يومك\nمطّلعًا", "آخر الأخبار، قصيرة وسهلة القراءة.", "أخبار جديدة"],
+      tr: ["Bu sabah", "Güne\nhaberdar başlayın", "Son haberler, kısa ve kolay okunur.", "Yeni haberler"],
+    },
+    evening: {
+      en: ["Tonight", "The day,\nin one read", "Catch up on what happened today.", "Today's stories"],
+      ar: ["الليلة", "اليوم\nفي قراءة واحدة", "تابع ما جرى اليوم.", "أخبار اليوم"],
+      tr: ["Bu akşam", "Günün özeti,\ntek okumada", "Bugün olanları yakalayın.", "Bugünün haberleri"],
+    },
+    ocean: {
+      en: ["In brief", "News,\nclearly told", "Each story in plain words, with what matters first.", "Latest news"],
+      ar: ["باختصار", "أخبار\nتُروى بوضوح", "كل خبر بكلمات بسيطة، والأهم أولًا.", "آخر الأخبار"],
+      tr: ["Kısaca", "Açıkça\nanlatılan haberler", "Her haber sade bir dille, önemlisi önce.", "Son haberler"],
+    },
+    classic: {
+      en: ["The edition", "Read it\nall the way through", "Stories worth your time, carefully written.", "In this edition"],
+      ar: ["العدد", "اقرأه\nحتى آخره", "قصص تستحق وقتك، كُتبت بعناية.", "في هذا العدد"],
+      tr: ["Sayı", "Sonuna kadar\nokuyun", "Zamanınıza değer, özenle yazılmış yazılar.", "Bu sayıda"],
+    },
+    rose: {
+      en: ["For you", "Stories\nyou'll want to keep", "Read, save and come back to what you love.", "Stories to save"],
+      ar: ["لك", "قصص\nسترغب في حفظها", "اقرأ واحفظ وعُد إلى ما تحب.", "قصص للحفظ"],
+      tr: ["Sizin için", "Saklamak\nisteyeceğiniz yazılar", "Okuyun, kaydedin, sevdiğinize dönün.", "Saklanacak yazılar"],
+    },
+    mono: {
+      en: ["News", "Read.\nSave.\nShare.", "Stories. Topics. Saved.", "Index"],
+      ar: ["أخبار", "اقرأ.\nاحفظ.\nشارك.", "قصص. مواضيع. محفوظات.", "الفهرس"],
+      tr: ["Haber", "Oku.\nKaydet.\nPaylaş.", "Yazılar. Konular. Kayıtlılar.", "Dizin"],
+    },
+  },
+  // Events and tickets.
+  Ev: {
+    fresh: {
+      en: ["This week", "Something\nto look forward to", "Find what's on and book your place.", "On this week"],
+      ar: ["هذا الأسبوع", "شيء\nتتطلّع إليه", "اعرف ما يُقام واحجز مكانك.", "هذا الأسبوع"],
+      tr: ["Bu hafta", "Heyecanla\nbeklenecek bir şey", "Neler olduğunu bulun, yerinizi ayırtın.", "Bu hafta"],
+    },
+    evening: {
+      en: ["Tonight", "When the\nlights go down", "Your ticket for tonight, on your phone.", "Tonight and soon"],
+      ar: ["الليلة", "حين\nتنطفئ الأضواء", "تذكرتك لهذه الليلة على هاتفك.", "الليلة وقريبًا"],
+      tr: ["Bu gece", "Işıklar\nsöndüğünde", "Bu gecenin biletiniz telefonunuzda.", "Bu gece ve yakında"],
+    },
+    ocean: {
+      en: ["Easy tickets", "Book once,\nwalk right in", "Your tickets kept safely in the app.", "Upcoming events"],
+      ar: ["تذاكر سهلة", "احجز مرة\nوادخل مباشرة", "تذاكرك محفوظة بأمان في التطبيق.", "الفعاليات القادمة"],
+      tr: ["Kolay bilet", "Bir kez ayırtın,\ndoğrudan girin", "Biletleriniz uygulamada güvende.", "Yaklaşan etkinlikler"],
+    },
+    classic: {
+      en: ["The programme", "A season\nworth attending", "The full programme, one evening at a time.", "The programme"],
+      ar: ["البرنامج", "موسم\nيستحق الحضور", "البرنامج كاملًا، أمسية بعد أمسية.", "البرنامج"],
+      tr: ["Program", "Katılmaya değer\nbir sezon", "Programın tamamı, akşam akşam.", "Program"],
+    },
+    rose: {
+      en: ["Bring someone", "Moments\nto share", "Book for you and the people you love.", "Go together"],
+      ar: ["اصطحب أحدًا", "لحظات\nللمشاركة", "احجز لك ولمن تحب.", "اذهبوا معًا"],
+      tr: ["Birini getirin", "Paylaşılacak\nanlar", "Kendiniz ve sevdikleriniz için ayırtın.", "Birlikte gidin"],
+    },
+    mono: {
+      en: ["Events", "Date.\nPlace.\nTicket.", "Events. Tickets. Saved.", "Index"],
+      ar: ["فعاليات", "تاريخ.\nمكان.\nتذكرة.", "فعاليات. تذاكر. محفوظات.", "الفهرس"],
+      tr: ["Etkinlik", "Tarih.\nYer.\nBilet.", "Etkinlikler. Biletler. Kayıtlılar.", "Dizin"],
+    },
+  },
+  // Charity and donations.
+  Ch: {
+    fresh: {
+      en: ["Give today", "A little help\ngoes a long way", "Choose a campaign and give in a few taps.", "Campaigns to support"],
+      ar: ["تبرّع اليوم", "القليل من العون\nيصنع فرقًا", "اختر حملة وتبرّع ببضع لمسات.", "حملات تستحق الدعم"],
+      tr: ["Bugün bağış yapın", "Küçük bir yardım\nçok şey değiştirir", "Bir kampanya seçin, birkaç dokunuşla bağış yapın.", "Desteklenecek kampanyalar"],
+    },
+    evening: {
+      en: ["End the day well", "Before you sleep,\ngive", "A moment tonight for someone who needs it.", "Tonight's campaigns"],
+      ar: ["اختم يومك بخير", "قبل أن تنام\nتبرّع", "لحظة الليلة لمن يحتاج إليها.", "حملات الليلة"],
+      tr: ["Günü iyi bitirin", "Uyumadan önce\nbağış yapın", "Bu gece, ihtiyacı olan biri için bir an.", "Bu gecenin kampanyaları"],
+    },
+    ocean: {
+      en: ["Clear giving", "See where\nyour gift goes", "Every campaign and every gift, followed clearly.", "Every campaign"],
+      ar: ["عطاء واضح", "اعرف أين\nتذهب تبرّعاتك", "كل حملة وكل تبرّع، تتابعه بوضوح.", "كل الحملات"],
+      tr: ["Şeffaf bağış", "Bağışınızın\nnereye gittiğini görün", "Her kampanya ve her bağış açıkça takip edilir.", "Tüm kampanyalar"],
+    },
+    classic: {
+      en: ["Our cause", "Kindness,\npassed on", "The work we do, and how you can be part of it.", "The campaigns"],
+      ar: ["قضيتنا", "خيرٌ\nيتناقله الناس", "العمل الذي نقوم به، وكيف تكون جزءًا منه.", "الحملات"],
+      tr: ["Davamız", "Elden ele\ngeçen iyilik", "Yaptığımız iş ve bir parçası olmanın yolu.", "Kampanyalar"],
+    },
+    rose: {
+      en: ["From the heart", "Someone\nis counting on you", "Give in your name or in the name of someone you love.", "Give with love"],
+      ar: ["من القلب", "أحدٌ\nينتظر عونك", "تبرّع باسمك أو باسم من تحب.", "تبرّع بحب"],
+      tr: ["Yürekten", "Biri\nsize güveniyor", "Kendi adınıza ya da sevdiğiniz biri adına bağış yapın.", "Sevgiyle bağış"],
+    },
+    mono: {
+      en: ["Give", "Give.\nFollow.\nRepeat.", "Campaigns. Gifts. Receipts.", "Index"],
+      ar: ["تبرّع", "تبرّع.\nتابع.\nكرّر.", "حملات. تبرّعات. إيصالات.", "الفهرس"],
+      tr: ["Bağış", "Bağışla.\nTakip et.\nTekrarla.", "Kampanyalar. Bağışlar. Makbuzlar.", "Dizin"],
+    },
+  },
 };
