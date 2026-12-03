@@ -22,7 +22,15 @@ defined( 'ABSPATH' ) || exit;
 $user = wp_get_current_user();
 ?>
 <div class="yl-root" data-view="<?php echo esc_attr( $view ); ?>" data-yl-theme="<?php echo esc_attr( $theme ); ?>" dir="<?php echo is_rtl() ? 'rtl' : 'ltr'; ?>">
-<?php UI::template( 'admin/side', compact( 'settings', 'state', 'nav' ) + array( 'frame' => null ) ); ?>
+<?php
+UI::template(
+	'admin/side',
+	compact( 'settings', 'state', 'nav' ) + array(
+		'frame'   => null,
+		'wp_menu' => \YallaLMS\Admin\WP_Frame::wordpress_menu( $nav, true ),
+	)
+);
+?>
 <div class="yl-col">
 	<header class="yl-top">
 	<button class="yl-btn ghost yl-menu-btn" type="button" data-yl-menu aria-controls="yl-side" aria-expanded="false" aria-label="<?php esc_attr_e( 'Menu', 'yalla-lms' ); ?>"><?php UI::e_icon( 'list', 18 ); ?></button>
