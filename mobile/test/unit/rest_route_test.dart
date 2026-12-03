@@ -237,12 +237,40 @@ void main() {
     test('apiUrlOf uses the reported rest_base for a WordPress build', () {
       final build = buildConfigFromJson({
         'app_name': 'Academy',
-        'site_url': 'https://www.site.test',
+        'site_url': 'https://site.test',
         'rest_base': 'https://site.test/?rest_route=/yallapp/v1',
       });
       expect(build.restBase, 'https://site.test/?rest_route=/yallapp/v1');
       expect(apiUrlOf(build), 'https://site.test/?rest_route=/yallapp/v1');
       expect(isWordPressBuild(build), isTrue);
+      // Only the form is taken; the URL is rebuilt from site_url.
+      final odd = buildConfigFromJson({
+        'site_url': 'https://site.test/blog',
+        'rest_base': 'https://site.test/x/index.php?rest_route=/other',
+      });
+      expect(apiUrlOf(odd), 'https://site.test/blog/?rest_route=/yallapp/v1');
+      // No www-equivalence, no other scheme.
+      for (final rest in [
+        'https://www.site.test/?rest_route=/yallapp/v1',
+        'http://site.test/?rest_route=/yallapp/v1',
+      ]) {
+        expect(
+          apiUrlOf(
+            buildConfigFromJson({'site_url': 'https://site.test', 'rest_base': rest}),
+          ),
+          'https://site.test/wp-json/yallapp/v1',
+        );
+      }
+    });
+
+    test('a request already on ?rest_route= is never retried', () async {
+      final host = LiteSpeedHost();
+      final dio = client(host, 'https://site.test/?rest_route=/yallapp/v1');
+      await expectLater(
+        dio.get<dynamic>('/missing', options: public),
+        throwsA(isA<DioException>()),
+      );
+      expect(host.seen, hasLength(1));
     });
 
     test('a rest_base on another host is ignored; api_base_url wins', () {

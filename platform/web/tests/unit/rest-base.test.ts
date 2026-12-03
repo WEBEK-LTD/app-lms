@@ -59,7 +59,8 @@ describe("REST base forms", () => {
     expect(parseRestBase("https://academy.test/wp-json/yallapp/v1/", "academy.test")).toBe("https://academy.test/wp-json/yallapp/v1");
     expect(parseRestBase("https://academy.test/?rest_route=/yallapp/v1", SITE)).toBe(QUERY);
     expect(parseRestBase("https://academy.test/index.php?rest_route=/yallapp/v1/", SITE)).toBe(QUERY);
-    expect(parseRestBase("https://www.academy.test/?rest_route=/yallapp/v1", SITE)).toBe("https://www.academy.test/?rest_route=/yallapp/v1");
+    // Another host, even the www. one, is never followed.
+    expect(parseRestBase("https://www.academy.test/?rest_route=/yallapp/v1", SITE)).toBeNull();
     // A site in a folder.
     expect(parseRestBase("https://academy.test/school/?rest_route=/yallapp/v1", "https://academy.test/school")).toBe("https://academy.test/school/?rest_route=/yallapp/v1");
     expect(parseRestBase("https://academy.test/?rest_route=/yallapp/v1", "https://academy.test/school")).toBeNull();

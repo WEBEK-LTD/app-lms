@@ -44,22 +44,25 @@ String apiUrlOf(BuildConfigData build) {
   return rest ?? apiBaseUrl(build.siteUrl);
 }
 
-/// 241 The build's `rest_base`, when it is on the build's own site (the same
-/// host, with or without `www.`); anything else is ignored.
+/// 241 The plugin's REST base from the build's `rest_base`: only its form
+/// is taken (`?rest_route=` or `/wp-json/`), and the URL is rebuilt from
+/// [BuildConfigData.siteUrl]. A `rest_base` whose scheme and host aren't
+/// exactly the site's is ignored.
 String? siteRestBase(BuildConfigData build) {
   final value = build.restBase?.trim() ?? '';
   if (value.isEmpty) return null;
   final rest = Uri.tryParse(value);
   final site = Uri.tryParse(build.siteUrl);
   if (rest == null || site == null || rest.host.isEmpty) return null;
-  if (rest.scheme != 'https' && rest.scheme != site.scheme) return null;
-  String bare(String host) {
-    final h = host.toLowerCase();
-    return h.startsWith('www.') ? h.substring(4) : h;
+  if (rest.scheme.toLowerCase() != site.scheme.toLowerCase() ||
+      rest.host.toLowerCase() != site.host.toLowerCase() ||
+      rest.port != site.port) {
+    return null;
   }
-
-  if (bare(rest.host) != bare(site.host)) return null;
-  return rest.hasQuery ? value : normalizeSiteUrl(value);
+  final query = rest.hasQuery && rest.query.contains('rest_route=');
+  return query
+      ? '${normalizeSiteUrl(build.siteUrl)}/?rest_route=/yallapp/v1'
+      : apiBaseUrl(build.siteUrl);
 }
 
 /// 104.8.4 The build a company's courier screens run as inside Yallapp

@@ -47,11 +47,10 @@ function routeOf(wpJsonPath: string): string {
   return wpJsonPath.startsWith(WP_JSON) ? wpJsonPath.slice(WP_JSON.length) : wpJsonPath;
 }
 
-const bareHost = (host: string) => host.toLowerCase().replace(/^www\./, "");
 
 /**
  * A reported or stored base, kept only when it is one of the two forms on the site
- * itself (same host, with or without `www.`, https, no user name, the site's path):
+ * itself (https, the site's exact host and port, no user name, the site's path):
  * the platform calls it, so nothing else is accepted. Null otherwise.
  */
 export function parseRestBase(value: unknown, siteUrl: string | null | undefined): string | null {
@@ -67,7 +66,7 @@ export function parseRestBase(value: unknown, siteUrl: string | null | undefined
     return null;
   }
   if (url.protocol !== "https:" || url.username || url.password || url.hash) return null;
-  if (bareHost(url.hostname) !== bareHost(site.hostname) || url.port !== site.port) return null;
+  if (url.hostname.toLowerCase() !== site.hostname.toLowerCase() || url.port !== site.port) return null;
   const sitePath = site.pathname.replace(/\/+$/, "");
   const origin = `https://${url.host.toLowerCase()}`;
   if (url.search) {
@@ -83,11 +82,13 @@ export function parseRestBase(value: unknown, siteUrl: string | null | undefined
   return wpJsonBase(`${origin}${sitePath}`);
 }
 
-/** The base the app's site answers on: the one Yallapp found working, else `/wp-json/`. Null without a site. */
+/**
+ * The base the app's site answers on, always rebuilt on the app's own site address: only
+ * the form (`?rest_route=` or /wp-json/) comes from what Yallapp found. Null without a site.
+ */
 export function siteRestBase(app: Pick<App, "siteUrl" | "hostedSettings">): string | null {
   if (!app.siteUrl) return null;
-  const stored = parseRestBase(app.hostedSettings?.siteRestBase, app.siteUrl);
-  return stored ?? wpJsonBase(app.siteUrl);
+  return usesRestRoute(app) ? restRouteBase(app.siteUrl) : wpJsonBase(app.siteUrl);
 }
 
 /** Whether Yallapp uses `?rest_route=` for the app's site (the dashboard says why). */
