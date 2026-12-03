@@ -62,13 +62,34 @@ function yalla_theme_header_style() {
 
 /**
  * Page builders whose integration is on: gutenberg (block patterns and the
- * full-width template) and elementor (Yalla widgets, pages and library).
+ * full-width template), elementor (Yalla widgets, pages and library) and
+ * yalla (Yalla Editor, the theme's own page builder).
  *
  * @return string[]
  */
 function yalla_theme_builders() {
-	return yalla_theme_list_mod( 'yalla_builders', 'gutenberg,elementor', array( 'gutenberg', 'elementor' ) );
+	return yalla_theme_list_mod( 'yalla_builders', 'gutenberg,elementor,yalla', array( 'gutenberg', 'elementor', 'yalla' ) );
 }
+
+/**
+ * Sites that chose their page builders before Yalla Editor came get it
+ * ticked once (it can be unticked again).
+ */
+function yalla_theme_builders_add_editor() {
+	if ( get_option( 'yalla_theme_editor_added' ) ) {
+		return;
+	}
+	update_option( 'yalla_theme_editor_added', 1 );
+	$raw = get_theme_mod( 'yalla_builders', null );
+	if ( null === $raw ) {
+		return;
+	}
+	$list   = yalla_theme_parse_list( $raw, array( 'gutenberg', 'elementor', 'yalla' ) );
+	$list[] = 'yalla';
+	$list   = array_values( array_unique( $list ) );
+	set_theme_mod( 'yalla_builders', is_array( $raw ) ? $list : implode( ',', $list ) );
+}
+add_action( 'after_setup_theme', 'yalla_theme_builders_add_editor', 5 );
 
 /**
  * Is one page builder's integration on?

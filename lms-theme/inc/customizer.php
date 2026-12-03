@@ -447,12 +447,13 @@ function yalla_theme_customize( $wp ) {
 		'builders',
 		__( 'Page builders', 'yalla' ),
 		'checks',
-		'gutenberg,elementor',
+		'gutenberg,elementor,yalla',
 		array(
-			'description' => __( 'Block editor: the Yalla block patterns and the full-width template. Elementor: the Yalla widgets, ready-made Elementor pages and the Yalla sections in its library. Unticked integrations are off.', 'yalla' ) . ' ' . $synced,
+			'description' => __( 'Block editor: the Yalla block patterns and the full-width template. Elementor: the Yalla widgets, ready-made Elementor pages and the Yalla sections in its library. Yalla Editor: the theme’s own page builder (with the theme licence). Unticked integrations are off.', 'yalla' ) . ' ' . $synced,
 			'choices'     => array(
 				'gutenberg' => __( 'Block editor (Gutenberg)', 'yalla' ),
 				'elementor' => 'Elementor',
+				'yalla'     => __( 'Yalla Editor', 'yalla' ),
 			),
 		)
 	);
