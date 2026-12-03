@@ -27,7 +27,7 @@ export const DESIGN_VOICES: Partial<Record<Pack, Record<VoiceDesign, Voice>>> = 
   Ac: {
     fresh: {
       en: ["Learn something new", "A little every day\ngoes a long way", "Short lessons that fit into any day.", "Start here"],
-      ar: ["تعلّم شيئًا جديدًا", "قليل كل يوم\nيصنع الكثير", "دروس قصيرة تناسب أي يوم.", "ابدأ من هنا"],
+      ar: ["تعلّم شيئًا جديدًا", "قليل كل يوم\nيصنع الكثير", "دروس قصيرة تناسب أي يوم.", "ابدأ رحلتك"],
       tr: ["Yeni bir şey öğrenin", "Her gün biraz,\nzamanla çok", "Her güne sığan kısa dersler.", "Buradan başlayın"],
     },
     evening: {
