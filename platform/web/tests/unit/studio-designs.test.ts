@@ -23,10 +23,15 @@ describe("108.7 whole designs", () => {
     const food = designsFor({ type: "food", vertical: null }).filter((d) => !d.demo);
     expect(food).toHaveLength(DESIGN_THEMES.length);
     expect(food.map((d) => d.id)).toEqual(DESIGN_THEMES.map((t) => `yallapp-${t.id}`));
-    // 130.30 Each first its premium home made for the kind, then the kind's own pages, about and contact.
-    expect(food[0]!.templates).toEqual([PREMIUM_HOME, "food", "food_offers", "food_brand", "brand", "contact"]);
-    // Not only other colours: another home, the pages in another order, lists and categories shown another way.
-    expect(new Set(food.map((d) => d.templates[1])).size).toBeGreaterThanOrEqual(3);
+    // 243 A kind whose designs have their own words and photos: its premium home, its about page, then the app's own screens in the look.
+    expect(food[0]!.templates).toEqual([PREMIUM_HOME, "brand"]);
+    expect(food.every((d) => d.screens)).toBe(true);
+    // 130.30 A kind still waiting for its photos (a clinic): its premium home, then the kind's own pages, about and contact,
+    // not only in other colours: the pages in another order, lists and categories shown another way.
+    const clinic = designsFor({ type: "booking", vertical: "clinic" }).filter((d) => !d.demo);
+    expect(clinic[0]!.templates[0]).toBe(PREMIUM_HOME);
+    expect(clinic[0]!.templates.slice(-2)).toEqual(["brand", "contact"]);
+    expect(new Set(clinic.map((d) => d.templates[1])).size).toBeGreaterThanOrEqual(2);
     expect(new Set(DESIGN_THEMES.map((t) => JSON.stringify(t.layout))).size).toBe(DESIGN_THEMES.length);
     expect(designsFor(null).map((d) => d.templates)).toEqual(DESIGN_THEMES.map(() => [PREMIUM_HOME, "brand", "contact"]));
   });

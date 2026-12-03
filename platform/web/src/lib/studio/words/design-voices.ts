@@ -386,4 +386,202 @@ export const DESIGN_VOICES: Partial<Record<Pack, Record<VoiceDesign, Voice>>> = 
       tr: ["Bağış", "Bağışla.\nTakip et.\nTekrarla.", "Kampanyalar. Bağışlar. Makbuzlar.", "Dizin"],
     },
   },
+  // Delivery and couriers.
+  De: {
+    fresh: {
+      en: ["Same city, same day", "Send it\nthe easy way", "Book a pickup and follow your parcel to the door.", "Ways to send"],
+      ar: ["المدينة نفسها، اليوم نفسه", "أرسلها\nبالطريقة السهلة", "احجز الاستلام وتابع طردك حتى الباب.", "طرق الإرسال"],
+      tr: ["Aynı şehir, aynı gün", "Kolay yoldan\ngönderin", "Alım ayarlayın, kolinizi kapıya kadar takip edin.", "Gönderim yolları"],
+    },
+    evening: {
+      en: ["Late pickups", "After hours,\nstill on the move", "Book a pickup that fits around your day.", "Send tonight"],
+      ar: ["استلام متأخر", "بعد الدوام\nما زلنا نتحرّك", "احجز استلامًا يناسب يومك.", "أرسل الليلة"],
+      tr: ["Geç alımlar", "Mesai sonrası da\nyoldayız", "Gününüze uyan bir alım ayırtın.", "Bu akşam gönderin"],
+    },
+    ocean: {
+      en: ["Always in view", "Know where\nyour parcel is", "Every step of the delivery, shown clearly.", "Send a parcel"],
+      ar: ["دائمًا أمام عينيك", "اعرف أين\nطردك الآن", "كل خطوة من التوصيل، معروضة بوضوح.", "أرسل طردًا"],
+      tr: ["Hep gözünüzün önünde", "Koliniz nerede,\nbilin", "Teslimatın her adımı açıkça.", "Koli gönderin"],
+    },
+    classic: {
+      en: ["The courier", "Handled\nwith care", "From your hands to theirs, as it should be.", "The services"],
+      ar: ["المندوب", "يُسلَّم\nبعناية", "من يدك إلى يد المستلم، كما ينبغي.", "الخدمات"],
+      tr: ["Kurye", "Özenle\nteslim", "Sizin elinizden onlarınkine, olması gerektiği gibi.", "Hizmetler"],
+    },
+    rose: {
+      en: ["Send something kind", "For someone\nwaiting for it", "Send a parcel and know the moment it arrives.", "Send with care"],
+      ar: ["أرسل شيئًا لطيفًا", "لمن\nينتظره", "أرسل طردًا واعرف لحظة وصوله.", "أرسل بعناية"],
+      tr: ["Güzel bir şey gönderin", "Onu bekleyen\nbiri için", "Koli gönderin, vardığı anı bilin.", "Özenle gönderin"],
+    },
+    mono: {
+      en: ["Send", "Pickup.\nRoute.\nDoor.", "Parcels. Tracking. Proof.", "Index"],
+      ar: ["أرسل", "استلام.\nطريق.\nباب.", "طرود. تتبّع. إثبات.", "الفهرس"],
+      tr: ["Gönder", "Alım.\nRota.\nKapı.", "Koliler. Takip. Kanıt.", "Dizin"],
+    },
+  },
+  // Food delivery.
+  Fo: {
+    fresh: {
+      en: ["Lunch is sorted", "Good food,\nno fuss", "Pick a restaurant, order and follow it live.", "Near you"],
+      ar: ["الغداء جاهز", "طعام طيّب\nبلا عناء", "اختر مطعمًا واطلب وتابع طلبك مباشرة.", "بالقرب منك"],
+      tr: ["Öğle yemeği hazır", "Zahmetsiz\nlezzet", "Bir restoran seçin, sipariş verin, canlı takip edin.", "Yakınınızda"],
+    },
+    evening: {
+      en: ["Dinner in", "Tonight,\nlet someone else cook", "Dinner from the restaurants you like, to your door.", "For dinner"],
+      ar: ["العشاء في البيت", "الليلة\nدع غيرك يطبخ", "العشاء من المطاعم التي تحبها حتى بابك.", "للعشاء"],
+      tr: ["Akşam yemeği evde", "Bu akşam\nbaşkası pişirsin", "Sevdiğiniz restoranlardan akşam yemeği, kapınıza.", "Akşam yemeği için"],
+    },
+    ocean: {
+      en: ["Order with ease", "Every restaurant,\none clear menu", "Compare, order and follow your food in one place.", "All restaurants"],
+      ar: ["اطلب بسهولة", "كل المطاعم\nبقائمة واضحة", "قارن واطلب وتابع طعامك في مكان واحد.", "كل المطاعم"],
+      tr: ["Kolay sipariş", "Tüm restoranlar,\nnet bir menü", "Karşılaştırın, sipariş verin, yemeğinizi tek yerden izleyin.", "Tüm restoranlar"],
+    },
+    classic: {
+      en: ["The table", "Kitchens\nworth knowing", "The city's restaurants, chosen with care.", "The restaurants"],
+      ar: ["المائدة", "مطابخ\nتستحق المعرفة", "مطاعم المدينة، مختارة بعناية.", "المطاعم"],
+      tr: ["Sofra", "Tanımaya değer\nmutfaklar", "Şehrin restoranları, özenle seçilmiş.", "Restoranlar"],
+    },
+    rose: {
+      en: ["Share a meal", "Food for\nthe people you love", "Order for the family and eat together.", "To share"],
+      ar: ["شارك وجبة", "طعام\nلمن تحب", "اطلب للعائلة وتناولوا الطعام معًا.", "للمشاركة"],
+      tr: ["Bir yemeği paylaşın", "Sevdikleriniz\niçin yemek", "Aile için sipariş verin, birlikte yiyin.", "Paylaşmalık"],
+    },
+    mono: {
+      en: ["Eat", "Choose.\nOrder.\nEat.", "Restaurants. Orders. Delivery.", "Index"],
+      ar: ["كُل", "اختر.\nاطلب.\nكُل.", "مطاعم. طلبات. توصيل.", "الفهرس"],
+      tr: ["Ye", "Seç.\nSipariş ver.\nYe.", "Restoranlar. Siparişler. Teslimat.", "Dizin"],
+    },
+  },
+  // A marketplace of shops and restaurants.
+  Ma: {
+    fresh: {
+      en: ["Fresh every day", "The weekly shop,\ndone in minutes", "Fruit, bread and the rest, from the shops near you.", "Shops near you"],
+      ar: ["طازج كل يوم", "تسوّق الأسبوع\nفي دقائق", "الفاكهة والخبز وغيرها من المتاجر القريبة منك.", "متاجر بالقرب منك"],
+      tr: ["Her gün taze", "Haftalık alışveriş\ndakikalar içinde", "Meyve, ekmek ve dahası yakınınızdaki dükkânlardan.", "Yakındaki dükkânlar"],
+    },
+    evening: {
+      en: ["Before you head home", "Tonight's shop,\nwaiting at home", "Order on your way and find it at your door.", "Open now"],
+      ar: ["قبل أن تعود إلى البيت", "تسوّق الليلة\nينتظرك في البيت", "اطلب في طريقك وستجده عند بابك.", "مفتوح الآن"],
+      tr: ["Eve dönmeden", "Bu akşamın alışverişi\nevde sizi bekler", "Yolda sipariş verin, kapınızda bulun.", "Şu an açık"],
+    },
+    ocean: {
+      en: ["Clear prices", "Every shop,\none basket", "See what each shop has and order in one go.", "All places"],
+      ar: ["أسعار واضحة", "كل المتاجر\nفي سلة واحدة", "اعرف ما لدى كل متجر واطلب دفعة واحدة.", "كل الأماكن"],
+      tr: ["Net fiyatlar", "Tüm dükkânlar,\ntek sepet", "Her dükkânda ne olduğunu görün, tek seferde sipariş verin.", "Tüm yerler"],
+    },
+    classic: {
+      en: ["The market", "The market,\nas it should be", "Shops and kitchens of the neighbourhood, in one place.", "From the market"],
+      ar: ["السوق", "السوق\nكما ينبغي أن يكون", "متاجر الحي ومطابخه في مكان واحد.", "من السوق"],
+      tr: ["Çarşı", "Olması gerektiği\ngibi bir çarşı", "Mahallenin dükkânları ve mutfakları tek yerde.", "Çarşıdan"],
+    },
+    rose: {
+      en: ["For the family", "Everything\nthe house needs", "Order for the whole family, from the shops you trust.", "Family favourites"],
+      ar: ["للعائلة", "كل ما\nيحتاج إليه البيت", "اطلب للعائلة كلها من المتاجر التي تثق بها.", "مفضّلات العائلة"],
+      tr: ["Aile için", "Evin ihtiyacı olan\nher şey", "Güvendiğiniz dükkânlardan tüm aile için sipariş verin.", "Ailenin favorileri"],
+    },
+    mono: {
+      en: ["Market", "Shops.\nBasket.\nDoor.", "Groceries. Food. Delivery.", "Index"],
+      ar: ["السوق", "متاجر.\nسلة.\nباب.", "بقالة. طعام. توصيل.", "الفهرس"],
+      tr: ["Pazar", "Dükkânlar.\nSepet.\nKapı.", "Market. Yemek. Teslimat.", "Dizin"],
+    },
+  },
+  // Rides.
+  Ri: {
+    fresh: {
+      en: ["Ready when you are", "Get there\nthe easy way", "Book a ride in a few taps.", "Choose your ride"],
+      ar: ["جاهزون متى شئت", "صل إلى وجهتك\nبسهولة", "احجز رحلتك ببضع لمسات.", "اختر رحلتك"],
+      tr: ["Siz hazır olduğunuzda", "Gideceğiniz yere\nkolayca varın", "Birkaç dokunuşla yolculuk ayırtın.", "Yolculuğunuzu seçin"],
+    },
+    evening: {
+      en: ["Night rides", "Home safe,\nwhatever the hour", "Follow your driver on the map until you arrive.", "Ride tonight"],
+      ar: ["رحلات الليل", "إلى البيت بأمان\nفي أي ساعة", "تابع سائقك على الخريطة حتى تصل.", "رحلة الليلة"],
+      tr: ["Gece yolculukları", "Saat kaç olursa olsun\neve güvenle", "Varana kadar sürücünüzü haritada izleyin.", "Bu gece yolculuk"],
+    },
+    ocean: {
+      en: ["Clear from the start", "See the price\nbefore you ride", "The fare, the driver and the route, before you go.", "Ride types"],
+      ar: ["واضح من البداية", "اعرف السعر\nقبل أن تركب", "الأجرة والسائق والطريق قبل أن تنطلق.", "أنواع الرحلات"],
+      tr: ["Baştan net", "Binmeden önce\nfiyatı görün", "Ücret, sürücü ve rota, yola çıkmadan önce.", "Yolculuk türleri"],
+    },
+    classic: {
+      en: ["The journey", "Arrive\nin comfort", "A calm ride, from your door to theirs.", "The rides"],
+      ar: ["الرحلة", "صل\nبراحة", "رحلة هادئة من بابك إلى وجهتك.", "الرحلات"],
+      tr: ["Yolculuk", "Konforla\nvarın", "Kapınızdan varacağınız yere sakin bir yolculuk.", "Yolculuklar"],
+    },
+    rose: {
+      en: ["Share your trip", "Someone knows\nyou're on your way", "Share your ride with the people who wait for you.", "Rides for you"],
+      ar: ["شارك رحلتك", "هناك من يعرف\nأنك في الطريق", "شارك رحلتك مع من ينتظرك.", "رحلات لك"],
+      tr: ["Yolculuğunuzu paylaşın", "Yolda olduğunuzu\nbiri biliyor", "Yolculuğunuzu sizi bekleyenlerle paylaşın.", "Size uygun yolculuklar"],
+    },
+    mono: {
+      en: ["Ride", "From.\nTo.\nNow.", "Ride. Route. Fare.", "Index"],
+      ar: ["رحلة", "من.\nإلى.\nالآن.", "رحلة. طريق. أجرة.", "الفهرس"],
+      tr: ["Yolculuk", "Nereden.\nNereye.\nŞimdi.", "Yolculuk. Rota. Ücret.", "Dizin"],
+    },
+  },
+  // A live taxi app (its places and list are the rides' words).
+  Ta: {
+    fresh: {
+      en: ["Taxi on call", "Wave less,\nride more", "Ask for a taxi and see it come to you.", "Choose a taxi"],
+      ar: ["تاكسي عند الطلب", "لوّح أقل\nوتنقّل أكثر", "اطلب تاكسي وشاهده يقترب منك.", "اختر سيارة"],
+      tr: ["Çağrıyla taksi", "Daha az el sallayın,\ndaha çok gidin", "Taksi çağırın, size geldiğini görün.", "Taksi seçin"],
+    },
+    evening: {
+      en: ["After dark", "A taxi home,\nlate or early", "The nearest taxi, followed live to your door.", "Taxi tonight"],
+      ar: ["بعد حلول الظلام", "تاكسي إلى البيت\nمتأخرًا أو مبكرًا", "أقرب تاكسي، تتابعه مباشرة حتى بابك.", "تاكسي الليلة"],
+      tr: ["Karanlıktan sonra", "Eve taksi,\ngeç ya da erken", "En yakın taksi, kapınıza kadar canlı takip.", "Bu gece taksi"],
+    },
+    ocean: {
+      en: ["Live on the map", "Watch your taxi\narrive", "See where it is and when it gets to you.", "Taxi types"],
+      ar: ["مباشرة على الخريطة", "شاهد التاكسي\nيصل إليك", "اعرف أين هو ومتى يصل إليك.", "أنواع السيارات"],
+      tr: ["Haritada canlı", "Taksinizin\ngelişini izleyin", "Nerede olduğunu ve ne zaman geleceğini görün.", "Taksi türleri"],
+    },
+    classic: {
+      en: ["The city's taxi", "The classic way\nacross town", "A taxi when you need one, the way it should be.", "The cars"],
+      ar: ["تاكسي المدينة", "الطريقة الأصيلة\nللتنقّل في المدينة", "تاكسي حين تحتاج إليه، كما ينبغي.", "السيارات"],
+      tr: ["Şehrin taksisi", "Şehirde\nklasik yolculuk", "İhtiyacınız olduğunda taksi, olması gerektiği gibi.", "Araçlar"],
+    },
+    rose: {
+      en: ["Get home safe", "Someone\nwaits for you", "Share your taxi trip with family as you go.", "Rides for you"],
+      ar: ["عُد بأمان", "هناك من\nينتظرك", "شارك رحلة التاكسي مع عائلتك أثناء الطريق.", "رحلات لك"],
+      tr: ["Eve güvenle dönün", "Sizi bekleyen\nbiri var", "Taksi yolculuğunuzu yol boyunca ailenizle paylaşın.", "Size uygun yolculuklar"],
+    },
+    mono: {
+      en: ["Taxi", "Call.\nRide.\nArrive.", "Taxi. Map. Fare.", "Index"],
+      ar: ["تاكسي", "اطلب.\nاركب.\nصل.", "تاكسي. خريطة. أجرة.", "الفهرس"],
+      tr: ["Taksi", "Çağır.\nBin.\nVar.", "Taksi. Harita. Ücret.", "Dizin"],
+    },
+  },
+  // Travel.
+  Tr: {
+    fresh: {
+      en: ["Weekend plans", "A short break,\nwell earned", "Find a stay and a flight for the days you have.", "Easy getaways"],
+      ar: ["خطط نهاية الأسبوع", "استراحة قصيرة\nتستحقها", "اعثر على إقامة ورحلة جوية للأيام المتاحة لك.", "عطلات سهلة"],
+      tr: ["Hafta sonu planları", "Hak edilmiş\nkısa bir mola", "Elinizdeki günler için konaklama ve uçuş bulun.", "Kolay kaçamaklar"],
+    },
+    evening: {
+      en: ["City nights", "Where the night\ntakes you", "Stays in the heart of the city, booked in minutes.", "City stays"],
+      ar: ["ليالي المدن", "حيث تأخذك\nالليلة", "إقامات في قلب المدينة، تُحجز في دقائق.", "إقامات في المدينة"],
+      tr: ["Şehir geceleri", "Gecenin sizi\ngötürdüğü yer", "Şehrin kalbinde konaklamalar, dakikalar içinde.", "Şehirde konaklama"],
+    },
+    ocean: {
+      en: ["By the sea", "Blue water,\nclear plans", "Stays and flights, with every detail shown.", "Stays by the sea"],
+      ar: ["على البحر", "مياه زرقاء\nوخطط واضحة", "إقامات ورحلات جوية بكل التفاصيل.", "إقامات على البحر"],
+      tr: ["Deniz kenarında", "Mavi su,\nnet planlar", "Tüm ayrıntılarıyla konaklama ve uçuşlar.", "Deniz kenarı konaklamalar"],
+    },
+    classic: {
+      en: ["The journal", "Journeys\nworth writing down", "Places to stay and ways to get there, chosen with care.", "From the journal"],
+      ar: ["دفتر الرحلات", "رحلات\nتستحق التدوين", "أماكن للإقامة وطرق للوصول، مختارة بعناية.", "من الدفتر"],
+      tr: ["Seyahat defteri", "Yazmaya değer\nyolculuklar", "Kalacak yerler ve ulaşım yolları, özenle seçilmiş.", "Defterden"],
+    },
+    rose: {
+      en: ["Travel together", "Trips to take\nwith the ones you love", "Plan a trip for two or for the whole family.", "Trips to share"],
+      ar: ["سافروا معًا", "رحلات\nمع من تحب", "خطّط لرحلة لشخصين أو للعائلة كلها.", "رحلات للمشاركة"],
+      tr: ["Birlikte gezin", "Sevdiklerinizle\nçıkılacak geziler", "İki kişilik ya da tüm aile için gezi planlayın.", "Paylaşılacak geziler"],
+    },
+    mono: {
+      en: ["Travel", "Stay.\nFly.\nGo.", "Stays. Flights. Trips.", "Index"],
+      ar: ["سفر", "أقم.\nطِر.\nانطلق.", "إقامات. رحلات جوية. رحلات.", "الفهرس"],
+      tr: ["Seyahat", "Kal.\nUç.\nGit.", "Konaklama. Uçuşlar. Geziler.", "Dizin"],
+    },
+  },
 };

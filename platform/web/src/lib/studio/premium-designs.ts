@@ -167,7 +167,7 @@ export const PREMIUM_DESIGN_PHOTOS: readonly string[] = [...new Set(Object.value
  * (lib/studio/designs.ts). A clinic and a gym aren't here: none of the
  * platform's CC0 photos shows one, and a licence is the owner's call.
  */
-export const DESIGNED_PACKS: ReadonlySet<Pack> = new Set<Pack>(["Ac", "In", "Sc", "St", "Re", "Bo", "Se", "Es", "Ne", "Ev", "Ch"]);
+export const DESIGNED_PACKS: ReadonlySet<Pack> = new Set<Pack>(["Ac", "In", "Sc", "St", "Re", "Bo", "Se", "Es", "Ne", "Ev", "Ch", "De", "Fo", "Ma", "Ri", "Ta", "Tr"]);
 
 /** 243 Whether the kind's designs each have their own photos, words and pages. */
 export function isDesignedKind(kind: ProjectKind | null): boolean {
