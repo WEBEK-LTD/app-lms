@@ -261,7 +261,8 @@ final class Languages {
 			return $def;
 		}
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- a language in a link.
-		$uri                = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only parsed; WordPress reads it the same way.
+		// Runs on plugins_loaded, before WordPress adds slashes to $_SERVER: read and written as it is.
+		$uri                = isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- not slashed yet; only parsed, WordPress reads it the same way.
 		self::$original_uri = $uri;
 		$found              = '';
 		$split              = self::split_path( $uri );
@@ -549,14 +550,14 @@ final class Languages {
 		$mapped = self::map_words( $uri );
 		if ( $mapped !== $uri ) {
 			self::$asked_uri        = $uri;
-			$_SERVER['REQUEST_URI'] = $mapped;
+			$_SERVER['REQUEST_URI'] = wp_slash( $mapped ); // WordPress keeps $_SERVER slashed by now.
 		}
 		// Some servers also hand WordPress the path on its own.
 		if ( ! empty( $_SERVER['PATH_INFO'] ) ) {
 			$info                 = (string) wp_unslash( $_SERVER['PATH_INFO'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only parsed; WordPress reads it the same way.
 			$cut                  = self::split_path( $info );
 			$info                 = $cut ? $cut[1] : $info;
-			$_SERVER['PATH_INFO'] = self::map_words( $info );
+			$_SERVER['PATH_INFO'] = wp_slash( self::map_words( $info ) );
 		}
 		return $parse;
 	}
