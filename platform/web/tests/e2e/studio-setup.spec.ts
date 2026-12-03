@@ -296,9 +296,10 @@ test("124.6 Academy: the premium academy's whole project from App setup, then sh
   await expect(own.getByLabel("Font", { exact: true })).toHaveValue("Manrope");
   await own.getByRole("button", { name: "Save & continue" }).click();
   await expect(own).toHaveURL(/step=listing$/);
-  // The project as a new one from the template starts: its tabs, with the blog of the website from sign-up.
+  // The project as a new one from the template starts: its tabs. 242 A Studio project on the hosted API has no site
+  // posts to read, so no Blog tab (a WordPress academy gets it: the articles screen, tests/unit/studio-academy-template.test.ts).
   const premium = await draftPages(request);
-  expect(premium.tabs).toEqual(["Home", "Explore", "Blog", "My courses", "Account"]);
+  expect(premium.tabs).toEqual(["Home", "Explore", "My courses", "Account"]);
   await own.goto("/studio/project/setup?step=branding");
   await expectChosen("studio-academy_premium");
   await expect(take()).toHaveCount(0);
@@ -441,7 +442,8 @@ test("124.11 a project's file brings the whole app into another project: pages, 
   const [exported] = await Promise.all([own.waitForEvent("download"), own.getByRole("menuitem", { name: "Export the whole project as a file" }).click()]);
   const file = JSON.parse(readFileSync((await exported.path())!, "utf8"));
   expect(file.kind).toBe("project");
-  expect(file.look.tabs.map((t: { label: string }) => t.label)).toEqual(["Home", "Explore", "Blog", "My courses", "Account"]);
+  // 242 No Blog tab on the hosted API (no site posts to read).
+  expect(file.look.tabs.map((t: { label: string }) => t.label)).toEqual(["Home", "Explore", "My courses", "Account"]);
   expect(file.look.tab_bar).toMatchObject({ design: "float", margin: 12 });
   expect(file.look.screens.looks).toMatchObject({ my_courses: "premium", lesson: "premium" });
   // As another owner's brand would have it.
@@ -471,7 +473,7 @@ test("124.11 a project's file brings the whole app into another project: pages, 
   await expect(own.getByRole("menuitemradio", { name: "My courses" })).toHaveCount(1);
   await own.keyboard.press("Escape");
   // The app gets its tabs; the main colour and the screens' looks are the project's now.
-  expect((await draftPages(request)).tabs).toEqual(["Home", "Explore", "Blog", "My courses", "Account"]);
+  expect((await draftPages(request)).tabs).toEqual(["Home", "Explore", "My courses", "Account"]);
   await own.goto("/studio/project/setup?step=branding");
   await expect(own.locator('input[name="primaryColor"]')).toHaveValue("#002f5d");
   await own.goto("/studio/project/screens");
