@@ -271,6 +271,13 @@ by side with every other template's home (header, hero, card shape, section
 order, tab bar, type scale) before it ships; one that could be made by
 recolouring another has failed.
 
+Roadmap 247 (the Studio audit's highs, part one): every icon Studio names
+is in the icon subset (the font itself still to regenerate, 247.2), the
+editor's top bar stays on one line with three languages, keyboard focus is
+visible on Studio's dark bars, the designs' previews draw in Arabic, a shop
+type's own elements stay in its own shops, and a shop type's project gets
+its own demo's designs. The Clinic and Gym photos wait for licensed photos.
+
 Roadmap 242 (the owner's rule): an app opens its own site only. A
 WordPress app's blog is its site's posts in the app's own article screen,
 on every app type; links to other sites in articles, lessons, web pages and

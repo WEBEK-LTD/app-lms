@@ -3,6 +3,7 @@ import type { ItemSource, StudioLiveStatus, StudioNode, StudioNodeType } from ".
 import { PREMIUM_MOTION_ELEMENTS, premiumMotionNode, type PremiumWord } from "./premium-motion";
 // 129.11–129.20 Premium content, trust and commerce.
 import { newPremiumNode, premiumWordEn, type PremiumText } from "./premium-content";
+import type { ShopTypeId } from "./shop-types";
 
 /**
  * 103R The editor's Elements panel (the approved design): layout elements,
@@ -23,6 +24,11 @@ export interface ElementInfo {
   keywords: string;
   /** 115.14 Offered only in projects of this kind (a marketplace's sections). */
   only?: "marketplace" | "academy" | "orders" | "trips" | "school" | "store";
+  /**
+   * 247 A shop type's own element (Build your PC, a size chart): offered only to those shop types and to the
+   * general store, never to a restaurant, a flower shop or another type's shop (lib/studio/shop-types.ts `shopElementsOf`).
+   */
+  shops?: readonly ShopTypeId[];
   /**
    * 129 A premium look of an existing element offered as its own entry (a hero slider, a card carousel: the slider's
    * looks; a glass card: a column with a card style). Named `studio.el_<preset>`.
@@ -94,18 +100,18 @@ export const ELEMENTS: readonly ElementInfo[] = [
   // 208 The category menu (every main category a row of cards, its sub-categories in the row) and the shop's size chart.
   { type: "categories", group: "premium", icon: "menu_open", keywords: "category menu categories sub-categories rows sliders cards all header menu drawer", only: "store", preset: "category_menu" },
   // 211 The electronics shops' parts: a product's specs, two or three products compared, the shop by a spec, trade-in and Build your PC.
-  { type: "spec_table", group: "premium", icon: "table_rows", keywords: "specs specifications table features details technical electronics phone laptop", only: "store" },
-  { type: "compare", group: "premium", icon: "compare_arrows", keywords: "compare comparison versus vs side by side specs products electronics phones", only: "store" },
-  { type: "spec_filter", group: "premium", icon: "tune", keywords: "filter specs ram storage processor cpu gpu graphics chips shop by electronics computers", only: "store" },
-  { type: "trade_in", group: "premium", icon: "currency_exchange", keywords: "trade in trade-in exchange old phone device estimate value sell swap upgrade", only: "store" },
-  { type: "pc_builder", group: "premium", icon: "memory", keywords: "build your pc builder parts processor motherboard memory graphics compatibility gaming computer", only: "store" },
-  { type: "size_chart", group: "premium", icon: "table_chart", keywords: "size chart guide sizes measurements bust waist hips length table clothes fashion", only: "store" },
+  { type: "spec_table", group: "premium", icon: "table_rows", keywords: "specs specifications table features details technical electronics phone laptop", only: "store", shops: ["electronics", "mobiles", "computers"] },
+  { type: "compare", group: "premium", icon: "compare_arrows", keywords: "compare comparison versus vs side by side specs products electronics phones", only: "store", shops: ["electronics", "mobiles", "computers"] },
+  { type: "spec_filter", group: "premium", icon: "tune", keywords: "filter specs ram storage processor cpu gpu graphics chips shop by electronics computers", only: "store", shops: ["electronics", "mobiles", "computers"] },
+  { type: "trade_in", group: "premium", icon: "currency_exchange", keywords: "trade in trade-in exchange old phone device estimate value sell swap upgrade", only: "store", shops: ["electronics", "mobiles"] },
+  { type: "pc_builder", group: "premium", icon: "memory", keywords: "build your pc builder parts processor motherboard memory graphics compatibility gaming computer", only: "store", shops: ["computers", "electronics"] },
+  { type: "size_chart", group: "premium", icon: "table_chart", keywords: "size chart guide sizes measurements bust waist hips length table clothes fashion", only: "store", shops: ["clothes", "kids_clothes"] },
   // 209 The size finder (the size of the shop's chart for the age chosen), shade swatches and a quiz.
-  { type: "size_finder", group: "premium", icon: "straighten", keywords: "size finder age height which size fits child kids baby chart recommend", only: "store" },
+  { type: "size_finder", group: "premium", icon: "straighten", keywords: "size finder age height which size fits child kids baby chart recommend", only: "store", shops: ["kids_clothes"] },
   { type: "swatches", group: "premium", icon: "palette", keywords: "swatches shades colours colors shade finder foundation lipstick tones palette" },
   { type: "quiz", group: "premium", icon: "quiz", keywords: "quiz questions answers result skin type test gift finder recommend personality" },
   // 210 The shop's next delivery days and times to pick (and the assembly), kept for the checkout.
-  { type: "delivery_slots", group: "premium", icon: "event_available", keywords: "delivery date day time slot book booking assembly furniture schedule appointment checkout", only: "store" },
+  { type: "delivery_slots", group: "premium", icon: "event_available", keywords: "delivery date day time slot book booking assembly furniture schedule appointment checkout", only: "store", shops: ["furniture", "decor"] },
   // 212 The listing filters, for every shop type: sizes, colours, price, brand.
   { type: "listing_filters", group: "premium", icon: "tune", keywords: "filter filters sizes colours colors price brand sort refine listing shop products", only: "store" },
   // 228 The product page's elements, each bound to the product the page is opened on.
@@ -121,6 +127,12 @@ export const ELEMENTS: readonly ElementInfo[] = [
   { type: "product_related", group: "product", icon: "view_carousel", keywords: "product related you may also like complete the look similar carousel grid", only: "store" },
   { type: "product_delivery", group: "product", icon: "local_shipping", keywords: "product delivery shipping returns exchange info days secure payment", only: "store" },
 ];
+
+/** 247 Whether an element is offered for the shop types a project has (`shopElementsOf`). */
+export function offeredToShop(info: Pick<ElementInfo, "shops">, shop: ShopTypeId | "any" | null): boolean {
+  if (!info.shops) return true;
+  return shop === "any" || (shop !== null && info.shops.includes(shop));
+}
 
 export function elementInfo(type: StudioNodeType): ElementInfo {
   return ELEMENTS.find((e) => e.type === type && !e.preset) ?? ELEMENTS.find((e) => e.type === type) ?? ELEMENTS[0]!;

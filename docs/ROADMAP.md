@@ -5291,3 +5291,18 @@ The owner (3 December 2026): a WordPress academy app made the day before showed 
 | [x] | 246.1 `Block_Resolver::action()` serves `{type: sign_out}` | `StudioSignOut246Test.php` |
 | [x] | 246.2 A check that the plugin serves every action Studio offers (`ACTION_TYPES` in platform/web/src/lib/pages/types.ts) | `StudioSignOut246Test.php` |
 | [ ] | 246.3 For the owner: release plugin 0.4.58 in Admin › App & plugin versions (after 0.4.57). No app release needed | — |
+
+## Phase 247: The Studio audit's highs (part one)
+
+The Studio audit (243, 3 December 2026) found problems the owner asked to fix, the most important first. This part fixes the highs that are contained; the designs' own content and their inner pages (#13, #14) are a redesign of their own (wip-studio-fix-designs).
+
+| Done | What | Tests |
+| --- | --- | --- |
+| [x] | 247.1 #1, #2, #45: every icon Studio names is in the self-hosted subset (`no_accounts`, `ios_share`, `flight_land`, `hotel`, `nightlife`, `wb_twilight`, `format_list_bulleted` added to `components/icon-names.ts`), and a test reads Studio's sources for icon names so a missing one fails | `studio-icon-subset.test.ts` |
+| [x] | 247.2 The icon font's subset regenerated with the new names (`node scripts/fetch-icons.mjs`: 331 icons) | `studio-icon-subset.test.ts` |
+| [x] | 247.3 #3: the editor's top bar stays on one line with three languages at 1280 and 1440: the "Main language" note is written out from 1536px, below it each language button's title (and read out), and the page's name is cut at 200px | — |
+| [x] | 247.4 #4: keyboard focus on Studio's dark bars (the editor's and every Studio screen's) is an ivory ring, not midnight on midnight (`[data-studio-bar]`) | — |
+| [x] | 247.5 #18: the Whole designs and Import previews draw in Arabic: the scaled phone is laid out from the left, as the editor's phone, the page inside keeping its own direction | — |
+| [x] | 247.6 #36: a shop type's own elements (Build your PC, trade-in, specs, compare, shop by spec, size chart, size finder, delivery days) only in its own shops and the general store, never in a restaurant, a flower shop or another type's shop (`shopElementsOf`, `ElementInfo.shops`) | `studio-audit-247.test.ts` |
+| [x] | 247.7 #47: a shop type's project (and the flower shop's) starts its whole designs with its own demo's looks, under its own name ("Whole designs for your project (Furniture)"), not the general store's only (`shopDemoOf`) | `studio-audit-247.test.ts` |
+| [ ] | 247.8 #38, #39: the Clinic and Gym & fitness designs' photos (a hotel suite, fruit, Santorini). No licensed photo of a clinic or a gym is in the repository: waiting for the owner's photos | — |

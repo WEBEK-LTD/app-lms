@@ -251,7 +251,8 @@ function Empty() {
 
 function MiniPhone({ scale, children }: { scale: number; children: ReactNode }) {
   return (
-    <span aria-hidden="true" className="block flex-none overflow-hidden" style={{ width: 360 * scale, height: 680 * scale, borderRadius: 14, border: `5px solid ${C.bar}`, background: "#FBF8F2", pointerEvents: "none" }}>
+    <span aria-hidden="true" dir="ltr" className="block flex-none overflow-hidden" style={{ width: 360 * scale, height: 680 * scale, borderRadius: 14, border: `5px solid ${C.bar}`, background: "#FBF8F2", pointerEvents: "none" }}>
+      {/* 247 Scaled from its top left, so laid out from the left in Arabic too (the page inside keeps its own direction), as the editor's phone. */}
       <span className="block" style={{ width: 360, height: 680, transform: `scale(${scale})`, transformOrigin: "top left", overflow: "hidden" }}>
         {children}
       </span>

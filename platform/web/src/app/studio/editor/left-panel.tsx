@@ -4,7 +4,8 @@ import { useState, type DragEvent } from "react";
 import { useDashT } from "@/components/dashboard-i18n";
 import type { DashKey } from "@/i18n/dashboard";
 import type { ItemSource, StudioHeader, StudioNode, StudioPage } from "@/lib/pages/types";
-import { ELEMENTS, type ElementGroup, type ElementInfo, type ElementPreset } from "@/lib/studio/elements";
+import { ELEMENTS, offeredToShop, type ElementGroup, type ElementInfo, type ElementPreset } from "@/lib/studio/elements";
+import type { ShopTypeId } from "@/lib/studio/shop-types";
 import type { SectionInfo, TemplateInfo } from "@/lib/studio/sections";
 import { holdsChildren } from "@/lib/studio/edit";
 // 129.21–129.24 The Premium group's maps.
@@ -38,9 +39,10 @@ export function layerLabel(t: ReturnType<typeof useDashT>, node: StudioNode): st
 }
 
 /** Whether an element made for some projects only is offered in this one. */
-function offered(only: ElementInfo["only"], props: { marketplace?: boolean; academy?: boolean; orders?: boolean; trips?: boolean; school?: boolean; store?: boolean }): boolean {
-  if (!only) return true;
-  return props[only] === true;
+function offered(e: Pick<ElementInfo, "only" | "shops">, props: { marketplace?: boolean; academy?: boolean; orders?: boolean; trips?: boolean; school?: boolean; store?: boolean; shop?: ShopTypeId | "any" | null }): boolean {
+  if (e.only && props[e.only] !== true) return false;
+  // 247 A shop type's own element only in its own shops and the general store.
+  return offeredToShop(e, props.shop ?? null);
 }
 
 export function LeftPanel(props: {
@@ -55,6 +57,8 @@ export function LeftPanel(props: {
   orders?: boolean;
   /** 131 An app that sells products: the flash sale is offered too. */
   store?: boolean;
+  /** 247 The shop types whose own elements are offered (lib/studio/shop-types.ts shopElementsOf). */
+  shop?: ShopTypeId | "any" | null;
   /** 128 A delivery or ride app: the live card of the person's shipment or ride is offered too. */
   trips?: boolean;
   /** 128 A school: the family's school day (greeting, children, today) is offered too. */
@@ -149,7 +153,7 @@ export function LeftPanel(props: {
       <div className="min-h-0 flex-1 overflow-y-auto">
         {props.tab === "elements"
           ? groups.map((group) => {
-              const items = ELEMENTS.filter((e) => offered(e.only, props) && e.group === group.id && matches(elementLabel(t, e.type, props.source, e.preset), e.keywords));
+              const items = ELEMENTS.filter((e) => offered(e, props) && e.group === group.id && matches(elementLabel(t, e.type, props.source, e.preset), e.keywords));
               // 129.21–129.24 The Premium group also holds the maps in their premium looks, under Maps.
               const maps = group.id === "premium" ? premiumMaps : [];
               if (!items.length && !maps.length) return null;
@@ -203,7 +207,7 @@ export function LeftPanel(props: {
               );
             })
           : null}
-        {props.tab === "elements" && q && !ELEMENTS.some((e) => offered(e.only, props) && matches(elementLabel(t, e.type, props.source, e.preset), e.keywords)) && !premiumMaps.length ? (
+        {props.tab === "elements" && q && !ELEMENTS.some((e) => offered(e, props) && matches(elementLabel(t, e.type, props.source, e.preset), e.keywords)) && !premiumMaps.length ? (
           <p className="m-0 px-3 pb-3 text-[13px]" style={{ color: "var(--sf-muted)" }}>
             {t("studio.noResults", { query })}
           </p>
