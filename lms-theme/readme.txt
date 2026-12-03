@@ -3,7 +3,7 @@ Contributors: yallalms
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.4.3
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,15 @@ Fonts (Schibsted Grotesk, IBM Plex Sans Arabic and the other choices) are loaded
 screenshot.png shows the theme's own front page with placeholder content.
 
 == Changelog ==
+
+= 1.5.0 =
+* Yalla Editor: the theme's own visual page builder, for building pages without another plugin or subscription. Open a page or post with "Edit with Yalla Editor" (in the page list, the block editor's sidebar or the admin bar) and build it on the live page: containers (flex or grid, boxed or full width) holding widgets, dragged from the panel or added with a click, moved, copied, pasted and duplicated, with undo and redo.
+* 24 basic widgets (heading, text, image, button, icon, icon box, image box, divider, spacer, video, icon list, tabs, accordion with optional FAQ markup, counter, progress bar, testimonial, rating, gallery, social links, alert, HTML, shortcode, map, anchor) and the theme's sections as widgets: the classic sections under the classic looks, the Yalla Academy sections under that look.
+* Every element has content, style and advanced settings: spacing, width, alignment, order, layering, background (colour or picture, with overlay), border, corners, shadow, typography, hiding per device, its own CSS id and classes. Sizes, spacing, alignment and more can differ on tablet and mobile; switch the device at the top to set them and see the page at that width.
+* Site colours: the theme's colours plus your own, picked in any colour setting and changed everywhere at once. A navigator lists the page's elements to select or reorder them. The last 10 saved versions can be opened again.
+* Page layout per page: default, full width, or canvas (no header or footer). The page's text, links and pictures are also kept in its content, so search and other tools still see them.
+* Yalla Editor comes with the theme's licence and can be turned off in Customizer › Yalla theme › Page builders. A page built with it keeps showing if the licence ends; only editing waits for the renewal.
+* Text from authors who may not post unfiltered HTML is cleaned when saved, every setting is checked against what it allows, and the editor's stored data can only be written by the editor itself.
 
 = 1.4.3 =
 * The other language comes with the site (Yalla LMS 1.4.8): the starter pages (their blocks or Elementor layout), the Yalla Academy pages, their menus and a starter template's front page texts get their wording in the site's other language (Arabic for an English site, English for an Arabic one) from the theme's own texts, when the pages are made or a template is imported, and from Translations › Content any time. Whatever you changed or translated yourself is kept.

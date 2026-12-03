@@ -3,7 +3,7 @@
 CodeQL-style self-check for "DOM text reinterpreted as HTML" (js/xss-through-dom)
 and unsafe URL sinks. Run before every release:
 
-    python3 bin/check-dom-sinks.py [paths...]   (default: assets/js and the theme's assets/js)
+    python3 bin/check-dom-sinks.py [paths...]   (default: assets/js, the theme's assets/js and yalla-editor/assets)
 
 It finds HTML and URL sinks (innerHTML, outerHTML, insertAdjacentHTML,
 document.write, jQuery .html()/.append()/.attr('src'|'href'), setAttribute
@@ -26,7 +26,8 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT = [os.path.join(ROOT, 'assets', 'js'), os.path.join(os.path.dirname(ROOT), 'yalla-theme', 'assets', 'js')]
+DEFAULT = [os.path.join(ROOT, 'assets', 'js'), os.path.join(os.path.dirname(ROOT), 'yalla-theme', 'assets', 'js'),
+           os.path.join(os.path.dirname(ROOT), 'yalla-theme', 'yalla-editor', 'assets')]
 
 SINK = re.compile(
     r"\.innerHTML\s*[+]?=|\.outerHTML\s*=|insertAdjacentHTML\s*\(|document\.write\s*\("

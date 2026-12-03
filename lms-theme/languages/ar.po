@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yalla\n"
-"POT-Creation-Date: 2026-12-03T21:46:37+00:00\n"
+"POT-Creation-Date: 2026-12-03T22:43:56+00:00\n"
 "PO-Revision-Date: 2026-12-01 05:48+0000\n"
 "Last-Translator: Yallapp\n"
 "Language-Team: Arabic\n"
@@ -63,6 +63,8 @@ msgstr "أو ابدأ من أحد هذه الروابط"
 #: inc/home.php:96 inc/paths.php:26 inc/paths.php:30 inc/paths.php:31
 #: inc/starter.php:203 inc/template-tags.php:480 inc/translations-fill.php:111
 #: single-yalla_path.php:54 template-parts/home/paths.php:56
+#: yalla-editor/inc/widgets-yalla.php:521
+#: yalla-editor/inc/widgets-yalla.php:527
 msgid "Learning paths"
 msgstr "المسارات التعليمية"
 
@@ -79,6 +81,7 @@ msgstr "تسلسلات مختارة من الكورسات بامتحان نها�
 #: inc/elementor/class-yalla-theme-widget-courses.php:83 inc/starter.php:203
 #: inc/template-tags.php:477 inc/translations-fill.php:110 search.php:116
 #: template-parts/home/courses.php:23 template-parts/quick-links.php:13
+#: yalla-editor/inc/widgets-yalla.php:617
 msgid "All courses"
 msgstr "كل الكورسات"
 
@@ -105,6 +108,8 @@ msgstr[5] "ابحث في %s كورس والمواضيع والمدرّسين"
 #: inc/elementor/class-yalla-theme-widget-categories.php:30
 #: inc/elementor/class-yalla-theme-widget-categories.php:75
 #: yalla-academy/archive-yl_course.php:30
+#: yalla-editor/inc/widgets-yalla.php:1521
+#: yalla-editor/inc/widgets-yalla.php:1553
 msgid "Course categories"
 msgstr "تصنيفات الكورسات"
 
@@ -125,7 +130,9 @@ msgstr "دروس مجانية"
 #: yalla-academy/archive-yl_course.php:17
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-courses.php:57
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:154
-#: yalla-academy/inc/helpers.php:170
+#: yalla-academy/inc/helpers.php:170 yalla-editor/inc/widgets-academy.php:365
+#: yalla-editor/inc/widgets-academy.php:659
+#: yalla-editor/inc/widgets-yalla.php:584
 msgid "Courses"
 msgstr "الكورسات"
 
@@ -139,6 +146,7 @@ msgstr "كتالوج الكورسات"
 #: inc/elementor/class-yalla-theme-widget-categories.php:81
 #: template-parts/cards/path.php:11 template-parts/course/body.php:225
 #: template-parts/home/paths.php:89 template-parts/home/paths.php:103
+#: yalla-editor/inc/widgets-yalla.php:1559
 #, php-format
 msgid "%d course"
 msgid_plural "%d courses"
@@ -176,6 +184,10 @@ msgstr "الترتيب حسب"
 #: inc/elementor/class-yalla-theme-widget-shop.php:55
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-courses.php:103
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-products.php:97
+#: yalla-editor/inc/widgets-academy.php:684
+#: yalla-editor/inc/widgets-academy.php:744
+#: yalla-editor/inc/widgets-yalla.php:610
+#: yalla-editor/inc/widgets-yalla.php:847
 msgid "Newest"
 msgstr "الأحدث"
 
@@ -185,6 +197,8 @@ msgstr "الأكثر شعبية"
 
 #: archive-yl_course.php:135 inc/customizer.php:389
 #: inc/elementor/class-yalla-theme-widget-courses.php:79
+#: yalla-editor/inc/widgets-basic.php:1388
+#: yalla-editor/inc/widgets-yalla.php:611 yalla-editor/assets/editor.js:1097
 msgid "Name"
 msgstr "الاسم"
 
@@ -215,6 +229,8 @@ msgstr "مسح عوامل التصفية"
 #: inc/home.php:104 inc/language.php:508 inc/starter.php:43
 #: inc/template-tags.php:484 page-templates/free-lessons.php:50
 #: page-templates/instructors.php:19 template-parts/page/numbers.php:27
+#: yalla-editor/inc/widgets-yalla.php:770
+#: yalla-editor/inc/widgets-yalla.php:776
 msgid "Instructors"
 msgstr "المدرّسون"
 
@@ -281,6 +297,8 @@ msgstr[5] "%s تعليق"
 #: inc/elementor/class-yalla-theme-widget-newsletter.php:30
 #: inc/elementor/class-yalla-theme-widget-newsletter.php:46 inc/home.php:27
 #: yalla-academy/template-parts/newsletter.php:15
+#: yalla-editor/inc/widgets-yalla.php:1127
+#: yalla-editor/inc/widgets-yalla.php:1133
 msgid "Newsletter"
 msgstr "النشرة البريدية"
 
@@ -310,7 +328,7 @@ msgstr "إغلاق القائمة"
 #: home.php:14 home.php:31
 #: inc/elementor/class-yalla-theme-widget-journal.php:46 inc/home.php:111
 #: inc/starter.php:39 inc/template-tags.php:62
-#: yalla-academy/inc/helpers.php:134
+#: yalla-academy/inc/helpers.php:134 yalla-editor/inc/widgets-yalla.php:937
 msgid "Journal"
 msgstr "المدونة"
 
@@ -321,6 +339,9 @@ msgstr "مقالات وأدلة وملاحظات من المدرّسين هنا.
 #: home.php:47 inc/elementor/class-yalla-theme-widget-categories.php:46
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-posts.php:73
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-products.php:74
+#: yalla-editor/inc/widgets-academy.php:728
+#: yalla-editor/inc/widgets-academy.php:935
+#: yalla-editor/inc/widgets-yalla.php:1527
 msgid "Categories"
 msgstr "التصنيفات"
 
@@ -337,7 +358,8 @@ msgid "Search articles"
 msgstr "البحث في المقالات"
 
 #: inc/assets.php:52 inc/templates.php:799 inc/templates.php:812
-#: yalla-academy/inc/contact.php:187
+#: yalla-academy/inc/contact.php:187 yalla-editor/inc/widgets-basic.php:1719
+#: yalla-editor/assets/editor.js:669 yalla-editor/assets/editor.js:1140
 msgid "Close"
 msgstr "إغلاق"
 
@@ -402,9 +424,11 @@ msgid "WhatsApp or phone"
 msgstr "WhatsApp أو الهاتف"
 
 #: inc/contact.php:49 inc/content.php:200 inc/customizer.php:390
-#: inc/customizer.php:471 inc/elementor/class-yalla-theme-widget-contact.php:75
+#: inc/customizer.php:472 inc/elementor/class-yalla-theme-widget-contact.php:75
 #: inc/template-tags.php:585 template-parts/page/contact.php:45
 #: yalla-academy/inc/pages/admin.php:187
+#: yalla-editor/inc/widgets-basic.php:1570
+#: yalla-editor/inc/widgets-yalla.php:1203
 msgid "Email"
 msgstr "البريد الإلكتروني"
 
@@ -490,6 +514,8 @@ msgstr ""
 
 #: inc/customizer.php:148
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:64
+#: yalla-editor/inc/controls.php:526 yalla-editor/inc/widgets-academy.php:244
+#: yalla-editor/inc/widgets-basic.php:765 yalla-editor/assets/editor.js:616
 msgid "Style"
 msgstr "الشكل"
 
@@ -519,10 +545,12 @@ msgstr "اتبع Yalla LMS (القالب الافتراضي)"
 
 #: inc/customizer.php:168 inc/templates.php:621 inc/templates.php:729
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:68
+#: yalla-editor/inc/widgets-academy.php:247
 msgid "Light"
 msgstr "فاتح"
 
 #: inc/customizer.php:169 inc/templates.php:621 inc/templates.php:730
+#: yalla-editor/inc/widgets-basic.php:432
 msgid "Dark"
 msgstr "داكن"
 
@@ -564,6 +592,9 @@ msgstr "حادة"
 
 #: inc/customizer.php:197 inc/elementor/class-yalla-theme-widget-cta.php:87
 #: inc/elementor/class-yalla-theme-widget.php:182
+#: yalla-editor/inc/widgets-basic.php:431
+#: yalla-editor/inc/widgets-yalla.php:125
+#: yalla-editor/inc/widgets-yalla.php:1474
 msgid "Soft"
 msgstr "ناعمة"
 
@@ -579,7 +610,7 @@ msgstr "تحميل الخطوط من Google Fonts"
 msgid "Off uses the visitor’s system fonts."
 msgstr "عند الإيقاف تُستخدم خطوط نظام الزائر."
 
-#: inc/customizer.php:206 yalla-academy/inc/header-mode.php:137
+#: inc/customizer.php:206 yalla-academy/inc/header-mode.php:150
 msgid "Header style"
 msgstr "نمط الرأس"
 
@@ -687,10 +718,12 @@ msgstr ""
 "كورساتك ما لم تكتب أرقامك الخاصة."
 
 #: inc/customizer.php:278 inc/elementor/class-yalla-theme-widget-hero.php:51
+#: yalla-editor/inc/widgets-yalla.php:296
 msgid "Announcement tag"
 msgstr "وسم الإعلان"
 
 #: inc/customizer.php:279 inc/elementor/class-yalla-theme-widget-hero.php:52
+#: yalla-editor/inc/widgets-yalla.php:297
 msgid "Announcement"
 msgstr "إعلان"
 
@@ -705,6 +738,13 @@ msgstr "العنوان الرئيسي"
 #: inc/elementor/class-yalla-theme-widget-paths.php:48
 #: inc/elementor/class-yalla-theme-widget-shop.php:48
 #: inc/elementor/class-yalla-theme-widget-why.php:49
+#: yalla-editor/inc/widgets-yalla.php:299
+#: yalla-editor/inc/widgets-yalla.php:398
+#: yalla-editor/inc/widgets-yalla.php:531
+#: yalla-editor/inc/widgets-yalla.php:686
+#: yalla-editor/inc/widgets-yalla.php:839
+#: yalla-editor/inc/widgets-yalla.php:1100
+#: yalla-editor/inc/widgets-yalla.php:1137
 msgid "Intro"
 msgstr "المقدمة"
 
@@ -712,6 +752,9 @@ msgstr "المقدمة"
 #: inc/elementor/class-yalla-theme-widget-cta.php:53
 #: inc/elementor/class-yalla-theme-widget-hero.php:55
 #: inc/elementor/class-yalla-theme-widget-page-header.php:86
+#: yalla-editor/inc/widgets-yalla.php:300
+#: yalla-editor/inc/widgets-yalla.php:421
+#: yalla-editor/inc/widgets-yalla.php:1442
 msgid "First button"
 msgstr "الزر الأول"
 
@@ -723,6 +766,9 @@ msgstr "رابط الزر الأول (فارغ: كتالوج الكورسات)"
 #: inc/elementor/class-yalla-theme-widget-cta.php:73
 #: inc/elementor/class-yalla-theme-widget-hero.php:66
 #: inc/elementor/class-yalla-theme-widget-page-header.php:97
+#: yalla-editor/inc/widgets-yalla.php:311
+#: yalla-editor/inc/widgets-yalla.php:432
+#: yalla-editor/inc/widgets-yalla.php:1461
 msgid "Second button"
 msgstr "الزر الثاني"
 
@@ -820,12 +866,12 @@ msgid "Second button link (empty: contact page)"
 msgstr "رابط الزر الثاني (فارغ: صفحة التواصل)"
 
 #: inc/customizer.php:343 inc/elementor/class-yalla-theme-widget-app.php:51
-#: yalla-academy/inc/customizer.php:242
+#: yalla-academy/inc/customizer.php:242 yalla-editor/inc/widgets-yalla.php:1101
 msgid "App Store link"
 msgstr "رابط App Store"
 
 #: inc/customizer.php:344 inc/elementor/class-yalla-theme-widget-app.php:52
-#: yalla-academy/inc/customizer.php:243
+#: yalla-academy/inc/customizer.php:243 yalla-editor/inc/widgets-yalla.php:1102
 msgid "Google Play link"
 msgstr "رابط Google Play"
 
@@ -920,10 +966,11 @@ msgstr ""
 "السلال التي تحتوي على منتجات مادية تطلب دائمًا الاسم والعنوان الكامل. الهاتف "
 "والشركة من إعدادات WooCommerce نفسه وتتغيّر هناك أيضًا."
 
-#: inc/customizer.php:391 inc/customizer.php:470
+#: inc/customizer.php:391 inc/customizer.php:471
 #: inc/elementor/class-yalla-theme-widget-contact.php:74
 #: inc/template-tags.php:582 inc/templates.php:791
 #: template-parts/page/contact.php:42 yalla-academy/inc/pages/admin.php:189
+#: yalla-editor/inc/widgets-yalla.php:1202
 msgid "Phone"
 msgstr "الهاتف"
 
@@ -931,10 +978,11 @@ msgstr "الهاتف"
 msgid "Country"
 msgstr "الدولة"
 
-#: inc/customizer.php:393 inc/customizer.php:472
+#: inc/customizer.php:393 inc/customizer.php:473
 #: inc/elementor/class-yalla-theme-widget-contact.php:76
 #: yalla-academy/inc/pages/admin.php:140 yalla-academy/inc/woocommerce.php:214
 #: yalla-academy/inc/woocommerce.php:262
+#: yalla-editor/inc/widgets-yalla.php:1204
 msgid "Address"
 msgstr "العنوان"
 
@@ -1024,38 +1072,47 @@ msgstr "أدوات بناء الصفحات"
 msgid ""
 "Block editor: the Yalla block patterns and the full-width template. "
 "Elementor: the Yalla widgets, ready-made Elementor pages and the Yalla "
-"sections in its library. Unticked integrations are off."
+"sections in its library. Yalla Editor: the theme’s own page builder (with "
+"the theme licence). Unticked integrations are off."
 msgstr ""
-"محرر المكوّنات: أنماط مكوّنات Yalla والقالب بعرض كامل. Elementor: عناصر Yalla "
-"وصفحات Elementor الجاهزة وأقسام Yalla في مكتبته. التكاملات غير المحددة "
+"محرر المكوّنات: أنماط مكوّنات Yalla وقالب العرض الكامل. Elementor: عناصر Yalla "
+"وصفحات Elementor الجاهزة وأقسام Yalla في مكتبته. Yalla Editor: أداة بناء "
+"الصفحات الخاصة بالقالب (مع ترخيص القالب). عمليات التكامل غير المحدَّدة تكون "
 "متوقفة."
 
 #: inc/customizer.php:454
 msgid "Block editor (Gutenberg)"
 msgstr "محرر المكوّنات (Gutenberg)"
 
-#: inc/customizer.php:464 inc/elementor/class-yalla-theme-widget-contact.php:56
+#: inc/customizer.php:456 yalla-editor/inc/screen.php:107
+#: yalla-editor/inc/screen.php:241 yalla-editor/assets/editor.js:560
+#: yalla-editor/assets/gutenberg.js:47
+msgid "Yalla Editor"
+msgstr "Yalla Editor"
+
+#: inc/customizer.php:465 inc/elementor/class-yalla-theme-widget-contact.php:56
 #: yalla-academy/inc/pages/admin.php:183
+#: yalla-editor/inc/widgets-yalla.php:1187
 msgid "Contact details"
 msgstr "بيانات التواصل"
 
-#: inc/customizer.php:466
+#: inc/customizer.php:467
 msgid "Used by the Contact page template and the footer."
 msgstr "يستخدمها قالب صفحة التواصل والتذييل."
 
-#: inc/customizer.php:469
+#: inc/customizer.php:470
 msgid "WhatsApp number (international format)"
 msgstr "رقم WhatsApp (بالصيغة الدولية)"
 
-#: inc/customizer.php:473
+#: inc/customizer.php:474
 msgid "Directions link (maps)"
 msgstr "رابط الاتجاهات (الخرائط)"
 
-#: inc/customizer.php:474
+#: inc/customizer.php:475
 msgid "Opening hours, one per line as “Days: hours”"
 msgstr "مواعيد العمل، موعد في كل سطر بصيغة «الأيام: الساعات»"
 
-#: inc/customizer.php:475
+#: inc/customizer.php:476
 msgid ""
 "Contact form shortcode (empty: the theme’s form, sent to the email above)"
 msgstr ""
@@ -1064,12 +1121,13 @@ msgstr ""
 
 #: inc/elementor-pages.php:241
 #: inc/elementor/class-yalla-theme-widget-hero.php:31
+#: yalla-editor/inc/widgets-yalla.php:287
 msgid "Hero with numbers"
 msgstr "واجهة بالأرقام"
 
 #: inc/elementor-pages.php:261
 #: inc/elementor/class-yalla-theme-widget-paths.php:59
-#: template-parts/home/paths.php:20
+#: template-parts/home/paths.php:20 yalla-editor/inc/widgets-yalla.php:545
 msgid "All paths"
 msgstr "كل المسارات"
 
@@ -1079,25 +1137,26 @@ msgstr "الكورسات الأكثر شعبية"
 
 #: inc/elementor-pages.php:276
 #: inc/elementor/class-yalla-theme-widget-why.php:47 inc/home.php:20
-#: inc/home.php:101
+#: inc/home.php:101 yalla-editor/inc/widgets-yalla.php:682
 msgid "Why us"
 msgstr "لماذا نحن"
 
 #: inc/elementor-pages.php:283
 #: inc/elementor/class-yalla-theme-widget-why.php:112
-#: template-parts/home/why.php:20
+#: template-parts/home/why.php:20 yalla-editor/inc/widgets-yalla.php:728
 msgid "Real projects, real feedback"
 msgstr "مشاريع حقيقية، وملاحظات حقيقية"
 
 #: inc/elementor-pages.php:284
 #: inc/elementor/class-yalla-theme-widget-why.php:113
-#: template-parts/home/why.php:21
+#: template-parts/home/why.php:21 yalla-editor/inc/widgets-yalla.php:729
 msgid "Every course ends with something you make, reviewed by your instructor."
 msgstr "كل كورس ينتهي بشيء تصنعه بنفسك، ويراجعه مدرّسك."
 
 #: inc/elementor-pages.php:296
 #: inc/elementor/class-yalla-theme-widget-instructors.php:58
 #: template-parts/home/instructors.php:18
+#: yalla-editor/inc/widgets-yalla.php:790
 msgid "Meet all instructors"
 msgstr "تعرّف على كل المدرّسين"
 
@@ -1107,13 +1166,15 @@ msgstr "من المتجر"
 
 #: inc/elementor-pages.php:307
 #: inc/elementor/class-yalla-theme-widget-shop.php:74
-#: template-parts/home/shop.php:23
+#: template-parts/home/shop.php:23 yalla-editor/inc/widgets-yalla.php:856
 msgid "Visit the shop"
 msgstr "زُر المتجر"
 
 #: inc/elementor-pages.php:311
 #: inc/elementor/class-yalla-theme-widget-testimonials.php:30
 #: inc/elementor/class-yalla-theme-widget-testimonials.php:46 inc/home.php:23
+#: yalla-editor/inc/widgets-yalla.php:888
+#: yalla-editor/inc/widgets-yalla.php:894
 msgid "Testimonials"
 msgstr "آراء الطلاب"
 
@@ -1125,7 +1186,8 @@ msgstr "من المدونة"
 #: inc/elementor/class-yalla-theme-widget-journal.php:54 single.php:79
 #: template-parts/home/journal.php:18
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-posts.php:60
-#: yalla-academy/single.php:144
+#: yalla-academy/single.php:144 yalla-editor/inc/widgets-academy.php:926
+#: yalla-editor/inc/widgets-yalla.php:944
 msgid "All articles"
 msgstr "كل المقالات"
 
@@ -1134,25 +1196,31 @@ msgstr "كل المقالات"
 #: inc/elementor/class-yalla-theme-widget-faq.php:60
 #: inc/elementor/class-yalla-theme-widget-faq.php:104 inc/home.php:25
 #: inc/home.php:113 inc/starter.php:42 inc/template-tags.php:487
-#: single-yalla_path.php:161
+#: single-yalla_path.php:161 yalla-editor/inc/widgets-yalla.php:990
+#: yalla-editor/inc/widgets-yalla.php:1003
+#: yalla-editor/inc/widgets-yalla.php:1012
 msgid "Questions"
 msgstr "الأسئلة"
 
 #: inc/elementor-pages.php:340
 #: inc/elementor/class-yalla-theme-widget-faq.php:112
-#: template-parts/home/faq.php:19
+#: template-parts/home/faq.php:19 yalla-editor/inc/widgets-yalla.php:1037
 msgid "All questions"
 msgstr "كل الأسئلة"
 
 #: inc/elementor-pages.php:344
 #: inc/elementor/class-yalla-theme-widget-app.php:30
 #: inc/elementor/class-yalla-theme-widget-app.php:46 inc/home.php:26
+#: yalla-editor/inc/widgets-yalla.php:1090
+#: yalla-editor/inc/widgets-yalla.php:1096
 msgid "App download"
 msgstr "تنزيل التطبيق"
 
 #: inc/elementor-pages.php:360
 #: inc/elementor/class-yalla-theme-widget-page-header.php:32
 #: inc/elementor/class-yalla-theme-widget-page-header.php:48
+#: yalla-editor/inc/widgets-yalla.php:381
+#: yalla-editor/inc/widgets-yalla.php:387
 msgid "Page header"
 msgstr "رأس الصفحة"
 
@@ -1163,17 +1231,21 @@ msgstr "من نحن"
 
 #: inc/elementor-pages.php:369
 #: inc/elementor/class-yalla-theme-widget-story.php:30
+#: yalla-editor/inc/widgets-yalla.php:1233
 msgid "About: our story"
 msgstr "من نحن: قصتنا"
 
 #: inc/elementor-pages.php:379
 #: inc/elementor/class-yalla-theme-widget-values.php:30
+#: yalla-editor/inc/widgets-yalla.php:1309
 msgid "About: values"
 msgstr "من نحن: القيم"
 
 #: inc/elementor-pages.php:387
 #: inc/elementor/class-yalla-theme-widget-cta.php:30
 #: inc/elementor/class-yalla-theme-widget-cta.php:47
+#: yalla-editor/inc/widgets-yalla.php:1430
+#: yalla-editor/inc/widgets-yalla.php:1436
 msgid "Call to action"
 msgstr "دعوة إلى الإجراء"
 
@@ -1183,58 +1255,64 @@ msgstr "دعوة إلى الإجراء"
 #: template-parts/head/course.php:55 template-parts/head/thanks.php:52
 #: yalla-academy/single-yl_course.php:265
 #: yalla-academy/single-yl_course.php:293
+#: yalla-editor/inc/widgets-yalla.php:1439
 msgid "Start learning"
 msgstr "ابدأ التعلّم"
 
 #: inc/elementor-pages.php:399
 #: inc/elementor/class-yalla-theme-widget-stats.php:30
 #: inc/elementor/class-yalla-theme-widget-stats.php:46
+#: yalla-editor/inc/widgets-yalla.php:1366
+#: yalla-editor/inc/widgets-yalla.php:1372
 msgid "Numbers"
 msgstr "أرقام"
 
 #: inc/elementor-pages.php:402
 #: inc/elementor/class-yalla-theme-widget-stats.php:47
-#: template-parts/page/numbers.php:17
+#: template-parts/page/numbers.php:17 yalla-editor/inc/widgets-yalla.php:1373
 msgid "In numbers"
 msgstr "بالأرقام"
 
 #: inc/elementor-pages.php:403
 #: inc/elementor/class-yalla-theme-widget-stats.php:47
-#: template-parts/page/numbers.php:18
+#: template-parts/page/numbers.php:18 yalla-editor/inc/widgets-yalla.php:1373
 msgid "The academy {today.}"
 msgstr "الأكاديمية {اليوم.}"
 
 #: inc/elementor-pages.php:408
 #: inc/elementor/class-yalla-theme-widget-contact.php:30
+#: yalla-editor/inc/widgets-yalla.php:1170
 msgid "Contact details and form"
 msgstr "بيانات التواصل والنموذج"
 
 #: inc/elementor-pages.php:411
 #: inc/elementor/class-yalla-theme-widget-contact.php:49
-#: template-parts/page/contact.php:25
+#: template-parts/page/contact.php:25 yalla-editor/inc/widgets-yalla.php:1179
 msgid "Send a message"
 msgstr "أرسل رسالة"
 
 #: inc/elementor-pages.php:412
 #: inc/elementor/class-yalla-theme-widget-contact.php:50
-#: template-parts/page/contact.php:26
+#: template-parts/page/contact.php:26 yalla-editor/inc/widgets-yalla.php:1180
 msgid "Write to {us.}"
 msgstr "راسلنا {الآن.}"
 
 #: inc/elementor-pages.php:419
 #: inc/elementor/class-yalla-theme-widget-categories.php:47
+#: yalla-editor/inc/widgets-yalla.php:1528
 msgid "Browse by subject"
 msgstr "تصفّح حسب المجال"
 
 #: inc/elementor-pages.php:510
 #: inc/elementor/class-yalla-theme-widget-page-header.php:86 inc/home.php:92
 #: inc/patterns/intro.php:16 page-templates/about.php:19
+#: yalla-editor/inc/widgets-yalla.php:421
 msgid "Explore courses"
 msgstr "استكشف الكورسات"
 
 #: inc/elementor-pages.php:511
 #: inc/elementor/class-yalla-theme-widget-page-header.php:97
-#: page-templates/about.php:20
+#: page-templates/about.php:20 yalla-editor/inc/widgets-yalla.php:432
 msgid "Get in touch"
 msgstr "تواصل معنا"
 
@@ -1281,27 +1359,44 @@ msgstr "Yalla: %s"
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-posts.php:48
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-products.php:48
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:70
+#: yalla-editor/inc/widgets-academy.php:603
+#: yalla-editor/inc/widgets-academy.php:650
+#: yalla-editor/inc/widgets-academy.php:714
+#: yalla-editor/inc/widgets-academy.php:785
+#: yalla-editor/inc/widgets-academy.php:916
+#: yalla-editor/inc/widgets-basic.php:187
+#: yalla-editor/inc/widgets-basic.php:193
+#: yalla-editor/inc/widgets-basic.php:228 yalla-editor/inc/widgets-yalla.php:40
+#: yalla-editor/inc/widgets-yalla.php:1099
+#: yalla-editor/inc/widgets-yalla.php:1136
+#: yalla-editor/inc/widgets-yalla.php:1180
 msgid "Heading"
 msgstr "العنوان"
 
 #: inc/elementor/class-yalla-theme-widget-app.php:51
 #: inc/elementor/class-yalla-theme-widget-app.php:52
+#: yalla-editor/inc/widgets-yalla.php:1101
+#: yalla-editor/inc/widgets-yalla.php:1102
 msgid "Empty: the link from the Customizer."
 msgstr "فارغ: الرابط من أداة التخصيص."
 
 #: inc/elementor/class-yalla-theme-widget-app.php:72
+#: yalla-editor/inc/widgets-yalla.php:1116
 msgid "Add an App Store or Google Play link here or in the Customizer."
 msgstr "أضف رابط App Store أو Google Play هنا أو في أداة التخصيص."
 
 #: inc/elementor/class-yalla-theme-widget-categories.php:48
+#: yalla-editor/inc/widgets-yalla.php:1530
 msgid "Number of categories"
 msgstr "عدد التصنيفات"
 
 #: inc/elementor/class-yalla-theme-widget-categories.php:63
+#: yalla-editor/inc/widgets-yalla.php:1540
 msgid "No course categories yet."
 msgstr "لا توجد تصنيفات للكورسات بعد."
 
 #: inc/elementor/class-yalla-theme-widget-contact.php:46
+#: yalla-editor/inc/widgets-yalla.php:1176
 msgid "Form"
 msgstr "النموذج"
 
@@ -1309,47 +1404,61 @@ msgstr "النموذج"
 #: inc/elementor/class-yalla-theme-widget-cta.php:50
 #: inc/elementor/class-yalla-theme-widget-page-header.php:59
 #: inc/elementor/class-yalla-theme-widget.php:64
+#: yalla-editor/inc/widgets-yalla.php:35 yalla-editor/inc/widgets-yalla.php:396
+#: yalla-editor/inc/widgets-yalla.php:1179
+#: yalla-editor/inc/widgets-yalla.php:1439
 msgid "Eyebrow"
 msgstr "النص التمهيدي"
 
 #: inc/elementor/class-yalla-theme-widget-contact.php:51
 #: inc/elementor/class-yalla-theme-widget-newsletter.php:51
+#: yalla-editor/inc/widgets-yalla.php:1138
+#: yalla-editor/inc/widgets-yalla.php:1181
 msgid "Form shortcode"
 msgstr "الكود المختصر للنموذج"
 
 #: inc/elementor/class-yalla-theme-widget-contact.php:51
+#: yalla-editor/inc/widgets-yalla.php:1181
 msgid "Your form plugin’s shortcode. Empty: the form from the Customizer."
 msgstr "الكود المختصر من إضافة النماذج. فارغ: النموذج من أداة التخصيص."
 
 #: inc/elementor/class-yalla-theme-widget-contact.php:52
+#: yalla-editor/inc/widgets-yalla.php:1182
 msgid "Text above the form"
 msgstr "النص فوق النموذج"
 
 #: inc/elementor/class-yalla-theme-widget-contact.php:58
+#: yalla-editor/inc/widgets-yalla.php:1191
 msgid "WhatsApp, phone and email cards"
 msgstr "بطاقات WhatsApp والهاتف والبريد"
 
 #: inc/elementor/class-yalla-theme-widget-contact.php:59
+#: yalla-editor/inc/widgets-yalla.php:1196
 msgid "Address and opening hours"
 msgstr "العنوان ومواعيد العمل"
 
 #: inc/elementor/class-yalla-theme-widget-contact.php:70
+#: yalla-editor/inc/widgets-yalla.php:1166
 msgid "Empty: from Appearance › Customize › Yalla theme › Contact details."
 msgstr "فارغ: من المظهر › تخصيص › قالب Yalla › بيانات التواصل."
 
 #: inc/elementor/class-yalla-theme-widget-contact.php:73
+#: yalla-editor/inc/widgets-yalla.php:1201
 msgid "WhatsApp number"
 msgstr "رقم WhatsApp"
 
 #: inc/elementor/class-yalla-theme-widget-contact.php:77
+#: yalla-editor/inc/widgets-yalla.php:1205
 msgid "Map link"
 msgstr "رابط الخريطة"
 
 #: inc/elementor/class-yalla-theme-widget-contact.php:78
+#: yalla-editor/inc/widgets-yalla.php:1206
 msgid "Opening hours, one per line (Day: hours)"
 msgstr "مواعيد العمل، سطر لكل يوم (اليوم: المواعيد)"
 
 #: inc/elementor/class-yalla-theme-widget-courses.php:30
+#: yalla-editor/inc/widgets-yalla.php:578
 msgid "Course grid"
 msgstr "شبكة الكورسات"
 
@@ -1359,30 +1468,49 @@ msgstr "شبكة الكورسات"
 #: inc/elementor/class-yalla-theme-widget-why.php:52
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-courses.php:113
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-products.php:115
+#: yalla-editor/inc/registry.php:124 yalla-editor/inc/registry.php:154
+#: yalla-editor/inc/registry.php:320 yalla-editor/inc/screen.php:161
+#: yalla-editor/inc/widgets-academy.php:692
+#: yalla-editor/inc/widgets-academy.php:758
+#: yalla-editor/inc/widgets-basic.php:1012
+#: yalla-editor/inc/widgets-basic.php:1118
+#: yalla-editor/inc/widgets-yalla.php:535
+#: yalla-editor/inc/widgets-yalla.php:588
+#: yalla-editor/inc/widgets-yalla.php:690
+#: yalla-editor/inc/widgets-yalla.php:993
 msgid "Layout"
 msgstr "التخطيط"
 
 #: inc/elementor/class-yalla-theme-widget-courses.php:52
 #: inc/elementor/class-yalla-theme-widget-paths.php:53
 #: inc/elementor/class-yalla-theme-widget-why.php:54
+#: yalla-editor/inc/widgets-yalla.php:537
+#: yalla-editor/inc/widgets-yalla.php:590
+#: yalla-editor/inc/widgets-yalla.php:692
 msgid "As the theme style"
 msgstr "حسب نمط القالب"
 
 #: inc/elementor/class-yalla-theme-widget-courses.php:53
+#: yalla-editor/inc/widgets-yalla.php:591
 msgid "Row with arrows"
 msgstr "صف مع أسهم"
 
 #: inc/elementor/class-yalla-theme-widget-courses.php:54
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-courses.php:118
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-products.php:120
+#: yalla-editor/inc/registry.php:324 yalla-editor/inc/widgets-academy.php:696
+#: yalla-editor/inc/widgets-academy.php:762
+#: yalla-editor/inc/widgets-yalla.php:592
 msgid "Grid"
 msgstr "شبكة"
 
 #: inc/elementor/class-yalla-theme-widget-courses.php:57
+#: yalla-editor/inc/widgets-yalla.php:595
 msgid "Number of courses"
 msgstr "عدد الكورسات"
 
 #: inc/elementor/class-yalla-theme-widget-courses.php:60
+#: yalla-editor/inc/widgets-yalla.php:597
 msgid "Columns (grid)"
 msgstr "الأعمدة (الشبكة)"
 
@@ -1390,6 +1518,12 @@ msgstr "الأعمدة (الشبكة)"
 #: inc/elementor/class-yalla-theme-widget-journal.php:49
 #: inc/elementor/class-yalla-theme-widget-shop.php:61
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-courses.php:58
+#: yalla-editor/inc/widgets-academy.php:665
+#: yalla-editor/inc/widgets-academy.php:730
+#: yalla-editor/inc/widgets-academy.php:904
+#: yalla-editor/inc/widgets-yalla.php:571
+#: yalla-editor/inc/widgets-yalla.php:814
+#: yalla-editor/inc/widgets-yalla.php:924
 msgid "All categories"
 msgstr "كل التصنيفات"
 
@@ -1398,6 +1532,10 @@ msgstr "كل التصنيفات"
 #: inc/elementor/class-yalla-theme-widget-shop.php:73
 #: template-parts/course/filters.php:41
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-courses.php:73
+#: yalla-editor/inc/widgets-academy.php:663
+#: yalla-editor/inc/widgets-yalla.php:605
+#: yalla-editor/inc/widgets-yalla.php:853
+#: yalla-editor/inc/widgets-yalla.php:941
 msgid "Category"
 msgstr "التصنيف"
 
@@ -1405,23 +1543,32 @@ msgstr "التصنيف"
 #: inc/elementor/class-yalla-theme-widget-shop.php:52
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-courses.php:99
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-products.php:93
+#: yalla-editor/inc/registry.php:199 yalla-editor/inc/widgets-academy.php:681
+#: yalla-editor/inc/widgets-academy.php:741
+#: yalla-editor/inc/widgets-yalla.php:607
+#: yalla-editor/inc/widgets-yalla.php:844
 msgid "Order"
 msgstr "الطلب"
 
 #: inc/elementor/class-yalla-theme-widget-courses.php:77
+#: yalla-editor/inc/widgets-yalla.php:609
 msgid "Most enrolled"
 msgstr "الأكثر تسجيلًا"
 
 #: inc/elementor/class-yalla-theme-widget-courses.php:83
+#: yalla-editor/inc/widgets-yalla.php:617
 msgid "Button (grid)"
 msgstr "الزر (الشبكة)"
 
 #: inc/elementor/class-yalla-theme-widget-courses.php:128
+#: yalla-editor/inc/widgets-yalla.php:658
 msgid "No courses to show yet."
 msgstr "لا توجد كورسات لعرضها بعد."
 
 #: inc/elementor/class-yalla-theme-widget-cta.php:51
 #: inc/elementor/class-yalla-theme-widget-hero.php:53
+#: yalla-editor/inc/widgets-yalla.php:298
+#: yalla-editor/inc/widgets-yalla.php:1440
 msgid "Headline ({accent})"
 msgstr "العنوان الرئيسي ({accent})"
 
@@ -1433,18 +1580,37 @@ msgstr "العنوان الرئيسي ({accent})"
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:145
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-cta.php:68
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:86
+#: yalla-editor/inc/registry.php:501 yalla-editor/inc/store.php:398
+#: yalla-editor/inc/widgets-academy.php:306
+#: yalla-editor/inc/widgets-academy.php:443
+#: yalla-editor/inc/widgets-academy.php:874
+#: yalla-editor/inc/widgets-basic.php:256
+#: yalla-editor/inc/widgets-basic.php:260
+#: yalla-editor/inc/widgets-basic.php:280
+#: yalla-editor/inc/widgets-basic.php:416
+#: yalla-editor/inc/widgets-basic.php:799
+#: yalla-editor/inc/widgets-basic.php:805
+#: yalla-editor/inc/widgets-basic.php:978
+#: yalla-editor/inc/widgets-basic.php:1692
+#: yalla-editor/inc/widgets-yalla.php:714
+#: yalla-editor/inc/widgets-yalla.php:1243
+#: yalla-editor/inc/widgets-yalla.php:1330
+#: yalla-editor/inc/widgets-yalla.php:1441
 msgid "Text"
 msgstr "النص"
 
 #: inc/elementor/class-yalla-theme-widget-cta.php:58
+#: yalla-editor/inc/widgets-yalla.php:1446
 msgid "First button opens"
 msgstr "الزر الأول يفتح"
 
 #: inc/elementor/class-yalla-theme-widget-cta.php:60
+#: yalla-editor/inc/widgets-yalla.php:1448
 msgid "The link below"
 msgstr "الرابط أدناه"
 
 #: inc/elementor/class-yalla-theme-widget-cta.php:61
+#: yalla-editor/inc/widgets-yalla.php:1449
 msgid "WhatsApp (number from the Customizer)"
 msgstr "WhatsApp (الرقم من أداة التخصيص)"
 
@@ -1453,141 +1619,202 @@ msgstr "WhatsApp (الرقم من أداة التخصيص)"
 #: yalla-academy/inc/contact-admin.php:154
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-heading.php:92
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:229
+#: yalla-editor/inc/widgets-academy.php:229
+#: yalla-editor/inc/widgets-academy.php:585
+#: yalla-editor/inc/widgets-basic.php:203
+#: yalla-editor/inc/widgets-basic.php:329
+#: yalla-editor/inc/widgets-basic.php:421
+#: yalla-editor/inc/widgets-basic.php:570
+#: yalla-editor/inc/widgets-basic.php:663
+#: yalla-editor/inc/widgets-basic.php:988
+#: yalla-editor/inc/widgets-basic.php:1527
+#: yalla-editor/inc/widgets-basic.php:1597
+#: yalla-editor/inc/widgets-yalla.php:1455
+#: yalla-editor/inc/widgets-yalla.php:1466 yalla-editor/assets/editor.js:1004
 msgid "Link"
 msgstr "الرابط"
 
 #: inc/elementor/class-yalla-theme-widget-cta.php:70
 #: inc/elementor/class-yalla-theme-widget-hero.php:63
 #: inc/elementor/class-yalla-theme-widget-page-header.php:94
+#: yalla-editor/inc/widgets-yalla.php:307
+#: yalla-editor/inc/widgets-yalla.php:428
+#: yalla-editor/inc/widgets-yalla.php:1457
 msgid "Empty: the course catalogue."
 msgstr "فارغ: قائمة الكورسات."
 
 #: inc/elementor/class-yalla-theme-widget-cta.php:79
 #: inc/elementor/class-yalla-theme-widget-page-header.php:103
+#: yalla-editor/inc/widgets-yalla.php:439
+#: yalla-editor/inc/widgets-yalla.php:1468
 msgid "Empty: the contact page."
 msgstr "فارغ: صفحة التواصل."
 
 #: inc/elementor/class-yalla-theme-widget-cta.php:84
 #: inc/elementor/class-yalla-theme-widget.php:179
+#: yalla-editor/inc/controls.php:611 yalla-editor/inc/registry.php:221
+#: yalla-editor/inc/registry.php:225 yalla-editor/inc/registry.php:466
+#: yalla-editor/inc/registry.php:470 yalla-editor/inc/widgets-basic.php:1639
+#: yalla-editor/inc/widgets-basic.php:1705
+#: yalla-editor/inc/widgets-yalla.php:122
+#: yalla-editor/inc/widgets-yalla.php:1471
 msgid "Background"
 msgstr "الخلفية"
 
 #: inc/elementor/class-yalla-theme-widget-cta.php:86
 #: inc/elementor/class-yalla-theme-widget.php:183
-#: yalla-academy/inc/contact-admin.php:275
+#: yalla-academy/inc/contact-admin.php:275 yalla-editor/inc/store.php:408
+#: yalla-editor/inc/widgets-yalla.php:126
+#: yalla-editor/inc/widgets-yalla.php:1473
 msgid "Panel"
 msgstr "لوحة داكنة"
 
 #: inc/elementor/class-yalla-theme-widget-faq.php:31
+#: yalla-editor/inc/widgets-yalla.php:984
 msgid "Questions (accordion)"
 msgstr "الأسئلة (قائمة قابلة للطي)"
 
 #: inc/elementor/class-yalla-theme-widget-faq.php:52
+#: yalla-editor/inc/widgets-yalla.php:995
 msgid "List with a heading"
 msgstr "قائمة مع عنوان"
 
 #: inc/elementor/class-yalla-theme-widget-faq.php:53
+#: yalla-editor/inc/widgets-yalla.php:996
 msgid "Topics with tabs (Questions page)"
 msgstr "مواضيع بتبويبات (صفحة الأسئلة)"
 
 #: inc/elementor/class-yalla-theme-widget-faq.php:62
+#: yalla-editor/inc/widgets-yalla.php:1005
 msgid "The list below"
 msgstr "القائمة أدناه"
 
 #: inc/elementor/class-yalla-theme-widget-faq.php:63
+#: yalla-editor/inc/widgets-yalla.php:1006
 msgid "From the Questions page"
 msgstr "من صفحة الأسئلة"
 
 #: inc/elementor/class-yalla-theme-widget-faq.php:71
+#: yalla-editor/inc/widgets-yalla.php:1017
 #: yalla-academy/assets/admin/blocks.js:92
 msgid "Question"
 msgstr "السؤال"
 
 #: inc/elementor/class-yalla-theme-widget-faq.php:79
+#: yalla-editor/inc/widgets-yalla.php:1022
 #: yalla-academy/assets/admin/blocks.js:93
 msgid "Answer"
 msgstr "الإجابة"
 
 #: inc/elementor/class-yalla-theme-widget-faq.php:86
+#: yalla-editor/inc/widgets-yalla.php:1027
 msgid "Topic"
 msgstr "الموضوع"
 
 #: inc/elementor/class-yalla-theme-widget-faq.php:88
+#: yalla-editor/inc/widgets-yalla.php:1029
 msgid "Questions with the same topic share a tab."
 msgstr "الأسئلة ذات الموضوع نفسه تظهر في تبويب واحد."
 
 #: inc/elementor/class-yalla-theme-widget-faq.php:111
+#: yalla-editor/inc/widgets-yalla.php:1034
 msgid "How many (list)"
 msgstr "العدد (القائمة)"
 
 #: inc/elementor/class-yalla-theme-widget-faq.php:112
+#: yalla-editor/inc/widgets-yalla.php:1037
 msgid "Button (list)"
 msgstr "الزر (القائمة)"
 
 #: inc/elementor/class-yalla-theme-widget-faq.php:116
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:168
+#: yalla-editor/inc/widgets-academy.php:374
+#: yalla-editor/inc/widgets-yalla.php:1042
 msgid "Button link"
 msgstr "رابط الزر"
 
 #: inc/elementor/class-yalla-theme-widget-faq.php:118
+#: yalla-editor/inc/widgets-yalla.php:1044
 msgid "Empty: the Questions page."
 msgstr "فارغ: صفحة الأسئلة."
 
 #: inc/elementor/class-yalla-theme-widget-faq.php:146
+#: yalla-editor/inc/widgets-yalla.php:1050
 msgid "Add questions in the list, or write them on the Questions page."
 msgstr "أضف الأسئلة في القائمة، أو اكتبها في صفحة الأسئلة."
 
 #: inc/elementor/class-yalla-theme-widget-hero.php:48
+#: yalla-editor/inc/widgets-yalla.php:293
 msgid "Hero"
 msgstr "الواجهة"
 
 #: inc/elementor/class-yalla-theme-widget-hero.php:61
 #: inc/elementor/class-yalla-theme-widget-page-header.php:92
+#: yalla-editor/inc/widgets-yalla.php:305
+#: yalla-editor/inc/widgets-yalla.php:426
 msgid "First button link"
 msgstr "رابط الزر الأول"
 
 #: inc/elementor/class-yalla-theme-widget-hero.php:70
 #: inc/elementor/class-yalla-theme-widget-page-header.php:101
+#: yalla-editor/inc/widgets-yalla.php:316
+#: yalla-editor/inc/widgets-yalla.php:437
 msgid "Second button link"
 msgstr "رابط الزر الثاني"
 
 #: inc/elementor/class-yalla-theme-widget-hero.php:72
+#: yalla-editor/inc/widgets-yalla.php:318
 msgid "Empty: the free lessons page."
 msgstr "فارغ: صفحة الدروس المجانية."
 
 #: inc/elementor/class-yalla-theme-widget-hero.php:78
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:70
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:119
+#: yalla-editor/inc/widgets-academy.php:249
+#: yalla-editor/inc/widgets-academy.php:288
+#: yalla-editor/inc/widgets-basic.php:302
+#: yalla-editor/inc/widgets-basic.php:308
+#: yalla-editor/inc/widgets-basic.php:335
+#: yalla-editor/inc/widgets-yalla.php:322
 msgid "Image"
 msgstr "الصورة"
 
 #: inc/elementor/class-yalla-theme-widget-hero.php:80
+#: yalla-editor/inc/widgets-yalla.php:324
 msgid "Empty: the hero image from the Customizer, or a course cover."
 msgstr "فارغ: صورة الواجهة من أداة التخصيص، أو غلاف أحد الكورسات."
 
 #: inc/elementor/class-yalla-theme-widget-hero.php:86
+#: yalla-editor/inc/widgets-yalla.php:328
 msgid "Show numbers"
 msgstr "إظهار الأرقام"
 
 #: inc/elementor/class-yalla-theme-widget-hero.php:94
 #: inc/elementor/class-yalla-theme-widget-page-header.php:125
 #: inc/elementor/class-yalla-theme-widget.php:170
+#: yalla-editor/inc/widgets-yalla.php:115
+#: yalla-editor/inc/widgets-yalla.php:333
+#: yalla-editor/inc/widgets-yalla.php:456
 msgid "Accent colour in headings"
 msgstr "لون التمييز في العناوين"
 
 #: inc/elementor/class-yalla-theme-widget-instructors.php:48
+#: yalla-editor/inc/widgets-yalla.php:779
 msgid "Number of instructors"
 msgstr "عدد المدرّسين"
 
 #: inc/elementor/class-yalla-theme-widget-instructors.php:51
+#: yalla-editor/inc/widgets-yalla.php:781
 msgid "Card"
 msgstr "بطاقة"
 
 #: inc/elementor/class-yalla-theme-widget-instructors.php:53
+#: yalla-editor/inc/widgets-yalla.php:783
 msgid "Portrait"
 msgstr "صورة شخصية"
 
 #: inc/elementor/class-yalla-theme-widget-instructors.php:54
+#: yalla-editor/inc/widgets-yalla.php:784
 msgid "Profile with numbers"
 msgstr "ملف شخصي بالأرقام"
 
@@ -1595,26 +1822,37 @@ msgstr "ملف شخصي بالأرقام"
 #: inc/elementor/class-yalla-theme-widget-journal.php:54
 #: inc/elementor/class-yalla-theme-widget-shop.php:74
 #: yalla-academy/inc/contact-admin.php:229
+#: yalla-editor/inc/widgets-basic.php:406
+#: yalla-editor/inc/widgets-basic.php:412
+#: yalla-editor/inc/widgets-basic.php:472
+#: yalla-editor/inc/widgets-yalla.php:790
+#: yalla-editor/inc/widgets-yalla.php:856
+#: yalla-editor/inc/widgets-yalla.php:944
 msgid "Button"
 msgstr "الزر"
 
 #: inc/elementor/class-yalla-theme-widget-instructors.php:78
+#: yalla-editor/inc/widgets-yalla.php:806
 msgid "No instructors yet. Give a user the Instructor role in Yalla LMS."
 msgstr "لا يوجد مدرّسون بعد. امنح أحد المستخدمين دور المدرّس في Yalla LMS."
 
 #: inc/elementor/class-yalla-theme-widget-journal.php:30
+#: yalla-editor/inc/widgets-yalla.php:931
 msgid "Journal (latest posts)"
 msgstr "المدونة (أحدث المقالات)"
 
 #: inc/elementor/class-yalla-theme-widget-journal.php:48
+#: yalla-editor/inc/widgets-yalla.php:940
 msgid "Number of posts"
 msgstr "عدد المقالات"
 
 #: inc/elementor/class-yalla-theme-widget-journal.php:74
+#: yalla-editor/inc/widgets-yalla.php:960
 msgid "No posts yet. Write one in Posts › Add New."
 msgstr "لا توجد مقالات بعد. اكتب مقالًا من المقالات › إضافة جديد."
 
 #: inc/elementor/class-yalla-theme-widget-newsletter.php:51
+#: yalla-editor/inc/widgets-yalla.php:1138
 msgid ""
 "Your email plugin’s shortcode. Empty: the form set in Appearance › Customize "
 "› Yalla theme."
@@ -1623,10 +1861,12 @@ msgstr ""
 "قالب Yalla."
 
 #: inc/elementor/class-yalla-theme-widget-newsletter.php:57
+#: yalla-editor/inc/widgets-yalla.php:1143
 msgid "Show the icon"
 msgstr "إظهار الأيقونة"
 
 #: inc/elementor/class-yalla-theme-widget-newsletter.php:79
+#: yalla-editor/inc/widgets-yalla.php:1158
 msgid ""
 "Add a form shortcode here, or set the newsletter form in Appearance › "
 "Customize › Yalla theme."
@@ -1635,6 +1875,7 @@ msgstr ""
 "Yalla."
 
 #: inc/elementor/class-yalla-theme-widget-page-header.php:52
+#: yalla-editor/inc/widgets-yalla.php:391
 msgid "Breadcrumbs"
 msgstr "مسار التنقل"
 
@@ -1649,278 +1890,397 @@ msgstr "مسار التنقل"
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:69
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:213
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:109
+#: yalla-editor/inc/widgets-academy.php:63
+#: yalla-editor/inc/widgets-academy.php:219
+#: yalla-editor/inc/widgets-academy.php:301
+#: yalla-editor/inc/widgets-academy.php:336
+#: yalla-editor/inc/widgets-academy.php:432
+#: yalla-editor/inc/widgets-academy.php:686
+#: yalla-editor/inc/widgets-academy.php:864
+#: yalla-editor/inc/widgets-basic.php:197
+#: yalla-editor/inc/widgets-basic.php:653
+#: yalla-editor/inc/widgets-basic.php:1066
+#: yalla-editor/inc/widgets-basic.php:1067
+#: yalla-editor/inc/widgets-basic.php:1281
+#: yalla-editor/inc/widgets-basic.php:1321
+#: yalla-editor/inc/widgets-basic.php:1453
+#: yalla-editor/inc/widgets-basic.php:1687
+#: yalla-editor/inc/widgets-yalla.php:397
+#: yalla-editor/inc/widgets-yalla.php:709
+#: yalla-editor/inc/widgets-yalla.php:1325 yalla-editor/assets/editor.js:1066
 msgid "Title"
 msgstr "العنوان"
 
 #: inc/elementor/class-yalla-theme-widget-page-header.php:60
+#: yalla-editor/inc/widgets-yalla.php:397
 msgid "Empty: the page title. Wrap words in {braces} for the accent colour."
 msgstr ""
 "فارغ: عنوان الصفحة. ضع الكلمات بين قوسين معقوفين {هكذا} لتأخذ لون التمييز."
 
 #: inc/elementor/class-yalla-theme-widget-page-header.php:66
+#: yalla-editor/inc/widgets-yalla.php:402
 msgid "Title size"
 msgstr "حجم العنوان"
 
 #: inc/elementor/class-yalla-theme-widget-page-header.php:68
+#: yalla-editor/inc/widgets-basic.php:172
+#: yalla-editor/inc/widgets-basic.php:220
+#: yalla-editor/inc/widgets-basic.php:444
+#: yalla-editor/inc/widgets-yalla.php:404
 msgid "Large"
 msgstr "كبير"
 
 #: inc/elementor/class-yalla-theme-widget-page-header.php:69
+#: yalla-editor/inc/widgets-basic.php:170
+#: yalla-editor/inc/widgets-basic.php:219
+#: yalla-editor/inc/widgets-basic.php:443
+#: yalla-editor/inc/widgets-yalla.php:405
 msgid "Medium"
 msgstr "متوسط"
 
 #: inc/elementor/class-yalla-theme-widget-page-header.php:75
+#: yalla-editor/inc/widgets-yalla.php:410
 msgid "At the side"
 msgstr "على الجانب"
 
 #: inc/elementor/class-yalla-theme-widget-page-header.php:77
 #: inc/elementor/class-yalla-theme-widget-page-header.php:110
+#: yalla-editor/inc/widgets-basic.php:798
+#: yalla-editor/inc/widgets-yalla.php:412
+#: yalla-editor/inc/widgets-yalla.php:444
 msgid "Nothing"
 msgstr "لا شيء"
 
 #: inc/elementor/class-yalla-theme-widget-page-header.php:78
+#: yalla-editor/inc/widgets-yalla.php:413
 msgid "Search box"
 msgstr "مربع البحث"
 
 #: inc/elementor/class-yalla-theme-widget-page-header.php:79
+#: yalla-editor/inc/widgets-yalla.php:414
 msgid "Intro and buttons"
 msgstr "مقدمة وأزرار"
 
 #: inc/elementor/class-yalla-theme-widget-page-header.php:84
+#: yalla-editor/inc/widgets-yalla.php:419
 msgid "Search placeholder"
 msgstr "نص مربع البحث"
 
 #: inc/elementor/class-yalla-theme-widget-page-header.php:84
-#: page-templates/faq.php:18
+#: page-templates/faq.php:18 yalla-editor/inc/widgets-yalla.php:419
 msgid "Search the help centre"
 msgstr "ابحث في مركز المساعدة"
 
 #: inc/elementor/class-yalla-theme-widget-page-header.php:85
+#: yalla-editor/inc/widgets-yalla.php:420
 msgid "Side intro"
 msgstr "مقدمة جانبية"
 
 #: inc/elementor/class-yalla-theme-widget-page-header.php:108
+#: yalla-editor/inc/widgets-yalla.php:442
 msgid "Below"
 msgstr "في الأسفل"
 
 #: inc/elementor/class-yalla-theme-widget-page-header.php:111
+#: yalla-editor/inc/widgets-yalla.php:445
 msgid "Three images"
 msgstr "ثلاث صور"
 
 #: inc/elementor/class-yalla-theme-widget-page-header.php:117
+#: yalla-editor/inc/widgets-yalla.php:450
 msgid "Images"
 msgstr "الصور"
 
 #: inc/elementor/class-yalla-theme-widget-page-header.php:119
+#: yalla-editor/inc/widgets-yalla.php:452
 msgid ""
 "Up to three. Empty: the page’s featured image and the images attached to it."
 msgstr "حتى ثلاث صور. فارغ: الصورة البارزة للصفحة والصور المرفقة بها."
 
 #: inc/elementor/class-yalla-theme-widget-paths.php:54
+#: yalla-editor/inc/widgets-yalla.php:538
 msgid "Tabs, one path at a time"
 msgstr "تبويبات، مسار واحد في كل مرة"
 
 #: inc/elementor/class-yalla-theme-widget-paths.php:55
+#: yalla-editor/inc/widgets-yalla.php:539
 msgid "Cards"
 msgstr "بطاقات"
 
 #: inc/elementor/class-yalla-theme-widget-paths.php:58
+#: yalla-editor/inc/widgets-yalla.php:542
 msgid "Number of paths"
 msgstr "عدد المسارات"
 
 #: inc/elementor/class-yalla-theme-widget-paths.php:59
+#: yalla-editor/inc/widgets-yalla.php:545
 msgid "Button (cards)"
 msgstr "الزر (البطاقات)"
 
 #: inc/elementor/class-yalla-theme-widget-paths.php:81
+#: yalla-editor/inc/widgets-yalla.php:563
 msgid "No learning paths yet. Add one in Paths › Add New."
 msgstr "لا توجد مسارات تعليمية بعد. أضف مسارًا من المسارات › إضافة جديد."
 
 #: inc/elementor/class-yalla-theme-widget-shop.php:30
+#: yalla-editor/inc/widgets-yalla.php:829
 msgid "Shop products"
 msgstr "منتجات المتجر"
 
 #: inc/elementor/class-yalla-theme-widget-shop.php:46 inc/home.php:106
 #: inc/language.php:502 inc/starter.php:194 inc/starter.php:204
 #: inc/template-tags.php:58 inc/template-tags.php:512
-#: inc/translations-fill.php:108
+#: inc/translations-fill.php:108 yalla-editor/inc/widgets-yalla.php:835
 msgid "Shop"
 msgstr "المتجر"
 
 #: inc/elementor/class-yalla-theme-widget-shop.php:49
+#: yalla-editor/inc/widgets-yalla.php:842
 msgid "Number of products"
 msgstr "عدد المنتجات"
 
 #: inc/elementor/class-yalla-theme-widget-shop.php:54
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-products.php:98
+#: yalla-editor/inc/widgets-academy.php:745
+#: yalla-editor/inc/widgets-yalla.php:846
 msgid "Best selling"
 msgstr "الأكثر مبيعًا"
 
 #: inc/elementor/class-yalla-theme-widget-shop.php:56
+#: yalla-editor/inc/widgets-yalla.php:848
 msgid "Top rated"
 msgstr "الأعلى تقييمًا"
 
 #: inc/elementor/class-yalla-theme-widget-shop.php:57
+#: yalla-editor/inc/widgets-yalla.php:849
 msgid "Price, low to high"
 msgstr "السعر، من الأقل إلى الأعلى"
 
 #: inc/elementor/class-yalla-theme-widget-shop.php:84
+#: yalla-editor/inc/widgets-yalla.php:862
 msgid "Activate WooCommerce to show products here."
 msgstr "فعّل WooCommerce لعرض المنتجات هنا."
 
 #: inc/elementor/class-yalla-theme-widget-shop.php:100
+#: yalla-editor/inc/widgets-yalla.php:877
 msgid "No products in the shop yet."
 msgstr "لا توجد منتجات في المتجر بعد."
 
 #: inc/elementor/class-yalla-theme-widget-stats.php:52
+#: yalla-editor/inc/widgets-yalla.php:1382
 msgid "Number"
 msgstr "رقم"
 
 #: inc/elementor/class-yalla-theme-widget-stats.php:59
 #: yalla-academy/inc/contact-admin.php:152
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:135
+#: yalla-editor/inc/widgets-academy.php:187
+#: yalla-editor/inc/widgets-yalla.php:1387
 msgid "Label"
 msgstr "الوصف"
 
 #: inc/elementor/class-yalla-theme-widget-stats.php:66
+#: yalla-editor/inc/widgets-yalla.php:1377
 msgid "Your own numbers (empty: from your courses)"
 msgstr "أرقامك الخاصة (فارغ: من كورساتك)"
 
 #: inc/elementor/class-yalla-theme-widget-stats.php:76
+#: yalla-editor/inc/widgets-yalla.php:1395
 msgid "Add the number of instructors"
 msgstr "إضافة عدد المدرّسين"
 
 #: inc/elementor/class-yalla-theme-widget-stats.php:105
+#: yalla-editor/inc/widgets-yalla.php:1418
 msgid "Add your own numbers, or activate Yalla LMS to count your courses."
 msgstr "أضف أرقامك الخاصة، أو فعّل Yalla LMS ليحسب كورساتك."
 
 #: inc/elementor/class-yalla-theme-widget-story.php:47
+#: yalla-editor/inc/widgets-yalla.php:1239
 msgid "Our story"
 msgstr "قصتنا"
 
 #: inc/elementor/class-yalla-theme-widget-story.php:52
+#: yalla-editor/inc/widgets-yalla.php:1244
 msgid "Quote"
 msgstr "الاقتباس"
 
 #: inc/elementor/class-yalla-theme-widget-story.php:53
+#: yalla-editor/inc/widgets-yalla.php:1245
 msgid "Quote by"
 msgstr "صاحب الاقتباس"
 
 #: inc/elementor/class-yalla-theme-widget-story.php:60
+#: yalla-editor/inc/widgets-yalla.php:1255
 msgid "Year"
 msgstr "السنة"
 
 #: inc/elementor/class-yalla-theme-widget-story.php:67
+#: yalla-editor/inc/widgets-yalla.php:1260
 msgid "What happened"
 msgstr "ماذا حدث"
 
 #: inc/elementor/class-yalla-theme-widget-story.php:75
+#: yalla-editor/inc/widgets-yalla.php:1250
 msgid "Timeline (optional)"
 msgstr "الخط الزمني (اختياري)"
 
 #: inc/elementor/class-yalla-theme-widget-story.php:108
+#: yalla-editor/inc/widgets-yalla.php:1289
 msgid "Write the story in the panel."
 msgstr "اكتب القصة في اللوحة."
 
 #: inc/elementor/class-yalla-theme-widget-testimonials.php:48
+#: yalla-editor/inc/widgets-yalla.php:897
 msgid "Number of reviews"
 msgstr "عدد التقييمات"
 
 #: inc/elementor/class-yalla-theme-widget-testimonials.php:49
+#: yalla-editor/inc/widgets-yalla.php:898
 msgid "Minimum stars"
 msgstr "أقل عدد من النجوم"
 
 #: inc/elementor/class-yalla-theme-widget-testimonials.php:71
+#: yalla-editor/inc/widgets-yalla.php:916
 msgid "No approved reviews yet."
 msgstr "لا توجد تقييمات معتمدة بعد."
 
 #: inc/elementor/class-yalla-theme-widget-values.php:47
 #: inc/elementor/class-yalla-theme-widget-values.php:75
+#: yalla-editor/inc/widgets-yalla.php:1315
+#: yalla-editor/inc/widgets-yalla.php:1320
 msgid "Values"
 msgstr "القيم"
 
 #: inc/elementor/class-yalla-theme-widget-values.php:105
+#: yalla-editor/inc/widgets-yalla.php:1355
 msgid "Add values in the panel."
 msgstr "أضف القيم في اللوحة."
 
 #: inc/elementor/class-yalla-theme-widget-why.php:30
+#: yalla-editor/inc/widgets-yalla.php:676
 msgid "Why us (features)"
 msgstr "لماذا نحن (المزايا)"
 
 #: inc/elementor/class-yalla-theme-widget-why.php:55
+#: yalla-editor/inc/widgets-yalla.php:693
 msgid "Photo and two tiles"
 msgstr "صورة وبطاقتان"
 
 #: inc/elementor/class-yalla-theme-widget-why.php:56
+#: yalla-editor/inc/widgets-yalla.php:694
 msgid "Five tiles"
 msgstr "خمس بطاقات"
 
 #: inc/elementor/class-yalla-theme-widget-why.php:63
 #: yalla-academy/inc/contact-admin.php:144
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:100
+#: yalla-editor/inc/widgets-academy.php:272
+#: yalla-editor/inc/widgets-basic.php:449
+#: yalla-editor/inc/widgets-basic.php:534
+#: yalla-editor/inc/widgets-basic.php:540
+#: yalla-editor/inc/widgets-basic.php:544
+#: yalla-editor/inc/widgets-basic.php:582
+#: yalla-editor/inc/widgets-basic.php:619
+#: yalla-editor/inc/widgets-basic.php:693
+#: yalla-editor/inc/widgets-basic.php:800
+#: yalla-editor/inc/widgets-basic.php:811
+#: yalla-editor/inc/widgets-basic.php:983
+#: yalla-editor/inc/widgets-basic.php:1170
+#: yalla-editor/inc/widgets-yalla.php:704
 msgid "Icon"
 msgstr "الأيقونة"
 
 #: inc/elementor/class-yalla-theme-widget-why.php:95
+#: yalla-editor/inc/widgets-yalla.php:699
 msgid "Tiles (two with a photo, five as tiles; the first is the large one)"
 msgstr "البطاقات (اثنتان مع الصورة، وخمس في شكل بطاقات؛ الأولى هي الكبيرة)"
 
 #: inc/elementor/class-yalla-theme-widget-why.php:105
+#: yalla-editor/inc/widgets-basic.php:1383
+#: yalla-editor/inc/widgets-yalla.php:722
 msgid "Photo"
 msgstr "الصورة"
 
 #: inc/elementor/class-yalla-theme-widget-why.php:107
+#: yalla-editor/inc/widgets-yalla.php:724
 msgid "Empty: the image from the Customizer, or a course cover."
 msgstr "فارغ: الصورة من أداة التخصيص، أو غلاف أحد الكورسات."
 
 #: inc/elementor/class-yalla-theme-widget-why.php:112
+#: yalla-editor/inc/widgets-yalla.php:728
 msgid "Note on the photo"
 msgstr "ملاحظة على الصورة"
 
 #: inc/elementor/class-yalla-theme-widget-why.php:113
+#: yalla-editor/inc/widgets-yalla.php:729
 msgid "Note text"
 msgstr "نص الملاحظة"
 
 #: inc/elementor/class-yalla-theme-widget-why.php:119
+#: yalla-editor/inc/widgets-yalla.php:734
 msgid "Sample question in the large tile"
 msgstr "سؤال مثال في البطاقة الكبيرة"
 
 #: inc/elementor/class-yalla-theme-widget.php:51
+#: yalla-editor/inc/widgets-yalla.php:21
 msgid "Wrap words in {braces} for the softer colour."
 msgstr "ضع الكلمات بين قوسين معقوفين {هكذا} لتأخذ اللون الأهدأ."
 
 #: inc/elementor/class-yalla-theme-widget.php:163
+#: yalla-editor/inc/widgets-yalla.php:139
 msgid "Section"
 msgstr "القسم"
 
 #: inc/elementor/class-yalla-theme-widget.php:173
+#: yalla-editor/inc/widgets-yalla.php:117
 msgid "Off: the words in {braces} take the heading colour."
 msgstr "عند الإيقاف: الكلمات بين القوسين {هكذا} تأخذ لون العنوان."
 
 #: inc/elementor/class-yalla-theme-widget.php:181
 #: inc/elementor/class-yalla-theme-widget.php:192
+#: yalla-editor/inc/controls.php:481 yalla-editor/inc/controls.php:516
+#: yalla-editor/inc/controls.php:529 yalla-editor/inc/controls.php:540
+#: yalla-editor/inc/controls.php:570 yalla-editor/inc/registry.php:162
+#: yalla-editor/inc/registry.php:203 yalla-editor/inc/widgets-basic.php:217
+#: yalla-editor/inc/widgets-basic.php:269
+#: yalla-editor/inc/widgets-basic.php:345
+#: yalla-editor/inc/widgets-basic.php:552
+#: yalla-editor/inc/widgets-basic.php:627
+#: yalla-editor/inc/widgets-yalla.php:124
+#: yalla-editor/inc/widgets-yalla.php:134 yalla-editor/assets/editor.js:762
+#: yalla-editor/assets/editor.js:882 yalla-editor/assets/editor.js:893
 msgid "Default"
 msgstr "الافتراضي"
 
 #: inc/elementor/class-yalla-theme-widget.php:184
+#: yalla-editor/inc/widgets-yalla.php:127
 msgid "Brand colour"
 msgstr "لون العلامة"
 
 #: inc/elementor/class-yalla-theme-widget.php:190
+#: yalla-editor/inc/widgets-yalla.php:132
 msgid "Space above"
 msgstr "المسافة العلوية"
 
 #: inc/elementor/class-yalla-theme-widget.php:193
+#: yalla-editor/inc/widgets-basic.php:218
+#: yalla-editor/inc/widgets-basic.php:442
+#: yalla-editor/inc/widgets-yalla.php:135
 msgid "Small"
 msgstr "صغير"
 
 #: inc/elementor/class-yalla-theme-widget.php:194
 #: yalla-academy/inc/blog/article-meta.php:149
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:111
+#: yalla-editor/inc/controls.php:541 yalla-editor/inc/controls.php:571
+#: yalla-editor/inc/controls.php:620 yalla-editor/inc/widgets-academy.php:282
+#: yalla-editor/inc/widgets-basic.php:1530
+#: yalla-editor/inc/widgets-yalla.php:136 yalla-editor/assets/editor.js:912
 msgid "None"
 msgstr "بدون"
 
 #: inc/elementor/class-yalla-theme-widget.php:265
+#: yalla-editor/inc/widgets-yalla.php:202
 msgid "Activate Yalla LMS to show courses here."
 msgstr "فعّل Yalla LMS لعرض الكورسات هنا."
 
@@ -2036,6 +2396,7 @@ msgstr "المهارات تُكتسب {بالممارسة.}"
 
 #: inc/home.php:120
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-cta.php:78
+#: yalla-editor/inc/widgets-academy.php:880
 msgid "Start a course"
 msgstr "ابدأ كورسًا"
 
@@ -2292,7 +2653,7 @@ msgid ""
 "“Coming soon” page."
 msgstr "فعّل قالب Yalla بكود Yallapp. حتى ذلك الحين يرى الزوار صفحة «قريبًا»."
 
-#: inc/license.php:535 inc/templates.php:628
+#: inc/license.php:535 inc/templates.php:628 yalla-editor/inc/screen.php:105
 msgid "Open the theme licence"
 msgstr "افتح ترخيص القالب"
 
@@ -2540,7 +2901,7 @@ msgstr "%d د"
 #: template-parts/course/active-filters.php:29
 #: template-parts/course/filters.php:61 template-parts/home/paths.php:98
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:146
-#: yalla-academy/inc/prices.php:106
+#: yalla-academy/inc/prices.php:106 yalla-editor/inc/widgets-academy.php:360
 msgid "Free"
 msgstr "مجاني"
 
@@ -2731,7 +3092,7 @@ msgstr "الكورسات في هذا المسار"
 msgid "Tick the courses and give each a position (1 = first)."
 msgstr "حدّد الكورسات وأعطِ كل كورس ترتيبًا (1 = الأول)."
 
-#: inc/paths.php:133
+#: inc/paths.php:133 yalla-editor/inc/controls.php:642
 msgid "Position"
 msgstr "الترتيب"
 
@@ -3247,10 +3608,13 @@ msgid "How to change it"
 msgstr "كيف تغيّرها"
 
 #: inc/starter.php:407 yalla-academy/inc/pages/admin.php:154
+#: yalla-editor/inc/widgets-basic.php:549
+#: yalla-editor/inc/widgets-basic.php:624
 msgid "View"
 msgstr "عرض"
 
 #: inc/starter.php:407 yalla-academy/inc/pages/admin.php:156
+#: yalla-editor/assets/editor.js:669
 msgid "Edit"
 msgstr "تعديل"
 
@@ -3460,6 +3824,7 @@ msgstr "مسار التنقّل"
 #: yalla-academy/archive.php:41 yalla-academy/home.php:78
 #: yalla-academy/inc/elementor/class-yalla-ac-widget-base.php:157
 #: yalla-academy/inc/pages/front.php:228
+#: yalla-editor/inc/widgets-academy.php:121
 msgid "Previous"
 msgstr "السابق"
 
@@ -3467,6 +3832,7 @@ msgstr "السابق"
 #: yalla-academy/archive.php:42 yalla-academy/home.php:79
 #: yalla-academy/inc/elementor/class-yalla-ac-widget-base.php:157
 #: yalla-academy/inc/pages/front.php:228
+#: yalla-editor/inc/widgets-academy.php:121
 msgid "Next"
 msgstr "التالي"
 
@@ -3484,7 +3850,7 @@ msgstr "التقييم %s من 5"
 msgid "Your comment is waiting for approval."
 msgstr "تعليقك بانتظار الموافقة."
 
-#: inc/template-tags.php:609
+#: inc/template-tags.php:609 yalla-editor/inc/widgets-basic.php:1656
 msgid "Follow us"
 msgstr "تابعنا"
 
@@ -3821,6 +4187,7 @@ msgid "Device"
 msgstr "الجهاز"
 
 #: inc/templates.php:790 yalla-academy/assets/admin/article-panel.js:242
+#: yalla-editor/assets/editor.js:174
 msgid "Desktop"
 msgstr "الحاسوب"
 
@@ -4192,11 +4559,13 @@ msgstr "الدروس"
 
 #: search.php:69
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-posts.php:65
+#: yalla-editor/inc/widgets-academy.php:931
 msgid "Articles"
 msgstr "المقالات"
 
 #: search.php:70 search.php:156
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-products.php:58
+#: yalla-editor/inc/widgets-academy.php:724
 msgid "Products"
 msgstr "المنتجات"
 
@@ -4511,6 +4880,7 @@ msgstr[5] "%d امتحان"
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:333
 #: yalla-academy/inc/pages/render.php:444
 #: yalla-academy/single-yl_course.php:144
+#: yalla-editor/inc/widgets-academy.php:1193
 #, php-format
 msgid "%d item"
 msgid_plural "%d items"
@@ -4597,6 +4967,8 @@ msgid "Rate this course"
 msgstr "قيّم هذا الكورس"
 
 #: template-parts/course/body.php:273 yalla-academy/single-yl_course.php:237
+#: yalla-editor/inc/widgets-basic.php:1432
+#: yalla-editor/inc/widgets-basic.php:1436
 msgid "Rating"
 msgstr "التقييم"
 
@@ -4684,6 +5056,7 @@ msgstr "متاح حتى %s"
 #: template-parts/course/buy.php:67 template-parts/course/filters.php:57
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-products.php:100
 #: yalla-academy/single-yl_course.php:284
+#: yalla-editor/inc/widgets-academy.php:747
 msgid "Price"
 msgstr "السعر"
 
@@ -5049,6 +5422,7 @@ msgid "Topics"
 msgstr "المواضيع"
 
 #: template-parts/page/faq.php:31 template-parts/page/faq.php:39
+#: yalla-editor/inc/screen.php:163
 msgid "General"
 msgstr "عام"
 
@@ -5097,7 +5471,7 @@ msgstr "لوحة التحكم"
 msgid "Your courses, certificates and orders"
 msgstr "كورساتك وشهاداتك وطلباتك"
 
-#: template-parts/quick-links.php:20
+#: template-parts/quick-links.php:20 yalla-editor/assets/editor.js:1126
 msgid "Open"
 msgstr "فتح"
 
@@ -5190,6 +5564,7 @@ msgstr ""
 
 #: yalla-academy/archive-yl_course.php:42
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-courses.php:51
+#: yalla-editor/inc/widgets-academy.php:653
 msgid "COURSES"
 msgstr "الكورسات"
 
@@ -5289,11 +5664,12 @@ msgstr "سطر قصير (اختياري)"
 msgid "Short line"
 msgstr "سطر قصير"
 
-#: yalla-academy/inc/contact-admin.php:155
+#: yalla-academy/inc/contact-admin.php:155 yalla-editor/assets/editor.js:371
+#: yalla-editor/assets/editor.js:1034
 msgid "Move up"
 msgstr "نقل لأعلى"
 
-#: yalla-academy/inc/contact-admin.php:155
+#: yalla-academy/inc/contact-admin.php:155 yalla-editor/assets/editor.js:372
 msgid "Move down"
 msgstr "نقل لأسفل"
 
@@ -5361,10 +5737,14 @@ msgstr "في كل الصفحات باستثناء لوحة تحكم الطالب
 
 #: yalla-academy/inc/contact-admin.php:231
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:160
+#: yalla-editor/inc/widgets-academy.php:369
 msgid "Button text"
 msgstr "نص الزر"
 
 #: yalla-academy/inc/contact-admin.php:232
+#: yalla-editor/inc/widgets-basic.php:559
+#: yalla-editor/inc/widgets-basic.php:904
+#: yalla-editor/inc/widgets-basic.php:1513
 msgid "Shape"
 msgstr "الشكل"
 
@@ -5376,12 +5756,16 @@ msgstr "أيقونة + نص"
 msgid "Round icon"
 msgstr "أيقونة دائرية"
 
-#: yalla-academy/inc/contact-admin.php:245
+#: yalla-academy/inc/contact-admin.php:245 yalla-editor/inc/controls.php:591
+#: yalla-editor/inc/controls.php:621 yalla-editor/inc/controls.php:627
+#: yalla-editor/inc/widgets-basic.php:820 yalla-editor/assets/editor.js:982
+#: yalla-editor/assets/editor.js:984 yalla-editor/assets/editor.js:1096
 msgid "Colour"
 msgstr "اللون"
 
 #: yalla-academy/inc/contact-admin.php:251
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:69
+#: yalla-editor/inc/widgets-academy.php:248
 msgid "Navy"
 msgstr "كحلي"
 
@@ -5393,12 +5777,13 @@ msgstr "أحمر"
 msgid "Corner"
 msgstr "الزاوية"
 
-#: yalla-academy/inc/contact-admin.php:264
+#: yalla-academy/inc/contact-admin.php:264 yalla-editor/inc/controls.php:650
 msgid "Right"
 msgstr "يمين"
 
 #: yalla-academy/inc/contact-admin.php:265
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-heading.php:76
+#: yalla-editor/inc/controls.php:649 yalla-editor/inc/widgets-academy.php:574
 msgid "Left"
 msgstr "يسار"
 
@@ -5435,6 +5820,8 @@ msgid "First message (pre-filled in the chat)"
 msgstr "الرسالة الأولى (تُكتب مسبقًا في المحادثة)"
 
 #: yalla-academy/inc/contact-admin.php:285
+#: yalla-editor/inc/widgets-basic.php:1586
+#: yalla-editor/inc/widgets-basic.php:1636
 msgid "Links"
 msgstr "الروابط"
 
@@ -5527,6 +5914,8 @@ msgstr "تصفّح الكورسات"
 #: yalla-academy/inc/customizer.php:41
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-cta.php:93
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:113
+#: yalla-editor/inc/widgets-academy.php:463
+#: yalla-editor/inc/widgets-academy.php:890
 msgid "Talk to the team"
 msgstr "تحدّث إلى الفريق"
 
@@ -5551,6 +5940,7 @@ msgstr "حمِّل التطبيق"
 
 #: yalla-academy/inc/customizer.php:57
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-posts.php:51
+#: yalla-editor/inc/widgets-academy.php:919
 msgid "THE JOURNAL"
 msgstr "المدوّنة"
 
@@ -5586,6 +5976,7 @@ msgstr "ابدأ الكورس"
 
 #: yalla-academy/inc/customizer.php:67
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:214
+#: yalla-editor/inc/widgets-academy.php:630
 msgid "Publish to the stores"
 msgstr "انشر على المتاجر"
 
@@ -5619,7 +6010,7 @@ msgstr ""
 "إعدادات تصميم Yalla Academy. تُطبَّق عندما يكون قالب Yalla › الشكل مضبوطًا على "
 "Yalla Academy (أو عند استخدام قالب Yalla Academy)."
 
-#: yalla-academy/inc/customizer.php:173
+#: yalla-academy/inc/customizer.php:173 yalla-editor/inc/store.php:388
 msgid "Brand"
 msgstr "العلامة التجارية"
 
@@ -5747,6 +6138,8 @@ msgstr "نص الزر الأحمر"
 #: yalla-academy/inc/customizer.php:222
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-cta.php:84
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:103
+#: yalla-editor/inc/widgets-academy.php:453
+#: yalla-editor/inc/widgets-academy.php:884
 msgid "Red button link"
 msgstr "رابط الزر الأحمر"
 
@@ -5757,6 +6150,8 @@ msgstr "نص الزر المحدَّد"
 #: yalla-academy/inc/customizer.php:224
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-cta.php:99
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:119
+#: yalla-editor/inc/widgets-academy.php:467
+#: yalla-editor/inc/widgets-academy.php:894
 msgid "Outline button link"
 msgstr "رابط الزر المحدَّد"
 
@@ -5807,12 +6202,16 @@ msgstr "المدوّنة (blog)"
 #: yalla-academy/inc/customizer.php:253
 #: yalla-academy/inc/elementor/class-yalla-ac-widget-base.php:85
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:93
+#: yalla-editor/inc/widgets-academy.php:58
+#: yalla-editor/inc/widgets-academy.php:326
 msgid "Small label"
 msgstr "تسمية صغيرة"
 
 #: yalla-academy/inc/customizer.php:255
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-cta.php:60
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:78
+#: yalla-editor/inc/widgets-academy.php:438
+#: yalla-editor/inc/widgets-academy.php:869
 msgid "Title (blue part)"
 msgstr "العنوان (الجزء الأزرق)"
 
@@ -5921,14 +6320,17 @@ msgid "Show order notes"
 msgstr "إظهار ملاحظات الطلب"
 
 #: yalla-academy/inc/elementor/class-yalla-ac-widget-base.php:102
+#: yalla-editor/inc/widgets-academy.php:69
 msgid "Title (grey part)"
 msgstr "العنوان (الجزء الرمادي)"
 
 #: yalla-academy/inc/elementor/class-yalla-ac-widget-base.php:110
+#: yalla-editor/inc/widgets-academy.php:74
 msgid "Intro text"
 msgstr "نص تمهيدي"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-apps.php:30
+#: yalla-editor/inc/widgets-academy.php:956
 msgid "Yalla Academy App badges"
 msgstr "Yalla Academy: شارات التطبيق"
 
@@ -5936,11 +6338,18 @@ msgstr "Yalla Academy: شارات التطبيق"
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-cta.php:48
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-heading.php:48
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:49
+#: yalla-editor/inc/widgets-academy.php:418
+#: yalla-editor/inc/widgets-academy.php:551
+#: yalla-editor/inc/widgets-academy.php:860
+#: yalla-editor/inc/widgets-basic.php:716
+#: yalla-editor/inc/widgets-basic.php:1071
 #: yalla-academy/assets/admin/article-panel.js:330
+#: yalla-editor/assets/editor.js:616
 msgid "Content"
 msgstr "المحتوى"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-apps.php:51
+#: yalla-editor/inc/widgets-academy.php:1448
 msgid ""
 "Set the store links in Appearance → Customize → Yalla Academy → Mobile app "
 "links."
@@ -5948,70 +6357,91 @@ msgstr ""
 "اضبط روابط المتاجر من المظهر › تخصيص › Yalla Academy › روابط تطبيق الجوّال."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:33
+#: yalla-editor/inc/widgets-academy.php:780
 msgid "Yalla Academy Feature tiles"
 msgstr "Yalla Academy: مربّعات المزايا"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:52
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-heading.php:51
+#: yalla-editor/inc/widgets-academy.php:554
+#: yalla-editor/inc/widgets-academy.php:788
 msgid "WHY THE ACADEMY"
 msgstr "لماذا الأكاديمية"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:53
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-heading.php:52
+#: yalla-editor/inc/widgets-academy.php:555
+#: yalla-editor/inc/widgets-academy.php:789
 msgid "Learn it the way"
 msgstr "تعلّمه بالطريقة"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:54
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-heading.php:53
+#: yalla-editor/inc/widgets-academy.php:556
+#: yalla-editor/inc/widgets-academy.php:790
 msgid "you will use it."
 msgstr "التي ستستخدمه بها."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:59
+#: yalla-editor/inc/widgets-academy.php:795
+#: yalla-editor/inc/widgets-academy.php:799
 msgid "Tiles"
 msgstr "المربّعات"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:77
+#: yalla-editor/inc/widgets-academy.php:254
 msgid "Width (of 12)"
 msgstr "العرض (من 12)"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:93
+#: yalla-editor/inc/widgets-academy.php:267
 msgid "Double height"
 msgstr "ارتفاع مزدوج"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:104
+#: yalla-editor/inc/widgets-academy.php:275
 msgid "Group"
 msgstr "مجموعة"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:105
+#: yalla-editor/inc/widgets-academy.php:276
 msgid "Certificate"
 msgstr "شهادة"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:106
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:154
+#: yalla-editor/inc/widgets-academy.php:277
+#: yalla-editor/inc/widgets-academy.php:483
 msgid "Online"
 msgstr "أونلاين"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:107
+#: yalla-editor/inc/widgets-academy.php:278
 msgid "Book"
 msgstr "كتاب"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:108
+#: yalla-editor/inc/widgets-academy.php:279
 msgid "Time"
 msgstr "وقت"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:109
+#: yalla-editor/inc/widgets-academy.php:280
 msgid "Idea"
 msgstr "فكرة"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:110
+#: yalla-editor/inc/widgets-academy.php:281
 msgid "Check"
 msgstr "علامة صح"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:127
+#: yalla-editor/inc/widgets-academy.php:294
 msgid "Photos beside the text (optional)"
 msgstr "صور بجانب النص (اختياري)"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:128
+#: yalla-editor/inc/widgets-academy.php:295
 msgid ""
 "One or two photos shown next to the title and text (e.g. the two campuses). "
 "Replaces the icon. Best on a wide tile (7, 8 or 12 columns)."
@@ -6020,165 +6450,220 @@ msgstr ""
 "الأيقونة. الأفضل استخدامها في مربّع عريض (7 أو 8 أو 12 عمودًا)."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:139
+#: yalla-editor/inc/widgets-academy.php:302
 msgid "Short, practical lessons"
 msgstr "دروس قصيرة وعملية"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:147
+#: yalla-editor/inc/widgets-academy.php:307
 msgid "Every lesson ends with something done in your own app."
 msgstr "كل درس ينتهي بشيء تنجزه في تطبيقك أنت."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:161
+#: yalla-editor/inc/widgets-academy.php:808
 msgid "Learn by building"
 msgstr "تعلّم وأنت تبني"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:162
+#: yalla-editor/inc/widgets-academy.php:809
 msgid "Every lesson ends with a step done in your own app."
 msgstr "كل درس ينتهي بخطوة تنجزها في تطبيقك أنت."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:168
+#: yalla-editor/inc/widgets-academy.php:816
 msgid "Taught by the team"
 msgstr "يدرّسها الفريق نفسه"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:169
+#: yalla-editor/inc/widgets-academy.php:817
 msgid "The people who build the platform write the lessons."
 msgstr "الأشخاص الذين يبنون المنصة هم من يكتبون الدروس."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:175
+#: yalla-editor/inc/widgets-academy.php:824
 msgid "A certificate per course"
 msgstr "شهادة لكل كورس"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:176
+#: yalla-editor/inc/widgets-academy.php:825
 msgid "Pass the exam after the last lesson to earn it."
 msgstr "انجح في الامتحان بعد الدرس الأخير لتحصل عليها."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:182
+#: yalla-editor/inc/widgets-academy.php:832
 msgid "Study online"
 msgstr "ادرس أونلاين"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:183
+#: yalla-editor/inc/widgets-academy.php:833
 msgid "On the web and on your phone, any time."
 msgstr "على الويب وعلى هاتفك، في أي وقت."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:189
+#: yalla-editor/inc/widgets-academy.php:840
 msgid "Real screens, real steps"
 msgstr "شاشات حقيقية وخطوات حقيقية"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:190
+#: yalla-editor/inc/widgets-academy.php:841
 msgid "Every guide follows the screens you will see."
 msgstr "كل دليل يتبع الشاشات التي ستراها بنفسك."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-courses.php:32
+#: yalla-editor/inc/widgets-academy.php:645
 msgid "Yalla Academy Course slider"
 msgstr "Yalla Academy: شريط تمرير الكورسات"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-courses.php:52
+#: yalla-editor/inc/widgets-academy.php:654
 msgid "Start with a single course."
 msgstr "ابدأ بكورس واحد."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-courses.php:82
+#: yalla-editor/inc/widgets-academy.php:669
 msgid "Or pick course IDs (comma separated, keeps your order)"
 msgstr "أو اختر معرّفات الدورات (مفصولة بفواصل، مع الحفاظ على ترتيبك)"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-courses.php:89
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-posts.php:82
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-products.php:83
+#: yalla-editor/inc/widgets-academy.php:674
+#: yalla-editor/inc/widgets-academy.php:734
+#: yalla-editor/inc/widgets-academy.php:941
 msgid "How many"
 msgstr "العدد"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-courses.php:104
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-products.php:99
+#: yalla-editor/inc/widgets-academy.php:685
+#: yalla-editor/inc/widgets-academy.php:746
 msgid "Menu order"
 msgstr "ترتيب القائمة"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-courses.php:106
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-products.php:101
+#: yalla-editor/inc/widgets-academy.php:687
+#: yalla-editor/inc/widgets-academy.php:748
 msgid "Random"
 msgstr "عشوائي"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-courses.php:117
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-products.php:119
+#: yalla-editor/inc/widgets-academy.php:695
+#: yalla-editor/inc/widgets-academy.php:761
 msgid "Slider"
 msgstr "شريط تمرير"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-courses.php:132
+#: yalla-editor/inc/widgets-academy.php:1216
 msgid "Activate Yalla LMS to show courses."
 msgstr "فعّل Yalla LMS لعرض الكورسات."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-cta.php:32
+#: yalla-editor/inc/widgets-academy.php:855
 msgid "Yalla Academy Call to action"
 msgstr "Yalla Academy: دعوة إلى الإجراء"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-cta.php:54
+#: yalla-editor/inc/widgets-academy.php:865
 msgid "Ready to build"
 msgstr "مستعد لبناء"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-cta.php:62
+#: yalla-editor/inc/widgets-academy.php:870
 msgid "your app?"
 msgstr "تطبيقك؟"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-cta.php:70
+#: yalla-editor/inc/widgets-academy.php:875
 msgid "Start with a free course, or talk to us and we will help you choose."
 msgstr "ابدأ بكورس مجاني، أو تحدّث إلينا وسنساعدك على الاختيار."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-cta.php:76
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:94
+#: yalla-editor/inc/widgets-academy.php:448
+#: yalla-editor/inc/widgets-academy.php:879
 msgid "Red button"
 msgstr "الزر الأحمر"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-cta.php:91
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:111
+#: yalla-editor/inc/widgets-academy.php:462
+#: yalla-editor/inc/widgets-academy.php:889
 msgid "Outline button"
 msgstr "الزر المحدَّد"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-heading.php:32
+#: yalla-editor/inc/widgets-academy.php:546
 msgid "Yalla Academy Heading"
 msgstr "Yalla Academy: العنوان"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-heading.php:59
+#: yalla-editor/inc/registry.php:366 yalla-editor/inc/widgets-academy.php:561
+#: yalla-editor/inc/widgets-basic.php:208
 msgid "HTML tag"
 msgstr "وسم HTML"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-heading.php:72
+#: yalla-editor/inc/widgets-academy.php:571
+#: yalla-editor/inc/widgets-basic.php:42 yalla-editor/inc/widgets-basic.php:778
+#: yalla-editor/inc/widgets-basic.php:1021
+#: yalla-editor/inc/widgets-basic.php:1623
 msgid "Alignment"
 msgstr "المحاذاة"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-heading.php:77
+#: yalla-editor/inc/controls.php:646 yalla-editor/inc/registry.php:191
+#: yalla-editor/inc/registry.php:420 yalla-editor/inc/registry.php:435
+#: yalla-editor/inc/widgets-academy.php:575
+#: yalla-editor/inc/widgets-basic.php:34 yalla-editor/inc/widgets-basic.php:783
+#: yalla-editor/inc/widgets-basic.php:1026
+#: yalla-editor/inc/widgets-basic.php:1628
 msgid "Centre"
 msgstr "الوسط"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-heading.php:84
+#: yalla-editor/inc/widgets-academy.php:580
 msgid "Link text (right side)"
 msgstr "نص الرابط (الجهة اليمنى)"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:33
+#: yalla-editor/inc/widgets-academy.php:413
 msgid "Yalla Academy Hero"
 msgstr "Yalla Academy: الواجهة"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:53
+#: yalla-editor/inc/widgets-academy.php:422
 msgid "Badge tag"
 msgstr "وسم الشارة"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:55
+#: yalla-editor/inc/widgets-academy.php:423
 msgid "NEW"
 msgstr "جديد"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:61
+#: yalla-editor/inc/widgets-academy.php:427
 msgid "Badge text"
 msgstr "نص الشارة"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:63
+#: yalla-editor/inc/widgets-academy.php:428
 msgid "Free courses, new every month"
 msgstr "كورسات مجانية، جديدة كل شهر"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:72
+#: yalla-editor/inc/widgets-academy.php:434
 msgid "Build your app and publish it with"
 msgstr "ابنِ تطبيقك وانشره"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:80
+#: yalla-editor/inc/widgets-academy.php:439
 msgid "confidence."
 msgstr "بثقة."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:88
+#: yalla-editor/inc/widgets-academy.php:444
 msgid ""
 "Free online courses and step-by-step guides: build your app, make it yours "
 "and publish it to the stores."
@@ -6187,55 +6672,69 @@ msgstr ""
 "على المتاجر."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:96
+#: yalla-editor/inc/widgets-academy.php:449
 msgid "Explore the courses"
 msgstr "استكشف الكورسات"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:127
+#: yalla-editor/inc/widgets-academy.php:182
 msgid "Value"
 msgstr "القيمة"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:129
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:150
+#: yalla-editor/inc/widgets-academy.php:183
+#: yalla-editor/inc/widgets-academy.php:478
 msgid "2 tracks"
 msgstr "مساران"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:137
+#: yalla-editor/inc/widgets-academy.php:188
 msgid "Studio and Publishing"
 msgstr "Studio والنشر"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:143
+#: yalla-editor/inc/widgets-academy.php:472
 msgid "Facts row"
 msgstr "صف الحقائق"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:151
+#: yalla-editor/inc/widgets-academy.php:479
 msgid "Studio & Publishing"
 msgstr "Studio والنشر"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:155
+#: yalla-editor/inc/widgets-academy.php:484
 msgid "Recorded lessons"
 msgstr "دروس مسجّلة"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:158
+#: yalla-editor/inc/widgets-academy.php:488
 msgid "Hands-on"
 msgstr "تطبيق عملي"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:159
+#: yalla-editor/inc/widgets-academy.php:489
 msgid "Build your own app as you go"
 msgstr "ابنِ تطبيقك وأنت تتعلّم"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:166
+#: yalla-editor/inc/widgets-academy.php:496 yalla-editor/assets/editor.js:1011
 msgid "Visual"
 msgstr "العنصر المرئي"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:170
+#: yalla-editor/inc/widgets-academy.php:500
 msgid "Image (leave empty for the phone illustration)"
 msgstr "الصورة (اتركها فارغة لإظهار رسم الهاتف)"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:177
+#: yalla-editor/inc/widgets-academy.php:505
 msgid "Second image (optional)"
 msgstr "صورة ثانية (اختياري)"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:178
+#: yalla-editor/inc/widgets-academy.php:506
 msgid ""
 "Shown as a smaller photo over the lower corner of the main image (photo "
 "collage). Leave empty for a single image."
@@ -6244,159 +6743,202 @@ msgstr ""
 "فارغة لعرض صورة واحدة."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:190
+#: yalla-editor/inc/widgets-academy.php:202
 msgid "Badge"
 msgstr "الشارة"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:194
+#: yalla-editor/inc/widgets-academy.php:205
 msgid "Icon: written exam (document)"
 msgstr "الأيقونة: امتحان تحريري (مستند)"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:195
+#: yalla-editor/inc/widgets-academy.php:206
 msgid "Icon: app (phone)"
 msgstr "الأيقونة: تطبيق (هاتف)"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:196
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:203
+#: yalla-editor/inc/widgets-academy.php:207
+#: yalla-editor/inc/widgets-academy.php:212
 msgid "Short text"
 msgstr "نص قصير"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:204
+#: yalla-editor/inc/widgets-academy.php:213
 msgid "“P1” / “P2” or empty show the matching icon."
 msgstr "«P1» أو «P2» أو تركه فارغًا يُظهر الأيقونة المناسبة."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:215
+#: yalla-editor/inc/widgets-academy.php:220
 msgid "Studio · Build"
 msgstr "Studio · البناء"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:221
+#: yalla-editor/inc/widgets-academy.php:224
 msgid "Subtitle"
 msgstr "العنوان الفرعي"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:223
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:245
+#: yalla-editor/inc/widgets-academy.php:225
+#: yalla-editor/inc/widgets-academy.php:520
 msgid "Short lessons with screenshots"
 msgstr "دروس قصيرة مع لقطات شاشة"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:236
+#: yalla-editor/inc/widgets-academy.php:511
 msgid "Floating cards (max 2)"
 msgstr "البطاقات العائمة (2 كحدّ أقصى)"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:244
+#: yalla-editor/inc/widgets-academy.php:519
 msgid "Studio · Build your app"
 msgstr "Studio · ابنِ تطبيقك"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:250
+#: yalla-editor/inc/widgets-academy.php:526
 msgid "Publishing · Go live"
 msgstr "النشر · أطلق تطبيقك"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:251
+#: yalla-editor/inc/widgets-academy.php:527
 msgid "Store accounts, builds and updates"
 msgstr "حسابات المتاجر والنسخ والتحديثات"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:259
+#: yalla-editor/inc/widgets-academy.php:533
 msgid "Small labels on the image (comma separated)"
 msgstr "تسميات صغيرة على الصورة (مفصولة بفواصل)"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:261
+#: yalla-editor/inc/widgets-academy.php:534
 msgid "Design, Content, Publish"
 msgstr "التصميم، المحتوى، النشر"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-posts.php:32
+#: yalla-editor/inc/widgets-academy.php:911
 msgid "Yalla Academy Latest articles"
 msgstr "Yalla Academy: أحدث المقالات"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-posts.php:52
+#: yalla-editor/inc/widgets-academy.php:920
 msgid "Notes from the studio."
 msgstr "ملاحظات من الاستوديو."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-posts.php:58
+#: yalla-editor/inc/widgets-academy.php:925
 msgid "Link text"
 msgstr "نص الرابط"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-products.php:32
+#: yalla-editor/inc/widgets-academy.php:709
 msgid "Yalla Academy Product slider"
 msgstr "Yalla Academy: شريط تمرير المنتجات"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-products.php:51
-#: yalla-academy/woocommerce.php:54
+#: yalla-academy/woocommerce.php:54 yalla-editor/inc/widgets-academy.php:717
 msgid "ACADEMY STORE"
 msgstr "متجر الأكاديمية"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-products.php:52
+#: yalla-editor/inc/widgets-academy.php:718
 msgid "Courses &"
 msgstr "دورات"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-products.php:53
+#: yalla-editor/inc/widgets-academy.php:719
 msgid "bundles."
 msgstr "وباقات."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-products.php:108
+#: yalla-editor/inc/widgets-academy.php:753
 msgid "Featured products only"
 msgstr "المنتجات المميَّزة فقط"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-products.php:127
+#: yalla-editor/inc/widgets-academy.php:767
 msgid "Store link text"
 msgstr "نص رابط المتجر"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-products.php:129
+#: yalla-editor/inc/widgets-academy.php:768
 msgid "Visit the store"
 msgstr "زُر المتجر"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:33
+#: yalla-editor/inc/widgets-academy.php:598
 msgid "Yalla Academy Program parts"
 msgstr "Yalla Academy: أجزاء البرنامج"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:51
+#: yalla-editor/inc/widgets-academy.php:385
 msgid "— None —"
 msgstr "— لا شيء —"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:73
+#: yalla-editor/inc/widgets-academy.php:606
 msgid "THE PROGRAM"
 msgstr "البرنامج"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:74
+#: yalla-editor/inc/widgets-academy.php:607
 msgid "One academy."
 msgstr "أكاديمية واحدة."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:75
+#: yalla-editor/inc/widgets-academy.php:608
 msgid "Two tracks."
 msgstr "مساران."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:80
+#: yalla-editor/inc/widgets-academy.php:613
+#: yalla-editor/inc/widgets-academy.php:617
 msgid "Parts"
 msgstr "الأجزاء"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:85
+#: yalla-editor/inc/widgets-academy.php:321
 msgid "Tab label"
 msgstr "تسمية التبويب"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:87
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:208
+#: yalla-editor/inc/widgets-academy.php:322
+#: yalla-editor/inc/widgets-academy.php:623
 msgid "Studio"
 msgstr "Studio"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:95
+#: yalla-editor/inc/widgets-academy.php:327
 msgid "TRACK 1 · STUDIO"
 msgstr "المسار 1 · Studio"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:101
+#: yalla-editor/inc/widgets-academy.php:331
 msgid "Status pill"
 msgstr "شارة الحالة"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:103
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:213
+#: yalla-editor/inc/widgets-academy.php:332
+#: yalla-editor/inc/widgets-academy.php:629
 msgid "Open now"
 msgstr "مفتوح الآن"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:111
+#: yalla-editor/inc/widgets-academy.php:337
 msgid "Build your app"
 msgstr "ابنِ تطبيقك"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:117
+#: yalla-editor/inc/widgets-academy.php:341
+#: yalla-editor/inc/widgets-basic.php:658
 msgid "Description"
 msgstr "الوصف"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:119
+#: yalla-editor/inc/widgets-academy.php:342
 msgid ""
 "From a demo to a finished app: the Studio editor, pages, elements, your "
 "brand and your content."
@@ -6405,10 +6947,12 @@ msgstr ""
 "التجارية، ومحتواك."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:125
+#: yalla-editor/inc/widgets-academy.php:346
 msgid "Facts (one per line: Label | Value)"
 msgstr "الحقائق (واحدة في كل سطر: التسمية | القيمة)"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:128
+#: yalla-editor/inc/widgets-academy.php:348
 msgid ""
 "Format | Online, at your pace\n"
 "Lessons | Short, with screenshots\n"
@@ -6421,10 +6965,12 @@ msgstr ""
 "تحصل على | شهادة"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:134
+#: yalla-editor/inc/widgets-academy.php:352
 msgid "Price (numbers only, in the store currency)"
 msgstr "السعر (أرقام فقط، بعملة المتجر)"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:138
+#: yalla-editor/inc/widgets-academy.php:355
 msgid ""
 "Shown with the second currency line under it (Customizer › Yalla Academy › "
 "Prices). Empty: the text below."
@@ -6433,69 +6979,80 @@ msgstr ""
 "فارغ: النص أدناه."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:144
+#: yalla-editor/inc/widgets-academy.php:359
 msgid "Price text when there is no amount (for example \"Free\")"
 msgstr "نص السعر عند عدم وجود مبلغ (مثل «مجاني»)"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:152
+#: yalla-editor/inc/widgets-academy.php:364
 msgid "Price label"
 msgstr "تسمية السعر"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:162
+#: yalla-editor/inc/widgets-academy.php:370
 msgid "Explore the track"
 msgstr "استكشف المسار"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:175
+#: yalla-editor/inc/widgets-academy.php:379
 msgid "Show course list"
 msgstr "إظهار قائمة الدورات"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:184
+#: yalla-editor/inc/widgets-academy.php:384
 msgid "Courses from a category"
 msgstr "كورسات من تصنيف"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:194
+#: yalla-editor/inc/widgets-academy.php:391
 msgid "Or type the list (one per line: Title | small text | link)"
 msgstr "أو اكتب القائمة (واحد في كل سطر: العنوان | نص صغير | الرابط)"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:211
+#: yalla-editor/inc/widgets-academy.php:627
 msgid "Publishing"
 msgstr "النشر"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:212
+#: yalla-editor/inc/widgets-academy.php:628
 msgid "TRACK 2 · PUBLISHING"
 msgstr "المسار 2 · النشر"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:215
+#: yalla-editor/inc/widgets-academy.php:631
 msgid "Developer accounts, store listings, builds and updates, step by step."
 msgstr "حسابات المطوّرين، وصفحات المتاجر، والنسخ، والتحديثات، خطوة بخطوة."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:282
+#: yalla-editor/inc/widgets-academy.php:1143
 msgid "Program parts"
 msgstr "أجزاء البرنامج"
 
 #. translators: %s: track name
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:333
 #: yalla-academy/inc/pages/render.php:444
+#: yalla-editor/inc/widgets-academy.php:1193
 #, php-format
 msgid "In %s"
 msgstr "في مسار %s"
 
-#: yalla-academy/inc/header-mode.php:130
+#: yalla-academy/inc/header-mode.php:143
 msgid "Yalla Academy header"
 msgstr "رأس Yalla Academy"
 
-#: yalla-academy/inc/header-mode.php:141
+#: yalla-academy/inc/header-mode.php:154
 msgid "Automatic"
 msgstr "تلقائي"
 
-#: yalla-academy/inc/header-mode.php:142
+#: yalla-academy/inc/header-mode.php:155
 msgid "Over the first section (use with Yalla Academy Hero)"
 msgstr "فوق القسم الأول (استخدمه مع عنصر Yalla Academy: الواجهة)"
 
-#: yalla-academy/inc/header-mode.php:143
+#: yalla-academy/inc/header-mode.php:156
 msgid "Separate dark bar"
 msgstr "شريط داكن منفصل"
 
-#: yalla-academy/inc/header-mode.php:145
+#: yalla-academy/inc/header-mode.php:158
 msgid ""
 "Automatic floats the header over the page when the page starts with the "
 "Yalla Academy Hero widget."
@@ -6509,7 +7066,7 @@ msgstr ""
 msgid "Search: %s"
 msgstr "بحث: %s"
 
-#: yalla-academy/inc/helpers.php:269
+#: yalla-academy/inc/helpers.php:276
 msgid "Line illustration of a phone showing an app"
 msgstr "رسم خطي لهاتف يعرض تطبيقًا"
 
@@ -7079,6 +7636,1198 @@ msgstr "اقرأ المقال"
 msgid "Share on %s"
 msgstr "شارك على %s"
 
+#. Template Name of the theme
+#: yalla-editor/inc/front.php:181
+msgid "Yalla Editor canvas (no header or footer)"
+msgstr "لوحة Yalla Editor (بدون رأس أو تذييل)"
+
+#: yalla-editor/inc/controls.php:74
+msgid "Theme font"
+msgstr "خط القالب"
+
+#: yalla-editor/inc/controls.php:75
+msgid "System sans-serif"
+msgstr "خط النظام (Sans-serif)"
+
+#: yalla-editor/inc/controls.php:76
+msgid "Serif"
+msgstr "مذيَّل (Serif)"
+
+#: yalla-editor/inc/controls.php:77
+msgid "Monospace"
+msgstr "ثابت العرض (Monospace)"
+
+#: yalla-editor/inc/controls.php:455
+msgid "Typography"
+msgstr "الخطوط"
+
+#: yalla-editor/inc/controls.php:463
+msgid "Font"
+msgstr "الخط"
+
+#: yalla-editor/inc/controls.php:469 yalla-editor/inc/controls.php:661
+#: yalla-editor/inc/widgets-basic.php:214
+#: yalla-editor/inc/widgets-basic.php:438
+#: yalla-editor/inc/widgets-basic.php:588
+#: yalla-editor/inc/widgets-basic.php:698
+#: yalla-editor/inc/widgets-basic.php:1464
+msgid "Size"
+msgstr "الحجم"
+
+#: yalla-editor/inc/controls.php:478 yalla-editor/inc/widgets-basic.php:821
+msgid "Weight"
+msgstr "السُّمك"
+
+#: yalla-editor/inc/controls.php:493
+msgid "Line height"
+msgstr "ارتفاع السطر"
+
+#: yalla-editor/inc/controls.php:503
+msgid "Letter spacing"
+msgstr "تباعد الأحرف"
+
+#: yalla-editor/inc/controls.php:513
+msgid "Letter case"
+msgstr "حالة الأحرف"
+
+#: yalla-editor/inc/controls.php:517
+msgid "Uppercase"
+msgstr "أحرف كبيرة"
+
+#: yalla-editor/inc/controls.php:518
+msgid "Lowercase"
+msgstr "أحرف صغيرة"
+
+#: yalla-editor/inc/controls.php:519
+msgid "Capitalize"
+msgstr "أول حرف كبير"
+
+#: yalla-editor/inc/controls.php:520 yalla-editor/inc/controls.php:530
+msgid "Normal"
+msgstr "عادي"
+
+#: yalla-editor/inc/controls.php:531 yalla-editor/assets/editor.js:1000
+msgid "Italic"
+msgstr "مائل"
+
+#: yalla-editor/inc/controls.php:537
+msgid "Decoration"
+msgstr "زخرفة النص"
+
+#: yalla-editor/inc/controls.php:542 yalla-editor/assets/editor.js:1001
+msgid "Underline"
+msgstr "تسطير"
+
+#: yalla-editor/inc/controls.php:543
+msgid "Line through"
+msgstr "يتوسطه خط"
+
+#: yalla-editor/inc/controls.php:562 yalla-editor/inc/registry.php:231
+#: yalla-editor/inc/registry.php:235 yalla-editor/inc/registry.php:476
+#: yalla-editor/inc/registry.php:480 yalla-editor/inc/widgets-basic.php:372
+#: yalla-editor/inc/widgets-basic.php:482
+msgid "Border"
+msgstr "الحدود"
+
+#: yalla-editor/inc/controls.php:567
+msgid "Border type"
+msgstr "نوع الحدود"
+
+#: yalla-editor/inc/controls.php:572 yalla-editor/inc/widgets-basic.php:768
+msgid "Solid"
+msgstr "متصل"
+
+#: yalla-editor/inc/controls.php:573 yalla-editor/inc/widgets-basic.php:769
+msgid "Dashed"
+msgstr "متقطع"
+
+#: yalla-editor/inc/controls.php:574 yalla-editor/inc/widgets-basic.php:770
+msgid "Dotted"
+msgstr "منقّط"
+
+#: yalla-editor/inc/controls.php:575 yalla-editor/inc/widgets-basic.php:771
+msgid "Double"
+msgstr "مزدوج"
+
+#: yalla-editor/inc/controls.php:581 yalla-editor/inc/registry.php:158
+#: yalla-editor/inc/registry.php:348 yalla-editor/inc/widgets-basic.php:337
+#: yalla-editor/inc/widgets-basic.php:702
+#: yalla-editor/inc/widgets-basic.php:775
+msgid "Width"
+msgstr "العرض"
+
+#: yalla-editor/inc/controls.php:617
+msgid "Background type"
+msgstr "نوع الخلفية"
+
+#: yalla-editor/inc/controls.php:622 yalla-editor/inc/controls.php:634
+#: yalla-editor/inc/widgets-basic.php:693
+msgid "Picture"
+msgstr "الصورة"
+
+#: yalla-editor/inc/controls.php:647 yalla-editor/inc/widgets-basic.php:673
+#: yalla-editor/assets/editor.js:826
+msgid "Top"
+msgstr "الأعلى"
+
+#: yalla-editor/inc/controls.php:648 yalla-editor/assets/editor.js:826
+msgid "Bottom"
+msgstr "الأسفل"
+
+#: yalla-editor/inc/controls.php:651
+msgid "Top left"
+msgstr "أعلى اليسار"
+
+#: yalla-editor/inc/controls.php:652
+msgid "Top right"
+msgstr "أعلى اليمين"
+
+#: yalla-editor/inc/controls.php:653
+msgid "Bottom left"
+msgstr "أسفل اليسار"
+
+#: yalla-editor/inc/controls.php:654
+msgid "Bottom right"
+msgstr "أسفل اليمين"
+
+#: yalla-editor/inc/controls.php:665 yalla-editor/inc/widgets-basic.php:346
+msgid "Cover"
+msgstr "تغطية"
+
+#: yalla-editor/inc/controls.php:666 yalla-editor/inc/widgets-basic.php:347
+msgid "Contain"
+msgstr "احتواء"
+
+#: yalla-editor/inc/controls.php:667
+msgid "Original size"
+msgstr "الحجم الأصلي"
+
+#: yalla-editor/inc/controls.php:674 yalla-editor/inc/controls.php:678
+msgid "Repeat"
+msgstr "التكرار"
+
+#: yalla-editor/inc/controls.php:677
+msgid "No repeat"
+msgstr "بدون تكرار"
+
+#: yalla-editor/inc/controls.php:679
+msgid "Repeat across"
+msgstr "تكرار أفقي"
+
+#: yalla-editor/inc/controls.php:680
+msgid "Repeat down"
+msgstr "تكرار عمودي"
+
+#: yalla-editor/inc/controls.php:687
+msgid "Scrolling"
+msgstr "التمرير"
+
+#: yalla-editor/inc/controls.php:690
+msgid "With the page"
+msgstr "مع الصفحة"
+
+#: yalla-editor/inc/controls.php:691
+msgid "Fixed"
+msgstr "ثابت"
+
+#: yalla-editor/inc/controls.php:698
+msgid "Overlay colour"
+msgstr "لون الطبقة العلوية"
+
+#: yalla-editor/inc/registry.php:128
+msgid "Margin"
+msgstr "الهامش الخارجي"
+
+#: yalla-editor/inc/registry.php:137 yalla-editor/inc/widgets-basic.php:497
+msgid "Padding"
+msgstr "الحشو الداخلي"
+
+#: yalla-editor/inc/registry.php:163
+msgid "Full width (100%)"
+msgstr "عرض كامل (100%)"
+
+#: yalla-editor/inc/registry.php:164
+msgid "Inline (as wide as its content)"
+msgstr "ضمن السطر (بعرض محتواه)"
+
+#: yalla-editor/inc/registry.php:165
+msgid "Custom"
+msgstr "مخصص"
+
+#: yalla-editor/inc/registry.php:176
+msgid "Custom width"
+msgstr "عرض مخصص"
+
+#: yalla-editor/inc/registry.php:186
+msgid "Align self"
+msgstr "محاذاة العنصر نفسه"
+
+#: yalla-editor/inc/registry.php:190 yalla-editor/inc/registry.php:419
+#: yalla-editor/inc/registry.php:434 yalla-editor/inc/widgets-basic.php:33
+#: yalla-editor/inc/widgets-basic.php:672
+#: yalla-editor/inc/widgets-basic.php:782
+#: yalla-editor/inc/widgets-basic.php:1025
+#: yalla-editor/inc/widgets-basic.php:1627 yalla-editor/assets/editor.js:826
+msgid "Start"
+msgstr "البداية"
+
+#: yalla-editor/inc/registry.php:192 yalla-editor/inc/registry.php:421
+#: yalla-editor/inc/registry.php:436 yalla-editor/inc/widgets-basic.php:35
+#: yalla-editor/inc/widgets-basic.php:674
+#: yalla-editor/inc/widgets-basic.php:784
+#: yalla-editor/inc/widgets-basic.php:1027
+#: yalla-editor/inc/widgets-basic.php:1629 yalla-editor/assets/editor.js:826
+msgid "End"
+msgstr "النهاية"
+
+#: yalla-editor/inc/registry.php:193 yalla-editor/inc/registry.php:437
+msgid "Stretch"
+msgstr "تمديد"
+
+#: yalla-editor/inc/registry.php:204
+msgid "First"
+msgstr "الأول"
+
+#: yalla-editor/inc/registry.php:205
+msgid "Last"
+msgstr "الأخير"
+
+#: yalla-editor/inc/registry.php:211
+msgid "Z-index (stacking)"
+msgstr "Z-index (ترتيب التراكب)"
+
+#: yalla-editor/inc/registry.php:239 yalla-editor/inc/registry.php:484
+#: yalla-editor/inc/widgets-basic.php:362
+#: yalla-editor/inc/widgets-basic.php:487
+#: yalla-editor/inc/widgets-basic.php:706
+#: yalla-editor/inc/widgets-basic.php:946
+#: yalla-editor/inc/widgets-basic.php:1542
+msgid "Corner radius"
+msgstr "استدارة الزوايا"
+
+#: yalla-editor/inc/registry.php:248 yalla-editor/inc/registry.php:493
+#: yalla-editor/inc/widgets-basic.php:377
+#: yalla-editor/inc/widgets-basic.php:507
+msgid "Shadow"
+msgstr "الظل"
+
+#: yalla-editor/inc/registry.php:257
+msgid "Visibility"
+msgstr "الظهور"
+
+#: yalla-editor/inc/registry.php:261
+msgid "Hide on desktop"
+msgstr "إخفاء على الحاسوب"
+
+#: yalla-editor/inc/registry.php:266
+msgid "Hide on tablet"
+msgstr "إخفاء على الجهاز اللوحي"
+
+#: yalla-editor/inc/registry.php:271
+msgid "Hide on mobile"
+msgstr "إخفاء على الجوال"
+
+#: yalla-editor/inc/registry.php:278
+msgid "Attributes"
+msgstr "السمات"
+
+#: yalla-editor/inc/registry.php:282
+msgid "CSS ID (for links to this part: #id)"
+msgstr "معرّف CSS (للروابط إلى هذا الجزء: #id)"
+
+#: yalla-editor/inc/registry.php:288
+msgid "CSS classes"
+msgstr "فئات CSS"
+
+#: yalla-editor/inc/registry.php:294
+msgid "Name in the navigator"
+msgstr "الاسم في المستكشف"
+
+#: yalla-editor/inc/registry.php:316 yalla-editor/inc/registry.php:513
+msgid "Container"
+msgstr "حاوية"
+
+#: yalla-editor/inc/registry.php:323
+msgid "Flexbox"
+msgstr "Flexbox"
+
+#: yalla-editor/inc/registry.php:329
+msgid "Content width"
+msgstr "عرض المحتوى"
+
+#: yalla-editor/inc/registry.php:332
+msgid "Boxed"
+msgstr "بعرض محدود"
+
+#: yalla-editor/inc/registry.php:333
+msgid "Full width"
+msgstr "عرض كامل"
+
+#: yalla-editor/inc/registry.php:338
+msgid "Content width (boxed)"
+msgstr "عرض المحتوى (المحدود)"
+
+#: yalla-editor/inc/registry.php:357
+msgid "Minimum height"
+msgstr "الحد الأدنى للارتفاع"
+
+#: yalla-editor/inc/registry.php:380
+msgid "Link (the whole container)"
+msgstr "الرابط (الحاوية بالكامل)"
+
+#: yalla-editor/inc/registry.php:387 yalla-editor/inc/widgets-basic.php:973
+#: yalla-editor/inc/widgets-basic.php:1061
+msgid "Items"
+msgstr "العناصر"
+
+#: yalla-editor/inc/registry.php:391
+msgid "Direction"
+msgstr "الاتجاه"
+
+#: yalla-editor/inc/registry.php:396
+msgid "Row"
+msgstr "صف"
+
+#: yalla-editor/inc/registry.php:397
+msgid "Column"
+msgstr "عمود"
+
+#: yalla-editor/inc/registry.php:398
+msgid "Row, reversed"
+msgstr "صف معكوس"
+
+#: yalla-editor/inc/registry.php:399
+msgid "Column, reversed"
+msgstr "عمود معكوس"
+
+#: yalla-editor/inc/registry.php:405 yalla-editor/inc/widgets-basic.php:265
+#: yalla-editor/inc/widgets-basic.php:1498
+msgid "Columns"
+msgstr "الأعمدة"
+
+#: yalla-editor/inc/registry.php:415
+msgid "Justify content"
+msgstr "توزيع المحتوى"
+
+#: yalla-editor/inc/registry.php:422 yalla-editor/inc/widgets-basic.php:1036
+#: yalla-editor/inc/widgets-basic.php:1539
+#: yalla-editor/inc/widgets-basic.php:1641
+msgid "Space between"
+msgstr "مسافة بينية"
+
+#: yalla-editor/inc/registry.php:423
+msgid "Space around"
+msgstr "مسافة حول العناصر"
+
+#: yalla-editor/inc/registry.php:424
+msgid "Space evenly"
+msgstr "مسافات متساوية"
+
+#: yalla-editor/inc/registry.php:430
+msgid "Align items"
+msgstr "محاذاة العناصر"
+
+#: yalla-editor/inc/registry.php:443
+msgid "Gap between items"
+msgstr "المسافة بين العناصر"
+
+#: yalla-editor/inc/registry.php:452 yalla-editor/inc/registry.php:458
+msgid "Wrap"
+msgstr "الالتفاف"
+
+#: yalla-editor/inc/registry.php:457
+msgid "No wrap"
+msgstr "بدون التفاف"
+
+#: yalla-editor/inc/registry.php:505 yalla-editor/inc/widgets-basic.php:230
+#: yalla-editor/inc/widgets-basic.php:282
+#: yalla-editor/inc/widgets-basic.php:386
+#: yalla-editor/inc/widgets-basic.php:475
+#: yalla-editor/inc/widgets-basic.php:1039
+#: yalla-editor/inc/widgets-basic.php:1402
+#: yalla-editor/inc/widgets-basic.php:1638
+#: yalla-editor/inc/widgets-basic.php:1708
+msgid "Text colour"
+msgstr "لون النص"
+
+#: yalla-editor/inc/registry.php:591
+msgid ""
+"Scripts and some HTML are removed when you save: your account can’t add "
+"unfiltered HTML."
+msgstr ""
+"تُزال السكربتات وبعض أكواد HTML عند الحفظ: لا يمكن لحسابك إضافة HTML غير "
+"مفلتر."
+
+#: yalla-editor/inc/rest.php:67
+msgid "That version was not found."
+msgstr "لم يُعثر على هذه النسخة."
+
+#: yalla-editor/inc/screen.php:57
+msgid "This can’t be edited with Yalla Editor."
+msgstr "لا يمكن تعديل هذا باستخدام Yalla Editor."
+
+#: yalla-editor/inc/screen.php:60
+msgid "You can’t edit this page."
+msgstr "لا يمكنك تعديل هذه الصفحة."
+
+#: yalla-editor/inc/screen.php:63
+msgid "Yalla Editor is turned off in Customizer › Yalla theme › Page builders."
+msgstr "Yalla Editor متوقف في أداة التخصيص › قالب Yalla › أدوات بناء الصفحات."
+
+#: yalla-editor/inc/screen.php:77
+msgid ""
+"Yalla Editor comes with the Yalla theme licence. Activate or renew it to "
+"edit pages; the pages you built stay on the site as they are."
+msgstr ""
+"يأتي Yalla Editor مع ترخيص قالب Yalla. فعّله أو جدّده لتعديل الصفحات؛ وتبقى "
+"الصفحات التي أنشأتها على الموقع كما هي."
+
+#. translators: %s: page title.
+#: yalla-editor/inc/screen.php:127
+#, php-format
+msgid "Yalla Editor: %s"
+msgstr "Yalla Editor: %s"
+
+#: yalla-editor/inc/screen.php:136
+msgid "Opening Yalla Editor…"
+msgstr "جارٍ فتح Yalla Editor…"
+
+#: yalla-editor/inc/screen.php:162
+msgid "Basic"
+msgstr "أساسية"
+
+#: yalla-editor/inc/screen.php:164
+msgid "Yalla sections"
+msgstr "أقسام Yalla"
+
+#: yalla-editor/inc/screen.php:223 yalla-editor/inc/screen.php:263
+#: yalla-editor/assets/gutenberg.js:44
+msgid "Edit with Yalla Editor"
+msgstr "التعديل باستخدام Yalla Editor"
+
+#: yalla-editor/inc/screen.php:225
+msgid "Yalla Editor (licence needed)"
+msgstr "Yalla Editor (يتطلب ترخيصًا)"
+
+#: yalla-editor/inc/store.php:224
+msgid "That page was not found."
+msgstr "لم يُعثر على هذه الصفحة."
+
+#: yalla-editor/inc/store.php:393
+msgid "Brand text"
+msgstr "نص العلامة"
+
+#: yalla-editor/inc/store.php:403
+msgid "Muted text"
+msgstr "نص باهت"
+
+#: yalla-editor/inc/store.php:413
+msgid "Soft background"
+msgstr "خلفية هادئة"
+
+#: yalla-editor/inc/store.php:418
+msgid "Surface"
+msgstr "السطح"
+
+#: yalla-editor/inc/store.php:423
+msgid "Lines"
+msgstr "الخطوط الفاصلة"
+
+#: yalla-editor/inc/widgets-basic.php:38
+msgid "Justified"
+msgstr "مضبوط"
+
+#: yalla-editor/inc/widgets-basic.php:169
+msgid "Thumbnail"
+msgstr "مصغّرة"
+
+#: yalla-editor/inc/widgets-basic.php:171
+msgid "Medium large"
+msgstr "متوسط كبير"
+
+#: yalla-editor/inc/widgets-basic.php:173
+msgid "Full size"
+msgstr "الحجم الكامل"
+
+#: yalla-editor/inc/widgets-basic.php:198
+msgid "Add your heading here"
+msgstr "أضف عنوانك هنا"
+
+#: yalla-editor/inc/widgets-basic.php:221
+msgid "Extra large"
+msgstr "كبير جدًا"
+
+#: yalla-editor/inc/widgets-basic.php:250
+msgid "Text editor"
+msgstr "محرر النصوص"
+
+#: yalla-editor/inc/widgets-basic.php:261
+msgid "Write your text here. Select it to make words bold, add links or lists."
+msgstr "اكتب نصك هنا. حدّده لتجعل الكلمات عريضة أو تضيف روابط أو قوائم."
+
+#: yalla-editor/inc/widgets-basic.php:283
+msgid "Link colour"
+msgstr "لون الروابط"
+
+#: yalla-editor/inc/widgets-basic.php:312
+#: yalla-editor/inc/widgets-basic.php:636
+msgid "Choose a picture"
+msgstr "اختر صورة"
+
+#: yalla-editor/inc/widgets-basic.php:317
+#: yalla-editor/inc/widgets-basic.php:1507
+msgid "Image size"
+msgstr "حجم الصورة"
+
+#: yalla-editor/inc/widgets-basic.php:324
+#: yalla-editor/inc/widgets-basic.php:384
+msgid "Caption"
+msgstr "التعليق"
+
+#: yalla-editor/inc/widgets-basic.php:338
+msgid "Maximum width"
+msgstr "الحد الأقصى للعرض"
+
+#: yalla-editor/inc/widgets-basic.php:339
+#: yalla-editor/inc/widgets-basic.php:504
+#: yalla-editor/inc/widgets-basic.php:851
+#: yalla-editor/inc/widgets-basic.php:1348
+#: yalla-editor/inc/widgets-basic.php:1811
+msgid "Height"
+msgstr "الارتفاع"
+
+#: yalla-editor/inc/widgets-basic.php:342
+msgid "Fit"
+msgstr "الملاءمة"
+
+#: yalla-editor/inc/widgets-basic.php:353
+msgid "Opacity"
+msgstr "الشفافية"
+
+#: yalla-editor/inc/widgets-basic.php:417
+msgid "Click here"
+msgstr "انقر هنا"
+
+#: yalla-editor/inc/widgets-basic.php:426
+#: yalla-editor/inc/widgets-basic.php:1676
+msgid "Type"
+msgstr "النوع"
+
+#: yalla-editor/inc/widgets-basic.php:429
+msgid "Main (brand colour)"
+msgstr "رئيسي (لون العلامة)"
+
+#: yalla-editor/inc/widgets-basic.php:430
+msgid "Outline"
+msgstr "محدَّد"
+
+#: yalla-editor/inc/widgets-basic.php:433
+msgid "Text only"
+msgstr "نص فقط"
+
+#: yalla-editor/inc/widgets-basic.php:441
+msgid "Extra small"
+msgstr "صغير جدًا"
+
+#: yalla-editor/inc/widgets-basic.php:454
+#: yalla-editor/inc/widgets-basic.php:668
+msgid "Icon position"
+msgstr "موضع الأيقونة"
+
+#: yalla-editor/inc/widgets-basic.php:457
+msgid "Before"
+msgstr "قبل"
+
+#: yalla-editor/inc/widgets-basic.php:458
+msgid "After"
+msgstr "بعد"
+
+#: yalla-editor/inc/widgets-basic.php:465
+msgid "Button ID"
+msgstr "معرّف الزر"
+
+#: yalla-editor/inc/widgets-basic.php:476
+msgid "Background colour"
+msgstr "لون الخلفية"
+
+#: yalla-editor/inc/widgets-basic.php:477
+#: yalla-editor/inc/widgets-basic.php:1640
+msgid "Text colour on hover"
+msgstr "لون النص عند التمرير"
+
+#: yalla-editor/inc/widgets-basic.php:478
+msgid "Background on hover"
+msgstr "الخلفية عند التمرير"
+
+#: yalla-editor/inc/widgets-basic.php:479
+msgid "Border colour on hover"
+msgstr "لون الحدود عند التمرير"
+
+#: yalla-editor/inc/widgets-basic.php:553
+#: yalla-editor/inc/widgets-basic.php:628
+msgid "Stacked (filled shape)"
+msgstr "مكدّس (شكل مملوء)"
+
+#: yalla-editor/inc/widgets-basic.php:554
+#: yalla-editor/inc/widgets-basic.php:629
+msgid "Framed (outlined shape)"
+msgstr "مؤطَّر (شكل بإطار)"
+
+#: yalla-editor/inc/widgets-basic.php:562
+msgid "Circle"
+msgstr "دائرة"
+
+#: yalla-editor/inc/widgets-basic.php:563
+msgid "Rounded"
+msgstr "مستدير الزوايا"
+
+#: yalla-editor/inc/widgets-basic.php:564
+msgid "Square"
+msgstr "مربع"
+
+#: yalla-editor/inc/widgets-basic.php:575
+msgid "Text for screen readers"
+msgstr "نص لقارئات الشاشة"
+
+#: yalla-editor/inc/widgets-basic.php:584
+#: yalla-editor/inc/widgets-basic.php:696
+#: yalla-editor/inc/widgets-basic.php:1037
+msgid "Icon colour"
+msgstr "لون الأيقونة"
+
+#: yalla-editor/inc/widgets-basic.php:585
+#: yalla-editor/inc/widgets-basic.php:697
+msgid "Shape colour"
+msgstr "لون الشكل"
+
+#: yalla-editor/inc/widgets-basic.php:586
+msgid "Frame colour"
+msgstr "لون الإطار"
+
+#: yalla-editor/inc/widgets-basic.php:587
+msgid "Icon colour on hover"
+msgstr "لون الأيقونة عند التمرير"
+
+#: yalla-editor/inc/widgets-basic.php:589
+msgid "Space around the icon"
+msgstr "المسافة حول الأيقونة"
+
+#: yalla-editor/inc/widgets-basic.php:592
+msgid "Rotate (degrees)"
+msgstr "التدوير (بالدرجات)"
+
+#: yalla-editor/inc/widgets-basic.php:643
+#: yalla-editor/inc/widgets-basic.php:649
+msgid "Icon box"
+msgstr "صندوق أيقونة"
+
+#: yalla-editor/inc/widgets-basic.php:643
+#: yalla-editor/inc/widgets-basic.php:649
+msgid "Image box"
+msgstr "صندوق صورة"
+
+#: yalla-editor/inc/widgets-basic.php:654
+msgid "This is the heading"
+msgstr "هذا هو العنوان"
+
+#: yalla-editor/inc/widgets-basic.php:659
+msgid "A short line about this. Click to edit it."
+msgstr "سطر قصير عن هذا. انقر لتعديله."
+
+#: yalla-editor/inc/widgets-basic.php:668
+msgid "Picture position"
+msgstr "موضع الصورة"
+
+#: yalla-editor/inc/widgets-basic.php:685
+#: yalla-editor/inc/widgets-basic.php:1179
+msgid "Title HTML tag"
+msgstr "وسم HTML للعنوان"
+
+#: yalla-editor/inc/widgets-basic.php:699
+#: yalla-editor/inc/widgets-basic.php:703
+msgid "Space after"
+msgstr "المسافة بعدها"
+
+#: yalla-editor/inc/widgets-basic.php:718
+#: yalla-editor/inc/widgets-basic.php:1094
+#: yalla-editor/inc/widgets-basic.php:1292
+#: yalla-editor/inc/widgets-basic.php:1349
+#: yalla-editor/inc/widgets-basic.php:1707
+msgid "Title colour"
+msgstr "لون العنوان"
+
+#: yalla-editor/inc/widgets-basic.php:719
+#: yalla-editor/inc/widgets-basic.php:1097
+#: yalla-editor/inc/widgets-basic.php:1293
+msgid "Title typography"
+msgstr "خطوط العنوان"
+
+#: yalla-editor/inc/widgets-basic.php:720
+msgid "Description colour"
+msgstr "لون الوصف"
+
+#: yalla-editor/inc/widgets-basic.php:721
+msgid "Description typography"
+msgstr "خطوط الوصف"
+
+#: yalla-editor/inc/widgets-basic.php:755
+#: yalla-editor/inc/widgets-basic.php:761
+#: yalla-editor/inc/widgets-basic.php:806
+#: yalla-editor/inc/widgets-basic.php:818
+msgid "Divider"
+msgstr "فاصل"
+
+#: yalla-editor/inc/widgets-basic.php:795
+msgid "Add in the middle"
+msgstr "إضافة في المنتصف"
+
+#: yalla-editor/inc/widgets-basic.php:822
+msgid "Space above and below"
+msgstr "المسافة أعلاه وأسفله"
+
+#: yalla-editor/inc/widgets-basic.php:823
+msgid "Text or icon colour"
+msgstr "لون النص أو الأيقونة"
+
+#: yalla-editor/inc/widgets-basic.php:843
+#: yalla-editor/inc/widgets-basic.php:849
+msgid "Spacer"
+msgstr "مسافة فارغة"
+
+#: yalla-editor/inc/widgets-basic.php:864
+#: yalla-editor/inc/widgets-basic.php:870
+#: yalla-editor/inc/widgets-basic.php:942
+#: yalla-editor/inc/widgets-basic.php:1935
+msgid "Video"
+msgstr "فيديو"
+
+#: yalla-editor/inc/widgets-basic.php:874
+msgid "Source"
+msgstr "المصدر"
+
+#: yalla-editor/inc/widgets-basic.php:879
+msgid "From the media library"
+msgstr "من مكتبة الوسائط"
+
+#: yalla-editor/inc/widgets-basic.php:884
+msgid "Video address"
+msgstr "رابط الفيديو"
+
+#: yalla-editor/inc/widgets-basic.php:891
+msgid "Video file"
+msgstr "ملف الفيديو"
+
+#: yalla-editor/inc/widgets-basic.php:898
+msgid "Cover picture"
+msgstr "صورة الغلاف"
+
+#: yalla-editor/inc/widgets-basic.php:918
+msgid "Play on its own (muted)"
+msgstr "تشغيل تلقائي (بدون صوت)"
+
+#: yalla-editor/inc/widgets-basic.php:923
+msgid "Loop"
+msgstr "تكرار التشغيل"
+
+#: yalla-editor/inc/widgets-basic.php:928
+msgid "Player controls"
+msgstr "أزرار التحكم في المشغّل"
+
+#: yalla-editor/inc/widgets-basic.php:933
+msgid "Start at (seconds)"
+msgstr "البدء عند (بالثواني)"
+
+#: yalla-editor/inc/widgets-basic.php:963
+msgid "Icon list"
+msgstr "قائمة أيقونات"
+
+#: yalla-editor/inc/widgets-basic.php:969
+#: yalla-editor/inc/widgets-basic.php:1034
+msgid "List"
+msgstr "القائمة"
+
+#: yalla-editor/inc/widgets-basic.php:979
+msgid "List item"
+msgstr "عنصر القائمة"
+
+#: yalla-editor/inc/widgets-basic.php:995
+msgid "List item one"
+msgstr "عنصر القائمة الأول"
+
+#: yalla-editor/inc/widgets-basic.php:1000
+msgid "List item two"
+msgstr "عنصر القائمة الثاني"
+
+#: yalla-editor/inc/widgets-basic.php:1005
+msgid "List item three"
+msgstr "عنصر القائمة الثالث"
+
+#: yalla-editor/inc/widgets-basic.php:1015
+msgid "One under the other"
+msgstr "واحد تحت الآخر"
+
+#: yalla-editor/inc/widgets-basic.php:1016
+msgid "In a row"
+msgstr "في صف واحد"
+
+#: yalla-editor/inc/widgets-basic.php:1038
+msgid "Icon size"
+msgstr "حجم الأيقونة"
+
+#: yalla-editor/inc/widgets-basic.php:1072
+msgid "Content of this item."
+msgstr "محتوى هذا العنصر."
+
+#: yalla-editor/inc/widgets-basic.php:1078
+msgid "First item"
+msgstr "العنصر الأول"
+
+#: yalla-editor/inc/widgets-basic.php:1079
+msgid "Content of the first item."
+msgstr "محتوى العنصر الأول."
+
+#: yalla-editor/inc/widgets-basic.php:1083
+msgid "Second item"
+msgstr "العنصر الثاني"
+
+#: yalla-editor/inc/widgets-basic.php:1084
+msgid "Content of the second item."
+msgstr "محتوى العنصر الثاني."
+
+#: yalla-editor/inc/widgets-basic.php:1088
+msgid "Third item"
+msgstr "العنصر الثالث"
+
+#: yalla-editor/inc/widgets-basic.php:1089
+msgid "Content of the third item."
+msgstr "محتوى العنصر الثالث."
+
+#: yalla-editor/inc/widgets-basic.php:1095
+msgid "Open title colour"
+msgstr "لون العنوان المفتوح"
+
+#: yalla-editor/inc/widgets-basic.php:1096
+msgid "Title background"
+msgstr "خلفية العنوان"
+
+#: yalla-editor/inc/widgets-basic.php:1098
+msgid "Content colour"
+msgstr "لون المحتوى"
+
+#: yalla-editor/inc/widgets-basic.php:1099
+msgid "Content background"
+msgstr "خلفية المحتوى"
+
+#: yalla-editor/inc/widgets-basic.php:1100
+msgid "Content typography"
+msgstr "خطوط المحتوى"
+
+#: yalla-editor/inc/widgets-basic.php:1101
+#: yalla-editor/inc/widgets-basic.php:1706
+msgid "Border colour"
+msgstr "لون الحدود"
+
+#: yalla-editor/inc/widgets-basic.php:1106
+#: yalla-editor/inc/widgets-basic.php:1113
+#: yalla-editor/inc/widgets-basic.php:1126
+msgid "Tabs"
+msgstr "التبويبات"
+
+#: yalla-editor/inc/widgets-basic.php:1121 yalla-editor/assets/editor.js:977
+msgid "Across"
+msgstr "أفقي"
+
+#: yalla-editor/inc/widgets-basic.php:1122
+msgid "Down the side"
+msgstr "عمودي على الجانب"
+
+#: yalla-editor/inc/widgets-basic.php:1148
+#: yalla-editor/inc/widgets-basic.php:1155
+#: yalla-editor/inc/widgets-basic.php:1194
+msgid "Accordion"
+msgstr "أكورديون"
+
+#: yalla-editor/inc/widgets-basic.php:1160
+msgid "First item open"
+msgstr "العنصر الأول مفتوح"
+
+#: yalla-editor/inc/widgets-basic.php:1165
+msgid "One open at a time"
+msgstr "فتح عنصر واحد في كل مرة"
+
+#: yalla-editor/inc/widgets-basic.php:1173
+msgid "Arrow"
+msgstr "سهم"
+
+#: yalla-editor/inc/widgets-basic.php:1174
+msgid "Plus"
+msgstr "علامة زائد"
+
+#: yalla-editor/inc/widgets-basic.php:1190
+msgid "Mark as questions and answers for search engines"
+msgstr "تمييزها كأسئلة وأجوبة لمحركات البحث"
+
+#: yalla-editor/inc/widgets-basic.php:1238
+#: yalla-editor/inc/widgets-basic.php:1245
+#: yalla-editor/inc/widgets-basic.php:1288
+msgid "Counter"
+msgstr "عدّاد"
+
+#: yalla-editor/inc/widgets-basic.php:1249
+msgid "Start number"
+msgstr "رقم البداية"
+
+#: yalla-editor/inc/widgets-basic.php:1254
+msgid "End number"
+msgstr "رقم النهاية"
+
+#: yalla-editor/inc/widgets-basic.php:1259
+msgid "Before the number"
+msgstr "قبل الرقم"
+
+#: yalla-editor/inc/widgets-basic.php:1264
+msgid "After the number"
+msgstr "بعد الرقم"
+
+#: yalla-editor/inc/widgets-basic.php:1269
+msgid "Animation time (ms)"
+msgstr "مدة الحركة (بالملي ثانية)"
+
+#: yalla-editor/inc/widgets-basic.php:1276
+msgid "Thousands separator"
+msgstr "فاصل الآلاف"
+
+#: yalla-editor/inc/widgets-basic.php:1282
+msgid "Happy students"
+msgstr "طلاب سعداء"
+
+#: yalla-editor/inc/widgets-basic.php:1290
+msgid "Number colour"
+msgstr "لون الرقم"
+
+#: yalla-editor/inc/widgets-basic.php:1291
+msgid "Number typography"
+msgstr "خطوط الرقم"
+
+#: yalla-editor/inc/widgets-basic.php:1310
+#: yalla-editor/inc/widgets-basic.php:1317
+#: yalla-editor/inc/widgets-basic.php:1344
+msgid "Progress bar"
+msgstr "شريط التقدّم"
+
+#: yalla-editor/inc/widgets-basic.php:1322
+msgid "My skill"
+msgstr "مهارتي"
+
+#: yalla-editor/inc/widgets-basic.php:1326
+msgid "Percent"
+msgstr "النسبة المئوية"
+
+#: yalla-editor/inc/widgets-basic.php:1333
+msgid "Show the percent"
+msgstr "إظهار النسبة المئوية"
+
+#: yalla-editor/inc/widgets-basic.php:1338
+msgid "Text inside the bar"
+msgstr "النص داخل الشريط"
+
+#: yalla-editor/inc/widgets-basic.php:1346
+msgid "Bar colour"
+msgstr "لون الشريط"
+
+#: yalla-editor/inc/widgets-basic.php:1347
+msgid "Track colour"
+msgstr "لون خلفية الشريط"
+
+#: yalla-editor/inc/widgets-basic.php:1368
+#: yalla-editor/inc/widgets-basic.php:1374
+#: yalla-editor/inc/widgets-basic.php:1400
+msgid "Testimonial"
+msgstr "رأي طالب"
+
+#: yalla-editor/inc/widgets-basic.php:1378
+msgid "What they said"
+msgstr "ما قالوه"
+
+#: yalla-editor/inc/widgets-basic.php:1379
+msgid "The course changed how I work. Clear lessons and real projects."
+msgstr "غيّر الكورس طريقة عملي. دروس واضحة ومشاريع حقيقية."
+
+#: yalla-editor/inc/widgets-basic.php:1389
+msgid "Student name"
+msgstr "اسم الطالب"
+
+#: yalla-editor/inc/widgets-basic.php:1393
+msgid "Title or job"
+msgstr "اللقب أو الوظيفة"
+
+#: yalla-editor/inc/widgets-basic.php:1403
+msgid "Text typography"
+msgstr "خطوط النص"
+
+#: yalla-editor/inc/widgets-basic.php:1404
+msgid "Name colour"
+msgstr "لون الاسم"
+
+#: yalla-editor/inc/widgets-basic.php:1405
+msgid "Name typography"
+msgstr "خطوط الاسم"
+
+#: yalla-editor/inc/widgets-basic.php:1406
+msgid "Job colour"
+msgstr "لون الوظيفة"
+
+#: yalla-editor/inc/widgets-basic.php:1407
+msgid "Photo size"
+msgstr "حجم الصورة الشخصية"
+
+#: yalla-editor/inc/widgets-basic.php:1426
+msgid "Star rating"
+msgstr "تقييم بالنجوم"
+
+#: yalla-editor/inc/widgets-basic.php:1444
+msgid "Out of"
+msgstr "من أصل"
+
+#: yalla-editor/inc/widgets-basic.php:1460
+msgid "Stars"
+msgstr "النجوم"
+
+#: yalla-editor/inc/widgets-basic.php:1462
+msgid "Star colour"
+msgstr "لون النجوم"
+
+#: yalla-editor/inc/widgets-basic.php:1463
+msgid "Empty star colour"
+msgstr "لون النجوم الفارغة"
+
+#. translators: 1: rating, 2: out of.
+#: yalla-editor/inc/widgets-basic.php:1472
+#, php-format
+msgid "Rated %1$s out of %2$s"
+msgstr "التقييم %1$s من %2$s"
+
+#: yalla-editor/inc/widgets-basic.php:1483
+msgid "Image gallery"
+msgstr "معرض الصور"
+
+#: yalla-editor/inc/widgets-basic.php:1489
+#: yalla-editor/inc/widgets-basic.php:1537
+msgid "Gallery"
+msgstr "المعرض"
+
+#: yalla-editor/inc/widgets-basic.php:1493 yalla-editor/assets/editor.js:952
+msgid "Pictures"
+msgstr "الصور"
+
+#: yalla-editor/inc/widgets-basic.php:1516
+msgid "As the picture"
+msgstr "حسب الصورة الأصلية"
+
+#: yalla-editor/inc/widgets-basic.php:1531
+msgid "The full picture"
+msgstr "الصورة بالحجم الكامل"
+
+#: yalla-editor/inc/widgets-basic.php:1571
+msgid "Website"
+msgstr "الموقع الإلكتروني"
+
+#: yalla-editor/inc/widgets-basic.php:1576
+#: yalla-editor/inc/widgets-basic.php:1582
+msgid "Social links"
+msgstr "روابط التواصل الاجتماعي"
+
+#: yalla-editor/inc/widgets-basic.php:1591
+msgid "Network"
+msgstr "الشبكة"
+
+#: yalla-editor/inc/widgets-basic.php:1618
+msgid "Show a link icon"
+msgstr "إظهار أيقونة الرابط"
+
+#: yalla-editor/inc/widgets-basic.php:1665
+#: yalla-editor/inc/widgets-basic.php:1672
+#: yalla-editor/inc/widgets-basic.php:1703
+msgid "Alert"
+msgstr "تنبيه"
+
+#: yalla-editor/inc/widgets-basic.php:1679
+msgid "Information"
+msgstr "معلومات"
+
+#: yalla-editor/inc/widgets-basic.php:1680
+msgid "Success"
+msgstr "نجاح"
+
+#: yalla-editor/inc/widgets-basic.php:1681
+msgid "Warning"
+msgstr "تحذير"
+
+#: yalla-editor/inc/widgets-basic.php:1682
+msgid "Danger"
+msgstr "خطر"
+
+#: yalla-editor/inc/widgets-basic.php:1688
+msgid "This is an alert"
+msgstr "هذا تنبيه"
+
+#: yalla-editor/inc/widgets-basic.php:1693
+msgid "Something worth knowing."
+msgstr "شيء يستحق المعرفة."
+
+#: yalla-editor/inc/widgets-basic.php:1697
+msgid "Close button"
+msgstr "زر الإغلاق"
+
+#: yalla-editor/inc/widgets-basic.php:1731
+#: yalla-editor/inc/widgets-basic.php:1737 yalla-editor/assets/editor.js:1008
+#: yalla-editor/assets/editor.js:1009 yalla-editor/assets/editor.js:1012
+msgid "HTML"
+msgstr "HTML"
+
+#: yalla-editor/inc/widgets-basic.php:1741
+msgid "HTML code"
+msgstr "كود HTML"
+
+#: yalla-editor/inc/widgets-basic.php:1764
+#: yalla-editor/inc/widgets-basic.php:1770
+#: yalla-editor/inc/widgets-basic.php:1774
+msgid "Shortcode"
+msgstr "الكود المختصر"
+
+#: yalla-editor/inc/widgets-basic.php:1776
+msgid "For example [contact-form id=\"1\"]."
+msgstr "مثل [contact-form id=\"1\"]."
+
+#: yalla-editor/inc/widgets-basic.php:1791
+#: yalla-editor/inc/widgets-basic.php:1797
+msgid "Map"
+msgstr "الخريطة"
+
+#: yalla-editor/inc/widgets-basic.php:1801
+msgid "Address or place"
+msgstr "العنوان أو المكان"
+
+#: yalla-editor/inc/widgets-basic.php:1806
+msgid "Zoom"
+msgstr "التكبير"
+
+#: yalla-editor/inc/widgets-basic.php:1838
+msgid "Menu anchor"
+msgstr "مرساة القائمة"
+
+#: yalla-editor/inc/widgets-basic.php:1844
+msgid "Anchor"
+msgstr "المرساة"
+
+#: yalla-editor/inc/widgets-basic.php:1849
+msgid "Anchor name"
+msgstr "اسم المرساة"
+
+#: yalla-editor/inc/widgets-basic.php:1851
+msgid "Link to it from a menu or button with #name."
+msgstr "اربط إليها من قائمة أو زر باستخدام #name."
+
 #: yalla-academy/assets/admin/article-panel.js:117
 msgid "Focus keyword in SEO title"
 msgstr "الكلمة المفتاحية في عنوان SEO"
@@ -7268,6 +9017,7 @@ msgid "Google preview"
 msgstr "معاينة Google"
 
 #: yalla-academy/assets/admin/article-panel.js:243
+#: yalla-editor/assets/editor.js:174
 msgid "Mobile"
 msgstr "الجوّال"
 
@@ -7385,7 +9135,7 @@ msgid "Use a different image"
 msgstr "استخدام صورة مختلفة"
 
 #: yalla-academy/assets/admin/article-panel.js:321
-#: yalla-academy/assets/admin/blocks.js:32
+#: yalla-academy/assets/admin/blocks.js:32 yalla-editor/assets/editor.js:942
 msgid "Remove"
 msgstr "إزالة"
 
@@ -7467,3 +9217,477 @@ msgstr "عنوان القسم (اتركه فارغًا لإخفائه)"
 #: yalla-academy/assets/admin/blocks.js:88
 msgid "+ Add question"
 msgstr "+ إضافة سؤال"
+
+#: yalla-editor/assets/editor.js:157
+msgid "Yalla Editor panel"
+msgstr "لوحة Yalla Editor"
+
+#: yalla-editor/assets/editor.js:162
+msgid "Editor tools"
+msgstr "أدوات المحرر"
+
+#: yalla-editor/assets/editor.js:168 yalla-editor/assets/editor.js:180
+#: yalla-editor/assets/editor.js:1140
+msgid "Navigator"
+msgstr "المستكشف"
+
+#: yalla-editor/assets/editor.js:173
+msgid "Preview on"
+msgstr "المعاينة على"
+
+#: yalla-editor/assets/editor.js:174
+msgid "Tablet"
+msgstr "الجهاز اللوحي"
+
+#: yalla-editor/assets/editor.js:179
+msgid "Undo"
+msgstr "تراجع"
+
+#: yalla-editor/assets/editor.js:179
+msgid "Redo"
+msgstr "إعادة"
+
+#: yalla-editor/assets/editor.js:182
+msgid "Save draft"
+msgstr "حفظ كمسودة"
+
+#: yalla-editor/assets/editor.js:186 yalla-editor/assets/editor.js:1119
+msgid "Saved versions"
+msgstr "النسخ المحفوظة"
+
+#: yalla-editor/assets/editor.js:187 yalla-editor/assets/editor.js:1058
+msgid "Page settings"
+msgstr "إعدادات الصفحة"
+
+#: yalla-editor/assets/editor.js:188 yalla-editor/assets/editor.js:1083
+msgid "Site colours"
+msgstr "ألوان الموقع"
+
+#: yalla-editor/assets/editor.js:189
+msgid "View the page"
+msgstr "عرض الصفحة"
+
+#: yalla-editor/assets/editor.js:193
+msgid "Update"
+msgstr "تحديث"
+
+#: yalla-editor/assets/editor.js:193
+msgid "Publish"
+msgstr "نشر"
+
+#: yalla-editor/assets/editor.js:193
+msgid "Submit for review"
+msgstr "إرسال للمراجعة"
+
+#: yalla-editor/assets/editor.js:199
+msgid "Page preview"
+msgstr "معاينة الصفحة"
+
+#: yalla-editor/assets/editor.js:210
+msgid ""
+"This page’s template doesn’t show its content, so it can’t be built here. "
+"Choose another layout in Page settings."
+msgstr ""
+"قالب هذه الصفحة لا يعرض محتواها، لذا لا يمكن بناؤها هنا. اختر تخطيطًا آخر من "
+"إعدادات الصفحة."
+
+#: yalla-editor/assets/editor.js:254
+msgid "Add a container"
+msgstr "إضافة حاوية"
+
+#: yalla-editor/assets/editor.js:255
+msgid "Add a widget"
+msgstr "إضافة عنصر"
+
+#: yalla-editor/assets/editor.js:257
+msgid "Drag a widget here, or choose a structure"
+msgstr "اسحب عنصرًا إلى هنا، أو اختر هيكلًا"
+
+#: yalla-editor/assets/editor.js:261
+msgid "Grid, %s columns"
+msgstr "شبكة، %s أعمدة"
+
+#: yalla-editor/assets/editor.js:263
+msgid "One column"
+msgstr "عمود واحد"
+
+#: yalla-editor/assets/editor.js:263
+msgid "%s columns"
+msgstr "%s أعمدة"
+
+#: yalla-editor/assets/editor.js:289 yalla-editor/assets/editor.js:299
+msgid "The page could not be drawn. Check your connection."
+msgstr "تعذّر عرض الصفحة. تحقّق من اتصالك."
+
+#: yalla-editor/assets/editor.js:366
+msgid "Drag to move"
+msgstr "اسحب للنقل"
+
+#: yalla-editor/assets/editor.js:370
+msgid "Add a container inside"
+msgstr "إضافة حاوية بداخلها"
+
+#: yalla-editor/assets/editor.js:373 yalla-editor/assets/editor.js:1035
+msgid "Duplicate"
+msgstr "تكرار"
+
+#: yalla-editor/assets/editor.js:374 yalla-editor/assets/editor.js:1036
+#: yalla-editor/assets/editor.js:1100
+msgid "Delete"
+msgstr "حذف"
+
+#: yalla-editor/assets/editor.js:456
+msgid "Copied."
+msgstr "تم النسخ."
+
+#: yalla-editor/assets/editor.js:560
+msgid "Back to the widgets"
+msgstr "العودة إلى العناصر"
+
+#: yalla-editor/assets/editor.js:562
+msgid "Exit Yalla Editor"
+msgstr "الخروج من Yalla Editor"
+
+#: yalla-editor/assets/editor.js:562
+msgid "Leave without saving your changes?"
+msgstr "هل تريد المغادرة دون حفظ تغييراتك؟"
+
+#: yalla-editor/assets/editor.js:567
+msgid "Widgets"
+msgstr "العناصر"
+
+#: yalla-editor/assets/editor.js:568
+msgid "Search widgets…"
+msgstr "ابحث في العناصر…"
+
+#: yalla-editor/assets/editor.js:568
+msgid "Search widgets"
+msgstr "ابحث في العناصر"
+
+#: yalla-editor/assets/editor.js:595
+msgid "No widget matches that search."
+msgstr "لا يوجد عنصر يطابق هذا البحث."
+
+#: yalla-editor/assets/editor.js:599
+msgid ""
+"Drag a widget onto the page, or click it to add it after the selected "
+"element."
+msgstr "اسحب عنصرًا إلى الصفحة، أو اضغط عليه لإضافته بعد العنصر المحدد."
+
+#: yalla-editor/assets/editor.js:614
+msgid "Edit %s"
+msgstr "تعديل %s"
+
+#: yalla-editor/assets/editor.js:616
+msgid "Advanced"
+msgstr "متقدم"
+
+#: yalla-editor/assets/editor.js:668 yalla-editor/assets/editor.js:705
+msgid "Reset"
+msgstr "إعادة الضبط"
+
+#: yalla-editor/assets/editor.js:701
+msgid "Change the device"
+msgstr "تغيير الجهاز"
+
+#: yalla-editor/assets/editor.js:765
+msgid "As on a bigger screen (%s)"
+msgstr "كما على الشاشة الأكبر (%s)"
+
+#: yalla-editor/assets/editor.js:811 yalla-editor/assets/editor.js:842
+msgid "Unit"
+msgstr "الوحدة"
+
+#: yalla-editor/assets/editor.js:826
+msgid "Top start"
+msgstr "أعلى البداية"
+
+#: yalla-editor/assets/editor.js:826
+msgid "Top end"
+msgstr "أعلى النهاية"
+
+#: yalla-editor/assets/editor.js:826
+msgid "Bottom end"
+msgstr "أسفل النهاية"
+
+#: yalla-editor/assets/editor.js:826
+msgid "Bottom start"
+msgstr "أسفل البداية"
+
+#: yalla-editor/assets/editor.js:840
+msgid "Unlink the sides"
+msgstr "فصل الجوانب"
+
+#: yalla-editor/assets/editor.js:840
+msgid "Link the sides"
+msgstr "ربط الجوانب"
+
+#: yalla-editor/assets/editor.js:882
+msgid "As on a bigger screen"
+msgstr "كما على الشاشة الأكبر"
+
+#: yalla-editor/assets/editor.js:889
+msgid "Pick a colour"
+msgstr "اختر لونًا"
+
+#: yalla-editor/assets/editor.js:890
+msgid "Colour code"
+msgstr "رمز اللون"
+
+#: yalla-editor/assets/editor.js:895
+msgid "Global colours"
+msgstr "الألوان العامة"
+
+#: yalla-editor/assets/editor.js:906 yalla-editor/assets/editor.js:957
+msgid "Clear"
+msgstr "مسح"
+
+#: yalla-editor/assets/editor.js:915
+msgid "Search icons…"
+msgstr "ابحث في الأيقونات…"
+
+#: yalla-editor/assets/editor.js:915
+msgid "Search icons"
+msgstr "ابحث في الأيقونات"
+
+#: yalla-editor/assets/editor.js:926
+msgid "No icon"
+msgstr "بدون أيقونة"
+
+#: yalla-editor/assets/editor.js:937
+msgid "Replace"
+msgstr "استبدال"
+
+#: yalla-editor/assets/editor.js:937
+msgid "Choose"
+msgstr "اختيار"
+
+#: yalla-editor/assets/editor.js:951
+msgid "%s pictures: change"
+msgstr "%s صور: تغيير"
+
+#: yalla-editor/assets/editor.js:951
+msgid "Choose pictures"
+msgstr "اختر الصور"
+
+#: yalla-editor/assets/editor.js:970
+msgid "Open in a new tab"
+msgstr "فتح في تبويب جديد"
+
+#: yalla-editor/assets/editor.js:970
+msgid "Add nofollow"
+msgstr "إضافة nofollow"
+
+#: yalla-editor/assets/editor.js:974
+msgid "Edit the shadow"
+msgstr "تعديل الظل"
+
+#: yalla-editor/assets/editor.js:974
+msgid "Add a shadow"
+msgstr "إضافة ظل"
+
+#: yalla-editor/assets/editor.js:977
+msgid "Down"
+msgstr "للأسفل"
+
+#: yalla-editor/assets/editor.js:977
+msgid "Blur"
+msgstr "التمويه"
+
+#: yalla-editor/assets/editor.js:977
+msgid "Spread"
+msgstr "الانتشار"
+
+#: yalla-editor/assets/editor.js:987
+msgid "Inside"
+msgstr "للداخل"
+
+#: yalla-editor/assets/editor.js:988
+msgid "No shadow"
+msgstr "بدون ظل"
+
+#: yalla-editor/assets/editor.js:999
+msgid "Bold"
+msgstr "عريض"
+
+#: yalla-editor/assets/editor.js:1002
+msgid "Bulleted list"
+msgstr "قائمة نقطية"
+
+#: yalla-editor/assets/editor.js:1003
+msgid "Numbered list"
+msgstr "قائمة مرقّمة"
+
+#: yalla-editor/assets/editor.js:1004
+msgid "Link address"
+msgstr "عنوان الرابط"
+
+#: yalla-editor/assets/editor.js:1005
+msgid "Remove the link"
+msgstr "إزالة الرابط"
+
+#: yalla-editor/assets/editor.js:1006
+msgid "Clear formatting"
+msgstr "مسح التنسيق"
+
+#: yalla-editor/assets/editor.js:1030
+msgid "Item %s"
+msgstr "العنصر %s"
+
+#: yalla-editor/assets/editor.js:1052
+msgid "Add an item"
+msgstr "إضافة عنصر"
+
+#: yalla-editor/assets/editor.js:1061
+msgid "Default (with the theme’s page title)"
+msgstr "افتراضي (مع عنوان الصفحة من القالب)"
+
+#: yalla-editor/assets/editor.js:1061
+msgid "Full width (header and footer, no title)"
+msgstr "عرض كامل (مع الرأس والتذييل، بدون عنوان)"
+
+#: yalla-editor/assets/editor.js:1061
+msgid "Canvas (only this page, no header or footer)"
+msgstr "لوحة فارغة (هذه الصفحة فقط، بدون رأس أو تذييل)"
+
+#: yalla-editor/assets/editor.js:1067
+msgid "Page layout"
+msgstr "تخطيط الصفحة"
+
+#: yalla-editor/assets/editor.js:1070
+msgid ""
+"This page shows its Yalla Editor layout. You can show the page’s own content "
+"instead; the layout is kept and comes back when you save here again."
+msgstr ""
+"هذه الصفحة تعرض تصميمها من Yalla Editor. يمكنك عرض محتوى الصفحة الأصلي بدلًا "
+"منه؛ سيُحفظ التصميم ويعود عندما تحفظ هنا مرة أخرى."
+
+#: yalla-editor/assets/editor.js:1071 yalla-editor/assets/gutenberg.js:45
+msgid "Show the page’s own content instead"
+msgstr "عرض محتوى الصفحة الأصلي بدلًا منه"
+
+#: yalla-editor/assets/editor.js:1072
+msgid "Show the page’s own content instead of this layout?"
+msgstr "هل تريد عرض محتوى الصفحة الأصلي بدلًا من هذا التصميم؟"
+
+#: yalla-editor/assets/editor.js:1076
+msgid "Open in the WordPress editor"
+msgstr "فتح في محرر WordPress"
+
+#: yalla-editor/assets/editor.js:1077
+msgid "Back to the list"
+msgstr "العودة إلى القائمة"
+
+#: yalla-editor/assets/editor.js:1085
+msgid ""
+"Global colours can be picked in every colour setting. The theme’s colours "
+"follow Customizer › Yalla theme › Style."
+msgstr ""
+"يمكن اختيار الألوان العامة في كل إعداد للون. ألوان القالب تتبع التخصيص › "
+"قالب Yalla › الأسلوب."
+
+#: yalla-editor/assets/editor.js:1089
+msgid "Theme"
+msgstr "القالب"
+
+#: yalla-editor/assets/editor.js:1104
+msgid "Your colours"
+msgstr "ألوانك"
+
+#: yalla-editor/assets/editor.js:1107
+msgid "Add a colour"
+msgstr "إضافة لون"
+
+#: yalla-editor/assets/editor.js:1107
+msgid "New colour"
+msgstr "لون جديد"
+
+#: yalla-editor/assets/editor.js:1108
+msgid "Save the colours"
+msgstr "حفظ الألوان"
+
+#: yalla-editor/assets/editor.js:1109
+msgid "Colours saved."
+msgstr "تم حفظ الألوان."
+
+#: yalla-editor/assets/editor.js:1109
+msgid "Not saved."
+msgstr "لم يُحفظ."
+
+#: yalla-editor/assets/editor.js:1121
+msgid ""
+"Each save keeps the version before it. Opening one puts it on the page here; "
+"save to keep it."
+msgstr ""
+"كل حفظ يحتفظ بالنسخة التي قبله. فتح نسخة يضعها على الصفحة هنا؛ احفظ للإبقاء "
+"عليها."
+
+#: yalla-editor/assets/editor.js:1122
+msgid "No earlier versions yet."
+msgstr "لا توجد نسخ سابقة بعد."
+
+#: yalla-editor/assets/editor.js:1127
+msgid "That version is on the page. Save to keep it."
+msgstr "تلك النسخة الآن على الصفحة. احفظ للإبقاء عليها."
+
+#: yalla-editor/assets/editor.js:1127
+msgid "Not found."
+msgstr "غير موجود."
+
+#: yalla-editor/assets/editor.js:1148
+msgid "Fold"
+msgstr "طيّ"
+
+#: yalla-editor/assets/editor.js:1148
+msgid "Unfold"
+msgstr "توسيع"
+
+#: yalla-editor/assets/editor.js:1175
+msgid "The page is empty."
+msgstr "الصفحة فارغة."
+
+#: yalla-editor/assets/editor.js:1184
+msgid "Saving…"
+msgstr "جارٍ الحفظ…"
+
+#: yalla-editor/assets/editor.js:1193
+msgid "Draft saved."
+msgstr "تم حفظ المسودة."
+
+#: yalla-editor/assets/editor.js:1193
+msgid "Saved. The page is live."
+msgstr "تم الحفظ. الصفحة منشورة الآن."
+
+#: yalla-editor/assets/editor.js:1193
+msgid "Saved."
+msgstr "تم الحفظ."
+
+#: yalla-editor/assets/editor.js:1197
+msgid "Not saved. Check your connection and try again."
+msgstr "لم يُحفظ. تحقّق من اتصالك وحاول مرة أخرى."
+
+#: yalla-editor/assets/gutenberg.js:25
+msgid "Untitled page"
+msgstr "صفحة بدون عنوان"
+
+#: yalla-editor/assets/gutenberg.js:32
+msgid ""
+"Show the page’s own content instead of its Yalla Editor layout? The layout "
+"is kept."
+msgstr ""
+"هل تريد عرض محتوى الصفحة الأصلي بدلًا من تصميمها في Yalla Editor؟ سيُحفظ "
+"التصميم."
+
+#: yalla-editor/assets/gutenberg.js:43
+msgid ""
+"This page shows its Yalla Editor layout. What you write here is not shown."
+msgstr "هذه الصفحة تعرض تصميمها من Yalla Editor. ما تكتبه هنا لا يظهر."
+
+#~ msgid ""
+#~ "Block editor: the Yalla block patterns and the full-width template. "
+#~ "Elementor: the Yalla widgets, ready-made Elementor pages and the Yalla "
+#~ "sections in its library. Unticked integrations are off."
+#~ msgstr ""
+#~ "محرر المكوّنات: أنماط مكوّنات Yalla والقالب بعرض كامل. Elementor: عناصر "
+#~ "Yalla وصفحات Elementor الجاهزة وأقسام Yalla في مكتبته. التكاملات غير "
+#~ "المحددة متوقفة."

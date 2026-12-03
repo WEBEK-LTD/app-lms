@@ -72,10 +72,11 @@ final class Theme_Bridge {
 	const LISTS = array(
 		'theme.page_builders'       => array(
 			'yalla_builders',
-			'gutenberg,elementor',
+			'gutenberg,elementor,yalla',
 			array(
-				'Gutenberg' => 'gutenberg',
-				'Elementor' => 'elementor',
+				'Gutenberg'    => 'gutenberg',
+				'Elementor'    => 'elementor',
+				'Yalla Editor' => 'yalla',
 			),
 		),
 		'theme.checkout_fields'     => array(

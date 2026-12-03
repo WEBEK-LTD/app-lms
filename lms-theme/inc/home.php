@@ -181,7 +181,7 @@ function yalla_theme_home_uses_content() {
 	if ( ! $id ) {
 		return false;
 	}
-	if ( yalla_theme_is_elementor_page( $id ) ) {
+	if ( yalla_theme_is_elementor_page( $id ) || ( function_exists( 'yalla_editor_shows' ) && yalla_editor_shows( $id ) ) ) {
 		return true;
 	}
 	return 'content' === get_theme_mod( 'yalla_home_mode', 'sections' );

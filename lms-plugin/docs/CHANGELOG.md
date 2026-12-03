@@ -1,5 +1,9 @@
 # Yalla LMS changelog
 
+## 1.4.10
+
+- Settings › Theme › Page builders lists **Yalla Editor**, the Yalla theme's own page builder (theme 1.5.0), on by default beside Gutenberg and Elementor.
+
 ## 1.4.9
 
 - **Security:** Translations › Content no longer stores an Elementor page's translation as posted. It is always built from its texts on the original's elements, so links, attributes, styles and template ids stay the original's. For someone who may not post unfiltered HTML, each text is cleaned before it is saved.

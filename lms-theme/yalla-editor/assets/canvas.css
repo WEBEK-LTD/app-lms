@@ -1,0 +1,42 @@
+/* Yalla Editor: the live page inside the editor (outlines, drop places,
+   the element toolbar and the "add a section" bar). Only loaded there. */
+.ye-editing [data-ye-root]{min-height:120px}
+.ye-editing [data-ye-id]{outline:0 solid transparent;transition:outline-color .12s}
+.ye-editing [data-ye-id].ye-hover{outline:1px solid #2271b1;outline-offset:-1px}
+.ye-editing [data-ye-type="container"].ye-hover{outline:1px dashed #2271b1}
+.ye-editing [data-ye-id].ye-selected{outline:2px solid #2271b1;outline-offset:-2px}
+.ye-editing [data-ye-id].ye-dropin{outline:2px dashed #2271b1;outline-offset:-2px;background-color:rgba(34,113,177,.05)}
+.ye-editing .ye-con-in:empty{min-height:96px;border:1px dashed #a7aaad;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.ye-editing .ye-con-in:empty::before{content:"+";font:300 28px/1 system-ui,sans-serif;color:#8c8f94}
+.ye-editing .ye-hide-d,.ye-editing .ye-hide-t,.ye-editing .ye-hide-m{opacity:.45}
+@media (min-width:1025px){.ye-editing .ye-page .ye-hide-d{display:block!important}}
+@media (min-width:768px) and (max-width:1024px){.ye-editing .ye-page .ye-hide-t{display:block!important}}
+@media (max-width:767px){.ye-editing .ye-page .ye-hide-m{display:block!important}}
+.ye-editing .ye-con.ye-hide-d,.ye-editing .ye-con.ye-hide-t,.ye-editing .ye-con.ye-hide-m{display:flex!important}
+.ye-editing a,.ye-editing button,.ye-editing input,.ye-editing select,.ye-editing textarea{cursor:default}
+.ye-empty{display:flex;align-items:center;justify-content:center;gap:8px;min-height:64px;padding:12px;border:1px dashed #a7aaad;border-radius:6px;color:#646970;font:14px/1.3 system-ui,sans-serif;background:rgba(0,0,0,.02)}
+.ye-anchor-note{display:inline-block;padding:2px 8px;border:1px dashed #a7aaad;border-radius:4px;font:12px/1.4 ui-monospace,monospace;color:#646970}
+
+.ye-tools{position:absolute;z-index:2147483000;display:flex;align-items:center;gap:1px;background:#2271b1;color:#fff;border-radius:4px;padding:1px;font:12px/1 system-ui,sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.2);direction:ltr}
+.ye-tools[hidden]{display:none}
+.ye-tools span{padding:0 8px;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.ye-tools button{appearance:none;border:0;background:none;color:inherit;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border-radius:3px;cursor:pointer;padding:0}
+.ye-tools button:hover,.ye-tools button:focus-visible{background:rgba(255,255,255,.2);outline:0}
+.ye-tools button[draggable="true"]{cursor:grab}
+.ye-tools svg{width:16px;height:16px;fill:currentColor}
+
+.ye-drop-line{position:absolute;z-index:2147482000;background:#2271b1;border-radius:2px;pointer-events:none}
+.ye-drop-line[hidden]{display:none}
+
+.ye-addbar{margin:24px auto 48px;max-width:min(1240px,calc(100% - 32px));min-height:120px;border:1px dashed #a7aaad;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:14px/1.4 system-ui,sans-serif;color:#50575e;background:rgba(255,255,255,.6)}
+.ye-addbar.ye-dropin{border-color:#2271b1;background:rgba(34,113,177,.06)}
+.ye-addbar-row{display:flex;gap:8px}
+.ye-addbar button{appearance:none;border:1px solid #c3c4c7;background:#fff;color:#1d2327;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.ye-addbar button:hover,.ye-addbar button:focus-visible{border-color:#2271b1;color:#2271b1;outline:0}
+.ye-addbar svg{width:20px;height:20px;fill:currentColor}
+.ye-presets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;width:min(560px,100%);padding:0 16px}
+.ye-presets[hidden]{display:none}
+.ye-presets button{width:auto;height:44px;border-radius:4px;display:flex;gap:3px;padding:6px;align-items:stretch}
+.ye-presets button i{display:block;background:#c3c4c7;border-radius:2px}
+.ye-presets button:hover i{background:#2271b1}
+.ye-presets button.is-grid{display:grid;grid-template-columns:repeat(var(--c),1fr)}
