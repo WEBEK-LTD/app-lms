@@ -5281,3 +5281,14 @@ The owner's rule: on every WordPress app, the blog is the app's own site's posts
 | [x] | 242.8 The dashboard preview's web build is rebuilt; store apps get it with release 16 (CLIENT_APP_RELEASE unchanged) | — |
 | [ ] | 242.10 For the owner: release plugin 0.4.57 in Admin › App & plugin versions (after 0.4.56, ROADMAP 241.7) | — |
 | [ ] | 242.9 Articles written in the dashboard as a second source for WordPress apps (the plugin merges them into /news/*): its own PR | — |
+
+## Phase 243: Studio audit fixes
+
+The Studio editor audit (main at da54d8cd4) found 32 problems in the editor and 15 more across the app types. This phase fixes them, a part at a time.
+
+| Done | What | Tests |
+| --- | --- | --- |
+| [x] | 243.A2 Each whole design is a real choice (audit #4 and #5, #13, #14, #16, #33, #34): each of a kind's seven Yallapp designs opens on its own cover from the kind's CC0 photos (`KindPack.more`, five photos from the design's own place in the list) and speaks in its own voice: its kicker, headline, line and list title in English, Modern Standard Arabic and Turkish (`lib/studio/words/design-voices.ts`; Golden hour keeps the kind's words). Its pages after the home are no longer the kind's templates recoloured (with their [brackets]): a page around each of the kind's tabs' screens and its other screens (`premiumScreenPages`, from the kind's tabs, `kindTabs` in `lib/pages/defaults.ts`), each in the design's page header, colours and night, and over each tab's screen the design's own band (`premiumBand`: a photo, chips, a night band, a clear card, an editorial title, a soft card with a round photo, the citron tag in oversized type; flat colours, no gradient); the account keeps its Sign out last. The design brings the kind's tabs opening its pages, so applied it puts each page on the project's page around the same screen. First kinds: Academy, Premium academy, Academy with many teachers, School, Store, Restaurant & café | `phase243-design-content.test.ts`, `phase130-premium-designs.test.ts`, `phase130-new-premium.test.ts`, `studio-designs.test.ts` |
+| [ ] | 243.A2 The same for Bookings, Services & companies, Real estate, News & blog, Events & tickets, Charity & donations | — |
+| [ ] | 243.A2 The same for Delivery and couriers, Food delivery, Marketplace, Rides, Live taxi, Travel | — |
+| [ ] | 243.A2 For the owner: Clinic and Gym & fitness have no fitting photo among the platform's CC0 ones (the clinic's designs open on a hotel suite and fruit, the gym's on a beach): their designs wait for photos the owner licenses | — |

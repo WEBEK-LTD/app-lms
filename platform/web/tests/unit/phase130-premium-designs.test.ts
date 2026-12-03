@@ -74,7 +74,8 @@ describe("130.30 every whole design is premium, for every kind", () => {
         expect(checkDesign(app, file.pages), where).toEqual([]);
         for (const page of file.pages) {
           // A premium header on every page, never a plain bar; its night designed.
-          expect(page.studio.header?.style, `${where} › ${page.slug}`).toBeTruthy();
+          // 243 A page around one of the app's screens without a title of its own (the account, a course, a product) has none: the screen draws its own top.
+          if (!page.studio.screen || page.studio.header) expect(page.studio.header?.style, `${where} › ${page.slug}`).toBeTruthy();
           expect(page.studio.dark_background, `${where} › ${page.slug}`).toBe(PREMIUM_PALETTES[design.theme.id as keyof typeof PREMIUM_PALETTES].darkPage);
         }
         const home = file.pages[0]!.studio;

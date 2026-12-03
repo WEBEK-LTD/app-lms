@@ -5,6 +5,7 @@ import { appWord, type AppWord } from "./app-words";
 import { newNodeId } from "./elements";
 import { yallappPhoto } from "./photo-food";
 import type { ProjectKind, SectionContext } from "./sections";
+import { DESIGN_VOICES, VOICE_FIELDS } from "./words/design-voices";
 
 /**
  * 130.30–130.39 Studio's whole designs, premium (the owner, 14 November:
@@ -108,7 +109,7 @@ export const MONO_FONT = "JetBrains Mono";
 
 // ——— Each kind's photos, words, links and live card ———
 
-type Pack = "Ac" | "In" | "St" | "Re" | "Bo" | "Cl" | "Fi" | "Se" | "Es" | "Ne" | "Ev" | "Ch" | "De" | "Fo" | "Ma" | "Ri" | "Ta" | "Sc" | "Tr" | "Ge";
+export type Pack = "Ac" | "In" | "St" | "Re" | "Bo" | "Cl" | "Fi" | "Se" | "Es" | "Ne" | "Ev" | "Ch" | "De" | "Fo" | "Ma" | "Ri" | "Ta" | "Sc" | "Tr" | "Ge";
 export type Field = "Kicker" | "Headline" | "Line" | "Cta" | "S1" | "S2" | "S3" | "S4" | "List" | "Ticker";
 type Live = "learning" | "school" | "food_order" | "market_order" | "shipment" | "ride" | "recent";
 
@@ -116,6 +117,10 @@ interface KindPack {
   pack: Pack;
   /** The cover, then a photo for each of the four stories and tiles: the platform's own, CC0 or public domain (public/stories, demo-photos, demo-screens, travel-photos). */
   photos: readonly [string, string, string, string, string];
+  /** 243 More of the kind's photos (CC0 or public domain), so each design opens on its own cover: a design takes five of `photos` and these, from its own place in the list. */
+  more?: readonly string[];
+  /** 243 The design's own words, by the pack's app word (made by designedPack). */
+  voice?: ReadonlyMap<AppWord, Record<Lang, string>>;
   /** The main button's screen, the first the app opens. */
   main: readonly ScreenName[];
   /** What each story and tile opens. */
@@ -129,30 +134,58 @@ interface KindPack {
 
 const S = "/stories";
 const PACKS: Record<Pack, KindPack> = {
-  Ac: { pack: "Ac", photos: ["/demo-screens/rawaq-library.jpg", `${S}/academy/academy-live.jpg`, "/stories/school/school-teacher.jpg", `${S}/multi-vendor/zad-cafe.jpg`, `${S}/academy/academy-graduation.jpg`], main: ["courses"], opens: ["courses", "my_courses", "my_courses", "my_courses"], icons: ["menu_book", "play_circle", "quiz", "workspace_premium"], live: "learning" },
-  In: { pack: "In", photos: [`${S}/school/school-teacher.jpg`, `${S}/academy/academy-live.jpg`, "/demo-screens/rawaq-library.jpg", `${S}/multi-vendor/zad-cafe.jpg`, `${S}/academy/academy-graduation.jpg`], main: ["teachers", "courses"], opens: ["teachers", "courses", "my_courses", "favorites"], icons: ["groups", "menu_book", "play_circle", "favorite"], live: "learning" },
-  St: { pack: "St", photos: [`${S}/delivery/delivery-shop-owner.jpg`, `${S}/multi-vendor/zad-market-aisle.jpg`, "/demo-photos/home.jpg", "/demo-photos/drinks.jpg", "/demo-photos/croissants.jpg"], main: ["search", "cart"], opens: ["search", "favorites", "search", "search"], icons: ["shopping_bag", "favorite", "redeem", "bolt"], live: "recent" },
-  Re: { pack: "Re", photos: [`${S}/multi-vendor/zad-cafe.jpg`, "/demo-screens/sofra-mezze.jpg", "/demo-photos/kofta.jpg", "/demo-photos/croissants.jpg", "/demo-photos/drinks.jpg"], main: ["search", "cart"], opens: ["search", "favorites", "orders", "orders"], icons: ["restaurant_menu", "favorite", "storefront", "local_shipping"], live: "recent" },
-  Bo: { pack: "Bo", photos: [`${S}/multi-vendor/zad-cafe.jpg`, `${S}/academy/academy-live.jpg`, "/travel-photos/suite.jpg", "/travel-photos/city.jpg", "/travel-photos/room.jpg"], main: ["services"], opens: ["services", "services", "appointments", "messages"], icons: ["event_available", "calendar_month", "schedule", "chat"] },
+  Ac: { pack: "Ac", photos: ["/demo-screens/rawaq-library.jpg", `${S}/academy/academy-live.jpg`, "/stories/school/school-teacher.jpg", `${S}/multi-vendor/zad-cafe.jpg`, `${S}/academy/academy-graduation.jpg`], more: ["/stories/computers/computers-desk.jpg", "/stories/decor/decor-reading.jpg"], main: ["courses"], opens: ["courses", "my_courses", "my_courses", "my_courses"], icons: ["menu_book", "play_circle", "quiz", "workspace_premium"], live: "learning" },
+  In: { pack: "In", photos: [`${S}/school/school-teacher.jpg`, `${S}/academy/academy-live.jpg`, "/demo-screens/rawaq-library.jpg", `${S}/multi-vendor/zad-cafe.jpg`, `${S}/academy/academy-graduation.jpg`], more: ["/stories/computers/computers-desk.jpg", `${S}/school/school-graduation-1.jpg`], main: ["teachers", "courses"], opens: ["teachers", "courses", "my_courses", "favorites"], icons: ["groups", "menu_book", "play_circle", "favorite"], live: "learning" },
+  St: { pack: "St", photos: [`${S}/delivery/delivery-shop-owner.jpg`, `${S}/multi-vendor/zad-market-aisle.jpg`, "/demo-photos/home.jpg", "/demo-photos/drinks.jpg", "/demo-photos/croissants.jpg"], more: ["/stories/clothes/clothes-rack.jpg", "/stories/flowers/flowers-shop.jpg", "/stories/decor/decor-vases.jpg"], main: ["search", "cart"], opens: ["search", "favorites", "search", "search"], icons: ["shopping_bag", "favorite", "redeem", "bolt"], live: "recent" },
+  Re: { pack: "Re", photos: [`${S}/multi-vendor/zad-cafe.jpg`, "/demo-screens/sofra-mezze.jpg", "/demo-photos/kofta.jpg", "/demo-photos/croissants.jpg", "/demo-photos/drinks.jpg"], more: ["/demo-photos/shish-tawook.jpg", "/demo-photos/baba-ghanoush.jpg", "/demo-photos/penne-arrabbiata.jpg"], main: ["search", "cart"], opens: ["search", "favorites", "orders", "orders"], icons: ["restaurant_menu", "favorite", "storefront", "local_shipping"], live: "recent" },
+  Bo: { pack: "Bo", photos: [`${S}/multi-vendor/zad-cafe.jpg`, `${S}/academy/academy-live.jpg`, "/travel-photos/suite.jpg", "/travel-photos/city.jpg", "/travel-photos/room.jpg"], more: ["/stories/beauty/beauty-bath.jpg", "/stories/beauty/beauty-candle.jpg"], main: ["services"], opens: ["services", "services", "appointments", "messages"], icons: ["event_available", "calendar_month", "schedule", "chat"] },
   Cl: { pack: "Cl", photos: ["/travel-photos/suite.jpg", "/travel-photos/room.jpg", "/demo-photos/mineral-water.jpg", "/demo-photos/oranges.jpg", "/demo-photos/tomatoes.jpg"], main: ["services"], opens: ["services", "services", "appointments", null], icons: ["stethoscope", "event_available", "calendar_month", "info"] },
   Fi: { pack: "Fi", photos: ["/demo-screens/safra-caldera.jpg", "/travel-photos/beach.jpg", "/demo-photos/drinks.jpg", "/demo-photos/oranges.jpg", "/demo-photos/mineral-water.jpg"], main: ["classes", "services"], opens: ["classes", "memberships", "classes", null], icons: ["fitness_center", "card_membership", "calendar_month", "emoji_events"] },
-  Se: { pack: "Se", photos: [`${S}/academy/academy-live.jpg`, "/demo-photos/home.jpg", `${S}/delivery/delivery-shop-owner.jpg`, `${S}/multi-vendor/zad-cafe.jpg`, "/travel-photos/city.jpg"], main: ["services"], opens: ["services", "services", "appointments", "messages"], icons: ["category", "calendar_month", "schedule", "chat"] },
-  Es: { pack: "Es", photos: ["/travel-photos/suite.jpg", "/travel-photos/room.jpg", "/travel-photos/skyline.jpg", "/travel-photos/city.jpg", "/travel-photos/oia.jpg"], main: ["favorites", "search"], opens: ["search", "favorites", "search", "messages"], icons: ["home_work", "bookmark", "location_on", "call"] },
-  Ne: { pack: "Ne", photos: ["/travel-photos/city.jpg", `${S}/rides/rides-night-city.jpg`, "/travel-photos/skyline.jpg", `${S}/multi-vendor/zad-market-aisle.jpg`, "/demo-screens/nakhla-school.jpg"], main: ["articles"], opens: ["articles", "articles", "bookmarks", "search"], icons: ["newspaper", "trending_up", "bookmark", "category"] },
-  Ev: { pack: "Ev", photos: [`${S}/school/school-graduation-1.jpg`, `${S}/multi-vendor/zad-cafe.jpg`, "/travel-photos/beach.jpg", `${S}/rides/rides-night-city.jpg`, `${S}/academy/academy-graduation.jpg`], main: ["events"], opens: ["events", "tickets", "favorites", "events"], icons: ["event", "confirmation_number", "bookmark", "calendar_month"] },
-  Ch: { pack: "Ch", photos: [`${S}/multi-vendor/zad-market-aisle.jpg`, `${S}/delivery/delivery-boxes.jpg`, `${S}/school/school-teacher.jpg`, "/demo-photos/toast-bread.jpg", "/demo-photos/tomatoes.jpg"], main: ["campaigns"], opens: ["campaigns", "campaigns", "my_donations", "notifications"], icons: ["volunteer_activism", "favorite", "receipt_long", "campaign"] },
-  De: { pack: "De", photos: [`${S}/delivery/delivery-boxes.jpg`, `${S}/delivery/delivery-shop-owner.jpg`, `${S}/rides/rides-night-city.jpg`, "/travel-photos/city.jpg", "/demo-photos/home.jpg"], main: ["send_parcel"], opens: ["send_parcel", "shipments", "send_parcel", "messages"], icons: ["send", "local_shipping", "package_2", "help"], from: {}, steps: ["stepOne", "stepTwo", "stepThree"], live: "shipment" },
-  Fo: { pack: "Fo", photos: ["/demo-screens/sofra-mezze.jpg", "/demo-photos/kofta.jpg", "/demo-photos/penne-arrabbiata.jpg", "/demo-photos/croissants.jpg", "/demo-photos/drinks.jpg"], main: ["restaurants"], opens: ["restaurants", "restaurants", "restaurants", "restaurants"], icons: ["restaurant", "restaurant_menu", "storefront", "local_offer"], steps: ["foodStepOne", "foodStepTwo", "foodStepThree"], live: "food_order" },
-  Ma: { pack: "Ma", photos: [`${S}/multi-vendor/zad-market-aisle.jpg`, "/demo-photos/oranges.jpg", "/demo-photos/croissants.jpg", "/demo-photos/dairy.jpg", "/demo-photos/pantry.jpg"], main: ["restaurants"], opens: ["restaurants", "restaurants", "restaurants", "restaurants"], icons: ["grocery", "storefront", "shopping_cart", "inventory_2"], live: "market_order" },
-  Ri: { pack: "Ri", photos: [`${S}/rides/rides-night-city.jpg`, `${S}/rides/rides-backseat.jpg`, `${S}/rides/rides-driver.jpg`, "/travel-photos/city.jpg", "/travel-photos/skyline.jpg"], main: ["ride"], opens: ["ride", "my_rides", "ride", "messages"], icons: ["directions_car", "route", "location_on", "help"], live: "ride" },
-  Ta: { pack: "Ta", photos: [`${S}/rides/rides-backseat.jpg`, `${S}/rides/rides-driver.jpg`, `${S}/rides/rides-night-city.jpg`, `${S}/rides/rides-waiting.jpg`, "/travel-photos/city.jpg"], main: ["ride"], opens: ["ride", "my_rides", "ride", "messages"], icons: ["local_taxi", "route", "location_on", "help"], from: { S1: "Ri", S2: "Ri", S3: "Ri", S4: "Ri", List: "Ri" }, steps: ["pdRiStep1", "pdRiStep2", "pdRiStep3"], live: "ride" },
-  Sc: { pack: "Sc", photos: ["/demo-screens/nakhla-school.jpg", `${S}/school/school-teacher.jpg`, `${S}/school/school-graduation-1.jpg`, `${S}/academy/academy-graduation.jpg`, "/demo-screens/rawaq-library.jpg"], main: ["school"], opens: ["school", "school", "school", "school"], icons: ["newspaper", "schedule", "task_alt", "photo_library"], live: "school" },
-  Tr: { pack: "Tr", photos: ["/demo-screens/safra-caldera.jpg", "/travel-photos/oia.jpg", "/travel-photos/beach.jpg", "/travel-photos/suite.jpg", "/travel-photos/skyline.jpg"], main: ["stays", "explore"], opens: ["stays", "flights", "trips", "saved"], icons: ["bed", "flight", "luggage", "bookmark"] },
+  Se: { pack: "Se", photos: [`${S}/academy/academy-live.jpg`, "/demo-photos/home.jpg", `${S}/delivery/delivery-shop-owner.jpg`, `${S}/multi-vendor/zad-cafe.jpg`, "/travel-photos/city.jpg"], more: ["/stories/computers/computers-desk.jpg", "/stories/electronics/electronics-desk.jpg", "/travel-photos/skyline.jpg"], main: ["services"], opens: ["services", "services", "appointments", "messages"], icons: ["category", "calendar_month", "schedule", "chat"] },
+  Es: { pack: "Es", photos: ["/travel-photos/suite.jpg", "/travel-photos/room.jpg", "/travel-photos/skyline.jpg", "/travel-photos/city.jpg", "/travel-photos/oia.jpg"], more: ["/stories/furniture/furniture-home.jpg", "/stories/furniture/furniture-terrace.jpg", "/stories/decor/decor-room.jpg", "/stories/furniture/furniture-hero.jpg"], main: ["favorites", "search"], opens: ["search", "favorites", "search", "messages"], icons: ["home_work", "bookmark", "location_on", "call"] },
+  Ne: { pack: "Ne", photos: ["/travel-photos/city.jpg", `${S}/rides/rides-night-city.jpg`, "/travel-photos/skyline.jpg", `${S}/multi-vendor/zad-market-aisle.jpg`, "/demo-screens/nakhla-school.jpg"], more: ["/stories/decor/decor-reading.jpg", "/stories/electronics/electronics-phone.jpg"], main: ["articles"], opens: ["articles", "articles", "bookmarks", "search"], icons: ["newspaper", "trending_up", "bookmark", "category"] },
+  Ev: { pack: "Ev", photos: [`${S}/school/school-graduation-1.jpg`, `${S}/multi-vendor/zad-cafe.jpg`, "/travel-photos/beach.jpg", `${S}/rides/rides-night-city.jpg`, `${S}/academy/academy-graduation.jpg`], more: ["/stories/kids/kids-party.jpg", "/stories/flowers/flowers-table.jpg"], main: ["events"], opens: ["events", "tickets", "favorites", "events"], icons: ["event", "confirmation_number", "bookmark", "calendar_month"] },
+  Ch: { pack: "Ch", photos: [`${S}/multi-vendor/zad-market-aisle.jpg`, `${S}/delivery/delivery-boxes.jpg`, `${S}/school/school-teacher.jpg`, "/demo-photos/toast-bread.jpg", "/demo-photos/tomatoes.jpg"], more: ["/stories/kids/kids-school.jpg", "/demo-photos/yellow-lentils.jpg"], main: ["campaigns"], opens: ["campaigns", "campaigns", "my_donations", "notifications"], icons: ["volunteer_activism", "favorite", "receipt_long", "campaign"] },
+  De: { pack: "De", photos: [`${S}/delivery/delivery-boxes.jpg`, `${S}/delivery/delivery-shop-owner.jpg`, `${S}/rides/rides-night-city.jpg`, "/travel-photos/city.jpg", "/demo-photos/home.jpg"], more: ["/stories/rides/rides-driver.jpg", "/travel-photos/skyline.jpg"], main: ["send_parcel"], opens: ["send_parcel", "shipments", "send_parcel", "messages"], icons: ["send", "local_shipping", "package_2", "help"], from: {}, steps: ["stepOne", "stepTwo", "stepThree"], live: "shipment" },
+  Fo: { pack: "Fo", photos: ["/demo-screens/sofra-mezze.jpg", "/demo-photos/kofta.jpg", "/demo-photos/penne-arrabbiata.jpg", "/demo-photos/croissants.jpg", "/demo-photos/drinks.jpg"], more: ["/demo-photos/shish-tawook.jpg", "/demo-photos/baba-ghanoush.jpg", `${S}/multi-vendor/zad-cafe.jpg`], main: ["restaurants"], opens: ["restaurants", "restaurants", "restaurants", "restaurants"], icons: ["restaurant", "restaurant_menu", "storefront", "local_offer"], steps: ["foodStepOne", "foodStepTwo", "foodStepThree"], live: "food_order" },
+  Ma: { pack: "Ma", photos: [`${S}/multi-vendor/zad-market-aisle.jpg`, "/demo-photos/oranges.jpg", "/demo-photos/croissants.jpg", "/demo-photos/dairy.jpg", "/demo-photos/pantry.jpg"], more: ["/demo-photos/bananas.jpg", "/demo-photos/eggs.jpg", "/demo-photos/tomatoes.jpg"], main: ["restaurants"], opens: ["restaurants", "restaurants", "restaurants", "restaurants"], icons: ["grocery", "storefront", "shopping_cart", "inventory_2"], live: "market_order" },
+  Ri: { pack: "Ri", photos: [`${S}/rides/rides-night-city.jpg`, `${S}/rides/rides-backseat.jpg`, `${S}/rides/rides-driver.jpg`, "/travel-photos/city.jpg", "/travel-photos/skyline.jpg"], more: [`${S}/rides/rides-waiting.jpg`], main: ["ride"], opens: ["ride", "my_rides", "ride", "messages"], icons: ["directions_car", "route", "location_on", "help"], live: "ride" },
+  Ta: { pack: "Ta", photos: [`${S}/rides/rides-backseat.jpg`, `${S}/rides/rides-driver.jpg`, `${S}/rides/rides-night-city.jpg`, `${S}/rides/rides-waiting.jpg`, "/travel-photos/city.jpg"], more: ["/travel-photos/skyline.jpg"], main: ["ride"], opens: ["ride", "my_rides", "ride", "messages"], icons: ["local_taxi", "route", "location_on", "help"], from: { S1: "Ri", S2: "Ri", S3: "Ri", S4: "Ri", List: "Ri" }, steps: ["pdRiStep1", "pdRiStep2", "pdRiStep3"], live: "ride" },
+  Sc: { pack: "Sc", photos: ["/demo-screens/nakhla-school.jpg", `${S}/school/school-teacher.jpg`, `${S}/school/school-graduation-1.jpg`, `${S}/academy/academy-graduation.jpg`, "/demo-screens/rawaq-library.jpg"], more: ["/stories/kids/kids-school.jpg", `${S}/academy/academy-live.jpg`], main: ["school"], opens: ["school", "school", "school", "school"], icons: ["newspaper", "schedule", "task_alt", "photo_library"], live: "school" },
+  Tr: { pack: "Tr", photos: ["/demo-screens/safra-caldera.jpg", "/travel-photos/oia.jpg", "/travel-photos/beach.jpg", "/travel-photos/suite.jpg", "/travel-photos/skyline.jpg"], more: ["/travel-photos/room.jpg", "/travel-photos/city.jpg"], main: ["stays", "explore"], opens: ["stays", "flights", "trips", "saved"], icons: ["bed", "flight", "luggage", "bookmark"] },
   Ge: { pack: "Ge", photos: ["/travel-photos/city.jpg", `${S}/multi-vendor/zad-cafe.jpg`, "/travel-photos/skyline.jpg", "/travel-photos/beach.jpg", "/travel-photos/oia.jpg"], main: [], opens: [null, null, null, null], icons: ["info", "category", "photo_library", "call"] },
 };
 
 /** Every photo the designs use, for the gallery and the licence check (each CC0 or public domain, credited under public/). */
-export const PREMIUM_DESIGN_PHOTOS: readonly string[] = [...new Set(Object.values(PACKS).flatMap((p) => p.photos))];
+export const PREMIUM_DESIGN_PHOTOS: readonly string[] = [...new Set(Object.values(PACKS).flatMap((p) => [...p.photos, ...(p.more ?? [])]))];
+
+/**
+ * 243 The kinds whose seven designs each have their own photos, words and
+ * pages (the Studio audit's #4 and #5): each design opens on its own cover
+ * from the kind's photos and speaks in its own voice (words/design-voices.ts),
+ * and its pages after the home are the app's own screens in its look
+ * (lib/studio/designs.ts). A clinic and a gym aren't here: none of the
+ * platform's CC0 photos shows one, and a licence is the owner's call.
+ */
+export const DESIGNED_PACKS: ReadonlySet<Pack> = new Set<Pack>(["Ac", "In", "Sc", "St", "Re"]);
+
+/** 243 Whether the kind's designs each have their own photos, words and pages. */
+export function isDesignedKind(kind: ProjectKind | null): boolean {
+  return !!kind && DESIGNED_PACKS.has(packOf(kind).pack);
+}
+
+/** 243 The kind's pack as `design` draws it: five photos from its own place in the kind's photos, and its own words. */
+export function designedPack(p: KindPack, design: PremiumDesignId): KindPack {
+  if (!DESIGNED_PACKS.has(p.pack)) return p;
+  const pool = [...p.photos, ...(p.more ?? [])];
+  const at = PREMIUM_DESIGN_IDS.indexOf(design);
+  const photos = [0, 1, 2, 3, 4].map((i) => pool[(at + i) % pool.length]!) as unknown as KindPack["photos"];
+  const said = design === "warm" ? undefined : DESIGN_VOICES[p.pack]?.[design];
+  if (!said) return { ...p, photos };
+  const voice = new Map<AppWord, Record<Lang, string>>();
+  VOICE_FIELDS.forEach((field, i) => voice.set(packWord(p, field), { en: said.en[i]!, ar: said.ar[i]!, tr: said.tr[i]! }));
+  return { ...p, photos, voice };
+}
 
 /** The kind's words, photos, links and live card; a project without a kind gets the general ones. */
 export function packOf(kind: ProjectKind | null): KindPack {
@@ -196,15 +229,16 @@ export function packSteps(p: KindPack): readonly [AppWord, AppWord, AppWord] {
   return p.steps ?? ([`pd${p.pack}Step1`, `pd${p.pack}Step2`, `pd${p.pack}Step3`] as unknown as readonly [AppWord, AppWord, AppWord]);
 }
 
-/** The first photo of the kind (the system screens' photo look and the gallery's cover). */
-export function premiumCoverPath(kind: ProjectKind | null): string {
-  return packOf(kind).photos[0];
+/** The first photo of the kind (the system screens' photo look and the gallery's cover); 243 of the design's own photos. */
+export function premiumCoverPath(kind: ProjectKind | null, design?: PremiumDesignId): string {
+  const p = packOf(kind);
+  return (design ? designedPack(p, design) : p).photos[0];
 }
 
 // ——— The parts ———
 
 export const LANGS = ["en", "ar", "tr"] as const;
-type Lang = (typeof LANGS)[number];
+export type Lang = (typeof LANGS)[number];
 export const pad = (top: number, end: number, bottom = top, start = end) => ({ top, end, bottom, start });
 
 /** What a design writes with: the kind, the look's colours and the app's words in the dashboard's language with the others as translations. */
@@ -226,15 +260,18 @@ export interface Maker {
 }
 
 function maker(ctx: SectionContext, kind: ProjectKind | null, design: PremiumDesignId): Maker {
-  return makerOf(ctx, kind, PREMIUM_PALETTES[design]);
+  return makerOf(ctx, kind, PREMIUM_PALETTES[design], design);
 }
 
-/** 130.62 What a page is written with in any palette (a landing template's, in the project's own colour). */
-export function makerOf(ctx: SectionContext, kind: ProjectKind | null, palette: PremiumPalette): Maker {
-  const p = packOf(kind);
+/** 130.62 What a page is written with in any palette (a landing template's, in the project's own colour); 243 a design's own photos and words. */
+export function makerOf(ctx: SectionContext, kind: ProjectKind | null, palette: PremiumPalette, design?: PremiumDesignId): Maker {
+  const p = design ? designedPack(packOf(kind), design) : packOf(kind);
   const lang: Lang = ctx.lang ?? "en";
   const app = ctx.app ?? "";
-  const word = (l: Lang, w: AppWord) => appWord(l, w, app || appWord(l, "pdGeKicker", ""));
+  const word = (l: Lang, w: AppWord) => {
+    const own = p.voice?.get(w)?.[l];
+    return own !== undefined ? own.replaceAll("{app}", app || appWord(l, "pdGeKicker", "")) : appWord(l, w, app || appWord(l, "pdGeKicker", ""));
+  };
   const say = (w: AppWord, field = "text") => {
     const translations: Translations = {};
     for (const l of LANGS) if (l !== lang) translations[l] = { [field]: word(l, w) };
@@ -1106,4 +1143,164 @@ export function premiumAbout(design: PremiumDesignId, kind: ProjectKind | null, 
     dark_background: c.darkPage,
     body: { id: m.id(), type: "column", padding: pad(0, 0, 28, 0), children: [card, head(m, "pdWhy", null), why, head(m, "pdLook", null), ...gallery(m, "bento"), ...testimonials(m, "stacked")] },
   };
+}
+
+/**
+ * 243 What each design puts over the app's own screens on its pages after the
+ * home (the Studio audit's #5: they were the kind's templates in other
+ * colours): the screen's name in the design's own way, with the design's
+ * words for the kind under it. Flat colours only, the design's photos.
+ * - Golden hour: the screen's name on one of the design's photos;
+ * - Garden: the kind's places as chips, the line under them;
+ * - After dark: a night band, the kicker in gold;
+ * - Clear water: a clear card, the screen's icon beside its name;
+ * - Editorial: a kicker, a large title and a hairline;
+ * - Bloom: a soft card with a round photo;
+ * - Monochrome luxe: the citron tag, oversized type and an ink rule.
+ */
+export type InnerBand = "photo" | "chips" | "night" | "note" | "editorial" | "thumb" | "index";
+export const INNER_BANDS: Record<PremiumDesignId, InnerBand> = { warm: "photo", fresh: "chips", evening: "night", ocean: "note", classic: "editorial", rose: "thumb", mono: "index" };
+
+export interface BandInput {
+  /** The screen's name (the page's title), or the app's on the account. */
+  title: { value: string; translations: Translations };
+  /** Which of the design's pages it is, so each takes another photo. */
+  at: number;
+  /** The screen's icon (its tab's). */
+  icon: string;
+}
+
+/** 243 The design's band over a screen of the kind's app. */
+export function premiumBand(design: PremiumDesignId, kind: ProjectKind | null, ctx: SectionContext, o: BandInput): StudioNode[] {
+  const m = maker(ctx, kind, design);
+  const { c } = m;
+  const named = (look: Partial<StudioNode>): StudioNode => ({ id: m.id(), type: "text", text: o.title.value, translations: o.title.translations, max_lines: 2, ...look });
+  const kicker = packWord(m.p, "Kicker");
+  const line = packWord(m.p, "Line");
+  const photo = m.photo((o.at % 4) + 1);
+  const box = pad(12, 16, 4, 16);
+  switch (INNER_BANDS[design]) {
+    case "photo":
+      return [
+        {
+          id: m.id(),
+          type: "photo_hero",
+          name: o.title.value,
+          ...(photo ? { image_url: photo } : {}),
+          height: 150,
+          radius: 24,
+          margin: box,
+          background: c.deep,
+          // One even shade over the photo, for the words.
+          scrim: { color: c.shade, from: 0.5, middle: 0.5, at: 50, to: 0.5 },
+          align: "end",
+          gap: 4,
+          padding: pad(16, 18),
+          children: [text(m, kicker, { color: c.accent, dark_color: c.accent, font: { size: 11, weight: 800, letter_spacing: 1.6, uppercase: true } }), named({ color: "#FFFFFF", dark_color: "#FFFFFF", font: { size: 24, weight: 800, line_height: 1.1 } })],
+        },
+      ];
+    case "chips":
+      return [
+        {
+          id: m.id(),
+          type: "row",
+          name: o.title.value,
+          scroll: true,
+          gap: 8,
+          padding: pad(12, 16, 2, 16),
+          children: [1, 2, 3, 4].map((i) => badge(m, packWord(m.p, `S${i}` as Field), "outline", { icon: m.p.icons[i - 1], color: c.brand, dark_color: c.darkBrand, ...(m.opens(i - 1) ? { action: m.opens(i - 1) } : {}) })),
+        },
+        text(m, line, { ...mutedOf(m), font: { size: 14, line_height: 1.4 }, padding: pad(8, 20, 4, 20) }),
+      ];
+    case "night":
+      return [
+        {
+          id: m.id(),
+          type: "column",
+          name: o.title.value,
+          gap: 6,
+          radius: 24,
+          background: c.deep,
+          dark_background: c.darkSurface,
+          margin: box,
+          padding: pad(18, 18),
+          children: [
+            text(m, kicker, { color: c.accent, dark_color: c.accent, font: { size: 11, weight: 800, letter_spacing: 1.8, uppercase: true } }),
+            named({ color: "#FFFFFF", dark_color: c.darkInk, font: { size: 24, weight: 800, line_height: 1.1 } }),
+            text(m, line, { color: c.darkMuted, dark_color: c.darkMuted, font: { size: 13.5, line_height: 1.4 } }),
+          ],
+        },
+      ];
+    case "note":
+      return [
+        {
+          id: m.id(),
+          type: "row",
+          name: o.title.value,
+          gap: 12,
+          cross: "center",
+          radius: 18,
+          ...surfaceOf(m),
+          border_color: c.line,
+          dark_border_color: c.darkLine,
+          border_width: 1,
+          margin: box,
+          padding: pad(14, 14),
+          children: [
+            { id: m.id(), type: "row", width: 44, height: 44, radius: 22, align: "center", cross: "center", background: c.page, dark_background: c.darkPage, children: [{ id: m.id(), type: "icon", icon: o.icon, icon_size: 22, color: c.brand, dark_color: c.darkBrand }] },
+            { id: m.id(), type: "column", width: "fill", gap: 2, children: [named({ ...inkOf(m), max_lines: 1, font: { size: 17, weight: 800 } }), text(m, line, { ...mutedOf(m), max_lines: 2, font: { size: 13, line_height: 1.35 } })] },
+          ],
+        },
+      ];
+    case "editorial":
+      return [
+        {
+          id: m.id(),
+          type: "column",
+          name: o.title.value,
+          gap: 8,
+          padding: pad(16, 20, 6, 20),
+          children: [
+            text(m, kicker, { color: c.accent, dark_color: c.accent, font: { size: 11, weight: 700, letter_spacing: 2.2, uppercase: true } }),
+            named({ ...inkOf(m), font: { size: 32, weight: 700, line_height: 1.05, letter_spacing: -0.4 } }),
+            { id: m.id(), type: "row", height: 1, background: c.ink, dark_background: c.darkInk, margin: pad(6, 0, 2, 0), children: [] },
+            text(m, line, { ...mutedOf(m), font: { size: 14, line_height: 1.45 } }),
+          ],
+        },
+      ];
+    case "thumb":
+      return [
+        {
+          id: m.id(),
+          type: "row",
+          name: o.title.value,
+          gap: 12,
+          cross: "center",
+          radius: 26,
+          ...surfaceOf(m),
+          shadow: "light",
+          margin: box,
+          padding: pad(10, 14, 10, 10),
+          children: [
+            ...(photo ? [{ id: m.id(), type: "image" as const, image_url: photo, width: 64, height: 64, radius: 32, fit: "cover" as const }] : []),
+            { id: m.id(), type: "column", width: "fill", gap: 3, children: [named({ ...inkOf(m), max_lines: 1, font: { size: 17, weight: 800 } }), text(m, line, { ...mutedOf(m), max_lines: 2, font: { size: 13, line_height: 1.35 } })] },
+          ],
+        },
+      ];
+    case "index":
+      return [
+        {
+          id: m.id(),
+          type: "column",
+          name: o.title.value,
+          gap: 10,
+          padding: pad(16, 20, 6, 20),
+          children: [
+            monoTag(m, kicker),
+            named({ ...inkOf(m), font: { size: 36, weight: 800, line_height: 1, letter_spacing: -1.2, family: DISPLAY_FONT } }),
+            { id: m.id(), type: "row", height: 2, background: c.ink, dark_background: c.darkInk, children: [] },
+          ],
+        },
+      ];
+  }
 }

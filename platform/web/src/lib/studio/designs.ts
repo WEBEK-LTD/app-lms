@@ -2,7 +2,8 @@ import type { Appearance, ITEMS_LAYOUTS, Languages, LayoutContent, LayoutPage, L
 import type { StudioDemoId } from "../demo/constants";
 import { DEMO_BRANDS } from "../demo/content";
 import { DEMO_TAB_BARS } from "../demo/screens";
-import { demoPageTabs, demoScreenPages, demoTabPages } from "./demo-pages";
+import { demoPageTabs, demoScreenPages, demoTabPages, isSignOut, tabScreen, type DemoTabPage } from "./demo-pages";
+import { kindTabs } from "../pages/defaults";
 import { demoTemplateId, studioDemoOf } from "./demo-templates";
 import { DESIGN_FILE_FORMAT, DESIGN_FILE_VERSION, type DesignFile } from "./design-file";
 import { TEMPLATES, templatesFor, type ProjectKind, type SectionContext } from "./sections";
@@ -12,7 +13,7 @@ import { THEME_CHROME } from "./demo-designs/chrome";
 import { mainLookOf, signatureDesign, signatureLooksOf } from "./demo-designs";
 import { signatureTemplateId, type SignatureLook } from "./demo-designs/signature";
 // 130.30 The whole designs, premium for every kind.
-import { isPremiumDesign, NEW_PREMIUM_DESIGNS, premiumAbout, premiumCoverPath, premiumHome, PREMIUM_BARS, PREMIUM_COURSE_SCREENS, PREMIUM_PALETTES, type PremiumDesignId } from "./premium-designs";
+import { INNER_BANDS, isDesignedKind, isPremiumDesign, NEW_PREMIUM_DESIGNS, premiumAbout, premiumBand, premiumCoverPath, premiumHeader, premiumHome, PREMIUM_BARS, PREMIUM_COURSE_SCREENS, PREMIUM_PALETTES, type PremiumDesignId } from "./premium-designs";
 import { yallappPhoto } from "./photo-food";
 
 /**
@@ -119,6 +120,8 @@ export interface WholeDesign {
   kind?: { appType: string; vertical: string | null };
   /** 130.30 The kind a premium design's home and about page are made for (null: a project without one). */
   project?: ProjectKind | null;
+  /** 243 Its pages after the home and the about page are the kind's own screens in its look (premiumScreenPages), with the kind's tabs opening them. */
+  screens?: boolean;
 }
 
 /** The pages of a design laid out this way: its first page, then the kind's other templates, the brand page and contact. */
@@ -154,11 +157,14 @@ export function designsFor(kind: ProjectKind | null): WholeDesign[] {
         ]
       : [];
   // 130.30 Each look premium: its home made for the kind first, then the kind's pages, the about page and contact.
+  // 243 A kind whose designs each have their own words and photos: the home, the about page and the app's own screens in the look.
+  if (isDesignedKind(kind)) return [...first, ...DESIGN_THEMES.map((theme) => ({ id: `yallapp-${theme.id}`, theme, templates: [PREMIUM_HOME, "brand"], project: kind, screens: true }))];
   return [...first, ...DESIGN_THEMES.map((theme) => ({ id: `yallapp-${theme.id}`, theme, templates: [PREMIUM_HOME, ...pagesFor(own, theme.layout)], project: kind }))];
 }
 
 /** 120.4 How many pages a whole design has: a demo's, its home, its tabs' pages and those around its other screens. */
 export function designPageCount(design: WholeDesign, demoTabs?: readonly LayoutTab[] | null): number {
+  if (design.screens) return design.templates.length + premiumScreenPages(design, { brand: "#000000", source: null, w: () => "", newId: () => "n" }).pages.length;
   if (!design.demo || !demoTabs) return design.templates.length;
   const ctx: SectionContext = { brand: "#000000", source: null, w: () => "", newId: () => "n", demo: design.demo, ...(design.look ? { look: design.look } : {}) };
   return design.templates.length + demoTabPages(demoTabs, ctx).length + demoScreenPages(design.kind ?? { appType: "" }, demoTabs, ctx, new Set(["home"])).length;
@@ -231,7 +237,7 @@ function designPage(design: WholeDesign, id: string, made: SectionContext): Stud
 function premiumLook(theme: DesignTheme, kind: ProjectKind | null, ctx: SectionContext): Pick<NonNullable<DesignFile["look"]>, "secondary_color" | "tab_bar" | "screens"> {
   const id = theme.id as PremiumDesignId;
   const system = structuredClone(THEME_CHROME[id]!.system);
-  const photo = system.look === "photo" ? yallappPhoto(ctx, premiumCoverPath(kind)) : null;
+  const photo = system.look === "photo" ? yallappPhoto(ctx, premiumCoverPath(kind, id)) : null;
   if (photo) system.image_url = photo;
   // 130.60 An academy's course screens in the look, where the design has them.
   const courses = kind?.type === "lms" ? PREMIUM_COURSE_SCREENS[id] : undefined;
@@ -257,6 +263,54 @@ export function designName(design: WholeDesign, words: DesignWords): string {
 }
 
 /**
+ * 243 A premium design's pages around the kind's own screens (the Studio
+ * audit's #5): one for each of the kind's tabs (its list, its orders, the
+ * account) and for each other screen of its app (the cart, a course, a
+ * product, the settings), as a demo has them (lib/studio/demo-pages.ts), each
+ * in the design's look: its page header in the design's colours, its page
+ * and night, and over each tab's screen the design's own band
+ * (premiumBand). The account keeps its Sign out, after the band. `tabs`: the
+ * kind's tabs opening these pages.
+ */
+export function premiumScreenPages(design: WholeDesign, made: SectionContext): { tabs: LayoutTab[]; pages: DemoTabPage[]; tabPages: number } {
+  const kind = design.project ?? null;
+  const id = design.theme.id as PremiumDesignId;
+  if (!kind || !isPremiumDesign(id)) return { tabs: [], pages: [], tabPages: 0 };
+  const tabs = kindTabs({ appType: kind.type, vertical: kind.vertical });
+  const ctx: SectionContext = { ...made, demo: undefined, look: undefined };
+  const own = demoTabPages(tabs, ctx);
+  const icons = new Map(tabs.filter((t) => tabScreen(t)).map((t) => [t.id, t.icon] as const));
+  const others = demoScreenPages({ appType: kind.type, vertical: kind.vertical }, tabs, ctx, new Set(["home", "brand", ...own.map((p) => p.slug)]));
+  const c = PREMIUM_PALETTES[id];
+  const style = THEME_CHROME[id]?.pages ?? "large";
+  const styled = (page: DemoTabPage, at: number): DemoTabPage => {
+    const studio = page.studio;
+    const icon = icons.get(page.slug);
+    const account = studio.screen === "account";
+    const titled = { value: page.title, translations: Object.fromEntries(Object.entries(page.translations ?? {}).map(([l, t]) => [l, { text: (t as { title?: string }).title ?? page.title }])) };
+    const title = account && made.app ? { value: made.app, translations: {} } : titled;
+    const band = icon ? premiumBand(id, kind, made, { title, at, icon }) : [];
+    // Where the band carries the screen's name, the header carries the app's (its logo), not the name twice.
+    const named = band.length > 0 && INNER_BANDS[id] !== "chips";
+    const header = studio.header
+      ? premiumHeader(id, design.theme.header ?? "logo_actions", style, { ...(named ? {} : { title: studio.header.title, ...(studio.header.translations ? { translations: studio.header.translations } : {}) }), buttons: ["notifications"] })
+      : undefined;
+    return {
+      ...page,
+      studio: {
+        ...studio,
+        ...(header ? { header } : {}),
+        background: c.page,
+        dark_background: c.darkPage,
+        // 167 The account keeps its Sign out, after the design's own elements.
+        body: { ...studio.body, children: [...band, ...(studio.body.children ?? []).filter(isSignOut)] },
+      },
+    };
+  };
+  return { tabs: demoPageTabs(tabs, ctx), pages: [...own, ...others].map(styled), tabPages: own.length };
+}
+
+/**
  * A whole design made for this project, as a design file (its pages with
  * the project's name and lists). 120 A demo's has the demo's pages after its
  * home too, one per tab of `demoTabs` (the demo's own) opening a screen.
@@ -265,6 +319,14 @@ export function makeDesign(design: WholeDesign, ctx: SectionContext, words: Desi
   // 128 A demo's pages in its own look (lib/studio/demo-designs).
   const made: SectionContext = { ...ctx, brand: design.theme.accent, ...(design.demo ? { demo: design.demo } : {}), ...(design.look ? { look: design.look } : {}) };
   const pages: DesignFile["pages"] = design.templates.map((id, i) => ({ slug: i === 0 ? "home" : id, title: i === 0 ? words.home : words.template(id), studio: designPage(design, id, made) }));
+  // 243 The kind's own screens in the look, after the home (Editorial: after its about page too) and the tabs opening them.
+  const screens = design.screens ? premiumScreenPages(design, made) : null;
+  if (screens) {
+    const [home, ...rest] = pages;
+    const tabbed = screens.pages.slice(0, screens.tabPages);
+    const after = screens.pages.slice(screens.tabPages);
+    pages.splice(0, pages.length, home!, ...(design.theme.id === "classic" ? [...rest, ...tabbed] : [...tabbed, ...rest]), ...after);
+  }
   if (design.demo && demoTabs) {
     pages.push(...demoTabPages(demoTabs, made));
     // 120.4 And every other screen of the app.
@@ -285,6 +347,8 @@ export function makeDesign(design: WholeDesign, ctx: SectionContext, words: Desi
       ...(!design.demo && THEME_CHROME[design.theme.id] ? { screens: { system: structuredClone(THEME_CHROME[design.theme.id]!.system) } } : {}),
       // 130.30 A premium design's second colour, floating bar and the photo look on the kind's photo.
       ...(!design.demo && isPremiumDesign(design.theme.id) ? premiumLook(design.theme, design.project ?? null, ctx) : {}),
+      // 243 The kind's tabs opening the design's pages: applied, its pages take the project's around the same screens.
+      ...(screens ? { tabs: screens.tabs } : {}),
     },
     pictures: {},
     fonts: [],

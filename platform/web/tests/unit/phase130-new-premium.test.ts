@@ -131,7 +131,8 @@ describe("130.60 Monochrome luxe: a new premium whole design for every kind, aft
       for (const n of live) expect(n.visibility).toBe("signed_in");
       // A premium header on every page, the night designed.
       for (const page of file.pages) {
-        expect(page.studio.header?.style, `${kind.id} › ${page.slug}`).toBeTruthy();
+        // 243 Not over a screen that draws its own top (the account, a course, a product).
+        if (!page.studio.screen || page.studio.header) expect(page.studio.header?.style, `${kind.id} › ${page.slug}`).toBeTruthy();
         expect(page.studio.dark_background).toBe(PREMIUM_PALETTES.mono.darkPage);
       }
       expect(home.header?.style).toBe("brand");
