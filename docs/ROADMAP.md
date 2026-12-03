@@ -5264,3 +5264,20 @@ An owner's site on LiteSpeed (cPanel) answered `/wp-json/yallapp/v1/config` with
 | [x] | 241.5 App: `rest_base` in the build config; with a `?rest_route=` base every request is `…/?rest_route=/yallapp/v1/<path>&<params>` (a path's own query included); a 404 that isn't JSON from a /wp-json/ base is asked again once on `?rest_route=`, and the app keeps that form for the site | `rest_route_test.dart` |
 | [x] | 241.6 The dashboard preview's web build is rebuilt with 241.5; store apps get it with release 16 (CLIENT_APP_RELEASE unchanged) | — |
 | [ ] | 241.7 For the owner: release plugin 0.4.56 in Admin › App & plugin versions | — |
+
+## Phase 242: An app opens its own site only; its blog is native (plugin 0.4.57)
+
+The owner's rule: on every WordPress app, the blog is the app's own site's posts, read in the app's own article screen (a list and a native article, never a link or a web view), or the articles written in the Yallapp dashboard; and the app never opens a website other than the ones the owner set in the dashboard (the app's site, and the addresses typed into dashboard fields: buttons, the web tab, social links, notification links). Checkout pages stay as they are; live-class join links are the other exception.
+
+| Done | What | Tests |
+| --- | --- | --- |
+| [x] | 242.1 Plugin: an article is always `native` with its processed HTML, whatever the lesson display setting says; `webview_url` is always null. The app's article screen has no web view and no "open on the website" button, and renders an older server's `webview` article natively | `news-test.php`, `news_test.dart`, `own_site_only_test.dart` |
+| [x] | 242.2 The native article in every WordPress app: the Studio `posts` source and the default layout's "Latest posts" open the article screen (`item` action, source `articles`; "See all": the articles screen); `/article/{id}` is a route of every app type, and `article` a link kind of every type (docs/api/app-links.json, lib/links/table.ts); a post's address opens it on every app type (plugin `Link_Paths`); WordPress academies, shops and bookings can open the articles screen (lib/pages/sources.ts); the premium academy's Blog tab is the articles screen | `api-test.php`, `own-site-only.test.ts`, `studio-academy-template.test.ts`, `own_site_only_test.dart` |
+| [x] | 242.3 Links in article and lesson text: the app's site opens in the app (`/open`, `GET /links/resolve`), phone, email and text links as before, any other site opens nothing and says "This link opens outside the app, so it's blocked." (en, ar, tr) | `own_site_only_test.dart` |
+| [x] | 242.4 Web pages and the web tab stay on their own address, the app's site and Yallapp's; links to other sites are blocked (checkout pages as before); `/open?url=` takes the app's site only | `url_policy_test.dart`, `own_site_only_test.dart` |
+| [x] | 242.5 An RSS feed must be on the app's own site (with or without `www.`) | `news-feed.test.ts`, `own-site-only.test.ts` |
+| [x] | 242.6 Addresses that come with content (chat and lesson attachments, a course's website, certificates, school files, an event's online link) open only on the app's site or Yallapp's; live classes also on meeting hosts (Zoom, Meet, Teams, Webex, Whereby, Jitsi, GoToMeeting, Livestorm). The exchange rates' source on the payment page is plain text | `own_site_only_test.dart`, `world-currencies.spec.ts` |
+| [x] | 242.7 One check in the app, `isAllowedUrl` (lib/core/web/url_policy.dart): page actions and notification links (owner-set), web pages, web tabs and `/open` | `url_policy_test.dart` |
+| [x] | 242.8 The dashboard preview's web build is rebuilt; store apps get it with release 16 (CLIENT_APP_RELEASE unchanged) | — |
+| [ ] | 242.10 For the owner: release plugin 0.4.57 in Admin › App & plugin versions (after 0.4.56, ROADMAP 241.7) | — |
+| [ ] | 242.9 Articles written in the dashboard as a second source for WordPress apps (the plugin merges them into /news/*): its own PR | — |

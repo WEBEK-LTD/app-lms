@@ -111,11 +111,13 @@ void main() {
           clean('article');
           expect(find.text('Why now', findRichText: true), findsOneWidget);
           expect(find.textContaining('By Ayla Demir'), findsOneWidget);
-          await tester.scrollUntilVisible(
-            find.text('Read on the website'),
-            200,
-            scrollable: find.byType(Scrollable).first,
+          // 242 Native to the end: no link out to the site.
+          expect(find.text('Read on the website'), findsNothing);
+          await tester.drag(
+            find.byType(Scrollable).first,
+            const Offset(0, -2000),
           );
+          await TestApp.settle(tester);
           clean('article end');
           router.pop();
           await TestApp.settle(tester);
@@ -211,19 +213,24 @@ void main() {
     expect(api.articleQueries.last.category, '7');
   });
 
-  testWidgets('an article in web view mode opens its page', (tester) async {
-    usePhone(tester);
-    final api = newsApi()..article = articleJson(renderMode: 'webview');
-    final app = newsApp(api);
-    await app.pump(tester);
-    app.container.read(appRouterProvider).push(Paths.article('1042'));
-    await TestApp.settle(tester);
-    expect(tester.takeException(), isNull);
-    expect(
-      app.webViews.requests.map((r) => r.url.toString()),
-      contains('https://harbour.example/night-ferries'),
-    );
-  });
+  testWidgets(
+    '242 an article an older plugin marks for web view still shows natively',
+    (tester) async {
+      usePhone(tester);
+      final api = newsApi()..article = articleJson(renderMode: 'webview');
+      final app = newsApp(api);
+      await app.pump(tester);
+      app.container.read(appRouterProvider).push(Paths.article('1042'));
+      await TestApp.settle(tester);
+      expect(tester.takeException(), isNull);
+      expect(
+        app.webViews.requests.map((r) => r.url.toString()),
+        isNot(contains('https://harbour.example/night-ferries')),
+      );
+      expect(find.text('Why now', findRichText: true), findsOneWidget);
+      expect(find.text('Read on the website'), findsNothing);
+    },
+  );
 
   testWidgets('Settings offers the breaking news switch when the site pushes', (
     tester,
@@ -306,7 +313,8 @@ void main() {
         const ItemRef(source: ItemSource.articles, id: '5'),
         AppType.lms,
       ),
-      isNull,
+      // 242 A site's posts open natively in every app type.
+      '/article/5',
     );
     expect(
       categoryLocation(ItemSource.articles, AppType.news, 7),

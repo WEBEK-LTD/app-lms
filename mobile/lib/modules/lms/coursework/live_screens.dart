@@ -6,13 +6,13 @@ import '../../../core/api/models/models.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/routing/paths.dart';
-import '../../../core/services/external_links.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/common.dart';
 import '../../shared/account/account_scaffold.dart';
 import 'coursework_providers.dart';
+import '../../../core/web/url_policy.dart';
 
 /// 112.5 Live classes of courses managed in Yallapp: one class (when it
 /// starts, the academy's notes, joining from 15 minutes before it starts in
@@ -31,7 +31,9 @@ class LiveSessionScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(liveSessionProvider(liveId));
     final live = state.value;
-    final open = ref.read(openExternalProvider);
+    // 242 A live class may send people to its meeting (Zoom, Meet…).
+    Future<bool> open(String url) =>
+        openAllowedUrl(context, url, liveClass: true);
     return AccountScaffold(
       title: live?.title ?? context.l10n.liveClass,
       footer: live == null

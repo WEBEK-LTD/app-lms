@@ -123,7 +123,7 @@ export interface PlatformDefinition {
    * Cleans what the client typed (a shop address into its host, for
    * example); returns errors by field name when something is wrong.
    */
-  normalize(values: Record<string, string>): { values: Record<string, string> } | { errors: Record<string, string> };
+  normalize(values: Record<string, string>, context?: { siteUrl: string | null }): { values: Record<string, string> } | { errors: Record<string, string> };
   create(values: Record<string, string>, deps: PlatformDeps): PlatformConnector;
   /** 25 Connected with OAuth instead of fields (`fields` is then empty). */
   oauth?: PlatformOAuth;

@@ -15,6 +15,7 @@ import '../routing/paths.dart';
 import '../storage/local_settings.dart';
 import 'external_links.dart';
 import 'push_service.dart';
+import '../web/url_policy.dart';
 
 /// True when this build and the site both support push notifications.
 final pushEnabledProvider = Provider<bool>((ref) {
@@ -103,7 +104,7 @@ final pushNavigationProvider = Provider<void>((ref) {
     // 44 Which notifications people open, for the owner's statistics.
     ref.read(analyticsProvider).pushOpened(data);
     // 85.2 A campaign's web page opens in the browser, over Home.
-    final outside = pushOutsideLink(data);
+    final outside = pushOutsideLink(data, ref.read(urlContextProvider));
     if (outside != null) {
       unawaited(ref.read(openExternalProvider)(outside));
       return;

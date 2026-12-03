@@ -265,14 +265,14 @@ void main() {
 
     api.liveSession = liveSessionJson(
       status: 'live',
-      joinUrl: 'https://meet.test/abc',
+      joinUrl: 'https://meet.google.com/abc-defg-hij',
     );
     app.container.read(appRouterProvider).pop();
     await TestApp.settle(tester);
     await push(app, tester, Paths.liveSession(17));
     expect(find.text('On now'), findsOneWidget);
     await tapKey(tester, 'live-join');
-    expect(opened, ['https://meet.test/abc']);
+    expect(opened, ['https://meet.google.com/abc-defg-hij']);
   });
 
   testWidgets('112.5 the student\'s live classes', (tester) async {

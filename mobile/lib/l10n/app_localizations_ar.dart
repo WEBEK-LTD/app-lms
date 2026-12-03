@@ -2653,6 +2653,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get articleOpenOnSite => 'اقرأ على الموقع';
 
   @override
+  String get linkBlocked => 'اللينك ده بيفتح برّه التطبيق، فمش هيتفتح.';
+
+  @override
   String get notifyBreakingNews => 'الأخبار العاجلة';
 
   @override

@@ -176,15 +176,15 @@ class Articles {
 			return null;
 		}
 		$processed = Html_Processor::process( Lesson_Renderer::the_content( $post ), (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
-		$mode      = $this->renderer->mode( $post, $processed['needs_webview'] );
+		// 242 A post always shows in the app's own article screen, never as the website in a web view
+		// (the owner's rule): whatever the lesson display settings say, its body is the processed HTML.
 		return array_merge(
 			$this->summary( $post ),
 			array(
-				'render_mode' => $mode,
-				'html'        => 'native' === $mode ? $processed['html'] : null,
-				// A public post: its own page, nobody needs to be signed in.
-				'webview_url' => 'webview' === $mode ? (string) get_permalink( $post ) : null,
-				'embeds'      => 'native' === $mode ? $processed['embeds'] : array(),
+				'render_mode' => 'native',
+				'html'        => $processed['html'],
+				'webview_url' => null,
+				'embeds'      => $processed['embeds'],
 			)
 		);
 	}

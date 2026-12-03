@@ -685,6 +685,7 @@
   "articleShare": "مشاركة",
   "articleBy": "بقلم {author}",
   "articleOpenOnSite": "اقرأ على الموقع",
+  "linkBlocked": "اللينك ده بيفتح برّه التطبيق، فمش هيتفتح.",
   "notifyBreakingNews": "الأخبار العاجلة",
   "wordingRestaurant": "المطعم",
   "menuTitle": "القائمة",

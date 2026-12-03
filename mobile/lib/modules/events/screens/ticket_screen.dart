@@ -9,7 +9,6 @@ import '../../../core/providers.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/routing/paths.dart';
-import '../../../core/services/external_links.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/palette.dart';
@@ -18,6 +17,7 @@ import '../../../core/widgets/common.dart';
 import '../data/events_providers.dart';
 import '../widgets/event_widgets.dart';
 import 'tickets_screen.dart';
+import '../../../core/web/url_policy.dart';
 
 /// One ticket, ready for the door: its QR code (drawn on the phone, so it
 /// works offline), its code to type, the holder, the event and its status.
@@ -228,7 +228,8 @@ class _TicketScreenState extends ConsumerState<TicketScreen> {
               PrimaryButton(
                 label: l10n.eventJoinOnline,
                 icon: AppIcons.online,
-                onPressed: () => openExternal(ticket.onlineUrl!),
+                onPressed: () =>
+                    openAllowedUrl(context, ticket.onlineUrl!, liveClass: true),
               ),
             ],
             const SizedBox(height: 16),

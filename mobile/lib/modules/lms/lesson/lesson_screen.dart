@@ -15,7 +15,6 @@ import '../../../core/auth/auth_controller.dart';
 import '../../../core/gate/app_gate.dart';
 import '../../../core/providers.dart';
 import '../../../core/routing/paths.dart';
-import '../../../core/services/external_links.dart';
 import '../../../core/services/screen_security.dart';
 import '../../../core/storage/local_settings.dart';
 import '../../../core/theme/app_icons.dart';
@@ -39,6 +38,7 @@ import '../learning/lesson_tools.dart';
 import 'video/watermark.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/services/review_prompt.dart';
+import '../../../core/web/url_policy.dart';
 
 /// Where a lesson sits in its course.
 class LessonPosition {
@@ -1052,7 +1052,8 @@ Future<void> openLessonAttachment(
     return;
   }
   if (!saved) {
-    await openExternal(url);
+    // 242 A lesson's file: on the app's site or Yallapp's only.
+    await openAllowedUrl(context, url);
     return;
   }
   final opened = await ref

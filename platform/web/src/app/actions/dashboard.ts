@@ -473,7 +473,7 @@ async function connectPlatform(
     typed[field.name] = value;
   }
   if (Object.keys(errors).length > 0) return { errors, values };
-  const normalized = definition.normalize(typed);
+  const normalized = definition.normalize(typed, { siteUrl: app.siteUrl });
   if ("errors" in normalized) {
     return { errors: Object.fromEntries(Object.entries(normalized.errors).map(([name, message]) => [`p_${name}`, message])), values };
   }

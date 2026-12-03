@@ -20,6 +20,7 @@ import 'order_screen.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/l10n/vertical_wording.dart';
+import '../../../core/web/url_policy.dart';
 
 /// "5 min ago", "3 h ago", "Yesterday", then the date.
 String timeAgo(DateTime time, {DateTime? now}) {
@@ -108,7 +109,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
 
   void _open(InboxNotification n) {
     // 85.2 A campaign's web page opens in the browser.
-    final outside = pushOutsideLink(n.target);
+    final outside = pushOutsideLink(n.target, ref.read(urlContextProvider));
     if (outside != null) {
       ref.read(openExternalProvider)(outside);
       return;

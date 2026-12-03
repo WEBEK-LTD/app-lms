@@ -39,6 +39,7 @@ import '../widgets/bundle_cards.dart';
 import '../cart/course_cart.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/services/share_links.dart';
+import '../../../core/web/url_policy.dart';
 
 /// A course page with overview, curriculum, reviews summary, wishlist and
 /// the main action decided by [resolveCourseCta] (design: CourseDetail).
@@ -194,7 +195,11 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen>
       if (inApp) {
         await context.push(
           Paths.web,
-          extra: WebPageArgs(url: link.url, title: context.l10n.checkout),
+          extra: WebPageArgs(
+            url: link.url,
+            title: context.l10n.checkout,
+            checkout: true,
+          ),
         );
         if (mounted) invalidateCourse(ref, course.id);
       } else {
@@ -1681,7 +1686,7 @@ class _PasswordBar extends StatelessWidget {
               label: l10n.courseOpenOnWebsite,
               icon: AppIcons.openInNew,
               height: 54,
-              onPressed: () => openExternal(website),
+              onPressed: () => openAllowedUrl(context, website),
             ),
           ],
         ],
@@ -1774,7 +1779,7 @@ class _MembershipBar extends StatelessWidget {
               label: l10n.courseMembershipWebsite,
               icon: AppIcons.openInNew,
               height: 54,
-              onPressed: () => openExternal(website),
+              onPressed: () => openAllowedUrl(context, website),
             ),
           ],
         ],
@@ -1876,7 +1881,7 @@ class CourseCompletedBanner extends StatelessWidget {
               label: l10n.viewCertificate,
               icon: AppIcons.certificate,
               height: 46,
-              onPressed: () => openExternal(certificate),
+              onPressed: () => openAllowedUrl(context, certificate),
             ),
           ],
         ],

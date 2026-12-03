@@ -273,6 +273,13 @@ by side with every other template's home (header, hero, card shape, section
 order, tab bar, type scale) before it ships; one that could be made by
 recolouring another has failed.
 
+Roadmap 242 (the owner's rule): an app opens its own site only. A
+WordPress app's blog is its site's posts in the app's own article screen,
+on every app type; links to other sites in articles, lessons, web pages and
+content are blocked (checkout and live classes excepted); an RSS feed must
+be on the app's site. Dashboard articles as a second source for WordPress
+apps follow in their own PR (242.9).
+
 Roadmap 241: sites whose host doesn't serve /wp-json/ (a LiteSpeed HTML
 404) work on WordPress's `?rest_route=` form: plugin 0.4.56 reports its REST
 base, Yallapp finds the form the site answers on and keeps it for its own

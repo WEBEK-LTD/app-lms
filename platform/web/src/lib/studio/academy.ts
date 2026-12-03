@@ -272,13 +272,8 @@ export const ACADEMY_PROJECT: TemplateProject = {
       t.id === "courses" ? { ...t, label: "Explore", icon: "explore" } : t.id === "learning" ? { ...t, label: "Your courses", icon: "play_circle" } : t,
     );
     if (!site) return out;
-    // The site's blog in the app: the page alone, its own header and footer hidden, its links kept in the app.
-    const blog: LayoutTab = {
-      id: "blog",
-      label: "Blog",
-      icon: "auto_stories",
-      target: { type: "url", url: `${site}/blog/`, open_in: "in_app", web: { hide_header: true, hide_footer: true, links_inside: true } },
-    };
+    // 242 The site's blog in the app's own articles screen (its posts, read natively), never the blog page in a web view.
+    const blog: LayoutTab = { id: "blog", label: "Blog", icon: "auto_stories", target: { type: "screen", screen: "articles" } };
     const at = out.findIndex((t) => t.id === "courses");
     out.splice(at === -1 ? Math.max(out.length - 1, 0) : at + 1, 0, blog);
     return out;

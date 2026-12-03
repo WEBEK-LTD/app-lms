@@ -6,7 +6,6 @@ import '../../../core/api/models/models.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/providers.dart';
-import '../../../core/services/external_links.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/widgets/buttons.dart';
@@ -22,6 +21,7 @@ import '../teachers/teacher_widgets.dart' show LabeledField;
 import '../learning/rubric_widgets.dart';
 import '../data/lms_providers.dart';
 import 'coursework_providers.dart';
+import '../../../core/web/url_policy.dart';
 
 /// 112.5 An assignment of a course managed in Yallapp: its instructions and
 /// files, the due date, what the student handed in and the teacher's grade
@@ -193,7 +193,7 @@ class _AssignmentBodyState extends ConsumerState<_AssignmentBody> {
             SettingsTile(
               icon: AppIcons.file,
               title: attachment.name,
-              onTap: () => ref.read(openExternalProvider)(attachment.url),
+              onTap: () => openAllowedUrl(context, attachment.url),
             ),
         ],
         if (submission != null) ...[

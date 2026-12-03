@@ -17,6 +17,7 @@ import 'screens/service_screen.dart';
 import 'screens/services_screen.dart';
 // 130.21 The system screens' premium look.
 import '../../core/widgets/premium_chrome.dart' show SystemScreenArea;
+import '../news/news_routes.dart' show articlesTabScreen;
 
 /// The Bookings module: home, services, appointments and the account as
 /// tabs, and the service and appointment pages. 27 A gym's or studio's
@@ -34,6 +35,8 @@ final bookingsModule = AppModule(
   defaultTabs: (config) =>
       config?.bookings?.classes == null ? _defaultTabs : _classTabs,
   screenLocation: (screen, config) => switch (screen) {
+    // 242 The site's blog.
+    BuiltInScreen.articles => Paths.articles,
     BuiltInScreen.courses ||
     BuiltInScreen.search ||
     BuiltInScreen.services => Paths.services,
@@ -49,7 +52,6 @@ final bookingsModule = AppModule(
     BuiltInScreen.favorites ||
     BuiltInScreen.messages ||
     BuiltInScreen.cart ||
-    BuiltInScreen.articles ||
     BuiltInScreen.bookmarks ||
     BuiltInScreen.events ||
     BuiltInScreen.tickets => null,
@@ -126,6 +128,8 @@ final _classTabs = [
 
 List<TabScreen> _screens() => [
   TabScreen(Paths.home, (state) => const BookingsHomeScreen()),
+  // 242 The site's blog: its posts, natively.
+  articlesTabScreen(),
   TabScreen(
     Paths.services,
     (state) => ServicesScreen(

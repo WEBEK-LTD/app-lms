@@ -158,7 +158,11 @@ class _CourseCartScreenState extends ConsumerState<CourseCartScreen>
       if (inApp) {
         await context.push(
           Paths.web,
-          extra: WebPageArgs(url: link.url, title: context.l10n.checkout),
+          extra: WebPageArgs(
+            url: link.url,
+            title: context.l10n.checkout,
+            checkout: true,
+          ),
         );
         if (mounted) await _afterCheckout();
       } else {

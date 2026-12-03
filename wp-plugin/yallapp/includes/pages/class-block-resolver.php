@@ -803,10 +803,13 @@ class Block_Resolver {
 				'image_url'   => $image ? $image : null,
 				'price_label' => null,
 				'badge'       => null,
+				// 242 The app's own article screen, never the post's page on the website.
 				'action'      => array(
-					'type'    => 'url',
-					'url'     => (string) get_permalink( $post ),
-					'open_in' => 'in_app',
+					'type' => 'item',
+					'item' => array(
+						'source' => 'articles',
+						'id'     => (string) $post->ID,
+					),
 				),
 			);
 		}

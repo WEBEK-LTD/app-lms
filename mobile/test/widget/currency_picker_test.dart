@@ -13,7 +13,6 @@ import 'package:yallapp/modules/store/screens/cart_screen.dart';
 import 'package:yallapp/modules/store/widgets/product_widgets.dart';
 import 'package:yallapp/core/services/external_links.dart';
 import 'package:yallapp/core/widgets/rates_attribution.dart';
-import 'package:yallapp/core/web/web_view.dart' show isAlwaysOutside;
 import 'package:yallapp/modules/store/data/cart_controller.dart';
 
 import '../support/fake_api.dart';
@@ -74,12 +73,12 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('currency-tile')));
       await TestApp.settle(tester);
       expect(api.count('listCurrencies'), 1);
-      // 135.10 The rates' source, as its terms ask; its site opens outside
-      // the app.
+      // 135.10 The rates' source, as its terms ask. 242 Plain text: tapping
+      // it opens nothing.
       expect(find.text(ratesAttributionText), findsOneWidget);
       await tester.tap(find.byKey(const Key('rates-attribution')));
       await TestApp.settle(tester);
-      expect(opened, [ratesAttributionUrl]);
+      expect(opened, isEmpty);
       // The shop's own first, then the region's, then the others.
       final shop = tester.getTopLeft(
         find.byKey(const ValueKey('currency-EGP')),
@@ -325,24 +324,8 @@ void main() {
       expect(source, findsOneWidget);
       await tester.tap(source);
       await TestApp.settle(tester);
-      expect(opened, [ratesAttributionUrl]);
+      expect(opened, isEmpty);
       expect(tester.takeException(), isNull);
     },
   );
-
-  test("135.10 the rates' source opens in the browser from any web view, the payment's own pages stay", () {
-    expect(isAlwaysOutside(Uri.parse(ratesAttributionUrl)), isTrue);
-    expect(
-      isAlwaysOutside(Uri.parse('https://exchangerate-api.com/docs')),
-      isTrue,
-    );
-    expect(
-      isAlwaysOutside(Uri.parse('https://checkout.stripe.com/c/pay/x')),
-      isFalse,
-    );
-    expect(
-      isAlwaysOutside(Uri.parse('https://yallapp.com.tr/pay/abc')),
-      isFalse,
-    );
-  });
 }

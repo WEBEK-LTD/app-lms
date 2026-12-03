@@ -110,8 +110,6 @@ class Link_Paths {
 		} elseif ( 'store' === $type ) {
 			$entries   = array_merge( $entries, $this->post_type_entries( 'product', 'product', array( 'product' ), $home ) );
 			$entries[] = $this->taxonomy_entry( 'product_category', 'product_cat', $home );
-		} elseif ( 'news' === $type ) {
-			$entries[] = self::structure_entry( 'article', (string) get_option( 'permalink_structure' ), $home, array( 'post' ) );
 		} elseif ( 'bookings' === $type ) {
 			foreach ( $this->booking_pages() as $page ) {
 				$path      = (string) wp_parse_url( (string) get_permalink( $page ), PHP_URL_PATH );
@@ -124,6 +122,8 @@ class Link_Paths {
 				);
 			}
 		}
+		// 242 Every app reads the site's posts in its own article screen: a post's address opens it, whatever the app's type.
+		$entries[] = self::structure_entry( 'article', (string) get_option( 'permalink_structure' ), $home, array( 'post' ) );
 		return array_values( array_filter( $entries ) );
 	}
 

@@ -6,7 +6,7 @@ import 'package:intl/intl.dart' as intl;
 import '../../../../core/api/models/models.dart';
 import '../../../../core/format/bidi.dart';
 import '../../../../core/gate/app_gate.dart';
-import '../../../../core/services/external_links.dart';
+import '../../../../core/web/url_policy.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/palette.dart';
 import '../embeds/inline_embed.dart';
@@ -84,8 +84,11 @@ class _HtmlContentState extends ConsumerState<HtmlContent> {
     return HtmlWidget(
       _prepared,
       textStyle: TextStyle(fontSize: 15, height: 1.7, color: p.textBody),
+      // 242 A link in an article or a lesson: one to the app's site opens
+      // natively (its screen, `GET /links/resolve`); a phone, email or text
+      // link opens as one; any other address is blocked.
       onTapUrl: (url) async {
-        await openExternal(url);
+        await openContentLink(context, url);
         return true;
       },
       customStylesBuilder: (element) => switch (element.localName) {

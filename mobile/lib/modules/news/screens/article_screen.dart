@@ -5,21 +5,22 @@ import 'package:go_router/go_router.dart';
 import '../../../core/api/models/models.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/providers.dart';
 import '../../../core/routing/paths.dart';
-import '../../../core/services/external_links.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/palette.dart';
-import '../../../core/web/web_view.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/common.dart';
 import '../../lms/lesson/content/html_content.dart';
 import '../data/news_providers.dart';
+import '../../shared/pages/page_actions.dart' show articleListTypes;
 import '../widgets/article_widgets.dart';
 import '../../../core/format/text_case.dart';
 
 /// An article: its picture, section, title, author and date, and its body
-/// rendered like a lesson (native HTML with embeds, or the article's page
-/// in a web view), with Save and Share.
+/// rendered like a lesson (native HTML with embeds), with Save and Share.
+/// 242 Always native: never the post's page in a web view, and no link out
+/// to the site (an older plugin's `webview` mode is read as native).
 class ArticleScreen extends ConsumerWidget {
   const ArticleScreen({super.key, required this.articleId});
 
@@ -66,6 +67,11 @@ class _ArticleBody extends ConsumerWidget {
     final p = context.palette;
     final l10n = context.l10n;
     final config = ref.watch(newsConfigProvider);
+    // 242 The apps with the articles' list (news, and a WordPress academy's,
+    // shop's or booking site's blog) open a section's list from its name.
+    final news = articleListTypes.contains(
+      ref.watch(appEnvironmentProvider).build.appType,
+    );
     final top = MediaQuery.paddingOf(context).top;
     final author = config.showAuthor ? article.author?.trim() : null;
     final meta = [
@@ -73,11 +79,8 @@ class _ArticleBody extends ConsumerWidget {
       if (config.showDates && article.publishedAt != null)
         shortDate(article.publishedAt!),
     ].join(' · ');
-    final webview =
-        article.renderMode == RenderMode.webview && article.webviewUrl != null;
-
     final header = Padding(
-      padding: readablePadding(context, top: 18, bottom: webview ? 12 : 0),
+      padding: readablePadding(context, top: 18, bottom: 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -88,8 +91,10 @@ class _ArticleBody extends ConsumerWidget {
               children: [
                 for (final c in article.categories)
                   InkWell(
-                    onTap: () =>
-                        context.go(Paths.articlesFiltered(category: c.id)),
+                    onTap: news
+                        ? () =>
+                              context.go(Paths.articlesFiltered(category: c.id))
+                        : null,
                     child: Text(
                       c.name.toUpperCaseIn(context),
                       style: TextStyle(
@@ -164,24 +169,6 @@ class _ArticleBody extends ConsumerWidget {
             ),
           );
 
-    if (webview) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          picture,
-          header,
-          Expanded(
-            child: ref.watch(webViewBuilderProvider)(
-              WebViewRequest(
-                url: Uri.parse(article.webviewUrl!),
-                debugLabel: 'article',
-              ),
-            ),
-          ),
-        ],
-      );
-    }
-
     final html = article.html ?? '';
     return RefreshIndicator(
       onRefresh: onRefresh,
@@ -211,22 +198,6 @@ class _ArticleBody extends ConsumerWidget {
                       color: p.textBody,
                     ),
                   ),
-                if (article.url != null) ...[
-                  const SizedBox(height: 24),
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: TextButton.icon(
-                      onPressed: () => openExternal(article.url!),
-                      icon: AppIcon(
-                        AppIcons.openInNew,
-                        size: 18,
-                        color: p.link,
-                      ),
-                      label: Text(l10n.articleOpenOnSite),
-                      style: TextButton.styleFrom(foregroundColor: p.link),
-                    ),
-                  ),
-                ],
               ],
             ),
           ),

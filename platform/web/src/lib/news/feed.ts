@@ -259,6 +259,28 @@ async function readLimited(response: Response, max: number): Promise<string> {
   return new TextDecoder("utf-8").decode(Buffer.concat(chunks));
 }
 
+/**
+ * 242 Whether a feed is on the app's own site (the owner's rule: an app's blog is its own
+ * site's, or the articles written in the dashboard): the same host, with or without `www.`.
+ */
+export function feedSiteProblem(feedUrl: string, siteUrl: string | null | undefined): string | null {
+  const bare = (host: string) => host.toLowerCase().replace(/^www\./, "");
+  let feed: URL;
+  let site: URL;
+  try {
+    feed = new URL(feedUrl.trim());
+  } catch {
+    return "Enter the full address of your feed, starting with https://";
+  }
+  if (!siteUrl) return "Add your website's address first: the feed must be on your own website.";
+  try {
+    site = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(siteUrl) ? siteUrl : `https://${siteUrl}`);
+  } catch {
+    return "Add your website's address first: the feed must be on your own website.";
+  }
+  return bare(feed.hostname) === bare(site.hostname) ? null : `The feed must be on your own website (${site.hostname}).`;
+}
+
 /** Whether a feed address may be read: https, no user name or password, a public host name. */
 export function feedUrlProblem(value: string): string | null {
   let url: URL;

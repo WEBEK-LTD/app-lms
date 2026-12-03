@@ -5,7 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../../../core/providers.dart';
 import '../../../core/routing/app_links.dart';
 import '../../../core/routing/paths.dart';
+import '../../../core/web/url_policy.dart';
 import '../../../core/web/web_page_screen.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/widgets/common.dart';
 
 /// 48 One of the site's own pages opened the app (its permalink, not a
@@ -14,6 +16,9 @@ import '../../../core/widgets/common.dart';
 /// kind this app type lacks, an error, an older plugin) opens the address in
 /// the in-app browser, a web view, which never hands an address back to the
 /// phone, so a link never loops.
+///
+/// 242 Only an address on the app's own site (`www.` either way): any other
+/// is refused, and nothing opens.
 class LinkOpenScreen extends ConsumerStatefulWidget {
   const LinkOpenScreen({super.key, required this.url});
 
@@ -47,10 +52,15 @@ class _LinkOpenScreenState extends ConsumerState<LinkOpenScreen> {
         last != null &&
         last.url == widget.url &&
         DateTime.now().difference(last.at) < _repeatWindow;
+    // 242 Another website never opens from here.
+    if (uri == null || !isSiteHost(uri, build.siteUrl)) {
+      if (!mounted) return;
+      GoRouter.of(context).go(Paths.home);
+      showMessage(context, context.l10n.linkBlocked);
+      return;
+    }
     String? route;
-    if (uri != null &&
-        (uri.scheme == 'https' || uri.scheme == 'http') &&
-        !repeated) {
+    if ((uri.scheme == 'https' || uri.scheme == 'http') && !repeated) {
       try {
         final answer = await ref
             .read(yallappApiProvider)
@@ -67,7 +77,7 @@ class _LinkOpenScreenState extends ConsumerState<LinkOpenScreen> {
       return;
     }
     router.go(Paths.home);
-    if (uri == null || (uri.scheme != 'https' && uri.scheme != 'http')) return;
+    if (uri.scheme != 'https' && uri.scheme != 'http') return;
     _lastToBrowser = (url: widget.url, at: DateTime.now());
     router.push(
       Paths.web,
