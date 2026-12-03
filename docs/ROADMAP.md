@@ -5251,7 +5251,7 @@ On a site with Yalla LMS and the Yallapp plugin, the plugin used Yalla LMS's cou
 | [x] | 240.4 Plugin 0.4.55: `yallapp.php` (header and `YALLAPP_VERSION`) and `readme.txt` (stable tag, changelog) | `composer test` |
 | [ ] | 240.5 For the owner: release plugin 0.4.55 in Admin › App & plugin versions; on a site with Yalla LMS 1.4.5, Settings › Compatibility shows "Yalla LMS 1.0.0 · Compatible", and after the next license check the dashboard lists Yalla LMS under what the website runs | — |
 
-## Phase 242: An app opens its own site only; its blog is native
+## Phase 242: An app opens its own site only; its blog is native (plugin 0.4.57)
 
 The owner's rule: on every WordPress app, the blog is the app's own site's posts, read in the app's own article screen (a list and a native article, never a link or a web view), or the articles written in the Yallapp dashboard; and the app never opens a website other than the ones the owner set in the dashboard (the app's site, and the addresses typed into dashboard fields: buttons, the web tab, social links, notification links). Checkout pages stay as they are; live-class join links are the other exception.
 
@@ -5265,4 +5265,5 @@ The owner's rule: on every WordPress app, the blog is the app's own site's posts
 | [x] | 242.6 Addresses that come with content (chat and lesson attachments, a course's website, certificates, school files, an event's online link) open only on the app's site or Yallapp's; live classes also on meeting hosts (Zoom, Meet, Teams, Webex, Whereby, Jitsi, GoToMeeting, Livestorm). The exchange rates' source on the payment page is plain text | `own_site_only_test.dart`, `world-currencies.spec.ts` |
 | [x] | 242.7 One check in the app, `isAllowedUrl` (lib/core/web/url_policy.dart): page actions and notification links (owner-set), web pages, web tabs and `/open` | `url_policy_test.dart` |
 | [x] | 242.8 The dashboard preview's web build is rebuilt; store apps get it with release 16 (CLIENT_APP_RELEASE unchanged) | — |
+| [ ] | 242.10 For the owner: release plugin 0.4.57 in Admin › App & plugin versions (after 0.4.56, ROADMAP 241.7) | — |
 | [ ] | 242.9 Articles written in the dashboard as a second source for WordPress apps (the plugin merges them into /news/*): its own PR | — |
