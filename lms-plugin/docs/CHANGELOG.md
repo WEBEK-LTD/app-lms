@@ -1,5 +1,13 @@
 # Yalla LMS changelog
 
+## 1.4.5
+
+- The Yalla LMS adapter names itself to the Yallapp plugin (`ADAPTER_ID` = `yalla_lms`, `ADAPTER_NAME` = Yalla LMS, with `ADAPTER_VERSION`), so the Yallapp plugin's screen and Yallapp's records show "Yalla LMS" (with Yallapp plugin 0.4.55 or later).
+
+## 1.4.4
+
+- The Yallapp plugin finds Yalla LMS however the plugins load: the LMS adapter is offered as soon as Yalla LMS starts, before the Yallapp plugin looks for an LMS (it was offered too late when both started at the same moment).
+
 ## 1.4.3
 
 - Yalla Admin's side menu also lists the other WordPress menus under "WordPress", with other plugins such as Yallapp (phone icon), as it already did on WordPress screens. Their screens open without switching to classic WordPress.
