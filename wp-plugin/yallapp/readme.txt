@@ -158,6 +158,7 @@ under the Apache License 2.0, included as inline SVG.
 
 = 0.4.57 =
 * Your blog in the app is always the app's own: posts open in the app's article screen on every kind of app, never as your website's page, and "Latest posts" and the Studio's posts open them there too. Links to your posts open them in the app.
+* Articles you write in your Yallapp dashboard show in the app with your website's posts, newest first (kept for 5 minutes; when Yallapp can't be reached, your posts show alone).
 
 = 0.4.55 =
 * Yalla LMS is recognised as your site's course plugin: Settings › Compatibility shows it as compatible, and your Yallapp dashboard no longer says your website has no course plugin.

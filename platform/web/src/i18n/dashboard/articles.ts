@@ -6,6 +6,7 @@ export const en = {
   notHere:
     "Articles are for News & blog apps without a website. Choose News & blog on <link>App type</link>, then I don't have a website on the Website step.",
   intro: "Your stories. Published ones show in the app right away.",
+  introSite: "Articles you write here show in the app with your website's posts, newest first, a few minutes after you publish them.",
   write: "Write an article",
   saved: "Saved “{title}”.",
   published: "Published “{title}”.",
@@ -99,6 +100,7 @@ export const ar: Messages = {
   notHere:
     "المقالات لتطبيقات الأخبار والمدونات التي ليس لديها موقع إلكتروني. اختر «الأخبار والمدونات» في <link>نوع التطبيق</link>، ثم «ليس لدي موقع إلكتروني» في خطوة الموقع الإلكتروني.",
   intro: "قصصك. تظهر المنشورة منها في التطبيق فورًا.",
+  introSite: "المقالات اللي بتكتبها هنا بتظهر في التطبيق مع مقالات موقعك، الأحدث الأول، بعد النشر بدقايق.",
   write: "كتابة مقال",
   saved: "حُفظ “{title}”.",
   published: "نُشر “{title}”.",
@@ -189,6 +191,7 @@ export const tr: Messages = {
   notHere:
     "Makaleler, web sitesi olmayan Haber ve blog uygulamaları içindir. <link>Uygulama türü</link> sayfasında Haber ve blog'u, ardından Web sitesi adımında Web sitem yok'u seçin.",
   intro: "Yazılarınız. Yayınlananlar uygulamada hemen görünür.",
+  introSite: "Burada yazdığınız yazılar, yayınladıktan birkaç dakika sonra uygulamada web sitenizin yazılarıyla birlikte, en yenisi önce görünür.",
   write: "Makale yaz",
   saved: "“{title}” kaydedildi.",
   published: "“{title}” yayınlandı.",

@@ -149,7 +149,7 @@ check( 'its embed', 'youtube' === ( $body['embeds'][0]['provider'] ?? '' ) && 'h
 wp_eval( '$o = (array) get_option( "yallapp_settings", array() ); $o["render_mode"] = "webview"; update_option( "yallapp_settings", $o );' );
 $r    = call( 'GET', '/news/articles/' . $s['ferry'] );
 $body = $r['json'] ?? array();
-check( 'a post never opens as the website', 200 === $r['status'] && 'native' === ( $body['render_mode'] ?? '' ) && null === ( $body['webview_url'] ?? 'missing' ) && '' !== (string) ( $body['html'] ?? '' ), $r['raw'] );
+check( 'a post never opens as the website', 200 === $r['status'] && 'native' === ( $body['render_mode'] ?? '' ) && array_key_exists( 'webview_url', $body ) && null === $body['webview_url'] && '' !== (string) ( $body['html'] ?? '' ), $r['raw'] );
 wp_eval( '$o = (array) get_option( "yallapp_settings", array() ); unset( $o["render_mode"] ); update_option( "yallapp_settings", $o );' );
 foreach ( array( 'private', 'locked', 'draft', 'page' ) as $key ) {
 	$r = call( 'GET', '/news/articles/' . $s[ $key ] );
@@ -255,6 +255,44 @@ $r = links_resolve( wp_eval( 'echo get_permalink( ' . (int) $seed['locked'] . ' 
 check( '48 resolve: a post with a password is not named', array( 'kind' => null, 'id' => null ) === $r['json'], $r['raw'] );
 wp_eval( 'global $wp_rewrite; $wp_rewrite->set_permalink_structure( ' . var_export( $structure, true ) . ' ); flush_rewrite_rules( false );' );
 links_restore( $saved_links );
+
+echo "Articles written in the Yallapp dashboard (242.9)\n";
+// What Yallapp gave, as the plugin keeps it for 5 minutes (the platform isn't asked here).
+$dashboard = array(
+	'id'           => 'y-12',
+	'title'        => 'Open day at the harbour',
+	'excerpt'      => 'Written in Yallapp',
+	'author'       => 'Nour',
+	'published_at' => '2030-01-01T09:00:00.000Z',
+	'image_url'    => 'https://yallapp.com.tr/api/v1/assets/a1',
+	'categories'   => array(),
+	'url'          => null,
+	'featured'     => false,
+	'render_mode'  => 'native',
+	'html'         => '<p>Come in.</p>',
+	'webview_url'  => null,
+	'embeds'       => array(),
+);
+$before = call( 'GET', '/news/articles' )['json'] ?? array();
+wp_eval( 'set_transient( "yallapp_site_articles", array( "items" => Yallapp\News\Site_Articles::clean( ' . var_export( array( $dashboard ), true ) . ' ) ), 300 );' );
+$r = call( 'GET', '/news/articles' );
+check( '242.9 the dashboard\'s article with the posts, newest first', array_merge( array( 'y-12' ), ids( $before['items'] ?? null ) ) === ids( $r['json']['items'] ?? null ) && ( $before['total'] ?? 0 ) + 1 === ( $r['json']['total'] ?? 0 ), $r['raw'] );
+$r = call( 'GET', '/news/articles?per_page=1&page=2' );
+check( '242.9 pages count it', array_slice( ids( $before['items'] ?? null ), 0, 1 ) === ids( $r['json']['items'] ?? null ), $r['raw'] );
+$r = call( 'GET', '/news/articles?category=' . $s['sport'] );
+check( '242.9 a site category: the site\'s posts only', array( $s['match'] ) === ids( $r['json']['items'] ?? null ), $r['raw'] );
+$r = call( 'GET', '/news/articles?ids=y-12,' . $s['tram'] );
+check( '242.9 by ID, both kinds', array( 'y-12', $s['tram'] ) === ids( $r['json']['items'] ?? null ), $r['raw'] );
+$r    = call( 'GET', '/news/articles/y-12' );
+$body = $r['json'] ?? array();
+check( '242.9 the article, native', 200 === $r['status'] && 'native' === ( $body['render_mode'] ?? '' ) && '<p>Come in.</p>' === ( $body['html'] ?? '' ) && array_key_exists( 'webview_url', $body ) && null === $body['webview_url'], $r['raw'] );
+$r = call( 'GET', '/news/articles/y-99' );
+check( '242.9 an unknown one is not found', 404 === $r['status'], $r['raw'] );
+$r = call( 'GET', '/news/home' );
+check( '242.9 home: in the latest', in_array( 'y-12', array_merge( ids( $r['json']['featured'] ?? null ), ids( $r['json']['latest'] ?? null ) ), true ), $r['raw'] );
+wp_eval( 'delete_transient( "yallapp_site_articles" );' );
+$r = call( 'GET', '/news/articles' );
+check( '242.9 without it (Yallapp unreachable, no license): the posts alone', ids( $before['items'] ?? null ) === ids( $r['json']['items'] ?? null ), $r['raw'] );
 
 printf( "\n%d checks, %d failed\n", $count, $fails );
 exit( $fails ? 1 : 0 );

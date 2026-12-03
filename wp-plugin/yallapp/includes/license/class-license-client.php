@@ -200,6 +200,20 @@ class License_Client {
 	}
 
 	/**
+	 * 242.9 The app's articles written in the Yallapp dashboard (docs/api/platform.yaml,
+	 * siteArticles), to show with the site's posts. 5 seconds at most: /news/* waits for it.
+	 *
+	 * @return array|WP_Error `items`.
+	 */
+	public function site_articles() {
+		$key = (string) $this->settings->get( 'license_key' );
+		if ( '' === $key ) {
+			return new WP_Error( 'license_missing', __( 'Activate your Yallapp license.', 'yallapp' ) );
+		}
+		return $this->call( 'POST', '/licenses/articles', $this->site_info( $key ), 5 );
+	}
+
+	/**
 	 * 77 A chat token for a person signed in on this site (docs/api/platform.yaml,
 	 * startChatSession): their WordPress ID, name and picture, and in an academy the courses
 	 * they're enrolled in, for the course groups.

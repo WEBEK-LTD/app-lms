@@ -516,7 +516,8 @@ class Plugin {
 		return $this->service(
 			'articles',
 			function () {
-				return new News\Articles( $this->settings(), $this->lesson_renderer() );
+				// 242.9 With the articles written in the Yallapp dashboard.
+				return new News\Articles( $this->settings(), $this->lesson_renderer(), new News\Site_Articles( $this->license() ) );
 			}
 		);
 	}

@@ -1,3 +1,4 @@
+import { sendsBreakingNews, writesArticles } from "@/lib/app/areas";
 import { notFound } from "next/navigation";
 import { deleteArticleAction, setArticleFeaturedAction, setArticleStatusAction } from "@/app/actions/articles";
 import { SubmitButton } from "@/components/form";
@@ -20,7 +21,7 @@ export function ArticleStatusBadge({ status, t }: { status: ArticleStatus; t: Da
 /** 23 Writing (id null) or editing an article. */
 export async function ArticlePage({ id, breaking }: { id: number | null; breaking?: string }) {
   const { app } = await requireClient("catalog");
-  if (!app || app.connector?.kind !== "articles") notFound();
+  if (!app || !writesArticles(app)) notFound();
   const store = await getStore();
   const [article, categories] = await Promise.all([id !== null ? store.getArticle(app.id, id) : Promise.resolve(null), store.listArticleCategories(app.id)]);
   if (id !== null && !article) notFound();
@@ -47,6 +48,7 @@ export async function ArticlePage({ id, breaking }: { id: number | null; breakin
         categories={categories.map((c) => ({ id: c.id, name: c.name }))}
         limits={{ title: ARTICLE_TITLE_MAX, excerpt: ARTICLE_EXCERPT_MAX, author: ARTICLE_AUTHOR_MAX, body: ARTICLE_BODY_MAX, imageMb: ARTICLE_IMAGE_MAX_BYTES / 1024 / 1024 }}
         push={push}
+        breaking={sendsBreakingNews(app)}
       />
     </section>
   );
@@ -101,10 +103,12 @@ export async function ArticlePage({ id, breaking }: { id: number | null; breakin
                 <form action={setArticleStatusAction} className="flex flex-col gap-2.5 rounded-xl bg-sand p-3.5">
                   <input type="hidden" name="id" value={article.id} />
                   <input type="hidden" name="status" value="published" />
-                  <label className="flex cursor-pointer items-center gap-2 text-[15px]">
-                    <input type="checkbox" name="breaking" className="h-4 w-4 accent-midnight" />
-                    {t("articles.sendBreaking")}
-                  </label>
+                  {sendsBreakingNews(app) ? (
+                    <label className="flex cursor-pointer items-center gap-2 text-[15px]">
+                      <input type="checkbox" name="breaking" className="h-4 w-4 accent-midnight" />
+                      {t("articles.sendBreaking")}
+                    </label>
+                  ) : null}
                   <SubmitButton className="h-10 w-full" pendingText={t("articles.publishing")}>
                     {t("articles.publish")}
                   </SubmitButton>

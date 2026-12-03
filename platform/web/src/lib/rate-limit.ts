@@ -119,6 +119,9 @@ export const RATE_LIMITS = {
   // 51 Signed media links WordPress sites ask for (POST /api/v1/license/media): per IP and per license.
   mediaLinksIp: { name: "media-links:ip", limit: 120, windowSeconds: 60 },
   mediaLinksLicense: { name: "media-links:license", limit: 3000, windowSeconds: 60 * 60 },
+  // 242.9 The plugin asks for the app's dashboard articles (cached 5 minutes there): per IP and per license.
+  siteArticlesIp: { name: "site-articles:ip", limit: 60, windowSeconds: 60 },
+  siteArticlesLicense: { name: "site-articles:license", limit: 60, windowSeconds: 60 * 60 },
   // 77 The plugin asks for chat tokens (and forgets deleted people) for its signed-in people.
   chatSessionsIp: { name: "chat-sessions:ip", limit: 300, windowSeconds: 60 },
   // 100.2 The plugin sends its paid courses and plans (twice a day, and when one is saved).

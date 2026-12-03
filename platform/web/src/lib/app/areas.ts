@@ -64,6 +64,19 @@ export const ORDER_KINDS: ReadonlySet<string> = new Set(["catalog", "courses", "
  */
 export const CATALOG_ORDER_KINDS: ReadonlySet<string> = new Set(["catalog", "courses", "bookings", "events"]);
 
+/**
+ * 23 Articles written in the dashboard: a News & blog app without a website (its content), and
+ * 242.9 every WordPress app (shown with its site's posts, which the plugin merges into /news/*).
+ */
+export function writesArticles(app: Pick<App, "connector" | "backend">): boolean {
+  return app.connector?.kind === "articles" || app.backend === "wordpress" || app.backend === "setup_requested";
+}
+
+/** 242.9 Whether breaking news goes out from the dashboard: only the hosted API's own articles (a WordPress site sends its own). */
+export function sendsBreakingNews(app: Pick<App, "connector">): boolean {
+  return app.connector?.kind === "articles";
+}
+
 export function appAreas(app: Pick<App, "connector" | "backend" | "vertical" | "catalogSettings">): AppAreas {
   const kind = app.connector?.kind ?? "";
   const hosted = app.backend === "hosted";
@@ -76,7 +89,7 @@ export function appAreas(app: Pick<App, "connector" | "backend" | "vertical" | "
     donations: kind === "campaigns",
     products: kind === "catalog",
     courses: kind === "courses",
-    articles: kind === "articles",
+    articles: writesArticles(app),
     listings: kind === "listings",
     inquiries: kind === "listings",
     questions: kind === "courses",
