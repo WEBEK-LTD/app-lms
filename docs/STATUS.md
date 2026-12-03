@@ -272,7 +272,7 @@ order, tab bar, type scale) before it ships; one that could be made by
 recolouring another has failed.
 
 Roadmap 247 (the Studio audit's highs, part one): every icon Studio names
-is in the icon subset (the font itself still to regenerate, 247.2), the
+is in the self-hosted icon font (regenerated, 332 icons), the
 editor's top bar stays on one line with three languages, keyboard focus is
 visible on Studio's dark bars, the designs' previews draw in Arabic, a shop
 type's own elements stay in its own shops, and a shop type's project gets

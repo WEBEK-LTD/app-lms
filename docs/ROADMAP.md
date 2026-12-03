@@ -5298,9 +5298,9 @@ The Studio audit (243, 3 December 2026) found problems the owner asked to fix, t
 
 | Done | What | Tests |
 | --- | --- | --- |
-| [x] | 247.1 #1, #2, #45: every icon Studio names is in the self-hosted subset (`no_accounts`, `ios_share`, `flight_land`, `hotel`, `nightlife`, `wb_twilight`, `format_list_bulleted` added to `components/icon-names.ts`), and a test reads Studio's sources for icon names so a missing one fails | `studio-icon-subset.test.ts` |
-| [x] | 247.2 The icon font's subset regenerated with the new names (`node scripts/fetch-icons.mjs`: 331 icons) | `studio-icon-subset.test.ts` |
-| [x] | 247.3 #3: the editor's top bar stays on one line with three languages at 1280 and 1440: the "Main language" note is written out from 1536px, below it each language button's title (and read out), and the page's name is cut at 200px | — |
+| [x] | 247.1 #1, #2, #45: every icon Studio names is in the self-hosted subset (`no_accounts`, `ios_share`, `flight_land`, `hotel`, `nightlife`, `wb_twilight`, `format_list_bulleted`, `design_services` added to `components/icon-names.ts`), and a test reads Studio's sources for icon names so a missing one fails | `studio-icon-subset.test.ts` |
+| [x] | 247.2 The icon font's subset regenerated with the new names (`node scripts/fetch-icons.mjs`: 332 icons) | `studio-icon-subset.test.ts` |
+| [x] | 247.3 #3: the editor's top bar stays on one line with three languages at 1280 and 1440: the "Main language" note is written out from 1536px, below it each language button's title (and read out); below 1366px the save state is its icon alone, whatever the state, so the bar never changes width as it saves (problems keep their words); and the page's name is cut at 200px | — |
 | [x] | 247.4 #4: keyboard focus on Studio's dark bars (the editor's and every Studio screen's) is an ivory ring, not midnight on midnight (`[data-studio-bar]`) | — |
 | [x] | 247.5 #18: the Whole designs and Import previews draw in Arabic: the scaled phone is laid out from the left, as the editor's phone, the page inside keeping its own direction | — |
 | [x] | 247.6 #36: a shop type's own elements (Build your PC, trade-in, specs, compare, shop by spec, size chart, size finder, delivery days) only in its own shops and the general store, never in a restaurant, a flower shop or another type's shop (`shopElementsOf`, `ElementInfo.shops`) | `studio-audit-247.test.ts` |
