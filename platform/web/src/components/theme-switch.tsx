@@ -47,7 +47,7 @@ export function useSiteDark(): boolean {
 }
 
 /** 132.150 `look="bare"`: only `className`'s look (Studio's console draws its own). */
-export function ThemeSwitch({ label, className = "", look = "box" }: { label: string; className?: string; look?: "box" | "bare" }) {
+export function ThemeSwitch({ label, className = "", look = "box", icon = "moon" }: { label: string; className?: string; look?: "box" | "bare"; /** "sun-moon": the sun while dark, the moon while light (the admin's header). */ icon?: "moon" | "sun-moon" }) {
   // On the server (and until the page is live) it shows as off: the script already painted the right theme.
   const dark = useSiteDark();
   const toggle = () => {
@@ -58,6 +58,8 @@ export function ThemeSwitch({ label, className = "", look = "box" }: { label: st
     } catch {
       // A browser that keeps nothing: the choice lasts for this page.
     }
+    // Kept in a cookie as well, for a year: the admin keeps each team member's choice on this computer.
+    document.cookie = `${THEME_KEY}=${next}; path=/; max-age=31536000; samesite=lax${location.protocol === "https:" ? "; secure" : ""}`;
     window.dispatchEvent(new Event(CHANGED));
   };
   return (
@@ -70,7 +72,7 @@ export function ThemeSwitch({ label, className = "", look = "box" }: { label: st
       data-theme-switch=""
       className={look === "bare" ? className : `flex h-10 w-10 flex-none cursor-pointer items-center justify-center rounded-[10px] border border-line-button bg-white text-midnight hover:border-midnight ${className}`}
     >
-      <Icon name="dark_mode" size={look === "bare" ? 20 : 22} filled={dark} />
+      {icon === "sun-moon" ? <Icon name={dark ? "light_mode" : "dark_mode"} size={look === "bare" ? 20 : 22} /> : <Icon name="dark_mode" size={look === "bare" ? 20 : 22} filled={dark} />}
     </button>
   );
 }

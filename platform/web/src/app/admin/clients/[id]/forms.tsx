@@ -50,13 +50,13 @@ export function ClientNotificationForm({ clientId, appId, titleMax, bodyMax }: {
 }
 
 /** 19 The WordPress site our team set up is ready: the app moves to it and the client is told. */
-export function WordpressReadyForm({ clientId, appId, siteUrl }: { clientId: string; appId: string; siteUrl: string }) {
+export function WordpressReadyForm({ clientId, appId, siteUrl, from = "client" }: { clientId: string; appId: string; siteUrl: string; /** The page it goes back to: the client's, or the app's own. */ from?: "client" | "app" }) {
   const [state, action] = useActionState(wordpressReadyAction, initialFormState);
   return (
     <form action={action} noValidate className="flex flex-col gap-2.5">
       <input type="hidden" name="clientId" value={clientId} />
       <input type="hidden" name="appId" value={appId} />
-      <input type="hidden" name="from" value="client" />
+      <input type="hidden" name="from" value={from} />
       <FormMessage message={state.message} ok={state.ok} />
       <Field
         id={`f-wordpress-site-${appId}`}
