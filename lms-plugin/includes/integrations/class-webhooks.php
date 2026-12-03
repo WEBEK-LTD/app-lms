@@ -99,9 +99,9 @@ final class Webhooks {
 				'headers'  => array(
 					'Content-Type'  => 'application/json; charset=utf-8',
 					'X-Yalla-Event' => $event,
-					'User-Agent'    => 'YallaLMS/' . ( defined( 'YALLA_LMS_VERSION' ) ? YALLA_LMS_VERSION : '1' ) . '; ' . home_url( '/' ),
+					'User-Agent'    => 'YallaLMS/' . ( defined( 'YALLA_LMS_VERSION' ) ? YALLA_LMS_VERSION : '1' ) . '; ' . \YallaLMS\I18n\Languages::site_home(),
 				),
-				'body'     => wp_json_encode( self::body( $event, $data, time(), home_url( '/' ) ) ),
+				'body'     => wp_json_encode( self::body( $event, $data, time(), \YallaLMS\I18n\Languages::site_home() ) ),
 			)
 		);
 		return true;
