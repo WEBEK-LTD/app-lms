@@ -401,6 +401,32 @@ final class Protection {
 		return $this->file_card( $att, isset( $a['title'] ) ? (string) $a['title'] : $this->attachment_title( $att ), $url, $is_pdf ? 'file-text' : 'file' );
 	}
 
+	/**
+	 * Whether a library file in a shortcode may be shown (with its signed
+	 * link) where the shortcode is: someone who may edit the file placed it, or it sits on a
+	 * published post (someone allowed to publish approved it), or on the post
+	 * it was uploaded to. A draft cannot show another person's file to the
+	 * draft's own author: a Contributor cannot collect signed links to course
+	 * files by typing their numbers into a preview.
+	 *
+	 * @param int $att Attachment.
+	 * @return bool
+	 */
+	public static function may_embed( $att ) {
+		if ( current_user_can( 'edit_post', $att ) ) {
+			return true;
+		}
+		$post = get_post();
+		if ( ! $post ) {
+			return true;
+		}
+		$parent = (int) wp_get_post_parent_id( $att );
+		if ( in_array( $post->post_status, array( 'publish', 'private', 'future' ), true ) || $parent === (int) $post->ID ) {
+			return true;
+		}
+		return (bool) user_can( (int) $post->post_author, 'edit_post', $att );
+	}
+
 	private function file_card( $att, $title, $url, $icon ) {
 		$path = Vault::path( $att );
 		$size = $path ? size_format( (int) filesize( $path ) ) : '';
@@ -414,19 +440,23 @@ final class Protection {
 	/* ------------------------------------------------------------ shortcodes */
 
 	public function shortcode_video( $a ) {
-		return $this->render_video( (array) $a );
+		$a = (array) $a;
+		return ! empty( $a['id'] ) && ! self::may_embed( (int) $a['id'] ) ? '' : $this->render_video( $a );
 	}
 
 	public function shortcode_pdf( $a ) {
-		return $this->render_pdf( (array) $a );
+		$a = (array) $a;
+		return ! self::may_embed( isset( $a['id'] ) ? (int) $a['id'] : 0 ) ? '' : $this->render_pdf( $a );
 	}
 
 	public function shortcode_image( $a ) {
-		return $this->render_image( (array) $a );
+		$a = (array) $a;
+		return ! self::may_embed( isset( $a['id'] ) ? (int) $a['id'] : 0 ) ? '' : $this->render_image( $a );
 	}
 
 	public function shortcode_file( $a ) {
-		return $this->render_file( (array) $a );
+		$a = (array) $a;
+		return ! self::may_embed( isset( $a['id'] ) ? (int) $a['id'] : 0 ) ? '' : $this->render_file( $a );
 	}
 
 	public function shortcode_protect( $a, $content = '' ) {

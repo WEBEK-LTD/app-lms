@@ -56,7 +56,7 @@ final class ThemeStoreTest extends TestCase {
 		$this->assertSame( 'Floating', $v['theme.header_style'] );
 		$this->assertSame( 'Drawer', $v['theme.mini_cart'] );
 		$this->assertTrue( $v['theme.sticky_header'] );
-		$this->assertSame( array( 'Gutenberg', 'Elementor' ), $v['theme.page_builders'] );
+		$this->assertSame( array( 'Gutenberg', 'Elementor', 'Yalla Editor' ), $v['theme.page_builders'] );
 		$this->assertSame( array( 'English', 'Arabic' ), $v['theme.site_languages'] );
 		$this->assertSame( array( 'Name', 'Email', 'Phone', 'Country', 'Address', 'City' ), $v['theme.checkout_fields'] );
 		$this->assertFalse( $v['theme.show_a_second_currency_beside_prices'] );

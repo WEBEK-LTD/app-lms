@@ -3229,16 +3229,18 @@
      {
       "type": "checks",
       "label": "Page Builders",
-      "desc": "Gutenberg: the Yalla block patterns and the full-width page template. Elementor: the Yalla widgets, ready-made Elementor pages and the Yalla sections in its library. An unticked builder’s integration is off.",
+      "desc": "Gutenberg: the Yalla block patterns and the full-width page template. Elementor: the Yalla widgets, ready-made Elementor pages and the Yalla sections in its library. Yalla Editor: the Yalla theme’s own page builder (with the theme licence). An unticked builder’s integration is off.",
       "origin": "N",
       "key": "theme.page_builders",
       "default": [
        "Gutenberg",
-       "Elementor"
+       "Elementor",
+       "Yalla Editor"
       ],
       "options": [
        "Gutenberg",
-       "Elementor"
+       "Elementor",
+       "Yalla Editor"
       ]
      }
     ]

@@ -1,0 +1,69 @@
+/* Yalla Editor: the live page inside the editor (outlines, drop places,
+   the element toolbar and the "add a section" bar). Only loaded there. */
+.ye-editing{--ye-a:#2563eb;--ye-a-t:rgba(37,99,235,.12);--ye-ink:#18181b;--ye-line:#d4d4d8;--ye-mut:#71717a}
+.ye-editing [data-ye-root]{min-height:120px}
+.ye-editing [data-ye-id]{outline:0 solid transparent;transition:outline-color .12s}
+.ye-editing [data-ye-id].ye-hover{outline:1px solid var(--ye-a);outline-offset:-1px}
+.ye-editing [data-ye-type="container"].ye-hover{outline:1px dashed var(--ye-a)}
+.ye-editing [data-ye-id].ye-selected{outline:2px solid var(--ye-a);outline-offset:-2px}
+.ye-editing [data-ye-id].ye-dropin{outline:2px dashed var(--ye-a);outline-offset:-2px;background-color:var(--ye-a-t)}
+.ye-editing .ye-con-in:empty{min-height:104px;border:1.5px dashed var(--ye-line);border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(24,24,27,.015);transition:border-color .15s,background-color .15s}
+.ye-editing .ye-con-in:empty::before{content:"";width:32px;height:32px;border-radius:50%;background:#fff no-repeat center/16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 3v10M3 8h10' stroke='%2371717a' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");box-shadow:0 0 0 1px var(--ye-line)}
+.ye-editing .ye-hover > .ye-con-in:empty,.ye-editing .ye-dropin > .ye-con-in:empty{border-color:var(--ye-a);background:var(--ye-a-t)}
+.ye-editing .ye-hide-d,.ye-editing .ye-hide-t,.ye-editing .ye-hide-m{opacity:.4}
+@media (min-width:1025px){.ye-editing .ye-page .ye-hide-d{display:block!important}}
+@media (min-width:768px) and (max-width:1024px){.ye-editing .ye-page .ye-hide-t{display:block!important}}
+@media (max-width:767px){.ye-editing .ye-page .ye-hide-m{display:block!important}}
+.ye-editing .ye-con.ye-hide-d,.ye-editing .ye-con.ye-hide-t,.ye-editing .ye-con.ye-hide-m{display:flex!important}
+.ye-editing a,.ye-editing button,.ye-editing input,.ye-editing select,.ye-editing textarea{cursor:default}
+.ye-empty{display:flex;align-items:center;justify-content:center;gap:8px;min-height:72px;padding:14px;border:1.5px dashed #d4d4d8;border-radius:10px;color:#71717a;font:500 13.5px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;background:rgba(24,24,27,.02)}
+.ye-empty svg{opacity:.7}
+.ye-anchor-note{display:inline-flex;align-items:center;padding:2px 8px;border:1px dashed #d4d4d8;border-radius:6px;font:12px/1.4 ui-monospace,monospace;color:#71717a}
+
+/* Element toolbar */
+.ye-tools{position:absolute;z-index:2147483000;display:flex;align-items:center;gap:1px;height:28px;padding:2px;background:#18181b;color:#fafafa;border-radius:8px;font:500 12px/1 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;box-shadow:0 6px 16px -4px rgba(0,0,0,.3),0 1px 2px rgba(0,0,0,.2);direction:ltr}
+.ye-tools[hidden]{display:none}
+.ye-tools.is-con{background:#2563eb}
+.ye-tools-t{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px 0 4px;margin-inline-end:2px;border-inline-end:1px solid rgba(255,255,255,.18);white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.ye-tools-t svg{width:14px;height:14px;opacity:.8}
+.ye-tools button{appearance:none;border:0;background:none;color:inherit;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;cursor:pointer;padding:0;opacity:.85;transition:background-color .12s,opacity .12s}
+.ye-tools button:hover,.ye-tools button:focus-visible{background:rgba(255,255,255,.16);opacity:1;outline:0}
+.ye-tools button[draggable="true"]{cursor:grab}
+.ye-tools svg{width:16px;height:16px;fill:currentColor}
+
+/* Where a dragged element goes */
+.ye-drop-line{position:absolute;z-index:2147482000;background:#2563eb;border-radius:3px;pointer-events:none;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.ye-drop-line::before,.ye-drop-line::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#2563eb;top:50%;left:50%;transform:translate(-50%,-50%)}
+.ye-drop-line::before{left:0}
+.ye-drop-line::after{left:100%}
+.ye-drop-line[hidden]{display:none}
+
+/* Add a section */
+.ye-addbar{margin:28px auto 56px;max-width:min(1240px,calc(100% - 32px));min-height:140px;padding:20px;border:1.5px dashed #d4d4d8;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:500 13.5px/1.4 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#71717a;background:rgba(255,255,255,.7);transition:border-color .15s,background-color .15s}
+.ye-addbar:hover{border-color:#a1a1aa}
+.ye-addbar.ye-dropin{border-color:#2563eb;background:rgba(37,99,235,.06);color:#2563eb}
+.ye-addbar-row{display:flex;gap:10px}
+.ye-addbar button{appearance:none;border:1px solid #e4e4e7;background:#fff;color:#18181b;width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 1px 2px rgba(16,16,20,.06);transition:border-color .15s,color .15s,transform .15s}
+.ye-addbar-row button:first-child{background:#18181b;border-color:#18181b;color:#fff}
+.ye-addbar button:hover,.ye-addbar button:focus-visible{border-color:#2563eb;color:#2563eb;outline:0;transform:translateY(-1px)}
+.ye-addbar-row button:first-child:hover,.ye-addbar-row button:first-child:focus-visible{background:#2563eb;border-color:#2563eb;color:#fff}
+.ye-addbar svg{width:20px;height:20px;fill:currentColor}
+.ye-presets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;width:min(580px,100%);padding:4px 16px 0}
+.ye-presets[hidden]{display:none}
+.ye-presets button{width:auto;height:48px;border-radius:10px;display:flex;gap:3px;padding:7px;align-items:stretch;transform:none}
+.ye-presets button i{display:block;background:#e4e4e7;border-radius:3px;transition:background-color .15s}
+.ye-presets button:hover i,.ye-presets button:focus-visible i{background:#2563eb}
+.ye-presets button.is-grid{display:grid;grid-template-columns:repeat(var(--c),1fr)}
+@media (prefers-reduced-motion:reduce){.ye-editing *{transition:none!important}}
+.ye-drop-line.is-v::before,.ye-drop-line.is-v::after{left:50%}
+.ye-drop-line.is-v::before{top:0}
+.ye-drop-line.is-v::after{top:100%}
+
+/* The name of the element under the pointer */
+.ye-hover-tag{position:absolute;z-index:2147482500;display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:6px 6px 0 0;background:#2563eb;color:#fff;font:600 11px/1 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;white-space:nowrap;pointer-events:none}
+.ye-hover-tag[hidden]{display:none}
+.ye-hover-tag svg{width:12px;height:12px;fill:currentColor;opacity:.85}
+
+/* A classic section on the Yalla Academy look */
+.ye-look-note{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:8px 12px;border:1px solid #fde68a;border-radius:8px;background:#fffbeb;color:#92400e;font:500 12.5px/1.4 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+.ye-look-note svg{flex:none;fill:currentColor}

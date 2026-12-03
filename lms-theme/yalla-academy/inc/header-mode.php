@@ -43,6 +43,19 @@ function yalla_ac_header_mode( $mode = null ) {
  * @return bool
  */
 function yalla_ac_elementor_starts_with_hero( $post_id ) {
+	if ( function_exists( 'yalla_editor_shows' ) && yalla_editor_shows( $post_id ) ) {
+		$els  = yalla_editor_get( $post_id )['els'];
+		$node = isset( $els[0] ) ? $els[0] : null;
+		$i    = 0;
+		while ( is_array( $node ) && $i < 4 ) {
+			if ( 'w' === $node['t'] ) {
+				return 'yac-hero' === $node['w'];
+			}
+			$node = isset( $node['c'][0] ) ? $node['c'][0] : null;
+			++$i;
+		}
+		return false;
+	}
 	$data = get_post_meta( $post_id, '_elementor_data', true );
 	if ( is_string( $data ) ) {
 		$data = json_decode( $data, true );
