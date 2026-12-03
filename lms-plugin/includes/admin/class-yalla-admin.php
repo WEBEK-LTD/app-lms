@@ -196,6 +196,45 @@ final class Yalla_Admin {
 				)
 			);
 		}
+		// Translations: the editor's list and saving.
+		if ( isset( $_GET['view'] ) && 'translations' === $_GET['view'] && \YallaLMS\I18n\Translations_Admin::allowed() ) { // phpcs:ignore WordPress.Security.NonceVerification
+			wp_enqueue_style( 'yalla-translations', UI::asset( 'css/translations.css' ), array( 'yalla-admin' ), YALLA_LMS_VERSION );
+			wp_enqueue_script( 'yalla-translations', UI::asset( 'js/translations.js' ), array( 'yalla-admin' ), YALLA_LMS_VERSION, true );
+			wp_localize_script(
+				'yalla-translations',
+				'yallaI18n',
+				array(
+					'ajax'  => admin_url( 'admin-ajax.php' ),
+					'nonce' => wp_create_nonce( \YallaLMS\I18n\Translations_Admin::NONCE ),
+					'i18n'  => array(
+						'loading'   => __( 'Loading…', 'yalla-lms' ),
+						'empty'     => __( 'No texts match.', 'yalla-lms' ),
+						'failed'    => __( 'The site did not answer. Try again.', 'yalla-lms' ),
+						'saved'     => __( 'Saved', 'yalla-lms' ),
+						'saving'    => __( 'Saving…', 'yalla-lms' ),
+						'notSaved'  => __( 'Not saved. Try again.', 'yalla-lms' ),
+						'original'  => __( 'Original', 'yalla-lms' ),
+						'shipped'   => __( 'Current translation', 'yalla-lms' ),
+						'none'      => __( 'Not translated yet', 'yalla-lms' ),
+						'yours'     => __( 'Your wording', 'yalla-lms' ),
+						'changed'   => __( 'Changed', 'yalla-lms' ),
+						'undo'      => __( 'Back to the original', 'yalla-lms' ),
+						'context'   => __( 'Where', 'yalla-lms' ),
+						/* translators: %s: example numbers, e.g. "3, 4, 5" */
+						'form'      => __( 'For numbers like %s', 'yalla-lms' ),
+						'prev'      => __( 'Previous', 'yalla-lms' ),
+						'next'      => __( 'Next', 'yalla-lms' ),
+						/* translators: 1: page, 2: pages */
+						'page'      => __( 'Page %1$d of %2$d', 'yalla-lms' ),
+						/* translators: 1: translated, 2: total */
+						'statDone'  => __( '%1$d of %2$d translated', 'yalla-lms' ),
+						/* translators: %d: number of texts */
+						'statMine'  => __( '%d changed by you', 'yalla-lms' ),
+						'keepCodes' => __( 'Keep the codes that start with a percent sign as they are: the site puts names and numbers in their place.', 'yalla-lms' ),
+					),
+				)
+			);
+		}
 		// phpcs:ignore WordPress.Security.NonceVerification
 		if ( isset( $_GET['view'] ) && 'course' === $_GET['view'] ) {
 			wp_enqueue_media();
@@ -260,7 +299,7 @@ final class Yalla_Admin {
 		}
 
 		$view  = isset( $_GET['view'] ) ? sanitize_key( $_GET['view'] ) : 'dashboard'; // phpcs:ignore WordPress.Security.NonceVerification
-		$views = array( 'dashboard', 'settings', 'students', 'courses', 'course', 'assignments', 'qa', 'announcements', 'exams', 'exam', 'bank', 'results', 'reports', 'instructors', 'certificates', 'live', 'demo', 'gradebook', 'notifications', 'withdrawals', 'memberships', 'seo', 'campaigns', 'team' );
+		$views = array( 'dashboard', 'settings', 'students', 'courses', 'course', 'assignments', 'qa', 'announcements', 'exams', 'exam', 'bank', 'results', 'reports', 'instructors', 'certificates', 'live', 'demo', 'gradebook', 'notifications', 'withdrawals', 'memberships', 'seo', 'campaigns', 'team', 'translations' );
 		if ( ! in_array( $view, $views, true ) ) {
 			$view = 'soon';
 		}
@@ -294,7 +333,7 @@ final class Yalla_Admin {
 			'Learning' => array( array( 'courses', 'book-open', __( 'Courses', 'yalla-lms' ), true ), array( 'exams', 'clipboard-check', __( 'Exams', 'yalla-lms' ), true ), array( 'bank', 'layers', __( 'Question Bank', 'yalla-lms' ), true ), array( 'results', 'bar-chart', __( 'Exam Results', 'yalla-lms' ), true ), array( 'assignments', 'notebook-pen', __( 'Assignments', 'yalla-lms' ), true ), array( 'gradebook', 'trophy', __( 'Gradebook', 'yalla-lms' ), true ), array( 'live', 'video', __( 'Live Classes', 'yalla-lms' ), true ), array( 'certificates', 'award', __( 'Certificates', 'yalla-lms' ), true ) ),
 			'People'   => array( array( 'students', 'users', __( 'Students', 'yalla-lms' ), true ), array( 'instructors', 'graduation-cap', __( 'Instructors', 'yalla-lms' ), true ), array( 'qa', 'messages-square', __( 'Q&A', 'yalla-lms' ), true ), array( 'announcements', 'megaphone', __( 'Announcements', 'yalla-lms' ), true ) ),
 			'Store'    => \YallaLMS\Payments\WooCommerce::store_nav( array( array( 'orders', 'receipt', __( 'Orders', 'yalla-lms' ), false ), array( 'products', 'package', __( 'Products & Bundles', 'yalla-lms' ), false ), array( 'coupons', 'ticket', __( 'Coupons', 'yalla-lms' ), false ) ) ),
-			'Site'     => array( array( 'pages', 'file-text', __( 'Pages & Blog', 'yalla-lms' ), false, admin_url( 'edit.php?post_type=page' ) ), array( 'media', 'image', __( 'Media', 'yalla-lms' ), false, admin_url( 'upload.php' ) ), array( 'theme', 'palette', __( 'Theme', 'yalla-lms' ), true, self::theme_url() ), array( 'templates', 'layers', __( 'Templates', 'yalla-lms' ), true, self::templates_url() ), array( 'seo', 'search', __( 'SEO', 'yalla-lms' ), true ) ),
+			'Site'     => array( array( 'pages', 'file-text', __( 'Pages & Blog', 'yalla-lms' ), false, admin_url( 'edit.php?post_type=page' ) ), array( 'media', 'image', __( 'Media', 'yalla-lms' ), false, admin_url( 'upload.php' ) ), array( 'theme', 'palette', __( 'Theme', 'yalla-lms' ), true, self::theme_url() ), array( 'templates', 'layers', __( 'Templates', 'yalla-lms' ), true, self::templates_url() ), array( 'seo', 'search', __( 'SEO', 'yalla-lms' ), true ), array( 'translations', 'globe', __( 'Translations', 'yalla-lms' ), true ) ),
 			'System'   => array( array( 'settings', 'shield-check', __( 'Content Protection', 'yalla-lms' ), true, self::url( 'settings', array( 'tab' => 'protection' ) ) ), array( 'settings', 'key-round', __( 'Login & OTP', 'yalla-lms' ), true, self::url( 'settings', array( 'tab' => 'login' ) ) ), array( 'settings', 'smartphone', __( 'Mobile App', 'yalla-lms' ), true, self::url( 'settings', array( 'tab' => 'yallapp' ) ) ), array( 'settings', 'settings', __( 'Settings', 'yalla-lms' ), true, self::url( 'settings' ) ) ),
 		);
 		// Memberships and, with the marketplace on, instructor withdrawals (administrators only).
@@ -341,11 +380,12 @@ final class Yalla_Admin {
 		);
 		// Areas a team role can be given (Yalla Admin › Team & Permissions); administrators have them all.
 		$areas = array(
-			'students'    => 'students',
-			'instructors' => 'instructors',
-			'memberships' => 'memberships',
-			'seo'         => 'seo',
-			'campaigns'   => 'campaigns',
+			'students'     => 'students',
+			'instructors'  => 'instructors',
+			'memberships'  => 'memberships',
+			'seo'          => 'seo',
+			'campaigns'    => 'campaigns',
+			'translations' => 'translations',
 		);
 		if ( in_array( $item, array( 'dashboard', 'notifications' ), true ) ) {
 			return true; // Open to everyone who can use Yalla Admin (a shop manager, too).

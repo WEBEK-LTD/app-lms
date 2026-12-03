@@ -154,7 +154,7 @@ final class License_Client {
 		$status = $this->status();
 		// Activated for another address (a copy of this site, or the site moved): closed here until Yallapp says
 		// this address holds the code (the next check) or an administrator activates it here.
-		if ( 'none' !== $status['status'] && '' !== (string) $status['site_url'] && ! self::same_site( (string) $status['site_url'], home_url( '/' ) ) ) {
+		if ( 'none' !== $status['status'] && '' !== (string) $status['site_url'] && ! self::same_site( (string) $status['site_url'], \YallaLMS\I18n\Languages::site_home() ) ) {
 			return 'invalid';
 		}
 		return self::state_of( $status, time() );
@@ -349,7 +349,7 @@ final class License_Client {
 		set_transient( 'yalla_lms_connect_state_' . get_current_user_id(), $state, 15 * MINUTE_IN_SECONDS );
 		return add_query_arg(
 			array(
-				'site'   => rawurlencode( home_url( '/' ) ),
+				'site'   => rawurlencode( \YallaLMS\I18n\Languages::site_home() ),
 				'return' => rawurlencode( $return_url ),
 				'state'  => $state,
 			),
@@ -370,7 +370,7 @@ final class License_Client {
 			array(
 				'grant'    => (string) $grant,
 				'product'  => self::PRODUCT,
-				'site_url' => home_url( '/' ),
+				'site_url' => \YallaLMS\I18n\Languages::site_home(),
 			)
 		);
 		if ( is_wp_error( $result ) ) {
@@ -384,7 +384,7 @@ final class License_Client {
 			'license_key'     => $key,
 			'product'         => self::PRODUCT,
 			'product_version' => YALLA_LMS_VERSION,
-			'site_url'        => home_url( '/' ),
+			'site_url'        => \YallaLMS\I18n\Languages::site_home(),
 			'plugin_version'  => YALLA_LMS_VERSION,
 			'wp_version'      => get_bloginfo( 'version' ),
 			'lms'             => 'yalla-lms',
@@ -405,7 +405,7 @@ final class License_Client {
 			'expires_at' => isset( $result['expires_at'] ) ? sanitize_text_field( (string) $result['expires_at'] ) : null,
 			'message'    => isset( $result['message'] ) ? sanitize_text_field( (string) $result['message'] ) : null,
 			'checked_at' => time(),
-			'site_url'   => home_url( '/' ),
+			'site_url'   => \YallaLMS\I18n\Languages::site_home(),
 		);
 		update_option( self::OPTION, $status, false );
 		return $status;

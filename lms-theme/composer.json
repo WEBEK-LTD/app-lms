@@ -3,25 +3,16 @@
     "description": "The Yalla LMS WordPress theme.",
     "type": "wordpress-theme",
     "license": "GPL-2.0-or-later",
-    "require": {
-        "php": ">=7.4"
-    },
+    "require": { "php": ">=7.4" },
     "require-dev": {
         "phpcompatibility/phpcompatibility-wp": "^2.1",
         "squizlabs/php_codesniffer": "^3.13",
         "wp-coding-standards/wpcs": "^3.1"
     },
     "config": {
-        "allow-plugins": {
-            "dealerdirect/phpcodesniffer-composer-installer": false
-        },
+        "allow-plugins": { "dealerdirect/phpcodesniffer-composer-installer": false },
         "sort-packages": true,
-        "platform": {
-            "php": "7.4.33"
-        }
+        "platform": { "php": "7.4.33" }
     },
-    "scripts": {
-        "lint": "phpcs",
-        "lint:fix": "phpcbf"
-    }
+    "scripts": { "lint": "phpcs", "lint:fix": "phpcbf" }
 }

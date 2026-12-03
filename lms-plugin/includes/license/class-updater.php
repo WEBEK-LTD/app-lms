@@ -142,7 +142,7 @@ final class Updater {
 			License_Client::base_url() . '/plugin/' . self::SLUG . '/info?' . http_build_query(
 				array(
 					'license_key' => $key,
-					'site_url'    => home_url( '/' ),
+					'site_url'    => \YallaLMS\I18n\Languages::site_home(),
 					'version'     => YALLA_LMS_VERSION,
 				)
 			),

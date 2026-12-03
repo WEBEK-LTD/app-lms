@@ -64,14 +64,15 @@ class News_Controller extends Controller {
 						),
 						'ids'      => array(
 							'type'    => 'string',
-							'pattern' => '^[0-9]+(,[0-9]+)*$',
+							// 242.9 Articles written in the Yallapp dashboard are `y-<id>`.
+							'pattern' => '^(y-)?[0-9]+(,(y-)?[0-9]+)*$',
 						),
 					)
 				),
 			)
 		);
 		$this->route(
-			'/news/articles/(?P<article_id>\d+)',
+			'/news/articles/(?P<article_id>(y-)?\d+)',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'article' ),
@@ -157,7 +158,8 @@ class News_Controller extends Controller {
 	 * @return \WP_REST_Response
 	 */
 	public function article( WP_REST_Request $request ) {
-		$article = $this->plugin->articles()->article( (int) $request['article_id'] );
+		$id      = (string) $request['article_id'];
+		$article = $this->plugin->articles()->article( 0 === strpos( $id, 'y-' ) ? $id : (int) $id );
 		if ( null === $article ) {
 			return self::error( 'not_found', __( 'Article not found.', 'yallapp' ), 404 );
 		}
