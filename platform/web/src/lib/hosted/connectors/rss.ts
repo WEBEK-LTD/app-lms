@@ -1,6 +1,6 @@
 import type { DataStore } from "../../data/store";
 import type { NewsSettings } from "../../data/types";
-import { FeedError, feedUrlProblem, readFeed, type Feed } from "../../news/feed";
+import { FeedError, feedSiteProblem, feedUrlProblem, readFeed, type Feed } from "../../news/feed";
 import { handleNews, newsConfig, type NewsArticle, type NewsSource } from "../../news/service";
 import { newsSettingsOf } from "./articles";
 import { registerPlatform, type PlatformConnector } from "./platforms";
@@ -95,19 +95,20 @@ registerPlatform({
   id: "rss",
   name: "RSS feed",
   appType: "news",
-  summary: "Most websites have one: WordPress at /feed, Ghost at /rss, Blogger, Substack and Medium too. Articles show in the app a few minutes after they're on your site.",
+  summary: "Your own website's feed: WordPress at /feed, Ghost at /rss. Articles show in the app a few minutes after they're on your site.",
   fields: [
     {
       name: "feedUrl",
       label: "Your site's RSS feed",
-      hint: "The full address of your RSS or Atom feed, starting with https://",
+      hint: "The full address of your website's RSS or Atom feed, on your website's own address, starting with https://",
       secret: false,
       placeholder: "https://your-news-site.com/feed",
     },
   ],
-  normalize(values) {
+  normalize(values, context) {
     const feedUrl = (values.feedUrl ?? "").trim();
-    const problem = feedUrlProblem(feedUrl);
+    // 242 The app's blog is its own site's: a feed on another site is refused.
+    const problem = feedUrlProblem(feedUrl) ?? feedSiteProblem(feedUrl, context?.siteUrl ?? null);
     return problem ? { errors: { feedUrl: problem } } : { values: { feedUrl: new URL(feedUrl).toString() } };
   },
   create(values, deps) {

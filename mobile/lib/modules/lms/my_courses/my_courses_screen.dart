@@ -10,7 +10,6 @@ import '../../../core/api/models/models.dart';
 import '../../../core/api/yallapp_api.dart';
 import '../../../core/gate/app_gate.dart';
 import '../../../core/routing/paths.dart';
-import '../../../core/services/external_links.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/widgets/buttons.dart';
@@ -23,6 +22,7 @@ import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/widgets/studio_screen_scope.dart';
 import '../widgets/designed_course_card.dart';
+import '../../../core/web/url_policy.dart';
 
 enum MyCoursesTab { inProgress, completed, wishlist }
 
@@ -391,7 +391,7 @@ class _CompletedCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
               child: InkWell(
                 borderRadius: BorderRadius.circular(12),
-                onTap: () => openExternal(certificate),
+                onTap: () => openAllowedUrl(context, certificate),
                 child: SizedBox(
                   height: 44,
                   child: Row(

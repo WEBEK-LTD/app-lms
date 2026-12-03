@@ -7,13 +7,13 @@ import 'package:intl/intl.dart';
 
 import '../../../core/api/models/models.dart';
 import '../../../core/l10n/l10n.dart';
-import '../../../core/services/external_links.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/widgets/common.dart';
 import '../../../core/widgets/file_viewer.dart';
 import '../../lms/downloads/download_widgets.dart' show formatBytes;
 import '../../lms/lesson/video/video_screen.dart';
+import '../../../core/web/url_policy.dart';
 
 /// 77 "14:05" today, "12 Oct, 14:05" before, in the device's time zone.
 String chatTime(BuildContext context, DateTime time, {DateTime? now}) {
@@ -274,7 +274,7 @@ class ChatAttachmentView extends ConsumerWidget {
             onTap: () {
               final kind = viewerKindOf(a.name, a.contentType);
               if (kind == ViewerKind.other) {
-                unawaited(openExternal(a.url));
+                unawaited(openAllowedUrl(context, a.url));
               } else {
                 unawaited(
                   openInViewer(

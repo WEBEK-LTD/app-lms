@@ -31,6 +31,7 @@ import '../../../core/services/review_prompt.dart';
 import '../../../core/services/share_links.dart';
 import '../../../core/format/bidi.dart';
 import '../../../core/format/text_case.dart';
+import '../../../core/web/url_policy.dart';
 
 /// An event: its pictures, day and time, place (with the map) or online
 /// note, description and tickets. Free tickets are taken here; paid ones go
@@ -388,7 +389,11 @@ class _EventBodyState extends ConsumerState<_EventBody> {
                     trailing: event.onlineUrl == null
                         ? null
                         : TextButton(
-                            onPressed: () => openExternal(event.onlineUrl!),
+                            onPressed: () => openAllowedUrl(
+                              context,
+                              event.onlineUrl!,
+                              liveClass: true,
+                            ),
                             style: TextButton.styleFrom(
                               foregroundColor: p.link,
                             ),

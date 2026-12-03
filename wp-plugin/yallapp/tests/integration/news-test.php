@@ -145,6 +145,12 @@ $r    = call( 'GET', '/news/articles/' . $s['ferry'] );
 $body = $r['json'] ?? array();
 check( 'an article is processed like a lesson', 200 === $r['status'] && 'native' === ( $body['render_mode'] ?? '' ) && false !== strpos( (string) ( $body['html'] ?? '' ), '<div data-yallapp-embed="yallapp-embed-1"></div>' ) && false === strpos( (string) $body['html'], '<iframe' ), $r['raw'] );
 check( 'its embed', 'youtube' === ( $body['embeds'][0]['provider'] ?? '' ) && 'https://www.youtube.com/embed/abc123' === ( $body['embeds'][0]['src'] ?? '' ) && 1.7778 === ( $body['embeds'][0]['aspect_ratio'] ?? null ), $body['embeds'] ?? null );
+// 242 Even with the lessons set to "Always web view", a post is the app's own article: its HTML, no web view.
+wp_eval( '$o = (array) get_option( "yallapp_settings", array() ); $o["render_mode"] = "webview"; update_option( "yallapp_settings", $o );' );
+$r    = call( 'GET', '/news/articles/' . $s['ferry'] );
+$body = $r['json'] ?? array();
+check( 'a post never opens as the website', 200 === $r['status'] && 'native' === ( $body['render_mode'] ?? '' ) && null === ( $body['webview_url'] ?? 'missing' ) && '' !== (string) ( $body['html'] ?? '' ), $r['raw'] );
+wp_eval( '$o = (array) get_option( "yallapp_settings", array() ); unset( $o["render_mode"] ); update_option( "yallapp_settings", $o );' );
 foreach ( array( 'private', 'locked', 'draft', 'page' ) as $key ) {
 	$r = call( 'GET', '/news/articles/' . $s[ $key ] );
 	check( "no article for the $key post", 404 === $r['status'] && 'not_found' === ( $r['json']['code'] ?? '' ), $r['raw'] );

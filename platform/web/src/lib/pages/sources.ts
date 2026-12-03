@@ -77,12 +77,17 @@ export interface ScreenOption {
  * the older names it also opens. 105.3 Some kinds open more than their engine
  * (an academy with many teachers: its teachers and the Teacher tab).
  */
-export function screenOptionsFor(app: Pick<App, "appType" | "vertical">): ScreenOption[] {
+export function screenOptionsFor(app: Pick<App, "appType" | "vertical"> & Partial<Pick<App, "backend">>): ScreenOption[] {
   if (!isAppType(app.appType)) return SCREENS.map((value) => ({ value, label: SCREEN_LABELS[value] }));
-  const pages = ENGINES[app.appType].pages;
+  const engine = ENGINES[app.appType];
+  const pages = engine.pages;
   const label = (screen: ScreenName) => pages.screenLabels?.[screen] ?? SCREEN_LABELS[screen];
+  // 242 Every WordPress app reads its site's posts in the app's own articles screen (the plugin's /news/articles).
+  const wordpress = app.backend === undefined || app.backend === "wordpress" || app.backend === "setup_requested";
+  const blog = wordpress && engine.websites.includes("wordpress") && !pages.screens.includes("articles") ? (["articles"] as const) : [];
   return [
     ...pages.screens.map((value) => ({ value, label: label(value) })),
+    ...blog.map((value) => ({ value, label: label(value) })),
     ...(kindOf(app).screens ?? []).map((value) => ({ value, label: label(value) })),
     ...(Object.entries(pages.aliases) as [ScreenName, ScreenName][]).map(([value, to]) => ({ value, label: label(to), alias: true as const })),
   ];
@@ -131,7 +136,7 @@ export function sameScreenAs(app: { appType: string }, screen: string): readonly
 }
 
 /** Whether the app can open a screen. */
-export function appOpensScreen(app: Pick<App, "appType" | "vertical">, screen: unknown): screen is ScreenName {
+export function appOpensScreen(app: Pick<App, "appType" | "vertical"> & Partial<Pick<App, "backend">>, screen: unknown): screen is ScreenName {
   return screenOptionsFor(app).some((o) => o.value === screen);
 }
 

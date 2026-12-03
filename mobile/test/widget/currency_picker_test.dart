@@ -74,12 +74,12 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('currency-tile')));
       await TestApp.settle(tester);
       expect(api.count('listCurrencies'), 1);
-      // 135.10 The rates' source, as its terms ask; its site opens outside
-      // the app.
+      // 135.10 The rates' source, as its terms ask. 242 Plain text: tapping
+      // it opens nothing.
       expect(find.text(ratesAttributionText), findsOneWidget);
       await tester.tap(find.byKey(const Key('rates-attribution')));
       await TestApp.settle(tester);
-      expect(opened, [ratesAttributionUrl]);
+      expect(opened, isEmpty);
       // The shop's own first, then the region's, then the others.
       final shop = tester.getTopLeft(
         find.byKey(const ValueKey('currency-EGP')),
@@ -325,13 +325,16 @@ void main() {
       expect(source, findsOneWidget);
       await tester.tap(source);
       await TestApp.settle(tester);
-      expect(opened, [ratesAttributionUrl]);
+      expect(opened, isEmpty);
       expect(tester.takeException(), isNull);
     },
   );
 
   test("135.10 the rates' source opens in the browser from any web view, the payment's own pages stay", () {
-    expect(isAlwaysOutside(Uri.parse(ratesAttributionUrl)), isTrue);
+    expect(
+      isAlwaysOutside(Uri.parse('https://www.exchangerate-api.com')),
+      isTrue,
+    );
     expect(
       isAlwaysOutside(Uri.parse('https://exchangerate-api.com/docs')),
       isTrue,

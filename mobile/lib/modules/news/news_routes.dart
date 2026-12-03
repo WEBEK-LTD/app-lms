@@ -8,7 +8,6 @@ import '../../core/routing/paths.dart';
 import '../../core/theme/app_icons.dart';
 import '../shared/account/profile_screen.dart';
 import '../shared/shared_routes.dart';
-import 'screens/article_screen.dart';
 import 'screens/articles_screen.dart';
 import 'screens/news_home_screen.dart';
 import 'screens/saved_screen.dart';
@@ -107,17 +106,6 @@ List<TabScreen> _screens() => [
   ),
 ];
 
-List<RouteBase> _pushedRoutes() => [
-  GoRoute(
-    path: '/article/:id',
-    pageBuilder: (context, state) {
-      final id = state.pathParameters['id'] ?? '';
-      return appPage(
-        state,
-        RegExp(r'^[A-Za-z0-9_-]{1,64}$').hasMatch(id)
-            ? ArticleScreen(articleId: id)
-            : const NotFoundScreen(),
-      );
-    },
-  ),
-];
+// 242 The article screen is every app's (lib/modules/shared/shared_routes.dart):
+// a WordPress site's posts open natively in any app type.
+List<RouteBase> _pushedRoutes() => const [];

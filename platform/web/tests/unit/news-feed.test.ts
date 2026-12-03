@@ -236,8 +236,15 @@ describe("23 the RSS feed connector", () => {
     const definition = platformDefinition("rss")!;
     expect(definition).toMatchObject({ appType: "news", name: "RSS feed" });
     expect(definition.explain?.(error)).toBe("We couldn't read your feed: This address doesn't serve an RSS or Atom feed.");
-    expect(definition.normalize({ feedUrl: " https://harbour.test/feed " })).toEqual({ values: { feedUrl: "https://harbour.test/feed" } });
-    expect(definition.normalize({ feedUrl: "http://harbour.test/feed" })).toMatchObject({ errors: { feedUrl: expect.stringMatching(/https/) } });
+    const site = { siteUrl: "https://harbour.test" };
+    expect(definition.normalize({ feedUrl: " https://harbour.test/feed " }, site)).toEqual({ values: { feedUrl: "https://harbour.test/feed" } });
+    expect(definition.normalize({ feedUrl: "http://harbour.test/feed" }, site)).toMatchObject({ errors: { feedUrl: expect.stringMatching(/https/) } });
+    // 242 Only the app's own site's feed: with or without www., never another site.
+    expect(definition.normalize({ feedUrl: "https://www.harbour.test/rss" }, site)).toEqual({ values: { feedUrl: "https://www.harbour.test/rss" } });
+    expect(definition.normalize({ feedUrl: "https://harbour.substack.test/feed" }, site)).toMatchObject({ errors: { feedUrl: "The feed must be on your own website (harbour.test)." } });
+    expect(definition.normalize({ feedUrl: "https://other.test/feed" }, site)).toMatchObject({ errors: { feedUrl: expect.stringMatching(/own website/) } });
+    expect(definition.normalize({ feedUrl: "https://harbour.test/feed" }, { siteUrl: null })).toMatchObject({ errors: { feedUrl: expect.stringMatching(/website's address first/) } });
+    expect(definition.normalize({ feedUrl: "https://harbour.test/feed" })).toMatchObject({ errors: { feedUrl: expect.stringMatching(/website's address first/) } });
   });
 });
 

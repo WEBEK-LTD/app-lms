@@ -40,7 +40,8 @@ const linkKinds = <String, LinkKindRule>{
     id: 'number',
     types: {AppType.realEstate},
   ),
-  'article': (route: '/article/{id}', id: 'text', types: {AppType.news}),
+  // 242 A site's posts open natively in every app type.
+  'article': (route: '/article/{id}', id: 'text', types: _allTypes),
   'event': (route: '/event/{id}', id: 'number', types: {AppType.events}),
   'campaign': (
     route: '/campaign/{id}',
@@ -158,7 +159,7 @@ const resolvedKinds = <String, ResolvedKindRule>{
   'lesson': (route: '/lesson/{id}', types: {AppType.lms}),
   'product': (route: '/product/{id}', types: {AppType.store}),
   'product_category': (route: '/shop?category={id}', types: {AppType.store}),
-  'article': (route: '/article/{id}', types: {AppType.news}),
+  'article': (route: '/article/{id}', types: _allTypes),
   'bookings': (route: '/services', types: {AppType.booking}),
   'service': (route: '/service/{id}', types: {AppType.booking}),
 };

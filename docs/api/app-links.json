@@ -7,7 +7,7 @@
     { "kind": "product", "route": "/product/{id}", "id": "number", "app_types": ["store"] },
     { "kind": "service", "route": "/service/{id}", "id": "number", "app_types": ["booking"] },
     { "kind": "listing", "route": "/listing/{id}", "id": "number", "app_types": ["real_estate"] },
-    { "kind": "article", "route": "/article/{id}", "id": "text", "app_types": ["news"] },
+    { "kind": "article", "route": "/article/{id}", "id": "text", "app_types": ["lms", "store", "booking", "real_estate", "news", "events", "donations", "delivery", "food", "rides", "school", "travel"] },
     { "kind": "event", "route": "/event/{id}", "id": "number", "app_types": ["events"] },
     { "kind": "campaign", "route": "/campaign/{id}", "id": "number", "app_types": ["donations"] },
     { "kind": "page", "route": "/page/{id}", "id": "slug", "app_types": ["lms", "store", "booking", "real_estate", "news", "events", "donations", "delivery", "food", "rides", "school", "travel"] }
@@ -17,7 +17,7 @@
     { "kind": "lesson", "route": "/lesson/{id}", "app_types": ["lms"] },
     { "kind": "product", "route": "/product/{id}", "app_types": ["store"] },
     { "kind": "product_category", "route": "/shop?category={id}", "app_types": ["store"] },
-    { "kind": "article", "route": "/article/{id}", "app_types": ["news"] },
+    { "kind": "article", "route": "/article/{id}", "app_types": ["lms", "store", "booking", "real_estate", "news", "events", "donations", "delivery", "food", "rides", "school", "travel"] },
     { "kind": "bookings", "route": "/services", "app_types": ["booking"] },
     { "kind": "service", "route": "/service/{id}", "app_types": ["booking"] }
   ],

@@ -1716,6 +1716,7 @@
     }
   },
   "articleOpenOnSite": "Read on the website",
+  "linkBlocked": "This link opens outside the app, so it's blocked.",
   "notifyBreakingNews": "Breaking news",
   "wordingRestaurant": "Restaurant",
   "@wordingRestaurant": {

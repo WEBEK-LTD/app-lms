@@ -21,6 +21,7 @@ import '../../core/widgets/keyboard.dart';
 import '../chat/chat_routes.dart';
 import '../chat/data/chat_providers.dart';
 import '../lms/lesson/embeds/embed_fullscreen_screen.dart';
+import '../news/screens/article_screen.dart';
 import 'account/edit_profile_screen.dart';
 import 'account/lists_screens.dart';
 import 'account/notifications_screen.dart';
@@ -214,6 +215,20 @@ List<RouteBase> sharedPageRoutes() => [
             ? EmbedFullscreenScreen(args: args)
             : const NotFoundScreen(),
         fullscreen: true,
+      );
+    },
+  ),
+  // 242 A post of the app's site (or one the owner wrote in the dashboard),
+  // natively in every app type: never its page in a web view.
+  GoRoute(
+    path: '/article/:id',
+    pageBuilder: (context, state) {
+      final id = state.pathParameters['id'] ?? '';
+      return appPage(
+        state,
+        RegExp(r'^[A-Za-z0-9_-]{1,64}$').hasMatch(id)
+            ? ArticleScreen(articleId: id)
+            : const NotFoundScreen(),
       );
     },
   ),

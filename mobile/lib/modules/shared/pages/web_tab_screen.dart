@@ -11,6 +11,7 @@ import '../../../core/theme/palette.dart';
 import '../../../core/web/media_permission.dart';
 import '../../../core/web/web_files.dart';
 import '../../../core/web/site_sign_in.dart';
+import '../../../core/web/url_policy.dart';
 import '../../../core/web/web_view.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/common.dart';
@@ -159,6 +160,14 @@ class _WebTabScreenState extends ConsumerState<WebTabScreen> {
                             onFileSelect: pageFileChooser(context, ref),
                             // Only the site's own pages stay, unless every link should.
                             openLinksOutside: !(look?.linksInside ?? false),
+                            // 242 Never another website: the tab's address,
+                            // the app's site and Yallapp's, nothing else.
+                            allowNavigation: webNavigationPolicy(
+                              context,
+                              ref,
+                              pageHosts: {url.host, shown.host},
+                              linksOutside: !(look?.linksInside ?? false),
+                            ),
                             injectCss: look?.css,
                             onPageFinished: () {
                               if (mounted) setState(() => _loading = false);

@@ -2598,6 +2598,9 @@ class OverlayLocalizations extends AppLocalizations {
       overlay.text('articleOpenOnSite') ?? base.articleOpenOnSite;
 
   @override
+  String get linkBlocked => overlay.text('linkBlocked') ?? base.linkBlocked;
+
+  @override
   String get notifyBreakingNews =>
       overlay.text('notifyBreakingNews') ?? base.notifyBreakingNews;
 
