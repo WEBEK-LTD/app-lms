@@ -41,6 +41,7 @@ export const ICON_NAMES = [
   "delete_forever",
   "delivery_dining",
   "deployed_code",
+  "design_services",
   "developer_board",
   "download",
   "drag_indicator",
@@ -351,6 +352,14 @@ export const ICON_NAMES = [
   "lock_open",
   "more_vert",
   "photo_frame",
+  // 247 Studio: the signed-out chip, course share, travel tracking previews and three demo templates.
+  "no_accounts",
+  "ios_share",
+  "flight_land",
+  "hotel",
+  "nightlife",
+  "wb_twilight",
+  "format_list_bulleted",
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

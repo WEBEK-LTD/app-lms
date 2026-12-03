@@ -371,6 +371,10 @@ main:has(> .contact-glow:last-child) + footer {
   --sp-muted: var(--sf-muted);
   --sp-tile: var(--sf-soft);
 }
+/* 247 Keyboard focus on Studio's dark bar (midnight in both themes): an ivory ring, never midnight on midnight. */
+[data-studio-bar] :focus-visible {
+  outline-color: #f4efe6;
+}
 /*
  * 132.150 The Studio console (app/studio/console.tsx): a midnight frame in
  * both themes (an icon rail with labels, one per menu group, and a panel

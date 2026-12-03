@@ -100,3 +100,30 @@ export function shopTypeOfDesign(design: string | null | undefined): ShopType | 
   // 223 Any of its looks: C, D, A or B.
   return SHOP_TYPES.find((t) => t.demo && SIGNATURE_LOOKS.some((look) => design === `${t.demo}_signature_${look}`)) ?? null;
 }
+
+/**
+ * 247 Which shop types' own elements a project is offered (lib/studio/elements.ts `shops`): its own type's
+ * (`App.design` a shop type's look), every type's for the general store (the store engine, no kind, not a
+ * demo's look), none for the others (a restaurant, a flower shop, a marketplace).
+ */
+export function shopElementsOf(app: { appType: string; vertical?: string | null; design?: string | null }): ShopTypeId | "any" | null {
+  const own = shopTypeOfDesign(app.design);
+  if (own) return own.id;
+  if (app.appType !== "store" || app.vertical || (app.design && /_signature_/.test(app.design))) return null;
+  return "any";
+}
+
+/**
+ * 247 The Studio demo a shop project was started from: its shop type's (`App.design` one of the type's looks), or
+ * a section's own shop (the flower shop, `SECTION_DEMOS`); null otherwise. Its whole designs are that demo's
+ * looks first, as a kind with a demo of its own has them, never only the general store's.
+ */
+export function shopDemoOf(app: { design?: string | null }): StudioDemoId | null {
+  const own = shopTypeOfDesign(app.design);
+  if (own?.demo) return own.demo;
+  if (!app.design) return null;
+  for (const demo of Object.values(SECTION_DEMOS).flat()) {
+    if (SIGNATURE_LOOKS.some((look) => app.design === `${demo}_signature_${look}`)) return demo;
+  }
+  return null;
+}

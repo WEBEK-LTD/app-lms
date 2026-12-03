@@ -134,20 +134,22 @@ function pagesFor(own: readonly string[], layout: DesignLayout | undefined): str
  * then its own templates (up to three) and a brand and contact page in
  * each of the six looks, each laid out its own way.
  */
-export function designsFor(kind: ProjectKind | null): WholeDesign[] {
+export function designsFor(kind: ProjectKind | null, shopDemo: StudioDemoId | null = null): WholeDesign[] {
   // 123 A template for the whole project (the premium academy) is a project of its own, never a page of another look.
   const own = templatesFor(kind)
     // 130 A Signature look is a whole app of its own, never a page of another look.
     .filter((tpl) => tpl.fits && !tpl.project && !tpl.look)
     .slice(0, 3)
     .map((tpl) => tpl.id);
-  const demo = studioDemoOf(kind);
+  // 247 A shop type's project (or the flower shop's) has its own demo's looks first (lib/studio/shop-types.ts shopDemoOf).
+  const demo = shopDemo ?? studioDemoOf(kind);
   // The demo's pages only: its home (the only page the demo has), nothing generated around it.
   // 130 Its Signature looks first: the demo (its main look, 223 C where it has one), then its others in Studio's order (D, A, B); the six premium designs after them.
   const first: WholeDesign[] =
     demo && kind
       ? [
-          { id: `demo-${demo}`, theme: demoTheme(demo), templates: [demoTemplateId(demo)], demo, kind: { appType: kind.type, vertical: kind.vertical ?? null } },
+          // 247 A shop type's demo has no `demo_<id>` home of its own: its main look's is its home.
+          { id: `demo-${demo}`, theme: demoTheme(demo), templates: [TEMPLATES.some((t) => t.id === demoTemplateId(demo)) ? demoTemplateId(demo) : signatureTemplateId(demo, mainLookOf(demo))], demo, kind: { appType: kind.type, vertical: kind.vertical ?? null } },
           ...signatureLooksOf(demo)
             .filter((look) => look !== mainLookOf(demo))
             .map((look) => ({ id: `demo-${demo}-${look}`, theme: demoTheme(demo, look), templates: [signatureTemplateId(demo, look)], demo, look, kind: { appType: kind.type, vertical: kind.vertical ?? null } })),

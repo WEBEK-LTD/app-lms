@@ -33,6 +33,8 @@ import { LANGS, type Lang } from "@/i18n/config";
 import { canvasWords } from "./canvas-words";
 import { StudioEditor } from "./editor";
 import { FirstSteps } from "@/components/first-steps";
+import { shopDemoOf, shopElementsOf, shopTypeOfDesign } from "@/lib/studio/shop-types";
+import type { DashKey } from "@/i18n/dashboard";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await dashboardText();
@@ -60,7 +62,9 @@ export default async function StudioEditorPage({ searchParams }: PageProps<"/stu
   const planId = license ? currentPlanId(license, now) : null;
   const plan = planId ? plans[planId] : null;
   const record = await loadLayout(store, app, now);
-  const demo = studioDemoOf({ type: app.appType, vertical: app.vertical ?? null });
+  // 247 A shop type's project (or the flower shop's): its own demo, not the general store's designs only.
+  const shopDemo = shopDemoOf(app);
+  const demo = shopDemo ?? studioDemoOf({ type: app.appType, vertical: app.vertical ?? null });
   const sources = plan ? allowedSources(app, plan) : itemSourcesFor(app);
   const query = await searchParams;
   // 108.2 The project's own fonts, with their files: a design exported takes the ones it uses.
@@ -109,11 +113,15 @@ export default async function StudioEditorPage({ searchParams }: PageProps<"/stu
       // 174.4 The app gets the elements' motion with "Motion in the editor" on the plan (before activation, everything; Yallapp's Studio demos always).
       motionOff={plan && !hasFeature(plan, "studio_motion") && !(app.demo && app.section === "studio") ? { plans: motionPlans(plans, lang), href: "/studio/project/license" } : null}
       kind={{ type: app.appType, vertical: app.vertical ?? null }}
+      // 247 A shop type's own elements (Build your PC, a size chart) only for its shops and the general store.
+      shopElements={shopElementsOf(app)}
+      shopDemo={shopDemo}
       // Templates = demos: the tabs the kind's demo has, which "Like our demo" sets.
       demoTabs={demo ? designLayout(app, demoDesign(demo), record.draft, now).tabs : null}
       ownFonts={ownFonts}
       ownDesigns={(await store.listStudioDesigns(app.clientId)).map(ownDesignView)}
-      kindName={k(kindOf(app).name)}
+      // 247 A shop type's name ("Flowers & gifts"), never "Store" for every shop.
+      kindName={shopTypeOfDesign(app.design) ? t(`shopTypes.type_${shopTypeOfDesign(app.design)!.id}` as DashKey) : shopDemo ? t(`shopTypes.demo_${shopDemo}` as DashKey) : k(kindOf(app).name)}
       pictureBase={appUrl()}
       // 115.14 What a marketplace's sections show on the canvas, read as the app reads it.
       market={await marketCanvasOf(app, { store, assetUrl, platformUrl: appUrl() }, now)}
