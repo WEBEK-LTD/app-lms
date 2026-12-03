@@ -43,6 +43,10 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 
 	const ADAPTER_VERSION = '1.0.0';
 
+	/** How the Yallapp plugin names this LMS on its screen and to Yallapp (site LMS id and display name). */
+	const ADAPTER_ID   = 'yalla_lms';
+	const ADAPTER_NAME = 'Yalla LMS';
+
 	/** Exam question types the app answers natively; any other type opens the exam on the website. */
 	const NATIVE = array(
 		'single'     => 'single_choice',

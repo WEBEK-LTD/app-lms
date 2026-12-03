@@ -32,19 +32,30 @@ final class Yallapp_Bridge {
 
 	public function register() {
 		add_filter( 'yalla_lms_app_media_url', array( $this, 'media_url' ), 10, 4 );
-		add_action( 'plugins_loaded', array( $this, 'connect' ), 20 );
+		// Offered at once, not on a later hook: the Yallapp plugin asks for the adapter while it boots
+		// (plugins_loaded, priority 20), which can run before a callback Yalla LMS adds during plugins_loaded.
+		add_filter( self::ADAPTER_FILTER, array( __CLASS__, 'offer' ), 5 );
 	}
 
-	/** Offers the adapter once the Yallapp plugin has loaded its LMS classes. */
-	public function connect() {
-		if ( ! interface_exists( '\Yallapp\Lms\Lms_Adapter' ) || ! class_exists( '\Yallapp\Lms\Base_Adapter' ) ) {
-			return;
-		}
-		// Settings › Mobile App › Allow Yallapp to Connect.
-		if ( ! yalla_lms()->settings()->enabled( 'yallapp.allow_yallapp_to_connect' ) ) {
-			return;
-		}
-		add_filter( self::ADAPTER_FILTER, array( __CLASS__, 'adapter' ), 5 );
+	/**
+	 * Whether Yalla LMS offers its adapter: the Yallapp plugin's LMS classes are
+	 * there and Settings › Mobile App › Allow Yallapp to Connect is on.
+	 *
+	 * @return bool
+	 */
+	public static function can_offer() {
+		return interface_exists( '\Yallapp\Lms\Lms_Adapter' ) && class_exists( '\Yallapp\Lms\Base_Adapter' )
+			&& function_exists( 'yalla_lms' ) && yalla_lms()->settings()->enabled( 'yallapp.allow_yallapp_to_connect' );
+	}
+
+	/**
+	 * The yallapp_lms_adapter filter.
+	 *
+	 * @param mixed $current Adapter chosen so far, or null.
+	 * @return mixed
+	 */
+	public static function offer( $current = null ) {
+		return self::can_offer() ? self::adapter( $current ) : $current;
 	}
 
 	/**
