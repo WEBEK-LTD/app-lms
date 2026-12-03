@@ -1,5 +1,9 @@
 # Yalla LMS changelog
 
+## 1.4.3
+
+- Yalla Admin's side menu also lists the other WordPress menus under "WordPress", with other plugins such as Yallapp (phone icon), as it already did on WordPress screens. Their screens open without switching to classic WordPress.
+
 ## 1.4.2
 
 - A 404 page without Yallapp's own error code (a proxy or CDN page, a wrong address) no longer counts as "unknown code": it is treated like Yallapp being away, so an active licence stays active. A 404 naming `license_not_found` still closes the site.
