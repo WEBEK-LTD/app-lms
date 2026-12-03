@@ -1,6 +1,3 @@
-import { existsSync } from "node:fs";
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { sha256Hex } from "../crypto/tokens";
 import type { DataStore } from "../data/store";
 import type { App, AssetKind, HostedUser, TravelBookingInput } from "../data/types";
@@ -9,6 +6,7 @@ import { linesTotal, stayNights, addDays, today } from "../travel/pricing";
 import { makeTravelSamples, rollTravelFlights, TRAVEL_DEMO_SETTINGS, type TravelPhoto } from "../travel/samples";
 import { travelSettingsOf } from "../travel/settings";
 import { idFrom, savePicture, type PictureDeps } from "./picture-assets";
+import { readPublicFile } from "./public-file";
 
 /**
  * 126 Safra, the travel demo: the hotels, rooms and flights of
@@ -20,15 +18,10 @@ import { idFrom, savePicture, type PictureDeps } from "./picture-assets";
 
 const files = new Map<string, Buffer>();
 
-function photoPath(name: TravelPhoto): string {
-  return path.join(process.cwd(), "public/travel-photos", `${name}.jpg`);
-}
-
-/** The asset of one of Safra's photos, saved the first time; the demo's drawing when the photo isn't in the bundle. */
+/** The asset of one of Safra's photos, saved the first time; the demo's drawing when the photo can't be read. */
 export async function saveTravelPhoto(deps: PictureDeps, owner: { clientId: string; appId?: string }, name: TravelPhoto, kind: AssetKind): Promise<string> {
-  const file = photoPath(name);
-  if (!existsSync(file)) return savePicture(deps, owner, "banner-travel", "home", kind);
-  const data = files.get(name) ?? (await readFile(file));
+  const data = files.get(name) ?? (await readPublicFile(`travel-photos/${name}.jpg`).catch(() => null));
+  if (!data) return savePicture(deps, owner, "banner-travel", "home", kind);
   files.set(name, data);
   const id = idFrom(JSON.stringify({ v: 1, ...owner, travel: name, sha: sha256Hex(data.toString("base64")) }));
   if (await deps.store.getAsset(id)) return id;

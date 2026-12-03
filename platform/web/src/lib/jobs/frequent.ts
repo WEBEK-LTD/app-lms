@@ -35,6 +35,8 @@ import { runMailCampaigns, type MailRunDeps, type MailRunReport } from "../maili
 import { runFirebaseRegistrations, type FirebaseDeps, type FirebaseRunReport } from "../firebase/register";
 import { keepPoolStocked, type ProjectDeps, type ProjectRunReport } from "../firebase/projects";
 import { raiseAlert, type TeamMail } from "../watch/alerts";
+import type { ListableBlobStore } from "../blobs";
+import { expireUploads } from "../releases/upload";
 
 /**
  * 61 The frequent job: `netlify/functions/frequent-jobs.mts` calls `POST
@@ -92,6 +94,8 @@ export interface FrequentReport {
   summaries?: SummaryRunReport;
   /** 136 Yallapp's Firebase, when it's set up: apps registered further, and the pool's next project being made. */
   firebase?: { registrations: FirebaseRunReport; projects: ProjectRunReport | null };
+  /** 239 Release uploads left unfinished for over an hour, whose parts were removed. */
+  releaseUploads?: { expired: number };
 }
 
 export async function runFrequentJobs(deps: {
@@ -123,6 +127,8 @@ export async function runFrequentJobs(deps: {
   mail?: Omit<MailRunDeps, "store" | "budgetMs">;
   /** 136 Yallapp's Firebase (lib/firebase/env.ts); left out when it isn't set up: nothing calls Google. */
   firebase?: { registrations: FirebaseDeps; projects: ProjectDeps | null; mail?: TeamMail | null } | null;
+  /** 239 Where release uploads wait in parts (Blobs); left out, nothing is cleaned up. */
+  releaseUploads?: ListableBlobStore;
 }): Promise<FrequentReport> {
   const notifications = await runScheduledNotifications({ store: deps.store, key: deps.key, now: deps.now, send: deps.send });
   let campaigns: CampaignRunReport = { sent: 0, waiting: 0, failed: 0 };
@@ -346,5 +352,14 @@ export async function runFrequentJobs(deps: {
       );
     }
   }
-  return { notifications, announcements, ended, campaigns, automatic, builds, screenshots, reviews, appReview, appRelease, pipeline, orders, stock, storeProducts, storePurchases, rides, market, library, school, mail, prime, summaries, ...(firebase ? { firebase } : {}) };
+  // 239 Release uploads abandoned for over an hour: their parts removed.
+  let releaseUploads: { expired: number } | undefined;
+  if (deps.releaseUploads) {
+    try {
+      releaseUploads = await expireUploads(deps.releaseUploads, deps.now);
+    } catch (error) {
+      console.error("[frequent] release uploads", error instanceof Error ? error.message : String(error));
+    }
+  }
+  return { notifications, announcements, ended, campaigns, automatic, builds, screenshots, reviews, appReview, appRelease, pipeline, orders, stock, storeProducts, storePurchases, rides, market, library, school, mail, prime, summaries, ...(firebase ? { firebase } : {}), ...(releaseUploads ? { releaseUploads } : {}) };
 }

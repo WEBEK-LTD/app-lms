@@ -1,5 +1,4 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
+import { readPublicFile } from "./public-file";
 import { sha256Hex } from "../crypto/tokens";
 import type { AssetKind } from "../data/types";
 import { idFrom, type PictureDeps } from "./picture-assets";
@@ -47,7 +46,7 @@ const files = new Map<string, Buffer>();
 async function photoFile(name: FlowerPhoto): Promise<Buffer> {
   const had = files.get(name);
   if (had) return had;
-  const file = await readFile(path.join(process.cwd(), "public/flower-photos", `${name}.jpg`));
+  const file = await readPublicFile(`flower-photos/${name}.jpg`);
   files.set(name, file);
   return file;
 }

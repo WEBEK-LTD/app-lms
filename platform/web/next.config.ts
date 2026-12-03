@@ -23,9 +23,13 @@ const nextConfig: NextConfig = {
   // mysql2 and nodemailer are loaded at runtime from node_modules on Netlify.
   // 71 PDFKit (the receipts' PDFs) too: its font engine stays as published.
   serverExternalPackages: ["mysql2", "nodemailer", "pdfkit"],
-  // 32 The share images (opengraph-image) and 71 the receipts' PDFs read their font files at runtime,
-  // and the Zad demo its photos (lib/demo/zad-photos.ts), the academy its (lib/demo/academy-photos.ts), Safra its hotels' (lib/demo/travel.ts).
-  outputFileTracingIncludes: { "/**": ["./src/app/fonts/og/*.ttf", "./public/demo-photos/*.jpg", "./public/stories/academy/*.jpg", "./public/travel-photos/*.jpg", "./public/flower-photos/*.jpg", "./public/clothes-photos/*.jpg", "./public/kids-photos/*.jpg", "./public/beauty-photos/*.jpg", "./public/toys-photos/*.jpg", "./public/decor-photos/*.jpg", "./public/crochet-photos/*.jpg", "./public/furniture-photos/*.jpg", "./public/electronics-photos/*.jpg", "./public/mobiles-photos/*.jpg", "./public/computers-photos/*.jpg"] },
+  // 32 The share images (opengraph-image) and 71 the receipts' PDFs read their font files at runtime.
+  outputFileTracingIncludes: { "/**": ["./src/app/fonts/og/*.ttf"] },
+  // 239 Netlify's server function holds at most 250 MB, and public/ (about 70 MB of photos) is
+  // served as static files anyway: the demos read their photos with lib/demo/public-file.ts, from
+  // disk where public/ is there, else from the deploy's own address. scripts/handler-size.mjs (CI)
+  // fails over 230 MB.
+  outputFileTracingExcludes: { "/**": ["./public/**/*"] },
   experimental: {
     // Turbopack's build cache stores a snapshot of the environment, secrets included.
     // Builds are fast enough without it, and no secret is ever written to disk.
@@ -35,7 +39,7 @@ const nextConfig: NextConfig = {
       // browser's origin differs from the host Netlify sees (deploy/apache-proxy.conf).
       // 231 So is Yallapp Community's site (deploy/apache-proxy-community.conf).
       allowedOrigins: ["yallapp.com.tr", "www.yallapp.com.tr", "community.yallapp.com.tr"],
-      // Plugin release uploads go through a server action. Netlify functions accept up to 6 MB.
+      // Netlify functions accept up to 6 MB a request. 239 Release zips come in parts of 2.5 MiB (lib/releases).
       bodySizeLimit: "6mb",
     },
   },

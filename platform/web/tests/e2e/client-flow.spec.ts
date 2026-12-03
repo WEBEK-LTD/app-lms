@@ -1,7 +1,8 @@
-import { createHmac } from "node:crypto";
+import { createHash, createHmac, randomBytes } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
 import { E2E } from "../../playwright.config";
 import { solidPng } from "./png";
+import { zip } from "./zip";
 
 /**
  * The main journey: sign up → 121 active at once, choosing the editor or Studio → the super admin activates the plan → the
@@ -344,8 +345,9 @@ test("the plugin activates and checks the license through the API", async ({ req
 test("a published plugin release reaches the site through the update API", async ({ page, request }) => {
   await signIn(page, E2E.adminEmail, E2E.adminPassword);
   await page.goto("/admin/releases");
-  const zip = Buffer.concat([Buffer.from([0x50, 0x4b, 0x03, 0x04]), Buffer.alloc(64)]);
-  await page.getByLabel("Plugin .zip").setInputFiles({ name: "yallapp.zip", mimeType: "application/zip", buffer: zip });
+  // 239 A real plugin zip: its yallapp/ folder and the version in yallapp.php are checked.
+  const plugin = Buffer.from(zip({ "yallapp/yallapp.php": "<?php\n/*\n * Plugin Name: Yallapp\n * Version: 0.2.0\n */\n" }));
+  await page.getByLabel("Plugin .zip").setInputFiles({ name: "yallapp.zip", mimeType: "application/zip", buffer: plugin });
   await page.getByLabel("Version", { exact: true }).fill("0.2.0");
   await page.getByLabel("Tested up to").fill("6.8");
   await page.getByLabel("Changelog").fill("- Faster lessons\n- Fixes");
@@ -372,4 +374,26 @@ test("a published plugin release reaches the site through the update API", async
   expect(download.headers()["content-type"]).toBe("application/zip");
   expect((await request.get(path.replace(/sig=[^&]+/, "sig=forged"))).status()).toBe(403);
   expect((await request.get(query("0.2.0"))).status()).toBe(204);
+
+  // 239 A Yalla LMS zip of over 8 MB, more than one request can carry: sent in parts, then joined and checked.
+  const big = Buffer.from(
+    zip({
+      "yalla-lms/yalla-lms.php": "<?php\n/**\n * Plugin Name:       Yalla LMS\n * Version:           9.8.7\n */\n",
+      "yalla-lms/assets/media.bin": randomBytes(8 * 1024 * 1024),
+    }),
+  );
+  expect(big.length).toBeGreaterThan(8 * 1024 * 1024);
+  await page.goto("/admin/releases");
+  await page.getByLabel("Plugin", { exact: true }).selectOption("yalla_lms");
+  await page.getByLabel("Plugin .zip").setInputFiles({ name: "yalla-lms-9.8.7.zip", mimeType: "application/zip", buffer: big });
+  await page.getByLabel("Version", { exact: true }).fill("9.8.6");
+  await page.getByLabel("Tested up to").fill("6.8");
+  await page.getByLabel("Changelog").fill("- A large release");
+  await page.getByRole("button", { name: "Upload release" }).click();
+  // The version typed must be the zip's own.
+  await expect(page.getByText("The zip is version 9.8.7, not 9.8.6.")).toBeVisible({ timeout: 60_000 });
+  await page.getByLabel("Version", { exact: true }).fill("9.8.7");
+  await page.getByRole("button", { name: "Upload release" }).click();
+  await expect(page.getByText("Version 9.8.7 uploaded as a draft.")).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByText(`sha256 ${createHash("sha256").update(big).digest("hex")}`)).toBeVisible();
 });

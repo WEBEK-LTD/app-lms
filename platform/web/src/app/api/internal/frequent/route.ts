@@ -1,5 +1,6 @@
 import { pipelineRuns, startPipeline, startScreenshots } from "@/lib/builds/dispatch";
 import { preflightDeps } from "@/lib/builds/preflight-env";
+import { getBlobStore } from "@/lib/blobs";
 import { getStore } from "@/lib/data";
 import { appMailDelivered, sendAppMail, sendTemplate } from "@/lib/email/send";
 import { appUrl, encryptionKey, integrationChecksOn, internalJobSecret, licenseRefreshTestUrl, paymentApiUrls, signingSecret } from "@/lib/env";
@@ -61,6 +62,8 @@ export async function POST(request: Request): Promise<Response> {
       mail: await mailDeps(store),
       // 136 Yallapp's Firebase, when it's set up here.
       firebase: await firebaseJobDeps(store),
+      // 239 Release uploads left unfinished for an hour: their parts removed.
+      releaseUploads: getBlobStore(),
       // 212 "It's back" emailed too, when the app's email goes out.
       stockMail: async (app, to, mail) => {
         if (app.demo || !(await appMailDelivered(store, app))) return;
