@@ -661,8 +661,8 @@ class Settings_Page {
 	private function compatibility_card() {
 		$detector = $this->plugin->detector();
 		$detected = $detector->lms();
-		// 240 An LMS added through `yallapp_lms_adapter` (Yalla LMS) counts when no known plugin is found.
-		$lms    = \Yallapp\Plugin::lms_status( $detected, $detected ? null : $this->plugin->lms() );
+		// 240 What serves the app: an LMS added through `yallapp_lms_adapter` (Yalla LMS) wins over a detected plugin.
+		$lms    = \Yallapp\Plugin::lms_status( $detected, $this->plugin->lms() );
 		$digits = $detector->digits();
 		$woo    = $detector->woocommerce();
 		$this->open( 'compatibility', __( 'Compatibility status', 'yallapp' ) );
@@ -671,6 +671,8 @@ class Settings_Page {
 			$this->status_row( __( 'LMS plugin (detected)', 'yallapp' ), trim( $lms['name'] . ' ' . $lms['version'] ), $lms['supported'], $lms['supported'] ? __( 'Compatible', 'yallapp' ) : __( 'Support is coming soon', 'yallapp' ) );
 			if ( ! $lms['filtered'] ) {
 				$this->status_row( __( 'Premium add-ons', 'yallapp' ), $lms['pro'] ? __( 'Active', 'yallapp' ) : __( 'Not installed', 'yallapp' ), true, __( 'Premium features appear when active', 'yallapp' ) );
+			} elseif ( '' !== $lms['also'] ) {
+				$this->status_row( __( 'Also installed', 'yallapp' ), $lms['also'], true, __( 'The app shows the courses of the LMS above', 'yallapp' ) );
 			}
 		} elseif ( 'lms' !== $this->app_type() ) {
 			// 31 Only Academy apps need one.
