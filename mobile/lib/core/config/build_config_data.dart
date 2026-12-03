@@ -117,6 +117,7 @@ class BuildConfigData {
     required this.font,
     this.apiBaseUrl,
     this.authBaseUrl,
+    this.restBase,
     this.clientId,
     this.iconUrl,
     this.logoUrl,
@@ -162,6 +163,12 @@ class BuildConfigData {
   /// hosted API for the app (`auth_base_url`). Sign-in, the account and its
   /// devices go there; everything else to [apiBaseUrl].
   final String? authBaseUrl;
+
+  /// 241 The Yallapp plugin's REST base as the site reports it
+  /// (`rest_url('yallapp/v1')`), for a WordPress app: `<site>/wp-json/yallapp/v1`
+  /// or, where the host doesn't serve `/wp-json/`, `<site>/?rest_route=/yallapp/v1`.
+  /// Not a custom API: the build stays a WordPress build.
+  final String? restBase;
   final String androidPackage;
   final String iosBundleId;
   final String versionName;
@@ -218,6 +225,7 @@ class BuildConfigData {
     String? siteUrl,
     String? apiBaseUrl,
     bool clearApiBaseUrl = false,
+    String? restBase,
     AppTemplate? template,
     AppType? appType,
     AppRole? role,
@@ -240,6 +248,7 @@ class BuildConfigData {
     siteUrl: siteUrl ?? this.siteUrl,
     apiBaseUrl: clearApiBaseUrl ? null : (apiBaseUrl ?? this.apiBaseUrl),
     authBaseUrl: clearApiBaseUrl ? null : authBaseUrl,
+    restBase: clearApiBaseUrl ? null : (restBase ?? this.restBase),
     androidPackage: androidPackage,
     iosBundleId: iosBundleId,
     versionName: versionName,

@@ -31,12 +31,35 @@ String apiBaseUrl(String siteUrl) =>
     '${normalizeSiteUrl(siteUrl)}/wp-json/yallapp/v1';
 
 /// The API this build talks to: its `api_base_url`, or the WordPress
-/// plugin's on its site. A development site override always uses the plugin.
+/// plugin's on its site: the REST base the site reported (241 `rest_base`,
+/// the `?rest_route=` form where the host doesn't serve `/wp-json/`), else
+/// `<site>/wp-json/yallapp/v1`. A development site override always uses the
+/// plugin.
 String apiUrlOf(BuildConfigData build) {
   final custom = build.apiBaseUrl;
-  return custom == null || custom.trim().isEmpty
-      ? apiBaseUrl(build.siteUrl)
-      : normalizeSiteUrl(custom);
+  if (custom != null && custom.trim().isNotEmpty) {
+    return normalizeSiteUrl(custom);
+  }
+  final rest = siteRestBase(build);
+  return rest ?? apiBaseUrl(build.siteUrl);
+}
+
+/// 241 The build's `rest_base`, when it is on the build's own site (the same
+/// host, with or without `www.`); anything else is ignored.
+String? siteRestBase(BuildConfigData build) {
+  final value = build.restBase?.trim() ?? '';
+  if (value.isEmpty) return null;
+  final rest = Uri.tryParse(value);
+  final site = Uri.tryParse(build.siteUrl);
+  if (rest == null || site == null || rest.host.isEmpty) return null;
+  if (rest.scheme != 'https' && rest.scheme != site.scheme) return null;
+  String bare(String host) {
+    final h = host.toLowerCase();
+    return h.startsWith('www.') ? h.substring(4) : h;
+  }
+
+  if (bare(rest.host) != bare(site.host)) return null;
+  return rest.hasQuery ? value : normalizeSiteUrl(value);
 }
 
 /// 104.8.4 The build a company's courier screens run as inside Yallapp

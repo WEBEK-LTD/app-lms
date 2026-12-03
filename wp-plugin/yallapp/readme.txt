@@ -4,7 +4,7 @@ Tags: lms, mobile app, tutor lms, digits, otp
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.55
+Stable tag: 0.4.56
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -155,6 +155,9 @@ Symbols Rounded by Google (the material-design-icons project),
 under the Apache License 2.0, included as inline SVG.
 
 == Changelog ==
+
+= 0.4.56 =
+* Your app works on hosts that don't serve WordPress's /wp-json/ addresses: the plugin tells Yallapp where your site answers (the ?rest_route= form under plain permalinks), and Yallapp and the app use the form that works.
 
 = 0.4.55 =
 * Yalla LMS is recognised as your site's course plugin: Settings › Compatibility shows it as compatible, and your Yallapp dashboard no longer says your website has no course plugin.

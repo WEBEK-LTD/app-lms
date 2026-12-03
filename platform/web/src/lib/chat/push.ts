@@ -14,6 +14,7 @@ import { pushToOwner, type OwnerPushDeps } from "../owner/push";
 import { personUser } from "../school/notify";
 import { hasStaffApp, staffPushAudience } from "../school/staff-app";
 import { noteAppError } from "../watch/app-errors";
+import { pluginRouteUrl } from "../app/rest-base";
 
 /**
  * 77 Who hears of a new chat message, by push: the app's people in the
@@ -174,7 +175,7 @@ async function notifySite(
   const activation = license ? await deps.store.getActivation(license.id) : null;
   const base = deps.testSiteUrl ? deps.testSiteUrl.replace(/\/+$/, "") : activation ? httpsSiteAddress(activation.siteUrlRaw) : null;
   if (!license || !activation || !base) return "no_site";
-  const url = `${base}${NOTIFY_PATH}`;
+  const url = pluginRouteUrl(base, NOTIFY_PATH, app);
   if (!deps.testSiteUrl) {
     const addresses = await (deps.resolve ?? resolveHost)(new URL(url).hostname);
     if (addresses.length === 0 || addresses.some(isPrivateAddress)) return "private_address";

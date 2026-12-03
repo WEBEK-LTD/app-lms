@@ -27,6 +27,7 @@ import { sampleTotal } from "../samples/lists";
 import { autoOn, captionsWithDefaults, freshAutoScreenshots, listingScreenshotIds, shotIds } from "./auto-screenshots";
 import { CLIENT_APP_RELEASE } from "../builds/app-release";
 import { usesYallappFirebase } from "../firebase/mode";
+import { siteRestBase, usesRestRoute } from "./rest-base";
 
 export const SETUP_STEPS = ["app-type", "website", "branding", "listing", "publishing"] as const;
 export type SetupStep = (typeof SETUP_STEPS)[number];
@@ -255,6 +256,8 @@ export function buildConfigFor(
     ...(app.backend === "hosted" ? { api_base_url: hostedApiUrl(appUrl(), app.id) } : {}),
     // 34 Yallapp signs people in: sign-in and the account go to the hosted API, content to the client's.
     ...(yallappSignsIn(app) && app.apiBaseUrl ? { auth_base_url: hostedApiUrl(appUrl(), app.id) } : {}),
+    // 241 A WordPress site that answers on `?rest_route=` only: the app calls the plugin there (it stays a WordPress app).
+    ...(app.backend === "wordpress" && usesRestRoute(app) ? { rest_base: siteRestBase(app) ?? undefined } : {}),
     app_name: app.appName ?? "",
     short_name: app.shortName ?? "",
     // Apps without a website link to the platform.

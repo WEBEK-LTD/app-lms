@@ -116,8 +116,12 @@ export function previewConfigFor(
     built.site_url = options.platformUrl;
     delete built.api_base_url;
     delete built.auth_base_url;
+    delete built.rest_base;
   }
-  if (source === "hosted") built.api_base_url = hostedApiUrl(options.platformUrl, app.id);
+  if (source === "hosted") {
+    built.api_base_url = hostedApiUrl(options.platformUrl, app.id);
+    delete built.rest_base;
+  }
   // 34 Yallapp signs people in to an app on its own API: sign-in goes to the hosted API of this platform.
   const yallappAuth = source === "custom_api" && yallappSignsIn(app);
   if (yallappAuth) built.auth_base_url = hostedApiUrl(options.platformUrl, app.id);

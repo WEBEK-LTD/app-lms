@@ -318,6 +318,30 @@ void main() {
     );
   });
 
+  test('241 the plugin\'s REST base, in either form', () {
+    final config = example()
+      ..['rest_base'] = 'https://your-academy.com/?rest_route=/yallapp/v1';
+    expect(validateBuildConfig(config).isValid, isTrue);
+    expect(
+      renderDartConfig(config),
+      contains("restBase: 'https://your-academy.com/?rest_route=/yallapp/v1',"),
+    );
+    expect(
+      validateBuildConfig(
+        example()
+          ..['rest_base'] = 'https://your-academy.com/wp-json/yallapp/v1/',
+      ).isValid,
+      isTrue,
+    );
+    expect(renderDartConfig(example()), contains('restBase: null,'));
+    expect(
+      validateBuildConfig(
+        example()..['rest_base'] = 'https://your-academy.com/?page=1',
+      ).errors.join(),
+      contains('"rest_base" must be an https:// URL'),
+    );
+  });
+
   test('renders the Dart constants', () {
     final dart = renderDartConfig(example());
     expect(dart, contains('appType: AppType.lms,'));
