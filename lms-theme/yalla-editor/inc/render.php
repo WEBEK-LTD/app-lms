@@ -100,7 +100,8 @@ function yalla_editor_render_node( array $node, array &$ctx ) {
 	if ( $edit ) {
 		$attrs .= ' data-ye-type="' . esc_attr( $node['w'] ) . '"';
 	}
-	$html = (string) call_user_func( $def['render'], $s, $ctx + array( 'id' => $id ) );
+	// Widgets that list posts, products or people: only so many on one request.
+	$html = yalla_editor_lists_posts( $node['w'] ) && ! yalla_editor_query_ok() ? '' : (string) call_user_func( $def['render'], $s, $ctx + array( 'id' => $id ) );
 	if ( '' === trim( $html ) ) {
 		if ( ! $edit ) {
 			return '';
@@ -108,6 +109,28 @@ function yalla_editor_render_node( array $node, array &$ctx ) {
 		$html = '<div class="ye-empty">' . yalla_theme_icon( $def['icon'], 22 ) . '<span>' . esc_html( $def['title'] ) . '</span></div>';
 	}
 	return '<div class="' . esc_attr( implode( ' ', $classes ) ) . '"' . $attrs . '>' . $html . '</div>';
+}
+
+/**
+ * Whether a widget lists posts, products or people (a database query).
+ *
+ * @param string $name Widget.
+ * @return bool
+ */
+function yalla_editor_lists_posts( $name ) {
+	return in_array( $name, array( 'yalla-courses', 'yalla-instructors', 'yalla-shop', 'yalla-journal', 'yalla-why', 'yalla-course-categories', 'yac-program', 'yac-courses', 'yac-products', 'yac-posts' ), true );
+}
+
+/**
+ * Counts one more list of posts on this request; false once there are too
+ * many (YALLA_EDITOR_MAX_QUERIES).
+ *
+ * @return bool
+ */
+function yalla_editor_query_ok() {
+	static $n = 0;
+	++$n;
+	return $n <= YALLA_EDITOR_MAX_QUERIES;
 }
 
 /**

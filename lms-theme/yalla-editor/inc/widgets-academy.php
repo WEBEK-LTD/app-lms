@@ -1099,7 +1099,8 @@ function yalla_editor_ac_part_rows( $p ) {
 		}
 		return $rows;
 	}
-	if ( ! empty( $p['cat'] ) && post_type_exists( 'yl_course' ) ) {
+	// Each part's list is a query too: counted with the page's other lists.
+	if ( ! empty( $p['cat'] ) && post_type_exists( 'yl_course' ) && yalla_editor_query_ok() ) {
 		$q = get_posts(
 			array(
 				'post_type'      => 'yl_course',

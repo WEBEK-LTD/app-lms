@@ -5,8 +5,9 @@
  *
  * Post meta: _yalla_editor ('1' when the page shows its Yalla Editor
  * layout), _yalla_editor_data (JSON), _yalla_editor_css (the page's CSS),
- * _yalla_editor_js ('1' when it needs the front-end script) and
- * _yalla_editor_history (the last saved versions).
+ * _yalla_editor_js ('1' when it needs the front-end script),
+ * _yalla_editor_history (the last saved versions) and _yalla_editor_sig (the
+ * seal of Yalla Editor's own save, see yalla_editor_trust()).
  *
  * @package Yalla
  */
@@ -18,16 +19,30 @@ const YALLA_EDITOR_DATA     = '_yalla_editor_data';
 const YALLA_EDITOR_CSS      = '_yalla_editor_css';
 const YALLA_EDITOR_JS       = '_yalla_editor_js';
 const YALLA_EDITOR_HISTORY  = '_yalla_editor_history';
+const YALLA_EDITOR_SIG      = '_yalla_editor_sig';
 const YALLA_EDITOR_KIT      = 'yalla_editor_kit';
+const YALLA_EDITOR_KEY      = 'yalla_editor_key';
 const YALLA_EDITOR_KEEP     = 10;
-const YALLA_EDITOR_MAX_ELS  = 3000;
+const YALLA_EDITOR_MAX_ELS  = 1500;
 const YALLA_EDITOR_MAX_DEEP = 10;
+// Elements drawn in one preview request (the editor sends a long page in parts).
+const YALLA_EDITOR_DRAW_ELS = 300;
+// Pictures from the media library looked up in one request.
+const YALLA_EDITOR_MAX_MEDIA = 500;
+// Widgets that list posts, drawn in one request.
+const YALLA_EDITOR_MAX_QUERIES = 20;
+// Bytes: one request from the editor, a saved page, all saved versions together.
+const YALLA_EDITOR_MAX_BODY = 3145728;
+const YALLA_EDITOR_MAX_DATA = 1572864;
+const YALLA_EDITOR_MAX_HIST = 4194304;
+// Characters in one rich text or code value.
+const YALLA_EDITOR_MAX_TEXT = 100000;
 
 /**
  * Registers the meta keys (not shown in the REST API: the editor has its own routes).
  */
 function yalla_editor_register_meta() {
-	foreach ( array( YALLA_EDITOR_META, YALLA_EDITOR_DATA, YALLA_EDITOR_CSS, YALLA_EDITOR_JS, YALLA_EDITOR_HISTORY ) as $key ) {
+	foreach ( array( YALLA_EDITOR_META, YALLA_EDITOR_DATA, YALLA_EDITOR_CSS, YALLA_EDITOR_JS, YALLA_EDITOR_HISTORY, YALLA_EDITOR_SIG ) as $key ) {
 		register_meta(
 			'post',
 			$key,
@@ -75,18 +90,109 @@ function yalla_editor_is_built( $post_id ) {
 /**
  * Cleans page data sent by the editor.
  *
- * @param mixed $data Data.
+ * @param mixed $data     Data.
+ * @param bool  $filtered Clean rich text and code to safe markup whoever
+ *                        is signed in (for data Yalla Editor's own save did
+ *                        not seal).
  * @return array
  */
-function yalla_editor_clean_data( $data ) {
+function yalla_editor_clean_data( $data, $filtered = false ) {
 	$data  = is_array( $data ) ? $data : array();
 	$count = 0;
 	$seen  = array();
-	return array(
+	$was   = yalla_editor_filtered();
+	if ( $filtered ) {
+		yalla_editor_filtered( true );
+	}
+	$out = array(
 		'v'    => 1,
 		'els'  => yalla_editor_clean_els( isset( $data['els'] ) && is_array( $data['els'] ) ? $data['els'] : array(), 0, $count, $seen ),
 		'page' => yalla_editor_clean_page( isset( $data['page'] ) && is_array( $data['page'] ) ? $data['page'] : array() ),
 	);
+	yalla_editor_filtered( $was );
+	return $out;
+}
+
+/**
+ * The key that seals what Yalla Editor's own save writes (kept in the
+ * database, never sent anywhere; an export or import of posts does not carry
+ * it).
+ *
+ * @return string
+ */
+function yalla_editor_key() {
+	$key = (string) get_option( YALLA_EDITOR_KEY, '' );
+	if ( strlen( $key ) < 32 ) {
+		$key = wp_generate_password( 64, true, true );
+		update_option( YALLA_EDITOR_KEY, $key, false );
+	}
+	return $key;
+}
+
+/**
+ * A seal over saved page data and its CSS.
+ *
+ * @param string $level 'u' (saved by someone who may add any markup) or 'f'.
+ * @param string $json  Page data.
+ * @param string $css   Page CSS.
+ * @return string
+ */
+function yalla_editor_seal( $level, $json, $css ) {
+	return $level . ':' . hash_hmac( 'sha256', $level . "\n" . $json . "\n" . $css, yalla_editor_key() );
+}
+
+/**
+ * How far a post's stored layout can be trusted: 'u' when Yalla Editor's own
+ * save wrote it for someone who may add any markup, 'f' when it wrote it for
+ * someone else (already cleaned), '' when something else wrote it (an
+ * import, a copy, a direct change): then it is cleaned again before it is
+ * shown, and its CSS made again.
+ *
+ * @param int $post_id Post.
+ * @return string
+ */
+function yalla_editor_trust( $post_id ) {
+	$sig = (string) get_post_meta( (int) $post_id, YALLA_EDITOR_SIG, true );
+	if ( ! preg_match( '/^([uf]):[0-9a-f]{64}$/', $sig, $m ) ) {
+		return '';
+	}
+	$json = (string) get_post_meta( (int) $post_id, YALLA_EDITOR_DATA, true );
+	$css  = (string) get_post_meta( (int) $post_id, YALLA_EDITOR_CSS, true );
+	return hash_equals( yalla_editor_seal( $m[1], $json, $css ), $sig ) ? $m[1] : '';
+}
+
+/**
+ * A post's layout as it may be shown: as saved when Yalla Editor's own save
+ * wrote it, otherwise cleaned again (rich text and code to safe markup).
+ *
+ * @param int $post_id Post.
+ * @return array
+ */
+function yalla_editor_output_data( $post_id ) {
+	static $done = array();
+	$data        = yalla_editor_get( $post_id );
+	if ( '' !== yalla_editor_trust( $post_id ) ) {
+		return $data;
+	}
+	$key = (int) $post_id . ':' . md5( (string) wp_json_encode( $data ) );
+	if ( ! isset( $done[ $key ] ) ) {
+		$done = array( $key => yalla_editor_clean_data( $data, true ) );
+	}
+	return $done[ $key ];
+}
+
+/**
+ * A post's CSS as it may be shown: as saved when Yalla Editor's own save
+ * wrote it, otherwise made again from the cleaned layout.
+ *
+ * @param int $post_id Post.
+ * @return string
+ */
+function yalla_editor_output_css( $post_id ) {
+	if ( '' !== yalla_editor_trust( $post_id ) ) {
+		return (string) get_post_meta( (int) $post_id, YALLA_EDITOR_CSS, true );
+	}
+	return yalla_editor_page_css( yalla_editor_output_data( $post_id ) );
 }
 
 /**
@@ -108,15 +214,16 @@ function yalla_editor_clean_page( array $page ) {
  * @param int   $depth Nesting depth.
  * @param int   $count Elements so far.
  * @param array $seen  Ids so far.
+ * @param int   $max   Elements kept in all.
  * @return array
  */
-function yalla_editor_clean_els( array $els, $depth, &$count, array &$seen ) {
+function yalla_editor_clean_els( array $els, $depth, &$count, array &$seen, $max = YALLA_EDITOR_MAX_ELS ) {
 	$out = array();
 	if ( $depth > YALLA_EDITOR_MAX_DEEP ) {
 		return $out;
 	}
 	foreach ( $els as $node ) {
-		if ( ! is_array( $node ) || $count >= YALLA_EDITOR_MAX_ELS ) {
+		if ( ! is_array( $node ) || $count >= $max ) {
 			continue;
 		}
 		$t = isset( $node['t'] ) && 'w' === $node['t'] ? 'w' : 'c';
@@ -151,7 +258,7 @@ function yalla_editor_clean_els( array $els, $depth, &$count, array &$seen ) {
 		$clean['s']  = yalla_editor_clean_settings( $def['controls'], isset( $node['s'] ) && is_array( $node['s'] ) ? $node['s'] : array() );
 		++$count;
 		if ( 'c' === $t ) {
-			$clean['c'] = yalla_editor_clean_els( isset( $node['c'] ) && is_array( $node['c'] ) ? $node['c'] : array(), $depth + 1, $count, $seen );
+			$clean['c'] = yalla_editor_clean_els( isset( $node['c'] ) && is_array( $node['c'] ) ? $node['c'] : array(), $depth + 1, $count, $seen, $max );
 		}
 		$out[] = $clean;
 	}
@@ -225,22 +332,39 @@ function yalla_editor_save( $post_id, $data, array $args = array() ) {
 	}
 	$clean = yalla_editor_clean_data( $data );
 	$json  = (string) wp_json_encode( $clean );
-	$old   = (string) get_post_meta( $post->ID, YALLA_EDITOR_DATA, true );
-	if ( '' !== $old && $old !== $json ) {
-		$hist = get_post_meta( $post->ID, YALLA_EDITOR_HISTORY, true );
-		$hist = is_array( $hist ) ? $hist : array();
-		array_unshift(
-			$hist,
-			array(
-				't' => time(),
-				'u' => get_current_user_id(),
-				'd' => $old,
-			)
-		);
-		update_post_meta( $post->ID, YALLA_EDITOR_HISTORY, wp_slash( array_slice( $hist, 0, YALLA_EDITOR_KEEP ) ) );
+	if ( strlen( $json ) > YALLA_EDITOR_MAX_DATA ) {
+		return new WP_Error( 'yalla_editor_too_big', __( 'This page is too big. Split it into smaller pages.', 'yalla' ), array( 'status' => 413 ) );
 	}
+	$old = (string) get_post_meta( $post->ID, YALLA_EDITOR_DATA, true );
+	if ( '' !== $old && $old !== $json && strlen( $old ) <= YALLA_EDITOR_MAX_DATA ) {
+		$hist  = get_post_meta( $post->ID, YALLA_EDITOR_HISTORY, true );
+		$level = yalla_editor_trust( $post->ID );
+		$entry = array(
+			't' => time(),
+			'u' => get_current_user_id(),
+			'd' => $old,
+		);
+		if ( '' !== $level ) {
+			$entry['g'] = yalla_editor_seal( $level, $old, '' );
+		}
+		$keep  = array( $entry );
+		$bytes = strlen( $old );
+		foreach ( is_array( $hist ) ? $hist : array() as $h ) {
+			if ( ! is_array( $h ) || ! isset( $h['d'] ) || ! is_string( $h['d'] ) || count( $keep ) >= YALLA_EDITOR_KEEP ) {
+				continue;
+			}
+			$bytes += strlen( $h['d'] );
+			if ( $bytes > YALLA_EDITOR_MAX_HIST ) {
+				break;
+			}
+			$keep[] = $h;
+		}
+		update_post_meta( $post->ID, YALLA_EDITOR_HISTORY, wp_slash( $keep ) );
+	}
+	$css = yalla_editor_page_css( $clean );
 	update_post_meta( $post->ID, YALLA_EDITOR_DATA, wp_slash( $json ) );
-	update_post_meta( $post->ID, YALLA_EDITOR_CSS, wp_slash( yalla_editor_page_css( $clean ) ) );
+	update_post_meta( $post->ID, YALLA_EDITOR_CSS, wp_slash( $css ) );
+	update_post_meta( $post->ID, YALLA_EDITOR_SIG, yalla_editor_seal( current_user_can( 'unfiltered_html' ) ? 'u' : 'f', $json, $css ) );
 	update_post_meta( $post->ID, YALLA_EDITOR_JS, yalla_editor_needs_script( $clean['els'] ) ? '1' : '' );
 	if ( ! isset( $args['on'] ) || $args['on'] ) {
 		update_post_meta( $post->ID, YALLA_EDITOR_META, '1' );
@@ -348,6 +472,9 @@ function yalla_editor_history( $post_id ) {
 	$hist = get_post_meta( (int) $post_id, YALLA_EDITOR_HISTORY, true );
 	$out  = array();
 	foreach ( is_array( $hist ) ? $hist : array() as $i => $h ) {
+		if ( ! is_array( $h ) || ! isset( $h['t'], $h['u'] ) ) {
+			continue;
+		}
 		$user  = get_userdata( (int) $h['u'] );
 		$out[] = array(
 			'i'    => $i,
@@ -368,11 +495,14 @@ function yalla_editor_history( $post_id ) {
  */
 function yalla_editor_history_item( $post_id, $i ) {
 	$hist = get_post_meta( (int) $post_id, YALLA_EDITOR_HISTORY, true );
-	if ( ! is_array( $hist ) || ! isset( $hist[ $i ]['d'] ) ) {
+	if ( ! is_array( $hist ) || ! isset( $hist[ $i ]['d'] ) || ! is_string( $hist[ $i ]['d'] ) ) {
 		return null;
 	}
-	$data = json_decode( (string) $hist[ $i ]['d'], true );
-	return is_array( $data ) ? yalla_editor_clean_data( $data ) : null;
+	$h    = $hist[ $i ];
+	$data = json_decode( $h['d'], true );
+	// A version Yalla Editor's own save did not seal is cleaned to safe markup.
+	$sealed = isset( $h['g'] ) && is_string( $h['g'] ) && preg_match( '/^([uf]):/', $h['g'], $m ) && hash_equals( yalla_editor_seal( $m[1], $h['d'], '' ), $h['g'] );
+	return is_array( $data ) ? yalla_editor_clean_data( $data, ! $sealed ) : null;
 }
 
 /**

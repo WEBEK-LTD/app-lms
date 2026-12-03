@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yalla\n"
-"POT-Creation-Date: 2026-12-03T22:43:56+00:00\n"
+"POT-Creation-Date: 2026-12-03T23:07:40+00:00\n"
 "PO-Revision-Date: 2026-12-01 05:48+0000\n"
 "Last-Translator: Yallapp\n"
 "Language-Team: Turkish\n"
@@ -187,7 +187,7 @@ msgstr "En popüler"
 #: archive-yl_course.php:135 inc/customizer.php:389
 #: inc/elementor/class-yalla-theme-widget-courses.php:79
 #: yalla-editor/inc/widgets-basic.php:1388
-#: yalla-editor/inc/widgets-yalla.php:611 yalla-editor/assets/editor.js:1097
+#: yalla-editor/inc/widgets-yalla.php:611 yalla-editor/assets/editor.js:1113
 msgid "Name"
 msgstr "Ad"
 
@@ -344,7 +344,7 @@ msgstr "Yazılarda ara"
 
 #: inc/assets.php:52 inc/templates.php:799 inc/templates.php:812
 #: yalla-academy/inc/contact.php:187 yalla-editor/inc/widgets-basic.php:1719
-#: yalla-editor/assets/editor.js:669 yalla-editor/assets/editor.js:1140
+#: yalla-editor/assets/editor.js:685 yalla-editor/assets/editor.js:1156
 msgid "Close"
 msgstr "Kapat"
 
@@ -503,8 +503,8 @@ msgstr ""
 
 #: inc/customizer.php:148
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:64
-#: yalla-editor/inc/controls.php:526 yalla-editor/inc/widgets-academy.php:244
-#: yalla-editor/inc/widgets-basic.php:765 yalla-editor/assets/editor.js:616
+#: yalla-editor/inc/controls.php:562 yalla-editor/inc/widgets-academy.php:244
+#: yalla-editor/inc/widgets-basic.php:765 yalla-editor/assets/editor.js:632
 msgid "Style"
 msgstr "Stil"
 
@@ -1084,7 +1084,7 @@ msgid "Block editor (Gutenberg)"
 msgstr "Blok düzenleyici (Gutenberg)"
 
 #: inc/customizer.php:456 yalla-editor/inc/screen.php:107
-#: yalla-editor/inc/screen.php:241 yalla-editor/assets/editor.js:560
+#: yalla-editor/inc/screen.php:243 yalla-editor/assets/editor.js:576
 #: yalla-editor/assets/gutenberg.js:47
 msgid "Yalla Editor"
 msgstr "Yalla Editor"
@@ -1473,7 +1473,7 @@ msgstr "Kurs ızgarası"
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-courses.php:113
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-products.php:115
 #: yalla-editor/inc/registry.php:124 yalla-editor/inc/registry.php:154
-#: yalla-editor/inc/registry.php:320 yalla-editor/inc/screen.php:161
+#: yalla-editor/inc/registry.php:320 yalla-editor/inc/screen.php:162
 #: yalla-editor/inc/widgets-academy.php:692
 #: yalla-editor/inc/widgets-academy.php:758
 #: yalla-editor/inc/widgets-basic.php:1012
@@ -1584,7 +1584,7 @@ msgstr "Başlık ({accent})"
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:145
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-cta.php:68
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:86
-#: yalla-editor/inc/registry.php:501 yalla-editor/inc/store.php:398
+#: yalla-editor/inc/registry.php:501 yalla-editor/inc/store.php:528
 #: yalla-editor/inc/widgets-academy.php:306
 #: yalla-editor/inc/widgets-academy.php:443
 #: yalla-editor/inc/widgets-academy.php:874
@@ -1634,7 +1634,7 @@ msgstr "WhatsApp (numara Özelleştirici’den)"
 #: yalla-editor/inc/widgets-basic.php:1527
 #: yalla-editor/inc/widgets-basic.php:1597
 #: yalla-editor/inc/widgets-yalla.php:1455
-#: yalla-editor/inc/widgets-yalla.php:1466 yalla-editor/assets/editor.js:1004
+#: yalla-editor/inc/widgets-yalla.php:1466 yalla-editor/assets/editor.js:1020
 msgid "Link"
 msgstr "Bağlantı"
 
@@ -1656,7 +1656,7 @@ msgstr "Boş: iletişim sayfası."
 
 #: inc/elementor/class-yalla-theme-widget-cta.php:84
 #: inc/elementor/class-yalla-theme-widget.php:179
-#: yalla-editor/inc/controls.php:611 yalla-editor/inc/registry.php:221
+#: yalla-editor/inc/controls.php:647 yalla-editor/inc/registry.php:221
 #: yalla-editor/inc/registry.php:225 yalla-editor/inc/registry.php:466
 #: yalla-editor/inc/registry.php:470 yalla-editor/inc/widgets-basic.php:1639
 #: yalla-editor/inc/widgets-basic.php:1705
@@ -1667,7 +1667,7 @@ msgstr "Arka plan"
 
 #: inc/elementor/class-yalla-theme-widget-cta.php:86
 #: inc/elementor/class-yalla-theme-widget.php:183
-#: yalla-academy/inc/contact-admin.php:275 yalla-editor/inc/store.php:408
+#: yalla-academy/inc/contact-admin.php:275 yalla-editor/inc/store.php:538
 #: yalla-editor/inc/widgets-yalla.php:126
 #: yalla-editor/inc/widgets-yalla.php:1473
 msgid "Panel"
@@ -1911,7 +1911,7 @@ msgstr "İçerik haritası"
 #: yalla-editor/inc/widgets-basic.php:1687
 #: yalla-editor/inc/widgets-yalla.php:397
 #: yalla-editor/inc/widgets-yalla.php:709
-#: yalla-editor/inc/widgets-yalla.php:1325 yalla-editor/assets/editor.js:1066
+#: yalla-editor/inc/widgets-yalla.php:1325 yalla-editor/assets/editor.js:1082
 msgid "Title"
 msgstr "Başlık"
 
@@ -2245,17 +2245,17 @@ msgstr "Kapalıyken: {süslü parantez} içindeki kelimeler başlık rengini al�
 
 #: inc/elementor/class-yalla-theme-widget.php:181
 #: inc/elementor/class-yalla-theme-widget.php:192
-#: yalla-editor/inc/controls.php:481 yalla-editor/inc/controls.php:516
-#: yalla-editor/inc/controls.php:529 yalla-editor/inc/controls.php:540
-#: yalla-editor/inc/controls.php:570 yalla-editor/inc/registry.php:162
+#: yalla-editor/inc/controls.php:517 yalla-editor/inc/controls.php:552
+#: yalla-editor/inc/controls.php:565 yalla-editor/inc/controls.php:576
+#: yalla-editor/inc/controls.php:606 yalla-editor/inc/registry.php:162
 #: yalla-editor/inc/registry.php:203 yalla-editor/inc/widgets-basic.php:217
 #: yalla-editor/inc/widgets-basic.php:269
 #: yalla-editor/inc/widgets-basic.php:345
 #: yalla-editor/inc/widgets-basic.php:552
 #: yalla-editor/inc/widgets-basic.php:627
 #: yalla-editor/inc/widgets-yalla.php:124
-#: yalla-editor/inc/widgets-yalla.php:134 yalla-editor/assets/editor.js:762
-#: yalla-editor/assets/editor.js:882 yalla-editor/assets/editor.js:893
+#: yalla-editor/inc/widgets-yalla.php:134 yalla-editor/assets/editor.js:778
+#: yalla-editor/assets/editor.js:898 yalla-editor/assets/editor.js:909
 msgid "Default"
 msgstr "Varsayılan"
 
@@ -2279,10 +2279,10 @@ msgstr "Küçük"
 #: inc/elementor/class-yalla-theme-widget.php:194
 #: yalla-academy/inc/blog/article-meta.php:149
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:111
-#: yalla-editor/inc/controls.php:541 yalla-editor/inc/controls.php:571
-#: yalla-editor/inc/controls.php:620 yalla-editor/inc/widgets-academy.php:282
+#: yalla-editor/inc/controls.php:577 yalla-editor/inc/controls.php:607
+#: yalla-editor/inc/controls.php:656 yalla-editor/inc/widgets-academy.php:282
 #: yalla-editor/inc/widgets-basic.php:1530
-#: yalla-editor/inc/widgets-yalla.php:136 yalla-editor/assets/editor.js:912
+#: yalla-editor/inc/widgets-yalla.php:136 yalla-editor/assets/editor.js:928
 msgid "None"
 msgstr "Yok"
 
@@ -3097,7 +3097,7 @@ msgstr "Bu yoldaki kurslar"
 msgid "Tick the courses and give each a position (1 = first)."
 msgstr "Kursları işaretleyin ve her birine bir sıra verin (1 = ilk)."
 
-#: inc/paths.php:133 yalla-editor/inc/controls.php:642
+#: inc/paths.php:133 yalla-editor/inc/controls.php:678
 msgid "Position"
 msgstr "Sıra"
 
@@ -3627,7 +3627,7 @@ msgid "View"
 msgstr "Görüntüle"
 
 #: inc/starter.php:407 yalla-academy/inc/pages/admin.php:156
-#: yalla-editor/assets/editor.js:669
+#: yalla-editor/assets/editor.js:685
 msgid "Edit"
 msgstr "Düzenle"
 
@@ -4883,7 +4883,7 @@ msgstr[1] "%d sınav"
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:333
 #: yalla-academy/inc/pages/render.php:444
 #: yalla-academy/single-yl_course.php:144
-#: yalla-editor/inc/widgets-academy.php:1193
+#: yalla-editor/inc/widgets-academy.php:1194
 #, php-format
 msgid "%d item"
 msgid_plural "%d items"
@@ -5395,7 +5395,7 @@ msgid "Topics"
 msgstr "Konular"
 
 #: template-parts/page/faq.php:31 template-parts/page/faq.php:39
-#: yalla-editor/inc/screen.php:163
+#: yalla-editor/inc/screen.php:164
 msgid "General"
 msgstr "Genel"
 
@@ -5436,7 +5436,7 @@ msgstr "Panelim"
 msgid "Your courses, certificates and orders"
 msgstr "Kurslarınız, sertifikalarınız ve siparişleriniz"
 
-#: template-parts/quick-links.php:20 yalla-editor/assets/editor.js:1126
+#: template-parts/quick-links.php:20 yalla-editor/assets/editor.js:1142
 msgid "Open"
 msgstr "Aç"
 
@@ -5625,12 +5625,12 @@ msgstr "Kısa satır (isteğe bağlı)"
 msgid "Short line"
 msgstr "Kısa satır"
 
-#: yalla-academy/inc/contact-admin.php:155 yalla-editor/assets/editor.js:371
-#: yalla-editor/assets/editor.js:1034
+#: yalla-academy/inc/contact-admin.php:155 yalla-editor/assets/editor.js:387
+#: yalla-editor/assets/editor.js:1050
 msgid "Move up"
 msgstr "Yukarı taşı"
 
-#: yalla-academy/inc/contact-admin.php:155 yalla-editor/assets/editor.js:372
+#: yalla-academy/inc/contact-admin.php:155 yalla-editor/assets/editor.js:388
 msgid "Move down"
 msgstr "Aşağı taşı"
 
@@ -5717,10 +5717,10 @@ msgstr "Simge + metin"
 msgid "Round icon"
 msgstr "Yuvarlak simge"
 
-#: yalla-academy/inc/contact-admin.php:245 yalla-editor/inc/controls.php:591
-#: yalla-editor/inc/controls.php:621 yalla-editor/inc/controls.php:627
-#: yalla-editor/inc/widgets-basic.php:820 yalla-editor/assets/editor.js:982
-#: yalla-editor/assets/editor.js:984 yalla-editor/assets/editor.js:1096
+#: yalla-academy/inc/contact-admin.php:245 yalla-editor/inc/controls.php:627
+#: yalla-editor/inc/controls.php:657 yalla-editor/inc/controls.php:663
+#: yalla-editor/inc/widgets-basic.php:820 yalla-editor/assets/editor.js:998
+#: yalla-editor/assets/editor.js:1000 yalla-editor/assets/editor.js:1112
 msgid "Colour"
 msgstr "Renk"
 
@@ -5738,13 +5738,13 @@ msgstr "Kırmızı"
 msgid "Corner"
 msgstr "Köşe"
 
-#: yalla-academy/inc/contact-admin.php:264 yalla-editor/inc/controls.php:650
+#: yalla-academy/inc/contact-admin.php:264 yalla-editor/inc/controls.php:686
 msgid "Right"
 msgstr "Sağ"
 
 #: yalla-academy/inc/contact-admin.php:265
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-heading.php:76
-#: yalla-editor/inc/controls.php:649 yalla-editor/inc/widgets-academy.php:574
+#: yalla-editor/inc/controls.php:685 yalla-editor/inc/widgets-academy.php:574
 msgid "Left"
 msgstr "Sol"
 
@@ -5978,7 +5978,7 @@ msgstr ""
 "Yalla Academy görünümünün ayarları. Yalla teması › Stil, Yalla Academy "
 "olduğunda (ya da Yalla Academy şablonu kullanılırken) geçerlidir."
 
-#: yalla-academy/inc/customizer.php:173 yalla-editor/inc/store.php:388
+#: yalla-academy/inc/customizer.php:173 yalla-editor/inc/store.php:518
 msgid "Brand"
 msgstr "Marka"
 
@@ -6314,12 +6314,12 @@ msgstr "Yalla Academy: Uygulama rozetleri"
 #: yalla-editor/inc/widgets-basic.php:716
 #: yalla-editor/inc/widgets-basic.php:1071
 #: yalla-academy/assets/admin/article-panel.js:330
-#: yalla-editor/assets/editor.js:616
+#: yalla-editor/assets/editor.js:632
 msgid "Content"
 msgstr "İçerik"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-apps.php:51
-#: yalla-editor/inc/widgets-academy.php:1448
+#: yalla-editor/inc/widgets-academy.php:1449
 msgid ""
 "Set the store links in Appearance → Customize → Yalla Academy → Mobile app "
 "links."
@@ -6527,7 +6527,7 @@ msgid "Slider"
 msgstr "Kaydırıcı"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-courses.php:132
-#: yalla-editor/inc/widgets-academy.php:1216
+#: yalla-editor/inc/widgets-academy.php:1217
 msgid "Activate Yalla LMS to show courses."
 msgstr "Kursları göstermek için Yalla LMS’i etkinleştirin."
 
@@ -6587,7 +6587,7 @@ msgid "Alignment"
 msgstr "Hizalama"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-heading.php:77
-#: yalla-editor/inc/controls.php:646 yalla-editor/inc/registry.php:191
+#: yalla-editor/inc/controls.php:682 yalla-editor/inc/registry.php:191
 #: yalla-editor/inc/registry.php:420 yalla-editor/inc/registry.php:435
 #: yalla-editor/inc/widgets-academy.php:575
 #: yalla-editor/inc/widgets-basic.php:34 yalla-editor/inc/widgets-basic.php:783
@@ -6693,7 +6693,7 @@ msgid "Build your own app as you go"
 msgstr "Öğrenirken kendi uygulamanı yap"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:166
-#: yalla-editor/inc/widgets-academy.php:496 yalla-editor/assets/editor.js:1011
+#: yalla-editor/inc/widgets-academy.php:496 yalla-editor/assets/editor.js:1027
 msgid "Visual"
 msgstr "Görsel alan"
 
@@ -7001,14 +7001,14 @@ msgstr ""
 "adım."
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:282
-#: yalla-editor/inc/widgets-academy.php:1143
+#: yalla-editor/inc/widgets-academy.php:1144
 msgid "Program parts"
 msgstr "Program aşamaları"
 
 #. translators: %s: track name
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:333
 #: yalla-academy/inc/pages/render.php:444
-#: yalla-editor/inc/widgets-academy.php:1193
+#: yalla-editor/inc/widgets-academy.php:1194
 #, php-format
 msgid "In %s"
 msgstr "%s parkurunda"
@@ -7625,15 +7625,15 @@ msgstr "Serif"
 msgid "Monospace"
 msgstr "Eş aralıklı"
 
-#: yalla-editor/inc/controls.php:455
+#: yalla-editor/inc/controls.php:491
 msgid "Typography"
 msgstr "Tipografi"
 
-#: yalla-editor/inc/controls.php:463
+#: yalla-editor/inc/controls.php:499
 msgid "Font"
 msgstr "Yazı tipi"
 
-#: yalla-editor/inc/controls.php:469 yalla-editor/inc/controls.php:661
+#: yalla-editor/inc/controls.php:505 yalla-editor/inc/controls.php:697
 #: yalla-editor/inc/widgets-basic.php:214
 #: yalla-editor/inc/widgets-basic.php:438
 #: yalla-editor/inc/widgets-basic.php:588
@@ -7642,163 +7642,163 @@ msgstr "Yazı tipi"
 msgid "Size"
 msgstr "Boyut"
 
-#: yalla-editor/inc/controls.php:478 yalla-editor/inc/widgets-basic.php:821
+#: yalla-editor/inc/controls.php:514 yalla-editor/inc/widgets-basic.php:821
 msgid "Weight"
 msgstr "Kalınlık"
 
-#: yalla-editor/inc/controls.php:493
+#: yalla-editor/inc/controls.php:529
 msgid "Line height"
 msgstr "Satır yüksekliği"
 
-#: yalla-editor/inc/controls.php:503
+#: yalla-editor/inc/controls.php:539
 msgid "Letter spacing"
 msgstr "Harf aralığı"
 
-#: yalla-editor/inc/controls.php:513
+#: yalla-editor/inc/controls.php:549
 msgid "Letter case"
 msgstr "Büyük/küçük harf"
 
-#: yalla-editor/inc/controls.php:517
+#: yalla-editor/inc/controls.php:553
 msgid "Uppercase"
 msgstr "Büyük harf"
 
-#: yalla-editor/inc/controls.php:518
+#: yalla-editor/inc/controls.php:554
 msgid "Lowercase"
 msgstr "Küçük harf"
 
-#: yalla-editor/inc/controls.php:519
+#: yalla-editor/inc/controls.php:555
 msgid "Capitalize"
 msgstr "İlk harfler büyük"
 
-#: yalla-editor/inc/controls.php:520 yalla-editor/inc/controls.php:530
+#: yalla-editor/inc/controls.php:556 yalla-editor/inc/controls.php:566
 msgid "Normal"
 msgstr "Normal"
 
-#: yalla-editor/inc/controls.php:531 yalla-editor/assets/editor.js:1000
+#: yalla-editor/inc/controls.php:567 yalla-editor/assets/editor.js:1016
 msgid "Italic"
 msgstr "İtalik"
 
-#: yalla-editor/inc/controls.php:537
+#: yalla-editor/inc/controls.php:573
 msgid "Decoration"
 msgstr "Metin süslemesi"
 
-#: yalla-editor/inc/controls.php:542 yalla-editor/assets/editor.js:1001
+#: yalla-editor/inc/controls.php:578 yalla-editor/assets/editor.js:1017
 msgid "Underline"
 msgstr "Altı çizili"
 
-#: yalla-editor/inc/controls.php:543
+#: yalla-editor/inc/controls.php:579
 msgid "Line through"
 msgstr "Üstü çizili"
 
-#: yalla-editor/inc/controls.php:562 yalla-editor/inc/registry.php:231
+#: yalla-editor/inc/controls.php:598 yalla-editor/inc/registry.php:231
 #: yalla-editor/inc/registry.php:235 yalla-editor/inc/registry.php:476
 #: yalla-editor/inc/registry.php:480 yalla-editor/inc/widgets-basic.php:372
 #: yalla-editor/inc/widgets-basic.php:482
 msgid "Border"
 msgstr "Kenarlık"
 
-#: yalla-editor/inc/controls.php:567
+#: yalla-editor/inc/controls.php:603
 msgid "Border type"
 msgstr "Kenarlık türü"
 
-#: yalla-editor/inc/controls.php:572 yalla-editor/inc/widgets-basic.php:768
+#: yalla-editor/inc/controls.php:608 yalla-editor/inc/widgets-basic.php:768
 msgid "Solid"
 msgstr "Düz"
 
-#: yalla-editor/inc/controls.php:573 yalla-editor/inc/widgets-basic.php:769
+#: yalla-editor/inc/controls.php:609 yalla-editor/inc/widgets-basic.php:769
 msgid "Dashed"
 msgstr "Kesik çizgili"
 
-#: yalla-editor/inc/controls.php:574 yalla-editor/inc/widgets-basic.php:770
+#: yalla-editor/inc/controls.php:610 yalla-editor/inc/widgets-basic.php:770
 msgid "Dotted"
 msgstr "Noktalı"
 
-#: yalla-editor/inc/controls.php:575 yalla-editor/inc/widgets-basic.php:771
+#: yalla-editor/inc/controls.php:611 yalla-editor/inc/widgets-basic.php:771
 msgid "Double"
 msgstr "Çift"
 
-#: yalla-editor/inc/controls.php:581 yalla-editor/inc/registry.php:158
+#: yalla-editor/inc/controls.php:617 yalla-editor/inc/registry.php:158
 #: yalla-editor/inc/registry.php:348 yalla-editor/inc/widgets-basic.php:337
 #: yalla-editor/inc/widgets-basic.php:702
 #: yalla-editor/inc/widgets-basic.php:775
 msgid "Width"
 msgstr "Genişlik"
 
-#: yalla-editor/inc/controls.php:617
+#: yalla-editor/inc/controls.php:653
 msgid "Background type"
 msgstr "Arka plan türü"
 
-#: yalla-editor/inc/controls.php:622 yalla-editor/inc/controls.php:634
+#: yalla-editor/inc/controls.php:658 yalla-editor/inc/controls.php:670
 #: yalla-editor/inc/widgets-basic.php:693
 msgid "Picture"
 msgstr "Görsel"
 
-#: yalla-editor/inc/controls.php:647 yalla-editor/inc/widgets-basic.php:673
-#: yalla-editor/assets/editor.js:826
+#: yalla-editor/inc/controls.php:683 yalla-editor/inc/widgets-basic.php:673
+#: yalla-editor/assets/editor.js:842
 msgid "Top"
 msgstr "Üst"
 
-#: yalla-editor/inc/controls.php:648 yalla-editor/assets/editor.js:826
+#: yalla-editor/inc/controls.php:684 yalla-editor/assets/editor.js:842
 msgid "Bottom"
 msgstr "Alt"
 
-#: yalla-editor/inc/controls.php:651
+#: yalla-editor/inc/controls.php:687
 msgid "Top left"
 msgstr "Sol üst"
 
-#: yalla-editor/inc/controls.php:652
+#: yalla-editor/inc/controls.php:688
 msgid "Top right"
 msgstr "Sağ üst"
 
-#: yalla-editor/inc/controls.php:653
+#: yalla-editor/inc/controls.php:689
 msgid "Bottom left"
 msgstr "Sol alt"
 
-#: yalla-editor/inc/controls.php:654
+#: yalla-editor/inc/controls.php:690
 msgid "Bottom right"
 msgstr "Sağ alt"
 
-#: yalla-editor/inc/controls.php:665 yalla-editor/inc/widgets-basic.php:346
+#: yalla-editor/inc/controls.php:701 yalla-editor/inc/widgets-basic.php:346
 msgid "Cover"
 msgstr "Kapla"
 
-#: yalla-editor/inc/controls.php:666 yalla-editor/inc/widgets-basic.php:347
+#: yalla-editor/inc/controls.php:702 yalla-editor/inc/widgets-basic.php:347
 msgid "Contain"
 msgstr "Sığdır"
 
-#: yalla-editor/inc/controls.php:667
+#: yalla-editor/inc/controls.php:703
 msgid "Original size"
 msgstr "Orijinal boyut"
 
-#: yalla-editor/inc/controls.php:674 yalla-editor/inc/controls.php:678
+#: yalla-editor/inc/controls.php:710 yalla-editor/inc/controls.php:714
 msgid "Repeat"
 msgstr "Tekrarla"
 
-#: yalla-editor/inc/controls.php:677
+#: yalla-editor/inc/controls.php:713
 msgid "No repeat"
 msgstr "Tekrar yok"
 
-#: yalla-editor/inc/controls.php:679
+#: yalla-editor/inc/controls.php:715
 msgid "Repeat across"
 msgstr "Yatay tekrarla"
 
-#: yalla-editor/inc/controls.php:680
+#: yalla-editor/inc/controls.php:716
 msgid "Repeat down"
 msgstr "Dikey tekrarla"
 
-#: yalla-editor/inc/controls.php:687
+#: yalla-editor/inc/controls.php:723
 msgid "Scrolling"
 msgstr "Kaydırma"
 
-#: yalla-editor/inc/controls.php:690
+#: yalla-editor/inc/controls.php:726
 msgid "With the page"
 msgstr "Sayfayla birlikte"
 
-#: yalla-editor/inc/controls.php:691
+#: yalla-editor/inc/controls.php:727
 msgid "Fixed"
 msgstr "Sabit"
 
-#: yalla-editor/inc/controls.php:698
+#: yalla-editor/inc/controls.php:734
 msgid "Overlay colour"
 msgstr "Kaplama rengi"
 
@@ -7835,7 +7835,7 @@ msgstr "Kendini hizala"
 #: yalla-editor/inc/widgets-basic.php:672
 #: yalla-editor/inc/widgets-basic.php:782
 #: yalla-editor/inc/widgets-basic.php:1025
-#: yalla-editor/inc/widgets-basic.php:1627 yalla-editor/assets/editor.js:826
+#: yalla-editor/inc/widgets-basic.php:1627 yalla-editor/assets/editor.js:842
 msgid "Start"
 msgstr "Başlangıç"
 
@@ -7844,7 +7844,7 @@ msgstr "Başlangıç"
 #: yalla-editor/inc/widgets-basic.php:674
 #: yalla-editor/inc/widgets-basic.php:784
 #: yalla-editor/inc/widgets-basic.php:1027
-#: yalla-editor/inc/widgets-basic.php:1629 yalla-editor/assets/editor.js:826
+#: yalla-editor/inc/widgets-basic.php:1629 yalla-editor/assets/editor.js:842
 msgid "End"
 msgstr "Son"
 
@@ -8026,9 +8026,13 @@ msgstr ""
 "Kaydettiğinizde betikler ve bazı HTML kodları kaldırılır: hesabınız "
 "filtrelenmemiş HTML ekleyemez."
 
-#: yalla-editor/inc/rest.php:67
+#: yalla-editor/inc/rest.php:68
 msgid "That version was not found."
 msgstr "Bu sürüm bulunamadı."
+
+#: yalla-editor/inc/rest.php:186 yalla-editor/inc/store.php:336
+msgid "This page is too big. Split it into smaller pages."
+msgstr "Bu sayfa çok büyük. Daha küçük sayfalara bölün."
 
 #: yalla-editor/inc/screen.php:57
 msgid "This can’t be edited with Yalla Editor."
@@ -8063,44 +8067,44 @@ msgstr "Yalla Editor: %s"
 msgid "Opening Yalla Editor…"
 msgstr "Yalla Editor açılıyor…"
 
-#: yalla-editor/inc/screen.php:162
+#: yalla-editor/inc/screen.php:163
 msgid "Basic"
 msgstr "Temel"
 
-#: yalla-editor/inc/screen.php:164
+#: yalla-editor/inc/screen.php:165
 msgid "Yalla sections"
 msgstr "Yalla bölümleri"
 
-#: yalla-editor/inc/screen.php:223 yalla-editor/inc/screen.php:263
+#: yalla-editor/inc/screen.php:225 yalla-editor/inc/screen.php:265
 #: yalla-editor/assets/gutenberg.js:44
 msgid "Edit with Yalla Editor"
 msgstr "Yalla Editor ile düzenle"
 
-#: yalla-editor/inc/screen.php:225
+#: yalla-editor/inc/screen.php:227
 msgid "Yalla Editor (licence needed)"
 msgstr "Yalla Editor (lisans gerekli)"
 
-#: yalla-editor/inc/store.php:224
+#: yalla-editor/inc/store.php:331
 msgid "That page was not found."
 msgstr "Bu sayfa bulunamadı."
 
-#: yalla-editor/inc/store.php:393
+#: yalla-editor/inc/store.php:523
 msgid "Brand text"
 msgstr "Marka metni"
 
-#: yalla-editor/inc/store.php:403
+#: yalla-editor/inc/store.php:533
 msgid "Muted text"
 msgstr "Soluk metin"
 
-#: yalla-editor/inc/store.php:413
+#: yalla-editor/inc/store.php:543
 msgid "Soft background"
 msgstr "Yumuşak arka plan"
 
-#: yalla-editor/inc/store.php:418
+#: yalla-editor/inc/store.php:548
 msgid "Surface"
 msgstr "Yüzey"
 
-#: yalla-editor/inc/store.php:423
+#: yalla-editor/inc/store.php:553
 msgid "Lines"
 msgstr "Çizgiler"
 
@@ -8506,7 +8510,7 @@ msgstr "Kenarlık rengi"
 msgid "Tabs"
 msgstr "Sekmeler"
 
-#: yalla-editor/inc/widgets-basic.php:1121 yalla-editor/assets/editor.js:977
+#: yalla-editor/inc/widgets-basic.php:1121 yalla-editor/assets/editor.js:993
 msgid "Across"
 msgstr "Yatay"
 
@@ -8689,7 +8693,7 @@ msgstr "Görsel galerisi"
 msgid "Gallery"
 msgstr "Galeri"
 
-#: yalla-editor/inc/widgets-basic.php:1493 yalla-editor/assets/editor.js:952
+#: yalla-editor/inc/widgets-basic.php:1493 yalla-editor/assets/editor.js:968
 msgid "Pictures"
 msgstr "Görseller"
 
@@ -8753,8 +8757,8 @@ msgid "Close button"
 msgstr "Kapat düğmesi"
 
 #: yalla-editor/inc/widgets-basic.php:1731
-#: yalla-editor/inc/widgets-basic.php:1737 yalla-editor/assets/editor.js:1008
-#: yalla-editor/assets/editor.js:1009 yalla-editor/assets/editor.js:1012
+#: yalla-editor/inc/widgets-basic.php:1737 yalla-editor/assets/editor.js:1024
+#: yalla-editor/assets/editor.js:1025 yalla-editor/assets/editor.js:1028
 msgid "HTML"
 msgstr "HTML"
 
@@ -9112,7 +9116,7 @@ msgid "Use a different image"
 msgstr "Farklı bir görsel kullan"
 
 #: yalla-academy/assets/admin/article-panel.js:321
-#: yalla-academy/assets/admin/blocks.js:32 yalla-editor/assets/editor.js:942
+#: yalla-academy/assets/admin/blocks.js:32 yalla-editor/assets/editor.js:958
 msgid "Remove"
 msgstr "Kaldır"
 
@@ -9207,7 +9211,7 @@ msgid "Editor tools"
 msgstr "Düzenleyici araçları"
 
 #: yalla-editor/assets/editor.js:168 yalla-editor/assets/editor.js:180
-#: yalla-editor/assets/editor.js:1140
+#: yalla-editor/assets/editor.js:1156
 msgid "Navigator"
 msgstr "Gezgin"
 
@@ -9231,15 +9235,15 @@ msgstr "Yinele"
 msgid "Save draft"
 msgstr "Taslak olarak kaydet"
 
-#: yalla-editor/assets/editor.js:186 yalla-editor/assets/editor.js:1119
+#: yalla-editor/assets/editor.js:186 yalla-editor/assets/editor.js:1135
 msgid "Saved versions"
 msgstr "Kaydedilen sürümler"
 
-#: yalla-editor/assets/editor.js:187 yalla-editor/assets/editor.js:1058
+#: yalla-editor/assets/editor.js:187 yalla-editor/assets/editor.js:1074
 msgid "Page settings"
 msgstr "Sayfa ayarları"
 
-#: yalla-editor/assets/editor.js:188 yalla-editor/assets/editor.js:1083
+#: yalla-editor/assets/editor.js:188 yalla-editor/assets/editor.js:1099
 msgid "Site colours"
 msgstr "Site renkleri"
 
@@ -9295,247 +9299,247 @@ msgstr "Tek sütun"
 msgid "%s columns"
 msgstr "%s sütun"
 
-#: yalla-editor/assets/editor.js:289 yalla-editor/assets/editor.js:299
+#: yalla-editor/assets/editor.js:289 yalla-editor/assets/editor.js:315
 msgid "The page could not be drawn. Check your connection."
 msgstr "Sayfa çizilemedi. Bağlantınızı kontrol edin."
 
-#: yalla-editor/assets/editor.js:366
+#: yalla-editor/assets/editor.js:382
 msgid "Drag to move"
 msgstr "Taşımak için sürükleyin"
 
-#: yalla-editor/assets/editor.js:370
+#: yalla-editor/assets/editor.js:386
 msgid "Add a container inside"
 msgstr "İçine kapsayıcı ekle"
 
-#: yalla-editor/assets/editor.js:373 yalla-editor/assets/editor.js:1035
+#: yalla-editor/assets/editor.js:389 yalla-editor/assets/editor.js:1051
 msgid "Duplicate"
 msgstr "Çoğalt"
 
-#: yalla-editor/assets/editor.js:374 yalla-editor/assets/editor.js:1036
-#: yalla-editor/assets/editor.js:1100
+#: yalla-editor/assets/editor.js:390 yalla-editor/assets/editor.js:1052
+#: yalla-editor/assets/editor.js:1116
 msgid "Delete"
 msgstr "Sil"
 
-#: yalla-editor/assets/editor.js:456
+#: yalla-editor/assets/editor.js:472
 msgid "Copied."
 msgstr "Kopyalandı."
 
-#: yalla-editor/assets/editor.js:560
+#: yalla-editor/assets/editor.js:576
 msgid "Back to the widgets"
 msgstr "Öğelere dön"
 
-#: yalla-editor/assets/editor.js:562
+#: yalla-editor/assets/editor.js:578
 msgid "Exit Yalla Editor"
 msgstr "Yalla Editor’dan çık"
 
-#: yalla-editor/assets/editor.js:562
+#: yalla-editor/assets/editor.js:578
 msgid "Leave without saving your changes?"
 msgstr "Değişikliklerinizi kaydetmeden çıkılsın mı?"
 
-#: yalla-editor/assets/editor.js:567
+#: yalla-editor/assets/editor.js:583
 msgid "Widgets"
 msgstr "Öğeler"
 
-#: yalla-editor/assets/editor.js:568
+#: yalla-editor/assets/editor.js:584
 msgid "Search widgets…"
 msgstr "Öğelerde ara…"
 
-#: yalla-editor/assets/editor.js:568
+#: yalla-editor/assets/editor.js:584
 msgid "Search widgets"
 msgstr "Öğelerde ara"
 
-#: yalla-editor/assets/editor.js:595
+#: yalla-editor/assets/editor.js:611
 msgid "No widget matches that search."
 msgstr "Bu aramayla eşleşen öğe yok."
 
-#: yalla-editor/assets/editor.js:599
+#: yalla-editor/assets/editor.js:615
 msgid ""
 "Drag a widget onto the page, or click it to add it after the selected "
 "element."
 msgstr ""
 "Bir öğeyi sayfaya sürükleyin veya seçili öğeden sonra eklemek için tıklayın."
 
-#: yalla-editor/assets/editor.js:614
+#: yalla-editor/assets/editor.js:630
 msgid "Edit %s"
 msgstr "%s düzenle"
 
-#: yalla-editor/assets/editor.js:616
+#: yalla-editor/assets/editor.js:632
 msgid "Advanced"
 msgstr "Gelişmiş"
 
-#: yalla-editor/assets/editor.js:668 yalla-editor/assets/editor.js:705
+#: yalla-editor/assets/editor.js:684 yalla-editor/assets/editor.js:721
 msgid "Reset"
 msgstr "Sıfırla"
 
-#: yalla-editor/assets/editor.js:701
+#: yalla-editor/assets/editor.js:717
 msgid "Change the device"
 msgstr "Cihazı değiştir"
 
-#: yalla-editor/assets/editor.js:765
+#: yalla-editor/assets/editor.js:781
 msgid "As on a bigger screen (%s)"
 msgstr "Daha büyük ekrandaki gibi (%s)"
 
-#: yalla-editor/assets/editor.js:811 yalla-editor/assets/editor.js:842
+#: yalla-editor/assets/editor.js:827 yalla-editor/assets/editor.js:858
 msgid "Unit"
 msgstr "Birim"
 
-#: yalla-editor/assets/editor.js:826
+#: yalla-editor/assets/editor.js:842
 msgid "Top start"
 msgstr "Üst başlangıç"
 
-#: yalla-editor/assets/editor.js:826
+#: yalla-editor/assets/editor.js:842
 msgid "Top end"
 msgstr "Üst bitiş"
 
-#: yalla-editor/assets/editor.js:826
+#: yalla-editor/assets/editor.js:842
 msgid "Bottom end"
 msgstr "Alt bitiş"
 
-#: yalla-editor/assets/editor.js:826
+#: yalla-editor/assets/editor.js:842
 msgid "Bottom start"
 msgstr "Alt başlangıç"
 
-#: yalla-editor/assets/editor.js:840
+#: yalla-editor/assets/editor.js:856
 msgid "Unlink the sides"
 msgstr "Kenarların bağını kaldır"
 
-#: yalla-editor/assets/editor.js:840
+#: yalla-editor/assets/editor.js:856
 msgid "Link the sides"
 msgstr "Kenarları bağla"
 
-#: yalla-editor/assets/editor.js:882
+#: yalla-editor/assets/editor.js:898
 msgid "As on a bigger screen"
 msgstr "Daha büyük ekrandaki gibi"
 
-#: yalla-editor/assets/editor.js:889
+#: yalla-editor/assets/editor.js:905
 msgid "Pick a colour"
 msgstr "Bir renk seçin"
 
-#: yalla-editor/assets/editor.js:890
+#: yalla-editor/assets/editor.js:906
 msgid "Colour code"
 msgstr "Renk kodu"
 
-#: yalla-editor/assets/editor.js:895
+#: yalla-editor/assets/editor.js:911
 msgid "Global colours"
 msgstr "Genel renkler"
 
-#: yalla-editor/assets/editor.js:906 yalla-editor/assets/editor.js:957
+#: yalla-editor/assets/editor.js:922 yalla-editor/assets/editor.js:973
 msgid "Clear"
 msgstr "Temizle"
 
-#: yalla-editor/assets/editor.js:915
+#: yalla-editor/assets/editor.js:931
 msgid "Search icons…"
 msgstr "Simgelerde ara…"
 
-#: yalla-editor/assets/editor.js:915
+#: yalla-editor/assets/editor.js:931
 msgid "Search icons"
 msgstr "Simgelerde ara"
 
-#: yalla-editor/assets/editor.js:926
+#: yalla-editor/assets/editor.js:942
 msgid "No icon"
 msgstr "Simge yok"
 
-#: yalla-editor/assets/editor.js:937
+#: yalla-editor/assets/editor.js:953
 msgid "Replace"
 msgstr "Değiştir"
 
-#: yalla-editor/assets/editor.js:937
+#: yalla-editor/assets/editor.js:953
 msgid "Choose"
 msgstr "Seç"
 
-#: yalla-editor/assets/editor.js:951
+#: yalla-editor/assets/editor.js:967
 msgid "%s pictures: change"
 msgstr "%s görsel: değiştir"
 
-#: yalla-editor/assets/editor.js:951
+#: yalla-editor/assets/editor.js:967
 msgid "Choose pictures"
 msgstr "Görselleri seç"
 
-#: yalla-editor/assets/editor.js:970
+#: yalla-editor/assets/editor.js:986
 msgid "Open in a new tab"
 msgstr "Yeni sekmede aç"
 
-#: yalla-editor/assets/editor.js:970
+#: yalla-editor/assets/editor.js:986
 msgid "Add nofollow"
 msgstr "nofollow ekle"
 
-#: yalla-editor/assets/editor.js:974
+#: yalla-editor/assets/editor.js:990
 msgid "Edit the shadow"
 msgstr "Gölgeyi düzenle"
 
-#: yalla-editor/assets/editor.js:974
+#: yalla-editor/assets/editor.js:990
 msgid "Add a shadow"
 msgstr "Gölge ekle"
 
-#: yalla-editor/assets/editor.js:977
+#: yalla-editor/assets/editor.js:993
 msgid "Down"
 msgstr "Aşağı"
 
-#: yalla-editor/assets/editor.js:977
+#: yalla-editor/assets/editor.js:993
 msgid "Blur"
 msgstr "Bulanıklık"
 
-#: yalla-editor/assets/editor.js:977
+#: yalla-editor/assets/editor.js:993
 msgid "Spread"
 msgstr "Yayılma"
 
-#: yalla-editor/assets/editor.js:987
+#: yalla-editor/assets/editor.js:1003
 msgid "Inside"
 msgstr "İçeride"
 
-#: yalla-editor/assets/editor.js:988
+#: yalla-editor/assets/editor.js:1004
 msgid "No shadow"
 msgstr "Gölge yok"
 
-#: yalla-editor/assets/editor.js:999
+#: yalla-editor/assets/editor.js:1015
 msgid "Bold"
 msgstr "Kalın"
 
-#: yalla-editor/assets/editor.js:1002
+#: yalla-editor/assets/editor.js:1018
 msgid "Bulleted list"
 msgstr "Madde işaretli liste"
 
-#: yalla-editor/assets/editor.js:1003
+#: yalla-editor/assets/editor.js:1019
 msgid "Numbered list"
 msgstr "Numaralı liste"
 
-#: yalla-editor/assets/editor.js:1004
+#: yalla-editor/assets/editor.js:1020
 msgid "Link address"
 msgstr "Bağlantı adresi"
 
-#: yalla-editor/assets/editor.js:1005
+#: yalla-editor/assets/editor.js:1021
 msgid "Remove the link"
 msgstr "Bağlantıyı kaldır"
 
-#: yalla-editor/assets/editor.js:1006
+#: yalla-editor/assets/editor.js:1022
 msgid "Clear formatting"
 msgstr "Biçimlendirmeyi temizle"
 
-#: yalla-editor/assets/editor.js:1030
+#: yalla-editor/assets/editor.js:1046
 msgid "Item %s"
 msgstr "Öğe %s"
 
-#: yalla-editor/assets/editor.js:1052
+#: yalla-editor/assets/editor.js:1068
 msgid "Add an item"
 msgstr "Öğe ekle"
 
-#: yalla-editor/assets/editor.js:1061
+#: yalla-editor/assets/editor.js:1077
 msgid "Default (with the theme’s page title)"
 msgstr "Varsayılan (temanın sayfa başlığıyla)"
 
-#: yalla-editor/assets/editor.js:1061
+#: yalla-editor/assets/editor.js:1077
 msgid "Full width (header and footer, no title)"
 msgstr "Tam genişlik (üst ve alt bilgiyle, başlıksız)"
 
-#: yalla-editor/assets/editor.js:1061
+#: yalla-editor/assets/editor.js:1077
 msgid "Canvas (only this page, no header or footer)"
 msgstr "Boş tuval (yalnızca bu sayfa, üst ve alt bilgi olmadan)"
 
-#: yalla-editor/assets/editor.js:1067
+#: yalla-editor/assets/editor.js:1083
 msgid "Page layout"
 msgstr "Sayfa düzeni"
 
-#: yalla-editor/assets/editor.js:1070
+#: yalla-editor/assets/editor.js:1086
 msgid ""
 "This page shows its Yalla Editor layout. You can show the page’s own content "
 "instead; the layout is kept and comes back when you save here again."
@@ -9544,23 +9548,23 @@ msgstr ""
 "içeriğini gösterebilirsiniz; düzen saklanır ve burada yeniden "
 "kaydettiğinizde geri gelir."
 
-#: yalla-editor/assets/editor.js:1071 yalla-editor/assets/gutenberg.js:45
+#: yalla-editor/assets/editor.js:1087 yalla-editor/assets/gutenberg.js:45
 msgid "Show the page’s own content instead"
 msgstr "Bunun yerine sayfanın kendi içeriğini göster"
 
-#: yalla-editor/assets/editor.js:1072
+#: yalla-editor/assets/editor.js:1088
 msgid "Show the page’s own content instead of this layout?"
 msgstr "Bu düzen yerine sayfanın kendi içeriği gösterilsin mi?"
 
-#: yalla-editor/assets/editor.js:1076
+#: yalla-editor/assets/editor.js:1092
 msgid "Open in the WordPress editor"
 msgstr "WordPress düzenleyicisinde aç"
 
-#: yalla-editor/assets/editor.js:1077
+#: yalla-editor/assets/editor.js:1093
 msgid "Back to the list"
 msgstr "Listeye dön"
 
-#: yalla-editor/assets/editor.js:1085
+#: yalla-editor/assets/editor.js:1101
 msgid ""
 "Global colours can be picked in every colour setting. The theme’s colours "
 "follow Customizer › Yalla theme › Style."
@@ -9568,35 +9572,35 @@ msgstr ""
 "Genel renkler her renk ayarında seçilebilir. Temanın renkleri Özelleştir › "
 "Yalla teması › Stil ayarını izler."
 
-#: yalla-editor/assets/editor.js:1089
+#: yalla-editor/assets/editor.js:1105
 msgid "Theme"
 msgstr "Tema"
 
-#: yalla-editor/assets/editor.js:1104
+#: yalla-editor/assets/editor.js:1120
 msgid "Your colours"
 msgstr "Renkleriniz"
 
-#: yalla-editor/assets/editor.js:1107
+#: yalla-editor/assets/editor.js:1123
 msgid "Add a colour"
 msgstr "Renk ekle"
 
-#: yalla-editor/assets/editor.js:1107
+#: yalla-editor/assets/editor.js:1123
 msgid "New colour"
 msgstr "Yeni renk"
 
-#: yalla-editor/assets/editor.js:1108
+#: yalla-editor/assets/editor.js:1124
 msgid "Save the colours"
 msgstr "Renkleri kaydet"
 
-#: yalla-editor/assets/editor.js:1109
+#: yalla-editor/assets/editor.js:1125
 msgid "Colours saved."
 msgstr "Renkler kaydedildi."
 
-#: yalla-editor/assets/editor.js:1109
+#: yalla-editor/assets/editor.js:1125
 msgid "Not saved."
 msgstr "Kaydedilmedi."
 
-#: yalla-editor/assets/editor.js:1121
+#: yalla-editor/assets/editor.js:1137
 msgid ""
 "Each save keeps the version before it. Opening one puts it on the page here; "
 "save to keep it."
@@ -9604,47 +9608,47 @@ msgstr ""
 "Her kayıt bir önceki sürümü saklar. Bir sürümü açmak onu buradaki sayfaya "
 "koyar; korumak için kaydedin."
 
-#: yalla-editor/assets/editor.js:1122
+#: yalla-editor/assets/editor.js:1138
 msgid "No earlier versions yet."
 msgstr "Henüz önceki sürüm yok."
 
-#: yalla-editor/assets/editor.js:1127
+#: yalla-editor/assets/editor.js:1143
 msgid "That version is on the page. Save to keep it."
 msgstr "Bu sürüm sayfada. Korumak için kaydedin."
 
-#: yalla-editor/assets/editor.js:1127
+#: yalla-editor/assets/editor.js:1143
 msgid "Not found."
 msgstr "Bulunamadı."
 
-#: yalla-editor/assets/editor.js:1148
+#: yalla-editor/assets/editor.js:1164
 msgid "Fold"
 msgstr "Daralt"
 
-#: yalla-editor/assets/editor.js:1148
+#: yalla-editor/assets/editor.js:1164
 msgid "Unfold"
 msgstr "Genişlet"
 
-#: yalla-editor/assets/editor.js:1175
+#: yalla-editor/assets/editor.js:1191
 msgid "The page is empty."
 msgstr "Sayfa boş."
 
-#: yalla-editor/assets/editor.js:1184
+#: yalla-editor/assets/editor.js:1200
 msgid "Saving…"
 msgstr "Kaydediliyor…"
 
-#: yalla-editor/assets/editor.js:1193
+#: yalla-editor/assets/editor.js:1209
 msgid "Draft saved."
 msgstr "Taslak kaydedildi."
 
-#: yalla-editor/assets/editor.js:1193
+#: yalla-editor/assets/editor.js:1209
 msgid "Saved. The page is live."
 msgstr "Kaydedildi. Sayfa yayında."
 
-#: yalla-editor/assets/editor.js:1193
+#: yalla-editor/assets/editor.js:1209
 msgid "Saved."
 msgstr "Kaydedildi."
 
-#: yalla-editor/assets/editor.js:1197
+#: yalla-editor/assets/editor.js:1213
 msgid "Not saved. Check your connection and try again."
 msgstr "Kaydedilmedi. Bağlantınızı kontrol edip yeniden deneyin."
 

@@ -152,7 +152,8 @@ add_action( 'post_action_yalla_editor', 'yalla_editor_screen' );
  * @return array
  */
 function yalla_editor_boot( WP_Post $post ) {
-	$data = yalla_editor_get( $post->ID );
+	// As it may be shown: a layout something else wrote starts cleaned.
+	$data = yalla_editor_output_data( $post->ID );
 	if ( empty( $data['page']['layout'] ) ) {
 		$data['page']['layout'] = $data['els'] || '' !== (string) get_page_template_slug( $post->ID ) ? yalla_editor_layout_of( $post->ID ) : 'full';
 	}
@@ -197,6 +198,7 @@ function yalla_editor_boot( WP_Post $post ) {
 			yalla_editor_fonts()
 		),
 		'rest'      => esc_url_raw( rest_url( 'yalla-editor/v1/' ) ),
+		'drawMax'   => YALLA_EDITOR_DRAW_ELS,
 		'nonce'     => wp_create_nonce( 'wp_rest' ),
 		'history'   => yalla_editor_history( $post->ID ),
 		'rtl'       => is_rtl(),

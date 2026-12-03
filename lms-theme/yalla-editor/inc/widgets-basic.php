@@ -1826,7 +1826,7 @@ function yalla_editor_basic_widgets() {
 					),
 					'https://maps.google.com/maps'
 				);
-				return '<div class="ye-map"><iframe src="' . esc_url( $src ) . '" title="' . esc_attr( $q ) . '" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>';
+				return '<div class="ye-map"><iframe src="' . esc_url( $src ) . '" title="' . esc_attr( $q ) . '" loading="lazy" referrerpolicy="no-referrer"></iframe></div>';
 			},
 		)
 	);

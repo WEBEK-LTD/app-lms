@@ -2,7 +2,8 @@
 /**
  * Yalla Editor REST routes (namespace yalla-editor/v1), for the editor only:
  *
- * - POST render  {post, els, all}   the HTML of some elements and the page CSS;
+ * - POST render  {post, els, all}   the HTML of some elements (YALLA_EDITOR_DRAW_ELS
+ *                                   at most) and, when all is sent, the page CSS;
  * - POST save    {post, data, status, title} saves the page;
  * - GET  history {post}             the saved versions; GET history/item {post, i};
  * - POST mode    {post, on}         shows the page's layout, or its content again;
@@ -138,13 +139,16 @@ function yalla_editor_rest_can( WP_REST_Request $r ) {
  * @return WP_REST_Response
  */
 function yalla_editor_rest_render( WP_REST_Request $r ) {
+	$big = yalla_editor_rest_too_big( $r );
+	if ( $big ) {
+		return $big;
+	}
 	$id   = (int) $r['post'];
-	$all  = yalla_editor_clean_data( array( 'els' => is_array( $r['all'] ) ? $r['all'] : array() ) );
 	$els  = is_array( $r['els'] ) ? $r['els'] : array();
 	$seen = array();
 	$n    = 0;
 	// Elements may be widgets inside a container: cleaned as such.
-	$els = yalla_editor_clean_els( $els, 1, $n, $seen );
+	$els = yalla_editor_clean_els( $els, 1, $n, $seen, YALLA_EDITOR_DRAW_ELS );
 
 	global $post;
 	$was  = $post;
@@ -162,12 +166,24 @@ function yalla_editor_rest_render( WP_REST_Request $r ) {
 	if ( $was ) {
 		setup_postdata( $was );
 	}
-	return rest_ensure_response(
-		array(
-			'html' => (object) $html,
-			'css'  => yalla_editor_kit_css() . yalla_editor_page_css( $all ),
-		)
-	);
+	$out = array( 'html' => (object) $html );
+	if ( is_array( $r['all'] ) ) {
+		$out['css'] = yalla_editor_kit_css() . yalla_editor_page_css( yalla_editor_clean_data( array( 'els' => $r['all'] ) ) );
+	}
+	return rest_ensure_response( $out );
+}
+
+/**
+ * An error when a request from the editor is too big.
+ *
+ * @param WP_REST_Request $r Request.
+ * @return WP_Error|null
+ */
+function yalla_editor_rest_too_big( WP_REST_Request $r ) {
+	if ( strlen( (string) $r->get_body() ) <= YALLA_EDITOR_MAX_BODY ) {
+		return null;
+	}
+	return new WP_Error( 'yalla_editor_too_big', __( 'This page is too big. Split it into smaller pages.', 'yalla' ), array( 'status' => 413 ) );
 }
 
 /**
@@ -177,6 +193,10 @@ function yalla_editor_rest_render( WP_REST_Request $r ) {
  * @return WP_REST_Response|WP_Error
  */
 function yalla_editor_rest_save( WP_REST_Request $r ) {
+	$big = yalla_editor_rest_too_big( $r );
+	if ( $big ) {
+		return $big;
+	}
 	$id     = (int) $r['post'];
 	$status = in_array( $r['status'], array( 'publish', 'draft' ), true ) ? $r['status'] : '';
 	$args   = array( 'status' => $status );

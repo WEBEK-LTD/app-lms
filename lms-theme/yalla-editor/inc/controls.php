@@ -158,6 +158,20 @@ function yalla_editor_css_url( $url ) {
 }
 
 /**
+ * Whether values are being cleaned to safe markup whoever is signed in.
+ *
+ * @param bool|null $set Turns it on or off (null: only reads it).
+ * @return bool
+ */
+function yalla_editor_filtered( $set = null ) {
+	static $on = false;
+	if ( null !== $set ) {
+		$on = (bool) $set;
+	}
+	return $on;
+}
+
+/**
  * Cleans one value of a control.
  *
  * @param array $c Control.
@@ -165,22 +179,20 @@ function yalla_editor_css_url( $url ) {
  * @return mixed Clean value ('' or array() when nothing).
  */
 function yalla_editor_clean_value( array $c, $v ) {
-	$html = current_user_can( 'unfiltered_html' );
+	// Any markup only for someone who may add it, and only in what they save now.
+	$html = ! yalla_editor_filtered() && current_user_can( 'unfiltered_html' );
 	switch ( $c['type'] ) {
 		case 'text':
-			return is_scalar( $v ) ? trim( wp_kses( (string) $v, yalla_editor_inline_tags() ) ) : '';
+			return is_scalar( $v ) ? trim( wp_kses( substr( (string) $v, 0, 5000 ), yalla_editor_inline_tags() ) ) : '';
 		case 'textarea':
-			return is_scalar( $v ) ? sanitize_textarea_field( (string) $v ) : '';
+			return is_scalar( $v ) ? sanitize_textarea_field( substr( (string) $v, 0, 20000 ) ) : '';
 		case 'editor':
-			if ( ! is_scalar( $v ) ) {
-				return '';
-			}
-			return $html ? (string) $v : wp_kses_post( (string) $v );
 		case 'code':
 			if ( ! is_scalar( $v ) ) {
 				return '';
 			}
-			return $html ? (string) $v : wp_kses_post( (string) $v );
+			$v = substr( (string) $v, 0, YALLA_EDITOR_MAX_TEXT );
+			return $html ? $v : wp_kses_post( $v );
 		case 'number':
 			if ( ! is_numeric( $v ) ) {
 				return '';
@@ -288,7 +300,9 @@ function yalla_editor_clean_value( array $c, $v ) {
 
 /**
  * A picture: its attachment id and address (from the media library when it
- * has an id).
+ * has an id). A library file is kept only when the person signed in may see
+ * it, or anyone may (its post is public): never the address of a file on
+ * someone else's private or draft post.
  *
  * @param mixed $v Value.
  * @return array
@@ -298,12 +312,9 @@ function yalla_editor_clean_media( $v ) {
 		return array();
 	}
 	$id  = isset( $v['id'] ) ? absint( $v['id'] ) : 0;
-	$url = '';
-	if ( $id && wp_attachment_is_image( $id ) ) {
-		$url = (string) wp_get_attachment_url( $id );
-	} elseif ( $id && 'attachment' === get_post_type( $id ) ) {
-		$url = (string) wp_get_attachment_url( $id );
-	} else {
+	$url = $id ? yalla_editor_media_url( $id ) : null;
+	if ( null === $url ) {
+		// Not in this site's library (an address, or a page from another site).
 		$id  = 0;
 		$url = isset( $v['url'] ) && is_string( $v['url'] ) ? esc_url_raw( $v['url'], array( 'http', 'https' ) ) : '';
 	}
@@ -318,6 +329,31 @@ function yalla_editor_clean_media( $v ) {
 		$out['alt'] = sanitize_text_field( $v['alt'] );
 	}
 	return $out;
+}
+
+/**
+ * A library file's address, when the person signed in may see it (or anyone
+ * may). Each file is looked up once a request, and only so many files in all.
+ *
+ * @param int $id Attachment.
+ * @return string|null Address; '' when it may not be used; null when it is
+ *                     not a file in the library.
+ */
+function yalla_editor_media_url( $id ) {
+	static $seen = array();
+	$key         = get_current_user_id() . ':' . (int) $id;
+	if ( array_key_exists( $key, $seen ) ) {
+		return $seen[ $key ];
+	}
+	if ( count( $seen ) >= YALLA_EDITOR_MAX_MEDIA ) {
+		return '';
+	}
+	$url = null;
+	if ( 'attachment' === get_post_type( $id ) ) {
+		$url = current_user_can( 'read_post', $id ) || is_post_status_viewable( get_post_status( $id ) ) ? (string) wp_get_attachment_url( $id ) : '';
+	}
+	$seen[ $key ] = $url;
+	return $url;
 }
 
 /**
@@ -811,6 +847,7 @@ function yalla_editor_css_text( array $rules ) {
 		}
 		$out .= $query ? $query . '{' . $body . '}' : $body;
 	}
-	// Nothing from a value can close the style element.
-	return str_ireplace( '</style', '', $out );
+	// Nothing from a value can close the style element or start a tag: "<"
+	// is written as its CSS escape.
+	return str_replace( '<', '\\3C ', $out );
 }

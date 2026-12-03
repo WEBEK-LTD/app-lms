@@ -2,14 +2,14 @@
 # This file is distributed under the Proprietary.
 msgid ""
 msgstr ""
-"Project-Id-Version: Yalla LMS 1.4.9\n"
+"Project-Id-Version: Yalla LMS 1.4.11\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yalla-lms\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T22:41:57+00:00\n"
+"POT-Creation-Date: 2026-12-03T23:07:47+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: yalla-lms\n"
@@ -7500,7 +7500,7 @@ msgid "Sign in to open this file."
 msgstr ""
 
 #: includes/protection/class-media-server.php:64
-#: includes/protection/class-protection.php:549
+#: includes/protection/class-protection.php:579
 msgid "You don’t have access to this file."
 msgstr ""
 
@@ -7558,7 +7558,7 @@ msgid "Zoom out"
 msgstr ""
 
 #: includes/protection/class-protection.php:205
-#: includes/protection/class-protection.php:409
+#: includes/protection/class-protection.php:435
 #: includes/settings/schema-strings.php:193
 #: templates/admin/assignments.php:58
 #: templates/admin/certificates.php:190
@@ -7617,11 +7617,11 @@ msgstr ""
 msgid "Sign in to view this content."
 msgstr ""
 
-#: includes/protection/class-protection.php:410
+#: includes/protection/class-protection.php:436
 msgid "View only"
 msgstr ""
 
-#: includes/protection/class-protection.php:534
+#: includes/protection/class-protection.php:564
 msgid "This video link is not valid. Reload the page."
 msgstr ""
 

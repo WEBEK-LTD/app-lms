@@ -3,7 +3,7 @@ Contributors: yallalms
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,12 @@ Fonts (Schibsted Grotesk, IBM Plex Sans Arabic and the other choices) are loaded
 screenshot.png shows the theme's own front page with placeholder content.
 
 == Changelog ==
+
+= 1.5.1 =
+* Security (Yalla Editor): a picture from the media library keeps its address only for someone who may see the file, so no one can collect the addresses of files on other people's private or draft posts.
+* Security (Yalla Editor): a page's layout is shown as saved only when Yalla Editor's own save wrote it (it is sealed with a key kept on the site). A layout written any other way (an import, a copy, a direct change) is cleaned again before it is shown, rich text and code to safe markup, and its styles are made again from the cleaned layout.
+* Yalla Editor has size limits: elements on a page, pictures and post lists in one request, the size of a request, of rich text and code, and of the saved versions together. A long page is drawn in the editor in parts.
+* Styles from a setting cannot close the page's style element. The map is loaded without sending the page address to the map service.
 
 = 1.5.0 =
 * Yalla Editor: the theme's own visual page builder, for building pages without another plugin or subscription. Open a page or post with "Edit with Yalla Editor" (in the page list, the block editor's sidebar or the admin bar) and build it on the live page: containers (flex or grid, boxed or full width) holding widgets, dragged from the panel or added with a click, moved, copied, pasted and duplicated, with undo and redo.

@@ -65,7 +65,7 @@ function yalla_editor_content_for( $post_id, $edit = false ) {
 		'edit' => $edit,
 		'post' => (int) $post_id,
 	);
-	$html = yalla_editor_render_page( yalla_editor_get( $post_id ), $ctx );
+	$html = yalla_editor_render_page( yalla_editor_output_data( $post_id ), $ctx );
 	--$depth;
 	return $html;
 }
@@ -102,9 +102,9 @@ function yalla_editor_front_assets() {
 	$uri = YALLA_THEME_URI . 'yalla-editor/assets/';
 	wp_enqueue_style( 'yalla-editor', $uri . 'front.css', array(), YALLA_THEME_VERSION );
 	$preview = yalla_editor_preview_id() === $id;
-	$css     = (string) get_post_meta( $id, YALLA_EDITOR_CSS, true );
-	wp_add_inline_style( 'yalla-editor', yalla_editor_kit_css() . $css );
-	if ( $preview || '1' === (string) get_post_meta( $id, YALLA_EDITOR_JS, true ) ) {
+	wp_add_inline_style( 'yalla-editor', yalla_editor_kit_css() . yalla_editor_output_css( $id ) );
+	$script = '' !== yalla_editor_trust( $id ) ? '1' === (string) get_post_meta( $id, YALLA_EDITOR_JS, true ) : yalla_editor_needs_script( yalla_editor_output_data( $id )['els'] );
+	if ( $preview || $script ) {
 		wp_enqueue_script( 'yalla-editor-front', $uri . 'front.js', array(), YALLA_THEME_VERSION, array( 'strategy' => 'defer' ) );
 	}
 	if ( $preview ) {

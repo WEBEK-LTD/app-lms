@@ -26,8 +26,12 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT = [os.path.join(ROOT, 'assets', 'js'), os.path.join(os.path.dirname(ROOT), 'yalla-theme', 'assets', 'js'),
-           os.path.join(os.path.dirname(ROOT), 'yalla-theme', 'yalla-editor', 'assets')]
+# The theme sits beside the plugin as yalla-theme/ in development and lms-theme/ in the app-lms repository.
+DEFAULT = [os.path.join(ROOT, 'assets', 'js')] + [
+    os.path.join(os.path.dirname(ROOT), theme, *part)
+    for theme in ('yalla-theme', 'lms-theme')
+    for part in (('assets', 'js'), ('yalla-editor', 'assets'))
+]
 
 SINK = re.compile(
     r"\.innerHTML\s*[+]?=|\.outerHTML\s*=|insertAdjacentHTML\s*\(|document\.write\s*\("

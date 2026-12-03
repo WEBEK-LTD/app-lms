@@ -277,7 +277,7 @@
     var mine = ++seq;
     return api('POST', 'render', { post: B.post.id, els: nodes, all: S.data.els }).then(function (r) {
       if (!S.doc) return;
-      setCss(r.css || '');
+      if (typeof r.css === 'string') setCss(r.css);
       nodes.forEach(function (n) {
         var html = r.html && r.html[n.id];
         var old = domOf(n.id);
@@ -288,13 +288,29 @@
       if (mine === seq) markSel();
     }).catch(function (e) { say((e && e.message) || __('The page could not be drawn. Check your connection.', 'yalla'), true); });
   }
+  // Elements in a node, itself included.
+  function sizeOf(n) { var k = 1; (n.c || []).forEach(function (c) { k += sizeOf(c); }); return k; }
+  // The whole page, drawn in parts the server accepts (the CSS comes with the first).
   function renderAll() {
     var root = rootEl();
     if (!root) return Promise.resolve();
-    return api('POST', 'render', { post: B.post.id, els: S.data.els, all: S.data.els }).then(function (r) {
-      setCss(r.css || '');
+    var max = B.drawMax || 300, parts = [], cur = [], size = 0;
+    S.data.els.forEach(function (n) {
+      var k = sizeOf(n);
+      if (cur.length && size + k > max) { parts.push(cur); cur = []; size = 0; }
+      cur.push(n); size += k;
+    });
+    if (cur.length || !parts.length) parts.push(cur);
+    return Promise.all(parts.map(function (p, i) {
+      var body = { post: B.post.id, els: p };
+      if (!i) body.all = S.data.els;
+      return api('POST', 'render', body);
+    })).then(function (rs) {
+      if (typeof rs[0].css === 'string') setCss(rs[0].css);
+      var html = {};
+      rs.forEach(function (r) { Object.keys(r.html || {}).forEach(function (k) { html[k] = r.html[k]; }); });
       root.textContent = '';
-      S.data.els.forEach(function (n) { var el = r.html && r.html[n.id] ? parse(r.html[n.id]) : null; if (el) root.appendChild(el); });
+      S.data.els.forEach(function (n) { var el = html[n.id] ? parse(html[n.id]) : null; if (el) root.appendChild(el); });
       afterDraw(root); markSel();
     }).catch(function (e) { say((e && e.message) || __('The page could not be drawn. Check your connection.', 'yalla'), true); });
   }
@@ -328,9 +344,9 @@
       });
       markSel();
     }
-    if (!missing.length) { place(); return api('POST', 'render', { post: B.post.id, els: [], all: S.data.els }).then(function (r) { setCss(r.css || ''); }); }
+    if (!missing.length) { place(); return api('POST', 'render', { post: B.post.id, els: [], all: S.data.els }).then(function (r) { if (typeof r.css === 'string') setCss(r.css); }); }
     return api('POST', 'render', { post: B.post.id, els: missing, all: S.data.els }).then(function (r) {
-      setCss(r.css || '');
+      if (typeof r.css === 'string') setCss(r.css);
       missing.forEach(function (n) {
         var el = r.html && r.html[n.id] ? parse(r.html[n.id]) : null;
         if (el) { host.appendChild(el); afterDraw(el); }

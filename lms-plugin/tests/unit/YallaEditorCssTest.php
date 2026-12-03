@@ -185,6 +185,12 @@ final class YallaEditorCssTest extends TestCase {
 		$rules = array(
 			'' => array( '.a' => 'content:"</STYLE><script>x</script>"' ),
 		);
-		$this->assertStringNotContainsStringIgnoringCase( '</style', yalla_editor_css_text( $rules ) );
+		$css   = yalla_editor_css_text( $rules );
+		$this->assertStringNotContainsString( '<', $css );
+		$this->assertSame( '.a{content:"\\3C /STYLE>\\3C script>x\\3C /script>"}', $css );
+		$joined = array(
+			'' => array( '.a' => 'content:"</</stylestyle></</</STYLEstylestyle>"' ),
+		);
+		$this->assertStringNotContainsStringIgnoringCase( '</style', yalla_editor_css_text( $joined ), 'Pieces cannot join into a closing tag.' );
 	}
 }
