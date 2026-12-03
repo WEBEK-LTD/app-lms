@@ -5,6 +5,8 @@
  * - POST render  {post, els, all}   the HTML of some elements (YALLA_EDITOR_DRAW_ELS
  *                                   at most) and, when all is sent, the page CSS;
  * - POST save    {post, data, status, title} saves the page;
+ * - POST clean   {post, html}      markup typed in a rich text box, made safe
+ *                                   to show in the editor's visual box;
  * - GET  history {post}             the saved versions; GET history/item {post, i};
  * - POST mode    {post, on}         shows the page's layout, or its content again;
  * - POST kit     {colors}           the site's global colours.
@@ -42,6 +44,16 @@ function yalla_editor_rest_routes() {
 		array(
 			'methods'             => 'POST',
 			'callback'            => 'yalla_editor_rest_save',
+			'permission_callback' => 'yalla_editor_rest_can',
+			'args'                => array( 'post' => $post ),
+		)
+	);
+	register_rest_route(
+		'yalla-editor/v1',
+		'/clean',
+		array(
+			'methods'             => 'POST',
+			'callback'            => 'yalla_editor_rest_clean',
 			'permission_callback' => 'yalla_editor_rest_can',
 			'args'                => array( 'post' => $post ),
 		)
@@ -216,4 +228,22 @@ function yalla_editor_rest_save( WP_REST_Request $r ) {
 			'history' => yalla_editor_history( $id ),
 		)
 	);
+}
+
+/**
+ * Markup typed in a rich text box's HTML view, made safe for its visual view
+ * (inside the editor's own screen, so always cleaned, whoever is signed in).
+ *
+ * @param WP_REST_Request $r Request.
+ * @return WP_REST_Response|WP_Error
+ */
+function yalla_editor_rest_clean( WP_REST_Request $r ) {
+	$big = yalla_editor_rest_too_big( $r );
+	if ( $big ) {
+		return $big;
+	}
+	$html = is_scalar( $r['html'] ) ? substr( (string) $r['html'], 0, YALLA_EDITOR_MAX_TEXT ) : '';
+	// Script and style blocks go whole, not only their tags.
+	$html = (string) preg_replace( '#<(script|style)\b[^>]*>.*?</\1\s*>#is', '', $html );
+	return rest_ensure_response( array( 'html' => wp_kses_post( $html ) ) );
 }

@@ -108,6 +108,11 @@ function yalla_editor_render_node( array $node, array &$ctx ) {
 		}
 		$html = '<div class="ye-empty">' . yalla_theme_icon( $def['icon'], 22 ) . '<span>' . esc_html( $def['title'] ) . '</span></div>';
 	}
+	// A classic section on the Yalla Academy look: its styles belong to the
+	// classic looks, so the editor says so above it.
+	if ( $edit && 0 === strpos( $node['w'], 'yalla-' ) && function_exists( 'yalla_ac_active' ) && yalla_ac_active() ) {
+		$html = '<div class="ye-look-note">' . yalla_theme_icon( 'info', 16 ) . '<span>' . esc_html__( 'This section is made for the classic looks. On Yalla Academy, use the Yalla Academy sections.', 'yalla' ) . '</span></div>' . $html;
+	}
 	return '<div class="' . esc_attr( implode( ' ', $classes ) ) . '"' . $attrs . '>' . $html . '</div>';
 }
 
@@ -122,13 +127,18 @@ function yalla_editor_lists_posts( $name ) {
 }
 
 /**
- * Counts one more list of posts on this request; false once there are too
+ * Counts one more list of posts on this page; false once there are too
  * many (YALLA_EDITOR_MAX_QUERIES).
  *
+ * @param bool $reset Start counting again (a new page is drawn).
  * @return bool
  */
-function yalla_editor_query_ok() {
+function yalla_editor_query_ok( $reset = false ) {
 	static $n = 0;
+	if ( $reset ) {
+		$n = 0;
+		return true;
+	}
 	++$n;
 	return $n <= YALLA_EDITOR_MAX_QUERIES;
 }

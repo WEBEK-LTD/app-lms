@@ -3,7 +3,7 @@ Contributors: yallalms
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,14 @@ Fonts (Schibsted Grotesk, IBM Plex Sans Arabic and the other choices) are loaded
 screenshot.png shows the theme's own front page with placeholder content.
 
 == Changelog ==
+
+= 1.5.2 =
+* Yalla Editor has a new look: a full-width top bar (page name and status, unsaved changes, device and width, undo and redo, tools, and a save button with more ways to save), a light and a dark look, the theme's own fonts, and icons for every widget.
+* A command search (Ctrl+K or Cmd+K) finds widgets and actions; a list of keyboard shortcuts opens with "?". Right-click an element, or use its "more" button, to duplicate, copy and paste it, copy and paste its style, reset its style, select its container or move it.
+* A path above the settings shows where the element sits, each step selectable. The panel can be hidden (Ctrl+\) or made wider by dragging its edge. The widgets added most recently are listed first. The name of the element under the pointer shows on the page. A deleted element can be brought back from the message that confirms it.
+* Fixed: on a page with a list of articles, each article card drew the whole page again for its excerpt, so list sections further down the page (Yalla Academy program, course slider, latest articles, course categories) showed empty.
+* A classic section on a page that uses the Yalla Academy look now says so in the editor, as its styles belong to the classic looks.
+* Security (Yalla Editor): markup typed in a rich text box's HTML view is cleaned by the site before the visual view shows it; the visual view keeps only a short list of attributes, and links and pictures only to web, mail, phone, same-page or same-site addresses (control characters are removed before that check).
 
 = 1.5.1 =
 * Security (Yalla Editor): a picture from the media library keeps its address only for someone who may see the file, so no one can collect the addresses of files on other people's private or draft posts.

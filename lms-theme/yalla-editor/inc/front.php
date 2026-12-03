@@ -56,18 +56,33 @@ function yalla_editor_shows( $post_id = null ) {
  * @return string
  */
 function yalla_editor_content_for( $post_id, $edit = false ) {
-	static $depth = 0;
-	if ( $depth > 2 ) {
+	if ( yalla_editor_depth() > 2 ) {
 		return '';
 	}
-	++$depth;
+	// Each page drawn on its own gets the full number of lists.
+	if ( 0 === yalla_editor_depth( 1 ) - 1 ) {
+		yalla_editor_query_ok( true );
+	}
 	$ctx  = array(
 		'edit' => $edit,
 		'post' => (int) $post_id,
 	);
 	$html = yalla_editor_render_page( yalla_editor_output_data( $post_id ), $ctx );
-	--$depth;
+	yalla_editor_depth( -1 );
 	return $html;
+}
+
+/**
+ * How many pages are being drawn inside each other right now.
+ *
+ * @param int $change 1 when one starts, -1 when it ends.
+ * @return int
+ */
+function yalla_editor_depth( $change = 0 ) {
+	static $depth = 0;
+
+	$depth += (int) $change;
+	return $depth;
 }
 
 /**
@@ -78,6 +93,11 @@ function yalla_editor_content_for( $post_id, $edit = false ) {
  */
 function yalla_editor_the_content( $content ) {
 	if ( ! in_the_loop() || ! is_main_query() || ! is_singular() ) {
+		return $content;
+	}
+	// Text filtered while the page is being drawn (an excerpt in a card of
+	// posts, say) belongs to something else: never the page drawn again.
+	if ( yalla_editor_depth() > 0 ) {
 		return $content;
 	}
 	$id = (int) get_the_ID();

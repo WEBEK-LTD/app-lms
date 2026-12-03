@@ -69,22 +69,37 @@
 
   /* Rich text from the page, kept to safe markup before it is shown in the panel. */
   var SAFE = { P: 1, BR: 1, B: 1, STRONG: 1, I: 1, EM: 1, U: 1, S: 1, A: 1, UL: 1, OL: 1, LI: 1, H2: 1, H3: 1, H4: 1, H5: 1, H6: 1, BLOCKQUOTE: 1, SPAN: 1, MARK: 1, SMALL: 1, SUB: 1, SUP: 1, CODE: 1, PRE: 1, DIV: 1, HR: 1, IMG: 1, FIGURE: 1, FIGCAPTION: 1, TABLE: 1, THEAD: 1, TBODY: 1, TR: 1, TD: 1, TH: 1 };
+  // The words of some markup, for a label (it goes into textContent).
+  function plainText(v) { return String(v).replace(/<[^>]*>?/g, ' ').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim(); }
+  // Attributes kept on rich text; links and pictures only to these places.
+  var KEEP_ATTR = { href: 1, src: 1, alt: 1, title: 1, 'class': 1, target: 1, rel: 1, colspan: 1, rowspan: 1 };
+  function safeLink(v) {
+    // Control characters and spaces are dropped before the check, as browsers do.
+    var bare = String(v).split('').filter(function (ch) { return ch.charCodeAt(0) > 32; }).join('');
+    return /^(https?:|mailto:|tel:|#|\/)/i.test(bare) ? bare : '';
+  }
   function cleanInto(target, html) {
-    var parsed = new DOMParser().parseFromString('<body>' + (html || '') + '</body>', 'text/html');
+    // Read in a separate, inert document: nothing in it loads or runs.
+    var doc = document.implementation.createHTMLDocument('');
+    doc.body.innerHTML = String(html || ''); // dom-sink-ok: an inert document; only the tags and attributes below are copied out.
     (function walk(node) {
       Array.prototype.slice.call(node.childNodes).forEach(function (n) {
         if (n.nodeType === 1) {
-          if (!SAFE[n.tagName]) { if (/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|TEMPLATE|SVG|MATH)$/.test(n.tagName)) { n.remove(); return; } walk(n); while (n.firstChild) n.parentNode.insertBefore(n.firstChild, n); n.remove(); return; }
+          if (!SAFE[n.tagName]) { if (/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|TEMPLATE|SVG|MATH|NOSCRIPT|TEXTAREA|SELECT|FORM|INPUT|BUTTON|LINK|META|BASE)$/.test(n.tagName.toUpperCase())) { n.remove(); return; } walk(n); while (n.firstChild) n.parentNode.insertBefore(n.firstChild, n); n.remove(); return; }
           Array.prototype.slice.call(n.attributes).forEach(function (a) {
-            var name = a.name.toLowerCase(), v = a.value.replace(/\s+/g, '').toLowerCase();
-            if (name.indexOf('on') === 0 || name === 'style' || name === 'srcdoc' || ((name === 'href' || name === 'src') && /^(javascript|data|vbscript):/.test(v))) n.removeAttribute(a.name);
+            var name = a.name.toLowerCase();
+            if (!KEEP_ATTR[name]) { n.removeAttribute(a.name); return; }
+            if (name === 'href' || name === 'src') {
+              var ok = safeLink(a.value);
+              if (ok) n.setAttribute(name, ok); else n.removeAttribute(a.name);
+            }
           });
           walk(n);
         } else if (n.nodeType !== 3) n.remove();
       });
-    })(parsed.body);
+    })(doc.body);
     target.textContent = '';
-    Array.prototype.slice.call(parsed.body.childNodes).forEach(function (n) { target.appendChild(document.importNode(n, true)); });
+    Array.prototype.slice.call(doc.body.childNodes).forEach(function (n) { target.appendChild(document.importNode(n, true)); });
   }
 
   /* ------------------------------------------------------------ the tree */
@@ -108,7 +123,17 @@
     return node.c.some(function (k) { return k.id === id || contains(k, id); });
   }
   function reid(node) { node.id = uid(); (node.c || []).forEach(reid); (node.s && node.s.items && Array.isArray(node.s.items) ? node.s.items : []).forEach(function (r) { if (r && typeof r === 'object') r._id = uid().slice(0, 7); }); return node; }
+  // The widgets added most recently (shown first in the panel).
+  function recent(name) {
+    var list = [];
+    try { list = JSON.parse(storeGet('yalla-editor-recent') || '[]'); } catch (e) { list = []; }
+    if (!Array.isArray(list)) list = [];
+    list = list.filter(function (n) { return typeof n === 'string' && DEFS[n] && !DEFS[n].hidden && n !== name; });
+    if (name) { list.unshift(name); storeSet('yalla-editor-recent', JSON.stringify(list.slice(0, 6))); }
+    return list.slice(0, 6);
+  }
   function newWidget(name) {
+    recent(name);
     var node = { id: uid(), t: 'w', w: name, s: {} };
     (DEFS[name].controls || []).forEach(function (c) { if (c.type === 'repeater' && Array.isArray(c.default)) node.s[c.id] = clone(c.default); });
     return node;
@@ -148,27 +173,69 @@
   function dirty(on) {
     S.dirty = on;
     saveBtn.classList.toggle('is-dirty', on);
+    unsaved.hidden = !on;
     undoBtn.disabled = !S.undo.length; redoBtn.disabled = !S.redo.length;
   }
 
   /* ------------------------------------------------------------ layout */
+  // Light or dark, as chosen here (else as the computer is set).
+  var themeKey = 'yalla-editor-look';
+  function look(v) {
+    var dark = v === 'dark' || (!v && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-ye-look', dark ? 'dark' : 'light');
+    if (lookBtn) { lookBtn.textContent = ''; lookBtn.appendChild(ui(dark ? 'light' : 'dark')); lookBtn.title = dark ? __('Light look', 'yalla') : __('Dark look', 'yalla'); lookBtn.setAttribute('aria-label', lookBtn.title); }
+  }
+  var lookBtn = null;
   app.textContent = '';
   app.removeAttribute('aria-busy');
+  var bar = h('header', { cls: 'ye-bar', role: 'toolbar', 'aria-label': __('Editor tools', 'yalla') });
+  var body = h('div', { cls: 'ye-body' });
   var side = h('aside', { cls: 'ye-side', 'aria-label': __('Yalla Editor panel', 'yalla') });
   var sideHead = h('div', { cls: 'ye-side-h' });
   var sideBody = h('div', { cls: 'ye-side-b' });
   side.appendChild(sideHead); side.appendChild(sideBody);
   var main = h('main', { cls: 'ye-main' });
-  var bar = h('div', { cls: 'ye-bar', role: 'toolbar', 'aria-label': __('Editor tools', 'yalla') });
   var stage = h('div', { cls: 'ye-stage' });
   var frameBox = h('div', { cls: 'ye-frame-box' });
-  var status = h('span', { cls: 'ye-status', role: 'status', 'aria-live': 'polite' });
-  stage.appendChild(frameBox); main.appendChild(bar); main.appendChild(stage);
-  app.appendChild(side); app.appendChild(main);
+  var status = h('div', { cls: 'ye-toast', role: 'status', 'aria-live': 'polite', hidden: true });
+  stage.appendChild(frameBox); main.appendChild(stage);
+  var grip = h('div', { cls: 'ye-grip', role: 'separator', 'aria-orientation': 'vertical', 'aria-label': __('Panel width', 'yalla'), tabindex: '0' });
+  body.appendChild(side); body.appendChild(grip); body.appendChild(main);
+  // The panel's width: dragged or set with the arrow keys, kept for next time.
+  function sideWidth(w) {
+    w = Math.max(260, Math.min(480, Math.round(w)));
+    app.style.setProperty('--ye-side', w + 'px');
+    grip.setAttribute('aria-valuenow', String(w));
+    return w;
+  }
+  (function () {
+    var saved = parseInt(storeGet('yalla-editor-side') || '', 10);
+    if (saved) sideWidth(saved);
+    var rtlUi = document.documentElement.dir === 'rtl';
+    grip.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      grip.setPointerCapture(e.pointerId);
+      app.classList.add('is-resizing');
+      var start = e.clientX, from = side.getBoundingClientRect().width, w = from;
+      function move(ev) { w = sideWidth(from + (rtlUi ? start - ev.clientX : ev.clientX - start)); }
+      function up() { grip.removeEventListener('pointermove', move); grip.removeEventListener('pointerup', up); app.classList.remove('is-resizing'); storeSet('yalla-editor-side', String(w)); placeTools(); measure(); }
+      grip.addEventListener('pointermove', move);
+      grip.addEventListener('pointerup', up);
+    });
+    grip.addEventListener('keydown', function (e) {
+      var step = (e.key === 'ArrowRight') !== rtlUi ? 20 : -20;
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      storeSet('yalla-editor-side', String(sideWidth(side.getBoundingClientRect().width + step)));
+      measure();
+    });
+    grip.addEventListener('dblclick', function () { app.style.removeProperty('--ye-side'); storeSet('yalla-editor-side', ''); setTimeout(function () { placeTools(); measure(); }, 50); });
+  })();
+  app.appendChild(bar); app.appendChild(body); app.appendChild(status);
   var navBox = h('div', { cls: 'ye-nav', hidden: true, role: 'dialog', 'aria-label': __('Navigator', 'yalla') });
   stage.appendChild(navBox);
 
-  // Top bar: devices, undo, redo, navigator, history, page, colours, preview, save.
+  // Top bar: the editor and the page, devices, then the tools and saving.
   var devBtns = {};
   var devGroup = h('div', { cls: 'ye-seg', role: 'group', 'aria-label': __('Preview on', 'yalla') });
   [['d', 'desktop', __('Desktop', 'yalla')], ['t', 'tablet', __('Tablet', 'yalla')], ['m', 'mobile', __('Mobile', 'yalla')]].forEach(function (d) {
@@ -176,23 +243,70 @@
     devBtns[d[0]].setAttribute('aria-pressed', d[0] === 'd' ? 'true' : 'false');
     devGroup.appendChild(devBtns[d[0]]);
   });
-  var undoBtn = btn('undo', __('Undo', 'yalla'), undo), redoBtn = btn('redo', __('Redo', 'yalla'), redo);
+  var widthOut = h('span', { cls: 'ye-width', 'aria-live': 'polite' });
+  var undoBtn = btn('undo', __('Undo', 'yalla') + ' (Ctrl+Z)', undo), redoBtn = btn('redo', __('Redo', 'yalla') + ' (Ctrl+Shift+Z)', redo);
   var navBtn = btn('layers', __('Navigator', 'yalla'), function () { S.nav = !S.nav; navigator(); });
+  var panelBtn = btn('panel', __('Hide the panel', 'yalla'), function () { togglePanel(); }, 'ye-flip');
+  lookBtn = btn('dark', '', function () { var dark = document.documentElement.getAttribute('data-ye-look') === 'dark'; storeSet(themeKey, dark ? 'light' : 'dark'); look(dark ? 'light' : 'dark'); });
   var saveBtn = h('button', { type: 'button', cls: 'ye-save', onclick: function () { save(S.status === 'publish' ? '' : 'publish'); } });
-  var draftBtn = h('button', { type: 'button', cls: 'ye-btn ye-draft', text: __('Save draft', 'yalla'), onclick: function () { save('draft'); } });
-  bar.appendChild(h('div', { cls: 'ye-bar-s' }, [devGroup, undoBtn, redoBtn, navBtn]));
+  var saveMore = h('button', { type: 'button', cls: 'ye-save-more', 'aria-haspopup': 'menu', 'aria-label': __('More ways to save', 'yalla'), title: __('More ways to save', 'yalla') }, [ui('caret', 18)]);
+  saveMore.addEventListener('click', function () {
+    menu(saveMore, [
+      S.status !== 'publish' ? { icon: 'page', label: __('Save draft', 'yalla'), fn: function () { save('draft'); } } : null,
+      { icon: 'publish', label: S.status === 'publish' ? __('Update', 'yalla') : (B.post.canPublish ? __('Publish', 'yalla') : __('Submit for review', 'yalla')), key: 'Ctrl+S', fn: function () { save(S.status === 'publish' ? '' : 'publish'); } },
+      '-',
+      { icon: 'external', label: __('View the page', 'yalla'), fn: function () { window.open(B.post.link, '_blank', 'noopener'); } },
+      { icon: 'open', label: __('Open in the WordPress editor', 'yalla'), fn: function () { leave(B.post.edit); } }
+    ]);
+  });
+  var draftBtn = { disabled: false };
+  var pageName = h('button', { type: 'button', cls: 'ye-page-name', title: __('Page settings', 'yalla'), onclick: function () { show('page'); } });
+  var pageState = h('span', { cls: 'ye-state' });
+  var unsaved = h('span', { cls: 'ye-unsaved', text: __('Unsaved changes', 'yalla'), hidden: true });
+  bar.appendChild(h('div', { cls: 'ye-bar-brand' }, [
+    h('a', { cls: 'ye-mark', href: B.post.edit || B.post.list, title: __('Exit Yalla Editor', 'yalla'), 'aria-label': __('Exit Yalla Editor', 'yalla'), onclick: function (e) { e.preventDefault(); leave(B.post.edit || B.post.list); } }, [h('span', { text: 'Y' })]),
+    h('span', { cls: 'ye-brand-t' }, [h('strong', { text: __('Yalla Editor', 'yalla') }), h('small', { text: B.post.type })]),
+    panelBtn
+  ]));
+  bar.appendChild(h('div', { cls: 'ye-bar-page' }, [pageName, pageState, unsaved]));
+  bar.appendChild(h('div', { cls: 'ye-bar-mid' }, [devGroup, widthOut]));
   bar.appendChild(h('div', { cls: 'ye-bar-e' }, [
-    status,
-    btn('history', __('Saved versions', 'yalla'), function () { show('history'); }),
-    btn('settings', __('Page settings', 'yalla'), function () { show('page'); }),
-    btn('palette', __('Site colours', 'yalla'), function () { show('kit'); }),
-    h('a', { cls: 'ye-ib', href: B.post.link, target: '_blank', rel: 'noopener', 'aria-label': __('View the page', 'yalla'), title: __('View the page', 'yalla') }, [ui('eye')]),
-    draftBtn, saveBtn
+    h('div', { cls: 'ye-bar-g' }, [undoBtn, redoBtn]),
+    h('div', { cls: 'ye-bar-g' }, [
+      navBtn,
+      btn('history', __('Saved versions', 'yalla'), function () { show('history'); }),
+      btn('palette', __('Site colours', 'yalla'), function () { show('kit'); }),
+      btn('settings', __('Page settings', 'yalla'), function () { show('page'); })
+    ]),
+    h('div', { cls: 'ye-bar-g' }, [
+      btn('command', __('Search commands', 'yalla') + ' (Ctrl+K)', function () { palette(); }),
+      btn('keyboard', __('Keyboard shortcuts', 'yalla') + ' (?)', function () { shortcuts(); }),
+      lookBtn,
+      h('a', { cls: 'ye-ib', href: B.post.link, target: '_blank', rel: 'noopener', 'aria-label': __('View the page', 'yalla'), title: __('View the page', 'yalla') }, [ui('eye')])
+    ]),
+    h('div', { cls: 'ye-split' }, [saveBtn, saveMore])
   ]));
   function saveLabel() {
     saveBtn.textContent = S.status === 'publish' ? __('Update', 'yalla') : (B.post.canPublish ? __('Publish', 'yalla') : __('Submit for review', 'yalla'));
-    draftBtn.hidden = S.status === 'publish';
+    pageName.textContent = S.title || __('(no title)', 'yalla');
+    var st = { publish: __('Published', 'yalla'), draft: __('Draft', 'yalla'), pending: __('Pending review', 'yalla'), future: __('Scheduled', 'yalla'), 'private': __('Private', 'yalla'), 'auto-draft': __('Draft', 'yalla') }[S.status] || S.status;
+    pageState.textContent = st;
+    pageState.className = 'ye-state is-' + (S.status === 'publish' ? 'live' : 'draft');
   }
+  function leave(url) {
+    if (S.dirty && !window.confirm(__('Leave without saving your changes?', 'yalla'))) return;
+    S.dirty = false;
+    window.location.href = url; // dom-sink-ok: only the editor's own links from the boot data (B.post) reach here.
+  }
+  function togglePanel(force) {
+    var hide = force === undefined ? !app.classList.contains('is-full') : force;
+    app.classList.toggle('is-full', hide);
+    panelBtn.textContent = ''; panelBtn.appendChild(ui(hide ? 'panel-open' : 'panel'));
+    panelBtn.title = hide ? __('Show the panel', 'yalla') : __('Hide the panel', 'yalla');
+    panelBtn.setAttribute('aria-label', panelBtn.title);
+    setTimeout(function () { placeTools(); measure(); }, 260);
+  }
+  look(storeGet(themeKey) || '');
   saveLabel(); dirty(false);
 
   /* ------------------------------------------------------------ the frame */
@@ -225,12 +339,15 @@
     dropLine = doc.createElement('div'); dropLine.className = 'ye-drop-line'; dropLine.hidden = true;
     doc.body.appendChild(tools); doc.body.appendChild(dropLine);
     buildAddbar(doc);
+    hoverTag = doc.createElement('div'); hoverTag.className = 'ye-hover-tag'; hoverTag.hidden = true; hoverTag.setAttribute('aria-hidden', 'true');
+    doc.body.appendChild(hoverTag);
     doc.addEventListener('mouseover', function (e) {
       var el = e.target.closest && e.target.closest('[data-ye-id]');
       Array.prototype.forEach.call(doc.querySelectorAll('.ye-hover'), function (x) { if (x !== el) x.classList.remove('ye-hover'); });
       if (el) el.classList.add('ye-hover');
+      tagFor(el);
     });
-    doc.addEventListener('mouseleave', function () { Array.prototype.forEach.call(doc.querySelectorAll('.ye-hover'), function (x) { x.classList.remove('ye-hover'); }); });
+    doc.addEventListener('mouseleave', function () { Array.prototype.forEach.call(doc.querySelectorAll('.ye-hover'), function (x) { x.classList.remove('ye-hover'); }); tagFor(null); });
     doc.addEventListener('click', function (e) {
       if (e.target.closest('.ye-tools,.ye-addbar')) return;
       var tab = e.target.closest('[role="tab"],summary,[data-ye-dismiss]');
@@ -239,12 +356,40 @@
       if (el) select(el.getAttribute('data-ye-id'));
     }, true);
     doc.addEventListener('submit', function (e) { e.preventDefault(); }, true);
+    doc.addEventListener('contextmenu', function (e) {
+      var el = e.target.closest && e.target.closest('[data-ye-id]');
+      if (!el) return;
+      e.preventDefault();
+      select(el.getAttribute('data-ye-id'));
+      var f = find(S.sel), fr = frame.getBoundingClientRect();
+      if (f) menuAt(fr.left + e.clientX, fr.top + e.clientY, elementMenu(f.node));
+    });
+    doc.addEventListener('mousedown', function () { closePop(); });
     doc.addEventListener('keydown', keys);
     doc.addEventListener('dragover', dragOver);
     doc.addEventListener('drop', drop);
     doc.addEventListener('dragleave', function (e) { if (!e.relatedTarget) hideDrop(); });
     S.win.addEventListener('scroll', placeTools, { passive: true });
     S.win.addEventListener('resize', placeTools);
+  }
+
+  // The name of the element under the pointer, at its top corner.
+  var hoverTag = null;
+  function tagFor(el) {
+    if (!hoverTag) return;
+    var id = el && el.getAttribute('data-ye-id'), f = id && id !== S.sel ? find(id) : null;
+    if (!f || S.drag) { hoverTag.hidden = true; return; }
+    hoverTag.textContent = '';
+    hoverTag.appendChild(nodeIcon(f.node, 12, S.doc));
+    hoverTag.appendChild(S.doc.createTextNode(titleOf(f.node)));
+    hoverTag.classList.toggle('is-con', f.node.t === 'c');
+    hoverTag.hidden = false;
+    var r = el.getBoundingClientRect(), sx = S.win.scrollX, sy = S.win.scrollY;
+    var rtl = S.doc.documentElement.dir === 'rtl', tw = hoverTag.offsetWidth;
+    var top = r.top < 22 ? r.top + sy + 2 : r.top + sy - 20;
+    var left = rtl ? r.right + sx - tw : r.left + sx;
+    hoverTag.style.top = top + 'px';
+    hoverTag.style.left = Math.max(sx, left) + 'px';
   }
 
   function buildAddbar(doc) {
@@ -375,10 +520,13 @@
   }
   function placeTools() {
     if (!tools || !S.doc) return;
+    if (hoverTag) hoverTag.hidden = true;
     var el = S.sel ? domOf(S.sel) : null, f = S.sel ? find(S.sel) : null;
     if (!el || !f) { tools.hidden = true; return; }
     tools.textContent = '';
-    var label = S.doc.createElement('span'); label.textContent = titleOf(f.node);
+    var label = S.doc.createElement('span'); label.className = 'ye-tools-t';
+    label.appendChild(nodeIcon(f.node, 14, S.doc)); label.appendChild(S.doc.createTextNode(titleOf(f.node)));
+    tools.classList.toggle('is-con', f.node.t === 'c');
     var drag = toolBtn('drag', __('Drag to move', 'yalla')); drag.setAttribute('draggable', 'true');
     drag.addEventListener('dragstart', function (e) { S.drag = { move: f.node.id }; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'ye'); });
     drag.addEventListener('dragend', endDrag);
@@ -388,11 +536,14 @@
     tools.appendChild(toolBtn('down', __('Move down', 'yalla'), function () { nudge(1); }));
     tools.appendChild(toolBtn('duplicate', __('Duplicate', 'yalla'), duplicate));
     tools.appendChild(toolBtn('delete', __('Delete', 'yalla'), remove));
+    var mb = toolBtn('dots', __('More', 'yalla'));
+    mb.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); var r2 = mb.getBoundingClientRect(), fr = frame.getBoundingClientRect(); menuAt(fr.left + r2.left, fr.top + r2.bottom + 4, elementMenu(f.node)); });
+    tools.appendChild(mb);
     tools.hidden = false;
     var r = el.getBoundingClientRect(), sx = S.win.scrollX, sy = S.win.scrollY, tw = tools.offsetWidth;
-    var top = r.top + sy - 26; if (r.top < 28) top = r.top + sy + 2;
+    var top = r.top + sy - 32; if (r.top < 34) top = r.top + sy + 4;
     var rtl = S.doc.documentElement.dir === 'rtl';
-    var left = rtl ? r.left + sx + 2 : r.right + sx - tw - 2;
+    var left = rtl ? r.left + sx + 4 : r.right + sx - tw - 4;
     left = Math.max(sx + 2, Math.min(left, sx + S.doc.documentElement.clientWidth - tw - 2));
     tools.style.top = top + 'px'; tools.style.left = left + 'px';
   }
@@ -466,6 +617,7 @@
     reconcile(f.parent);
     show('widgets');
     if (S.nav) navigator();
+    say(sprintf(__('%s deleted.', 'yalla'), titleOf(f.node)), false, false, { label: __('Undo', 'yalla'), fn: undo });
   }
   function copy() {
     var f = S.sel && find(S.sel);
@@ -484,7 +636,7 @@
 
   /* ------------------------------------------------------------ drag and drop */
   var target = null;
-  function endDrag() { S.drag = null; hideDrop(); }
+  function endDrag() { S.drag = null; hideDrop(); document.body.classList.remove('ye-dragging'); }
   function hideDrop() {
     if (dropLine) dropLine.hidden = true;
     if (S.doc) Array.prototype.forEach.call(S.doc.querySelectorAll('.ye-dropin'), function (x) { x.classList.remove('ye-dropin'); });
@@ -529,9 +681,11 @@
     dropLine.hidden = false;
     if (across) {
       var x = (after !== rtl ? r.right : r.left);
+      dropLine.classList.add('is-v');
       dropLine.style.cssText = 'left:' + (x + sx - 2) + 'px;top:' + (r.top + sy) + 'px;width:4px;height:' + r.height + 'px';
     } else {
       var y = after ? r.bottom : r.top;
+      dropLine.classList.remove('is-v');
       dropLine.style.cssText = 'left:' + (r.left + sx) + 'px;top:' + (y + sy - 2) + 'px;width:' + r.width + 'px;height:4px';
     }
   }
@@ -560,9 +714,12 @@
     S.device = d;
     Object.keys(devBtns).forEach(function (k) { devBtns[k].setAttribute('aria-pressed', k === d ? 'true' : 'false'); });
     frameBox.setAttribute('data-device', d);
-    setTimeout(placeTools, 260);
+    setTimeout(function () { placeTools(); measure(); }, 300);
     if (S.view === 'element') panel();
   }
+
+  function measure() { widthOut.textContent = frame.clientWidth ? Math.round(frame.clientWidth) + ' px' : ''; }
+  window.addEventListener('resize', debounce(measure, 120));
 
   /* ------------------------------------------------------------ panel */
   function show(view) { S.view = view; panel(); }
@@ -571,49 +728,63 @@
     var views = { widgets: widgetsView, element: elementView, page: pageView, kit: kitView, history: historyView };
     (views[S.view] || widgetsView)();
   }
-  function head(title, back) {
+  function head(title, back, icon, extra) {
     sideHead.appendChild(h('div', { cls: 'ye-side-top' }, [
-      back ? btn('back', __('Back to the widgets', 'yalla'), function () { show('widgets'); }, 'ye-flip') : h('span', { cls: 'ye-logo', text: __('Yalla Editor', 'yalla') }),
+      back ? btn('back', __('Back to the widgets', 'yalla'), function () { show('widgets'); }, 'ye-flip ye-back') : null,
+      icon ? h('span', { cls: 'ye-side-ic' }, [icon]) : null,
       h('strong', { cls: 'ye-side-title', text: title }),
-      h('a', { cls: 'ye-ib', href: B.post.edit || B.post.list, 'aria-label': __('Exit Yalla Editor', 'yalla'), title: __('Exit Yalla Editor', 'yalla'), onclick: function (e) { if (S.dirty && !window.confirm(__('Leave without saving your changes?', 'yalla'))) e.preventDefault(); else S.dirty = false; } }, [ui('close')])
+      extra || null
     ]));
   }
+  // The widget's own editor icon, else its theme icon.
+  function wicon(name, size, doc) {
+    var d = name === '__container' ? CON : DEFS[name];
+    var key = 'w-' + (name === '__container' ? 'container' : name);
+    return B.ui[key] ? ui(key, size, doc) : ti(d ? d.icon : 'grid', size, doc);
+  }
+  function nodeIcon(node, size, doc) { return wicon(node.t === 'c' ? '__container' : node.w, size, doc); }
 
   function widgetsView() {
-    head(__('Widgets', 'yalla'), false);
-    var q = h('input', { type: 'search', cls: 'ye-input ye-search', placeholder: __('Search widgets…', 'yalla'), 'aria-label': __('Search widgets', 'yalla') });
-    sideHead.appendChild(q);
+    head(__('Elements', 'yalla'), false, null, h('span', { cls: 'ye-count', text: String(Object.keys(DEFS).filter(function (n) { return !DEFS[n].hidden; }).length) }));
+    var q = h('input', { type: 'search', cls: 'ye-input', placeholder: __('Search widgets…', 'yalla'), 'aria-label': __('Search widgets', 'yalla') });
+    sideHead.appendChild(h('label', { cls: 'ye-search' }, [ui('search', 18), q, h('kbd', { text: '/' })]));
     var list = h('div', { cls: 'ye-wlist' });
     sideBody.appendChild(list);
     function draw() {
       list.textContent = '';
       var term = q.value.trim().toLowerCase();
-      Object.keys(B.groups).forEach(function (g) {
+      var groups = Object.keys(B.groups);
+      var used = term ? [] : recent();
+      if (used.length) groups.unshift('__recent');
+      groups.forEach(function (g) {
         var tiles = [];
-        var names = g === 'layout' ? ['__container'] : Object.keys(DEFS).filter(function (n) { return n !== '__container' && DEFS[n].group === g && !DEFS[n].hidden; });
+        var names = g === '__recent' ? used : g === 'layout' ? ['__container'] : Object.keys(DEFS).filter(function (n) { return n !== '__container' && DEFS[n].group === g && !DEFS[n].hidden; });
         names.forEach(function (n) {
           var d = DEFS[n];
           if (term && (d.title + ' ' + (d.keywords || []).join(' ')).toLowerCase().indexOf(term) < 0) return;
-          var tile = h('button', { type: 'button', cls: 'ye-tile', draggable: 'true', title: d.title }, [ti(d.icon, 22), h('span', { text: d.title })]);
-          tile.addEventListener('dragstart', function (e) { S.drag = { w: n }; e.dataTransfer.effectAllowed = 'copy'; e.dataTransfer.setData('text/plain', 'ye'); });
+          var tile = h('button', { type: 'button', cls: 'ye-tile', draggable: 'true', title: d.title }, [h('span', { cls: 'ye-tile-ic' }, [wicon(n, 22)]), h('span', { cls: 'ye-tile-t', text: d.title })]);
+          tile.addEventListener('dragstart', function (e) { S.drag = { w: n }; e.dataTransfer.effectAllowed = 'copy'; e.dataTransfer.setData('text/plain', 'ye'); document.body.classList.add('ye-dragging'); });
           tile.addEventListener('dragend', endDrag);
           tile.addEventListener('click', function () { addFromPanel(n); });
           tiles.push(tile);
         });
         if (!tiles.length) return;
         var open = S.open['g:' + g] !== false;
-        var sec = h('section', { cls: 'ye-wgroup' });
-        var hd = h('button', { type: 'button', cls: 'ye-sec-h', 'aria-expanded': open ? 'true' : 'false', onclick: function () { S.open['g:' + g] = !open; draw(); } }, [h('span', { text: B.groups[g] }), ui(open ? 'collapse' : 'expand', 16)]);
+        var sec = h('section', { cls: 'ye-wgroup' + (open || term ? ' is-open' : '') + (g === '__recent' ? ' is-recent' : '') });
+        var hd = h('button', { type: 'button', cls: 'ye-sec-h', 'aria-expanded': open || term ? 'true' : 'false', onclick: function () { S.open['g:' + g] = !open; draw(); } }, [h('span', { text: g === '__recent' ? __('Recently used', 'yalla') : B.groups[g] }), h('span', { cls: 'ye-sec-n', text: String(tiles.length) }), ui('expand', 18)]);
         sec.appendChild(hd);
         if (open || term) sec.appendChild(h('div', { cls: 'ye-tiles' }, tiles));
         list.appendChild(sec);
       });
-      if (!list.childNodes.length) list.appendChild(h('p', { cls: 'ye-mut', text: __('No widget matches that search.', 'yalla') }));
+      if (!list.childNodes.length) list.appendChild(h('div', { cls: 'ye-none' }, [ui('search', 28), h('p', { text: __('No widget matches that search.', 'yalla') })]));
     }
     q.addEventListener('input', draw);
+    q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var first = list.querySelector('.ye-tile'); if (first) first.click(); } });
     draw();
-    sideBody.appendChild(h('p', { cls: 'ye-mut ye-hint', text: __('Drag a widget onto the page, or click it to add it after the selected element.', 'yalla') }));
+    sideBody.appendChild(h('p', { cls: 'ye-hint' }, [ui('help', 16), h('span', { text: __('Drag a widget onto the page, or click it to add it after the selected element.', 'yalla') })]));
+    searchBox = q;
   }
+  var searchBox = null;
   function addFromPanel(name) {
     var node = name === '__container' ? newContainer({}) : newWidget(name);
     var f = S.sel && find(S.sel);
@@ -627,14 +798,17 @@
     var f = S.sel && find(S.sel);
     if (!f) return show('widgets');
     var node = f.node, def = defOf(node);
-    head(sprintf(__('Edit %s', 'yalla'), def.title), true);
+    var more = btn('dots', __('More', 'yalla'), function () { menu(more, elementMenu(node)); });
+    head(titleOf(node), true, nodeIcon(node, 18), more);
+    sideHead.appendChild(crumbs(node));
     var tabs = h('div', { cls: 'ye-tabs', role: 'tablist' });
     var names = { content: __('Content', 'yalla'), style: __('Style', 'yalla'), advanced: __('Advanced', 'yalla') };
+    var ticons = { content: 'edit', style: 'paint', advanced: 'tune' };
     var have = {};
     def.controls.forEach(function (c) { have[c.tab] = true; });
     Object.keys(names).forEach(function (t) {
       if (!have[t]) return;
-      tabs.appendChild(h('button', { type: 'button', role: 'tab', cls: 'ye-tab' + (S.tab === t ? ' is-on' : ''), 'aria-selected': S.tab === t ? 'true' : 'false', text: names[t], onclick: function () { S.tab = t; panel(); } }));
+      tabs.appendChild(h('button', { type: 'button', role: 'tab', cls: 'ye-tab' + (S.tab === t ? ' is-on' : ''), 'aria-selected': S.tab === t ? 'true' : 'false', onclick: function () { S.tab = t; panel(); } }, [ui(ticons[t], 16), h('span', { text: names[t] })]));
     });
     if (!have[S.tab]) S.tab = Object.keys(names).filter(function (t) { return have[t]; })[0];
     sideHead.appendChild(tabs);
@@ -649,7 +823,8 @@
       var key = (node.t === 'c' ? 'c' : node.w) + ':' + S.tab + ':' + name;
       var open = S.open[key] === undefined ? i === 0 : S.open[key];
       var sec = h('section', { cls: 'ye-sec' });
-      sec.appendChild(h('button', { type: 'button', cls: 'ye-sec-h', 'aria-expanded': open ? 'true' : 'false', onclick: function () { S.open[key] = !open; panel(); } }, [h('span', { text: name }), ui(open ? 'collapse' : 'expand', 16)]));
+      sec.className = 'ye-sec' + (open ? ' is-open' : '');
+      sec.appendChild(h('button', { type: 'button', cls: 'ye-sec-h', 'aria-expanded': open ? 'true' : 'false', onclick: function () { S.open[key] = !open; panel(); } }, [h('span', { text: name }), ui('expand', 18)]));
       if (open) {
         var body = h('div', { cls: 'ye-sec-b' }), groups = {};
         bySec[name].forEach(function (c) {
@@ -673,6 +848,80 @@
       }
       sideBody.appendChild(sec);
     });
+  }
+  // Where the element sits: the page, its containers, itself (each selectable).
+  function crumbs(node) {
+    var path = [], f = find(node.id);
+    while (f) { path.unshift(f.node); f = f.parent ? find(f.parent.id) : null; }
+    var nav = h('nav', { cls: 'ye-crumbs', 'aria-label': __('Where this element is', 'yalla') });
+    nav.appendChild(h('button', { type: 'button', text: __('Page', 'yalla'), onclick: function () { S.sel = null; markSel(); show('widgets'); } }));
+    path.forEach(function (n, i) {
+      nav.appendChild(ui('chev', 14));
+      var last = i === path.length - 1;
+      nav.appendChild(h('button', { type: 'button', cls: last ? 'is-on' : '', 'aria-current': last ? 'true' : null, text: titleOf(n), onclick: last ? null : function () { select(n.id); } }));
+    });
+    // A long path shows its end: the element itself.
+    window.requestAnimationFrame(function () { nav.scrollLeft = document.documentElement.dir === 'rtl' ? -nav.scrollWidth : nav.scrollWidth; });
+    return nav;
+  }
+  function elementMenu(node) {
+    var f = find(node.id);
+    return [
+      { icon: 'duplicate', label: __('Duplicate', 'yalla'), key: 'Ctrl+D', fn: duplicate },
+      { icon: 'copy', label: __('Copy', 'yalla'), key: 'Ctrl+C', fn: copy },
+      { icon: 'paste', label: __('Paste', 'yalla'), key: 'Ctrl+V', fn: paste, off: !storeGet('yalla-editor-clip') },
+      '-',
+      { icon: 'paint', label: __('Copy style', 'yalla'), key: 'Ctrl+Alt+C', fn: copyStyle },
+      { icon: 'paint', label: __('Paste style', 'yalla'), key: 'Ctrl+Alt+V', fn: pasteStyle, off: !styleFits(node) },
+      { icon: 'reset', label: __('Reset style', 'yalla'), fn: resetStyle },
+      '-',
+      { icon: 'select-parent', label: __('Select the container', 'yalla'), fn: function () { if (f && f.parent) select(f.parent.id); }, off: !f || !f.parent },
+      { icon: 'up', label: __('Move up', 'yalla'), fn: function () { nudge(-1); }, off: !f || f.index === 0 },
+      { icon: 'down', label: __('Move down', 'yalla'), fn: function () { nudge(1); }, off: !f || f.index >= f.list.length - 1 },
+      { icon: 'layers', label: __('Navigator', 'yalla'), fn: function () { S.nav = true; navigator(); } },
+      '-',
+      { icon: 'delete', label: __('Delete', 'yalla'), key: 'Del', fn: remove, bad: true }
+    ];
+  }
+  // Style: the settings on the Style and Advanced tabs, without the element's own id and name.
+  function styleKeys(node) {
+    var out = {};
+    (defOf(node).controls || []).forEach(function (c) {
+      if ((c.tab === 'style' || c.tab === 'advanced') && c.id !== '_cssid' && c.id !== '_title') { out[c.id] = 1; out[c.id + '__t'] = 1; out[c.id + '__m'] = 1; }
+    });
+    return out;
+  }
+  function kindOf(node) { return node.t === 'c' ? '__container' : node.w; }
+  function copyStyle() {
+    var f = S.sel && find(S.sel);
+    if (!f) return;
+    var keys = styleKeys(f.node), st = {};
+    Object.keys(f.node.s || {}).forEach(function (k) { if (keys[k]) st[k] = f.node.s[k]; });
+    storeSet('yalla-editor-style', JSON.stringify({ kind: kindOf(f.node), s: st }));
+    say(__('Style copied.', 'yalla'));
+  }
+  function styleFits(node) {
+    var raw = storeGet('yalla-editor-style'), st;
+    try { st = JSON.parse(raw || 'null'); } catch (e) { st = null; }
+    return st && node && st.kind === kindOf(node) ? st : null;
+  }
+  function pasteStyle() {
+    var f = S.sel && find(S.sel), st = f && styleFits(f.node);
+    if (!st) { say(__('Copy the style of the same kind of element first.', 'yalla'), true); return; }
+    remember();
+    var keys = styleKeys(f.node);
+    Object.keys(f.node.s).forEach(function (k) { if (keys[k]) delete f.node.s[k]; });
+    Object.keys(st.s).forEach(function (k) { if (keys[k]) f.node.s[k] = clone(st.s[k]); });
+    changed(f.node.id); panel();
+    say(__('Style pasted.', 'yalla'));
+  }
+  function resetStyle() {
+    var f = S.sel && find(S.sel);
+    if (!f) return;
+    remember();
+    var keys = styleKeys(f.node);
+    Object.keys(f.node.s).forEach(function (k) { if (keys[k]) delete f.node.s[k]; });
+    changed(f.node.id); panel();
   }
   function groupBox(node, c) {
     var key = 'grp:' + node.id + ':' + c.group, open = !!S.open[key];
@@ -710,7 +959,8 @@
       // Controls that others depend on redraw the panel.
       if (dependents[c.id]) panel();
     }
-    var row = h('div', { cls: 'ye-row ye-c-' + c.type });
+    var inline = /^(select|font|number|switch|color|icon)$/.test(c.type) || (c.type === 'choose' && c.options.length <= 5 && c.options.every(function (o) { return o[2] && B.icons[o[2]]; }));
+    var row = h('div', { cls: 'ye-row ye-c-' + c.type + (inline ? ' is-inline' : '') + (has && !blank(val) ? ' is-set' : '') });
     var label = h('label', { cls: 'ye-lbl', text: c.label });
     var lab = h('div', { cls: 'ye-row-h' }, [label]);
     if (resp) {
@@ -724,8 +974,9 @@
     var input = ctl(c, val, set, inherit, s, node);
     if (input) {
       var lid = 'yc-' + (node ? node.id : 'x') + '-' + key + '-' + (uidN++);
-      if (input.matches && input.matches('input,select,textarea')) { input.id = lid; label.setAttribute('for', lid); }
-      row.appendChild(input);
+      var field = input.matches && input.matches('input,select,textarea') ? input : (input.querySelector ? input.querySelector(':scope > select') : null);
+      if (field) { field.id = lid; label.setAttribute('for', lid); }
+      row.appendChild(inline ? h('div', { cls: 'ye-row-c' }, [input]) : input);
     }
     if (c.help) row.appendChild(h('p', { cls: 'ye-help', text: c.help }));
     return row;
@@ -783,7 +1034,7 @@
         }
         sel.value = val === undefined || val === null ? '' : String(val);
         sel.addEventListener('change', function () { set(sel.value); });
-        return sel;
+        return h('span', { cls: 'ye-select' }, [sel, ui('caret', 18)]);
       }
       case 'choose': {
         var grp = h('div', { cls: 'ye-choose', role: 'radiogroup' });
@@ -825,6 +1076,8 @@
     var range = h('input', { type: 'range', min: c.min || 0, max: max, step: step, cls: 'ye-range', 'aria-label': c.label });
     var num = h('input', { type: 'number', cls: 'ye-input ye-num', step: 'any', 'aria-label': c.label });
     var us = units.length > 1 ? h('select', { cls: 'ye-unit', 'aria-label': __('Unit', 'yalla') }, units.map(function (u) { return h('option', { value: u, text: u === '' ? '-' : u }); })) : null;
+    var fill = function () { var mn = +range.min, mx = +range.max, v = +range.value; range.style.setProperty('--p', (mx > mn ? Math.max(0, Math.min(100, (v - mn) / (mx - mn) * 100)) : 0) + '%'); };
+    range.addEventListener('input', fill);
     range.value = m[1] !== '' ? m[1] : (im ? im[1] : 0);
     num.value = m[1];
     if (im && !m[1]) num.placeholder = im[1];
@@ -833,7 +1086,8 @@
     range.addEventListener('input', function () { num.value = range.value; out(); });
     num.addEventListener('input', function () { range.value = num.value; out(); });
     if (us) us.addEventListener('change', function () { out(); panel(); });
-    return h('div', { cls: 'ye-slider' }, [range, num, us]);
+    fill();
+    return h('div', { cls: 'ye-slider' }, [range, h('span', { cls: 'ye-numu' }, [num, us || (units[0] ? h('small', { text: units[0] }) : null)])]);
   }
   function dims(c, val, set, inherit) {
     var v = val && typeof val === 'object' && !Array.isArray(val) ? clone(val) : {};
@@ -888,8 +1142,15 @@
   function closePop() { if (openPop) { openPop.yeOff(); openPop.remove(); openPop = null; } }
   function swatchCss(v) {
     if (!v) return '';
-    if (String(v).indexOf('g:') === 0) { var k = v.slice(2), out = ''; B.colors.forEach(function (c) { if (c.k === k) out = c.v; }); return out.indexOf('var(') === 0 ? '' : out; }
+    if (String(v).indexOf('g:') === 0) { var k = v.slice(2), out = ''; B.colors.forEach(function (c) { if (c.k === k) out = c.v; }); return themeColor(out); }
     return v;
+  }
+  // A theme colour (var(--name)) as the page in the frame shows it.
+  function themeColor(v) {
+    var m = /^var\((--[a-z0-9-]+)\)$/i.exec(String(v));
+    if (!m) return v;
+    if (!S.win || !S.doc || !S.doc.body) return '';
+    return S.win.getComputedStyle(S.doc.body).getPropertyValue(m[1]).trim();
   }
   function colorName(v) { var k = String(v).slice(2), n = k; B.colors.forEach(function (c) { if (c.k === k) n = c.n; }); return n; }
   function colorCtl(val, set, inherit) {
@@ -897,7 +1158,7 @@
     var sw = h('span', { cls: 'ye-sw' + (cur ? '' : ' is-empty') });
     var label = h('span', { cls: 'ye-sw-t', text: cur ? (cur.indexOf('g:') === 0 ? colorName(cur) : cur) : (inherit ? __('As on a bigger screen', 'yalla') : __('Default', 'yalla')) });
     if (cur && swatchCss(cur)) sw.style.background = swatchCss(cur);
-    if (cur.indexOf('g:') === 0) sw.classList.add('is-global');
+    if (cur.indexOf('g:') === 0) { sw.classList.add('is-global'); if (!swatchCss(cur)) sw.classList.add('is-theme', 'is-k-' + cur.slice(2)); }
     var b = h('button', { type: 'button', cls: 'ye-color' }, [sw, label]);
     b.addEventListener('click', function () {
       popover(b, function (pop) {
@@ -912,8 +1173,8 @@
         var g = h('div', { cls: 'ye-globals' });
         B.colors.forEach(function (c) {
           var dot = h('span', { cls: 'ye-sw' });
-          dot.style.background = c.v.indexOf('var(') === 0 ? '' : c.v;
-          if (c.v.indexOf('var(') === 0) dot.classList.add('is-theme', 'is-k-' + c.k);
+          dot.style.background = themeColor(c.v);
+          if (!dot.style.background) dot.classList.add('is-theme', 'is-k-' + c.k);
           var gb = h('button', { type: 'button', cls: 'ye-gcol' + (cur === 'g:' + c.k ? ' is-on' : ''), title: c.n }, [dot, h('span', { text: c.n })]);
           gb.addEventListener('click', function () { set('g:' + c.k); closePop(); panel(); });
           g.appendChild(gb);
@@ -987,7 +1248,7 @@
   }
   function shadowCtl(val, set) {
     var v = val && val.c ? clone(val) : { x: '0', y: '8', b: '24', s: '-8', c: '', i: '' };
-    var b = h('button', { type: 'button', cls: 'ye-btn ye-wide', text: val && val.c ? __('Edit the shadow', 'yalla') : __('Add a shadow', 'yalla') });
+    var b = h('button', { type: 'button', cls: 'ye-btn ye-wide' + (val && val.c ? ' is-set' : '') }, [ui(val && val.c ? 'edit' : 'add', 16), h('span', { text: val && val.c ? __('Edit the shadow', 'yalla') : __('Add a shadow', 'yalla') })]);
     b.addEventListener('click', function () {
       popover(b, function (pop) {
         [['x', __('Across', 'yalla')], ['y', __('Down', 'yalla')], ['b', __('Blur', 'yalla')], ['s', __('Spread', 'yalla')]].forEach(function (p) {
@@ -1025,7 +1286,14 @@
     var mode = h('button', { type: 'button', cls: 'ye-btn ye-rte-m', text: __('HTML', 'yalla') });
     mode.addEventListener('click', function () {
       if (src.hidden) { src.value = area.innerHTML; src.hidden = false; area.hidden = true; tb.hidden = true; mode.textContent = __('Visual', 'yalla'); }
-      else { cleanInto(area, src.value); src.hidden = true; area.hidden = false; tb.hidden = false; mode.textContent = __('HTML', 'yalla'); out(); }
+      else {
+        // The typed markup is cleaned by the site first, then shown.
+        mode.disabled = true;
+        api('POST', 'clean', { post: B.post.id, html: src.value }).then(function (r) {
+          cleanInto(area, r && typeof r.html === 'string' ? r.html : '');
+          src.hidden = true; area.hidden = false; tb.hidden = false; mode.textContent = __('HTML', 'yalla'); out();
+        }).catch(function (e) { say(e && e.message ? e.message : __('Something went wrong. Try again.', 'yalla'), true); }).then(function () { mode.disabled = false; });
+      }
     });
     src.addEventListener('input', function () { set(src.value); });
     function out() { set(area.innerHTML); }
@@ -1043,7 +1311,7 @@
       var t = row[c.title_field];
       var opt = null;
       (c.fields || []).forEach(function (f) { if (f.id === c.title_field && f.options) opt = f.options; });
-      var label = t ? (opt ? labelOf(opt, t) : String(t).replace(/<[^>]*>/g, '')) : sprintf(__('Item %s', 'yalla'), i + 1);
+      var label = t ? (opt ? labelOf(opt, t) : plainText(t)) : sprintf(__('Item %s', 'yalla'), i + 1);
       var item = h('div', { cls: 'ye-rep-i' + (open ? ' is-open' : '') });
       item.appendChild(h('div', { cls: 'ye-rep-h' }, [
         h('button', { type: 'button', cls: 'ye-rep-t', 'aria-expanded': open ? 'true' : 'false', onclick: function () { S.open[key] = !open; panel(); } }, [h('span', { text: label })]),
@@ -1101,7 +1369,9 @@
     wrap.appendChild(h('p', { cls: 'ye-help', text: __('Global colours can be picked in every colour setting. The theme’s colours follow Customizer › Yalla theme › Style.', 'yalla') }));
     var own = B.colors.filter(function (c) { return c.own; }).map(function (c) { return { k: c.k, n: c.n, v: c.v }; });
     B.colors.filter(function (c) { return !c.own; }).forEach(function (c) {
-      var dot = h('span', { cls: 'ye-sw is-theme is-k-' + c.k });
+      var dot = h('span', { cls: 'ye-sw' });
+      dot.style.background = themeColor(c.v);
+      if (!dot.style.background) dot.classList.add('is-theme', 'is-k-' + c.k);
       wrap.appendChild(h('div', { cls: 'ye-kit-r' }, [dot, h('span', { text: c.n }), h('small', { cls: 'ye-mut', text: __('Theme', 'yalla') })]));
     });
     if (B.canKit) {
@@ -1162,7 +1432,8 @@
         var row = h('div', { cls: 'ye-tree-r' + (S.sel === n.id ? ' is-on' : ''), draggable: 'true' });
         row.style.paddingInlineStart = (6 + depth * 14) + 'px';
         if (n.t === 'c') row.appendChild(btn(open ? 'expand' : 'chev', open ? __('Fold', 'yalla') : __('Unfold', 'yalla'), function () { S.open[key] = !open; navigator(); }, 'ye-tree-x ye-flip'));
-        row.appendChild(ti(d ? d.icon : 'grid', 16));
+        row.appendChild(nodeIcon(n, 16));
+        row.addEventListener('contextmenu', function (e) { e.preventDefault(); select(n.id); menuAt(e.clientX, e.clientY, elementMenu(n)); });
         row.appendChild(h('span', { text: titleOf(n) }));
         row.addEventListener('click', function (e) { if (e.target.closest('.ye-tree-x')) return; select(n.id); var el = domOf(n.id); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
         row.addEventListener('dragstart', function (e) { S.drag = { move: n.id }; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'ye'); });
@@ -1192,14 +1463,139 @@
     navBox.appendChild(tree);
   }
 
+  /* ------------------------------------------------------------ menus */
+  // A list of actions under a button, or where the mouse is.
+  function menu(anchor, items) {
+    var r = anchor.getBoundingClientRect();
+    menuAt(B.rtl ? r.right : r.left, r.bottom + 6, items, B.rtl);
+  }
+  function menuAt(x, y, items, fromEnd) {
+    closePop();
+    var m = h('div', { cls: 'ye-menu', role: 'menu' });
+    items.forEach(function (it) {
+      if (!it) return;
+      if (it === '-') { m.appendChild(h('div', { cls: 'ye-menu-sep', role: 'separator' })); return; }
+      var b = h('button', { type: 'button', role: 'menuitem', cls: 'ye-menu-i' + (it.bad ? ' is-bad' : ''), disabled: it.off ? true : null }, [ui(it.icon, 18), h('span', { text: it.label }), it.key ? h('kbd', { text: it.key }) : null]);
+      b.addEventListener('click', function () { closePop(); it.fn(); });
+      m.appendChild(b);
+    });
+    m.addEventListener('keydown', function (e) {
+      var all = Array.prototype.slice.call(m.querySelectorAll('.ye-menu-i:not([disabled])')), i = all.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); all[(i + 1) % all.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); all[(i - 1 + all.length) % all.length].focus(); }
+    });
+    document.body.appendChild(m);
+    var mw = m.offsetWidth, mh = m.offsetHeight;
+    var left = fromEnd ? x - mw : x;
+    left = Math.max(8, Math.min(left, window.innerWidth - mw - 8));
+    var top = y + mh > window.innerHeight - 8 ? Math.max(8, y - mh) : y;
+    m.style.left = left + 'px'; m.style.top = top + 'px';
+    function outside(e) { if (!m.contains(e.target)) closePop(); }
+    setTimeout(function () { document.addEventListener('mousedown', outside, true); }, 0);
+    m.yeOff = function () { document.removeEventListener('mousedown', outside, true); };
+    openPop = m;
+    var first = m.querySelector('.ye-menu-i:not([disabled])');
+    if (first) first.focus();
+  }
+
+  // A dialog over the editor.
+  function modal(cls, build) {
+    closeModal(); closePop();
+    var back = h('div', { cls: 'ye-modal ' + cls });
+    var box = h('div', { cls: 'ye-modal-b', role: 'dialog', 'aria-modal': 'true' });
+    back.appendChild(box);
+    back.addEventListener('mousedown', function (e) { if (e.target === back) closeModal(); });
+    build(box);
+    document.body.appendChild(back);
+    return box;
+  }
+  function closeModal() { Array.prototype.forEach.call(document.querySelectorAll('.ye-modal'), function (x) { x.remove(); }); }
+
+  // Search everything: widgets to add and the editor's actions.
+  function palette() {
+    var acts = [
+      { icon: 'publish', label: saveBtn.textContent, key: 'Ctrl+S', fn: function () { save(S.status === 'publish' ? '' : 'publish'); } },
+      S.status !== 'publish' ? { icon: 'page', label: __('Save draft', 'yalla'), fn: function () { save('draft'); } } : null,
+      { icon: 'undo', label: __('Undo', 'yalla'), key: 'Ctrl+Z', fn: undo },
+      { icon: 'redo', label: __('Redo', 'yalla'), key: 'Ctrl+Shift+Z', fn: redo },
+      { icon: 'desktop', label: __('Desktop', 'yalla'), fn: function () { device('d'); } },
+      { icon: 'tablet', label: __('Tablet', 'yalla'), fn: function () { device('t'); } },
+      { icon: 'mobile', label: __('Mobile', 'yalla'), fn: function () { device('m'); } },
+      { icon: 'layers', label: __('Navigator', 'yalla'), fn: function () { S.nav = !S.nav; navigator(); } },
+      { icon: 'settings', label: __('Page settings', 'yalla'), fn: function () { show('page'); } },
+      { icon: 'palette', label: __('Site colours', 'yalla'), fn: function () { show('kit'); } },
+      { icon: 'history', label: __('Saved versions', 'yalla'), fn: function () { show('history'); } },
+      { icon: 'panel', label: __('Show or hide the panel', 'yalla'), key: 'Ctrl+\\', fn: function () { togglePanel(); } },
+      { icon: 'dark', label: __('Light or dark look', 'yalla'), fn: function () { lookBtn.click(); } },
+      { icon: 'external', label: __('View the page', 'yalla'), fn: function () { window.open(B.post.link, '_blank', 'noopener'); } },
+      { icon: 'keyboard', label: __('Keyboard shortcuts', 'yalla'), key: '?', fn: shortcuts }
+    ].filter(Boolean);
+    Object.keys(DEFS).forEach(function (n) {
+      if (DEFS[n].hidden) return;
+      acts.push({ w: n, label: sprintf(__('Add: %s', 'yalla'), DEFS[n].title), words: (DEFS[n].keywords || []).join(' '), fn: function () { addFromPanel(n); } });
+    });
+    modal('ye-cmdk', function (box) {
+      box.setAttribute('aria-label', __('Search commands', 'yalla'));
+      var q = h('input', { type: 'search', cls: 'ye-cmdk-q', placeholder: __('Search widgets and actions…', 'yalla'), 'aria-label': __('Search commands', 'yalla') });
+      var list = h('div', { cls: 'ye-cmdk-l', role: 'listbox' }), on = 0, shown = [];
+      function draw() {
+        var t = q.value.trim().toLowerCase();
+        shown = acts.filter(function (a) { return !t || (a.label + ' ' + (a.words || '')).toLowerCase().indexOf(t) >= 0; }).slice(0, 60);
+        on = Math.min(on, Math.max(0, shown.length - 1));
+        list.textContent = '';
+        shown.forEach(function (a, i) {
+          var row = h('button', { type: 'button', role: 'option', cls: 'ye-cmdk-i' + (i === on ? ' is-on' : ''), 'aria-selected': i === on ? 'true' : 'false' }, [a.w ? wicon(a.w, 18) : ui(a.icon, 18), h('span', { text: a.label }), a.key ? h('kbd', { text: a.key }) : null]);
+          row.addEventListener('click', function () { closeModal(); a.fn(); });
+          row.addEventListener('mousemove', function () { if (on !== i) { on = i; mark(); } });
+          list.appendChild(row);
+        });
+        if (!shown.length) list.appendChild(h('p', { cls: 'ye-cmdk-none', text: __('Nothing matches that search.', 'yalla') }));
+      }
+      function mark() { Array.prototype.forEach.call(list.children, function (r, i) { r.classList.toggle('is-on', i === on); r.setAttribute('aria-selected', i === on ? 'true' : 'false'); }); var cur = list.children[on]; if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' }); }
+      q.addEventListener('input', function () { on = 0; draw(); });
+      q.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown') { e.preventDefault(); on = Math.min(shown.length - 1, on + 1); mark(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); on = Math.max(0, on - 1); mark(); }
+        else if (e.key === 'Enter' && shown[on]) { e.preventDefault(); closeModal(); shown[on].fn(); }
+      });
+      box.appendChild(h('div', { cls: 'ye-cmdk-h' }, [ui('search', 20), q, h('kbd', { text: 'Esc' })]));
+      box.appendChild(list);
+      draw();
+      setTimeout(function () { q.focus(); }, 0);
+    });
+  }
+
+  function shortcuts() {
+    var mac = /Mac|iPhone|iPad/.test(window.navigator.platform || ''), m = mac ? '\u2318' : 'Ctrl';
+    var rows = [
+      [__('Save', 'yalla'), m + ' S'], [__('Search widgets and actions', 'yalla'), m + ' K'], [__('Search widgets', 'yalla'), '/'],
+      [__('Undo', 'yalla'), m + ' Z'], [__('Redo', 'yalla'), m + ' Shift Z'],
+      [__('Copy', 'yalla'), m + ' C'], [__('Paste', 'yalla'), m + ' V'], [__('Duplicate', 'yalla'), m + ' D'],
+      [__('Copy style', 'yalla'), m + ' Alt C'], [__('Paste style', 'yalla'), m + ' Alt V'],
+      [__('Delete', 'yalla'), 'Delete'], [__('Show or hide the panel', 'yalla'), m + ' \\'],
+      [__('Clear the selection', 'yalla'), 'Esc'], [__('Keyboard shortcuts', 'yalla'), '?']
+    ];
+    modal('ye-keys', function (box) {
+      box.setAttribute('aria-label', __('Keyboard shortcuts', 'yalla'));
+      box.appendChild(h('div', { cls: 'ye-modal-h' }, [h('strong', { text: __('Keyboard shortcuts', 'yalla') }), btn('close', __('Close', 'yalla'), closeModal)]));
+      box.appendChild(h('dl', { cls: 'ye-keys-l' }, rows.reduce(function (a, r) {
+        a.push(h('dt', { text: r[0] }));
+        a.push(h('dd', {}, r[1].split(' ').map(function (k) { return h('kbd', { text: k }); })));
+        return a;
+      }, [])));
+      setTimeout(function () { var c = box.querySelector('.ye-ib'); if (c) c.focus(); }, 0);
+    });
+  }
+
   /* ------------------------------------------------------------ save */
   function save(st) {
     if (S.saving) return;
     S.saving = true;
     saveBtn.disabled = true; draftBtn.disabled = true;
-    say(__('Saving…', 'yalla'));
+    say(__('Saving…', 'yalla'), false, true);
+    saveBtn.classList.add('is-busy');
     api('POST', 'save', { post: B.post.id, data: S.data, status: st || '', title: S.title }).then(function (r) {
-      S.saving = false; saveBtn.disabled = false; draftBtn.disabled = false;
+      S.saving = false; saveBtn.disabled = false; draftBtn.disabled = false; saveBtn.classList.remove('is-busy');
       S.status = r.status || S.status; S.history = r.history || S.history; B.post.built = true;
       if (r.link) B.post.link = r.link;
       // Ids the server changed (rare) come back in the data.
@@ -1209,16 +1605,21 @@
       say(st === 'draft' ? __('Draft saved.', 'yalla') : (S.status === 'publish' ? __('Saved. The page is live.', 'yalla') : __('Saved.', 'yalla')));
       if (S.view === 'history') panel();
     }).catch(function (e) {
-      S.saving = false; saveBtn.disabled = false; draftBtn.disabled = false;
+      S.saving = false; saveBtn.disabled = false; draftBtn.disabled = false; saveBtn.classList.remove('is-busy');
       say((e && e.message) || __('Not saved. Check your connection and try again.', 'yalla'), true);
     });
   }
   var sayT;
-  function say(text, bad) {
-    status.textContent = text;
-    status.classList.toggle('is-bad', !!bad);
+  function say(text, bad, busy, action) {
+    status.textContent = '';
+    status.appendChild(ui(busy ? 'history' : (bad ? 'help' : 'check'), 18));
+    status.appendChild(h('span', { text: text }));
+    if (action) status.appendChild(h('button', { type: 'button', cls: 'ye-toast-a', text: action.label, onclick: function () { status.hidden = true; action.fn(); } }));
+    if (bad) status.appendChild(btn('close', __('Close', 'yalla'), function () { status.hidden = true; }));
+    status.className = 'ye-toast' + (bad ? ' is-bad' : '') + (busy ? ' is-busy' : '');
+    status.hidden = false;
     clearTimeout(sayT);
-    if (!bad) sayT = setTimeout(function () { status.textContent = ''; }, 4000);
+    if (!bad && !busy) sayT = setTimeout(function () { status.hidden = true; }, action ? 6000 : 3200);
   }
 
   /* ------------------------------------------------------------ keys */
@@ -1226,7 +1627,14 @@
     var tag = (e.target && e.target.tagName) || '', typing = /INPUT|TEXTAREA|SELECT/.test(tag) || (e.target && e.target.isContentEditable);
     var mod = e.ctrlKey || e.metaKey, k = (e.key || '').toLowerCase();
     if (mod && k === 's') { e.preventDefault(); save(S.status === 'publish' ? '' : 'publish'); return; }
+    if (mod && k === 'k') { e.preventDefault(); palette(); return; }
+    if (k === 'escape' && (openPop || document.querySelector('.ye-modal'))) { closePop(); closeModal(); return; }
     if (typing) return;
+    if (k === '/' && !mod) { e.preventDefault(); if (S.view !== 'widgets') show('widgets'); if (searchBox) searchBox.focus(); return; }
+    if (k === '?' || (e.shiftKey && k === '/')) { e.preventDefault(); shortcuts(); return; }
+    if (mod && e.altKey && k === 'c') { e.preventDefault(); copyStyle(); return; }
+    if (mod && e.altKey && k === 'v') { e.preventDefault(); pasteStyle(); return; }
+    if (mod && k === '\\') { e.preventDefault(); togglePanel(); return; }
     if (mod && k === 'z' && !e.shiftKey) { e.preventDefault(); undo(); }
     else if (mod && (k === 'y' || (k === 'z' && e.shiftKey))) { e.preventDefault(); redo(); }
     else if (mod && k === 'c') { copy(); }
