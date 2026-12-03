@@ -4,13 +4,14 @@ import Link from "next/link";
 import { Icon } from "@/components/icon";
 import { SignOutButton } from "@/components/sign-out";
 import { ThemeSwitch } from "@/components/theme-switch";
-import { ROLE_LABELS } from "@/lib/admin/permissions";
+import { can, ROLE_LABELS } from "@/lib/admin/permissions";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { openPublishingCount } from "@/lib/publishing/steps";
 import { payoutsToDo } from "@/lib/studio-market/money";
 import { payoutNow } from "@/lib/studio-market/payout-clock";
 import { AdminNav } from "./nav";
+import { SearchPalette } from "./search-palette";
 
 export const metadata: Metadata = { title: { default: "Super admin", template: "%s · Yallapp admin" }, robots: { index: false } };
 
@@ -136,29 +137,25 @@ export default async function AdminLayout({ children }: { children: React.ReactN
                 {user.email} · {ROLE_LABELS[user.adminRole]}
               </span>
               <SignOutButton className="cursor-pointer border-0 bg-transparent p-0 font-semibold text-ivory hover:underline" />
-              <ThemeSwitch label="Dark mode" className="ms-auto h-9 w-9" />
             </div>
           }
         />
       </nav>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-line bg-ivory/90 px-4 py-2.5 backdrop-blur sm:px-9">
-          <form action="/admin/clients" method="get" role="search" className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-line bg-white px-3 sm:max-w-[420px]">
-            <Icon name="search" size={20} className="text-muted" />
-            <label htmlFor="admin-search" className="sr-only">
-              Find a client
-            </label>
-            <input id="admin-search" name="q" type="search" placeholder="Find a client" className="h-10 min-w-0 flex-1 border-0 bg-transparent text-[14px] outline-none" />
-          </form>
+        <header className="sticky top-0 z-30 flex items-center gap-2.5 border-b border-line bg-ivory/90 px-4 py-2.5 backdrop-blur sm:px-9">
+          {/* The search palette (Ctrl K or "/" from every admin page). */}
+          <SearchPalette canOpenAsClient={can(user.adminRole, "clients.edit")} />
           <Link
             href="/admin/watching"
-            className="relative ms-auto flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-white text-ink no-underline hover:border-midnight hover:text-midnight"
+            className="relative ms-auto flex h-11 w-11 flex-none items-center justify-center rounded-xl border border-line bg-white text-midnight no-underline hover:border-midnight hover:text-midnight"
           >
             <Icon name="notifications" size={21} />
             <span className="sr-only">{openAlerts === 1 ? "1 open alert" : `${openAlerts} open alerts`}</span>
             {openAlerts > 0 ? <span aria-hidden="true" className="absolute -top-1.5 -right-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-ember px-1 text-[11px] font-bold text-white">{openAlerts}</span> : null}
           </Link>
-          <a href="/" target="_blank" rel="noopener noreferrer" className="hidden h-10 items-center gap-1.5 rounded-xl border border-line bg-white px-3 text-[14px] font-semibold text-ink no-underline hover:border-midnight hover:text-midnight sm:flex">
+          {/* Light or dark for the whole admin, kept for this team member on this computer (cookie and browser). */}
+          <ThemeSwitch label="Dark mode" icon="sun-moon" look="bare" className="flex h-11 w-11 flex-none cursor-pointer items-center justify-center rounded-xl border border-line bg-white text-midnight hover:border-midnight" />
+          <a href="/" target="_blank" rel="noopener noreferrer" className="hidden h-11 items-center gap-1.5 rounded-xl border border-line bg-white px-3 text-[14px] font-semibold text-ink no-underline hover:border-midnight hover:text-midnight sm:flex">
             <Icon name="open_in_new" size={18} />
             The website
           </a>

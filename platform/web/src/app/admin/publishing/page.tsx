@@ -328,7 +328,7 @@ function RequestDetail({
         <div className="flex min-w-0 flex-col gap-1">
           <h2 className="m-0 text-[21px] font-extrabold">{name}</h2>
           <span className="text-sm text-muted">
-            <Link href={`/admin/clients/${request.clientId}#app-${request.appId}`}>{user?.name ?? "Unknown client"}</Link>
+            <Link href={`/admin/clients/${request.clientId}/apps/${request.appId}`}>{user?.name ?? "Unknown client"}</Link>
             {user ? ` · ${user.email}` : ""}
             {client ? ` · ${client.whatsapp}` : ""}
             {app ? ` · ${appTypeName(app)}` : ""}

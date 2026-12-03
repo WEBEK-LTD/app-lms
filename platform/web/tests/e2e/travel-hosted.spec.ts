@@ -80,6 +80,9 @@ test("the company makes a Travel project in Yallapp Studio, with Safra's design 
 
 test("Admin › Travel: hotels and flights switched, outside sources coming soon, the tabs live", async () => {
   await admin.reload();
+  // The travel parts are on the app's own page.
+  await admin.getByRole("link", { name: /^Travel of/ }).click();
+  await expect(admin.getByRole("tab", { name: "Travel" })).toHaveAttribute("aria-selected", "true");
   const form = admin.locator("[data-travel-parts]");
   await expect(form).toBeVisible();
   const tabs = form.getByRole("list", { name: "The app's tabs" }).getByRole("listitem");

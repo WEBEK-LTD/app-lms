@@ -60,7 +60,7 @@ export async function notifyBuildFinished(store: DataStore, build: Build, option
       status: BUILD_STATUS_LABEL[build.status],
       reason: failureReason(build),
       log_line: build.logUrl ? `Build log: ${build.logUrl}\n` : "",
-      admin_url: `${appUrl()}/admin/clients/${build.clientId}#app-${build.appId}`,
+      admin_url: `${appUrl()}/admin/clients/${build.clientId}/apps/${build.appId}`,
     };
     for (const to of superAdminEmails()) sends.push(sendTemplate("build_failed_team", to, values));
   }

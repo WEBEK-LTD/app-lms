@@ -196,6 +196,7 @@ test("the owner invites a Staff member with only Orders & kitchen", async () => 
   // The team sees it on the client's page in the admin.
   await admin.goto(`/admin/clients?q=${encodeURIComponent(client.email)}`);
   await admin.getByRole("link", { name: client.name, exact: true }).click();
+  await admin.getByRole("tab", { name: "Team" }).click();
   await expect(admin.getByRole("region", { name: "The client's team" })).toContainText(`${staff.email}`);
   await expect(admin.getByRole("region", { name: "The client's team" })).toContainText("Staff: Orders & kitchen");
 });

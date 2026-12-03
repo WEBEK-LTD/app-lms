@@ -37,13 +37,16 @@ import { assembleUpload, discardUpload, PART_BYTES, putPart, startUpload } from 
  * came from it (a hidden `from=client`), else their row in the client list.
  */
 function clientUrl(clientId: string, done?: string, formData?: FormData): string {
+  // The app's own page (Admin › Clients › a client › an app).
+  const appId = String(formData?.get("appId") ?? "");
+  if (formData?.get("from") === "app" && /^[0-9a-f-]{36}$/i.test(appId)) return `/admin/clients/${clientId}/apps/${appId}${done ? `?done=${done}` : ""}`;
   if (formData?.get("from") === "client") return `/admin/clients/${clientId}${done ? `?done=${done}` : ""}`;
   return `/admin/clients?client=${clientId}${done ? `&done=${done}` : ""}`;
 }
 
 function revalidateClient(clientId: string): void {
   revalidatePath("/admin", "layout");
-  revalidatePath(`/admin/clients/${clientId}`);
+  revalidatePath(`/admin/clients/${clientId}`, "layout");
 }
 
 async function clientName(clientId: string): Promise<string> {

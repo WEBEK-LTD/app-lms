@@ -229,6 +229,8 @@ test("the owner runs a shop, an academy and an events app with a free ticket", a
   await admin.getByRole("link", { name: client.name, exact: true }).click();
   await admin.waitForURL(/\/admin\/clients\/[0-9a-f-]{36}$/);
   for (const name of ["Selin Academy", "Selin Events"]) {
+    // Each app's card shows its panel.
+    await admin.getByRole("button", { name: new RegExp(`^${name}`) }).click();
     await admin.getByRole("region", { name }).getByRole("region", { name: "Plan and license" }).getByRole("button", { name: "Activate & send license" }).click();
     await expect(admin.getByRole("status")).toContainText("Activated");
   }
@@ -502,6 +504,7 @@ test("132 Yallapp's team gives Prime as a gift from Admin, and takes it back", a
   await admin.goto(`/admin/clients?q=${encodeURIComponent(client.email)}`);
   await admin.getByRole("link", { name: client.name, exact: true }).click();
   await admin.waitForURL(/\/admin\/clients\/[0-9a-f-]{36}$/);
+  await admin.getByRole("tab", { name: "Overview" }).click();
   const card = admin.getByRole("region", { name: "Prime as a gift" });
   await expect(card).toContainText("Selin Shop · No Prime");
   await card.getByLabel("App").selectOption({ label: "Selin Shop" });

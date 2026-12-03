@@ -235,6 +235,8 @@ test("the team sees the summary on the client's admin page, and the daily job co
   await admin.waitForURL((url) => url.pathname.startsWith("/admin"));
   await admin.goto(`/admin?q=${encodeURIComponent(client.email)}`);
   await admin.getByRole("link", { name: client.name, exact: true }).click();
+  // The app's panel links to its own page's Analytics.
+  await admin.getByRole("link", { name: /^Analytics/ }).click();
   const card = admin.getByRole("region", { name: "Analytics, last 30 days" });
   await expect(card.locator('[data-kpi="installs"] [data-value]')).toHaveText("2");
   await expect(card).toContainText("Tulip Bouquet");

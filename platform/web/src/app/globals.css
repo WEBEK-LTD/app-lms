@@ -30,6 +30,9 @@
   --color-warn-bg: #fbede0;
   --color-danger: #b3261e;
   --color-danger-bg: #fbe4e2;
+  /* The admin's blue for "waiting" and "in progress" (Admin › Clients, the search palette). */
+  --color-info: #1f4fb5;
+  --color-info-bg: #eaf0fb;
 
   --color-night-2: #24223f;
   --color-night-3: #34314f;
@@ -154,6 +157,8 @@ html {
     --color-warn-bg: #33240f;
     --color-danger: #ff8f86;
     --color-danger-bg: #3a1716;
+    --color-info: #8fbcff;
+    --color-info-bg: #15233d;
   }
 }
 .on-dark {

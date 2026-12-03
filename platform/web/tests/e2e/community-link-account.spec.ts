@@ -41,7 +41,7 @@ test("the link page names the account; working in a client's account it can't li
   const clientId = new URL((await page.getByRole("link", { name: `Activate ${client.name}` }).getAttribute("href"))!, E2E.baseURL).searchParams.get("client");
   expect(clientId).toMatch(/^[0-9a-f-]{36}$/);
   await page.goto(`/admin/clients/${clientId}`);
-  await page.getByRole("button", { name: /^Edit their app settings/ }).first().click();
+  await page.getByRole("button", { name: "Open as the client", exact: true }).click();
   await page.waitForURL((url) => url.pathname.startsWith("/dashboard"));
 
   // In the same browser, a community member links their Yallapp account.

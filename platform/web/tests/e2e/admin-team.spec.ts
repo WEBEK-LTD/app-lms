@@ -149,7 +149,7 @@ test("a switched-off platform disappears from a client's Website step", async ()
 
   // The team sets up the client's app from their dashboard.
   await owner.goto(`/admin/clients/${clientId}`);
-  await owner.getByRole("button", { name: "Edit their app settings" }).click();
+  await owner.getByRole("button", { name: "Open as the client" }).click();
   // 132.110 An account without an app starts where the client does.
   await expect(owner).toHaveURL(/\/start$/);
   await owner.goto((await owner.locator('[data-classic] a[href^="/dashboard/app-type"]').getAttribute("href"))!); // the app editor's empty start, under "Other app types"
@@ -201,6 +201,10 @@ test("the client page shows the client's app, builds and changes", async ({ requ
   await owner.getByRole("link", { name: client.name, exact: true }).click();
   await expect(owner).toHaveURL(new RegExp(`/admin/clients/${clientId}$`));
   await expect(owner.getByRole("heading", { name: client.name, level: 1 })).toBeVisible();
+  // The app's card, then its own page.
+  await expect(owner.getByRole("button", { name: /^Quill Academy/ })).toHaveAttribute("aria-pressed", "true");
+  await owner.getByRole("link", { name: /^Manage app/ }).click();
+  await expect(owner.getByRole("heading", { name: "Quill Academy", level: 1 })).toBeVisible();
 
   const app = owner.getByRole("region", { name: "App", exact: true });
   await expect(app).toContainText("Store");
@@ -210,21 +214,26 @@ test("the client page shows the client's app, builds and changes", async ({ requ
   await app.getByRole("button", { name: "Check the connection now" }).click();
   await expect(app.getByRole("status")).toContainText("doesn't answer as the app expects", { timeout: 20_000 });
 
+  await owner.getByRole("tab", { name: "Builds" }).click();
   const builds = owner.getByRole("region", { name: "Builds" });
   await expect(builds).toContainText("#1 · 1.0.0");
   await expect(builds).toContainText("Waiting to start");
   // A failed build runs again from here.
   expect(await failQueuedBuilds(request)).toBe(1);
   await owner.reload();
+  await owner.getByRole("tab", { name: "Builds" }).click();
   await expect(builds).toContainText("Gradle failed");
   await builds.getByRole("button", { name: "Run again" }).click();
   await expect(owner.getByRole("status")).toContainText("The build is queued again.");
   await expect(builds).toContainText("#2 · 1.0.0");
   expect(await failQueuedBuilds(request)).toBe(1);
 
+  await owner.getByRole("tab", { name: "Plan & app" }).click();
   await expect(owner.getByRole("region", { name: "Plan and license" })).toContainText("Starter until");
   // App users and notifications are for apps on the hosted API.
+  await expect(owner.getByRole("tab", { name: "App users" })).toHaveCount(0);
   await expect(owner.getByRole("region", { name: /^App users/ })).toHaveCount(0);
+  await owner.goto(`/admin/clients/${clientId}?tab=activity`);
   const changes = owner.getByRole("region", { name: "Changes by the team" });
   await expect(changes).toContainText("Client activated");
   await expect(changes).toContainText("Client's app changed");

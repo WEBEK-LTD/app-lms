@@ -84,6 +84,8 @@ export const RATE_LIMITS = {
   hostedNotify: { name: "hosted-notify:app", limit: 10, windowSeconds: 60 * 60 },
   planPayment: { name: "plan-payment:client", limit: 10, windowSeconds: 60 * 60 },
   otpTest: { name: "otp-test:admin", limit: 5, windowSeconds: 10 * 60 },
+  // The admin's search palette (Ctrl K): searches as the team member types, per team member.
+  adminSearch: { name: "admin-search:admin", limit: 240, windowSeconds: 60 },
   // 239 Release zips uploaded in parts, per team member: uploads opened, and parts sent (a 30 MB zip is 12 parts).
   releaseUploads: { name: "release-upload:admin", limit: 20, windowSeconds: 60 * 60 },
   releaseUploadParts: { name: "release-part:admin", limit: 400, windowSeconds: 60 * 60 },
