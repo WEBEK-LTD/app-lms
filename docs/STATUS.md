@@ -276,7 +276,8 @@ WordPress app's blog is its site's posts in the app's own article screen,
 on every app type; links to other sites in articles, lessons, web pages and
 content are blocked (checkout and live classes excepted); an RSS feed must
 be on the app's site. Dashboard articles as a second source for WordPress
-apps follow in their own PR (242.9).
+apps: the dashboard's Articles page opens for them, and plugin 0.4.58
+merges those articles with the site's posts in /news/* (242.9).
 
 Roadmap 241: sites whose host doesn't serve /wp-json/ (a LiteSpeed HTML
 404) work on WordPress's `?rest_route=` form: plugin 0.4.56 reports its REST

@@ -1552,9 +1552,10 @@ export function demoSlugOfKind(kind: KindInfo): string | null {
 }
 
 /** 21 The dashboard's group for the app's content managed here: the kind's words, else the engine's. */
-export function contentNavOf(app: Pick<App, "appType" | "connector"> & { vertical?: AppVertical | null }): { label: string; items: NavItem[] } | null {
+export function contentNavOf(app: Pick<App, "appType" | "connector"> & { vertical?: AppVertical | null; backend?: App["backend"] }): { label: string; items: NavItem[] } | null {
   const engine = engineOfContent(app.connector?.kind);
-  if (!engine) return null;
+  // 242.9 A WordPress app writes articles here too, shown with its site's posts: the news app's Articles page.
+  if (!engine) return app.backend === "wordpress" || app.backend === "setup_requested" ? ENGINES.news.ownContent.nav : null;
   const kind = kindOf(app);
   return kind.engine === engine.id && kind.wording ? kind.wording.nav : engine.ownContent.nav;
 }

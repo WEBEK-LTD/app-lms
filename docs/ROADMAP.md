@@ -5280,7 +5280,7 @@ The owner's rule: on every WordPress app, the blog is the app's own site's posts
 | [x] | 242.7 One check in the app, `isAllowedUrl` (lib/core/web/url_policy.dart): page actions and notification links (owner-set), web pages, web tabs and `/open` | `url_policy_test.dart` |
 | [x] | 242.8 The dashboard preview's web build is rebuilt; store apps get it with release 16 (CLIENT_APP_RELEASE unchanged) | — |
 | [ ] | 242.10 For the owner: release plugin 0.4.57 in Admin › App & plugin versions (after 0.4.56, ROADMAP 241.7) | — |
-| [ ] | 242.9 Articles written in the dashboard as a second source for WordPress apps (the plugin merges them into /news/*): its own PR | — |
+| [x] | 242.9 Articles written in the dashboard as a second source for WordPress apps: the dashboard's Articles page opens for WordPress apps (no breaking news from there: the site sends its own); `POST /api/v1/licenses/articles` (docs/api/platform.yaml, siteArticles) gives the license's own app's published articles only (sample entries only in a demo app, the 100 newest, cleaned, pictures on Yallapp's own address, IDs `y-<id>`), to an active license on its site, 60 an hour per license; the plugin keeps them 5 minutes (a failure a minute, the site's posts served alone), never asks without an active license, and merges them into /news/articles (newest first, paged; a site category: posts only; search, featured, `ids` with `y-` IDs), /news/home and /news/articles/y-<id>. The app already opens `y-` IDs | `site-articles.test.ts`, `SiteArticles242Test.php`, `news-test.php` |
 
 ## Phase 246: Studio's Sign out works on WordPress apps (plugin 0.4.58)
 
