@@ -197,7 +197,7 @@ while ( have_posts() ) :
 							<div class="yac-tutor">
 								<?php echo yalla_ac_account_avatar( $yalla_ac_u, 'yac-tutor__ava' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 								<div>
-									<b><?php echo esc_html( $yalla_ac_u->display_name ); ?></b>
+									<b><?php echo esc_html( yalla_theme_person_name( $yalla_ac_u ) ); ?></b>
 									<?php if ( $yalla_ac_head ) : ?>
 										<span><?php echo esc_html( $yalla_ac_head ); ?></span>
 									<?php endif; ?>

@@ -84,6 +84,12 @@ $yl_args = array(
 		<button class="yl-btn" type="submit"><?php esc_html_e( 'Show', 'yalla-lms' ); ?></button>
 	</form>
 	<?php endif; ?>
+	<form class="yli-fill" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<input type="hidden" name="action" value="yalla_lms_tr_fill">
+		<?php wp_nonce_field( 'yalla_lms_tr_fill' ); ?>
+		<button class="yl-btn" type="submit"><?php UI::e_icon( 'globe', 16 ); ?> <?php esc_html_e( 'Fill in Yalla’s own texts', 'yalla-lms' ); ?></button>
+		<span class="yl-mut"><?php esc_html_e( 'The starter pages, menus, theme texts and demo content get their wording in each language from Yalla LMS and the theme. What someone translated or changed is kept.', 'yalla-lms' ); ?></span>
+	</form>
 </div>
 
 <?php

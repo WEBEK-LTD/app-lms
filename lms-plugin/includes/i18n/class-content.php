@@ -12,6 +12,14 @@
  * _yl_tslug_{locale}.
  * Site texts (site name, tagline, the theme's texts): option
  * yalla_lms_i18n_site_{locale}.
+ * Elementor pages: the translated Elementor data in the field "elementor".
+ * Courses: the texts of their settings (benefits, requirements, audience,
+ * materials); learning paths: note, facts and outcomes. People (instructors):
+ * user meta _yl_tr = { locale: { headline, bio } }.
+ *
+ * Wording filled in by Yalla LMS or the Yalla theme (the other language of
+ * their own pages and demo content) is marked per field (_yl_auto); filling
+ * again only replaces a field nobody changed since.
  *
  * While a visitor reads another language, the wording shows instead of the
  * original; anything not translated shows as written.
@@ -34,8 +42,25 @@ final class Content {
 	const TERM_SLUG = '_yl_tslug_';
 	const SITE      = 'yalla_lms_i18n_site_';
 
-	const POST_FIELDS = array( 'title', 'content', 'excerpt', 'slug', 'seo_title', 'seo_desc' );
-	const TERM_FIELDS = array( 'name', 'description', 'slug' );
+	const AUTO = '_yl_auto';
+
+	const POST_FIELDS = array( 'title', 'content', 'excerpt', 'slug', 'seo_title', 'seo_desc', 'elementor', 'benefits', 'requirements', 'audience', 'materials', 'note', 'facts', 'outcomes' );
+	const USER_FIELDS = array( 'name', 'first', 'last', 'headline', 'bio' );
+
+	/** Post meta read from a translation field: meta key => field. */
+	const META_FIELDS = array(
+		'_elementor_data'      => 'elementor',
+		'_yalla_path_note'     => 'note',
+		'_yalla_path_facts'    => 'facts',
+		'_yalla_path_outcomes' => 'outcomes',
+	);
+
+	/** Course settings read from a translation field. */
+	const COURSE_FIELDS = array( 'benefits', 'requirements', 'audience', 'materials' );
+
+	/** @var bool Inside a meta read of our own (no filtering). */
+	private static $raw = false;
+	const TERM_FIELDS   = array( 'name', 'description', 'slug' );
 
 	/** @var array<string, array> Cache: id|locale => fields. */
 	private static $cache = array();
@@ -54,6 +79,13 @@ final class Content {
 		add_filter( 'single_post_title', array( __CLASS__, 'single_post_title' ), 1, 2 );
 		add_filter( 'get_the_excerpt', array( __CLASS__, 'excerpt' ), 1, 2 );
 		add_filter( 'the_content', array( __CLASS__, 'the_content' ), 1 );
+		add_filter( 'the_content', array( Languages::class, 'localize_links' ), 20 );
+		add_filter( 'get_post_metadata', array( __CLASS__, 'meta_text' ), 5, 4 );
+		add_filter( 'update_post_metadata', array( __CLASS__, 'keep_caches' ), 5, 3 );
+		add_filter( 'add_post_metadata', array( __CLASS__, 'keep_caches' ), 5, 3 );
+		add_filter( 'get_user_metadata', array( __CLASS__, 'user_meta' ), 5, 4 );
+		add_filter( 'get_the_author_display_name', array( __CLASS__, 'author_name' ), 10, 2 );
+		add_filter( 'the_author', array( __CLASS__, 'the_author' ) );
 		add_filter( 'get_term', array( __CLASS__, 'term' ), 5 );
 		add_filter( 'get_post_metadata', array( __CLASS__, 'seo_meta' ), 5, 4 );
 		add_filter( 'option_blogname', array( __CLASS__, 'blogname' ) );
@@ -118,7 +150,7 @@ final class Content {
 		$id  = (int) $id;
 		$key = $id . '|' . $locale;
 		if ( ! isset( self::$cache[ $key ] ) ) {
-			$all                 = $id ? get_post_meta( $id, self::META, true ) : array();
+			$all                 = $id ? self::raw_meta( $id, self::META ) : array();
 			$one                 = is_array( $all ) && isset( $all[ $locale ] ) && is_array( $all[ $locale ] ) ? $all[ $locale ] : array();
 			self::$cache[ $key ] = array_map( 'strval', array_intersect_key( $one, array_flip( self::POST_FIELDS ) ) );
 		}
@@ -132,9 +164,10 @@ final class Content {
 	 * @param string $locale Locale.
 	 * @param array  $data   Fields.
 	 * @param bool   $merge  Keep the fields not sent.
+	 * @param bool   $trusted Wording made by Yalla LMS or the theme (kept as written).
 	 * @return array<string, string> What is stored now.
 	 */
-	public static function set( $id, $locale, array $data, $merge = false ) {
+	public static function set( $id, $locale, array $data, $merge = false, $trusted = false ) {
 		$id     = (int) $id;
 		$locale = Overrides::clean_locale( $locale );
 		$post   = get_post( $id );
@@ -144,12 +177,15 @@ final class Content {
 		$one = $merge ? self::get( $id, $locale ) : array();
 		foreach ( self::POST_FIELDS as $f ) {
 			if ( array_key_exists( $f, $data ) ) {
-				$one[ $f ] = self::clean( $f, $data[ $f ] );
+				$one[ $f ] = self::clean( $f, $data[ $f ], $trusted );
 			}
 		}
 		$one = array_filter( $one, 'strlen' );
 		if ( isset( $one['slug'] ) ) {
 			$one['slug'] = self::unique_slug( $one['slug'], $id, $locale );
+		}
+		if ( isset( $one['elementor'] ) && array_key_exists( 'elementor', $data ) ) {
+			$one['elementor'] = self::fit_elementor( $id, $one['elementor'] );
 		}
 		$all = get_post_meta( $id, self::META, true );
 		$all = is_array( $all ) ? $all : array();
@@ -168,7 +204,7 @@ final class Content {
 		} else {
 			delete_post_meta( $id, self::SLUG . $locale );
 		}
-		if ( isset( $one['title'] ) || isset( $one['content'] ) ) {
+		if ( isset( $one['title'] ) || isset( $one['content'] ) || isset( $one['elementor'] ) ) {
 			update_post_meta( $id, self::HAS . $locale, '1' );
 		} else {
 			delete_post_meta( $id, self::HAS . $locale );
@@ -180,28 +216,404 @@ final class Content {
 	/**
 	 * Cleans one field.
 	 *
-	 * @param string $field Field.
-	 * @param mixed  $value Value.
+	 * @param string $field   Field.
+	 * @param mixed  $value   Value.
+	 * @param bool   $trusted Made by Yalla LMS or the theme: markup kept as written.
 	 * @return string
 	 */
-	public static function clean( $field, $value ) {
+	public static function clean( $field, $value, $trusted = false ) {
 		$value = is_scalar( $value ) ? (string) $value : '';
 		switch ( $field ) {
 			case 'title':
 			case 'name':
 			case 'seo_title':
+			case 'headline':
+			case 'note':
+			case 'name':
+			case 'first':
+			case 'last':
 				return trim( sanitize_text_field( $value ) );
 			case 'seo_desc':
+			case 'benefits':
+			case 'requirements':
+			case 'audience':
+			case 'materials':
+			case 'facts':
+			case 'outcomes':
+			case 'bio':
 				return trim( sanitize_textarea_field( $value ) );
+			case 'elementor':
+				return self::clean_elementor( $value, $trusted || current_user_can( 'unfiltered_html' ) );
 			case 'slug':
 				return sanitize_title( $value );
 			case 'excerpt':
 			case 'description':
 				return trim( wp_kses_post( $value ) );
 			case 'content':
-				return current_user_can( 'unfiltered_html' ) ? $value : wp_kses_post( $value );
+				return $trusted || current_user_can( 'unfiltered_html' ) ? $value : wp_kses_post( $value );
 		}
 		return '';
+	}
+
+	/**
+	 * Elementor data: valid JSON of a list of elements; every text cleaned
+	 * like post content for people who can't post any HTML.
+	 *
+	 * @param string $json  JSON.
+	 * @param bool   $as_is Keep markup as written.
+	 * @return string '' when it isn't Elementor data.
+	 */
+	private static function clean_elementor( $json, $as_is ) {
+		$data = json_decode( $json, true );
+		if ( ! is_array( $data ) || ( $data && ! isset( $data[0] ) ) ) {
+			return '';
+		}
+		if ( ! $as_is ) {
+			$texts = Elementor_Texts::texts( $data );
+			$data  = Elementor_Texts::apply( $data, array_map( 'wp_kses_post', $texts ) );
+		}
+		return (string) wp_json_encode( $data );
+	}
+
+	/**
+	 * A translated Elementor page takes the original's element ids (the
+	 * page's styles are written per element id).
+	 *
+	 * @param int    $id   Post.
+	 * @param string $json Translated data.
+	 * @return string
+	 */
+	private static function fit_elementor( $id, $json ) {
+		$orig = json_decode( (string) self::raw_meta( $id, '_elementor_data' ), true );
+		$copy = json_decode( $json, true );
+		if ( ! is_array( $orig ) || ! is_array( $copy ) ) {
+			return $json;
+		}
+		return (string) wp_json_encode( Elementor_Texts::adopt_ids( $orig, $copy ) );
+	}
+
+	/**
+	 * A post meta value as stored, without the translation in front of it.
+	 *
+	 * @param int    $id  Post.
+	 * @param string $key Meta key.
+	 * @return mixed
+	 */
+	public static function raw_meta( $id, $key ) {
+		$was       = self::$raw;
+		self::$raw = true;
+		$v         = get_post_meta( (int) $id, $key, true );
+		self::$raw = $was;
+		return $v;
+	}
+
+	/* ------------------------------------------- filled in by Yalla itself */
+
+	/**
+	 * Fills a post's wording in a language from Yalla LMS or the theme (their
+	 * own pages and demo content in the other language). A field is only
+	 * written when it is empty or still holds what was filled in last time:
+	 * a translation someone changed is kept.
+	 *
+	 * @param int    $id     Post.
+	 * @param string $locale Locale.
+	 * @param array  $data   Fields.
+	 * @return string[] Fields written.
+	 */
+	public static function fill( $id, $locale, array $data ) {
+		$id     = (int) $id;
+		$locale = Overrides::clean_locale( $locale );
+		if ( ! $id || '' === $locale || ! get_post( $id ) ) {
+			return array();
+		}
+		$marks = self::raw_meta( $id, self::AUTO );
+		$marks = is_array( $marks ) ? $marks : array();
+		$mine  = isset( $marks[ $locale ] ) && is_array( $marks[ $locale ] ) ? $marks[ $locale ] : array();
+		$now   = self::get( $id, $locale );
+		$put   = array();
+		foreach ( $data as $f => $v ) {
+			if ( ! in_array( $f, self::POST_FIELDS, true ) || ! is_scalar( $v ) || '' === trim( (string) $v ) ) {
+				continue;
+			}
+			$cur = $now[ $f ] ?? '';
+			// The same words as the original are no translation (a language without the theme's texts).
+			if ( self::same_words( (string) $v, self::original( $id, $f ) ) ) {
+				continue;
+			}
+			if ( 'slug' !== $f && 'elementor' !== $f && self::clean( $f, $v, true ) === $cur ) {
+				continue;
+			}
+			// The same words, on the original's elements: nothing new (a layout built again has new ids).
+			if ( 'elementor' === $f && '' !== $cur && self::same_words( $cur, (string) $v ) && Elementor_Texts::ids( (array) json_decode( $cur, true ) ) === Elementor_Texts::ids( (array) json_decode( (string) self::raw_meta( $id, '_elementor_data' ), true ) ) ) {
+				continue;
+			}
+			if ( '' === $cur || ( isset( $mine[ $f ] ) && md5( $cur ) === $mine[ $f ] ) ) {
+				$put[ $f ] = (string) $v;
+			}
+		}
+		if ( ! $put ) {
+			return array();
+		}
+		$stored = self::set( $id, $locale, $put, true, true );
+		foreach ( array_keys( $put ) as $f ) {
+			if ( isset( $stored[ $f ] ) ) {
+				$mine[ $f ] = md5( $stored[ $f ] );
+			}
+		}
+		$marks[ $locale ] = $mine;
+		update_post_meta( $id, self::AUTO, $marks );
+		return array_keys( $put );
+	}
+
+	/**
+	 * A post's own value of a translation field (the original).
+	 *
+	 * @param int    $id    Post.
+	 * @param string $field Field.
+	 * @return string
+	 */
+	public static function original( $id, $field ) {
+		$post = get_post( (int) $id );
+		if ( ! $post ) {
+			return '';
+		}
+		$cols = array(
+			'title'   => 'post_title',
+			'content' => 'post_content',
+			'excerpt' => 'post_excerpt',
+			'slug'    => 'post_name',
+		);
+		if ( isset( $cols[ $field ] ) ) {
+			return (string) $post->{$cols[ $field ]};
+		}
+		$meta = array_search( $field, self::META_FIELDS, true );
+		if ( false !== $meta ) {
+			$v = self::raw_meta( $post->ID, $meta );
+			return is_scalar( $v ) ? (string) $v : '';
+		}
+		if ( in_array( $field, self::COURSE_FIELDS, true ) ) {
+			$v = self::raw_meta( $post->ID, \YallaLMS\Courses\Course::META );
+			return is_array( $v ) && isset( $v[ $field ] ) && is_scalar( $v[ $field ] ) ? (string) $v[ $field ] : '';
+		}
+		return '';
+	}
+
+	/**
+	 * Whether two texts say the same words (markup, element ids and spacing aside).
+	 *
+	 * @param string $a Text or Elementor data.
+	 * @param string $b Text or Elementor data.
+	 * @return bool
+	 */
+	public static function same_words( $a, $b ) {
+		$words = function ( $t ) {
+			$t = (string) $t;
+			$d = '' !== $t && '[' === $t[0] ? json_decode( $t, true ) : null;
+			if ( is_array( $d ) ) {
+				$t = implode( ' ', Elementor_Texts::texts( $d ) );
+			}
+			$t = wp_strip_all_tags( html_entity_decode( $t, ENT_QUOTES, 'UTF-8' ) );
+			return trim( (string) preg_replace( '/\s+/u', ' ', $t ) );
+		};
+		return $words( $a ) === $words( $b );
+	}
+
+	/**
+	 * Fills the site's texts in a language (theme texts, site name), same rule
+	 * as fill(): a text someone changed is kept.
+	 *
+	 * @param string $locale Locale.
+	 * @param array  $data   name => text.
+	 * @return int How many were written.
+	 */
+	public static function fill_site( $locale, array $data ) {
+		$locale = Overrides::clean_locale( $locale );
+		if ( '' === $locale ) {
+			return 0;
+		}
+		$marks = get_option( self::SITE . 'auto', array() );
+		$marks = is_array( $marks ) ? $marks : array();
+		$mine  = isset( $marks[ $locale ] ) && is_array( $marks[ $locale ] ) ? $marks[ $locale ] : array();
+		$now   = self::site( $locale );
+		$n     = 0;
+		foreach ( $data as $k => $v ) {
+			$k    = sanitize_key( $k );
+			$v    = is_scalar( $v ) ? trim( sanitize_textarea_field( (string) $v ) ) : '';
+			$cur  = $now[ $k ] ?? '';
+			$orig = in_array( $k, array( 'blogname', 'blogdescription' ), true ) ? get_option( $k ) : get_theme_mod( $k );
+			if ( '' === $k || '' === $v || $v === $cur || ( is_string( $orig ) && trim( $orig ) === $v ) || ( '' !== $cur && ( ! isset( $mine[ $k ] ) || md5( $cur ) !== $mine[ $k ] ) ) ) {
+				continue;
+			}
+			$now[ $k ]  = $v;
+			$mine[ $k ] = md5( $v );
+			++$n;
+		}
+		if ( $n ) {
+			self::set_site( $locale, $now );
+			$marks[ $locale ] = $mine;
+			update_option( self::SITE . 'auto', $marks, false );
+		}
+		return $n;
+	}
+
+	/**
+	 * Fills a person's wording (instructor headline and bio), same rule as fill().
+	 *
+	 * @param int    $user   User.
+	 * @param string $locale Locale.
+	 * @param array  $data   headline, bio.
+	 * @return bool
+	 */
+	public static function fill_user( $user, $locale, array $data ) {
+		$locale = Overrides::clean_locale( $locale );
+		if ( '' === $locale || ! get_userdata( (int) $user ) ) {
+			return false;
+		}
+		$marks = get_user_meta( (int) $user, self::AUTO, true );
+		$marks = is_array( $marks ) ? $marks : array();
+		$mine  = isset( $marks[ $locale ] ) && is_array( $marks[ $locale ] ) ? $marks[ $locale ] : array();
+		$now   = self::get_user( $user, $locale );
+		$next  = $now;
+		$hit   = false;
+		foreach ( self::USER_FIELDS as $f ) {
+			$v   = isset( $data[ $f ] ) && is_scalar( $data[ $f ] ) ? trim( (string) $data[ $f ] ) : '';
+			$cur = $now[ $f ] ?? '';
+			if ( '' !== $v && $v !== $cur && ( '' === $cur || ( isset( $mine[ $f ] ) && md5( $cur ) === $mine[ $f ] ) ) ) {
+				$next[ $f ] = $v;
+				$hit        = true;
+			}
+		}
+		if ( ! $hit ) {
+			return false;
+		}
+		self::set_user( $user, $locale, $next );
+		foreach ( self::get_user( $user, $locale ) as $f => $v ) {
+			$mine[ $f ] = md5( $v );
+		}
+		$marks[ $locale ] = $mine;
+		update_user_meta( (int) $user, self::AUTO, $marks );
+		return true;
+	}
+
+	/**
+	 * Fills a term's wording (same rule as fill()).
+	 *
+	 * @param int    $id     Term.
+	 * @param string $locale Locale.
+	 * @param array  $data   name, description.
+	 * @return bool Whether anything was written.
+	 */
+	public static function fill_term( $id, $locale, array $data ) {
+		$id     = (int) $id;
+		$locale = Overrides::clean_locale( $locale );
+		if ( ! $id || '' === $locale || ! get_term( $id ) ) {
+			return false;
+		}
+		$marks = get_term_meta( $id, self::AUTO, true );
+		$marks = is_array( $marks ) ? $marks : array();
+		$mine  = isset( $marks[ $locale ] ) && is_array( $marks[ $locale ] ) ? $marks[ $locale ] : array();
+		$now   = self::get_term( $id, $locale );
+		$next  = $now;
+		$hit   = false;
+		foreach ( array( 'name', 'description' ) as $f ) {
+			$v   = isset( $data[ $f ] ) && is_scalar( $data[ $f ] ) ? (string) $data[ $f ] : '';
+			$cur = $now[ $f ] ?? '';
+			if ( '' !== trim( $v ) && self::clean( $f, $v ) !== $cur && ( '' === $cur || ( isset( $mine[ $f ] ) && md5( $cur ) === $mine[ $f ] ) ) ) {
+				$next[ $f ] = $v;
+				$hit        = true;
+			}
+		}
+		if ( ! $hit ) {
+			return false;
+		}
+		$stored = self::set_term( $id, $locale, $next );
+		foreach ( array( 'name', 'description' ) as $f ) {
+			if ( isset( $stored[ $f ] ) ) {
+				$mine[ $f ] = md5( $stored[ $f ] );
+			}
+		}
+		$marks[ $locale ] = $mine;
+		update_term_meta( $id, self::AUTO, $marks );
+		return true;
+	}
+
+	/**
+	 * Fills a course's section titles and summaries (same rule as fill()).
+	 *
+	 * @param int    $course Course.
+	 * @param string $locale Locale.
+	 * @param array  $rows   Section id => [ title, summary ].
+	 * @return bool
+	 */
+	public static function fill_topics( $course, $locale, array $rows ) {
+		$locale = Overrides::clean_locale( $locale );
+		if ( '' === $locale || ! get_post( (int) $course ) ) {
+			return false;
+		}
+		$marks = self::raw_meta( $course, self::AUTO );
+		$marks = is_array( $marks ) ? $marks : array();
+		$mine  = isset( $marks[ $locale ]['topics'] ) ? (string) $marks[ $locale ]['topics'] : '';
+		$now   = self::topic_rows( $course, $locale );
+		if ( $now && md5( (string) wp_json_encode( $now ) ) !== $mine ) {
+			return false;
+		}
+		$was = $now;
+		self::set_topic_rows( $course, $locale, $rows );
+		if ( self::topic_rows( $course, $locale ) === $was ) {
+			return false;
+		}
+		$marks[ $locale ]['topics'] = md5( (string) wp_json_encode( self::topic_rows( $course, $locale ) ) );
+		update_post_meta( (int) $course, self::AUTO, $marks );
+		return true;
+	}
+
+	/**
+	 * A person's wording (instructor headline and bio) in a language.
+	 *
+	 * @param int    $user   User.
+	 * @param string $locale Locale.
+	 * @return array<string, string>
+	 */
+	public static function get_user( $user, $locale ) {
+		$was       = self::$raw;
+		self::$raw = true;
+		$all       = get_user_meta( (int) $user, self::META, true );
+		self::$raw = $was;
+		$one       = is_array( $all ) && isset( $all[ $locale ] ) && is_array( $all[ $locale ] ) ? $all[ $locale ] : array();
+		return array_map( 'strval', array_intersect_key( $one, array_flip( self::USER_FIELDS ) ) );
+	}
+
+	/**
+	 * Saves a person's wording in a language.
+	 *
+	 * @param int    $user   User.
+	 * @param string $locale Locale.
+	 * @param array  $data   headline, bio.
+	 */
+	public static function set_user( $user, $locale, array $data ) {
+		$locale = Overrides::clean_locale( $locale );
+		if ( '' === $locale || ! get_userdata( (int) $user ) ) {
+			return;
+		}
+		$one = array();
+		foreach ( self::USER_FIELDS as $f ) {
+			if ( isset( $data[ $f ] ) ) {
+				$one[ $f ] = self::clean( $f, $data[ $f ] );
+			}
+		}
+		$one = array_filter( $one, 'strlen' );
+		$all = get_user_meta( (int) $user, self::META, true );
+		$all = is_array( $all ) ? $all : array();
+		if ( $one ) {
+			$all[ $locale ] = $one;
+		} else {
+			unset( $all[ $locale ] );
+		}
+		if ( $all ) {
+			update_user_meta( (int) $user, self::META, wp_slash( $all ) );
+		} else {
+			delete_user_meta( (int) $user, self::META );
+		}
 	}
 
 	/**
@@ -234,37 +646,57 @@ final class Content {
 	 * @return array<int, string>
 	 */
 	public static function topics( $course, $locale ) {
-		$all = get_post_meta( (int) $course, self::META . '_topics', true );
-		$one = is_array( $all ) && isset( $all[ $locale ] ) && is_array( $all[ $locale ] ) ? $all[ $locale ] : array();
 		$out = array();
-		foreach ( $one as $id => $title ) {
-			if ( (int) $id && is_scalar( $title ) && '' !== (string) $title ) {
-				$out[ (int) $id ] = (string) $title;
+		foreach ( self::topic_rows( $course, $locale ) as $id => $row ) {
+			if ( '' !== $row[0] ) {
+				$out[ $id ] = $row[0];
 			}
 		}
 		return $out;
 	}
 
 	/**
-	 * Saves a course's section titles in a language.
+	 * A course's sections in a language: section id => [ title, summary ].
 	 *
 	 * @param int    $course Course.
 	 * @param string $locale Locale.
-	 * @param array  $titles Section id => title.
+	 * @return array<int, array{0:string,1:string}>
 	 */
-	public static function set_topics( $course, $locale, array $titles ) {
+	public static function topic_rows( $course, $locale ) {
+		$all = self::raw_meta( (int) $course, self::META . '_topics' );
+		$one = is_array( $all ) && isset( $all[ $locale ] ) && is_array( $all[ $locale ] ) ? $all[ $locale ] : array();
+		$out = array();
+		foreach ( $one as $id => $v ) {
+			$row = is_array( $v ) ? array( (string) ( $v[0] ?? '' ), (string) ( $v[1] ?? '' ) ) : array( is_scalar( $v ) ? (string) $v : '', '' );
+			if ( (int) $id && ( '' !== $row[0] || '' !== $row[1] ) ) {
+				$out[ (int) $id ] = $row;
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Saves a course's sections in a language: section id => [ title, summary ].
+	 *
+	 * @param int    $course Course.
+	 * @param string $locale Locale.
+	 * @param array  $rows   Rows.
+	 */
+	public static function set_topic_rows( $course, $locale, array $rows ) {
 		$locale = Overrides::clean_locale( $locale );
 		if ( '' === $locale || ! get_post( (int) $course ) ) {
 			return;
 		}
 		$one = array();
-		foreach ( $titles as $id => $title ) {
-			$title = self::clean( 'title', $title );
-			if ( (int) $id && '' !== $title ) {
-				$one[ (int) $id ] = $title;
+		foreach ( $rows as $id => $row ) {
+			$row   = is_array( $row ) ? array_values( $row ) : array( $row );
+			$title = self::clean( 'title', $row[0] ?? '' );
+			$sum   = self::clean( 'seo_desc', $row[1] ?? '' );
+			if ( (int) $id && ( '' !== $title || '' !== $sum ) ) {
+				$one[ (int) $id ] = '' === $sum ? $title : array( $title, $sum );
 			}
 		}
-		$all = get_post_meta( (int) $course, self::META . '_topics', true );
+		$all = self::raw_meta( (int) $course, self::META . '_topics' );
 		$all = is_array( $all ) ? $all : array();
 		if ( $one ) {
 			$all[ $locale ] = $one;
@@ -276,6 +708,22 @@ final class Content {
 		} else {
 			delete_post_meta( (int) $course, self::META . '_topics' );
 		}
+	}
+
+	/**
+	 * Saves a course's section titles in a language.
+	 *
+	 * @param int    $course Course.
+	 * @param string $locale Locale.
+	 * @param array  $titles Section id => title.
+	 */
+	public static function set_topics( $course, $locale, array $titles ) {
+		$rows = self::topic_rows( $course, $locale );
+		$next = array();
+		foreach ( $titles as $id => $title ) {
+			$next[ (int) $id ] = array( $title, $rows[ (int) $id ][1] ?? '' );
+		}
+		self::set_topic_rows( $course, $locale, $next );
 	}
 
 	/**
@@ -292,6 +740,22 @@ final class Content {
 		}
 		$t = self::topics( $course, Languages::current() );
 		return $t[ (int) $topic ] ?? (string) $original;
+	}
+
+	/**
+	 * A section summary as visitors read it.
+	 *
+	 * @param int    $course   Course.
+	 * @param int    $topic    Section id.
+	 * @param string $original Original summary.
+	 * @return string
+	 */
+	public static function topic_summary( $course, $topic, $original ) {
+		if ( ! Languages::reading_other() ) {
+			return (string) $original;
+		}
+		$t = self::topic_rows( $course, Languages::current() );
+		return '' !== ( $t[ (int) $topic ][1] ?? '' ) ? $t[ (int) $topic ][1] : (string) $original;
 	}
 
 	/**
@@ -646,6 +1110,131 @@ final class Content {
 		// translated title and summary.
 		$v = '' !== $map[ $key ] ? ( $tr[ $map[ $key ] ] ?? '' ) : '';
 		return $single ? array( $v ) : ( '' === $v ? array() : array( $v ) );
+	}
+
+	/**
+	 * Texts kept in post meta, in the language: Elementor's page data, a
+	 * learning path's note, facts and outcomes, and a course's settings texts.
+	 * Elementor's cache of the original page is not used for a translated one.
+	 *
+	 * @param mixed  $value  Value so far.
+	 * @param int    $id     Post.
+	 * @param string $key    Meta key.
+	 * @param bool   $single Single value.
+	 * @return mixed
+	 */
+	public static function meta_text( $value, $id, $key, $single ) {
+		if ( null !== $value || self::$raw || ! is_string( $key ) ) {
+			return $value;
+		}
+		if ( isset( self::META_FIELDS[ $key ] ) ) {
+			$v = self::get( (int) $id, Languages::current() )[ self::META_FIELDS[ $key ] ] ?? '';
+			if ( '' === $v ) {
+				return $value;
+			}
+			unset( $single );
+			return array( $v );
+		}
+		if ( '_elementor_element_cache' === $key || '_elementor_page_assets' === $key ) {
+			return '' !== ( self::get( (int) $id, Languages::current() )['elementor'] ?? '' ) ? array( '' ) : $value;
+		}
+		if ( \YallaLMS\Courses\Course::META === $key ) {
+			$t = array_intersect_key( self::get( (int) $id, Languages::current() ), array_flip( self::COURSE_FIELDS ) );
+			if ( ! $t ) {
+				return $value;
+			}
+			$saved = self::raw_meta( (int) $id, $key );
+			if ( ! is_array( $saved ) ) {
+				return $value;
+			}
+			return array( array_merge( $saved, $t ) );
+		}
+		return $value;
+	}
+
+	/**
+	 * While a translated Elementor page is shown, Elementor's caches of the
+	 * page (written per element) are not saved: they belong to the original.
+	 *
+	 * @param mixed  $check Null to save.
+	 * @param int    $id    Post.
+	 * @param string $key   Meta key.
+	 * @return mixed
+	 */
+	public static function keep_caches( $check, $id, $key ) {
+		if ( null !== $check || ( '_elementor_element_cache' !== $key && '_elementor_page_assets' !== $key ) ) {
+			return $check;
+		}
+		return '' !== ( self::get( (int) $id, Languages::current() )['elementor'] ?? '' ) ? true : $check;
+	}
+
+	/**
+	 * An instructor's headline and bio in the language.
+	 *
+	 * @param mixed  $value  Value so far.
+	 * @param int    $user   User.
+	 * @param string $key    Meta key.
+	 * @param bool   $single Single value.
+	 * @return mixed
+	 */
+	public static function user_meta( $value, $user, $key, $single ) {
+		$map = array(
+			'yalla_headline' => 'headline',
+			'description'    => 'bio',
+			'first_name'     => 'first',
+			'last_name'      => 'last',
+		);
+		if ( null !== $value || self::$raw || ! is_string( $key ) || ! isset( $map[ $key ] ) ) {
+			return $value;
+		}
+		$v = self::get_user( (int) $user, Languages::current() )[ $map[ $key ] ] ?? '';
+		if ( '' === $v ) {
+			return $value;
+		}
+		unset( $single );
+		return array( $v );
+	}
+
+	/**
+	 * A person's name in the language read now (an instructor's name written
+	 * in each language).
+	 *
+	 * @param \WP_User|int $user User.
+	 * @return string
+	 */
+	public static function person_name( $user ) {
+		$u = $user instanceof \WP_User ? $user : get_userdata( (int) $user );
+		if ( ! $u ) {
+			return '';
+		}
+		$v = Languages::reading_other() ? ( self::get_user( $u->ID, Languages::current() )['name'] ?? '' ) : '';
+		return '' !== $v ? $v : (string) $u->display_name;
+	}
+
+	/**
+	 * the_author() in the language read now.
+	 *
+	 * @param string $name Name.
+	 * @return string
+	 */
+	public static function the_author( $name ) {
+		global $authordata;
+		return $authordata instanceof \WP_User && Languages::reading_other() ? self::person_name( $authordata ) : $name;
+	}
+
+	/**
+	 * get_the_author_meta( 'display_name' ) in the language read now.
+	 *
+	 * @param string $value   Name.
+	 * @param int    $user_id User.
+	 * @return string
+	 */
+	public static function author_name( $value, $user_id = 0 ) {
+		if ( ! $user_id || ! Languages::reading_other() ) {
+			return $value;
+		}
+		$v = self::get_user( (int) $user_id, Languages::current() )['name'] ?? '';
+		return '' !== $v ? $v : $value;
 	}
 
 	/**

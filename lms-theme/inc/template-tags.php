@@ -398,7 +398,7 @@ function yalla_theme_stars( $avg, $size = 14 ) {
 function yalla_theme_person_photo( $user_id, $css_class = '', $size = 'yalla-portrait' ) {
 	$photo = (int) get_user_meta( $user_id, 'yalla_photo', true );
 	$user  = get_userdata( $user_id );
-	$name  = $user ? $user->display_name : '';
+	$name  = $user ? yalla_theme_person_name( $user ) : '';
 	if ( $photo && wp_attachment_is_image( $photo ) ) {
 		return '<span class="yl-photo ' . esc_attr( $css_class ) . '">' . wp_get_attachment_image( $photo, $size, false, array( 'alt' => $name ) ) . '</span>';
 	}

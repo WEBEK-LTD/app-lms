@@ -54,7 +54,7 @@ final class Curriculum {
 				$topics[]                = array(
 					'id'      => (int) $r['id'],
 					'title'   => \YallaLMS\I18n\Content::topic_title( $course_id, (int) $r['id'], (string) $r['title'] ),
-					'summary' => (string) $r['summary'],
+					'summary' => \YallaLMS\I18n\Content::topic_summary( $course_id, (int) $r['id'], (string) $r['summary'] ),
 					'items'   => array(),
 				);
 			}
@@ -69,6 +69,22 @@ final class Curriculum {
 		}
 		self::$cache[ $course_id ] = $topics;
 		return $topics;
+	}
+
+	/**
+	 * A course's sections as saved (no translation): section id => [ title, summary ], in order.
+	 *
+	 * @param int $course_id Course.
+	 * @return array<int, array{0:string,1:string}>
+	 */
+	public static function topic_rows( $course_id ) {
+		global $wpdb;
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT id, title, summary FROM ' . self::table() . " WHERE course_id = %d AND item_type = 'topic' ORDER BY sort ASC, id ASC", (int) $course_id ), ARRAY_A ); // phpcs:ignore WordPress.DB
+		$out  = array();
+		foreach ( (array) $rows as $r ) {
+			$out[ (int) $r['id'] ] = array( (string) $r['title'], (string) $r['summary'] );
+		}
+		return $out;
 	}
 
 	/** Title, status, url and type-specific details of one item. */

@@ -2,14 +2,14 @@
 # This file is distributed under the Proprietary.
 msgid ""
 msgstr ""
-"Project-Id-Version: Yalla LMS 1.4.6\n"
+"Project-Id-Version: Yalla LMS 1.4.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yalla-lms\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T19:59:22+00:00\n"
+"POT-Creation-Date: 2026-12-03T21:46:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: yalla-lms\n"
@@ -301,6 +301,7 @@ msgid "Report"
 msgstr ""
 
 #: includes/admin/class-reports.php:373
+#: templates/admin/translations-edit.php:194
 #: assets/js/course-builder.js:563
 msgid "Summary"
 msgstr ""
@@ -603,7 +604,7 @@ msgstr ""
 #: templates/admin/live.php:331
 #: templates/admin/memberships.php:225
 #: templates/admin/team.php:255
-#: templates/admin/translations-content.php:163
+#: templates/admin/translations-content.php:169
 #: assets/js/exam-builder.js:1228
 msgid "Edit"
 msgstr ""
@@ -664,7 +665,7 @@ msgid "Not saved. Try again."
 msgstr ""
 
 #: includes/admin/class-yalla-admin.php:216
-#: templates/admin/translations-content.php:128
+#: templates/admin/translations-content.php:134
 #: templates/admin/translations-edit.php:95
 msgid "Original"
 msgstr ""
@@ -675,7 +676,7 @@ msgstr ""
 
 #: includes/admin/class-yalla-admin.php:218
 #: templates/admin/translations-content.php:81
-#: templates/admin/translations-content.php:159
+#: templates/admin/translations-content.php:165
 #: templates/admin/translations-texts.php:71
 msgid "Not translated yet"
 msgstr ""
@@ -713,7 +714,7 @@ msgstr ""
 #: templates/admin/exams.php:246
 #: templates/admin/live.php:355
 #: templates/admin/students.php:282
-#: templates/admin/translations-content.php:192
+#: templates/admin/translations-content.php:198
 #: templates/course/archive.php:167
 #: templates/learn/page.php:258
 #: assets/js/exam-builder.js:1232
@@ -727,7 +728,7 @@ msgstr ""
 #: templates/admin/exams.php:250
 #: templates/admin/live.php:371
 #: templates/admin/students.php:299
-#: templates/admin/translations-content.php:217
+#: templates/admin/translations-content.php:223
 #: templates/course/archive.php:168
 #: assets/js/exam-builder.js:1232
 msgid "Next"
@@ -742,7 +743,7 @@ msgstr ""
 #: templates/admin/exams.php:248
 #: templates/admin/live.php:357
 #: templates/admin/students.php:283
-#: templates/admin/translations-content.php:197
+#: templates/admin/translations-content.php:203
 #: assets/js/exam-builder.js:1232
 #, php-format,js-format
 msgid "Page %1$d of %2$d"
@@ -775,7 +776,8 @@ msgstr ""
 
 #: includes/admin/class-yalla-admin.php:332
 #: includes/courses/class-dashboard.php:69
-#: includes/demo/class-demo.php:412
+#: includes/demo/class-demo.php:414
+#: includes/i18n/class-fill.php:201
 #: includes/settings/schema-strings.php:781
 #: templates/admin/dashboard.php:45
 #: templates/dashboard/page.php:34
@@ -1195,7 +1197,8 @@ msgid "Your account will be deleted on %s. Sign in before then to cancel."
 msgstr ""
 
 #: includes/auth/class-account.php:489
-#: includes/demo/class-demo.php:414
+#: includes/demo/class-demo.php:416
+#: includes/i18n/class-fill.php:203
 msgid "Delete your account"
 msgstr ""
 
@@ -1551,7 +1554,8 @@ msgstr ""
 #: includes/auth/class-login-page.php:418
 #: includes/auth/class-login-page.php:549
 #: includes/auth/class-wp-login-guard.php:101
-#: includes/demo/class-demo.php:413
+#: includes/demo/class-demo.php:415
+#: includes/i18n/class-fill.php:202
 #: includes/protection/class-protection.php:254
 #: templates/auth/card.php:53
 #: templates/exam/page.php:679
@@ -1559,12 +1563,14 @@ msgid "Sign in"
 msgstr ""
 
 #: includes/auth/class-login-page.php:185
-#: includes/demo/class-demo.php:415
+#: includes/demo/class-demo.php:417
+#: includes/i18n/class-fill.php:204
 msgid "Student Registration"
 msgstr ""
 
 #: includes/auth/class-login-page.php:186
-#: includes/demo/class-demo.php:416
+#: includes/demo/class-demo.php:418
+#: includes/i18n/class-fill.php:205
 msgid "Instructor Registration"
 msgstr ""
 
@@ -2861,7 +2867,7 @@ msgstr ""
 msgid "This course is full."
 msgstr ""
 
-#: includes/courses/class-curriculum.php:166
+#: includes/courses/class-curriculum.php:182
 msgid "Every topic needs a title."
 msgstr ""
 
@@ -3360,7 +3366,7 @@ msgid "Show a public page with completed courses and certificates"
 msgstr ""
 
 #: includes/courses/class-staff-preview.php:118
-#: includes/demo/class-demo.php:1632
+#: includes/demo/class-demo.php:1634
 #: includes/payments/class-marketplace.php:576
 #: includes/payments/class-marketplace.php:644
 msgid "Only administrators can do this."
@@ -3418,8 +3424,8 @@ msgid "Activate Yalla LMS first. Demo content needs the course features."
 msgstr ""
 
 #: includes/demo/class-demo.php:120
-#: includes/demo/class-demo.php:1308
-#: includes/demo/class-demo.php:1381
+#: includes/demo/class-demo.php:1310
+#: includes/demo/class-demo.php:1383
 msgid "Your Yallapp plan has ended, so the site is read-only. Renew it from your Yallapp dashboard."
 msgstr ""
 
@@ -3558,43 +3564,43 @@ msgstr ""
 #. translators: %s: alt text of a picture in a lesson or post
 #. translators: %s: course, post or path title
 #. translators: %s: instructor name
-#: includes/demo/class-demo.php:794
-#: includes/demo/class-demo.php:849
-#: includes/demo/class-demo.php:902
-#: includes/demo/class-demo.php:1337
+#: includes/demo/class-demo.php:796
+#: includes/demo/class-demo.php:851
+#: includes/demo/class-demo.php:904
+#: includes/demo/class-demo.php:1339
 #, php-format
 msgid "Demo: %s"
 msgstr ""
 
-#: includes/demo/class-demo.php:1305
-#: includes/demo/class-demo.php:1378
+#: includes/demo/class-demo.php:1307
+#: includes/demo/class-demo.php:1380
 msgid "There is no demo content on this site."
 msgstr ""
 
 #. translators: %s: list such as "6 courses, 22 lessons"
-#: includes/demo/class-demo.php:1655
+#: includes/demo/class-demo.php:1657
 #, php-format
 msgid "Demo content imported: %s."
 msgstr ""
 
-#: includes/demo/class-demo.php:1657
+#: includes/demo/class-demo.php:1659
 msgid "Photos for this template could not be downloaded, so drawn covers were used. Try again later with “Download photos again”."
 msgstr ""
 
 #. translators: %d: number of images
-#: includes/demo/class-demo.php:1669
+#: includes/demo/class-demo.php:1671
 #, php-format
 msgid "Photos downloaded: %d image updated."
 msgid_plural "Photos downloaded: %d images updated."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/demo/class-demo.php:1675
+#: includes/demo/class-demo.php:1677
 msgid "Tick the box to confirm, then remove the demo content."
 msgstr ""
 
 #. translators: %s: list such as "6 courses, 22 lessons"
-#: includes/demo/class-demo.php:1682
+#: includes/demo/class-demo.php:1684
 #, php-format
 msgid "Demo content removed: %s."
 msgstr ""
@@ -4434,73 +4440,87 @@ msgstr ""
 msgid "Give the category a name."
 msgstr ""
 
-#: includes/i18n/class-content-admin.php:44
+#: includes/i18n/class-content-admin.php:45
 msgid "Only administrators can change the site’s languages."
 msgstr ""
 
-#: includes/i18n/class-content-admin.php:65
+#: includes/i18n/class-content-admin.php:67
 msgid "Choose at least one more language so visitors can switch."
 msgstr ""
 
-#: includes/i18n/class-content-admin.php:65
+#: includes/i18n/class-content-admin.php:67
 msgid "Languages saved."
 msgstr ""
 
-#: includes/i18n/class-content-admin.php:95
-#: includes/i18n/class-content-admin.php:133
+#: includes/i18n/class-content-admin.php:74
+#: includes/i18n/class-content-admin.php:109
+#: includes/i18n/class-content-admin.php:183
 #: includes/i18n/class-translations-admin.php:55
 #: includes/i18n/class-translations-admin.php:77
 #: includes/i18n/class-translations-admin.php:105
 msgid "You can’t edit translations."
 msgstr ""
 
-#: includes/i18n/class-content-admin.php:113
-#: includes/i18n/class-content-admin.php:142
+#. translators: %d: number of pages, courses, menu items and other texts
+#: includes/i18n/class-content-admin.php:79
+#, php-format
+msgid "%d item filled in. Translations someone wrote or changed were kept."
+msgid_plural "%d items filled in. Translations someone wrote or changed were kept."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of pages, courses, menu items and other texts
+#: includes/i18n/class-content-admin.php:79
+msgid "Everything Yalla can fill in is already translated."
+msgstr ""
+
+#: includes/i18n/class-content-admin.php:127
+#: includes/i18n/class-content-admin.php:192
 msgid "Choose one of the site’s other languages."
 msgstr ""
 
-#: includes/i18n/class-content-admin.php:125
+#: includes/i18n/class-content-admin.php:150
 #: templates/admin/translations-edit.php:25
 msgid "That item was not found."
 msgstr ""
 
-#: includes/i18n/class-content-admin.php:127
-#: includes/i18n/class-content-admin.php:148
+#: includes/i18n/class-content-admin.php:152
+#: includes/i18n/class-content-admin.php:198
 msgid "Translation saved."
 msgstr ""
 
-#: includes/i18n/class-content-admin.php:188
+#: includes/i18n/class-content-admin.php:238
 msgid "Home page title in search results"
 msgstr ""
 
-#: includes/i18n/class-content-admin.php:189
+#: includes/i18n/class-content-admin.php:239
 msgid "Home page description in search results"
 msgstr ""
 
-#: includes/i18n/class-content-admin.php:218
+#: includes/i18n/class-content-admin.php:268
 msgid "Menus"
 msgstr ""
 
-#: includes/i18n/class-content-admin.php:219
+#: includes/i18n/class-content-admin.php:269
 msgid "Site name and theme texts"
 msgstr ""
 
-#: includes/i18n/class-content-admin.php:265
+#: includes/i18n/class-content-admin.php:315
 #: templates/admin/dashboard.php:272
 msgid "(no title)"
 msgstr ""
 
 #. translators: %s: language name
-#: includes/i18n/class-content.php:865
+#: includes/i18n/class-content.php:1454
 #, php-format
 msgid "You are translating into %s. Saving keeps this translation; the original stays as it is."
 msgstr ""
 
-#: includes/i18n/class-content.php:875
+#: includes/i18n/class-content.php:1464
 msgid "Back to Translations"
 msgstr ""
 
-#: includes/i18n/class-languages.php:726
+#: includes/i18n/class-languages.php:804
 #: templates/admin/campaigns.php:413
 #: templates/admin/translations-content.php:61
 #: templates/admin/translations-texts.php:52
@@ -6167,6 +6187,7 @@ msgstr ""
 #: includes/marketing/class-templates.php:224
 #: includes/seo/class-auto.php:959
 #: includes/seo/class-auto.php:967
+#: templates/admin/translations-edit.php:198
 msgid "What you will learn"
 msgstr ""
 
@@ -7695,6 +7716,7 @@ msgid "Why it matters"
 msgstr ""
 
 #: includes/seo/class-auto.php:959
+#: templates/admin/translations-edit.php:200
 msgid "Who this course is for"
 msgstr ""
 
@@ -7886,7 +7908,7 @@ msgstr ""
 
 #: includes/seo/class-metabox.php:195
 #: includes/seo/class-metabox.php:349
-#: templates/admin/translations-edit.php:163
+#: templates/admin/translations-edit.php:224
 #: assets/js/course-builder.js:428
 msgid "SEO title"
 msgstr ""
@@ -9809,6 +9831,7 @@ msgid "Benefits"
 msgstr ""
 
 #: includes/settings/schema-strings.php:365
+#: templates/admin/translations-edit.php:199
 #: templates/course/single.php:309
 #: assets/js/course-builder.js:406
 msgid "Requirements"
@@ -12853,7 +12876,7 @@ msgstr ""
 
 #: templates/admin/assignments.php:146
 #: templates/admin/certificates.php:189
-#: templates/admin/translations-content.php:165
+#: templates/admin/translations-content.php:171
 msgid "View"
 msgstr ""
 
@@ -15615,9 +15638,9 @@ msgstr ""
 
 #: templates/admin/seo.php:301
 #: templates/admin/seo.php:501
-#: templates/admin/translations-edit.php:120
-#: templates/admin/translations-edit.php:132
-#: templates/admin/translations-edit.php:135
+#: templates/admin/translations-edit.php:151
+#: templates/admin/translations-edit.php:163
+#: templates/admin/translations-edit.php:166
 #: templates/admin/translations.php:17
 msgid "Content"
 msgstr ""
@@ -17056,37 +17079,45 @@ msgid "Find by title"
 msgstr ""
 
 #: templates/admin/translations-content.php:82
-#: templates/admin/translations-content.php:157
+#: templates/admin/translations-content.php:163
 msgid "Translated"
 msgstr ""
 
-#: templates/admin/translations-content.php:93
+#: templates/admin/translations-content.php:90
+msgid "Fill in Yalla’s own texts"
+msgstr ""
+
+#: templates/admin/translations-content.php:91
+msgid "The starter pages, menus, theme texts and demo content get their wording in each language from Yalla LMS and the theme. What someone translated or changed is kept."
+msgstr ""
+
+#: templates/admin/translations-content.php:99
 msgid "Site name"
 msgstr ""
 
-#: templates/admin/translations-content.php:94
+#: templates/admin/translations-content.php:100
 msgid "Tagline"
 msgstr ""
 
-#: templates/admin/translations-content.php:113
+#: templates/admin/translations-content.php:119
 msgid "Leave a field empty to show the original."
 msgstr ""
 
-#: templates/admin/translations-content.php:114
-#: templates/admin/translations-edit.php:171
+#: templates/admin/translations-content.php:120
+#: templates/admin/translations-edit.php:232
 msgid "Save translation"
 msgstr ""
 
-#: templates/admin/translations-content.php:124
+#: templates/admin/translations-content.php:130
 msgid "Nothing here."
 msgstr ""
 
-#: templates/admin/translations-content.php:163
+#: templates/admin/translations-content.php:169
 msgid "Translate"
 msgstr ""
 
 #: templates/admin/translations-edit.php:50
-#: templates/admin/translations-edit.php:121
+#: templates/admin/translations-edit.php:152
 msgid "Empty"
 msgstr ""
 
@@ -17115,39 +17146,68 @@ msgstr ""
 msgid "Excerpt"
 msgstr ""
 
+#: templates/admin/translations-edit.php:124
+msgid "Page built with Elementor: its texts"
+msgstr ""
+
 #: templates/admin/translations-edit.php:125
+msgid "Each text of the page, in order. The design stays the original’s; leave a text empty to show the original there."
+msgstr ""
+
+#: templates/admin/translations-edit.php:148
+msgid "Content shown without Elementor"
+msgstr ""
+
+#: templates/admin/translations-edit.php:156
 msgid "This content is made of blocks. Translate it in the block editor: you see the page as it looks and change only the words. Saving there keeps the translation; the original stays as it is."
 msgstr ""
 
-#: templates/admin/translations-edit.php:126
+#: templates/admin/translations-edit.php:157
 msgid "Translate in the block editor"
 msgstr ""
 
-#: templates/admin/translations-edit.php:128
+#: templates/admin/translations-edit.php:159
 msgid "Content translated"
 msgstr ""
 
-#: templates/admin/translations-edit.php:131
+#: templates/admin/translations-edit.php:162
 msgid "Edit the content’s code instead"
 msgstr ""
 
-#: templates/admin/translations-edit.php:136
+#: templates/admin/translations-edit.php:167
 msgid "Keep the lines that start with <!-- wp: as they are; translate the words between them."
 msgstr ""
 
-#: templates/admin/translations-edit.php:159
+#: templates/admin/translations-edit.php:192
 msgid "Section"
 msgstr ""
 
-#: templates/admin/translations-edit.php:164
+#: templates/admin/translations-edit.php:201
+#: assets/js/course-builder.js:405
+msgid "Materials included"
+msgstr ""
+
+#: templates/admin/translations-edit.php:212
+msgid "Note under the price"
+msgstr ""
+
+#: templates/admin/translations-edit.php:213
+msgid "Facts (one per line)"
+msgstr ""
+
+#: templates/admin/translations-edit.php:214
+msgid "What you will be able to do (one per line)"
+msgstr ""
+
+#: templates/admin/translations-edit.php:225
 msgid "SEO description"
 msgstr ""
 
-#: templates/admin/translations-edit.php:169
+#: templates/admin/translations-edit.php:230
 msgid "Leave a field empty to show the original there."
 msgstr ""
 
-#: templates/admin/translations-edit.php:176
+#: templates/admin/translations-edit.php:237
 msgid "View in this language"
 msgstr ""
 
@@ -20051,10 +20111,6 @@ msgstr ""
 #: assets/js/course-builder.js:404
 #, js-format
 msgid "Lesson videos add up to %s."
-msgstr ""
-
-#: assets/js/course-builder.js:405
-msgid "Materials included"
 msgstr ""
 
 #: assets/js/course-builder.js:405

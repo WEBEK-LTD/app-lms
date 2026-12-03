@@ -113,9 +113,40 @@ $yl_area  = function ( $name, $value, $label, $original, $rows = 3 ) use ( $yl_r
 			if ( post_type_supports( $yl_post->post_type, 'excerpt' ) || 'product' === $yl_post->post_type ) {
 				$yl_row( 'product' === $yl_post->post_type ? __( 'Short description', 'yalla-lms' ) : __( 'Excerpt', 'yalla-lms' ), wp_strip_all_tags( $yl_post->post_excerpt ), $yl_area( 'excerpt', $yl_t['excerpt'] ?? '', __( 'Excerpt', 'yalla-lms' ), $yl_post->post_excerpt, 3 ) );
 			}
+			// An Elementor page: its words, element by element.
+			$yl_el    = 'builder' === get_post_meta( $yl_post->ID, '_elementor_edit_mode', true ) ? json_decode( (string) Content::raw_meta( $yl_post->ID, '_elementor_data' ), true ) : null;
+			$yl_is_el = is_array( $yl_el ) && $yl_el;
+			if ( $yl_is_el ) {
+				$yl_el_tr = json_decode( (string) ( $yl_t['elementor'] ?? '' ), true );
+				$yl_el_tr = is_array( $yl_el_tr ) ? \YallaLMS\I18n\Elementor_Texts::texts( $yl_el_tr ) : array();
+				?>
+	<details class="yli-el" open>
+		<summary><?php esc_html_e( 'Page built with Elementor: its texts', 'yalla-lms' ); ?></summary>
+		<p class="yli-hint"><?php esc_html_e( 'Each text of the page, in order. The design stays the original’s; leave a text empty to show the original there.', 'yalla-lms' ); ?></p>
+				<?php
+				foreach ( \YallaLMS\I18n\Elementor_Texts::texts( $yl_el ) as $yl_place => $yl_text ) {
+					$yl_key   = (string) preg_replace( '/^.*\//', '', (string) preg_replace( '/#.*$/', '', $yl_place ) );
+					$yl_label = ucfirst( str_replace( '_', ' ', $yl_key ) );
+					$yl_html  = wp_strip_all_tags( $yl_text ) !== $yl_text;
+					$yl_long  = $yl_html || strlen( $yl_text ) > 90;
+					$yl_val   = $yl_el_tr[ $yl_place ] ?? '';
+					$yl_name  = 'tr_el[' . $yl_place . ']';
+					$yl_field = $yl_long
+						? '<textarea class="yl-field" rows="' . ( $yl_html ? 5 : 3 ) . '" name="' . esc_attr( $yl_name ) . '" dir="' . esc_attr( $yl_rtl ) . '" aria-label="' . esc_attr( $yl_label ) . '" data-yli-orig="' . esc_attr( $yl_text ) . '">' . esc_textarea( $yl_val ) . '</textarea>'
+						: '<input class="yl-field" name="' . esc_attr( $yl_name ) . '" value="' . esc_attr( $yl_val ) . '" dir="' . esc_attr( $yl_rtl ) . '" aria-label="' . esc_attr( $yl_label ) . '" data-yli-orig="' . esc_attr( $yl_text ) . '">';
+					$yl_row( $yl_label, wp_strip_all_tags( $yl_text ), $yl_field );
+				}
+				?>
+	</details>
+				<?php
+			}
 			$yl_blocks = has_blocks( $yl_post->post_content );
 			$yl_be     = $yl_blocks && use_block_editor_for_post( $yl_post ) && current_user_can( 'edit_post', $yl_post->ID );
 			?>
+			<?php if ( $yl_is_el ) : ?>
+	<details class="yli-el">
+		<summary><?php esc_html_e( 'Content shown without Elementor', 'yalla-lms' ); ?></summary>
+			<?php endif; ?>
 	<div class="yli-pair yli-content">
 		<div class="yli-orig"><span class="yli-lbl"><?php esc_html_e( 'Content', 'yalla-lms' ); ?></span>
 			<div class="yli-text yli-prose" dir="auto"><?php echo '' !== trim( $yl_post->post_content ) ? wp_kses_post( $yl_blocks ? do_blocks( $yl_post->post_content ) : wpautop( $yl_post->post_content ) ) : '<span class="yli-none">' . esc_html__( 'Empty', 'yalla-lms' ) . '</span>'; ?></div>
@@ -151,12 +182,42 @@ $yl_area  = function ( $name, $value, $label, $original, $rows = 3 ) use ( $yl_r
 			<?php endif; ?>
 		</div>
 	</div>
+			<?php if ( $yl_is_el ) : ?>
+	</details>
+			<?php endif; ?>
 			<?php
 			if ( \YallaLMS\Courses\Post_Types::COURSE === $yl_post->post_type ) {
-				$yl_mine = Content::topics( $yl_post->ID, $yl_locale );
-				foreach ( \YallaLMS\Courses\Curriculum::tree( $yl_post->ID ) as $yl_topic ) {
-					$yl_tid = (int) $yl_topic['id'];
-					$yl_row( __( 'Section', 'yalla-lms' ), (string) $yl_topic['title'], '<input class="yl-field" name="tr_topics[' . $yl_tid . ']" value="' . esc_attr( $yl_mine[ $yl_tid ] ?? '' ) . '" dir="' . esc_attr( $yl_rtl ) . '" aria-label="' . esc_attr__( 'Section', 'yalla-lms' ) . '" data-yli-orig="' . esc_attr( (string) $yl_topic['title'] ) . '">' );
+				$yl_mine = Content::topic_rows( $yl_post->ID, $yl_locale );
+				foreach ( \YallaLMS\Courses\Curriculum::topic_rows( $yl_post->ID ) as $yl_tid => $yl_topic ) {
+					$yl_row( __( 'Section', 'yalla-lms' ), $yl_topic[0], '<input class="yl-field" name="tr_topics[' . (int) $yl_tid . ']" value="' . esc_attr( $yl_mine[ $yl_tid ][0] ?? '' ) . '" dir="' . esc_attr( $yl_rtl ) . '" aria-label="' . esc_attr__( 'Section', 'yalla-lms' ) . '" data-yli-orig="' . esc_attr( $yl_topic[0] ) . '">' );
+					if ( '' !== trim( $yl_topic[1] ) || '' !== ( $yl_mine[ $yl_tid ][1] ?? '' ) ) {
+						$yl_row( __( 'Summary', 'yalla-lms' ), $yl_topic[1], '<textarea class="yl-field" rows="2" name="tr_sums[' . (int) $yl_tid . ']" dir="' . esc_attr( $yl_rtl ) . '" aria-label="' . esc_attr__( 'Summary', 'yalla-lms' ) . '" data-yli-orig="' . esc_attr( $yl_topic[1] ) . '">' . esc_textarea( $yl_mine[ $yl_tid ][1] ?? '' ) . '</textarea>' );
+					}
+				}
+				$yl_lists = array(
+					'benefits'     => __( 'What you will learn', 'yalla-lms' ),
+					'requirements' => __( 'Requirements', 'yalla-lms' ),
+					'audience'     => __( 'Who this course is for', 'yalla-lms' ),
+					'materials'    => __( 'Materials included', 'yalla-lms' ),
+				);
+				foreach ( $yl_lists as $yl_f => $yl_label ) {
+					$yl_o = Content::original( $yl_post->ID, $yl_f );
+					if ( '' !== trim( $yl_o ) || '' !== ( $yl_t[ $yl_f ] ?? '' ) ) {
+						$yl_row( $yl_label, $yl_o, $yl_area( $yl_f, $yl_t[ $yl_f ] ?? '', $yl_label, $yl_o, 4 ) );
+					}
+				}
+			}
+			if ( 'yalla_path' === $yl_post->post_type ) {
+				$yl_path = array(
+					'note'     => __( 'Note under the price', 'yalla-lms' ),
+					'facts'    => __( 'Facts (one per line)', 'yalla-lms' ),
+					'outcomes' => __( 'What you will be able to do (one per line)', 'yalla-lms' ),
+				);
+				foreach ( $yl_path as $yl_f => $yl_label ) {
+					$yl_o = Content::original( $yl_post->ID, $yl_f );
+					if ( '' !== trim( $yl_o ) || '' !== ( $yl_t[ $yl_f ] ?? '' ) ) {
+						$yl_row( $yl_label, $yl_o, 'note' === $yl_f ? $yl_input( $yl_f, $yl_t[ $yl_f ] ?? '', $yl_label, $yl_o ) : $yl_area( $yl_f, $yl_t[ $yl_f ] ?? '', $yl_label, $yl_o, 4 ) );
+					}
 				}
 			}
 			if ( is_post_type_viewable( $yl_post->post_type ) ) {

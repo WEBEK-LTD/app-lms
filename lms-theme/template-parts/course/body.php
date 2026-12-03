@@ -231,7 +231,7 @@ if ( $yalla_news ) {
 			<div class="yl-cins-p">
 				<?php echo yalla_theme_person_photo( $yalla_u->ID, 'yl-cins-img', 'thumbnail' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 				<div>
-					<h2 class="yl-h4"><a href="<?php echo esc_url( yalla_theme_instructor_url( $yalla_u->ID ) ); ?>"><?php echo esc_html( $yalla_u->display_name ); ?></a></h2>
+					<h2 class="yl-h4"><a href="<?php echo esc_url( yalla_theme_instructor_url( $yalla_u->ID ) ); ?>"><?php echo esc_html( yalla_theme_person_name( $yalla_u ) ); ?></a></h2>
 					<p class="yl-mut"><?php echo wp_kses( yalla_theme_bidi_join( $yalla_bits ), array( 'bdi' => array() ) ); ?></p>
 				</div>
 			</div>

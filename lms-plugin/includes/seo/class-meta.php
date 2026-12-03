@@ -300,7 +300,7 @@ final class Meta {
 			}
 			$author = get_userdata( (int) $post->post_author );
 			if ( $author ) {
-				$vars['%instructor%'] = $author->display_name;
+				$vars['%instructor%'] = \YallaLMS\I18n\Content::person_name( $author );
 			}
 		}
 		$paged = max( (int) get_query_var( 'paged' ), (int) get_query_var( 'page' ) );

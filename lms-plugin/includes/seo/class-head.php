@@ -72,7 +72,7 @@ final class Head {
 		}
 		$user = self::profile_user();
 		if ( $user ) {
-			return Meta::render( str_replace( '%title%', $user->display_name, (string) Seo::opt( 'tpl_author' ) ) );
+			return Meta::render( str_replace( '%title%', \YallaLMS\I18n\Content::person_name( $user ), (string) Seo::opt( 'tpl_author' ) ) );
 		}
 		$post = self::current_post();
 		if ( $post ) {
@@ -85,7 +85,7 @@ final class Head {
 		}
 		if ( is_author() ) {
 			$a = get_queried_object();
-			return Meta::render( str_replace( '%title%', $a ? $a->display_name : '', (string) Seo::opt( 'tpl_author' ) ) );
+			return Meta::render( str_replace( '%title%', $a ? \YallaLMS\I18n\Content::person_name( $a ) : '', (string) Seo::opt( 'tpl_author' ) ) );
 		}
 		if ( is_post_type_archive() ) {
 			$pt  = get_queried_object();

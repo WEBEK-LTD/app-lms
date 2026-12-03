@@ -96,6 +96,23 @@ final class Languages {
 	}
 
 	/**
+	 * Turns on content in several languages with one more language, on a site
+	 * whose languages were never chosen. A site whose languages were chosen
+	 * (even turned off) is left as it is.
+	 *
+	 * @param string $locale Locale.
+	 * @return bool Whether the language was turned on.
+	 */
+	public static function offer( $locale ) {
+		$locale = Overrides::clean_locale( $locale );
+		if ( '' === $locale || self::default_locale() === $locale || false !== get_option( self::OPTION, false ) ) {
+			return false;
+		}
+		Overrides::add_language( $locale );
+		return (bool) self::save( true, array( $locale => '' ) );
+	}
+
+	/**
 	 * A URL code: lower-case letters, digits and "-", 2 to 10 long; not a
 	 * word WordPress uses in its own addresses.
 	 *
@@ -675,6 +692,66 @@ final class Languages {
 			return array() !== Content::get_term( (int) $obj->term_id, $locale );
 		}
 		return true;
+	}
+
+	/**
+	 * Links to this site's own pages inside content (a page's text, Elementor
+	 * output) lead to the same pages in the language being read: the page's
+	 * address in that language, or the same address with the language code.
+	 *
+	 * @param string $html Content.
+	 * @return string
+	 */
+	public static function localize_links( $html ) {
+		if ( ! self::reading_other() || ! is_string( $html ) || false === strpos( $html, 'href' ) ) {
+			return $html;
+		}
+		$home = untrailingslashit( set_url_scheme( (string) get_option( 'home' ), 'http' ) );
+		$host = preg_quote( (string) preg_replace( '#^http://#', '', $home ), '#' );
+		return (string) preg_replace_callback(
+			'#(\shref=)(["\'])(https?://' . $host . ')(/[^"\'\#?]*)?([^"\']*)\2#i',
+			function ( $m ) {
+				$path = '' !== $m[4] ? $m[4] : '/';
+				$url  = self::localize_url( $m[3] . $path, $path );
+				return $m[1] . $m[2] . esc_url( $url . $m[5] ) . $m[2];
+			},
+			$html
+		);
+	}
+
+	/**
+	 * One address of this site in the language being read.
+	 *
+	 * @param string $url  Address without query.
+	 * @param string $path Its path.
+	 * @return string
+	 */
+	private static function localize_url( $url, $path ) {
+		static $seen = array();
+		if ( isset( $seen[ $url ] ) ) {
+			return $seen[ $url ];
+		}
+		$base  = (string) wp_parse_url( (string) get_option( 'home' ), PHP_URL_PATH );
+		$rest  = ltrim( (string) substr( $path, strlen( rtrim( $base, '/' ) ) ), '/' );
+		$out   = $url;
+		$skip  = array( 'wp-content', 'wp-admin', 'wp-json', 'wp-includes', 'wp-login.php', 'xmlrpc.php', 'feed' );
+		$first = (string) strtok( $rest, '/' );
+		if ( in_array( $first, $skip, true ) || '' !== self::locale_of_slug( $first ) ) {
+			$seen[ $url ] = $url;
+			return $url;
+		}
+		// WordPress finds the post from the address without a language code.
+		self::$plain = true;
+		$id          = function_exists( 'url_to_postid' ) ? (int) url_to_postid( $url ) : 0;
+		self::$plain = false;
+		if ( $id ) {
+			$link = (string) get_permalink( $id );
+			$out  = '' !== $link ? $link : self::with_lang( $url, self::current() );
+		} else {
+			$out = self::with_lang( $url, self::current() );
+		}
+		$seen[ $url ] = $out;
+		return $out;
 	}
 
 	/**
