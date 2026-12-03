@@ -244,6 +244,79 @@ class Plugin {
 	}
 
 	/**
+	 * 240 The `ADAPTER_ID` of an LMS adapter added through `yallapp_lms_adapter` that serves the
+	 * app in place of the detected plugin's own adapter (Yalla LMS: `yalla_lms`), or ''. An id
+	 * must be a plain slug of at most 64 characters (the platform's limit). Pure.
+	 *
+	 * @param array|null  $detected Detector::lms().
+	 * @param object|null $adapter  Plugin::lms().
+	 * @return string
+	 */
+	private static function serving_adapter_id( $detected, $adapter ) {
+		if ( ! is_object( $adapter ) ) {
+			return '';
+		}
+		$class = get_class( $adapter );
+		if ( $detected && isset( self::LMS_ADAPTERS[ $detected['id'] ] ) && ltrim( self::LMS_ADAPTERS[ $detected['id'] ], '\\' ) === $class ) {
+			return '';
+		}
+		$id = defined( $class . '::ADAPTER_ID' ) && is_string( constant( $class . '::ADAPTER_ID' ) ) ? constant( $class . '::ADAPTER_ID' ) : '';
+		return preg_match( '/^[a-z0-9_-]{1,64}$/', $id ) ? $id : '';
+	}
+
+	/**
+	 * 240 The site's LMS id for the license check: what serves the app. An adapter added through
+	 * `yallapp_lms_adapter` that declares its ADAPTER_ID wins (Yalla LMS: `yalla_lms`, even beside
+	 * a detected plugin it serves in place of); else the detected plugin's id; else ''. Pure.
+	 *
+	 * @param array|null  $detected Detector::lms().
+	 * @param object|null $adapter  Plugin::lms().
+	 * @return string
+	 */
+	public static function lms_id( $detected, $adapter ) {
+		$id = self::serving_adapter_id( $detected, $adapter );
+		if ( '' !== $id ) {
+			return $id;
+		}
+		return $detected ? (string) $detected['id'] : '';
+	}
+
+	/**
+	 * 240 The LMS the Compatibility card shows: what serves the app. An adapter added through
+	 * `yallapp_lms_adapter` that declares its ADAPTER_ID (it works, so it's compatible), by its
+	 * ADAPTER_NAME or its class's short name, with its ADAPTER_VERSION, and the detected plugin
+	 * it serves in place of as `also`; else the detected plugin; else an adapter without an id
+	 * when nothing is detected; else null. Pure.
+	 *
+	 * @param array|null  $detected Detector::lms().
+	 * @param object|null $adapter  Plugin::lms().
+	 * @return array|null { name, version, supported, pro, filtered, also }
+	 */
+	public static function lms_status( $detected, $adapter ) {
+		$serves = '' !== self::serving_adapter_id( $detected, $adapter );
+		if ( $detected && ! $serves ) {
+			return $detected + array(
+				'filtered' => false,
+				'also'     => '',
+			);
+		}
+		if ( ! is_object( $adapter ) ) {
+			return null;
+		}
+		$class = get_class( $adapter );
+		$named = defined( $class . '::ADAPTER_NAME' ) && is_string( constant( $class . '::ADAPTER_NAME' ) ) ? trim( constant( $class . '::ADAPTER_NAME' ) ) : '';
+		$short = substr( (string) strrchr( '\\' . $class, '\\' ), 1 );
+		return array(
+			'name'      => '' !== $named ? $named : $short,
+			'version'   => (string) self::adapter_version( $adapter ),
+			'supported' => true,
+			'pro'       => false,
+			'filtered'  => true,
+			'also'      => $detected ? trim( $detected['name'] . ' ' . $detected['version'] ) : '',
+		);
+	}
+
+	/**
 	 * The booking plugin adapter, or null when the site has no supported booking plugin.
 	 *
 	 * @return Bookings\Booking_Adapter|null

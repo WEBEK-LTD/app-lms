@@ -17,6 +17,16 @@ describe("30 what the WordPress site runs and whether the app's type fits it", (
     expect(siteRunsLine(siteMatch(app("news"), facts(null, "", "")))).toBe("Your website has no course, shop or booking plugin.");
   });
 
+  it("240 Yalla LMS (sent as yalla_lms by plugin 0.4.55) is a course plugin: an Academy app fits, a Store app is pointed to Academy", () => {
+    expect(pluginName("yalla_lms")).toBe("Yalla LMS");
+    expect(siteMatch(app("lms"), facts("yalla_lms", "", ""))).toMatchObject({ reported: true, runs: ["Yalla LMS"], warning: null, suggest: null });
+    expect(siteMatch(app("lms"), facts("yalla_lms", "woocommerce", "")).runs).toEqual(["Yalla LMS", "WooCommerce"]);
+    expect(siteMatch(app("store"), facts("yalla_lms", "", ""))).toMatchObject({
+      suggestion: "Your website runs Yalla LMS: an Academy app shows its courses and lessons.",
+      suggest: "academy",
+    });
+  });
+
   it("an Academy app on a site with an LMS fits", () => {
     expect(siteMatch(app("lms"), facts("tutor", "", ""))).toMatchObject({ reported: true, runs: ["Tutor LMS"], warning: null, suggest: null });
   });

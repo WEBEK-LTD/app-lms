@@ -987,7 +987,10 @@ class License_Client {
 			'site_url'       => home_url( '/' ),
 			'plugin_version' => YALLAPP_VERSION,
 			'wp_version'     => get_bloginfo( 'version' ),
-			'lms'            => $lms ? $lms['id'] : '',
+			// 240 What serves the app: an LMS added through `yallapp_lms_adapter` with its ADAPTER_ID (Yalla LMS:
+			// yalla_lms) wins over the detected one. Plugin::lms() is asked only here, while the check is
+			// built, never while the plugin boots.
+			'lms'            => \Yallapp\Plugin::lms_id( $lms, \Yallapp\Plugin::instance()->lms() ),
 			'store'          => $this->detector->woocommerce()['active'] ? 'woocommerce' : '',
 			'bookings'       => $booking ? $booking['id'] : '',
 			// 48 The site's own pages that open the app on Android, for the app's next build.

@@ -16,6 +16,8 @@ const PLUGIN_NAMES: Record<string, string> = {
   masterstudy: "MasterStudy",
   sensei: "Sensei LMS",
   masteriyo: "Masteriyo",
+  // 240 Yalla LMS, through its bridge adapter (plugin 0.4.55 sends its ADAPTER_ID).
+  yalla_lms: "Yalla LMS",
   woocommerce: "WooCommerce",
   amelia: "Amelia",
   bookly: "Bookly",
