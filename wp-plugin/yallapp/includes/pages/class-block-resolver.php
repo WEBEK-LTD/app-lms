@@ -940,6 +940,12 @@ class Block_Resolver {
 			}
 			return $action;
 		}
+		// 246 Studio's Sign out element (167): the app asks first, then signs the person out.
+		// Without it the button reached the app doing nothing, and over the account screen
+		// the app couldn't tell it was the account's own Sign out, so it showed a second one.
+		if ( 'sign_out' === $type ) {
+			return array( 'type' => 'sign_out' );
+		}
 		return null;
 	}
 

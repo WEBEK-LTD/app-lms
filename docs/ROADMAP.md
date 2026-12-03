@@ -5281,3 +5281,13 @@ The owner's rule: on every WordPress app, the blog is the app's own site's posts
 | [x] | 242.8 The dashboard preview's web build is rebuilt; store apps get it with release 16 (CLIENT_APP_RELEASE unchanged) | — |
 | [ ] | 242.10 For the owner: release plugin 0.4.57 in Admin › App & plugin versions (after 0.4.56, ROADMAP 241.7) | — |
 | [ ] | 242.9 Articles written in the dashboard as a second source for WordPress apps (the plugin merges them into /news/*): its own PR | — |
+
+## Phase 246: Studio's Sign out works on WordPress apps (plugin 0.4.58)
+
+The owner (3 December 2026): a WordPress academy app made the day before showed a "Sign out" button at the top of its Account and "Log out" at its end. The plugin's resolver didn't know the `sign_out` action (167), so it served the button without one: it did nothing when tapped, and the app couldn't tell it was the account's own Sign out, so it didn't fold it into the account. Every WordPress app made from a Studio template since 18 November had it; Yallapp-hosted apps didn't.
+
+| Done | Item | Test |
+|---|---|---|
+| [x] | 246.1 `Block_Resolver::action()` serves `{type: sign_out}` | `StudioSignOut246Test.php` |
+| [x] | 246.2 A check that the plugin serves every action Studio offers (`ACTION_TYPES` in platform/web/src/lib/pages/types.ts) | `StudioSignOut246Test.php` |
+| [ ] | 246.3 For the owner: release plugin 0.4.58 in Admin › App & plugin versions (after 0.4.57). No app release needed | — |

@@ -4,7 +4,7 @@ Tags: lms, mobile app, tutor lms, digits, otp
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.57
+Stable tag: 0.4.58
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -155,6 +155,9 @@ Symbols Rounded by Google (the material-design-icons project),
 under the Apache License 2.0, included as inline SVG.
 
 == Changelog ==
+
+= 0.4.58 =
+* The Sign out button on your app's Account page works: it asks first, then signs the person out, and it no longer shows a second Sign out at the top of the Account screen.
 
 = 0.4.57 =
 * Your blog in the app is always the app's own: posts open in the app's article screen on every kind of app, never as your website's page, and "Latest posts" and the Studio's posts open them there too. Links to your posts open them in the app.
