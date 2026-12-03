@@ -1013,7 +1013,20 @@ class License_Client {
 			'brand'          => self::brand(),
 			// 83.4 The versions of the adapters the site uses.
 			'adapters'       => (object) \Yallapp\Plugin::instance()->adapter_versions(),
+			// 241 Where the app reaches the plugin: `/wp-json/yallapp/v1`, or `?rest_route=/yallapp/v1`
+			// under plain permalinks (Yallapp also tries that form when a host doesn't serve /wp-json/).
+			'rest_base'      => self::rest_base(),
 		);
+	}
+
+	/**
+	 * 241 The plugin's REST base as WordPress builds it, without a trailing slash.
+	 *
+	 * @return string
+	 */
+	public static function rest_base() {
+		$url = function_exists( 'rest_url' ) ? rest_url( 'yallapp/v1' ) : '';
+		return is_string( $url ) ? untrailingslashit( $url ) : '';
 	}
 
 	/**

@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 
+import '../api/rest_route.dart';
 import 'analytics.dart';
 
 /// 44 Usage events from the app's own API calls, so every app type and
@@ -23,7 +24,7 @@ class AnalyticsInterceptor extends Interceptor {
         final options = response.requestOptions;
         for (final event in eventsFor(
           method: options.method,
-          path: options.uri.path,
+          path: routePathOf(options.uri),
           query: options.queryParameters,
           body: options.data,
           answer: response.data,

@@ -18,6 +18,7 @@ const _topLevelKeys = {
   'site_url',
   'api_base_url',
   'auth_base_url',
+  'rest_base',
   'android_package',
   'ios_bundle_id',
   'version_name',
@@ -278,6 +279,23 @@ ValidationResult validateBuildConfig(Object? decoded) {
             uri.hasQuery ||
             uri.hasFragment)) {
       errors.add('"$key" must be an https:// URL without query or fragment.');
+    }
+  }
+
+  // 241 `rest_base`: the plugin's REST base as the site reports it, on the
+  // site's own host; the `?rest_route=` form is allowed.
+  if (c.containsKey('rest_base')) {
+    final rest = _string(c, 'rest_base', errors);
+    final uri = rest == null ? null : Uri.tryParse(rest);
+    if (rest != null &&
+        (!rest.startsWith('https://') ||
+            uri == null ||
+            uri.host.isEmpty ||
+            uri.hasFragment ||
+            (uri.hasQuery && !uri.queryParameters.containsKey('rest_route')))) {
+      errors.add(
+        '"rest_base" must be an https:// URL, with no query but rest_route.',
+      );
     }
   }
 
@@ -722,6 +740,7 @@ const buildConfig = BuildConfigData(
   siteUrl: ${_dartString(_trimSlash(c['site_url'] as String))},
   apiBaseUrl: ${_dartString(c['api_base_url'] == null ? null : _trimSlash(c['api_base_url'] as String))},
   authBaseUrl: ${_dartString(c['auth_base_url'] == null ? null : _trimSlash(c['auth_base_url'] as String))},
+  restBase: ${_dartString(c['rest_base'] == null ? null : _trimSlash(c['rest_base'] as String))},
   androidPackage: ${_dartString(c['android_package'] as String)},
   iosBundleId: ${_dartString(c['ios_bundle_id'] as String)},
   versionName: ${_dartString(c['version_name'] as String)},

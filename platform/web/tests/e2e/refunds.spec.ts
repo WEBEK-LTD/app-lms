@@ -37,6 +37,9 @@ const guest = `guest-${suffix}@example.com`;
 let kashier: FakeGateway;
 let wordpress: Server;
 const refreshes: { body: { timestamp: number; signature: string } }[] = [];
+// 241 Refreshes that came on ?rest_route= (a host that doesn't serve /wp-json/).
+const routeRefreshes: { body: { timestamp: number; signature: string } }[] = [];
+const quiet = { name: "Zamalek Academy", email: `zamalek-${suffix}@academy.test`, password: "zamalek-strong-password-1" };
 let admin: Page;
 
 interface SentMail {
@@ -92,7 +95,14 @@ test.beforeAll(async ({ browser }) => {
         response.writeHead(202, { "content-type": "application/json" }).end(JSON.stringify({ status: "active" }));
         return;
       }
-      response.writeHead(404).end();
+      // 241 WordPress's own form, which every host serves.
+      if (request.url === "/?rest_route=/yallapp/v1/license/refresh" && request.method === "POST") {
+        routeRefreshes.push({ body: JSON.parse(body) as { timestamp: number; signature: string } });
+        response.writeHead(202, { "content-type": "application/json" }).end(JSON.stringify({ status: "active" }));
+        return;
+      }
+      // Anything else: the host's own HTML 404, as LiteSpeed answers /wp-json/ on a host that doesn't serve it.
+      response.writeHead(404, { "content-type": "text/html" }).end("<!DOCTYPE html><html><body><h1>404 Not Found</h1><hr>LiteSpeed Web Server</body></html>");
     });
   });
   await new Promise<void>((resolve) => wordpress.listen(E2E.wpRefreshPort, resolve));
@@ -246,6 +256,39 @@ test("the team edits what a plan includes, and the WordPress site on it is asked
   await expect(form.getByText("Business: features and limits saved.")).toBeVisible();
   const signed = (r: (typeof refreshes)[number]) => r.body.signature === createHmac("sha256", key.toUpperCase()).update(`yallapp-license-refresh:${r.body.timestamp}`).digest("hex");
   await expect.poll(() => refreshes.slice(before).filter(signed).length, { timeout: 15_000 }).toBeGreaterThanOrEqual(1);
+});
+
+/**
+ * 241 A WordPress site under plain permalinks (or on a host that doesn't serve
+ * /wp-json/) reports its `?rest_route=` base: the owner's License page says
+ * Yallapp uses it, and the license refresh goes there.
+ */
+test("a site that answers on ?rest_route= only gets its license refresh there", async ({ page, request }) => {
+  await signUpAndActivate(page, quiet, "+20 100 765 4402", "business");
+  await signIn(page, quiet.email, quiet.password);
+  await page.goto((await page.locator('[data-classic] a[href^="/dashboard/app-type"]').getAttribute("href"))!);
+  await page.getByText("Store", { exact: true }).click();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.goto("/dashboard/license");
+  const key = (await page.getByLabel("License key").textContent())!.trim();
+  const website = `https://zamalek-${suffix}.example.test`;
+  const activated = await request.post("/api/v1/licenses/activate", {
+    headers: { "x-forwarded-for": "203.0.113.249" },
+    data: { license_key: key, site_url: `${website}/`, plugin_version: "0.4.56", store: "woocommerce", rest_base: `${website}/index.php?rest_route=/yallapp/v1` },
+  });
+  expect(activated.status()).toBe(200);
+  await page.reload();
+  await expect(page.getByText("Your host doesn't serve /wp-json/ addresses, so Yallapp and your app use ?rest_route=, which works.")).toBeVisible();
+
+  const before = routeRefreshes.length;
+  await admin.goto("/admin/plans?plan=business");
+  const form = admin.getByRole("form", { name: "Business: features and limits" });
+  await form.getByRole("button", { name: "Save features and limits" }).click();
+  await expect(form.getByText("Business: features and limits saved.")).toBeVisible();
+  const signed = (r: (typeof routeRefreshes)[number]) => r.body.signature === createHmac("sha256", key.toUpperCase()).update(`yallapp-license-refresh:${r.body.timestamp}`).digest("hex");
+  await expect.poll(() => routeRefreshes.slice(before).filter(signed).length, { timeout: 15_000 }).toBeGreaterThanOrEqual(1);
+  // Never on /wp-json/, which this host answers with its HTML 404.
+  expect(refreshes.filter(signed)).toHaveLength(0);
 });
 
 /**

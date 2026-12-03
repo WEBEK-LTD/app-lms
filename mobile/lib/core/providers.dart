@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'api/http_client.dart';
 import 'api/offline_cache.dart';
+import 'api/rest_route.dart';
 import 'api/yallapp_api.dart';
 import 'app_environment.dart';
 import 'auth/token_manager.dart';
@@ -13,6 +16,7 @@ import 'gate/app_gate.dart';
 import 'l10n/currency.dart';
 import 'l10n/language.dart';
 import 'preview/preview.dart';
+import 'storage/local_settings.dart';
 import 'services/analytics_interceptor.dart';
 import 'services/analytics_providers.dart';
 
@@ -47,15 +51,26 @@ class ApiBundle {
 }
 
 /// Builds the HTTP API and the token manager that refreshes through it.
+/// 241 Where the app remembers that a site's `/wp-json/` doesn't work and
+/// its `?rest_route=` form does.
+final restRouteMemoryProvider = Provider<RestRouteMemory>(
+  (ref) => PrefsRestRouteMemory(ref.watch(sharedPreferencesProvider)),
+);
+
 final apiBundleProvider = Provider<ApiBundle>((ref) {
   final env = ref.watch(appEnvironmentProvider);
-  final baseUrl = apiUrlOf(env.build);
+  final siteBase = apiUrlOf(env.build);
+  // 241 A site whose host answered `/wp-json/` with its own 404 page starts
+  // on the query form it switched to.
+  final restMemory = ref.read(restRouteMemoryProvider);
+  final baseUrl = restMemory.read(siteBase) ?? siteBase;
   // 34 Yallapp signs people in to an app on its own API: sign-in, the account
   // and token refreshes go to Yallapp (until /config says otherwise).
   final authBaseUrl = env.build.authBaseUrl;
   final accountUrl = authBaseUrl == null
       ? baseUrl
-      : normalizeSiteUrl(authBaseUrl);
+      : restMemory.read(normalizeSiteUrl(authBaseUrl)) ??
+            normalizeSiteUrl(authBaseUrl);
   // 17 The app preview tells the hosted API who it is with its preview token
   // (34: only Yallapp's, never the client's own API).
   final previewToken = env.preview?.apiToken;
@@ -74,13 +89,27 @@ final apiBundleProvider = Provider<ApiBundle>((ref) {
   );
   String language() => ref.read(appLanguageProvider);
   refreshDio.interceptors.add(LanguageInterceptor(language));
+  useRestRoute(refreshDio);
   late final HttpYallappApi api;
+  late final Dio dio;
+  late final Dio authDio;
+  // 241 Once one client finds `/wp-json/` answered by the host's 404 page and
+  // the query form working, every client on that base moves and the app
+  // remembers it for the site.
+  void onRestRoute(String from, String to) {
+    for (final d in [dio, authDio, refreshDio]) {
+      if (d.options.baseUrl == from) d.options.baseUrl = to;
+    }
+    unawaited(restMemory.write(from, to));
+  }
+
   final tokens = TokenManager(
     store: ref.watch(tokenStoreProvider),
     refresh: (refreshToken) => api.refreshTokens(refreshToken),
   );
-  final dio = createHttpClient(
+  dio = createHttpClient(
     baseUrl: baseUrl,
+    onRestRoute: onRestRoute,
     tokens: tokens,
     onGateError: (error) => ref.read(appGateProvider.notifier).report(error),
     language: language,
@@ -100,8 +129,9 @@ final apiBundleProvider = Provider<ApiBundle>((ref) {
     0,
     AnalyticsInterceptor(() => ref.read(analyticsProvider)),
   );
-  final authDio = createHttpClient(
+  authDio = createHttpClient(
     baseUrl: accountUrl,
+    onRestRoute: onRestRoute,
     tokens: tokens,
     onGateError: (error) => ref.read(appGateProvider.notifier).report(error),
     language: language,

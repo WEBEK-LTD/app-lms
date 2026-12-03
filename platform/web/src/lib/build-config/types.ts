@@ -29,6 +29,8 @@ export interface BuildConfig {
   api_base_url?: string;
   /** 34 Own API apps Yallapp signs people in to: the hosted API's address for the app, for sign-in and the account. */
   auth_base_url?: string;
+  /** 241 WordPress apps whose host doesn't serve /wp-json/: the plugin's `?rest_route=` base on the site (lib/app/rest-base.ts). */
+  rest_base?: string;
   app_name: string;
   short_name: string;
   site_url: string;

@@ -9,6 +9,7 @@ import type { Activation, App, License } from "../data/types";
 import type { Plan } from "../plans";
 import { normalizeLicenseKey } from "./key";
 import { noteAppError } from "../watch/app-errors";
+import { pluginRouteUrl } from "../app/rest-base";
 
 /**
  * 31 Settings reach a WordPress site within seconds. The plugin learns the
@@ -31,12 +32,15 @@ export function refreshSignature(licenseKey: string, timestamp: number): string 
 }
 
 /** Where the plugin listens, on the https address of the site the license is active on; null for an address that can't be one. */
-export function refreshUrl(siteUrlRaw: string): string | null {
+export function refreshUrl(siteUrlRaw: string, app: Pick<App, "siteUrl" | "hostedSettings"> | null = null): string | null {
   const base = httpsSiteAddress(siteUrlRaw);
-  return base ? `${base}${REFRESH_PATH}` : null;
+  // 241 In the form the site answers on (`?rest_route=` on a host that doesn't serve /wp-json/).
+  return base ? pluginRouteUrl(base, REFRESH_PATH, app) : null;
 }
 
 type Fetch = (url: string, init?: RequestInit) => Promise<Response>;
+
+const siteOf = (app: Partial<Pick<App, "siteUrl" | "hostedSettings">>) => ({ siteUrl: app.siteUrl ?? null, hostedSettings: app.hostedSettings ?? null });
 type Resolve = (host: string) => Promise<string[]>;
 
 export interface RefreshDeps {
@@ -82,10 +86,10 @@ export async function refreshSite(deps: RefreshDeps, appId: string): Promise<Ref
  * (its license is gone for every read once the app is deleted), so the app
  * pauses at once. Never throws.
  */
-export async function refreshSiteOf(deps: RefreshDeps, app: Pick<App, "backend">, license: License | null, activation: Activation | null): Promise<RefreshOutcome> {
+export async function refreshSiteOf(deps: RefreshDeps, app: Pick<App, "backend"> & Partial<Pick<App, "siteUrl" | "hostedSettings">>, license: License | null, activation: Activation | null): Promise<RefreshOutcome> {
   try {
     if (app.backend !== "wordpress") return "not_wordpress";
-    const url = license && activation ? (deps.testSiteUrl ? `${deps.testSiteUrl.replace(/\/+$/, "")}${REFRESH_PATH}` : refreshUrl(activation.siteUrlRaw)) : null;
+    const url = license && activation ? (deps.testSiteUrl ? pluginRouteUrl(deps.testSiteUrl, REFRESH_PATH, siteOf(app)) : refreshUrl(activation.siteUrlRaw, siteOf(app))) : null;
     if (!license || !url) return "no_site";
     if (!deps.testSiteUrl) {
       const addresses = await (deps.resolve ?? resolveHost)(new URL(url).hostname);

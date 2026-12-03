@@ -12,6 +12,7 @@ import { normalizeLicenseKey } from "../license/key";
 import { pinnedFetch } from "../net/safe-fetch";
 import { storeBillingSource } from "./access";
 import { wantedPrice } from "./products";
+import { pluginRouteUrl } from "../app/rest-base";
 
 /**
  * 100.3 A purchase's access, given or taken back where the course lives:
@@ -222,7 +223,7 @@ async function sendToSite(deps: DeliveryDeps, app: App, purchase: StorePurchaseR
   const testSite = deps.site?.testSiteUrl;
   const base = testSite ? testSite.replace(/\/+$/, "") : activation ? httpsSiteAddress(activation.siteUrlRaw) : null;
   if (!license || !activation || !base) return false;
-  const url = `${base}${ACCESS_PATH}`;
+  const url = pluginRouteUrl(base, ACCESS_PATH, app);
   if (!testSite) {
     const addresses = await (deps.site?.resolve ?? resolveHost)(new URL(url).hostname);
     if (addresses.length === 0 || addresses.some(isPrivateAddress)) return false;
