@@ -180,7 +180,10 @@ describe("209 Velours's products", () => {
     }
     for (const p of BEAUTY_PRODUCTS) for (const photo of p.photos) expect(isShopPhoto(`bt-${photo}`), photo).toBe(true);
     expect(mediaAddress(`${appUrl()}/beauty-photos/foundation.jpg`)).toBe(`${appUrl()}/beauty-photos/foundation.jpg`);
-    expect(readFileSync(join(ROOT, "next.config.ts"), "utf8")).toContain("./public/beauty-photos/*.jpg");
+    // 239 Served from public/ and read at run time through lib/demo/public-file.ts, never in the server function's bundle.
+    expect(readFileSync(join(ROOT, "public/beauty-photos/foundation.jpg")).length).toBeGreaterThan(1000);
+    expect(readFileSync(join(ROOT, "next.config.ts"), "utf8")).toContain('outputFileTracingExcludes: { "/**": ["./public/**/*"] }');
+    expect(readFileSync(join(ROOT, "src/lib/demo/shop-photos.ts"), "utf8")).toContain("readPublicFile(");
   });
 
   it("names its skin types, brands and the looks' categories in the app's words as the shop names them", () => {

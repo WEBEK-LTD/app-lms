@@ -8,15 +8,15 @@
 import { existsSync, rmSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { NETLIFY_UNUSED } from "./netlify-unused.mjs";
 
 if (process.env.NETLIFY !== "true") process.exit(0);
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const img = path.join(root, ".next", "standalone", "node_modules", "@img");
-const unused = ["sharp-libvips-linuxmusl-x64", "sharp-linuxmusl-x64", "sharp-wasm32"];
+const modules = path.join(root, ".next", "standalone", "node_modules");
 
-for (const name of unused) {
-  const dir = path.join(img, name);
+for (const name of NETLIFY_UNUSED) {
+  const dir = path.join(modules, name);
   if (!existsSync(dir)) continue;
   rmSync(dir, { recursive: true, force: true });
   console.log(`trim-server: left out ${path.relative(root, dir)}`);

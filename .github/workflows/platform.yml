@@ -97,8 +97,14 @@ jobs:
           test -z "$(git status --porcelain drizzle)"
       - name: Unit tests
         run: npm test
+      # 239 Built as Netlify's plugin builds it (.next/standalone), so the next step can weigh the
+      # server function; `next start` serves the same build for the end-to-end tests.
       - name: Build
         run: npm run build
+        env:
+          NEXT_PRIVATE_STANDALONE: "true"
+      - name: Netlify server function size (at most 230 MB; Netlify refuses over 250 MB)
+        run: node scripts/handler-size.mjs --max-mb 230 --top 30
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
       - name: End-to-end tests
