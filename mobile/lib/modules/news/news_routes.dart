@@ -90,14 +90,7 @@ final _defaultTabs = [
 
 List<TabScreen> _screens() => [
   TabScreen(Paths.home, (state) => const NewsHomeScreen()),
-  TabScreen(
-    Paths.articles,
-    (state) => ArticlesScreen(
-      // A new section or search from a link starts a fresh list.
-      key: ValueKey('articles-${state.uri.query}'),
-      initialCategory: state.uri.queryParameters['category'],
-    ),
-  ),
+  articlesTabScreen(),
   TabScreen(Paths.saved, (state) => const SavedScreen()),
   TabScreen(
     Paths.account,
@@ -109,3 +102,15 @@ List<TabScreen> _screens() => [
 // 242 The article screen is every app's (lib/modules/shared/shared_routes.dart):
 // a WordPress site's posts open natively in any app type.
 List<RouteBase> _pushedRoutes() => const [];
+
+/// The articles (the news app's list, and 242 a WordPress academy's, shop's
+/// or booking site's blog: the posts of its site, or those the owner wrote
+/// in the dashboard), a tab or opened on top.
+TabScreen articlesTabScreen() => TabScreen(
+  Paths.articles,
+  (state) => ArticlesScreen(
+    // A new section or search from a link starts a fresh list.
+    key: ValueKey('articles-${state.uri.query}'),
+    initialCategory: state.uri.queryParameters['category'],
+  ),
+);

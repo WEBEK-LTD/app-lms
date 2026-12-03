@@ -19603,14 +19603,20 @@ components:
           description: The body, processed exactly like a lesson's content (see `Lesson`).
           required: [render_mode, html, webview_url, embeds]
           properties:
-            render_mode: { type: string, enum: [native, webview] }
+            render_mode:
+              type: string
+              enum: [native, webview]
+              description: >-
+                Roadmap 242: always `native`; an article is read in the app's own article screen,
+                never as the site's page in a web view. The app renders an older server's `webview`
+                natively too (`html`, else the excerpt).
             html:
               type: [string, 'null']
               description: >-
                 Cleaned body for native mode. Each iframe is replaced by exactly
                 `<div data-yallapp-embed="yallapp-embed-N"></div>`, where the attribute value is the
                 `placeholder` of the matching item in `embeds`.
-            webview_url: { type: [string, 'null'], format: uri, description: The article's page for web view mode. }
+            webview_url: { type: [string, 'null'], format: uri, description: Always null since roadmap 242; the app never opens it. }
             embeds:
               type: array
               items: { $ref: '#/components/schemas/Embed' }

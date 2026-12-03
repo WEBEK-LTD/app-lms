@@ -271,6 +271,13 @@ by side with every other template's home (header, hero, card shape, section
 order, tab bar, type scale) before it ships; one that could be made by
 recolouring another has failed.
 
+Roadmap 242 (the owner's rule): an app opens its own site only. A
+WordPress app's blog is its site's posts in the app's own article screen,
+on every app type; links to other sites in articles, lessons, web pages and
+content are blocked (checkout and live classes excepted); an RSS feed must
+be on the app's site. Dashboard articles as a second source for WordPress
+apps follow in their own PR (242.9).
+
 Roadmap 240: plugin 0.4.55 recognises Yalla LMS as the site's LMS (its
 bridge adapter's `ADAPTER_ID`, `yalla_lms`, from Yalla LMS 1.4.5): Settings ›
 Compatibility shows it as compatible, the license check sends it, and the

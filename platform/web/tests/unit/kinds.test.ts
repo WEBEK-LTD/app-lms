@@ -540,7 +540,9 @@ describe("31 each engine's screens match its Flutter module", () => {
     const pages = ENGINES[appType].pages;
     // 105.3 With the screens some of its kinds add (an academy's teachers).
     const added = KINDS.filter((k) => k.engine === appType).flatMap((k) => k.screens ?? []);
-    expect([...pages.screens, ...Object.keys(pages.aliases), ...added].sort()).toEqual(opened);
+    // 242 Every app with a WordPress site opens its articles screen (lib/pages/sources.ts screenOptionsFor).
+    const blog = ENGINES[appType].websites.includes("wordpress") && !pages.screens.includes("articles") ? ["articles"] : [];
+    expect([...pages.screens, ...Object.keys(pages.aliases), ...added, ...blog].sort()).toEqual(opened);
     expect(pages.screens.filter((s) => s in pages.aliases)).toEqual([]);
     for (const to of Object.values(pages.aliases)) expect(pages.screens).toContain(to);
   });

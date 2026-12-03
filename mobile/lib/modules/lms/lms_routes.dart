@@ -30,6 +30,7 @@ import 'teachers/teach_apply_screen.dart';
 import 'teachers/teacher_course_screen.dart';
 import 'teachers/teacher_desk_screen.dart';
 import 'teachers/teachers_screen.dart';
+import '../news/news_routes.dart' show articlesTabScreen;
 
 /// The Academy module: home, courses, my courses and the account as tabs,
 /// and the course, lesson, quiz and question pages. 105.3 In academies with
@@ -48,6 +49,8 @@ final lmsModule = AppModule(
   screens: _screens,
   defaultTabs: (_) => _defaultTabs,
   screenLocation: (screen, config) => switch (screen) {
+    // 242 The site's blog.
+    BuiltInScreen.articles => Paths.articles,
     BuiltInScreen.courses => Paths.courses,
     BuiltInScreen.myCourses => Paths.myCourses,
     BuiltInScreen.search => '${Paths.courses}?focus=1',
@@ -69,7 +72,6 @@ final lmsModule = AppModule(
     BuiltInScreen.cart ||
     BuiltInScreen.services ||
     BuiltInScreen.appointments ||
-    BuiltInScreen.articles ||
     BuiltInScreen.bookmarks => null,
     BuiltInScreen.classes || BuiltInScreen.memberships => null,
     BuiltInScreen.events || BuiltInScreen.tickets => null,
@@ -134,6 +136,8 @@ final teacherTab = ShellTab(
 
 List<TabScreen> _screens() => [
   TabScreen(Paths.home, (state) => const HomeScreen()),
+  // 242 The site's blog: its posts, natively.
+  articlesTabScreen(),
   TabScreen(Paths.teacherDesk, (state) => const TeacherDeskScreen()),
   // 105.3 The academy's teachers: 171 a tab (Rawaq Academy's), else opened
   // on top from Account and the home's buttons, its own back button.

@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../../core/api/models/models.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
-import '../../../core/config/build_config_data.dart';
 import '../../../core/providers.dart';
 import '../../../core/routing/paths.dart';
 import '../../../core/theme/app_icons.dart';
@@ -14,6 +13,7 @@ import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/common.dart';
 import '../../lms/lesson/content/html_content.dart';
 import '../data/news_providers.dart';
+import '../../shared/pages/page_actions.dart' show articleListTypes;
 import '../widgets/article_widgets.dart';
 import '../../../core/format/text_case.dart';
 
@@ -67,8 +67,11 @@ class _ArticleBody extends ConsumerWidget {
     final p = context.palette;
     final l10n = context.l10n;
     final config = ref.watch(newsConfigProvider);
-    final news =
-        ref.watch(appEnvironmentProvider).build.appType == AppType.news;
+    // 242 The apps with the articles' list (news, and a WordPress academy's,
+    // shop's or booking site's blog) open a section's list from its name.
+    final news = articleListTypes.contains(
+      ref.watch(appEnvironmentProvider).build.appType,
+    );
     final top = MediaQuery.paddingOf(context).top;
     final author = config.showAuthor ? article.author?.trim() : null;
     final meta = [
@@ -88,7 +91,6 @@ class _ArticleBody extends ConsumerWidget {
               children: [
                 for (final c in article.categories)
                   InkWell(
-                    // 242 Only a news app has the sections' list.
                     onTap: news
                         ? () =>
                               context.go(Paths.articlesFiltered(category: c.id))
