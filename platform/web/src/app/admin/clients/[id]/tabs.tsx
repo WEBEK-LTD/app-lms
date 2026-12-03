@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Icon } from "@/components/icon";
 import type { IconName } from "@/components/icon-names";
@@ -38,7 +37,6 @@ export function Tabs({
   /** Remembered for the search palette's "Recent clients". */
   clientId?: string;
 }) {
-  const router = useRouter();
   const [active, setActive] = useState(tabs.some((t) => t.id === initial) ? initial : tabs[0]!.id);
   const base = useId();
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -60,7 +58,7 @@ export function Tabs({
       if (appPages) {
         for (const [appId, href] of Object.entries(appPages)) {
           if (hash.endsWith(appId) && !document.getElementById(hash)) {
-            router.replace(`${href}#${hash}`);
+            window.location.replace(`${href}#${hash}`);
             return;
           }
         }
@@ -76,7 +74,7 @@ export function Tabs({
     follow();
     window.addEventListener("hashchange", follow);
     return () => window.removeEventListener("hashchange", follow);
-  }, [appPages, clientId, router]);
+  }, [appPages, clientId]);
 
   const onKey = (event: React.KeyboardEvent, index: number) => {
     const rtl = document.documentElement.dir === "rtl";
@@ -146,6 +144,17 @@ const DOT: Record<AppTile["tone"], string> = { ok: "bg-success", info: "bg-info"
 /** The client's apps as cards; choosing one shows its panel below. */
 export function AppBrowser({ apps, panels, initial }: { apps: AppTile[]; panels: Record<string, ReactNode>; initial: string | null }) {
   const [selected, setSelected] = useState(initial ?? apps[0]?.id ?? null);
+  // An anchor inside one app's panel (`#h-plan-<app>`) shows that app.
+  useEffect(() => {
+    const follow = () => {
+      const hash = decodeURIComponent(window.location.hash.slice(1));
+      const id = hash ? document.getElementById(hash)?.closest<HTMLElement>("[data-app-panel]")?.dataset.appPanel : undefined;
+      if (id) setSelected(id);
+    };
+    follow();
+    window.addEventListener("hashchange", follow);
+    return () => window.removeEventListener("hashchange", follow);
+  }, []);
   return (
     <>
       <div className="grid gap-3.5 [grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))]">

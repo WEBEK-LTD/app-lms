@@ -160,7 +160,7 @@ test("the client sees 2 unread, opens the bell, sees both, and the count clears"
 
 test("our team member managing the same dashboard still has both unread", async () => {
   await admin.goto(`/admin/clients/${clientId}`);
-  await admin.getByRole("button", { name: "Edit their app settings" }).click();
+  await admin.getByRole("button", { name: "Open as the client", exact: true }).click();
   await expect(admin).toHaveURL(/\/dashboard$/);
   await expect(bell(admin)).toHaveAccessibleName("Notifications from Yallapp, 2 unread");
   await bell(admin).click();

@@ -160,7 +160,7 @@ export default async function AccountDeletionPage({ searchParams }: PageProps<"/
                   <dd className="m-0 break-all">{account.builds.length ? account.builds.map((b) => `builds/${b.id}/`).join(" ") : "None"}</dd>
                   <dt className="text-muted">Payments</dt>
                   <dd className="m-0">
-                    {account.paid} paid (kept for billing) · <Link href={`/admin/clients/${request.clientId}#h-payments`}>see them</Link>
+                    {account.paid} paid (kept for billing) · <Link href={`/admin/clients/${request.clientId}?tab=payments#h-payments`}>see them</Link>
                   </dd>
                   <dt className="text-muted">Team</dt>
                   <dd className="m-0">{account.team ? `${account.team} members (they keep their own sign-ins)` : "None"}</dd>

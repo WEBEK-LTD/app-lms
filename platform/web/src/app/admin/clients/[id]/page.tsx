@@ -407,10 +407,16 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
       { icon: "group", label: "App users", tab: "users", note: count ? count.toLocaleString("en-US") : undefined },
       { icon: "notifications", label: "Notifications", tab: "users" },
       { icon: "monitoring", label: "Analytics", tab: "analytics", note: "30 days" },
+      { icon: "hard_drive", label: "Media storage", tab: "storage" },
+      ...(a.connector?.kind === "travel" ? [{ icon: "flight" as IconName, label: "Travel", tab: "travel" }] : []),
       { icon: "key", label: "License & website", tab: "overview" },
     ];
+    const state = appState(client, license, now);
+    const planCard = await panel(client.id, { id: `h-plan-${a.id}`, title: "Plan and license", level: 3 }, () =>
+      PlanCard({ client, app: a, license, cardKey: a.id, now, plans, may: { license: may("clients.license"), email: may("clients.email") }, from: "client" }),
+    );
     appPanels[a.id] = (
-      <section aria-label={`Selected app: ${appLabel(a)}`} className="grid overflow-hidden rounded-3xl border border-line bg-white md:grid-cols-[220px_minmax(0,1fr)]">
+      <section aria-labelledby={`h-panel-${a.id}`} className="grid overflow-hidden rounded-3xl border border-line bg-white md:grid-cols-[220px_minmax(0,1fr)]">
         <div className="flex items-center justify-center py-6" style={{ background: tint(a.primaryColor, 35) }}>
           <div aria-hidden="true" className="box-border h-[264px] w-[132px] rounded-[26px] bg-[#12131f] p-[7px]">
             <div className="box-border flex h-full w-full flex-col gap-2 rounded-[20px] bg-[#fbfaf7] px-2.5 py-4">
@@ -429,11 +435,14 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
                 {appTypeName(a)}
                 {a.section === "studio" ? " · Yallapp Studio" : ""}
               </div>
-              <h3 className="m-0 mt-1 text-[24px] font-extrabold tracking-[-0.02em]">
+              <h3 id={`h-panel-${a.id}`} className="m-0 mt-1 text-[24px] font-extrabold tracking-[-0.02em]">
                 <Link href={appHref(a.id)} className="text-midnight no-underline hover:underline">
                   {appLabel(a)}
                 </Link>
               </h3>
+              <div className="mt-1.5">
+                <Badge tone={stateTone(state)}>{ACCOUNT_STATE_LABEL[state]}</Badge>
+              </div>
             </div>
             <Link href={appHref(a.id)} className="inline-flex h-[42px] items-center gap-2 rounded-xl bg-midnight px-4 text-[13.5px] font-semibold text-ivory no-underline hover:text-ivory">
               <Icon name="tune" size={19} />
@@ -477,6 +486,8 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
             ))}
           </ul>
         </div>
+        {/* Activate, renew or change the app's plan without leaving the client. */}
+        <div className="border-t border-line bg-sand/60 p-3 sm:p-4 md:col-span-2">{planCard}</div>
       </section>
     );
   }

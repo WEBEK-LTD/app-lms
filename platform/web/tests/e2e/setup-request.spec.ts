@@ -103,6 +103,8 @@ test("“Set up WordPress for me” needs no website, and App sign-in can be cho
 
 test("our team marks the WordPress site ready, and the client is told", async () => {
   await admin.goto(clientUrl);
+  // The app's own page has the app's card.
+  await admin.getByRole("link", { name: /^Manage app/ }).click();
   const card = admin.getByRole("region", { name: "App", exact: true });
   await card.getByRole("button", { name: "Check the connection now" }).click();
   await expect(card.getByText("the plugin isn't active on a site yet")).toBeVisible();
@@ -112,6 +114,7 @@ test("our team marks the WordPress site ready, and the client is told", async ()
   await card.getByLabel("Their new WordPress site").fill(`https://wp-${suffix}.quill.test/`);
   await card.getByRole("button", { name: "WordPress is ready" }).click();
   await expect(admin.getByRole("status").first()).toContainText("The app now gets its content from the client's new WordPress site.");
+  await admin.goto(`${clientUrl}?tab=activity`);
   await expect(admin.getByRole("region", { name: "Changes by the team" })).toContainText(`https://wp-${suffix}.quill.test`);
 
   await own.goto("/dashboard");
@@ -145,6 +148,7 @@ test("activating the license in the plugin on the new site does the same", async
 
 test("an app our team moved to the hosted API chooses where its content comes from", async () => {
   await admin.goto(clientUrl);
+  await admin.getByRole("link", { name: /^Manage app/ }).click();
   await admin.getByRole("region", { name: "App", exact: true }).getByRole("button", { name: "Use the hosted API" }).click();
   await expect(admin.getByRole("status").first()).toContainText("The client chooses where its content comes from");
 

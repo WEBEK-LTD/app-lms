@@ -47,8 +47,10 @@ test("the team edits a client's details", async () => {
   // 78.4 The client's page: no errors yet, and the timeline.
   await openClient();
   await page.getByRole("link", { name: `Open ${client.name}'s page` }).click();
+  await page.getByRole("tab", { name: "Errors" }).click();
   await expect(page.getByRole("heading", { name: "Errors", exact: true })).toBeVisible();
   await expect(page.getByText(/Nothing failed for this client.s apps in the last 90 days/)).toBeVisible();
+  await page.getByRole("tab", { name: "Activity" }).click();
   await expect(page.getByRole("heading", { name: "Timeline" })).toBeVisible();
   await openClient();
   const panel = page.getByRole("complementary");
@@ -97,6 +99,9 @@ test("the team sets up a pending client's app from their dashboard", async () =>
 
   await page.getByRole("button", { name: "Back to Admin" }).click();
   await expect(page).toHaveURL(/\/admin\/clients\/[0-9a-f-]{36}$/);
+  // The app's own page has its sections.
+  await page.getByRole("link", { name: /^Manage app/ }).click();
+  await expect(page).toHaveURL(/\/admin\/clients\/[0-9a-f-]{36}\/apps\/[0-9a-f-]{36}$/);
   await expect(page.getByRole("region", { name: "App", exact: true })).toContainText("No website: products in the dashboard");
   // The admin's own pages no longer show the client's dashboard: 132.110 the admin says why.
   await page.goto("/dashboard");
@@ -118,6 +123,10 @@ test("the client sees what the team set", async ({ browser }) => {
 test("the team sends the app's users a notification from the client's page", async () => {
   await page.goto(`/admin/clients?q=${encodeURIComponent(client.email)}`);
   await page.getByRole("link", { name: client.name, exact: true }).click();
+  const clientPage = page.url();
+  // An app's users and notifications are on the app's own page.
+  await page.getByRole("link", { name: /^App users/ }).click();
+  await expect(page.getByRole("tab", { name: "App users" })).toHaveAttribute("aria-selected", "true");
   await expect(page.getByRole("region", { name: "App users (0)" })).toContainText("No app users yet.");
   const notifications = page.getByRole("region", { name: "Notifications" });
   await expect(notifications).toContainText("None sent yet.");
@@ -127,5 +136,6 @@ test("the team sends the app's users a notification from the client's page", asy
   await expect(notifications.getByText("Added to the app users' inboxes.")).toBeVisible();
   await page.reload();
   await expect(notifications).toContainText("Spring sale");
+  await page.goto(`${clientPage}?tab=activity`);
   await expect(page.getByRole("region", { name: "Changes by the team" })).toContainText('Sent "Spring sale" to the app\'s users');
 });
