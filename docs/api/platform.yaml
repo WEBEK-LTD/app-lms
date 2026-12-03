@@ -1403,7 +1403,10 @@ components:
         site_url: { type: string, format: uri, example: 'https://your-academy.com' }
         plugin_version: { type: string, example: 0.1.0 }
         wp_version: { type: string, example: 7.1.3 }
-        lms: { type: string, example: tutor }
+        lms:
+          type: string
+          example: tutor
+          description: The site's LMS plugin, as the Detector finds it (tutor, learndash, learnpress, lifterlms, masterstudy, sensei, masteriyo), else the ADAPTER_ID of an LMS adapter added through the yallapp_lms_adapter filter (roadmap 240, plugin 0.4.55; `yalla_lms` for Yalla LMS), else empty.
         store: { type: string, description: 'The shop plugin the site runs (woocommerce), or empty.', example: woocommerce }
         bookings: { type: string, description: 'The booking plugin the plugin reads (amelia, bookly, latepoint...), or empty.', example: '' }
         link_paths:

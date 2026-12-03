@@ -244,6 +244,52 @@ class Plugin {
 	}
 
 	/**
+	 * 240 The site's LMS id for the license check: the detected plugin's, else the id an LMS adapter
+	 * added through `yallapp_lms_adapter` declares in its ADAPTER_ID (Yalla LMS: `yalla_lms`), else ''. Pure.
+	 *
+	 * @param array|null  $detected Detector::lms().
+	 * @param object|null $adapter  Plugin::lms().
+	 * @return string
+	 */
+	public static function lms_id( $detected, $adapter ) {
+		if ( $detected ) {
+			return (string) $detected['id'];
+		}
+		$name = is_object( $adapter ) ? get_class( $adapter ) . '::ADAPTER_ID' : '';
+		$id   = '' !== $name && defined( $name ) && is_string( constant( $name ) ) ? constant( $name ) : '';
+		// The platform takes at most 64 characters; an id is a plain slug.
+		return preg_match( '/^[a-z0-9_-]{1,64}$/', $id ) ? $id : '';
+	}
+
+	/**
+	 * 240 The LMS the Compatibility card shows: the detected plugin, else an LMS adapter added
+	 * through `yallapp_lms_adapter` (it works, so it's compatible), by its ADAPTER_NAME or its
+	 * class's short name, with its ADAPTER_VERSION. Null without either. Pure.
+	 *
+	 * @param array|null  $detected Detector::lms().
+	 * @param object|null $adapter  Plugin::lms().
+	 * @return array|null { name, version, supported, pro, filtered }
+	 */
+	public static function lms_status( $detected, $adapter ) {
+		if ( $detected ) {
+			return $detected + array( 'filtered' => false );
+		}
+		if ( ! is_object( $adapter ) ) {
+			return null;
+		}
+		$class = get_class( $adapter );
+		$named = defined( $class . '::ADAPTER_NAME' ) && is_string( constant( $class . '::ADAPTER_NAME' ) ) ? trim( constant( $class . '::ADAPTER_NAME' ) ) : '';
+		$short = substr( (string) strrchr( '\\' . $class, '\\' ), 1 );
+		return array(
+			'name'      => '' !== $named ? $named : $short,
+			'version'   => (string) self::adapter_version( $adapter ),
+			'supported' => true,
+			'pro'       => false,
+			'filtered'  => true,
+		);
+	}
+
+	/**
 	 * The booking plugin adapter, or null when the site has no supported booking plugin.
 	 *
 	 * @return Bookings\Booking_Adapter|null

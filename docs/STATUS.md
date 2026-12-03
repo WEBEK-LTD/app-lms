@@ -271,6 +271,11 @@ by side with every other template's home (header, hero, card shape, section
 order, tab bar, type scale) before it ships; one that could be made by
 recolouring another has failed.
 
+Roadmap 240: plugin 0.4.55 recognises Yalla LMS as the site's LMS (its
+bridge adapter's `ADAPTER_ID`, `yalla_lms`, from Yalla LMS 1.4.4): Settings ›
+Compatibility shows it as compatible, the license check sends it, and the
+dashboard counts it as a course plugin. Not released yet (ROADMAP 240.5).
+
 Roadmap 222 (the plugin's follow-ups): plugin 0.4.54 (after 0.4.53, #496)
 serves WordPress apps' Studio pages without an empty section, as hosted
 shops' are (164.7): a list of products with nothing to show shows the

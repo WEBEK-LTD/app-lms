@@ -4,7 +4,7 @@ Tags: lms, mobile app, tutor lms, digits, otp
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.54
+Stable tag: 0.4.55
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -155,6 +155,9 @@ Symbols Rounded by Google (the material-design-icons project),
 under the Apache License 2.0, included as inline SVG.
 
 == Changelog ==
+
+= 0.4.55 =
+* Yalla LMS is recognised as your site's course plugin: Settings › Compatibility shows it as compatible, and your Yallapp dashboard no longer says your website has no course plugin.
 
 = 0.4.54 =
 * Your app's pages never show a section's title over nothing: a list of products with nothing to show (featured products you haven't marked, an empty category, products you picked that are gone) shows your best sellers instead, else your newest products, and a list left out takes its title and its "Shop all" with it, as Yallapp's own shops do. A list of products on sale stays hidden while nothing is on sale.
