@@ -25,6 +25,7 @@ jobs:
       plugin: ${{ steps.files.outputs.plugin }}
       lms: ${{ steps.files.outputs.lms }}
       theme: ${{ steps.files.outputs.theme }}
+      exams: ${{ steps.files.outputs.exams }}
       pipeline: ${{ steps.files.outputs.pipeline }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -52,6 +53,8 @@ jobs:
             # The theme's licence is tested by lms-plugin's unit tests (LicenseRefusalTest, ThemeLicenseTest).
             if match '^(lms-plugin/|lms-theme/inc/license\.php$|\.github/workflows/ci\.yml$)'; then echo lms=true; else echo lms=false; fi
             if match '^(lms-theme/|\.github/workflows/ci\.yml$)'; then echo theme=true; else echo theme=false; fi
+            # Drop 37 Yalla Exams (exams-plugin), with its copy of Yalla LMS's certificate designer.
+            if match '^(exams-plugin/|lms-plugin/includes/cert-designer/|lms-plugin/bin/check-dom-sinks\.py$|\.github/workflows/ci\.yml$)'; then echo exams=true; else echo exams=false; fi
             if match '^(build/|business/store/|brand/stores/|\.github/workflows/business-release\.yml$|wp-plugin/yallapp/tests/integration/run\.sh$|wp-plugin/yallapp/bin/plugin-check\.sh$|\.github/workflows/ci\.yml$)'; then echo pipeline=true; else echo pipeline=false; fi
           } >> "$GITHUB_OUTPUT"
 
@@ -69,7 +72,7 @@ jobs:
   plugin-syntax:
     name: Plugin syntax (PHP ${{ matrix.php }})
     needs: changes
-    if: needs.changes.outputs.plugin == 'true' || needs.changes.outputs.lms == 'true' || needs.changes.outputs.theme == 'true'
+    if: needs.changes.outputs.plugin == 'true' || needs.changes.outputs.lms == 'true' || needs.changes.outputs.theme == 'true' || needs.changes.outputs.exams == 'true'
     runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-24.04' || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
     strategy:
       fail-fast: false
@@ -83,7 +86,7 @@ jobs:
           coverage: none
           tools: none
       - name: php -l on every plugin file
-        run: find wp-plugin lms-plugin lms-theme -name '*.php' -not -path '*/vendor/*' -print0 | xargs -0 -r -n1 php -l
+        run: find wp-plugin lms-plugin lms-theme exams-plugin -name '*.php' -not -path '*/vendor/*' -print0 | xargs -0 -r -n1 php -l
 
   plugin-standards:
     name: Plugin coding standards
@@ -291,6 +294,73 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: yalla-lms-theme
+          path: ${{ steps.zip.outputs.path }}
+          if-no-files-found: error
+
+  # Drop 37 Yalla Exams (exams-plugin): coding standards (with Yalla LMS's standards, as its phpcs.xml.dist says),
+  # the certificate designer's copy matching Yalla LMS's, the DOM sink check and the installable zip.
+  exams-standards:
+    name: Yalla Exams coding standards
+    needs: changes
+    if: needs.changes.outputs.exams == 'true'
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-24.04' || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+      - name: Install Yalla LMS's coding standards
+        working-directory: lms-plugin
+        run: composer install --no-interaction --no-progress
+      - name: WordPress coding standards and PHP 7.4 compatibility
+        working-directory: exams-plugin
+        run: |
+          V="$GITHUB_WORKSPACE/lms-plugin/vendor"
+          "$V/bin/phpcs" --runtime-set installed_paths "$V/wp-coding-standards/wpcs,$V/phpcsstandards/phpcsutils,$V/phpcsstandards/phpcsextra,$V/phpcompatibility/php-compatibility,$V/phpcompatibility/phpcompatibility-paragonie,$V/phpcompatibility/phpcompatibility-wp"
+
+  exams-designer:
+    name: Certificate designer copy and DOM sinks
+    needs: changes
+    if: needs.changes.outputs.exams == 'true' || needs.changes.outputs.lms == 'true'
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-24.04' || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Yalla Exams' certificate designer is Yalla LMS's, byte for byte
+        run: |
+          if ! diff -r lms-plugin/includes/cert-designer exams-plugin/includes/cert-designer; then
+            echo "::error::exams-plugin/includes/cert-designer differs from lms-plugin/includes/cert-designer: run lms-plugin/bin/sync-cert-designer.sh exams-plugin (never edit the copy)."
+            exit 1
+          fi
+      - name: DOM sinks in Yalla Exams and the certificate designer
+        run: |
+          python3 -I lms-plugin/bin/check-dom-sinks.py lms-plugin/includes/cert-designer
+          python3 -I exams-plugin/bin/check-dom-sinks.py exams-plugin/assets
+
+  exams-package:
+    name: Yalla Exams zip
+    needs: changes
+    if: needs.changes.outputs.exams == 'true'
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-24.04' || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
+    defaults:
+      run:
+        working-directory: exams-plugin
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Build the installable zip
+        id: zip
+        run: echo "path=$(bin/build-zip.sh "$RUNNER_TEMP/dist")" >> "$GITHUB_OUTPUT"
+      - name: Only runtime files are packaged, with the designer's fonts and their licences
+        run: |
+          unzip -Z1 "${{ steps.zip.outputs.path }}" > files.txt
+          grep -qx "yalla-exams/yalla-exams.php" files.txt
+          grep -q "^yalla-exams/includes/cert-designer/load.php$" files.txt
+          grep -qi "^yalla-exams/includes/cert-designer/fonts/OFL-" files.txt
+          ! grep -E "^yalla-exams/(tests|vendor|bin|docs)/|composer|phpcs|phpunit" files.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: yalla-exams-plugin
           path: ${{ steps.zip.outputs.path }}
           if-no-files-found: error
 
