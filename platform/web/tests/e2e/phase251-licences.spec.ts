@@ -31,7 +31,9 @@ async function shot(page: Page, name: string, locator?: string) {
 }
 
 async function newPage(browser: Browser): Promise<Page> {
-  const context = await browser.newContext({ deviceScaleFactor: 2, viewport: { width: 1280, height: 900 } });
+  // Its own address: sign-ups are limited per IP (rate-limit.ts signUpIp, 10 an hour), and the specs
+  // that sign up without one share the default address's allowance in the full run.
+  const context = await browser.newContext({ deviceScaleFactor: 2, viewport: { width: 1280, height: 900 }, extraHTTPHeaders: { "x-forwarded-for": "203.0.113.250" } });
   return context.newPage();
 }
 
