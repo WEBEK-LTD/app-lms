@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla LMS 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yalla-lms\n"
-"POT-Creation-Date: 2026-12-03T21:46:35+00:00\n"
+"POT-Creation-Date: 2026-12-03T23:07:47+00:00\n"
 "PO-Revision-Date: 2026-12-01 05:48+0000\n"
 "Last-Translator: Yallapp\n"
 "Language-Team: Turkish\n"
@@ -19,8 +19,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: yalla-lms.php includes/integrations/compat/class-elementor.php:24
 #: includes/integrations/compat/class-mycred.php:25
-#: includes/license/class-offer.php:148
-#: includes/protection/class-vault.php:238
+#: includes/license/class-offer.php:148 includes/protection/class-vault.php:238
 #: includes/settings/schema-strings.php:27
 msgid "Yalla LMS"
 msgstr "Yalla LMS"
@@ -41,7 +40,7 @@ msgstr ""
 "eksiksiz bir yönetim paneli. Yallapp panelinizdeki kodla etkinleştirilir."
 
 #. Author of the plugin
-#: yalla-lms.php includes/settings/schema-strings.php:975
+#: yalla-lms.php includes/settings/schema-strings.php:976
 msgid "Yallapp"
 msgstr "Yallapp"
 
@@ -52,8 +51,7 @@ msgstr "Kurslar ve öğrenme"
 #: includes/admin/class-access.php:54
 msgid ""
 "Add, edit, publish and delete any course and its lessons, exams, question "
-"bank, assignments, grades, live classes, certificates, Q&A and "
-"announcements."
+"bank, assignments, grades, live classes, certificates, Q&A and announcements."
 msgstr ""
 "Herhangi bir kursu ve derslerini, sınavlarını, soru bankasını, ödevlerini, "
 "notlarını, canlı derslerini, sertifikalarını, soru-cevaplarını ve "
@@ -79,10 +77,9 @@ msgstr ""
 #. translators: %s: number
 #: includes/admin/class-access.php:63 includes/admin/class-yalla-admin.php:334
 #: includes/courses/class-profiles.php:473
-#: includes/marketing/class-audience.php:291
-#: includes/seo/class-sitemap.php:532 templates/admin/instructors.php:63
-#: templates/admin/instructors.php:173 templates/admin/instructors.php:197
-#: templates/admin/seo.php:505
+#: includes/marketing/class-audience.php:291 includes/seo/class-sitemap.php:532
+#: templates/admin/instructors.php:63 templates/admin/instructors.php:173
+#: templates/admin/instructors.php:197 templates/admin/seo.php:505
 msgid "Instructors"
 msgstr "Eğitmenler"
 
@@ -114,12 +111,11 @@ msgstr "Raporlar"
 #: includes/admin/class-access.php:74
 msgid ""
 "Sales, enrolment and progress reports for the whole academy, with exports."
-msgstr ""
-"Tüm akademi için satış, kayıt ve ilerleme raporları, dışa aktarma ile."
+msgstr "Tüm akademi için satış, kayıt ve ilerleme raporları, dışa aktarma ile."
 
 #: includes/admin/class-access.php:78 includes/admin/class-yalla-admin.php:335
 #: includes/payments/class-marketplace.php:877
-#: includes/settings/schema-strings.php:1029
+#: includes/settings/schema-strings.php:1030
 msgid "Orders"
 msgstr "Siparişler"
 
@@ -165,20 +161,17 @@ msgid "Change the theme’s look, menus, widgets and header and footer."
 msgstr ""
 "Temanın görünümünü, menüleri, bileşenleri, üst ve alt bilgiyi değiştirme."
 
-#: includes/admin/class-access.php:103
-#: includes/admin/class-yalla-admin.php:336 includes/seo/class-metabox.php:66
-#: includes/seo/class-metabox.php:347
+#: includes/admin/class-access.php:103 includes/admin/class-yalla-admin.php:336
+#: includes/seo/class-metabox.php:66 includes/seo/class-metabox.php:347
 msgid "SEO"
 msgstr "SEO"
 
 #: includes/admin/class-access.php:104
 msgid "Yalla SEO settings, redirects, sitemaps and search engine tools."
 msgstr ""
-"Yalla SEO ayarları, yönlendirmeler, site haritaları ve arama motoru "
-"araçları."
+"Yalla SEO ayarları, yönlendirmeler, site haritaları ve arama motoru araçları."
 
-#: includes/admin/class-access.php:108
-#: includes/admin/class-yalla-admin.php:336
+#: includes/admin/class-access.php:108 includes/admin/class-yalla-admin.php:336
 #: templates/admin/translations.php:28
 msgid "Translations"
 msgstr "Çeviriler"
@@ -189,8 +182,8 @@ msgid ""
 "into the site’s languages, and change interface texts. Choosing the "
 "languages stays with administrators."
 msgstr ""
-"Sayfaları, kursları, ürünleri, kategorileri, menüleri ve sitenin metinlerini"
-" sitenin dillerine çevirin ve arayüz metinlerini değiştirin. Dilleri seçmek "
+"Sayfaları, kursları, ürünleri, kategorileri, menüleri ve sitenin metinlerini "
+"sitenin dillerine çevirin ve arayüz metinlerini değiştirin. Dilleri seçmek "
 "yöneticilere kalır."
 
 #: includes/admin/class-access.php:123 templates/admin/team.php:190
@@ -327,7 +320,7 @@ msgid "Summary"
 msgstr "Özet"
 
 #: includes/admin/class-reports.php:374
-#: includes/settings/schema-strings.php:1025 templates/admin/reports.php:113
+#: includes/settings/schema-strings.php:1026 templates/admin/reports.php:113
 #: templates/admin/reports.php:192
 msgid "Enrolments"
 msgstr "Kayıtlar"
@@ -366,9 +359,9 @@ msgstr "Dönem başlangıcı"
 #: includes/exams/class-exam-admin.php:777
 #: includes/marketing/class-campaigns.php:1087
 #: includes/payments/class-marketplace.php:674
-#: includes/settings/schema-strings.php:78
-#: templates/admin/announcements.php:36 templates/admin/certificates.php:174
-#: templates/admin/courses.php:148 templates/admin/dashboard.php:272
+#: includes/settings/schema-strings.php:78 templates/admin/announcements.php:36
+#: templates/admin/certificates.php:174 templates/admin/courses.php:148
+#: templates/admin/dashboard.php:272
 #: templates/admin/exam-results-attempt.php:179
 #: templates/admin/exam-results.php:240 templates/admin/exams.php:146
 #: templates/admin/gradebook.php:53 templates/admin/live.php:127
@@ -381,8 +374,7 @@ msgid_plural "Courses"
 msgstr[0] "Kurs"
 msgstr[1] "Kurs"
 
-#: includes/admin/class-reports.php:382
-#: includes/exams/class-exam-admin.php:787
+#: includes/admin/class-reports.php:382 includes/exams/class-exam-admin.php:787
 #: includes/settings/schema-strings.php:470
 #: templates/admin/exam-results-attempt.php:195
 #: templates/admin/instructors.php:99 templates/admin/instructors.php:219
@@ -396,9 +388,8 @@ msgstr "Puan"
 msgid "Reviews"
 msgstr "Değerlendirmeler"
 
-#: includes/admin/class-reports.php:384
-#: includes/exams/class-exam-admin.php:777 includes/exams/class-exam.php:27
-#: templates/admin/certificates.php:184
+#: includes/admin/class-reports.php:384 includes/exams/class-exam-admin.php:777
+#: includes/exams/class-exam.php:27 templates/admin/certificates.php:184
 #: templates/admin/exam-question-reports.php:51
 #: templates/admin/exam-results.php:168 templates/admin/exam-results.php:233
 #: templates/admin/exam-results.php:506 templates/admin/exams.php:172
@@ -468,8 +459,7 @@ msgstr "“%s” eklendi. Üyeler bölümünden kişilere verin."
 msgid "“%s” removed. People who had it lost its permissions."
 msgstr "“%s” kaldırıldı. Bu role sahip olanlar izinlerini kaybetti."
 
-#: includes/admin/class-team.php:115
-#: includes/courses/class-instructors.php:293
+#: includes/admin/class-team.php:115 includes/courses/class-instructors.php:293
 msgid "Type a valid email address."
 msgstr "Geçerli bir e-posta adresi yazın."
 
@@ -491,8 +481,7 @@ msgstr "Bu sitede hesap oluşturamazsınız."
 msgid "%s is on the team now."
 msgstr "%s artık ekipte."
 
-#: includes/admin/class-team.php:168
-#: includes/courses/class-instructors.php:301
+#: includes/admin/class-team.php:168 includes/courses/class-instructors.php:301
 #: includes/courses/class-instructors.php:345
 msgid "You can’t change this account here."
 msgstr "Bu hesabı burada değiştiremezsiniz."
@@ -678,10 +667,10 @@ msgid "For numbers like %s"
 msgstr "%s gibi sayılar için"
 
 #: includes/admin/class-yalla-admin.php:225
-#: includes/exams/class-exam-extras.php:35
-#: templates/admin/certificates.php:222 templates/admin/courses.php:251
-#: templates/admin/exam-results.php:445 templates/admin/exams.php:246
-#: templates/admin/live.php:355 templates/admin/students.php:282
+#: includes/exams/class-exam-extras.php:35 templates/admin/certificates.php:222
+#: templates/admin/courses.php:251 templates/admin/exam-results.php:445
+#: templates/admin/exams.php:246 templates/admin/live.php:355
+#: templates/admin/students.php:282
 #: templates/admin/translations-content.php:198
 #: templates/course/archive.php:167 templates/learn/page.php:258
 #: assets/js/exam-builder.js:1232
@@ -739,7 +728,7 @@ msgstr "Yalla Admin’e erişiminiz yok."
 
 #: includes/admin/class-yalla-admin.php:332
 #: includes/courses/class-dashboard.php:69 includes/demo/class-demo.php:414
-#: includes/i18n/class-fill.php:201 includes/settings/schema-strings.php:781
+#: includes/i18n/class-fill.php:201 includes/settings/schema-strings.php:782
 #: templates/admin/dashboard.php:45 templates/dashboard/page.php:34
 msgid "Dashboard"
 msgstr "Panel"
@@ -748,7 +737,7 @@ msgstr "Panel"
 #: includes/admin/class-yalla-admin.php:333
 #: includes/courses/class-post-types.php:114
 #: includes/integrations/compat/class-yallalms-elementor-courses.php:34
-#: includes/seo/class-robots.php:139 includes/settings/schema-strings.php:783
+#: includes/seo/class-robots.php:139 includes/settings/schema-strings.php:784
 #: templates/admin/campaigns.php:391 templates/admin/campaigns.php:399
 #: templates/admin/courses.php:87 templates/admin/instructors.php:97
 #: templates/admin/instructors.php:110 templates/admin/instructors.php:219
@@ -797,11 +786,10 @@ msgstr "Canlı Dersler"
 
 #. translators: %s: number
 #: includes/admin/class-yalla-admin.php:333
-#: includes/settings/schema-strings.php:947
-#: templates/admin/certificates.php:33 templates/admin/certificates.php:42
-#: templates/certificate/page.php:88 templates/dashboard/certificates.php:16
-#: templates/dashboard/home.php:63 templates/dashboard/page.php:44
-#: templates/profile/student.php:65
+#: includes/settings/schema-strings.php:948 templates/admin/certificates.php:33
+#: templates/admin/certificates.php:42 templates/certificate/page.php:88
+#: templates/dashboard/certificates.php:16 templates/dashboard/home.php:63
+#: templates/dashboard/page.php:44 templates/profile/student.php:65
 msgid "Certificates"
 msgstr "Sertifikalar"
 
@@ -835,8 +823,7 @@ msgstr "Sayfalar ve Blog"
 msgid "Media"
 msgstr "Medya"
 
-#: includes/admin/class-yalla-admin.php:336
-#: templates/admin/certificates.php:44
+#: includes/admin/class-yalla-admin.php:336 templates/admin/certificates.php:44
 msgid "Templates"
 msgstr "Şablonlar"
 
@@ -876,8 +863,8 @@ msgstr "Ekip ve İzinler"
 
 #: includes/admin/class-yalla-admin.php:464
 msgid ""
-"The code was released. You can activate it on another site from your Yallapp"
-" dashboard."
+"The code was released. You can activate it on another site from your Yallapp "
+"dashboard."
 msgstr ""
 "Kod serbest bırakıldı. Yallapp panelinizden başka bir sitede "
 "etkinleştirebilirsiniz."
@@ -981,8 +968,7 @@ msgstr ""
 msgid "Confirm it’s you first."
 msgstr "Önce kimliğinizi doğrulayın."
 
-#: includes/auth/class-account.php:231
-#: includes/auth/class-auth-service.php:139
+#: includes/auth/class-account.php:231 includes/auth/class-auth-service.php:139
 msgid "Enter a valid mobile number with its country code."
 msgstr "Ülke koduyla birlikte geçerli bir cep telefonu numarası girin."
 
@@ -994,8 +980,7 @@ msgstr "Bu numara başka bir hesapta kullanılıyor."
 msgid "This is already your number."
 msgstr "Bu zaten sizin numaranız."
 
-#: includes/auth/class-account.php:244
-#: includes/auth/class-auth-service.php:154
+#: includes/auth/class-account.php:244 includes/auth/class-auth-service.php:154
 #: includes/auth/class-auth-service.php:647
 #: includes/auth/class-auth-service.php:668
 #: includes/auth/class-login-page.php:542
@@ -1127,13 +1112,15 @@ msgstr "%s hesabınız silinecek"
 msgid ""
 "Hi %1$s,\n"
 "\n"
-"Your account will be deleted on %2$s. Until then you can change your mind: sign in and choose “Keep my account”.\n"
+"Your account will be deleted on %2$s. Until then you can change your mind: "
+"sign in and choose “Keep my account”.\n"
 "\n"
 "%3$s"
 msgstr ""
 "Merhaba %1$s,\n"
 "\n"
-"Hesabınız %2$s tarihinde silinecek. O zamana kadar fikrinizi değiştirebilirsiniz: giriş yapın ve “Hesabımı koru” seçeneğini seçin.\n"
+"Hesabınız %2$s tarihinde silinecek. O zamana kadar fikrinizi "
+"değiştirebilirsiniz: giriş yapın ve “Hesabımı koru” seçeneğini seçin.\n"
 "\n"
 "%3$s"
 
@@ -1158,8 +1145,7 @@ msgstr "Lütfen bekleyin…"
 msgid "Couldn’t reach the site. Check your connection and try again."
 msgstr "Siteye ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin."
 
-#: includes/auth/class-account.php:558
-#: includes/auth/class-auth-service.php:345
+#: includes/auth/class-account.php:558 includes/auth/class-auth-service.php:345
 #: includes/auth/class-auth-service.php:893
 msgid "There is no account with this number or email."
 msgstr "Bu numara veya e-postayla kayıtlı bir hesap yok."
@@ -1315,8 +1301,8 @@ msgstr "Hesap oluşturulamadı. Tekrar deneyin."
 
 #: includes/auth/class-auth-service.php:822
 msgid ""
-"If there is an account with these details, we’ve emailed it a link to choose"
-" a new password. The link works for 24 hours."
+"If there is an account with these details, we’ve emailed it a link to choose "
+"a new password. The link works for 24 hours."
 msgstr ""
 "Bu bilgilerle kayıtlı bir hesap varsa yeni bir şifre belirlemek için bir "
 "bağlantı e-postayla gönderildi. Bağlantı 24 saat geçerlidir."
@@ -1404,8 +1390,8 @@ msgstr "Doğrulama kodunuz:"
 #, php-format
 msgid "It expires in %d minutes. If you didn’t ask for it, ignore this email."
 msgstr ""
-"%d dakika içinde geçerliliğini yitirir. Bu kodu siz istemediyseniz bu "
-"e-postayı yok sayın."
+"%d dakika içinde geçerliliğini yitirir. Bu kodu siz istemediyseniz bu e-"
+"postayı yok sayın."
 
 #: includes/auth/class-auth-service.php:1128
 msgid ""
@@ -1478,7 +1464,7 @@ msgid "Yalla LMS consents"
 msgstr "Yalla LMS onayları"
 
 #: includes/auth/class-consents.php:447 includes/auth/class-consents.php:471
-#: includes/settings/schema-strings.php:1061
+#: includes/settings/schema-strings.php:1062
 msgid "Consents"
 msgstr "Onaylar"
 
@@ -1615,7 +1601,7 @@ msgid "Send code on WhatsApp"
 msgstr "Kodu WhatsApp’tan gönder"
 
 #: includes/auth/class-login-page.php:537
-#: includes/settings/schema-strings.php:965
+#: includes/settings/schema-strings.php:966
 #: templates/dashboard/settings.php:292
 msgid "Email code"
 msgstr "E-posta kodu"
@@ -1658,7 +1644,7 @@ msgid "Email me a reset link"
 msgstr "Bana sıfırlama bağlantısı gönder"
 
 #: includes/auth/class-login-page.php:548
-#: includes/settings/schema-strings.php:857
+#: includes/settings/schema-strings.php:858
 msgid "Send code by email"
 msgstr "Kodu e-postayla gönder"
 
@@ -1697,14 +1683,13 @@ msgid ""
 "In Google Cloud › Credentials › your OAuth client, add this to Authorized "
 "redirect URIs: %s"
 msgstr ""
-"Google Cloud › Credentials › OAuth istemciniz bölümünde, Authorized redirect"
-" URIs alanına şunu ekleyin: %s"
+"Google Cloud › Credentials › OAuth istemciniz bölümünde, Authorized redirect "
+"URIs alanına şunu ekleyin: %s"
 
 #. translators: %s: address
 #: includes/auth/class-social-login.php:130
 #, php-format
-msgid ""
-"In Facebook Login › Settings, add this to Valid OAuth Redirect URIs: %s"
+msgid "In Facebook Login › Settings, add this to Valid OAuth Redirect URIs: %s"
 msgstr ""
 "Facebook Login › Settings bölümünde, Valid OAuth Redirect URIs alanına şunu "
 "ekleyin: %s"
@@ -1770,10 +1755,8 @@ msgid "This sign-in option isn’t available."
 msgstr "Bu giriş seçeneği kullanılamıyor."
 
 #: includes/auth/class-social-login.php:886
-msgid ""
-"That sign-in took too long or was opened in another browser. Try again."
-msgstr ""
-"Giriş çok uzun sürdü veya başka bir tarayıcıda açıldı. Tekrar deneyin."
+msgid "That sign-in took too long or was opened in another browser. Try again."
+msgstr "Giriş çok uzun sürdü veya başka bir tarayıcıda açıldı. Tekrar deneyin."
 
 #: includes/auth/class-social-login.php:887
 msgid "Sign-in was cancelled."
@@ -1796,8 +1779,7 @@ msgid ""
 "There is no account with this email, and new accounts are closed on this "
 "site."
 msgstr ""
-"Bu e-postayla kayıtlı bir hesap yok ve bu sitede yeni hesap oluşturma "
-"kapalı."
+"Bu e-postayla kayıtlı bir hesap yok ve bu sitede yeni hesap oluşturma kapalı."
 
 #: includes/auth/class-social-login.php:891
 msgid ""
@@ -1815,8 +1797,7 @@ msgstr ""
 
 #: includes/auth/class-social-login.php:894
 msgid ""
-"You can’t sign in on this device right now. Sign out of another device "
-"first."
+"You can’t sign in on this device right now. Sign out of another device first."
 msgstr ""
 "Şu anda bu cihazda giriş yapamazsınız. Önce başka bir cihazda oturumu "
 "kapatın."
@@ -1843,8 +1824,7 @@ msgid "Add your Waabek API key in Settings › Login & Registration."
 msgstr "Waabek API anahtarınızı Ayarlar › Giriş ve Kayıt bölümünden ekleyin."
 
 #: includes/auth/class-waabek-client.php:250
-msgid ""
-"Waabek rejected the API key. Copy a new key from waabek.com › API keys."
+msgid "Waabek rejected the API key. Copy a new key from waabek.com › API keys."
 msgstr ""
 "Waabek API anahtarını reddetti. waabek.com › API keys bölümünden yeni bir "
 "anahtar kopyalayın."
@@ -1867,12 +1847,11 @@ msgstr "Waabek anahtarında “otp” veya “send” izni eksik."
 
 #: includes/auth/class-waabek-client.php:262
 msgid ""
-"The chosen WhatsApp number is not connected in Waabek. Reconnect it, or pick"
-" another one in Settings › Login & Registration › Sending Number."
+"The chosen WhatsApp number is not connected in Waabek. Reconnect it, or pick "
+"another one in Settings › Login & Registration › Sending Number."
 msgstr ""
 "Seçilen WhatsApp numarası Waabek’te bağlı değil. Yeniden bağlayın veya "
-"Ayarlar › Giriş ve Kayıt › Gönderen Numara bölümünden başka bir numara "
-"seçin."
+"Ayarlar › Giriş ve Kayıt › Gönderen Numara bölümünden başka bir numara seçin."
 
 #: includes/auth/class-waabek-client.php:265
 msgid "Too many requests to Waabek. The limit resets in a few minutes."
@@ -1893,8 +1872,8 @@ msgstr "Waabek kodu gönderemedi."
 
 #: includes/auth/class-wp-login-guard.php:61
 msgid ""
-"This account has no email address for the sign-in code. Ask an administrator"
-" to add one."
+"This account has no email address for the sign-in code. Ask an administrator "
+"to add one."
 msgstr ""
 "Bu hesapta giriş kodu için bir e-posta adresi yok. Bir yöneticiden "
 "eklemesini isteyin."
@@ -2040,12 +2019,14 @@ msgstr "“%s” kursu nasıldı?"
 msgid ""
 "Hi %1$s,\n"
 "\n"
-"You finished “%2$s”. A short review helps other students choose, and helps the instructor improve it:\n"
+"You finished “%2$s”. A short review helps other students choose, and helps "
+"the instructor improve it:\n"
 "%3$s"
 msgstr ""
 "Merhaba %1$s,\n"
 "\n"
-"“%2$s” kursunu bitirdiniz. Kısa bir değerlendirme, diğer öğrencilerin seçim yapmasına ve eğitmenin kursu geliştirmesine yardımcı olur:\n"
+"“%2$s” kursunu bitirdiniz. Kısa bir değerlendirme, diğer öğrencilerin seçim "
+"yapmasına ve eğitmenin kursu geliştirmesine yardımcı olur:\n"
 "%3$s"
 
 #. translators: 1: student 2: lesson 3: course
@@ -2066,7 +2047,8 @@ msgstr "“%s” kursuna erişiminiz sona erdi"
 msgid ""
 "Hi %1$s,\n"
 "\n"
-"Your order for “%2$s” was refunded, so the course is no longer in your account."
+"Your order for “%2$s” was refunded, so the course is no longer in your "
+"account."
 msgstr ""
 "Merhaba %1$s,\n"
 "\n"
@@ -2078,11 +2060,13 @@ msgstr ""
 msgid ""
 "Hi %1$s,\n"
 "\n"
-"You were removed from “%2$s”. If you think this is a mistake, reply to this email."
+"You were removed from “%2$s”. If you think this is a mistake, reply to this "
+"email."
 msgstr ""
 "Merhaba %1$s,\n"
 "\n"
-"“%2$s” kursundan çıkarıldınız. Bunun bir hata olduğunu düşünüyorsanız bu e-postayı yanıtlayın."
+"“%2$s” kursundan çıkarıldınız. Bunun bir hata olduğunu düşünüyorsanız bu e-"
+"postayı yanıtlayın."
 
 #. translators: %s: course
 #: includes/core/class-emails.php:276
@@ -2096,12 +2080,14 @@ msgstr "“%s” kursuna erişim süreniz doldu"
 msgid ""
 "Hi %1$s,\n"
 "\n"
-"Your access to “%2$s” has expired. You can enrol again from the course page:\n"
+"Your access to “%2$s” has expired. You can enrol again from the course "
+"page:\n"
 "%3$s"
 msgstr ""
 "Merhaba %1$s,\n"
 "\n"
-"“%2$s” kursuna erişim süreniz doldu. Kurs sayfasından yeniden kaydolabilirsiniz:\n"
+"“%2$s” kursuna erişim süreniz doldu. Kurs sayfasından yeniden "
+"kaydolabilirsiniz:\n"
 "%3$s"
 
 #. translators: %s: course
@@ -2589,9 +2575,8 @@ msgid "This video source is switched off in Settings › Course."
 msgstr "Bu video kaynağı Ayarlar › Kurs bölümünde kapalı."
 
 #: includes/courses/class-builder-rest.php:670
-#: includes/exams/class-exam-builder-rest.php:267
-#: assets/js/exam-builder.js:676 assets/js/exam-builder.js:1241
-#: assets/js/exam-builder.js:1301
+#: includes/exams/class-exam-builder-rest.php:267 assets/js/exam-builder.js:676
+#: assets/js/exam-builder.js:1241 assets/js/exam-builder.js:1301
 msgid "It couldn’t be copied."
 msgstr "Kopyalanamadı."
 
@@ -2745,12 +2730,12 @@ msgstr ""
 "Bu numarayla bir sertifika yok. Karakterleri kontrol edip tekrar deneyin."
 
 #: includes/courses/class-certificates.php:358
-#: includes/courses/class-learning.php:451
-#: templates/admin/certificates.php:117 templates/admin/gradebook.php:73
-#: templates/admin/reports.php:192 templates/course/single.php:152
-#: templates/dashboard/card.php:22 templates/dashboard/courses.php:23
-#: templates/learn/live-item.php:69 templates/learn/page.php:87
-#: templates/profile/student.php:54 templates/profile/student.php:61
+#: includes/courses/class-learning.php:451 templates/admin/certificates.php:117
+#: templates/admin/gradebook.php:73 templates/admin/reports.php:192
+#: templates/course/single.php:152 templates/dashboard/card.php:22
+#: templates/dashboard/courses.php:23 templates/learn/live-item.php:69
+#: templates/learn/page.php:87 templates/profile/student.php:54
+#: templates/profile/student.php:61
 msgid "Completed"
 msgstr "Tamamlandı"
 
@@ -3109,11 +3094,14 @@ msgstr "%s sitesindeki eğitmenlik başvurunuz"
 msgid ""
 "Hi %s,\n"
 "\n"
-"Thank you for applying to teach. The team looked at your application and can’t accept it for now. You can keep learning with your account as before."
+"Thank you for applying to teach. The team looked at your application and "
+"can’t accept it for now. You can keep learning with your account as before."
 msgstr ""
 "Merhaba %s,\n"
 "\n"
-"Eğitmenlik başvurunuz için teşekkür ederiz. Ekibimiz başvurunuzu inceledi ancak şimdilik kabul edemiyor. Hesabınızla eskisi gibi öğrenmeye devam edebilirsiniz."
+"Eğitmenlik başvurunuz için teşekkür ederiz. Ekibimiz başvurunuzu inceledi "
+"ancak şimdilik kabul edemiyor. Hesabınızla eskisi gibi öğrenmeye devam "
+"edebilirsiniz."
 
 #: includes/courses/class-instructors.php:381
 msgid "Application declined."
@@ -3401,7 +3389,7 @@ msgid "Public profile (Yalla LMS)"
 msgstr "Herkese açık profil (Yalla LMS)"
 
 #: includes/courses/class-profiles.php:520
-#: includes/settings/schema-strings.php:799
+#: includes/settings/schema-strings.php:800
 #: templates/profile/account-panel.php:25
 msgid "Headline"
 msgstr "Başlık"
@@ -3632,8 +3620,8 @@ msgstr "Demo içerik içe aktarıldı: %s."
 
 #: includes/demo/class-demo.php:1659
 msgid ""
-"Photos for this template could not be downloaded, so drawn covers were used."
-" Try again later with “Download photos again”."
+"Photos for this template could not be downloaded, so drawn covers were used. "
+"Try again later with “Download photos again”."
 msgstr ""
 "Bu şablonun fotoğrafları indirilemedi, bu yüzden çizilmiş kapaklar "
 "kullanıldı. Daha sonra “Fotoğrafları yeniden indir” ile tekrar deneyin."
@@ -3786,8 +3774,8 @@ msgstr ""
 "Puan: %%%1$s\n"
 "%2$s"
 
-#: includes/exams/class-exam-admin.php:442
-#: templates/admin/exam-results.php:177 templates/exam/page.php:502
+#: includes/exams/class-exam-admin.php:442 templates/admin/exam-results.php:177
+#: templates/exam/page.php:502
 msgid "Guest"
 msgstr "Misafir"
 
@@ -3878,8 +3866,7 @@ msgstr "Deneme no."
 
 #: includes/exams/class-exam-admin.php:778
 #: includes/settings/schema-strings.php:20 templates/admin/campaigns.php:135
-#: templates/admin/courses.php:148
-#: templates/admin/exam-question-reports.php:51
+#: templates/admin/courses.php:148 templates/admin/exam-question-reports.php:51
 #: templates/admin/exam-results.php:168 templates/admin/exams.php:172
 #: templates/admin/instructors.php:219 templates/admin/live.php:319
 #: templates/admin/memberships.php:79 templates/admin/memberships.php:123
@@ -3965,10 +3952,10 @@ msgstr "Evet"
 msgid "No"
 msgstr "Hayır"
 
-#: includes/exams/class-exam-admin.php:864
-#: templates/admin/exam-results.php:208 templates/admin/exam-results.php:271
-#: templates/admin/exams.php:122 templates/admin/exams.php:226
-#: assets/js/exam-builder.js:538 assets/js/exam-builder.js:562
+#: includes/exams/class-exam-admin.php:864 templates/admin/exam-results.php:208
+#: templates/admin/exam-results.php:271 templates/admin/exams.php:122
+#: templates/admin/exams.php:226 assets/js/exam-builder.js:538
+#: assets/js/exam-builder.js:562
 msgid "Results"
 msgstr "Sonuçlar"
 
@@ -3987,8 +3974,8 @@ msgstr "İncelemede"
 msgid "Abandoned"
 msgstr "Yarım bırakıldı"
 
-#: includes/exams/class-exam-admin.php:918
-#: templates/admin/exam-results.php:195 templates/dashboard/exams.php:104
+#: includes/exams/class-exam-admin.php:918 templates/admin/exam-results.php:195
+#: templates/dashboard/exams.php:104
 msgid "Time ran out"
 msgstr "Süre doldu"
 
@@ -4041,8 +4028,7 @@ msgstr "O kursa sınav ekleyemezsiniz."
 msgid "Untitled exam"
 msgstr "Adsız sınav"
 
-#: includes/exams/class-exam-builder-rest.php:437
-#: assets/js/exam-builder.js:995
+#: includes/exams/class-exam-builder-rest.php:437 assets/js/exam-builder.js:995
 msgid "Give the exam a title."
 msgstr "Sınava bir başlık verin."
 
@@ -4072,8 +4058,7 @@ msgstr "Sınavı bitir"
 msgid "Check answer"
 msgstr "Cevabı kontrol et"
 
-#: includes/exams/class-exam-extras.php:38
-#: includes/seo/class-seo-admin.php:682
+#: includes/exams/class-exam-extras.php:38 includes/seo/class-seo-admin.php:682
 #: includes/settings/schema-strings.php:368
 msgid "Review"
 msgstr "İncele"
@@ -4288,8 +4273,7 @@ msgstr "Teşekkürler. Bildiriminiz eğitmene gönderildi."
 msgid "Question reported in “%s”"
 msgstr "“%s” sınavında bir soru bildirildi"
 
-#. translators: 1: student 2: exam 3: question 4: reason 5: student's text 6:
-#. link
+#. translators: 1: student 2: exam 3: question 4: reason 5: student's text 6: link
 #: includes/exams/class-question-reports.php:206
 #, php-format
 msgid ""
@@ -4340,7 +4324,7 @@ msgid "True / False"
 msgstr "Doğru / Yanlış"
 
 #: includes/exams/class-question-types.php:24
-#: includes/settings/schema-strings.php:736
+#: includes/settings/schema-strings.php:737
 msgid "Dropdown"
 msgstr "Açılır liste"
 
@@ -4488,7 +4472,7 @@ msgstr "Diller kaydedildi."
 
 #: includes/i18n/class-content-admin.php:74
 #: includes/i18n/class-content-admin.php:109
-#: includes/i18n/class-content-admin.php:183
+#: includes/i18n/class-content-admin.php:200
 #: includes/i18n/class-translations-admin.php:55
 #: includes/i18n/class-translations-admin.php:77
 #: includes/i18n/class-translations-admin.php:105
@@ -4512,37 +4496,37 @@ msgid "Everything Yalla can fill in is already translated."
 msgstr "Yalla’nın doldurabileceği her şey zaten çevrildi."
 
 #: includes/i18n/class-content-admin.php:127
-#: includes/i18n/class-content-admin.php:192
+#: includes/i18n/class-content-admin.php:209
 msgid "Choose one of the site’s other languages."
 msgstr "Sitenin diğer dillerinden birini seçin."
 
-#: includes/i18n/class-content-admin.php:150
+#: includes/i18n/class-content-admin.php:151
 #: templates/admin/translations-edit.php:25
 msgid "That item was not found."
 msgstr "Bu öğe bulunamadı."
 
-#: includes/i18n/class-content-admin.php:152
-#: includes/i18n/class-content-admin.php:198
+#: includes/i18n/class-content-admin.php:153
+#: includes/i18n/class-content-admin.php:215
 msgid "Translation saved."
 msgstr "Çeviri kaydedildi."
 
-#: includes/i18n/class-content-admin.php:238
+#: includes/i18n/class-content-admin.php:255
 msgid "Home page title in search results"
 msgstr "Arama sonuçlarında ana sayfa başlığı"
 
-#: includes/i18n/class-content-admin.php:239
+#: includes/i18n/class-content-admin.php:256
 msgid "Home page description in search results"
 msgstr "Arama sonuçlarında ana sayfa açıklaması"
 
-#: includes/i18n/class-content-admin.php:268
+#: includes/i18n/class-content-admin.php:285
 msgid "Menus"
 msgstr "Menüler"
 
-#: includes/i18n/class-content-admin.php:269
+#: includes/i18n/class-content-admin.php:286
 msgid "Site name and theme texts"
 msgstr "Site adı ve tema metinleri"
 
-#: includes/i18n/class-content-admin.php:315 templates/admin/dashboard.php:272
+#: includes/i18n/class-content-admin.php:332 templates/admin/dashboard.php:272
 msgid "(no title)"
 msgstr "(başlıksız)"
 
@@ -4553,8 +4537,8 @@ msgid ""
 "You are translating into %s. Saving keeps this translation; the original "
 "stays as it is."
 msgstr ""
-"%s diline çeviriyorsunuz. Kaydetmek bu çeviriyi saklar; orijinal olduğu gibi"
-" kalır."
+"%s diline çeviriyorsunuz. Kaydetmek bu çeviriyi saklar; orijinal olduğu gibi "
+"kalır."
 
 #: includes/i18n/class-content.php:1464
 msgid "Back to Translations"
@@ -4867,8 +4851,8 @@ msgid ""
 "Not connected. Upload the credentials file, then connect a Google account. "
 "Redirect address for the OAuth client: %s"
 msgstr ""
-"Bağlı değil. Kimlik bilgileri dosyasını yükleyin, ardından bir Google hesabı"
-" bağlayın. OAuth istemcisi için yönlendirme adresi: %s"
+"Bağlı değil. Kimlik bilgileri dosyasını yükleyin, ardından bir Google hesabı "
+"bağlayın. OAuth istemcisi için yönlendirme adresi: %s"
 
 #. translators: %s: redirect address
 #: includes/integrations/class-settings-fields.php:163
@@ -4877,8 +4861,8 @@ msgid ""
 "Credentials saved. Add this redirect address to the OAuth client in Google "
 "Cloud, then connect: %s"
 msgstr ""
-"Kimlik bilgileri kaydedildi. Bu yönlendirme adresini Google Cloud’daki OAuth"
-" istemcisine ekleyin, ardından bağlanın: %s"
+"Kimlik bilgileri kaydedildi. Bu yönlendirme adresini Google Cloud’daki OAuth "
+"istemcisine ekleyin, ardından bağlanın: %s"
 
 #. translators: %s: Google account email
 #: includes/integrations/class-settings-fields.php:166
@@ -4907,8 +4891,7 @@ msgstr ""
 "Kapalı. Yukarıdaki “Google Classroom içe aktarma” seçeneğini açıp kaydedin."
 
 #: includes/integrations/class-settings-fields.php:173
-msgid ""
-"Connect a Google account in Settings › Zoom & Meet › Google Meet first."
+msgid "Connect a Google account in Settings › Zoom & Meet › Google Meet first."
 msgstr ""
 "Önce Ayarlar › Zoom ve Meet › Google Meet bölümünden bir Google hesabı "
 "bağlayın."
@@ -4949,8 +4932,8 @@ msgstr "Google hesabını bağla"
 msgid ""
 "Paste a Slack incoming webhook URL (https://hooks.slack.com/services/…)."
 msgstr ""
-"Bir Slack gelen webhook URL’si yapıştırın "
-"(https://hooks.slack.com/services/…)."
+"Bir Slack gelen webhook URL’si yapıştırın (https://hooks.slack.com/"
+"services/…)."
 
 #: includes/integrations/class-slack.php:80
 msgid "Could not reach Slack."
@@ -5145,9 +5128,9 @@ msgstr "Yallapp şu anda yanıt vermiyor. Birkaç dakika sonra tekrar deneyin."
 
 #: includes/license/class-license-client.php:339
 msgid ""
-"This code was already released 3 times in the last 30 days, so Yallapp can’t"
-" release it again yet. It stays active on this site. After the wait, release"
-" it from your Yallapp dashboard."
+"This code was already released 3 times in the last 30 days, so Yallapp can’t "
+"release it again yet. It stays active on this site. After the wait, release "
+"it from your Yallapp dashboard."
 msgstr ""
 "Bu kod son 30 günde 3 kez serbest bırakıldı, bu yüzden Yallapp şimdilik "
 "yeniden serbest bırakamaz. Bu sitede etkin kalır. Bekleme süresinden sonra "
@@ -5165,8 +5148,8 @@ msgstr ""
 msgid ""
 "The connection link expired. Try “Connect with my Yallapp account” again."
 msgstr ""
-"Bağlantı linkinin süresi doldu. “Yallapp hesabımla bağlan” seçeneğini tekrar"
-" deneyin."
+"Bağlantı linkinin süresi doldu. “Yallapp hesabımla bağlan” seçeneğini tekrar "
+"deneyin."
 
 #: includes/license/class-license-client.php:379
 msgid "Yallapp did not return a code."
@@ -5182,8 +5165,8 @@ msgstr "Bu kod bulunamadı. Yallapp panelinizden yeniden kopyalayın."
 
 #: includes/license/class-license-client.php:470
 msgid ""
-"This code is active on another website. Deactivate it there, or move it from"
-" your Yallapp dashboard."
+"This code is active on another website. Deactivate it there, or move it from "
+"your Yallapp dashboard."
 msgstr ""
 "Bu kod başka bir web sitesinde etkin. Orada devre dışı bırakın veya Yallapp "
 "panelinizden taşıyın."
@@ -5212,12 +5195,11 @@ msgid ""
 "The full academy: courses, exams, protection and payments, with the theme "
 "made for them."
 msgstr ""
-"Eksiksiz akademi: kurslar, sınavlar, koruma ve ödemeler, onlar için yapılmış"
-" temayla."
+"Eksiksiz akademi: kurslar, sınavlar, koruma ve ödemeler, onlar için yapılmış "
+"temayla."
 
 #: includes/license/class-offer.php:148
-msgid ""
-"Courses, exams, content protection, sign-in and payments, on any theme."
+msgid "Courses, exams, content protection, sign-in and payments, on any theme."
 msgstr "Kurslar, sınavlar, içerik koruma, giriş ve ödemeler, her temada."
 
 #: includes/license/class-offer.php:149
@@ -5271,8 +5253,8 @@ msgid ""
 "Google made the calendar event but no Meet link. Check that Google Meet is "
 "on for the connected account, or paste a Meet link."
 msgstr ""
-"Google takvim etkinliğini oluşturdu ancak Meet bağlantısı oluşturmadı. Bağlı"
-" hesapta Google Meet’in açık olduğunu kontrol edin veya bir Meet bağlantısı "
+"Google takvim etkinliğini oluşturdu ancak Meet bağlantısı oluşturmadı. Bağlı "
+"hesapta Google Meet’in açık olduğunu kontrol edin veya bir Meet bağlantısı "
 "yapıştırın."
 
 #. translators: %s: Google's message
@@ -5447,8 +5429,7 @@ msgstr "Yallapp planınızın süresi doldu, bu nedenle yeni bir şey eklenemez.
 
 #: includes/live/class-live.php:711
 msgid "Your Yallapp plan has ended, so nothing can be changed."
-msgstr ""
-"Yallapp planınızın süresi doldu, bu nedenle hiçbir şey değiştirilemez."
+msgstr "Yallapp planınızın süresi doldu, bu nedenle hiçbir şey değiştirilemez."
 
 #: includes/live/class-live.php:801
 msgid "Enrol in the course to join its live classes."
@@ -5680,8 +5661,7 @@ msgstr "Göndermeden önce bir konu yazın."
 #: includes/marketing/class-campaigns.php:815
 #, php-format
 msgid "Sending to %d person. The emails go out in batches every minute."
-msgid_plural ""
-"Sending to %d people. The emails go out in batches every minute."
+msgid_plural "Sending to %d people. The emails go out in batches every minute."
 msgstr[0] ""
 "%d kişiye gönderiliyor. E-postalar her dakika partiler halinde gider."
 msgstr[1] ""
@@ -5754,7 +5734,7 @@ msgid "Text"
 msgstr "Metin"
 
 #: includes/marketing/class-campaigns.php:1083
-#: includes/settings/schema-strings.php:1038 assets/js/exam-builder.js:290
+#: includes/settings/schema-strings.php:1039 assets/js/exam-builder.js:290
 msgid "List"
 msgstr "Liste"
 
@@ -5818,15 +5798,13 @@ msgstr "Boşluk"
 msgid "Footer note"
 msgstr "Alt bilgi notu"
 
-#: includes/marketing/class-campaigns.php:1098
-#: templates/admin/settings.php:440 templates/exam/page.php:150
-#: assets/js/exam-builder.js:323
+#: includes/marketing/class-campaigns.php:1098 templates/admin/settings.php:440
+#: templates/exam/page.php:150 assets/js/exam-builder.js:323
 msgid "Move up"
 msgstr "Yukarı taşı"
 
-#: includes/marketing/class-campaigns.php:1099
-#: templates/admin/settings.php:440 templates/exam/page.php:151
-#: assets/js/exam-builder.js:324
+#: includes/marketing/class-campaigns.php:1099 templates/admin/settings.php:440
+#: templates/exam/page.php:151 assets/js/exam-builder.js:324
 msgid "Move down"
 msgstr "Aşağı taşı"
 
@@ -5855,7 +5833,7 @@ msgid "Alignment"
 msgstr "Hizalama"
 
 #: includes/marketing/class-campaigns.php:1106
-#: includes/settings/schema-strings.php:794 assets/js/cert-builder.js:275
+#: includes/settings/schema-strings.php:795 assets/js/cert-builder.js:275
 msgid "Start"
 msgstr "Başa"
 
@@ -5864,7 +5842,7 @@ msgid "Center"
 msgstr "Ortaya"
 
 #: includes/marketing/class-campaigns.php:1108
-#: includes/settings/schema-strings.php:795 assets/js/cert-builder.js:275
+#: includes/settings/schema-strings.php:796 assets/js/cert-builder.js:275
 msgid "End"
 msgstr "Sona"
 
@@ -5898,7 +5876,7 @@ msgid "Button text"
 msgstr "Düğme metni"
 
 #: includes/marketing/class-campaigns.php:1117
-#: includes/settings/schema-strings.php:1065 templates/admin/campaigns.php:269
+#: includes/settings/schema-strings.php:1066 templates/admin/campaigns.php:269
 #: assets/js/exam-builder.js:835
 msgid "Link"
 msgstr "Bağlantı"
@@ -6023,10 +6001,10 @@ msgid "What they said"
 msgstr "Ne dedi"
 
 #: includes/marketing/class-campaigns.php:1146
-#: includes/settings/schema-strings.php:466
-#: templates/admin/memberships.php:122 templates/admin/seo.php:552
-#: templates/admin/translations-edit.php:101 assets/js/cert-builder.js:88
-#: assets/js/exam-builder.js:910 assets/js/exam-builder.js:1265
+#: includes/settings/schema-strings.php:466 templates/admin/memberships.php:122
+#: templates/admin/seo.php:552 templates/admin/translations-edit.php:101
+#: assets/js/cert-builder.js:88 assets/js/exam-builder.js:910
+#: assets/js/exam-builder.js:1265
 msgid "Name"
 msgstr "Ad"
 
@@ -6084,13 +6062,13 @@ msgid ""
 "Shown small under the email, above the unsubscribe link (an address, for "
 "example)."
 msgstr ""
-"E-postanın altında, abonelikten çıkma bağlantısının üstünde küçük gösterilir"
-" (örneğin bir adres)."
+"E-postanın altında, abonelikten çıkma bağlantısının üstünde küçük gösterilir "
+"(örneğin bir adres)."
 
 #: includes/marketing/class-campaigns.php:1162
 msgid ""
-"Use **bold**, *italic* and [text](https://…) for a link. Leave an empty line"
-" for a new paragraph."
+"Use **bold**, *italic* and [text](https://…) for a link. Leave an empty line "
+"for a new paragraph."
 msgstr ""
 "Bağlantı için **kalın**, *italik* ve [metin](https://…) kullanın. Yeni "
 "paragraf için boş bir satır bırakın."
@@ -6343,8 +6321,7 @@ msgid "rating"
 msgstr "puan"
 
 #: includes/marketing/class-templates.php:254
-msgid ""
-"Taught by **Sara Adel**, product designer with ten years of experience."
+msgid "Taught by **Sara Adel**, product designer with ten years of experience."
 msgstr "Eğitmen **Sara Adel**, on yıllık deneyime sahip bir ürün tasarımcısı."
 
 #: includes/marketing/class-templates.php:258
@@ -6363,8 +6340,7 @@ msgstr "Sadece bu hafta"
 msgid "Save on every course"
 msgstr "Tüm kurslarda tasarruf edin"
 
-#. translators: the discount line in the offer template: "30% | off every
-#. course"
+#. translators: the discount line in the offer template: "30% | off every course"
 #: includes/marketing/class-templates.php:288
 msgid "off every course"
 msgstr "tüm kurslarda indirim"
@@ -6472,8 +6448,7 @@ msgid "Get started"
 msgstr "Başlayın"
 
 #: includes/marketing/class-templates.php:396
-msgid ""
-"Questions? Just reply to this email. A real person reads every message."
+msgid "Questions? Just reply to this email. A real person reads every message."
 msgstr ""
 "Sorunuz mu var? Bu e-postayı yanıtlayın. Her mesajı gerçek bir kişi okur."
 
@@ -6589,8 +6564,8 @@ msgid ""
 "Download your lessons, learn offline and get reminders. Free for every "
 "student."
 msgstr ""
-"Derslerinizi indirin, çevrimdışı öğrenin ve hatırlatıcılar alın. Her öğrenci"
-" için ücretsiz."
+"Derslerinizi indirin, çevrimdışı öğrenin ve hatırlatıcılar alın. Her öğrenci "
+"için ücretsiz."
 
 #: includes/marketing/class-templates.php:551
 msgid "A classroom"
@@ -6725,8 +6700,8 @@ msgid ""
 "tell me. I read every answer."
 msgstr ""
 "Bizimle öğrendiğiniz için teşekkürler. Bu yıl canlı dersler, daha fazla "
-"eğitmen ve bir mobil uygulama ekliyoruz. Olmasını istediğiniz bir kurs varsa"
-" yanıtlayıp bana söyleyin. Her yanıtı okurum."
+"eğitmen ve bir mobil uygulama ekliyoruz. Olmasını istediğiniz bir kurs varsa "
+"yanıtlayıp bana söyleyin. Her yanıtı okurum."
 
 #: includes/marketing/class-templates.php:717
 msgid "With thanks,"
@@ -7230,8 +7205,8 @@ msgid ""
 "Your withdrawal of %1$s was rejected: %2$s The amount is back in your "
 "balance."
 msgstr ""
-"%1$s tutarındaki para çekme talebiniz reddedildi: %2$s Tutar bakiyenize geri"
-" eklendi."
+"%1$s tutarındaki para çekme talebiniz reddedildi: %2$s Tutar bakiyenize geri "
+"eklendi."
 
 #. translators: 1: name 2: message 3: link
 #: includes/payments/class-marketplace.php:813
@@ -7295,8 +7270,8 @@ msgstr "Oranı kaydet"
 #: includes/payments/class-marketplace.php:848
 #, php-format
 msgid ""
-"Leave it empty to use the site rate (%s%%). It applies to their own courses;"
-" co-instructors share it."
+"Leave it empty to use the site rate (%s%%). It applies to their own courses; "
+"co-instructors share it."
 msgstr ""
 "Site oranını (%%%s) kullanmak için boş bırakın. Eğitmenin kendi kurslarına "
 "uygulanır; ortak eğitmenler bu oranı paylaşır."
@@ -7462,8 +7437,8 @@ msgstr "“%s” üyeliği için yenileme siparişi."
 #: includes/payments/class-memberships.php:809
 #, php-format
 msgid ""
-"Your “%1$s” membership ends on %2$s. Renew it for %3$s to keep your courses:"
-" %4$s"
+"Your “%1$s” membership ends on %2$s. Renew it for %3$s to keep your courses: "
+"%4$s"
 msgstr ""
 "“%1$s” üyeliğiniz %2$s tarihinde sona eriyor. Kurslarınızı korumak için "
 "üyeliğinizi %3$s karşılığında yenileyin: %4$s"
@@ -7480,14 +7455,16 @@ msgstr "“%s” üyeliğinizi yenileyin"
 msgid ""
 "Hi %1$s,\n"
 "\n"
-"Your “%2$s” membership ends on %3$s. Renew it for %4$s to keep learning without a break:\n"
+"Your “%2$s” membership ends on %3$s. Renew it for %4$s to keep learning "
+"without a break:\n"
 "%5$s\n"
 "\n"
 "Courses you bought separately stay yours either way."
 msgstr ""
 "Merhaba %1$s,\n"
 "\n"
-"“%2$s” üyeliğiniz %3$s tarihinde sona eriyor. Ara vermeden öğrenmeye devam etmek için üyeliğinizi %4$s karşılığında yenileyin:\n"
+"“%2$s” üyeliğiniz %3$s tarihinde sona eriyor. Ara vermeden öğrenmeye devam "
+"etmek için üyeliğinizi %4$s karşılığında yenileyin:\n"
 "%5$s\n"
 "\n"
 "Ayrıca satın aldığınız kurslar her durumda sizde kalır."
@@ -7504,12 +7481,15 @@ msgstr "“%s” üyeliğiniz sona erdi"
 msgid ""
 "Hi %1$s,\n"
 "\n"
-"Your “%2$s” membership has ended, and so has access to the courses you joined with it. Courses you bought separately stay yours. Renew it here:\n"
+"Your “%2$s” membership has ended, and so has access to the courses you "
+"joined with it. Courses you bought separately stay yours. Renew it here:\n"
 "%3$s"
 msgstr ""
 "Merhaba %1$s,\n"
 "\n"
-"“%2$s” üyeliğiniz sona erdi; bu üyelikle katıldığınız kurslara erişiminiz de sona erdi. Ayrıca satın aldığınız kurslar sizde kalır. Üyeliğinizi buradan yenileyin:\n"
+"“%2$s” üyeliğiniz sona erdi; bu üyelikle katıldığınız kurslara erişiminiz de "
+"sona erdi. Ayrıca satın aldığınız kurslar sizde kalır. Üyeliğinizi buradan "
+"yenileyin:\n"
 "%3$s"
 
 #: includes/payments/class-memberships.php:873
@@ -7676,8 +7656,8 @@ msgstr "Vergi"
 #: includes/protection/class-devices.php:198
 #, php-format
 msgid ""
-"Your account is already signed in on %d device. Sign out there first, or ask"
-" the academy to reset your devices."
+"Your account is already signed in on %d device. Sign out there first, or ask "
+"the academy to reset your devices."
 msgid_plural ""
 "Your account is already signed in on %d devices. Sign out on one of them "
 "first, or ask the academy to reset your devices."
@@ -7720,12 +7700,14 @@ msgstr "Paylaşılıyor olabilecek hesap: %s"
 msgid ""
 "%1$s %2$s.\n"
 "\n"
-"This can mean the account is being shared. You can review the student's devices and reset them from Yalla Admin:\n"
+"This can mean the account is being shared. You can review the student's "
+"devices and reset them from Yalla Admin:\n"
 "%3$s"
 msgstr ""
 "%1$s %2$s.\n"
 "\n"
-"Bu, hesabın paylaşıldığı anlamına gelebilir. Öğrencinin cihazlarını Yalla Admin’den inceleyip sıfırlayabilirsiniz:\n"
+"Bu, hesabın paylaşıldığı anlamına gelebilir. Öğrencinin cihazlarını Yalla "
+"Admin’den inceleyip sıfırlayabilirsiniz:\n"
 "%3$s"
 
 #. translators: 1: browser, 2: system
@@ -7740,7 +7722,7 @@ msgid "Sign in to open this file."
 msgstr "Bu dosyayı açmak için giriş yapın."
 
 #: includes/protection/class-media-server.php:64
-#: includes/protection/class-protection.php:549
+#: includes/protection/class-protection.php:579
 msgid "You don’t have access to this file."
 msgstr "Bu dosyaya erişiminiz yok."
 
@@ -7798,7 +7780,7 @@ msgid "Zoom out"
 msgstr "Uzaklaştır"
 
 #: includes/protection/class-protection.php:205
-#: includes/protection/class-protection.php:409
+#: includes/protection/class-protection.php:435
 #: includes/settings/schema-strings.php:193 templates/admin/assignments.php:58
 #: templates/admin/certificates.php:190
 #: templates/admin/exam-results-attempt.php:113
@@ -7853,11 +7835,11 @@ msgstr "Video"
 msgid "Sign in to view this content."
 msgstr "Bu içeriği görmek için giriş yapın."
 
-#: includes/protection/class-protection.php:410
+#: includes/protection/class-protection.php:436
 msgid "View only"
 msgstr "Yalnızca görüntüleme"
 
-#: includes/protection/class-protection.php:534
+#: includes/protection/class-protection.php:564
 msgid "This video link is not valid. Reload the page."
 msgstr "Bu video bağlantısı geçerli değil. Sayfayı yeniden yükleyin."
 
@@ -8300,8 +8282,7 @@ msgstr "Düzeltildi."
 #: includes/seo/class-seo-admin.php:383
 msgid "Nothing was sent: turn on IndexNow or add a Baidu token first."
 msgstr ""
-"Hiçbir şey gönderilmedi: önce IndexNow’u açın veya bir Baidu token’ı "
-"ekleyin."
+"Hiçbir şey gönderilmedi: önce IndexNow’u açın veya bir Baidu token’ı ekleyin."
 
 #: includes/seo/class-seo-admin.php:383
 msgid ""
@@ -8319,8 +8300,7 @@ msgstr ""
 
 #: includes/seo/class-seo-admin.php:425
 msgid ""
-"A new key was made. Search engines check it the next time an address is "
-"sent."
+"A new key was made. Search engines check it the next time an address is sent."
 msgstr ""
 "Yeni bir anahtar oluşturuldu. Arama motorları bunu bir sonraki adres "
 "gönderiminde kontrol eder."
@@ -8343,8 +8323,8 @@ msgstr ""
 
 #: includes/seo/class-seo-admin.php:451
 msgid ""
-"Not added: put the full address before the * (for example /new/* or "
-"https://example.com/new/*)."
+"Not added: put the full address before the * (for example /new/* or https://"
+"example.com/new/*)."
 msgstr ""
 "Eklenmedi: * işaretinden önce adresin tamamını yazın (örneğin /new/* veya "
 "https://example.com/new/*)."
@@ -8485,8 +8465,7 @@ msgstr "Anında dizine ekleme (IndexNow) kapalı"
 
 #: includes/seo/class-seo-admin.php:624
 msgid ""
-"With it, Bing, Yandex, Yahoo and DuckDuckGo learn about new pages in "
-"minutes."
+"With it, Bing, Yandex, Yahoo and DuckDuckGo learn about new pages in minutes."
 msgstr ""
 "Bu özellikle Bing, Yandex, Yahoo ve DuckDuckGo yeni sayfalardan dakikalar "
 "içinde haberdar olur."
@@ -8881,8 +8860,8 @@ msgid ""
 "Page used for the privacy policy. The same setting as Settings › Privacy in "
 "WordPress."
 msgstr ""
-"Gizlilik politikası için kullanılan sayfa. WordPress’teki Ayarlar › Gizlilik"
-" ayarıyla aynıdır."
+"Gizlilik politikası için kullanılan sayfa. WordPress’teki Ayarlar › Gizlilik "
+"ayarıyla aynıdır."
 
 #: includes/settings/schema-strings.php:43
 msgid "Admin lists"
@@ -8984,8 +8963,7 @@ msgid ""
 "Shown to instructors when Custom method is ticked, for example “Western "
 "Union”."
 msgstr ""
-"Özel yöntem işaretlendiğinde eğitmenlere gösterilir, örneğin “Western "
-"Union”."
+"Özel yöntem işaretlendiğinde eğitmenlere gösterilir, örneğin “Western Union”."
 
 #: includes/settings/schema-strings.php:67
 msgid "Custom Method Fields"
@@ -9074,8 +9052,7 @@ msgid "Auto Complete Course on All Lesson Completion"
 msgstr "Tüm Dersler Bitince Kursu Otomatik Tamamla"
 
 #: includes/settings/schema-strings.php:87
-msgid ""
-"Complete the course once all lessons, quizzes and assignments are done."
+msgid "Complete the course once all lessons, quizzes and assignments are done."
 msgstr "Tüm dersler, testler ve ödevler bitince kurs tamamlanır."
 
 #: includes/settings/schema-strings.php:88
@@ -9087,8 +9064,8 @@ msgid ""
 "Flexible: students can complete the course at any time. Strict: only once "
 "every lesson, exam and assignment is done."
 msgstr ""
-"Esnek: öğrenciler kursu istedikleri zaman tamamlayabilir. Katı: yalnızca tüm"
-" dersler, sınavlar ve ödevler bittiğinde."
+"Esnek: öğrenciler kursu istedikleri zaman tamamlayabilir. Katı: yalnızca tüm "
+"dersler, sınavlar ve ödevler bittiğinde."
 
 #: includes/settings/schema-strings.php:90
 msgid "Flexible"
@@ -9133,8 +9110,8 @@ msgstr "Ders için WP Düzenleyici"
 #: includes/settings/schema-strings.php:100
 msgid ""
 "Lessons can also be edited in the WordPress block editor, from an “Edit in "
-"WordPress editor” link in the course builder. Off: lessons are edited in the"
-" course builder only."
+"WordPress editor” link in the course builder. Off: lessons are edited in the "
+"course builder only."
 msgstr ""
 "Dersler, kurs oluşturucudaki “WordPress düzenleyicisinde düzenle” "
 "bağlantısıyla WordPress blok düzenleyicisinde de düzenlenebilir. Kapalı: "
@@ -9158,8 +9135,8 @@ msgid ""
 "wait for the course team’s approval (Yalla Admin › Q&A › Lesson comments)."
 msgstr ""
 "Kayıtlı öğrenciler, Soru-Cevap’tan ayrı olarak her dersin altına yorum "
-"yazabilir. Yorumlar kurs ekibinin onayını bekler (Yalla Admin › Soru-Cevap ›"
-" Ders yorumları)."
+"yazabilir. Yorumlar kurs ekibinin onayını bekler (Yalla Admin › Soru-Cevap › "
+"Ders yorumları)."
 
 #: includes/settings/schema-strings.php:105
 msgid "Quiz"
@@ -9364,8 +9341,8 @@ msgstr "İşaretteki Öğrenci Bilgileri"
 msgid "Phone is masked in the middle, e.g. +20 10•••5678."
 msgstr "Telefon numarasının ortası gizlenir; ör. +20 10•••5678."
 
-#: includes/settings/schema-strings.php:151
-#: templates/admin/instructors.php:189 templates/admin/team.php:148
+#: includes/settings/schema-strings.php:151 templates/admin/instructors.php:189
+#: templates/admin/team.php:148
 msgid "Full name"
 msgstr "Ad soyad"
 
@@ -9457,8 +9434,7 @@ msgstr "Bunny Stream ile Güvenli Yayın"
 #: includes/settings/schema-strings.php:180
 msgid ""
 "Encrypted HLS with token links; the strongest option for uploaded videos."
-msgstr ""
-"Token bağlantılı şifreli HLS; yüklenen videolar için en güçlü seçenek."
+msgstr "Token bağlantılı şifreli HLS; yüklenen videolar için en güçlü seçenek."
 
 #: includes/settings/schema-strings.php:181
 msgid "Bunny Stream Library ID"
@@ -9507,8 +9483,7 @@ msgstr "Her PDF Sayfasına Filigran Bas"
 
 #: includes/settings/schema-strings.php:190
 msgid "Each student downloads a copy with their own details on every page."
-msgstr ""
-"Her öğrenci, her sayfasında kendi bilgileri bulunan bir kopya indirir."
+msgstr "Her öğrenci, her sayfasında kendi bilgileri bulunan bir kopya indirir."
 
 #: includes/settings/schema-strings.php:191
 msgid "How PDFs Open"
@@ -9656,11 +9631,11 @@ msgstr "Öğrenci Numarasını Dosya Verisine Gizle"
 
 #: includes/settings/schema-strings.php:225
 msgid ""
-"An invisible code in downloaded files that traces a leak even if the visible"
-" mark is removed."
+"An invisible code in downloaded files that traces a leak even if the visible "
+"mark is removed."
 msgstr ""
-"İndirilen dosyalarda, görünen işaret silinse bile sızıntıyı izleyen görünmez"
-" bir kod."
+"İndirilen dosyalarda, görünen işaret silinse bile sızıntıyı izleyen görünmez "
+"bir kod."
 
 #: includes/settings/schema-strings.php:226
 msgid "Monetization"
@@ -9668,8 +9643,8 @@ msgstr "Para Kazanma"
 
 #: includes/settings/schema-strings.php:227
 msgid ""
-"Selling courses and memberships through WooCommerce, and the currency prices"
-" are shown in."
+"Selling courses and memberships through WooCommerce, and the currency prices "
+"are shown in."
 msgstr ""
 "Kursların ve üyeliklerin WooCommerce üzerinden satışı ve fiyatların "
 "gösterildiği para birimi."
@@ -9687,8 +9662,8 @@ msgid ""
 "How courses are sold. With monetization off, paid courses show “Not on sale "
 "yet”."
 msgstr ""
-"Kursların nasıl satılacağı. Para kazanma kapalıyken ücretli kurslarda “Henüz"
-" satışta değil” görünür."
+"Kursların nasıl satılacağı. Para kazanma kapalıyken ücretli kurslarda “Henüz "
+"satışta değil” görünür."
 
 #: includes/settings/schema-strings.php:231
 msgid "WooCommerce"
@@ -9752,8 +9727,8 @@ msgstr "Para Birimi Konumu"
 msgid ""
 "Where the symbol goes. Kept in step with WooCommerce’s Currency position."
 msgstr ""
-"Simgenin nereye yerleştirileceği. WooCommerce’in para birimi konumu ayarıyla"
-" eşit tutulur."
+"Simgenin nereye yerleştirileceği. WooCommerce’in para birimi konumu ayarıyla "
+"eşit tutulur."
 
 #: includes/settings/schema-strings.php:246 assets/js/exam-builder.js:313
 msgid "Left"
@@ -9806,11 +9781,11 @@ msgstr "Kurs Ürünlerini Mağaza Sayfasında Gizle"
 
 #: includes/settings/schema-strings.php:257
 msgid ""
-"Keep course products out of the WooCommerce shop and its searches. They stay"
-" on sale from the course pages."
+"Keep course products out of the WooCommerce shop and its searches. They stay "
+"on sale from the course pages."
 msgstr ""
-"Kurs ürünlerini WooCommerce mağazasından ve mağaza aramalarından uzak tutar."
-" Kurs sayfalarından satışta kalmaya devam ederler."
+"Kurs ürünlerini WooCommerce mağazasından ve mağaza aramalarından uzak tutar. "
+"Kurs sayfalarından satışta kalmaya devam ederler."
 
 #: includes/settings/schema-strings.php:260
 msgid ""
@@ -9830,8 +9805,8 @@ msgstr "Yenileme Hatırlatması"
 msgid ""
 "Days before a membership ends to create its renewal order and remind the "
 "student, on WhatsApp first, then by email. Paying the order extends the "
-"membership. With WooCommerce Subscriptions active, its own renewals are used"
-" instead."
+"membership. With WooCommerce Subscriptions active, its own renewals are used "
+"instead."
 msgstr ""
 "Bir üyelik bitmeden kaç gün önce yenileme siparişinin oluşturulacağı ve "
 "öğrenciye önce WhatsApp’tan, ardından e-postayla hatırlatılacağı. Siparişin "
@@ -9862,8 +9837,8 @@ msgstr "Öğrenme Modu"
 msgid ""
 "How students experience your courses. Modern: full screen, with the course "
 "content beside the lesson. Kids: bigger text and buttons, one step at a "
-"time. Classic: inside your site’s header and footer, with the course content"
-" on the side."
+"time. Classic: inside your site’s header and footer, with the course content "
+"on the side."
 msgstr ""
 "Öğrencilerin kurslarınızı nasıl deneyimleyeceği. Modern: tam ekran, kurs "
 "içeriği dersin yanında. Çocuk: daha büyük metin ve düğmeler, her seferinde "
@@ -9942,8 +9917,8 @@ msgid ""
 "For light backgrounds. Used on the learning page, sign-in, certificates, "
 "emails and the Yalla Admin menu. Empty uses the WordPress site logo."
 msgstr ""
-"Açık arka planlar için. Öğrenme sayfasında, girişte, sertifikalarda, "
-"e-postalarda ve Yalla Admin menüsünde kullanılır. Boş bırakılırsa WordPress "
+"Açık arka planlar için. Öğrenme sayfasında, girişte, sertifikalarda, e-"
+"postalarda ve Yalla Admin menüsünde kullanılır. Boş bırakılırsa WordPress "
 "site logosu kullanılır."
 
 #: includes/settings/schema-strings.php:288
@@ -10036,8 +10011,8 @@ msgstr "Sayfa Başlığı Stili"
 
 #: includes/settings/schema-strings.php:307
 msgid ""
-"How the course page and course list open when the theme has no design of its"
-" own for them. Cinematic: a dark full-width band with the course image. "
+"How the course page and course list open when the theme has no design of its "
+"own for them. Cinematic: a dark full-width band with the course image. "
 "Split: the text beside the enrol card. Minimal: a plain title, no band."
 msgstr ""
 "Temanın kendine ait bir tasarımı olmadığında kurs sayfasının ve kurs "
@@ -10066,8 +10041,8 @@ msgid ""
 "The course list and course category pages, when the theme has no design of "
 "its own for them."
 msgstr ""
-"Temanın kendine ait bir tasarımı olmadığında kurs listesi ve kurs kategorisi"
-" sayfaları."
+"Temanın kendine ait bir tasarımı olmadığında kurs listesi ve kurs kategorisi "
+"sayfaları."
 
 #: includes/settings/schema-strings.php:313
 msgid "Column Per Row"
@@ -10192,9 +10167,9 @@ msgid ""
 "certificates, only for students who turn it on in their account. Private "
 "turns these pages off."
 msgstr ""
-"Bir öğrencinin /student/ad adresindeki, tamamlanan kursları ve sertifikaları"
-" gösteren herkese açık sayfası; yalnızca bunu hesabında açan öğrenciler "
-"için. Özel seçeneği bu sayfaları kapatır."
+"Bir öğrencinin /student/ad adresindeki, tamamlanan kursları ve sertifikaları "
+"gösteren herkese açık sayfası; yalnızca bunu hesabında açan öğrenciler için. "
+"Özel seçeneği bu sayfaları kapatır."
 
 #: includes/settings/schema-strings.php:342
 msgid "Page Elements"
@@ -10241,8 +10216,8 @@ msgstr "Eğitmen Bilgisi"
 msgid "Wishlist"
 msgstr "İstek listesi"
 
-#: includes/settings/schema-strings.php:354
-#: templates/admin/instructors.php:120 assets/js/course-builder.js:245
+#: includes/settings/schema-strings.php:354 templates/admin/instructors.php:120
+#: assets/js/course-builder.js:245
 msgid "Author"
 msgstr "Yazar"
 
@@ -10280,8 +10255,7 @@ msgstr "Materyaller"
 msgid "About"
 msgstr "Hakkımızda"
 
-#: includes/settings/schema-strings.php:363
-#: templates/admin/memberships.php:125
+#: includes/settings/schema-strings.php:363 templates/admin/memberships.php:125
 #: templates/admin/translations-edit.php:103 assets/js/course-builder.js:152
 #: assets/js/exam-builder.js:828 assets/js/exam-builder.js:1267
 msgid "Description"
@@ -10507,8 +10481,8 @@ msgstr "Varsayılan Soru Kategorisi"
 
 #: includes/settings/schema-strings.php:415
 msgid ""
-"New questions start in this category of the question bank. Manage categories"
-" in Question Bank."
+"New questions start in this category of the question bank. Manage categories "
+"in Question Bank."
 msgstr ""
 "Yeni sorular soru bankasının bu kategorisinde başlar. Kategorileri Soru "
 "Bankası bölümünden yönetin."
@@ -10585,8 +10559,7 @@ msgstr "Süre Bittikten Sonra Ek Süre"
 #: includes/settings/schema-strings.php:432
 msgid "Answers sent this many seconds after the time ends still count."
 msgstr ""
-"Süre bittikten sonra bu kadar saniye içinde gönderilen cevaplar yine "
-"sayılır."
+"Süre bittikten sonra bu kadar saniye içinde gönderilen cevaplar yine sayılır."
 
 #: includes/settings/schema-strings.php:433
 msgid "Privacy and storage"
@@ -10623,8 +10596,8 @@ msgstr "Tamamlanmamış Denemeleri Şu Süreden Sonra Sil"
 
 #: includes/settings/schema-strings.php:439
 msgid ""
-"Hours without activity before an unfinished attempt is discarded, when Store"
-" Unfinished Attempts is off."
+"Hours without activity before an unfinished attempt is discarded, when Store "
+"Unfinished Attempts is off."
 msgstr ""
 "Tamamlanmamış Denemeleri Sakla kapalıyken, tamamlanmamış bir deneme "
 "silinmeden önce etkinlik olmadan geçmesi gereken saat."
@@ -10719,8 +10692,8 @@ msgstr "Başlarken Sınava Kaydır"
 
 #: includes/settings/schema-strings.php:458
 msgid ""
-"When an exam is placed inside a lesson or a page with [yalla_exam id=\"…\"],"
-" the page scrolls to it and puts the focus on it when the student starts."
+"When an exam is placed inside a lesson or a page with [yalla_exam id=\"…\"], "
+"the page scrolls to it and puts the focus on it when the student starts."
 msgstr ""
 "Bir sınav [yalla_exam id=\"…\"] ile bir dersin veya sayfanın içine "
 "yerleştirildiğinde, öğrenci başladığında sayfa sınava kayar ve odağı sınava "
@@ -10817,11 +10790,10 @@ msgstr "Başlangıç/Bitiş tarihi"
 msgid "Custom fields"
 msgstr "Özel alanlar"
 
-#: includes/settings/schema-strings.php:485
-#: templates/admin/exam-results.php:53 templates/admin/exams.php:172
-#: templates/admin/qa.php:32 templates/exam/page.php:120
-#: templates/exam/page.php:601 assets/js/exam-builder.js:537
-#: assets/js/exam-builder.js:855
+#: includes/settings/schema-strings.php:485 templates/admin/exam-results.php:53
+#: templates/admin/exams.php:172 templates/admin/qa.php:32
+#: templates/exam/page.php:120 templates/exam/page.php:601
+#: assets/js/exam-builder.js:537 assets/js/exam-builder.js:855
 msgid "Questions"
 msgstr "Sorular"
 
@@ -10878,8 +10850,8 @@ msgid ""
 "Your own words for the exam buttons. Leave a box empty to use the standard "
 "text in the student’s language."
 msgstr ""
-"Sınav düğmeleri için kendi ifadeleriniz. Öğrencinin dilindeki standart metni"
-" kullanmak için kutuyu boş bırakın."
+"Sınav düğmeleri için kendi ifadeleriniz. Öğrencinin dilindeki standart metni "
+"kullanmak için kutuyu boş bırakın."
 
 #: includes/settings/schema-strings.php:500 templates/admin/demo.php:72
 #: templates/admin/demo.php:83
@@ -11126,8 +11098,8 @@ msgid ""
 "Send the certificate link through Waabek. Works together with Notifications "
 "› Send on WhatsApp › “Certificate issued”: both have to be on."
 msgstr ""
-"Sertifika bağlantısını Waabek üzerinden gönderin. Bildirimler › WhatsApp’tan"
-" gönder › “Sertifika düzenlendi” ile birlikte çalışır: ikisinin de açık "
+"Sertifika bağlantısını Waabek üzerinden gönderin. Bildirimler › WhatsApp’tan "
+"gönder › “Sertifika düzenlendi” ile birlikte çalışır: ikisinin de açık "
 "olması gerekir."
 
 #: includes/settings/schema-strings.php:558
@@ -11176,18 +11148,18 @@ msgstr "İçerik Açılınca Bildir"
 
 #: includes/settings/schema-strings.php:568
 msgid ""
-"For courses that open lessons by date or days after enrolment: tell students"
-" when a lesson opens. On-site adds it to their notification bell (and "
-"browser notifications for students who turned them on); Push (app) hands it "
-"to the Yallapp app for students’ phones. WhatsApp goes first, then email; "
-"each student’s own mute choices are kept."
+"For courses that open lessons by date or days after enrolment: tell students "
+"when a lesson opens. On-site adds it to their notification bell (and browser "
+"notifications for students who turned them on); Push (app) hands it to the "
+"Yallapp app for students’ phones. WhatsApp goes first, then email; each "
+"student’s own mute choices are kept."
 msgstr ""
 "Dersleri tarihe veya kayıttan sonraki gün sayısına göre açan kurslar için: "
-"bir ders açıldığında öğrencilere haber verin. Site içi, bildirimi öğrencinin"
-" bildirim ziline ekler (bildirimleri açan öğrencilere tarayıcı bildirimi de "
+"bir ders açıldığında öğrencilere haber verin. Site içi, bildirimi öğrencinin "
+"bildirim ziline ekler (bildirimleri açan öğrencilere tarayıcı bildirimi de "
 "gönderir); Anlık bildirim (uygulama), bildirimi öğrencilerin telefonları "
-"için Yallapp uygulamasına iletir. Önce WhatsApp, ardından e-posta gider; her"
-" öğrencinin kendi sessize alma tercihleri korunur."
+"için Yallapp uygulamasına iletir. Önce WhatsApp, ardından e-posta gider; her "
+"öğrencinin kendi sessize alma tercihleri korunur."
 
 #: includes/settings/schema-strings.php:569
 msgid "On-site"
@@ -11296,8 +11268,8 @@ msgstr "Bağlantı"
 msgid ""
 "Not connected. Upload the credentials file, then connect a Google account."
 msgstr ""
-"Bağlı değil. Kimlik bilgileri dosyasını yükleyin, ardından bir Google hesabı"
-" bağlayın."
+"Bağlı değil. Kimlik bilgileri dosyasını yükleyin, ardından bir Google hesabı "
+"bağlayın."
 
 #: includes/settings/schema-strings.php:592
 msgid "Reminders"
@@ -11330,8 +11302,8 @@ msgid ""
 "students who turned them on); Push (app) hands it to the Yallapp app for "
 "students’ phones. Each student’s own mute choices are kept."
 msgstr ""
-"Önce WhatsApp; WhatsApp öğrenciye ulaşamazsa e-posta. Site içi, hatırlatmayı"
-" bildirim ziline ekler (bildirimleri açan öğrencilere tarayıcı bildirimi de "
+"Önce WhatsApp; WhatsApp öğrenciye ulaşamazsa e-posta. Site içi, hatırlatmayı "
+"bildirim ziline ekler (bildirimleri açan öğrencilere tarayıcı bildirimi de "
 "gönderir); Anlık bildirim (uygulama), hatırlatmayı öğrencilerin telefonları "
 "için Yallapp uygulamasına iletir. Her öğrencinin kendi sessize alma "
 "tercihleri korunur."
@@ -11488,13 +11460,13 @@ msgstr "Yönetici E-postaları"
 #: includes/settings/schema-strings.php:635
 msgid ""
 "“New order” is Yalla LMS’s short notice of a course sale, naming the "
-"courses, sent to you and to each course’s instructors. WooCommerce’s own "
-"new-order email is separate (WooCommerce › Settings › Emails)."
+"courses, sent to you and to each course’s instructors. WooCommerce’s own new-"
+"order email is separate (WooCommerce › Settings › Emails)."
 msgstr ""
 "“Yeni sipariş”, Yalla LMS’in bir kurs satışına dair, kursların adını veren "
 "ve size ve her kursun eğitmenlerine gönderilen kısa bildirimidir. "
-"WooCommerce’in kendi yeni sipariş e-postası ayrıdır (WooCommerce › Ayarlar ›"
-" E-postalar)."
+"WooCommerce’in kendi yeni sipariş e-postası ayrıdır (WooCommerce › Ayarlar › "
+"E-postalar)."
 
 #: includes/settings/schema-strings.php:636
 msgid "New instructor application"
@@ -11534,8 +11506,8 @@ msgstr "Site İçi Bildirimler"
 
 #: includes/settings/schema-strings.php:645
 msgid ""
-"A bell with an unread count in the student dashboard, the learning page, the"
-" Yalla theme header and Yalla Admin, with a full list. Staff also get new "
+"A bell with an unread count in the student dashboard, the learning page, the "
+"Yalla theme header and Yalla Admin, with a full list. Staff also get new "
 "course orders, withdrawal requests and instructor applications there; "
 "instructors get the outcome of their withdrawals and applications. Students "
 "can turn it off in their account."
@@ -11569,8 +11541,8 @@ msgid ""
 "Uses the Waabek account from Login & Registration. Messages go out before "
 "the matching email. Students can turn them off in their account."
 msgstr ""
-"Giriş ve Kayıt bölümündeki Waabek hesabını kullanır. Mesajlar ilgili "
-"e-postadan önce gönderilir. Öğrenciler bunları hesaplarından kapatabilir."
+"Giriş ve Kayıt bölümündeki Waabek hesabını kullanır. Mesajlar ilgili e-"
+"postadan önce gönderilir. Öğrenciler bunları hesaplarından kapatabilir."
 
 #: includes/settings/schema-strings.php:650
 #: templates/dashboard/settings.php:177
@@ -11671,21 +11643,6 @@ msgid "WordPress Screens in Yalla Admin"
 msgstr "Yalla Admin içinde WordPress ekranları"
 
 #: includes/settings/schema-strings.php:672
-msgid "Branded Toolbar"
-msgstr "Yalla görünümlü araç çubuğu"
-
-#: includes/settings/schema-strings.php:673
-msgid ""
-"WordPress's top bar (site name and your account, on the website and in "
-"WordPress screens) takes the Yalla Admin look: Yalla's fonts and icons, your"
-" site icon, a Yalla Admin link, and your name with your photo or initials."
-msgstr ""
-"WordPress'in üst çubuğu (site adı ve hesabınız, sitede ve WordPress "
-"ekranlarında) Yalla Admin görünümünü alır: Yalla'nın yazı tipleri ve "
-"simgeleri, site simgeniz, bir Yalla Admin bağlantısı ve fotoğrafınız ya da "
-"baş harflerinizle adınız."
-
-#: includes/settings/schema-strings.php:674
 msgid ""
 "Pages, posts, media, menus, users, plugins and other WordPress screens open "
 "inside the Yalla Admin menu, in its light look. The editors that fill the "
@@ -11695,6 +11652,21 @@ msgstr ""
 "WordPress ekranları Yalla Admin menüsünün içinde, açık görünümüyle açılır. "
 "Ekranı dolduran düzenleyiciler (bloklar, Elementor, Özelleştirici) kendi "
 "görünümlerini korur."
+
+#: includes/settings/schema-strings.php:673
+msgid "Branded Toolbar"
+msgstr "Yalla görünümlü araç çubuğu"
+
+#: includes/settings/schema-strings.php:674
+msgid ""
+"WordPress's top bar (site name and your account, on the website and in "
+"WordPress screens) takes the Yalla Admin look: Yalla's fonts and icons, your "
+"site icon, a Yalla Admin link, and your name with your photo or initials."
+msgstr ""
+"WordPress'in üst çubuğu (site adı ve hesabınız, sitede ve WordPress "
+"ekranlarında) Yalla Admin görünümünü alır: Yalla'nın yazı tipleri ve "
+"simgeleri, site simgeniz, bir Yalla Admin bağlantısı ve fotoğrafınız ya da "
+"baş harflerinizle adınız."
 
 #: includes/settings/schema-strings.php:675
 msgid "Admin Theme"
@@ -11706,8 +11678,8 @@ msgstr "Markalı Yönetici Giriş Sayfası"
 
 #: includes/settings/schema-strings.php:677
 msgid ""
-"wp-login.php shows your logo and colours (used by admins with ?wp=1, session"
-" time-outs, and when the Yalla LMS login page is off)."
+"wp-login.php shows your logo and colours (used by admins with ?wp=1, session "
+"time-outs, and when the Yalla LMS login page is off)."
 msgstr ""
 "wp-login.php logonuzu ve renklerinizi gösterir (?wp=1 ile giriş yapan "
 "yöneticiler, oturum zaman aşımları ve Yalla LMS giriş sayfası kapalıyken "
@@ -11831,12 +11803,12 @@ msgid ""
 "Every option on this tab is also in Appearance › Customize › Yalla theme, "
 "and both places save the same settings: a change in one shows in the other. "
 "Colours, fonts, the logo, the front page texts, the footer and the contact "
-"details are in the Customizer only. The site’s own language is in Settings ›"
-" General."
+"details are in the Customizer only. The site’s own language is in Settings › "
+"General."
 msgstr ""
 "Bu sekmedeki her seçenek Görünüm › Özelleştir › Yalla teması bölümünde de "
-"bulunur ve iki yer de aynı ayarları kaydeder: birindeki değişiklik diğerinde"
-" de görünür. Renkler, yazı tipleri, logo, ana sayfa metinleri, alt bilgi ve "
+"bulunur ve iki yer de aynı ayarları kaydeder: birindeki değişiklik diğerinde "
+"de görünür. Renkler, yazı tipleri, logo, ana sayfa metinleri, alt bilgi ve "
 "iletişim bilgileri yalnızca Özelleştirici’dedir. Sitenin kendi dili Ayarlar "
 "› Genel bölümündedir."
 
@@ -11850,8 +11822,8 @@ msgid ""
 "front page hero and turns solid once the page scrolls."
 msgstr ""
 "Yüzen, yuvarlak köşeli, kenarlardan içeride bir çubuktur. Giriş alanının "
-"üstünde, ana sayfanın giriş alanının üzerinde durur ve sayfa kaydırıldığında"
-" düz renge döner."
+"üstünde, ana sayfanın giriş alanının üzerinde durur ve sayfa kaydırıldığında "
+"düz renge döner."
 
 #: includes/settings/schema-strings.php:712
 msgid "Floating"
@@ -11905,11 +11877,13 @@ msgstr "Sayfa Oluşturucular"
 msgid ""
 "Gutenberg: the Yalla block patterns and the full-width page template. "
 "Elementor: the Yalla widgets, ready-made Elementor pages and the Yalla "
-"sections in its library. An unticked builder’s integration is off."
+"sections in its library. Yalla Editor: the Yalla theme’s own page builder "
+"(with the theme licence). An unticked builder’s integration is off."
 msgstr ""
 "Gutenberg: Yalla blok desenleri ve tam genişlikte sayfa şablonu. Elementor: "
 "Yalla bileşenleri, hazır Elementor sayfaları ve kütüphanesindeki Yalla "
-"bölümleri. İşaretlenmemiş bir oluşturucunun entegrasyonu kapalıdır."
+"bölümleri. Yalla Editor: Yalla temasının kendi sayfa oluşturucusu (tema "
+"lisansıyla). İşaretlenmemiş bir oluşturucunun entegrasyonu kapalıdır."
 
 #: includes/settings/schema-strings.php:723
 msgid "Gutenberg"
@@ -11920,18 +11894,22 @@ msgid "Elementor"
 msgstr "Elementor"
 
 #: includes/settings/schema-strings.php:725
+msgid "Yalla Editor"
+msgstr "Yalla Editor"
+
+#: includes/settings/schema-strings.php:726
 msgid "Use Yalla Templates for WooCommerce"
 msgstr "WooCommerce için Yalla Şablonlarını Kullan"
 
-#: includes/settings/schema-strings.php:726
+#: includes/settings/schema-strings.php:727
 msgid "Shop, product, cart, checkout and My Account match the theme."
 msgstr "Mağaza, ürün, sepet, ödeme ve Hesabım sayfaları temayla uyumlu olur."
 
-#: includes/settings/schema-strings.php:727
+#: includes/settings/schema-strings.php:728
 msgid "Courses and Products in One Cart"
 msgstr "Kurslar ve Ürünler Tek Sepette"
 
-#: includes/settings/schema-strings.php:728
+#: includes/settings/schema-strings.php:729
 msgid ""
 "Students buy a course and a physical kit in one checkout. Off: they choose "
 "which to check out first, and the rest waits in the cart until after that "
@@ -11941,11 +11919,11 @@ msgstr ""
 "önce hangisinin ödemesini yapacaklarını seçerler; geri kalanı o siparişten "
 "sonrasına kadar sepette bekler."
 
-#: includes/settings/schema-strings.php:729
+#: includes/settings/schema-strings.php:730
 msgid "“Better Together” Offers"
 msgstr "“Birlikte Al” Teklifleri"
 
-#: includes/settings/schema-strings.php:730
+#: includes/settings/schema-strings.php:731
 msgid ""
 "Suggest a course on a product page and a product on a course page, with one "
 "“Add all to cart” button and the discount you set on each product."
@@ -11953,11 +11931,11 @@ msgstr ""
 "Ürün sayfasında bir kurs, kurs sayfasında bir ürün önerin; tek bir “Tümünü "
 "sepete ekle” düğmesi ve her ürüne belirlediğiniz indirimle."
 
-#: includes/settings/schema-strings.php:731
+#: includes/settings/schema-strings.php:732
 msgid "Offers"
 msgstr "Teklifler"
 
-#: includes/settings/schema-strings.php:732
+#: includes/settings/schema-strings.php:733
 msgid ""
 "Set an offer on each product: Products › Edit › Product data › Better "
 "together."
@@ -11965,11 +11943,11 @@ msgstr ""
 "Her ürüne bir teklif ekleyin: Ürünler › Düzenle › Ürün verileri › Birlikte "
 "al."
 
-#: includes/settings/schema-strings.php:733
+#: includes/settings/schema-strings.php:734
 msgid "Mini Cart"
 msgstr "Mini Sepet"
 
-#: includes/settings/schema-strings.php:734
+#: includes/settings/schema-strings.php:735
 msgid ""
 "What the cart icon in the header opens. It updates as soon as something is "
 "added."
@@ -11977,113 +11955,112 @@ msgstr ""
 "Üst bilgideki sepet simgesinin ne açacağı. Bir şey eklenir eklenmez "
 "güncellenir."
 
-#: includes/settings/schema-strings.php:735
+#: includes/settings/schema-strings.php:736
 msgid "Drawer"
 msgstr "Yan panel"
 
-#: includes/settings/schema-strings.php:737
+#: includes/settings/schema-strings.php:738
 msgid "Cart page only"
 msgstr "Yalnızca sepet sayfası"
 
-#: includes/settings/schema-strings.php:738
+#: includes/settings/schema-strings.php:739
 msgid "Checkout Fields"
 msgstr "Ödeme Alanları"
 
-#: includes/settings/schema-strings.php:739
+#: includes/settings/schema-strings.php:740
 msgid ""
 "Asked on the classic and the block checkout. Carts with physical products "
 "always ask for the name and the full address; courses-only carts ask for "
 "these fields only. Phone and Company are WooCommerce’s own settings and "
 "change there too."
 msgstr ""
-"Klasik ve blok ödeme sayfasında sorulur. Fiziksel ürün içeren sepetlerde her"
-" zaman ad ve tam adres sorulur; yalnızca kurs içeren sepetlerde yalnızca bu "
+"Klasik ve blok ödeme sayfasında sorulur. Fiziksel ürün içeren sepetlerde her "
+"zaman ad ve tam adres sorulur; yalnızca kurs içeren sepetlerde yalnızca bu "
 "alanlar sorulur. Telefon ve Şirket, WooCommerce’in kendi ayarlarıdır ve "
 "orada da değişir."
 
-#: includes/settings/schema-strings.php:740 templates/auth/card.php:142
+#: includes/settings/schema-strings.php:741 templates/auth/card.php:142
 #: templates/dashboard/settings.php:33
 msgid "Country"
 msgstr "Ülke"
 
-#: includes/settings/schema-strings.php:741 templates/admin/seo.php:237
+#: includes/settings/schema-strings.php:742 templates/admin/seo.php:237
 #: templates/admin/seo.php:442 templates/admin/seo.php:640
 msgid "Address"
 msgstr "Adres"
 
-#: includes/settings/schema-strings.php:742 templates/auth/card.php:156
+#: includes/settings/schema-strings.php:743 templates/auth/card.php:156
 #: templates/dashboard/settings.php:34
 msgid "City"
 msgstr "Şehir"
 
-#: includes/settings/schema-strings.php:743
+#: includes/settings/schema-strings.php:744
 msgid "Postcode"
 msgstr "Posta kodu"
 
-#: includes/settings/schema-strings.php:744 templates/admin/seo.php:544
+#: includes/settings/schema-strings.php:745 templates/admin/seo.php:544
 msgid "Company"
 msgstr "Şirket"
 
-#: includes/settings/schema-strings.php:745
+#: includes/settings/schema-strings.php:746
 msgid "Cash on Delivery for Physical Products"
 msgstr "Fiziksel Ürünler için Kapıda Ödeme"
 
-#: includes/settings/schema-strings.php:746
+#: includes/settings/schema-strings.php:747
 msgid ""
 "Cash on delivery shows only for carts with physical products, never for "
 "courses alone. Off: WooCommerce’s own Cash on delivery settings decide."
 msgstr ""
-"Kapıda ödeme yalnızca fiziksel ürün içeren sepetlerde görünür, yalnızca kurs"
-" içeren sepetlerde asla görünmez. Kapalı: WooCommerce’in kendi Kapıda ödeme "
+"Kapıda ödeme yalnızca fiziksel ürün içeren sepetlerde görünür, yalnızca kurs "
+"içeren sepetlerde asla görünmez. Kapalı: WooCommerce’in kendi Kapıda ödeme "
 "ayarları belirler."
 
-#: includes/settings/schema-strings.php:747
+#: includes/settings/schema-strings.php:748
 msgid "Prices and currency"
 msgstr "Fiyatlar ve para birimi"
 
-#: includes/settings/schema-strings.php:748
+#: includes/settings/schema-strings.php:749
 msgid "Show a Second Currency Beside Prices"
 msgstr "Fiyatların Yanında İkinci Bir Para Birimi Göster"
 
-#: includes/settings/schema-strings.php:749
+#: includes/settings/schema-strings.php:750
 msgid "For example EGP with the USD amount, from one exchange rate."
 msgstr "Örneğin tek bir döviz kuruyla EGP fiyatın yanında USD tutarı."
 
-#: includes/settings/schema-strings.php:750
+#: includes/settings/schema-strings.php:751
 msgid "Second Currency Symbol"
 msgstr "İkinci Para Birimi Simgesi"
 
-#: includes/settings/schema-strings.php:751
+#: includes/settings/schema-strings.php:752
 msgid "For example US$."
 msgstr "Örneğin US$."
 
-#: includes/settings/schema-strings.php:752
+#: includes/settings/schema-strings.php:753
 msgid "Exchange Rate"
 msgstr "Döviz Kuru"
 
-#: includes/settings/schema-strings.php:753
+#: includes/settings/schema-strings.php:754
 msgid ""
 "How much of your store currency makes 1 of the second currency, for example "
 "EGP per USD. You set it; nothing shows until it is filled in."
 msgstr ""
 "İkinci para biriminin 1 biriminin mağaza para biriminizde kaç ettiği, "
-"örneğin USD başına EGP. Kuru siz belirlersiniz; doldurulana kadar hiçbir şey"
-" gösterilmez."
+"örneğin USD başına EGP. Kuru siz belirlersiniz; doldurulana kadar hiçbir şey "
+"gösterilmez."
 
-#: includes/settings/schema-strings.php:754
+#: includes/settings/schema-strings.php:755
 msgid "per 1 of the second currency"
 msgstr "ikinci para biriminin 1 birimi başına"
 
-#: includes/settings/schema-strings.php:755
-#: templates/admin/translations.php:21
+#: includes/settings/schema-strings.php:756 templates/admin/translations.php:21
 msgid "Languages"
 msgstr "Diller"
 
-#: includes/settings/schema-strings.php:756
+#: includes/settings/schema-strings.php:757
 msgid "Site Languages"
 msgstr "Site Dilleri"
 
-#: includes/settings/schema-strings.php:757
+#: includes/settings/schema-strings.php:758
 msgid ""
 "With two or more, visitors switch the site’s language from the header, and "
 "Yalla LMS, theme and WooCommerce texts follow. WPML, Polylang or "
@@ -12093,23 +12070,23 @@ msgstr ""
 "bilgiden değiştirir; Yalla LMS, tema ve WooCommerce metinleri de buna uyar. "
 "WPML, Polylang veya TranslatePress etkinse yönetimi o eklenti üstlenir."
 
-#: includes/settings/schema-strings.php:758
+#: includes/settings/schema-strings.php:759
 msgid "French"
 msgstr "Fransızca"
 
-#: includes/settings/schema-strings.php:759
+#: includes/settings/schema-strings.php:760
 msgid "Arabic Uses Right-to-left Layout"
 msgstr "Arapça Sağdan Sola Düzen Kullansın"
 
-#: includes/settings/schema-strings.php:760
+#: includes/settings/schema-strings.php:761
 msgid "Off: Arabic pages read left to right."
 msgstr "Kapalı: Arapça sayfalar soldan sağa okunur."
 
-#: includes/settings/schema-strings.php:761
+#: includes/settings/schema-strings.php:762
 msgid "Translation Plugins"
 msgstr "Çeviri Eklentileri"
 
-#: includes/settings/schema-strings.php:762
+#: includes/settings/schema-strings.php:763
 msgid ""
 "When one of them is active: its language switcher in the header, the "
 "Customizer texts in its string translations, and a menu per language."
@@ -12117,27 +12094,27 @@ msgstr ""
 "Bunlardan biri etkin olduğunda: üst bilgide onun dil değiştiricisi, "
 "Özelleştirici metinleri onun metin çevirilerinde ve her dil için bir menü."
 
-#: includes/settings/schema-strings.php:763
+#: includes/settings/schema-strings.php:764
 msgid "WPML"
 msgstr "WPML"
 
-#: includes/settings/schema-strings.php:764
+#: includes/settings/schema-strings.php:765
 msgid "Polylang"
 msgstr "Polylang"
 
-#: includes/settings/schema-strings.php:765
+#: includes/settings/schema-strings.php:766
 msgid "TranslatePress"
 msgstr "TranslatePress"
 
-#: includes/settings/schema-strings.php:766
+#: includes/settings/schema-strings.php:767
 msgid "Accounts & apps"
 msgstr "Hesaplar ve uygulamalar"
 
-#: includes/settings/schema-strings.php:767
+#: includes/settings/schema-strings.php:768
 msgid "Login & Registration"
 msgstr "Giriş ve Kayıt"
 
-#: includes/settings/schema-strings.php:768
+#: includes/settings/schema-strings.php:769
 msgid ""
 "The Yalla LMS sign-in and sign-up page, the four sign-in methods and "
 "WhatsApp codes through Waabek."
@@ -12145,15 +12122,15 @@ msgstr ""
 "Yalla LMS giriş ve kayıt sayfası, dört giriş yöntemi ve Waabek ile WhatsApp "
 "kodları."
 
-#: includes/settings/schema-strings.php:769
+#: includes/settings/schema-strings.php:770
 msgid "Login page"
 msgstr "Giriş sayfası"
 
-#: includes/settings/schema-strings.php:770
+#: includes/settings/schema-strings.php:771
 msgid "Use the Yalla LMS Login and Registration Page"
 msgstr "Yalla LMS Giriş ve Kayıt Sayfasını Kullan"
 
-#: includes/settings/schema-strings.php:771
+#: includes/settings/schema-strings.php:772
 msgid ""
 "On by default. Replaces the WordPress and theme login everywhere. Turn off "
 "to use your own."
@@ -12161,25 +12138,24 @@ msgstr ""
 "Varsayılan olarak açık. WordPress ve tema girişinin yerini her yerde alır. "
 "Kendi sayfanızı kullanmak için kapatın."
 
-#: includes/settings/schema-strings.php:772
+#: includes/settings/schema-strings.php:773
 msgid "Login Page"
 msgstr "Giriş Sayfası"
 
-#: includes/settings/schema-strings.php:773
+#: includes/settings/schema-strings.php:774
 msgid ""
 "The page that shows the sign-in card, with the [yalla_login] shortcode or "
 "the Yalla LMS sign-in block. Leave empty and Yalla LMS creates a “Sign in” "
 "page."
 msgstr ""
 "[yalla_login] kısa koduyla veya Yalla LMS giriş bloğuyla giriş kartını "
-"gösteren sayfa. Boş bırakırsanız Yalla LMS bir “Giriş yap” sayfası "
-"oluşturur."
+"gösteren sayfa. Boş bırakırsanız Yalla LMS bir “Giriş yap” sayfası oluşturur."
 
-#: includes/settings/schema-strings.php:774
+#: includes/settings/schema-strings.php:775
 msgid "Who Must Sign In"
 msgstr "Kimler Giriş Yapmalı"
 
-#: includes/settings/schema-strings.php:775
+#: includes/settings/schema-strings.php:776
 msgid ""
 "Whole site: visitors see only the sign-in page and the privacy, terms and "
 "delete-account pages until they sign in. Course content only: course pages "
@@ -12194,23 +12170,23 @@ msgstr ""
 "önizlemeler dahil her şey herkese açıktır; ücretli kursların dersleri ve "
 "panel için yine hesap gerekir."
 
-#: includes/settings/schema-strings.php:776
+#: includes/settings/schema-strings.php:777
 msgid "Whole site"
 msgstr "Tüm site"
 
-#: includes/settings/schema-strings.php:777
+#: includes/settings/schema-strings.php:778
 msgid "Course content only"
 msgstr "Yalnızca kurs içeriği"
 
-#: includes/settings/schema-strings.php:778
+#: includes/settings/schema-strings.php:779
 msgid "Nobody"
 msgstr "Hiç kimse"
 
-#: includes/settings/schema-strings.php:779
+#: includes/settings/schema-strings.php:780
 msgid "After Sign-in Go To"
 msgstr "Girişten Sonra Git"
 
-#: includes/settings/schema-strings.php:780
+#: includes/settings/schema-strings.php:781
 msgid ""
 "Used when the student opened the sign-in page directly. Sign-ins started "
 "from a lesson or checkout return there."
@@ -12218,15 +12194,15 @@ msgstr ""
 "Öğrenci giriş sayfasını doğrudan açtığında kullanılır. Bir dersten veya "
 "ödeme sayfasından başlayan girişler oraya geri döner."
 
-#: includes/settings/schema-strings.php:782
+#: includes/settings/schema-strings.php:783
 msgid "Last visited page"
 msgstr "Son ziyaret edilen sayfa"
 
-#: includes/settings/schema-strings.php:784
+#: includes/settings/schema-strings.php:785
 msgid "Sign-in Page Look"
 msgstr "Giriş Sayfası Görünümü"
 
-#: includes/settings/schema-strings.php:785
+#: includes/settings/schema-strings.php:786
 msgid ""
 "How the sign-in and registration page looks. Colours and fonts follow "
 "Settings › Design."
@@ -12234,11 +12210,11 @@ msgstr ""
 "Giriş ve kayıt sayfasının görünümü. Renkler ve yazı tipleri Ayarlar › "
 "Tasarım'ı izler."
 
-#: includes/settings/schema-strings.php:786
+#: includes/settings/schema-strings.php:787
 msgid "Sign-in Page Image"
 msgstr "Giriş Sayfası Görseli"
 
-#: includes/settings/schema-strings.php:787
+#: includes/settings/schema-strings.php:788
 msgid ""
 "Shown beside the form, or behind it. Empty uses the sign-in page's featured "
 "image, then a plain panel in your brand colour."
@@ -12246,52 +12222,52 @@ msgstr ""
 "Formun yanında ya da arkasında gösterilir. Boş bırakılırsa giriş sayfasının "
 "öne çıkan görseli, o da yoksa marka renginizde düz bir panel kullanılır."
 
-#: includes/settings/schema-strings.php:788
+#: includes/settings/schema-strings.php:789
 msgid ""
 "Image beside the form, the image filling the page behind the form, or the "
 "form alone."
 msgstr ""
-"Görsel formun yanında, görsel formun arkasında sayfayı kaplar ya da yalnızca"
-" form."
+"Görsel formun yanında, görsel formun arkasında sayfayı kaplar ya da yalnızca "
+"form."
 
-#: includes/settings/schema-strings.php:789
+#: includes/settings/schema-strings.php:790
 msgid "Image beside the form"
 msgstr "Görsel formun yanında"
 
-#: includes/settings/schema-strings.php:790
+#: includes/settings/schema-strings.php:791
 msgid "Image behind the form"
 msgstr "Görsel formun arkasında"
 
-#: includes/settings/schema-strings.php:791
+#: includes/settings/schema-strings.php:792
 msgid "Form only"
 msgstr "Yalnızca form"
 
-#: includes/settings/schema-strings.php:792
+#: includes/settings/schema-strings.php:793
 msgid "Image Side"
 msgstr "Görselin Tarafı"
 
-#: includes/settings/schema-strings.php:793
+#: includes/settings/schema-strings.php:794
 msgid ""
 "Where the image sits when it is beside the form. Start is the right in "
 "Arabic and the left in English."
 msgstr ""
-"Görsel formun yanındayken nerede durur. Başlangıç, Arapçada sağ, İngilizcede"
-" soldur."
+"Görsel formun yanındayken nerede durur. Başlangıç, Arapçada sağ, İngilizcede "
+"soldur."
 
-#: includes/settings/schema-strings.php:796
+#: includes/settings/schema-strings.php:797
 msgid "Image Darkening"
 msgstr "Görsel Karartma"
 
-#: includes/settings/schema-strings.php:797
+#: includes/settings/schema-strings.php:798
 msgid "A plain dark layer over the image so the text on it stays readable."
 msgstr ""
 "Üzerindeki yazı okunaklı kalsın diye görselin üstünde düz, koyu bir katman."
 
-#: includes/settings/schema-strings.php:798
+#: includes/settings/schema-strings.php:799
 msgid "Strong"
 msgstr "Güçlü"
 
-#: includes/settings/schema-strings.php:800
+#: includes/settings/schema-strings.php:801
 msgid ""
 "The large line over the image. Empty: “Pick up exactly where you stopped.” "
 "in the visitor's language."
@@ -12299,46 +12275,46 @@ msgstr ""
 "Görselin üzerindeki büyük satır. Boşsa ziyaretçinin dilinde “Tam kaldığın "
 "yerden devam et.” gösterilir."
 
-#: includes/settings/schema-strings.php:801
+#: includes/settings/schema-strings.php:802
 msgid "Text Under the Headline"
 msgstr "Başlığın Altındaki Metin"
 
-#: includes/settings/schema-strings.php:802
+#: includes/settings/schema-strings.php:803
 msgid "Empty uses the site's tagline (Settings › General)."
 msgstr "Boşsa sitenin sloganı kullanılır (Ayarlar › Genel)."
 
-#: includes/settings/schema-strings.php:803
+#: includes/settings/schema-strings.php:804
 msgid "Show the Image on Phones"
 msgstr "Görseli Telefonlarda Göster"
 
-#: includes/settings/schema-strings.php:804
+#: includes/settings/schema-strings.php:805
 msgid ""
-"A short banner with the image and your logo above the form. Off: phones show"
-" the logo and the form only."
+"A short banner with the image and your logo above the form. Off: phones show "
+"the logo and the form only."
 msgstr ""
 "Formun üstünde görsel ve logonuzla kısa bir şerit. Kapalıysa telefonlar "
 "yalnızca logoyu ve formu gösterir."
 
-#: includes/settings/schema-strings.php:805
+#: includes/settings/schema-strings.php:806
 msgid "Sign-in Page Colours"
 msgstr "Giriş Sayfası Renkleri"
 
-#: includes/settings/schema-strings.php:806
+#: includes/settings/schema-strings.php:807
 msgid ""
 "Follow Settings › Design › Default Theme, or always light or always dark."
 msgstr ""
 "Ayarlar › Tasarım › Varsayılan Tema'yı izle ya da her zaman açık veya her "
 "zaman koyu."
 
-#: includes/settings/schema-strings.php:807
+#: includes/settings/schema-strings.php:808
 msgid "Follow the design settings"
 msgstr "Tasarım ayarlarını izle"
 
-#: includes/settings/schema-strings.php:808
+#: includes/settings/schema-strings.php:809
 msgid "Sign-in methods"
 msgstr "Giriş yöntemleri"
 
-#: includes/settings/schema-strings.php:809
+#: includes/settings/schema-strings.php:810
 msgid ""
 "Students pick Email or Phone, then Password or Code. Turn off any "
 "combination you don’t want."
@@ -12346,82 +12322,82 @@ msgstr ""
 "Öğrenciler E-posta veya Telefon, ardından Şifre veya Kod seçer. "
 "İstemediğiniz her kombinasyonu kapatın."
 
-#: includes/settings/schema-strings.php:810
+#: includes/settings/schema-strings.php:811
 msgid "Allowed Methods"
 msgstr "İzin Verilen Yöntemler"
 
-#: includes/settings/schema-strings.php:811
+#: includes/settings/schema-strings.php:812
 msgid "Email + password"
 msgstr "E-posta + şifre"
 
-#: includes/settings/schema-strings.php:812
+#: includes/settings/schema-strings.php:813
 msgid "Email + code (sent by email)"
 msgstr "E-posta + kod (e-postayla gönderilir)"
 
-#: includes/settings/schema-strings.php:813
+#: includes/settings/schema-strings.php:814
 msgid "Phone + password"
 msgstr "Telefon + şifre"
 
-#: includes/settings/schema-strings.php:814
+#: includes/settings/schema-strings.php:815
 msgid "Phone + code (sent on WhatsApp)"
 msgstr "Telefon + kod (WhatsApp’tan gönderilir)"
 
-#: includes/settings/schema-strings.php:815
+#: includes/settings/schema-strings.php:816
 msgid "Method Shown First"
 msgstr "İlk Gösterilen Yöntem"
 
-#: includes/settings/schema-strings.php:816
+#: includes/settings/schema-strings.php:817
 msgid "Email + code"
 msgstr "E-posta + kod"
 
-#: includes/settings/schema-strings.php:817
+#: includes/settings/schema-strings.php:818
 msgid "Phone + code"
 msgstr "Telefon + kod"
 
-#: includes/settings/schema-strings.php:818
+#: includes/settings/schema-strings.php:819
 msgid "Remember Me"
 msgstr "Beni Hatırla"
 
-#: includes/settings/schema-strings.php:819
+#: includes/settings/schema-strings.php:820
 msgid "Keep students signed in for 30 days on their device."
 msgstr "Öğrencilerin cihazlarında 30 gün oturumu açık kalsın."
 
-#: includes/settings/schema-strings.php:820
+#: includes/settings/schema-strings.php:821
 msgid "Registration"
 msgstr "Kayıt"
 
-#: includes/settings/schema-strings.php:821
+#: includes/settings/schema-strings.php:822
 msgid "Allow Registration"
 msgstr "Kayda İzin Ver"
 
-#: includes/settings/schema-strings.php:822
+#: includes/settings/schema-strings.php:823
 msgid "Fields on the Sign-up Form"
 msgstr "Kayıt Formundaki Alanlar"
 
-#: includes/settings/schema-strings.php:823 templates/auth/card.php:159
+#: includes/settings/schema-strings.php:824 templates/auth/card.php:159
 #: templates/dashboard/settings.php:35
 msgid "Date of birth"
 msgstr "Doğum tarihi"
 
-#: includes/settings/schema-strings.php:824 templates/auth/card.php:162
+#: includes/settings/schema-strings.php:825 templates/auth/card.php:162
 #: templates/dashboard/settings.php:36
 msgid "Job title"
 msgstr "Unvan"
 
-#: includes/settings/schema-strings.php:825
+#: includes/settings/schema-strings.php:826
 msgid "Required Fields"
 msgstr "Zorunlu Alanlar"
 
-#: includes/settings/schema-strings.php:826
+#: includes/settings/schema-strings.php:827
 msgid "A required field must also be ticked in Fields on the Sign-up Form."
 msgstr ""
 "Zorunlu bir alan, Kayıt Formundaki Alanlar bölümünde de işaretlenmelidir."
 
-#: includes/settings/schema-strings.php:827
+#: includes/settings/schema-strings.php:828
 msgid "Verify on Sign-up"
 msgstr "Kayıtta Doğrula"
 
-#: includes/settings/schema-strings.php:828
+#: includes/settings/schema-strings.php:829
 msgid ""
 "The account is created only after each ticked code is entered. With none "
 "ticked, students sign up with the form alone."
@@ -12429,23 +12405,23 @@ msgstr ""
 "Hesap yalnızca işaretlenen her kod girildikten sonra oluşturulur. Hiçbiri "
 "işaretli değilse öğrenciler yalnızca formla kaydolur."
 
-#: includes/settings/schema-strings.php:829
+#: includes/settings/schema-strings.php:830
 msgid "Email (email code)"
 msgstr "E-posta (e-posta kodu)"
 
-#: includes/settings/schema-strings.php:830
+#: includes/settings/schema-strings.php:831
 msgid "Phone (WhatsApp code)"
 msgstr "Telefon (WhatsApp kodu)"
 
-#: includes/settings/schema-strings.php:831
+#: includes/settings/schema-strings.php:832
 msgid "One Account per Phone Number"
 msgstr "Telefon Numarası Başına Tek Hesap"
 
-#: includes/settings/schema-strings.php:832
+#: includes/settings/schema-strings.php:833
 msgid "WhatsApp codes — Waabek"
 msgstr "WhatsApp kodları — Waabek"
 
-#: includes/settings/schema-strings.php:833
+#: includes/settings/schema-strings.php:834
 msgid ""
 "Codes are generated and sent by waabek.com: 6 digits, valid 10 minutes, "
 "single use, 5 attempts."
@@ -12453,63 +12429,63 @@ msgstr ""
 "Kodları waabek.com oluşturur ve gönderir: 6 hane, 10 dakika geçerli, tek "
 "kullanımlık, 5 deneme hakkı."
 
-#: includes/settings/schema-strings.php:834
+#: includes/settings/schema-strings.php:835
 msgid "Waabek API Key"
 msgstr "Waabek API Anahtarı"
 
-#: includes/settings/schema-strings.php:835
+#: includes/settings/schema-strings.php:836
 msgid ""
 "From waabek.com › API keys. The key needs the “otp” and “send” permissions."
 msgstr ""
-"waabek.com › API keys bölümünden. Anahtarın “otp” ve “send” izinlerine sahip"
-" olması gerekir."
+"waabek.com › API keys bölümünden. Anahtarın “otp” ve “send” izinlerine sahip "
+"olması gerekir."
 
-#: includes/settings/schema-strings.php:836
+#: includes/settings/schema-strings.php:837
 msgid "Connected to Waabek. Last code sent 2 minutes ago."
 msgstr "Waabek’e bağlı. Son kod 2 dakika önce gönderildi."
 
-#: includes/settings/schema-strings.php:837
+#: includes/settings/schema-strings.php:838
 msgid "Also Ask for a Code Before"
 msgstr "Şunlardan Önce de Kod İste"
 
-#: includes/settings/schema-strings.php:838
+#: includes/settings/schema-strings.php:839
 msgid ""
 "Students confirm with a code (WhatsApp, or email when they have no number) "
 "before these steps; one code covers 30 minutes. Password reset off: a reset "
 "link is emailed instead of a code. Proctored exams is the same switch as "
 "Exams › Verify Identity by WhatsApp Before Proctored Exams."
 msgstr ""
-"Öğrenciler bu adımlardan önce bir kodla (WhatsApp ile, numaraları yoksa "
-"e-postayla) onay verir; bir kod 30 dakika geçerlidir. Şifre sıfırlama "
+"Öğrenciler bu adımlardan önce bir kodla (WhatsApp ile, numaraları yoksa e-"
+"postayla) onay verir; bir kod 30 dakika geçerlidir. Şifre sıfırlama "
 "kapalıysa: kod yerine e-postayla bir sıfırlama bağlantısı gönderilir. "
 "Gözetimli sınavlar, Sınavlar › Gözetimli Sınavlardan Önce WhatsApp ile "
 "Kimlik Doğrula ayarıyla aynı anahtardır."
 
-#: includes/settings/schema-strings.php:839
+#: includes/settings/schema-strings.php:840
 msgid "Password reset"
 msgstr "Şifre sıfırlama"
 
-#: includes/settings/schema-strings.php:840
+#: includes/settings/schema-strings.php:841
 msgid "Checkout"
 msgstr "Ödeme"
 
-#: includes/settings/schema-strings.php:841
+#: includes/settings/schema-strings.php:842
 msgid "Proctored exams"
 msgstr "Gözetimli sınavlar"
 
-#: includes/settings/schema-strings.php:842
+#: includes/settings/schema-strings.php:843
 msgid "Instructor withdrawals"
 msgstr "Eğitmen para çekme talepleri"
 
-#: includes/settings/schema-strings.php:843
+#: includes/settings/schema-strings.php:844
 msgid "Changing phone or email"
 msgstr "Telefon veya e-posta değişikliği"
 
-#: includes/settings/schema-strings.php:844
+#: includes/settings/schema-strings.php:845
 msgid "Default Country Code"
 msgstr "Varsayılan Ülke Kodu"
 
-#: includes/settings/schema-strings.php:845
+#: includes/settings/schema-strings.php:846
 msgid ""
 "Chosen first in the phone field. Students from other countries pick theirs "
 "from the list, or type the number with + and the country code."
@@ -12517,59 +12493,59 @@ msgstr ""
 "Telefon alanında ilk seçili olandır. Başka ülkelerden öğrenciler kendi "
 "ülkelerini listeden seçer veya numarayı + ve ülke koduyla yazar."
 
-#: includes/settings/schema-strings.php:846
+#: includes/settings/schema-strings.php:847
 msgid "+20 Egypt"
 msgstr "+20 Mısır"
 
-#: includes/settings/schema-strings.php:847
+#: includes/settings/schema-strings.php:848
 msgid "+966 Saudi Arabia"
 msgstr "+966 Suudi Arabistan"
 
-#: includes/settings/schema-strings.php:848
+#: includes/settings/schema-strings.php:849
 msgid "+971 UAE"
 msgstr "+971 BAE"
 
-#: includes/settings/schema-strings.php:849
+#: includes/settings/schema-strings.php:850
 msgid "+965 Kuwait"
 msgstr "+965 Kuveyt"
 
-#: includes/settings/schema-strings.php:850
+#: includes/settings/schema-strings.php:851
 msgid "+974 Qatar"
 msgstr "+974 Katar"
 
-#: includes/settings/schema-strings.php:851
+#: includes/settings/schema-strings.php:852
 msgid "+90 Türkiye"
 msgstr "+90 Türkiye"
 
-#: includes/settings/schema-strings.php:852
+#: includes/settings/schema-strings.php:853
 msgid "+962 Jordan"
 msgstr "+962 Ürdün"
 
-#: includes/settings/schema-strings.php:853
+#: includes/settings/schema-strings.php:854
 msgid "Resend Wait"
 msgstr "Yeniden Gönderme Bekleme Süresi"
 
-#: includes/settings/schema-strings.php:854
+#: includes/settings/schema-strings.php:855
 msgid "Codes per Number per Hour"
 msgstr "Numara Başına Saatlik Kod"
 
-#: includes/settings/schema-strings.php:855
+#: includes/settings/schema-strings.php:856
 msgid "Protects your Waabek quota from abuse."
 msgstr "Waabek kotanızı kötüye kullanıma karşı korur."
 
-#: includes/settings/schema-strings.php:856
+#: includes/settings/schema-strings.php:857
 msgid "If WhatsApp Fails"
 msgstr "WhatsApp Başarısız Olursa"
 
-#: includes/settings/schema-strings.php:858
+#: includes/settings/schema-strings.php:859
 msgid "Show an error"
 msgstr "Hata göster"
 
-#: includes/settings/schema-strings.php:859
+#: includes/settings/schema-strings.php:860
 msgid "Who Makes the Code"
 msgstr "Kodu Kim Oluşturur"
 
-#: includes/settings/schema-strings.php:860
+#: includes/settings/schema-strings.php:861
 msgid ""
 "Waabek’s standard message, or the site makes the code and sends the Code "
 "Message below."
@@ -12577,19 +12553,19 @@ msgstr ""
 "Waabek’in standart mesajı ya da kodu site oluşturur ve aşağıdaki Kod "
 "Mesajını gönderir."
 
-#: includes/settings/schema-strings.php:861
+#: includes/settings/schema-strings.php:862
 msgid "Waabek creates and checks it"
 msgstr "Waabek oluşturur ve doğrular"
 
-#: includes/settings/schema-strings.php:862
+#: includes/settings/schema-strings.php:863
 msgid "The site creates it, custom text"
 msgstr "Site oluşturur, özel metin"
 
-#: includes/settings/schema-strings.php:863
+#: includes/settings/schema-strings.php:864
 msgid "Code Message"
 msgstr "Kod Mesajı"
 
-#: includes/settings/schema-strings.php:864
+#: includes/settings/schema-strings.php:865
 msgid ""
 "Used when the site creates the code. {code} is the code, {site} the site "
 "name and {minutes} how long it lasts. Leave empty for the standard text."
@@ -12597,11 +12573,11 @@ msgstr ""
 "Kodu site oluşturduğunda kullanılır. {code} kodu, {site} site adını, "
 "{minutes} geçerlilik süresini gösterir. Standart metin için boş bırakın."
 
-#: includes/settings/schema-strings.php:865
+#: includes/settings/schema-strings.php:866
 msgid "Sending Number"
 msgstr "Gönderen Numara"
 
-#: includes/settings/schema-strings.php:866
+#: includes/settings/schema-strings.php:867
 msgid ""
 "The WhatsApp number in your Waabek account that sends codes and messages. "
 "Empty uses your default connected number."
@@ -12609,19 +12585,19 @@ msgstr ""
 "Waabek hesabınızda kodları ve mesajları gönderen WhatsApp numarası. Boş "
 "bırakılırsa varsayılan bağlı numaranız kullanılır."
 
-#: includes/settings/schema-strings.php:867
+#: includes/settings/schema-strings.php:868
 msgid "API Address"
 msgstr "API Adresi"
 
-#: includes/settings/schema-strings.php:868
+#: includes/settings/schema-strings.php:869
 msgid "Change only for a white-label Waabek domain."
 msgstr "Yalnızca beyaz etiketli bir Waabek alan adı için değiştirin."
 
-#: includes/settings/schema-strings.php:869
+#: includes/settings/schema-strings.php:870
 msgid "Lock After Wrong Codes"
 msgstr "Hatalı Kodlardan Sonra Kilitle"
 
-#: includes/settings/schema-strings.php:870
+#: includes/settings/schema-strings.php:871
 msgid ""
 "After 5 wrong codes, no new code is sent to that number or email for this "
 "long."
@@ -12629,45 +12605,44 @@ msgstr ""
 "5 yanlış koddan sonra bu süre boyunca o numaraya veya e-postaya yeni kod "
 "gönderilmez."
 
-#: includes/settings/schema-strings.php:871
+#: includes/settings/schema-strings.php:872
 msgid "Requests per IP per Hour"
 msgstr "IP Başına Saatlik İstek"
 
-#: includes/settings/schema-strings.php:872
+#: includes/settings/schema-strings.php:873
 msgid "Codes sent from one network to any number or email."
 msgstr "Tek bir ağdan herhangi bir numaraya veya e-postaya gönderilen kodlar."
 
-#: includes/settings/schema-strings.php:873
+#: includes/settings/schema-strings.php:874
 msgid "WordPress sign-in and migration"
 msgstr "WordPress girişi ve taşıma"
 
-#: includes/settings/schema-strings.php:874
+#: includes/settings/schema-strings.php:875
 msgid "Also Protect wp-login.php"
 msgstr "wp-login.php’yi de Koru"
 
-#: includes/settings/schema-strings.php:875
+#: includes/settings/schema-strings.php:876
 msgid ""
 "Anyone who signs in on wp-login.php with a password also enters a code sent "
 "by email."
 msgstr ""
-"wp-login.php üzerinden şifreyle giriş yapan herkes e-postayla gönderilen bir"
-" kodu da girer."
+"wp-login.php üzerinden şifreyle giriş yapan herkes e-postayla gönderilen bir "
+"kodu da girer."
 
-#: includes/settings/schema-strings.php:876
+#: includes/settings/schema-strings.php:877
 msgid "Import Digits Users"
 msgstr "Digits Kullanıcılarını İçe Aktar"
 
-#: includes/settings/schema-strings.php:877
+#: includes/settings/schema-strings.php:878
 msgid "Students who used Digits keep signing in with the same phone number."
 msgstr ""
-"Digits kullanan öğrenciler aynı telefon numarasıyla giriş yapmaya devam "
-"eder."
+"Digits kullanan öğrenciler aynı telefon numarasıyla giriş yapmaya devam eder."
 
-#: includes/settings/schema-strings.php:878
+#: includes/settings/schema-strings.php:879
 msgid "Failure Log"
 msgstr "Hata Kaydı"
 
-#: includes/settings/schema-strings.php:879
+#: includes/settings/schema-strings.php:880
 msgid ""
 "7 failures in the last 24 hours, each with the provider’s response and a "
 "plain-English explanation. Codes and keys are never logged."
@@ -12675,15 +12650,15 @@ msgstr ""
 "Son 24 saatte 7 hata; her biri sağlayıcının yanıtı ve anlaşılır bir "
 "açıklamayla. Kodlar ve anahtarlar asla kaydedilmez."
 
-#: includes/settings/schema-strings.php:880
+#: includes/settings/schema-strings.php:881
 msgid "Email codes"
 msgstr "E-posta kodları"
 
-#: includes/settings/schema-strings.php:881
+#: includes/settings/schema-strings.php:882
 msgid "Code Length"
 msgstr "Kod Uzunluğu"
 
-#: includes/settings/schema-strings.php:882
+#: includes/settings/schema-strings.php:883
 msgid ""
 "For codes the site makes: 4 to 8 digits. Waabek’s WhatsApp codes are always "
 "6 digits."
@@ -12691,46 +12666,45 @@ msgstr ""
 "Sitenin oluşturduğu kodlar için: 4 ila 8 hane. Waabek’in WhatsApp kodları "
 "her zaman 6 hanelidir."
 
-#: includes/settings/schema-strings.php:883
+#: includes/settings/schema-strings.php:884
 msgid "digits"
 msgstr "hane"
 
-#: includes/settings/schema-strings.php:884
+#: includes/settings/schema-strings.php:885
 msgid "Code Valid For"
 msgstr "Kod Geçerlilik Süresi"
 
-#: includes/settings/schema-strings.php:885
+#: includes/settings/schema-strings.php:886
 msgid "For codes the site makes. Waabek’s WhatsApp codes last 10 minutes."
 msgstr ""
 "Sitenin oluşturduğu kodlar için. Waabek’in WhatsApp kodları 10 dakika "
 "geçerlidir."
 
-#: includes/settings/schema-strings.php:886
+#: includes/settings/schema-strings.php:887
 msgid "Social login"
 msgstr "Sosyal giriş"
 
-#: includes/settings/schema-strings.php:887
+#: includes/settings/schema-strings.php:888
 msgid ""
 "Buttons on the sign-in card. Each one appears only when it is on and its "
 "keys are saved. Accounts are matched by verified email."
 msgstr ""
 "Giriş kartındaki düğmeler. Her biri yalnızca açık olduğunda ve anahtarları "
-"kaydedildiğinde görünür. Hesaplar doğrulanmış e-posta adresiyle "
-"eşleştirilir."
+"kaydedildiğinde görünür. Hesaplar doğrulanmış e-posta adresiyle eşleştirilir."
 
-#: includes/settings/schema-strings.php:888
+#: includes/settings/schema-strings.php:889
 msgid "Google"
 msgstr "Google"
 
-#: includes/settings/schema-strings.php:889
+#: includes/settings/schema-strings.php:890
 msgid "Sign in with Google (OAuth 2.0 with PKCE)."
 msgstr "Google ile giriş yap (PKCE ile OAuth 2.0)."
 
-#: includes/settings/schema-strings.php:890
+#: includes/settings/schema-strings.php:891
 msgid "Google Client ID"
 msgstr "Google Client ID"
 
-#: includes/settings/schema-strings.php:891
+#: includes/settings/schema-strings.php:892
 msgid ""
 "Google Cloud › APIs & Services › Credentials › OAuth client ID (Web "
 "application)."
@@ -12738,120 +12712,119 @@ msgstr ""
 "Google Cloud › APIs & Services › Credentials › OAuth client ID (Web "
 "application)."
 
-#: includes/settings/schema-strings.php:892
+#: includes/settings/schema-strings.php:893
 msgid "Google Client Secret"
 msgstr "Google Client Secret"
 
-#: includes/settings/schema-strings.php:893
+#: includes/settings/schema-strings.php:894
 msgid "Shown next to the Client ID in Google Cloud."
 msgstr "Google Cloud’da Client ID’nin yanında gösterilir."
 
-#: includes/settings/schema-strings.php:894
+#: includes/settings/schema-strings.php:895
 msgid "Google Redirect URI"
 msgstr "Google Yönlendirme URI’si"
 
-#: includes/settings/schema-strings.php:895
+#: includes/settings/schema-strings.php:896
 msgid "Facebook"
 msgstr "Facebook"
 
-#: includes/settings/schema-strings.php:896
+#: includes/settings/schema-strings.php:897
 msgid "Facebook Login."
 msgstr "Facebook ile giriş."
 
-#: includes/settings/schema-strings.php:897
+#: includes/settings/schema-strings.php:898
 msgid "Facebook App ID"
 msgstr "Facebook App ID"
 
-#: includes/settings/schema-strings.php:898
+#: includes/settings/schema-strings.php:899
 msgid "developers.facebook.com › Your app › App settings › Basic."
 msgstr "developers.facebook.com › Uygulamanız › App settings › Basic."
 
-#: includes/settings/schema-strings.php:899
+#: includes/settings/schema-strings.php:900
 msgid "Facebook App Secret"
 msgstr "Facebook App Secret"
 
-#: includes/settings/schema-strings.php:900
+#: includes/settings/schema-strings.php:901
 msgid "Shown under the App ID. Never share it."
 msgstr "App ID’nin altında gösterilir. Kimseyle paylaşmayın."
 
-#: includes/settings/schema-strings.php:901
+#: includes/settings/schema-strings.php:902
 msgid "Facebook Redirect URI"
 msgstr "Facebook Yönlendirme URI’si"
 
-#: includes/settings/schema-strings.php:902
+#: includes/settings/schema-strings.php:903
 msgid "Apple"
 msgstr "Apple"
 
-#: includes/settings/schema-strings.php:903
+#: includes/settings/schema-strings.php:904
 msgid "Needed if the Yallapp iPhone app offers other social logins."
 msgstr ""
 "Yallapp iPhone uygulaması başka sosyal giriş seçenekleri sunuyorsa "
 "gereklidir."
 
-#: includes/settings/schema-strings.php:904
+#: includes/settings/schema-strings.php:905
 msgid "Apple Services ID"
 msgstr "Apple Services ID"
 
-#: includes/settings/schema-strings.php:905
+#: includes/settings/schema-strings.php:906
 msgid ""
-"Apple Developer › Identifiers › Services IDs, for example "
-"com.example.signin."
+"Apple Developer › Identifiers › Services IDs, for example com.example.signin."
 msgstr ""
 "Apple Developer › Identifiers › Services IDs, örneğin com.example.signin."
 
-#: includes/settings/schema-strings.php:906
+#: includes/settings/schema-strings.php:907
 msgid "Apple Team ID"
 msgstr "Apple Team ID"
 
-#: includes/settings/schema-strings.php:907
+#: includes/settings/schema-strings.php:908
 msgid "10 characters, top right of your Apple Developer account."
 msgstr "10 karakter; Apple Developer hesabınızın sağ üst köşesinde."
 
-#: includes/settings/schema-strings.php:908
+#: includes/settings/schema-strings.php:909
 msgid "Apple Key ID"
 msgstr "Apple Key ID"
 
-#: includes/settings/schema-strings.php:909
-msgid ""
-"The ID of the Sign in with Apple key (Certificates, Identifiers & Profiles ›"
-" Keys)."
-msgstr ""
-"Sign in with Apple anahtarının kimliği (Certificates, Identifiers & Profiles"
-" › Keys)."
-
 #: includes/settings/schema-strings.php:910
+msgid ""
+"The ID of the Sign in with Apple key (Certificates, Identifiers & Profiles › "
+"Keys)."
+msgstr ""
+"Sign in with Apple anahtarının kimliği (Certificates, Identifiers & Profiles "
+"› Keys)."
+
+#: includes/settings/schema-strings.php:911
 msgid "Apple Private Key"
 msgstr "Apple Özel Anahtarı"
 
-#: includes/settings/schema-strings.php:911
+#: includes/settings/schema-strings.php:912
 msgid "The contents of the .p8 file you downloaded with the key."
 msgstr "Anahtarla birlikte indirdiğiniz .p8 dosyasının içeriği."
 
-#: includes/settings/schema-strings.php:912
+#: includes/settings/schema-strings.php:913
 msgid "Apple Return URL"
 msgstr "Apple Return URL"
 
-#: includes/settings/schema-strings.php:913
+#: includes/settings/schema-strings.php:914
 msgid "Security"
 msgstr "Güvenlik"
 
-#: includes/settings/schema-strings.php:914
+#: includes/settings/schema-strings.php:915
 msgid "Two-step Login for Admins and Instructors"
 msgstr "Yöneticiler ve Eğitmenler İçin İki Adımlı Giriş"
 
-#: includes/settings/schema-strings.php:915
+#: includes/settings/schema-strings.php:916
 msgid ""
 "After the password, ask for a code: on WhatsApp when the account has a "
 "number, otherwise by email."
 msgstr ""
-"Şifreden sonra bir kod iste: hesapta numara varsa WhatsApp ile, yoksa "
-"e-postayla."
+"Şifreden sonra bir kod iste: hesapta numara varsa WhatsApp ile, yoksa e-"
+"postayla."
 
-#: includes/settings/schema-strings.php:916
+#: includes/settings/schema-strings.php:917
 msgid "Lock After Failed Attempts"
 msgstr "Başarısız Denemelerden Sonra Kilitle"
 
-#: includes/settings/schema-strings.php:917
+#: includes/settings/schema-strings.php:918
 msgid ""
 "Wrong passwords in a row before password sign-in pauses for 15 minutes. "
 "Codes still work."
@@ -12859,15 +12832,15 @@ msgstr ""
 "Şifreyle giriş 15 dakika duraklatılmadan önce art arda girilebilecek yanlış "
 "şifre sayısı. Kodlar çalışmaya devam eder."
 
-#: includes/settings/schema-strings.php:918
+#: includes/settings/schema-strings.php:919
 msgid "attempts"
 msgstr "deneme"
 
-#: includes/settings/schema-strings.php:919
+#: includes/settings/schema-strings.php:920
 msgid "reCAPTCHA on Sign-in, Sign-up and Exams"
 msgstr "Giriş, Kayıt ve Sınavlarda reCAPTCHA"
 
-#: includes/settings/schema-strings.php:920
+#: includes/settings/schema-strings.php:921
 msgid ""
 "Google reCAPTCHA on sign-in, code requests, sign-up, password reset, and "
 "when a guest (or an exam with an information form) starts an exam."
@@ -12875,47 +12848,47 @@ msgstr ""
 "Girişte, kod isteklerinde, kayıtta, şifre sıfırlamada ve bir misafir (veya "
 "bilgi formu olan bir sınav) sınava başladığında Google reCAPTCHA."
 
-#: includes/settings/schema-strings.php:921
+#: includes/settings/schema-strings.php:922
 msgid "reCAPTCHA Keys"
 msgstr "reCAPTCHA Anahtarları"
 
-#: includes/settings/schema-strings.php:922
+#: includes/settings/schema-strings.php:923
 msgid "From google.com/recaptcha/admin, for the version chosen below."
 msgstr "Aşağıda seçilen sürüm için google.com/recaptcha/admin adresinden."
 
-#: includes/settings/schema-strings.php:923
+#: includes/settings/schema-strings.php:924
 msgid "Site key"
 msgstr "Site anahtarı"
 
-#: includes/settings/schema-strings.php:924
+#: includes/settings/schema-strings.php:925
 msgid "Secret key"
 msgstr "Gizli anahtar"
 
-#: includes/settings/schema-strings.php:925
+#: includes/settings/schema-strings.php:926
 msgid "reCAPTCHA Version"
 msgstr "reCAPTCHA Sürümü"
 
-#: includes/settings/schema-strings.php:926
+#: includes/settings/schema-strings.php:927
 msgid ""
-"v2 shows the “I’m not a robot” box. v3 is invisible and gives each request a"
-" score."
+"v2 shows the “I’m not a robot” box. v3 is invisible and gives each request a "
+"score."
 msgstr ""
 "v2, “Ben robot değilim” kutusunu gösterir. v3 görünmezdir ve her isteğe bir "
 "puan verir."
 
-#: includes/settings/schema-strings.php:927
+#: includes/settings/schema-strings.php:928
 msgid "v2 checkbox"
 msgstr "v2 onay kutusu"
 
-#: includes/settings/schema-strings.php:928
+#: includes/settings/schema-strings.php:929
 msgid "v3 score"
 msgstr "v3 puan"
 
-#: includes/settings/schema-strings.php:929
+#: includes/settings/schema-strings.php:930
 msgid "v3 Minimum Score"
 msgstr "v3 Minimum Puan"
 
-#: includes/settings/schema-strings.php:930
+#: includes/settings/schema-strings.php:931
 msgid ""
 "From 0 (bot) to 1 (person). Requests below it are refused. Google suggests "
 "0.5."
@@ -12923,102 +12896,100 @@ msgstr ""
 "0 (bot) ile 1 (insan) arasında. Bunun altındaki istekler reddedilir. Google "
 "0.5 önerir."
 
-#: includes/settings/schema-strings.php:931
+#: includes/settings/schema-strings.php:932
 msgid "Cloudflare Turnstile"
 msgstr "Cloudflare Turnstile"
 
-#: includes/settings/schema-strings.php:932
+#: includes/settings/schema-strings.php:933
 msgid ""
-"Bot check on sign-in, code requests, sign-up, password reset and guest "
-"exams."
+"Bot check on sign-in, code requests, sign-up, password reset and guest exams."
 msgstr ""
 "Girişte, kod isteklerinde, kayıtta, şifre sıfırlamada ve misafir "
 "sınavlarında bot kontrolü."
 
-#: includes/settings/schema-strings.php:933
+#: includes/settings/schema-strings.php:934
 msgid "Turnstile Keys"
 msgstr "Turnstile Anahtarları"
 
-#: includes/settings/schema-strings.php:934
+#: includes/settings/schema-strings.php:935
 msgid "From the Cloudflare dashboard › Turnstile › your site."
 msgstr "Cloudflare panelinden › Turnstile › siteniz."
 
-#: includes/settings/schema-strings.php:935
+#: includes/settings/schema-strings.php:936
 msgid "When Both Are On, Use"
 msgstr "İkisi de Açıksa Şunu Kullan"
 
-#: includes/settings/schema-strings.php:936
+#: includes/settings/schema-strings.php:937
 msgid "Only one check is shown to students."
 msgstr "Öğrencilere yalnızca bir kontrol gösterilir."
 
-#: includes/settings/schema-strings.php:937
+#: includes/settings/schema-strings.php:938
 msgid "reCAPTCHA"
 msgstr "reCAPTCHA"
 
-#: includes/settings/schema-strings.php:938
+#: includes/settings/schema-strings.php:939
 msgid "Account Pages"
 msgstr "Hesap Sayfaları"
 
-#: includes/settings/schema-strings.php:939
+#: includes/settings/schema-strings.php:940
 msgid "What students can manage in their account."
 msgstr "Öğrencilerin hesaplarında neleri yönetebileceği."
 
-#: includes/settings/schema-strings.php:940
+#: includes/settings/schema-strings.php:941
 msgid "Account Sections"
 msgstr "Hesap Bölümleri"
 
-#: includes/settings/schema-strings.php:941
-#: templates/dashboard/settings.php:58
+#: includes/settings/schema-strings.php:942 templates/dashboard/settings.php:58
 msgid "Personal info"
 msgstr "Kişisel bilgiler"
 
-#: includes/settings/schema-strings.php:942
+#: includes/settings/schema-strings.php:943
 msgid "Login & security"
 msgstr "Giriş ve güvenlik"
 
-#: includes/settings/schema-strings.php:943
+#: includes/settings/schema-strings.php:944
 msgid "Devices & activity"
 msgstr "Cihazlar ve etkinlik"
 
-#: includes/settings/schema-strings.php:944
+#: includes/settings/schema-strings.php:945
 msgid "Privacy & data"
 msgstr "Gizlilik ve veriler"
 
-#: includes/settings/schema-strings.php:945
+#: includes/settings/schema-strings.php:946
 #: templates/dashboard/settings.php:267
 msgid "Delete account"
 msgstr "Hesabı sil"
 
-#: includes/settings/schema-strings.php:946
+#: includes/settings/schema-strings.php:947
 msgid "Orders and invoices"
 msgstr "Siparişler ve faturalar"
 
-#: includes/settings/schema-strings.php:948
+#: includes/settings/schema-strings.php:949
 msgid "Notifications preferences"
 msgstr "Bildirim tercihleri"
 
-#: includes/settings/schema-strings.php:949
+#: includes/settings/schema-strings.php:950
 msgid "Students Can Change Phone and Email"
 msgstr "Öğrenciler Telefonu ve E-postayı Değiştirebilir"
 
-#: includes/settings/schema-strings.php:950
+#: includes/settings/schema-strings.php:951
 msgid "A code is sent to the new phone or email first."
 msgstr "Önce yeni telefona veya e-postaya bir kod gönderilir."
 
-#: includes/settings/schema-strings.php:951
+#: includes/settings/schema-strings.php:952
 msgid "Students Can Turn On Two-step Login"
 msgstr "Öğrenciler İki Adımlı Girişi Açabilir"
 
-#: includes/settings/schema-strings.php:952
+#: includes/settings/schema-strings.php:953
 msgid ""
 "Students can ask for a code after their password every time they sign in."
 msgstr "Öğrenciler her girişte şifrelerinden sonra bir kod isteyebilir."
 
-#: includes/settings/schema-strings.php:953
+#: includes/settings/schema-strings.php:954
 msgid "Show Signed-in Devices"
 msgstr "Oturum Açık Cihazları Göster"
 
-#: includes/settings/schema-strings.php:954
+#: includes/settings/schema-strings.php:955
 msgid ""
 "Device, browser, city and last active time, with “Sign out” per device, and "
 "recent sign-ins."
@@ -13026,19 +12997,19 @@ msgstr ""
 "Cihaz, tarayıcı, şehir ve son etkinlik zamanı; her cihaz için “Çıkış yap” "
 "ile birlikte son girişler."
 
-#: includes/settings/schema-strings.php:955
+#: includes/settings/schema-strings.php:956
 msgid "Keep Activity History"
 msgstr "Etkinlik Geçmişini Sakla"
 
-#: includes/settings/schema-strings.php:956
+#: includes/settings/schema-strings.php:957
 msgid "Sign-ins and code requests older than this are deleted every day."
 msgstr "Bundan eski girişler ve kod istekleri her gün silinir."
 
-#: includes/settings/schema-strings.php:957
+#: includes/settings/schema-strings.php:958
 msgid "Download My Data"
 msgstr "Verilerimi İndir"
 
-#: includes/settings/schema-strings.php:958
+#: includes/settings/schema-strings.php:959
 msgid ""
 "Students download a file with their profile, courses, progress, results, "
 "certificates and orders."
@@ -13046,48 +13017,48 @@ msgstr ""
 "Öğrenciler profil, kurs, ilerleme, sonuç, sertifika ve siparişlerini içeren "
 "bir dosya indirir."
 
-#: includes/settings/schema-strings.php:959
+#: includes/settings/schema-strings.php:960
 msgid "Marketing Messages Opt-out"
 msgstr "Pazarlama Mesajlarını Reddetme"
 
-#: includes/settings/schema-strings.php:960
+#: includes/settings/schema-strings.php:961
 msgid ""
 "Students can turn off news and offers by email and WhatsApp in their "
 "account, and at checkout. Course messages, codes and receipts are always "
 "sent."
 msgstr ""
-"Öğrenciler e-posta ve WhatsApp ile gelen haber ve kampanyaları hesaplarından"
-" ve ödeme sırasında kapatabilir. Kurs mesajları, kodlar ve makbuzlar her "
+"Öğrenciler e-posta ve WhatsApp ile gelen haber ve kampanyaları hesaplarından "
+"ve ödeme sırasında kapatabilir. Kurs mesajları, kodlar ve makbuzlar her "
 "zaman gönderilir."
 
-#: includes/settings/schema-strings.php:961
+#: includes/settings/schema-strings.php:962
 msgid "Waiting Period Before Deletion"
 msgstr "Silmeden Önce Bekleme Süresi"
 
-#: includes/settings/schema-strings.php:962
+#: includes/settings/schema-strings.php:963
 msgid ""
 "The student can cancel during this time by signing in. 0 deletes at once."
 msgstr "Öğrenci bu süre içinde giriş yaparak iptal edebilir. 0 hemen siler."
 
-#: includes/settings/schema-strings.php:963
+#: includes/settings/schema-strings.php:964
 msgid "Confirm Deletion With"
 msgstr "Silmeyi Şununla Onayla"
 
-#: includes/settings/schema-strings.php:964
+#: includes/settings/schema-strings.php:965
 msgid "Students confirm with any one of the ticked ways they have."
 msgstr ""
 "Öğrenciler, işaretlenen yollardan sahip oldukları herhangi biriyle doğrular."
 
-#: includes/settings/schema-strings.php:966
+#: includes/settings/schema-strings.php:967
 #: templates/dashboard/settings.php:291
 msgid "WhatsApp code"
 msgstr "WhatsApp kodu"
 
-#: includes/settings/schema-strings.php:967
+#: includes/settings/schema-strings.php:968
 msgid "Public Delete-account Page"
 msgstr "Herkese Açık Hesap Silme Sayfası"
 
-#: includes/settings/schema-strings.php:968
+#: includes/settings/schema-strings.php:969
 msgid ""
 "A page anyone can open without signing in to delete their account with a "
 "code. Google Play and Apple require it for the Yallapp apps."
@@ -13095,19 +13066,19 @@ msgstr ""
 "Herkesin giriş yapmadan açıp hesabını bir kodla silebileceği sayfa. Google "
 "Play ve Apple, Yallapp uygulamaları için bunu zorunlu tutar."
 
-#: includes/settings/schema-strings.php:969
+#: includes/settings/schema-strings.php:970
 msgid "Delete-account Page Link"
 msgstr "Hesap Silme Sayfası Bağlantısı"
 
-#: includes/settings/schema-strings.php:970
+#: includes/settings/schema-strings.php:971
 msgid "Orders and Certificates After Deletion"
 msgstr "Silme Sonrası Siparişler ve Sertifikalar"
 
-#: includes/settings/schema-strings.php:971
+#: includes/settings/schema-strings.php:972
 msgid "Keep anonymised"
 msgstr "Anonim olarak sakla"
 
-#: includes/settings/schema-strings.php:972
+#: includes/settings/schema-strings.php:973
 #: templates/admin/announcements.php:59 templates/admin/campaigns.php:188
 #: templates/admin/exam-results-attempt.php:64 templates/admin/live.php:113
 #: templates/admin/qa.php:120 templates/admin/qa.php:147
@@ -13116,29 +13087,28 @@ msgstr "Anonim olarak sakla"
 msgid "Delete"
 msgstr "Sil"
 
-#: includes/settings/schema-strings.php:973
+#: includes/settings/schema-strings.php:974
 msgid "Mobile App (Yallapp)"
 msgstr "Mobil Uygulama (Yallapp)"
 
-#: includes/settings/schema-strings.php:974
+#: includes/settings/schema-strings.php:975
 msgid ""
-"Yalla LMS exposes everything through one integration API; the Yallapp plugin"
-" reads it to build the Android and iOS apps."
+"Yalla LMS exposes everything through one integration API; the Yallapp plugin "
+"reads it to build the Android and iOS apps."
 msgstr ""
 "Yalla LMS her şeyi tek bir entegrasyon API’siyle sunar; Yallapp eklentisi "
 "Android ve iOS uygulamalarını oluşturmak için onu okur."
 
-#: includes/settings/schema-strings.php:976
-msgid ""
-"Yallapp plugin found. Yalla LMS integration API 1.0 is available to it."
+#: includes/settings/schema-strings.php:977
+msgid "Yallapp plugin found. Yalla LMS integration API 1.0 is available to it."
 msgstr ""
 "Yallapp eklentisi bulundu. Yalla LMS entegrasyon API 1.0 bu eklentiye açık."
 
-#: includes/settings/schema-strings.php:977
+#: includes/settings/schema-strings.php:978
 msgid "Allow Yallapp to Connect"
 msgstr "Yallapp’in Bağlanmasına İzin Ver"
 
-#: includes/settings/schema-strings.php:978
+#: includes/settings/schema-strings.php:979
 msgid ""
 "Off: the Yallapp plugin can’t read courses, lessons or progress from this "
 "site."
@@ -13146,11 +13116,11 @@ msgstr ""
 "Kapalı: Yallapp eklentisi bu siteden kursları, dersleri veya ilerlemeyi "
 "okuyamaz."
 
-#: includes/settings/schema-strings.php:979
+#: includes/settings/schema-strings.php:980
 msgid "How it works"
 msgstr "Nasıl çalışır"
 
-#: includes/settings/schema-strings.php:980
+#: includes/settings/schema-strings.php:981
 msgid ""
 "Yalla LMS publishes a versioned integration API (PHP and REST). The Yallapp "
 "plugin reads courses, lessons, exams, progress, sign-in and protection "
@@ -13161,72 +13131,72 @@ msgstr ""
 "ayarlarını bunun üzerinden okur; böylece uygulama her zaman web sitesiyle "
 "aynı olur."
 
-#: includes/settings/schema-strings.php:981
+#: includes/settings/schema-strings.php:982
 msgid "Shared with the app"
 msgstr "Uygulamayla paylaşılanlar"
 
-#: includes/settings/schema-strings.php:982
+#: includes/settings/schema-strings.php:983
 msgid "Content the App Can Read"
 msgstr "Uygulamanın Okuyabileceği İçerik"
 
-#: includes/settings/schema-strings.php:983
+#: includes/settings/schema-strings.php:984
 msgid ""
-"What the Yallapp app may read from this site. A part that is off is left out"
-" of the app (its screens get “not available” instead)."
+"What the Yallapp app may read from this site. A part that is off is left out "
+"of the app (its screens get “not available” instead)."
 msgstr ""
-"Yallapp uygulamasının bu siteden neleri okuyabileceği. Kapalı olan bir bölüm"
-" uygulamaya dahil edilmez (ekranlarında bunun yerine “kullanılamıyor” "
+"Yallapp uygulamasının bu siteden neleri okuyabileceği. Kapalı olan bir bölüm "
+"uygulamaya dahil edilmez (ekranlarında bunun yerine “kullanılamıyor” "
 "görünür)."
 
-#: includes/settings/schema-strings.php:984
+#: includes/settings/schema-strings.php:985
 msgid "Course catalog, categories and bundles"
 msgstr "Kurs kataloğu, kategoriler ve paketler"
 
-#: includes/settings/schema-strings.php:985
+#: includes/settings/schema-strings.php:986
 msgid "Curriculum, lessons and attachments"
 msgstr "Müfredat, dersler ve ekler"
 
-#: includes/settings/schema-strings.php:986
+#: includes/settings/schema-strings.php:987
 msgid "Video with watermark"
 msgstr "Filigranlı video"
 
-#: includes/settings/schema-strings.php:987
+#: includes/settings/schema-strings.php:988
 msgid "Exams with all question types"
 msgstr "Tüm soru türleriyle sınavlar"
 
-#: includes/settings/schema-strings.php:988
+#: includes/settings/schema-strings.php:989
 msgid "Progress, completion and certificates"
 msgstr "İlerleme, tamamlama ve sertifikalar"
 
-#: includes/settings/schema-strings.php:989
+#: includes/settings/schema-strings.php:990
 msgid "Live classes (Zoom and Meet)"
 msgstr "Canlı dersler (Zoom ve Meet)"
 
-#: includes/settings/schema-strings.php:990
+#: includes/settings/schema-strings.php:991
 msgid "Announcements and notifications"
 msgstr "Duyurular ve bildirimler"
 
-#: includes/settings/schema-strings.php:991
+#: includes/settings/schema-strings.php:992
 msgid "Wishlist, reviews and Q&A"
 msgstr "İstek listesi, değerlendirmeler ve Soru-Cevap"
 
-#: includes/settings/schema-strings.php:992
+#: includes/settings/schema-strings.php:993
 msgid "Orders and subscriptions"
 msgstr "Siparişler ve abonelikler"
 
-#: includes/settings/schema-strings.php:993
+#: includes/settings/schema-strings.php:994
 msgid "Sign-in methods and WhatsApp codes"
 msgstr "Giriş yöntemleri ve WhatsApp kodları"
 
-#: includes/settings/schema-strings.php:994
+#: includes/settings/schema-strings.php:995
 msgid "Brand colors, logo and fonts"
 msgstr "Marka renkleri, logo ve yazı tipleri"
 
-#: includes/settings/schema-strings.php:995
+#: includes/settings/schema-strings.php:996
 msgid "Exams With Question Types the App Can’t Show Yet"
 msgstr "Uygulamanın Henüz Gösteremediği Soru Türlerini İçeren Sınavlar"
 
-#: includes/settings/schema-strings.php:996
+#: includes/settings/schema-strings.php:997
 msgid ""
 "Exams that use a question type the app can’t draw yet (fill in the blanks, "
 "matching, ordering, file upload…), or need full screen or a WhatsApp "
@@ -13234,23 +13204,23 @@ msgid ""
 "of the app."
 msgstr ""
 "Uygulamanın henüz gösteremediği bir soru türünü (boşluk doldurma, "
-"eşleştirme, sıralama, dosya yükleme…) kullanan ya da tam ekran veya WhatsApp"
-" kimlik doğrulaması gerektiren sınavlar: bunları uygulamanın içinde web "
+"eşleştirme, sıralama, dosya yükleme…) kullanan ya da tam ekran veya WhatsApp "
+"kimlik doğrulaması gerektiren sınavlar: bunları uygulamanın içinde web "
 "sitesinde açın veya uygulamanın dışında bırakın."
 
-#: includes/settings/schema-strings.php:997
+#: includes/settings/schema-strings.php:998
 msgid "Open in the browser"
 msgstr "Tarayıcıda aç"
 
-#: includes/settings/schema-strings.php:998
+#: includes/settings/schema-strings.php:999
 msgid "Hide in the app"
 msgstr "Uygulamada gizle"
 
-#: includes/settings/schema-strings.php:999
+#: includes/settings/schema-strings.php:1000
 msgid "Send Announcements as App Push Notifications"
 msgstr "Duyuruları Uygulama Anlık Bildirimi Olarak Gönder"
 
-#: includes/settings/schema-strings.php:1000
+#: includes/settings/schema-strings.php:1001
 msgid ""
 "When on, each new announcement is handed to the Yallapp plugin (action "
 "yalla_lms_app_push) to push to the course’s students’ phones."
@@ -13259,15 +13229,15 @@ msgstr ""
 "olarak gönderilmesi için Yallapp eklentisine iletilir (yalla_lms_app_push "
 "eylemi)."
 
-#: includes/settings/schema-strings.php:1001
+#: includes/settings/schema-strings.php:1002
 msgid "Selling in the app"
 msgstr "Uygulamada satış"
 
-#: includes/settings/schema-strings.php:1002
+#: includes/settings/schema-strings.php:1003
 msgid "Buying From the App"
 msgstr "Uygulamadan Satın Alma"
 
-#: includes/settings/schema-strings.php:1003
+#: includes/settings/schema-strings.php:1004
 msgid ""
 "Paid courses in the app either open the website checkout or show no buy "
 "button."
@@ -13275,35 +13245,35 @@ msgstr ""
 "Uygulamadaki ücretli kurslar ya web sitesindeki ödeme sayfasını açar ya da "
 "satın alma düğmesi göstermez."
 
-#: includes/settings/schema-strings.php:1004
+#: includes/settings/schema-strings.php:1005
 msgid "Open website checkout"
 msgstr "Web sitesindeki ödemeyi aç"
 
-#: includes/settings/schema-strings.php:1005
+#: includes/settings/schema-strings.php:1006
 msgid "Don’t sell in the app"
 msgstr "Uygulamada satış yapma"
 
-#: includes/settings/schema-strings.php:1006
+#: includes/settings/schema-strings.php:1007
 msgid "Integrations"
 msgstr "Entegrasyonlar"
 
-#: includes/settings/schema-strings.php:1007
+#: includes/settings/schema-strings.php:1008
 msgid ""
 "Send students, enrolments, results and orders to other apps, and turn on "
 "compatibility with other WordPress plugins."
 msgstr ""
-"Öğrencileri, kayıtları, sonuçları ve siparişleri diğer uygulamalara gönderin"
-" ve diğer WordPress eklentileriyle uyumluluğu açın."
+"Öğrencileri, kayıtları, sonuçları ve siparişleri diğer uygulamalara gönderin "
+"ve diğer WordPress eklentileriyle uyumluluğu açın."
 
-#: includes/settings/schema-strings.php:1008
+#: includes/settings/schema-strings.php:1009
 msgid "Connected services"
 msgstr "Bağlı hizmetler"
 
-#: includes/settings/schema-strings.php:1009
+#: includes/settings/schema-strings.php:1010
 msgid "Mailchimp"
 msgstr "Mailchimp"
 
-#: includes/settings/schema-strings.php:1010
+#: includes/settings/schema-strings.php:1011
 msgid ""
 "Add students to an audience when they sign up or enrol, tagged with each "
 "course’s name. Students who said no to marketing emails are never added."
@@ -13312,31 +13282,31 @@ msgstr ""
 "etiketlenerek bir kitleye eklenir. Pazarlama e-postalarını reddeden "
 "öğrenciler asla eklenmez."
 
-#: includes/settings/schema-strings.php:1011
+#: includes/settings/schema-strings.php:1012
 msgid "API key"
 msgstr "API anahtarı"
 
-#: includes/settings/schema-strings.php:1012
+#: includes/settings/schema-strings.php:1013
 msgid "Audience"
 msgstr "Kitle"
 
-#: includes/settings/schema-strings.php:1013
+#: includes/settings/schema-strings.php:1014
 msgid "Add students when"
 msgstr "Öğrencileri şu durumda ekle"
 
-#: includes/settings/schema-strings.php:1014
+#: includes/settings/schema-strings.php:1015
 msgid "They sign up"
 msgstr "Kaydolduklarında"
 
-#: includes/settings/schema-strings.php:1015
+#: includes/settings/schema-strings.php:1016
 msgid "They enrol in a course"
 msgstr "Bir kursa kaydolduklarında"
 
-#: includes/settings/schema-strings.php:1016
+#: includes/settings/schema-strings.php:1017
 msgid "Zapier and Webhooks"
 msgstr "Zapier ve Webhook’lar"
 
-#: includes/settings/schema-strings.php:1017
+#: includes/settings/schema-strings.php:1018
 msgid ""
 "Send enrolments, exam results, assignment grades and orders as JSON to any "
 "URL, such as a Zapier or Make webhook."
@@ -13344,15 +13314,15 @@ msgstr ""
 "Kayıtları, sınav sonuçlarını, ödev notlarını ve siparişleri JSON olarak "
 "herhangi bir URL’ye gönder; örneğin bir Zapier veya Make webhook’una."
 
-#: includes/settings/schema-strings.php:1018
+#: includes/settings/schema-strings.php:1019
 msgid "Webhook URL"
 msgstr "Webhook URL’si"
 
-#: includes/settings/schema-strings.php:1019
+#: includes/settings/schema-strings.php:1020
 msgid "Google Sheets"
 msgstr "Google Sheets"
 
-#: includes/settings/schema-strings.php:1020
+#: includes/settings/schema-strings.php:1021
 msgid ""
 "Add a row to a spreadsheet for each chosen event (exam results by default). "
 "Share the spreadsheet with the service account’s email as an editor."
@@ -13361,140 +13331,140 @@ msgstr ""
 "sonuçları). E-tabloyu hizmet hesabının e-posta adresiyle düzenleyici olarak "
 "paylaşın."
 
-#: includes/settings/schema-strings.php:1021
+#: includes/settings/schema-strings.php:1022
 msgid "Service account key (JSON)"
 msgstr "Hizmet hesabı anahtarı (JSON)"
 
-#: includes/settings/schema-strings.php:1022
+#: includes/settings/schema-strings.php:1023
 msgid "Spreadsheet ID"
 msgstr "E-tablo ID"
 
-#: includes/settings/schema-strings.php:1023
+#: includes/settings/schema-strings.php:1024
 msgid "Sheet name"
 msgstr "Sayfa adı"
 
-#: includes/settings/schema-strings.php:1024
+#: includes/settings/schema-strings.php:1025
 msgid "Add a row for"
 msgstr "Şunlar için satır ekle"
 
-#: includes/settings/schema-strings.php:1026
+#: includes/settings/schema-strings.php:1027
 msgid "Course completions"
 msgstr "Kurs tamamlamaları"
 
-#: includes/settings/schema-strings.php:1027
+#: includes/settings/schema-strings.php:1028
 #: templates/admin/exam-results.php:210 templates/admin/reports.php:216
 msgid "Exam results"
 msgstr "Sınav sonuçları"
 
-#: includes/settings/schema-strings.php:1028
+#: includes/settings/schema-strings.php:1029
 msgid "Assignment grades"
 msgstr "Ödev notları"
 
-#: includes/settings/schema-strings.php:1030
+#: includes/settings/schema-strings.php:1031
 msgid "New questions"
 msgstr "Yeni sorular"
 
-#: includes/settings/schema-strings.php:1031
+#: includes/settings/schema-strings.php:1032
 msgid "Slack"
 msgstr "Slack"
 
-#: includes/settings/schema-strings.php:1032
+#: includes/settings/schema-strings.php:1033
 msgid "Post results and orders to a channel through a Slack incoming webhook."
 msgstr ""
 "Sonuçları ve siparişleri bir Slack gelen webhook’u üzerinden bir kanala "
 "gönderin."
 
-#: includes/settings/schema-strings.php:1033
+#: includes/settings/schema-strings.php:1034
 msgid "Incoming webhook URL"
 msgstr "Gelen webhook URL’si"
 
-#: includes/settings/schema-strings.php:1034
+#: includes/settings/schema-strings.php:1035
 msgid "Post about"
 msgstr "Gönderilecek konular"
 
-#: includes/settings/schema-strings.php:1035
+#: includes/settings/schema-strings.php:1036
 msgid "ActiveCampaign"
 msgstr "ActiveCampaign"
 
-#: includes/settings/schema-strings.php:1036
+#: includes/settings/schema-strings.php:1037
 msgid ""
 "Create or update contacts, add them to a list and tag them with each "
 "course’s name, so your automations can start. Students who said no to "
 "marketing emails are never added."
 msgstr ""
 "Otomasyonlarınızın başlayabilmesi için kişileri oluşturun veya güncelleyin, "
-"bir listeye ekleyin ve her kursun adıyla etiketleyin. Pazarlama "
-"e-postalarını reddeden öğrenciler asla eklenmez."
+"bir listeye ekleyin ve her kursun adıyla etiketleyin. Pazarlama e-"
+"postalarını reddeden öğrenciler asla eklenmez."
 
-#: includes/settings/schema-strings.php:1037
+#: includes/settings/schema-strings.php:1038
 msgid "API URL"
 msgstr "API URL’si"
 
-#: includes/settings/schema-strings.php:1039
+#: includes/settings/schema-strings.php:1040
 msgid "WordPress plugins"
 msgstr "WordPress eklentileri"
 
-#: includes/settings/schema-strings.php:1040
+#: includes/settings/schema-strings.php:1041
 msgid "Enable Compatibility"
 msgstr "Uyumluluğu Etkinleştir"
 
-#: includes/settings/schema-strings.php:1041
+#: includes/settings/schema-strings.php:1042
 msgid "Each switch only acts while that plugin is active on this site."
 msgstr "Her anahtar yalnızca ilgili eklenti bu sitede etkinken çalışır."
 
-#: includes/settings/schema-strings.php:1042
+#: includes/settings/schema-strings.php:1043
 msgid "BuddyPress groups"
 msgstr "BuddyPress grupları"
 
-#: includes/settings/schema-strings.php:1043
+#: includes/settings/schema-strings.php:1044
 msgid "H5P interactive content"
 msgstr "H5P etkileşimli içerik"
 
-#: includes/settings/schema-strings.php:1044
+#: includes/settings/schema-strings.php:1045
 msgid "Google Classroom import"
 msgstr "Google Classroom içe aktarma"
 
-#: includes/settings/schema-strings.php:1045
+#: includes/settings/schema-strings.php:1046
 msgid "GamiPress points"
 msgstr "GamiPress puanları"
 
-#: includes/settings/schema-strings.php:1046
+#: includes/settings/schema-strings.php:1047
 msgid "myCred points"
 msgstr "myCred puanları"
 
-#: includes/settings/schema-strings.php:1047
+#: includes/settings/schema-strings.php:1048
 msgid "Paid Memberships Pro"
 msgstr "Paid Memberships Pro"
 
-#: includes/settings/schema-strings.php:1048
+#: includes/settings/schema-strings.php:1049
 msgid "Restrict Content Pro"
 msgstr "Restrict Content Pro"
 
-#: includes/settings/schema-strings.php:1049
+#: includes/settings/schema-strings.php:1050
 msgid "WPML, Polylang and Weglot"
 msgstr "WPML, Polylang ve Weglot"
 
-#: includes/settings/schema-strings.php:1050
+#: includes/settings/schema-strings.php:1051
 msgid "SEO plugins (Yoast SEO, Rank Math)"
 msgstr "SEO eklentileri (Yoast SEO, Rank Math)"
 
-#: includes/settings/schema-strings.php:1051
+#: includes/settings/schema-strings.php:1052
 msgid "Cache plugins (LiteSpeed Cache, WP Rocket, W3 Total Cache)"
 msgstr "Önbellek eklentileri (LiteSpeed Cache, WP Rocket, W3 Total Cache)"
 
-#: includes/settings/schema-strings.php:1052
+#: includes/settings/schema-strings.php:1053
 msgid "Elementor widgets"
 msgstr "Elementor bileşenleri"
 
-#: includes/settings/schema-strings.php:1053
+#: includes/settings/schema-strings.php:1054
 msgid "Gutenberg blocks"
 msgstr "Gutenberg blokları"
 
-#: includes/settings/schema-strings.php:1054
+#: includes/settings/schema-strings.php:1055
 msgid "Google Classroom"
 msgstr "Google Classroom"
 
-#: includes/settings/schema-strings.php:1055
+#: includes/settings/schema-strings.php:1056
 msgid ""
 "Imports your Google Classroom classes as draft courses, with their topics. "
 "Uses the Google account connected in Zoom & Meet."
@@ -13502,33 +13472,33 @@ msgstr ""
 "Google Classroom sınıflarınızı, bölümleriyle birlikte taslak kurslar olarak "
 "içe aktarır. Zoom ve Meet bölümünde bağlanan Google hesabını kullanır."
 
-#: includes/settings/schema-strings.php:1056
+#: includes/settings/schema-strings.php:1057
 msgid "Legal Consents"
 msgstr "Yasal Onaylar"
 
-#: includes/settings/schema-strings.php:1057
+#: includes/settings/schema-strings.php:1058
 msgid "The agreement students accept when they create an account."
 msgstr "Öğrencilerin hesap oluştururken kabul ettiği sözleşme."
 
-#: includes/settings/schema-strings.php:1058
+#: includes/settings/schema-strings.php:1059
 msgid "Sign-up"
 msgstr "Kayıt"
 
-#: includes/settings/schema-strings.php:1059
+#: includes/settings/schema-strings.php:1060
 msgid "Agreement Checkbox on Sign-up"
 msgstr "Kayıtta Onay Kutusu"
 
-#: includes/settings/schema-strings.php:1060
+#: includes/settings/schema-strings.php:1061
 msgid ""
 "Students tick “I agree to the terms and privacy policy” before the account "
 "is created. The links come from Settings › General › Terms and Conditions "
 "Page and the WordPress privacy page."
 msgstr ""
 "Öğrenciler hesap oluşturulmadan önce “Koşulları ve gizlilik politikasını "
-"kabul ediyorum” kutusunu işaretler. Bağlantılar Ayarlar › Genel › Şartlar ve"
-" Koşullar Sayfası’ndan ve WordPress gizlilik sayfasından gelir."
+"kabul ediyorum” kutusunu işaretler. Bağlantılar Ayarlar › Genel › Şartlar ve "
+"Koşullar Sayfası’ndan ve WordPress gizlilik sayfasından gelir."
 
-#: includes/settings/schema-strings.php:1062
+#: includes/settings/schema-strings.php:1063
 msgid ""
 "More checkboxes or notices for sign-up and checkout. The agreement checkbox "
 "above is always the first consent. Changing a title, link or method makes a "
@@ -13538,11 +13508,11 @@ msgstr ""
 "kutusu her zaman ilk onaydır. Bir başlığı, bağlantıyı veya yöntemi "
 "değiştirmek yeni bir sürüm oluşturur ve öğrencilere yeniden sorulur."
 
-#: includes/settings/schema-strings.php:1063
+#: includes/settings/schema-strings.php:1064
 msgid "Consent List"
 msgstr "Onay Listesi"
 
-#: includes/settings/schema-strings.php:1064
+#: includes/settings/schema-strings.php:1065
 msgid ""
 "Link: optional address the title links to. Method: Mandatory checkbox must "
 "be ticked; Optional checkbox may be left; Display text only shows the line."
@@ -13552,44 +13522,44 @@ msgstr ""
 "bağlı onay kutusu) boş bırakılabilir; Display text only (yalnızca metin) "
 "yalnızca satırı gösterir."
 
-#: includes/settings/schema-strings.php:1066
+#: includes/settings/schema-strings.php:1067
 msgid "Shown on"
 msgstr "Gösterildiği yer"
 
-#: includes/settings/schema-strings.php:1067
+#: includes/settings/schema-strings.php:1068
 #: templates/dashboard/earnings.php:88 templates/dashboard/earnings.php:149
 msgid "Method"
 msgstr "Yöntem"
 
-#: includes/settings/schema-strings.php:1068
+#: includes/settings/schema-strings.php:1069
 msgid "Sign-up and checkout"
 msgstr "Kayıt ve ödeme"
 
-#: includes/settings/schema-strings.php:1069
+#: includes/settings/schema-strings.php:1070
 msgid "Mandatory checkbox"
 msgstr "Zorunlu onay kutusu"
 
-#: includes/settings/schema-strings.php:1070
+#: includes/settings/schema-strings.php:1071
 msgid "Optional checkbox"
 msgstr "İsteğe bağlı onay kutusu"
 
-#: includes/settings/schema-strings.php:1071
+#: includes/settings/schema-strings.php:1072
 msgid "Display text only"
 msgstr "Yalnızca metin göster"
 
-#: includes/settings/schema-strings.php:1072 templates/admin/seo.php:126
+#: includes/settings/schema-strings.php:1073 templates/admin/seo.php:126
 msgid "On"
 msgstr "Açık"
 
-#: includes/settings/schema-strings.php:1073 templates/admin/seo.php:117
+#: includes/settings/schema-strings.php:1074 templates/admin/seo.php:117
 msgid "Off"
 msgstr "Kapalı"
 
-#: includes/settings/schema-strings.php:1074
+#: includes/settings/schema-strings.php:1075
 msgid "Consent Log"
 msgstr "Onay Kaydı"
 
-#: includes/settings/schema-strings.php:1075
+#: includes/settings/schema-strings.php:1076
 msgid ""
 "Each acceptance is stored with its date, version and IP, and shown in Users "
 "› All Users (Consent column), in the student’s data download and in the "
@@ -13604,30 +13574,29 @@ msgstr ""
 #: templates/account/delete-public.php:40
 #, php-format
 msgid ""
-"Ask for your account to be deleted. We send a code to your phone or email to"
-" check it’s you. The account is deleted after %d day; sign in before then to"
-" cancel."
+"Ask for your account to be deleted. We send a code to your phone or email to "
+"check it’s you. The account is deleted after %d day; sign in before then to "
+"cancel."
 msgid_plural ""
-"Ask for your account to be deleted. We send a code to your phone or email to"
-" check it’s you. The account is deleted after %d days; sign in before then "
-"to cancel."
+"Ask for your account to be deleted. We send a code to your phone or email to "
+"check it’s you. The account is deleted after %d days; sign in before then to "
+"cancel."
 msgstr[0] ""
 "Hesabınızın silinmesini isteyin. Kimliğinizi doğrulamak için telefonunuza "
-"veya e-postanıza bir kod göndeririz. Hesap %d gün sonra silinir; iptal etmek"
-" için bu süre dolmadan giriş yapın."
+"veya e-postanıza bir kod göndeririz. Hesap %d gün sonra silinir; iptal etmek "
+"için bu süre dolmadan giriş yapın."
 msgstr[1] ""
 "Hesabınızın silinmesini isteyin. Kimliğinizi doğrulamak için telefonunuza "
-"veya e-postanıza bir kod göndeririz. Hesap %d gün sonra silinir; iptal etmek"
-" için bu süre dolmadan giriş yapın."
+"veya e-postanıza bir kod göndeririz. Hesap %d gün sonra silinir; iptal etmek "
+"için bu süre dolmadan giriş yapın."
 
 #: templates/account/delete-public.php:41
 msgid ""
-"Ask for your account to be deleted. We send a code to your phone or email to"
-" check it’s you, then delete the account and your data."
+"Ask for your account to be deleted. We send a code to your phone or email to "
+"check it’s you, then delete the account and your data."
 msgstr ""
 "Hesabınızın silinmesini isteyin. Kimliğinizi doğrulamak için telefonunuza "
-"veya e-postanıza bir kod göndeririz, ardından hesabı ve verilerinizi "
-"sileriz."
+"veya e-postanıza bir kod göndeririz, ardından hesabı ve verilerinizi sileriz."
 
 #: templates/account/delete-public.php:46
 msgid "You’re signed in: delete your account from your account settings."
@@ -13767,8 +13736,8 @@ msgstr "Kursun öğrencilerine e-postayla gönder"
 
 #: templates/admin/announcements.php:47
 msgid ""
-"Promotional (news or an offer): not sent to students who turned off news and"
-" offers"
+"Promotional (news or an offer): not sent to students who turned off news and "
+"offers"
 msgstr ""
 "Tanıtım (haber veya kampanya): haber ve kampanyaları kapatan öğrencilere "
 "gönderilmez"
@@ -13983,8 +13952,8 @@ msgid ""
 "Write news, offers and invitations to your students. Only people who agreed "
 "to receive them get them, and every email has an unsubscribe link."
 msgstr ""
-"Öğrencilerinize haberler, teklifler ve davetler yazın. Yalnızca almayı kabul"
-" edenlere gider ve her e-postada abonelikten çıkma bağlantısı vardır."
+"Öğrencilerinize haberler, teklifler ve davetler yazın. Yalnızca almayı kabul "
+"edenlere gider ve her e-postada abonelikten çıkma bağlantısı vardır."
 
 #. translators: %s: number
 #: templates/admin/campaigns.php:135 templates/admin/campaigns.php:250
@@ -14026,8 +13995,8 @@ msgstr "Gönderim hızı"
 
 #: templates/admin/campaigns.php:200
 msgid ""
-"Emails sent each minute. Lower it if your email provider limits how many you"
-" can send."
+"Emails sent each minute. Lower it if your email provider limits how many you "
+"can send."
 msgstr ""
 "Dakikada gönderilen e-posta sayısı. E-posta sağlayıcınız gönderim sayısını "
 "sınırlıyorsa düşürün."
@@ -14060,8 +14029,8 @@ msgid ""
 "%1$s of %2$s done. The rest go out at your sending speed, a batch every "
 "minute."
 msgstr ""
-"%2$s e-postadan %1$s tamamlandı. Kalanlar gönderim hızınızla, her dakika bir"
-" parti halinde gider."
+"%2$s e-postadan %1$s tamamlandı. Kalanlar gönderim hızınızla, her dakika bir "
+"parti halinde gider."
 
 #: templates/admin/campaigns.php:248
 msgid "Recipients"
@@ -14082,8 +14051,8 @@ msgid ""
 "Opens are counted when the email’s images load, so some email apps "
 "undercount them. Clicks are exact."
 msgstr ""
-"Açılmalar e-postanın resimleri yüklendiğinde sayılır, bu yüzden bazı e-posta"
-" uygulamaları eksik sayar. Tıklamalar kesindir."
+"Açılmalar e-postanın resimleri yüklendiğinde sayılır, bu yüzden bazı e-posta "
+"uygulamaları eksik sayar. Tıklamalar kesindir."
 
 #: templates/admin/campaigns.php:261
 msgid "Top links"
@@ -14214,8 +14183,8 @@ msgstr "Sağdan sola"
 
 #: templates/admin/campaigns.php:372
 msgid ""
-"Paste a full HTML email. Scripts and forms are removed. The unsubscribe link"
-" is added at the bottom unless you place {unsubscribe_url} yourself."
+"Paste a full HTML email. Scripts and forms are removed. The unsubscribe link "
+"is added at the bottom unless you place {unsubscribe_url} yourself."
 msgstr ""
 "Eksiksiz bir HTML e-posta yapıştırın. Betikler ve formlar kaldırılır. "
 "{unsubscribe_url} kodunu kendiniz yerleştirmezseniz abonelikten çıkma "
@@ -14437,8 +14406,8 @@ msgid ""
 "Courses use the default unless their course builder (Additional › "
 "Certificate) picks another template or “No certificate”."
 msgstr ""
-"Kurslar, kurs oluşturucuda (Ek › Sertifika) başka bir şablon veya “Sertifika"
-" yok” seçilmedikçe varsayılanı kullanır."
+"Kurslar, kurs oluşturucuda (Ek › Sertifika) başka bir şablon veya “Sertifika "
+"yok” seçilmedikçe varsayılanı kullanır."
 
 #: templates/admin/certificates.php:148
 msgid "Change default"
@@ -14455,8 +14424,8 @@ msgid ""
 "Every certificate has its own public page, %1$s, that confirms it. Put %2$s "
 "on any page for an ID check box."
 msgstr ""
-"Her sertifikanın onu doğrulayan kendine ait herkese açık bir sayfası vardır:"
-" %1$s. Numara ile doğrulama kutusu için herhangi bir sayfaya %2$s ekleyin."
+"Her sertifikanın onu doğrulayan kendine ait herkese açık bir sayfası vardır: "
+"%1$s. Numara ile doğrulama kutusu için herhangi bir sayfaya %2$s ekleyin."
 
 #. translators: %d: courses
 #: templates/admin/certificates.php:158
@@ -14475,8 +14444,7 @@ msgstr "Kurs oluşturucularında “Sertifika yok” olarak ayarlı."
 msgid "No certificates match"
 msgstr "Eşleşen sertifika yok"
 
-#: templates/admin/certificates.php:170
-#: templates/dashboard/certificates.php:18
+#: templates/admin/certificates.php:170 templates/dashboard/certificates.php:18
 msgid "No certificates yet"
 msgstr "Henüz sertifika yok"
 
@@ -14890,8 +14858,8 @@ msgstr ""
 
 #: templates/admin/demo.php:43
 msgid ""
-"Activate the Yalla theme first to also get its pages, menus and the learning"
-" path."
+"Activate the Yalla theme first to also get its pages, menus and the learning "
+"path."
 msgstr ""
 "Sayfalarını, menülerini ve öğrenme yolunu da almak için önce Yalla temasını "
 "etkinleştirin."
@@ -15071,8 +15039,7 @@ msgstr "Puan (0 ile %s arası)"
 
 #: templates/admin/exam-results-attempt.php:142
 msgid ""
-"When every answer has points, the result is final and the student is "
-"emailed."
+"When every answer has points, the result is final and the student is emailed."
 msgstr ""
 "Her cevaba puan verildiğinde sonuç kesinleşir ve öğrenciye e-posta "
 "gönderilir."
@@ -15499,8 +15466,7 @@ msgstr "Henüz kurs yok"
 msgid "Grades show here once a course has students."
 msgstr "Bir kursun öğrencileri olduğunda notlar burada görünür."
 
-#: templates/admin/gradebook.php:59
-#: templates/admin/translations-content.php:79
+#: templates/admin/gradebook.php:59 templates/admin/translations-content.php:79
 #: templates/admin/translations-content.php:84
 #: templates/admin/translations-texts.php:68
 msgid "Show"
@@ -15581,8 +15547,8 @@ msgid ""
 "Suspend this instructor? Their courses stay online but they can’t edit or "
 "teach."
 msgstr ""
-"Bu eğitmen askıya alınsın mı? Kursları yayında kalır ancak düzenleme yapamaz"
-" ve ders veremez."
+"Bu eğitmen askıya alınsın mı? Kursları yayında kalır ancak düzenleme yapamaz "
+"ve ders veremez."
 
 #: templates/admin/instructors.php:82
 msgid "Make instructor"
@@ -15861,8 +15827,8 @@ msgid ""
 "Students never see this link before the class: the Join button asks for it "
 "when it opens."
 msgstr ""
-"Öğrenciler bu bağlantıyı dersten önce asla görmez: Katıl düğmesi açıldığında"
-" bağlantıyı getirir."
+"Öğrenciler bu bağlantıyı dersten önce asla görmez: Katıl düğmesi açıldığında "
+"bağlantıyı getirir."
 
 #: templates/admin/live.php:200 assets/js/course-builder.js:698
 msgid "Recording link"
@@ -15915,8 +15881,8 @@ msgid ""
 "shortly before the start, and the recording replaces it afterwards. Joining "
 "or watching the recording marks the class complete."
 msgstr ""
-"Öğrenciler dersi kurs içeriğinden açar. Katıl düğmesi başlangıçtan kısa süre"
-" önce açılır, ders bitince yerini kayıt alır. Derse katılmak veya kaydı "
+"Öğrenciler dersi kurs içeriğinden açar. Katıl düğmesi başlangıçtan kısa süre "
+"önce açılır, ders bitince yerini kayıt alır. Derse katılmak veya kaydı "
 "izlemek dersi tamamlanmış sayar."
 
 #: templates/admin/live.php:230
@@ -16164,8 +16130,8 @@ msgstr "İndirimli fiyat"
 
 #: templates/admin/memberships.php:170
 msgid ""
-"The price is charged for each period. A plan without a price is not on sale."
-" Saving creates or updates its WooCommerce product."
+"The price is charged for each period. A plan without a price is not on sale. "
+"Saving creates or updates its WooCommerce product."
 msgstr ""
 "Fiyat her dönem için tahsil edilir. Fiyatı olmayan bir plan satışta "
 "değildir. Kaydetmek, planın WooCommerce ürününü oluşturur veya günceller."
@@ -16180,11 +16146,11 @@ msgstr "Henüz plan yok"
 
 #: templates/admin/memberships.php:178
 msgid ""
-"A plan gives access to all courses, some categories or chosen courses, for a"
-" period you set, at a price you set."
+"A plan gives access to all courses, some categories or chosen courses, for a "
+"period you set, at a price you set."
 msgstr ""
-"Bir plan, belirlediğiniz bir süre ve fiyatla tüm kurslara, bazı kategorilere"
-" veya seçilen kurslara erişim verir."
+"Bir plan, belirlediğiniz bir süre ve fiyatla tüm kurslara, bazı kategorilere "
+"veya seçilen kurslara erişim verir."
 
 #: templates/admin/memberships.php:181
 msgid "Active members"
@@ -16341,8 +16307,8 @@ msgid ""
 "Enrolled students comment under each lesson. Their comments wait here for "
 "your approval."
 msgstr ""
-"Kayıtlı öğrenciler her dersin altına yorum yazar. Yorumları burada onayınızı"
-" bekler."
+"Kayıtlı öğrenciler her dersin altına yorum yazar. Yorumları burada onayınızı "
+"bekler."
 
 #: templates/admin/qa.php:147
 msgid "Delete this comment?"
@@ -16548,8 +16514,8 @@ msgstr "%s etkin"
 
 #: templates/admin/seo.php:142
 msgid ""
-"Yalla SEO leaves the page titles and descriptions, structured data, sitemaps"
-" and robots.txt to it, so nothing is printed twice. Redirects, the 404 log, "
+"Yalla SEO leaves the page titles and descriptions, structured data, sitemaps "
+"and robots.txt to it, so nothing is printed twice. Redirects, the 404 log, "
 "instant indexing, analytics and Auto SEO keep working. Change this on the "
 "Settings tab."
 msgstr ""
@@ -16742,21 +16708,20 @@ msgstr "Alanlar"
 
 #: templates/admin/seo.php:322
 msgid ""
-"The phrases your students type into search engines, one per line, grouped by"
-" what they want. Auto SEO gives each page the phrases it matches, one focus "
+"The phrases your students type into search engines, one per line, grouped by "
+"what they want. Auto SEO gives each page the phrases it matches, one focus "
 "keyword per page."
 msgstr ""
-"Öğrencilerinizin arama motorlarına yazdığı ifadeler; her satıra bir tane, ne"
-" istediklerine göre gruplanmış. Otomatik SEO her sayfaya eşleştiği ifadeleri"
-" verir; her sayfa için bir odak anahtar kelime."
+"Öğrencilerinizin arama motorlarına yazdığı ifadeler; her satıra bir tane, ne "
+"istediklerine göre gruplanmış. Otomatik SEO her sayfaya eşleştiği ifadeleri "
+"verir; her sayfa için bir odak anahtar kelime."
 
 #: templates/admin/seo.php:331
 msgid "From your courses"
 msgstr "Kurslarınızdan"
 
 #: templates/admin/seo.php:333
-msgid ""
-"Course, learning path and category names the library does not hold yet."
+msgid "Course, learning path and category names the library does not hold yet."
 msgstr "Kütüphanede henüz bulunmayan kurs, öğrenme yolu ve kategori adları."
 
 #: templates/admin/seo.php:339
@@ -16834,8 +16799,8 @@ msgstr ""
 #: templates/admin/seo.php:396
 msgid ""
 "Prove to each search engine that the site is yours, so you can see your "
-"pages, searches and problems in its tools. Paste the code, or the whole meta"
-" tag."
+"pages, searches and problems in its tools. Paste the code, or the whole meta "
+"tag."
 msgstr ""
 "Sayfalarınızı, aramaları ve sorunları her arama motorunun araçlarında "
 "görebilmek için sitenin size ait olduğunu kanıtlayın. Kodu veya meta "
@@ -16856,19 +16821,17 @@ msgid ""
 "bing.com/webmasters › Add a site › HTML Meta Tag. Bing's index also serves "
 "Yahoo and DuckDuckGo."
 msgstr ""
-"bing.com/webmasters › Site ekle › HTML Meta Etiketi. Bing’in dizini Yahoo ve"
-" DuckDuckGo’ya da hizmet verir."
+"bing.com/webmasters › Site ekle › HTML Meta Etiketi. Bing’in dizini Yahoo ve "
+"DuckDuckGo’ya da hizmet verir."
 
 #: templates/admin/seo.php:400
 msgid "webmaster.yandex.com › Add site › Meta tag."
 msgstr "webmaster.yandex.com › Site ekle › Meta etiketi."
 
 #: templates/admin/seo.php:401
-msgid ""
-"ziyuan.baidu.com › Site verification › HTML tag. For visitors in China."
+msgid "ziyuan.baidu.com › Site verification › HTML tag. For visitors in China."
 msgstr ""
-"ziyuan.baidu.com › Site doğrulama › HTML etiketi. Çin’deki ziyaretçiler "
-"için."
+"ziyuan.baidu.com › Site doğrulama › HTML etiketi. Çin’deki ziyaretçiler için."
 
 #: templates/admin/seo.php:402
 msgid ""
@@ -16908,8 +16871,8 @@ msgstr ""
 #: templates/admin/seo.php:409
 msgid ""
 "IndexNow tells Bing, Yandex, Seznam, Naver and Yep about a page the moment "
-"it is published, changed or removed; Yahoo and DuckDuckGo read Bing's index."
-" Google reads the sitemap instead."
+"it is published, changed or removed; Yahoo and DuckDuckGo read Bing's index. "
+"Google reads the sitemap instead."
 msgstr ""
 "IndexNow; Bing, Yandex, Seznam, Naver ve Yep’e bir sayfayı yayımlandığı, "
 "değiştiği veya kaldırıldığı anda bildirir; Yahoo ve DuckDuckGo, Bing’in "
@@ -16960,8 +16923,8 @@ msgstr "Yeni anahtar"
 
 #: templates/admin/seo.php:420
 msgid ""
-"Make a new key? Search engines check the new one the next time an address is"
-" sent."
+"Make a new key? Search engines check the new one the next time an address is "
+"sent."
 msgstr ""
 "Yeni bir anahtar oluşturulsun mu? Arama motorları yeni anahtarı bir sonraki "
 "adres gönderiminde kontrol eder."
@@ -16973,8 +16936,8 @@ msgstr "Site haritasındaki tüm sayfaları gönder"
 #: templates/admin/seo.php:423
 msgid "Useful after a launch or a big change. Up to 10,000 addresses."
 msgstr ""
-"Bir lansmandan veya büyük bir değişiklikten sonra işe yarar. En fazla 10.000"
-" adres."
+"Bir lansmandan veya büyük bir değişiklikten sonra işe yarar. En fazla 10.000 "
+"adres."
 
 #: templates/admin/seo.php:427
 msgid "Send some addresses"
@@ -16994,8 +16957,8 @@ msgstr "Etkinlik"
 
 #: templates/admin/seo.php:457
 msgid ""
-"How pages are named in search results and browser tabs, and which pages stay"
-" out of search."
+"How pages are named in search results and browser tabs, and which pages stay "
+"out of search."
 msgstr ""
 "Sayfaların arama sonuçlarında ve tarayıcı sekmelerinde nasıl adlandırıldığı "
 "ve hangi sayfaların aramaların dışında kaldığı."
@@ -17340,8 +17303,8 @@ msgstr ""
 
 #: templates/admin/seo.php:559
 msgid ""
-"One per line: Name | Street | City | Region | Postcode | Country code. Leave"
-" empty for an online-only academy."
+"One per line: Name | Street | City | Region | Postcode | Country code. Leave "
+"empty for an online-only academy."
 msgstr ""
 "Her satıra bir tane: Ad | Sokak | Şehir | Bölge | Posta kodu | Ülke kodu. "
 "Yalnızca online bir akademi için boş bırakın."
@@ -17422,9 +17385,9 @@ msgstr "Zincirleri düzleştir"
 
 #: templates/admin/seo.php:609
 msgid ""
-"When a published page's address changes, a 301 from the old address is added"
-" here by itself (marked \"auto\"); it only works while nothing else lives at"
-" the old address."
+"When a published page's address changes, a 301 from the old address is added "
+"here by itself (marked \"auto\"); it only works while nothing else lives at "
+"the old address."
 msgstr ""
 "Yayımlanmış bir sayfanın adresi değiştiğinde, eski adresten bir 301 "
 "yönlendirmesi buraya kendiliğinden eklenir (“otomatik” olarak işaretlenir); "
@@ -17509,13 +17472,12 @@ msgstr "404 izleyici"
 #: templates/admin/seo.php:658
 msgid "Lists the missing addresses visitors and crawlers ask for."
 msgstr ""
-"Ziyaretçilerin ve tarayıcıların (botların) istediği eksik adresleri "
-"listeler."
+"Ziyaretçilerin ve tarayıcıların (botların) istediği eksik adresleri listeler."
 
 #: templates/admin/seo.php:664
 msgid ""
-"Measure visits with the tools you use. Each ID is checked before anything is"
-" added to the pages."
+"Measure visits with the tools you use. Each ID is checked before anything is "
+"added to the pages."
 msgstr ""
 "Ziyaretleri kullandığınız araçlarla ölçün. Sayfalara herhangi bir şey "
 "eklenmeden önce her ID kontrol edilir."
@@ -17529,8 +17491,8 @@ msgid ""
 "Container ID, like GTM-XXXXXXX. Use it instead of the GA4 ID if Tag Manager "
 "loads Analytics."
 msgstr ""
-"Kapsayıcı ID’si, örneğin GTM-XXXXXXX. Analytics’i Tag Manager yüklüyorsa GA4"
-" ID’si yerine bunu kullanın."
+"Kapsayıcı ID’si, örneğin GTM-XXXXXXX. Analytics’i Tag Manager yüklüyorsa GA4 "
+"ID’si yerine bunu kullanın."
 
 #: templates/admin/seo.php:668
 msgid "Counter number."
@@ -17586,8 +17548,8 @@ msgstr ""
 #: templates/admin/seo.php:681
 msgid ""
 "No other SEO plugin is active now. With this on, Yalla SEO makes room for "
-"Yoast SEO, Rank Math, All in One SEO, SEOPress and others when one is turned"
-" on."
+"Yoast SEO, Rank Math, All in One SEO, SEOPress and others when one is turned "
+"on."
 msgstr ""
 "Şu anda başka bir SEO eklentisi etkin değil. Bu açıkken Yoast SEO, Rank "
 "Math, All in One SEO, SEOPress veya başka bir eklenti açıldığında Yalla SEO "
@@ -17718,8 +17680,8 @@ msgstr ""
 #, php-format
 msgid ""
 "The Yalla theme is not active (the site uses %s), so the options below do "
-"nothing for now. They stay saved and apply as soon as you activate the Yalla"
-" theme. Yalla LMS works with any theme; course pages then use that theme’s "
+"nothing for now. They stay saved and apply as soon as you activate the Yalla "
+"theme. Yalla LMS works with any theme; course pages then use that theme’s "
 "header and footer."
 msgstr ""
 "Yalla teması etkin değil (site %s kullanıyor), bu yüzden aşağıdaki "
@@ -17737,8 +17699,8 @@ msgstr ""
 
 #: templates/admin/settings.php:132
 msgid ""
-"No offers yet. Add one on a product: Products › Edit › Product data › Better"
-" together. A course’s offer goes on the product that sells it."
+"No offers yet. Add one on a product: Products › Edit › Product data › Better "
+"together. A course’s offer goes on the product that sells it."
 msgstr ""
 "Henüz teklif yok. Bir ürüne ekleyin: Ürünler › Düzenle › Ürün verileri › "
 "Birlikte al. Bir kursun teklifi, o kursu satan ürüne eklenir."
@@ -17750,8 +17712,8 @@ msgid ""
 "%1$d product has an offer: %2$s. Change offers on each product: Products › "
 "Edit › Product data › Better together."
 msgid_plural ""
-"%1$d products have an offer: %2$s. Change offers on each product: Products ›"
-" Edit › Product data › Better together."
+"%1$d products have an offer: %2$s. Change offers on each product: Products › "
+"Edit › Product data › Better together."
 msgstr[0] ""
 "%1$d üründe teklif var: %2$s. Teklifleri her üründe değiştirin: Ürünler › "
 "Düzenle › Ürün verileri › Birlikte al."
@@ -17830,8 +17792,8 @@ msgstr "İçe aktar veya incele"
 
 #: templates/admin/settings.php:225
 msgid ""
-"Needs the Yallapp app update that receives these. Until then nothing is sent"
-" to phones."
+"Needs the Yallapp app update that receives these. Until then nothing is sent "
+"to phones."
 msgstr ""
 "Bunları alan Yallapp uygulama güncellemesini gerektirir. O zamana kadar "
 "telefonlara hiçbir şey gönderilmez."
@@ -17966,8 +17928,8 @@ msgstr ""
 
 #: templates/admin/shell.php:57
 msgid ""
-"Yalla LMS can’t reach Yallapp to confirm your plan. Everything keeps working"
-" for 72 hours while it retries."
+"Yalla LMS can’t reach Yallapp to confirm your plan. Everything keeps working "
+"for 72 hours while it retries."
 msgstr ""
 "Yalla LMS planınızı doğrulamak için Yallapp’e ulaşamıyor. Yeniden denerken "
 "her şey 72 saat boyunca çalışmaya devam eder."
@@ -18263,9 +18225,9 @@ msgid ""
 "stay with administrators."
 msgstr ""
 "Kişilere yalnızca işlerinin gerektirdiğini verin. Bir rol tek bir şeyi "
-"(örneğin e-posta göndermeyi) ya da birçok şeyi kapsayabilir; birden çok rolü"
-" olan biri bu rollerin izin verdiği her şeyi yapabilir. Ayarlar, lisans, "
-"para çekme talepleri ve bu ekran yöneticilerde kalır."
+"(örneğin e-posta göndermeyi) ya da birçok şeyi kapsayabilir; birden çok rolü "
+"olan biri bu rollerin izin verdiği her şeyi yapabilir. Ayarlar, lisans, para "
+"çekme talepleri ve bu ekran yöneticilerde kalır."
 
 #: templates/admin/team.php:100 templates/admin/team.php:204
 msgid "Team"
@@ -18352,8 +18314,8 @@ msgstr "Henüz rol yok"
 
 #: templates/admin/team.php:213
 msgid ""
-"Make a role for each kind of work: managing courses, sending emails, editing"
-" the theme. Start from a ready-made one and change it."
+"Make a role for each kind of work: managing courses, sending emails, editing "
+"the theme. Start from a ready-made one and change it."
 msgstr ""
 "Her iş türü için bir rol oluşturun: kurs yönetimi, e-posta gönderme, tema "
 "düzenleme. Hazır bir rolle başlayıp değiştirin."
@@ -18408,8 +18370,8 @@ msgid ""
 "Choose the languages your site is read in, then translate pages, courses, "
 "products and menus here. Nothing else to install."
 msgstr ""
-"Sitenizin okunacağı dilleri seçin, ardından sayfaları, kursları, ürünleri ve"
-" menüleri burada çevirin. Kurulacak başka bir şey yok."
+"Sitenizin okunacağı dilleri seçin, ardından sayfaları, kursları, ürünleri ve "
+"menüleri burada çevirin. Kurulacak başka bir şey yok."
 
 #: templates/admin/translations-content.php:24
 msgid "Choose languages"
@@ -18540,8 +18502,8 @@ msgid ""
 "Keep the lines that start with <!-- wp: as they are; translate the words "
 "between them."
 msgstr ""
-"<!-- wp: ile başlayan satırları olduğu gibi bırakın; aralarındaki kelimeleri"
-" çevirin."
+"<!-- wp: ile başlayan satırları olduğu gibi bırakın; aralarındaki kelimeleri "
+"çevirin."
 
 #: templates/admin/translations-edit.php:192
 msgid "Section"
@@ -18597,8 +18559,8 @@ msgstr "Ana dil: %s"
 
 #: templates/admin/translations-languages.php:38
 msgid ""
-"The language you write the site in (Settings › General › Site Language). Its"
-" addresses have no language code."
+"The language you write the site in (Settings › General › Site Language). Its "
+"addresses have no language code."
 msgstr ""
 "Siteyi yazdığınız dil (Ayarlar › Genel › Site Dili). Adreslerinde dil kodu "
 "yoktur."
@@ -18622,16 +18584,16 @@ msgstr "Dil kodu"
 
 #: templates/admin/translations-languages.php:59
 msgid ""
-"Write its code (for example de_DE or es_ES) and save; it is added and turned"
-" on."
+"Write its code (for example de_DE or es_ES) and save; it is added and turned "
+"on."
 msgstr ""
 "Kodunu yazın (örneğin de_DE veya es_ES) ve kaydedin; eklenir ve açılır."
 
 #: templates/admin/translations-languages.php:62
 msgid ""
-"When you save, WordPress’s own texts for a new language are downloaded where"
-" the server allows it. Yalla LMS and the Yalla theme come in Arabic, English"
-" and Turkish; other languages start from English and you translate them in "
+"When you save, WordPress’s own texts for a new language are downloaded where "
+"the server allows it. Yalla LMS and the Yalla theme come in Arabic, English "
+"and Turkish; other languages start from English and you translate them in "
 "Interface texts."
 msgstr ""
 "Kaydettiğinizde, sunucu izin veriyorsa yeni dil için WordPress'in kendi "
@@ -18656,13 +18618,13 @@ msgstr "İçe aktar"
 #: templates/admin/translations-texts.php:49
 msgid ""
 "Change any text of Yalla LMS and the Yalla theme: buttons, menus, emails, "
-"messages. Your wording replaces the original at once, in this language only,"
-" and stays through updates. Clear a field to go back to the original."
+"messages. Your wording replaces the original at once, in this language only, "
+"and stays through updates. Clear a field to go back to the original."
 msgstr ""
 "Yalla LMS ve Yalla temasındaki herhangi bir metni değiştirin: düğmeler, "
 "menüler, e-postalar, mesajlar. İfadeniz orijinalin yerini hemen alır, "
-"yalnızca bu dilde, ve güncellemelerden sonra da kalır. Orijinale dönmek için"
-" alanı temizleyin."
+"yalnızca bu dilde, ve güncellemelerden sonra da kalır. Orijinale dönmek için "
+"alanı temizleyin."
 
 #: templates/admin/translations-texts.php:57
 msgid "Add a language"
@@ -18885,8 +18847,7 @@ msgstr "Kimliğinizi doğrulayın"
 
 #: templates/auth/card.php:192
 msgid "For your security, we’ll send a code on WhatsApp to"
-msgstr ""
-"Güvenliğiniz için WhatsApp üzerinden şu numaraya bir kod göndereceğiz:"
+msgstr "Güvenliğiniz için WhatsApp üzerinden şu numaraya bir kod göndereceğiz:"
 
 #: templates/auth/card.php:192
 msgid "For your security, we’ll email a code to"
@@ -18905,10 +18866,8 @@ msgstr "Kaydet ve giriş yap"
 #, php-format
 msgid "Codes are single-use and expire after %d minute."
 msgid_plural "Codes are single-use and expire after %d minutes."
-msgstr[0] ""
-"Kodlar tek kullanımlıktır ve %d dakika sonra geçerliliğini yitirir."
-msgstr[1] ""
-"Kodlar tek kullanımlıktır ve %d dakika sonra geçerliliğini yitirir."
+msgstr[0] "Kodlar tek kullanımlıktır ve %d dakika sonra geçerliliğini yitirir."
+msgstr[1] "Kodlar tek kullanımlıktır ve %d dakika sonra geçerliliğini yitirir."
 
 #: templates/auth/page.php:65
 msgid "Pick up exactly where you stopped."
@@ -18973,8 +18932,8 @@ msgstr "Doğrulanmış sertifika"
 #, php-format
 msgid "Issued by %1$s to %2$s on %3$s. Checked against our records just now."
 msgstr ""
-"%1$s tarafından %3$s tarihinde %2$s adına düzenlendi. Kayıtlarımızla az önce"
-" karşılaştırıldı."
+"%1$s tarafından %3$s tarihinde %2$s adına düzenlendi. Kayıtlarımızla az önce "
+"karşılaştırıldı."
 
 #. translators: 1: site 2: name 3: date
 #: templates/certificate/page.php:95
@@ -19308,8 +19267,8 @@ msgid ""
 "Complete a course, or pass an exam that gives one, to earn a certificate. "
 "Each one has a link anyone can verify."
 msgstr ""
-"Sertifika kazanmak için bir kursu tamamlayın veya sertifika veren bir sınavı"
-" geçin. Her sertifikanın, herkesin doğrulayabileceği bir bağlantısı vardır."
+"Sertifika kazanmak için bir kursu tamamlayın veya sertifika veren bir sınavı "
+"geçin. Her sertifikanın, herkesin doğrulayabileceği bir bağlantısı vardır."
 
 #. translators: %s: student or certificate code
 #: templates/dashboard/certificates.php:26 templates/exam/page.php:329
@@ -19401,8 +19360,8 @@ msgstr ""
 
 #: templates/dashboard/earnings.php:59
 msgid ""
-"No commission rate is set for you yet, so sales don’t earn anything for now."
-" The site administrator sets it."
+"No commission rate is set for you yet, so sales don’t earn anything for now. "
+"The site administrator sets it."
 msgstr ""
 "Sizin için henüz bir komisyon oranı belirlenmedi; bu yüzden satışlar "
 "şimdilik kazanç getirmiyor. Oranı site yöneticisi belirler."
@@ -19456,8 +19415,8 @@ msgid ""
 "For your security we send you a code on WhatsApp (or by email) before the "
 "request goes out."
 msgstr ""
-"Güvenliğiniz için talep gönderilmeden önce size WhatsApp’tan (veya "
-"e-postayla) bir kod gönderiyoruz."
+"Güvenliğiniz için talep gönderilmeden önce size WhatsApp’tan (veya e-"
+"postayla) bir kod gönderiyoruz."
 
 #: templates/dashboard/earnings.php:142
 msgid "Request withdrawal"
@@ -19540,8 +19499,7 @@ msgstr "Yeni bir şey seçin veya tamamladığınız bir kursa yeniden göz atı
 #: templates/dashboard/home.php:53
 msgid "Courses you enrol in show up here, with your progress and what’s next."
 msgstr ""
-"Kaydolduğunuz kurslar ilerlemeniz ve sıradaki adımla birlikte burada "
-"görünür."
+"Kaydolduğunuz kurslar ilerlemeniz ve sıradaki adımla birlikte burada görünür."
 
 #: templates/dashboard/home.php:61
 msgid "Active courses"
@@ -19663,8 +19621,8 @@ msgid ""
 "Your browser asks for permission once; you can turn them off here at any "
 "time."
 msgstr ""
-"Bu site kapalıyken bile bu bildirimleri tarayıcınızdan alın. Tarayıcınız bir"
-" kez izin ister; bildirimleri istediğiniz zaman buradan kapatabilirsiniz."
+"Bu site kapalıyken bile bu bildirimleri tarayıcınızdan alın. Tarayıcınız bir "
+"kez izin ister; bildirimleri istediğiniz zaman buradan kapatabilirsiniz."
 
 #: templates/dashboard/orders.php:20 templates/dashboard/page.php:40
 msgid "Order history"
@@ -19706,8 +19664,7 @@ msgstr "Henüz bir şey sormadınız"
 
 #: templates/dashboard/qa.php:17
 msgid ""
-"Ask from the Q&A tab under any lesson. Answers show here and arrive by "
-"email."
+"Ask from the Q&A tab under any lesson. Answers show here and arrive by email."
 msgstr ""
 "Herhangi bir dersin altındaki Soru-Cevap sekmesinden sorun. Yanıtlar burada "
 "görünür ve e-postayla gelir."
@@ -19727,8 +19684,7 @@ msgstr "Kodu şuraya gönderdik:"
 #: templates/dashboard/settings.php:46
 msgid "Delete your account? This can’t be undone after the waiting period."
 msgstr ""
-"Hesabınız silinsin mi? Bekleme süresi dolduktan sonra bu işlem geri "
-"alınamaz."
+"Hesabınız silinsin mi? Bekleme süresi dolduktan sonra bu işlem geri alınamaz."
 
 #: templates/dashboard/settings.php:48
 msgid "Enter the code from the message."
@@ -19940,8 +19896,8 @@ msgid ""
 "Download a file with your profile, courses, progress, results, certificates "
 "and orders."
 msgstr ""
-"Profilinizi, kurslarınızı, ilerlemenizi, sonuçlarınızı, sertifikalarınızı ve"
-" siparişlerinizi içeren bir dosya indirin."
+"Profilinizi, kurslarınızı, ilerlemenizi, sonuçlarınızı, sertifikalarınızı ve "
+"siparişlerinizi içeren bir dosya indirin."
 
 #: templates/dashboard/settings.php:258
 msgid "Download my data"
@@ -19955,11 +19911,11 @@ msgstr "Verilerinizin bir kopyasını almak için akademiyle iletişime geçin."
 #: templates/dashboard/settings.php:280
 #, php-format
 msgid ""
-"Your courses, progress, results and certificates are removed. The account is"
-" deleted %d day after you confirm; until then you can sign in and keep it."
+"Your courses, progress, results and certificates are removed. The account is "
+"deleted %d day after you confirm; until then you can sign in and keep it."
 msgid_plural ""
-"Your courses, progress, results and certificates are removed. The account is"
-" deleted %d days after you confirm; until then you can sign in and keep it."
+"Your courses, progress, results and certificates are removed. The account is "
+"deleted %d days after you confirm; until then you can sign in and keep it."
 msgstr[0] ""
 "Kurslarınız, ilerlemeniz, sonuçlarınız ve sertifikalarınız kaldırılır. "
 "Hesap, onayınızdan %d gün sonra silinir; o zamana kadar giriş yapıp "
@@ -19974,8 +19930,8 @@ msgid ""
 "Your courses, progress, results and certificates are removed at once. This "
 "can’t be undone."
 msgstr ""
-"Kurslarınız, ilerlemeniz, sonuçlarınız ve sertifikalarınız hemen kaldırılır."
-" Bu işlem geri alınamaz."
+"Kurslarınız, ilerlemeniz, sonuçlarınız ve sertifikalarınız hemen kaldırılır. "
+"Bu işlem geri alınamaz."
 
 #: templates/dashboard/settings.php:287
 msgid "Confirm with"
@@ -20072,8 +20028,7 @@ msgstr "Yanlış cevap cezası"
 
 #: templates/exam/page.php:133
 msgid "Finish the exam now? You can’t change your answers afterwards."
-msgstr ""
-"Sınav şimdi bitirilsin mi? Sonrasında cevaplarınızı değiştiremezsiniz."
+msgstr "Sınav şimdi bitirilsin mi? Sonrasında cevaplarınızı değiştiremezsiniz."
 
 #. translators: %d: number of questions
 #: templates/exam/page.php:135
@@ -20608,8 +20563,7 @@ msgid ""
 "I have read the rules and I’ll take this exam on my own, without notes or "
 "help."
 msgstr ""
-"Kuralları okudum ve bu sınava not veya yardım almadan kendi başıma "
-"gireceğim."
+"Kuralları okudum ve bu sınava not veya yardım almadan kendi başıma gireceğim."
 
 #. translators: %s: time left, like 12:30
 #: templates/exam/page.php:747
@@ -20665,8 +20619,7 @@ msgstr "Kaydı izle"
 
 #: templates/learn/live-item.php:66
 msgid ""
-"This class has ended. The recording appears here when the instructor adds "
-"it."
+"This class has ended. The recording appears here when the instructor adds it."
 msgstr "Bu ders sona erdi. Eğitmen eklediğinde kayıt burada görünür."
 
 #: templates/learn/page.php:77
@@ -20691,8 +20644,8 @@ msgid ""
 "You’re watching a free preview. Enrol to open every lesson and track your "
 "progress."
 msgstr ""
-"Ücretsiz bir önizleme izliyorsunuz. Tüm dersleri açmak ve ilerlemenizi takip"
-" etmek için kaydolun."
+"Ücretsiz bir önizleme izliyorsunuz. Tüm dersleri açmak ve ilerlemenizi takip "
+"etmek için kaydolun."
 
 #: templates/learn/page.php:115
 msgid "You finished every item in this course."
@@ -21058,8 +21011,8 @@ msgid ""
 "Drag a corner to resize. Arrow keys nudge it."
 msgstr ""
 "Değiştirmek için sertifikadaki bir öğeye tıklayın veya taşımak için "
-"sürükleyin. Boyutlandırmak için bir köşeyi sürükleyin. Ok tuşları öğeyi azar"
-" azar kaydırır."
+"sürükleyin. Boyutlandırmak için bir köşeyi sürükleyin. Ok tuşları öğeyi azar "
+"azar kaydırır."
 
 #: assets/js/cert-builder.js:262
 msgid ""
@@ -21572,8 +21525,8 @@ msgstr "Sertifika yok"
 #: assets/js/course-builder.js:400
 msgid "Shown on the course page to help students decide. One item per line."
 msgstr ""
-"Öğrencilerin karar vermesine yardımcı olmak için kurs sayfasında gösterilir."
-" Her satıra bir öğe."
+"Öğrencilerin karar vermesine yardımcı olmak için kurs sayfasında gösterilir. "
+"Her satıra bir öğe."
 
 #: assets/js/course-builder.js:401
 msgid "What will students learn?"
@@ -21850,8 +21803,8 @@ msgstr "Zoom toplantısını benim için oluştur"
 
 #: assets/js/course-builder.js:692
 msgid ""
-"Uses Settings › Zoom & Meet › Meeting defaults. Changes to the title or time"
-" update it in Zoom."
+"Uses Settings › Zoom & Meet › Meeting defaults. Changes to the title or time "
+"update it in Zoom."
 msgstr ""
 "Ayarlar › Zoom ve Meet › Toplantı varsayılanlarını kullanır. Başlık veya "
 "saatteki değişiklikler Zoom’da da güncellenir."
@@ -21882,8 +21835,7 @@ msgid ""
 "Meet to create Meet links automatically."
 msgstr ""
 "Meet bağlantısını aşağıya yapıştırın veya Meet bağlantılarını otomatik "
-"oluşturmak için Ayarlar › Zoom ve Meet bölümünden bir Google hesabı "
-"bağlayın."
+"oluşturmak için Ayarlar › Zoom ve Meet bölümünden bir Google hesabı bağlayın."
 
 #: assets/js/course-builder.js:697
 msgid "Students only get the link when Join opens."
@@ -22118,8 +22070,8 @@ msgstr "Çoğaltıldı"
 
 #: assets/js/course-builder.js:1047
 msgid ""
-"Remove “%s” from this course? The exam and its results are kept; you’ll find"
-" it under Exams."
+"Remove “%s” from this course? The exam and its results are kept; you’ll find "
+"it under Exams."
 msgstr ""
 "“%s” bu kurstan kaldırılsın mı? Sınav ve sonuçları korunur; Sınavlar "
 "bölümünde bulabilirsiniz."
@@ -22458,8 +22410,8 @@ msgstr "En fazla kelime"
 msgid ""
 "Essays wait for you to grade them. The student is emailed when you finish."
 msgstr ""
-"Kompozisyonlar sizin notlandırmanızı bekler. Bitirdiğinizde öğrenciye "
-"e-posta gönderilir."
+"Kompozisyonlar sizin notlandırmanızı bekler. Bitirdiğinizde öğrenciye e-"
+"posta gönderilir."
 
 #: assets/js/exam-builder.js:339
 msgid "Scale"
@@ -22711,8 +22663,8 @@ msgstr "1 puan"
 
 #: assets/js/exam-builder.js:738
 msgid ""
-"Each time a student starts, this many questions are drawn at random from the"
-" category."
+"Each time a student starts, this many questions are drawn at random from the "
+"category."
 msgstr "Her öğrenci başladığında kategoriden bu kadar soru rastgele çekilir."
 
 #: assets/js/exam-builder.js:739
@@ -22794,8 +22746,7 @@ msgstr "Başlangıç sayfası"
 msgid ""
 "Show the rules, the time and the attempts left before the student starts."
 msgstr ""
-"Öğrenci başlamadan önce kuralları, süreyi ve kalan deneme haklarını "
-"gösterin."
+"Öğrenci başlamadan önce kuralları, süreyi ve kalan deneme haklarını gösterin."
 
 #: assets/js/exam-builder.js:831 assets/js/exam-builder.js:1135
 msgid "Cover image"
@@ -22988,8 +22939,7 @@ msgstr "Soru haritası"
 
 #: assets/js/exam-builder.js:861
 msgid "A grid of question numbers showing answered and marked ones."
-msgstr ""
-"Cevaplanan ve işaretlenen soruları gösteren bir soru numarası tablosu."
+msgstr "Cevaplanan ve işaretlenen soruları gösteren bir soru numarası tablosu."
 
 #: assets/js/exam-builder.js:862
 msgid "Students can flag questions to come back to."
@@ -23053,11 +23003,11 @@ msgstr "Doğru cevap gösterim süresi"
 
 #: assets/js/exam-builder.js:871
 msgid ""
-"Seconds the result stays before the next question opens, when questions show"
-" one at a time. 0 waits for the student."
+"Seconds the result stays before the next question opens, when questions show "
+"one at a time. 0 waits for the student."
 msgstr ""
-"Sorular tek tek gösterildiğinde, sonraki soru açılmadan önce sonucun ekranda"
-" kaldığı saniye. 0, öğrenciyi bekler."
+"Sorular tek tek gösterildiğinde, sonraki soru açılmadan önce sonucun ekranda "
+"kaldığı saniye. 0, öğrenciyi bekler."
 
 #: assets/js/exam-builder.js:872
 msgid "Integrity"
@@ -23113,8 +23063,8 @@ msgid ""
 "Students rate the exam from 1 to 5 stars, with an optional comment, on the "
 "result page. The average shows in Exam Results."
 msgstr ""
-"Öğrenciler sonuç sayfasında sınava isteğe bağlı bir yorumla 1 ile 5 arasında"
-" yıldız verir. Ortalama, Sınav Sonuçları bölümünde gösterilir."
+"Öğrenciler sonuç sayfasında sınava isteğe bağlı bir yorumla 1 ile 5 arasında "
+"yıldız verir. Ortalama, Sınav Sonuçları bölümünde gösterilir."
 
 #: assets/js/exam-builder.js:884
 msgid "Students can review their answers"
@@ -23288,8 +23238,8 @@ msgstr "Kendi sorularınız"
 
 #: assets/js/exam-builder.js:913
 msgid ""
-"Extra fields on the start page, for every student, signed in or not. Answers"
-" show in the result and in the Excel export."
+"Extra fields on the start page, for every student, signed in or not. Answers "
+"show in the result and in the Excel export."
 msgstr ""
 "Giriş yapmış olsun ya da olmasın her öğrenci için başlangıç sayfasında ek "
 "alanlar. Cevaplar sonuçta ve Excel dışa aktarımında gösterilir."
@@ -23346,13 +23296,13 @@ msgid ""
 "Students get the certificate of “%s” when they complete the course. This "
 "exam counts toward it as set below."
 msgstr ""
-"Öğrenciler kursu tamamladığında “%s” sertifikasını alır. Bu sınav, aşağıdaki"
-" ayarlara göre buna dahil edilir."
+"Öğrenciler kursu tamamladığında “%s” sertifikasını alır. Bu sınav, aşağıdaki "
+"ayarlara göre buna dahil edilir."
 
 #: assets/js/exam-builder.js:923
 msgid ""
-"Add this exam to a course to count it toward the course certificate, or give"
-" it its own certificate below."
+"Add this exam to a course to count it toward the course certificate, or give "
+"it its own certificate below."
 msgstr ""
 "Bu sınavı kurs sertifikasına sayılması için bir kursa ekleyin veya aşağıdan "
 "sınava kendi sertifikasını verin."
@@ -23583,8 +23533,8 @@ msgstr "Kategori kaydedildi"
 #. translators: %d: count
 #: assets/js/exam-builder.js:1304
 msgid ""
-"Delete this question? It’s used in %d exam and will stop being served there."
-" Past results keep it."
+"Delete this question? It’s used in %d exam and will stop being served there. "
+"Past results keep it."
 msgid_plural ""
 "Delete this question? It’s used in %d exams and will stop being served "
 "there. Past results keep it."
@@ -23592,8 +23542,8 @@ msgstr[0] ""
 "Bu soru silinsin mi? %d sınavda kullanılıyor ve orada artık sunulmayacak. "
 "Geçmiş sonuçlarda korunur."
 msgstr[1] ""
-"Bu soru silinsin mi? %d sınavda kullanılıyor ve oralarda artık sunulmayacak."
-" Geçmiş sonuçlarda korunur."
+"Bu soru silinsin mi? %d sınavda kullanılıyor ve oralarda artık sunulmayacak. "
+"Geçmiş sonuçlarda korunur."
 
 #: assets/js/exam-builder.js:1304
 msgid "Delete this question? Past results keep it."
@@ -23610,8 +23560,7 @@ msgstr "Silinemedi."
 #. translators: %s: category
 #: assets/js/exam-builder.js:1313
 msgid "Delete “%s”? Its questions and sub-categories move up one level."
-msgstr ""
-"“%s” silinsin mi? Soruları ve alt kategorileri bir üst düzeye taşınır."
+msgstr "“%s” silinsin mi? Soruları ve alt kategorileri bir üst düzeye taşınır."
 
 #: assets/js/exam-builder.js:1314
 msgid "Category deleted"

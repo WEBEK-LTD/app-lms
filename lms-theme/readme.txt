@@ -3,7 +3,7 @@ Contributors: yallalms
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.4.3
+Stable tag: 1.5.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,29 @@ Fonts (Schibsted Grotesk, IBM Plex Sans Arabic and the other choices) are loaded
 screenshot.png shows the theme's own front page with placeholder content.
 
 == Changelog ==
+
+= 1.5.2 =
+* Yalla Editor has a new look: a full-width top bar (page name and status, unsaved changes, device and width, undo and redo, tools, and a save button with more ways to save), a light and a dark look, the theme's own fonts, and icons for every widget.
+* A command search (Ctrl+K or Cmd+K) finds widgets and actions; a list of keyboard shortcuts opens with "?". Right-click an element, or use its "more" button, to duplicate, copy and paste it, copy and paste its style, reset its style, select its container or move it.
+* A path above the settings shows where the element sits, each step selectable. The panel can be hidden (Ctrl+\) or made wider by dragging its edge. The widgets added most recently are listed first. The name of the element under the pointer shows on the page. A deleted element can be brought back from the message that confirms it.
+* Fixed: on a page with a list of articles, each article card drew the whole page again for its excerpt, so list sections further down the page (Yalla Academy program, course slider, latest articles, course categories) showed empty.
+* A classic section on a page that uses the Yalla Academy look now says so in the editor, as its styles belong to the classic looks.
+* Security (Yalla Editor): markup typed in a rich text box's HTML view is cleaned by the site before the visual view shows it; the visual view keeps only a short list of attributes, and links and pictures only to web, mail, phone, same-page or same-site addresses (control characters are removed before that check).
+
+= 1.5.1 =
+* Security (Yalla Editor): a picture from the media library keeps its address only for someone who may see the file, so no one can collect the addresses of files on other people's private or draft posts.
+* Security (Yalla Editor): a page's layout is shown as saved only when Yalla Editor's own save wrote it (it is sealed with a key kept on the site). A layout written any other way (an import, a copy, a direct change) is cleaned again before it is shown, rich text and code to safe markup, and its styles are made again from the cleaned layout.
+* Yalla Editor has size limits: elements on a page, pictures and post lists in one request, the size of a request, of rich text and code, and of the saved versions together. A long page is drawn in the editor in parts.
+* Styles from a setting cannot close the page's style element. The map is loaded without sending the page address to the map service.
+
+= 1.5.0 =
+* Yalla Editor: the theme's own visual page builder, for building pages without another plugin or subscription. Open a page or post with "Edit with Yalla Editor" (in the page list, the block editor's sidebar or the admin bar) and build it on the live page: containers (flex or grid, boxed or full width) holding widgets, dragged from the panel or added with a click, moved, copied, pasted and duplicated, with undo and redo.
+* 24 basic widgets (heading, text, image, button, icon, icon box, image box, divider, spacer, video, icon list, tabs, accordion with optional FAQ markup, counter, progress bar, testimonial, rating, gallery, social links, alert, HTML, shortcode, map, anchor) and the theme's sections as widgets: the classic sections under the classic looks, the Yalla Academy sections under that look.
+* Every element has content, style and advanced settings: spacing, width, alignment, order, layering, background (colour or picture, with overlay), border, corners, shadow, typography, hiding per device, its own CSS id and classes. Sizes, spacing, alignment and more can differ on tablet and mobile; switch the device at the top to set them and see the page at that width.
+* Site colours: the theme's colours plus your own, picked in any colour setting and changed everywhere at once. A navigator lists the page's elements to select or reorder them. The last 10 saved versions can be opened again.
+* Page layout per page: default, full width, or canvas (no header or footer). The page's text, links and pictures are also kept in its content, so search and other tools still see them.
+* Yalla Editor comes with the theme's licence and can be turned off in Customizer › Yalla theme › Page builders. A page built with it keeps showing if the licence ends; only editing waits for the renewal.
+* Text from authors who may not post unfiltered HTML is cleaned when saved, every setting is checked against what it allows, and the editor's stored data can only be written by the editor itself.
 
 = 1.4.3 =
 * The other language comes with the site (Yalla LMS 1.4.8): the starter pages (their blocks or Elementor layout), the Yalla Academy pages, their menus and a starter template's front page texts get their wording in the site's other language (Arabic for an English site, English for an Arabic one) from the theme's own texts, when the pages are made or a template is imported, and from Translations › Content any time. Whatever you changed or translated yourself is kept.

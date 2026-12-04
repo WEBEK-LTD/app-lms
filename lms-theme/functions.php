@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'YALLA_THEME_VERSION', '1.4.3' );
+define( 'YALLA_THEME_VERSION', '1.5.2' );
 define( 'YALLA_THEME_DIR', trailingslashit( get_template_directory() ) );
 define( 'YALLA_THEME_URI', trailingslashit( get_template_directory_uri() ) );
 
@@ -40,3 +40,4 @@ if ( class_exists( 'WooCommerce' ) ) {
 
 require YALLA_THEME_DIR . 'inc/elementor.php';
 require YALLA_THEME_DIR . 'inc/builders.php';
+require YALLA_THEME_DIR . 'yalla-editor/load.php';

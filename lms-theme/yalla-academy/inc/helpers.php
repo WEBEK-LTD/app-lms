@@ -238,14 +238,21 @@ function yalla_ac_primary_category( $post_id = null ) {
 }
 
 /**
- * Whether the current post's content was built with Elementor.
+ * Whether the current post's content was built with a page builder
+ * (Elementor, or the theme's Yalla Editor).
  *
  * @param int|null $post_id Post ID.
  * @return bool
  */
 function yalla_ac_is_elementor( $post_id = null ) {
 	$post_id = $post_id ? $post_id : get_the_ID();
-	if ( ! $post_id || ! did_action( 'elementor/loaded' ) ) {
+	if ( ! $post_id ) {
+		return false;
+	}
+	if ( function_exists( 'yalla_editor_shows' ) && yalla_editor_shows( $post_id ) ) {
+		return true;
+	}
+	if ( ! did_action( 'elementor/loaded' ) ) {
 		return false;
 	}
 	return 'builder' === get_post_meta( $post_id, '_elementor_edit_mode', true );

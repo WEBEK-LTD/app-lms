@@ -1,5 +1,15 @@
 # Yalla LMS changelog
 
+## 1.4.11
+
+- **Security:** the protected-file shortcodes (`[yalla_video id]`, `[yalla_pdf]`, `[yalla_image]`, `[yalla_file]`) show a library file in a draft or pending post only when the person viewing may edit that file, the post's author may, or the file was uploaded to that post. A Contributor can no longer collect signed links to course files by typing their numbers into a preview (or into Yalla Editor). Published posts, and course videos set in the course builder, are unchanged.
+- Tests against a real site for Yalla Editor (theme 1.5.1): a Contributor gets no address for a file they may not see; a layout written outside the editor is shown cleaned.
+- Development (not in the plugin zip): `bin/check-dom-sinks.py` also reports HTML parsers (`DOMParser.parseFromString`, `createContextualFragment`), DOM text passed into a function as an argument and used in a sink there, and tags stripped with one regular expression that can leave `<` or `>` behind.
+
+## 1.4.10
+
+- Settings › Theme › Page builders lists **Yalla Editor**, the Yalla theme's own page builder (theme 1.5.0), on by default beside Gutenberg and Elementor.
+
 ## 1.4.9
 
 - **Security:** Translations › Content no longer stores an Elementor page's translation as posted. It is always built from its texts on the original's elements, so links, attributes, styles and template ids stay the original's. For someone who may not post unfiltered HTML, each text is cleaned before it is saved.

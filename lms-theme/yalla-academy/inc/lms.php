@@ -160,6 +160,10 @@ function yalla_ac_render_page_content( $page_id ) {
 		echo get_the_password_form( $page ); // phpcs:ignore WordPress.Security.EscapeOutput
 		return;
 	}
+	if ( function_exists( 'yalla_editor_is_built' ) && yalla_editor_is_built( $page_id ) ) {
+		echo yalla_editor_content_for( $page_id ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped when drawn.
+		return;
+	}
 	if ( did_action( 'elementor/loaded' ) && class_exists( '\Elementor\Plugin' ) && 'builder' === get_post_meta( $page_id, '_elementor_edit_mode', true ) ) {
 		echo \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $page_id, true ); // phpcs:ignore WordPress.Security.EscapeOutput
 		return;

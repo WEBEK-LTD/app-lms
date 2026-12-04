@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 the_post();
-$yalla_built = 'builder' === get_post_meta( get_the_ID(), '_elementor_edit_mode', true );
+$yalla_built = 'builder' === get_post_meta( get_the_ID(), '_elementor_edit_mode', true ) || yalla_editor_shows( get_the_ID() );
 $yalla_cr    = array();
 foreach ( array_reverse( get_post_ancestors( get_the_ID() ) ) as $yalla_p ) {
 	$yalla_cr[] = array( get_the_title( $yalla_p ), get_permalink( $yalla_p ) );
