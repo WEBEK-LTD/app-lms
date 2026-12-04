@@ -1170,6 +1170,13 @@
       "when": 1796325405582,
       "tag": "0183_client_team_note",
       "breakpoints": true
+    },
+    {
+      "idx": 168,
+      "version": "5",
+      "when": 1796390604723,
+      "tag": "0184_yalla_licences",
+      "breakpoints": true
     }
   ]
 }

@@ -544,7 +544,7 @@ export const pluginReleases = mysqlTable(
   {
     id: id("id").primaryKey(),
     /** 237 The plugin the release is of: the Yallapp plugin, or Yalla LMS. */
-    product: varchar("product", { length: 32 }).$type<"yallapp" | "yalla_lms" | "yalla_theme">().notNull().default("yallapp"),
+    product: varchar("product", { length: 32 }).$type<"yallapp" | "yalla_lms" | "yalla_theme" | "yalla_exams">().notNull().default("yallapp"),
     version: varchar("version", { length: 32 }).notNull(),
     changelog: text("changelog").notNull(),
     requiresWp: varchar("requires_wp", { length: 16 }).notNull(),
@@ -3212,6 +3212,61 @@ export const yallaEntitlements = mysqlTable(
     updatedAt: time("updated_at").notNull(),
   },
   (t) => [uniqueIndex("yalla_entitlements_client_product_unique").on(t.clientId, t.product), index("yalla_entitlements_until_idx").on(t.activeUntil)],
+);
+
+/**
+ * 251 The sites a code is used on, one row per product and site (a site
+ * holds each product activated or checked there). Backfilled from
+ * `yalla_codes.site_url` for every product, so the one site a code had
+ * counts for all of them, as it did; `yalla_codes.site_url` stays the
+ * first site.
+ */
+export const yallaCodeSites = mysqlTable(
+  "yalla_code_sites",
+  {
+    codeId: id("code_id")
+      .notNull()
+      .references(() => yallaCodes.id, { onDelete: "cascade" }),
+    product: varchar("product", { length: 16 }).notNull().$type<YallaProduct>(),
+    siteUrl: varchar("site_url", { length: 512 }).notNull(),
+    boundAt: time("bound_at").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.codeId, t.product, t.siteUrl] })],
+);
+
+/** 251 Downloads from Dashboard › Downloads and codes (a signed link valid 5 minutes, for one account and one file). */
+export const yallaDownloads = mysqlTable(
+  "yalla_downloads",
+  {
+    id: id("id").primaryKey(),
+    clientId: id("client_id")
+      .notNull()
+      .references(() => clients.id, { onDelete: "cascade" }),
+    userId: id("user_id"),
+    product: varchar("product", { length: 16 }).notNull().$type<YallaProduct>(),
+    releaseId: id("release_id").notNull(),
+    version: varchar("version", { length: 32 }).notNull(),
+    createdAt: time("created_at").notNull(),
+  },
+  (t) => [index("yalla_downloads_client_idx").on(t.clientId, t.createdAt)],
+);
+
+/** 251 The connect page's one-time grants (10 minutes), exchanged once by POST /licenses/claim. */
+export const yallaGrants = mysqlTable(
+  "yalla_grants",
+  {
+    id: id("id").primaryKey(),
+    tokenHash: varchar("token_hash", { length: 64 }).notNull(),
+    clientId: id("client_id")
+      .notNull()
+      .references(() => clients.id, { onDelete: "cascade" }),
+    product: varchar("product", { length: 16 }).notNull().$type<YallaProduct>(),
+    siteUrl: varchar("site_url", { length: 512 }).notNull(),
+    expiresAt: time("expires_at").notNull(),
+    usedAt: time("used_at"),
+    createdAt: time("created_at").notNull(),
+  },
+  (t) => [uniqueIndex("yalla_grants_token_unique").on(t.tokenHash), index("yalla_grants_expires_idx").on(t.expiresAt)],
 );
 
 export const appAddons = mysqlTable(

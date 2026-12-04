@@ -45,6 +45,7 @@ import { setGuideAction } from "@/app/actions/guide";
 import { appProblems } from "@/lib/app/problems-load";
 import type { Problem } from "@/lib/app/problems";
 import type { PublishingStore } from "@/lib/data/types";
+import { hasYallaWithoutApp } from "@/lib/yalla/access";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await dashboardText()).t("overview.title") };
@@ -259,6 +260,8 @@ export default async function OverviewPage({ searchParams }: PageProps<"/dashboa
   const deleted = typeof query.deleted === "string" ? query.deleted : null;
   if (!contextCan(context, "settings") || (!app && !contextCan(context, "apps"))) return <MemberOverview context={context} denied={denied} />;
   // 121 Without an app yet: the choice between the regular editor and Yallapp Studio (132.110 our team in the account too).
+  // 251 An account that has Yalla LMS, Yalla Exams or the theme and no app yet goes to them (it can add an app from the menu).
+  if (!app && !deleted && (await hasYallaWithoutApp(await getStore(), context.client.id))) redirect("/dashboard/yalla");
   if (!app) redirect(deleted ? `/dashboard/app-type?deleted=${encodeURIComponent(deleted)}` : "/start");
   const canBilling = contextCan(context, "billing");
   const text = await dashboardText();

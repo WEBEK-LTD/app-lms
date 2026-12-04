@@ -302,6 +302,29 @@ preloads on the editor; ride maps and shade swatches only where they
 belong; Kids' clothes one radio. #16, #17, #40, #41, #42 and #46 follow
 with the designs' rewrite.
 
+Roadmap 251 (licences without an app, the owner's brief of 4 December
+2026): Dashboard › Yalla LMS & theme is now "Downloads and codes", open to
+an account with no app and no plan (sign-up's start page links to it). Each
+product with the account's price (included, its plan's discount struck
+through, or the list price) and its period; downloads of the newest release
+of what the account has, through links signed for 5 minutes for one account
+and one file, each logged; the account's own code (masked, copied in full
+by its owner only) with its products, end, source and status, its sites and
+"Release site" (3 in 30 days), and its apps' codes read from their
+licences. In Admin › Yalla LMS & theme the team sets each item's period (a
+year, a month, or once for good), the bundle's products, the sites per code
+for each product (1 until set), and a rule per plan and item (included, a
+0–40% discount, or none) that replaces each plan's discount and the plans'
+Yalla features (kept in step for the licence answer); until a plan's row
+is saved it answers exactly as 238. Yalla Exams (`yalla_exams`) is a third
+product: releases, `/plugin/yalla-exams/{info,offer}`, sold once released.
+"Connect with my Yallapp account" exists now (`/connect/yalla-lms`,
+`/connect/yalla-exams`, `POST /licenses/claim`). Activations are also
+limited per code. Migration 0184 adds `yalla_code_sites` (backfilled from
+`yalla_codes.site_url`, which stays the code's first site),
+`yalla_downloads` and `yalla_grants`. App licences, their keys and
+activations are unchanged; an app's code stays on its app's site.
+
 Roadmap 242 (the owner's rule): an app opens its own site only. A
 WordPress app's blog is its site's posts in the app's own article screen,
 on every app type; links to other sites in articles, lessons, web pages and

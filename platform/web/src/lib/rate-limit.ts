@@ -80,6 +80,13 @@ export const RATE_LIMITS = {
   updateIp: { name: "update:ip", limit: 60, windowSeconds: 60 },
   // 238 The Yalla theme's update and download, and the offer with a code: codes can't be tried in bulk.
   yallaCodeIp: { name: "yalla-code:ip", limit: 20, windowSeconds: 60 },
+  // 251 Activations of one Yalla code (its hash), across every IP: a code can't be tried on sites in bulk.
+  yallaActivateCode: { name: "yalla-activate:code", limit: 30, windowSeconds: 60 * 60 },
+  // 251 The connect page's approvals, per signed-in person, and the claims of its grants, per IP.
+  yallaConnectUser: { name: "yalla-connect:user", limit: 20, windowSeconds: 60 * 60 },
+  yallaClaimIp: { name: "yalla-claim:ip", limit: 20, windowSeconds: 60 },
+  // 251 Download links from Dashboard › Downloads and codes, per signed-in person.
+  yallaDownloadUser: { name: "yalla-download:user", limit: 60, windowSeconds: 60 * 60 },
   pipelineIp: { name: "pipeline:ip", limit: 600, windowSeconds: 60 },
   hostedNotify: { name: "hosted-notify:app", limit: 10, windowSeconds: 60 * 60 },
   planPayment: { name: "plan-payment:client", limit: 10, windowSeconds: 60 * 60 },

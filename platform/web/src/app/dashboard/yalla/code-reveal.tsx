@@ -9,9 +9,10 @@ import { kit } from "@/components/studio-page/classes";
 /**
  * 238 The account's code, masked until its owner asks to see it (a server
  * action that answers the owner only), then copied with one tap. The code
- * is never in the page's HTML.
+ * is never in the page's HTML. 251 An app's code too (`license`: its
+ * licence's id), read from the licence.
  */
-export function YallaCodeReveal({ masked, canReveal }: { masked: string; canReveal: boolean }) {
+export function YallaCodeReveal({ masked, canReveal, license }: { masked: string; canReveal: boolean; license?: string }) {
   const t = useDashT();
   const [code, setCode] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -19,7 +20,7 @@ export function YallaCodeReveal({ masked, canReveal }: { masked: string; canReve
   const [pending, start] = useTransition();
   const show = () =>
     start(async () => {
-      const answer = await revealYallaCodeAction();
+      const answer = await revealYallaCodeAction(license);
       setCode(answer.code ?? null);
       setError(answer.error ?? null);
     });
@@ -36,7 +37,7 @@ export function YallaCodeReveal({ masked, canReveal }: { masked: string; canReve
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center gap-2">
-        <code data-yalla-code="" dir="ltr" className="rounded-lg bg-(--sp-soft) px-3 py-2 font-mono text-[15px] font-semibold tracking-[0.5px] text-(--sp-ink)">
+        <code {...(license ? { "data-yalla-app-code": license } : { "data-yalla-code": "" })} dir="ltr" className="rounded-lg bg-(--sp-soft) px-3 py-2 font-mono text-[15px] font-semibold tracking-[0.5px] text-(--sp-ink)">
           {code ?? masked}
         </code>
         {canReveal ? (

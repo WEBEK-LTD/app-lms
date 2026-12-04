@@ -96,7 +96,8 @@ async function signUp(formData: FormData, lang: Lang): Promise<FormState> {
   }
   // 238 Someone who came from a Yalla LMS & theme buy link goes back to it (an account needs no plan for it).
   const yalla = safeNext(jar.get(NEXT_COOKIE)?.value);
-  if (yalla?.startsWith("/dashboard/yalla")) {
+  // 251 And from a plugin's connect page.
+  if (yalla?.startsWith("/dashboard/yalla") || yalla?.startsWith("/connect/")) {
     jar.delete(NEXT_COOKIE);
     redirect(yalla);
   }

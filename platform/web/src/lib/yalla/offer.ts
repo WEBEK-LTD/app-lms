@@ -1,25 +1,49 @@
 import type { DisplayCurrency } from "../billing/prices";
 import type { AccountYalla } from "./access";
 import { amountText, discounted, yallaPriceAsYallapp } from "./prices";
-import { productsOfItem, YALLA_ITEMS, type YallaItem, type YallaItemPrice } from "./types";
+import { DEFAULT_BUNDLE, productsOfItem, type YallaBilling, type YallaItem, type YallaItemPrice, type YallaProduct } from "./types";
 
 /** 238 One item of the offer, as GET /plugin/yalla-lms/offer and the dashboard show it. */
 export interface YallaOfferItem {
   item: YallaItem;
-  /** Bought and running (a bundle: both). */
+  /** Bought and running (a bundle: all of its products). */
   owned: boolean;
-  /** Included by the account's plan or an add-on (a bundle: both). */
+  /** Included by the account's plan or an add-on (a bundle: all of its products). */
   included: boolean;
   /** The list price and the price after the plan's discount, in `currency`; null when it can't be priced in it (pounds without a rate). */
   listCents: number | null;
   finalCents: number | null;
-  /** The plan's discount (0 without one, or without an active plan). */
+  /** The plan's discount on this item (0 without one, or without an active plan). */
   discountPercent: number;
+  /** 251 What the price pays for: a year, a month, or once. */
+  billing: YallaBilling;
 }
 
 export interface YallaOffer {
   currency: DisplayCurrency;
   items: YallaOfferItem[];
+}
+
+/** 251 What the offer is made of besides the prices: the items on sale, each one's period, and the bundle's products. */
+export interface YallaOfferOptions {
+  items?: readonly YallaItem[];
+  billing?: Partial<Record<YallaItem, YallaBilling>>;
+  bundle?: readonly YallaProduct[];
+}
+
+/** 238's items, the offer's until 251's Yalla Exams has a published release. */
+export const ITEMS_238: readonly YallaItem[] = ["yalla_lms", "yalla_theme", "bundle"];
+
+/**
+ * 251 The items on sale: Yalla LMS and the theme (sold since 238), Yalla
+ * Exams once it has a published release (nothing to download before), and
+ * the bundle when every product it gives is on sale. The order is 238's,
+ * with Yalla Exams before the bundle.
+ */
+export function yallaItemsOnSale(released: readonly YallaProduct[], bundle: readonly YallaProduct[] = DEFAULT_BUNDLE): YallaItem[] {
+  const has = (p: YallaProduct) => p !== "yalla_exams" || released.includes(p);
+  const products: YallaItem[] = (["yalla_lms", "yalla_theme", "yalla_exams"] as const).filter(has);
+  return bundle.every(has) ? [...products, "bundle"] : products;
 }
 
 /** The price of an item in a currency: the dollars, or the pounds charged (the team's, else the dollars at the rate). */
@@ -28,17 +52,20 @@ function centsIn(price: YallaItemPrice, percent: number, currency: DisplayCurren
   return yallaPriceAsYallapp(price, percent, egpPerUsd)?.egpCents ?? null;
 }
 
+type OfferAccount = Pick<AccountYalla, "owned" | "included" | "discountPercent" | "activePlan"> & Partial<Pick<AccountYalla, "discounts">>;
+
 /**
- * The three items for an account (null: a visitor, list prices only). The
- * plan's discount applies to every item while the account has an active
- * plan; without one, everything is at its list price.
+ * The items for an account (null: a visitor, list prices only). Each
+ * item's discount (251 the plan's rule for it) applies while the account
+ * has an active plan; without one, everything is at its list price.
  */
-export function yallaOffer(account: Pick<AccountYalla, "owned" | "included" | "discountPercent" | "activePlan"> | null, prices: Record<YallaItem, YallaItemPrice>, currency: DisplayCurrency, egpPerUsd: number | null | undefined): YallaOffer {
-  const percent = account?.activePlan ? account.discountPercent : 0;
+export function yallaOffer(account: OfferAccount | null, prices: Record<YallaItem, YallaItemPrice>, currency: DisplayCurrency, egpPerUsd: number | null | undefined, options: YallaOfferOptions = {}): YallaOffer {
+  const bundle = options.bundle ?? DEFAULT_BUNDLE;
   return {
     currency,
-    items: YALLA_ITEMS.map((item) => {
-      const products = productsOfItem(item);
+    items: (options.items ?? ITEMS_238).map((item) => {
+      const products = productsOfItem(item, bundle);
+      const percent = account?.activePlan ? (account.discounts?.[item] ?? account.discountPercent) : 0;
       return {
         item,
         owned: account ? products.every((p) => account.owned[p] !== undefined) : false,
@@ -46,6 +73,7 @@ export function yallaOffer(account: Pick<AccountYalla, "owned" | "included" | "d
         listCents: centsIn(prices[item], 0, currency, egpPerUsd),
         finalCents: centsIn(prices[item], percent, currency, egpPerUsd),
         discountPercent: percent,
+        billing: options.billing?.[item] ?? "year",
       };
     }),
   };
@@ -59,7 +87,7 @@ export function yallaOfferBody(offer: YallaOffer, buyUrl: (item: YallaItem) => s
       product: i.item,
       owned: i.owned,
       included: i.included,
-      price: { amount: i.listCents === null ? null : amountText(i.listCents), currency: offer.currency, billing: "year" as const },
+      price: { amount: i.listCents === null ? null : amountText(i.listCents), currency: offer.currency, billing: i.billing },
       discount: i.discountPercent > 0 ? { percent: i.discountPercent } : null,
       final: { amount: i.finalCents === null ? null : amountText(i.finalCents), currency: offer.currency },
       buy_url: buyUrl(i.item),

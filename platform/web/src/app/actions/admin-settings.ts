@@ -51,6 +51,7 @@ import { validTilesUrl } from "@/lib/delivery/settings";
 import { parseCourierHubSetting } from "@/lib/courier-hub/review";
 import { serverUrlOf } from "@/lib/taxi/settings";
 import { refreshPlanSitesSoon } from "@/lib/license/refresh-soon";
+import { keepYallaFeatures } from "@/lib/yalla/rules";
 import { planHighlights, type HighlightLang } from "@/lib/plan-highlights";
 import { savePlanAvailabilityAction } from "./admin-switches";
 import { checkMediaGate, gateRequest } from "@/lib/media/check";
@@ -600,7 +601,8 @@ export async function saveStudioPlanAction(_: FormState, formData: FormData): Pr
   if (Object.keys(errors).length) return { errors, values, message: "Check the fields marked below. Nothing was saved." };
 
   const { saved, info } = await currentPlan(plan);
-  const numbers = { features: limits.features, limits: { ...limits.limits, studioPages: pages ?? null } };
+  // 251 Its Yalla products stay as they were: Admin › Yalla LMS & theme's rule table sets them.
+  const numbers = { features: keepYallaFeatures(limits.features, info.features) as PlanFeature[], limits: { ...limits.limits, studioPages: pages ?? null } };
   const written = { ...texts.texts, translations: { ...texts.texts.translations } };
   if (writtenHighlights(texts.texts.highlights, "en", info)) written.highlights = planHighlights("en", numbers);
   for (const lang of PLAN_TEXT_LANGS) {
@@ -758,7 +760,8 @@ export async function savePlanLimitsAction(_: FormState, formData: FormData): Pr
   const { saved, info } = await currentPlan(plan);
   const setting: PlanSetting = {
     ...planSettingOf(info),
-    features,
+    // 251 Its Yalla products stay as they were: Admin › Yalla LMS & theme's rule table sets them.
+    features: keepYallaFeatures(features, info.features) as PlanFeature[],
     limits: {
       ...limits,
       // 103R Set with whether a Studio plan is offered (saveStudioPlanAction).

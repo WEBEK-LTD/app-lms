@@ -302,6 +302,14 @@ function NotSure({ text, adding }: { text: DashboardText; adding: boolean }) {
           {t("start.emptyStudio")}
         </Link>
       </div>
+      {/* 251 Here only for Yalla LMS, Yalla Exams or the theme: no app needed. */}
+      {adding ? null : (
+        <div className="basis-full">
+          <Link href="/dashboard/yalla" data-start-yalla="" className="text-sm font-semibold text-[var(--pk-ink2)] underline-offset-2 hover:underline">
+            {t("start.yallaOnly")}
+          </Link>
+        </div>
+      )}
     </div>
   );
 }

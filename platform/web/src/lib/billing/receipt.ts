@@ -1,5 +1,5 @@
 import { COMPANY_PLACE, COMPANY } from "../company";
-import { YALLA_ITEM_NAMES } from "../yalla/types";
+import { yallaItemName } from "../yalla/types";
 import type { CouponRedemption, PlanPayment } from "../data/types";
 import { PROVIDER_NAME } from "../payments/provider";
 import { formatAmount } from "./prices";
@@ -27,7 +27,7 @@ export function paymentPeriod(payment: Pick<PlanPayment, "months">): string {
 export function paymentWhat(payment: Pick<PlanPayment, "months" | "purpose" | "storagePacks"> & Partial<Pick<PlanPayment, "addon" | "yalla">>, planName: string): string {
   if (payment.purpose === "storage") return `Storage ${packList(payment)}`;
   // 238 Yalla LMS, the theme or both, for a year.
-  if (payment.purpose === "yalla" && payment.yalla) return `${YALLA_ITEM_NAMES[payment.yalla.item]} · ${paymentPeriod(payment)}`;
+  if (payment.purpose === "yalla" && payment.yalla) return `${yallaItemName(payment.yalla.item, payment.yalla.products)} · ${paymentPeriod(payment)}`;
   if (payment.purpose === "addon" && payment.addon) return `Add-on ${payment.addon.name} · ${billingLabel(payment.addon.billing)}`;
   const plan = `${planName} · ${paymentPeriod(payment)}`;
   return payment.storagePacks?.length ? `${plan} · storage ${packList(payment)}` : plan;
@@ -59,7 +59,7 @@ export function planReceiptRows(input: {
   // 133 An add-on, and how it's paid.
   else if (payment.purpose === "addon" && payment.addon) rows.push(["Add-on", `${payment.addon.name}, ${billingLabel(payment.addon.billing)}`]);
   // 238 Yalla LMS & theme, for the account.
-  else if (payment.purpose === "yalla" && payment.yalla) rows.push(["Licence", `${YALLA_ITEM_NAMES[payment.yalla.item]}, ${paymentPeriod(payment)}${payment.yalla.discountPercent ? ` (plan discount ${payment.yalla.discountPercent}%)` : ""}`]);
+  else if (payment.purpose === "yalla" && payment.yalla) rows.push(["Licence", `${yallaItemName(payment.yalla.item, payment.yalla.products)}, ${paymentPeriod(payment)}${payment.yalla.discountPercent ? ` (plan discount ${payment.yalla.discountPercent}%)` : ""}`]);
   else {
     rows.push(["Plan", `${input.planName}, ${paymentPeriod(payment)}`]);
     if (payment.storagePacks?.length) rows.push(["Storage renewed", packList(payment)]);

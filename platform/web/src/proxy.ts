@@ -87,7 +87,7 @@ export const config = {
   matcher: [
     {
       source:
-        "/((?:ar/|tr/)?(?:dashboard|studio|admin|sign-in|sign-up|reset-password|pending|start|team/join)(?:/.*)?|link-community)",
+        "/((?:ar/|tr/)?(?:dashboard|studio|admin|sign-in|sign-up|reset-password|pending|start|team/join)(?:/.*)?|link-community|connect/yalla-(?:lms|exams))",
       missing: [
         { type: "header", key: "next-router-prefetch" },
         { type: "header", key: "purpose", value: "prefetch" },

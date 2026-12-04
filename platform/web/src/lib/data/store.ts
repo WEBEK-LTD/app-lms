@@ -264,7 +264,7 @@ import type { PaymentRefund, RefundKind } from "./types";
 // 51 Media and storage
 import type { MediaFile, MediaFilePatch, MediaKind, MediaStatus, StoragePack, StoragePackPatch } from "./types";
 import type { AddonTaskStatus, AppAddon, AppAddonPatch } from "../addons/types";
-import type { YallaCode, YallaCodePatch, YallaEntitlement } from "../yalla/types";
+import type { YallaCode, YallaCodePatch, YallaCodeSite, YallaDownload, YallaEntitlement, YallaGrant, YallaProduct, YallaSiteBind } from "../yalla/types";
 // 10.7 Listings
 // 58 Yallapp Business
 import type { OwnerDevice, OwnerDevicePatch } from "./types";
@@ -1940,6 +1940,31 @@ export interface DataStore {
   listYallaEntitlements(filter: { clientId?: string; endingBefore?: Date; limit?: number }): Promise<YallaEntitlement[]>;
   /** Saves an account's product (one row per account and product: an existing one is replaced). */
   saveYallaEntitlement(entitlement: YallaEntitlement): Promise<void>;
+  /** 251 A code's sites (a row per product and site), the oldest first. */
+  listYallaCodeSites(codeId: string): Promise<YallaCodeSite[]>;
+  /**
+   * 251 Puts a product on a site for a code, atomically (two activations at
+   * once can't both take the last room): "already" when the site holds it;
+   * "no_site_room" when the site is new and the code is on `maxSites` sites
+   * already; "no_product_room" when the product is on `maxProductSites`
+   * sites. The code's `site_url` keeps its first site.
+   */
+  bindYallaCodeSite(input: { codeId: string; product: YallaProduct; siteUrl: string; now: Date; maxSites: number; maxProductSites: number }): Promise<YallaSiteBind>;
+  /**
+   * 251 Frees one site of a code, for every product: false when it isn't one
+   * of its sites (nothing changed). `releases`: the code's new release list
+   * (null: not counted, the team's release). The code's `site_url` moves to
+   * its next site, or none.
+   */
+  releaseYallaCodeSite(codeId: string, siteUrl: string, input: { releases: Date[] | null; now: Date }): Promise<boolean>;
+  /** 251 A download from Dashboard › Downloads and codes. */
+  recordYallaDownload(download: YallaDownload): Promise<void>;
+  /** 251 Downloads, newest first: an account's, or everyone's; at most `limit` (default 50). */
+  listYallaDownloads(filter: { clientId?: string; limit?: number }): Promise<YallaDownload[]>;
+  /** 251 Saves a connect page's grant. */
+  createYallaGrant(grant: YallaGrant): Promise<void>;
+  /** 251 Takes a grant once (unused and not expired at `now`), marking it used; null otherwise. */
+  takeYallaGrant(tokenHash: string, now: Date): Promise<YallaGrant | null>;
 
   // 58 Yallapp Business: devices signed in with the dashboard's account (lib/owner)
   createOwnerDevice(device: OwnerDevice): Promise<void>;
