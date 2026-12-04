@@ -76,7 +76,14 @@ function yalla_editor_render_node( array $node, array &$ctx ) {
 	if ( 'c' === $node['t'] ) {
 		$classes[] = 'ye-con';
 		$classes[] = 'boxed' === $s['width_in'] ? 'ye-con-boxed' : 'ye-con-full';
-		if ( 'grid' === $s['layout'] ) {
+		if ( 'free' === $s['arrange'] ) {
+			// Free: each element at its own place (front.css); on mobile they
+			// stand one under the other unless the container keeps them.
+			$classes[] = 'ye-con-free';
+			if ( 'yes' === $s['free_m'] ) {
+				$classes[] = 'ye-free-m';
+			}
+		} elseif ( 'grid' === $s['layout'] ) {
 			$classes[] = 'ye-con-grid';
 		}
 		$kids  = isset( $node['c'] ) && is_array( $node['c'] ) ? yalla_editor_render_els( $node['c'], $ctx ) : '';

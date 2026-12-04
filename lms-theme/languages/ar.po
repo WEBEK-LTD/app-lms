@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yalla\n"
-"POT-Creation-Date: 2026-12-03T23:32:51+00:00\n"
+"POT-Creation-Date: 2026-12-04T02:24:48+00:00\n"
 "PO-Revision-Date: 2026-12-01 05:48+0000\n"
 "Last-Translator: Yallapp\n"
 "Language-Team: Arabic\n"
@@ -198,7 +198,7 @@ msgstr "الأكثر شعبية"
 #: archive-yl_course.php:135 inc/customizer.php:389
 #: inc/elementor/class-yalla-theme-widget-courses.php:79
 #: yalla-editor/inc/widgets-basic.php:1388
-#: yalla-editor/inc/widgets-yalla.php:611 yalla-editor/assets/editor.js:1383
+#: yalla-editor/inc/widgets-yalla.php:611 yalla-editor/assets/editor.js:1866
 msgid "Name"
 msgstr "الاسم"
 
@@ -359,8 +359,8 @@ msgstr "البحث في المقالات"
 
 #: inc/assets.php:52 inc/templates.php:799 inc/templates.php:812
 #: yalla-academy/inc/contact.php:187 yalla-editor/inc/widgets-basic.php:1719
-#: yalla-editor/assets/editor.js:934 yalla-editor/assets/editor.js:1426
-#: yalla-editor/assets/editor.js:1580 yalla-editor/assets/editor.js:1618
+#: yalla-editor/assets/editor.js:1398 yalla-editor/assets/editor.js:1909
+#: yalla-editor/assets/editor.js:2064 yalla-editor/assets/editor.js:2102
 msgid "Close"
 msgstr "إغلاق"
 
@@ -517,7 +517,7 @@ msgstr ""
 #: inc/customizer.php:148
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:64
 #: yalla-editor/inc/controls.php:562 yalla-editor/inc/widgets-academy.php:244
-#: yalla-editor/inc/widgets-basic.php:765 yalla-editor/assets/editor.js:805
+#: yalla-editor/inc/widgets-basic.php:765 yalla-editor/assets/editor.js:1262
 msgid "Style"
 msgstr "الشكل"
 
@@ -1090,7 +1090,7 @@ msgid "Block editor (Gutenberg)"
 msgstr "محرر المكوّنات (Gutenberg)"
 
 #: inc/customizer.php:456 yalla-editor/inc/screen.php:107
-#: yalla-editor/inc/screen.php:243 yalla-editor/assets/editor.js:268
+#: yalla-editor/inc/screen.php:263 yalla-editor/assets/editor.js:268
 #: yalla-editor/assets/gutenberg.js:47
 msgid "Yalla Editor"
 msgstr "Yalla Editor"
@@ -1478,8 +1478,8 @@ msgstr "شبكة الكورسات"
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-courses.php:113
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-products.php:115
 #: yalla-editor/inc/registry.php:124 yalla-editor/inc/registry.php:154
-#: yalla-editor/inc/registry.php:320 yalla-editor/inc/screen.php:162
-#: yalla-editor/inc/widgets-academy.php:692
+#: yalla-editor/inc/registry.php:213 yalla-editor/inc/registry.php:411
+#: yalla-editor/inc/screen.php:179 yalla-editor/inc/widgets-academy.php:692
 #: yalla-editor/inc/widgets-academy.php:758
 #: yalla-editor/inc/widgets-basic.php:1012
 #: yalla-editor/inc/widgets-basic.php:1118
@@ -1507,7 +1507,7 @@ msgstr "صف مع أسهم"
 #: inc/elementor/class-yalla-theme-widget-courses.php:54
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-courses.php:118
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-products.php:120
-#: yalla-editor/inc/registry.php:324 yalla-editor/inc/widgets-academy.php:696
+#: yalla-editor/inc/registry.php:416 yalla-editor/inc/widgets-academy.php:696
 #: yalla-editor/inc/widgets-academy.php:762
 #: yalla-editor/inc/widgets-yalla.php:592
 msgid "Grid"
@@ -1589,7 +1589,7 @@ msgstr "العنوان الرئيسي ({accent})"
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:145
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-cta.php:68
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:86
-#: yalla-editor/inc/registry.php:501 yalla-editor/inc/store.php:528
+#: yalla-editor/inc/registry.php:604 yalla-editor/inc/store.php:588
 #: yalla-editor/inc/widgets-academy.php:306
 #: yalla-editor/inc/widgets-academy.php:443
 #: yalla-editor/inc/widgets-academy.php:874
@@ -1639,7 +1639,7 @@ msgstr "WhatsApp (الرقم من أداة التخصيص)"
 #: yalla-editor/inc/widgets-basic.php:1527
 #: yalla-editor/inc/widgets-basic.php:1597
 #: yalla-editor/inc/widgets-yalla.php:1455
-#: yalla-editor/inc/widgets-yalla.php:1466 yalla-editor/assets/editor.js:1281
+#: yalla-editor/inc/widgets-yalla.php:1466 yalla-editor/assets/editor.js:1750
 msgid "Link"
 msgstr "الرابط"
 
@@ -1661,9 +1661,9 @@ msgstr "فارغ: صفحة التواصل."
 
 #: inc/elementor/class-yalla-theme-widget-cta.php:84
 #: inc/elementor/class-yalla-theme-widget.php:179
-#: yalla-editor/inc/controls.php:647 yalla-editor/inc/registry.php:221
-#: yalla-editor/inc/registry.php:225 yalla-editor/inc/registry.php:466
-#: yalla-editor/inc/registry.php:470 yalla-editor/inc/widgets-basic.php:1639
+#: yalla-editor/inc/controls.php:647 yalla-editor/inc/registry.php:219
+#: yalla-editor/inc/registry.php:223 yalla-editor/inc/registry.php:569
+#: yalla-editor/inc/registry.php:573 yalla-editor/inc/widgets-basic.php:1639
 #: yalla-editor/inc/widgets-basic.php:1705
 #: yalla-editor/inc/widgets-yalla.php:122
 #: yalla-editor/inc/widgets-yalla.php:1471
@@ -1672,7 +1672,7 @@ msgstr "الخلفية"
 
 #: inc/elementor/class-yalla-theme-widget-cta.php:86
 #: inc/elementor/class-yalla-theme-widget.php:183
-#: yalla-academy/inc/contact-admin.php:275 yalla-editor/inc/store.php:538
+#: yalla-academy/inc/contact-admin.php:275 yalla-editor/inc/store.php:598
 #: yalla-editor/inc/widgets-yalla.php:126
 #: yalla-editor/inc/widgets-yalla.php:1473
 msgid "Panel"
@@ -1917,7 +1917,7 @@ msgstr "مسار التنقل"
 #: yalla-editor/inc/widgets-basic.php:1687
 #: yalla-editor/inc/widgets-yalla.php:397
 #: yalla-editor/inc/widgets-yalla.php:709
-#: yalla-editor/inc/widgets-yalla.php:1325 yalla-editor/assets/editor.js:1350
+#: yalla-editor/inc/widgets-yalla.php:1325 yalla-editor/assets/editor.js:1819
 msgid "Title"
 msgstr "العنوان"
 
@@ -2257,8 +2257,8 @@ msgstr "عند الإيقاف: الكلمات بين القوسين {هكذا} �
 #: yalla-editor/inc/widgets-basic.php:552
 #: yalla-editor/inc/widgets-basic.php:627
 #: yalla-editor/inc/widgets-yalla.php:124
-#: yalla-editor/inc/widgets-yalla.php:134 yalla-editor/assets/editor.js:1029
-#: yalla-editor/assets/editor.js:1159 yalla-editor/assets/editor.js:1170
+#: yalla-editor/inc/widgets-yalla.php:134 yalla-editor/assets/editor.js:1498
+#: yalla-editor/assets/editor.js:1628 yalla-editor/assets/editor.js:1639
 msgid "Default"
 msgstr "الافتراضي"
 
@@ -2285,7 +2285,7 @@ msgstr "صغير"
 #: yalla-editor/inc/controls.php:577 yalla-editor/inc/controls.php:607
 #: yalla-editor/inc/controls.php:656 yalla-editor/inc/widgets-academy.php:282
 #: yalla-editor/inc/widgets-basic.php:1530
-#: yalla-editor/inc/widgets-yalla.php:136 yalla-editor/assets/editor.js:1189
+#: yalla-editor/inc/widgets-yalla.php:136 yalla-editor/assets/editor.js:1658
 msgid "None"
 msgstr "بدون"
 
@@ -3434,7 +3434,7 @@ msgstr "لوحة تحكم الطالب"
 #: yalla-academy/inc/pages/registry.php:217
 #: yalla-academy/inc/pages/registry.php:229
 #: yalla-academy/inc/pages/registry.php:241
-#: yalla-academy/inc/pages/registry.php:253
+#: yalla-academy/inc/pages/registry.php:253 yalla-editor/inc/import.php:2683
 msgid "Legal"
 msgstr "قانوني"
 
@@ -3618,7 +3618,7 @@ msgstr ""
 "تعليميًا ومقالات تجريبية، ثم يحذفها كلها قبل الإطلاق."
 
 #: inc/starter.php:397 search.php:147 yalla-academy/inc/pages/admin.php:140
-#: yalla-editor/assets/editor.js:857
+#: yalla-editor/assets/editor.js:1319
 msgid "Page"
 msgstr "الصفحة"
 
@@ -3637,7 +3637,7 @@ msgid "View"
 msgstr "عرض"
 
 #: inc/starter.php:407 yalla-academy/inc/pages/admin.php:156
-#: yalla-editor/assets/editor.js:934
+#: yalla-editor/assets/editor.js:1398
 msgid "Edit"
 msgstr "تعديل"
 
@@ -3847,7 +3847,7 @@ msgstr "مسار التنقّل"
 #: inc/template-tags.php:357 yalla-academy/archive-yl_course.php:72
 #: yalla-academy/archive.php:41 yalla-academy/home.php:78
 #: yalla-academy/inc/elementor/class-yalla-ac-widget-base.php:157
-#: yalla-academy/inc/pages/front.php:228
+#: yalla-academy/inc/pages/front.php:232
 #: yalla-editor/inc/widgets-academy.php:121
 msgid "Previous"
 msgstr "السابق"
@@ -3855,7 +3855,7 @@ msgstr "السابق"
 #: inc/template-tags.php:358 yalla-academy/archive-yl_course.php:73
 #: yalla-academy/archive.php:42 yalla-academy/home.php:79
 #: yalla-academy/inc/elementor/class-yalla-ac-widget-base.php:157
-#: yalla-academy/inc/pages/front.php:228
+#: yalla-academy/inc/pages/front.php:232
 #: yalla-editor/inc/widgets-academy.php:121
 msgid "Next"
 msgstr "التالي"
@@ -4212,7 +4212,7 @@ msgid "Device"
 msgstr "الجهاز"
 
 #: inc/templates.php:790 yalla-academy/assets/admin/article-panel.js:242
-#: yalla-editor/assets/editor.js:241 yalla-editor/assets/editor.js:1521
+#: yalla-editor/assets/editor.js:241 yalla-editor/assets/editor.js:2004
 msgid "Desktop"
 msgstr "الحاسوب"
 
@@ -4527,11 +4527,11 @@ msgstr "سجّل مجانًا"
 msgid "Full width (for page builders)"
 msgstr "عرض كامل (لأدوات بناء الصفحات)"
 
-#: page-templates/instructors.php:34
+#: page-templates/instructors.php:34 yalla-editor/inc/import.php:2656
 msgid "Our instructors"
 msgstr "مدرّسونا"
 
-#: page-templates/instructors.php:36
+#: page-templates/instructors.php:36 yalla-editor/inc/import.php:2658
 msgid "Every instructor still practises what they teach."
 msgstr "كل مدرّس لدينا ما زال يمارس ما يدرّسه."
 
@@ -5449,7 +5449,7 @@ msgid "Topics"
 msgstr "المواضيع"
 
 #: template-parts/page/faq.php:31 template-parts/page/faq.php:39
-#: yalla-editor/inc/screen.php:164
+#: yalla-editor/inc/screen.php:181
 msgid "General"
 msgstr "عام"
 
@@ -5498,7 +5498,7 @@ msgstr "لوحة التحكم"
 msgid "Your courses, certificates and orders"
 msgstr "كورساتك وشهاداتك وطلباتك"
 
-#: template-parts/quick-links.php:20 yalla-editor/assets/editor.js:1412
+#: template-parts/quick-links.php:20 yalla-editor/assets/editor.js:1895
 msgid "Open"
 msgstr "فتح"
 
@@ -5692,13 +5692,13 @@ msgstr "سطر قصير (اختياري)"
 msgid "Short line"
 msgstr "سطر قصير"
 
-#: yalla-academy/inc/contact-admin.php:155 yalla-editor/assets/editor.js:535
-#: yalla-editor/assets/editor.js:879 yalla-editor/assets/editor.js:1318
+#: yalla-academy/inc/contact-admin.php:155 yalla-editor/assets/editor.js:554
+#: yalla-editor/assets/editor.js:1343 yalla-editor/assets/editor.js:1787
 msgid "Move up"
 msgstr "نقل لأعلى"
 
-#: yalla-academy/inc/contact-admin.php:155 yalla-editor/assets/editor.js:536
-#: yalla-editor/assets/editor.js:880
+#: yalla-academy/inc/contact-admin.php:155 yalla-editor/assets/editor.js:555
+#: yalla-editor/assets/editor.js:1344
 msgid "Move down"
 msgstr "نقل لأسفل"
 
@@ -5787,8 +5787,8 @@ msgstr "أيقونة دائرية"
 
 #: yalla-academy/inc/contact-admin.php:245 yalla-editor/inc/controls.php:627
 #: yalla-editor/inc/controls.php:657 yalla-editor/inc/controls.php:663
-#: yalla-editor/inc/widgets-basic.php:820 yalla-editor/assets/editor.js:1259
-#: yalla-editor/assets/editor.js:1261 yalla-editor/assets/editor.js:1382
+#: yalla-editor/inc/widgets-basic.php:820 yalla-editor/assets/editor.js:1728
+#: yalla-editor/assets/editor.js:1730 yalla-editor/assets/editor.js:1865
 msgid "Colour"
 msgstr "اللون"
 
@@ -6040,7 +6040,7 @@ msgstr ""
 "إعدادات تصميم Yalla Academy. تُطبَّق عندما يكون قالب Yalla › الشكل مضبوطًا "
 "على Yalla Academy (أو عند استخدام قالب Yalla Academy)."
 
-#: yalla-academy/inc/customizer.php:173 yalla-editor/inc/store.php:518
+#: yalla-academy/inc/customizer.php:173 yalla-editor/inc/store.php:578
 msgid "Brand"
 msgstr "العلامة التجارية"
 
@@ -6375,7 +6375,7 @@ msgstr "Yalla Academy: شارات التطبيق"
 #: yalla-editor/inc/widgets-basic.php:716
 #: yalla-editor/inc/widgets-basic.php:1071
 #: yalla-academy/assets/admin/article-panel.js:330
-#: yalla-editor/assets/editor.js:805
+#: yalla-editor/assets/editor.js:1262
 msgid "Content"
 msgstr "المحتوى"
 
@@ -6630,7 +6630,7 @@ msgid "Yalla Academy Heading"
 msgstr "Yalla Academy: العنوان"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-heading.php:59
-#: yalla-editor/inc/registry.php:366 yalla-editor/inc/widgets-academy.php:561
+#: yalla-editor/inc/registry.php:458 yalla-editor/inc/widgets-academy.php:561
 #: yalla-editor/inc/widgets-basic.php:208
 msgid "HTML tag"
 msgstr "وسم HTML"
@@ -6646,7 +6646,7 @@ msgstr "المحاذاة"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-heading.php:77
 #: yalla-editor/inc/controls.php:682 yalla-editor/inc/registry.php:191
-#: yalla-editor/inc/registry.php:420 yalla-editor/inc/registry.php:435
+#: yalla-editor/inc/registry.php:519 yalla-editor/inc/registry.php:535
 #: yalla-editor/inc/widgets-academy.php:575
 #: yalla-editor/inc/widgets-basic.php:34
 #: yalla-editor/inc/widgets-basic.php:783
@@ -6752,7 +6752,7 @@ msgid "Build your own app as you go"
 msgstr "ابنِ تطبيقك وأنت تتعلّم"
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:166
-#: yalla-editor/inc/widgets-academy.php:496 yalla-editor/assets/editor.js:1288
+#: yalla-editor/inc/widgets-academy.php:496 yalla-editor/assets/editor.js:1757
 msgid "Visual"
 msgstr "العنصر المرئي"
 
@@ -7073,7 +7073,7 @@ msgstr "في مسار %s"
 msgid "Yalla Academy header"
 msgstr "رأس Yalla Academy"
 
-#: yalla-academy/inc/header-mode.php:154
+#: yalla-academy/inc/header-mode.php:154 yalla-editor/inc/registry.php:386
 msgid "Automatic"
 msgstr "تلقائي"
 
@@ -7256,7 +7256,7 @@ msgstr "اسم الشركة (يظهر في السياسات)"
 msgid "Save details"
 msgstr "حفظ البيانات"
 
-#: yalla-academy/inc/pages/front.php:188
+#: yalla-academy/inc/pages/front.php:192
 msgid "Note for editors (hidden from visitors):"
 msgstr "ملاحظة للمحررين (مخفية عن الزوار):"
 
@@ -7672,7 +7672,7 @@ msgid "Share on %s"
 msgstr "شارك على %s"
 
 #. Template Name of the theme
-#: yalla-editor/inc/front.php:200
+#: yalla-editor/inc/front.php:201
 msgid "Yalla Editor canvas (no header or footer)"
 msgstr "لوحة Yalla Editor (بدون رأس أو تذييل)"
 
@@ -7741,7 +7741,7 @@ msgstr "أول حرف كبير"
 msgid "Normal"
 msgstr "عادي"
 
-#: yalla-editor/inc/controls.php:567 yalla-editor/assets/editor.js:1277
+#: yalla-editor/inc/controls.php:567 yalla-editor/assets/editor.js:1746
 msgid "Italic"
 msgstr "مائل"
 
@@ -7749,7 +7749,7 @@ msgstr "مائل"
 msgid "Decoration"
 msgstr "زخرفة النص"
 
-#: yalla-editor/inc/controls.php:578 yalla-editor/assets/editor.js:1278
+#: yalla-editor/inc/controls.php:578 yalla-editor/assets/editor.js:1747
 msgid "Underline"
 msgstr "تسطير"
 
@@ -7757,9 +7757,9 @@ msgstr "تسطير"
 msgid "Line through"
 msgstr "يتوسطه خط"
 
-#: yalla-editor/inc/controls.php:598 yalla-editor/inc/registry.php:231
-#: yalla-editor/inc/registry.php:235 yalla-editor/inc/registry.php:476
-#: yalla-editor/inc/registry.php:480 yalla-editor/inc/widgets-basic.php:372
+#: yalla-editor/inc/controls.php:598 yalla-editor/inc/registry.php:229
+#: yalla-editor/inc/registry.php:233 yalla-editor/inc/registry.php:579
+#: yalla-editor/inc/registry.php:583 yalla-editor/inc/widgets-basic.php:372
 #: yalla-editor/inc/widgets-basic.php:482
 msgid "Border"
 msgstr "الحدود"
@@ -7785,7 +7785,8 @@ msgid "Double"
 msgstr "مزدوج"
 
 #: yalla-editor/inc/controls.php:617 yalla-editor/inc/registry.php:158
-#: yalla-editor/inc/registry.php:348 yalla-editor/inc/widgets-basic.php:337
+#: yalla-editor/inc/registry.php:351 yalla-editor/inc/registry.php:440
+#: yalla-editor/inc/widgets-basic.php:337
 #: yalla-editor/inc/widgets-basic.php:702
 #: yalla-editor/inc/widgets-basic.php:775
 msgid "Width"
@@ -7801,11 +7802,11 @@ msgid "Picture"
 msgstr "الصورة"
 
 #: yalla-editor/inc/controls.php:683 yalla-editor/inc/widgets-basic.php:673
-#: yalla-editor/assets/editor.js:1096
+#: yalla-editor/assets/editor.js:1565
 msgid "Top"
 msgstr "الأعلى"
 
-#: yalla-editor/inc/controls.php:684 yalla-editor/assets/editor.js:1096
+#: yalla-editor/inc/controls.php:684 yalla-editor/assets/editor.js:1565
 msgid "Bottom"
 msgstr "الأسفل"
 
@@ -7869,6 +7870,14 @@ msgstr "ثابت"
 msgid "Overlay colour"
 msgstr "لون الطبقة العلوية"
 
+#: yalla-editor/inc/import.php:3439 yalla-editor/inc/widgets-basic.php:198
+msgid "Add your heading here"
+msgstr "أضف عنوانك هنا"
+
+#: yalla-editor/inc/import.php:3507 yalla-editor/inc/widgets-basic.php:417
+msgid "Click here"
+msgstr "انقر هنا"
+
 #: yalla-editor/inc/registry.php:128
 msgid "Margin"
 msgstr "الهامش الخارجي"
@@ -7897,25 +7906,25 @@ msgstr "عرض مخصص"
 msgid "Align self"
 msgstr "محاذاة العنصر نفسه"
 
-#: yalla-editor/inc/registry.php:190 yalla-editor/inc/registry.php:419
-#: yalla-editor/inc/registry.php:434 yalla-editor/inc/widgets-basic.php:33
+#: yalla-editor/inc/registry.php:190 yalla-editor/inc/registry.php:518
+#: yalla-editor/inc/registry.php:534 yalla-editor/inc/widgets-basic.php:33
 #: yalla-editor/inc/widgets-basic.php:672
 #: yalla-editor/inc/widgets-basic.php:782
 #: yalla-editor/inc/widgets-basic.php:1025
-#: yalla-editor/inc/widgets-basic.php:1627 yalla-editor/assets/editor.js:1096
+#: yalla-editor/inc/widgets-basic.php:1627 yalla-editor/assets/editor.js:1565
 msgid "Start"
 msgstr "البداية"
 
-#: yalla-editor/inc/registry.php:192 yalla-editor/inc/registry.php:421
-#: yalla-editor/inc/registry.php:436 yalla-editor/inc/widgets-basic.php:35
+#: yalla-editor/inc/registry.php:192 yalla-editor/inc/registry.php:520
+#: yalla-editor/inc/registry.php:536 yalla-editor/inc/widgets-basic.php:35
 #: yalla-editor/inc/widgets-basic.php:674
 #: yalla-editor/inc/widgets-basic.php:784
 #: yalla-editor/inc/widgets-basic.php:1027
-#: yalla-editor/inc/widgets-basic.php:1629 yalla-editor/assets/editor.js:1096
+#: yalla-editor/inc/widgets-basic.php:1629 yalla-editor/assets/editor.js:1565
 msgid "End"
 msgstr "النهاية"
 
-#: yalla-editor/inc/registry.php:193 yalla-editor/inc/registry.php:437
+#: yalla-editor/inc/registry.php:193 yalla-editor/inc/registry.php:537
 msgid "Stretch"
 msgstr "تمديد"
 
@@ -7927,11 +7936,7 @@ msgstr "الأول"
 msgid "Last"
 msgstr "الأخير"
 
-#: yalla-editor/inc/registry.php:211
-msgid "Z-index (stacking)"
-msgstr "Z-index (ترتيب التراكب)"
-
-#: yalla-editor/inc/registry.php:239 yalla-editor/inc/registry.php:484
+#: yalla-editor/inc/registry.php:237 yalla-editor/inc/registry.php:587
 #: yalla-editor/inc/widgets-basic.php:362
 #: yalla-editor/inc/widgets-basic.php:487
 #: yalla-editor/inc/widgets-basic.php:706
@@ -7940,141 +7945,188 @@ msgstr "Z-index (ترتيب التراكب)"
 msgid "Corner radius"
 msgstr "استدارة الزوايا"
 
-#: yalla-editor/inc/registry.php:248 yalla-editor/inc/registry.php:493
+#: yalla-editor/inc/registry.php:246 yalla-editor/inc/registry.php:596
 #: yalla-editor/inc/widgets-basic.php:377
 #: yalla-editor/inc/widgets-basic.php:507
 msgid "Shadow"
 msgstr "الظل"
 
-#: yalla-editor/inc/registry.php:257
+#: yalla-editor/inc/registry.php:255
 msgid "Visibility"
 msgstr "الظهور"
 
-#: yalla-editor/inc/registry.php:261
+#: yalla-editor/inc/registry.php:259
 msgid "Hide on desktop"
 msgstr "إخفاء على الحاسوب"
 
-#: yalla-editor/inc/registry.php:266
+#: yalla-editor/inc/registry.php:264
 msgid "Hide on tablet"
 msgstr "إخفاء على الجهاز اللوحي"
 
-#: yalla-editor/inc/registry.php:271
+#: yalla-editor/inc/registry.php:269
 msgid "Hide on mobile"
 msgstr "إخفاء على الجوال"
 
-#: yalla-editor/inc/registry.php:278
+#: yalla-editor/inc/registry.php:276
 msgid "Attributes"
 msgstr "السمات"
 
-#: yalla-editor/inc/registry.php:282
+#: yalla-editor/inc/registry.php:280
 msgid "CSS ID (for links to this part: #id)"
 msgstr "معرّف CSS (للروابط إلى هذا الجزء: #id)"
 
-#: yalla-editor/inc/registry.php:288
+#: yalla-editor/inc/registry.php:286
 msgid "CSS classes"
 msgstr "فئات CSS"
 
-#: yalla-editor/inc/registry.php:294
+#: yalla-editor/inc/registry.php:292
 msgid "Name in the navigator"
 msgstr "الاسم في المستكشف"
 
-#: yalla-editor/inc/registry.php:316 yalla-editor/inc/registry.php:513
+#: yalla-editor/inc/registry.php:309
+msgid "Z-index (stacking)"
+msgstr "Z-index (ترتيب التراكب)"
+
+#: yalla-editor/inc/registry.php:335
+msgctxt "where an element is placed in its container"
+msgid "Position"
+msgstr "الموضع"
+
+#: yalla-editor/inc/registry.php:339
+msgid "From the start side"
+msgstr "من جهة البداية"
+
+#: yalla-editor/inc/registry.php:345
+msgid "From the top"
+msgstr "من الأعلى"
+
+#: yalla-editor/inc/registry.php:357
+msgid "Height (empty: as tall as its content)"
+msgstr "الارتفاع (فارغ: بارتفاع محتواه)"
+
+#: yalla-editor/inc/registry.php:378 yalla-editor/inc/registry.php:616
 msgid "Container"
 msgstr "حاوية"
 
-#: yalla-editor/inc/registry.php:323
+#: yalla-editor/inc/registry.php:382
+msgid "Arrangement"
+msgstr "الترتيب"
+
+#: yalla-editor/inc/registry.php:384
+msgid ""
+"Free: drag each element to an exact place, overlapping others if you like."
+msgstr "حر: اسحب كل عنصر إلى مكان محدد، ويمكن أن يتداخل مع غيره إن أردت."
+
+#: yalla-editor/inc/registry.php:387
+msgctxt "arrangement of a container: elements placed anywhere"
+msgid "Free"
+msgstr "حر"
+
+#: yalla-editor/inc/registry.php:392
+msgid "Keep free positions on mobile"
+msgstr "الاحتفاظ بالمواضع الحرة على الجوال"
+
+#: yalla-editor/inc/registry.php:394
+msgid "Off: on mobile the elements stand one under the other."
+msgstr "عند الإيقاف: تظهر العناصر على الجوال واحدًا تحت الآخر."
+
+#: yalla-editor/inc/registry.php:400
+msgid "Height of the free area"
+msgstr "ارتفاع المساحة الحرة"
+
+#: yalla-editor/inc/registry.php:415
 msgid "Flexbox"
 msgstr "Flexbox"
 
-#: yalla-editor/inc/registry.php:329
+#: yalla-editor/inc/registry.php:421
 msgid "Content width"
 msgstr "عرض المحتوى"
 
-#: yalla-editor/inc/registry.php:332
+#: yalla-editor/inc/registry.php:424
 msgid "Boxed"
 msgstr "بعرض محدود"
 
-#: yalla-editor/inc/registry.php:333
+#: yalla-editor/inc/registry.php:425
 msgid "Full width"
 msgstr "عرض كامل"
 
-#: yalla-editor/inc/registry.php:338
+#: yalla-editor/inc/registry.php:430
 msgid "Content width (boxed)"
 msgstr "عرض المحتوى (المحدود)"
 
-#: yalla-editor/inc/registry.php:357
+#: yalla-editor/inc/registry.php:449
 msgid "Minimum height"
 msgstr "الحد الأدنى للارتفاع"
 
-#: yalla-editor/inc/registry.php:380
+#: yalla-editor/inc/registry.php:472
 msgid "Link (the whole container)"
 msgstr "الرابط (الحاوية بالكامل)"
 
-#: yalla-editor/inc/registry.php:387 yalla-editor/inc/widgets-basic.php:973
+#: yalla-editor/inc/registry.php:479 yalla-editor/inc/widgets-basic.php:973
 #: yalla-editor/inc/widgets-basic.php:1061
 msgid "Items"
 msgstr "العناصر"
 
-#: yalla-editor/inc/registry.php:391
+#: yalla-editor/inc/registry.php:483
 msgid "Direction"
 msgstr "الاتجاه"
 
-#: yalla-editor/inc/registry.php:396
+#: yalla-editor/inc/registry.php:491
 msgid "Row"
 msgstr "صف"
 
-#: yalla-editor/inc/registry.php:397
+#: yalla-editor/inc/registry.php:492
 msgid "Column"
 msgstr "عمود"
 
-#: yalla-editor/inc/registry.php:398
+#: yalla-editor/inc/registry.php:493
 msgid "Row, reversed"
 msgstr "صف معكوس"
 
-#: yalla-editor/inc/registry.php:399
+#: yalla-editor/inc/registry.php:494
 msgid "Column, reversed"
 msgstr "عمود معكوس"
 
-#: yalla-editor/inc/registry.php:405 yalla-editor/inc/widgets-basic.php:265
+#: yalla-editor/inc/registry.php:500 yalla-editor/inc/widgets-basic.php:265
 #: yalla-editor/inc/widgets-basic.php:1498
 msgid "Columns"
 msgstr "الأعمدة"
 
-#: yalla-editor/inc/registry.php:415
+#: yalla-editor/inc/registry.php:513
 msgid "Justify content"
 msgstr "توزيع المحتوى"
 
-#: yalla-editor/inc/registry.php:422 yalla-editor/inc/widgets-basic.php:1036
+#: yalla-editor/inc/registry.php:521 yalla-editor/inc/widgets-basic.php:1036
 #: yalla-editor/inc/widgets-basic.php:1539
 #: yalla-editor/inc/widgets-basic.php:1641
 msgid "Space between"
 msgstr "مسافة بينية"
 
-#: yalla-editor/inc/registry.php:423
+#: yalla-editor/inc/registry.php:522
 msgid "Space around"
 msgstr "مسافة حول العناصر"
 
-#: yalla-editor/inc/registry.php:424
+#: yalla-editor/inc/registry.php:523
 msgid "Space evenly"
 msgstr "مسافات متساوية"
 
-#: yalla-editor/inc/registry.php:430
+#: yalla-editor/inc/registry.php:529
 msgid "Align items"
 msgstr "محاذاة العناصر"
 
-#: yalla-editor/inc/registry.php:443
+#: yalla-editor/inc/registry.php:543
 msgid "Gap between items"
 msgstr "المسافة بين العناصر"
 
-#: yalla-editor/inc/registry.php:452 yalla-editor/inc/registry.php:458
+#: yalla-editor/inc/registry.php:552 yalla-editor/inc/registry.php:561
 msgid "Wrap"
 msgstr "الالتفاف"
 
-#: yalla-editor/inc/registry.php:457
+#: yalla-editor/inc/registry.php:560
 msgid "No wrap"
 msgstr "بدون التفاف"
 
-#: yalla-editor/inc/registry.php:505 yalla-editor/inc/widgets-basic.php:230
+#: yalla-editor/inc/registry.php:608 yalla-editor/inc/widgets-basic.php:230
 #: yalla-editor/inc/widgets-basic.php:282
 #: yalla-editor/inc/widgets-basic.php:386
 #: yalla-editor/inc/widgets-basic.php:475
@@ -8085,7 +8137,7 @@ msgstr "بدون التفاف"
 msgid "Text colour"
 msgstr "لون النص"
 
-#: yalla-editor/inc/registry.php:591
+#: yalla-editor/inc/registry.php:694
 msgid ""
 "Scripts and some HTML are removed when you save: your account can’t add "
 "unfiltered HTML."
@@ -8093,7 +8145,7 @@ msgstr ""
 "تُزال السكربتات وبعض أكواد HTML عند الحفظ: لا يمكن لحسابك إضافة HTML غير "
 "مفلتر."
 
-#: yalla-editor/inc/render.php:114
+#: yalla-editor/inc/render.php:121
 msgid ""
 "This section is made for the classic looks. On Yalla Academy, use the Yalla "
 "Academy sections."
@@ -8101,13 +8153,17 @@ msgstr ""
 "هذا القسم مصمم للأشكال الكلاسيكية. في شكل يلا أكاديمي استخدم أقسام يلا "
 "أكاديمي."
 
-#: yalla-editor/inc/rest.php:80
+#: yalla-editor/inc/rest.php:84
 msgid "That version was not found."
 msgstr "لم يُعثر على هذه النسخة."
 
-#: yalla-editor/inc/rest.php:198 yalla-editor/inc/store.php:336
+#: yalla-editor/inc/rest.php:212 yalla-editor/inc/store.php:392
 msgid "This page is too big. Split it into smaller pages."
 msgstr "هذه الصفحة كبيرة جدًا. قسّمها إلى صفحات أصغر."
+
+#: yalla-editor/inc/rest.php:279
+msgid "There is no earlier version of this page to restore."
+msgstr "لا توجد نسخة سابقة من هذه الصفحة لاستعادتها."
 
 #: yalla-editor/inc/screen.php:57
 msgid "This can’t be edited with Yalla Editor."
@@ -8140,44 +8196,44 @@ msgstr "Yalla Editor: %s"
 msgid "Opening Yalla Editor…"
 msgstr "جارٍ فتح Yalla Editor…"
 
-#: yalla-editor/inc/screen.php:163
+#: yalla-editor/inc/screen.php:180
 msgid "Basic"
 msgstr "أساسية"
 
-#: yalla-editor/inc/screen.php:165
+#: yalla-editor/inc/screen.php:182
 msgid "Yalla sections"
 msgstr "أقسام Yalla"
 
-#: yalla-editor/inc/screen.php:225 yalla-editor/inc/screen.php:265
+#: yalla-editor/inc/screen.php:245 yalla-editor/inc/screen.php:285
 #: yalla-editor/assets/gutenberg.js:44
 msgid "Edit with Yalla Editor"
 msgstr "التعديل باستخدام Yalla Editor"
 
-#: yalla-editor/inc/screen.php:227
+#: yalla-editor/inc/screen.php:247
 msgid "Yalla Editor (licence needed)"
 msgstr "Yalla Editor (يتطلب ترخيصًا)"
 
-#: yalla-editor/inc/store.php:331
+#: yalla-editor/inc/store.php:387
 msgid "That page was not found."
 msgstr "لم يُعثر على هذه الصفحة."
 
-#: yalla-editor/inc/store.php:523
+#: yalla-editor/inc/store.php:583
 msgid "Brand text"
 msgstr "نص العلامة"
 
-#: yalla-editor/inc/store.php:533
+#: yalla-editor/inc/store.php:593
 msgid "Muted text"
 msgstr "نص باهت"
 
-#: yalla-editor/inc/store.php:543
+#: yalla-editor/inc/store.php:603
 msgid "Soft background"
 msgstr "خلفية هادئة"
 
-#: yalla-editor/inc/store.php:548
+#: yalla-editor/inc/store.php:608
 msgid "Surface"
 msgstr "السطح"
 
-#: yalla-editor/inc/store.php:553
+#: yalla-editor/inc/store.php:613
 msgid "Lines"
 msgstr "الخطوط الفاصلة"
 
@@ -8196,10 +8252,6 @@ msgstr "متوسط كبير"
 #: yalla-editor/inc/widgets-basic.php:173
 msgid "Full size"
 msgstr "الحجم الكامل"
-
-#: yalla-editor/inc/widgets-basic.php:198
-msgid "Add your heading here"
-msgstr "أضف عنوانك هنا"
 
 #: yalla-editor/inc/widgets-basic.php:221
 msgid "Extra large"
@@ -8252,10 +8304,6 @@ msgstr "الملاءمة"
 #: yalla-editor/inc/widgets-basic.php:353
 msgid "Opacity"
 msgstr "الشفافية"
-
-#: yalla-editor/inc/widgets-basic.php:417
-msgid "Click here"
-msgstr "انقر هنا"
 
 #: yalla-editor/inc/widgets-basic.php:426
 #: yalla-editor/inc/widgets-basic.php:1676
@@ -8582,7 +8630,7 @@ msgstr "لون الحدود"
 msgid "Tabs"
 msgstr "التبويبات"
 
-#: yalla-editor/inc/widgets-basic.php:1121 yalla-editor/assets/editor.js:1254
+#: yalla-editor/inc/widgets-basic.php:1121 yalla-editor/assets/editor.js:1723
 msgid "Across"
 msgstr "أفقي"
 
@@ -8765,7 +8813,7 @@ msgstr "معرض الصور"
 msgid "Gallery"
 msgstr "المعرض"
 
-#: yalla-editor/inc/widgets-basic.php:1493 yalla-editor/assets/editor.js:1229
+#: yalla-editor/inc/widgets-basic.php:1493 yalla-editor/assets/editor.js:1698
 msgid "Pictures"
 msgstr "الصور"
 
@@ -8829,8 +8877,8 @@ msgid "Close button"
 msgstr "زر الإغلاق"
 
 #: yalla-editor/inc/widgets-basic.php:1731
-#: yalla-editor/inc/widgets-basic.php:1737 yalla-editor/assets/editor.js:1285
-#: yalla-editor/assets/editor.js:1286 yalla-editor/assets/editor.js:1294
+#: yalla-editor/inc/widgets-basic.php:1737 yalla-editor/assets/editor.js:1754
+#: yalla-editor/assets/editor.js:1755 yalla-editor/assets/editor.js:1763
 msgid "HTML"
 msgstr "HTML"
 
@@ -9067,7 +9115,7 @@ msgid "Google preview"
 msgstr "معاينة Google"
 
 #: yalla-academy/assets/admin/article-panel.js:243
-#: yalla-editor/assets/editor.js:241 yalla-editor/assets/editor.js:1523
+#: yalla-editor/assets/editor.js:241 yalla-editor/assets/editor.js:2006
 msgid "Mobile"
 msgstr "الجوّال"
 
@@ -9185,7 +9233,7 @@ msgid "Use a different image"
 msgstr "استخدام صورة مختلفة"
 
 #: yalla-academy/assets/admin/article-panel.js:321
-#: yalla-academy/assets/admin/blocks.js:32 yalla-editor/assets/editor.js:1219
+#: yalla-academy/assets/admin/blocks.js:32 yalla-editor/assets/editor.js:1688
 msgid "Remove"
 msgstr "إزالة"
 
@@ -9289,8 +9337,8 @@ msgid "Panel width"
 msgstr "عرض اللوحة"
 
 #: yalla-editor/assets/editor.js:235 yalla-editor/assets/editor.js:248
-#: yalla-editor/assets/editor.js:881 yalla-editor/assets/editor.js:1426
-#: yalla-editor/assets/editor.js:1524
+#: yalla-editor/assets/editor.js:1345 yalla-editor/assets/editor.js:1909
+#: yalla-editor/assets/editor.js:2007
 msgid "Navigator"
 msgstr "المستكشف"
 
@@ -9298,17 +9346,17 @@ msgstr "المستكشف"
 msgid "Preview on"
 msgstr "المعاينة على"
 
-#: yalla-editor/assets/editor.js:241 yalla-editor/assets/editor.js:1522
+#: yalla-editor/assets/editor.js:241 yalla-editor/assets/editor.js:2005
 msgid "Tablet"
 msgstr "الجهاز اللوحي"
 
-#: yalla-editor/assets/editor.js:247 yalla-editor/assets/editor.js:620
-#: yalla-editor/assets/editor.js:1519 yalla-editor/assets/editor.js:1572
+#: yalla-editor/assets/editor.js:247 yalla-editor/assets/editor.js:662
+#: yalla-editor/assets/editor.js:2002 yalla-editor/assets/editor.js:2055
 msgid "Undo"
 msgstr "تراجع"
 
-#: yalla-editor/assets/editor.js:247 yalla-editor/assets/editor.js:1520
-#: yalla-editor/assets/editor.js:1572
+#: yalla-editor/assets/editor.js:247 yalla-editor/assets/editor.js:2003
+#: yalla-editor/assets/editor.js:2055
 msgid "Redo"
 msgstr "إعادة"
 
@@ -9320,7 +9368,7 @@ msgstr "إخفاء اللوحة"
 msgid "More ways to save"
 msgstr "طرق حفظ أخرى"
 
-#: yalla-editor/assets/editor.js:255 yalla-editor/assets/editor.js:1518
+#: yalla-editor/assets/editor.js:255 yalla-editor/assets/editor.js:2001
 msgid "Save draft"
 msgstr "حفظ كمسودة"
 
@@ -9337,16 +9385,17 @@ msgid "Submit for review"
 msgstr "إرسال للمراجعة"
 
 #: yalla-editor/assets/editor.js:258 yalla-editor/assets/editor.js:285
-#: yalla-editor/assets/editor.js:1530
+#: yalla-editor/assets/editor.js:2013
 msgid "View the page"
 msgstr "عرض الصفحة"
 
-#: yalla-editor/assets/editor.js:259 yalla-editor/assets/editor.js:1360
+#: yalla-editor/assets/editor.js:259 yalla-editor/assets/editor.js:1843
 msgid "Open in the WordPress editor"
 msgstr "فتح في محرر WordPress"
 
 #: yalla-editor/assets/editor.js:263 yalla-editor/assets/editor.js:279
-#: yalla-editor/assets/editor.js:1342 yalla-editor/assets/editor.js:1525
+#: yalla-editor/assets/editor.js:1811 yalla-editor/assets/editor.js:2008
+#: yalla-editor/assets/editor.js:2141
 msgid "Page settings"
 msgstr "إعدادات الصفحة"
 
@@ -9358,24 +9407,24 @@ msgstr "تعديلات غير محفوظة"
 msgid "Exit Yalla Editor"
 msgstr "الخروج من Yalla Editor"
 
-#: yalla-editor/assets/editor.js:277 yalla-editor/assets/editor.js:1405
-#: yalla-editor/assets/editor.js:1527
+#: yalla-editor/assets/editor.js:277 yalla-editor/assets/editor.js:1888
+#: yalla-editor/assets/editor.js:2010
 msgid "Saved versions"
 msgstr "النسخ المحفوظة"
 
-#: yalla-editor/assets/editor.js:278 yalla-editor/assets/editor.js:1367
-#: yalla-editor/assets/editor.js:1526
+#: yalla-editor/assets/editor.js:278 yalla-editor/assets/editor.js:1850
+#: yalla-editor/assets/editor.js:2009
 msgid "Site colours"
 msgstr "ألوان الموقع"
 
-#: yalla-editor/assets/editor.js:282 yalla-editor/assets/editor.js:1538
-#: yalla-editor/assets/editor.js:1539
+#: yalla-editor/assets/editor.js:282 yalla-editor/assets/editor.js:2021
+#: yalla-editor/assets/editor.js:2022
 msgid "Search commands"
 msgstr "البحث في الأوامر"
 
-#: yalla-editor/assets/editor.js:283 yalla-editor/assets/editor.js:1531
-#: yalla-editor/assets/editor.js:1576 yalla-editor/assets/editor.js:1579
-#: yalla-editor/assets/editor.js:1580
+#: yalla-editor/assets/editor.js:283 yalla-editor/assets/editor.js:2014
+#: yalla-editor/assets/editor.js:2060 yalla-editor/assets/editor.js:2063
+#: yalla-editor/assets/editor.js:2064
 msgid "Keyboard shortcuts"
 msgstr "اختصارات لوحة المفاتيح"
 
@@ -9419,316 +9468,374 @@ msgstr ""
 "قالب هذه الصفحة لا يعرض محتواها، لذا لا يمكن بناؤها هنا. اختر تخطيطًا آخر من"
 " إعدادات الصفحة."
 
-#: yalla-editor/assets/editor.js:399
+#: yalla-editor/assets/editor.js:414
 msgid "Add a container"
 msgstr "إضافة حاوية"
 
-#: yalla-editor/assets/editor.js:400
+#: yalla-editor/assets/editor.js:415
 msgid "Add a widget"
 msgstr "إضافة عنصر"
 
-#: yalla-editor/assets/editor.js:402
+#: yalla-editor/assets/editor.js:417
 msgid "Drag a widget here, or choose a structure"
 msgstr "اسحب عنصرًا إلى هنا، أو اختر هيكلًا"
 
-#: yalla-editor/assets/editor.js:406
+#: yalla-editor/assets/editor.js:421
 msgid "Grid, %s columns"
 msgstr "شبكة، %s أعمدة"
 
-#: yalla-editor/assets/editor.js:408
+#: yalla-editor/assets/editor.js:423
 msgid "One column"
 msgstr "عمود واحد"
 
-#: yalla-editor/assets/editor.js:408
+#: yalla-editor/assets/editor.js:423
 msgid "%s columns"
 msgstr "%s أعمدة"
 
-#: yalla-editor/assets/editor.js:434 yalla-editor/assets/editor.js:460
+#: yalla-editor/assets/editor.js:449 yalla-editor/assets/editor.js:475
+#: yalla-editor/assets/editor.js:959
 msgid "The page could not be drawn. Check your connection."
 msgstr "تعذّر عرض الصفحة. تحقّق من اتصالك."
 
-#: yalla-editor/assets/editor.js:530
+#: yalla-editor/assets/editor.js:546
 msgid "Drag to move"
 msgstr "اسحب للنقل"
 
-#: yalla-editor/assets/editor.js:534
+#: yalla-editor/assets/editor.js:549
 msgid "Add a container inside"
 msgstr "إضافة حاوية بداخلها"
 
-#: yalla-editor/assets/editor.js:537 yalla-editor/assets/editor.js:870
-#: yalla-editor/assets/editor.js:1319 yalla-editor/assets/editor.js:1573
+#: yalla-editor/assets/editor.js:551 yalla-editor/assets/editor.js:1340
+msgid "Bring forward"
+msgstr "إحضار للأمام"
+
+#: yalla-editor/assets/editor.js:552 yalla-editor/assets/editor.js:1341
+msgid "Send backward"
+msgstr "إرسال للخلف"
+
+#: yalla-editor/assets/editor.js:556 yalla-editor/assets/editor.js:1332
+#: yalla-editor/assets/editor.js:1788 yalla-editor/assets/editor.js:2056
 msgid "Duplicate"
 msgstr "تكرار"
 
-#: yalla-editor/assets/editor.js:538 yalla-editor/assets/editor.js:883
-#: yalla-editor/assets/editor.js:1320 yalla-editor/assets/editor.js:1386
-#: yalla-editor/assets/editor.js:1575
+#: yalla-editor/assets/editor.js:557 yalla-editor/assets/editor.js:1347
+#: yalla-editor/assets/editor.js:1789 yalla-editor/assets/editor.js:1869
+#: yalla-editor/assets/editor.js:2058
 msgid "Delete"
 msgstr "حذف"
 
-#: yalla-editor/assets/editor.js:539 yalla-editor/assets/editor.js:801
+#: yalla-editor/assets/editor.js:558 yalla-editor/assets/editor.js:1258
 msgid "More"
 msgstr "المزيد"
 
-#: yalla-editor/assets/editor.js:620
+#: yalla-editor/assets/editor.js:662
 msgid "%s deleted."
 msgstr "تم حذف %s."
 
-#: yalla-editor/assets/editor.js:624
+#: yalla-editor/assets/editor.js:666
 msgid "Copied."
 msgstr "تم النسخ."
 
-#: yalla-editor/assets/editor.js:733
+#: yalla-editor/assets/editor.js:1141
+msgid "This element is already in front."
+msgstr "هذا العنصر في المقدمة بالفعل."
+
+#: yalla-editor/assets/editor.js:1141
+msgid "This element is already at the back."
+msgstr "هذا العنصر في الخلف بالفعل."
+
+#: yalla-editor/assets/editor.js:1190
 msgid "Back to the widgets"
 msgstr "العودة إلى العناصر"
 
-#: yalla-editor/assets/editor.js:748
+#: yalla-editor/assets/editor.js:1205
 msgid "Elements"
 msgstr "العناصر"
 
-#: yalla-editor/assets/editor.js:749
+#: yalla-editor/assets/editor.js:1206
 msgid "Search widgets…"
 msgstr "ابحث في العناصر…"
 
-#: yalla-editor/assets/editor.js:749 yalla-editor/assets/editor.js:1571
+#: yalla-editor/assets/editor.js:1206 yalla-editor/assets/editor.js:2054
 msgid "Search widgets"
 msgstr "ابحث في العناصر"
 
-#: yalla-editor/assets/editor.js:774
+#: yalla-editor/assets/editor.js:1231
 msgid "Recently used"
 msgstr "المستخدمة مؤخرًا"
 
-#: yalla-editor/assets/editor.js:779
+#: yalla-editor/assets/editor.js:1236
 msgid "No widget matches that search."
 msgstr "لا يوجد عنصر يطابق هذا البحث."
 
-#: yalla-editor/assets/editor.js:784
+#: yalla-editor/assets/editor.js:1241
 msgid ""
 "Drag a widget onto the page, or click it to add it after the selected "
 "element."
 msgstr "اسحب عنصرًا إلى الصفحة، أو اضغط عليه لإضافته بعد العنصر المحدد."
 
-#: yalla-editor/assets/editor.js:805
+#: yalla-editor/assets/editor.js:1262
 msgid "Advanced"
 msgstr "متقدم"
 
-#: yalla-editor/assets/editor.js:856
+#: yalla-editor/assets/editor.js:1289
+msgid ""
+"On mobile, the elements of this container stand one under the other. To "
+"place them here too, turn on “Keep free positions on mobile” in the "
+"container’s settings."
+msgstr ""
+"على الجوال تظهر عناصر هذه الحاوية واحدًا تحت الآخر. لوضعها هنا أيضًا، فعّل "
+"«الاحتفاظ بالمواضع الحرة على الجوال» في إعدادات الحاوية."
+
+#: yalla-editor/assets/editor.js:1318
 msgid "Where this element is"
 msgstr "مكان هذا العنصر"
 
-#: yalla-editor/assets/editor.js:871 yalla-editor/assets/editor.js:1573
+#: yalla-editor/assets/editor.js:1333 yalla-editor/assets/editor.js:2056
 msgid "Copy"
 msgstr "نسخ"
 
-#: yalla-editor/assets/editor.js:872 yalla-editor/assets/editor.js:1573
+#: yalla-editor/assets/editor.js:1334 yalla-editor/assets/editor.js:2056
 msgid "Paste"
 msgstr "لصق"
 
-#: yalla-editor/assets/editor.js:874 yalla-editor/assets/editor.js:1574
+#: yalla-editor/assets/editor.js:1336 yalla-editor/assets/editor.js:2057
 msgid "Copy style"
 msgstr "نسخ التنسيق"
 
-#: yalla-editor/assets/editor.js:875 yalla-editor/assets/editor.js:1574
+#: yalla-editor/assets/editor.js:1337 yalla-editor/assets/editor.js:2057
 msgid "Paste style"
 msgstr "لصق التنسيق"
 
-#: yalla-editor/assets/editor.js:876
+#: yalla-editor/assets/editor.js:1338
 msgid "Reset style"
 msgstr "إعادة ضبط التنسيق"
 
-#: yalla-editor/assets/editor.js:878
+#: yalla-editor/assets/editor.js:1342
 msgid "Select the container"
 msgstr "تحديد الحاوية"
 
-#: yalla-editor/assets/editor.js:901
+#: yalla-editor/assets/editor.js:1365
 msgid "Style copied."
 msgstr "تم نسخ التنسيق."
 
-#: yalla-editor/assets/editor.js:910
+#: yalla-editor/assets/editor.js:1374
 msgid "Copy the style of the same kind of element first."
 msgstr "انسخ أولًا تنسيق عنصر من النوع نفسه."
 
-#: yalla-editor/assets/editor.js:916
+#: yalla-editor/assets/editor.js:1380
 msgid "Style pasted."
 msgstr "تم لصق التنسيق."
 
-#: yalla-editor/assets/editor.js:933 yalla-editor/assets/editor.js:971
+#: yalla-editor/assets/editor.js:1397 yalla-editor/assets/editor.js:1440
 msgid "Reset"
 msgstr "إعادة الضبط"
 
-#: yalla-editor/assets/editor.js:967
+#: yalla-editor/assets/editor.js:1436
 msgid "Change the device"
 msgstr "تغيير الجهاز"
 
-#: yalla-editor/assets/editor.js:1032
+#: yalla-editor/assets/editor.js:1501
 msgid "As on a bigger screen (%s)"
 msgstr "كما على الشاشة الأكبر (%s)"
 
-#: yalla-editor/assets/editor.js:1078 yalla-editor/assets/editor.js:1112
+#: yalla-editor/assets/editor.js:1547 yalla-editor/assets/editor.js:1581
 msgid "Unit"
 msgstr "الوحدة"
 
-#: yalla-editor/assets/editor.js:1096
+#: yalla-editor/assets/editor.js:1565
 msgid "Top start"
 msgstr "أعلى البداية"
 
-#: yalla-editor/assets/editor.js:1096
+#: yalla-editor/assets/editor.js:1565
 msgid "Top end"
 msgstr "أعلى النهاية"
 
-#: yalla-editor/assets/editor.js:1096
+#: yalla-editor/assets/editor.js:1565
 msgid "Bottom end"
 msgstr "أسفل النهاية"
 
-#: yalla-editor/assets/editor.js:1096
+#: yalla-editor/assets/editor.js:1565
 msgid "Bottom start"
 msgstr "أسفل البداية"
 
-#: yalla-editor/assets/editor.js:1110
+#: yalla-editor/assets/editor.js:1579
 msgid "Unlink the sides"
 msgstr "فصل الجوانب"
 
-#: yalla-editor/assets/editor.js:1110
+#: yalla-editor/assets/editor.js:1579
 msgid "Link the sides"
 msgstr "ربط الجوانب"
 
-#: yalla-editor/assets/editor.js:1159
+#: yalla-editor/assets/editor.js:1628
 msgid "As on a bigger screen"
 msgstr "كما على الشاشة الأكبر"
 
-#: yalla-editor/assets/editor.js:1166
+#: yalla-editor/assets/editor.js:1635
 msgid "Pick a colour"
 msgstr "اختر لونًا"
 
-#: yalla-editor/assets/editor.js:1167
+#: yalla-editor/assets/editor.js:1636
 msgid "Colour code"
 msgstr "رمز اللون"
 
-#: yalla-editor/assets/editor.js:1172
+#: yalla-editor/assets/editor.js:1641
 msgid "Global colours"
 msgstr "الألوان العامة"
 
-#: yalla-editor/assets/editor.js:1183 yalla-editor/assets/editor.js:1234
+#: yalla-editor/assets/editor.js:1652 yalla-editor/assets/editor.js:1703
 msgid "Clear"
 msgstr "مسح"
 
-#: yalla-editor/assets/editor.js:1192
+#: yalla-editor/assets/editor.js:1661
 msgid "Search icons…"
 msgstr "ابحث في الأيقونات…"
 
-#: yalla-editor/assets/editor.js:1192
+#: yalla-editor/assets/editor.js:1661
 msgid "Search icons"
 msgstr "ابحث في الأيقونات"
 
-#: yalla-editor/assets/editor.js:1203
+#: yalla-editor/assets/editor.js:1672
 msgid "No icon"
 msgstr "بدون أيقونة"
 
-#: yalla-editor/assets/editor.js:1214
+#: yalla-editor/assets/editor.js:1683
 msgid "Replace"
 msgstr "استبدال"
 
-#: yalla-editor/assets/editor.js:1214
+#: yalla-editor/assets/editor.js:1683
 msgid "Choose"
 msgstr "اختيار"
 
-#: yalla-editor/assets/editor.js:1228
+#: yalla-editor/assets/editor.js:1697
 msgid "%s pictures: change"
 msgstr "%s صور: تغيير"
 
-#: yalla-editor/assets/editor.js:1228
+#: yalla-editor/assets/editor.js:1697
 msgid "Choose pictures"
 msgstr "اختر الصور"
 
-#: yalla-editor/assets/editor.js:1247
+#: yalla-editor/assets/editor.js:1716
 msgid "Open in a new tab"
 msgstr "فتح في تبويب جديد"
 
-#: yalla-editor/assets/editor.js:1247
+#: yalla-editor/assets/editor.js:1716
 msgid "Add nofollow"
 msgstr "إضافة nofollow"
 
-#: yalla-editor/assets/editor.js:1251
+#: yalla-editor/assets/editor.js:1720
 msgid "Edit the shadow"
 msgstr "تعديل الظل"
 
-#: yalla-editor/assets/editor.js:1251
+#: yalla-editor/assets/editor.js:1720
 msgid "Add a shadow"
 msgstr "إضافة ظل"
 
-#: yalla-editor/assets/editor.js:1254
+#: yalla-editor/assets/editor.js:1723
 msgid "Down"
 msgstr "للأسفل"
 
-#: yalla-editor/assets/editor.js:1254
+#: yalla-editor/assets/editor.js:1723
 msgid "Blur"
 msgstr "التمويه"
 
-#: yalla-editor/assets/editor.js:1254
+#: yalla-editor/assets/editor.js:1723
 msgid "Spread"
 msgstr "الانتشار"
 
-#: yalla-editor/assets/editor.js:1264
+#: yalla-editor/assets/editor.js:1733
 msgid "Inside"
 msgstr "للداخل"
 
-#: yalla-editor/assets/editor.js:1265
+#: yalla-editor/assets/editor.js:1734
 msgid "No shadow"
 msgstr "بدون ظل"
 
-#: yalla-editor/assets/editor.js:1276
+#: yalla-editor/assets/editor.js:1745
 msgid "Bold"
 msgstr "عريض"
 
-#: yalla-editor/assets/editor.js:1279
+#: yalla-editor/assets/editor.js:1748
 msgid "Bulleted list"
 msgstr "قائمة نقطية"
 
-#: yalla-editor/assets/editor.js:1280
+#: yalla-editor/assets/editor.js:1749
 msgid "Numbered list"
 msgstr "قائمة مرقّمة"
 
-#: yalla-editor/assets/editor.js:1281
+#: yalla-editor/assets/editor.js:1750
 msgid "Link address"
 msgstr "عنوان الرابط"
 
-#: yalla-editor/assets/editor.js:1282
+#: yalla-editor/assets/editor.js:1751
 msgid "Remove the link"
 msgstr "إزالة الرابط"
 
-#: yalla-editor/assets/editor.js:1283
+#: yalla-editor/assets/editor.js:1752
 msgid "Clear formatting"
 msgstr "مسح التنسيق"
 
-#: yalla-editor/assets/editor.js:1295
+#: yalla-editor/assets/editor.js:1764
 msgid "Something went wrong. Try again."
 msgstr "حدث خطأ. حاول مرة أخرى."
 
-#: yalla-editor/assets/editor.js:1314
+#: yalla-editor/assets/editor.js:1783
 msgid "Item %s"
 msgstr "العنصر %s"
 
-#: yalla-editor/assets/editor.js:1336
+#: yalla-editor/assets/editor.js:1805
 msgid "Add an item"
 msgstr "إضافة عنصر"
 
-#: yalla-editor/assets/editor.js:1345
+#: yalla-editor/assets/editor.js:1814
 msgid "Default (with the theme’s page title)"
 msgstr "افتراضي (مع عنوان الصفحة من القالب)"
 
-#: yalla-editor/assets/editor.js:1345
+#: yalla-editor/assets/editor.js:1814
 msgid "Full width (header and footer, no title)"
 msgstr "عرض كامل (مع الرأس والتذييل، بدون عنوان)"
 
-#: yalla-editor/assets/editor.js:1345
+#: yalla-editor/assets/editor.js:1814
 msgid "Canvas (only this page, no header or footer)"
 msgstr "لوحة فارغة (هذه الصفحة فقط، بدون رأس أو تذييل)"
 
-#: yalla-editor/assets/editor.js:1351
+#: yalla-editor/assets/editor.js:1820
 msgid "Page layout"
 msgstr "تخطيط الصفحة"
 
-#: yalla-editor/assets/editor.js:1354
+#: yalla-editor/assets/editor.js:1826
+msgid ""
+"The page’s content from before its first save here is kept. You can put it "
+"back; this layout is kept too and comes back when you save here again."
+msgstr ""
+"محتوى الصفحة قبل أول حفظ هنا محفوظ، ويمكنك إعادته؛ وهذا التصميم محفوظ أيضًا "
+"ويعود عندما تحفظ هنا مرة أخرى."
+
+#: yalla-editor/assets/editor.js:1827
+msgid "Go back to the original content"
+msgstr "العودة إلى المحتوى الأصلي"
+
+#: yalla-editor/assets/editor.js:1828
+msgid ""
+"Put the page’s original content back? The site shows it again instead of "
+"this layout."
+msgstr ""
+"هل تريد إعادة المحتوى الأصلي للصفحة؟ سيعرضه الموقع مرة أخرى بدلًا من هذا "
+"التصميم."
+
+#: yalla-editor/assets/editor.js:1829
+msgid "Putting the original content back…"
+msgstr "جارٍ إعادة المحتوى الأصلي…"
+
+#: yalla-editor/assets/editor.js:1832
+msgid "The original content is back."
+msgstr "عاد المحتوى الأصلي."
+
+#: yalla-editor/assets/editor.js:1834
+msgid "That did not work. Try again."
+msgstr "لم تنجح العملية. حاول مرة أخرى."
+
+#: yalla-editor/assets/editor.js:1837
 msgid ""
 "This page shows its Yalla Editor layout. You can show the page’s own content"
 " instead; the layout is kept and comes back when you save here again."
@@ -9736,19 +9843,19 @@ msgstr ""
 "هذه الصفحة تعرض تصميمها من Yalla Editor. يمكنك عرض محتوى الصفحة الأصلي بدلًا"
 " منه؛ سيُحفظ التصميم ويعود عندما تحفظ هنا مرة أخرى."
 
-#: yalla-editor/assets/editor.js:1355 yalla-editor/assets/gutenberg.js:45
+#: yalla-editor/assets/editor.js:1838 yalla-editor/assets/gutenberg.js:45
 msgid "Show the page’s own content instead"
 msgstr "عرض محتوى الصفحة الأصلي بدلًا منه"
 
-#: yalla-editor/assets/editor.js:1356
+#: yalla-editor/assets/editor.js:1839
 msgid "Show the page’s own content instead of this layout?"
 msgstr "هل تريد عرض محتوى الصفحة الأصلي بدلًا من هذا التصميم؟"
 
-#: yalla-editor/assets/editor.js:1361
+#: yalla-editor/assets/editor.js:1844
 msgid "Back to the list"
 msgstr "العودة إلى القائمة"
 
-#: yalla-editor/assets/editor.js:1369
+#: yalla-editor/assets/editor.js:1852
 msgid ""
 "Global colours can be picked in every colour setting. The theme’s colours "
 "follow Customizer › Yalla theme › Style."
@@ -9756,35 +9863,35 @@ msgstr ""
 "يمكن اختيار الألوان العامة في كل إعداد للون. ألوان القالب تتبع التخصيص › "
 "قالب Yalla › الأسلوب."
 
-#: yalla-editor/assets/editor.js:1375
+#: yalla-editor/assets/editor.js:1858
 msgid "Theme"
 msgstr "القالب"
 
-#: yalla-editor/assets/editor.js:1390
+#: yalla-editor/assets/editor.js:1873
 msgid "Your colours"
 msgstr "ألوانك"
 
-#: yalla-editor/assets/editor.js:1393
+#: yalla-editor/assets/editor.js:1876
 msgid "Add a colour"
 msgstr "إضافة لون"
 
-#: yalla-editor/assets/editor.js:1393
+#: yalla-editor/assets/editor.js:1876
 msgid "New colour"
 msgstr "لون جديد"
 
-#: yalla-editor/assets/editor.js:1394
+#: yalla-editor/assets/editor.js:1877
 msgid "Save the colours"
 msgstr "حفظ الألوان"
 
-#: yalla-editor/assets/editor.js:1395
+#: yalla-editor/assets/editor.js:1878
 msgid "Colours saved."
 msgstr "تم حفظ الألوان."
 
-#: yalla-editor/assets/editor.js:1395
+#: yalla-editor/assets/editor.js:1878
 msgid "Not saved."
 msgstr "لم يُحفظ."
 
-#: yalla-editor/assets/editor.js:1407
+#: yalla-editor/assets/editor.js:1890
 msgid ""
 "Each save keeps the version before it. Opening one puts it on the page here;"
 " save to keep it."
@@ -9792,81 +9899,113 @@ msgstr ""
 "كل حفظ يحتفظ بالنسخة التي قبله. فتح نسخة يضعها على الصفحة هنا؛ احفظ للإبقاء "
 "عليها."
 
-#: yalla-editor/assets/editor.js:1408
+#: yalla-editor/assets/editor.js:1891
 msgid "No earlier versions yet."
 msgstr "لا توجد نسخ سابقة بعد."
 
-#: yalla-editor/assets/editor.js:1413
+#: yalla-editor/assets/editor.js:1896
 msgid "That version is on the page. Save to keep it."
 msgstr "تلك النسخة الآن على الصفحة. احفظ للإبقاء عليها."
 
-#: yalla-editor/assets/editor.js:1413
+#: yalla-editor/assets/editor.js:1896
 msgid "Not found."
 msgstr "غير موجود."
 
-#: yalla-editor/assets/editor.js:1434
+#: yalla-editor/assets/editor.js:1917
 msgid "Fold"
 msgstr "طيّ"
 
-#: yalla-editor/assets/editor.js:1434
+#: yalla-editor/assets/editor.js:1917
 msgid "Unfold"
 msgstr "توسيع"
 
-#: yalla-editor/assets/editor.js:1462
+#: yalla-editor/assets/editor.js:1945
 msgid "The page is empty."
 msgstr "الصفحة فارغة."
 
-#: yalla-editor/assets/editor.js:1528 yalla-editor/assets/editor.js:1575
+#: yalla-editor/assets/editor.js:2011 yalla-editor/assets/editor.js:2058
 msgid "Show or hide the panel"
 msgstr "إظهار أو إخفاء اللوحة"
 
-#: yalla-editor/assets/editor.js:1529
+#: yalla-editor/assets/editor.js:2012
 msgid "Light or dark look"
 msgstr "الشكل الفاتح أو الداكن"
 
-#: yalla-editor/assets/editor.js:1535
+#: yalla-editor/assets/editor.js:2018
 msgid "Add: %s"
 msgstr "إضافة: %s"
 
-#: yalla-editor/assets/editor.js:1539
+#: yalla-editor/assets/editor.js:2022
 msgid "Search widgets and actions…"
 msgstr "ابحث في العناصر والأوامر…"
 
-#: yalla-editor/assets/editor.js:1552
+#: yalla-editor/assets/editor.js:2035
 msgid "Nothing matches that search."
 msgstr "لا توجد نتائج لهذا البحث."
 
-#: yalla-editor/assets/editor.js:1571
+#: yalla-editor/assets/editor.js:2054
 msgid "Save"
 msgstr "حفظ"
 
-#: yalla-editor/assets/editor.js:1571
+#: yalla-editor/assets/editor.js:2054
 msgid "Search widgets and actions"
 msgstr "البحث في العناصر والأوامر"
 
-#: yalla-editor/assets/editor.js:1576
+#: yalla-editor/assets/editor.js:2059
+msgid "Move a freely placed element by 1 px"
+msgstr "تحريك عنصر حر بمقدار 1 px"
+
+#: yalla-editor/assets/editor.js:2059
+msgid "Arrows"
+msgstr "الأسهم"
+
+#: yalla-editor/assets/editor.js:2059
+msgid "Move it by 10 px"
+msgstr "تحريكه بمقدار 10 px"
+
+#: yalla-editor/assets/editor.js:2060
 msgid "Clear the selection"
 msgstr "إلغاء التحديد"
 
-#: yalla-editor/assets/editor.js:1595
+#: yalla-editor/assets/editor.js:2079
 msgid "Saving…"
 msgstr "جارٍ الحفظ…"
 
-#: yalla-editor/assets/editor.js:1605
+#: yalla-editor/assets/editor.js:2089
 msgid "Draft saved."
 msgstr "تم حفظ المسودة."
 
-#: yalla-editor/assets/editor.js:1605
+#: yalla-editor/assets/editor.js:2089
 msgid "Saved. The page is live."
 msgstr "تم الحفظ. الصفحة منشورة الآن."
 
-#: yalla-editor/assets/editor.js:1605
+#: yalla-editor/assets/editor.js:2089
 msgid "Saved."
 msgstr "تم الحفظ."
 
-#: yalla-editor/assets/editor.js:1609
+#: yalla-editor/assets/editor.js:2093
 msgid "Not saved. Check your connection and try again."
 msgstr "لم يُحفظ. تحقّق من اتصالك وحاول مرة أخرى."
+
+#: yalla-editor/assets/editor.js:2146
+msgid "This page’s template sections were turned into Yalla Editor sections."
+msgstr "حُوّلت أقسام قالب هذه الصفحة إلى أقسام Yalla Editor."
+
+#: yalla-editor/assets/editor.js:2147
+msgid "This page’s blocks were turned into Yalla Editor elements."
+msgstr "حُوّلت مكوّنات هذه الصفحة إلى عناصر Yalla Editor."
+
+#: yalla-editor/assets/editor.js:2148
+msgid "This page’s Elementor layout was turned into Yalla Editor elements."
+msgstr "حُوّل تصميم Elementor لهذه الصفحة إلى عناصر Yalla Editor."
+
+#: yalla-editor/assets/editor.js:2149
+msgid "This page’s content was turned into Yalla Editor elements."
+msgstr "حُوّل محتوى هذه الصفحة إلى عناصر Yalla Editor."
+
+#: yalla-editor/assets/editor.js:2151
+msgid "The site keeps showing the original until you save."
+msgstr "يظل الموقع يعرض الأصل حتى تحفظ."
 
 #: yalla-editor/assets/gutenberg.js:25
 msgid "Untitled page"

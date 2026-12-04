@@ -28,7 +28,7 @@
 .ye-tools-t svg{width:14px;height:14px;opacity:.8}
 .ye-tools button{appearance:none;border:0;background:none;color:inherit;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;cursor:pointer;padding:0;opacity:.85;transition:background-color .12s,opacity .12s}
 .ye-tools button:hover,.ye-tools button:focus-visible{background:rgba(255,255,255,.16);opacity:1;outline:0}
-.ye-tools button[draggable="true"]{cursor:grab}
+.ye-tools .ye-tools-grab,.ye-tools-t{cursor:grab}
 .ye-tools svg{width:16px;height:16px;fill:currentColor}
 
 /* Where a dragged element goes */
@@ -67,3 +67,33 @@
 /* A classic section on the Yalla Academy look */
 .ye-look-note{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:8px 12px;border:1px solid #fde68a;border-radius:8px;background:#fffbeb;color:#92400e;font:500 12.5px/1.4 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
 .ye-look-note svg{flex:none;fill:currentColor}
+
+/* Dragging: the element being moved, and no text selected meanwhile */
+.ye-editing .ye-lifting{opacity:.35;pointer-events:none}
+html.ye-moving,html.ye-moving *{-webkit-user-select:none!important;user-select:none!important;cursor:grabbing!important}
+html.ye-moving.is-rs-ns *{cursor:ns-resize!important}
+html.ye-moving.is-rs-ew *{cursor:ew-resize!important}
+html.ye-moving.is-rs-nesw *{cursor:nesw-resize!important}
+html.ye-moving.is-rs-nwse *{cursor:nwse-resize!important}
+
+/* Free arrangement: elements are moved where they are */
+@media (min-width:768px){.ye-editing .ye-con-free > .ye-con-in > [data-ye-id]{cursor:move}}
+@media (max-width:767px){.ye-editing .ye-con-free.ye-free-m > .ye-con-in > [data-ye-id]{cursor:move}}
+.ye-editing .ye-con.ye-con-free > .ye-con-in:empty{display:flex;min-height:160px}
+.ye-guides{position:absolute;left:0;top:0;width:0;height:0;z-index:2147482600;pointer-events:none}
+.ye-guide{position:absolute;background:#2563eb}
+.ye-ruler{position:absolute;border:0 dashed #2563eb}
+.ye-ruler.is-h{border-top-width:1px}
+.ye-ruler.is-v{border-left-width:1px}
+.ye-guide-n{position:absolute;transform:translate(-50%,-50%);padding:2px 6px;border-radius:5px;background:#18181b;color:#fafafa;font:600 10.5px/1.3 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;white-space:nowrap;direction:ltr;font-variant-numeric:tabular-nums}
+.ye-rs-box{position:absolute;z-index:2147481900;pointer-events:none}
+.ye-rs-box[hidden]{display:none}
+.ye-rs{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;background:#fff;border:1.5px solid #2563eb;border-radius:3px;pointer-events:auto;box-sizing:border-box}
+.ye-rs-nw{left:0;top:0;cursor:nwse-resize}
+.ye-rs-n{left:50%;top:0;cursor:ns-resize}
+.ye-rs-ne{left:100%;top:0;cursor:nesw-resize}
+.ye-rs-e{left:100%;top:50%;cursor:ew-resize}
+.ye-rs-se{left:100%;top:100%;cursor:nwse-resize}
+.ye-rs-s{left:50%;top:100%;cursor:ns-resize}
+.ye-rs-sw{left:0;top:100%;cursor:nesw-resize}
+.ye-rs-w{left:0;top:50%;cursor:ew-resize}

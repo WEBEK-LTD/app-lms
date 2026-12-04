@@ -37,6 +37,10 @@ function yacp_is_block_canvas( $id ) {
 	if ( 'designed' !== get_post_meta( $id, '_yac_setup_layout', true ) ) {
 		return false;
 	}
+	// A page shown from its Yalla Editor layout draws its own sections.
+	if ( function_exists( 'yalla_editor_shows' ) && yalla_editor_shows( $id ) ) {
+		return false;
+	}
 	return ! ( did_action( 'elementor/loaded' ) && 'builder' === get_post_meta( $id, '_elementor_edit_mode', true ) );
 }
 

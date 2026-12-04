@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Yalla 1.5.1\n"
+"Project-Id-Version: Yalla 1.5.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yalla\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T23:32:51+00:00\n"
+"POT-Creation-Date: 2026-12-04T02:24:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: yalla\n"
@@ -212,7 +212,7 @@ msgstr ""
 #: inc/elementor/class-yalla-theme-widget-courses.php:79
 #: yalla-editor/inc/widgets-basic.php:1388
 #: yalla-editor/inc/widgets-yalla.php:611
-#: yalla-editor/assets/editor.js:1383
+#: yalla-editor/assets/editor.js:1866
 msgid "Name"
 msgstr ""
 
@@ -404,10 +404,10 @@ msgstr ""
 #: inc/templates.php:812
 #: yalla-academy/inc/contact.php:187
 #: yalla-editor/inc/widgets-basic.php:1719
-#: yalla-editor/assets/editor.js:934
-#: yalla-editor/assets/editor.js:1426
-#: yalla-editor/assets/editor.js:1580
-#: yalla-editor/assets/editor.js:1618
+#: yalla-editor/assets/editor.js:1398
+#: yalla-editor/assets/editor.js:1909
+#: yalla-editor/assets/editor.js:2064
+#: yalla-editor/assets/editor.js:2102
 msgid "Close"
 msgstr ""
 
@@ -569,7 +569,7 @@ msgstr ""
 #: yalla-editor/inc/controls.php:562
 #: yalla-editor/inc/widgets-academy.php:244
 #: yalla-editor/inc/widgets-basic.php:765
-#: yalla-editor/assets/editor.js:805
+#: yalla-editor/assets/editor.js:1262
 msgid "Style"
 msgstr ""
 
@@ -1113,7 +1113,7 @@ msgstr ""
 
 #: inc/customizer.php:456
 #: yalla-editor/inc/screen.php:107
-#: yalla-editor/inc/screen.php:243
+#: yalla-editor/inc/screen.php:263
 #: yalla-editor/assets/editor.js:268
 #: yalla-editor/assets/gutenberg.js:47
 msgid "Yalla Editor"
@@ -1536,8 +1536,9 @@ msgstr ""
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-products.php:115
 #: yalla-editor/inc/registry.php:124
 #: yalla-editor/inc/registry.php:154
-#: yalla-editor/inc/registry.php:320
-#: yalla-editor/inc/screen.php:162
+#: yalla-editor/inc/registry.php:213
+#: yalla-editor/inc/registry.php:411
+#: yalla-editor/inc/screen.php:179
 #: yalla-editor/inc/widgets-academy.php:692
 #: yalla-editor/inc/widgets-academy.php:758
 #: yalla-editor/inc/widgets-basic.php:1012
@@ -1566,7 +1567,7 @@ msgstr ""
 #: inc/elementor/class-yalla-theme-widget-courses.php:54
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-courses.php:118
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-products.php:120
-#: yalla-editor/inc/registry.php:324
+#: yalla-editor/inc/registry.php:416
 #: yalla-editor/inc/widgets-academy.php:696
 #: yalla-editor/inc/widgets-academy.php:762
 #: yalla-editor/inc/widgets-yalla.php:592
@@ -1650,8 +1651,8 @@ msgstr ""
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-bento.php:145
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-cta.php:68
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:86
-#: yalla-editor/inc/registry.php:501
-#: yalla-editor/inc/store.php:528
+#: yalla-editor/inc/registry.php:604
+#: yalla-editor/inc/store.php:588
 #: yalla-editor/inc/widgets-academy.php:306
 #: yalla-editor/inc/widgets-academy.php:443
 #: yalla-editor/inc/widgets-academy.php:874
@@ -1702,7 +1703,7 @@ msgstr ""
 #: yalla-editor/inc/widgets-basic.php:1597
 #: yalla-editor/inc/widgets-yalla.php:1455
 #: yalla-editor/inc/widgets-yalla.php:1466
-#: yalla-editor/assets/editor.js:1281
+#: yalla-editor/assets/editor.js:1750
 msgid "Link"
 msgstr ""
 
@@ -1725,10 +1726,10 @@ msgstr ""
 #: inc/elementor/class-yalla-theme-widget-cta.php:84
 #: inc/elementor/class-yalla-theme-widget.php:179
 #: yalla-editor/inc/controls.php:647
-#: yalla-editor/inc/registry.php:221
-#: yalla-editor/inc/registry.php:225
-#: yalla-editor/inc/registry.php:466
-#: yalla-editor/inc/registry.php:470
+#: yalla-editor/inc/registry.php:219
+#: yalla-editor/inc/registry.php:223
+#: yalla-editor/inc/registry.php:569
+#: yalla-editor/inc/registry.php:573
 #: yalla-editor/inc/widgets-basic.php:1639
 #: yalla-editor/inc/widgets-basic.php:1705
 #: yalla-editor/inc/widgets-yalla.php:122
@@ -1739,7 +1740,7 @@ msgstr ""
 #: inc/elementor/class-yalla-theme-widget-cta.php:86
 #: inc/elementor/class-yalla-theme-widget.php:183
 #: yalla-academy/inc/contact-admin.php:275
-#: yalla-editor/inc/store.php:538
+#: yalla-editor/inc/store.php:598
 #: yalla-editor/inc/widgets-yalla.php:126
 #: yalla-editor/inc/widgets-yalla.php:1473
 msgid "Panel"
@@ -1977,7 +1978,7 @@ msgstr ""
 #: yalla-editor/inc/widgets-yalla.php:397
 #: yalla-editor/inc/widgets-yalla.php:709
 #: yalla-editor/inc/widgets-yalla.php:1325
-#: yalla-editor/assets/editor.js:1350
+#: yalla-editor/assets/editor.js:1819
 msgid "Title"
 msgstr ""
 
@@ -2326,9 +2327,9 @@ msgstr ""
 #: yalla-editor/inc/widgets-basic.php:627
 #: yalla-editor/inc/widgets-yalla.php:124
 #: yalla-editor/inc/widgets-yalla.php:134
-#: yalla-editor/assets/editor.js:1029
-#: yalla-editor/assets/editor.js:1159
-#: yalla-editor/assets/editor.js:1170
+#: yalla-editor/assets/editor.js:1498
+#: yalla-editor/assets/editor.js:1628
+#: yalla-editor/assets/editor.js:1639
 msgid "Default"
 msgstr ""
 
@@ -2358,7 +2359,7 @@ msgstr ""
 #: yalla-editor/inc/widgets-academy.php:282
 #: yalla-editor/inc/widgets-basic.php:1530
 #: yalla-editor/inc/widgets-yalla.php:136
-#: yalla-editor/assets/editor.js:1189
+#: yalla-editor/assets/editor.js:1658
 msgid "None"
 msgstr ""
 
@@ -3441,6 +3442,7 @@ msgstr ""
 #: yalla-academy/inc/pages/registry.php:229
 #: yalla-academy/inc/pages/registry.php:241
 #: yalla-academy/inc/pages/registry.php:253
+#: yalla-editor/inc/import.php:2683
 msgid "Legal"
 msgstr ""
 
@@ -3571,7 +3573,7 @@ msgstr ""
 #: inc/starter.php:397
 #: search.php:147
 #: yalla-academy/inc/pages/admin.php:140
-#: yalla-editor/assets/editor.js:857
+#: yalla-editor/assets/editor.js:1319
 msgid "Page"
 msgstr ""
 
@@ -3593,7 +3595,7 @@ msgstr ""
 
 #: inc/starter.php:407
 #: yalla-academy/inc/pages/admin.php:156
-#: yalla-editor/assets/editor.js:934
+#: yalla-editor/assets/editor.js:1398
 msgid "Edit"
 msgstr ""
 
@@ -3768,7 +3770,7 @@ msgstr ""
 #: yalla-academy/archive.php:41
 #: yalla-academy/home.php:78
 #: yalla-academy/inc/elementor/class-yalla-ac-widget-base.php:157
-#: yalla-academy/inc/pages/front.php:228
+#: yalla-academy/inc/pages/front.php:232
 #: yalla-editor/inc/widgets-academy.php:121
 msgid "Previous"
 msgstr ""
@@ -3778,7 +3780,7 @@ msgstr ""
 #: yalla-academy/archive.php:42
 #: yalla-academy/home.php:79
 #: yalla-academy/inc/elementor/class-yalla-ac-widget-base.php:157
-#: yalla-academy/inc/pages/front.php:228
+#: yalla-academy/inc/pages/front.php:232
 #: yalla-editor/inc/widgets-academy.php:121
 msgid "Next"
 msgstr ""
@@ -4111,7 +4113,7 @@ msgstr ""
 #: inc/templates.php:790
 #: yalla-academy/assets/admin/article-panel.js:242
 #: yalla-editor/assets/editor.js:241
-#: yalla-editor/assets/editor.js:1521
+#: yalla-editor/assets/editor.js:2004
 msgid "Desktop"
 msgstr ""
 
@@ -4372,10 +4374,12 @@ msgid "Full width (for page builders)"
 msgstr ""
 
 #: page-templates/instructors.php:34
+#: yalla-editor/inc/import.php:2656
 msgid "Our instructors"
 msgstr ""
 
 #: page-templates/instructors.php:36
+#: yalla-editor/inc/import.php:2658
 msgid "Every instructor still practises what they teach."
 msgstr ""
 
@@ -5275,7 +5279,7 @@ msgstr ""
 
 #: template-parts/page/faq.php:31
 #: template-parts/page/faq.php:39
-#: yalla-editor/inc/screen.php:164
+#: yalla-editor/inc/screen.php:181
 msgid "General"
 msgstr ""
 
@@ -5317,7 +5321,7 @@ msgid "Your courses, certificates and orders"
 msgstr ""
 
 #: template-parts/quick-links.php:20
-#: yalla-editor/assets/editor.js:1412
+#: yalla-editor/assets/editor.js:1895
 msgid "Open"
 msgstr ""
 
@@ -5506,15 +5510,15 @@ msgid "Short line"
 msgstr ""
 
 #: yalla-academy/inc/contact-admin.php:155
-#: yalla-editor/assets/editor.js:535
-#: yalla-editor/assets/editor.js:879
-#: yalla-editor/assets/editor.js:1318
+#: yalla-editor/assets/editor.js:554
+#: yalla-editor/assets/editor.js:1343
+#: yalla-editor/assets/editor.js:1787
 msgid "Move up"
 msgstr ""
 
 #: yalla-academy/inc/contact-admin.php:155
-#: yalla-editor/assets/editor.js:536
-#: yalla-editor/assets/editor.js:880
+#: yalla-editor/assets/editor.js:555
+#: yalla-editor/assets/editor.js:1344
 msgid "Move down"
 msgstr ""
 
@@ -5605,9 +5609,9 @@ msgstr ""
 #: yalla-editor/inc/controls.php:657
 #: yalla-editor/inc/controls.php:663
 #: yalla-editor/inc/widgets-basic.php:820
-#: yalla-editor/assets/editor.js:1259
-#: yalla-editor/assets/editor.js:1261
-#: yalla-editor/assets/editor.js:1382
+#: yalla-editor/assets/editor.js:1728
+#: yalla-editor/assets/editor.js:1730
+#: yalla-editor/assets/editor.js:1865
 msgid "Colour"
 msgstr ""
 
@@ -5842,7 +5846,7 @@ msgid "Settings of the Yalla Academy look. They apply when Yalla theme › Style
 msgstr ""
 
 #: yalla-academy/inc/customizer.php:173
-#: yalla-editor/inc/store.php:518
+#: yalla-editor/inc/store.php:578
 msgid "Brand"
 msgstr ""
 
@@ -6138,7 +6142,7 @@ msgstr ""
 #: yalla-editor/inc/widgets-basic.php:716
 #: yalla-editor/inc/widgets-basic.php:1071
 #: yalla-academy/assets/admin/article-panel.js:330
-#: yalla-editor/assets/editor.js:805
+#: yalla-editor/assets/editor.js:1262
 msgid "Content"
 msgstr ""
 
@@ -6386,7 +6390,7 @@ msgid "Yalla Academy Heading"
 msgstr ""
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-heading.php:59
-#: yalla-editor/inc/registry.php:366
+#: yalla-editor/inc/registry.php:458
 #: yalla-editor/inc/widgets-academy.php:561
 #: yalla-editor/inc/widgets-basic.php:208
 msgid "HTML tag"
@@ -6404,8 +6408,8 @@ msgstr ""
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-heading.php:77
 #: yalla-editor/inc/controls.php:682
 #: yalla-editor/inc/registry.php:191
-#: yalla-editor/inc/registry.php:420
-#: yalla-editor/inc/registry.php:435
+#: yalla-editor/inc/registry.php:519
+#: yalla-editor/inc/registry.php:535
 #: yalla-editor/inc/widgets-academy.php:575
 #: yalla-editor/inc/widgets-basic.php:34
 #: yalla-editor/inc/widgets-basic.php:783
@@ -6508,7 +6512,7 @@ msgstr ""
 
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-hero.php:166
 #: yalla-editor/inc/widgets-academy.php:496
-#: yalla-editor/assets/editor.js:1288
+#: yalla-editor/assets/editor.js:1757
 msgid "Visual"
 msgstr ""
 
@@ -6815,6 +6819,7 @@ msgid "Yalla Academy header"
 msgstr ""
 
 #: yalla-academy/inc/header-mode.php:154
+#: yalla-editor/inc/registry.php:386
 msgid "Automatic"
 msgstr ""
 
@@ -6970,7 +6975,7 @@ msgstr ""
 msgid "Save details"
 msgstr ""
 
-#: yalla-academy/inc/pages/front.php:188
+#: yalla-academy/inc/pages/front.php:192
 msgid "Note for editors (hidden from visitors):"
 msgstr ""
 
@@ -7374,7 +7379,7 @@ msgid "Share on %s"
 msgstr ""
 
 #. Template Name of the theme
-#: yalla-editor/inc/front.php:200
+#: yalla-editor/inc/front.php:201
 msgid "Yalla Editor canvas (no header or footer)"
 msgstr ""
 
@@ -7447,7 +7452,7 @@ msgid "Normal"
 msgstr ""
 
 #: yalla-editor/inc/controls.php:567
-#: yalla-editor/assets/editor.js:1277
+#: yalla-editor/assets/editor.js:1746
 msgid "Italic"
 msgstr ""
 
@@ -7456,7 +7461,7 @@ msgid "Decoration"
 msgstr ""
 
 #: yalla-editor/inc/controls.php:578
-#: yalla-editor/assets/editor.js:1278
+#: yalla-editor/assets/editor.js:1747
 msgid "Underline"
 msgstr ""
 
@@ -7465,10 +7470,10 @@ msgid "Line through"
 msgstr ""
 
 #: yalla-editor/inc/controls.php:598
-#: yalla-editor/inc/registry.php:231
-#: yalla-editor/inc/registry.php:235
-#: yalla-editor/inc/registry.php:476
-#: yalla-editor/inc/registry.php:480
+#: yalla-editor/inc/registry.php:229
+#: yalla-editor/inc/registry.php:233
+#: yalla-editor/inc/registry.php:579
+#: yalla-editor/inc/registry.php:583
 #: yalla-editor/inc/widgets-basic.php:372
 #: yalla-editor/inc/widgets-basic.php:482
 msgid "Border"
@@ -7500,7 +7505,8 @@ msgstr ""
 
 #: yalla-editor/inc/controls.php:617
 #: yalla-editor/inc/registry.php:158
-#: yalla-editor/inc/registry.php:348
+#: yalla-editor/inc/registry.php:351
+#: yalla-editor/inc/registry.php:440
 #: yalla-editor/inc/widgets-basic.php:337
 #: yalla-editor/inc/widgets-basic.php:702
 #: yalla-editor/inc/widgets-basic.php:775
@@ -7519,12 +7525,12 @@ msgstr ""
 
 #: yalla-editor/inc/controls.php:683
 #: yalla-editor/inc/widgets-basic.php:673
-#: yalla-editor/assets/editor.js:1096
+#: yalla-editor/assets/editor.js:1565
 msgid "Top"
 msgstr ""
 
 #: yalla-editor/inc/controls.php:684
-#: yalla-editor/assets/editor.js:1096
+#: yalla-editor/assets/editor.js:1565
 msgid "Bottom"
 msgstr ""
 
@@ -7591,6 +7597,16 @@ msgstr ""
 msgid "Overlay colour"
 msgstr ""
 
+#: yalla-editor/inc/import.php:3439
+#: yalla-editor/inc/widgets-basic.php:198
+msgid "Add your heading here"
+msgstr ""
+
+#: yalla-editor/inc/import.php:3507
+#: yalla-editor/inc/widgets-basic.php:417
+msgid "Click here"
+msgstr ""
+
 #: yalla-editor/inc/registry.php:128
 msgid "Margin"
 msgstr ""
@@ -7621,31 +7637,31 @@ msgid "Align self"
 msgstr ""
 
 #: yalla-editor/inc/registry.php:190
-#: yalla-editor/inc/registry.php:419
-#: yalla-editor/inc/registry.php:434
+#: yalla-editor/inc/registry.php:518
+#: yalla-editor/inc/registry.php:534
 #: yalla-editor/inc/widgets-basic.php:33
 #: yalla-editor/inc/widgets-basic.php:672
 #: yalla-editor/inc/widgets-basic.php:782
 #: yalla-editor/inc/widgets-basic.php:1025
 #: yalla-editor/inc/widgets-basic.php:1627
-#: yalla-editor/assets/editor.js:1096
+#: yalla-editor/assets/editor.js:1565
 msgid "Start"
 msgstr ""
 
 #: yalla-editor/inc/registry.php:192
-#: yalla-editor/inc/registry.php:421
-#: yalla-editor/inc/registry.php:436
+#: yalla-editor/inc/registry.php:520
+#: yalla-editor/inc/registry.php:536
 #: yalla-editor/inc/widgets-basic.php:35
 #: yalla-editor/inc/widgets-basic.php:674
 #: yalla-editor/inc/widgets-basic.php:784
 #: yalla-editor/inc/widgets-basic.php:1027
 #: yalla-editor/inc/widgets-basic.php:1629
-#: yalla-editor/assets/editor.js:1096
+#: yalla-editor/assets/editor.js:1565
 msgid "End"
 msgstr ""
 
 #: yalla-editor/inc/registry.php:193
-#: yalla-editor/inc/registry.php:437
+#: yalla-editor/inc/registry.php:537
 msgid "Stretch"
 msgstr ""
 
@@ -7657,12 +7673,8 @@ msgstr ""
 msgid "Last"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:211
-msgid "Z-index (stacking)"
-msgstr ""
-
-#: yalla-editor/inc/registry.php:239
-#: yalla-editor/inc/registry.php:484
+#: yalla-editor/inc/registry.php:237
+#: yalla-editor/inc/registry.php:587
 #: yalla-editor/inc/widgets-basic.php:362
 #: yalla-editor/inc/widgets-basic.php:487
 #: yalla-editor/inc/widgets-basic.php:706
@@ -7671,147 +7683,193 @@ msgstr ""
 msgid "Corner radius"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:248
-#: yalla-editor/inc/registry.php:493
+#: yalla-editor/inc/registry.php:246
+#: yalla-editor/inc/registry.php:596
 #: yalla-editor/inc/widgets-basic.php:377
 #: yalla-editor/inc/widgets-basic.php:507
 msgid "Shadow"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:257
+#: yalla-editor/inc/registry.php:255
 msgid "Visibility"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:261
+#: yalla-editor/inc/registry.php:259
 msgid "Hide on desktop"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:266
+#: yalla-editor/inc/registry.php:264
 msgid "Hide on tablet"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:271
+#: yalla-editor/inc/registry.php:269
 msgid "Hide on mobile"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:278
+#: yalla-editor/inc/registry.php:276
 msgid "Attributes"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:282
+#: yalla-editor/inc/registry.php:280
 msgid "CSS ID (for links to this part: #id)"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:288
+#: yalla-editor/inc/registry.php:286
 msgid "CSS classes"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:294
+#: yalla-editor/inc/registry.php:292
 msgid "Name in the navigator"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:316
-#: yalla-editor/inc/registry.php:513
-msgid "Container"
+#: yalla-editor/inc/registry.php:309
+msgid "Z-index (stacking)"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:323
-msgid "Flexbox"
+#: yalla-editor/inc/registry.php:335
+msgctxt "where an element is placed in its container"
+msgid "Position"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:329
-msgid "Content width"
+#: yalla-editor/inc/registry.php:339
+msgid "From the start side"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:332
-msgid "Boxed"
-msgstr ""
-
-#: yalla-editor/inc/registry.php:333
-msgid "Full width"
-msgstr ""
-
-#: yalla-editor/inc/registry.php:338
-msgid "Content width (boxed)"
+#: yalla-editor/inc/registry.php:345
+msgid "From the top"
 msgstr ""
 
 #: yalla-editor/inc/registry.php:357
-msgid "Minimum height"
+msgid "Height (empty: as tall as its content)"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:380
-msgid "Link (the whole container)"
+#: yalla-editor/inc/registry.php:378
+#: yalla-editor/inc/registry.php:616
+msgid "Container"
+msgstr ""
+
+#: yalla-editor/inc/registry.php:382
+msgid "Arrangement"
+msgstr ""
+
+#: yalla-editor/inc/registry.php:384
+msgid "Free: drag each element to an exact place, overlapping others if you like."
 msgstr ""
 
 #: yalla-editor/inc/registry.php:387
+msgctxt "arrangement of a container: elements placed anywhere"
+msgid "Free"
+msgstr ""
+
+#: yalla-editor/inc/registry.php:392
+msgid "Keep free positions on mobile"
+msgstr ""
+
+#: yalla-editor/inc/registry.php:394
+msgid "Off: on mobile the elements stand one under the other."
+msgstr ""
+
+#: yalla-editor/inc/registry.php:400
+msgid "Height of the free area"
+msgstr ""
+
+#: yalla-editor/inc/registry.php:415
+msgid "Flexbox"
+msgstr ""
+
+#: yalla-editor/inc/registry.php:421
+msgid "Content width"
+msgstr ""
+
+#: yalla-editor/inc/registry.php:424
+msgid "Boxed"
+msgstr ""
+
+#: yalla-editor/inc/registry.php:425
+msgid "Full width"
+msgstr ""
+
+#: yalla-editor/inc/registry.php:430
+msgid "Content width (boxed)"
+msgstr ""
+
+#: yalla-editor/inc/registry.php:449
+msgid "Minimum height"
+msgstr ""
+
+#: yalla-editor/inc/registry.php:472
+msgid "Link (the whole container)"
+msgstr ""
+
+#: yalla-editor/inc/registry.php:479
 #: yalla-editor/inc/widgets-basic.php:973
 #: yalla-editor/inc/widgets-basic.php:1061
 msgid "Items"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:391
+#: yalla-editor/inc/registry.php:483
 msgid "Direction"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:396
+#: yalla-editor/inc/registry.php:491
 msgid "Row"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:397
+#: yalla-editor/inc/registry.php:492
 msgid "Column"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:398
+#: yalla-editor/inc/registry.php:493
 msgid "Row, reversed"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:399
+#: yalla-editor/inc/registry.php:494
 msgid "Column, reversed"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:405
+#: yalla-editor/inc/registry.php:500
 #: yalla-editor/inc/widgets-basic.php:265
 #: yalla-editor/inc/widgets-basic.php:1498
 msgid "Columns"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:415
+#: yalla-editor/inc/registry.php:513
 msgid "Justify content"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:422
+#: yalla-editor/inc/registry.php:521
 #: yalla-editor/inc/widgets-basic.php:1036
 #: yalla-editor/inc/widgets-basic.php:1539
 #: yalla-editor/inc/widgets-basic.php:1641
 msgid "Space between"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:423
+#: yalla-editor/inc/registry.php:522
 msgid "Space around"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:424
+#: yalla-editor/inc/registry.php:523
 msgid "Space evenly"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:430
+#: yalla-editor/inc/registry.php:529
 msgid "Align items"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:443
+#: yalla-editor/inc/registry.php:543
 msgid "Gap between items"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:452
-#: yalla-editor/inc/registry.php:458
+#: yalla-editor/inc/registry.php:552
+#: yalla-editor/inc/registry.php:561
 msgid "Wrap"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:457
+#: yalla-editor/inc/registry.php:560
 msgid "No wrap"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:505
+#: yalla-editor/inc/registry.php:608
 #: yalla-editor/inc/widgets-basic.php:230
 #: yalla-editor/inc/widgets-basic.php:282
 #: yalla-editor/inc/widgets-basic.php:386
@@ -7823,21 +7881,25 @@ msgstr ""
 msgid "Text colour"
 msgstr ""
 
-#: yalla-editor/inc/registry.php:591
+#: yalla-editor/inc/registry.php:694
 msgid "Scripts and some HTML are removed when you save: your account can’t add unfiltered HTML."
 msgstr ""
 
-#: yalla-editor/inc/render.php:114
+#: yalla-editor/inc/render.php:121
 msgid "This section is made for the classic looks. On Yalla Academy, use the Yalla Academy sections."
 msgstr ""
 
-#: yalla-editor/inc/rest.php:80
+#: yalla-editor/inc/rest.php:84
 msgid "That version was not found."
 msgstr ""
 
-#: yalla-editor/inc/rest.php:198
-#: yalla-editor/inc/store.php:336
+#: yalla-editor/inc/rest.php:212
+#: yalla-editor/inc/store.php:392
 msgid "This page is too big. Split it into smaller pages."
+msgstr ""
+
+#: yalla-editor/inc/rest.php:279
+msgid "There is no earlier version of this page to restore."
 msgstr ""
 
 #: yalla-editor/inc/screen.php:57
@@ -7866,45 +7928,45 @@ msgstr ""
 msgid "Opening Yalla Editor…"
 msgstr ""
 
-#: yalla-editor/inc/screen.php:163
+#: yalla-editor/inc/screen.php:180
 msgid "Basic"
 msgstr ""
 
-#: yalla-editor/inc/screen.php:165
+#: yalla-editor/inc/screen.php:182
 msgid "Yalla sections"
 msgstr ""
 
-#: yalla-editor/inc/screen.php:225
-#: yalla-editor/inc/screen.php:265
+#: yalla-editor/inc/screen.php:245
+#: yalla-editor/inc/screen.php:285
 #: yalla-editor/assets/gutenberg.js:44
 msgid "Edit with Yalla Editor"
 msgstr ""
 
-#: yalla-editor/inc/screen.php:227
+#: yalla-editor/inc/screen.php:247
 msgid "Yalla Editor (licence needed)"
 msgstr ""
 
-#: yalla-editor/inc/store.php:331
+#: yalla-editor/inc/store.php:387
 msgid "That page was not found."
 msgstr ""
 
-#: yalla-editor/inc/store.php:523
+#: yalla-editor/inc/store.php:583
 msgid "Brand text"
 msgstr ""
 
-#: yalla-editor/inc/store.php:533
+#: yalla-editor/inc/store.php:593
 msgid "Muted text"
 msgstr ""
 
-#: yalla-editor/inc/store.php:543
+#: yalla-editor/inc/store.php:603
 msgid "Soft background"
 msgstr ""
 
-#: yalla-editor/inc/store.php:548
+#: yalla-editor/inc/store.php:608
 msgid "Surface"
 msgstr ""
 
-#: yalla-editor/inc/store.php:553
+#: yalla-editor/inc/store.php:613
 msgid "Lines"
 msgstr ""
 
@@ -7922,10 +7984,6 @@ msgstr ""
 
 #: yalla-editor/inc/widgets-basic.php:173
 msgid "Full size"
-msgstr ""
-
-#: yalla-editor/inc/widgets-basic.php:198
-msgid "Add your heading here"
 msgstr ""
 
 #: yalla-editor/inc/widgets-basic.php:221
@@ -7977,10 +8035,6 @@ msgstr ""
 
 #: yalla-editor/inc/widgets-basic.php:353
 msgid "Opacity"
-msgstr ""
-
-#: yalla-editor/inc/widgets-basic.php:417
-msgid "Click here"
 msgstr ""
 
 #: yalla-editor/inc/widgets-basic.php:426
@@ -8309,7 +8363,7 @@ msgid "Tabs"
 msgstr ""
 
 #: yalla-editor/inc/widgets-basic.php:1121
-#: yalla-editor/assets/editor.js:1254
+#: yalla-editor/assets/editor.js:1723
 msgid "Across"
 msgstr ""
 
@@ -8493,7 +8547,7 @@ msgid "Gallery"
 msgstr ""
 
 #: yalla-editor/inc/widgets-basic.php:1493
-#: yalla-editor/assets/editor.js:1229
+#: yalla-editor/assets/editor.js:1698
 msgid "Pictures"
 msgstr ""
 
@@ -8558,9 +8612,9 @@ msgstr ""
 
 #: yalla-editor/inc/widgets-basic.php:1731
 #: yalla-editor/inc/widgets-basic.php:1737
-#: yalla-editor/assets/editor.js:1285
-#: yalla-editor/assets/editor.js:1286
-#: yalla-editor/assets/editor.js:1294
+#: yalla-editor/assets/editor.js:1754
+#: yalla-editor/assets/editor.js:1755
+#: yalla-editor/assets/editor.js:1763
 msgid "HTML"
 msgstr ""
 
@@ -8797,7 +8851,7 @@ msgstr ""
 
 #: yalla-academy/assets/admin/article-panel.js:243
 #: yalla-editor/assets/editor.js:241
-#: yalla-editor/assets/editor.js:1523
+#: yalla-editor/assets/editor.js:2006
 msgid "Mobile"
 msgstr ""
 
@@ -8911,7 +8965,7 @@ msgstr ""
 
 #: yalla-academy/assets/admin/article-panel.js:321
 #: yalla-academy/assets/admin/blocks.js:32
-#: yalla-editor/assets/editor.js:1219
+#: yalla-editor/assets/editor.js:1688
 msgid "Remove"
 msgstr ""
 
@@ -9014,9 +9068,9 @@ msgstr ""
 
 #: yalla-editor/assets/editor.js:235
 #: yalla-editor/assets/editor.js:248
-#: yalla-editor/assets/editor.js:881
-#: yalla-editor/assets/editor.js:1426
-#: yalla-editor/assets/editor.js:1524
+#: yalla-editor/assets/editor.js:1345
+#: yalla-editor/assets/editor.js:1909
+#: yalla-editor/assets/editor.js:2007
 msgid "Navigator"
 msgstr ""
 
@@ -9025,20 +9079,20 @@ msgid "Preview on"
 msgstr ""
 
 #: yalla-editor/assets/editor.js:241
-#: yalla-editor/assets/editor.js:1522
+#: yalla-editor/assets/editor.js:2005
 msgid "Tablet"
 msgstr ""
 
 #: yalla-editor/assets/editor.js:247
-#: yalla-editor/assets/editor.js:620
-#: yalla-editor/assets/editor.js:1519
-#: yalla-editor/assets/editor.js:1572
+#: yalla-editor/assets/editor.js:662
+#: yalla-editor/assets/editor.js:2002
+#: yalla-editor/assets/editor.js:2055
 msgid "Undo"
 msgstr ""
 
 #: yalla-editor/assets/editor.js:247
-#: yalla-editor/assets/editor.js:1520
-#: yalla-editor/assets/editor.js:1572
+#: yalla-editor/assets/editor.js:2003
+#: yalla-editor/assets/editor.js:2055
 msgid "Redo"
 msgstr ""
 
@@ -9052,7 +9106,7 @@ msgid "More ways to save"
 msgstr ""
 
 #: yalla-editor/assets/editor.js:255
-#: yalla-editor/assets/editor.js:1518
+#: yalla-editor/assets/editor.js:2001
 msgid "Save draft"
 msgstr ""
 
@@ -9073,19 +9127,20 @@ msgstr ""
 
 #: yalla-editor/assets/editor.js:258
 #: yalla-editor/assets/editor.js:285
-#: yalla-editor/assets/editor.js:1530
+#: yalla-editor/assets/editor.js:2013
 msgid "View the page"
 msgstr ""
 
 #: yalla-editor/assets/editor.js:259
-#: yalla-editor/assets/editor.js:1360
+#: yalla-editor/assets/editor.js:1843
 msgid "Open in the WordPress editor"
 msgstr ""
 
 #: yalla-editor/assets/editor.js:263
 #: yalla-editor/assets/editor.js:279
-#: yalla-editor/assets/editor.js:1342
-#: yalla-editor/assets/editor.js:1525
+#: yalla-editor/assets/editor.js:1811
+#: yalla-editor/assets/editor.js:2008
+#: yalla-editor/assets/editor.js:2141
 msgid "Page settings"
 msgstr ""
 
@@ -9098,28 +9153,28 @@ msgid "Exit Yalla Editor"
 msgstr ""
 
 #: yalla-editor/assets/editor.js:277
-#: yalla-editor/assets/editor.js:1405
-#: yalla-editor/assets/editor.js:1527
+#: yalla-editor/assets/editor.js:1888
+#: yalla-editor/assets/editor.js:2010
 msgid "Saved versions"
 msgstr ""
 
 #: yalla-editor/assets/editor.js:278
-#: yalla-editor/assets/editor.js:1367
-#: yalla-editor/assets/editor.js:1526
+#: yalla-editor/assets/editor.js:1850
+#: yalla-editor/assets/editor.js:2009
 msgid "Site colours"
 msgstr ""
 
 #: yalla-editor/assets/editor.js:282
-#: yalla-editor/assets/editor.js:1538
-#: yalla-editor/assets/editor.js:1539
+#: yalla-editor/assets/editor.js:2021
+#: yalla-editor/assets/editor.js:2022
 msgid "Search commands"
 msgstr ""
 
 #: yalla-editor/assets/editor.js:283
-#: yalla-editor/assets/editor.js:1531
-#: yalla-editor/assets/editor.js:1576
-#: yalla-editor/assets/editor.js:1579
-#: yalla-editor/assets/editor.js:1580
+#: yalla-editor/assets/editor.js:2014
+#: yalla-editor/assets/editor.js:2060
+#: yalla-editor/assets/editor.js:2063
+#: yalla-editor/assets/editor.js:2064
 msgid "Keyboard shortcuts"
 msgstr ""
 
@@ -9159,462 +9214,541 @@ msgstr ""
 msgid "This page’s template doesn’t show its content, so it can’t be built here. Choose another layout in Page settings."
 msgstr ""
 
-#: yalla-editor/assets/editor.js:399
+#: yalla-editor/assets/editor.js:414
 msgid "Add a container"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:400
+#: yalla-editor/assets/editor.js:415
 msgid "Add a widget"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:402
+#: yalla-editor/assets/editor.js:417
 msgid "Drag a widget here, or choose a structure"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:406
+#: yalla-editor/assets/editor.js:421
 #, js-format
 msgid "Grid, %s columns"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:408
+#: yalla-editor/assets/editor.js:423
 msgid "One column"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:408
+#: yalla-editor/assets/editor.js:423
 #, js-format
 msgid "%s columns"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:434
-#: yalla-editor/assets/editor.js:460
+#: yalla-editor/assets/editor.js:449
+#: yalla-editor/assets/editor.js:475
+#: yalla-editor/assets/editor.js:959
 msgid "The page could not be drawn. Check your connection."
 msgstr ""
 
-#: yalla-editor/assets/editor.js:530
+#: yalla-editor/assets/editor.js:546
 msgid "Drag to move"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:534
+#: yalla-editor/assets/editor.js:549
 msgid "Add a container inside"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:537
-#: yalla-editor/assets/editor.js:870
-#: yalla-editor/assets/editor.js:1319
-#: yalla-editor/assets/editor.js:1573
+#: yalla-editor/assets/editor.js:551
+#: yalla-editor/assets/editor.js:1340
+msgid "Bring forward"
+msgstr ""
+
+#: yalla-editor/assets/editor.js:552
+#: yalla-editor/assets/editor.js:1341
+msgid "Send backward"
+msgstr ""
+
+#: yalla-editor/assets/editor.js:556
+#: yalla-editor/assets/editor.js:1332
+#: yalla-editor/assets/editor.js:1788
+#: yalla-editor/assets/editor.js:2056
 msgid "Duplicate"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:538
-#: yalla-editor/assets/editor.js:883
-#: yalla-editor/assets/editor.js:1320
-#: yalla-editor/assets/editor.js:1386
-#: yalla-editor/assets/editor.js:1575
+#: yalla-editor/assets/editor.js:557
+#: yalla-editor/assets/editor.js:1347
+#: yalla-editor/assets/editor.js:1789
+#: yalla-editor/assets/editor.js:1869
+#: yalla-editor/assets/editor.js:2058
 msgid "Delete"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:539
-#: yalla-editor/assets/editor.js:801
+#: yalla-editor/assets/editor.js:558
+#: yalla-editor/assets/editor.js:1258
 msgid "More"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:620
+#: yalla-editor/assets/editor.js:662
 #, js-format
 msgid "%s deleted."
 msgstr ""
 
-#: yalla-editor/assets/editor.js:624
+#: yalla-editor/assets/editor.js:666
 msgid "Copied."
 msgstr ""
 
-#: yalla-editor/assets/editor.js:733
+#: yalla-editor/assets/editor.js:1141
+msgid "This element is already in front."
+msgstr ""
+
+#: yalla-editor/assets/editor.js:1141
+msgid "This element is already at the back."
+msgstr ""
+
+#: yalla-editor/assets/editor.js:1190
 msgid "Back to the widgets"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:748
+#: yalla-editor/assets/editor.js:1205
 msgid "Elements"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:749
+#: yalla-editor/assets/editor.js:1206
 msgid "Search widgets…"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:749
-#: yalla-editor/assets/editor.js:1571
+#: yalla-editor/assets/editor.js:1206
+#: yalla-editor/assets/editor.js:2054
 msgid "Search widgets"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:774
+#: yalla-editor/assets/editor.js:1231
 msgid "Recently used"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:779
+#: yalla-editor/assets/editor.js:1236
 msgid "No widget matches that search."
 msgstr ""
 
-#: yalla-editor/assets/editor.js:784
+#: yalla-editor/assets/editor.js:1241
 msgid "Drag a widget onto the page, or click it to add it after the selected element."
 msgstr ""
 
-#: yalla-editor/assets/editor.js:805
+#: yalla-editor/assets/editor.js:1262
 msgid "Advanced"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:856
+#: yalla-editor/assets/editor.js:1289
+msgid "On mobile, the elements of this container stand one under the other. To place them here too, turn on “Keep free positions on mobile” in the container’s settings."
+msgstr ""
+
+#: yalla-editor/assets/editor.js:1318
 msgid "Where this element is"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:871
-#: yalla-editor/assets/editor.js:1573
+#: yalla-editor/assets/editor.js:1333
+#: yalla-editor/assets/editor.js:2056
 msgid "Copy"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:872
-#: yalla-editor/assets/editor.js:1573
+#: yalla-editor/assets/editor.js:1334
+#: yalla-editor/assets/editor.js:2056
 msgid "Paste"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:874
-#: yalla-editor/assets/editor.js:1574
+#: yalla-editor/assets/editor.js:1336
+#: yalla-editor/assets/editor.js:2057
 msgid "Copy style"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:875
-#: yalla-editor/assets/editor.js:1574
+#: yalla-editor/assets/editor.js:1337
+#: yalla-editor/assets/editor.js:2057
 msgid "Paste style"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:876
+#: yalla-editor/assets/editor.js:1338
 msgid "Reset style"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:878
+#: yalla-editor/assets/editor.js:1342
 msgid "Select the container"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:901
+#: yalla-editor/assets/editor.js:1365
 msgid "Style copied."
 msgstr ""
 
-#: yalla-editor/assets/editor.js:910
+#: yalla-editor/assets/editor.js:1374
 msgid "Copy the style of the same kind of element first."
 msgstr ""
 
-#: yalla-editor/assets/editor.js:916
+#: yalla-editor/assets/editor.js:1380
 msgid "Style pasted."
 msgstr ""
 
-#: yalla-editor/assets/editor.js:933
-#: yalla-editor/assets/editor.js:971
+#: yalla-editor/assets/editor.js:1397
+#: yalla-editor/assets/editor.js:1440
 msgid "Reset"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:967
+#: yalla-editor/assets/editor.js:1436
 msgid "Change the device"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1032
+#: yalla-editor/assets/editor.js:1501
 #, js-format
 msgid "As on a bigger screen (%s)"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1078
-#: yalla-editor/assets/editor.js:1112
+#: yalla-editor/assets/editor.js:1547
+#: yalla-editor/assets/editor.js:1581
 msgid "Unit"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1096
+#: yalla-editor/assets/editor.js:1565
 msgid "Top start"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1096
+#: yalla-editor/assets/editor.js:1565
 msgid "Top end"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1096
+#: yalla-editor/assets/editor.js:1565
 msgid "Bottom end"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1096
+#: yalla-editor/assets/editor.js:1565
 msgid "Bottom start"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1110
+#: yalla-editor/assets/editor.js:1579
 msgid "Unlink the sides"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1110
+#: yalla-editor/assets/editor.js:1579
 msgid "Link the sides"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1159
+#: yalla-editor/assets/editor.js:1628
 msgid "As on a bigger screen"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1166
+#: yalla-editor/assets/editor.js:1635
 msgid "Pick a colour"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1167
+#: yalla-editor/assets/editor.js:1636
 msgid "Colour code"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1172
+#: yalla-editor/assets/editor.js:1641
 msgid "Global colours"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1183
-#: yalla-editor/assets/editor.js:1234
+#: yalla-editor/assets/editor.js:1652
+#: yalla-editor/assets/editor.js:1703
 msgid "Clear"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1192
+#: yalla-editor/assets/editor.js:1661
 msgid "Search icons…"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1192
+#: yalla-editor/assets/editor.js:1661
 msgid "Search icons"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1203
+#: yalla-editor/assets/editor.js:1672
 msgid "No icon"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1214
+#: yalla-editor/assets/editor.js:1683
 msgid "Replace"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1214
+#: yalla-editor/assets/editor.js:1683
 msgid "Choose"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1228
+#: yalla-editor/assets/editor.js:1697
 #, js-format
 msgid "%s pictures: change"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1228
+#: yalla-editor/assets/editor.js:1697
 msgid "Choose pictures"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1247
+#: yalla-editor/assets/editor.js:1716
 msgid "Open in a new tab"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1247
+#: yalla-editor/assets/editor.js:1716
 msgid "Add nofollow"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1251
+#: yalla-editor/assets/editor.js:1720
 msgid "Edit the shadow"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1251
+#: yalla-editor/assets/editor.js:1720
 msgid "Add a shadow"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1254
+#: yalla-editor/assets/editor.js:1723
 msgid "Down"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1254
+#: yalla-editor/assets/editor.js:1723
 msgid "Blur"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1254
+#: yalla-editor/assets/editor.js:1723
 msgid "Spread"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1264
+#: yalla-editor/assets/editor.js:1733
 msgid "Inside"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1265
+#: yalla-editor/assets/editor.js:1734
 msgid "No shadow"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1276
+#: yalla-editor/assets/editor.js:1745
 msgid "Bold"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1279
+#: yalla-editor/assets/editor.js:1748
 msgid "Bulleted list"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1280
+#: yalla-editor/assets/editor.js:1749
 msgid "Numbered list"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1281
+#: yalla-editor/assets/editor.js:1750
 msgid "Link address"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1282
+#: yalla-editor/assets/editor.js:1751
 msgid "Remove the link"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1283
+#: yalla-editor/assets/editor.js:1752
 msgid "Clear formatting"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1295
+#: yalla-editor/assets/editor.js:1764
 msgid "Something went wrong. Try again."
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1314
+#: yalla-editor/assets/editor.js:1783
 #, js-format
 msgid "Item %s"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1336
+#: yalla-editor/assets/editor.js:1805
 msgid "Add an item"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1345
+#: yalla-editor/assets/editor.js:1814
 msgid "Default (with the theme’s page title)"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1345
+#: yalla-editor/assets/editor.js:1814
 msgid "Full width (header and footer, no title)"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1345
+#: yalla-editor/assets/editor.js:1814
 msgid "Canvas (only this page, no header or footer)"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1351
+#: yalla-editor/assets/editor.js:1820
 msgid "Page layout"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1354
+#: yalla-editor/assets/editor.js:1826
+msgid "The page’s content from before its first save here is kept. You can put it back; this layout is kept too and comes back when you save here again."
+msgstr ""
+
+#: yalla-editor/assets/editor.js:1827
+msgid "Go back to the original content"
+msgstr ""
+
+#: yalla-editor/assets/editor.js:1828
+msgid "Put the page’s original content back? The site shows it again instead of this layout."
+msgstr ""
+
+#: yalla-editor/assets/editor.js:1829
+msgid "Putting the original content back…"
+msgstr ""
+
+#: yalla-editor/assets/editor.js:1832
+msgid "The original content is back."
+msgstr ""
+
+#: yalla-editor/assets/editor.js:1834
+msgid "That did not work. Try again."
+msgstr ""
+
+#: yalla-editor/assets/editor.js:1837
 msgid "This page shows its Yalla Editor layout. You can show the page’s own content instead; the layout is kept and comes back when you save here again."
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1355
+#: yalla-editor/assets/editor.js:1838
 #: yalla-editor/assets/gutenberg.js:45
 msgid "Show the page’s own content instead"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1356
+#: yalla-editor/assets/editor.js:1839
 msgid "Show the page’s own content instead of this layout?"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1361
+#: yalla-editor/assets/editor.js:1844
 msgid "Back to the list"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1369
+#: yalla-editor/assets/editor.js:1852
 msgid "Global colours can be picked in every colour setting. The theme’s colours follow Customizer › Yalla theme › Style."
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1375
+#: yalla-editor/assets/editor.js:1858
 msgid "Theme"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1390
+#: yalla-editor/assets/editor.js:1873
 msgid "Your colours"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1393
+#: yalla-editor/assets/editor.js:1876
 msgid "Add a colour"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1393
+#: yalla-editor/assets/editor.js:1876
 msgid "New colour"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1394
+#: yalla-editor/assets/editor.js:1877
 msgid "Save the colours"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1395
+#: yalla-editor/assets/editor.js:1878
 msgid "Colours saved."
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1395
+#: yalla-editor/assets/editor.js:1878
 msgid "Not saved."
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1407
+#: yalla-editor/assets/editor.js:1890
 msgid "Each save keeps the version before it. Opening one puts it on the page here; save to keep it."
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1408
+#: yalla-editor/assets/editor.js:1891
 msgid "No earlier versions yet."
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1413
+#: yalla-editor/assets/editor.js:1896
 msgid "That version is on the page. Save to keep it."
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1413
+#: yalla-editor/assets/editor.js:1896
 msgid "Not found."
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1434
+#: yalla-editor/assets/editor.js:1917
 msgid "Fold"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1434
+#: yalla-editor/assets/editor.js:1917
 msgid "Unfold"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1462
+#: yalla-editor/assets/editor.js:1945
 msgid "The page is empty."
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1528
-#: yalla-editor/assets/editor.js:1575
+#: yalla-editor/assets/editor.js:2011
+#: yalla-editor/assets/editor.js:2058
 msgid "Show or hide the panel"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1529
+#: yalla-editor/assets/editor.js:2012
 msgid "Light or dark look"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1535
+#: yalla-editor/assets/editor.js:2018
 #, js-format
 msgid "Add: %s"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1539
+#: yalla-editor/assets/editor.js:2022
 msgid "Search widgets and actions…"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1552
+#: yalla-editor/assets/editor.js:2035
 msgid "Nothing matches that search."
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1571
+#: yalla-editor/assets/editor.js:2054
 msgid "Save"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1571
+#: yalla-editor/assets/editor.js:2054
 msgid "Search widgets and actions"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1576
+#: yalla-editor/assets/editor.js:2059
+msgid "Move a freely placed element by 1 px"
+msgstr ""
+
+#: yalla-editor/assets/editor.js:2059
+msgid "Arrows"
+msgstr ""
+
+#: yalla-editor/assets/editor.js:2059
+msgid "Move it by 10 px"
+msgstr ""
+
+#: yalla-editor/assets/editor.js:2060
 msgid "Clear the selection"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1595
+#: yalla-editor/assets/editor.js:2079
 msgid "Saving…"
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1605
+#: yalla-editor/assets/editor.js:2089
 msgid "Draft saved."
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1605
+#: yalla-editor/assets/editor.js:2089
 msgid "Saved. The page is live."
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1605
+#: yalla-editor/assets/editor.js:2089
 msgid "Saved."
 msgstr ""
 
-#: yalla-editor/assets/editor.js:1609
+#: yalla-editor/assets/editor.js:2093
 msgid "Not saved. Check your connection and try again."
+msgstr ""
+
+#: yalla-editor/assets/editor.js:2146
+msgid "This page’s template sections were turned into Yalla Editor sections."
+msgstr ""
+
+#: yalla-editor/assets/editor.js:2147
+msgid "This page’s blocks were turned into Yalla Editor elements."
+msgstr ""
+
+#: yalla-editor/assets/editor.js:2148
+msgid "This page’s Elementor layout was turned into Yalla Editor elements."
+msgstr ""
+
+#: yalla-editor/assets/editor.js:2149
+msgid "This page’s content was turned into Yalla Editor elements."
+msgstr ""
+
+#: yalla-editor/assets/editor.js:2151
+msgid "The site keeps showing the original until you save."
 msgstr ""
 
 #: yalla-editor/assets/gutenberg.js:25

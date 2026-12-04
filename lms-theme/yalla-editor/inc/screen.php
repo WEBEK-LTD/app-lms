@@ -146,14 +146,31 @@ function yalla_editor_screen( $post_id ) {
 add_action( 'post_action_yalla_editor', 'yalla_editor_screen' );
 
 /**
- * What the editor starts with.
+ * What the editor starts with. Besides the page and its data:
+ * - imported:    '' or where the data was made from when the page had no
+ *                layout yet (template | blocks | elementor | classic);
+ * - canRestore:  the page shows its layout and what it showed before was
+ *                kept (POST restore puts it back);
+ * - restoreKind: what was kept (template | blocks | elementor | classic).
  *
  * @param WP_Post $post Post.
  * @return array
  */
 function yalla_editor_boot( WP_Post $post ) {
 	// As it may be shown: a layout something else wrote starts cleaned.
-	$data = yalla_editor_output_data( $post->ID );
+	$data  = yalla_editor_output_data( $post->ID );
+	$built = yalla_editor_is_built( $post->ID );
+	// A page without a layout yet opens with its own content made into one
+	// (nothing is written: the page shows what it shows until the first save).
+	$from = '';
+	if ( ! $built && empty( $data['els'] ) ) {
+		$found = yalla_editor_import( $post->ID );
+		if ( $found ) {
+			$data = $found['data'];
+			$from = $found['from'];
+		}
+	}
+	$original = $built ? yalla_editor_original( $post->ID ) : array();
 	if ( empty( $data['page']['layout'] ) ) {
 		$data['page']['layout'] = $data['els'] || '' !== (string) get_page_template_slug( $post->ID ) ? yalla_editor_layout_of( $post->ID ) : 'full';
 	}
@@ -172,7 +189,7 @@ function yalla_editor_boot( WP_Post $post ) {
 		'publish' === $post->post_status ? get_permalink( $post ) : get_preview_post_link( $post )
 	);
 	return array(
-		'post'      => array(
+		'post'        => array(
 			'id'         => $post->ID,
 			'title'      => get_the_title( $post ),
 			'type'       => $type ? $type->labels->singular_name : $post->post_type,
@@ -182,31 +199,34 @@ function yalla_editor_boot( WP_Post $post ) {
 			'edit'       => get_edit_post_link( $post->ID, 'raw' ),
 			'list'       => admin_url( 'edit.php?post_type=' . $post->post_type ),
 			'canPublish' => $type && current_user_can( $type->cap->publish_posts ),
-			'built'      => yalla_editor_is_built( $post->ID ),
+			'built'      => $built,
 		),
-		'data'      => $data,
-		'defs'      => yalla_editor_defs_for_js(),
-		'groups'    => $groups,
-		'icons'     => yalla_theme_icons(),
-		'ui'        => require YALLA_THEME_DIR . 'yalla-editor/inc/ui-icons.php',
-		'colors'    => yalla_editor_kit_colors(),
-		'canKit'    => current_user_can( 'edit_theme_options' ),
-		'fonts'     => array_map(
+		'data'        => $data,
+		'imported'    => $from,
+		'canRestore'  => (bool) $original,
+		'restoreKind' => $original && isset( $original['kind'] ) ? (string) $original['kind'] : '',
+		'defs'        => yalla_editor_defs_for_js(),
+		'groups'      => $groups,
+		'icons'       => yalla_theme_icons(),
+		'ui'          => require YALLA_THEME_DIR . 'yalla-editor/inc/ui-icons.php',
+		'colors'      => yalla_editor_kit_colors(),
+		'canKit'      => current_user_can( 'edit_theme_options' ),
+		'fonts'       => array_map(
 			function ( $f ) {
 				return $f[0];
 			},
 			yalla_editor_fonts()
 		),
-		'rest'      => esc_url_raw( rest_url( 'yalla-editor/v1/' ) ),
-		'drawMax'   => YALLA_EDITOR_DRAW_ELS,
-		'nonce'     => wp_create_nonce( 'wp_rest' ),
-		'history'   => yalla_editor_history( $post->ID ),
-		'rtl'       => is_rtl(),
-		'html'      => current_user_can( 'unfiltered_html' ),
-		'tablet'    => YALLA_EDITOR_TABLET,
-		'mobile'    => YALLA_EDITOR_MOBILE,
-		'units'     => yalla_editor_units(),
-		'customize' => admin_url( 'customize.php' ),
+		'rest'        => esc_url_raw( rest_url( 'yalla-editor/v1/' ) ),
+		'drawMax'     => YALLA_EDITOR_DRAW_ELS,
+		'nonce'       => wp_create_nonce( 'wp_rest' ),
+		'history'     => yalla_editor_history( $post->ID ),
+		'rtl'         => is_rtl(),
+		'html'        => current_user_can( 'unfiltered_html' ),
+		'tablet'      => YALLA_EDITOR_TABLET,
+		'mobile'      => YALLA_EDITOR_MOBILE,
+		'units'       => yalla_editor_units(),
+		'customize'   => admin_url( 'customize.php' ),
 	);
 }
 

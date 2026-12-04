@@ -312,7 +312,7 @@
   /* ------------------------------------------------------------ the frame */
   var frame = h('iframe', { cls: 'ye-frame', title: __('Page preview', 'yalla') });
   frameBox.appendChild(frame);
-  var tools, dropLine, addbar;
+  var tools, dropLine, addbar, guides, sizer;
   function loadFrame() {
     S.doc = null;
     frame.src = B.post.preview + (B.post.preview.indexOf('?') < 0 ? '?' : '&') + 'ye-layout=' + encodeURIComponent((S.data.page && S.data.page.layout) || 'full');
@@ -338,6 +338,11 @@
     tools = doc.createElement('div'); tools.className = 'ye-tools'; tools.hidden = true; tools.setAttribute('role', 'toolbar');
     dropLine = doc.createElement('div'); dropLine.className = 'ye-drop-line'; dropLine.hidden = true;
     doc.body.appendChild(tools); doc.body.appendChild(dropLine);
+    // Guides and distances while an element is placed freely, and its resize handles.
+    guides = doc.createElement('div'); guides.className = 'ye-guides'; guides.setAttribute('aria-hidden', 'true');
+    sizer = doc.createElement('div'); sizer.className = 'ye-rs-box'; sizer.hidden = true; sizer.setAttribute('aria-hidden', 'true');
+    ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].forEach(function (d) { var hd = doc.createElement('div'); hd.className = 'ye-rs ye-rs-' + d; hd.setAttribute('data-d', d); sizer.appendChild(hd); });
+    doc.body.appendChild(guides); doc.body.appendChild(sizer);
     buildAddbar(doc);
     hoverTag = doc.createElement('div'); hoverTag.className = 'ye-hover-tag'; hoverTag.hidden = true; hoverTag.setAttribute('aria-hidden', 'true');
     doc.body.appendChild(hoverTag);
@@ -349,6 +354,8 @@
     });
     doc.addEventListener('mouseleave', function () { Array.prototype.forEach.call(doc.querySelectorAll('.ye-hover'), function (x) { x.classList.remove('ye-hover'); }); tagFor(null); });
     doc.addEventListener('click', function (e) {
+      // The click that ends a drag selects nothing.
+      if (noClick) { e.preventDefault(); e.stopPropagation(); noClick = false; return; }
       if (e.target.closest('.ye-tools,.ye-addbar')) return;
       var tab = e.target.closest('[role="tab"],summary,[data-ye-dismiss]');
       var el = e.target.closest('[data-ye-id]');
@@ -368,6 +375,14 @@
     doc.addEventListener('keydown', keys);
     doc.addEventListener('dragover', dragOver);
     doc.addEventListener('drop', drop);
+    // Elements are moved with the pointer (pressed on the element itself, its
+    // name or the handle in its toolbar); the page's own links and pictures
+    // are not dragged out.
+    doc.addEventListener('pointerdown', pressDown);
+    doc.addEventListener('pointermove', pressMove);
+    doc.addEventListener('pointerup', pressUp);
+    doc.addEventListener('pointercancel', pressUp);
+    doc.addEventListener('dragstart', function (e) { e.preventDefault(); });
     doc.addEventListener('dragleave', function (e) { if (!e.relatedTarget) hideDrop(); });
     S.win.addEventListener('scroll', placeTools, { passive: true });
     S.win.addEventListener('resize', placeTools);
@@ -500,9 +515,9 @@
     });
   }
   var redraw = {};
-  function changed(id) {
+  function changed(id, then) {
     clearTimeout(redraw[id]);
-    redraw[id] = setTimeout(function () { var f = find(id); if (f) render([f.node]); }, 220);
+    redraw[id] = setTimeout(function () { var f = find(id); if (f) render([f.node]).then(function () { if (then) then(); }); }, 220);
   }
 
   /* ------------------------------------------------------------ selection and toolbar */
@@ -522,16 +537,20 @@
     if (!tools || !S.doc) return;
     if (hoverTag) hoverTag.hidden = true;
     var el = S.sel ? domOf(S.sel) : null, f = S.sel ? find(S.sel) : null;
+    if (sizer) sizer.hidden = true;
     if (!el || !f) { tools.hidden = true; return; }
     tools.textContent = '';
     var label = S.doc.createElement('span'); label.className = 'ye-tools-t';
     label.appendChild(nodeIcon(f.node, 14, S.doc)); label.appendChild(S.doc.createTextNode(titleOf(f.node)));
     tools.classList.toggle('is-con', f.node.t === 'c');
-    var drag = toolBtn('drag', __('Drag to move', 'yalla')); drag.setAttribute('draggable', 'true');
-    drag.addEventListener('dragstart', function (e) { S.drag = { move: f.node.id }; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'ye'); });
-    drag.addEventListener('dragend', endDrag);
+    var drag = toolBtn('drag', __('Drag to move', 'yalla')); drag.classList.add('ye-tools-grab');
     tools.appendChild(drag); tools.appendChild(label);
+    var fk = freeKid(f.node.id);
     if (f.node.t === 'c') tools.appendChild(toolBtn('add', __('Add a container inside', 'yalla'), function () { insert(newContainer({ width_in: 'full' }), f.node, f.node.c.length); }));
+    if (fk) {
+      tools.appendChild(toolBtn('z-front', __('Bring forward', 'yalla'), function () { restack(1); }));
+      tools.appendChild(toolBtn('z-back', __('Send backward', 'yalla'), function () { restack(-1); }));
+    }
     tools.appendChild(toolBtn('up', __('Move up', 'yalla'), function () { nudge(-1); }));
     tools.appendChild(toolBtn('down', __('Move down', 'yalla'), function () { nudge(1); }));
     tools.appendChild(toolBtn('duplicate', __('Duplicate', 'yalla'), duplicate));
@@ -546,6 +565,11 @@
     var left = rtl ? r.left + sx + 4 : r.right + sx - tw - 4;
     left = Math.max(sx + 2, Math.min(left, sx + S.doc.documentElement.clientWidth - tw - 2));
     tools.style.top = top + 'px'; tools.style.left = left + 'px';
+    // An element placed freely: handles to resize it.
+    if (fk && sizer && !S.drag) {
+      sizer.hidden = false;
+      sizer.style.cssText = 'left:' + (r.left + sx) + 'px;top:' + (r.top + sy) + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+    }
   }
   function toolBtn(icon, label, fn) {
     var b = S.doc.createElement('button'); b.type = 'button'; b.title = label; b.setAttribute('aria-label', label);
@@ -555,37 +579,52 @@
   }
 
   /* ------------------------------------------------------------ structure changes */
-  function insert(node, parent, index) {
+  // at: the point it was dropped on (in a free container, its place).
+  function insert(node, parent, index, at) {
     if (!parent && node.t === 'w') { var box = newContainer({}); box.c.push(node); node = box; }
     remember();
     var list = parent ? parent.c : S.data.els;
     list.splice(Math.max(0, Math.min(index, list.length)), 0, node);
+    var free = parent && freeOn(parent);
+    if (free) placeIn(node, parent, at, 0);
     S.sel = node.t === 'c' && node.c.length && node.c[0].t === 'w' ? node.c[0].id : node.id;
-    reconcile(parent).then(function () { var el = domOf(node.id); if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+    reconcile(parent).then(function () {
+      if (free && fitFree(parent)) refreshCss();
+      var el = domOf(node.id); if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
     show('element');
     if (S.nav) navigator();
   }
-  function move(id, parent, index) {
+  function move(id, parent, index, at) {
     var f = find(id);
     if (!f) return;
     if (parent && (parent.id === id || contains(f.node, parent.id))) return;
     var node = f.node;
     if (!parent && node.t === 'w') { var box = newContainer({}); remember(); f.list.splice(f.index, 1); box.c.push(node); S.data.els.splice(index, 0, box); syncMove(f.parent, null); return; }
+    var free = parent && freeOn(parent), was = domOf(id), wide = was ? was.getBoundingClientRect().width : 0;
+    // Moved within its free container: it keeps its place in the order.
+    if (free && at && f.parent && f.parent.id === parent.id) index = f.index;
     remember();
     var list = parent ? parent.c : S.data.els;
     if (list === f.list && index > f.index) index--;
     f.list.splice(f.index, 1);
     list.splice(Math.max(0, Math.min(index, list.length)), 0, node);
-    syncMove(f.parent, parent);
+    if (free) placeIn(node, parent, at, wide);
+    syncMove(f.parent, parent).then(function () {
+      var more = free && fitFree(parent);
+      if (f.parent && f.parent !== parent && freeOn(f.parent) && fitFree(f.parent)) more = true;
+      if (more) refreshCss();
+    });
   }
   function syncMove(from, to) {
     var p = Promise.resolve();
     if (!from || !to || from.id !== to.id) p = reconcile(to);
-    p.then(function () { return reconcile(from); }).then(function () {
+    p = p.then(function () { return reconcile(from); }).then(function () {
       // Containers that hold the moved one get drawn again for their CSS order.
       markSel();
     });
     if (S.nav) navigator();
+    return p;
   }
   function nudge(dir) {
     var f = S.sel && find(S.sel);
@@ -602,9 +641,12 @@
     if (!f) return;
     var copy = reid(clone(f.node));
     remember();
+    // A copy in a free container sits a little below and aside the original.
+    var orig = freeKid(f.node.id) && domOf(f.node.id);
+    if (orig) { var ob = boxIn(orig, orig.parentNode); ob.x += isRtl(orig.parentNode) ? -16 : 16; ob.y += 16; setPlace(copy, orig.parentNode, ob, { x: 1, y: 1 }); }
     f.list.splice(f.index + 1, 0, copy);
     S.sel = copy.id;
-    reconcile(f.parent).then(markSel);
+    reconcile(f.parent).then(function () { if (orig && fitFree(f.parent)) refreshCss(); markSel(); });
     show('element');
     if (S.nav) navigator();
   }
@@ -642,19 +684,37 @@
     if (S.doc) Array.prototype.forEach.call(S.doc.querySelectorAll('.ye-dropin'), function (x) { x.classList.remove('ye-dropin'); });
     target = null;
   }
+  // A widget from the panel (or a row of the navigator) dragged over the page.
   function dragOver(e) {
     if (!S.drag) return;
     e.preventDefault();
     e.dataTransfer.dropEffect = S.drag.move ? 'move' : 'copy';
-    // Near the top or bottom of the frame, the page scrolls.
+    edgeScroll(e.clientY);
+    aimAt(e.clientX, e.clientY, e.target);
+  }
+  // Near the top or bottom of the frame, the page scrolls.
+  function edgeScroll(y) {
     var vh = S.win.innerHeight;
-    if (e.clientY < 60) S.win.scrollBy(0, -Math.ceil((60 - e.clientY) / 3));
-    else if (e.clientY > vh - 60) S.win.scrollBy(0, Math.ceil((e.clientY - vh + 60) / 3));
+    if (y < 60) S.win.scrollBy(0, -Math.ceil((60 - y) / 3));
+    else if (y > vh - 60) S.win.scrollBy(0, Math.ceil((y - vh + 60) / 3));
+  }
+  // The drop line along a box: across it at y, or down it at x (vertical).
+  function lineAt(r, vertical, at) {
+    var sx = S.win.scrollX, sy = S.win.scrollY;
+    dropLine.hidden = false;
+    dropLine.classList.toggle('is-v', vertical);
+    if (vertical) dropLine.style.cssText = 'left:' + (at + sx - 2) + 'px;top:' + (r.top + sy) + 'px;width:4px;height:' + r.height + 'px';
+    else dropLine.style.cssText = 'left:' + (r.left + sx) + 'px;top:' + (at + sy - 2) + 'px;width:' + r.width + 'px;height:4px';
+  }
+  // Where the dragged element would go, for the point x, y over t (in the frame).
+  function aimAt(x, y, t) {
     hideDrop();
-    var t = e.target;
-    if (t.closest && t.closest('[data-ye-addbar]')) { addbar.classList.add('ye-dropin'); target = { parent: null, index: S.data.els.length }; return; }
-    var el = t.closest ? t.closest('[data-ye-id]') : null;
-    var root = rootEl();
+    var root = rootEl(), mv = S.drag && S.drag.move ? find(S.drag.move) : null;
+    // A whole section goes before or after another section.
+    if (mv && !mv.parent && mv.node.t === 'c') { aimSection(y); return; }
+    if (!t || !t.closest) return;
+    if (t.closest('[data-ye-addbar]')) { addbar.classList.add('ye-dropin'); target = { parent: null, index: S.data.els.length }; return; }
+    var el = t.closest('[data-ye-id]');
     if (!el) {
       if (root && root.contains(t)) target = { parent: null, index: S.data.els.length };
       return;
@@ -663,38 +723,54 @@
     if (!f) return;
     var r = el.getBoundingClientRect();
     if (f.node.t === 'c') {
-      var inner = el.querySelector(':scope > .ye-con-in');
+      var inner = el.querySelector(':scope > .ye-con-in'), free = freeOn(f.node);
       var edge = 10;
-      var nearEdge = e.clientY - r.top < edge || r.bottom - e.clientY < edge;
-      if (!nearEdge && (t === el || t === inner || !f.node.c.length)) {
+      var nearEdge = y - r.top < edge || r.bottom - y < edge;
+      if (!nearEdge && (t === el || t === inner || !f.node.c.length || free)) {
         el.classList.add('ye-dropin');
-        target = { parent: f.node, index: indexAt(f.node, inner, e) };
+        target = { parent: f.node, index: free ? f.node.c.length : indexAt(f.node, inner, x, y), at: free ? { x: x, y: y } : null };
         return;
       }
+    }
+    // Over an element of a free container: into that container, at the point.
+    if (f.parent && freeOn(f.parent)) {
+      var pe = domOf(f.parent.id);
+      if (pe) pe.classList.add('ye-dropin');
+      target = { parent: f.parent, index: f.parent.c.length, at: { x: x, y: y } };
+      return;
     }
     var host = el.parentNode, across = false;
     if (host) { var cs = S.win.getComputedStyle(host); across = /row/.test(cs.flexDirection) && cs.display.indexOf('flex') >= 0 || cs.display.indexOf('grid') >= 0; }
     var rtl = S.win.getComputedStyle(el).direction === 'rtl';
-    var after = across ? (rtl ? e.clientX < r.left + r.width / 2 : e.clientX > r.left + r.width / 2) : e.clientY > r.top + r.height / 2;
-    target = { parent: f.parent, index: f.index + (after ? 1 : 0) };
-    var sx = S.win.scrollX, sy = S.win.scrollY;
-    dropLine.hidden = false;
-    if (across) {
-      var x = (after !== rtl ? r.right : r.left);
-      dropLine.classList.add('is-v');
-      dropLine.style.cssText = 'left:' + (x + sx - 2) + 'px;top:' + (r.top + sy) + 'px;width:4px;height:' + r.height + 'px';
-    } else {
-      var y = after ? r.bottom : r.top;
-      dropLine.classList.remove('is-v');
-      dropLine.style.cssText = 'left:' + (r.left + sx) + 'px;top:' + (y + sy - 2) + 'px;width:' + r.width + 'px;height:4px';
+    // On the left or right edge of a widget in a column: the two side by side.
+    if (!across && f.node.t === 'w' && (!mv || mv.node.id !== id)) {
+      var zone = Math.min(48, r.width * 0.2), onLeft = x - r.left < zone, onRight = r.right - x < zone;
+      if (onLeft || onRight) {
+        target = { wrap: id, after: onRight !== rtl };
+        lineAt(r, true, onLeft ? r.left + 2 : r.right - 2);
+        return;
+      }
     }
+    var after = across ? (rtl ? x < r.left + r.width / 2 : x > r.left + r.width / 2) : y > r.top + r.height / 2;
+    target = { parent: f.parent, index: f.index + (after ? 1 : 0) };
+    if (across) lineAt(r, true, after !== rtl ? r.right : r.left);
+    else lineAt(r, false, after ? r.bottom : r.top);
   }
-  function indexAt(node, inner, e) {
+  function aimSection(y) {
+    var root = rootEl(), kids = root ? Array.prototype.slice.call(root.querySelectorAll(':scope > [data-ye-id]')) : [];
+    if (!kids.length) return;
+    for (var i = 0; i < kids.length; i++) { var r = kids[i].getBoundingClientRect(); if (y < r.top + r.height / 2) break; }
+    var at = kids[i] ? find(kids[i].getAttribute('data-ye-id')) : null;
+    target = { parent: null, index: at ? at.index : S.data.els.length };
+    var ref = (kids[i] || kids[kids.length - 1]).getBoundingClientRect();
+    lineAt(ref, false, kids[i] ? ref.top : ref.bottom);
+  }
+  function indexAt(node, inner, x, y) {
     if (!inner) return node.c.length;
     var kids = Array.prototype.slice.call(inner.querySelectorAll(':scope > [data-ye-id]'));
     for (var i = 0; i < kids.length; i++) {
       var r = kids[i].getBoundingClientRect();
-      if (e.clientY < r.top + r.height / 2 && e.clientX < r.right + 4) return i;
+      if (y < r.top + r.height / 2 && x < r.right + 4) return i;
     }
     return node.c.length;
   }
@@ -703,10 +779,388 @@
     e.preventDefault();
     var t = target, d = S.drag;
     endDrag();
-    if (!t) return;
-    if (d.move) move(d.move, t.parent, t.index);
-    else if (d.w === '__container') insert(newContainer(t.parent ? { width_in: 'full' } : {}), t.parent, t.index);
-    else if (d.w) insert(newWidget(d.w), t.parent, t.index);
+    if (t) place(t, d);
+  }
+  function place(t, d) {
+    if (t.wrap) besides(t, d);
+    else if (d.move) move(d.move, t.parent, t.index, t.at);
+    else if (d.w === '__container') insert(newContainer(t.parent ? { width_in: 'full' } : {}), t.parent, t.index, t.at);
+    else if (d.w) insert(newWidget(d.w), t.parent, t.index, t.at);
+  }
+  // Dropped beside a widget: the two side by side, in a new row of two columns.
+  function besides(t, d) {
+    var tf = find(t.wrap), node, from = null, mf = d.move ? find(d.move) : null;
+    if (!tf) return;
+    if (d.move) {
+      if (!mf || mf.node.id === t.wrap || contains(mf.node, t.wrap)) return;
+      node = mf.node;
+    } else if (d.w === '__container') node = newContainer({ width_in: 'full' });
+    else if (d.w) node = newWidget(d.w);
+    else return;
+    remember();
+    if (mf) { from = mf.parent; mf.list.splice(mf.index, 1); }
+    tf = find(t.wrap);
+    var none = { t: '0', e: '0', b: '0', s: '0', u: 'px' };
+    var row = newContainer({ dir: 'row', dir__m: 'column', width_in: 'full', _padding: clone(none) });
+    (t.after ? [tf.node, node] : [node, tf.node]).forEach(function (n) {
+      var col = newContainer({ width_in: 'full', width: '50%', width__m: '100%', _padding: clone(none) });
+      col.c.push(n); row.c.push(col);
+    });
+    tf.list.splice(tf.index, 1, row);
+    S.sel = node.id;
+    (mf ? syncMove(from, tf.parent) : reconcile(tf.parent)).then(markSel);
+    show('element');
+    if (S.nav) navigator();
+  }
+
+  /* Pressing on an element (or its name or handle in the toolbar) and moving
+     the pointer a little drags it: in a free container to any place there,
+     else between the elements. A plain click still only selects. */
+  var press = null, noClick = false;
+  function pressDown(e) {
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.isPrimary === false) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var id = null, grab = false, rs = t.closest('.ye-rs');
+    if (rs) {
+      if (!freeKid(S.sel)) return;
+      e.preventDefault();
+      press = { id: S.sel, x: e.clientX, y: e.clientY, size: rs.getAttribute('data-d') };
+      pressBegin(e);
+      return;
+    }
+    if (t.closest('.ye-tools')) {
+      if (t.closest('.ye-tools-grab')) grab = true;
+      else if (!t.closest('.ye-tools-t')) return;
+      id = S.sel;
+    } else {
+      if (t.closest('.ye-addbar,input,textarea,select,[contenteditable="true"],[contenteditable=""]')) return;
+      var el = t.closest('[data-ye-id]');
+      if (!el) return;
+      id = el.getAttribute('data-ye-id');
+      // The selected element of a free container moves as a whole.
+      var fs = freeKid(S.sel);
+      if (fs && fs.node.id !== id && contains(fs.node, id)) id = S.sel;
+    }
+    if (!id || !find(id)) return;
+    if (grab) e.preventDefault();
+    press = { id: id, x: e.clientX, y: e.clientY, grab: grab };
+  }
+  function pressMove(e) {
+    if (!press) return;
+    if (!press.on) {
+      if (Math.abs(e.clientX - press.x) + Math.abs(e.clientY - press.y) < 5) return;
+      pressBegin(e);
+      if (!press) return;
+    }
+    e.preventDefault();
+    if (live) freeMove(e);
+    else if (S.drag) { edgeScroll(e.clientY); aimAt(e.clientX, e.clientY, S.doc.elementFromPoint(e.clientX, e.clientY)); }
+  }
+  function pressBegin(e) {
+    var p = press, f = find(p.id), el = domOf(p.id);
+    if (!f || !el) { press = null; return; }
+    p.on = true;
+    try { S.win.getSelection().removeAllRanges(); } catch (x) { /* nothing selected */ }
+    try { S.doc.documentElement.setPointerCapture(e.pointerId); } catch (x) { /* an old browser */ }
+    closePop();
+    if (S.sel !== p.id) select(p.id);
+    S.doc.documentElement.classList.add('ye-moving');
+    if (p.size) S.doc.documentElement.classList.add('is-rs-' + ({ n: 'ns', s: 'ns', e: 'ew', w: 'ew', ne: 'nesw', sw: 'nesw' }[p.size] || 'nwse'));
+    var fk = !p.grab && freeKid(p.id);
+    if (fk) { freeStart(fk, el, p.size ? 'size' : 'move', p.size || '', p.x, p.y); return; }
+    if (p.size) { press = null; endMoving(); return; }
+    S.drag = { move: p.id };
+    el.classList.add('ye-lifting');
+    tools.hidden = true; sizer.hidden = true;
+    if (hoverTag) hoverTag.hidden = true;
+  }
+  function pressUp(e) {
+    var p = press;
+    press = null;
+    if (!p || !p.on) return;
+    noClick = e.type === 'pointerup';
+    setTimeout(function () { noClick = false; }, 0);
+    try { S.doc.documentElement.releasePointerCapture(e.pointerId); } catch (x) { /* already released */ }
+    endMoving();
+    if (live) { freeEnd(e.type === 'pointerup'); return; }
+    var t = target, d = S.drag, el = domOf(p.id);
+    if (el) el.classList.remove('ye-lifting');
+    endDrag();
+    if (t && d && e.type === 'pointerup') place(t, d); else markSel();
+  }
+
+  function endMoving() { S.doc.documentElement.classList.remove('ye-moving', 'is-rs-ns', 'is-rs-ew', 'is-rs-nesw', 'is-rs-nwse'); }
+
+  /* ------------------------------------------------------------ free arrangement */
+  /* In a container arranged freely, each element has its place: _fx (from
+     the start side), _fy (from the top), _fw and _fh, per device (desktop,
+     then __t and __m). The page's CSS reads them (front.css), so the page
+     itself needs no script. Here they are shown live while the element
+     moves, and written when it is dropped. */
+  function isFree(n) { return !!(n && n.t === 'c' && n.s && n.s.arrange === 'free'); }
+  // Free on the device shown (on mobile only when the container keeps the places).
+  function freeOn(n) { return isFree(n) && (S.device !== 'm' || n.s.free_m === 'yes'); }
+  // The element (as found) when it sits in a free container on this device.
+  function freeKid(id) { var f = id ? find(id) : null; return f && f.parent && freeOn(f.parent) ? f : null; }
+  // A responsive setting's value on the device shown (else from a bigger screen).
+  function rv(s, id) {
+    var order = S.device === 'm' ? [id + '__m', id + '__t', id] : (S.device === 't' ? [id + '__t', id] : [id]);
+    for (var i = 0; i < order.length; i++) if (s && Object.prototype.hasOwnProperty.call(s, order[i]) && !blank(s[order[i]])) return s[order[i]];
+    return '';
+  }
+  function unitOf(s, id, def) { var m = /([a-z%]+)$/.exec(String(rv(s, id))); return m ? m[1] : def; }
+  function pxOf(v, total) { var n = parseFloat(v); if (isNaN(n)) return 0; return /%$/.test(String(v)) ? total * n / 100 : n; }
+  function toUnit(px, unit, total) { return unit === '%' ? (total ? +(px / total * 100).toFixed(3) : 0) + '%' : Math.round(px) + 'px'; }
+  function isRtl(el) { return S.win.getComputedStyle(el).direction === 'rtl'; }
+  function innerOf(id) { var el = domOf(id); return el ? el.querySelector(':scope > .ye-con-in') : null; }
+  function kidsOf(inn) { return Array.prototype.slice.call(inn.querySelectorAll(':scope > [data-ye-id]')); }
+  // An element's box in its container (px; x from the left).
+  function boxIn(el, inn) { var r = el.getBoundingClientRect(), ir = inn.getBoundingClientRect(); return { x: r.left - ir.left, y: r.top - ir.top, w: r.width, h: r.height }; }
+  // Writes values for the device shown; a new element gets them for desktop too.
+  function putPos(node, vals) {
+    node.s = node.s || {};
+    Object.keys(vals).forEach(function (k) {
+      if (S.device !== 'd' && blank(node.s[k])) node.s[k] = vals[k];
+      node.s[k + DEV[S.device]] = vals[k];
+    });
+  }
+  // A box (px, x from the left) as the element's settings, each in its unit.
+  function setPlace(node, inn, b, keys) {
+    var W = inn.clientWidth, v = {};
+    node.s = node.s || {};
+    if (keys.x) v._fx = toUnit(isRtl(inn) ? W - b.x - b.w : b.x, unitOf(node.s, '_fx', '%'), W);
+    if (keys.y) v._fy = toUnit(b.y, unitOf(node.s, '_fy', 'px'), inn.clientHeight);
+    if (keys.w) v._fw = toUnit(b.w, unitOf(node.s, '_fw', '%'), W);
+    if (keys.h) v._fh = Math.round(b.h) + 'px';
+    putPos(node, v);
+  }
+  // Shown at once, before the page's CSS has it.
+  var liveEls = [], liveGen = 0;
+  function liveVar(el, name, v) { el.style.setProperty(name, v); if (liveEls.indexOf(el) < 0) liveEls.push(el); liveGen++; }
+  function clearLive() {
+    liveEls.forEach(function (el) { ['--ye-fx', '--ye-fy', '--ye-fw', '--ye-fh', '--ye-free-h'].forEach(function (p) { el.style.removeProperty(p); }); });
+    liveEls = [];
+  }
+  function showPlace(el, inn, b, keys) {
+    var W = inn.clientWidth;
+    if (keys.x) liveVar(el, '--ye-fx', (isRtl(inn) ? W - b.x - b.w : b.x) + 'px');
+    if (keys.y) liveVar(el, '--ye-fy', b.y + 'px');
+    if (keys.w) liveVar(el, '--ye-fw', b.w + 'px');
+    if (keys.h) liveVar(el, '--ye-fh', b.h + 'px');
+  }
+  // The page's CSS again (only the CSS), then the live values give way to it.
+  var refreshCss = debounce(function () {
+    var gen = liveGen;
+    api('POST', 'render', { post: B.post.id, els: [], all: S.data.els }).then(function (r) {
+      if (!S.doc) return;
+      if (typeof r.css === 'string') setCss(r.css);
+      if (gen === liveGen && !live) clearLive();
+    }).catch(function (e) { say((e && e.message) || __('The page could not be drawn. Check your connection.', 'yalla'), true); });
+  }, 160);
+  // The lowest bottom of the elements in a free container.
+  function needOf(inn, skip) {
+    var top = inn.getBoundingClientRect().top, need = 0;
+    kidsOf(inn).forEach(function (k) { if (k !== skip) need = Math.max(need, k.getBoundingClientRect().bottom - top); });
+    return Math.ceil(need);
+  }
+  // The free container as tall as its elements need, on the device shown
+  // (saved as its height, so the page needs no script). grow: only taller.
+  function fitFree(con, grow) {
+    if (!freeOn(con)) return false;
+    var inn = innerOf(con.id);
+    if (!inn) return false;
+    var need = needOf(inn), have = parseFloat(rv(con.s, 'free_h')) || 0, key = 'free_h' + DEV[S.device];
+    if (need === have || (grow && need <= have)) return false;
+    if (need) con.s[key] = need + 'px'; else delete con.s[key];
+    liveVar(inn, '--ye-free-h', need + 'px');
+    return true;
+  }
+  function growFree() {
+    var more = false;
+    (function walk(list) { list.forEach(function (n) { if (n.c) { if (freeOn(n) && fitFree(n, true)) more = true; walk(n.c); } }); })(S.data.els);
+    if (more) { dirty(true); refreshCss(); }
+  }
+  // A container just set to Free: its elements keep the places they had,
+  // a widget only as wide as its content when that moves nothing in it.
+  function freeze(con) {
+    var inn = innerOf(con.id);
+    if (!inn) return;
+    var rtl = isRtl(inn), list = kidsOf(inn).map(function (el) {
+      var k = find(el.getAttribute('data-ye-id')), b = boxIn(el, inn);
+      return { k: k, b: b, w: k && k.node.t === 'w' ? snug(el) : b.w };
+    });
+    list.forEach(function (o) {
+      if (!o.k || !blank(o.k.node.s && o.k.node.s._fx)) return;
+      if (o.w < o.b.w) { if (rtl) o.b.x += o.b.w - o.w; o.b.w = o.w; }
+      setPlace(o.k.node, inn, o.b, { x: 1, y: 1, w: 1 });
+    });
+  }
+  // The width an element's content needs, if it can be that narrow with its
+  // words and pictures staying where they are; else its width.
+  function snug(el) {
+    var full = el.getBoundingClientRect().width, rg = S.doc.createRange();
+    function reach() {
+      var l = Infinity, r = -Infinity, walk = S.doc.createTreeWalker(el, 5), n, rects;
+      while ((n = walk.nextNode())) {
+        rects = [];
+        if (n.nodeType === 3) { if (n.nodeValue.trim()) { rg.selectNodeContents(n); rects = rg.getClientRects(); } }
+        else if (/^(img|svg|video|iframe|canvas|input)$/i.test(n.tagName)) rects = [n.getBoundingClientRect()];
+        Array.prototype.forEach.call(rects, function (q) { if (q.width) { l = Math.min(l, q.left); r = Math.max(r, q.right); } });
+      }
+      return [l, r];
+    }
+    var a = reach();
+    if (a[0] === Infinity) return full;
+    el.style.setProperty('width', 'max-content'); el.style.setProperty('max-width', '100%');
+    var w = el.getBoundingClientRect().width, b = reach();
+    el.style.removeProperty('width'); el.style.removeProperty('max-width');
+    return Math.abs(a[0] - b[0]) < 1 && Math.abs(a[1] - b[1]) < 1 && w + 1 < full ? Math.ceil(w) + 1 : full;
+  }
+  // A place for an element put in a free container: where it was dropped,
+  // else under the others. wide: its width before (px), if it had one.
+  function placeIn(node, parent, at, wide) {
+    var inn = innerOf(parent.id);
+    if (!inn) return;
+    var ir = inn.getBoundingClientRect(), W = inn.clientWidth || ir.width, rtl = isRtl(inn);
+    node.s = node.s || {};
+    var w = rv(node.s, '_fw') ? pxOf(rv(node.s, '_fw'), W) : (wide && wide < W ? wide : W / 2);
+    var b = { w: w, h: 0, x: 0, y: 0 };
+    if (at) { b.x = rtl ? at.x - ir.left - w : at.x - ir.left; b.y = at.y - ir.top; } else { var low = needOf(inn, domOf(node.id)); b.y = low ? low + 16 : 0; b.x = rtl ? W - w : 0; }
+    b.x = Math.max(0, Math.min(b.x, W - w)); b.y = Math.max(0, Math.round(b.y));
+    setPlace(node, inn, b, { x: 1, y: 1, w: 1 });
+  }
+  function keepPanel() {
+    if (S.view !== 'element') return;
+    var st = sideBody.scrollTop;
+    panel();
+    sideBody.scrollTop = st;
+  }
+  var panelSoon = debounce(keepPanel, 300);
+
+  // Moving or resizing with the pointer.
+  var live = null;
+  function freeStart(f, el, mode, dir, x0, y0) {
+    var inn = el.parentNode, b = boxIn(el, inn);
+    live = {
+      f: f, el: el, inn: inn, mode: mode, dir: dir, b0: b, b: clone(b),
+      px: x0 + S.win.scrollX, py: y0 + S.win.scrollY, W: inn.clientWidth, H: inn.getBoundingClientRect().height,
+      others: kidsOf(inn).filter(function (k) { return k !== el; }).map(function (k) { return boxIn(k, inn); })
+    };
+    S.drag = { free: true };
+    tools.hidden = true; sizer.hidden = true;
+    if (hoverTag) hoverTag.hidden = true;
+  }
+  // The lines an edge or centre snaps to: the container's and the other elements'.
+  function snapTo(points, axis, L) {
+    var lines = axis === 'x' ? [0, L.W / 2, L.W] : [0, L.H / 2, L.H], best = null;
+    L.others.forEach(function (o) { if (axis === 'x') lines.push(o.x, o.x + o.w / 2, o.x + o.w); else lines.push(o.y, o.y + o.h / 2, o.y + o.h); });
+    points.forEach(function (p) {
+      lines.forEach(function (l) { var d = l - p; if (Math.abs(d) <= 6 && (!best || Math.abs(d) < Math.abs(best.d))) best = { d: d, at: l }; });
+    });
+    return best;
+  }
+  function freeMove(e) {
+    var L = live, dx = e.clientX + S.win.scrollX - L.px, dy = e.clientY + S.win.scrollY - L.py;
+    var b = clone(L.b0), snap = !e.altKey, hit = { x: null, y: null }, d = L.dir, s;
+    if (L.mode === 'move') {
+      b.x += dx; b.y += dy;
+      if (snap) {
+        s = snapTo([b.x, b.x + b.w / 2, b.x + b.w], 'x', L); if (s) { b.x += s.d; hit.x = s.at; }
+        s = snapTo([b.y, b.y + b.h / 2, b.y + b.h], 'y', L); if (s) { b.y += s.d; hit.y = s.at; }
+      }
+      b.x = Math.max(0, Math.min(b.x, Math.max(0, L.W - b.w)));
+      b.y = Math.max(0, b.y);
+    } else {
+      if (/e/.test(d)) b.w = L.b0.w + dx;
+      if (/w/.test(d)) { b.w = L.b0.w - dx; b.x = L.b0.x + dx; }
+      if (/s/.test(d)) b.h = L.b0.h + dy;
+      if (/n/.test(d)) { b.h = L.b0.h - dy; b.y = L.b0.y + dy; }
+      if (snap) {
+        if (/e/.test(d) && (s = snapTo([b.x + b.w], 'x', L))) { b.w += s.d; hit.x = s.at; }
+        if (/w/.test(d) && (s = snapTo([b.x], 'x', L))) { b.x += s.d; b.w -= s.d; hit.x = s.at; }
+        if (/s/.test(d) && (s = snapTo([b.y + b.h], 'y', L))) { b.h += s.d; hit.y = s.at; }
+        if (/n/.test(d) && (s = snapTo([b.y], 'y', L))) { b.y += s.d; b.h -= s.d; hit.y = s.at; }
+      }
+      // Shift on a corner keeps the proportions.
+      if (e.shiftKey && d.length === 2 && L.b0.w && L.b0.h) { var nh = b.w * L.b0.h / L.b0.w; if (/n/.test(d)) b.y += b.h - nh; b.h = nh; }
+      if (b.w < 16) { if (/w/.test(d)) b.x -= 16 - b.w; b.w = 16; }
+      if (b.h < 16) { if (/n/.test(d)) b.y -= 16 - b.h; b.h = 16; }
+      if (b.x < 0) { b.w += b.x; b.x = 0; }
+      if (b.x + b.w > L.W) b.w = L.W - b.x;
+      if (b.y < 0) { b.h += b.y; b.y = 0; }
+    }
+    L.b = b;
+    L.sized = L.mode === 'size';
+    L.tall = L.sized && /[ns]/.test(d);
+    showPlace(L.el, L.inn, b, { x: 1, y: 1, w: L.sized, h: L.tall });
+    if (!L.tall) b.h = L.el.getBoundingClientRect().height;
+    // The area grows with the element.
+    var need = b.y + b.h;
+    L.others.forEach(function (o) { need = Math.max(need, o.y + o.h); });
+    liveVar(L.inn, '--ye-free-h', Math.ceil(need) + 'px');
+    drawGuides(L, b, hit);
+  }
+  function freeEnd(keep) {
+    var L = live;
+    live = null; S.drag = null;
+    if (guides) guides.textContent = '';
+    if (!L) return;
+    var b = L.b, b0 = L.b0;
+    var moved = Math.abs(b.x - b0.x) > 0.4 || Math.abs(b.y - b0.y) > 0.4 || (L.sized && (Math.abs(b.w - b0.w) > 0.4 || Math.abs(b.h - b0.h) > 0.4));
+    if (!keep || !moved) { clearLive(); markSel(); return; }
+    remember();
+    setPlace(L.f.node, L.inn, b, { x: 1, y: 1, w: L.sized, h: L.tall });
+    fitFree(L.f.parent);
+    refreshCss();
+    markSel();
+    if (S.sel === L.f.node.id) keepPanel();
+  }
+  // Arrow keys: 1 px, with Shift 10 px.
+  function nudgeFree(dx, dy) {
+    var f = freeKid(S.sel), el = f && domOf(f.node.id);
+    if (!el) return;
+    var inn = el.parentNode, b = boxIn(el, inn), W = inn.clientWidth;
+    b.x = Math.max(0, Math.min(b.x + dx, Math.max(0, W - b.w)));
+    b.y = Math.max(0, b.y + dy);
+    remember('nudge:' + f.node.id);
+    showPlace(el, inn, b, { x: 1, y: 1 });
+    setPlace(f.node, inn, b, { x: 1, y: 1 });
+    fitFree(f.parent);
+    refreshCss();
+    placeTools();
+    panelSoon();
+  }
+  // Bring forward, send backward: the z-index, past the next element.
+  function zOf(n) { var v = parseInt(n.s && n.s._z, 10); return isNaN(v) ? 0 : v; }
+  function restack(dir) {
+    var f = freeKid(S.sel);
+    if (!f) return;
+    var me = zOf(f.node), others = f.list.filter(function (n) { return n !== f.node; }).map(zOf);
+    var near = others.filter(function (v) { return dir > 0 ? v >= me : v <= me; }), z;
+    if (!near.length) { say(dir > 0 ? __('This element is already in front.', 'yalla') : __('This element is already at the back.', 'yalla')); return; }
+    z = dir > 0 ? Math.min.apply(null, near) + 1 : Math.max.apply(null, near) - 1;
+    z = Math.max(-10, Math.min(9999, z));
+    if (z === me) return;
+    remember();
+    f.node.s._z = String(z);
+    refreshCss();
+    keepPanel();
+  }
+  // Guide lines where an edge or centre lines up, and the distances to the container's sides.
+  function drawGuides(L, b, hit) {
+    guides.textContent = '';
+    var ir = L.inn.getBoundingClientRect(), ox = ir.left + S.win.scrollX, oy = ir.top + S.win.scrollY, rtl = isRtl(L.inn);
+    var low = Math.max(L.H, b.y + b.h), doc = S.doc;
+    function box(cls, x, y, w, h) { var d = doc.createElement('div'); d.className = cls; d.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px'; guides.appendChild(d); return d; }
+    function tag(text, x, y) { var d = box('ye-guide-n', x, y, 0, 0); d.style.width = ''; d.style.height = ''; d.textContent = text; }
+    if (hit.x !== null) box('ye-guide is-v', ox + hit.x, oy + Math.min(0, b.y), 1, low - Math.min(0, b.y));
+    if (hit.y !== null) box('ye-guide is-h', ox, oy + hit.y, L.W, 1);
+    // From the start side and from the top.
+    var sx = rtl ? b.x + b.w : 0, sw = rtl ? L.W - b.x - b.w : b.x, cy = b.y + b.h / 2, cx = b.x + b.w / 2;
+    if (sw >= 1) { box('ye-ruler is-h', ox + sx, oy + cy, sw, 0); tag(String(Math.round(sw)), ox + sx + sw / 2, oy + cy); }
+    if (b.y >= 1) { box('ye-ruler is-v', ox + cx, oy, 0, b.y); tag(String(Math.round(b.y)), ox + cx, oy + b.y / 2); }
+    if (L.sized) tag(Math.round(b.w) + ' × ' + Math.round(b.h), ox + cx, oy + b.y + b.h + 14);
   }
 
   /* ------------------------------------------------------------ devices */
@@ -714,7 +1168,10 @@
     S.device = d;
     Object.keys(devBtns).forEach(function (k) { devBtns[k].setAttribute('aria-pressed', k === d ? 'true' : 'false'); });
     frameBox.setAttribute('data-device', d);
+    clearLive();
     setTimeout(function () { placeTools(); measure(); }, 300);
+    // Free containers grow to what their elements need at this width.
+    setTimeout(function () { if (S.doc) growFree(); }, 450);
     if (S.view === 'element') panel();
   }
 
@@ -804,8 +1261,9 @@
     var tabs = h('div', { cls: 'ye-tabs', role: 'tablist' });
     var names = { content: __('Content', 'yalla'), style: __('Style', 'yalla'), advanced: __('Advanced', 'yalla') };
     var ticons = { content: 'edit', style: 'paint', advanced: 'tune' };
-    var have = {};
-    def.controls.forEach(function (c) { have[c.tab] = true; });
+    var have = {}, inFree = !!(f.parent && isFree(f.parent));
+    function shown(c) { return !c.auto && (!c.free || inFree); }
+    def.controls.forEach(function (c) { if (shown(c)) have[c.tab] = true; });
     Object.keys(names).forEach(function (t) {
       if (!have[t]) return;
       tabs.appendChild(h('button', { type: 'button', role: 'tab', cls: 'ye-tab' + (S.tab === t ? ' is-on' : ''), 'aria-selected': S.tab === t ? 'true' : 'false', onclick: function () { S.tab = t; panel(); } }, [ui(ticons[t], 16), h('span', { text: names[t] })]));
@@ -815,17 +1273,21 @@
     // Sections of this tab, with group controls (typography, border, background) folded together.
     var sections = [], bySec = {};
     def.controls.forEach(function (c) {
-      if (c.tab !== S.tab) return;
+      if (c.tab !== S.tab || !shown(c)) return;
       if (!bySec[c.section]) { bySec[c.section] = []; sections.push(c.section); }
       bySec[c.section].push(c);
     });
     sections.forEach(function (name, i) {
       var key = (node.t === 'c' ? 'c' : node.w) + ':' + S.tab + ':' + name;
-      var open = S.open[key] === undefined ? i === 0 : S.open[key];
+      // The Position section (in a free container) is open at first.
+      var place = bySec[name].every(function (c) { return c.free; });
+      var open = S.open[key] === undefined ? (i === 0 || place) : S.open[key];
       var sec = h('section', { cls: 'ye-sec' });
       sec.className = 'ye-sec' + (open ? ' is-open' : '');
       sec.appendChild(h('button', { type: 'button', cls: 'ye-sec-h', 'aria-expanded': open ? 'true' : 'false', onclick: function () { S.open[key] = !open; panel(); } }, [h('span', { text: name }), ui('expand', 18)]));
-      if (open) {
+      if (open && place && !freeOn(f.parent)) {
+        sec.appendChild(h('div', { cls: 'ye-sec-b' }, [h('p', { cls: 'ye-hint' }, [ui('mobile', 16), h('span', { text: __('On mobile, the elements of this container stand one under the other. To place them here too, turn on “Keep free positions on mobile” in the container’s settings.', 'yalla') })])]));
+      } else if (open) {
         var body = h('div', { cls: 'ye-sec-b' }), groups = {};
         bySec[name].forEach(function (c) {
           if (c.group) {
@@ -875,6 +1337,8 @@
       { icon: 'paint', label: __('Paste style', 'yalla'), key: 'Ctrl+Alt+V', fn: pasteStyle, off: !styleFits(node) },
       { icon: 'reset', label: __('Reset style', 'yalla'), fn: resetStyle },
       '-',
+      freeKid(node.id) ? { icon: 'z-front', label: __('Bring forward', 'yalla'), fn: function () { restack(1); } } : null,
+      freeKid(node.id) ? { icon: 'z-back', label: __('Send backward', 'yalla'), fn: function () { restack(-1); } } : null,
       { icon: 'select-parent', label: __('Select the container', 'yalla'), fn: function () { if (f && f.parent) select(f.parent.id); }, off: !f || !f.parent },
       { icon: 'up', label: __('Move up', 'yalla'), fn: function () { nudge(-1); }, off: !f || f.index === 0 },
       { icon: 'down', label: __('Move down', 'yalla'), fn: function () { nudge(1); }, off: !f || f.index >= f.list.length - 1 },
@@ -887,7 +1351,7 @@
   function styleKeys(node) {
     var out = {};
     (defOf(node).controls || []).forEach(function (c) {
-      if ((c.tab === 'style' || c.tab === 'advanced') && c.id !== '_cssid' && c.id !== '_title') { out[c.id] = 1; out[c.id + '__t'] = 1; out[c.id + '__m'] = 1; }
+      if ((c.tab === 'style' || c.tab === 'advanced') && c.id !== '_cssid' && c.id !== '_title' && !c.free && !c.auto) { out[c.id] = 1; out[c.id + '__t'] = 1; out[c.id + '__m'] = 1; }
     });
     return out;
   }
@@ -940,7 +1404,12 @@
     return { wrap: wrap, body: body, open: open };
   }
   function touch(node, key) {
-    changed(node.id);
+    var then = null, f = find(node.id);
+    // Set to Free: the elements keep the places they had; then the container fits them.
+    if (key === 'arrange' && isFree(node)) freeze(node);
+    if ((key === 'arrange' || key === 'free_m') && isFree(node)) then = function () { if (fitFree(node)) refreshCss(); };
+    if (/^_f[xywh]$/.test(key) && f && f.parent && freeOn(f.parent)) then = function () { if (fitFree(f.parent)) refreshCss(); placeTools(); };
+    changed(node.id, then);
     if (key === '_title' && S.nav) navigator();
     if (S.sel === node.id) placeTools();
   }
@@ -1350,7 +1819,21 @@
       h('div', { cls: 'ye-row' }, [h('label', { cls: 'ye-lbl', text: __('Title', 'yalla') }), t]),
       h('div', { cls: 'ye-row' }, [h('label', { cls: 'ye-lbl', text: __('Page layout', 'yalla') }), l]),
       h('hr', { cls: 'ye-hr' }),
-      B.post.built ? h('div', { cls: 'ye-row' }, [
+      B.imported ? h('div', { cls: 'ye-row' }, [
+        h('p', { cls: 'ye-help', text: importedText() })
+      ]) : null,
+      B.canRestore ? h('div', { cls: 'ye-row' }, [
+        h('p', { cls: 'ye-help', text: __('The page’s content from before its first save here is kept. You can put it back; this layout is kept too and comes back when you save here again.', 'yalla') }),
+        h('button', { type: 'button', cls: 'ye-btn ye-wide', text: __('Go back to the original content', 'yalla'), onclick: function () {
+          if (!window.confirm(__('Put the page’s original content back? The site shows it again instead of this layout.', 'yalla'))) return;
+          say(__('Putting the original content back…', 'yalla'), false, true);
+          api('POST', 'restore', { post: B.post.id }).then(function (r) {
+            B.post.built = false; S.dirty = false;
+            say(__('The original content is back.', 'yalla'));
+            window.location.href = (r && r.elementor) || (r && r.edit) || B.post.edit || B.post.list;
+          }, function (err) { say((err && err.message) || __('That did not work. Try again.', 'yalla'), true); });
+        } })
+      ]) : B.post.built ? h('div', { cls: 'ye-row' }, [
         h('p', { cls: 'ye-help', text: __('This page shows its Yalla Editor layout. You can show the page’s own content instead; the layout is kept and comes back when you save here again.', 'yalla') }),
         h('button', { type: 'button', cls: 'ye-btn ye-wide', text: __('Show the page’s own content instead', 'yalla'), onclick: function () {
           if (!window.confirm(__('Show the page’s own content instead of this layout?', 'yalla'))) return;
@@ -1573,6 +2056,7 @@
       [__('Copy', 'yalla'), m + ' C'], [__('Paste', 'yalla'), m + ' V'], [__('Duplicate', 'yalla'), m + ' D'],
       [__('Copy style', 'yalla'), m + ' Alt C'], [__('Paste style', 'yalla'), m + ' Alt V'],
       [__('Delete', 'yalla'), 'Delete'], [__('Show or hide the panel', 'yalla'), m + ' \\'],
+      [__('Move a freely placed element by 1 px', 'yalla'), __('Arrows', 'yalla')], [__('Move it by 10 px', 'yalla'), 'Shift ' + __('Arrows', 'yalla')],
       [__('Clear the selection', 'yalla'), 'Esc'], [__('Keyboard shortcuts', 'yalla'), '?']
     ];
     modal('ye-keys', function (box) {
@@ -1641,6 +2125,11 @@
     else if (mod && k === 'v') { e.preventDefault(); paste(); }
     else if (mod && k === 'd') { e.preventDefault(); duplicate(); }
     else if ((k === 'delete' || k === 'backspace') && S.sel) { e.preventDefault(); remove(); }
+    else if (/^arrow(left|right|up|down)$/.test(k) && !mod && !e.altKey && !e.defaultPrevented && freeKid(S.sel)) {
+      e.preventDefault();
+      var n = e.shiftKey ? 10 : 1;
+      nudgeFree(k === 'arrowleft' ? -n : (k === 'arrowright' ? n : 0), k === 'arrowup' ? -n : (k === 'arrowdown' ? n : 0));
+    }
     else if (k === 'escape') { closePop(); S.sel = null; markSel(); show('widgets'); }
   }
   document.addEventListener('keydown', keys);
@@ -1649,4 +2138,16 @@
   device('d');
   show('widgets');
   loadFrame();
+  if (B.imported) say(importedText(), false, false, { label: __('Page settings', 'yalla'), fn: function () { show('page'); } });
+
+  /* What the editor made of a page that had no Yalla Editor layout yet. */
+  function importedText() {
+    var from = {
+      template: __('This page’s template sections were turned into Yalla Editor sections.', 'yalla'),
+      blocks: __('This page’s blocks were turned into Yalla Editor elements.', 'yalla'),
+      elementor: __('This page’s Elementor layout was turned into Yalla Editor elements.', 'yalla'),
+      classic: __('This page’s content was turned into Yalla Editor elements.', 'yalla')
+    };
+    return (from[B.imported] || from.classic) + ' ' + __('The site keeps showing the original until you save.', 'yalla');
+  }
 })();
