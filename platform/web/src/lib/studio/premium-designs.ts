@@ -20,8 +20,9 @@ import { DESIGN_VOICES, VOICE_FIELDS } from "./words/design-voices";
  * and the system screens' premium look. The photos are the platform's own
  * free ones (CC0 or public domain, credited beside them under public/), the
  * words the app's (lib/studio/app-words.ts: Modern Standard Arabic), the
- * facts the owner's: a quote, a promise or a step that would be made up is
- * the owner's [brackets], no number, price or rating is invented, and the
+ * facts the owner's: no number, price, rating or quote is invented (250 the
+ * designs show no customers' quotes; where the kind's words are the owner's
+ * [brackets], a design says words/design-voices.ts DESIGN_SAMPLES), and the
  * live cards read the person's own order, ride, parcel, course or child,
  * hidden when there is none.
  */
@@ -650,7 +651,7 @@ export function slide(m: Maker, i: number, o: { height: number; radius: number; 
 
 // ——— The six homes ———
 
-/** Golden hour: the cover photo folding into the bar, stories, the live card, a gradient card, the list in photo cards, a bento and the quotes. */
+/** Golden hour: the cover photo folding into the bar, stories, the live card, a gradient card, the list in photo cards, a bento and the kind's lines. */
 function warmHome(m: Maker, type: StudioHeaderType): StudioPage {
   const { c } = m;
   const promo: StudioNode = {
@@ -677,11 +678,12 @@ function warmHome(m: Maker, type: StudioHeaderType): StudioPage {
     ...items(m, "photo"),
     head(m, "pdExplore", null),
     bento(m, { caption: "glass" }),
-    ...testimonials(m, "carousel"),
+    // 250 #16 The kind's three lines to close, where the quotes were.
+    ticker(m, { chips: true, background: c.page, dark_background: c.darkPage, color: c.brand, dark_color: c.darkBrand, margin: pad(18, 0, 8, 0) }),
   ]);
 }
 
-/** Garden: a large title, photo cards to swipe, the kind's chips, the live card, the list in a grid, how it works and the quotes. */
+/** Garden: a large title, photo cards to swipe, the kind's chips, the live card, the list in a grid and how it works. */
 function freshHome(m: Maker, type: StudioHeaderType): StudioPage {
   const { c } = m;
   const slider: StudioNode = {
@@ -709,10 +711,10 @@ function freshHome(m: Maker, type: StudioHeaderType): StudioPage {
     padding: pad(14, 16, 2, 16),
     children: [1, 2, 3, 4].map((i) => badge(m, packWord(m.p, `S${i}` as Field), i === 1 ? "gradient" : "outline", { icon: m.p.icons[i - 1], ...(i === 1 ? { gradient: { from: c.brand, to: c.accent, angle: 90 } } : { color: c.brand, dark_color: c.darkBrand }), ...(m.opens(i - 1) ? { action: m.opens(i - 1) } : {}) })),
   };
-  return page(m, homeHeader(m, "fresh", type, ["search", "notifications", "account"], { subtitle: packWord(m.p, "Kicker") }), [slider, chips, ...liveCard(m), ...items(m, "grid", { limit: 4 }), ...steps(m), ...testimonials(m, "stacked")]);
+  return page(m, homeHeader(m, "fresh", type, ["search", "notifications", "account"], { subtitle: packWord(m.p, "Kicker") }), [slider, chips, ...liveCard(m), ...items(m, "grid", { limit: 4 }), ...steps(m)]);
 }
 
-/** After dark: a full-screen hero slider with its story lines in gold, a tilted ticker, the live card, tall cards, a filmstrip and the quotes. */
+/** After dark: a full-screen hero slider with its story lines in gold, a tilted ticker, the live card, tall cards and a filmstrip. */
 function eveningHome(m: Maker, type: StudioHeaderType): StudioPage {
   const { c } = m;
   const slider: StudioNode = {
@@ -738,7 +740,6 @@ function eveningHome(m: Maker, type: StudioHeaderType): StudioPage {
     ...items(m, "tall"),
     head(m, "pdLook", null),
     ...gallery(m, "filmstrip"),
-    ...testimonials(m, "carousel"),
   ]);
 }
 
@@ -806,7 +807,7 @@ function oceanHome(m: Maker, type: StudioHeaderType): StudioPage {
   return page(m, homeHeader(m, "ocean", type, ["search", "notifications", "account"], { subtitle: packWord(m.p, "Kicker") }), [banner, stories(m, "highlight", 66), ...liveCard(m), ...items(m, "row", { limit: 4 }), how, head(m, "pdExplore", null), bento(m, { caption: "plain", photos: false, row: 96 })]);
 }
 
-/** Editorial: words in the look's gradient, a photo story, a ticker of outlined words, the live card, the list as an index, the place's card and the quotes. */
+/** Editorial: words in the look's gradient, a photo story, a ticker of outlined words, the live card, the list as an index and the place's card. */
 function classicHome(m: Maker, type: StudioHeaderType): StudioPage {
   const { c } = m;
   const intro: StudioNode = {
@@ -861,11 +862,10 @@ function classicHome(m: Maker, type: StudioHeaderType): StudioPage {
     ...liveCard(m),
     ...items(m, "editorial", { limit: 4 }),
     about,
-    ...testimonials(m, "stacked"),
   ]);
 }
 
-/** Bloom: the brand's bar, stories in lit rings, words in a gradient chip, the live card, a masonry of photos, rounded cards and the quotes. */
+/** Bloom: the brand's bar, stories in lit rings, words in a gradient chip, the live card, a masonry of photos and rounded cards. */
 function roseHome(m: Maker, type: StudioHeaderType): StudioPage {
   const { c } = m;
   const intro: StudioNode = {
@@ -897,7 +897,6 @@ function roseHome(m: Maker, type: StudioHeaderType): StudioPage {
     head(m, "pdLook", null),
     ...gallery(m, "masonry", true),
     ...items(m, "round"),
-    ...testimonials(m, "carousel"),
   ]);
 }
 
@@ -959,7 +958,7 @@ function monoIndex(m: Maker): StudioNode[] {
  * and white. The kind's cover full-bleed under an ink shade with its kicker on a citron tag and the headline set huge,
  * a ticker of the kind's lines in capitals on an ink band, the live card, the kind's four places as an index in
  * oversized type, the list as black-and-white posters, two photo panels side by side, a parallax banner with its words
- * on glass, the quotes on ink and the owner's own statement to close.
+ * on glass and a statement set large on ink to close (250 without customers' quotes).
  */
 function monoHome(m: Maker, type: StudioHeaderType): StudioPage {
   const { c } = m;
@@ -1040,8 +1039,7 @@ function monoHome(m: Maker, type: StudioHeaderType): StudioPage {
       { ...button(m, packWord(m.p, "Cta"), m.main, { background: BONE, darkBackground: BONE, color: INK, darkColor: INK, icon: "north_east" }), margin: pad(4, 0, 0, 0) },
     ],
   };
-  const [quotesHead, quotes] = testimonials(m, "stacked");
-  // The owner's statement, set large on ink: theirs to write, in brackets.
+  // The statement, set large on ink (250 a design's sample words, DESIGN_SAMPLES; the owner writes their own).
   const statement: StudioNode = {
     id: m.id(),
     type: "column",
@@ -1067,8 +1065,6 @@ function monoHome(m: Maker, type: StudioHeaderType): StudioPage {
     ...items(m, "poster"),
     ...(duo ? [duo] : []),
     banner,
-    { ...quotesHead!, padding: pad(28, 20, 12, 20) },
-    { ...quotes!, radius: 4 },
     statement,
   ]);
 }
@@ -1082,8 +1078,9 @@ export function premiumHome(design: PremiumDesignId, kind: ProjectKind | null, c
 
 /**
  * 130.31 A design's about page (its `brand` page): the place's card on the
- * kind's photo with its two buttons, why choose it (the owner's promises,
- * in brackets), a look inside and the quotes, in the look's page header.
+ * kind's photo with its two buttons, why choose it (250 the kind's three
+ * lines, its ticker's) and a look inside, in the look's page header; no
+ * customers' quotes (the Studio audit's #16).
  */
 export function premiumAbout(design: PremiumDesignId, kind: ProjectKind | null, ctx: SectionContext, type: StudioHeaderType, style: StudioHeaderStyle): StudioPage {
   const m = maker(ctx, kind, design);
@@ -1118,12 +1115,12 @@ export function premiumAbout(design: PremiumDesignId, kind: ProjectKind | null, 
       },
     ],
   };
-  const promise = (w: AppWord, icon: string, size: StudioEntry["size"], gradient?: StudioEntry["gradient"]): StudioEntry => {
-    const t = m.say(w, "title");
-    const x = m.say("pdPromiseText", "text");
+  // 250 #16 The kind's three lines (its ticker's) as the promises, never a line in brackets under each.
+  const lines = m.say(packWord(m.p, "Ticker"), "title");
+  const promise = (at: number, icon: string, size: StudioEntry["size"], gradient?: StudioEntry["gradient"]): StudioEntry => {
     const translations: Translations = {};
-    for (const l of Object.keys(t.translations)) translations[l] = { ...t.translations[l], ...x.translations[l] };
-    return { title: t.value, text: x.value, icon, size, translations, ...(gradient ? { gradient } : {}) };
+    for (const [l, t] of Object.entries(lines.translations)) translations[l] = { title: (t.title ?? "").split("\n")[at] ?? "" };
+    return { title: lines.value.split("\n")[at] ?? "", icon, size, translations, ...(gradient ? { gradient } : {}) };
   };
   const why: StudioNode = {
     id: m.id(),
@@ -1134,14 +1131,14 @@ export function premiumAbout(design: PremiumDesignId, kind: ProjectKind | null, 
     bento: { caption: "plain", row: 112 },
     margin: pad(0, 16, 4, 16),
     ...inkOf(m),
-    entries: [promise("pdPromise1", "workspace_premium", "wide", { from: c.brand, to: c.gradTo ?? c.accent, angle: 120 }), promise("pdPromise2", "favorite", "small"), promise("pdPromise3", "bolt", "small")],
+    entries: [promise(0, "workspace_premium", "wide", { from: c.brand, to: c.gradTo ?? c.accent, angle: 120 }), promise(1, "favorite", "small"), promise(2, "bolt", "small")],
     motion: rise(),
   };
   return {
     header: premiumHeader(design, type, style, { buttons: ["menu", "account"] }),
     background: c.page,
     dark_background: c.darkPage,
-    body: { id: m.id(), type: "column", padding: pad(0, 0, 28, 0), children: [card, head(m, "pdWhy", null), why, head(m, "pdLook", null), ...gallery(m, "bento"), ...testimonials(m, "stacked")] },
+    body: { id: m.id(), type: "column", padding: pad(0, 0, 28, 0), children: [card, head(m, "pdWhy", null), why, head(m, "pdLook", null), ...gallery(m, "bento")] },
   };
 }
 

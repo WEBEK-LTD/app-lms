@@ -1,5 +1,5 @@
-import type { Appearance, ITEMS_LAYOUTS, Languages, LayoutContent, LayoutPage, LayoutTab, STUDIO_CATEGORY_STYLES, StudioHeaderType, StudioNode, StudioPage, TabBarStyle } from "../pages/types";
-import type { StudioDemoId } from "../demo/constants";
+import type { Appearance, ITEMS_LAYOUTS, Languages, LayoutContent, LayoutPage, LayoutTab, STUDIO_CATEGORY_STYLES, StudioEntry, StudioHeaderType, StudioNode, StudioPage, TabBarStyle } from "../pages/types";
+import { PREMIUM_ACADEMY_DEMO, PREMIUM_ACADEMY_TEMPLATE, type StudioDemoId } from "../demo/constants";
 import { DEMO_BRANDS } from "../demo/content";
 import { DEMO_TAB_BARS } from "../demo/screens";
 import { demoPageTabs, demoScreenPages, demoTabPages, isSignOut, tabScreen, type DemoTabPage } from "./demo-pages";
@@ -15,13 +15,16 @@ import { signatureTemplateId, type SignatureLook } from "./demo-designs/signatur
 // 130.30 The whole designs, premium for every kind.
 import { INNER_BANDS, isDesignedKind, isPremiumDesign, NEW_PREMIUM_DESIGNS, premiumAbout, premiumBand, premiumCoverPath, premiumHeader, premiumHome, PREMIUM_BARS, PREMIUM_COURSE_SCREENS, PREMIUM_PALETTES, type PremiumDesignId } from "./premium-designs";
 import { yallappPhoto } from "./photo-food";
+// 250 #16 What a Yallapp design says where the kind's words are the owner's [brackets].
+import { APP_WORDS } from "./app-words";
+import { DESIGN_SAMPLES } from "./words/design-voices";
 
 /**
  * 108.7 Whole designs: every page of a project, its header and its look at
  * once. Yallapp's own are made for the project's type from its templates,
  * in six looks (a colour, a background, a font, a header and how round the
- * corners are), each laid out its own way: another first page, its pages in
- * another order and its lists and categories shown differently. The
+ * corners are), each laid out its own way: its lists and categories shown
+ * differently (250 #17 its pages in the same order as the others'). The
  * project's own designs (saved or imported) are kept by the account
  * (lib/studio/own-designs.ts).
  *
@@ -30,10 +33,8 @@ import { yallappPhoto } from "./photo-food";
  * font, corners and cards, and its tabs, nothing added.
  */
 
-/** How a design lays its pages out: which of the kind's templates is its first page, and how its lists and categories show. */
+/** How a design shows its lists and categories. 250 #17 Its pages are in the same order in every design. */
 export interface DesignLayout {
-  /** The kind's own template its first page is (counted from 0, the next ones after it), or the brand page first. */
-  home: number | "brand";
   items: (typeof ITEMS_LAYOUTS)[number];
   /** Grid columns, or how many cards a carousel shows at a time. */
   across: number;
@@ -63,14 +64,14 @@ export interface DesignTheme {
  * a project that applied one keeps what it saved; applying it again gives the premium one.
  */
 export const DESIGN_THEMES: readonly DesignTheme[] = [
-  { id: "warm", accent: PREMIUM_PALETTES.warm.brand, background: PREMIUM_PALETTES.warm.page, font: "Cairo", header: "logo_center", round: 1, layout: { home: 0, items: "grid", across: 2, categories: "tiles" } },
-  { id: "fresh", accent: PREMIUM_PALETTES.fresh.brand, background: PREMIUM_PALETTES.fresh.page, font: "Tajawal", header: "logo_actions", round: 1.5, layout: { home: 1, items: "carousel", across: 1.2, categories: "chips" } },
-  { id: "evening", accent: PREMIUM_PALETTES.evening.brand, background: PREMIUM_PALETTES.evening.page, font: "Alexandria", header: "title_search", round: 0.6, layout: { home: 2, items: "list", across: 1, categories: "circles" } },
-  { id: "ocean", accent: PREMIUM_PALETTES.ocean.brand, background: PREMIUM_PALETTES.ocean.page, font: "Almarai", header: "logo_actions", round: 1.2, layout: { home: 0, items: "carousel", across: 2, categories: "pictures" } },
-  { id: "classic", accent: PREMIUM_PALETTES.classic.brand, background: PREMIUM_PALETTES.classic.page, font: "Markazi Text", header: "logo_actions", round: 0.8, layout: { home: "brand", items: "list", across: 1, categories: "chips" } },
-  { id: "rose", accent: PREMIUM_PALETTES.rose.brand, background: PREMIUM_PALETTES.rose.page, font: "El Messiri", header: "logo_center", round: 1.3, layout: { home: 1, items: "grid", across: 2, categories: "circles" } },
+  { id: "warm", accent: PREMIUM_PALETTES.warm.brand, background: PREMIUM_PALETTES.warm.page, font: "Cairo", header: "logo_center", round: 1, layout: { items: "grid", across: 2, categories: "tiles" } },
+  { id: "fresh", accent: PREMIUM_PALETTES.fresh.brand, background: PREMIUM_PALETTES.fresh.page, font: "Tajawal", header: "logo_actions", round: 1.5, layout: { items: "carousel", across: 1.2, categories: "chips" } },
+  { id: "evening", accent: PREMIUM_PALETTES.evening.brand, background: PREMIUM_PALETTES.evening.page, font: "Alexandria", header: "title_search", round: 0.6, layout: { items: "list", across: 1, categories: "circles" } },
+  { id: "ocean", accent: PREMIUM_PALETTES.ocean.brand, background: PREMIUM_PALETTES.ocean.page, font: "Almarai", header: "logo_actions", round: 1.2, layout: { items: "carousel", across: 2, categories: "pictures" } },
+  { id: "classic", accent: PREMIUM_PALETTES.classic.brand, background: PREMIUM_PALETTES.classic.page, font: "Markazi Text", header: "logo_actions", round: 0.8, layout: { items: "list", across: 1, categories: "chips" } },
+  { id: "rose", accent: PREMIUM_PALETTES.rose.brand, background: PREMIUM_PALETTES.rose.page, font: "El Messiri", header: "logo_center", round: 1.3, layout: { items: "grid", across: 2, categories: "circles" } },
   // 130.60 Monochrome luxe, new after the six: Bricolage Grotesque (the app has it), corners nearly square, the lists one under another.
-  { id: "mono", accent: PREMIUM_PALETTES.mono.brand, background: PREMIUM_PALETTES.mono.page, font: "Bricolage Grotesque", header: "logo_actions", round: 0.3, layout: { home: 0, items: "list", across: 1, categories: "chips" } },
+  { id: "mono", accent: PREMIUM_PALETTES.mono.brand, background: PREMIUM_PALETTES.mono.page, font: "Bricolage Grotesque", header: "logo_actions", round: 0.3, layout: { items: "list", across: 1, categories: "chips" } },
 ];
 
 /** 130.60 Whether Studio marks a whole design as new (Monochrome luxe). */
@@ -122,14 +123,56 @@ export interface WholeDesign {
   project?: ProjectKind | null;
   /** 243 Its pages after the home and the about page are the kind's own screens in its look (premiumScreenPages), with the kind's tabs opening them. */
   screens?: boolean;
+  /** 250 #46 A Studio template for the whole project (the premium academy, `academy_premium`): its home, its tabs' pages, tabs, bar and look, as App setup's Branding step takes it. With `kind`. */
+  projectTemplate?: string;
 }
 
-/** The pages of a design laid out this way: its first page, then the kind's other templates, the brand page and contact. */
-function pagesFor(own: readonly string[], layout: DesignLayout | undefined): string[] {
-  if (!own.length) return ["brand", "contact"];
-  if (layout?.home === "brand") return ["brand", ...own, "contact"];
-  const first = layout ? layout.home % own.length : 0;
-  return [own[first]!, ...own.filter((_, i) => i !== first), "brand", "contact"];
+/**
+ * 250 #46 The Studio demo whose looks a project's whole designs start with, from the
+ * template for the whole project it started from (`App.design`): the premium academy's
+ * (`academy_premium`) or one of Ufuq Academy's looks is the premium academy demo's; null
+ * for a project started otherwise.
+ */
+export function projectDemoOf(app: { appType: string; vertical?: string | null; design?: string | null }): StudioDemoId | null {
+  if (!app.design) return null;
+  const started = templatesFor({ type: app.appType, vertical: app.vertical ?? null } as ProjectKind).find((t) => t.project && t.id === app.design);
+  if (!started) return null;
+  return started.demo ?? (started.id === PREMIUM_ACADEMY_TEMPLATE ? PREMIUM_ACADEMY_DEMO : null);
+}
+
+/** 250 #46 A template for the whole project as a whole design, in the template's colour and font. */
+function templateDesign(id: string, kind: ProjectKind): WholeDesign {
+  const project = TEMPLATES.find((t) => t.id === id)!.project!;
+  return {
+    id: `project-${id}`,
+    theme: { id: "demo", accent: project.primary, background: null, font: project.appearance.font_family ?? project.appearance.font ?? "Cairo", round: 1 },
+    templates: [id],
+    kind: { appType: kind.type, vertical: kind.vertical ?? null },
+    projectTemplate: id,
+  };
+}
+
+/**
+ * 250 #46 A template for the whole project's pages after its home, as a new
+ * project from it has them (lib/studio/start.ts startLayout): a page around
+ * each of its tabs' screens (bare where its screens draw their own titles)
+ * and each other screen of the app, their headers in its colours; and its
+ * tabs opening them.
+ */
+function templatePages(design: WholeDesign, made: SectionContext): { pages: DemoTabPage[]; tabs: LayoutTab[] } {
+  const project = TEMPLATES.find((t) => t.id === design.projectTemplate)?.project;
+  if (!project || !design.kind) return { pages: [], tabs: [] };
+  const kind = { appType: design.kind.appType, vertical: design.kind.vertical ?? null } as Parameters<typeof kindTabs>[0];
+  const tabs = project.tabs(kindTabs(kind), null);
+  const own = demoTabPages(tabs, made).map((p) => (project.bare_tab_pages ? { ...p, studio: { body: { ...p.studio.body, children: (p.studio.body.children ?? []).filter(isSignOut) }, screen: p.studio.screen } } : p));
+  const others = demoScreenPages(kind, tabs, made, new Set(["home", ...own.map((p) => p.slug)]));
+  const pages = [...own, ...others].map((p) => (project.page_header && p.studio.header ? { ...p, studio: { ...p.studio, header: { ...p.studio.header, ...project.page_header } } } : p));
+  return { pages, tabs: demoPageTabs(tabs, made) };
+}
+
+/** The pages of a design: the kind's templates, the brand page and contact; 250 #17 in this order in every design. */
+function pagesFor(own: readonly string[]): string[] {
+  return [...own, "brand", "contact"];
 }
 
 /**
@@ -142,6 +185,8 @@ export function designsFor(kind: ProjectKind | null, shopDemo: StudioDemoId | nu
   const own = templatesFor(kind)
     // 130 A Signature look is a whole app of its own, never a page of another look.
     .filter((tpl) => tpl.fits && !tpl.project && !tpl.look)
+    // 250 #42 The design's own about page is its brand page: never the kind's brand template too (a food brand, a school brand).
+    .filter((tpl) => !tpl.id.endsWith("_brand"))
     .slice(0, 3)
     .map((tpl) => tpl.id);
   // 247 A shop type's project (or the flower shop's) has its own demo's looks first (lib/studio/shop-types.ts shopDemoOf).
@@ -160,12 +205,15 @@ export function designsFor(kind: ProjectKind | null, shopDemo: StudioDemoId | nu
       : [];
   // 130.30 Each look premium: its home made for the kind first, then the kind's pages, the about page and contact.
   // 243 A kind whose designs each have their own words and photos: the home, the about page and the app's own screens in the look.
+  // 250 #46 A project started as the premium academy (or one of Ufuq Academy's looks): the premium academy's own design first, then the looks.
+  if (demo === PREMIUM_ACADEMY_DEMO && kind) first.unshift(templateDesign(PREMIUM_ACADEMY_TEMPLATE, kind));
   if (isDesignedKind(kind)) return [...first, ...DESIGN_THEMES.map((theme) => ({ id: `yallapp-${theme.id}`, theme, templates: [PREMIUM_HOME, "brand"], project: kind, screens: true }))];
-  return [...first, ...DESIGN_THEMES.map((theme) => ({ id: `yallapp-${theme.id}`, theme, templates: [PREMIUM_HOME, ...pagesFor(own, theme.layout)], project: kind }))];
+  return [...first, ...DESIGN_THEMES.map((theme) => ({ id: `yallapp-${theme.id}`, theme, templates: [PREMIUM_HOME, ...pagesFor(own)], project: kind }))];
 }
 
 /** 120.4 How many pages a whole design has: a demo's, its home, its tabs' pages and those around its other screens. */
 export function designPageCount(design: WholeDesign, demoTabs?: readonly LayoutTab[] | null): number {
+  if (design.projectTemplate) return design.templates.length + templatePages(design, { brand: "#000000", source: null, w: () => "", newId: () => "n" }).pages.length;
   if (design.screens) return design.templates.length + premiumScreenPages(design, { brand: "#000000", source: null, w: () => "", newId: () => "n" }).pages.length;
   if (!design.demo || !demoTabs) return design.templates.length;
   const ctx: SectionContext = { brand: "#000000", source: null, w: () => "", newId: () => "n", demo: design.demo, ...(design.look ? { look: design.look } : {}) };
@@ -259,6 +307,8 @@ export interface DesignWords {
 
 /** A whole design's name: its look's, or the demo's. */
 export function designName(design: WholeDesign, words: DesignWords): string {
+  // 250 #46 A template for the whole project by the template's name (the premium academy).
+  if (design.projectTemplate) return words.template(design.projectTemplate);
   // 130 A demo's look B by the look's own name.
   if (design.demo && design.look) return words.template(signatureTemplateId(design.demo, design.look));
   return design.demo && words.demo ? words.demo(DEMO_BRANDS[design.demo].appName) : words.theme(design.theme.id);
@@ -312,6 +362,79 @@ export function premiumScreenPages(design: WholeDesign, made: SectionContext): {
   return { tabs: demoPageTabs(tabs, ctx), pages: [...own, ...others].map(styled), tabPages: own.length };
 }
 
+/** 250 #46 A template for the whole project as a design file: its home and pages, its tabs, bar, font and second colour, and its screens' looks (the sign-in, the account menu, the courses'), the app's. */
+function templateFile(design: WholeDesign, made: SectionContext, words: DesignWords, languages: Languages): DesignFile {
+  const template = TEMPLATES.find((t) => t.id === design.projectTemplate)!;
+  const project = template.project!;
+  const { pages, tabs } = templatePages(design, made);
+  // Yallapp's own address, for the sign-in's photo.
+  const platform = yallappPhoto(made, "");
+  return {
+    format: DESIGN_FILE_FORMAT,
+    version: DESIGN_FILE_VERSION,
+    kind: "project",
+    name: designName(design, words),
+    made_at: "",
+    languages,
+    pages: [{ slug: "home", title: words.home, studio: template.make(made) }, ...pages],
+    look: {
+      font: design.theme.font,
+      ...(project.appearance.arabic_font ? { arabic_font: project.appearance.arabic_font } : {}),
+      ...(project.appearance.secondary_color !== undefined ? { secondary_color: project.appearance.secondary_color } : {}),
+      tab_bar: structuredClone(project.tab_bar),
+      tabs,
+      ...(platform ? { screens: project.screens(platform) } : {}),
+    },
+    pictures: {},
+    fonts: [],
+  };
+}
+
+type SampleLang = keyof typeof APP_WORDS;
+const SAMPLE_LANGS = Object.keys(APP_WORDS) as SampleLang[];
+/** An owner's [placeholder] in a text ("[Number] customers", «[مدينته]»). */
+const BRACKETED = /\[[^\]\n]*\p{L}[^\]\n]*\]/u;
+type Worded = { translations?: Record<string, Record<string, string>> } & Record<string, unknown>;
+
+/**
+ * 250 The Studio audit's #16: a Yallapp design's page with sample words
+ * (words/design-voices.ts DESIGN_SAMPLES) where the kind's words are the
+ * owner's [brackets], in the page's language with the others as
+ * translations, as the demos' facts go in (withDemoFacts); a part with
+ * brackets left after that (a review, the numbers) is left out, never made up.
+ */
+function withSamples(page: StudioPage, lang: string, app: string): StudioPage {
+  const main: SampleLang = lang === "ar" || lang === "tr" ? lang : "en";
+  const byText = new Map<string, Record<SampleLang, string>>();
+  for (const [word, said] of Object.entries(DESIGN_SAMPLES)) for (const l of SAMPLE_LANGS) byText.set((APP_WORDS[l] as Record<string, string>)[word]!.replaceAll("{app}", app), said!);
+  const filled = <T extends Worded>(item: T, fields: readonly string[]): T => {
+    const own = fields.flatMap((f) => {
+      const said = typeof item[f] === "string" ? byText.get(item[f] as string) : undefined;
+      return said ? [[f, said] as const] : [];
+    });
+    if (!own.length) return item;
+    const out: Worded = { ...item, translations: { ...(item.translations ?? {}) } };
+    for (const [f, said] of own) {
+      out[f] = said[main];
+      for (const l of SAMPLE_LANGS) if (l !== main) out.translations![l] = { ...(out.translations![l] ?? {}), [f]: said[l] };
+    }
+    return out as T;
+  };
+  const fill = (node: StudioNode): StudioNode => {
+    const out = filled(node as unknown as Worded, ["text", "title"]) as unknown as StudioNode;
+    if (node.entries) out.entries = node.entries.map((e) => filled(e as unknown as Worded, ["title", "text", "subtitle"]) as unknown as StudioEntry);
+    if (node.children) out.children = node.children.map(fill);
+    if (node.card) out.card = fill(node.card);
+    return out;
+  };
+  const words = (node: StudioNode): string[] => {
+    const own = [node.text, node.title, ...(node.entries ?? []).flatMap((e) => [e.title, e.text, e.subtitle])];
+    return [...own.filter((x): x is string => typeof x === "string"), ...(node.children ?? []).flatMap(words), ...(node.card ? words(node.card) : [])];
+  };
+  const body = fill(page.body);
+  return { ...page, body: { ...body, ...(body.children ? { children: body.children.filter((c) => !words(c).some((t) => BRACKETED.test(t))) } : {}) } };
+}
+
 /**
  * A whole design made for this project, as a design file (its pages with
  * the project's name and lists). 120 A demo's has the demo's pages after its
@@ -320,15 +443,18 @@ export function premiumScreenPages(design: WholeDesign, made: SectionContext): {
 export function makeDesign(design: WholeDesign, ctx: SectionContext, words: DesignWords, languages: Languages, demoTabs?: readonly LayoutTab[] | null): DesignFile {
   // 128 A demo's pages in its own look (lib/studio/demo-designs).
   const made: SectionContext = { ...ctx, brand: design.theme.accent, ...(design.demo ? { demo: design.demo } : {}), ...(design.look ? { look: design.look } : {}) };
+  if (design.projectTemplate) return templateFile(design, made, words, languages);
   const pages: DesignFile["pages"] = design.templates.map((id, i) => ({ slug: i === 0 ? "home" : id, title: i === 0 ? words.home : words.template(id), studio: designPage(design, id, made) }));
-  // 243 The kind's own screens in the look, after the home (Editorial: after its about page too) and the tabs opening them.
+  // 243 The kind's own screens in the look, after the home and the tabs opening them; 250 #17 in every design before the about page.
   const screens = design.screens ? premiumScreenPages(design, made) : null;
   if (screens) {
     const [home, ...rest] = pages;
     const tabbed = screens.pages.slice(0, screens.tabPages);
     const after = screens.pages.slice(screens.tabPages);
-    pages.splice(0, pages.length, home!, ...(design.theme.id === "classic" ? [...rest, ...tabbed] : [...tabbed, ...rest]), ...after);
+    pages.splice(0, pages.length, home!, ...tabbed, ...rest, ...after);
   }
+  // 250 #16 A Yallapp design's pages with sample words in place of the owner's [brackets]; what has none left out.
+  if (!design.demo) for (const page of pages) page.studio = withSamples(page.studio, ctx.lang ?? "en", ctx.app ?? "");
   if (design.demo && demoTabs) {
     pages.push(...demoTabPages(demoTabs, made));
     // 120.4 And every other screen of the app.
