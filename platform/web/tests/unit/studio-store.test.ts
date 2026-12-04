@@ -56,8 +56,9 @@ describe("112.4 a store's sections and sliders in Studio", () => {
     expect(sectionsFor(STORE, { categories: false }).map((s) => s.id)).not.toContain("category_pictures");
     // 131.20 After Leqaa's two looks, the flower shop's (a store's first templates); 208 and Lujain's, the clothes shop's; 209, 210 and 211 each shop type's two looks.
     expect(templatesFor(STORE).slice(0, STORE_LOOKS.length + 3).map((t) => t.id)).toEqual([...STORE_LOOKS, "shop", "shop_deals", "shop_looks"]);
-    // 130.30 A premium home made for the store first.
-    expect(designsFor(STORE)[0]!.templates).toEqual(["premium_home", "shop", "shop_deals", "shop_looks", "brand", "contact"]);
+    // 130.30 A premium home made for the store first; 243 then its about page and the app's own screens (lib/studio/designs.ts premiumScreenPages).
+    expect(designsFor(STORE)[0]!.templates).toEqual(["premium_home", "brand"]);
+    expect(designsFor(STORE)[0]!.screens).toBe(true);
   });
 
   it("makes sections and templates the page checker takes, with Yallapp's pictures and the shop's products", () => {

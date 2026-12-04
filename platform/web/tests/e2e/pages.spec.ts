@@ -848,8 +848,9 @@ test("103R the team offers a Studio plan; the client makes a Studio project apar
   await expect(designs.locator("[data-studio-design]").last()).toHaveAttribute("data-studio-design", "yallapp-mono");
   await expect(designs.locator('[data-studio-design="yallapp-mono"]')).toContainText("New");
   await designs.locator('[data-studio-design="yallapp-fresh"]').click();
-  // 130.30 Its premium home made for the academy, then its own pages, about and contact.
-  await expect(designs.getByText(/^4 pages · /)).toBeVisible();
+  // 130.30 Its premium home made for the academy, then (243) its about page and a page around each of the academy app's screens in the look:
+  // its tabs' (Courses, My courses, Account) and the others (a course, a lesson, the settings and the rest), 30 in all.
+  await expect(designs.getByText(/^30 pages · /)).toBeVisible();
   await expect(designs.getByLabel("Keep the texts and pictures I changed")).toBeChecked();
   const screenBackground = () => own.locator(".studio-screen > div").first().evaluate((el) => getComputedStyle(el).backgroundColor);
   const before = await screenBackground();

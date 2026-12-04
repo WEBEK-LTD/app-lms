@@ -49,19 +49,12 @@ function escape(text: string): string {
 
 const tab =(id: string, label: string, icon: string, target: LayoutTab["target"]): LayoutTab => ({ id, label, icon, target });
 
-/** A sensible first layout for the app's type: a home page and the usual tabs. */
-export function defaultLayout(
-  app: Pick<App, "appType" | "backend" | "appName" | "template" | "font" | "brandingDoneAt"> & { vertical?: AppVertical | null },
-  defaults: AppDefaultsSetting,
-  now: Date,
-): LayoutContent {
-  const name = app.appName ?? "our app";
-  const updated = now.toISOString();
-  const home = (blocks: LayoutBlock[]) => [{ slug: "home", title: "Home", show_title: false, updated_at: updated, blocks }];
-  const base = {
-    appearance: defaultAppearance(app, defaults),
-    languages: { default: defaults.languages.default, available: [...defaults.languages.available] },
-  };
+/**
+ * A kind's first tabs: Home, 20 the engine's usual tabs (21 under the kind's
+ * own names, 27 or the kind's own tabs) and Account. 243 Studio's whole
+ * designs draw a page around each of them (lib/studio/designs.ts).
+ */
+export function kindTabs(app: Pick<App, "appType"> & { vertical?: AppVertical | null }): LayoutTab[] {
   // 126 A travel app's home is its Explore.
   const homeTab = app.appType === "travel" ? tab("home", "Explore", "travel_explore", { type: "page", page_slug: "home" }) : tab("home", "Home", "home", { type: "page", page_slug: "home" });
   const accountTab = tab("account", "Account", "person", { type: "screen", screen: "account" });
@@ -76,12 +69,31 @@ export function defaultLayout(
     ...(names[t.id] ? { label: names[t.id]! } : {}),
     ...(icons[t.id] ? { icon: icons[t.id]! } : {}),
   }));
+  return [homeTab, ...tabs, accountTab];
+}
+
+/** A sensible first layout for the app's type: a home page and the usual tabs. */
+export function defaultLayout(
+  app: Pick<App, "appType" | "backend" | "appName" | "template" | "font" | "brandingDoneAt"> & { vertical?: AppVertical | null },
+  defaults: AppDefaultsSetting,
+  now: Date,
+): LayoutContent {
+  const name = app.appName ?? "our app";
+  const updated = now.toISOString();
+  const home = (blocks: LayoutBlock[]) => [{ slug: "home", title: "Home", show_title: false, updated_at: updated, blocks }];
+  const base = {
+    appearance: defaultAppearance(app, defaults),
+    languages: { default: defaults.languages.default, available: [...defaults.languages.available] },
+  };
+  const tabs = kindTabs(app);
+  const engine = isAppType(app.appType) ? ENGINES[app.appType].pages : null;
+  const kind = isAppType(app.appType) ? kindOf({ appType: app.appType, vertical: app.vertical ?? null }) : null;
   // 38 A café's search box says "Search the menu", not "Search products".
   const placeholders = kind?.wording?.searchPlaceholders ?? {};
   const blocks = structuredClone(engine?.home ?? []).map((b) => (b.type === "search" && placeholders[b.id] ? { ...b, placeholder: placeholders[b.id]! } : b));
   return {
     ...base,
-    tabs: [homeTab, ...tabs, accountTab],
+    tabs,
     pages: home([welcome(name), ...blocks]),
   };
 }

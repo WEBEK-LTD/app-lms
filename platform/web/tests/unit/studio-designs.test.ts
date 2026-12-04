@@ -6,7 +6,7 @@ import type { StudioNode } from "@/lib/pages/types";
 import { itemSourcesFor } from "@/lib/pages/sources";
 import { DEMO_BRANDS } from "@/lib/demo/content";
 import { studioDemoOf } from "@/lib/studio/demo-templates";
-import { applyWholeDesign, DESIGN_THEMES, designName, designsFor, keepContent, makeDesign, PREMIUM_HOME } from "@/lib/studio/designs";
+import { applyWholeDesign, DESIGN_THEMES, designName, designsFor, keepContent, makeDesign, premiumScreenPages, PREMIUM_HOME } from "@/lib/studio/designs";
 import { PREMIUM_BARS, PREMIUM_COURSE_SCREENS, PREMIUM_PALETTES, type PremiumDesignId } from "@/lib/studio/premium-designs";
 import { BUILT_IN_APP_DEFAULTS, defaultLayout } from "@/lib/pages/defaults";
 import { parseLayoutContent } from "@/lib/pages/validate";
@@ -23,10 +23,15 @@ describe("108.7 whole designs", () => {
     const food = designsFor({ type: "food", vertical: null }).filter((d) => !d.demo);
     expect(food).toHaveLength(DESIGN_THEMES.length);
     expect(food.map((d) => d.id)).toEqual(DESIGN_THEMES.map((t) => `yallapp-${t.id}`));
-    // 130.30 Each first its premium home made for the kind, then the kind's own pages, about and contact.
-    expect(food[0]!.templates).toEqual([PREMIUM_HOME, "food", "food_offers", "food_brand", "brand", "contact"]);
-    // Not only other colours: another home, the pages in another order, lists and categories shown another way.
-    expect(new Set(food.map((d) => d.templates[1])).size).toBeGreaterThanOrEqual(3);
+    // 243 A kind whose designs have their own words and photos: its premium home, its about page, then the app's own screens in the look.
+    expect(food[0]!.templates).toEqual([PREMIUM_HOME, "brand"]);
+    expect(food.every((d) => d.screens)).toBe(true);
+    // 130.30 A kind still waiting for its photos (a clinic): its premium home, then the kind's own pages, about and contact,
+    // not only in other colours: the pages in another order, lists and categories shown another way.
+    const clinic = designsFor({ type: "booking", vertical: "clinic" }).filter((d) => !d.demo);
+    expect(clinic[0]!.templates[0]).toBe(PREMIUM_HOME);
+    expect(clinic[0]!.templates.slice(-2)).toEqual(["brand", "contact"]);
+    expect(new Set(clinic.map((d) => d.templates[1])).size).toBeGreaterThanOrEqual(2);
     expect(new Set(DESIGN_THEMES.map((t) => JSON.stringify(t.layout))).size).toBe(DESIGN_THEMES.length);
     expect(designsFor(null).map((d) => d.templates)).toEqual(DESIGN_THEMES.map(() => [PREMIUM_HOME, "brand", "contact"]));
   });
@@ -67,7 +72,7 @@ describe("108.7 whole designs", () => {
         // (130 A demo's look B in that look's second colour.)
         if (design.demo) expect(file.look).toEqual({ font: design.theme.font, secondary_color: (design.look ? signatureDesign(design.demo, design.look)?.project.appearance?.secondary_color : undefined) ?? DEMO_BRANDS[design.demo].secondaryColor });
         // 130.60 And an academy's course screens, where the design has them (Monochrome luxe).
-        else expect(file.look).toEqual({ font: design.theme.font, secondary_color: PREMIUM_PALETTES[design.theme.id as PremiumDesignId].accent, tab_bar: PREMIUM_BARS[design.theme.id as PremiumDesignId], screens: { system: THEME_CHROME[design.theme.id]!.system, ...(kind.engine === "lms" ? (PREMIUM_COURSE_SCREENS[design.theme.id as PremiumDesignId] ?? {}) : {}) } });
+        else expect(file.look).toEqual({ font: design.theme.font, secondary_color: PREMIUM_PALETTES[design.theme.id as PremiumDesignId].accent, tab_bar: PREMIUM_BARS[design.theme.id as PremiumDesignId], screens: { system: THEME_CHROME[design.theme.id]!.system, ...(kind.engine === "lms" ? (PREMIUM_COURSE_SCREENS[design.theme.id as PremiumDesignId] ?? {}) : {}) }, ...(design.screens ? { tabs: premiumScreenPages(design, ctx).tabs } : {}) });
         // Checked as the editor saves them: their links to each other too.
         const ready = defaultLayout(app, BUILT_IN_APP_DEFAULTS, NOW);
         const slug = (s: string) => s.replaceAll("_", "-");
