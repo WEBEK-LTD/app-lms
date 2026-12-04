@@ -282,8 +282,9 @@ function Rule() {
 
 function Box({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <label className="flex h-[34px] min-w-0 items-center justify-between gap-1 rounded-lg px-2" style={{ border: "1px solid var(--sf-line)" }}>
-      <span className="min-w-0 truncate whitespace-nowrap" style={{ color: "var(--sf-muted)" }}>
+    // 248 The field's name whole, on two lines if it needs them ("Lowest height"), never cut.
+    <label className="flex min-h-[34px] min-w-0 items-center justify-between gap-1 rounded-lg px-2 py-1" style={{ border: "1px solid var(--sf-line)" }}>
+      <span className="min-w-0 leading-tight [overflow-wrap:anywhere]" style={{ color: "var(--sf-muted)" }}>
         {label}
       </span>
       {children}

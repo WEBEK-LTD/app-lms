@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useDashT } from "@/components/dashboard-i18n";
-import type { DashKey } from "@/i18n/dashboard";
-import { STUDIO_HEADER_TYPES, type StudioPage } from "@/lib/pages/types";
+import type { StudioPage } from "@/lib/pages/types";
 import type { DesignFile } from "@/lib/studio/design-file";
 import { Glyph, STUDIO_COLORS as C } from "./shared";
 
@@ -26,6 +25,15 @@ export interface GalleryDesign {
   isNew?: boolean;
   /** Yallapp's are made here; the account's are opened when chosen. */
   file: DesignFile | null;
+}
+
+/**
+ * 248 The chosen design's line under its name: its pages and, named as such, its font. Not its header's
+ * type (a number and the buttons of a header the design may not have), nor a dash for what it lacks.
+ */
+export function designMeta(t: (key: "studio.designsMeta" | "studio.designsPages", vars: { count: number; font?: string }) => string, file: Pick<DesignFile, "pages" | "look">): string {
+  const font = file.look?.font?.trim();
+  return font ? t("studio.designsMeta", { count: file.pages.length, font }) : t("studio.designsPages", { count: file.pages.length });
 }
 
 type Filter = "all" | "yallapp" | "saved" | "imported";
@@ -80,9 +88,7 @@ export function DesignsGallery(props: {
     });
   }
 
-  const header = file?.pages[0]?.studio.header?.type;
-  const headerNumber = header ? STUDIO_HEADER_TYPES.indexOf(header) + 1 : 0;
-  const meta = file ? t("studio.designsMeta", { count: file.pages.length, header: headerNumber ? t(`studio.header${headerNumber}` as DashKey) : "—", font: file.look?.font ?? "—" }) : "";
+  const meta = file ? designMeta(t, file) : "";
 
   const chip = (f: Filter, label: string) => (
     <button
@@ -106,12 +112,13 @@ export function DesignsGallery(props: {
         aria-labelledby="designs-title"
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[92vh] w-full max-w-[1160px] flex-col overflow-hidden rounded-[18px] bg-white text-[13px] outline-none"
+        className="flex max-h-[min(92dvh,calc(100dvh-24px))] w-full max-w-[1160px] flex-col overflow-hidden rounded-[18px] bg-white text-[13px] outline-none"
         style={{ boxShadow: "0 30px 70px rgba(14,13,36,0.35)", color: C.ink }}
       >
-        <div className="flex flex-wrap items-center gap-2.5 px-5 py-4" style={{ borderBottom: `1px solid ${C.line}` }}>
+        {/* 248 On one line at 1280px: the title whole, the two actions as their icons (their words read out and on hover) below 1536px. */}
+        <div className="flex flex-wrap items-center gap-2.5 px-5 py-4 [@media(max-height:800px)]:py-3" style={{ borderBottom: `1px solid ${C.line}` }}>
           <Glyph name="dashboard_customize" size={22} className="text-[#3D63FF]" />
-          <h2 id="designs-title" className="m-0 min-w-[200px] flex-1 text-lg font-bold">
+          <h2 id="designs-title" className="m-0 min-w-[200px] flex-1 text-lg leading-snug font-bold">
             {t("studio.designsTitle", { kind: props.kindName })}
           </h2>
           <div role="group" className="flex flex-wrap items-center gap-1.5">
@@ -120,19 +127,15 @@ export function DesignsGallery(props: {
             {chip("saved", t("studio.designsMine", { count: count("saved") }))}
             {chip("imported", t("studio.designsImported", { count: count("imported") }))}
           </div>
-          <Action icon="bookmark_add" onClick={() => void props.onSaveMine().then((err) => setMessage(err ? { ok: false, text: err } : { ok: true, text: t("studio.designsSaved") }))}>
-            {t("studio.designsSaveMine")}
-          </Action>
-          <Action icon="upload" onClick={props.onImport}>
-            {t("studio.importDesign").replace(/…$/, "")}
-          </Action>
+          <Action icon="bookmark_add" label={t("studio.designsSaveMine")} onClick={() => void props.onSaveMine().then((err) => setMessage(err ? { ok: false, text: err } : { ok: true, text: t("studio.designsSaved") }))} />
+          <Action icon="upload" label={t("studio.importDesign").replace(/…$/, "")} onClick={props.onImport} />
           <button type="button" aria-label={t("studio.close")} onClick={props.onClose} className="flex size-8 items-center justify-center rounded-lg border-0 bg-transparent">
             <Glyph name="close" />
           </button>
         </div>
 
         <div className="flex min-h-0 flex-1 flex-wrap overflow-auto">
-          <div className="grid min-w-[300px] flex-[1_1_560px] content-start gap-3 p-5" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))" }}>
+          <div className="grid min-w-[300px] flex-[1_1_560px] content-start gap-3 p-5 [@media(max-height:800px)]:p-4 [@media(max-height:800px)]:[&_[data-mini-phone]]:[zoom:0.8]" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))" }}>
             {shown.map((d) => {
               const on = d.id === chosenId;
               const first = (d.file ?? files[d.id])?.pages[0]?.studio;
@@ -209,11 +212,11 @@ export function DesignsGallery(props: {
   );
 }
 
-function Action({ icon, onClick, children }: { icon: string; onClick: () => void; children: ReactNode }) {
+function Action({ icon, label, onClick }: { icon: string; label: string; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="inline-flex h-10 items-center gap-1.5 rounded-[10px] bg-white px-3.5 text-sm font-bold" style={{ border: `1px solid ${C.line}`, color: C.ink }}>
+    <button type="button" onClick={onClick} title={label} className="inline-flex h-10 items-center gap-1.5 rounded-[10px] bg-white px-3.5 text-sm font-bold max-2xl:px-2.5" style={{ border: `1px solid ${C.line}`, color: C.ink }}>
       <Glyph name={icon} size={18} />
-      {children}
+      <span className="max-2xl:sr-only">{label}</span>
     </button>
   );
 }
@@ -251,7 +254,7 @@ function Empty() {
 
 function MiniPhone({ scale, children }: { scale: number; children: ReactNode }) {
   return (
-    <span aria-hidden="true" dir="ltr" className="block flex-none overflow-hidden" style={{ width: 360 * scale, height: 680 * scale, borderRadius: 14, border: `5px solid ${C.bar}`, background: "#FBF8F2", pointerEvents: "none" }}>
+    <span aria-hidden="true" dir="ltr" data-mini-phone="" className="block flex-none overflow-hidden" style={{ width: 360 * scale, height: 680 * scale, borderRadius: 14, border: `5px solid ${C.bar}`, background: "#FBF8F2", pointerEvents: "none" }}>
       {/* 247 Scaled from its top left, so laid out from the left in Arabic too (the page inside keeps its own direction), as the editor's phone. */}
       <span className="block" style={{ width: 360, height: 680, transform: `scale(${scale})`, transformOrigin: "top left", overflow: "hidden" }}>
         {children}

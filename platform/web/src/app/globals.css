@@ -2662,3 +2662,9 @@ details[open] > .kit-fold-body,
     background: var(--tint-dark);
   }
 }
+
+/* 248 The folded "Your first steps" pill sits over the bottom of Studio's elements panel: the page's layers keep room under
+   their last row for it, so every layer can be scrolled above it (components/first-steps-dock.tsx). */
+body:has([data-first-steps-pill]) [data-studio-layers-list] {
+  padding-bottom: 64px;
+}

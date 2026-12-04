@@ -151,8 +151,9 @@ export function SidesField({ label, value, onChange }: { label: string; value: S
   const [linked, setLinked] = useState(!uneven);
   const emit = (s: typeof sides) => onChange(s.top || s.end || s.bottom || s.start ? s : undefined);
   const field = (name: string, n: number, put: (n: number) => void) => (
+    // 248 The side's name whole, on two lines if it needs them ("Top and bottom", "فوق وتحت"), never cut.
     <label className="flex min-w-0 items-center justify-between gap-1 rounded-lg px-2 py-1" style={{ border: "1px solid var(--sf-line)" }}>
-      <span className="min-w-0 truncate text-[12px]" style={{ color: "var(--sf-muted)" }}>
+      <span className="min-w-0 text-[12px] leading-tight [overflow-wrap:anywhere]" style={{ color: "var(--sf-muted)" }}>
         {name}
       </span>
       <span className="flex items-center gap-0.5" dir="ltr">
@@ -163,7 +164,7 @@ export function SidesField({ label, value, onChange }: { label: string; value: S
           min={0}
           max={400}
           onChange={(e) => put(clamp(Number(e.target.value) || 0, 0, 400))}
-          className="w-[44px] border-0 bg-transparent p-0 text-end text-[13px] outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+          className="w-[34px] border-0 bg-transparent p-0 text-end text-[13px] outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
         />
         <span className="text-[11px]" style={{ color: "var(--sf-muted)" }}>
           px

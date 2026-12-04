@@ -72,10 +72,11 @@ export async function FirstSteps({ app, editor }: { app: App; editor: "/dashboar
     },
   };
   const panel = (
-    <section aria-labelledby="first-steps-title" data-first-steps={view.demo} className="picker flex flex-col gap-4 rounded-[22px] border border-[var(--pk-line)] bg-[var(--pk-surface)] p-5 text-[var(--pk-ink)]">
+    <section aria-labelledby="first-steps-title" data-first-steps={view.demo} className={`picker flex flex-col rounded-[22px] border border-[var(--pk-line)] bg-[var(--pk-surface)] text-[var(--pk-ink)] ${studio ? "gap-3 p-4" : "gap-4 p-5"}`}>
       <div className="flex items-start gap-3">
         <div className="flex min-w-0 grow flex-col gap-1">
-          <h2 id="first-steps-title" className="m-0 text-[22px] font-extrabold tracking-[-0.01em]">
+          {/* 248 In Studio's editor a little tighter, as wide as the elements' panel (components/first-steps-dock.tsx). */}
+          <h2 id="first-steps-title" className={`m-0 font-extrabold tracking-[-0.01em] ${studio ? "text-[19px]" : "text-[22px]"}`}>
             {t("start.first.title")}
           </h2>
           <p className="m-0 text-sm text-[var(--pk-ink2)]">{t("start.first.progress", { done, total: FIRST_STEPS.length })}</p>
@@ -97,7 +98,7 @@ export async function FirstSteps({ app, editor }: { app: App; editor: "/dashboar
       <div role="progressbar" aria-label={t("start.first.bar", { done, total: FIRST_STEPS.length })} aria-valuemin={0} aria-valuemax={FIRST_STEPS.length} aria-valuenow={done} className="h-2 overflow-hidden rounded bg-[var(--pk-steps-soft)]">
         <div className="h-2 bg-[var(--pk-ok)]" style={{ width: `${(done / FIRST_STEPS.length) * 100}%` }} />
       </div>
-      <ol className={`m-0 grid list-none grid-cols-1 gap-3 p-0 ${studio ? "" : "md:grid-cols-2 xl:grid-cols-4"}`}>
+      <ol className={`m-0 grid list-none grid-cols-1 p-0 ${studio ? "gap-2" : "gap-3 md:grid-cols-2 xl:grid-cols-4"}`}>
         {FIRST_STEPS.map((step, i) => {
           const isDone = view.done[step];
           const now = step === current;
@@ -107,7 +108,7 @@ export async function FirstSteps({ app, editor }: { app: App; editor: "/dashboar
               key={step}
               data-step={step}
               data-done={isDone ? "" : undefined}
-              className="flex items-start gap-3 rounded-2xl p-3.5"
+              className={`flex items-start rounded-2xl ${studio ? "gap-2.5 p-3" : "gap-3 p-3.5"}`}
               style={{ border: now ? "2px solid var(--pk-ink)" : "1px solid var(--pk-line)" }}
             >
               {isDone ? (

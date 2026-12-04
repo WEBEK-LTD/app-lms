@@ -26,7 +26,9 @@ export function FirstStepsDock({ initial, title, progress, fold, open, children 
   const pillClass = state === "folded" ? "flex" : state === "open" ? "hidden" : "flex lg:hidden";
   return (
     <div data-first-steps-dock={state ?? "auto"}>
-      <div className={`${panelClass} fixed start-4 bottom-4 z-40 max-h-[min(70dvh,640px)] w-[min(320px,calc(100vw-32px))] flex-col overflow-hidden rounded-[22px] shadow-[0_24px_60px_rgba(14,13,36,0.35)]`} data-first-steps-float="">
+      {/* 248 As wide as the elements' panel (260 pixels) and no wider, so it never spills over the canvas; as tall as the panel
+          below its tabs and search allows, so the four steps show whole on a 900-pixel window. */}
+      <div className={`${panelClass} fixed start-2 bottom-2 z-40 max-h-[calc(100dvh-var(--team-bar,0px)-180px)] w-[min(244px,calc(100vw-16px))] flex-col overflow-hidden rounded-[22px] shadow-[0_24px_60px_rgba(14,13,36,0.35)]`} data-first-steps-float="">
         <button
           type="button"
           onClick={() => choose("folded")}
