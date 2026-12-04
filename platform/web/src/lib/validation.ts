@@ -251,7 +251,7 @@ export const clientDetailsSchema = addClientSchema.omit({ email: true }).extend(
 
 export const releaseSchema = z.object({
   /** 237 The Yallapp plugin (by default) or Yalla LMS. */
-  product: z.enum(["yallapp", "yalla_lms", "yalla_theme"]).optional().transform((value) => value ?? "yallapp"),
+  product: z.enum(["yallapp", "yalla_lms", "yalla_theme", "yalla_exams"]).optional().transform((value) => value ?? "yallapp"),
   version: z.string().trim().regex(VERSION_PATTERN, "Use a version like 0.2.0."),
   requiresWp: z.string().trim().regex(/^\d+\.\d+(\.\d+)?$/, "Use a version like 6.0."),
   requiresPhp: z.string().trim().regex(/^\d+\.\d+(\.\d+)?$/, "Use a version like 7.4."),

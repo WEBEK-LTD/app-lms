@@ -117,8 +117,10 @@ export function plansForSale(plans: Record<Plan, PlanInfo>, family: PlanFamily):
  * unticks it. 237 `yalla_lms`: the Yalla LMS WordPress plugin (lms-plugin), included on the plans that have it.
  * 238 `yalla_theme`: the Yalla theme, the same way. Business has both; anyone else buys them, with or without a
  * plan, on Dashboard › Yalla LMS & theme (lib/yalla), with the plan's discount (Admin › Plans).
+ * 251 `yalla_exams`: Yalla Exams, the same way. What a plan includes of the three is set in Admin › Yalla LMS &
+ * theme's rule table, which keeps these features in step (lib/yalla/rules.ts); the plans' forms no longer tick them.
  */
-export const PLAN_FEATURE_IDS = ["ios", "push", "offline_downloads", "page_editor", "page_editor_basic", "card_payments", "auto_rebuild", "auto_publish", "chat", "loyalty", "store_billing", "studio", "studio_motion", "studio_templates", "delivery", "courier_app", "food", "rides", "instructors", "school", "taxi", "university", "market", "travel", "yalla_lms", "yalla_theme"] as const;
+export const PLAN_FEATURE_IDS = ["ios", "push", "offline_downloads", "page_editor", "page_editor_basic", "card_payments", "auto_rebuild", "auto_publish", "chat", "loyalty", "store_billing", "studio", "studio_motion", "studio_templates", "delivery", "courier_app", "food", "rides", "instructors", "school", "taxi", "university", "market", "travel", "yalla_lms", "yalla_theme", "yalla_exams"] as const;
 export type PlanFeature = (typeof PLAN_FEATURE_IDS)[number];
 
 /** 103R Features only Studio plans have, so the regular plans' editor leaves them out (104 delivery companies are Studio projects). */
@@ -614,6 +616,13 @@ export const PLAN_FEATURES: PlanFeatureDef[] = [
     description: "The Yalla WordPress theme for academies, with its updates, on your own site.",
     enforced: "The license API's answer for the Yalla theme (product yalla_theme) and its updates (/theme/yalla/info): active with the feature.",
   },
+  // 251
+  {
+    id: "yalla_exams",
+    label: "Yalla Exams",
+    description: "Yalla Exams, our WordPress plugin for exams and question banks, with its updates, on your own site.",
+    enforced: "The license API's answer for Yalla Exams (product yalla_exams) and its updates (/plugin/yalla-exams/info): active with the feature.",
+  },
   // 113.9
   {
     id: "university",
@@ -874,7 +883,7 @@ export function cleanPlanTranslations(value: unknown): PlanTranslations | undefi
  * in its `knownFeatures`; edits before 91.4 knew the eight before loyalty)
  * keeps the plan's default until the team saves the plan again.
  */
-const FEATURES_BEFORE_LOYALTY: readonly string[] = ["ios", "push", "offline_downloads", "page_editor", "card_payments", "auto_rebuild", "auto_publish", "chat"];
+export const FEATURES_BEFORE_LOYALTY: readonly string[] = ["ios", "push", "offline_downloads", "page_editor", "card_payments", "auto_rebuild", "auto_publish", "chat"];
 
 function featuresOf(edit: PlanSetting, base: PlanInfo): PlanFeature[] {
   const known = Array.isArray(edit.knownFeatures) ? edit.knownFeatures : FEATURES_BEFORE_LOYALTY;

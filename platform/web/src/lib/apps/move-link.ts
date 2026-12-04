@@ -19,11 +19,13 @@ const COMMUNITY_LINK_PAGE = /^\/link-community\?state=[\w-]{20,100}&return=(?:we
 const COMMUNITY_SIGNIN_PAGE = /^\/link-community\?mode=signin&request=[\w-]{20,100}$/;
 
 /** 238 Dashboard › Yalla LMS & theme, from a buy link in WordPress (the offer's `buy_url`). */
-const YALLA_PAGE = /^\/dashboard\/yalla(?:\?buy=(?:yalla_lms|yalla_theme|bundle))?$/;
+const YALLA_PAGE = /^\/dashboard\/yalla(?:\?buy=(?:yalla_lms|yalla_theme|yalla_exams|bundle))?$/;
+/** 251 The connect page of Yalla LMS or Yalla Exams (lib/yalla/connect.ts), with its site, page to go back to and state. */
+const YALLA_CONNECT_PAGE = /^\/connect\/yalla-(?:lms|exams)\?site=[\w%.*~+-]{1,600}&return=[\w%.*~+-]{1,1200}&state=[\w-]{8,64}$/;
 
 /** A move's page (or 231 the community's link page, 238 the Yalla page) to go back to after signing in, or null. */
 export function safeNext(value: string | null | undefined): string | null {
-  return value && (MOVE_PAGE.test(value) || COMMUNITY_LINK_PAGE.test(value) || COMMUNITY_SIGNIN_PAGE.test(value) || YALLA_PAGE.test(value)) ? value : null;
+  return value && (MOVE_PAGE.test(value) || COMMUNITY_LINK_PAGE.test(value) || COMMUNITY_SIGNIN_PAGE.test(value) || YALLA_PAGE.test(value) || YALLA_CONNECT_PAGE.test(value)) ? value : null;
 }
 
 /** The link's signature for the request's page: valid, expired or invalid. */

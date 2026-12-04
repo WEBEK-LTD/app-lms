@@ -283,6 +283,7 @@ export function ReleaseForm() {
           <option value="yallapp">Yallapp plugin</option>
           <option value="yalla_lms">Yalla LMS</option>
           <option value="yalla_theme">Yalla theme</option>
+          <option value="yalla_exams">Yalla Exams</option>
         </select>
       </div>
       <div className="flex flex-col gap-1.5">
@@ -300,7 +301,7 @@ export function ReleaseForm() {
           className="block w-full min-w-0 rounded-[10px] border border-line-strong bg-white p-2 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-ivory file:px-3 file:py-2 file:font-semibold file:text-midnight"
         />
         <span id="f-file-hint" className="text-xs text-muted">
-          Up to 30 MB, built with bin/build-zip.sh: one folder named like the product (yallapp/, yalla-lms/ or yalla/).
+          Up to 30 MB, built with bin/build-zip.sh: one folder named like the product (yallapp/, yalla-lms/, yalla/ or yalla-exams/).
         </span>
         <FieldError id="f-file-error" error={state.errors?.file} />
       </div>

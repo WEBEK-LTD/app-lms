@@ -217,7 +217,7 @@ import type { UniAttendance, UniCourse, UniDepartment, UniEnrolment, UniEnrolmen
 // 51 Media and storage
 import type { MediaFile, MediaFilePatch, MediaKind, MediaStatus, StoragePack, StoragePackPatch } from "./types";
 import type { AddonTaskStatus, AppAddon, AppAddonPatch } from "../addons/types";
-import type { YallaCode, YallaCodePatch, YallaEntitlement } from "../yalla/types";
+import type { YallaCode, YallaCodePatch, YallaCodeSite, YallaDownload, YallaEntitlement, YallaGrant, YallaProduct, YallaSiteBind } from "../yalla/types";
 import type { OwnerNotice, OwnerNoticeKind, OwnerNoticePatch } from "./types";
 import type { DemoPurgeCounts } from "./types";
 // 46 Links and crash reports
@@ -8408,6 +8408,80 @@ export class MysqlStore implements DataStore {
     const e = entitlement;
     const set = { activeUntil: e.activeUntil, boughtAs: e.boughtAs, source: e.source, renew: e.renew, lastPaymentId: e.lastPaymentId, grantedBy: e.grantedBy, remindedFor: e.remindedFor, updatedAt: e.updatedAt };
     await this.run((db) => db.insert(schema.yallaEntitlements).values(entitlement).onDuplicateKeyUpdate({ set }));
+  }
+
+  // 251 A code's sites, its downloads and the connect page's grants
+  async listYallaCodeSites(codeId: string): Promise<YallaCodeSite[]> {
+    const t = schema.yallaCodeSites;
+    return this.run((db) => db.select().from(t).where(eq(t.codeId, codeId)).orderBy(asc(t.boundAt), asc(t.siteUrl), asc(t.product)));
+  }
+
+  async bindYallaCodeSite(input: { codeId: string; product: YallaProduct; siteUrl: string; now: Date; maxSites: number; maxProductSites: number }): Promise<YallaSiteBind> {
+    const t = schema.yallaCodeSites;
+    const c = schema.yallaCodes;
+    return this.run((db) =>
+      db.transaction(async (tx) => {
+        // Locks the code's row: two binds at once take turns, so the last room is taken once.
+        const [code] = await tx.select({ id: c.id, siteUrl: c.siteUrl }).from(c).where(eq(c.id, input.codeId)).for("update");
+        if (!code) return "no_site_room" as const;
+        const rows = await tx.select({ product: t.product, siteUrl: t.siteUrl }).from(t).where(eq(t.codeId, input.codeId));
+        if (rows.some((r) => r.product === input.product && r.siteUrl === input.siteUrl)) return "already" as const;
+        const sites = new Set(rows.map((r) => r.siteUrl));
+        if (!sites.has(input.siteUrl) && sites.size >= input.maxSites) return "no_site_room" as const;
+        if (rows.filter((r) => r.product === input.product).length >= input.maxProductSites) return "no_product_room" as const;
+        await tx.insert(t).values({ codeId: input.codeId, product: input.product, siteUrl: input.siteUrl, boundAt: input.now });
+        if (code.siteUrl === null) await tx.update(c).set({ siteUrl: input.siteUrl, siteBoundAt: input.now, updatedAt: input.now }).where(and(eq(c.id, input.codeId), isNull(c.siteUrl)));
+        return "bound" as const;
+      }),
+    );
+  }
+
+  async releaseYallaCodeSite(codeId: string, siteUrl: string, input: { releases: Date[] | null; now: Date }): Promise<boolean> {
+    const t = schema.yallaCodeSites;
+    const c = schema.yallaCodes;
+    return this.run((db) =>
+      db.transaction(async (tx) => {
+        const [code] = await tx.select({ id: c.id }).from(c).where(eq(c.id, codeId)).for("update");
+        if (!code) return false;
+        const [deleted] = await tx.delete(t).where(and(eq(t.codeId, codeId), eq(t.siteUrl, siteUrl)));
+        if (deleted.affectedRows === 0) return false;
+        const [next] = await tx.select({ siteUrl: t.siteUrl, boundAt: t.boundAt }).from(t).where(eq(t.codeId, codeId)).orderBy(asc(t.boundAt), asc(t.siteUrl)).limit(1);
+        await tx
+          .update(c)
+          .set({ siteUrl: next?.siteUrl ?? null, siteBoundAt: next?.boundAt ?? null, ...(input.releases ? { releases: input.releases.map((d) => d.toISOString()) } : {}), updatedAt: input.now })
+          .where(eq(c.id, codeId));
+        return true;
+      }),
+    );
+  }
+
+  async recordYallaDownload(download: YallaDownload): Promise<void> {
+    await this.run((db) => db.insert(schema.yallaDownloads).values(download));
+  }
+
+  async listYallaDownloads(filter: { clientId?: string; limit?: number }): Promise<YallaDownload[]> {
+    const d = schema.yallaDownloads;
+    return this.run((db) =>
+      db
+        .select()
+        .from(d)
+        .where(filter.clientId !== undefined ? eq(d.clientId, filter.clientId) : undefined)
+        .orderBy(desc(d.createdAt), desc(d.id))
+        .limit(filter.limit ?? 50),
+    );
+  }
+
+  async createYallaGrant(grant: YallaGrant): Promise<void> {
+    await this.run((db) => db.insert(schema.yallaGrants).values(grant));
+  }
+
+  async takeYallaGrant(tokenHash: string, now: Date): Promise<YallaGrant | null> {
+    const g = schema.yallaGrants;
+    // Taken once: of two claims at once, only one update finds it unused.
+    const [result] = await this.run((db) => db.update(g).set({ usedAt: now }).where(and(eq(g.tokenHash, tokenHash), isNull(g.usedAt), gt(g.expiresAt, now))));
+    if (result.affectedRows !== 1) return null;
+    const [row] = await this.run((db) => db.select().from(g).where(eq(g.tokenHash, tokenHash)).limit(1));
+    return row ?? null;
   }
 
   async listEndedStoragePacks(now: Date, limit: number): Promise<StoragePack[]> {

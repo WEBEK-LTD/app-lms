@@ -14,13 +14,16 @@ import { explainPaymentError } from "@/lib/payments/explain";
 import { providerTakes } from "@/lib/payments/provider";
 import { callbackUrls } from "@/lib/payments/routes";
 import { hitRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
-import { platformSetting, yallappPlanAccount } from "@/lib/settings/platform";
+import { yallappPlanAccount } from "@/lib/settings/platform";
+import { revealLicenseKey } from "@/lib/admin/clients";
+import { yallaLmsCode } from "@/lib/license/service";
 import { accountYalla } from "@/lib/yalla/access";
+import { yallaCatalog } from "@/lib/yalla/catalog";
 import { releaseAllowance, releaseYallaSite, revealYallaCode } from "@/lib/yalla/codes";
 import { YALLA_PAGE } from "@/lib/yalla/notify";
 import { setYallaRenewal, startYallaPayment } from "@/lib/yalla/payment";
-import { yallaItemOffer, yallaPricesOf } from "@/lib/yalla/prices";
-import { isYallaItem, isYallaProduct, productsOfItem } from "@/lib/yalla/types";
+import { yallaItemOffer } from "@/lib/yalla/prices";
+import { isYallaItem, isYallaProduct, productsOfItem, YALLA_ITEM_NAMES } from "@/lib/yalla/types";
 
 /**
  * 238 Dashboard › Yalla LMS & theme: buying (or renewing) an item by card,
@@ -36,19 +39,25 @@ export async function buyYallaAction(_: FormState, formData: FormData): Promise<
   if (context.staff) return { message: TEAM_CANT_PAY, values };
   if (context.client.status === "suspended") return { message: "This account is suspended. Message us on WhatsApp.", values };
   const item = values.item;
-  if (!isYallaItem(item)) return { message: "Choose what to buy. Reload the page.", values };
   const store = await getStore();
+  // 251 Only what's on sale (Yalla Exams once it has a release), with the team's period and bundle, read fresh.
+  const catalog = await yallaCatalog(store, { fresh: true });
+  if (!isYallaItem(item) || !catalog.items.includes(item)) return { message: "Choose what to buy. Reload the page.", values };
   const now = new Date();
   const account = await accountYalla(store, context.client, now);
-  // What the plan already includes isn't sold; a bundle only when neither product is included.
-  if (productsOfItem(item).some((p) => account.included[p])) return { message: "Your plan includes this already.", values };
+  const products = productsOfItem(item, catalog.bundle);
+  // What the plan already includes isn't sold; a bundle only when none of its products is included.
+  if (products.some((p) => account.included[p])) return { message: "Your plan includes this already.", values };
+  // 251 Bought for good already: nothing more to buy.
+  if (catalog.billing[item] === "once" && products.every((p) => account.owned[p] && account.owned[p]!.activeUntil.getUTCFullYear() >= 2900)) return { message: "You have this for good already.", values };
   const details = readBilling(values);
   if (!details.ok) return { errors: details.errors, values };
   const gateway = await yallappPlanAccount(store, encryptionKey());
   if (!gateway) return { message: "Card payments aren't available right now. Message us on WhatsApp to pay.", values };
   const view = await priceView(store, context.client, { fresh: true });
-  const prices = yallaPricesOf((await platformSetting(store, "yallaProducts", { fresh: true }))?.value);
-  const percent = account.activePlan ? account.discountPercent : 0;
+  const prices = catalog.prices;
+  // 251 The plan's rule for this item (238: the plan's discount on every item).
+  const percent = account.activePlan ? account.discounts[item] : 0;
   const offer = yallaItemOffer(prices[item], percent, view.display, gateway.provider, view.egpPerUsd);
   if (!offer || !providerTakes(gateway.provider, offer.charged.currency)) return { message: "This can't be paid by card right now. Message us on WhatsApp to pay.", values };
   if (!(await hitRateLimit(store, RATE_LIMITS.planPayment, context.client.id, now)).allowed) {
@@ -63,7 +72,7 @@ export async function buyYallaAction(_: FormState, formData: FormData): Promise<
       now,
       client: context.client,
       user: context.user,
-      paid: { item, listUsdCents: prices[item].usdCents, discountPercent: percent },
+      paid: { item, listUsdCents: prices[item].usdCents, discountPercent: percent, billing: catalog.billing[item], products },
       offer,
       billingDetails: details.billing,
       ip: await requestIp(),
@@ -81,18 +90,29 @@ export interface RevealState {
   error?: string;
 }
 
-/** The account's own code in full: for the account's owner only (not a team member, not our team), through a server action (CSRF-checked by origin). */
-export async function revealYallaCodeAction(): Promise<RevealState> {
+/**
+ * The account's own code in full, or 251 one of its apps' codes (`license`):
+ * for the account's owner only (not a team member, not our team), through a
+ * server action (CSRF-checked by origin).
+ */
+export async function revealYallaCodeAction(license?: string): Promise<RevealState> {
   const context = await clientFor("billing");
   if (!context) return { error: "Sign in again." };
   if (context.staff || context.member) return { error: "Only the account's owner can see the code." };
   if (context.client.status === "suspended") return { error: "This account is suspended." };
-  const code = await (await getStore()).getYallaCodeOfClient(context.client.id);
-  if (!code) return { error: "There's no code yet." };
+  const store = await getStore();
+  if (typeof license === "string" && license) {
+    // An app's code: its licence key by another name, read from the licence (nothing is written).
+    const found = context.licenses.find((l) => l.id === license);
+    if (!found) return { error: "There's no code yet." };
+    return { code: yallaLmsCode(revealLicenseKey(found, encryptionKey())) };
+  }
+  const code = await store.getYallaCodeOfClient(context.client.id);
+  if (!code || code.status === "revoked") return { error: "There's no code yet." };
   return { code: revealYallaCode(code, encryptionKey()) };
 }
 
-/** Frees the code's site, at most 3 times in 30 days. */
+/** Frees one of the code's sites (251 the one its row shows), at most 3 times in 30 days. */
 export async function releaseYallaSiteAction(formData: FormData): Promise<void> {
   const context = await clientFor("billing");
   if (!context) redirect("/sign-in");
@@ -102,8 +122,9 @@ export async function releaseYallaSiteAction(formData: FormData): Promise<void> 
   const code = await store.getYallaCodeOfClient(context.client.id);
   // The site the page showed: a release from a stale page doesn't free another one.
   const shown = String(formData.get("site") ?? "");
-  if (!code || !code.siteUrl || code.siteUrl !== shown) redirect(YALLA_PAGE);
-  const done = await releaseYallaSite(store, code, now);
+  if (!code || code.status !== "active" || !shown || shown.length > 512) redirect(YALLA_PAGE);
+  const done = await releaseYallaSite(store, code, now, shown);
+  if (!done.ok && done.reason === "no_site") redirect(YALLA_PAGE);
   if (!done.ok) {
     const next = done.reason === "limit" ? (done.nextAt ?? releaseAllowance(code, now).nextAt) : null;
     redirect(`${YALLA_PAGE}?release=${done.reason}${next ? `&until=${next.toISOString().slice(0, 10)}` : ""}`);
@@ -121,8 +142,9 @@ export async function setYallaRenewalAction(formData: FormData): Promise<void> {
   const renew = String(formData.get("renew") ?? "") === "1";
   if (!isYallaProduct(product) || context.client.status === "suspended") redirect(YALLA_PAGE);
   if (await setYallaRenewal(await getStore(), context.client.id, product, renew, new Date())) {
-    await recordStaffChange(context, `${renew ? "Turned on" : "Cancelled"} the renewal of ${product === "yalla_theme" ? "the Yalla theme" : "Yalla LMS"}`);
+    await recordStaffChange(context, `${renew ? "Turned on" : "Cancelled"} the renewal of ${product === "yalla_theme" ? "the Yalla theme" : YALLA_ITEM_NAMES[product]}`);
   }
   revalidatePath(YALLA_PAGE);
   redirect(`${YALLA_PAGE}?renewal=${renew ? "on" : "off"}`);
 }
+

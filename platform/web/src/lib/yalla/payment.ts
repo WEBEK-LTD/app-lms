@@ -1,12 +1,13 @@
 import type { BillingDetails } from "../billing/plan-payment";
-import { periodEnd } from "../billing/periods";
+import { isLifetimeEnd, periodEnd } from "../billing/periods";
 import { shownOf, type Offer } from "../billing/prices";
 import { newId, randomToken, sha256Hex } from "../crypto/tokens";
 import type { DataStore } from "../data/store";
 import type { Client, PlanPayment, User } from "../data/types";
 import { startCheckout, type PaymentAccount, type ProviderUrls } from "../payments/provider";
 import { ensureYallaCode } from "./codes";
-import { productsOfItem, YALLA_ITEM_NAMES, type PaidYalla, type YallaCode, type YallaEntitlement, type YallaItem, type YallaProduct } from "./types";
+import { BILLING_MONTHS } from "./prices";
+import { productsOfItem, yallaItemName, type PaidYalla, type YallaBilling, type YallaCode, type YallaEntitlement, type YallaItem, type YallaProduct } from "./types";
 
 /**
  * 238 Paying for Yalla LMS, the theme or both: by card on Yallapp's plan
@@ -18,6 +19,9 @@ import { productsOfItem, YALLA_ITEM_NAMES, type PaidYalla, type YallaCode, type 
  */
 
 export const YALLA_MONTHS = 12;
+
+/** 251 What a period is called on the provider's page and the receipt line. */
+const PERIOD_NAME: Record<YallaBilling, string> = { year: "1 year", month: "1 month", once: "for good" };
 
 export { YALLA_ITEM_NAMES } from "./types";
 
@@ -44,7 +48,8 @@ export async function startYallaPayment(deps: {
     clientId: client.id,
     appId: null,
     plan: null,
-    months: YALLA_MONTHS,
+    // 251 A month, a year, or 0 for good (as lifetime plans).
+    months: BILLING_MONTHS[paid.billing ?? "year"],
     amountCents: offer.charged.cents,
     currency: offer.charged.currency,
     status: "pending",
@@ -58,7 +63,7 @@ export async function startYallaPayment(deps: {
     purpose: "yalla",
     yalla: paid,
   };
-  const name = `${YALLA_ITEM_NAMES[paid.item]} (1 year)`;
+  const name = `${yallaItemName(paid.item, paid.products)} (${PERIOD_NAME[paid.billing ?? "year"]})`;
   const { returnUrl, webhookUrl } = deps.callbackUrls(token);
   const started = await startCheckout(
     account,
@@ -94,19 +99,23 @@ export interface YallaApplied {
 }
 
 /**
- * Gives an account a year of each product of an item, from the later of
- * today and that product's end: a paid payment (`payment`) or the team's
- * grant (`grantedBy`). A payment already applied to a product (its
+ * Gives an account a year of each product of an item (251 or the item's
+ * period: a month, or for good), from the later of today and that
+ * product's end: a paid payment (`payment`) or the team's grant
+ * (`grantedBy`). A payment already applied to a product (its
  * `lastPaymentId`) isn't applied again, so a replay changes nothing.
  */
 export async function giveYallaYear(
   store: DataStore,
-  input: { clientId: string; item: YallaItem; now: Date; encryptionKey: Buffer; payment?: Pick<PlanPayment, "id"> | null; grantedBy?: string | null },
+  input: { clientId: string; item: YallaItem; now: Date; encryptionKey: Buffer; payment?: Pick<PlanPayment, "id"> | null; grantedBy?: string | null; billing?: YallaBilling; products?: readonly YallaProduct[] },
 ): Promise<YallaApplied> {
   const { clientId, item, now } = input;
+  const billing = input.billing ?? "year";
+  const months = BILLING_MONTHS[billing];
   const current = await store.listYallaEntitlements({ clientId });
   const out: YallaEntitlement[] = [];
-  for (const product of productsOfItem(item)) {
+  const products = input.products?.length ? productsOfItem(item, input.products) : productsOfItem(item);
+  for (const product of products) {
     const had = current.find((e) => e.product === product) ?? null;
     if (input.payment && had?.lastPaymentId === input.payment.id) {
       out.push(had);
@@ -116,10 +125,11 @@ export async function giveYallaYear(
       id: had?.id ?? newId(),
       clientId,
       product: product as YallaProduct,
-      activeUntil: periodEnd(had && had.activeUntil > now ? had.activeUntil : null, YALLA_MONTHS, now),
+      activeUntil: periodEnd(had && had.activeUntil > now ? had.activeUntil : null, months, now),
       boughtAs: item === "bundle" ? "bundle" : "single",
       source: input.grantedBy ? "grant" : "purchase",
-      renew: input.grantedBy ? (had?.renew ?? false) : true,
+      // 251 Bought for good: nothing to renew, and no reminder.
+      renew: isLifetimeEnd(periodEnd(had && had.activeUntil > now ? had.activeUntil : null, months, now)) ? false : input.grantedBy ? (had?.renew ?? false) : true,
       lastPaymentId: input.payment?.id ?? had?.lastPaymentId ?? null,
       grantedBy: input.grantedBy ?? null,
       remindedFor: null,
@@ -138,13 +148,14 @@ export async function giveYallaYear(
 /** A paid purpose-"yalla" payment: what it bought. */
 export async function applyPaidYalla(store: DataStore, payment: PlanPayment, now: Date, encryptionKey: Buffer): Promise<YallaApplied> {
   if (payment.purpose !== "yalla" || !payment.yalla) throw new Error("This payment isn't for Yalla LMS & theme");
-  return giveYallaYear(store, { clientId: payment.clientId, item: payment.yalla.item, now, encryptionKey, payment });
+  return giveYallaYear(store, { clientId: payment.clientId, item: payment.yalla.item, now, encryptionKey, payment, billing: payment.yalla.billing ?? "year", products: payment.yalla.products });
 }
 
 /** The owner stops (or resumes) the yearly renewal of a product: it runs to its end either way. */
 export async function setYallaRenewal(store: DataStore, clientId: string, product: YallaProduct, renew: boolean, now: Date): Promise<boolean> {
   const had = (await store.listYallaEntitlements({ clientId })).find((e) => e.product === product);
-  if (!had || had.renew === renew) return false;
+  // 251 Bought for good: there's no renewal to turn off or on.
+  if (!had || had.renew === renew || isLifetimeEnd(had.activeUntil)) return false;
   await store.saveYallaEntitlement({ ...had, renew, updatedAt: now });
   return true;
 }

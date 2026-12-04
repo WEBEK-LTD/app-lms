@@ -109,6 +109,10 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   // 238 Yalla LMS & theme bought for the account: its code and what it owns, never an app's.
   yalla_codes: "account",
   yalla_entitlements: "account",
+  // 251 A code's sites, its downloads and the connect page's one-time grants: the account's, as its code.
+  yalla_code_sites: "account",
+  yalla_downloads: "account",
+  yalla_grants: "account",
 
   apps: "app",
 

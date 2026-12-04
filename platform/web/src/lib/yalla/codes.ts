@@ -3,7 +3,7 @@ import { decrypt, encrypt } from "../crypto/encryption";
 import { newId, sha256Hex } from "../crypto/tokens";
 import type { DataStore } from "../data/store";
 import { hashLicenseKey, KEY_ALPHABET } from "../license/key";
-import type { YallaCode } from "./types";
+import type { YallaCode, YallaCodeSite, YallaProduct } from "./types";
 
 /**
  * 238 An account's standalone code looks like an app's Yalla LMS code
@@ -45,6 +45,7 @@ export function yallaCodeContext(id: string): string {
   return `yalla-code:${id}`;
 }
 
+/** The code as shown to anyone but its owner: YLMS-••••-••••-AB12 (251 an app's code too, by its key's last four). */
 export function maskYallaCode(last4: string): string {
   return `YLMS-••••-••••-${last4}`;
 }
@@ -102,15 +103,30 @@ export function releaseAllowance(code: Pick<YallaCode, "releases">, now: Date): 
 export type ReleaseOutcome = { ok: true } | { ok: false; reason: "no_site" | "limit"; nextAt?: Date | null };
 
 /**
- * Frees the code's site (from the dashboard, or the site deactivating
- * itself), at most RELEASES_PER_WINDOW times in RELEASE_WINDOW_DAYS.
- * `fromSite`: only when the code is bound to that site.
+ * Frees one of the code's sites, for every product (from the dashboard, or
+ * the site deactivating itself), at most RELEASES_PER_WINDOW times in
+ * RELEASE_WINDOW_DAYS. `site`: that site (251 a code may be on several);
+ * without it, the code's first site.
  */
-export async function releaseYallaSite(store: DataStore, code: YallaCode, now: Date, fromSite?: string): Promise<ReleaseOutcome> {
-  if (!code.siteUrl || (fromSite !== undefined && code.siteUrl !== fromSite)) return { ok: false, reason: "no_site" };
+export async function releaseYallaSite(store: DataStore, code: YallaCode, now: Date, site?: string): Promise<ReleaseOutcome> {
+  const target = site ?? code.siteUrl;
+  if (!target || !(await store.listYallaCodeSites(code.id)).some((s) => s.siteUrl === target)) return { ok: false, reason: "no_site" };
   const allowance = releaseAllowance(code, now);
   if (allowance.left <= 0) return { ok: false, reason: "limit", nextAt: allowance.nextAt };
   const releases = [now, ...releasesInWindow(code, now)].slice(0, RELEASES_PER_WINDOW + 2);
-  const done = await store.updateYallaCode(code.id, { siteUrl: null, siteBoundAt: null, releases, updatedAt: now }, code.siteUrl);
+  const done = await store.releaseYallaCodeSite(code.id, target, { releases, now });
   return done ? { ok: true } : { ok: false, reason: "no_site" };
+}
+
+/** 251 A code's sites, one entry per site with the products it holds, the oldest first. */
+export function sitesOfCode(rows: readonly YallaCodeSite[]): { siteUrl: string; boundAt: Date; products: YallaProduct[] }[] {
+  const out = new Map<string, { siteUrl: string; boundAt: Date; products: YallaProduct[] }>();
+  for (const r of rows) {
+    const had = out.get(r.siteUrl);
+    if (had) {
+      if (!had.products.includes(r.product)) had.products.push(r.product);
+      if (r.boundAt < had.boundAt) had.boundAt = r.boundAt;
+    } else out.set(r.siteUrl, { siteUrl: r.siteUrl, boundAt: r.boundAt, products: [r.product] });
+  }
+  return [...out.values()].sort((a, b) => a.boundAt.getTime() - b.boundAt.getTime() || a.siteUrl.localeCompare(b.siteUrl));
 }

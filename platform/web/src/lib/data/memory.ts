@@ -27,7 +27,7 @@ import type {
 // 106.12 Studio Market discounts
 import type { ProductReview, ProductReviewInput, ProductReviewPatch, ShopWishlistItem, StockAlert } from "./types";
 import type { MarketDiscount, MarketDiscountKind } from "./types";
-import type { YallaCode, YallaCodePatch, YallaEntitlement } from "../yalla/types";
+import type { YallaCode, YallaCodePatch, YallaCodeSite, YallaDownload, YallaEntitlement, YallaGrant, YallaProduct, YallaSiteBind } from "../yalla/types";
 import { clientAccountState, longestLicense } from "../license/status";
 import { newId } from "../crypto/tokens";
 import { SAMPLE_RIDER_NAME } from "../rides/sample";
@@ -6758,6 +6758,72 @@ export class MemoryStore implements DataStore {
   async saveYallaEntitlement(entitlement: YallaEntitlement): Promise<void> {
     for (const [key, e] of this.yallaEntitlements) if (e.clientId === entitlement.clientId && e.product === entitlement.product) this.yallaEntitlements.delete(key);
     this.yallaEntitlements.set(entitlement.id, clone(entitlement));
+  }
+
+  // 251 A code's sites, its downloads and the connect page's grants
+  private yallaCodeSites: YallaCodeSite[] = [];
+  private yallaDownloads: YallaDownload[] = [];
+  private yallaGrants = new Map<string, YallaGrant>();
+
+  async listYallaCodeSites(codeId: string): Promise<YallaCodeSite[]> {
+    if (!this.yallaCodes.has(codeId)) return [];
+    return this.yallaCodeSites
+      .filter((s) => s.codeId === codeId)
+      .sort((a, b) => a.boundAt.getTime() - b.boundAt.getTime() || a.siteUrl.localeCompare(b.siteUrl) || a.product.localeCompare(b.product))
+      .map(clone);
+  }
+
+  // No await between the reads and the write: two binds at once can't both take the last room.
+  async bindYallaCodeSite(input: { codeId: string; product: YallaProduct; siteUrl: string; now: Date; maxSites: number; maxProductSites: number }): Promise<YallaSiteBind> {
+    const code = this.yallaCodes.get(input.codeId);
+    if (!code) return "no_site_room";
+    const rows = this.yallaCodeSites.filter((s) => s.codeId === input.codeId);
+    if (rows.some((s) => s.product === input.product && s.siteUrl === input.siteUrl)) return "already";
+    const sites = new Set(rows.map((s) => s.siteUrl));
+    if (!sites.has(input.siteUrl) && sites.size >= input.maxSites) return "no_site_room";
+    if (rows.filter((s) => s.product === input.product).length >= input.maxProductSites) return "no_product_room";
+    this.yallaCodeSites.push({ codeId: input.codeId, product: input.product, siteUrl: input.siteUrl, boundAt: new Date(input.now) });
+    if (code.siteUrl === null) this.yallaCodes.set(code.id, { ...code, siteUrl: input.siteUrl, siteBoundAt: new Date(input.now), updatedAt: new Date(input.now) });
+    return "bound";
+  }
+
+  async releaseYallaCodeSite(codeId: string, siteUrl: string, input: { releases: Date[] | null; now: Date }): Promise<boolean> {
+    const code = this.yallaCodes.get(codeId);
+    if (!code || !this.yallaCodeSites.some((s) => s.codeId === codeId && s.siteUrl === siteUrl)) return false;
+    this.yallaCodeSites = this.yallaCodeSites.filter((s) => !(s.codeId === codeId && s.siteUrl === siteUrl));
+    const next = this.yallaCodeSites.filter((s) => s.codeId === codeId).sort((a, b) => a.boundAt.getTime() - b.boundAt.getTime() || a.siteUrl.localeCompare(b.siteUrl))[0] ?? null;
+    this.yallaCodes.set(codeId, {
+      ...code,
+      siteUrl: next?.siteUrl ?? null,
+      siteBoundAt: next ? new Date(next.boundAt) : null,
+      ...(input.releases ? { releases: input.releases.map((d) => new Date(d)) } : {}),
+      updatedAt: new Date(input.now),
+    });
+    return true;
+  }
+
+  async recordYallaDownload(download: YallaDownload): Promise<void> {
+    this.yallaDownloads.push(clone(download));
+  }
+
+  async listYallaDownloads(filter: { clientId?: string; limit?: number }): Promise<YallaDownload[]> {
+    return this.yallaDownloads
+      .filter((d) => this.clients.has(d.clientId) && (filter.clientId === undefined || d.clientId === filter.clientId))
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime() || b.id.localeCompare(a.id))
+      .slice(0, filter.limit ?? 50)
+      .map(clone);
+  }
+
+  async createYallaGrant(grant: YallaGrant): Promise<void> {
+    this.yallaGrants.set(grant.id, clone(grant));
+  }
+
+  async takeYallaGrant(tokenHash: string, now: Date): Promise<YallaGrant | null> {
+    const grant = [...this.yallaGrants.values()].find((g) => g.tokenHash === tokenHash);
+    if (!grant || grant.usedAt !== null || grant.expiresAt.getTime() <= now.getTime() || !this.clients.has(grant.clientId)) return null;
+    const used = { ...grant, usedAt: new Date(now) };
+    this.yallaGrants.set(grant.id, used);
+    return clone(used);
   }
 
   async listEndedStoragePacks(now: Date, limit: number): Promise<StoragePack[]> {

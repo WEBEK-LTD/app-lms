@@ -84,6 +84,11 @@ export const AUDIT_ACTIONS = {
   "yalla.suspend": "Yalla LMS & theme code suspended",
   "yalla.unsuspend": "Yalla LMS & theme code restored",
   "yalla.release": "Yalla LMS & theme code's site released by the team",
+  // 251
+  "yalla.catalog": "Yalla bundle and sites per code saved",
+  "yalla.rules": "Yalla rules per plan saved",
+  "yalla.revoke": "Yalla LMS & theme code revoked",
+  "yalla.issue": "Yalla LMS & theme code issued by hand",
   "switches.save": "Switches changed",
   "team.invite": "Team member invited",
   "team.role": "Team role changed",

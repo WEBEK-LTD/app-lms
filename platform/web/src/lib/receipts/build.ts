@@ -1,5 +1,5 @@
 import { ltrSpan } from "../arabic-shape";
-import { YALLA_ITEM_NAMES } from "../yalla/types";
+import { yallaItemName } from "../yalla/types";
 import { taxLabel } from "../catalog/tax";
 import { formatAmount } from "../billing/prices";
 import { receiptNumber } from "../billing/receipt";
@@ -144,7 +144,7 @@ export function planReceipt(input: PlanReceiptInput): ReceiptDocument {
     items.push({ name: w("addonItem", { addon: payment.addon.name }), detail: w(addonDetailKey(payment.addon.billing)), quantity: 1, amount: fmt(payment.amountCents + discount) });
   } else if (payment.purpose === "yalla" && payment.yalla) {
     // 238 Yalla LMS, the theme or both, for a year (no coupon applies).
-    items.push({ name: YALLA_ITEM_NAMES[payment.yalla.item], detail: w(periodWordKey(payment.months)), quantity: 1, amount: fmt(payment.amountCents) });
+    items.push({ name: yallaItemName(payment.yalla.item, payment.yalla.products), detail: w(periodWordKey(payment.months)), quantity: 1, amount: fmt(payment.amountCents) });
   } else {
     const planCents = payment.amountCents + discount - packCents;
     const planItem = { name: w("planItem", { plan: input.planName }), detail: w(periodWordKey(payment.months)), quantity: 1 };

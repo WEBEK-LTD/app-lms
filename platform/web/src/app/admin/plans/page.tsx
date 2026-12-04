@@ -41,8 +41,8 @@ import { formatMoney, usdCentsOf } from "@/lib/billing/prices";
 import { getSwitches, isStudioSwitch, LICENSE_FEATURE_SWITCHES, switchGroups, switchKey } from "@/lib/switches";
 import { PlanAvailabilityForm, type AvailabilityGroup } from "./availability";
 import { PlanForm, PlanLimitsForm, StoragePacksForm, StudioPlanForm } from "./forms";
-import { YallaDiscountForm } from "../yalla/forms";
-import { planYallaDiscount } from "@/lib/yalla/prices";
+import { yallaRuleWords } from "@/lib/yalla/rules";
+import { isYallaProduct } from "@/lib/yalla/types";
 import { packOffers } from "@/lib/media/packs";
 
 export const metadata: Metadata = { title: "Plans" };
@@ -177,7 +177,7 @@ export default async function PlansPage({ searchParams }: PageProps<"/admin/plan
             <PlanPanels
               key={studioSelected}
               id={studioSelected}
-              yallaDiscount={planYallaDiscount(yallaProducts?.value, studioSelected)}
+              yallaRules={yallaRuleWords(yallaProducts?.value, plans, studioSelected)}
               family="studio"
               plan={plans[studioSelected]}
               edited={Boolean(edits?.value[studioSelected]) && STUDIO_PLANS.indexOf(studioSelected as (typeof STUDIO_PLANS)[number]) < STUDIO_PLANS_SHOWN}
@@ -273,7 +273,7 @@ export default async function PlansPage({ searchParams }: PageProps<"/admin/plan
             <PlanPanels
               key={selected}
               id={selected}
-              yallaDiscount={planYallaDiscount(yallaProducts?.value, selected)}
+              yallaRules={yallaRuleWords(yallaProducts?.value, plans, selected)}
               family="regular"
               plan={plans[selected]}
               // 133 An added plan has no default to go back to: it's archived or removed instead.
@@ -310,11 +310,11 @@ function PlanPanels({
   clients,
   everUsed,
   limitDefs,
-  yallaDiscount,
+  yallaRules,
 }: {
   id: Plan;
-  /** 238 Its holders' discount on Yalla LMS & theme (0–40%). */
-  yallaDiscount: number;
+  /** 251 What its holders get on each Yalla item, in words (Admin › Yalla LMS & theme's rule table). */
+  yallaRules: { name: string; rule: string }[];
   family: "regular" | "studio";
   plan: PlanInfo;
   edited: boolean;
@@ -388,7 +388,8 @@ function PlanPanels({
       extra: Object.fromEntries(limitDefs.map((d) => [d.id, plan.extraLimits && d.id in plan.extraLimits ? (plan.extraLimits[d.id] === null ? "unlimited" : String(plan.extraLimits[d.id])) : ""])),
     },
     // 138 What every plan includes isn't a choice (PlanLimitsFields says so).
-    features: (family === "studio" ? PLAN_FEATURES.filter((f) => f.id !== "studio") : PLAN_FEATURES.filter((f) => !STUDIO_ONLY_FEATURES.includes(f.id))).filter((f) => !isIncludedFeature(f.id)),
+    // 251 Yalla LMS, Yalla Exams and the theme aren't ticked here: Admin › Yalla LMS & theme's rule table sets them.
+    features: (family === "studio" ? PLAN_FEATURES.filter((f) => f.id !== "studio") : PLAN_FEATURES.filter((f) => !STUDIO_ONLY_FEATURES.includes(f.id))).filter((f) => !isIncludedFeature(f.id) && !isYallaProduct(f.id)),
     // 133 Pages in the app are a regular plan's; a Studio plan has its Pages per project.
     limits: family === "studio" ? PLAN_LIMITS.filter((l) => l.id !== "pages") : PLAN_LIMITS,
     supportLevels: SUPPORT_LEVELS.map((s) => ({ id: s, label: SUPPORT_LABEL[s] })),
@@ -418,15 +419,17 @@ function PlanPanels({
       </div>
       {/* 133 Its place, a copy, archiving and removing. */}
       <PlanStatusPanel id={id} plan={plan} order={order} clients={clients} everUsed={everUsed} />
-      {/* 238 Its holders' discount on Yalla LMS, the theme and the bundle (a plan that includes them doesn't need it). */}
-      <div className={panel}>
+      {/* 238 Its holders' discount on Yalla LMS, the theme and the bundle; 251 now a rule per item, set on Admin › Yalla LMS & theme. */}
+      <div className={panel} data-plan-yalla-rules={id}>
         <div className="flex flex-col gap-1">
-          <h3 className="m-0 text-base font-bold">Yalla LMS &amp; theme discount</h3>
+          <h3 className="m-0 text-base font-bold">Yalla LMS, Yalla Exams &amp; theme</h3>
           <p className="m-0 text-[13px] text-muted">
-            Off every Yalla LMS, theme and bundle purchase for clients on {plan.name}, from 0 to 40%. Clients without a plan pay the list price (Admin › Yalla LMS &amp; theme).
+            What clients on {plan.name} get: {yallaRules.map((r) => `${r.name} ${r.rule}`).join(" · ")}.{" "}
+            <Link href="/admin/yalla#rules" className="font-semibold underline">
+              Change it on Admin › Yalla LMS &amp; theme
+            </Link>
           </p>
         </div>
-        <YallaDiscountForm plan={id} percent={yallaDiscount} />
       </div>
       {studio ? (
         <StudioPlanForm id={id} name={plan.name} offer={{ offered: studio.offered, studioPages: studio.studioPages, removable: studio.removable }} texts={texts} limits={limits} groups={groups} />

@@ -10,10 +10,10 @@ import type { NoticeDeps } from "../notices";
 import { pushPlanPayment } from "../owner/push";
 import { pushOwnerSafely } from "../owner/push-env";
 import { planReceiptPdf, receiptAttachment } from "../receipts/service";
-import { YALLA_ITEM_NAMES } from "./payment";
-import type { YallaEntitlement, YallaItem } from "./types";
+import { isLifetimeEnd } from "../billing/periods";
+import { YALLA_ITEM_NAMES, yallaItemName, type YallaEntitlement } from "./types";
 
-/** 238 Dashboard › Yalla LMS & theme. */
+/** 238 Dashboard › Yalla LMS & theme (251 "Downloads and codes"). */
 export const YALLA_PAGE = "/dashboard/yalla";
 
 export function yallaPageUrl(base: string): string {
@@ -26,14 +26,16 @@ export async function afterYallaPaid(store: DataStore, client: Client, payment: 
   const user = await store.getUserById(client.userId);
   if (!user || !payment.yalla) return;
   const lang = emailLangOf(user);
-  const until = entitlements.reduce<Date | null>((a, e) => (!a || e.activeUntil < a ? e.activeUntil : a), null);
+  const ending = entitlements.reduce<Date | null>((a, e) => (!a || e.activeUntil < a ? e.activeUntil : a), null);
+  // 251 Bought for good: no end to name.
+  const until = ending && !isLifetimeEnd(ending) ? ending : null;
   const attachments = payment.amountCents > 0 ? await receiptAttachment(() => planReceiptPdf(store, payment, lang)) : undefined;
   await sendTemplate(
     "yalla_bought",
     user.email,
     {
       name: user.name,
-      item: YALLA_ITEM_NAMES[payment.yalla.item as YallaItem],
+      item: yallaItemName(payment.yalla.item, payment.yalla.products),
       until_line: until ? `It runs until ${formatDate(until, lang)}.\n\n` : "",
       payment_line: paymentLine(payment, appUrl(), lang),
       page_url: yallaPageUrl(appUrl()),
@@ -53,7 +55,7 @@ export async function remindEndingYalla(deps: Pick<NoticeDeps, "store" | "now">)
   const { store, now } = deps;
   const ending = await store.listYallaEntitlements({ endingBefore: new Date(now.getTime() + 7 * DAY), limit: 500 });
   for (const e of ending) {
-    if (e.activeUntil.getTime() <= now.getTime()) continue;
+    if (e.activeUntil.getTime() <= now.getTime() || isLifetimeEnd(e.activeUntil)) continue;
     if (e.remindedFor && e.remindedFor.getTime() === e.activeUntil.getTime()) continue;
     const client = await store.getClientById(e.clientId);
     const user = client ? await store.getUserById(client.userId) : null;
