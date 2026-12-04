@@ -629,6 +629,9 @@ test("103R the team offers a Studio plan; the client makes a Studio project apar
   await expect(own.getByRole("dialog", { name: "Shortcuts" })).toHaveCount(0);
 
   // 108.1 A corner of the selection dragged: smaller, one undo step; a double click gives its own size back.
+  // 248 The editor starts with the phone fitted to the window: the sizes below are dragged at 100%.
+  await own.locator('button[title="Zoom"]').click();
+  await own.getByRole("menuitemradio", { name: "100%" }).click();
   await phone.getByText("Hello Studio").click();
   const corner = phone.locator('[data-studio-resize="bottom-right"]').first();
   const at = (await corner.boundingBox())!;
