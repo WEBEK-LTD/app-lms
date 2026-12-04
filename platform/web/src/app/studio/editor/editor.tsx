@@ -63,6 +63,8 @@ import { sourcesIn } from "@/lib/samples/lists";
 import { appShows, type SaveStatus } from "./publish-state";
 import { fitZoom, ZOOM_STEPS, zoomOf, type ZoomChoice } from "@/lib/studio/zoom";
 import { textColourFor, wordTranslations } from "@/lib/studio/new-text";
+import { nameIn, parentName } from "@/lib/studio/layer-names";
+import { designContext } from "@/lib/studio/design-language";
 import type { ShopTypeId } from "@/lib/studio/shop-types";
 import type { StudioDemoId } from "@/lib/demo/constants";
 
@@ -258,6 +260,9 @@ export function StudioEditor(props: StudioEditorProps) {
   const source = props.sources[0] ?? null;
   const selected = studio && selectedId && selectedId !== "header" && selectedId !== "tabs" ? findNode(studio.body, selectedId) : null;
   const pageTitle = (p: LayoutPage) => (editLang !== def ? (p.translations?.[editLang]?.title as string | undefined) : undefined) || p.title || p.slug;
+  // 249 #31 A page in the editor's own menus: in the language being edited when it isn't the main one, else in the dashboard's
+  // language where the page has it (its translation, or the word Studio wrote, "Home"); the owner's own name as written.
+  const pageLabel = (p: LayoutPage) => (editLang !== def ? pageTitle(p) : pageInDashboard(p, dashLang, def, props.app.name));
 
   const look: StudioLook = {
     name: app.name,
@@ -1140,7 +1145,8 @@ export function StudioEditor(props: StudioEditorProps) {
         recommended: d.demo !== undefined,
         // 130.60 Monochrome luxe, marked new.
         isNew: isNewDesign(d),
-        file: designsOpen ? makeDesign(d, sectionContext, designWords, layout.languages, d.demo ? props.demoTabs : null) : null,
+        // 249 #20 Its words in the app's main language, as applying it puts them, the others as translations.
+        file: designsOpen ? makeDesign(d, designContext(sectionContext, def, app.name), designWords, layout.languages, d.demo ? props.demoTabs : null) : null,
       })),
       ...ownDesigns.map((d) => ({ id: d.id, name: d.name, kind: d.source, pages: d.pages, file: null })),
     ],
@@ -1215,8 +1221,8 @@ export function StudioEditor(props: StudioEditorProps) {
 
   // ——— Labels ———
 
-  const headerNumber = (type: StudioHeader["type"]) => STUDIO_HEADER_TYPES.indexOf(type) + 1;
-  const nodeLabel = (node: StudioNode) => node.name || elementLabel(t, node.type, node.source ?? source);
+  // 249 #31 A name Studio wrote in the dashboard's language.
+  const nodeLabel = (node: StudioNode) => (node.name ? nameIn(dashLang, node.name, app.name) : elementLabel(t, node.type, node.source ?? source));
   // 132.73 The undo history in words: each step read from the draft before and after it.
   const stepLabel = (before: LayoutContent | null, after: LayoutContent): string => {
     if (!before) return t("studioKit.histStart");
@@ -1239,11 +1245,12 @@ export function StudioEditor(props: StudioEditorProps) {
         return t(`studioKit.hist_${s2.kind}` as DashKey);
     }
   };
-  const tagOf = (node: StudioNode) => (node.id === "tabs" ? t("studio.tabBar") : node.id === "header" && studio?.header ? t("studio.headerType", { n: headerNumber(studio.header.type) }) : nodeLabel(node));
+  const tagOf = (node: StudioNode) => (node.id === "tabs" ? t("studio.tabBar") : node.id === "header" && studio?.header ? t("studio.layerHeader", { style: t(`studio.headerStyle_${studio.header.type}` as DashKey) }) : nodeLabel(node));
   const parentLabel = (() => {
     if (!studio || !selected) return "";
     const place = placeOf(studio.body, selected.id);
-    return place && place.parent.id !== studio.body.id ? nodeLabel(place.parent) : t("studio.pageRoot");
+    // 249 #26 By its name or its kind, never by words the selected element shows (a hero named after its heading).
+    return place && place.parent.id !== studio.body.id ? parentName(place.parent, selected, elementLabel(t, place.parent.type, place.parent.source ?? source), dashLang, app.name) : t("studio.pageRoot");
   })();
 
   const editing: StudioEditing = {
@@ -1337,7 +1344,7 @@ export function StudioEditor(props: StudioEditorProps) {
         <div className="relative">
           <button type="button" aria-expanded={pagesOpen} aria-haspopup="true" onClick={() => setPagesOpen((v) => !v)} className="flex items-center gap-1.5 rounded-[10px] border-0 px-3 py-1.5 text-sm" style={{ background: C.barSoft, color: C.barText }}>
             <Glyph name="description" size={18} />
-            <span className="max-w-[200px] truncate">{t("studio.page", { page: page ? pageTitle(page) : "" })}</span>
+            <span className="max-w-[200px] truncate">{t("studio.page", { page: page ? pageLabel(page) : "" })}</span>
             <Glyph name="expand_more" size={18} />
           </button>
           {pagesOpen ? (
@@ -1369,7 +1376,7 @@ export function StudioEditor(props: StudioEditorProps) {
                           style={{ background: p.slug === page?.slug ? C.ivory : "transparent", fontWeight: p.slug === page?.slug ? 700 : 400 }}
                         >
                           <Glyph name={p.studio?.screen ? "apps" : p.studio ? "dashboard_customize" : "description"} size={18} />
-                          <span className="min-w-0 flex-1 truncate">{pageTitle(p)}</span>
+                          <span className="min-w-0 flex-1 truncate">{pageLabel(p)}</span>
                         </button>
                       ))}
                     </div>
@@ -1651,7 +1658,9 @@ export function StudioEditor(props: StudioEditorProps) {
           ref={board}
           aria-label={t("studio.canvasLabel")}
           className="flex min-h-0 min-w-0 flex-col items-center overflow-auto px-4 pt-5 pb-7"
-          style={{ flex: "999 1 560px", backgroundColor: C.board, backgroundImage: `radial-gradient(${C.dot} 1px, transparent 1px)`, backgroundSize: "18px 18px" }}
+          // 249 #6 In dark mode the board around the phone is dark too (Studio's dark board).
+          style={{ flex: "999 1 560px", backgroundColor: dark ? "#0B0A1D" : C.board, backgroundImage: `radial-gradient(${dark ? "#2E2C4A" : C.dot} 1px, transparent 1px)`, backgroundSize: "18px 18px" }}
+          data-canvas-dark={dark ? "" : undefined}
           onClick={() => setSelectedId(null)}
           onMouseLeave={() => setHoveredId(null)}
           onDragOver={(e) => {
@@ -1659,6 +1668,7 @@ export function StudioEditor(props: StudioEditorProps) {
           }}
           onDrop={dropHere}
         >
+          {/* 249 #6 On one line at 1440: the mode the phone shows on its chip, the shortcuts as their icon (their name read out and on hover). */}
           <div className="mb-3.5 flex flex-wrap items-center justify-center gap-2 text-[13px]" data-studio-canvas-tools="">
             <Chip icon="pan_tool">{t("studio.dragHint")}</Chip>
             <div className="relative">
@@ -1701,8 +1711,8 @@ export function StudioEditor(props: StudioEditorProps) {
             <Chip icon={dark ? "light_mode" : "dark_mode"} onClick={(e) => {
                 e.stopPropagation();
                 setDark((v) => !v);
-              }} pressed={dark} label={dark ? t("studio.dark") : t("studio.light")}>
-              {t("studio.lightDark")}
+              }} label={t("studio.lightDark")}>
+              <span data-canvas-mode={dark ? "dark" : "light"}>{dark ? t("studio.dark") : t("studio.light")}</span>
             </Chip>
             <Chip icon={signedIn ? "account_circle" : "no_accounts"} onClick={(e) => {
                 e.stopPropagation();
@@ -1714,8 +1724,8 @@ export function StudioEditor(props: StudioEditorProps) {
               <Chip icon="keyboard" onClick={(e) => {
                   e.stopPropagation();
                   setShortcutsOpen((v) => !v);
-                }} label={t("studio.shortcuts")} expanded={shortcutsOpen}>
-                {t("studio.shortcuts")}
+                }} label={t("studio.shortcuts")} named expanded={shortcutsOpen}>
+                {null}
               </Chip>
               {shortcutsOpen ? <Shortcuts onClose={() => setShortcutsOpen(false)} /> : null}
             </div>
@@ -1913,6 +1923,12 @@ function onStorage(changed: () => void): () => void {
   return () => window.removeEventListener("storage", changed);
 }
 
+/** 249 #31 A page's name in the dashboard's language: its translation there, else the word Studio wrote ("Home"), else as written. */
+function pageInDashboard(p: LayoutPage, dashLang: string, def: string, app: string): string {
+  const own = dashLang !== def ? (p.translations?.[dashLang as LanguageCode]?.title as string | undefined) : undefined;
+  return own || nameIn(dashLang, p.title || p.slug, app);
+}
+
 /** 107.1 The editor's keyboard shortcuts, listed. */
 function Shortcuts({ onClose }: { onClose: () => void }) {
   const t = useDashT();
@@ -1929,9 +1945,10 @@ function Shortcuts({ onClose }: { onClose: () => void }) {
     ["Delete", t("studio.delete")],
     ["↑ ↓", t("studio.moveArrows")],
     ["Esc", t("studio.unselect")],
-    ["⌟", t("studio.resizeCorner")],
-    ["Shift ⌟", t("studio.resizeShift")],
-    ["2× ⌟", t("studio.resizeReset")],
+    // 249 #7 A corner as its icon, not a text glyph.
+    ["corner", t("studio.resizeCorner")],
+    ["Shift corner", t("studio.resizeShift")],
+    ["2× corner", t("studio.resizeReset")],
     ["?", t("studio.showShortcuts")],
   ];
   return (
@@ -1945,8 +1962,16 @@ function Shortcuts({ onClose }: { onClose: () => void }) {
       <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5">
         {rows.map(([keys, what]) => (
           <div key={keys} className="contents">
-            <dt dir="ltr" className="m-0 justify-self-start rounded-md px-1.5 font-mono text-xs" style={{ background: C.ivory, border: `1px solid ${C.line}` }}>
-              {keys}
+            {/* 249 #7 Each key box on one line, as tall as the others, at the top of its row. */}
+            <dt dir="ltr" className="m-0 flex items-center gap-1 self-start justify-self-start rounded-md px-1.5 font-mono text-xs leading-5 whitespace-nowrap" style={{ background: C.ivory, border: `1px solid ${C.line}` }}>
+              {keys.endsWith("corner") ? (
+                <>
+                  {keys.replace(/ ?corner$/, "")}
+                  <Glyph name="crop_free" size={14} />
+                </>
+              ) : (
+                keys
+              )}
             </dt>
             <dd className="m-0">{what}</dd>
           </div>
@@ -1968,8 +1993,8 @@ function readPayload(e: DragEvent): DragPayload | null {
   }
 }
 
-/** The white pills above the phone. */
-function Chip(props: { icon: string; children: ReactNode; onClick?: (e: MouseEvent) => void; label?: string; pressed?: boolean; expanded?: boolean }) {
+/** The white pills above the phone. 249 #6 `named`: the icon alone, `label` its name (read out and on hover). */
+function Chip(props: { icon: string; children: ReactNode; onClick?: (e: MouseEvent) => void; label?: string; pressed?: boolean; expanded?: boolean; named?: boolean }) {
   const style = { background: C.surface, border: `1px solid ${C.line}`, color: C.ink };
   const inner = (
     <>
@@ -1985,7 +2010,7 @@ function Chip(props: { icon: string; children: ReactNode; onClick?: (e: MouseEve
     );
   }
   return (
-    <button type="button" onClick={props.onClick} title={props.label} aria-pressed={props.pressed} aria-expanded={props.expanded} className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px]" style={style}>
+    <button type="button" onClick={props.onClick} title={props.label} aria-label={props.named ? props.label : undefined} aria-pressed={props.pressed} aria-expanded={props.expanded} className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px]" style={style}>
       {inner}
     </button>
   );

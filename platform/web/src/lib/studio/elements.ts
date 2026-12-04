@@ -108,7 +108,7 @@ export const ELEMENTS: readonly ElementInfo[] = [
   { type: "size_chart", group: "premium", icon: "table_chart", keywords: "size chart guide sizes measurements bust waist hips length table clothes fashion", only: "store", shops: ["clothes", "kids_clothes"] },
   // 209 The size finder (the size of the shop's chart for the age chosen), shade swatches and a quiz.
   { type: "size_finder", group: "premium", icon: "straighten", keywords: "size finder age height which size fits child kids baby chart recommend", only: "store", shops: ["kids_clothes"] },
-  { type: "swatches", group: "premium", icon: "palette", keywords: "swatches shades colours colors shade finder foundation lipstick tones palette" },
+  { type: "swatches", group: "premium", icon: "palette", keywords: "swatches shades colours colors shade finder foundation lipstick tones palette", only: "store", shops: ["cosmetics"] },
   { type: "quiz", group: "premium", icon: "quiz", keywords: "quiz questions answers result skin type test gift finder recommend personality" },
   // 210 The shop's next delivery days and times to pick (and the assembly), kept for the checkout.
   { type: "delivery_slots", group: "premium", icon: "event_available", keywords: "delivery date day time slot book booking assembly furniture schedule appointment checkout", only: "store", shops: ["furniture", "decor"] },

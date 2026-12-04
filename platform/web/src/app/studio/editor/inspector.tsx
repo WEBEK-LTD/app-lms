@@ -5,7 +5,7 @@ import type { SystemLook } from "@/lib/studio/premium-chrome";
 
 import Link from "next/link";
 import { useId, useState, type CSSProperties, type ReactNode } from "react";
-import { useDashT, useKnownText } from "@/components/dashboard-i18n";
+import { useDashLang, useDashT, useKnownText } from "@/components/dashboard-i18n";
 import { FontPicker } from "@/components/font-picker";
 import { MediaPicker } from "@/components/media-picker";
 import type { DashKey } from "@/i18n/dashboard";
@@ -60,7 +60,8 @@ import {
 import { isRtl } from "@/lib/i18n/locales";
 import { TextInApp } from "./text-in-app";
 import { holdsChildren, placeOf } from "@/lib/studio/edit";
-import { newNodeId } from "@/lib/studio/elements";
+import { elementInfo, newNodeId } from "@/lib/studio/elements";
+import { nameIn } from "@/lib/studio/layer-names";
 import { followStyle } from "@/lib/studio/text-styles";
 import { SCRIM_DEFAULT } from "@/lib/studio/scrim";
 import { automaticSize, sizedByHand } from "@/lib/studio/auto-size";
@@ -166,8 +167,11 @@ export function Inspector(props: Props) {
   const t = useDashT();
   const { node } = props;
   const source = node?.source ?? null;
-  const title = props.tabsSelected ? t("studio.tabBar") : props.headerSelected ? t("studio.header") : node ? (node.name ?? elementLabel(t, node.type, source)) : t("studio.pageBackground");
-  const icon = props.tabsSelected ? "tab" : props.headerSelected ? "web_asset" : node ? "smart_button" : "description";
+  const dashLang = useDashLang();
+  // 249 #31 A name Studio wrote (a design's group) in the dashboard's language.
+  const title = props.tabsSelected ? t("studio.tabBar") : props.headerSelected ? t("studio.header") : node ? (node.name ? nameIn(dashLang, node.name, props.appName) : elementLabel(t, node.type, source)) : t("studio.pageBackground");
+  // 249 #26 The element's own icon, as its layer has it (a Text's, a List's), not a button's for all.
+  const icon = props.tabsSelected ? "tab" : props.headerSelected ? "web_asset" : node ? elementInfo(node.type).icon : "description";
   return (
     <aside aria-label={t("studio.design")} className="flex min-h-0 flex-col bg-white text-[13px]" style={{ flex: "1 1 300px", maxWidth: 330, minWidth: 260, borderInlineStart: "1px solid var(--sf-line)" }}>
       <div className="flex items-center gap-2 px-4 py-3.5" style={{ borderBottom: "1px solid var(--sf-line)" }}>

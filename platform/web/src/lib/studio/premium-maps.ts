@@ -17,6 +17,8 @@ export interface PremiumMapInfo {
   id: PremiumMapId;
   icon: string;
   keywords: string;
+  /** 249 #37 A ride map (taxis, a courier's route): offered only in a delivery, rides or taxi project. */
+  only?: "trips";
   make: (o: { newId: () => string; words: PremiumMapWords }) => StudioNode;
 }
 
@@ -91,6 +93,7 @@ export const PREMIUM_MAPS: readonly PremiumMapInfo[] = [
   {
     // 129.23 Lamha A: two inks, the taxis as roof signs, a checker band at the foot.
     id: "two_ink",
+    only: "trips",
     icon: "local_taxi",
     keywords: "two ink print yellow navy taxi roof sign checker band roundabout hatched",
     make: ({ newId, words }) =>
@@ -113,6 +116,7 @@ export const PREMIUM_MAPS: readonly PremiumMapInfo[] = [
   {
     // 129.23 Lamha B: a radar lens with its minute rings, a slow sweep, taxis with their trails.
     id: "lens",
+    only: "trips",
     icon: "radar",
     keywords: "radar lens circle rings minutes sweep nearby taxis trails",
     make: ({ newId, words }) =>
@@ -142,6 +146,7 @@ export const PREMIUM_MAPS: readonly PremiumMapInfo[] = [
   {
     // 129.24 Sahm B: the shipment's route, done solid and the rest dashed, the courier pulsing on it; live in the app.
     id: "route",
+    only: "trips",
     icon: "route",
     keywords: "live route tracking shipment ride courier driver progress pickup drop off",
     make: ({ newId, words }) =>

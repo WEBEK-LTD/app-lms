@@ -1,13 +1,15 @@
 "use client";
 
 import { useState, type DragEvent } from "react";
-import { useDashT } from "@/components/dashboard-i18n";
+import { useDashLang, useDashT } from "@/components/dashboard-i18n";
+import { formatList } from "@/i18n/format";
 import type { DashKey } from "@/i18n/dashboard";
 import type { ItemSource, StudioHeader, StudioNode, StudioPage } from "@/lib/pages/types";
 import { ELEMENTS, offeredToShop, type ElementGroup, type ElementInfo, type ElementPreset } from "@/lib/studio/elements";
 import type { ShopTypeId } from "@/lib/studio/shop-types";
 import type { SectionInfo, TemplateInfo } from "@/lib/studio/sections";
 import { holdsChildren } from "@/lib/studio/edit";
+import { nameIn } from "@/lib/studio/layer-names";
 // 129.21–129.24 The Premium group's maps.
 import { PREMIUM_MAPS, type PremiumMapId } from "@/lib/studio/premium-maps";
 import { PicturesPanel } from "./pictures-panel";
@@ -33,8 +35,12 @@ export function elementLabel(t: ReturnType<typeof useDashT>, type: StudioNode["t
   return t(`studio.el_${type}` as DashKey);
 }
 
-/** An element's name in the layers (and the inspector's list of a slider's slides): its own name, else its kind, a text's and a button's words with it. */
-export function layerLabel(t: ReturnType<typeof useDashT>, node: StudioNode): string {
+/**
+ * An element's name in the layers (and the inspector's list of a slider's slides): its own name, else its kind, a text's and a button's words with it.
+ * 249 #31 A name Studio wrote (a design's group) in the dashboard's language `lang`; the owner's own as written.
+ */
+export function layerLabel(t: ReturnType<typeof useDashT>, node: StudioNode, lang?: string): string {
+  if (node.name && lang) return nameIn(lang, node.name);
   return node.name ?? node.title ?? (node.type === "button" || node.type === "text" ? `${elementLabel(t, node.type, node.source)} «${(node.text ?? "").slice(0, 24)}»` : elementLabel(t, node.type, node.source));
 }
 
@@ -112,7 +118,8 @@ export function LeftPanel(props: {
     { id: "product", label: t("studio.groupProduct") },
   ];
   // 129.21–129.24 The premium maps the search leaves (none without a way to add them).
-  const premiumMaps = props.onAddPremiumMap ? PREMIUM_MAPS.filter((m) => matches(t(`studio.pmap_${m.id}` as DashKey), m.keywords)) : [];
+  // 249 #37 The ride maps only in a delivery, rides or taxi project (`trips`).
+  const premiumMaps = props.onAddPremiumMap ? PREMIUM_MAPS.filter((m) => (!m.only || props[m.only] === true) && matches(t(`studio.pmap_${m.id}` as DashKey), m.keywords)) : [];
   const sections = props.sections.filter((s) => matches(t(`studio.sec_${s.id}` as DashKey), s.id));
   const templates = props.templates.filter((tpl) => matches(t(`studio.tpl_${tpl.id}` as DashKey), tpl.id));
 
@@ -350,7 +357,7 @@ export function LeftPanel(props: {
 
 function HeaderLayer({ header, selected, folded, onFold, onSelect }: { header: StudioHeader; selected: boolean; folded: boolean; onFold: () => void; onSelect: () => void }) {
   const t = useDashT();
-  const n = ["logo_center", "title_search", "logo_actions", "transparent"].indexOf(header.type) + 1;
+  const lang = useDashLang();
   const buttons = (header.buttons ?? []).filter((b) => b !== "menu");
   return (
     <>
@@ -360,7 +367,8 @@ function HeaderLayer({ header, selected, folded, onFold, onSelect }: { header: S
         </button>
         <button type="button" onClick={onSelect} className="flex flex-1 items-center gap-1.5 border-0 bg-transparent p-0 text-start" style={{ color: "inherit", fontWeight: "inherit" }}>
           <Glyph name="web_asset" size={16} />
-          {t("studio.layerHeader", { n: String(n) })}
+          {/* 249 #X1 By its style's name, never a number. */}
+          {t("studio.layerHeader", { style: t(`studio.headerStyle_${header.type}` as DashKey) })}
         </button>
       </li>
       {folded ? null : (
@@ -372,7 +380,8 @@ function HeaderLayer({ header, selected, folded, onFold, onSelect }: { header: S
           {buttons.length ? (
             <li className="flex items-center gap-1.5 rounded-lg px-2 py-1.5" style={{ marginInlineStart: 22, color: "var(--sf-muted)" }}>
               <Glyph name="widgets" size={16} />
-              {t("studio.layerIcons", { list: buttons.map((b) => t(`studio.btn_${b}` as DashKey)).join("، ") })}
+              {/* 249 #X2 Joined as the dashboard's language joins a list. */}
+              {t("studio.layerIcons", { list: formatList(lang, buttons.map((b) => t(`studio.btn_${b}` as DashKey))) })}
             </li>
           ) : null}
         </>
@@ -396,12 +405,13 @@ function Layer(props: {
   onLayerChange: (id: string, patch: Partial<StudioNode>) => void;
 }) {
   const t = useDashT();
+  const lang = useDashLang();
   const { node } = props;
   const element = ELEMENTS.find((e) => e.type === node.type);
   const kids = holdsChildren(node) ? (node.children ?? []) : [];
   const folded = props.folded.has(node.id);
   const selected = props.selectedId === node.id;
-  const label = layerLabel(t, node);
+  const label = layerLabel(t, node, lang);
   return (
     <>
       <li
