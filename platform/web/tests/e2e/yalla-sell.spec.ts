@@ -81,7 +81,8 @@ test("someone without a plan buys the bundle on Kashier and sees their code", as
 
   // No plan and no app yet: the Yalla page opens all the same.
   await own.goto("/dashboard/yalla");
-  await expect(own.getByRole("heading", { name: "Yalla LMS & theme", level: 1 })).toBeVisible();
+  // 251 The page is "Downloads and codes" now.
+  await expect(own.getByRole("heading", { name: "Downloads and codes", level: 1 })).toBeVisible();
   await expect(own.getByText("You don't need a Yallapp plan for these.")).toBeVisible();
   const bundle = own.locator('[data-yalla-item="bundle"]');
   await expect(bundle).toContainText(/EGP\s20,000/);

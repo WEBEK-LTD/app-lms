@@ -24,7 +24,8 @@ export function YallaPricesForm({ prices }: { prices: YallaPriceValues[] }) {
   const [state, action] = useActionState(saveYallaPricesAction, initialFormState);
   const v = state.values ?? {};
   return (
-    <form action={action} noValidate className="flex flex-col gap-4" aria-label="Yalla LMS & theme prices">
+    // Remade after each answer, so React's reset after an action never shows other choices than the ones sent.
+    <form key={JSON.stringify(v)} action={action} noValidate className="flex flex-col gap-4" aria-label="Yalla LMS & theme prices">
       <FormMessage message={state.message} ok={state.ok} />
       {prices.map((p) => (
         <div key={p.item} role="group" aria-labelledby={`yp-${p.item}`} className="grid gap-3 border-b border-line-soft pb-4 last:border-b-0 sm:grid-cols-[1fr_150px_200px_170px] sm:items-start">
@@ -67,7 +68,7 @@ export function YallaCatalogForm({ products, bundle, sites }: { products: { id: 
   const v = state.values ?? {};
   const ticked = v.bundle !== undefined ? v.bundle.split(",") : bundle;
   return (
-    <form action={action} noValidate className="flex flex-col gap-4" aria-label="Yalla bundle and sites">
+    <form key={JSON.stringify(v)} action={action} noValidate className="flex flex-col gap-4" aria-label="Yalla bundle and sites">
       <FormMessage message={state.message} ok={state.ok} />
       <fieldset className="m-0 flex flex-col gap-2 border-0 p-0" aria-describedby={state.errors?.bundle ? "f-bundle-error" : undefined}>
         <legend className="mb-1 text-sm font-semibold">The bundle gives</legend>
@@ -112,7 +113,7 @@ function RuleCell({ plan, item, label, kind, percent, error, pctError }: { plan:
       <label className="sr-only" htmlFor={`r-${key}`}>
         {label}
       </label>
-      <select id={`r-${key}`} name={key} value={chosen} onChange={(e) => setChosen(e.target.value)} className={select} aria-invalid={error ? true : undefined}>
+      <select id={`r-${key}`} name={key} defaultValue={kind} onChange={(e) => setChosen(e.target.value)} className={select} aria-invalid={error ? true : undefined}>
         <option value="included">Included</option>
         <option value="discount">Discount</option>
         <option value="none">None (list price)</option>
@@ -138,7 +139,7 @@ export function YallaRulesForm({ items, rows }: { items: { id: string; name: str
   const [state, action] = useActionState(saveYallaRulesAction, initialFormState);
   const v = state.values ?? {};
   return (
-    <form action={action} noValidate className="flex flex-col gap-4" aria-label="Yalla rules per plan">
+    <form key={JSON.stringify(v)} action={action} noValidate className="flex flex-col gap-4" aria-label="Yalla rules per plan">
       <FormMessage message={state.message} ok={state.ok} />
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-left text-sm">

@@ -97,15 +97,13 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
   const releaseUntil = typeof query.until === "string" && /^\d{4}-\d{2}-\d{2}$/.test(query.until) ? new Date(`${query.until}T00:00:00Z`) : null;
   // 251 The apps' codes (their licence keys by another name), read from the licences: what each has, where it works.
   const appCodes = await Promise.all(
-    licenses
-      .filter((l) => l.appId)
-      .map(async (license) => {
-        const [own, activation] = await Promise.all([includedByLicense(store, client, license, plans, now, catalog.setting), store.getActivation(license.id)]);
-        const app = context.apps.find((a) => a.id === license.appId) ?? null;
-        const products = YALLA_PRODUCTS.filter((p) => own[p] || account.owned[p]);
-        const sources = [...new Set(products.map((p): YallaSource => own[p]?.source ?? "purchase"))];
-        return { license, app, activation, products, sources, state: licenseState(client, license, now) };
-      }),
+    licenses.map(async (license) => {
+      const [own, activation] = await Promise.all([includedByLicense(store, client, license, plans, now, catalog.setting), store.getActivation(license.id)]);
+      const app = context.apps.find((a) => a.id === license.appId) ?? null;
+      const products = YALLA_PRODUCTS.filter((p) => own[p] || account.owned[p]);
+      const sources = [...new Set(products.map((p): YallaSource => own[p]?.source ?? "purchase"))];
+      return { license, app, activation, products, sources, state: licenseState(client, license, now) };
+    }),
   );
 
   const priceLine = (i: (typeof offer.items)[number]) => (
@@ -408,10 +406,11 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
           </div>
         ) : null}
         {appCodes.map(({ license, app, activation, products, sources, state }) => {
-          const name = app ? appLabel(app) : t("yalla.ownCode");
+          // A plan given before the account's first app: its licence's code, for the app to come.
+          const name = app ? appLabel(app) : (plans[license.plan]?.name ?? license.plan);
           return (
             <div key={license.id} data-yalla-app-code-row={license.id} className="flex flex-col gap-3 border-t border-(--sp-line) pt-4 first:border-t-0 first:pt-0">
-              <h3 className="m-0 text-[14.5px] font-bold text-(--sp-ink)">{t("yalla.appCodeOf", { app: name })}</h3>
+              <h3 className="m-0 text-[14.5px] font-bold text-(--sp-ink)">{app ? t("yalla.appCodeOf", { app: name }) : t("yalla.planCodeOf", { plan: name })}</h3>
               <YallaCodeReveal masked={maskYallaCode(license.keyLast4)} canReveal={owner} license={license.id} />
               {codeFacts([
                 [t("yalla.products"), products.length ? productNames(products) : t("yalla.noProducts")],
@@ -425,7 +424,7 @@ export default async function YallaPage({ searchParams }: PageProps<"/dashboard/
                 ],
               ])}
               <span className="text-[13px] text-(--sp-muted)">
-                {activation ? t("yalla.appCodeSite", { app: name, site: activation.siteUrl }) : t("yalla.appCodeNoSite", { app: name })}{" "}
+                {!app ? t("yalla.planCodeSite") : activation ? t("yalla.appCodeSite", { app: name, site: activation.siteUrl }) : t("yalla.appCodeNoSite", { app: name })}{" "}
                 <Link href="/dashboard/license" className="font-semibold underline">
                   {t("yalla.licensePage")}
                 </Link>

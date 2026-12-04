@@ -103,7 +103,7 @@ export async function revealYallaCodeAction(license?: string): Promise<RevealSta
   const store = await getStore();
   if (typeof license === "string" && license) {
     // An app's code: its licence key by another name, read from the licence (nothing is written).
-    const found = context.licenses.find((l) => l.id === license && l.appId);
+    const found = context.licenses.find((l) => l.id === license);
     if (!found) return { error: "There's no code yet." };
     return { code: yallaLmsCode(revealLicenseKey(found, encryptionKey())) };
   }
