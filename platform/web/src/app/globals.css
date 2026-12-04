@@ -2668,3 +2668,20 @@ details[open] > .kit-fold-body,
 body:has([data-first-steps-pill]) [data-studio-layers-list] {
   padding-bottom: 64px;
 }
+
+/* The live activity card (components/live-activity.tsx): its ember line shrinks while a card shows; with reduced motion it
+   stays still. 249 #32 Here, not in a stylesheet of its own: the site's footer has the card, and the root's not-found page
+   (sent with every page) has the footer, so its own small stylesheet was preloaded and unused on every Studio page. */
+@keyframes live-shrink {
+  to {
+    transform: scaleX(0);
+  }
+}
+.live-bar {
+  animation: live-shrink 6s linear forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-bar {
+    animation: none;
+  }
+}

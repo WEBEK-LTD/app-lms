@@ -6,7 +6,8 @@ import { btn } from "@/components/ui";
 export default function NotFound() {
   return (
     <div className="flex min-h-screen flex-col bg-ivory">
-      <SiteHeader />
+      {/* 249 #32 This page is sent with every page (for a page not found later): its logo is not preloaded on them. */}
+      <SiteHeader quietLogo />
       <main className="flex flex-1 items-center justify-center px-4 py-16 sm:px-6">
         <section className="flex w-full max-w-[560px] flex-col gap-6 rounded-[20px] border border-line bg-white px-6 py-10 sm:px-9">
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-peach text-accent">

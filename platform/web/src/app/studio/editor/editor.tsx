@@ -1963,7 +1963,7 @@ function Shortcuts({ onClose }: { onClose: () => void }) {
         {rows.map(([keys, what]) => (
           <div key={keys} className="contents">
             {/* 249 #7 Each key box on one line, as tall as the others, at the top of its row. */}
-            <dt dir="ltr" className="m-0 flex items-center gap-1 self-start justify-self-start rounded-md px-1.5 font-mono text-xs leading-5 whitespace-nowrap" style={{ background: C.ivory, border: `1px solid ${C.line}` }}>
+            <dt dir="ltr" className="m-0 flex h-[22px] items-center gap-1 self-start justify-self-start rounded-md px-1.5 font-mono text-xs leading-5 whitespace-nowrap" style={{ background: C.ivory, border: `1px solid ${C.line}` }}>
               {keys.endsWith("corner") ? (
                 <>
                   {keys.replace(/ ?corner$/, "")}
