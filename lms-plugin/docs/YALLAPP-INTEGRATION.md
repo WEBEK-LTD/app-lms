@@ -208,7 +208,7 @@ with `data.unlocks_at`), `limit_reached` (attempts / devices), `requires_purchas
 | lesson / can_view_lesson / complete_lesson | same | `lesson()` returns signed, expiring media URLs and the watermark text for this user |
 | progress / can_reset_progress / reset_progress | same | |
 | quiz / start_attempt / submit_attempt / attempts | same | full exam engine; see §4 |
-| certificates | `certificates()` | PDF URL + verification URL + ID |
+| certificates | `certificates()` | course_id, course_title (kept for older apps), kind (`course` or `exam`), title, code, url (the certificate page: design, QR, PDF), issued_at |
 | checkout_url / sells_courses / orders | same | checkout opens the website (native gateways: Stripe, Paymob, Fawaterak, Kashier, Payoneer) |
 | course_of / student_ids / enrolled_course_ids | same | |
 | reviews / my_review / save_review | same | |

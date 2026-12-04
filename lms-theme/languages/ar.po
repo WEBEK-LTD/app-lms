@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/yalla\n"
-"POT-Creation-Date: 2026-12-04T02:24:48+00:00\n"
+"POT-Creation-Date: 2026-12-04T13:42:21+00:00\n"
 "PO-Revision-Date: 2026-12-01 05:48+0000\n"
 "Last-Translator: Yallapp\n"
 "Language-Team: Arabic\n"
@@ -43,7 +43,7 @@ msgstr ""
 "اليمين إلى اليسار)."
 
 #. Author of the theme
-#: style.css inc/license.php:782 inc/license.php:853
+#: style.css inc/license.php:806 inc/license.php:882
 msgid "Yalla LMS"
 msgstr "Yalla LMS"
 
@@ -144,7 +144,7 @@ msgstr "كتالوج الكورسات"
 #. translators: %d: number of courses
 #: archive-yl_course.php:92 archive-yl_course.php:107
 #: inc/elementor/class-yalla-theme-widget-categories.php:81
-#: template-parts/cards/path.php:11 template-parts/course/body.php:225
+#: template-parts/cards/path.php:11 template-parts/course/body.php:226
 #: template-parts/home/paths.php:89 template-parts/home/paths.php:103
 #: yalla-editor/inc/widgets-yalla.php:1559
 #, php-format
@@ -246,8 +246,8 @@ msgstr "عن %s"
 msgid "Courses by {%s}"
 msgstr "كورسات {%s}"
 
-#: author.php:64 author.php:93 template-parts/course/body.php:46
-#: template-parts/course/body.php:265 yalla-academy/single-yl_course.php:216
+#: author.php:64 author.php:93 template-parts/course/body.php:47
+#: template-parts/course/body.php:266 yalla-academy/single-yl_course.php:216
 msgid "Reviews"
 msgstr "التقييمات"
 
@@ -498,7 +498,7 @@ msgstr "نسخ الرابط"
 msgid "Also in Yalla LMS › Settings › Theme & Store."
 msgstr "موجود أيضًا في Yalla LMS › الإعدادات › القالب والمتجر."
 
-#: inc/customizer.php:83 inc/license.php:783 inc/license.php:852
+#: inc/customizer.php:83 inc/license.php:807 inc/license.php:881
 msgid "Yalla theme"
 msgstr "قالب Yalla"
 
@@ -1090,7 +1090,7 @@ msgid "Block editor (Gutenberg)"
 msgstr "محرر المكوّنات (Gutenberg)"
 
 #: inc/customizer.php:456 yalla-editor/inc/screen.php:107
-#: yalla-editor/inc/screen.php:263 yalla-editor/assets/editor.js:268
+#: yalla-editor/inc/screen.php:286 yalla-editor/assets/editor.js:268
 #: yalla-editor/assets/gutenberg.js:47
 msgid "Yalla Editor"
 msgstr "Yalla Editor"
@@ -2431,7 +2431,7 @@ msgstr[3] "كورسات"
 msgstr[4] "كورسًا"
 msgstr[5] "كورس"
 
-#: inc/home.php:139 template-parts/course/body.php:292
+#: inc/home.php:139 template-parts/course/body.php:293
 msgid "Student"
 msgid_plural "Students"
 msgstr[0] "طالب"
@@ -2576,15 +2576,15 @@ msgstr "تسجيل المدرّسين"
 msgid "Delete your account"
 msgstr "احذف حسابك"
 
-#: inc/license.php:286
+#: inc/license.php:310
 msgid "Could not reach yallapp.com.tr. Try again in a few minutes."
 msgstr "تعذّر الوصول إلى yallapp.com.tr. حاول بعد دقائق."
 
-#: inc/license.php:294 inc/license.php:425
+#: inc/license.php:318 inc/license.php:449
 msgid "Yallapp is not answering right now. Try again in a few minutes."
 msgstr "لا يستجيب Yallapp الآن. حاول بعد دقائق."
 
-#: inc/license.php:298
+#: inc/license.php:322
 msgid ""
 "This code was already released 3 times in the last 30 days, so Yallapp can’t"
 " release it again yet. It stays active on this site. After the wait, release"
@@ -2594,18 +2594,18 @@ msgstr ""
 "مرة أخرى الآن. يبقى مفعّلًا على هذا الموقع. بعد انتهاء المدة، حرّره من لوحة "
 "تحكم Yallapp."
 
-#: inc/license.php:302
+#: inc/license.php:326
 msgid "This code was not found. Copy it again from your Yallapp dashboard."
 msgstr "لم يُعثر على هذا الكود. انسخه مرة أخرى من لوحة تحكم Yallapp."
 
-#: inc/license.php:303
+#: inc/license.php:327
 msgid ""
 "This code is active on another website. Release it there, or move it from "
 "your Yallapp dashboard."
 msgstr ""
 "هذا الكود مفعّل على موقع آخر. حرّره هناك أو انقله من لوحة تحكم Yallapp."
 
-#: inc/license.php:304
+#: inc/license.php:328
 msgid ""
 "This code is not valid for the Yalla theme on this site. Check it in your "
 "Yallapp dashboard, or get the theme below."
@@ -2613,18 +2613,18 @@ msgstr ""
 "هذا الكود غير صالح لقالب Yalla على هذا الموقع. تحقّق منه في لوحة تحكم "
 "Yallapp، أو احصل على القالب من الأسفل."
 
-#: inc/license.php:305
+#: inc/license.php:329
 msgid ""
 "Yallapp could not check this code. Try again, or contact Yallapp support."
 msgstr ""
 "تعذّر على Yallapp التحقق من هذا الكود. حاول مرة أخرى أو تواصل مع دعم "
 "Yallapp."
 
-#: inc/license.php:369
+#: inc/license.php:393
 msgid "Enter the code exactly as it appears in Yallapp: YLMS-XXXX-XXXX-XXXX."
 msgstr "اكتب الكود كما يظهر في Yallapp تمامًا: YLMS-XXXX-XXXX-XXXX."
 
-#: inc/license.php:393
+#: inc/license.php:417
 msgid ""
 "Yallapp could not be reached. The code is saved and will be checked again "
 "automatically; the site stays open meanwhile."
@@ -2632,7 +2632,7 @@ msgstr ""
 "تعذّر الوصول إلى Yallapp. تم حفظ الكود وسيُتحقق منه مرة أخرى تلقائيًا، ويبقى"
 " الموقع مفتوحًا في الأثناء."
 
-#: inc/license.php:441
+#: inc/license.php:465
 msgid ""
 "Yallapp could not release the code right now, so it stays active on this "
 "site. Try again in a few minutes."
@@ -2640,11 +2640,11 @@ msgstr ""
 "تعذّر على Yallapp تحرير الكود الآن، لذلك يبقى مفعّلًا على هذا الموقع. حاول "
 "بعد دقائق."
 
-#: inc/license.php:515
+#: inc/license.php:539
 msgid "Coming soon. We are getting everything ready."
 msgstr "قريبًا. نجهّز كل شيء الآن."
 
-#: inc/license.php:532
+#: inc/license.php:556
 msgid ""
 "Your Yalla theme code is saved, but Yallapp could not be reached to confirm "
 "it yet. It is checked again automatically; the site stays open."
@@ -2652,7 +2652,7 @@ msgstr ""
 "تم حفظ كود قالب Yalla، لكن تعذّر الوصول إلى Yallapp لتأكيده بعد. سيُتحقق منه"
 " تلقائيًا، ويبقى الموقع مفتوحًا."
 
-#: inc/license.php:533
+#: inc/license.php:557
 msgid ""
 "Your Yalla theme licence has ended. The site keeps working, but updates and "
 "the template gallery are paused until you renew on Yallapp."
@@ -2660,33 +2660,33 @@ msgstr ""
 "انتهى ترخيص قالب Yalla. يستمر الموقع في العمل، لكن التحديثات ومعرض القوالب "
 "متوقفة حتى تجدّد من Yallapp."
 
-#: inc/license.php:534
+#: inc/license.php:558
 msgid ""
 "Activate the Yalla theme with your Yallapp code. Until then, visitors see a "
 "“Coming soon” page."
 msgstr "فعّل قالب Yalla بكود Yallapp. حتى ذلك الحين يرى الزوار صفحة «قريبًا»."
 
-#: inc/license.php:535 inc/templates.php:628 yalla-editor/inc/screen.php:105
+#: inc/license.php:559 inc/templates.php:628 yalla-editor/inc/screen.php:105
 msgid "Open the theme licence"
 msgstr "افتح ترخيص القالب"
 
-#: inc/license.php:607 inc/license.php:790
+#: inc/license.php:631 inc/license.php:815
 msgid "Yalla theme licence"
 msgstr "ترخيص قالب Yalla"
 
-#: inc/license.php:607
+#: inc/license.php:631
 msgid "Theme licence"
 msgstr "ترخيص القالب"
 
-#: inc/license.php:633
+#: inc/license.php:657
 msgid "Only administrators can do this."
 msgstr "هذا للمديرين فقط."
 
-#: inc/license.php:647
+#: inc/license.php:671
 msgid "The Yalla theme is active on this site."
 msgstr "قالب Yalla مفعّل على هذا الموقع."
 
-#: inc/license.php:647
+#: inc/license.php:671
 msgid ""
 "This code does not include the Yalla theme for this site. Get the theme "
 "below, or from your Yallapp dashboard."
@@ -2694,126 +2694,139 @@ msgstr ""
 "هذا الكود لا يشمل قالب Yalla لهذا الموقع. احصل على القالب من الأسفل أو من "
 "لوحة تحكم Yallapp."
 
-#: inc/license.php:652
+#: inc/license.php:676
 msgid "Checked with Yallapp."
 msgstr "تم التحقق مع Yallapp."
 
-#: inc/license.php:656
+#: inc/license.php:680
 msgid "The code was released from this site."
 msgstr "تم تحرير الكود من هذا الموقع."
 
-#: inc/license.php:768
+#: inc/license.php:792
 msgid "Active"
 msgstr "مفعّل"
 
-#: inc/license.php:769
+#: inc/license.php:793
 msgid "Active — can’t reach Yallapp, retrying"
 msgstr "مفعّل — تعذّر الوصول إلى Yallapp، جارٍ إعادة المحاولة"
 
-#: inc/license.php:770
+#: inc/license.php:794
 msgid "Licence ended"
 msgstr "انتهى الترخيص"
 
-#: inc/license.php:771
+#: inc/license.php:795
 msgid "Account paused"
 msgstr "الحساب موقوف مؤقتًا"
 
-#: inc/license.php:772
+#: inc/license.php:796
 msgid "This code does not include the theme"
 msgstr "هذا الكود لا يشمل القالب"
 
-#: inc/license.php:773
+#: inc/license.php:797
 msgid "Saved — waiting for Yallapp to confirm"
 msgstr "محفوظ — بانتظار تأكيد Yallapp"
 
-#: inc/license.php:774
+#: inc/license.php:798
 msgid "Not activated"
 msgstr "غير مفعّل"
 
-#: inc/license.php:777
+#: inc/license.php:801
 msgid "Included in your Yallapp plan"
 msgstr "مشمول في باقتك في Yallapp"
 
-#: inc/license.php:778
+#: inc/license.php:802
 msgid "Bought as an add-on"
 msgstr "مشترى كإضافة"
 
-#: inc/license.php:779
+#: inc/license.php:803
 msgid "Bought on Yallapp"
 msgstr "مشترى من Yallapp"
 
-#: inc/license.php:791
-msgid ""
-"The Yalla theme is for Yallapp customers. It comes with the Yallapp Business"
-" plan, with Yalla LMS, or on its own, and runs with the activation code from"
-" your Yallapp dashboard."
-msgstr ""
-"قالب Yalla لعملاء Yallapp. يأتي مع باقة Business في Yallapp، أو مع Yalla "
-"LMS، أو منفردًا، ويعمل بكود التفعيل من لوحة تحكم Yallapp."
+#: inc/license.php:808 inc/license.php:883
+msgid "Yalla Exams"
+msgstr "Yalla Exams"
 
-#: inc/license.php:803 inc/license.php:805
+#: inc/license.php:816
+msgid ""
+"The Yalla theme comes from Yallapp: with some app plans, with Yalla LMS, or "
+"on its own, with no app needed. It runs with the activation code from "
+"yallapp.com.tr › Your account › Downloads and codes."
+msgstr ""
+"يأتي قالب Yalla من Yallapp: مع بعض باقات التطبيق، أو مع Yalla LMS، أو وحده "
+"دون الحاجة إلى تطبيق. يعمل بكود التفعيل من yallapp.com.tr › حسابك › "
+"التنزيلات والأكواد."
+
+#: inc/license.php:829 inc/license.php:831 inc/license.php:834
 msgid "Code"
 msgstr "الكود"
 
-#: inc/license.php:803
+#: inc/license.php:829
+msgid "The Yalla Exams code on this site"
+msgstr "كود Yalla Exams على هذا الموقع"
+
+#: inc/license.php:829
+msgid "Yalla Exams licence"
+msgstr "ترخيص Yalla Exams"
+
+#: inc/license.php:831
 msgid "The Yalla LMS code on this site"
 msgstr "كود Yalla LMS على هذا الموقع"
 
-#: inc/license.php:803
+#: inc/license.php:831
 msgid "Yalla LMS licence"
 msgstr "ترخيص Yalla LMS"
 
-#: inc/license.php:808
+#: inc/license.php:837
 msgid "How you have it"
 msgstr "كيف حصلت عليه"
 
-#: inc/license.php:811
+#: inc/license.php:840
 msgid "This code includes"
 msgstr "يشمل هذا الكود"
 
-#: inc/license.php:814
+#: inc/license.php:843
 msgid "Renews"
 msgstr "يتجدد في"
 
-#: inc/license.php:817
+#: inc/license.php:846
 msgid "Last checked"
 msgstr "آخر تحقق"
 
 #. translators: %s: time span
 #. translators: %s: time ago
-#: inc/license.php:820 template-parts/cards/review.php:21
+#: inc/license.php:849 template-parts/cards/review.php:21
 #, php-format
 msgid "%s ago"
 msgstr "منذ %s"
 
-#: inc/license.php:827
+#: inc/license.php:856
 msgid "Check now"
 msgstr "تحقّق الآن"
 
-#: inc/license.php:829
+#: inc/license.php:858
 msgid ""
 "Release the code from this site? Visitors see “Coming soon” until the theme "
 "is activated again."
 msgstr ""
 "تحرير الكود من هذا الموقع؟ سيرى الزوار «قريبًا» حتى يُفعَّل القالب مرة أخرى."
 
-#: inc/license.php:829
+#: inc/license.php:858
 msgid "Release from this site"
 msgstr "حرّر من هذا الموقع"
 
-#: inc/license.php:837
+#: inc/license.php:866
 msgid "Use another code"
 msgstr "استخدم كودًا آخر"
 
-#: inc/license.php:837
+#: inc/license.php:866
 msgid "Activation code"
 msgstr "كود التفعيل"
 
-#: inc/license.php:838
+#: inc/license.php:867
 msgid "Activate"
 msgstr "تفعيل"
 
-#: inc/license.php:839
+#: inc/license.php:868
 msgid ""
 "Find it in your Yallapp dashboard under License. If you bought Yalla LMS and"
 " the theme together, it is the same code."
@@ -2821,58 +2834,64 @@ msgstr ""
 "تجده في لوحة تحكم Yallapp ضمن الترخيص. إذا اشتريت Yalla LMS والقالب معًا فهو"
 " الكود نفسه."
 
-#: inc/license.php:846
+#: inc/license.php:875
 msgid "Get it from Yallapp"
 msgstr "احصل عليه من Yallapp"
 
-#: inc/license.php:847
-msgid "Prices come from Yallapp, with the discount your Yallapp plan gives."
-msgstr "الأسعار من Yallapp، مع الخصم الذي تمنحه باقتك في Yallapp."
+#: inc/license.php:876
+msgid ""
+"Prices come from Yallapp: some app plans include these, some give a "
+"discount."
+msgstr "الأسعار من Yallapp: بعض باقات التطبيق تشملها، وبعضها يمنح خصمًا."
 
-#: inc/license.php:851
+#: inc/license.php:880
 msgid "Yalla theme and Yalla LMS"
 msgstr "قالب Yalla وYalla LMS"
 
-#: inc/license.php:851
+#: inc/license.php:880
 msgid ""
 "The full academy: the theme with courses, exams, protection and payments."
 msgstr "الأكاديمية كاملة: القالب مع الكورسات والاختبارات والحماية والمدفوعات."
 
-#: inc/license.php:852
+#: inc/license.php:881
 msgid "The Noir and Academy looks with the ready-made academy templates."
 msgstr "مظهرا Noir وAcademy مع قوالب الأكاديميات الجاهزة."
 
-#: inc/license.php:853
+#: inc/license.php:882
 msgid "Courses, exams, content protection, sign-in and payments."
 msgstr "الكورسات والاختبارات وحماية المحتوى وتسجيل الدخول والمدفوعات."
 
-#: inc/license.php:856
+#: inc/license.php:883
+msgid "Advanced exams and quizzes, on their own or inside your courses."
+msgstr "امتحانات واختبارات متقدمة، وحدها أو داخل دوراتك."
+
+#: inc/license.php:886
 msgid "a year"
 msgstr "سنويًا"
 
-#: inc/license.php:857
+#: inc/license.php:887
 msgid "a month"
 msgstr "شهريًا"
 
-#: inc/license.php:858
+#: inc/license.php:888
 msgid "once"
 msgstr "مرة واحدة"
 
-#: inc/license.php:867
+#: inc/license.php:897
 msgid "Included in your plan"
 msgstr "مشمول في باقتك"
 
-#: inc/license.php:869
+#: inc/license.php:899
 msgid "You have it"
 msgstr "لديك بالفعل"
 
 #. translators: %s: percent
-#: inc/license.php:876
+#: inc/license.php:906
 #, php-format
 msgid "%s%% off with your Yallapp plan"
 msgstr "خصم %s%% بباقتك في Yallapp"
 
-#: inc/license.php:881
+#: inc/license.php:911
 msgid "Buy on Yallapp"
 msgstr "اشترِ من Yallapp"
 
@@ -2946,7 +2965,7 @@ msgstr "أضف إلى السلة"
 msgid "View course"
 msgstr "عرض الكورس"
 
-#: inc/lms.php:395 template-parts/course/body.php:43
+#: inc/lms.php:395 template-parts/course/body.php:44
 #: template-parts/head/instructor.php:26
 #: yalla-academy/single-yl_course.php:193
 msgid "Instructor"
@@ -4562,7 +4581,7 @@ msgstr "آخر تحديث: %s"
 msgid "%d min read"
 msgstr "قراءة في %d دقيقة"
 
-#: page-templates/legal.php:53 template-parts/course/body.php:55
+#: page-templates/legal.php:53 template-parts/course/body.php:56
 #: yalla-academy/single.php:88
 msgid "On this page"
 msgstr "في هذه الصفحة"
@@ -4718,7 +4737,7 @@ msgstr "الكورس %1$d · %2$s"
 
 #. translators: %d: lessons
 #: single-yalla_path.php:114 template-parts/cards/course.php:36
-#: template-parts/course/body.php:111 template-parts/course/buy.php:124
+#: template-parts/course/body.php:112 template-parts/course/buy.php:124
 #: template-parts/head/course.php:70 template-parts/head/course.php:98
 #: template-parts/head/courses.php:40 template-parts/home/paths.php:106
 #: yalla-academy/single-yl_course.php:65
@@ -4850,34 +4869,34 @@ msgstr "«%s»"
 msgid "Remove filter %s"
 msgstr "إزالة عامل التصفية %s"
 
-#: template-parts/course/body.php:37
+#: template-parts/course/body.php:38
 msgid "Course info"
 msgstr "معلومات الكورس"
 
-#: template-parts/course/body.php:40 template-parts/course/body.php:100
+#: template-parts/course/body.php:41 template-parts/course/body.php:101
 #: yalla-academy/single-yl_course.php:126
 msgid "Curriculum"
 msgstr "المنهج"
 
-#: template-parts/course/body.php:50 template-parts/course/body.php:303
+#: template-parts/course/body.php:51 template-parts/course/body.php:304
 msgid "Announcements"
 msgstr "الإعلانات"
 
-#: template-parts/course/body.php:71 template-parts/course/body.php:78
-#: template-parts/course/body.php:90 yalla-academy/single-yl_course.php:104
+#: template-parts/course/body.php:72 template-parts/course/body.php:79
+#: template-parts/course/body.php:91 yalla-academy/single-yl_course.php:104
 msgid "About this course"
 msgstr "عن هذا الكورس"
 
-#: template-parts/course/body.php:80 yalla-academy/single-yl_course.php:115
+#: template-parts/course/body.php:81 yalla-academy/single-yl_course.php:115
 msgid "What you’ll learn"
 msgstr "ماذا ستتعلّم"
 
-#: template-parts/course/body.php:103
+#: template-parts/course/body.php:104
 msgid "Course content"
 msgstr "محتوى الكورس"
 
 #. translators: %d: topics
-#: template-parts/course/body.php:109
+#: template-parts/course/body.php:110
 #, php-format
 msgid "%d topic"
 msgid_plural "%d topics"
@@ -4889,7 +4908,7 @@ msgstr[4] "%d وحدة"
 msgstr[5] "%d وحدة"
 
 #. translators: %d: exams
-#: template-parts/course/body.php:115 template-parts/course/buy.php:127
+#: template-parts/course/body.php:116 template-parts/course/buy.php:127
 #, php-format
 msgid "%d exam"
 msgid_plural "%d exams"
@@ -4903,7 +4922,7 @@ msgstr[5] "%d امتحان"
 #. translators: %d: items
 #. translators: %s: track name
 #. translators: %d: count
-#: template-parts/course/body.php:142
+#: template-parts/course/body.php:143
 #: yalla-academy/inc/elementor/widgets/class-yalla-ac-widget-program.php:333
 #: yalla-academy/inc/pages/render.php:444
 #: yalla-academy/single-yl_course.php:144
@@ -4918,36 +4937,36 @@ msgstr[3] "%d عناصر"
 msgstr[4] "%d عنصرًا"
 msgstr[5] "%d عنصر"
 
-#: template-parts/course/body.php:161
+#: template-parts/course/body.php:162
 msgid "Free preview"
 msgstr "معاينة مجانية"
 
-#: template-parts/course/body.php:167
+#: template-parts/course/body.php:168
 msgid "Locked"
 msgstr "مقفل"
 
-#: template-parts/course/body.php:183 yalla-academy/single-yl_course.php:38
+#: template-parts/course/body.php:184 yalla-academy/single-yl_course.php:38
 msgid "Requirements"
 msgstr "المتطلبات"
 
-#: template-parts/course/body.php:184
+#: template-parts/course/body.php:185
 msgid "Who it’s for"
 msgstr "لمن هذا الكورس"
 
-#: template-parts/course/body.php:185
+#: template-parts/course/body.php:186
 msgid "Material includes"
 msgstr "المواد المرفقة"
 
-#: template-parts/course/body.php:215
+#: template-parts/course/body.php:216
 msgid "Your instructors"
 msgstr "مدرّسوك"
 
-#: template-parts/course/body.php:215
+#: template-parts/course/body.php:216
 msgid "Your instructor"
 msgstr "مدرّسك"
 
 #. translators: %s: students
-#: template-parts/course/body.php:222 template-parts/head/course.php:67
+#: template-parts/course/body.php:223 template-parts/head/course.php:67
 #, php-format
 msgid "%s student"
 msgid_plural "%s students"
@@ -4959,21 +4978,21 @@ msgstr[4] "%s طالبًا"
 msgstr[5] "%s طالب"
 
 #. translators: %s: rating
-#: template-parts/course/body.php:228
+#: template-parts/course/body.php:229
 #, php-format
 msgid "%s rating"
 msgstr "تقييم %s"
 
-#: template-parts/course/body.php:246
+#: template-parts/course/body.php:247
 msgid "Student ratings"
 msgstr "تقييمات الطلاب"
 
-#: template-parts/course/body.php:247
+#: template-parts/course/body.php:248
 msgid "Student ratings and reviews"
 msgstr "تقييمات الطلاب وآراؤهم"
 
 #. translators: %s: reviews
-#: template-parts/course/body.php:249
+#: template-parts/course/body.php:250
 #, php-format
 msgid "%s review"
 msgid_plural "%s reviews"
@@ -4984,23 +5003,23 @@ msgstr[3] "%s تقييمات"
 msgstr[4] "%s تقييمًا"
 msgstr[5] "%s تقييم"
 
-#: template-parts/course/body.php:272 template-parts/course/body.php:278
+#: template-parts/course/body.php:273 template-parts/course/body.php:279
 #: yalla-academy/single-yl_course.php:236
 msgid "Your review"
 msgstr "تقييمك"
 
-#: template-parts/course/body.php:272
+#: template-parts/course/body.php:273
 msgid "Rate this course"
 msgstr "قيّم هذا الكورس"
 
-#: template-parts/course/body.php:273 yalla-academy/single-yl_course.php:237
+#: template-parts/course/body.php:274 yalla-academy/single-yl_course.php:237
 #: yalla-editor/inc/widgets-basic.php:1432
 #: yalla-editor/inc/widgets-basic.php:1436
 msgid "Rating"
 msgstr "التقييم"
 
 #. translators: %d: stars
-#: template-parts/course/body.php:275 yalla-academy/single-yl_course.php:239
+#: template-parts/course/body.php:276 yalla-academy/single-yl_course.php:239
 #, php-format
 msgid "%d star"
 msgid_plural "%d stars"
@@ -5011,19 +5030,19 @@ msgstr[3] "%d نجوم"
 msgstr[4] "%d نجمة"
 msgstr[5] "%d نجمة"
 
-#: template-parts/course/body.php:279
+#: template-parts/course/body.php:280
 msgid "What did you like? What could be better?"
 msgstr "ما الذي أعجبك؟ وما الذي يمكن تحسينه؟"
 
-#: template-parts/course/body.php:280
+#: template-parts/course/body.php:281
 msgid "Update review"
 msgstr "تحديث التقييم"
 
-#: template-parts/course/body.php:280 yalla-academy/single-yl_course.php:243
+#: template-parts/course/body.php:281 yalla-academy/single-yl_course.php:243
 msgid "Post review"
 msgstr "نشر التقييم"
 
-#: template-parts/course/body.php:312
+#: template-parts/course/body.php:313
 msgid "Course files"
 msgstr "ملفات الكورس"
 
@@ -7672,7 +7691,7 @@ msgid "Share on %s"
 msgstr "شارك على %s"
 
 #. Template Name of the theme
-#: yalla-editor/inc/front.php:201
+#: yalla-editor/inc/front.php:202
 msgid "Yalla Editor canvas (no header or footer)"
 msgstr "لوحة Yalla Editor (بدون رأس أو تذييل)"
 
@@ -8204,12 +8223,12 @@ msgstr "أساسية"
 msgid "Yalla sections"
 msgstr "أقسام Yalla"
 
-#: yalla-editor/inc/screen.php:245 yalla-editor/inc/screen.php:285
+#: yalla-editor/inc/screen.php:268 yalla-editor/inc/screen.php:308
 #: yalla-editor/assets/gutenberg.js:44
 msgid "Edit with Yalla Editor"
 msgstr "التعديل باستخدام Yalla Editor"
 
-#: yalla-editor/inc/screen.php:247
+#: yalla-editor/inc/screen.php:270
 msgid "Yalla Editor (licence needed)"
 msgstr "Yalla Editor (يتطلب ترخيصًا)"
 
@@ -10023,6 +10042,9 @@ msgstr ""
 msgid ""
 "This page shows its Yalla Editor layout. What you write here is not shown."
 msgstr "هذه الصفحة تعرض تصميمها من Yalla Editor. ما تكتبه هنا لا يظهر."
+
+#~ msgid "Prices come from Yallapp, with the discount your Yallapp plan gives."
+#~ msgstr "الأسعار من Yallapp، مع الخصم الذي تمنحه باقتك في Yallapp."
 
 #~ msgid "Widgets"
 #~ msgstr "العناصر"

@@ -25,9 +25,14 @@ $mine    = $row && get_current_user_id() === (int) $row['user_id'];
 $url     = $row ? Certificates::url( $row['code'] ) : '';
 $tpl     = $row ? $row['template'] : 'noirlandscape';
 $is_exam = $row && Certificates::is_exam( $row );
-// A template from the certificate builder ("custom-{id}"); a deleted one falls back to Noir Landscape.
-$custom = 0 === strpos( (string) $tpl, 'custom-' ) ? \YallaLMS\Courses\Certificate_Builder::get( (int) substr( $tpl, 7 ) ) : null;
-if ( ! $custom && ! in_array( $tpl, array( 'noirlandscape', 'classicportrait', 'minimallandscape' ), true ) ) {
+// A template from the certificate designer ("custom-{id}" / "design-{slug}"), drawn by its renderer.
+$design      = $row && Certificates::designed( $row );
+$design_vars = $design ? Certificates::design_vars( $row ) : array();
+$design_lay  = $design ? \Yalla\CertDesigner\Render\Renderer::layout( $tpl, $design_vars ) : null;
+$design      = $design && $design_lay;
+// Else a template from the old certificate builder ("custom-{id}"); a deleted one falls back to Noir Landscape.
+$custom = ! $design && 0 === strpos( (string) $tpl, 'custom-' ) ? \YallaLMS\Courses\Certificate_Builder::get( (int) substr( $tpl, 7 ) ) : null;
+if ( ! $design && ! $custom && ! in_array( $tpl, array( 'noirlandscape', 'classicportrait', 'minimallandscape' ), true ) ) {
 	$tpl = 'noirlandscape';
 }
 $course_title = $row ? get_the_title( (int) $row['course_id'] ) : '';
@@ -56,7 +61,9 @@ if ( $custom ) {
 	}
 }
 wp_enqueue_style( 'yalla-cert', UI::asset( 'css/certificate.css' ), array(), YALLA_LMS_VERSION );
-wp_enqueue_script( 'yalla-qr', UI::asset( 'vendor/qrcode/qrcode.js' ), array(), '1.4.4', true );
+if ( ! $design ) {
+	wp_enqueue_script( 'yalla-qr', UI::asset( 'vendor/qrcode/qrcode.js' ), array(), '1.4.4', true );
+}
 ?><!doctype html>
 <html <?php language_attributes(); ?> data-yl-theme="<?php echo esc_attr( 'Light' === $theme ? 'light' : ( 'Auto' === $theme ? 'auto' : 'dark' ) ); ?>">
 <head>
@@ -71,6 +78,9 @@ wp_enqueue_script( 'yalla-qr', UI::asset( 'vendor/qrcode/qrcode.js' ), array(), 
 <?php \YallaLMS\Core\Design::head(); ?>
 <?php if ( $custom ) : ?>
 <style><?php echo wp_strip_all_tags( \YallaLMS\Courses\Certificate_Builder::print_css( $custom ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- numbers from a cleaned template. ?></style>
+<?php endif; ?>
+<?php if ( $design ) : ?>
+<style><?php echo wp_strip_all_tags( \Yalla\CertDesigner\Render\Renderer::css( $design_lay ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- fixed rules and bundled font addresses. ?></style>
 <?php endif; ?>
 </head>
 <body <?php body_class( 'yl-cert-page' ); ?>>
@@ -97,9 +107,20 @@ else :
 
 <div class="yc-grid">
 	<?php if ( $row ) : ?>
-	<div class="yc-stage<?php echo $custom ? ' is-custom' : ''; ?>">
+	<div class="yc-stage<?php echo $custom || $design ? ' is-custom' : ''; ?>">
 		<?php
-		if ( $custom ) :
+		if ( $design ) :
+			$design_html = \Yalla\CertDesigner\Render\Renderer::html(
+				$tpl,
+				$design_vars,
+				array(
+					'css'   => false,
+					'id'    => 'yl-certificate',
+					'label' => __( 'Certificate', 'yalla-lms' ),
+				)
+			);
+			echo $design_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Renderer::html() escapes every value.
+		elseif ( $custom ) :
 			echo \YallaLMS\Courses\Certificate_Builder::render( $custom, \YallaLMS\Courses\Certificate_Builder::values( $row, $custom ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 		else :
 			?>
@@ -168,7 +189,11 @@ else :
 	</dl>
 	<div class="yc-code"><?php UI::e_icon( 'award', 16 ); ?><span><?php echo esc_html( $row['code'] ); ?></span><button type="button" data-yl-copy="<?php echo esc_attr( $row['code'] ); ?>" aria-label="<?php esc_attr_e( 'Copy ID', 'yalla-lms' ); ?>"><?php UI::e_icon( 'copy', 15 ); ?></button></div>
 	<div class="yc-acts">
+		<?php if ( $design ) : ?>
+	<a class="yc-btn brand" href="<?php echo esc_url( add_query_arg( 'pdf', 1, $url ) ); ?>" rel="nofollow"><?php UI::e_icon( 'download', 17 ); ?><?php esc_html_e( 'Download PDF', 'yalla-lms' ); ?></a>
+	<?php else : ?>
 	<button class="yc-btn brand" type="button" data-yl-print><?php UI::e_icon( 'download', 17 ); ?><?php esc_html_e( 'Download PDF', 'yalla-lms' ); ?></button>
+	<?php endif; ?>
 	<button class="yc-btn dark" type="button" data-yl-share data-title="<?php echo esc_attr( $course_title ); ?>" data-url="<?php echo esc_attr( $url ); ?>"><?php UI::e_icon( 'link', 17 ); ?><?php esc_html_e( 'Share', 'yalla-lms' ); ?></button>
 	</div>
 	<div class="yc-acts three">

@@ -174,19 +174,40 @@ function yalla_editor_boot( WP_Post $post ) {
 	if ( empty( $data['page']['layout'] ) ) {
 		$data['page']['layout'] = $data['els'] || '' !== (string) get_page_template_slug( $post->ID ) ? yalla_editor_layout_of( $post->ID ) : 'full';
 	}
-	$type    = get_post_type_object( $post->post_type );
-	$groups  = array(
+	$type   = get_post_type_object( $post->post_type );
+	$groups = array(
 		'layout'  => __( 'Layout', 'yalla' ),
 		'basic'   => __( 'Basic', 'yalla' ),
 		'general' => __( 'General', 'yalla' ),
 		'yalla'   => __( 'Yalla sections', 'yalla' ),
 	);
+	/**
+	 * Groups of the widget panel (key => label). Plugins add their own group
+	 * here and use its key as their widgets' 'group'.
+	 *
+	 * @param array<string,string> $groups Groups.
+	 */
+	$groups  = array_merge( $groups, array_map( 'strval', (array) apply_filters( 'yalla_editor_groups', array() ) ) );
 	$preview = add_query_arg(
 		array(
 			'ye-preview' => wp_create_nonce( 'yalla_editor_preview_' . $post->ID ),
 			'ye-post'    => $post->ID,
 		),
 		'publish' === $post->post_status ? get_permalink( $post ) : get_preview_post_link( $post )
+	);
+	/**
+	 * Where the editor leads back to: the post's own edit screen and its list.
+	 *
+	 * @param array   $links array( 'edit' => URL, 'list' => URL ).
+	 * @param WP_Post $post  The post.
+	 */
+	$links = (array) apply_filters(
+		'yalla_editor_links',
+		array(
+			'edit' => get_edit_post_link( $post->ID, 'raw' ),
+			'list' => admin_url( 'edit.php?post_type=' . $post->post_type ),
+		),
+		$post
 	);
 	return array(
 		'post'        => array(
@@ -196,10 +217,12 @@ function yalla_editor_boot( WP_Post $post ) {
 			'status'     => $post->post_status,
 			'link'       => get_permalink( $post ),
 			'preview'    => $preview,
-			'edit'       => get_edit_post_link( $post->ID, 'raw' ),
-			'list'       => admin_url( 'edit.php?post_type=' . $post->post_type ),
+			'edit'       => isset( $links['edit'] ) ? esc_url_raw( (string) $links['edit'] ) : '',
+			'list'       => isset( $links['list'] ) ? esc_url_raw( (string) $links['list'] ) : '',
 			'canPublish' => $type && current_user_can( $type->cap->publish_posts ),
 			'built'      => $built,
+			// Pages and posts choose their page layout; other types keep their own template.
+			'layouts'    => in_array( $post->post_type, array( 'page', 'post' ), true ),
 		),
 		'data'        => $data,
 		'imported'    => $from,

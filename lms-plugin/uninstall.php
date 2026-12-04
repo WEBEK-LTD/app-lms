@@ -61,6 +61,12 @@ function yalla_lms_uninstall_site() {
 	$wpdb->query( "DELETE FROM {$wpdb->usermeta} WHERE meta_key LIKE '\\_yl\\_%' OR meta_key LIKE 'yalla\\_%' OR meta_key LIKE '\\_yalla\\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	$wpdb->query( "DELETE FROM {$wpdb->postmeta} WHERE meta_key LIKE '\\_yl\\_%' OR meta_key = '_yalla_protected' OR meta_key = '_yalla_lms_demo'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	$wpdb->query( "DELETE FROM {$wpdb->termmeta} WHERE meta_key LIKE '\\_yl\\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	// Certificate designs are shared with Yalla Exams: keep them while it is installed.
+	if ( ! file_exists( WP_PLUGIN_DIR . '/yalla-exams/yalla-exams.php' ) ) {
+		foreach ( array( 'yalla_cert_templates', 'yalla_cert_default', 'yalla_cert_v1_copied' ) as $o ) {
+			delete_option( $o );
+		}
+	}
 
 	// Protected files.
 	$up  = wp_upload_dir( null, false );

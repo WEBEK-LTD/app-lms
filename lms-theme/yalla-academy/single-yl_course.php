@@ -99,7 +99,7 @@ while ( have_posts() ) :
 				?>
 			</div>
 
-			<?php if ( $yalla_ac_f( 'about' ) && $yalla_ac_f( 'description' ) && '' !== trim( get_the_content() ) ) : ?>
+			<?php if ( $yalla_ac_f( 'about' ) && $yalla_ac_f( 'description' ) && ( '' !== trim( get_the_content() ) || ( function_exists( 'yalla_editor_shows' ) && yalla_editor_shows( get_the_ID() ) ) ) ) : ?>
 				<div class="yac-course__about" id="about">
 					<p class="yac-kicker"><?php esc_html_e( 'About this course', 'yalla' ); ?></p>
 					<h2 class="yac-h2"><?php esc_html_e( 'Course description', 'yalla' ); ?></h2>

@@ -1,0 +1,4 @@
+Icons: Material Symbols Rounded, weight 400, by Google.
+Licensed under the Apache License, Version 2.0 (LICENSE-Apache-2.0.txt).
+Source: @material-symbols/svg-400 0.48.3 (rounded). Paths copied unchanged; "d" is the
+outlined form and "f" the filled form when it differs. viewBox "0 -960 960 960".

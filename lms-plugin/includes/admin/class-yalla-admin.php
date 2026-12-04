@@ -300,14 +300,22 @@ final class Yalla_Admin {
 
 		$view  = isset( $_GET['view'] ) ? sanitize_key( $_GET['view'] ) : 'dashboard'; // phpcs:ignore WordPress.Security.NonceVerification
 		$views = array( 'dashboard', 'settings', 'students', 'courses', 'course', 'assignments', 'qa', 'announcements', 'exams', 'exam', 'bank', 'results', 'reports', 'instructors', 'certificates', 'live', 'demo', 'gradebook', 'notifications', 'withdrawals', 'memberships', 'seo', 'campaigns', 'team', 'translations' );
+		/**
+		 * Views another plugin draws inside Yalla Admin (with the action yalla_lms_admin_view_{view}).
+		 *
+		 * @param string[] $views View keys.
+		 */
+		$views = (array) apply_filters( 'yalla_lms_admin_views', $views );
 		if ( ! in_array( $view, $views, true ) ) {
 			$view = 'soon';
 		}
 		if ( 'soon' !== $view && ! self::can_open( $view ) ) {
 			$view = 'dashboard';
 		}
-		// Exam screens whose templates have longer names.
-		$view = 'bank' === $view ? 'question-bank' : ( 'results' === $view ? 'exam-results' : $view );
+		// Exam screens whose templates have longer names (unless another plugin draws them).
+		if ( ! has_action( 'yalla_lms_admin_view_' . $view ) ) {
+			$view = 'bank' === $view ? 'question-bank' : ( 'results' === $view ? 'exam-results' : $view );
+		}
 
 		UI::template(
 			'admin/shell',
@@ -344,6 +352,12 @@ final class Yalla_Admin {
 		// Promotional emails, and the team with its roles.
 		$sections['People'][] = array( 'campaigns', 'mail', __( 'Email Campaigns', 'yalla-lms' ), true );
 		$sections['People'][] = array( 'team', 'shield-check', __( 'Team & Permissions', 'yalla-lms' ), true );
+		/**
+		 * The side menu: group => items of array( view, icon, label, ready[, href] ).
+		 *
+		 * @param array $sections Groups.
+		 */
+		$sections = (array) apply_filters( 'yalla_lms_admin_nav', $sections );
 		// Only what this user can open: an instructor isn't sent to screens that bounce them back to the dashboard.
 		foreach ( $sections as $group => $items ) {
 			$sections[ $group ] = array_values(
@@ -369,6 +383,16 @@ final class Yalla_Admin {
 	 * @return bool
 	 */
 	public static function can_open( $item ) {
+		/**
+		 * Whether the current user can open a screen another plugin adds (null: Yalla LMS decides).
+		 *
+		 * @param bool|null $can  Answer.
+		 * @param string    $item Menu item key.
+		 */
+		$can = apply_filters( 'yalla_lms_admin_can_open', null, $item );
+		if ( null !== $can ) {
+			return (bool) $can;
+		}
 		$caps = array(
 			'orders'    => 'edit_shop_orders',
 			'products'  => 'edit_products',

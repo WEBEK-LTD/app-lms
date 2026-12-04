@@ -1,0 +1,11 @@
+Fonts bundled with the certificate designer. Each is free software under the licence next to it.
+
+IBM Plex Sans Arabic   SIL Open Font License 1.1   OFL-IBMPlexSansArabic.txt   google/fonts ofl/ibmplexsansarabic (static files)
+Amiri                  SIL Open Font License 1.1   OFL-Amiri.txt               google/fonts ofl/amiri (static files)
+Cairo                  SIL Open Font License 1.1   OFL-Cairo.txt               Google Fonts static instances (weights 400, 700)
+Noto Naskh Arabic      SIL Open Font License 1.1   OFL-NotoNaskhArabic.txt     Google Fonts static instances (weights 400, 700)
+Inter                  SIL Open Font License 1.1   OFL-Inter.txt               Google Fonts static instances (weights 400, 700)
+Playfair Display       SIL Open Font License 1.1   OFL-PlayfairDisplay.txt     Google Fonts static instances (weights 400, 700)
+DejaVu Sans            Bitstream Vera / DejaVu     DejaVu-LICENSE.txt          as shipped with Yalla Exams
+
+The files are unchanged. The page and the PDF use these same files, so both show the same letters.

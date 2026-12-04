@@ -139,7 +139,8 @@ final class Certificates {
 	}
 
 	/**
-	 * A template key that exists: a built-in one, or "custom-{id}" from the builder.
+	 * A template key that exists: a built-in one, "custom-{id}" (a template made in the
+	 * certificate designer, or one the old builder made) or "design-{slug}" (a ready design).
 	 * '' means the site default (Settings › Certificate › Default template).
 	 *
 	 * @param string $c Key.
@@ -150,14 +151,54 @@ final class Certificates {
 		if ( '' === $c ) {
 			$c = sanitize_key( (string) yalla_lms()->settings()->get( 'certificate.default_template', 'Noir Landscape' ) );
 		}
+		$designer = class_exists( '\\Yalla\\CertDesigner\\Store' );
 		if ( 'custombuilder' === $c ) {
-			$d = Certificate_Builder::default_id();
-			$c = $d ? 'custom-' . $d : 'noirlandscape';
+			$d = $designer ? \Yalla\CertDesigner\Store::default_id() : (string) Certificate_Builder::default_id();
+			$c = '' !== (string) $d ? 'custom-' . $d : 'noirlandscape';
 		}
-		if ( 0 === strpos( $c, 'custom-' ) && Certificate_Builder::get( (int) substr( $c, 7 ) ) ) {
-			return $c;
+		if ( 0 === strpos( $c, 'custom-' ) || 0 === strpos( $c, 'design-' ) ) {
+			if ( $designer ? null !== \Yalla\CertDesigner\Store::resolve( $c ) : ( 0 === strpos( $c, 'custom-' ) && Certificate_Builder::get( (int) substr( $c, 7 ) ) ) ) {
+				return $c;
+			}
 		}
 		return in_array( $c, array( 'noirlandscape', 'classicportrait', 'minimallandscape' ), true ) ? $c : 'noirlandscape';
+	}
+
+	/**
+	 * Is a certificate drawn by the certificate designer (its template is "custom-{id}" or
+	 * "design-{slug}" and the designer's renderer is loaded)?
+	 *
+	 * @param array|null $row Certificate.
+	 * @return bool
+	 */
+	public static function designed( $row ) {
+		$t = $row ? (string) $row['template'] : '';
+		return ( 0 === strpos( $t, 'custom-' ) || 0 === strpos( $t, 'design-' ) )
+			&& class_exists( '\\Yalla\\CertDesigner\\Render\\Renderer' )
+			&& null !== \Yalla\CertDesigner\Render\Renderer::template( $t );
+	}
+
+	/**
+	 * The designer's variables for a certificate (its host row, with this site's page address).
+	 *
+	 * @param array $row Certificate.
+	 * @return array
+	 */
+	public static function design_vars( array $row ) {
+		$issued = ( new Cert_Host() )->issued( (string) $row['code'] );
+		$vars   = \Yalla\CertDesigner\Render\Renderer::vars( $issued ? $issued : array(), new Cert_Host() );
+		if ( $issued && 'exam' !== $issued['kind'] ) {
+			$s                  = yalla_lms()->settings();
+			$vars['instructor'] = '' !== $vars['instructor'] ? $vars['instructor'] : trim( (string) $s->get( 'certificate.signer_a', '' ) );
+		}
+		$vars['verify_url'] = self::url( (string) $row['code'] );
+		/**
+		 * Variables of a certificate drawn by the certificate designer.
+		 *
+		 * @param array $vars Name => value.
+		 * @param array $row  Certificate.
+		 */
+		return (array) apply_filters( 'yalla_lms_certificate_design_vars', $vars, $row );
 	}
 
 	/**
@@ -321,7 +362,16 @@ final class Certificates {
 		if ( '' === (string) $code ) {
 			return $template;
 		}
-		status_header( self::by_code( $code ) ? 200 : 404 );
+		$row = self::by_code( $code );
+		// ?pdf=1: the PDF of a certificate drawn by the certificate designer.
+		if ( $row && isset( $_GET['pdf'] ) && self::designed( $row ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- a public certificate by code.
+			$issued = ( new Cert_Host() )->issued( (string) $row['code'] );
+			if ( $issued ) {
+				\Yalla\CertDesigner\Render\Renderer::send_issued( $issued, self::design_vars( $row ), ! empty( $_GET['download'] ) ); // phpcs:ignore WordPress.Security.NonceVerification -- as above.
+			}
+			wp_die( esc_html__( 'The PDF couldn’t be made on this server.', 'yalla-lms' ), '', array( 'response' => 500 ) );
+		}
+		status_header( $row ? 200 : 404 );
 		return YALLA_LMS_DIR . 'templates/certificate/page.php';
 	}
 

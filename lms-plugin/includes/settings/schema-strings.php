@@ -19,7 +19,7 @@ function yalla_lms_schema_strings() {
 		__( 'Activation', 'yalla-lms' ),
 		__( 'Status', 'yalla-lms' ),
 		__( 'Activation Code', 'yalla-lms' ),
-		__( 'From yallapp.com.tr › Your app › Yalla LMS.', 'yalla-lms' ),
+		__( 'From yallapp.com.tr › Your account › Downloads and codes.', 'yalla-lms' ),
 		__( 'Connect with Yallapp', 'yalla-lms' ),
 		__( '“Connect with my Yallapp account” fills the code for you after you approve this site in Yallapp. No code to copy or paste.', 'yalla-lms' ),
 		__( 'Included in Your Plan', 'yalla-lms' ),

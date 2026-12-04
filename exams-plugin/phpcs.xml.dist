@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<ruleset name="Yalla Exams">
+	<description>Coding standard for the Yalla Exams WordPress plugin.</description>
+
+	<file>.</file>
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/dist/*</exclude-pattern>
+	<!-- Dev-site and integration tooling; not shipped in the plugin zip. -->
+	<exclude-pattern>/tests/*</exclude-pattern>
+	<!-- A copy of Yalla LMS's includes/cert-designer (checked there; bin/sync-cert-designer.sh). -->
+	<exclude-pattern>/includes/cert-designer/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<!--
+		The standards are not bundled (no Composer dependencies in this plugin):
+		run Yalla LMS's copy with installed_paths pointing at its vendor folder,
+		or install them next to this file the same way Yalla LMS does.
+	-->
+	<config name="installed_paths" value="vendor/wp-coding-standards/wpcs,vendor/phpcsstandards/phpcsutils,vendor/phpcsstandards/phpcsextra,vendor/phpcompatibility/php-compatibility,vendor/phpcompatibility/phpcompatibility-paragonie,vendor/phpcompatibility/phpcompatibility-wp"/>
+
+	<config name="testVersion" value="7.4-"/>
+	<config name="minimum_wp_version" value="6.0"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="yalla-exams"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="yalla_exams"/>
+				<element value="YallaExams"/>
+				<element value="YALLA_EXAMS"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- The engine came from Yalla LMS without full doc comments; security, escaping, sanitizing, i18n and PHP 7.4 compatibility stay on. -->
+	<rule ref="Squiz.Commenting">
+		<severity>0</severity>
+	</rule>
+	<rule ref="Generic.Commenting.DocComment">
+		<severity>0</severity>
+	</rule>
+	<!-- Templates are included inside UI::template(): their variables are local, not globals. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound">
+		<exclude-pattern>/templates/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.GlobalVariablesOverride.Prohibited">
+		<exclude-pattern>/templates/*</exclude-pattern>
+	</rule>
+	<!-- Settings files are arrays returned to the registry. -->
+	<rule ref="WordPress.Arrays.MultipleStatementAlignment">
+		<exclude-pattern>/includes/settings/*</exclude-pattern>
+	</rule>
+	<!-- The plugin's own capabilities, registered by its installer (and Yalla LMS's, mapped onto them). -->
+	<rule ref="WordPress.WP.Capabilities">
+		<properties>
+			<property name="custom_capabilities" type="array">
+				<element value="manage_yalla_exams"/>
+				<element value="edit_yalla_exams"/>
+				<element value="edit_yl_exams"/>
+				<element value="edit_others_yl_exams"/>
+				<element value="publish_yl_exams"/>
+				<element value="delete_yl_exams"/>
+				<element value="manage_yalla_lms"/>
+				<element value="teach_yalla_lms"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- The plugin's own tables, read fresh: no object cache to keep in step. -->
+	<rule ref="WordPress.DB.DirectDatabaseQuery">
+		<exclude-pattern>/includes/models/*</exclude-pattern>
+		<exclude-pattern>/includes/import/*</exclude-pattern>
+	</rule>
+</ruleset>

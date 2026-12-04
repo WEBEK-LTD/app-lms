@@ -20,7 +20,7 @@ final class Offer {
 	const TTL   = 21600; // 6 hours.
 
 	/** Products in the order they are shown. */
-	const PRODUCTS = array( 'bundle', 'yalla_lms', 'yalla_theme' );
+	const PRODUCTS = array( 'bundle', 'yalla_lms', 'yalla_theme', 'yalla_exams' );
 
 	/**
 	 * The offer for a code ('' for list prices), cached.
@@ -147,6 +147,7 @@ final class Offer {
 			'bundle'      => array( __( 'Yalla LMS and the Yalla theme', 'yalla-lms' ), __( 'The full academy: courses, exams, protection and payments, with the theme made for them.', 'yalla-lms' ) ),
 			'yalla_lms'   => array( __( 'Yalla LMS', 'yalla-lms' ), __( 'Courses, exams, content protection, sign-in and payments, on any theme.', 'yalla-lms' ) ),
 			'yalla_theme' => array( __( 'Yalla theme', 'yalla-lms' ), __( 'The Noir and Academy looks with the ready-made academy templates.', 'yalla-lms' ) ),
+			'yalla_exams' => array( __( 'Yalla Exams', 'yalla-lms' ), __( 'Advanced exams and quizzes, on their own or inside your courses.', 'yalla-lms' ) ),
 		);
 	}
 
@@ -167,7 +168,7 @@ final class Offer {
 			'once'  => __( 'once', 'yalla-lms' ),
 		);
 		echo '<div class="yl-offer" data-yl-offer>';
-		echo '<div class="yl-offer-hd"><b>' . esc_html__( 'Get it from Yallapp', 'yalla-lms' ) . '</b><span>' . esc_html__( 'Prices come from Yallapp, with the discount your Yallapp plan gives.', 'yalla-lms' ) . '</span></div>';
+		echo '<div class="yl-offer-hd"><b>' . esc_html__( 'Get it from Yallapp', 'yalla-lms' ) . '</b><span>' . esc_html__( 'Prices come from Yallapp: some app plans include these, some give a discount.', 'yalla-lms' ) . '</span></div>';
 		echo '<div class="yl-offer-grid">';
 		foreach ( $offer['items'] as $it ) {
 			$l = $labels[ $it['product'] ];

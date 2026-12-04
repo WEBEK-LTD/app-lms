@@ -2,14 +2,14 @@
 # This file is distributed under the Proprietary.
 msgid ""
 msgstr ""
-"Project-Id-Version: Yalla LMS 1.4.11\n"
+"Project-Id-Version: Yalla LMS 1.4.12\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yalla-lms\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T23:07:47+00:00\n"
+"POT-Creation-Date: 2026-12-04T15:32:50+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: yalla-lms\n"
@@ -52,7 +52,7 @@ msgstr ""
 #. translators: 1: published 2: all
 #. translators: %s: number
 #: includes/admin/class-access.php:58
-#: includes/admin/class-yalla-admin.php:334
+#: includes/admin/class-yalla-admin.php:342
 #: templates/admin/courses.php:148
 #: templates/admin/instructors.php:98
 #: templates/admin/instructors.php:219
@@ -67,7 +67,7 @@ msgstr ""
 
 #. translators: %s: number
 #: includes/admin/class-access.php:63
-#: includes/admin/class-yalla-admin.php:334
+#: includes/admin/class-yalla-admin.php:342
 #: includes/courses/class-profiles.php:473
 #: includes/marketing/class-audience.php:291
 #: includes/seo/class-sitemap.php:532
@@ -91,7 +91,7 @@ msgid "Write, test and send promotional emails to students who agreed to receive
 msgstr ""
 
 #: includes/admin/class-access.php:73
-#: includes/admin/class-yalla-admin.php:332
+#: includes/admin/class-yalla-admin.php:340
 #: templates/admin/dashboard.php:204
 #: templates/admin/exam-results.php:55
 #: templates/admin/reports.php:67
@@ -103,7 +103,7 @@ msgid "Sales, enrolment and progress reports for the whole academy, with exports
 msgstr ""
 
 #: includes/admin/class-access.php:78
-#: includes/admin/class-yalla-admin.php:335
+#: includes/admin/class-yalla-admin.php:343
 #: includes/payments/class-marketplace.php:877
 #: includes/settings/schema-strings.php:1030
 msgid "Orders"
@@ -122,7 +122,7 @@ msgid "Add and edit products, bundles and coupons."
 msgstr ""
 
 #: includes/admin/class-access.php:88
-#: includes/admin/class-yalla-admin.php:340
+#: includes/admin/class-yalla-admin.php:348
 #: includes/settings/schema-strings.php:258
 #: templates/admin/memberships.php:42
 #: templates/admin/memberships.php:67
@@ -142,7 +142,7 @@ msgid "Write and publish pages and articles, upload media and moderate comments.
 msgstr ""
 
 #: includes/admin/class-access.php:98
-#: includes/admin/class-yalla-admin.php:336
+#: includes/admin/class-yalla-admin.php:344
 #: includes/settings/schema-strings.php:705
 #: assets/js/exam-builder.js:844
 msgid "Theme"
@@ -153,7 +153,7 @@ msgid "Change the theme’s look, menus, widgets and header and footer."
 msgstr ""
 
 #: includes/admin/class-access.php:103
-#: includes/admin/class-yalla-admin.php:336
+#: includes/admin/class-yalla-admin.php:344
 #: includes/seo/class-metabox.php:66
 #: includes/seo/class-metabox.php:347
 msgid "SEO"
@@ -164,7 +164,7 @@ msgid "Yalla SEO settings, redirects, sitemaps and search engine tools."
 msgstr ""
 
 #: includes/admin/class-access.php:108
-#: includes/admin/class-yalla-admin.php:336
+#: includes/admin/class-yalla-admin.php:344
 #: templates/admin/translations.php:28
 msgid "Translations"
 msgstr ""
@@ -183,6 +183,7 @@ msgid "Email marketer"
 msgstr ""
 
 #: includes/admin/class-access.php:131
+#: templates/admin/certificates.php:46
 msgid "Designer"
 msgstr ""
 
@@ -217,34 +218,34 @@ msgstr ""
 msgid "Yalla Admin"
 msgstr ""
 
-#: includes/admin/class-certificates-admin.php:147
+#: includes/admin/class-certificates-admin.php:141
 msgid "You can’t change this certificate."
 msgstr ""
 
-#: includes/admin/class-certificates-admin.php:150
+#: includes/admin/class-certificates-admin.php:144
 #: includes/courses/class-certificate-builder.php:538
 #: includes/courses/class-certificate-builder.php:570
 msgid "Your Yallapp plan has ended, so certificates are read-only."
 msgstr ""
 
 #. translators: %s: certificate ID
-#: includes/admin/class-certificates-admin.php:166
+#: includes/admin/class-certificates-admin.php:160
 #, php-format
 msgid "Certificate %s was revoked. Its link no longer verifies."
 msgstr ""
 
 #. translators: 1: old ID 2: new ID
-#: includes/admin/class-certificates-admin.php:185
-#: includes/admin/class-certificates-admin.php:197
+#: includes/admin/class-certificates-admin.php:179
+#: includes/admin/class-certificates-admin.php:191
 #, php-format
 msgid "Re-issued: %1$s was replaced by %2$s."
 msgstr ""
 
-#: includes/admin/class-certificates-admin.php:188
+#: includes/admin/class-certificates-admin.php:182
 msgid "This course is set to “No certificate”, so it can’t be re-issued. Choose a template in the course builder first."
 msgstr ""
 
-#: includes/admin/class-certificates-admin.php:193
+#: includes/admin/class-certificates-admin.php:187
 msgid "The certificate could not be re-issued."
 msgstr ""
 
@@ -302,7 +303,7 @@ msgstr ""
 
 #: includes/admin/class-reports.php:373
 #: templates/admin/translations-edit.php:194
-#: assets/js/course-builder.js:563
+#: assets/js/course-builder.js:565
 msgid "Summary"
 msgstr ""
 
@@ -353,7 +354,7 @@ msgstr ""
 #: includes/payments/class-marketplace.php:674
 #: includes/settings/schema-strings.php:78
 #: templates/admin/announcements.php:36
-#: templates/admin/certificates.php:174
+#: templates/admin/certificates.php:140
 #: templates/admin/courses.php:148
 #: templates/admin/dashboard.php:272
 #: templates/admin/exam-results-attempt.php:179
@@ -363,11 +364,11 @@ msgstr ""
 #: templates/admin/live.php:127
 #: templates/admin/live.php:241
 #: templates/admin/reports.php:192
-#: templates/certificate/page.php:162
+#: templates/certificate/page.php:183
 #: templates/dashboard/certificates.php:25
 #: templates/dashboard/earnings.php:173
 #: templates/profile/instructor.php:28
-#: assets/js/course-builder.js:410
+#: assets/js/course-builder.js:412
 #: assets/js/exam-builder.js:834
 msgid "Course"
 msgid_plural "Courses"
@@ -396,18 +397,18 @@ msgstr ""
 #: includes/admin/class-reports.php:384
 #: includes/exams/class-exam-admin.php:777
 #: includes/exams/class-exam.php:27
-#: templates/admin/certificates.php:184
+#: templates/admin/certificates.php:150
 #: templates/admin/exam-question-reports.php:51
 #: templates/admin/exam-results.php:168
 #: templates/admin/exam-results.php:233
 #: templates/admin/exam-results.php:506
 #: templates/admin/exams.php:172
-#: templates/certificate/page.php:162
+#: templates/certificate/page.php:183
 #: templates/dashboard/certificates.php:25
 #: templates/dashboard/exams.php:65
 #: templates/exam/page.php:584
-#: assets/js/course-builder.js:273
-#: assets/js/course-builder.js:296
+#: assets/js/course-builder.js:275
+#: assets/js/course-builder.js:298
 #: assets/js/exam-builder.js:558
 msgid "Exam"
 msgstr ""
@@ -419,7 +420,7 @@ msgstr ""
 #. translators: %d: attempt
 #: includes/admin/class-reports.php:386
 #: includes/courses/class-assignments.php:310
-#: includes/courses/class-certificates.php:347
+#: includes/courses/class-certificates.php:397
 #: includes/exams/class-exam-admin.php:824
 #: templates/admin/exam-results-attempt.php:152
 #: templates/admin/exam-results.php:149
@@ -620,8 +621,8 @@ msgstr ""
 #: templates/admin/exam.php:67
 #: templates/admin/question-bank.php:24
 #: templates/learn/page.php:240
-#: assets/js/course-builder.js:665
-#: assets/js/course-builder.js:775
+#: assets/js/course-builder.js:667
+#: assets/js/course-builder.js:777
 #: assets/js/exam-builder.js:658
 #: assets/js/exam-builder.js:755
 #: assets/js/exam-builder.js:1181
@@ -640,8 +641,8 @@ msgstr ""
 #: includes/admin/class-yalla-admin.php:213
 #: templates/exam/page.php:113
 #: assets/js/cert-builder.js:127
-#: assets/js/course-builder.js:844
-#: assets/js/course-builder.js:896
+#: assets/js/course-builder.js:846
+#: assets/js/course-builder.js:898
 #: assets/js/exam-builder.js:391
 msgid "Saved"
 msgstr ""
@@ -649,11 +650,11 @@ msgstr ""
 #: includes/admin/class-yalla-admin.php:214
 #: templates/exam/page.php:118
 #: assets/js/cert-builder.js:118
-#: assets/js/course-builder.js:336
-#: assets/js/course-builder.js:629
-#: assets/js/course-builder.js:645
-#: assets/js/course-builder.js:765
-#: assets/js/course-builder.js:838
+#: assets/js/course-builder.js:338
+#: assets/js/course-builder.js:631
+#: assets/js/course-builder.js:647
+#: assets/js/course-builder.js:767
+#: assets/js/course-builder.js:840
 #: assets/js/exam-builder.js:384
 #: assets/js/exam-builder.js:796
 #: assets/js/exam-builder.js:996
@@ -708,7 +709,7 @@ msgstr ""
 
 #: includes/admin/class-yalla-admin.php:225
 #: includes/exams/class-exam-extras.php:35
-#: templates/admin/certificates.php:222
+#: templates/admin/certificates.php:188
 #: templates/admin/courses.php:251
 #: templates/admin/exam-results.php:445
 #: templates/admin/exams.php:246
@@ -722,7 +723,7 @@ msgid "Previous"
 msgstr ""
 
 #: includes/admin/class-yalla-admin.php:226
-#: templates/admin/certificates.php:238
+#: templates/admin/certificates.php:204
 #: templates/admin/courses.php:270
 #: templates/admin/exam-results.php:460
 #: templates/admin/exams.php:250
@@ -737,7 +738,7 @@ msgstr ""
 #. translators: 1: page, 2: pages
 #. translators: 1: page 2: pages
 #: includes/admin/class-yalla-admin.php:228
-#: templates/admin/certificates.php:224
+#: templates/admin/certificates.php:190
 #: templates/admin/courses.php:252
 #: templates/admin/exam-results.php:447
 #: templates/admin/exams.php:248
@@ -766,7 +767,7 @@ msgid "Keep the codes that start with a percent sign as they are: the site puts 
 msgstr ""
 
 #: includes/admin/class-yalla-admin.php:256
-#: includes/admin/class-yalla-admin.php:456
+#: includes/admin/class-yalla-admin.php:480
 msgid "Yalla LMS is active on this site."
 msgstr ""
 
@@ -774,7 +775,7 @@ msgstr ""
 msgid "You do not have access to Yalla Admin."
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:332
+#: includes/admin/class-yalla-admin.php:340
 #: includes/courses/class-dashboard.php:69
 #: includes/demo/class-demo.php:414
 #: includes/i18n/class-fill.php:201
@@ -785,7 +786,7 @@ msgid "Dashboard"
 msgstr ""
 
 #. translators: %s: number
-#: includes/admin/class-yalla-admin.php:333
+#: includes/admin/class-yalla-admin.php:341
 #: includes/courses/class-post-types.php:114
 #: includes/integrations/compat/class-yallalms-elementor-courses.php:34
 #: includes/seo/class-robots.php:139
@@ -805,7 +806,7 @@ msgid "Courses"
 msgstr ""
 
 #. translators: %s: number
-#: includes/admin/class-yalla-admin.php:333
+#: includes/admin/class-yalla-admin.php:341
 #: includes/exams/class-exam.php:26
 #: includes/settings/schema-strings.php:147
 #: templates/admin/exam-results.php:206
@@ -814,18 +815,18 @@ msgstr ""
 msgid "Exams"
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:333
+#: includes/admin/class-yalla-admin.php:341
 msgid "Question Bank"
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:333
+#: includes/admin/class-yalla-admin.php:341
 msgid "Exam Results"
 msgstr ""
 
 #. translators: 1: done 2: total
 #. translators: %d: count
-#: includes/admin/class-yalla-admin.php:333
-#: includes/courses/class-certificates.php:370
+#: includes/admin/class-yalla-admin.php:341
+#: includes/courses/class-certificates.php:420
 #: includes/courses/class-post-types.php:165
 #: includes/settings/schema-strings.php:505
 #: templates/admin/assignments.php:41
@@ -837,23 +838,23 @@ msgid "Assignments"
 msgstr ""
 
 #. translators: 1: exams weight 2: assignments weight
-#: includes/admin/class-yalla-admin.php:333
+#: includes/admin/class-yalla-admin.php:341
 #: includes/settings/schema-strings.php:522
 #: templates/admin/gradebook.php:40
 msgid "Gradebook"
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:333
+#: includes/admin/class-yalla-admin.php:341
 #: templates/admin/live.php:297
 msgid "Live Classes"
 msgstr ""
 
 #. translators: %s: number
-#: includes/admin/class-yalla-admin.php:333
+#: includes/admin/class-yalla-admin.php:341
 #: includes/settings/schema-strings.php:948
 #: templates/admin/certificates.php:33
 #: templates/admin/certificates.php:42
-#: templates/certificate/page.php:88
+#: templates/certificate/page.php:98
 #: templates/dashboard/certificates.php:16
 #: templates/dashboard/home.php:63
 #: templates/dashboard/page.php:44
@@ -861,14 +862,14 @@ msgstr ""
 msgid "Certificates"
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:334
+#: includes/admin/class-yalla-admin.php:342
 #: includes/settings/schema-strings.php:353
 #: templates/learn/page.php:174
-#: assets/js/course-builder.js:183
+#: assets/js/course-builder.js:185
 msgid "Q&A"
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:334
+#: includes/admin/class-yalla-admin.php:342
 #: includes/courses/class-community.php:39
 #: includes/settings/schema-strings.php:367
 #: templates/admin/announcements.php:28
@@ -877,43 +878,43 @@ msgstr ""
 msgid "Announcements"
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:335
+#: includes/admin/class-yalla-admin.php:343
 msgid "Products & Bundles"
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:335
+#: includes/admin/class-yalla-admin.php:343
 msgid "Coupons"
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:336
+#: includes/admin/class-yalla-admin.php:344
 msgid "Pages & Blog"
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:336
+#: includes/admin/class-yalla-admin.php:344
 #: assets/js/cert-builder.js:282
 msgid "Media"
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:336
+#: includes/admin/class-yalla-admin.php:344
 #: templates/admin/certificates.php:44
 msgid "Templates"
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:337
+#: includes/admin/class-yalla-admin.php:345
 #: includes/settings/schema-strings.php:137
 msgid "Content Protection"
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:337
+#: includes/admin/class-yalla-admin.php:345
 #: templates/admin/dashboard.php:49
 msgid "Login & OTP"
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:337
+#: includes/admin/class-yalla-admin.php:345
 msgid "Mobile App"
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:337
+#: includes/admin/class-yalla-admin.php:345
 #: templates/admin/demo.php:22
 #: templates/admin/seo.php:37
 #: templates/admin/settings.php:178
@@ -924,109 +925,109 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:342
+#: includes/admin/class-yalla-admin.php:350
 #: templates/admin/withdrawals.php:47
 #: templates/admin/withdrawals.php:58
 msgid "Withdrawals"
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:345
+#: includes/admin/class-yalla-admin.php:353
 #: templates/admin/campaigns.php:57
 msgid "Email Campaigns"
 msgstr ""
 
 #. translators: %s: number
-#: includes/admin/class-yalla-admin.php:346
+#: includes/admin/class-yalla-admin.php:354
 #: templates/admin/team.php:63
 msgid "Team & Permissions"
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:464
+#: includes/admin/class-yalla-admin.php:488
 msgid "The code was released. You can activate it on another site from your Yallapp dashboard."
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:473
+#: includes/admin/class-yalla-admin.php:497
 msgid "Checked with Yallapp just now."
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:498
+#: includes/admin/class-yalla-admin.php:522
 msgid "Links now use post names, for example /courses/your-course/."
 msgstr ""
 
 #. translators: %d: number of WhatsApp numbers
-#: includes/admin/class-yalla-admin.php:514
+#: includes/admin/class-yalla-admin.php:538
 #, php-format
 msgid "%d WhatsApp number loaded from Waabek."
 msgid_plural "%d WhatsApp numbers loaded from Waabek."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-yalla-admin.php:525
-#: includes/admin/class-yalla-admin.php:541
+#: includes/admin/class-yalla-admin.php:549
+#: includes/admin/class-yalla-admin.php:565
 msgid "Your Yallapp plan has ended, so settings are read-only. Renew it from your Yallapp dashboard."
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:529
+#: includes/admin/class-yalla-admin.php:553
 msgid "Settings saved."
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:544
+#: includes/admin/class-yalla-admin.php:568
 msgid "This tab is back to its default settings."
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:556
+#: includes/admin/class-yalla-admin.php:580
 msgid "That device was signed out."
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:556
+#: includes/admin/class-yalla-admin.php:580
 msgid "That device was already signed out."
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:565
-#: includes/admin/class-yalla-admin.php:652
+#: includes/admin/class-yalla-admin.php:589
+#: includes/admin/class-yalla-admin.php:676
 #: includes/payments/class-memberships.php:849
 #: includes/seo/class-seo-admin.php:99
 msgid "You do not have permission to do this."
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:570
+#: includes/admin/class-yalla-admin.php:594
 msgid "The student was signed out on every device."
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:580
+#: includes/admin/class-yalla-admin.php:604
 msgid "You can’t grade this submission."
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:583
+#: includes/admin/class-yalla-admin.php:607
 msgid "Graded: passed. The student was emailed."
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:583
+#: includes/admin/class-yalla-admin.php:607
 msgid "Graded: not passed yet. The student was emailed."
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:591
+#: includes/admin/class-yalla-admin.php:615
 #: includes/courses/class-lesson-comments.php:302
 msgid "You can’t do this for that course."
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:600
+#: includes/admin/class-yalla-admin.php:624
 msgid "Answer posted. The student was emailed."
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:617
+#: includes/admin/class-yalla-admin.php:641
 msgid "Review updated."
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:627
+#: includes/admin/class-yalla-admin.php:651
 msgid "Published and emailed to the students."
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:627
+#: includes/admin/class-yalla-admin.php:651
 msgid "Published."
 msgstr ""
 
-#: includes/admin/class-yalla-admin.php:639
+#: includes/admin/class-yalla-admin.php:663
 msgid "Announcement deleted."
 msgstr ""
 
@@ -1520,7 +1521,7 @@ msgstr ""
 #: templates/dashboard/earnings.php:149
 #: templates/dashboard/earnings.php:173
 #: templates/dashboard/orders.php:24
-#: assets/js/course-builder.js:684
+#: assets/js/course-builder.js:686
 #: assets/js/exam-builder.js:950
 msgid "Date"
 msgstr ""
@@ -2150,7 +2151,7 @@ msgstr ""
 #: templates/admin/qa.php:77
 #: templates/admin/withdrawals.php:78
 #: templates/admin/withdrawals.php:104
-#: templates/certificate/page.php:166
+#: templates/certificate/page.php:187
 #: templates/dashboard/page.php:30
 #: templates/dashboard/page.php:60
 #: templates/dashboard/page.php:67
@@ -2423,11 +2424,11 @@ msgstr ""
 #: templates/admin/settings.php:467
 #: templates/dashboard/wishlist.php:37
 #: assets/js/cert-builder.js:94
-#: assets/js/course-builder.js:238
-#: assets/js/course-builder.js:239
-#: assets/js/course-builder.js:246
-#: assets/js/course-builder.js:410
-#: assets/js/course-builder.js:438
+#: assets/js/course-builder.js:240
+#: assets/js/course-builder.js:241
+#: assets/js/course-builder.js:248
+#: assets/js/course-builder.js:412
+#: assets/js/course-builder.js:440
 #: assets/js/exam-builder.js:832
 #: assets/js/exam-builder.js:948
 #: assets/js/exam-builder.js:954
@@ -2560,21 +2561,21 @@ msgstr ""
 #: includes/courses/class-catalog.php:68
 #: includes/integrations/class-yallapp-adapter.php:301
 #: templates/course/single.php:48
-#: assets/js/course-builder.js:181
+#: assets/js/course-builder.js:183
 msgid "Beginner"
 msgstr ""
 
 #: includes/courses/class-catalog.php:69
 #: includes/integrations/class-yallapp-adapter.php:302
 #: templates/course/single.php:49
-#: assets/js/course-builder.js:181
+#: assets/js/course-builder.js:183
 msgid "Intermediate"
 msgstr ""
 
 #: includes/courses/class-catalog.php:70
 #: includes/integrations/class-yallapp-adapter.php:303
 #: templates/course/single.php:50
-#: assets/js/course-builder.js:181
+#: assets/js/course-builder.js:183
 msgid "Expert"
 msgstr ""
 
@@ -2585,15 +2586,15 @@ msgstr ""
 
 #: includes/courses/class-certificate-builder.php:237
 #: includes/seo/class-schema.php:379
-#: templates/admin/certificates.php:112
-#: templates/certificate/page.php:124
+#: templates/admin/certificates.php:78
+#: templates/certificate/page.php:145
 #: templates/course/single.php:225
 #: templates/exam/page.php:328
 msgid "Certificate of completion"
 msgstr ""
 
 #: includes/courses/class-certificate-builder.php:415
-#: includes/courses/class-certificates.php:348
+#: includes/courses/class-certificates.php:398
 #: includes/exams/class-exam-admin.php:779
 #: includes/settings/schema-strings.php:478
 #: templates/admin/exam-results.php:168
@@ -2612,10 +2613,11 @@ msgstr ""
 #: includes/courses/class-certificate-builder.php:488
 #: includes/settings/schema-strings.php:474
 #: templates/admin/exam-results-attempt.php:213
-#: templates/certificate/page.php:106
+#: templates/certificate/page.php:119
+#: templates/certificate/page.php:127
 #: templates/dashboard/card.php:42
 #: templates/profile/student.php:41
-#: assets/js/course-builder.js:412
+#: assets/js/course-builder.js:414
 msgid "Certificate"
 msgid_plural "Certificates"
 msgstr[0] ""
@@ -2626,19 +2628,19 @@ msgid "Template not found."
 msgstr ""
 
 #. translators: 1: course 2: link
-#: includes/courses/class-certificates.php:304
+#: includes/courses/class-certificates.php:345
 #, php-format
 msgid "Congratulations! Your certificate for “%1$s” is ready: %2$s"
 msgstr ""
 
 #. translators: %s: course
-#: includes/courses/class-certificates.php:310
+#: includes/courses/class-certificates.php:351
 #, php-format
 msgid "Your certificate for “%s”"
 msgstr ""
 
 #. translators: 1: name 2: course 3: link 4: code
-#: includes/courses/class-certificates.php:312
+#: includes/courses/class-certificates.php:353
 #, php-format
 msgid ""
 "Congratulations %1$s!\n"
@@ -2650,7 +2652,7 @@ msgid ""
 msgstr ""
 
 #. translators: 1: name 2: course 3: link 4: code
-#: includes/courses/class-certificates.php:312
+#: includes/courses/class-certificates.php:353
 #, php-format
 msgid ""
 "Congratulations %1$s!\n"
@@ -2661,38 +2663,42 @@ msgid ""
 "Certificate ID: %4$s. Anyone can check it at the same link."
 msgstr ""
 
-#: includes/courses/class-certificates.php:333
-#: templates/admin/certificates.php:111
-#: templates/admin/certificates.php:174
-#: templates/certificate/page.php:122
-#: templates/certificate/page.php:190
+#: includes/courses/class-certificates.php:372
+msgid "The PDF couldn’t be made on this server."
+msgstr ""
+
+#: includes/courses/class-certificates.php:383
+#: templates/admin/certificates.php:77
+#: templates/admin/certificates.php:140
+#: templates/certificate/page.php:143
+#: templates/certificate/page.php:215
 msgid "Certificate ID"
 msgstr ""
 
-#: includes/courses/class-certificates.php:333
-#: templates/certificate/page.php:190
+#: includes/courses/class-certificates.php:383
+#: templates/certificate/page.php:215
 msgid "Verify"
 msgstr ""
 
 #. translators: 1: name 2: course 3: date
-#: includes/courses/class-certificates.php:337
+#: includes/courses/class-certificates.php:387
 #, php-format
 msgid "Valid. Issued to %1$s for “%2$s” on %3$s."
 msgstr ""
 
 #. translators: 1: name 2: course 3: date
-#: includes/courses/class-certificates.php:337
+#: includes/courses/class-certificates.php:387
 msgid "View certificate"
 msgstr ""
 
 #. translators: 1: name 2: course 3: date
-#: includes/courses/class-certificates.php:338
+#: includes/courses/class-certificates.php:388
 msgid "No certificate has this ID. Check the characters and try again."
 msgstr ""
 
-#: includes/courses/class-certificates.php:358
+#: includes/courses/class-certificates.php:408
 #: includes/courses/class-learning.php:451
-#: templates/admin/certificates.php:117
+#: templates/admin/certificates.php:83
 #: templates/admin/gradebook.php:73
 #: templates/admin/reports.php:192
 #: templates/course/single.php:152
@@ -2706,34 +2712,34 @@ msgid "Completed"
 msgstr ""
 
 #. translators: 1: hours 2: minutes
-#: includes/courses/class-certificates.php:364
-#: templates/admin/certificates.php:117
+#: includes/courses/class-certificates.php:414
+#: templates/admin/certificates.php:83
 msgid "Learning time"
 msgstr ""
 
 #. translators: 1: hours 2: minutes
-#: includes/courses/class-certificates.php:364
+#: includes/courses/class-certificates.php:414
 #, php-format
 msgid "%1$d h %2$d min"
 msgstr ""
 
 #. translators: 1: hours 2: minutes
 #. translators: %d: minutes
-#: includes/courses/class-certificates.php:364
+#: includes/courses/class-certificates.php:414
 #: includes/exams/class-exams.php:141
 #: templates/admin/exams.php:192
 #: templates/admin/live.php:328
 #: templates/exam/page.php:602
-#: assets/js/course-builder.js:311
-#: assets/js/course-builder.js:315
-#: assets/js/course-builder.js:330
+#: assets/js/course-builder.js:313
+#: assets/js/course-builder.js:317
+#: assets/js/course-builder.js:332
 #, php-format,js-format
 msgid "%d min"
 msgstr ""
 
 #. translators: 1: done 2: total
 #. translators: 1: passed 2: attempts
-#: includes/courses/class-certificates.php:370
+#: includes/courses/class-certificates.php:420
 #: templates/admin/reports.php:225
 #, php-format
 msgid "%1$d of %2$d passed"
@@ -2783,7 +2789,7 @@ msgid "Q&A is turned off for this course."
 msgstr ""
 
 #: includes/courses/class-community.php:246
-#: includes/integrations/class-yallapp-adapter.php:940
+#: includes/integrations/class-yallapp-adapter.php:944
 msgid "That question no longer exists."
 msgstr ""
 
@@ -2845,25 +2851,25 @@ msgstr ""
 msgid "Enrolment has to close after it opens."
 msgstr ""
 
-#: includes/courses/class-course.php:294
+#: includes/courses/class-course.php:298
 msgid "This course isn’t open yet."
 msgstr ""
 
-#: includes/courses/class-course.php:297
+#: includes/courses/class-course.php:301
 msgid "Enrolment in this course is paused right now."
 msgstr ""
 
 #. translators: %s: date
-#: includes/courses/class-course.php:301
+#: includes/courses/class-course.php:305
 #, php-format
 msgid "Enrolment opens on %s."
 msgstr ""
 
-#: includes/courses/class-course.php:304
+#: includes/courses/class-course.php:308
 msgid "Enrolment in this course has closed."
 msgstr ""
 
-#: includes/courses/class-course.php:307
+#: includes/courses/class-course.php:311
 msgid "This course is full."
 msgstr ""
 
@@ -3272,8 +3278,8 @@ msgstr ""
 #: includes/settings/schema-strings.php:98
 #: templates/admin/dashboard.php:272
 #: templates/learn/page.php:148
-#: assets/js/course-builder.js:272
-#: assets/js/course-builder.js:295
+#: assets/js/course-builder.js:274
+#: assets/js/course-builder.js:297
 msgid "Lesson"
 msgstr ""
 
@@ -3283,8 +3289,8 @@ msgstr ""
 #: templates/dashboard/assignments.php:20
 #: templates/learn/page.php:148
 #: templates/learn/page.php:339
-#: assets/js/course-builder.js:274
-#: assets/js/course-builder.js:297
+#: assets/js/course-builder.js:276
+#: assets/js/course-builder.js:299
 msgid "Assignment"
 msgstr ""
 
@@ -3389,27 +3395,27 @@ msgid "Preview as a student again"
 msgstr ""
 
 #: includes/courses/class-video.php:116
-#: assets/js/course-builder.js:553
+#: assets/js/course-builder.js:555
 msgid "Uploaded video"
 msgstr ""
 
 #: includes/courses/class-video.php:120
-#: assets/js/course-builder.js:553
+#: assets/js/course-builder.js:555
 msgid "External file"
 msgstr ""
 
 #: includes/courses/class-video.php:121
-#: assets/js/course-builder.js:497
-#: assets/js/course-builder.js:510
-#: assets/js/course-builder.js:553
+#: assets/js/course-builder.js:499
+#: assets/js/course-builder.js:512
+#: assets/js/course-builder.js:555
 msgid "Embed code"
 msgstr ""
 
 #: includes/courses/class-video.php:122
 #: includes/settings/schema-strings.php:129
-#: assets/js/course-builder.js:497
-#: assets/js/course-builder.js:511
-#: assets/js/course-builder.js:553
+#: assets/js/course-builder.js:499
+#: assets/js/course-builder.js:513
+#: assets/js/course-builder.js:555
 #: assets/js/exam-builder.js:836
 msgid "Shortcode"
 msgstr ""
@@ -3449,7 +3455,7 @@ msgstr[1] ""
 #: templates/course/single.php:270
 #: templates/profile/instructor.php:60
 #: templates/profile/instructor.php:69
-#: assets/js/course-builder.js:281
+#: assets/js/course-builder.js:283
 #, php-format,js-format
 msgid "%d lesson"
 msgid_plural "%d lessons"
@@ -3462,7 +3468,7 @@ msgstr[1] ""
 #: includes/demo/class-demo.php:286
 #: templates/admin/courses.php:174
 #: templates/dashboard/exams.php:55
-#: assets/js/course-builder.js:281
+#: assets/js/course-builder.js:283
 #: assets/js/exam-builder.js:1227
 #, php-format,js-format
 msgid "%d exam"
@@ -3473,8 +3479,8 @@ msgstr[1] ""
 #. translators: %d: number
 #. translators: %d: count
 #: includes/demo/class-demo.php:289
-#: assets/js/course-builder.js:310
-#: assets/js/course-builder.js:619
+#: assets/js/course-builder.js:312
+#: assets/js/course-builder.js:621
 #: assets/js/exam-builder.js:1215
 #, php-format,js-format
 msgid "%d question"
@@ -3486,7 +3492,7 @@ msgstr[1] ""
 #. translators: %d: count
 #: includes/demo/class-demo.php:292
 #: templates/admin/courses.php:178
-#: assets/js/course-builder.js:281
+#: assets/js/course-builder.js:283
 #, php-format,js-format
 msgid "%d assignment"
 msgid_plural "%d assignments"
@@ -3778,7 +3784,7 @@ msgstr ""
 
 #: includes/exams/class-exam-admin.php:777
 #: templates/admin/assignments.php:127
-#: templates/admin/certificates.php:174
+#: templates/admin/certificates.php:140
 #: templates/admin/exam-question-reports.php:51
 #: templates/admin/exam-results-attempt.php:166
 #: templates/admin/exam-results.php:164
@@ -3805,7 +3811,7 @@ msgstr[1] ""
 #: templates/admin/seo.php:555
 #: templates/admin/team.php:147
 #: templates/auth/card.php:68
-#: templates/certificate/page.php:176
+#: templates/certificate/page.php:201
 #: templates/dashboard/settings.php:93
 #: templates/exam/page.php:695
 #: assets/js/exam-builder.js:911
@@ -3972,7 +3978,7 @@ msgid "Your Yallapp plan has ended, so exams are read-only. Renew it from your Y
 msgstr ""
 
 #: includes/exams/class-exam-builder-rest.php:149
-#: includes/integrations/class-yallapp-adapter.php:1168
+#: includes/integrations/class-yallapp-adapter.php:1172
 msgid "Exam not found."
 msgstr ""
 
@@ -4420,8 +4426,8 @@ msgstr ""
 
 #: includes/exams/class-question-types.php:792
 #: includes/exams/class-question-types.php:846
-#: includes/integrations/class-yallapp-adapter.php:1219
-#: includes/integrations/class-yallapp-adapter.php:1304
+#: includes/integrations/class-yallapp-adapter.php:1223
+#: includes/integrations/class-yallapp-adapter.php:1308
 #: templates/exam/page.php:170
 #: assets/js/exam-builder.js:293
 msgid "True"
@@ -4429,8 +4435,8 @@ msgstr ""
 
 #: includes/exams/class-question-types.php:792
 #: includes/exams/class-question-types.php:846
-#: includes/integrations/class-yallapp-adapter.php:1224
-#: includes/integrations/class-yallapp-adapter.php:1308
+#: includes/integrations/class-yallapp-adapter.php:1228
+#: includes/integrations/class-yallapp-adapter.php:1312
 #: templates/exam/page.php:171
 #: assets/js/exam-builder.js:293
 msgid "False"
@@ -4520,7 +4526,7 @@ msgstr ""
 msgid "Back to Translations"
 msgstr ""
 
-#: includes/i18n/class-languages.php:804
+#: includes/i18n/class-languages.php:813
 #: templates/admin/campaigns.php:413
 #: templates/admin/translations-content.php:61
 #: templates/admin/translations-texts.php:52
@@ -4936,7 +4942,7 @@ msgstr ""
 #: templates/course/archive.php:148
 #: templates/course/single.php:173
 #: templates/dashboard/wishlist.php:36
-#: assets/js/course-builder.js:201
+#: assets/js/course-builder.js:203
 msgid "Free"
 msgstr ""
 
@@ -4999,7 +5005,7 @@ msgstr ""
 #: includes/settings/schema-strings.php:323
 #: templates/admin/courses.php:122
 #: templates/course/archive.php:67
-#: assets/js/course-builder.js:240
+#: assets/js/course-builder.js:242
 #: assets/js/exam-builder.js:208
 #: assets/js/exam-builder.js:753
 #: assets/js/exam-builder.js:1222
@@ -5033,7 +5039,7 @@ msgstr ""
 #: templates/admin/translations-edit.php:108
 #: assets/js/blocks.js:22
 #: assets/js/course-builder.js:149
-#: assets/js/course-builder.js:682
+#: assets/js/course-builder.js:684
 msgid "Title"
 msgstr ""
 
@@ -5065,49 +5071,49 @@ msgstr ""
 msgid "Log template"
 msgstr ""
 
-#: includes/license/class-license-client.php:239
+#: includes/license/class-license-client.php:240
 msgid "Enter the code exactly as it appears in Yallapp: YLMS-XXXX-XXXX-XXXX."
 msgstr ""
 
-#: includes/license/class-license-client.php:246
-#: includes/license/class-license-client.php:264
-#: includes/license/class-license-client.php:448
+#: includes/license/class-license-client.php:247
+#: includes/license/class-license-client.php:265
+#: includes/license/class-license-client.php:449
 msgid "Yallapp is not answering right now. Try again in a few minutes."
 msgstr ""
 
-#: includes/license/class-license-client.php:339
+#: includes/license/class-license-client.php:340
 msgid "This code was already released 3 times in the last 30 days, so Yallapp can’t release it again yet. It stays active on this site. After the wait, release it from your Yallapp dashboard."
 msgstr ""
 
-#: includes/license/class-license-client.php:341
+#: includes/license/class-license-client.php:342
 msgid "Yallapp could not release the code right now, so it stays active on this site. Try again in a few minutes."
 msgstr ""
 
-#: includes/license/class-license-client.php:365
+#: includes/license/class-license-client.php:366
 msgid "The connection link expired. Try “Connect with my Yallapp account” again."
 msgstr ""
 
-#: includes/license/class-license-client.php:379
+#: includes/license/class-license-client.php:380
 msgid "Yallapp did not return a code."
 msgstr ""
 
-#: includes/license/class-license-client.php:440
+#: includes/license/class-license-client.php:441
 msgid "Could not reach yallapp.com.tr. Try again in a few minutes."
 msgstr ""
 
-#: includes/license/class-license-client.php:469
+#: includes/license/class-license-client.php:470
 msgid "This code was not found. Copy it again from your Yallapp dashboard."
 msgstr ""
 
-#: includes/license/class-license-client.php:470
+#: includes/license/class-license-client.php:471
 msgid "This code is active on another website. Deactivate it there, or move it from your Yallapp dashboard."
 msgstr ""
 
-#: includes/license/class-license-client.php:471
+#: includes/license/class-license-client.php:472
 msgid "This code is not valid for Yalla LMS on this site. Check it in your Yallapp dashboard, or get Yalla LMS below."
 msgstr ""
 
-#: includes/license/class-license-client.php:472
+#: includes/license/class-license-client.php:473
 msgid "Yallapp could not activate this code. Try again, or contact Yallapp support."
 msgstr ""
 
@@ -5127,45 +5133,53 @@ msgstr ""
 msgid "The Noir and Academy looks with the ready-made academy templates."
 msgstr ""
 
-#: includes/license/class-offer.php:165
-msgid "a year"
+#: includes/license/class-offer.php:150
+msgid "Yalla Exams"
+msgstr ""
+
+#: includes/license/class-offer.php:150
+msgid "Advanced exams and quizzes, on their own or inside your courses."
 msgstr ""
 
 #: includes/license/class-offer.php:166
-msgid "a month"
+msgid "a year"
 msgstr ""
 
 #: includes/license/class-offer.php:167
+msgid "a month"
+msgstr ""
+
+#: includes/license/class-offer.php:168
 msgid "once"
 msgstr ""
 
-#: includes/license/class-offer.php:170
+#: includes/license/class-offer.php:171
 msgid "Get it from Yallapp"
 msgstr ""
 
-#: includes/license/class-offer.php:170
-msgid "Prices come from Yallapp, with the discount your Yallapp plan gives."
+#: includes/license/class-offer.php:171
+msgid "Prices come from Yallapp: some app plans include these, some give a discount."
 msgstr ""
 
-#: includes/license/class-offer.php:177
+#: includes/license/class-offer.php:178
 msgid "Best value"
 msgstr ""
 
-#: includes/license/class-offer.php:181
+#: includes/license/class-offer.php:182
 msgid "Included in your plan"
 msgstr ""
 
-#: includes/license/class-offer.php:183
+#: includes/license/class-offer.php:184
 msgid "You have it"
 msgstr ""
 
 #. translators: %s: percent, e.g. 20
-#: includes/license/class-offer.php:192
+#: includes/license/class-offer.php:193
 #, php-format
 msgid "%s%% off with your Yallapp plan"
 msgstr ""
 
-#: includes/license/class-offer.php:195
+#: includes/license/class-offer.php:196
 msgid "Buy on Yallapp"
 msgstr ""
 
@@ -5235,8 +5249,8 @@ msgstr ""
 #: includes/marketing/class-templates.php:487
 #: templates/learn/page.php:148
 #: templates/learn/page.php:337
-#: assets/js/course-builder.js:275
-#: assets/js/course-builder.js:298
+#: assets/js/course-builder.js:277
+#: assets/js/course-builder.js:300
 msgid "Live class"
 msgstr ""
 
@@ -5247,7 +5261,7 @@ msgid "Live class not found."
 msgstr ""
 
 #: includes/live/class-live.php:236
-#: assets/js/course-builder.js:757
+#: assets/js/course-builder.js:759
 msgid "Give the live class a title."
 msgstr ""
 
@@ -5673,7 +5687,7 @@ msgstr ""
 
 #: includes/marketing/class-campaigns.php:1093
 #: includes/settings/schema-strings.php:547
-#: templates/certificate/page.php:145
+#: templates/certificate/page.php:166
 #: assets/js/cert-builder.js:62
 #: assets/js/cert-builder.js:266
 #: assets/js/cert-builder.js:282
@@ -6215,8 +6229,8 @@ msgstr ""
 
 #: includes/marketing/class-templates.php:247
 #: includes/settings/schema-strings.php:440
-#: assets/js/course-builder.js:403
-#: assets/js/course-builder.js:862
+#: assets/js/course-builder.js:405
+#: assets/js/course-builder.js:864
 msgid "hours"
 msgstr ""
 
@@ -6518,7 +6532,7 @@ msgstr ""
 
 #: includes/marketing/class-templates.php:639
 #: includes/settings/schema-strings.php:55
-#: assets/js/course-builder.js:862
+#: assets/js/course-builder.js:864
 #: assets/js/exam-builder.js:837
 msgid "days"
 msgstr ""
@@ -7191,7 +7205,7 @@ msgstr[1] ""
 #: includes/payments/class-memberships.php:615
 #: templates/admin/memberships.php:161
 #: templates/admin/memberships.php:269
-#: assets/js/course-builder.js:192
+#: assets/js/course-builder.js:194
 msgid "Lifetime"
 msgstr ""
 
@@ -7561,7 +7575,7 @@ msgstr ""
 #: includes/protection/class-protection.php:435
 #: includes/settings/schema-strings.php:193
 #: templates/admin/assignments.php:58
-#: templates/admin/certificates.php:190
+#: templates/admin/certificates.php:156
 #: templates/admin/exam-results-attempt.php:113
 msgid "Download"
 msgstr ""
@@ -7609,7 +7623,7 @@ msgstr ""
 
 #: includes/protection/class-protection.php:227
 #: includes/settings/schema-strings.php:121
-#: assets/js/course-builder.js:792
+#: assets/js/course-builder.js:794
 msgid "Video"
 msgstr ""
 
@@ -7821,8 +7835,8 @@ msgstr ""
 
 #. translators: 1: characters, 2: low end, 3: high end
 #: includes/seo/class-metabox.php:94
-#: assets/js/course-builder.js:425
-#: assets/js/course-builder.js:911
+#: assets/js/course-builder.js:427
+#: assets/js/course-builder.js:913
 #, php-format,js-format
 msgid "%1$d characters (best %2$d–%3$d)"
 msgstr ""
@@ -7894,7 +7908,7 @@ msgstr ""
 
 #: includes/seo/class-metabox.php:185
 #: includes/seo/class-metabox.php:186
-#: assets/js/course-builder.js:427
+#: assets/js/course-builder.js:429
 msgid "Google preview"
 msgstr ""
 
@@ -7909,7 +7923,7 @@ msgstr ""
 #: includes/seo/class-metabox.php:195
 #: includes/seo/class-metabox.php:349
 #: templates/admin/translations-edit.php:224
-#: assets/js/course-builder.js:428
+#: assets/js/course-builder.js:430
 msgid "SEO title"
 msgstr ""
 
@@ -7919,12 +7933,12 @@ msgstr ""
 
 #: includes/seo/class-metabox.php:201
 #: includes/seo/class-metabox.php:353
-#: assets/js/course-builder.js:429
+#: assets/js/course-builder.js:431
 msgid "Meta description"
 msgstr ""
 
 #: includes/seo/class-metabox.php:207
-#: assets/js/course-builder.js:430
+#: assets/js/course-builder.js:432
 msgid "Focus keyword"
 msgstr ""
 
@@ -7941,12 +7955,12 @@ msgid "The main phrase this page should rank for. One page per phrase."
 msgstr ""
 
 #: includes/seo/class-metabox.php:231
-#: assets/js/course-builder.js:431
+#: assets/js/course-builder.js:433
 msgid "Secondary keywords"
 msgstr ""
 
 #: includes/seo/class-metabox.php:233
-#: assets/js/course-builder.js:431
+#: assets/js/course-builder.js:433
 msgid "Separated by commas."
 msgstr ""
 
@@ -8016,7 +8030,7 @@ msgstr ""
 #: includes/seo/class-metabox.php:357
 #: templates/admin/seo.php:29
 #: templates/admin/seo.php:205
-#: assets/js/course-builder.js:426
+#: assets/js/course-builder.js:428
 msgid "Search engines"
 msgstr ""
 
@@ -8546,7 +8560,7 @@ msgid "Activation Code"
 msgstr ""
 
 #: includes/settings/schema-strings.php:22
-msgid "From yallapp.com.tr › Your app › Yalla LMS."
+msgid "From yallapp.com.tr › Your account › Downloads and codes."
 msgstr ""
 
 #: includes/settings/schema-strings.php:23
@@ -9093,7 +9107,7 @@ msgstr ""
 
 #: includes/settings/schema-strings.php:178
 #: templates/admin/live.php:143
-#: assets/js/course-builder.js:403
+#: assets/js/course-builder.js:405
 #: assets/js/exam-builder.js:853
 msgid "minutes"
 msgstr ""
@@ -9655,12 +9669,12 @@ msgstr ""
 
 #: includes/settings/schema-strings.php:324
 #: templates/course/archive.php:74
-#: assets/js/course-builder.js:241
+#: assets/js/course-builder.js:243
 msgid "Tag"
 msgstr ""
 
 #: includes/settings/schema-strings.php:325
-#: assets/js/course-builder.js:181
+#: assets/js/course-builder.js:183
 msgid "Difficulty Level"
 msgstr ""
 
@@ -9718,7 +9732,7 @@ msgstr ""
 #: templates/admin/courses.php:30
 #: templates/admin/courses.php:81
 #: assets/js/course-builder.js:124
-#: assets/js/course-builder.js:215
+#: assets/js/course-builder.js:217
 msgid "Private"
 msgstr ""
 
@@ -9778,7 +9792,7 @@ msgstr ""
 
 #: includes/settings/schema-strings.php:354
 #: templates/admin/instructors.php:120
-#: assets/js/course-builder.js:245
+#: assets/js/course-builder.js:247
 msgid "Author"
 msgstr ""
 
@@ -9833,7 +9847,7 @@ msgstr ""
 #: includes/settings/schema-strings.php:365
 #: templates/admin/translations-edit.php:199
 #: templates/course/single.php:309
-#: assets/js/course-builder.js:406
+#: assets/js/course-builder.js:408
 msgid "Requirements"
 msgstr ""
 
@@ -10265,7 +10279,7 @@ msgstr ""
 #: templates/auth/card.php:165
 #: templates/dashboard/settings.php:161
 #: templates/dashboard/settings.php:290
-#: assets/js/course-builder.js:220
+#: assets/js/course-builder.js:222
 #: assets/js/exam-builder.js:901
 msgid "Password"
 msgstr ""
@@ -10624,7 +10638,7 @@ msgstr ""
 #: includes/settings/schema-strings.php:574
 #: templates/admin/live.php:33
 #: templates/learn/live-item.php:26
-#: assets/js/course-builder.js:679
+#: assets/js/course-builder.js:681
 msgid "Zoom"
 msgstr ""
 
@@ -10675,7 +10689,7 @@ msgstr ""
 #: includes/settings/schema-strings.php:586
 #: templates/admin/live.php:34
 #: templates/learn/live-item.php:27
-#: assets/js/course-builder.js:679
+#: assets/js/course-builder.js:681
 msgid "Google Meet"
 msgstr ""
 
@@ -11220,6 +11234,7 @@ msgid "Elementor"
 msgstr ""
 
 #: includes/settings/schema-strings.php:725
+#: assets/js/course-builder.js:170
 msgid "Yalla Editor"
 msgstr ""
 
@@ -12200,7 +12215,7 @@ msgstr ""
 #: templates/admin/qa.php:147
 #: assets/js/cert-builder.js:100
 #: assets/js/cert-builder.js:310
-#: assets/js/course-builder.js:325
+#: assets/js/course-builder.js:327
 #: assets/js/exam-builder.js:1230
 msgid "Delete"
 msgstr ""
@@ -12673,11 +12688,11 @@ msgid "Plugin installed"
 msgstr ""
 
 #: templates/admin/activation.php:27
-msgid "Open yallapp.com.tr › Your app › Yalla LMS"
+msgid "Open yallapp.com.tr › Your account › Downloads and codes"
 msgstr ""
 
 #: templates/admin/activation.php:27
-msgid "Your activation code is shown there with a Copy button."
+msgid "Your activation code is shown there with a Copy button. If Yalla LMS comes with your app’s plan, its code is shown there too."
 msgstr ""
 
 #: templates/admin/activation.php:28
@@ -12755,8 +12770,8 @@ msgstr ""
 #: templates/admin/exams.php:25
 #: templates/admin/exams.php:219
 #: assets/js/course-builder.js:124
-#: assets/js/course-builder.js:801
-#: assets/js/course-builder.js:895
+#: assets/js/course-builder.js:803
+#: assets/js/course-builder.js:897
 #: assets/js/exam-builder.js:244
 #: assets/js/exam-builder.js:579
 #: assets/js/exam-builder.js:829
@@ -12879,7 +12894,7 @@ msgid "Submitted"
 msgstr ""
 
 #: templates/admin/assignments.php:146
-#: templates/admin/certificates.php:189
+#: templates/admin/certificates.php:155
 #: templates/admin/translations-content.php:171
 msgid "View"
 msgstr ""
@@ -12890,9 +12905,9 @@ msgstr ""
 #: templates/admin/live.php:326
 #: templates/admin/memberships.php:123
 #: assets/js/course-builder.js:124
-#: assets/js/course-builder.js:318
-#: assets/js/course-builder.js:619
-#: assets/js/course-builder.js:727
+#: assets/js/course-builder.js:320
+#: assets/js/course-builder.js:621
+#: assets/js/course-builder.js:729
 #: assets/js/exam-builder.js:579
 #: assets/js/exam-builder.js:763
 #: assets/js/exam-builder.js:829
@@ -12905,7 +12920,7 @@ msgstr ""
 #: templates/admin/courses.php:29
 #: templates/admin/courses.php:80
 #: assets/js/course-builder.js:124
-#: assets/js/course-builder.js:895
+#: assets/js/course-builder.js:897
 msgid "Scheduled"
 msgstr ""
 
@@ -13014,7 +13029,7 @@ msgstr ""
 #: templates/admin/exams.php:229
 #: assets/js/cert-builder.js:99
 #: assets/js/cert-builder.js:309
-#: assets/js/course-builder.js:324
+#: assets/js/course-builder.js:326
 #: assets/js/exam-builder.js:1229
 msgid "Duplicate"
 msgstr ""
@@ -13037,9 +13052,9 @@ msgstr ""
 #: templates/admin/campaigns.php:425
 #: templates/dashboard/settings.php:85
 #: templates/profile/account-panel.php:29
-#: assets/js/course-builder.js:564
-#: assets/js/course-builder.js:702
-#: assets/js/course-builder.js:805
+#: assets/js/course-builder.js:566
+#: assets/js/course-builder.js:704
+#: assets/js/course-builder.js:807
 #: assets/js/exam-builder.js:1268
 msgid "Save"
 msgstr ""
@@ -13302,8 +13317,8 @@ msgid "Send on"
 msgstr ""
 
 #: templates/admin/campaigns.php:442
-#: assets/js/course-builder.js:223
-#: assets/js/course-builder.js:227
+#: assets/js/course-builder.js:225
+#: assets/js/course-builder.js:229
 #: assets/js/exam-builder.js:903
 msgid "Schedule"
 msgstr ""
@@ -13353,12 +13368,8 @@ msgid "Certificate settings"
 msgstr ""
 
 #: templates/admin/certificates.php:43
-#: templates/admin/certificates.php:174
+#: templates/admin/certificates.php:140
 msgid "Issued"
-msgstr ""
-
-#: templates/admin/certificates.php:46
-msgid "Builder"
 msgstr ""
 
 #: templates/admin/certificates.php:52
@@ -13375,83 +13386,78 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-#: templates/admin/certificates.php:76
-#: templates/admin/certificates.php:116
-msgid "Course title"
-msgstr ""
-
-#: templates/admin/certificates.php:80
-msgid "Instructor name"
-msgstr ""
-
-#: templates/admin/certificates.php:113
-#: templates/certificate/page.php:125
+#: templates/admin/certificates.php:79
+#: templates/certificate/page.php:146
 msgid "This certifies that"
 msgstr ""
 
-#: templates/admin/certificates.php:114
+#: templates/admin/certificates.php:80
 msgid "Student Name"
 msgstr ""
 
-#: templates/admin/certificates.php:115
-#: templates/certificate/page.php:127
+#: templates/admin/certificates.php:81
+#: templates/certificate/page.php:148
 msgid "has successfully completed the course"
 msgstr ""
 
-#: templates/admin/certificates.php:123
-#: templates/certificate/page.php:147
+#: templates/admin/certificates.php:82
+msgid "Course title"
+msgstr ""
+
+#: templates/admin/certificates.php:89
+#: templates/certificate/page.php:168
 msgid "Issued by"
 msgstr ""
 
-#: templates/admin/certificates.php:124
-#: templates/certificate/page.php:148
+#: templates/admin/certificates.php:90
+#: templates/certificate/page.php:169
 msgid "VERIFIED"
 msgstr ""
 
-#: templates/admin/certificates.php:125
-#: templates/certificate/page.php:149
+#: templates/admin/certificates.php:91
+#: templates/certificate/page.php:170
 msgid "Scan to verify"
 msgstr ""
 
 #. translators: %d: courses
-#: templates/admin/certificates.php:134
+#: templates/admin/certificates.php:100
 #, php-format
 msgid "Used by %d course"
 msgid_plural "Used by %d courses"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/admin/certificates.php:138
-#: templates/admin/certificates.php:146
+#: templates/admin/certificates.php:104
+#: templates/admin/certificates.php:112
 #: assets/js/cert-builder.js:98
 #: assets/js/exam-builder.js:844
 msgid "Site default"
 msgstr ""
 
-#: templates/admin/certificates.php:145
+#: templates/admin/certificates.php:111
 msgid "How courses choose a template"
 msgstr ""
 
-#: templates/admin/certificates.php:146
+#: templates/admin/certificates.php:112
 msgid "Courses use the default unless their course builder (Additional › Certificate) picks another template or “No certificate”."
 msgstr ""
 
-#: templates/admin/certificates.php:148
+#: templates/admin/certificates.php:114
 msgid "Change default"
 msgstr ""
 
-#: templates/admin/certificates.php:151
+#: templates/admin/certificates.php:117
 msgid "Verification"
 msgstr ""
 
 #. translators: 1: example address 2: shortcode
-#: templates/admin/certificates.php:154
+#: templates/admin/certificates.php:120
 #, php-format
 msgid "Every certificate has its own public page, %1$s, that confirms it. Put %2$s on any page for an ID check box."
 msgstr ""
 
 #. translators: %d: courses
-#: templates/admin/certificates.php:158
+#: templates/admin/certificates.php:124
 #, php-format
 msgid "%d course gives no certificate"
 msgid_plural "%d courses give no certificate"
@@ -13459,57 +13465,57 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: courses
-#: templates/admin/certificates.php:158
+#: templates/admin/certificates.php:124
 msgid "Set to “No certificate” in their course builder."
 msgstr ""
 
-#: templates/admin/certificates.php:170
+#: templates/admin/certificates.php:136
 msgid "No certificates match"
 msgstr ""
 
-#: templates/admin/certificates.php:170
+#: templates/admin/certificates.php:136
 #: templates/dashboard/certificates.php:18
 msgid "No certificates yet"
 msgstr ""
 
-#: templates/admin/certificates.php:170
+#: templates/admin/certificates.php:136
 msgid "Search by the certificate ID, the student’s name or the course."
 msgstr ""
 
-#: templates/admin/certificates.php:170
+#: templates/admin/certificates.php:136
 msgid "Students get a certificate when they complete a course."
 msgstr ""
 
-#: templates/admin/certificates.php:174
+#: templates/admin/certificates.php:140
 #: templates/admin/demo.php:52
 msgid "Template"
 msgstr ""
 
-#: templates/admin/certificates.php:183
+#: templates/admin/certificates.php:149
 msgid "Account deleted"
 msgstr ""
 
-#: templates/admin/certificates.php:190
+#: templates/admin/certificates.php:156
 msgid "Download PDF from the certificate page"
 msgstr ""
 
-#: templates/admin/certificates.php:193
+#: templates/admin/certificates.php:159
 msgid "Re-issue with a new ID, the current name and template"
 msgstr ""
 
-#: templates/admin/certificates.php:193
+#: templates/admin/certificates.php:159
 msgid "Re-issue"
 msgstr ""
 
-#: templates/admin/certificates.php:193
+#: templates/admin/certificates.php:159
 msgid "Re-issue this certificate? The old ID stops verifying and a new one is made with the student’s current name."
 msgstr ""
 
-#: templates/admin/certificates.php:195
+#: templates/admin/certificates.php:161
 msgid "Revoke"
 msgstr ""
 
-#: templates/admin/certificates.php:195
+#: templates/admin/certificates.php:161
 msgid "Revoke this certificate? Its page stops verifying it. This can’t be undone."
 msgstr ""
 
@@ -13548,7 +13554,7 @@ msgstr ""
 
 #: templates/admin/courses.php:130
 #: templates/course/archive.php:64
-#: assets/js/course-builder.js:1002
+#: assets/js/course-builder.js:1004
 msgid "Search courses"
 msgstr ""
 
@@ -13596,7 +13602,7 @@ msgid "More actions"
 msgstr ""
 
 #: templates/admin/courses.php:218
-#: assets/js/course-builder.js:887
+#: assets/js/course-builder.js:889
 msgid "Move this course to the trash? Enrolled students keep their records."
 msgstr ""
 
@@ -14083,7 +14089,7 @@ msgstr ""
 #: templates/admin/exam-results.php:49
 #: templates/admin/seo.php:26
 #: templates/learn/page.php:167
-#: assets/js/course-builder.js:400
+#: assets/js/course-builder.js:402
 msgid "Overview"
 msgstr ""
 
@@ -14393,7 +14399,7 @@ msgstr ""
 
 #: templates/admin/exams.php:131
 #: templates/admin/exams.php:167
-#: assets/js/course-builder.js:600
+#: assets/js/course-builder.js:602
 msgid "New exam"
 msgstr ""
 
@@ -14591,7 +14597,7 @@ msgid "Courses they create or co-teach show here."
 msgstr ""
 
 #: templates/admin/instructors.php:120
-#: assets/js/course-builder.js:246
+#: assets/js/course-builder.js:248
 msgid "Co-instructor"
 msgstr ""
 
@@ -14609,7 +14615,7 @@ msgstr ""
 
 #: templates/admin/instructors.php:178
 #: templates/admin/instructors.php:192
-#: assets/js/course-builder.js:248
+#: assets/js/course-builder.js:250
 msgid "Add instructor"
 msgstr ""
 
@@ -14623,11 +14629,11 @@ msgstr ""
 #: templates/admin/team.php:144
 #: templates/admin/team.php:168
 #: templates/exam/page.php:164
-#: assets/js/course-builder.js:543
-#: assets/js/course-builder.js:564
-#: assets/js/course-builder.js:603
-#: assets/js/course-builder.js:702
-#: assets/js/course-builder.js:805
+#: assets/js/course-builder.js:545
+#: assets/js/course-builder.js:566
+#: assets/js/course-builder.js:605
+#: assets/js/course-builder.js:704
+#: assets/js/course-builder.js:807
 #: assets/js/exam-builder.js:739
 #: assets/js/exam-builder.js:756
 #: assets/js/exam-builder.js:1268
@@ -14691,7 +14697,7 @@ msgid "Manage"
 msgstr ""
 
 #: templates/admin/live.php:35
-#: assets/js/course-builder.js:679
+#: assets/js/course-builder.js:681
 msgid "Other link"
 msgstr ""
 
@@ -14710,7 +14716,7 @@ msgid "Ended · no recording"
 msgstr ""
 
 #: templates/admin/live.php:42
-#: assets/js/course-builder.js:316
+#: assets/js/course-builder.js:318
 msgid "Recording added"
 msgstr ""
 
@@ -14724,7 +14730,7 @@ msgstr ""
 
 #: templates/admin/live.php:104
 #: templates/admin/live.php:298
-#: assets/js/course-builder.js:680
+#: assets/js/course-builder.js:682
 msgid "New live class"
 msgstr ""
 
@@ -14737,7 +14743,7 @@ msgid "Delete this live class? It leaves its course, and a Zoom meeting made her
 msgstr ""
 
 #: templates/admin/live.php:124
-#: assets/js/course-builder.js:682
+#: assets/js/course-builder.js:684
 msgid "e.g. Week 2 review session"
 msgstr ""
 
@@ -14750,7 +14756,7 @@ msgid "Add it to the course content (at the end; you can move it in the course b
 msgstr ""
 
 #: templates/admin/live.php:142
-#: assets/js/course-builder.js:685
+#: assets/js/course-builder.js:687
 msgid "Start time"
 msgstr ""
 
@@ -14761,7 +14767,7 @@ msgstr ""
 
 #: templates/admin/live.php:146
 #: templates/admin/live.php:231
-#: assets/js/course-builder.js:688
+#: assets/js/course-builder.js:690
 msgid "Time zone"
 msgstr ""
 
@@ -14770,7 +14776,7 @@ msgid "The time you type is in this zone. Students see it in their own time zone
 msgstr ""
 
 #: templates/admin/live.php:159
-#: assets/js/course-builder.js:690
+#: assets/js/course-builder.js:692
 msgid "Where it happens"
 msgstr ""
 
@@ -14809,7 +14815,7 @@ msgid "Connect Google"
 msgstr ""
 
 #: templates/admin/live.php:195
-#: assets/js/course-builder.js:697
+#: assets/js/course-builder.js:699
 msgid "Join link"
 msgstr ""
 
@@ -14818,12 +14824,12 @@ msgid "Students never see this link before the class: the Join button asks for i
 msgstr ""
 
 #: templates/admin/live.php:200
-#: assets/js/course-builder.js:698
+#: assets/js/course-builder.js:700
 msgid "Recording link"
 msgstr ""
 
 #: templates/admin/live.php:200
-#: assets/js/course-builder.js:698
+#: assets/js/course-builder.js:700
 msgid "after the class"
 msgstr ""
 
@@ -14835,8 +14841,8 @@ msgstr ""
 #: templates/admin/memberships.php:168
 #: templates/dashboard/settings.php:70
 #: templates/dashboard/settings.php:84
-#: assets/js/course-builder.js:205
-#: assets/js/course-builder.js:563
+#: assets/js/course-builder.js:207
+#: assets/js/course-builder.js:565
 #: assets/js/exam-builder.js:230
 #: assets/js/exam-builder.js:231
 #: assets/js/exam-builder.js:235
@@ -15092,7 +15098,7 @@ msgid "Period"
 msgstr ""
 
 #: templates/admin/memberships.php:155
-#: assets/js/course-builder.js:862
+#: assets/js/course-builder.js:864
 msgid "Unit"
 msgstr ""
 
@@ -15687,7 +15693,7 @@ msgstr ""
 
 #: templates/admin/seo.php:362
 #: templates/admin/settings.php:459
-#: assets/js/course-builder.js:862
+#: assets/js/course-builder.js:864
 #: assets/js/exam-builder.js:304
 msgid "None"
 msgstr ""
@@ -17187,7 +17193,7 @@ msgid "Section"
 msgstr ""
 
 #: templates/admin/translations-edit.php:201
-#: assets/js/course-builder.js:405
+#: assets/js/course-builder.js:407
 msgid "Materials included"
 msgstr ""
 
@@ -17414,7 +17420,7 @@ msgstr ""
 #: templates/auth/card.php:105
 #: templates/dashboard/settings.php:95
 #: templates/dashboard/settings.php:112
-#: assets/js/course-builder.js:245
+#: assets/js/course-builder.js:247
 msgid "Change"
 msgstr ""
 
@@ -17517,131 +17523,132 @@ msgid "Your courses, exams and certificates — on the web and in the app."
 msgstr ""
 
 #. translators: 1: name 2: course
-#: templates/certificate/page.php:65
+#: templates/certificate/page.php:72
 #, php-format
 msgid "%1$s · %2$s certificate"
 msgstr ""
 
 #. translators: 1: name 2: course
 #. translators: %s: code
-#: templates/certificate/page.php:65
-#: templates/certificate/page.php:88
+#: templates/certificate/page.php:72
+#: templates/certificate/page.php:98
 msgid "Certificate not found"
 msgstr ""
 
 #. translators: %s: course
-#: templates/certificate/page.php:67
+#: templates/certificate/page.php:74
 #, php-format
 msgid "Certificate of completion: %s"
 msgstr ""
 
 #. translators: 1: name 2: site
-#: templates/certificate/page.php:68
+#: templates/certificate/page.php:75
 #, php-format
 msgid "Issued to %1$s by %2$s"
 msgstr ""
 
-#: templates/certificate/page.php:78
+#: templates/certificate/page.php:88
 #: templates/exam/page.php:209
 msgid "Back"
 msgstr ""
 
 #. translators: %s: code
-#: templates/certificate/page.php:88
+#: templates/certificate/page.php:98
 #, php-format
 msgid "Certificate %s"
 msgstr ""
 
-#: templates/certificate/page.php:93
+#: templates/certificate/page.php:103
 msgid "We couldn’t find this certificate"
 msgstr ""
 
 #. translators: %s: code
-#: templates/certificate/page.php:93
+#: templates/certificate/page.php:103
 #, php-format
 msgid "No certificate has the ID %s. Check it for typos and try again."
 msgstr ""
 
-#: templates/certificate/page.php:95
+#: templates/certificate/page.php:105
 msgid "Verified certificate"
 msgstr ""
 
 #. translators: 1: site 2: name 3: date
-#: templates/certificate/page.php:95
+#: templates/certificate/page.php:105
 #, php-format
 msgid "Issued by %1$s to %2$s on %3$s. Checked against our records just now."
 msgstr ""
 
 #. translators: 1: site 2: name 3: date
-#: templates/certificate/page.php:95
+#: templates/certificate/page.php:105
 msgid "Valid · does not expire"
 msgstr ""
 
-#: templates/certificate/page.php:127
+#: templates/certificate/page.php:148
 msgid "has passed the exam"
 msgstr ""
 
-#: templates/certificate/page.php:138
+#: templates/certificate/page.php:159
 msgid "Course instructor"
 msgstr ""
 
-#: templates/certificate/page.php:159
+#: templates/certificate/page.php:180
 msgid "Certificate details"
 msgstr ""
 
-#: templates/certificate/page.php:161
+#: templates/certificate/page.php:182
 msgid "Issued to"
 msgstr ""
 
-#: templates/certificate/page.php:167
+#: templates/certificate/page.php:188
 msgid "Issue date"
 msgstr ""
 
-#: templates/certificate/page.php:169
+#: templates/certificate/page.php:190
 msgid "Copy ID"
 msgstr ""
 
-#: templates/certificate/page.php:171
+#: templates/certificate/page.php:193
+#: templates/certificate/page.php:195
 msgid "Download PDF"
 msgstr ""
 
-#: templates/certificate/page.php:172
+#: templates/certificate/page.php:197
 #: templates/course/single.php:240
 msgid "Share"
 msgstr ""
 
-#: templates/certificate/page.php:175
+#: templates/certificate/page.php:200
 #: templates/course/single.php:244
 msgid "Copy link"
 msgstr ""
 
-#: templates/certificate/page.php:180
+#: templates/certificate/page.php:205
 msgid "Add to LinkedIn"
 msgstr ""
 
-#: templates/certificate/page.php:186
+#: templates/certificate/page.php:211
 msgid "Public check"
 msgstr ""
 
-#: templates/certificate/page.php:187
+#: templates/certificate/page.php:212
 msgid "Verify a certificate"
 msgstr ""
 
 #. translators: %s: site
-#: templates/certificate/page.php:188
+#: templates/certificate/page.php:213
 #, php-format
 msgid "Employers and schools can confirm any %s certificate with its ID."
 msgstr ""
 
-#: templates/certificate/page.php:192
+#: templates/certificate/page.php:217
 msgid "Or scan the QR code printed on the certificate."
 msgstr ""
 
-#: templates/certificate/page.php:194
+#: templates/certificate/page.php:219
 msgid "Open the verification page"
 msgstr ""
 
-#: templates/certificate/page.php:213
+#: templates/certificate/page.php:238
 #: templates/exam/page.php:560
 #: assets/js/exam-builder.js:1026
 msgid "Copied"
@@ -17660,7 +17667,7 @@ msgid "Any level"
 msgstr ""
 
 #: templates/course/archive.php:91
-#: assets/js/course-builder.js:201
+#: assets/js/course-builder.js:203
 msgid "Paid"
 msgstr ""
 
@@ -17796,13 +17803,13 @@ msgstr ""
 
 #: templates/course/single.php:268
 #: assets/js/course-builder.js:100
-#: assets/js/course-builder.js:281
+#: assets/js/course-builder.js:283
 msgid "Curriculum"
 msgstr ""
 
 #. translators: %d: topics
 #: templates/course/single.php:270
-#: assets/js/course-builder.js:281
+#: assets/js/course-builder.js:283
 #, php-format,js-format
 msgid "%d topic"
 msgid_plural "%d topics"
@@ -17849,8 +17856,8 @@ msgid "%d out of 5"
 msgstr ""
 
 #: templates/course/single.php:381
-#: assets/js/course-builder.js:411
-#: assets/js/course-builder.js:1009
+#: assets/js/course-builder.js:413
+#: assets/js/course-builder.js:1011
 msgid "Course files"
 msgstr ""
 
@@ -18544,7 +18551,7 @@ msgstr ""
 
 #. translators: %d: topic number
 #: templates/exam/page.php:65
-#: assets/js/course-builder.js:288
+#: assets/js/course-builder.js:290
 #, php-format,js-format
 msgid "Topic %d"
 msgstr ""
@@ -19019,7 +19026,7 @@ msgstr ""
 #. translators: 1: pass 2: total
 #: templates/exam/page.php:602
 #: templates/learn/page.php:192
-#: assets/js/course-builder.js:862
+#: assets/js/course-builder.js:864
 #: assets/js/exam-builder.js:853
 msgid "Time limit"
 msgstr ""
@@ -19330,8 +19337,8 @@ msgid "now"
 msgstr ""
 
 #: templates/learn/page.php:346
-#: assets/js/course-builder.js:323
-#: assets/js/course-builder.js:794
+#: assets/js/course-builder.js:325
+#: assets/js/course-builder.js:796
 msgid "Free preview"
 msgstr ""
 
@@ -19658,8 +19665,8 @@ msgid "Backward"
 msgstr ""
 
 #: assets/js/course-builder.js:62
-#: assets/js/course-builder.js:668
-#: assets/js/course-builder.js:738
+#: assets/js/course-builder.js:670
+#: assets/js/course-builder.js:740
 #: assets/js/exam-builder.js:1011
 msgid "Something went wrong. Try again."
 msgstr ""
@@ -19679,7 +19686,7 @@ msgid "Update"
 msgstr ""
 
 #: assets/js/course-builder.js:95
-#: assets/js/course-builder.js:227
+#: assets/js/course-builder.js:229
 msgid "Update schedule"
 msgstr ""
 
@@ -19759,859 +19766,863 @@ msgstr ""
 msgid "Block editor"
 msgstr ""
 
-#: assets/js/course-builder.js:173
+#: assets/js/course-builder.js:174
 msgid "What will students get from this course? Who teaches it, and how?"
 msgstr ""
 
-#: assets/js/course-builder.js:175
+#: assets/js/course-builder.js:176
 msgid "The description is designed in Elementor"
 msgstr ""
 
-#: assets/js/course-builder.js:175
+#: assets/js/course-builder.js:176
+msgid "The description is designed in Yalla Editor"
+msgstr ""
+
+#: assets/js/course-builder.js:176
 msgid "The description is written in the block editor"
 msgstr ""
 
-#: assets/js/course-builder.js:175
+#: assets/js/course-builder.js:177
 msgid "Save first, then open the editor in a new tab."
 msgstr ""
 
-#: assets/js/course-builder.js:175
+#: assets/js/course-builder.js:177
 msgid "Open editor"
 msgstr ""
 
-#: assets/js/course-builder.js:181
+#: assets/js/course-builder.js:183
 msgid "All Levels"
 msgstr ""
 
-#: assets/js/course-builder.js:182
+#: assets/js/course-builder.js:184
 msgid "Public Course"
 msgstr ""
 
-#: assets/js/course-builder.js:182
+#: assets/js/course-builder.js:184
 msgid "Anyone can open the lessons without enrolling. Public courses are always free."
 msgstr ""
 
-#: assets/js/course-builder.js:183
+#: assets/js/course-builder.js:185
 msgid "Students can ask questions on the course."
 msgstr ""
 
-#: assets/js/course-builder.js:186
+#: assets/js/course-builder.js:188
 msgid "No drip"
 msgstr ""
 
-#: assets/js/course-builder.js:186
+#: assets/js/course-builder.js:188
 msgid "Everything is available right after enrolment."
 msgstr ""
 
-#: assets/js/course-builder.js:186
+#: assets/js/course-builder.js:188
 msgid "By date"
 msgstr ""
 
-#: assets/js/course-builder.js:186
+#: assets/js/course-builder.js:188
 msgid "Each lesson opens on a date you set in the lesson."
 msgstr ""
 
-#: assets/js/course-builder.js:186
+#: assets/js/course-builder.js:188
 msgid "Days after enrolment"
 msgstr ""
 
-#: assets/js/course-builder.js:186
+#: assets/js/course-builder.js:188
 msgid "Each lesson opens a number of days after the student enrols."
 msgstr ""
 
-#: assets/js/course-builder.js:186
+#: assets/js/course-builder.js:188
 msgid "In order"
 msgstr ""
 
-#: assets/js/course-builder.js:186
+#: assets/js/course-builder.js:188
 msgid "Students finish each item before the next one opens."
 msgstr ""
 
-#: assets/js/course-builder.js:186
+#: assets/js/course-builder.js:188
 msgid "After chosen items"
 msgstr ""
 
-#: assets/js/course-builder.js:186
+#: assets/js/course-builder.js:188
 msgid "Each lesson opens after the items you pick in it."
 msgstr ""
 
-#: assets/js/course-builder.js:187
+#: assets/js/course-builder.js:189
 msgid "Content drip is switched off in Settings › Content Drip, so these choices have no effect yet."
 msgstr ""
 
-#: assets/js/course-builder.js:191
+#: assets/js/course-builder.js:193
 msgid "Maximum students"
 msgstr ""
 
-#: assets/js/course-builder.js:191
+#: assets/js/course-builder.js:193
 msgid "Unlimited"
 msgstr ""
 
-#: assets/js/course-builder.js:192
+#: assets/js/course-builder.js:194
 msgid "Access lasts (days)"
 msgstr ""
 
-#: assets/js/course-builder.js:193
+#: assets/js/course-builder.js:195
 msgid "Enrolment opens"
 msgstr ""
 
-#: assets/js/course-builder.js:194
+#: assets/js/course-builder.js:196
 msgid "Enrolment closes"
 msgstr ""
 
-#: assets/js/course-builder.js:195
+#: assets/js/course-builder.js:197
 msgid "Pause enrolment"
 msgstr ""
 
-#: assets/js/course-builder.js:195
+#: assets/js/course-builder.js:197
 msgid "Keep the course visible but stop new enrolments for now."
 msgstr ""
 
-#: assets/js/course-builder.js:200
+#: assets/js/course-builder.js:202
 msgid "This course is public, so it’s free. Turn off “Public Course” to sell it."
 msgstr ""
 
-#: assets/js/course-builder.js:201
+#: assets/js/course-builder.js:203
 msgid "Pricing Model"
 msgstr ""
 
-#: assets/js/course-builder.js:203
+#: assets/js/course-builder.js:205
 msgid "WooCommerce product"
 msgstr ""
 
-#: assets/js/course-builder.js:203
+#: assets/js/course-builder.js:205
 #, js-format
 msgid "Sold through WooCommerce product #%d."
 msgstr ""
 
-#: assets/js/course-builder.js:203
+#: assets/js/course-builder.js:205
 msgid "Open product"
 msgstr ""
 
-#: assets/js/course-builder.js:203
+#: assets/js/course-builder.js:205
 msgid "A WooCommerce product is made for this course when you save it."
 msgstr ""
 
-#: assets/js/course-builder.js:203
+#: assets/js/course-builder.js:205
 msgid "Activate WooCommerce to sell this course."
 msgstr ""
 
-#: assets/js/course-builder.js:204
+#: assets/js/course-builder.js:206
 msgid "Regular Price"
 msgstr ""
 
-#: assets/js/course-builder.js:205
+#: assets/js/course-builder.js:207
 msgid "Sale Price"
 msgstr ""
 
-#: assets/js/course-builder.js:208
+#: assets/js/course-builder.js:210
 msgid "Students enrol with one click."
 msgstr ""
 
-#: assets/js/course-builder.js:215
+#: assets/js/course-builder.js:217
 msgid "Public"
 msgstr ""
 
-#: assets/js/course-builder.js:215
+#: assets/js/course-builder.js:217
 msgid "Password protected"
 msgstr ""
 
-#: assets/js/course-builder.js:217
+#: assets/js/course-builder.js:219
 msgid "Visibility"
 msgstr ""
 
-#: assets/js/course-builder.js:221
+#: assets/js/course-builder.js:223
 #, js-format
 msgid "Last updated %s"
 msgstr ""
 
-#: assets/js/course-builder.js:224
+#: assets/js/course-builder.js:226
 msgid "Publish on"
 msgstr ""
 
-#: assets/js/course-builder.js:225
+#: assets/js/course-builder.js:227
 msgid "Show “Coming soon”"
 msgstr ""
 
-#: assets/js/course-builder.js:225
+#: assets/js/course-builder.js:227
 msgid "List the course before it opens."
 msgstr ""
 
-#: assets/js/course-builder.js:226
+#: assets/js/course-builder.js:228
 msgid "Preview the curriculum"
 msgstr ""
 
-#: assets/js/course-builder.js:226
+#: assets/js/course-builder.js:228
 msgid "Show the lesson list while it’s coming soon."
 msgstr ""
 
-#: assets/js/course-builder.js:228
+#: assets/js/course-builder.js:230
 msgid "Publish later, or list it as “Coming soon” with a curriculum preview."
 msgstr ""
 
-#: assets/js/course-builder.js:230
+#: assets/js/course-builder.js:232
 msgid "Featured Image"
 msgstr ""
 
-#: assets/js/course-builder.js:231
-#: assets/js/course-builder.js:854
+#: assets/js/course-builder.js:233
+#: assets/js/course-builder.js:856
 #: assets/js/exam-builder.js:832
 msgid "Replace"
 msgstr ""
 
-#: assets/js/course-builder.js:231
-#: assets/js/course-builder.js:854
+#: assets/js/course-builder.js:233
+#: assets/js/course-builder.js:856
 #: assets/js/exam-builder.js:267
 msgid "Remove image"
 msgstr ""
 
-#: assets/js/course-builder.js:232
+#: assets/js/course-builder.js:234
 msgid "Add a featured image"
 msgstr ""
 
-#: assets/js/course-builder.js:232
+#: assets/js/course-builder.js:234
 msgid "JPG, PNG or WebP · 1280 × 720 or larger"
 msgstr ""
 
-#: assets/js/course-builder.js:234
+#: assets/js/course-builder.js:236
 msgid "Intro Video"
 msgstr ""
 
-#: assets/js/course-builder.js:235
+#: assets/js/course-builder.js:237
 msgid "Add an intro video"
 msgstr ""
 
-#: assets/js/course-builder.js:237
+#: assets/js/course-builder.js:239
 msgid "Categories & Tags"
 msgstr ""
 
-#: assets/js/course-builder.js:244
+#: assets/js/course-builder.js:246
 msgid "Author & Instructors"
 msgstr ""
 
-#: assets/js/course-builder.js:257
+#: assets/js/course-builder.js:259
 msgid "Earnings split"
 msgstr ""
 
-#: assets/js/course-builder.js:258
+#: assets/js/course-builder.js:260
 msgid "Share of the instructor part of each sale. Empty for all means equal parts."
 msgstr ""
 
-#: assets/js/course-builder.js:258
+#: assets/js/course-builder.js:260
 msgid "Set by the site administrator."
 msgstr ""
 
-#: assets/js/course-builder.js:262
+#: assets/js/course-builder.js:264
 msgid "Equal"
 msgstr ""
 
-#: assets/js/course-builder.js:281
+#: assets/js/course-builder.js:283
 #, js-format
 msgid "%d live class"
 msgid_plural "%d live classes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/course-builder.js:284
+#: assets/js/course-builder.js:286
 msgid "Start with a topic"
 msgstr ""
 
-#: assets/js/course-builder.js:284
+#: assets/js/course-builder.js:286
 msgid "Topics group your lessons, exams and assignments, for example “Week 1” or “Introduction”."
 msgstr ""
 
-#: assets/js/course-builder.js:284
-#: assets/js/course-builder.js:301
-#: assets/js/course-builder.js:561
-#: assets/js/course-builder.js:564
+#: assets/js/course-builder.js:286
+#: assets/js/course-builder.js:303
+#: assets/js/course-builder.js:563
+#: assets/js/course-builder.js:566
 msgid "Add topic"
 msgstr ""
 
-#: assets/js/course-builder.js:289
+#: assets/js/course-builder.js:291
 msgid "1 item"
 msgstr ""
 
-#: assets/js/course-builder.js:289
+#: assets/js/course-builder.js:291
 #, js-format
 msgid "%d items"
 msgstr ""
 
-#: assets/js/course-builder.js:290
-#: assets/js/course-builder.js:561
+#: assets/js/course-builder.js:292
+#: assets/js/course-builder.js:563
 msgid "Edit topic"
 msgstr ""
 
-#: assets/js/course-builder.js:291
+#: assets/js/course-builder.js:293
 msgid "Delete topic"
 msgstr ""
 
-#: assets/js/course-builder.js:293
+#: assets/js/course-builder.js:295
 msgid "Drag items here, or add one below."
 msgstr ""
 
-#: assets/js/course-builder.js:330
+#: assets/js/course-builder.js:332
 #, js-format
 msgid "%1$dh %2$dm"
 msgstr ""
 
-#: assets/js/course-builder.js:343
+#: assets/js/course-builder.js:345
 #: assets/js/exam-builder.js:807
 msgid "All changes saved"
 msgstr ""
 
 #. translators: %s: template
-#: assets/js/course-builder.js:397
+#: assets/js/course-builder.js:399
 #: assets/js/exam-builder.js:918
 #, js-format
 msgid "Site default (%s)"
 msgstr ""
 
-#: assets/js/course-builder.js:397
+#: assets/js/course-builder.js:399
 msgid "No certificate"
 msgstr ""
 
-#: assets/js/course-builder.js:400
+#: assets/js/course-builder.js:402
 msgid "Shown on the course page to help students decide. One item per line."
 msgstr ""
 
-#: assets/js/course-builder.js:401
+#: assets/js/course-builder.js:403
 msgid "What will students learn?"
 msgstr ""
 
-#: assets/js/course-builder.js:401
+#: assets/js/course-builder.js:403
 msgid "One outcome per line."
 msgstr ""
 
-#: assets/js/course-builder.js:401
+#: assets/js/course-builder.js:403
 msgid "Explain how a cell membrane works"
 msgstr ""
 
-#: assets/js/course-builder.js:402
+#: assets/js/course-builder.js:404
 msgid "Who is it for?"
 msgstr ""
 
-#: assets/js/course-builder.js:402
+#: assets/js/course-builder.js:404
 msgid "One group per line."
 msgstr ""
 
-#: assets/js/course-builder.js:402
+#: assets/js/course-builder.js:404
 msgid "Grade 10 students preparing for finals"
 msgstr ""
 
-#: assets/js/course-builder.js:403
+#: assets/js/course-builder.js:405
 msgid "Total course duration"
 msgstr ""
 
-#: assets/js/course-builder.js:403
-#: assets/js/course-builder.js:514
+#: assets/js/course-builder.js:405
+#: assets/js/course-builder.js:516
 msgid "Hours"
 msgstr ""
 
-#: assets/js/course-builder.js:403
-#: assets/js/course-builder.js:514
+#: assets/js/course-builder.js:405
+#: assets/js/course-builder.js:516
 msgid "Minutes"
 msgstr ""
 
-#: assets/js/course-builder.js:404
+#: assets/js/course-builder.js:406
 #, js-format
 msgid "Lesson videos add up to %s."
 msgstr ""
 
-#: assets/js/course-builder.js:405
-#: assets/js/course-builder.js:406
+#: assets/js/course-builder.js:407
+#: assets/js/course-builder.js:408
 msgid "One item per line."
 msgstr ""
 
-#: assets/js/course-builder.js:405
+#: assets/js/course-builder.js:407
 msgid ""
 "12 hours of video\n"
 "Printable revision sheets"
 msgstr ""
 
-#: assets/js/course-builder.js:406
+#: assets/js/course-builder.js:408
 msgid "Basic biology from Grade 9"
 msgstr ""
 
-#: assets/js/course-builder.js:410
+#: assets/js/course-builder.js:412
 msgid "Prerequisites"
 msgstr ""
 
-#: assets/js/course-builder.js:410
+#: assets/js/course-builder.js:412
 msgid "Students must complete these courses before they can enrol."
 msgstr ""
 
-#: assets/js/course-builder.js:411
+#: assets/js/course-builder.js:413
 msgid "Downloadable files for enrolled students, such as a syllabus."
 msgstr ""
 
-#: assets/js/course-builder.js:411
-#: assets/js/course-builder.js:795
-#: assets/js/course-builder.js:810
+#: assets/js/course-builder.js:413
+#: assets/js/course-builder.js:797
+#: assets/js/course-builder.js:812
 msgid "Add files"
 msgstr ""
 
-#: assets/js/course-builder.js:426
+#: assets/js/course-builder.js:428
 msgid "How the course shows in Google and other search engines. Empty fields are filled from the course."
 msgstr ""
 
-#: assets/js/course-builder.js:430
+#: assets/js/course-builder.js:432
 msgid "The main phrase this course should rank for."
 msgstr ""
 
-#: assets/js/course-builder.js:432
+#: assets/js/course-builder.js:434
 msgid "Hide from search engines"
 msgstr ""
 
-#: assets/js/course-builder.js:432
+#: assets/js/course-builder.js:434
 msgid "The course page stays open to visitors but asks search engines not to list it."
 msgstr ""
 
-#: assets/js/course-builder.js:447
+#: assets/js/course-builder.js:449
 #: assets/js/exam-builder.js:85
 #: assets/js/exam-builder.js:713
 msgid "Close"
 msgstr ""
 
-#: assets/js/course-builder.js:478
+#: assets/js/course-builder.js:480
 #, js-format
 msgid "Create “%s”"
 msgstr ""
 
-#: assets/js/course-builder.js:479
+#: assets/js/course-builder.js:481
 msgid "Nothing found."
 msgstr ""
 
-#: assets/js/course-builder.js:497
+#: assets/js/course-builder.js:499
 msgid "Upload"
 msgstr ""
 
-#: assets/js/course-builder.js:497
+#: assets/js/course-builder.js:499
 msgid "External file URL"
 msgstr ""
 
-#: assets/js/course-builder.js:501
+#: assets/js/course-builder.js:503
 msgid "Video source"
 msgstr ""
 
-#: assets/js/course-builder.js:501
+#: assets/js/course-builder.js:503
 msgid "No video"
 msgstr ""
 
-#: assets/js/course-builder.js:509
+#: assets/js/course-builder.js:511
 #, js-format
 msgid "Video #%d"
 msgstr ""
 
-#: assets/js/course-builder.js:509
+#: assets/js/course-builder.js:511
 msgid "Choose or upload a video"
 msgstr ""
 
-#: assets/js/course-builder.js:509
+#: assets/js/course-builder.js:511
 msgid "Uploaded videos are protected: watermark, expiring links and no download."
 msgstr ""
 
-#: assets/js/course-builder.js:512
+#: assets/js/course-builder.js:514
 msgid "Bunny video ID"
 msgstr ""
 
-#: assets/js/course-builder.js:512
+#: assets/js/course-builder.js:514
 msgid "Video link"
 msgstr ""
 
-#: assets/js/course-builder.js:514
+#: assets/js/course-builder.js:516
 msgid "Video length"
 msgstr ""
 
-#: assets/js/course-builder.js:514
+#: assets/js/course-builder.js:516
 msgid "h"
 msgstr ""
 
-#: assets/js/course-builder.js:514
+#: assets/js/course-builder.js:516
 msgid "m"
 msgstr ""
 
-#: assets/js/course-builder.js:514
+#: assets/js/course-builder.js:516
 msgid "Seconds"
 msgstr ""
 
-#: assets/js/course-builder.js:514
+#: assets/js/course-builder.js:516
 msgid "s"
 msgstr ""
 
-#: assets/js/course-builder.js:531
+#: assets/js/course-builder.js:533
 msgid "Choose a video"
 msgstr ""
 
-#: assets/js/course-builder.js:543
+#: assets/js/course-builder.js:545
 msgid "Intro video"
 msgstr ""
 
-#: assets/js/course-builder.js:543
+#: assets/js/course-builder.js:545
 msgid "Use this video"
 msgstr ""
 
-#: assets/js/course-builder.js:562
+#: assets/js/course-builder.js:564
 msgid "Topic name"
 msgstr ""
 
-#: assets/js/course-builder.js:562
+#: assets/js/course-builder.js:564
 msgid "e.g. Week 1 · Inside the cell"
 msgstr ""
 
-#: assets/js/course-builder.js:590
-#: assets/js/course-builder.js:964
+#: assets/js/course-builder.js:592
+#: assets/js/course-builder.js:966
 #: assets/js/exam-builder.js:1111
 msgid "Leave without saving your changes?"
 msgstr ""
 
-#: assets/js/course-builder.js:599
+#: assets/js/course-builder.js:601
 msgid "Add an exam"
 msgstr ""
 
-#: assets/js/course-builder.js:600
+#: assets/js/course-builder.js:602
 msgid "Existing exam"
 msgstr ""
 
-#: assets/js/course-builder.js:601
+#: assets/js/course-builder.js:603
 msgid "Exam name"
 msgstr ""
 
-#: assets/js/course-builder.js:601
+#: assets/js/course-builder.js:603
 msgid "e.g. Topic 1 check"
 msgstr ""
 
-#: assets/js/course-builder.js:601
+#: assets/js/course-builder.js:603
 msgid "You add the questions and rules in the exam builder."
 msgstr ""
 
-#: assets/js/course-builder.js:602
+#: assets/js/course-builder.js:604
 msgid "Search your exams"
 msgstr ""
 
-#: assets/js/course-builder.js:603
+#: assets/js/course-builder.js:605
 msgid "Add exam"
 msgstr ""
 
-#: assets/js/course-builder.js:603
+#: assets/js/course-builder.js:605
 msgid "Add and build"
 msgstr ""
 
-#: assets/js/course-builder.js:619
-#: assets/js/course-builder.js:727
+#: assets/js/course-builder.js:621
+#: assets/js/course-builder.js:729
 msgid "Already in this course"
 msgstr ""
 
-#: assets/js/course-builder.js:619
-#: assets/js/course-builder.js:727
+#: assets/js/course-builder.js:621
+#: assets/js/course-builder.js:729
 #, js-format
 msgid "In “%s”"
 msgstr ""
 
-#: assets/js/course-builder.js:621
+#: assets/js/course-builder.js:623
 msgid "No exams match."
 msgstr ""
 
-#: assets/js/course-builder.js:621
+#: assets/js/course-builder.js:623
 msgid "You have no exams yet. Make a new one."
 msgstr ""
 
-#: assets/js/course-builder.js:627
+#: assets/js/course-builder.js:629
 msgid "Exam added"
 msgstr ""
 
-#: assets/js/course-builder.js:665
+#: assets/js/course-builder.js:667
 msgid "Edit live class"
 msgstr ""
 
-#: assets/js/course-builder.js:665
+#: assets/js/course-builder.js:667
 msgid "Add a live class"
 msgstr ""
 
-#: assets/js/course-builder.js:680
+#: assets/js/course-builder.js:682
 msgid "Existing live class"
 msgstr ""
 
-#: assets/js/course-builder.js:686
+#: assets/js/course-builder.js:688
 msgid "Length (minutes)"
 msgstr ""
 
-#: assets/js/course-builder.js:689
+#: assets/js/course-builder.js:691
 #, js-format
 msgid "Students see the time in their own time zone. Join opens %d minutes before the start."
 msgstr ""
 
-#: assets/js/course-builder.js:692
+#: assets/js/course-builder.js:694
 msgid "Create the Zoom meeting for me"
 msgstr ""
 
-#: assets/js/course-builder.js:692
+#: assets/js/course-builder.js:694
 msgid "Uses Settings › Zoom & Meet › Meeting defaults. Changes to the title or time update it in Zoom."
 msgstr ""
 
-#: assets/js/course-builder.js:693
+#: assets/js/course-builder.js:695
 msgid "Paste the Zoom link below, or connect Zoom in Settings › Zoom & Meet to create meetings automatically."
 msgstr ""
 
-#: assets/js/course-builder.js:695
+#: assets/js/course-builder.js:697
 msgid "Create the Meet meeting for me"
 msgstr ""
 
-#: assets/js/course-builder.js:695
+#: assets/js/course-builder.js:697
 msgid "Adds an event to the connected Google Calendar with a Meet link. Changes to the title or time update it."
 msgstr ""
 
-#: assets/js/course-builder.js:696
+#: assets/js/course-builder.js:698
 msgid "Paste the Meet link below, or connect a Google account in Settings › Zoom & Meet to create Meet links automatically."
 msgstr ""
 
-#: assets/js/course-builder.js:697
+#: assets/js/course-builder.js:699
 msgid "Students only get the link when Join opens."
 msgstr ""
 
-#: assets/js/course-builder.js:700
+#: assets/js/course-builder.js:702
 msgid "Search live classes"
 msgstr ""
 
-#: assets/js/course-builder.js:702
+#: assets/js/course-builder.js:704
 msgid "Add live class"
 msgstr ""
 
-#: assets/js/course-builder.js:729
+#: assets/js/course-builder.js:731
 msgid "No live classes match."
 msgstr ""
 
-#: assets/js/course-builder.js:729
+#: assets/js/course-builder.js:731
 msgid "No live classes yet. Make a new one."
 msgstr ""
 
-#: assets/js/course-builder.js:735
+#: assets/js/course-builder.js:737
 msgid "Live class saved"
 msgstr ""
 
-#: assets/js/course-builder.js:735
+#: assets/js/course-builder.js:737
 msgid "Live class added"
 msgstr ""
 
-#: assets/js/course-builder.js:765
+#: assets/js/course-builder.js:767
 msgid "Creating the Zoom meeting…"
 msgstr ""
 
-#: assets/js/course-builder.js:765
+#: assets/js/course-builder.js:767
 msgid "Creating the Meet meeting…"
 msgstr ""
 
-#: assets/js/course-builder.js:775
+#: assets/js/course-builder.js:777
 msgid "Edit assignment"
 msgstr ""
 
-#: assets/js/course-builder.js:775
+#: assets/js/course-builder.js:777
 msgid "Edit lesson"
 msgstr ""
 
-#: assets/js/course-builder.js:775
+#: assets/js/course-builder.js:777
 msgid "New assignment"
 msgstr ""
 
-#: assets/js/course-builder.js:775
+#: assets/js/course-builder.js:777
 msgid "New lesson"
 msgstr ""
 
-#: assets/js/course-builder.js:789
+#: assets/js/course-builder.js:791
 msgid "Assignment name"
 msgstr ""
 
-#: assets/js/course-builder.js:789
+#: assets/js/course-builder.js:791
 msgid "Lesson name"
 msgstr ""
 
-#: assets/js/course-builder.js:790
+#: assets/js/course-builder.js:792
 msgid "Instructions"
 msgstr ""
 
-#: assets/js/course-builder.js:790
+#: assets/js/course-builder.js:792
 msgid "Lesson content"
 msgstr ""
 
-#: assets/js/course-builder.js:791
+#: assets/js/course-builder.js:793
 msgid "Edit in WordPress editor"
 msgstr ""
 
-#: assets/js/course-builder.js:794
+#: assets/js/course-builder.js:796
 msgid "Anyone can watch this lesson without enrolling."
 msgstr ""
 
-#: assets/js/course-builder.js:795
+#: assets/js/course-builder.js:797
 msgid "Attachments"
 msgstr ""
 
-#: assets/js/course-builder.js:795
+#: assets/js/course-builder.js:797
 msgid "Exercise files"
 msgstr ""
 
-#: assets/js/course-builder.js:796
-#: assets/js/course-builder.js:818
-#: assets/js/course-builder.js:977
+#: assets/js/course-builder.js:798
+#: assets/js/course-builder.js:820
+#: assets/js/course-builder.js:979
 msgid "Featured image"
 msgstr ""
 
-#: assets/js/course-builder.js:797
+#: assets/js/course-builder.js:799
 msgid "Unlocks on"
 msgstr ""
 
-#: assets/js/course-builder.js:798
+#: assets/js/course-builder.js:800
 msgid "Unlocks after (days from enrolment)"
 msgstr ""
 
-#: assets/js/course-builder.js:799
+#: assets/js/course-builder.js:801
 msgid "Unlocks after finishing"
 msgstr ""
 
-#: assets/js/course-builder.js:799
+#: assets/js/course-builder.js:801
 msgid "Add other items to the curriculum first."
 msgstr ""
 
-#: assets/js/course-builder.js:800
+#: assets/js/course-builder.js:802
 msgid "This course unlocks items in order."
 msgstr ""
 
-#: assets/js/course-builder.js:801
+#: assets/js/course-builder.js:803
 #: assets/js/exam-builder.js:829
 msgid "Drafts are hidden from students."
 msgstr ""
 
-#: assets/js/course-builder.js:805
+#: assets/js/course-builder.js:807
 msgid "Add assignment"
 msgstr ""
 
-#: assets/js/course-builder.js:805
+#: assets/js/course-builder.js:807
 msgid "Add lesson"
 msgstr ""
 
-#: assets/js/course-builder.js:844
+#: assets/js/course-builder.js:846
 msgid "Assignment added"
 msgstr ""
 
-#: assets/js/course-builder.js:844
+#: assets/js/course-builder.js:846
 msgid "Lesson added"
 msgstr ""
 
-#: assets/js/course-builder.js:848
+#: assets/js/course-builder.js:850
 #: assets/js/exam-builder.js:397
 #: assets/js/exam-builder.js:1275
 msgid "It couldn’t be saved."
 msgstr ""
 
-#: assets/js/course-builder.js:855
+#: assets/js/course-builder.js:857
 #: assets/js/exam-builder.js:268
 msgid "Add image"
 msgstr ""
 
-#: assets/js/course-builder.js:860
+#: assets/js/course-builder.js:862
 msgid "Rules"
 msgstr ""
 
-#: assets/js/course-builder.js:861
+#: assets/js/course-builder.js:863
 msgid "Total points"
 msgstr ""
 
-#: assets/js/course-builder.js:861
+#: assets/js/course-builder.js:863
 msgid "Minimum pass points"
 msgstr ""
 
-#: assets/js/course-builder.js:862
+#: assets/js/course-builder.js:864
 msgid "weeks"
 msgstr ""
 
-#: assets/js/course-builder.js:863
+#: assets/js/course-builder.js:865
 msgid "Deadline starts when opened"
 msgstr ""
 
-#: assets/js/course-builder.js:863
+#: assets/js/course-builder.js:865
 msgid "Otherwise it counts from enrolment."
 msgstr ""
 
-#: assets/js/course-builder.js:864
+#: assets/js/course-builder.js:866
 msgid "Files per submission (0 = text only)"
 msgstr ""
 
-#: assets/js/course-builder.js:864
+#: assets/js/course-builder.js:866
 msgid "Maximum file size (MB)"
 msgstr ""
 
-#: assets/js/course-builder.js:865
+#: assets/js/course-builder.js:867
 msgid "Allow resubmission"
 msgstr ""
 
-#: assets/js/course-builder.js:865
+#: assets/js/course-builder.js:867
 msgid "Maximum resubmissions"
 msgstr ""
 
-#: assets/js/course-builder.js:895
+#: assets/js/course-builder.js:897
 msgid "Sent for review"
 msgstr ""
 
-#: assets/js/course-builder.js:895
+#: assets/js/course-builder.js:897
 msgid "Saved as draft"
 msgstr ""
 
-#: assets/js/course-builder.js:954
+#: assets/js/course-builder.js:956
 #: assets/js/exam-builder.js:463
 #: assets/js/exam-builder.js:1103
 msgid "Link address"
 msgstr ""
 
-#: assets/js/course-builder.js:955
+#: assets/js/course-builder.js:957
 #: assets/js/exam-builder.js:464
 msgid "Insert image"
 msgstr ""
 
-#: assets/js/course-builder.js:972
+#: assets/js/course-builder.js:974
 msgid "Pick a date and time in the future, then press Schedule."
 msgstr ""
 
-#: assets/js/course-builder.js:984
+#: assets/js/course-builder.js:986
 msgid "Find or create a tag"
 msgstr ""
 
-#: assets/js/course-builder.js:984
+#: assets/js/course-builder.js:986
 msgid "Find or create a category"
 msgstr ""
 
-#: assets/js/course-builder.js:994
+#: assets/js/course-builder.js:996
 msgid "Search instructors by name or email"
 msgstr ""
 
-#: assets/js/course-builder.js:1022
+#: assets/js/course-builder.js:1024
 #, js-format
 msgid "Delete “%s”? Its %d items move out of the curriculum (lessons are kept and can be added again)."
 msgstr ""
 
-#: assets/js/course-builder.js:1022
+#: assets/js/course-builder.js:1024
 #, js-format
 msgid "Delete “%s”?"
 msgstr ""
 
-#: assets/js/course-builder.js:1038
+#: assets/js/course-builder.js:1040
 msgid "Exam copied as a draft"
 msgstr ""
 
-#: assets/js/course-builder.js:1042
+#: assets/js/course-builder.js:1044
 #: assets/js/exam-builder.js:1301
 msgid "Duplicated"
 msgstr ""
 
-#: assets/js/course-builder.js:1047
+#: assets/js/course-builder.js:1049
 #, js-format
 msgid "Remove “%s” from this course? The exam and its results are kept; you’ll find it under Exams."
 msgstr ""
 
-#: assets/js/course-builder.js:1051
+#: assets/js/course-builder.js:1053
 #, js-format
 msgid "Remove “%s” from this course? The live class itself is kept; you’ll find it under Live Classes."
 msgstr ""
 
 #. translators: %s: item title
-#: assets/js/course-builder.js:1055
+#: assets/js/course-builder.js:1057
 #, js-format
 msgid "Delete “%s”? It moves to the trash."
 msgstr ""

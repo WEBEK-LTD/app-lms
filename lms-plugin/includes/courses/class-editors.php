@@ -2,6 +2,9 @@
 /**
  * Which editors write course and lesson text.
  *
+ * - Course descriptions can also be designed in Elementor or in the Yalla
+ *   theme's own editor (Yalla Editor); the builder links to them.
+ *
  * - Settings › Course › WP Editor for Lesson: on, lessons can also be edited
  *   in the WordPress block editor (the builder shows "Edit in WordPress
  *   editor"); off, lessons are edited in the course builder only and the
@@ -27,6 +30,37 @@ final class Editors {
 		add_filter( 'register_post_type_args', array( $this, 'rest' ), 10, 2 );
 		add_action( 'load-post.php', array( $this, 'lesson_screen' ) );
 		add_filter( 'use_block_editor_for_post', array( $this, 'course_post' ), 20, 2 );
+		add_filter( 'yalla_editor_post_types', array( $this, 'yalla_editor_types' ) );
+		add_filter( 'yalla_editor_links', array( $this, 'yalla_editor_links' ), 10, 2 );
+	}
+
+	/**
+	 * Yalla Editor leads back to the course builder and the course list.
+	 *
+	 * @param array    $links array( 'edit' => URL, 'list' => URL ).
+	 * @param \WP_Post $post  The post being edited.
+	 * @return array
+	 */
+	public function yalla_editor_links( $links, $post ) {
+		if ( $post instanceof \WP_Post && Post_Types::COURSE === $post->post_type ) {
+			$links = array(
+				'edit' => Yalla_Admin::url( 'course', array( 'id' => $post->ID ) ),
+				'list' => Yalla_Admin::url( 'courses' ),
+			);
+		}
+		return $links;
+	}
+
+	/**
+	 * Course descriptions can be designed with the Yalla theme's own editor.
+	 *
+	 * @param string[] $types Post types.
+	 * @return string[]
+	 */
+	public function yalla_editor_types( $types ) {
+		$types   = (array) $types;
+		$types[] = Post_Types::COURSE;
+		return array_values( array_unique( $types ) );
 	}
 
 	/**

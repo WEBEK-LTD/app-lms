@@ -1,0 +1,1385 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-04T15:37:44+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: yalla-cert\n"
+
+#: class-rest.php:63
+msgid "Certificate templates are read-only right now."
+msgstr ""
+
+#: class-rest.php:153
+msgid "Template not found."
+msgstr ""
+
+#: class-rest.php:234
+msgid "Design not found."
+msgstr ""
+
+#: class-rest.php:263
+msgid "The certificate renderer is not installed."
+msgstr ""
+
+#: class-store.php:88
+msgid "You have reached the most templates a site can keep. Delete one first."
+msgstr ""
+
+#: class-store.php:94
+#: assets/editor.js:198
+#: assets/editor.js:295
+#: assets/editor.js:379
+msgid "Untitled certificate"
+msgstr ""
+
+#. translators: %s: template name
+#: class-store.php:145
+#, php-format
+msgid "%s (copy)"
+msgstr ""
+
+#: editor/class-screen.php:237
+msgid "Certificate of completion"
+msgstr ""
+
+#: editor/class-screen.php:264
+msgid "has successfully completed"
+msgstr ""
+
+#: editor/class-screen.php:293
+#: templates/page.php:225
+#: assets/editor.js:996
+#: assets/editor.js:1049
+msgid "Instructor"
+msgstr ""
+
+#: editor/class-screen.php:343
+msgid "You can’t design certificates."
+msgstr ""
+
+#: editor/class-screen.php:349
+msgid "Loading certificate designer…"
+msgstr ""
+
+#: editor/class-screen.php:350
+msgid "The certificate designer needs JavaScript."
+msgstr ""
+
+#: render/class-renderer.php:164
+#: assets/editor.js:1246
+msgid "Certificate"
+msgstr ""
+
+#. translators: 1: name 2: course or exam
+#: templates/page.php:57
+#, php-format
+msgid "%1$s · %2$s certificate"
+msgstr ""
+
+#: templates/page.php:59
+msgid "Certificate not found"
+msgstr ""
+
+#. translators: %s: course or exam
+#: templates/page.php:64
+#, php-format
+msgid "Certificate: %s"
+msgstr ""
+
+#. translators: 1: name 2: site
+#: templates/page.php:65
+#, php-format
+msgid "Issued to %1$s by %2$s"
+msgstr ""
+
+#: templates/page.php:139
+msgid "Back to the site"
+msgstr ""
+
+#: templates/page.php:147
+msgid "Certificates"
+msgstr ""
+
+#. translators: %s: certificate ID
+#: templates/page.php:151
+#, php-format
+msgid "Certificate %s"
+msgstr ""
+
+#: templates/page.php:153
+#: templates/page.php:255
+msgid "Verify a certificate"
+msgstr ""
+
+#: templates/page.php:160
+msgid "We couldn’t find this certificate"
+msgstr ""
+
+#. translators: %s: certificate ID
+#: templates/page.php:163
+#, php-format
+msgid "No certificate has the ID %s. Check it for typos and try again."
+msgstr ""
+
+#: templates/page.php:167
+msgid "This certificate was revoked"
+msgstr ""
+
+#. translators: 1: site 2: certificate ID
+#: templates/page.php:170
+#, php-format
+msgid "%1$s no longer confirms certificate %2$s. Contact them if you have questions."
+msgstr ""
+
+#: templates/page.php:174
+msgid "Verified certificate"
+msgstr ""
+
+#. translators: 1: site 2: name 3: date
+#: templates/page.php:177
+#, php-format
+msgid "Issued by %1$s to %2$s on %3$s. Checked against the records just now."
+msgstr ""
+
+#: templates/page.php:179
+msgid "Valid"
+msgstr ""
+
+#. translators: %s: name
+#: templates/page.php:194
+#, php-format
+msgid "Certificate of %s"
+msgstr ""
+
+#: templates/page.php:204
+msgid "A revoked certificate isn’t shown."
+msgstr ""
+
+#: templates/page.php:206
+msgid "This certificate’s design is available as a PDF."
+msgstr ""
+
+#: templates/page.php:211
+msgid "Enter the ID printed on the certificate (or scan its QR code) to check it."
+msgstr ""
+
+#: templates/page.php:218
+msgid "Certificate details"
+msgstr ""
+
+#: templates/page.php:220
+msgid "Issued to"
+msgstr ""
+
+#: templates/page.php:222
+#: assets/editor.js:1117
+msgid "Exam"
+msgstr ""
+
+#: templates/page.php:222
+msgid "Course"
+msgstr ""
+
+#: templates/page.php:228
+#: assets/editor.js:1048
+msgid "Issue date"
+msgstr ""
+
+#: templates/page.php:231
+#: assets/editor.js:1048
+#: assets/editor.js:1119
+msgid "Score"
+msgstr ""
+
+#: templates/page.php:234
+#: assets/editor.js:1048
+#: assets/editor.js:1119
+msgid "Grade"
+msgstr ""
+
+#: templates/page.php:237
+msgid "Copy the ID"
+msgstr ""
+
+#: templates/page.php:241
+msgid "Download PDF"
+msgstr ""
+
+#: templates/page.php:243
+msgid "Share"
+msgstr ""
+
+#: templates/page.php:246
+msgid "Copy link"
+msgstr ""
+
+#: templates/page.php:247
+msgid "Email"
+msgstr ""
+
+#: templates/page.php:254
+msgid "Public check"
+msgstr ""
+
+#. translators: %s: site
+#: templates/page.php:259
+#, php-format
+msgid "Employers and schools can confirm any %s certificate with its ID."
+msgstr ""
+
+#: templates/page.php:263
+#: assets/editor.js:1049
+msgid "Certificate ID"
+msgstr ""
+
+#: templates/page.php:264
+msgid "Verify"
+msgstr ""
+
+#: templates/page.php:266
+msgid "Or scan the QR code printed on the certificate."
+msgstr ""
+
+#: templates/page.php:280
+msgid "Copied"
+msgstr ""
+
+#: assets/editor.js:74
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: assets/editor.js:92
+#: assets/editor.js:389
+#: assets/editor.js:1248
+msgid "Letter"
+msgstr ""
+
+#: assets/editor.js:92
+#: assets/editor.js:390
+#: assets/editor.js:1113
+#: assets/editor.js:1249
+msgid "Portrait"
+msgstr ""
+
+#: assets/editor.js:92
+#: assets/editor.js:390
+#: assets/editor.js:1113
+#: assets/editor.js:1249
+msgid "Landscape"
+msgstr ""
+
+#: assets/editor.js:118
+msgid "Cancel"
+msgstr ""
+
+#: assets/editor.js:146
+msgid "Certificate templates"
+msgstr ""
+
+#: assets/editor.js:147
+msgid "Design the certificates your students receive for courses and exams. Start from a ready design or a blank page."
+msgstr ""
+
+#: assets/editor.js:149
+msgid "New template"
+msgstr ""
+
+#: assets/editor.js:154
+msgid "Your templates"
+msgstr ""
+
+#: assets/editor.js:158
+msgid "Blank template"
+msgstr ""
+
+#: assets/editor.js:158
+msgid "Start from a simple layout"
+msgstr ""
+
+#: assets/editor.js:170
+msgid "Ready designs"
+msgstr ""
+
+#: assets/editor.js:172
+msgid "Language"
+msgstr ""
+
+#: assets/editor.js:173
+msgid "Language of the ready designs"
+msgstr ""
+
+#: assets/editor.js:178
+msgid "Filter designs"
+msgstr ""
+
+#: assets/editor.js:182
+msgid "All"
+msgstr ""
+
+#: assets/editor.js:196
+#, js-format
+msgid "Edit %s"
+msgstr ""
+
+#: assets/editor.js:198
+msgid "Default"
+msgstr ""
+
+#: assets/editor.js:202
+msgid "Edit"
+msgstr ""
+
+#: assets/editor.js:204
+#: assets/editor.js:470
+#: assets/editor.js:1316
+#: assets/editor.js:1329
+msgid "Duplicate"
+msgstr ""
+
+#: assets/editor.js:205
+#: assets/editor.js:499
+msgid "Site default"
+msgstr ""
+
+#: assets/editor.js:205
+#: assets/editor.js:386
+#: assets/editor.js:499
+msgid "Set as default"
+msgstr ""
+
+#: assets/editor.js:206
+#: assets/editor.js:248
+#: assets/editor.js:471
+#: assets/editor.js:1317
+#: assets/editor.js:1330
+msgid "Delete"
+msgstr ""
+
+#: assets/editor.js:213
+#, js-format
+msgid "Preview %s"
+msgstr ""
+
+#: assets/editor.js:220
+#: assets/editor.js:297
+msgid "Use this design"
+msgstr ""
+
+#: assets/editor.js:222
+#: assets/editor.js:293
+#: assets/editor.js:409
+#: assets/editor.js:453
+msgid "Preview"
+msgstr ""
+
+#: assets/editor.js:237
+msgid "Template duplicated."
+msgstr ""
+
+#: assets/editor.js:243
+msgid "This template is now the site default."
+msgstr ""
+
+#: assets/editor.js:248
+msgid "Delete this template?"
+msgstr ""
+
+#: assets/editor.js:248
+#, js-format
+msgid "“%s” will be removed. Courses and exams that use it fall back to the site default."
+msgstr ""
+
+#: assets/editor.js:254
+msgid "Template deleted."
+msgstr ""
+
+#: assets/editor.js:264
+msgid "A copy of the design was added to your templates."
+msgstr ""
+
+#: assets/editor.js:288
+msgid "Sample language"
+msgstr ""
+
+#: assets/editor.js:295
+msgid "Preview with sample data"
+msgstr ""
+
+#: assets/editor.js:298
+#: assets/editor.js:480
+msgid "Close"
+msgstr ""
+
+#: assets/editor.js:301
+msgid "The QR code here is a stand-in. Issued certificates carry their own verification code."
+msgstr ""
+
+#: assets/editor.js:370
+msgid "Leave without saving?"
+msgstr ""
+
+#: assets/editor.js:370
+msgid "Your changes to this template will be lost."
+msgstr ""
+
+#: assets/editor.js:370
+msgid "Leave"
+msgstr ""
+
+#: assets/editor.js:379
+msgid "Template name"
+msgstr ""
+
+#: assets/editor.js:382
+msgid "Undo (Ctrl+Z)"
+msgstr ""
+
+#: assets/editor.js:383
+msgid "Redo (Ctrl+Y)"
+msgstr ""
+
+#: assets/editor.js:384
+#: assets/editor.js:474
+msgid "Fit to screen"
+msgstr ""
+
+#: assets/editor.js:385
+msgid "Sample data"
+msgstr ""
+
+#: assets/editor.js:387
+#: assets/editor.js:469
+msgid "Save"
+msgstr ""
+
+#: assets/editor.js:389
+msgid "Paper size"
+msgstr ""
+
+#: assets/editor.js:390
+#: assets/editor.js:1249
+msgid "Orientation"
+msgstr ""
+
+#: assets/editor.js:394
+#: assets/editor.js:427
+msgid "Back to templates"
+msgstr ""
+
+#: assets/editor.js:397
+msgid "Editor tools"
+msgstr ""
+
+#: assets/editor.js:400
+msgid "Background and frame"
+msgstr ""
+
+#: assets/editor.js:402
+msgid "Zoom out"
+msgstr ""
+
+#: assets/editor.js:404
+msgid "Zoom in"
+msgstr ""
+
+#: assets/editor.js:414
+msgid "Add and layers"
+msgstr ""
+
+#: assets/editor.js:415
+msgid "Properties"
+msgstr ""
+
+#: assets/editor.js:419
+msgid "Certificate canvas"
+msgstr ""
+
+#: assets/editor.js:425
+msgid "Use a larger screen to design"
+msgstr ""
+
+#: assets/editor.js:426
+msgid "The certificate editor needs a screen at least 900 pixels wide. You can still browse, duplicate and set templates as default from the list."
+msgstr ""
+
+#: assets/editor.js:444
+msgid "More"
+msgstr ""
+
+#: assets/editor.js:454
+msgid "Duplicate template"
+msgstr ""
+
+#: assets/editor.js:455
+#: assets/editor.js:477
+#: assets/editor.js:478
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#: assets/editor.js:457
+msgid "Delete template"
+msgstr ""
+
+#: assets/editor.js:469
+msgid "Undo"
+msgstr ""
+
+#: assets/editor.js:469
+msgid "Redo"
+msgstr ""
+
+#: assets/editor.js:470
+msgid "Copy and paste"
+msgstr ""
+
+#: assets/editor.js:470
+msgid "Select all"
+msgstr ""
+
+#: assets/editor.js:471
+msgid "Move 0.1%"
+msgstr ""
+
+#: assets/editor.js:471
+msgid "Move 1%"
+msgstr ""
+
+#: assets/editor.js:472
+msgid "Add to the selection"
+msgstr ""
+
+#: assets/editor.js:472
+msgid "Keep the ratio while resizing, 15° steps while rotating"
+msgstr ""
+
+#: assets/editor.js:473
+msgid "Move without snapping"
+msgstr ""
+
+#: assets/editor.js:473
+msgid "Double-click"
+msgstr ""
+
+#: assets/editor.js:473
+msgid "Edit text on the canvas"
+msgstr ""
+
+#: assets/editor.js:474
+msgid "Zoom"
+msgstr ""
+
+#: assets/editor.js:474
+msgid "Clear the selection"
+msgstr ""
+
+#: assets/editor.js:490
+msgid "Unsaved changes"
+msgstr ""
+
+#: assets/editor.js:490
+msgid "Saved"
+msgstr ""
+
+#: assets/editor.js:521
+msgid "Template saved."
+msgstr ""
+
+#: assets/editor.js:587
+msgid "Rotate"
+msgstr ""
+
+#: assets/editor.js:792
+#: assets/editor.js:831
+#: assets/editor.js:838
+#: assets/editor.js:986
+#: assets/editor.js:1354
+#: assets/editor.js:1355
+#: assets/editor.js:1431
+msgid "Text"
+msgstr ""
+
+#: assets/editor.js:826
+#, js-format
+msgid "%s added."
+msgstr ""
+
+#: assets/editor.js:831
+#: assets/editor.js:994
+#: assets/editor.js:1375
+msgid "Image"
+msgstr ""
+
+#: assets/editor.js:831
+#: assets/editor.js:995
+#: assets/editor.js:1382
+msgid "Logo"
+msgstr ""
+
+#: assets/editor.js:831
+#: assets/editor.js:839
+#: assets/editor.js:1119
+#: assets/editor.js:1385
+msgid "Icon"
+msgstr ""
+
+#: assets/editor.js:832
+#: assets/editor.js:1002
+#: assets/editor.js:1451
+msgid "Rectangle"
+msgstr ""
+
+#: assets/editor.js:832
+#: assets/editor.js:1004
+#: assets/editor.js:1451
+msgid "Ellipse"
+msgstr ""
+
+#: assets/editor.js:832
+#: assets/editor.js:1001
+#: assets/editor.js:1394
+msgid "Line"
+msgstr ""
+
+#: assets/editor.js:832
+#: assets/editor.js:997
+#: assets/editor.js:1401
+msgid "QR code"
+msgstr ""
+
+#: assets/editor.js:833
+#: assets/editor.js:996
+#: assets/editor.js:1411
+msgid "Signature"
+msgstr ""
+
+#: assets/editor.js:833
+#: assets/editor.js:998
+#: assets/editor.js:1116
+#: assets/editor.js:1432
+msgid "Seal"
+msgstr ""
+
+#: assets/editor.js:930
+msgid "Copied."
+msgstr ""
+
+#: assets/editor.js:947
+msgid "The media library is not available here."
+msgstr ""
+
+#: assets/editor.js:948
+msgid "Choose an image"
+msgstr ""
+
+#: assets/editor.js:948
+msgid "Use this image"
+msgstr ""
+
+#: assets/editor.js:951
+msgid "Please choose an image."
+msgstr ""
+
+#: assets/editor.js:962
+msgid "Add"
+msgstr ""
+
+#: assets/editor.js:962
+msgid "Layers"
+msgstr ""
+
+#: assets/editor.js:981
+msgid "Title"
+msgstr ""
+
+#: assets/editor.js:981
+msgid "Certificate of Achievement"
+msgstr ""
+
+#: assets/editor.js:982
+#: assets/editor.js:1409
+#: assets/editor.js:1416
+msgid "Name"
+msgstr ""
+
+#: assets/editor.js:983
+#: assets/editor.js:1272
+msgid "Body text"
+msgstr ""
+
+#: assets/editor.js:983
+msgid "has successfully completed the course"
+msgstr ""
+
+#: assets/editor.js:984
+msgid "Small text"
+msgstr ""
+
+#: assets/editor.js:992
+msgid "Certificate data"
+msgstr ""
+
+#: assets/editor.js:992
+msgid "Each field is filled in for every student when the certificate is issued."
+msgstr ""
+
+#: assets/editor.js:993
+msgid "Pictures and marks"
+msgstr ""
+
+#: assets/editor.js:1000
+msgid "Shapes"
+msgstr ""
+
+#: assets/editor.js:1003
+msgid "Rounded"
+msgstr ""
+
+#: assets/editor.js:1005
+msgid "Filled box"
+msgstr ""
+
+#: assets/editor.js:1007
+#: assets/editor.js:1013
+msgid "Icons"
+msgstr ""
+
+#: assets/editor.js:1012
+msgid "Search icons"
+msgstr ""
+
+#: assets/editor.js:1029
+msgid "No icons match."
+msgstr ""
+
+#: assets/editor.js:1029
+#, js-format
+msgid "%d icons, type to narrow the list."
+msgstr ""
+
+#: assets/editor.js:1030
+msgid "The full icon set is not installed; a few basic icons are offered."
+msgstr ""
+
+#: assets/editor.js:1047
+msgid "Student name"
+msgstr ""
+
+#: assets/editor.js:1047
+msgid "Course title"
+msgstr ""
+
+#: assets/editor.js:1047
+msgid "Exam title"
+msgstr ""
+
+#: assets/editor.js:1048
+msgid "Course or exam title"
+msgstr ""
+
+#: assets/editor.js:1049
+msgid "Signer name"
+msgstr ""
+
+#: assets/editor.js:1050
+msgid "Site name"
+msgstr ""
+
+#: assets/editor.js:1050
+msgid "Verification link"
+msgstr ""
+
+#: assets/editor.js:1050
+msgid "Issue date, long"
+msgstr ""
+
+#: assets/editor.js:1055
+msgid "Layers, top first"
+msgstr ""
+
+#: assets/editor.js:1068
+msgid "Show"
+msgstr ""
+
+#: assets/editor.js:1068
+msgid "Hide"
+msgstr ""
+
+#: assets/editor.js:1069
+#: assets/editor.js:1328
+msgid "Unlock"
+msgstr ""
+
+#: assets/editor.js:1069
+#: assets/editor.js:1328
+msgid "Lock"
+msgstr ""
+
+#: assets/editor.js:1072
+msgid "Layer name"
+msgstr ""
+
+#: assets/editor.js:1103
+msgid "Drag to change the order. Double-click a name to rename it."
+msgstr ""
+
+#: assets/editor.js:1105
+msgid "Nothing on the certificate yet."
+msgstr ""
+
+#: assets/editor.js:1113
+msgid "Classic"
+msgstr ""
+
+#: assets/editor.js:1114
+msgid "Modern"
+msgstr ""
+
+#: assets/editor.js:1114
+msgid "Serif"
+msgstr ""
+
+#: assets/editor.js:1114
+msgid "Sans serif"
+msgstr ""
+
+#: assets/editor.js:1115
+msgid "Dark"
+msgstr ""
+
+#: assets/editor.js:1115
+msgid "Light"
+msgstr ""
+
+#: assets/editor.js:1115
+msgid "Minimal"
+msgstr ""
+
+#: assets/editor.js:1116
+msgid "Elegant"
+msgstr ""
+
+#: assets/editor.js:1116
+msgid "Gold"
+msgstr ""
+
+#: assets/editor.js:1117
+msgid "Arabic"
+msgstr ""
+
+#: assets/editor.js:1117
+msgid "Navy"
+msgstr ""
+
+#: assets/editor.js:1118
+msgid "Clean"
+msgstr ""
+
+#: assets/editor.js:1118
+msgid "Brand colours"
+msgstr ""
+
+#: assets/editor.js:1118
+msgid "Award"
+msgstr ""
+
+#: assets/editor.js:1120
+msgid "Academy"
+msgstr ""
+
+#: assets/editor.js:1120
+msgid "Achievement"
+msgstr ""
+
+#: assets/editor.js:1120
+msgid "Participation"
+msgstr ""
+
+#: assets/editor.js:1167
+#: assets/editor.js:1178
+#: assets/editor.js:1260
+#: assets/editor.js:1265
+msgid "None"
+msgstr ""
+
+#: assets/editor.js:1167
+#, js-format
+msgid "%s, hex code"
+msgstr ""
+
+#: assets/editor.js:1177
+#, js-format
+msgid "%s swatches"
+msgstr ""
+
+#: assets/editor.js:1180
+msgid "Brand"
+msgstr ""
+
+#: assets/editor.js:1188
+msgid "Insert a data field"
+msgstr ""
+
+#: assets/editor.js:1247
+msgid "Paper"
+msgstr ""
+
+#: assets/editor.js:1248
+#: assets/editor.js:1358
+msgid "Size"
+msgstr ""
+
+#: assets/editor.js:1252
+#: assets/editor.js:1404
+msgid "Background"
+msgstr ""
+
+#: assets/editor.js:1253
+#: assets/editor.js:1369
+#: assets/editor.js:1386
+#: assets/editor.js:1395
+#: assets/editor.js:1403
+#: assets/editor.js:1420
+#: assets/editor.js:1434
+msgid "Colour"
+msgstr ""
+
+#: assets/editor.js:1254
+msgid "Picture"
+msgstr ""
+
+#: assets/editor.js:1256
+msgid "Replace"
+msgstr ""
+
+#: assets/editor.js:1256
+msgid "Choose"
+msgstr ""
+
+#: assets/editor.js:1257
+#: assets/editor.js:1414
+msgid "Remove"
+msgstr ""
+
+#: assets/editor.js:1259
+#: assets/editor.js:1443
+msgid "Fit"
+msgstr ""
+
+#: assets/editor.js:1259
+#: assets/editor.js:1443
+#: assets/editor.js:1452
+msgid "Fill"
+msgstr ""
+
+#: assets/editor.js:1260
+msgid "Pattern"
+msgstr ""
+
+#: assets/editor.js:1260
+msgid "Dots"
+msgstr ""
+
+#: assets/editor.js:1260
+msgid "Lines"
+msgstr ""
+
+#: assets/editor.js:1260
+msgid "Grid"
+msgstr ""
+
+#: assets/editor.js:1260
+msgid "Guilloche"
+msgstr ""
+
+#: assets/editor.js:1260
+msgid "Waves"
+msgstr ""
+
+#: assets/editor.js:1261
+msgid "Pattern colour"
+msgstr ""
+
+#: assets/editor.js:1262
+msgid "Pattern strength"
+msgstr ""
+
+#: assets/editor.js:1264
+msgid "Frame"
+msgstr ""
+
+#: assets/editor.js:1265
+#: assets/editor.js:1397
+msgid "Style"
+msgstr ""
+
+#: assets/editor.js:1265
+msgid "Thin"
+msgstr ""
+
+#: assets/editor.js:1265
+msgid "Double"
+msgstr ""
+
+#: assets/editor.js:1265
+msgid "Corners"
+msgstr ""
+
+#: assets/editor.js:1265
+msgid "Ornate"
+msgstr ""
+
+#: assets/editor.js:1265
+msgid "Inset"
+msgstr ""
+
+#: assets/editor.js:1265
+msgid "Frame style"
+msgstr ""
+
+#: assets/editor.js:1266
+msgid "Frame colour"
+msgstr ""
+
+#: assets/editor.js:1267
+#: assets/editor.js:1396
+msgid "Thickness"
+msgstr ""
+
+#: assets/editor.js:1268
+msgid "Distance from edge"
+msgstr ""
+
+#: assets/editor.js:1270
+msgid "Fonts"
+msgstr ""
+
+#: assets/editor.js:1271
+msgid "Headings"
+msgstr ""
+
+#: assets/editor.js:1273
+msgid "Changing a font here also changes the texts that use the previous one."
+msgstr ""
+
+#: assets/editor.js:1276
+msgid "Use it"
+msgstr ""
+
+#: assets/editor.js:1277
+msgid "Pick this template in a course or exam’s certificate settings, or make it the site default."
+msgstr ""
+
+#: assets/editor.js:1292
+msgid "Align left"
+msgstr ""
+
+#: assets/editor.js:1293
+msgid "Align centre"
+msgstr ""
+
+#: assets/editor.js:1294
+msgid "Align right"
+msgstr ""
+
+#: assets/editor.js:1295
+msgid "Align top"
+msgstr ""
+
+#: assets/editor.js:1296
+msgid "Align middle"
+msgstr ""
+
+#: assets/editor.js:1297
+msgid "Align bottom"
+msgstr ""
+
+#: assets/editor.js:1301
+msgid "Space across"
+msgstr ""
+
+#: assets/editor.js:1302
+msgid "Space down"
+msgstr ""
+
+#: assets/editor.js:1305
+msgid "Bring to front"
+msgstr ""
+
+#: assets/editor.js:1306
+msgid "Bring forward"
+msgstr ""
+
+#: assets/editor.js:1307
+msgid "Send backward"
+msgstr ""
+
+#: assets/editor.js:1308
+msgid "Send to back"
+msgstr ""
+
+#: assets/editor.js:1310
+msgid "Aligns to the selection."
+msgstr ""
+
+#: assets/editor.js:1310
+msgid "Aligns to the page."
+msgstr ""
+
+#: assets/editor.js:1311
+msgid "Arrange"
+msgstr ""
+
+#: assets/editor.js:1315
+#, js-format
+msgid "%d selected"
+msgstr ""
+
+#: assets/editor.js:1320
+msgid "Appearance"
+msgstr ""
+
+#: assets/editor.js:1321
+#: assets/editor.js:1342
+msgid "Opacity"
+msgstr ""
+
+#: assets/editor.js:1332
+msgid "This item is locked. Unlock it to move or change it."
+msgstr ""
+
+#: assets/editor.js:1334
+msgid "Position and size"
+msgstr ""
+
+#: assets/editor.js:1338
+msgid "W"
+msgstr ""
+
+#: assets/editor.js:1339
+msgid "H"
+msgstr ""
+
+#: assets/editor.js:1341
+msgid "Rotation"
+msgstr ""
+
+#: assets/editor.js:1355
+msgid "Insert a field at the cursor:"
+msgstr ""
+
+#: assets/editor.js:1356
+msgid "Type"
+msgstr ""
+
+#: assets/editor.js:1357
+#: assets/editor.js:1418
+#: assets/editor.js:1437
+msgid "Font"
+msgstr ""
+
+#: assets/editor.js:1359
+msgid "Weight"
+msgstr ""
+
+#: assets/editor.js:1359
+msgid "Regular"
+msgstr ""
+
+#: assets/editor.js:1359
+msgid "Medium"
+msgstr ""
+
+#: assets/editor.js:1359
+msgid "Semibold"
+msgstr ""
+
+#: assets/editor.js:1359
+msgid "Bold"
+msgstr ""
+
+#: assets/editor.js:1359
+msgid "Extra bold"
+msgstr ""
+
+#: assets/editor.js:1361
+msgid "Align text left"
+msgstr ""
+
+#: assets/editor.js:1361
+msgid "Centre text"
+msgstr ""
+
+#: assets/editor.js:1361
+msgid "Align text right"
+msgstr ""
+
+#: assets/editor.js:1361
+msgid "Text alignment"
+msgstr ""
+
+#: assets/editor.js:1362
+msgid "Top"
+msgstr ""
+
+#: assets/editor.js:1362
+msgid "Middle"
+msgstr ""
+
+#: assets/editor.js:1362
+msgid "Bottom"
+msgstr ""
+
+#: assets/editor.js:1362
+msgid "Vertical position"
+msgstr ""
+
+#: assets/editor.js:1365
+msgid "Italic"
+msgstr ""
+
+#: assets/editor.js:1366
+msgid "Upper case"
+msgstr ""
+
+#: assets/editor.js:1367
+#: assets/editor.js:1422
+msgid "Auto"
+msgstr ""
+
+#: assets/editor.js:1367
+msgid "RTL"
+msgstr ""
+
+#: assets/editor.js:1367
+msgid "LTR"
+msgstr ""
+
+#: assets/editor.js:1367
+msgid "Text direction"
+msgstr ""
+
+#: assets/editor.js:1370
+msgid "Line height"
+msgstr ""
+
+#: assets/editor.js:1371
+msgid "Letter spacing"
+msgstr ""
+
+#: assets/editor.js:1377
+msgid "Replace image"
+msgstr ""
+
+#: assets/editor.js:1377
+msgid "Choose image"
+msgstr ""
+
+#: assets/editor.js:1382
+msgid "Shows the site logo from your design settings."
+msgstr ""
+
+#: assets/editor.js:1382
+msgid "No site logo is set yet. Add one in your design settings."
+msgstr ""
+
+#: assets/editor.js:1387
+msgid "Filled"
+msgstr ""
+
+#: assets/editor.js:1397
+msgid "Solid"
+msgstr ""
+
+#: assets/editor.js:1397
+msgid "Dashed"
+msgstr ""
+
+#: assets/editor.js:1397
+msgid "Dotted"
+msgstr ""
+
+#: assets/editor.js:1402
+msgid "Opens the certificate’s verification page. The real code is drawn when a certificate is issued."
+msgstr ""
+
+#: assets/editor.js:1405
+msgid "Quiet zone"
+msgstr ""
+
+#: assets/editor.js:1409
+#: assets/editor.js:1416
+msgid "Role"
+msgstr ""
+
+#: assets/editor.js:1413
+msgid "Replace signature"
+msgstr ""
+
+#: assets/editor.js:1413
+msgid "Choose signature image"
+msgstr ""
+
+#: assets/editor.js:1419
+msgid "Text size"
+msgstr ""
+
+#: assets/editor.js:1421
+msgid "Line above the name"
+msgstr ""
+
+#: assets/editor.js:1422
+msgid "Light ink on dark"
+msgstr ""
+
+#: assets/editor.js:1422
+msgid "Always"
+msgstr ""
+
+#: assets/editor.js:1422
+msgid "Never"
+msgstr ""
+
+#: assets/editor.js:1426
+msgid "Seal style"
+msgstr ""
+
+#: assets/editor.js:1429
+#, js-format
+msgid "Style %d"
+msgstr ""
+
+#: assets/editor.js:1435
+msgid "Text around the seal"
+msgstr ""
+
+#: assets/editor.js:1444
+#: assets/editor.js:1455
+msgid "Corner radius"
+msgstr ""
+
+#: assets/editor.js:1445
+msgid "Border"
+msgstr ""
+
+#: assets/editor.js:1446
+msgid "Border colour"
+msgstr ""
+
+#: assets/editor.js:1447
+msgid "Black and white"
+msgstr ""
+
+#: assets/editor.js:1453
+msgid "Outline"
+msgstr ""
+
+#: assets/editor.js:1454
+msgid "Outline width"
+msgstr ""

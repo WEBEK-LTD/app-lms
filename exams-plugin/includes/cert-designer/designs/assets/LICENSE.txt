@@ -1,0 +1,14 @@
+Pictures in this folder
+=======================
+
+khatam-rosette.svg
+khatam-rosette.png
+    An eight-point star rosette in single-colour line work. Original artwork,
+    drawn for the Yalla certificate designer from simple geometry (circles,
+    two overlapping squares and eight-point stars); the PNG is a render of the
+    SVG. No third-party material is included.
+
+    Dedicated to the public domain under CC0 1.0 Universal:
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+    You may copy, modify and use them for any purpose without asking.

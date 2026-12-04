@@ -1,0 +1,24 @@
+/* Checkout of a single exam. Colours come from the exam page tokens (learn.css). */
+.yxp .yxp-grid{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:20px;align-items:start;margin-top:28px}
+.yxp .yx-panel{min-width:0}
+.yxp .yxp-sum .yx-facts{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.yxp .yxp-sum .yx-facts b{font-size:22px;overflow-wrap:anywhere}
+.yxp .yxp-pay h2{margin:0 0 14px;font-size:18px;font-weight:650;letter-spacing:-.01em}
+.yxp-list{display:grid;gap:10px}
+.yxp-form{margin:0}
+.yxp-offer{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:12px 14px;border-radius:calc(14px*var(--yl-k,1));border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:start;text-decoration:none;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
+.yxp-offer:hover{border-color:var(--brand);background:var(--chip)}
+.yxp-offer:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.yxp-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:calc(11px*var(--yl-k,1));background:var(--brand-soft);color:var(--brand)}
+.yxp-t{flex:1;min-width:0;display:grid;gap:2px}
+.yxp-t b{font-size:15.5px;font-weight:600}
+.yxp-t small{font-size:13px;color:var(--mut)}
+.yxp-p{flex:none;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.yxp-go{flex:none;color:var(--mut)}
+.yxp-note{margin:-2px 2px 4px;font-size:13px;color:var(--mut);line-height:1.5}
+.yxp .yx-fine{margin-top:14px}
+.yxp .yx-err{margin:0 0 16px}
+.yxp-embed{max-width:1100px;margin:0 auto}
+.yx-products{margin:.4em 0;padding-inline-start:1.2em}
+@media (max-width:900px){.yxp .yxp-grid{grid-template-columns:minmax(0,1fr)}.yxp .yx-go{position:static}}
+@media (max-width:600px){.yxp.yx-start{padding:28px 16px 56px}.yxp-offer{gap:10px;padding:10px 12px}.yxp-ic{width:36px;height:36px}}

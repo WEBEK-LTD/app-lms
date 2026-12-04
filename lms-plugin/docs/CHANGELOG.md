@@ -1,5 +1,20 @@
 # Yalla LMS changelog
 
+## 1.4.13
+
+- **Certificate designer.** Yalla Admin › Certificates › Designer replaces the old builder: a gallery of your templates and 12 ready designs (Classic, Noir, Modern, Academy, Minimal, Elegant, Achievement, Arabic Naskh, Scholar, Exam Result, Statement, Participation), each in English and in a mirrored Arabic version, and a drag-and-drop editor: move, resize, rotate, snap guides, multi-select, align and distribute, copy and paste, undo and redo, inline text editing with certificate data ({student_name}, {title}, {date}, {code}, {grade}, {score} and more), the logo, pictures, 257 icons, shapes, lines, QR code, signatures and seals, background colour, picture and patterns, frames, sizes A4 and Letter, layers with hide and lock, and a preview with sample data in Arabic and English. Templates made with the old builder are copied in and keep working; the three classic templates are unchanged.
+- **Certificates are drawn the same everywhere.** A designed certificate looks the same in the editor, on its public page and in its PDF. The PDF is made on the site (no outside service) with the certificate's own fonts (Arabic shaped correctly), pictures, icons and a real QR code that opens the certificate's page.
+- Courses and exams pick any template or ready design (course builder › Certificate, exam settings › Certificate).
+- **App:** the certificates the app reads have `kind` (course or exam), `title` and `code` beside `course_id` and `course_title`.
+- The designer is shared with Yalla Exams: with both plugins active one copy runs and both use the same designs.
+
+## 1.4.12
+
+- **Course description in Yalla Editor.** The course builder's Description has a third choice beside Classic and Elementor, "Yalla Editor" (theme 1.5.4), with a link that opens the editor in a new tab. Choosing Classic or Elementor again stops showing the Yalla Editor design (it is kept).
+- **Yalla Exams.** When the separate Yalla Exams plugin is active, it runs the exams: Yalla LMS's own exam engine is not loaded, and Yalla Admin shows the Exams screens Yalla Exams draws (new filters `yalla_lms_admin_views`, `yalla_lms_admin_nav`, `yalla_lms_admin_can_open` and the action `yalla_lms_admin_view_{view}`). Without Yalla Exams nothing changes.
+- Fixed: a link with `?lang=` now keeps the rest of its query string when it goes to the language's address (for example `/ar/?yalla_paid=1`).
+- **Activation.** The activation page says where the code is: yallapp.com.tr › Your account › Downloads and codes, and that a code that comes with an app plan is shown there too. The offer card lists Yalla Exams and says that some app plans include these, some give a discount.
+
 ## 1.4.11
 
 - **Security:** the protected-file shortcodes (`[yalla_video id]`, `[yalla_pdf]`, `[yalla_image]`, `[yalla_file]`) show a library file in a draft or pending post only when the person viewing may edit that file, the post's author may, or the file was uploaded to that post. A Contributor can no longer collect signed links to course files by typing their numbers into a preview (or into Yalla Editor). Published posts, and course videos set in the course builder, are unchanged.

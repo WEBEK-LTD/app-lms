@@ -45,14 +45,8 @@ final class Certificates_Admin {
 		wp_enqueue_style( 'yalla-cert', UI::asset( 'css/certificate.css' ), array( 'yalla-admin' ), YALLA_LMS_VERSION );
 		wp_enqueue_script( 'yalla-qr', UI::asset( 'vendor/qrcode/qrcode.js' ), array(), '1.4.4', true );
 		// Templates › Builder: the drag-and-drop certificate editor.
-		if ( isset( $_GET['tab'] ) && 'builder' === $_GET['tab'] && current_user_can( 'manage_yalla_lms' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
-			wp_enqueue_media();
-			\YallaLMS\Core\Design::enqueue_fonts();
-			// Every font the builder offers, so the canvas shows the one picked.
-			wp_enqueue_style( 'yalla-cert-fonts', \YallaLMS\Core\Design::font_families_url( \YallaLMS\Courses\Certificate_Builder::fonts() ), array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts.
-			wp_enqueue_style( 'yalla-cert-builder', UI::asset( 'css/cert-builder.css' ), array( 'yalla-admin', 'yalla-cert' ), YALLA_LMS_VERSION );
-			wp_enqueue_script( 'yalla-cert-builder', UI::asset( 'js/cert-builder.js' ), array( 'yalla-admin', 'yalla-qr', 'wp-i18n' ), YALLA_LMS_VERSION, true );
-			wp_set_script_translations( 'yalla-cert-builder', 'yalla-lms', YALLA_LMS_DIR . 'languages' );
+		if ( isset( $_GET['tab'] ) && 'builder' === $_GET['tab'] && current_user_can( 'manage_yalla_lms' ) && \Yalla\CertDesigner\Module::host() ) { // phpcs:ignore WordPress.Security.NonceVerification
+			\Yalla\CertDesigner\Editor\Screen::enqueue( \Yalla\CertDesigner\Module::host() );
 		}
 		wp_add_inline_script( 'yalla-qr', "document.querySelectorAll('[data-yl-qr]').forEach(function(el){if(!window.qrcode)return;var q=window.qrcode(0,'M');q.addData(el.getAttribute('data-yl-qr'));q.make();el.innerHTML=q.createSvgTag({cellSize:2,margin:0,scalable:true});});" );
 	}
@@ -61,13 +55,13 @@ final class Certificates_Admin {
 		return Certificates::resolve_template( '' );
 	}
 
-	/** Every template: the built-in ones, then the builder's ("custom-{id}" => name). */
+	/** Every template: the built-in ones, then the designer's own ("custom-{id}") and ready ("design-{slug}") ones. */
 	public static function templates() {
 		$out = array();
 		foreach ( self::TEMPLATES as $k => $n ) {
 			$out[ $k ] = \YallaLMS\Core\Settings::t( $n );
 		}
-		return $out + \YallaLMS\Courses\Certificate_Builder::choices();
+		return $out + ( class_exists( '\\Yalla\\CertDesigner\\Store' ) ? \Yalla\CertDesigner\Store::choices() : \YallaLMS\Courses\Certificate_Builder::choices() );
 	}
 
 	/** May the current user change certificates of this course (or exam)? */

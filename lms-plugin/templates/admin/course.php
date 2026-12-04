@@ -42,6 +42,7 @@ $boot = array(
 	'back'         => Yalla_Admin::url( 'courses' ),
 	'site'         => wp_parse_url( home_url(), PHP_URL_HOST ),
 	'elementor'    => did_action( 'elementor/loaded' ) > 0,
+	'yallaEditor'  => function_exists( 'yalla_editor_enabled' ) && yalla_editor_enabled(), // The Yalla theme's own editor, turned on in Customizer › Page builders.
 	'editLink'     => admin_url( 'post.php?action=edit&post=' ),
 	'gutenberg'    => $s->enabled( 'advanced.gutenberg_editor' ), // Settings › Advanced › Gutenberg Editor.
 	'readOnly'     => ! yalla_lms()->gate()->can_write(),

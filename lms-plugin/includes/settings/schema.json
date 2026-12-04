@@ -24,7 +24,7 @@
      {
       "type": "secret",
       "label": "Activation Code",
-      "desc": "From yallapp.com.tr › Your app › Yalla LMS.",
+      "desc": "From yallapp.com.tr › Your account › Downloads and codes.",
       "origin": "N",
       "key": "license.activation_code",
       "default": ""

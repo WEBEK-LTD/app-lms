@@ -1817,7 +1817,7 @@
     l.addEventListener('change', function () { remember(); S.data.page = S.data.page || {}; S.data.page.layout = l.value; loadFrame(); });
     sideBody.appendChild(h('div', { cls: 'ye-sec-b' }, [
       h('div', { cls: 'ye-row' }, [h('label', { cls: 'ye-lbl', text: __('Title', 'yalla') }), t]),
-      h('div', { cls: 'ye-row' }, [h('label', { cls: 'ye-lbl', text: __('Page layout', 'yalla') }), l]),
+      B.post.layouts === false ? null : h('div', { cls: 'ye-row' }, [h('label', { cls: 'ye-lbl', text: __('Page layout', 'yalla') }), l]),
       h('hr', { cls: 'ye-hr' }),
       B.imported ? h('div', { cls: 'ye-row' }, [
         h('p', { cls: 'ye-help', text: importedText() })
