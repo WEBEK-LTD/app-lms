@@ -302,6 +302,17 @@ preloads on the editor; ride maps and shade swatches only where they
 belong; Kids' clothes one radio. #16, #17, #40, #41, #42 and #46 follow
 with the designs' rewrite.
 
+Roadmap 250 (the Studio audit's designs findings): the seven Yallapp
+designs no longer show the owner's [brackets] in their previews or once
+applied: their promises are the kind's own lines, the other bracketed words
+neutral sample words in English, Arabic and Turkish, and the customers'
+quotes and made-up numbers are left out. Every design lists its pages in
+the same order (Editorial too), with one brand page. A project started as
+the Premium academy finds the Premium academy's own design and Ufuq
+Academy's two looks first among its whole designs, to go back to after
+trying another. The demos' own designs keep their price and area brackets
+for the owner.
+
 Roadmap 242 (the owner's rule): an app opens its own site only. A
 WordPress app's blog is its site's posts in the app's own article screen,
 on every app type; links to other sites in articles, lessons, web pages and

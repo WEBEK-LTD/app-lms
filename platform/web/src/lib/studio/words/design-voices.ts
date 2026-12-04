@@ -1,3 +1,4 @@
+import type { AppWord } from "../app-words";
 import type { Field, Pack, PremiumDesignId } from "../premium-designs";
 
 /**
@@ -584,4 +585,33 @@ export const DESIGN_VOICES: Partial<Record<Pack, Record<VoiceDesign, Voice>>> = 
       tr: ["Seyahat", "Kal.\nUç.\nGit.", "Konaklama. Uçuşlar. Geziler.", "Dizin"],
     },
   },
+};
+
+/**
+ * 250 The Studio audit's #16: what the seven Yallapp designs say where the
+ * kind's own words are the owner's [brackets] (a promise, a step, the about
+ * line, an address), so their previews and an applied design read as a real
+ * app. Neutral example words a Yallapp app can say of itself, in English,
+ * Modern Standard Arabic and Turkish: no number, price, place, rating or
+ * quote made up (the designs leave the quotes and the numbers out; the owner
+ * writes their own). A ticker's lines are the three promises.
+ */
+export const DESIGN_SAMPLES: Partial<Record<AppWord, Record<"en" | "ar" | "tr", string>>> = {
+  pdPromise1: { en: "Everything in one app", ar: "كل شيء في تطبيق واحد", tr: "Her şey tek uygulamada" },
+  pdPromise2: { en: "What's new, as it happens", ar: "الجديد أولًا بأول", tr: "Yenilikler anında" },
+  pdPromise3: { en: "Help a message away", ar: "المساعدة على بُعد رسالة", tr: "Yardım bir mesaj uzağınızda" },
+  pdGeTicker: {
+    en: "Everything in one app\nWhat's new, as it happens\nHelp a message away",
+    ar: "كل شيء في تطبيق واحد\nالجديد أولًا بأول\nالمساعدة على بُعد رسالة",
+    tr: "Her şey tek uygulamada\nYenilikler anında\nYardım bir mesaj uzağınızda",
+  },
+  pdGeStep1: { en: "Open the app", ar: "افتح التطبيق", tr: "Uygulamayı açın" },
+  pdGeStep2: { en: "Find what you need", ar: "اعثر على ما تحتاج إليه", tr: "İhtiyacınızı bulun" },
+  pdGeStep3: { en: "Stay in touch", ar: "ابقَ على تواصل", tr: "İletişimde kalın" },
+  pdAboutLine: { en: "Get to know us and everything we offer.", ar: "تعرّف إلينا وإلى كل ما نقدّمه.", tr: "Bizi ve sunduğumuz her şeyi tanıyın." },
+  pdMoNote: { en: "Made for the people we serve.", ar: "صُنع لمن نخدمهم.", tr: "Hizmet ettiğimiz insanlar için." },
+  featureFastText: { en: "Everything in a few taps.", ar: "كل ما تحتاج إليه في بضع لمسات.", tr: "Her şey birkaç dokunuşta." },
+  featureSafeText: { en: "Sign in securely to your own account.", ar: "سجّل الدخول بأمان إلى حسابك.", tr: "Kendi hesabınıza güvenle giriş yapın." },
+  featureSupportText: { en: "Send us a message from the app.", ar: "راسلنا من داخل التطبيق.", tr: "Uygulamadan bize mesaj gönderin." },
+  contactText: { en: "Visit us, or write to us with the form below.", ar: "زُرنا، أو راسلنا عبر النموذج أدناه.", tr: "Bizi ziyaret edin ya da aşağıdaki formla bize yazın." },
 };

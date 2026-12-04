@@ -127,7 +127,7 @@ export interface StudioEditorProps {
   kind: ProjectKind;
   /** 247 The shop types whose own elements are offered (lib/studio/shop-types.ts shopElementsOf); missing: none. */
   shopElements?: ShopTypeId | "any" | null;
-  /** 247 The shop type's demo (or the flower shop's) its whole designs start with (lib/studio/shop-types.ts shopDemoOf). */
+  /** 247 The shop type's demo (or the flower shop's) its whole designs start with (lib/studio/shop-types.ts shopDemoOf); 250 #46 the premium academy's, for a project started as it (designs.ts projectDemoOf). */
   shopDemo?: StudioDemoId | null;
   /** Templates = demos: the tabs of the kind's Studio demo, set with its whole design; null without a demo. */
   demoTabs: LayoutTab[] | null;
@@ -1142,7 +1142,8 @@ export function StudioEditor(props: StudioEditorProps) {
         kind: "yallapp" as const,
         // 120 A demo's design: its home and a page for each of its tabs opening a screen.
         pages: designPageCount(d, d.demo ? props.demoTabs : null),
-        recommended: d.demo !== undefined,
+        // 250 #46 The premium academy's own design too.
+        recommended: d.demo !== undefined || d.projectTemplate !== undefined,
         // 130.60 Monochrome luxe, marked new.
         isNew: isNewDesign(d),
         // 249 #20 Its words in the app's main language, as applying it puts them, the others as translations.
