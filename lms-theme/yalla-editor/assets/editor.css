@@ -387,8 +387,9 @@ input[type="checkbox"]:not(.ye-switch):focus-visible{outline:2px solid var(--ye-
 .ye-main{flex:1;min-width:0;display:flex;flex-direction:column}
 .ye-stage{position:relative;flex:1;min-height:0;display:flex;justify-content:center;overflow:auto;background:var(--ye-stage)}
 .ye-frame-box{width:100%;height:100%;padding:12px;transition:width .3s var(--ye-ease),padding .3s var(--ye-ease)}
-.ye-frame-box[data-device="t"]{width:calc(768px + 48px);max-width:100%;padding:20px 24px}
-.ye-frame-box[data-device="m"]{width:calc(375px + 48px);max-width:100%;padding:20px 24px}
+/* The page inside is exactly 768 or 375 px wide (the frame's 6 px border is added), so the tablet and mobile CSS apply as on a device. */
+.ye-frame-box[data-device="t"]{width:calc(768px + 48px + 12px);max-width:100%;padding:20px 24px}
+.ye-frame-box[data-device="m"]{width:calc(375px + 48px + 12px);max-width:100%;padding:20px 24px}
 .ye-frame{display:block;width:100%;height:100%;border:1px solid var(--ye-line);border-radius:10px;background:#fff;box-shadow:var(--ye-sh-1)}
 .ye-frame-box[data-device="m"] .ye-frame{border-radius:24px;border:6px solid var(--ye-ink)}
 .ye-frame-box[data-device="t"] .ye-frame{border-radius:18px;border:6px solid var(--ye-ink)}

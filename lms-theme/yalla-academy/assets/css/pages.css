@@ -301,3 +301,21 @@ figure.yacp-imgslot .yac-ph { height: 100%; }
 	.yacp-faqsec { padding: 72px 20px; }
 	.yacp-tasks { padding: 20px; }
 }
+
+/* The same galleries made with Yalla Editor's Gallery widget. */
+.yacp-gallery .ye-gallery.ye-gallery { display: grid; gap: 14px; margin: 0; }
+.yacp-gallery .ye-gallery figure { margin: 0; overflow: hidden; border-radius: 20px; }
+.yacp-gallery .ye-gallery.ye-gallery img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: center 30%; border-radius: 20px; display: block; }
+.yacp-gallery--masonry .ye-gallery.ye-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 270px; }
+.yacp-gallery--masonry .ye-gallery figure:first-child { grid-row: span 2; }
+.yacp-gallery--masonry .ye-gallery figure:last-child:nth-child(6), .yacp-gallery--masonry .ye-gallery figure:last-child:nth-child(2) { grid-column: span 2; }
+.yacp-gallery--strip .ye-gallery.ye-gallery { grid-template-columns: 2fr 1fr 1fr; grid-auto-rows: 220px; }
+.yacp-gallery--strip .ye-gallery figure:first-child { grid-row: span 2; }
+@media (max-width: 1024px) {
+	.yacp-gallery--masonry .ye-gallery.ye-gallery { grid-auto-rows: 170px; gap: 10px; }
+	.yacp-gallery--strip .ye-gallery.ye-gallery { grid-auto-rows: 150px; gap: 10px; }
+}
+@media (max-width: 767px) {
+	.yacp-gallery--masonry .ye-gallery.ye-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 220px; }
+	.yacp-gallery--strip .ye-gallery.ye-gallery { grid-template-columns: 1fr 1fr; }
+}

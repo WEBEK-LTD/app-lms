@@ -9,6 +9,10 @@
  *                                   to show in the editor's visual box;
  * - GET  history {post}             the saved versions; GET history/item {post, i};
  * - POST mode    {post, on}         shows the page's layout, or its content again;
+ * - POST restore {post}             puts back what the page showed before its
+ *                                   layout (kept on the first save): its content
+ *                                   and template; the layout is turned off, its
+ *                                   data and saved versions stay;
  * - POST kit     {colors}           the site's global colours.
  *
  * Every route needs the theme licence, Yalla Editor on, and the right to
@@ -111,6 +115,16 @@ function yalla_editor_rest_routes() {
 					'default' => true,
 				),
 			),
+		)
+	);
+	register_rest_route(
+		'yalla-editor/v1',
+		'/restore',
+		array(
+			'methods'             => 'POST',
+			'callback'            => 'yalla_editor_rest_restore',
+			'permission_callback' => 'yalla_editor_rest_can',
+			'args'                => array( 'post' => $post ),
 		)
 	);
 	register_rest_route(
@@ -246,4 +260,71 @@ function yalla_editor_rest_clean( WP_REST_Request $r ) {
 	// Script and style blocks go whole, not only their tags.
 	$html = (string) preg_replace( '#<(script|style)\b[^>]*>.*?</\1\s*>#is', '', $html );
 	return rest_ensure_response( array( 'html' => wp_kses_post( $html ) ) );
+}
+
+/**
+ * Puts back what a page showed before its Yalla Editor layout: the content
+ * and template kept on the first save. The layout is turned off; its data
+ * and saved versions stay, so it can be opened and turned on again.
+ * Elementor's data was never touched, so an Elementor page is Elementor's
+ * again.
+ *
+ * @param WP_REST_Request $r Request.
+ * @return WP_REST_Response|WP_Error
+ */
+function yalla_editor_rest_restore( WP_REST_Request $r ) {
+	$id   = (int) $r['post'];
+	$keep = yalla_editor_original( $id );
+	if ( ! $keep ) {
+		return new WP_Error( 'yalla_editor_no_original', __( 'There is no earlier version of this page to restore.', 'yalla' ), array( 'status' => 404 ) );
+	}
+	$GLOBALS['yalla_editor_saving'] = true;
+	$done                           = wp_update_post(
+		wp_slash(
+			array(
+				'ID'           => $id,
+				'post_content' => $keep['content'],
+			)
+		),
+		true
+	);
+	$GLOBALS['yalla_editor_saving'] = false;
+	if ( is_wp_error( $done ) ) {
+		return $done;
+	}
+	$tpl = isset( $keep['template'] ) && is_string( $keep['template'] ) ? $keep['template'] : '';
+	if ( '' === $tpl || 'default' === $tpl ) {
+		delete_post_meta( $id, '_wp_page_template' );
+	} else {
+		update_post_meta( $id, '_wp_page_template', sanitize_text_field( $tpl ) );
+	}
+	delete_post_meta( $id, YALLA_EDITOR_META );
+	$elementor = '';
+	if ( ! empty( $keep['elementor'] ) && 'builder' === get_post_meta( $id, '_elementor_edit_mode', true ) && did_action( 'elementor/loaded' ) ) {
+		$elementor = add_query_arg(
+			array(
+				'post'   => $id,
+				'action' => 'elementor',
+			),
+			admin_url( 'post.php' )
+		);
+	}
+	/**
+	 * After a page's original content was put back in place of its Yalla Editor layout.
+	 *
+	 * @param int   $post_id Post.
+	 * @param array $keep    What was kept: content, template, kind, elementor.
+	 */
+	do_action( 'yalla_editor_restored', $id, $keep );
+	return rest_ensure_response(
+		array(
+			'restored'  => true,
+			'built'     => yalla_editor_is_built( $id ),
+			'kind'      => isset( $keep['kind'] ) ? (string) $keep['kind'] : '',
+			'edit'      => get_edit_post_link( $id, 'raw' ),
+			'link'      => get_permalink( $id ),
+			'elementor' => $elementor,
+			'reload'    => yalla_editor_url( $id ),
+		)
+	);
 }

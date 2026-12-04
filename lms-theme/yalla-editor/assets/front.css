@@ -6,7 +6,7 @@
    Yalla Academy look's, else plain values. Set on the page box, so dark
    bands and modes of the theme follow. */
 :where(.ye-page){
-  --ye-brand:var(--brand,var(--yac-red,#1f6f5c));--ye-brand-t:var(--brand-t,var(--yac-navy,#1f6f5c));--ye-brand-ink:var(--brand-ink,#fff);--ye-brand-soft:var(--brand-soft,var(--yac-chip,#eef4f2));--ye-ink:var(--ink,var(--yac-ink,#1d2327));--ye-ink-2:var(--ink-2,var(--yac-text,#3c434a));--ye-mut:var(--mut,var(--yac-muted,#646970));--ye-line:var(--line,var(--yac-line,#e3e8e6));--ye-soft:var(--soft,var(--yac-mist,#f4f6f5));--ye-soft-2:var(--soft-2,var(--yac-line-2,#e9eeec));--ye-panel:var(--panel,var(--yac-navy,#0b1311));--ye-surface:var(--surface,#fff);--ye-ok:var(--ok,#1a7f37);--ye-ok-soft:var(--ok-soft,#e9f6ec);--ye-warn:var(--warn,#9a6700);--ye-warn-soft:var(--warn-soft,#fff8c5);--ye-bad:var(--bad,#d1242f);--ye-bad-soft:var(--bad-soft,#ffebe9);--ye-r-sm:var(--r-sm,var(--yac-r-sm,12px));--ye-r-xs:var(--r-xs,8px);--ye-ease:var(--ease,var(--yac-ease,ease));--ye-wrap:var(--wrap,var(--yac-wrap,1240px));--ye-star:var(--star,var(--ye-brand));
+  --ye-brand:var(--brand,var(--yac-red,#1f6f5c));--ye-brand-t:var(--brand-t,var(--yac-navy,#1f6f5c));--ye-brand-ink:var(--brand-ink,#fff);--ye-brand-soft:var(--brand-soft,var(--yac-chip,#eef4f2));--ye-ink:var(--ink,var(--yac-ink,#1d2327));--ye-ink-2:var(--ink-2,var(--yac-text,#3c434a));--ye-mut:var(--mut,var(--yac-muted,#646970));--ye-line:var(--line,var(--yac-line,#e3e8e6));--ye-soft:var(--soft,var(--yac-mist,#f4f6f5));--ye-soft-2:var(--soft-2,var(--yac-line-2,#e9eeec));--ye-panel:var(--panel,var(--yac-navy,#0b1311));--ye-surface:var(--surface,#fff);--ye-ok:var(--ok,#1a7f37);--ye-ok-soft:var(--ok-soft,#e9f6ec);--ye-warn:var(--warn,#9a6700);--ye-warn-soft:var(--warn-soft,#fff8c5);--ye-bad:var(--bad,#d1242f);--ye-bad-soft:var(--bad-soft,#ffebe9);--ye-r-sm:var(--r-sm,var(--yac-r-sm,12px));--ye-r-xs:var(--r-xs,8px);--ye-ease:var(--ease,var(--yac-ease,ease));--ye-wrap:var(--wrap,calc(var(--yac-wrap,1280px) - 2 * var(--yac-gutter,20px)));--ye-gx:var(--gx,var(--yac-gutter,20px));--ye-star:var(--star,var(--ye-brand));
   --ye-g-primary:var(--ye-brand);--ye-g-accent:var(--ye-brand-t);--ye-g-text:var(--ye-ink);--ye-g-muted:var(--ye-mut);
   --ye-g-panel:var(--ye-panel);--ye-g-soft:var(--ye-soft);--ye-g-surface:var(--ye-surface);--ye-g-line:var(--ye-line);
   --ye-boxed:var(--ye-wrap)
@@ -17,9 +17,27 @@
 :where(.ye-con){display:flex;flex-direction:column;width:100%}
 :where(.ye-con > .ye-con-in){display:flex;flex-direction:column;gap:20px;width:100%;margin-inline:auto;min-width:0}
 :where(.ye-con-boxed > .ye-con-in){max-width:var(--ye-boxed)}
+/* A boxed section on the page keeps the theme's side gap at every width, as its own sections do. */
+:where(.ye-page > .ye-con-boxed > .ye-con-in){max-width:min(var(--ye-boxed),100% - 2 * var(--ye-gx))}
 :where(.ye-con-grid > .ye-con-in){display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 :where(.ye-con-in > .ye-con){flex:0 1 auto}
 :where(.ye-con-link){position:absolute;inset:0;z-index:2}
+/* Free arrangement: each element at the place its Position settings give
+   (as CSS variables, from the start side and the top), the area at least as
+   tall as its lowest element (measured by the editor, --ye-free-h). On
+   mobile the elements stand one under the other, unless the container keeps
+   their places. These rules carry weight: the place wins over the element's
+   own margin and width. */
+:where(.ye-el){--ye-fx:0px;--ye-fy:0px;--ye-fw:auto;--ye-fh:auto}
+:where(.ye-con-in){--ye-free-h:0px;--ye-min-h:0px}
+@media (min-width:768px){
+  .ye-con.ye-con-free > .ye-con-in{display:block;position:relative;isolation:isolate;min-height:max(var(--ye-free-h),var(--ye-min-h))}
+  .ye-con.ye-con-free > .ye-con-in > .ye-el{position:absolute;inset-inline-start:var(--ye-fx);top:var(--ye-fy);width:var(--ye-fw);height:var(--ye-fh);max-width:none;margin:0}
+}
+@media (max-width:767px){
+  .ye-con.ye-con-free.ye-free-m > .ye-con-in{display:block;position:relative;isolation:isolate;min-height:max(var(--ye-free-h),var(--ye-min-h))}
+  .ye-con.ye-con-free.ye-free-m > .ye-con-in > .ye-el{position:absolute;inset-inline-start:var(--ye-fx);top:var(--ye-fy);width:var(--ye-fw);height:var(--ye-fh);max-width:none;margin:0}
+}
 :where(.ye-page img){max-width:100%;height:auto;vertical-align:middle}
 
 /* Hidden per device */

@@ -206,16 +206,14 @@ function yalla_editor_advanced_controls( $container ) {
 					),
 					'css'        => array( '{{SELF}}' => 'order:{{V}}' ),
 				),
-				'_z'     => array(
-					'type'    => 'number',
-					'label'   => __( 'Z-index (stacking)', 'yalla' ),
-					'default' => '',
-					'min'     => -10,
-					'max'     => 9999,
-					'css'     => array( '{{SELF}}' => 'position:relative;z-index:{{V}}' ),
-				),
+				'_z'     => yalla_editor_z_control(),
 			)
 		);
+	} else {
+		$out += yalla_editor_section( 'advanced', __( 'Layout', 'yalla' ), array( '_z' => yalla_editor_z_control() ) );
+	}
+	$out += yalla_editor_position_controls();
+	if ( ! $container ) {
 		$out += yalla_editor_section(
 			'advanced',
 			__( 'Background', 'yalla' ),
@@ -301,6 +299,70 @@ function yalla_editor_advanced_controls( $container ) {
 }
 
 /**
+ * The z-index (stacking order) control.
+ *
+ * @return array
+ */
+function yalla_editor_z_control() {
+	return array(
+		'type'    => 'number',
+		'label'   => __( 'Z-index (stacking)', 'yalla' ),
+		'default' => '',
+		'min'     => -10,
+		'max'     => 9999,
+		'css'     => array( '{{SELF}}' => 'position:relative;z-index:{{V}}' ),
+	);
+}
+
+/**
+ * The Position section: where an element sits in a container whose
+ * arrangement is Free (shown only there). Each value is a CSS variable the
+ * free container reads (front.css), so the element keeps its own layout
+ * anywhere else. The horizontal place counts from the start side (the left
+ * in English, the right in Arabic), as the spacing controls do.
+ *
+ * @return array
+ */
+function yalla_editor_position_controls() {
+	$free = array(
+		'default'    => '',
+		'max'        => 3000,
+		'responsive' => true,
+		'free'       => true,
+	);
+	return yalla_editor_section(
+		'advanced',
+		_x( 'Position', 'where an element is placed in its container', 'yalla' ),
+		array(
+			'_fx' => $free + array(
+				'type'  => 'slider',
+				'label' => __( 'From the start side', 'yalla' ),
+				'units' => array( '%', 'px' ),
+				'css'   => array( '{{SELF}}' => '--ye-fx:{{V}}' ),
+			),
+			'_fy' => $free + array(
+				'type'  => 'slider',
+				'label' => __( 'From the top', 'yalla' ),
+				'units' => array( 'px', '%' ),
+				'css'   => array( '{{SELF}}' => '--ye-fy:{{V}}' ),
+			),
+			'_fw' => $free + array(
+				'type'  => 'slider',
+				'label' => __( 'Width', 'yalla' ),
+				'units' => array( '%', 'px' ),
+				'css'   => array( '{{SELF}}' => '--ye-fw:{{V}}' ),
+			),
+			'_fh' => $free + array(
+				'type'  => 'slider',
+				'label' => __( 'Height (empty: as tall as its content)', 'yalla' ),
+				'units' => array( 'px' ),
+				'css'   => array( '{{SELF}}' => '--ye-fh:{{V}}' ),
+			),
+		)
+	);
+}
+
+/**
  * The container: a flex or grid box that holds widgets and other containers.
  *
  * @return array
@@ -310,15 +372,45 @@ function yalla_editor_container_def() {
 	if ( null !== $def ) {
 		return $def;
 	}
-	$in        = '{{SELF}} > .ye-con-in';
-	$controls  = yalla_editor_section(
+	$in       = '{{SELF}} > .ye-con-in';
+	$controls = yalla_editor_section(
 		'content',
 		__( 'Container', 'yalla' ),
 		array(
+			'arrange'  => array(
+				'type'    => 'choose',
+				'label'   => __( 'Arrangement', 'yalla' ),
+				'default' => '',
+				'help'    => __( 'Free: drag each element to an exact place, overlapping others if you like.', 'yalla' ),
+				'options' => array(
+					''     => __( 'Automatic', 'yalla' ),
+					'free' => _x( 'Free', 'arrangement of a container: elements placed anywhere', 'yalla' ),
+				),
+			),
+			'free_m'   => array(
+				'type'    => 'switch',
+				'label'   => __( 'Keep free positions on mobile', 'yalla' ),
+				'default' => '',
+				'help'    => __( 'Off: on mobile the elements stand one under the other.', 'yalla' ),
+				'show_if' => array( 'arrange' => 'free' ),
+			),
+			// The height the elements need, measured by the editor when they move.
+			'free_h'   => array(
+				'type'       => 'slider',
+				'label'      => __( 'Height of the free area', 'yalla' ),
+				'default'    => '',
+				'units'      => array( 'px' ),
+				'max'        => 20000,
+				'responsive' => true,
+				'auto'       => true,
+				'show_if'    => array( 'arrange' => 'free' ),
+				'css'        => array( $in => '--ye-free-h:{{V}}' ),
+			),
 			'layout'   => array(
 				'type'    => 'choose',
 				'label'   => __( 'Layout', 'yalla' ),
 				'default' => 'flex',
+				'show_if' => array( 'arrange' => '' ),
 				'options' => array(
 					'flex' => array( __( 'Flexbox', 'yalla' ), 'list' ),
 					'grid' => array( __( 'Grid', 'yalla' ), 'grid' ),
@@ -359,7 +451,7 @@ function yalla_editor_container_def() {
 				'units'      => array( 'px', 'vh', 'em' ),
 				'max'        => 1400,
 				'responsive' => true,
-				'css'        => array( $in => 'min-height:{{V}}' ),
+				'css'        => array( $in => '--ye-min-h:{{V}};min-height:{{V}}' ),
 			),
 			'tag'      => array(
 				'type'    => 'select',
@@ -391,7 +483,10 @@ function yalla_editor_container_def() {
 				'label'      => __( 'Direction', 'yalla' ),
 				'default'    => 'column',
 				'responsive' => true,
-				'show_if'    => array( 'layout' => 'flex' ),
+				'show_if'    => array(
+					'layout'  => 'flex',
+					'arrange' => '',
+				),
 				'options'    => array(
 					'row'            => array( __( 'Row', 'yalla' ), 'arrow-right' ),
 					'column'         => array( __( 'Column', 'yalla' ), 'chevron-down' ),
@@ -407,7 +502,10 @@ function yalla_editor_container_def() {
 				'min'        => 1,
 				'max'        => 12,
 				'responsive' => true,
-				'show_if'    => array( 'layout' => 'grid' ),
+				'show_if'    => array(
+					'layout'  => 'grid',
+					'arrange' => '',
+				),
 				'css'        => array( $in => 'grid-template-columns:repeat({{V}},minmax(0,1fr))' ),
 			),
 			'justify' => array(
@@ -415,6 +513,7 @@ function yalla_editor_container_def() {
 				'label'      => __( 'Justify content', 'yalla' ),
 				'default'    => '',
 				'responsive' => true,
+				'show_if'    => array( 'arrange' => '' ),
 				'options'    => array(
 					'flex-start'    => array( __( 'Start', 'yalla' ), 'arrow-left' ),
 					'center'        => array( __( 'Centre', 'yalla' ), 'minus' ),
@@ -430,6 +529,7 @@ function yalla_editor_container_def() {
 				'label'      => __( 'Align items', 'yalla' ),
 				'default'    => '',
 				'responsive' => true,
+				'show_if'    => array( 'arrange' => '' ),
 				'options'    => array(
 					'flex-start' => array( __( 'Start', 'yalla' ), 'chevron-up' ),
 					'center'     => array( __( 'Centre', 'yalla' ), 'minus' ),
@@ -452,7 +552,10 @@ function yalla_editor_container_def() {
 				'label'      => __( 'Wrap', 'yalla' ),
 				'default'    => '',
 				'responsive' => true,
-				'show_if'    => array( 'layout' => 'flex' ),
+				'show_if'    => array(
+					'layout'  => 'flex',
+					'arrange' => '',
+				),
 				'options'    => array(
 					'nowrap' => array( __( 'No wrap', 'yalla' ), 'arrow-right' ),
 					'wrap'   => array( __( 'Wrap', 'yalla' ), 'refresh' ),

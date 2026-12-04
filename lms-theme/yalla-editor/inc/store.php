@@ -20,6 +20,7 @@ const YALLA_EDITOR_CSS      = '_yalla_editor_css';
 const YALLA_EDITOR_JS       = '_yalla_editor_js';
 const YALLA_EDITOR_HISTORY  = '_yalla_editor_history';
 const YALLA_EDITOR_SIG      = '_yalla_editor_sig';
+const YALLA_EDITOR_ORIGINAL = '_yalla_editor_original';
 const YALLA_EDITOR_KIT      = 'yalla_editor_kit';
 const YALLA_EDITOR_KEY      = 'yalla_editor_key';
 const YALLA_EDITOR_KEEP     = 10;
@@ -42,7 +43,7 @@ const YALLA_EDITOR_MAX_TEXT = 100000;
  * Registers the meta keys (not shown in the REST API: the editor has its own routes).
  */
 function yalla_editor_register_meta() {
-	foreach ( array( YALLA_EDITOR_META, YALLA_EDITOR_DATA, YALLA_EDITOR_CSS, YALLA_EDITOR_JS, YALLA_EDITOR_HISTORY, YALLA_EDITOR_SIG ) as $key ) {
+	foreach ( array( YALLA_EDITOR_META, YALLA_EDITOR_DATA, YALLA_EDITOR_CSS, YALLA_EDITOR_JS, YALLA_EDITOR_HISTORY, YALLA_EDITOR_SIG, YALLA_EDITOR_ORIGINAL ) as $key ) {
 		register_meta(
 			'post',
 			$key,
@@ -171,6 +172,16 @@ function yalla_editor_trust( $post_id ) {
 function yalla_editor_output_data( $post_id ) {
 	static $done = array();
 	$data        = yalla_editor_get( $post_id );
+	// The editor's preview of a page without a layout yet: its content made
+	// into one, as the editor opens it (nothing is written).
+	if ( ! $data['els'] && function_exists( 'yalla_editor_preview_id' ) && yalla_editor_preview_id() === (int) $post_id && ! yalla_editor_is_built( $post_id ) && function_exists( 'yalla_editor_import' ) ) {
+		static $made = array();
+		if ( ! isset( $made[ $post_id ] ) ) {
+			$found            = yalla_editor_import( $post_id );
+			$made[ $post_id ] = $found ? $found['data'] : $data;
+		}
+		return $made[ $post_id ];
+	}
 	if ( '' !== yalla_editor_trust( $post_id ) ) {
 		return $data;
 	}
@@ -316,6 +327,51 @@ function yalla_editor_clean_hidden( $id, $v ) {
 }
 
 /**
+ * Keeps what a page showed before Yalla Editor's layout took its place (its
+ * content and template), so it can be put back: on the save that turns the
+ * layout on (the save writes the page's content). Elementor's data is never
+ * touched: it stays where it is.
+ *
+ * @param WP_Post $post Post.
+ */
+function yalla_editor_keep_original( WP_Post $post ) {
+	if ( yalla_editor_is_built( $post->ID ) ) {
+		return;
+	}
+	$elementor = 'builder' === get_post_meta( $post->ID, '_elementor_edit_mode', true );
+	if ( $elementor ) {
+		$kind = 'elementor';
+	} elseif ( function_exists( 'yalla_editor_import' ) && yalla_editor_imp_from_template( $post ) ) {
+		$kind = 'template';
+	} else {
+		$kind = has_blocks( $post->post_content ) ? 'blocks' : 'classic';
+	}
+	$keep = array(
+		'content'   => (string) $post->post_content,
+		'template'  => (string) get_post_meta( $post->ID, '_wp_page_template', true ),
+		'kind'      => $kind,
+		'elementor' => $elementor,
+		'time'      => time(),
+		'user'      => get_current_user_id(),
+	);
+	if ( $elementor ) {
+		$keep['note'] = 'Elementor data (_elementor_data) is left as it is.';
+	}
+	update_post_meta( $post->ID, YALLA_EDITOR_ORIGINAL, wp_slash( $keep ) );
+}
+
+/**
+ * What a page showed before its Yalla Editor layout (empty when nothing was kept).
+ *
+ * @param int $post_id Post.
+ * @return array content, template, kind (elementor | template | blocks | classic), elementor, time, user.
+ */
+function yalla_editor_original( $post_id ) {
+	$keep = get_post_meta( (int) $post_id, YALLA_EDITOR_ORIGINAL, true );
+	return is_array( $keep ) && isset( $keep['content'] ) && is_string( $keep['content'] ) ? $keep : array();
+}
+
+/**
  * Saves a post's page data: the data, its CSS, a plain copy of the page in
  * the post content (for search, feeds and a site without the theme) and the
  * previous version in the history.
@@ -361,12 +417,16 @@ function yalla_editor_save( $post_id, $data, array $args = array() ) {
 		}
 		update_post_meta( $post->ID, YALLA_EDITOR_HISTORY, wp_slash( $keep ) );
 	}
+	$on = ! isset( $args['on'] ) || $args['on'];
+	if ( $on ) {
+		yalla_editor_keep_original( $post );
+	}
 	$css = yalla_editor_page_css( $clean );
 	update_post_meta( $post->ID, YALLA_EDITOR_DATA, wp_slash( $json ) );
 	update_post_meta( $post->ID, YALLA_EDITOR_CSS, wp_slash( $css ) );
 	update_post_meta( $post->ID, YALLA_EDITOR_SIG, yalla_editor_seal( current_user_can( 'unfiltered_html' ) ? 'u' : 'f', $json, $css ) );
 	update_post_meta( $post->ID, YALLA_EDITOR_JS, yalla_editor_needs_script( $clean['els'] ) ? '1' : '' );
-	if ( ! isset( $args['on'] ) || $args['on'] ) {
+	if ( $on ) {
 		update_post_meta( $post->ID, YALLA_EDITOR_META, '1' );
 	}
 	yalla_editor_apply_layout( $post->ID, $clean['page']['layout'] );

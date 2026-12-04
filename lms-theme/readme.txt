@@ -3,7 +3,7 @@ Contributors: yallalms
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.5.2
+Stable tag: 1.5.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,15 @@ Fonts (Schibsted Grotesk, IBM Plex Sans Arabic and the other choices) are loaded
 screenshot.png shows the theme's own front page with placeholder content.
 
 == Changelog ==
+
+= 1.5.3 =
+* Yalla Editor opens every page with its content: a page made from a starter template (classic looks and Yalla Academy), from blocks, from Elementor or from the classic editor is turned into Yalla Editor sections and elements when it is opened, each section editable as itself. Anything without a matching element is kept as an HTML element, so nothing is lost. Opening the editor changes nothing; the site keeps showing the original until the first save.
+* The page's content from before its first save in Yalla Editor is kept, and "Go back to the original content" in the page settings puts it back (an Elementor page's own data is never changed).
+* Free arrangement: a container can be set to "Free", and its elements dragged to an exact place, with guides that snap to edges and centres, distances while moving, arrow keys (1 px, Shift 10 px), resizing from eight handles, and "Bring forward" and "Send backward". Places are kept for each device; on mobile the elements stand one under the other unless "Keep free positions on mobile" is on. The container grows to hold its elements.
+* Dragging: an element can be dragged by its body; dropping it at the side of another element makes a row of two columns; sections can be dragged to a new place on the page.
+* Fixed: the tablet preview in Yalla Editor is 768 px wide, so it no longer showed the mobile styles.
+* Fixed: sections on a Yalla Editor page now keep the theme's side margins, so their content no longer touches the screen edges.
+* Fixed (Yalla Academy): a designed page saved in Yalla Editor keeps its full-width look and its header over the hero; galleries made with the Gallery element keep their layout.
 
 = 1.5.2 =
 * Yalla Editor has a new look: a full-width top bar (page name and status, unsaved changes, device and width, undo and redo, tools, and a save button with more ways to save), a light and a dark look, the theme's own fonts, and icons for every widget.

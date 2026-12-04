@@ -27,4 +27,5 @@ foreach ( array( 'widgets-yalla.php', 'widgets-academy.php' ) as $yalla_editor_f
 unset( $yalla_editor_file );
 require YALLA_THEME_DIR . 'yalla-editor/inc/front.php';
 require YALLA_THEME_DIR . 'yalla-editor/inc/rest.php';
+require YALLA_THEME_DIR . 'yalla-editor/inc/import.php';
 require YALLA_THEME_DIR . 'yalla-editor/inc/screen.php';

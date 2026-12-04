@@ -44,7 +44,7 @@ function yalla_ac_header_mode( $mode = null ) {
  */
 function yalla_ac_elementor_starts_with_hero( $post_id ) {
 	if ( function_exists( 'yalla_editor_shows' ) && yalla_editor_shows( $post_id ) ) {
-		$els  = yalla_editor_get( $post_id )['els'];
+		$els  = yalla_editor_output_data( $post_id )['els'];
 		$node = isset( $els[0] ) ? $els[0] : null;
 		$i    = 0;
 		while ( is_array( $node ) && $i < 4 ) {
