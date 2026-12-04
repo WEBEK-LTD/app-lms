@@ -1,0 +1,1415 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Yalla Certificate Designer\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04T18:13:28+00:00\n"
+"PO-Revision-Date: 2026-12-04 16:00+0000\n"
+"Last-Translator: Yallapp\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Domain: yalla-cert\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. translators: %s: number of certificates
+#: class-codes.php:345
+#, php-format
+msgid ""
+"Old certificate codes still open %s certificate. Old codes can be guessed, "
+"so anyone could list who holds a certificate. Turn this off once the new "
+"codes have reached your students."
+msgid_plural ""
+"Old certificate codes still open %s certificates. Old codes can be guessed, "
+"so anyone could list who holds a certificate. Turn this off once the new "
+"codes have reached your students."
+msgstr[0] ""
+"الأكواد القديمة لا تزال تفتح %s شهادة. يمكن تخمين الأكواد القديمة، فيستطيع "
+"أي شخص معرفة من يحمل شهادة. أوقفها بعد أن تصل الأكواد الجديدة إلى طلابك."
+msgstr[1] ""
+"الأكواد القديمة لا تزال تفتح شهادة واحدة. يمكن تخمين الأكواد القديمة، "
+"فيستطيع أي شخص معرفة من يحمل شهادة. أوقفها بعد أن تصل الأكواد الجديدة إلى "
+"طلابك."
+msgstr[2] ""
+"الأكواد القديمة لا تزال تفتح شهادتين. يمكن تخمين الأكواد القديمة، فيستطيع أي"
+" شخص معرفة من يحمل شهادة. أوقفها بعد أن تصل الأكواد الجديدة إلى طلابك."
+msgstr[3] ""
+"الأكواد القديمة لا تزال تفتح %s شهادات. يمكن تخمين الأكواد القديمة، فيستطيع "
+"أي شخص معرفة من يحمل شهادة. أوقفها بعد أن تصل الأكواد الجديدة إلى طلابك."
+msgstr[4] ""
+"الأكواد القديمة لا تزال تفتح %s شهادة. يمكن تخمين الأكواد القديمة، فيستطيع "
+"أي شخص معرفة من يحمل شهادة. أوقفها بعد أن تصل الأكواد الجديدة إلى طلابك."
+msgstr[5] ""
+"الأكواد القديمة لا تزال تفتح %s شهادة. يمكن تخمين الأكواد القديمة، فيستطيع "
+"أي شخص معرفة من يحمل شهادة. أوقفها بعد أن تصل الأكواد الجديدة إلى طلابك."
+
+#: class-codes.php:348
+msgid "Turn off old codes"
+msgstr "إيقاف الأكواد القديمة"
+
+#. translators: %s: number of certificates
+#: class-codes.php:352
+#, php-format
+msgid ""
+"%s certificate got a new code with a random part, so certificate codes can’t"
+" be guessed any more. Its old code and link no longer open it. The student’s"
+" certificate page and PDF show the new code."
+msgid_plural ""
+"%s certificates got new codes with a random part, so certificate codes can’t"
+" be guessed any more. Their old codes and links no longer open them. Each "
+"student’s certificate page and PDF show the new code."
+msgstr[0] ""
+"حصلت %s شهادة على أكواد جديدة فيها جزء عشوائي، فلم يعد ممكنًا تخمين أكواد "
+"الشهادات. أكوادها وروابطها القديمة لم تعد تفتحها. صفحة شهادة كل طالب وملف "
+"PDF يعرضان الكود الجديد."
+msgstr[1] ""
+"حصلت شهادة واحدة على كود جديد فيه جزء عشوائي، فلم يعد ممكنًا تخمين أكواد "
+"الشهادات. كودها ورابطها القديمان لم يعودا يفتحانها. صفحة شهادة الطالب وملف "
+"PDF يعرضان الكود الجديد."
+msgstr[2] ""
+"حصلت شهادتان على كودين جديدين فيهما جزء عشوائي، فلم يعد ممكنًا تخمين أكواد "
+"الشهادات. أكوادهما وروابطهما القديمة لم تعد تفتحهما. صفحة شهادة كل طالب وملف"
+" PDF يعرضان الكود الجديد."
+msgstr[3] ""
+"حصلت %s شهادات على أكواد جديدة فيها جزء عشوائي، فلم يعد ممكنًا تخمين أكواد "
+"الشهادات. أكوادها وروابطها القديمة لم تعد تفتحها. صفحة شهادة كل طالب وملف "
+"PDF يعرضان الكود الجديد."
+msgstr[4] ""
+"حصلت %s شهادة على أكواد جديدة فيها جزء عشوائي، فلم يعد ممكنًا تخمين أكواد "
+"الشهادات. أكوادها وروابطها القديمة لم تعد تفتحها. صفحة شهادة كل طالب وملف "
+"PDF يعرضان الكود الجديد."
+msgstr[5] ""
+"حصلت %s شهادة على أكواد جديدة فيها جزء عشوائي، فلم يعد ممكنًا تخمين أكواد "
+"الشهادات. أكوادها وروابطها القديمة لم تعد تفتحها. صفحة شهادة كل طالب وملف "
+"PDF يعرضان الكود الجديد."
+
+#: class-codes.php:355
+msgid "OK"
+msgstr "حسنًا"
+
+#: class-codes.php:355
+msgid "Let old codes keep working for now"
+msgstr "إبقاء الأكواد القديمة تعمل مؤقتًا"
+
+#: class-codes.php:371 class-codes.php:385
+msgid "You can’t change this."
+msgstr "لا يمكنك تغيير هذا."
+
+#: class-rest.php:63
+msgid "Certificate templates are read-only right now."
+msgstr "قوالب الشهادات للعرض فقط حاليًا."
+
+#: class-rest.php:104
+msgid "This template is too big to save."
+msgstr "هذا القالب أكبر من أن يُحفظ."
+
+#: class-rest.php:221
+msgid "Template not found."
+msgstr "لم يتم العثور على القالب."
+
+#: class-rest.php:302
+msgid "Design not found."
+msgstr "لم يتم العثور على التصميم."
+
+#: class-rest.php:335
+msgid "The certificate renderer is not installed."
+msgstr "أداة رسم الشهادات غير مثبّتة."
+
+#: class-store.php:91
+msgid "You have reached the most templates a site can keep. Delete one first."
+msgstr "وصلت إلى الحد الأقصى لعدد القوالب في الموقع. احذف قالبًا أولًا."
+
+#: class-store.php:97 assets/editor.js:198 assets/editor.js:295
+#: assets/editor.js:379
+msgid "Untitled certificate"
+msgstr "شهادة بدون عنوان"
+
+#: class-store.php:103
+msgid ""
+"Your templates have reached the most space a site can keep. Delete one you "
+"don’t use first."
+msgstr ""
+"وصلت قوالبك إلى أقصى مساحة يحتفظ بها الموقع. احذف قالبًا لا تستخدمه أولًا."
+
+#. translators: %s: template name
+#: class-store.php:151
+#, php-format
+msgid "%s (copy)"
+msgstr "%s (نسخة)"
+
+#: editor/class-screen.php:237
+msgid "Certificate of completion"
+msgstr "شهادة إتمام"
+
+#: editor/class-screen.php:264
+msgid "has successfully completed"
+msgstr "قد أتمّ بنجاح"
+
+#: editor/class-screen.php:293 templates/page.php:225 assets/editor.js:996
+#: assets/editor.js:1049
+msgid "Instructor"
+msgstr "مدرّس"
+
+#: editor/class-screen.php:343
+msgid "You can’t design certificates."
+msgstr "ليست لديك صلاحية تصميم الشهادات."
+
+#: editor/class-screen.php:349
+msgid "Loading certificate designer…"
+msgstr "جارٍ تحميل مصمّم الشهادات…"
+
+#: editor/class-screen.php:350
+msgid "The certificate designer needs JavaScript."
+msgstr "يحتاج مصمّم الشهادات إلى JavaScript."
+
+#: render/class-renderer.php:164 assets/editor.js:1246
+msgid "Certificate"
+msgstr "شهادة"
+
+#. translators: 1: name 2: course or exam
+#: templates/page.php:57
+#, php-format
+msgid "%1$s · %2$s certificate"
+msgstr "%1$s · شهادة %2$s"
+
+#: templates/page.php:59
+msgid "Certificate not found"
+msgstr "لم يُعثر على الشهادة"
+
+#. translators: %s: course or exam
+#: templates/page.php:64
+#, php-format
+msgid "Certificate: %s"
+msgstr "شهادة: %s"
+
+#. translators: 1: name 2: site
+#: templates/page.php:65
+#, php-format
+msgid "Issued to %1$s by %2$s"
+msgstr "صادرة لـ %1$s من %2$s"
+
+#: templates/page.php:139
+msgid "Back to the site"
+msgstr "العودة إلى الموقع"
+
+#: templates/page.php:147
+msgid "Certificates"
+msgstr "الشهادات"
+
+#. translators: %s: certificate ID
+#: templates/page.php:151
+#, php-format
+msgid "Certificate %s"
+msgstr "الشهادة %s"
+
+#: templates/page.php:153 templates/page.php:255
+msgid "Verify a certificate"
+msgstr "تحقّق من شهادة"
+
+#: templates/page.php:160
+msgid "We couldn’t find this certificate"
+msgstr "لم نعثر على هذه الشهادة"
+
+#. translators: %s: certificate ID
+#: templates/page.php:163
+#, php-format
+msgid "No certificate has the ID %s. Check it for typos and try again."
+msgstr "لا توجد شهادة بالرقم %s. تأكد من كتابته صحيحًا وحاول مرة أخرى."
+
+#: templates/page.php:167
+msgid "This certificate was revoked"
+msgstr "تم إلغاء هذه الشهادة"
+
+#. translators: 1: site 2: certificate ID
+#: templates/page.php:170
+#, php-format
+msgid ""
+"%1$s no longer confirms certificate %2$s. Contact them if you have "
+"questions."
+msgstr "لم يعد %1$s يعتمد الشهادة %2$s. تواصل معهم إن كانت لديك أسئلة."
+
+#: templates/page.php:174
+msgid "Verified certificate"
+msgstr "شهادة موثّقة"
+
+#. translators: 1: site 2: name 3: date
+#: templates/page.php:177
+#, php-format
+msgid "Issued by %1$s to %2$s on %3$s. Checked against the records just now."
+msgstr "صادرة من %1$s لـ %2$s بتاريخ %3$s. تمت مطابقتها مع السجلات للتو."
+
+#: templates/page.php:179
+msgid "Valid"
+msgstr "صالحة"
+
+#. translators: %s: name
+#: templates/page.php:194
+#, php-format
+msgid "Certificate of %s"
+msgstr "شهادة %s"
+
+#: templates/page.php:204
+msgid "A revoked certificate isn’t shown."
+msgstr "لا تُعرض الشهادة الملغاة."
+
+#: templates/page.php:206
+msgid "This certificate’s design is available as a PDF."
+msgstr "تصميم هذه الشهادة متاح بصيغة PDF."
+
+#: templates/page.php:211
+msgid ""
+"Enter the ID printed on the certificate (or scan its QR code) to check it."
+msgstr ""
+"أدخل الرقم المطبوع على الشهادة (أو امسح رمز QR الخاص بها) للتحقق منها."
+
+#: templates/page.php:218
+msgid "Certificate details"
+msgstr "تفاصيل الشهادة"
+
+#: templates/page.php:220
+msgid "Issued to"
+msgstr "صادرة لـ"
+
+#: templates/page.php:222 assets/editor.js:1117
+msgid "Exam"
+msgstr "الامتحان"
+
+#: templates/page.php:222
+msgid "Course"
+msgstr "الكورس"
+
+#: templates/page.php:228 assets/editor.js:1048
+msgid "Issue date"
+msgstr "تاريخ الإصدار"
+
+#: templates/page.php:231 assets/editor.js:1048 assets/editor.js:1119
+msgid "Score"
+msgstr "الدرجة"
+
+#: templates/page.php:234 assets/editor.js:1048 assets/editor.js:1119
+msgid "Grade"
+msgstr "التقدير"
+
+#: templates/page.php:237
+msgid "Copy the ID"
+msgstr "نسخ الرقم"
+
+#: templates/page.php:241
+msgid "Download PDF"
+msgstr "تنزيل PDF"
+
+#: templates/page.php:243
+msgid "Share"
+msgstr "مشاركة"
+
+#: templates/page.php:246
+msgid "Copy link"
+msgstr "نسخ الرابط"
+
+#: templates/page.php:247
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#: templates/page.php:254
+msgid "Public check"
+msgstr "تحقق عام"
+
+#. translators: %s: site
+#: templates/page.php:259
+#, php-format
+msgid "Employers and schools can confirm any %s certificate with its ID."
+msgstr ""
+"يمكن لأصحاب العمل والمؤسسات التعليمية التأكد من أي شهادة صادرة من %s برقمها."
+
+#: templates/page.php:263 assets/editor.js:1049
+msgid "Certificate ID"
+msgstr "رقم الشهادة"
+
+#: templates/page.php:264
+msgid "Verify"
+msgstr "تحقّق"
+
+#: templates/page.php:266
+msgid "Or scan the QR code printed on the certificate."
+msgstr "أو امسح رمز QR المطبوع على الشهادة."
+
+#: templates/page.php:280
+msgid "Copied"
+msgstr "تم النسخ"
+
+#: assets/editor.js:74
+msgid "Something went wrong. Please try again."
+msgstr "حدث خطأ ما. يُرجى المحاولة مرة أخرى."
+
+#: assets/editor.js:92 assets/editor.js:389 assets/editor.js:1248
+msgid "Letter"
+msgstr "Letter"
+
+#: assets/editor.js:92 assets/editor.js:390 assets/editor.js:1113
+#: assets/editor.js:1249
+msgid "Portrait"
+msgstr "عمودي"
+
+#: assets/editor.js:92 assets/editor.js:390 assets/editor.js:1113
+#: assets/editor.js:1249
+msgid "Landscape"
+msgstr "أفقي"
+
+#: assets/editor.js:118
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: assets/editor.js:146
+msgid "Certificate templates"
+msgstr "قوالب الشهادات"
+
+#: assets/editor.js:147
+msgid ""
+"Design the certificates your students receive for courses and exams. Start "
+"from a ready design or a blank page."
+msgstr ""
+"صمّم الشهادات التي يحصل عليها طلابك في الكورسات والامتحانات. ابدأ من تصميم "
+"جاهز أو من صفحة فارغة."
+
+#: assets/editor.js:149
+msgid "New template"
+msgstr "قالب جديد"
+
+#: assets/editor.js:154
+msgid "Your templates"
+msgstr "قوالبك"
+
+#: assets/editor.js:158
+msgid "Blank template"
+msgstr "قالب فارغ"
+
+#: assets/editor.js:158
+msgid "Start from a simple layout"
+msgstr "ابدأ من تخطيط بسيط"
+
+#: assets/editor.js:170
+msgid "Ready designs"
+msgstr "تصميمات جاهزة"
+
+#: assets/editor.js:172
+msgid "Language"
+msgstr "اللغة"
+
+#: assets/editor.js:173
+msgid "Language of the ready designs"
+msgstr "لغة التصميمات الجاهزة"
+
+#: assets/editor.js:178
+msgid "Filter designs"
+msgstr "تصفية التصميمات"
+
+#: assets/editor.js:182
+msgid "All"
+msgstr "الكل"
+
+#: assets/editor.js:196
+msgid "Edit %s"
+msgstr "تعديل %s"
+
+#: assets/editor.js:198
+msgid "Default"
+msgstr "الافتراضي"
+
+#: assets/editor.js:202
+msgid "Edit"
+msgstr "تعديل"
+
+#: assets/editor.js:204 assets/editor.js:470 assets/editor.js:1316
+#: assets/editor.js:1329
+msgid "Duplicate"
+msgstr "تكرار"
+
+#: assets/editor.js:205 assets/editor.js:499
+msgid "Site default"
+msgstr "الافتراضي للموقع"
+
+#: assets/editor.js:205 assets/editor.js:386 assets/editor.js:499
+msgid "Set as default"
+msgstr "تعيين كافتراضي"
+
+#: assets/editor.js:206 assets/editor.js:248 assets/editor.js:471
+#: assets/editor.js:1317 assets/editor.js:1330
+msgid "Delete"
+msgstr "حذف"
+
+#: assets/editor.js:213
+msgid "Preview %s"
+msgstr "معاينة %s"
+
+#: assets/editor.js:220 assets/editor.js:297
+msgid "Use this design"
+msgstr "استخدم هذا التصميم"
+
+#: assets/editor.js:222 assets/editor.js:293 assets/editor.js:409
+#: assets/editor.js:453
+msgid "Preview"
+msgstr "معاينة"
+
+#: assets/editor.js:237
+msgid "Template duplicated."
+msgstr "تم تكرار القالب."
+
+#: assets/editor.js:243
+msgid "This template is now the site default."
+msgstr "أصبح هذا القالب هو الافتراضي للموقع."
+
+#: assets/editor.js:248
+msgid "Delete this template?"
+msgstr "حذف هذا القالب؟"
+
+#: assets/editor.js:248
+msgid ""
+"“%s” will be removed. Courses and exams that use it fall back to the site "
+"default."
+msgstr ""
+"سيُحذف «%s». الكورسات والامتحانات التي تستخدمه ستعود إلى القالب الافتراضي "
+"للموقع."
+
+#: assets/editor.js:254
+msgid "Template deleted."
+msgstr "تم حذف القالب."
+
+#: assets/editor.js:264
+msgid "A copy of the design was added to your templates."
+msgstr "أُضيفت نسخة من التصميم إلى قوالبك."
+
+#: assets/editor.js:288
+msgid "Sample language"
+msgstr "لغة البيانات التجريبية"
+
+#: assets/editor.js:295
+msgid "Preview with sample data"
+msgstr "معاينة ببيانات تجريبية"
+
+#: assets/editor.js:298 assets/editor.js:480
+msgid "Close"
+msgstr "إغلاق"
+
+#: assets/editor.js:301
+msgid ""
+"The QR code here is a stand-in. Issued certificates carry their own "
+"verification code."
+msgstr "رمز QR هنا للعرض فقط. كل شهادة صادرة تحمل رمز التحقق الخاص بها."
+
+#: assets/editor.js:370
+msgid "Leave without saving?"
+msgstr "المغادرة دون حفظ؟"
+
+#: assets/editor.js:370
+msgid "Your changes to this template will be lost."
+msgstr "ستفقد التغييرات التي أجريتها على هذا القالب."
+
+#: assets/editor.js:370
+msgid "Leave"
+msgstr "مغادرة"
+
+#: assets/editor.js:379
+msgid "Template name"
+msgstr "اسم القالب"
+
+#: assets/editor.js:382
+msgid "Undo (Ctrl+Z)"
+msgstr "تراجع (Ctrl+Z)"
+
+#: assets/editor.js:383
+msgid "Redo (Ctrl+Y)"
+msgstr "إعادة (Ctrl+Y)"
+
+#: assets/editor.js:384 assets/editor.js:474
+msgid "Fit to screen"
+msgstr "ملاءمة للشاشة"
+
+#: assets/editor.js:385
+msgid "Sample data"
+msgstr "بيانات تجريبية"
+
+#: assets/editor.js:387 assets/editor.js:469
+msgid "Save"
+msgstr "حفظ"
+
+#: assets/editor.js:389
+msgid "Paper size"
+msgstr "حجم الورق"
+
+#: assets/editor.js:390 assets/editor.js:1249
+msgid "Orientation"
+msgstr "الاتجاه"
+
+#: assets/editor.js:394 assets/editor.js:427
+msgid "Back to templates"
+msgstr "العودة إلى القوالب"
+
+#: assets/editor.js:397
+msgid "Editor tools"
+msgstr "أدوات المحرر"
+
+#: assets/editor.js:400
+msgid "Background and frame"
+msgstr "الخلفية والإطار"
+
+#: assets/editor.js:402
+msgid "Zoom out"
+msgstr "تصغير"
+
+#: assets/editor.js:404
+msgid "Zoom in"
+msgstr "تكبير"
+
+#: assets/editor.js:414
+msgid "Add and layers"
+msgstr "الإضافة والطبقات"
+
+#: assets/editor.js:415
+msgid "Properties"
+msgstr "الخصائص"
+
+#: assets/editor.js:419
+msgid "Certificate canvas"
+msgstr "لوحة الشهادة"
+
+#: assets/editor.js:425
+msgid "Use a larger screen to design"
+msgstr "استخدم شاشة أكبر للتصميم"
+
+#: assets/editor.js:426
+msgid ""
+"The certificate editor needs a screen at least 900 pixels wide. You can "
+"still browse, duplicate and set templates as default from the list."
+msgstr ""
+"يحتاج محرر الشهادات إلى شاشة لا يقل عرضها عن 900 بكسل. لا يزال بإمكانك تصفح "
+"القوالب وتكرارها وتعيينها كافتراضية من القائمة."
+
+#: assets/editor.js:444
+msgid "More"
+msgstr "المزيد"
+
+#: assets/editor.js:454
+msgid "Duplicate template"
+msgstr "تكرار القالب"
+
+#: assets/editor.js:455 assets/editor.js:477 assets/editor.js:478
+msgid "Keyboard shortcuts"
+msgstr "اختصارات لوحة المفاتيح"
+
+#: assets/editor.js:457
+msgid "Delete template"
+msgstr "حذف القالب"
+
+#: assets/editor.js:469
+msgid "Undo"
+msgstr "تراجع"
+
+#: assets/editor.js:469
+msgid "Redo"
+msgstr "إعادة"
+
+#: assets/editor.js:470
+msgid "Copy and paste"
+msgstr "نسخ ولصق"
+
+#: assets/editor.js:470
+msgid "Select all"
+msgstr "تحديد الكل"
+
+#: assets/editor.js:471
+msgid "Move 0.1%"
+msgstr "تحريك 0.1%"
+
+#: assets/editor.js:471
+msgid "Move 1%"
+msgstr "تحريك 1%"
+
+#: assets/editor.js:472
+msgid "Add to the selection"
+msgstr "إضافة إلى التحديد"
+
+#: assets/editor.js:472
+msgid "Keep the ratio while resizing, 15° steps while rotating"
+msgstr "الحفاظ على النسبة عند تغيير الحجم، والتدوير بخطوات 15°"
+
+#: assets/editor.js:473
+msgid "Move without snapping"
+msgstr "التحريك دون محاذاة تلقائية"
+
+#: assets/editor.js:473
+msgid "Double-click"
+msgstr "نقر مزدوج"
+
+#: assets/editor.js:473
+msgid "Edit text on the canvas"
+msgstr "تعديل النص على اللوحة"
+
+#: assets/editor.js:474
+msgid "Zoom"
+msgstr "التكبير والتصغير"
+
+#: assets/editor.js:474
+msgid "Clear the selection"
+msgstr "إلغاء التحديد"
+
+#: assets/editor.js:490
+msgid "Unsaved changes"
+msgstr "تغييرات غير محفوظة"
+
+#: assets/editor.js:490
+msgid "Saved"
+msgstr "تم الحفظ"
+
+#: assets/editor.js:521
+msgid "Template saved."
+msgstr "تم حفظ القالب."
+
+#: assets/editor.js:587
+msgid "Rotate"
+msgstr "تدوير"
+
+#: assets/editor.js:792 assets/editor.js:831 assets/editor.js:838
+#: assets/editor.js:986 assets/editor.js:1354 assets/editor.js:1355
+#: assets/editor.js:1431
+msgid "Text"
+msgstr "نص"
+
+#: assets/editor.js:826
+msgid "%s added."
+msgstr "تمت إضافة %s."
+
+#: assets/editor.js:831 assets/editor.js:994 assets/editor.js:1375
+msgid "Image"
+msgstr "صورة"
+
+#: assets/editor.js:831 assets/editor.js:995 assets/editor.js:1382
+msgid "Logo"
+msgstr "الشعار"
+
+#: assets/editor.js:831 assets/editor.js:839 assets/editor.js:1119
+#: assets/editor.js:1385
+msgid "Icon"
+msgstr "أيقونة"
+
+#: assets/editor.js:832 assets/editor.js:1002 assets/editor.js:1451
+msgid "Rectangle"
+msgstr "مستطيل"
+
+#: assets/editor.js:832 assets/editor.js:1004 assets/editor.js:1451
+msgid "Ellipse"
+msgstr "شكل بيضاوي"
+
+#: assets/editor.js:832 assets/editor.js:1001 assets/editor.js:1394
+msgid "Line"
+msgstr "خط"
+
+#: assets/editor.js:832 assets/editor.js:997 assets/editor.js:1401
+msgid "QR code"
+msgstr "رمز QR"
+
+#: assets/editor.js:833 assets/editor.js:996 assets/editor.js:1411
+msgid "Signature"
+msgstr "التوقيع"
+
+#: assets/editor.js:833 assets/editor.js:998 assets/editor.js:1116
+#: assets/editor.js:1432
+msgid "Seal"
+msgstr "الختم"
+
+#: assets/editor.js:930
+msgid "Copied."
+msgstr "تم النسخ."
+
+#: assets/editor.js:947
+msgid "The media library is not available here."
+msgstr "مكتبة الوسائط غير متاحة هنا."
+
+#: assets/editor.js:948
+msgid "Choose an image"
+msgstr "اختر صورة"
+
+#: assets/editor.js:948
+msgid "Use this image"
+msgstr "استخدم هذه الصورة"
+
+#: assets/editor.js:951
+msgid "Please choose an image."
+msgstr "يُرجى اختيار صورة."
+
+#: assets/editor.js:962
+msgid "Add"
+msgstr "إضافة"
+
+#: assets/editor.js:962
+msgid "Layers"
+msgstr "الطبقات"
+
+#: assets/editor.js:981
+msgid "Title"
+msgstr "العنوان"
+
+#: assets/editor.js:981
+msgid "Certificate of Achievement"
+msgstr "شهادة إنجاز"
+
+#: assets/editor.js:982 assets/editor.js:1409 assets/editor.js:1416
+msgid "Name"
+msgstr "الاسم"
+
+#: assets/editor.js:983 assets/editor.js:1272
+msgid "Body text"
+msgstr "النص الأساسي"
+
+#: assets/editor.js:983
+msgid "has successfully completed the course"
+msgstr "قد أتمّ بنجاح الكورس"
+
+#: assets/editor.js:984
+msgid "Small text"
+msgstr "نص صغير"
+
+#: assets/editor.js:992
+msgid "Certificate data"
+msgstr "بيانات الشهادة"
+
+#: assets/editor.js:992
+msgid ""
+"Each field is filled in for every student when the certificate is issued."
+msgstr "يُملأ كل حقل ببيانات كل طالب عند إصدار الشهادة."
+
+#: assets/editor.js:993
+msgid "Pictures and marks"
+msgstr "الصور والعلامات"
+
+#: assets/editor.js:1000
+msgid "Shapes"
+msgstr "الأشكال"
+
+#: assets/editor.js:1003
+msgid "Rounded"
+msgstr "مستدير الزوايا"
+
+#: assets/editor.js:1005
+msgid "Filled box"
+msgstr "مربع ممتلئ"
+
+#: assets/editor.js:1007 assets/editor.js:1013
+msgid "Icons"
+msgstr "الأيقونات"
+
+#: assets/editor.js:1012
+msgid "Search icons"
+msgstr "البحث في الأيقونات"
+
+#: assets/editor.js:1029
+msgid "No icons match."
+msgstr "لا توجد أيقونات مطابقة."
+
+#: assets/editor.js:1029
+msgid "%d icons, type to narrow the list."
+msgstr "%d أيقونة، اكتب لتضييق القائمة."
+
+#: assets/editor.js:1030
+msgid "The full icon set is not installed; a few basic icons are offered."
+msgstr ""
+"مجموعة الأيقونات الكاملة غير مثبّتة؛ تتوفر بعض الأيقونات الأساسية فقط."
+
+#: assets/editor.js:1047
+msgid "Student name"
+msgstr "اسم الطالب"
+
+#: assets/editor.js:1047
+msgid "Course title"
+msgstr "عنوان الكورس"
+
+#: assets/editor.js:1047
+msgid "Exam title"
+msgstr "عنوان الامتحان"
+
+#: assets/editor.js:1048
+msgid "Course or exam title"
+msgstr "عنوان الكورس أو الامتحان"
+
+#: assets/editor.js:1049
+msgid "Signer name"
+msgstr "اسم الموقّع"
+
+#: assets/editor.js:1050
+msgid "Site name"
+msgstr "اسم الموقع"
+
+#: assets/editor.js:1050
+msgid "Verification link"
+msgstr "رابط التحقق"
+
+#: assets/editor.js:1050
+msgid "Issue date, long"
+msgstr "تاريخ الإصدار (صيغة طويلة)"
+
+#: assets/editor.js:1055
+msgid "Layers, top first"
+msgstr "الطبقات، من الأعلى إلى الأسفل"
+
+#: assets/editor.js:1068
+msgid "Show"
+msgstr "إظهار"
+
+#: assets/editor.js:1068
+msgid "Hide"
+msgstr "إخفاء"
+
+#: assets/editor.js:1069 assets/editor.js:1328
+msgid "Unlock"
+msgstr "فتح القفل"
+
+#: assets/editor.js:1069 assets/editor.js:1328
+msgid "Lock"
+msgstr "قفل"
+
+#: assets/editor.js:1072
+msgid "Layer name"
+msgstr "اسم الطبقة"
+
+#: assets/editor.js:1103
+msgid "Drag to change the order. Double-click a name to rename it."
+msgstr "اسحب لتغيير الترتيب. انقر نقرًا مزدوجًا على الاسم لإعادة تسميته."
+
+#: assets/editor.js:1105
+msgid "Nothing on the certificate yet."
+msgstr "لا يوجد شيء على الشهادة بعد."
+
+#: assets/editor.js:1113
+msgid "Classic"
+msgstr "كلاسيكي"
+
+#: assets/editor.js:1114
+msgid "Modern"
+msgstr "عصري"
+
+#: assets/editor.js:1114
+msgid "Serif"
+msgstr "خط مذيّل"
+
+#: assets/editor.js:1114
+msgid "Sans serif"
+msgstr "خط بسيط"
+
+#: assets/editor.js:1115
+msgid "Dark"
+msgstr "داكن"
+
+#: assets/editor.js:1115
+msgid "Light"
+msgstr "فاتح"
+
+#: assets/editor.js:1115
+msgid "Minimal"
+msgstr "بسيط"
+
+#: assets/editor.js:1116
+msgid "Elegant"
+msgstr "أنيق"
+
+#: assets/editor.js:1116
+msgid "Gold"
+msgstr "ذهبي"
+
+#: assets/editor.js:1117
+msgid "Arabic"
+msgstr "عربي"
+
+#: assets/editor.js:1117
+msgid "Navy"
+msgstr "كحلي"
+
+#: assets/editor.js:1118
+msgid "Clean"
+msgstr "نظيف"
+
+#: assets/editor.js:1118
+msgid "Brand colours"
+msgstr "ألوان العلامة"
+
+#: assets/editor.js:1118
+msgid "Award"
+msgstr "جائزة"
+
+#: assets/editor.js:1120
+msgid "Academy"
+msgstr "أكاديمية"
+
+#: assets/editor.js:1120
+msgid "Achievement"
+msgstr "إنجاز"
+
+#: assets/editor.js:1120
+msgid "Participation"
+msgstr "مشاركة"
+
+#: assets/editor.js:1167 assets/editor.js:1178 assets/editor.js:1260
+#: assets/editor.js:1265
+msgid "None"
+msgstr "بلا"
+
+#: assets/editor.js:1167
+msgid "%s, hex code"
+msgstr "%s، كود hex"
+
+#: assets/editor.js:1177
+msgid "%s swatches"
+msgstr "عيّنات %s"
+
+#: assets/editor.js:1180
+msgid "Brand"
+msgstr "العلامة التجارية"
+
+#: assets/editor.js:1188
+msgid "Insert a data field"
+msgstr "إدراج حقل بيانات"
+
+#: assets/editor.js:1247
+msgid "Paper"
+msgstr "الورق"
+
+#: assets/editor.js:1248 assets/editor.js:1358
+msgid "Size"
+msgstr "الحجم"
+
+#: assets/editor.js:1252 assets/editor.js:1404
+msgid "Background"
+msgstr "الخلفية"
+
+#: assets/editor.js:1253 assets/editor.js:1369 assets/editor.js:1386
+#: assets/editor.js:1395 assets/editor.js:1403 assets/editor.js:1420
+#: assets/editor.js:1434
+msgid "Colour"
+msgstr "اللون"
+
+#: assets/editor.js:1254
+msgid "Picture"
+msgstr "الصورة"
+
+#: assets/editor.js:1256
+msgid "Replace"
+msgstr "استبدال"
+
+#: assets/editor.js:1256
+msgid "Choose"
+msgstr "اختيار"
+
+#: assets/editor.js:1257 assets/editor.js:1414
+msgid "Remove"
+msgstr "إزالة"
+
+#: assets/editor.js:1259 assets/editor.js:1443
+msgid "Fit"
+msgstr "ملاءمة"
+
+#: assets/editor.js:1259 assets/editor.js:1443 assets/editor.js:1452
+msgid "Fill"
+msgstr "ملء"
+
+#: assets/editor.js:1260
+msgid "Pattern"
+msgstr "النقش"
+
+#: assets/editor.js:1260
+msgid "Dots"
+msgstr "نقاط"
+
+#: assets/editor.js:1260
+msgid "Lines"
+msgstr "خطوط"
+
+#: assets/editor.js:1260
+msgid "Grid"
+msgstr "شبكة"
+
+#: assets/editor.js:1260
+msgid "Guilloche"
+msgstr "جيلوش"
+
+#: assets/editor.js:1260
+msgid "Waves"
+msgstr "تموّجات"
+
+#: assets/editor.js:1261
+msgid "Pattern colour"
+msgstr "لون النقش"
+
+#: assets/editor.js:1262
+msgid "Pattern strength"
+msgstr "وضوح النقش"
+
+#: assets/editor.js:1264
+msgid "Frame"
+msgstr "الإطار"
+
+#: assets/editor.js:1265 assets/editor.js:1397
+msgid "Style"
+msgstr "النمط"
+
+#: assets/editor.js:1265
+msgid "Thin"
+msgstr "رفيع"
+
+#: assets/editor.js:1265
+msgid "Double"
+msgstr "مزدوج"
+
+#: assets/editor.js:1265
+msgid "Corners"
+msgstr "زوايا"
+
+#: assets/editor.js:1265
+msgid "Ornate"
+msgstr "مزخرف"
+
+#: assets/editor.js:1265
+msgid "Inset"
+msgstr "داخلي"
+
+#: assets/editor.js:1265
+msgid "Frame style"
+msgstr "نمط الإطار"
+
+#: assets/editor.js:1266
+msgid "Frame colour"
+msgstr "لون الإطار"
+
+#: assets/editor.js:1267 assets/editor.js:1396
+msgid "Thickness"
+msgstr "السُمك"
+
+#: assets/editor.js:1268
+msgid "Distance from edge"
+msgstr "المسافة من الحافة"
+
+#: assets/editor.js:1270
+msgid "Fonts"
+msgstr "الخطوط"
+
+#: assets/editor.js:1271
+msgid "Headings"
+msgstr "العناوين"
+
+#: assets/editor.js:1273
+msgid "Changing a font here also changes the texts that use the previous one."
+msgstr "تغيير الخط هنا يغيّر أيضًا النصوص التي تستخدم الخط السابق."
+
+#: assets/editor.js:1276
+msgid "Use it"
+msgstr "طريقة الاستخدام"
+
+#: assets/editor.js:1277
+msgid ""
+"Pick this template in a course or exam’s certificate settings, or make it "
+"the site default."
+msgstr ""
+"اختر هذا القالب من إعدادات الشهادة في الكورس أو الامتحان، أو اجعله القالب "
+"الافتراضي للموقع."
+
+#: assets/editor.js:1292
+msgid "Align left"
+msgstr "محاذاة لليسار"
+
+#: assets/editor.js:1293
+msgid "Align centre"
+msgstr "توسيط أفقي"
+
+#: assets/editor.js:1294
+msgid "Align right"
+msgstr "محاذاة لليمين"
+
+#: assets/editor.js:1295
+msgid "Align top"
+msgstr "محاذاة للأعلى"
+
+#: assets/editor.js:1296
+msgid "Align middle"
+msgstr "توسيط رأسي"
+
+#: assets/editor.js:1297
+msgid "Align bottom"
+msgstr "محاذاة للأسفل"
+
+#: assets/editor.js:1301
+msgid "Space across"
+msgstr "توزيع أفقي"
+
+#: assets/editor.js:1302
+msgid "Space down"
+msgstr "توزيع رأسي"
+
+#: assets/editor.js:1305
+msgid "Bring to front"
+msgstr "إحضار إلى الأمام"
+
+#: assets/editor.js:1306
+msgid "Bring forward"
+msgstr "تقديم للأمام"
+
+#: assets/editor.js:1307
+msgid "Send backward"
+msgstr "إرجاع للخلف"
+
+#: assets/editor.js:1308
+msgid "Send to back"
+msgstr "إرسال إلى الخلف"
+
+#: assets/editor.js:1310
+msgid "Aligns to the selection."
+msgstr "تتم المحاذاة بالنسبة إلى العناصر المحددة."
+
+#: assets/editor.js:1310
+msgid "Aligns to the page."
+msgstr "تتم المحاذاة بالنسبة إلى الصفحة."
+
+#: assets/editor.js:1311
+msgid "Arrange"
+msgstr "الترتيب"
+
+#: assets/editor.js:1315
+msgid "%d selected"
+msgstr "المحدد: %d"
+
+#: assets/editor.js:1320
+msgid "Appearance"
+msgstr "المظهر"
+
+#: assets/editor.js:1321 assets/editor.js:1342
+msgid "Opacity"
+msgstr "الشفافية"
+
+#: assets/editor.js:1332
+msgid "This item is locked. Unlock it to move or change it."
+msgstr "هذا العنصر مقفل. افتح قفله لتحريكه أو تغييره."
+
+#: assets/editor.js:1334
+msgid "Position and size"
+msgstr "الموضع والحجم"
+
+#: assets/editor.js:1338
+msgid "W"
+msgstr "ع"
+
+#: assets/editor.js:1339
+msgid "H"
+msgstr "ط"
+
+#: assets/editor.js:1341
+msgid "Rotation"
+msgstr "الدوران"
+
+#: assets/editor.js:1355
+msgid "Insert a field at the cursor:"
+msgstr "أدرج حقلًا عند موضع المؤشر:"
+
+#: assets/editor.js:1356
+msgid "Type"
+msgstr "تنسيق النص"
+
+#: assets/editor.js:1357 assets/editor.js:1418 assets/editor.js:1437
+msgid "Font"
+msgstr "الخط"
+
+#: assets/editor.js:1359
+msgid "Weight"
+msgstr "السُمك"
+
+#: assets/editor.js:1359
+msgid "Regular"
+msgstr "عادي"
+
+#: assets/editor.js:1359
+msgid "Medium"
+msgstr "متوسط"
+
+#: assets/editor.js:1359
+msgid "Semibold"
+msgstr "شبه عريض"
+
+#: assets/editor.js:1359
+msgid "Bold"
+msgstr "عريض"
+
+#: assets/editor.js:1359
+msgid "Extra bold"
+msgstr "عريض جدًا"
+
+#: assets/editor.js:1361
+msgid "Align text left"
+msgstr "محاذاة النص لليسار"
+
+#: assets/editor.js:1361
+msgid "Centre text"
+msgstr "توسيط النص"
+
+#: assets/editor.js:1361
+msgid "Align text right"
+msgstr "محاذاة النص لليمين"
+
+#: assets/editor.js:1361
+msgid "Text alignment"
+msgstr "محاذاة النص"
+
+#: assets/editor.js:1362
+msgid "Top"
+msgstr "أعلى"
+
+#: assets/editor.js:1362
+msgid "Middle"
+msgstr "وسط"
+
+#: assets/editor.js:1362
+msgid "Bottom"
+msgstr "أسفل"
+
+#: assets/editor.js:1362
+msgid "Vertical position"
+msgstr "الموضع الرأسي"
+
+#: assets/editor.js:1365
+msgid "Italic"
+msgstr "مائل"
+
+#: assets/editor.js:1366
+msgid "Upper case"
+msgstr "أحرف كبيرة"
+
+#: assets/editor.js:1367 assets/editor.js:1422
+msgid "Auto"
+msgstr "تلقائي"
+
+#: assets/editor.js:1367
+msgid "RTL"
+msgstr "من اليمين"
+
+#: assets/editor.js:1367
+msgid "LTR"
+msgstr "من اليسار"
+
+#: assets/editor.js:1367
+msgid "Text direction"
+msgstr "اتجاه النص"
+
+#: assets/editor.js:1370
+msgid "Line height"
+msgstr "ارتفاع السطر"
+
+#: assets/editor.js:1371
+msgid "Letter spacing"
+msgstr "تباعد الأحرف"
+
+#: assets/editor.js:1377
+msgid "Replace image"
+msgstr "استبدال الصورة"
+
+#: assets/editor.js:1377
+msgid "Choose image"
+msgstr "اختر صورة"
+
+#: assets/editor.js:1382
+msgid "Shows the site logo from your design settings."
+msgstr "يعرض شعار الموقع من إعدادات التصميم."
+
+#: assets/editor.js:1382
+msgid "No site logo is set yet. Add one in your design settings."
+msgstr "لم يتم تعيين شعار للموقع بعد. أضف شعارًا من إعدادات التصميم."
+
+#: assets/editor.js:1387
+msgid "Filled"
+msgstr "ممتلئ"
+
+#: assets/editor.js:1397
+msgid "Solid"
+msgstr "متصل"
+
+#: assets/editor.js:1397
+msgid "Dashed"
+msgstr "متقطع"
+
+#: assets/editor.js:1397
+msgid "Dotted"
+msgstr "منقّط"
+
+#: assets/editor.js:1402
+msgid ""
+"Opens the certificate’s verification page. The real code is drawn when a "
+"certificate is issued."
+msgstr "يفتح صفحة التحقق من الشهادة. يُنشأ الرمز الحقيقي عند إصدار الشهادة."
+
+#: assets/editor.js:1405
+msgid "Quiet zone"
+msgstr "هامش حول الرمز"
+
+#: assets/editor.js:1409 assets/editor.js:1416
+msgid "Role"
+msgstr "الصفة"
+
+#: assets/editor.js:1413
+msgid "Replace signature"
+msgstr "استبدال التوقيع"
+
+#: assets/editor.js:1413
+msgid "Choose signature image"
+msgstr "اختيار صورة التوقيع"
+
+#: assets/editor.js:1419
+msgid "Text size"
+msgstr "حجم النص"
+
+#: assets/editor.js:1421
+msgid "Line above the name"
+msgstr "خط فوق الاسم"
+
+#: assets/editor.js:1422
+msgid "Light ink on dark"
+msgstr "حبر فاتح على الخلفية الداكنة"
+
+#: assets/editor.js:1422
+msgid "Always"
+msgstr "دائمًا"
+
+#: assets/editor.js:1422
+msgid "Never"
+msgstr "أبدًا"
+
+#: assets/editor.js:1426
+msgid "Seal style"
+msgstr "نمط الختم"
+
+#: assets/editor.js:1429
+msgid "Style %d"
+msgstr "النمط %d"
+
+#: assets/editor.js:1435
+msgid "Text around the seal"
+msgstr "النص حول الختم"
+
+#: assets/editor.js:1444 assets/editor.js:1455
+msgid "Corner radius"
+msgstr "نصف قطر الزاوية"
+
+#: assets/editor.js:1445
+msgid "Border"
+msgstr "الحدود"
+
+#: assets/editor.js:1446
+msgid "Border colour"
+msgstr "لون الحدود"
+
+#: assets/editor.js:1447
+msgid "Black and white"
+msgstr "أبيض وأسود"
+
+#: assets/editor.js:1453
+msgid "Outline"
+msgstr "الحد الخارجي"
+
+#: assets/editor.js:1454
+msgid "Outline width"
+msgstr "سُمك الحد الخارجي"

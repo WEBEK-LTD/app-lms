@@ -737,9 +737,13 @@ class Yallapp_Adapter extends Base_Adapter implements Store_Enrolment, Woo_Cours
 		}
 		$items = array();
 		foreach ( Certificates::for_user( $user_id ) as $row ) {
+			$title   = get_the_title( (int) $row['course_id'] );
 			$items[] = array(
 				'course_id'    => (int) $row['course_id'],
-				'course_title' => get_the_title( (int) $row['course_id'] ),
+				'course_title' => $title,
+				'kind'         => Certificates::is_exam( $row ) ? 'exam' : 'course',
+				'title'        => $title,
+				'code'         => (string) $row['code'],
 				'url'          => Certificates::url( $row['code'] ),
 				'issued_at'    => self::iso( $row['issued_at'] ),
 			);

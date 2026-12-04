@@ -1,0 +1,38 @@
+/**
+ * Yalla Exams admin screens of the public surfaces: exam popups, exam
+ * chains and exam requests. Built on the core admin look (its tokens and
+ * yl-* parts); logical properties for right-to-left.
+ */
+
+.yxa-form { display: grid; gap: 16px; max-width: 980px; }
+.yxa-sec { display: grid; gap: 0; }
+.yxa-h2 { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.yxa-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; position: sticky; bottom: 0; padding-block: 12px; background: var(--bg, transparent); z-index: 2; }
+.yxa-code { display: inline-block; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--chip); color: var(--ink); font-size: 13px; user-select: all; }
+.yxa-inline { display: inline; margin: 0; }
+.yxa-form [hidden] { display: none !important; }
+
+/* The chain's exams. */
+.yxa-chain { list-style: none; margin: 6px 0 12px; padding: 0; display: grid; gap: 6px; counter-reset: none; }
+.yxa-chain-i { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--input, var(--bg)); }
+.yxa-chain-n { display: inline-grid; place-items: center; min-width: 26px; height: 26px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); font-weight: 700; font-size: 12px; font-variant-numeric: tabular-nums; }
+.yxa-chain-t { flex: 1; min-width: 0; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; }
+.yxa-chain-i .yl-btn:disabled { opacity: .35; }
+.yxa-chain-empty { padding: 14px; text-align: center; color: var(--mut); border: 1px dashed var(--line); border-radius: 10px; }
+.yxa-add { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.yxa-add .yl-field { flex: 1 1 260px; max-width: 460px; }
+
+/* Requests. */
+.yxa-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.yxa-req { display: grid; gap: 10px; }
+.yxa-req-hd { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.yxa-req-hd > div { display: grid; gap: 2px; min-width: 0; }
+.yxa-req-t { font-size: 15px; color: var(--ink); }
+.yxa-req-d { margin: 0; color: var(--ink-2, var(--ink)); white-space: pre-line; }
+.yxa-req-qs summary { cursor: pointer; color: var(--brand); font-weight: 600; }
+.yxa-req-qs ol { margin: 10px 0 0; padding-inline-start: 22px; display: grid; gap: 10px; }
+.yxa-req-qs li p { margin: 4px 0; }
+.yxa-ans { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; }
+.yxa-ans li { display: flex; align-items: center; gap: 6px; color: var(--mut); }
+.yxa-ans li.is-ok { color: var(--ok); font-weight: 600; }
+.yxa-req-act { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }

@@ -103,7 +103,10 @@ final class Plugin {
 		if ( class_exists( '\\YallaLMS\\Marketing\\Campaigns' ) ) {
 			( new \YallaLMS\Marketing\Campaigns() )->register();
 		}
-		( new \YallaLMS\Exams\Exams() )->register();
+		// Exams: the Yalla Exams plugin runs them when it is active (YallaLMS\Exams\* then point to it).
+		if ( ! defined( 'YALLA_EXAMS_VERSION' ) ) {
+			( new \YallaLMS\Exams\Exams() )->register();
+		}
 		( new \YallaLMS\Integrations\Yallapp_Bridge() )->register();
 		( new Notifier() )->register();
 		( new Emails() )->register();

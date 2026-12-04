@@ -167,12 +167,14 @@
     // Settings › Advanced › Gutenberg Editor: the block editor is offered when it is on (or already in use for this course).
     if (B.gutenberg !== false || mode === 'gutenberg') modes.push(['gutenberg', __('Block editor', 'yalla-lms')]);
     if (B.elementor) modes.push(['elementor', 'Elementor']);
+    if (B.yallaEditor || mode === 'yalla') modes.push(['yalla', __('Yalla Editor', 'yalla-lms')]);
     var tools = [['bold', 'bold'], ['italic', 'italic'], ['underline', 'underline'], ['insertUnorderedList', 'list'], ['insertOrderedList', 'list-ordered'], ['link', 'link'], ['image', 'image']];
     var bar = '<div class="yb-ed-bar"><div class="yb-ed-tools">' + (mode === 'classic' ? tools.map(function (t) { return '<button type="button" data-cmd="' + t[0] + '" aria-label="' + esc(t[0]) + '">' + icon(t[1], 17) + '</button>'; }).join('') : '') + '</div>' +
       '<div class="yb-seg sm">' + modes.map(function (m) { return '<button type="button" class="' + (mode === m[0] ? 'on' : '') + '" data-seg="settings.editor" data-v="' + m[0] + '">' + esc(m[1]) + '</button>'; }).join('') + '</div></div>';
     if (mode === 'classic') return '<div class="yb-ed">' + bar + '<div class="yb-ed-area" contenteditable="true" data-editor data-bind-html="' + path + '" data-ph="' + esc(__('What will students get from this course? Who teaches it, and how?', 'yalla-lms')) + '" role="textbox" aria-multiline="true"></div></div>';
-    var link = mode === 'elementor' ? B.editLink.replace('action=edit', 'action=elementor') + S.c.id : B.editLink + S.c.id;
-    return '<div class="yb-ed">' + bar + '<div class="yb-ed-ext">' + icon('sparkles', 20) + '<div><b>' + esc(mode === 'elementor' ? __('The description is designed in Elementor', 'yalla-lms') : __('The description is written in the block editor', 'yalla-lms')) + '</b><span>' + esc(__('Save first, then open the editor in a new tab.', 'yalla-lms')) + '</span></div><a class="yb-btn" href="' + esc(link) + '" target="_blank" rel="noopener" data-a="save-before-open">' + esc(__('Open editor', 'yalla-lms')) + '</a></div></div>';
+    var link = mode === 'elementor' ? B.editLink.replace('action=edit', 'action=elementor') + S.c.id : (mode === 'yalla' ? B.editLink.replace('action=edit', 'action=yalla_editor') + S.c.id : B.editLink + S.c.id);
+    var what = mode === 'elementor' ? __('The description is designed in Elementor', 'yalla-lms') : (mode === 'yalla' ? __('The description is designed in Yalla Editor', 'yalla-lms') : __('The description is written in the block editor', 'yalla-lms'));
+    return '<div class="yb-ed">' + bar + '<div class="yb-ed-ext">' + icon('sparkles', 20) + '<div><b>' + esc(what) + '</b><span>' + esc(__('Save first, then open the editor in a new tab.', 'yalla-lms')) + '</span></div><a class="yb-btn" href="' + esc(link) + '" target="_blank" rel="noopener" data-a="save-before-open">' + esc(__('Open editor', 'yalla-lms')) + '</a></div></div>';
   }
 
   function settingsTab() {

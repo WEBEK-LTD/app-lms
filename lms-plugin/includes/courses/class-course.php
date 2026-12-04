@@ -112,7 +112,7 @@ final class Course {
 					$s[ $k ] = in_array( $v, array( 'one_time', 'subscription', 'both', 'membership', 'all' ), true ) ? $v : 'one_time';
 					break;
 				case 'editor':
-					$s[ $k ] = in_array( $v, array( 'classic', 'gutenberg', 'elementor' ), true ) ? $v : 'classic';
+					$s[ $k ] = in_array( $v, array( 'classic', 'gutenberg', 'elementor', 'yalla' ), true ) ? $v : 'classic';
 					break;
 				case 'price':
 				case 'sale_price':
@@ -180,6 +180,10 @@ final class Course {
 		}
 		if ( $s['enrol_start'] && $s['enrol_end'] && strtotime( $s['enrol_end'] ) <= strtotime( $s['enrol_start'] ) ) {
 			return new \WP_Error( 'enrol_end', __( 'Enrolment has to close after it opens.', 'yalla-lms' ), array( 'field' => 'enrol_end' ) );
+		}
+		// Another editor chosen for the description: the course shows its own text again, not a Yalla Editor layout (which is kept).
+		if ( 'yalla' !== $s['editor'] && function_exists( 'yalla_editor_is_built' ) && yalla_editor_is_built( $course_id ) ) {
+			delete_post_meta( $course_id, '_yalla_editor' );
 		}
 		$author             = (int) get_post_field( 'post_author', $course_id );
 		$s['instructors']   = array_values( array_diff( $s['instructors'], array( $author ) ) );

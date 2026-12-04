@@ -629,8 +629,17 @@ final class Languages {
 		if ( ! isset( $_GET['lang'] ) || '' === (string) get_option( 'permalink_structure' ) || is_admin() || 'get' !== ( isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : 'get' ) ) {
 			return;
 		}
-		$url = self::url_for( self::current() );
-		wp_safe_redirect( remove_query_arg( 'lang', $url ), 302 );
+		$url = remove_query_arg( 'lang', self::url_for( self::current() ) );
+		// The rest of the query string goes along (?yalla_paid=1, a filter, a page…).
+		$query = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_parse_url( (string) wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_QUERY ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- parsed and re-encoded below.
+		if ( '' !== $query ) {
+			parse_str( $query, $args );
+			unset( $args['lang'] );
+			if ( $args ) {
+				$url = add_query_arg( map_deep( $args, 'rawurlencode' ), $url );
+			}
+		}
+		wp_safe_redirect( $url, 302 );
 		exit;
 	}
 

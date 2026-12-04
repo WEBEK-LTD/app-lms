@@ -1,0 +1,9 @@
+{
+	"ibm-plex-sans-arabic": { "label": "IBM Plex Sans Arabic", "regular": "IBMPlexSansArabic-Regular.ttf", "bold": "IBMPlexSansArabic-Bold.ttf", "scripts": [ "arabic", "latin" ], "css_family": "ycd-ibm-plex-sans-arabic", "style": "sans", "fallback": [ "inter", "dejavu" ], "license": "OFL-IBMPlexSansArabic.txt" },
+	"cairo": { "label": "Cairo", "regular": "Cairo-Regular.ttf", "bold": "Cairo-Bold.ttf", "scripts": [ "arabic", "latin" ], "css_family": "ycd-cairo", "style": "sans", "fallback": [ "inter", "dejavu" ], "license": "OFL-Cairo.txt" },
+	"noto-naskh-arabic": { "label": "Noto Naskh Arabic", "regular": "NotoNaskhArabic-Regular.ttf", "bold": "NotoNaskhArabic-Bold.ttf", "scripts": [ "arabic" ], "css_family": "ycd-noto-naskh-arabic", "style": "serif", "fallback": [ "playfair", "dejavu" ], "license": "OFL-NotoNaskhArabic.txt" },
+	"amiri": { "label": "Amiri", "regular": "Amiri-Regular.ttf", "bold": "Amiri-Bold.ttf", "scripts": [ "arabic", "latin" ], "css_family": "ycd-amiri", "style": "serif", "fallback": [ "dejavu" ], "license": "OFL-Amiri.txt" },
+	"inter": { "label": "Inter", "regular": "Inter-Regular.ttf", "bold": "Inter-Bold.ttf", "scripts": [ "latin" ], "css_family": "ycd-inter", "style": "sans", "fallback": [ "ibm-plex-sans-arabic", "dejavu" ], "license": "OFL-Inter.txt" },
+	"playfair": { "label": "Playfair Display", "regular": "PlayfairDisplay-Regular.ttf", "bold": "PlayfairDisplay-Bold.ttf", "scripts": [ "latin" ], "css_family": "ycd-playfair", "style": "serif", "fallback": [ "noto-naskh-arabic", "dejavu" ], "license": "OFL-PlayfairDisplay.txt" },
+	"dejavu": { "label": "DejaVu Sans", "regular": "DejaVuSans.ttf", "bold": "DejaVuSans-Bold.ttf", "scripts": [ "arabic", "latin" ], "css_family": "ycd-dejavu", "style": "sans", "fallback": [], "license": "DejaVu-LICENSE.txt" }
+}

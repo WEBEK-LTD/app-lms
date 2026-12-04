@@ -26,6 +26,8 @@
 		<properties>
 			<property name="text_domain" type="array">
 				<element value="yalla-lms"/>
+				<!-- The certificate designer (includes/cert-designer, shared with Yalla Exams). -->
+				<element value="yalla-cert"/>
 			</property>
 		</properties>
 	</rule>
@@ -35,6 +37,8 @@
 			<property name="prefixes" type="array">
 				<element value="yalla_lms"/>
 				<element value="YallaLMS"/>
+				<element value="yalla_cert"/>
+				<element value="Yalla\CertDesigner"/>
 			</property>
 		</properties>
 	</rule>

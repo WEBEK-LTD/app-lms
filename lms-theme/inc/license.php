@@ -105,11 +105,35 @@ function yalla_theme_lic_same_site( $a, $b ) {
  * @return object|null YallaLMS\License\License_Client.
  */
 function yalla_theme_lic_plugin() {
-	if ( ! function_exists( 'yalla_lms' ) || ! is_callable( array( yalla_lms(), 'license' ) ) ) {
+	return yalla_theme_lic_plugin_of( yalla_theme_lic_plugin_from() );
+}
+
+/**
+ * Which plugin's code the theme can follow: Yalla LMS first, else Yalla
+ * Exams on its own (a bundle code activated there may include the theme).
+ *
+ * @return string yalla_lms | yalla_exams | ''
+ */
+function yalla_theme_lic_plugin_from() {
+	if ( yalla_theme_lic_plugin_of( 'yalla_lms' ) ) {
+		return 'yalla_lms';
+	}
+	return yalla_theme_lic_plugin_of( 'yalla_exams' ) ? 'yalla_exams' : '';
+}
+
+/**
+ * A plugin's licence object, when that plugin is active and has a code.
+ *
+ * @param string $from yalla_lms | yalla_exams.
+ * @return object|null
+ */
+function yalla_theme_lic_plugin_of( $from ) {
+	$fn = 'yalla_lms' === $from ? 'yalla_lms' : ( 'yalla_exams' === $from ? 'yalla_exams' : '' );
+	if ( '' === $fn || ! function_exists( $fn ) || ! is_callable( array( $fn(), 'license' ) ) ) {
 		return null;
 	}
-	$l = yalla_lms()->license();
-	return $l && method_exists( $l, 'owns' ) && $l->has_key() ? $l : null;
+	$l = $fn()->license();
+	return $l && method_exists( $l, 'owns' ) && method_exists( $l, 'has_key' ) && $l->has_key() ? $l : null;
 }
 
 /**
@@ -346,7 +370,7 @@ function yalla_theme_lic_save( array $r ) {
 	$st = array(
 		'status'     => isset( $r['status'] ) && in_array( $r['status'], array( 'active', 'expired', 'suspended', 'invalid' ), true ) ? $r['status'] : 'invalid',
 		'source'     => isset( $r['source'] ) && in_array( $r['source'], array( 'plan', 'addon', 'purchase' ), true ) ? $r['source'] : null,
-		'products'   => array_values( array_intersect( array( 'yalla_lms', 'yalla_theme' ), array_map( 'strval', (array) ( isset( $r['products'] ) ? $r['products'] : array() ) ) ) ),
+		'products'   => array_values( array_intersect( array( 'yalla_lms', 'yalla_theme', 'yalla_exams' ), array_map( 'strval', (array) ( isset( $r['products'] ) ? $r['products'] : array() ) ) ) ),
 		'expires_at' => isset( $r['expires_at'] ) ? sanitize_text_field( (string) $r['expires_at'] ) : null,
 		'checked_at' => time(),
 		'message'    => null,
@@ -700,7 +724,7 @@ function yalla_theme_lic_offer( $key ) {
 	};
 	$host  = (string) wp_parse_url( yalla_theme_lic_site(), PHP_URL_HOST );
 	foreach ( is_array( $data ) && isset( $data['items'] ) && is_array( $data['items'] ) ? $data['items'] : array() as $it ) {
-		if ( ! is_array( $it ) || ! isset( $it['product'] ) || ! in_array( $it['product'], array( 'bundle', 'yalla_lms', 'yalla_theme' ), true ) ) {
+		if ( ! is_array( $it ) || ! isset( $it['product'] ) || ! in_array( $it['product'], array( 'bundle', 'yalla_lms', 'yalla_theme', 'yalla_exams' ), true ) ) {
 			continue;
 		}
 		$price = $money( $it['price'] ?? null );
@@ -781,6 +805,7 @@ function yalla_theme_lic_screen() {
 	$names   = array(
 		'yalla_lms'   => __( 'Yalla LMS', 'yalla' ),
 		'yalla_theme' => __( 'Yalla theme', 'yalla' ),
+		'yalla_exams' => __( 'Yalla Exams', 'yalla' ),
 	);
 	$lab     = isset( $labels[ $state ] ) ? $labels[ $state ] : $labels['none'];
 	$key     = yalla_theme_lic_key();
@@ -788,7 +813,7 @@ function yalla_theme_lic_screen() {
 	?>
 <div class="wrap ylic" dir="<?php echo is_rtl() ? 'rtl' : 'ltr'; ?>">
 	<h1><?php esc_html_e( 'Yalla theme licence', 'yalla' ); ?></h1>
-	<p class="ylic-lead"><?php esc_html_e( 'The Yalla theme is for Yallapp customers. It comes with the Yallapp Business plan, with Yalla LMS, or on its own, and runs with the activation code from your Yallapp dashboard.', 'yalla' ); ?></p>
+	<p class="ylic-lead"><?php esc_html_e( 'The Yalla theme comes from Yallapp: with some app plans, with Yalla LMS, or on its own, with no app needed. It runs with the activation code from yallapp.com.tr › Your account › Downloads and codes.', 'yalla' ); ?></p>
 	<?php if ( is_array( $flash ) && '' !== $flash[1] ) : ?>
 	<div class="notice notice-<?php echo 'error' === $flash[0] ? 'error' : 'success'; ?>"><p><?php echo esc_html( $flash[1] ); ?></p></div>
 	<?php endif; ?>
@@ -800,9 +825,17 @@ function yalla_theme_lic_screen() {
 		</div>
 		<dl class="ylic-dl">
 			<?php if ( $shared ) : ?>
+				<?php if ( 'yalla_exams' === yalla_theme_lic_plugin_from() ) : ?>
+			<dt><?php esc_html_e( 'Code', 'yalla' ); ?></dt><dd><?php esc_html_e( 'The Yalla Exams code on this site', 'yalla' ); ?>
+					<?php if ( class_exists( '\\YallaExams\\Core\\Admin' ) ) : ?>
+				· <a href="<?php echo esc_url( \YallaExams\Core\Admin::url( 'exams-license' ) ); ?>"><?php esc_html_e( 'Yalla Exams licence', 'yalla' ); ?></a>
+					<?php endif; ?>
+			</dd>
+			<?php else : ?>
 			<dt><?php esc_html_e( 'Code', 'yalla' ); ?></dt><dd><?php esc_html_e( 'The Yalla LMS code on this site', 'yalla' ); ?> · <a href="<?php echo esc_url( admin_url( 'admin.php?page=yalla&view=settings&tab=license' ) ); ?>"><?php esc_html_e( 'Yalla LMS licence', 'yalla' ); ?></a></dd>
+			<?php endif; ?>
 			<?php elseif ( '' !== $key ) : ?>
-			<dt><?php esc_html_e( 'Code', 'yalla' ); ?></dt><dd dir="ltr"><?php echo esc_html( 'YLMS-••••-••••-' . substr( $key, -4 ) ); ?></dd>
+			<dt><?php esc_html_e( 'Code', 'yalla' ); ?></dt><dd dir="ltr"><?php echo esc_html( ( preg_match( '/^[A-Z]{4}-/', $key ) ? substr( $key, 0, 5 ) : 'YLMS-' ) . '••••-••••-' . substr( $key, -4 ) ); ?></dd>
 			<?php endif; ?>
 			<?php if ( ! empty( $st['source'] ) && isset( $sources[ $st['source'] ] ) ) : ?>
 			<dt><?php esc_html_e( 'How you have it', 'yalla' ); ?></dt><dd><?php echo esc_html( $sources[ $st['source'] ] ); ?></dd>
@@ -844,13 +877,14 @@ function yalla_theme_lic_screen() {
 	<?php if ( $offer ) : ?>
 	<div class="ylic-offer">
 		<h2><?php esc_html_e( 'Get it from Yallapp', 'yalla' ); ?></h2>
-		<p class="description"><?php esc_html_e( 'Prices come from Yallapp, with the discount your Yallapp plan gives.', 'yalla' ); ?></p>
+		<p class="description"><?php esc_html_e( 'Prices come from Yallapp: some app plans include these, some give a discount.', 'yalla' ); ?></p>
 		<div class="ylic-grid">
 		<?php
 		$pnames = array(
 			'bundle'      => array( __( 'Yalla theme and Yalla LMS', 'yalla' ), __( 'The full academy: the theme with courses, exams, protection and payments.', 'yalla' ) ),
 			'yalla_theme' => array( __( 'Yalla theme', 'yalla' ), __( 'The Noir and Academy looks with the ready-made academy templates.', 'yalla' ) ),
 			'yalla_lms'   => array( __( 'Yalla LMS', 'yalla' ), __( 'Courses, exams, content protection, sign-in and payments.', 'yalla' ) ),
+			'yalla_exams' => array( __( 'Yalla Exams', 'yalla' ), __( 'Advanced exams and quizzes, on their own or inside your courses.', 'yalla' ) ),
 		);
 		$per    = array(
 			'year'  => __( 'a year', 'yalla' ),

@@ -29,6 +29,10 @@ $default = CA::default_template();
 $brand   = sanitize_hex_color( (string) $settings->get( 'design.brand_color', '#3DDC97' ) );
 $all     = CA::find( '', $scope, 1, 1 );
 ?>
+<?php
+// Certificates that got new codes (random part) after the update: what changed, and old codes on or off.
+echo class_exists( '\\Yalla\\CertDesigner\\Codes' ) ? \Yalla\CertDesigner\Codes::notice_html() : ''; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
+?>
 <div class="yl-hd">
 <div><div class="yl-mut" style="font-size:14px"><?php echo esc_html( sprintf( /* translators: %s: number */ _n( '%s certificate issued', '%s certificates issued', $all['total'], 'yalla-lms' ), number_format( $all['total'] ) ) ); ?></div><h1 class="yl-h1"><?php esc_html_e( 'Certificates', 'yalla-lms' ); ?></h1></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -43,7 +47,7 @@ $all     = CA::find( '', $scope, 1, 1 );
 	<a class="<?php echo 'issued' === $cert_tab ? 'on' : ''; ?>" href="<?php echo esc_url( Yalla_Admin::url( 'certificates' ) ); ?>"><?php esc_html_e( 'Issued', 'yalla-lms' ); ?> <span><?php echo esc_html( (string) $all['total'] ); ?></span></a>
 	<a class="<?php echo 'templates' === $cert_tab ? 'on' : ''; ?>" href="<?php echo esc_url( Yalla_Admin::url( 'certificates', array( 'tab' => 'templates' ) ) ); ?>"><?php esc_html_e( 'Templates', 'yalla-lms' ); ?> <span><?php echo (int) count( CA::templates() ); ?></span></a>
 	<?php if ( current_user_can( 'manage_yalla_lms' ) ) : ?>
-	<a class="<?php echo 'builder' === $cert_tab ? 'on' : ''; ?>" href="<?php echo esc_url( Yalla_Admin::url( 'certificates', array( 'tab' => 'builder' ) ) ); ?>"><?php esc_html_e( 'Builder', 'yalla-lms' ); ?> <span><?php echo (int) count( \YallaLMS\Courses\Certificate_Builder::all() ); ?></span></a>
+	<a class="<?php echo 'builder' === $cert_tab ? 'on' : ''; ?>" href="<?php echo esc_url( Yalla_Admin::url( 'certificates', array( 'tab' => 'builder' ) ) ); ?>"><?php esc_html_e( 'Designer', 'yalla-lms' ); ?> <span><?php echo (int) count( \Yalla\CertDesigner\Store::all() ); ?></span></a>
 	<?php endif; ?>
 </nav>
 <?php if ( 'issued' === $cert_tab ) : ?>
@@ -57,45 +61,11 @@ $all     = CA::find( '', $scope, 1, 1 );
 
 <?php
 if ( 'builder' === $cert_tab ) :
-	// Certificate builder: the editor is drawn by assets/js/cert-builder.js.
-	$yl_boot = array(
-		'rest'      => esc_url_raw( rest_url( 'yalla-lms/v1/builder/cert-templates' ) ),
-		'nonce'     => wp_create_nonce( 'wp_rest' ),
-		'templates' => \YallaLMS\Courses\Certificate_Builder::for_editor_all(),
-		'default'   => \YallaLMS\Courses\Certificate_Builder::default_id(),
-		'starter'   => \YallaLMS\Courses\Certificate_Builder::starter(),
-		'fonts'     => \YallaLMS\Courses\Certificate_Builder::fonts(),
-		'readOnly'  => ! yalla_lms()->gate()->can_write(),
-		'brand'     => $brand ? $brand : '#3DDC97',
-		'images'    => array(
-			'logo'      => get_theme_mod( 'custom_logo' ) ? (string) wp_get_attachment_image_url( (int) get_theme_mod( 'custom_logo' ), 'medium' ) : UI::asset( 'img/yalla-icon.svg' ),
-			'signature' => (int) $settings->get( 'certificate.signature', 0 ) ? (string) wp_get_attachment_image_url( (int) $settings->get( 'certificate.signature', 0 ), 'medium' ) : '',
-		),
-		'sample'    => array(
-			'student_name' => is_rtl() ? 'سارة أحمد' : 'Sara Ahmed',
-			'course_title' => __( 'Course title', 'yalla-lms' ),
-			'date'         => wp_date( 'j F Y' ),
-			'grade'        => '92%',
-			'code'         => 'YL-2026-00042',
-			'instructor'   => __( 'Instructor name', 'yalla-lms' ),
-			'signature'    => trim( (string) $settings->get( 'certificate.signer_a', '' ) ) ? trim( (string) $settings->get( 'certificate.signer_a', '' ) ) : get_bloginfo( 'name' ),
-			'qr'           => Certificates::url( 'YL-2026-00042' ),
-			'site_name'    => get_bloginfo( 'name' ),
-		),
-		'icons'     => array_map(
-			function ( $n ) {
-				return UI::icon( $n, 16 );
-			},
-			array_combine(
-				array( 'type', 'image', 'line', 'rect', 'ellipse', 'qr', 'signature', 'trash', 'copy', 'plus', 'up', 'down', 'check', 'star' ),
-				array( 'type', 'image', 'horizontal-rule', 'rectangle', 'circle', 'qr-code', 'pencil', 'trash-2', 'copy', 'plus', 'arrow-up', 'arrow-down', 'check', 'star' )
-			)
-		),
-	);
-	?>
-<div id="yl-cert-builder" class="ycbx" aria-busy="true"></div>
-	<?php
-	wp_add_inline_script( 'yalla-cert-builder', 'window.yallaCertBuilder = ' . wp_json_encode( $yl_boot, JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
+	// The certificate designer (shared with Yalla Exams): gallery, ready designs and the drag-and-drop editor.
+	$yl_host = \Yalla\CertDesigner\Module::host();
+	if ( $yl_host ) {
+		\Yalla\CertDesigner\Editor\Screen::render( $yl_host, array( 'header' => false ) );
+	}
 	return;
 endif;
 if ( 'templates' === $cert_tab ) :

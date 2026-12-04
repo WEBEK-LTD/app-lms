@@ -3,3 +3,7 @@
 
 # 17 The app preview, built from mobile/ by mobile/tool/build_preview.sh: no diffs in reviews.
 platform/web/public/preview-app/** -diff linguist-generated=true
+
+# Drop 37 The certificate designer's font licences are kept byte for byte (some come with CRLF), so the plugins' zips build the same from a checkout.
+lms-plugin/includes/cert-designer/fonts/** -text
+exams-plugin/includes/cert-designer/fonts/** -text

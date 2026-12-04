@@ -161,7 +161,8 @@ add_action( 'wp', 'yalla_editor_preview_setup', 1 );
  * @return string
  */
 function yalla_editor_template( $template ) {
-	if ( ! is_singular() ) {
+	// Pages and posts only: other types (a course, say) keep their own template, with the layout in their content.
+	if ( ! is_singular( array( 'page', 'post' ) ) ) {
 		return $template;
 	}
 	$id     = (int) get_queried_object_id();

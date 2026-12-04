@@ -24,7 +24,7 @@ $host = wp_parse_url( home_url(), PHP_URL_HOST );
 	<p class="yl-mut" style="font-size:17px;line-height:1.6;max-width:520px;margin:0"><?php esc_html_e( 'Yalla LMS comes with the Yallapp Business plan, or on its own. Copy the activation code from your Yallapp dashboard and paste it here.', 'yalla-lms' ); ?></p>
 	<div class="steps">
 	<div class="st done"><span class="n"><?php UI::e_icon( 'check', 15 ); ?></span><div><b><?php esc_html_e( 'Plugin installed', 'yalla-lms' ); ?></b><span><?php echo esc_html( 'Yalla LMS ' . YALLA_LMS_VERSION ); ?></span></div></div>
-	<div class="st"><span class="n">2</span><div><b><?php esc_html_e( 'Open yallapp.com.tr › Your app › Yalla LMS', 'yalla-lms' ); ?></b><span><?php esc_html_e( 'Your activation code is shown there with a Copy button.', 'yalla-lms' ); ?></span></div></div>
+	<div class="st"><span class="n">2</span><div><b><?php esc_html_e( 'Open yallapp.com.tr › Your account › Downloads and codes', 'yalla-lms' ); ?></b><span><?php esc_html_e( 'Your activation code is shown there with a Copy button. If Yalla LMS comes with your app’s plan, its code is shown there too.', 'yalla-lms' ); ?></span></div></div>
 	<div class="st"><span class="n">3</span><div><b><?php esc_html_e( 'Paste the code and activate', 'yalla-lms' ); ?></b><span><?php esc_html_e( 'One code works on one website. Move it any time from Yallapp.', 'yalla-lms' ); ?></span></div></div>
 	</div>
 </div>

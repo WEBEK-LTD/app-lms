@@ -31,7 +31,8 @@ $yalla_reviews   = get_comments(
 		'number'  => 20,
 	)
 );
-$yalla_has_about = $yalla_f( 'about' ) && $yalla_f( 'description' ) && '' !== trim( get_post_field( 'post_content', $yalla_cid ) );
+// A description designed in Yalla Editor shows (and can be edited in the editor's preview) even before it has text.
+$yalla_has_about = $yalla_f( 'about' ) && $yalla_f( 'description' ) && ( '' !== trim( get_post_field( 'post_content', $yalla_cid ) ) || ( function_exists( 'yalla_editor_shows' ) && yalla_editor_shows( $yalla_cid ) ) );
 $yalla_tabs      = array();
 if ( $yalla_has_about || $yalla_learn ) {
 	$yalla_tabs['about'] = __( 'Course info', 'yalla' );

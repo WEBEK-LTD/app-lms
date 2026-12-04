@@ -22,7 +22,7 @@ fi
 
 # CodeQL-style self-check (js/xss-through-dom and URL sinks): stop the build on any unreviewed finding.
 if command -v python3 >/dev/null 2>&1; then
-	python3 -I "$PLUGIN_DIR/bin/check-dom-sinks.py" "$PLUGIN_DIR/assets/js" >/dev/null || { python3 -I "$PLUGIN_DIR/bin/check-dom-sinks.py" "$PLUGIN_DIR/assets/js" >&2; echo "DOM sink check failed: fix the lines above or mark them // dom-sink-ok: <reason>." >&2; exit 1; }
+	python3 -I "$PLUGIN_DIR/bin/check-dom-sinks.py" "$PLUGIN_DIR/assets/js" "$PLUGIN_DIR/includes/cert-designer/assets" >/dev/null || { python3 -I "$PLUGIN_DIR/bin/check-dom-sinks.py" "$PLUGIN_DIR/assets/js" "$PLUGIN_DIR/includes/cert-designer/assets" >&2; echo "DOM sink check failed: fix the lines above or mark them // dom-sink-ok: <reason>." >&2; exit 1; }
 fi
 
 STAGE=$(mktemp -d)

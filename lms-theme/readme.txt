@@ -3,7 +3,7 @@ Contributors: yallalms
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.5.3
+Stable tag: 1.5.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,12 @@ Fonts (Schibsted Grotesk, IBM Plex Sans Arabic and the other choices) are loaded
 screenshot.png shows the theme's own front page with placeholder content.
 
 == Changelog ==
+
+= 1.5.4 =
+* A course's description can be designed in Yalla Editor (Yalla LMS 1.4.12): the course page shows the designed description in the classic looks and in Yalla Academy. In the editor, a course has no page-layout choice, and "Back" leads to the course builder.
+* Yalla Editor: plugins can add their own group of elements (filter yalla_editor_groups) and their own "Back" and list links for their post types (filter yalla_editor_links). Yalla Exams adds an "Exams" group.
+* Yalla Academy's contact button (WhatsApp and links such as Facebook, Instagram, Telegram, email, phone) has a link in Yalla Admin's side menu (Site › Contact button), beside Theme and Templates.
+* Activation: the theme also runs with a Yalla Exams code on a site without Yalla LMS when that code includes the theme (a bundle). The activation page says where to find the code: yallapp.com.tr › Your account › Downloads and codes, and the offer card lists Yalla Exams.
 
 = 1.5.3 =
 * Yalla Editor opens every page with its content: a page made from a starter template (classic looks and Yalla Academy), from blocks, from Elementor or from the classic editor is turned into Yalla Editor sections and elements when it is opened, each section editable as itself. Anything without a matching element is kept as an HTML element, so nothing is lost. Opening the editor changes nothing; the site keeps showing the original until the first save.

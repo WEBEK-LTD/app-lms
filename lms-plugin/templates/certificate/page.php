@@ -14,7 +14,8 @@ use YallaLMS\Courses\Builder_Rest;
 defined( 'ABSPATH' ) || exit;
 
 $code    = (string) get_query_var( Certificates::QUERY );
-$row     = Certificates::by_code( $code );
+$row     = Certificates::current(); // Found once by the public lookup (Certificates::template()).
+$code    = $row ? (string) $row['code'] : $code;
 $s       = yalla_lms()->settings();
 $brand   = sanitize_hex_color( (string) $s->get( 'design.brand_color', '#3DDC97' ) );
 $brand   = $brand ? $brand : '#3DDC97';
@@ -25,12 +26,17 @@ $mine    = $row && get_current_user_id() === (int) $row['user_id'];
 $url     = $row ? Certificates::url( $row['code'] ) : '';
 $tpl     = $row ? $row['template'] : 'noirlandscape';
 $is_exam = $row && Certificates::is_exam( $row );
-// A template from the certificate builder ("custom-{id}"); a deleted one falls back to Noir Landscape.
-$custom = 0 === strpos( (string) $tpl, 'custom-' ) ? \YallaLMS\Courses\Certificate_Builder::get( (int) substr( $tpl, 7 ) ) : null;
-if ( ! $custom && ! in_array( $tpl, array( 'noirlandscape', 'classicportrait', 'minimallandscape' ), true ) ) {
+// A template from the certificate designer ("custom-{id}" / "design-{slug}"), drawn by its renderer.
+$design      = $row && Certificates::designed( $row );
+$design_vars = $design ? Certificates::design_vars( $row ) : array();
+$design_lay  = $design ? \Yalla\CertDesigner\Render\Renderer::layout( $tpl, $design_vars ) : null;
+$design      = $design && $design_lay;
+// Else a template from the old certificate builder ("custom-{id}"); a deleted one falls back to Noir Landscape.
+$custom = ! $design && 0 === strpos( (string) $tpl, 'custom-' ) ? \YallaLMS\Courses\Certificate_Builder::get( (int) substr( $tpl, 7 ) ) : null;
+if ( ! $design && ! $custom && ! in_array( $tpl, array( 'noirlandscape', 'classicportrait', 'minimallandscape' ), true ) ) {
 	$tpl = 'noirlandscape';
 }
-$course_title = $row ? get_the_title( (int) $row['course_id'] ) : '';
+$course_title = $row ? Certificates::public_title( (int) $row['course_id'] ) : '';
 $author       = $row ? get_userdata( (int) get_post_field( 'post_author', (int) $row['course_id'] ) ) : null;
 $signer       = trim( (string) $s->get( 'certificate.signer_a', '' ) );
 $signer_title = trim( (string) $s->get( 'certificate.signer_b', '' ) );
@@ -56,7 +62,9 @@ if ( $custom ) {
 	}
 }
 wp_enqueue_style( 'yalla-cert', UI::asset( 'css/certificate.css' ), array(), YALLA_LMS_VERSION );
-wp_enqueue_script( 'yalla-qr', UI::asset( 'vendor/qrcode/qrcode.js' ), array(), '1.4.4', true );
+if ( ! $design ) {
+	wp_enqueue_script( 'yalla-qr', UI::asset( 'vendor/qrcode/qrcode.js' ), array(), '1.4.4', true );
+}
 ?><!doctype html>
 <html <?php language_attributes(); ?> data-yl-theme="<?php echo esc_attr( 'Light' === $theme ? 'light' : ( 'Auto' === $theme ? 'auto' : 'dark' ) ); ?>">
 <head>
@@ -71,6 +79,9 @@ wp_enqueue_script( 'yalla-qr', UI::asset( 'vendor/qrcode/qrcode.js' ), array(), 
 <?php \YallaLMS\Core\Design::head(); ?>
 <?php if ( $custom ) : ?>
 <style><?php echo wp_strip_all_tags( \YallaLMS\Courses\Certificate_Builder::print_css( $custom ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- numbers from a cleaned template. ?></style>
+<?php endif; ?>
+<?php if ( $design ) : ?>
+<style><?php echo wp_strip_all_tags( \Yalla\CertDesigner\Render\Renderer::css( $design_lay ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- fixed rules and bundled font addresses. ?></style>
 <?php endif; ?>
 </head>
 <body <?php body_class( 'yl-cert-page' ); ?>>
@@ -97,9 +108,20 @@ else :
 
 <div class="yc-grid">
 	<?php if ( $row ) : ?>
-	<div class="yc-stage<?php echo $custom ? ' is-custom' : ''; ?>">
+	<div class="yc-stage<?php echo $custom || $design ? ' is-custom' : ''; ?>">
 		<?php
-		if ( $custom ) :
+		if ( $design ) :
+			$design_html = \Yalla\CertDesigner\Render\Renderer::html(
+				$tpl,
+				$design_vars,
+				array(
+					'css'   => false,
+					'id'    => 'yl-certificate',
+					'label' => __( 'Certificate', 'yalla-lms' ),
+				)
+			);
+			echo $design_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Renderer::html() escapes every value.
+		elseif ( $custom ) :
 			echo \YallaLMS\Courses\Certificate_Builder::render( $custom, \YallaLMS\Courses\Certificate_Builder::values( $row, $custom ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
 		else :
 			?>
@@ -159,7 +181,15 @@ else :
 	<h3><?php esc_html_e( 'Certificate details', 'yalla-lms' ); ?></h3>
 	<dl class="yc-dl">
 	<div><dt><?php esc_html_e( 'Issued to', 'yalla-lms' ); ?></dt><dd><?php echo esc_html( $row['name'] ); ?></dd></div>
-	<div><dt><?php echo $is_exam ? esc_html__( 'Exam', 'yalla-lms' ) : esc_html__( 'Course', 'yalla-lms' ); ?></dt><dd><a href="<?php echo esc_url( get_permalink( (int) $row['course_id'] ) ); ?>"><?php echo esc_html( $course_title ); ?></a></dd></div>
+	<div><dt><?php echo $is_exam ? esc_html__( 'Exam', 'yalla-lms' ) : esc_html__( 'Course', 'yalla-lms' ); ?></dt><dd>
+		<?php
+		if ( '' !== $course_title ) :
+			?>
+		<a href="<?php echo esc_url( get_permalink( (int) $row['course_id'] ) ); ?>"><?php echo esc_html( $course_title ); ?></a>
+			<?php
+else :
+	?>
+		—<?php endif; ?></dd></div>
 		<?php
 		if ( $author ) :
 			?>
@@ -168,7 +198,11 @@ else :
 	</dl>
 	<div class="yc-code"><?php UI::e_icon( 'award', 16 ); ?><span><?php echo esc_html( $row['code'] ); ?></span><button type="button" data-yl-copy="<?php echo esc_attr( $row['code'] ); ?>" aria-label="<?php esc_attr_e( 'Copy ID', 'yalla-lms' ); ?>"><?php UI::e_icon( 'copy', 15 ); ?></button></div>
 	<div class="yc-acts">
+		<?php if ( $design ) : ?>
+	<a class="yc-btn brand" href="<?php echo esc_url( add_query_arg( 'pdf', 1, $url ) ); ?>" rel="nofollow"><?php UI::e_icon( 'download', 17 ); ?><?php esc_html_e( 'Download PDF', 'yalla-lms' ); ?></a>
+	<?php else : ?>
 	<button class="yc-btn brand" type="button" data-yl-print><?php UI::e_icon( 'download', 17 ); ?><?php esc_html_e( 'Download PDF', 'yalla-lms' ); ?></button>
+	<?php endif; ?>
 	<button class="yc-btn dark" type="button" data-yl-share data-title="<?php echo esc_attr( $course_title ); ?>" data-url="<?php echo esc_attr( $url ); ?>"><?php UI::e_icon( 'link', 17 ); ?><?php esc_html_e( 'Share', 'yalla-lms' ); ?></button>
 	</div>
 	<div class="yc-acts three">

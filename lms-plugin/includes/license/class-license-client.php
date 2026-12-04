@@ -4,7 +4,8 @@
  * licence client (docs/api/platform.yaml in WEBEK-LTD/app-lms), with
  * `product: yalla_lms`.
  *
- * - Activation code: YLMS-XXXX-XXXX-XXXX from yallapp.com.tr › Your app › Yalla LMS.
+ * - Activation code: YLMS-XXXX-XXXX-XXXX from yallapp.com.tr › Your account › Downloads and codes
+ *   (licences belong to the Yallapp account; an app's plan may include them).
  * - Checked every 12 hours; on network failure the last answer stands for 72 hours.
  *
  * @package YallaLMS

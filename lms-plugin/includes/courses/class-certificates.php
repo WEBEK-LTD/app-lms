@@ -18,6 +18,14 @@ final class Certificates {
 
 	const QUERY = 'yl_certificate';
 
+	/** @var array|null The certificate the current page shows (found once, by the public lookup). */
+	private static $current = null;
+
+	/** The certificate the current page shows (templates/certificate/page.php). */
+	public static function current() {
+		return self::$current;
+	}
+
 	public function register() {
 		add_action( 'init', array( $this, 'rewrites' ) );
 		add_filter( 'query_vars', array( $this, 'query_vars' ) );
@@ -139,7 +147,8 @@ final class Certificates {
 	}
 
 	/**
-	 * A template key that exists: a built-in one, or "custom-{id}" from the builder.
+	 * A template key that exists: a built-in one, "custom-{id}" (a template made in the
+	 * certificate designer, or one the old builder made) or "design-{slug}" (a ready design).
 	 * '' means the site default (Settings › Certificate › Default template).
 	 *
 	 * @param string $c Key.
@@ -150,14 +159,54 @@ final class Certificates {
 		if ( '' === $c ) {
 			$c = sanitize_key( (string) yalla_lms()->settings()->get( 'certificate.default_template', 'Noir Landscape' ) );
 		}
+		$designer = class_exists( '\\Yalla\\CertDesigner\\Store' );
 		if ( 'custombuilder' === $c ) {
-			$d = Certificate_Builder::default_id();
-			$c = $d ? 'custom-' . $d : 'noirlandscape';
+			$d = $designer ? \Yalla\CertDesigner\Store::default_id() : (string) Certificate_Builder::default_id();
+			$c = '' !== (string) $d ? 'custom-' . $d : 'noirlandscape';
 		}
-		if ( 0 === strpos( $c, 'custom-' ) && Certificate_Builder::get( (int) substr( $c, 7 ) ) ) {
-			return $c;
+		if ( 0 === strpos( $c, 'custom-' ) || 0 === strpos( $c, 'design-' ) ) {
+			if ( $designer ? null !== \Yalla\CertDesigner\Store::resolve( $c ) : ( 0 === strpos( $c, 'custom-' ) && Certificate_Builder::get( (int) substr( $c, 7 ) ) ) ) {
+				return $c;
+			}
 		}
 		return in_array( $c, array( 'noirlandscape', 'classicportrait', 'minimallandscape' ), true ) ? $c : 'noirlandscape';
+	}
+
+	/**
+	 * Is a certificate drawn by the certificate designer (its template is "custom-{id}" or
+	 * "design-{slug}" and the designer's renderer is loaded)?
+	 *
+	 * @param array|null $row Certificate.
+	 * @return bool
+	 */
+	public static function designed( $row ) {
+		$t = $row ? (string) $row['template'] : '';
+		return ( 0 === strpos( $t, 'custom-' ) || 0 === strpos( $t, 'design-' ) )
+			&& class_exists( '\\Yalla\\CertDesigner\\Render\\Renderer' )
+			&& null !== \Yalla\CertDesigner\Render\Renderer::template( $t );
+	}
+
+	/**
+	 * The designer's variables for a certificate (its host row, with this site's page address).
+	 *
+	 * @param array $row Certificate.
+	 * @return array
+	 */
+	public static function design_vars( array $row ) {
+		$issued = ( new Cert_Host() )->issued( (string) $row['code'] );
+		$vars   = \Yalla\CertDesigner\Render\Renderer::vars( $issued ? $issued : array(), new Cert_Host() );
+		if ( $issued && 'exam' !== $issued['kind'] ) {
+			$s                  = yalla_lms()->settings();
+			$vars['instructor'] = '' !== $vars['instructor'] ? $vars['instructor'] : trim( (string) $s->get( 'certificate.signer_a', '' ) );
+		}
+		$vars['verify_url'] = self::url( (string) $row['code'] );
+		/**
+		 * Variables of a certificate drawn by the certificate designer.
+		 *
+		 * @param array $vars Name => value.
+		 * @param array $row  Certificate.
+		 */
+		return (array) apply_filters( 'yalla_lms_certificate_design_vars', $vars, $row );
 	}
 
 	/**
@@ -272,15 +321,47 @@ final class Certificates {
 				'{year}'   => gmdate( 'Y' ),
 				'{number}' => str_pad( (string) $n, 5, '0', STR_PAD_LEFT ),
 				'{course}' => (string) (int) $course_id,
-				'{random}' => strtoupper( wp_generate_password( 4, false ) ),
+				'{random}' => '',
 			)
 		);
-		$code = strtoupper( preg_replace( '/[^A-Za-z0-9-]/', '', $code ) );
-		// Without {number} or {random} codes would repeat: add a short tail.
-		if ( false === strpos( $fmt, '{number}' ) && false === strpos( $fmt, '{random}' ) ) {
-			$code .= '-' . strtoupper( wp_generate_password( 4, false ) );
+		// The format is only the readable start: every code ends with a random part of 12
+		// characters, so codes can't be guessed or counted through.
+		return self::strong( $code );
+	}
+
+	/**
+	 * A code with the random part (Yalla\CertDesigner\Codes when loaded).
+	 *
+	 * @param string $readable Readable start.
+	 * @return string
+	 */
+	public static function strong( $readable ) {
+		if ( class_exists( '\\Yalla\\CertDesigner\\Codes' ) ) {
+			return \Yalla\CertDesigner\Codes::make( $readable );
 		}
-		return $code;
+		$alphabet = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+		$bytes    = random_bytes( 12 );
+		$tail     = '';
+		for ( $i = 0; $i < 12; $i++ ) {
+			$tail .= $alphabet[ ord( $bytes[ $i ] ) & 31 ];
+		}
+		$readable = rtrim( substr( trim( (string) preg_replace( '/-+/', '-', strtoupper( (string) preg_replace( '/[^A-Za-z0-9-]/', '', (string) $readable ) ) ), '-' ), 0, 27 ), '-' );
+		return ( '' !== $readable ? $readable . '-' : '' ) . $tail;
+	}
+
+	/**
+	 * A public lookup by code (certificate page, PDF, verify form): the whole code only,
+	 * limited per visitor. An old code (before random parts) finds its certificate only
+	 * while an administrator allows it; 'moved' is then set on the row.
+	 *
+	 * @param string $code Code as typed.
+	 * @return array|null
+	 */
+	public static function find_public( $code ) {
+		if ( class_exists( '\\Yalla\\CertDesigner\\Codes' ) ) {
+			return \Yalla\CertDesigner\Codes::find( $code, array( __CLASS__, 'by_code' ) );
+		}
+		return null;
 	}
 
 	public function on_completed( $user_id, $course_id ) {
@@ -321,7 +402,22 @@ final class Certificates {
 		if ( '' === (string) $code ) {
 			return $template;
 		}
-		status_header( self::by_code( $code ) ? 200 : 404 );
+		$row = self::find_public( $code );
+		// An old code that still works (Yalla Admin › Certificates): to the certificate's new address.
+		if ( $row && ! empty( $row['moved'] ) ) {
+			wp_safe_redirect( add_query_arg( array_filter( array( 'pdf' => isset( $_GET['pdf'] ) ? 1 : null ) ), self::url( (string) $row['code'] ) ), 301 ); // phpcs:ignore WordPress.Security.NonceVerification -- a public certificate by code.
+			exit;
+		}
+		self::$current = $row;
+		// ?pdf=1: the PDF of a certificate drawn by the certificate designer.
+		if ( $row && isset( $_GET['pdf'] ) && self::designed( $row ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- a public certificate by code.
+			$issued = ( new Cert_Host() )->issued( (string) $row['code'] );
+			if ( $issued ) {
+				\Yalla\CertDesigner\Render\Renderer::send_issued( $issued, self::design_vars( $row ), ! empty( $_GET['download'] ) ); // phpcs:ignore WordPress.Security.NonceVerification -- as above.
+			}
+			wp_die( esc_html__( 'The PDF couldn’t be made on this server.', 'yalla-lms' ), '', array( 'response' => 500 ) );
+		}
+		status_header( $row ? 200 : 404 );
 		return YALLA_LMS_DIR . 'templates/certificate/page.php';
 	}
 
@@ -330,14 +426,25 @@ final class Certificates {
 		self::verify_style(); // Shortcodes in page builders: printed in the footer.
 		$code = isset( $_GET['code'] ) ? sanitize_text_field( wp_unslash( $_GET['code'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 		$here = get_permalink();
-		$out  = '<form class="yl-verify" method="get"' . ( $here ? ' action="' . esc_url( $here ) . '"' : '' ) . '>' . UI::query_fields( $here ? $here : '', array( 'code' ) ) . '<label for="yl-vc">' . esc_html__( 'Certificate ID', 'yalla-lms' ) . '</label><div><input id="yl-vc" name="code" value="' . esc_attr( $code ) . '" placeholder="YL-2026-00001" autocomplete="off" spellcheck="false"><button type="submit">' . esc_html__( 'Verify', 'yalla-lms' ) . '</button></div></form>';
+		$out  = '<form class="yl-verify" method="get"' . ( $here ? ' action="' . esc_url( $here ) . '"' : '' ) . '>' . UI::query_fields( $here ? $here : '', array( 'code' ) ) . '<label for="yl-vc">' . esc_html__( 'Certificate ID', 'yalla-lms' ) . '</label><div><input id="yl-vc" name="code" value="' . esc_attr( $code ) . '" placeholder="YL-2026-00001-7KQ4M9X2B8TZ" autocomplete="off" spellcheck="false"><button type="submit">' . esc_html__( 'Verify', 'yalla-lms' ) . '</button></div></form>';
 		if ( '' !== $code ) {
-			$row  = self::by_code( $code );
+			$row  = self::find_public( $code );
 			$out .= $row
-				? '<p class="yl-verify-ok">' . esc_html( sprintf( /* translators: 1: name 2: course 3: date */ __( 'Valid. Issued to %1$s for “%2$s” on %3$s.', 'yalla-lms' ), $row['name'], get_the_title( (int) $row['course_id'] ), wp_date( get_option( 'date_format' ), strtotime( $row['issued_at'] . ' UTC' ) ) ) ) . ' <a href="' . esc_url( self::url( $row['code'] ) ) . '">' . esc_html__( 'View certificate', 'yalla-lms' ) . '</a></p>'
+				? '<p class="yl-verify-ok">' . esc_html( sprintf( /* translators: 1: name 2: course 3: date */ __( 'Valid. Issued to %1$s for “%2$s” on %3$s.', 'yalla-lms' ), $row['name'], self::public_title( (int) $row['course_id'] ), wp_date( get_option( 'date_format' ), strtotime( $row['issued_at'] . ' UTC' ) ) ) ) . ' <a href="' . esc_url( self::url( $row['code'] ) ) . '">' . esc_html__( 'View certificate', 'yalla-lms' ) . '</a></p>'
 				: '<p class="yl-verify-bad">' . esc_html__( 'No certificate has this ID. Check the characters and try again.', 'yalla-lms' ) . '</p>';
 		}
 		return $out;
+	}
+
+	/**
+	 * A course or exam title for a public certificate: '' while the course or exam isn't published
+	 * (a draft's or private course's name stays private).
+	 *
+	 * @param int $post_id Course or exam.
+	 * @return string
+	 */
+	public static function public_title( $post_id ) {
+		return 'publish' === get_post_status( (int) $post_id ) ? get_the_title( (int) $post_id ) : '';
 	}
 
 	/** Facts printed on the certificate. */

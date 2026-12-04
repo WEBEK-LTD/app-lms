@@ -62,7 +62,18 @@ UI::template(
 	<?php if ( $flash ) : ?>
 	<div class="yl-alert <?php echo esc_attr( $flash[0] ); ?>" role="status"><?php UI::e_icon( 'b' === $flash[0] ? 'triangle-alert' : 'circle-check', 17 ); ?><span><?php echo esc_html( $flash[1] ); ?></span></div>
 	<?php endif; ?>
-	<?php UI::template( 'admin/' . $view, compact( 'settings', 'license', 'state' ) ); ?>
+	<?php
+	if ( has_action( 'yalla_lms_admin_view_' . $view ) ) {
+		/**
+		 * Draws a view another plugin adds to Yalla Admin (see the filter yalla_lms_admin_views).
+		 *
+		 * @param string $state Licence state.
+		 */
+		do_action( 'yalla_lms_admin_view_' . $view, $state );
+	} else {
+		UI::template( 'admin/' . $view, compact( 'settings', 'license', 'state' ) );
+	}
+	?>
 	</main>
 </div>
 </div>

@@ -3,7 +3,7 @@
  * Plugin Name:       Yalla LMS
  * Plugin URI:        https://yallapp.com.tr
  * Description:       Courses, exams, content protection, WhatsApp sign-in and a full admin for academies. Activated with a code from your Yallapp dashboard.
- * Version:           1.4.11
+ * Version:           1.4.14
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Yallapp
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'YALLA_LMS_VERSION', '1.4.11' );
+define( 'YALLA_LMS_VERSION', '1.4.14' );
 define( 'YALLA_LMS_DB_VERSION', 6 );
 define( 'YALLA_LMS_FILE', __FILE__ );
 define( 'YALLA_LMS_DIR', plugin_dir_path( __FILE__ ) );
@@ -39,6 +39,23 @@ function yalla_lms() {
 }
 
 add_action( 'plugins_loaded', array( yalla_lms(), 'boot' ) );
+
+// The certificate designer, shared with Yalla Exams: the newest copy runs once.
+require_once YALLA_LMS_DIR . 'includes/cert-designer/load.php';
+add_action(
+	'plugins_loaded',
+	static function () {
+		yalla_cert_designer_offer(
+			YALLA_LMS_DIR . 'includes/cert-designer',
+			include YALLA_LMS_DIR . 'includes/cert-designer/version.php',
+			static function () {
+				return new \YallaLMS\Courses\Cert_Host();
+			},
+			10
+		);
+	},
+	1
+);
 
 /**
  * Whether the site's content is read in several languages (Yalla Admin ›

@@ -20,6 +20,17 @@ add_filter(
 		return $p;
 	}
 );
+/* Yalla LMS's side menu (Site group): a link next to Theme and Templates. */
+add_filter(
+	'yalla_lms_admin_nav',
+	function ( $sections ) {
+		if ( isset( $sections['Site'] ) && is_array( $sections['Site'] ) ) {
+			// The "theme" key: shown to the people who may change the theme (edit_theme_options).
+			$sections['Site'][] = array( 'theme', 'message-circle', __( 'Contact button', 'yalla' ), true, admin_url( 'themes.php?page=yac-contact' ) );
+		}
+		return $sections;
+	}
+);
 add_action(
 	'admin_menu',
 	function () {

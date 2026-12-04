@@ -22,7 +22,11 @@ function yalla_lms_uninstall_site() {
 	}
 
 	// Content: every post of the plugin's types, with meta, comments (reviews) and terms.
-	$types = array( 'yl_course', 'yl_lesson', 'yl_assignment', 'yl_exam', 'yl_live', 'yl_announcement', 'yl_plan', 'yl_campaign' );
+	$types = array( 'yl_course', 'yl_lesson', 'yl_assignment', 'yl_live', 'yl_announcement', 'yl_plan', 'yl_campaign' );
+	// Exams are shared with Yalla Exams: they stay while it is installed.
+	if ( ! file_exists( WP_PLUGIN_DIR . '/yalla-exams/yalla-exams.php' ) ) {
+		$types[] = 'yl_exam';
+	}
 	foreach ( $types as $type ) {
 		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s", $type ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		foreach ( $ids as $id ) {
@@ -51,8 +55,13 @@ function yalla_lms_uninstall_site() {
 		}
 	}
 
-	// Tables.
-	foreach ( array( 'codes', 'auth_log', 'devices', 'curriculum', 'enrolments', 'progress', 'submissions', 'certificates', 'qa', 'questions', 'question_cats', 'attempts', 'question_reports', 'notifications', 'push_subs', 'earnings', 'withdrawals', 'memberships', 'campaign_queue' ) as $t ) {
+	// Tables. Exams, questions, attempts and certificates are shared with Yalla Exams: they stay while it is installed.
+	$exams_here = file_exists( WP_PLUGIN_DIR . '/yalla-exams/yalla-exams.php' );
+	$tables     = array( 'codes', 'auth_log', 'devices', 'curriculum', 'enrolments', 'progress', 'submissions', 'qa', 'notifications', 'push_subs', 'earnings', 'withdrawals', 'memberships', 'campaign_queue' );
+	if ( ! $exams_here ) {
+		$tables = array_merge( $tables, array( 'certificates', 'questions', 'question_cats', 'attempts', 'question_reports' ) );
+	}
+	foreach ( $tables as $t ) {
 		$wpdb->query( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . 'yalla_' . $t ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.NotPrepared -- fixed table names.
 	}
 
@@ -61,6 +70,22 @@ function yalla_lms_uninstall_site() {
 	$wpdb->query( "DELETE FROM {$wpdb->usermeta} WHERE meta_key LIKE '\\_yl\\_%' OR meta_key LIKE 'yalla\\_%' OR meta_key LIKE '\\_yalla\\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	$wpdb->query( "DELETE FROM {$wpdb->postmeta} WHERE meta_key LIKE '\\_yl\\_%' OR meta_key = '_yalla_protected' OR meta_key = '_yalla_lms_demo'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	$wpdb->query( "DELETE FROM {$wpdb->termmeta} WHERE meta_key LIKE '\\_yl\\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	// Certificate designs are shared with Yalla Exams: keep them while it is installed.
+	if ( ! $exams_here ) {
+		foreach ( array( 'yalla_cert_templates', 'yalla_cert_default', 'yalla_cert_v1_copied', 'yalla_cert_codes_v2', 'yalla_cert_codes_report', 'yalla_cert_legacy_codes', 'yalla_cert_codes_notice_seen' ) as $o ) {
+			delete_option( $o );
+		}
+		// Kept PDFs of certificates.
+		$cache = trailingslashit( wp_upload_dir( null, false )['basedir'] ) . 'yalla-cert-cache';
+		if ( is_dir( $cache ) ) {
+			foreach ( array_merge( (array) glob( $cache . '/*' ), array( $cache . '/.htaccess' ) ) as $f ) {
+				if ( is_file( $f ) ) {
+					wp_delete_file( $f );
+				}
+			}
+			rmdir( $cache ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
+		}
+	}
 
 	// Protected files.
 	$up  = wp_upload_dir( null, false );
