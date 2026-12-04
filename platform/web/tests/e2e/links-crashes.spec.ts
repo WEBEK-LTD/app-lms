@@ -62,6 +62,9 @@ test("Links to your app: the fingerprint, the Team ID and Check links", async ({
   await page.goto((await page.locator('[data-classic] a[href^="/dashboard/app-type"]').getAttribute("href"))!); // the app editor's empty start, under "Other app types"
   await page.getByText("Store", { exact: true }).click();
   await page.getByRole("button", { name: "Continue" }).click();
+  // Wait for the app to be made: the app-type page's own "Start from your website" heading also matches "Website",
+  // and going to the listing step before the action has saved the app sends it back to /dashboard/app-type.
+  await expect(page).toHaveURL(/\/dashboard\/setup\?step=website$/);
   await expect(page.getByRole("heading", { name: "Website" })).toBeVisible();
   await page.goto("/dashboard/setup?step=listing");
   await page.getByLabel("Android package name").fill(pkg);
