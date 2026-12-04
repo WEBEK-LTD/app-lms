@@ -1100,9 +1100,11 @@ test("124.8 the premium academy's pages show the app's own screens on the canvas
   await mine.getByText("This week").click();
   expect(await phone.locator("[data-studio-node]").evaluateAll((nodes) => nodes.filter((n) => getComputedStyle(n).outlineStyle === "solid").length)).toBe(0);
   // Dark: the week's card in cream, the page at night.
-  await own.getByRole("button", { name: /Light \/ dark/ }).click();
+  // 249 #6 The chip says the mode the phone shows.
+  const tools = own.locator("[data-studio-canvas-tools]");
+  await tools.getByRole("button", { name: "Light", exact: true }).click();
   await expect(mine).toHaveCSS("background-color", "rgb(11, 10, 28)");
-  await own.getByRole("button", { name: /Light \/ dark/ }).click();
+  await tools.getByRole("button", { name: "Dark", exact: true }).click();
 
   // Explore, the account and a course's page in their premium looks.
   await own.goto("/studio/editor?page=courses");

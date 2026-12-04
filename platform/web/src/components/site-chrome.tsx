@@ -35,13 +35,13 @@ function footerLegalLine(lang: Lang): string {
  * 32 Header of the public website: Product and Resources lists, the other pages, Sign in and Get started; `current` marks where the visitor is.
  * 55 In the page's language (`lang`), with the language switcher.
  */
-export function SiteHeader({ current, white = true, night = false, lang = DEFAULT_LANG }: { current?: SitePage; white?: boolean; night?: boolean; lang?: Lang }) {
+export function SiteHeader({ current, white = true, night = false, lang = DEFAULT_LANG, quietLogo = false }: { current?: SitePage; white?: boolean; night?: boolean; lang?: Lang; /** 249 #32 The logo not preloaded (the root's not-found). */ quietLogo?: boolean }) {
   const m = messagesFor(lang).nav;
   return (
     // 154 `night`: the header in the dark of a night hero below it (the pricing page), its words and buttons as in dark mode (globals.css `.site-head-night`).
     <header data-site-theme="" className={`relative z-30 border-b ${white ? "border-line bg-white" : "border-line-soft"} ${night ? "site-head-night" : ""}`}>
       <div className="mx-auto flex max-w-[1160px] items-center gap-4 px-4 py-3.5 sm:px-6 lg:gap-6">
-        <LogoLink href={localePath(lang, "/")} adaptive alt={m.logoHome} />
+        <LogoLink href={localePath(lang, "/")} adaptive alt={m.logoHome} quiet={quietLogo} />
         <SiteNav current={current} lang={lang} nav={siteNavFor(lang, m)} labels={m} languages={languageLabels(lang)} />
       </div>
     </header>

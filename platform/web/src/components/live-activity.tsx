@@ -6,7 +6,6 @@ import type { Lang } from "@/i18n/config";
 import type { LiveFeed, LiveItem } from "@/lib/live-activity/types";
 import { liveOnPath, relativeTime } from "@/lib/live-activity/time";
 import { Icon } from "./icon";
-import "./live-activity.css";
 
 /**
  * The live activity card (Admin › Live activity) in the bottom start corner

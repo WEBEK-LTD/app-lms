@@ -86,16 +86,62 @@ export function NewProjectForm({ studioKinds, kinds, error, samples, shopSection
     [t, lang, name, kindTemplates],
   );
 
+  // 249 #44 A type shown in two sections (Kids' clothes, in Fashion and in Kids) is one radio, in the first; the other card is a button choosing it.
+  const firstGroup = new Map<string, string>();
+  for (const [group, list] of [["studio", studioKinds] as const, ...shopSections.map((s) => [`shop-${s.id}`, s.types] as const)]) for (const k of list) if (!firstGroup.has(k.id)) firstGroup.set(k.id, group);
+
   /** A Studio kind's card (124.6 a preset choice, 208 a shop type), the ones still coming dimmed and not to choose. */
   const studioCard = (k: StudioKind, group: string) => {
     const on = kindId === k.id;
     const key = `${group}-${k.id}`;
+    const choose = () => {
+      setKindId(k.id);
+      setKindOf(kindOfChoice(k));
+      setTemplate(templateAfterChoice(k, kind, template));
+      setSourceValue(null);
+      setStep(2);
+    };
+    const style = on ? { border: `2px solid ${C.accent}`, background: "var(--color-peach-soft)" } : k.soon ? { border: "1px dashed var(--color-line-strong)", background: C.surface, color: C.muted } : { border: `1px solid ${C.line}`, background: C.surface };
+    const words = (
+      <>
+        <Glyph name={k.icon} size={28} />
+        <span id={`kind-${key}`} className="text-[15px] font-extrabold" style={{ color: C.ink }}>
+          {k.name}
+        </span>
+        <span id={`kind-${key}-text`} className="text-xs" style={{ color: C.muted }}>
+          {k.text}
+        </span>
+      </>
+    );
+    if (firstGroup.get(k.id) !== group) {
+      return (
+        <button
+          key={key}
+          type="button"
+          data-kind-choice={k.id}
+          data-kind-twin=""
+          aria-pressed={on}
+          disabled={k.soon}
+          aria-labelledby={`kind-${key}`}
+          aria-describedby={`kind-${key}-text`}
+          onClick={choose}
+          className={`relative flex flex-col items-start gap-1.5 rounded-[14px] p-3.5 text-start ${k.soon ? "" : "cursor-pointer"}`}
+          style={style}
+        >
+          {/* Drawn as the radio of the card it shares its choice with. */}
+          <span className="absolute top-2.5 end-2.5 flex" style={{ color: on ? C.accent : C.muted }}>
+            <Glyph name={on ? "radio_button_checked" : "radio_button_unchecked"} size={18} />
+          </span>
+          {words}
+        </button>
+      );
+    }
     return (
       <label
         key={key}
         data-kind-choice={k.id}
         className={`relative flex flex-col items-start gap-1.5 rounded-[14px] p-3.5 ${k.soon ? "" : "cursor-pointer"}`}
-        style={on ? { border: `2px solid ${C.accent}`, background: "var(--color-peach-soft)" } : k.soon ? { border: "1px dashed var(--color-line-strong)", background: C.surface, color: C.muted } : { border: `1px solid ${C.line}`, background: C.surface }}
+        style={style}
       >
         <input
           type="radio"
@@ -106,23 +152,11 @@ export function NewProjectForm({ studioKinds, kinds, error, samples, shopSection
           // 128.11 Named by its visible name, its line under it as its description.
           aria-labelledby={`kind-${key}`}
           aria-describedby={`kind-${key}-text`}
-          onChange={() => {
-            setKindId(k.id);
-            setKindOf(kindOfChoice(k));
-            setTemplate(templateAfterChoice(k, kind, template));
-            setSourceValue(null);
-            setStep(2);
-          }}
+          onChange={choose}
           className="absolute top-3 end-3"
           style={{ accentColor: C.accent }}
         />
-        <Glyph name={k.icon} size={28} />
-        <span id={`kind-${key}`} className="text-[15px] font-extrabold" style={{ color: C.ink }}>
-          {k.name}
-        </span>
-        <span id={`kind-${key}-text`} className="text-xs" style={{ color: C.muted }}>
-          {k.text}
-        </span>
+        {words}
       </label>
     );
   };

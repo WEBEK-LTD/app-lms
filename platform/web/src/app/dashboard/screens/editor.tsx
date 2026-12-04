@@ -11,6 +11,7 @@ import { btn } from "@/components/ui";
 import type { DashKey } from "@/i18n/dashboard";
 import { initialFormState } from "@/lib/forms";
 import { PAGE_ICONS } from "@/lib/pages/icons";
+import { iconLabel } from "@/lib/pages/icon-labels";
 import {
   ACCOUNT_HEADERS,
   ACCOUNT_ITEMS,
@@ -541,7 +542,7 @@ export function ScreensEditor({
                           <option value="">{t("studio.appIcon")}</option>
                           {PAGE_ICONS.map((name) => (
                             <option key={name} value={name}>
-                              {name.replaceAll("_", " ")}
+                              {iconLabel(name, (key) => t(key))}
                             </option>
                           ))}
                         </select>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type DragEvent } from "react";
+import Link from "next/link";
 import { listMediaAction, type PickableMedia } from "@/app/actions/media";
 import { useDashT } from "@/components/dashboard-i18n";
 import type { LibraryPicture } from "@/lib/pages/picture-library";
@@ -66,9 +67,14 @@ export function PicturesPanel({ query, onAdd, onDragStart }: { query: string; on
       {own.length ? (
         <ul className="m-0 grid list-none grid-cols-3 gap-2 p-0">{own.map((i) => tile(i.id, i.thumbUrl ?? i.link, i.name, { kind: "picture", url: i.link, ...(i.public ? {} : { share: i.id }) }))}</ul>
       ) : (
-        <p className="m-0 flex items-center gap-1.5 text-[13px]" style={{ color: "var(--sf-muted)" }}>
+        <p className="m-0 flex flex-wrap items-center gap-1.5 text-[13px]" style={{ color: "var(--sf-muted)" }}>
           <Glyph name="photo_library" size={18} />
           {t("studio.picturesNone")}
+          {/* 249 #12 The project's Media, in a new tab so the editor stays open. */}
+          <Link href="/studio/project/media" target="_blank" className="inline-flex items-center gap-0.5 font-semibold underline" style={{ color: "var(--sf-select-ink)" }} data-studio-media-link="">
+            {t("studio.picturesUpload")}
+            <Glyph name="open_in_new" size={14} />
+          </Link>
         </p>
       )}
       {library.length && !q ? (

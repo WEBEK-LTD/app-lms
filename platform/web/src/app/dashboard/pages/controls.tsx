@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { PAGE_ICONS } from "@/lib/pages/icons";
+import { iconLabel } from "@/lib/pages/icon-labels";
 import { textIn, withText } from "@/lib/pages/model";
 import { actionProblem, screenName, SOURCE_NAMES, type ScreenOption } from "@/lib/pages/sources";
 import { useDashLang, useDashT, useKnownText } from "@/components/dashboard-i18n";
@@ -269,12 +270,14 @@ export function OwnIcon({ id, value, onChange }: { id: string; value: string | n
 
 export function IconPicker({ id, label, value, onChange, optional = false }: { id: string; label: string; value: string | null; onChange: (icon: string | null) => void; optional?: boolean }) {
   const t = useDashT();
+  // 249 #27 Each icon by what it shows, in the dashboard's language.
+  const name = (icon: string) => iconLabel(icon, (key) => t(key));
   return (
     <fieldset className="m-0 flex min-w-0 flex-col gap-1.5 border-0 p-0">
       <legend className="mb-1.5 flex items-center gap-2 p-0 text-sm font-semibold">
         {label}: {value ? <IconGlyph name={value} /> : null}
-        <span className="font-normal text-muted" dir="ltr">
-          {value ? value.replaceAll("_", " ") : t("pages.iconNone")}
+        <span className="font-normal text-muted" dir="auto">
+          {value ? name(value) : t("pages.iconNone")}
         </span>
       </legend>
       <details className="rounded-[10px] border border-line px-3 py-2">
@@ -289,10 +292,10 @@ export function IconPicker({ id, label, value, onChange, optional = false }: { i
           {PAGE_ICONS.map((icon) => (
             <label
               key={icon}
-              title={icon.replaceAll("_", " ")}
+              title={name(icon)}
               className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-line has-[:checked]:border-2 has-[:checked]:border-midnight has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-midnight"
             >
-              <input type="radio" name={id} value={icon} className="sr-only" checked={value === icon} onChange={() => onChange(icon)} aria-label={icon.replaceAll("_", " ")} />
+              <input type="radio" name={id} value={icon} className="sr-only" checked={value === icon} onChange={() => onChange(icon)} aria-label={name(icon)} />
               <IconGlyph name={icon} />
             </label>
           ))}

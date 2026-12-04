@@ -8,10 +8,13 @@ const LOGO_RATIO = 3009.88 / 977.88;
  * `adaptive` (41) switches to it when the page is in dark mode: 73 the system
  * setting or the visitor's choice (globals.css, `.theme-dark-only`).
  */
-export function Logo({ height = 30, reversed = false, adaptive = false, alt = "Yallapp" }: { height?: number; reversed?: boolean; adaptive?: boolean; alt?: string }) {
+export function Logo({ height = 30, reversed = false, adaptive = false, alt = "Yallapp", quiet = false }: { height?: number; reversed?: boolean; adaptive?: boolean; alt?: string; quiet?: boolean }) {
+  // 249 #32 `quiet`: fetched at low priority, so a page that only carries it (the root's not-found, sent with every page) doesn't preload it.
+  const priority = quiet ? ({ fetchPriority: "low" } as const) : {};
   const img = (
     <img
       src={reversed ? "/brand/yallapp-logo-reversed-transparent.svg" : "/brand/yallapp-logo-primary-transparent.svg"}
+      {...priority}
       alt={alt}
       width={Math.round(height * LOGO_RATIO)}
       height={height}
@@ -24,7 +27,7 @@ export function Logo({ height = 30, reversed = false, adaptive = false, alt = "Y
     <span className="block">
       <span className="theme-light-only">{img}</span>
       <span className="theme-dark-only">
-        <img src="/brand/yallapp-logo-reversed-transparent.svg" alt={alt} width={Math.round(height * LOGO_RATIO)} height={height} style={{ height, width: "auto" }} className="block" />
+        <img src="/brand/yallapp-logo-reversed-transparent.svg" {...priority} alt={alt} width={Math.round(height * LOGO_RATIO)} height={height} style={{ height, width: "auto" }} className="block" />
       </span>
     </span>
   );
@@ -36,6 +39,7 @@ export function LogoLink({
   adaptive = false,
   height = 30,
   alt = "Yallapp home",
+  quiet = false,
 }: {
   href?: string;
   reversed?: boolean;
@@ -43,10 +47,12 @@ export function LogoLink({
   height?: number;
   /** 55 In the page's language. */
   alt?: string;
+  /** 249 #32 Not preloaded (Logo's `quiet`). */
+  quiet?: boolean;
 }) {
   return (
     <Link href={href} className="flex flex-none rounded-md">
-      <Logo height={height} reversed={reversed} adaptive={adaptive} alt={alt} />
+      <Logo height={height} reversed={reversed} adaptive={adaptive} alt={alt} quiet={quiet} />
     </Link>
   );
 }
