@@ -290,6 +290,18 @@ page says how to fill it; the designs' line names its font; the designs
 window fits 1280×720; field names are never cut, nor Latin layer names in
 Arabic. #16 waits for the designs' rewrite.
 
+Roadmap 249 (the Studio audit's lows): the canvas chips on one line, the
+phone's mode named and the board dark in dark mode; the shortcuts' corner
+as an icon; the empty pictures link to Media; the whole designs drawn in
+the app's main language; the inspector's icon per element and "In:" by the
+parent's name or kind; icons named by what they show in English, Arabic and
+Turkish, and lists joined in the dashboard's language; Studio's own names
+(pages, design groups, the header's style) in the dashboard's language; the
+Arabic words fixed (Fill, the designs' note, the keyboard help); no unused
+preloads on the editor; ride maps and shade swatches only where they
+belong; Kids' clothes one radio. #16, #17, #40, #41, #42 and #46 follow
+with the designs' rewrite.
+
 Roadmap 242 (the owner's rule): an app opens its own site only. A
 WordPress app's blog is its site's posts in the app's own article screen,
 on every app type; links to other sites in articles, lessons, web pages and

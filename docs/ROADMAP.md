@@ -5325,3 +5325,25 @@ The Studio audit's (243) mediums, each with the smallest change that fixes it. #
 | [x] | 248.10 #24: a page with nothing on it says so on the canvas, with how to fill it ("Drag an element or a ready section here from the side panel, or click one to add it."); drops go through it | `studio-audit-248.test.ts` |
 | [x] | 248.11 #25: the inspector's field names are whole, on two lines when they need them ("Top and bottom", "Lowest height", "فوق وتحت") | — |
 | [x] | 248.12 #30: a layer's name in Latin letters is cut at its own end in Arabic (`dir="auto"`) | `studio-audit-248.test.ts` |
+
+## Phase 249: the Studio audit's lows
+
+The Studio audit's (243) lows, each with the smallest change that fixes it, and two seen while fixing 248 (#X1, #X2). #16, #17, #40, #41, #42 and #46 follow in later PRs (the designs' rewrite owns `lib/studio/designs.ts`, `premium-designs.ts` and `words/design-voices.ts`); #43 was fixed by 248 (#15).
+
+| Done | What | Tests |
+| --- | --- | --- |
+| [x] | 249.1 #6: the canvas chips on one line at 1440 in English and Arabic: the light or dark chip says the mode the phone shows ("Light", "Dark"; what it does on hover), Shortcuts is its keyboard icon (its name read out and on hover), and in dark mode the board around the phone is Studio's dark board, not beige | — |
+| [x] | 249.2 #7: the shortcuts' corner is a Material Symbol (`crop_free`), not the "⌟" glyph; each key box on one line and of one height, at the top of its row | — |
+| [x] | 249.3 #12: "No pictures yet." links to the project's Media ("Upload them in Media", `/studio/project/media` in a new tab, the editor staying open) | `studio-audit-249.test.ts` |
+| [x] | 249.4 #20: the whole designs are made in the app's main language with Studio's other languages as translations (`lib/studio/design-language.ts`), so their thumbnails show what applying gives, not the dashboard's language | `studio-audit-249.test.ts` |
+| [x] | 249.5 #21: the Arabic designs' note and "design applied" name «نشر» and «تراجع» as the buttons do, with no English words (Turkish "Yayınla'ya" as its button says) | `studio-audit-249.test.ts` |
+| [x] | 249.6 #26: the inspector's header has the element's own icon (a Text's, a List's, as in its layer), and "In:" names the parent by its name or its kind, never by words the selected element shows (a hero named after its heading reads "In: Photo hero") | `studio-audit-249.test.ts` |
+| [x] | 249.7 #27: icons are named by what they show ("Arrow forward", «سهم لقدّام», "İleri ok") in the icon fields, their choices and Studio › Screens' menu icons, for every icon offered and those Studio's elements start with (`lib/pages/icon-labels.ts`, `pages.iconName`) | `studio-audit-249.test.ts` |
+| [x] | 249.8 #28: "Fill" in the width and height options is «يملا المساحة» and "Alanı doldur" | `studio-audit-249.test.ts` |
+| [x] | 249.9 #29: the Arabic keyboard help isolates the keys' Latin names (U+2068 … U+2069), so "Ctrl+Z", "Delete" and "?" stay in their places in the sentence | `studio-audit-249.test.ts` |
+| [x] | 249.10 #31: the page button, the page menu, the layers and the inspector show a name Studio wrote (a design group's "Streak and live class", a page's "Home") in the dashboard's language; a page's own translation in it first; the owner's own names as written (`lib/studio/layer-names.ts`) | `studio-audit-249.test.ts` |
+| [x] | 249.11 #32: no preload warning on the editor's load: the root's not-found page (sent with every page) has its header logo fetched at low priority, and the live activity card's few CSS lines are in `globals.css` instead of a stylesheet of their own; the logo shows as before where it is shown | — |
+| [x] | 249.12 #37: the ride maps (Two-ink, Radar lens, Live route) only in a delivery, rides or taxi project; the shade swatches only in a cosmetics shop and the general store | `studio-audit-249.test.ts` |
+| [x] | 249.13 #44: Kids' clothes, in Fashion and in Kids & toys, is one radio (in Fashion); the Kids card is a button choosing the same type, drawn as chosen too, so the card the owner clicks always shows as chosen | — |
+| [x] | 249.14 #X1: the header's layer, and its tag on the canvas, read "Header · Clear over the picture", the style's name, never "type 4" (nor "type 0" for the page title and greeting headers) | `studio-audit-249.test.ts` |
+| [x] | 249.15 #X2: the header's icons in its layer are joined as the dashboard's language joins a list ("search and notifications", «بحث وإشعارات»), never with the Arabic comma in English or Turkish | `studio-audit-249.test.ts` |
