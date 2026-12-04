@@ -14,7 +14,8 @@ use YallaLMS\Courses\Builder_Rest;
 defined( 'ABSPATH' ) || exit;
 
 $code    = (string) get_query_var( Certificates::QUERY );
-$row     = Certificates::by_code( $code );
+$row     = Certificates::current(); // Found once by the public lookup (Certificates::template()).
+$code    = $row ? (string) $row['code'] : $code;
 $s       = yalla_lms()->settings();
 $brand   = sanitize_hex_color( (string) $s->get( 'design.brand_color', '#3DDC97' ) );
 $brand   = $brand ? $brand : '#3DDC97';
@@ -35,7 +36,7 @@ $custom = ! $design && 0 === strpos( (string) $tpl, 'custom-' ) ? \YallaLMS\Cour
 if ( ! $design && ! $custom && ! in_array( $tpl, array( 'noirlandscape', 'classicportrait', 'minimallandscape' ), true ) ) {
 	$tpl = 'noirlandscape';
 }
-$course_title = $row ? get_the_title( (int) $row['course_id'] ) : '';
+$course_title = $row ? Certificates::public_title( (int) $row['course_id'] ) : '';
 $author       = $row ? get_userdata( (int) get_post_field( 'post_author', (int) $row['course_id'] ) ) : null;
 $signer       = trim( (string) $s->get( 'certificate.signer_a', '' ) );
 $signer_title = trim( (string) $s->get( 'certificate.signer_b', '' ) );
@@ -180,7 +181,15 @@ else :
 	<h3><?php esc_html_e( 'Certificate details', 'yalla-lms' ); ?></h3>
 	<dl class="yc-dl">
 	<div><dt><?php esc_html_e( 'Issued to', 'yalla-lms' ); ?></dt><dd><?php echo esc_html( $row['name'] ); ?></dd></div>
-	<div><dt><?php echo $is_exam ? esc_html__( 'Exam', 'yalla-lms' ) : esc_html__( 'Course', 'yalla-lms' ); ?></dt><dd><a href="<?php echo esc_url( get_permalink( (int) $row['course_id'] ) ); ?>"><?php echo esc_html( $course_title ); ?></a></dd></div>
+	<div><dt><?php echo $is_exam ? esc_html__( 'Exam', 'yalla-lms' ) : esc_html__( 'Course', 'yalla-lms' ); ?></dt><dd>
+		<?php
+		if ( '' !== $course_title ) :
+			?>
+		<a href="<?php echo esc_url( get_permalink( (int) $row['course_id'] ) ); ?>"><?php echo esc_html( $course_title ); ?></a>
+			<?php
+else :
+	?>
+		—<?php endif; ?></dd></div>
 		<?php
 		if ( $author ) :
 			?>

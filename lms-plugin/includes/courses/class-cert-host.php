@@ -89,7 +89,7 @@ final class Cert_Host implements \Yalla\CertDesigner\Host {
 		return array(
 			'code'       => (string) $row['code'],
 			'name'       => (string) $row['name'],
-			'title'      => get_the_title( $object ),
+			'title'      => Certificates::public_title( $object ),
 			'kind'       => $is_exam ? 'exam' : 'course',
 			'object_id'  => $object,
 			'user_id'    => (int) $row['user_id'],

@@ -28,6 +28,11 @@ final class Cert_Host implements \Yalla\CertDesigner\Host {
 		return current_user_can( 'manage_yalla_exams' );
 	}
 
+	/** Designs are saved only while the Yalla Exams licence allows changes. */
+	public function can_write() {
+		return yalla_exams()->gate()->can_write();
+	}
+
 	public function logo_url() {
 		$id = (int) get_theme_mod( 'custom_logo', 0 );
 		if ( ! $id ) {
@@ -91,7 +96,7 @@ final class Cert_Host implements \Yalla\CertDesigner\Host {
 		return array(
 			'code'       => (string) $row['code'],
 			'name'       => (string) $row['name'],
-			'title'      => get_the_title( $exam ),
+			'title'      => Certificates::public_title( $exam ),
 			'kind'       => 'exam',
 			'object_id'  => $exam,
 			'user_id'    => (int) $row['user_id'],

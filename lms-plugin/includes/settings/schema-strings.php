@@ -556,7 +556,7 @@ function yalla_lms_schema_strings() {
 		__( 'Send Certificate on WhatsApp', 'yalla-lms' ),
 		__( 'Send the certificate link through Waabek. Works together with Notifications › Send on WhatsApp › “Certificate issued”: both have to be on.', 'yalla-lms' ),
 		__( 'Certificate ID Format', 'yalla-lms' ),
-		__( 'Use {year}, {number} (counts up), {course} (course ID) and {random}.', 'yalla-lms' ),
+		__( 'Use {year}, {number} (counts up) and {course} (course ID). A random part of 12 characters is always added at the end, so codes can’t be guessed.', 'yalla-lms' ),
 		__( 'Content Drip', 'yalla-lms' ),
 		__( 'How locked content looks and how students are told when it opens.', 'yalla-lms' ),
 		__( 'Enable Content Drip', 'yalla-lms' ),

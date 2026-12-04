@@ -247,7 +247,15 @@ final class Renderer {
 		$code = strtoupper( preg_replace( '/[^A-Za-z0-9-]/', '', (string) $code ) );
 		$row  = null;
 		if ( '' !== $code ) {
-			$row = class_exists( \Yalla\CertDesigner\Module::class ) ? \Yalla\CertDesigner\Module::issued( $code ) : ( $host ? $host->issued( $code ) : null );
+			// A public lookup: whole codes only, limited per visitor (Codes::find()).
+			$find = function ( $c ) use ( $host ) {
+				return class_exists( \Yalla\CertDesigner\Module::class ) ? \Yalla\CertDesigner\Module::issued( $c ) : ( $host ? $host->issued( $c ) : null );
+			};
+			$row  = \Yalla\CertDesigner\Codes::find( $code, $find );
+			if ( is_array( $row ) && ! empty( $row['moved'] ) ) {
+				$code = (string) $row['code'];
+				$row  = $find( $code );
+			}
 		}
 		$url = $host && '' !== $code ? (string) $host->verify_url( $code ) : '';
 		return array(
@@ -305,11 +313,17 @@ final class Renderer {
 		if ( ! $tpl ) {
 			return false;
 		}
-		$vars  = is_array( $vars ) ? $vars : self::vars( $row );
-		$bytes = self::pdf(
-			$tpl,
-			$vars,
-			array( 'title' => trim( $vars['student_name'] . ' · ' . $vars['title'], ' ·' ) )
+		$vars = is_array( $vars ) ? $vars : self::vars( $row );
+		// Drawn once per code, template version and printed values (Pdf_Cache), not on every request.
+		$bytes = Pdf_Cache::remember(
+			array( 'issued', (string) ( $row['code'] ?? '' ), $tpl, $vars, self::lang() ),
+			function () use ( $tpl, $vars ) {
+				return self::pdf(
+					$tpl,
+					$vars,
+					array( 'title' => trim( $vars['student_name'] . ' · ' . $vars['title'], ' ·' ) )
+				);
+			}
 		);
 		if ( '' === $bytes ) {
 			return false;
@@ -465,8 +479,13 @@ final class Renderer {
 	 * @return string
 	 */
 	public static function file_of( $url ) {
-		$path = (string) wp_parse_url( $url, PHP_URL_PATH );
-		if ( '' === $path || false !== strpos( $path, '..' ) || ! preg_match( '/\.(png|jpe?g|gif|webp|svg)$/i', $path ) ) {
+		// Only this site's own addresses (or a bare path), and the path as it will be read.
+		$host = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
+		if ( '' !== $host && ! in_array( $host, self::own_hosts(), true ) ) {
+			return '';
+		}
+		$path = rawurldecode( (string) wp_parse_url( $url, PHP_URL_PATH ) );
+		if ( '' === $path || false !== strpos( $path, '..' ) || false !== strpos( $path, "\0" ) || false !== strpos( $path, '\\' ) || ! preg_match( '/\.(png|jpe?g|gif|webp|svg)$/i', $path ) ) {
 			return '';
 		}
 		$roots = array();
@@ -481,13 +500,26 @@ final class Renderer {
 			$bp = (string) wp_parse_url( $base, PHP_URL_PATH );
 			$bp = rtrim( $bp, '/' ) . '/';
 			if ( 0 === strpos( $path, $bp ) || '/' === $bp ) {
-				$file = rtrim( $dir, '/' ) . '/' . rawurldecode( substr( $path, strlen( $bp ) ) );
+				$file = rtrim( $dir, '/' ) . '/' . substr( $path, strlen( $bp ) );
 				if ( self::allowed( $file ) ) {
 					return $file;
 				}
 			}
 		}
 		return '';
+	}
+
+	/** Hosts of this site's own addresses (home, site, uploads, content, plugins). */
+	private static function own_hosts() {
+		$hosts = array();
+		$up    = wp_get_upload_dir();
+		foreach ( array( home_url(), site_url(), content_url(), plugins_url(), empty( $up['error'] ) ? $up['baseurl'] : '' ) as $u ) {
+			$h = strtolower( (string) wp_parse_url( (string) $u, PHP_URL_HOST ) );
+			if ( '' !== $h ) {
+				$hosts[ $h ] = $h;
+			}
+		}
+		return array_values( $hosts );
 	}
 
 	/** Is a file a readable picture inside the site's folders? */

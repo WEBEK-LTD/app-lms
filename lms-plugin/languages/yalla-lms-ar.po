@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla LMS 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yalla-lms\n"
-"POT-Creation-Date: 2026-12-04T15:32:50+00:00\n"
+"POT-Creation-Date: 2026-12-04T18:14:17+00:00\n"
 "PO-Revision-Date: 2026-12-01 05:48+0000\n"
 "Last-Translator: Yallapp\n"
 "Language-Team: Arabic\n"
@@ -193,7 +193,7 @@ msgstr "مدير الكورسات"
 msgid "Email marketer"
 msgstr "مسوّق البريد"
 
-#: includes/admin/class-access.php:131 templates/admin/certificates.php:46
+#: includes/admin/class-access.php:131 templates/admin/certificates.php:50
 msgid "Designer"
 msgstr "مصمّم"
 
@@ -363,13 +363,13 @@ msgstr "بداية الفترة"
 #: includes/marketing/class-campaigns.php:1087
 #: includes/payments/class-marketplace.php:674
 #: includes/settings/schema-strings.php:78
-#: templates/admin/announcements.php:36 templates/admin/certificates.php:140
+#: templates/admin/announcements.php:36 templates/admin/certificates.php:144
 #: templates/admin/courses.php:148 templates/admin/dashboard.php:272
 #: templates/admin/exam-results-attempt.php:179
 #: templates/admin/exam-results.php:240 templates/admin/exams.php:146
 #: templates/admin/gradebook.php:53 templates/admin/live.php:127
 #: templates/admin/live.php:241 templates/admin/reports.php:192
-#: templates/certificate/page.php:183 templates/dashboard/certificates.php:25
+#: templates/certificate/page.php:184 templates/dashboard/certificates.php:25
 #: templates/dashboard/earnings.php:173 templates/profile/instructor.php:28
 #: assets/js/course-builder.js:412 assets/js/exam-builder.js:834
 msgid "Course"
@@ -398,11 +398,11 @@ msgstr "التقييمات"
 
 #: includes/admin/class-reports.php:384
 #: includes/exams/class-exam-admin.php:777 includes/exams/class-exam.php:27
-#: templates/admin/certificates.php:150
+#: templates/admin/certificates.php:154
 #: templates/admin/exam-question-reports.php:51
 #: templates/admin/exam-results.php:168 templates/admin/exam-results.php:233
 #: templates/admin/exam-results.php:506 templates/admin/exams.php:172
-#: templates/certificate/page.php:183 templates/dashboard/certificates.php:25
+#: templates/certificate/page.php:184 templates/dashboard/certificates.php:25
 #: templates/dashboard/exams.php:65 templates/exam/page.php:584
 #: assets/js/course-builder.js:275 assets/js/course-builder.js:298
 #: assets/js/exam-builder.js:558
@@ -416,7 +416,7 @@ msgstr "المحاولات المصحّحة"
 #. translators: %d: attempt
 #: includes/admin/class-reports.php:386
 #: includes/courses/class-assignments.php:310
-#: includes/courses/class-certificates.php:397
+#: includes/courses/class-certificates.php:454
 #: includes/exams/class-exam-admin.php:824
 #: templates/admin/exam-results-attempt.php:152
 #: templates/admin/exam-results.php:149 templates/admin/exam-results.php:330
@@ -679,7 +679,7 @@ msgstr "للأعداد مثل %s"
 
 #: includes/admin/class-yalla-admin.php:225
 #: includes/exams/class-exam-extras.php:35
-#: templates/admin/certificates.php:188 templates/admin/courses.php:251
+#: templates/admin/certificates.php:192 templates/admin/courses.php:251
 #: templates/admin/exam-results.php:445 templates/admin/exams.php:246
 #: templates/admin/live.php:355 templates/admin/students.php:282
 #: templates/admin/translations-content.php:198
@@ -689,7 +689,7 @@ msgid "Previous"
 msgstr "السابق"
 
 #: includes/admin/class-yalla-admin.php:226
-#: templates/admin/certificates.php:204 templates/admin/courses.php:270
+#: templates/admin/certificates.php:208 templates/admin/courses.php:270
 #: templates/admin/exam-results.php:460 templates/admin/exams.php:250
 #: templates/admin/live.php:371 templates/admin/students.php:299
 #: templates/admin/translations-content.php:223
@@ -700,7 +700,7 @@ msgstr "التالي"
 #. translators: 1: page, 2: pages
 #. translators: 1: page 2: pages
 #: includes/admin/class-yalla-admin.php:228
-#: templates/admin/certificates.php:190 templates/admin/courses.php:252
+#: templates/admin/certificates.php:194 templates/admin/courses.php:252
 #: templates/admin/exam-results.php:447 templates/admin/exams.php:248
 #: templates/admin/live.php:357 templates/admin/students.php:283
 #: templates/admin/translations-content.php:203 assets/js/exam-builder.js:1232
@@ -777,7 +777,7 @@ msgstr "نتائج الامتحانات"
 #. translators: 1: done 2: total
 #. translators: %d: count
 #: includes/admin/class-yalla-admin.php:341
-#: includes/courses/class-certificates.php:420
+#: includes/courses/class-certificates.php:477
 #: includes/courses/class-post-types.php:165
 #: includes/settings/schema-strings.php:505 templates/admin/assignments.php:41
 #: templates/admin/assignments.php:106 templates/admin/gradebook.php:66
@@ -798,8 +798,8 @@ msgstr "الحصص المباشرة"
 #. translators: %s: number
 #: includes/admin/class-yalla-admin.php:341
 #: includes/settings/schema-strings.php:948
-#: templates/admin/certificates.php:33 templates/admin/certificates.php:42
-#: templates/certificate/page.php:98 templates/dashboard/certificates.php:16
+#: templates/admin/certificates.php:37 templates/admin/certificates.php:46
+#: templates/certificate/page.php:99 templates/dashboard/certificates.php:16
 #: templates/dashboard/home.php:63 templates/dashboard/page.php:44
 #: templates/profile/student.php:65
 msgid "Certificates"
@@ -836,7 +836,7 @@ msgid "Media"
 msgstr "الوسائط"
 
 #: includes/admin/class-yalla-admin.php:344
-#: templates/admin/certificates.php:44
+#: templates/admin/certificates.php:48
 msgid "Templates"
 msgstr "القوالب"
 
@@ -2180,7 +2180,7 @@ msgstr ""
 #: includes/settings/schema-strings.php:69 templates/admin/courses.php:148
 #: templates/admin/instructors.php:219 templates/admin/qa.php:77
 #: templates/admin/withdrawals.php:78 templates/admin/withdrawals.php:104
-#: templates/certificate/page.php:187 templates/dashboard/page.php:30
+#: templates/certificate/page.php:196 templates/dashboard/page.php:30
 #: templates/dashboard/page.php:60 templates/dashboard/page.php:67
 #: templates/dashboard/qa.php:34 templates/profile/instructor.php:73
 #: templates/profile/instructor.php:80
@@ -2610,14 +2610,14 @@ msgid "Custom certificate"
 msgstr "شهادة مخصّصة"
 
 #: includes/courses/class-certificate-builder.php:237
-#: includes/seo/class-schema.php:379 templates/admin/certificates.php:78
-#: templates/certificate/page.php:145 templates/course/single.php:225
+#: includes/seo/class-schema.php:379 templates/admin/certificates.php:82
+#: templates/certificate/page.php:146 templates/course/single.php:225
 #: templates/exam/page.php:328
 msgid "Certificate of completion"
 msgstr "شهادة إتمام"
 
 #: includes/courses/class-certificate-builder.php:415
-#: includes/courses/class-certificates.php:398
+#: includes/courses/class-certificates.php:455
 #: includes/exams/class-exam-admin.php:779
 #: includes/settings/schema-strings.php:478
 #: templates/admin/exam-results.php:168 templates/dashboard/exams.php:65
@@ -2634,7 +2634,7 @@ msgstr "الدرجة النهائية"
 #: includes/courses/class-certificate-builder.php:488
 #: includes/settings/schema-strings.php:474
 #: templates/admin/exam-results-attempt.php:213
-#: templates/certificate/page.php:119 templates/certificate/page.php:127
+#: templates/certificate/page.php:120 templates/certificate/page.php:128
 #: templates/dashboard/card.php:42 templates/profile/student.php:41
 #: assets/js/course-builder.js:414
 msgid "Certificate"
@@ -2651,19 +2651,19 @@ msgid "Template not found."
 msgstr "لم يتم العثور على القالب."
 
 #. translators: 1: course 2: link
-#: includes/courses/class-certificates.php:345
+#: includes/courses/class-certificates.php:385
 #, php-format
 msgid "Congratulations! Your certificate for “%1$s” is ready: %2$s"
 msgstr "مبروك! شهادتك في «%1$s» جاهزة: %2$s"
 
 #. translators: %s: course
-#: includes/courses/class-certificates.php:351
+#: includes/courses/class-certificates.php:391
 #, php-format
 msgid "Your certificate for “%s”"
 msgstr "شهادتك في «%s»"
 
 #. translators: 1: name 2: course 3: link 4: code
-#: includes/courses/class-certificates.php:353
+#: includes/courses/class-certificates.php:393
 #, php-format
 msgid ""
 "Congratulations %1$s!\n"
@@ -2681,7 +2681,7 @@ msgstr ""
 "رقم الشهادة: %4$s. يمكن لأي شخص التحقق منها من الرابط نفسه."
 
 #. translators: 1: name 2: course 3: link 4: code
-#: includes/courses/class-certificates.php:353
+#: includes/courses/class-certificates.php:393
 #, php-format
 msgid ""
 "Congratulations %1$s!\n"
@@ -2698,39 +2698,39 @@ msgstr ""
 "\n"
 "رقم الشهادة: %4$s. يمكن لأي شخص التحقق منها من الرابط نفسه."
 
-#: includes/courses/class-certificates.php:372
+#: includes/courses/class-certificates.php:418
 msgid "The PDF couldn’t be made on this server."
 msgstr "تعذّر إنشاء ملف PDF على هذا الخادم."
 
-#: includes/courses/class-certificates.php:383
-#: templates/admin/certificates.php:77 templates/admin/certificates.php:140
-#: templates/certificate/page.php:143 templates/certificate/page.php:215
+#: includes/courses/class-certificates.php:429
+#: templates/admin/certificates.php:81 templates/admin/certificates.php:144
+#: templates/certificate/page.php:144 templates/certificate/page.php:224
 msgid "Certificate ID"
 msgstr "رقم الشهادة"
 
-#: includes/courses/class-certificates.php:383
-#: templates/certificate/page.php:215
+#: includes/courses/class-certificates.php:429
+#: templates/certificate/page.php:224
 msgid "Verify"
 msgstr "تحقّق"
 
 #. translators: 1: name 2: course 3: date
-#: includes/courses/class-certificates.php:387
+#: includes/courses/class-certificates.php:433
 #, php-format
 msgid "Valid. Issued to %1$s for “%2$s” on %3$s."
 msgstr "شهادة صالحة. صدرت لـ %1$s عن «%2$s» بتاريخ %3$s."
 
 #. translators: 1: name 2: course 3: date
-#: includes/courses/class-certificates.php:387
+#: includes/courses/class-certificates.php:433
 msgid "View certificate"
 msgstr "عرض الشهادة"
 
 #. translators: 1: name 2: course 3: date
-#: includes/courses/class-certificates.php:388
+#: includes/courses/class-certificates.php:434
 msgid "No certificate has this ID. Check the characters and try again."
 msgstr "لا توجد شهادة بهذا الرقم. راجع الحروف وحاول مرة أخرى."
 
-#: includes/courses/class-certificates.php:408
-#: includes/courses/class-learning.php:451 templates/admin/certificates.php:83
+#: includes/courses/class-certificates.php:465
+#: includes/courses/class-learning.php:451 templates/admin/certificates.php:87
 #: templates/admin/gradebook.php:73 templates/admin/reports.php:192
 #: templates/course/single.php:152 templates/dashboard/card.php:22
 #: templates/dashboard/courses.php:23 templates/learn/live-item.php:69
@@ -2740,20 +2740,20 @@ msgid "Completed"
 msgstr "مكتمل"
 
 #. translators: 1: hours 2: minutes
-#: includes/courses/class-certificates.php:414
-#: templates/admin/certificates.php:83
+#: includes/courses/class-certificates.php:471
+#: templates/admin/certificates.php:87
 msgid "Learning time"
 msgstr "وقت التعلّم"
 
 #. translators: 1: hours 2: minutes
-#: includes/courses/class-certificates.php:414
+#: includes/courses/class-certificates.php:471
 #, php-format
 msgid "%1$d h %2$d min"
 msgstr "%1$d س %2$d د"
 
 #. translators: 1: hours 2: minutes
 #. translators: %d: minutes
-#: includes/courses/class-certificates.php:414
+#: includes/courses/class-certificates.php:471
 #: includes/exams/class-exams.php:141 templates/admin/exams.php:192
 #: templates/admin/live.php:328 templates/exam/page.php:602
 #: assets/js/course-builder.js:313 assets/js/course-builder.js:317
@@ -2764,7 +2764,7 @@ msgstr "%d د"
 
 #. translators: 1: done 2: total
 #. translators: 1: passed 2: attempts
-#: includes/courses/class-certificates.php:420 templates/admin/reports.php:225
+#: includes/courses/class-certificates.php:477 templates/admin/reports.php:225
 #, php-format
 msgid "%1$d of %2$d passed"
 msgstr "%1$d من %2$d ناجح"
@@ -3886,7 +3886,7 @@ msgid "Attempt"
 msgstr "المحاولة"
 
 #: includes/exams/class-exam-admin.php:777 templates/admin/assignments.php:127
-#: templates/admin/certificates.php:140
+#: templates/admin/certificates.php:144
 #: templates/admin/exam-question-reports.php:51
 #: templates/admin/exam-results-attempt.php:166
 #: templates/admin/exam-results.php:164 templates/admin/exam-results.php:502
@@ -3910,7 +3910,7 @@ msgstr[5] "طالب"
 #: templates/admin/exam-results-attempt.php:172
 #: templates/admin/instructors.php:188 templates/admin/seo.php:555
 #: templates/admin/team.php:147 templates/auth/card.php:68
-#: templates/certificate/page.php:201 templates/dashboard/settings.php:93
+#: templates/certificate/page.php:210 templates/dashboard/settings.php:93
 #: templates/exam/page.php:695 assets/js/exam-builder.js:911
 msgid "Email"
 msgstr "البريد الإلكتروني"
@@ -5857,7 +5857,7 @@ msgid "Coupon"
 msgstr "الكوبون"
 
 #: includes/marketing/class-campaigns.php:1093
-#: includes/settings/schema-strings.php:547 templates/certificate/page.php:166
+#: includes/settings/schema-strings.php:547 templates/certificate/page.php:167
 #: assets/js/cert-builder.js:62 assets/js/cert-builder.js:266
 #: assets/js/cert-builder.js:282
 msgid "Signature"
@@ -7849,7 +7849,7 @@ msgstr "تصغير"
 #: includes/protection/class-protection.php:205
 #: includes/protection/class-protection.php:435
 #: includes/settings/schema-strings.php:193 templates/admin/assignments.php:58
-#: templates/admin/certificates.php:156
+#: templates/admin/certificates.php:160
 #: templates/admin/exam-results-attempt.php:113
 msgid "Download"
 msgstr "تنزيل"
@@ -11155,9 +11155,12 @@ msgid "Certificate ID Format"
 msgstr "صيغة رقم الشهادة"
 
 #: includes/settings/schema-strings.php:559
-msgid "Use {year}, {number} (counts up), {course} (course ID) and {random}."
+msgid ""
+"Use {year}, {number} (counts up) and {course} (course ID). A random part of "
+"12 characters is always added at the end, so codes can’t be guessed."
 msgstr ""
-"استخدم {year} و{number} (رقم متزايد) و{course} (رقم الكورس) و{random}."
+"استخدم {year} و{number} (رقم متزايد) و{course} (رقم الكورس). يُضاف دائمًا في"
+" النهاية جزء عشوائي من 12 حرفًا، فلا يمكن تخمين الأكواد."
 
 #: includes/settings/schema-strings.php:560 assets/js/course-builder.js:155
 msgid "Content Drip"
@@ -13871,7 +13874,7 @@ msgstr "تظهر التسليمات هنا فور إرسالها من الطلا
 msgid "Submitted"
 msgstr "مُسلَّم"
 
-#: templates/admin/assignments.php:146 templates/admin/certificates.php:155
+#: templates/admin/assignments.php:146 templates/admin/certificates.php:159
 #: templates/admin/translations-content.php:171
 msgid "View"
 msgstr "عرض"
@@ -14325,7 +14328,7 @@ msgid "Shown with your own name in the personal fields."
 msgstr "تظهر باسمك أنت في الحقول الشخصية."
 
 #. translators: %s: number
-#: templates/admin/certificates.php:33
+#: templates/admin/certificates.php:37
 #, php-format
 msgid "%s certificate issued"
 msgid_plural "%s certificates issued"
@@ -14336,57 +14339,57 @@ msgstr[3] "صدرت %s شهادات"
 msgstr[4] "صدرت %s شهادة"
 msgstr[5] "صدرت %s شهادة"
 
-#: templates/admin/certificates.php:36
+#: templates/admin/certificates.php:40
 msgid "Certificate settings"
 msgstr "إعدادات الشهادات"
 
-#: templates/admin/certificates.php:43 templates/admin/certificates.php:140
+#: templates/admin/certificates.php:47 templates/admin/certificates.php:144
 msgid "Issued"
 msgstr "الصادرة"
 
-#: templates/admin/certificates.php:52
+#: templates/admin/certificates.php:56
 msgid "ID, student or course"
 msgstr "رقم الشهادة أو الطالب أو الكورس"
 
-#: templates/admin/certificates.php:52
+#: templates/admin/certificates.php:56
 msgid "Search certificates"
 msgstr "البحث في الشهادات"
 
-#: templates/admin/certificates.php:53 templates/admin/instructors.php:205
+#: templates/admin/certificates.php:57 templates/admin/instructors.php:205
 #: templates/admin/students.php:207
 msgid "Search"
 msgstr "بحث"
 
-#: templates/admin/certificates.php:79 templates/certificate/page.php:146
+#: templates/admin/certificates.php:83 templates/certificate/page.php:147
 msgid "This certifies that"
 msgstr "نشهد بأن"
 
-#: templates/admin/certificates.php:80
+#: templates/admin/certificates.php:84
 msgid "Student Name"
 msgstr "اسم الطالب"
 
-#: templates/admin/certificates.php:81 templates/certificate/page.php:148
+#: templates/admin/certificates.php:85 templates/certificate/page.php:149
 msgid "has successfully completed the course"
 msgstr "قد أتمّ بنجاح الكورس"
 
-#: templates/admin/certificates.php:82
+#: templates/admin/certificates.php:86
 msgid "Course title"
 msgstr "عنوان الكورس"
 
-#: templates/admin/certificates.php:89 templates/certificate/page.php:168
+#: templates/admin/certificates.php:93 templates/certificate/page.php:169
 msgid "Issued by"
 msgstr "صادرة عن"
 
-#: templates/admin/certificates.php:90 templates/certificate/page.php:169
+#: templates/admin/certificates.php:94 templates/certificate/page.php:170
 msgid "VERIFIED"
 msgstr "موثّقة"
 
-#: templates/admin/certificates.php:91 templates/certificate/page.php:170
+#: templates/admin/certificates.php:95 templates/certificate/page.php:171
 msgid "Scan to verify"
 msgstr "امسح للتحقق"
 
 #. translators: %d: courses
-#: templates/admin/certificates.php:100
+#: templates/admin/certificates.php:104
 #, php-format
 msgid "Used by %d course"
 msgid_plural "Used by %d courses"
@@ -14397,16 +14400,16 @@ msgstr[3] "يستخدمه %d كورسات"
 msgstr[4] "يستخدمه %d كورسًا"
 msgstr[5] "يستخدمه %d كورس"
 
-#: templates/admin/certificates.php:104 templates/admin/certificates.php:112
+#: templates/admin/certificates.php:108 templates/admin/certificates.php:116
 #: assets/js/cert-builder.js:98 assets/js/exam-builder.js:844
 msgid "Site default"
 msgstr "الافتراضي للموقع"
 
-#: templates/admin/certificates.php:111
+#: templates/admin/certificates.php:115
 msgid "How courses choose a template"
 msgstr "كيف تختار الكورسات القالب"
 
-#: templates/admin/certificates.php:112
+#: templates/admin/certificates.php:116
 msgid ""
 "Courses use the default unless their course builder (Additional › "
 "Certificate) picks another template or “No certificate”."
@@ -14414,16 +14417,16 @@ msgstr ""
 "تستخدم الكورسات القالب الافتراضي، إلا إذا اختير قالب آخر أو «بدون شهادة» من "
 "منشئ الكورس (إضافي › الشهادة)."
 
-#: templates/admin/certificates.php:114
+#: templates/admin/certificates.php:118
 msgid "Change default"
 msgstr "تغيير الافتراضي"
 
-#: templates/admin/certificates.php:117
+#: templates/admin/certificates.php:121
 msgid "Verification"
 msgstr "التحقق"
 
 #. translators: 1: example address 2: shortcode
-#: templates/admin/certificates.php:120
+#: templates/admin/certificates.php:124
 #, php-format
 msgid ""
 "Every certificate has its own public page, %1$s, that confirms it. Put %2$s "
@@ -14433,7 +14436,7 @@ msgstr ""
 "خانة للتحقق برقم الشهادة."
 
 #. translators: %d: courses
-#: templates/admin/certificates.php:124
+#: templates/admin/certificates.php:128
 #, php-format
 msgid "%d course gives no certificate"
 msgid_plural "%d courses give no certificate"
@@ -14445,48 +14448,48 @@ msgstr[4] "%d كورسًا بدون شهادة"
 msgstr[5] "%d كورس بدون شهادة"
 
 #. translators: %d: courses
-#: templates/admin/certificates.php:124
+#: templates/admin/certificates.php:128
 msgid "Set to “No certificate” in their course builder."
 msgstr "مضبوطة على «بدون شهادة» في منشئ الكورس."
 
-#: templates/admin/certificates.php:136
+#: templates/admin/certificates.php:140
 msgid "No certificates match"
 msgstr "لا توجد شهادات مطابقة"
 
-#: templates/admin/certificates.php:136
+#: templates/admin/certificates.php:140
 #: templates/dashboard/certificates.php:18
 msgid "No certificates yet"
 msgstr "لا توجد شهادات بعد"
 
-#: templates/admin/certificates.php:136
+#: templates/admin/certificates.php:140
 msgid "Search by the certificate ID, the student’s name or the course."
 msgstr "ابحث برقم الشهادة أو اسم الطالب أو الكورس."
 
-#: templates/admin/certificates.php:136
+#: templates/admin/certificates.php:140
 msgid "Students get a certificate when they complete a course."
 msgstr "يحصل الطلاب على شهادة عند إتمام الكورس."
 
-#: templates/admin/certificates.php:140 templates/admin/demo.php:52
+#: templates/admin/certificates.php:144 templates/admin/demo.php:52
 msgid "Template"
 msgstr "القالب"
 
-#: templates/admin/certificates.php:149
+#: templates/admin/certificates.php:153
 msgid "Account deleted"
 msgstr "حساب محذوف"
 
-#: templates/admin/certificates.php:156
+#: templates/admin/certificates.php:160
 msgid "Download PDF from the certificate page"
 msgstr "نزّل ملف PDF من صفحة الشهادة"
 
-#: templates/admin/certificates.php:159
+#: templates/admin/certificates.php:163
 msgid "Re-issue with a new ID, the current name and template"
 msgstr "أعد الإصدار برقم جديد وبالاسم والقالب الحاليين"
 
-#: templates/admin/certificates.php:159
+#: templates/admin/certificates.php:163
 msgid "Re-issue"
 msgstr "إعادة الإصدار"
 
-#: templates/admin/certificates.php:159
+#: templates/admin/certificates.php:163
 msgid ""
 "Re-issue this certificate? The old ID stops verifying and a new one is made "
 "with the student’s current name."
@@ -14494,11 +14497,11 @@ msgstr ""
 "إعادة إصدار هذه الشهادة؟ سيتوقف التحقق بالرقم القديم، وتصدر شهادة جديدة باسم"
 " الطالب الحالي."
 
-#: templates/admin/certificates.php:161
+#: templates/admin/certificates.php:165
 msgid "Revoke"
 msgstr "إلغاء"
 
-#: templates/admin/certificates.php:161
+#: templates/admin/certificates.php:165
 msgid ""
 "Revoke this certificate? Its page stops verifying it. This can’t be undone."
 msgstr ""
@@ -18893,128 +18896,128 @@ msgid "Your courses, exams and certificates — on the web and in the app."
 msgstr "كورساتك وامتحاناتك وشهاداتك — على الموقع وفي التطبيق."
 
 #. translators: 1: name 2: course
-#: templates/certificate/page.php:72
+#: templates/certificate/page.php:73
 #, php-format
 msgid "%1$s · %2$s certificate"
 msgstr "%1$s · شهادة %2$s"
 
 #. translators: 1: name 2: course
 #. translators: %s: code
-#: templates/certificate/page.php:72 templates/certificate/page.php:98
+#: templates/certificate/page.php:73 templates/certificate/page.php:99
 msgid "Certificate not found"
 msgstr "لم يُعثر على الشهادة"
 
 #. translators: %s: course
-#: templates/certificate/page.php:74
+#: templates/certificate/page.php:75
 #, php-format
 msgid "Certificate of completion: %s"
 msgstr "شهادة إتمام: %s"
 
 #. translators: 1: name 2: site
-#: templates/certificate/page.php:75
+#: templates/certificate/page.php:76
 #, php-format
 msgid "Issued to %1$s by %2$s"
 msgstr "صادرة لـ %1$s من %2$s"
 
-#: templates/certificate/page.php:88 templates/exam/page.php:209
+#: templates/certificate/page.php:89 templates/exam/page.php:209
 msgid "Back"
 msgstr "رجوع"
 
 #. translators: %s: code
-#: templates/certificate/page.php:98
+#: templates/certificate/page.php:99
 #, php-format
 msgid "Certificate %s"
 msgstr "الشهادة %s"
 
-#: templates/certificate/page.php:103
+#: templates/certificate/page.php:104
 msgid "We couldn’t find this certificate"
 msgstr "لم نعثر على هذه الشهادة"
 
 #. translators: %s: code
-#: templates/certificate/page.php:103
+#: templates/certificate/page.php:104
 #, php-format
 msgid "No certificate has the ID %s. Check it for typos and try again."
 msgstr "لا توجد شهادة بالرقم %s. تأكد من كتابته صحيحًا وحاول مرة أخرى."
 
-#: templates/certificate/page.php:105
+#: templates/certificate/page.php:106
 msgid "Verified certificate"
 msgstr "شهادة موثّقة"
 
 #. translators: 1: site 2: name 3: date
-#: templates/certificate/page.php:105
+#: templates/certificate/page.php:106
 #, php-format
 msgid "Issued by %1$s to %2$s on %3$s. Checked against our records just now."
 msgstr "صادرة من %1$s لـ %2$s بتاريخ %3$s. تمت مطابقتها مع سجلاتنا الآن."
 
 #. translators: 1: site 2: name 3: date
-#: templates/certificate/page.php:105
+#: templates/certificate/page.php:106
 msgid "Valid · does not expire"
 msgstr "صالحة · لا تنتهي"
 
-#: templates/certificate/page.php:148
+#: templates/certificate/page.php:149
 msgid "has passed the exam"
 msgstr "اجتاز الامتحان"
 
-#: templates/certificate/page.php:159
+#: templates/certificate/page.php:160
 msgid "Course instructor"
 msgstr "مدرّس الكورس"
 
-#: templates/certificate/page.php:180
+#: templates/certificate/page.php:181
 msgid "Certificate details"
 msgstr "تفاصيل الشهادة"
 
-#: templates/certificate/page.php:182
+#: templates/certificate/page.php:183
 msgid "Issued to"
 msgstr "صادرة لـ"
 
-#: templates/certificate/page.php:188
+#: templates/certificate/page.php:197
 msgid "Issue date"
 msgstr "تاريخ الإصدار"
 
-#: templates/certificate/page.php:190
+#: templates/certificate/page.php:199
 msgid "Copy ID"
 msgstr "نسخ الرقم"
 
-#: templates/certificate/page.php:193 templates/certificate/page.php:195
+#: templates/certificate/page.php:202 templates/certificate/page.php:204
 msgid "Download PDF"
 msgstr "تنزيل PDF"
 
-#: templates/certificate/page.php:197 templates/course/single.php:240
+#: templates/certificate/page.php:206 templates/course/single.php:240
 msgid "Share"
 msgstr "مشاركة"
 
-#: templates/certificate/page.php:200 templates/course/single.php:244
+#: templates/certificate/page.php:209 templates/course/single.php:244
 msgid "Copy link"
 msgstr "نسخ الرابط"
 
-#: templates/certificate/page.php:205
+#: templates/certificate/page.php:214
 msgid "Add to LinkedIn"
 msgstr "إضافة إلى LinkedIn"
 
-#: templates/certificate/page.php:211
+#: templates/certificate/page.php:220
 msgid "Public check"
 msgstr "تحقق عام"
 
-#: templates/certificate/page.php:212
+#: templates/certificate/page.php:221
 msgid "Verify a certificate"
 msgstr "تحقّق من شهادة"
 
 #. translators: %s: site
-#: templates/certificate/page.php:213
+#: templates/certificate/page.php:222
 #, php-format
 msgid "Employers and schools can confirm any %s certificate with its ID."
 msgstr ""
 "يمكن لأصحاب العمل والمؤسسات التعليمية التأكد من أي شهادة صادرة من %s برقمها."
 
-#: templates/certificate/page.php:217
+#: templates/certificate/page.php:226
 msgid "Or scan the QR code printed on the certificate."
 msgstr "أو امسح رمز QR المطبوع على الشهادة."
 
-#: templates/certificate/page.php:219
+#: templates/certificate/page.php:228
 msgid "Open the verification page"
 msgstr "افتح صفحة التحقق"
 
-#: templates/certificate/page.php:238 templates/exam/page.php:560
+#: templates/certificate/page.php:247 templates/exam/page.php:560
 #: assets/js/exam-builder.js:1026
 msgid "Copied"
 msgstr "تم النسخ"

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla Certificate Designer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04T15:37:44+00:00\n"
+"POT-Creation-Date: 2026-12-04T18:13:28+00:00\n"
 "PO-Revision-Date: 2026-12-04 16:00+0000\n"
 "Last-Translator: Yallapp\n"
 "Language-Team: Turkish\n"
@@ -15,35 +15,104 @@ msgstr ""
 "X-Domain: yalla-cert\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
+#. translators: %s: number of certificates
+#: class-codes.php:345
+#, php-format
+msgid ""
+"Old certificate codes still open %s certificate. Old codes can be guessed, "
+"so anyone could list who holds a certificate. Turn this off once the new "
+"codes have reached your students."
+msgid_plural ""
+"Old certificate codes still open %s certificates. Old codes can be guessed, "
+"so anyone could list who holds a certificate. Turn this off once the new "
+"codes have reached your students."
+msgstr[0] ""
+"Eski sertifika kodları hâlâ %s sertifikayı açıyor. Eski kodlar tahmin "
+"edilebilir, bu yüzden herkes kimin sertifikası olduğunu listeleyebilir. Yeni"
+" kodlar öğrencilerinize ulaştığında bunu kapatın."
+msgstr[1] ""
+"Eski sertifika kodları hâlâ %s sertifikayı açıyor. Eski kodlar tahmin "
+"edilebilir, bu yüzden herkes kimin sertifikası olduğunu listeleyebilir. Yeni"
+" kodlar öğrencilerinize ulaştığında bunu kapatın."
+
+#: class-codes.php:348
+msgid "Turn off old codes"
+msgstr "Eski kodları kapat"
+
+#. translators: %s: number of certificates
+#: class-codes.php:352
+#, php-format
+msgid ""
+"%s certificate got a new code with a random part, so certificate codes can’t"
+" be guessed any more. Its old code and link no longer open it. The student’s"
+" certificate page and PDF show the new code."
+msgid_plural ""
+"%s certificates got new codes with a random part, so certificate codes can’t"
+" be guessed any more. Their old codes and links no longer open them. Each "
+"student’s certificate page and PDF show the new code."
+msgstr[0] ""
+"%s sertifika rastgele bir bölüm içeren yeni bir kod aldı, böylece sertifika "
+"kodları artık tahmin edilemez. Eski kodu ve bağlantısı artık onu açmıyor. "
+"Öğrencinin sertifika sayfası ve PDF dosyası yeni kodu gösteriyor."
+msgstr[1] ""
+"%s sertifika rastgele bir bölüm içeren yeni kodlar aldı, böylece sertifika "
+"kodları artık tahmin edilemez. Eski kodları ve bağlantıları artık onları "
+"açmıyor. Her öğrencinin sertifika sayfası ve PDF dosyası yeni kodu "
+"gösteriyor."
+
+#: class-codes.php:355
+msgid "OK"
+msgstr "Tamam"
+
+#: class-codes.php:355
+msgid "Let old codes keep working for now"
+msgstr "Eski kodlar şimdilik çalışsın"
+
+#: class-codes.php:371 class-codes.php:385
+msgid "You can’t change this."
+msgstr "Bunu değiştiremezsiniz."
+
 #: class-rest.php:63
 msgid "Certificate templates are read-only right now."
 msgstr "Sertifika şablonları şu anda salt okunur."
 
-#: class-rest.php:153
+#: class-rest.php:104
+msgid "This template is too big to save."
+msgstr "Bu şablon kaydedilemeyecek kadar büyük."
+
+#: class-rest.php:221
 msgid "Template not found."
 msgstr "Şablon bulunamadı."
 
-#: class-rest.php:234
+#: class-rest.php:302
 msgid "Design not found."
 msgstr "Tasarım bulunamadı."
 
-#: class-rest.php:263
+#: class-rest.php:335
 msgid "The certificate renderer is not installed."
 msgstr "Sertifika çizim bileşeni yüklü değil."
 
-#: class-store.php:88
+#: class-store.php:91
 msgid "You have reached the most templates a site can keep. Delete one first."
 msgstr ""
 "Bir sitede tutulabilecek en fazla şablon sayısına ulaştınız. Önce birini "
 "silin."
 
-#: class-store.php:94 assets/editor.js:198 assets/editor.js:295
+#: class-store.php:97 assets/editor.js:198 assets/editor.js:295
 #: assets/editor.js:379
 msgid "Untitled certificate"
 msgstr "Adsız sertifika"
 
+#: class-store.php:103
+msgid ""
+"Your templates have reached the most space a site can keep. Delete one you "
+"don’t use first."
+msgstr ""
+"Şablonlarınız bir sitenin tutabileceği en fazla alana ulaştı. Önce "
+"kullanmadığınız birini silin."
+
 #. translators: %s: template name
-#: class-store.php:145
+#: class-store.php:151
 #, php-format
 msgid "%s (copy)"
 msgstr "%s (kopya)"

@@ -23,7 +23,9 @@ STAGE=$(mktemp -d)
 trap 'rm -rf "$STAGE"' EXIT
 mkdir "$STAGE/yalla-exams"
 # The certificate designer is a copy of Yalla LMS's includes/cert-designer: stop if it drifted.
+# Yalla LMS sits next to this plugin: yalla-lms in a working copy, lms-plugin in the app repository.
 LMS_CD="$PLUGIN_DIR/../yalla-lms/includes/cert-designer"
+[ -d "$LMS_CD" ] || LMS_CD="$PLUGIN_DIR/../lms-plugin/includes/cert-designer"
 if [ -d "$LMS_CD" ] && ! diff -rq "$LMS_CD" "$PLUGIN_DIR/includes/cert-designer" >/dev/null; then
 	echo "includes/cert-designer differs from Yalla LMS: run yalla-lms/bin/sync-cert-designer.sh first." >&2
 	exit 1

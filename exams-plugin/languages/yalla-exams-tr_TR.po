@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla Exams 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yalla-exams\n"
-"POT-Creation-Date: 2026-12-04T15:32:52+00:00\n"
+"POT-Creation-Date: 2026-12-04T18:14:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -35,12 +35,12 @@ msgstr "https://yallapp.com.tr"
 #. Description of the plugin
 #: yalla-exams.php
 msgid ""
-"Exams, quizzes and tests: a question bank, a full exam builder, timed exams,"
-" grading, results, certificates and reports. Works on its own and inside "
+"Exams, quizzes and tests: a question bank, a full exam builder, timed exams, "
+"grading, results, certificates and reports. Works on its own and inside "
 "Yalla LMS. Activated with a code from your Yallapp dashboard."
 msgstr ""
-"Sınavlar, testler ve quizler: soru bankası, tam bir sınav oluşturucu, süreli"
-" sınavlar, notlandırma, sonuçlar, sertifikalar ve raporlar. Tek başına ve "
+"Sınavlar, testler ve quizler: soru bankası, tam bir sınav oluşturucu, süreli "
+"sınavlar, notlandırma, sonuçlar, sertifikalar ve raporlar. Tek başına ve "
 "Yalla LMS içinde çalışır. Yallapp panelinizdeki bir kodla etkinleştirilir."
 
 #. Author of the plugin
@@ -276,8 +276,8 @@ msgstr "Dosya okunamadı."
 
 #: includes/admin/class-transfer.php:461
 msgid ""
-"The first row has to name the columns, with at least “question”. Export some"
-" questions to see the layout."
+"The first row has to name the columns, with at least “question”. Export some "
+"questions to see the layout."
 msgstr ""
 "İlk satır sütunları adlandırmalı ve en az “question” içermelidir. Düzeni "
 "görmek için birkaç soruyu dışa aktarın."
@@ -317,8 +317,8 @@ msgid ""
 "This server can’t open Excel files (the PHP zip extension is missing). Save "
 "the sheet as CSV instead."
 msgstr ""
-"Bu sunucu Excel dosyalarını açamıyor (PHP zip eklentisi eksik). Bunun yerine"
-" sayfayı CSV olarak kaydedin."
+"Bu sunucu Excel dosyalarını açamıyor (PHP zip eklentisi eksik). Bunun yerine "
+"sayfayı CSV olarak kaydedin."
 
 #: includes/admin/class-xlsx-reader.php:34
 msgid "This isn’t an Excel file that can be read."
@@ -368,9 +368,9 @@ msgid "Date"
 msgstr "Tarih"
 
 #: includes/certificates/class-certificate-pdf.php:111
-#: includes/certificates/class-certificates.php:509
-#: includes/certificates/class-certificates.php:536
-#: templates/admin/results/certificates.php:79
+#: includes/certificates/class-certificates.php:543
+#: includes/certificates/class-certificates.php:570
+#: templates/admin/results/certificates.php:82
 msgid "Certificate ID"
 msgstr "Sertifika numarası"
 
@@ -393,51 +393,51 @@ msgstr "Yerleşik tasarım (aşağıdaki başlık, metin ve çerçeve)"
 
 #: includes/certificates/class-certificates.php:156
 msgid ""
-"Designer templates are made in Certificate designs; the built-in design uses"
-" the title, text and frame below."
+"Designer templates are made in Certificate designs; the built-in design uses "
+"the title, text and frame below."
 msgstr ""
 "Tasarımcı şablonları Sertifika tasarımları ekranında hazırlanır; yerleşik "
 "tasarım aşağıdaki başlık, metin ve çerçeveyi kullanır."
 
-#: includes/certificates/class-certificates.php:447
-#: includes/certificates/class-certificates.php:616
-#: includes/certificates/class-certificates.php:634
+#: includes/certificates/class-certificates.php:481
+#: includes/certificates/class-certificates.php:650
+#: includes/certificates/class-certificates.php:668
 #: includes/results/class-export.php:407
 msgid "The PDF couldn’t be made on this server."
 msgstr "PDF bu sunucuda oluşturulamadı."
 
 #. translators: %s: name
-#: includes/certificates/class-certificates.php:496
+#: includes/certificates/class-certificates.php:530
 #, php-format
 msgid "Certificate of %s"
 msgstr "%s sertifikası"
 
 #. translators: %s: name
-#: includes/certificates/class-certificates.php:496
-#: includes/certificates/class-certificates.php:499
+#: includes/certificates/class-certificates.php:530
+#: includes/certificates/class-certificates.php:533
 msgid "Certificate not found"
 msgstr "Sertifika bulunamadı"
 
-#: includes/certificates/class-certificates.php:499
+#: includes/certificates/class-certificates.php:533
 msgid "Check the code and try again."
 msgstr "Kodu kontrol edip tekrar deneyin."
 
-#: includes/certificates/class-certificates.php:501
+#: includes/certificates/class-certificates.php:535
 msgid "Verified certificate"
 msgstr "Doğrulanmış sertifika"
 
 #. translators: %s: exam
-#: includes/certificates/class-certificates.php:504
+#: includes/certificates/class-certificates.php:538
 #, php-format
 msgid "passed “%s”"
 msgstr "“%s” sınavını geçti"
 
-#: includes/certificates/class-certificates.php:505
-#: templates/admin/results/certificates.php:79
+#: includes/certificates/class-certificates.php:539
+#: templates/admin/results/certificates.php:82
 msgid "Issued"
 msgstr "Düzenlenenler"
 
-#: includes/certificates/class-certificates.php:507
+#: includes/certificates/class-certificates.php:541
 #: includes/frontend/class-settings-ext.php:22
 #: includes/frontend/class-view.php:343 includes/frontend/class-view.php:1097
 #: includes/integrations/class-automation.php:200
@@ -447,7 +447,7 @@ msgstr "Düzenlenenler"
 #: includes/settings/general/export.php:20
 #: includes/settings/general/shortcodes.php:268
 #: includes/settings/general/shortcodes.php:312
-#: templates/admin/results/certificates.php:79
+#: templates/admin/results/certificates.php:82
 #: templates/admin/results/results.php:353
 #: templates/admin/results/results.php:374
 #: templates/admin/results/stats.php:704 templates/admin/results/stats.php:765
@@ -456,49 +456,49 @@ msgstr "Düzenlenenler"
 msgid "Score"
 msgstr "Puan"
 
-#: includes/certificates/class-certificates.php:510
+#: includes/certificates/class-certificates.php:544
 msgid "Download the PDF"
 msgstr "PDF’yi indir"
 
-#: includes/certificates/class-certificates.php:536
+#: includes/certificates/class-certificates.php:570
 #: templates/front/dashboard.php:284 templates/front/verify.php:24
 msgid "Check"
 msgstr "Doğrula"
 
-#: includes/certificates/class-certificates.php:542
+#: includes/certificates/class-certificates.php:576
 msgid "No certificate has this ID."
 msgstr "Bu numaraya sahip bir sertifika yok."
 
 #. translators: 1: name 2: exam or course 3: date
-#: includes/certificates/class-certificates.php:546
+#: includes/certificates/class-certificates.php:580
 #, php-format
 msgid "Valid. Issued to %1$s for “%2$s” on %3$s."
 msgstr "Geçerli. %3$s tarihinde “%2$s” için %1$s adına düzenlendi."
 
 #. translators: %s: score
-#: includes/certificates/class-certificates.php:547
+#: includes/certificates/class-certificates.php:581
 #, php-format
 msgid "Score: %s."
 msgstr "Puan: %s."
 
 #. translators: %s: score
-#: includes/certificates/class-certificates.php:547
+#: includes/certificates/class-certificates.php:581
 msgid "View"
 msgstr "Görüntüle"
 
-#: includes/certificates/class-certificates.php:563
+#: includes/certificates/class-certificates.php:597
 msgid "You can’t delete this certificate."
 msgstr "Bu sertifikayı silemezsiniz."
 
-#: includes/certificates/class-certificates.php:568
+#: includes/certificates/class-certificates.php:602
 msgid "Certificate deleted. The code no longer verifies."
 msgstr "Sertifika silindi. Kod artık doğrulanmıyor."
 
-#: includes/certificates/class-certificates.php:579
+#: includes/certificates/class-certificates.php:613
 msgid "You can’t issue this certificate."
 msgstr "Bu sertifikayı düzenleyemezsiniz."
 
-#: includes/certificates/class-certificates.php:582
+#: includes/certificates/class-certificates.php:616
 #: includes/mail/class-summary-emails.php:365
 msgid ""
 "Your Yallapp plan has ended, so nothing can be changed. Renew it from your "
@@ -507,24 +507,24 @@ msgstr ""
 "Yallapp planınız sona erdi, bu yüzden hiçbir şey değiştirilemez. Yallapp "
 "panelinizden yenileyin."
 
-#: includes/certificates/class-certificates.php:584
+#: includes/certificates/class-certificates.php:618
 msgid "Certificates are for graded results of signed-in students."
 msgstr ""
 "Sertifikalar, giriş yapmış öğrencilerin notlandırılmış sonuçları içindir."
 
-#: includes/certificates/class-certificates.php:587
+#: includes/certificates/class-certificates.php:621
 msgid "Certificate issued."
 msgstr "Sertifika düzenlendi."
 
-#: includes/certificates/class-certificates.php:587
+#: includes/certificates/class-certificates.php:621
 msgid "The certificate couldn’t be issued."
 msgstr "Sertifika düzenlenemedi."
 
-#: includes/certificates/class-certificates.php:598
+#: includes/certificates/class-certificates.php:632
 msgid "You can’t preview this certificate."
 msgstr "Bu sertifikayı önizleyemezsiniz."
 
-#: includes/certificates/class-certificates.php:630
+#: includes/certificates/class-certificates.php:664
 msgid "You can’t open this certificate."
 msgstr "Bu sertifikayı açamazsınız."
 
@@ -648,10 +648,9 @@ msgstr "Soru bankası"
 #: includes/results/class-screens.php:87 templates/admin/core/import.php:25
 #: templates/admin/exams.php:144 templates/admin/exams.php:309
 #: templates/admin/results/results.php:170
-#: templates/admin/results/results.php:253
-#: templates/admin/results/stats.php:88 templates/admin/results/stats.php:202
-#: templates/front/dashboard.php:30 templates/front/dashboard.php:154
-#: assets/js/builder/builder.js:529
+#: templates/admin/results/results.php:253 templates/admin/results/stats.php:88
+#: templates/admin/results/stats.php:202 templates/front/dashboard.php:30
+#: templates/front/dashboard.php:154 assets/js/builder/builder.js:529
 msgid "Results"
 msgstr "Sonuçlar"
 
@@ -698,24 +697,20 @@ msgstr "Varsayılan ses"
 msgid "No sound"
 msgstr "Ses yok"
 
-#: includes/core/class-admin.php:375
-#: includes/integrations/class-screen.php:389
+#: includes/core/class-admin.php:375 includes/integrations/class-screen.php:389
 msgid "You can’t change these settings."
 msgstr "Bu ayarları değiştiremezsiniz."
 
-#: includes/core/class-admin.php:380
-#: includes/integrations/class-module.php:214
+#: includes/core/class-admin.php:380 includes/integrations/class-module.php:214
 #: includes/integrations/class-screen.php:399
 #: includes/integrations/class-screen.php:426
 msgid ""
-"Your Yallapp plan for Yalla Exams isn’t active, so settings can’t be "
-"changed."
+"Your Yallapp plan for Yalla Exams isn’t active, so settings can’t be changed."
 msgstr ""
 "Yalla Exams için Yallapp planınız etkin değil, bu yüzden ayarlar "
 "değiştirilemez."
 
-#: includes/core/class-admin.php:393
-#: includes/integrations/class-screen.php:412
+#: includes/core/class-admin.php:393 includes/integrations/class-screen.php:412
 msgid "Settings saved."
 msgstr "Ayarlar kaydedildi."
 
@@ -733,33 +728,32 @@ msgstr "Ayarlar kaydedildi."
 #: includes/integrations/class-automation.php:200
 #: includes/payments/class-orders-screen.php:243
 #: includes/popups/class-popups.php:79 includes/results/class-export.php:89
-#: includes/results/class-export.php:364
-#: includes/results/class-filters.php:148 includes/settings/exam/styles.php:56
-#: includes/settings/exam/styles.php:72 includes/settings/exam/styles.php:81
-#: includes/settings/exam/styles.php:92 includes/settings/exam/styles.php:101
-#: includes/settings/exam/styles.php:110 includes/settings/exam/styles.php:119
-#: includes/settings/exam/styles.php:128 includes/settings/exam/styles.php:135
-#: includes/settings/exam/styles.php:142 includes/settings/exam/styles.php:149
-#: includes/settings/exam/styles.php:158 includes/settings/exam/styles.php:165
-#: includes/settings/exam/styles.php:172 includes/settings/exam/styles.php:181
-#: includes/settings/exam/styles.php:190 includes/settings/exam/styles.php:199
-#: includes/settings/exam/styles.php:217 includes/settings/exam/styles.php:224
-#: includes/settings/exam/styles.php:231 includes/settings/exam/styles.php:238
-#: includes/settings/exam/styles.php:245 includes/settings/exam/styles.php:252
-#: includes/settings/exam/styles.php:259 includes/settings/exam/styles.php:266
-#: includes/settings/exam/styles.php:273 includes/settings/exam/styles.php:282
-#: includes/settings/exam/styles.php:289 includes/settings/exam/styles.php:296
-#: includes/settings/exam/styles.php:305 includes/settings/exam/styles.php:312
-#: includes/settings/exam/styles.php:319 includes/settings/exam/styles.php:332
-#: includes/settings/exam/styles.php:341 includes/settings/exam/styles.php:350
-#: includes/settings/exam/styles.php:357 includes/settings/exam/styles.php:364
-#: includes/settings/exam/styles.php:373 includes/settings/exam/styles.php:382
-#: includes/settings/exam/styles.php:391
+#: includes/results/class-export.php:364 includes/results/class-filters.php:148
+#: includes/settings/exam/styles.php:56 includes/settings/exam/styles.php:72
+#: includes/settings/exam/styles.php:81 includes/settings/exam/styles.php:92
+#: includes/settings/exam/styles.php:101 includes/settings/exam/styles.php:110
+#: includes/settings/exam/styles.php:119 includes/settings/exam/styles.php:128
+#: includes/settings/exam/styles.php:135 includes/settings/exam/styles.php:142
+#: includes/settings/exam/styles.php:149 includes/settings/exam/styles.php:158
+#: includes/settings/exam/styles.php:165 includes/settings/exam/styles.php:172
+#: includes/settings/exam/styles.php:181 includes/settings/exam/styles.php:190
+#: includes/settings/exam/styles.php:199 includes/settings/exam/styles.php:217
+#: includes/settings/exam/styles.php:224 includes/settings/exam/styles.php:231
+#: includes/settings/exam/styles.php:238 includes/settings/exam/styles.php:245
+#: includes/settings/exam/styles.php:252 includes/settings/exam/styles.php:259
+#: includes/settings/exam/styles.php:266 includes/settings/exam/styles.php:273
+#: includes/settings/exam/styles.php:282 includes/settings/exam/styles.php:289
+#: includes/settings/exam/styles.php:296 includes/settings/exam/styles.php:305
+#: includes/settings/exam/styles.php:312 includes/settings/exam/styles.php:319
+#: includes/settings/exam/styles.php:332 includes/settings/exam/styles.php:341
+#: includes/settings/exam/styles.php:350 includes/settings/exam/styles.php:357
+#: includes/settings/exam/styles.php:364 includes/settings/exam/styles.php:373
+#: includes/settings/exam/styles.php:382 includes/settings/exam/styles.php:391
 #: includes/settings/exam/styles.php:1249
 #: includes/settings/exam/styles.php:1256
 #: includes/settings/general/shortcodes.php:264
 #: includes/settings/general/shortcodes.php:308 templates/admin/exams.php:235
-#: templates/admin/results/certificates.php:79
+#: templates/admin/results/certificates.php:82
 #: templates/admin/results/reports.php:144
 #: templates/admin/results/results.php:218
 #: templates/admin/results/results.php:350
@@ -773,9 +767,9 @@ msgid "Exam"
 msgstr "Sınav"
 
 #: includes/core/class-post-types.php:86 includes/editor/class-widgets.php:423
-#: includes/results/class-filters.php:161
-#: includes/settings/exam/general.php:26 templates/admin/exams.php:171
-#: templates/admin/exams.php:218 assets/js/builder/library.js:417
+#: includes/results/class-filters.php:161 includes/settings/exam/general.php:26
+#: templates/admin/exams.php:171 templates/admin/exams.php:218
+#: assets/js/builder/library.js:417
 msgid "Exam category"
 msgstr "Sınav kategorisi"
 
@@ -789,8 +783,8 @@ msgstr "Sınav açılır pencereleri"
 msgid "Exam popup"
 msgstr "Sınav açılır penceresi"
 
-#: includes/core/class-post-types.php:108
-#: includes/results/class-screens.php:74 includes/results/class-screens.php:93
+#: includes/core/class-post-types.php:108 includes/results/class-screens.php:74
+#: includes/results/class-screens.php:93
 #: includes/results/class-settings-fields.php:77
 #: includes/settings/exam/email.php:289 templates/admin/results/summary.php:54
 msgid "Summary emails"
@@ -944,8 +938,8 @@ msgstr "%s: bu e-posta adresi geçerli değil."
 #: includes/editor/class-block.php:39
 msgid "Exam lists, leaderboards, results, statistics, flashcards and more."
 msgstr ""
-"Sınav listeleri, lider tabloları, sonuçlar, istatistikler, bilgi kartları ve"
-" daha fazlası."
+"Sınav listeleri, lider tabloları, sonuçlar, istatistikler, bilgi kartları ve "
+"daha fazlası."
 
 #: includes/editor/class-widgets.php:94 includes/editor/class-widgets.php:98
 #: includes/editor/class-widgets.php:106 includes/editor/class-widgets.php:606
@@ -1232,8 +1226,7 @@ msgstr "İlk"
 msgid "Total"
 msgstr "Toplam"
 
-#: includes/editor/class-widgets.php:344
-#: includes/settings/exam/results.php:280
+#: includes/editor/class-widgets.php:344 includes/settings/exam/results.php:280
 #: includes/settings/exam/settings.php:555
 #: templates/admin/results/reviews.php:133
 msgid "Hide"
@@ -1252,8 +1245,7 @@ msgstr "Sıralama kapsamı"
 msgid "My results"
 msgstr "Sonuçlarım"
 
-#: includes/editor/class-widgets.php:378
-#: includes/settings/exam/results.php:656
+#: includes/editor/class-widgets.php:378 includes/settings/exam/results.php:656
 #: includes/settings/exam/results.php:668
 #: includes/settings/exam/results.php:676
 #: includes/settings/exam/results.php:684
@@ -1315,8 +1307,7 @@ msgstr "Günlük denemeler"
 #: includes/integrations/class-exam-panel.php:207
 #: includes/results/class-export.php:374
 #: includes/results/class-settings-fields.php:141
-#: includes/settings/exam/results.php:41
-#: includes/settings/exam/results.php:557
+#: includes/settings/exam/results.php:41 includes/settings/exam/results.php:557
 #: includes/settings/general/export.php:21
 #: includes/settings/general/extra-shortcodes.php:21
 #: includes/settings/general/shortcodes.php:54
@@ -1360,9 +1351,8 @@ msgstr "Ne gösterir"
 #: includes/player/class-settings-ext.php:125
 #: includes/player/class-settings-ext.php:171
 #: includes/results/class-settings-fields.php:146
-#: includes/settings/class-fields.php:65
-#: includes/settings/class-fields.php:147 includes/settings/exam/email.php:176
-#: includes/settings/exam/settings.php:462
+#: includes/settings/class-fields.php:65 includes/settings/class-fields.php:147
+#: includes/settings/exam/email.php:176 includes/settings/exam/settings.php:462
 #: includes/settings/exam/settings.php:565
 #: includes/settings/exam/styles.php:325 includes/settings/exam/styles.php:489
 #: includes/settings/exam/styles.php:591 includes/settings/exam/styles.php:720
@@ -1454,8 +1444,7 @@ msgstr "Bir sınav"
 msgid "A question category"
 msgstr "Bir soru kategorisi"
 
-#: includes/editor/class-widgets.php:456
-#: includes/payments/class-fields.php:236
+#: includes/editor/class-widgets.php:456 includes/payments/class-fields.php:236
 msgid "Mode"
 msgstr "Mod"
 
@@ -1471,8 +1460,7 @@ msgstr "Bildiklerimi takip et"
 msgid "Most cards (0: all)"
 msgstr "En fazla kart (0: tümü)"
 
-#: includes/editor/class-widgets.php:468
-#: includes/settings/exam/styles.php:1428
+#: includes/editor/class-widgets.php:468 includes/settings/exam/styles.php:1428
 #: includes/settings/exam/styles.php:1436
 #: includes/settings/general/extra-shortcodes.php:35
 #: includes/settings/general/extra-shortcodes.php:42
@@ -1615,8 +1603,7 @@ msgid "Form"
 msgstr "Form"
 
 #: includes/editor/class-widgets.php:593 includes/frontend/class-view.php:175
-#: includes/payments/class-checkout.php:173
-#: includes/player/class-extras.php:57
+#: includes/payments/class-checkout.php:173 includes/player/class-extras.php:57
 #: includes/settings/general/general.php:340
 #: includes/settings/general/general.php:347 templates/front/account.php:36
 #: templates/front/account.php:39 templates/front/account.php:55
@@ -1633,8 +1620,7 @@ msgid "None (pick an exam)"
 msgstr "Hiçbiri (bir sınav seçin)"
 
 #: includes/frontend/class-account.php:103
-#: includes/frontend/class-generate.php:138
-#: templates/front/request-form.php:29
+#: includes/frontend/class-generate.php:138 templates/front/request-form.php:29
 msgid "The page was open too long. Try again."
 msgstr "Sayfa çok uzun süre açık kaldı. Tekrar deneyin."
 
@@ -1665,10 +1651,10 @@ msgstr ""
 msgid "Use a password of at least 8 characters."
 msgstr "En az 8 karakterlik bir şifre kullanın."
 
-#: includes/frontend/class-account.php:249
-#: includes/frontend/class-view.php:290 includes/player/class-extras.php:740
-#: includes/player/class-vars.php:264 templates/admin/results/reviews.php:115
-#: templates/exam/rating.php:32 templates/exam/result.php:76
+#: includes/frontend/class-account.php:249 includes/frontend/class-view.php:290
+#: includes/player/class-extras.php:740 includes/player/class-vars.php:264
+#: templates/admin/results/reviews.php:115 templates/exam/rating.php:32
+#: templates/exam/result.php:76
 msgid "Anonymous"
 msgstr "Anonim"
 
@@ -1686,8 +1672,7 @@ msgstr "Bölüm"
 msgid "Count"
 msgstr "Sayı"
 
-#: includes/frontend/class-charts.php:264
-#: templates/admin/results/stats.php:612
+#: includes/frontend/class-charts.php:264 templates/admin/results/stats.php:612
 msgid "Share"
 msgstr "Paylaş"
 
@@ -1864,8 +1849,7 @@ msgid "Request approved. The exam is ready."
 msgstr "Talep onaylandı. Sınav hazır."
 
 #: includes/frontend/class-settings-ext.php:21
-#: includes/frontend/class-view.php:342
-#: includes/settings/general/export.php:29
+#: includes/frontend/class-view.php:342 includes/settings/general/export.php:29
 #: includes/settings/general/report.php:67
 #: includes/settings/general/shortcodes.php:267
 #: includes/settings/general/shortcodes.php:311
@@ -2510,8 +2494,8 @@ msgstr ""
 
 #: includes/generator/class-generator.php:149
 msgid ""
-"None of the questions written could be used. Try again with another topic or"
-" type."
+"None of the questions written could be used. Try again with another topic or "
+"type."
 msgstr ""
 "Yazılan soruların hiçbiri kullanılamadı. Başka bir konu veya türle tekrar "
 "deneyin."
@@ -2546,8 +2530,7 @@ msgstr "Hizmet bir hatayla yanıt verdi (%1$d). %2$s"
 msgid "This exam has no questions yet."
 msgstr "Bu sınavda henüz soru yok."
 
-#: includes/grading/class-attempts.php:174
-#: includes/player/class-extras.php:382
+#: includes/grading/class-attempts.php:174 includes/player/class-extras.php:382
 msgid "That password has already been used."
 msgstr "Bu şifre zaten kullanıldı."
 
@@ -2556,8 +2539,7 @@ msgid "The exam could not be started. Try again."
 msgstr "Sınav başlatılamadı. Tekrar deneyin."
 
 #: includes/grading/class-attempts.php:247
-#: includes/grading/class-attempts.php:316
-#: includes/player/class-player.php:664
+#: includes/grading/class-attempts.php:316 includes/player/class-player.php:664
 msgid "This attempt has ended."
 msgstr "Bu deneme sona erdi."
 
@@ -2597,8 +2579,7 @@ msgstr "“%s” sınavındaki bir deneme notlandırılmayı bekliyor"
 #: includes/grading/class-attempts.php:606
 #, php-format
 msgid "%1$s finished \"%2$s\". The answers are waiting for your grading: %3$s"
-msgstr ""
-"%1$s, “%2$s” sınavını bitirdi. Cevaplar notlandırmanızı bekliyor: %3$s"
+msgstr "%1$s, “%2$s” sınavını bitirdi. Cevaplar notlandırmanızı bekliyor: %3$s"
 
 #: includes/grading/class-attempts.php:607
 msgid "A taker"
@@ -2809,8 +2790,8 @@ msgid ""
 "{{An exam:%1$s}} score in {{percent or points:%2$s}} is {{comparison:%3$s}} "
 "{{a value:%4$s}}"
 msgstr ""
-"{{Bir sınav:%1$s}} puanı {{yüzde veya puan:%2$s}} cinsinden "
-"{{karşılaştırma:%3$s}} {{bir değer:%4$s}}"
+"{{Bir sınav:%1$s}} puanı {{yüzde veya puan:%2$s}} cinsinden {{karşılaştırma:"
+"%3$s}} {{bir değer:%4$s}}"
 
 #: includes/integrations/automator/class-score.php:23
 msgid "{{An exam}} score matches a condition"
@@ -2976,9 +2957,8 @@ msgid "Right and wrong answers"
 msgstr "Doğru ve yanlış cevaplar"
 
 #: includes/integrations/class-automation.php:38
-#: templates/admin/core/settings.php:86
-#: templates/admin/results/attempt.php:213 templates/exam/print.php:94
-#: templates/exam/result.php:311
+#: templates/admin/core/settings.php:86 templates/admin/results/attempt.php:213
+#: templates/exam/print.php:94 templates/exam/result.php:311
 msgid "Time taken"
 msgstr "Geçen süre"
 
@@ -3206,8 +3186,8 @@ msgstr "Katılımcılar başlamadan önce öder."
 #, php-format
 msgid "Add the keys for %s in Keys and accounts, and give the exam a price."
 msgstr ""
-"Anahtarlar ve hesaplar bölümüne %s anahtarlarını ekleyin ve sınava bir fiyat"
-" verin."
+"Anahtarlar ve hesaplar bölümüne %s anahtarlarını ekleyin ve sınava bir fiyat "
+"verin."
 
 #: includes/integrations/class-exam-panel.php:287
 msgid "Turn on a way to pay below to sell it on its own."
@@ -3266,8 +3246,8 @@ msgstr "Puan aralığına göre etiketler"
 
 #: includes/integrations/class-fields.php:53
 msgid ""
-"Tags for takers whose score falls in the range, separated by commas. With no"
-" rows, the result message ranges name the tag."
+"Tags for takers whose score falls in the range, separated by commas. With no "
+"rows, the result message ranges name the tag."
 msgstr ""
 "Puanı aralığa düşen katılımcılar için virgülle ayrılmış etiketler. Satır "
 "yoksa etiketi sonuç mesajı aralıkları belirler."
@@ -3352,8 +3332,8 @@ msgstr "İmzalama sırrı"
 
 #: includes/integrations/class-fields.php:183
 msgid ""
-"Optional. Each request then carries X-Yalla-Signature: t=time,v1=HMAC-SHA256"
-" of “time.body”."
+"Optional. Each request then carries X-Yalla-Signature: t=time,v1=HMAC-SHA256 "
+"of “time.body”."
 msgstr ""
 "İsteğe bağlı. Bu durumda her istek X-Yalla-Signature: t=time,v1=“time.body” "
 "için HMAC-SHA256 taşır."
@@ -3399,8 +3379,7 @@ msgstr "Bu bir Google Sheets adresi veya ID’si değil."
 msgid ""
 "This server can’t sign the Google request (the PHP OpenSSL extension is "
 "missing)."
-msgstr ""
-"Bu sunucu Google isteğini imzalayamıyor (PHP OpenSSL eklentisi eksik)."
+msgstr "Bu sunucu Google isteğini imzalayamıyor (PHP OpenSSL eklentisi eksik)."
 
 #: includes/integrations/class-google.php:60
 msgid ""
@@ -3577,8 +3556,7 @@ msgstr ""
 "cevap başına puanlar her sınavda ayarlanır."
 
 #: includes/integrations/class-screen.php:73
-#: includes/payments/class-fields.php:43
-#: includes/payments/class-fields.php:220
+#: includes/payments/class-fields.php:43 includes/payments/class-fields.php:220
 #: includes/payments/class-orders-screen.php:177
 #: includes/settings/exam/integrations.php:188
 #: includes/settings/exam/integrations.php:195
@@ -3627,19 +3605,19 @@ msgstr ""
 
 #: includes/integrations/class-screen.php:108
 msgid ""
-"PayPal Checkout. Make an app in the PayPal developer dashboard and paste its"
-" client ID and secret."
+"PayPal Checkout. Make an app in the PayPal developer dashboard and paste its "
+"client ID and secret."
 msgstr ""
 "PayPal Checkout. PayPal geliştirici panelinde bir uygulama oluşturun ve "
 "Client ID ile gizli anahtarını yapıştırın."
 
 #: includes/integrations/class-screen.php:109
 msgid ""
-"Razorpay Payment Links (cards, UPI, netbanking). Paste the key ID and secret"
-" from Razorpay › Account › API keys."
+"Razorpay Payment Links (cards, UPI, netbanking). Paste the key ID and secret "
+"from Razorpay › Account › API keys."
 msgstr ""
-"Razorpay Payment Links (kartlar, UPI, internet bankacılığı). Key ID ve gizli"
-" anahtarı Razorpay › Account › API keys bölümünden yapıştırın."
+"Razorpay Payment Links (kartlar, UPI, internet bankacılığı). Key ID ve gizli "
+"anahtarı Razorpay › Account › API keys bölümünden yapıştırın."
 
 #. translators: %s: workspace
 #: includes/integrations/class-screen.php:116
@@ -3774,8 +3752,8 @@ msgstr ""
 
 #: includes/integrations/class-screen.php:204
 msgid ""
-"A myCred hook for finishing and passing exams, and points by score range and"
-" per answer in each exam."
+"A myCred hook for finishing and passing exams, and points by score range and "
+"per answer in each exam."
 msgstr ""
 "Sınavları bitirme ve geçme için bir myCred hook’u; ayrıca her sınavda puan "
 "aralığına göre ve cevap başına puanlar."
@@ -3789,16 +3767,16 @@ msgid ""
 "Yalla LMS already has a bot check set up, so exams that turn it on use that "
 "one. The keys below are used without Yalla LMS."
 msgstr ""
-"Yalla LMS’te zaten bir robot doğrulaması kurulu, bu yüzden onu açan sınavlar"
-" bunu kullanır. Aşağıdaki anahtarlar Yalla LMS olmadan kullanılır."
+"Yalla LMS’te zaten bir robot doğrulaması kurulu, bu yüzden onu açan sınavlar "
+"bunu kullanır. Aşağıdaki anahtarlar Yalla LMS olmadan kullanılır."
 
 #: includes/integrations/class-screen.php:213
 msgid ""
 "Exams that turn on the bot check ask for it before the start. reCAPTCHA v3 "
 "and Turnstile are usually invisible."
 msgstr ""
-"Robot doğrulamasını açan sınavlar başlangıçtan önce bunu ister. reCAPTCHA v3"
-" ve Turnstile genellikle görünmezdir."
+"Robot doğrulamasını açan sınavlar başlangıçtan önce bunu ister. reCAPTCHA v3 "
+"ve Turnstile genellikle görünmezdir."
 
 #: includes/integrations/class-screen.php:259
 #: includes/payments/class-orders-screen.php:34
@@ -3966,8 +3944,8 @@ msgid ""
 "Add the ActiveCampaign API address and key in Exam settings › Integrations "
 "first."
 msgstr ""
-"Önce Sınav ayarları › Entegrasyonlar bölümüne ActiveCampaign API adresini ve"
-" anahtarını ekleyin."
+"Önce Sınav ayarları › Entegrasyonlar bölümüne ActiveCampaign API adresini ve "
+"anahtarını ekleyin."
 
 #: includes/integrations/lists/class-activecampaign.php:99
 msgid "ActiveCampaign didn’t return the contact."
@@ -3990,8 +3968,7 @@ msgstr ""
 #: includes/integrations/lists/class-aweber.php:81
 #: includes/integrations/lists/class-aweber.php:196
 msgid "Connect your AWeber account in Exam settings › Integrations."
-msgstr ""
-"AWeber hesabınızı Sınav ayarları › Entegrasyonlar bölümünden bağlayın."
+msgstr "AWeber hesabınızı Sınav ayarları › Entegrasyonlar bölümünden bağlayın."
 
 #: includes/integrations/lists/class-aweber.php:146
 msgid "AWeber didn’t give an access token."
@@ -4042,8 +4019,8 @@ msgid ""
 "Adds takers to a Klaviyo list. Use a private API key with list and profile "
 "access."
 msgstr ""
-"Katılımcıları bir Klaviyo listesine ekler. Liste ve profil erişimi olan özel"
-" bir API anahtarı kullanın."
+"Katılımcıları bir Klaviyo listesine ekler. Liste ve profil erişimi olan özel "
+"bir API anahtarı kullanın."
 
 #: includes/integrations/lists/class-klaviyo.php:79
 msgid "Choose a Klaviyo list on the exam."
@@ -4059,8 +4036,8 @@ msgstr "Katılımcıları bir Mad Mimi kitle listesine ekler."
 
 #: includes/integrations/lists/class-mad-mimi.php:48
 msgid ""
-"Add the Mad Mimi user name (your account email) and API key in Exam settings"
-" › Integrations first."
+"Add the Mad Mimi user name (your account email) and API key in Exam settings "
+"› Integrations first."
 msgstr ""
 "Önce Sınav ayarları › Entegrasyonlar bölümüne Mad Mimi kullanıcı adını "
 "(hesap e-postanız) ve API anahtarını ekleyin."
@@ -4135,26 +4112,26 @@ msgstr "Bir sınavı geçme"
 msgid "Log template"
 msgstr "Kayıt şablonu"
 
-#: includes/license/class-client.php:264
-msgid "Enter the code exactly as it appears in Yallapp: YLEX-XXXX-XXXX-XXXX."
-msgstr "Kodu tam olarak Yallapp’te göründüğü gibi girin: YLEX-XXXX-XXXX-XXXX."
+#: includes/license/class-client.php:287
+msgid "Enter the code exactly as it appears in Yallapp: YLMS-XXXX-XXXX-XXXX."
+msgstr "Kodu tam olarak Yallapp’te göründüğü gibi girin: YLMS-XXXX-XXXX-XXXX."
 
-#: includes/license/class-client.php:271 includes/license/class-client.php:294
-#: includes/license/class-client.php:479
+#: includes/license/class-client.php:294 includes/license/class-client.php:318
+#: includes/license/class-client.php:504
 msgid "Yallapp is not answering right now. Try again in a few minutes."
 msgstr "Yallapp şu anda yanıt vermiyor. Birkaç dakika sonra tekrar deneyin."
 
-#: includes/license/class-client.php:370
+#: includes/license/class-client.php:395
 msgid ""
-"This code was already released 3 times in the last 30 days, so Yallapp can’t"
-" release it again yet. It stays active on this site. After the wait, release"
-" it from your Yallapp dashboard."
+"This code was already released 3 times in the last 30 days, so Yallapp can’t "
+"release it again yet. It stays active on this site. After the wait, release "
+"it from your Yallapp dashboard."
 msgstr ""
 "Bu kod son 30 günde 3 kez serbest bırakıldı, bu yüzden Yallapp şimdilik "
 "yeniden serbest bırakamaz. Bu sitede etkin kalır. Bekleme süresinden sonra "
 "Yallapp panelinizden serbest bırakın."
 
-#: includes/license/class-client.php:372
+#: includes/license/class-client.php:397
 msgid ""
 "Yallapp could not release the code right now, so it stays active on this "
 "site. Try again in a few minutes."
@@ -4162,34 +4139,34 @@ msgstr ""
 "Yallapp kodu şu anda serbest bırakamadı, bu yüzden bu sitede etkin kalır. "
 "Birkaç dakika sonra tekrar deneyin."
 
-#: includes/license/class-client.php:396
+#: includes/license/class-client.php:421
 msgid ""
 "The connection link expired. Try “Connect with my Yallapp account” again."
 msgstr ""
-"Bağlantı linkinin süresi doldu. “Yallapp hesabımla bağlan” seçeneğini tekrar"
-" deneyin."
+"Bağlantı linkinin süresi doldu. “Yallapp hesabımla bağlan” seçeneğini tekrar "
+"deneyin."
 
-#: includes/license/class-client.php:410
+#: includes/license/class-client.php:435
 msgid "Yallapp did not return a code."
 msgstr "Yallapp bir kod döndürmedi."
 
-#: includes/license/class-client.php:471
+#: includes/license/class-client.php:496
 msgid "Could not reach yallapp.com.tr. Try again in a few minutes."
 msgstr "yallapp.com.tr’ye ulaşılamadı. Birkaç dakika sonra tekrar deneyin."
 
-#: includes/license/class-client.php:500
+#: includes/license/class-client.php:525
 msgid "This code was not found. Copy it again from your Yallapp dashboard."
 msgstr "Bu kod bulunamadı. Yallapp panelinizden yeniden kopyalayın."
 
-#: includes/license/class-client.php:501
+#: includes/license/class-client.php:526
 msgid ""
-"This code is active on another website. Deactivate it there, or move it from"
-" your Yallapp dashboard."
+"This code is active on another website. Deactivate it there, or move it from "
+"your Yallapp dashboard."
 msgstr ""
 "Bu kod başka bir web sitesinde etkin. Orada devre dışı bırakın veya Yallapp "
 "panelinizden taşıyın."
 
-#: includes/license/class-client.php:502
+#: includes/license/class-client.php:527
 msgid ""
 "This code doesn’t include Yalla Exams. Check it in your Yallapp dashboard, "
 "or get Yalla Exams below."
@@ -4197,7 +4174,7 @@ msgstr ""
 "Bu kod Yalla Exams’i içermiyor. Yallapp panelinizden kontrol edin veya "
 "aşağıdan Yalla Exams edinin."
 
-#: includes/license/class-client.php:503
+#: includes/license/class-client.php:528
 msgid ""
 "Yallapp could not activate this code. Try again, or contact Yallapp support."
 msgstr ""
@@ -4308,12 +4285,11 @@ msgstr "Sınav ayarları taşındı"
 
 #: includes/lms/class-bridge.php:186
 msgid ""
-"Yalla Exams is active, so exams use the settings in Exams › Exam settings in"
-" this menu. What is saved on this tab is not used while Yalla Exams is "
-"active."
+"Yalla Exams is active, so exams use the settings in Exams › Exam settings in "
+"this menu. What is saved on this tab is not used while Yalla Exams is active."
 msgstr ""
-"Yalla Exams etkin olduğu için sınavlar bu menüdeki Sınavlar › Sınav ayarları"
-" bölümündeki ayarları kullanır. Yalla Exams etkin olduğu sürece bu sekmede "
+"Yalla Exams etkin olduğu için sınavlar bu menüdeki Sınavlar › Sınav ayarları "
+"bölümündeki ayarları kullanır. Yalla Exams etkin olduğu sürece bu sekmede "
 "kaydedilenler kullanılmaz."
 
 #: includes/lms/compat/class-facade.php:32
@@ -4388,7 +4364,7 @@ msgid "Score %s"
 msgstr "Puan %s"
 
 #: includes/mail/class-result-mail.php:320
-#: templates/admin/results/certificates.php:94
+#: templates/admin/results/certificates.php:97
 #: templates/admin/results/reviews.php:130
 msgid "Open the result"
 msgstr "Sonucu aç"
@@ -4440,8 +4416,7 @@ msgstr "Başarı oranı"
 #. translators: %s: number
 #. translators: %d: attempt
 #: includes/mail/class-summary-emails.php:324
-#: includes/results/class-export.php:364
-#: includes/results/class-results.php:648
+#: includes/results/class-export.php:364 includes/results/class-results.php:648
 #: templates/admin/results/results.php:37
 #: templates/admin/results/results.php:218
 #: templates/admin/results/stats.php:164 templates/admin/results/stats.php:218
@@ -4551,8 +4526,8 @@ msgstr ""
 #: includes/payments/class-checkout.php:72
 #: includes/payments/class-orders.php:126
 msgid ""
-"The amount paid doesn’t match the price, so access wasn’t given. Contact the"
-" site owner."
+"The amount paid doesn’t match the price, so access wasn’t given. Contact the "
+"site owner."
 msgstr ""
 "Ödenen tutar fiyatla eşleşmiyor, bu yüzden erişim verilmedi. Site sahibiyle "
 "iletişime geçin."
@@ -4728,8 +4703,7 @@ msgstr "Para birimi"
 msgid "Site currency (%s)"
 msgstr "Site para birimi (%s)"
 
-#: includes/payments/class-fields.php:81
-#: includes/payments/class-fields.php:279
+#: includes/payments/class-fields.php:81 includes/payments/class-fields.php:279
 #: includes/settings/exam/integrations.php:589
 #: includes/settings/general/integrations.php:188
 #: includes/settings/general/integrations.php:247
@@ -4737,15 +4711,13 @@ msgstr "Site para birimi (%s)"
 msgid "Access after paying"
 msgstr "Ödemeden sonra erişim"
 
-#: includes/payments/class-fields.php:91
-#: includes/payments/class-fields.php:292
+#: includes/payments/class-fields.php:91 includes/payments/class-fields.php:292
 #: includes/settings/general/integrations.php:201
 #: includes/settings/general/integrations.php:260
 msgid "Period length"
 msgstr "Süre uzunluğu"
 
-#: includes/payments/class-fields.php:98
-#: includes/payments/class-fields.php:303
+#: includes/payments/class-fields.php:98 includes/payments/class-fields.php:303
 #: includes/settings/general/integrations.php:210
 #: includes/settings/general/integrations.php:269
 msgid "Period unit"
@@ -4852,8 +4824,7 @@ msgstr ""
 #. translators: %s: currency code
 #: includes/payments/class-gateway-paypal.php:168
 #, php-format
-msgid ""
-"PayPal doesn’t take %s. Choose another currency for PayPal on the exam."
+msgid "PayPal doesn’t take %s. Choose another currency for PayPal on the exam."
 msgstr ""
 "PayPal %s kabul etmiyor. Sınavda PayPal için başka bir para birimi seçin."
 
@@ -5095,8 +5066,7 @@ msgstr "Ödeme ayarları"
 
 #: includes/payments/class-orders-screen.php:182
 #: templates/admin/results/results.php:147
-#: templates/admin/results/results.php:450
-#: templates/admin/results/stats.php:71
+#: templates/admin/results/results.php:450 templates/admin/results/stats.php:71
 msgid "CSV"
 msgstr "CSV"
 
@@ -5160,11 +5130,10 @@ msgstr "Deneme veya ay"
 
 #: includes/payments/class-orders-screen.php:216
 #: includes/payments/class-orders-screen.php:328
-#: includes/player/class-config.php:278
-#: templates/admin/results/summary.php:139 assets/js/builder/builder.js:717
-#: assets/js/builder/builder.js:734 assets/js/builder/builder.js:1633
-#: assets/js/builder/library.js:148 assets/js/builder/library.js:203
-#: assets/js/builder/library.js:254
+#: includes/player/class-config.php:278 templates/admin/results/summary.php:139
+#: assets/js/builder/builder.js:717 assets/js/builder/builder.js:734
+#: assets/js/builder/builder.js:1633 assets/js/builder/library.js:148
+#: assets/js/builder/library.js:203 assets/js/builder/library.js:254
 msgid "Cancel"
 msgstr "İptal"
 
@@ -5216,8 +5185,7 @@ msgid "Amount"
 msgstr "Tutar"
 
 #: includes/payments/class-orders-screen.php:262
-#: includes/results/class-export.php:92
-#: includes/settings/exam/settings.php:202
+#: includes/results/class-export.php:92 includes/settings/exam/settings.php:202
 #: includes/settings/general/export.php:22
 #: includes/settings/general/shortcodes.php:269
 #: includes/settings/general/shortcodes.php:314 templates/admin/exams.php:235
@@ -5233,7 +5201,7 @@ msgid "Status"
 msgstr "Durum"
 
 #: includes/payments/class-orders-screen.php:262
-#: templates/admin/results/certificates.php:79
+#: templates/admin/results/certificates.php:82
 #: templates/admin/results/reports.php:144
 #: templates/admin/results/results.php:379
 #: templates/admin/results/summary.php:166
@@ -5443,8 +5411,7 @@ msgstr "Adınız"
 
 #: includes/player/class-config.php:196
 msgid "Finish the exam now? You can’t change your answers afterwards."
-msgstr ""
-"Sınav şimdi bitirilsin mi? Sonrasında cevaplarınızı değiştiremezsiniz."
+msgstr "Sınav şimdi bitirilsin mi? Sonrasında cevaplarınızı değiştiremezsiniz."
 
 #: includes/player/class-config.php:198 includes/results/class-export.php:338
 #: includes/results/class-export.php:344
@@ -5481,8 +5448,7 @@ msgstr "puan"
 msgid "Up to %s points"
 msgstr "En fazla %s puan"
 
-#: includes/player/class-config.php:212
-#: includes/settings/exam/settings.php:111
+#: includes/player/class-config.php:212 includes/settings/exam/settings.php:111
 msgid "Mark for review"
 msgstr "İncelemek için işaretle"
 
@@ -5819,9 +5785,8 @@ msgstr "Sonucunuzu görmeden önce"
 msgid "You"
 msgstr "Siz"
 
-#: includes/player/class-config.php:305
-#: includes/settings/exam/settings.php:185 templates/exam/start.php:153
-#: templates/front/flashcards.php:42
+#: includes/player/class-config.php:305 includes/settings/exam/settings.php:185
+#: templates/exam/start.php:153 templates/front/flashcards.php:42
 msgid "Full screen"
 msgstr "Tam ekran"
 
@@ -6336,14 +6301,14 @@ msgstr "Sosyal medya bağlantıları"
 
 #: includes/player/class-settings-ext.php:225
 msgid ""
-"From and to are percents, points or keyword counts, as “Show the score range"
-" by” says. Each row can show an image, attach a file to the result email and"
-" send the student to another page."
+"From and to are percents, points or keyword counts, as “Show the score range "
+"by” says. Each row can show an image, attach a file to the result email and "
+"send the student to another page."
 msgstr ""
-"Başlangıç ve bitiş değerleri, “Puan aralığını şuna göre göster” ayarına göre"
-" yüzde, puan veya anahtar kelime sayısıdır. Her satır bir görsel "
-"gösterebilir, sonuç e-postasına bir dosya ekleyebilir ve öğrenciyi başka bir"
-" sayfaya gönderebilir."
+"Başlangıç ve bitiş değerleri, “Puan aralığını şuna göre göster” ayarına göre "
+"yüzde, puan veya anahtar kelime sayısıdır. Her satır bir görsel "
+"gösterebilir, sonuç e-postasına bir dosya ekleyebilir ve öğrenciyi başka bir "
+"sayfaya gönderebilir."
 
 #: includes/player/class-settings-ext.php:228
 msgid ""
@@ -6362,8 +6327,11 @@ msgstr ""
 "tane (örneğin utm_source)."
 
 #: includes/player/class-settings-ext.php:234
-msgid "A message for each keyword: [ { \"keyword\": \"A\", \"message\": \"…\" } ]."
-msgstr "Her anahtar kelime için bir mesaj: [ { \"keyword\": \"A\", \"message\": \"…\" } ]."
+msgid ""
+"A message for each keyword: [ { \"keyword\": \"A\", \"message\": \"…\" } ]."
+msgstr ""
+"Her anahtar kelime için bir mesaj: [ { \"keyword\": \"A\", \"message\": \"…"
+"\" } ]."
 
 #: includes/player/class-settings-ext.php:248
 #: includes/player/class-settings-ext.php:258
@@ -6789,8 +6757,8 @@ msgstr "Yanlış"
 
 #: includes/player/class-vars.php:337 includes/results/class-export.php:338
 #: includes/results/class-result-pdf.php:109
-#: includes/results/class-result-pdf.php:179
-#: includes/stats/class-stats.php:422 templates/admin/results/attempt.php:144
+#: includes/results/class-result-pdf.php:179 includes/stats/class-stats.php:422
+#: templates/admin/results/attempt.php:144
 #: templates/admin/results/stats.php:346 templates/email/results.php:79
 #: templates/exam/result.php:310 templates/exam/result.php:361
 #: templates/front/summary.php:50
@@ -6856,20 +6824,19 @@ msgstr "İçerik türleri"
 msgid ""
 "With “Every page”: only on these kinds of content. None ticked: all of them."
 msgstr ""
-"“Tüm sayfalar” ile: yalnızca bu içerik türlerinde. Hiçbiri işaretli değilse:"
-" hepsi."
+"“Tüm sayfalar” ile: yalnızca bu içerik türlerinde. Hiçbiri işaretli değilse: "
+"hepsi."
 
 #: includes/popups/class-popups.php:100
 msgid "Shown to"
 msgstr "Kime gösterilir"
 
-#: includes/popups/class-popups.php:103
-#: templates/admin/results/results.php:291 templates/exam/result.php:405
+#: includes/popups/class-popups.php:103 templates/admin/results/results.php:291
+#: templates/exam/result.php:405
 msgid "Everyone"
 msgstr "Herkes"
 
-#: includes/popups/class-popups.php:104
-#: includes/settings/exam/user-data.php:16
+#: includes/popups/class-popups.php:104 includes/settings/exam/user-data.php:16
 #: includes/settings/exam/user-data.php:23
 #: includes/settings/exam/user-data.php:30 templates/front/admin-chains.php:49
 msgid "Guests"
@@ -6969,8 +6936,7 @@ msgstr "Sınava girildikten sonra dur"
 
 #: includes/popups/class-popups.php:139
 msgid ""
-"Once someone finishes the exam, the popup no longer opens by itself for "
-"them."
+"Once someone finishes the exam, the popup no longer opens by itself for them."
 msgstr ""
 "Biri sınavı bitirdiğinde açılır pencere onun için artık kendiliğinden "
 "açılmaz."
@@ -7028,8 +6994,7 @@ msgstr "Arkadaki sayfayı karart"
 
 #: includes/popups/class-popups.php:157
 msgid "For the popup’s button widget and shortcode. Empty: “Take the exam”."
-msgstr ""
-"Açılır pencerenin düğme bileşeni ve kısa kodu için. Boş: “Sınava gir”."
+msgstr "Açılır pencerenin düğme bileşeni ve kısa kodu için. Boş: “Sınava gir”."
 
 #: includes/popups/class-popups.php:245
 msgid ""
@@ -7057,7 +7022,7 @@ msgstr "Bir açılır pencere veya sınav seçin."
 #: includes/results/class-export.php:89 includes/results/class-export.php:374
 #: includes/settings/exam/email.php:16 includes/settings/exam/email.php:23
 #: templates/admin/results/attempt.php:191
-#: templates/admin/results/certificates.php:79
+#: templates/admin/results/certificates.php:82
 #: templates/admin/results/reports.php:144
 #: templates/admin/results/results.php:366
 #: templates/admin/results/stats.php:765
@@ -7073,11 +7038,9 @@ msgstr "Deneme no."
 msgid "Out of"
 msgstr "Toplam"
 
-#: includes/results/class-export.php:95
-#: includes/settings/general/export.php:27
+#: includes/results/class-export.php:95 includes/settings/general/export.php:27
 #: includes/settings/general/report.php:95
-#: templates/admin/results/attempt.php:232
-#: templates/admin/results/stats.php:33
+#: templates/admin/results/attempt.php:232 templates/admin/results/stats.php:33
 msgid "Keywords"
 msgstr "Anahtar kelimeler"
 
@@ -7185,8 +7148,7 @@ msgstr "Ortalama puan (%)"
 msgid "Answer"
 msgstr "Cevap"
 
-#: includes/results/class-export.php:344
-#: includes/settings/general/texts.php:92
+#: includes/results/class-export.php:344 includes/settings/general/texts.php:92
 #: templates/admin/results/attempt.php:146 templates/exam/print.php:115
 #: templates/exam/result.php:370 templates/front/request-form.php:66
 #: assets/js/builder/builder.js:239 assets/js/builder/builder.js:250
@@ -7277,13 +7239,12 @@ msgid "Last 7 days"
 msgstr "Son 7 gün"
 
 #: includes/results/class-filters.php:173
-#: templates/admin/results/reports.php:83
-#: templates/admin/results/stats.php:176
+#: templates/admin/results/reports.php:83 templates/admin/results/stats.php:176
 msgid "Last 30 days"
 msgstr "Son 30 gün"
 
-#: includes/results/class-filters.php:174
-#: templates/admin/results/stats.php:650 templates/admin/results/stats.php:672
+#: includes/results/class-filters.php:174 templates/admin/results/stats.php:650
+#: templates/admin/results/stats.php:672
 msgid "Last 90 days"
 msgstr "Son 90 gün"
 
@@ -7382,8 +7343,7 @@ msgstr "Teşekkürler. Bildiriminiz eğitmene gönderildi."
 msgid "Question reported in “%s”"
 msgstr "“%s” sınavında bir soru bildirildi"
 
-#. translators: 1: student 2: exam 3: question 4: reason 5: student's text 6:
-#. link
+#. translators: 1: student 2: exam 3: question 4: reason 5: student's text 6: link
 #: includes/results/class-question-reports.php:185
 #, php-format
 msgid ""
@@ -7483,8 +7443,7 @@ msgid ""
 msgstr ""
 "E-posta gönderilemedi. Adresi ve sitenin e-posta ayarlarını kontrol edin."
 
-#: includes/results/class-results-rest.php:207
-#: assets/js/results/results.js:270
+#: includes/results/class-results-rest.php:207 assets/js/results/results.js:270
 msgid "Email sent."
 msgstr "E-posta gönderildi."
 
@@ -7595,8 +7554,7 @@ msgstr "Bilinmeyen değerlendirme."
 msgid "Exam statistics"
 msgstr "Sınav istatistikleri"
 
-#: includes/results/class-screens.php:42
-#: templates/admin/results/reviews.php:57
+#: includes/results/class-screens.php:42 templates/admin/results/reviews.php:57
 msgid "Exam reviews"
 msgstr "Sınav değerlendirmeleri"
 
@@ -7620,13 +7578,13 @@ msgstr "Değerlendirmeler"
 
 #: includes/results/class-screens.php:92
 #: includes/results/class-settings-fields.php:169
-#: templates/admin/results/certificates.php:45
-#: templates/front/dashboard.php:32 templates/front/dashboard.php:272
+#: templates/admin/results/certificates.php:48 templates/front/dashboard.php:32
+#: templates/front/dashboard.php:272
 msgid "Certificates"
 msgstr "Sertifikalar"
 
 #: includes/results/class-screens.php:111
-#: templates/admin/results/certificates.php:45
+#: templates/admin/results/certificates.php:48
 #: templates/admin/results/reports.php:45
 #: templates/admin/results/reports.php:90
 #: templates/admin/results/results.php:133
@@ -7643,16 +7601,16 @@ msgid ""
 "{correct_count}, {wrong_count}, {skipped_count}, {question_count}, "
 "{time_taken}, {current_date}, {unique_code}, {result_id}, "
 "{results_by_category}, {interval_message}, {certificate_link}, "
-"{download_certificate}, {result_link}, {results_table}, {site_title}. The "
-"%%name%% form works too."
+"{download_certificate}, {result_link}, {results_table}, {site_title}. The %"
+"%name%% form works too."
 msgstr ""
 "Değişkenler: {user_name}, {user_first_name}, {user_email}, {exam_name}, "
 "{score}, {points}, {max_points}, {pass_score}, {passed_text}, "
 "{correct_count}, {wrong_count}, {skipped_count}, {question_count}, "
 "{time_taken}, {current_date}, {unique_code}, {result_id}, "
 "{results_by_category}, {interval_message}, {certificate_link}, "
-"{download_certificate}, {result_link}, {results_table}, {site_title}. "
-"%%name%% biçimi de çalışır."
+"{download_certificate}, {result_link}, {results_table}, {site_title}. %%name%"
+"% biçimi de çalışır."
 
 #: includes/results/class-settings-fields.php:35
 #: assets/js/results/results.js:315
@@ -7761,11 +7719,11 @@ msgstr "Sınavın yazarına gönder"
 
 #: includes/results/class-settings-fields.php:53
 msgid ""
-"The author also gets the email about answers that wait for grading, from the"
-" Grading settings."
+"The author also gets the email about answers that wait for grading, from the "
+"Grading settings."
 msgstr ""
-"Yazar, Notlandırma ayarlarından notlandırma bekleyen cevaplarla ilgili "
-"e-postayı da alır."
+"Yazar, Notlandırma ayarlarından notlandırma bekleyen cevaplarla ilgili e-"
+"postayı da alır."
 
 #: includes/results/class-settings-fields.php:54
 msgid "More addresses"
@@ -7835,8 +7793,7 @@ msgstr "Deneme e-postasını şuraya gönder"
 
 #: includes/results/class-settings-fields.php:66
 msgid ""
-"Saves nothing: sends the student’s email with sample answers to this "
-"address."
+"Saves nothing: sends the student’s email with sample answers to this address."
 msgstr ""
 "Hiçbir şey kaydetmez: öğrencinin e-postasını örnek cevaplarla bu adrese "
 "gönderir."
@@ -7935,8 +7892,8 @@ msgid ""
 "Yalla LMS templates are designed in Yalla LMS › Certificates. The PDF "
 "attached to emails always uses the built-in design."
 msgstr ""
-"Yalla LMS şablonları Yalla LMS › Sertifikalar bölümünde tasarlanır. "
-"E-postalara eklenen PDF her zaman yerleşik tasarımı kullanır."
+"Yalla LMS şablonları Yalla LMS › Sertifikalar bölümünde tasarlanır. E-"
+"postalara eklenen PDF her zaman yerleşik tasarımı kullanır."
 
 #: includes/results/class-settings-fields.php:163
 msgid "Title, text, frame and background below shape the certificate."
@@ -8749,8 +8706,7 @@ msgstr "Sorunun puanının yüzdesi."
 msgid "Show the score as"
 msgstr "Puanı şöyle göster"
 
-#: includes/settings/exam/results.php:43
-#: templates/admin/results/reviews.php:98
+#: includes/settings/exam/results.php:43 templates/admin/results/reviews.php:98
 #: templates/admin/results/reviews.php:122 assets/js/builder/library.js:173
 msgid "Hidden"
 msgstr "Gizli"
@@ -8784,8 +8740,7 @@ msgstr "İncele"
 msgid "Answers review"
 msgstr "Cevapları inceleme"
 
-#: includes/settings/exam/results.php:74
-#: includes/settings/exam/results.php:198
+#: includes/settings/exam/results.php:74 includes/settings/exam/results.php:198
 #: includes/settings/exam/results.php:205
 #: includes/settings/exam/results.php:212
 #: includes/settings/exam/results.php:221
@@ -8820,8 +8775,7 @@ msgstr "Sınav kapandıktan sonra"
 msgid "Show the correct answers in the review"
 msgstr "İncelemede doğru cevapları göster"
 
-#: includes/settings/exam/results.php:98
-#: includes/settings/exam/results.php:105
+#: includes/settings/exam/results.php:98 includes/settings/exam/results.php:105
 #: includes/settings/exam/results.php:112
 #: includes/settings/exam/results.php:125
 #: includes/settings/general/texts.php:28
@@ -8865,8 +8819,7 @@ msgid "By correctness"
 msgstr "Doğruluğa göre"
 
 #: includes/settings/exam/results.php:144
-#: includes/settings/exam/results.php:475
-#: templates/admin/results/stats.php:577
+#: includes/settings/exam/results.php:475 templates/admin/results/stats.php:577
 msgid "By points"
 msgstr "Puana göre"
 
@@ -10233,8 +10186,7 @@ msgstr "Sınav başlığı harf dönüşümü"
 
 #: includes/settings/exam/styles.php:322 includes/settings/exam/styles.php:825
 #: includes/settings/exam/styles.php:838 includes/settings/exam/styles.php:935
-#: includes/settings/exam/styles.php:948
-#: includes/settings/exam/styles.php:1045
+#: includes/settings/exam/styles.php:948 includes/settings/exam/styles.php:1045
 #: includes/settings/exam/styles.php:1058
 #: includes/settings/exam/styles.php:1155
 #: includes/settings/exam/styles.php:1168
@@ -10243,8 +10195,7 @@ msgstr "Büyük harf"
 
 #: includes/settings/exam/styles.php:323 includes/settings/exam/styles.php:826
 #: includes/settings/exam/styles.php:839 includes/settings/exam/styles.php:936
-#: includes/settings/exam/styles.php:949
-#: includes/settings/exam/styles.php:1046
+#: includes/settings/exam/styles.php:949 includes/settings/exam/styles.php:1046
 #: includes/settings/exam/styles.php:1059
 #: includes/settings/exam/styles.php:1156
 #: includes/settings/exam/styles.php:1169
@@ -10253,8 +10204,7 @@ msgstr "Küçük harf"
 
 #: includes/settings/exam/styles.php:324 includes/settings/exam/styles.php:824
 #: includes/settings/exam/styles.php:837 includes/settings/exam/styles.php:934
-#: includes/settings/exam/styles.php:947
-#: includes/settings/exam/styles.php:1044
+#: includes/settings/exam/styles.php:947 includes/settings/exam/styles.php:1044
 #: includes/settings/exam/styles.php:1057
 #: includes/settings/exam/styles.php:1154
 #: includes/settings/exam/styles.php:1167
@@ -10534,8 +10484,7 @@ msgstr "Düğme köşe yarıçapı"
 #: includes/settings/exam/styles.php:820 includes/settings/exam/styles.php:833
 #: includes/settings/exam/styles.php:846 includes/settings/exam/styles.php:859
 #: includes/settings/exam/styles.php:872 includes/settings/exam/styles.php:881
-#: includes/settings/exam/styles.php:890
-#: includes/settings/exam/styles.php:1343
+#: includes/settings/exam/styles.php:890 includes/settings/exam/styles.php:1343
 #: includes/settings/general/report.php:53
 msgid "Admin note"
 msgstr "Yönetici notu"
@@ -10599,22 +10548,19 @@ msgstr "Yönetici notu harf aralığı"
 msgid "Admin note (phone) letter spacing"
 msgstr "Yönetici notu harf aralığı (telefon)"
 
-#: includes/settings/exam/styles.php:891
-#: includes/settings/exam/styles.php:1001
+#: includes/settings/exam/styles.php:891 includes/settings/exam/styles.php:1001
 #: includes/settings/exam/styles.php:1111
 #: includes/settings/exam/styles.php:1221
 msgid "Font weight"
 msgstr "Yazı kalınlığı"
 
-#: includes/settings/exam/styles.php:894
-#: includes/settings/exam/styles.php:1004
+#: includes/settings/exam/styles.php:894 includes/settings/exam/styles.php:1004
 #: includes/settings/exam/styles.php:1114
 #: includes/settings/exam/styles.php:1224
 msgid "Lighter"
 msgstr "Daha ince"
 
-#: includes/settings/exam/styles.php:895
-#: includes/settings/exam/styles.php:1005
+#: includes/settings/exam/styles.php:895 includes/settings/exam/styles.php:1005
 #: includes/settings/exam/styles.php:1115
 #: includes/settings/exam/styles.php:1225
 #: includes/settings/exam/styles.php:1296
@@ -10624,29 +10570,25 @@ msgstr "Daha ince"
 msgid "Bold"
 msgstr "Kalın"
 
-#: includes/settings/exam/styles.php:896
-#: includes/settings/exam/styles.php:1006
+#: includes/settings/exam/styles.php:896 includes/settings/exam/styles.php:1006
 #: includes/settings/exam/styles.php:1116
 #: includes/settings/exam/styles.php:1226
 msgid "Bolder"
 msgstr "Daha kalın"
 
-#: includes/settings/exam/styles.php:897
-#: includes/settings/exam/styles.php:1007
+#: includes/settings/exam/styles.php:897 includes/settings/exam/styles.php:1007
 #: includes/settings/exam/styles.php:1117
 #: includes/settings/exam/styles.php:1227
 msgid "100"
 msgstr "100"
 
-#: includes/settings/exam/styles.php:898
-#: includes/settings/exam/styles.php:1008
+#: includes/settings/exam/styles.php:898 includes/settings/exam/styles.php:1008
 #: includes/settings/exam/styles.php:1118
 #: includes/settings/exam/styles.php:1228
 msgid "200"
 msgstr "200"
 
-#: includes/settings/exam/styles.php:899
-#: includes/settings/exam/styles.php:1009
+#: includes/settings/exam/styles.php:899 includes/settings/exam/styles.php:1009
 #: includes/settings/exam/styles.php:1119
 #: includes/settings/exam/styles.php:1229
 #: includes/settings/exam/styles.php:1297
@@ -10656,8 +10598,7 @@ msgstr "200"
 msgid "300"
 msgstr "300"
 
-#: includes/settings/exam/styles.php:900
-#: includes/settings/exam/styles.php:1010
+#: includes/settings/exam/styles.php:900 includes/settings/exam/styles.php:1010
 #: includes/settings/exam/styles.php:1120
 #: includes/settings/exam/styles.php:1230
 #: includes/settings/exam/styles.php:1298
@@ -10667,8 +10608,7 @@ msgstr "300"
 msgid "400"
 msgstr "400"
 
-#: includes/settings/exam/styles.php:901
-#: includes/settings/exam/styles.php:1011
+#: includes/settings/exam/styles.php:901 includes/settings/exam/styles.php:1011
 #: includes/settings/exam/styles.php:1121
 #: includes/settings/exam/styles.php:1231
 #: includes/settings/exam/styles.php:1299
@@ -10678,8 +10618,7 @@ msgstr "400"
 msgid "500"
 msgstr "500"
 
-#: includes/settings/exam/styles.php:902
-#: includes/settings/exam/styles.php:1012
+#: includes/settings/exam/styles.php:902 includes/settings/exam/styles.php:1012
 #: includes/settings/exam/styles.php:1122
 #: includes/settings/exam/styles.php:1232
 #: includes/settings/exam/styles.php:1300
@@ -10689,8 +10628,7 @@ msgstr "500"
 msgid "600"
 msgstr "600"
 
-#: includes/settings/exam/styles.php:903
-#: includes/settings/exam/styles.php:1013
+#: includes/settings/exam/styles.php:903 includes/settings/exam/styles.php:1013
 #: includes/settings/exam/styles.php:1123
 #: includes/settings/exam/styles.php:1233
 #: includes/settings/exam/styles.php:1301
@@ -10700,8 +10638,7 @@ msgstr "600"
 msgid "700"
 msgstr "700"
 
-#: includes/settings/exam/styles.php:904
-#: includes/settings/exam/styles.php:1014
+#: includes/settings/exam/styles.php:904 includes/settings/exam/styles.php:1014
 #: includes/settings/exam/styles.php:1124
 #: includes/settings/exam/styles.php:1234
 #: includes/settings/exam/styles.php:1302
@@ -10711,8 +10648,7 @@ msgstr "700"
 msgid "800"
 msgstr "800"
 
-#: includes/settings/exam/styles.php:905
-#: includes/settings/exam/styles.php:1015
+#: includes/settings/exam/styles.php:905 includes/settings/exam/styles.php:1015
 #: includes/settings/exam/styles.php:1125
 #: includes/settings/exam/styles.php:1235
 msgid "900"
@@ -11242,8 +11178,8 @@ msgid ""
 "with each result and in Exams › Activity. Off: nothing new is recorded."
 msgstr ""
 "Sınav sekmesinden ayrılma ve süresi, kopyalanan metin ve açılan ipuçları; "
-"her sonuçla birlikte ve Sınavlar › Etkinlik bölümünde gösterilir. Kapalıyken"
-" yeni bir şey kaydedilmez."
+"her sonuçla birlikte ve Sınavlar › Etkinlik bölümünde gösterilir. Kapalıyken "
+"yeni bir şey kaydedilmez."
 
 #: includes/settings/general/general.php:106
 msgid "Allow HTML in answers"
@@ -11694,8 +11630,7 @@ msgstr "Hizmet adresi"
 #: includes/settings/general/integrations.php:357
 msgid ""
 "The address of a text-generation service that answers chat-style requests."
-msgstr ""
-"Sohbet tarzı isteklere yanıt veren bir metin üretme hizmetinin adresi."
+msgstr "Sohbet tarzı isteklere yanıt veren bir metin üretme hizmetinin adresi."
 
 #: includes/settings/general/integrations.php:365
 msgid "Kept on the server. Never sent to the browser."
@@ -11965,8 +11900,8 @@ msgid ""
 "Your own words for the exam buttons. Leave a box empty to use the standard "
 "text in the student’s language."
 msgstr ""
-"Sınav düğmeleri için kendi ifadeleriniz. Öğrencinin dilindeki standart metni"
-" kullanmak için kutuyu boş bırakın."
+"Sınav düğmeleri için kendi ifadeleriniz. Öğrencinin dilindeki standart metni "
+"kullanmak için kutuyu boş bırakın."
 
 #: includes/settings/general/texts.php:29
 msgid "Exam not found"
@@ -12089,8 +12024,7 @@ msgid ""
 "Published exams keep working for your students."
 msgstr ""
 "Sınav oluşturmak ve düzenlemek için Yalla Exams’e ait etkin bir Yallapp "
-"planı gerekir. Yayımlanmış sınavlar öğrencileriniz için çalışmaya devam "
-"eder."
+"planı gerekir. Yayımlanmış sınavlar öğrencileriniz için çalışmaya devam eder."
 
 #: templates/admin/core/activation.php:42
 msgid "This site:"
@@ -12101,8 +12035,8 @@ msgid ""
 "Ask the site administrator to activate Yalla Exams with the code from "
 "Yallapp."
 msgstr ""
-"Site yöneticisinden Yalla Exams’i Yallapp’ten aldığı kodla etkinleştirmesini"
-" isteyin."
+"Site yöneticisinden Yalla Exams’i Yallapp’ten aldığı kodla etkinleştirmesini "
+"isteyin."
 
 #. translators: 1: plan name, 2: time ago
 #: templates/admin/core/activation.php:53
@@ -12132,11 +12066,11 @@ msgstr "yallapp.com.tr › Hesabınız › İndirmeler ve kodlar bölümünü a�
 
 #: templates/admin/core/activation.php:63
 msgid ""
-"Copy the Yalla Exams code (or the Yalla LMS code, when your plan includes "
-"Yalla Exams)."
+"Copy your code. Your account has one code for everything it owns, Yalla "
+"Exams included."
 msgstr ""
-"Yalla Exams kodunu kopyalayın (veya planınız Yalla Exams’i içeriyorsa Yalla "
-"LMS kodunu)."
+"Kodunuzu kopyalayın. Hesabınızın sahip olduğu her şey için tek bir kodu "
+"vardır; Yalla Exams da buna dahildir."
 
 #: templates/admin/core/activation.php:64
 msgid "Paste it here. One code works on one website; move it any time."
@@ -12198,11 +12132,11 @@ msgstr ""
 
 #: templates/admin/core/import.php:57
 msgid ""
-"Only the data is read: the other plugin doesn’t need to be active. Importing"
-" again only adds what is new."
+"Only the data is read: the other plugin doesn’t need to be active. Importing "
+"again only adds what is new."
 msgstr ""
-"Yalnızca veriler okunur: diğer eklentinin etkin olması gerekmez. Yeniden içe"
-" aktarma yalnızca yenileri ekler."
+"Yalnızca veriler okunur: diğer eklentinin etkin olması gerekmez. Yeniden içe "
+"aktarma yalnızca yenileri ekler."
 
 #: templates/admin/core/import.php:58
 msgid "Found"
@@ -12404,8 +12338,8 @@ msgstr "Çöp kutusu boş"
 
 #: templates/admin/exams.php:197
 msgid ""
-"Exams moved to the trash wait here until you restore them or delete them for"
-" good."
+"Exams moved to the trash wait here until you restore them or delete them for "
+"good."
 msgstr ""
 "Çöp kutusuna taşınan sınavlar, geri yükleyene veya kalıcı olarak silene "
 "kadar burada bekler."
@@ -12582,7 +12516,7 @@ msgid "Student’s result page"
 msgstr "Öğrencinin sonuç sayfası"
 
 #: templates/admin/results/attempt.php:71
-#: templates/admin/results/certificates.php:97
+#: templates/admin/results/certificates.php:100
 msgid "PDF"
 msgstr "PDF"
 
@@ -12606,13 +12540,13 @@ msgstr ""
 "kaldırılır."
 
 #: templates/admin/results/attempt.php:89
-#: templates/admin/results/certificates.php:102
+#: templates/admin/results/certificates.php:105
 #: templates/admin/results/results.php:453
 #: templates/admin/results/reviews.php:135
-#: templates/admin/results/summary.php:200
-#: templates/front/admin-chains.php:150 templates/front/admin-popups.php:111
-#: templates/front/admin-requests.php:131 assets/js/builder/builder.js:1509
-#: assets/js/builder/builder.js:1595 assets/js/results/results.js:216
+#: templates/admin/results/summary.php:200 templates/front/admin-chains.php:150
+#: templates/front/admin-popups.php:111 templates/front/admin-requests.php:131
+#: assets/js/builder/builder.js:1509 assets/js/builder/builder.js:1595
+#: assets/js/results/results.js:216
 msgid "Delete"
 msgstr "Sil"
 
@@ -12673,8 +12607,7 @@ msgstr "Geri bildirim"
 
 #: templates/admin/results/attempt.php:167
 msgid ""
-"When every answer has points, the result is final and the student is "
-"emailed."
+"When every answer has points, the result is final and the student is emailed."
 msgstr ""
 "Her cevaba puan verildiğinde sonuç kesinleşir ve öğrenciye e-posta "
 "gönderilir."
@@ -12776,44 +12709,44 @@ msgstr "Duraklatıldı"
 msgid "after %s"
 msgstr "%s sonra"
 
-#: templates/admin/results/certificates.php:49
+#: templates/admin/results/certificates.php:52
 msgid "Preview a design"
 msgstr "Bir tasarımı önizle"
 
-#: templates/admin/results/certificates.php:65
+#: templates/admin/results/certificates.php:68
 msgid "Search ID, name or email…"
 msgstr "Numara, ad veya e-posta ara…"
 
-#: templates/admin/results/certificates.php:71
+#: templates/admin/results/certificates.php:74
 #: templates/front/dashboard.php:274
 msgid "No certificates yet"
 msgstr "Henüz sertifika yok"
 
-#: templates/admin/results/certificates.php:71
+#: templates/admin/results/certificates.php:74
 msgid ""
-"Turn on Exam › Email › Issue a certificate. Signed-in students who reach the"
-" certificate score get one, and it shows up here."
+"Turn on Exam › Email › Issue a certificate. Signed-in students who reach the "
+"certificate score get one, and it shows up here."
 msgstr ""
 "Sınav › E-posta › Sertifika düzenle seçeneğini açın. Sertifika puanına "
 "ulaşan giriş yapmış öğrenciler bir sertifika alır ve burada görünür."
 
 #. translators: %s: number
-#: templates/admin/results/certificates.php:77
+#: templates/admin/results/certificates.php:80
 #, php-format
 msgid "%s certificate"
 msgid_plural "%s certificates"
 msgstr[0] "%s sertifika"
 msgstr[1] "%s sertifika"
 
-#: templates/admin/results/certificates.php:89
+#: templates/admin/results/certificates.php:92
 msgid "Copy the ID"
 msgstr "Numarayı kopyala"
 
-#: templates/admin/results/certificates.php:96
+#: templates/admin/results/certificates.php:99
 msgid "Public page"
 msgstr "Herkese açık sayfa"
 
-#: templates/admin/results/certificates.php:102
+#: templates/admin/results/certificates.php:105
 msgid "Delete this certificate? Its ID will no longer verify."
 msgstr "Bu sertifika silinsin mi? Numarası artık doğrulanmaz."
 
@@ -12826,8 +12759,8 @@ msgid ""
 "Turn on Exam › Advanced › Question reporting to let students report a "
 "question. Reports show up here."
 msgstr ""
-"Öğrencilerin bir soruyu bildirebilmesi için Sınav › Gelişmiş › Soru bildirme"
-" seçeneğini açın. Bildirimler burada görünür."
+"Öğrencilerin bir soruyu bildirebilmesi için Sınav › Gelişmiş › Soru bildirme "
+"seçeneğini açın. Bildirimler burada görünür."
 
 #. translators: 1: day 2: reports
 #: templates/admin/results/reports.php:77
@@ -12910,8 +12843,7 @@ msgstr "Sınavı düzenle"
 msgid "These results"
 msgstr "Bu sonuçlar"
 
-#: templates/admin/results/results.php:146
-#: templates/admin/results/stats.php:70
+#: templates/admin/results/results.php:146 templates/admin/results/stats.php:70
 msgid "Excel (.xlsx)"
 msgstr "Excel (.xlsx)"
 
@@ -12984,8 +12916,7 @@ msgstr "Yalnızca yeniler"
 
 #: templates/admin/results/results.php:326
 msgid ""
-"Finished exams show up here. Try another exam or period if you expected "
-"some."
+"Finished exams show up here. Try another exam or period if you expected some."
 msgstr ""
 "Biten sınavlar burada görünür. Sonuç bekliyorsanız başka bir sınav veya "
 "dönem deneyin."
@@ -13293,8 +13224,7 @@ msgstr "Henüz cevap yok"
 #: templates/admin/results/stats.php:339
 msgid "Each question’s numbers appear here after students finish an exam."
 msgstr ""
-"Öğrenciler bir sınavı bitirdikten sonra her sorunun rakamları burada "
-"görünür."
+"Öğrenciler bir sınavı bitirdikten sonra her sorunun rakamları burada görünür."
 
 #. translators: %s: number
 #: templates/admin/results/stats.php:344
@@ -13940,15 +13870,14 @@ msgid ""
 "Your instructor will grade the answers. You’ll get an email when your final "
 "result is ready."
 msgstr ""
-"Eğitmeniniz cevapları notlandıracak. Kesin sonucunuz hazır olduğunda bir "
-"e-posta alacaksınız."
+"Eğitmeniniz cevapları notlandıracak. Kesin sonucunuz hazır olduğunda bir e-"
+"posta alacaksınız."
 
 #. translators: %s: pass mark, like 70%
 #: templates/exam/result.php:149
 #, php-format
 msgid "You need %s to pass. Review your answers and try again."
-msgstr ""
-"Geçmek için %s gerekiyor. Cevaplarınızı gözden geçirip tekrar deneyin."
+msgstr "Geçmek için %s gerekiyor. Cevaplarınızı gözden geçirip tekrar deneyin."
 
 #: templates/exam/result.php:162
 msgid "Your coupon"
@@ -14333,8 +14262,7 @@ msgid ""
 "I have read the rules and I’ll take this exam on my own, without notes or "
 "help."
 msgstr ""
-"Kuralları okudum ve bu sınava not veya yardım almadan kendi başıma "
-"gireceğim."
+"Kuralları okudum ve bu sınava not veya yardım almadan kendi başıma gireceğim."
 
 #. translators: %s: time, like 12:30
 #: templates/exam/start.php:283
@@ -14520,8 +14448,8 @@ msgstr "Ekle"
 
 #: templates/front/admin-chains.php:131
 msgid ""
-"The next exam opens only once the one before is passed. An exam’s own “Chain"
-" needs the pass mark” setting does the same for that exam."
+"The next exam opens only once the one before is passed. An exam’s own “Chain "
+"needs the pass mark” setting does the same for that exam."
 msgstr ""
 "Sonraki sınav yalnızca bir önceki geçildiğinde açılır. Bir sınavın kendi "
 "“Zincir geçme notu gerektirir” ayarı da o sınav için aynısını yapar."
@@ -14645,8 +14573,8 @@ msgid ""
 "Add the Exam request form widget, or the shortcode "
 "[yalla_exams_request_form], to a page so signed-in people can propose exams."
 msgstr ""
-"Giriş yapmış kişilerin sınav önerebilmesi için bir sayfaya Sınav talep formu"
-" bileşenini veya [yalla_exams_request_form] kısa kodunu ekleyin."
+"Giriş yapmış kişilerin sınav önerebilmesi için bir sayfaya Sınav talep formu "
+"bileşenini veya [yalla_exams_request_form] kısa kodunu ekleyin."
 
 #. translators: %s: exam
 #: templates/front/admin-requests.php:63
@@ -15114,11 +15042,11 @@ msgstr "Kabul edilen cevaplar, her satıra bir tane"
 
 #: templates/front/request-form.php:81
 msgid ""
-"Write your questions with their correct answers. The team checks them before"
-" they’re added."
+"Write your questions with their correct answers. The team checks them before "
+"they’re added."
 msgstr ""
-"Sorularınızı doğru cevaplarıyla birlikte yazın. Ekip eklenmeden önce kontrol"
-" eder."
+"Sorularınızı doğru cevaplarıyla birlikte yazın. Ekip eklenmeden önce kontrol "
+"eder."
 
 #: templates/front/request-form.php:81
 msgid ""
@@ -15208,8 +15136,8 @@ msgstr "Eşleşme yok"
 msgid ""
 "No certificate or result has this code. Check the characters and try again."
 msgstr ""
-"Bu koda sahip bir sertifika veya sonuç yok. Karakterleri kontrol edip tekrar"
-" deneyin."
+"Bu koda sahip bir sertifika veya sonuç yok. Karakterleri kontrol edip tekrar "
+"deneyin."
 
 #: assets/js/builder/builder.js:124 assets/js/builder/builder.js:598
 #: assets/js/builder/builder.js:645 assets/js/builder/builder.js:1496
@@ -15575,8 +15503,8 @@ msgstr "En fazla kelime"
 msgid ""
 "Essays wait for you to grade them. The student is emailed when you finish."
 msgstr ""
-"Kompozisyonlar sizin notlandırmanızı bekler. Bitirdiğinizde öğrenciye "
-"e-posta gönderilir."
+"Kompozisyonlar sizin notlandırmanızı bekler. Bitirdiğinizde öğrenciye e-"
+"posta gönderilir."
 
 #: assets/js/builder/builder.js:296
 msgid "Scale"
@@ -15871,8 +15799,8 @@ msgstr "1 puan"
 
 #: assets/js/builder/builder.js:716
 msgid ""
-"Each time a student starts, this many questions are drawn at random from the"
-" category."
+"Each time a student starts, this many questions are drawn at random from the "
+"category."
 msgstr "Her öğrenci başladığında kategoriden bu kadar soru rastgele çekilir."
 
 #: assets/js/builder/builder.js:717
@@ -16075,8 +16003,7 @@ msgstr "Sınav yazarı"
 
 #: assets/js/builder/builder.js:922
 msgid "The author can edit the exam and is emailed about manual grading."
-msgstr ""
-"Yazar sınavı düzenleyebilir ve elle notlandırma hakkında e-posta alır."
+msgstr "Yazar sınavı düzenleyebilir ve elle notlandırma hakkında e-posta alır."
 
 #: assets/js/builder/builder.js:926
 msgid "Where students find it"
@@ -16285,16 +16212,15 @@ msgid ""
 "No conditions yet. A condition shows its own message, email text or next "
 "page when the answers match its rules."
 msgstr ""
-"Henüz koşul yok. Bir koşul, cevaplar kurallarına uyduğunda kendi mesajını, "
-"e-posta metnini veya sonraki sayfasını gösterir."
+"Henüz koşul yok. Bir koşul, cevaplar kurallarına uyduğunda kendi mesajını, e-"
+"posta metnini veya sonraki sayfasını gösterir."
 
 #: assets/js/builder/builder.js:1103
 msgid ""
-"Add questions to the exam first: conditions are built from its questions and"
-" answers."
+"Add questions to the exam first: conditions are built from its questions and "
+"answers."
 msgstr ""
-"Önce sınava soru ekleyin: koşullar sorularından ve cevaplarından "
-"oluşturulur."
+"Önce sınava soru ekleyin: koşullar sorularından ve cevaplarından oluşturulur."
 
 #. translators: %d: number
 #: assets/js/builder/builder.js:1106 assets/js/builder/builder.js:1272
@@ -16619,8 +16545,8 @@ msgstr "Çoğaltıldı"
 #. translators: %d: count
 #: assets/js/builder/builder.js:1671
 msgid ""
-"Delete this question? It’s used in %d exam and will stop being served there."
-" Past results keep it."
+"Delete this question? It’s used in %d exam and will stop being served there. "
+"Past results keep it."
 msgid_plural ""
 "Delete this question? It’s used in %d exams and will stop being served "
 "there. Past results keep it."
@@ -16628,8 +16554,8 @@ msgstr[0] ""
 "Bu soru silinsin mi? %d sınavda kullanılıyor ve orada artık sunulmayacak. "
 "Geçmiş sonuçlarda korunur."
 msgstr[1] ""
-"Bu soru silinsin mi? %d sınavda kullanılıyor ve oralarda artık sunulmayacak."
-" Geçmiş sonuçlarda korunur."
+"Bu soru silinsin mi? %d sınavda kullanılıyor ve oralarda artık sunulmayacak. "
+"Geçmiş sonuçlarda korunur."
 
 #: assets/js/builder/builder.js:1671
 msgid "Delete this question? Past results keep it."
@@ -16646,8 +16572,7 @@ msgstr "Silinemedi."
 #. translators: %s: category
 #: assets/js/builder/builder.js:1684
 msgid "Delete “%s”? Its questions and sub-categories move up one level."
-msgstr ""
-"“%s” silinsin mi? Soruları ve alt kategorileri bir üst düzeye taşınır."
+msgstr "“%s” silinsin mi? Soruları ve alt kategorileri bir üst düzeye taşınır."
 
 #: assets/js/builder/builder.js:1685 assets/js/builder/library.js:270
 msgid "Category deleted"
@@ -16886,8 +16811,7 @@ msgstr "ör. 8. sınıf için fotosentez"
 #: assets/js/builder/library.js:37
 msgid ""
 "Paste a lesson, an article or notes. Questions are written only from it."
-msgstr ""
-"Bir ders, makale veya not yapıştırın. Sorular yalnızca bundan yazılır."
+msgstr "Bir ders, makale veya not yapıştırın. Sorular yalnızca bundan yazılır."
 
 #: assets/js/builder/library.js:38
 msgid "Question types"
@@ -17114,8 +17038,7 @@ msgstr "Alan kaydedildi"
 
 #: assets/js/builder/library.js:221
 msgid "Delete the field “%s”? Exams that use it keep their copy."
-msgstr ""
-"“%s” alanı silinsin mi? Onu kullanan sınavlar kendi kopyalarını korur."
+msgstr "“%s” alanı silinsin mi? Onu kullanan sınavlar kendi kopyalarını korur."
 
 #: assets/js/builder/library.js:221
 msgid "Field deleted"
@@ -17133,8 +17056,7 @@ msgstr "Sınavları listeler, filtreler ve kategori kısa kodları için gruplar
 
 #: assets/js/builder/library.js:270
 msgid "Delete “%s”? Its exams stay; they just lose this category."
-msgstr ""
-"“%s” silinsin mi? Sınavları kalır; yalnızca bu kategoriyi kaybederler."
+msgstr "“%s” silinsin mi? Sınavları kalır; yalnızca bu kategoriyi kaybederler."
 
 #: assets/js/builder/library.js:280 assets/js/builder/library.js:313
 msgid "Choose a file or drop it here"
@@ -17268,8 +17190,8 @@ msgstr "Soru bankasına kaydedildi. Bunları “Bankadan” ile bir sınava ekle
 
 #: assets/js/builder/library.js:401
 msgid ""
-"Delete %d exam for good? Its results are kept, but the exam can’t be brought"
-" back."
+"Delete %d exam for good? Its results are kept, but the exam can’t be brought "
+"back."
 msgid_plural ""
 "Delete %d exams for good? Their results are kept, but the exams can’t be "
 "brought back."
@@ -17397,8 +17319,7 @@ msgid "%d picked"
 msgstr "%d seçildi"
 
 #: assets/js/results/results.js:214
-msgid ""
-"No saved views yet. Set the filters you use often, then save them here."
+msgid "No saved views yet. Set the filters you use often, then save them here."
 msgstr ""
 "Henüz kayıtlı görünüm yok. Sık kullandığınız filtreleri ayarlayın, ardından "
 "burada kaydedin."

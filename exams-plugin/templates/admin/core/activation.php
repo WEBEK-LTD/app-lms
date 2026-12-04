@@ -60,14 +60,14 @@ $ye_labels = array(
 	<?php else : ?>
 	<ol class="yl-mut" style="margin:0;padding-inline-start:18px;display:grid;gap:4px">
 		<li><?php esc_html_e( 'Open yallapp.com.tr › Your account › Downloads and codes.', 'yalla-exams' ); ?></li>
-		<li><?php esc_html_e( 'Copy the Yalla Exams code (or the Yalla LMS code, when your plan includes Yalla Exams).', 'yalla-exams' ); ?></li>
+		<li><?php esc_html_e( 'Copy your code. Your account has one code for everything it owns, Yalla Exams included.', 'yalla-exams' ); ?></li>
 		<li><?php esc_html_e( 'Paste it here. One code works on one website; move it any time.', 'yalla-exams' ); ?></li>
 	</ol>
 	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:grid;gap:10px">
 		<input type="hidden" name="action" value="yalla_exams_activate">
 		<?php wp_nonce_field( 'yalla_exams_activate' ); ?>
 		<label for="ye-code" class="yl-h2" style="display:block"><?php esc_html_e( 'Activation code', 'yalla-exams' ); ?></label>
-		<input id="ye-code" name="code" class="yl-field code mono" required autocomplete="off" spellcheck="false" dir="ltr" placeholder="YLEX-____-____-____" pattern="\s*[Yy][Ll]([Ee][Xx]|[Mm][Ss])[\s\-]*[A-Za-z0-9]{4}[\s\-]*[A-Za-z0-9]{4}[\s\-]*[A-Za-z0-9]{4}\s*">
+		<input id="ye-code" name="code" class="yl-field code mono" required autocomplete="off" spellcheck="false" dir="ltr" placeholder="YLMS-____-____-____" pattern="\s*[Yy][Ll][Mm][Ss][\s\-]*[A-Za-z0-9]{4}[\s\-]*[A-Za-z0-9]{4}[\s\-]*[A-Za-z0-9]{4}\s*">
 		<button class="yl-btn pri" type="submit"><?php UI::e_icon( 'key-round', 17 ); ?><?php esc_html_e( 'Activate', 'yalla-exams' ); ?></button>
 	</form>
 		<?php if ( '' !== $ye_lms ) : ?>

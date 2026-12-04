@@ -22,6 +22,9 @@ final class Store {
 	const DEFAULT = 'yalla_cert_default';
 	const MAX     = 300;
 
+	/** Largest size of all templates together, as stored (bytes). */
+	const MAX_BYTES = 4194304;
+
 	/** @var array Ready designs per language, read once per request. */
 	private static $designs = array();
 
@@ -96,6 +99,9 @@ final class Store {
 		$t['id']      = $id;
 		$t['updated'] = gmdate( 'c' );
 		$all[ $id ]   = $t;
+		if ( strlen( maybe_serialize( $all ) ) > self::MAX_BYTES ) {
+			return new \WP_Error( 'too_big', __( 'Your templates have reached the most space a site can keep. Delete one you don’t use first.', 'yalla-cert' ), array( 'status' => 413 ) );
+		}
 		update_option( self::OPTION, $all, false );
 		if ( ! self::get_default_raw() ) {
 			update_option( self::DEFAULT, $id, false );

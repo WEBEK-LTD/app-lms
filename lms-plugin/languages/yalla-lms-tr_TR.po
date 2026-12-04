@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla LMS 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yalla-lms\n"
-"POT-Creation-Date: 2026-12-04T15:32:50+00:00\n"
+"POT-Creation-Date: 2026-12-04T18:14:17+00:00\n"
 "PO-Revision-Date: 2026-12-01 05:48+0000\n"
 "Last-Translator: Yallapp\n"
 "Language-Team: Turkish\n"
@@ -201,7 +201,7 @@ msgstr "Kurs yöneticisi"
 msgid "Email marketer"
 msgstr "E-posta pazarlamacısı"
 
-#: includes/admin/class-access.php:131 templates/admin/certificates.php:46
+#: includes/admin/class-access.php:131 templates/admin/certificates.php:50
 msgid "Designer"
 msgstr "Tasarımcı"
 
@@ -367,13 +367,13 @@ msgstr "Dönem başlangıcı"
 #: includes/marketing/class-campaigns.php:1087
 #: includes/payments/class-marketplace.php:674
 #: includes/settings/schema-strings.php:78
-#: templates/admin/announcements.php:36 templates/admin/certificates.php:140
+#: templates/admin/announcements.php:36 templates/admin/certificates.php:144
 #: templates/admin/courses.php:148 templates/admin/dashboard.php:272
 #: templates/admin/exam-results-attempt.php:179
 #: templates/admin/exam-results.php:240 templates/admin/exams.php:146
 #: templates/admin/gradebook.php:53 templates/admin/live.php:127
 #: templates/admin/live.php:241 templates/admin/reports.php:192
-#: templates/certificate/page.php:183 templates/dashboard/certificates.php:25
+#: templates/certificate/page.php:184 templates/dashboard/certificates.php:25
 #: templates/dashboard/earnings.php:173 templates/profile/instructor.php:28
 #: assets/js/course-builder.js:412 assets/js/exam-builder.js:834
 msgid "Course"
@@ -398,11 +398,11 @@ msgstr "Değerlendirmeler"
 
 #: includes/admin/class-reports.php:384
 #: includes/exams/class-exam-admin.php:777 includes/exams/class-exam.php:27
-#: templates/admin/certificates.php:150
+#: templates/admin/certificates.php:154
 #: templates/admin/exam-question-reports.php:51
 #: templates/admin/exam-results.php:168 templates/admin/exam-results.php:233
 #: templates/admin/exam-results.php:506 templates/admin/exams.php:172
-#: templates/certificate/page.php:183 templates/dashboard/certificates.php:25
+#: templates/certificate/page.php:184 templates/dashboard/certificates.php:25
 #: templates/dashboard/exams.php:65 templates/exam/page.php:584
 #: assets/js/course-builder.js:275 assets/js/course-builder.js:298
 #: assets/js/exam-builder.js:558
@@ -416,7 +416,7 @@ msgstr "Notlandırılan denemeler"
 #. translators: %d: attempt
 #: includes/admin/class-reports.php:386
 #: includes/courses/class-assignments.php:310
-#: includes/courses/class-certificates.php:397
+#: includes/courses/class-certificates.php:454
 #: includes/exams/class-exam-admin.php:824
 #: templates/admin/exam-results-attempt.php:152
 #: templates/admin/exam-results.php:149 templates/admin/exam-results.php:330
@@ -679,7 +679,7 @@ msgstr "%s gibi sayılar için"
 
 #: includes/admin/class-yalla-admin.php:225
 #: includes/exams/class-exam-extras.php:35
-#: templates/admin/certificates.php:188 templates/admin/courses.php:251
+#: templates/admin/certificates.php:192 templates/admin/courses.php:251
 #: templates/admin/exam-results.php:445 templates/admin/exams.php:246
 #: templates/admin/live.php:355 templates/admin/students.php:282
 #: templates/admin/translations-content.php:198
@@ -689,7 +689,7 @@ msgid "Previous"
 msgstr "Önceki"
 
 #: includes/admin/class-yalla-admin.php:226
-#: templates/admin/certificates.php:204 templates/admin/courses.php:270
+#: templates/admin/certificates.php:208 templates/admin/courses.php:270
 #: templates/admin/exam-results.php:460 templates/admin/exams.php:250
 #: templates/admin/live.php:371 templates/admin/students.php:299
 #: templates/admin/translations-content.php:223
@@ -700,7 +700,7 @@ msgstr "Sonraki"
 #. translators: 1: page, 2: pages
 #. translators: 1: page 2: pages
 #: includes/admin/class-yalla-admin.php:228
-#: templates/admin/certificates.php:190 templates/admin/courses.php:252
+#: templates/admin/certificates.php:194 templates/admin/courses.php:252
 #: templates/admin/exam-results.php:447 templates/admin/exams.php:248
 #: templates/admin/live.php:357 templates/admin/students.php:283
 #: templates/admin/translations-content.php:203 assets/js/exam-builder.js:1232
@@ -777,7 +777,7 @@ msgstr "Sınav Sonuçları"
 #. translators: 1: done 2: total
 #. translators: %d: count
 #: includes/admin/class-yalla-admin.php:341
-#: includes/courses/class-certificates.php:420
+#: includes/courses/class-certificates.php:477
 #: includes/courses/class-post-types.php:165
 #: includes/settings/schema-strings.php:505 templates/admin/assignments.php:41
 #: templates/admin/assignments.php:106 templates/admin/gradebook.php:66
@@ -798,8 +798,8 @@ msgstr "Canlı Dersler"
 #. translators: %s: number
 #: includes/admin/class-yalla-admin.php:341
 #: includes/settings/schema-strings.php:948
-#: templates/admin/certificates.php:33 templates/admin/certificates.php:42
-#: templates/certificate/page.php:98 templates/dashboard/certificates.php:16
+#: templates/admin/certificates.php:37 templates/admin/certificates.php:46
+#: templates/certificate/page.php:99 templates/dashboard/certificates.php:16
 #: templates/dashboard/home.php:63 templates/dashboard/page.php:44
 #: templates/profile/student.php:65
 msgid "Certificates"
@@ -836,7 +836,7 @@ msgid "Media"
 msgstr "Medya"
 
 #: includes/admin/class-yalla-admin.php:344
-#: templates/admin/certificates.php:44
+#: templates/admin/certificates.php:48
 msgid "Templates"
 msgstr "Şablonlar"
 
@@ -2209,7 +2209,7 @@ msgstr ""
 #: includes/settings/schema-strings.php:69 templates/admin/courses.php:148
 #: templates/admin/instructors.php:219 templates/admin/qa.php:77
 #: templates/admin/withdrawals.php:78 templates/admin/withdrawals.php:104
-#: templates/certificate/page.php:187 templates/dashboard/page.php:30
+#: templates/certificate/page.php:196 templates/dashboard/page.php:30
 #: templates/dashboard/page.php:60 templates/dashboard/page.php:67
 #: templates/dashboard/qa.php:34 templates/profile/instructor.php:73
 #: templates/profile/instructor.php:80
@@ -2633,14 +2633,14 @@ msgid "Custom certificate"
 msgstr "Özel sertifika"
 
 #: includes/courses/class-certificate-builder.php:237
-#: includes/seo/class-schema.php:379 templates/admin/certificates.php:78
-#: templates/certificate/page.php:145 templates/course/single.php:225
+#: includes/seo/class-schema.php:379 templates/admin/certificates.php:82
+#: templates/certificate/page.php:146 templates/course/single.php:225
 #: templates/exam/page.php:328
 msgid "Certificate of completion"
 msgstr "Tamamlama sertifikası"
 
 #: includes/courses/class-certificate-builder.php:415
-#: includes/courses/class-certificates.php:398
+#: includes/courses/class-certificates.php:455
 #: includes/exams/class-exam-admin.php:779
 #: includes/settings/schema-strings.php:478
 #: templates/admin/exam-results.php:168 templates/dashboard/exams.php:65
@@ -2657,7 +2657,7 @@ msgstr "Final notu"
 #: includes/courses/class-certificate-builder.php:488
 #: includes/settings/schema-strings.php:474
 #: templates/admin/exam-results-attempt.php:213
-#: templates/certificate/page.php:119 templates/certificate/page.php:127
+#: templates/certificate/page.php:120 templates/certificate/page.php:128
 #: templates/dashboard/card.php:42 templates/profile/student.php:41
 #: assets/js/course-builder.js:414
 msgid "Certificate"
@@ -2670,19 +2670,19 @@ msgid "Template not found."
 msgstr "Şablon bulunamadı."
 
 #. translators: 1: course 2: link
-#: includes/courses/class-certificates.php:345
+#: includes/courses/class-certificates.php:385
 #, php-format
 msgid "Congratulations! Your certificate for “%1$s” is ready: %2$s"
 msgstr "Tebrikler! “%1$s” sertifikanız hazır: %2$s"
 
 #. translators: %s: course
-#: includes/courses/class-certificates.php:351
+#: includes/courses/class-certificates.php:391
 #, php-format
 msgid "Your certificate for “%s”"
 msgstr "“%s” sertifikanız"
 
 #. translators: 1: name 2: course 3: link 4: code
-#: includes/courses/class-certificates.php:353
+#: includes/courses/class-certificates.php:393
 #, php-format
 msgid ""
 "Congratulations %1$s!\n"
@@ -2700,7 +2700,7 @@ msgstr ""
 "Sertifika numarası: %4$s. Herkes aynı bağlantıdan sertifikayı doğrulayabilir."
 
 #. translators: 1: name 2: course 3: link 4: code
-#: includes/courses/class-certificates.php:353
+#: includes/courses/class-certificates.php:393
 #, php-format
 msgid ""
 "Congratulations %1$s!\n"
@@ -2717,40 +2717,40 @@ msgstr ""
 "\n"
 "Sertifika numarası: %4$s. Herkes aynı bağlantıdan doğrulayabilir."
 
-#: includes/courses/class-certificates.php:372
+#: includes/courses/class-certificates.php:418
 msgid "The PDF couldn’t be made on this server."
 msgstr "PDF bu sunucuda oluşturulamadı."
 
-#: includes/courses/class-certificates.php:383
-#: templates/admin/certificates.php:77 templates/admin/certificates.php:140
-#: templates/certificate/page.php:143 templates/certificate/page.php:215
+#: includes/courses/class-certificates.php:429
+#: templates/admin/certificates.php:81 templates/admin/certificates.php:144
+#: templates/certificate/page.php:144 templates/certificate/page.php:224
 msgid "Certificate ID"
 msgstr "Sertifika numarası"
 
-#: includes/courses/class-certificates.php:383
-#: templates/certificate/page.php:215
+#: includes/courses/class-certificates.php:429
+#: templates/certificate/page.php:224
 msgid "Verify"
 msgstr "Doğrula"
 
 #. translators: 1: name 2: course 3: date
-#: includes/courses/class-certificates.php:387
+#: includes/courses/class-certificates.php:433
 #, php-format
 msgid "Valid. Issued to %1$s for “%2$s” on %3$s."
 msgstr "Geçerli. %3$s tarihinde “%2$s” için %1$s adına düzenlendi."
 
 #. translators: 1: name 2: course 3: date
-#: includes/courses/class-certificates.php:387
+#: includes/courses/class-certificates.php:433
 msgid "View certificate"
 msgstr "Sertifikayı görüntüle"
 
 #. translators: 1: name 2: course 3: date
-#: includes/courses/class-certificates.php:388
+#: includes/courses/class-certificates.php:434
 msgid "No certificate has this ID. Check the characters and try again."
 msgstr ""
 "Bu numarayla bir sertifika yok. Karakterleri kontrol edip tekrar deneyin."
 
-#: includes/courses/class-certificates.php:408
-#: includes/courses/class-learning.php:451 templates/admin/certificates.php:83
+#: includes/courses/class-certificates.php:465
+#: includes/courses/class-learning.php:451 templates/admin/certificates.php:87
 #: templates/admin/gradebook.php:73 templates/admin/reports.php:192
 #: templates/course/single.php:152 templates/dashboard/card.php:22
 #: templates/dashboard/courses.php:23 templates/learn/live-item.php:69
@@ -2760,20 +2760,20 @@ msgid "Completed"
 msgstr "Tamamlandı"
 
 #. translators: 1: hours 2: minutes
-#: includes/courses/class-certificates.php:414
-#: templates/admin/certificates.php:83
+#: includes/courses/class-certificates.php:471
+#: templates/admin/certificates.php:87
 msgid "Learning time"
 msgstr "Öğrenme süresi"
 
 #. translators: 1: hours 2: minutes
-#: includes/courses/class-certificates.php:414
+#: includes/courses/class-certificates.php:471
 #, php-format
 msgid "%1$d h %2$d min"
 msgstr "%1$d sa %2$d dk"
 
 #. translators: 1: hours 2: minutes
 #. translators: %d: minutes
-#: includes/courses/class-certificates.php:414
+#: includes/courses/class-certificates.php:471
 #: includes/exams/class-exams.php:141 templates/admin/exams.php:192
 #: templates/admin/live.php:328 templates/exam/page.php:602
 #: assets/js/course-builder.js:313 assets/js/course-builder.js:317
@@ -2784,7 +2784,7 @@ msgstr "%d dk"
 
 #. translators: 1: done 2: total
 #. translators: 1: passed 2: attempts
-#: includes/courses/class-certificates.php:420 templates/admin/reports.php:225
+#: includes/courses/class-certificates.php:477 templates/admin/reports.php:225
 #, php-format
 msgid "%1$d of %2$d passed"
 msgstr "%2$d içinden %1$d geçti"
@@ -3844,7 +3844,7 @@ msgid "Attempt"
 msgstr "Deneme"
 
 #: includes/exams/class-exam-admin.php:777 templates/admin/assignments.php:127
-#: templates/admin/certificates.php:140
+#: templates/admin/certificates.php:144
 #: templates/admin/exam-question-reports.php:51
 #: templates/admin/exam-results-attempt.php:166
 #: templates/admin/exam-results.php:164 templates/admin/exam-results.php:502
@@ -3864,7 +3864,7 @@ msgstr[1] "Öğrenci"
 #: templates/admin/exam-results-attempt.php:172
 #: templates/admin/instructors.php:188 templates/admin/seo.php:555
 #: templates/admin/team.php:147 templates/auth/card.php:68
-#: templates/certificate/page.php:201 templates/dashboard/settings.php:93
+#: templates/certificate/page.php:210 templates/dashboard/settings.php:93
 #: templates/exam/page.php:695 assets/js/exam-builder.js:911
 msgid "Email"
 msgstr "E-posta"
@@ -5813,7 +5813,7 @@ msgid "Coupon"
 msgstr "Kupon"
 
 #: includes/marketing/class-campaigns.php:1093
-#: includes/settings/schema-strings.php:547 templates/certificate/page.php:166
+#: includes/settings/schema-strings.php:547 templates/certificate/page.php:167
 #: assets/js/cert-builder.js:62 assets/js/cert-builder.js:266
 #: assets/js/cert-builder.js:282
 msgid "Signature"
@@ -7817,7 +7817,7 @@ msgstr "Uzaklaştır"
 #: includes/protection/class-protection.php:205
 #: includes/protection/class-protection.php:435
 #: includes/settings/schema-strings.php:193 templates/admin/assignments.php:58
-#: templates/admin/certificates.php:156
+#: templates/admin/certificates.php:160
 #: templates/admin/exam-results-attempt.php:113
 msgid "Download"
 msgstr "İndir"
@@ -11152,9 +11152,12 @@ msgid "Certificate ID Format"
 msgstr "Sertifika Numarası Biçimi"
 
 #: includes/settings/schema-strings.php:559
-msgid "Use {year}, {number} (counts up), {course} (course ID) and {random}."
+msgid ""
+"Use {year}, {number} (counts up) and {course} (course ID). A random part of "
+"12 characters is always added at the end, so codes can’t be guessed."
 msgstr ""
-"{year}, {number} (artan sayı), {course} (kurs ID) ve {random} kullanın."
+"{year}, {number} (artan sayı) ve {course} (kurs ID) kullanın. Kodlar tahmin "
+"edilemesin diye sonuna her zaman 12 karakterlik rastgele bir bölüm eklenir."
 
 #: includes/settings/schema-strings.php:560 assets/js/course-builder.js:155
 msgid "Content Drip"
@@ -13915,7 +13918,7 @@ msgstr "Teslimler, öğrenciler gönderir göndermez burada görünür."
 msgid "Submitted"
 msgstr "Teslim edildi"
 
-#: templates/admin/assignments.php:146 templates/admin/certificates.php:155
+#: templates/admin/assignments.php:146 templates/admin/certificates.php:159
 #: templates/admin/translations-content.php:171
 msgid "View"
 msgstr "Görüntüle"
@@ -14378,80 +14381,80 @@ msgid "Shown with your own name in the personal fields."
 msgstr "Kişisel alanlarda sizin adınızla gösterilir."
 
 #. translators: %s: number
-#: templates/admin/certificates.php:33
+#: templates/admin/certificates.php:37
 #, php-format
 msgid "%s certificate issued"
 msgid_plural "%s certificates issued"
 msgstr[0] "%s sertifika düzenlendi"
 msgstr[1] "%s sertifika düzenlendi"
 
-#: templates/admin/certificates.php:36
+#: templates/admin/certificates.php:40
 msgid "Certificate settings"
 msgstr "Sertifika ayarları"
 
-#: templates/admin/certificates.php:43 templates/admin/certificates.php:140
+#: templates/admin/certificates.php:47 templates/admin/certificates.php:144
 msgid "Issued"
 msgstr "Düzenlenenler"
 
-#: templates/admin/certificates.php:52
+#: templates/admin/certificates.php:56
 msgid "ID, student or course"
 msgstr "Numara, öğrenci veya kurs"
 
-#: templates/admin/certificates.php:52
+#: templates/admin/certificates.php:56
 msgid "Search certificates"
 msgstr "Sertifikalarda ara"
 
-#: templates/admin/certificates.php:53 templates/admin/instructors.php:205
+#: templates/admin/certificates.php:57 templates/admin/instructors.php:205
 #: templates/admin/students.php:207
 msgid "Search"
 msgstr "Ara"
 
-#: templates/admin/certificates.php:79 templates/certificate/page.php:146
+#: templates/admin/certificates.php:83 templates/certificate/page.php:147
 msgid "This certifies that"
 msgstr "Bu belge ile"
 
-#: templates/admin/certificates.php:80
+#: templates/admin/certificates.php:84
 msgid "Student Name"
 msgstr "Öğrenci Adı"
 
-#: templates/admin/certificates.php:81 templates/certificate/page.php:148
+#: templates/admin/certificates.php:85 templates/certificate/page.php:149
 msgid "has successfully completed the course"
 msgstr "adlı kişinin aşağıdaki kursu başarıyla tamamladığı onaylanır"
 
-#: templates/admin/certificates.php:82
+#: templates/admin/certificates.php:86
 msgid "Course title"
 msgstr "Kurs başlığı"
 
-#: templates/admin/certificates.php:89 templates/certificate/page.php:168
+#: templates/admin/certificates.php:93 templates/certificate/page.php:169
 msgid "Issued by"
 msgstr "Düzenleyen"
 
-#: templates/admin/certificates.php:90 templates/certificate/page.php:169
+#: templates/admin/certificates.php:94 templates/certificate/page.php:170
 msgid "VERIFIED"
 msgstr "DOĞRULANDI"
 
-#: templates/admin/certificates.php:91 templates/certificate/page.php:170
+#: templates/admin/certificates.php:95 templates/certificate/page.php:171
 msgid "Scan to verify"
 msgstr "Doğrulamak için tarayın"
 
 #. translators: %d: courses
-#: templates/admin/certificates.php:100
+#: templates/admin/certificates.php:104
 #, php-format
 msgid "Used by %d course"
 msgid_plural "Used by %d courses"
 msgstr[0] "%d kurs kullanıyor"
 msgstr[1] "%d kurs kullanıyor"
 
-#: templates/admin/certificates.php:104 templates/admin/certificates.php:112
+#: templates/admin/certificates.php:108 templates/admin/certificates.php:116
 #: assets/js/cert-builder.js:98 assets/js/exam-builder.js:844
 msgid "Site default"
 msgstr "Site varsayılanı"
 
-#: templates/admin/certificates.php:111
+#: templates/admin/certificates.php:115
 msgid "How courses choose a template"
 msgstr "Kurslar şablonu nasıl seçer"
 
-#: templates/admin/certificates.php:112
+#: templates/admin/certificates.php:116
 msgid ""
 "Courses use the default unless their course builder (Additional › "
 "Certificate) picks another template or “No certificate”."
@@ -14459,16 +14462,16 @@ msgstr ""
 "Kurslar, kurs oluşturucuda (Ek › Sertifika) başka bir şablon veya “Sertifika"
 " yok” seçilmedikçe varsayılanı kullanır."
 
-#: templates/admin/certificates.php:114
+#: templates/admin/certificates.php:118
 msgid "Change default"
 msgstr "Varsayılanı değiştir"
 
-#: templates/admin/certificates.php:117
+#: templates/admin/certificates.php:121
 msgid "Verification"
 msgstr "Doğrulama"
 
 #. translators: 1: example address 2: shortcode
-#: templates/admin/certificates.php:120
+#: templates/admin/certificates.php:124
 #, php-format
 msgid ""
 "Every certificate has its own public page, %1$s, that confirms it. Put %2$s "
@@ -14478,7 +14481,7 @@ msgstr ""
 " %1$s. Numara ile doğrulama kutusu için herhangi bir sayfaya %2$s ekleyin."
 
 #. translators: %d: courses
-#: templates/admin/certificates.php:124
+#: templates/admin/certificates.php:128
 #, php-format
 msgid "%d course gives no certificate"
 msgid_plural "%d courses give no certificate"
@@ -14486,48 +14489,48 @@ msgstr[0] "%d kurs sertifika vermiyor"
 msgstr[1] "%d kurs sertifika vermiyor"
 
 #. translators: %d: courses
-#: templates/admin/certificates.php:124
+#: templates/admin/certificates.php:128
 msgid "Set to “No certificate” in their course builder."
 msgstr "Kurs oluşturucularında “Sertifika yok” olarak ayarlı."
 
-#: templates/admin/certificates.php:136
+#: templates/admin/certificates.php:140
 msgid "No certificates match"
 msgstr "Eşleşen sertifika yok"
 
-#: templates/admin/certificates.php:136
+#: templates/admin/certificates.php:140
 #: templates/dashboard/certificates.php:18
 msgid "No certificates yet"
 msgstr "Henüz sertifika yok"
 
-#: templates/admin/certificates.php:136
+#: templates/admin/certificates.php:140
 msgid "Search by the certificate ID, the student’s name or the course."
 msgstr "Sertifika numarası, öğrenci adı veya kursa göre arayın."
 
-#: templates/admin/certificates.php:136
+#: templates/admin/certificates.php:140
 msgid "Students get a certificate when they complete a course."
 msgstr "Öğrenciler bir kursu tamamladığında sertifika alır."
 
-#: templates/admin/certificates.php:140 templates/admin/demo.php:52
+#: templates/admin/certificates.php:144 templates/admin/demo.php:52
 msgid "Template"
 msgstr "Şablon"
 
-#: templates/admin/certificates.php:149
+#: templates/admin/certificates.php:153
 msgid "Account deleted"
 msgstr "Hesap silindi"
 
-#: templates/admin/certificates.php:156
+#: templates/admin/certificates.php:160
 msgid "Download PDF from the certificate page"
 msgstr "PDF’i sertifika sayfasından indirin"
 
-#: templates/admin/certificates.php:159
+#: templates/admin/certificates.php:163
 msgid "Re-issue with a new ID, the current name and template"
 msgstr "Yeni numara, güncel ad ve şablonla yeniden düzenle"
 
-#: templates/admin/certificates.php:159
+#: templates/admin/certificates.php:163
 msgid "Re-issue"
 msgstr "Yeniden düzenle"
 
-#: templates/admin/certificates.php:159
+#: templates/admin/certificates.php:163
 msgid ""
 "Re-issue this certificate? The old ID stops verifying and a new one is made "
 "with the student’s current name."
@@ -14535,11 +14538,11 @@ msgstr ""
 "Bu sertifika yeniden düzenlensin mi? Eski numara artık doğrulanmaz ve "
 "öğrencinin güncel adıyla yeni bir sertifika oluşturulur."
 
-#: templates/admin/certificates.php:161
+#: templates/admin/certificates.php:165
 msgid "Revoke"
 msgstr "İptal et"
 
-#: templates/admin/certificates.php:161
+#: templates/admin/certificates.php:165
 msgid ""
 "Revoke this certificate? Its page stops verifying it. This can’t be undone."
 msgstr ""
@@ -18938,57 +18941,57 @@ msgid "Your courses, exams and certificates — on the web and in the app."
 msgstr "Kurslarınız, sınavlarınız ve sertifikalarınız — web’de ve uygulamada."
 
 #. translators: 1: name 2: course
-#: templates/certificate/page.php:72
+#: templates/certificate/page.php:73
 #, php-format
 msgid "%1$s · %2$s certificate"
 msgstr "%1$s · %2$s sertifikası"
 
 #. translators: 1: name 2: course
 #. translators: %s: code
-#: templates/certificate/page.php:72 templates/certificate/page.php:98
+#: templates/certificate/page.php:73 templates/certificate/page.php:99
 msgid "Certificate not found"
 msgstr "Sertifika bulunamadı"
 
 #. translators: %s: course
-#: templates/certificate/page.php:74
+#: templates/certificate/page.php:75
 #, php-format
 msgid "Certificate of completion: %s"
 msgstr "Tamamlama sertifikası: %s"
 
 #. translators: 1: name 2: site
-#: templates/certificate/page.php:75
+#: templates/certificate/page.php:76
 #, php-format
 msgid "Issued to %1$s by %2$s"
 msgstr "%2$s tarafından %1$s adına düzenlendi"
 
-#: templates/certificate/page.php:88 templates/exam/page.php:209
+#: templates/certificate/page.php:89 templates/exam/page.php:209
 msgid "Back"
 msgstr "Geri"
 
 #. translators: %s: code
-#: templates/certificate/page.php:98
+#: templates/certificate/page.php:99
 #, php-format
 msgid "Certificate %s"
 msgstr "Sertifika %s"
 
-#: templates/certificate/page.php:103
+#: templates/certificate/page.php:104
 msgid "We couldn’t find this certificate"
 msgstr "Bu sertifikayı bulamadık"
 
 #. translators: %s: code
-#: templates/certificate/page.php:103
+#: templates/certificate/page.php:104
 #, php-format
 msgid "No certificate has the ID %s. Check it for typos and try again."
 msgstr ""
 "%s numaralı bir sertifika yok. Yazım hatası olup olmadığını kontrol edip "
 "tekrar deneyin."
 
-#: templates/certificate/page.php:105
+#: templates/certificate/page.php:106
 msgid "Verified certificate"
 msgstr "Doğrulanmış sertifika"
 
 #. translators: 1: site 2: name 3: date
-#: templates/certificate/page.php:105
+#: templates/certificate/page.php:106
 #, php-format
 msgid "Issued by %1$s to %2$s on %3$s. Checked against our records just now."
 msgstr ""
@@ -18996,75 +18999,75 @@ msgstr ""
 " karşılaştırıldı."
 
 #. translators: 1: site 2: name 3: date
-#: templates/certificate/page.php:105
+#: templates/certificate/page.php:106
 msgid "Valid · does not expire"
 msgstr "Geçerli · süresi dolmaz"
 
-#: templates/certificate/page.php:148
+#: templates/certificate/page.php:149
 msgid "has passed the exam"
 msgstr "adlı kişinin aşağıdaki sınavı başarıyla geçtiği onaylanır"
 
-#: templates/certificate/page.php:159
+#: templates/certificate/page.php:160
 msgid "Course instructor"
 msgstr "Kurs eğitmeni"
 
-#: templates/certificate/page.php:180
+#: templates/certificate/page.php:181
 msgid "Certificate details"
 msgstr "Sertifika ayrıntıları"
 
-#: templates/certificate/page.php:182
+#: templates/certificate/page.php:183
 msgid "Issued to"
 msgstr "Düzenlendiği kişi"
 
-#: templates/certificate/page.php:188
+#: templates/certificate/page.php:197
 msgid "Issue date"
 msgstr "Düzenlenme tarihi"
 
-#: templates/certificate/page.php:190
+#: templates/certificate/page.php:199
 msgid "Copy ID"
 msgstr "Numarayı kopyala"
 
-#: templates/certificate/page.php:193 templates/certificate/page.php:195
+#: templates/certificate/page.php:202 templates/certificate/page.php:204
 msgid "Download PDF"
 msgstr "PDF indir"
 
-#: templates/certificate/page.php:197 templates/course/single.php:240
+#: templates/certificate/page.php:206 templates/course/single.php:240
 msgid "Share"
 msgstr "Paylaş"
 
-#: templates/certificate/page.php:200 templates/course/single.php:244
+#: templates/certificate/page.php:209 templates/course/single.php:244
 msgid "Copy link"
 msgstr "Bağlantıyı kopyala"
 
-#: templates/certificate/page.php:205
+#: templates/certificate/page.php:214
 msgid "Add to LinkedIn"
 msgstr "LinkedIn’e ekle"
 
-#: templates/certificate/page.php:211
+#: templates/certificate/page.php:220
 msgid "Public check"
 msgstr "Herkese açık doğrulama"
 
-#: templates/certificate/page.php:212
+#: templates/certificate/page.php:221
 msgid "Verify a certificate"
 msgstr "Sertifika doğrula"
 
 #. translators: %s: site
-#: templates/certificate/page.php:213
+#: templates/certificate/page.php:222
 #, php-format
 msgid "Employers and schools can confirm any %s certificate with its ID."
 msgstr ""
 "İşverenler ve okullar herhangi bir %s sertifikasını numarasıyla "
 "doğrulayabilir."
 
-#: templates/certificate/page.php:217
+#: templates/certificate/page.php:226
 msgid "Or scan the QR code printed on the certificate."
 msgstr "Ya da sertifikanın üzerindeki QR kodunu tarayın."
 
-#: templates/certificate/page.php:219
+#: templates/certificate/page.php:228
 msgid "Open the verification page"
 msgstr "Doğrulama sayfasını aç"
 
-#: templates/certificate/page.php:238 templates/exam/page.php:560
+#: templates/certificate/page.php:247 templates/exam/page.php:560
 #: assets/js/exam-builder.js:1026
 msgid "Copied"
 msgstr "Kopyalandı"

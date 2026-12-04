@@ -2,14 +2,14 @@
 # This file is distributed under the Proprietary.
 msgid ""
 msgstr ""
-"Project-Id-Version: Yalla Exams 1.0.0\n"
+"Project-Id-Version: Yalla Exams 1.0.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yalla-exams\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04T15:32:52+00:00\n"
+"POT-Creation-Date: 2026-12-04T18:14:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: yalla-exams\n"
@@ -396,9 +396,9 @@ msgid "Date"
 msgstr ""
 
 #: includes/certificates/class-certificate-pdf.php:111
-#: includes/certificates/class-certificates.php:509
-#: includes/certificates/class-certificates.php:536
-#: templates/admin/results/certificates.php:79
+#: includes/certificates/class-certificates.php:543
+#: includes/certificates/class-certificates.php:570
+#: templates/admin/results/certificates.php:82
 msgid "Certificate ID"
 msgstr ""
 
@@ -423,45 +423,45 @@ msgstr ""
 msgid "Designer templates are made in Certificate designs; the built-in design uses the title, text and frame below."
 msgstr ""
 
-#: includes/certificates/class-certificates.php:447
-#: includes/certificates/class-certificates.php:616
-#: includes/certificates/class-certificates.php:634
+#: includes/certificates/class-certificates.php:481
+#: includes/certificates/class-certificates.php:650
+#: includes/certificates/class-certificates.php:668
 #: includes/results/class-export.php:407
 msgid "The PDF couldn’t be made on this server."
 msgstr ""
 
 #. translators: %s: name
-#: includes/certificates/class-certificates.php:496
+#: includes/certificates/class-certificates.php:530
 #, php-format
 msgid "Certificate of %s"
 msgstr ""
 
 #. translators: %s: name
-#: includes/certificates/class-certificates.php:496
-#: includes/certificates/class-certificates.php:499
+#: includes/certificates/class-certificates.php:530
+#: includes/certificates/class-certificates.php:533
 msgid "Certificate not found"
 msgstr ""
 
-#: includes/certificates/class-certificates.php:499
+#: includes/certificates/class-certificates.php:533
 msgid "Check the code and try again."
 msgstr ""
 
-#: includes/certificates/class-certificates.php:501
+#: includes/certificates/class-certificates.php:535
 msgid "Verified certificate"
 msgstr ""
 
 #. translators: %s: exam
-#: includes/certificates/class-certificates.php:504
+#: includes/certificates/class-certificates.php:538
 #, php-format
 msgid "passed “%s”"
 msgstr ""
 
-#: includes/certificates/class-certificates.php:505
-#: templates/admin/results/certificates.php:79
+#: includes/certificates/class-certificates.php:539
+#: templates/admin/results/certificates.php:82
 msgid "Issued"
 msgstr ""
 
-#: includes/certificates/class-certificates.php:507
+#: includes/certificates/class-certificates.php:541
 #: includes/frontend/class-settings-ext.php:22
 #: includes/frontend/class-view.php:343
 #: includes/frontend/class-view.php:1097
@@ -475,7 +475,7 @@ msgstr ""
 #: includes/settings/general/export.php:20
 #: includes/settings/general/shortcodes.php:268
 #: includes/settings/general/shortcodes.php:312
-#: templates/admin/results/certificates.php:79
+#: templates/admin/results/certificates.php:82
 #: templates/admin/results/results.php:353
 #: templates/admin/results/results.php:374
 #: templates/admin/results/stats.php:704
@@ -487,71 +487,71 @@ msgstr ""
 msgid "Score"
 msgstr ""
 
-#: includes/certificates/class-certificates.php:510
+#: includes/certificates/class-certificates.php:544
 msgid "Download the PDF"
 msgstr ""
 
-#: includes/certificates/class-certificates.php:536
+#: includes/certificates/class-certificates.php:570
 #: templates/front/dashboard.php:284
 #: templates/front/verify.php:24
 msgid "Check"
 msgstr ""
 
-#: includes/certificates/class-certificates.php:542
+#: includes/certificates/class-certificates.php:576
 msgid "No certificate has this ID."
 msgstr ""
 
 #. translators: 1: name 2: exam or course 3: date
-#: includes/certificates/class-certificates.php:546
+#: includes/certificates/class-certificates.php:580
 #, php-format
 msgid "Valid. Issued to %1$s for “%2$s” on %3$s."
 msgstr ""
 
 #. translators: %s: score
-#: includes/certificates/class-certificates.php:547
+#: includes/certificates/class-certificates.php:581
 #, php-format
 msgid "Score: %s."
 msgstr ""
 
 #. translators: %s: score
-#: includes/certificates/class-certificates.php:547
+#: includes/certificates/class-certificates.php:581
 msgid "View"
 msgstr ""
 
-#: includes/certificates/class-certificates.php:563
+#: includes/certificates/class-certificates.php:597
 msgid "You can’t delete this certificate."
 msgstr ""
 
-#: includes/certificates/class-certificates.php:568
+#: includes/certificates/class-certificates.php:602
 msgid "Certificate deleted. The code no longer verifies."
 msgstr ""
 
-#: includes/certificates/class-certificates.php:579
+#: includes/certificates/class-certificates.php:613
 msgid "You can’t issue this certificate."
 msgstr ""
 
-#: includes/certificates/class-certificates.php:582
+#: includes/certificates/class-certificates.php:616
 #: includes/mail/class-summary-emails.php:365
 msgid "Your Yallapp plan has ended, so nothing can be changed. Renew it from your Yallapp dashboard."
 msgstr ""
 
-#: includes/certificates/class-certificates.php:584
+#: includes/certificates/class-certificates.php:618
 msgid "Certificates are for graded results of signed-in students."
 msgstr ""
 
-#: includes/certificates/class-certificates.php:587
+#: includes/certificates/class-certificates.php:621
 msgid "Certificate issued."
 msgstr ""
 
-#: includes/certificates/class-certificates.php:587
+#: includes/certificates/class-certificates.php:621
 msgid "The certificate couldn’t be issued."
 msgstr ""
 
-#: includes/certificates/class-certificates.php:598
+#: includes/certificates/class-certificates.php:632
 msgid "You can’t preview this certificate."
 msgstr ""
 
-#: includes/certificates/class-certificates.php:630
+#: includes/certificates/class-certificates.php:664
 msgid "You can’t open this certificate."
 msgstr ""
 
@@ -831,7 +831,7 @@ msgstr ""
 #: includes/settings/general/shortcodes.php:264
 #: includes/settings/general/shortcodes.php:308
 #: templates/admin/exams.php:235
-#: templates/admin/results/certificates.php:79
+#: templates/admin/results/certificates.php:82
 #: templates/admin/results/reports.php:144
 #: templates/admin/results/results.php:218
 #: templates/admin/results/results.php:350
@@ -4224,49 +4224,49 @@ msgstr ""
 msgid "Log template"
 msgstr ""
 
-#: includes/license/class-client.php:264
-msgid "Enter the code exactly as it appears in Yallapp: YLEX-XXXX-XXXX-XXXX."
+#: includes/license/class-client.php:287
+msgid "Enter the code exactly as it appears in Yallapp: YLMS-XXXX-XXXX-XXXX."
 msgstr ""
 
-#: includes/license/class-client.php:271
 #: includes/license/class-client.php:294
-#: includes/license/class-client.php:479
+#: includes/license/class-client.php:318
+#: includes/license/class-client.php:504
 msgid "Yallapp is not answering right now. Try again in a few minutes."
 msgstr ""
 
-#: includes/license/class-client.php:370
+#: includes/license/class-client.php:395
 msgid "This code was already released 3 times in the last 30 days, so Yallapp can’t release it again yet. It stays active on this site. After the wait, release it from your Yallapp dashboard."
 msgstr ""
 
-#: includes/license/class-client.php:372
+#: includes/license/class-client.php:397
 msgid "Yallapp could not release the code right now, so it stays active on this site. Try again in a few minutes."
 msgstr ""
 
-#: includes/license/class-client.php:396
+#: includes/license/class-client.php:421
 msgid "The connection link expired. Try “Connect with my Yallapp account” again."
 msgstr ""
 
-#: includes/license/class-client.php:410
+#: includes/license/class-client.php:435
 msgid "Yallapp did not return a code."
 msgstr ""
 
-#: includes/license/class-client.php:471
+#: includes/license/class-client.php:496
 msgid "Could not reach yallapp.com.tr. Try again in a few minutes."
 msgstr ""
 
-#: includes/license/class-client.php:500
+#: includes/license/class-client.php:525
 msgid "This code was not found. Copy it again from your Yallapp dashboard."
 msgstr ""
 
-#: includes/license/class-client.php:501
+#: includes/license/class-client.php:526
 msgid "This code is active on another website. Deactivate it there, or move it from your Yallapp dashboard."
 msgstr ""
 
-#: includes/license/class-client.php:502
+#: includes/license/class-client.php:527
 msgid "This code doesn’t include Yalla Exams. Check it in your Yallapp dashboard, or get Yalla Exams below."
 msgstr ""
 
-#: includes/license/class-client.php:503
+#: includes/license/class-client.php:528
 msgid "Yallapp could not activate this code. Try again, or contact Yallapp support."
 msgstr ""
 
@@ -4445,7 +4445,7 @@ msgid "Score %s"
 msgstr ""
 
 #: includes/mail/class-result-mail.php:320
-#: templates/admin/results/certificates.php:94
+#: templates/admin/results/certificates.php:97
 #: templates/admin/results/reviews.php:130
 msgid "Open the result"
 msgstr ""
@@ -5290,7 +5290,7 @@ msgid "Status"
 msgstr ""
 
 #: includes/payments/class-orders-screen.php:262
-#: templates/admin/results/certificates.php:79
+#: templates/admin/results/certificates.php:82
 #: templates/admin/results/reports.php:144
 #: templates/admin/results/results.php:379
 #: templates/admin/results/summary.php:166
@@ -7155,7 +7155,7 @@ msgstr ""
 #: includes/settings/exam/email.php:16
 #: includes/settings/exam/email.php:23
 #: templates/admin/results/attempt.php:191
-#: templates/admin/results/certificates.php:79
+#: templates/admin/results/certificates.php:82
 #: templates/admin/results/reports.php:144
 #: templates/admin/results/results.php:366
 #: templates/admin/results/stats.php:765
@@ -7742,14 +7742,14 @@ msgstr ""
 
 #: includes/results/class-screens.php:92
 #: includes/results/class-settings-fields.php:169
-#: templates/admin/results/certificates.php:45
+#: templates/admin/results/certificates.php:48
 #: templates/front/dashboard.php:32
 #: templates/front/dashboard.php:272
 msgid "Certificates"
 msgstr ""
 
 #: includes/results/class-screens.php:111
-#: templates/admin/results/certificates.php:45
+#: templates/admin/results/certificates.php:48
 #: templates/admin/results/reports.php:45
 #: templates/admin/results/reports.php:90
 #: templates/admin/results/results.php:133
@@ -12247,7 +12247,7 @@ msgid "Open yallapp.com.tr › Your account › Downloads and codes."
 msgstr ""
 
 #: templates/admin/core/activation.php:63
-msgid "Copy the Yalla Exams code (or the Yalla LMS code, when your plan includes Yalla Exams)."
+msgid "Copy your code. Your account has one code for everything it owns, Yalla Exams included."
 msgstr ""
 
 #: templates/admin/core/activation.php:64
@@ -12705,7 +12705,7 @@ msgid "Student’s result page"
 msgstr ""
 
 #: templates/admin/results/attempt.php:71
-#: templates/admin/results/certificates.php:97
+#: templates/admin/results/certificates.php:100
 msgid "PDF"
 msgstr ""
 
@@ -12726,7 +12726,7 @@ msgid "Delete this attempt for good? The student’s answers and score are remov
 msgstr ""
 
 #: templates/admin/results/attempt.php:89
-#: templates/admin/results/certificates.php:102
+#: templates/admin/results/certificates.php:105
 #: templates/admin/results/results.php:453
 #: templates/admin/results/reviews.php:135
 #: templates/admin/results/summary.php:200
@@ -12897,40 +12897,40 @@ msgstr ""
 msgid "after %s"
 msgstr ""
 
-#: templates/admin/results/certificates.php:49
+#: templates/admin/results/certificates.php:52
 msgid "Preview a design"
 msgstr ""
 
-#: templates/admin/results/certificates.php:65
+#: templates/admin/results/certificates.php:68
 msgid "Search ID, name or email…"
 msgstr ""
 
-#: templates/admin/results/certificates.php:71
+#: templates/admin/results/certificates.php:74
 #: templates/front/dashboard.php:274
 msgid "No certificates yet"
 msgstr ""
 
-#: templates/admin/results/certificates.php:71
+#: templates/admin/results/certificates.php:74
 msgid "Turn on Exam › Email › Issue a certificate. Signed-in students who reach the certificate score get one, and it shows up here."
 msgstr ""
 
 #. translators: %s: number
-#: templates/admin/results/certificates.php:77
+#: templates/admin/results/certificates.php:80
 #, php-format
 msgid "%s certificate"
 msgid_plural "%s certificates"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/admin/results/certificates.php:89
+#: templates/admin/results/certificates.php:92
 msgid "Copy the ID"
 msgstr ""
 
-#: templates/admin/results/certificates.php:96
+#: templates/admin/results/certificates.php:99
 msgid "Public page"
 msgstr ""
 
-#: templates/admin/results/certificates.php:102
+#: templates/admin/results/certificates.php:105
 msgid "Delete this certificate? Its ID will no longer verify."
 msgstr ""
 

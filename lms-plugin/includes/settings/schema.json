@@ -2349,7 +2349,7 @@
      {
       "type": "text",
       "label": "Certificate ID Format",
-      "desc": "Use {year}, {number} (counts up), {course} (course ID) and {random}.",
+      "desc": "Use {year}, {number} (counts up) and {course} (course ID). A random part of 12 characters is always added at the end, so codes can’t be guessed.",
       "origin": "N",
       "key": "certificate.certificate_id_format",
       "default": "YL-{year}-{number}",

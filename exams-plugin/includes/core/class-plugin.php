@@ -72,6 +72,7 @@ final class Plugin {
 			new Access(),
 			new Admin(),
 			$this->license(),
+			new \YallaExams\License\Updater( $this->license() ),
 			new \YallaExams\License\Screen(),
 			new \YallaExams\Player\Player(),
 			new \YallaExams\Admin\Builder_Rest(),

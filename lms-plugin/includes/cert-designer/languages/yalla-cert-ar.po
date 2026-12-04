@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla Certificate Designer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04T15:37:44+00:00\n"
+"POT-Creation-Date: 2026-12-04T18:13:28+00:00\n"
 "PO-Revision-Date: 2026-12-04 16:00+0000\n"
 "Last-Translator: Yallapp\n"
 "Language-Team: Arabic\n"
@@ -15,33 +15,127 @@ msgstr ""
 "X-Domain: yalla-cert\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
+#. translators: %s: number of certificates
+#: class-codes.php:345
+#, php-format
+msgid ""
+"Old certificate codes still open %s certificate. Old codes can be guessed, "
+"so anyone could list who holds a certificate. Turn this off once the new "
+"codes have reached your students."
+msgid_plural ""
+"Old certificate codes still open %s certificates. Old codes can be guessed, "
+"so anyone could list who holds a certificate. Turn this off once the new "
+"codes have reached your students."
+msgstr[0] ""
+"الأكواد القديمة لا تزال تفتح %s شهادة. يمكن تخمين الأكواد القديمة، فيستطيع "
+"أي شخص معرفة من يحمل شهادة. أوقفها بعد أن تصل الأكواد الجديدة إلى طلابك."
+msgstr[1] ""
+"الأكواد القديمة لا تزال تفتح شهادة واحدة. يمكن تخمين الأكواد القديمة، "
+"فيستطيع أي شخص معرفة من يحمل شهادة. أوقفها بعد أن تصل الأكواد الجديدة إلى "
+"طلابك."
+msgstr[2] ""
+"الأكواد القديمة لا تزال تفتح شهادتين. يمكن تخمين الأكواد القديمة، فيستطيع أي"
+" شخص معرفة من يحمل شهادة. أوقفها بعد أن تصل الأكواد الجديدة إلى طلابك."
+msgstr[3] ""
+"الأكواد القديمة لا تزال تفتح %s شهادات. يمكن تخمين الأكواد القديمة، فيستطيع "
+"أي شخص معرفة من يحمل شهادة. أوقفها بعد أن تصل الأكواد الجديدة إلى طلابك."
+msgstr[4] ""
+"الأكواد القديمة لا تزال تفتح %s شهادة. يمكن تخمين الأكواد القديمة، فيستطيع "
+"أي شخص معرفة من يحمل شهادة. أوقفها بعد أن تصل الأكواد الجديدة إلى طلابك."
+msgstr[5] ""
+"الأكواد القديمة لا تزال تفتح %s شهادة. يمكن تخمين الأكواد القديمة، فيستطيع "
+"أي شخص معرفة من يحمل شهادة. أوقفها بعد أن تصل الأكواد الجديدة إلى طلابك."
+
+#: class-codes.php:348
+msgid "Turn off old codes"
+msgstr "إيقاف الأكواد القديمة"
+
+#. translators: %s: number of certificates
+#: class-codes.php:352
+#, php-format
+msgid ""
+"%s certificate got a new code with a random part, so certificate codes can’t"
+" be guessed any more. Its old code and link no longer open it. The student’s"
+" certificate page and PDF show the new code."
+msgid_plural ""
+"%s certificates got new codes with a random part, so certificate codes can’t"
+" be guessed any more. Their old codes and links no longer open them. Each "
+"student’s certificate page and PDF show the new code."
+msgstr[0] ""
+"حصلت %s شهادة على أكواد جديدة فيها جزء عشوائي، فلم يعد ممكنًا تخمين أكواد "
+"الشهادات. أكوادها وروابطها القديمة لم تعد تفتحها. صفحة شهادة كل طالب وملف "
+"PDF يعرضان الكود الجديد."
+msgstr[1] ""
+"حصلت شهادة واحدة على كود جديد فيه جزء عشوائي، فلم يعد ممكنًا تخمين أكواد "
+"الشهادات. كودها ورابطها القديمان لم يعودا يفتحانها. صفحة شهادة الطالب وملف "
+"PDF يعرضان الكود الجديد."
+msgstr[2] ""
+"حصلت شهادتان على كودين جديدين فيهما جزء عشوائي، فلم يعد ممكنًا تخمين أكواد "
+"الشهادات. أكوادهما وروابطهما القديمة لم تعد تفتحهما. صفحة شهادة كل طالب وملف"
+" PDF يعرضان الكود الجديد."
+msgstr[3] ""
+"حصلت %s شهادات على أكواد جديدة فيها جزء عشوائي، فلم يعد ممكنًا تخمين أكواد "
+"الشهادات. أكوادها وروابطها القديمة لم تعد تفتحها. صفحة شهادة كل طالب وملف "
+"PDF يعرضان الكود الجديد."
+msgstr[4] ""
+"حصلت %s شهادة على أكواد جديدة فيها جزء عشوائي، فلم يعد ممكنًا تخمين أكواد "
+"الشهادات. أكوادها وروابطها القديمة لم تعد تفتحها. صفحة شهادة كل طالب وملف "
+"PDF يعرضان الكود الجديد."
+msgstr[5] ""
+"حصلت %s شهادة على أكواد جديدة فيها جزء عشوائي، فلم يعد ممكنًا تخمين أكواد "
+"الشهادات. أكوادها وروابطها القديمة لم تعد تفتحها. صفحة شهادة كل طالب وملف "
+"PDF يعرضان الكود الجديد."
+
+#: class-codes.php:355
+msgid "OK"
+msgstr "حسنًا"
+
+#: class-codes.php:355
+msgid "Let old codes keep working for now"
+msgstr "إبقاء الأكواد القديمة تعمل مؤقتًا"
+
+#: class-codes.php:371 class-codes.php:385
+msgid "You can’t change this."
+msgstr "لا يمكنك تغيير هذا."
+
 #: class-rest.php:63
 msgid "Certificate templates are read-only right now."
 msgstr "قوالب الشهادات للعرض فقط حاليًا."
 
-#: class-rest.php:153
+#: class-rest.php:104
+msgid "This template is too big to save."
+msgstr "هذا القالب أكبر من أن يُحفظ."
+
+#: class-rest.php:221
 msgid "Template not found."
 msgstr "لم يتم العثور على القالب."
 
-#: class-rest.php:234
+#: class-rest.php:302
 msgid "Design not found."
 msgstr "لم يتم العثور على التصميم."
 
-#: class-rest.php:263
+#: class-rest.php:335
 msgid "The certificate renderer is not installed."
 msgstr "أداة رسم الشهادات غير مثبّتة."
 
-#: class-store.php:88
+#: class-store.php:91
 msgid "You have reached the most templates a site can keep. Delete one first."
 msgstr "وصلت إلى الحد الأقصى لعدد القوالب في الموقع. احذف قالبًا أولًا."
 
-#: class-store.php:94 assets/editor.js:198 assets/editor.js:295
+#: class-store.php:97 assets/editor.js:198 assets/editor.js:295
 #: assets/editor.js:379
 msgid "Untitled certificate"
 msgstr "شهادة بدون عنوان"
 
+#: class-store.php:103
+msgid ""
+"Your templates have reached the most space a site can keep. Delete one you "
+"don’t use first."
+msgstr ""
+"وصلت قوالبك إلى أقصى مساحة يحتفظ بها الموقع. احذف قالبًا لا تستخدمه أولًا."
+
 #. translators: %s: template name
-#: class-store.php:145
+#: class-store.php:151
 #, php-format
 msgid "%s (copy)"
 msgstr "%s (نسخة)"

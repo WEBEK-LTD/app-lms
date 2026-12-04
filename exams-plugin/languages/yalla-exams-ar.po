@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla Exams 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yalla-exams\n"
-"POT-Creation-Date: 2026-12-04T15:32:52+00:00\n"
+"POT-Creation-Date: 2026-12-04T18:14:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -11,7 +11,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 "X-Domain: yalla-exams\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
@@ -35,13 +36,13 @@ msgstr "https://yallapp.com.tr"
 #. Description of the plugin
 #: yalla-exams.php
 msgid ""
-"Exams, quizzes and tests: a question bank, a full exam builder, timed exams,"
-" grading, results, certificates and reports. Works on its own and inside "
+"Exams, quizzes and tests: a question bank, a full exam builder, timed exams, "
+"grading, results, certificates and reports. Works on its own and inside "
 "Yalla LMS. Activated with a code from your Yallapp dashboard."
 msgstr ""
 "امتحانات واختبارات: بنك أسئلة، ومنشئ امتحانات كامل، وامتحانات بوقت محدد، "
-"وتصحيح، ونتائج، وشهادات، وتقارير. تعمل وحدها أو داخل Yalla LMS. تُفعَّل بكود"
-" من لوحة تحكم Yallapp."
+"وتصحيح، ونتائج، وشهادات، وتقارير. تعمل وحدها أو داخل Yalla LMS. تُفعَّل بكود من "
+"لوحة تحكم Yallapp."
 
 #. Author of the plugin
 #: yalla-exams.php
@@ -275,8 +276,8 @@ msgstr "تعذّرت قراءة الملف."
 
 #: includes/admin/class-transfer.php:461
 msgid ""
-"The first row has to name the columns, with at least “question”. Export some"
-" questions to see the layout."
+"The first row has to name the columns, with at least “question”. Export some "
+"questions to see the layout."
 msgstr ""
 "يجب أن يحتوي الصف الأول على أسماء الأعمدة، وأن يتضمن «question» على الأقل. "
 "صدّر بعض الأسئلة لترى التنسيق."
@@ -367,9 +368,9 @@ msgid "Date"
 msgstr "تاريخ"
 
 #: includes/certificates/class-certificate-pdf.php:111
-#: includes/certificates/class-certificates.php:509
-#: includes/certificates/class-certificates.php:536
-#: templates/admin/results/certificates.php:79
+#: includes/certificates/class-certificates.php:543
+#: includes/certificates/class-certificates.php:570
+#: templates/admin/results/certificates.php:82
 msgid "Certificate ID"
 msgstr "رقم الشهادة"
 
@@ -392,51 +393,51 @@ msgstr "التصميم المدمج (العنوان والنص والإطار أ
 
 #: includes/certificates/class-certificates.php:156
 msgid ""
-"Designer templates are made in Certificate designs; the built-in design uses"
-" the title, text and frame below."
+"Designer templates are made in Certificate designs; the built-in design uses "
+"the title, text and frame below."
 msgstr ""
 "قوالب المصمم تُنشأ من «تصميمات الشهادات»، والتصميم المدمج يستخدم العنوان "
 "والنص والإطار بالأسفل."
 
-#: includes/certificates/class-certificates.php:447
-#: includes/certificates/class-certificates.php:616
-#: includes/certificates/class-certificates.php:634
+#: includes/certificates/class-certificates.php:481
+#: includes/certificates/class-certificates.php:650
+#: includes/certificates/class-certificates.php:668
 #: includes/results/class-export.php:407
 msgid "The PDF couldn’t be made on this server."
 msgstr "تعذّر إنشاء ملف PDF على هذا الخادم."
 
 #. translators: %s: name
-#: includes/certificates/class-certificates.php:496
+#: includes/certificates/class-certificates.php:530
 #, php-format
 msgid "Certificate of %s"
 msgstr "شهادة %s"
 
 #. translators: %s: name
-#: includes/certificates/class-certificates.php:496
-#: includes/certificates/class-certificates.php:499
+#: includes/certificates/class-certificates.php:530
+#: includes/certificates/class-certificates.php:533
 msgid "Certificate not found"
 msgstr "لم يُعثر على الشهادة"
 
-#: includes/certificates/class-certificates.php:499
+#: includes/certificates/class-certificates.php:533
 msgid "Check the code and try again."
 msgstr "تحقّق من الكود وحاول مرة أخرى."
 
-#: includes/certificates/class-certificates.php:501
+#: includes/certificates/class-certificates.php:535
 msgid "Verified certificate"
 msgstr "شهادة موثّقة"
 
 #. translators: %s: exam
-#: includes/certificates/class-certificates.php:504
+#: includes/certificates/class-certificates.php:538
 #, php-format
 msgid "passed “%s”"
 msgstr "اجتاز «%s»"
 
-#: includes/certificates/class-certificates.php:505
-#: templates/admin/results/certificates.php:79
+#: includes/certificates/class-certificates.php:539
+#: templates/admin/results/certificates.php:82
 msgid "Issued"
 msgstr "الصادرة"
 
-#: includes/certificates/class-certificates.php:507
+#: includes/certificates/class-certificates.php:541
 #: includes/frontend/class-settings-ext.php:22
 #: includes/frontend/class-view.php:343 includes/frontend/class-view.php:1097
 #: includes/integrations/class-automation.php:200
@@ -446,7 +447,7 @@ msgstr "الصادرة"
 #: includes/settings/general/export.php:20
 #: includes/settings/general/shortcodes.php:268
 #: includes/settings/general/shortcodes.php:312
-#: templates/admin/results/certificates.php:79
+#: templates/admin/results/certificates.php:82
 #: templates/admin/results/results.php:353
 #: templates/admin/results/results.php:374
 #: templates/admin/results/stats.php:704 templates/admin/results/stats.php:765
@@ -455,49 +456,49 @@ msgstr "الصادرة"
 msgid "Score"
 msgstr "الدرجة"
 
-#: includes/certificates/class-certificates.php:510
+#: includes/certificates/class-certificates.php:544
 msgid "Download the PDF"
 msgstr "تنزيل ملف PDF"
 
-#: includes/certificates/class-certificates.php:536
+#: includes/certificates/class-certificates.php:570
 #: templates/front/dashboard.php:284 templates/front/verify.php:24
 msgid "Check"
 msgstr "تحقّق"
 
-#: includes/certificates/class-certificates.php:542
+#: includes/certificates/class-certificates.php:576
 msgid "No certificate has this ID."
 msgstr "لا توجد شهادة بهذا الرقم."
 
 #. translators: 1: name 2: exam or course 3: date
-#: includes/certificates/class-certificates.php:546
+#: includes/certificates/class-certificates.php:580
 #, php-format
 msgid "Valid. Issued to %1$s for “%2$s” on %3$s."
 msgstr "شهادة صالحة. صدرت لـ %1$s عن «%2$s» بتاريخ %3$s."
 
 #. translators: %s: score
-#: includes/certificates/class-certificates.php:547
+#: includes/certificates/class-certificates.php:581
 #, php-format
 msgid "Score: %s."
 msgstr "الدرجة: %s."
 
 #. translators: %s: score
-#: includes/certificates/class-certificates.php:547
+#: includes/certificates/class-certificates.php:581
 msgid "View"
 msgstr "عرض"
 
-#: includes/certificates/class-certificates.php:563
+#: includes/certificates/class-certificates.php:597
 msgid "You can’t delete this certificate."
 msgstr "لا يمكنك حذف هذه الشهادة."
 
-#: includes/certificates/class-certificates.php:568
+#: includes/certificates/class-certificates.php:602
 msgid "Certificate deleted. The code no longer verifies."
 msgstr "تم حذف الشهادة. لم يعد الكود صالحًا للتحقق."
 
-#: includes/certificates/class-certificates.php:579
+#: includes/certificates/class-certificates.php:613
 msgid "You can’t issue this certificate."
 msgstr "لا يمكنك إصدار هذه الشهادة."
 
-#: includes/certificates/class-certificates.php:582
+#: includes/certificates/class-certificates.php:616
 #: includes/mail/class-summary-emails.php:365
 msgid ""
 "Your Yallapp plan has ended, so nothing can be changed. Renew it from your "
@@ -506,23 +507,23 @@ msgstr ""
 "انتهى اشتراكك في Yallapp، لذا لا يمكن تغيير أي شيء. جدّده من لوحة تحكم "
 "Yallapp."
 
-#: includes/certificates/class-certificates.php:584
+#: includes/certificates/class-certificates.php:618
 msgid "Certificates are for graded results of signed-in students."
 msgstr "الشهادات مخصّصة للنتائج المصحّحة للطلاب المسجّلي الدخول."
 
-#: includes/certificates/class-certificates.php:587
+#: includes/certificates/class-certificates.php:621
 msgid "Certificate issued."
 msgstr "تم إصدار الشهادة."
 
-#: includes/certificates/class-certificates.php:587
+#: includes/certificates/class-certificates.php:621
 msgid "The certificate couldn’t be issued."
 msgstr "تعذّر إصدار الشهادة."
 
-#: includes/certificates/class-certificates.php:598
+#: includes/certificates/class-certificates.php:632
 msgid "You can’t preview this certificate."
 msgstr "لا يمكنك معاينة هذه الشهادة."
 
-#: includes/certificates/class-certificates.php:630
+#: includes/certificates/class-certificates.php:664
 msgid "You can’t open this certificate."
 msgstr "لا يمكنك فتح هذه الشهادة."
 
@@ -644,10 +645,9 @@ msgstr "بنك الأسئلة"
 #: includes/results/class-screens.php:87 templates/admin/core/import.php:25
 #: templates/admin/exams.php:144 templates/admin/exams.php:309
 #: templates/admin/results/results.php:170
-#: templates/admin/results/results.php:253
-#: templates/admin/results/stats.php:88 templates/admin/results/stats.php:202
-#: templates/front/dashboard.php:30 templates/front/dashboard.php:154
-#: assets/js/builder/builder.js:529
+#: templates/admin/results/results.php:253 templates/admin/results/stats.php:88
+#: templates/admin/results/stats.php:202 templates/front/dashboard.php:30
+#: templates/front/dashboard.php:154 assets/js/builder/builder.js:529
 msgid "Results"
 msgstr "النتائج"
 
@@ -677,8 +677,8 @@ msgid ""
 "Your Yallapp plan for Yalla Exams has ended. Published exams keep working, "
 "but nothing can be changed until you renew it."
 msgstr ""
-"انتهى اشتراكك في Yallapp لـ Yalla Exams. تستمر الامتحانات المنشورة في العمل،"
-" لكن لا يمكن تغيير أي شيء حتى تجدّده."
+"انتهى اشتراكك في Yallapp لـ Yalla Exams. تستمر الامتحانات المنشورة في العمل، "
+"لكن لا يمكن تغيير أي شيء حتى تجدّده."
 
 #: includes/core/class-admin.php:299 includes/frontend/class-account.php:110
 #: templates/front/request-form.php:31 assets/js/builder/kit.js:45
@@ -694,23 +694,19 @@ msgstr "الصوت الافتراضي"
 msgid "No sound"
 msgstr "بدون صوت"
 
-#: includes/core/class-admin.php:375
-#: includes/integrations/class-screen.php:389
+#: includes/core/class-admin.php:375 includes/integrations/class-screen.php:389
 msgid "You can’t change these settings."
 msgstr "لا يمكنك تغيير هذه الإعدادات."
 
-#: includes/core/class-admin.php:380
-#: includes/integrations/class-module.php:214
+#: includes/core/class-admin.php:380 includes/integrations/class-module.php:214
 #: includes/integrations/class-screen.php:399
 #: includes/integrations/class-screen.php:426
 msgid ""
-"Your Yallapp plan for Yalla Exams isn’t active, so settings can’t be "
-"changed."
+"Your Yallapp plan for Yalla Exams isn’t active, so settings can’t be changed."
 msgstr ""
 "اشتراكك في Yallapp لـ Yalla Exams غير نشط، لذا لا يمكن تغيير الإعدادات."
 
-#: includes/core/class-admin.php:393
-#: includes/integrations/class-screen.php:412
+#: includes/core/class-admin.php:393 includes/integrations/class-screen.php:412
 msgid "Settings saved."
 msgstr "تم حفظ الإعدادات."
 
@@ -728,33 +724,32 @@ msgstr "تم حفظ الإعدادات."
 #: includes/integrations/class-automation.php:200
 #: includes/payments/class-orders-screen.php:243
 #: includes/popups/class-popups.php:79 includes/results/class-export.php:89
-#: includes/results/class-export.php:364
-#: includes/results/class-filters.php:148 includes/settings/exam/styles.php:56
-#: includes/settings/exam/styles.php:72 includes/settings/exam/styles.php:81
-#: includes/settings/exam/styles.php:92 includes/settings/exam/styles.php:101
-#: includes/settings/exam/styles.php:110 includes/settings/exam/styles.php:119
-#: includes/settings/exam/styles.php:128 includes/settings/exam/styles.php:135
-#: includes/settings/exam/styles.php:142 includes/settings/exam/styles.php:149
-#: includes/settings/exam/styles.php:158 includes/settings/exam/styles.php:165
-#: includes/settings/exam/styles.php:172 includes/settings/exam/styles.php:181
-#: includes/settings/exam/styles.php:190 includes/settings/exam/styles.php:199
-#: includes/settings/exam/styles.php:217 includes/settings/exam/styles.php:224
-#: includes/settings/exam/styles.php:231 includes/settings/exam/styles.php:238
-#: includes/settings/exam/styles.php:245 includes/settings/exam/styles.php:252
-#: includes/settings/exam/styles.php:259 includes/settings/exam/styles.php:266
-#: includes/settings/exam/styles.php:273 includes/settings/exam/styles.php:282
-#: includes/settings/exam/styles.php:289 includes/settings/exam/styles.php:296
-#: includes/settings/exam/styles.php:305 includes/settings/exam/styles.php:312
-#: includes/settings/exam/styles.php:319 includes/settings/exam/styles.php:332
-#: includes/settings/exam/styles.php:341 includes/settings/exam/styles.php:350
-#: includes/settings/exam/styles.php:357 includes/settings/exam/styles.php:364
-#: includes/settings/exam/styles.php:373 includes/settings/exam/styles.php:382
-#: includes/settings/exam/styles.php:391
+#: includes/results/class-export.php:364 includes/results/class-filters.php:148
+#: includes/settings/exam/styles.php:56 includes/settings/exam/styles.php:72
+#: includes/settings/exam/styles.php:81 includes/settings/exam/styles.php:92
+#: includes/settings/exam/styles.php:101 includes/settings/exam/styles.php:110
+#: includes/settings/exam/styles.php:119 includes/settings/exam/styles.php:128
+#: includes/settings/exam/styles.php:135 includes/settings/exam/styles.php:142
+#: includes/settings/exam/styles.php:149 includes/settings/exam/styles.php:158
+#: includes/settings/exam/styles.php:165 includes/settings/exam/styles.php:172
+#: includes/settings/exam/styles.php:181 includes/settings/exam/styles.php:190
+#: includes/settings/exam/styles.php:199 includes/settings/exam/styles.php:217
+#: includes/settings/exam/styles.php:224 includes/settings/exam/styles.php:231
+#: includes/settings/exam/styles.php:238 includes/settings/exam/styles.php:245
+#: includes/settings/exam/styles.php:252 includes/settings/exam/styles.php:259
+#: includes/settings/exam/styles.php:266 includes/settings/exam/styles.php:273
+#: includes/settings/exam/styles.php:282 includes/settings/exam/styles.php:289
+#: includes/settings/exam/styles.php:296 includes/settings/exam/styles.php:305
+#: includes/settings/exam/styles.php:312 includes/settings/exam/styles.php:319
+#: includes/settings/exam/styles.php:332 includes/settings/exam/styles.php:341
+#: includes/settings/exam/styles.php:350 includes/settings/exam/styles.php:357
+#: includes/settings/exam/styles.php:364 includes/settings/exam/styles.php:373
+#: includes/settings/exam/styles.php:382 includes/settings/exam/styles.php:391
 #: includes/settings/exam/styles.php:1249
 #: includes/settings/exam/styles.php:1256
 #: includes/settings/general/shortcodes.php:264
 #: includes/settings/general/shortcodes.php:308 templates/admin/exams.php:235
-#: templates/admin/results/certificates.php:79
+#: templates/admin/results/certificates.php:82
 #: templates/admin/results/reports.php:144
 #: templates/admin/results/results.php:218
 #: templates/admin/results/results.php:350
@@ -768,9 +763,9 @@ msgid "Exam"
 msgstr "الامتحان"
 
 #: includes/core/class-post-types.php:86 includes/editor/class-widgets.php:423
-#: includes/results/class-filters.php:161
-#: includes/settings/exam/general.php:26 templates/admin/exams.php:171
-#: templates/admin/exams.php:218 assets/js/builder/library.js:417
+#: includes/results/class-filters.php:161 includes/settings/exam/general.php:26
+#: templates/admin/exams.php:171 templates/admin/exams.php:218
+#: assets/js/builder/library.js:417
 msgid "Exam category"
 msgstr "تصنيف الامتحان"
 
@@ -784,8 +779,8 @@ msgstr "النوافذ المنبثقة للامتحانات"
 msgid "Exam popup"
 msgstr "نافذة امتحان منبثقة"
 
-#: includes/core/class-post-types.php:108
-#: includes/results/class-screens.php:74 includes/results/class-screens.php:93
+#: includes/core/class-post-types.php:108 includes/results/class-screens.php:74
+#: includes/results/class-screens.php:93
 #: includes/results/class-settings-fields.php:77
 #: includes/settings/exam/email.php:289 templates/admin/results/summary.php:54
 msgid "Summary emails"
@@ -1226,8 +1221,7 @@ msgstr "الأولى"
 msgid "Total"
 msgstr "الإجمالي"
 
-#: includes/editor/class-widgets.php:344
-#: includes/settings/exam/results.php:280
+#: includes/editor/class-widgets.php:344 includes/settings/exam/results.php:280
 #: includes/settings/exam/settings.php:555
 #: templates/admin/results/reviews.php:133
 msgid "Hide"
@@ -1246,8 +1240,7 @@ msgstr "الترتيب في"
 msgid "My results"
 msgstr "نتائجي"
 
-#: includes/editor/class-widgets.php:378
-#: includes/settings/exam/results.php:656
+#: includes/editor/class-widgets.php:378 includes/settings/exam/results.php:656
 #: includes/settings/exam/results.php:668
 #: includes/settings/exam/results.php:676
 #: includes/settings/exam/results.php:684
@@ -1309,8 +1302,7 @@ msgstr "المحاولات يوميًا"
 #: includes/integrations/class-exam-panel.php:207
 #: includes/results/class-export.php:374
 #: includes/results/class-settings-fields.php:141
-#: includes/settings/exam/results.php:41
-#: includes/settings/exam/results.php:557
+#: includes/settings/exam/results.php:41 includes/settings/exam/results.php:557
 #: includes/settings/general/export.php:21
 #: includes/settings/general/extra-shortcodes.php:21
 #: includes/settings/general/shortcodes.php:54
@@ -1354,9 +1346,8 @@ msgstr "ما يعرضه"
 #: includes/player/class-settings-ext.php:125
 #: includes/player/class-settings-ext.php:171
 #: includes/results/class-settings-fields.php:146
-#: includes/settings/class-fields.php:65
-#: includes/settings/class-fields.php:147 includes/settings/exam/email.php:176
-#: includes/settings/exam/settings.php:462
+#: includes/settings/class-fields.php:65 includes/settings/class-fields.php:147
+#: includes/settings/exam/email.php:176 includes/settings/exam/settings.php:462
 #: includes/settings/exam/settings.php:565
 #: includes/settings/exam/styles.php:325 includes/settings/exam/styles.php:489
 #: includes/settings/exam/styles.php:591 includes/settings/exam/styles.php:720
@@ -1448,8 +1439,7 @@ msgstr "امتحان"
 msgid "A question category"
 msgstr "تصنيف أسئلة"
 
-#: includes/editor/class-widgets.php:456
-#: includes/payments/class-fields.php:236
+#: includes/editor/class-widgets.php:456 includes/payments/class-fields.php:236
 msgid "Mode"
 msgstr "الوضع"
 
@@ -1465,8 +1455,7 @@ msgstr "تتبّع ما أعرفه"
 msgid "Most cards (0: all)"
 msgstr "أقصى عدد من البطاقات (0: الكل)"
 
-#: includes/editor/class-widgets.php:468
-#: includes/settings/exam/styles.php:1428
+#: includes/editor/class-widgets.php:468 includes/settings/exam/styles.php:1428
 #: includes/settings/exam/styles.php:1436
 #: includes/settings/general/extra-shortcodes.php:35
 #: includes/settings/general/extra-shortcodes.php:42
@@ -1609,8 +1598,7 @@ msgid "Form"
 msgstr "النموذج"
 
 #: includes/editor/class-widgets.php:593 includes/frontend/class-view.php:175
-#: includes/payments/class-checkout.php:173
-#: includes/player/class-extras.php:57
+#: includes/payments/class-checkout.php:173 includes/player/class-extras.php:57
 #: includes/settings/general/general.php:340
 #: includes/settings/general/general.php:347 templates/front/account.php:36
 #: templates/front/account.php:39 templates/front/account.php:55
@@ -1627,8 +1615,7 @@ msgid "None (pick an exam)"
 msgstr "لا شيء (اختر امتحانًا)"
 
 #: includes/frontend/class-account.php:103
-#: includes/frontend/class-generate.php:138
-#: templates/front/request-form.php:29
+#: includes/frontend/class-generate.php:138 templates/front/request-form.php:29
 msgid "The page was open too long. Try again."
 msgstr "ظلّت الصفحة مفتوحة وقتًا طويلًا. حاول مرة أخرى."
 
@@ -1658,10 +1645,10 @@ msgstr ""
 msgid "Use a password of at least 8 characters."
 msgstr "استخدم كلمة مرور من 8 أحرف على الأقل."
 
-#: includes/frontend/class-account.php:249
-#: includes/frontend/class-view.php:290 includes/player/class-extras.php:740
-#: includes/player/class-vars.php:264 templates/admin/results/reviews.php:115
-#: templates/exam/rating.php:32 templates/exam/result.php:76
+#: includes/frontend/class-account.php:249 includes/frontend/class-view.php:290
+#: includes/player/class-extras.php:740 includes/player/class-vars.php:264
+#: templates/admin/results/reviews.php:115 templates/exam/rating.php:32
+#: templates/exam/result.php:76
 msgid "Anonymous"
 msgstr "مجهول"
 
@@ -1679,8 +1666,7 @@ msgstr "الجزء"
 msgid "Count"
 msgstr "العدد"
 
-#: includes/frontend/class-charts.php:264
-#: templates/admin/results/stats.php:612
+#: includes/frontend/class-charts.php:264 templates/admin/results/stats.php:612
 msgid "Share"
 msgstr "مشاركة"
 
@@ -1855,8 +1841,7 @@ msgid "Request approved. The exam is ready."
 msgstr "تمت الموافقة على الطلب. الامتحان جاهز."
 
 #: includes/frontend/class-settings-ext.php:21
-#: includes/frontend/class-view.php:342
-#: includes/settings/general/export.php:29
+#: includes/frontend/class-view.php:342 includes/settings/general/export.php:29
 #: includes/settings/general/report.php:67
 #: includes/settings/general/shortcodes.php:267
 #: includes/settings/general/shortcodes.php:311
@@ -1989,8 +1974,8 @@ msgid ""
 "When people pick categories before the exam, limit how many questions each "
 "picked category gives."
 msgstr ""
-"عندما يختار الأشخاص التصنيفات قبل الامتحان، حدّد عدد الأسئلة التي يقدّمها كل"
-" تصنيف مختار."
+"عندما يختار الأشخاص التصنيفات قبل الامتحان، حدّد عدد الأسئلة التي يقدّمها كل "
+"تصنيف مختار."
 
 #: includes/frontend/class-settings-ext.php:129
 msgid "Same for every category"
@@ -2286,8 +2271,8 @@ msgid ""
 "Only staff can see this table. Turn on “Guests can see it” in Exam settings "
 "› Shortcodes to show it to everyone."
 msgstr ""
-"هذا الجدول يراه فريق العمل فقط. فعّل «يمكن للزوار رؤيته» في إعدادات الامتحان"
-" › الأكواد المختصرة لإظهاره للجميع."
+"هذا الجدول يراه فريق العمل فقط. فعّل «يمكن للزوار رؤيته» في إعدادات الامتحان "
+"› الأكواد المختصرة لإظهاره للجميع."
 
 #: includes/frontend/class-view.php:665
 msgid "Sign in to see the results."
@@ -2500,8 +2485,8 @@ msgid ""
 "The question generator isn’t set up yet. An admin can add the service "
 "address, key and model in Exam settings › Integrations."
 msgstr ""
-"مولّد الأسئلة غير مُعدّ بعد. يمكن للمدير إضافة عنوان الخدمة والمفتاح "
-"والنموذج في إعدادات الامتحان › التكاملات."
+"مولّد الأسئلة غير مُعدّ بعد. يمكن للمدير إضافة عنوان الخدمة والمفتاح والنموذج "
+"في إعدادات الامتحان › التكاملات."
 
 #: includes/generator/class-generator.php:97
 msgid "Write the topic of the questions."
@@ -2516,13 +2501,13 @@ msgid ""
 "The service answered, but not with questions that could be read. Try again, "
 "or ask for fewer questions."
 msgstr ""
-"ردّت الخدمة، لكن بأسئلة لا يمكن قراءتها. حاول مرة أخرى، أو اطلب عددًا أقل من"
-" الأسئلة."
+"ردّت الخدمة، لكن بأسئلة لا يمكن قراءتها. حاول مرة أخرى، أو اطلب عددًا أقل من "
+"الأسئلة."
 
 #: includes/generator/class-generator.php:149
 msgid ""
-"None of the questions written could be used. Try again with another topic or"
-" type."
+"None of the questions written could be used. Try again with another topic or "
+"type."
 msgstr ""
 "لا يمكن استخدام أي من الأسئلة المكتوبة. حاول مرة أخرى بموضوع أو نوع آخر."
 
@@ -2531,8 +2516,8 @@ msgid ""
 "The question generator couldn’t be reached. Check the service address in "
 "Settings › Integrations, then try again."
 msgstr ""
-"تعذّر الوصول إلى مولّد الأسئلة. تحقّق من عنوان الخدمة في الإعدادات › "
-"التكاملات، ثم حاول مرة أخرى."
+"تعذّر الوصول إلى مولّد الأسئلة. تحقّق من عنوان الخدمة في الإعدادات › التكاملات، "
+"ثم حاول مرة أخرى."
 
 #: includes/generator/class-generator.php:216
 msgid ""
@@ -2554,8 +2539,7 @@ msgstr "ردّت الخدمة بخطأ (%1$d). %2$s"
 msgid "This exam has no questions yet."
 msgstr "لا توجد أسئلة في هذا الامتحان بعد."
 
-#: includes/grading/class-attempts.php:174
-#: includes/player/class-extras.php:382
+#: includes/grading/class-attempts.php:174 includes/player/class-extras.php:382
 msgid "That password has already been used."
 msgstr "كلمة المرور هذه استُخدمت من قبل."
 
@@ -2564,8 +2548,7 @@ msgid "The exam could not be started. Try again."
 msgstr "تعذّر بدء الامتحان. حاول مرة أخرى."
 
 #: includes/grading/class-attempts.php:247
-#: includes/grading/class-attempts.php:316
-#: includes/player/class-player.php:664
+#: includes/grading/class-attempts.php:316 includes/player/class-player.php:664
 msgid "This attempt has ended."
 msgstr "انتهت هذه المحاولة."
 
@@ -2703,8 +2686,7 @@ msgstr "حدّد الإجابة الصحيحة."
 #: includes/grading/class-question-types.php:219
 msgid "Only one answer can be correct here. Use “Multiple” for more."
 msgstr ""
-"يمكن أن تكون إجابة واحدة فقط صحيحة هنا. استخدم «اختيار متعدد» لأكثر من "
-"إجابة."
+"يمكن أن تكون إجابة واحدة فقط صحيحة هنا. استخدم «اختيار متعدد» لأكثر من إجابة."
 
 #: includes/grading/class-question-types.php:235
 msgid "Add at least one accepted answer."
@@ -2763,8 +2745,7 @@ msgstr "لا يمكنك الاستيراد إلى Yalla Exams."
 #: includes/import/class-screen.php:30
 msgid ""
 "Your Yallapp plan for Yalla Exams isn’t active, so nothing can be imported."
-msgstr ""
-"اشتراكك في Yallapp لـ Yalla Exams غير نشط، لذا لا يمكن استيراد أي شيء."
+msgstr "اشتراكك في Yallapp لـ Yalla Exams غير نشط، لذا لا يمكن استيراد أي شيء."
 
 #: includes/import/class-screen.php:32
 msgid "No Quiz Maker data was found on this site."
@@ -2815,8 +2796,8 @@ msgid ""
 "{{An exam:%1$s}} score in {{percent or points:%2$s}} is {{comparison:%3$s}} "
 "{{a value:%4$s}}"
 msgstr ""
-"درجة {{امتحان:%1$s}} بـ {{النسبة أو الدرجات:%2$s}} {{المقارنة:%3$s}} "
-"{{قيمة:%4$s}}"
+"درجة {{امتحان:%1$s}} بـ {{النسبة أو الدرجات:%2$s}} {{المقارنة:%3$s}} {{قيمة:"
+"%4$s}}"
 
 #: includes/integrations/automator/class-score.php:23
 msgid "{{An exam}} score matches a condition"
@@ -2982,9 +2963,8 @@ msgid "Right and wrong answers"
 msgstr "الإجابات الصحيحة والخاطئة"
 
 #: includes/integrations/class-automation.php:38
-#: templates/admin/core/settings.php:86
-#: templates/admin/results/attempt.php:213 templates/exam/print.php:94
-#: templates/exam/result.php:311
+#: templates/admin/core/settings.php:86 templates/admin/results/attempt.php:213
+#: templates/exam/print.php:94 templates/exam/result.php:311
 msgid "Time taken"
 msgstr "الوقت المستغرق"
 
@@ -3103,8 +3083,8 @@ msgid ""
 "Takers with an email are added when their result is ready. Yalla LMS’s "
 "marketing consent is respected."
 msgstr ""
-"يُضاف المشاركون الذين لديهم بريد إلكتروني عند جاهزية نتيجتهم. وتُحترم موافقة"
-" التسويق في Yalla LMS."
+"يُضاف المشاركون الذين لديهم بريد إلكتروني عند جاهزية نتيجتهم. وتُحترم موافقة "
+"التسويق في Yalla LMS."
 
 #: includes/integrations/class-exam-panel.php:113
 #: includes/integrations/class-screen.php:75
@@ -3269,8 +3249,8 @@ msgstr "الوسوم حسب نطاق الدرجة"
 
 #: includes/integrations/class-fields.php:53
 msgid ""
-"Tags for takers whose score falls in the range, separated by commas. With no"
-" rows, the result message ranges name the tag."
+"Tags for takers whose score falls in the range, separated by commas. With no "
+"rows, the result message ranges name the tag."
 msgstr ""
 "وسوم للمشاركين الذين تقع درجتهم في النطاق، مفصولة بفواصل. إن لم توجد صفوف، "
 "تُسمّي نطاقات رسائل النتيجة الوسم."
@@ -3291,8 +3271,7 @@ msgstr "إن تُرك فارغًا تُستخدم الورقة الأولى."
 msgid ""
 "The spreadsheet’s address or ID. Share it with the service account’s email "
 "as an editor."
-msgstr ""
-"رابط جدول البيانات أو معرّفه. شاركه مع بريد حساب الخدمة بصلاحية محرّر."
+msgstr "رابط جدول البيانات أو معرّفه. شاركه مع بريد حساب الخدمة بصلاحية محرّر."
 
 #: includes/integrations/class-fields.php:90
 #: includes/integrations/class-fields.php:175
@@ -3351,11 +3330,11 @@ msgstr "سرّ التوقيع"
 
 #: includes/integrations/class-fields.php:183
 msgid ""
-"Optional. Each request then carries X-Yalla-Signature: t=time,v1=HMAC-SHA256"
-" of “time.body”."
+"Optional. Each request then carries X-Yalla-Signature: t=time,v1=HMAC-SHA256 "
+"of “time.body”."
 msgstr ""
-"اختياري. يحمل كل طلب عندها X-Yalla-Signature: t=time,v1=HMAC-SHA256 لـ "
-"«time.body»."
+"اختياري. يحمل كل طلب عندها X-Yalla-Signature: t=time,v1=HMAC-SHA256 لـ «time."
+"body»."
 
 #: includes/integrations/class-fields.php:189
 #: includes/integrations/class-screen.php:378
@@ -3573,12 +3552,11 @@ msgid ""
 "Points for finishing and for passing exams. Points per exam, by score range "
 "or per answer, are set on each exam."
 msgstr ""
-"نقاط على إنهاء الامتحانات واجتيازها. تُحدَّد النقاط لكل امتحان، حسب نطاق "
-"الدرجة أو لكل إجابة، في كل امتحان."
+"نقاط على إنهاء الامتحانات واجتيازها. تُحدَّد النقاط لكل امتحان، حسب نطاق الدرجة "
+"أو لكل إجابة، في كل امتحان."
 
 #: includes/integrations/class-screen.php:73
-#: includes/payments/class-fields.php:43
-#: includes/payments/class-fields.php:220
+#: includes/payments/class-fields.php:43 includes/payments/class-fields.php:220
 #: includes/payments/class-orders-screen.php:177
 #: includes/settings/exam/integrations.php:188
 #: includes/settings/exam/integrations.php:195
@@ -3627,16 +3605,16 @@ msgstr ""
 
 #: includes/integrations/class-screen.php:108
 msgid ""
-"PayPal Checkout. Make an app in the PayPal developer dashboard and paste its"
-" client ID and secret."
+"PayPal Checkout. Make an app in the PayPal developer dashboard and paste its "
+"client ID and secret."
 msgstr ""
-"PayPal Checkout. أنشئ تطبيقًا في لوحة مطوّري PayPal والصق Client ID والمفتاح"
-" السري الخاصين به."
+"PayPal Checkout. أنشئ تطبيقًا في لوحة مطوّري PayPal والصق Client ID والمفتاح "
+"السري الخاصين به."
 
 #: includes/integrations/class-screen.php:109
 msgid ""
-"Razorpay Payment Links (cards, UPI, netbanking). Paste the key ID and secret"
-" from Razorpay › Account › API keys."
+"Razorpay Payment Links (cards, UPI, netbanking). Paste the key ID and secret "
+"from Razorpay › Account › API keys."
 msgstr ""
 "Razorpay Payment Links (البطاقات وUPI والخدمات المصرفية عبر الإنترنت). الصق "
 "Key ID والمفتاح السري من Razorpay › Account › API keys."
@@ -3716,8 +3694,8 @@ msgid ""
 "Each finished exam is sent as JSON to the address: a Zapier “Catch Hook”, "
 "Make, n8n or your own endpoint."
 msgstr ""
-"يُرسل كل امتحان منتهٍ بصيغة JSON إلى العنوان: Zapier «Catch Hook» أو Make أو"
-" n8n أو نقطة النهاية الخاصة بك."
+"يُرسل كل امتحان منتهٍ بصيغة JSON إلى العنوان: Zapier «Catch Hook» أو Make أو "
+"n8n أو نقطة النهاية الخاصة بك."
 
 #. translators: %s: workspace
 #: includes/integrations/class-screen.php:170
@@ -3756,9 +3734,9 @@ msgid ""
 "below a value. Tokens: exam, score, percent, points, answers, time, form "
 "answers and more."
 msgstr ""
-"المشغّلات: يُكمل مستخدم امتحانًا أو ينجح فيه أو يرسب، أو تكون درجته أعلى أو "
-"أقل من قيمة. الرموز: الامتحان، والدرجة، والنسبة، والنقاط، والإجابات، والوقت،"
-" وإجابات النموذج، والمزيد."
+"المشغّلات: يُكمل مستخدم امتحانًا أو ينجح فيه أو يرسب، أو تكون درجته أعلى أو أقل "
+"من قيمة. الرموز: الامتحان، والدرجة، والنسبة، والنقاط، والإجابات، والوقت، "
+"وإجابات النموذج، والمزيد."
 
 #: includes/integrations/class-screen.php:197
 msgid ""
@@ -3770,11 +3748,11 @@ msgstr ""
 
 #: includes/integrations/class-screen.php:204
 msgid ""
-"A myCred hook for finishing and passing exams, and points by score range and"
-" per answer in each exam."
+"A myCred hook for finishing and passing exams, and points by score range and "
+"per answer in each exam."
 msgstr ""
-"Hook في myCred لإنهاء الامتحانات واجتيازها، ونقاط حسب نطاق الدرجة ولكل إجابة"
-" في كل امتحان."
+"Hook في myCred لإنهاء الامتحانات واجتيازها، ونقاط حسب نطاق الدرجة ولكل إجابة "
+"في كل امتحان."
 
 #: includes/integrations/class-screen.php:212
 msgid "Yalla LMS’s check is used"
@@ -3918,8 +3896,8 @@ msgid ""
 "Choose a Slack conversation on the exam, or add an incoming webhook in Exam "
 "settings › Integrations."
 msgstr ""
-"اختر محادثة Slack في الامتحان، أو أضف incoming webhook في إعدادات الامتحان ›"
-" التكاملات."
+"اختر محادثة Slack في الامتحان، أو أضف incoming webhook في إعدادات الامتحان › "
+"التكاملات."
 
 #: includes/integrations/class-slack.php:124
 msgid "Could not reach Slack."
@@ -4049,8 +4027,8 @@ msgstr "يضيف المشاركين إلى قائمة جمهور في Mad Mimi."
 
 #: includes/integrations/lists/class-mad-mimi.php:48
 msgid ""
-"Add the Mad Mimi user name (your account email) and API key in Exam settings"
-" › Integrations first."
+"Add the Mad Mimi user name (your account email) and API key in Exam settings "
+"› Integrations first."
 msgstr ""
 "أضف اسم مستخدم Mad Mimi (بريد حسابك) ومفتاح API في إعدادات الامتحان › "
 "التكاملات أولًا."
@@ -4125,59 +4103,58 @@ msgstr "اجتياز امتحان"
 msgid "Log template"
 msgstr "قالب السجل"
 
-#: includes/license/class-client.php:264
-msgid "Enter the code exactly as it appears in Yallapp: YLEX-XXXX-XXXX-XXXX."
-msgstr "أدخل الكود كما يظهر في Yallapp تمامًا: YLEX-XXXX-XXXX-XXXX."
+#: includes/license/class-client.php:287
+msgid "Enter the code exactly as it appears in Yallapp: YLMS-XXXX-XXXX-XXXX."
+msgstr "أدخل الكود كما يظهر في Yallapp تمامًا: YLMS-XXXX-XXXX-XXXX."
 
-#: includes/license/class-client.php:271 includes/license/class-client.php:294
-#: includes/license/class-client.php:479
+#: includes/license/class-client.php:294 includes/license/class-client.php:318
+#: includes/license/class-client.php:504
 msgid "Yallapp is not answering right now. Try again in a few minutes."
 msgstr "Yallapp لا يستجيب حاليًا. حاول مرة أخرى بعد دقائق."
 
-#: includes/license/class-client.php:370
+#: includes/license/class-client.php:395
 msgid ""
-"This code was already released 3 times in the last 30 days, so Yallapp can’t"
-" release it again yet. It stays active on this site. After the wait, release"
-" it from your Yallapp dashboard."
+"This code was already released 3 times in the last 30 days, so Yallapp can’t "
+"release it again yet. It stays active on this site. After the wait, release "
+"it from your Yallapp dashboard."
 msgstr ""
 "تم تحرير هذا الكود 3 مرات خلال آخر 30 يومًا، لذلك لا يستطيع Yallapp تحريره "
 "مرة أخرى الآن. يبقى مفعّلًا على هذا الموقع. بعد انتهاء المدة، حرّره من لوحة "
 "تحكم Yallapp."
 
-#: includes/license/class-client.php:372
+#: includes/license/class-client.php:397
 msgid ""
 "Yallapp could not release the code right now, so it stays active on this "
 "site. Try again in a few minutes."
 msgstr ""
-"تعذّر على Yallapp تحرير الكود الآن، لذلك يبقى مفعّلًا على هذا الموقع. حاول "
-"بعد دقائق."
+"تعذّر على Yallapp تحرير الكود الآن، لذلك يبقى مفعّلًا على هذا الموقع. حاول بعد "
+"دقائق."
 
-#: includes/license/class-client.php:396
+#: includes/license/class-client.php:421
 msgid ""
 "The connection link expired. Try “Connect with my Yallapp account” again."
 msgstr "انتهت صلاحية رابط الربط. جرّب «الربط بحسابي في Yallapp» مرة أخرى."
 
-#: includes/license/class-client.php:410
+#: includes/license/class-client.php:435
 msgid "Yallapp did not return a code."
 msgstr "لم يُرجع Yallapp أي كود."
 
-#: includes/license/class-client.php:471
+#: includes/license/class-client.php:496
 msgid "Could not reach yallapp.com.tr. Try again in a few minutes."
 msgstr "تعذّر الوصول إلى yallapp.com.tr. حاول مرة أخرى بعد دقائق."
 
-#: includes/license/class-client.php:500
+#: includes/license/class-client.php:525
 msgid "This code was not found. Copy it again from your Yallapp dashboard."
 msgstr "لم يُعثر على هذا الكود. انسخه مرة أخرى من لوحة تحكم Yallapp."
 
-#: includes/license/class-client.php:501
+#: includes/license/class-client.php:526
 msgid ""
-"This code is active on another website. Deactivate it there, or move it from"
-" your Yallapp dashboard."
+"This code is active on another website. Deactivate it there, or move it from "
+"your Yallapp dashboard."
 msgstr ""
-"هذا الكود مفعّل على موقع آخر. ألغِ تفعيله هناك، أو انقله من لوحة تحكم "
-"Yallapp."
+"هذا الكود مفعّل على موقع آخر. ألغِ تفعيله هناك، أو انقله من لوحة تحكم Yallapp."
 
-#: includes/license/class-client.php:502
+#: includes/license/class-client.php:527
 msgid ""
 "This code doesn’t include Yalla Exams. Check it in your Yallapp dashboard, "
 "or get Yalla Exams below."
@@ -4185,7 +4162,7 @@ msgstr ""
 "هذا الكود لا يشمل Yalla Exams. تحقّق منه في لوحة تحكم Yallapp، أو احصل على "
 "Yalla Exams أدناه."
 
-#: includes/license/class-client.php:503
+#: includes/license/class-client.php:528
 msgid ""
 "Yallapp could not activate this code. Try again, or contact Yallapp support."
 msgstr ""
@@ -4293,13 +4270,12 @@ msgstr "نُقلت إعدادات الامتحانات"
 
 #: includes/lms/class-bridge.php:186
 msgid ""
-"Yalla Exams is active, so exams use the settings in Exams › Exam settings in"
-" this menu. What is saved on this tab is not used while Yalla Exams is "
-"active."
+"Yalla Exams is active, so exams use the settings in Exams › Exam settings in "
+"this menu. What is saved on this tab is not used while Yalla Exams is active."
 msgstr ""
 "Yalla Exams مفعّل، لذا تستخدم الامتحانات الإعدادات في الامتحانات › إعدادات "
-"الامتحان في هذه القائمة. ما يُحفظ في هذا التبويب لا يُستخدم ما دام Yalla "
-"Exams مفعّلًا."
+"الامتحان في هذه القائمة. ما يُحفظ في هذا التبويب لا يُستخدم ما دام Yalla Exams "
+"مفعّلًا."
 
 #: includes/lms/compat/class-facade.php:32
 msgid "This method isn’t part of Yalla Exams."
@@ -4373,7 +4349,7 @@ msgid "Score %s"
 msgstr "الدرجة %s"
 
 #: includes/mail/class-result-mail.php:320
-#: templates/admin/results/certificates.php:94
+#: templates/admin/results/certificates.php:97
 #: templates/admin/results/reviews.php:130
 msgid "Open the result"
 msgstr "فتح النتيجة"
@@ -4425,8 +4401,7 @@ msgstr "نسبة النجاح"
 #. translators: %s: number
 #. translators: %d: attempt
 #: includes/mail/class-summary-emails.php:324
-#: includes/results/class-export.php:364
-#: includes/results/class-results.php:648
+#: includes/results/class-export.php:364 includes/results/class-results.php:648
 #: templates/admin/results/results.php:37
 #: templates/admin/results/results.php:218
 #: templates/admin/results/stats.php:164 templates/admin/results/stats.php:218
@@ -4533,8 +4508,8 @@ msgstr "لم يكتمل الدفع بعد. إذا دفعت، فسيظهر خلا
 #: includes/payments/class-checkout.php:72
 #: includes/payments/class-orders.php:126
 msgid ""
-"The amount paid doesn’t match the price, so access wasn’t given. Contact the"
-" site owner."
+"The amount paid doesn’t match the price, so access wasn’t given. Contact the "
+"site owner."
 msgstr ""
 "المبلغ المدفوع لا يطابق السعر، لذا لم يُمنح الوصول. تواصل مع صاحب الموقع."
 
@@ -4707,8 +4682,7 @@ msgstr "العملة"
 msgid "Site currency (%s)"
 msgstr "عملة الموقع (%s)"
 
-#: includes/payments/class-fields.php:81
-#: includes/payments/class-fields.php:279
+#: includes/payments/class-fields.php:81 includes/payments/class-fields.php:279
 #: includes/settings/exam/integrations.php:589
 #: includes/settings/general/integrations.php:188
 #: includes/settings/general/integrations.php:247
@@ -4716,15 +4690,13 @@ msgstr "عملة الموقع (%s)"
 msgid "Access after paying"
 msgstr "الوصول بعد الدفع"
 
-#: includes/payments/class-fields.php:91
-#: includes/payments/class-fields.php:292
+#: includes/payments/class-fields.php:91 includes/payments/class-fields.php:292
 #: includes/settings/general/integrations.php:201
 #: includes/settings/general/integrations.php:260
 msgid "Period length"
 msgstr "مدة الفترة"
 
-#: includes/payments/class-fields.php:98
-#: includes/payments/class-fields.php:303
+#: includes/payments/class-fields.php:98 includes/payments/class-fields.php:303
 #: includes/settings/general/integrations.php:210
 #: includes/settings/general/integrations.php:269
 msgid "Period unit"
@@ -4829,8 +4801,7 @@ msgstr "لم يُعطِ PayPal رمز وصول. تحقّق من Client ID وال
 #. translators: %s: currency code
 #: includes/payments/class-gateway-paypal.php:168
 #, php-format
-msgid ""
-"PayPal doesn’t take %s. Choose another currency for PayPal on the exam."
+msgid "PayPal doesn’t take %s. Choose another currency for PayPal on the exam."
 msgstr "PayPal لا يقبل %s. اختر عملة أخرى لـ PayPal في الامتحان."
 
 #: includes/payments/class-gateway-paypal.php:181
@@ -5070,8 +5041,7 @@ msgstr "إعدادات الدفع"
 
 #: includes/payments/class-orders-screen.php:182
 #: templates/admin/results/results.php:147
-#: templates/admin/results/results.php:450
-#: templates/admin/results/stats.php:71
+#: templates/admin/results/results.php:450 templates/admin/results/stats.php:71
 msgid "CSV"
 msgstr "CSV"
 
@@ -5133,11 +5103,10 @@ msgstr "المحاولات أو الأشهر"
 
 #: includes/payments/class-orders-screen.php:216
 #: includes/payments/class-orders-screen.php:328
-#: includes/player/class-config.php:278
-#: templates/admin/results/summary.php:139 assets/js/builder/builder.js:717
-#: assets/js/builder/builder.js:734 assets/js/builder/builder.js:1633
-#: assets/js/builder/library.js:148 assets/js/builder/library.js:203
-#: assets/js/builder/library.js:254
+#: includes/player/class-config.php:278 templates/admin/results/summary.php:139
+#: assets/js/builder/builder.js:717 assets/js/builder/builder.js:734
+#: assets/js/builder/builder.js:1633 assets/js/builder/library.js:148
+#: assets/js/builder/library.js:203 assets/js/builder/library.js:254
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -5189,8 +5158,7 @@ msgid "Amount"
 msgstr "المبلغ"
 
 #: includes/payments/class-orders-screen.php:262
-#: includes/results/class-export.php:92
-#: includes/settings/exam/settings.php:202
+#: includes/results/class-export.php:92 includes/settings/exam/settings.php:202
 #: includes/settings/general/export.php:22
 #: includes/settings/general/shortcodes.php:269
 #: includes/settings/general/shortcodes.php:314 templates/admin/exams.php:235
@@ -5206,7 +5174,7 @@ msgid "Status"
 msgstr "الحالة"
 
 #: includes/payments/class-orders-screen.php:262
-#: templates/admin/results/certificates.php:79
+#: templates/admin/results/certificates.php:82
 #: templates/admin/results/reports.php:144
 #: templates/admin/results/results.php:379
 #: templates/admin/results/summary.php:166
@@ -5277,8 +5245,7 @@ msgid ""
 "Mark this order refunded? Access ends now. Return the money at the payment "
 "provider yourself."
 msgstr ""
-"تحديد هذا الطلب كمُسترَد؟ ينتهي الوصول الآن. أعِد المبلغ بنفسك لدى مزوّد "
-"الدفع."
+"تحديد هذا الطلب كمُسترَد؟ ينتهي الوصول الآن. أعِد المبلغ بنفسك لدى مزوّد الدفع."
 
 #: includes/payments/class-orders-screen.php:328
 msgid "Cancel this order?"
@@ -5475,8 +5442,7 @@ msgstr "درجة"
 msgid "Up to %s points"
 msgstr "حتى %s درجة"
 
-#: includes/player/class-config.php:212
-#: includes/settings/exam/settings.php:111
+#: includes/player/class-config.php:212 includes/settings/exam/settings.php:111
 msgid "Mark for review"
 msgstr "تحديد للمراجعة"
 
@@ -5813,9 +5779,8 @@ msgstr "قبل أن ترى نتيجتك"
 msgid "You"
 msgstr "أنت"
 
-#: includes/player/class-config.php:305
-#: includes/settings/exam/settings.php:185 templates/exam/start.php:153
-#: templates/front/flashcards.php:42
+#: includes/player/class-config.php:305 includes/settings/exam/settings.php:185
+#: templates/exam/start.php:153 templates/front/flashcards.php:42
 msgid "Full screen"
 msgstr "ملء الشاشة"
 
@@ -6346,9 +6311,9 @@ msgstr "روابط وسائل التواصل الاجتماعي"
 
 #: includes/player/class-settings-ext.php:225
 msgid ""
-"From and to are percents, points or keyword counts, as “Show the score range"
-" by” says. Each row can show an image, attach a file to the result email and"
-" send the student to another page."
+"From and to are percents, points or keyword counts, as “Show the score range "
+"by” says. Each row can show an image, attach a file to the result email and "
+"send the student to another page."
 msgstr ""
 "قيم «من» و«إلى» نسب مئوية أو درجات أو أعداد كلمات مفتاحية، حسب «عرض نطاق "
 "الدرجة حسب». يمكن لكل صف أن يعرض صورة، ويرفق ملفًا برسالة النتيجة، ويوجّه "
@@ -6370,8 +6335,10 @@ msgstr ""
 "أسماء معاملات الرابط التي تُحفظ مع النتيجة، واحد في كل صف (مثل utm_source)."
 
 #: includes/player/class-settings-ext.php:234
-msgid "A message for each keyword: [ { \"keyword\": \"A\", \"message\": \"…\" } ]."
-msgstr "رسالة لكل كلمة مفتاحية: [ { \"keyword\": \"A\", \"message\": \"…\" } ]."
+msgid ""
+"A message for each keyword: [ { \"keyword\": \"A\", \"message\": \"…\" } ]."
+msgstr ""
+"رسالة لكل كلمة مفتاحية: [ { \"keyword\": \"A\", \"message\": \"…\" } ]."
 
 #: includes/player/class-settings-ext.php:248
 #: includes/player/class-settings-ext.php:258
@@ -6797,8 +6764,8 @@ msgstr "خطأ"
 
 #: includes/player/class-vars.php:337 includes/results/class-export.php:338
 #: includes/results/class-result-pdf.php:109
-#: includes/results/class-result-pdf.php:179
-#: includes/stats/class-stats.php:422 templates/admin/results/attempt.php:144
+#: includes/results/class-result-pdf.php:179 includes/stats/class-stats.php:422
+#: templates/admin/results/attempt.php:144
 #: templates/admin/results/stats.php:346 templates/email/results.php:79
 #: templates/exam/result.php:310 templates/exam/result.php:361
 #: templates/front/summary.php:50
@@ -6861,20 +6828,18 @@ msgstr "أنواع المحتوى"
 #: includes/popups/class-popups.php:95
 msgid ""
 "With “Every page”: only on these kinds of content. None ticked: all of them."
-msgstr ""
-"مع «كل الصفحات»: فقط في هذه الأنواع من المحتوى. إن لم تحدد شيئًا: كلها."
+msgstr "مع «كل الصفحات»: فقط في هذه الأنواع من المحتوى. إن لم تحدد شيئًا: كلها."
 
 #: includes/popups/class-popups.php:100
 msgid "Shown to"
 msgstr "تظهر لـ"
 
-#: includes/popups/class-popups.php:103
-#: templates/admin/results/results.php:291 templates/exam/result.php:405
+#: includes/popups/class-popups.php:103 templates/admin/results/results.php:291
+#: templates/exam/result.php:405
 msgid "Everyone"
 msgstr "الجميع"
 
-#: includes/popups/class-popups.php:104
-#: includes/settings/exam/user-data.php:16
+#: includes/popups/class-popups.php:104 includes/settings/exam/user-data.php:16
 #: includes/settings/exam/user-data.php:23
 #: includes/settings/exam/user-data.php:30 templates/front/admin-chains.php:49
 msgid "Guests"
@@ -6974,10 +6939,8 @@ msgstr "التوقف بعد أداء الامتحان"
 
 #: includes/popups/class-popups.php:139
 msgid ""
-"Once someone finishes the exam, the popup no longer opens by itself for "
-"them."
-msgstr ""
-"عندما ينهي شخص الامتحان، لا تُفتح النافذة المنبثقة له تلقائيًا بعد ذلك."
+"Once someone finishes the exam, the popup no longer opens by itself for them."
+msgstr "عندما ينهي شخص الامتحان، لا تُفتح النافذة المنبثقة له تلقائيًا بعد ذلك."
 
 #: includes/popups/class-popups.php:140
 #: includes/settings/general/extra-shortcodes.php:118
@@ -7060,7 +7023,7 @@ msgstr "اختر نافذة منبثقة أو امتحانًا."
 #: includes/results/class-export.php:89 includes/results/class-export.php:374
 #: includes/settings/exam/email.php:16 includes/settings/exam/email.php:23
 #: templates/admin/results/attempt.php:191
-#: templates/admin/results/certificates.php:79
+#: templates/admin/results/certificates.php:82
 #: templates/admin/results/reports.php:144
 #: templates/admin/results/results.php:366
 #: templates/admin/results/stats.php:765
@@ -7076,11 +7039,9 @@ msgstr "رقم المحاولة"
 msgid "Out of"
 msgstr "من أصل"
 
-#: includes/results/class-export.php:95
-#: includes/settings/general/export.php:27
+#: includes/results/class-export.php:95 includes/settings/general/export.php:27
 #: includes/settings/general/report.php:95
-#: templates/admin/results/attempt.php:232
-#: templates/admin/results/stats.php:33
+#: templates/admin/results/attempt.php:232 templates/admin/results/stats.php:33
 msgid "Keywords"
 msgstr "الكلمات المفتاحية"
 
@@ -7188,8 +7149,7 @@ msgstr "متوسط الدرجات (%)"
 msgid "Answer"
 msgstr "الإجابة"
 
-#: includes/results/class-export.php:344
-#: includes/settings/general/texts.php:92
+#: includes/results/class-export.php:344 includes/settings/general/texts.php:92
 #: templates/admin/results/attempt.php:146 templates/exam/print.php:115
 #: templates/exam/result.php:370 templates/front/request-form.php:66
 #: assets/js/builder/builder.js:239 assets/js/builder/builder.js:250
@@ -7280,13 +7240,12 @@ msgid "Last 7 days"
 msgstr "آخر 7 أيام"
 
 #: includes/results/class-filters.php:173
-#: templates/admin/results/reports.php:83
-#: templates/admin/results/stats.php:176
+#: templates/admin/results/reports.php:83 templates/admin/results/stats.php:176
 msgid "Last 30 days"
 msgstr "آخر 30 يومًا"
 
-#: includes/results/class-filters.php:174
-#: templates/admin/results/stats.php:650 templates/admin/results/stats.php:672
+#: includes/results/class-filters.php:174 templates/admin/results/stats.php:650
+#: templates/admin/results/stats.php:672
 msgid "Last 90 days"
 msgstr "آخر 90 يومًا"
 
@@ -7385,8 +7344,7 @@ msgstr "شكرًا لك. تم إرسال بلاغك إلى المدرّس."
 msgid "Question reported in “%s”"
 msgstr "بلاغ عن سؤال في «%s»"
 
-#. translators: 1: student 2: exam 3: question 4: reason 5: student's text 6:
-#. link
+#. translators: 1: student 2: exam 3: question 4: reason 5: student's text 6: link
 #: includes/results/class-question-reports.php:185
 #, php-format
 msgid ""
@@ -7485,8 +7443,7 @@ msgid ""
 "The email couldn’t be sent. Check the address and the site’s email setup."
 msgstr "تعذّر إرسال البريد. تحقّق من العنوان ومن إعدادات البريد في الموقع."
 
-#: includes/results/class-results-rest.php:207
-#: assets/js/results/results.js:270
+#: includes/results/class-results-rest.php:207 assets/js/results/results.js:270
 msgid "Email sent."
 msgstr "تم إرسال البريد."
 
@@ -7613,8 +7570,7 @@ msgstr "تقييم غير معروف."
 msgid "Exam statistics"
 msgstr "إحصائيات الامتحانات"
 
-#: includes/results/class-screens.php:42
-#: templates/admin/results/reviews.php:57
+#: includes/results/class-screens.php:42 templates/admin/results/reviews.php:57
 msgid "Exam reviews"
 msgstr "تقييمات الامتحانات"
 
@@ -7638,13 +7594,13 @@ msgstr "التقييمات"
 
 #: includes/results/class-screens.php:92
 #: includes/results/class-settings-fields.php:169
-#: templates/admin/results/certificates.php:45
-#: templates/front/dashboard.php:32 templates/front/dashboard.php:272
+#: templates/admin/results/certificates.php:48 templates/front/dashboard.php:32
+#: templates/front/dashboard.php:272
 msgid "Certificates"
 msgstr "الشهادات"
 
 #: includes/results/class-screens.php:111
-#: templates/admin/results/certificates.php:45
+#: templates/admin/results/certificates.php:48
 #: templates/admin/results/reports.php:45
 #: templates/admin/results/reports.php:90
 #: templates/admin/results/results.php:133
@@ -7661,8 +7617,8 @@ msgid ""
 "{correct_count}, {wrong_count}, {skipped_count}, {question_count}, "
 "{time_taken}, {current_date}, {unique_code}, {result_id}, "
 "{results_by_category}, {interval_message}, {certificate_link}, "
-"{download_certificate}, {result_link}, {results_table}, {site_title}. The "
-"%%name%% form works too."
+"{download_certificate}, {result_link}, {results_table}, {site_title}. The %"
+"%name%% form works too."
 msgstr ""
 "المتغيرات: {user_name}، {user_first_name}، {user_email}، {exam_name}، "
 "{score}، {points}، {max_points}، {pass_score}، {passed_text}، "
@@ -7776,8 +7732,8 @@ msgstr "الإرسال إلى كاتب الامتحان"
 
 #: includes/results/class-settings-fields.php:53
 msgid ""
-"The author also gets the email about answers that wait for grading, from the"
-" Grading settings."
+"The author also gets the email about answers that wait for grading, from the "
+"Grading settings."
 msgstr ""
 "يتلقى الكاتب أيضًا البريد الخاص بالإجابات التي تنتظر التصحيح، من إعدادات "
 "التصحيح."
@@ -7830,8 +7786,7 @@ msgstr "عنوان الرسالة"
 
 #: includes/results/class-settings-fields.php:63
 msgid "Empty uses “Your result: exam name”. Variables work here too."
-msgstr ""
-"إن تُرك فارغًا يُستخدم «نتيجتك: اسم الامتحان». وتعمل المتغيرات هنا أيضًا."
+msgstr "إن تُرك فارغًا يُستخدم «نتيجتك: اسم الامتحان». وتعمل المتغيرات هنا أيضًا."
 
 #: includes/results/class-settings-fields.php:64
 msgid "Reply-to address"
@@ -7847,8 +7802,7 @@ msgstr "أرسل رسالة تجريبية إلى"
 
 #: includes/results/class-settings-fields.php:66
 msgid ""
-"Saves nothing: sends the student’s email with sample answers to this "
-"address."
+"Saves nothing: sends the student’s email with sample answers to this address."
 msgstr "لا يحفظ شيئًا: يرسل بريد الطالب مع إجابات نموذجية إلى هذا العنوان."
 
 #: includes/results/class-settings-fields.php:67
@@ -7945,8 +7899,8 @@ msgid ""
 "Yalla LMS templates are designed in Yalla LMS › Certificates. The PDF "
 "attached to emails always uses the built-in design."
 msgstr ""
-"تُصمَّم قوالب Yalla LMS في Yalla LMS › الشهادات. ملف PDF المرفق بالرسائل "
-"يستخدم دائمًا التصميم المدمج."
+"تُصمَّم قوالب Yalla LMS في Yalla LMS › الشهادات. ملف PDF المرفق بالرسائل يستخدم "
+"دائمًا التصميم المدمج."
 
 #: includes/results/class-settings-fields.php:163
 msgid "Title, text, frame and background below shape the certificate."
@@ -7983,8 +7937,7 @@ msgid ""
 "page is used."
 msgstr ""
 "يمكن لأي شخص التحقق من رقم شهادة هنا. تحصل الصفحة على نموذج "
-"[yalla_exams_certificate_verify]. مع Yalla LMS تُستخدم صفحة التحقق الخاصة "
-"به."
+"[yalla_exams_certificate_verify]. مع Yalla LMS تُستخدم صفحة التحقق الخاصة به."
 
 #: includes/results/class-settings-fields.php:201
 msgid "Certificate ID format"
@@ -8762,8 +8715,7 @@ msgstr "نسبة من درجات السؤال."
 msgid "Show the score as"
 msgstr "عرض الدرجة كـ"
 
-#: includes/settings/exam/results.php:43
-#: templates/admin/results/reviews.php:98
+#: includes/settings/exam/results.php:43 templates/admin/results/reviews.php:98
 #: templates/admin/results/reviews.php:122 assets/js/builder/library.js:173
 msgid "Hidden"
 msgstr "مخفية"
@@ -8797,8 +8749,7 @@ msgstr "مراجعة"
 msgid "Answers review"
 msgstr "مراجعة الإجابات"
 
-#: includes/settings/exam/results.php:74
-#: includes/settings/exam/results.php:198
+#: includes/settings/exam/results.php:74 includes/settings/exam/results.php:198
 #: includes/settings/exam/results.php:205
 #: includes/settings/exam/results.php:212
 #: includes/settings/exam/results.php:221
@@ -8833,8 +8784,7 @@ msgstr "بعد إغلاق الامتحان"
 msgid "Show the correct answers in the review"
 msgstr "إظهار الإجابات الصحيحة في المراجعة"
 
-#: includes/settings/exam/results.php:98
-#: includes/settings/exam/results.php:105
+#: includes/settings/exam/results.php:98 includes/settings/exam/results.php:105
 #: includes/settings/exam/results.php:112
 #: includes/settings/exam/results.php:125
 #: includes/settings/general/texts.php:28
@@ -8878,8 +8828,7 @@ msgid "By correctness"
 msgstr "حسب صحة الإجابات"
 
 #: includes/settings/exam/results.php:144
-#: includes/settings/exam/results.php:475
-#: templates/admin/results/stats.php:577
+#: includes/settings/exam/results.php:475 templates/admin/results/stats.php:577
 msgid "By points"
 msgstr "حسب الدرجات"
 
@@ -10245,8 +10194,7 @@ msgstr "تحويل حالة أحرف عنوان الامتحان"
 
 #: includes/settings/exam/styles.php:322 includes/settings/exam/styles.php:825
 #: includes/settings/exam/styles.php:838 includes/settings/exam/styles.php:935
-#: includes/settings/exam/styles.php:948
-#: includes/settings/exam/styles.php:1045
+#: includes/settings/exam/styles.php:948 includes/settings/exam/styles.php:1045
 #: includes/settings/exam/styles.php:1058
 #: includes/settings/exam/styles.php:1155
 #: includes/settings/exam/styles.php:1168
@@ -10255,8 +10203,7 @@ msgstr "أحرف كبيرة"
 
 #: includes/settings/exam/styles.php:323 includes/settings/exam/styles.php:826
 #: includes/settings/exam/styles.php:839 includes/settings/exam/styles.php:936
-#: includes/settings/exam/styles.php:949
-#: includes/settings/exam/styles.php:1046
+#: includes/settings/exam/styles.php:949 includes/settings/exam/styles.php:1046
 #: includes/settings/exam/styles.php:1059
 #: includes/settings/exam/styles.php:1156
 #: includes/settings/exam/styles.php:1169
@@ -10265,8 +10212,7 @@ msgstr "أحرف صغيرة"
 
 #: includes/settings/exam/styles.php:324 includes/settings/exam/styles.php:824
 #: includes/settings/exam/styles.php:837 includes/settings/exam/styles.php:934
-#: includes/settings/exam/styles.php:947
-#: includes/settings/exam/styles.php:1044
+#: includes/settings/exam/styles.php:947 includes/settings/exam/styles.php:1044
 #: includes/settings/exam/styles.php:1057
 #: includes/settings/exam/styles.php:1154
 #: includes/settings/exam/styles.php:1167
@@ -10546,8 +10492,7 @@ msgstr "نصف قطر حواف الزر"
 #: includes/settings/exam/styles.php:820 includes/settings/exam/styles.php:833
 #: includes/settings/exam/styles.php:846 includes/settings/exam/styles.php:859
 #: includes/settings/exam/styles.php:872 includes/settings/exam/styles.php:881
-#: includes/settings/exam/styles.php:890
-#: includes/settings/exam/styles.php:1343
+#: includes/settings/exam/styles.php:890 includes/settings/exam/styles.php:1343
 #: includes/settings/general/report.php:53
 msgid "Admin note"
 msgstr "ملاحظة المدير"
@@ -10611,22 +10556,19 @@ msgstr "تباعد أحرف ملاحظة المدير"
 msgid "Admin note (phone) letter spacing"
 msgstr "تباعد أحرف ملاحظة المدير (الهاتف)"
 
-#: includes/settings/exam/styles.php:891
-#: includes/settings/exam/styles.php:1001
+#: includes/settings/exam/styles.php:891 includes/settings/exam/styles.php:1001
 #: includes/settings/exam/styles.php:1111
 #: includes/settings/exam/styles.php:1221
 msgid "Font weight"
 msgstr "سُمك الخط"
 
-#: includes/settings/exam/styles.php:894
-#: includes/settings/exam/styles.php:1004
+#: includes/settings/exam/styles.php:894 includes/settings/exam/styles.php:1004
 #: includes/settings/exam/styles.php:1114
 #: includes/settings/exam/styles.php:1224
 msgid "Lighter"
 msgstr "أنحف"
 
-#: includes/settings/exam/styles.php:895
-#: includes/settings/exam/styles.php:1005
+#: includes/settings/exam/styles.php:895 includes/settings/exam/styles.php:1005
 #: includes/settings/exam/styles.php:1115
 #: includes/settings/exam/styles.php:1225
 #: includes/settings/exam/styles.php:1296
@@ -10636,29 +10578,25 @@ msgstr "أنحف"
 msgid "Bold"
 msgstr "عريض"
 
-#: includes/settings/exam/styles.php:896
-#: includes/settings/exam/styles.php:1006
+#: includes/settings/exam/styles.php:896 includes/settings/exam/styles.php:1006
 #: includes/settings/exam/styles.php:1116
 #: includes/settings/exam/styles.php:1226
 msgid "Bolder"
 msgstr "أعرض"
 
-#: includes/settings/exam/styles.php:897
-#: includes/settings/exam/styles.php:1007
+#: includes/settings/exam/styles.php:897 includes/settings/exam/styles.php:1007
 #: includes/settings/exam/styles.php:1117
 #: includes/settings/exam/styles.php:1227
 msgid "100"
 msgstr "100"
 
-#: includes/settings/exam/styles.php:898
-#: includes/settings/exam/styles.php:1008
+#: includes/settings/exam/styles.php:898 includes/settings/exam/styles.php:1008
 #: includes/settings/exam/styles.php:1118
 #: includes/settings/exam/styles.php:1228
 msgid "200"
 msgstr "200"
 
-#: includes/settings/exam/styles.php:899
-#: includes/settings/exam/styles.php:1009
+#: includes/settings/exam/styles.php:899 includes/settings/exam/styles.php:1009
 #: includes/settings/exam/styles.php:1119
 #: includes/settings/exam/styles.php:1229
 #: includes/settings/exam/styles.php:1297
@@ -10668,8 +10606,7 @@ msgstr "200"
 msgid "300"
 msgstr "300"
 
-#: includes/settings/exam/styles.php:900
-#: includes/settings/exam/styles.php:1010
+#: includes/settings/exam/styles.php:900 includes/settings/exam/styles.php:1010
 #: includes/settings/exam/styles.php:1120
 #: includes/settings/exam/styles.php:1230
 #: includes/settings/exam/styles.php:1298
@@ -10679,8 +10616,7 @@ msgstr "300"
 msgid "400"
 msgstr "400"
 
-#: includes/settings/exam/styles.php:901
-#: includes/settings/exam/styles.php:1011
+#: includes/settings/exam/styles.php:901 includes/settings/exam/styles.php:1011
 #: includes/settings/exam/styles.php:1121
 #: includes/settings/exam/styles.php:1231
 #: includes/settings/exam/styles.php:1299
@@ -10690,8 +10626,7 @@ msgstr "400"
 msgid "500"
 msgstr "500"
 
-#: includes/settings/exam/styles.php:902
-#: includes/settings/exam/styles.php:1012
+#: includes/settings/exam/styles.php:902 includes/settings/exam/styles.php:1012
 #: includes/settings/exam/styles.php:1122
 #: includes/settings/exam/styles.php:1232
 #: includes/settings/exam/styles.php:1300
@@ -10701,8 +10636,7 @@ msgstr "500"
 msgid "600"
 msgstr "600"
 
-#: includes/settings/exam/styles.php:903
-#: includes/settings/exam/styles.php:1013
+#: includes/settings/exam/styles.php:903 includes/settings/exam/styles.php:1013
 #: includes/settings/exam/styles.php:1123
 #: includes/settings/exam/styles.php:1233
 #: includes/settings/exam/styles.php:1301
@@ -10712,8 +10646,7 @@ msgstr "600"
 msgid "700"
 msgstr "700"
 
-#: includes/settings/exam/styles.php:904
-#: includes/settings/exam/styles.php:1014
+#: includes/settings/exam/styles.php:904 includes/settings/exam/styles.php:1014
 #: includes/settings/exam/styles.php:1124
 #: includes/settings/exam/styles.php:1234
 #: includes/settings/exam/styles.php:1302
@@ -10723,8 +10656,7 @@ msgstr "700"
 msgid "800"
 msgstr "800"
 
-#: includes/settings/exam/styles.php:905
-#: includes/settings/exam/styles.php:1015
+#: includes/settings/exam/styles.php:905 includes/settings/exam/styles.php:1015
 #: includes/settings/exam/styles.php:1125
 #: includes/settings/exam/styles.php:1235
 msgid "900"
@@ -11237,8 +11169,8 @@ msgid ""
 "How many keywords (A, B, C…) choice answers can carry, for personality "
 "results. 0 turns keywords off."
 msgstr ""
-"عدد الكلمات المفتاحية (A وB وC…) التي يمكن أن تحملها إجابات الاختيار، لنتائج"
-" الشخصية. القيمة 0 توقف الكلمات المفتاحية."
+"عدد الكلمات المفتاحية (A وB وC…) التي يمكن أن تحملها إجابات الاختيار، لنتائج "
+"الشخصية. القيمة 0 توقف الكلمات المفتاحية."
 
 #: includes/settings/general/general.php:97
 msgid "Activity during exams"
@@ -12129,8 +12061,7 @@ msgstr "تحقّق الآن"
 msgid ""
 "Release the code from this site? Editing exams stops here until it is "
 "activated again."
-msgstr ""
-"تحرير الكود من هذا الموقع؟ يتوقف تعديل الامتحانات هنا حتى يُفعَّل مجددًا."
+msgstr "تحرير الكود من هذا الموقع؟ يتوقف تعديل الامتحانات هنا حتى يُفعَّل مجددًا."
 
 #: templates/admin/core/activation.php:58
 msgid "Move to another site"
@@ -12142,10 +12073,9 @@ msgstr "افتح yallapp.com.tr › حسابك › التنزيلات والأك
 
 #: templates/admin/core/activation.php:63
 msgid ""
-"Copy the Yalla Exams code (or the Yalla LMS code, when your plan includes "
-"Yalla Exams)."
-msgstr ""
-"انسخ كود Yalla Exams (أو كود Yalla LMS إذا كان اشتراكك يشمل Yalla Exams)."
+"Copy your code. Your account has one code for everything it owns, Yalla "
+"Exams included."
+msgstr "انسخ الكود الخاص بك. لحسابك كود واحد لكل ما يملكه، ومنه Yalla Exams."
 
 #: templates/admin/core/activation.php:64
 msgid "Paste it here. One code works on one website; move it any time."
@@ -12205,11 +12135,11 @@ msgstr ""
 
 #: templates/admin/core/import.php:57
 msgid ""
-"Only the data is read: the other plugin doesn’t need to be active. Importing"
-" again only adds what is new."
+"Only the data is read: the other plugin doesn’t need to be active. Importing "
+"again only adds what is new."
 msgstr ""
-"تُقرأ البيانات فقط: لا يلزم أن تكون الإضافة الأخرى مفعّلة. والاستيراد مرة "
-"أخرى يضيف الجديد فقط."
+"تُقرأ البيانات فقط: لا يلزم أن تكون الإضافة الأخرى مفعّلة. والاستيراد مرة أخرى "
+"يضيف الجديد فقط."
 
 #: templates/admin/core/import.php:58
 msgid "Found"
@@ -12414,8 +12344,8 @@ msgstr "المهملات فارغة"
 
 #: templates/admin/exams.php:197
 msgid ""
-"Exams moved to the trash wait here until you restore them or delete them for"
-" good."
+"Exams moved to the trash wait here until you restore them or delete them for "
+"good."
 msgstr ""
 "تبقى الامتحانات المنقولة إلى المهملات هنا حتى تستعيدها أو تحذفها نهائيًا."
 
@@ -12529,8 +12459,7 @@ msgstr "منذ %s"
 msgid ""
 "Delete this exam for good? Its results are kept, but the exam can’t be "
 "brought back."
-msgstr ""
-"حذف هذا الامتحان نهائيًا؟ ستُحفظ نتائجه، لكن لا يمكن استعادة الامتحان."
+msgstr "حذف هذا الامتحان نهائيًا؟ ستُحفظ نتائجه، لكن لا يمكن استعادة الامتحان."
 
 #: templates/admin/exams.php:305 templates/admin/results/summary.php:199
 #: templates/front/admin-chains.php:60 templates/front/admin-popups.php:54
@@ -12590,7 +12519,7 @@ msgid "Student’s result page"
 msgstr "صفحة نتيجة الطالب"
 
 #: templates/admin/results/attempt.php:71
-#: templates/admin/results/certificates.php:97
+#: templates/admin/results/certificates.php:100
 msgid "PDF"
 msgstr "PDF"
 
@@ -12612,13 +12541,13 @@ msgid ""
 msgstr "حذف هذه المحاولة نهائيًا؟ ستُحذف إجابات الطالب ودرجته."
 
 #: templates/admin/results/attempt.php:89
-#: templates/admin/results/certificates.php:102
+#: templates/admin/results/certificates.php:105
 #: templates/admin/results/results.php:453
 #: templates/admin/results/reviews.php:135
-#: templates/admin/results/summary.php:200
-#: templates/front/admin-chains.php:150 templates/front/admin-popups.php:111
-#: templates/front/admin-requests.php:131 assets/js/builder/builder.js:1509
-#: assets/js/builder/builder.js:1595 assets/js/results/results.js:216
+#: templates/admin/results/summary.php:200 templates/front/admin-chains.php:150
+#: templates/front/admin-popups.php:111 templates/front/admin-requests.php:131
+#: assets/js/builder/builder.js:1509 assets/js/builder/builder.js:1595
+#: assets/js/results/results.js:216
 msgid "Delete"
 msgstr "حذف"
 
@@ -12683,8 +12612,7 @@ msgstr "الملاحظات"
 
 #: templates/admin/results/attempt.php:167
 msgid ""
-"When every answer has points, the result is final and the student is "
-"emailed."
+"When every answer has points, the result is final and the student is emailed."
 msgstr ""
 "عندما تحصل كل إجابة على درجة، تصبح النتيجة نهائية ويُرسل بريد إلى الطالب."
 
@@ -12785,29 +12713,29 @@ msgstr "متوقفة مؤقتًا"
 msgid "after %s"
 msgstr "بعد %s"
 
-#: templates/admin/results/certificates.php:49
+#: templates/admin/results/certificates.php:52
 msgid "Preview a design"
 msgstr "معاينة تصميم"
 
-#: templates/admin/results/certificates.php:65
+#: templates/admin/results/certificates.php:68
 msgid "Search ID, name or email…"
 msgstr "ابحث بالرقم أو الاسم أو البريد الإلكتروني…"
 
-#: templates/admin/results/certificates.php:71
+#: templates/admin/results/certificates.php:74
 #: templates/front/dashboard.php:274
 msgid "No certificates yet"
 msgstr "لا توجد شهادات بعد"
 
-#: templates/admin/results/certificates.php:71
+#: templates/admin/results/certificates.php:74
 msgid ""
-"Turn on Exam › Email › Issue a certificate. Signed-in students who reach the"
-" certificate score get one, and it shows up here."
+"Turn on Exam › Email › Issue a certificate. Signed-in students who reach the "
+"certificate score get one, and it shows up here."
 msgstr ""
-"فعّل الامتحان › البريد › إصدار شهادة. يحصل الطلاب المسجّلو الدخول الذين "
-"يبلغون درجة الشهادة على شهادة، وتظهر هنا."
+"فعّل الامتحان › البريد › إصدار شهادة. يحصل الطلاب المسجّلو الدخول الذين يبلغون "
+"درجة الشهادة على شهادة، وتظهر هنا."
 
 #. translators: %s: number
-#: templates/admin/results/certificates.php:77
+#: templates/admin/results/certificates.php:80
 #, php-format
 msgid "%s certificate"
 msgid_plural "%s certificates"
@@ -12818,15 +12746,15 @@ msgstr[3] "%s شهادات"
 msgstr[4] "%s شهادة"
 msgstr[5] "%s شهادة"
 
-#: templates/admin/results/certificates.php:89
+#: templates/admin/results/certificates.php:92
 msgid "Copy the ID"
 msgstr "نسخ الرقم"
 
-#: templates/admin/results/certificates.php:96
+#: templates/admin/results/certificates.php:99
 msgid "Public page"
 msgstr "الصفحة العامة"
 
-#: templates/admin/results/certificates.php:102
+#: templates/admin/results/certificates.php:105
 msgid "Delete this certificate? Its ID will no longer verify."
 msgstr "حذف هذه الشهادة؟ لن يعود رقمها صالحًا للتحقق."
 
@@ -12839,8 +12767,8 @@ msgid ""
 "Turn on Exam › Advanced › Question reporting to let students report a "
 "question. Reports show up here."
 msgstr ""
-"فعّل الامتحان › متقدم › الإبلاغ عن الأسئلة ليتمكن الطلاب من الإبلاغ عن سؤال."
-" تظهر البلاغات هنا."
+"فعّل الامتحان › متقدم › الإبلاغ عن الأسئلة ليتمكن الطلاب من الإبلاغ عن سؤال. "
+"تظهر البلاغات هنا."
 
 #. translators: 1: day 2: reports
 #: templates/admin/results/reports.php:77
@@ -12935,8 +12863,7 @@ msgstr "تعديل الامتحان"
 msgid "These results"
 msgstr "هذه النتائج"
 
-#: templates/admin/results/results.php:146
-#: templates/admin/results/stats.php:70
+#: templates/admin/results/results.php:146 templates/admin/results/stats.php:70
 msgid "Excel (.xlsx)"
 msgstr "Excel (.xlsx)"
 
@@ -13012,8 +12939,7 @@ msgstr "الجديدة فقط"
 
 #: templates/admin/results/results.php:326
 msgid ""
-"Finished exams show up here. Try another exam or period if you expected "
-"some."
+"Finished exams show up here. Try another exam or period if you expected some."
 msgstr ""
 "تظهر الامتحانات المنتهية هنا. جرّب امتحانًا أو فترة أخرى إن كنت تتوقع وجود "
 "نتائج."
@@ -13105,8 +13031,7 @@ msgstr "Excel"
 msgid ""
 "Delete the picked results? Their answers are removed for good and the "
 "attempts no longer count."
-msgstr ""
-"حذف النتائج المحددة؟ تُزال إجاباتها نهائيًا ولا تعود المحاولات محتسبة."
+msgstr "حذف النتائج المحددة؟ تُزال إجاباتها نهائيًا ولا تعود المحاولات محتسبة."
 
 #. translators: %d: stars
 #: templates/admin/results/reviews.php:49
@@ -13455,8 +13380,8 @@ msgid ""
 "Result ranges are set per exam (Exam › Results › Result ranges). Pick one "
 "exam in the filter above."
 msgstr ""
-"تُحدَّد نطاقات النتائج لكل امتحان (الامتحان › النتائج › نطاقات النتائج). "
-"اختر امتحانًا واحدًا في عامل التصفية أعلاه."
+"تُحدَّد نطاقات النتائج لكل امتحان (الامتحان › النتائج › نطاقات النتائج). اختر "
+"امتحانًا واحدًا في عامل التصفية أعلاه."
 
 #: templates/admin/results/stats.php:573
 msgid "Results in each range"
@@ -13747,8 +13672,8 @@ msgid ""
 "Turn on Exam › Proctoring › Track what students do to record leaving the "
 "window, copying, pasting and hints during an exam."
 msgstr ""
-"فعّل الامتحان › المراقبة › تتبّع ما يفعله الطلاب لتسجيل مغادرة النافذة "
-"والنسخ واللصق والتلميحات أثناء الامتحان."
+"فعّل الامتحان › المراقبة › تتبّع ما يفعله الطلاب لتسجيل مغادرة النافذة والنسخ "
+"واللصق والتلميحات أثناء الامتحان."
 
 #: templates/admin/results/tracking.php:99
 msgid "What happened"
@@ -14009,8 +13934,7 @@ msgstr "ليس هذه المرة يا %s."
 msgid ""
 "Your instructor will grade the answers. You’ll get an email when your final "
 "result is ready."
-msgstr ""
-"سيصحّح المدرّس الإجابات. ستصلك رسالة بالبريد عندما تجهز نتيجتك النهائية."
+msgstr "سيصحّح المدرّس الإجابات. ستصلك رسالة بالبريد عندما تجهز نتيجتك النهائية."
 
 #. translators: %s: pass mark, like 70%
 #: templates/exam/result.php:149
@@ -14591,11 +14515,11 @@ msgstr "إضافة"
 
 #: templates/front/admin-chains.php:131
 msgid ""
-"The next exam opens only once the one before is passed. An exam’s own “Chain"
-" needs the pass mark” setting does the same for that exam."
+"The next exam opens only once the one before is passed. An exam’s own “Chain "
+"needs the pass mark” setting does the same for that exam."
 msgstr ""
-"لا يُفتح الامتحان التالي إلا بعد اجتياز الذي قبله. وإعداد «تتطلب السلسلة "
-"درجة النجاح» الخاص بكل امتحان يفعل الشيء نفسه لذلك الامتحان."
+"لا يُفتح الامتحان التالي إلا بعد اجتياز الذي قبله. وإعداد «تتطلب السلسلة درجة "
+"النجاح» الخاص بكل امتحان يفعل الشيء نفسه لذلك الامتحان."
 
 #: templates/front/admin-chains.php:132
 msgid "Their progress is kept in their browser."
@@ -15223,8 +15147,8 @@ msgstr "الإجابات المقبولة، واحدة في كل سطر"
 
 #: templates/front/request-form.php:81
 msgid ""
-"Write your questions with their correct answers. The team checks them before"
-" they’re added."
+"Write your questions with their correct answers. The team checks them before "
+"they’re added."
 msgstr "اكتب أسئلتك مع إجاباتها الصحيحة. يراجعها الفريق قبل إضافتها."
 
 #: templates/front/request-form.php:81
@@ -15917,8 +15841,8 @@ msgid ""
 "Write new questions, pick some from the bank, or draw a random set from a "
 "category each time a student starts."
 msgstr ""
-"اكتب أسئلة جديدة، أو اختر بعضها من البنك، أو اسحب مجموعة عشوائية من تصنيف في"
-" كل مرة يبدأ فيها الطالب."
+"اكتب أسئلة جديدة، أو اختر بعضها من البنك، أو اسحب مجموعة عشوائية من تصنيف في "
+"كل مرة يبدأ فيها الطالب."
 
 #: assets/js/builder/builder.js:610
 msgid "Pick a type to start, or choose a question on the left to edit it."
@@ -15982,8 +15906,8 @@ msgstr "درجة واحدة"
 
 #: assets/js/builder/builder.js:716
 msgid ""
-"Each time a student starts, this many questions are drawn at random from the"
-" category."
+"Each time a student starts, this many questions are drawn at random from the "
+"category."
 msgstr ""
 "في كل مرة يبدأ فيها الطالب، يُسحب هذا العدد من الأسئلة عشوائيًا من التصنيف."
 
@@ -16357,8 +16281,8 @@ msgid ""
 "No categories yet. Add the categories to draw from and how many questions "
 "each gives."
 msgstr ""
-"لا توجد تصنيفات بعد. أضف التصنيفات التي تُسحب منها الأسئلة وعدد الأسئلة من "
-"كل منها."
+"لا توجد تصنيفات بعد. أضف التصنيفات التي تُسحب منها الأسئلة وعدد الأسئلة من كل "
+"منها."
 
 #: assets/js/builder/builder.js:1081 assets/js/builder/builder.js:1115
 msgid "Choose a category"
@@ -16410,8 +16334,8 @@ msgstr ""
 
 #: assets/js/builder/builder.js:1103
 msgid ""
-"Add questions to the exam first: conditions are built from its questions and"
-" answers."
+"Add questions to the exam first: conditions are built from its questions and "
+"answers."
 msgstr "أضف أسئلة إلى الامتحان أولًا: تُبنى الشروط من أسئلته وإجاباته."
 
 #. translators: %d: number
@@ -16655,8 +16579,8 @@ msgstr[0] ""
 "حذف %d سؤال؟ تتوقف الامتحانات التي تستخدمه عن عرضه. وتحتفظ النتائج السابقة "
 "به."
 msgstr[1] ""
-"حذف سؤال واحد؟ تتوقف الامتحانات التي تستخدمه عن عرضه. وتحتفظ النتائج السابقة"
-" به."
+"حذف سؤال واحد؟ تتوقف الامتحانات التي تستخدمه عن عرضه. وتحتفظ النتائج السابقة "
+"به."
 msgstr[2] ""
 "حذف سؤالين؟ تتوقف الامتحانات التي تستخدمهما عن عرضهما. وتحتفظ النتائج "
 "السابقة بهما."
@@ -16667,8 +16591,8 @@ msgstr[4] ""
 "حذف %d سؤالًا؟ تتوقف الامتحانات التي تستخدمها عن عرضها. وتحتفظ النتائج "
 "السابقة بها."
 msgstr[5] ""
-"حذف %d سؤال؟ تتوقف الامتحانات التي تستخدمها عن عرضها. وتحتفظ النتائج السابقة"
-" بها."
+"حذف %d سؤال؟ تتوقف الامتحانات التي تستخدمها عن عرضها. وتحتفظ النتائج السابقة "
+"بها."
 
 #. translators: 1: done 2: skipped
 #: assets/js/builder/builder.js:1535
@@ -16767,8 +16691,8 @@ msgstr "تم التكرار"
 #. translators: %d: count
 #: assets/js/builder/builder.js:1671
 msgid ""
-"Delete this question? It’s used in %d exam and will stop being served there."
-" Past results keep it."
+"Delete this question? It’s used in %d exam and will stop being served there. "
+"Past results keep it."
 msgid_plural ""
 "Delete this question? It’s used in %d exams and will stop being served "
 "there. Past results keep it."
@@ -17015,8 +16939,8 @@ msgid ""
 "address, its key and the model name in Settings › Integrations › Question "
 "generator."
 msgstr ""
-"مولّد الأسئلة غير متصل بعد. يضيف المدير عنوان الخدمة ومفتاحها واسم النموذج "
-"في الإعدادات › التكاملات › مولّد الأسئلة."
+"مولّد الأسئلة غير متصل بعد. يضيف المدير عنوان الخدمة ومفتاحها واسم النموذج في "
+"الإعدادات › التكاملات › مولّد الأسئلة."
 
 #: assets/js/builder/library.js:26
 msgid "Open settings"
@@ -17322,8 +17246,7 @@ msgstr "استيراد الأسئلة"
 msgid ""
 "From a CSV or Excel sheet (the same columns as the export), or a JSON file "
 "from Yalla Exams."
-msgstr ""
-"من جدول CSV أو Excel (بنفس أعمدة التصدير)، أو ملف JSON من Yalla Exams."
+msgstr "من جدول CSV أو Excel (بنفس أعمدة التصدير)، أو ملف JSON من Yalla Exams."
 
 #: assets/js/builder/library.js:287
 msgid "Default category"
@@ -17433,15 +17356,13 @@ msgstr "تم الحفظ في بنك الأسئلة. أضفها إلى امتحا
 
 #: assets/js/builder/library.js:401
 msgid ""
-"Delete %d exam for good? Its results are kept, but the exam can’t be brought"
-" back."
+"Delete %d exam for good? Its results are kept, but the exam can’t be brought "
+"back."
 msgid_plural ""
 "Delete %d exams for good? Their results are kept, but the exams can’t be "
 "brought back."
-msgstr[0] ""
-"حذف %d امتحان نهائيًا؟ ستُحفظ نتائجه، لكن لا يمكن استعادة الامتحان."
-msgstr[1] ""
-"حذف امتحان واحد نهائيًا؟ ستُحفظ نتائجه، لكن لا يمكن استعادة الامتحان."
+msgstr[0] "حذف %d امتحان نهائيًا؟ ستُحفظ نتائجه، لكن لا يمكن استعادة الامتحان."
+msgstr[1] "حذف امتحان واحد نهائيًا؟ ستُحفظ نتائجه، لكن لا يمكن استعادة الامتحان."
 msgstr[2] ""
 "حذف امتحانين نهائيًا؟ ستُحفظ نتائجهما، لكن لا يمكن استعادة الامتحانين."
 msgstr[3] ""
@@ -17572,8 +17493,7 @@ msgid "%d picked"
 msgstr "%d محددة"
 
 #: assets/js/results/results.js:214
-msgid ""
-"No saved views yet. Set the filters you use often, then save them here."
+msgid "No saved views yet. Set the filters you use often, then save them here."
 msgstr ""
 "لا توجد طرق عرض محفوظة بعد. اضبط عوامل التصفية التي تستخدمها كثيرًا، ثم "
 "احفظها هنا."

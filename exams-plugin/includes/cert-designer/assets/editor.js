@@ -845,17 +845,16 @@
     S.t.elements = S.t.elements.filter(function (e) { return ids.indexOf(e.id) < 0; });
     normZ(); S.sel = []; drawPaper(); commit(); drawProps(); drawLeft();
   }
-  var CLIP_KEY = 'ycd-clipboard';
+  // The clipboard lives in this page only (the gallery and the editor are one page, so copying
+  // between templates works); nothing is written to the browser's storage.
   function copySel() {
     var els = selected();
     if (!els.length) return false;
     S.clip = JSON.stringify(els);
-    try { window.localStorage.setItem(CLIP_KEY, S.clip); } catch (x) { /* private mode */ }
     return true;
   }
   function paste(offset) {
     var raw = S.clip;
-    try { raw = window.localStorage.getItem(CLIP_KEY) || raw; } catch (x) { /* private mode */ }
     if (!raw) return;
     var els; try { els = JSON.parse(raw); } catch (x) { return; }
     if (!Array.isArray(els)) return;

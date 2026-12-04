@@ -54,6 +54,7 @@ final class Module {
 		self::$booted = true;
 		self::$hosts  = $hosts;
 		add_action( 'init', array( __CLASS__, 'textdomain' ), 1 );
+		Codes::register();
 		Rest::register( self::host() );
 	}
 

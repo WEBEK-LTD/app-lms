@@ -18,6 +18,9 @@ use YallaExams\Results\Screens;
 
 defined( 'ABSPATH' ) || exit;
 
+// Certificates that got new codes (random part) after the update: what changed, and old codes on or off.
+echo class_exists( '\\Yalla\\CertDesigner\\Codes' ) ? \Yalla\CertDesigner\Codes::notice_html() : ''; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
+
 $f     = Filters::read();
 $paged = isset( $_GET['p'] ) ? max( 1, absint( $_GET['p'] ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification -- read-only.
 $per   = Admin::per_page();

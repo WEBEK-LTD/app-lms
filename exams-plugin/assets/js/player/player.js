@@ -167,7 +167,9 @@
 				// Payments: a paid exam (or a payment still to come) offers its checkout.
 				var pay = e.data && typeof e.data.checkout === 'string' && /^https?:\/\//.test(e.data.checkout) ? e.data.checkout : '';
 				if (pay && !$('[data-yx-pay]', form)) {
-					var pb = el('a', 'yl-lbtn pri yx-paybtn', ic('credit-card') + '<span>' + esc(t.buy) + '</span>');
+					var pb = el('a', 'yl-lbtn pri yx-paybtn', ic('credit-card')), pl = document.createElement('span');
+					pl.textContent = t.buy;
+					pb.appendChild(pl);
 					pb.href = pay;
 					pb.setAttribute('data-yx-pay', '');
 					err.parentNode.insertBefore(pb, err.nextSibling);

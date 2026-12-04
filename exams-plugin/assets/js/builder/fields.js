@@ -146,7 +146,7 @@
   function isPhone(key) { return /(^|_)phone(_|$)|_mobile/.test(key) && !/^ask_phone$/.test(key); }
 
   function control(key, f, v) {
-    var t = f.type, a = ' data-in aria-label="' + esc(f.label) + '"', id = 'yf-' + key;
+    var t = f.type, a = ' data-in aria-label="' + esc(f.label) + '"', id = 'yf-' + esc(key);
     switch (t) {
       case 'toggle':
         return '<input class="yb-tg" type="checkbox" role="switch" id="' + id + '"' + a + (v && v !== '0' && v !== 'false' ? ' checked' : '') + '>';
@@ -289,7 +289,8 @@
 
   function bind(root, ctx) {
     var F = ctx.fields, V = ctx.values;
-    function fieldOf(el) { var fr = el.closest('[data-fk]'); if (!fr || !root.contains(fr)) return null; var k = fr.getAttribute('data-fk'); return F[k] ? { fr: fr, k: k, f: F[k] } : null; }
+    // The key comes from the schema, not from the page: only known settings, and nothing typed into the page reaches the markup.
+    function fieldOf(el) { var fr = el.closest('[data-fk]'); if (!fr || !root.contains(fr)) return null; var keys = Object.keys(F), i = keys.indexOf(fr.getAttribute('data-fk')); if (i === -1) return null; var k = keys[i]; return { fr: fr, k: k, f: F[k] }; }
     function set(k, v, fr) { V[k] = v; if (fr) fr.classList.remove('yb-invalid'); if (ctx.onChange) ctx.onChange(k, v); refresh(root, ctx); }
     function commit(x) {
       var v = read(x.fr, x.f);

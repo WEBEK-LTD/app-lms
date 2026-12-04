@@ -68,8 +68,18 @@ function yalla_exams_uninstall_site() {
 
 	// Certificate designs are shared with Yalla LMS: keep them while it is here.
 	if ( ! $lms_here ) {
-		foreach ( array( 'yalla_cert_templates', 'yalla_cert_default', 'yalla_cert_v1_copied' ) as $o ) {
+		foreach ( array( 'yalla_cert_templates', 'yalla_cert_default', 'yalla_cert_v1_copied', 'yalla_cert_codes_v2', 'yalla_cert_codes_report', 'yalla_cert_legacy_codes', 'yalla_cert_codes_notice_seen' ) as $o ) {
 			delete_option( $o );
+		}
+		// Kept PDFs of certificates.
+		$yalla_exams_cache = trailingslashit( wp_upload_dir( null, false )['basedir'] ) . 'yalla-cert-cache';
+		foreach ( is_dir( $yalla_exams_cache ) ? array_merge( (array) glob( $yalla_exams_cache . '/*' ), array( $yalla_exams_cache . '/.htaccess' ) ) : array() as $yalla_exams_f ) {
+			if ( is_file( $yalla_exams_f ) ) {
+				wp_delete_file( $yalla_exams_f );
+			}
+		}
+		if ( is_dir( $yalla_exams_cache ) ) {
+			rmdir( $yalla_exams_cache ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
 		}
 	}
 

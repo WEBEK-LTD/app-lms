@@ -4,7 +4,7 @@ Tags: exams, quiz, tests, question bank, lms
 Requires at least: 6.3
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: Proprietary
 
 Exams, quizzes and tests for WordPress, on their own or inside Yalla LMS.
@@ -64,6 +64,28 @@ deleted" in Exams › Exam settings › General. Exams, questions and results ar
 shared with Yalla LMS and are only erased when Yalla LMS is not on the site.
 
 == Changelog ==
+
+= 1.0.2 =
+* Updates from Yallapp: a newer Yalla Exams shows in Plugins › Updates while the
+  licence is active.
+* With an active Yalla LMS code on the site, Yalla Exams uses it by itself when
+  the code includes Yalla Exams (checked at most once a day; not after the code
+  was released here).
+* The certificate designer saves designs only while the licence allows changes.
+* Activation codes are YLMS-XXXX-XXXX-XXXX: one Yallapp code per account for
+  everything it owns.
+* Security: certificate codes end with a random part of 12 characters, so they
+  can't be guessed. Certificates issued before get such a code once, on update;
+  their old codes stop opening the certificate unless "Let old codes keep
+  working for now" is turned on in the notice on the Certificates screen.
+* Security: certificate pages, PDFs and the verify form answer a limited number
+  of lookups per visitor; an exam that isn't published shows no title.
+* Security: the designer API checks the size and type of every field.
+* Security: the exam builder draws a setting again only for keys it knows, and the
+  payment button's label is set as text.
+* The certificate editor keeps what you copy in the page only, not in the
+  browser's storage.
+* A certificate's PDF is made once and kept until its template or data change.
 
 = 1.0.1 =
 * Certificate designer: Exams › Certificate designs, with 12 ready designs (English

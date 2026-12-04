@@ -3,8 +3,8 @@
  * Yallapp licence for Yalla Exams. Same platform and shapes as Yalla LMS's
  * licence client, with `product: yalla_exams`.
  *
- * - Activation code: YLEX-XXXX-XXXX-XXXX from yallapp.com.tr › Your app › Yalla Exams,
- *   or a Yalla LMS code (YLMS-…) whose plan includes Yalla Exams.
+ * - Activation code: YLMS-XXXX-XXXX-XXXX from yallapp.com.tr › Your account › Downloads and codes
+ *   (one code per Yallapp account; Yallapp says which products it owns: yalla_exams, yalla_lms, yalla_theme).
  * - Checked every 12 hours; on network failure the last answer stands for 72 hours.
  * - The code is this plugin's own (options yalla_exams_license*): Yalla LMS keeps
  *   only the products it knows, so it can't record that its code owns this one.
@@ -28,10 +28,13 @@ final class Client {
 	const GRACE       = 259200; // 72 hours.
 	const DEFAULT_URL = 'https://yallapp.com.tr/api/v1';
 	const PRODUCT     = 'yalla_exams';
-	const KEY_PATTERN = '/^(YLEX|YLMS)(-[A-Z0-9]{4}){3}$/';
+	const KEY_PATTERN = '/^YLMS(-[A-Z0-9]{4}){3}$/';
 
-	/** Code prefixes: this product's own, and Yalla LMS's (a plan that includes Yalla Exams). */
-	const PREFIXES = array( 'YLEX', 'YLMS' );
+	/** Set when an administrator released the code here: the Yalla LMS code is then not taken by itself. */
+	const RELEASED_OPTION = 'yalla_exams_license_released';
+
+	/** Code prefixes: Yallapp issues one YLMS code per account for every product. */
+	const PREFIXES = array( 'YLMS' );
 
 	/** Products a code can own (kept from Yallapp's answer). */
 	const PRODUCTS = array( 'yalla_exams', 'yalla_lms', 'yalla_theme' );
@@ -40,6 +43,26 @@ final class Client {
 		add_action( self::CHECK_HOOK, array( $this, 'check' ) );
 		add_action( 'rest_api_init', array( $this, 'routes' ) );
 		add_action( 'admin_init', array( $this, 'maybe_rebind' ) );
+		add_action( 'admin_init', array( $this, 'maybe_adopt_lms' ), 20 );
+	}
+
+	/**
+	 * Nothing to type twice: with no code of its own and an active Yalla LMS
+	 * code on this site, Yalla Exams tries that code (Yallapp says whether it
+	 * includes Yalla Exams). At most once a day per code, and never after an
+	 * administrator released Yalla Exams' code here.
+	 */
+	public function maybe_adopt_lms() {
+		$lms = self::lms_key();
+		if ( $this->has_key() || '' === $lms || get_option( self::RELEASED_OPTION ) || wp_doing_ajax() || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		$tried = 'yalla_exams_lms_adopt_' . substr( md5( $lms ), 0, 12 );
+		if ( get_transient( $tried ) || ! Lms::licence_active() ) {
+			return;
+		}
+		set_transient( $tried, 1, DAY_IN_SECONDS );
+		$this->activate( $lms );
 	}
 
 	/** POST /yalla-exams/v1/core/license/refresh — Yallapp asks the site to check now (signed with the key). */
@@ -132,7 +155,7 @@ final class Client {
 	 * it is never derived from or converted into another key here.
 	 *
 	 * @param string $key Pasted code.
-	 * @return string YLEX-XXXX-XXXX-XXXX (or YLMS-…), or '' when it is not one.
+	 * @return string YLMS-XXXX-XXXX-XXXX, or '' when it is not one.
 	 */
 	public static function normalize_key( $key ) {
 		$key = strtoupper( preg_replace( '/[^A-Za-z0-9]/', '', (string) $key ) );
@@ -261,7 +284,7 @@ final class Client {
 	public function activate( $key ) {
 		$key = self::normalize_key( $key );
 		if ( '' === $key ) {
-			return new WP_Error( 'invalid_request', __( 'Enter the code exactly as it appears in Yallapp: YLEX-XXXX-XXXX-XXXX.', 'yalla-exams' ) );
+			return new WP_Error( 'invalid_request', __( 'Enter the code exactly as it appears in Yallapp: YLMS-XXXX-XXXX-XXXX.', 'yalla-exams' ) );
 		}
 		$result = $this->call( 'POST', '/licenses/activate', $this->site_info( $key ) );
 		if ( is_wp_error( $result ) ) {
@@ -276,6 +299,7 @@ final class Client {
 			return new WP_Error( 'license_not_for_site', self::message_for( 'license_not_for_site' ) );
 		}
 		update_option( self::KEY_OPTION, $key, false );
+		delete_option( self::RELEASED_OPTION );
 		Offer::forget();
 		do_action( 'yalla_exams_license_activated', $status );
 		return $status;
@@ -353,6 +377,7 @@ final class Client {
 		}
 		delete_option( self::KEY_OPTION );
 		delete_option( self::OPTION );
+		update_option( self::RELEASED_OPTION, 1, false );
 		Offer::forget();
 		do_action( 'yalla_exams_license_deactivated' );
 		return true;

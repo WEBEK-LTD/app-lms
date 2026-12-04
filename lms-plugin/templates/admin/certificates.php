@@ -29,6 +29,10 @@ $default = CA::default_template();
 $brand   = sanitize_hex_color( (string) $settings->get( 'design.brand_color', '#3DDC97' ) );
 $all     = CA::find( '', $scope, 1, 1 );
 ?>
+<?php
+// Certificates that got new codes (random part) after the update: what changed, and old codes on or off.
+echo class_exists( '\\Yalla\\CertDesigner\\Codes' ) ? \Yalla\CertDesigner\Codes::notice_html() : ''; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
+?>
 <div class="yl-hd">
 <div><div class="yl-mut" style="font-size:14px"><?php echo esc_html( sprintf( /* translators: %s: number */ _n( '%s certificate issued', '%s certificates issued', $all['total'], 'yalla-lms' ), number_format( $all['total'] ) ) ); ?></div><h1 class="yl-h1"><?php esc_html_e( 'Certificates', 'yalla-lms' ); ?></h1></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap">

@@ -7,40 +7,81 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04T15:37:44+00:00\n"
+"POT-Creation-Date: 2026-12-04T18:13:28+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: yalla-cert\n"
+
+#. translators: %s: number of certificates
+#: class-codes.php:345
+#, php-format
+msgid "Old certificate codes still open %s certificate. Old codes can be guessed, so anyone could list who holds a certificate. Turn this off once the new codes have reached your students."
+msgid_plural "Old certificate codes still open %s certificates. Old codes can be guessed, so anyone could list who holds a certificate. Turn this off once the new codes have reached your students."
+msgstr[0] ""
+msgstr[1] ""
+
+#: class-codes.php:348
+msgid "Turn off old codes"
+msgstr ""
+
+#. translators: %s: number of certificates
+#: class-codes.php:352
+#, php-format
+msgid "%s certificate got a new code with a random part, so certificate codes can’t be guessed any more. Its old code and link no longer open it. The student’s certificate page and PDF show the new code."
+msgid_plural "%s certificates got new codes with a random part, so certificate codes can’t be guessed any more. Their old codes and links no longer open them. Each student’s certificate page and PDF show the new code."
+msgstr[0] ""
+msgstr[1] ""
+
+#: class-codes.php:355
+msgid "OK"
+msgstr ""
+
+#: class-codes.php:355
+msgid "Let old codes keep working for now"
+msgstr ""
+
+#: class-codes.php:371
+#: class-codes.php:385
+msgid "You can’t change this."
+msgstr ""
 
 #: class-rest.php:63
 msgid "Certificate templates are read-only right now."
 msgstr ""
 
-#: class-rest.php:153
+#: class-rest.php:104
+msgid "This template is too big to save."
+msgstr ""
+
+#: class-rest.php:221
 msgid "Template not found."
 msgstr ""
 
-#: class-rest.php:234
+#: class-rest.php:302
 msgid "Design not found."
 msgstr ""
 
-#: class-rest.php:263
+#: class-rest.php:335
 msgid "The certificate renderer is not installed."
 msgstr ""
 
-#: class-store.php:88
+#: class-store.php:91
 msgid "You have reached the most templates a site can keep. Delete one first."
 msgstr ""
 
-#: class-store.php:94
+#: class-store.php:97
 #: assets/editor.js:198
 #: assets/editor.js:295
 #: assets/editor.js:379
 msgid "Untitled certificate"
 msgstr ""
 
+#: class-store.php:103
+msgid "Your templates have reached the most space a site can keep. Delete one you don’t use first."
+msgstr ""
+
 #. translators: %s: template name
-#: class-store.php:145
+#: class-store.php:151
 #, php-format
 msgid "%s (copy)"
 msgstr ""

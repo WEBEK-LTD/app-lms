@@ -327,4 +327,13 @@ final class Lms {
 	public static function can_open_view( $view ) {
 		return self::active() && is_callable( array( '\\YallaLMS\\Admin\\Yalla_Admin', 'can_open' ) ) ? (bool) \YallaLMS\Admin\Yalla_Admin::can_open( $view ) : false;
 	}
+
+	/** Yalla LMS's code on this site is active right now (its licence, not this plugin's). */
+	public static function licence_active() {
+		if ( ! self::installed() || ! is_callable( array( yalla_lms(), 'license' ) ) ) {
+			return false;
+		}
+		$l = yalla_lms()->license();
+		return $l && method_exists( $l, 'is_active' ) && (bool) $l->is_active();
+	}
 }

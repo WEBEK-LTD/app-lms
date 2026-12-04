@@ -65,13 +65,61 @@ final class Rest {
 		return null;
 	}
 
+	/** Largest request body a route accepts (bytes). */
+	const MAX_BODY = 1048576;
+
+	/** The fields a template may send (Schema::clean() cleans each one). */
+	private static function template_args() {
+		return array(
+			'name'     => array(
+				'type'      => 'string',
+				'maxLength' => 200,
+			),
+			'size'     => array(
+				'type'      => 'string',
+				'maxLength' => 20,
+			),
+			'orient'   => array(
+				'type'      => 'string',
+				'maxLength' => 20,
+			),
+			'design'   => array(
+				'type'      => array( 'string', 'null' ),
+				'maxLength' => 40,
+			),
+			'bg'       => array( 'type' => 'object' ),
+			'frame'    => array( 'type' => 'object' ),
+			'fonts'    => array( 'type' => 'object' ),
+			'elements' => array(
+				'type'     => 'array',
+				'maxItems' => Schema::MAX_ELEMENTS,
+				'items'    => array( 'type' => 'object' ),
+			),
+		);
+	}
+
+	/** Refuses a request body over MAX_BODY. */
+	private static function too_big( WP_REST_Request $r ) {
+		if ( strlen( (string) $r->get_body() ) > self::MAX_BODY ) {
+			return new WP_Error( 'too_big', __( 'This template is too big to save.', 'yalla-cert' ), array( 'status' => 413 ) );
+		}
+		return null;
+	}
+
 	public static function routes() {
 		$id   = '(?P<id>t_[a-z0-9]{5,16}|[1-9][0-9]{0,8})';
 		$can  = array( __CLASS__, 'can' );
+		$lang = array(
+			'lang' => array(
+				'type' => 'string',
+				'enum' => array( 'ar', 'en', '' ),
+			),
+		);
 		$tpl  = array(
 			'methods'             => WP_REST_Server::CREATABLE,
 			'permission_callback' => $can,
 			'callback'            => array( __CLASS__, 'create' ),
+			'args'                => self::template_args(),
 		);
 		$list = array(
 			'methods'             => WP_REST_Server::READABLE,
@@ -92,6 +140,7 @@ final class Rest {
 					'methods'             => WP_REST_Server::EDITABLE,
 					'permission_callback' => $can,
 					'callback'            => array( __CLASS__, 'update' ),
+					'args'                => self::template_args(),
 				),
 				array(
 					'methods'             => WP_REST_Server::DELETABLE,
@@ -116,6 +165,7 @@ final class Rest {
 				'methods'             => WP_REST_Server::READABLE,
 				'permission_callback' => $can,
 				'callback'            => array( __CLASS__, 'designs' ),
+				'args'                => $lang,
 			)
 		);
 		register_rest_route(
@@ -125,6 +175,7 @@ final class Rest {
 				'methods'             => WP_REST_Server::CREATABLE,
 				'permission_callback' => $can,
 				'callback'            => array( __CLASS__, 'use_design' ),
+				'args'                => $lang,
 			)
 		);
 		register_rest_route(
@@ -134,6 +185,15 @@ final class Rest {
 				'methods'             => WP_REST_Server::CREATABLE,
 				'permission_callback' => $can,
 				'callback'            => array( __CLASS__, 'preview' ),
+				'args'                => array_merge(
+					$lang,
+					array(
+						'template' => array(
+							'type'     => 'object',
+							'required' => true,
+						),
+					)
+				),
 			)
 		);
 		register_rest_route(
@@ -143,6 +203,14 @@ final class Rest {
 				'methods'             => WP_REST_Server::EDITABLE,
 				'permission_callback' => $can,
 				'callback'            => array( __CLASS__, 'set_default' ),
+				'args'                => array(
+					'id' => array(
+						'type'      => 'string',
+						'required'  => true,
+						'maxLength' => 40,
+						'pattern'   => '^(t_[a-z0-9]{5,16}|[1-9][0-9]{0,8})$',
+					),
+				),
 			)
 		);
 	}
@@ -167,7 +235,7 @@ final class Rest {
 	}
 
 	public static function create( WP_REST_Request $r ) {
-		$err = self::read_only();
+		$err = self::read_only() ?? self::too_big( $r );
 		if ( $err ) {
 			return $err;
 		}
@@ -176,7 +244,7 @@ final class Rest {
 	}
 
 	public static function update( WP_REST_Request $r ) {
-		$err = self::read_only();
+		$err = self::read_only() ?? self::too_big( $r );
 		if ( $err ) {
 			return $err;
 		}
@@ -254,6 +322,10 @@ final class Rest {
 	 * Body: { template: {…}, lang: "en"|"ar" }.
 	 */
 	public static function preview( WP_REST_Request $r ) {
+		$err = self::too_big( $r );
+		if ( $err ) {
+			return $err;
+		}
 		$body = (array) $r->get_json_params();
 		$t    = Schema::clean( isset( $body['template'] ) && is_array( $body['template'] ) ? $body['template'] : array() );
 		$lang = 'ar' === ( $body['lang'] ?? '' ) ? 'ar' : 'en';

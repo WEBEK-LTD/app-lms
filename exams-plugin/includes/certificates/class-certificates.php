@@ -344,15 +344,36 @@ final class Certificates {
 						'{year}'   => gmdate( 'Y' ),
 						'{number}' => str_pad( (string) $n, 5, '0', STR_PAD_LEFT ),
 						'{exam}'   => (string) (int) $exam_id,
-						'{random}' => strtoupper( wp_generate_password( 4, false ) ),
+						'{random}' => '',
 					)
 				)
 			)
 		);
-		if ( false === strpos( $fmt, '{number}' ) && false === strpos( $fmt, '{random}' ) ) {
-			$code .= '-' . strtoupper( wp_generate_password( 4, false ) );
-		}
-		return $code;
+		// The format is only the readable start: every code ends with a random part of 12
+		// characters, so codes can't be guessed or counted through.
+		return \Yalla\CertDesigner\Codes::make( $code );
+	}
+
+	/**
+	 * A public lookup by code (page, PDF, verify form): the whole code only, limited per
+	 * visitor; an old code finds its certificate only while an administrator allows it
+	 * ('moved' is then set on the row).
+	 *
+	 * @param string $code Code as typed.
+	 * @return array|null
+	 */
+	public static function find_public( $code ) {
+		return class_exists( '\\Yalla\\CertDesigner\\Codes' ) ? \Yalla\CertDesigner\Codes::find( $code, array( __CLASS__, 'by_code' ) ) : null;
+	}
+
+	/**
+	 * An exam's title for a public certificate: '' while the exam isn't published.
+	 *
+	 * @param int $post_id Exam (or course).
+	 * @return string
+	 */
+	public static function public_title( $post_id ) {
+		return 'publish' === get_post_status( (int) $post_id ) ? get_the_title( (int) $post_id ) : '';
 	}
 
 	/* ------------------------------------------------------------- addresses */
@@ -424,9 +445,14 @@ final class Certificates {
 			return;
 		}
 		$code = sanitize_text_field( wp_unslash( $_GET[ self::QUERY ] ) );
-		$row  = self::by_code( $code );
+		$row  = self::find_public( $code );
 		$pdf  = ! empty( $_GET['pdf'] );
 		// phpcs:enable
+		// An old code that still works (an administrator's choice): to the certificate's new address.
+		if ( $row && ! empty( $row['moved'] ) ) {
+			wp_safe_redirect( self::own_url( (string) $row['code'], $pdf ), 301 );
+			exit;
+		}
 		if ( ! $row || empty( $row['exam_id'] ) ) {
 			if ( self::designer() ) {
 				self::design_page( null, $code );
@@ -442,7 +468,15 @@ final class Certificates {
 			exit;
 		}
 		if ( $pdf ) {
-			$bytes = self::pdf( $row );
+			// Drawn once per code, template version and printed values, not on every request.
+			$exam  = (int) ( $row['exam_id'] ? $row['exam_id'] : $row['course_id'] );
+			$ref   = self::design_ref( $row );
+			$bytes = \Yalla\CertDesigner\Render\Pdf_Cache::remember(
+				array( 'exams', (string) $row['code'], self::facts( $row ), $ref, '' !== $ref ? \Yalla\CertDesigner\Render\Renderer::template( $ref ) : Exam::settings( $exam ), determine_locale() ),
+				function () use ( $row ) {
+					return self::pdf( $row );
+				}
+			);
 			if ( '' === $bytes ) {
 				wp_die( esc_html__( 'The PDF couldn’t be made on this server.', 'yalla-exams' ), 500 );
 			}
@@ -481,7 +515,7 @@ final class Certificates {
 		$u    = get_userdata( (int) $row['user_id'] );
 		return array(
 			'name'    => '' !== (string) $row['name'] ? (string) $row['name'] : ( $u ? UI::user_name( $u ) : '' ),
-			'exam'    => get_the_title( $exam ),
+			'exam'    => self::public_title( $exam ),
 			'date'    => wp_date( get_option( 'date_format' ), strtotime( $row['issued_at'] . ' UTC' ) ),
 			'score'   => null !== $row['percent'] && '' !== (string) $row['percent'] ? ( (float) $row['percent'] + 0 ) . '%' : '',
 			'code'    => (string) $row['code'],
@@ -533,11 +567,11 @@ final class Certificates {
 		// phpcs:ignore WordPress.Security.NonceVerification -- a public lookup by code.
 		$code = isset( $_GET['code'] ) ? sanitize_text_field( wp_unslash( $_GET['code'] ) ) : '';
 		$out  = '<style>.ye-verify{margin:24px 0;max-width:560px}.ye-verify label{display:block;font-weight:600;font-size:14px;margin-bottom:8px}.ye-verify div{display:flex;gap:8px;flex-wrap:wrap}.ye-verify input{flex:1;min-width:200px;height:48px;padding:0 16px;border-radius:12px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;font:inherit;direction:ltr;text-align:start}.ye-verify button{height:48px;padding:0 22px;border:0;border-radius:12px;background:currentColor;font:inherit;font-weight:700;cursor:pointer}.ye-verify button span{color:Canvas}.ye-verify-r{max-width:560px;padding:14px 16px;border-radius:12px;border:1px solid rgba(127,127,127,.35);margin-top:12px}.ye-verify-r.ok{border-color:#15803d}.ye-verify-r.bad{border-color:#b91c1c}</style>';
-		$out .= '<form class="ye-verify" method="get" role="search"><label for="ye-verify-code">' . esc_html__( 'Certificate ID', 'yalla-exams' ) . '</label><div><input id="ye-verify-code" name="code" value="' . esc_attr( $code ) . '" placeholder="YE-2026-00001" autocomplete="off" spellcheck="false" required><button type="submit"><span>' . esc_html__( 'Check', 'yalla-exams' ) . '</span></button></div></form>';
+		$out .= '<form class="ye-verify" method="get" role="search"><label for="ye-verify-code">' . esc_html__( 'Certificate ID', 'yalla-exams' ) . '</label><div><input id="ye-verify-code" name="code" value="' . esc_attr( $code ) . '" placeholder="YE-2026-00001-7KQ4M9X2B8TZ" autocomplete="off" spellcheck="false" required><button type="submit"><span>' . esc_html__( 'Check', 'yalla-exams' ) . '</span></button></div></form>';
 		if ( '' === $code ) {
 			return $out;
 		}
-		$row = self::by_code( $code );
+		$row = self::find_public( $code );
 		if ( ! $row ) {
 			return $out . '<div class="ye-verify-r bad" role="status">' . esc_html__( 'No certificate has this ID.', 'yalla-exams' ) . '</div>';
 		}
