@@ -25,6 +25,8 @@ import { hasFeature, planOffered, STUDIO_PLANS, type Plan, type PlanInfo } from 
 import { planFor } from "@/lib/marketing-lang";
 import { isStudioProject } from "@/lib/studio/section";
 import { studioDemoOf } from "@/lib/studio/demo-templates";
+import { projectDemoOf } from "@/lib/studio/designs";
+import { PREMIUM_ACADEMY_DEMO } from "@/lib/demo/constants";
 import { screensConfig, studioScreensOn } from "@/lib/studio/screens";
 import { screenTextForms } from "@/lib/demo/screen-text-forms";
 import { demoDesign } from "@/lib/demo/look";
@@ -64,7 +66,10 @@ export default async function StudioEditorPage({ searchParams }: PageProps<"/stu
   const record = await loadLayout(store, app, now);
   // 247 A shop type's project (or the flower shop's): its own demo, not the general store's designs only.
   const shopDemo = shopDemoOf(app);
-  const demo = shopDemo ?? studioDemoOf({ type: app.appType, vertical: app.vertical ?? null });
+  // 250 #46 A project started as the premium academy (or one of Ufuq Academy's looks): its own designs and looks first.
+  const startedDemo = projectDemoOf(app);
+  const ownDemo = shopDemo ?? startedDemo;
+  const demo = ownDemo ?? studioDemoOf({ type: app.appType, vertical: app.vertical ?? null });
   const sources = plan ? allowedSources(app, plan) : itemSourcesFor(app);
   const query = await searchParams;
   // 108.2 The project's own fonts, with their files: a design exported takes the ones it uses.
@@ -115,13 +120,13 @@ export default async function StudioEditorPage({ searchParams }: PageProps<"/stu
       kind={{ type: app.appType, vertical: app.vertical ?? null }}
       // 247 A shop type's own elements (Build your PC, a size chart) only for its shops and the general store.
       shopElements={shopElementsOf(app)}
-      shopDemo={shopDemo}
+      shopDemo={ownDemo}
       // Templates = demos: the tabs the kind's demo has, which "Like our demo" sets.
       demoTabs={demo ? designLayout(app, demoDesign(demo), record.draft, now).tabs : null}
       ownFonts={ownFonts}
       ownDesigns={(await store.listStudioDesigns(app.clientId)).map(ownDesignView)}
       // 247 A shop type's name ("Flowers & gifts"), never "Store" for every shop.
-      kindName={shopTypeOfDesign(app.design) ? t(`shopTypes.type_${shopTypeOfDesign(app.design)!.id}` as DashKey) : shopDemo ? t(`shopTypes.demo_${shopDemo}` as DashKey) : k(kindOf(app).name)}
+      kindName={shopTypeOfDesign(app.design) ? t(`shopTypes.type_${shopTypeOfDesign(app.design)!.id}` as DashKey) : shopDemo ? t(`shopTypes.demo_${shopDemo}` as DashKey) : startedDemo === PREMIUM_ACADEMY_DEMO ? t("studio.tpl_academy_premium") : k(kindOf(app).name)}
       pictureBase={appUrl()}
       // 115.14 What a marketplace's sections show on the canvas, read as the app reads it.
       market={await marketCanvasOf(app, { store, assetUrl, platformUrl: appUrl() }, now)}
