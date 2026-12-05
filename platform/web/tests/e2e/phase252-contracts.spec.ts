@@ -98,13 +98,15 @@ test("a client signs up, and the team saves Yallapp's details and makes a draft 
 
   await admin.getByRole("link", { name: "Templates" }).click();
   await expect(admin.getByRole("heading", { name: "Contract templates", level: 1 })).toBeVisible();
-  await expect(admin.getByText("Draft, have a lawyer review before sending")).toHaveCount(3);
+  // A lawyer reviewed the starting agreement.
+  await expect(admin.getByText("Reviewed by a lawyer", { exact: true })).toHaveCount(3);
 
   await admin.goto("/admin/contracts/new");
   const form = admin.getByRole("form", { name: "New contract" });
   await form.getByLabel("A client's account on Yallapp").check();
   await form.getByLabel("Client ID or the owner's email").fill(client.email);
-  await expect(form.getByLabel("Template")).toContainText("Service agreement (English, version 1) · Draft, have a lawyer review before sending");
+  await expect(form.getByLabel("Template")).toContainText("Service agreement (English, version 1)");
+  await expect(form.getByLabel("Template")).not.toContainText("Draft, have a lawyer review");
   await form.getByLabel("Client company").fill("Nour Academy Ltd");
   await form.getByLabel("Service", { exact: true }).fill("Pro plan app for one academy");
   await form.getByLabel("Price").fill("USD 1,200 a year");
@@ -114,7 +116,7 @@ test("a client signs up, and the team saves Yallapp's details and makes a draft 
   await form.getByRole("button", { name: "Create the draft" }).click();
   await expect(admin.getByRole("heading", { name: "Nour Academy Ltd", level: 1 })).toBeVisible();
   contractUrl = admin.url();
-  await expect(admin.getByText("Draft, have a lawyer review before sending.")).toBeVisible();
+  await expect(admin.getByText("Draft, have a lawyer review before sending.")).toHaveCount(0);
   await expect(admin.locator("[data-contract-text]")).toContainText("Apple (the App Store), Google (Google Play) and the other stores are not part of this agreement");
   await expect(admin.locator("[data-contract-text]")).toContainText("A monthly check of the store listings");
   await shot(admin, "admin-draft");

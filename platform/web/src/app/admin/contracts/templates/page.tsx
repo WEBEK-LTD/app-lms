@@ -15,8 +15,8 @@ export const metadata: Metadata = { title: "Contract templates" };
  * 252 Admin › Contracts › Templates: the newest version of each template
  * in each language, marked "Draft, have a lawyer review before sending"
  * until the team marks it reviewed; saving makes a new version (contracts
- * keep the words they were made with). The starting service agreement is
- * a draft in plain words, not legal advice.
+ * keep the words they were made with). The starting service agreement was
+ * reviewed by a lawyer (the owner, 5 December 2026).
  */
 export default async function ContractTemplatesPage({ searchParams }: PageProps<"/admin/contracts/templates">) {
   await requireAdmin("contracts.manage");
@@ -33,7 +33,7 @@ export default async function ContractTemplatesPage({ searchParams }: PageProps<
         </Link>
         <h1 className="m-0 text-[28px] font-extrabold">Contract templates</h1>
         <span className="text-[15px] text-muted">
-          One template per language. Saving makes a new version; contracts already made keep their words. The starting service agreement is a plain-words draft for a lawyer to review, not legal advice.
+          One template per language. Saving makes a new version; contracts already made keep their words. The starting service agreement was reviewed by a lawyer; a new version saved here is a draft until it is marked reviewed again.
         </span>
       </div>
       {typeof query.saved === "string" ? (
