@@ -68,6 +68,8 @@ export function sitemapEntries(base: string, updated: Record<string, string | un
     ...STORY_IDS.map((id) => entry(storyPath(id), 0.8)),
     // 124 Black Friday's page: the same address every year, listed when the offer is over too.
     entry("/black-friday", 0.8),
+    // 253 New Year's page, listed when the offer is over too.
+    entry("/new-year", 0.8),
     // 232 Yallapp Community on the marketing site; the Community itself lists its own pages (/community/sitemap.xml).
     entry("/yallapp-community", 0.7),
     // 104.8 Yallapp Courier, Yallapp's own app for delivery companies' couriers.

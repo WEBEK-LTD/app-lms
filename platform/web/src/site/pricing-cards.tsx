@@ -148,7 +148,8 @@ function PlanCard({ plan, family, view, lang, period }: { plan: PlanInfo; family
   // Everything in the fold, counted: the other lines, a regular plan's limits, the stores, what a Studio plan doesn't include.
   const more = rest.length + limits.length + 1 + missing.length;
   return (
-    <li data-plan={plan.id} className={`pr-plan ${featured ? "is-featured" : ""}`}>
+    // 253 An address for each plan's card (/pricing#plan-studio_3): New Year's page links to its one plan.
+    <li id={`plan-${plan.id}`} data-plan={plan.id} className={`pr-plan ${featured ? "is-featured" : ""}`} style={{ scrollMarginTop: 96 }}>
       {featured ? (
         <span className="pr-plan-badge">
           <Icon name="star" size={15} filled />

@@ -106,7 +106,9 @@ export type EmailTemplateKey =
   | "contract_sent"
   | "contract_code"
   | "contract_signed"
-  | "contract_signed_team";
+  | "contract_signed_team"
+  // 253 New Year: a buyer is owed a website (to the team)
+  | "occasion_website_team";
 
 export interface EmailTemplateDefinition {
   key: EmailTemplateKey;
@@ -452,6 +454,31 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
       "It's exactly 75% of your sales: Yallapp's 25% covers taxes, the payment gateway's fees and the banks' fees, the intermediary banks' too. " +
       "It can take a few working days to reach your account. The receipt is attached, and in your designer area:\n{{money_url}}" +
       SIGNATURE,
+  },
+  {
+    key: "occasion_website_team",
+    name: "A website is owed (team)",
+    description:
+      "To the team (the super admin emails) when a client pays with a New Year code (Admin › Occasions): the offer includes a website built with webek.org. The buyers and where each website is are on the occasion's page.",
+    placeholders: [
+      { name: "occasion", description: "The occasion's name", sample: "New Year 2027" },
+      { name: "client_name", description: "The client's name", sample: "Ada Lovelace" },
+      { name: "client_email", description: "The client's email", sample: "ada@example.com" },
+      { name: "plan", description: "The plan paid for", sample: "Business" },
+      { name: "period", description: "1 year or lifetime", sample: "1 year" },
+      { name: "code", description: "The code used", sample: "NEWYEAR20" },
+      { name: "amount", description: "What was paid with the code", sample: "EGP 9,600.00" },
+      { name: "occasion_url", description: "The occasion's page in the admin, at its websites", sample: "https://yallapp.com.tr/admin/occasions/0f8e#websites" },
+      { name: "client_url", description: "The client's page in the admin", sample: "https://yallapp.com.tr/admin/clients/0f8e" },
+    ],
+    subject: "Website owed: {{client_name}} ({{occasion}})",
+    body:
+      "{{client_name}} ({{client_email}}) paid {{plan}} for {{period}} with {{code}}: {{amount}}.\n\n" +
+      "The {{occasion}} offer includes a website by webek.org (its Premium Design plan: up to 12 pages, a domain and 50 GB SSD hosting free for the first year, SSL, SEO, backups, firewall, CDN, several languages, priority support), so one is owed.\n\n" +
+      "webek.org's team contacts the buyer, works out the details with them and delivers in 3 days to 1 week depending on the kind of business. " +
+      "After the first year the domain and hosting renew at webek.org at 50% off while the client stays subscribed to Yallapp.\n\n" +
+      "The offer also includes WABEK Business (waabek.com): its WhatsApp platform (campaigns, team inbox, chatbots and automation, and the app's sign-in codes), for as long as the client's Yallapp plan ({{period}}): set it up for them.\n\n" +
+      "Set where it is (to start, in progress, delivered) on the occasion's page:\n{{occasion_url}}\n\nThe client: {{client_url}}",
   },
   {
     key: "setup_request",

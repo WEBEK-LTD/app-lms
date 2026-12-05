@@ -3958,8 +3958,10 @@ export interface PlatformSettingValues {
   designs: DesignsSetting;
 }
 
-/** 124 The kinds of occasion the site has a page for (lib/occasions). */
-export type OccasionTemplate = "black_friday";
+/** 124 The kinds of occasion the site has a page for (lib/occasions); 253 New Year's Studio bundle. */
+export type OccasionTemplate = "black_friday" | "new_year";
+/** 253 Where the team is with a website an offer's buyer is owed: to start, in progress, delivered. */
+export type OccasionWebsiteStatus = "to_start" | "in_progress" | "delivered";
 /** The plans an occasion's offer is for. */
 export type OccasionPlans = "all" | "regular" | "studio";
 /** 124 An occasion (Admin › Occasions): an offer for a season with its page, coupon and email. Days are Istanbul's, inclusive. */
@@ -3981,6 +3983,18 @@ export interface OccasionRecord {
   active: boolean;
   /** The coupon saving the occasion made or updated. */
   couponId: string | null;
+  /**
+   * 253 New Year: the one plan the offer is for (a Studio plan, the one the
+   * team named Business), in place of `plans`. With it, `percent` and
+   * `couponCode` are the yearly price's code (12 months only) and the
+   * `lifetime*` fields the lifetime price's (0 months only).
+   */
+  plan?: Plan | null;
+  lifetimePercent?: number;
+  lifetimeCouponCode?: string;
+  lifetimeCouponId?: string | null;
+  /** 253 The websites its buyers are owed, by plan payment (plan_payments.id); a payment without one is "to_start". */
+  websites?: Record<string, OccasionWebsiteStatus>;
   /** ISO time. */
   updatedAt: string;
   updatedBy: string;
@@ -6639,6 +6653,14 @@ export interface CouponClaimLimits {
   maxPerClient: number | null;
   /** Pending uses started after this still hold their place. */
   pendingSince: Date;
+  /**
+   * 253 One use per client among these coupons (a New Year offer's two
+   * codes): all of them are locked, in the order of their ids, and the
+   * client's uses of any of them counted, in the same transaction as the
+   * new use, so two payments at the same instant with the two codes can't
+   * both pass.
+   */
+  oneOfCoupons?: string[];
 }
 
 // 77 Chat in the app

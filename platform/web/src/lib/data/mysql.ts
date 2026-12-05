@@ -7302,9 +7302,15 @@ export class MysqlStore implements DataStore {
     return this.run((db) =>
       db.transaction(async (tx) => {
         // 70 The coupon's row is locked until the use is saved: two payments at once count one after the other.
-        const locked = await tx.select({ id: schema.coupons.id }).from(schema.coupons).where(eq(schema.coupons.id, redemption.couponId)).for("update");
-        if (!locked.length) return false;
+        // 253 With an offer's codes (`oneOfCoupons`), all their rows, always in the order of their ids (no deadlock).
+        const group = [...new Set([redemption.couponId, ...(limits.oneOfCoupons ?? [])])].sort();
+        const locked = await tx.select({ id: schema.coupons.id }).from(schema.coupons).where(inArray(schema.coupons.id, group)).orderBy(asc(schema.coupons.id)).for("update");
+        if (!locked.some((row) => row.id === redemption.couponId)) return false;
         const counted = or(eq(t.status, "redeemed"), and(eq(t.status, "pending"), gt(t.createdAt, limits.pendingSince)));
+        if (limits.oneOfCoupons?.length) {
+          const [held] = await tx.select({ n: count() }).from(t).where(and(inArray(t.couponId, group), eq(t.clientId, redemption.clientId), counted));
+          if (Number(held?.n ?? 0) > 0) return false;
+        }
         if (limits.maxRedemptions !== null) {
           const [all] = await tx.select({ n: count() }).from(t).where(and(eq(t.couponId, redemption.couponId), counted));
           if (Number(all?.n ?? 0) >= limits.maxRedemptions) return false;

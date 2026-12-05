@@ -13,6 +13,7 @@ import { applyPaidAddon } from "../addons/payment";
 import type { AppAddon } from "../addons/types";
 import { getPlans } from "../settings/platform";
 import { couponClaimLimits, CouponUsedUpError, redemptionOf, type CouponCheck } from "./coupons";
+import { BUNDLE_ONE_USE_ERROR } from "../occasions";
 import { planChangeFor, type PlanChange } from "./plan-change";
 import type { StorageRenewal } from "../media/packs";
 import { chargedPrice, formatAmount, shownOf, sumOffers, type Money, type Offer } from "./prices";
@@ -160,8 +161,9 @@ export async function startPlanPayment(
   const recorded: PlanPayment = { ...payment, providerRef: started.providerRef.slice(0, 191) };
   if (!coupon) await deps.store.createPlanPayment(recorded);
   // 70 With a coupon, the payment is recorded only with its use, while the coupon's limits still allow one (atomic).
-  else if (!(await deps.store.claimCouponRedemption(redemptionOf(coupon, payment, "pending", deps.now), couponClaimLimits(coupon.coupon, deps.now), recorded))) {
-    throw new CouponUsedUpError(false);
+  // 253 A New Year code with its other code: one of them per account, claimed under the same locks.
+  else if (!(await deps.store.claimCouponRedemption(redemptionOf(coupon, payment, "pending", deps.now), couponClaimLimits(coupon.coupon, deps.now, coupon.oneOfCoupons), recorded))) {
+    throw new CouponUsedUpError(false, coupon.oneOfCoupons ? BUNDLE_ONE_USE_ERROR : undefined);
   }
   return started.url;
 }
@@ -318,8 +320,8 @@ export async function activateWithFreeCoupon(deps: {
     showOnSite: deps.showOnSite === true ? true : null,
   };
   // 70 Recorded only with its use, while the coupon's limits still allow one (atomic): nothing is activated otherwise.
-  if (!(await store.claimCouponRedemption(redemptionOf(coupon, payment, "redeemed", now), couponClaimLimits(coupon.coupon, now), payment))) {
-    throw new CouponUsedUpError(false);
+  if (!(await store.claimCouponRedemption(redemptionOf(coupon, payment, "redeemed", now), couponClaimLimits(coupon.coupon, now, coupon.oneOfCoupons), payment))) {
+    throw new CouponUsedUpError(false, coupon.oneOfCoupons ? BUNDLE_ONE_USE_ERROR : undefined);
   }
   const license = await store.getLicenseForApp(client.id, payment.appId);
   const plans = await getPlans(store);
