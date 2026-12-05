@@ -144,7 +144,13 @@ test("the page shows only the yearly choice until lifetime is priced, then both,
   await expect(lifetime.locator(".ny-choice-amount")).toHaveText(/EGP\s30,000/);
   await expect(lifetime.locator("[data-coupon-code]")).toContainText("NEWYEAR40");
   // The bundle: the website with webek.org, said plainly.
-  await expect(page.locator(".ny-part-website")).toContainText("A website built for you in partnership with webek.org.");
+  const website = page.locator("#website");
+  await expect(website.locator("[data-website-group]")).toHaveCount(4);
+  await expect(website).toContainText("A full premium website design, up to 12 pages");
+  await expect(website).toContainText("A free domain for 1 year");
+  await expect(website.locator("[data-website-delivery]")).toHaveText(/3 days to 1 week/);
+  await expect(website.locator("[data-website-contact]")).toContainText("webek.org's team contacts you");
+  await expect(website.locator("[data-website-renewal]")).toContainText("50% off");
   // The countdown runs to the last second of the last day in Istanbul.
   const timer = page.getByRole("timer");
   await expect(timer).toBeVisible();
@@ -271,7 +277,7 @@ test("the team sees the website owed, is emailed, and sets where it is", async (
 
   await expect.poll(async () => (await mailsTo(E2E.newYearAdminEmail)).filter((m) => m.subject === `Website owed: ${client.name} (New Year 2027)` || m.subject.startsWith(`Website owed: ${client.name}`)).length).toBe(1);
   const mail = (await mailsTo(E2E.newYearAdminEmail)).find((m) => m.subject.startsWith(`Website owed: ${client.name}`))!;
-  expect(mail.text).toContain("in partnership with webek.org");
+  expect(mail.text).toContain("webek.org's team contacts the buyer");
   expect(mail.text).toContain("NEWYEAR20");
 });
 

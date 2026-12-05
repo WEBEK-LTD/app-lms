@@ -271,7 +271,12 @@ function Bundle({ lang, t, fill, plan }: { lang: Lang; t: NewYearText; fill: Fil
             <Part icon="dashboard_customize" title={b.app.title} text={fill(b.app.text)} items={appItems} />
             {yallaItems.length ? <Part icon="school" title={b.yalla.title} text={fill(b.yalla.text)} items={yallaItems} /> : null}
             <Part icon="verified" title={b.care.title} text={b.care.text} items={careItems} />
-            <Part icon="web" title={b.website.title} text={b.website.text} badge={b.website.badge} className="ny-part-website" />
+            <Part icon="web" title={b.website.title} text={b.website.text} badge={b.website.badge} className="ny-part-website">
+              <a href="#website" className="ny-part-link">
+                {b.website.more}
+                <Icon name="arrow_downward" size={18} />
+              </a>
+            </Part>
           </ol>
         </div>
       </div>
@@ -342,6 +347,59 @@ function Choices({ lang, t, fill, data, view }: { lang: Lang; t: NewYearText; fi
           </p>
         )}
         <p className="ny-note">{fill(c.signedOutNote)}</p>
+      </div>
+    </section>
+  );
+}
+
+/** 252 One icon per item of each group of the website (new-year-<lang>.ts `website.groups`). */
+export const WEBSITE_ICONS: IconName[][] = [
+  ["public", "devices", "lock", "bolt"],
+  ["palette", "search", "translate"],
+  ["history", "shield", "language"],
+  ["support_agent"],
+];
+const WEBSITE_GROUP_ICONS: IconName[] = ["public", "palette", "shield", "support_agent"];
+
+/** 252 The website by webek.org: what it includes, grouped, then delivery, who contacts the client and how it renews. */
+function Website({ t, fill }: { t: NewYearText; fill: Fill }) {
+  const w = t.website;
+  return (
+    <section className="ny-section ny-website-band" aria-labelledby="ny-website" id="website">
+      <div className="ny-wrap">
+        <SectionHead id="ny-website" eyebrow={w.eyebrow} title={w.title} text={w.text} />
+        <ul className="ny-website-groups">
+          {w.groups.map((g, i) => (
+            <li key={g.title} className="ny-website-group" data-website-group={i}>
+              <h3>
+                <Icon name={WEBSITE_GROUP_ICONS[i] ?? "check"} size={22} />
+                {g.title}
+              </h3>
+              <ul>
+                {g.items.map((item, j) => (
+                  <li key={item}>
+                    <Icon name={WEBSITE_ICONS[i]?.[j] ?? "check"} size={20} />
+                    {fill(item)}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+        <ul className="ny-website-facts">
+          <li data-website-delivery="">
+            <Icon name="schedule" size={22} />
+            {w.delivery}
+          </li>
+          <li data-website-contact="">
+            <Icon name="chat" size={22} />
+            {w.contact}
+          </li>
+          <li data-website-renewal="">
+            <Icon name="sell" size={22} />
+            {w.renewal}
+          </li>
+        </ul>
       </div>
     </section>
   );
@@ -470,6 +528,7 @@ export async function NewYearPage({ lang, now = new Date() }: { lang: Lang; now?
         <Hero lang={lang} t={t} view={view} fill={fill} serverNow={now} />
         <Choices lang={lang} t={t} fill={fill} data={data} view={view} />
         <Bundle lang={lang} t={t} fill={fill} plan={data.plan} />
+        <Website t={t} fill={fill} />
         <Steps t={t} />
         <Terms t={t} fill={fill} />
         <Faq t={t} items={faq} />

@@ -25,7 +25,7 @@ import { siteSitemap } from "@/lib/sitemap";
 import { PRICED_PAGES } from "@/lib/geo-vary";
 import { LANGS } from "@/i18n/config";
 import { isLocalizedPath } from "@/i18n/paths";
-import { bundleCheckoutPath, bundlePrices, FALLBACK_NEW_YEAR, teamPricedPeriod } from "@/site/occasions/new-year-offer";
+import { bundleCheckoutPath, bundlePrices, FALLBACK_NEW_YEAR, newYearValues, teamPricedPeriod, WEBSITE_PAGES } from "@/site/occasions/new-year-offer";
 import { NEW_YEAR_PATH, type NewYearText } from "@/site/occasions/new-year-types";
 
 /**
@@ -212,17 +212,24 @@ describe("252 New Year: its words", () => {
     }
   });
 
-  it("says plainly what the website is, and promises nothing more", () => {
+  it("lists the website's terms the owner set, in four groups, with its delivery, contact and renewal, and no webek.org prices", () => {
     for (const lang of LANGS) {
-      const all = strings(newYearCopyFor(lang)).join("\n");
+      const t = newYearCopyFor(lang);
+      expect(t.website.groups.map((g) => g.items.length), lang).toEqual([4, 3, 3, 1]);
+      const all = strings(t).join("\n");
       expect(all, lang).toContain("webek.org");
-      expect(all.toLowerCase(), lang).not.toMatch(/hosting|domain|alan adı|barındırma|استضافة|نطاق|\bai\b/);
+      expect(all, lang).toContain("{pages}");
+      expect(all, lang).toMatch(/50/);
+      expect(all, lang).not.toMatch(/(\$|€|£|EGP|USD|TL|₺)\s?\d|\d+\s?(EGP|USD|TL|₺)|\bai\b/i);
     }
-    expect(en.bundle.website.text).toBe("A website built for you in partnership with webek.org.");
+    expect(en.website.delivery).toBe("Delivered in 3 days to 1 week, depending on the kind of business.");
+    expect(en.website.renewal).toContain("50% off for as long as you stay subscribed to Yallapp");
+    expect(newYearValues("en", FALLBACK_NEW_YEAR, "Business").pages).toBe(String(WEBSITE_PAGES));
+    expect(WEBSITE_PAGES).toBe(12);
   });
 
   it("uses Material Symbols the site has", () => {
-    const src = ["account_circle", "dashboard_customize", "payments", "web", "verified", "confirmation_number", "event_busy", "celebration", "school", "palette", "quiz", "sync", "support_agent", "rocket_launch", "storefront", "content_copy"];
+    const src = ["public", "devices", "lock", "bolt", "search", "translate", "history", "shield", "language", "chat", "sell", "schedule", "account_circle", "dashboard_customize", "payments", "web", "verified", "confirmation_number", "event_busy", "celebration", "school", "palette", "quiz", "sync", "support_agent", "rocket_launch", "storefront", "content_copy"];
     for (const name of src) expect(ICON_NAMES as readonly string[]).toContain(name);
   });
 });

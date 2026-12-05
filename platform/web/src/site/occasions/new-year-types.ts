@@ -8,7 +8,7 @@
  *
  *   {plan} Business · {yearly} 20 · {lifetime} 40 · {codeYearly} NEWYEAR20 ·
  *   {codeLifetime} NEWYEAR40 · {end} 1 January 2027 · {from} 5 December 2026 ·
- *   {year} 2027
+ *   {year} 2027 · {pages} 12 (the website's pages, new-year-offer.ts `WEBSITE_PAGES`)
  */
 
 /** The address of New Year's page, in English (lib/occasions `OCCASION_TEMPLATES.new_year.slug`). */
@@ -43,7 +43,17 @@ export interface NewYearText {
     app: { title: string; text: string; ios: string; android: string };
     yalla: { title: string; text: string; lms: string; theme: string; exams: string };
     care: { title: string; text: string; publish: string; updates: string; support: string };
-    website: { badge: string; title: string; text: string };
+    website: { badge: string; title: string; text: string; more: string };
+  };
+  /** 252 The website by webek.org (its Premium Design plan): four groups of what it includes, then delivery, contact and renewal. {pages} is its page count. */
+  website: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    groups: { title: string; items: string[] }[];
+    delivery: string;
+    contact: string;
+    renewal: string;
   };
   choices: {
     eyebrow: string;

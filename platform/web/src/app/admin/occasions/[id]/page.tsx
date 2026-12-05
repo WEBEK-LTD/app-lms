@@ -14,6 +14,7 @@ import { occasionsOf } from "@/lib/occasions/store";
 import { occasionWebsiteBuyers } from "@/lib/occasions/websites";
 import { plansShown } from "@/lib/plans";
 import { getPlans, platformSetting } from "@/lib/settings/platform";
+import { WEBSITE_PAGES } from "@/site/occasions/new-year-offer";
 import { DeleteOccasionForm, NextYearForm, OccasionForm, WebsiteStatusForm } from "../forms";
 
 export const metadata: Metadata = { title: "Occasion" };
@@ -115,8 +116,11 @@ export default async function OccasionPage({ params, searchParams }: PageProps<"
             Websites owed
           </h2>
           <p className="m-0 text-[15px] text-muted">
-            Every payment made with {occasion.couponCode} or {occasion.lifetimeCouponCode} owes the client a website built in partnership with webek.org. The team is
-            emailed at each one. Set where each website is.
+            Every payment made with {occasion.couponCode} or {occasion.lifetimeCouponCode} owes the client a website by webek.org (its Premium Design plan: up to{" "}
+            {WEBSITE_PAGES} pages, a domain and 50 GB SSD hosting free for the first year, SSL, SEO, backups, firewall, CDN, several languages, priority support).
+            webek.org&apos;s team contacts the buyer after the purchase, works out the details with them and delivers in 3 days to 1 week depending on the kind of
+            business. After the first year the domain and hosting renew at webek.org at 50% off while the client stays subscribed to Yallapp. The team is emailed at
+            each payment. Set where each website is.
           </p>
           {buyers.length ? (
             <div className="overflow-x-auto">
