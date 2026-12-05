@@ -6387,8 +6387,10 @@ export const contracts = mysqlTable(
     createdAt: time("created_at").notNull(),
     updatedAt: time("updated_at").notNull(),
     cancelledAt: time("cancelled_at"),
+    /** 252 When the client's account was deleted: the contract goes CONTRACT_KEEP_DAYS later. */
+    accountDeletedAt: time("account_deleted_at"),
   },
-  (t) => [uniqueIndex("contracts_number_unique").on(t.number), index("contracts_client_idx").on(t.clientId), index("contracts_status_idx").on(t.status, t.updatedAt), index("contracts_email_idx").on(t.recipientEmail)],
+  (t) => [index("contracts_account_deleted_idx").on(t.accountDeletedAt), uniqueIndex("contracts_number_unique").on(t.number), index("contracts_client_idx").on(t.clientId), index("contracts_status_idx").on(t.status, t.updatedAt), index("contracts_email_idx").on(t.recipientEmail)],
 );
 
 /**

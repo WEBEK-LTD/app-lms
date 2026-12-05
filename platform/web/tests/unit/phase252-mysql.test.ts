@@ -18,7 +18,7 @@ describe.skipIf(!url)("252 contracts on MySQL", () => {
   const fields = { client_company: "Acme", service: "App", service_details: "", price: "$1", period: "1 year", our_duties: "", client_duties: "" };
 
   function contract(clientId: string | null): Contract {
-    return { id: newId(), number: `YC-${newId().slice(0, 6).toUpperCase()}`, clientId, companyName: "Acme", recipientEmail: `owner-${newId()}@acme.test`, lang: "ar", templateId: null, status: "draft", currentVersion: 1, createdBy: "a", createdAt: at, updatedAt: at, cancelledAt: null };
+    return { id: newId(), number: `YC-${newId().slice(0, 6).toUpperCase()}`, clientId, companyName: "Acme", recipientEmail: `owner-${newId()}@acme.test`, lang: "ar", templateId: null, status: "draft", currentVersion: 1, createdBy: "a", createdAt: at, updatedAt: at, cancelledAt: null, accountDeletedAt: null };
   }
 
   function version(contractId: string, n: number, status: ContractVersion["status"] = "draft"): ContractVersion {
@@ -71,6 +71,22 @@ describe.skipIf(!url)("252 contracts on MySQL", () => {
     await store.addContractEvent({ id: newId(), contractId: c.id, version: 1, kind: "signed", actor: "signer", ip: "203.0.113.7", userAgent: "Test", note: null, createdAt: at });
     expect((await store.listContractEvents(c.id)).map((e) => e.kind)).toEqual(["signed"]);
     expect((await store.listContractSignatures(c.id)).map((s) => s.id)).toEqual([signature.id]);
+  });
+
+  it("marks an account's contracts when it is deleted, and deletes them with everything theirs after the keeping time", async () => {
+    const { client } = await registerClient(store, { name: "Acme", email: `acme-${newId()}@acme.test`, whatsapp: "+201000002520", siteUrl: "https://acme.test", password: null }, at);
+    const c = contract(client.id);
+    const v1 = { ...version(c.id, 1, "sent"), sentAt: at };
+    await store.createContract(c, v1);
+    await store.addContractEvent({ id: newId(), contractId: c.id, version: 1, kind: "sent", actor: "a", ip: null, userAgent: null, note: null, createdAt: at });
+    expect(await store.markContractsAccountDeleted(client.id, at)).toEqual([c.id]);
+    expect(await store.markContractsAccountDeleted(client.id, at)).toEqual([]);
+    expect((await store.getContract(c.id))?.accountDeletedAt).toEqual(at);
+    expect(await store.deleteContractsOfDeletedAccounts(at)).toBe(0);
+    expect(await store.deleteContractsOfDeletedAccounts(new Date(at.getTime() + 1))).toBeGreaterThanOrEqual(1);
+    expect(await store.getContract(c.id)).toBeNull();
+    expect(await store.getContractVersion(v1.id)).toBeNull();
+    expect(await store.listContractEvents(c.id)).toEqual([]);
   });
 
   it("keeps templates by family, language and version", async () => {

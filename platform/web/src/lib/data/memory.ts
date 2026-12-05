@@ -6985,6 +6985,30 @@ export class MemoryStore implements DataStore {
     this.contractEvents.push(clone(event));
   }
 
+  async markContractsAccountDeleted(clientId: string, now: Date): Promise<string[]> {
+    const ids: string[] = [];
+    for (const c of this.contracts.values()) {
+      if (c.clientId !== clientId || c.accountDeletedAt) continue;
+      this.contracts.set(c.id, { ...c, accountDeletedAt: new Date(now) });
+      ids.push(c.id);
+    }
+    return ids;
+  }
+
+  async deleteContractsOfDeletedAccounts(before: Date): Promise<number> {
+    const gone = new Set([...this.contracts.values()].filter((c) => c.accountDeletedAt && c.accountDeletedAt.getTime() < before.getTime()).map((c) => c.id));
+    if (!gone.size) return 0;
+    const versions = new Set([...this.contractVersions.values()].filter((v) => gone.has(v.contractId)).map((v) => v.id));
+    for (const id of gone) this.contracts.delete(id);
+    for (const id of versions) {
+      this.contractVersions.delete(id);
+      this.contractSignatures.delete(id);
+    }
+    for (const [id, code] of this.contractCodes) if (versions.has(code.versionId)) this.contractCodes.delete(id);
+    this.contractEvents = this.contractEvents.filter((e) => !gone.has(e.contractId));
+    return gone.size;
+  }
+
   async listContractEvents(contractId: string): Promise<ContractEvent[]> {
     return this.contractEvents.filter((e) => e.contractId === contractId).sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime()).map(clone);
   }

@@ -2017,6 +2017,10 @@ export interface DataStore {
   /** Uses a verified code for a signature, once (false when it isn't verified, or was used). */
   useContractCode(id: string, now: Date): Promise<boolean>;
   addContractEvent(event: ContractEvent): Promise<void>;
+  /** The account's contracts, when it is deleted: marked with the time (they are kept CONTRACT_KEEP_DAYS more). Their ids. */
+  markContractsAccountDeleted(clientId: string, now: Date): Promise<string[]>;
+  /** Deletes the contracts of accounts deleted before `before`, with their versions, signatures, codes and events; how many. */
+  deleteContractsOfDeletedAccounts(before: Date): Promise<number>;
   /** Oldest first. */
   listContractEvents(contractId: string): Promise<ContractEvent[]>;
 

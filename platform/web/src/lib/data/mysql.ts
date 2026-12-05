@@ -8663,6 +8663,21 @@ export class MysqlStore implements DataStore {
     await this.run((db) => db.insert(schema.contractEvents).values(event));
   }
 
+  async markContractsAccountDeleted(clientId: string, now: Date): Promise<string[]> {
+    const c = schema.contracts;
+    const rows = await this.run((db) => db.select({ id: c.id }).from(c).where(and(eq(c.clientId, clientId), isNull(c.accountDeletedAt))));
+    if (!rows.length) return [];
+    await this.run((db) => db.update(c).set({ accountDeletedAt: now }).where(and(eq(c.clientId, clientId), isNull(c.accountDeletedAt))));
+    return rows.map((r) => r.id);
+  }
+
+  async deleteContractsOfDeletedAccounts(before: Date): Promise<number> {
+    const c = schema.contracts;
+    // Versions, signatures, codes and events go with each contract (on delete cascade).
+    const [result] = await this.run((db) => db.delete(c).where(and(isNotNull(c.accountDeletedAt), lt(c.accountDeletedAt, before))));
+    return result.affectedRows;
+  }
+
   async listContractEvents(contractId: string): Promise<ContractEvent[]> {
     const e = schema.contractEvents;
     return this.run((db) => db.select().from(e).where(eq(e.contractId, contractId)).orderBy(asc(e.createdAt), asc(e.id)));

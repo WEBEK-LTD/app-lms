@@ -13,6 +13,10 @@ import {
   changeContract,
   checkSigningCode,
   CODE_MINUTES,
+  CONTRACT_KEEP_DAYS,
+  contractDeletesOn,
+  keepContractsOfDeletedAccount,
+  purgeContractsOfDeletedAccounts,
   codeHash,
   contractStatusOf,
   createContract,
@@ -167,7 +171,8 @@ describe("252 the template's words", () => {
     await ensureDefaultTemplates(store, T0);
     const all = await store.listContractTemplates();
     expect(all).toHaveLength(3);
-    expect(all.every((t) => t.review === "draft" && t.version === 1)).toBe(true);
+    // A lawyer reviewed them (the owner, 5 December 2026).
+    expect(all.every((t) => t.review === "reviewed" && t.version === 1)).toBe(true);
   });
 
   it("checks the fields", () => {
@@ -357,6 +362,49 @@ describe("252 a contract from draft to signed", () => {
     expect(await requestSigningCode(deps(), view, who)).toEqual({ ok: false, reason: "not_signable" });
     expect(await changeContract(deps(), contract.id, { fields: FIELDS, recipientEmail: "x@y.test", template: await template(store, "ar"), actor: "a" })).toEqual({ ok: false, reason: "cancelled" });
     expect((await store.listContracts({ statuses: ["cancelled"] })).map((c) => c.id)).toEqual([contract.id]);
+  });
+});
+
+describe("252 an account's contracts after it is deleted", () => {
+  it("keeps them 90 days (signed versions as they were, a waiting one cancelled), then deletes them", async () => {
+    const { store, sent, deps } = setup();
+    await store.setPlatformSetting("contractParty", PARTY, "a", T0);
+    clearPlatformSettingsCache();
+    const tmpl = await template(store);
+    const { registerClient } = await import("@/lib/auth/accounts");
+    const { client } = await registerClient(store, { name: "Acme", email: "owner@acme.test", whatsapp: "+201000002520", siteUrl: "https://acme.test", password: null }, T0);
+    const signedOne = await createContract(deps(), { template: tmpl, clientId: client.id, recipientEmail: "owner@acme.test", fields: FIELDS, actor: "a" });
+    await sendContract(deps(), signedOne.id, "a");
+    const view = (await signingView(store, tokenOf(sent.at(-1)!)))!;
+    await requestSigningCode(deps(), view, who);
+    const checked = await checkSigningCode(deps(), view, codeOf(sent.at(-1)!), who);
+    expect((await signContract(deps(), view, { name: "Owner Name", title: "Owner", agree: true, method: "drawn", typedText: "", image: png(), shownHash: view.version.contentHash }, checked.ok ? checked.cookie : "", who)).ok).toBe(true);
+    const waiting = await createContract(deps(), { template: tmpl, clientId: client.id, recipientEmail: "owner@acme.test", fields: FIELDS, actor: "a" });
+    await sendContract(deps(), waiting.id, "a");
+    const waitingToken = tokenOf(sent.at(-1)!);
+    const other = await createContract(deps(), { template: tmpl, clientId: null, recipientEmail: "x@y.test", fields: FIELDS, actor: "a" });
+
+    expect(await keepContractsOfDeletedAccount(store, client.id, T0)).toBe(2);
+    expect(await keepContractsOfDeletedAccount(store, client.id, T0)).toBe(0);
+    const kept = (await store.getContract(signedOne.id))!;
+    expect(kept.accountDeletedAt).toEqual(T0);
+    expect(contractDeletesOn(kept)).toEqual(new Date(T0.getTime() + CONTRACT_KEEP_DAYS * 86_400_000));
+    expect(kept.status).toBe("signed");
+    expect((await store.listContractVersions(signedOne.id))[0]!.status).toBe("signed");
+    // The waiting one can't be signed once the account is gone.
+    expect((await store.getContract(waiting.id))!.status).toBe("cancelled");
+    expect((await signingView(store, waitingToken))!.state).toBe("cancelled");
+
+    const day = 86_400_000;
+    expect(await purgeContractsOfDeletedAccounts(store, new Date(T0.getTime() + (CONTRACT_KEEP_DAYS - 1) * day))).toBe(0);
+    expect(await store.getContract(signedOne.id)).not.toBeNull();
+    expect(await purgeContractsOfDeletedAccounts(store, new Date(T0.getTime() + (CONTRACT_KEEP_DAYS + 1) * day))).toBe(2);
+    expect(await store.getContract(signedOne.id)).toBeNull();
+    expect(await store.listContractVersions(signedOne.id)).toEqual([]);
+    expect(await store.listContractSignatures(signedOne.id)).toEqual([]);
+    expect(await store.listContractEvents(signedOne.id)).toEqual([]);
+    // A contract of no account is never touched.
+    expect(await store.getContract(other.id)).not.toBeNull();
   });
 });
 
