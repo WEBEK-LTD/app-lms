@@ -165,7 +165,11 @@
 				err.textContent = e.message;
 				err.hidden = false;
 				// Payments: a paid exam (or a payment still to come) offers its checkout.
-				var pay = e.data && typeof e.data.checkout === 'string' && /^https?:\/\//.test(e.data.checkout) ? e.data.checkout : '';
+				// Only this site's own checkout (Paywall::checkout_url is always home_url): any other address gets no button.
+				var pay = '';
+				if (e.data && typeof e.data.checkout === 'string') {
+					try { var pu = new URL(e.data.checkout, location.href); if (pu.origin === location.origin && /^https?:$/.test(pu.protocol)) { pay = pu.href; } } catch (x) { pay = ''; }
+				}
 				if (pay && !$('[data-yx-pay]', form)) {
 					var pb = el('a', 'yl-lbtn pri yx-paybtn', ic('credit-card')), pl = document.createElement('span');
 					pl.textContent = t.buy;

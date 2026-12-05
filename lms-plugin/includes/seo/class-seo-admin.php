@@ -731,7 +731,7 @@ final class Seo_Admin {
 			'weight' => 0.5,
 			'fix'    => $link( 'redirects', __( 'Open', 'yalla-lms' ) ),
 		);
-		$tags     = '' !== (string) Seo::opt( 'ga4' ) || '' !== (string) Seo::opt( 'gtm' ) || '' !== (string) Seo::opt( 'yandex_metrica' ) || '' !== (string) Seo::opt( 'clarity' );
+		$tags     = Analytics::measured();
 		$checks[] = array(
 			'id'     => 'analytics',
 			'ok'     => $tags,
@@ -772,8 +772,9 @@ final class Seo_Admin {
 		$in   = (bool) Seo::opt( 'indexnow' );
 		$set  = fn( $k ) => '' !== (string) Seo::opt( $k );
 		$smap = (bool) Seo::opt( 'sitemap' );
+		$gsk  = ! $set( 'verify_google' ) && Site_Kit::search_console();
 		return array(
-			array( 'G', 'Google', $set( 'verify_google' ), $set( 'verify_google' ) ? ( $smap ? __( 'Verified, sitemap in robots.txt', 'yalla-lms' ) : __( 'Verified', 'yalla-lms' ) ) : __( 'Verification code not set', 'yalla-lms' ) ),
+			array( 'G', 'Google', $set( 'verify_google' ) || $gsk, $gsk ? __( 'Connected through Site Kit by Google', 'yalla-lms' ) : ( $set( 'verify_google' ) ? ( $smap ? __( 'Verified, sitemap in robots.txt', 'yalla-lms' ) : __( 'Verified', 'yalla-lms' ) ) : __( 'Verification code not set', 'yalla-lms' ) ) ),
 			array( 'B', 'Bing', $set( 'verify_bing' ), $set( 'verify_bing' ) ? ( $in ? __( 'Verified, instant indexing on', 'yalla-lms' ) : __( 'Verified', 'yalla-lms' ) ) : __( 'Verification code not set', 'yalla-lms' ) ),
 			array( 'Y!', 'Yahoo', $set( 'verify_bing' ) || $in, __( 'Uses Bing\'s index', 'yalla-lms' ) ),
 			array( 'D', 'DuckDuckGo', $set( 'verify_bing' ) || $in, __( 'Uses Bing\'s index and IndexNow', 'yalla-lms' ) ),

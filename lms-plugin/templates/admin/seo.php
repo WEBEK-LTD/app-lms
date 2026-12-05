@@ -18,6 +18,8 @@ use YallaLMS\Seo\Sitemap;
 use YallaLMS\Seo\Robots;
 use YallaLMS\Seo\Redirects;
 use YallaLMS\Seo\Index_Now;
+use YallaLMS\Seo\Analytics;
+use YallaLMS\Seo\Site_Kit;
 use YallaLMS\Seo\Auto;
 
 defined( 'ABSPATH' ) || exit;
@@ -662,9 +664,38 @@ switch ( $ys_tab ) :
 	/* ================================================================ ANALYTICS */
 	case 'analytics':
 		$ys_form_open( 'analytics', __( 'Measure visits with the tools you use. Each ID is checked before anything is added to the pages.', 'yalla-lms' ) );
+		if ( Site_Kit::active() ) {
+			// Site Kit by Google runs here: say where each Google tag comes from.
+			$ys_sk_lines = array();
+			foreach ( array(
+				'ga4' => 'Google Analytics',
+				'gtm' => 'Google Tag Manager',
+			) as $ys_k => $ys_name ) {
+				list( $ys_from, $ys_id ) = Analytics::source( $ys_k );
+				if ( 'site_kit_id' === $ys_from ) {
+					/* translators: 1: Google Analytics or Google Tag Manager, 2: its ID */
+					$ys_sk_lines[] = sprintf( __( 'Site Kit by Google is set up with %1$s (%2$s) but doesn’t add it itself, so Yalla SEO adds it.', 'yalla-lms' ), $ys_name, $ys_id );
+				}
+			}
+			if ( ! $ys_sk_lines && 'site_kit' !== Analytics::source( 'ga4' )[0] && 'site_kit' !== Analytics::source( 'gtm' )[0] ) {
+				$ys_sk_lines[] = __( 'Site Kit by Google runs on this site. Once Analytics or Tag Manager is set up in Site Kit, Yalla SEO uses it and doesn’t add the same tag twice.', 'yalla-lms' );
+			}
+			if ( $ys_sk_lines ) {
+				echo '<div class="yl-alert" role="status">' . UI::icon( 'info', 17 ) . '<span>' . implode( '<br>', array_map( 'esc_html', $ys_sk_lines ) ) . '</span></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static icon, escaped lines.
+			}
+		}
+		// Under each Google field: Site Kit adds this tag (the saved value is kept).
+		$ys_sk_note = function ( $key ) {
+			if ( 'site_kit' !== Analytics::source( $key )[0] ) {
+				return '';
+			}
+			return ' ' . ( 'ga4' === $key ? __( 'Google Analytics is added by Site Kit, so Yalla SEO doesn’t add it again.', 'yalla-lms' ) : __( 'Google Tag Manager is added by Site Kit, so Yalla SEO doesn’t add it again.', 'yalla-lms' ) );
+		};
+		$ys_sk_ga4  = Site_Kit::tag( 'ga4' );
+		$ys_sk_gtm  = Site_Kit::tag( 'gtm' );
 		$ys_section( __( 'Tags', 'yalla-lms' ) );
-		$ys_text( 'ga4', 'Google Analytics 4', __( 'Measurement ID, like G-XXXXXXXXXX.', 'yalla-lms' ), 'G-', true );
-		$ys_text( 'gtm', 'Google Tag Manager', __( 'Container ID, like GTM-XXXXXXX. Use it instead of the GA4 ID if Tag Manager loads Analytics.', 'yalla-lms' ), 'GTM-', true );
+		$ys_text( 'ga4', 'Google Analytics 4', __( 'Measurement ID, like G-XXXXXXXXXX.', 'yalla-lms' ) . ( '' !== $ys_sk_ga4['id'] && '' === $ys_sk_note( 'ga4' ) ? ' ' . __( 'Leave it empty to use the one from Site Kit.', 'yalla-lms' ) : '' ) . $ys_sk_note( 'ga4' ), '' !== $ys_sk_ga4['id'] ? $ys_sk_ga4['id'] : 'G-', true );
+		$ys_text( 'gtm', 'Google Tag Manager', __( 'Container ID, like GTM-XXXXXXX. Use it instead of the GA4 ID if Tag Manager loads Analytics.', 'yalla-lms' ) . ( '' !== $ys_sk_gtm['id'] && '' === $ys_sk_note( 'gtm' ) ? ' ' . __( 'Leave it empty to use the one from Site Kit.', 'yalla-lms' ) : '' ) . $ys_sk_note( 'gtm' ), '' !== $ys_sk_gtm['id'] ? $ys_sk_gtm['id'] : 'GTM-', true );
 		$ys_text( 'yandex_metrica', 'Yandex Metrica', __( 'Counter number.', 'yalla-lms' ), '', true );
 		$ys_text( 'clarity', 'Microsoft Clarity', __( 'Project ID (heatmaps and recordings).', 'yalla-lms' ), '', true );
 		$ys_section( __( 'Who is counted', 'yalla-lms' ) );

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla LMS 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yalla-lms\n"
-"POT-Creation-Date: 2026-12-04T18:14:17+00:00\n"
+"POT-Creation-Date: 2026-12-05T01:35:32+00:00\n"
 "PO-Revision-Date: 2026-12-01 05:48+0000\n"
 "Last-Translator: Yallapp\n"
 "Language-Team: Turkish\n"
@@ -82,7 +82,7 @@ msgstr ""
 #: includes/marketing/class-audience.php:291
 #: includes/seo/class-sitemap.php:532 templates/admin/instructors.php:63
 #: templates/admin/instructors.php:173 templates/admin/instructors.php:197
-#: templates/admin/seo.php:505
+#: templates/admin/seo.php:507
 msgid "Instructors"
 msgstr "Eğitmenler"
 
@@ -426,7 +426,7 @@ msgstr "Notlandırılan denemeler"
 msgid "Passed"
 msgstr "Geçti"
 
-#: includes/admin/class-seo-check.php:137 templates/admin/seo.php:258
+#: includes/admin/class-seo-check.php:137 templates/admin/seo.php:260
 msgid "No description"
 msgstr "Açıklama yok"
 
@@ -752,7 +752,7 @@ msgstr "Panel"
 #: templates/admin/campaigns.php:391 templates/admin/campaigns.php:399
 #: templates/admin/courses.php:87 templates/admin/instructors.php:97
 #: templates/admin/instructors.php:110 templates/admin/instructors.php:219
-#: templates/admin/memberships.php:145 templates/admin/seo.php:560
+#: templates/admin/memberships.php:145 templates/admin/seo.php:562
 #: templates/course/archive.php:35 templates/dashboard/page.php:106
 #: assets/js/blocks.js:18
 msgid "Courses"
@@ -854,7 +854,7 @@ msgid "Mobile App"
 msgstr "Mobil Uygulama"
 
 #: includes/admin/class-yalla-admin.php:345 templates/admin/demo.php:22
-#: templates/admin/seo.php:37 templates/admin/settings.php:178
+#: templates/admin/seo.php:39 templates/admin/settings.php:178
 #: templates/dashboard/page.php:71 templates/dashboard/page.php:110
 #: templates/dashboard/settings.php:53 assets/js/exam-builder.js:538
 msgid "Settings"
@@ -2473,8 +2473,8 @@ msgstr "%1$s · her biri en fazla %2$d MB · en fazla %3$d dosya"
 #: includes/courses/class-assignments.php:344
 #: includes/courses/class-learning.php:455
 #: includes/marketing/class-campaigns.php:1100
-#: includes/seo/class-metabox.php:294 templates/admin/seo.php:81
-#: templates/admin/seo.php:619 templates/admin/settings.php:467
+#: includes/seo/class-metabox.php:294 templates/admin/seo.php:83
+#: templates/admin/seo.php:621 templates/admin/settings.php:467
 #: templates/dashboard/wishlist.php:37 assets/js/cert-builder.js:94
 #: assets/js/course-builder.js:240 assets/js/course-builder.js:241
 #: assets/js/course-builder.js:248 assets/js/course-builder.js:412
@@ -2815,7 +2815,7 @@ msgstr "Silinmiş kullanıcı"
 #: includes/courses/class-community.php:213
 #: includes/notifications/class-store.php:130
 #: templates/admin/assignments.php:136 templates/admin/courses.php:203
-#: templates/admin/exams.php:220 templates/admin/seo.php:111
+#: templates/admin/exams.php:220 templates/admin/seo.php:113
 #: templates/admin/students.php:39
 #, php-format
 msgid "%s ago"
@@ -3862,7 +3862,7 @@ msgstr[1] "Öğrenci"
 #: templates/account/delete-public.php:53 templates/admin/campaigns.php:278
 #: templates/admin/campaigns.php:324
 #: templates/admin/exam-results-attempt.php:172
-#: templates/admin/instructors.php:188 templates/admin/seo.php:555
+#: templates/admin/instructors.php:188 templates/admin/seo.php:557
 #: templates/admin/team.php:147 templates/auth/card.php:68
 #: templates/certificate/page.php:210 templates/dashboard/settings.php:93
 #: templates/exam/page.php:695 assets/js/exam-builder.js:911
@@ -3871,7 +3871,7 @@ msgstr "E-posta"
 
 #: includes/exams/class-exam-admin.php:777
 #: includes/settings/schema-strings.php:153 templates/admin/campaigns.php:456
-#: templates/admin/exam-results-attempt.php:175 templates/admin/seo.php:556
+#: templates/admin/exam-results-attempt.php:175 templates/admin/seo.php:558
 #: templates/admin/students.php:240 templates/auth/card.php:69
 #: templates/exam/page.php:699 assets/js/exam-builder.js:912
 msgid "Phone"
@@ -3911,8 +3911,8 @@ msgstr "Yüzde"
 
 #: includes/exams/class-exam-admin.php:781
 #: includes/settings/schema-strings.php:472
-#: templates/admin/exam-results-attempt.php:207 templates/admin/seo.php:28
-#: templates/admin/seo.php:308
+#: templates/admin/exam-results-attempt.php:207 templates/admin/seo.php:30
+#: templates/admin/seo.php:310
 msgid "Keywords"
 msgstr "Anahtar kelimeler"
 
@@ -4258,8 +4258,8 @@ msgid "Something else"
 msgstr "Başka bir sorun"
 
 #: includes/exams/class-question-reports.php:70
-#: includes/seo/class-seo-admin.php:732 templates/admin/seo.php:216
-#: templates/admin/seo.php:523
+#: includes/seo/class-seo-admin.php:732 templates/admin/seo.php:218
+#: templates/admin/seo.php:525
 msgid "Open"
 msgstr "Açık"
 
@@ -5751,7 +5751,7 @@ msgstr "Kampanya silindi."
 msgid "Sending speed saved."
 msgstr "Gönderim hızı kaydedildi."
 
-#: includes/marketing/class-campaigns.php:1079 templates/admin/seo.php:554
+#: includes/marketing/class-campaigns.php:1079 templates/admin/seo.php:556
 #: assets/js/cert-builder.js:60 assets/js/cert-builder.js:282
 msgid "Logo"
 msgstr "Logo"
@@ -5950,7 +5950,7 @@ msgstr "Telefonda tam genişlik"
 
 #: includes/marketing/class-campaigns.php:1125
 #: includes/seo/class-metabox.php:95 includes/seo/class-metabox.php:293
-#: templates/admin/seo.php:81 templates/admin/settings.php:467
+#: templates/admin/seo.php:83 templates/admin/settings.php:467
 msgid "Choose image"
 msgstr "Görsel seç"
 
@@ -6041,7 +6041,7 @@ msgstr "Ne dedi"
 
 #: includes/marketing/class-campaigns.php:1146
 #: includes/settings/schema-strings.php:466
-#: templates/admin/memberships.php:122 templates/admin/seo.php:552
+#: templates/admin/memberships.php:122 templates/admin/seo.php:554
 #: templates/admin/translations-edit.php:101 assets/js/cert-builder.js:88
 #: assets/js/exam-builder.js:910 assets/js/exam-builder.js:1265
 msgid "Name"
@@ -7133,8 +7133,8 @@ msgid "Commission rate saved. It applies to sales from now on."
 msgstr "Komisyon oranı kaydedildi. Bundan sonraki satışlara uygulanır."
 
 #: includes/payments/class-marketplace.php:674
-#: templates/admin/exam-results.php:475 templates/admin/seo.php:536
-#: templates/admin/seo.php:587 templates/admin/seo.php:612
+#: templates/admin/exam-results.php:475 templates/admin/seo.php:538
+#: templates/admin/seo.php:589 templates/admin/seo.php:614
 #: assets/js/exam-builder.js:754 assets/js/exam-builder.js:1179
 #: assets/js/exam-builder.js:1222
 msgid "Type"
@@ -8137,7 +8137,7 @@ msgstr ""
 msgid "Filled by Auto SEO. Edit it and it becomes yours."
 msgstr "Otomatik SEO tarafından dolduruldu. Düzenlediğinizde sizin olur."
 
-#: includes/seo/class-metabox.php:180 templates/admin/seo.php:615
+#: includes/seo/class-metabox.php:180 templates/admin/seo.php:617
 msgid "auto"
 msgstr "otomatik"
 
@@ -8256,8 +8256,8 @@ msgstr "Sosyal medya görseli"
 msgid "1200 × 630 pixels works everywhere. Empty: the featured image."
 msgstr "1200 × 630 piksel her yerde uygundur. Boşsa: öne çıkan görsel."
 
-#: includes/seo/class-metabox.php:357 templates/admin/seo.php:29
-#: templates/admin/seo.php:205 assets/js/course-builder.js:428
+#: includes/seo/class-metabox.php:357 templates/admin/seo.php:31
+#: templates/admin/seo.php:207 assets/js/course-builder.js:428
 msgid "Search engines"
 msgstr "Arama motorları"
 
@@ -8274,7 +8274,7 @@ msgid "Learning paths"
 msgstr "Öğrenme yolları"
 
 #: includes/seo/class-robots.php:141 includes/settings/schema-strings.php:36
-#: templates/admin/seo.php:257 templates/notifications/list.php:54
+#: templates/admin/seo.php:259 templates/notifications/list.php:54
 msgid "Pages"
 msgstr "Sayfalar"
 
@@ -8291,8 +8291,8 @@ msgstr "Mağaza"
 msgid "Optional"
 msgstr "İsteğe bağlı"
 
-#: includes/seo/class-robots.php:175 templates/admin/seo.php:128
-#: templates/admin/seo.php:213 templates/admin/seo.php:499
+#: includes/seo/class-robots.php:175 templates/admin/seo.php:130
+#: templates/admin/seo.php:215 templates/admin/seo.php:501
 msgid "Sitemap"
 msgstr "Site haritası"
 
@@ -8425,7 +8425,7 @@ msgstr ""
 "Site haritası olmadan arama motorları yeni sayfaları çok daha yavaş bulur."
 
 #: includes/seo/class-seo-admin.php:583 includes/seo/class-seo-admin.php:626
-#: templates/admin/seo.php:133
+#: templates/admin/seo.php:135
 msgid "Turn on"
 msgstr "Aç"
 
@@ -8707,49 +8707,53 @@ msgstr "Analitik etiketi ayarlanmamış"
 msgid "Add Google Analytics, Tag Manager, Yandex Metrica or Clarity."
 msgstr "Google Analytics, Tag Manager, Yandex Metrica veya Clarity ekleyin."
 
-#: includes/seo/class-seo-admin.php:741 templates/admin/seo.php:594
+#: includes/seo/class-seo-admin.php:741 templates/admin/seo.php:596
 #: templates/admin/translations-texts.php:58
 #: templates/dashboard/settings.php:95 templates/dashboard/settings.php:112
 msgid "Add"
 msgstr "Ekle"
 
-#: includes/seo/class-seo-admin.php:776
+#: includes/seo/class-seo-admin.php:777
+msgid "Connected through Site Kit by Google"
+msgstr "Site Kit by Google üzerinden bağlı"
+
+#: includes/seo/class-seo-admin.php:777
 msgid "Verified, sitemap in robots.txt"
 msgstr "Doğrulandı, site haritası robots.txt dosyasında"
 
-#: includes/seo/class-seo-admin.php:776 includes/seo/class-seo-admin.php:777
-#: includes/seo/class-seo-admin.php:780 includes/seo/class-seo-admin.php:781
-#: includes/seo/class-seo-admin.php:782 includes/seo/class-seo-admin.php:783
+#: includes/seo/class-seo-admin.php:777 includes/seo/class-seo-admin.php:778
+#: includes/seo/class-seo-admin.php:781 includes/seo/class-seo-admin.php:782
+#: includes/seo/class-seo-admin.php:783 includes/seo/class-seo-admin.php:784
 msgid "Verified"
 msgstr "Doğrulandı"
 
-#: includes/seo/class-seo-admin.php:776 includes/seo/class-seo-admin.php:777
-#: includes/seo/class-seo-admin.php:780 includes/seo/class-seo-admin.php:781
-#: includes/seo/class-seo-admin.php:782
+#: includes/seo/class-seo-admin.php:777 includes/seo/class-seo-admin.php:778
+#: includes/seo/class-seo-admin.php:781 includes/seo/class-seo-admin.php:782
+#: includes/seo/class-seo-admin.php:783
 msgid "Verification code not set"
 msgstr "Doğrulama kodu ayarlanmamış"
 
-#: includes/seo/class-seo-admin.php:777 includes/seo/class-seo-admin.php:780
+#: includes/seo/class-seo-admin.php:778 includes/seo/class-seo-admin.php:781
 msgid "Verified, instant indexing on"
 msgstr "Doğrulandı, anında dizine ekleme açık"
 
-#: includes/seo/class-seo-admin.php:778
+#: includes/seo/class-seo-admin.php:779
 msgid "Uses Bing's index"
 msgstr "Bing’in dizinini kullanır"
 
-#: includes/seo/class-seo-admin.php:779
+#: includes/seo/class-seo-admin.php:780
 msgid "Uses Bing's index and IndexNow"
 msgstr "Bing’in dizinini ve IndexNow’u kullanır"
 
-#: includes/seo/class-seo-admin.php:781 includes/seo/class-seo-admin.php:782
+#: includes/seo/class-seo-admin.php:782 includes/seo/class-seo-admin.php:783
 msgid "Reached through IndexNow"
 msgstr "IndexNow üzerinden ulaşılır"
 
-#: includes/seo/class-seo-admin.php:783
+#: includes/seo/class-seo-admin.php:784
 msgid "Verified, link push on"
 msgstr "Doğrulandı, bağlantı gönderimi açık"
 
-#: includes/seo/class-seo-admin.php:783
+#: includes/seo/class-seo-admin.php:784
 msgid "Optional: for visitors in China"
 msgstr "İsteğe bağlı: Çin’deki ziyaretçiler için"
 
@@ -8769,7 +8773,7 @@ msgstr "Öğrenci soruları"
 msgid "Careers and outcomes"
 msgstr "Kariyerler ve sonuçlar"
 
-#: includes/seo/class-seo.php:158 templates/admin/seo.php:559
+#: includes/seo/class-seo.php:158 templates/admin/seo.php:561
 msgid "Places"
 msgstr "Yerler"
 
@@ -9360,7 +9364,7 @@ msgstr "Videolar"
 msgid "PDF files"
 msgstr "PDF dosyaları"
 
-#: includes/settings/schema-strings.php:145 templates/admin/seo.php:503
+#: includes/settings/schema-strings.php:145 templates/admin/seo.php:505
 #: assets/js/exam-builder.js:290
 msgid "Images"
 msgstr "Görseller"
@@ -9691,7 +9695,7 @@ msgstr ""
 "Kursların ve üyeliklerin WooCommerce üzerinden satışı ve fiyatların "
 "gösterildiği para birimi."
 
-#: includes/settings/schema-strings.php:228 templates/admin/seo.php:213
+#: includes/settings/schema-strings.php:228 templates/admin/seo.php:215
 msgid "Options"
 msgstr "Seçenekler"
 
@@ -12032,8 +12036,8 @@ msgstr ""
 msgid "Country"
 msgstr "Ülke"
 
-#: includes/settings/schema-strings.php:742 templates/admin/seo.php:237
-#: templates/admin/seo.php:442 templates/admin/seo.php:640
+#: includes/settings/schema-strings.php:742 templates/admin/seo.php:239
+#: templates/admin/seo.php:444 templates/admin/seo.php:642
 msgid "Address"
 msgstr "Adres"
 
@@ -12046,7 +12050,7 @@ msgstr "Şehir"
 msgid "Postcode"
 msgstr "Posta kodu"
 
-#: includes/settings/schema-strings.php:745 templates/admin/seo.php:544
+#: includes/settings/schema-strings.php:745 templates/admin/seo.php:546
 msgid "Company"
 msgstr "Şirket"
 
@@ -13603,11 +13607,11 @@ msgstr "İsteğe bağlı onay kutusu"
 msgid "Display text only"
 msgstr "Yalnızca metin göster"
 
-#: includes/settings/schema-strings.php:1073 templates/admin/seo.php:126
+#: includes/settings/schema-strings.php:1073 templates/admin/seo.php:128
 msgid "On"
 msgstr "Açık"
 
-#: includes/settings/schema-strings.php:1074 templates/admin/seo.php:117
+#: includes/settings/schema-strings.php:1074 templates/admin/seo.php:119
 msgid "Off"
 msgstr "Kapalı"
 
@@ -13842,8 +13846,8 @@ msgstr "Geç"
 
 #: templates/admin/assignments.php:53
 #: templates/admin/exam-results-attempt.php:119 templates/admin/qa.php:81
-#: templates/admin/qa.php:82 templates/admin/seo.php:237
-#: templates/admin/seo.php:442
+#: templates/admin/qa.php:82 templates/admin/seo.php:239
+#: templates/admin/seo.php:444
 msgid "Answer"
 msgstr "Cevap"
 
@@ -15154,7 +15158,7 @@ msgstr "Bunu yalnızca ekip görür."
 msgid "Save note"
 msgstr "Notu kaydet"
 
-#: templates/admin/exam-results.php:49 templates/admin/seo.php:26
+#: templates/admin/exam-results.php:49 templates/admin/seo.php:28
 #: templates/learn/page.php:167 assets/js/course-builder.js:402
 msgid "Overview"
 msgstr "Genel bakış"
@@ -15229,8 +15233,8 @@ msgstr "Denemelerde ara"
 msgid "Filter"
 msgstr "Filtrele"
 
-#: templates/admin/exam-results.php:266 templates/admin/seo.php:437
-#: templates/admin/seo.php:647 templates/exam/page.php:109
+#: templates/admin/exam-results.php:266 templates/admin/seo.php:439
+#: templates/admin/seo.php:649 templates/exam/page.php:109
 msgid "Clear"
 msgstr "Temizle"
 
@@ -15922,7 +15926,7 @@ msgstr[1] ""
 msgid "Keep as a draft (hidden from students)"
 msgstr "Taslak olarak tut (öğrencilerden gizli)"
 
-#: templates/admin/live.php:216 templates/admin/seo.php:92
+#: templates/admin/live.php:216 templates/admin/seo.php:94
 #: templates/admin/settings.php:479
 msgid "Save changes"
 msgstr "Değişiklikleri kaydet"
@@ -16056,8 +16060,8 @@ msgstr "Buradan veya kurs oluşturucudaki bir bölümden zamanlayın."
 msgid "Class"
 msgstr "Ders"
 
-#: templates/admin/live.php:319 templates/admin/seo.php:237
-#: templates/admin/seo.php:296 templates/admin/seo.php:442
+#: templates/admin/live.php:319 templates/admin/seo.php:239
+#: templates/admin/seo.php:298 templates/admin/seo.php:444
 msgid "When"
 msgstr "Ne zaman"
 
@@ -16176,7 +16180,7 @@ msgid "Years"
 msgstr "Yıl"
 
 #: templates/admin/memberships.php:167 templates/admin/memberships.php:209
-#: templates/admin/seo.php:208
+#: templates/admin/seo.php:210
 msgid "Not set"
 msgstr "Ayarlanmadı"
 
@@ -16503,58 +16507,58 @@ msgstr "Bu aralıkta notlandırılmış deneme yok"
 msgid "Attempts count once they are graded."
 msgstr "Denemeler notlandırıldıktan sonra sayılır."
 
-#: templates/admin/seo.php:27
+#: templates/admin/seo.php:29
 msgid "Auto SEO"
 msgstr "Otomatik SEO"
 
-#: templates/admin/seo.php:30
+#: templates/admin/seo.php:32
 msgid "Titles and descriptions"
 msgstr "Başlıklar ve açıklamalar"
 
-#: templates/admin/seo.php:31
+#: templates/admin/seo.php:33
 msgid "Social sharing"
 msgstr "Sosyal medyada paylaşım"
 
-#: templates/admin/seo.php:32
+#: templates/admin/seo.php:34
 msgid "Sitemaps"
 msgstr "Site haritaları"
 
-#: templates/admin/seo.php:33
+#: templates/admin/seo.php:35
 msgid "robots.txt and llms.txt"
 msgstr "robots.txt ve llms.txt"
 
-#: templates/admin/seo.php:34
+#: templates/admin/seo.php:36
 msgid "Structured data"
 msgstr "Yapılandırılmış veri"
 
-#: templates/admin/seo.php:35
+#: templates/admin/seo.php:37
 msgid "Redirects and 404"
 msgstr "Yönlendirmeler ve 404"
 
-#: templates/admin/seo.php:36
+#: templates/admin/seo.php:38
 msgid "Analytics"
 msgstr "Analitik"
 
-#: templates/admin/seo.php:92
+#: templates/admin/seo.php:94
 msgid "Search engines see the change the next time they visit."
 msgstr "Arama motorları değişikliği bir sonraki ziyaretlerinde görür."
 
-#: templates/admin/seo.php:114 templates/admin/seo.php:678
-#: templates/admin/seo.php:679
+#: templates/admin/seo.php:116 templates/admin/seo.php:709
+#: templates/admin/seo.php:710
 msgid "Yalla SEO"
 msgstr "Yalla SEO"
 
 #. translators: %s: plugin name
-#: templates/admin/seo.php:122
+#: templates/admin/seo.php:124
 #, php-format
 msgid "Beside %s"
 msgstr "%s ile birlikte"
 
-#: templates/admin/seo.php:133
+#: templates/admin/seo.php:135
 msgid "Yalla SEO is off"
 msgstr "Yalla SEO kapalı"
 
-#: templates/admin/seo.php:133
+#: templates/admin/seo.php:135
 msgid ""
 "No titles, descriptions, structured data, sitemaps, redirects or analytics "
 "come from it until it is on again."
@@ -16563,12 +16567,12 @@ msgstr ""
 "site haritası, yönlendirme veya analitik gelmez."
 
 #. translators: %s: plugin name
-#: templates/admin/seo.php:139
+#: templates/admin/seo.php:141
 #, php-format
 msgid "%s is active"
 msgstr "%s etkin"
 
-#: templates/admin/seo.php:142
+#: templates/admin/seo.php:144
 msgid ""
 "Yalla SEO leaves the page titles and descriptions, structured data, sitemaps"
 " and robots.txt to it, so nothing is printed twice. Redirects, the 404 log, "
@@ -16581,22 +16585,22 @@ msgstr ""
 "analitik ve Otomatik SEO çalışmaya devam eder. Bunu Ayarlar sekmesinden "
 "değiştirebilirsiniz."
 
-#: templates/admin/seo.php:147
+#: templates/admin/seo.php:149
 msgid "SEO tabs"
 msgstr "SEO sekmeleri"
 
 #. translators: %d: score
-#: templates/admin/seo.php:169
+#: templates/admin/seo.php:171
 #, php-format
 msgid "SEO health %d out of 100"
 msgstr "SEO sağlığı: 100 üzerinden %d"
 
-#: templates/admin/seo.php:174
+#: templates/admin/seo.php:176
 msgid "Site SEO health"
 msgstr "Site SEO sağlığı"
 
 #. translators: 1: checks passed, 2: all checks
-#: templates/admin/seo.php:178
+#: templates/admin/seo.php:180
 #, php-format
 msgid ""
 "%1$d of %2$d checks passed. Fix the ones at the top first: they matter most."
@@ -16604,16 +16608,16 @@ msgstr ""
 "%2$d kontrolden %1$d tanesi geçti. Önce en üsttekileri düzeltin: en "
 "önemlileri onlar."
 
-#: templates/admin/seo.php:205
+#: templates/admin/seo.php:207
 msgid "Codes"
 msgstr "Kodlar"
 
-#: templates/admin/seo.php:208
+#: templates/admin/seo.php:210
 msgid "Ready"
 msgstr "Hazır"
 
 #. translators: %s: number of addresses
-#: templates/admin/seo.php:225
+#: templates/admin/seo.php:227
 #, php-format
 msgid ""
 "%s addresses search engines are invited to read. Private and hidden pages "
@@ -16622,61 +16626,61 @@ msgstr ""
 "Arama motorlarının okumaya davet edildiği %s adres. Özel ve gizli sayfalar "
 "dahil edilmez."
 
-#: templates/admin/seo.php:229
+#: templates/admin/seo.php:231
 msgid "The sitemap is not served by Yalla SEO"
 msgstr "Site haritası Yalla SEO tarafından sunulmuyor"
 
-#: templates/admin/seo.php:229
+#: templates/admin/seo.php:231
 msgid "Turn it on on the Sitemaps tab."
 msgstr "Site haritaları sekmesinden açın."
 
 #. translators: %s: plugin name
-#: templates/admin/seo.php:229
+#: templates/admin/seo.php:231
 #, php-format
 msgid "%s serves it."
 msgstr "Bunu %s sunuyor."
 
-#: templates/admin/seo.php:234 templates/admin/seo.php:409
+#: templates/admin/seo.php:236 templates/admin/seo.php:411
 msgid "Instant indexing"
 msgstr "Anında dizine ekleme"
 
-#: templates/admin/seo.php:234
+#: templates/admin/seo.php:236
 msgid "All activity"
 msgstr "Tüm etkinlikler"
 
-#: templates/admin/seo.php:237 templates/admin/seo.php:442
+#: templates/admin/seo.php:239 templates/admin/seo.php:444
 msgid "Sent to"
 msgstr "Gönderildiği yer"
 
-#: templates/admin/seo.php:240 templates/admin/seo.php:445
+#: templates/admin/seo.php:242 templates/admin/seo.php:447
 msgid "error"
 msgstr "hata"
 
-#: templates/admin/seo.php:244 templates/admin/seo.php:449
+#: templates/admin/seo.php:246 templates/admin/seo.php:451
 msgid "Nothing sent yet"
 msgstr "Henüz bir şey gönderilmedi"
 
-#: templates/admin/seo.php:244 templates/admin/seo.php:449
+#: templates/admin/seo.php:246 templates/admin/seo.php:451
 msgid "New and changed pages are sent the moment you publish them."
 msgstr "Yeni ve değişen sayfalar, yayımladığınız anda gönderilir."
 
-#: templates/admin/seo.php:259
+#: templates/admin/seo.php:261
 msgid "No SEO title"
 msgstr "SEO başlığı yok"
 
-#: templates/admin/seo.php:260
+#: templates/admin/seo.php:262
 msgid "No focus keyword"
 msgstr "Odak anahtar kelime yok"
 
-#: templates/admin/seo.php:261
+#: templates/admin/seo.php:263
 msgid "Images without alt"
 msgstr "Alt metni olmayan görseller"
 
-#: templates/admin/seo.php:264
+#: templates/admin/seo.php:266
 msgid "Fill in what is missing"
 msgstr "Eksikleri doldur"
 
-#: templates/admin/seo.php:265
+#: templates/admin/seo.php:267
 msgid ""
 "Goes through every published page and image and fills only what is empty. "
 "What a person wrote is never changed; a value Auto SEO wrote is marked "
@@ -16686,71 +16690,71 @@ msgstr ""
 "doldurur. Bir kişinin yazdığı hiçbir zaman değiştirilmez; Otomatik SEO’nun "
 "yazdığı bir değer, biri onu düzenleyene kadar “otomatik” olarak işaretlenir."
 
-#: templates/admin/seo.php:266
+#: templates/admin/seo.php:268
 msgid "What to fill in"
 msgstr "Neler doldurulsun"
 
-#: templates/admin/seo.php:269 templates/admin/seo.php:306
+#: templates/admin/seo.php:271 templates/admin/seo.php:308
 msgid "SEO titles"
 msgstr "SEO başlıkları"
 
-#: templates/admin/seo.php:270 templates/admin/seo.php:307
+#: templates/admin/seo.php:272 templates/admin/seo.php:309
 msgid "Meta descriptions"
 msgstr "Meta açıklamaları"
 
-#: templates/admin/seo.php:271
+#: templates/admin/seo.php:273
 msgid "Keywords from the library"
 msgstr "Kütüphaneden anahtar kelimeler"
 
-#: templates/admin/seo.php:272 templates/admin/seo.php:309
+#: templates/admin/seo.php:274 templates/admin/seo.php:311
 msgid "Image alt text"
 msgstr "Görsel alt metni"
 
-#: templates/admin/seo.php:279
+#: templates/admin/seo.php:281
 msgid "Run Auto SEO now"
 msgstr "Otomatik SEO’yu şimdi çalıştır"
 
 #. translators: 1: time ago, 2: pages and images, 3: values filled
-#: templates/admin/seo.php:286
+#: templates/admin/seo.php:288
 #, php-format
 msgid "Last run %1$s: %2$d items checked, %3$d values filled."
 msgstr "Son çalıştırma %1$s: %2$d öğe kontrol edildi, %3$d değer dolduruldu."
 
-#: templates/admin/seo.php:295
+#: templates/admin/seo.php:297
 msgid "When Auto SEO runs by itself, and on what."
 msgstr "Otomatik SEO’nun ne zaman ve neler üzerinde kendiliğinden çalışacağı."
 
-#: templates/admin/seo.php:297
+#: templates/admin/seo.php:299
 msgid "When content is saved"
 msgstr "İçerik kaydedildiğinde"
 
-#: templates/admin/seo.php:297
+#: templates/admin/seo.php:299
 msgid "Fills what a page is missing each time it is saved."
 msgstr "Bir sayfa her kaydedildiğinde eksiklerini doldurur."
 
-#: templates/admin/seo.php:298
+#: templates/admin/seo.php:300
 msgid "When an image is uploaded"
 msgstr "Bir görsel yüklendiğinde"
 
-#: templates/admin/seo.php:298
+#: templates/admin/seo.php:300
 msgid ""
 "Alt text from the file name (my-course-cover.jpg becomes \"My course "
 "cover\")."
 msgstr "Dosya adından alt metin (kursum-kapak.jpg, “Kursum kapak” olur)."
 
-#: templates/admin/seo.php:299
+#: templates/admin/seo.php:301
 msgid "Once a day"
 msgstr "Günde bir kez"
 
-#: templates/admin/seo.php:299
+#: templates/admin/seo.php:301
 msgid "Goes over the whole site in the background."
 msgstr "Arka planda tüm siteyi tarar."
 
-#: templates/admin/seo.php:300
+#: templates/admin/seo.php:302
 msgid "What"
 msgstr "Ne"
 
-#: templates/admin/seo.php:301 templates/admin/seo.php:501
+#: templates/admin/seo.php:303 templates/admin/seo.php:503
 #: templates/admin/translations-edit.php:151
 #: templates/admin/translations-edit.php:163
 #: templates/admin/translations-edit.php:166
@@ -16758,11 +16762,11 @@ msgstr "Ne"
 msgid "Content"
 msgstr "İçerik"
 
-#: templates/admin/seo.php:304
+#: templates/admin/seo.php:306
 msgid "Fields"
 msgstr "Alanlar"
 
-#: templates/admin/seo.php:322
+#: templates/admin/seo.php:324
 msgid ""
 "The phrases your students type into search engines, one per line, grouped by"
 " what they want. Auto SEO gives each page the phrases it matches, one focus "
@@ -16772,32 +16776,32 @@ msgstr ""
 " istediklerine göre gruplanmış. Otomatik SEO her sayfaya eşleştiği ifadeleri"
 " verir; her sayfa için bir odak anahtar kelime."
 
-#: templates/admin/seo.php:331
+#: templates/admin/seo.php:333
 msgid "From your courses"
 msgstr "Kurslarınızdan"
 
-#: templates/admin/seo.php:333
+#: templates/admin/seo.php:335
 msgid ""
 "Course, learning path and category names the library does not hold yet."
 msgstr "Kütüphanede henüz bulunmayan kurs, öğrenme yolu ve kategori adları."
 
-#: templates/admin/seo.php:339
+#: templates/admin/seo.php:341
 msgid "Add them to \"Courses and topics\""
 msgstr "Bunları “Kurslar ve konular” grubuna ekle"
 
-#: templates/admin/seo.php:341
+#: templates/admin/seo.php:343
 msgid "Nothing to add"
 msgstr "Eklenecek bir şey yok"
 
-#: templates/admin/seo.php:341
+#: templates/admin/seo.php:343
 msgid "The library already holds every course, path and category name."
 msgstr "Kütüphanede tüm kurs, yol ve kategori adları zaten bulunuyor."
 
-#: templates/admin/seo.php:345
+#: templates/admin/seo.php:347
 msgid "Pages chasing the same phrase"
 msgstr "Aynı ifadeyi hedefleyen sayfalar"
 
-#: templates/admin/seo.php:347
+#: templates/admin/seo.php:349
 msgid ""
 "Two pages with one focus keyword compete with each other in search results. "
 "Give one of them another phrase."
@@ -16805,20 +16809,20 @@ msgstr ""
 "Aynı odak anahtar kelimeye sahip iki sayfa arama sonuçlarında birbiriyle "
 "rekabet eder. Bunlardan birine başka bir ifade verin."
 
-#: templates/admin/seo.php:362 templates/admin/settings.php:459
+#: templates/admin/seo.php:364 templates/admin/settings.php:459
 #: assets/js/course-builder.js:864 assets/js/exam-builder.js:304
 msgid "None"
 msgstr "Yok"
 
-#: templates/admin/seo.php:362
+#: templates/admin/seo.php:364
 msgid "Every focus keyword belongs to one page."
 msgstr "Her odak anahtar kelime tek bir sayfaya ait."
 
-#: templates/admin/seo.php:366
+#: templates/admin/seo.php:368
 msgid "Phrases no page targets yet"
 msgstr "Henüz hiçbir sayfanın hedeflemediği ifadeler"
 
-#: templates/admin/seo.php:368
+#: templates/admin/seo.php:370
 msgid ""
 "Each is a page you could write. \"Create a draft\" makes a post with the "
 "phrase as its focus keyword and an outline of headings to fill in."
@@ -16827,33 +16831,33 @@ msgstr ""
 "kelime olarak kullanan ve doldurulacak başlıklardan oluşan bir taslak plan "
 "içeren bir yazı oluşturur."
 
-#: templates/admin/seo.php:369 assets/js/exam-builder.js:966
+#: templates/admin/seo.php:371 assets/js/exam-builder.js:966
 msgid "Keyword"
 msgstr "Anahtar kelime"
 
-#: templates/admin/seo.php:369
+#: templates/admin/seo.php:371
 msgid "Group"
 msgstr "Grup"
 
-#: templates/admin/seo.php:375
+#: templates/admin/seo.php:377
 msgid "Create a draft"
 msgstr "Taslak oluştur"
 
-#: templates/admin/seo.php:388
+#: templates/admin/seo.php:390
 msgid "Every phrase has a page"
 msgstr "Her ifadenin bir sayfası var"
 
-#: templates/admin/seo.php:388
+#: templates/admin/seo.php:390
 msgid "The library is empty"
 msgstr "Kütüphane boş"
 
-#: templates/admin/seo.php:388
+#: templates/admin/seo.php:390
 msgid "Add phrases above to see which ones still need a page."
 msgstr ""
 "Hangilerinin hâlâ bir sayfaya ihtiyacı olduğunu görmek için yukarıya "
 "ifadeler ekleyin."
 
-#: templates/admin/seo.php:396
+#: templates/admin/seo.php:398
 msgid ""
 "Prove to each search engine that the site is yours, so you can see your "
 "pages, searches and problems in its tools. Paste the code, or the whole meta"
@@ -16863,17 +16867,17 @@ msgstr ""
 "görebilmek için sitenin size ait olduğunu kanıtlayın. Kodu veya meta "
 "etiketinin tamamını yapıştırın."
 
-#: templates/admin/seo.php:397
+#: templates/admin/seo.php:399
 msgid "Verification codes"
 msgstr "Doğrulama kodları"
 
-#: templates/admin/seo.php:398
+#: templates/admin/seo.php:400
 msgid ""
 "search.google.com/search-console › Add property › URL prefix › HTML tag."
 msgstr ""
 "search.google.com/search-console › Mülk ekle › URL öneki › HTML etiketi."
 
-#: templates/admin/seo.php:399
+#: templates/admin/seo.php:401
 msgid ""
 "bing.com/webmasters › Add a site › HTML Meta Tag. Bing's index also serves "
 "Yahoo and DuckDuckGo."
@@ -16881,18 +16885,18 @@ msgstr ""
 "bing.com/webmasters › Site ekle › HTML Meta Etiketi. Bing’in dizini Yahoo ve"
 " DuckDuckGo’ya da hizmet verir."
 
-#: templates/admin/seo.php:400
+#: templates/admin/seo.php:402
 msgid "webmaster.yandex.com › Add site › Meta tag."
 msgstr "webmaster.yandex.com › Site ekle › Meta etiketi."
 
-#: templates/admin/seo.php:401
+#: templates/admin/seo.php:403
 msgid ""
 "ziyuan.baidu.com › Site verification › HTML tag. For visitors in China."
 msgstr ""
 "ziyuan.baidu.com › Site doğrulama › HTML etiketi. Çin’deki ziyaretçiler "
 "için."
 
-#: templates/admin/seo.php:402
+#: templates/admin/seo.php:404
 msgid ""
 "searchadvisor.naver.com › Site registration › HTML tag. For visitors in "
 "Korea."
@@ -16900,7 +16904,7 @@ msgstr ""
 "searchadvisor.naver.com › Site kaydı › HTML etiketi. Kore’deki ziyaretçiler "
 "için."
 
-#: templates/admin/seo.php:403
+#: templates/admin/seo.php:405
 msgid ""
 "search.seznam.cz/wmt › Add site › Meta tag. For visitors in the Czech "
 "Republic."
@@ -16908,26 +16912,26 @@ msgstr ""
 "search.seznam.cz/wmt › Site ekle › Meta etiketi. Çek Cumhuriyeti’ndeki "
 "ziyaretçiler için."
 
-#: templates/admin/seo.php:404
+#: templates/admin/seo.php:406
 msgid "Pinterest › Settings › Claimed accounts › Website › HTML tag."
 msgstr ""
 "Pinterest › Ayarlar › Talep edilen hesaplar › Web sitesi › HTML etiketi."
 
-#: templates/admin/seo.php:405
+#: templates/admin/seo.php:407
 msgid "Meta Business Suite › Brand safety › Domains › Meta tag."
 msgstr "Meta Business Suite › Marka güvenliği › Alan adları › Meta etiketi."
 
-#: templates/admin/seo.php:407
+#: templates/admin/seo.php:409
 msgid "Other meta tags"
 msgstr "Diğer meta etiketleri"
 
-#: templates/admin/seo.php:407
+#: templates/admin/seo.php:409
 msgid "Any other verification <meta> tag, as given. Only meta tags are kept."
 msgstr ""
 "Verildiği haliyle diğer doğrulama <meta> etiketleri. Yalnızca meta "
 "etiketleri saklanır."
 
-#: templates/admin/seo.php:409
+#: templates/admin/seo.php:411
 msgid ""
 "IndexNow tells Bing, Yandex, Seznam, Naver and Yep about a page the moment "
 "it is published, changed or removed; Yahoo and DuckDuckGo read Bing's index."
@@ -16937,50 +16941,50 @@ msgstr ""
 "değiştiği veya kaldırıldığı anda bildirir; Yahoo ve DuckDuckGo, Bing’in "
 "dizinini okur. Google ise site haritasını okur."
 
-#: templates/admin/seo.php:410
+#: templates/admin/seo.php:412
 msgid "IndexNow"
 msgstr "IndexNow"
 
-#: templates/admin/seo.php:411
+#: templates/admin/seo.php:413
 msgid "When a page is published"
 msgstr "Bir sayfa yayımlandığında"
 
-#: templates/admin/seo.php:412
+#: templates/admin/seo.php:414
 msgid "When a page changes"
 msgstr "Bir sayfa değiştiğinde"
 
-#: templates/admin/seo.php:413
+#: templates/admin/seo.php:415
 msgid "When a page is removed"
 msgstr "Bir sayfa kaldırıldığında"
 
-#: templates/admin/seo.php:414
+#: templates/admin/seo.php:416
 msgid "Baidu link push token"
 msgstr "Baidu bağlantı gönderimi token’ı"
 
-#: templates/admin/seo.php:414
+#: templates/admin/seo.php:416
 msgid ""
 "ziyuan.baidu.com › Resource submission › API submission: the token= part of "
 "the address."
 msgstr ""
 "ziyuan.baidu.com › Kaynak gönderimi › API gönderimi: adresteki token= kısmı."
 
-#: templates/admin/seo.php:419
+#: templates/admin/seo.php:421
 msgid "Send pages now"
 msgstr "Sayfaları şimdi gönder"
 
-#: templates/admin/seo.php:420
+#: templates/admin/seo.php:422
 msgid "IndexNow key"
 msgstr "IndexNow anahtarı"
 
-#: templates/admin/seo.php:420
+#: templates/admin/seo.php:422
 msgid "Key file"
 msgstr "Anahtar dosyası"
 
-#: templates/admin/seo.php:420
+#: templates/admin/seo.php:422
 msgid "New key"
 msgstr "Yeni anahtar"
 
-#: templates/admin/seo.php:420
+#: templates/admin/seo.php:422
 msgid ""
 "Make a new key? Search engines check the new one the next time an address is"
 " sent."
@@ -16988,33 +16992,33 @@ msgstr ""
 "Yeni bir anahtar oluşturulsun mu? Arama motorları yeni anahtarı bir sonraki "
 "adres gönderiminde kontrol eder."
 
-#: templates/admin/seo.php:422
+#: templates/admin/seo.php:424
 msgid "Send every page in the sitemap"
 msgstr "Site haritasındaki tüm sayfaları gönder"
 
-#: templates/admin/seo.php:423
+#: templates/admin/seo.php:425
 msgid "Useful after a launch or a big change. Up to 10,000 addresses."
 msgstr ""
 "Bir lansmandan veya büyük bir değişiklikten sonra işe yarar. En fazla 10.000"
 " adres."
 
-#: templates/admin/seo.php:427
+#: templates/admin/seo.php:429
 msgid "Send some addresses"
 msgstr "Bazı adresleri gönder"
 
-#: templates/admin/seo.php:427
+#: templates/admin/seo.php:429
 msgid "Addresses of this site, one per line."
 msgstr "Bu sitenin adresleri, her satıra bir tane."
 
-#: templates/admin/seo.php:429
+#: templates/admin/seo.php:431
 msgid "Send"
 msgstr "Gönder"
 
-#: templates/admin/seo.php:434
+#: templates/admin/seo.php:436
 msgid "Activity"
 msgstr "Etkinlik"
 
-#: templates/admin/seo.php:457
+#: templates/admin/seo.php:459
 msgid ""
 "How pages are named in search results and browser tabs, and which pages stay"
 " out of search."
@@ -17022,62 +17026,62 @@ msgstr ""
 "Sayfaların arama sonuçlarında ve tarayıcı sekmelerinde nasıl adlandırıldığı "
 "ve hangi sayfaların aramaların dışında kaldığı."
 
-#: templates/admin/seo.php:458
+#: templates/admin/seo.php:460
 msgid "Home page"
 msgstr "Ana sayfa"
 
-#: templates/admin/seo.php:459
+#: templates/admin/seo.php:461
 msgid "Home page title"
 msgstr "Ana sayfa başlığı"
 
-#: templates/admin/seo.php:459
+#: templates/admin/seo.php:461
 msgid "Empty: the site name and tagline."
 msgstr "Boşsa: site adı ve sloganı."
 
-#: templates/admin/seo.php:460
+#: templates/admin/seo.php:462
 msgid "Home page description"
 msgstr "Ana sayfa açıklaması"
 
-#: templates/admin/seo.php:460
+#: templates/admin/seo.php:462
 msgid "About 150 characters: what students learn here and why with you."
 msgstr ""
 "Yaklaşık 150 karakter: öğrencilerin burada ne öğrendiği ve neden sizinle "
 "öğrenmeleri gerektiği."
 
-#: templates/admin/seo.php:461
+#: templates/admin/seo.php:463
 msgid "Separator"
 msgstr "Ayırıcı"
 
-#: templates/admin/seo.php:461
+#: templates/admin/seo.php:463
 msgid "Between a page title and the site name."
 msgstr "Sayfa başlığı ile site adı arasında."
 
-#: templates/admin/seo.php:462
+#: templates/admin/seo.php:464
 msgid "Title templates"
 msgstr "Başlık şablonları"
 
-#: templates/admin/seo.php:462
+#: templates/admin/seo.php:464
 msgid "Used when a page has no SEO title of its own. Variables:"
 msgstr ""
 "Bir sayfanın kendine ait SEO başlığı olmadığında kullanılır. Değişkenler:"
 
-#: templates/admin/seo.php:469 templates/admin/seo.php:502
+#: templates/admin/seo.php:471 templates/admin/seo.php:504
 msgid "Categories and tags"
 msgstr "Kategoriler ve etiketler"
 
-#: templates/admin/seo.php:470
+#: templates/admin/seo.php:472
 msgid "Lists (course list, shop)"
 msgstr "Listeler (kurs listesi, mağaza)"
 
-#: templates/admin/seo.php:471
+#: templates/admin/seo.php:473
 msgid "Instructors and authors"
 msgstr "Eğitmenler ve yazarlar"
 
-#: templates/admin/seo.php:472
+#: templates/admin/seo.php:474
 msgid "Keep out of search results"
 msgstr "Arama sonuçlarının dışında tut"
 
-#: templates/admin/seo.php:472
+#: templates/admin/seo.php:474
 msgid ""
 "These pages stay reachable; search engines only leave them out. Lessons, "
 "exams, the student dashboard, cart and checkout are always left out."
@@ -17086,44 +17090,44 @@ msgstr ""
 "dışarıda bırakır. Dersler, sınavlar, öğrenci paneli, sepet ve ödeme her "
 "zaman dışarıda bırakılır."
 
-#: templates/admin/seo.php:473
+#: templates/admin/seo.php:475
 msgid "Search results pages"
 msgstr "Arama sonuçları sayfaları"
 
-#: templates/admin/seo.php:474
+#: templates/admin/seo.php:476
 msgid "Media pages (they lead to the file instead)"
 msgstr "Medya sayfaları (bunun yerine dosyaya giderler)"
 
-#: templates/admin/seo.php:475 templates/admin/seo.php:665
+#: templates/admin/seo.php:477 templates/admin/seo.php:696
 #: assets/js/exam-builder.js:231
 msgid "Tags"
 msgstr "Etiketler"
 
-#: templates/admin/seo.php:476
+#: templates/admin/seo.php:478
 msgid "Blog categories"
 msgstr "Blog kategorileri"
 
-#: templates/admin/seo.php:477
+#: templates/admin/seo.php:479
 msgid "Empty categories"
 msgstr "Boş kategoriler"
 
-#: templates/admin/seo.php:478
+#: templates/admin/seo.php:480
 msgid "Author pages of the blog"
 msgstr "Blogun yazar sayfaları"
 
-#: templates/admin/seo.php:478
+#: templates/admin/seo.php:480
 msgid "Instructor profiles are not affected."
 msgstr "Eğitmen profilleri etkilenmez."
 
-#: templates/admin/seo.php:479
+#: templates/admin/seo.php:481
 msgid "Date archives"
 msgstr "Tarih arşivleri"
 
-#: templates/admin/seo.php:480
+#: templates/admin/seo.php:482
 msgid "Page 2 and later of lists"
 msgstr "Listelerin 2. ve sonraki sayfaları"
 
-#: templates/admin/seo.php:486
+#: templates/admin/seo.php:488
 msgid ""
 "What a link to the site looks like on Facebook, WhatsApp, LinkedIn, X and "
 "Telegram. Each page can have its own title, text and image in its SEO box."
@@ -17132,47 +17136,47 @@ msgstr ""
 "Telegram’da nasıl göründüğü. Her sayfa, SEO kutusunda kendi başlığına, "
 "metnine ve görseline sahip olabilir."
 
-#: templates/admin/seo.php:487
+#: templates/admin/seo.php:489
 msgid "Default image"
 msgstr "Varsayılan görsel"
 
-#: templates/admin/seo.php:488
+#: templates/admin/seo.php:490
 msgid "Sharing image"
 msgstr "Paylaşım görseli"
 
-#: templates/admin/seo.php:488
+#: templates/admin/seo.php:490
 msgid "For pages without an image of their own. 1200 × 630 pixels."
 msgstr "Kendi görseli olmayan sayfalar için. 1200 × 630 piksel."
 
-#: templates/admin/seo.php:489
+#: templates/admin/seo.php:491
 msgid "Accounts"
 msgstr "Hesaplar"
 
-#: templates/admin/seo.php:490
+#: templates/admin/seo.php:492
 msgid "X (Twitter) account"
 msgstr "X (Twitter) hesabı"
 
-#: templates/admin/seo.php:490
+#: templates/admin/seo.php:492
 msgid "The @name of the site's account."
 msgstr "Sitenin hesabının @adı."
 
-#: templates/admin/seo.php:491
+#: templates/admin/seo.php:493
 msgid "Facebook page"
 msgstr "Facebook sayfası"
 
-#: templates/admin/seo.php:491
+#: templates/admin/seo.php:493
 msgid "The page's address."
 msgstr "Sayfanın adresi."
 
-#: templates/admin/seo.php:492
+#: templates/admin/seo.php:494
 msgid "Facebook app ID"
 msgstr "Facebook uygulama ID’si"
 
-#: templates/admin/seo.php:492
+#: templates/admin/seo.php:494
 msgid "Optional: for Facebook's sharing reports."
 msgstr "İsteğe bağlı: Facebook’un paylaşım raporları için."
 
-#: templates/admin/seo.php:498
+#: templates/admin/seo.php:500
 msgid ""
 "The XML sitemaps list every public page for search engines, with their "
 "images and course videos. They replace WordPress's own and are listed in "
@@ -17182,38 +17186,38 @@ msgstr ""
 "görselleri ve kurs videolarıyla birlikte listeler. WordPress’in kendi site "
 "haritalarının yerini alır ve robots.txt dosyasında listelenir."
 
-#: templates/admin/seo.php:500
+#: templates/admin/seo.php:502
 msgid "XML sitemaps"
 msgstr "XML site haritaları"
 
-#: templates/admin/seo.php:503
+#: templates/admin/seo.php:505
 msgid "Each page's images, for image search."
 msgstr "Görsel arama için her sayfanın görselleri."
 
-#: templates/admin/seo.php:504
+#: templates/admin/seo.php:506
 msgid "Course videos"
 msgstr "Kurs videoları"
 
-#: templates/admin/seo.php:504
+#: templates/admin/seo.php:506
 msgid "Each course's introduction video, for video search."
 msgstr "Video arama için her kursun tanıtım videosu."
 
-#: templates/admin/seo.php:505
+#: templates/admin/seo.php:507
 msgid "Public instructor profiles."
 msgstr "Herkese açık eğitmen profilleri."
 
-#: templates/admin/seo.php:506
+#: templates/admin/seo.php:508
 msgid "Leave out"
 msgstr "Dışarıda bırak"
 
-#: templates/admin/seo.php:506
+#: templates/admin/seo.php:508
 msgid ""
 "Page IDs, separated by commas. A page set to noindex is left out by itself."
 msgstr ""
 "Virgülle ayrılmış sayfa ID’leri. Dizine eklenmesin (noindex) olarak "
 "ayarlanmış bir sayfa zaten dışarıda bırakılır."
 
-#: templates/admin/seo.php:512
+#: templates/admin/seo.php:514
 msgid ""
 "robots.txt tells crawlers where not to go; llms.txt is a short guide to the "
 "site for assistants and answer engines."
@@ -17221,32 +17225,32 @@ msgstr ""
 "robots.txt tarayıcılara nereye girmeyeceklerini söyler; llms.txt asistanlar "
 "ve yanıt motorları için siteye dair kısa bir rehberdir."
 
-#: templates/admin/seo.php:514
+#: templates/admin/seo.php:516
 msgid "Keep crawlers out of private pages"
 msgstr "Tarayıcıları (botları) özel sayfalardan uzak tut"
 
-#: templates/admin/seo.php:514
+#: templates/admin/seo.php:516
 msgid ""
 "Cart, checkout, account, the student dashboard, sign-in and search results."
 msgstr "Sepet, ödeme, hesap, öğrenci paneli, giriş ve arama sonuçları."
 
-#: templates/admin/seo.php:515
+#: templates/admin/seo.php:517
 msgid "Turn away crawlers that collect pages for model training"
 msgstr "Model eğitimi için sayfa toplayan tarayıcıları engelle"
 
-#: templates/admin/seo.php:515
+#: templates/admin/seo.php:517
 msgid "Blocks: "
 msgstr "Engellenenler: "
 
-#: templates/admin/seo.php:515
+#: templates/admin/seo.php:517
 msgid "Search assistants stay open: "
 msgstr "Arama asistanları açık kalır: "
 
-#: templates/admin/seo.php:516
+#: templates/admin/seo.php:518
 msgid "Custom robots.txt"
 msgstr "Özel robots.txt"
 
-#: templates/admin/seo.php:516
+#: templates/admin/seo.php:518
 msgid ""
 "Replaces the automatic file. Leave empty to use the automatic one "
 "(recommended)."
@@ -17254,35 +17258,35 @@ msgstr ""
 "Otomatik dosyanın yerini alır. Otomatik dosyayı kullanmak için boş bırakın "
 "(önerilir)."
 
-#: templates/admin/seo.php:518
+#: templates/admin/seo.php:520
 msgid "llms.txt"
 msgstr "llms.txt"
 
-#: templates/admin/seo.php:518
+#: templates/admin/seo.php:520
 msgid ""
 "Lists your courses, learning paths and main pages with a line about each."
 msgstr ""
 "Kurslarınızı, öğrenme yollarınızı ve ana sayfalarınızı her biri hakkında "
 "birer satırla listeler."
 
-#: templates/admin/seo.php:519
+#: templates/admin/seo.php:521
 msgid "Introduction"
 msgstr "Giriş"
 
-#: templates/admin/seo.php:519
+#: templates/admin/seo.php:521
 msgid ""
 "One or two sentences about the academy. Empty: the home page description."
 msgstr "Akademi hakkında bir veya iki cümle. Boşsa: ana sayfa açıklaması."
 
-#: templates/admin/seo.php:523
+#: templates/admin/seo.php:525
 msgid "The robots.txt served now"
 msgstr "Şu anda sunulan robots.txt"
 
-#: templates/admin/seo.php:526
+#: templates/admin/seo.php:528
 msgid "Open llms.txt"
 msgstr "llms.txt dosyasını aç"
 
-#: templates/admin/seo.php:534
+#: templates/admin/seo.php:536
 msgid ""
 "Who runs the site, for Google's knowledge panel and the structured data of "
 "every page. Courses, learning paths, articles, instructors and breadcrumbs "
@@ -17292,67 +17296,67 @@ msgstr ""
 "kimin yönettiği. Kurslar, öğrenme yolları, makaleler, eğitmenler ve içerik "
 "haritaları (breadcrumb) kendiliğinden tanımlanır."
 
-#: templates/admin/seo.php:535 templates/admin/seo.php:539
+#: templates/admin/seo.php:537 templates/admin/seo.php:541
 msgid "Organisation"
 msgstr "Kuruluş"
 
-#: templates/admin/seo.php:538
+#: templates/admin/seo.php:540
 msgid "Educational organisation (academy)"
 msgstr "Eğitim kuruluşu (akademi)"
 
-#: templates/admin/seo.php:540
+#: templates/admin/seo.php:542
 msgid "College or university"
 msgstr "Kolej veya üniversite"
 
-#: templates/admin/seo.php:541
+#: templates/admin/seo.php:543
 msgid "School"
 msgstr "Okul"
 
-#: templates/admin/seo.php:542
+#: templates/admin/seo.php:544
 msgid "High school"
 msgstr "Lise"
 
-#: templates/admin/seo.php:543
+#: templates/admin/seo.php:545
 msgid "Local business"
 msgstr "Yerel işletme"
 
-#: templates/admin/seo.php:545
+#: templates/admin/seo.php:547
 msgid "Online business"
 msgstr "Online işletme"
 
-#: templates/admin/seo.php:546
+#: templates/admin/seo.php:548
 msgid "A person (a single teacher)"
 msgstr "Bir kişi (tek bir öğretmen)"
 
-#: templates/admin/seo.php:552
+#: templates/admin/seo.php:554
 msgid "Empty: the site name."
 msgstr "Boşsa: site adı."
 
-#: templates/admin/seo.php:553
+#: templates/admin/seo.php:555
 msgid "Legal name"
 msgstr "Resmî ad"
 
-#: templates/admin/seo.php:554
+#: templates/admin/seo.php:556
 msgid "Square or wide, at least 112 pixels. Empty: the site logo."
 msgstr "Kare veya geniş, en az 112 piksel. Boşsa: site logosu."
 
-#: templates/admin/seo.php:556
+#: templates/admin/seo.php:558
 msgid "With the country code: +20 100 000 0000."
 msgstr "Ülke koduyla birlikte: +20 100 000 0000."
 
-#: templates/admin/seo.php:557
+#: templates/admin/seo.php:559
 msgid "Founded"
 msgstr "Kuruluş tarihi"
 
-#: templates/admin/seo.php:557
+#: templates/admin/seo.php:559
 msgid "Year, or year-month-day."
 msgstr "Yıl veya yıl-ay-gün."
 
-#: templates/admin/seo.php:558
+#: templates/admin/seo.php:560
 msgid "Profiles elsewhere"
 msgstr "Diğer profiller"
 
-#: templates/admin/seo.php:558
+#: templates/admin/seo.php:560
 msgid ""
 "Addresses of your pages on Facebook, Instagram, YouTube, LinkedIn, TikTok "
 "and others, one per line."
@@ -17360,7 +17364,7 @@ msgstr ""
 "Facebook, Instagram, YouTube, LinkedIn, TikTok ve diğer platformlardaki "
 "sayfalarınızın adresleri, her satıra bir tane."
 
-#: templates/admin/seo.php:559
+#: templates/admin/seo.php:561
 msgid ""
 "One per line: Name | Street | City | Region | Postcode | Country code. Leave"
 " empty for an online-only academy."
@@ -17368,61 +17372,61 @@ msgstr ""
 "Her satıra bir tane: Ad | Sokak | Şehir | Bölge | Posta kodu | Ülke kodu. "
 "Yalnızca online bir akademi için boş bırakın."
 
-#: templates/admin/seo.php:563
+#: templates/admin/seo.php:565
 msgid "How courses are taught"
 msgstr "Kursların nasıl verildiği"
 
-#: templates/admin/seo.php:565 templates/learn/live-item.php:28
+#: templates/admin/seo.php:567 templates/learn/live-item.php:28
 msgid "Online"
 msgstr "Çevrimiçi"
 
-#: templates/admin/seo.php:566
+#: templates/admin/seo.php:568
 msgid "In person"
 msgstr "Yüz yüze"
 
-#: templates/admin/seo.php:567 assets/js/exam-builder.js:880
+#: templates/admin/seo.php:569 assets/js/exam-builder.js:880
 msgid "Both"
 msgstr "İkisi de"
 
-#: templates/admin/seo.php:569
+#: templates/admin/seo.php:571
 msgid "Shown in Google's course results."
 msgstr "Google’ın kurs sonuçlarında gösterilir."
 
-#: templates/admin/seo.php:583
+#: templates/admin/seo.php:585
 msgid "Add a redirect"
 msgstr "Yönlendirme ekle"
 
-#: templates/admin/seo.php:585 templates/admin/seo.php:612
+#: templates/admin/seo.php:587 templates/admin/seo.php:614
 msgctxt "redirect: old address"
 msgid "From"
 msgstr "Kaynak"
 
-#: templates/admin/seo.php:586 templates/admin/seo.php:612
+#: templates/admin/seo.php:588 templates/admin/seo.php:614
 msgctxt "redirect: new address"
 msgid "To"
 msgstr "Hedef"
 
-#: templates/admin/seo.php:588
+#: templates/admin/seo.php:590
 msgid "301 Moved for good"
 msgstr "301 Kalıcı olarak taşındı"
 
-#: templates/admin/seo.php:589
+#: templates/admin/seo.php:591
 msgid "302 Moved for now"
 msgstr "302 Geçici olarak taşındı"
 
-#: templates/admin/seo.php:590
+#: templates/admin/seo.php:592
 msgid "307 Moved for now (keeps the method)"
 msgstr "307 Geçici olarak taşındı (yöntemi korur)"
 
-#: templates/admin/seo.php:591
+#: templates/admin/seo.php:593
 msgid "308 Moved for good (keeps the method)"
 msgstr "308 Kalıcı olarak taşındı (yöntemi korur)"
 
-#: templates/admin/seo.php:592
+#: templates/admin/seo.php:594
 msgid "410 Gone"
 msgstr "410 Kaldırıldı"
 
-#: templates/admin/seo.php:596
+#: templates/admin/seo.php:598
 msgid ""
 "A path of this site or a full address. End \"From\" with * for everything "
 "under it: /old/* to /new/* keeps the rest of the address. Campaign tags "
@@ -17433,16 +17437,16 @@ msgstr ""
 "Kampanya etiketleri (utm_…) ziyaretçiyle birlikte taşınır."
 
 #. translators: %d: number of redirects
-#: templates/admin/seo.php:602
+#: templates/admin/seo.php:604
 #, php-format
 msgid "Redirects (%d)"
 msgstr "Yönlendirmeler (%d)"
 
-#: templates/admin/seo.php:604
+#: templates/admin/seo.php:606
 msgid "Straighten chains"
 msgstr "Zincirleri düzleştir"
 
-#: templates/admin/seo.php:609
+#: templates/admin/seo.php:611
 msgid ""
 "When a published page's address changes, a 301 from the old address is added"
 " here by itself (marked \"auto\"); it only works while nothing else lives at"
@@ -17452,89 +17456,89 @@ msgstr ""
 "yönlendirmesi buraya kendiliğinden eklenir (“otomatik” olarak işaretlenir); "
 "yalnızca eski adreste başka bir şey bulunmadığı sürece çalışır."
 
-#: templates/admin/seo.php:612
+#: templates/admin/seo.php:614
 msgid "Visits"
 msgstr "Ziyaretler"
 
-#: templates/admin/seo.php:619
+#: templates/admin/seo.php:621
 msgid "Remove this redirect?"
 msgstr "Bu yönlendirme kaldırılsın mı?"
 
-#: templates/admin/seo.php:624
+#: templates/admin/seo.php:626
 msgid "No redirects yet"
 msgstr "Henüz yönlendirme yok"
 
-#: templates/admin/seo.php:624
+#: templates/admin/seo.php:626
 msgid "Add one when a page moves, so visitors and search engines follow it."
 msgstr ""
 "Bir sayfa taşındığında ekleyin; böylece ziyaretçiler ve arama motorları onu "
 "takip eder."
 
 #. translators: %d: number of addresses
-#: templates/admin/seo.php:631
+#: templates/admin/seo.php:633
 #, php-format
 msgid "Missing pages asked for (%d)"
 msgstr "İstenen eksik sayfalar (%d)"
 
-#: templates/admin/seo.php:633
+#: templates/admin/seo.php:635
 msgid "Clear all"
 msgstr "Tümünü temizle"
 
-#: templates/admin/seo.php:633
+#: templates/admin/seo.php:635
 msgid "Clear the whole list?"
 msgstr "Listenin tamamı temizlensin mi?"
 
-#: templates/admin/seo.php:638
+#: templates/admin/seo.php:640
 msgid "The 404 monitor is off."
 msgstr "404 izleyici kapalı."
 
-#: templates/admin/seo.php:640
+#: templates/admin/seo.php:642
 msgid "Times"
 msgstr "Kez"
 
-#: templates/admin/seo.php:640
+#: templates/admin/seo.php:642
 msgid "Last"
 msgstr "Son"
 
-#: templates/admin/seo.php:640
+#: templates/admin/seo.php:642
 msgid "Came from"
 msgstr "Geldiği yer"
 
-#: templates/admin/seo.php:647
+#: templates/admin/seo.php:649
 msgid "Redirect"
 msgstr "Yönlendir"
 
-#: templates/admin/seo.php:652
+#: templates/admin/seo.php:654
 msgid "Nothing missing"
 msgstr "Eksik bir şey yok"
 
-#: templates/admin/seo.php:652
+#: templates/admin/seo.php:654
 msgid "Addresses that do not exist show here when someone asks for them."
 msgstr "Var olmayan adresler, biri onları istediğinde burada görünür."
 
-#: templates/admin/seo.php:656
+#: templates/admin/seo.php:658
 msgid "Redirects that look after themselves."
 msgstr "Kendi kendini yöneten yönlendirmeler."
 
-#: templates/admin/seo.php:657
+#: templates/admin/seo.php:659
 msgid "Redirect when an address changes"
 msgstr "Adres değiştiğinde yönlendir"
 
-#: templates/admin/seo.php:657
+#: templates/admin/seo.php:659
 msgid "A 301 from the old address of a published page."
 msgstr "Yayımlanmış bir sayfanın eski adresinden bir 301 yönlendirmesi."
 
-#: templates/admin/seo.php:658
+#: templates/admin/seo.php:660
 msgid "404 monitor"
 msgstr "404 izleyici"
 
-#: templates/admin/seo.php:658
+#: templates/admin/seo.php:660
 msgid "Lists the missing addresses visitors and crawlers ask for."
 msgstr ""
 "Ziyaretçilerin ve tarayıcıların (botların) istediği eksik adresleri "
 "listeler."
 
-#: templates/admin/seo.php:664
+#: templates/admin/seo.php:666
 msgid ""
 "Measure visits with the tools you use. Each ID is checked before anything is"
 " added to the pages."
@@ -17542,11 +17546,47 @@ msgstr ""
 "Ziyaretleri kullandığınız araçlarla ölçün. Sayfalara herhangi bir şey "
 "eklenmeden önce her ID kontrol edilir."
 
-#: templates/admin/seo.php:666
+#. translators: 1: Google Analytics or Google Tag Manager, 2: its ID
+#: templates/admin/seo.php:677
+#, php-format
+msgid ""
+"Site Kit by Google is set up with %1$s (%2$s) but doesn’t add it itself, so "
+"Yalla SEO adds it."
+msgstr ""
+"Site Kit by Google %1$s (%2$s) ile kurulu ama onu kendisi eklemiyor, bu "
+"yüzden Yalla SEO ekliyor."
+
+#: templates/admin/seo.php:681
+msgid ""
+"Site Kit by Google runs on this site. Once Analytics or Tag Manager is set "
+"up in Site Kit, Yalla SEO uses it and doesn’t add the same tag twice."
+msgstr ""
+"Bu sitede Site Kit by Google çalışıyor. Site Kit’te Analytics veya Tag "
+"Manager kurulduğunda Yalla SEO onu kullanır ve aynı etiketi iki kez eklemez."
+
+#: templates/admin/seo.php:692
+msgid ""
+"Google Analytics is added by Site Kit, so Yalla SEO doesn’t add it again."
+msgstr ""
+"Google Analytics’i Site Kit ekliyor, bu yüzden Yalla SEO onu tekrar "
+"eklemiyor."
+
+#: templates/admin/seo.php:692
+msgid ""
+"Google Tag Manager is added by Site Kit, so Yalla SEO doesn’t add it again."
+msgstr ""
+"Google Tag Manager’ı Site Kit ekliyor, bu yüzden Yalla SEO onu tekrar "
+"eklemiyor."
+
+#: templates/admin/seo.php:697
 msgid "Measurement ID, like G-XXXXXXXXXX."
 msgstr "Ölçüm ID’si, örneğin G-XXXXXXXXXX."
 
-#: templates/admin/seo.php:667
+#: templates/admin/seo.php:697 templates/admin/seo.php:698
+msgid "Leave it empty to use the one from Site Kit."
+msgstr "Site Kit’teki kimliği kullanmak için boş bırakın."
+
+#: templates/admin/seo.php:698
 msgid ""
 "Container ID, like GTM-XXXXXXX. Use it instead of the GA4 ID if Tag Manager "
 "loads Analytics."
@@ -17554,31 +17594,31 @@ msgstr ""
 "Kapsayıcı ID’si, örneğin GTM-XXXXXXX. Analytics’i Tag Manager yüklüyorsa GA4"
 " ID’si yerine bunu kullanın."
 
-#: templates/admin/seo.php:668
+#: templates/admin/seo.php:699
 msgid "Counter number."
 msgstr "Sayaç numarası."
 
-#: templates/admin/seo.php:669
+#: templates/admin/seo.php:700
 msgid "Project ID (heatmaps and recordings)."
 msgstr "Proje ID’si (ısı haritaları ve kayıtlar)."
 
-#: templates/admin/seo.php:670
+#: templates/admin/seo.php:701
 msgid "Who is counted"
 msgstr "Kimler sayılır"
 
-#: templates/admin/seo.php:671
+#: templates/admin/seo.php:702
 msgid "Leave out administrators and editors"
 msgstr "Yöneticileri ve editörleri dışarıda bırak"
 
-#: templates/admin/seo.php:671
+#: templates/admin/seo.php:702
 msgid "Your own visits do not count."
 msgstr "Kendi ziyaretleriniz sayılmaz."
 
-#: templates/admin/seo.php:677
+#: templates/admin/seo.php:708
 msgid "Yalla SEO as a whole."
 msgstr "Yalla SEO’nun tamamı."
 
-#: templates/admin/seo.php:679
+#: templates/admin/seo.php:710
 msgid ""
 "Titles, descriptions, structured data, sitemaps, robots.txt, redirects, "
 "instant indexing, analytics and Auto SEO."
@@ -17587,12 +17627,12 @@ msgstr ""
 "yönlendirmeler, anında dizine ekleme, analitik ve Otomatik SEO."
 
 #. translators: %s: plugin name
-#: templates/admin/seo.php:681
+#: templates/admin/seo.php:712
 msgid "Step aside for another SEO plugin"
 msgstr "Başka bir SEO eklentisine yer aç"
 
 #. translators: %s: plugin name
-#: templates/admin/seo.php:681
+#: templates/admin/seo.php:712
 #, php-format
 msgid ""
 "%s is active. With this on, it prints the page head, structured data, "
@@ -17605,7 +17645,7 @@ msgstr ""
 "yürütmeye devam eder."
 
 #. translators: %s: plugin name
-#: templates/admin/seo.php:681
+#: templates/admin/seo.php:712
 msgid ""
 "No other SEO plugin is active now. With this on, Yalla SEO makes room for "
 "Yoast SEO, Rank Math, All in One SEO, SEOPress and others when one is turned"
@@ -23642,6 +23682,14 @@ msgstr ""
 #: assets/js/exam-builder.js:1314
 msgid "Category deleted"
 msgstr "Kategori silindi"
+
+#, php-format
+#~ msgid ""
+#~ "Site Kit by Google adds %1$s (%2$s) to your pages, so Yalla SEO doesn’t add "
+#~ "it again."
+#~ msgstr ""
+#~ "Site Kit by Google sayfalarınıza %1$s (%2$s) ekliyor, bu yüzden Yalla SEO "
+#~ "onu tekrar eklemiyor."
 
 #~ msgid "Builder"
 #~ msgstr "Oluşturucu"
