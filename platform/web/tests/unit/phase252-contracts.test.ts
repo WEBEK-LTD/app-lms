@@ -55,13 +55,14 @@ const T0 = new Date("2026-12-05T09:00:00Z");
 const SECRET = "test-signing-secret-0123456789abcdef0123456789";
 const PARTY = { name: "Yallapp Test Company", registration: "Trade register 000000 (test)", address: "Test street 1, Cairo", email: "contracts@yallapp.test" };
 
-/** A small PNG (a dark line on white), as a signature. */
-function png(width = 120, height = 40): string {
+/** A small PNG as a signature: a dark line on white, or none (blank, transparent), or a filled box. */
+function png(width = 120, height = 40, look: "line" | "blank" | "transparent" | "filled" = "line"): string {
   const rows: Buffer[] = [];
   for (let y = 0; y < height; y++) {
-    const row = Buffer.alloc(1 + width * 4, 255);
+    const row = Buffer.alloc(1 + width * 4, look === "transparent" ? 0 : look === "filled" ? 0 : 255);
     row[0] = 0;
-    if (y === height >> 1) for (let x = 10; x < width - 10; x++) row.fill(0, 1 + x * 4, 1 + x * 4 + 3);
+    if (look === "filled") for (let x = 0; x < width; x++) row[1 + x * 4 + 3] = 255;
+    if (look === "line" && y === height >> 1) for (let x = 10; x < width - 10; x++) row.fill(0, 1 + x * 4, 1 + x * 4 + 3);
     rows.push(row);
   }
   const chunk = (type: string, data: Buffer) => {
@@ -197,6 +198,10 @@ describe("252 the content hash and the signature image", () => {
     expect(signaturePng("data:image/svg+xml;base64,PHN2Zz4=")).toBeNull();
     expect(signaturePng("data:image/png;base64,AAAA")).toBeNull();
     expect(signaturePng(png(3000, 40))).toBeNull();
+    // No ink (a blank box, or a transparent one), or a box filled in: refused.
+    expect(signaturePng(png(120, 40, "blank"))).toBeNull();
+    expect(signaturePng(png(120, 40, "transparent"))).toBeNull();
+    expect(signaturePng(png(120, 40, "filled"))).toBeNull();
   });
 });
 

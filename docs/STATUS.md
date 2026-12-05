@@ -2058,9 +2058,7 @@ test environment:
 ## Known gaps
 
 - 252 The privacy policy doesn't yet mention the signatures, IP addresses
-  and emails kept with signed contracts (the owner will word it later). The
-  server checks a signature is a PNG of a sensible size, not that it has ink
-  (the page asks for it).
+  and emails kept with signed contracts (the owner will word it later).
 - 155 Apple Pay inside the iPhone app's web view and Google Pay inside the
   Android app's aren't expected: WebKit allows Apple Pay only in a
   WKWebView without injected scripts (the app's web view adds its
