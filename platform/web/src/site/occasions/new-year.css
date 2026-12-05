@@ -855,6 +855,117 @@
   color: var(--ny-ink) !important;
 }
 
+.ny-part-link-dark {
+  color: var(--ny-accent);
+}
+
+/* 253 WABEK Business: its WhatsApp platform in five groups */
+.ny-wabek-band {
+  background: var(--ny-bg-2);
+  border-block: 1px solid var(--ny-line);
+}
+.ny-wabek-groups {
+  margin: 0;
+  display: grid;
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 700px) {
+  .ny-wabek-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .ny-wabek-groups {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .ny-wabek-group {
+    grid-column: span 2;
+  }
+  .ny-wabek-group:nth-child(4),
+  .ny-wabek-group:nth-child(5) {
+    grid-column: span 3;
+  }
+}
+.ny-wabek-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 1px solid var(--ny-line);
+  border-top: 4px solid var(--ny-pine-line);
+  border-radius: 20px;
+  background: var(--ny-card);
+  padding: 22px;
+  transition: transform 0.35s var(--ny-ease), border-color 0.2s ease;
+}
+.ny-wabek-group:hover {
+  transform: translateY(-4px);
+  border-color: var(--ny-gold);
+}
+.ny-wabek-group h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 19px;
+  font-weight: 800;
+}
+.ny-wabek-icon {
+  display: inline-flex;
+  height: 42px;
+  width: 42px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--ny-pine);
+  color: var(--ny-gold);
+}
+.ny-wabek-group ul {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+.ny-wabek-group li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.ny-wabek-group li .material-symbols-rounded {
+  margin-top: 2px;
+  color: var(--ny-gold-deep);
+}
+.ny-wabek-period {
+  margin: 24px 0 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border-radius: 14px;
+  background: var(--ny-pine);
+  padding: 16px 18px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ny-ivory);
+}
+.ny-wabek-period .material-symbols-rounded {
+  color: var(--ny-gold);
+}
+.ny[data-motion="on"] [data-reveal] .ny-wabek-icon {
+  scale: 0.4;
+  rotate: -25deg;
+  transition: scale 0.7s var(--ny-ease) 0.2s, rotate 0.7s var(--ny-ease) 0.2s;
+}
+.ny[data-motion="on"] [data-shown] .ny-wabek-icon {
+  scale: 1;
+  rotate: 0deg;
+}
+
 /* 253 What you save: a receipt per choice */
 .ny-savings-band {
   border-bottom: 1px solid var(--ny-line);

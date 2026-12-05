@@ -120,7 +120,7 @@ export default async function OccasionPage({ params, searchParams }: PageProps<"
             {WEBSITE_PAGES} pages, a domain and 50 GB SSD hosting free for the first year, SSL, SEO, backups, firewall, CDN, several languages, priority support).
             webek.org&apos;s team contacts the buyer after the purchase, works out the details with them and delivers in 3 days to 1 week depending on the kind of
             business. After the first year the domain and hosting renew at webek.org at 50% off while the client stays subscribed to Yallapp. The team is emailed at
-            each payment. Each buyer also gets WABEK Business (waabek.com) for their app&apos;s WhatsApp sign-in codes, for as long as their Yallapp plan (a
+            each payment. Each buyer also gets WABEK Business (waabek.com), its WhatsApp platform with campaigns, team inbox, automation and their app&apos;s sign-in codes, for as long as their Yallapp plan (a
             year, or for life): set it up for them. Set where each website is.
           </p>
           {buyers.length ? (

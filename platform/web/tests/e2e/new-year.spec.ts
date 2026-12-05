@@ -163,7 +163,12 @@ test("the page shows only the yearly choice until lifetime is priced, then both,
   await expect(website.locator("[data-website-contact]")).toContainText("webek.org's team contacts you");
   await expect(website.locator("[data-website-renewal]")).toContainText("50% off");
   // 253 WABEK Business in the bundle, for as long as the plan; and what each choice saves.
-  await expect(page.locator(".ny-part-otp")).toContainText("WhatsApp sign-in codes with WABEK Business");
+  await expect(page.locator(".ny-part-otp")).toContainText("WABEK Business: WhatsApp CRM and automation");
+  const wabek = page.locator("#wabek");
+  await expect(wabek.locator("[data-wabek-group]")).toHaveCount(5);
+  await expect(wabek).toContainText("Bulk campaigns with Meta-approved templates");
+  await expect(wabek).toContainText("Your app's sign-in codes (OTP) by WhatsApp");
+  await expect(wabek.locator("[data-wabek-period]")).toContainText("for as long as your Yallapp plan");
   await expect(page.locator("[data-otp-period]")).toContainText("a year with the yearly choice, for life with the lifetime one");
   const savings = page.locator("#savings");
   await expect(savings.locator("[data-savings]")).toHaveCount(2);

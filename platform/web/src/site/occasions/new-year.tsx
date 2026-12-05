@@ -416,7 +416,53 @@ function Part({ icon, title, text, items, className = "", badge, children }: { i
 }
 
 /** 253 One icon per WABEK Business line (new-year-<lang>.ts `bundle.otp.items`). */
-const OTP_ICONS: IconName[] = ["sync", "smartphone", "link", "support_agent", "verified"];
+const OTP_ICONS: IconName[] = ["campaign", "inbox", "bolt", "key", "support_agent"];
+
+/** 253 WABEK Business's groups and one icon per line (new-year-<lang>.ts `wabek.groups`). */
+const WABEK_GROUP_ICONS: IconName[] = ["campaign", "inbox", "bolt", "key", "hub"];
+export const WABEK_ICONS: IconName[][] = [
+  ["campaign", "monitoring", "send"],
+  ["inbox", "label", "forum", "groups"],
+  ["bolt", "schedule", "support_agent"],
+  ["key", "verified_user"],
+  ["smartphone", "link", "apps", "monitoring", "support_agent"],
+];
+
+/** 253 WABEK Business, what its Business plan gives the buyer's business on WhatsApp, and for how long. */
+function Wabek({ t }: { t: NewYearText }) {
+  const w = t.wabek;
+  return (
+    <section className="ny-section ny-wabek-band" aria-labelledby="ny-wabek" id="wabek">
+      <div className="ny-wrap">
+        <SectionHead id="ny-wabek" eyebrow={w.eyebrow} title={w.title} text={w.text} />
+        <ul className="ny-wabek-groups">
+          {w.groups.map((g, i) => (
+            <li key={g.title} className="ny-wabek-group" data-wabek-group={i} data-reveal="" style={vars({ "--i": i })}>
+              <h3>
+                <span className="ny-wabek-icon">
+                  <Icon name={WABEK_GROUP_ICONS[i] ?? "check"} size={22} />
+                </span>
+                {g.title}
+              </h3>
+              <ul>
+                {g.items.map((item, j) => (
+                  <li key={item} className="ny-rise" style={vars({ "--j": j })}>
+                    <Icon name={WABEK_ICONS[i]?.[j] ?? "check"} size={18} />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+        <p className="ny-wabek-period" data-reveal="" data-wabek-period="">
+          <Icon name="schedule" size={20} />
+          {w.period}
+        </p>
+      </div>
+    </section>
+  );
+}
 
 function Bundle({ lang, t, fill, plan }: { lang: Lang; t: NewYearText; fill: Fill; plan: PlanInfo | null }) {
   const alt = screenAltFor(lang);
@@ -470,6 +516,10 @@ function Bundle({ lang, t, fill, plan }: { lang: Lang; t: NewYearText; fill: Fil
                 <Icon name="schedule" size={18} />
                 {b.otp.period}
               </p>
+              <a href="#wabek" className="ny-part-link ny-part-link-dark">
+                {b.otp.more}
+                <Icon name="arrow_downward" size={18} />
+              </a>
             </Part>
             <Part icon="web" title={b.website.title} text={b.website.text} badge={b.website.badge} className="ny-part-website">
               <a href="#website" className="ny-part-link">
@@ -794,6 +844,7 @@ export async function NewYearPage({ lang, now = new Date() }: { lang: Lang; now?
         <Choices lang={lang} t={t} fill={fill} data={data} view={view} />
         <Savings lang={lang} t={t} data={data} view={view} />
         <Bundle lang={lang} t={t} fill={fill} plan={data.plan} />
+        <Wabek t={t} />
         <Website t={t} fill={fill} />
         <Steps t={t} />
         <Terms t={t} fill={fill} />

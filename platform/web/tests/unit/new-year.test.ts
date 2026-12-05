@@ -236,6 +236,8 @@ describe("253 New Year: its words", () => {
       expect(t.savings.note, lang).toContain("$1,908");
       expect(t.savings.note, lang).toContain("$300");
       expect(t.bundle.otp.items, lang).toHaveLength(5);
+      // 253 WABEK Business as its own section: five groups, the same in every language.
+      expect(t.wabek.groups.map((g) => g.items.length), lang).toEqual([3, 4, 3, 2, 5]);
     }
     expect(en.website.delivery).toBe("Delivered in 3 days to 1 week, depending on the kind of business.");
     expect(en.website.renewal).toContain("50% off for as long as you stay subscribed to Yallapp");
@@ -244,7 +246,7 @@ describe("253 New Year: its words", () => {
   });
 
   it("uses Material Symbols the site has", () => {
-    const src = ["link", "smartphone", "public", "devices", "lock", "bolt", "search", "translate", "history", "shield", "language", "chat", "sell", "schedule", "account_circle", "dashboard_customize", "payments", "web", "verified", "confirmation_number", "event_busy", "celebration", "school", "palette", "quiz", "sync", "support_agent", "rocket_launch", "storefront", "content_copy"];
+    const src = ["campaign", "inbox", "label", "forum", "groups", "send", "verified_user", "key", "hub", "apps", "monitoring", "link", "smartphone", "public", "devices", "lock", "bolt", "search", "translate", "history", "shield", "language", "chat", "sell", "schedule", "account_circle", "dashboard_customize", "payments", "web", "verified", "confirmation_number", "event_busy", "celebration", "school", "palette", "quiz", "sync", "support_agent", "rocket_launch", "storefront", "content_copy"];
     for (const name of src) expect(ICON_NAMES as readonly string[]).toContain(name);
   });
 });
