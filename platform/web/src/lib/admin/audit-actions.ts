@@ -113,6 +113,8 @@ export const AUDIT_ACTIONS = {
   "occasion.create": "Occasion created",
   "occasion.update": "Occasion saved",
   "occasion.next_year": "Occasion run again next year",
+  // 252 Where the team is with a New Year buyer's website.
+  "occasion.website": "Occasion website status changed",
   "occasion.delete": "Occasion deleted",
   "announcement.create": "Announcement created",
   "announcement.update": "Announcement saved",

@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useState } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { checkCouponAction, payPlanAction, type CouponState } from "@/app/actions/billing";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { initialFormState } from "@/lib/forms";
@@ -50,6 +50,7 @@ export function PlanPaymentForm({
   appId,
   provider,
   storageRenewal = {},
+  initialCoupon = null,
 }: {
   plans: CardPlan[];
   current: Plan | null;
@@ -62,6 +63,8 @@ export function PlanPaymentForm({
   provider: string;
   /** 51 Per plan (133 and period, "plan:period"), the app's storage packs a card renewal can include: "Renew my storage pack (+25 GB) for $60 (charged as EGP 3,000)". */
   storageRenewal?: Partial<Record<string, string>>;
+  /** 252 A code from the link that opened the page (an occasion's "Get the offer"): filled in and applied at once, checked on the server like a typed one. */
+  initialCoupon?: string | null;
 }) {
   const t = useDashT();
   const known = useKnownText();
@@ -77,7 +80,7 @@ export function PlanPaymentForm({
     return (list.find((p) => p.key === wanted) ?? list.find((p) => p.unit === card?.period) ?? list[0])?.key ?? "";
   };
   const [period, setPeriod] = useState<string>(() => firstPeriod(plan, state.values?.period || currentPeriod));
-  const [coupon, setCoupon] = useState(state.values?.coupon ?? "");
+  const [coupon, setCoupon] = useState(state.values?.coupon ?? initialCoupon ?? "");
   const v = state.values ?? {};
   const choosePlan = (id: string) => {
     setPlan(id);
@@ -94,11 +97,20 @@ export function PlanPaymentForm({
   const charge = free ? null : withCoupon ? withCoupon.charge : (periodNow?.charge ?? chosen?.charge);
   const couponError = state.errors?.coupon ?? (couponState.code === undefined ? couponState.error : undefined);
   // Not a form submission: React would empty the address fields afterwards.
-  const applyCoupon = () => {
+  const applyCoupon = (code = coupon) => {
     const data = new FormData();
-    data.set("coupon", coupon);
+    data.set("coupon", code);
     startTransition(() => couponAction(data));
   };
+  // 252 The link's code is applied once, as if the client had pressed Apply.
+  const appliedFromLink = useRef(false);
+  useEffect(() => {
+    if (!initialCoupon || appliedFromLink.current) return;
+    appliedFromLink.current = true;
+    applyCoupon(initialCoupon);
+    // Once, on the first render only.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
     <form action={action} noValidate className="flex flex-col gap-4">
       <FormMessage message={state.message} />
@@ -183,7 +195,7 @@ export function PlanPaymentForm({
             aria-invalid={couponError ? true : undefined}
             aria-describedby={couponError ? "f-coupon-error" : undefined}
           />
-          <button type="button" onClick={applyCoupon} disabled={couponPending || !coupon.trim()} className={`${btn.secondary} h-10`}>
+          <button type="button" onClick={() => applyCoupon()} disabled={couponPending || !coupon.trim()} className={`${btn.secondary} h-10`}>
             {couponPending ? t("license.checking") : t("license.apply")}
           </button>
         </div>

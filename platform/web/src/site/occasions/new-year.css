@@ -1,0 +1,782 @@
+/*
+ * 252 New Year's page (new-year.tsx): a winter night and a calendar page.
+ * The opening is the night in both themes (the site's midnight), with the
+ * year set large and outlined behind it and the offer's last day on a
+ * paper calendar page; the rest of the page takes the site's theme (the
+ * visitor's setting or the site's switch, like globals.css). Flat colours
+ * of the design kit only: midnight, ivory, ember and the accent, lines and
+ * no glow or gradient. Nothing moves but the countdown's numbers.
+ */
+
+.ny {
+  --ny-bg: #f4efe6;
+  --ny-bg-2: #faf7f1;
+  --ny-card: #ffffff;
+  --ny-ink: #0e0d24;
+  --ny-ink-2: #5e5b70;
+  --ny-line: #e4ddd0;
+  --ny-line-strong: #cfc7b8;
+  --ny-accent: #c2410c;
+  --ny-ember: #ff5a1f;
+  --ny-night: #0e0d24;
+  --ny-night-2: #161530;
+  --ny-night-line: #2e2c4a;
+  --ny-night-text: #c9c6dc;
+  --ny-ivory: #f4efe6;
+  --ny-paper: #fffdf9;
+  --ny-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  background: var(--ny-bg);
+  color: var(--ny-ink);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):has([data-site-theme]) .ny {
+    --ny-bg: #0e0d24;
+    --ny-bg-2: #161530;
+    --ny-card: #161530;
+    --ny-ink: #f4efe6;
+    --ny-ink-2: #c9c6dc;
+    --ny-line: #2c2a49;
+    --ny-line-strong: #3d3a5c;
+    --ny-accent: #ff9a6e;
+  }
+}
+:root[data-theme="dark"]:has([data-site-theme]) .ny {
+  --ny-bg: #0e0d24;
+  --ny-bg-2: #161530;
+  --ny-card: #161530;
+  --ny-ink: #f4efe6;
+  --ny-ink-2: #c9c6dc;
+  --ny-line: #2c2a49;
+  --ny-line-strong: #3d3a5c;
+  --ny-accent: #ff9a6e;
+}
+
+.ny-main {
+  overflow-x: clip;
+}
+.ny-wrap {
+  margin-inline: auto;
+  max-width: 1200px;
+  padding-inline: 16px;
+}
+@media (min-width: 640px) {
+  .ny-wrap {
+    padding-inline: 24px;
+  }
+}
+.ny-narrow {
+  max-width: 860px;
+}
+
+/* Buttons */
+.ny-btn {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  padding: 0 20px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.ny-btn:focus-visible {
+  outline: 3px solid var(--ny-ember);
+  outline-offset: 2px;
+}
+.ny-btn-ember {
+  background: var(--ny-ember);
+  color: var(--ny-night);
+}
+.ny-btn-ember:hover {
+  background: #ff7a45;
+  color: var(--ny-night);
+}
+.ny-btn-ink {
+  background: var(--ny-ink);
+  color: var(--ny-bg);
+}
+.ny-btn-ink:hover {
+  background: var(--ny-accent);
+  color: #fff;
+}
+.ny-btn-ghost {
+  border-color: rgb(244 239 230 / 0.35);
+  color: var(--ny-ivory);
+}
+.ny-btn-ghost:hover {
+  border-color: var(--ny-ivory);
+  color: #fff;
+}
+.ny-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.ny-cta-center {
+  justify-content: center;
+}
+
+/* The opening: the night, the year behind, the calendar page and the countdown. */
+.ny-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--ny-night);
+  color: var(--ny-ivory);
+  padding: 56px 0 64px;
+  border-bottom: 1px solid var(--ny-night-line);
+}
+@media (min-width: 960px) {
+  .ny-hero {
+    padding: 88px 0 96px;
+  }
+}
+.ny-hero-year {
+  position: absolute;
+  inset-inline-end: -2vw;
+  bottom: -0.18em;
+  font-size: clamp(160px, 30vw, 420px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ny-night-line);
+  pointer-events: none;
+  user-select: none;
+}
+.ny-hero-grid {
+  position: relative;
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+@media (min-width: 960px) {
+  .ny-hero-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 56px;
+  }
+}
+.ny-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+.ny-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--ny-night-line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ny-ivory);
+  background: var(--ny-night-2);
+}
+.ny-pill .material-symbols-rounded {
+  color: var(--ny-ember);
+}
+.ny-h1 {
+  margin: 0;
+  max-width: 14ch;
+  font-size: clamp(36px, 7vw, 68px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+:lang(ar) .ny-h1 {
+  max-width: 16ch;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+.ny-lead {
+  margin: 0;
+  max-width: 560px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ny-night-text);
+}
+.ny-hero-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.ny-calendar {
+  position: relative;
+  margin: 0;
+  display: flex;
+  width: min(100%, 320px);
+  flex-direction: column;
+  align-items: center;
+  border-radius: 18px;
+  background: var(--ny-paper);
+  color: var(--ny-night);
+  padding: 0 0 18px;
+  box-shadow: 0 24px 48px -28px rgb(0 0 0 / 0.8);
+  transform: rotate(-2deg);
+}
+.ny-calendar:dir(rtl) {
+  transform: rotate(2deg);
+}
+.ny-calendar-rings {
+  position: absolute;
+  top: -12px;
+  display: flex;
+  gap: 120px;
+}
+.ny-calendar-rings span {
+  display: block;
+  height: 26px;
+  width: 12px;
+  border-radius: 999px;
+  border: 3px solid var(--ny-night-line);
+  background: var(--ny-night);
+}
+.ny-calendar-top {
+  width: 100%;
+  border-radius: 18px 18px 0 0;
+  background: var(--ny-ember);
+  padding: 22px 16px 12px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ny-night);
+}
+:lang(ar) .ny-calendar-top {
+  letter-spacing: 0;
+}
+.ny-calendar-day {
+  margin-top: 6px;
+  font-size: 112px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.ny-calendar-month {
+  font-size: 22px;
+  font-weight: 800;
+}
+.ny-calendar-weekday {
+  font-size: 15px;
+  color: #5e5b70;
+}
+.ny-calendar-foot {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-top: 1px dashed #cfc7b8;
+  padding-top: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #5e5b70;
+}
+
+.ny-clock {
+  display: flex;
+  width: 100%;
+  max-width: 420px;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.ny-clock-heading {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ny-night-text);
+}
+.ny-clock-units {
+  margin: 0;
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+.ny-clock-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--ny-night-line);
+  border-radius: 12px;
+  background: var(--ny-night-2);
+  padding: 10px 4px;
+}
+.ny-clock-digits {
+  font-family: var(--ny-mono);
+  font-size: clamp(26px, 7vw, 34px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+.ny-clock-word {
+  font-size: 12px;
+  color: var(--ny-night-text);
+}
+
+/* Sections */
+.ny-section {
+  padding: 64px 0;
+}
+@media (min-width: 960px) {
+  .ny-section {
+    padding: 96px 0;
+  }
+}
+.ny-head {
+  display: flex;
+  max-width: 720px;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+.ny-eyebrow {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ny-accent);
+}
+:lang(ar) .ny-eyebrow {
+  letter-spacing: 0;
+}
+.ny-h2 {
+  margin: 0;
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+:lang(ar) .ny-h2 {
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.ny-sub {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ny-ink-2);
+}
+
+/* The two choices */
+.ny-choices-band {
+  background: var(--ny-bg-2);
+  border-bottom: 1px solid var(--ny-line);
+}
+.ny-choices {
+  margin: 0;
+  display: grid;
+  gap: 20px;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 760px) {
+  .ny-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ny-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 1px solid var(--ny-line);
+  border-radius: 20px;
+  background: var(--ny-card);
+  padding: 24px;
+}
+.ny-choice-lifetime {
+  border: 2px solid var(--ny-ember);
+}
+.ny-choice-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ny-choice-top h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+}
+.ny-choice-off {
+  border-radius: 999px;
+  background: var(--ny-ember);
+  padding: 4px 12px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ny-night);
+}
+.ny-choice-note {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ny-ink-2);
+}
+.ny-choice-price {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-block: 1px dashed var(--ny-line-strong);
+  padding: 16px 0;
+}
+.ny-choice-was {
+  font-size: 15px;
+  color: var(--ny-ink-2);
+}
+.ny-choice-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+.ny-choice-amount {
+  font-size: clamp(32px, 8vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.ny-choice-per {
+  font-size: 16px;
+  color: var(--ny-ink-2);
+}
+.ny-choice-save {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ny-accent);
+}
+.ny-choice-cta {
+  width: 100%;
+}
+.ny-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  border: 1px solid var(--ny-line);
+  border-radius: 12px;
+  background: var(--ny-bg);
+  padding: 10px 12px;
+}
+.ny-code-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ny-ink-2);
+}
+.ny-code-value {
+  flex: 1;
+  font-family: var(--ny-mono);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.ny-code-copy {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--ny-line-strong);
+  border-radius: 10px;
+  background: transparent;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ny-ink);
+  cursor: pointer;
+}
+.ny-code-copy:hover {
+  border-color: var(--ny-ink);
+}
+.ny-code-copy:focus-visible {
+  outline: 3px solid var(--ny-ember);
+  outline-offset: 2px;
+}
+.ny-none,
+.ny-note {
+  margin: 20px 0 0;
+  max-width: 720px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ny-ink-2);
+}
+.ny-none {
+  border: 1px solid var(--ny-line);
+  border-radius: 16px;
+  background: var(--ny-card);
+  padding: 20px;
+  font-size: 16px;
+  color: var(--ny-ink);
+}
+
+/* The bundle */
+.ny-bundle-grid {
+  display: grid;
+  gap: 40px;
+}
+@media (min-width: 1040px) {
+  .ny-bundle-grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+    align-items: start;
+  }
+}
+.ny-phones {
+  position: relative;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  align-items: end;
+  gap: 10px;
+  padding: 24px 12px 0;
+  border-radius: 24px;
+  background: var(--ny-night);
+}
+@media (min-width: 1040px) {
+  .ny-phones {
+    position: sticky;
+    top: 96px;
+  }
+}
+.ny-phone-side {
+  transform: translateY(-16px);
+}
+.ny-phones figcaption {
+  grid-column: 1 / -1;
+  padding: 12px 4px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ny-night-text);
+}
+.ny-parts {
+  margin: 0;
+  display: grid;
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 700px) {
+  .ny-parts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ny-part {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--ny-line);
+  border-radius: 20px;
+  background: var(--ny-card);
+  padding: 22px;
+}
+.ny-part h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.ny-part p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ny-ink-2);
+}
+.ny-part-icon {
+  display: inline-flex;
+  height: 48px;
+  width: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: var(--ny-bg);
+  color: var(--ny-accent);
+}
+.ny-part-items {
+  margin: 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+.ny-part-items li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.ny-part-items .material-symbols-rounded {
+  margin-top: 1px;
+  flex: none;
+  color: var(--ny-accent);
+}
+.ny-part-website {
+  border: 2px solid var(--ny-ember);
+  background: var(--ny-night);
+  color: var(--ny-ivory);
+}
+.ny-part-website p {
+  color: var(--ny-night-text);
+  font-size: 17px;
+}
+.ny-part-website .ny-part-icon {
+  background: var(--ny-ember);
+  color: var(--ny-night);
+}
+.ny-badge {
+  position: absolute;
+  top: 22px;
+  inset-inline-end: 22px;
+  border-radius: 999px;
+  border: 1px solid var(--ny-ember);
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ny-ember);
+}
+
+/* Steps */
+.ny-steps {
+  margin: 0;
+  display: grid;
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .ny-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1040px) {
+  .ny-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.ny-step {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 3px solid var(--ny-ink);
+  padding-top: 16px;
+}
+.ny-step-no {
+  font-family: var(--ny-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ny-accent);
+}
+.ny-step .material-symbols-rounded {
+  color: var(--ny-ink);
+}
+.ny-step h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+}
+.ny-step p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ny-ink-2);
+}
+
+/* Terms */
+.ny-terms-band {
+  background: var(--ny-bg-2);
+  border-block: 1px solid var(--ny-line);
+}
+.ny-terms {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0;
+  list-style: none;
+}
+.ny-terms li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.ny-terms .material-symbols-rounded {
+  margin-top: 2px;
+  flex: none;
+  color: var(--ny-accent);
+}
+
+/* Questions */
+.ny-faq {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--ny-line);
+}
+.ny-faq-item {
+  border-bottom: 1px solid var(--ny-line);
+}
+.ny-faq-item summary {
+  display: flex;
+  cursor: pointer;
+  list-style: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+}
+.ny-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.ny-faq-item summary h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.ny-faq-item[open] summary .material-symbols-rounded {
+  transform: rotate(180deg);
+}
+.ny-faq-item p {
+  margin: 0 0 20px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ny-ink-2);
+}
+
+/* The closing */
+.ny-final {
+  background: var(--ny-night);
+  color: var(--ny-ivory);
+  padding: 72px 0;
+  text-align: center;
+}
+.ny-final-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.ny-final .ny-h2 {
+  max-width: 760px;
+  color: #fff;
+}
+.ny-final .ny-sub {
+  color: var(--ny-night-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-btn,
+  .ny-code-copy {
+    transition: none;
+  }
+}

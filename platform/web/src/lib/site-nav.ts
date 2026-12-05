@@ -29,6 +29,8 @@ export type SitePage =
   | "templates"
   // 124 Black Friday's page: in the footer while the offer is on (site/occasions).
   | "black-friday"
+  // 252 New Year's page: in the footer while the offer is on.
+  | "new-year"
   | `story-${StoryId}`;
 
 export interface SiteLink {

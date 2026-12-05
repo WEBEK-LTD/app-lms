@@ -1,0 +1,76 @@
+/**
+ * 252 New Year's page (Admin › Occasions, the `new_year` kind) at
+ * /new-year in every language: one bundle on Yallapp Studio's plan the team
+ * named Business, its yearly price with one code and its lifetime price
+ * with another, and a website built with webek.org. The words are in
+ * src/content/occasions/new-year-<lang>.ts; the numbers come from the saved
+ * occasion and the plan's prices, through these placeholders:
+ *
+ *   {plan} Business · {yearly} 20 · {lifetime} 40 · {codeYearly} NEWYEAR20 ·
+ *   {codeLifetime} NEWYEAR40 · {end} 1 January 2027 · {from} 5 December 2026 ·
+ *   {year} 2027
+ */
+
+/** The address of New Year's page, in English (lib/occasions `OCCASION_TEMPLATES.new_year.slug`). */
+export const NEW_YEAR_PATH = "/new-year";
+
+export interface NewYearText {
+  /** Its name in links, the breadcrumb and the footer ("New Year"). */
+  navName: string;
+  meta: { title: string; description: string; titleOver: string; descriptionOver: string };
+  og: { eyebrow: string; title: string; text: string; titleOver: string; textOver: string };
+  hero: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    /** Under the title once it's over, or before the team turns it on. */
+    overTitle: string;
+    overText: string;
+    offTitle: string;
+    offText: string;
+    seeChoices: string;
+    seePricing: string;
+    /** The calendar page: the offer's last day. */
+    lastDay: string;
+    endsAt: string;
+    screensNote: string;
+  };
+  countdown: { endsIn: string; days: string; hours: string; minutes: string; seconds: string; label: string };
+  bundle: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    app: { title: string; text: string; ios: string; android: string };
+    yalla: { title: string; text: string; lms: string; theme: string; exams: string };
+    care: { title: string; text: string; publish: string; updates: string; support: string };
+    website: { badge: string; title: string; text: string };
+  };
+  choices: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    yearly: string;
+    yearlyNote: string;
+    lifetime: string;
+    lifetimeNote: string;
+    off: string;
+    was: string;
+    now: string;
+    perYear: string;
+    once: string;
+    save: string;
+    code: string;
+    copy: string;
+    copied: string;
+    get: string;
+    signUp: string;
+    /** No Studio plan named Business is for sale, or neither period has a price. */
+    none: string;
+    noneLink: string;
+    signedOutNote: string;
+  };
+  steps: { title: string; items: { title: string; text: string }[] };
+  terms: { title: string; items: string[] };
+  faq: { title: string; items: { q: string; a: string }[] };
+  final: { title: string; text: string; titleOver: string; textOver: string };
+}

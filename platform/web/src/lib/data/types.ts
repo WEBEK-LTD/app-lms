@@ -3957,8 +3957,10 @@ export interface PlatformSettingValues {
   designs: DesignsSetting;
 }
 
-/** 124 The kinds of occasion the site has a page for (lib/occasions). */
-export type OccasionTemplate = "black_friday";
+/** 124 The kinds of occasion the site has a page for (lib/occasions); 252 New Year's Studio bundle. */
+export type OccasionTemplate = "black_friday" | "new_year";
+/** 252 Where the team is with a website an offer's buyer is owed: to start, in progress, delivered. */
+export type OccasionWebsiteStatus = "to_start" | "in_progress" | "delivered";
 /** The plans an occasion's offer is for. */
 export type OccasionPlans = "all" | "regular" | "studio";
 /** 124 An occasion (Admin › Occasions): an offer for a season with its page, coupon and email. Days are Istanbul's, inclusive. */
@@ -3980,6 +3982,18 @@ export interface OccasionRecord {
   active: boolean;
   /** The coupon saving the occasion made or updated. */
   couponId: string | null;
+  /**
+   * 252 New Year: the one plan the offer is for (a Studio plan, the one the
+   * team named Business), in place of `plans`. With it, `percent` and
+   * `couponCode` are the yearly price's code (12 months only) and the
+   * `lifetime*` fields the lifetime price's (0 months only).
+   */
+  plan?: Plan | null;
+  lifetimePercent?: number;
+  lifetimeCouponCode?: string;
+  lifetimeCouponId?: string | null;
+  /** 252 The websites its buyers are owed, by plan payment (plan_payments.id); a payment without one is "to_start". */
+  websites?: Record<string, OccasionWebsiteStatus>;
   /** ISO time. */
   updatedAt: string;
   updatedBy: string;

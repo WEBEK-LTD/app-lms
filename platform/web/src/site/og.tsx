@@ -7,6 +7,7 @@ import { formatMessage, messagesFor, type Lang } from "@/i18n";
 import { storyCopyFor } from "@/content/stories";
 import { isStoryId } from "@/site/story/types";
 import { blackFridayOgText } from "@/site/occasions/load";
+import { newYearOgText } from "@/site/occasions/new-year-load";
 import { getStore } from "@/lib/data";
 import { publicTemplate } from "@/lib/studio-market/public";
 import { templateText } from "@/lib/studio-market/templates";
@@ -66,6 +67,11 @@ export function storyOgImage(lang: Lang, id: string) {
 /** 124 Black Friday's share image: the offer as the team saved it, or that it's over. */
 export async function blackFridayOgImage(lang: Lang) {
   return ogImage({ ...(await blackFridayOgText(lang)), lang });
+}
+
+/** 252 New Year's share image: the offer as the team saved it, or that it's over. */
+export async function newYearOgImage(lang: Lang) {
+  return ogImage({ ...(await newYearOgText(lang)), lang });
 }
 
 /** 106.13 Studio Market's share images: the market's, and a template's with its title and short line (a template not public: the market's). */

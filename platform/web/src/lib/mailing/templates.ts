@@ -193,6 +193,132 @@ const BLACK_FRIDAY_TEMPLATES: MailTemplateDef[] = [
   },
 ];
 
+
+/** 252 New Year's page, on the site (each language's own address), and its two codes. */
+const NEW_YEAR_PAGE = { en: "https://yallapp.com.tr/new-year", ar: "https://yallapp.com.tr/ar/new-year", tr: "https://yallapp.com.tr/tr/new-year" } as const;
+const NEW_YEAR_YEARLY = "NEWYEAR20";
+const NEW_YEAR_LIFETIME = "NEWYEAR40";
+
+interface NewYearWords {
+  alt: string;
+  kicker: string;
+  title: string;
+  text: string;
+  yearly: string;
+  lifetime: string;
+  useCode: string;
+  list: string[];
+  seeOffer: string;
+  terms: string;
+  footer: string;
+}
+
+/** One language of New Year's email: the bundle, its two codes, the page and the terms in one line. Its picture is Studio's editor (studio.jpg). */
+function newYearBlocks(assets: string, lang: "en" | "ar" | "tr", w: NewYearWords): MailBlock[] {
+  const align = "left" as const;
+  const code = (label: string, value: string): MailBlock => ({ id: blockId(), type: "coupon", text: label, code: value, button: { label: w.useCode, url: NEW_YEAR_PAGE[lang] }, style: { padding: P(12, 32, 12, 32) } });
+  return [
+    darkHeader(),
+    { ...hero(assets, "studio.jpg", w.alt, NEW_YEAR_PAGE[lang]), style: { padding: P(0, 32, 8, 32), radius: 18 } },
+    { ...kicker(w.kicker, EMBER), style: { padding: P(22, 32, 0, 32), fontSize: 13, color: EMBER, align } },
+    h1(w.title, { color: IVORY, align }),
+    text(w.text, { color: "#D9D5EA", align }),
+    code(w.yearly, NEW_YEAR_YEARLY),
+    code(w.lifetime, NEW_YEAR_LIFETIME),
+    { ...list(w.list), style: { padding: P(8, 32, 8, 32), color: "#D9D5EA", align } },
+    button(w.seeOffer, NEW_YEAR_PAGE[lang], { align, surface: EMBER, color: MIDNIGHT }),
+    text(w.terms, { fontSize: 13, color: "#B9B4D3", align }),
+    { id: blockId(), type: "footer", text: w.footer, style: { align: "center", padding: P(22, 32, 8, 32), color: "#B9B4D3" } },
+  ];
+}
+
+/**
+ * 252 New Year in English, Arabic and Turkish ("Offers"): Yallapp Studio
+ * Business, 20% off a year with NEWYEAR20 or 40% off for life with
+ * NEWYEAR40, to the end of 1 January 2027, and a website built with
+ * webek.org. Ready in the admin; nothing is sent until the team sends it.
+ */
+const NEW_YEAR_TEMPLATES: MailTemplateDef[] = [
+  {
+    id: "new_year",
+    name: "New Year",
+    category: "Offers",
+    description: "New Year 2027 on Yallapp Studio Business: 20% off a year with NEWYEAR20, 40% off for life with NEWYEAR40, and a website built with webek.org.",
+    subject: "New Year: Yallapp Studio Business, and a website built for you",
+    preview: "20% off a year or 40% off for life, until the end of 1 January.",
+    picture: "studio.jpg",
+    theme: BLACK_FRIDAY_THEME,
+    lang: "en",
+    dir: "ltr",
+    blocks: (a) =>
+      newYearBlocks(a, "en", {
+        alt: "Yallapp Studio's editor",
+        kicker: "NEW YEAR 2027 · YALLAPP STUDIO BUSINESS",
+        title: "Start 2027 with your app, and your website",
+        text: "<p>Hi {{first_name|there}}, until the end of 1 January, Yallapp Studio Business comes with everything it includes, and a website built for you in partnership with webek.org.</p>",
+        yearly: "20% off a year",
+        lifetime: "40% off for life",
+        useCode: "See the offer",
+        list: ["Your app, designed in Yallapp Studio", "Published on Google Play and the App Store in your name", "A website built for you in partnership with webek.org"],
+        seeOffer: "See the offer →",
+        terms: "<p>Until the end of 1 January 2027, Istanbul time. Yallapp Studio Business only. NEWYEAR20 on the 1-year price, NEWYEAR40 on the lifetime price; each once per account.</p>",
+        footer: "<p>Yallapp turns your business into a real mobile app, and you publish it in your own name.</p><p>Questions? Just reply to this email.</p>",
+      }),
+  },
+  {
+    id: "new_year_ar",
+    name: "New Year (Arabic)",
+    category: "Offers",
+    description: "The New Year email in Arabic, right to left: Yallapp Studio Business with NEWYEAR20 and NEWYEAR40, and a website built with webek.org.",
+    subject: "رأس السنة: Yallapp Studio Business، وموقع إلكتروني نبنيه لك",
+    preview: "خصم 20% على السنة أو 40% مدى الحياة، حتى نهاية 1 يناير.",
+    picture: "studio.jpg",
+    theme: BLACK_FRIDAY_THEME,
+    lang: "ar",
+    dir: "rtl",
+    blocks: (a) =>
+      newYearBlocks(a, "ar", {
+        alt: "محرر Yallapp Studio",
+        kicker: "رأس السنة 2027 · YALLAPP STUDIO BUSINESS",
+        title: "ابدأ 2027 بتطبيقك، وبموقعك الإلكتروني",
+        text: "<p>مرحبًا {{first_name|بك}}، حتى نهاية 1 يناير تأتي Yallapp Studio Business بكل ما تتضمنه، ومعها موقع إلكتروني نبنيه لك بالشراكة مع webek.org.</p>",
+        yearly: "خصم 20% على السنة",
+        lifetime: "خصم 40% مدى الحياة",
+        useCode: "اطّلع على العرض",
+        list: ["تطبيقك، مصمم في Yallapp Studio", "ننشره على Google Play وApp Store باسمك", "موقع إلكتروني نبنيه لك بالشراكة مع webek.org"],
+        seeOffer: "اطّلع على العرض ←",
+        terms: "<p>حتى نهاية 1 يناير 2027 بتوقيت إسطنبول. لـ Yallapp Studio Business فقط. NEWYEAR20 على سعر السنة، وNEWYEAR40 على سعر مدى الحياة؛ كل رمز مرة واحدة لكل حساب.</p>",
+        footer: "<p>يحوّل Yallapp نشاطك التجاري إلى تطبيق حقيقي على الهاتف، وتنشره باسمك.</p><p>لديك سؤال؟ ما عليك إلا الرد على هذه الرسالة.</p>",
+      }),
+  },
+  {
+    id: "new_year_tr",
+    name: "New Year (Turkish)",
+    category: "Offers",
+    description: "The New Year email in Turkish (Yılbaşı): Yallapp Studio Business with NEWYEAR20 and NEWYEAR40, and a website built with webek.org.",
+    subject: "Yılbaşı: Yallapp Studio Business ve sizin için yapılan bir web sitesi",
+    preview: "1 Ocak sonuna kadar yıllıkta %20 ya da ömür boyu %40 indirim.",
+    picture: "studio.jpg",
+    theme: BLACK_FRIDAY_THEME,
+    lang: "tr",
+    dir: "ltr",
+    blocks: (a) =>
+      newYearBlocks(a, "tr", {
+        alt: "Yallapp Studio düzenleyicisi",
+        kicker: "YILBAŞI 2027 · YALLAPP STUDIO BUSINESS",
+        title: "2027 yılına uygulamanız ve web sitenizle başlayın",
+        text: "<p>1 Ocak sonuna kadar Yallapp Studio Business, içerdiği her şeyle ve webek.org iş birliğiyle sizin için yapılan bir web sitesiyle geliyor.</p>",
+        yearly: "Yıllıkta %20 indirim",
+        lifetime: "Ömür boyu %40 indirim",
+        useCode: "Kampanyayı görün",
+        list: ["Yallapp Studio'da tasarlanan uygulamanız", "Kendi adınızla Google Play ve App Store'da yayımlanır", "webek.org iş birliğiyle sizin için yapılan bir web sitesi"],
+        seeOffer: "Kampanyayı görün →",
+        terms: "<p>İstanbul saatiyle 1 Ocak 2027 sonuna kadar. Yalnızca Yallapp Studio Business. NEWYEAR20 1 yıllık fiyatta, NEWYEAR40 ömür boyu fiyatında; her kod hesap başına bir kez.</p>",
+        footer: "<p>Yallapp işletmenizi gerçek bir mobil uygulamaya dönüştürür, siz de onu kendi adınızla yayımlarsınız.</p><p>Sorunuz mu var? Bu e-postayı yanıtlamanız yeterli.</p>",
+      }),
+  },
+];
+
 export const MAIL_TEMPLATES: MailTemplateDef[] = [
   {
     id: "welcome",
@@ -261,6 +387,7 @@ export const MAIL_TEMPLATES: MailTemplateDef[] = [
     ],
   },
   ...BLACK_FRIDAY_TEMPLATES,
+  ...NEW_YEAR_TEMPLATES,
   {
     id: "renewal",
     name: "Renewal reminder",

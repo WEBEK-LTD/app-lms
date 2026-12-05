@@ -6,7 +6,7 @@ import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { formValues, type FormState } from "@/lib/forms";
 import { OCCASION_TEMPLATES } from "@/lib/occasions";
-import { createOccasion, deleteOccasion, readOccasionForm, runOccasionNextYear, updateOccasion } from "@/lib/occasions/admin";
+import { createOccasion, deleteOccasion, readOccasionForm, runOccasionNextYear, setOccasionWebsiteStatus, updateOccasion } from "@/lib/occasions/admin";
 
 /** 124 Admin › Occasions. Each save also creates or updates the occasion's coupon (lib/occasions/admin.ts). */
 
@@ -51,4 +51,19 @@ export async function deleteOccasionAction(_: FormState, formData: FormData): Pr
   if (!result.ok) return { message: "This occasion no longer exists." };
   revalidate();
   redirect("/admin/occasions?done=deleted");
+}
+
+/** 252 Where the team is with a New Year buyer's website: to start, in progress or delivered. */
+export async function occasionWebsiteAction(_: FormState, formData: FormData): Promise<FormState> {
+  const admin = await requireAdmin("plans.edit");
+  const id = String(formData.get("id") ?? "");
+  const result = await setOccasionWebsiteStatus(
+    await getStore(),
+    { id, paymentId: String(formData.get("paymentId") ?? ""), status: String(formData.get("status") ?? "") },
+    admin,
+    new Date(),
+  );
+  if (!result.ok) return { message: result.message };
+  revalidatePath(`/admin/occasions/${id}`);
+  return { ok: true, message: "Saved." };
 }
