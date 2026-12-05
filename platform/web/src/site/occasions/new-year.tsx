@@ -295,7 +295,12 @@ function Fireworks() {
   );
 }
 
-function Hero({ lang, t, view, fill, serverNow }: { lang: Lang; t: NewYearText; view: OccasionView; fill: Fill; serverNow: Date }) {
+/** 253 The offer's plan on the pricing page (its card, at its yearly price); Studio's plans when it has none. */
+function planPricingPath(lang: Lang, planId: string | null): string {
+  return planId ? `${localePath(lang, "/pricing")}?period=12#plan-${planId}` : `${localePath(lang, "/pricing")}#studio`;
+}
+
+function Hero({ lang, t, view, fill, serverNow, planId }: { lang: Lang; t: NewYearText; view: OccasionView; fill: Fill; serverNow: Date; planId: string | null }) {
   const live = view.state === "live";
   const title = live || view.state === "upcoming" ? fill(t.hero.title) : view.state === "ended" ? t.hero.overTitle : t.hero.offTitle;
   const lead = live || view.state === "upcoming" ? fill(t.hero.lead) : fill(view.state === "ended" ? t.hero.overText : t.hero.offText);
@@ -347,7 +352,7 @@ function Hero({ lang, t, view, fill, serverNow }: { lang: Lang; t: NewYearText; 
                 <Icon name="arrow_downward" size={20} />
               </a>
             ) : null}
-            <Link href={`${localePath(lang, "/pricing")}#studio`} className={`ny-btn ${view.on ? "ny-btn-ghost" : "ny-btn-ember"}`}>
+            <Link href={planPricingPath(lang, planId)} className={`ny-btn ${view.on ? "ny-btn-ghost" : "ny-btn-ember"}`} data-plan-pricing="">
               {t.hero.seePricing}
               <Icon name="arrow_forward" size={20} />
             </Link>
@@ -781,7 +786,7 @@ function Faq({ t, items }: { t: NewYearText; items: { q: string; a: string }[] }
   );
 }
 
-function Final({ lang, t, view, fill }: { lang: Lang; t: NewYearText; view: OccasionView; fill: Fill }) {
+function Final({ lang, t, view, fill, planId }: { lang: Lang; t: NewYearText; view: OccasionView; fill: Fill; planId: string | null }) {
   return (
     <section className="ny-final" aria-labelledby="ny-final">
       <Snow />
@@ -798,7 +803,7 @@ function Final({ lang, t, view, fill }: { lang: Lang; t: NewYearText; view: Occa
               <Icon name="arrow_upward" size={20} />
             </a>
           ) : null}
-          <Link href={`${localePath(lang, "/pricing")}#studio`} className="ny-btn ny-btn-ghost">
+          <Link href={planPricingPath(lang, planId)} className="ny-btn ny-btn-ghost" data-plan-pricing="">
             {t.hero.seePricing}
           </Link>
         </div>
@@ -840,7 +845,7 @@ export async function NewYearPage({ lang, now = new Date() }: { lang: Lang; now?
       <NewYearMotion />
       <SiteHeader current="new-year" lang={lang} white={false} night />
       <main className="ny-main">
-        <Hero lang={lang} t={t} view={view} fill={fill} serverNow={now} />
+        <Hero lang={lang} t={t} view={view} fill={fill} serverNow={now} planId={data.plan?.id ?? null} />
         <Choices lang={lang} t={t} fill={fill} data={data} view={view} />
         <Savings lang={lang} t={t} data={data} view={view} />
         <Bundle lang={lang} t={t} fill={fill} plan={data.plan} />
@@ -849,7 +854,7 @@ export async function NewYearPage({ lang, now = new Date() }: { lang: Lang; now?
         <Steps t={t} />
         <Terms t={t} fill={fill} />
         <Faq t={t} items={faq} />
-        <Final lang={lang} t={t} view={view} fill={fill} />
+        <Final lang={lang} t={t} view={view} fill={fill} planId={data.plan?.id ?? null} />
         <ContactBand lang={lang} />
       </main>
       <SiteFooter full lang={lang} />

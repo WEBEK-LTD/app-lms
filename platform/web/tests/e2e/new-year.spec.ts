@@ -188,6 +188,14 @@ test("the page shows only the yearly choice until lifetime is priced, then both,
   const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
   expect(ld.join("")).toContain('"FAQPage"');
   expect(ld.join("")).toContain('"price":"8000.00"');
+  // 253 "See the plans" goes to Studio Business's own card on the pricing page, at its yearly price.
+  const toPlan = page.locator("[data-plan-pricing]").first();
+  await expect(toPlan).toHaveAttribute("href", `/pricing?period=12#plan-${STUDIO}`);
+  await toPlan.click();
+  await expect(page).toHaveURL(new RegExp(`/pricing\\?period=12#plan-${STUDIO}$`));
+  await expect(page.locator(`#plan-${STUDIO}`)).toBeInViewport();
+  await expect(page.locator(`#plan-${STUDIO}`)).toContainText("Business");
+  await page.goto("/new-year");
   // The footer links to the offer while it's on.
   await expect(page.locator("footer [data-occasion-link]", { hasText: "New Year" })).toBeVisible();
   await page.close();
