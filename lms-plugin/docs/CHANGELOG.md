@@ -1,5 +1,13 @@
 # Yalla LMS changelog
 
+## 1.4.15
+
+- **Works with Site Kit by Google.** With Site Kit on the site, Yalla SEO reads the Google Analytics and Tag Manager IDs Site Kit is set up with (it never changes Site Kit's settings):
+  - a tag Site Kit already adds is not added again, so visits aren't counted twice (an ID of your own that is different is still added, as a second property);
+  - when Site Kit has an ID but its "place code" switch is off, Yalla SEO adds that ID, on a production site only, and not Google Analytics when Tag Manager runs (it most likely loads Analytics);
+  - Yalla Admin › SEO › Analytics says where each Google tag comes from and shows Site Kit's ID in the empty field; the Overview counts visits as measured, and Google as connected when Site Kit has linked Search Console.
+  - Without Site Kit nothing changes: Yalla SEO's own fields work as before.
+
 ## 1.4.14
 
 - **Security: certificate codes can't be guessed.** Every certificate code now ends with a random part of 12 characters (for example `YL-2026-00001-7KQ4M9X2B8TZ`), whatever the ID format in Settings › Certificate says; `{random}` in the format is no longer needed. Certificates issued before are given such a code once, on update; their old code is kept on the row (`legacy_code`) but no longer opens the certificate page, its PDF or the verify form. A notice in Yalla Admin › Certificates says how many certificates changed and offers "Let old codes keep working for now": while that is on, an old code sends the visitor to the certificate's new address, and the notice keeps a "Turn off old codes" button.

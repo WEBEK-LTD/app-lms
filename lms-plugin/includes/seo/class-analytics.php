@@ -3,7 +3,8 @@
  * Yalla SEO analytics tags: Google Analytics 4, Google Tag Manager, Yandex
  * Metrica and Microsoft Clarity. Each ID is checked against its service's
  * format before anything is printed. Administrators are left out by default
- * so the numbers stay true.
+ * so the numbers stay true. With Site Kit by Google on the site, a Google tag
+ * Site Kit already adds is not added again (see Site_Kit and source()).
  *
  * @package YallaLMS
  */
@@ -15,7 +16,8 @@ defined( 'ABSPATH' ) || exit;
 final class Analytics {
 
 	public function register() {
-		add_action( 'wp_head', array( $this, 'head' ), 1 );
+		// Priority 2: after consent defaults printed at 1 (Site Kit's Consent Mode, consent tools), so they apply to these tags.
+		add_action( 'wp_head', array( $this, 'head' ), 2 );
 		add_action( 'wp_body_open', array( $this, 'body' ), 1 );
 	}
 
@@ -45,6 +47,68 @@ final class Analytics {
 		return isset( $p[ $key ] ) && preg_match( $p[ $key ], $value ) ? $value : '';
 	}
 
+	/**
+	 * Where the Google Analytics ('ga4') or Tag Manager ('gtm') tag on the pages comes from.
+	 *
+	 * 'site_kit'    Site Kit by Google adds it (Yalla SEO's field is empty or holds the same ID);
+	 * 'site_kit_id' Site Kit is set up with an ID it doesn't add itself, so Yalla SEO adds that ID;
+	 * 'own'         Yalla SEO adds the ID from its own field;
+	 * ''            no tag.
+	 *
+	 * @param string $key 'ga4' or 'gtm'.
+	 * @return array{0:string,1:string} Source and ID.
+	 */
+	public static function source( $key ) {
+		$mine = self::id( $key, (string) Seo::opt( $key ) );
+		$sk   = Site_Kit::tag( $key );
+		if ( $sk['prints'] && ( '' === $mine || in_array( $mine, $sk['ids'], true ) ) ) {
+			/**
+			 * Whether Yalla SEO leaves out a Google tag that Site Kit by Google already adds.
+			 * Return false to add Yalla SEO's own ID anyway (the tag then loads twice).
+			 *
+			 * @param bool   $defer True.
+			 * @param string $key   'ga4' or 'gtm'.
+			 * @param array  $tag   What Site Kit has: id, ids, live, prints.
+			 */
+			if ( apply_filters( 'yalla_lms_seo_defer_to_site_kit', true, $key, $sk ) ) {
+				return array( 'site_kit', $sk['id'] );
+			}
+			return '' !== $mine ? array( 'own', $mine ) : array( '', '' );
+		}
+		if ( '' !== $mine ) {
+			return array( 'own', $mine );
+		}
+		if ( '' === $sk['id'] || ! $sk['live'] ) {
+			return array( '', '' );
+		}
+		if ( 'ga4' === $key ) {
+			// With Tag Manager on the site, Analytics most likely loads through it: adding it again would count visits twice.
+			$gtm = self::source( 'gtm' );
+			if ( '' !== $gtm[0] ) {
+				return array( '', '' );
+			}
+		}
+		foreach ( $sk['ids'] as $id ) {
+			if ( '' !== self::id( $key, $id ) ) {
+				return array( 'site_kit_id', self::id( $key, $id ) );
+			}
+		}
+		return array( '', '' );
+	}
+
+	/** The GA4 or Tag Manager ID Yalla SEO adds to the pages ('' when none, or when Site Kit adds it). */
+	public static function printed( $key ) {
+		$s = self::source( $key );
+		return 'own' === $s[0] || 'site_kit_id' === $s[0] ? $s[1] : '';
+	}
+
+	/** Whether visits are measured (by Yalla SEO or by Site Kit). */
+	public static function measured() {
+		return '' !== self::source( 'ga4' )[0] || '' !== self::source( 'gtm' )[0]
+			|| '' !== self::id( 'yandex_metrica', (string) Seo::opt( 'yandex_metrica' ) )
+			|| '' !== self::id( 'clarity', (string) Seo::opt( 'clarity' ) );
+	}
+
 	/** Whether tags print on this request. */
 	public static function on() {
 		if ( is_admin() || is_preview() || is_customize_preview() || wp_doing_ajax() || is_feed() ) {
@@ -65,8 +129,8 @@ final class Analytics {
 		if ( ! self::on() ) {
 			return;
 		}
-		$gtm     = self::id( 'gtm', (string) Seo::opt( 'gtm' ) );
-		$ga4     = self::id( 'ga4', (string) Seo::opt( 'ga4' ) );
+		$gtm     = self::printed( 'gtm' );
+		$ga4     = self::printed( 'ga4' );
 		$yandex  = self::id( 'yandex_metrica', (string) Seo::opt( 'yandex_metrica' ) );
 		$clarity = self::id( 'clarity', (string) Seo::opt( 'clarity' ) );
 		if ( ! $gtm && ! $ga4 && ! $yandex && ! $clarity ) {
@@ -95,7 +159,7 @@ final class Analytics {
 		if ( ! self::on() ) {
 			return;
 		}
-		$gtm = self::id( 'gtm', (string) Seo::opt( 'gtm' ) );
+		$gtm = self::printed( 'gtm' );
 		if ( $gtm ) {
 			echo '<noscript><iframe src="' . esc_url( 'https://www.googletagmanager.com/ns.html?id=' . $gtm ) . '" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>' . "\n";
 		}
