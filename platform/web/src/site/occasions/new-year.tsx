@@ -201,7 +201,15 @@ function ChristmasTree() {
 }
 
 /** The tree with the offer's last day on a gift tag. */
-function TreeScene({ t, fill }: { t: NewYearText; fill: Fill }) {
+function TreeScene({ t, fill, tag }: { t: NewYearText; fill: Fill; tag: boolean }) {
+  // 253 The tree stands in every state; the tag with the last day only while the offer is on or about to start.
+  if (!tag) {
+    return (
+      <div className="ny-scene" aria-hidden="true">
+        <ChristmasTree />
+      </div>
+    );
+  }
   return (
     <figure className="ny-scene">
       <ChristmasTree />
@@ -345,9 +353,9 @@ function Hero({ lang, t, view, fill, serverNow }: { lang: Lang; t: NewYearText; 
             </Link>
           </div>
         </div>
-        {view.on ? (
-          <div className="ny-hero-side" data-reveal="" style={vars({ "--i": 2 })}>
-            <TreeScene t={t} fill={fill} />
+        {/* 253 The tree in every state (before the team turns it on and once it is over too); the countdown while it is live. */}
+        <div className="ny-hero-side" data-reveal="" style={vars({ "--i": 2 })}>
+            <TreeScene t={t} fill={fill} tag={view.on} />
             {live ? (
               <NewYearCountdown
                 lang={lang}
@@ -356,8 +364,7 @@ function Hero({ lang, t, view, fill, serverNow }: { lang: Lang; t: NewYearText; 
                 words={{ heading: t.countdown.endsIn, days: t.countdown.days, hours: t.countdown.hours, minutes: t.countdown.minutes, seconds: t.countdown.seconds, label: t.countdown.label }}
               />
             ) : null}
-          </div>
-        ) : null}
+        </div>
       </div>
     </section>
   );

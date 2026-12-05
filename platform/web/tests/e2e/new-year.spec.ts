@@ -93,6 +93,17 @@ async function priceBusiness(lifetime: boolean) {
   await expect(plan.getByText("Business saved and offered. Studio projects can choose it now.")).toBeVisible();
 }
 
+test("253 before the team turns it on: the page says so, the tree stands, no tag, countdown or code", async ({ browser }) => {
+  const page = await visitor(browser);
+  await page.goto("/new-year");
+  await expect(page.locator("[data-occasion-state]")).toHaveAttribute("data-occasion-state", "off");
+  await expect(page.locator(".ny-tree")).toBeVisible();
+  await expect(page.locator(".ny-tag")).toHaveCount(0);
+  await expect(page.getByRole("timer")).toHaveCount(0);
+  await expect(page.locator("[data-coupon-code]")).toHaveCount(0);
+  await page.close();
+});
+
 test("the team prices Studio Business by the year and turns New Year on", async () => {
   await admin.goto("/admin/settings/payments");
   const k = admin.getByRole("region", { name: "Yallapp's Kashier account" });
