@@ -103,6 +103,8 @@ import type { AddonBilling, AddonKind, AddonLimit, AddonTaskStatus, AppAddonStat
 import type { PaidYalla, YallaCodeStatus, YallaEntitlementSource, YallaProduct } from "../yalla/types";
 import type { PeriodMonths } from "../billing/periods";
 import type { ArabicTag, MatchedStep, PhraseLang } from "../bot/intents";
+// 252 Contracts
+import type { ContractEventKind, ContractFields, ContractParties, ContractStatus, ContractTemplateReview, ContractVersionStatus, SignatureMethod } from "../contracts/types";
 import type { BotUnmatchedStatus } from "../bot/types";
 import type { MailAudience, MailCampaignStatus, MailContactSource, MailContents, MailEventKind, MailLang, MailRecipientStatus, MailSuppressionReason } from "../mailing/types";
 import type { Layout, LayoutBlock, LayoutContent, StudioPage } from "../pages/types";
@@ -6345,4 +6347,141 @@ export const stockAlerts = mysqlTable(
     notifiedAt: time("notified_at"),
   },
   (t) => [uniqueIndex("stock_alerts_customer_unique").on(t.appId, t.productId, t.variationId, t.userId), index("stock_alerts_waiting_idx").on(t.appId, t.notifiedAt)],
+);
+
+/**
+ * 252 Contract templates: one row per family, language and version (an edit
+ * is a new version; contracts keep the words they were sent with).
+ */
+export const contractTemplates = mysqlTable(
+  "contract_templates",
+  {
+    id: id("id").primaryKey(),
+    family: varchar("family", { length: 32 }).notNull(),
+    lang: varchar("lang", { length: 2 }).notNull().$type<"en" | "ar" | "tr">(),
+    version: int("version").notNull(),
+    name: varchar("name", { length: 160 }).notNull(),
+    title: varchar("title", { length: 200 }).notNull(),
+    body: mediumtext("body").notNull(),
+    review: varchar("review", { length: 16 }).notNull().$type<ContractTemplateReview>().default("draft"),
+    createdBy: varchar("created_by", { length: 191 }).notNull(),
+    createdAt: time("created_at").notNull(),
+  },
+  (t) => [uniqueIndex("contract_templates_family_lang_version_unique").on(t.family, t.lang, t.version)],
+);
+
+/** 252 Contracts between Yallapp and a client: an account on Yallapp, or a company and an email not on it yet. */
+export const contracts = mysqlTable(
+  "contracts",
+  {
+    id: id("id").primaryKey(),
+    number: varchar("number", { length: 16 }).notNull(),
+    clientId: id("client_id").references(() => clients.id, { onDelete: "set null" }),
+    companyName: varchar("company_name", { length: 160 }).notNull(),
+    recipientEmail: varchar("recipient_email", { length: 191 }).notNull(),
+    lang: varchar("lang", { length: 2 }).notNull().$type<"en" | "ar" | "tr">(),
+    templateId: id("template_id"),
+    status: varchar("status", { length: 16 }).notNull().$type<ContractStatus>(),
+    currentVersion: int("current_version").notNull(),
+    createdBy: varchar("created_by", { length: 191 }).notNull(),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+    cancelledAt: time("cancelled_at"),
+  },
+  (t) => [uniqueIndex("contracts_number_unique").on(t.number), index("contracts_client_idx").on(t.clientId), index("contracts_status_idx").on(t.status, t.updatedAt), index("contracts_email_idx").on(t.recipientEmail)],
+);
+
+/**
+ * 252 A contract's versions: each an immutable snapshot of the words sent
+ * (the store never changes a version's words once it is sent) and the
+ * SHA-256 of exactly what is signed.
+ */
+export const contractVersions = mysqlTable(
+  "contract_versions",
+  {
+    id: id("id").primaryKey(),
+    contractId: id("contract_id")
+      .notNull()
+      .references(() => contracts.id, { onDelete: "cascade" }),
+    version: int("version").notNull(),
+    status: varchar("status", { length: 16 }).notNull().$type<ContractVersionStatus>(),
+    title: varchar("title", { length: 200 }).notNull(),
+    body: mediumtext("body").notNull(),
+    fields: jsonText<ContractFields>("fields").notNull(),
+    parties: jsonText<ContractParties>("parties").notNull(),
+    contentHash: varchar("content_hash", { length: 64 }).notNull(),
+    tokenHash: varchar("token_hash", { length: 64 }),
+    sentAt: time("sent_at"),
+    openedAt: time("opened_at"),
+    signedAt: time("signed_at"),
+    createdBy: varchar("created_by", { length: 191 }).notNull(),
+    createdAt: time("created_at").notNull(),
+  },
+  (t) => [uniqueIndex("contract_versions_contract_version_unique").on(t.contractId, t.version), uniqueIndex("contract_versions_token_unique").on(t.tokenHash)],
+);
+
+/** 252 Signatures: who signed which version, how, from where, and the hash of what they signed. One per version. */
+export const contractSignatures = mysqlTable(
+  "contract_signatures",
+  {
+    id: id("id").primaryKey(),
+    contractId: id("contract_id")
+      .notNull()
+      .references(() => contracts.id, { onDelete: "cascade" }),
+    versionId: id("version_id")
+      .notNull()
+      .references(() => contractVersions.id, { onDelete: "cascade" }),
+    signerName: varchar("signer_name", { length: 120 }).notNull(),
+    signerTitle: varchar("signer_title", { length: 120 }).notNull(),
+    signerEmail: varchar("signer_email", { length: 191 }).notNull(),
+    method: varchar("method", { length: 8 }).notNull().$type<SignatureMethod>(),
+    typedText: varchar("typed_text", { length: 120 }),
+    image: mediumtext("image").notNull(),
+    contentHash: varchar("content_hash", { length: 64 }).notNull(),
+    codeId: id("code_id").notNull(),
+    emailVerifiedAt: time("email_verified_at").notNull(),
+    ip: varchar("ip", { length: 64 }).notNull(),
+    userAgent: varchar("user_agent", { length: 512 }).notNull(),
+    signedAt: time("signed_at").notNull(),
+  },
+  (t) => [uniqueIndex("contract_signatures_version_unique").on(t.versionId), index("contract_signatures_contract_idx").on(t.contractId)],
+);
+
+/** 252 The 6-digit codes emailed to a version's signer: 10 minutes, 5 tries, used once. */
+export const contractCodes = mysqlTable(
+  "contract_codes",
+  {
+    id: id("id").primaryKey(),
+    versionId: id("version_id")
+      .notNull()
+      .references(() => contractVersions.id, { onDelete: "cascade" }),
+    email: varchar("email", { length: 191 }).notNull(),
+    codeHash: varchar("code_hash", { length: 64 }).notNull(),
+    expiresAt: time("expires_at").notNull(),
+    attempts: int("attempts").notNull().default(0),
+    verifiedAt: time("verified_at"),
+    proofHash: varchar("proof_hash", { length: 64 }),
+    usedAt: time("used_at"),
+    createdAt: time("created_at").notNull(),
+  },
+  (t) => [index("contract_codes_version_idx").on(t.versionId, t.createdAt)],
+);
+
+/** 252 What happened to a contract, oldest first: created, sent, opened, signed, a new version, cancelled. */
+export const contractEvents = mysqlTable(
+  "contract_events",
+  {
+    id: id("id").primaryKey(),
+    contractId: id("contract_id")
+      .notNull()
+      .references(() => contracts.id, { onDelete: "cascade" }),
+    version: int("version"),
+    kind: varchar("kind", { length: 16 }).notNull().$type<ContractEventKind>(),
+    actor: varchar("actor", { length: 191 }).notNull(),
+    ip: varchar("ip", { length: 64 }),
+    userAgent: varchar("user_agent", { length: 512 }),
+    note: varchar("note", { length: 500 }),
+    createdAt: time("created_at").notNull(),
+  },
+  (t) => [index("contract_events_contract_idx").on(t.contractId, t.createdAt)],
 );

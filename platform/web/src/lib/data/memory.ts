@@ -28,6 +28,7 @@ import type {
 import type { ProductReview, ProductReviewInput, ProductReviewPatch, ShopWishlistItem, StockAlert } from "./types";
 import type { MarketDiscount, MarketDiscountKind } from "./types";
 import type { YallaCode, YallaCodePatch, YallaCodeSite, YallaDownload, YallaEntitlement, YallaGrant, YallaProduct, YallaSiteBind } from "../yalla/types";
+import type { Contract, ContractCode, ContractEvent, ContractFilter, ContractSignature, ContractStatus, ContractTemplate, ContractTemplateReview, ContractVersion, ContractVersionStatus } from "../contracts/types";
 import { clientAccountState, longestLicense } from "../license/status";
 import { newId } from "../crypto/tokens";
 import { SAMPLE_RIDER_NAME } from "../rides/sample";
@@ -6824,6 +6825,163 @@ export class MemoryStore implements DataStore {
     const used = { ...grant, usedAt: new Date(now) };
     this.yallaGrants.set(grant.id, used);
     return clone(used);
+  }
+
+  // 252 Contracts
+  private contractTemplates = new Map<string, ContractTemplate>();
+  private contracts = new Map<string, Contract>();
+  private contractVersions = new Map<string, ContractVersion>();
+  private contractSignatures = new Map<string, ContractSignature>();
+  private contractCodes = new Map<string, ContractCode>();
+  private contractEvents: ContractEvent[] = [];
+
+  async listContractTemplates(): Promise<ContractTemplate[]> {
+    return [...this.contractTemplates.values()].sort((a, b) => a.family.localeCompare(b.family) || a.lang.localeCompare(b.lang) || b.version - a.version).map(clone);
+  }
+
+  async getContractTemplate(id: string): Promise<ContractTemplate | null> {
+    const t = this.contractTemplates.get(id);
+    return t ? clone(t) : null;
+  }
+
+  async createContractTemplate(template: ContractTemplate): Promise<boolean> {
+    if ([...this.contractTemplates.values()].some((t) => t.family === template.family && t.lang === template.lang && t.version === template.version)) return false;
+    this.contractTemplates.set(template.id, clone(template));
+    return true;
+  }
+
+  async setContractTemplateReview(id: string, review: ContractTemplateReview): Promise<void> {
+    const t = this.contractTemplates.get(id);
+    if (t) this.contractTemplates.set(id, { ...t, review });
+  }
+
+  async createContract(contract: Contract, version: ContractVersion): Promise<void> {
+    if ([...this.contracts.values()].some((c) => c.number === contract.number)) throw new Error("Duplicate contract number.");
+    this.contracts.set(contract.id, clone(contract));
+    this.contractVersions.set(version.id, clone(version));
+  }
+
+  private liveContract(c: Contract): Contract {
+    // Like the database's ON DELETE SET NULL.
+    return c.clientId !== null && !this.clients.has(c.clientId) ? { ...c, clientId: null } : c;
+  }
+
+  async getContract(id: string): Promise<Contract | null> {
+    const c = this.contracts.get(id);
+    return c ? clone(this.liveContract(c)) : null;
+  }
+
+  async listContracts(filter: ContractFilter): Promise<Contract[]> {
+    const email = filter.email?.toLowerCase();
+    return [...this.contracts.values()]
+      .map((c) => this.liveContract(c))
+      .filter((c) => (filter.clientId === undefined || c.clientId === filter.clientId) && (email === undefined || c.recipientEmail.toLowerCase() === email) && (!filter.statuses || filter.statuses.includes(c.status)))
+      .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime() || b.id.localeCompare(a.id))
+      .slice(0, filter.limit ?? 500)
+      .map(clone);
+  }
+
+  async updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail">>): Promise<void> {
+    const c = this.contracts.get(id);
+    if (c) this.contracts.set(id, { ...c, ...clone(patch) });
+  }
+
+  async listContractVersions(contractId: string): Promise<ContractVersion[]> {
+    return [...this.contractVersions.values()].filter((v) => v.contractId === contractId).sort((a, b) => a.version - b.version).map(clone);
+  }
+
+  async getContractVersion(id: string): Promise<ContractVersion | null> {
+    const v = this.contractVersions.get(id);
+    return v ? clone(v) : null;
+  }
+
+  async getContractVersionByToken(tokenHash: string): Promise<ContractVersion | null> {
+    const v = [...this.contractVersions.values()].find((x) => x.tokenHash === tokenHash);
+    return v ? clone(v) : null;
+  }
+
+  async createContractVersion(version: ContractVersion): Promise<boolean> {
+    if ([...this.contractVersions.values()].some((v) => v.contractId === version.contractId && v.version === version.version)) return false;
+    this.contractVersions.set(version.id, clone(version));
+    return true;
+  }
+
+  async updateDraftContractVersion(id: string, words: Pick<ContractVersion, "title" | "body" | "fields" | "parties" | "contentHash">): Promise<boolean> {
+    const v = this.contractVersions.get(id);
+    if (!v || v.status !== "draft") return false;
+    this.contractVersions.set(id, { ...v, ...clone(words) });
+    return true;
+  }
+
+  async moveContractVersion(id: string, from: readonly ContractVersionStatus[], patch: Partial<Pick<ContractVersion, "status" | "tokenHash" | "sentAt" | "openedAt">>): Promise<boolean> {
+    const v = this.contractVersions.get(id);
+    if (!v || !from.includes(v.status)) return false;
+    if (patch.tokenHash && [...this.contractVersions.values()].some((x) => x.id !== id && x.tokenHash === patch.tokenHash)) throw new Error("Duplicate contract link.");
+    this.contractVersions.set(id, { ...v, ...clone(patch) });
+    return true;
+  }
+
+  // No await between the check and the writes: two submits at once can't both sign.
+  async signContractVersion(signature: ContractSignature, contractStatus: ContractStatus): Promise<boolean> {
+    const v = this.contractVersions.get(signature.versionId);
+    if (!v || (v.status !== "sent" && v.status !== "opened") || this.contractSignatures.has(signature.versionId)) return false;
+    this.contractVersions.set(v.id, { ...v, status: "signed", signedAt: new Date(signature.signedAt) });
+    this.contractSignatures.set(signature.versionId, clone(signature));
+    const c = this.contracts.get(v.contractId);
+    if (c) this.contracts.set(c.id, { ...c, status: contractStatus, updatedAt: new Date(signature.signedAt) });
+    return true;
+  }
+
+  async getContractSignature(versionId: string): Promise<ContractSignature | null> {
+    const s = this.contractSignatures.get(versionId);
+    return s ? clone(s) : null;
+  }
+
+  async listContractSignatures(contractId: string): Promise<ContractSignature[]> {
+    return [...this.contractSignatures.values()].filter((s) => s.contractId === contractId).sort((a, b) => a.signedAt.getTime() - b.signedAt.getTime()).map(clone);
+  }
+
+  async createContractCode(code: ContractCode): Promise<void> {
+    this.contractCodes.set(code.id, clone(code));
+  }
+
+  async latestContractCode(versionId: string): Promise<ContractCode | null> {
+    const code = [...this.contractCodes.values()].filter((c) => c.versionId === versionId).sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime() || b.id.localeCompare(a.id))[0];
+    return code ? clone(code) : null;
+  }
+
+  async getContractCode(id: string): Promise<ContractCode | null> {
+    const c = this.contractCodes.get(id);
+    return c ? clone(c) : null;
+  }
+
+  async addContractCodeAttempt(id: string): Promise<number> {
+    const c = this.contractCodes.get(id);
+    if (!c) return 0;
+    this.contractCodes.set(id, { ...c, attempts: c.attempts + 1 });
+    return c.attempts + 1;
+  }
+
+  async verifyContractCode(id: string, proofHash: string, now: Date): Promise<boolean> {
+    const c = this.contractCodes.get(id);
+    if (!c || c.verifiedAt || c.usedAt) return false;
+    this.contractCodes.set(id, { ...c, verifiedAt: new Date(now), proofHash });
+    return true;
+  }
+
+  async useContractCode(id: string, now: Date): Promise<boolean> {
+    const c = this.contractCodes.get(id);
+    if (!c || !c.verifiedAt || c.usedAt) return false;
+    this.contractCodes.set(id, { ...c, usedAt: new Date(now) });
+    return true;
+  }
+
+  async addContractEvent(event: ContractEvent): Promise<void> {
+    this.contractEvents.push(clone(event));
+  }
+
+  async listContractEvents(contractId: string): Promise<ContractEvent[]> {
+    return this.contractEvents.filter((e) => e.contractId === contractId).sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime()).map(clone);
   }
 
   async listEndedStoragePacks(now: Date, limit: number): Promise<StoragePack[]> {
