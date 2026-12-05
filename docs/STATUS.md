@@ -280,7 +280,10 @@ is in the self-hosted icon font (regenerated, 332 icons), the
 editor's top bar stays on one line with three languages, keyboard focus is
 visible on Studio's dark bars, the designs' previews draw in Arabic, a shop
 type's own elements stay in its own shops, and a shop type's project gets
-its own demo's designs. The Clinic and Gym photos wait for licensed photos.
+its own demo's designs. The Clinic and Gym & fitness designs show a
+clinic's and a gym's photos, and Rides and Live taxi a seventh photo each,
+so each of their seven designs opens on its own cover (CC0 and public
+domain, from Wikimedia Commons).
 
 Roadmap 248 (the Studio audit's mediums): the editor's notices show under
 its top bar, so Publish never moves after a click; the phone fits the
@@ -301,8 +304,8 @@ Turkish, and lists joined in the dashboard's language; Studio's own names
 (pages, design groups, the header's style) in the dashboard's language; the
 Arabic words fixed (Fill, the designs' note, the keyboard help); no unused
 preloads on the editor; ride maps and shade swatches only where they
-belong; Kids' clothes one radio. #16, #17, #40, #41, #42 and #46 follow
-with the designs' rewrite.
+belong; Kids' clothes one radio. #16, #17, #42 and #46 follow with the
+designs' rewrite; #40 and #41 were fixed with 247.
 
 Roadmap 250 (the Studio audit's designs findings): the seven Yallapp
 designs no longer show the owner's [brackets] in their previews or once
@@ -331,10 +334,14 @@ shaped and right to left) goes to both sides. Dashboard › Contracts shows
 the account's contracts, read and download only. Yallapp's legal details
 are a setting in the database, entered in Admin › Contracts. The starting
 service agreement (English, Arabic, Turkish) is marked a draft for a
-lawyer's review. Nothing about an app, a payment or publishing depends on a
-contract. Migration 0185 adds `contract_templates`, `contracts`,
+lawyer's review; a lawyer reviewed it (the owner, 5 December 2026), so it
+is marked reviewed. Nothing about an app, a payment or publishing depends on a
+contract. An account's contracts are kept 90 days after the account is
+deleted (a version still waiting is cancelled), then the daily job deletes
+them. Migration 0185 adds `contract_templates`, `contracts`,
 `contract_versions`, `contract_signatures`, `contract_codes` and
-`contract_events`.
+`contract_events`; 0186 adds `contracts.account_deleted_at` and marks the
+starting templates reviewed.
 
 Roadmap 251 (licences without an app, the owner's brief of 4 December
 2026): Dashboard › Yalla LMS & theme is now "Downloads and codes", open to
@@ -2055,12 +2062,8 @@ test environment:
 
 ## Known gaps
 
-- 252 The contract template's words are a plain-words draft, not
-  reviewed by a lawyer; the privacy policy doesn't yet mention the
-  signatures, IP addresses and emails kept with signed contracts (the
-  owner's wording). The server checks a signature is a PNG of a sensible
-  size, not that it has ink (the page asks for it). Contracts are kept when
-  an account is deleted (its link to the account is cleared).
+- 252 The privacy policy doesn't yet mention the signatures, IP addresses
+  and emails kept with signed contracts (the owner will word it later).
 - 155 Apple Pay inside the iPhone app's web view and Google Pay inside the
   Android app's aren't expected: WebKit allows Apple Pay only in a
   WKWebView without injected scripts (the app's web view adds its

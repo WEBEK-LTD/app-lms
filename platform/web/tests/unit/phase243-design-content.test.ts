@@ -40,7 +40,7 @@ function shape(page: StudioPage): unknown {
 }
 
 describe("243 each whole design has its own photos, words and pages (Studio audit #4, #5)", () => {
-  it("covers the first kinds; a clinic and a gym wait for photos the owner licenses", () => {
+  it("covers the first kinds; a clinic and a gym have their photos (247.8) but not yet their designs' own words", () => {
     expect([...DESIGNED_PACKS].sort()).toEqual(["Ac", "Bo", "Ch", "De", "Es", "Ev", "Fo", "In", "Ma", "Ne", "Re", "Ri", "Sc", "Se", "St", "Ta", "Tr"]);
     expect(designed.map((k) => k.id).sort()).toEqual(expect.arrayContaining(["academy", "instructors", "school", "store", "restaurant", "bookings", "services", "real_estate", "news", "events", "charity", "delivery", "food", "marketplace", "rides", "taxi", "travel"]));
     for (const id of ["clinic", "fitness"]) expect(designed.some((k) => k.id === id), id).toBe(false);
@@ -55,12 +55,10 @@ describe("243 each whole design has its own photos, words and pages (Studio audi
         // No photo in six of the seven homes, no headline in more than one.
         const seen = new Map<string, number>();
         for (const h of homes) for (const p of new Set(photos(h))) seen.set(p, (seen.get(p) ?? 0) + 1);
-        // Rides and taxis have six fitting photos for seven designs: one of them comes back once more.
-        const few = ["rides", "taxi"].includes(kind.id);
         for (const [p, count] of seen) {
           // The ride's live card shows the driver on the person's own ride, the same in every design.
           if (p.endsWith("/stories/rides/rides-driver.jpg")) continue;
-          expect(count, `${kind.id} › ${p}`).toBeLessThan(few ? 7 : 6);
+          expect(count, `${kind.id} › ${p}`).toBeLessThan(6);
         }
         const headline = packOf({ type: kind.engine, vertical: kind.vertical }).pack;
         const heads = homes.map((h) => texts(h).find((t) => t.includes("\n")) ?? "");

@@ -72,6 +72,8 @@ export interface Contract {
   createdAt: Date;
   updatedAt: Date;
   cancelledAt: Date | null;
+  /** 252 When the client's account was deleted: the contract is kept CONTRACT_KEEP_DAYS more, then deleted. */
+  accountDeletedAt: Date | null;
 }
 
 /** Each side as the version names it (Yallapp's from Admin › Contracts › Yallapp's details). */

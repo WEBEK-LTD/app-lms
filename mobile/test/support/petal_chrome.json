@@ -923,7 +923,7 @@
       {
        "id": "lq-6",
        "type": "image",
-       "image_url": "http://localhost:3000/travel-photos/suite.jpg",
+       "image_url": "http://localhost:3000/clinic-photos/dental-chair.jpg",
        "width": "fill",
        "height": 400,
        "corners": {
@@ -1045,7 +1045,7 @@
        },
        "slides": [
         {
-         "image_url": "http://localhost:3000/travel-photos/room.jpg",
+         "image_url": "http://localhost:3000/clinic-photos/stethoscope.jpg",
          "heading": "Visits",
          "subheading": null,
          "action": {
@@ -1064,7 +1064,7 @@
          "ring_color": "#93C1BE"
         },
         {
-         "image_url": "http://localhost:3000/demo-photos/mineral-water.jpg",
+         "image_url": "http://localhost:3000/clinic-photos/consultation.jpg",
          "heading": "Services",
          "subheading": null,
          "action": {
@@ -1083,7 +1083,7 @@
          "ring_color": "#93C1BE"
         },
         {
-         "image_url": "http://localhost:3000/demo-photos/oranges.jpg",
+         "image_url": "http://localhost:3000/clinic-photos/dental-tools.jpg",
          "heading": "My bookings",
          "subheading": null,
          "action": {
@@ -1102,7 +1102,7 @@
          "ring_color": "#93C1BE"
         },
         {
-         "image_url": "http://localhost:3000/demo-photos/tomatoes.jpg",
+         "image_url": "http://localhost:3000/clinic-photos/dental-model.jpg",
          "heading": "Advice",
          "subheading": null,
          "action": null,
@@ -1185,7 +1185,7 @@
          },
          "size": "large",
          "icon": "stethoscope",
-         "image_url": "http://localhost:3000/travel-photos/room.jpg",
+         "image_url": "http://localhost:3000/clinic-photos/stethoscope.jpg",
          "action": {
           "type": "screen",
           "screen": "services"
@@ -1203,7 +1203,7 @@
          },
          "size": "small",
          "icon": "event_available",
-         "image_url": "http://localhost:3000/demo-photos/mineral-water.jpg",
+         "image_url": "http://localhost:3000/clinic-photos/consultation.jpg",
          "action": {
           "type": "screen",
           "screen": "services"
@@ -1221,7 +1221,7 @@
          },
          "size": "small",
          "icon": "calendar_month",
-         "image_url": "http://localhost:3000/demo-photos/oranges.jpg",
+         "image_url": "http://localhost:3000/clinic-photos/dental-tools.jpg",
          "action": {
           "type": "screen",
           "screen": "appointments"
@@ -1239,7 +1239,7 @@
          },
          "size": "wide",
          "icon": "info",
-         "image_url": "http://localhost:3000/demo-photos/tomatoes.jpg"
+         "image_url": "http://localhost:3000/clinic-photos/dental-model.jpg"
         }
        ],
        "motion": {

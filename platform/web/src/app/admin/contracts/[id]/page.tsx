@@ -9,7 +9,7 @@ import { Badge, btn } from "@/components/ui";
 import { can } from "@/lib/admin/permissions";
 import { requireAdmin } from "@/lib/auth/session";
 import { contractTime } from "@/lib/contracts/pdf";
-import { CONTRACT_REFUSALS, ensureDefaultTemplates, newestTemplates, partyReady, versionIntact, yallappParty, type ContractRefusal } from "@/lib/contracts/service";
+import { CONTRACT_KEEP_DAYS, CONTRACT_REFUSALS, contractDeletesOn, ensureDefaultTemplates, newestTemplates, partyReady, versionIntact, yallappParty, type ContractRefusal } from "@/lib/contracts/service";
 import { getStore } from "@/lib/data";
 import { ChangeContractForm } from "../forms";
 import { LANG_NAME, STATUS_LABEL, STATUS_TONE, VERSION_LABEL } from "../labels";
@@ -101,6 +101,11 @@ export default async function ContractPage({ params, searchParams }: PageProps<"
       {refused ? (
         <p role="alert" className="m-0 rounded-xl bg-danger-bg px-4 py-3 text-sm font-semibold text-danger">
           {refused}
+        </p>
+      ) : null}
+      {contract.accountDeletedAt ? (
+        <p role="status" className="m-0 rounded-xl bg-ivory px-4 py-3 text-sm font-semibold">
+          The client&apos;s account was deleted on {contractTime(contract.accountDeletedAt)}. This contract is kept {CONTRACT_KEEP_DAYS} days, then deleted on {contractTime(contractDeletesOn(contract)!)} with its versions and signatures.
         </p>
       ) : null}
       {usedTemplate?.review === "draft" && open ? (
