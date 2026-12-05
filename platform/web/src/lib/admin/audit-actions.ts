@@ -89,6 +89,14 @@ export const AUDIT_ACTIONS = {
   "yalla.rules": "Yalla rules per plan saved",
   "yalla.revoke": "Yalla LMS & theme code revoked",
   "yalla.issue": "Yalla LMS & theme code issued by hand",
+  // 252 Contracts
+  "contract.create": "Contract created",
+  "contract.edit": "Contract changed (draft, or a new version sent)",
+  "contract.send": "Contract sent to sign",
+  "contract.resend": "Contract's link sent again",
+  "contract.cancel": "Contract cancelled",
+  "contract.template": "Contract template saved",
+  "contract.party": "Yallapp's contract details saved",
   "switches.save": "Switches changed",
   "team.invite": "Team member invited",
   "team.role": "Team role changed",
@@ -244,6 +252,9 @@ export const AUDIT_TARGETS = {
   firebase_project: "Yallapp Firebase project",
   // 238
   yalla_code: "Yalla LMS & theme code",
+  // 252
+  contract: "Contract",
+  contract_template: "Contract template",
 } as const;
 
 export type AuditTargetType = keyof typeof AUDIT_TARGETS;

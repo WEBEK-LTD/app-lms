@@ -218,6 +218,7 @@ import type { UniAttendance, UniCourse, UniDepartment, UniEnrolment, UniEnrolmen
 import type { MediaFile, MediaFilePatch, MediaKind, MediaStatus, StoragePack, StoragePackPatch } from "./types";
 import type { AddonTaskStatus, AppAddon, AppAddonPatch } from "../addons/types";
 import type { YallaCode, YallaCodePatch, YallaCodeSite, YallaDownload, YallaEntitlement, YallaGrant, YallaProduct, YallaSiteBind } from "../yalla/types";
+import type { Contract, ContractCode, ContractEvent, ContractFilter, ContractSignature, ContractStatus, ContractTemplate, ContractTemplateReview, ContractVersion, ContractVersionStatus } from "../contracts/types";
 import type { OwnerNotice, OwnerNoticeKind, OwnerNoticePatch } from "./types";
 import type { DemoPurgeCounts } from "./types";
 // 46 Links and crash reports
@@ -8482,6 +8483,189 @@ export class MysqlStore implements DataStore {
     if (result.affectedRows !== 1) return null;
     const [row] = await this.run((db) => db.select().from(g).where(eq(g.tokenHash, tokenHash)).limit(1));
     return row ?? null;
+  }
+
+  // 252 Contracts
+  async listContractTemplates(): Promise<ContractTemplate[]> {
+    const t = schema.contractTemplates;
+    return this.run((db) => db.select().from(t).orderBy(asc(t.family), asc(t.lang), desc(t.version)));
+  }
+
+  async getContractTemplate(id: string): Promise<ContractTemplate | null> {
+    const t = schema.contractTemplates;
+    const [row] = await this.run((db) => db.select().from(t).where(eq(t.id, id)).limit(1));
+    return row ?? null;
+  }
+
+  async createContractTemplate(template: ContractTemplate): Promise<boolean> {
+    try {
+      await this.run((db) => db.insert(schema.contractTemplates).values(template));
+      return true;
+    } catch (error) {
+      if (errorCode(error) === "ER_DUP_ENTRY") return false;
+      throw error;
+    }
+  }
+
+  async setContractTemplateReview(id: string, review: ContractTemplateReview): Promise<void> {
+    const t = schema.contractTemplates;
+    await this.run((db) => db.update(t).set({ review }).where(eq(t.id, id)));
+  }
+
+  async createContract(contract: Contract, version: ContractVersion): Promise<void> {
+    await this.run((db) =>
+      db.transaction(async (tx) => {
+        await tx.insert(schema.contracts).values(contract);
+        await tx.insert(schema.contractVersions).values(version);
+      }),
+    );
+  }
+
+  async getContract(id: string): Promise<Contract | null> {
+    const c = schema.contracts;
+    const [row] = await this.run((db) => db.select().from(c).where(eq(c.id, id)).limit(1));
+    return row ?? null;
+  }
+
+  async getContractByNumber(number: string): Promise<Contract | null> {
+    const c = schema.contracts;
+    const [row] = await this.run((db) => db.select().from(c).where(eq(c.number, number)).limit(1));
+    return row ?? null;
+  }
+
+  async listContracts(filter: ContractFilter): Promise<Contract[]> {
+    const c = schema.contracts;
+    const where = and(
+      filter.clientId !== undefined ? eq(c.clientId, filter.clientId) : undefined,
+      filter.email !== undefined ? eq(c.recipientEmail, filter.email.toLowerCase()) : undefined,
+      filter.statuses ? (filter.statuses.length ? inArray(c.status, [...filter.statuses]) : sql`false`) : undefined,
+    );
+    return this.run((db) =>
+      db
+        .select()
+        .from(c)
+        .where(where)
+        .orderBy(desc(c.updatedAt), desc(c.id))
+        .limit(filter.limit ?? 500),
+    );
+  }
+
+  async updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail">>): Promise<void> {
+    if (!Object.keys(patch).length) return;
+    const c = schema.contracts;
+    await this.run((db) => db.update(c).set(patch).where(eq(c.id, id)));
+  }
+
+  async listContractVersions(contractId: string): Promise<ContractVersion[]> {
+    const v = schema.contractVersions;
+    return this.run((db) => db.select().from(v).where(eq(v.contractId, contractId)).orderBy(asc(v.version)));
+  }
+
+  async getContractVersion(id: string): Promise<ContractVersion | null> {
+    const v = schema.contractVersions;
+    const [row] = await this.run((db) => db.select().from(v).where(eq(v.id, id)).limit(1));
+    return row ?? null;
+  }
+
+  async getContractVersionByToken(tokenHash: string): Promise<ContractVersion | null> {
+    const v = schema.contractVersions;
+    const [row] = await this.run((db) => db.select().from(v).where(eq(v.tokenHash, tokenHash)).limit(1));
+    return row ?? null;
+  }
+
+  async createContractVersion(version: ContractVersion): Promise<boolean> {
+    try {
+      await this.run((db) => db.insert(schema.contractVersions).values(version));
+      return true;
+    } catch (error) {
+      if (errorCode(error) === "ER_DUP_ENTRY") return false;
+      throw error;
+    }
+  }
+
+  async updateDraftContractVersion(id: string, words: Pick<ContractVersion, "title" | "body" | "fields" | "parties" | "contentHash">): Promise<boolean> {
+    const v = schema.contractVersions;
+    const [result] = await this.run((db) => db.update(v).set(words).where(and(eq(v.id, id), eq(v.status, "draft"))));
+    return result.affectedRows === 1;
+  }
+
+  async moveContractVersion(id: string, from: readonly ContractVersionStatus[], patch: Partial<Pick<ContractVersion, "status" | "tokenHash" | "sentAt" | "openedAt">>): Promise<boolean> {
+    if (!from.length) return false;
+    const v = schema.contractVersions;
+    const [result] = await this.run((db) => db.update(v).set(patch).where(and(eq(v.id, id), inArray(v.status, [...from]))));
+    return result.affectedRows === 1;
+  }
+
+  async signContractVersion(signature: ContractSignature, contractStatus: ContractStatus): Promise<boolean> {
+    const v = schema.contractVersions;
+    return this.run((db) =>
+      db.transaction(async (tx) => {
+        // Only one of two submits at once finds it sent or opened.
+        const [result] = await tx
+          .update(v)
+          .set({ status: "signed", signedAt: signature.signedAt })
+          .where(and(eq(v.id, signature.versionId), inArray(v.status, ["sent", "opened"])));
+        if (result.affectedRows !== 1) return false;
+        await tx.insert(schema.contractSignatures).values(signature);
+        await tx.update(schema.contracts).set({ status: contractStatus, updatedAt: signature.signedAt }).where(eq(schema.contracts.id, signature.contractId));
+        return true;
+      }),
+    );
+  }
+
+  async getContractSignature(versionId: string): Promise<ContractSignature | null> {
+    const s = schema.contractSignatures;
+    const [row] = await this.run((db) => db.select().from(s).where(eq(s.versionId, versionId)).limit(1));
+    return row ?? null;
+  }
+
+  async listContractSignatures(contractId: string): Promise<ContractSignature[]> {
+    const s = schema.contractSignatures;
+    return this.run((db) => db.select().from(s).where(eq(s.contractId, contractId)).orderBy(asc(s.signedAt)));
+  }
+
+  async createContractCode(code: ContractCode): Promise<void> {
+    await this.run((db) => db.insert(schema.contractCodes).values(code));
+  }
+
+  async latestContractCode(versionId: string): Promise<ContractCode | null> {
+    const k = schema.contractCodes;
+    const [row] = await this.run((db) => db.select().from(k).where(eq(k.versionId, versionId)).orderBy(desc(k.createdAt), desc(k.id)).limit(1));
+    return row ?? null;
+  }
+
+  async getContractCode(id: string): Promise<ContractCode | null> {
+    const k = schema.contractCodes;
+    const [row] = await this.run((db) => db.select().from(k).where(eq(k.id, id)).limit(1));
+    return row ?? null;
+  }
+
+  async addContractCodeAttempt(id: string): Promise<number> {
+    const k = schema.contractCodes;
+    await this.run((db) => db.update(k).set({ attempts: sql`${k.attempts} + 1` }).where(eq(k.id, id)));
+    const [row] = await this.run((db) => db.select({ attempts: k.attempts }).from(k).where(eq(k.id, id)).limit(1));
+    return row?.attempts ?? 0;
+  }
+
+  async verifyContractCode(id: string, proofHash: string, now: Date): Promise<boolean> {
+    const k = schema.contractCodes;
+    const [result] = await this.run((db) => db.update(k).set({ verifiedAt: now, proofHash }).where(and(eq(k.id, id), isNull(k.verifiedAt), isNull(k.usedAt))));
+    return result.affectedRows === 1;
+  }
+
+  async useContractCode(id: string, now: Date): Promise<boolean> {
+    const k = schema.contractCodes;
+    const [result] = await this.run((db) => db.update(k).set({ usedAt: now }).where(and(eq(k.id, id), isNotNull(k.verifiedAt), isNull(k.usedAt))));
+    return result.affectedRows === 1;
+  }
+
+  async addContractEvent(event: ContractEvent): Promise<void> {
+    await this.run((db) => db.insert(schema.contractEvents).values(event));
+  }
+
+  async listContractEvents(contractId: string): Promise<ContractEvent[]> {
+    const e = schema.contractEvents;
+    return this.run((db) => db.select().from(e).where(eq(e.contractId, contractId)).orderBy(asc(e.createdAt), asc(e.id)));
   }
 
   async listEndedStoragePacks(now: Date, limit: number): Promise<StoragePack[]> {

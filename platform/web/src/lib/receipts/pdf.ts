@@ -417,7 +417,7 @@ export async function renderReceiptPdf(receipt: ReceiptDocument, fontFiles?: Rec
  * drawing order, so they come out in reading order after that turn. PDFKit
  * keeps the map on its font objects until the document ends.
  */
-function readableLigatures(doc: PDFKit.PDFDocument): void {
+export function readableLigatures(doc: PDFKit.PDFDocument): void {
   const families = (doc as unknown as { _fontFamilies?: Record<string, { unicode?: unknown }> })._fontFamilies ?? {};
   for (const key of ["arabic-regular", "arabic-bold"]) {
     const unicode = families[key]?.unicode;

@@ -265,6 +265,7 @@ import type { PaymentRefund, RefundKind } from "./types";
 import type { MediaFile, MediaFilePatch, MediaKind, MediaStatus, StoragePack, StoragePackPatch } from "./types";
 import type { AddonTaskStatus, AppAddon, AppAddonPatch } from "../addons/types";
 import type { YallaCode, YallaCodePatch, YallaCodeSite, YallaDownload, YallaEntitlement, YallaGrant, YallaProduct, YallaSiteBind } from "../yalla/types";
+import type { Contract, ContractCode, ContractEvent, ContractFilter, ContractSignature, ContractStatus, ContractTemplate, ContractTemplateReview, ContractVersion, ContractVersionStatus } from "../contracts/types";
 // 10.7 Listings
 // 58 Yallapp Business
 import type { OwnerDevice, OwnerDevicePatch } from "./types";
@@ -1965,6 +1966,59 @@ export interface DataStore {
   createYallaGrant(grant: YallaGrant): Promise<void>;
   /** 251 Takes a grant once (unused and not expired at `now`), marking it used; null otherwise. */
   takeYallaGrant(tokenHash: string, now: Date): Promise<YallaGrant | null>;
+
+  // 252 Contracts between Yallapp and its clients (lib/contracts)
+  /** Every template version, newest first within each family and language. */
+  listContractTemplates(): Promise<ContractTemplate[]>;
+  getContractTemplate(id: string): Promise<ContractTemplate | null>;
+  /** Adds a template version; false when that family, language and version is taken. */
+  createContractTemplate(template: ContractTemplate): Promise<boolean>;
+  /** A template version's review (draft or reviewed by a lawyer): its words never change. */
+  setContractTemplateReview(id: string, review: ContractTemplateReview): Promise<void>;
+  /** A new contract with its first version (a draft). */
+  createContract(contract: Contract, version: ContractVersion): Promise<void>;
+  getContract(id: string): Promise<Contract | null>;
+  /** By its number (the PDF's QR check page). */
+  getContractByNumber(number: string): Promise<Contract | null>;
+  /** Newest change first; at most `limit` (default 500). */
+  listContracts(filter: ContractFilter): Promise<Contract[]>;
+  /** The contract's state as the lists show it. */
+  updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail">>): Promise<void>;
+  /** Oldest first. */
+  listContractVersions(contractId: string): Promise<ContractVersion[]>;
+  getContractVersion(id: string): Promise<ContractVersion | null>;
+  getContractVersionByToken(tokenHash: string): Promise<ContractVersion | null>;
+  /** Adds the next version; false when that number is taken (two edits at once). */
+  createContractVersion(version: ContractVersion): Promise<boolean>;
+  /** Changes a draft's words, only while it is a draft (never sent): false otherwise. */
+  updateDraftContractVersion(id: string, words: Pick<ContractVersion, "title" | "body" | "fields" | "parties" | "contentHash">): Promise<boolean>;
+  /**
+   * Moves a version from one of `from` to `patch.status`, with its times or
+   * a new link's hash: false when it was in none of them (nothing changed).
+   * Never changes a version's words.
+   */
+  moveContractVersion(id: string, from: readonly ContractVersionStatus[], patch: Partial<Pick<ContractVersion, "status" | "tokenHash" | "sentAt" | "openedAt">>): Promise<boolean>;
+  /**
+   * Signs a version once, atomically: when it is sent or opened, it becomes
+   * signed and the signature is kept; false otherwise (signed already,
+   * replaced or cancelled), and nothing is kept.
+   */
+  signContractVersion(signature: ContractSignature, contractStatus: ContractStatus): Promise<boolean>;
+  getContractSignature(versionId: string): Promise<ContractSignature | null>;
+  listContractSignatures(contractId: string): Promise<ContractSignature[]>;
+  createContractCode(code: ContractCode): Promise<void>;
+  /** The version's newest code. */
+  latestContractCode(versionId: string): Promise<ContractCode | null>;
+  getContractCode(id: string): Promise<ContractCode | null>;
+  /** One more wrong try; the tries after it. */
+  addContractCodeAttempt(id: string): Promise<number>;
+  /** The right code: marks it verified with the page's proof, once (false when verified or used already). */
+  verifyContractCode(id: string, proofHash: string, now: Date): Promise<boolean>;
+  /** Uses a verified code for a signature, once (false when it isn't verified, or was used). */
+  useContractCode(id: string, now: Date): Promise<boolean>;
+  addContractEvent(event: ContractEvent): Promise<void>;
+  /** Oldest first. */
+  listContractEvents(contractId: string): Promise<ContractEvent[]>;
 
   // 58 Yallapp Business: devices signed in with the dashboard's account (lib/owner)
   createOwnerDevice(device: OwnerDevice): Promise<void>;

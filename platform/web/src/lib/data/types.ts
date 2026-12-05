@@ -3,6 +3,7 @@ import type { Plan, PlanExtrasSetting, PlanSetting } from "../plans";
 import type { PeriodMonths } from "../billing/periods";
 import type { AddonsSetting, PaidAddon } from "../addons/types";
 import type { PaidYalla, YallaProductsSetting } from "../yalla/types";
+import type { ContractPartySetting } from "../contracts/types";
 export type { PaidYalla, YallaCode, YallaCodePatch, YallaEntitlement, YallaProductsSetting } from "../yalla/types";
 export type { AppAddon, AppAddonPatch, AddonTaskStatus } from "../addons/types";
 import type { BuildConfig } from "../build-config/types";
@@ -6625,6 +6626,11 @@ export interface SecuritySetting {
 export interface PlatformSettingValues {
   /** 70 Two-step sign-in required for the team. Unset: not required. */
   security: SecuritySetting;
+}
+
+export interface PlatformSettingValues {
+  /** 252 Yallapp's name, registration, address and email on its contracts (Admin › Contracts); unset until the team saves them. */
+  contractParty: ContractPartySetting;
 }
 
 /** 70 The limits a coupon's use is claimed against (lib/billing/coupons.ts). */

@@ -101,7 +101,12 @@ export type EmailTemplateKey =
   // 106.11 A designer's money: the team's answer to their payout checks, and each payout's receipt
   | "market_payout_details_approved"
   | "market_payout_details_changes"
-  | "market_payout_sent";
+  | "market_payout_sent"
+  // 252 Contracts: the link to sign, the email code, the signed copy (to the client and to the team)
+  | "contract_sent"
+  | "contract_code"
+  | "contract_signed"
+  | "contract_signed_team";
 
 export interface EmailTemplateDefinition {
   key: EmailTemplateKey;
@@ -1111,6 +1116,74 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
       "You can turn it on again here:\n{{account_url}}\n\n" +
       "If you didn't do this or ask for it, reset your password at once, turn two-step sign-in on again and write to us at {{yallapp_email}}." +
       SIGNATURE,
+  },  // 252 Contracts
+  {
+    key: "contract_sent",
+    name: "Contract to sign",
+    description: "252 To the client's email when the team sends a contract, a new version of it, or sends it again (Admin › Contracts), in the contract's language. The link works for this version until it is signed, replaced or cancelled.",
+    placeholders: [
+      { name: "company", description: "The client's company", sample: "Nile Academy" },
+      { name: "title", description: "The contract's title", sample: "Service agreement" },
+      { name: "number", description: "The contract's number", sample: "YC-7Q2K9D" },
+      { name: "version", description: "The version to sign", sample: "1" },
+      { name: "link", description: "The signing page", sample: "https://yallapp.com.tr/contracts/sign/abc" },
+    ],
+    subject: "Contract {{number}} from Yallapp to sign",
+    body:
+      "Hello {{company}},\n\nYallapp sent you a contract to read and sign: {{title}}, no. {{number}}, version {{version}}.\n\n" +
+      "Read and sign it here:\n{{link}}\n\n" +
+      "Before you sign, we email a 6-digit code to this address, to confirm it is yours. After signing, you get a copy of the signed PDF.\n\n" +
+      "Questions? Write to us at {{yallapp_email}}." +
+      SIGNATURE,
+  },
+  {
+    key: "contract_code",
+    name: "Contract email code",
+    description: "252 The 6-digit code the signer enters on the signing page before signing: 10 minutes, used once. In the contract's language.",
+    placeholders: [
+      { name: "code", description: "The 6-digit code", sample: "482913" },
+      { name: "number", description: "The contract's number", sample: "YC-7Q2K9D" },
+    ],
+    subject: "Your code for contract {{number}}: {{code}}",
+    body:
+      "Your code to sign contract {{number}}: {{code}}\n\n" +
+      "It works for 10 minutes. If you didn't ask for it, you can ignore this email: nothing is signed without the code." +
+      SIGNATURE,
+  },
+  {
+    key: "contract_signed",
+    name: "Contract signed (to the client)",
+    description: "252 To the signer once they sign, with the signed PDF attached, in the contract's language.",
+    placeholders: [
+      { name: "company", description: "The client's company", sample: "Nile Academy" },
+      { name: "signer", description: "Who signed", sample: "Mona Adel" },
+      { name: "number", description: "The contract's number", sample: "YC-7Q2K9D" },
+      { name: "version", description: "The version signed", sample: "1" },
+      { name: "date", description: "When it was signed (UTC)", sample: "2026-12-05 10:30 UTC" },
+      { name: "link", description: "The signing page, where the PDF can be downloaded again", sample: "https://yallapp.com.tr/contracts/sign/abc" },
+    ],
+    subject: "Signed: contract {{number}} with Yallapp",
+    body:
+      "Hello {{company}},\n\n{{signer}} signed contract {{number}}, version {{version}}, on {{date}}. The signed PDF is attached.\n\n" +
+      "You can download it again here:\n{{link}}\n\n" +
+      "Only Yallapp can change the contract, and every change is a new version that you sign again." +
+      SIGNATURE,
+  },
+  {
+    key: "contract_signed_team",
+    name: "Contract signed (to the team)",
+    description: "252 To Yallapp's contract email (Admin › Contracts › Yallapp's details, else the contact email in Settings) when a client signs, with the signed PDF attached. In English.",
+    placeholders: [
+      { name: "company", description: "The client's company", sample: "Nile Academy" },
+      { name: "signer", description: "Who signed, with their title", sample: "Mona Adel, Owner" },
+      { name: "signer_email", description: "The email confirmed with the code", sample: "mona@nile.example" },
+      { name: "number", description: "The contract's number", sample: "YC-7Q2K9D" },
+      { name: "version", description: "The version signed", sample: "1" },
+      { name: "date", description: "When it was signed (UTC)", sample: "2026-12-05 10:30 UTC" },
+      { name: "admin_url", description: "The contract in Admin › Contracts", sample: "https://yallapp.com.tr/admin/contracts/abc" },
+    ],
+    subject: "Signed: contract {{number}} with {{company}}",
+    body: "{{signer}} ({{signer_email}}) signed contract {{number}}, version {{version}}, for {{company}} on {{date}}. The signed PDF is attached.\n\nThe contract:\n{{admin_url}}" + SIGNATURE,
   },
 ];
 

@@ -313,6 +313,27 @@ Academy's two looks first among its whole designs, to go back to after
 trying another. The demos' own designs keep their price and area brackets
 for the owner.
 
+Roadmap 252 (contracts between Yallapp and its clients, the owner's brief
+of 5 December 2026): Admin › Contracts makes a contract from a template for
+a client's account or for a company and an email not on Yallapp yet, sends
+it, sends it again with a new link, or cancels it; the list shows each
+status and "Not signed", and the menu counts those waiting. The client
+opens the emailed link (`/contracts/sign/<token>`, in the contract's
+language), confirms the email with a 6-digit code and signs: name, title,
+"I have read and agree", and a signature typed, drawn or drawn by touch,
+kept as a PNG. Each version is an immutable snapshot with the SHA-256 of
+exactly what is signed; once sent, a change is a new version, emailed at
+once and signed again, and signed versions stay downloadable. The signed
+PDF (both parties, the signature, the audit record and the hash; Arabic
+shaped and right to left) goes to both sides. Dashboard › Contracts shows
+the account's contracts, read and download only. Yallapp's legal details
+are a setting in the database, entered in Admin › Contracts. The starting
+service agreement (English, Arabic, Turkish) is marked a draft for a
+lawyer's review. Nothing about an app, a payment or publishing depends on a
+contract. Migration 0185 adds `contract_templates`, `contracts`,
+`contract_versions`, `contract_signatures`, `contract_codes` and
+`contract_events`.
+
 Roadmap 251 (licences without an app, the owner's brief of 4 December
 2026): Dashboard › Yalla LMS & theme is now "Downloads and codes", open to
 an account with no app and no plan (sign-up's start page links to it). Each
@@ -1951,6 +1972,10 @@ sale show, with their prices from Admin › Plans.
 
 ## To verify against real services before release
 
+- 252 Contracts with real SMTP: the link, the code and the two signed
+  copies (the PDF attached) reaching real inboxes; the signing page on a
+  phone (drawing by touch) and in Arabic; Yallapp's details entered in
+  Admin › Contracts before the first contract is sent.
 - 214 Yallapp Business 1.0.6 on real phones: the iPhone extension
   (widget and Live Activity) compiled and signed on the first release
   (CI compiles it unsigned; nothing here builds Swift), FCM's
@@ -2028,6 +2053,12 @@ test environment:
 
 ## Known gaps
 
+- 252 The contract template's words are a plain-words draft, not
+  reviewed by a lawyer; the privacy policy doesn't yet mention the
+  signatures, IP addresses and emails kept with signed contracts (the
+  owner's wording). The server checks a signature is a PNG of a sensible
+  size, not that it has ink (the page asks for it). Contracts are kept when
+  an account is deleted (its link to the account is cleared).
 - 155 Apple Pay inside the iPhone app's web view and Google Pay inside the
   Android app's aren't expected: WebKit allows Apple Pay only in a
   WKWebView without injected scripts (the app's web view adds its
