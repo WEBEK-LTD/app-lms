@@ -278,7 +278,10 @@ is in the self-hosted icon font (regenerated, 332 icons), the
 editor's top bar stays on one line with three languages, keyboard focus is
 visible on Studio's dark bars, the designs' previews draw in Arabic, a shop
 type's own elements stay in its own shops, and a shop type's project gets
-its own demo's designs. The Clinic and Gym photos wait for licensed photos.
+its own demo's designs. The Clinic and Gym & fitness designs show a
+clinic's and a gym's photos, and Rides and Live taxi a seventh photo each,
+so each of their seven designs opens on its own cover (CC0 and public
+domain, from Wikimedia Commons).
 
 Roadmap 248 (the Studio audit's mediums): the editor's notices show under
 its top bar, so Publish never moves after a click; the phone fits the
@@ -299,8 +302,8 @@ Turkish, and lists joined in the dashboard's language; Studio's own names
 (pages, design groups, the header's style) in the dashboard's language; the
 Arabic words fixed (Fill, the designs' note, the keyboard help); no unused
 preloads on the editor; ride maps and shade swatches only where they
-belong; Kids' clothes one radio. #16, #17, #40, #41, #42 and #46 follow
-with the designs' rewrite.
+belong; Kids' clothes one radio. #16, #17, #42 and #46 follow with the
+designs' rewrite; #40 and #41 were fixed with 247.
 
 Roadmap 250 (the Studio audit's designs findings): the seven Yallapp
 designs no longer show the owner's [brackets] in their previews or once

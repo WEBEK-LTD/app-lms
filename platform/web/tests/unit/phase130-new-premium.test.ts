@@ -298,7 +298,7 @@ describe("130.62 six new premium landings (131.27 and Leqaa's petal), for every 
       const pages = [...LANDING_TEMPLATES.map((t) => t.make(context(app))), makeDesign(monoOf(kind), context(app), words, LANGS).pages[0]!.studio];
       for (const p of pages) {
         for (const i of icons(p)) all.add(i);
-        for (const url of JSON.stringify(p).match(/\/(?:stories|demo-photos|demo-screens|travel-photos)\/[^"]+\.jpg/g) ?? []) expect(PREMIUM_DESIGN_PHOTOS, url).toContain(url);
+        for (const url of JSON.stringify(p).match(/\/(?:stories|demo-photos|demo-screens|travel-photos|clinic-photos|fitness-photos|rides-photos)\/[^"]+\.jpg/g) ?? []) expect(PREMIUM_DESIGN_PHOTOS, url).toContain(url);
       }
     }
     for (const icon of all) {

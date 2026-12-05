@@ -1,0 +1,42 @@
+[
+  {
+    "file": "consultation.jpg",
+    "title": "File:Stethoscope A.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Stethoscope_A.jpg",
+    "author": "US Air Force",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "file": "dental-chair.jpg",
+    "title": "File:Dentist (Unsplash).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dentist_(Unsplash).jpg",
+    "author": "Daniel Frank fr3nks",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "file": "dental-model.jpg",
+    "title": "File:Dental implants (Unsplash).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dental_implants_(Unsplash).jpg",
+    "author": "Peter Kasprzyk petekasprzyk",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "file": "dental-tools.jpg",
+    "title": "File:Dentist tools and window (Unsplash).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dentist_tools_and_window_(Unsplash).jpg",
+    "author": "Jon Tyson jontyson",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "file": "stethoscope.jpg",
+    "title": "File:Stethoscope and Laptop Computer - Nci-vol-9713-300.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Stethoscope_and_Laptop_Computer_-_Nci-vol-9713-300.jpg",
+    "author": "Daniel Sone",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+]

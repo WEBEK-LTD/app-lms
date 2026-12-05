@@ -5291,7 +5291,7 @@ The Studio editor audit (main at da54d8cd4) found 32 problems in the editor and 
 | [x] | 243.A2 Each whole design is a real choice (audit #4 and #5, #13, #14, #16, #33, #34): each of a kind's seven Yallapp designs opens on its own cover from the kind's CC0 photos (`KindPack.more`, five photos from the design's own place in the list) and speaks in its own voice: its kicker, headline, line and list title in English, Modern Standard Arabic and Turkish (`lib/studio/words/design-voices.ts`; Golden hour keeps the kind's words). Its pages after the home are no longer the kind's templates recoloured (with their [brackets]): a page around each of the kind's tabs' screens and its other screens (`premiumScreenPages`, from the kind's tabs, `kindTabs` in `lib/pages/defaults.ts`), each in the design's page header, colours and night, and over each tab's screen the design's own band (`premiumBand`: a photo, chips, a night band, a clear card, an editorial title, a soft card with a round photo, the citron tag in oversized type; flat colours, no gradient); the account keeps its Sign out last. The design brings the kind's tabs opening its pages, so applied it puts each page on the project's page around the same screen. First kinds: Academy, Premium academy, Academy with many teachers, School, Store, Restaurant & café | `phase243-design-content.test.ts`, `phase130-premium-designs.test.ts`, `phase130-new-premium.test.ts`, `studio-designs.test.ts`, `studio-store.test.ts`, `studio-app-words.test.ts` |
 | [x] | 243.A2 The same for Bookings, Services & companies, Real estate, News & blog, Events & tickets, Charity & donations: their CC0 photos (a salon's bath and candle, a desk, homes inside, a reading corner, a party, a school) and each design's words | `phase243-design-content.test.ts`, `studio-app-words.test.ts` |
 | [x] | 243.A2 The same for Delivery and couriers, Food delivery, Marketplace, Rides, Live taxi, Travel; Rides and Live taxi have six fitting CC0 photos for seven designs, so one cover comes back once | `phase243-design-content.test.ts`, `studio-designs.test.ts`, `studio-app-words.test.ts` |
-| [ ] | 243.A2 For the owner: Clinic and Gym & fitness have no fitting photo among the platform's CC0 ones (the clinic's designs open on a hotel suite and fruit, the gym's on a beach): their designs wait for photos the owner licenses | — |
+| [x] | 243.A2 Clinic and Gym & fitness have fitting CC0 and public-domain photos (247.8); their designs keep one set of photos and the kind's words (they are not designed kinds yet) | `phase130-premium-designs.test.ts` |
 
 ## Phase 246: Studio's Sign out works on WordPress apps (plugin 0.4.58)
 
@@ -5316,7 +5316,7 @@ The Studio audit (243, 3 December 2026) found problems the owner asked to fix, t
 | [x] | 247.5 #18: the Whole designs and Import previews draw in Arabic: the scaled phone is laid out from the left, as the editor's phone, the page inside keeping its own direction | — |
 | [x] | 247.6 #36: a shop type's own elements (Build your PC, trade-in, specs, compare, shop by spec, size chart, size finder, delivery days) only in its own shops and the general store, never in a restaurant, a flower shop or another type's shop (`shopElementsOf`, `ElementInfo.shops`) | `studio-audit-247.test.ts` |
 | [x] | 247.7 #47: a shop type's project (and the flower shop's) starts its whole designs with its own demo's looks, under its own name ("Whole designs for your project (Furniture)"), not the general store's only (`shopDemoOf`) | `studio-audit-247.test.ts` |
-| [ ] | 247.8 #38, #39: the Clinic and Gym & fitness designs' photos (a hotel suite, fruit, Santorini). No licensed photo of a clinic or a gym is in the repository: waiting for the owner's photos | — |
+| [x] | 247.8 #38, #39, #40, #41: the Clinic and Gym & fitness designs' photos (a hotel suite, fruit, Santorini) are a clinic's and a gym's: a dental chair, a stethoscope by a laptop, a doctor's consultation (the patient from behind), a dentist's tray and a dental model; strength training, dumbbells, the lockers, a pull-up bar and a boxing bout. Rides and Live taxi have a seventh fitting photo each (a car at night, a yellow cab), so each of the seven designs opens on its own cover. All CC0 or public domain from Wikimedia Commons, cut to 1200 × 750 (`public/clinic-photos`, `fitness-photos`, `rides-photos`, each with its CREDITS.md and CREDITS.json) | `phase130-premium-designs.test.ts`, `phase243-design-content.test.ts` |
 
 ## Phase 248: the Studio audit's mediums
 
@@ -5339,7 +5339,7 @@ The Studio audit's (243) mediums, each with the smallest change that fixes it. #
 
 ## Phase 249: the Studio audit's lows
 
-The Studio audit's (243) lows, each with the smallest change that fixes it, and two seen while fixing 248 (#X1, #X2). #16, #17, #40, #41, #42 and #46 follow in later PRs (the designs' rewrite owns `lib/studio/designs.ts`, `premium-designs.ts` and `words/design-voices.ts`); #43 was fixed by 248 (#15).
+The Studio audit's (243) lows, each with the smallest change that fixes it, and two seen while fixing 248 (#X1, #X2). #16, #17, #42 and #46 follow in later PRs (#40 and #41 were fixed by 247.8) (the designs' rewrite owns `lib/studio/designs.ts`, `premium-designs.ts` and `words/design-voices.ts`); #43 was fixed by 248 (#15).
 
 | Done | What | Tests |
 | --- | --- | --- |
