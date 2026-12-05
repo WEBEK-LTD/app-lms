@@ -232,6 +232,9 @@ test("the client reads and downloads their contracts in the dashboard, and can't
   expect((await pdf.body()).subarray(0, 5).toString()).toBe("%PDF-");
   await expect(page.getByRole("button", { name: /Save|Edit|Change/ })).toHaveCount(0);
   await shot(page, "dashboard-contracts");
+  // The PDF's QR check page: a code that matches nothing says so, with no personal details.
+  await page.goto("/contracts/verify/YC-ABCDEF.1.0123456789abcdef0123");
+  await expect(page.getByText("No signed contract matches this code.")).toBeVisible();
   // Another account's contract isn't there to download.
   expect((await page.request.get("/api/dashboard/contracts/00000000-0000-0000-0000-000000000000/pdf?version=1")).status()).toBe(404);
   await page.context().close();

@@ -501,7 +501,7 @@ export async function mailSignedCopies(deps: ContractDeps, view: SigningView, si
   const { store } = deps;
   const version = { ...view.version, status: "signed" as const, signedAt: signature.signedAt };
   try {
-    const pdf = await renderContractPdf({ contract: view.contract, version, signature });
+    const pdf = await renderContractPdf({ contract: view.contract, version, signature, baseUrl: deps.baseUrl });
     const attachments: MailAttachment[] = [{ filename: contractPdfName(view.contract, version), content: pdf, contentType: "application/pdf" }];
     const date = contractTime(signature.signedAt);
     await deps.mail(
@@ -535,4 +535,20 @@ export async function mailSignedCopies(deps: ContractDeps, view: SigningView, si
 export function maskEmail(email: string): string {
   const [name, domain] = email.split("@");
   return `${name?.slice(0, 1) ?? ""}•••@${domain ?? ""}`;
+}
+
+/**
+ * The PDF's QR check page: the signed version a code stands for (the
+ * contract's number, the version and the first 20 characters of its hash),
+ * when it is signed and its words still give that hash; null otherwise.
+ */
+export async function verifySigned(store: DataStore, code: string): Promise<{ contract: Contract; version: ContractVersion; signature: ContractSignature } | null> {
+  const match = /^(YC-[2-9A-HJ-NP-Z]{6})\.(\d{1,4})\.([0-9a-f]{20})$/.exec(code);
+  if (!match) return null;
+  const contract = await store.getContractByNumber(match[1]!);
+  if (!contract) return null;
+  const version = (await store.listContractVersions(contract.id)).find((v) => v.version === Number(match[2]));
+  if (!version || version.status !== "signed" || !version.contentHash.startsWith(match[3]!) || !versionIntact(contract, version)) return null;
+  const signature = await store.getContractSignature(version.id);
+  return signature && signature.contentHash === version.contentHash ? { contract, version, signature } : null;
 }

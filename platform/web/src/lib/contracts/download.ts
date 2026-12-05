@@ -1,4 +1,5 @@
 import type { DataStore } from "../data/store";
+import { appUrl } from "../env";
 import { contractPdfName, renderContractPdf } from "./pdf";
 import type { Contract } from "./types";
 
@@ -13,7 +14,7 @@ export async function contractPdfResponse(store: DataStore, contract: Contract, 
   if (!version) return new Response("Not found", { status: 404 });
   const signature = version.status === "signed" ? await store.getContractSignature(version.id) : null;
   if (options.signedOnly && !signature) return new Response("Not found", { status: 404 });
-  const pdf = await renderContractPdf({ contract, version, signature });
+  const pdf = await renderContractPdf({ contract, version, signature, baseUrl: appUrl() });
   const name = signature ? contractPdfName(contract, version) : `${contract.number}-v${version.version}-preview.pdf`;
   return new Response(new Uint8Array(pdf), {
     headers: {

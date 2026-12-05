@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { deflateSync } from "node:zlib";
 import { beforeEach, describe, expect, it } from "vitest";
@@ -6,7 +6,8 @@ import { ROLE_PERMISSIONS } from "@/lib/admin/permissions";
 import { contractsOfAccount } from "@/lib/contracts/account";
 import { canonicalContent, contentHash } from "@/lib/contracts/content";
 import { DEFAULT_TEMPLATES } from "@/lib/contracts/default-templates";
-import { renderContractPdf } from "@/lib/contracts/pdf";
+import { LOGO } from "@/lib/contracts/logo";
+import { renderContractPdf, verifyCode, verifyUrl } from "@/lib/contracts/pdf";
 import {
   cancelContract,
   changeContract,
@@ -26,6 +27,7 @@ import {
   sendContract,
   signContract,
   signingView,
+  verifySigned,
   versionIntact,
   type ContractDeps,
   type Mail,
@@ -154,6 +156,12 @@ describe("252 the template's words", () => {
     expect(DEFAULT_TEMPLATES.ar.body).toContain("التحكم الكامل للعميل");
     expect(DEFAULT_TEMPLATES.tr.body).toContain("Yallapp yalnızca teknik hizmet sağlayıcıdır");
     expect(DEFAULT_TEMPLATES.tr.body).toContain("Tam kontrol müşteridedir");
+    // Building the app isn't connecting it: the integration is the client's, a separate paid service if Yallapp does it.
+    expect(DEFAULT_TEMPLATES.en.body).toContain("Yallapp has no access to the client's website");
+    expect(DEFAULT_TEMPLATES.en.body).toContain("it is a separate service with its own price");
+    expect(DEFAULT_TEMPLATES.ar.body).toContain("ليس لدى Yallapp أي وصول إلى موقع العميل");
+    expect(DEFAULT_TEMPLATES.tr.body).toContain("Yallapp'in müşterinin sitesine, sunucusuna");
+    for (const lang of ["en", "ar", "tr"] as const) expect(DEFAULT_TEMPLATES[lang].body.match(/^## /gm)).toHaveLength(16);
     const { store } = setup();
     await ensureDefaultTemplates(store, T0);
     await ensureDefaultTemplates(store, T0);
@@ -402,10 +410,25 @@ describe("252 the PDF", () => {
       const result = await signContract(deps(), view, { name: lang === "ar" ? "منى عادل" : "Mona Adel", title: lang === "ar" ? "المالكة" : "Owner", agree: true, method: "touch", typedText: "", image: png(240, 80), shownHash: view.version.contentHash }, checked.ok ? checked.cookie : "", who);
       expect(result.ok).toBe(true);
       const version = (await store.listContractVersions(contract.id))[0]!;
-      const pdf = await renderContractPdf({ contract: (await store.getContract(contract.id))!, version, signature: result.ok ? result.signature : null });
+      const pdf = await renderContractPdf({ contract: (await store.getContract(contract.id))!, version, signature: result.ok ? result.signature : null, baseUrl: "https://yallapp.test" });
       expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
       expect(pdf.length).toBeGreaterThan(20_000);
       if (out) writeFileSync(path.join(out, `contract-${lang}.pdf`), pdf);
+
+      // The QR's check page finds the signed version by its code, and nothing else.
+      const stored = (await store.getContract(contract.id))!;
+      const code = verifyCode(stored, version);
+      expect(verifyUrl("https://yallapp.test/", stored, version)).toBe(`https://yallapp.test/contracts/verify/${code}`);
+      expect((await verifySigned(store, code))?.version.id).toBe(version.id);
+      expect(await verifySigned(store, code.replace(/.$/, (c) => (c === "0" ? "1" : "0")))).toBeNull();
+      expect(await verifySigned(store, `${stored.number}.2.${version.contentHash.slice(0, 20)}`)).toBeNull();
+      expect(await verifySigned(store, "not-a-code")).toBeNull();
     }
   }, 60_000);
+
+  it("draws Yallapp's logo from the brand file's own paths", () => {
+    const svg = readFileSync(path.join(process.cwd(), "public/brand/yallapp-logo-reversed-transparent.svg"), "utf8");
+    const paths = [...svg.matchAll(/<path fill="([^"]+)" d="([^"]+)"/g)].map((m) => m[2]);
+    expect(paths).toEqual([LOGO.word, LOGO.dot]);
+  });
 });

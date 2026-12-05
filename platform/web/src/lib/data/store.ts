@@ -1978,6 +1978,8 @@ export interface DataStore {
   /** A new contract with its first version (a draft). */
   createContract(contract: Contract, version: ContractVersion): Promise<void>;
   getContract(id: string): Promise<Contract | null>;
+  /** By its number (the PDF's QR check page). */
+  getContractByNumber(number: string): Promise<Contract | null>;
   /** Newest change first; at most `limit` (default 500). */
   listContracts(filter: ContractFilter): Promise<Contract[]>;
   /** The contract's state as the lists show it. */

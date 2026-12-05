@@ -8527,6 +8527,12 @@ export class MysqlStore implements DataStore {
     return row ?? null;
   }
 
+  async getContractByNumber(number: string): Promise<Contract | null> {
+    const c = schema.contracts;
+    const [row] = await this.run((db) => db.select().from(c).where(eq(c.number, number)).limit(1));
+    return row ?? null;
+  }
+
   async listContracts(filter: ContractFilter): Promise<Contract[]> {
     const c = schema.contracts;
     const where = and(

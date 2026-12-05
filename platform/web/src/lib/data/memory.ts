@@ -6871,6 +6871,11 @@ export class MemoryStore implements DataStore {
     return c ? clone(this.liveContract(c)) : null;
   }
 
+  async getContractByNumber(number: string): Promise<Contract | null> {
+    const c = [...this.contracts.values()].find((x) => x.number === number);
+    return c ? clone(this.liveContract(c)) : null;
+  }
+
   async listContracts(filter: ContractFilter): Promise<Contract[]> {
     const email = filter.email?.toLowerCase();
     return [...this.contracts.values()]
