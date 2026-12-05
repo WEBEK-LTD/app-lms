@@ -65,11 +65,12 @@ export function countedRedemptions(redemptions: CouponRedemption[], now: Date): 
   return redemptions.filter((r) => r.status === "redeemed" || (r.status === "pending" && now.getTime() - r.createdAt.getTime() < PENDING_HOLD_MS));
 }
 
-export type CouponCheck = ({ ok: true; coupon: Coupon } & CouponPrice) | { ok: false; error: string };
+/** 253 `oneOfCoupons`: a New Year code's two codes, claimed together (DataStore.claimCouponRedemption). */
+export type CouponCheck = ({ ok: true; coupon: Coupon; oneOfCoupons?: string[] } & CouponPrice) | { ok: false; error: string };
 
-/** 70 The limits a use is claimed against, counted by the store under a lock (DataStore.claimCouponRedemption). */
-export function couponClaimLimits(coupon: Pick<Coupon, "maxRedemptions" | "maxPerClient">, now: Date): CouponClaimLimits {
-  return { maxRedemptions: coupon.maxRedemptions, maxPerClient: coupon.maxPerClient, pendingSince: new Date(now.getTime() - PENDING_HOLD_MS) };
+/** 70 The limits a use is claimed against, counted by the store under a lock (DataStore.claimCouponRedemption); 253 with an offer's codes claimed together. */
+export function couponClaimLimits(coupon: Pick<Coupon, "maxRedemptions" | "maxPerClient">, now: Date, oneOfCoupons?: string[]): CouponClaimLimits {
+  return { maxRedemptions: coupon.maxRedemptions, maxPerClient: coupon.maxPerClient, pendingSince: new Date(now.getTime() - PENDING_HOLD_MS), ...(oneOfCoupons?.length ? { oneOfCoupons } : {}) };
 }
 
 /**
@@ -77,8 +78,12 @@ export function couponClaimLimits(coupon: Pick<Coupon, "maxRedemptions" | "maxPe
  * the payment (two at the same moment): nothing was recorded or charged.
  */
 export class CouponUsedUpError extends Error {
-  constructor(readonly perClient: boolean) {
-    super(perClient ? "You've already used this coupon." : "This coupon has been used up.");
+  /** 253 `message`: the words of an offer's own rule (one of its codes per account). */
+  constructor(
+    readonly perClient: boolean,
+    message?: string,
+  ) {
+    super(message ?? (perClient ? "You've already used this coupon." : "This coupon has been used up."));
     this.name = "CouponUsedUpError";
   }
 }
@@ -160,6 +165,8 @@ export async function findCoupon(
   if (check.ok && rule?.lifetime && (input.months ?? input.plan.billingMonths) === LIFETIME_MONTHS && !lifetimeTeamPriced(input.plan)) {
     return { ok: false, error: BUNDLE_LIFETIME_PRICE_ERROR };
   }
+  // 253 The use is claimed with the other code's under the same locks: one of the two per account, even at the same instant.
+  if (check.ok && rule?.siblingId) return { ...check, oneOfCoupons: [coupon!.id, rule.siblingId] };
   return check;
 }
 

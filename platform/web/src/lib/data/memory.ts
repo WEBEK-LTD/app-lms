@@ -6065,6 +6065,17 @@ export class MemoryStore implements DataStore {
     );
     if (limits.maxRedemptions !== null && counted.length >= limits.maxRedemptions) return false;
     if (limits.maxPerClient !== null && counted.filter((r) => r.clientId === redemption.clientId).length >= limits.maxPerClient) return false;
+    // 253 One use among an offer's codes, in the same synchronous step.
+    if (limits.oneOfCoupons?.length) {
+      const group = new Set(limits.oneOfCoupons);
+      const held = this.couponRedemptions.some(
+        (r) =>
+          group.has(r.couponId) &&
+          r.clientId === redemption.clientId &&
+          (r.status === "redeemed" || (r.status === "pending" && r.createdAt.getTime() > limits.pendingSince.getTime())),
+      );
+      if (held) return false;
+    }
     if (payment) this.planPayments.set(payment.id, clone(payment));
     this.couponRedemptions.push(clone(redemption));
     return true;

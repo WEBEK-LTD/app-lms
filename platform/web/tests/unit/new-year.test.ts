@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ICON_NAMES } from "@/components/icon-names";
 import { newYearCopyFor } from "@/content/occasions";
-import { checkCoupon, findCoupon } from "@/lib/billing/coupons";
+import { checkCoupon, couponClaimLimits, findCoupon } from "@/lib/billing/coupons";
 import { MemoryStore } from "@/lib/data/memory";
 import type { Coupon, CouponRedemption } from "@/lib/data/types";
 import { emailTemplate } from "@/lib/email/templates";
@@ -334,6 +334,29 @@ describe("253 New Year: Admin › Occasions", () => {
       { maxRedemptions: null, maxPerClient: 1, pendingSince: NOW },
     );
     expect(await find("NEWYEAR20", 12, other)).toEqual({ ok: false, error: BUNDLE_ONE_USE_ERROR });
+  });
+
+  it("253 two payments at the same instant with NEWYEAR20 and NEWYEAR40: exactly one passes", async () => {
+    const ny = await created();
+    const plans = teamPlans();
+    const user = await store.createUser({ email: "race@studio.test", name: "Race", passwordHash: null, now: NOW });
+    const buyer = await store.createClient({ userId: user.id, whatsapp: "+905000000002", siteUrl: "", now: NOW });
+    // Both codes check out before either is used, as two tabs would see them.
+    const yearly = await findCoupon(store, { code: "NEWYEAR20", plan: plans[BUSINESS], months: 12, charged: EGP(1200000), client: buyer, now: NOW });
+    const lifetime = await findCoupon(store, { code: "NEWYEAR40", plan: plans[BUSINESS], months: 0, charged: EGP(6000000), client: buyer, now: NOW });
+    if (!yearly.ok || !lifetime.ok) throw new Error("both codes should check out");
+    expect(yearly.oneOfCoupons?.sort()).toEqual([ny.couponId!, ny.lifetimeCouponId!].sort());
+    expect(lifetime.oneOfCoupons?.sort()).toEqual([ny.couponId!, ny.lifetimeCouponId!].sort());
+    const claim = (check: typeof yearly, paymentId: string, months: 0 | 12) =>
+      store.claimCouponRedemption(
+        { couponId: check.coupon.id, paymentId, clientId: buyer.id, code: check.coupon.code, plan: BUSINESS, fullCents: check.fullCents, discountCents: check.discountCents, currency: "EGP", status: "pending", createdAt: NOW, redeemedAt: null },
+        couponClaimLimits(check.coupon, NOW, check.oneOfCoupons),
+        { id: paymentId, clientId: buyer.id, appId: null, plan: BUSINESS, months, amountCents: check.amountCents, currency: "EGP", status: "pending", tokenHash: paymentId.padEnd(64, "0"), paymentId: null, createdAt: NOW, paidAt: null } as never,
+      );
+    const results = await Promise.all([claim(yearly, "race-y", 12), claim(lifetime, "race-l", 0)]);
+    expect(results.filter(Boolean)).toHaveLength(1);
+    const uses = (await store.listCouponRedemptions({ clientId: buyer.id })).filter((r) => r.couponId === ny.couponId || r.couponId === ny.lifetimeCouponId);
+    expect(uses).toHaveLength(1);
   });
 
   it("253 NEWYEAR40 only on a lifetime price the team set itself, never on a suggested one", async () => {

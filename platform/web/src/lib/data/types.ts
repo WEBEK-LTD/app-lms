@@ -6653,6 +6653,14 @@ export interface CouponClaimLimits {
   maxPerClient: number | null;
   /** Pending uses started after this still hold their place. */
   pendingSince: Date;
+  /**
+   * 253 One use per client among these coupons (a New Year offer's two
+   * codes): all of them are locked, in the order of their ids, and the
+   * client's uses of any of them counted, in the same transaction as the
+   * new use, so two payments at the same instant with the two codes can't
+   * both pass.
+   */
+  oneOfCoupons?: string[];
 }
 
 // 77 Chat in the app
