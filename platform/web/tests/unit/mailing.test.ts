@@ -287,7 +287,7 @@ describe("114 templates", () => {
     expect(existsSync(path.join(__dirname, "../../public/email/templates/black-friday.jpg"))).toBe(true);
   });
 
-  it("252 New Year: Studio Business in English, Arabic (right to left) and Turkish, with both codes, the page and webek.org", () => {
+  it("253 New Year: Studio Business in English, Arabic (right to left) and Turkish, with both codes, the page and webek.org", () => {
     const pages: Record<string, string> = { new_year: "https://yallapp.com.tr/new-year", new_year_ar: "https://yallapp.com.tr/ar/new-year", new_year_tr: "https://yallapp.com.tr/tr/new-year" };
     for (const id of Object.keys(pages)) {
       const def = MAIL_TEMPLATES.find((t) => t.id === id)!;

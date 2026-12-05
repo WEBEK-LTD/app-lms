@@ -29,9 +29,9 @@ export interface OccasionTemplateInfo {
   lastDay: number;
   endMonth?: number;
   endYearOffset?: number;
-  /** 252 Starts on the day it is made when that day is within its usual days ("from when the team turns it on"). */
+  /** 253 Starts on the day it is made when that day is within its usual days ("from when the team turns it on"). */
   startsToday?: boolean;
-  /** 252 A bundle on one plan: a second code for its lifetime price, and the yearly code for 12 months only. */
+  /** 253 A bundle on one plan: a second code for its lifetime price, and the yearly code for 12 months only. */
   lifetime?: { code: string; percent: number };
 }
 
@@ -39,7 +39,7 @@ export interface OccasionTemplateInfo {
 export const OCCASION_TEMPLATES: Record<OccasionTemplate, OccasionTemplateInfo> = {
   black_friday: { slug: "black-friday", name: "Black Friday", code: "BLACKFRIDAY50", percent: 50, month: 11, firstDay: 1, lastDay: 30 },
   /**
-   * 252 New Year: the owner's bundle on Yallapp Studio's plan the team
+   * 253 New Year: the owner's bundle on Yallapp Studio's plan the team
    * named Business, 20% off its yearly price (NEWYEAR20) and 40% off its
    * lifetime price (NEWYEAR40), to the end of 1 January in Istanbul, with
    * a website built with webek.org for each buyer.
@@ -59,16 +59,16 @@ export const OCCASION_TEMPLATES: Record<OccasionTemplate, OccasionTemplateInfo> 
   },
 };
 
-/** 252 Whether the occasion is a bundle on one plan with a yearly and a lifetime code (New Year). */
+/** 253 Whether the occasion is a bundle on one plan with a yearly and a lifetime code (New Year). */
 export function isBundleOccasion(o: Pick<OccasionRecord, "template">): boolean {
   return Boolean(OCCASION_TEMPLATES[o.template]?.lifetime);
 }
 
-/** 252 The billing periods a bundle's codes are for: 12 months with the first code, lifetime (0) with the second. */
+/** 253 The billing periods a bundle's codes are for: 12 months with the first code, lifetime (0) with the second. */
 export const BUNDLE_YEARLY_MONTHS: PeriodMonths = 12;
 export const BUNDLE_LIFETIME_MONTHS: PeriodMonths = LIFETIME_MONTHS;
 
-/** 252 Where the team is with a buyer's website, in the admin's words. */
+/** 253 Where the team is with a buyer's website, in the admin's words. */
 export const WEBSITE_STATUSES: readonly OccasionWebsiteStatus[] = ["to_start", "in_progress", "delivered"];
 export const WEBSITE_STATUS_LABELS: Record<OccasionWebsiteStatus, string> = { to_start: "To start", in_progress: "In progress", delivered: "Delivered" };
 
@@ -77,7 +77,7 @@ export function isWebsiteStatus(value: unknown): value is OccasionWebsiteStatus 
 }
 
 /**
- * 252 Yallapp Studio's plan the team named "Business" (Admin › Plans ›
+ * 253 Yallapp Studio's plan the team named "Business" (Admin › Plans ›
  * Yallapp Studio), by its saved name in any case; null when no Studio plan
  * has that name. The Studio plans' names are the team's, so this is only
  * the default: the occasion keeps the plan it was saved with.
@@ -143,7 +143,7 @@ export function occasionPlanList(plans: OccasionPlans): Plan[] | null {
   return null;
 }
 
-/** Whether a plan is in the offer (252 a bundle's: its one plan only). */
+/** Whether a plan is in the offer (253 a bundle's: its one plan only). */
 export function occasionCoversPlan(o: Pick<OccasionRecord, "plans" | "plan">, plan: Plan): boolean {
   if (o.plan !== undefined) return o.plan === plan;
   const list = occasionPlanList(o.plans);
@@ -174,7 +174,7 @@ export function occasionUsualDays(template: OccasionTemplate, year: number): { s
 }
 
 /**
- * A new occasion of the kind, on its usual days of the year given; 252 one
+ * A new occasion of the kind, on its usual days of the year given; 253 one
  * that starts when the team turns it on starts today when today is within
  * them. Its name has the year it ends in ("New Year 2027"). A bundle (New
  * Year) is for `plan`, Studio Business (`studioBusinessPlan`).
@@ -215,7 +215,7 @@ export function occasionErrors(
   if (!Number.isInteger(o.percent) || o.percent < 1 || o.percent > 90) errors.percent = "Enter a whole percentage from 1 to 90.";
   if (!/^[A-Z0-9][A-Z0-9_-]{2,39}$/.test(o.couponCode)) errors.couponCode = "Use 3 to 40 capital letters, digits, - or _.";
   if (!["all", "regular", "studio"].includes(o.plans)) errors.plans = "Choose the plans.";
-  // 252 A bundle: one Studio plan, and its lifetime price's own percentage and code.
+  // 253 A bundle: one Studio plan, and its lifetime price's own percentage and code.
   if (o.template && isBundleOccasion({ template: o.template })) {
     if (!o.plan || !(STUDIO_PLANS as readonly string[]).includes(o.plan)) errors.plan = "Choose the Yallapp Studio plan the offer is for.";
     const lp = o.lifetimePercent;
@@ -235,7 +235,7 @@ export function occasionErrors(
 export type OccasionCouponSettings = Pick<Coupon, "code" | "note" | "discount" | "plans" | "periods" | "validFrom" | "validUntil" | "maxRedemptions" | "maxPerClient" | "firstPaymentOnly" | "active">;
 
 /**
- * 252 A bundle's (New Year's) first code is for its one plan's yearly price
+ * 253 A bundle's (New Year's) first code is for its one plan's yearly price
  * only (12 months), and for no plan at all while it has none; Black
  * Friday's is for every period of its plans.
  */
@@ -258,7 +258,7 @@ export function occasionCoupon(o: OccasionRecord): OccasionCouponSettings {
 }
 
 /**
- * 252 A bundle's second code: its one plan's lifetime price only (0
+ * 253 A bundle's second code: its one plan's lifetime price only (0
  * months), with its own percentage, on the same days, once per account.
  * Null for an occasion without one (Black Friday).
  */
@@ -273,7 +273,7 @@ export function occasionLifetimeCoupon(o: OccasionRecord): OccasionCouponSetting
   };
 }
 
-/** 252 The coupons an occasion has made: its code's, and a bundle's lifetime code's. */
+/** 253 The coupons an occasion has made: its code's, and a bundle's lifetime code's. */
 export function occasionCouponIds(o: Pick<OccasionRecord, "couponId" | "lifetimeCouponId">): string[] {
   return [o.couponId, o.lifetimeCouponId].filter((id): id is string => Boolean(id));
 }

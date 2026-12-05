@@ -90,7 +90,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   const { t, k, lang } = text;
   const date = (d: Date | null | undefined) => formatDate(d, lang);
   const { released, payment, plan: wanted, plan_change: planChange, period: wantedPeriod, coupon: linkCoupon } = await searchParams;
-  // 252 A code from an occasion's link ("Get the offer"), applied on the payment form; the server checks it again on payment.
+  // 253 A code from an occasion's link ("Get the offer"), applied on the payment form; the server checks it again on payment.
   const couponFromLink = typeof linkCoupon === "string" && COUPON_CODE.test(normalizeCouponCode(linkCoupon)) ? normalizeCouponCode(linkCoupon) : null;
   // 133 The period the client looks at on the plan cards (and starts the payment form on).
   const askedPeriod: PeriodKey | null = isPeriodKey(wantedPeriod) ? wantedPeriod : null;

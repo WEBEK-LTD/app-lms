@@ -37,7 +37,7 @@ export function OccasionForm({
   /** For a new occasion: the kinds and years to choose from. */
   templates?: readonly OccasionTemplate[];
   years?: readonly number[];
-  /** 252 The Studio plans a bundle (New Year) can be for, and the one named Business. */
+  /** 253 The Studio plans a bundle (New Year) can be for, and the one named Business. */
   studioPlans?: { id: Plan; name: string }[];
   defaultStudioPlan?: Plan | null;
 }) {
@@ -50,7 +50,7 @@ export function OccasionForm({
   const base: Fields = id || !pick.changed ? occasion : newOccasion(pick.template, pick.year, "", "", new Date(), defaultStudioPlan);
   const s = pick.changed ? undefined : state.values;
   const v = (name: Exclude<keyof Fields, "active">) => (s ? (s[name] ?? "") : String(base[name] ?? ""));
-  // 252 New Year: one Studio plan, a yearly code and a lifetime code.
+  // 253 New Year: one Studio plan, a yearly code and a lifetime code.
   const bundle = Boolean(OCCASION_TEMPLATES[id ? occasion.template : pick.template].lifetime);
   const plans = s ? s.plans : base.plans;
   const active = s ? s.active === "on" : base.active;
@@ -211,7 +211,7 @@ export function DeleteOccasionForm({ id, name, code }: { id: string; name: strin
   );
 }
 
-/** 252 Where the team is with one buyer's website: to start, in progress, delivered. */
+/** 253 Where the team is with one buyer's website: to start, in progress, delivered. */
 export function WebsiteStatusForm({ id, paymentId, status, label }: { id: string; paymentId: string; status: OccasionWebsiteStatus; label: string }) {
   const [state, action] = useActionState(occasionWebsiteAction, initialFormState);
   return (

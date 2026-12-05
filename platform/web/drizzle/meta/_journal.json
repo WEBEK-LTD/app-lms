@@ -1177,6 +1177,13 @@
       "when": 1796390604723,
       "tag": "0184_yalla_licences",
       "breakpoints": true
+    },
+    {
+      "idx": 169,
+      "version": "5",
+      "when": 1796446139280,
+      "tag": "0185_contracts",
+      "breakpoints": true
     }
   ]
 }

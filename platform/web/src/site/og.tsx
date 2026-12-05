@@ -69,7 +69,7 @@ export async function blackFridayOgImage(lang: Lang) {
   return ogImage({ ...(await blackFridayOgText(lang)), lang });
 }
 
-/** 252 New Year's share image: the offer as the team saved it, or that it's over. */
+/** 253 New Year's share image: the offer as the team saved it, or that it's over. */
 export async function newYearOgImage(lang: Lang) {
   return ogImage({ ...(await newYearOgText(lang)), lang });
 }

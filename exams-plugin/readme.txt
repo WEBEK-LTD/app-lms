@@ -4,7 +4,7 @@ Tags: exams, quiz, tests, question bank, lms
 Requires at least: 6.3
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: Proprietary
 
 Exams, quizzes and tests for WordPress, on their own or inside Yalla LMS.
@@ -64,6 +64,9 @@ deleted" in Exams › Exam settings › General. Exams, questions and results ar
 shared with Yalla LMS and are only erased when Yalla LMS is not on the site.
 
 == Changelog ==
+
+= 1.0.3 =
+* Security: the "Buy the exam" button opens only this site's own checkout address.
 
 = 1.0.2 =
 * Updates from Yallapp: a newer Yalla Exams shows in Plugins › Updates while the

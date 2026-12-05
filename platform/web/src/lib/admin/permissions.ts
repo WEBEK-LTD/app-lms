@@ -59,6 +59,8 @@ export const ADMIN_PERMISSIONS = [
   "apps.transfer",
   /** 132.114 Copy a client's app into another account or the same one. */
   "apps.copy",
+  /** 252 Contracts with clients: templates, Yallapp's details, create, change (a new version), send, resend and cancel. */
+  "contracts.manage",
 ] as const;
 export type AdminPermission = (typeof ADMIN_PERMISSIONS)[number];
 

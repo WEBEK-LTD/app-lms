@@ -3,6 +3,7 @@ import type { Plan, PlanExtrasSetting, PlanSetting } from "../plans";
 import type { PeriodMonths } from "../billing/periods";
 import type { AddonsSetting, PaidAddon } from "../addons/types";
 import type { PaidYalla, YallaProductsSetting } from "../yalla/types";
+import type { ContractPartySetting } from "../contracts/types";
 export type { PaidYalla, YallaCode, YallaCodePatch, YallaEntitlement, YallaProductsSetting } from "../yalla/types";
 export type { AppAddon, AppAddonPatch, AddonTaskStatus } from "../addons/types";
 import type { BuildConfig } from "../build-config/types";
@@ -3957,9 +3958,9 @@ export interface PlatformSettingValues {
   designs: DesignsSetting;
 }
 
-/** 124 The kinds of occasion the site has a page for (lib/occasions); 252 New Year's Studio bundle. */
+/** 124 The kinds of occasion the site has a page for (lib/occasions); 253 New Year's Studio bundle. */
 export type OccasionTemplate = "black_friday" | "new_year";
-/** 252 Where the team is with a website an offer's buyer is owed: to start, in progress, delivered. */
+/** 253 Where the team is with a website an offer's buyer is owed: to start, in progress, delivered. */
 export type OccasionWebsiteStatus = "to_start" | "in_progress" | "delivered";
 /** The plans an occasion's offer is for. */
 export type OccasionPlans = "all" | "regular" | "studio";
@@ -3983,7 +3984,7 @@ export interface OccasionRecord {
   /** The coupon saving the occasion made or updated. */
   couponId: string | null;
   /**
-   * 252 New Year: the one plan the offer is for (a Studio plan, the one the
+   * 253 New Year: the one plan the offer is for (a Studio plan, the one the
    * team named Business), in place of `plans`. With it, `percent` and
    * `couponCode` are the yearly price's code (12 months only) and the
    * `lifetime*` fields the lifetime price's (0 months only).
@@ -3992,7 +3993,7 @@ export interface OccasionRecord {
   lifetimePercent?: number;
   lifetimeCouponCode?: string;
   lifetimeCouponId?: string | null;
-  /** 252 The websites its buyers are owed, by plan payment (plan_payments.id); a payment without one is "to_start". */
+  /** 253 The websites its buyers are owed, by plan payment (plan_payments.id); a payment without one is "to_start". */
   websites?: Record<string, OccasionWebsiteStatus>;
   /** ISO time. */
   updatedAt: string;
@@ -6639,6 +6640,11 @@ export interface SecuritySetting {
 export interface PlatformSettingValues {
   /** 70 Two-step sign-in required for the team. Unset: not required. */
   security: SecuritySetting;
+}
+
+export interface PlatformSettingValues {
+  /** 252 Yallapp's name, registration, address and email on its contracts (Admin › Contracts); unset until the team saves them. */
+  contractParty: ContractPartySetting;
 }
 
 /** 70 The limits a coupon's use is claimed against (lib/billing/coupons.ts). */

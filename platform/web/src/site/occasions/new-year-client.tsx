@@ -7,7 +7,7 @@ import type { Lang } from "@/i18n/config";
 import { formatMessage, formatNumber } from "@/i18n/format";
 
 /**
- * 252 The live parts of New Year's page: the countdown to the end of the
+ * 253 The live parts of New Year's page: the countdown to the end of the
  * offer and the codes' copy buttons. Every word and number is in the
  * server's HTML first; with no script the page reads the same, still.
  */

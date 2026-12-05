@@ -30,7 +30,7 @@ import { HERO_SCREENS } from "./shape";
 import "./new-year.css";
 
 /**
- * 252 New Year's page, /new-year in every language: one bundle on Yallapp
+ * 253 New Year's page, /new-year in every language: one bundle on Yallapp
  * Studio's plan the team named Business (Admin › Occasions keeps which),
  * its yearly price with one code and its lifetime price with another, and
  * a website built for the buyer in partnership with webek.org. A calendar
@@ -352,7 +352,7 @@ function Choices({ lang, t, fill, data, view }: { lang: Lang; t: NewYearText; fi
   );
 }
 
-/** 252 One icon per item of each group of the website (new-year-<lang>.ts `website.groups`). */
+/** 253 One icon per item of each group of the website (new-year-<lang>.ts `website.groups`). */
 export const WEBSITE_ICONS: IconName[][] = [
   ["public", "devices", "lock", "bolt"],
   ["palette", "search", "translate"],
@@ -361,7 +361,7 @@ export const WEBSITE_ICONS: IconName[][] = [
 ];
 const WEBSITE_GROUP_ICONS: IconName[] = ["public", "palette", "shield", "support_agent"];
 
-/** 252 The website by webek.org: what it includes, grouped, then delivery, who contacts the client and how it renews. */
+/** 253 The website by webek.org: what it includes, grouped, then delivery, who contacts the client and how it renews. */
 function Website({ t, fill }: { t: NewYearText; fill: Fill }) {
   const w = t.website;
   return (

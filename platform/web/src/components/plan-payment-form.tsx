@@ -63,7 +63,7 @@ export function PlanPaymentForm({
   provider: string;
   /** 51 Per plan (133 and period, "plan:period"), the app's storage packs a card renewal can include: "Renew my storage pack (+25 GB) for $60 (charged as EGP 3,000)". */
   storageRenewal?: Partial<Record<string, string>>;
-  /** 252 A code from the link that opened the page (an occasion's "Get the offer"): filled in and applied at once, checked on the server like a typed one. */
+  /** 253 A code from the link that opened the page (an occasion's "Get the offer"): filled in and applied at once, checked on the server like a typed one. */
   initialCoupon?: string | null;
 }) {
   const t = useDashT();
@@ -102,7 +102,7 @@ export function PlanPaymentForm({
     data.set("coupon", code);
     startTransition(() => couponAction(data));
   };
-  // 252 The link's code is applied once, as if the client had pressed Apply.
+  // 253 The link's code is applied once, as if the client had pressed Apply.
   const appliedFromLink = useRef(false);
   useEffect(() => {
     if (!initialCoupon || appliedFromLink.current) return;

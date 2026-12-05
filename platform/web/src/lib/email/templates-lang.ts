@@ -58,6 +58,10 @@ export type ClientEmailKey = Extract<
   | "market_payout_details_approved"
   | "market_payout_details_changes"
   | "market_payout_sent"
+  // 252
+  | "contract_sent"
+  | "contract_code"
+  | "contract_signed"
 >;
 
 const AR: Record<ClientEmailKey, TemplateText> = {
@@ -344,6 +348,28 @@ const AR: Record<ClientEmailKey, TemplateText> = {
       "قد يستغرق وصولها إلى حسابك بضعة أيام عمل. الإيصال مرفق، وتجده أيضًا في منطقة المصمم:\n{{money_url}}" +
       SIGNATURE_AR,
   },
+  // 252 Contracts
+  contract_sent: {
+    subject: "عقد رقم {{number}} من Yallapp للتوقيع",
+    body:
+      "مرحبًا {{company}}،\n\nأرسلت لك Yallapp عقدًا لتقرأه وتوقّعه: {{title}}، رقم {{number}}، النسخة {{version}}.\n\n" +
+      "اقرأه ووقّعه من هنا:\n{{link}}\n\n" +
+      "قبل أن توقّع، نرسل رمزًا من 6 أرقام إلى هذا البريد لنتأكّد أنه لك. وبعد التوقيع تصلك نسخة من ملف PDF الموقّع.\n\n" +
+      "لأي سؤال، راسلنا على {{yallapp_email}}." +
+      SIGNATURE_AR,
+  },
+  contract_code: {
+    subject: "رمزك لتوقيع العقد رقم {{number}}: {{code}}",
+    body: "رمزك لتوقيع العقد رقم {{number}}: {{code}}\n\nيعمل لمدة 10 دقائق. إن لم تطلبه، فيمكنك تجاهل هذه الرسالة: لا يُوقَّع شيء دون الرمز." + SIGNATURE_AR,
+  },
+  contract_signed: {
+    subject: "تم التوقيع: العقد رقم {{number}} مع Yallapp",
+    body:
+      "مرحبًا {{company}}،\n\nوقّع {{signer}} العقد رقم {{number}}، النسخة {{version}}، في {{date}}. ملف PDF الموقّع مرفق.\n\n" +
+      "يمكنك تنزيله مرة أخرى من هنا:\n{{link}}\n\n" +
+      "Yallapp وحدها تستطيع تغيير العقد، وكل تغيير نسخة جديدة توقّعها من جديد." +
+      SIGNATURE_AR,
+  },
 };
 
 const TR: Record<ClientEmailKey, TemplateText> = {
@@ -628,6 +654,28 @@ const TR: Record<ClientEmailKey, TemplateText> = {
       "Tutar: {{amount}}\nAlıcı: {{bank_name}}, {{account_hint}}\nBanka referansı: {{bank_reference}}\nÖdeme: {{payout_id}}\n\n" +
       "Bu, satışlarınızın tam %75’idir: Yallapp’in %25’lik payı vergileri, ödeme altyapısının ücretlerini ve aracı bankalarınki dahil banka ücretlerini karşılar. " +
       "Hesabınıza ulaşması birkaç iş günü sürebilir. Makbuz ektedir; tasarımcı alanınızda da bulunur:\n{{money_url}}" +
+      SIGNATURE_TR,
+  },
+  // 252 Contracts
+  contract_sent: {
+    subject: "İmzalamanız için Yallapp'ten {{number}} numaralı sözleşme",
+    body:
+      "Merhaba {{company}},\n\nYallapp size okuyup imzalamanız için bir sözleşme gönderdi: {{title}}, no. {{number}}, sürüm {{version}}.\n\n" +
+      "Buradan okuyup imzalayın:\n{{link}}\n\n" +
+      "İmzalamadan önce, bu adresin size ait olduğunu doğrulamak için 6 haneli bir kod göndeririz. İmzaladıktan sonra imzalı PDF'in bir kopyası size gelir.\n\n" +
+      "Sorularınız için {{yallapp_email}} adresine yazın." +
+      SIGNATURE_TR,
+  },
+  contract_code: {
+    subject: "{{number}} numaralı sözleşme için kodunuz: {{code}}",
+    body: "{{number}} numaralı sözleşmeyi imzalamak için kodunuz: {{code}}\n\n10 dakika geçerlidir. Siz istemediyseniz bu e-postayı yok sayabilirsiniz: kod olmadan hiçbir şey imzalanmaz." + SIGNATURE_TR,
+  },
+  contract_signed: {
+    subject: "İmzalandı: Yallapp ile {{number}} numaralı sözleşme",
+    body:
+      "Merhaba {{company}},\n\n{{signer}}, {{number}} numaralı sözleşmenin {{version}}. sürümünü {{date}} tarihinde imzaladı. İmzalı PDF ektedir.\n\n" +
+      "Buradan yeniden indirebilirsiniz:\n{{link}}\n\n" +
+      "Sözleşmeyi yalnızca Yallapp değiştirebilir ve her değişiklik yeniden imzaladığınız yeni bir sürümdür." +
       SIGNATURE_TR,
   },
 };

@@ -6,7 +6,7 @@ import { E2E } from "../../playwright.config";
 import { startFakeKashier, type FakeGateway } from "./fake-gateways";
 
 /**
- * 252 New Year on Yallapp Studio Business. The team names and prices a
+ * 253 New Year on Yallapp Studio Business. The team names and prices a
  * Studio plan "Business" (a year, then lifetime: test prices, never
  * Yallapp's), turns the New Year occasion on in Admin › Occasions (two codes
  * on that plan, to the end of 1 January in Istanbul, or 20 days on when the

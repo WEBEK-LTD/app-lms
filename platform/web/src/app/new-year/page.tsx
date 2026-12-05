@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { NewYearPage, newYearMetadata } from "@/site/occasions/new-year";
 
-/** 252 The saved occasion, its plan and its prices in the visitor's currency are read per request. */
+/** 253 The saved occasion, its plan and its prices in the visitor's currency are read per request. */
 export const dynamic = "force-dynamic";
 
 export function generateMetadata(): Promise<Metadata> {

@@ -1,6 +1,6 @@
 import type { NewYearText } from "@/site/occasions/new-year-types";
 
-/** 252 New Year's page in English (src/site/occasions/new-year.tsx). */
+/** 253 New Year's page in English (src/site/occasions/new-year.tsx). */
 export const NEW_YEAR_EN: NewYearText = {
   navName: "New Year",
   meta: {

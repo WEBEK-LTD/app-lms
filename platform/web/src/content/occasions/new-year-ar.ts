@@ -1,6 +1,6 @@
 import type { NewYearText } from "@/site/occasions/new-year-types";
 
-/** 252 صفحة رأس السنة بالعربية (src/site/occasions/new-year.tsx). */
+/** 253 صفحة رأس السنة بالعربية (src/site/occasions/new-year.tsx). */
 export const NEW_YEAR_AR: NewYearText = {
   navName: "رأس السنة",
   meta: {

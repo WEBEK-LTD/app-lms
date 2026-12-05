@@ -171,6 +171,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
         { href: "/dashboard/addons", label: t("addons.title"), icon: "widgets" },
         // 238, 251 "Downloads and codes": Yalla LMS, Yalla Exams and the theme, their downloads and codes.
         { href: "/dashboard/yalla", label: t("yalla.title"), icon: "download" },
+        // 252 Contracts with Yallapp: read, sign and download.
+        { href: "/dashboard/contracts", label: t("contracts.nav"), icon: "signature" },
         // 60 The people who work with the owner.
         { href: "/dashboard/team", label: t("team.nav"), icon: "groups" },
         // 57 The full list behind the bell (the address stays).

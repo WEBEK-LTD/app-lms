@@ -105,6 +105,8 @@ export const DASHBOARD_PATHS: readonly (readonly [string, TeamPermission])[] = [
   ["/dashboard/addons", "billing"],
   // 238 Yalla LMS & theme are bought like the plan.
   ["/dashboard/yalla", "billing"],
+  // 252 Contracts with Yallapp: the owner's, like the plan.
+  ["/dashboard/contracts", "billing"],
   ["/dashboard/app-type", "apps"],
   // The app-builder guide makes a new app, like the app type step.
   ["/dashboard/builder", "apps"],

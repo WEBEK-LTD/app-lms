@@ -1,6 +1,6 @@
 import type { NewYearText } from "@/site/occasions/new-year-types";
 
-/** 252 Yılbaşı sayfası, Türkçe (src/site/occasions/new-year.tsx). */
+/** 253 Yılbaşı sayfası, Türkçe (src/site/occasions/new-year.tsx). */
 export const NEW_YEAR_TR: NewYearText = {
   navName: "Yılbaşı",
   meta: {

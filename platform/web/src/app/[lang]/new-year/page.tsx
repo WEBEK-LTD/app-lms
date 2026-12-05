@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { NewYearPage, newYearMetadata } from "@/site/occasions/new-year";
 import { routeLang } from "@/site/lang";
 
-/** 252 The saved occasion, its plan and its prices in the visitor's currency are read per request. */
+/** 253 The saved occasion, its plan and its prices in the visitor's currency are read per request. */
 export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ lang: string }> };

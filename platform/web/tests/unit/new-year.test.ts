@@ -29,7 +29,7 @@ import { bundleCheckoutPath, bundlePrices, FALLBACK_NEW_YEAR, newYearValues, tea
 import { NEW_YEAR_PATH, type NewYearText } from "@/site/occasions/new-year-types";
 
 /**
- * 252 New Year 2027 on Yallapp Studio Business: the two codes (20% off a
+ * 253 New Year 2027 on Yallapp Studio Business: the two codes (20% off a
  * year, 40% off for life) work only on that plan and on their own period,
  * once per account, to the last second of 1 January in Istanbul; the team
  * saves it in Admin › Occasions, sees the buyers owed a website and is
@@ -73,7 +73,7 @@ function asCoupon(settings: ReturnType<typeof occasionCoupon>, id = "c1"): Coupo
   return { id, ...settings, addons: null, createdAt: NOW, updatedAt: NOW, createdBy: "t" } as Coupon;
 }
 
-describe("252 New Year: the template", () => {
+describe("253 New Year: the template", () => {
   it("starts on the day the team makes it, ends at the end of 1 January 2027 in Istanbul, and is named for 2027", () => {
     const o = newOccasion("new_year", 2026, "x", "t", NOW, BUSINESS);
     expect(o).toMatchObject({ name: "New Year 2027", startsOn: "2026-12-05", endsOn: "2027-01-01", percent: 20, couponCode: "NEWYEAR20", lifetimePercent: 40, lifetimeCouponCode: "NEWYEAR40", plan: BUSINESS, plans: "studio" });
@@ -106,7 +106,7 @@ describe("252 New Year: the template", () => {
   });
 });
 
-describe("252 New Year: the codes, on the server", () => {
+describe("253 New Year: the codes, on the server", () => {
   const plans = teamPlans();
   const o = newOccasion("new_year", 2026, "x", "t", NOW, BUSINESS);
   const yearly = asCoupon(occasionCoupon(o), "y");
@@ -157,7 +157,7 @@ describe("252 New Year: the codes, on the server", () => {
   });
 });
 
-describe("252 New Year: the page's prices", () => {
+describe("253 New Year: the page's prices", () => {
   const o = newOccasion("new_year", 2026, "x", "t", NOW, BUSINESS);
   const view = { display: "EGP" as const, egpPerUsd: null };
 
@@ -195,7 +195,7 @@ describe("252 New Year: the page's prices", () => {
   });
 });
 
-describe("252 New Year: its words", () => {
+describe("253 New Year: its words", () => {
   const en = newYearCopyFor("en");
   const shape = (t: NewYearText) => [t.steps.items.length, t.terms.items.length, t.faq.items.length];
   const strings = (value: unknown): string[] => (typeof value === "string" ? [value] : Array.isArray(value) ? value.flatMap(strings) : value && typeof value === "object" ? Object.values(value).flatMap(strings) : []);
@@ -234,7 +234,7 @@ describe("252 New Year: its words", () => {
   });
 });
 
-describe("252 New Year: Admin › Occasions", () => {
+describe("253 New Year: Admin › Occasions", () => {
   beforeEach(async () => {
     clearPlatformSettingsCache();
     for (const key of ["occasions", "plans"]) await store.setPlatformSetting(key as never, (key === "plans" ? {} : { items: [] }) as never, "t", NOW);

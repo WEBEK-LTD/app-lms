@@ -9,7 +9,7 @@ import { isBundleOccasion, occasionCouponIds } from "./index";
 import { occasionsOf } from "./store";
 
 /**
- * 252 The websites New Year's buyers are owed. Each payment made with one
+ * 253 The websites New Year's buyers are owed. Each payment made with one
  * of a bundle occasion's codes (its coupons' redeemed uses: the server
  * records them when the payment is confirmed) owes the client a website
  * built with webek.org. The team sees them on the occasion's page in Admin ›

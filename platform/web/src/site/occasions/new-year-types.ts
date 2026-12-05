@@ -1,5 +1,5 @@
 /**
- * 252 New Year's page (Admin › Occasions, the `new_year` kind) at
+ * 253 New Year's page (Admin › Occasions, the `new_year` kind) at
  * /new-year in every language: one bundle on Yallapp Studio's plan the team
  * named Business, its yearly price with one code and its lifetime price
  * with another, and a website built with webek.org. The words are in
@@ -45,7 +45,7 @@ export interface NewYearText {
     care: { title: string; text: string; publish: string; updates: string; support: string };
     website: { badge: string; title: string; text: string; more: string };
   };
-  /** 252 The website by webek.org (its Premium Design plan): four groups of what it includes, then delivery, contact and renewal. {pages} is its page count. */
+  /** 253 The website by webek.org (its Premium Design plan): four groups of what it includes, then delivery, contact and renewal. {pages} is its page count. */
   website: {
     eyebrow: string;
     title: string;

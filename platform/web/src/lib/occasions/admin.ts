@@ -31,7 +31,7 @@ import { occasionsOf } from "./store";
  * off, since a used coupon's uses must stay.
  */
 
-/** The fields of the occasion's form (252 a bundle's plan and lifetime code too). */
+/** The fields of the occasion's form (253 a bundle's plan and lifetime code too). */
 export type OccasionFields = Pick<OccasionRecord, "name" | "startsOn" | "endsOn" | "percent" | "couponCode" | "plans" | "active"> &
   Partial<Pick<OccasionRecord, "plan" | "lifetimePercent" | "lifetimeCouponCode">>;
 
@@ -73,7 +73,7 @@ const wholeNumber = (text: string | undefined) => {
   return /^\d+$/.test(t) ? Number(t) : Number.NaN;
 };
 
-/** The form's values, read; occasionErrors checks them. 252 A bundle's form sends its plan and lifetime code (`bundle`). */
+/** The form's values, read; occasionErrors checks them. 253 A bundle's form sends its plan and lifetime code (`bundle`). */
 export function readOccasionForm(values: Record<string, string>): OccasionFields {
   const fields: OccasionFields = {
     name: (values.name ?? "").trim(),
@@ -97,7 +97,7 @@ export function readOccasionForm(values: Record<string, string>): OccasionFields
 /** occasionErrors, and no two occasions of a kind on the same days. */
 export function occasionErrorsAmong(items: readonly OccasionRecord[], o: OccasionRecord): Record<string, string> {
   const errors = occasionErrors(o);
-  // 252 A code belongs to one occasion's coupon at a time.
+  // 253 A code belongs to one occasion's coupon at a time.
   const codes = (x: OccasionRecord) => [x.couponCode, x.lifetimeCouponCode].filter(Boolean);
   for (const [field, code] of [["couponCode", o.couponCode], ["lifetimeCouponCode", o.lifetimeCouponCode]] as const) {
     if (!code || errors[field]) continue;
@@ -114,7 +114,7 @@ export function occasionErrorsAmong(items: readonly OccasionRecord[], o: Occasio
  * Creates or updates one of the occasion's coupons: its own coupon when it
  * has one; else the coupon with its code, taken over unless another
  * occasion has it; else a new coupon. Returns the coupon's id, or the
- * form's error on `field` (252 a bundle's lifetime code has its own).
+ * form's error on `field` (253 a bundle's lifetime code has its own).
  */
 async function syncOneCoupon(
   store: DataStore,
@@ -151,7 +151,7 @@ async function syncOneCoupon(
   return { ok: true, couponId: id };
 }
 
-/** The occasion's coupons, created or updated: its code's, and 252 a bundle's lifetime code's. Returns the occasion with their ids. */
+/** The occasion's coupons, created or updated: its code's, and 253 a bundle's lifetime code's. Returns the occasion with their ids. */
 async function syncCoupons(
   store: DataStore,
   items: readonly OccasionRecord[],
@@ -247,7 +247,7 @@ export async function runOccasionNextYear(store: DataStore, id: string, by: Occa
     ...saved,
     ...occasionNextYear(saved),
     id: newId(),
-    // 252 New Year is named for the year it ends in ("New Year 2027").
+    // 253 New Year is named for the year it ends in ("New Year 2027").
     name: nameNextYear(saved.name, saved.name.includes(saved.endsOn.slice(0, 4)) ? Number(saved.endsOn.slice(0, 4)) : year),
     updatedAt: now.toISOString(),
     updatedBy: by.email,
@@ -255,7 +255,7 @@ export async function runOccasionNextYear(store: DataStore, id: string, by: Occa
   // Next year's gets a coupon of its own with the same code, so an account that used it this year may use it again;
   // this year's coupon keeps its uses under the code with the year (BLACKFRIDAY50-2026), turned off.
   const archived = `${saved.couponCode.slice(0, 34)}-${year}`;
-  // 252 A bundle's lifetime code is kept the same way.
+  // 253 A bundle's lifetime code is kept the same way.
   const archivedLifetime = saved.lifetimeCouponCode ? `${saved.lifetimeCouponCode.slice(0, 34)}-${year}` : undefined;
   const others = items.map((o) => (o.id === id ? { ...o, couponCode: archived, ...(archivedLifetime ? { lifetimeCouponCode: archivedLifetime } : {}) } : o));
   const fresh: OccasionRecord = { ...draft, couponId: null, ...(isBundleOccasion(saved) ? { lifetimeCouponId: null, websites: {} } : {}) };
@@ -306,7 +306,7 @@ export async function deleteOccasion(store: DataStore, id: string, by: OccasionA
 
 /**
  * The year a new occasion of the kind starts in by default: this year's,
- * unless its days are over (in Istanbul); 252 one that ends the next year
+ * unless its days are over (in Istanbul); 253 one that ends the next year
  * (New Year) is last year's while it is still on (1 January).
  */
 export function defaultOccasionYear(template: OccasionTemplate, now: Date): number {
@@ -317,7 +317,7 @@ export function defaultOccasionYear(template: OccasionTemplate, now: Date): numb
 }
 
 /**
- * 252 Sets where the team is with the website a bundle's buyer is owed
+ * 253 Sets where the team is with the website a bundle's buyer is owed
  * (by the plan payment the code was used on). Only a payment made with one
  * of the occasion's codes can have one.
  */

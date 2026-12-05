@@ -38,6 +38,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const profilesWaiting = (await store.listTemplateDesigners()).filter((d) => d.profileReview === "pending").length;
   // 133 Add-on services the team hasn't finished.
   const addonTasks = (await store.listAppAddons({ taskStatus: ["new", "in_progress"], limit: 200 })).length;
+  // 252 Contracts sent and not signed yet (a new version included).
+  const unsigned = (await store.listContracts({ statuses: ["sent", "opened", "new_version"], limit: 500 })).length;
   return (
     // 73 Light or dark like the website (globals.css); the menu stays dark.
     <div data-site-theme="" className="flex min-h-screen flex-col bg-ivory md:flex-row">
@@ -77,6 +79,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
               label: "Clients and apps",
               items: [
                 { href: "/admin/clients", label: "Clients", icon: "groups" },
+                // 252 Contracts with clients; the badge counts those waiting for a signature.
+                { href: "/admin/contracts", label: "Contracts", icon: "signature", badge: { count: unsigned, label: unsigned === 1 ? "contract waiting for a signature" : "contracts waiting for a signature" } },
                 // 125 VIP: calls with the account managers.
                 { href: "/admin/calls", label: "Calls", icon: "call", badge: { count: callsAsked, label: callsAsked === 1 ? "call to confirm" : "calls to confirm" } },
                 { href: "/admin/builds", label: "Build queue", icon: "build" },

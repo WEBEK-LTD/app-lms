@@ -9,7 +9,7 @@ import { providerTakes } from "@/lib/payments/provider";
 import { dayText } from "./offer";
 
 /**
- * 252 What New Year's page shows, worked out from the saved occasion and
+ * 253 What New Year's page shows, worked out from the saved occasion and
  * the plan without reading anything: the two choices (a year and lifetime)
  * of its one plan, each at the price the payment form charges (the plan's
  * price with Yallapp's gateway, the code's percentage off the charged
@@ -92,7 +92,7 @@ export function bundleCheckoutPath(plan: string, key: BundleChoice, code: string
   return `/studio/project/license?plan=${encodeURIComponent(plan)}&period=${key}&coupon=${encodeURIComponent(code)}#renew`;
 }
 
-/** 252 The website's pages at most (webek.org's Premium Design plan, the owner's figure): one value for every language. */
+/** 253 The website's pages at most (webek.org's Premium Design plan, the owner's figure): one value for every language. */
 export const WEBSITE_PAGES = 12;
 
 /** The placeholders of the page's words. */

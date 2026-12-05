@@ -19,7 +19,7 @@ export default async function NewOccasionPage() {
   const year = defaultOccasionYear(template, now);
   const thisYear = now.getUTCFullYear();
   const years = [thisYear, thisYear + 1, thisYear + 2];
-  // 252 The Studio plans a New Year bundle can be for; the one named Business by default.
+  // 253 The Studio plans a New Year bundle can be for; the one named Business by default.
   const store = await getStore();
   const plans = await getPlans(store);
   const saved = (await platformSetting(store, "plans"))?.value ?? null;

@@ -8,7 +8,7 @@ Last updated: 5 December 2026.
 
 ## Current release
 
-New Year 2027 (roadmap 252): Admin › Occasions has the kind New Year, a bundle on Yallapp Studio's plan named Business only: 20% off its yearly price with NEWYEAR20 and 40% off its lifetime price with NEWYEAR40, each for its own period only, once per account, to the end of 1 January 2027 in Istanbul, and a website built for each buyer by webek.org (its Premium Design plan: up to 12 pages, a domain and 50 GB SSD hosting free for the first year, then renewed at webek.org at 50% off while the client stays subscribed to Yallapp; webek.org's team contacts the buyer and delivers in 3 days to 1 week). Its page is `/new-year` (en/ar/tr); the page's button opens the Studio project's Plan page with the code applied (`?coupon=`). The buyers owed a website are listed on the occasion's page with a status, and the team is emailed at each. Off until the team turns it on; the lifetime choice shows once the plan's lifetime period is switched on and priced in Admin › Plans.
+New Year 2027 (roadmap 253): Admin › Occasions has the kind New Year, a bundle on Yallapp Studio's plan named Business only: 20% off its yearly price with NEWYEAR20 and 40% off its lifetime price with NEWYEAR40, each for its own period only, once per account, to the end of 1 January 2027 in Istanbul, and a website built for each buyer by webek.org (its Premium Design plan: up to 12 pages, a domain and 50 GB SSD hosting free for the first year, then renewed at webek.org at 50% off while the client stays subscribed to Yallapp; webek.org's team contacts the buyer and delivers in 3 days to 1 week). Its page is `/new-year` (en/ar/tr); the page's button opens the Studio project's Plan page with the code applied (`?coupon=`). The buyers owed a website are listed on the occasion's page with a status, and the team is emailed at each. Off until the team turns it on; the lifetime choice shows once the plan's lifetime period is switched on and priced in Admin › Plans.
 
 Admin › Clients redesign: the list is a command centre (revenue of the last 12 months from paid plan, storage, add-on and Yalla payments, by currency; the renewals of the next 14 days; clients grouped by what to do next: waiting to activate, renew within 30 days, expired, suspended, live; filters by plan, app type, country and Studio). The search palette (the admin header's field, Ctrl/⌘ K or "/", on every admin page) searches name, phone, email, website, app name and part of a license key on the server (`searchClientsAction`, rate limited per team member, never returning a key; copying one needs `clients.license`). A client's page is a column and tabs (Overview, Apps, Payments, Activity, Errors, Team) with the apps as cards; each app has its own page (`/admin/clients/<id>/apps/<app>`, tabs for plan and app, builds, app users, switches, analytics, media storage, travel). Old `#app-…` anchors and `?app=&users=` addresses go to the app's page. The team's note on a client (`clients.team_note`, migration 0183). Light or dark in the admin header, kept in a cookie as well as the browser.
 
@@ -314,6 +314,27 @@ the Premium academy finds the Premium academy's own design and Ufuq
 Academy's two looks first among its whole designs, to go back to after
 trying another. The demos' own designs keep their price and area brackets
 for the owner.
+
+Roadmap 252 (contracts between Yallapp and its clients, the owner's brief
+of 5 December 2026): Admin › Contracts makes a contract from a template for
+a client's account or for a company and an email not on Yallapp yet, sends
+it, sends it again with a new link, or cancels it; the list shows each
+status and "Not signed", and the menu counts those waiting. The client
+opens the emailed link (`/contracts/sign/<token>`, in the contract's
+language), confirms the email with a 6-digit code and signs: name, title,
+"I have read and agree", and a signature typed, drawn or drawn by touch,
+kept as a PNG. Each version is an immutable snapshot with the SHA-256 of
+exactly what is signed; once sent, a change is a new version, emailed at
+once and signed again, and signed versions stay downloadable. The signed
+PDF (both parties, the signature, the audit record and the hash; Arabic
+shaped and right to left) goes to both sides. Dashboard › Contracts shows
+the account's contracts, read and download only. Yallapp's legal details
+are a setting in the database, entered in Admin › Contracts. The starting
+service agreement (English, Arabic, Turkish) is marked a draft for a
+lawyer's review. Nothing about an app, a payment or publishing depends on a
+contract. Migration 0185 adds `contract_templates`, `contracts`,
+`contract_versions`, `contract_signatures`, `contract_codes` and
+`contract_events`.
 
 Roadmap 251 (licences without an app, the owner's brief of 4 December
 2026): Dashboard › Yalla LMS & theme is now "Downloads and codes", open to
@@ -1953,6 +1974,10 @@ sale show, with their prices from Admin › Plans.
 
 ## To verify against real services before release
 
+- 252 Contracts with real SMTP: the link, the code and the two signed
+  copies (the PDF attached) reaching real inboxes; the signing page on a
+  phone (drawing by touch) and in Arabic; Yallapp's details entered in
+  Admin › Contracts before the first contract is sent.
 - 214 Yallapp Business 1.0.6 on real phones: the iPhone extension
   (widget and Live Activity) compiled and signed on the first release
   (CI compiles it unsigned; nothing here builds Swift), FCM's
@@ -2030,6 +2055,12 @@ test environment:
 
 ## Known gaps
 
+- 252 The contract template's words are a plain-words draft, not
+  reviewed by a lawyer; the privacy policy doesn't yet mention the
+  signatures, IP addresses and emails kept with signed contracts (the
+  owner's wording). The server checks a signature is a PNG of a sensible
+  size, not that it has ink (the page asks for it). Contracts are kept when
+  an account is deleted (its link to the account is cleared).
 - 155 Apple Pay inside the iPhone app's web view and Google Pay inside the
   Android app's aren't expected: WebKit allows Apple Pay only in a
   WKWebView without injected scripts (the app's web view adds its

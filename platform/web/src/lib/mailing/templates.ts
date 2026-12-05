@@ -194,7 +194,7 @@ const BLACK_FRIDAY_TEMPLATES: MailTemplateDef[] = [
 ];
 
 
-/** 252 New Year's page, on the site (each language's own address), and its two codes. */
+/** 253 New Year's page, on the site (each language's own address), and its two codes. */
 const NEW_YEAR_PAGE = { en: "https://yallapp.com.tr/new-year", ar: "https://yallapp.com.tr/ar/new-year", tr: "https://yallapp.com.tr/tr/new-year" } as const;
 const NEW_YEAR_YEARLY = "NEWYEAR20";
 const NEW_YEAR_LIFETIME = "NEWYEAR40";
@@ -233,7 +233,7 @@ function newYearBlocks(assets: string, lang: "en" | "ar" | "tr", w: NewYearWords
 }
 
 /**
- * 252 New Year in English, Arabic and Turkish ("Offers"): Yallapp Studio
+ * 253 New Year in English, Arabic and Turkish ("Offers"): Yallapp Studio
  * Business, 20% off a year with NEWYEAR20 or 40% off for life with
  * NEWYEAR40, to the end of 1 January 2027, and a website built with
  * webek.org. Ready in the admin; nothing is sent until the team sends it.

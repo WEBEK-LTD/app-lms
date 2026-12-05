@@ -42,7 +42,7 @@ export default async function OccasionPage({ params, searchParams }: PageProps<"
   // The occasion its coupon went to, when it was run again.
   const later = coupon ? null : occasions.find((o) => o.id !== occasion.id && o.template === occasion.template && o.couponCode === occasion.couponCode && o.couponId);
   const nextDays = occasionDaysText({ startsOn: dayNextYear(occasion.startsOn), endsOn: dayNextYear(occasion.endsOn) });
-  // 252 New Year: its Studio plan, its lifetime code, and the buyers owed a website.
+  // 253 New Year: its Studio plan, its lifetime code, and the buyers owed a website.
   const bundle = isBundleOccasion(occasion);
   const plans = bundle ? await getPlans(store) : null;
   const studioPlans = plans ? plansShown("studio", (await platformSetting(store, "plans"))?.value ?? null, occasion.plan ?? undefined).map((p) => ({ id: p, name: plans[p].name })) : [];

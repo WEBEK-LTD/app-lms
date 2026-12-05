@@ -113,6 +113,13 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   yalla_code_sites: "account",
   yalla_downloads: "account",
   yalla_grants: "account",
+  // 252 Contracts with Yallapp: the account's (a contract can also be for a company not on Yallapp yet).
+  contracts: "account",
+  contract_versions: "account",
+  contract_signatures: "account",
+  contract_codes: "account",
+  contract_events: "account",
+  contract_templates: "account",
 
   apps: "app",
 

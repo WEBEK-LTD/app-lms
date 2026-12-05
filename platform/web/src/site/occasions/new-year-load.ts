@@ -14,7 +14,7 @@ import { FALLBACK_NEW_YEAR, newYearValues } from "./new-year-offer";
 import { NEW_YEAR_PATH } from "./new-year-types";
 
 /**
- * 252 New Year as the team saved it (Admin › Occasions): the one on now,
+ * 253 New Year as the team saved it (Admin › Occasions): the one on now,
  * else the next, else the last; until the team saves one, or when the
  * database can't be read (a build), New Year 2027 turned off
  * (`FALLBACK_NEW_YEAR`). Its plan is the one it was saved with, else

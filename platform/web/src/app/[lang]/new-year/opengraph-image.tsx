@@ -2,7 +2,7 @@ import { OG_CONTENT_TYPE, OG_SIZE } from "@/components/og-image";
 import { newYearOgImage } from "@/site/og";
 import { langParams, routeLang } from "@/site/lang";
 
-/** 252 The share image in Arabic and Turkish. Made again every hour. */
+/** 253 The share image in Arabic and Turkish. Made again every hour. */
 export const alt = "Yallapp";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;

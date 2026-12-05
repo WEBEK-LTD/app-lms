@@ -72,6 +72,6 @@ export async function sendPlanPaidMail(store: DataStore, client: Client, outcome
         )
       : sendTemplate("plan_renewed", user.email, { name: user.name, app_name: appName, plan, active_until: until, dashboard_url: dashboard, payment_line }, { lang, attachments })
   ).catch((error: unknown) => console.error("[mail] payment email failed", error));
-  // 252 A New Year code on it: the team is told a website is owed (Admin › Occasions lists them).
+  // 253 A New Year code on it: the team is told a website is owed (Admin › Occasions lists them).
   await notifyWebsiteOwed(store, client, outcome.payment).catch((error: unknown) => console.error("[occasions] website owed notice failed", error));
 }

@@ -87,6 +87,10 @@ export const RATE_LIMITS = {
   yallaClaimIp: { name: "yalla-claim:ip", limit: 20, windowSeconds: 60 },
   // 251 Download links from Dashboard › Downloads and codes, per signed-in person.
   yallaDownloadUser: { name: "yalla-download:user", limit: 60, windowSeconds: 60 * 60 },
+  // 252 Contracts: email codes per version (each is an email to the signer) and per IP; codes tried and signatures sent per IP.
+  contractCodeVersion: { name: "contract-code:version", limit: 5, windowSeconds: 60 * 60 },
+  contractCodeIp: { name: "contract-code:ip", limit: 20, windowSeconds: 60 * 60 },
+  contractTryIp: { name: "contract-try:ip", limit: 30, windowSeconds: 15 * 60 },
   pipelineIp: { name: "pipeline:ip", limit: 600, windowSeconds: 60 },
   hostedNotify: { name: "hosted-notify:app", limit: 10, windowSeconds: 60 * 60 },
   planPayment: { name: "plan-payment:client", limit: 10, windowSeconds: 60 * 60 },

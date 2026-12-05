@@ -15,7 +15,7 @@ export function blackFridayCopyFor(lang: Lang): OccasionText {
   return COPY[lang];
 }
 
-/** 252 New Year's page in each language (src/site/occasions/new-year.tsx). */
+/** 253 New Year's page in each language (src/site/occasions/new-year.tsx). */
 const NEW_YEAR_COPY: Record<Lang, NewYearText> = { en: NEW_YEAR_EN, ar: NEW_YEAR_AR, tr: NEW_YEAR_TR };
 
 export function newYearCopyFor(lang: Lang): NewYearText {
