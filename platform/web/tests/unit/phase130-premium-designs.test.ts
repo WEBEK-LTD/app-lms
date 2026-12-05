@@ -135,7 +135,7 @@ describe("130.30 every whole design is premium, for every kind", () => {
 
   it("uses only the platform's own CC0 or public-domain photos, each credited beside it", () => {
     const credits: Record<string, string> = {};
-    for (const dir of ["demo-photos", "demo-screens", "travel-photos"]) {
+    for (const dir of ["demo-photos", "demo-screens", "travel-photos", "clinic-photos", "fitness-photos", "rides-photos"]) {
       for (const c of JSON.parse(readFileSync(join(process.cwd(), "public", dir, "CREDITS.json"), "utf8")) as { file: string; license: string }[]) credits[`/${dir}/${c.file}`] = c.license;
     }
     const story = JSON.parse(readFileSync(join(process.cwd(), "src", "site", "story", "photos.json"), "utf8")) as Record<string, { src: string; credit: { license: string } }[]>;
@@ -149,7 +149,7 @@ describe("130.30 every whole design is premium, for every kind", () => {
     for (const kind of KINDS) {
       for (const design of premiumOf(kind)) {
         const json = JSON.stringify(makeDesign(design, context({ ...app, appType: kind.engine, vertical: kind.vertical }), words, LANGS).pages.slice(0, 1));
-        for (const url of json.match(/\/(?:stories|demo-photos|demo-screens|travel-photos)\/[^"]+\.jpg/g) ?? []) expect(PREMIUM_DESIGN_PHOTOS, url).toContain(url);
+        for (const url of json.match(/\/(?:stories|demo-photos|demo-screens|travel-photos|clinic-photos|fitness-photos|rides-photos)\/[^"]+\.jpg/g) ?? []) expect(PREMIUM_DESIGN_PHOTOS, url).toContain(url);
       }
     }
   });
