@@ -151,6 +151,16 @@ test("the page shows only the yearly choice until lifetime is priced, then both,
   await expect(website.locator("[data-website-delivery]")).toHaveText(/3 days to 1 week/);
   await expect(website.locator("[data-website-contact]")).toContainText("webek.org's team contacts you");
   await expect(website.locator("[data-website-renewal]")).toContainText("50% off");
+  // 253 WABEK Business in the bundle, for as long as the plan; and what each choice saves.
+  await expect(page.locator(".ny-part-otp")).toContainText("WhatsApp sign-in codes with WABEK Business");
+  await expect(page.locator("[data-otp-period]")).toContainText("a year with the yearly choice, for life with the lifetime one");
+  const savings = page.locator("#savings");
+  await expect(savings.locator("[data-savings]")).toHaveCount(2);
+  const yearSaves = savings.locator('[data-savings="12"]');
+  await expect(yearSaves).toContainText(/The code's discount\s*EGP\s2,000/);
+  await expect(yearSaves).toContainText("WABEK Business, 1 year");
+  await expect(yearSaves).toContainText("The website by webek.org, 1 year");
+  await expect(savings).toContainText("$1,908 a year (waabek.com)");
   // The countdown runs to the last second of the last day in Istanbul.
   const timer = page.getByRole("timer");
   await expect(timer).toBeVisible();
@@ -190,6 +200,31 @@ for (const width of [360, 1280]) {
     await page.close();
   });
 }
+
+test("253 with reduced motion: no snow, nothing hidden, everything still", async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 390, height: 844 }, extraHTTPHeaders });
+  const page = await context.newPage();
+  await page.goto("/ar/new-year");
+  await expect(page.locator("[data-ny]")).toHaveAttribute("data-motion", "reduced");
+  const hidden = await page.evaluate(() => [...document.querySelectorAll("[data-reveal]")].filter((el) => Number(getComputedStyle(el).opacity) < 1).length);
+  expect(hidden).toBe(0);
+  const moving = await page.evaluate(() => [...document.querySelectorAll(".ny-bulb-glass, .ny-ornament, .ny-calendar")].filter((el) => getComputedStyle(el).animationName !== "none").length);
+  expect(moving).toBe(0);
+  await context.close();
+});
+
+test("253 with motion: what rises into view is shown once scrolled to", async ({ browser }) => {
+  const page = await visitor(browser);
+  await page.goto("/new-year");
+  await expect(page.locator("[data-ny]")).toHaveAttribute("data-motion", "on");
+  // Snow over the opening, the website and the closing.
+  await expect(page.locator(".ny-snow")).toHaveCount(3);
+  const total = page.locator('#savings [data-savings="12"]');
+  await total.scrollIntoViewIfNeeded();
+  await expect(total).toHaveAttribute("data-shown", "");
+  await expect.poll(() => total.evaluate((el) => Number(getComputedStyle(el).opacity))).toBe(1);
+  await page.close();
+});
 
 test("the share image is a PNG", async ({ request }) => {
   for (const url of ["/new-year/opengraph-image", "/ar/new-year/opengraph-image", "/tr/new-year/opengraph-image"]) {
@@ -301,6 +336,8 @@ test("screens of the page for the owner", async ({ browser }) => {
         window.scrollTo(0, 0);
       });
       await page.waitForLoadState("networkidle");
+      // Let what rises into view and the numbers counting up come to rest.
+      await page.waitForTimeout(2500);
       await page.evaluate(() => document.fonts.ready);
       await page.screenshot({ path: path.join(SHOTS!, `new-year-${lang}-${device}-top.png`) });
       await page.screenshot({ path: path.join(SHOTS!, `new-year-${lang}-${device}-full.png`), fullPage: true });

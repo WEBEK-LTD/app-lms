@@ -25,7 +25,7 @@ import { siteSitemap } from "@/lib/sitemap";
 import { PRICED_PAGES } from "@/lib/geo-vary";
 import { LANGS } from "@/i18n/config";
 import { isLocalizedPath } from "@/i18n/paths";
-import { bundleCheckoutPath, bundlePrices, FALLBACK_NEW_YEAR, newYearValues, teamPricedPeriod, WEBSITE_PAGES } from "@/site/occasions/new-year-offer";
+import { bundleCheckoutPath, bundlePrices, bundleSavings, FALLBACK_NEW_YEAR, newYearValues, PARTNER_YEAR_USD_CENTS, teamPricedPeriod, WEBSITE_PAGES } from "@/site/occasions/new-year-offer";
 import { NEW_YEAR_PATH, type NewYearText } from "@/site/occasions/new-year-types";
 
 /**
@@ -178,6 +178,17 @@ describe("253 New Year: the page's prices", () => {
     expect(bundlePrices(null, o, view, "kashier")).toEqual([]);
   });
 
+  it("253 saves the code's discount, a year of WABEK Business and a year of the website, in the page's currency", () => {
+    const [yearly, lifetime] = bundlePrices(teamPlans()[BUSINESS], o, view, "kashier");
+    // Pounds at 50 a dollar: $1,908 is EGP 95,400 and $300 is EGP 15,000.
+    const egp = { display: "EGP" as const, egpPerUsd: 50 };
+    expect(bundleSavings(yearly!, egp)).toMatchObject({ discount: { cents: 240000, currency: "EGP" }, otp: { cents: 9540000, currency: "EGP" }, website: { cents: 1500000, currency: "EGP" }, total: { cents: 11280000, currency: "EGP" }, converted: true });
+    expect(bundleSavings(lifetime!, egp).total).toEqual({ cents: 2400000 + 9540000 + 1500000, currency: "EGP" });
+    // Without a rate the dollars stay dollars, and there's no total in one currency.
+    expect(bundleSavings(yearly!, view)).toMatchObject({ otp: { cents: 190800, currency: "USD" }, total: null });
+    expect(PARTNER_YEAR_USD_CENTS).toEqual({ otp: 190800, website: 30000 });
+  });
+
   it("goes to the Studio project's checkout with the plan, the period and the code", () => {
     expect(bundleCheckoutPath(BUSINESS, "12", "NEWYEAR20")).toBe("/studio/project/license?plan=studio_3&period=12&coupon=NEWYEAR20#renew");
     expect(bundleCheckoutPath(BUSINESS, "lifetime", "NEWYEAR40")).toBe("/studio/project/license?plan=studio_3&period=lifetime&coupon=NEWYEAR40#renew");
@@ -216,11 +227,15 @@ describe("253 New Year: its words", () => {
     for (const lang of LANGS) {
       const t = newYearCopyFor(lang);
       expect(t.website.groups.map((g) => g.items.length), lang).toEqual([4, 3, 3, 1]);
-      const all = strings(t).join("\n");
+      // The partners' prices only in the savings' note, which says where they come from.
+      const all = strings({ ...t, savings: { ...t.savings, note: "" } }).join("\n");
       expect(all, lang).toContain("webek.org");
       expect(all, lang).toContain("{pages}");
       expect(all, lang).toMatch(/50/);
       expect(all, lang).not.toMatch(/(\$|€|£|EGP|USD|TL|₺)\s?\d|\d+\s?(EGP|USD|TL|₺)|\bai\b/i);
+      expect(t.savings.note, lang).toContain("$1,908");
+      expect(t.savings.note, lang).toContain("$300");
+      expect(t.bundle.otp.items, lang).toHaveLength(5);
     }
     expect(en.website.delivery).toBe("Delivered in 3 days to 1 week, depending on the kind of business.");
     expect(en.website.renewal).toContain("50% off for as long as you stay subscribed to Yallapp");
@@ -229,7 +244,7 @@ describe("253 New Year: its words", () => {
   });
 
   it("uses Material Symbols the site has", () => {
-    const src = ["public", "devices", "lock", "bolt", "search", "translate", "history", "shield", "language", "chat", "sell", "schedule", "account_circle", "dashboard_customize", "payments", "web", "verified", "confirmation_number", "event_busy", "celebration", "school", "palette", "quiz", "sync", "support_agent", "rocket_launch", "storefront", "content_copy"];
+    const src = ["link", "smartphone", "public", "devices", "lock", "bolt", "search", "translate", "history", "shield", "language", "chat", "sell", "schedule", "account_circle", "dashboard_customize", "payments", "web", "verified", "confirmation_number", "event_busy", "celebration", "school", "palette", "quiz", "sync", "support_agent", "rocket_launch", "storefront", "content_copy"];
     for (const name of src) expect(ICON_NAMES as readonly string[]).toContain(name);
   });
 });

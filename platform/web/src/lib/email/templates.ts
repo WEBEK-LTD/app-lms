@@ -477,6 +477,7 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
       "The {{occasion}} offer includes a website by webek.org (its Premium Design plan: up to 12 pages, a domain and 50 GB SSD hosting free for the first year, SSL, SEO, backups, firewall, CDN, several languages, priority support), so one is owed.\n\n" +
       "webek.org's team contacts the buyer, works out the details with them and delivers in 3 days to 1 week depending on the kind of business. " +
       "After the first year the domain and hosting renew at webek.org at 50% off while the client stays subscribed to Yallapp.\n\n" +
+      "The offer also includes WABEK Business (waabek.com) for the app's WhatsApp sign-in codes, for as long as the client's Yallapp plan ({{period}}): set it up for them.\n\n" +
       "Set where it is (to start, in progress, delivered) on the occasion's page:\n{{occasion_url}}\n\nThe client: {{client_url}}",
   },
   {

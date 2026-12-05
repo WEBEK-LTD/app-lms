@@ -43,6 +43,8 @@ export interface NewYearText {
     app: { title: string; text: string; ios: string; android: string };
     yalla: { title: string; text: string; lms: string; theme: string; exams: string };
     care: { title: string; text: string; publish: string; updates: string; support: string };
+    /** 253 WABEK Business (waabek.com): the app's WhatsApp sign-in codes, for as long as the Yallapp plan. */
+    otp: { badge: string; title: string; text: string; items: string[]; period: string };
     website: { badge: string; title: string; text: string; more: string };
   };
   /** 253 The website by webek.org (its Premium Design plan): four groups of what it includes, then delivery, contact and renewal. {pages} is its page count. */
@@ -54,6 +56,18 @@ export interface NewYearText {
     delivery: string;
     contact: string;
     renewal: string;
+  };
+  /** 253 What the bundle saves, per choice: the code's discount, a year of WABEK Business and a year of the website, and the total. */
+  savings: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    discount: string;
+    otp: string;
+    website: string;
+    total: string;
+    note: string;
+    noteRate: string;
   };
   choices: {
     eyebrow: string;

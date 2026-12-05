@@ -109,3 +109,48 @@ export function newYearValues(lang: Lang, occasion: OccasionRecord, planName: st
     pages: formatNumber(lang, WEBSITE_PAGES),
   };
 }
+
+/**
+ * 253 What the bundle's partners' parts cost on their own, in US cents, for
+ * one year, as listed on their sites in December 2026 (the owner's
+ * figures for the savings): WABEK's Business plan $1,908 a year
+ * (waabek.com/pricing, $199 a month or $1,908 a year), webek.org's Premium
+ * Design $300 a year (webek.org, $25.00 a month on the annual cycle).
+ */
+export const PARTNER_YEAR_USD_CENTS = { otp: 190_800, website: 30_000 } as const;
+
+/** A partner's dollars in the page's currency: as they are, or in pounds at the day's rate; null without a rate. */
+export function usdIn(cents: number, view: PriceView): Money | null {
+  if (view.display === "USD") return { cents, currency: "USD" };
+  if (!view.egpPerUsd) return null;
+  return { cents: Math.round(cents * view.egpPerUsd), currency: "EGP" };
+}
+
+export interface BundleSavings {
+  key: BundleChoice;
+  discount: Money;
+  /** In the page's currency, else in dollars when pounds have no rate. */
+  otp: Money;
+  website: Money;
+  /** The sum, when the three are in one currency. */
+  total: Money | null;
+  /** The dollars were changed into pounds. */
+  converted: boolean;
+}
+
+/** 253 What a choice saves: its code's discount, a year of WABEK Business and a year of the website. */
+export function bundleSavings(price: BundlePrice, view: PriceView): BundleSavings {
+  const discount: Money = { cents: price.full.cents - price.offer.cents, currency: price.full.currency };
+  const asShown = (cents: number): Money => (price.full.currency === "USD" ? { cents, currency: "USD" } : (usdIn(cents, { ...view, display: price.full.currency }) ?? { cents, currency: "USD" }));
+  const otp = asShown(PARTNER_YEAR_USD_CENTS.otp);
+  const website = asShown(PARTNER_YEAR_USD_CENTS.website);
+  const same = otp.currency === discount.currency && website.currency === discount.currency;
+  return {
+    key: price.key,
+    discount,
+    otp,
+    website,
+    total: same ? { cents: discount.cents + otp.cents + website.cents, currency: discount.currency } : null,
+    converted: discount.currency === "EGP" && otp.currency === "EGP",
+  };
+}
