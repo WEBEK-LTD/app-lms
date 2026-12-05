@@ -19,8 +19,9 @@ export const NEW_YEAR_TR: NewYearText = {
   },
   hero: {
     eyebrow: "Yılbaşı {year} · Yallapp Studio {plan}",
-    title: "{year} yılına uygulamanız ve web sitenizle başlayın",
-    lead: "İçerdiği her şeyle Yallapp Studio {plan}, WABEK Business ile WhatsApp giriş kodları ve webek.org iş birliğiyle sizin için yapılan bir web sitesi. Yıllıkta %{yearly} ya da ömür boyu %{lifetime} indirim.",
+    title: "Yallapp'tan Noel hediyesi: 6 özel hizmet, tek abonelik, sıfır ek ücret",
+    lead: "Altı hizmetin hepsiyle Yallapp Studio {plan}; abone olurken ek bir ödeme yok. Yıllıkta %{yearly} ya da ömür boyu %{lifetime} indirim.",
+    services: ["Yallapp Studio'da tasarlanan uygulamanız", "Kendi adınızla Google Play ve App Store'da yayın", "WABEK Business ile WhatsApp giriş kodları", "webek.org'dan {pages} sayfaya kadar web sitesi", "1 yıl ücretsiz alan adı", "1 yıl 50 GB SSD barındırma"],
     overTitle: "Yılbaşı kampanyası sona erdi",
     overText: "{end} sonunda, İstanbul saatiyle sona erdi ve kodları artık çalışmıyor. Yallapp Studio paketleri normal fiyatlarında.",
     offTitle: "Yılbaşı kampanyası şu anda açık değil",

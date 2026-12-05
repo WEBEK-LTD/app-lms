@@ -218,6 +218,9 @@ function TreeScene({ t, fill }: { t: NewYearText; fill: Fill }) {
   );
 }
 
+/** 253 One icon per service the title counts (new-year-<lang>.ts `hero.services`). */
+const SERVICE_ICONS: IconName[] = ["dashboard_customize", "rocket_launch", "chat", "web", "public", "devices"];
+
 const LIGHT_COLORS = ["gold", "red", "green", "ivory"] as const;
 
 /** A string of lights across the top of the opening, twinkling one after another. */
@@ -303,12 +306,33 @@ function Hero({ lang, t, view, fill, serverNow }: { lang: Lang; t: NewYearText; 
             {fill(t.hero.eyebrow)}
           </span>
           <h1 id="ny-title" className="ny-h1" data-reveal="" style={vars({ "--i": 1 })}>
-            {title}
+            {/* 253 The title's number ("6 exclusive services") in gold. */}
+            {title.split(/(\d+)/).map((part, i) =>
+              /^\d+$/.test(part) ? (
+                <span key={i} className="ny-h1-num" dir="ltr">
+                  {part}
+                </span>
+              ) : (
+                part
+              ),
+            )}
           </h1>
           <p className="ny-lead" data-reveal="" style={vars({ "--i": 2 })}>
             {lead}
           </p>
-          <div className="ny-cta-row" data-reveal="" style={vars({ "--i": 3 })}>
+          {view.on ? (
+            <ol className="ny-services" data-reveal="" data-services="" style={vars({ "--i": 3 })}>
+              {t.hero.services.map((service, i) => (
+                <li key={service} className="ny-rise" style={vars({ "--j": i })}>
+                  <span className="ny-service-icon">
+                    <Icon name={SERVICE_ICONS[i] ?? "check"} size={18} />
+                  </span>
+                  {fill(service)}
+                </li>
+              ))}
+            </ol>
+          ) : null}
+          <div className="ny-cta-row" data-reveal="" style={vars({ "--i": 4 })}>
             {view.on ? (
               <a href="#choices" className="ny-btn ny-btn-ember">
                 {t.hero.seeChoices}

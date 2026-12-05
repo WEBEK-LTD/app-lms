@@ -196,7 +196,7 @@
 .ny-h1 {
   margin: 0;
   max-width: 14ch;
-  font-size: clamp(36px, 7vw, 68px);
+  font-size: clamp(32px, 5.4vw, 58px);
   font-weight: 800;
   line-height: 1.04;
   letter-spacing: -0.025em;
@@ -1133,6 +1133,66 @@
   }
 }
 
+/* 253 The title's number, and the six services under the lead */
+.ny-h1 {
+  max-width: 18ch;
+}
+:lang(ar) .ny-h1 {
+  max-width: 20ch;
+}
+.ny-h1-num {
+  display: inline-block;
+  color: var(--ny-gold);
+  animation: ny-num 3s ease-in-out infinite;
+}
+@keyframes ny-num {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.12) rotate(-4deg);
+  }
+}
+.ny-services {
+  margin: 0;
+  display: grid;
+  width: 100%;
+  max-width: 620px;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .ny-services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ny-services li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--ny-night-line);
+  border-radius: 12px;
+  background: var(--ny-night-2);
+  padding: 9px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ny-ivory);
+}
+.ny-service-icon {
+  display: inline-flex;
+  height: 30px;
+  width: 30px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: var(--ny-gold);
+  color: var(--ny-night);
+}
+
 /* 253 The opening's Christmas tree and its gift tag */
 .ny-scene {
   position: relative;
@@ -1674,7 +1734,8 @@
   .ny-receipt-total::after,
   .ny-phone-main,
   .ny-phone-side,
-  .ny-cta-row .ny-btn-ember .material-symbols-rounded {
+  .ny-cta-row .ny-btn-ember .material-symbols-rounded,
+  .ny-h1-num {
     animation: none;
   }
   .ny-sparkle {

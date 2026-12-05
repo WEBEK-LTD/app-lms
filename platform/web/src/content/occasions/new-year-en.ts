@@ -19,8 +19,9 @@ export const NEW_YEAR_EN: NewYearText = {
   },
   hero: {
     eyebrow: "New Year {year} · Yallapp Studio {plan}",
-    title: "Start {year} with your app, and your website",
-    lead: "Yallapp Studio {plan} with everything it includes, WhatsApp sign-in codes with WABEK Business, and a website built for you in partnership with webek.org. {yearly}% off a year, or {lifetime}% off for life.",
+    title: "Yallapp's Christmas gift: 6 exclusive services, one subscription, zero extra fees",
+    lead: "Yallapp Studio {plan} with all six, and nothing more to pay when you subscribe. {yearly}% off a year, or {lifetime}% off for life.",
+    services: ["Your app, designed in Yallapp Studio", "Published on Google Play and the App Store in your name", "WhatsApp sign-in codes with WABEK Business", "A website by webek.org, up to {pages} pages", "A free domain for 1 year", "50 GB SSD hosting for 1 year"],
     overTitle: "The New Year offer has ended",
     overText: "It ended at the end of {end}, Istanbul time, and its codes no longer work. Yallapp Studio's plans are at their usual prices.",
     offTitle: "The New Year offer isn't on right now",

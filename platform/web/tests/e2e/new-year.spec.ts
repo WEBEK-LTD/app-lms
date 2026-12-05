@@ -182,9 +182,9 @@ for (const width of [360, 1280]) {
     const page = await visitor(browser);
     await page.setViewportSize({ width, height: 900 });
     for (const [url, lang, dir, title] of [
-      ["/new-year", "en", "ltr", /your website/],
-      ["/ar/new-year", "ar", "rtl", /موقعك الإلكتروني/],
-      ["/tr/new-year", "tr", "ltr", /web sitenizle/],
+      ["/new-year", "en", "ltr", /Yallapp's Christmas gift: 6 exclusive services, one subscription, zero extra fees/],
+      ["/ar/new-year", "ar", "rtl", /هدية الكريسماس من يلا\s?آب: 6 خدمات حصرية، اشتراك واحد، وصفر رسوم\s?إضافية/],
+      ["/tr/new-year", "tr", "ltr", /Yallapp'tan Noel hediyesi: 6 özel hizmet/],
     ] as const) {
       const response = await page.goto(url);
       expect(response?.status()).toBe(200);
@@ -192,6 +192,8 @@ for (const width of [360, 1280]) {
       await expect(page.locator("html")).toHaveAttribute("dir", dir);
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
       await expect(page.locator("[data-choice]")).toHaveCount(2);
+      // 253 The six services the title counts.
+      await expect(page.locator("[data-services] li")).toHaveCount(6);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow, url).toBeLessThanOrEqual(0);
       const og = await page.locator('meta[property="og:image"]').getAttribute("content");

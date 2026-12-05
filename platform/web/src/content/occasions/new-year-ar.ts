@@ -19,8 +19,10 @@ export const NEW_YEAR_AR: NewYearText = {
   },
   hero: {
     eyebrow: "رأس السنة {year} · Yallapp Studio {plan}",
-    title: "ابدأ {year} بتطبيقك، وبموقعك الإلكتروني",
-    lead: "Yallapp Studio {plan} بكل ما تتضمنه، وأكواد الدخول عبر واتساب مع WABEK Business، وموقع إلكتروني نبنيه لك بالشراكة مع webek.org. خصم {yearly}% على السنة، أو {lifetime}% مدى الحياة.",
+    // The brand and "extra fees" kept on one line each (no-break spaces).
+    title: "هدية الكريسماس من يلا\u00a0آب: 6 خدمات حصرية، اشتراك واحد، وصفر رسوم\u00a0إضافية",
+    lead: "Yallapp Studio {plan} بالخدمات الست كلها، من دون أي رسوم إضافية عند الاشتراك. خصم {yearly}% على السنة، أو {lifetime}% مدى الحياة.",
+    services: ["تطبيقك، مصمم في Yallapp Studio", "النشر على Google Play وApp Store باسمك", "أكواد الدخول عبر واتساب مع WABEK Business", "موقع إلكتروني من webek.org، حتى {pages} صفحة", "دومين مجاني لمدة سنة", "استضافة SSD بسعة 50 GB لمدة سنة"],
     overTitle: "انتهى عرض رأس السنة",
     overText: "انتهى بنهاية {end} بتوقيت إسطنبول، ولم تعد رموزه تعمل. باقات Yallapp Studio بأسعارها المعتادة.",
     offTitle: "عرض رأس السنة غير متاح الآن",

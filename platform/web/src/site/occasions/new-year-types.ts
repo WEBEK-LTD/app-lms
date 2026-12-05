@@ -28,6 +28,8 @@ export interface NewYearText {
     overText: string;
     offTitle: string;
     offText: string;
+    /** 253 The six services the title counts, one line each. */
+    services: string[];
     seeChoices: string;
     seePricing: string;
     /** The calendar page: the offer's last day. */
