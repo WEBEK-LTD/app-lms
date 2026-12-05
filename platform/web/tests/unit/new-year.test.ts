@@ -1,13 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ICON_NAMES } from "@/components/icon-names";
 import { newYearCopyFor } from "@/content/occasions";
-import { checkCoupon } from "@/lib/billing/coupons";
+import { checkCoupon, findCoupon } from "@/lib/billing/coupons";
 import { MemoryStore } from "@/lib/data/memory";
 import type { Coupon, CouponRedemption } from "@/lib/data/types";
 import { emailTemplate } from "@/lib/email/templates";
 import { icuArguments, parseIcu } from "@/lib/i18n/icu";
 import {
+  BUNDLE_LIFETIME_PRICE_ERROR,
+  BUNDLE_ONE_USE_ERROR,
+  bundleCouponRule,
   isBundleOccasion,
+  lifetimeTeamPriced,
   newOccasion,
   occasionCoupon,
   occasionCoversPlan,
@@ -19,7 +23,7 @@ import {
 } from "@/lib/occasions";
 import { createOccasion, defaultOccasionYear, readOccasionForm, runOccasionNextYear, setOccasionWebsiteStatus, updateOccasion, type OccasionFields } from "@/lib/occasions/admin";
 import { occasionsOf } from "@/lib/occasions/store";
-import { PLAN_INFO, planSettingOf, plansWith, type Plan, type PlanInfo } from "@/lib/plans";
+import { PLAN_INFO, planPriceOf, planSettingOf, plansWith, type Plan, type PlanInfo } from "@/lib/plans";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
 import { siteSitemap } from "@/lib/sitemap";
 import { PRICED_PAGES } from "@/lib/geo-vary";
@@ -44,13 +48,16 @@ const TEAM = { id: "admin-1", email: "team@yallapp.test" };
 const BUSINESS: Plan = "studio_3";
 
 /** Studio's plans as the team named and priced them: Studio Business by the year, with lifetime switched on and priced. */
-function teamPlans(lifetime: "priced" | "off" | "on-unpriced" = "priced"): Record<Plan, PlanInfo> {
+function teamPlans(lifetime: "priced" | "off" | "on-unpriced" | "unset" = "priced"): Record<Plan, PlanInfo> {
+  // "unset": the team never set lifetime, so checkout offers it at its suggested price.
   const periods =
     lifetime === "priced"
       ? { lifetime: { on: true, egpCents: 6000000, usdCents: null } }
       : lifetime === "on-unpriced"
         ? { lifetime: { on: true, egpCents: null, usdCents: null } }
-        : { lifetime: { on: false, egpCents: null, usdCents: null } };
+        : lifetime === "unset"
+          ? {}
+          : { lifetime: { on: false, egpCents: null, usdCents: null } };
   return plansWith({
     studio_1: { ...planSettingOf(PLAN_INFO.studio_1), name: "Starter", priceCents: 100000, usdCents: null, onRequest: false, billingMonths: 12, offered: true },
     studio_3: { ...planSettingOf(PLAN_INFO.studio_3), name: "Business", priceCents: 1200000, usdCents: null, onRequest: false, billingMonths: 12, offered: true, periods: periods as never },
@@ -302,6 +309,49 @@ describe("253 New Year: Admin › Occasions", () => {
     expect(await store.getCoupon(ny.lifetimeCouponId!)).toMatchObject({ code: "NEWYEAR40-2026", active: false });
   });
 
+  it("253 one offer use per account: whichever code was used, the other is refused, on the server", async () => {
+    const ny = await created();
+    const plans = teamPlans();
+    const user = await store.createUser({ email: "one@studio.test", name: "One Use", passwordHash: null, now: NOW });
+    const buyer = await store.createClient({ userId: user.id, whatsapp: "+905000000001", siteUrl: "", now: NOW });
+    const other = { id: "someone-else", activatedAt: null };
+    const find = (code: string, months: 0 | 12, who: { id: string; activatedAt: Date | null } = buyer) =>
+      findCoupon(store, { code, plan: plans[BUSINESS], months, charged: EGP(months ? 1200000 : 6000000), client: who, now: NOW });
+    expect((await find("NEWYEAR40", 0)).ok).toBe(true);
+    await store.claimCouponRedemption(
+      { couponId: ny.couponId!, paymentId: "pay-y", clientId: buyer.id, code: "NEWYEAR20", plan: BUSINESS, fullCents: 1200000, discountCents: 240000, currency: "EGP", status: "redeemed", createdAt: NOW, redeemedAt: NOW },
+      { maxRedemptions: null, maxPerClient: 1, pendingSince: NOW },
+    );
+    expect(await find("NEWYEAR40", 0)).toEqual({ ok: false, error: BUNDLE_ONE_USE_ERROR });
+    // The plain words come before the period's own refusal.
+    expect(await find("NEWYEAR40", 12)).toEqual({ ok: false, error: BUNDLE_ONE_USE_ERROR });
+    expect(await find("NEWYEAR20", 12)).toEqual({ ok: false, error: "You've already used this coupon." });
+    // Another account still can.
+    expect((await find("NEWYEAR40", 0, other)).ok).toBe(true);
+    // And the other way round: a pending lifetime payment holds its place too.
+    await store.claimCouponRedemption(
+      { couponId: ny.lifetimeCouponId!, paymentId: "pay-l", clientId: other.id, code: "NEWYEAR40", plan: BUSINESS, fullCents: 6000000, discountCents: 2400000, currency: "EGP", status: "pending", createdAt: NOW, redeemedAt: null },
+      { maxRedemptions: null, maxPerClient: 1, pendingSince: NOW },
+    );
+    expect(await find("NEWYEAR20", 12, other)).toEqual({ ok: false, error: BUNDLE_ONE_USE_ERROR });
+  });
+
+  it("253 NEWYEAR40 only on a lifetime price the team set itself, never on a suggested one", async () => {
+    await created();
+    const client2 = { id: "client-lifetime", activatedAt: null };
+    const find = (plans: Record<Plan, PlanInfo>) => findCoupon(store, { code: "NEWYEAR40", plan: plans[BUSINESS], months: 0, charged: EGP(6000000), client: client2, now: NOW });
+    expect((await find(teamPlans("priced"))).ok).toBe(true);
+    // Left to its suggested price: checkout offers lifetime, the code is refused.
+    expect(planPriceOf(teamPlans("unset")[BUSINESS], "lifetime")).not.toBeNull();
+    expect(lifetimeTeamPriced(teamPlans("unset")[BUSINESS])).toBe(false);
+    expect(await find(teamPlans("unset"))).toEqual({ ok: false, error: BUNDLE_LIFETIME_PRICE_ERROR });
+    expect(await find(teamPlans("on-unpriced"))).toEqual({ ok: false, error: BUNDLE_LIFETIME_PRICE_ERROR });
+    // The page hides it the same way.
+    expect(teamPricedPeriod(teamPlans("unset")[BUSINESS], "lifetime")).toBeNull();
+    // Black Friday's coupons aren't touched by these rules.
+    expect(bundleCouponRule([newOccasion("black_friday", 2026, "bf", "t", NOW)], "anything")).toBeNull();
+  });
+
   it("lists the buyers owed a website, sets where each is, and emails the team at each payment", async () => {
     const ny = await created();
     const user = await store.createUser({ email: "buyer@studio.test", name: "Nour Buyer", passwordHash: null, now: NOW });
@@ -312,13 +362,14 @@ describe("253 New Year: Admin › Occasions", () => {
     );
     const { occasionWebsiteBuyers, notifyWebsiteOwed } = await import("@/lib/occasions/websites");
     const saved = (await occasionsOf(store, { fresh: true })).find((o) => o.id === ny.id)!;
-    expect(await occasionWebsiteBuyers(store, saved)).toMatchObject([{ paymentId: "pay-1", name: "Nour Buyer", email: "buyer@studio.test", period: "Lifetime", code: "NEWYEAR40", status: "to_start" }]);
+    // The coupons are shared by this file's tests: this one's own payment.
+    expect((await occasionWebsiteBuyers(store, saved)).filter((b) => b.paymentId === "pay-1")).toMatchObject([{ paymentId: "pay-1", name: "Nour Buyer", email: "buyer@studio.test", period: "Lifetime", code: "NEWYEAR40", status: "to_start" }]);
 
     expect(await setOccasionWebsiteStatus(store, { id: ny.id, paymentId: "pay-1", status: "in_progress" }, TEAM, NOW)).toEqual({ ok: true, status: "in_progress" });
     expect(await setOccasionWebsiteStatus(store, { id: ny.id, paymentId: "pay-2", status: "delivered" }, TEAM, NOW)).toMatchObject({ ok: false });
     expect(await setOccasionWebsiteStatus(store, { id: ny.id, paymentId: "pay-1", status: "done" }, TEAM, NOW)).toMatchObject({ ok: false });
     const now = (await occasionsOf(store, { fresh: true })).find((o) => o.id === ny.id)!;
-    expect((await occasionWebsiteBuyers(store, now))[0]!.status).toBe("in_progress");
+    expect((await occasionWebsiteBuyers(store, now)).find((b) => b.paymentId === "pay-1")!.status).toBe("in_progress");
 
     // The team's email: once a payment with one of its codes is confirmed; none for another payment.
     const send = vi.spyOn(await import("@/lib/email/send"), "sendTemplate").mockResolvedValue({} as never);

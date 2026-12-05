@@ -318,6 +318,16 @@ test("a new client's button opens the checkout with the code applied; a month is
   await pay.getByRole("button", { name: /^Pay/ }).click();
   await expect(pay.getByText("You've already used this coupon.")).toBeVisible();
   expect(kashier.started!.length).toBe(started);
+
+  // 253 One offer use per account: after NEWYEAR20, NEWYEAR40 is refused with plain words, at the form and on paying.
+  await own.goto(`/studio/project/license?plan=${STUDIO}&period=lifetime&coupon=NEWYEAR40#renew`);
+  await expect(pay.locator("#f-coupon")).toHaveValue("NEWYEAR40");
+  await expect(pay.getByText("This offer is once per account, and you've already used its other code.")).toBeVisible();
+  await pay.getByLabel("City").fill("Alexandria");
+  await pay.getByLabel("Billing address").fill("3 Corniche Road, Raml Station");
+  await pay.getByRole("button", { name: /^Pay/ }).click();
+  await expect(pay.getByText("This offer is once per account, and you've already used its other code.")).toBeVisible();
+  expect(kashier.started!.length).toBe(started);
 });
 
 test("the team sees the website owed, is emailed, and sets where it is", async () => {

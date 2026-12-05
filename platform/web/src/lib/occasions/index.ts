@@ -1,6 +1,6 @@
 import type { Coupon, OccasionPlans, OccasionRecord, OccasionTemplate, OccasionWebsiteStatus } from "../data/types";
 import { LIFETIME_MONTHS, type PeriodMonths } from "../billing/periods";
-import { PLANS, REGULAR_PLANS, STUDIO_PLANS, type Plan, type StudioPlan } from "../plans";
+import { mainPeriodOf, PLANS, REGULAR_PLANS, STUDIO_PLANS, type Plan, type PlanInfo, type StudioPlan } from "../plans";
 
 /**
  * 124 Occasions (Admin › Occasions): an offer for a season, such as Black
@@ -294,3 +294,33 @@ export function currentOccasion(items: readonly OccasionRecord[], template: Occa
   if (next) return next;
   return [...items].filter((o) => o.template === template).sort((a, b) => b.endsOn.localeCompare(a.endsOn))[0] ?? null;
 }
+
+/**
+ * 253 The owner's rules for a bundle's (New Year's) codes, checked on the
+ * server with every use (lib/billing/coupons.ts `findCoupon`): one offer
+ * use per account, whichever of the two codes (`siblingId` is the other),
+ * and the lifetime code only on a lifetime price the team set itself.
+ * Null for a coupon no bundle occasion made.
+ */
+export function bundleCouponRule(items: readonly OccasionRecord[], couponId: string): { occasion: OccasionRecord; lifetime: boolean; siblingId: string | null } | null {
+  const occasion = items.find((o) => isBundleOccasion(o) && (o.couponId === couponId || o.lifetimeCouponId === couponId));
+  if (!occasion) return null;
+  const lifetime = occasion.lifetimeCouponId === couponId;
+  return { occasion, lifetime, siblingId: (lifetime ? occasion.couponId : occasion.lifetimeCouponId) ?? null };
+}
+
+/**
+ * 253 Whether the team set the plan's lifetime price itself (Admin › Plans):
+ * its main period, or switched on with a price in pounds. A lifetime period
+ * left to its suggested price isn't (the page hides it, the code refuses it).
+ */
+export function lifetimeTeamPriced(plan: Pick<PlanInfo, "billingMonths" | "periods" | "onRequest" | "priceCents">): boolean {
+  if (plan.onRequest || plan.priceCents === null || plan.priceCents <= 0) return false;
+  if (mainPeriodOf(plan) === "lifetime") return true;
+  const own = plan.periods?.lifetime;
+  return Boolean(own?.on && own.egpCents);
+}
+
+/** 253 The refusals' words (English; the dashboard translates them, i18n/dashboard/license.ts). */
+export const BUNDLE_ONE_USE_ERROR = "This offer is once per account, and you've already used its other code.";
+export const BUNDLE_LIFETIME_PRICE_ERROR = "This coupon doesn't apply to this plan's lifetime price.";

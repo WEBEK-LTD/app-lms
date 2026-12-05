@@ -3,7 +3,7 @@ import { formatMoney, loweredOffer, offerFor, type Money } from "@/lib/billing/p
 import type { PeriodKey } from "@/lib/billing/periods";
 import type { OccasionRecord, PaymentProviderId } from "@/lib/data/types";
 import { formatNumber, type Lang } from "@/i18n";
-import { newOccasion } from "@/lib/occasions";
+import { lifetimeTeamPriced, newOccasion } from "@/lib/occasions";
 import { mainPeriodOf, planPriceOf, type PlanInfo, type PriceView } from "@/lib/plans";
 import { providerTakes } from "@/lib/payments/provider";
 import { dayText } from "./offer";
@@ -37,6 +37,8 @@ export const FALLBACK_NEW_YEAR: OccasionRecord = { ...newOccasion("new_year", 20
  * Plans); null too for "On request".
  */
 export function teamPricedPeriod(plan: PlanInfo, key: BundleChoice) {
+  // The lifetime price: the same rule as the server's (lib/occasions `lifetimeTeamPriced`).
+  if (key === "lifetime" && !lifetimeTeamPriced(plan)) return null;
   if (key !== mainPeriodOf(plan)) {
     const own = plan.periods?.[key];
     if (!own?.on || !own.egpCents) return null;
