@@ -318,6 +318,20 @@ Academy's two looks first among its whole designs, to go back to after
 trying another. The demos' own designs keep their price and area brackets
 for the owner.
 
+Roadmap 254 (automatic contracts for subscribers, the owner's brief of 6
+December 2026): an account's first confirmed paid plan makes its contract
+from its real services (each app's plan with the period and price paid in
+the paid currency, the plan's features and limits from Admin › Plans, paid
+add-ons, Yalla products, and a New Year bundle with webek.org's, WABEK's and
+Yallapp's terms) and emails it to the owner, in their language. A change to
+the services makes a new version to sign again; a plain renewal doesn't;
+changes within 10 minutes make one version (CONTRACT_SYNC_DEBOUNCE_MINUTES).
+One automatic contract per account; a failure never holds a payment and
+shows in Admin › Contracts › Needs attention with Retry. Current subscribers
+get theirs only when the owner presses "Send to current subscribers without
+a contract". Migration 0187 adds `contracts.auto_client_id` and `note`,
+`contract_versions.services_key` and `contract_syncs`.
+
 Roadmap 252 (contracts between Yallapp and its clients, the owner's brief
 of 5 December 2026): Admin › Contracts makes a contract from a template for
 a client's account or for a company and an email not on Yallapp yet, sends

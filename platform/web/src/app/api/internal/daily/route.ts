@@ -18,6 +18,8 @@ import { sweepMediaFolders } from "@/lib/media/sweep";
 import { noticeEndedPacks } from "@/lib/media/usage";
 import { runAccountDeletions } from "@/lib/account/purge";
 import { purgeContractsOfDeletedAccounts } from "@/lib/contracts/service";
+import { requestDailyContractChecks } from "@/lib/contracts/auto";
+import { contractDeps } from "@/lib/contracts/auto-env";
 import { runAppPurges } from "@/lib/apps/deletion";
 import { accountPurgeDeps, filesRemover, purgeDeps } from "@/lib/apps/purge-env";
 import { runBuildRetention } from "@/lib/builds/retention";
@@ -142,6 +144,11 @@ async function runDaily(store: DataStore, now: Date) {
   // 73 Deleted apps past their 7 days, then accounts whose deletion is due.
   const apps = await runAppPurges(purgeDeps(store, now));
   const accounts = await runAccountDeletions(accountPurgeDeps(store, now));
+  // 254 Every automatic contract checked against its account's services (a plan that changed or ended, an add-on gone).
+  const contractChecks = await requestDailyContractChecks(contractDeps(store, now)).catch((e: unknown) => {
+    console.error(`[daily] contract checks: ${e instanceof Error ? e.message : String(e)}`);
+    return null;
+  });
   // 252 Contracts of accounts deleted more than 90 days ago.
   const contractsPurged = await purgeContractsOfDeletedAccounts(store, now).catch((e: unknown) => {
     console.error(`[daily] contracts: ${e instanceof Error ? e.message : String(e)}`);
@@ -194,7 +201,7 @@ async function runDaily(store: DataStore, now: Date) {
     return null;
   });
   const watch = await runWatch({ store, now, mail: teamMail, jobs: ["frequent"], dispatch: dispatchSet() });
-  return { ...report, rates, mailHistory, marketplace, studioMarket, analytics: { ...analytics, history: analyticsHistory, weekly }, media, addonReminders, chat, milestones, community, productDay, ownerDevicesPurged, sessionsPurged, deleted: { apps, accounts, contracts: contractsPurged }, buildFiles, jobRunsPurged, appErrorsPurged, botUnmatchedPurged, demoVisitsPurged, watch };
+  return { ...report, rates, mailHistory, marketplace, studioMarket, analytics: { ...analytics, history: analyticsHistory, weekly }, media, addonReminders, chat, milestones, community, productDay, ownerDevicesPurged, sessionsPurged, deleted: { apps, accounts, contracts: contractsPurged }, contractChecks, buildFiles, jobRunsPurged, appErrorsPurged, botUnmatchedPurged, demoVisitsPurged, watch };
 }
 
 /** 231 The Community's daily trust run, on its own store. */

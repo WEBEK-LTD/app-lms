@@ -1,5 +1,6 @@
 "use server";
 
+import { afterPaidForContract } from "@/lib/contracts/auto-env";
 import { releaseFileBase } from "@/lib/license/service";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -106,6 +107,8 @@ export async function activateClientAction(_: FormState, formData: FormData): Pr
     encryptionKey(),
     now,
   );
+  // 254 A plan the team activated by hand: the automatic contract follows when the account has paid for it.
+  await afterPaidForContract(store, client.id);
   const planLabel = (await getPlans(store))[parsed.data.plan].name;
   const until = formatDate(activeUntil);
   const activated = client.status === "pending" || outcome.created;

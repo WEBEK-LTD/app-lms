@@ -18,11 +18,11 @@ describe.skipIf(!url)("252 contracts on MySQL", () => {
   const fields = { client_company: "Acme", service: "App", service_details: "", price: "$1", period: "1 year", our_duties: "", client_duties: "" };
 
   function contract(clientId: string | null): Contract {
-    return { id: newId(), number: `YC-${newId().slice(0, 6).toUpperCase()}`, clientId, companyName: "Acme", recipientEmail: `owner-${newId()}@acme.test`, lang: "ar", templateId: null, status: "draft", currentVersion: 1, createdBy: "a", createdAt: at, updatedAt: at, cancelledAt: null, accountDeletedAt: null };
+    return { id: newId(), number: `YC-${newId().slice(0, 6).toUpperCase()}`, clientId, companyName: "Acme", recipientEmail: `owner-${newId()}@acme.test`, lang: "ar", templateId: null, status: "draft", currentVersion: 1, createdBy: "a", createdAt: at, updatedAt: at, cancelledAt: null, accountDeletedAt: null, autoClientId: null, note: null };
   }
 
   function version(contractId: string, n: number, status: ContractVersion["status"] = "draft"): ContractVersion {
-    return { id: newId(), contractId, version: n, status, title: "عقد", body: "## ١\n- نص", fields, parties, contentHash: "a".repeat(64), tokenHash: null, sentAt: null, openedAt: null, signedAt: null, createdBy: "a", createdAt: at };
+    return { id: newId(), contractId, version: n, status, title: "عقد", body: "## ١\n- نص", fields, parties, contentHash: "a".repeat(64), tokenHash: null, sentAt: null, openedAt: null, signedAt: null, createdBy: "a", createdAt: at, servicesKey: null };
   }
 
   it("keeps a contract and its versions, locks the words once sent, and filters the list", async () => {

@@ -28,7 +28,7 @@ import type {
 import type { ProductReview, ProductReviewInput, ProductReviewPatch, ShopWishlistItem, StockAlert } from "./types";
 import type { MarketDiscount, MarketDiscountKind } from "./types";
 import type { YallaCode, YallaCodePatch, YallaCodeSite, YallaDownload, YallaEntitlement, YallaGrant, YallaProduct, YallaSiteBind } from "../yalla/types";
-import type { Contract, ContractCode, ContractEvent, ContractFilter, ContractSignature, ContractStatus, ContractTemplate, ContractTemplateReview, ContractVersion, ContractVersionStatus } from "../contracts/types";
+import type { Contract, ContractCode, ContractEvent, ContractFilter, ContractSignature, ContractStatus, ContractSync, ContractTemplate, ContractTemplateReview, ContractVersion, ContractVersionStatus } from "../contracts/types";
 import { clientAccountState, longestLicense } from "../license/status";
 import { newId } from "../crypto/tokens";
 import { SAMPLE_RIDER_NAME } from "../rides/sample";
@@ -6868,6 +6868,8 @@ export class MemoryStore implements DataStore {
 
   async createContract(contract: Contract, version: ContractVersion): Promise<void> {
     if ([...this.contracts.values()].some((c) => c.number === contract.number)) throw new Error("Duplicate contract number.");
+    // Like the unique key: one automatic contract per account.
+    if (contract.autoClientId && [...this.contracts.values()].some((c) => c.autoClientId === contract.autoClientId)) throw Object.assign(new Error("Duplicate automatic contract."), { code: "ER_DUP_ENTRY" });
     this.contracts.set(contract.id, clone(contract));
     this.contractVersions.set(version.id, clone(version));
   }
@@ -6882,6 +6884,11 @@ export class MemoryStore implements DataStore {
     return c ? clone(this.liveContract(c)) : null;
   }
 
+  async getAutoContract(clientId: string): Promise<Contract | null> {
+    const c = [...this.contracts.values()].find((x) => x.autoClientId === clientId);
+    return c ? clone(this.liveContract(c)) : null;
+  }
+
   async getContractByNumber(number: string): Promise<Contract | null> {
     const c = [...this.contracts.values()].find((x) => x.number === number);
     return c ? clone(this.liveContract(c)) : null;
@@ -6891,13 +6898,13 @@ export class MemoryStore implements DataStore {
     const email = filter.email?.toLowerCase();
     return [...this.contracts.values()]
       .map((c) => this.liveContract(c))
-      .filter((c) => (filter.clientId === undefined || c.clientId === filter.clientId) && (email === undefined || c.recipientEmail.toLowerCase() === email) && (!filter.statuses || filter.statuses.includes(c.status)))
+      .filter((c) => (filter.clientId === undefined || c.clientId === filter.clientId) && (email === undefined || c.recipientEmail.toLowerCase() === email) && (!filter.statuses || filter.statuses.includes(c.status)) && (filter.auto === undefined || (c.autoClientId !== null) === filter.auto))
       .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime() || b.id.localeCompare(a.id))
       .slice(0, filter.limit ?? 500)
       .map(clone);
   }
 
-  async updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail">>): Promise<void> {
+  async updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail" | "note">>): Promise<void> {
     const c = this.contracts.get(id);
     if (c) this.contracts.set(id, { ...c, ...clone(patch) });
   }
@@ -7018,6 +7025,41 @@ export class MemoryStore implements DataStore {
     for (const [id, code] of this.contractCodes) if (versions.has(code.versionId)) this.contractCodes.delete(id);
     this.contractEvents = this.contractEvents.filter((e) => !gone.has(e.contractId));
     return gone.size;
+  }
+
+  private contractSyncs = new Map<string, ContractSync>();
+
+  async requestContractSync(clientId: string, dueAt: Date, now: Date): Promise<void> {
+    if (!this.clients.has(clientId)) return;
+    const row = this.contractSyncs.get(clientId);
+    if (!row) this.contractSyncs.set(clientId, { clientId, dueAt: new Date(dueAt), attempts: 0, lastError: null, failedAt: null, createdAt: new Date(now), updatedAt: new Date(now) });
+    else this.contractSyncs.set(clientId, { ...row, dueAt: new Date(Math.min(row.dueAt.getTime(), dueAt.getTime())), updatedAt: new Date(now) });
+  }
+
+  async listDueContractSyncs(now: Date, limit: number): Promise<ContractSync[]> {
+    return [...this.contractSyncs.values()]
+      .filter((s) => this.clients.has(s.clientId) && s.dueAt.getTime() <= now.getTime())
+      .sort((a, b) => a.dueAt.getTime() - b.dueAt.getTime() || a.clientId.localeCompare(b.clientId))
+      .slice(0, limit)
+      .map(clone);
+  }
+
+  async listContractSyncs(): Promise<ContractSync[]> {
+    return [...this.contractSyncs.values()].filter((s) => this.clients.has(s.clientId)).sort((a, b) => a.dueAt.getTime() - b.dueAt.getTime()).map(clone);
+  }
+
+  async getContractSync(clientId: string): Promise<ContractSync | null> {
+    const s = this.contractSyncs.get(clientId);
+    return s && this.clients.has(clientId) ? clone(s) : null;
+  }
+
+  async deleteContractSync(clientId: string): Promise<void> {
+    this.contractSyncs.delete(clientId);
+  }
+
+  async failContractSync(clientId: string, error: string, nextDue: Date, now: Date): Promise<void> {
+    const s = this.contractSyncs.get(clientId);
+    if (s) this.contractSyncs.set(clientId, { ...s, attempts: s.attempts + 1, lastError: error.slice(0, 500), failedAt: new Date(now), dueAt: new Date(nextDue), updatedAt: new Date(now) });
   }
 
   async listContractEvents(contractId: string): Promise<ContractEvent[]> {

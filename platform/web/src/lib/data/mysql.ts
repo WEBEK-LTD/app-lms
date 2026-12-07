@@ -218,7 +218,7 @@ import type { UniAttendance, UniCourse, UniDepartment, UniEnrolment, UniEnrolmen
 import type { MediaFile, MediaFilePatch, MediaKind, MediaStatus, StoragePack, StoragePackPatch } from "./types";
 import type { AddonTaskStatus, AppAddon, AppAddonPatch } from "../addons/types";
 import type { YallaCode, YallaCodePatch, YallaCodeSite, YallaDownload, YallaEntitlement, YallaGrant, YallaProduct, YallaSiteBind } from "../yalla/types";
-import type { Contract, ContractCode, ContractEvent, ContractFilter, ContractSignature, ContractStatus, ContractTemplate, ContractTemplateReview, ContractVersion, ContractVersionStatus } from "../contracts/types";
+import type { Contract, ContractCode, ContractEvent, ContractFilter, ContractSignature, ContractStatus, ContractSync, ContractTemplate, ContractTemplateReview, ContractVersion, ContractVersionStatus } from "../contracts/types";
 import type { OwnerNotice, OwnerNoticeKind, OwnerNoticePatch } from "./types";
 import type { DemoPurgeCounts } from "./types";
 // 46 Links and crash reports
@@ -8533,6 +8533,12 @@ export class MysqlStore implements DataStore {
     return row ?? null;
   }
 
+  async getAutoContract(clientId: string): Promise<Contract | null> {
+    const c = schema.contracts;
+    const [row] = await this.run((db) => db.select().from(c).where(eq(c.autoClientId, clientId)).limit(1));
+    return row ?? null;
+  }
+
   async getContractByNumber(number: string): Promise<Contract | null> {
     const c = schema.contracts;
     const [row] = await this.run((db) => db.select().from(c).where(eq(c.number, number)).limit(1));
@@ -8545,6 +8551,7 @@ export class MysqlStore implements DataStore {
       filter.clientId !== undefined ? eq(c.clientId, filter.clientId) : undefined,
       filter.email !== undefined ? eq(c.recipientEmail, filter.email.toLowerCase()) : undefined,
       filter.statuses ? (filter.statuses.length ? inArray(c.status, [...filter.statuses]) : sql`false`) : undefined,
+      filter.auto === undefined ? undefined : filter.auto ? isNotNull(c.autoClientId) : isNull(c.autoClientId),
     );
     return this.run((db) =>
       db
@@ -8556,7 +8563,7 @@ export class MysqlStore implements DataStore {
     );
   }
 
-  async updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail">>): Promise<void> {
+  async updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail" | "note">>): Promise<void> {
     if (!Object.keys(patch).length) return;
     const c = schema.contracts;
     await this.run((db) => db.update(c).set(patch).where(eq(c.id, id)));
@@ -8682,6 +8689,48 @@ export class MysqlStore implements DataStore {
     // Versions, signatures, codes and events go with each contract (on delete cascade).
     const [result] = await this.run((db) => db.delete(c).where(and(isNotNull(c.accountDeletedAt), lt(c.accountDeletedAt, before))));
     return result.affectedRows;
+  }
+
+  async requestContractSync(clientId: string, dueAt: Date, now: Date): Promise<void> {
+    const s = schema.contractSyncs;
+    try {
+      await this.run((db) =>
+        db
+          .insert(s)
+          .values({ clientId, dueAt, attempts: 0, lastError: null, failedAt: null, createdAt: now, updatedAt: now })
+          .onDuplicateKeyUpdate({ set: { dueAt: sql`LEAST(${s.dueAt}, VALUES(${s.dueAt}))`, updatedAt: now } }),
+      );
+    } catch (error) {
+      // An account deleted a moment ago: nothing to bring up to date.
+      if (errorCode(error) === "ER_NO_REFERENCED_ROW_2") return;
+      throw error;
+    }
+  }
+
+  async listDueContractSyncs(now: Date, limit: number): Promise<ContractSync[]> {
+    const s = schema.contractSyncs;
+    return this.run((db) => db.select().from(s).where(lte(s.dueAt, now)).orderBy(asc(s.dueAt), asc(s.clientId)).limit(limit));
+  }
+
+  async listContractSyncs(): Promise<ContractSync[]> {
+    const s = schema.contractSyncs;
+    return this.run((db) => db.select().from(s).orderBy(asc(s.dueAt)));
+  }
+
+  async getContractSync(clientId: string): Promise<ContractSync | null> {
+    const s = schema.contractSyncs;
+    const [row] = await this.run((db) => db.select().from(s).where(eq(s.clientId, clientId)).limit(1));
+    return row ?? null;
+  }
+
+  async deleteContractSync(clientId: string): Promise<void> {
+    const s = schema.contractSyncs;
+    await this.run((db) => db.delete(s).where(eq(s.clientId, clientId)));
+  }
+
+  async failContractSync(clientId: string, error: string, nextDue: Date, now: Date): Promise<void> {
+    const s = schema.contractSyncs;
+    await this.run((db) => db.update(s).set({ attempts: sql`${s.attempts} + 1`, lastError: error.slice(0, 500), failedAt: now, dueAt: nextDue, updatedAt: now }).where(eq(s.clientId, clientId)));
   }
 
   async listContractEvents(contractId: string): Promise<ContractEvent[]> {
