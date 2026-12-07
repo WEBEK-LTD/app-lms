@@ -1,4 +1,5 @@
 import "server-only";
+import { afterPaidForContract } from "../contracts/auto-env";
 import { formatDate } from "@/components/ui";
 import { appLabel } from "../app/label";
 import { paymentLine } from "../billing/plan-mail";
@@ -86,6 +87,8 @@ export async function afterAddonPaid(store: DataStore, client: Client, app: App,
   }
   // A renewal doesn't open a new task.
   if (!payment.addon?.renews) await notifyAddonTask(store, client, app, addon);
+  // 254 The account's automatic contract follows its services (never fails the payment).
+  await afterPaidForContract(store, client.id);
 }
 
 /** How an add-on is paid, in the email's words. */

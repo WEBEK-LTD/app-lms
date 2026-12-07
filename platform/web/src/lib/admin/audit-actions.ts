@@ -97,6 +97,10 @@ export const AUDIT_ACTIONS = {
   "contract.cancel": "Contract cancelled",
   "contract.template": "Contract template saved",
   "contract.party": "Yallapp's contract details saved",
+  // 254 Automatic contracts
+  "contract.auto_retry": "Automatic contract tried again",
+  "contract.auto_note": "Automatic contract's note saved (a new version sent)",
+  "contract.subscribers": "Contracts sent to current subscribers without one",
   "switches.save": "Switches changed",
   "team.invite": "Team member invited",
   "team.role": "Team role changed",

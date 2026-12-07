@@ -201,9 +201,16 @@ export interface NewContractInput {
   recipientEmail: string;
   fields: ContractFields;
   actor: string;
+  /** 254 An automatic contract: the account it is for (one per account), its services' key and the team's note. */
+  auto?: { clientId: string; servicesKey: string; note: string | null };
 }
 
-/** A new contract: a draft, version 1, from the template's words. */
+/**
+ * A new contract: a draft, version 1, from the template's words. 254 An
+ * account's automatic contract is made once: when another was made a
+ * moment before (a payment's webhook and its redirect), that one is
+ * returned.
+ */
 export async function createContract(deps: Pick<ContractDeps, "store" | "now">, input: NewContractInput): Promise<Contract> {
   const { store, now } = deps;
   const party = await yallappParty(store);
@@ -226,12 +233,16 @@ export async function createContract(deps: Pick<ContractDeps, "store" | "now">, 
       updatedAt: now,
       cancelledAt: null,
       accountDeletedAt: null,
+      autoClientId: input.auto?.clientId ?? null,
+      note: input.auto?.note ?? null,
     };
     const words = versionWords({ template: input.template, fields: input.fields, parties, number, version: 1, lang });
-    const version: ContractVersion = { id: newId(), contractId: contract.id, version: 1, status: "draft", ...words, fields: input.fields, parties, tokenHash: null, sentAt: null, openedAt: null, signedAt: null, createdBy: input.actor, createdAt: now };
+    const version: ContractVersion = { id: newId(), contractId: contract.id, version: 1, status: "draft", ...words, fields: input.fields, parties, tokenHash: null, sentAt: null, openedAt: null, signedAt: null, createdBy: input.actor, createdAt: now, servicesKey: input.auto?.servicesKey ?? null };
     try {
       await store.createContract(contract, version);
     } catch (error) {
+      const existing = input.auto ? await store.getAutoContract(input.auto.clientId) : null;
+      if (existing) return existing;
       // A number taken already (rare): another one.
       if (attempt < 4) continue;
       throw error;
@@ -257,7 +268,7 @@ export const CONTRACT_REFUSALS: Record<ContractRefusal, string> = {
  * after that a new version, sent at once (the one before it is replaced,
  * or stays signed).
  */
-export async function changeContract(deps: ContractDeps, contractId: string, input: { fields: ContractFields; recipientEmail: string; template: ContractTemplate; actor: string }): Promise<{ ok: true; newVersion: boolean } | { ok: false; reason: ContractRefusal }> {
+export async function changeContract(deps: ContractDeps, contractId: string, input: { fields: ContractFields; recipientEmail: string; template: ContractTemplate; actor: string; servicesKey?: string | null }): Promise<{ ok: true; newVersion: boolean } | { ok: false; reason: ContractRefusal }> {
   const { store, now } = deps;
   const contract = await store.getContract(contractId);
   if (!contract) return { ok: false, reason: "not_found" };
@@ -278,7 +289,7 @@ export async function changeContract(deps: ContractDeps, contractId: string, inp
   const number = latest.version + 1;
   const words = versionWords({ template: input.template, fields: input.fields, parties, number: contract.number, version: number, lang: contract.lang });
   const token = randomToken(32);
-  const version: ContractVersion = { id: newId(), contractId: contract.id, version: number, status: "sent", ...words, fields: input.fields, parties, tokenHash: sha256Hex(token), sentAt: now, openedAt: null, signedAt: null, createdBy: input.actor, createdAt: now };
+  const version: ContractVersion = { id: newId(), contractId: contract.id, version: number, status: "sent", ...words, fields: input.fields, parties, tokenHash: sha256Hex(token), sentAt: now, openedAt: null, signedAt: null, createdBy: input.actor, createdAt: now, servicesKey: input.servicesKey ?? latest.servicesKey };
   if (!(await store.createContractVersion(version))) return { ok: false, reason: "busy" };
   // The version before it can't be signed any more (a signed one stays signed).
   await store.moveContractVersion(latest.id, ["sent", "opened", "draft"], { status: "superseded" });

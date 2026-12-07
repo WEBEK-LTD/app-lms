@@ -11,6 +11,8 @@ import type { FormState } from "@/lib/forms";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
 import { cancelContract, changeContract, CONTRACT_REFUSALS, createContract, ensureDefaultTemplates, readFields, resendContract, sendContract, yallappParty, type ContractDeps } from "@/lib/contracts/service";
 import { unknownPlaceholders } from "@/lib/contracts/template";
+import { processContractSync, sendToCurrentSubscribers, setAutoContractNote } from "@/lib/contracts/auto";
+import { accountServices } from "@/lib/contracts/services";
 import type { ContractTemplate } from "@/lib/contracts/types";
 import { newId } from "@/lib/crypto/tokens";
 
@@ -119,6 +121,25 @@ export async function createContractAction(_: FormState, formData: FormData): Pr
       email ||= owner.email.toLowerCase();
     }
   }
+  // 254 An account with a paid subscription has its automatic contract, made from its services: the team only adds a note.
+  const note = text(formData, "note").slice(0, 1000);
+  values.note = note;
+  if (!clientId && who === "company" && EMAIL.test(email)) {
+    const user = await store.getUserByEmail(email);
+    const owned = user ? await store.getClientByUserId(user.id) : null;
+    if (owned) clientId = owned.id;
+  }
+  if (clientId && !errors.account && (await accountServices(store, clientId, now))) {
+    const existing = await store.getAutoContract(clientId);
+    if (existing && note) await setAutoContractNote(store, existing, note);
+    await store.requestContractSync(clientId, now, now);
+    const outcome = await processContractSync(deps(store), clientId, { force: Boolean(existing && note), note });
+    const auto = await store.getAutoContract(clientId);
+    if (!auto) return { values, message: outcome === "failed" ? `This account has a subscription, so its contract is made from its services, but it couldn't be made: ${(await store.getContractSync(clientId))?.lastError ?? "see Needs attention"}.` : "This account has a subscription, but its contract couldn't be made. See Needs attention on the Contracts page." };
+    await recordAudit({ actor: admin, action: "contract.create", target: { type: "contract", id: auto.id }, clientId, summary: `Automatic contract ${auto.number} for ${auto.companyName}, made from its services${note ? " with a note" : ""}` });
+    revalidatePath(PAGE);
+    redirect(`${PAGE}/${auto.id}?done=auto`);
+  }
   if (!EMAIL.test(email) || email.length > 191) errors.email = who === "account" ? "Enter the email the contract goes to, or leave it empty for the owner's." : "Enter the email the contract goes to.";
   if (Object.keys(errors).length || !template) return { errors, values, message: "Check the fields marked below. Nothing was saved." };
   const contract = await createContract({ store, now }, { template, clientId, recipientEmail: email, fields, actor: admin.email });
@@ -174,4 +195,39 @@ export async function resendContractAction(formData: FormData): Promise<void> {
 
 export async function cancelContractAction(formData: FormData): Promise<void> {
   await contractStep(formData, "cancel");
+}
+
+/** 254 A failed automatic contract, tried again now. */
+export async function retryContractSyncAction(formData: FormData): Promise<void> {
+  const admin = await requireAdmin("contracts.manage");
+  const store = await getStore();
+  const clientId = text(formData, "clientId");
+  if (!(await store.getContractSync(clientId))) redirect(PAGE);
+  const outcome = await processContractSync(deps(store), clientId);
+  await recordAudit({ actor: admin, action: "contract.auto_retry", target: { type: "client", id: clientId }, clientId, summary: `Automatic contract tried again: ${outcome}` });
+  revalidatePath(PAGE);
+  redirect(`${PAGE}?retried=${outcome}`);
+}
+
+/** 254 The owner's button: contracts for current subscribers who have none (nothing is sent on a deploy). */
+export async function sendToCurrentSubscribersAction(): Promise<void> {
+  const admin = await requireAdmin("contracts.manage");
+  const store = await getStore();
+  const result = await sendToCurrentSubscribers(deps(store));
+  await recordAudit({ actor: admin, action: "contract.subscribers", target: { type: "setting", id: "contracts" }, summary: `Contracts for current subscribers without one: ${result.requested} asked for, ${result.done} sent now${result.requested > result.done ? ", the rest in the next minutes" : ""}` });
+  revalidatePath(PAGE);
+  redirect(`${PAGE}?subscribers=${result.requested}.${result.done}`);
+}
+
+/** 254 The team's note on an automatic contract: saved, and a new version with it sent to sign. */
+export async function saveAutoNoteAction(formData: FormData): Promise<void> {
+  const admin = await requireAdmin("contracts.manage");
+  const store = await getStore();
+  const contract = await store.getContract(text(formData, "id"));
+  if (!contract?.autoClientId || contract.cancelledAt) redirect(PAGE);
+  await setAutoContractNote(store, contract, text(formData, "note"));
+  const outcome = await processContractSync(deps(store), contract.autoClientId, { force: true });
+  await recordAudit({ actor: admin, action: "contract.auto_note", target: { type: "contract", id: contract.id }, clientId: contract.autoClientId, summary: `Automatic contract ${contract.number}: note saved (${outcome})` });
+  revalidatePath(PAGE);
+  redirect(`${PAGE}/${contract.id}?done=${outcome === "failed" ? "auto_failed" : "version"}`);
 }

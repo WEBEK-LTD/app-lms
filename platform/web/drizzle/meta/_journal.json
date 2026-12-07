@@ -1191,6 +1191,13 @@
       "when": 1796462485544,
       "tag": "0186_contracts_keep",
       "breakpoints": true
+    },
+    {
+      "idx": 171,
+      "version": "5",
+      "when": 1796533040710,
+      "tag": "0187_contracts_auto",
+      "breakpoints": true
     }
   ]
 }

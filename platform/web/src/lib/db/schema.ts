@@ -6389,8 +6389,12 @@ export const contracts = mysqlTable(
     cancelledAt: time("cancelled_at"),
     /** 252 When the client's account was deleted: the contract goes CONTRACT_KEEP_DAYS later. */
     accountDeletedAt: time("account_deleted_at"),
+    /** 254 The account of an automatic contract: unique, so a payment's webhook and its redirect make one. */
+    autoClientId: id("auto_client_id"),
+    /** 254 The team's note on an automatic contract. */
+    note: varchar("note", { length: 1000 }),
   },
-  (t) => [index("contracts_account_deleted_idx").on(t.accountDeletedAt), uniqueIndex("contracts_number_unique").on(t.number), index("contracts_client_idx").on(t.clientId), index("contracts_status_idx").on(t.status, t.updatedAt), index("contracts_email_idx").on(t.recipientEmail)],
+  (t) => [uniqueIndex("contracts_auto_client_unique").on(t.autoClientId), index("contracts_account_deleted_idx").on(t.accountDeletedAt), uniqueIndex("contracts_number_unique").on(t.number), index("contracts_client_idx").on(t.clientId), index("contracts_status_idx").on(t.status, t.updatedAt), index("contracts_email_idx").on(t.recipientEmail)],
 );
 
 /**
@@ -6418,6 +6422,8 @@ export const contractVersions = mysqlTable(
     signedAt: time("signed_at"),
     createdBy: varchar("created_by", { length: 191 }).notNull(),
     createdAt: time("created_at").notNull(),
+    /** 254 An automatic contract's services as a key (lib/contracts/services.ts). */
+    servicesKey: varchar("services_key", { length: 64 }),
   },
   (t) => [uniqueIndex("contract_versions_contract_version_unique").on(t.contractId, t.version), uniqueIndex("contract_versions_token_unique").on(t.tokenHash)],
 );
@@ -6486,4 +6492,21 @@ export const contractEvents = mysqlTable(
     createdAt: time("created_at").notNull(),
   },
   (t) => [index("contract_events_contract_idx").on(t.contractId, t.createdAt)],
+);
+
+/** 254 Accounts whose automatic contract is due to be made or brought up to date, and the ones that failed. */
+export const contractSyncs = mysqlTable(
+  "contract_syncs",
+  {
+    clientId: id("client_id")
+      .primaryKey()
+      .references(() => clients.id, { onDelete: "cascade" }),
+    dueAt: time("due_at").notNull(),
+    attempts: int("attempts").notNull().default(0),
+    lastError: varchar("last_error", { length: 500 }),
+    failedAt: time("failed_at"),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+  },
+  (t) => [index("contract_syncs_due_idx").on(t.dueAt)],
 );

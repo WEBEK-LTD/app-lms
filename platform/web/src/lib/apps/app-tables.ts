@@ -120,6 +120,8 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   contract_codes: "account",
   contract_events: "account",
   contract_templates: "account",
+  // 254 An account's automatic contract waiting to be made or brought up to date.
+  contract_syncs: "account",
 
   apps: "app",
 
