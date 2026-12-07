@@ -8,14 +8,14 @@ export const NEW_YEAR_TR: NewYearText = {
     description:
       "{end} sonuna kadar, İstanbul saatiyle: Yalla LMS, Yalla teması ve Yalla Exams ile Yallapp Studio {plan}, mağazalarda sizin için yayımlanır; üstelik webek.org iş birliğiyle sizin için bir web sitesi yapılır.",
     titleOver: "Yallapp'ta Yılbaşı {year}: kampanya sona erdi",
-    descriptionOver: "Yallapp Studio {plan} için Yılbaşı kampanyası {end} sonunda, İstanbul saatiyle sona erdi. Paketleri normal fiyatlarıyla görün.",
+    descriptionOver: "Yallapp Studio {plan} için Yılbaşı kampanyası {end} sonunda, İstanbul saatiyle sona erdi. Yallapp Studio {plan} paketini normal fiyatıyla görün.",
   },
   og: {
     eyebrow: "Yılbaşı {year} · Yallapp Studio",
     title: "Yıllıkta %{yearly}, ömür boyu %{lifetime} indirim",
     text: "Yallapp Studio {plan} ve webek.org ile sizin için yapılan bir web sitesi. {end} tarihine kadar.",
     titleOver: "Yılbaşı kampanyası sona erdi",
-    textOver: "Yallapp Studio paketleri normal fiyatlarında.",
+    textOver: "Yallapp Studio {plan} normal fiyatında.",
   },
   hero: {
     eyebrow: "Yılbaşı {year} · Yallapp Studio {plan}",
@@ -23,11 +23,11 @@ export const NEW_YEAR_TR: NewYearText = {
     lead: "Altı hizmetin hepsiyle Yallapp Studio {plan}; abone olurken ek bir ödeme yok. Yıllıkta %{yearly} ya da ömür boyu %{lifetime} indirim.",
     services: ["Yallapp Studio'da tasarlanan uygulamanız", "Kendi adınızla Google Play ve App Store'da yayın", "WABEK Business ile WhatsApp CRM ve otomasyon", "webek.org'dan {pages} sayfaya kadar web sitesi", "1 yıl ücretsiz alan adı", "1 yıl 50 GB SSD barındırma"],
     overTitle: "Yılbaşı kampanyası sona erdi",
-    overText: "{end} sonunda, İstanbul saatiyle sona erdi ve kodları artık çalışmıyor. Yallapp Studio paketleri normal fiyatlarında.",
+    overText: "{end} sonunda, İstanbul saatiyle sona erdi ve kodları artık çalışmıyor. Yallapp Studio {plan} normal fiyatında.",
     offTitle: "Yılbaşı kampanyası şu anda açık değil",
-    offText: "Açıldığında bu sayfa fiyatlarını ve kodlarını gösterir. Yallapp Studio paketleri normal fiyatlarında.",
+    offText: "Açıldığında bu sayfa fiyatlarını ve kodlarını gösterir. Yallapp Studio {plan} normal fiyatında.",
     seeChoices: "İki seçeneği görün",
-    seePricing: "Paketleri görün",
+    seePricing: "Yallapp Studio {plan} paketini görün",
     lastDay: "Son gün",
     endsAt: "İstanbul saatiyle 23:59:59'da biter",
     screensNote: "Yallapp Studio'da tasarlanmış uygulamaların gerçek ekranları",
@@ -52,7 +52,7 @@ export const NEW_YEAR_TR: NewYearText = {
     },
     care: {
       title: "Yayımlanır, güncellenir, destek alırsınız",
-      text: "Her Yallapp Studio paketinin sizin için yaptıkları:",
+      text: "Yallapp Studio {plan} paketinin sizin için yaptıkları:",
       publish: "Uygulamanızı kendi adınızla Google Play ve App Store'da yayımlar, her yeni sürümü incelemeye göndeririz",
       updates: "Güncellemeler: Yalla LMS, tema ve Yalla Exams güncellemelerini Yallapp'tan alır",
       support: "Destek: {support}",
@@ -130,7 +130,7 @@ export const NEW_YEAR_TR: NewYearText = {
     get: "Kodla alın",
     signUp: "Hesap oluşturun",
     none: "Yallapp Studio {plan} için bu kampanyada henüz fiyat yok. Bize yazın, fiyat belli olunca haber verelim.",
-    noneLink: "Paketleri görün",
+    noneLink: "Yallapp Studio {plan} paketini normal fiyatıyla görün",
     signedOutNote: "Yeni misiniz? Hesabınızı oluşturun, Yallapp Studio'da bir proje başlatın ve Paket sayfasında {plan} seçin: kodu orada yazın ya da buraya dönüp düğmeye basın.",
   },
   steps: {
@@ -170,6 +170,6 @@ export const NEW_YEAR_TR: NewYearText = {
     title: "{year} yılının ilk gününden uygulamanız ve web siteniz",
     text: "{end} sonuna kadar, İstanbul saatiyle.",
     titleOver: "Yılbaşı kampanyası sona erdi",
-    textOver: "Yallapp Studio paketleri normal fiyatlarında.",
+    textOver: "Yallapp Studio {plan} normal fiyatında.",
   },
 };

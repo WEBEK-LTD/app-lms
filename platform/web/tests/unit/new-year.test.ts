@@ -29,7 +29,7 @@ import { siteSitemap } from "@/lib/sitemap";
 import { PRICED_PAGES } from "@/lib/geo-vary";
 import { LANGS } from "@/i18n/config";
 import { isLocalizedPath } from "@/i18n/paths";
-import { bundleCheckoutPath, bundlePrices, bundleSavings, FALLBACK_NEW_YEAR, newYearValues, PARTNER_YEAR_USD_CENTS, teamPricedPeriod, WEBSITE_PAGES } from "@/site/occasions/new-year-offer";
+import { bundleCheckoutPath, bundlePrices, bundleSavings, FALLBACK_NEW_YEAR, newYearValues, PARTNER_YEAR_USD_CENTS, planPricingPath, teamPricedPeriod, WEBSITE_PAGES } from "@/site/occasions/new-year-offer";
 import { NEW_YEAR_PATH, type NewYearText } from "@/site/occasions/new-year-types";
 
 /**
@@ -201,6 +201,13 @@ describe("253 New Year: the page's prices", () => {
     expect(bundleCheckoutPath(BUSINESS, "lifetime", "NEWYEAR40")).toBe("/studio/project/license?plan=studio_3&period=lifetime&coupon=NEWYEAR40#renew");
   });
 
+  it("253 sends to the one plan's card on the pricing page, at its yearly price, never to all the plans", () => {
+    expect(planPricingPath("en", BUSINESS)).toBe("/pricing?period=12#plan-studio_3");
+    expect(planPricingPath("ar", BUSINESS)).toBe("/ar/pricing?period=12#plan-studio_3");
+    expect(planPricingPath("tr", BUSINESS)).toBe("/tr/pricing?period=12#plan-studio_3");
+    expect(planPricingPath("en", null)).toBeNull();
+  });
+
   it("is off until the team saves and turns it on", () => {
     expect(FALLBACK_NEW_YEAR.active).toBe(false);
     expect(occasionState(FALLBACK_NEW_YEAR, NOW)).toBe("off");
@@ -250,6 +257,19 @@ describe("253 New Year: its words", () => {
     expect(en.website.renewal).toContain("50% off for as long as you stay subscribed to Yallapp");
     expect(newYearValues("en", FALLBACK_NEW_YEAR, "Business").pages).toBe(String(WEBSITE_PAGES));
     expect(WEBSITE_PAGES).toBe(12);
+  });
+
+  it("253 speaks of Studio {plan} only, never of all the plans", () => {
+    for (const lang of LANGS) {
+      const t = newYearCopyFor(lang);
+      for (const text of [t.bundle.care.text, t.hero.seePricing, t.hero.offText, t.hero.overText, t.final.textOver, t.choices.noneLink, t.meta.descriptionOver]) {
+        expect(text, `${lang}: ${text}`).toContain("{plan}");
+      }
+      const all = strings(t).join("\n");
+      expect(all, lang).not.toMatch(/every Yallapp Studio plan|Yallapp Studio's plans|See the plans|كل باقات|باقات Yallapp Studio بأسعارها|اطّلع على الباقات|Her Yallapp Studio paketi|Yallapp Studio paketleri|Paketleri görün/);
+    }
+    expect(newYearCopyFor("en").bundle.care.text).toBe("What Yallapp Studio {plan} does for you:");
+    expect(newYearCopyFor("ar").bundle.care.text).toBe("ما تفعله لك باقة Yallapp Studio {plan}:");
   });
 
   it("uses Material Symbols the site has", () => {
