@@ -3,7 +3,7 @@ Contributors: yallalms
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.5.4
+Stable tag: 1.5.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,10 @@ Fonts (Schibsted Grotesk, IBM Plex Sans Arabic and the other choices) are loaded
 screenshot.png shows the theme's own front page with placeholder content.
 
 == Changelog ==
+
+= 1.5.5 =
+* The contact button's settings moved into Yalla Admin (Site › Contact button) and use Yalla Admin's look, light and dark. The live preview, groups of links, WhatsApp and the pages where it's hidden work as before; the settings are kept. The old Appearance › Contact button address now opens the new screen. Without Yalla LMS, the screen stays under Appearance.
+* The "Remove this group" and "Reset to defaults" questions are translated.
 
 = 1.5.4 =
 * A course's description can be designed in Yalla Editor (Yalla LMS 1.4.12): the course page shows the designed description in the classic looks and in Yalla Academy. In the editor, a course has no page-layout choice, and "Back" leads to the course builder.

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla LMS 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yalla-lms\n"
-"POT-Creation-Date: 2026-12-05T01:35:32+00:00\n"
+"POT-Creation-Date: 2026-12-07T05:46:21+00:00\n"
 "PO-Revision-Date: 2026-12-01 05:48+0000\n"
 "Last-Translator: Yallapp\n"
 "Language-Team: Arabic\n"
@@ -60,10 +60,11 @@ msgstr ""
 
 #. translators: 1: published 2: all
 #. translators: %s: number
-#: includes/admin/class-access.php:58 includes/admin/class-yalla-admin.php:342
-#: templates/admin/courses.php:148 templates/admin/instructors.php:98
+#: includes/admin/class-access.php:58 includes/admin/class-yalla-admin.php:390
+#: templates/admin/courses.php:148 templates/admin/enrol.php:43
+#: templates/admin/enrol.php:84 templates/admin/instructors.php:98
 #: templates/admin/instructors.php:219 templates/admin/students.php:78
-#: templates/admin/students.php:203
+#: templates/admin/students.php:206
 msgid "Students"
 msgstr "الطلاب"
 
@@ -76,7 +77,7 @@ msgstr ""
 "الشاشة المسرّبة."
 
 #. translators: %s: number
-#: includes/admin/class-access.php:63 includes/admin/class-yalla-admin.php:342
+#: includes/admin/class-access.php:63 includes/admin/class-yalla-admin.php:390
 #: includes/courses/class-profiles.php:473
 #: includes/marketing/class-audience.php:291
 #: includes/seo/class-sitemap.php:532 templates/admin/instructors.php:63
@@ -103,7 +104,7 @@ msgid ""
 msgstr ""
 "كتابة رسائل ترويجية وتجربتها وإرسالها إلى الطلاب الذين وافقوا على استلامها."
 
-#: includes/admin/class-access.php:73 includes/admin/class-yalla-admin.php:340
+#: includes/admin/class-access.php:73 includes/admin/class-yalla-admin.php:388
 #: templates/admin/dashboard.php:204 templates/admin/exam-results.php:55
 #: templates/admin/reports.php:67
 msgid "Reports"
@@ -114,7 +115,7 @@ msgid ""
 "Sales, enrolment and progress reports for the whole academy, with exports."
 msgstr "تقارير المبيعات والتسجيل والتقدّم للأكاديمية كلها، مع التصدير."
 
-#: includes/admin/class-access.php:78 includes/admin/class-yalla-admin.php:343
+#: includes/admin/class-access.php:78 includes/admin/class-yalla-admin.php:391
 #: includes/payments/class-marketplace.php:877
 #: includes/settings/schema-strings.php:1030
 msgid "Orders"
@@ -132,7 +133,7 @@ msgstr "المنتجات والكوبونات"
 msgid "Add and edit products, bundles and coupons."
 msgstr "إضافة المنتجات والباقات والكوبونات وتعديلها."
 
-#: includes/admin/class-access.php:88 includes/admin/class-yalla-admin.php:348
+#: includes/admin/class-access.php:88 includes/admin/class-yalla-admin.php:396
 #: includes/settings/schema-strings.php:258 templates/admin/memberships.php:42
 #: templates/admin/memberships.php:67
 msgid "Memberships"
@@ -151,7 +152,7 @@ msgid ""
 "Write and publish pages and articles, upload media and moderate comments."
 msgstr "كتابة الصفحات والمقالات ونشرها، ورفع الوسائط، والإشراف على التعليقات."
 
-#: includes/admin/class-access.php:98 includes/admin/class-yalla-admin.php:344
+#: includes/admin/class-access.php:98 includes/admin/class-yalla-admin.php:392
 #: includes/settings/schema-strings.php:705 assets/js/exam-builder.js:844
 msgid "Theme"
 msgstr "القالب"
@@ -161,7 +162,7 @@ msgid "Change the theme’s look, menus, widgets and header and footer."
 msgstr "تغيير مظهر القالب والقوائم والودجات والترويسة والتذييل."
 
 #: includes/admin/class-access.php:103
-#: includes/admin/class-yalla-admin.php:344 includes/seo/class-metabox.php:66
+#: includes/admin/class-yalla-admin.php:392 includes/seo/class-metabox.php:66
 #: includes/seo/class-metabox.php:347
 msgid "SEO"
 msgstr "SEO"
@@ -171,7 +172,7 @@ msgid "Yalla SEO settings, redirects, sitemaps and search engine tools."
 msgstr "إعدادات Yalla SEO والتحويلات وخرائط الموقع وأدوات محركات البحث."
 
 #: includes/admin/class-access.php:108
-#: includes/admin/class-yalla-admin.php:344
+#: includes/admin/class-yalla-admin.php:392
 #: templates/admin/translations.php:28
 msgid "Translations"
 msgstr "الترجمات"
@@ -226,6 +227,31 @@ msgstr "هذا الدور لم يعد موجودًا."
 #: includes/settings/schema-strings.php:661
 msgid "Yalla Admin"
 msgstr "Yalla Admin"
+
+#: includes/admin/class-bulk-enrol.php:74
+msgid "You can’t enrol students."
+msgstr "لا يمكنك تسجيل الطلاب."
+
+#: includes/admin/class-bulk-enrol.php:140 templates/admin/enrol.php:49
+msgid ""
+"Your Yallapp plan has ended, so enrolments can’t be changed until you renew "
+"it."
+msgstr "انتهت باقتك في Yallapp، لذلك لا يمكن تغيير التسجيلات حتى تجددها."
+
+#: includes/admin/class-bulk-enrol.php:150
+#: includes/admin/class-yalla-admin.php:259
+msgid "Choose at least one course."
+msgstr "اختر كورسًا واحدًا على الأقل."
+
+#. translators: %d: number of courses
+#: includes/admin/class-bulk-enrol.php:154
+#, php-format
+msgid "Choose up to %d courses at a time."
+msgstr "اختر حتى %d كورس في المرة الواحدة."
+
+#: includes/admin/class-bulk-enrol.php:157
+msgid "The list could not be read."
+msgstr "تعذّرت قراءة القائمة."
 
 #: includes/admin/class-certificates-admin.php:141
 msgid "You can’t change this certificate."
@@ -314,6 +340,7 @@ msgid "You can’t export reports."
 msgstr "لا تملك صلاحية تصدير التقارير."
 
 #: includes/admin/class-reports.php:372 templates/admin/campaigns.php:185
+#: templates/admin/enrol.php:123
 msgid "Report"
 msgstr "التقرير"
 
@@ -552,13 +579,15 @@ msgstr "جارٍ التنفيذ…"
 #. translators: 1: done, 2: total
 #. translators: 1: done 2: total
 #. translators: 1: number 2: total
-#: includes/admin/class-yalla-admin.php:185 templates/admin/gradebook.php:74
+#: includes/admin/class-yalla-admin.php:185
+#: includes/admin/class-yalla-admin.php:264 templates/admin/gradebook.php:74
 #: templates/admin/gradebook.php:75 templates/exam/page.php:130
 #, php-format
 msgid "%1$d of %2$d"
 msgstr "%1$d من %2$d"
 
 #: includes/admin/class-yalla-admin.php:186
+#: includes/admin/class-yalla-admin.php:265
 msgid "Done."
 msgstr "تم."
 
@@ -681,7 +710,7 @@ msgstr "للأعداد مثل %s"
 #: includes/exams/class-exam-extras.php:35
 #: templates/admin/certificates.php:192 templates/admin/courses.php:251
 #: templates/admin/exam-results.php:445 templates/admin/exams.php:246
-#: templates/admin/live.php:355 templates/admin/students.php:282
+#: templates/admin/live.php:355 templates/admin/students.php:288
 #: templates/admin/translations-content.php:198
 #: templates/course/archive.php:167 templates/learn/page.php:258
 #: assets/js/exam-builder.js:1232
@@ -691,7 +720,7 @@ msgstr "السابق"
 #: includes/admin/class-yalla-admin.php:226
 #: templates/admin/certificates.php:208 templates/admin/courses.php:270
 #: templates/admin/exam-results.php:460 templates/admin/exams.php:250
-#: templates/admin/live.php:371 templates/admin/students.php:299
+#: templates/admin/live.php:371 templates/admin/students.php:305
 #: templates/admin/translations-content.php:223
 #: templates/course/archive.php:168 assets/js/exam-builder.js:1232
 msgid "Next"
@@ -702,7 +731,7 @@ msgstr "التالي"
 #: includes/admin/class-yalla-admin.php:228
 #: templates/admin/certificates.php:194 templates/admin/courses.php:252
 #: templates/admin/exam-results.php:447 templates/admin/exams.php:248
-#: templates/admin/live.php:357 templates/admin/students.php:283
+#: templates/admin/live.php:357 templates/admin/students.php:289
 #: templates/admin/translations-content.php:203 assets/js/exam-builder.js:1232
 #, php-format
 msgid "Page %1$d of %2$d"
@@ -728,16 +757,165 @@ msgstr ""
 "اترك الرموز التي تبدأ بعلامة النسبة المئوية كما هي: يضع الموقع مكانها "
 "الأسماء والأرقام."
 
+#: includes/admin/class-yalla-admin.php:250
+msgid "Searching…"
+msgstr "جارٍ البحث…"
+
+#: includes/admin/class-yalla-admin.php:251
+msgid "No students match."
+msgstr "لا يوجد طلاب مطابقون."
+
+#: includes/admin/class-yalla-admin.php:252
+#: includes/seo/class-seo-admin.php:741 templates/admin/seo.php:596
+#: templates/admin/translations-texts.php:58
+#: templates/dashboard/settings.php:95 templates/dashboard/settings.php:112
+msgid "Add"
+msgstr "إضافة"
+
+#: includes/admin/class-yalla-admin.php:253
+msgid "Added"
+msgstr "تمت الإضافة"
+
+#: includes/admin/class-yalla-admin.php:254
+#: includes/courses/class-assignments.php:344
+#: includes/courses/class-learning.php:455
+#: includes/marketing/class-campaigns.php:1100
+#: includes/seo/class-metabox.php:294 templates/admin/enrol.php:60
+#: templates/admin/seo.php:83 templates/admin/seo.php:621
+#: templates/admin/settings.php:467 templates/dashboard/wishlist.php:37
+#: assets/js/cert-builder.js:94 assets/js/course-builder.js:240
+#: assets/js/course-builder.js:241 assets/js/course-builder.js:248
+#: assets/js/course-builder.js:412 assets/js/course-builder.js:440
+#: assets/js/exam-builder.js:832 assets/js/exam-builder.js:948
+#: assets/js/exam-builder.js:954
+msgid "Remove"
+msgstr "إزالة"
+
+#. translators: %d: number of people
 #: includes/admin/class-yalla-admin.php:256
-#: includes/admin/class-yalla-admin.php:480
+#, php-format
+msgid "People in the list: %d"
+msgstr "في القائمة: %d"
+
+#. translators: %d: number of courses
+#: includes/admin/class-yalla-admin.php:258
+#, php-format
+msgid "Courses chosen: %d"
+msgstr "الكورسات المختارة: %d"
+
+#: includes/admin/class-yalla-admin.php:260
+msgid "Add at least one student."
+msgstr "أضف طالبًا واحدًا على الأقل."
+
+#. translators: 1: number of people 2: number of courses
+#: includes/admin/class-yalla-admin.php:262
+#, php-format
+msgid ""
+"Remove the people in the list (%1$d) from the chosen courses (%2$d)? Their "
+"progress is kept, so enrolling them again brings it back."
+msgstr ""
+"إزالة من في القائمة (%1$d) من الكورسات المختارة (%2$d)؟ يبقى تقدّمهم "
+"محفوظًا، فإذا سجّلتهم مرة أخرى يعود كما كان."
+
+#: includes/admin/class-yalla-admin.php:266
+msgid ""
+"Stopped: the site did not answer. The people before this point are done; "
+"start again to finish the rest."
+msgstr ""
+"توقّف: الموقع لم يستجب. من سبقوا هذه النقطة تمّ العمل عليهم؛ ابدأ مرة أخرى "
+"لإكمال الباقين."
+
+#: includes/admin/class-yalla-admin.php:267
+msgid ""
+"The file could not be read. Save it as CSV (comma separated) and try again."
+msgstr "تعذّرت قراءة الملف. احفظه بصيغة CSV (مفصول بفواصل) وحاول مرة أخرى."
+
+#. translators: %d: number of people
+#: includes/admin/class-yalla-admin.php:269
+#, php-format
+msgid "People read from the file: %d"
+msgstr "عدد من قُرئوا من الملف: %d"
+
+#: includes/admin/class-yalla-admin.php:270
+#: includes/exams/class-exam-admin.php:777 templates/admin/assignments.php:127
+#: templates/admin/certificates.php:144
+#: templates/admin/exam-question-reports.php:51
+#: templates/admin/exam-results-attempt.php:166
+#: templates/admin/exam-results.php:164 templates/admin/exam-results.php:502
+#: templates/admin/gradebook.php:66 templates/admin/memberships.php:254
+#: templates/admin/students.php:246 templates/dashboard/page.php:28
+#: templates/profile/instructor.php:29 templates/profile/student.php:82
+#: templates/profile/student.php:97
+msgid "Student"
+msgid_plural "Students"
+msgstr[0] "الطالب"
+msgstr[1] "طالب"
+msgstr[2] "طلاب"
+msgstr[3] "طلاب"
+msgstr[4] "طالبًا"
+msgstr[5] "طالب"
+
+#: includes/admin/class-yalla-admin.php:271
+#: includes/exams/class-exam-admin.php:778 templates/admin/assignments.php:127
+#: templates/admin/exam-results.php:396 templates/dashboard/assignments.php:20
+#: templates/dashboard/exams.php:65 templates/dashboard/home.php:98
+msgid "Result"
+msgstr "النتيجة"
+
+#: includes/admin/class-yalla-admin.php:272 templates/admin/enrol.php:127
+msgid "Download the report (CSV)"
+msgstr "تنزيل التقرير (CSV)"
+
+#: includes/admin/class-yalla-admin.php:273
+msgid "Enrolled"
+msgstr "تم التسجيل"
+
+#: includes/admin/class-yalla-admin.php:274
+msgid "Already enrolled"
+msgstr "مسجّل من قبل"
+
+#: includes/admin/class-yalla-admin.php:275
+msgid "Removed"
+msgstr "تمت الإزالة"
+
+#: includes/admin/class-yalla-admin.php:276
+msgid "Wasn’t enrolled"
+msgstr "لم يكن مسجّلًا"
+
+#: includes/admin/class-yalla-admin.php:277
+#: includes/exams/class-exam-admin.php:824
+#: templates/admin/exam-results-attempt.php:152
+#: templates/admin/exam-results.php:149 templates/admin/exam-results.php:330
+#: templates/admin/exam-results.php:401
+msgid "Failed"
+msgstr "راسب"
+
+#: includes/admin/class-yalla-admin.php:278
+msgid "New account"
+msgstr "حساب جديد"
+
+#: includes/admin/class-yalla-admin.php:279
+msgid "No account"
+msgstr "لا يوجد حساب"
+
+#: includes/admin/class-yalla-admin.php:280
+msgid "Not an email or phone number"
+msgstr "ليس بريدًا إلكترونيًا ولا رقم هاتف"
+
+#: includes/admin/class-yalla-admin.php:281
+msgid "The account could not be made"
+msgstr "تعذّر إنشاء الحساب"
+
+#: includes/admin/class-yalla-admin.php:304
+#: includes/admin/class-yalla-admin.php:531
 msgid "Yalla LMS is active on this site."
 msgstr "Yalla LMS مفعّل على هذا الموقع."
 
-#: includes/admin/class-yalla-admin.php:280
+#: includes/admin/class-yalla-admin.php:328
 msgid "You do not have access to Yalla Admin."
 msgstr "ليس لديك صلاحية الدخول إلى Yalla Admin."
 
-#: includes/admin/class-yalla-admin.php:340
+#: includes/admin/class-yalla-admin.php:388
 #: includes/courses/class-dashboard.php:69 includes/demo/class-demo.php:414
 #: includes/i18n/class-fill.php:201 includes/settings/schema-strings.php:782
 #: templates/admin/dashboard.php:45 templates/dashboard/page.php:34
@@ -745,12 +923,13 @@ msgid "Dashboard"
 msgstr "لوحة التحكم"
 
 #. translators: %s: number
-#: includes/admin/class-yalla-admin.php:341
+#: includes/admin/class-yalla-admin.php:389
 #: includes/courses/class-post-types.php:114
 #: includes/integrations/compat/class-yallalms-elementor-courses.php:34
 #: includes/seo/class-robots.php:139 includes/settings/schema-strings.php:784
 #: templates/admin/campaigns.php:391 templates/admin/campaigns.php:399
-#: templates/admin/courses.php:87 templates/admin/instructors.php:97
+#: templates/admin/courses.php:87 templates/admin/enrol.php:66
+#: templates/admin/enrol.php:71 templates/admin/instructors.php:97
 #: templates/admin/instructors.php:110 templates/admin/instructors.php:219
 #: templates/admin/memberships.php:145 templates/admin/seo.php:562
 #: templates/course/archive.php:35 templates/dashboard/page.php:106
@@ -759,24 +938,24 @@ msgid "Courses"
 msgstr "الكورسات"
 
 #. translators: %s: number
-#: includes/admin/class-yalla-admin.php:341 includes/exams/class-exam.php:26
+#: includes/admin/class-yalla-admin.php:389 includes/exams/class-exam.php:26
 #: includes/settings/schema-strings.php:147
 #: templates/admin/exam-results.php:206 templates/admin/exams.php:120
 #: templates/admin/gradebook.php:66
 msgid "Exams"
 msgstr "الامتحانات"
 
-#: includes/admin/class-yalla-admin.php:341
+#: includes/admin/class-yalla-admin.php:389
 msgid "Question Bank"
 msgstr "بنك الأسئلة"
 
-#: includes/admin/class-yalla-admin.php:341
+#: includes/admin/class-yalla-admin.php:389
 msgid "Exam Results"
 msgstr "نتائج الامتحانات"
 
 #. translators: 1: done 2: total
 #. translators: %d: count
-#: includes/admin/class-yalla-admin.php:341
+#: includes/admin/class-yalla-admin.php:389
 #: includes/courses/class-certificates.php:477
 #: includes/courses/class-post-types.php:165
 #: includes/settings/schema-strings.php:505 templates/admin/assignments.php:41
@@ -786,17 +965,17 @@ msgid "Assignments"
 msgstr "الواجبات"
 
 #. translators: 1: exams weight 2: assignments weight
-#: includes/admin/class-yalla-admin.php:341
+#: includes/admin/class-yalla-admin.php:389
 #: includes/settings/schema-strings.php:522 templates/admin/gradebook.php:40
 msgid "Gradebook"
 msgstr "سجل الدرجات"
 
-#: includes/admin/class-yalla-admin.php:341 templates/admin/live.php:297
+#: includes/admin/class-yalla-admin.php:389 templates/admin/live.php:297
 msgid "Live Classes"
 msgstr "الحصص المباشرة"
 
 #. translators: %s: number
-#: includes/admin/class-yalla-admin.php:341
+#: includes/admin/class-yalla-admin.php:389
 #: includes/settings/schema-strings.php:948
 #: templates/admin/certificates.php:37 templates/admin/certificates.php:46
 #: templates/certificate/page.php:99 templates/dashboard/certificates.php:16
@@ -805,13 +984,13 @@ msgstr "الحصص المباشرة"
 msgid "Certificates"
 msgstr "الشهادات"
 
-#: includes/admin/class-yalla-admin.php:342
+#: includes/admin/class-yalla-admin.php:390
 #: includes/settings/schema-strings.php:353 templates/learn/page.php:174
 #: assets/js/course-builder.js:185
 msgid "Q&A"
 msgstr "الأسئلة والأجوبة"
 
-#: includes/admin/class-yalla-admin.php:342
+#: includes/admin/class-yalla-admin.php:390
 #: includes/courses/class-community.php:39
 #: includes/settings/schema-strings.php:367
 #: templates/admin/announcements.php:28 templates/course/single.php:323
@@ -819,77 +998,77 @@ msgstr "الأسئلة والأجوبة"
 msgid "Announcements"
 msgstr "الإعلانات"
 
-#: includes/admin/class-yalla-admin.php:343
+#: includes/admin/class-yalla-admin.php:391
 msgid "Products & Bundles"
 msgstr "المنتجات والباقات"
 
-#: includes/admin/class-yalla-admin.php:343
+#: includes/admin/class-yalla-admin.php:391
 msgid "Coupons"
 msgstr "الكوبونات"
 
-#: includes/admin/class-yalla-admin.php:344
+#: includes/admin/class-yalla-admin.php:392
 msgid "Pages & Blog"
 msgstr "الصفحات والمدونة"
 
-#: includes/admin/class-yalla-admin.php:344 assets/js/cert-builder.js:282
+#: includes/admin/class-yalla-admin.php:392 assets/js/cert-builder.js:282
 msgid "Media"
 msgstr "الوسائط"
 
-#: includes/admin/class-yalla-admin.php:344
+#: includes/admin/class-yalla-admin.php:392
 #: templates/admin/certificates.php:48
 msgid "Templates"
 msgstr "القوالب"
 
-#: includes/admin/class-yalla-admin.php:345
+#: includes/admin/class-yalla-admin.php:393
 #: includes/settings/schema-strings.php:137
 msgid "Content Protection"
 msgstr "حماية المحتوى"
 
-#: includes/admin/class-yalla-admin.php:345 templates/admin/dashboard.php:49
+#: includes/admin/class-yalla-admin.php:393 templates/admin/dashboard.php:49
 msgid "Login & OTP"
 msgstr "الدخول ورموز التحقق"
 
-#: includes/admin/class-yalla-admin.php:345
+#: includes/admin/class-yalla-admin.php:393
 msgid "Mobile App"
 msgstr "تطبيق الجوال"
 
-#: includes/admin/class-yalla-admin.php:345 templates/admin/demo.php:22
+#: includes/admin/class-yalla-admin.php:393 templates/admin/demo.php:22
 #: templates/admin/seo.php:39 templates/admin/settings.php:178
 #: templates/dashboard/page.php:71 templates/dashboard/page.php:110
 #: templates/dashboard/settings.php:53 assets/js/exam-builder.js:538
 msgid "Settings"
 msgstr "الإعدادات"
 
-#: includes/admin/class-yalla-admin.php:350 templates/admin/withdrawals.php:47
+#: includes/admin/class-yalla-admin.php:398 templates/admin/withdrawals.php:47
 #: templates/admin/withdrawals.php:58
 msgid "Withdrawals"
 msgstr "طلبات السحب"
 
-#: includes/admin/class-yalla-admin.php:353 templates/admin/campaigns.php:57
+#: includes/admin/class-yalla-admin.php:401 templates/admin/campaigns.php:57
 msgid "Email Campaigns"
 msgstr "الحملات البريدية"
 
 #. translators: %s: number
-#: includes/admin/class-yalla-admin.php:354 templates/admin/team.php:63
+#: includes/admin/class-yalla-admin.php:402 templates/admin/team.php:63
 msgid "Team & Permissions"
 msgstr "الفريق والصلاحيات"
 
-#: includes/admin/class-yalla-admin.php:488
+#: includes/admin/class-yalla-admin.php:539
 msgid ""
 "The code was released. You can activate it on another site from your Yallapp"
 " dashboard."
 msgstr "تم تحرير الكود. يمكنك تفعيله على موقع آخر من لوحة تحكم Yallapp."
 
-#: includes/admin/class-yalla-admin.php:497
+#: includes/admin/class-yalla-admin.php:548
 msgid "Checked with Yallapp just now."
 msgstr "تم التحقق مع Yallapp الآن."
 
-#: includes/admin/class-yalla-admin.php:522
+#: includes/admin/class-yalla-admin.php:573
 msgid "Links now use post names, for example /courses/your-course/."
 msgstr "الروابط تستخدم الآن أسماء المقالات، مثل /courses/your-course/."
 
 #. translators: %d: number of WhatsApp numbers
-#: includes/admin/class-yalla-admin.php:538
+#: includes/admin/class-yalla-admin.php:589
 #, php-format
 msgid "%d WhatsApp number loaded from Waabek."
 msgid_plural "%d WhatsApp numbers loaded from Waabek."
@@ -900,8 +1079,8 @@ msgstr[3] "تم تحميل %d أرقام WhatsApp من Waabek."
 msgstr[4] "تم تحميل %d رقمًا لـ WhatsApp من Waabek."
 msgstr[5] "تم تحميل %d رقم WhatsApp من Waabek."
 
-#: includes/admin/class-yalla-admin.php:549
-#: includes/admin/class-yalla-admin.php:565
+#: includes/admin/class-yalla-admin.php:600
+#: includes/admin/class-yalla-admin.php:616
 msgid ""
 "Your Yallapp plan has ended, so settings are read-only. Renew it from your "
 "Yallapp dashboard."
@@ -909,67 +1088,67 @@ msgstr ""
 "انتهى اشتراكك في Yallapp، لذا أصبحت الإعدادات للعرض فقط. جدّده من لوحة تحكم "
 "Yallapp."
 
-#: includes/admin/class-yalla-admin.php:553
+#: includes/admin/class-yalla-admin.php:604
 msgid "Settings saved."
 msgstr "تم حفظ الإعدادات."
 
-#: includes/admin/class-yalla-admin.php:568
+#: includes/admin/class-yalla-admin.php:619
 msgid "This tab is back to its default settings."
 msgstr "عاد هذا التبويب إلى إعداداته الافتراضية."
 
-#: includes/admin/class-yalla-admin.php:580
+#: includes/admin/class-yalla-admin.php:631
 msgid "That device was signed out."
 msgstr "تم تسجيل خروج ذلك الجهاز."
 
-#: includes/admin/class-yalla-admin.php:580
+#: includes/admin/class-yalla-admin.php:631
 msgid "That device was already signed out."
 msgstr "ذلك الجهاز مسجّل خروجه بالفعل."
 
-#: includes/admin/class-yalla-admin.php:589
-#: includes/admin/class-yalla-admin.php:676
+#: includes/admin/class-yalla-admin.php:640
+#: includes/admin/class-yalla-admin.php:727
 #: includes/payments/class-memberships.php:849
 #: includes/seo/class-seo-admin.php:99
 msgid "You do not have permission to do this."
 msgstr "ليست لديك صلاحية لهذا."
 
-#: includes/admin/class-yalla-admin.php:594
+#: includes/admin/class-yalla-admin.php:645
 msgid "The student was signed out on every device."
 msgstr "تم تسجيل خروج الطالب من كل الأجهزة."
 
-#: includes/admin/class-yalla-admin.php:604
+#: includes/admin/class-yalla-admin.php:655
 msgid "You can’t grade this submission."
 msgstr "لا يمكنك تصحيح هذا التسليم."
 
-#: includes/admin/class-yalla-admin.php:607
+#: includes/admin/class-yalla-admin.php:658
 msgid "Graded: passed. The student was emailed."
 msgstr "تم التصحيح: ناجح. أُرسل بريد إلى الطالب."
 
-#: includes/admin/class-yalla-admin.php:607
+#: includes/admin/class-yalla-admin.php:658
 msgid "Graded: not passed yet. The student was emailed."
 msgstr "تم التصحيح: لم ينجح بعد. أُرسل بريد إلى الطالب."
 
-#: includes/admin/class-yalla-admin.php:615
+#: includes/admin/class-yalla-admin.php:666
 #: includes/courses/class-lesson-comments.php:302
 msgid "You can’t do this for that course."
 msgstr "لا يمكنك تنفيذ هذا الإجراء على ذلك الكورس."
 
-#: includes/admin/class-yalla-admin.php:624
+#: includes/admin/class-yalla-admin.php:675
 msgid "Answer posted. The student was emailed."
 msgstr "تم نشر الإجابة وإرسال بريد إلى الطالب."
 
-#: includes/admin/class-yalla-admin.php:641
+#: includes/admin/class-yalla-admin.php:692
 msgid "Review updated."
 msgstr "تم تحديث التقييم."
 
-#: includes/admin/class-yalla-admin.php:651
+#: includes/admin/class-yalla-admin.php:702
 msgid "Published and emailed to the students."
 msgstr "تم النشر وإرساله بالبريد إلى الطلاب."
 
-#: includes/admin/class-yalla-admin.php:651
+#: includes/admin/class-yalla-admin.php:702
 msgid "Published."
 msgstr "تم النشر."
 
-#: includes/admin/class-yalla-admin.php:663
+#: includes/admin/class-yalla-admin.php:714
 msgid "Announcement deleted."
 msgstr "تم حذف الإعلان."
 
@@ -1918,19 +2097,19 @@ msgstr "كلاسيكي"
 msgid "Page layout"
 msgstr "تخطيط الصفحة"
 
-#: includes/core/class-emails.php:150
+#: includes/core/class-emails.php:151
 msgid "A student"
 msgstr "طالب"
 
 #. translators: %s: course
-#: includes/core/class-emails.php:161
-#: includes/notifications/class-center.php:201
+#: includes/core/class-emails.php:163
+#: includes/notifications/class-center.php:205
 #, php-format
 msgid "You’re enrolled in “%s”"
 msgstr "تم تسجيلك في «%s»"
 
 #. translators: 1: name 2: course 3: link
-#: includes/core/class-emails.php:163
+#: includes/core/class-emails.php:165
 #, php-format
 msgid ""
 "Hi %1$s,\n"
@@ -1944,14 +2123,14 @@ msgstr ""
 "%3$s"
 
 #. translators: 1: student 2: course
-#: includes/core/class-emails.php:171
+#: includes/core/class-emails.php:177
 #: includes/integrations/class-services.php:260
 #, php-format
 msgid "%1$s enrolled in “%2$s”"
 msgstr "اشترك %1$s في «%2$s»"
 
 #. translators: 1: student 2: course 3: link
-#: includes/core/class-emails.php:173
+#: includes/core/class-emails.php:179
 #, php-format
 msgid ""
 "%1$s enrolled in “%2$s”.\n"
@@ -1965,14 +2144,14 @@ msgstr ""
 "%3$s"
 
 #. translators: %s: course
-#: includes/core/class-emails.php:186
-#: includes/notifications/class-center.php:216
+#: includes/core/class-emails.php:192
+#: includes/notifications/class-center.php:220
 #, php-format
 msgid "You completed “%s”"
 msgstr "أتممت «%s»"
 
 #. translators: 1: name 2: course 3: link
-#: includes/core/class-emails.php:188
+#: includes/core/class-emails.php:194
 #, php-format
 msgid ""
 "Well done, %1$s!\n"
@@ -1987,26 +2166,26 @@ msgstr ""
 
 #. translators: 1: student 2: course
 #. translators: 1: student 2: lesson
-#: includes/core/class-emails.php:196 includes/core/class-emails.php:243
+#: includes/core/class-emails.php:202 includes/core/class-emails.php:249
 #: includes/integrations/class-services.php:277
 #, php-format
 msgid "%1$s completed “%2$s”"
 msgstr "أتمّ %1$s «%2$s»"
 
 #. translators: 1: student 2: course
-#: includes/core/class-emails.php:198
+#: includes/core/class-emails.php:204
 #, php-format
 msgid "%1$s completed every lesson in “%2$s”."
 msgstr "أتمّ %1$s كل الدروس في «%2$s»."
 
 #. translators: %s: course
-#: includes/core/class-emails.php:227
+#: includes/core/class-emails.php:233
 #, php-format
 msgid "How was “%s”?"
 msgstr "ما رأيك في «%s»؟"
 
 #. translators: 1: name 2: course 3: link
-#: includes/core/class-emails.php:229
+#: includes/core/class-emails.php:235
 #, php-format
 msgid ""
 "Hi %1$s,\n"
@@ -2020,19 +2199,19 @@ msgstr ""
 "%3$s"
 
 #. translators: 1: student 2: lesson 3: course
-#: includes/core/class-emails.php:245
+#: includes/core/class-emails.php:251
 #, php-format
 msgid "%1$s completed the lesson “%2$s” in “%3$s”."
 msgstr "أتمّ %1$s درس «%2$s» في «%3$s»."
 
 #. translators: %s: course
-#: includes/core/class-emails.php:261
+#: includes/core/class-emails.php:267
 #, php-format
 msgid "Your access to “%s” ended"
 msgstr "انتهى وصولك إلى «%s»"
 
 #. translators: 1: name 2: course
-#: includes/core/class-emails.php:264
+#: includes/core/class-emails.php:270
 #, php-format
 msgid ""
 "Hi %1$s,\n"
@@ -2044,7 +2223,7 @@ msgstr ""
 "تم استرداد مبلغ طلبك لـ «%2$s»، لذا لم يعد الكورس في حسابك."
 
 #. translators: 1: name 2: course
-#: includes/core/class-emails.php:266
+#: includes/core/class-emails.php:272
 #, php-format
 msgid ""
 "Hi %1$s,\n"
@@ -2056,13 +2235,13 @@ msgstr ""
 "تمت إزالتك من «%2$s». إذا كنت تعتقد أن هذا خطأ، فردّ على هذه الرسالة."
 
 #. translators: %s: course
-#: includes/core/class-emails.php:276
+#: includes/core/class-emails.php:282
 #, php-format
 msgid "Your access to “%s” has expired"
 msgstr "انتهت صلاحية وصولك إلى «%s»"
 
 #. translators: 1: name 2: course 3: link
-#: includes/core/class-emails.php:278
+#: includes/core/class-emails.php:284
 #, php-format
 msgid ""
 "Hi %1$s,\n"
@@ -2076,13 +2255,13 @@ msgstr ""
 "%3$s"
 
 #. translators: %s: course
-#: includes/core/class-emails.php:303
+#: includes/core/class-emails.php:309
 #, php-format
 msgid "New question in “%s”"
 msgstr "سؤال جديد في «%s»"
 
 #. translators: 1: student 2: course 3: link
-#: includes/core/class-emails.php:305
+#: includes/core/class-emails.php:311
 #, php-format
 msgid ""
 "%1$s asked a question in “%2$s”.\n"
@@ -2096,13 +2275,13 @@ msgstr ""
 "%3$s"
 
 #. translators: %s: exam
-#: includes/core/class-emails.php:323
+#: includes/core/class-emails.php:329
 #, php-format
 msgid "Answers to grade in “%s”"
 msgstr "إجابات بانتظار التصحيح في «%s»"
 
 #. translators: 1: student 2: exam 3: link
-#: includes/core/class-emails.php:325
+#: includes/core/class-emails.php:331
 #, php-format
 msgid ""
 "%1$s finished “%2$s”. Some answers need your grade:\n"
@@ -2112,13 +2291,13 @@ msgstr ""
 "%3$s"
 
 #. translators: %s: assignment
-#: includes/core/class-emails.php:342
+#: includes/core/class-emails.php:348
 #, php-format
 msgid "New submission: “%s”"
 msgstr "تسليم جديد: «%s»"
 
 #. translators: 1: student 2: assignment 3: link
-#: includes/core/class-emails.php:344
+#: includes/core/class-emails.php:350
 #, php-format
 msgid ""
 "%1$s submitted “%2$s”.\n"
@@ -2132,13 +2311,13 @@ msgstr ""
 "%3$s"
 
 #. translators: %s: course
-#: includes/core/class-emails.php:372 includes/core/class-emails.php:382
+#: includes/core/class-emails.php:378 includes/core/class-emails.php:388
 #, php-format
 msgid "Course waiting for review: “%s”"
 msgstr "كورس بانتظار المراجعة: «%s»"
 
 #. translators: 1: instructor 2: course 3: link
-#: includes/core/class-emails.php:384
+#: includes/core/class-emails.php:390
 #, php-format
 msgid ""
 "%1$s sent “%2$s” for review.\n"
@@ -2152,13 +2331,13 @@ msgstr ""
 "%3$s"
 
 #. translators: 1: course 2: lesson
-#: includes/core/class-emails.php:401
+#: includes/core/class-emails.php:407
 #, php-format
 msgid "New in “%1$s”: %2$s"
 msgstr "جديد في «%1$s»: %2$s"
 
 #. translators: 1: name 2: lesson 3: course 4: link
-#: includes/core/class-emails.php:403
+#: includes/core/class-emails.php:409
 #, php-format
 msgid ""
 "Hi %1$s,\n"
@@ -2192,40 +2371,40 @@ msgid "You receive this email because you have an account on {site}."
 msgstr "تصلك هذه الرسالة لأن لديك حسابًا على {site}."
 
 #. translators: 1: exam 2: percent 3: passed or not 4: link
-#: includes/core/class-notifier.php:128
+#: includes/core/class-notifier.php:129
 #, php-format
 msgid "Your result in “%1$s”: %2$s%%. %3$s See your answers: %4$s"
 msgstr "نتيجتك في «%1$s»: %2$s%%. %3$s اطّلع على إجاباتك: %4$s"
 
 #. translators: 1: exam 2: percent 3: result 4: link
 #. translators: 1: percent 2: passed or not
-#: includes/core/class-notifier.php:131 includes/exams/class-attempts.php:526
-#: includes/notifications/class-center.php:241
+#: includes/core/class-notifier.php:132 includes/exams/class-attempts.php:526
+#: includes/notifications/class-center.php:245
 msgid "You passed."
 msgstr "أنت ناجح."
 
 #. translators: 1: exam 2: percent 3: result 4: link
 #. translators: 1: percent 2: passed or not
-#: includes/core/class-notifier.php:131 includes/exams/class-attempts.php:526
-#: includes/notifications/class-center.php:241
+#: includes/core/class-notifier.php:132 includes/exams/class-attempts.php:526
+#: includes/notifications/class-center.php:245
 msgid "You didn’t pass this time."
 msgstr "لم تنجح هذه المرة."
 
 #. translators: 1: assignment 2: points 3: total points 4: link
-#: includes/core/class-notifier.php:150
+#: includes/core/class-notifier.php:151
 #, php-format
 msgid "Your assignment “%1$s” was graded: %2$s of %3$s. %4$s"
 msgstr "تم تصحيح واجبك «%1$s»: %2$s من %3$s. %4$s"
 
 #. translators: 1: order number 2: amount 3: course 4: link
-#: includes/core/class-notifier.php:174
+#: includes/core/class-notifier.php:178
 #, php-format
 msgid ""
 "Payment received for order #%1$s (%2$s). You’re enrolled in “%3$s”: %4$s"
 msgstr "تم استلام الدفع للطلب رقم %1$s (%2$s). أنت الآن مسجّل في «%3$s»: %4$s"
 
 #. translators: 1: course 2: link
-#: includes/core/class-notifier.php:185
+#: includes/core/class-notifier.php:189
 #, php-format
 msgid "You’re enrolled in “%1$s”. Start here: %2$s"
 msgstr "أنت الآن مسجّل في «%1$s». ابدأ من هنا: %2$s"
@@ -2330,7 +2509,7 @@ msgstr "يجب أن تكون الدرجات بين 0 و%d."
 
 #. translators: %s: assignment
 #: includes/courses/class-assignments.php:255
-#: includes/notifications/class-center.php:261
+#: includes/notifications/class-center.php:265
 #, php-format
 msgid "Your assignment “%s” was graded"
 msgstr "تم تصحيح واجبك «%s»"
@@ -2442,19 +2621,6 @@ msgstr "اسحب الملفات إلى هنا أو اخترها"
 #, php-format
 msgid "%1$s · up to %2$d MB each · %3$d max"
 msgstr "%1$s · حتى %2$d ميجابايت للملف · %3$d كحد أقصى"
-
-#: includes/courses/class-assignments.php:344
-#: includes/courses/class-learning.php:455
-#: includes/marketing/class-campaigns.php:1100
-#: includes/seo/class-metabox.php:294 templates/admin/seo.php:83
-#: templates/admin/seo.php:621 templates/admin/settings.php:467
-#: templates/dashboard/wishlist.php:37 assets/js/cert-builder.js:94
-#: assets/js/course-builder.js:240 assets/js/course-builder.js:241
-#: assets/js/course-builder.js:248 assets/js/course-builder.js:412
-#: assets/js/course-builder.js:440 assets/js/exam-builder.js:832
-#: assets/js/exam-builder.js:948 assets/js/exam-builder.js:954
-msgid "Remove"
-msgstr "إزالة"
 
 #: includes/courses/class-assignments.php:349
 msgid "Update submission"
@@ -2816,7 +2982,7 @@ msgstr "هذا السؤال لم يعد موجودًا."
 
 #. translators: %s: course
 #: includes/courses/class-community.php:277
-#: includes/notifications/class-center.php:347
+#: includes/notifications/class-center.php:351
 #, php-format
 msgid "Your question in “%s” was answered"
 msgstr "تمت الإجابة عن سؤالك في «%s»"
@@ -2842,7 +3008,7 @@ msgstr "أضف عنوانًا للإعلان."
 #. translators: 1: course 2: title
 #. translators: 1: course 2: announcement title
 #: includes/courses/class-community.php:345
-#: includes/notifications/class-center.php:312
+#: includes/notifications/class-center.php:316
 #, php-format
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
@@ -2951,38 +3117,38 @@ msgstr "«%1$s» متاح الآن"
 msgid "New lessons are open in “%s”"
 msgstr "دروس جديدة متاحة في «%s»"
 
-#: includes/courses/class-enrolments.php:70
+#: includes/courses/class-enrolments.php:107
 msgid "Course or student not found."
 msgstr "لم يُعثر على الكورس أو الطالب."
 
-#: includes/courses/class-enrolments.php:82
+#: includes/courses/class-enrolments.php:119
 msgid "This is a paid course. Buy it to enrol."
 msgstr "هذا كورس مدفوع. اشترِه للتسجيل فيه."
 
 #. translators: %s: course titles
-#: includes/courses/class-enrolments.php:87
+#: includes/courses/class-enrolments.php:124
 #, php-format
 msgid "Finish these courses first: %s"
 msgstr "أنهِ هذه الكورسات أولًا: %s"
 
-#: includes/courses/class-enrolments.php:270
+#: includes/courses/class-enrolments.php:307
 msgid "You’re not enrolled in this course."
 msgstr "أنت غير مسجّل في هذا الكورس."
 
-#: includes/courses/class-enrolments.php:273
+#: includes/courses/class-enrolments.php:310
 msgid "Finish every lesson, exam and assignment to complete this course."
 msgstr "أنهِ كل الدروس والامتحانات والواجبات لإتمام هذا الكورس."
 
 #. translators: %s: date
-#: includes/courses/class-enrolments.php:350
-#: includes/courses/class-enrolments.php:359
+#: includes/courses/class-enrolments.php:387
+#: includes/courses/class-enrolments.php:396
 #, php-format
 msgid "Unlocks on %s"
 msgstr "يُفتح في %s"
 
 #. translators: %s: item title
-#: includes/courses/class-enrolments.php:375
-#: includes/courses/class-enrolments.php:386
+#: includes/courses/class-enrolments.php:412
+#: includes/courses/class-enrolments.php:423
 #, php-format
 msgid "Finish “%s” first"
 msgstr "أنهِ «%s» أولًا"
@@ -3003,7 +3169,7 @@ msgstr "حساب المدرّس الخاص بك موقوف مؤقتًا. توا�
 
 #. translators: %s: applicant
 #: includes/courses/class-instructors.php:180
-#: includes/notifications/class-center.php:592
+#: includes/notifications/class-center.php:596
 #, php-format
 msgid "New instructor application: %s"
 msgstr "طلب انضمام مدرّس جديد: %s"
@@ -3024,7 +3190,7 @@ msgstr ""
 
 #. translators: %s: site
 #: includes/courses/class-instructors.php:215
-#: includes/notifications/class-center.php:612
+#: includes/notifications/class-center.php:616
 #, php-format
 msgid "You can now teach on %s"
 msgstr "يمكنك الآن التدريس على %s"
@@ -3044,7 +3210,7 @@ msgstr ""
 "%2$s"
 
 #: includes/courses/class-instructors.php:263
-#: includes/notifications/class-center.php:613
+#: includes/notifications/class-center.php:617
 msgid "You can start teaching now."
 msgstr "يمكنك البدء في التدريس الآن."
 
@@ -3083,7 +3249,7 @@ msgstr "تمت الموافقة على الطلب. يمكن للمدرّس ال�
 
 #. translators: %s: site
 #: includes/courses/class-instructors.php:366
-#: includes/notifications/class-center.php:629
+#: includes/notifications/class-center.php:633
 #, php-format
 msgid "Your instructor application on %s"
 msgstr "طلبك للتدريس على %s"
@@ -3370,7 +3536,7 @@ msgstr[5] "%s كورس"
 #. translators: %s: number of students
 #. translators: %s: number
 #. translators: %s: students
-#: includes/courses/class-profiles.php:427 templates/admin/students.php:203
+#: includes/courses/class-profiles.php:427 templates/admin/students.php:206
 #: templates/course/single.php:96 templates/profile/instructor.php:69
 #, php-format
 msgid "%s student"
@@ -3885,24 +4051,6 @@ msgstr "لا يمكنك تصدير هذه النتائج."
 msgid "Attempt"
 msgstr "المحاولة"
 
-#: includes/exams/class-exam-admin.php:777 templates/admin/assignments.php:127
-#: templates/admin/certificates.php:144
-#: templates/admin/exam-question-reports.php:51
-#: templates/admin/exam-results-attempt.php:166
-#: templates/admin/exam-results.php:164 templates/admin/exam-results.php:502
-#: templates/admin/gradebook.php:66 templates/admin/memberships.php:254
-#: templates/admin/students.php:240 templates/dashboard/page.php:28
-#: templates/profile/instructor.php:29 templates/profile/student.php:82
-#: templates/profile/student.php:97
-msgid "Student"
-msgid_plural "Students"
-msgstr[0] "الطالب"
-msgstr[1] "طالب"
-msgstr[2] "طلاب"
-msgstr[3] "طلاب"
-msgstr[4] "طالبًا"
-msgstr[5] "طالب"
-
 #: includes/exams/class-exam-admin.php:777
 #: includes/settings/schema-strings.php:152
 #: templates/account/delete-public.php:53 templates/admin/campaigns.php:278
@@ -3918,7 +4066,7 @@ msgstr "البريد الإلكتروني"
 #: includes/exams/class-exam-admin.php:777
 #: includes/settings/schema-strings.php:153 templates/admin/campaigns.php:456
 #: templates/admin/exam-results-attempt.php:175 templates/admin/seo.php:558
-#: templates/admin/students.php:240 templates/auth/card.php:69
+#: templates/admin/students.php:246 templates/auth/card.php:69
 #: templates/exam/page.php:699 assets/js/exam-builder.js:912
 msgid "Phone"
 msgstr "الهاتف"
@@ -3940,12 +4088,6 @@ msgstr "رقم المحاولة"
 #: assets/js/exam-builder.js:1180
 msgid "Status"
 msgstr "الحالة"
-
-#: includes/exams/class-exam-admin.php:778 templates/admin/assignments.php:127
-#: templates/admin/exam-results.php:396 templates/dashboard/assignments.php:20
-#: templates/dashboard/exams.php:65 templates/dashboard/home.php:98
-msgid "Result"
-msgstr "النتيجة"
 
 #: includes/exams/class-exam-admin.php:779
 msgid "Out of"
@@ -4001,18 +4143,11 @@ msgstr "تعليق التقييم"
 msgid "Window leaves"
 msgstr "مرات مغادرة النافذة"
 
-#: includes/exams/class-exam-admin.php:824
-#: templates/admin/exam-results-attempt.php:152
-#: templates/admin/exam-results.php:149 templates/admin/exam-results.php:330
-#: templates/admin/exam-results.php:401
-msgid "Failed"
-msgstr "راسب"
-
-#: includes/exams/class-exam-admin.php:832 templates/admin/students.php:109
+#: includes/exams/class-exam-admin.php:832 templates/admin/students.php:112
 msgid "Yes"
 msgstr "نعم"
 
-#: includes/exams/class-exam-admin.php:832 templates/admin/students.php:109
+#: includes/exams/class-exam-admin.php:832 templates/admin/students.php:112
 msgid "No"
 msgstr "لا"
 
@@ -4593,6 +4728,7 @@ msgid "Site name and theme texts"
 msgstr "اسم الموقع ونصوص القالب"
 
 #: includes/i18n/class-content-admin.php:332 templates/admin/dashboard.php:272
+#: templates/admin/enrol.php:75
 msgid "(no title)"
 msgstr "(بدون عنوان)"
 
@@ -6907,122 +7043,122 @@ msgstr "تحديد الكل كمقروء"
 msgid "See all notifications"
 msgstr "عرض كل الإشعارات"
 
-#: includes/notifications/class-center.php:202
+#: includes/notifications/class-center.php:206
 msgid "Start learning whenever you’re ready."
 msgstr "ابدأ التعلّم متى كنت مستعدًا."
 
-#: includes/notifications/class-center.php:217
+#: includes/notifications/class-center.php:221
 msgid "Well done! The course stays open for review."
 msgstr "أحسنت! يبقى الكورس متاحًا للمراجعة."
 
 #. translators: %s: exam
-#: includes/notifications/class-center.php:237
+#: includes/notifications/class-center.php:241
 #, php-format
 msgid "Your answers in “%s” were graded"
 msgstr "تم تصحيح إجاباتك في «%s»"
 
 #. translators: %s: exam
-#: includes/notifications/class-center.php:239
+#: includes/notifications/class-center.php:243
 #, php-format
 msgid "Your result in “%s”"
 msgstr "نتيجتك في «%s»"
 
 #. translators: 1: percent 2: passed or not
-#: includes/notifications/class-center.php:241
+#: includes/notifications/class-center.php:245
 #, php-format
 msgid "Score: %1$s%%. %2$s"
 msgstr "الدرجة: %1$s%%. %2$s"
 
 #. translators: 1: points 2: total points
-#: includes/notifications/class-center.php:263
+#: includes/notifications/class-center.php:267
 #, php-format
 msgid "%1$s of %2$s points."
 msgstr "%1$s من %2$s درجة."
 
 #. translators: %s: course
-#: includes/notifications/class-center.php:281
+#: includes/notifications/class-center.php:285
 #, php-format
 msgid "Your certificate for “%s” is ready"
 msgstr "شهادتك في «%s» جاهزة"
 
 #. translators: %s: certificate code
-#: includes/notifications/class-center.php:283
+#: includes/notifications/class-center.php:287
 #, php-format
 msgid "Certificate ID: %s"
 msgstr "رقم الشهادة: %s"
 
 #. translators: %s: order number
-#: includes/notifications/class-center.php:374
+#: includes/notifications/class-center.php:378
 #, php-format
 msgid "Payment received for order #%s"
 msgstr "تم استلام الدفع للطلب رقم %s"
 
 #. translators: 1: amount 2: courses
-#: includes/notifications/class-center.php:376
+#: includes/notifications/class-center.php:380
 #, php-format
 msgid "%1$s · %2$s"
 msgstr "%1$s · %2$s"
 
-#: includes/notifications/class-center.php:392
+#: includes/notifications/class-center.php:396
 msgid "membership"
 msgstr "العضوية"
 
 #. translators: 1: date 2: amount
-#: includes/notifications/class-center.php:396
+#: includes/notifications/class-center.php:400
 #, php-format
 msgid "It renews on %1$s. %2$s"
 msgstr "تتجدد في %1$s. %2$s"
 
 #. translators: %s: membership name
-#: includes/notifications/class-center.php:399
+#: includes/notifications/class-center.php:403
 #, php-format
 msgid "Your %s renews soon"
 msgstr "يقترب موعد تجديد %s"
 
 #. translators: %s: subscription number
-#: includes/notifications/class-center.php:425
+#: includes/notifications/class-center.php:429
 #, php-format
 msgid "subscription #%s"
 msgstr "الاشتراك رقم %s"
 
 #. translators: %s: subscription number
-#: includes/notifications/class-center.php:443
+#: includes/notifications/class-center.php:447
 #, php-format
 msgid "Your subscription #%s was renewed"
 msgstr "تم تجديد اشتراكك رقم %s"
 
-#: includes/notifications/class-center.php:444
+#: includes/notifications/class-center.php:448
 msgid "Your courses stay open."
 msgstr "تبقى كورساتك متاحة."
 
 #. translators: 1: order number 2: course titles
-#: includes/notifications/class-center.php:525
+#: includes/notifications/class-center.php:529
 #: includes/payments/class-order-notice.php:84
 #, php-format
 msgid "New course order #%1$s: %2$s"
 msgstr "طلب كورس جديد رقم %1$s: %2$s"
 
 #. translators: %s: buyer
-#: includes/notifications/class-center.php:527
+#: includes/notifications/class-center.php:531
 #, php-format
 msgid "Bought by %s"
 msgstr "اشتراه %s"
 
 #. translators: 1: instructor 2: amount
-#: includes/notifications/class-center.php:549
+#: includes/notifications/class-center.php:553
 #: includes/payments/class-marketplace.php:751
 #, php-format
 msgid "Withdrawal request: %1$s, %2$s"
 msgstr "طلب سحب: %1$s، %2$s"
 
 #. translators: 1: amount 2: status
-#: includes/notifications/class-center.php:571
+#: includes/notifications/class-center.php:575
 #: includes/payments/class-marketplace.php:811
 #, php-format
 msgid "Withdrawal of %1$s: %2$s"
 msgstr "سحب %1$s: %2$s"
 
-#: includes/notifications/class-center.php:630
+#: includes/notifications/class-center.php:634
 msgid ""
 "The team looked at your application and can’t accept it for now. You can "
 "keep learning with your account as before."
@@ -7946,7 +8082,7 @@ msgstr "محمي"
 
 #. translators: %s: student or certificate code
 #: includes/protection/class-watermark.php:86
-#: includes/protection/class-watermark.php:99 templates/admin/students.php:225
+#: includes/protection/class-watermark.php:99 templates/admin/students.php:231
 #: templates/exam/page.php:328
 #, php-format
 msgid "ID %s"
@@ -8760,12 +8896,6 @@ msgstr "لم يُضبط أي كود تحليلات"
 #: includes/seo/class-seo-admin.php:739
 msgid "Add Google Analytics, Tag Manager, Yandex Metrica or Clarity."
 msgstr "أضف Google Analytics أو Tag Manager أو Yandex Metrica أو Clarity."
-
-#: includes/seo/class-seo-admin.php:741 templates/admin/seo.php:596
-#: templates/admin/translations-texts.php:58
-#: templates/dashboard/settings.php:95 templates/dashboard/settings.php:112
-msgid "Add"
-msgstr "إضافة"
 
 #: includes/seo/class-seo-admin.php:777
 msgid "Connected through Site Kit by Google"
@@ -9725,7 +9855,8 @@ msgid ""
 msgstr ""
 "بيع الكورسات والعضويات عبر WooCommerce، والعملة التي تُعرض بها الأسعار."
 
-#: includes/settings/schema-strings.php:228 templates/admin/seo.php:215
+#: includes/settings/schema-strings.php:228 templates/admin/enrol.php:107
+#: templates/admin/seo.php:215
 msgid "Options"
 msgstr "الخيارات"
 
@@ -10217,8 +10348,8 @@ msgstr ""
 "والكورسات والطلاب والتقييم. خيار «خاص» يوقف هذه الصفحات."
 
 #: includes/settings/schema-strings.php:339 templates/admin/courses.php:30
-#: templates/admin/courses.php:81 assets/js/course-builder.js:124
-#: assets/js/course-builder.js:217
+#: templates/admin/courses.php:81 templates/admin/enrol.php:21
+#: assets/js/course-builder.js:124 assets/js/course-builder.js:217
 msgid "Private"
 msgstr "خاص"
 
@@ -13884,18 +14015,19 @@ msgid "View"
 msgstr "عرض"
 
 #: templates/admin/campaigns.php:34 templates/admin/courses.php:78
-#: templates/admin/exams.php:219 templates/admin/live.php:326
-#: templates/admin/memberships.php:123 assets/js/course-builder.js:124
-#: assets/js/course-builder.js:320 assets/js/course-builder.js:621
-#: assets/js/course-builder.js:729 assets/js/exam-builder.js:579
-#: assets/js/exam-builder.js:763 assets/js/exam-builder.js:829
-#: assets/js/exam-builder.js:1180 assets/js/exam-builder.js:1225
+#: templates/admin/enrol.php:19 templates/admin/exams.php:219
+#: templates/admin/live.php:326 templates/admin/memberships.php:123
+#: assets/js/course-builder.js:124 assets/js/course-builder.js:320
+#: assets/js/course-builder.js:621 assets/js/course-builder.js:729
+#: assets/js/exam-builder.js:579 assets/js/exam-builder.js:763
+#: assets/js/exam-builder.js:829 assets/js/exam-builder.js:1180
+#: assets/js/exam-builder.js:1225
 msgid "Draft"
 msgstr "مسودة"
 
 #: templates/admin/campaigns.php:35 templates/admin/courses.php:29
-#: templates/admin/courses.php:80 assets/js/course-builder.js:124
-#: assets/js/course-builder.js:897
+#: templates/admin/courses.php:80 templates/admin/enrol.php:22
+#: assets/js/course-builder.js:124 assets/js/course-builder.js:897
 msgid "Scheduled"
 msgstr "مجدول"
 
@@ -14360,7 +14492,7 @@ msgid "Search certificates"
 msgstr "البحث في الشهادات"
 
 #: templates/admin/certificates.php:57 templates/admin/instructors.php:205
-#: templates/admin/students.php:207
+#: templates/admin/students.php:210
 msgid "Search"
 msgstr "بحث"
 
@@ -14932,6 +15064,119 @@ msgstr ""
 msgid "Yes, delete the demo content listed above."
 msgstr "نعم، احذف المحتوى التجريبي المذكور أعلاه."
 
+#: templates/admin/enrol.php:20 templates/dashboard/home.php:109
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+#: templates/admin/enrol.php:44 templates/admin/enrol.php:118
+#: templates/admin/students.php:212
+msgid "Enrol students"
+msgstr "تسجيل طلاب"
+
+#: templates/admin/enrol.php:55
+msgid "What to do"
+msgstr "المطلوب"
+
+#: templates/admin/enrol.php:57 templates/admin/enrol.php:58
+msgid "Action"
+msgstr "الإجراء"
+
+#: templates/admin/enrol.php:57 templates/admin/enrol.php:63
+msgid ""
+"Students get the courses right away, free of charge, whatever the price."
+msgstr "يحصل الطلاب على الكورسات فورًا ومجانًا، مهما كان سعرها."
+
+#: templates/admin/enrol.php:59
+msgid "Enrol"
+msgstr "تسجيل"
+
+#: templates/admin/enrol.php:64
+msgid ""
+"Their access ends. Their progress is kept, so enrolling them again brings it"
+" back."
+msgstr ""
+"ينتهي وصولهم. يبقى تقدّمهم محفوظًا، فإذا سجّلتهم مرة أخرى يعود كما كان."
+
+#: templates/admin/enrol.php:68 templates/admin/gradebook.php:46
+#: templates/admin/instructors.php:112 templates/course/archive.php:177
+msgid "No courses yet"
+msgstr "لا توجد كورسات بعد"
+
+#: templates/admin/enrol.php:70
+msgid "Filter courses"
+msgstr "تصفية الكورسات"
+
+#: templates/admin/enrol.php:85
+msgid ""
+"Find students who have accounts, paste a list, or upload a CSV file. You can"
+" mix them."
+msgstr ""
+"ابحث عن طلاب لديهم حسابات، أو الصق قائمة، أو ارفع ملف CSV. يمكنك الجمع "
+"بينها."
+
+#: templates/admin/enrol.php:87 templates/admin/enrol.php:92
+msgid "Find students"
+msgstr "البحث عن طلاب"
+
+#: templates/admin/enrol.php:88 templates/admin/enrol.php:96
+msgid "Paste a list"
+msgstr "لصق قائمة"
+
+#: templates/admin/enrol.php:89 templates/admin/enrol.php:101
+msgid "CSV file"
+msgstr "ملف CSV"
+
+#: templates/admin/enrol.php:92 templates/admin/students.php:209
+msgid "Name, email or phone"
+msgstr "الاسم أو البريد أو الهاتف"
+
+#: templates/admin/enrol.php:97
+msgid ""
+"One student per line: an email or a phone number, and a name after a comma "
+"if you like."
+msgstr "طالب في كل سطر: بريد إلكتروني أو رقم هاتف، واسم بعد فاصلة إن أردت."
+
+#: templates/admin/enrol.php:98
+msgid "Add to the list"
+msgstr "إضافة إلى القائمة"
+
+#: templates/admin/enrol.php:102
+msgid ""
+"One student per row, with an email or a phone number and, if you like, a "
+"name. A first row with column titles is skipped. Save a sheet from Excel or "
+"Google Sheets as CSV."
+msgstr ""
+"طالب في كل صف، ببريد إلكتروني أو رقم هاتف، واسم إن أردت. يُتجاوز الصف الأول "
+"إذا كان فيه عناوين الأعمدة. احفظ الجدول من Excel أو Google Sheets بصيغة CSV."
+
+#: templates/admin/enrol.php:109 templates/admin/enrol.php:110
+msgid "Make accounts for new emails"
+msgstr "إنشاء حسابات للبريد الجديد"
+
+#: templates/admin/enrol.php:109
+msgid ""
+"An email with no account gets one. The student receives an email with a link"
+" to set a password. A phone number alone can’t make an account."
+msgstr ""
+"يُنشأ حساب لكل بريد ليس له حساب، ويصل للطالب بريد فيه رابط لتعيين كلمة "
+"المرور. رقم الهاتف وحده لا يكفي لإنشاء حساب."
+
+#: templates/admin/enrol.php:113 templates/admin/enrol.php:114
+msgid "Tell the students"
+msgstr "إبلاغ الطلاب"
+
+#: templates/admin/enrol.php:113
+msgid ""
+"The email, WhatsApp message and app notification turned on in Settings › "
+"Notifications. Instructors aren’t emailed for each student."
+msgstr ""
+"البريد ورسالة WhatsApp وإشعار التطبيق المفعّلة في الإعدادات › الإشعارات. لا "
+"يصل المدرّسين بريد عن كل طالب."
+
+#: templates/admin/enrol.php:118
+msgid "Remove students"
+msgstr "إزالة طلاب"
+
 #: templates/admin/exam-question-reports.php:48
 msgid "No reports here"
 msgstr "لا توجد بلاغات هنا"
@@ -15495,11 +15740,6 @@ msgstr "الامتحانات %1$s%% · الواجبات %2$s%%"
 msgid "Grade scale and weights"
 msgstr "سلّم التقديرات والأوزان"
 
-#: templates/admin/gradebook.php:46 templates/admin/instructors.php:112
-#: templates/course/archive.php:177
-msgid "No courses yet"
-msgstr "لا توجد كورسات بعد"
-
 #: templates/admin/gradebook.php:46
 msgid "Grades show here once a course has students."
 msgstr "تظهر الدرجات هنا عندما يصبح للكورس طلاب."
@@ -15549,7 +15789,7 @@ msgstr "موقوف"
 msgid "Course author"
 msgstr "كاتب الكورس"
 
-#: templates/admin/instructors.php:68 templates/admin/students.php:82
+#: templates/admin/instructors.php:68 templates/admin/students.php:85
 msgid "Edit profile"
 msgstr "تعديل الملف الشخصي"
 
@@ -15610,7 +15850,7 @@ msgstr[5] "%1$s من %2$d تقييم"
 
 #. translators: 1: rating 2: reviews
 #: templates/admin/instructors.php:100 templates/admin/instructors.php:219
-#: templates/admin/students.php:107 templates/admin/students.php:240
+#: templates/admin/students.php:110 templates/admin/students.php:246
 #: templates/admin/team.php:272 templates/dashboard/membership.php:75
 msgid "Joined"
 msgstr "تاريخ الانضمام"
@@ -18136,123 +18376,123 @@ msgstr "حُظر رمز الدخول (طلبات كثيرة)"
 msgid "Wrong sign-in code"
 msgstr "رمز دخول خاطئ"
 
-#: templates/admin/students.php:86
+#: templates/admin/students.php:83
+msgid "Add to courses"
+msgstr "إضافة إلى كورسات"
+
+#: templates/admin/students.php:89
 msgid "Sign this student out on every device?"
 msgstr "تسجيل خروج هذا الطالب من كل الأجهزة؟"
 
-#: templates/admin/students.php:86
+#: templates/admin/students.php:89
 msgid "Sign out everywhere"
 msgstr "تسجيل الخروج من كل الأجهزة"
 
-#: templates/admin/students.php:103 templates/admin/students.php:256
+#: templates/admin/students.php:106 templates/admin/students.php:262
 msgid "Needs a look"
 msgstr "يحتاج إلى مراجعة"
 
-#: templates/admin/students.php:106 templates/admin/students.php:217
+#: templates/admin/students.php:109 templates/admin/students.php:223
 msgid "Watermark ID"
 msgstr "رقم العلامة المائية"
 
-#: templates/admin/students.php:108
+#: templates/admin/students.php:111
 msgid "Active devices"
 msgstr "الأجهزة النشطة"
 
-#: templates/admin/students.php:109
+#: templates/admin/students.php:112
 msgid "Phone verified"
 msgstr "الهاتف مؤكَّد"
 
-#: templates/admin/students.php:114 templates/admin/students.php:240
+#: templates/admin/students.php:117 templates/admin/students.php:246
 #: templates/dashboard/settings.php:190
 msgid "Devices"
 msgstr "الأجهزة"
 
 #. translators: %d: limit
-#: templates/admin/students.php:114
+#: templates/admin/students.php:117
 #, php-format
 msgid "Limit %d"
 msgstr "الحد %d"
 
-#: templates/admin/students.php:116
+#: templates/admin/students.php:119
 msgid "Not signed in anywhere"
 msgstr "غير مسجّل الدخول على أي جهاز"
 
-#: templates/admin/students.php:116
+#: templates/admin/students.php:119
 msgid "Devices show here while the student is signed in."
 msgstr "تظهر الأجهزة هنا ما دام الطالب مسجّلًا دخوله."
 
 #. translators: %s: time ago
-#: templates/admin/students.php:123
+#: templates/admin/students.php:126
 #, php-format
 msgid "active %s"
 msgstr "نشط %s"
 
-#: templates/admin/students.php:126 templates/dashboard/page.php:72
+#: templates/admin/students.php:129 templates/dashboard/page.php:72
 #: templates/dashboard/settings.php:212
 msgid "Sign out"
 msgstr "تسجيل الخروج"
 
-#: templates/admin/students.php:137
+#: templates/admin/students.php:140
 msgid "Sign-in and protection activity"
 msgstr "نشاط الدخول والحماية"
 
-#: templates/admin/students.php:139
+#: templates/admin/students.php:142
 msgid "Nothing recorded yet."
 msgstr "لم يُسجَّل شيء بعد."
 
-#: templates/admin/students.php:146
+#: templates/admin/students.php:149
 msgid "Sign-in code not delivered"
 msgstr "لم يصل رمز الدخول"
 
-#: templates/admin/students.php:206
-msgid "Name, email or phone"
-msgstr "الاسم أو البريد أو الهاتف"
-
-#: templates/admin/students.php:206
+#: templates/admin/students.php:209
 msgid "Search students"
 msgstr "البحث في الطلاب"
 
-#: templates/admin/students.php:214
+#: templates/admin/students.php:220
 msgid "Found a leaked screenshot or file?"
 msgstr "وجدت لقطة شاشة أو ملفًا مسرّبًا؟"
 
-#: templates/admin/students.php:214
+#: templates/admin/students.php:220
 msgid ""
 "Type the ID printed in its watermark (for example 5-2B1IK0) to see which "
 "student it belongs to."
 msgstr ""
 "اكتب الرقم المطبوع في علامته المائية (مثلًا 5-2B1IK0) لتعرف الطالب صاحبه."
 
-#: templates/admin/students.php:218
+#: templates/admin/students.php:224
 msgid "Find student"
 msgstr "ابحث عن الطالب"
 
 #. translators: %s: student or certificate code
-#: templates/admin/students.php:226
+#: templates/admin/students.php:232
 msgid "Genuine ID"
 msgstr "رقم صحيح"
 
-#: templates/admin/students.php:229
+#: templates/admin/students.php:235
 msgid ""
 "No student has this ID. Check the characters, or the mark may have been "
 "edited."
 msgstr "لا يوجد طالب بهذا الرقم. راجع الحروف، أو ربما عُدّلت العلامة."
 
-#: templates/admin/students.php:236
+#: templates/admin/students.php:242
 msgid "No students match"
 msgstr "لا يوجد طلاب مطابقون"
 
-#: templates/admin/students.php:236
+#: templates/admin/students.php:242
 msgid "No students yet"
 msgstr "لا يوجد طلاب بعد"
 
-#: templates/admin/students.php:236
+#: templates/admin/students.php:242
 msgid "Try part of the name, the email, or the phone number."
 msgstr "جرّب جزءًا من الاسم، أو البريد الإلكتروني، أو رقم الهاتف."
 
-#: templates/admin/students.php:236
+#: templates/admin/students.php:242
 msgid "Students appear here after they create an account."
 msgstr "يظهر الطلاب هنا بعد إنشاء حساباتهم."
 
-#: templates/admin/students.php:240
+#: templates/admin/students.php:246
 msgid "Last active"
 msgstr "آخر نشاط"
 
@@ -19597,10 +19837,6 @@ msgstr "تظهر هنا درجات واجباتك وامتحاناتك."
 #: templates/dashboard/home.php:98
 msgid "Item"
 msgstr "العنصر"
-
-#: templates/dashboard/home.php:109
-msgid "Pending"
-msgstr "قيد الانتظار"
 
 #: templates/dashboard/home.php:113
 msgid "Pass"

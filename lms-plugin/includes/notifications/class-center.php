@@ -32,6 +32,7 @@ namespace YallaLMS\Notifications;
 use YallaLMS\Core\Installer;
 use YallaLMS\Courses\Learning;
 use YallaLMS\Courses\Dashboard;
+use YallaLMS\Courses\Enrolments;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -79,6 +80,9 @@ final class Center {
 	 */
 	private function for_user( $method, $who ) {
 		return function ( ...$args ) use ( $method, $who ) {
+			if ( 'enrolled' === $method && Enrolments::quiet() ) {
+				return; // An admin enrolled students and chose not to tell them.
+			}
 			$uid = is_int( $who ) ? (int) ( $args[ $who ] ?? 0 ) : (int) ( is_array( $args[0] ?? null ) ? ( $args[0][ $who ] ?? 0 ) : 0 );
 			$sw  = $uid && function_exists( 'switch_to_user_locale' ) && switch_to_user_locale( $uid );
 			try {

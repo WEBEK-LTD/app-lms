@@ -1,5 +1,16 @@
 # Yalla LMS changelog
 
+## 1.4.16
+
+- **Enrol many students at once.** Yalla Admin › Students › Enrol students (administrators):
+  - choose one or more courses, then the students: find them by name, email or phone, paste a list (one per line: an email or phone, and a name after a comma), or upload a CSV file; the three can be mixed, and a student is in the list once;
+  - an email with no account gets one (a switch, on by default): the student receives WordPress's email with a link to set a password; a phone number alone can't make an account;
+  - "Tell the students" (on by default) sends the enrolment email, WhatsApp message and app notification turned on in Settings › Notifications; off, nothing is sent. Instructors aren't emailed for each student of a bulk change;
+  - "Remove" ends the access to the chosen courses, after a confirmation; the progress is kept, so enrolling the student again brings it back;
+  - the list is sent in batches of 50, with a report (enrolled, already enrolled, new account, removed, no account, not an email or phone number) that can be downloaded as CSV. If the site stops answering, the people done so far stay done and the rest stay in the list;
+  - "Add to courses" on a student's page opens the screen with that student in the list.
+  - Enrolments made here are recorded with the source "manual". The filter yalla_lms_can_bulk_enrol decides who may use the screen.
+
 ## 1.4.15
 
 - **Works with Site Kit by Google.** With Site Kit on the site, Yalla SEO reads the Google Analytics and Tag Manager IDs Site Kit is set up with (it never changes Site Kit's settings):

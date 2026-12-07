@@ -15,6 +15,43 @@ final class Enrolments {
 
 	const ACTIVE = array( 'active', 'completed' );
 
+	/** @var bool While true (an admin's bulk change with notifications off), students aren't told. */
+	private static $quiet = false;
+
+	/** @var bool While true (an admin's bulk change), the course team isn't emailed once per student. */
+	private static $bulk = false;
+
+	/** Whether students are left untold right now (see as_bulk()). */
+	public static function quiet() {
+		return self::$quiet;
+	}
+
+	/** Whether an admin's bulk change is running (see as_bulk()). */
+	public static function bulk() {
+		return self::$bulk;
+	}
+
+	/**
+	 * Runs an admin's bulk change: no per-student emails to the course team, and with
+	 * $notify false no email, WhatsApp, bell or app notification to the students either.
+	 *
+	 * @param callable $work   The work.
+	 * @param bool     $notify Whether students are told.
+	 * @return mixed What $fn returns.
+	 */
+	public static function as_bulk( callable $work, $notify ) {
+		$q           = self::$quiet;
+		$b           = self::$bulk;
+		self::$quiet = ! $notify;
+		self::$bulk  = true;
+		try {
+			return $work();
+		} finally {
+			self::$quiet = $q;
+			self::$bulk  = $b;
+		}
+	}
+
 	private static function t( $name ) {
 		return Installer::table( $name );
 	}
