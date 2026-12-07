@@ -132,6 +132,15 @@ export function NewContractForm({ templates, account }: { templates: TemplateCho
           small
         />
       </div>
+      <p className="m-0 rounded-xl bg-ivory px-4 py-3 text-[13px]">
+        An account with a paid subscription (or a subscriber&apos;s email) gets its automatic contract, made from its services and sent at once: the template and the fields below aren&apos;t used, only the note.
+      </p>
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="f-note" className="text-sm font-semibold">
+          Note for a subscriber&apos;s contract (optional)
+        </label>
+        <textarea id="f-note" name="note" maxLength={1000} defaultValue={v.note ?? ""} className={area} />
+      </div>
       <TemplateSelect templates={templates} value={v.template ?? templates[0]?.id ?? ""} error={state.errors?.template} />
       <ContractFields values={v} errors={state.errors} />
       <SubmitButton className="h-10 w-fit px-5">Create the draft</SubmitButton>

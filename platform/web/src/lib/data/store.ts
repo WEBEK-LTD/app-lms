@@ -265,7 +265,7 @@ import type { PaymentRefund, RefundKind } from "./types";
 import type { MediaFile, MediaFilePatch, MediaKind, MediaStatus, StoragePack, StoragePackPatch } from "./types";
 import type { AddonTaskStatus, AppAddon, AppAddonPatch } from "../addons/types";
 import type { YallaCode, YallaCodePatch, YallaCodeSite, YallaDownload, YallaEntitlement, YallaGrant, YallaProduct, YallaSiteBind } from "../yalla/types";
-import type { Contract, ContractCode, ContractEvent, ContractFilter, ContractSignature, ContractStatus, ContractTemplate, ContractTemplateReview, ContractVersion, ContractVersionStatus } from "../contracts/types";
+import type { Contract, ContractCode, ContractEvent, ContractFilter, ContractSignature, ContractStatus, ContractSync, ContractTemplate, ContractTemplateReview, ContractVersion, ContractVersionStatus } from "../contracts/types";
 // 10.7 Listings
 // 58 Yallapp Business
 import type { OwnerDevice, OwnerDevicePatch } from "./types";
@@ -1978,12 +1978,14 @@ export interface DataStore {
   /** A new contract with its first version (a draft). */
   createContract(contract: Contract, version: ContractVersion): Promise<void>;
   getContract(id: string): Promise<Contract | null>;
+  /** 254 The account's automatic contract (one per account), or null. */
+  getAutoContract(clientId: string): Promise<Contract | null>;
   /** By its number (the PDF's QR check page). */
   getContractByNumber(number: string): Promise<Contract | null>;
   /** Newest change first; at most `limit` (default 500). */
   listContracts(filter: ContractFilter): Promise<Contract[]>;
   /** The contract's state as the lists show it. */
-  updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail">>): Promise<void>;
+  updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail" | "note">>): Promise<void>;
   /** Oldest first. */
   listContractVersions(contractId: string): Promise<ContractVersion[]>;
   getContractVersion(id: string): Promise<ContractVersion | null>;
@@ -2021,6 +2023,20 @@ export interface DataStore {
   markContractsAccountDeleted(clientId: string, now: Date): Promise<string[]>;
   /** Deletes the contracts of accounts deleted before `before`, with their versions, signatures, codes and events; how many. */
   deleteContractsOfDeletedAccounts(before: Date): Promise<number>;
+  /**
+   * 254 The account's automatic contract is due at `dueAt`: a new row, or
+   * the earlier of the two times (changes in a row make one version; a
+   * failed one is tried again sooner).
+   */
+  requestContractSync(clientId: string, dueAt: Date, now: Date): Promise<void>;
+  /** 254 The rows due at `now`, the oldest first. */
+  listDueContractSyncs(now: Date, limit: number): Promise<ContractSync[]>;
+  /** 254 Every row (the admin's "needs attention": those with an error). */
+  listContractSyncs(): Promise<ContractSync[]>;
+  getContractSync(clientId: string): Promise<ContractSync | null>;
+  deleteContractSync(clientId: string): Promise<void>;
+  /** 254 A failed try: its error, and when to try again. */
+  failContractSync(clientId: string, error: string, nextDue: Date, now: Date): Promise<void>;
   /** Oldest first. */
   listContractEvents(contractId: string): Promise<ContractEvent[]>;
 

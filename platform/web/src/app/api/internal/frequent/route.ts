@@ -12,6 +12,8 @@ import { fetchWaitingPhotos } from "@/lib/market/photos";
 import { safeFetcher } from "@/lib/net/safe-fetch";
 import { errorResponse, hasBearerToken, json } from "@/lib/http";
 import { runFrequentJobs } from "@/lib/jobs/frequent";
+import { runDueContractSyncs } from "@/lib/contracts/auto";
+import { contractDeps } from "@/lib/contracts/auto-env";
 import { communityDeps } from "@/lib/community/deps";
 import { runEventReminders } from "@/lib/community/engage/events";
 import { runRekey } from "@/lib/jobs/rekey";
@@ -99,7 +101,12 @@ export async function POST(request: Request): Promise<Response> {
       console.error("[community] event reminders", error instanceof Error ? error.message : String(error));
       return null;
     });
-    return { ...jobs, watch, rekey: rekey && { moved: rekey.moved, failed: rekey.failed, done: rekey.done }, integrations, pendingPayments, productPhotos, communityEvents };
+    // 254 Automatic contracts due (their wait after a payment is over, or a failed one tried again).
+    const contracts = await runDueContractSyncs(contractDeps(store, now)).catch((error: unknown) => {
+      console.error("[contracts] automatic", error instanceof Error ? error.message : String(error));
+      return null;
+    });
+    return { ...jobs, watch, rekey: rekey && { moved: rekey.moved, failed: rekey.failed, done: rekey.done }, integrations, pendingPayments, productPhotos, communityEvents, contracts };
   });
   return json(report);
 }
