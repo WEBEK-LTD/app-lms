@@ -135,10 +135,11 @@ abstract final class Space {
 }
 
 abstract final class Corner {
-  static const chip = 12.0;
-  static const card = 22.0;
-  static const panel = 28.0;
-  static const sheet = 34.0;
+  static const chip = 10.0;
+  static const card = 16.0;
+  static const panel = 20.0;
+  static const sheet = 26.0;
+  static const button = 14.0;
 }
 
 extension PaletteOf on BuildContext {

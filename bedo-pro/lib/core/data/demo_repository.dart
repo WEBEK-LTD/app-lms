@@ -1,11 +1,19 @@
+import 'dart:async';
+
 import 'models.dart';
 import 'repository.dart';
 
 /// The academy as the app shows it without a server: the Australian Dental
 /// Academy's own courses and words (its WDA website), on its own photos.
 /// Used by screenshots, the tests, and `--dart-define=BEDO_DEMO=true`.
+enum DemoMode { normal, loading, offline, empty }
+
 class DemoRepository implements Repository {
-  DemoRepository({this.signedIn = true, bool Function()? arabic, this.latency = Duration.zero}) : _arabic = arabic ?? (() => false);
+  DemoRepository({this.signedIn = true, bool Function()? arabic, this.latency = Duration.zero, this.mode = DemoMode.normal})
+    : _arabic = arabic ?? (() => false);
+
+  /// For the screenshots of each state: everything loading, the phone offline, or nothing yet.
+  final DemoMode mode;
 
   bool signedIn;
   final bool Function() _arabic;
@@ -14,9 +22,13 @@ class DemoRepository implements Repository {
   final Set<int> _done = {};
 
   Future<T> _later<T>(T Function() v) async {
+    if (mode == DemoMode.loading) return Completer<T>().future;
     if (latency > Duration.zero) await Future<void>.delayed(latency);
+    if (mode == DemoMode.offline) throw const ApiProblem('offline');
     return v();
   }
+
+  bool get _empty => mode == DemoMode.empty;
 
   String _t(String en, String ar) => arabic ? ar : en;
 
@@ -219,7 +231,7 @@ class DemoRepository implements Repository {
 
   @override
   Future<List<MyCourse>> myCourses({bool completed = false}) => _later(() {
-    if (!signedIn) return const [];
+    if (!signedIn || _empty) return const [];
     if (completed) {
       return [MyCourse(course: _find(106), percent: 100, done: 14, total: 14, completed: true)];
     }
@@ -260,7 +272,7 @@ class DemoRepository implements Repository {
 
   @override
   Future<List<Notice>> notifications() => _later(
-    () => signedIn
+    () => signedIn && !_empty
         ? [
             Notice(
               id: 1,
@@ -290,7 +302,7 @@ class DemoRepository implements Repository {
 
   @override
   Future<LiveSession?> nextLive() => _later(
-    () => signedIn
+    () => signedIn && !_empty
         ? LiveSession(
             id: 9,
             title: _t('Roleplays with your lecturers', 'لعب أدوار مع محاضريك'),
@@ -301,7 +313,8 @@ class DemoRepository implements Repository {
         : null,
   );
 
-  static Student get demoStudent => const Student(id: 7, name: 'Lina Haddad', email: 'lina@example.com');
+  static const demoStudent = Student(id: 7, name: 'Lina Haddad', email: 'lina@example.com');
+  Student _student = demoStudent;
 
   @override
   Future<Student> signIn(String email, String password) => _later(() {
@@ -311,10 +324,72 @@ class DemoRepository implements Repository {
   });
 
   @override
-  Future<Student?> restore() => _later(() => signedIn ? demoStudent : null);
+  Future<Student?> restore() async => signedIn ? _student : null;
 
   @override
   Future<void> signOut() => _later(() => signedIn = false);
+
+  @override
+  Future<CodeRequest> requestCode(String email) => _later(() => CodeRequest(id: 'demo', email: email.trim()));
+
+  @override
+  Future<Verified> verifyCode(CodeRequest request, String code, {bool reset = false}) => _later(() {
+    if (code.length != request.length) throw const ApiProblem('invalid_code');
+    if (reset) return const Verified(resetToken: 'demo-reset');
+    return const Verified(signupToken: 'demo-signup');
+  });
+
+  @override
+  Future<Student> register(String signupToken, {required String name, required String password}) => _later(() {
+    signedIn = true;
+    _student = Student(id: 7, name: name.trim(), email: 'lina@example.com');
+    return _student;
+  });
+
+  @override
+  Future<Student> resetPassword(String resetToken, String password) => _later(() {
+    signedIn = true;
+    return _student;
+  });
+
+  @override
+  Future<Student> updateProfile({required String name, String? email}) =>
+      _later(() => _student = Student(id: 7, name: name.trim(), email: email ?? _student.email));
+
+  @override
+  Future<void> changePassword(String current, String next) => _later(() {
+    if (current.isEmpty) throw const ApiProblem('invalid_credentials');
+  });
+
+  @override
+  Future<List<DeviceInfo>> devices() => _later(
+    () => [
+      DeviceInfo(id: 'a', name: 'iPhone 15', platform: 'ios', lastSeen: DateTime(2026, 12, 7, 18), current: true),
+      if (!_removed.contains('b')) DeviceInfo(id: 'b', name: 'Galaxy Tab S9', platform: 'android', lastSeen: DateTime(2026, 12, 3, 21, 40)),
+    ],
+  );
+
+  final Set<String> _removed = {};
+
+  @override
+  Future<void> removeDevice(String id) => _later(() => _removed.add(id));
+
+  @override
+  Future<List<Certificate>> certificates() => _later(
+    () => signedIn && !_empty
+        ? [
+            Certificate(
+              courseId: 106,
+              title: _t('Endodontics I: Access to Obturation', 'علاج الجذور 1: من الوصول إلى الحشو'),
+              url: 'https://australiandentalacademy.com/dashboard/',
+              issued: DateTime(2026, 11, 14),
+            ),
+          ]
+        : const [],
+  );
+
+  @override
+  Future<void> deleteAccount() => _later(() => signedIn = false);
 
   @override
   Future<Uri> signedInPage(Uri page, {bool appView = true}) async => page;

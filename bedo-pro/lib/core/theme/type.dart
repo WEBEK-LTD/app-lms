@@ -69,7 +69,7 @@ ThemeData buildTheme(Palette p, {required bool arabic}) {
     useMaterial3: true,
     brightness: p.isDark ? Brightness.dark : Brightness.light,
     fontFamily: family,
-    scaffoldBackgroundColor: p.ground,
+    scaffoldBackgroundColor: Colors.transparent,
     colorScheme: ColorScheme(
       brightness: p.isDark ? Brightness.dark : Brightness.light,
       primary: p.isDark ? Brand.skyOnNavy : Brand.navy,

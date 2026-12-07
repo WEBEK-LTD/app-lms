@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:bedo_pro/app.dart';
@@ -24,6 +25,7 @@ Future<void> openAt(
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
   await tester.pumpWidget(
     ProviderScope(
+      retry: noRetry,
       overrides: [
         configProvider.overrideWithValue(
           AppConfig(demo: true, siteUrl: 'https://australiandentalacademy.com', demoSignedIn: signedIn, locale: Locale(lang), themeMode: theme, start: at),
@@ -53,6 +55,21 @@ const screens = {
   'welcome': '/welcome',
   'sign-in': '/sign-in',
   'launch': '/launch?hold=1',
+  'create account': '/create',
+  'verify code': '/create?step=code',
+  'finish account': '/create?step=finish',
+  'forgot password': '/forgot',
+  'new password': '/forgot?step=finish',
+  'session expired': '/expired',
+  'search': '/search',
+  'search results': '/search?q=OSCE',
+  'certificates': '/certificates',
+  'edit profile': '/profile',
+  'change password': '/password',
+  'devices': '/devices',
+  'privacy & delete': '/privacy',
+  'help & contact': '/help',
+  'terms page': '/page/terms',
 };
 
 void main() {
@@ -60,7 +77,13 @@ void main() {
     for (final theme in [ThemeMode.light, ThemeMode.dark]) {
       for (final entry in screens.entries) {
         testWidgets('${entry.key} · $lang · ${theme.name}', (tester) async {
-          await openAt(tester, entry.value, lang: lang, theme: theme, signedIn: !entry.value.startsWith('/welcome') && !entry.value.startsWith('/sign-in'));
+          await openAt(
+            tester,
+            entry.value,
+            lang: lang,
+            theme: theme,
+            signedIn: !['/welcome', '/sign-in', '/create', '/forgot', '/expired'].any(entry.value.startsWith),
+          );
           expect(tester.takeException(), isNull);
           expect(find.byType(Scaffold), findsWidgets);
         });
@@ -135,5 +158,87 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
     }
     expect(find.text('Done'), findsOneWidget);
+  });
+
+  testWidgets('create an account: email, code, name and password, then home', (tester) async {
+    await openAt(tester, '/create', signedIn: false);
+    await tester.enterText(find.byType(TextField).first, 'new@example.com');
+    await tester.tap(find.text('Send code'));
+    for (var i = 0; i < 4; i++) {
+      await tester.pump(const Duration(milliseconds: 400));
+    }
+    expect(find.text('Check your email.'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, '123456');
+    for (var i = 0; i < 4; i++) {
+      await tester.pump(const Duration(milliseconds: 400));
+    }
+    expect(find.text('Almost there.'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).at(0), 'Sara Yilmaz');
+    await tester.enterText(find.byType(TextField).at(1), 'a-long-password');
+    await tester.tap(find.text('Create account'));
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 400));
+    }
+    expect(find.textContaining('Sara'), findsWidgets);
+  });
+
+  testWidgets('a short new password is refused', (tester) async {
+    await openAt(tester, '/forgot?step=finish', signedIn: false);
+    await tester.enterText(find.byType(TextField).first, 'short');
+    await tester.tap(find.text('Save password'));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Use at least 8 characters.'), findsOneWidget);
+  });
+
+  testWidgets('signing out asks first, then shows a note', (tester) async {
+    await openAt(tester, '/account');
+    await tester.scrollUntilVisible(find.text('Sign out'), 300, scrollable: find.byType(Scrollable).first);
+    await tester.tap(find.text('Sign out'));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('Sign out of Bedo Pro?'), findsOneWidget);
+    await tester.tap(find.text('Sign out').last);
+    for (var i = 0; i < 4; i++) {
+      await tester.pump(const Duration(milliseconds: 400));
+    }
+    expect(find.text('You’re signed out'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 3));
+  });
+
+  testWidgets('deleting the account asks with a destructive confirmation', (tester) async {
+    await openAt(tester, '/privacy');
+    await tester.scrollUntilVisible(
+      find.text('Delete forever').hitTestable().evaluate().isEmpty ? find.byIcon(Symbols.delete_forever_rounded) : find.byIcon(Symbols.delete_forever_rounded),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.byIcon(Symbols.delete_forever_rounded));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('Delete your account?'), findsOneWidget);
+    expect(find.text('Delete forever'), findsOneWidget);
+  });
+
+  testWidgets('demo states: offline and empty are designed', (tester) async {
+    tester.view.physicalSize = const Size(780, 1688);
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    for (final (mode, at, text) in [
+      (DemoMode.offline, '/courses', 'No internet connection'),
+      (DemoMode.empty, '/learning', 'No courses here yet'),
+      (DemoMode.empty, '/notifications', 'You’re all caught up'),
+    ]) {
+      await tester.pumpWidget(
+        ProviderScope(
+          retry: noRetry,
+          key: UniqueKey(),
+          overrides: [configProvider.overrideWithValue(AppConfig(demo: true, siteUrl: 'https://australiandentalacademy.com', start: at, mode: mode))],
+          child: const BedoApp(),
+        ),
+      );
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 400));
+      }
+      expect(find.text(text), findsWidgets, reason: '$mode $at');
+      expect(tester.takeException(), isNull);
+    }
   });
 }

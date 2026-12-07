@@ -24,6 +24,24 @@ abstract class Repository {
   Future<Student?> restore();
   Future<void> signOut();
 
+  // ——— Account ———
+
+  /// Sends a code to [email] (creating an account, or a forgotten password).
+  Future<CodeRequest> requestCode(String email);
+
+  /// Checks the code; with [reset], for a forgotten password.
+  Future<Verified> verifyCode(CodeRequest request, String code, {bool reset = false});
+  Future<Student> register(String signupToken, {required String name, required String password});
+  Future<Student> resetPassword(String resetToken, String password);
+  Future<Student> updateProfile({required String name, String? email});
+  Future<void> changePassword(String current, String next);
+  Future<List<DeviceInfo>> devices();
+  Future<void> removeDevice(String id);
+  Future<List<Certificate>> certificates();
+
+  /// Deletes the account and its data on the academy's site (App Store and Google Play rule).
+  Future<void> deleteAccount();
+
   /// [page] on the academy's site with the student signed in there (a
   /// one-time link, `POST /auth/web-link`), or [page] itself.
   Future<Uri> signedInPage(Uri page, {bool appView = true});

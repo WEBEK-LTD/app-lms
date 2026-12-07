@@ -47,6 +47,7 @@ class HomeScreen extends ConsumerWidget {
               SliverToBoxAdapter(
                 child: Stagger(index: 0, child: _SignInCard(onTap: () => context.push('/sign-in'))),
               ),
+            const SliverToBoxAdapter(child: _OfflineNote()),
             SliverToBoxAdapter(
               child: SectionHead(kicker: s.theProgram, title: s.oneProgram),
             ),
@@ -103,7 +104,7 @@ class _Masthead extends SliverPersistentHeaderDelegate {
     final hello = name == null ? s.welcome : (hour < 12 ? s.goodMorning(name) : (hour < 18 ? s.goodAfternoon(name) : s.goodEvening(name)));
     final date = DateFormat('EEEE d MMMM', t.arabic ? 'ar' : 'en').format(DateTime.now());
     return Container(
-      color: p.ground,
+      color: p.ground.withValues(alpha: f),
       child: Stack(
         children: [
           // Folded: the crest and the name, in a slim bar with a hairline.
@@ -129,7 +130,7 @@ class _Masthead extends SliverPersistentHeaderDelegate {
           // Open: the date and the greeting.
           PositionedDirectional(
             start: Space.gutter,
-            end: 80,
+            end: 120,
             bottom: 18 + 8 * f,
             child: Opacity(
               opacity: 1 - Curves.easeOut.transform((f * 1.6).clamp(0, 1)),
@@ -155,7 +156,13 @@ class _Masthead extends SliverPersistentHeaderDelegate {
           PositionedDirectional(
             end: Space.gutter,
             top: top + 10,
-            child: RoundIcon(icon: Symbols.notifications_rounded, dot: unread, semantics: s.notifications, onTap: () => context.push('/notifications')),
+            child: Row(
+              children: [
+                RoundIcon(icon: Symbols.search_rounded, semantics: s.searchTitle, onTap: () => context.push('/search')),
+                const SizedBox(width: Space.s),
+                RoundIcon(icon: Symbols.notifications_rounded, dot: unread, semantics: s.notifications, onTap: () => context.push('/notifications')),
+              ],
+            ),
           ),
           Positioned(
             left: 0,
@@ -305,6 +312,54 @@ class ExamDesk extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// When the academy can't be reached: one calm line at the top of Home, and a way to try again.
+class _OfflineNote extends ConsumerWidget {
+  const _OfflineNote();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final failed = ref.watch(coursesProvider((null, ''))).hasError;
+    if (!failed) return const SizedBox.shrink();
+    final p = context.palette;
+    final s = context.s;
+    final t = context.type;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(Space.gutter, Space.m, Space.gutter, 0),
+      child: Container(
+        padding: const EdgeInsets.all(Space.l),
+        decoration: cardDecoration(p),
+        child: Row(
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(color: p.raised, borderRadius: BorderRadius.circular(Corner.chip)),
+              child: Center(child: Glyph(Symbols.wifi_off_rounded, size: 20, color: p.ink)),
+            ),
+            const SizedBox(width: Space.m),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(s.offlineTitle, style: t.heading.copyWith(color: p.ink, fontSize: 15.5)),
+                  Text(s.offline, style: t.small.copyWith(color: p.muted, fontSize: 12.5)),
+                ],
+              ),
+            ),
+            Pressable(
+              onTap: () => ref.invalidate(coursesProvider),
+              child: Padding(
+                padding: const EdgeInsets.all(Space.s),
+                child: Text(s.tryAgain, style: t.label.copyWith(color: p.skyText, fontSize: 13)),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -279,3 +279,52 @@ class LiveSession {
     joinUrl: _str(j['join_url']),
   );
 }
+
+/// A code sent by email (`POST /auth/email/request`).
+class CodeRequest {
+  const CodeRequest({required this.id, required this.email, this.length = 6, this.resendAfter = 60});
+  final String id;
+  final String email;
+  final int length;
+  final int resendAfter;
+}
+
+/// What a verified code leads to: signed in, a new account to finish, or a new password to set.
+class Verified {
+  const Verified({this.student, this.signupToken, this.resetToken});
+  final Student? student;
+  final String? signupToken;
+  final String? resetToken;
+}
+
+class DeviceInfo {
+  const DeviceInfo({required this.id, required this.name, required this.platform, required this.lastSeen, this.current = false});
+  final String id;
+  final String name;
+  final String platform;
+  final DateTime lastSeen;
+  final bool current;
+
+  factory DeviceInfo.fromJson(Map<String, Object?> j) => DeviceInfo(
+    id: '${j['id']}',
+    name: '${j['name'] ?? ''}',
+    platform: '${j['platform'] ?? 'android'}',
+    lastSeen: DateTime.tryParse('${j['last_seen_at']}')?.toLocal() ?? DateTime.now(),
+    current: j['current'] == true,
+  );
+}
+
+class Certificate {
+  const Certificate({required this.courseId, required this.title, required this.url, this.issued});
+  final int courseId;
+  final String title;
+  final String url;
+  final DateTime? issued;
+
+  factory Certificate.fromJson(Map<String, Object?> j) => Certificate(
+    courseId: _int(j['course_id']),
+    title: '${j['course_title'] ?? ''}',
+    url: '${j['url'] ?? ''}',
+    issued: DateTime.tryParse('${j['issued_at']}'),
+  );
+}

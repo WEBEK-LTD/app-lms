@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../core/data/models.dart';
+import '../core/data/repository.dart';
+import '../core/l10n/strings.dart';
 import '../core/motion.dart';
 import '../core/theme/tokens.dart';
 import '../core/theme/type.dart';
@@ -268,7 +270,7 @@ class RedButton extends StatelessWidget {
         width: expand ? double.infinity : null,
         padding: const EdgeInsets.symmetric(horizontal: 24),
         alignment: Alignment.center,
-        decoration: BoxDecoration(color: onTap == null ? Brand.red.withValues(alpha: 0.45) : Brand.red, borderRadius: BorderRadius.circular(28)),
+        decoration: BoxDecoration(color: onTap == null ? Brand.red.withValues(alpha: 0.45) : Brand.red, borderRadius: BorderRadius.circular(Corner.button)),
         child: content,
       ),
     );
@@ -296,7 +298,7 @@ class LineButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 22),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(28),
+          borderRadius: BorderRadius.circular(Corner.button),
           border: Border.all(color: onNavy ? Colors.white.withValues(alpha: 0.35) : p.line, width: 1.4),
         ),
         child: Text(
@@ -509,3 +511,7 @@ BoxDecoration cardDecoration(Palette p, {double radius = Corner.card, Color? col
   border: Border.all(color: p.line),
   boxShadow: p.isDark ? null : [BoxShadow(color: p.shadow, blurRadius: 24, offset: const Offset(0, 10), spreadRadius: -12)],
 );
+
+/// What a failed request means to the student: offline, or a problem on the academy's side.
+String problemTitle(Object e, S s) => e is ApiProblem && e.offline ? s.offlineTitle : s.somethingWrong;
+String problemLine(Object e, S s) => e is ApiProblem && e.offline ? s.offline : s.tryAgainLater;

@@ -9,6 +9,7 @@ import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/theme/type.dart';
+import '../../widgets/backdrop.dart';
 import '../../widgets/kit.dart';
 
 class LearningScreen extends ConsumerStatefulWidget {
@@ -23,9 +24,7 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final p = context.palette;
     final s = context.s;
-    final t = context.type;
     final signedIn = ref.watch(sessionProvider.select((x) => x.signedIn));
     final list = ref.watch(myCoursesProvider(_completed));
     final top = MediaQuery.paddingOf(context).top;
@@ -36,10 +35,8 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
         child: ListView(
           padding: EdgeInsets.fromLTRB(Space.gutter, top + Space.xl, Space.gutter, Space.section),
           children: [
-            Text(s.learningTitle, style: t.display.copyWith(color: p.ink)),
-            const SizedBox(height: Space.s),
-            Text(s.keepGoing, style: t.body.copyWith(color: p.muted)),
-            const SizedBox(height: Space.xl),
+            TitleBlock(title: s.learningTitle, line: s.keepGoing),
+            const SizedBox(height: Space.xxl),
             if (!signedIn)
               StateView(
                 icon: Symbols.lock_person_rounded,
@@ -59,11 +56,11 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
                       child: Skeleton(height: 150, radius: Corner.panel),
                     ),
                 ],
-                error: (_, _) => [
+                error: (e, _) => [
                   StateView(
                     icon: Symbols.cloud_off_rounded,
-                    title: s.somethingWrong,
-                    line: s.offline,
+                    title: problemTitle(e, s),
+                    line: problemLine(e, s),
                     action: s.tryAgain,
                     onAction: () => ref.invalidate(myCoursesProvider(_completed)),
                   ),
@@ -111,7 +108,7 @@ class TwoWay extends StatelessWidget {
     return Container(
       height: 48,
       padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(color: p.raised, borderRadius: BorderRadius.circular(24)),
+      decoration: BoxDecoration(color: p.raised, borderRadius: BorderRadius.circular(Corner.button)),
       child: LayoutBuilder(
         builder: (context, box) {
           final w = box.maxWidth / 2;
@@ -127,7 +124,7 @@ class TwoWay extends StatelessWidget {
                 child: Container(
                   decoration: BoxDecoration(
                     color: p.surface,
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(10),
                     boxShadow: [BoxShadow(color: p.shadow, blurRadius: 10, offset: const Offset(0, 3))],
                   ),
                 ),

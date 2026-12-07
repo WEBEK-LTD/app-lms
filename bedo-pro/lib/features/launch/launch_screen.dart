@@ -68,7 +68,6 @@ class _LaunchScreenState extends ConsumerState<LaunchScreen> with SingleTickerPr
     );
     final t = context.type;
     return Scaffold(
-      backgroundColor: context.palette.isDark ? const Color(0xFF061B30) : Brand.navy,
       body: AnimatedBuilder(
         animation: _c,
         builder: (context, _) {

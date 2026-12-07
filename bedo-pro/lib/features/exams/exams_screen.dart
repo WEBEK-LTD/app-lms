@@ -7,6 +7,7 @@ import '../../core/l10n/strings.dart';
 import '../../core/motion.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/theme/type.dart';
+import '../../widgets/backdrop.dart';
 import '../../widgets/kit.dart';
 
 /// The academy's exam pages, opened inside the app (never as a visible link).
@@ -14,7 +15,12 @@ enum ExamPage {
   mock('https://australiandentalacademy.com/mock_exam/', ownSite: true),
   results('https://australiandentalacademy.com/dashboard/my-past-results', ownSite: true),
   lectures('https://australiandentalacademy.com/dashboard/free_lectures', ownSite: true),
-  verification('https://verificationacademy.com.tr/', ownSite: false);
+  verification('https://verificationacademy.com.tr/', ownSite: false),
+  // The academy's own pages for the account's legal and contact links.
+  privacy('https://australiandentalacademy.com/privacy-policy/', ownSite: true),
+  terms('https://australiandentalacademy.com/terms-and-conditions/', ownSite: true),
+  contact('https://australiandentalacademy.com/contact/', ownSite: true),
+  about('https://australiandentalacademy.com/about/', ownSite: true);
 
   const ExamPage(this.url, {required this.ownSite});
   final String url;
@@ -27,6 +33,21 @@ enum ExamPage {
     results => s.pastResults,
     lectures => s.freeLectures,
     verification => s.verification,
+    privacy => s.privacy,
+    terms => s.terms,
+    contact => s.writeToUs,
+    about => s.about,
+  };
+
+  String line(S s) => switch (this) {
+    mock => s.mockBody,
+    results => s.pastResultsLine,
+    lectures => s.freeLecturesLine,
+    verification => s.verificationLine,
+    privacy => s.privacyLine,
+    terms => s.legal,
+    contact => s.helpLine,
+    about => s.aboutLine,
   };
 }
 
@@ -43,9 +64,7 @@ class ExamsScreen extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.fromLTRB(Space.gutter, top + Space.xl, Space.gutter, Space.section),
         children: [
-          Text(s.examsTitle, style: t.display.copyWith(color: p.ink)),
-          const SizedBox(height: Space.s),
-          Text(s.examsLine, style: t.body.copyWith(color: p.muted)),
+          TitleBlock(title: s.examsTitle, line: s.examsLine),
           const SizedBox(height: Space.xxl),
           Stagger(index: 0, child: _MockPlate()),
           const SizedBox(height: Space.m),

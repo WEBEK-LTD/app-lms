@@ -14,7 +14,7 @@ import 'repository.dart';
 /// the student's courses and lessons, and one-time signed-in links to the
 /// site's own pages.
 class LiveRepository implements Repository {
-  LiveRepository({required String siteUrl, required this.language, FlutterSecureStorage? storage})
+  LiveRepository({required String siteUrl, required this.language, this.onExpired, FlutterSecureStorage? storage})
     : _site = siteUrl.replaceAll(RegExp(r'/+$'), ''),
       _storage = storage ?? const FlutterSecureStorage() {
     _dio = Dio(
@@ -54,6 +54,9 @@ class LiveRepository implements Repository {
 
   final String _site;
   final String Function() language;
+
+  /// Called when the kept session can't be refreshed any more (signed out elsewhere, password changed).
+  final void Function()? onExpired;
   final FlutterSecureStorage _storage;
   late final Dio _dio;
   String? _access;
@@ -117,6 +120,7 @@ class LiveRepository implements Repository {
     } on ApiProblem {
       await _storage.deleteAll();
       _access = null;
+      onExpired?.call();
       return false;
     }
   }
@@ -203,20 +207,7 @@ class LiveRepository implements Repository {
 
   @override
   Future<Student> signIn(String email, String password) async {
-    final session = await _post('/auth/password', {
-      'email': email.trim(),
-      'password': password,
-      'device': {
-        'id': await _deviceId(),
-        'platform': defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android',
-        'name': 'Bedo Pro',
-        'app_version': '1.0.0',
-      },
-    }, false);
-    await _keep(session);
-    final student = Student.fromJson((session['user'] as Map).cast());
-    await _storage.write(key: _studentKey, value: '${student.id}|${student.name}|${student.email ?? ''}');
-    return student;
+    return _signedIn(await _post('/auth/password', {'email': email.trim(), 'password': password, 'device': await _device()}, false));
   }
 
   @override
@@ -233,6 +224,94 @@ class LiveRepository implements Repository {
       await _post('/auth/logout');
     } on ApiProblem {
       // Signed out on this phone whatever the site answers.
+    }
+    _access = null;
+    await _storage.deleteAll();
+  }
+
+  Future<Map<String, Object?>> _device() async => {
+    'id': await _deviceId(),
+    'platform': defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android',
+    'name': 'Bedo Pro',
+    'app_version': '1.0.0',
+  };
+
+  Future<Student> _signedIn(Map<String, Object?> session) async {
+    await _keep(session);
+    final student = Student.fromJson((session['user'] as Map).cast());
+    await _storage.write(key: _studentKey, value: '${student.id}|${student.name}|${student.email ?? ''}');
+    return student;
+  }
+
+  @override
+  Future<CodeRequest> requestCode(String email) async {
+    final r = await _post('/auth/email/request', {'email': email.trim()}, false);
+    return CodeRequest(
+      id: '${r['request_id']}',
+      email: email.trim(),
+      length: (r['code_length'] as num?)?.toInt() ?? 6,
+      resendAfter: (r['resend_after_seconds'] as num?)?.toInt() ?? 60,
+    );
+  }
+
+  @override
+  Future<Verified> verifyCode(CodeRequest request, String code, {bool reset = false}) async {
+    final r = await _post('/auth/otp/verify', {'request_id': request.id, 'code': code, 'device': await _device(), if (reset) 'purpose': 'reset'}, false);
+    if (r['reset_token'] is String) return Verified(resetToken: r['reset_token'] as String);
+    if (r['signup_token'] is String) return Verified(signupToken: r['signup_token'] as String);
+    return Verified(student: await _signedIn(r));
+  }
+
+  @override
+  Future<Student> register(String signupToken, {required String name, required String password}) async =>
+      _signedIn(await _post('/auth/register', {'signup_token': signupToken, 'name': name.trim(), 'password': password, 'device': await _device()}, false));
+
+  @override
+  Future<Student> resetPassword(String resetToken, String password) async =>
+      _signedIn(await _post('/auth/password/reset', {'reset_token': resetToken, 'password': password, 'device': await _device()}, false));
+
+  @override
+  Future<Student> updateProfile({required String name, String? email}) async {
+    try {
+      final r = await _dio.patch<Object?>('/me', data: {'name': name.trim(), 'email': ?email?.trim()});
+      final student = Student.fromJson((r.data as Map).cast());
+      await _storage.write(key: _studentKey, value: '${student.id}|${student.name}|${student.email ?? ''}');
+      return student;
+    } on DioException catch (e) {
+      throw _problem(e);
+    }
+  }
+
+  @override
+  Future<void> changePassword(String current, String next) async {
+    try {
+      await _dio.put<Object?>('/me/password', data: {'current_password': current, 'password': next});
+    } on DioException catch (e) {
+      throw _problem(e);
+    }
+  }
+
+  @override
+  Future<List<DeviceInfo>> devices() async => _items(await _get('/me/devices')).map(DeviceInfo.fromJson).toList();
+
+  @override
+  Future<void> removeDevice(String id) async {
+    try {
+      await _dio.delete<Object?>('/me/devices/$id');
+    } on DioException catch (e) {
+      throw _problem(e);
+    }
+  }
+
+  @override
+  Future<List<Certificate>> certificates() async => _items(await _get('/me/certificates')).map(Certificate.fromJson).toList();
+
+  @override
+  Future<void> deleteAccount() async {
+    try {
+      await _dio.delete<Object?>('/me');
+    } on DioException catch (e) {
+      throw _problem(e);
     }
     _access = null;
     await _storage.deleteAll();

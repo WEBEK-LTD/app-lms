@@ -12,6 +12,7 @@ import '../../core/state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/theme/type.dart';
 import '../../widgets/kit.dart';
+import '../../widgets/surfaces.dart';
 import '../welcome/sign_in_screen.dart';
 
 class LessonScreen extends ConsumerStatefulWidget {
@@ -27,19 +28,17 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final p = context.palette;
     final s = context.s;
     final lesson = ref.watch(lessonProvider(widget.id));
     return Scaffold(
-      backgroundColor: p.ground,
       body: lesson.when(
         loading: () => const _LessonSkeleton(),
-        error: (_, _) => SafeArea(
+        error: (e, _) => SafeArea(
           child: Center(
             child: StateView(
               icon: Symbols.cloud_off_rounded,
-              title: s.somethingWrong,
-              line: s.offline,
+              title: problemTitle(e, s),
+              line: problemLine(e, s),
               action: s.tryAgain,
               onAction: () => ref.invalidate(lessonProvider(widget.id)),
             ),
@@ -51,6 +50,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
           onDone: () async {
             Haptics.success();
             setState(() => _done = true);
+            showToast(context, context.s.lessonDone);
             await ref.read(repositoryProvider).completeLesson(l.id);
             ref.invalidate(curriculumProvider(l.courseId));
             ref.invalidate(myCoursesProvider);
@@ -251,7 +251,7 @@ class _DoneButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 18),
         decoration: BoxDecoration(
           color: done ? p.skyTint : p.surface,
-          borderRadius: BorderRadius.circular(26),
+          borderRadius: BorderRadius.circular(Corner.button),
           border: Border.all(color: done ? Colors.transparent : p.line, width: 1.4),
         ),
         child: Row(

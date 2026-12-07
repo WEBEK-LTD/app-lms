@@ -10,6 +10,7 @@ import '../../core/state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/theme/type.dart';
 import '../../widgets/kit.dart';
+import 'auth_frame.dart';
 
 /// Sign-in with the academy account (the site's own email and password).
 class SignInScreen extends ConsumerStatefulWidget {
@@ -64,91 +65,62 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     final p = context.palette;
     final s = context.s;
     final t = context.type;
-    return Scaffold(
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(Space.gutter, Space.s, Space.gutter, Space.xxl),
+    return AuthFrame(
+      title: s.signInTitle,
+      line: s.signInLine,
+      onBack: () => context.canPop() ? context.pop() : context.go('/welcome'),
+      children: [
+        LedgerField(
+          label: s.emailLabel,
+          controller: _email,
+          keyboard: TextInputType.emailAddress,
+          autofill: const [AutofillHints.email, AutofillHints.username],
+          action: TextInputAction.next,
+          onSubmit: (_) => _passwordFocus.requestFocus(),
+        ),
+        const SizedBox(height: Space.xl),
+        LedgerField(
+          label: s.passwordLabel,
+          controller: _password,
+          focus: _passwordFocus,
+          obscure: _hidden,
+          autofill: const [AutofillHints.password],
+          action: TextInputAction.done,
+          onSubmit: (_) => _go(),
+          trailing: Pressable(
+            onTap: () => setState(() => _hidden = !_hidden),
+            child: Padding(
+              padding: const EdgeInsets.all(6),
+              child: Text(_hidden ? s.show : s.hide, style: t.label.copyWith(color: p.skyText, fontSize: 13)),
+            ),
+          ),
+        ),
+        Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: Pressable(
+            onTap: () => context.push('/forgot'),
+            child: Padding(
+              padding: const EdgeInsets.only(top: Space.m),
+              child: Text(s.forgot, style: t.label.copyWith(color: p.skyText, fontSize: 13.5)),
+            ),
+          ),
+        ),
+        FormProblem(_problem),
+        RedButton(label: s.continueBtn, busy: _busy, onTap: _go),
+        const SizedBox(height: Space.m),
+        LineButton(label: s.createAccount, onTap: () => context.push('/create')),
+        const SizedBox(height: Space.xxl),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                RoundIcon(
-                  icon: Symbols.arrow_back_rounded,
-                  semantics: MaterialLocalizations.of(context).backButtonTooltip,
-                  onTap: () => context.canPop() ? context.pop() : context.go('/welcome'),
-                ),
-                const Spacer(),
-                const Hero(tag: 'crest', child: Crest(size: 34)),
-              ],
-            ),
-            const SizedBox(height: 40),
-            Text(s.signInTitle, style: t.display.copyWith(color: p.ink)),
-            const SizedBox(height: Space.m),
-            Text(s.signInLine, style: t.body.copyWith(color: p.muted)),
-            const SizedBox(height: 36),
-            LedgerField(
-              label: s.emailLabel,
-              controller: _email,
-              keyboard: TextInputType.emailAddress,
-              autofill: const [AutofillHints.email, AutofillHints.username],
-              action: TextInputAction.next,
-              onSubmit: (_) => _passwordFocus.requestFocus(),
-            ),
-            const SizedBox(height: Space.xl),
-            LedgerField(
-              label: s.passwordLabel,
-              controller: _password,
-              focus: _passwordFocus,
-              obscure: _hidden,
-              autofill: const [AutofillHints.password],
-              action: TextInputAction.done,
-              onSubmit: (_) => _go(),
-              trailing: Pressable(
-                onTap: () => setState(() => _hidden = !_hidden),
-                child: Padding(
-                  padding: const EdgeInsets.all(6),
-                  child: Text(_hidden ? s.show : s.hide, style: t.label.copyWith(color: p.skyText, fontSize: 13)),
-                ),
-              ),
-            ),
-            AnimatedSize(
-              duration: Motion.medium,
-              curve: Motion.enter,
-              child: _problem == null
-                  ? const SizedBox(height: Space.xxl)
-                  : Padding(
-                      padding: const EdgeInsets.only(top: Space.xl, bottom: Space.s),
-                      child: Container(
-                        padding: const EdgeInsets.all(Space.l),
-                        decoration: BoxDecoration(color: p.redTint, borderRadius: BorderRadius.circular(Corner.chip)),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Glyph(Symbols.error_rounded, size: 20, color: p.accentText, fill: true),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Text(_problem!, style: t.small.copyWith(color: p.ink)),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-            ),
-            const SizedBox(height: Space.l),
-            RedButton(label: s.continueBtn, busy: _busy, onTap: _go),
-            const SizedBox(height: Space.xxl),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Glyph(Symbols.info_rounded, size: 18, color: p.faint),
-                const SizedBox(width: Space.s),
-                Expanded(
-                  child: Text(s.newHere, style: t.small.copyWith(color: p.muted)),
-                ),
-              ],
+            Glyph(Symbols.info_rounded, size: 18, color: p.faint),
+            const SizedBox(width: Space.s),
+            Expanded(
+              child: Text(s.newHere, style: t.small.copyWith(color: p.muted)),
             ),
           ],
         ),
-      ),
+      ],
     );
   }
 }

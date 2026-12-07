@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'data/demo_repository.dart';
+export 'data/demo_repository.dart' show DemoMode;
 import 'data/live_repository.dart';
 import 'data/models.dart';
 import 'data/repository.dart';
@@ -11,7 +12,16 @@ import 'data/repository.dart';
 /// `BEDO_DEMO=true` answers from the app's own fixtures; `BEDO_SITE` is the
 /// academy's site (default https://australiandentalacademy.com).
 class AppConfig {
-  const AppConfig({required this.demo, required this.siteUrl, this.demoSignedIn = true, this.locale, this.themeMode, this.start});
+  const AppConfig({
+    required this.demo,
+    required this.siteUrl,
+    this.demoSignedIn = true,
+    this.locale,
+    this.themeMode,
+    this.start,
+    this.mode = DemoMode.normal,
+    this.overlay,
+  });
 
   final bool demo;
   final String siteUrl;
@@ -22,6 +32,10 @@ class AppConfig {
   final Locale? locale;
   final ThemeMode? themeMode;
   final String? start;
+
+  /// Demo only: every list loading, offline or empty (`?state=`), and a dialog, sheet or toast open (`?overlay=`).
+  final DemoMode mode;
+  final String? overlay;
 
   static AppConfig fromEnvironment({Map<String, String> query = const {}}) {
     const demo = bool.fromEnvironment('BEDO_DEMO');
@@ -38,9 +52,14 @@ class AppConfig {
         _ => null,
       },
       start: query['at'],
+      mode: DemoMode.values.firstWhere((m) => m.name == query['state'], orElse: () => DemoMode.normal),
+      overlay: query['overlay'],
     );
   }
 }
+
+/// Riverpod's retry policy: none (each screen has its own Try again and pull to refresh).
+Duration? noRetry(int retryCount, Object error) => null;
 
 final configProvider = Provider<AppConfig>((ref) => const AppConfig(demo: true, siteUrl: 'https://australiandentalacademy.com'));
 
@@ -108,15 +127,22 @@ final settingsProvider = NotifierProvider<SettingsController, Settings>(Settings
 final repositoryProvider = Provider<Repository>((ref) {
   final cfg = ref.watch(configProvider);
   bool arabic() => ref.read(settingsProvider).locale.languageCode == 'ar';
-  if (cfg.demo) return DemoRepository(signedIn: cfg.demoSignedIn, arabic: arabic, latency: const Duration(milliseconds: 450));
-  return LiveRepository(siteUrl: cfg.siteUrl, language: () => ref.read(settingsProvider).locale.languageCode);
+  if (cfg.demo) return DemoRepository(signedIn: cfg.demoSignedIn, arabic: arabic, latency: const Duration(milliseconds: 450), mode: cfg.mode);
+  return LiveRepository(
+    siteUrl: cfg.siteUrl,
+    language: () => ref.read(settingsProvider).locale.languageCode,
+    onExpired: () => ref.read(sessionProvider.notifier).expired(),
+  );
 });
 
 // ——— The student ———
 
 class Session {
-  const Session({this.student, this.ready = false});
+  const Session({this.student, this.ready = false, this.expired = false});
   final Student? student;
+
+  /// The kept session stopped working (the app shows why and asks to sign in again).
+  final bool expired;
 
   /// Whether the kept session has been read (the launch screen waits for it).
   final bool ready;
@@ -137,6 +163,25 @@ class SessionController extends Notifier<Session> {
     ref.invalidate(myCoursesProvider);
     ref.invalidate(nextLiveProvider);
     ref.invalidate(noticesProvider);
+  }
+
+  void expired() {
+    if (state.signedIn) state = const Session(ready: true, expired: true);
+  }
+
+  /// After signing in another way (a new account, a new password, a code).
+  void signedIn(Student s) {
+    state = Session(student: s, ready: true);
+    ref.invalidate(myCoursesProvider);
+    ref.invalidate(nextLiveProvider);
+    ref.invalidate(noticesProvider);
+  }
+
+  void renamed(Student s) => state = Session(student: s, ready: true);
+
+  Future<void> deleteAccount() async {
+    await ref.read(repositoryProvider).deleteAccount();
+    state = const Session(ready: true);
   }
 
   Future<void> signOut() async {
@@ -184,3 +229,28 @@ final noticesProvider = FutureProvider<List<Notice>>((ref) {
   if (!ref.watch(sessionProvider.select((s) => s.signedIn))) return Future.value(const []);
   return ref.watch(repositoryProvider).notifications();
 });
+
+final certificatesProvider = FutureProvider<List<Certificate>>((ref) {
+  _inLanguage(ref);
+  if (!ref.watch(sessionProvider.select((s) => s.signedIn))) return Future.value(const []);
+  return ref.watch(repositoryProvider).certificates();
+});
+final devicesProvider = FutureProvider<List<DeviceInfo>>((ref) {
+  if (!ref.watch(sessionProvider.select((s) => s.signedIn))) return Future.value(const []);
+  return ref.watch(repositoryProvider).devices();
+});
+
+/// Searches typed lately, kept on the phone (newest first, at most six).
+class RecentSearches extends Notifier<List<String>> {
+  @override
+  List<String> build() => ref.watch(prefsProvider)?.getStringList('bedo.recent') ?? const [];
+
+  void add(String q) {
+    final v = q.trim();
+    if (v.isEmpty) return;
+    state = [v, ...state.where((x) => x.toLowerCase() != v.toLowerCase())].take(6).toList();
+    ref.read(prefsProvider)?.setStringList('bedo.recent', state);
+  }
+}
+
+final recentSearchesProvider = NotifierProvider<RecentSearches, List<String>>(RecentSearches.new);

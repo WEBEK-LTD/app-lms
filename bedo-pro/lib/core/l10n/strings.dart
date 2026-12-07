@@ -211,6 +211,141 @@ class S {
   String get unread => _('New', 'جديد');
   String get earlier => _('Earlier', 'سابقًا');
   String get tryAgain => _('Try again', 'حاول مرة أخرى');
+
+  // Surfaces
+  String get cancel => _('Cancel', 'إلغاء');
+  String get notNow => _('Not now', 'ليس الآن');
+  String get permTitle => _('Know when it starts', 'اعرف متى تبدأ');
+  String get permLine => _('Bedo Pro tells you only what matters to your preparation.', 'يخبرك بيدو برو فقط بما يهم استعدادك.');
+  String get permLessons => _('When a new lesson is ready in your course.', 'عندما يصبح درس جديد جاهزًا في دورتك.');
+  String get permAllow => _('Allow notifications', 'السماح بالإشعارات');
+  String get saved => _('Saved', 'تم الحفظ');
+  String get lessonDone => _('Lesson marked as done', 'تم تحديد الدرس كمكتمل');
+  String get signedOutToast => _('You’re signed out', 'تم تسجيل خروجك');
+  String get deviceRemoved => _('That device is signed out', 'تم تسجيل خروج ذلك الجهاز');
+  String get passwordChanged => _('Password changed', 'تم تغيير كلمة المرور');
+  String get signOutAsk => _('Sign out of Bedo Pro?', 'تسجيل الخروج من بيدو برو؟');
+  String get signOutAskLine =>
+      _('Your progress stays with your academy account. Sign in again any time.', 'يبقى تقدّمك مع حسابك في الأكاديمية. سجّل الدخول مجددًا في أي وقت.');
+
+  // Landing
+  String get chapter1 => _('The program', 'البرنامج');
+  String get chapter2 => _('How you learn', 'كيف تتعلّم');
+  String get chapter3 => _('Why Bedo Pro', 'لماذا بيدو برو');
+  String get storyLearn => _(
+    'Live online classes, recorded lectures and supervised practice on manikins — in Melbourne, Parramatta and online.',
+    'حصص مباشرة عبر الإنترنت ومحاضرات مسجّلة وتدريب تحت الإشراف على النماذج، في ملبورن وباراماتا وعبر الإنترنت.',
+  );
+  String get storyWhy1 => _('Your courses, lessons and progress in one place.', 'دوراتك ودروسك وتقدّمك في مكان واحد.');
+  String get storyWhy2 => _('Mock exams and your past results, a tap away.', 'الاختبارات التجريبية ونتائجك السابقة على بعد لمسة.');
+  String get storyWhy3 => _('Live sessions with your lecturers, on time.', 'جلسات مباشرة مع محاضريك في موعدها.');
+  String get createAccount => _('Create account', 'إنشاء حساب');
+  String get guestGo => _('Continue as guest', 'المتابعة كزائر');
+
+  // Account creation, codes, passwords
+  String get createTitle => _('Create your account.', 'أنشئ حسابك.');
+  String get createLine => _('We’ll send a 6-digit code to your email to confirm it’s yours.', 'سنرسل رمزًا من 6 أرقام إلى بريدك للتأكد من أنه لك.');
+  String get emailOnly => _('Email', 'البريد الإلكتروني');
+  String get sendCode => _('Send code', 'إرسال الرمز');
+  String get codeTitle => _('Check your email.', 'تحقّق من بريدك.');
+  String codeLine(String email) => _('Enter the 6-digit code we sent to $email.', 'أدخل الرمز المكوّن من 6 أرقام الذي أرسلناه إلى $email.');
+  String get codeWrong => _('That code isn’t right. Check the latest email and try again.', 'الرمز غير صحيح. تحقّق من آخر رسالة وحاول مرة أخرى.');
+  String resendIn(int s) => _('Send a new code in 0:${s.toString().padLeft(2, '0')}', 'إرسال رمز جديد بعد 0:${s.toString().padLeft(2, '0')}');
+  String get resend => _('Send a new code', 'إرسال رمز جديد');
+  String get codeHint => _('Codes work once and expire after 5 minutes.', 'الرموز تعمل مرة واحدة وتنتهي بعد 5 دقائق.');
+  String get finishTitle => _('Almost there.', 'اقتربت.');
+  String get finishLine => _('Your name as it should appear on your certificates, and a password.', 'اسمك كما يجب أن يظهر على شهاداتك، وكلمة مرور.');
+  String get fullName => _('Full name', 'الاسم الكامل');
+  String get newPassword => _('New password', 'كلمة المرور الجديدة');
+  String get currentPassword => _('Current password', 'كلمة المرور الحالية');
+  String get passwordRule => _('At least 8 characters.', '8 أحرف على الأقل.');
+  String get termsNote =>
+      _('By creating an account you agree to the academy’s terms and privacy policy.', 'بإنشاء حساب فإنك توافق على شروط الأكاديمية وسياسة الخصوصية.');
+  String get forgot => _('Forgot password?', 'نسيت كلمة المرور؟');
+  String get forgotTitle => _('Set a new password.', 'عيّن كلمة مرور جديدة.');
+  String get forgotLine =>
+      _('Enter your account’s email. We’ll send a code, then you choose a new password.', 'أدخل بريد حسابك. سنرسل رمزًا ثم تختار كلمة مرور جديدة.');
+  String get savePassword => _('Save password', 'حفظ كلمة المرور');
+  String get tooShort => _('Use at least 8 characters.', 'استخدم 8 أحرف على الأقل.');
+  String get expiredTitle => _('You’ve been signed out.', 'تم تسجيل خروجك.');
+  String get expiredLine => _(
+    'For your security, sessions end when your password changes or after a long time away. Sign in again to carry on where you stopped.',
+    'لأمانك، تنتهي الجلسات عند تغيير كلمة المرور أو بعد غياب طويل. سجّل الدخول مجددًا لتتابع من حيث توقفت.',
+  );
+
+  // Search
+  String get searchTitle => _('Search', 'البحث');
+  String get recent => _('Recent', 'الأخيرة');
+  String get suggested => _('Try', 'جرّب');
+  String results(int n) => _('$n results', '$n نتائج');
+
+  // Account pages
+  String get editProfile => _('Edit profile', 'تعديل الملف الشخصي');
+  String get save => _('Save', 'حفظ');
+  String get changePassword => _('Change password', 'تغيير كلمة المرور');
+  String get changePasswordLine => _('Your other devices are signed out after the change.', 'يتم تسجيل خروج أجهزتك الأخرى بعد التغيير.');
+  String get devices => _('Devices', 'الأجهزة');
+  String get devicesLine => _('Where your academy account is signed in.', 'الأماكن التي سُجّل فيها دخول حسابك في الأكاديمية.');
+  String get thisDevice => _('This device', 'هذا الجهاز');
+  String lastSeen(String when) => _('Last active $when', 'آخر نشاط $when');
+  String get signOutDevice => _('Sign out', 'تسجيل الخروج');
+  String get privacyTitle => _('Privacy & data', 'الخصوصية والبيانات');
+  String get privacyLine => _('What the app keeps, and how to remove it.', 'ما يحفظه التطبيق، وكيف تحذفه.');
+  String get privacyKeep => _(
+    'Bedo Pro keeps only what your academy account already has: your name, email, courses and progress. Your password is never stored on this phone.',
+    'يحفظ بيدو برو فقط ما يملكه حسابك في الأكاديمية: اسمك وبريدك ودوراتك وتقدّمك. ولا تُحفظ كلمة مرورك على هذا الهاتف أبدًا.',
+  );
+  String get deleteAccount => _('Delete account', 'حذف الحساب');
+  String get deleteLine => _(
+    'Removes your academy account, your progress and your certificates. This can’t be undone.',
+    'يحذف حسابك في الأكاديمية وتقدّمك وشهاداتك. لا يمكن التراجع عن ذلك.',
+  );
+  String get deleteAsk => _('Delete your account?', 'حذف حسابك؟');
+  String get deleteForever => _('Delete forever', 'حذف نهائي');
+  String get helpTitle => _('Help & contact', 'المساعدة والتواصل');
+  String get helpLine => _('Questions, answered — and where to find us.', 'أسئلة وإجابات، وأين تجدنا.');
+  String get campuses => _('Campuses', 'الفروع');
+  String get melbourne => _('Melbourne · Docklands', 'ملبورن · دوكلاندز');
+  String get melbourneLine => _(
+    'Opposite The District Docklands, about 5 minutes from the ADC examination centre.',
+    'مقابل The District Docklands، على بعد 5 دقائق تقريبًا من مركز اختبار ADC.',
+  );
+  String get parramatta => _('Sydney · Parramatta', 'سيدني · باراماتا');
+  String get parramattaLine =>
+      _('Westmead Dental Academy, about 5 minutes from Parramatta Station.', 'أكاديمية ويستميد لطب الأسنان، على بعد 5 دقائق تقريبًا من محطة باراماتا.');
+  String get writeToUs => _('Write to the academy', 'راسل الأكاديمية');
+  String get contactPage => _('Contact page', 'صفحة التواصل');
+  String get legal => _('Legal', 'القانونية');
+  String get about => _('About Bedo Pro', 'عن بيدو برو');
+  String get aboutLine => _(
+    'The Australian Dental Academy’s app: its ADC Part 1 and Part 2 courses, exams and live sessions.',
+    'تطبيق الأكاديمية الأسترالية لطب الأسنان: دوراتها واختباراتها وجلساتها المباشرة للجزأين الأول والثاني من ADC.',
+  );
+  String get myProgress => _('My progress', 'تقدّمي');
+  String coursesCount(int n) => _('$n courses', '$n دورات');
+  String get certificatesLine => _('Awarded on completing each part.', 'تُمنح عند إتمام كل جزء.');
+  String issuedOn(String d) => _('Issued $d', 'صدرت في $d');
+  String get viewCertificate => _('View', 'عرض');
+  String get noCertificates => _('No certificates yet', 'لا توجد شهادات بعد');
+  String get noCertificatesLine => _('Finish a course and its certificate appears here.', 'أكمل دورة وستظهر شهادتها هنا.');
+  String get devicesEmpty => _('Only this device', 'هذا الجهاز فقط');
+  String get faq1 => _('Who are these courses for?', 'لمن هذه الدورات؟');
+  String get faq1a => _(
+    'Overseas-qualified dentists preparing for the Australian Dental Council (ADC) exams: the written exam (Part 1) and the Practical Examination (Part 2).',
+    'لأطباء الأسنان المؤهلين من خارج أستراليا الذين يستعدون لاختبارات مجلس طب الأسنان الأسترالي: الاختبار الكتابي (الجزء الأول) والاختبار العملي (الجزء الثاني).',
+  );
+  String get faq2 => _('Can I study online?', 'هل يمكنني الدراسة عبر الإنترنت؟');
+  String get faq2a => _(
+    'Yes. The communication OSCE course and the online technical course run live on Zoom over 2–3 months.',
+    'نعم. تُقدَّم دورة OSCE التواصل والدورة التقنية عبر الإنترنت مباشرة على Zoom خلال شهرين إلى ثلاثة.',
+  );
+  String get faq3 => _('Where are the onsite courses held?', 'أين تُقام الدورات الحضورية؟');
+  String get faq3a => _(
+    'In Melbourne (Docklands, about five minutes from the ADC examination centre) and in Parramatta, Sydney (near Westmead).',
+    'في ملبورن (دوكلاندز، على بعد خمس دقائق تقريبًا من مركز اختبار ADC) وفي باراماتا بسيدني (قرب ويستميد).',
+  );
+  String get tryAgainLater => _('Pull down or tap below to try again.', 'اسحب للأسفل أو اضغط بالأسفل للمحاولة مجددًا.');
+  String get offlineTitle => _('No internet connection', 'لا يوجد اتصال بالإنترنت');
   String get english => 'English';
   String get arabic => 'العربية';
 }

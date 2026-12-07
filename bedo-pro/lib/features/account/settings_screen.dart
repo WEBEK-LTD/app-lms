@@ -8,7 +8,9 @@ import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/theme/type.dart';
+import '../../widgets/backdrop.dart';
 import '../../widgets/kit.dart';
+import '../../widgets/surfaces.dart';
 import '../welcome/sign_in_screen.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -26,12 +28,17 @@ class SettingsScreen extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(Space.gutter, Space.s, Space.gutter, Space.section),
           children: [
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: RoundIcon(icon: Symbols.arrow_back_rounded, onTap: () => context.pop()),
+            TitleBlock(
+              title: s.settings,
+              bottom: Space.xl,
+              leading: Padding(
+                padding: const EdgeInsets.only(bottom: Space.xxl),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: RoundIcon(icon: Symbols.arrow_back_rounded, onTap: () => context.pop()),
+                ),
+              ),
             ),
-            const SizedBox(height: Space.xl),
-            Text(s.settings, style: t.display.copyWith(color: p.ink)),
             _Label(s.language),
             Row(
               children: [
@@ -71,7 +78,15 @@ class SettingsScreen extends ConsumerWidget {
                 children: [
                   _Toggle(title: s.remindMe, line: s.remindMeLine, value: settings.reminders, onChanged: ctl.setReminders),
                   Divider(height: 1, indent: Space.l, endIndent: Space.l, color: p.line),
-                  _Toggle(title: s.liveAlerts, line: s.liveAlertsLine, value: settings.liveAlerts, onChanged: ctl.setLiveAlerts),
+                  _Toggle(
+                    title: s.liveAlerts,
+                    line: s.liveAlertsLine,
+                    value: settings.liveAlerts,
+                    onChanged: (v) {
+                      ctl.setLiveAlerts(v);
+                      if (v) openSheet<void>(context, (c) => NotificationsAsk(onAllow: () => Navigator.of(c).pop()));
+                    },
+                  ),
                 ],
               ),
             ),

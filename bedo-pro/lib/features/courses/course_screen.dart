@@ -33,13 +33,12 @@ class _CourseScreenState extends ConsumerState<CourseScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final p = context.palette;
     final s = context.s;
     final course = ref.watch(courseProvider(widget.id));
     return Scaffold(
       body: course.when(
         loading: () => const _CourseSkeleton(),
-        error: (_, _) => SafeArea(
+        error: (e, _) => SafeArea(
           child: Column(
             children: [
               Align(
@@ -53,8 +52,8 @@ class _CourseScreenState extends ConsumerState<CourseScreen> {
                 child: Center(
                   child: StateView(
                     icon: Symbols.cloud_off_rounded,
-                    title: s.somethingWrong,
-                    line: s.offline,
+                    title: problemTitle(e, s),
+                    line: problemLine(e, s),
                     action: s.tryAgain,
                     onAction: () => ref.invalidate(courseProvider(widget.id)),
                   ),
@@ -71,7 +70,6 @@ class _CourseScreenState extends ConsumerState<CourseScreen> {
         ),
       ),
       bottomNavigationBar: course.value == null ? null : _Action(course: course.value!, busy: _joining, onJoin: () => _join(course.value!)),
-      backgroundColor: p.ground,
     );
   }
 

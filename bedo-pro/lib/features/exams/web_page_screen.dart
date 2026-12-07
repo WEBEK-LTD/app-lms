@@ -80,7 +80,6 @@ class _WebPageScreenState extends ConsumerState<WebPageScreen> {
     final host = Uri.parse(widget.which.url).host.replaceFirst('www.', '');
     final loading = _progress > 0 && _progress < 1;
     return Scaffold(
-      backgroundColor: p.ground,
       body: Column(
         children: [
           Container(
@@ -188,12 +187,7 @@ class _OffPhone extends StatelessWidget {
               const SizedBox(height: Space.xl),
               Text(page.title(s), style: t.headline.copyWith(color: Colors.white)),
               const SizedBox(height: Space.s),
-              Text(switch (page) {
-                ExamPage.mock => s.mockBody,
-                ExamPage.results => s.pastResultsLine,
-                ExamPage.lectures => s.freeLecturesLine,
-                ExamPage.verification => s.verificationLine,
-              }, style: t.body.copyWith(color: Brand.mist)),
+              Text(page.line(s), style: t.body.copyWith(color: Brand.mist)),
             ],
           ),
         ),

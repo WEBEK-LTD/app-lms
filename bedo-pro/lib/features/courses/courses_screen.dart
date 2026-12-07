@@ -9,6 +9,7 @@ import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/theme/type.dart';
+import '../../widgets/backdrop.dart';
 import '../../widgets/kit.dart';
 import '../home/parts.dart';
 
@@ -51,9 +52,7 @@ class _CoursesScreenState extends ConsumerState<CoursesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final p = context.palette;
     final s = context.s;
-    final t = context.type;
     final list = ref.watch(coursesProvider((_pathway, _q)));
     final top = MediaQuery.paddingOf(context).top;
     return Scaffold(
@@ -68,9 +67,7 @@ class _CoursesScreenState extends ConsumerState<CoursesScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(s.coursesTitle, style: t.display.copyWith(color: p.ink)),
-                    const SizedBox(height: Space.s),
-                    Text(s.coursesLine, style: t.body.copyWith(color: p.muted)),
+                    TitleBlock(title: s.coursesTitle, line: s.coursesLine, bottom: Space.xl, leading: const SizedBox.shrink()),
                     const SizedBox(height: Space.xl),
                     _SearchLine(controller: _search, hint: s.search, onChanged: (v) => setState(() => _q = v)),
                     const SizedBox(height: Space.l),
@@ -82,12 +79,12 @@ class _CoursesScreenState extends ConsumerState<CoursesScreen> {
             ),
             ...list.when(
               loading: () => [const SliverToBoxAdapter(child: _GridSkeleton())],
-              error: (_, _) => [
+              error: (e, _) => [
                 SliverToBoxAdapter(
                   child: StateView(
                     icon: Symbols.cloud_off_rounded,
-                    title: s.somethingWrong,
-                    line: s.offline,
+                    title: problemTitle(e, s),
+                    line: problemLine(e, s),
                     action: s.tryAgain,
                     onAction: () => ref.invalidate(coursesProvider((_pathway, _q))),
                   ),
@@ -140,7 +137,7 @@ class _SearchLine extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: Space.l),
       decoration: BoxDecoration(
         color: p.surface,
-        borderRadius: BorderRadius.circular(27),
+        borderRadius: BorderRadius.circular(Corner.button),
         border: Border.all(color: p.line),
       ),
       child: Row(
@@ -185,7 +182,7 @@ class PartSwitch extends StatelessWidget {
     return Container(
       height: 48,
       padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(color: p.raised, borderRadius: BorderRadius.circular(24)),
+      decoration: BoxDecoration(color: p.raised, borderRadius: BorderRadius.circular(Corner.button)),
       child: LayoutBuilder(
         builder: (context, box) {
           final w = box.maxWidth / 3;
@@ -199,7 +196,7 @@ class PartSwitch extends StatelessWidget {
                 bottom: 0,
                 width: w,
                 child: Container(
-                  decoration: BoxDecoration(color: p.isDark ? Brand.skyOnNavy : Brand.navy, borderRadius: BorderRadius.circular(20)),
+                  decoration: BoxDecoration(color: p.isDark ? Brand.skyOnNavy : Brand.navy, borderRadius: BorderRadius.circular(10)),
                 ),
               ),
               Row(
