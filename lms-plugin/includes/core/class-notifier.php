@@ -9,6 +9,7 @@
 namespace YallaLMS\Core;
 
 use YallaLMS\Auth\Phone;
+use YallaLMS\Courses\Enrolments;
 use YallaLMS\Courses\Lesson;
 use YallaLMS\Courses\Learning;
 use YallaLMS\Exams\Exams;
@@ -165,6 +166,9 @@ final class Notifier {
 	 * @param int    $order_id  Order, when paid.
 	 */
 	public function enrolled( $user_id, $course_id, $source = '', $order_id = 0 ) {
+		if ( Enrolments::quiet() ) {
+			return; // An admin enrolled students and chose not to tell them.
+		}
 		$link = Learning::resume_url( (int) $user_id, (int) $course_id );
 		if ( 'order' === $source && $order_id && self::wants( 'payment_receipt' ) && function_exists( 'wc_get_order' ) ) {
 			$order = wc_get_order( (int) $order_id );

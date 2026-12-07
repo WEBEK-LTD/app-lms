@@ -7,44 +7,90 @@
 
 defined( 'ABSPATH' ) || exit;
 
-/* Register inside Yalla LMS when present, else under Appearance. */
+/** Whether Yalla Admin (from the Yalla LMS plugin) is here to show the screen. */
+function yalla_ac_contact_in_yalla() {
+	return class_exists( '\\YallaLMS\\Admin\\Yalla_Admin' );
+}
+
+/**
+ * The screen's address: Yalla Admin › Contact button, or Appearance › Contact button without Yalla LMS.
+ *
+ * @param array $args Extra query arguments.
+ * @return string
+ */
+function yalla_ac_contact_admin_url( array $args = array() ) {
+	if ( yalla_ac_contact_in_yalla() ) {
+		return \YallaLMS\Admin\Yalla_Admin::url( 'contact', $args );
+	}
+	return add_query_arg( array_merge( array( 'page' => 'yac-contact' ), $args ), admin_url( 'themes.php' ) );
+}
+
+/* Yalla Admin: the screen is its own view, in the Site group of the side menu. */
 add_filter(
-	'yalla_ac_suite_pages',
-	function ( $p ) {
-		$p['yac-contact'] = array(
-			'title' => __( 'Contact button', 'yalla' ),
-			'cap'   => 'edit_theme_options',
-			'cb'    => 'yalla_ac_contact_admin_page',
-			'pos'   => 35,
-		);
-		return $p;
+	'yalla_lms_admin_views',
+	function ( $views ) {
+		$views   = (array) $views;
+		$views[] = 'contact';
+		return array_values( array_unique( $views ) );
 	}
 );
-/* Yalla LMS's side menu (Site group): a link next to Theme and Templates. */
+add_filter(
+	'yalla_lms_admin_can_open',
+	function ( $can, $item ) {
+		return 'contact' === $item ? current_user_can( 'edit_theme_options' ) : $can;
+	},
+	10,
+	2
+);
 add_filter(
 	'yalla_lms_admin_nav',
 	function ( $sections ) {
 		if ( isset( $sections['Site'] ) && is_array( $sections['Site'] ) ) {
-			// The "theme" key: shown to the people who may change the theme (edit_theme_options).
-			$sections['Site'][] = array( 'theme', 'message-circle', __( 'Contact button', 'yalla' ), true, admin_url( 'themes.php?page=yac-contact' ) );
+			$sections['Site'][] = array( 'contact', 'message-circle', __( 'Contact button', 'yalla' ), true );
 		}
 		return $sections;
 	}
 );
 add_action(
-	'admin_menu',
+	'yalla_lms_admin_view_contact',
 	function () {
-		if ( ! function_exists( 'yac_suite_pages' ) ) {
-			add_theme_page( __( 'Contact button', 'yalla' ), __( 'Contact button', 'yalla' ), 'edit_theme_options', 'yac-contact', 'yalla_ac_contact_admin_page' );
-		}
+		yalla_ac_contact_admin_page();
 	}
 );
+
+/* Appearance › Contact button: the screen without Yalla LMS. With it, the old address opens the screen in Yalla Admin. */
+add_action(
+	'admin_menu',
+	function () {
+		$hook = add_theme_page( __( 'Contact button', 'yalla' ), __( 'Contact button', 'yalla' ), 'edit_theme_options', 'yac-contact', 'yalla_ac_contact_admin_page' );
+		if ( ! $hook || ! yalla_ac_contact_in_yalla() ) {
+			return;
+		}
+		remove_submenu_page( 'themes.php', 'yac-contact' );
+		add_action(
+			'load-' . $hook,
+			function () {
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+				wp_safe_redirect( yalla_ac_contact_admin_url( isset( $_GET['updated'] ) ? array( 'updated' => 1 ) : array() ) );
+				exit;
+			}
+		);
+	}
+);
+
+/** Whether the current admin request shows the screen. */
+function yalla_ac_contact_is_screen() {
+	// phpcs:disable WordPress.Security.NonceVerification.Recommended
+	$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+	$view = isset( $_GET['view'] ) ? sanitize_key( wp_unslash( $_GET['view'] ) ) : '';
+	// phpcs:enable
+	return 'yac-contact' === $page || ( 'yalla' === $page && 'contact' === $view && yalla_ac_contact_in_yalla() );
+}
 
 add_action(
 	'admin_enqueue_scripts',
 	function () {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		if ( ! isset( $_GET['page'] ) || 'yac-contact' !== $_GET['page'] ) {
+		if ( ! yalla_ac_contact_is_screen() ) {
 			return;
 		}
 		wp_enqueue_style( 'yac-contact', YALLA_AC_URI . '/assets/css/contact.css', array(), yalla_ac_asset_ver( 'assets/css/contact.css' ) );
@@ -129,18 +175,24 @@ add_action(
 		} else {
 			update_option( 'yac_contact', $out, true );
 		}
-		wp_safe_redirect(
-			add_query_arg(
-				array(
-					'page'    => 'yac-contact',
-					'updated' => 1,
-				),
-				admin_url( function_exists( 'yac_suite_pages' ) ? 'admin.php' : 'themes.php' )
-			)
-		);
+		wp_safe_redirect( yalla_ac_contact_admin_url( array( 'updated' => 1 ) ) );
 		exit;
 	}
 );
+
+/**
+ * A control button's face: a Yalla Admin icon inside Yalla Admin, else a plain glyph.
+ *
+ * @param string $icon  Yalla Admin icon name.
+ * @param string $glyph Glyph on the Appearance screen.
+ * @return string Safe HTML.
+ */
+function yalla_ac_contact_face( $icon, $glyph ) {
+	if ( yalla_ac_contact_in_yalla() && class_exists( '\\YallaLMS\\UI' ) ) {
+		return \YallaLMS\UI::icon( $icon, 16 );
+	}
+	return esc_html( $glyph );
+}
 
 /**
  * One link row.
@@ -163,7 +215,7 @@ function yalla_ac_contact_admin_row( $gi, $li, $l ) {
 		. '<input type="text" name="' . esc_attr( $n . '[label]' ) . '" value="' . esc_attr( $l['label'] ?? '' ) . '" placeholder="' . esc_attr__( 'Label, e.g. Facebook page', 'yalla' ) . '" aria-label="' . esc_attr__( 'Label', 'yalla' ) . '">'
 		. '<input type="text" name="' . esc_attr( $n . '[sub]' ) . '" value="' . esc_attr( $l['sub'] ?? '' ) . '" placeholder="' . esc_attr__( 'Short line (optional)', 'yalla' ) . '" aria-label="' . esc_attr__( 'Short line', 'yalla' ) . '">'
 		. '<input type="text" class="wca-url" name="' . esc_attr( $n . '[url]' ) . '" value="' . esc_attr( $l['url'] ?? '' ) . '" placeholder="https://… / email / +61…" aria-label="' . esc_attr__( 'Link', 'yalla' ) . '">'
-		. '<span class="wca-ctl"><button type="button" data-up aria-label="' . esc_attr__( 'Move up', 'yalla' ) . '">↑</button><button type="button" data-down aria-label="' . esc_attr__( 'Move down', 'yalla' ) . '">↓</button><button type="button" data-del aria-label="' . esc_attr__( 'Remove link', 'yalla' ) . '">✕</button></span>'
+		. '<span class="wca-ctl"><button type="button" data-up aria-label="' . esc_attr__( 'Move up', 'yalla' ) . '">' . yalla_ac_contact_face( 'arrow-up', '↑' ) . '</button><button type="button" data-down aria-label="' . esc_attr__( 'Move down', 'yalla' ) . '">' . yalla_ac_contact_face( 'arrow-down', '↓' ) . '</button><button type="button" data-del aria-label="' . esc_attr__( 'Remove link', 'yalla' ) . '">' . yalla_ac_contact_face( 'x', '✕' ) . '</button></span>'
 		. '</div>';
 }
 
@@ -179,18 +231,143 @@ function yalla_ac_contact_admin_group( $gi, $g ) {
 	foreach ( array_values( (array) ( $g['links'] ?? array() ) ) as $li => $l ) {
 		$rows .= yalla_ac_contact_admin_row( $gi, (string) $li, $l );
 	}
-	return '<div class="wca-group" data-group><div class="wca-group-h"><input type="text" class="wca-gtitle" name="c[groups][' . esc_attr( $gi ) . '][title]" value="' . esc_attr( $g['title'] ?? '' ) . '" placeholder="' . esc_attr__( 'Group title, e.g. Studio (optional)', 'yalla' ) . '" aria-label="' . esc_attr__( 'Group title', 'yalla' ) . '"><span class="wca-ctl"><button type="button" data-gup aria-label="' . esc_attr__( 'Move group up', 'yalla' ) . '">↑</button><button type="button" data-gdown aria-label="' . esc_attr__( 'Move group down', 'yalla' ) . '">↓</button><button type="button" data-gdel aria-label="' . esc_attr__( 'Remove group', 'yalla' ) . '">✕</button></span></div><div class="wca-rows" data-rows>' . $rows . '</div><button type="button" class="wca-add" data-add-row>+ ' . esc_html__( 'Add link', 'yalla' ) . '</button></div>';
+	return '<div class="wca-group" data-group><div class="wca-group-h"><input type="text" class="wca-gtitle" name="c[groups][' . esc_attr( $gi ) . '][title]" value="' . esc_attr( $g['title'] ?? '' ) . '" placeholder="' . esc_attr__( 'Group title, e.g. Studio (optional)', 'yalla' ) . '" aria-label="' . esc_attr__( 'Group title', 'yalla' ) . '"><span class="wca-ctl"><button type="button" data-gup aria-label="' . esc_attr__( 'Move group up', 'yalla' ) . '">' . yalla_ac_contact_face( 'arrow-up', '↑' ) . '</button><button type="button" data-gdown aria-label="' . esc_attr__( 'Move group down', 'yalla' ) . '">' . yalla_ac_contact_face( 'arrow-down', '↓' ) . '</button><button type="button" data-gdel aria-label="' . esc_attr__( 'Remove group', 'yalla' ) . '">' . yalla_ac_contact_face( 'x', '✕' ) . '</button></span></div><div class="wca-rows" data-rows>' . $rows . '</div><button type="button" class="wca-add" data-add-row>' . yalla_ac_contact_face( 'plus', '+' ) . ' ' . esc_html__( 'Add link', 'yalla' ) . '</button></div>';
 }
 
 /**
- * Render the screen.
+ * Render the screen: inside Yalla Admin when Yalla LMS is active, else on Appearance.
  */
 function yalla_ac_contact_admin_page() {
 	if ( ! current_user_can( 'edit_theme_options' ) ) {
 		return;
 	}
+	if ( yalla_ac_contact_in_yalla() && class_exists( '\\YallaLMS\\UI' ) ) {
+		yalla_ac_contact_admin_page_yalla();
+	} else {
+		yalla_ac_contact_admin_page_wp();
+	}
+}
+
+/**
+ * The pages list where the button can be hidden.
+ *
+ * @param array  $c     Settings.
+ * @param string $css   Class of the list.
+ * @return string Safe HTML.
+ */
+function yalla_ac_contact_hide_select( $c, $css ) {
+	$h = '<select name="c[hide_ids][]" multiple size="6" class="' . esc_attr( $css ) . '" aria-label="' . esc_attr__( 'Also hide on these pages', 'yalla' ) . '">';
+	foreach ( get_pages( array( 'sort_column' => 'post_title' ) ) as $pg ) {
+		$h .= '<option value="' . (int) $pg->ID . '"' . selected( in_array( (int) $pg->ID, array_map( 'intval', (array) $c['hide_ids'] ), true ), true, false ) . '>' . esc_html( $pg->post_title ) . '</option>';
+	}
+	return $h . '</select>';
+}
+
+/** The &lt;template&gt; parts the script copies: a new link, a new group and the icons. */
+function yalla_ac_contact_admin_templates() {
+	echo '<template id="wca-tpl-row">' . yalla_ac_contact_admin_row( '__G__', '__L__', array( 'icon' => 'link' ) ) . '</template>'; // phpcs:ignore WordPress.Security.EscapeOutput -- built with esc_*.
+	echo '<template id="wca-tpl-group">' . yalla_ac_contact_admin_group( '__G__', array() ) . '</template>'; // phpcs:ignore WordPress.Security.EscapeOutput -- built with esc_*.
+	echo '<template id="wca-icons">';
+	foreach ( array_keys( yalla_ac_contact_icon_choices() ) as $yalla_ac_icon_key ) {
+		echo '<span data-icon="' . esc_attr( $yalla_ac_icon_key ) . '">' . yalla_ac_contact_icon( $yalla_ac_icon_key ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput -- the theme's own static SVG icons.
+	}
+	echo '</template>';
+}
+
+/**
+ * The screen inside Yalla Admin (Site › Contact button), drawn with Yalla Admin's own parts.
+ */
+function yalla_ac_contact_admin_page_yalla() {
+	$c      = yalla_ac_contact_config();
+	$label  = function ( $text, $desc = '' ) {
+		return '<div class="lb"><b>' . esc_html( $text ) . '</b>' . ( '' !== $desc ? '<span>' . esc_html( $desc ) . '</span>' : '' ) . '</div>';
+	};
+	$tog    = function ( $k, $text, $desc = '' ) use ( $c, $label ) {
+		return '<div class="yl-f">' . $label( $text, $desc ) . '<input class="yl-tg" type="checkbox" role="switch" name="c[' . esc_attr( $k ) . ']" value="1"' . checked( ! empty( $c[ $k ] ), true, false ) . ' aria-label="' . esc_attr( $text ) . '"></div>';
+	};
+	$txt    = function ( $k, $text, $desc = '' ) use ( $c, $label ) {
+		return '<div class="yl-f">' . $label( $text, $desc ) . '<input class="yl-field" type="text" name="c[' . esc_attr( $k ) . ']" value="' . esc_attr( (string) $c[ $k ] ) . '" data-live="' . esc_attr( $k ) . '" aria-label="' . esc_attr( $text ) . '" dir="auto"></div>';
+	};
+	$seg    = function ( $k, $text, array $opts, $desc = '' ) use ( $c, $label ) {
+		$h = '<div class="yl-f">' . $label( $text, $desc ) . '<div class="yl-seg" role="radiogroup" aria-label="' . esc_attr( $text ) . '">';
+		foreach ( $opts as $v => $l ) {
+			$h .= '<label><input type="radio" name="c[' . esc_attr( $k ) . ']" value="' . esc_attr( $v ) . '"' . checked( $c[ $k ], $v, false ) . '><span>' . esc_html( $l ) . '</span></label>';
+		}
+		return $h . '</div></div>';
+	};
+	$sec    = function ( $title, $desc = '' ) {
+		return '<div class="yl-sec"><h2 class="yl-h2">' . esc_html( $title ) . '</h2>' . ( '' !== $desc ? '<div class="sd">' . esc_html( $desc ) . '</div>' : '' ) . '</div>';
+	};
+	$groups = '';
+	foreach ( array_values( (array) $c['groups'] ) as $gi => $g ) {
+		$groups .= yalla_ac_contact_admin_group( (string) $gi, $g );
+	}
+	// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- every part below is built with esc_* or is a static icon.
+	echo '<div class="yl-hd"><div><div class="yl-mut" style="font-size:14px">' . esc_html__( 'Site', 'yalla' ) . '</div><h1 class="yl-h1">' . esc_html__( 'Contact button', 'yalla' ) . '</h1></div>';
+	echo '<div class="wca-hd-act">' . ( $c['on'] ? '<span class="yl-tag ok">' . esc_html__( 'Showing', 'yalla' ) . '</span>' : '<span class="yl-tag">' . esc_html__( 'Hidden', 'yalla' ) . '</span>' );
+	echo '<a class="yl-btn" href="' . esc_url( home_url( '/' ) ) . '" target="_blank" rel="noopener">' . \YallaLMS\UI::icon( 'external-link', 16 ) . esc_html__( 'View on site', 'yalla' ) . '</a></div></div>';
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	if ( isset( $_GET['updated'] ) ) {
+		echo '<div class="yl-alert" role="status">' . \YallaLMS\UI::icon( 'circle-check', 17 ) . '<span>' . esc_html__( 'Saved. The button on the site is updated.', 'yalla' ) . '</span></div>';
+	}
+	echo '<form id="wca-form" class="wca-y" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" data-confirm-group="' . esc_attr__( 'Remove this group and its links?', 'yalla' ) . '">';
+	wp_nonce_field( 'yac_contact_save' );
+	echo '<input type="hidden" name="action" value="yac_contact_save"><div class="wca-grid"><div class="yl-tile yl-form">';
+	echo $sec( __( 'Button', 'yalla' ) );
+	echo $tog( 'on', __( 'Show the contact button', 'yalla' ), __( 'On every page except the student dashboard and the course-learning screens.', 'yalla' ) );
+	echo $txt( 'label', __( 'Button text', 'yalla' ) );
+	echo $seg(
+		'style',
+		__( 'Shape', 'yalla' ),
+		array(
+			'pill'  => __( 'Icon + text', 'yalla' ),
+			'round' => __( 'Round icon', 'yalla' ),
+		)
+	);
+	echo $seg(
+		'color',
+		__( 'Colour', 'yalla' ),
+		array(
+			'navy' => __( 'Navy', 'yalla' ),
+			'red'  => __( 'Red', 'yalla' ),
+		)
+	);
+	echo $seg(
+		'position',
+		__( 'Corner', 'yalla' ),
+		array(
+			'end'   => __( 'Right', 'yalla' ),
+			'start' => __( 'Left', 'yalla' ),
+		),
+		__( 'Flips automatically for Arabic and Urdu.', 'yalla' )
+	);
+	echo $tog( 'mini_wa', __( 'Small WhatsApp button above it', 'yalla' ), __( 'Opens the chat in one tap.', 'yalla' ) );
+	echo $tog( 'mobile', __( 'Show on phones', 'yalla' ) );
+	echo $sec( __( 'Panel', 'yalla' ) );
+	echo $txt( 'title', __( 'Title', 'yalla' ) );
+	echo '<div class="yl-f">' . $label( __( 'Text', 'yalla' ) ) . '<textarea class="yl-field" name="c[sub]" rows="2" data-live="sub" aria-label="' . esc_attr__( 'Text', 'yalla' ) . '" dir="auto">' . esc_textarea( (string) $c['sub'] ) . '</textarea></div>';
+	echo $sec( __( 'WhatsApp', 'yalla' ) );
+	echo $txt( 'wa', __( 'Number with country code', 'yalla' ), __( 'Leave empty to hide the WhatsApp buttons.', 'yalla' ) );
+	echo $txt( 'wa_title', __( 'Button title', 'yalla' ) );
+	echo $txt( 'wa_text', __( 'First message (pre-filled in the chat)', 'yalla' ) );
+	echo $sec( __( 'Links', 'yalla' ), __( 'Groups of links shown under WhatsApp. Any link: Facebook, Instagram, YouTube, Telegram, email, phone…', 'yalla' ) );
+	echo '<div class="wca-links"><div data-groups>' . $groups . '</div><button type="button" class="yl-btn wca-addg" data-add-group>' . \YallaLMS\UI::icon( 'plus', 16 ) . esc_html__( 'Add group', 'yalla' ) . '</button></div>';
+	echo $sec( __( 'Where it shows', 'yalla' ), __( 'Always hidden on the student dashboard, lessons, quizzes and assignments. Hold Ctrl / ⌘ to choose more pages where it should be hidden too.', 'yalla' ) );
+	echo '<div class="yl-f wide">' . yalla_ac_contact_hide_select( $c, 'yl-field wca-multi' ) . '</div>';
+	echo '<div class="yl-savebar"><button type="submit" name="reset" value="1" class="yl-btn ghost" data-yl-confirm="' . esc_attr__( 'Reset every setting of the contact button to the defaults?', 'yalla' ) . '">' . \YallaLMS\UI::icon( 'rotate-ccw', 16 ) . esc_html__( 'Reset to defaults', 'yalla' ) . '</button><button type="submit" class="yl-btn pri">' . esc_html__( 'Save changes', 'yalla' ) . '</button></div>';
+	echo '</div><aside class="yl-tile wca-side"><div class="yl-sec"><h2 class="yl-h2">' . esc_html__( 'Preview', 'yalla' ) . '</h2></div>';
+	echo '<div class="wca-preview" data-preview>' . yalla_ac_contact_markup( $c, true ) . '</div>';
+	echo '<p class="wca-note">' . esc_html__( 'Texts update as you type; save to see new links and styles.', 'yalla' ) . '</p></aside></div>';
+	// phpcs:enable
+	yalla_ac_contact_admin_templates();
+	echo '</form>';
+}
+
+/**
+ * The screen on Appearance › Contact button (a site without Yalla LMS).
+ */
+function yalla_ac_contact_admin_page_wp() {
 	$c     = yalla_ac_contact_config();
-	$suite = function_exists( 'yac_suite_page_open' );
 	$chk   = function ( $k, $label, $sub = '' ) use ( $c ) {
 		return '<label class="wca-toggle"><input type="checkbox" name="c[' . esc_attr( $k ) . ']" value="1"' . checked( ! empty( $c[ $k ] ), true, false ) . '><span><b>' . esc_html( $label ) . '</b>' . ( $sub ? '<i>' . esc_html( $sub ) . '</i>' : '' ) . '</span></label>';
 	};
@@ -204,18 +381,7 @@ function yalla_ac_contact_admin_page() {
 	$text  = function ( $k, $label, $hint = '' ) use ( $c ) {
 		return '<label class="wca-field"><span>' . esc_html( $label ) . '</span><input type="text" name="c[' . esc_attr( $k ) . ']" value="' . esc_attr( (string) $c[ $k ] ) . '" data-live="' . esc_attr( $k ) . '">' . ( $hint ? '<em>' . esc_html( $hint ) . '</em>' : '' ) . '</label>';
 	};
-	if ( $suite ) {
-		yac_suite_page_open(
-			array(
-				'kicker'  => __( 'Yalla LMS · on every page', 'yalla' ),
-				'title'   => __( 'Contact button', 'yalla' ),
-				'pills'   => array( array( $c['on'] ? __( 'Showing', 'yalla' ) : __( 'Hidden', 'yalla' ), $c['on'] ? 'ok' : 'mute' ) ),
-				'actions' => '<button type="submit" form="wca-form" class="yacs-btn yacs-btn--red">' . esc_html__( 'Save changes', 'yalla' ) . '</button>',
-			)
-		);
-	} else {
-		echo '<div class="wrap yacs"><h1>' . esc_html__( 'Contact button', 'yalla' ) . '</h1>';
-	}
+	echo '<div class="wrap yacs"><h1>' . esc_html__( 'Contact button', 'yalla' ) . '</h1>';
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	if ( isset( $_GET['updated'] ) ) {
 		echo '<div class="yacs-alert yacs-alert--ok">' . esc_html__( 'Saved. The button on the site is updated.', 'yalla' ) . '</div>';
@@ -224,14 +390,9 @@ function yalla_ac_contact_admin_page() {
 	foreach ( array_values( (array) $c['groups'] ) as $gi => $g ) {
 		$groups .= yalla_ac_contact_admin_group( (string) $gi, $g );
 	}
-	$pages = get_pages( array( 'sort_column' => 'post_title' ) );
-	$hide  = '<select name="c[hide_ids][]" multiple size="6" class="wca-multi" aria-label="' . esc_attr__( 'Also hide on these pages', 'yalla' ) . '">';
-	foreach ( $pages as $pg ) {
-		$hide .= '<option value="' . (int) $pg->ID . '"' . selected( in_array( (int) $pg->ID, array_map( 'intval', (array) $c['hide_ids'] ), true ), true, false ) . '>' . esc_html( $pg->post_title ) . '</option>';
-	}
-	$hide .= '</select>';
+	$hide = yalla_ac_contact_hide_select( $c, 'wca-multi' );
 	?>
-<form id="wca-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+<form id="wca-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" data-confirm-group="<?php esc_attr_e( 'Remove this group and its links?', 'yalla' ); ?>">
 	<?php wp_nonce_field( 'yac_contact_save' ); ?>
 	<input type="hidden" name="action" value="yac_contact_save">
 	<div class="wca-grid">
@@ -311,21 +472,9 @@ function yalla_ac_contact_admin_page() {
 			</div>
 		</aside>
 	</div>
-	<div class="wca-save"><button type="submit" name="reset" value="1" class="yacs-btn" data-wca-reset><?php esc_html_e( 'Reset to defaults', 'yalla' ); ?></button> <button type="submit" class="yacs-btn yacs-btn--red"><?php esc_html_e( 'Save changes', 'yalla' ); ?></button></div>
-	<template id="wca-tpl-row"><?php echo yalla_ac_contact_admin_row( '__G__', '__L__', array( 'icon' => 'link' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></template>
-	<template id="wca-tpl-group"><?php echo yalla_ac_contact_admin_group( '__G__', array() ); // phpcs:ignore WordPress.Security.EscapeOutput ?></template>
-	<template id="wca-icons">
-	<?php
-	foreach ( array_keys( yalla_ac_contact_icon_choices() ) as $yalla_ac_icon_key ) {
-		echo '<span data-icon="' . esc_attr( $yalla_ac_icon_key ) . '">' . yalla_ac_contact_icon( $yalla_ac_icon_key ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput -- the theme's own static SVG icons.
-	}
-	?>
-	</template>
+	<div class="wca-save"><button type="submit" name="reset" value="1" class="yacs-btn" data-wca-reset="<?php esc_attr_e( 'Reset every setting of the contact button to the defaults?', 'yalla' ); ?>"><?php esc_html_e( 'Reset to defaults', 'yalla' ); ?></button> <button type="submit" class="yacs-btn yacs-btn--red"><?php esc_html_e( 'Save changes', 'yalla' ); ?></button></div>
+	<?php yalla_ac_contact_admin_templates(); ?>
 </form>
 	<?php
-	if ( $suite ) {
-		yac_suite_page_close();
-	} else {
-		echo '</div>';
-	}
+	echo '</div>';
 }

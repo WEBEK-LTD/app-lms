@@ -79,6 +79,9 @@ if ( $u ) :
 	<h1 class="yl-h1"><?php echo esc_html( $name_of( $u ) ); ?></h1>
 </div>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
+	<?php if ( \YallaLMS\Admin\Bulk_Enrol::allowed() ) : ?>
+	<a class="yl-btn" href="<?php echo esc_url( Yalla_Admin::url( 'enrol', array( 'user' => $user_id ) ) ); ?>"><?php UI::e_icon( 'user-plus', 15 ); ?><?php esc_html_e( 'Add to courses', 'yalla-lms' ); ?></a>
+	<?php endif; ?>
 	<a class="yl-btn" href="<?php echo esc_url( get_edit_user_link( $user_id ) ); ?>"><?php UI::e_icon( 'user-pen', 15 ); ?><?php esc_html_e( 'Edit profile', 'yalla-lms' ); ?></a>
 	<?php if ( $rows ) : ?>
 	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
@@ -205,6 +208,9 @@ else :
 	<input type="hidden" name="page" value="yalla"><input type="hidden" name="view" value="students">
 	<input class="yl-field" type="search" name="s" value="<?php echo esc_attr( $search ); ?>" placeholder="<?php esc_attr_e( 'Name, email or phone', 'yalla-lms' ); ?>" aria-label="<?php esc_attr_e( 'Search students', 'yalla-lms' ); ?>">
 	<button class="yl-btn" type="submit"><?php UI::e_icon( 'search', 15 ); ?><?php esc_html_e( 'Search', 'yalla-lms' ); ?></button>
+	<?php if ( \YallaLMS\Admin\Bulk_Enrol::allowed() ) : ?>
+	<a class="yl-btn pri" href="<?php echo esc_url( Yalla_Admin::url( 'enrol' ) ); ?>"><?php UI::e_icon( 'user-plus', 15 ); ?><?php esc_html_e( 'Enrol students', 'yalla-lms' ); ?></a>
+	<?php endif; ?>
 </form>
 </div>
 
