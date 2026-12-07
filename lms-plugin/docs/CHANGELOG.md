@@ -1,5 +1,15 @@
 # Yalla LMS changelog
 
+## 1.4.17
+
+- **Import from Tutor LMS.** Yalla Admin › Import courses (administrators) moves courses from Tutor LMS on the same site, whether Tutor LMS is on or off. Tutor LMS's data is only read, never changed or deleted:
+  - courses with their description, image, categories, tags, level, what students learn, requirements, audience, materials, duration, intro video, settings and price (copied as they are; a course sold through a WooCommerce product keeps that product). A paid course with no price is saved as a draft, and the report asks for its price;
+  - sections, lessons (videos, files, preview, drip), quizzes as exams with their settings and questions (single and multiple choice, true/false, fill in the blanks, short answer and open ended as written answers, matching, image matching and ordering; drawn questions as a question pool), and assignments, in the same order. Questions go to the Question Bank under Tutor LMS › course › quiz;
+  - students: enrolments with their date and access period, finished lessons, quiz results (the score, without each answer; a result still waiting for review moves with the marks it had then), assignment answers (Tutor LMS Pro) and finished courses. Enrolments waiting for payment are left out;
+  - reviews (those waiting for approval stay waiting), Q&A with replies, announcements, co-instructors (given the Yalla instructor role) and prerequisites;
+  - the old course, lesson and quiz addresses send visitors to the new pages (301).
+  - One course at a time, students in batches of 50, with a report per course: what moved, what needs a look (a live meeting or a question type Yalla LMS doesn't have), and a link to the course builder. Running it again skips what was moved and adds new students and posts; no email or notification is sent. Orders and payments stay where they are. The filter yalla_lms_can_import decides who may use the screen.
+
 ## 1.4.16
 
 - **Enrol many students at once.** Yalla Admin › Students › Enrol students (administrators):

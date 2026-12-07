@@ -283,6 +283,49 @@ final class Yalla_Admin {
 				)
 			);
 		}
+		// Import: the steps and the report.
+		if ( isset( $_GET['view'] ) && 'import' === $_GET['view'] && Importer::allowed() ) { // phpcs:ignore WordPress.Security.NonceVerification
+			wp_enqueue_style( 'yalla-import', UI::asset( 'css/import.css' ), array( 'yalla-admin' ), YALLA_LMS_VERSION );
+			wp_enqueue_script( 'yalla-import', UI::asset( 'js/import.js' ), array( 'yalla-admin' ), YALLA_LMS_VERSION, true );
+			wp_localize_script(
+				'yalla-import',
+				'yallaImport',
+				array(
+					'ajax'  => admin_url( 'admin-ajax.php' ),
+					'nonce' => wp_create_nonce( Importer::NONCE ),
+					'batch' => \YallaLMS\Import\Tutor::BATCH,
+					'i18n'  => array(
+						/* translators: %d: number of courses */
+						'chosen'        => __( 'Courses chosen: %d', 'yalla-lms' ),
+						'needCourse'    => __( 'Choose at least one course.', 'yalla-lms' ),
+						'done'          => __( 'Done.', 'yalla-lms' ),
+						'stopped'       => __( 'Stopped: the site did not answer. What was moved before this point stays; start again to finish the rest.', 'yalla-lms' ),
+						'working'       => __( 'Moving…', 'yalla-lms' ),
+						'wasMoved'      => __( 'Moved before: only new students and posts are added.', 'yalla-lms' ),
+						/* translators: 1: lessons 2: exams 3: questions 4: assignments */
+						'contentLine'   => __( 'Lessons: %1$d · Exams: %2$d · Questions: %3$d · Assignments: %4$d', 'yalla-lms' ),
+						/* translators: 1: students 2: finished lessons 3: quiz results 4: finished courses */
+						'peopleLine'    => __( 'Students: %1$d · Finished lessons: %2$d · Quiz results: %3$d · Finished courses: %4$d', 'yalla-lms' ),
+						/* translators: %d: number of students */
+						'already'       => __( 'Already here: %d', 'yalla-lms' ),
+						/* translators: %d: number of enrolments */
+						'skipped'       => __( 'Left out (unpaid or no account): %d', 'yalla-lms' ),
+						/* translators: 1: reviews 2: Q&A posts 3: announcements */
+						'communityLine' => __( 'Reviews: %1$d · Q&A posts: %2$d · Announcements: %3$d', 'yalla-lms' ),
+						/* translators: %d: number of notes */
+						'notes'         => __( 'Notes (%d)', 'yalla-lms' ),
+						'edit'          => __( 'Open in the course builder', 'yalla-lms' ),
+						'moved'         => __( 'Moved', 'yalla-lms' ),
+						's_courses'     => __( 'Courses', 'yalla-lms' ),
+						's_lessons'     => __( 'Lessons', 'yalla-lms' ),
+						's_exams'       => __( 'Exams', 'yalla-lms' ),
+						's_questions'   => __( 'Questions', 'yalla-lms' ),
+						's_enrolled'    => __( 'Enrolments', 'yalla-lms' ),
+						's_attempts'    => __( 'Quiz results', 'yalla-lms' ),
+					),
+				)
+			);
+		}
 		// phpcs:ignore WordPress.Security.NonceVerification
 		if ( isset( $_GET['view'] ) && 'course' === $_GET['view'] ) {
 			wp_enqueue_media();
@@ -347,7 +390,7 @@ final class Yalla_Admin {
 		}
 
 		$view  = isset( $_GET['view'] ) ? sanitize_key( $_GET['view'] ) : 'dashboard'; // phpcs:ignore WordPress.Security.NonceVerification
-		$views = array( 'dashboard', 'settings', 'students', 'courses', 'course', 'assignments', 'qa', 'announcements', 'exams', 'exam', 'bank', 'results', 'reports', 'instructors', 'certificates', 'live', 'demo', 'gradebook', 'notifications', 'withdrawals', 'memberships', 'seo', 'campaigns', 'team', 'translations', 'enrol' );
+		$views = array( 'dashboard', 'settings', 'students', 'courses', 'course', 'assignments', 'qa', 'announcements', 'exams', 'exam', 'bank', 'results', 'reports', 'instructors', 'certificates', 'live', 'demo', 'gradebook', 'notifications', 'withdrawals', 'memberships', 'seo', 'campaigns', 'team', 'translations', 'enrol', 'import' );
 		/**
 		 * Views another plugin draws inside Yalla Admin (with the action yalla_lms_admin_view_{view}).
 		 *
@@ -400,6 +443,8 @@ final class Yalla_Admin {
 		// Promotional emails, and the team with its roles.
 		$sections['People'][] = array( 'campaigns', 'mail', __( 'Email Campaigns', 'yalla-lms' ), true );
 		$sections['People'][] = array( 'team', 'shield-check', __( 'Team & Permissions', 'yalla-lms' ), true );
+		// Moving from another course plugin.
+		$sections['System'][] = array( 'import', 'import', __( 'Import courses', 'yalla-lms' ), true );
 		/**
 		 * The side menu: group => items of array( view, icon, label, ready[, href] ).
 		 *
@@ -464,6 +509,9 @@ final class Yalla_Admin {
 		}
 		if ( 'enrol' === $item ) {
 			return Bulk_Enrol::allowed(); // Enrolling for free: administrators.
+		}
+		if ( 'import' === $item ) {
+			return Importer::allowed();
 		}
 		if ( in_array( $item, array( 'settings', 'demo', 'withdrawals', 'team' ), true ) ) {
 			return current_user_can( 'manage_options' );

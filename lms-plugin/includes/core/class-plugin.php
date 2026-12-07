@@ -95,6 +95,9 @@ final class Plugin {
 		( new \YallaLMS\Admin\Access() )->register();
 		( new \YallaLMS\Admin\Team() )->register();
 		( new \YallaLMS\Admin\Bulk_Enrol() )->register();
+		// Yalla Admin › Import: courses, students and progress from Tutor LMS, and its old addresses.
+		( new \YallaLMS\Admin\Importer() )->register();
+		( new \YallaLMS\Import\Tutor() )->register();
 		( new \YallaLMS\I18n\Overrides() )->register();
 		( new \YallaLMS\I18n\Translations_Admin() )->register();
 		( new \YallaLMS\I18n\Content() )->register();
