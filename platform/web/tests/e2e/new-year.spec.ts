@@ -101,6 +101,10 @@ test("253 before the team turns it on: the page says so, the tree stands, no tag
   await expect(page.locator(".ny-tag")).toHaveCount(0);
   await expect(page.getByRole("timer")).toHaveCount(0);
   await expect(page.locator("[data-coupon-code]")).toHaveCount(0);
+  // 253 Never all the plans: any link to the pricing page is the one plan's card, at its yearly price.
+  for (const href of await page.locator('main a[href*="/pricing"]').evaluateAll((links) => links.map((a) => a.getAttribute("href")))) {
+    expect(href).toMatch(/^\/pricing\?period=12#plan-[\w-]+$/);
+  }
   await page.close();
 });
 
@@ -188,14 +192,14 @@ test("the page shows only the yearly choice until lifetime is priced, then both,
   const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
   expect(ld.join("")).toContain('"FAQPage"');
   expect(ld.join("")).toContain('"price":"8000.00"');
-  // 253 "See the plans" goes to Studio Business's own card on the pricing page, at its yearly price.
-  const toPlan = page.locator("[data-plan-pricing]").first();
-  await expect(toPlan).toHaveAttribute("href", `/pricing?period=12#plan-${STUDIO}`);
-  await toPlan.click();
-  await expect(page).toHaveURL(new RegExp(`/pricing\\?period=12#plan-${STUDIO}$`));
-  await expect(page.locator(`#plan-${STUDIO}`)).toBeInViewport();
-  await expect(page.locator(`#plan-${STUDIO}`)).toContainText("Business");
-  await page.goto("/new-year");
+  // 253 While the offer is on, one plan only: no link to the plans, only "See the offer choices" (hero and closing).
+  await expect(page.locator("[data-plan-pricing]")).toHaveCount(0);
+  await expect(page.locator('main a[href*="/pricing"]')).toHaveCount(0);
+  await expect(page.locator(".ny-hero .ny-cta-row a")).toHaveCount(1);
+  await expect(page.locator(".ny-hero .ny-cta-row a")).toHaveAttribute("href", "#choices");
+  await expect(page.locator(".ny-final .ny-cta-row a")).toHaveCount(1);
+  await expect(page.locator(".ny-final .ny-cta-row a")).toHaveAttribute("href", "#choices");
+  await expect(page.locator("#bundle")).toContainText("What Yallapp Studio Business does for you:");
   // The footer links to the offer while it's on.
   await expect(page.locator("footer [data-occasion-link]", { hasText: "New Year" })).toBeVisible();
   await page.close();
@@ -237,6 +241,34 @@ test("253 with reduced motion: no snow, nothing hidden, everything still", async
   const moving = await page.evaluate(() => [...document.querySelectorAll(".ny-bulb-glass, .ny-ornament, .ny-calendar")].filter((el) => getComputedStyle(el).animationName !== "none").length);
   expect(moving).toBe(0);
   await context.close();
+});
+
+test("253 light by default, dark with the system or the site's switch, live", async ({ browser }) => {
+  const bg = (page: Page, selector: string) => page.locator(selector).evaluate((el) => getComputedStyle(el).backgroundColor);
+  const light = await browser.newContext({ extraHTTPHeaders, colorScheme: "light" });
+  const page = await light.newPage();
+  await page.goto("/new-year");
+  // Light: the opening and the choices on paper, the website and the closing on a pale pine, dark ink.
+  expect(await bg(page, ".ny-hero")).toBe("rgb(251, 246, 236)");
+  expect(await bg(page, ".ny-choices-band")).toBe("rgb(251, 246, 236)");
+  expect(await bg(page, ".ny-website-band")).toBe("rgb(234, 241, 234)");
+  expect(await bg(page, ".ny-final")).toBe("rgb(234, 241, 234)");
+  expect(await page.locator(".ny-h1").evaluate((el) => getComputedStyle(el).color)).toBe("rgb(14, 13, 36)");
+  // The site's switch turns the page dark at once, and back.
+  await page.locator("header [data-theme-switch]").first().click();
+  await expect.poll(() => bg(page, ".ny-hero")).toBe("rgb(14, 13, 36)");
+  expect(await bg(page, ".ny-website-band")).toBe("rgb(12, 42, 34)");
+  expect(await page.locator(".ny-h1").evaluate((el) => getComputedStyle(el).color)).toBe("rgb(255, 255, 255)");
+  await page.locator("header [data-theme-switch]").first().click();
+  await expect.poll(() => bg(page, ".ny-hero")).toBe("rgb(251, 246, 236)");
+  await light.close();
+  // The system's dark, with no choice made on the site.
+  const dark = await browser.newContext({ extraHTTPHeaders, colorScheme: "dark" });
+  const night = await dark.newPage();
+  await night.goto("/ar/new-year");
+  expect(await bg(night, ".ny-hero")).toBe("rgb(14, 13, 36)");
+  expect(await bg(night, ".ny-final")).toBe("rgb(12, 42, 34)");
+  await dark.close();
 });
 
 test("253 with motion: what rises into view is shown once scrolled to", async ({ browser }) => {
@@ -357,11 +389,13 @@ test("screens of the page for the owner", async ({ browser }) => {
   test.setTimeout(300_000);
   mkdirSync(SHOTS!, { recursive: true });
   for (const lang of ["en", "ar", "tr"] as const) {
-    for (const [device, viewport] of [
-      ["desktop", { width: 1440, height: 900 }],
-      ["phone", { width: 390, height: 844 }],
+    for (const [device, viewport, scheme] of [
+      ["desktop", { width: 1440, height: 900 }, "light"],
+      ["phone", { width: 390, height: 844 }, "light"],
+      ["desktop", { width: 1440, height: 900 }, "dark"],
+      ["phone", { width: 390, height: 844 }, "dark"],
     ] as const) {
-      const context = await browser.newContext({ deviceScaleFactor: 2, viewport, extraHTTPHeaders, isMobile: device === "phone", hasTouch: device === "phone" });
+      const context = await browser.newContext({ deviceScaleFactor: 2, viewport, extraHTTPHeaders, colorScheme: scheme, isMobile: device === "phone", hasTouch: device === "phone" });
       const page = await context.newPage();
       await page.goto(lang === "en" ? "/new-year" : `/${lang}/new-year`);
       await page.evaluate(async () => {
@@ -375,8 +409,8 @@ test("screens of the page for the owner", async ({ browser }) => {
       // Let what rises into view and the numbers counting up come to rest.
       await page.waitForTimeout(2500);
       await page.evaluate(() => document.fonts.ready);
-      await page.screenshot({ path: path.join(SHOTS!, `new-year-${lang}-${device}-top.png`) });
-      await page.screenshot({ path: path.join(SHOTS!, `new-year-${lang}-${device}-full.png`), fullPage: true });
+      await page.screenshot({ path: path.join(SHOTS!, `new-year-${lang}-${device}-${scheme}-top.png`) });
+      await page.screenshot({ path: path.join(SHOTS!, `new-year-${lang}-${device}-${scheme}-full.png`), fullPage: true });
       await context.close();
     }
     const og = await (await browser.newContext()).request.get(`${E2E.baseURL}${lang === "en" ? "" : `/${lang}`}/new-year/opengraph-image`, { headers: extraHTTPHeaders });
@@ -385,11 +419,29 @@ test("screens of the page for the owner", async ({ browser }) => {
   }
 });
 
-test("the team puts everything back: New Year deleted (its codes off), Business back to its default, Kashier removed", async () => {
+test("253 once the offer isn't on: one link, to Studio Business's card at its yearly price, never all the plans", async ({ browser }) => {
   await admin.goto(occasionUrl);
   admin.once("dialog", (d) => void d.accept());
   await admin.getByRole("button", { name: "Delete occasion" }).click();
   await expect(admin).toHaveURL(/\/admin\/occasions\?done=deleted$/);
+  const page = await visitor(browser);
+  await page.goto("/new-year");
+  await expect(page.locator("[data-occasion-state]")).toHaveAttribute("data-occasion-state", "off");
+  await expect(page.locator(".ny-hero")).toContainText("Yallapp Studio Business is at its usual price.");
+  const links = page.locator("[data-plan-pricing]");
+  await expect(links).toHaveCount(2);
+  for (const href of await page.locator('main a[href*="/pricing"]').evaluateAll((all) => all.map((a) => a.getAttribute("href")))) {
+    expect(href).toBe(`/pricing?period=12#plan-${STUDIO}`);
+  }
+  await expect(links.first()).toHaveText(/See Yallapp Studio Business/);
+  await links.first().click();
+  await expect(page).toHaveURL(new RegExp(`/pricing\\?period=12#plan-${STUDIO}$`));
+  await expect(page.locator(`#plan-${STUDIO}`)).toBeInViewport();
+  await expect(page.locator(`#plan-${STUDIO}`)).toContainText("Business");
+  await page.close();
+});
+
+test("the team puts everything back: Business back to its default, Kashier removed", async () => {
   await admin.goto(`/admin/plans?family=studio&plan=${STUDIO}`);
   const plan = admin.locator(`section[aria-labelledby="h-${STUDIO}"]`);
   await plan.getByLabel("Offered").uncheck();

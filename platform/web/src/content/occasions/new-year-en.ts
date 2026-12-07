@@ -8,14 +8,14 @@ export const NEW_YEAR_EN: NewYearText = {
     description:
       "Until the end of {end}, Istanbul time: Yallapp Studio {plan} with Yalla LMS, the Yalla theme and Yalla Exams, published to the stores for you, and a website built for you in partnership with webek.org.",
     titleOver: "New Year {year} at Yallapp: the offer has ended",
-    descriptionOver: "The New Year offer on Yallapp Studio {plan} ended at the end of {end}, Istanbul time. See the plans at their usual prices.",
+    descriptionOver: "The New Year offer on Yallapp Studio {plan} ended at the end of {end}, Istanbul time. See Yallapp Studio {plan} at its usual price.",
   },
   og: {
     eyebrow: "New Year {year} · Yallapp Studio",
     title: "{yearly}% off a year, {lifetime}% off for life",
     text: "Yallapp Studio {plan}, and a website built for you with webek.org. Until {end}.",
     titleOver: "The New Year offer has ended",
-    textOver: "Yallapp Studio's plans are at their usual prices.",
+    textOver: "Yallapp Studio {plan} is at its usual price.",
   },
   hero: {
     eyebrow: "New Year {year} · Yallapp Studio {plan}",
@@ -23,11 +23,11 @@ export const NEW_YEAR_EN: NewYearText = {
     lead: "Yallapp Studio {plan} with all six, and nothing more to pay when you subscribe. {yearly}% off a year, or {lifetime}% off for life.",
     services: ["Your app, designed in Yallapp Studio", "Published on Google Play and the App Store in your name", "WhatsApp CRM and automation with WABEK Business", "A website by webek.org, up to {pages} pages", "A free domain for 1 year", "50 GB SSD hosting for 1 year"],
     overTitle: "The New Year offer has ended",
-    overText: "It ended at the end of {end}, Istanbul time, and its codes no longer work. Yallapp Studio's plans are at their usual prices.",
+    overText: "It ended at the end of {end}, Istanbul time, and its codes no longer work. Yallapp Studio {plan} is at its usual price.",
     offTitle: "The New Year offer isn't on right now",
-    offText: "When it is, this page shows its prices and codes. Yallapp Studio's plans are at their usual prices.",
+    offText: "When it is, this page shows its prices and codes. Yallapp Studio {plan} is at its usual price.",
     seeChoices: "See the two choices",
-    seePricing: "See the plans",
+    seePricing: "See Yallapp Studio {plan}",
     lastDay: "The last day",
     endsAt: "Ends at 23:59:59, Istanbul time",
     screensNote: "Real screens of apps designed in Yallapp Studio",
@@ -52,7 +52,7 @@ export const NEW_YEAR_EN: NewYearText = {
     },
     care: {
       title: "Published, updated and supported",
-      text: "What every Yallapp Studio plan does for you:",
+      text: "What Yallapp Studio {plan} does for you:",
       publish: "We publish your app on Google Play and the App Store, in your name, and send each new version for review",
       updates: "Updates: Yalla LMS, the theme and Yalla Exams get theirs from Yallapp",
       support: "Support: {support}",
@@ -130,7 +130,7 @@ export const NEW_YEAR_EN: NewYearText = {
     get: "Get it with the code",
     signUp: "Create an account",
     none: "Yallapp Studio {plan} has no price for this offer yet. Message us and we'll tell you as soon as it does.",
-    noneLink: "See the plans",
+    noneLink: "See Yallapp Studio {plan} at its usual price",
     signedOutNote: "New here? Create your account, start a project in Yallapp Studio, and choose {plan} on its Plan page: type the code there, or come back here and press the button.",
   },
   steps: {
@@ -170,6 +170,6 @@ export const NEW_YEAR_EN: NewYearText = {
     title: "Your app and your website, from the first day of {year}",
     text: "Until the end of {end}, Istanbul time.",
     titleOver: "The New Year offer has ended",
-    textOver: "Yallapp Studio's plans are at their usual prices.",
+    textOver: "Yallapp Studio {plan} is at its usual price.",
   },
 };

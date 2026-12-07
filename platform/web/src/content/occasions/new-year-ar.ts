@@ -8,14 +8,14 @@ export const NEW_YEAR_AR: NewYearText = {
     description:
       "حتى نهاية {end} بتوقيت إسطنبول: Yallapp Studio {plan} مع Yalla LMS وقالب Yalla وYalla Exams، ننشره لك في المتاجر، وموقع إلكتروني نبنيه لك بالشراكة مع webek.org.",
     titleOver: "رأس السنة {year} في Yallapp: انتهى العرض",
-    descriptionOver: "انتهى عرض رأس السنة على Yallapp Studio {plan} بنهاية {end} بتوقيت إسطنبول. اطّلع على الباقات بأسعارها المعتادة.",
+    descriptionOver: "انتهى عرض رأس السنة على Yallapp Studio {plan} بنهاية {end} بتوقيت إسطنبول. اطّلع على Yallapp Studio {plan} بسعرها المعتاد.",
   },
   og: {
     eyebrow: "رأس السنة {year} · Yallapp Studio",
     title: "خصم {yearly}% على السنة، و{lifetime}% مدى الحياة",
     text: "Yallapp Studio {plan}، وموقع إلكتروني نبنيه لك مع webek.org. حتى {end}.",
     titleOver: "انتهى عرض رأس السنة",
-    textOver: "باقات Yallapp Studio بأسعارها المعتادة.",
+    textOver: "باقة Yallapp Studio {plan} بسعرها المعتاد.",
   },
   hero: {
     eyebrow: "رأس السنة {year} · Yallapp Studio {plan}",
@@ -24,11 +24,11 @@ export const NEW_YEAR_AR: NewYearText = {
     lead: "Yallapp Studio {plan} بالخدمات الست كلها، من دون أي رسوم إضافية عند الاشتراك. خصم {yearly}% على السنة، أو {lifetime}% مدى الحياة.",
     services: ["تطبيقك، مصمم في Yallapp Studio", "النشر على Google Play وApp Store باسمك", "إدارة العملاء والأتمتة على واتساب مع WABEK Business", "موقع إلكتروني من webek.org، حتى {pages} صفحة", "دومين مجاني لمدة سنة", "استضافة SSD بسعة 50 GB لمدة سنة"],
     overTitle: "انتهى عرض رأس السنة",
-    overText: "انتهى بنهاية {end} بتوقيت إسطنبول، ولم تعد رموزه تعمل. باقات Yallapp Studio بأسعارها المعتادة.",
+    overText: "انتهى بنهاية {end} بتوقيت إسطنبول، ولم تعد رموزه تعمل. باقة Yallapp Studio {plan} بسعرها المعتاد.",
     offTitle: "عرض رأس السنة غير متاح الآن",
-    offText: "عندما يبدأ، تعرض هذه الصفحة أسعاره ورموزه. باقات Yallapp Studio بأسعارها المعتادة.",
+    offText: "عندما يبدأ، تعرض هذه الصفحة أسعاره ورموزه. باقة Yallapp Studio {plan} بسعرها المعتاد.",
     seeChoices: "اطّلع على الخيارين",
-    seePricing: "اطّلع على الباقات",
+    seePricing: "اطّلع على Yallapp Studio {plan}",
     lastDay: "اليوم الأخير",
     endsAt: "ينتهي الساعة 23:59:59 بتوقيت إسطنبول",
     screensNote: "شاشات حقيقية لتطبيقات صُممت في Yallapp Studio",
@@ -53,7 +53,7 @@ export const NEW_YEAR_AR: NewYearText = {
     },
     care: {
       title: "ننشره ونحدّثه وندعمك",
-      text: "ما تفعله لك كل باقات Yallapp Studio:",
+      text: "ما تفعله لك باقة Yallapp Studio {plan}:",
       publish: "ننشر تطبيقك على Google Play وApp Store باسمك، ونرسل كل إصدار جديد للمراجعة",
       updates: "التحديثات: يحصل Yalla LMS والقالب وYalla Exams على تحديثاتها من Yallapp",
       support: "الدعم: {support}",
@@ -131,7 +131,7 @@ export const NEW_YEAR_AR: NewYearText = {
     get: "احصل عليه بالرمز",
     signUp: "أنشئ حسابًا",
     none: "لا سعر بعدُ لـ Yallapp Studio {plan} في هذا العرض. راسلنا وسنخبرك حين يتوفر.",
-    noneLink: "اطّلع على الباقات",
+    noneLink: "اطّلع على Yallapp Studio {plan} بسعرها المعتاد",
     signedOutNote: "جديد هنا؟ أنشئ حسابك، وابدأ مشروعًا في Yallapp Studio، واختر {plan} في صفحة الباقة: اكتب الرمز هناك، أو عُد إلى هنا واضغط الزر.",
   },
   steps: {
@@ -171,6 +171,6 @@ export const NEW_YEAR_AR: NewYearText = {
     title: "تطبيقك وموقعك الإلكتروني، من أول يوم في {year}",
     text: "حتى نهاية {end} بتوقيت إسطنبول.",
     titleOver: "انتهى عرض رأس السنة",
-    textOver: "باقات Yallapp Studio بأسعارها المعتادة.",
+    textOver: "باقة Yallapp Studio {plan} بسعرها المعتاد.",
   },
 };

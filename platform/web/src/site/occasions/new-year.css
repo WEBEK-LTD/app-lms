@@ -1,10 +1,13 @@
 /*
- * 253 New Year's page (new-year.tsx): Christmas and the New Year. The
- * opening is a winter night in both themes (the site's midnight) with snow
- * falling, a string of lights, baubles swinging, the year set large and
- * outlined behind, and the offer's last day on a paper calendar page; the
- * website and the closing are pine green, the closing with fireworks. The
- * rest takes the site's theme (the visitor's setting or the site's switch).
+ * 253 New Year's page (new-year.tsx): Christmas and the New Year, with
+ * snow falling, a string of lights, baubles swinging, the year set large
+ * and outlined behind, a tree with its gift tag, and fireworks over the
+ * closing. The whole page takes the site's theme (the visitor's setting or
+ * the site's switch): light by default, on ivory and paper, with the
+ * opening, the choices and the phones on paper (--ny-sky) and the website,
+ * the closing and the receipts' totals on a pale pine (--ny-fir); in dark,
+ * the opening is a winter night (the site's midnight) and those are pine
+ * green.
  * Gold, cranberry and pine with the design kit's midnight and ivory, flat
  * colours, no glow or gradient. Everything rests in its final, readable
  * state: what rises into view is hidden only once new-year-motion.tsx has
@@ -34,6 +37,29 @@
   --ny-pine-2: #12382e;
   --ny-pine-line: #22503f;
   --ny-pine-text: #cfe0d6;
+  /* The opening's surface (and the choices' and the phones'): paper in light, the night in dark. */
+  --ny-sky: #fbf6ec;
+  --ny-sky-2: #ffffff;
+  --ny-sky-line: #e0d3bb;
+  --ny-sky-year: #d9c9ab;
+  --ny-sky-text: #4a475c;
+  --ny-sky-ink: #1d1b33;
+  --ny-sky-head: #0e0d24;
+  --ny-sky-gold: #7a5a1a;
+  --ny-sky-edge: #e0d3bb;
+  /* Snow, and the ivory lights and sparks: a winter blue-grey on paper, ivory on the night. */
+  --ny-frost: #8fa5bd;
+  /* The pale gift under the tree: a winter blue on paper, ivory on the night. */
+  --ny-gift-pale: #c9d6e3;
+  /* The website's and the closing's surface: a pale pine in light, pine green in dark. */
+  --ny-fir: #eaf1ea;
+  --ny-fir-2: #ffffff;
+  --ny-fir-line: #c3d6c8;
+  --ny-fir-text: #2c4a3e;
+  --ny-fir-ink: #12302a;
+  --ny-fir-head: #0c2a22;
+  --ny-fir-gold: #7a5a1a;
+  --ny-fir-edge: #c3d6c8;
   --ny-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ny-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   background: var(--ny-bg);
@@ -49,6 +75,25 @@
     --ny-line: #2c2a49;
     --ny-line-strong: #3d3a5c;
     --ny-accent: #ff9a6e;
+    --ny-sky: #0e0d24;
+    --ny-sky-2: #161530;
+    --ny-sky-line: #2e2c4a;
+    --ny-sky-year: #2e2c4a;
+    --ny-sky-text: #c9c6dc;
+    --ny-sky-ink: #f4efe6;
+    --ny-sky-head: #fff;
+    --ny-sky-gold: #e2b75b;
+    --ny-sky-edge: transparent;
+    --ny-frost: #f4efe6;
+    --ny-gift-pale: #f4efe6;
+    --ny-fir: #0c2a22;
+    --ny-fir-2: #12382e;
+    --ny-fir-line: #22503f;
+    --ny-fir-text: #cfe0d6;
+    --ny-fir-ink: #f4efe6;
+    --ny-fir-head: #fff;
+    --ny-fir-gold: #e2b75b;
+    --ny-fir-edge: transparent;
   }
 }
 :root[data-theme="dark"]:has([data-site-theme]) .ny {
@@ -60,6 +105,25 @@
   --ny-line: #2c2a49;
   --ny-line-strong: #3d3a5c;
   --ny-accent: #ff9a6e;
+  --ny-sky: #0e0d24;
+  --ny-sky-2: #161530;
+  --ny-sky-line: #2e2c4a;
+  --ny-sky-year: #2e2c4a;
+  --ny-sky-text: #c9c6dc;
+  --ny-sky-ink: #f4efe6;
+  --ny-sky-head: #fff;
+  --ny-sky-gold: #e2b75b;
+  --ny-sky-edge: transparent;
+  --ny-frost: #f4efe6;
+  --ny-gift-pale: #f4efe6;
+  --ny-fir: #0c2a22;
+  --ny-fir-2: #12382e;
+  --ny-fir-line: #22503f;
+  --ny-fir-text: #cfe0d6;
+  --ny-fir-ink: #f4efe6;
+  --ny-fir-head: #fff;
+  --ny-fir-gold: #e2b75b;
+  --ny-fir-edge: transparent;
 }
 
 .ny-main {
@@ -117,12 +181,12 @@
   color: #fff;
 }
 .ny-btn-ghost {
-  border-color: rgb(244 239 230 / 0.35);
-  color: var(--ny-ivory);
+  border-color: var(--ny-sky-line);
+  color: var(--ny-sky-ink);
 }
 .ny-btn-ghost:hover {
-  border-color: var(--ny-ivory);
-  color: #fff;
+  border-color: var(--ny-sky-ink);
+  color: var(--ny-sky-head);
 }
 .ny-cta-row {
   display: flex;
@@ -137,10 +201,10 @@
 .ny-hero {
   position: relative;
   overflow: hidden;
-  background: var(--ny-night);
-  color: var(--ny-ivory);
+  background: var(--ny-sky);
+  color: var(--ny-sky-ink);
   padding: 88px 0 64px;
-  border-bottom: 1px solid var(--ny-night-line);
+  border-bottom: 1px solid var(--ny-sky-line);
 }
 @media (min-width: 960px) {
   .ny-hero {
@@ -156,7 +220,7 @@
   line-height: 1;
   letter-spacing: -0.04em;
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--ny-night-line);
+  -webkit-text-stroke: 1.5px var(--ny-sky-year);
   pointer-events: none;
   user-select: none;
 }
@@ -182,16 +246,16 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid var(--ny-night-line);
+  border: 1px solid var(--ny-sky-line);
   border-radius: 999px;
   padding: 6px 14px;
   font-size: 14px;
   font-weight: 700;
-  color: var(--ny-ivory);
-  background: var(--ny-night-2);
+  color: var(--ny-sky-ink);
+  background: var(--ny-sky-2);
 }
 .ny-pill .material-symbols-rounded {
-  color: var(--ny-gold);
+  color: var(--ny-sky-gold);
 }
 .ny-h1 {
   margin: 0;
@@ -200,7 +264,7 @@
   font-weight: 800;
   line-height: 1.04;
   letter-spacing: -0.025em;
-  color: #fff;
+  color: var(--ny-sky-head);
 }
 :lang(ar) .ny-h1 {
   max-width: 16ch;
@@ -212,7 +276,7 @@
   max-width: 560px;
   font-size: 18px;
   line-height: 1.6;
-  color: var(--ny-night-text);
+  color: var(--ny-sky-text);
 }
 .ny-hero-side {
   display: flex;
@@ -233,7 +297,7 @@
 .ny-clock-heading {
   font-size: 14px;
   font-weight: 700;
-  color: var(--ny-night-text);
+  color: var(--ny-sky-text);
 }
 .ny-clock-units {
   margin: 0;
@@ -249,9 +313,9 @@
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  border: 1px solid var(--ny-night-line);
+  border: 1px solid var(--ny-sky-line);
   border-radius: 12px;
-  background: var(--ny-night-2);
+  background: var(--ny-sky-2);
   padding: 10px 4px;
 }
 .ny-clock-digits {
@@ -259,11 +323,11 @@
   font-size: clamp(26px, 7vw, 34px);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: #fff;
+  color: var(--ny-sky-head);
 }
 .ny-clock-word {
   font-size: 12px;
-  color: var(--ny-night-text);
+  color: var(--ny-sky-text);
 }
 
 /* Sections */
@@ -488,7 +552,8 @@
   gap: 10px;
   padding: 24px 12px 0;
   border-radius: 24px;
-  background: var(--ny-night);
+  border: 1px solid var(--ny-sky-edge);
+  background: var(--ny-sky);
 }
 @media (min-width: 1040px) {
   .ny-phones {
@@ -504,7 +569,7 @@
   padding: 12px 4px 16px;
   text-align: center;
   font-size: 13px;
-  color: var(--ny-night-text);
+  color: var(--ny-sky-text);
 }
 .ny-parts {
   margin: 0;
@@ -572,11 +637,11 @@
 }
 .ny-part-website {
   border: 2px solid var(--ny-gold);
-  background: var(--ny-night);
-  color: var(--ny-ivory);
+  background: var(--ny-sky);
+  color: var(--ny-sky-ink);
 }
 .ny-part-website p {
-  color: var(--ny-night-text);
+  color: var(--ny-sky-text);
   font-size: 17px;
 }
 .ny-part-website .ny-part-icon {
@@ -596,8 +661,8 @@
 }
 
 .ny-part-website .ny-badge {
-  border-color: var(--ny-gold);
-  color: var(--ny-gold);
+  border-color: var(--ny-sky-gold);
+  color: var(--ny-sky-gold);
 }
 .ny-part-link {
   margin-top: 4px;
@@ -606,7 +671,7 @@
   gap: 6px;
   align-self: flex-start;
   font-weight: 700;
-  color: var(--ny-gold);
+  color: var(--ny-sky-gold);
   text-decoration: none;
 }
 .ny-part-link:hover {
@@ -615,17 +680,17 @@
 
 /* The website by webek.org */
 .ny-website-band {
-  background: var(--ny-pine);
-  color: var(--ny-ivory);
+  background: var(--ny-fir);
+  color: var(--ny-fir-ink);
 }
 .ny-website-band .ny-h2 {
-  color: #fff;
+  color: var(--ny-fir-head);
 }
 .ny-website-band .ny-sub {
-  color: var(--ny-pine-text);
+  color: var(--ny-fir-text);
 }
 .ny-website-band .ny-eyebrow {
-  color: var(--ny-gold);
+  color: var(--ny-fir-gold);
 }
 .ny-website-groups {
   margin: 0;
@@ -648,9 +713,9 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  border: 1px solid var(--ny-pine-line);
+  border: 1px solid var(--ny-fir-line);
   border-radius: 20px;
-  background: var(--ny-pine-2);
+  background: var(--ny-fir-2);
   padding: 22px;
 }
 .ny-website-group h3 {
@@ -660,10 +725,10 @@
   gap: 10px;
   font-size: 18px;
   font-weight: 800;
-  color: #fff;
+  color: var(--ny-fir-head);
 }
 .ny-website-group h3 .material-symbols-rounded {
-  color: var(--ny-gold);
+  color: var(--ny-fir-gold);
 }
 .ny-website-group ul,
 .ny-website-facts {
@@ -684,20 +749,20 @@
 }
 .ny-website-group li .material-symbols-rounded {
   margin-top: 1px;
-  color: var(--ny-pine-text);
+  color: var(--ny-fir-text);
 }
 .ny-website-facts {
   margin-top: 28px;
-  border-top: 1px solid var(--ny-pine-line);
+  border-top: 1px solid var(--ny-fir-line);
   padding-top: 24px;
   gap: 14px;
 }
 .ny-website-facts li {
   font-size: 16px;
-  color: var(--ny-ivory);
+  color: var(--ny-fir-ink);
 }
 .ny-website-facts .material-symbols-rounded {
-  color: var(--ny-gold);
+  color: var(--ny-fir-gold);
 }
 
 /* Steps */
@@ -813,8 +878,8 @@
 .ny-final {
   position: relative;
   overflow: hidden;
-  background: var(--ny-pine);
-  color: var(--ny-ivory);
+  background: var(--ny-fir);
+  color: var(--ny-fir-ink);
   padding: 96px 0;
   text-align: center;
 }
@@ -826,10 +891,10 @@
 }
 .ny-final .ny-h2 {
   max-width: 760px;
-  color: #fff;
+  color: var(--ny-fir-head);
 }
 .ny-final .ny-sub {
-  color: var(--ny-pine-text);
+  color: var(--ny-fir-text);
 }
 .ny-final-body {
   position: relative;
@@ -840,8 +905,8 @@
   border: 2px solid var(--ny-pine-line);
 }
 .ny-part-otp .ny-part-icon {
-  background: var(--ny-pine);
-  color: var(--ny-gold);
+  background: var(--ny-fir);
+  color: var(--ny-fir-gold);
 }
 .ny-part-period {
   margin: 6px 0 0;
@@ -919,8 +984,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 12px;
-  background: var(--ny-pine);
-  color: var(--ny-gold);
+  background: var(--ny-fir);
+  color: var(--ny-fir-gold);
 }
 .ny-wabek-group ul {
   margin: 0;
@@ -947,14 +1012,15 @@
   align-items: flex-start;
   gap: 10px;
   border-radius: 14px;
-  background: var(--ny-pine);
+  border: 1px solid var(--ny-fir-edge);
+  background: var(--ny-fir);
   padding: 16px 18px;
   font-size: 16px;
   font-weight: 700;
-  color: var(--ny-ivory);
+  color: var(--ny-fir-ink);
 }
 .ny-wabek-period .material-symbols-rounded {
-  color: var(--ny-gold);
+  color: var(--ny-fir-gold);
 }
 .ny[data-motion="on"] [data-reveal] .ny-wabek-icon {
   scale: 0.4;
@@ -1007,10 +1073,10 @@
 }
 .ny-receipt-off {
   border-radius: 999px;
-  background: var(--ny-pine);
+  background: var(--ny-fir);
   padding: 4px 12px;
   font-size: 15px;
-  color: var(--ny-gold);
+  color: var(--ny-fir-gold);
 }
 .ny-receipt dl {
   margin: 0;
@@ -1049,9 +1115,10 @@
   justify-content: space-between;
   gap: 8px;
   border-radius: 14px;
-  background: var(--ny-pine);
+  border: 1px solid var(--ny-fir-edge);
+  background: var(--ny-fir);
   padding: 16px 18px;
-  color: var(--ny-ivory);
+  color: var(--ny-fir-ink);
 }
 .ny-receipt-total > span:first-child {
   font-size: 15px;
@@ -1061,7 +1128,7 @@
   font-size: clamp(28px, 7vw, 38px);
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--ny-gold);
+  color: var(--ny-fir-gold);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1109,7 +1176,7 @@
   fill: #3fae7a;
 }
 .ny-bulb-ivory .ny-bulb-glass {
-  fill: #f4efe6;
+  fill: var(--ny-frost);
 }
 @keyframes ny-twinkle {
   0%,
@@ -1223,7 +1290,7 @@
   stroke: #e5384f;
 }
 .ny-burst-ivory line {
-  stroke: #f4efe6;
+  stroke: var(--ny-frost);
 }
 @keyframes ny-burst {
   0% {
@@ -1253,7 +1320,7 @@
 }
 .ny-h1-num {
   display: inline-block;
-  color: var(--ny-gold);
+  color: var(--ny-sky-gold);
   animation: ny-num 3s ease-in-out infinite;
 }
 @keyframes ny-num {
@@ -1283,14 +1350,14 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  border: 1px solid var(--ny-night-line);
+  border: 1px solid var(--ny-sky-line);
   border-radius: 12px;
-  background: var(--ny-night-2);
+  background: var(--ny-sky-2);
   padding: 9px 12px;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.35;
-  color: var(--ny-ivory);
+  color: var(--ny-sky-ink);
 }
 .ny-service-icon {
   display: inline-flex;
@@ -1449,7 +1516,7 @@
 }
 .ny-gift-ivory .ny-gift-box,
 .ny-gift-ivory .ny-gift-lid {
-  fill: #f4efe6;
+  fill: var(--ny-gift-pale);
 }
 .ny-gift-lid {
   opacity: 0.85;
@@ -1494,6 +1561,7 @@
   align-items: center;
   gap: 2px;
   border-radius: 12px 12px 12px 12px;
+  border: 1px solid var(--ny-sky-edge);
   background: var(--ny-paper);
   padding: 14px 22px 12px;
   color: var(--ny-night);
@@ -1584,20 +1652,20 @@
 }
 .ny-choices-band {
   position: relative;
-  background: var(--ny-night);
-  color: var(--ny-ivory);
-  border-bottom: 0;
+  background: var(--ny-sky);
+  color: var(--ny-sky-ink);
+  border-bottom: 1px solid var(--ny-sky-edge);
 }
 .ny-choices-band .ny-h2 {
-  color: #fff;
+  color: var(--ny-sky-head);
 }
 .ny-choices-band .ny-sub,
 .ny-choices-band .ny-note,
 .ny-choices-band .ny-none {
-  color: var(--ny-night-text);
+  color: var(--ny-sky-text);
 }
 .ny-choices-band .ny-eyebrow {
-  color: var(--ny-gold);
+  color: var(--ny-sky-gold);
 }
 .ny-choices {
   padding-top: 26px;

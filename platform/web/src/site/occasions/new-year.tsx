@@ -24,7 +24,7 @@ import { localePath } from "@/i18n/paths";
 import { CopyCode, NewYearCountdown } from "./new-year-client";
 import { NewYearMotion, Snow } from "./new-year-motion";
 import { newYearOccasion } from "./new-year-load";
-import { bundleCheckoutPath, bundlePrices, bundleSaved, bundleSavings, newYearValues, type BundlePrice } from "./new-year-offer";
+import { bundleCheckoutPath, bundlePrices, bundleSaved, bundleSavings, newYearValues, planPricingPath, type BundlePrice } from "./new-year-offer";
 import { NEW_YEAR_PATH, type NewYearText } from "./new-year-types";
 import { occasionView, percentText, type OccasionView } from "./offer";
 import { HERO_SCREENS } from "./shape";
@@ -295,15 +295,11 @@ function Fireworks() {
   );
 }
 
-/** 253 The offer's plan on the pricing page (its card, at its yearly price); Studio's plans when it has none. */
-function planPricingPath(lang: Lang, planId: string | null): string {
-  return planId ? `${localePath(lang, "/pricing")}?period=12#plan-${planId}` : `${localePath(lang, "/pricing")}#studio`;
-}
-
 function Hero({ lang, t, view, fill, serverNow, planId }: { lang: Lang; t: NewYearText; view: OccasionView; fill: Fill; serverNow: Date; planId: string | null }) {
   const live = view.state === "live";
   const title = live || view.state === "upcoming" ? fill(t.hero.title) : view.state === "ended" ? t.hero.overTitle : t.hero.offTitle;
   const lead = live || view.state === "upcoming" ? fill(t.hero.lead) : fill(view.state === "ended" ? t.hero.overText : t.hero.offText);
+  const pricing = planPricingPath(lang, planId);
   return (
     <section className="ny-hero" aria-labelledby="ny-title" data-occasion-state={view.state}>
       <span aria-hidden="true" className="ny-hero-year" dir="ltr" data-bleed="">
@@ -345,18 +341,22 @@ function Hero({ lang, t, view, fill, serverNow, planId }: { lang: Lang; t: NewYe
               ))}
             </ol>
           ) : null}
-          <div className="ny-cta-row" data-reveal="" style={vars({ "--i": 4 })}>
-            {view.on ? (
+          {/* 253 While the offer is on, only its choices; before and after it, the one plan's card on the pricing page. */}
+          {view.on ? (
+            <div className="ny-cta-row" data-reveal="" style={vars({ "--i": 4 })}>
               <a href="#choices" className="ny-btn ny-btn-ember">
                 {t.hero.seeChoices}
                 <Icon name="arrow_downward" size={20} />
               </a>
-            ) : null}
-            <Link href={planPricingPath(lang, planId)} className={`ny-btn ${view.on ? "ny-btn-ghost" : "ny-btn-ember"}`} data-plan-pricing="">
-              {t.hero.seePricing}
-              <Icon name="arrow_forward" size={20} />
-            </Link>
-          </div>
+            </div>
+          ) : pricing ? (
+            <div className="ny-cta-row" data-reveal="" style={vars({ "--i": 4 })}>
+              <Link href={pricing} className="ny-btn ny-btn-ember" data-plan-pricing="">
+                {fill(t.hero.seePricing)}
+                <Icon name="arrow_forward" size={20} />
+              </Link>
+            </div>
+          ) : null}
         </div>
         {/* 253 The tree in every state (before the team turns it on and once it is over too); the countdown while it is live. */}
         <div className="ny-hero-side" data-reveal="" style={vars({ "--i": 2 })}>
@@ -508,7 +508,7 @@ function Bundle({ lang, t, fill, plan }: { lang: Lang; t: NewYearText; fill: Fil
           <ol className="ny-parts">
             <Part icon="dashboard_customize" title={b.app.title} text={fill(b.app.text)} items={appItems} />
             {yallaItems.length ? <Part icon="school" title={b.yalla.title} text={fill(b.yalla.text)} items={yallaItems} /> : null}
-            <Part icon="verified" title={b.care.title} text={b.care.text} items={careItems} />
+            <Part icon="verified" title={b.care.title} text={fill(b.care.text)} items={careItems} />
             <Part
               icon="chat"
               title={b.otp.title}
@@ -542,6 +542,7 @@ function Bundle({ lang, t, fill, plan }: { lang: Lang; t: NewYearText; fill: Fil
 function Choices({ lang, t, fill, data, view }: { lang: Lang; t: NewYearText; fill: Fill; data: NewYearData; view: OccasionView }) {
   const c = t.choices;
   if (!view.on) return null;
+  const pricing = planPricingPath(lang, data.plan?.id ?? null);
   return (
     <section className="ny-section ny-choices-band" aria-labelledby="ny-choices" id="choices">
       <div className="ny-wrap">
@@ -604,8 +605,15 @@ function Choices({ lang, t, fill, data, view }: { lang: Lang; t: NewYearText; fi
           </ul>
         ) : (
           <p className="ny-none" data-no-choices="">
-            {fill(c.none)}{" "}
-            <Link href={`${localePath(lang, "/pricing")}#studio`}>{c.noneLink}</Link>
+            {fill(c.none)}
+            {pricing ? (
+              <>
+                {" "}
+                <Link href={pricing} data-plan-pricing="">
+                  {fill(c.noneLink)}
+                </Link>
+              </>
+            ) : null}
           </p>
         )}
         <p className="ny-note">{fill(c.signedOutNote)}</p>
@@ -787,6 +795,7 @@ function Faq({ t, items }: { t: NewYearText; items: { q: string; a: string }[] }
 }
 
 function Final({ lang, t, view, fill, planId }: { lang: Lang; t: NewYearText; view: OccasionView; fill: Fill; planId: string | null }) {
+  const pricing = planPricingPath(lang, planId);
   return (
     <section className="ny-final" aria-labelledby="ny-final">
       <Snow />
@@ -796,17 +805,21 @@ function Final({ lang, t, view, fill, planId }: { lang: Lang; t: NewYearText; vi
           {fill(view.on ? t.final.title : t.final.titleOver)}
         </h2>
         <p className="ny-sub">{fill(view.on ? t.final.text : t.final.textOver)}</p>
-        <div className="ny-cta-row ny-cta-center">
-          {view.on ? (
+        {view.on ? (
+          <div className="ny-cta-row ny-cta-center">
             <a href="#choices" className="ny-btn ny-btn-ember">
               {t.hero.seeChoices}
               <Icon name="arrow_upward" size={20} />
             </a>
-          ) : null}
-          <Link href={planPricingPath(lang, planId)} className="ny-btn ny-btn-ghost" data-plan-pricing="">
-            {t.hero.seePricing}
-          </Link>
-        </div>
+          </div>
+        ) : pricing ? (
+          <div className="ny-cta-row ny-cta-center">
+            <Link href={pricing} className="ny-btn ny-btn-ember" data-plan-pricing="">
+              {fill(t.hero.seePricing)}
+              <Icon name="arrow_forward" size={20} />
+            </Link>
+          </div>
+        ) : null}
       </div>
     </section>
   );

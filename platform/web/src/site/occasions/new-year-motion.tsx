@@ -111,9 +111,13 @@ export function Snow() {
     };
     let visible = true;
     let frame = 0;
+    // The flakes' colour follows the page's theme (new-year.css `--ny-frost`), read again every second so the site's switch changes it live.
+    let color = "#f4efe6";
+    let ticks = 0;
     const tick = () => {
       frame = requestAnimationFrame(tick);
       if (!visible) return;
+      if (ticks++ % 60 === 0) color = getComputedStyle(canvas).getPropertyValue("--ny-frost").trim() || color;
       ctx.clearRect(0, 0, w, h);
       for (const f of flakes) {
         f.phase += 0.012;
@@ -121,7 +125,7 @@ export function Snow() {
         f.x += f.vx + Math.sin(f.phase) * 0.35;
         if (f.y > h + 8 || f.x < -8 || f.x > w + 8) Object.assign(f, newFlake(false));
         ctx.globalAlpha = f.alpha;
-        ctx.fillStyle = "#f4efe6";
+        ctx.fillStyle = color;
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
         ctx.fill();

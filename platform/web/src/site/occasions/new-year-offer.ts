@@ -3,6 +3,7 @@ import { formatMoney, loweredOffer, offerFor, type Money } from "@/lib/billing/p
 import type { PeriodKey } from "@/lib/billing/periods";
 import type { OccasionRecord, PaymentProviderId } from "@/lib/data/types";
 import { formatNumber, type Lang } from "@/i18n";
+import { localePath } from "@/i18n/paths";
 import { lifetimeTeamPriced, newOccasion } from "@/lib/occasions";
 import { mainPeriodOf, planPriceOf, type PlanInfo, type PriceView } from "@/lib/plans";
 import { providerTakes } from "@/lib/payments/provider";
@@ -92,6 +93,15 @@ export function bundleSaved(price: BundlePrice): string {
  */
 export function bundleCheckoutPath(plan: string, key: BundleChoice, code: string): string {
   return `/studio/project/license?plan=${encodeURIComponent(plan)}&period=${key}&coupon=${encodeURIComponent(code)}#renew`;
+}
+
+/**
+ * 253 The offer's one plan on the pricing page: its card, at its yearly
+ * price (the owner: never all the plans). Null without a plan offered, and
+ * no link is shown then.
+ */
+export function planPricingPath(lang: Lang, planId: string | null): string | null {
+  return planId ? `${localePath(lang, "/pricing")}?period=12#plan-${encodeURIComponent(planId)}` : null;
 }
 
 /** 253 The website's pages at most (webek.org's Premium Design plan, the owner's figure): one value for every language. */
