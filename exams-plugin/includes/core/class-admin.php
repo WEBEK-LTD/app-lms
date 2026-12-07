@@ -317,6 +317,63 @@ final class Admin {
 		if ( in_array( $view, array( 'exams-settings', 'exams-import' ), true ) && current_user_can( 'upload_files' ) ) {
 			wp_enqueue_media();
 		}
+		if ( 'exams-import' === $view ) {
+			self::import_assets();
+		}
+	}
+
+	/** The import screen's own script and styles (Import\Screen answers its steps). */
+	private static function import_assets() {
+		wp_enqueue_style( 'yalla-exams-import', UI::asset( 'css/core/import.css' ), array( 'yalla-exams-admin' ), YALLA_EXAMS_VERSION );
+		wp_enqueue_script( 'yalla-exams-import', UI::asset( 'js/core/import.js' ), array( 'yalla-exams-admin' ), YALLA_EXAMS_VERSION, true );
+		$scan = \YallaExams\Import\Quiz_Maker::found() ? \YallaExams\Import\Quiz_Maker::scan() : array();
+		wp_localize_script(
+			'yalla-exams-import',
+			'yallaExamsImport',
+			array(
+				'ajax'      => admin_url( 'admin-ajax.php' ),
+				'action'    => \YallaExams\Import\Screen::ACTION,
+				'nonce'     => wp_create_nonce( \YallaExams\Import\Screen::ACTION ),
+				'batch'     => \YallaExams\Import\Quiz_Maker::BATCH,
+				'questions' => (int) ( $scan['questions'] ?? 0 ),
+				'i18n'      => array(
+					/* translators: %d: number of quizzes */
+					'chosen'         => __( 'Quizzes picked: %d', 'yalla-exams' ),
+					'needQuiz'       => __( 'Pick at least one quiz.', 'yalla-exams' ),
+					'noQuiz'         => __( 'No quiz picked: only the options below are imported.', 'yalla-exams' ),
+					'working'        => __( 'Working…', 'yalla-exams' ),
+					'stopped'        => __( 'The import stopped. Check your connection and start it again: what was imported is kept.', 'yalla-exams' ),
+					'done'           => __( 'Done', 'yalla-exams' ),
+					'edit'           => __( 'Open the exam', 'yalla-exams' ),
+					'imported'       => __( 'Imported', 'yalla-exams' ),
+					'wasImported'    => __( 'Imported before. New results are added below.', 'yalla-exams' ),
+					/* translators: %d: number of questions */
+					'examLine'       => __( 'Exam with its settings · Questions: %d', 'yalla-exams' ),
+					/* translators: 1: results 2: results with answers */
+					'resultsLine'    => __( 'Results: %1$d · With answers: %2$d', 'yalla-exams' ),
+					/* translators: %d: number of certificates */
+					'certsLine'      => __( 'Certificates: %d', 'yalla-exams' ),
+					/* translators: %d: number of reviews */
+					'reviewsLine'    => __( 'Reviews: %d', 'yalla-exams' ),
+					/* translators: %d: number of results */
+					'already'        => __( 'Already here: %d', 'yalla-exams' ),
+					/* translators: %d: number of results */
+					'guestsLine'     => __( 'Guest certificates: %d. Guests have no account, so their Quiz Maker certificate file stays linked to their result.', 'yalla-exams' ),
+					/* translators: %d: number of notes */
+					'notes'          => __( 'Notes: %d', 'yalla-exams' ),
+					'settingsRow'    => __( 'General settings', 'yalla-exams' ),
+					/* translators: %d: number of settings */
+					'settingsLine'   => __( 'Settings brought over: %d', 'yalla-exams' ),
+					'bankRow'        => __( 'Question bank', 'yalla-exams' ),
+					/* translators: %d: number of questions */
+					'bankLine'       => __( 'Questions: %d', 'yalla-exams' ),
+					's_exams'        => __( 'Exams', 'yalla-exams' ),
+					's_questions'    => __( 'Questions', 'yalla-exams' ),
+					's_results'      => __( 'Results', 'yalla-exams' ),
+					's_certificates' => __( 'Certificates', 'yalla-exams' ),
+				),
+			)
+		);
 	}
 
 	/* ------------------------------------------------------- inside Yalla Admin */

@@ -2,14 +2,14 @@
 # This file is distributed under the Proprietary.
 msgid ""
 msgstr ""
-"Project-Id-Version: Yalla Exams 1.0.2\n"
+"Project-Id-Version: Yalla Exams 1.0.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yalla-exams\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04T18:14:26+00:00\n"
+"POT-Creation-Date: 2026-12-07T11:23:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: yalla-exams\n"
@@ -137,7 +137,6 @@ msgid "All questions"
 msgstr ""
 
 #: includes/admin/class-builder.php:65
-#: templates/admin/core/import.php:21
 #: assets/js/builder/library.js:131
 #: assets/js/builder/library.js:141
 #: assets/js/builder/library.js:167
@@ -157,7 +156,6 @@ msgstr ""
 #: includes/core/class-post-types.php:85
 #: includes/editor/class-widgets.php:291
 #: includes/frontend/class-stats.php:76
-#: templates/admin/core/import.php:23
 #: assets/js/builder/builder.js:917
 #: assets/js/builder/builder.js:1139
 #: assets/js/builder/library.js:242
@@ -190,6 +188,7 @@ msgstr ""
 #. translators: %s: drafts
 #: includes/admin/class-builder.php:176
 #: includes/admin/class-transfer.php:155
+#: includes/core/class-admin.php:371
 #: includes/frontend/class-view.php:1216
 #: includes/integrations/automator/class-trigger.php:120
 #: includes/player/class-config.php:222
@@ -223,7 +222,7 @@ msgstr ""
 #: includes/settings/exam/styles.php:1274
 #: includes/settings/exam/styles.php:1292
 #: includes/settings/general/export.php:31
-#: templates/admin/core/import.php:22
+#: templates/admin/core/import.php:45
 #: templates/admin/exams.php:235
 #: templates/admin/results/stats.php:30
 #: templates/admin/results/stats.php:327
@@ -642,13 +641,13 @@ msgstr ""
 
 #. translators: %s: number
 #: includes/core/class-admin.php:63
+#: includes/core/class-admin.php:370
 #: includes/core/class-post-types.php:53
 #: includes/editor/class-widgets.php:39
 #: includes/editor/class-widgets.php:58
 #: includes/editor/class-widgets.php:238
 #: includes/frontend/class-stats.php:75
 #: includes/results/class-export.php:374
-#: templates/admin/core/import.php:24
 #: templates/admin/core/shell.php:21
 #: templates/admin/exams.php:142
 #: templates/admin/results/results.php:131
@@ -668,6 +667,7 @@ msgstr ""
 
 #. translators: %d: count
 #: includes/core/class-admin.php:78
+#: includes/core/class-admin.php:367
 #: templates/admin/exams.php:149
 #: assets/js/builder/builder.js:1488
 msgid "Question bank"
@@ -675,6 +675,7 @@ msgstr ""
 
 #. translators: %s: exam
 #: includes/core/class-admin.php:85
+#: includes/core/class-admin.php:372
 #: includes/core/class-registry.php:52
 #: includes/frontend/class-stats.php:70
 #: includes/frontend/class-view.php:680
@@ -683,7 +684,7 @@ msgstr ""
 #: includes/results/class-export.php:264
 #: includes/results/class-export.php:288
 #: includes/results/class-screens.php:87
-#: templates/admin/core/import.php:25
+#: templates/admin/core/import.php:47
 #: templates/admin/exams.php:144
 #: templates/admin/exams.php:309
 #: templates/admin/results/results.php:170
@@ -698,15 +699,14 @@ msgstr ""
 
 #: includes/core/class-admin.php:92
 #: includes/integrations/class-screen.php:256
-#: templates/admin/core/import.php:30
+#: templates/admin/core/import.php:22
 #: templates/admin/core/settings.php:39
 #: assets/js/builder/builder.js:535
 msgid "Exam settings"
 msgstr ""
 
 #: includes/core/class-admin.php:100
-#: templates/admin/core/import.php:30
-#: templates/admin/core/import.php:82
+#: templates/admin/core/import.php:22
 #: templates/admin/core/settings.php:42
 #: assets/js/builder/builder.js:1494
 msgid "Import"
@@ -746,19 +746,127 @@ msgstr ""
 msgid "No sound"
 msgstr ""
 
-#: includes/core/class-admin.php:375
+#. translators: %d: number of quizzes
+#: includes/core/class-admin.php:341
+#, php-format
+msgid "Quizzes picked: %d"
+msgstr ""
+
+#: includes/core/class-admin.php:342
+msgid "Pick at least one quiz."
+msgstr ""
+
+#: includes/core/class-admin.php:343
+msgid "No quiz picked: only the options below are imported."
+msgstr ""
+
+#: includes/core/class-admin.php:344
+msgid "Working…"
+msgstr ""
+
+#: includes/core/class-admin.php:345
+msgid "The import stopped. Check your connection and start it again: what was imported is kept."
+msgstr ""
+
+#: includes/core/class-admin.php:346
+msgid "Done"
+msgstr ""
+
+#: includes/core/class-admin.php:347
+#: includes/payments/class-checkout.php:152
+#: templates/front/admin-requests.php:85
+msgid "Open the exam"
+msgstr ""
+
+#: includes/core/class-admin.php:348
+#: templates/admin/core/import.php:94
+msgid "Imported"
+msgstr ""
+
+#: includes/core/class-admin.php:349
+msgid "Imported before. New results are added below."
+msgstr ""
+
+#. translators: %d: number of questions
+#: includes/core/class-admin.php:351
+#, php-format
+msgid "Exam with its settings · Questions: %d"
+msgstr ""
+
+#. translators: 1: results 2: results with answers
+#: includes/core/class-admin.php:353
+#, php-format
+msgid "Results: %1$d · With answers: %2$d"
+msgstr ""
+
+#. translators: %d: number of certificates
+#: includes/core/class-admin.php:355
+#, php-format
+msgid "Certificates: %d"
+msgstr ""
+
+#. translators: %d: number of reviews
+#: includes/core/class-admin.php:357
+#, php-format
+msgid "Reviews: %d"
+msgstr ""
+
+#. translators: %d: number of results
+#: includes/core/class-admin.php:359
+#, php-format
+msgid "Already here: %d"
+msgstr ""
+
+#. translators: %d: number of results
+#: includes/core/class-admin.php:361
+#, php-format
+msgid "Guest certificates: %d. Guests have no account, so their Quiz Maker certificate file stays linked to their result."
+msgstr ""
+
+#. translators: %d: number of notes
+#: includes/core/class-admin.php:363
+#, php-format
+msgid "Notes: %d"
+msgstr ""
+
+#: includes/core/class-admin.php:364
+msgid "General settings"
+msgstr ""
+
+#. translators: %d: number of settings
+#: includes/core/class-admin.php:366
+#, php-format
+msgid "Settings brought over: %d"
+msgstr ""
+
+#. translators: %d: number of questions
+#: includes/core/class-admin.php:369
+#, php-format
+msgid "Questions: %d"
+msgstr ""
+
+#: includes/core/class-admin.php:373
+#: includes/results/class-screens.php:92
+#: includes/results/class-settings-fields.php:169
+#: templates/admin/results/certificates.php:48
+#: templates/front/dashboard.php:32
+#: templates/front/dashboard.php:272
+msgid "Certificates"
+msgstr ""
+
+#: includes/core/class-admin.php:432
 #: includes/integrations/class-screen.php:389
 msgid "You can’t change these settings."
 msgstr ""
 
-#: includes/core/class-admin.php:380
+#: includes/core/class-admin.php:437
 #: includes/integrations/class-module.php:214
 #: includes/integrations/class-screen.php:399
 #: includes/integrations/class-screen.php:426
 msgid "Your Yallapp plan for Yalla Exams isn’t active, so settings can’t be changed."
 msgstr ""
 
-#: includes/core/class-admin.php:393
+#: includes/core/class-admin.php:450
 #: includes/integrations/class-screen.php:412
 msgid "Settings saved."
 msgstr ""
@@ -909,7 +1017,6 @@ msgid "Styles"
 msgstr ""
 
 #: includes/core/class-registry.php:51
-#: templates/admin/core/import.php:27
 msgid "Settings"
 msgstr ""
 
@@ -1128,6 +1235,7 @@ msgstr ""
 #: includes/editor/class-widgets.php:240
 #: includes/payments/class-orders-screen.php:222
 #: includes/settings/exam/results.php:660
+#: templates/admin/core/import.php:78
 #: templates/admin/exams.php:30
 #: templates/admin/results/reports.php:135
 #: templates/admin/results/reviews.php:96
@@ -2268,7 +2376,7 @@ msgid "Questions in the bank"
 msgstr ""
 
 #: includes/frontend/class-stats.php:77
-#: templates/admin/core/import.php:20
+#: templates/admin/core/import.php:46
 msgid "Question categories"
 msgstr ""
 
@@ -2946,34 +3054,45 @@ msgstr ""
 msgid "Add at least two items, in the correct order."
 msgstr ""
 
+#: includes/import/class-quiz-maker.php:236
+#: includes/import/class-screen.php:53
+msgid "Unknown import step."
+msgstr ""
+
 #. translators: %s: question type
-#: includes/import/class-quiz-maker.php:362
+#: includes/import/class-quiz-maker.php:583
 #, php-format
 msgid "Questions of type “%s” were skipped: there is no matching type."
 msgstr ""
 
-#: includes/import/class-quiz-maker.php:448
-msgid "Fill-in-the-blank and matching questions were imported as drafts: open each one in the question bank to set its answers again."
+#. translators: 1: question title 2: the reason
+#: includes/import/class-quiz-maker.php:759
+#, php-format
+msgid "“%1$s” was kept as a draft in the question bank: %2$s"
 msgstr ""
 
-#: includes/import/class-screen.php:26
+#: includes/import/class-quiz-maker.php:803
+msgid "This quiz is no longer in Quiz Maker’s data."
+msgstr ""
+
+#. translators: %d: number of questions
+#: includes/import/class-quiz-maker.php:860
+#, php-format
+msgid "%d question of this quiz is no longer in Quiz Maker’s data, so the exam has one question less."
+msgid_plural "%d questions of this quiz are no longer in Quiz Maker’s data, so the exam has fewer questions."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/import/class-screen.php:41
 msgid "You can’t import into Yalla Exams."
 msgstr ""
 
-#: includes/import/class-screen.php:30
+#: includes/import/class-screen.php:45
 msgid "Your Yallapp plan for Yalla Exams isn’t active, so nothing can be imported."
 msgstr ""
 
-#: includes/import/class-screen.php:32
+#: includes/import/class-screen.php:48
 msgid "No Quiz Maker data was found on this site."
-msgstr ""
-
-#: includes/import/class-screen.php:37
-msgid "Pick what to import."
-msgstr ""
-
-#: includes/import/class-screen.php:41
-msgid "Import finished. What was brought over is listed below."
 msgstr ""
 
 #. translators: %1$s: exam picker
@@ -4648,11 +4767,6 @@ msgstr ""
 msgid "You already have access to this exam."
 msgstr ""
 
-#: includes/payments/class-checkout.php:152
-#: templates/front/admin-requests.php:85
-msgid "Open the exam"
-msgstr ""
-
 #: includes/payments/class-checkout.php:156
 msgid "What you get"
 msgstr ""
@@ -5338,6 +5452,7 @@ msgstr ""
 
 #: includes/payments/class-orders-screen.php:311
 #: includes/results/class-filters.php:287
+#: templates/admin/core/import.php:127
 #: templates/admin/exams.php:334
 #: templates/front/admin-requests.php:169
 #: assets/js/builder/builder.js:1597
@@ -7369,6 +7484,7 @@ msgid "All exams"
 msgstr ""
 
 #: includes/results/class-filters.php:150
+#: templates/admin/core/import.php:83
 #: templates/admin/results/results.php:225
 msgid "(no title)"
 msgstr ""
@@ -7736,16 +7852,8 @@ msgid "Exam certificates"
 msgstr ""
 
 #: includes/results/class-screens.php:89
-#: templates/admin/core/import.php:26
+#: templates/admin/core/import.php:48
 msgid "Reviews"
-msgstr ""
-
-#: includes/results/class-screens.php:92
-#: includes/results/class-settings-fields.php:169
-#: templates/admin/results/certificates.php:48
-#: templates/front/dashboard.php:32
-#: templates/front/dashboard.php:272
-msgid "Certificates"
 msgstr ""
 
 #: includes/results/class-screens.php:111
@@ -12278,60 +12386,167 @@ msgstr ""
 msgid "Connect with my Yallapp account"
 msgstr ""
 
-#: templates/admin/core/import.php:31
+#: templates/admin/core/import.php:23
 msgid "Back to settings"
 msgstr ""
 
-#: templates/admin/core/import.php:36
-msgid "Last import"
+#: templates/admin/core/import.php:27
+msgid "Your Yallapp plan for Yalla Exams isn’t active, so nothing can be imported until you renew it."
 msgstr ""
 
-#: templates/admin/core/import.php:38
-msgid "Nothing new: everything picked was imported before."
-msgstr ""
-
-#: templates/admin/core/import.php:53
-msgid "From Quiz Maker"
-msgstr ""
-
-#: templates/admin/core/import.php:55
+#: templates/admin/core/import.php:31
 msgid "No Quiz Maker data on this site"
 msgstr ""
 
-#: templates/admin/core/import.php:55
+#: templates/admin/core/import.php:31
 msgid "Its tables stay in the database after that plugin is removed. When they are here, this screen finds them."
 msgstr ""
 
-#: templates/admin/core/import.php:57
-msgid "Only the data is read: the other plugin doesn’t need to be active. Importing again only adds what is new."
+#: templates/admin/core/import.php:40
+msgid "Quiz Maker on this site"
 msgstr ""
 
-#: templates/admin/core/import.php:58
-msgid "Found"
-msgstr ""
-
-#: templates/admin/core/import.php:58
-msgid "Rows"
-msgstr ""
-
-#: templates/admin/core/import.php:58
-msgid "Imported before"
-msgstr ""
-
+#: templates/admin/core/import.php:44
 #: templates/admin/core/import.php:77
+#: templates/admin/core/import.php:79
+msgid "Quizzes"
+msgstr ""
+
+#: templates/admin/core/import.php:56
+msgid "What comes over"
+msgstr ""
+
+#: templates/admin/core/import.php:58
+msgid "Quizzes as exams, with their settings, categories and images"
+msgstr ""
+
+#: templates/admin/core/import.php:59
+msgid "Every question type, fill in the blanks, lists and matching included, with categories and tags"
+msgstr ""
+
+#: templates/admin/core/import.php:60
+msgid "Results with each answer the student gave and its mark"
+msgstr ""
+
+#: templates/admin/core/import.php:61
+msgid "Certificate settings and the certificates already given"
+msgstr ""
+
+#: templates/admin/core/import.php:62
+msgid "Reviews, general settings and button texts"
+msgstr ""
+
+#: templates/admin/core/import.php:66
+msgid "Good to know"
+msgstr ""
+
+#: templates/admin/core/import.php:68
+msgid "Quiz Maker’s data is only read, never changed or deleted. It doesn’t need to be active."
+msgstr ""
+
+#: templates/admin/core/import.php:69
+msgid "You can run it again: what was imported before is skipped, and new results are added."
+msgstr ""
+
+#: templates/admin/core/import.php:70
+msgid "No email or message is sent to students."
+msgstr ""
+
+#: templates/admin/core/import.php:71
+msgid "Scores stay exactly as Quiz Maker gave them."
+msgstr ""
+
+#: templates/admin/core/import.php:72
+msgid "Each certificate gets a new, safer code. Quiz Maker’s code is kept with it as its old code."
+msgstr ""
+
+#. translators: 1: questions 2: results
+#: templates/admin/core/import.php:87
+#, php-format
+msgid "Questions: %1$d · Results: %2$d"
+msgstr ""
+
+#: templates/admin/core/import.php:91
+#: templates/admin/exams.php:290
+#: assets/js/builder/builder.js:548
+#: assets/js/builder/builder.js:741
+#: assets/js/builder/builder.js:914
+#: assets/js/builder/builder.js:1503
+#: assets/js/builder/builder.js:1590
+#: assets/js/builder/library.js:47
+#: assets/js/builder/library.js:136
+#: assets/js/builder/library.js:147
+#: assets/js/builder/library.js:238
+#: assets/js/builder/library.js:253
+#: assets/js/builder/library.js:288
+msgid "Draft"
+msgstr ""
+
+#: templates/admin/core/import.php:100
+#: assets/js/builder/builder.js:817
+#: assets/js/builder/fields.js:224
+msgid "Options"
+msgstr ""
+
+#: templates/admin/core/import.php:103
+msgid "The whole question bank"
+msgstr ""
+
+#: templates/admin/core/import.php:103
+msgid "Also the questions no quiz uses. The quizzes’ own questions always come with them."
+msgstr ""
+
+#: templates/admin/core/import.php:104
+msgid "Results and reviews"
+msgstr ""
+
+#: templates/admin/core/import.php:104
+msgid "Each result with the answers given, its marks and its date. Results of students who no longer have an account stay as guest results."
+msgstr ""
+
+#: templates/admin/core/import.php:105
+msgid "Certificates Quiz Maker gave"
+msgstr ""
+
+#: templates/admin/core/import.php:105
+msgid "A Yalla Exams certificate for each one, dated as it was. Guests had no account, so their old certificate file stays linked to their result."
+msgstr ""
+
+#: templates/admin/core/import.php:106
+msgid "Certificates for every result that reached the certificate score"
+msgstr ""
+
+#: templates/admin/core/import.php:106
+msgid "Also for results Quiz Maker didn’t send a certificate for. Off: only the certificates that were given."
+msgstr ""
+
+#: templates/admin/core/import.php:107
 msgid "General settings and button texts"
 msgstr ""
 
-#: templates/admin/core/import.php:78
-msgid "Question bank: categories, tags and questions"
+#: templates/admin/core/import.php:107
+msgid "Replaces the matching Yalla Exams settings with Quiz Maker’s."
 msgstr ""
 
-#: templates/admin/core/import.php:79
-msgid "Exams with their categories and settings"
+#: templates/admin/core/import.php:117
+msgid "Start the import"
 msgstr ""
 
-#: templates/admin/core/import.php:80
-msgid "Results and reviews (scores only, without the answers given)"
+#: templates/admin/core/import.php:122
+#: templates/front/admin-chains.php:52
+msgid "Report"
+msgstr ""
+
+#: templates/admin/core/import.php:129
+msgid "Open a few exams and results and check them."
+msgstr ""
+
+#: templates/admin/core/import.php:130
+msgid "Put the new exams on your pages: old Quiz Maker shortcodes open the imported exams once Quiz Maker is off."
+msgstr ""
+
+#: templates/admin/core/import.php:131
+msgid "Turn Quiz Maker off in Plugins. Keep it installed until you are sure; its data stays."
 msgstr ""
 
 #: templates/admin/core/settings.php:50
@@ -12616,21 +12831,6 @@ msgstr ""
 
 #: templates/admin/exams.php:290
 msgid "In the trash"
-msgstr ""
-
-#: templates/admin/exams.php:290
-#: assets/js/builder/builder.js:548
-#: assets/js/builder/builder.js:741
-#: assets/js/builder/builder.js:914
-#: assets/js/builder/builder.js:1503
-#: assets/js/builder/builder.js:1590
-#: assets/js/builder/library.js:47
-#: assets/js/builder/library.js:136
-#: assets/js/builder/library.js:147
-#: assets/js/builder/library.js:238
-#: assets/js/builder/library.js:253
-#: assets/js/builder/library.js:288
-msgid "Draft"
 msgstr ""
 
 #. translators: %s: time
@@ -14541,10 +14741,6 @@ msgstr ""
 msgid "Pass to continue"
 msgstr ""
 
-#: templates/front/admin-chains.php:52
-msgid "Report"
-msgstr ""
-
 #: templates/front/admin-chains.php:72
 msgid "This chain doesn’t exist."
 msgstr ""
@@ -15752,7 +15948,7 @@ msgstr ""
 
 #: assets/js/builder/builder.js:420
 #: assets/js/builder/builder.js:1349
-#: assets/js/builder/fields.js:316
+#: assets/js/builder/fields.js:317
 msgid "Link address"
 msgstr ""
 
@@ -16047,11 +16243,6 @@ msgstr ""
 
 #: assets/js/builder/builder.js:798
 msgid "More limits"
-msgstr ""
-
-#: assets/js/builder/builder.js:817
-#: assets/js/builder/fields.js:224
-msgid "Options"
 msgstr ""
 
 #: assets/js/builder/builder.js:844
@@ -16890,11 +17081,11 @@ msgstr ""
 msgid "No one chosen yet."
 msgstr ""
 
-#: assets/js/builder/fields.js:334
+#: assets/js/builder/fields.js:335
 msgid "No one matches."
 msgstr ""
 
-#: assets/js/builder/fields.js:335
+#: assets/js/builder/fields.js:336
 msgid "People couldn’t be searched."
 msgstr ""
 
