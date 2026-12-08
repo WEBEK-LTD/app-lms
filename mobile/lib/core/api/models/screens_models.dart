@@ -42,6 +42,8 @@ class SignInLook {
     this.note = const {},
     this.background,
     this.darkBackground,
+    this.accent,
+    this.darkAccent,
   });
 
   factory SignInLook.fromJson(Json json) {
@@ -64,6 +66,8 @@ class SignInLook {
       note: _texts(json['note']),
       background: optString(json, 'background'),
       darkBackground: optString(json, 'dark_background'),
+      accent: optString(json, 'accent'),
+      darkAccent: optString(json, 'dark_accent'),
     );
   }
 
@@ -73,6 +77,10 @@ class SignInLook {
   /// 258 For `band`: the page under the band, by day and by night.
   final String? background;
   final String? darkBackground;
+
+  /// 258 For `band`: its links, by day and by night.
+  final String? accent;
+  final String? darkAccent;
 
   final SignInLookStyle style;
   final String? imageUrl;

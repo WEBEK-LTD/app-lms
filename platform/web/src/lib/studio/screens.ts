@@ -38,6 +38,9 @@ export interface SignInLook {
   /** 258 For `band`: the page under the band, by day and by night; missing, the app's. */
   background?: string | null;
   dark_background?: string | null;
+  /** 258 For `band`: its links (Show, Forgot password?), by day and by night; missing, the app's link colour. */
+  accent?: string | null;
+  dark_accent?: string | null;
 }
 
 /**
@@ -393,7 +396,7 @@ export function parseStudioScreens(input: unknown): { screens: StudioScreens; pr
     // 258 The band's line under the form and its page colours.
     const note = texts(s.note, SCREEN_LIMITS.subtitle, problems, "The line under the form");
     if (Object.keys(note).length) screens.sign_in.note = note;
-    for (const key of ["background", "dark_background"] as const) {
+    for (const key of ["background", "dark_background", "accent", "dark_accent"] as const) {
       const colour = hexOrNull(s[key], problems);
       if (colour) screens.sign_in[key] = colour;
     }

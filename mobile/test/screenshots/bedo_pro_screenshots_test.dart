@@ -131,7 +131,8 @@ DemoApi _api(bool arabic) {
       ...(api.config['auth'] as Map<String, dynamic>),
       'methods': ['email'],
       'email_sign_in': 'password',
-      'password_reset_url': 'https://australiandentalacademy.com/my-account/lost-password/',
+      'password_reset_url':
+          'https://australiandentalacademy.com/my-account/lost-password/',
       'default_country_code': '+61',
     },
   };

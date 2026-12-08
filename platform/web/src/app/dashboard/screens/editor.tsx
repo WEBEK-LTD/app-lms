@@ -451,10 +451,10 @@ export function ScreensEditor({
                 </label>
               ))}
               <div className="flex flex-wrap gap-4">
-                {(["background", "dark_background"] as const).map((key) => (
+                {(["background", "dark_background", "accent", "dark_accent"] as const).map((key) => (
                   <label key={key} className="flex items-center gap-2 text-sm">
-                    <span className="font-semibold">{t(key === "background" ? "studio.bandPage" : "studio.bandPageDark")}</span>
-                    <input type="color" value={look[key] ?? (key === "background" ? "#FFFFFF" : "#14121F")} onChange={(e) => setLook((v) => ({ ...v, [key]: e.target.value.toUpperCase() }))} className="h-8 w-11 cursor-pointer rounded-md border border-line-strong bg-white p-0.5" />
+                    <span className="font-semibold">{t(key === "background" ? "studio.bandPage" : key === "dark_background" ? "studio.bandPageDark" : key === "accent" ? "studio.bandLinks" : "studio.bandLinksDark")}</span>
+                    <input type="color" value={look[key] ?? (key === "background" ? "#FFFFFF" : key === "dark_background" ? "#14121F" : "#2F6EA3")} onChange={(e) => setLook((v) => ({ ...v, [key]: e.target.value.toUpperCase() }))} className="h-8 w-11 cursor-pointer rounded-md border border-line-strong bg-white p-0.5" />
                     {look[key] ? (
                       <button type="button" onClick={() => setLook((v) => ({ ...v, [key]: null }))} className="rounded-md border border-line-strong bg-white px-2 py-0.5 text-xs">
                         {t("studio.liveLookAccentReset")}

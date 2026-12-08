@@ -426,6 +426,14 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     // 258 The band: the fields as lines with their names small over them,
     // nothing inside them, the password's Show, a short Forgot password?.
     final band = config.screens?.signIn?.style == SignInLookStyle.band;
+    final own = config.screens?.signIn;
+    final linkColour =
+        parseHexColor(
+          Theme.of(context).brightness == Brightness.dark
+              ? (own?.darkAccent ?? own?.accent)
+              : own?.accent,
+        ) ??
+        Theme.of(context).colorScheme.tertiary;
     final label = band
         ? TextStyle(
             fontSize: 13,
@@ -480,7 +488,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
-                        color: Theme.of(context).colorScheme.tertiary,
+                        color: linkColour,
                       ),
                     ),
                   )
@@ -500,7 +508,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                       style: TextStyle(
                         fontSize: 13.5,
                         fontWeight: FontWeight.w700,
-                        color: Theme.of(context).colorScheme.tertiary,
+                        color: linkColour,
                       ),
                     )
                   : Text(context.l10n.forgotPassword),
@@ -692,9 +700,12 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
             : _byPassword || _passwordMode
             ? context.l10n.signIn
             : context.l10n.sendCode,
-        trailingIcon: style == SignInLookStyle.band
-            ? Symbols.arrow_forward_rounded
-            : null,
+        // Pointing onwards as the academy's app draws it, in Arabic too.
+        trailingIcon: style != SignInLookStyle.band
+            ? null
+            : Directionality.of(context) == TextDirection.rtl
+            ? Symbols.arrow_back_rounded
+            : Symbols.arrow_forward_rounded,
         loading: _sending,
         onPressed: _valid && !previewBlocked ? _submit : null,
       ),

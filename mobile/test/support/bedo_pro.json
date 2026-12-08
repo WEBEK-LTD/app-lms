@@ -13,7 +13,16 @@
     "ar": "استخدم حساب الطالب في الأكاديمية الأسترالية لطب الأسنان.",
     "tr": "Australian Dental Academy öğrenci hesabını kullan."
    },
-   "show_logo": true
+   "show_logo": true,
+   "note": {
+    "en": "New to the academy? Your account is the one you use on the website.",
+    "ar": "جديد في الأكاديمية؟ حسابك هو نفسه الذي تستخدمه على الموقع.",
+    "tr": "Akademide yeni misin? Hesabın, sitede kullandığın hesaptır."
+   },
+   "background": "#F4F7FA",
+   "dark_background": "#061B30",
+   "accent": "#2F6EA3",
+   "dark_accent": "#8DB9E0"
   },
   "account_menu": {
    "header": "card",

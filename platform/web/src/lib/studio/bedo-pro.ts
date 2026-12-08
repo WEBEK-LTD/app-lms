@@ -530,6 +530,8 @@ export const BEDO_PROJECT: TemplateProject = {
         },
         background: C.paper,
         dark_background: C.night,
+        accent: C.skyText,
+        dark_accent: C.skyOnNavy,
       },
       account_menu: {
         header: "card",

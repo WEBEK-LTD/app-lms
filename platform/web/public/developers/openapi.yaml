@@ -13269,6 +13269,8 @@ components:
                 note: { type: object, additionalProperties: { type: string }, description: "258 For `band`: a line with an info icon under the form, per language code; missing, none." }
                 background: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 For `band`: the page under the band; missing, the app's background." }
                 dark_background: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 `background` by night; missing, the app's dark background." }
+                accent: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 For `band`: its links (Show, Forgot password?); missing, the app's link colour." }
+                dark_accent: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 `accent` by night; missing, `accent`." }
             account_menu:
               type: object
               required: [header, items]

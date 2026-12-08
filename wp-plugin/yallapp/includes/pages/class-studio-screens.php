@@ -367,7 +367,7 @@ class Studio_Screens {
 		if ( is_array( $note ) ) {
 			$look['note'] = $note;
 		}
-		foreach ( array( 'background', 'dark_background' ) as $field ) {
+		foreach ( array( 'background', 'dark_background', 'accent', 'dark_accent' ) as $field ) {
 			$colour = self::hex( $raw[ $field ] ?? null );
 			if ( null !== $colour ) {
 				$look[ $field ] = $colour;
