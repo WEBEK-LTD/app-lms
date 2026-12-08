@@ -97,6 +97,7 @@ import type {
 import type { AutoScreenshots, BuildFailure, BuildRelease, BuildVariant, LangText, ListingTranslation, ReviewsRow, RolloutState, ScreenshotFrame, StagedRelease } from "../data/types";
 import type { ApiWebhookData, OwnFontFile, StorePurchaseEventKind, StoreAccountSource, StoreBillingItem, StoreBillingSettings, StorePlatform, StoreProductKind, StoreProductSync } from "../data/types";
 import type { AnnouncementAudience, AnnouncementKind, AnnouncementSeverity, CouponDiscount, CouponRedemption } from "../data/types";
+import type { CustomAppStatus } from "../data/types";
 import type { Plan, PlanFeature } from "../plans";
 // 133 Add-ons
 import type { AddonBilling, AddonKind, AddonLimit, AddonTaskStatus, AppAddonStatus, PaidAddon } from "../addons/types";
@@ -528,6 +529,8 @@ export const builds = mysqlTable(
     rebuildOf: int("rebuild_of"),
     // 89.2 How it's released.
     release: jsonText<BuildRelease>("release"),
+    // 255 The custom app it's built from (custom-apps/<slug>/); null: Yallapp's own app.
+    customApp: varchar("custom_app", { length: 64 }),
     createdAt: time("created_at").notNull(),
     startedAt: time("started_at"),
     finishedAt: time("finished_at"),
@@ -6509,4 +6512,42 @@ export const contractSyncs = mysqlTable(
     updatedAt: time("updated_at").notNull(),
   },
   (t) => [index("contract_syncs_due_idx").on(t.dueAt)],
+);
+
+/** 255 Custom apps: apps of their own (custom-apps/<slug>/) the team assigns to clients' apps. */
+export const customApps = mysqlTable(
+  "custom_apps",
+  {
+    id: id("id").primaryKey(),
+    slug: varchar("slug", { length: 64 }).notNull(),
+    name: varchar("name", { length: 120 }).notNull(),
+    siteName: varchar("site_name", { length: 160 }).notNull(),
+    siteUrl: varchar("site_url", { length: 500 }).notNull(),
+    status: varchar("status", { length: 16 }).notNull().default("active").$type<CustomAppStatus>(),
+    notes: text("notes").notNull(),
+    screenshots: jsonText<string[]>("screenshots").notNull(),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+  },
+  (t) => [uniqueIndex("custom_apps_slug_unique").on(t.slug)],
+);
+
+/** 255 Who may use a custom app: one app of a client, or every app of the client (scope "*"). */
+export const customAppAssignments = mysqlTable(
+  "custom_app_assignments",
+  {
+    id: id("id").primaryKey(),
+    customAppId: id("custom_app_id")
+      .notNull()
+      .references(() => customApps.id, { onDelete: "cascade" }),
+    clientId: id("client_id")
+      .notNull()
+      .references(() => clients.id, { onDelete: "cascade" }),
+    appId: id("app_id").references(() => apps.id, { onDelete: "cascade" }),
+    // The app's id, or "*" for every app of the client: one custom app per app, and one for the whole account.
+    scope: varchar("scope", { length: 36 }).notNull(),
+    createdAt: time("created_at").notNull(),
+    createdBy: varchar("created_by", { length: 191 }).notNull(),
+  },
+  (t) => [uniqueIndex("custom_app_assignments_scope_unique").on(t.clientId, t.scope), index("custom_app_assignments_app_idx").on(t.customAppId)],
 );

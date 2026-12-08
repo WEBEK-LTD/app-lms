@@ -171,6 +171,8 @@ export function buildSummary(build: Build) {
     ...(build.release ? { release: { android_rollout: build.release.androidRollout, ios_phased: build.release.iosPhased } } : {}),
     // 138
     ...(build.release?.play ? { play: build.release.play } : {}),
+    // 255 The custom app to build (custom-apps/<slug>/); null: Yallapp's own app (mobile/).
+    custom_app: build.customApp ?? null,
     created_at: build.createdAt.toISOString(),
     started_at: build.startedAt?.toISOString() ?? null,
     finished_at: build.finishedAt?.toISOString() ?? null,

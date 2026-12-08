@@ -1070,6 +1070,8 @@ export interface Build {
   rebuildOf?: number | null;
   /** 89.2 How "We publish for you" releases it (the app's staged release when queued); null: as before. */
   release?: BuildRelease | null;
+  /** 255 The custom app it's built from (custom-apps/<slug>/); null or missing: Yallapp's own app (mobile/). */
+  customApp?: string | null;
   createdAt: Date;
   startedAt: Date | null;
   finishedAt: Date | null;
@@ -8180,3 +8182,37 @@ export * from "./studio-market-types";
 
 // 212 A store's wishlist, reviews with photos, back in stock and product languages
 export * from "./shop-features-types";
+
+// 255 Custom apps: apps of their own (custom-apps/<slug>/ in the repository) the team assigns to clients' apps.
+export const CUSTOM_APP_STATUSES = ["active", "draft", "retired"] as const;
+/** active: assigned apps are built from it; draft: not ready, assigned apps build as usual; retired: no longer used. */
+export type CustomAppStatus = (typeof CUSTOM_APP_STATUSES)[number];
+
+export interface CustomApp {
+  id: string;
+  /** The folder the build pipeline builds (custom-apps/<slug>/), one of KNOWN_CUSTOM_APPS. */
+  slug: string;
+  name: string;
+  /** The real website it was made for: its name and address. */
+  siteName: string;
+  siteUrl: string;
+  status: CustomAppStatus;
+  /** The team's notes; never shown to clients. */
+  notes: string;
+  /** Preview screenshots: image addresses (absolute, or paths on this site). */
+  screenshots: string[];
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export type CustomAppPatch = Partial<Pick<CustomApp, "slug" | "name" | "siteName" | "siteUrl" | "status" | "notes" | "screenshots">>;
+
+/** Who may use a custom app: one client's app, or (appId null) every app of the client. */
+export interface CustomAppAssignment {
+  id: string;
+  customAppId: string;
+  clientId: string;
+  appId: string | null;
+  createdAt: Date;
+  createdBy: string;
+}

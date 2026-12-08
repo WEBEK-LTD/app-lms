@@ -28,6 +28,7 @@ import { autoOn, captionsWithDefaults, freshAutoScreenshots, listingScreenshotId
 import { CLIENT_APP_RELEASE } from "../builds/app-release";
 import { usesYallappFirebase } from "../firebase/mode";
 import { siteRestBase, usesRestRoute } from "./rest-base";
+import { customAppOf } from "../custom-apps";
 
 export const SETUP_STEPS = ["app-type", "website", "branding", "listing", "publishing"] as const;
 export type SetupStep = (typeof SETUP_STEPS)[number];
@@ -433,6 +434,8 @@ export async function queueBuild(
   if (running && (running.status === "queued" || running.status === "building")) {
     await store.updateBuild(running.id, { status: "failed", message: STALLED_MESSAGE, finishedAt: now }, now);
   }
+  // 255 The app's custom app, as assigned now (the main app only; a rebuild follows today's assignment too).
+  const customApp = variant === "app" ? await customAppOf(store, app) : null;
   let build: Build;
   try {
     build = await store.createBuild(
@@ -451,6 +454,7 @@ export async function queueBuild(
         message: null,
         logUrl: null,
         ...(input.from ? { sourceRef: input.from.sourceCommit, rebuildOf: input.from.number } : {}),
+        ...(customApp ? { customApp: customApp.slug } : {}),
         // 89.2 Released in stages when the owner asked for it; 138 else to everyone on Google Play. With the Yallapp app release it's made with.
         // 142 With the one platform it was started for, when the owner chose one.
         release: autoPublish

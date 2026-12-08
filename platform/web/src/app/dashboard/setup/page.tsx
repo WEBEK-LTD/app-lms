@@ -17,6 +17,7 @@ import { twoAppsOf } from "@/lib/delivery/two-apps";
 import { StaffAppChoice } from "@/components/staff-app";
 import { hasStaffApp, staffAppKindOf, staffAppNameOf, staffAppOnPlan, staffAppPlaceOf, staffBundleIdOf, staffPackageOf } from "@/lib/school/staff-app";
 import { dashboardText } from "@/lib/dashboard-lang";
+import { customAppOf } from "@/lib/custom-apps";
 import { SETUP_STEPS, STEP_LABEL, hasStoreKeys, isSetupStep, nextStep, stepStatus, type SetupStep } from "@/lib/app/setup";
 import { currentPlanId } from "@/lib/billing/plan-change";
 import { effectivePlans } from "@/lib/entitlements";
@@ -165,6 +166,8 @@ export default async function SetupPage({ searchParams }: PageProps<"/dashboard/
     : null;
   const query = await searchParams;
   const text = await dashboardText();
+  // 255 On the Publishing step (the app's bundle ID and name): an app the team builds from a custom app says so.
+  const customApp = step === "publishing" ? await customAppOf(store, app) : null;
 
   return (
     <>
@@ -192,6 +195,12 @@ export default async function SetupPage({ searchParams }: PageProps<"/dashboard/
       ) : state === "pending" && client.status === "active" ? (
         <Notice tone="warn" icon="hourglass_top">
           {richText(t("setup.waiting", { app: name, page: k(licensePageName(app)) }), { license: (chunk) => <Link href={here("/dashboard/license")}>{chunk}</Link> })}
+        </Notice>
+      ) : null}
+
+      {customApp ? (
+        <Notice tone="info" icon="design_services" role="status">
+          <strong>{t("customApps.usesOwn", { name: customApp.name })}</strong> {t("customApps.usesOwnLine")}
         </Notice>
       ) : null}
 

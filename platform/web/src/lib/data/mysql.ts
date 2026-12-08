@@ -304,6 +304,8 @@ import type {
 import { ACTIVE_BOOKING_STATUSES } from "./types";
 // 11.3, 11.4, 11.6 and 11.8
 import type { Announcement, AnnouncementPatch, Coupon, CouponPatch, CouponRedemption, EmailTemplateRecord, SiteContentRecord } from "./types";
+import type { CustomApp, CustomAppAssignment, CustomAppPatch } from "./types";
+
 // 23 News & blog
 import type { Article, ArticleCategory, ArticleInput, NewsSettings } from "./types";
 // 28 Events & tickets
@@ -7257,6 +7259,70 @@ export class MysqlStore implements DataStore {
     await this.run((db) => db.insert(schema.emailTemplates).values({ key, ...set }).onDuplicateKeyUpdate({ set }));
   }
 
+  // 255 Custom apps
+
+  async listCustomApps(): Promise<CustomApp[]> {
+    return this.run((db) => db.select().from(schema.customApps).orderBy(asc(schema.customApps.name)));
+  }
+
+  async getCustomApp(id: string): Promise<CustomApp | null> {
+    const rows = await this.run((db) => db.select().from(schema.customApps).where(eq(schema.customApps.id, id)).limit(1));
+    return rows[0] ?? null;
+  }
+
+  async createCustomApp(customApp: CustomApp): Promise<boolean> {
+    try {
+      await this.run((db) => db.insert(schema.customApps).values(customApp));
+      return true;
+    } catch (error) {
+      if (errorCode(error) === "ER_DUP_ENTRY") return false;
+      throw error;
+    }
+  }
+
+  async updateCustomApp(id: string, patch: CustomAppPatch, now: Date): Promise<boolean> {
+    try {
+      await this.run((db) => db.update(schema.customApps).set({ ...patch, updatedAt: now }).where(eq(schema.customApps.id, id)));
+      return true;
+    } catch (error) {
+      if (errorCode(error) === "ER_DUP_ENTRY") return false;
+      throw error;
+    }
+  }
+
+  async listCustomAppAssignments(filter: { customAppId?: string; clientId?: string }): Promise<CustomAppAssignment[]> {
+    const rows = await this.run((db) =>
+      db
+        .select()
+        .from(schema.customAppAssignments)
+        .where(
+          and(
+            filter.customAppId ? eq(schema.customAppAssignments.customAppId, filter.customAppId) : undefined,
+            filter.clientId ? eq(schema.customAppAssignments.clientId, filter.clientId) : undefined,
+          ),
+        )
+        .orderBy(desc(schema.customAppAssignments.createdAt)),
+    );
+    return rows.map(customAppAssignmentOf);
+  }
+
+  async createCustomAppAssignment(assignment: CustomAppAssignment): Promise<boolean> {
+    try {
+      await this.run((db) => db.insert(schema.customAppAssignments).values({ ...assignment, scope: assignment.appId ?? "*" }));
+      return true;
+    } catch (error) {
+      if (errorCode(error) === "ER_DUP_ENTRY") return false;
+      throw error;
+    }
+  }
+
+  async deleteCustomAppAssignment(id: string): Promise<CustomAppAssignment | null> {
+    const rows = await this.run((db) => db.select().from(schema.customAppAssignments).where(eq(schema.customAppAssignments.id, id)).limit(1));
+    if (!rows[0]) return null;
+    await this.run((db) => db.delete(schema.customAppAssignments).where(eq(schema.customAppAssignments.id, id)));
+    return customAppAssignmentOf(rows[0]);
+  }
+
   // 11.6 Coupons
 
   async createCoupon(coupon: Coupon): Promise<boolean> {
@@ -12492,6 +12558,12 @@ function toBuild(row: typeof schema.builds.$inferSelect): Build {
     storeListing: row.storeListing as unknown as StoreListing,
     artifacts: row.artifacts as Artifact[],
   };
+}
+
+/** 255 An assignment row without its scope (the app's id, or "*" for every app of the client). */
+function customAppAssignmentOf({ scope: _scope, ...row }: typeof schema.customAppAssignments.$inferSelect): CustomAppAssignment {
+  void _scope;
+  return row;
 }
 
 /** 78.3 A team alert row without its open key. */

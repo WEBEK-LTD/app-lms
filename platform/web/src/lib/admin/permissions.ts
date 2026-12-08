@@ -61,6 +61,8 @@ export const ADMIN_PERMISSIONS = [
   "apps.copy",
   /** 252 Contracts with clients: templates, Yallapp's details, create, change (a new version), send, resend and cancel. */
   "contracts.manage",
+  /** 255 Custom apps: add and edit them, and choose which clients' apps are built from them. */
+  "custom_apps.manage",
 ] as const;
 export type AdminPermission = (typeof ADMIN_PERMISSIONS)[number];
 
@@ -78,7 +80,7 @@ export const ROLE_LABELS: Record<AdminRole, string> = { owner: "Owner", admin: "
 export const ROLE_DESCRIPTIONS: Record<AdminRole, string> = {
   owner: "Everything, and manages the team.",
   admin: "Everything except the team, including moving and copying clients' apps and Studio Market's payouts to designers.",
-  support: "Sees everything; activates and extends licenses, changes clients' apps, publishes them for clients, works on add-on services, sends their emails, teaches the app-builder bot and reviews Studio Market templates. No prices, plans, payments, settings, releases, demo apps or email campaigns.",
+  support: "Sees everything; activates and extends licenses, changes clients' apps, publishes them for clients, works on add-on services, sends their emails, teaches the app-builder bot and reviews Studio Market templates. No prices, plans, payments, settings, releases, demo apps, custom apps or email campaigns.",
   viewer: "Sees everything, changes nothing.",
 };
 

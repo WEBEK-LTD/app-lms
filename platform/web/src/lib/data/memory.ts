@@ -176,6 +176,9 @@ import type {
 } from "./types";
 // 11.3, 11.4, 11.6 and 11.8
 import type { Announcement, AnnouncementPatch, Coupon, CouponPatch, CouponRedemption, EmailTemplateRecord, SiteContentRecord } from "./types";
+import type { CustomApp, CustomAppAssignment, CustomAppPatch } from "./types";
+import { BEDO_PRO_SEED } from "../custom-apps/seed";
+
 // 23 News & blog
 import type { Article, ArticleCategory, ArticleInput, NewsSettings } from "./types";
 // 28 Events & tickets
@@ -6015,6 +6018,58 @@ export class MemoryStore implements DataStore {
   async setEmailTemplate(key: string, template: { subject: string; body: string } | null, updatedBy: string, now: Date): Promise<void> {
     if (template === null) this.emailTemplates.delete(key);
     else this.emailTemplates.set(key, { key, subject: template.subject, body: template.body, updatedAt: now, updatedBy });
+  }
+
+  // 255 Custom apps: Bedo Pro from the start, as the migration adds it.
+  private customApps = new Map<string, CustomApp>([[BEDO_PRO_SEED.id, clone(BEDO_PRO_SEED)]]);
+  private customAppAssignments = new Map<string, CustomAppAssignment>();
+
+  private customAppSlugTaken(slug: string, exceptId: string | null): boolean {
+    for (const customApp of this.customApps.values()) if (customApp.slug === slug && customApp.id !== exceptId) return true;
+    return false;
+  }
+
+  async listCustomApps(): Promise<CustomApp[]> {
+    return [...this.customApps.values()].sort((a, b) => a.name.localeCompare(b.name)).map(clone);
+  }
+
+  async getCustomApp(id: string): Promise<CustomApp | null> {
+    const customApp = this.customApps.get(id);
+    return customApp ? clone(customApp) : null;
+  }
+
+  async createCustomApp(customApp: CustomApp): Promise<boolean> {
+    if (this.customAppSlugTaken(customApp.slug, null)) return false;
+    this.customApps.set(customApp.id, clone(customApp));
+    return true;
+  }
+
+  async updateCustomApp(id: string, patch: CustomAppPatch, now: Date): Promise<boolean> {
+    const customApp = this.customApps.get(id);
+    if (!customApp) return true;
+    if (patch.slug !== undefined && this.customAppSlugTaken(patch.slug, id)) return false;
+    this.customApps.set(id, clone({ ...customApp, ...patch, updatedAt: now }));
+    return true;
+  }
+
+  async listCustomAppAssignments(filter: { customAppId?: string; clientId?: string }): Promise<CustomAppAssignment[]> {
+    return [...this.customAppAssignments.values()]
+      .filter((a) => (!filter.customAppId || a.customAppId === filter.customAppId) && (!filter.clientId || a.clientId === filter.clientId))
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
+      .map(clone);
+  }
+
+  async createCustomAppAssignment(assignment: CustomAppAssignment): Promise<boolean> {
+    for (const a of this.customAppAssignments.values()) if (a.clientId === assignment.clientId && a.appId === assignment.appId) return false;
+    this.customAppAssignments.set(assignment.id, clone(assignment));
+    return true;
+  }
+
+  async deleteCustomAppAssignment(id: string): Promise<CustomAppAssignment | null> {
+    const assignment = this.customAppAssignments.get(id);
+    if (!assignment) return null;
+    this.customAppAssignments.delete(id);
+    return clone(assignment);
   }
 
   // 11.6 Coupons
