@@ -1306,7 +1306,7 @@ class Block_Resolver {
 					$header[ $field ] = $colour;
 				}
 			}
-			$subtitle        = self::text( $raw['subtitle'] ?? null );
+			$subtitle = self::text( $raw['subtitle'] ?? null );
 			if ( null !== $subtitle ) {
 				$header['subtitle'] = mb_substr( $subtitle, 0, 80 );
 			}
