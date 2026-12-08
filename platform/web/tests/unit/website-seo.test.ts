@@ -552,10 +552,11 @@ describe("67 Google: the favicon, and every public page indexed", () => {
     }
     const robotsSources = async () =>
       (await nextConfig.headers!()).filter((rule) => rule.headers.some((h) => h.key.toLowerCase() === "x-robots-tag")).map((rule) => rule.source);
+    // Only the app previews (mobile/'s, and 257 each custom app's for Studio) stay out of search engines in production.
     process.env.CONTEXT = "production";
-    expect(await robotsSources()).toEqual(["/preview-app/:path*"]);
+    expect(await robotsSources()).toEqual(["/custom-apps/:slug/preview/:path*", "/preview-app/:path*"]);
     process.env.CONTEXT = "deploy-preview";
-    expect(await robotsSources()).toEqual(["/preview-app/:path*", "/:path*"]);
+    expect(await robotsSources()).toEqual(["/custom-apps/:slug/preview/:path*", "/preview-app/:path*", "/:path*"]);
     // The root layout and the Arabic and Turkish one never say noindex.
     expect(readFileSync(path.join(APP, "layout.tsx"), "utf8")).not.toMatch(/robots/);
     expect(readFileSync(path.join(APP, "[lang]/layout.tsx"), "utf8")).not.toMatch(/robots/);
