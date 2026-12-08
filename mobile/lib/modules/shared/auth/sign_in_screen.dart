@@ -1145,6 +1145,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
   }) {
     final p = context.palette;
     final config = ref.watch(appConfigProvider);
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
     // The page at least the screen's height, so the form's foot (the terms)
     // sits at the bottom as on the other looks.
     return LayoutBuilder(
@@ -1159,42 +1160,65 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                   key: const ValueKey('sign-in-band'),
                   color: p.primary,
                   padding: EdgeInsets.fromLTRB(
-                    24,
-                    MediaQuery.paddingOf(context).top + 12,
-                    24,
+                    20,
+                    MediaQuery.paddingOf(context).top + 8,
+                    20,
                     32,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        children: [
-                          if (back) const AppBackButton(onDark: true),
-                          const Spacer(),
-                          if (showLogo)
-                            SizedBox(
-                              height: 44,
-                              child: SignInLogo(
-                                url: logo,
-                                name: config.site.name,
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 36),
+                        child: Row(
+                          children: [
+                            if (back)
+                              _BandBack(
+                                onTap: () => context.canPop()
+                                    ? context.pop()
+                                    : context.go(Paths.home),
                               ),
-                            ),
-                        ],
+                            const Spacer(),
+                            if (showLogo)
+                              logo != null
+                                  ? AppNetworkImage(
+                                      key: const ValueKey('sign-in-band-logo'),
+                                      url: logo,
+                                      height: 34,
+                                      fit: BoxFit.contain,
+                                      clearPlaceholder: true,
+                                    )
+                                  : SizedBox(
+                                      height: 34,
+                                      child: SignInLogo(
+                                        url: logo,
+                                        name: config.site.name,
+                                      ),
+                                    ),
+                          ],
+                        ),
                       ),
-                      const SizedBox(height: 28),
                       Semantics(
                         header: true,
                         child: Text(
                           title,
-                          style: Theme.of(context).textTheme.displaySmall
-                              ?.copyWith(color: Colors.white),
+                          style: TextStyle(
+                            fontSize: 42,
+                            height: arabic ? 1.3 : 1.02,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: arabic ? 0 : -1.7,
+                            color: Colors.white,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 8),
                       Text(
                         subtitle,
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: Colors.white.withValues(alpha: 0.82),
+                        style: TextStyle(
+                          fontSize: 15,
+                          height: arabic ? 1.7 : 1.55,
+                          letterSpacing: arabic ? 0 : -0.05,
+                          color: Colors.white.withValues(alpha: 0.72),
                         ),
                       ),
                     ],
@@ -1202,16 +1226,52 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                 ),
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: children,
+                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+                    // The form as a ledger: each field a line with its name
+                    // over it, the button in the second colour.
+                    child: Theme(
+                      data: _ledger(Theme.of(context)),
+                      child: LedgerButtons(
+                        color: Theme.of(context).colorScheme.secondary,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: children,
+                        ),
+                      ),
                     ),
                   ),
                 ),
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  /// 258 The band's form: fields as lines (a hairline, the main colour
+  /// under the one being typed in); its button in the second colour
+  /// ([LedgerButtons]).
+  static ThemeData _ledger(ThemeData theme) {
+    final scheme = theme.colorScheme;
+    final line = theme.dividerColor;
+    return theme.copyWith(
+      inputDecorationTheme: theme.inputDecorationTheme.copyWith(
+        filled: false,
+        isDense: true,
+        contentPadding: const EdgeInsets.symmetric(vertical: 12),
+        border: UnderlineInputBorder(borderSide: BorderSide(color: line)),
+        enabledBorder: UnderlineInputBorder(
+          borderSide: BorderSide(color: line),
+        ),
+        focusedBorder: UnderlineInputBorder(
+          borderSide: BorderSide(color: scheme.primary, width: 2),
+        ),
+      ),
+      textTheme: theme.textTheme.copyWith(
+        bodyLarge: theme.textTheme.bodyLarge?.copyWith(
+          fontSize: 19,
+          fontWeight: FontWeight.w600,
         ),
       ),
     );
@@ -1812,4 +1872,39 @@ class _CountrySheetState extends State<_CountrySheet> {
       ),
     );
   }
+}
+
+/// 258 The band's back button: round, on the band's shade with a light
+/// edge, a white arrow (Bedo Pro's).
+class _BandBack extends StatelessWidget {
+  const _BandBack({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: MaterialLocalizations.of(context).backButtonTooltip,
+    child: GestureDetector(
+      key: const ValueKey('sign-in-band-back'),
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Container(
+        width: 44,
+        height: 44,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: const Color(0xFF061B30).withValues(alpha: 0.45),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
+        ),
+        child: Icon(
+          Directionality.of(context) == TextDirection.rtl
+              ? Symbols.arrow_forward_rounded
+              : Symbols.arrow_back_rounded,
+          size: 22,
+          color: Colors.white,
+        ),
+      ),
+    ),
+  );
 }

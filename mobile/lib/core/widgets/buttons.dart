@@ -205,9 +205,17 @@ class PrimaryButton extends StatelessWidget {
     final p = context.palette;
     // 123 In a premium screen's gold scope: the second colour's gradient.
     final gold = GoldButtons.of(context);
+    // 258 The band sign-in's: white on its colour, even before it can go.
+    final ledger = gold == null ? LedgerButtons.of(context) : null;
     // On gold, the dark ink the premium academy writes on it.
-    final ink = gold == null ? p.onPrimary : const Color(0xFF2A1D05);
-    final fg = onPressed == null && !loading ? p.textTertiary : ink;
+    final ink = ledger != null
+        ? Colors.white
+        : gold == null
+        ? p.onPrimary
+        : const Color(0xFF2A1D05);
+    final fg = onPressed == null && !loading && ledger == null
+        ? p.textTertiary
+        : ink;
     final child = loading
         ? SizedBox(
             width: 22,
@@ -229,8 +237,10 @@ class PrimaryButton extends StatelessWidget {
                 child: _ButtonText(
                   label,
                   style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
+                    fontSize: ledger != null ? 15.5 : 16,
+                    fontWeight: ledger != null
+                        ? FontWeight.w700
+                        : FontWeight.w600,
                     height: 1.2,
                     color: fg,
                   ),
@@ -280,6 +290,25 @@ class PrimaryButton extends StatelessWidget {
         ),
       );
     }
+    if (ledger != null) {
+      return FilledButton(
+        key: const ValueKey('ledger-button'),
+        onPressed: loading ? null : onPressed,
+        style: FilledButton.styleFrom(
+          backgroundColor: ledger,
+          foregroundColor: Colors.white,
+          // As the academy's app: its full colour before the fields are
+          // filled too (pressing then says what's missing).
+          disabledBackgroundColor: ledger,
+          disabledForegroundColor: Colors.white,
+          minimumSize: Size.fromHeight(height),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+        ),
+        child: child,
+      );
+    }
     return FilledButton(
       onPressed: loading ? null : onPressed,
       style: FilledButton.styleFrom(
@@ -298,6 +327,20 @@ class PrimaryButton extends StatelessWidget {
 /// 123 A premium screen's main buttons in gold: the second colour's
 /// gradient, as the premium academy has them (a course's purchase, the
 /// cart's payment, signing in).
+/// 258 A screen's main buttons in one colour with white words, the same
+/// before they can be pressed (the band sign-in's red, as Bedo Pro's).
+class LedgerButtons extends InheritedWidget {
+  const LedgerButtons({super.key, required this.color, required super.child});
+
+  final Color color;
+
+  static Color? of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<LedgerButtons>()?.color;
+
+  @override
+  bool updateShouldNotify(LedgerButtons oldWidget) => oldWidget.color != color;
+}
+
 class GoldButtons extends InheritedWidget {
   const GoldButtons({super.key, required this.color, required super.child});
 
