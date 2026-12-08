@@ -171,6 +171,8 @@ const symbolsByName = <String, IconData>{
   'north_east': Symbols.north_east_rounded,
   // 258 Bedo Pro's program tiles: the arrow out of the tile.
   'arrow_outward': Symbols.arrow_outward_rounded,
+  // 258 Bedo Pro's mock exam tag (Studio offered it, the app drew a stand-in).
+  'timer': Symbols.timer_rounded,
   // 130.1–130.6 The food, marketplace and delivery Signature looks: a dish's
   // add button, the location button over a map and the barcode in a search.
   'add_circle': Symbols.add_circle_rounded,

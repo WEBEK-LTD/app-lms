@@ -228,7 +228,7 @@ const _screens = <(String, String?, bool)>[
 ];
 
 /// The whole home to its end, to set beside the academy's app drawn as tall.
-const _whole = Size(360, 3000);
+const _whole = Size(360, 4600);
 
 List<Shot> get _shots => [
   for (final arabic in [false, true])
