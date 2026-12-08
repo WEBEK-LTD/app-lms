@@ -10,7 +10,7 @@ import type { SignInLook } from "@/lib/studio/screens";
  * 132.6 Studio › Screens' preview of sign-in, the code screen and a new
  * account, as the app draws them (mobile/lib/modules/shared/auth): in the
  * system screens' look when sign-in follows it (`PremiumAuthFrame`), else
- * in sign-in's own look (classic, photo, card, minimal, premium;
+ * in sign-in's own look (classic, photo, card, minimal, premium, 258 band;
  * `sign_in_screen.dart` and `auth_look.dart`), with "Not now" where the
  * app has it, in light or dark. 132.9 In the app's own words and reading
  * direction, with its logo; the same drawing makes the pictures of the
@@ -252,6 +252,25 @@ function OwnAuthPreview({ screen, look, photo, title, subtitle, appName, color, 
             </>
           ) : null}
           <Form screen={screen} th={th} color={color} gold w={w} />
+        </div>
+      </Frame>
+    );
+  }
+  if (look.style === "band") {
+    // 258 The words in white on a band of the main colour across the top, the form on the page under it.
+    return (
+      <Frame dark={dark} th={th} style="band" rtl={rtl}>
+        <div className="absolute inset-x-0 top-0 flex flex-col gap-1 px-3 pt-7 pb-4 text-white" style={{ background: color }} data-preview-band="">
+          {look.show_logo && screen === "sign_in" ? (
+            <span className="absolute end-3 top-6">
+              <Logo url={logoUrl} appName={appName} color={color} glass size={22} />
+            </span>
+          ) : null}
+          <span className="mt-4 text-[16px] leading-tight font-extrabold">{heading}</span>
+          {line ? <span className="leading-snug opacity-80">{line}</span> : null}
+        </div>
+        <div className="absolute inset-x-2.5 top-[40%] flex flex-col gap-1.5" style={{ color: th.text }} data-preview-form="under-band">
+          <Form screen={screen} th={th} color={color} w={w} />
         </div>
       </Frame>
     );

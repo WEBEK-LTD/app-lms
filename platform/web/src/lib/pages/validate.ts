@@ -2173,8 +2173,8 @@ function parseNode(ctx: Context, where: string, value: unknown, state: { count: 
         break;
       }
       node.learning = { section: l.section };
-      // 128.8 Its photo look; the card's own left out. 130.18 The gold ring.
-      if (l.style === "photo" || l.style === "ring") node.learning.style = l.style;
+      // 128.8 Its photo look; the card's own left out. 130.18 The gold ring. 258 The plate.
+      if (l.style === "photo" || l.style === "ring" || l.style === "panel") node.learning.style = l.style;
       else if (l.style !== undefined && l.style !== null && l.style !== "card") bad("choose how the student's card is drawn from the list.");
       // 130.18 This week's days under a streak.
       if (oneOf(STUDIO_LEARNING_DAYS, l.days)) node.learning.days = l.days;

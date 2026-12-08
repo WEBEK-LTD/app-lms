@@ -16,6 +16,7 @@ import '../coursework/coursework_providers.dart';
 import '../data/lms_providers.dart';
 import '../learning/learning_providers.dart';
 import '../navigation.dart';
+import 'learning_panel.dart';
 import 'learning_ring.dart';
 import '../../shared/pages/content_blocks.dart' show pageClockProvider;
 import '../../../core/format/text_case.dart';
@@ -75,7 +76,11 @@ class StudioLearningCard extends ConsumerWidget {
     this.style = StudioLearningStyle.card,
     this.days = StudioLearningDays.none,
     this.ownPicture = false,
+    this.plate,
   });
+
+  /// 258 The element's own background, under a panel's ring.
+  final Color? plate;
 
   /// 130.18 The week's days under a streak.
   final StudioLearningDays days;
@@ -108,6 +113,23 @@ class StudioLearningCard extends ConsumerWidget {
     if (style == StudioLearningStyle.ring &&
         section == StudioLearningSection.continueCourse) {
       return RingContinueCard(course: _taking(ref)!, color: color, dark: dark);
+    }
+    // 258 The panel: the course on a plate, the live class as a ticket; its
+    // other cards as on a photo.
+    if (style == StudioLearningStyle.panel) {
+      switch (section) {
+        case StudioLearningSection.continueCourse:
+          return PanelContinueCard(
+            course: _taking(ref)!,
+            color: color,
+            plate: plate,
+          );
+        case StudioLearningSection.live:
+          return PanelLiveCard(live: _nextLive(ref)!, color: color);
+        case StudioLearningSection.streak:
+        case StudioLearningSection.week:
+          break;
+      }
     }
     if (style != StudioLearningStyle.card) {
       switch (section) {

@@ -28,7 +28,9 @@ Map<String, String> _texts(Object? value) => {
 
 /// 123 `premium`: the premium academy's, the owner's words large over the
 /// photo (or the app's colours) and the form on a card at the foot.
-enum SignInLookStyle { classic, photo, card, minimal, premium }
+/// 258 `band`: the words in white on a band of the app's main colour across
+/// the top, the form under it on the page.
+enum SignInLookStyle { classic, photo, card, minimal, premium, band }
 
 class SignInLook {
   const SignInLook({

@@ -63,6 +63,9 @@ class StudioScreens121Test extends TestCase {
 		// 123 The premium academy's sign-in.
 		$premium = Studio_Screens::of_status( array( 'screens' => array( 'sign_in' => array( 'style' => 'premium' ) ) ) );
 		$this->assertSame( 'premium', $premium['sign_in']['style'] );
+		// 258 The band (Bedo Pro's template).
+		$band = Studio_Screens::of_status( array( 'screens' => array( 'sign_in' => array( 'style' => 'band' ) ) ) );
+		$this->assertSame( 'band', $band['sign_in']['style'] );
 		// 123 The premium academy's account header.
 		$academy = Studio_Screens::of_status( array( 'screens' => array( 'account_menu' => array( 'header' => 'academy' ) ) ) );
 		$this->assertSame( 'academy', $academy['account_menu']['header'] );

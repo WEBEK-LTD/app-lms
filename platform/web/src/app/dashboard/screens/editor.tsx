@@ -120,6 +120,7 @@ const STYLE_WORDS: Record<SignInStyle, { label: DashKey; hint: DashKey }> = {
   card: { label: "studio.styleCard", hint: "studio.styleCardHint" },
   minimal: { label: "studio.styleMinimal", hint: "studio.styleMinimalHint" },
   premium: { label: "studio.stylePremium", hint: "studio.stylePremiumHint" },
+  band: { label: "studio.styleBand", hint: "studio.styleBandHint" },
 };
 
 type Entry = AccountMenuEntry & { uid: string };

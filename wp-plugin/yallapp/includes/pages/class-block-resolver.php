@@ -1527,7 +1527,7 @@ class Block_Resolver {
 				$node['learning'] = array( 'section' => $section );
 				// 128.8 On a photo, as the approved academy home draws them; 130.18 in a gold ring.
 				$style = $raw['learning']['style'] ?? null;
-				if ( in_array( $style, array( 'photo', 'ring' ), true ) ) {
+				if ( in_array( $style, array( 'photo', 'ring', 'panel' ), true ) ) {
 					$node['learning']['style'] = $style;
 				}
 				// 130.18 This week's days under a streak.

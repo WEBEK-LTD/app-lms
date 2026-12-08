@@ -19,7 +19,7 @@ import { parseCheckoutLook, type CheckoutLook } from "./checkout-look";
  */
 
 /** 123 `premium`: the premium academy's, the welcome large over the photo (or the app's colours) and the form on a card at the foot. */
-export const SIGN_IN_STYLES = ["classic", "photo", "card", "minimal", "premium"] as const;
+export const SIGN_IN_STYLES = ["classic", "photo", "card", "minimal", "premium", "band"] as const;
 export type SignInStyle = (typeof SIGN_IN_STYLES)[number];
 
 /** Per language code (en, ar, tr, …): the owner's words. */

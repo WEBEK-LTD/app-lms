@@ -85,6 +85,29 @@ class StudioLearningRing13018Test extends TestCase {
 		$this->assertSame( 'pills', $served[2]['learning']['days'] );
 	}
 
+	public function test_keeps_the_panel() {
+		// 258 The panel (Bedo Pro's template): the course on a plate, the live class as a ticket.
+		$served = $this->served(
+			array(
+				array(
+					'id'       => 'plate',
+					'type'     => 'learning',
+					'learning' => array(
+						'section' => 'continue',
+						'style'   => 'panel',
+					),
+				),
+			)
+		);
+		$this->assertSame(
+			array(
+				'section' => 'continue',
+				'style'   => 'panel',
+			),
+			$served[0]['learning']
+		);
+	}
+
 	public function test_leaves_out_what_it_doesnt_know() {
 		$served = $this->served(
 			array(

@@ -2356,12 +2356,16 @@ enum StudioLearningSection { continueCourse, streak, live, week }
 
 /// 128.8 How a `learning` card is drawn: as 123 drew it, or on a photo
 /// (`StudioLearning.style` `photo`). 130.18 `ring`: the course they are
-/// taking as its photo in a gold ring filled to how far they are.
-enum StudioLearningStyle { card, photo, ring }
+/// taking as its photo in a gold ring filled to how far they are. 258
+/// `panel`: the course's photo over a plate in the element's colour, a ring
+/// half over its edge and a button in the app's second colour; the live
+/// class as a ticket with its day on a tinted stub.
+enum StudioLearningStyle { card, photo, ring, panel }
 
 StudioLearningStyle studioLearningStyle(Object? value) => switch (value) {
   'photo' => StudioLearningStyle.photo,
   'ring' => StudioLearningStyle.ring,
+  'panel' => StudioLearningStyle.panel,
   _ => StudioLearningStyle.card,
 };
 

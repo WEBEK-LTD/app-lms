@@ -740,6 +740,21 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       );
     }
     // ——— end 130.24 ———
+    // 258 The band: the back button, the words and the logo in white on the
+    // main colour across the top, the form under it.
+    if (style == SignInLookStyle.band) {
+      return Scaffold(
+        body: _band(
+          context,
+          logo: logo,
+          showLogo: showLogo,
+          title: ownTitle ?? context.l10n.welcome,
+          subtitle: introLine,
+          back: canGoBack,
+          children: [...preview, ...fields],
+        ),
+      );
+    }
     final formChildren = [...intro, ...preview, ...fields];
     return Scaffold(
       body: _framed(context, style, look?.imageUrl, formChildren),
@@ -1116,6 +1131,92 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
 
   /// 118.3 The form as the look lays it out: on the page (classic,
   /// minimal), in a panel over a full-screen photo, or in a card under one.
+  /// 258 Sign-in's `band` style (Studio › Screens): the owner's words in
+  /// white on a band of the app's main colour, the logo at its end, the
+  /// form on the page under it.
+  Widget _band(
+    BuildContext context, {
+    required String? logo,
+    required bool showLogo,
+    required String title,
+    required String subtitle,
+    required bool back,
+    required List<Widget> children,
+  }) {
+    final p = context.palette;
+    final config = ref.watch(appConfigProvider);
+    // The page at least the screen's height, so the form's foot (the terms)
+    // sits at the bottom as on the other looks.
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: IntrinsicHeight(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Container(
+                  key: const ValueKey('sign-in-band'),
+                  color: p.primary,
+                  padding: EdgeInsets.fromLTRB(
+                    24,
+                    MediaQuery.paddingOf(context).top + 12,
+                    24,
+                    32,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          if (back) const AppBackButton(onDark: true),
+                          const Spacer(),
+                          if (showLogo)
+                            SizedBox(
+                              height: 44,
+                              child: SignInLogo(
+                                url: logo,
+                                name: config.site.name,
+                              ),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 28),
+                      Semantics(
+                        header: true,
+                        child: Text(
+                          title,
+                          style: Theme.of(context).textTheme.displaySmall
+                              ?.copyWith(color: Colors.white),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        subtitle,
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          color: Colors.white.withValues(alpha: 0.82),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: children,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _framed(
     BuildContext context,
     SignInLookStyle style,

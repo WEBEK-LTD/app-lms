@@ -1092,7 +1092,7 @@ export const STUDIO_LEARNING_SECTIONS = ["continue", "streak", "live", "week"] a
  * course's name, the minutes left and how far they are, and a button that
  * opens the lesson, centred; the other cards as on a photo.
  */
-export const STUDIO_LEARNING_STYLES = ["card", "photo", "ring"] as const;
+export const STUDIO_LEARNING_STYLES = ["card", "photo", "ring", "panel"] as const;
 /** 130.18 This week's days under a streak: round letters or short pills, the days learned filled, today ringed. */
 export const STUDIO_LEARNING_DAYS = ["letters", "pills"] as const;
 export interface StudioLearning {

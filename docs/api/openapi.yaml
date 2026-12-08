@@ -13260,8 +13260,8 @@ components:
               properties:
                 style:
                   type: string
-                  enum: [classic, photo, card, minimal, premium]
-                  description: "`classic`: the app's own. `photo`: the form over a full-screen photo. `card`: the photo on top, the form in a card over it. `minimal`: the logo and the form, centred. `premium` (123): the welcome large over the photo (or the app's colours when there is none), the form on a card at the foot with its button in gold."
+                  enum: [classic, photo, card, minimal, premium, band]
+                  description: "`classic`: the app's own. `photo`: the form over a full-screen photo. `card`: the photo on top, the form in a card over it. `minimal`: the logo and the form, centred. `premium` (123): the welcome large over the photo (or the app's colours when there is none), the form on a card at the foot with its button in gold. `band` (258): the welcome and the logo in white on a band of the app's main colour at the top, the form on the page under it."
                 image_url: { type: [string, 'null'], format: uri, description: "The photo of `photo`, `card` and `premium`." }
                 title: { type: object, additionalProperties: { type: string }, description: 'Instead of "Welcome", per language code.', example: { en: Welcome to Safra, ar: أهلًا بك في سفرة } }
                 subtitle: { type: object, additionalProperties: { type: string }, description: 'The line under it, per language code.' }
@@ -18351,7 +18351,7 @@ components:
         section: { type: string, enum: [continue, streak, live, week] }
         style:
           type: string
-          enum: [card, photo, ring]
+          enum: [card, photo, ring, panel]
           description: |
             128.8 How the card is drawn; missing, `card` (as above). `photo`:
             `continue` over the element's picture (else the course's) under
@@ -18369,6 +18369,15 @@ components:
             are, and a button that opens the lesson, centred, in the
             element's colour; the other sections as `photo`. Apps that don't
             know it draw `photo`'s or the card.
+            258 `panel`: `continue` as the course's photo over a plate in the
+            element's background, a ring of how far they are half over the
+            photo's edge, then "Continue learning", the course's name, the
+            next lesson, a line of how far they are and a button in the
+            app's second colour that opens the lesson; `live` as a ticket,
+            its day on a stub tinted in the second colour, a dotted line,
+            then the time, the class and its course, and a camera; the other
+            sections as `photo`. Apps that don't know it draw `photo`'s or
+            the card.
         days:
           type: string
           enum: [letters, pills]

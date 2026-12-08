@@ -1525,7 +1525,9 @@ class StudioNodeView extends ConsumerWidget {
     if (rounded &&
         (node.imageBackgroundUrl != null ||
             node.type == StudioNodeType.image ||
-            node.learningStyle == StudioLearningStyle.photo)) {
+            node.learningStyle == StudioLearningStyle.photo ||
+            // 258 The panel's photo to its rounded edges too.
+            node.learningStyle == StudioLearningStyle.panel)) {
       child = ClipRRect(borderRadius: radius, child: child);
     }
     if (!cover) child = _sized(child);
@@ -1936,6 +1938,11 @@ class StudioNodeView extends ConsumerWidget {
           style: node.learningStyle,
           days: node.learningDays,
           ownPicture: node.imageBackgroundUrl != null,
+          plate: parseHexColor(
+            scope.dark
+                ? (node.darkBackground ?? node.background)
+                : node.background,
+          ),
         );
       case StudioNodeType.liveStatus:
         final source = node.liveStatus;
