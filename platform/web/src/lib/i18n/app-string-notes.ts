@@ -4973,6 +4973,7 @@ export const APP_STRING_NOTES: Record<string, { en?: string; ar: string; tr: str
     en: "On the ledger account top: the tile with how many certificates the student has.",
     ar: "في أعلى الحساب (ledger): المربع اللي فيه عدد شهادات الطالب.",
     tr: "Defter hesap üst kısmında: öğrencinin sertifika sayısını gösteren kutu.",
+  },
   "258 B The ledger lesson: the small line over the lesson's name.": {
     en: "On the ledger lesson: the small line over the lesson's name.",
     ar: "في درس الدفتر: السطر الصغير فوق اسم الدرس.",
