@@ -1,4 +1,4 @@
-import type { CourseCardLook, CoursePageLook, StudioScreens } from "./screens";
+import type { CourseCardLook, CoursePageLook, SettingsLook, StudioScreens } from "./screens";
 // 130.52 Studio's course screens.
 import { resolveCourseScreens, type ResolvedCourseScreens } from "./course-screens";
 // 130.21 The system screens' premium looks.
@@ -26,7 +26,7 @@ export type ScreenDrawing =
   | { screen: "course"; look: "premium" | "default"; page: CoursePageLook }
   | { screen: "lesson"; look: "premium" | "default" }
   // 130.21 One of the app's system screens (the account, settings, notifications, editing the profile, the lists) in its premium look, in every kind of app.
-  | { screen: "system"; key: SystemScreenKey; look: SystemLook; image: string | null }
+  | { screen: "system"; key: SystemScreenKey; look: SystemLook; image: string | null; settings?: SettingsLook | null; grouped?: boolean }
   // 130.52 One of the academy's course screens in Studio's course screens' look (components/studio/course-screens.tsx).
   | { screen: "courses"; part: "card" | "page" | "lesson" | "mine"; look: ResolvedCourseScreens }
   // 131.25 A store's cart and checkout in the gift checkout's look (components/studio/gift-checkout.tsx).
@@ -40,7 +40,9 @@ export function screenDrawing(screen: string | null | undefined, appType: string
   // 130.21 A system screen with a premium look is drawn in it, whatever the app.
   const key = systemScreenOf(screen);
   const look = key ? systemLookFor(screens?.system, key) : null;
-  if (key && look) return { screen: "system", key, look, image: screens?.system?.image_url ?? screens?.sign_in?.image_url ?? null };
+  // 258 C Settings' cards and the notifications' groups: drawn in the system look, or the large one without it.
+  const own = key === "settings" && screens?.settings ? { settings: screens.settings } : key === "notifications" && screens?.looks?.notifications === "grouped" ? { grouped: true } : null;
+  if (key && (look || own)) return { screen: "system", key, look: look ?? "large", image: screens?.system?.image_url ?? screens?.sign_in?.image_url ?? null, ...own };
   // 131.25 The cart in the premium gift look, in a store (the commerce side's other styles draw the cart as it is).
   if (screen === "cart" && appType === "store" && screens?.checkout?.look === "gift") return { screen: "checkout", look: screens.checkout };
   if (!screen || appType !== "lms") return null;
@@ -84,6 +86,8 @@ export function screenDrawing(screen: string | null | undefined, appType: string
 export function screenLookSection(screen: string | null | undefined, appType: string, screens?: StudioScreens | null): string | null {
   // 130.52 The course screens' look, where the project has one.
   if (appType === "lms" && screens?.courses && screen && screen in COURSE_PARTS) return "h-course-screens";
+  // 258 C Settings' cards and the notifications' groups.
+  if ((screen === "settings" && screens?.settings) || (screen === "notifications" && screens?.looks?.notifications)) return "h-more-screens";
   // 130.21 The system screens' look.
   if (systemScreenOf(screen) && screen !== "account") return "h-system-look";
   // 131.25 The checkout's look.

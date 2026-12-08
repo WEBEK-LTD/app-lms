@@ -1502,6 +1502,8 @@ function ScreenPart(props: ViewProps) {
             title={tabLabel}
             hidesTitle={Boolean(page.header)}
             top={page.header || page.body.children?.length || props.editing ? 0 : 30}
+            settingsLook={part.drawing.settings ?? null}
+            grouped={part.drawing.grouped ?? false}
           />
         ) : part.drawing.screen === "checkout" ? (
           // 131.25 The store's checkout in the gift look (gift-checkout.tsx), drawn with a sample order.

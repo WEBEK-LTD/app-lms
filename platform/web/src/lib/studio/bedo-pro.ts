@@ -750,14 +750,46 @@ export const BEDO_PROJECT: TemplateProject = {
       },
       account_menu: {
         header: "ledger",
+        // 258 C The academy's groups (Learning, Account, App, The academy), each icon on a sky tile.
+        list: "tiles",
         items: [
-          ...(["my_courses", "certificates", "quiz_results", "live_classes", "settings", "help", "privacy", "terms"] as const).map((key) => ({ key, hidden: false, label: {}, icon: null })),
-          ...ACCOUNT_ITEMS.filter((key) => !["my_courses", "certificates", "quiz_results", "live_classes", "settings", "help", "privacy", "terms"].includes(key)).map((key) => ({ key, hidden: true, label: {}, icon: null })),
+          { key: "my_courses", hidden: false, label: { en: "My learning", ar: "تعلّمي", tr: "Öğrenimim" }, icon: "play_circle", section: { en: "Learning", ar: "التعلّم", tr: "Öğrenim" } },
+          { key: "certificates", hidden: false, label: { en: "Certificates", ar: "الشهادات", tr: "Sertifikalar" }, icon: "workspace_premium" },
+          { key: "link", hidden: false, label: { en: "Exam centre", ar: "مركز الاختبارات", tr: "Sınav merkezi" }, icon: "quiz", page_slug: "exams" },
+          { key: "notifications", hidden: false, label: {}, icon: "notifications" },
+          { key: "edit_profile", hidden: false, label: {}, icon: "badge", section: { en: "Account", ar: "حسابي", tr: "Hesap" } },
+          { key: "password", hidden: false, label: {}, icon: "key" },
+          { key: "devices", hidden: false, label: { en: "Devices", ar: "الأجهزة", tr: "Cihazlar" }, icon: "devices" },
+          { key: "language", hidden: false, label: {}, icon: "translate", section: { en: "App", ar: "التطبيق", tr: "Uygulama" } },
+          { key: "appearance", hidden: false, label: {}, icon: "contrast" },
+          { key: "settings", hidden: false, label: {}, icon: "tune" },
+          { key: "help", hidden: false, label: { en: "Help & contact", ar: "المساعدة والتواصل", tr: "Yardım ve iletişim" }, icon: "help", section: { en: "The academy", ar: "الأكاديمية", tr: "Akademi" } },
+          { key: "privacy", hidden: false, label: { en: "Privacy & data", ar: "الخصوصية والبيانات", tr: "Gizlilik ve veriler" }, icon: "shield_lock" },
+          { key: "terms", hidden: false, label: { en: "Terms", ar: "الشروط", tr: "Koşullar" }, icon: "gavel" },
+          ...ACCOUNT_ITEMS.filter((key) => !["my_courses", "certificates", "notifications", "edit_profile", "password", "devices", "language", "appearance", "settings", "help", "privacy", "terms"].includes(key)).map((key) => ({ key, hidden: true, label: {}, icon: null })),
+        ],
+      },
+      // 258 C Settings as the academy's cards: the languages, the looks, two alerts with their lines.
+      settings: {
+        look: "cards",
+        alerts: [
+          { key: "daily_reminder", hidden: false, title: { en: "Study reminders", ar: "تذكيرات الدراسة", tr: "Çalışma hatırlatmaları" }, line: { en: "A nudge on days you haven’t studied.", ar: "تنبيه في الأيام التي لم تدرس فيها.", tr: "Çalışmadığın günlerde küçük bir hatırlatma." } },
+          { key: "announcements", hidden: false, title: { en: "Live session alerts", ar: "تنبيهات الجلسات المباشرة", tr: "Canlı oturum uyarıları" }, line: { en: "Before a live session starts.", ar: "قبل بدء الجلسة المباشرة.", tr: "Canlı bir oturum başlamadan önce." } },
+          { key: "new_lessons", hidden: true, title: {}, line: {} },
+        ],
+      },
+      // 258 C The academy's search on its own page, with its subjects to try.
+      search: {
+        suggestions: [
+          { en: "OSCE", ar: "OSCE", tr: "OSCE" },
+          { en: "Technical", ar: "تقني", tr: "Teknik" },
+          { en: "Endodontics", ar: "علاج الجذور", tr: "Endodonti" },
         ],
       },
       course_card: { style: "tile", radius: 16, hide: ["price"] },
       // 258 B The catalog as the academy's contact sheet: Part 1 and Part 2 on a switch, the lead course, the postcards.
-      looks: { catalog: "sheet", my_courses: "sheet" },
+      // 258 C The notifications under New and Earlier.
+      looks: { catalog: "sheet", my_courses: "sheet", notifications: "grouped" },
       // 258 C Settings and notifications under the academy's title band; the account (its card), sign-in and its code keep their own.
       system: { look: "band", screens: { account: "classic", sign_in: "classic", code: "classic" } },
       // 258 B A course's page as the academy's: its photo with a sheet over it (its line, name and facts), the sections and a solid bar in red.

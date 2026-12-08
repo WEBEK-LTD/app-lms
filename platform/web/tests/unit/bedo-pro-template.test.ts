@@ -94,14 +94,21 @@ describe("258 Bedo Pro, a Studio template", () => {
     expect(parsed.problems).toEqual([]);
     expect(screens.launch).toMatchObject({ look: "crest" });
     // 258 B The catalog as a contact sheet, kept when saved and drawn on the canvas.
-    expect(screens.looks).toEqual({ catalog: "sheet", my_courses: "sheet" });
-    expect(parsed.screens.looks).toEqual({ catalog: "sheet", my_courses: "sheet" });
+    expect(screens.looks).toEqual({ catalog: "sheet", my_courses: "sheet", notifications: "grouped" });
+    expect(parsed.screens.looks).toEqual({ catalog: "sheet", my_courses: "sheet", notifications: "grouped" });
     expect(screenDrawing("my_courses", "lms", parsed.screens)).toMatchObject({ screen: "my_courses", look: "sheet" });
     expect(screenDrawing("courses", "lms", parsed.screens)).toMatchObject({ screen: "catalog", look: "sheet" });
     expect(parseStudioScreens({ looks: { catalog: "neon" } }).screens.looks).toBeUndefined();
     expect(screens.sign_in).toMatchObject({ style: "band", email_label: { en: "Email or username", ar: "البريد الإلكتروني أو اسم المستخدم" }, register_url: `${BEDO_SITE}/student-registration/` });
     expect(parsed.screens.sign_in).toMatchObject({ email_label: { en: "Email or username" }, register_url: `${BEDO_SITE}/student-registration/` });
-    expect(screens.account_menu).toMatchObject({ header: "ledger" });
+    expect(screens.account_menu).toMatchObject({ header: "ledger", list: "tiles" });
+    // 258 C The academy's groups, its settings cards and its search page, all kept as they are by the screens' check.
+    expect(parsed.screens.account_menu).toEqual(screens.account_menu);
+    expect(screens.account_menu!.items.filter((e) => e.section).map((e) => e.section!.en)).toEqual(["Learning", "Account", "App", "The academy"]);
+    expect(screens.account_menu!.items.filter((e) => !e.hidden).map((e) => e.key)).toEqual(["my_courses", "certificates", "link", "notifications", "edit_profile", "password", "devices", "language", "appearance", "settings", "help", "privacy", "terms"]);
+    expect(parsed.screens.settings).toEqual(screens.settings);
+    expect(screens.settings!.alerts.filter((a) => !a.hidden).map((a) => a.title.en)).toEqual(["Study reminders", "Live session alerts"]);
+    expect(parsed.screens.search).toEqual({ suggestions: [{ en: "OSCE", ar: "OSCE", tr: "OSCE" }, { en: "Technical", ar: "تقني", tr: "Teknik" }, { en: "Endodontics", ar: "علاج الجذور", tr: "Endodonti" }] });
   });
 
   it("opens only the academy's own pages, and none to buy, pay or call (store rules)", () => {

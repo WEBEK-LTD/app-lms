@@ -13311,12 +13311,50 @@ components:
                     properties:
                       key:
                         type: string
-                        enum: [orders, points, certificates, memberships, quiz_results, live_classes, learning_paths, achievements, wishlist, downloads, my_courses, restaurant, teachers, teacher, teach, shipments, food_orders, rides, chat, notifications, settings, help, privacy, terms, link]
+                        enum: [orders, points, certificates, memberships, quiz_results, live_classes, learning_paths, achievements, wishlist, downloads, my_courses, restaurant, teachers, teacher, teach, shipments, food_orders, rides, chat, notifications, edit_profile, password, devices, language, appearance, settings, help, privacy, terms, link]
+                        description: "258 C `edit_profile`, `password` (apps that sign in with a password), `devices`, `language` (with the app's language) and `appearance` (with light, dark or auto): the account's pages and the app's choices as entries of their own."
                       hidden: { type: boolean }
                       label: { type: object, additionalProperties: { type: string }, description: The owner's name for it per language code; empty or missing means the app's own. }
                       icon: { type: [string, 'null'], description: A Material Symbols name; null means the app's own. }
                       url: { type: [string, 'null'], format: uri }
                       page_slug: { type: [string, 'null'] }
+                      section: { type: object, additionalProperties: { type: string, maxLength: 40 }, description: "258 C A heading per language code that starts a new group at this entry; missing, the entry stays in the group above." }
+                list: { type: string, enum: [rows, tiles], description: "258 C `tiles`: each entry's icon on a soft tile in the link colour and the groups' headings in small spaced capitals; missing, rows." }
+            settings:
+              type: object
+              description: |
+                258 C Settings as picture cards: the app's languages as cards with a sample of
+                their letters, light, dark and auto as cards with a small picture of each, the
+                alerts (academies) each with its name and a line under it in the owner's order,
+                and the logo with the version at the foot; Delete account stays, quietly, under
+                them. An alert left out follows in the app's order; `hidden` leaves it out.
+                Missing, the app's own rows; an app that doesn't know it keeps them.
+              required: [look, alerts]
+              properties:
+                look: { type: string, enum: [cards] }
+                alerts:
+                  type: array
+                  items:
+                    type: object
+                    required: [key, hidden]
+                    properties:
+                      key: { type: string, enum: [new_lessons, announcements, daily_reminder] }
+                      hidden: { type: boolean }
+                      title: { type: object, additionalProperties: { type: string, maxLength: 40 }, description: "Its name per language code; missing, the app's own." }
+                      line: { type: object, additionalProperties: { type: string, maxLength: 80 }, description: "The line under it per language code; missing, none." }
+            search:
+              type: object
+              description: |
+                258 C The academy's search on a page of its own: a back button and the line to
+                type in at the top, then what the student searched lately and `suggestions`,
+                words to try as chips; the results as rows with the course's photo. Missing,
+                the catalog's own search.
+              required: [suggestions]
+              properties:
+                suggestions:
+                  type: array
+                  maxItems: 8
+                  items: { type: object, additionalProperties: { type: string, maxLength: 40 } }
             course_card:
               type: object
               description: |
@@ -13375,6 +13413,7 @@ components:
                 lesson: { type: string, enum: [premium] }
                 code: { type: string, enum: [premium] }
                 cart: { type: string, enum: [premium] }
+                notifications: { type: string, enum: [grouped], description: "258 C The new notifications under New, the rest under Earlier, each with its icon on a tile; every app." }
             system:
               type: object
               description: |

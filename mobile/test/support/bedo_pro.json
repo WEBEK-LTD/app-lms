@@ -32,54 +32,134 @@
   },
   "account_menu": {
    "header": "ledger",
+   "list": "tiles",
    "items": [
     {
      "key": "my_courses",
      "hidden": false,
-     "label": {},
-     "icon": null
+     "label": {
+      "en": "My learning",
+      "ar": "تعلّمي",
+      "tr": "Öğrenimim"
+     },
+     "icon": "play_circle",
+     "section": {
+      "en": "Learning",
+      "ar": "التعلّم",
+      "tr": "Öğrenim"
+     }
     },
     {
      "key": "certificates",
      "hidden": false,
-     "label": {},
-     "icon": null
+     "label": {
+      "en": "Certificates",
+      "ar": "الشهادات",
+      "tr": "Sertifikalar"
+     },
+     "icon": "workspace_premium"
     },
     {
-     "key": "quiz_results",
+     "key": "link",
      "hidden": false,
-     "label": {},
-     "icon": null
+     "label": {
+      "en": "Exam centre",
+      "ar": "مركز الاختبارات",
+      "tr": "Sınav merkezi"
+     },
+     "icon": "quiz",
+     "page_slug": "exams"
     },
     {
-     "key": "live_classes",
+     "key": "notifications",
      "hidden": false,
      "label": {},
-     "icon": null
+     "icon": "notifications"
+    },
+    {
+     "key": "edit_profile",
+     "hidden": false,
+     "label": {},
+     "icon": "badge",
+     "section": {
+      "en": "Account",
+      "ar": "حسابي",
+      "tr": "Hesap"
+     }
+    },
+    {
+     "key": "password",
+     "hidden": false,
+     "label": {},
+     "icon": "key"
+    },
+    {
+     "key": "devices",
+     "hidden": false,
+     "label": {
+      "en": "Devices",
+      "ar": "الأجهزة",
+      "tr": "Cihazlar"
+     },
+     "icon": "devices"
+    },
+    {
+     "key": "language",
+     "hidden": false,
+     "label": {},
+     "icon": "translate",
+     "section": {
+      "en": "App",
+      "ar": "التطبيق",
+      "tr": "Uygulama"
+     }
+    },
+    {
+     "key": "appearance",
+     "hidden": false,
+     "label": {},
+     "icon": "contrast"
     },
     {
      "key": "settings",
      "hidden": false,
      "label": {},
-     "icon": null
+     "icon": "tune"
     },
     {
      "key": "help",
      "hidden": false,
-     "label": {},
-     "icon": null
+     "label": {
+      "en": "Help & contact",
+      "ar": "المساعدة والتواصل",
+      "tr": "Yardım ve iletişim"
+     },
+     "icon": "help",
+     "section": {
+      "en": "The academy",
+      "ar": "الأكاديمية",
+      "tr": "Akademi"
+     }
     },
     {
      "key": "privacy",
      "hidden": false,
-     "label": {},
-     "icon": null
+     "label": {
+      "en": "Privacy & data",
+      "ar": "الخصوصية والبيانات",
+      "tr": "Gizlilik ve veriler"
+     },
+     "icon": "shield_lock"
     },
     {
      "key": "terms",
      "hidden": false,
-     "label": {},
-     "icon": null
+     "label": {
+      "en": "Terms",
+      "ar": "الشروط",
+      "tr": "Koşullar"
+     },
+     "icon": "gavel"
     },
     {
      "key": "orders",
@@ -95,6 +175,18 @@
     },
     {
      "key": "memberships",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "quiz_results",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "live_classes",
      "hidden": true,
      "label": {},
      "icon": null
@@ -170,12 +262,64 @@
      "hidden": true,
      "label": {},
      "icon": null
+    }
+   ]
+  },
+  "settings": {
+   "look": "cards",
+   "alerts": [
+    {
+     "key": "daily_reminder",
+     "hidden": false,
+     "title": {
+      "en": "Study reminders",
+      "ar": "تذكيرات الدراسة",
+      "tr": "Çalışma hatırlatmaları"
+     },
+     "line": {
+      "en": "A nudge on days you haven’t studied.",
+      "ar": "تنبيه في الأيام التي لم تدرس فيها.",
+      "tr": "Çalışmadığın günlerde küçük bir hatırlatma."
+     }
     },
     {
-     "key": "notifications",
+     "key": "announcements",
+     "hidden": false,
+     "title": {
+      "en": "Live session alerts",
+      "ar": "تنبيهات الجلسات المباشرة",
+      "tr": "Canlı oturum uyarıları"
+     },
+     "line": {
+      "en": "Before a live session starts.",
+      "ar": "قبل بدء الجلسة المباشرة.",
+      "tr": "Canlı bir oturum başlamadan önce."
+     }
+    },
+    {
+     "key": "new_lessons",
      "hidden": true,
-     "label": {},
-     "icon": null
+     "title": {},
+     "line": {}
+    }
+   ]
+  },
+  "search": {
+   "suggestions": [
+    {
+     "en": "OSCE",
+     "ar": "OSCE",
+     "tr": "OSCE"
+    },
+    {
+     "en": "Technical",
+     "ar": "تقني",
+     "tr": "Teknik"
+    },
+    {
+     "en": "Endodontics",
+     "ar": "علاج الجذور",
+     "tr": "Endodonti"
     }
    ]
   },
@@ -188,7 +332,8 @@
   },
   "looks": {
    "catalog": "sheet",
-   "my_courses": "sheet"
+   "my_courses": "sheet",
+   "notifications": "grouped"
   },
   "system": {
    "look": "band",

@@ -38,7 +38,10 @@ import {
   type SignInLook,
   type SignInStyle,
   type StudioScreens,
+  type SettingsLook,
+  type SearchLook,
 } from "@/lib/studio/screens";
+import { MoreScreensSection } from "./more-screens-section";
 import type { LaunchBrand } from "./launch-preview";
 import { LaunchSection, newLaunch } from "./launch-section";
 // 130.21 The system screens' premium look.
@@ -110,6 +113,11 @@ const ITEM_ICONS: Record<AccountItemKey, IconName> = {
   rides: "local_taxi",
   chat: "chat",
   notifications: "notifications",
+  edit_profile: "badge",
+  password: "key",
+  devices: "devices",
+  language: "translate",
+  appearance: "dark_mode",
   settings: "settings",
   help: "help",
   privacy: "description",
@@ -180,6 +188,10 @@ export function ScreensEditor({
   const [accent, setAccent] = useState<string>(initial?.account_menu?.accent ?? NIGHT_GOLD);
   const [entries, setEntries] = useState<Entry[]>(() => startingEntries(initial?.account_menu?.items));
   const [open, setOpen] = useState<string | null>(null);
+  // 258 C The menu's icons on tiles; Settings' cards; the search page.
+  const [listTiles, setListTiles] = useState(initial?.account_menu?.list === "tiles");
+  const [settingsLook, setSettingsLook] = useState<SettingsLook | null>(initial?.settings ?? null);
+  const [searchLook, setSearchLook] = useState<SearchLook | null>(initial?.search ?? null);
   const [previewLang, setPreviewLang] = useState(languages[0]?.code ?? "en");
   // 119 Every look in light and dark mode: the preview shows either.
   const [previewDark, setPreviewDark] = useState(false);
@@ -231,11 +243,18 @@ export function ScreensEditor({
         ...(header === "night" && accent.toUpperCase() !== NIGHT_GOLD ? { accent: accent.toUpperCase() } : {}),
         items: entries.map(({ uid: _uid, ...e }) => {
           void _uid;
-          return { ...e, label: clean(e.label) };
+          const section = e.section ? clean(e.section) : {};
+          const { section: _s, ...rest } = e;
+          void _s;
+          return { ...rest, label: clean(e.label), ...(Object.keys(section).length ? { section } : {}) };
         }),
+        ...(listTiles ? { list: "tiles" as const } : {}),
       },
+      // 258 C
+      ...(settingsLook ? { settings: { look: "cards" as const, alerts: settingsLook.alerts.map((a) => ({ ...a, title: clean(a.title), line: clean(a.line) })) } } : {}),
+      ...(courses && searchLook ? { search: { suggestions: searchLook.suggestions.map(clean).filter((w) => Object.keys(w).length) } } : {}),
       ...(courses ? { course_card: card, course_page: coursePage } : {}),
-      ...(courses && Object.keys(looks).length ? { looks } : {}),
+      ...(Object.keys(courses ? looks : looks.notifications ? { notifications: looks.notifications } : {}).length ? { looks: courses ? looks : { notifications: looks.notifications } } : {}),
       ...(launchOwn ? { launch: { ...launch, title: clean(launch.title), subtitle: clean(launch.subtitle) } } : {}),
       // 130.21
       ...(system ? { system } : {}),
@@ -244,7 +263,7 @@ export function ScreensEditor({
       // 131.25
       ...(store && checkout ? { checkout } : {}),
     }),
-    [look, header, accent, entries, courses, card, coursePage, looks, launch, launchOwn, system, courseLook, store, checkout],
+    [look, header, accent, entries, listTiles, settingsLook, searchLook, courses, card, coursePage, looks, launch, launchOwn, system, courseLook, store, checkout],
   );
 
   const move = (index: number, by: number) =>
@@ -557,6 +576,14 @@ export function ScreensEditor({
               </div>
             </fieldset>
           ) : null}
+          {/* 258 C The entries' icons on soft tiles, the groups' headings in small capitals. */}
+          <label className="flex items-start gap-2 text-sm">
+            <input type="checkbox" data-menu-list="tiles" className="mt-1" checked={listTiles} onChange={(e) => setListTiles(e.target.checked)} />
+            <span>
+              <span className="font-semibold">{t("studio.menuListTiles")}</span>
+              <span className="block text-muted">{t("studio.menuListTilesHint")}</span>
+            </span>
+          </label>
           <p className="m-0 text-sm text-muted">{t("studio.menuNote")}</p>
           <ol className="m-0 flex list-none flex-col gap-2 p-0">
             {entries.map((e, i) => {
@@ -596,6 +623,19 @@ export function ScreensEditor({
                             onChange={(ev) => patch(e.uid, { label: { ...e.label, [l.code]: ev.target.value } })}
                           />
                           <ScreenTextState texts={e.label} lang={l.code} />
+                        </label>
+                      ))}
+                      {/* 258 C A heading that starts a group at this entry. */}
+                      {languages.map((l) => (
+                        <label key={`section-${l.code}`} className="flex flex-col gap-1 text-sm">
+                          <span className="font-semibold">{t("studio.itemSectionIn", { language: l.name })}</span>
+                          <input
+                            data-entry-section={`${e.key}-${l.code}`}
+                            className="h-10 rounded-[10px] border border-line-strong px-3"
+                            maxLength={SCREEN_LIMITS.label}
+                            value={e.section?.[l.code] ?? ""}
+                            onChange={(ev) => patch(e.uid, { section: { ...(e.section ?? {}), [l.code]: ev.target.value } })}
+                          />
                         </label>
                       ))}
                       <label className="flex flex-col gap-1 text-sm">
@@ -682,7 +722,7 @@ export function ScreensEditor({
             </div>
             <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
               <legend className="sr-only">{t("studio.looksTitle")}</legend>
-              {(Object.keys(SCREEN_LOOKS) as ScreenLookKey[]).map((key) => (
+              {(Object.keys(SCREEN_LOOKS) as ScreenLookKey[]).filter((key) => key !== "notifications").map((key) => (
                 <label key={key} className="flex items-center gap-2 text-sm">
                   <input
                     type="checkbox"
@@ -731,6 +771,9 @@ export function ScreensEditor({
             </fieldset>
           </section>
         ) : null}
+
+        {/* 258 C Settings' cards, the notifications' groups and the search page. */}
+        <MoreScreensSection languages={languages} courses={!!courses} settings={settingsLook} onSettings={setSettingsLook} looks={looks} onLooks={setLooks} search={searchLook} onSearch={setSearchLook} />
 
         {courses ? (
           <section aria-labelledby="h-course-card" className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-5 sm:p-6">

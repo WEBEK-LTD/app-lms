@@ -1,6 +1,7 @@
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import type { StudioHeader } from "@/lib/pages/types";
 import type { SystemLook, SystemScreenKey } from "@/lib/studio/premium-chrome";
+import type { SettingsLook } from "@/lib/studio/screens";
 import { chromeWords, type ChromeWords } from "@/lib/studio/premium-chrome-words";
 import { alpha, appPalette, mix } from "./app-screens";
 
@@ -398,6 +399,89 @@ export interface SystemScreenProps {
   /** Under the page's header the screen's own title isn't shown. */
   hidesTitle: boolean;
   top: number;
+  /** 258 C Settings as picture cards (Studio › Screens), and the notifications in New and Earlier. */
+  settingsLook?: SettingsLook | null;
+  grouped?: boolean;
+}
+
+/** 258 C Settings' cards, as mobile/lib/modules/shared/account/settings_cards.dart draws them. */
+function SettingsCards({ t, look, lang }: { t: Tone; look: SettingsLook; lang: string }) {
+  const { p, w } = t;
+  const c = w.cards;
+  const kicker = (text: string) => <span style={{ paddingInline: 2, fontSize: 11.5, fontWeight: 800, letterSpacing: "0.12em", textTransform: "uppercase", color: p.textSecondary }}>{text}</span>;
+  const tick = (on: boolean) => (
+    <span style={{ width: 22, height: 22, borderRadius: 11, flex: "none", display: "flex", alignItems: "center", justifyContent: "center", background: on ? p.primary : "transparent", border: on ? "none" : `1.5px solid ${p.border}` }}>{on ? <Icon name="check" size={15} color={p.onPrimary} /> : null}</span>
+  );
+  const box = (on: boolean): CSSProperties => ({ flex: 1, minWidth: 0, borderRadius: 16, background: p.surface, border: on ? `2px solid ${p.primary}` : `1px solid ${p.border}`, padding: on ? 13 : 14, boxSizing: "border-box", display: "flex", flexDirection: "column", gap: 8 });
+  const ar = lang === "ar";
+  const mode = (kind: "light" | "dark" | "auto") => {
+    const night = "#0C2742";
+    const face = (dark: boolean) => (
+      <span style={{ flex: 1, display: "flex", flexDirection: "column", gap: 4, padding: 6, background: dark ? night : "#F2F5F8" }}>
+        <span style={{ height: 12, borderRadius: 4, background: dark ? "#1B3A5C" : night }} />
+        <span style={{ height: 3, width: "60%", borderRadius: 2, background: dark ? "#FFFFFF" : night }} />
+        <span style={{ height: 3, width: "40%", borderRadius: 2, background: "#C7D0DA" }} />
+        <span style={{ height: 5, width: "45%", borderRadius: 3, background: t.accent }} />
+      </span>
+    );
+    const on = kind === (p.dark ? "dark" : "light");
+    return (
+      <div key={kind} data-settings-card={kind} style={box(on)}>
+        <span style={{ height: 58, borderRadius: 10, overflow: "hidden", display: "flex", border: `1px solid ${p.border}` }}>{kind === "auto" ? [face(false), face(true)].map((f, i) => <span key={i} style={{ flex: 1, display: "flex" }}>{f}</span>) : face(kind === "dark")}</span>
+        <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
+          <b style={{ fontSize: 13, fontWeight: 600, color: p.text }}>{c[kind]}</b>
+          {tick(on)}
+        </span>
+      </div>
+    );
+  };
+  const alerts = look.alerts.filter((a) => !a.hidden);
+  return (
+    <div style={{ padding: "8px 18px 28px", display: "flex", flexDirection: "column", gap: 12 }}>
+      {kicker(c.language)}
+      <div style={{ display: "flex", gap: 10 }}>
+        {[
+          ["Aa", c.english, !ar],
+          ["أب", c.arabic, ar],
+        ].map(([glyph, name, on]) => (
+          <div key={String(name)} data-settings-card="language" style={box(on as boolean)}>
+            <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <b style={{ fontSize: 30, fontWeight: 700, color: on ? p.text : p.textSecondary }}>{glyph}</b>
+              {tick(on as boolean)}
+            </span>
+            <span style={{ fontSize: 13, fontWeight: 600, color: p.text }}>{name}</span>
+          </div>
+        ))}
+      </div>
+      <span style={{ height: 6 }} />
+      {kicker(c.appearance)}
+      <div style={{ display: "flex", gap: 8 }}>{(["light", "dark", "auto"] as const).map(mode)}</div>
+      {alerts.length ? (
+        <>
+          <span style={{ height: 6 }} />
+          {kicker(c.notifications)}
+          <div style={{ background: p.surface, borderRadius: 18, border: `1px solid ${p.border}`, padding: "4px 16px" }}>
+            {alerts.map((a, i) => {
+              const title = a.title[lang] || Object.values(a.title)[0] || c.alerts[a.key];
+              const line = a.line[lang] || Object.values(a.line)[0] || null;
+              return (
+                <div key={a.key} style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 0", borderTop: i ? `1px solid ${p.divider}` : undefined }}>
+                  <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 2 }}>
+                    <b style={{ fontSize: 14.5, fontWeight: 600, color: p.text }}>{title}</b>
+                    {line ? <span style={{ fontSize: 12.5, color: p.textSecondary }}>{line}</span> : null}
+                  </span>
+                  <span aria-hidden="true" style={{ width: 46, height: 28, borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "flex-end", padding: 3, boxSizing: "border-box", background: t.accent }}>
+                    <span style={{ width: 22, height: 22, borderRadius: 11, background: "#FFFFFF" }} />
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </>
+      ) : null}
+      <span style={{ marginTop: 8, textAlign: "center", fontSize: 12, color: p.textSecondary }}>{c.version}</span>
+    </div>
+  );
 }
 
 /** 130.21 One of the app's system screens in its premium look, as the app draws it. */
@@ -442,7 +526,9 @@ export function SystemScreen(props: SystemScreenProps) {
       );
       break;
     case "settings":
-      body = (
+      body = props.settingsLook ? (
+        <SettingsCards t={t} look={props.settingsLook} lang={props.lang} />
+      ) : (
         <div style={{ padding: "8px 16px 28px", display: "flex", flexDirection: "column", gap: 16 }}>
           <Group t={t} title={w.preferences}>
             {[<Row key="l" t={t} icon="language" i={2} title={w.rows.language} value={w.languageName} />, <Row key="d" t={t} icon="dark_mode" i={3} title={w.rows.darkMode} end={<Toggle on={p.dark} t={t} />} />, <Row key="n" t={t} icon="notifications" i={1} title={w.rows.notifications} end={<Toggle on t={t} />} />]}
@@ -457,8 +543,14 @@ export function SystemScreen(props: SystemScreenProps) {
     case "notifications":
       body = (
         <div style={{ padding: "8px 16px 28px", display: "flex", flexDirection: "column", gap: 10 }}>
-          <span style={{ paddingInline: 6, fontSize: 12.5, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: p.textSecondary }}>{w.today}</span>
           {w.notes.map(([head, text], i) => (
+            <Fragment key={i}>
+            {i === 0 || (props.grouped && i === 2) ? (
+              // 258 C In groups: the new ones under New, the rest under Earlier.
+              <span data-notes-group={props.grouped ? (i ? "earlier" : "new") : undefined} style={{ paddingInline: 6, marginTop: i ? 10 : 0, fontSize: 12.5, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: props.grouped && !i ? t.accent : p.textSecondary }}>
+                {props.grouped ? (i ? w.cards.earlier : w.cards.newer) : w.today}
+              </span>
+            ) : null}
             <div key={i} style={{ ...cardStyle(t), display: "flex", gap: 12, padding: 14, alignItems: "flex-start" }}>
               <span style={{ width: 40, height: 40, borderRadius: 14, flex: "none", display: "flex", alignItems: "center", justifyContent: "center", background: alpha(tint(t, i), p.dark ? 0.22 : 0.13) }}>
                 <Icon name={["local_shipping", "waving_hand", "local_offer"][i]!} size={21} color={tint(t, i)} fill />
@@ -467,8 +559,9 @@ export function SystemScreen(props: SystemScreenProps) {
                 <b style={{ fontSize: 15, fontWeight: 700, color: p.text }}>{head}</b>
                 <span style={{ fontSize: 13.5, color: p.textSecondary }}>{text}</span>
               </span>
-              {i === 0 ? <span style={{ width: 9, height: 9, borderRadius: 5, background: t.accent, marginTop: 6 }} /> : null}
+              {i === 0 || (props.grouped && i === 1) ? <span style={{ width: 9, height: 9, borderRadius: 5, background: t.accent, marginTop: 6 }} /> : null}
             </div>
+            </Fragment>
           ))}
         </div>
       );

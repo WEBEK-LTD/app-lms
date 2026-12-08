@@ -243,6 +243,12 @@ const symbolsByName = <String, IconData>{
   'cable': Symbols.cable_rounded,
   'photo_camera_back': Symbols.photo_camera_back_rounded,
   'filter_list': Symbols.filter_list_rounded,
+  // 258 C Bedo Pro's account entries.
+  'contrast': Symbols.contrast_rounded,
+  'shield_lock': Symbols.shield_lock_rounded,
+  'gavel': Symbols.gavel_rounded,
+  'badge': Symbols.badge_rounded,
+  'translate': Symbols.translate_rounded,
 };
 
 /// Shown for a name the app doesn't have.

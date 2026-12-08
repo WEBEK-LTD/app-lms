@@ -203,4 +203,54 @@ class StudioScreens121Test extends TestCase {
 		$sheet = Studio_Screens::of_status( array( 'screens' => array( 'looks' => array( 'catalog' => 'sheet' ) ) ) );
 		$this->assertSame( array( 'catalog' => 'sheet' ), $sheet['looks'] );
 	}
+
+	public function test_keeps_the_settings_cards_the_menu_groups_the_grouped_notifications_and_the_search_page() {
+		$out = Studio_Screens::of_status(
+			array(
+				'screens' => array(
+					'account_menu' => array(
+						'header' => 'ledger',
+						'list'   => 'tiles',
+						'items'  => array(
+							array(
+								'key'     => 'my_courses',
+								'hidden'  => false,
+								'section' => array( 'en' => 'Learning' ),
+							),
+							array(
+								'key'    => 'devices',
+								'hidden' => false,
+							),
+						),
+					),
+					'looks'        => array( 'notifications' => 'grouped' ),
+					'settings'     => array(
+						'look'   => 'cards',
+						'alerts' => array(
+							array(
+								'key'    => 'daily_reminder',
+								'hidden' => false,
+								'title'  => array( 'en' => 'Study reminders' ),
+								'line'   => array( 'en' => 'A nudge.' ),
+							),
+							array(
+								'key'    => 'daily_reminder',
+								'hidden' => true,
+							),
+							array( 'key' => 'nope' ),
+						),
+					),
+					'search'       => array( 'suggestions' => array( array( 'en' => 'OSCE' ), array( 'en' => '' ) ) ),
+				),
+			)
+		);
+		$this->assertSame( 'tiles', $out['account_menu']['list'] );
+		$this->assertSame( array( 'en' => 'Learning' ), $out['account_menu']['items'][0]['section'] );
+		$this->assertArrayNotHasKey( 'section', $out['account_menu']['items'][1] );
+		$this->assertSame( 'devices', $out['account_menu']['items'][1]['key'] );
+		$this->assertSame( array( 'notifications' => 'grouped' ), $out['looks'] );
+		$this->assertCount( 1, $out['settings']['alerts'] );
+		$this->assertSame( array( 'en' => 'Study reminders' ), $out['settings']['alerts'][0]['title'] );
+		$this->assertSame( array( array( 'en' => 'OSCE' ) ), $out['search']['suggestions'] );
+	}
 }
