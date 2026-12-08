@@ -348,6 +348,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
             : null,
         studio: studio,
         courseTitle: course?.title,
+        courseImage: course?.imageUrl,
         lesson: lesson,
         download: download,
         subtitle: subtitle,
@@ -626,9 +627,13 @@ class _VideoLesson extends ConsumerStatefulWidget {
     this.premium,
     this.studio,
     this.courseTitle,
+    this.courseImage,
   });
 
   final Lesson lesson;
+
+  /// 258 C The poster's picture when the video has none.
+  final String? courseImage;
 
   /// 130.52 Studio's course screens' look: the player full width on black
   /// (`cinema`) or in a rounded frame on the page (`framed`).
@@ -672,9 +677,12 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
     final premium = widget.premium;
     final gold = Theme.of(context).colorScheme.secondary;
 
+    // 258 B/C The ledger's close bar above takes the top and closes it.
+    final ledger = widget.studio?.lesson.layout == LessonLayout.ledger;
     final player = ColoredBox(
       color: BrandColors.midnight,
       child: SafeArea(
+        top: !ledger,
         bottom: false,
         child: LessonVideoPlayer(
           key: ValueKey('video-${lesson.id}'),
@@ -685,7 +693,12 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
           captured: widget.captured,
           onProgress: widget.onProgress,
           onEnded: widget.onEnded,
-          overlay: premium != null
+          // 258 C The picture and a large play button until it plays.
+          posterStart: widget.studio?.lesson.posterStart ?? false,
+          posterFallback: widget.courseImage,
+          overlay: ledger
+              ? null
+              : premium != null
               ? IconButton(
                   key: const ValueKey('lesson-close'),
                   tooltip: l10n.back,

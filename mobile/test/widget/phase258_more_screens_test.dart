@@ -86,6 +86,18 @@ void main() {
     expect(none.settings, isNull);
     expect(none.has(ScreenLookKey.notificationsGrouped), isFalse);
     expect(none.search, isNull);
+    // The lesson's picture until it plays.
+    expect(
+      CourseScreensLook.tryParse({
+        'look': 'index',
+        'lesson': {'start': 'poster'},
+      })!.lesson.posterStart,
+      isTrue,
+    );
+    expect(
+      CourseScreensLook.tryParse({'look': 'index'})!.lesson.posterStart,
+      isFalse,
+    );
   });
 
   Future<TestApp> open(WidgetTester tester, String location) async {

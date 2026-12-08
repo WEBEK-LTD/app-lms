@@ -592,7 +592,15 @@ function Lesson({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
   const share = Math.round((done / total) * 100);
   const player = (
     <div data-course-player={d.lesson.player} style={{ position: "relative", aspectRatio: "16 / 9", background: "linear-gradient(180deg,#1A1636,#3A2A62 55%,#15122A)", borderRadius: cinema ? 0 : 22, overflow: "hidden", boxShadow: cinema ? undefined : `0 12px 28px ${alpha(k.accent, 0.22)}` }}>
-      {entry?.imageUrl ? <Photo url={entry.imageUrl} k={k} seed={0} style={{ position: "absolute", inset: 0, opacity: 0.55 }} /> : null}
+      {entry?.imageUrl ? <Photo url={entry.imageUrl} k={k} seed={0} style={{ position: "absolute", inset: 0, opacity: d.lesson.start === "poster" ? 1 : 0.55 }} /> : null}
+      {d.lesson.start === "poster" ? (
+        // 258 C The picture with a large white play button until it plays.
+        <span data-course-poster="" style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <span style={{ width: 58, height: 58, borderRadius: "50%", background: "#FFFFFF", boxShadow: "0 0 0 7px rgba(255,255,255,.25)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+            <I name="play_arrow" size={32} fill color="#0A1626" />
+          </span>
+        </span>
+      ) : (
       <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 26, color: "#FFFFFF" }}>
         <I name="replay_10" size={24} />
         <span style={{ ...glass(28), width: 56, height: 56, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
@@ -600,6 +608,7 @@ function Lesson({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
         </span>
         <I name="forward_10" size={24} />
       </span>
+      )}
       <span style={{ position: "absolute", insetInline: 14, bottom: 12, display: "flex", gap: 3 }}>
         {[0, 1, 2, 3, 4, 5].map((i) => (
           <span key={i} style={{ flex: 1, height: 3, borderRadius: 3, background: i < 2 ? k.accent : i === 2 ? `linear-gradient(90deg, ${k.accent} 40%, rgba(255,255,255,.35) 40%)` : "rgba(255,255,255,.35)" }} />

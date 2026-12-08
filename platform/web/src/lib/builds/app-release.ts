@@ -159,7 +159,9 @@ export const CLIENT_APP_RELEASE = 18;
  *    profile, the password, the devices, the language, the appearance);
  *    Settings as picture cards (`settings`); the notifications under New and
  *    Earlier (`looks.notifications`); the academy's search page with words
- *    to try (`search`).
+ *    to try (`search`); the lesson's picture with a large play button until
+ *    it plays (`courses.lesson.start` `poster`), the ledger lesson's quieter
+ *    headings.
  */
 
 /** Builds made before 138 count as this release, so shipping 138 rebuilds nothing by itself. */

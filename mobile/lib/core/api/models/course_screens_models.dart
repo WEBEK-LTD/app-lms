@@ -138,9 +138,14 @@ class LessonDesign {
     required this.progress,
     this.hide = const {},
     this.layout = LessonLayout.look,
+    this.posterStart = false,
   });
 
   final LessonLayout layout;
+
+  /// 258 C Before the student plays it, the lesson's picture (else the
+  /// course's photo) with a large white play button.
+  final bool posterStart;
 
   final LessonPlayer player;
   final LessonProgress progress;
@@ -250,6 +255,7 @@ class CourseScreensLook {
         layout: l['layout'] == 'ledger'
             ? LessonLayout.ledger
             : LessonLayout.look,
+        posterStart: l['start'] == 'poster',
       ),
       myCourses: MyCoursesDesign(
         layout:

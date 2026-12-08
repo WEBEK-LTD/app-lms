@@ -802,7 +802,7 @@ export const BEDO_PROJECT: TemplateProject = {
         buttons: "flat",
         page: { hero: "sheet", bar: "solid", text: "muted", hide: ["teacher", "reviews"] },
         // 258 B The lesson as the academy's: a close bar, the kicker over its name, an outlined Mark as done, Previous and Next at the foot.
-        lesson: { layout: "ledger", player: "cinema", progress: "segments", hide: ["notes", "resources", "up_next"] },
+        lesson: { layout: "ledger", start: "poster", player: "cinema", progress: "segments", hide: ["notes", "resources", "up_next"] },
         // 258 B The academy's own words for them (custom-apps/bedo-pro strings).
         words: {
           about: { en: "About this course", ar: "عن هذه الدورة", tr: "Bu kurs hakkında" },

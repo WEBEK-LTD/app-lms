@@ -1077,6 +1077,7 @@ class _LedgerLesson extends StatelessWidget {
                   html: lesson.html!,
                   title: lesson.title,
                   color: p.textSecondary,
+                  lightHeadings: true,
                 ),
               ],
             ],

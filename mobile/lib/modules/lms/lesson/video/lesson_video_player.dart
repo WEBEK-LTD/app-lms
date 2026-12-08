@@ -41,7 +41,14 @@ class LessonVideoPlayer extends ConsumerStatefulWidget {
     this.onProgress,
     this.onEnded,
     this.overlay,
+    this.posterStart = false,
+    this.posterFallback,
   });
+
+  /// 258 C Until the student plays it: the poster (else [posterFallback])
+  /// with a large white play button (`courses.lesson.start` `poster`).
+  final bool posterStart;
+  final String? posterFallback;
 
   final Video video;
 
@@ -72,6 +79,9 @@ class _LessonVideoPlayerState extends ConsumerState<LessonVideoPlayer> {
   bool _reloaded = false;
   bool _ended = false;
   bool _wasPlaying = false;
+
+  /// 258 C The student pressed the poster's play button.
+  bool _started = false;
   Duration _lastPosition = Duration.zero;
   late final ValueNotifier<bool> _captured = ValueNotifier(widget.captured);
 
@@ -270,6 +280,55 @@ class _LessonVideoPlayerState extends ConsumerState<LessonVideoPlayer> {
         video: widget.video,
         hosted: hosted,
         hideBranding: hideBranding,
+      );
+    } else if (widget.posterStart && !_started && _error == null) {
+      // 258 C The picture and a large play button until the student plays.
+      final poster = (widget.video.posterUrl?.isNotEmpty ?? false)
+          ? widget.video.posterUrl
+          : widget.posterFallback;
+      video = Semantics(
+        button: true,
+        label: context.l10n.playVideo,
+        excludeSemantics: true,
+        child: GestureDetector(
+          key: const ValueKey('lesson-poster-start'),
+          behavior: HitTestBehavior.opaque,
+          onTap: () {
+            setState(() => _started = true);
+            unawaited(_controller?.play());
+          },
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              if (poster != null && poster.isNotEmpty)
+                AppNetworkImage(url: poster, fit: BoxFit.cover),
+              ColoredBox(color: Colors.black.withValues(alpha: 0.12)),
+              Center(
+                child: Container(
+                  width: 74,
+                  height: 74,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.white.withValues(alpha: 0.25),
+                        spreadRadius: 8,
+                      ),
+                    ],
+                  ),
+                  alignment: Alignment.center,
+                  child: const AppIcon(
+                    AppIcons.play,
+                    size: 40,
+                    filled: true,
+                    color: BrandColors.midnight,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       );
     } else if (_error != null) {
       video = VideoMessage(

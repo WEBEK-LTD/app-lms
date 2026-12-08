@@ -50,6 +50,8 @@ class Studio_Screens {
 			'player'   => array( 'cinema', 'framed' ),
 			'progress' => array( 'bar', 'segments', 'ring' ),
 			'layout'   => array( 'ledger' ),
+			// 258 C The picture with a large play button until it plays.
+			'start'    => array( 'poster' ),
 		),
 		'my_courses' => array(
 			'layout'   => array( 'grid', 'list' ),

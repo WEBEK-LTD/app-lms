@@ -100,6 +100,8 @@ export interface CoursePageDesign {
 export interface LessonDesign {
   /** 258 B `ledger`: a close bar with the course's name over the player, the kicker, the lesson's name, an outlined Mark as done, its words, Previous and Next pinned at the foot. */
   layout?: "ledger";
+  /** 258 C `poster`: before the student plays it, the lesson's picture (else the course's photo) with a large white play button; the controls once it plays. */
+  start?: "poster";
   player?: LessonPlayer;
   progress?: LessonProgress;
   hide: LessonPart[];
@@ -175,7 +177,7 @@ export interface ResolvedCourseScreens {
   accent: string | null;
   card: { layout: CourseCardLayout; ratio: CourseCardRatio; scrim: number; radius: number; hide: CourseCardPart[] };
   page: { hero: CoursePageHero; bar: CoursePageBar; hide: CoursePagePart[]; cta: CourseTexts };
-  lesson: { player: LessonPlayer; progress: LessonProgress; hide: LessonPart[] };
+  lesson: { player: LessonPlayer; progress: LessonProgress; hide: LessonPart[]; start?: "poster" };
   my_courses: { layout: MyCoursesLayout; progress: MyCoursesProgress; hide: MyCoursesPart[]; headline: CourseTexts };
 }
 
@@ -192,7 +194,7 @@ export function resolveCourseScreens(c: CourseScreens): ResolvedCourseScreens {
       hide: c.card?.hide ?? [],
     },
     page: { hero: c.page?.hero ?? d.page.hero, bar: c.page?.bar ?? d.page.bar, hide: c.page?.hide ?? [], cta: c.page?.cta ?? {} },
-    lesson: { player: c.lesson?.player ?? d.lesson.player, progress: c.lesson?.progress ?? d.lesson.progress, hide: c.lesson?.hide ?? [] },
+    lesson: { player: c.lesson?.player ?? d.lesson.player, progress: c.lesson?.progress ?? d.lesson.progress, hide: c.lesson?.hide ?? [], ...(c.lesson?.start ? { start: c.lesson.start } : {}) },
     my_courses: { layout: c.my_courses?.layout ?? d.my_courses.layout, progress: c.my_courses?.progress ?? d.my_courses.progress, hide: c.my_courses?.hide ?? [], headline: c.my_courses?.headline ?? {} },
   };
 }
@@ -315,6 +317,7 @@ export function parseCourseScreens(value: unknown, problems: string[]): CourseSc
     if (player) lesson.player = player;
     if (progress) lesson.progress = progress;
     if (l.layout === "ledger") lesson.layout = "ledger";
+    if (l.start === "poster") lesson.start = "poster";
     out.lesson = lesson;
   }
   const m = record(v.my_courses);

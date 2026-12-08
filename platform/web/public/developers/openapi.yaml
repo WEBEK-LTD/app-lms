@@ -13532,6 +13532,7 @@ components:
                   type: object
                   properties:
                     layout: { type: string, enum: [ledger], description: "258 B A close bar with the course's name over the player, the kicker, the lesson's name, an outlined Mark as done, its words, Previous and Next pinned at the foot." }
+                    start: { type: string, enum: [poster], description: "258 C Before the student plays it, the lesson's picture (else the course's photo) with a large white play button; the controls once it plays." }
                     player: { type: string, enum: [cinema, framed] }
                     progress: { type: string, enum: [bar, segments, ring] }
                     hide:
