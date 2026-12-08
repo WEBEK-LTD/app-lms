@@ -10,23 +10,36 @@ import '../../core/theme/type.dart';
 import '../../widgets/backdrop.dart';
 import '../../widgets/kit.dart';
 
-/// The academy's exam pages, opened inside the app (never as a visible link).
+/// The academy's pages the app opens inside itself (never as a visible link):
+/// the exam pages, and the legal, contact and help pages. The addresses are
+/// the live site's own (checked against australiandentalacademy.com); in
+/// Arabic the app opens the site's Arabic page (`/ar/…`).
 enum ExamPage {
-  mock('https://australiandentalacademy.com/mock_exam/', ownSite: true),
-  results('https://australiandentalacademy.com/dashboard/my-past-results', ownSite: true),
-  lectures('https://australiandentalacademy.com/dashboard/free_lectures', ownSite: true),
-  verification('https://verificationacademy.com.tr/', ownSite: false),
-  // The academy's own pages for the account's legal and contact links.
-  privacy('https://australiandentalacademy.com/privacy-policy/', ownSite: true),
-  terms('https://australiandentalacademy.com/terms-and-conditions/', ownSite: true),
-  contact('https://australiandentalacademy.com/contact/', ownSite: true),
-  about('https://australiandentalacademy.com/about/', ownSite: true);
+  mock('/mock_exam/'),
+  results('/dashboard/my-past-results/'),
+  lectures('/dashboard/free_lectures/'),
+  verification('https://verificationacademy.com.tr/'),
+  privacy('/privacy-policy/'),
+  terms('/terms-and-conditions/'),
+  cookies('/cookie-policy/'),
+  contact('/contact/'),
+  about('/about/'),
+  faq('/faq/'),
+  // The site's public account deletion page: the web route the stores ask for.
+  deleteAccount('/account/delete/');
 
-  const ExamPage(this.url, {required this.ownSite});
-  final String url;
+  const ExamPage(this.path);
+
+  /// A path on the academy's site, or (verification) a whole address elsewhere.
+  final String path;
+
+  static const site = 'https://australiandentalacademy.com';
 
   /// The academy's own site: opened signed in, its header and footer hidden.
-  final bool ownSite;
+  bool get ownSite => !path.startsWith('https://');
+
+  /// The page's address in the app's language.
+  String url({required bool arabic}) => ownSite ? '$site${arabic ? '/ar' : ''}$path' : path;
 
   String title(S s) => switch (this) {
     mock => s.mockExam,
@@ -35,8 +48,11 @@ enum ExamPage {
     verification => s.verification,
     privacy => s.privacy,
     terms => s.terms,
+    cookies => s.cookies,
     contact => s.writeToUs,
     about => s.about,
+    faq => s.faqTitle,
+    deleteAccount => s.deleteAccount,
   };
 
   String line(S s) => switch (this) {
@@ -46,8 +62,11 @@ enum ExamPage {
     verification => s.verificationLine,
     privacy => s.privacyLine,
     terms => s.legal,
+    cookies => s.legal,
     contact => s.helpLine,
     about => s.aboutLine,
+    faq => s.helpLine,
+    deleteAccount => s.deleteWebLine,
   };
 }
 

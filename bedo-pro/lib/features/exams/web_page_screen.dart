@@ -47,7 +47,8 @@ class _WebPageScreenState extends ConsumerState<WebPageScreen> {
 
   Future<void> _open() async {
     final page = widget.which;
-    final uri = page.ownSite ? await ref.read(repositoryProvider).signedInPage(Uri.parse(page.url)) : Uri.parse(page.url);
+    final address = Uri.parse(page.url(arabic: ref.read(settingsProvider).locale.languageCode == 'ar'));
+    final uri = page.ownSite ? await ref.read(repositoryProvider).signedInPage(address) : address;
     final c = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setNavigationDelegate(
@@ -77,7 +78,7 @@ class _WebPageScreenState extends ConsumerState<WebPageScreen> {
     final s = context.s;
     final t = context.type;
     final top = MediaQuery.paddingOf(context).top;
-    final host = Uri.parse(widget.which.url).host.replaceFirst('www.', '');
+    final host = Uri.parse(widget.which.url(arabic: context.type.arabic)).host.replaceFirst('www.', '');
     final loading = _progress > 0 && _progress < 1;
     return Scaffold(
       body: Column(

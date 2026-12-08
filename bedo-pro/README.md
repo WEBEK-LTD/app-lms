@@ -29,6 +29,16 @@ Yallapp app uses (`docs/api/openapi.yaml` in this repository):
 Part 1 and Part 2 are found from the academy's course categories (their
 names say Part 1 / Part 2).
 
+## The academy's pages in the app
+
+Opened inside the app, signed in on the academy's own site, in the app's
+language (`/ar/…` in Arabic): mock exam `/mock_exam/`, past results
+`/dashboard/my-past-results/`, free lectures `/dashboard/free_lectures/`,
+privacy `/privacy-policy/`, terms `/terms-and-conditions/`, cookies
+`/cookie-policy/`, contact `/contact/`, about `/about/`, FAQ `/faq/`, and the
+public account deletion page `/account/delete/` (the in-app delete is
+`DELETE /me`). ID verification opens https://verificationacademy.com.tr/.
+
 ## What the app never shows
 
 No price, cart, checkout, payment, order, membership, points, wishlist or

@@ -349,6 +349,8 @@ class PrivacyScreen extends ConsumerWidget {
               _LinkRow(icon: Symbols.policy_rounded, label: s.privacy, onTap: () => context.push('/page/${ExamPage.privacy.name}')),
               Divider(height: 1, indent: 62, color: p.line),
               _LinkRow(icon: Symbols.gavel_rounded, label: s.terms, onTap: () => context.push('/page/${ExamPage.terms.name}')),
+              Divider(height: 1, indent: 62, color: p.line),
+              _LinkRow(icon: Symbols.cookie_rounded, label: s.cookies, onTap: () => context.push('/page/${ExamPage.cookies.name}')),
             ],
           ),
         ),
@@ -378,6 +380,17 @@ class PrivacyScreen extends ConsumerWidget {
             ),
           ),
         ],
+        // The web route the stores ask for: the site's own deletion page, open to anyone.
+        const SizedBox(height: Space.l),
+        Container(
+          decoration: cardDecoration(p, radius: Corner.panel),
+          child: _LinkRow(
+            icon: Symbols.public_rounded,
+            label: s.deleteWeb,
+            line: s.deleteWebLine,
+            onTap: () => context.push('/page/${ExamPage.deleteAccount.name}'),
+          ),
+        ),
       ],
     );
   }
@@ -492,6 +505,8 @@ class HelpScreen extends StatelessWidget {
               _LinkRow(icon: Symbols.mail_rounded, label: s.writeToUs, line: s.contactPage, onTap: () => context.push('/page/${ExamPage.contact.name}')),
               Divider(height: 1, indent: 62, color: p.line),
               _LinkRow(icon: Symbols.info_rounded, label: s.about, line: s.aboutLine, onTap: () => context.push('/page/${ExamPage.about.name}')),
+              Divider(height: 1, indent: 62, color: p.line),
+              _LinkRow(icon: Symbols.help_rounded, label: s.faqTitle, line: s.helpLine, onTap: () => context.push('/page/${ExamPage.faq.name}')),
             ],
           ),
         ),

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:bedo_pro/app.dart';
 import 'package:bedo_pro/core/state.dart';
+import 'package:bedo_pro/features/exams/exams_screen.dart';
 
 /// Every main screen in demo mode, in English and Arabic, by day and by
 /// night, on a small phone and a large one, at the largest text the app
@@ -240,5 +241,17 @@ void main() {
       expect(find.text(text), findsWidgets, reason: '$mode $at');
       expect(tester.takeException(), isNull);
     }
+  });
+
+  test('the academy pages open at the live site addresses, in Arabic under /ar/', () {
+    expect(ExamPage.privacy.url(arabic: false), 'https://australiandentalacademy.com/privacy-policy/');
+    expect(ExamPage.privacy.url(arabic: true), 'https://australiandentalacademy.com/ar/privacy-policy/');
+    expect(ExamPage.cookies.url(arabic: false), 'https://australiandentalacademy.com/cookie-policy/');
+    expect(ExamPage.deleteAccount.url(arabic: false), 'https://australiandentalacademy.com/account/delete/');
+    expect(ExamPage.mock.url(arabic: false), 'https://australiandentalacademy.com/mock_exam/');
+    expect(ExamPage.results.url(arabic: false), 'https://australiandentalacademy.com/dashboard/my-past-results/');
+    expect(ExamPage.lectures.url(arabic: true), 'https://australiandentalacademy.com/ar/dashboard/free_lectures/');
+    expect(ExamPage.verification.url(arabic: true), 'https://verificationacademy.com.tr/');
+    expect(ExamPage.values.where((p) => p.path.contains('refund')), isEmpty);
   });
 }

@@ -315,6 +315,11 @@ class S {
       _('Westmead Dental Academy, about 5 minutes from Parramatta Station.', 'أكاديمية ويستميد لطب الأسنان، على بعد 5 دقائق تقريبًا من محطة باراماتا.');
   String get writeToUs => _('Write to the academy', 'راسل الأكاديمية');
   String get contactPage => _('Contact page', 'صفحة التواصل');
+  String get cookies => _('Cookie policy', 'سياسة ملفات تعريف الارتباط');
+  String get faqTitle => _('FAQ', 'الأسئلة الشائعة');
+  String get deleteWeb => _('Delete on the website', 'الحذف عبر الموقع');
+  String get deleteWebLine =>
+      _('The academy’s account deletion page, if you prefer to ask on the web.', 'صفحة حذف الحساب في الأكاديمية، إن فضّلت الطلب عبر الموقع.');
   String get legal => _('Legal', 'القانونية');
   String get about => _('About Bedo Pro', 'عن بيدو برو');
   String get aboutLine => _(
