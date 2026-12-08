@@ -27,6 +27,9 @@ import '../../rides/data/rides_providers.dart';
 import '../../vendor/data/vendor_providers.dart';
 import '../staff_app.dart';
 import 'account_looks.dart';
+import '../../../core/l10n/language.dart';
+import '../../../core/storage/local_settings.dart';
+import '../../../core/theme/app_look.dart';
 import 'sign_out.dart';
 // 130.21 The account in the project's premium look.
 import '../../../core/widgets/premium_chrome.dart';
@@ -114,6 +117,9 @@ class ProfileScreen extends ConsumerWidget {
         config.features.wishlist ||
         showOrders ||
         downloads;
+    // 258 C Whether the owner's menu lists an entry, shown.
+    bool listed(String key) =>
+        design?.items.any((i) => i.key == key && !i.hidden) ?? false;
     // Each entry the app has here, by its key in `Config.screens.account_menu`.
     final available = <String, _MenuEntry>{
       if ((store && showOrders) || showOrders || purchases)
@@ -187,7 +193,8 @@ class ProfileScreen extends ConsumerWidget {
           () => context.push(Paths.downloads),
           value: savedBytes > 0 ? formatBytes(savedBytes) : null,
         ),
-      if (lms && !learningShown)
+      // 258 C Or where the owner lists it (Bedo Pro's My learning).
+      if (lms && (!learningShown || listed('my_courses')))
         'my_courses': _MenuEntry(
           AppIcons.myCourses,
           context.l10n.tabMyCourses,
@@ -247,6 +254,49 @@ class ProfileScreen extends ConsumerWidget {
         context.l10n.notifications,
         () => context.push(Paths.notifications),
       ),
+      // 258 C The account's pages and the app's choices, only where the
+      // owner lists them.
+      if (listed('edit_profile') && user != null)
+        'edit_profile': _MenuEntry(
+          AppIcons.edit,
+          context.l10n.editProfile,
+          () => context.push(Paths.editProfile),
+        ),
+      if (listed('password') &&
+          user != null &&
+          config.auth.passwordSignIn != null)
+        'password': _MenuEntry(
+          AppIcons.lock,
+          context.l10n.changePassword,
+          () => context.push(Paths.changePassword),
+        ),
+      if (listed('devices') && user != null)
+        'devices': _MenuEntry(
+          AppIcons.devices,
+          context.l10n.registeredDevices,
+          () => context.push(Paths.devices),
+        ),
+      if (listed('language') &&
+          ref.watch(availableLanguagesProvider).length > 1)
+        'language': _MenuEntry(
+          AppIcons.web,
+          context.l10n.language,
+          () => context.push(Paths.settings),
+          value: languageName(ref.watch(appLanguageProvider)),
+        ),
+      if (listed('appearance') && ref.watch(appLookProvider).userCanChangeMode)
+        'appearance': _MenuEntry(
+          AppIcons.appearance,
+          context.l10n.appearance,
+          () => context.push(Paths.settings),
+          value: switch (ref
+              .watch(appLookProvider)
+              .themeModeFor(ref.watch(localSettingsProvider))) {
+            ThemeMode.system => context.l10n.themeSystem,
+            ThemeMode.light => context.l10n.themeLight,
+            ThemeMode.dark => context.l10n.themeDark,
+          },
+        ),
       'settings': _MenuEntry(
         AppIcons.settings,
         context.l10n.settings,
@@ -289,6 +339,7 @@ class ProfileScreen extends ConsumerWidget {
               tileKey: 'account-link-$i',
               icon: symbolByName(item.icon ?? 'link'),
               title: label,
+              section: textFor(item.section, language),
               onTap: slug != null
                   ? () => context.push(Paths.page(slug))
                   : url != null
@@ -307,6 +358,7 @@ class ProfileScreen extends ConsumerWidget {
             title: label,
             icon: item.icon == null ? null : symbolByName(item.icon),
             required: required.contains(item.key),
+            section: textFor(item.section, language),
           ),
         );
       }
@@ -318,10 +370,6 @@ class ProfileScreen extends ConsumerWidget {
       }
       return shown;
     }
-
-    List<Widget> designedTiles(AccountMenuDesign design) => [
-      for (final e in designedEntries(design)) e.tile(),
-    ];
 
     // ——— 130.21 The system screens' premium look: the person on a hero,
     // the quick numbers and the owner's entries in inset cards. ———
@@ -466,13 +514,22 @@ class ProfileScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 18),
             ],
-            if (design != null) ...[
-              SettingsGroup(
-                title: context.l10n.accountAndApp,
-                children: designedTiles(design),
-              ),
-              const SizedBox(height: 18),
-            ],
+            // 258 C Each entry with a heading starts a group; on tiles, the
+            // headings in small capitals.
+            if (design != null)
+              for (final g in accountGroups(
+                designedEntries(design),
+                context.l10n.accountAndApp,
+              )) ...[
+                if (design.tiles)
+                  TiledAccountGroup(title: g.title, entries: g.entries)
+                else
+                  SettingsGroup(
+                    title: g.title,
+                    children: [for (final e in g.entries) e.tile()],
+                  ),
+                const SizedBox(height: 18),
+              ],
             if (design == null &&
                 store &&
                 (showOrders || config.store != null)) ...[
@@ -743,6 +800,7 @@ class _MenuEntry {
     String? title,
     IconData? icon,
     bool required = false,
+    String? section,
   }) => AccountLookEntry(
     key: key,
     tileKey: tileKey,
@@ -751,5 +809,6 @@ class _MenuEntry {
     value: value,
     onTap: onTap,
     required: required,
+    section: section,
   );
 }

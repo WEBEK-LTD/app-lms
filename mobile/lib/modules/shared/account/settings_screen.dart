@@ -22,6 +22,7 @@ import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/common.dart';
 import '../../lms/data/lms_providers.dart';
 import 'account_scaffold.dart';
+import 'settings_cards.dart';
 import 'currency_picker.dart';
 import 'sign_out.dart';
 // 130.21 The language in the project's premium look.
@@ -166,6 +167,154 @@ class SettingsScreen extends ConsumerWidget {
     final restoring = ref.watch(
       storeBillingProvider.select((state) => state.restoring),
     );
+
+    // 258 C Settings as picture cards (Bedo Pro's).
+    final cards = ref.watch(appConfigProvider).screens?.settings;
+    if (cards != null) {
+      final code = Localizations.localeOf(context).languageCode;
+      final names = {
+        'new_lessons': l10n.notifyNewLessons,
+        'announcements': l10n.notifyAnnouncements,
+        'daily_reminder': l10n.notifyDailyReminder,
+      };
+      final owned = [
+        for (final a in cards.alerts)
+          if (names.containsKey(a.key)) a.key,
+      ];
+      final order = [...owned, ...names.keys.where((k) => !owned.contains(k))];
+      final alerts = [
+        if (pushEnabled && lms)
+          for (final key in order)
+            if (!(cards.alerts.where((a) => a.key == key).firstOrNull?.hidden ??
+                false))
+              () {
+                final words = alertWords(
+                  cards.alerts.where((a) => a.key == key).firstOrNull,
+                  code,
+                  names[key]!,
+                );
+                return (
+                  key: key,
+                  title: words.title,
+                  line: words.line,
+                  on: switch (key) {
+                    'new_lessons' => n.newLessons,
+                    'announcements' => n.announcements,
+                    _ => n.dailyReminder,
+                  },
+                  onChanged: (bool v) =>
+                      controller.setNotifications(switch (key) {
+                        'new_lessons' => n.copyWith(newLessons: v),
+                        'announcements' => n.copyWith(announcements: v),
+                        _ => n.copyWith(dailyReminder: v),
+                      }),
+                );
+              }(),
+      ];
+      final config = ref.watch(appConfigProvider);
+      // The account menu has these where the owner lists them.
+      bool inMenu(String key) =>
+          config.screens?.accountMenu?.items.any(
+            (i) => i.key == key && !i.hidden,
+          ) ??
+          false;
+      return AccountScaffold(
+        screen: SystemScreen.settings,
+        title: l10n.settings,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (languages.length > 1) ...[
+              SettingsCardsHeading(l10n.language),
+              LanguageCards(onPick: (code) => changeLanguage(ref, code)),
+              const SizedBox(height: 26),
+            ],
+            if (look.userCanChangeMode) ...[
+              SettingsCardsHeading(l10n.appearance),
+              const AppearanceCards(),
+              const SizedBox(height: 26),
+            ],
+            if (alerts.isNotEmpty) ...[
+              SettingsCardsHeading(l10n.notifications),
+              AlertCards(alerts: alerts),
+              const SizedBox(height: 26),
+            ],
+            if (pushEnabled && !lms) ...[
+              SettingsGroup(
+                title: l10n.notifications,
+                children: [
+                  toggle(
+                    l10n.notifyAnnouncements,
+                    n.announcements,
+                    (v) => controller.setNotifications(
+                      n.copyWith(announcements: v),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 26),
+            ],
+            if (storeBilling) ...[
+              SettingsGroup(
+                title: l10n.storePurchasesGroup,
+                children: [
+                  SettingsTile(
+                    key: const ValueKey('settings-restore-purchases'),
+                    icon: AppIcons.restorePurchases,
+                    title: l10n.storeRestorePurchases,
+                    chevron: false,
+                    onTap: restoring
+                        ? null
+                        : () =>
+                              ref.read(storeBillingProvider.notifier).restore(),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 26),
+            ],
+            // The password and devices, unless the account menu has them;
+            // Delete account here unless Edit profile (in the menu) has it.
+            if (!(inMenu('password') || config.auth.passwordSignIn == null) ||
+                !inMenu('devices') ||
+                !inMenu('edit_profile')) ...[
+              SettingsGroup(
+                title: l10n.security,
+                children: [
+                  if (!inMenu('password') && config.auth.passwordSignIn != null)
+                    SettingsTile(
+                      icon: AppIcons.lock,
+                      title: l10n.changePassword,
+                      onTap: () => context.push(Paths.changePassword),
+                    ),
+                  if (!inMenu('devices'))
+                    SettingsTile(
+                      icon: AppIcons.devices,
+                      title: l10n.registeredDevices,
+                      onTap: () => context.push(Paths.devices),
+                    ),
+                  if (!inMenu('edit_profile'))
+                    SettingsTile(
+                      key: const ValueKey('account-delete'),
+                      icon: AppIcons.delete,
+                      title: l10n.deleteAccount,
+                      destructive: true,
+                      onTap: () => _deleteAccount(context, ref),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 26),
+            ],
+            SettingsFoot(
+              logoUrl:
+                  config.appearance?.logoUrl ??
+                  config.branding.logoUrl ??
+                  env.build.logoUrl,
+              line: '${env.build.appName} · ${l10n.version(env.appVersion)}',
+            ),
+          ],
+        ),
+      );
+    }
 
     return AccountScaffold(
       // 130.21 Its premium look.

@@ -13942,4 +13942,35 @@ class OverlayLocalizations extends AppLocalizations {
   @override
   String get ledgerMarkDone =>
       overlay.text('ledgerMarkDone') ?? base.ledgerMarkDone;
+
+  @override
+  String get notesNew => overlay.text('notesNew') ?? base.notesNew;
+
+  @override
+  String get notesEarlier => overlay.text('notesEarlier') ?? base.notesEarlier;
+
+  @override
+  String get settingsAuto => overlay.text('settingsAuto') ?? base.settingsAuto;
+
+  @override
+  String get searchRecent => overlay.text('searchRecent') ?? base.searchRecent;
+
+  @override
+  String get searchTry => overlay.text('searchTry') ?? base.searchTry;
+
+  @override
+  String get searchClear => overlay.text('searchClear') ?? base.searchClear;
+
+  @override
+  String get searchNothing =>
+      overlay.text('searchNothing') ?? base.searchNothing;
+
+  @override
+  String get searchNothingLine =>
+      overlay.text('searchNothingLine') ?? base.searchNothingLine;
+
+  @override
+  String searchResults(int count) =>
+      overlay.format('searchResults', {'count': count}) ??
+      base.searchResults(count);
 }

@@ -154,7 +154,12 @@ export const CLIENT_APP_RELEASE = 18;
  * 18 258 C The `band` system look (the account's, settings' and
  *    notifications' title band) and the `ledger` account top (the card with
  *    the initials, the academy's name, the email and a pencil, and the
- *    courses in progress and certificates under it).
+ *    courses in progress and certificates under it); the account menu's
+ *    groups (`section`) on tiles (`list: tiles`) and its new entries (Edit
+ *    profile, the password, the devices, the language, the appearance);
+ *    Settings as picture cards (`settings`); the notifications under New and
+ *    Earlier (`looks.notifications`); the academy's search page with words
+ *    to try (`search`).
  */
 
 /** Builds made before 138 count as this release, so shipping 138 rebuilds nothing by itself. */

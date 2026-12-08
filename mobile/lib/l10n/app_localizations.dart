@@ -21055,6 +21055,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mark as done'**
   String get ledgerMarkDone;
+
+  /// 258 C The grouped notifications' heading over the unread ones.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get notesNew;
+
+  /// 258 C The grouped notifications' heading over the read ones.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get notesEarlier;
+
+  /// 258 C Settings' cards: the look that follows the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get settingsAuto;
+
+  /// 258 C The search page: what the student searched lately.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get searchRecent;
+
+  /// 258 C The search page: the owner's words to try.
+  ///
+  /// In en, this message translates to:
+  /// **'Try'**
+  String get searchTry;
+
+  /// 258 C The search page: empties the line.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get searchClear;
+
+  /// 258 C The search page with no course found.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get searchNothing;
+
+  /// 258 C The search page with no course found: the line under it.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another word, or a subject below.'**
+  String get searchNothingLine;
+
+  /// 258 C The search page: how many courses were found.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 course} other{{count} courses}}'**
+  String searchResults(int count);
 }
 
 class _AppLocalizationsDelegate

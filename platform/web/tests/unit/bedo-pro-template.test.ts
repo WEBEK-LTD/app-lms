@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { screenDrawing } from "@/lib/studio/screen-drawing";
+import { screenLookSection, screenDrawing } from "@/lib/studio/screen-drawing";
 import { describe, expect, it } from "vitest";
 import { newApp } from "@/lib/app/setup";
 import type { App } from "@/lib/data/types";
@@ -108,6 +108,11 @@ describe("258 Bedo Pro, a Studio template", () => {
     expect(screens.account_menu!.items.filter((e) => !e.hidden).map((e) => e.key)).toEqual(["my_courses", "certificates", "link", "notifications", "edit_profile", "password", "devices", "language", "appearance", "settings", "help", "privacy", "terms"]);
     expect(parsed.screens.settings).toEqual(screens.settings);
     expect(screens.settings!.alerts.filter((a) => !a.hidden).map((a) => a.title.en)).toEqual(["Study reminders", "Live session alerts"]);
+    // 258 C Drawn on the canvas as the app draws them.
+    expect(screenDrawing("settings", "lms", parsed.screens)).toMatchObject({ screen: "system", key: "settings", look: "band", settings: { look: "cards" } });
+    expect(screenDrawing("notifications", "lms", parsed.screens)).toMatchObject({ screen: "system", key: "notifications", grouped: true });
+    expect(screenDrawing("settings", "lms", { settings: parsed.screens.settings })).toMatchObject({ screen: "system", look: "large" });
+    expect(screenLookSection("settings", "lms", parsed.screens)).toBe("h-more-screens");
     expect(parsed.screens.search).toEqual({ suggestions: [{ en: "OSCE", ar: "OSCE", tr: "OSCE" }, { en: "Technical", ar: "تقني", tr: "Teknik" }, { en: "Endodontics", ar: "علاج الجذور", tr: "Endodonti" }] });
   });
 

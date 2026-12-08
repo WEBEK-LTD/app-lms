@@ -3,10 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../../core/api/api_exception.dart';
 import '../../../core/api/models/models.dart';
 import '../../../core/config/build_config_data.dart';
+import '../../../core/gate/app_gate.dart';
 import '../../../core/providers.dart';
 import '../../../core/routing/paths.dart';
 import '../../../core/services/external_links.dart';
@@ -14,6 +16,7 @@ import '../../../core/services/push_service.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/widgets/common.dart';
+import '../../lms/courses/sheet_catalog.dart' show sheetCaps, sheetKicker;
 import '../../lms/data/lms_providers.dart';
 import 'account_scaffold.dart';
 import 'order_screen.dart';
@@ -125,6 +128,14 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     if (!_marked && state.page > 0 && state.items.any((n) => !n.read)) {
       Future.microtask(_markRead);
     }
+    final p = context.palette;
+    // 258 C In groups (`Config.screens.looks.notifications` `grouped`).
+    final grouped =
+        ref
+            .watch(appConfigProvider)
+            .screens
+            ?.has(ScreenLookKey.notificationsGrouped) ??
+        false;
     final Widget body;
     if (state.isInitialLoading) {
       body = const SkeletonList(layout: SkeletonLayout.text);
@@ -148,16 +159,65 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
             if (n.metrics.extentAfter < 400) notifier.loadMore();
             return false;
           },
-          child: ListView.separated(
-            // 158 Its end clear of a bar over the screen.
-            padding: EdgeInsets.fromLTRB(20, 8, 20, endRoom(context, 20)),
-            itemCount: state.items.length,
-            separatorBuilder: (_, _) => const SizedBox(height: 10),
-            itemBuilder: (_, i) => _NotificationTile(
-              notification: state.items[i],
-              onTap: () => _open(state.items[i]),
-            ),
-          ),
+          child: grouped
+              // 258 C The new ones under New, the rest under Earlier.
+              ? ListView(
+                  padding: EdgeInsets.fromLTRB(20, 8, 20, endRoom(context, 20)),
+                  children: [
+                    for (final (i, part) in [
+                      (
+                        context.l10n.notesNew,
+                        state.items.where((n) => !n.read).toList(),
+                        true,
+                      ),
+                      (
+                        context.l10n.notesEarlier,
+                        state.items.where((n) => n.read).toList(),
+                        false,
+                      ),
+                    ].where((g) => g.$2.isNotEmpty).indexed) ...[
+                      Padding(
+                        padding: EdgeInsetsDirectional.only(
+                          start: 2,
+                          top: i == 0 ? 8 : 22,
+                          bottom: 12,
+                        ),
+                        child: Semantics(
+                          header: true,
+                          child: Text(
+                            sheetCaps(context, part.$1),
+                            key: ValueKey(
+                              part.$3 ? 'notes-new' : 'notes-earlier',
+                            ),
+                            style: sheetKicker(
+                              context,
+                              part.$3 ? p.accent : p.textSecondary,
+                            ),
+                          ),
+                        ),
+                      ),
+                      for (final n in part.$2)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: _NotificationTile(
+                            notification: n,
+                            onTap: () => _open(n),
+                            grouped: true,
+                          ),
+                        ),
+                    ],
+                  ],
+                )
+              : ListView.separated(
+                  // 158 Its end clear of a bar over the screen.
+                  padding: EdgeInsets.fromLTRB(20, 8, 20, endRoom(context, 20)),
+                  itemCount: state.items.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 10),
+                  itemBuilder: (_, i) => _NotificationTile(
+                    notification: state.items[i],
+                    onTap: () => _open(state.items[i]),
+                  ),
+                ),
         ),
       );
     }
@@ -172,10 +232,18 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
 }
 
 class _NotificationTile extends StatelessWidget {
-  const _NotificationTile({required this.notification, required this.onTap});
+  const _NotificationTile({
+    required this.notification,
+    required this.onTap,
+    this.grouped = false,
+  });
 
   final InboxNotification notification;
   final VoidCallback onTap;
+
+  /// 258 C In the grouped look: the icon in the link colour on its tint (a
+  /// live session's in the accent), the day and time.
+  final bool grouped;
 
   @override
   Widget build(BuildContext context) {
@@ -184,6 +252,13 @@ class _NotificationTile extends StatelessWidget {
     final opens =
         pushTargetLocation(n.target) != Paths.home ||
         pushOutsideLink(n.target) != null;
+    final live = switch (n.type) {
+      NotificationType.event ||
+      NotificationType.eventSoon ||
+      NotificationType.classSoon => true,
+      _ => false,
+    };
+    final tone = live ? p.accent : p.link;
     return Semantics(
       label: n.read ? null : context.l10n.unread,
       child: AppCard(
@@ -193,14 +268,25 @@ class _NotificationTile extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              width: 40,
-              height: 40,
+              width: grouped ? 42 : 40,
+              height: grouped ? 42 : 40,
               decoration: BoxDecoration(
-                color: n.read ? p.placeholderFor(n.id) : p.accentSoft,
-                borderRadius: BorderRadius.circular(12),
+                color: grouped
+                    ? tone.withValues(alpha: p.isDark ? 0.2 : 0.1)
+                    : n.read
+                    ? p.placeholderFor(n.id)
+                    : p.accentSoft,
+                borderRadius: BorderRadius.circular(grouped ? 13 : 12),
               ),
               alignment: Alignment.center,
-              child: AppIcon(_iconFor(n.type), size: 20, color: p.text),
+              child: AppIcon(
+                // 258 C In groups an announcement is the megaphone.
+                grouped && n.type == NotificationType.announcement
+                    ? AppIcons.campaignUpdate
+                    : _iconFor(n.type),
+                size: grouped ? 21 : 20,
+                color: grouped ? tone : p.text,
+              ),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -253,10 +339,17 @@ class _NotificationTile extends StatelessWidget {
                       width: double.infinity,
                     ),
                   ],
-                  const SizedBox(height: 6),
+                  SizedBox(height: grouped ? 8 : 6),
                   Text(
-                    timeAgo(n.createdAt),
-                    style: TextStyle(fontSize: 12, color: p.textSecondary),
+                    grouped
+                        ? DateFormat.MMMd(
+                            Localizations.localeOf(context).toLanguageTag(),
+                          ).add_jm().format(n.createdAt.toLocal())
+                        : timeAgo(n.createdAt),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: grouped ? p.textTertiary : p.textSecondary,
+                    ),
                   ),
                 ],
               ),

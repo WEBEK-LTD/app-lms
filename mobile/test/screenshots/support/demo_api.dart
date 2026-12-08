@@ -2668,6 +2668,9 @@ class DemoApi extends FakeApi {
   /// gallery); null, the one course in progress in both.
   Map<MyCoursesStatus, List<Map<String, dynamic>>>? myCourseLists;
 
+  /// 258 C The notifications a demo shows; null, the two below.
+  List<Map<String, dynamic>>? demoNotifications;
+
   /// 130.52 The academy's courses (in its language), its first course's
   /// page and its lesson, as [DemoApi.academy] has them.
   void useAcademyCourses() {
@@ -2846,19 +2849,23 @@ class DemoApi extends FakeApi {
       .listNotifications(page: page, perPage: perPage)
       .then(
         (_) => NotificationPage.fromJson({
-          ...pageJson([
-            {
-              ...notificationJson(),
-              'title': 'New lesson: Running a usability test',
-              'body': 'Module 3 is ready in UX Design Fundamentals.',
-              'type': 'new_lesson',
-            },
-            {
-              ...notificationJson(id: 2, read: true),
-              'title': 'Live Q&A on Thursday',
-              'body': 'Join Deniz at 19:00 for questions about your project.',
-            },
-          ]),
+          ...pageJson(
+            demoNotifications ??
+                [
+                  {
+                    ...notificationJson(),
+                    'title': 'New lesson: Running a usability test',
+                    'body': 'Module 3 is ready in UX Design Fundamentals.',
+                    'type': 'new_lesson',
+                  },
+                  {
+                    ...notificationJson(id: 2, read: true),
+                    'title': 'Live Q&A on Thursday',
+                    'body':
+                        'Join Deniz at 19:00 for questions about your project.',
+                  },
+                ],
+          ),
           'unread_count': 1,
         }),
       );

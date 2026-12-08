@@ -3490,5 +3490,14 @@
   "sheetRating": "Puan",
   "ledgerCertificates": "Sertifikalar",
   "ledgerInThisLesson": "Bu derste",
-  "ledgerMarkDone": "Tamamlandı olarak işaretle"
+  "ledgerMarkDone": "Tamamlandı olarak işaretle",
+  "notesNew": "Yeni",
+  "notesEarlier": "Daha önce",
+  "settingsAuto": "Otomatik",
+  "searchRecent": "Son aramalar",
+  "searchTry": "Dene",
+  "searchClear": "Aramayı temizle",
+  "searchNothing": "Bir şey bulunamadı",
+  "searchNothingLine": "Başka bir kelime ya da konu dene.",
+  "searchResults": "{count, plural, =1{1 kurs} other{{count} kurs}}"
 }

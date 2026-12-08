@@ -13152,4 +13152,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerMarkDone => 'Mark as done';
+
+  @override
+  String get notesNew => 'New';
+
+  @override
+  String get notesEarlier => 'Earlier';
+
+  @override
+  String get settingsAuto => 'Auto';
+
+  @override
+  String get searchRecent => 'Recent';
+
+  @override
+  String get searchTry => 'Try';
+
+  @override
+  String get searchClear => 'Clear search';
+
+  @override
+  String get searchNothing => 'Nothing found';
+
+  @override
+  String get searchNothingLine => 'Try another word, or a subject below.';
+
+  @override
+  String searchResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count courses',
+      one: '1 course',
+    );
+    return '$_temp0';
+  }
 }

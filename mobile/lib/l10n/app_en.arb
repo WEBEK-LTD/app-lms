@@ -14585,5 +14585,46 @@
   "ledgerMarkDone": "Mark as done",
   "@ledgerMarkDone": {
     "description": "258 B The ledger lesson: the outlined button that marks the lesson done."
+  },
+  "notesNew": "New",
+  "@notesNew": {
+    "description": "258 C The grouped notifications' heading over the unread ones."
+  },
+  "notesEarlier": "Earlier",
+  "@notesEarlier": {
+    "description": "258 C The grouped notifications' heading over the read ones."
+  },
+  "settingsAuto": "Auto",
+  "@settingsAuto": {
+    "description": "258 C Settings' cards: the look that follows the phone."
+  },
+  "searchRecent": "Recent",
+  "@searchRecent": {
+    "description": "258 C The search page: what the student searched lately."
+  },
+  "searchTry": "Try",
+  "@searchTry": {
+    "description": "258 C The search page: the owner's words to try."
+  },
+  "searchClear": "Clear search",
+  "@searchClear": {
+    "description": "258 C The search page: empties the line."
+  },
+  "searchNothing": "Nothing found",
+  "@searchNothing": {
+    "description": "258 C The search page with no course found."
+  },
+  "searchNothingLine": "Try another word, or a subject below.",
+  "@searchNothingLine": {
+    "description": "258 C The search page with no course found: the line under it."
+  },
+  "searchResults": "{count, plural, =1{1 course} other{{count} courses}}",
+  "@searchResults": {
+    "description": "258 C The search page: how many courses were found.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

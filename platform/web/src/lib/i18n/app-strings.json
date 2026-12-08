@@ -3488,4 +3488,13 @@
 {"key":"sheetRating","en":"Rating","ar":"التقييم","tr":"Puan","description":"258 B The course page's sheet: the label under its rating."},
 {"key":"ledgerCertificates","en":"Certificates","ar":"الشهادات","tr":"Sertifikalar","description":"258 C The ledger account top: the tile with how many certificates the student has."},
 {"key":"ledgerInThisLesson","en":"In this lesson","ar":"في هذا الدرس","tr":"Bu derste","description":"258 B The ledger lesson: the small line over the lesson's name."},
-{"key":"ledgerMarkDone","en":"Mark as done","ar":"تحديد كمكتمل","tr":"Tamamlandı olarak işaretle","description":"258 B The ledger lesson: the outlined button that marks the lesson done."}]}
+{"key":"ledgerMarkDone","en":"Mark as done","ar":"تحديد كمكتمل","tr":"Tamamlandı olarak işaretle","description":"258 B The ledger lesson: the outlined button that marks the lesson done."},
+{"key":"notesNew","en":"New","ar":"جديد","tr":"Yeni","description":"258 C The grouped notifications' heading over the unread ones."},
+{"key":"notesEarlier","en":"Earlier","ar":"سابقًا","tr":"Daha önce","description":"258 C The grouped notifications' heading over the read ones."},
+{"key":"settingsAuto","en":"Auto","ar":"تلقائي","tr":"Otomatik","description":"258 C Settings' cards: the look that follows the phone."},
+{"key":"searchRecent","en":"Recent","ar":"الأخيرة","tr":"Son aramalar","description":"258 C The search page: what the student searched lately."},
+{"key":"searchTry","en":"Try","ar":"جرّب","tr":"Dene","description":"258 C The search page: the owner's words to try."},
+{"key":"searchClear","en":"Clear search","ar":"مسح البحث","tr":"Aramayı temizle","description":"258 C The search page: empties the line."},
+{"key":"searchNothing","en":"Nothing found","ar":"لا توجد نتائج","tr":"Bir şey bulunamadı","description":"258 C The search page with no course found."},
+{"key":"searchNothingLine","en":"Try another word, or a subject below.","ar":"جرّب كلمة أخرى أو موضوعًا آخر.","tr":"Başka bir kelime ya da konu dene.","description":"258 C The search page with no course found: the line under it."},
+{"key":"searchResults","en":"{count, plural, =1{1 course} other{{count} courses}}","ar":"{count, plural, =0{لا دورات} =1{دورة واحدة} =2{دورتان} few{{count} دورات} many{{count} دورة} other{{count} دورة}}","tr":"{count, plural, =1{1 kurs} other{{count} kurs}}","description":"258 C The search page: how many courses were found.","placeholders":{"count":"int"}}]}

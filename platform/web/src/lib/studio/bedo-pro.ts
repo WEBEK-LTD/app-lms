@@ -3,7 +3,10 @@ import type { AppFont } from "../build-config/types";
 import { ar as arWords, en as enWords, tr as trWords } from "./app-words";
 import { translating } from "./demo-templates";
 import { newNodeId } from "./elements";
-import { ACCOUNT_ITEMS } from "./screens";
+import { ACCOUNT_ITEMS, type AccountMenuEntry } from "./screens";
+
+/** The account menu's entries, typed as the screens take them. */
+const menuEntries = (entries: AccountMenuEntry[]): AccountMenuEntry[] => entries;
 import type { TemplateProject } from "./academy";
 import type { SectionContext, SectionWord } from "./sections";
 
@@ -752,7 +755,7 @@ export const BEDO_PROJECT: TemplateProject = {
         header: "ledger",
         // 258 C The academy's groups (Learning, Account, App, The academy), each icon on a sky tile.
         list: "tiles",
-        items: [
+        items: menuEntries([
           { key: "my_courses", hidden: false, label: { en: "My learning", ar: "تعلّمي", tr: "Öğrenimim" }, icon: "play_circle", section: { en: "Learning", ar: "التعلّم", tr: "Öğrenim" } },
           { key: "certificates", hidden: false, label: { en: "Certificates", ar: "الشهادات", tr: "Sertifikalar" }, icon: "workspace_premium" },
           { key: "link", hidden: false, label: { en: "Exam centre", ar: "مركز الاختبارات", tr: "Sınav merkezi" }, icon: "quiz", page_slug: "exams" },
@@ -767,7 +770,7 @@ export const BEDO_PROJECT: TemplateProject = {
           { key: "privacy", hidden: false, label: { en: "Privacy & data", ar: "الخصوصية والبيانات", tr: "Gizlilik ve veriler" }, icon: "shield_lock" },
           { key: "terms", hidden: false, label: { en: "Terms", ar: "الشروط", tr: "Koşullar" }, icon: "gavel" },
           ...ACCOUNT_ITEMS.filter((key) => !["my_courses", "certificates", "notifications", "edit_profile", "password", "devices", "language", "appearance", "settings", "help", "privacy", "terms"].includes(key)).map((key) => ({ key, hidden: true, label: {}, icon: null })),
-        ],
+        ]),
       },
       // 258 C Settings as the academy's cards: the languages, the looks, two alerts with their lines.
       settings: {
@@ -775,7 +778,7 @@ export const BEDO_PROJECT: TemplateProject = {
         alerts: [
           { key: "daily_reminder", hidden: false, title: { en: "Study reminders", ar: "تذكيرات الدراسة", tr: "Çalışma hatırlatmaları" }, line: { en: "A nudge on days you haven’t studied.", ar: "تنبيه في الأيام التي لم تدرس فيها.", tr: "Çalışmadığın günlerde küçük bir hatırlatma." } },
           { key: "announcements", hidden: false, title: { en: "Live session alerts", ar: "تنبيهات الجلسات المباشرة", tr: "Canlı oturum uyarıları" }, line: { en: "Before a live session starts.", ar: "قبل بدء الجلسة المباشرة.", tr: "Canlı bir oturum başlamadan önce." } },
-          { key: "new_lessons", hidden: true, title: {}, line: {} },
+          { key: "new_lessons", hidden: true, title: {} as Record<string, string>, line: {} as Record<string, string> },
         ],
       },
       // 258 C The academy's search on its own page, with its subjects to try.
