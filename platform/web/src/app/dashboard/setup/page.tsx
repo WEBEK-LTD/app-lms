@@ -200,7 +200,7 @@ export default async function SetupPage({ searchParams }: PageProps<"/dashboard/
 
       {customApp ? (
         <Notice tone="info" icon="design_services" role="status">
-          <strong>{t("customApps.usesOwn", { name: customApp.name })}</strong> {t("customApps.usesOwnLine")}
+          <strong>{t("customApps.usesOwn", { name: customApp.name })}</strong> {t("customApps.usesOwnLine")} <Link href="/studio/editor">{t("customLook.openEditor")}</Link>
         </Notice>
       ) : null}
 

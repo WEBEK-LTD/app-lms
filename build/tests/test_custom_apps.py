@@ -125,6 +125,10 @@ class CustomAppTest(unittest.TestCase):
             folder_name, flutter, platforms = app_code.resolve(folder.name)
             self.assertEqual(folder_name, f"custom-apps/{folder.name}")
             self.assertTrue((folder / "pubspec.lock").is_file(), folder.name)
+            # 257 Every custom app appears in Studio: its fields, and its live preview built into the platform.
+            editor = json.loads((folder / "editor.json").read_text())
+            self.assertIsInstance(editor.get("groups"), list, folder.name)
+            self.assertTrue((ROOT / "platform/web/public/custom-apps" / folder.name / "preview/index.html").is_file(), folder.name)
             if "android" in platforms:
                 self.assertTrue((folder / "android/app/src/main/res").is_dir(), folder.name)
                 gradle = (folder / "android/app/build.gradle.kts").read_text()

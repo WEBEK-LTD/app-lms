@@ -304,7 +304,7 @@ import type {
 import { ACTIVE_BOOKING_STATUSES } from "./types";
 // 11.3, 11.4, 11.6 and 11.8
 import type { Announcement, AnnouncementPatch, Coupon, CouponPatch, CouponRedemption, EmailTemplateRecord, SiteContentRecord } from "./types";
-import type { CustomApp, CustomAppAssignment, CustomAppPatch } from "./types";
+import type { CustomApp, CustomAppAssignment, CustomAppLook, CustomAppPatch } from "./types";
 
 // 23 News & blog
 import type { Article, ArticleCategory, ArticleInput, NewsSettings } from "./types";
@@ -7321,6 +7321,31 @@ export class MysqlStore implements DataStore {
     if (!rows[0]) return null;
     await this.run((db) => db.delete(schema.customAppAssignments).where(eq(schema.customAppAssignments.id, id)));
     return customAppAssignmentOf(rows[0]);
+  }
+
+  async getCustomAppLook(appId: string): Promise<CustomAppLook | null> {
+    const rows = await this.run((db) => db.select().from(schema.customAppLooks).where(eq(schema.customAppLooks.appId, appId)).limit(1));
+    return rows[0] ?? null;
+  }
+
+  async listCustomAppLooks(customAppId: string): Promise<CustomAppLook[]> {
+    return this.run((db) => db.select().from(schema.customAppLooks).where(eq(schema.customAppLooks.customAppId, customAppId)).orderBy(desc(schema.customAppLooks.updatedAt)));
+  }
+
+  async saveCustomAppLook(look: CustomAppLook): Promise<void> {
+    await this.run((db) =>
+      db
+        .insert(schema.customAppLooks)
+        .values(look)
+        .onDuplicateKeyUpdate({ set: { customAppId: look.customAppId, values: look.values, updatedAt: look.updatedAt, updatedBy: look.updatedBy } }),
+    );
+  }
+
+  async deleteCustomAppLook(appId: string): Promise<CustomAppLook | null> {
+    const before = await this.getCustomAppLook(appId);
+    if (!before) return null;
+    await this.run((db) => db.delete(schema.customAppLooks).where(eq(schema.customAppLooks.appId, appId)));
+    return before;
   }
 
   // 11.6 Coupons

@@ -6554,3 +6554,17 @@ export const customAppAssignments = mysqlTable(
   },
   (t) => [uniqueIndex("custom_app_assignments_scope_unique").on(t.clientId, t.scope), index("custom_app_assignments_app_idx").on(t.customAppId)],
 );
+
+/** 257 What a client changed in Studio on an app built from a custom app (its editor.json fields); the app reads it live. */
+export const customAppLooks = mysqlTable("custom_app_looks", {
+  appId: id("app_id")
+    .primaryKey()
+    .references(() => apps.id, { onDelete: "cascade" }),
+  customAppId: id("custom_app_id")
+    .notNull()
+    .references(() => customApps.id, { onDelete: "cascade" }),
+  // Only the fields that differ from the custom app's defaults (lib/custom-apps/editor.ts).
+  values: jsonText<Record<string, unknown>>("values").notNull(),
+  updatedAt: time("updated_at").notNull(),
+  updatedBy: varchar("updated_by", { length: 191 }).notNull(),
+});

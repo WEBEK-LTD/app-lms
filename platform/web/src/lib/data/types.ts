@@ -8211,6 +8211,15 @@ export interface CustomApp {
 export type CustomAppPatch = Partial<Pick<CustomApp, "slug" | "name" | "siteName" | "siteUrl" | "status" | "notes" | "screenshots" | "kit">>;
 
 /** Who may use a custom app: one client's app, or (appId null) every app of the client. */
+/** 257 A client's changes to their custom app in Studio (only the fields that differ from editor.json's defaults). */
+export interface CustomAppLook {
+  appId: string;
+  customAppId: string;
+  values: Record<string, unknown>;
+  updatedAt: Date;
+  updatedBy: string;
+}
+
 export interface CustomAppAssignment {
   id: string;
   customAppId: string;

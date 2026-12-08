@@ -176,7 +176,7 @@ import type {
 } from "./types";
 // 11.3, 11.4, 11.6 and 11.8
 import type { Announcement, AnnouncementPatch, Coupon, CouponPatch, CouponRedemption, EmailTemplateRecord, SiteContentRecord } from "./types";
-import type { CustomApp, CustomAppAssignment, CustomAppPatch } from "./types";
+import type { CustomApp, CustomAppAssignment, CustomAppLook, CustomAppPatch } from "./types";
 import { BEDO_PRO_SEED } from "../custom-apps/seed";
 
 // 23 News & blog
@@ -6023,6 +6023,7 @@ export class MemoryStore implements DataStore {
   // 255 Custom apps: Bedo Pro from the start, as the migration adds it.
   private customApps = new Map<string, CustomApp>([[BEDO_PRO_SEED.id, clone(BEDO_PRO_SEED)]]);
   private customAppAssignments = new Map<string, CustomAppAssignment>();
+  private customAppLooks = new Map<string, CustomAppLook>();
 
   private customAppSlugTaken(slug: string, exceptId: string | null): boolean {
     for (const customApp of this.customApps.values()) if (customApp.slug === slug && customApp.id !== exceptId) return true;
@@ -6070,6 +6071,29 @@ export class MemoryStore implements DataStore {
     if (!assignment) return null;
     this.customAppAssignments.delete(id);
     return clone(assignment);
+  }
+
+  async getCustomAppLook(appId: string): Promise<CustomAppLook | null> {
+    const look = this.customAppLooks.get(appId);
+    return look ? clone(look) : null;
+  }
+
+  async listCustomAppLooks(customAppId: string): Promise<CustomAppLook[]> {
+    return [...this.customAppLooks.values()]
+      .filter((l) => l.customAppId === customAppId)
+      .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime())
+      .map(clone);
+  }
+
+  async saveCustomAppLook(look: CustomAppLook): Promise<void> {
+    this.customAppLooks.set(look.appId, clone(look));
+  }
+
+  async deleteCustomAppLook(appId: string): Promise<CustomAppLook | null> {
+    const look = this.customAppLooks.get(appId);
+    if (!look) return null;
+    this.customAppLooks.delete(appId);
+    return clone(look);
   }
 
   // 11.6 Coupons

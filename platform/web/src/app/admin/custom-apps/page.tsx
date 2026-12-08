@@ -10,7 +10,8 @@ import { requireAdmin } from "@/lib/auth/session";
 import { KNOWN_CUSTOM_APPS, siteHost } from "@/lib/custom-apps";
 import { getStore } from "@/lib/data";
 import type { CustomApp, CustomAppAssignment } from "@/lib/data/types";
-import { AssignForm, CustomAppForm, RemoveAssignmentButton, type CustomAppsText, type CustomAppValues } from "./forms";
+import { AssignForm, CustomAppForm, RemoveAssignmentButton, ResetLookButton, type CustomAppsText, type CustomAppValues } from "./forms";
+import { editorFields, editorOf, localized } from "@/lib/custom-apps/editor";
 
 export const metadata: Metadata = { title: "Custom apps" };
 export const dynamic = "force-dynamic";
@@ -62,6 +63,12 @@ export default async function CustomAppsPage({ searchParams }: PageProps<"/admin
   const now = new Date();
   const customApps = await store.listCustomApps();
   const assignments = new Map<string, CustomAppAssignment[]>(await Promise.all(customApps.map(async (c) => [c.id, await store.listCustomAppAssignments({ customAppId: c.id })] as const)));
+  // 257 What clients changed in Studio on their apps built from each custom app (read-only), with the app's name.
+  const looks = new Map(
+    await Promise.all(
+      customApps.map(async (c) => [c.id, await Promise.all((await store.listCustomAppLooks(c.id)).map(async (look) => ({ look, app: await store.getAppById(look.appId) })))] as const),
+    ),
+  );
   // Who each assignment is: the client's email and the app's name.
   const clientIds = [...new Set([...assignments.values()].flat().map((a) => a.clientId))];
   const clients = new Map(
@@ -165,6 +172,38 @@ export default async function CustomAppsPage({ searchParams }: PageProps<"/admin
               {editing ? (
                 <CustomAppForm id={c.id} values={valuesOf(c)} slugs={KNOWN_CUSTOM_APPS} text={TEXT} assigned={list.length} retireConfirm={t("customApps.retireConfirm")} />
               ) : null}
+
+              <div className="flex flex-col gap-2 border-t border-line pt-4" data-custom-app-looks={c.slug}>
+                <h3 className="m-0 text-base font-bold">{t("customLook.adminChanges")}</h3>
+                {(looks.get(c.id) ?? []).length === 0 ? (
+                  <p className="m-0 text-sm text-muted">{t("customLook.adminNoChanges")}</p>
+                ) : (
+                  <ul className="m-0 flex list-none flex-col gap-3 p-0">
+                    {(looks.get(c.id) ?? []).map(({ look, app }) => {
+                      const fields = editorFields(editorOf(c.slug));
+                      return (
+                        <li key={look.appId} data-look={look.appId} className="flex flex-col gap-2 rounded-xl border border-line px-3 py-3">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-[15px] font-semibold">{app ? appLabel(app) : look.appId}</span>
+                            {editable ? (
+                              <ResetLookButton appId={look.appId} label={t("customLook.adminReset")} confirm={t("customLook.adminResetAsk", { app: app ? appLabel(app) : look.appId, name: c.name })} />
+                            ) : null}
+                          </div>
+                          <span className="text-[13px] text-muted">{t("customLook.adminChangedBy", { date: look.updatedAt.toISOString().slice(0, 16).replace("T", " "), email: look.updatedBy })}</span>
+                          <dl className="m-0 grid grid-cols-[minmax(120px,max-content)_1fr] gap-x-4 gap-y-1 text-[13px]">
+                            {Object.entries(look.values).map(([id, value]) => (
+                              <div key={id} className="contents">
+                                <dt className="font-semibold">{localized(fields.find((f) => f.id === id)?.label ?? { en: id }, "en")}</dt>
+                                <dd className="m-0 break-all font-mono">{JSON.stringify(value)}</dd>
+                              </div>
+                            ))}
+                          </dl>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
 
               <div className="flex flex-col gap-2 border-t border-line pt-4">
                 <h3 className="m-0 text-base font-bold">{t("customApps.whoTitle")}</h3>

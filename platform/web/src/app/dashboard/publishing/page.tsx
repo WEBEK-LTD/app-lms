@@ -151,7 +151,7 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
       <SamplesStoreNotice app={app} />
       {customApp ? (
         <KitCallout icon="design_services" role="status">
-          <strong>{t("customApps.usesOwn", { name: customApp.name })}</strong> {t("customApps.usesOwnLine")}
+          <strong>{t("customApps.usesOwn", { name: customApp.name })}</strong> {t("customApps.usesOwnLine")} <Link href="/studio/editor">{t("customLook.openEditor")}</Link>
         </KitCallout>
       ) : null}
       {/* 201 The links the stores ask for, whoever publishes: delete account page, privacy policy, support email. */}
