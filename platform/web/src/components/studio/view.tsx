@@ -166,6 +166,8 @@ const SHADOWS: Record<string, string> = {
   light: "0 2px 6px rgba(14,13,36,0.10)",
   medium: "0 6px 14px rgba(14,13,36,0.22)",
   strong: "0 14px 30px rgba(14,13,36,0.30)",
+  // 258 Wide and very light, by day only.
+  soft: "0 10px 24px -12px rgba(10,42,71,0.10)",
 };
 
 function sides(s: StudioSides | undefined, prop: "padding" | "margin"): CSSProperties {
@@ -766,7 +768,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
     ...cornersStyle(node),
     transform: node.rotation ? `rotate(${node.rotation}deg)` : undefined,
     border: node.border_width && node.border_color ? `${node.border_width}px solid ${(dark ? node.dark_border_color : null) ?? node.border_color}` : undefined,
-    boxShadow: node.shadow && node.shadow !== "none" ? SHADOWS[node.shadow] : undefined,
+    boxShadow: node.shadow && node.shadow !== "none" && !(node.shadow === "soft" && dark) ? SHADOWS[node.shadow] : undefined,
     opacity: node.opacity,
     fontFamily: node.font?.family ? `'${node.font.family}', '${look.font}', sans-serif` : undefined,
     fontWeight: node.font?.weight,
@@ -1019,7 +1021,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         );
       case "icon":
         return (
-          <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: n.icon_size ?? 24, display: "block", ...mirrored(n.icon, lang === "ar") }}>
+          <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: n.icon_size ?? 24, display: "block", ...(n.mirror && lang === "ar" ? { transform: "scaleX(-1)" } : mirrored(n.icon, lang === "ar")) }}>
             {n.icon}
           </span>
         );

@@ -258,7 +258,7 @@ function PanelCard({ node, section, dark, color, words, title, accent }: { node:
         <span style={{ borderInlineStart: "1px dashed rgba(127,127,127,.35)" }} />
         <div style={{ flex: 1, padding: 16 }}>
           <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 1.6, opacity: 0.62, display: "flex", alignItems: "center", gap: 6, textTransform: "uppercase" }}>
-            <span style={{ width: 7, height: 7, borderRadius: 4, background: accent }} />
+            <span style={{ width: 7, height: 7, borderRadius: 4, background: (dark ? (node.learning?.dark_idle ?? node.learning?.idle) : node.learning?.idle) ?? day }} />
             {(title ?? words.live) + " · 19:30"}
           </div>
           <div style={{ fontSize: 17, fontWeight: 700, marginTop: 6 }}>{words.sampleLive}</div>

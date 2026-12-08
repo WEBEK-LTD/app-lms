@@ -1392,7 +1392,7 @@ class Block_Resolver {
 			'cross'         => array( 'start', 'center', 'end', 'stretch' ),
 			'self_align'    => array( 'start', 'center', 'end', 'stretch' ),
 			'pin'           => array( 'none', 'top', 'bottom' ),
-			'shadow'        => array( 'none', 'light', 'medium', 'strong' ),
+			'shadow'        => array( 'none', 'light', 'medium', 'strong', 'soft' ),
 			'text_align'    => array( 'start', 'center', 'end' ),
 			'fit'           => array( 'cover', 'contain' ),
 			'icon_position' => array( 'start', 'end' ),
@@ -1423,7 +1423,8 @@ class Block_Resolver {
 			}
 		}
 		// 129.1 A slider's slow zoom over its photos.
-		foreach ( array( 'autoplay', 'dots', 'ken_burns' ) as $field ) {
+		// 258 And an icon that turns round right to left.
+		foreach ( array( 'autoplay', 'dots', 'ken_burns', 'mirror' ) as $field ) {
 			if ( isset( $raw[ $field ] ) && is_bool( $raw[ $field ] ) ) {
 				$node[ $field ] = $raw[ $field ];
 			}
@@ -1543,7 +1544,7 @@ class Block_Resolver {
 					$node['learning']['days'] = $days;
 				}
 				// 258 The plate's kicker and the ticket's day, and the ticket's stub, by day and by night.
-				foreach ( array( 'accent', 'dark_accent', 'tint', 'dark_tint' ) as $field ) {
+				foreach ( array( 'accent', 'dark_accent', 'tint', 'dark_tint', 'idle', 'dark_idle' ) as $field ) {
 					$colour = self::hex( $raw['learning'][ $field ] ?? null );
 					if ( null !== $colour ) {
 						$node['learning'][ $field ] = $colour;

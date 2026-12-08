@@ -269,6 +269,7 @@ class PanelLiveCard extends StatelessWidget {
     this.kicker,
     this.accent,
     this.tint,
+    this.idle,
   });
 
   final LiveSession live;
@@ -277,6 +278,9 @@ class PanelLiveCard extends StatelessWidget {
   final String? kicker;
   final Color? accent;
   final Color? tint;
+
+  /// The dot before the class starts; null, the day's colour.
+  final Color? idle;
 
   @override
   Widget build(BuildContext context) {
@@ -352,7 +356,7 @@ class PanelLiveCard extends StatelessWidget {
                             width: 7,
                             height: 7,
                             decoration: BoxDecoration(
-                              color: on ? second : day,
+                              color: on ? second : (idle ?? day),
                               shape: BoxShape.circle,
                             ),
                           ),

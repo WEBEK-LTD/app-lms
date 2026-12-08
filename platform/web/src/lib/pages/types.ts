@@ -200,7 +200,8 @@ export const STUDIO_ALIGNS = ["start", "center", "end", "between", "around"] as 
 export const STUDIO_CROSS = ["start", "center", "end", "stretch"] as const;
 export const STUDIO_TEXT_ALIGNS = ["start", "center", "end"] as const;
 export const STUDIO_PINS = ["none", "top", "bottom"] as const;
-export const STUDIO_SHADOWS = ["none", "light", "medium", "strong"] as const;
+// 258 `soft`: a wide, very light shadow under a card, by day only (Bedo Pro's cards).
+export const STUDIO_SHADOWS = ["none", "light", "medium", "strong", "soft"] as const;
 export const STUDIO_FITS = ["cover", "contain"] as const;
 export const STUDIO_FONT_WEIGHTS = [300, 400, 500, 600, 700, 800, 900] as const;
 export const STUDIO_BINDS = [
@@ -1109,6 +1110,9 @@ export interface StudioLearning {
   /** 258 For `panel` `live`: the ticket's stub, by day and by night; missing, the accent lightened. */
   tint?: string;
   dark_tint?: string;
+  /** 258 For `panel` `live`: the dot before the class starts, by day and by night; missing, `accent` (live, the second colour). */
+  idle?: string;
+  dark_idle?: string;
 }
 
 /**
@@ -1617,6 +1621,8 @@ export interface StudioNode {
   // ——— 129.1–129.8 Premium motion & media ———
   /** 129.1 For `slider`: the open slide's photo grows slowly (Ken Burns); for a photo hero, a picture or a banner, again and again (STUDIO_KEN_BURNS_TYPES). */
   ken_burns?: boolean;
+  /** 258 For `icon`: drawn the other way round in a right-to-left language (an arrow that points onwards). */
+  mirror?: boolean;
   /** 130.61 For a picture, a photo hero or a parallax banner (STUDIO_TONE_TYPES): its photo in black and white; missing, in colour. */
   tone?: StudioTone;
   /** 129.1 For `slider`: where its indicator sits, its colour and a count beside it. */

@@ -2900,7 +2900,8 @@ enum StudioCross { start, center, end, stretch }
 
 enum StudioPin { none, top, bottom }
 
-enum StudioShadow { none, light, medium, strong }
+/// 258 `soft`: a wide, very light shadow under a card, by day only.
+enum StudioShadow { none, light, medium, strong, soft }
 
 enum StudioTextAlign { start, center, end }
 
@@ -3008,7 +3009,10 @@ class StudioNode {
     this.learningDarkAccent,
     this.learningTint,
     this.learningDarkTint,
+    this.learningIdle,
+    this.learningDarkIdle,
     // 129 Premium motion & media.
+    this.mirror = false,
     this.kenBurns = false,
     this.monoTone = false,
     this.slides = const [],
@@ -3206,6 +3210,8 @@ class StudioNode {
         learningDarkAccent: _learningColour(json, 'dark_accent'),
         learningTint: _learningColour(json, 'tint'),
         learningDarkTint: _learningColour(json, 'dark_tint'),
+        learningIdle: _learningColour(json, 'idle'),
+        learningDarkIdle: _learningColour(json, 'dark_idle'),
         // 129.11–129.20 A premium element's list and options; a layout's
         // premium card style.
         entries: StudioEntry.listFrom(json['entries']),
@@ -3228,6 +3234,7 @@ class StudioNode {
         hidden: boolOr(json, 'hidden', false),
         // 129 Premium motion & media.
         kenBurns: boolOr(json, 'ken_burns', false),
+        mirror: boolOr(json, 'mirror', false),
         // 130.61 A photo in black and white (`tone` mono).
         monoTone: json['tone'] == 'mono',
         slides: _entries(json, 'slides', StudioStoryEntry.tryParse),
@@ -3525,6 +3532,9 @@ class StudioNode {
   final bool scroll;
 
   /// 129.1 For a slider: the open slide's photo grows slowly (Ken Burns).
+  /// 258 An icon drawn the other way round right to left.
+  final bool mirror;
+
   final bool kenBurns;
 
   /// 130.61 For a picture, a photo hero or a parallax banner: its photo in
@@ -3668,6 +3678,10 @@ class StudioNode {
   final String? learningDarkAccent;
   final String? learningTint;
   final String? learningDarkTint;
+
+  /// 258 The ticket's dot before the class starts, by day and by night.
+  final String? learningIdle;
+  final String? learningDarkIdle;
 
   /// 129.11–129.20 A premium element's list (its quotes, plans, numbers,
   /// bars, steps or tiles) and its options.

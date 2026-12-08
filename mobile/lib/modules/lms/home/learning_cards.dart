@@ -80,6 +80,7 @@ class StudioLearningCard extends ConsumerWidget {
     this.button,
     this.accent,
     this.tint,
+    this.idle,
   });
 
   /// 258 The element's own background, under a panel's ring.
@@ -90,6 +91,9 @@ class StudioLearningCard extends ConsumerWidget {
   final String? button;
   final Color? accent;
   final Color? tint;
+
+  /// 258 The ticket's dot before the class starts.
+  final Color? idle;
 
   /// 130.18 The week's days under a streak.
   final StudioLearningDays days;
@@ -144,6 +148,7 @@ class StudioLearningCard extends ConsumerWidget {
             kicker: title,
             accent: accent,
             tint: tint,
+            idle: idle,
           );
         case StudioLearningSection.streak:
         case StudioLearningSection.week:

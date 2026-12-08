@@ -2188,6 +2188,8 @@ function parseNode(ctx: Context, where: string, value: unknown, state: { count: 
         ["dark_accent", "the card's dark accent"],
         ["tint", "the ticket's stub colour"],
         ["dark_tint", "the ticket's dark stub colour"],
+        ["idle", "the ticket's dot before the class"],
+        ["dark_idle", "the ticket's dark dot before the class"],
       ] as const) {
         const colour = optionalColor(c, where, l[key], what);
         if (colour) node.learning[key] = colour;
@@ -2329,6 +2331,8 @@ function parseNode(ctx: Context, where: string, value: unknown, state: { count: 
   }
   // 129.1 A photo growing slowly: a slider's open slide's, a photo hero's, a picture's or a banner's.
   if (v.ken_burns === true && (STUDIO_KEN_BURNS_TYPES as readonly string[]).includes(node.type)) node.ken_burns = true;
+  // 258 An icon that turns round right to left.
+  if (v.mirror === true && node.type === "icon") node.mirror = true;
   // 130.61 A photo in black and white: a picture's, a photo hero's or a banner's.
   if (v.tone === "mono" && (STUDIO_TONE_TYPES as readonly string[]).includes(node.type)) node.tone = "mono";
   if (node.type === "button" || node.type === "icon" || node.type === "bullets") {

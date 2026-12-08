@@ -1504,7 +1504,7 @@ class StudioNodeView extends ConsumerWidget {
           border: border != null && node.borderWidth > 0
               ? Border.all(color: border, width: node.borderWidth)
               : null,
-          boxShadow: _shadow(node.shadow),
+          boxShadow: _shadow(node.shadow, dark: dark),
         ),
         position: DecorationPosition.background,
         child: child,
@@ -1907,11 +1907,15 @@ class StudioNodeView extends ConsumerWidget {
       case StudioNodeType.icon:
         // 128 Without its own colour, the colour of what holds it (the
         // dark ink of a white "Now" pill, by night too).
-        return AppIcon(
+        final glyph = AppIcon(
           symbolByName(node.icon),
           size: node.iconSize,
           color: color ?? _StudioInk.of(context) ?? p.text,
         );
+        // 258 Turned round right to left when the owner asks.
+        return node.mirror && Directionality.of(context) == TextDirection.rtl
+            ? Transform.flip(flipX: true, child: glyph)
+            : glyph;
       case StudioNodeType.items:
         // 112.4 What this person opened lately comes from this phone.
         final entries = node.recent
@@ -1954,6 +1958,11 @@ class StudioNodeView extends ConsumerWidget {
             scope.dark
                 ? (node.learningDarkTint ?? node.learningTint)
                 : node.learningTint,
+          ),
+          idle: parseHexColor(
+            scope.dark
+                ? (node.learningDarkIdle ?? node.learningIdle)
+                : node.learningIdle,
           ),
         );
       case StudioNodeType.liveStatus:
@@ -2495,7 +2504,10 @@ TextDecoration? _decoration(StudioFont? font) {
   return lines.isEmpty ? null : TextDecoration.combine(lines);
 }
 
-List<BoxShadow>? _shadow(StudioShadow shadow) => switch (shadow) {
+List<BoxShadow>? _shadow(
+  StudioShadow shadow, {
+  bool dark = false,
+}) => switch (shadow) {
   StudioShadow.none => null,
   StudioShadow.light => const [
     BoxShadow(color: Color(0x1A0E0D24), blurRadius: 6, offset: Offset(0, 2)),
@@ -2506,6 +2518,18 @@ List<BoxShadow>? _shadow(StudioShadow shadow) => switch (shadow) {
   StudioShadow.strong => const [
     BoxShadow(color: Color(0x4D0E0D24), blurRadius: 30, offset: Offset(0, 14)),
   ],
+  // 258 Wide and very light, by day only (Bedo Pro's cards).
+  StudioShadow.soft =>
+    dark
+        ? null
+        : const [
+            BoxShadow(
+              color: Color(0x1A0A2A47),
+              blurRadius: 24,
+              offset: Offset(0, 10),
+              spreadRadius: -12,
+            ),
+          ],
 };
 
 FontWeight? _weight(int? weight) => switch (weight) {

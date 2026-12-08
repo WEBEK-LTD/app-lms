@@ -98,6 +98,7 @@ class StudioLearningRing13018Test extends TestCase {
 						'accent'      => '#8DB9E0',
 						'dark_accent' => '#8DB9E0',
 						'tint'        => 'red',
+						'idle'        => '#2F6EA3',
 					),
 				),
 			)
@@ -109,6 +110,7 @@ class StudioLearningRing13018Test extends TestCase {
 				'style'       => 'panel',
 				'accent'      => '#8DB9E0',
 				'dark_accent' => '#8DB9E0',
+				'idle'        => '#2F6EA3',
 			),
 			$served[0]['learning']
 		);

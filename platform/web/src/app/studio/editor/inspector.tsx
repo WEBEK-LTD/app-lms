@@ -851,6 +851,8 @@ function DesignTab(props: Props & { node: StudioNode }) {
         <div className="flex flex-col gap-2">
           <IconPicker id={`icon-${node.id}`} label={t("studio.icon")} value={node.icon ?? null} optional={node.type !== "icon"} onChange={(icon) => onChange({ icon: icon ?? undefined })} />
           {node.icon && node.type !== "live_status" ? <RangeField label={t("studio.iconSize")} value={node.icon_size ?? 24} min={12} max={96} step={2} unit="px" fallback={24} presets={[{ value: 16 }, { value: 24 }, { value: 32 }, { value: 48 }]} onChange={(icon_size) => onChange({ icon_size })} /> : null}
+          {/* 258 An arrow that points onwards, turned round right to left. */}
+          {node.type === "icon" ? <Check label={t("studio.iconMirror")} checked={Boolean(node.mirror)} onChange={(on) => onChange({ mirror: on || undefined })} /> : null}
           {node.type === "button" && node.icon ? (
             <Segments label={t("studio.icon")} value={node.icon_position ?? "end"} onChange={(icon_position) => onChange({ icon_position })} options={[{ value: "start", label: t("studio.iconStart") }, { value: "end", label: t("studio.iconEnd") }]} />
           ) : null}
@@ -1233,6 +1235,7 @@ function DesignTab(props: Props & { node: StudioNode }) {
             { value: "light", label: t("studio.shadowLight") },
             { value: "medium", label: t("studio.shadowMedium") },
             { value: "strong", label: t("studio.shadowStrong") },
+            { value: "soft", label: t("studio.shadowSoft") },
           ]}
         />
       </div>
@@ -2065,13 +2068,13 @@ function LearningControls({ node, onChange, lang, defaultLang }: { node: StudioN
   const style = node.learning?.style ?? "card";
   // 258 The plate's kicker and button, in the language being edited; its colours.
   const panel = style === "panel" && (node.learning?.section === "continue" || node.learning?.section === "live");
-  const setColour = (key: "accent" | "dark_accent" | "tint" | "dark_tint", value: string | undefined) => {
+  const setColour = (key: "accent" | "dark_accent" | "tint" | "dark_tint" | "idle" | "dark_idle", value: string | undefined) => {
     const next: Learning = { ...(node.learning ?? { section: "continue" }) };
     if (value) next[key] = value;
     else delete next[key];
     onChange({ learning: next });
   };
-  const colour = (label: string, key: "accent" | "dark_accent" | "tint" | "dark_tint") => (
+  const colour = (label: string, key: "accent" | "dark_accent" | "tint" | "dark_tint" | "idle" | "dark_idle") => (
     <label key={key} className="flex items-center justify-between gap-2">
       <span>{label}</span>
       <span className="flex items-center gap-1">
@@ -2100,6 +2103,8 @@ function LearningControls({ node, onChange, lang, defaultLang }: { node: StudioN
       {colour(t("studio.learningPanelDarkAccent"), "dark_accent")}
       {node.learning?.section === "live" ? colour(t("studio.learningPanelTint"), "tint") : null}
       {node.learning?.section === "live" ? colour(t("studio.learningPanelDarkTint"), "dark_tint") : null}
+      {node.learning?.section === "live" ? colour(t("studio.learningPanelIdle"), "idle") : null}
+      {node.learning?.section === "live" ? colour(t("studio.learningPanelDarkIdle"), "dark_idle") : null}
       <span className="text-xs font-normal" style={{ color: "var(--sf-muted)" }}>
         {t("studio.learningPanelHint")}
       </span>

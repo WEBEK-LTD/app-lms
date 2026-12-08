@@ -512,7 +512,9 @@
          "accent": "#C41C26",
          "dark_accent": "#FF6B73",
          "tint": "#FBE9EA",
-         "dark_tint": "#3A1A24"
+         "dark_tint": "#3A1A24",
+         "idle": "#2F6EA3",
+         "dark_idle": "#8DB9E0"
         },
         "visibility": "signed_in",
         "radius": 16,
@@ -524,6 +526,7 @@
         "border_color": "#E3E8EF",
         "dark_border_color": "#1A3D5E",
         "border_width": 1,
+        "shadow": "soft",
         "translations": {
          "ar": {
           "title": "الجلسات المباشرة"
@@ -623,6 +626,7 @@
           "border_color": "#E3E8EF",
           "dark_border_color": "#1A3D5E",
           "border_width": 1,
+          "shadow": "soft",
           "action": {
            "type": "screen",
            "screen": "courses"
@@ -651,6 +655,7 @@
               "id": "bp-17",
               "type": "icon",
               "icon": "arrow_outward",
+              "mirror": true,
               "icon_size": 22,
               "color": "#0A2A47",
               "dark_color": "#F2F6FA"
@@ -773,6 +778,7 @@
               "id": "bp-25",
               "type": "icon",
               "icon": "arrow_outward",
+              "mirror": true,
               "icon_size": 22,
               "color": "#FFFFFF",
               "dark_color": "#FFFFFF"
@@ -1107,6 +1113,7 @@
             "id": "bp-47",
             "type": "icon",
             "icon": "north_east",
+            "mirror": true,
             "icon_size": 22,
             "color": "#0A2A47",
             "background": "#FFFFFF",
@@ -1131,6 +1138,7 @@
         "border_color": "#E3E8EF",
         "dark_border_color": "#1A3D5E",
         "border_width": 1,
+        "shadow": "soft",
         "children": [
          {
           "id": "bp-49",
@@ -2253,6 +2261,7 @@
         "border_color": "#E3E8EF",
         "dark_border_color": "#1A3D5E",
         "border_width": 1,
+        "shadow": "soft",
         "children": [
          {
           "id": "bp-130",
@@ -2379,6 +2388,7 @@
         "border_color": "#E3E8EF",
         "dark_border_color": "#1A3D5E",
         "border_width": 1,
+        "shadow": "soft",
         "children": [
          {
           "id": "bp-138",

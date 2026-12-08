@@ -69,7 +69,8 @@ export function bedoHome(ctx: SectionContext): StudioPage {
   const w = (word: SectionWord) => ctx.w(word);
   const text = (word: SectionWord, extra: Partial<StudioNode>): StudioNode => ({ id: id(), type: "text", text: w(word), ...extra });
   const crest = bedoPhoto(ctx, "crest");
-  const card = { background: C.surface, dark_background: C.nightCard, border_color: C.line, dark_border_color: C.nightLine, border_width: 1 };
+  // A white card as the academy's app draws them: a hairline and a soft shadow by day.
+  const card = { background: C.surface, dark_background: C.nightCard, border_color: C.line, dark_border_color: C.nightLine, border_width: 1, shadow: "soft" as const };
   // A section's heading (custom-apps/bedo-pro SectionHead): the red kicker over the title, "See all →" at its end when it opens a list.
   const head = (kicker: SectionWord, title: SectionWord, action?: Action): StudioNode => ({
     id: id(),
@@ -128,7 +129,7 @@ export function bedoHome(ctx: SectionContext): StudioPage {
         align: "between",
         children: [
           { id: id(), type: "text", text: n, font: { size: 76, weight: 700, line_height: 0.86, letter_spacing: -3.4 }, color: navy ? C.skyOnNavy : C.red, dark_color: navy ? C.skyOnNavy : C.nightRed },
-          { id: id(), type: "icon", icon: "arrow_outward", icon_size: 22, color: navy ? "#FFFFFF" : C.ink, dark_color: navy ? "#FFFFFF" : C.nightInk },
+          { id: id(), type: "icon", icon: "arrow_outward", mirror: true, icon_size: 22, color: navy ? "#FFFFFF" : C.ink, dark_color: navy ? "#FFFFFF" : C.nightInk },
         ],
       },
       {
@@ -288,7 +289,7 @@ export function bedoHome(ctx: SectionContext): StudioPage {
           ],
         },
         // The next live session with the lecturers.
-        { id: id(), type: "learning", name: w("bpLive"), title: w("bpLive"), learning: { section: "live", style: "panel", accent: C.redText, dark_accent: C.nightRed, tint: "#FBE9EA", dark_tint: "#3A1A24" }, visibility: "signed_in", radius: 16, margin: { top: 12 }, ...card },
+        { id: id(), type: "learning", name: w("bpLive"), title: w("bpLive"), learning: { section: "live", style: "panel", accent: C.redText, dark_accent: C.nightRed, tint: "#FBE9EA", dark_tint: "#3A1A24", idle: C.skyText, dark_idle: C.skyOnNavy }, visibility: "signed_in", radius: 16, margin: { top: 12 }, ...card },
         // The program in its two parts.
         head("bpProgram", "bpOneProgram"),
         { id: id(), type: "row", name: w("bpOneProgram"), gap: 12, cross: "stretch", children: [part("1", "bpPart1Kind", "bpPart1", "bpPart1Line", false), part("2", "bpPart2Kind", "bpPart2", "bpPart2Line", true)] },
@@ -353,7 +354,7 @@ export function bedoHome(ctx: SectionContext): StudioPage {
                     text("bpMockLine", { font: { size: 13, weight: 500, line_height: 1.45 }, color: C.mist }),
                   ],
                 },
-                { id: id(), type: "icon", icon: "north_east", icon_size: 22, color: C.navy, background: "#FFFFFF", radius: 23, width: 46, height: 46 },
+                { id: id(), type: "icon", icon: "north_east", mirror: true, icon_size: 22, color: C.navy, background: "#FFFFFF", radius: 23, width: 46, height: 46 },
               ],
             },
           ],
