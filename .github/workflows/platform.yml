@@ -22,6 +22,9 @@ on:
       - 'custom-apps/*/editor.json'
       - 'custom-apps/*/store/**'
       - '.github/workflows/platform.yml'
+  # 257 By hand from Actions (Run workflow, on a branch): every job, the MariaDB one included. A pull
+  # request checks only what its latest push changed, so this is how a branch gets the whole suite.
+  workflow_dispatch:
 
 # 69 A pull request from a fork runs on GitHub's runners, never on ours (see ci.yml).
 permissions:
