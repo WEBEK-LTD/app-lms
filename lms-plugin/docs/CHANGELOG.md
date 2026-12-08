@@ -1,5 +1,9 @@
 # Yalla LMS changelog
 
+## 1.4.18
+
+- **Activation screen fits laptop screens.** The activation code field was pushed above the top of the screen when the purchase offers were shown under it (at 1366×768 and on phones), so it could only be seen by zooming out. The right side now starts at the top and scrolls when it is taller than the screen, and is centred only when it fits. Shorter screens get tighter spacing, and on phones the code field shows the whole format.
+
 ## 1.4.17
 
 - **Import from Tutor LMS.** Yalla Admin › Import courses (administrators) moves courses from Tutor LMS on the same site, whether Tutor LMS is on or off. Tutor LMS's data is only read, never changed or deleted:
