@@ -7,7 +7,7 @@ import { getDashT, type DashKey } from "@/i18n/dashboard";
 import { can } from "@/lib/admin/permissions";
 import { requireAdmin } from "@/lib/auth/session";
 import { customAppKit } from "@/lib/custom-apps";
-import { KIT_ART, KIT_DRAFT_FIELDS, KIT_LANGS, KIT_SHOT_SIZES, KIT_TEXT_FIELDS, KIT_TEXT_LIMITS, KIT_URL_FIELDS, kitShots, type KitLang } from "@/lib/custom-apps/kit";
+import { KIT_ART, KIT_DRAFT_FIELDS, KIT_LANGS, KIT_MANUAL_FIELDS, KIT_SHOT_SIZES, KIT_TEXT_FIELDS, KIT_TEXT_LIMITS, KIT_URL_FIELDS, kitShots, type KitLang } from "@/lib/custom-apps/kit";
 import { getStore } from "@/lib/data";
 import { DownloadAll, KitImage, KitTextsForm, type KitGroup } from "./kit-forms";
 
@@ -54,6 +54,7 @@ export default async function CustomAppKitPage({ params }: PageProps<"/admin/cus
         label: t(`customApps.field${cap(field)}` as DashKey),
         value: kit.texts[lang][field],
         limit: KIT_TEXT_LIMITS[field],
+        note: KIT_MANUAL_FIELDS.includes(field) ? t("customApps.pasteInAppStoreConnect") : undefined,
         long: field === "fullDescription",
         dir: lang === "ar" ? ("rtl" as const) : ("ltr" as const),
       })),

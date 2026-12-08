@@ -21,6 +21,13 @@ export const KIT_SHOT_SIZES = ["iphone-6.9", "iphone-6.5", "android-phone"] as c
 export type KitShotSize = (typeof KIT_SHOT_SIZES)[number];
 export const KIT_ART = ["featureGraphic", "iosIcon", "playIcon"] as const;
 
+/**
+ * Texts the build never sends to a store (the pipeline's listing has no field
+ * for them, `listingWithKit`): the team pastes them in App Store Connect, and
+ * the kit marks them so.
+ */
+export const KIT_MANUAL_FIELDS: readonly KitTextField[] = ["subtitle", "keywords", "promoText"];
+
 /** The stores' limits for each text, where they have one. */
 export const KIT_TEXT_LIMITS: Partial<Record<KitTextField, number>> = { name: 30, subtitle: 30, shortDescription: 80, fullDescription: 4000, keywords: 100, promoText: 170 };
 

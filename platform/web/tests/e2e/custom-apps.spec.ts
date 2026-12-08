@@ -102,6 +102,9 @@ test("the store kit: every screenshot and image to download, texts to copy and e
   // Texts in both languages, links and drafts, each with its own Copy.
   await expect(admin.getByLabel(/^App name/).first()).toHaveValue("Bedo Pro");
   await expect(admin.locator('[data-kit-field="url.accountDeletion"] input')).toHaveValue("https://australiandentalacademy.com/account/delete/");
+  // The texts builds don't send say where they go, and only those.
+  for (const field of ["subtitle", "keywords", "promoText"]) await expect(admin.locator(`[data-kit-field="text.en.${field}"] [data-kit-note]`)).toHaveText(/Paste in App Store Connect/);
+  await expect(admin.locator('[data-kit-field="text.en.fullDescription"] [data-kit-note]')).toHaveCount(0);
   await expect(admin.locator('[data-kit-field="draft.reviewNotes"] textarea')).toHaveValue(/Bedo Pro/);
   await expect(admin.locator("[data-kit-field]").getByRole("button", { name: "Copy" })).toHaveCount(2 * 7 + 3 + 4);
 

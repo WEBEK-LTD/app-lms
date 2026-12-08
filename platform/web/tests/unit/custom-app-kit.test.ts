@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { can, type AdminRole } from "@/lib/admin/permissions";
 import { newApp, queueBuild, storeListingOf } from "@/lib/app/setup";
 import { customAppKit } from "@/lib/custom-apps";
-import { effectiveKit, KIT_ART, kitImageUrl, kitShots, listingWithKit } from "@/lib/custom-apps/kit";
+import { effectiveKit, KIT_ART, KIT_MANUAL_FIELDS, kitImageUrl, kitShots, listingWithKit } from "@/lib/custom-apps/kit";
 import { KIT_DEFAULTS } from "@/lib/custom-apps/kits.generated";
 import { BEDO_PRO_SEED } from "@/lib/custom-apps/seed";
 import { storedZip } from "@/lib/custom-apps/zip";
@@ -99,6 +99,18 @@ describe("255 an assigned app's build listing", () => {
     expect(next.phoneScreenshots![0]).toBe("https://yallapp.com.tr/custom-apps/bedo-pro/kit/screenshots/android-phone/en/01-home.jpg");
     expect(next.iphoneScreenshots![0]).toBe("https://yallapp.com.tr/custom-apps/bedo-pro/kit/screenshots/iphone-6.9/en/01-home.jpg");
     expect(next.translations).toEqual([expect.objectContaining({ language: "ar", storeTitle: kit.texts.ar.name, phoneScreenshots: expect.arrayContaining([expect.stringContaining("/android-phone/ar/")]) })]);
+  });
+
+  it("never carries the texts the kit marks as pasted by hand (subtitle, keywords, promotional text)", () => {
+    expect([...KIT_MANUAL_FIELDS].sort()).toEqual(["keywords", "promoText", "subtitle"]);
+    const sent = JSON.stringify(listingWithKit(listing, kit, "https://yallapp.com.tr"));
+    for (const lang of ["en", "ar"] as const) {
+      for (const field of KIT_MANUAL_FIELDS) {
+        const value = kit.texts[lang][field];
+        expect(value.length, `${lang} ${field}`).toBeGreaterThan(0);
+        expect(sent.includes(JSON.stringify(value).slice(1, -1)), `${lang} ${field}`).toBe(false);
+      }
+    }
   });
 
   it("keeps the client's own screenshots and Arabic listing", () => {

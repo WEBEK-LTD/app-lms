@@ -15,6 +15,8 @@ export interface KitField {
   label: string;
   value: string;
   limit?: number;
+  /** A plain line under the label, e.g. where the text goes by hand. */
+  note?: string;
   long?: boolean;
   dir?: "ltr" | "rtl" | "auto";
 }
@@ -71,6 +73,11 @@ function KitTextField({ field, value, error, text }: { field: KitField; value: s
         <CopyButton value={field.value} label={text.copy} copiedLabel={text.copied} className={`${btn.pill} h-8`} />
       </div>
       {field.long ? <textarea rows={field.name.startsWith("draft.") ? 10 : 8} {...common} /> : <input {...common} />}
+      {field.note ? (
+        <p className="m-0 text-xs text-muted" data-kit-note>
+          {field.note}
+        </p>
+      ) : null}
       <FieldError id={`${id}-error`} error={error} />
     </div>
   );
