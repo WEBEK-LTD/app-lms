@@ -352,6 +352,9 @@ enum ScreenLookKey {
   /// 258 B The catalog as a contact sheet (Bedo Pro's Courses).
   catalogSheet('catalog', 'sheet'),
   myCourses('my_courses', 'premium'),
+
+  /// 258 B My courses as the contact sheet's (Bedo Pro's My learning).
+  myCoursesSheet('my_courses', 'sheet'),
   lesson('lesson', 'premium'),
   code('code', 'premium'),
   cart('cart', 'premium');

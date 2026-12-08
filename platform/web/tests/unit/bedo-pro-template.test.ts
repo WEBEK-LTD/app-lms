@@ -94,8 +94,9 @@ describe("258 Bedo Pro, a Studio template", () => {
     expect(parsed.problems).toEqual([]);
     expect(screens.launch).toMatchObject({ look: "crest" });
     // 258 B The catalog as a contact sheet, kept when saved and drawn on the canvas.
-    expect(screens.looks).toEqual({ catalog: "sheet" });
-    expect(parsed.screens.looks).toEqual({ catalog: "sheet" });
+    expect(screens.looks).toEqual({ catalog: "sheet", my_courses: "sheet" });
+    expect(parsed.screens.looks).toEqual({ catalog: "sheet", my_courses: "sheet" });
+    expect(screenDrawing("my_courses", "lms", parsed.screens)).toMatchObject({ screen: "my_courses", look: "sheet" });
     expect(screenDrawing("courses", "lms", parsed.screens)).toMatchObject({ screen: "catalog", look: "sheet" });
     expect(parseStudioScreens({ looks: { catalog: "neon" } }).screens.looks).toBeUndefined();
     expect(screens.sign_in).toMatchObject({ style: "band", email_label: { en: "Email or username", ar: "البريد الإلكتروني أو اسم المستخدم" }, register_url: `${BEDO_SITE}/student-registration/` });

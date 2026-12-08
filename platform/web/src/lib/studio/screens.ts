@@ -176,7 +176,7 @@ export const SCREEN_LOOKS = { catalog: "explore", my_courses: "premium", lesson:
 export type ScreenLookKey = keyof typeof SCREEN_LOOKS;
 /** 258 B The catalog's other look: a contact sheet (Bedo Pro's Courses). */
 export const CATALOG_SHEET = "sheet" as const;
-export type ScreenLooks = Partial<{ [K in Exclude<ScreenLookKey, "catalog">]: (typeof SCREEN_LOOKS)[K] } & { catalog: "explore" | typeof CATALOG_SHEET }>;
+export type ScreenLooks = Partial<{ [K in Exclude<ScreenLookKey, "catalog" | "my_courses">]: (typeof SCREEN_LOOKS)[K] } & { catalog: "explore" | typeof CATALOG_SHEET; my_courses: "premium" | typeof CATALOG_SHEET }>;
 
 /**
  * 124.15 The launch screen: what people see while the app opens, in one of
@@ -478,6 +478,7 @@ export function parseStudioScreens(input: unknown): { screens: StudioScreens; pr
     const looks: Record<string, string> = {};
     for (const [key, look] of Object.entries(SCREEN_LOOKS)) if (lk[key] === look) looks[key] = look;
     if (lk.catalog === CATALOG_SHEET) looks.catalog = CATALOG_SHEET;
+    if (lk.my_courses === CATALOG_SHEET) looks.my_courses = CATALOG_SHEET;
     if (Object.keys(looks).length) screens.looks = looks as ScreenLooks;
   }
   // 124.15 The launch screen.

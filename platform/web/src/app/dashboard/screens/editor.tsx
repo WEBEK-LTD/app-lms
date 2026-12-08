@@ -711,6 +711,21 @@ export function ScreensEditor({
                 />
                 {t("studio.look_catalog_sheet")}
               </label>
+              {/* 258 B And My courses as the contact sheet's (Bedo Pro's My learning). */}
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  data-screen-look="my-courses-sheet"
+                  checked={looks.my_courses === "sheet"}
+                  onChange={(e) => {
+                    const next: Record<string, string> = { ...looks };
+                    if (e.target.checked) next.my_courses = "sheet";
+                    else delete next.my_courses;
+                    setLooks(next as ScreenLooks);
+                  }}
+                />
+                {t("studio.look_my_courses_sheet")}
+              </label>
             </fieldset>
           </section>
         ) : null}

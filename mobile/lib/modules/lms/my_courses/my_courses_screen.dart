@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'premium_my_courses.dart';
+import 'sheet_my_courses.dart';
 import '../studio_courses/studio_my_courses.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -80,6 +81,11 @@ class _MyCoursesScreenState extends ConsumerState<MyCoursesScreen> {
             setState(() => _tab = tabs[i.clamp(0, tabs.length - 1)]),
         wishlist: const _WishlistList(),
       );
+    }
+    // 258 B The contact sheet's (Bedo Pro's My learning).
+    if (gate is GateReady &&
+        (gate.config.screens?.has(ScreenLookKey.myCoursesSheet) ?? false)) {
+      return SheetMyCourses(completed: selected == MyCoursesTab.completed);
     }
     if (gate is GateReady &&
         (gate.config.screens?.has(ScreenLookKey.myCourses) ?? false)) {

@@ -21,7 +21,7 @@ import type { CheckoutLook } from "./checkout-look";
  */
 export type ScreenDrawing =
   | { screen: "catalog"; look: "explore" | "sheet" | "default"; card: CourseCardLook | null }
-  | { screen: "my_courses"; look: "premium" | "default" }
+  | { screen: "my_courses"; look: "premium" | "sheet" | "default" }
   | { screen: "account"; look: "academy" | "plain" | "card"; screens: StudioScreens | null }
   | { screen: "course"; look: "premium" | "default"; page: CoursePageLook }
   | { screen: "lesson"; look: "premium" | "default" }
@@ -52,7 +52,7 @@ export function screenDrawing(screen: string | null | undefined, appType: string
     case "courses":
       return { screen: "catalog", look: looks.catalog === "explore" ? "explore" : looks.catalog === "sheet" ? "sheet" : "default", card: screens?.course_card ?? null };
     case "my_courses":
-      return { screen: "my_courses", look: looks.my_courses === "premium" ? "premium" : "default" };
+      return { screen: "my_courses", look: looks.my_courses === "premium" ? "premium" : looks.my_courses === "sheet" ? "sheet" : "default" };
     case "account": {
       // The cover, tiles and night tops have no drawing yet.
       const header = screens?.account_menu?.header ?? "plain";

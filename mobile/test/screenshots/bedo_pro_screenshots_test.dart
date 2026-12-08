@@ -168,6 +168,7 @@ DemoApi _api(bool arabic) {
                 : 'Three-week technical course',
             'image_url': _photo('lab'),
             'enrolled': true,
+            'subtitle': _lines[101]![arabic ? 1 : 0],
           },
           'progress': {
             'course_id': 101,

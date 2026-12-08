@@ -13363,10 +13363,12 @@ components:
                 doesn't know one leaves it so. 258 B `catalog` `sheet`: the catalog
                 as a contact sheet (a search line, the first categories on a switch,
                 the first course wide, the others as postcards in two offset columns
-                with their category's tag and an enrolled tick).
+                with their category's tag and an enrolled tick); `my_courses` `sheet`:
+                In progress and Completed on a track, each course on a card with its
+                line, the next lesson, a ring and the lessons done.
               properties:
                 catalog: { type: string, enum: [explore, sheet] }
-                my_courses: { type: string, enum: [premium] }
+                my_courses: { type: string, enum: [premium, sheet] }
                 lesson: { type: string, enum: [premium] }
                 code: { type: string, enum: [premium] }
                 cart: { type: string, enum: [premium] }

@@ -187,7 +187,8 @@
    ]
   },
   "looks": {
-   "catalog": "sheet"
+   "catalog": "sheet",
+   "my_courses": "sheet"
   },
   "course_page": {
    "cover": "full",
