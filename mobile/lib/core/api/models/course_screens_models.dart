@@ -162,7 +162,12 @@ class CourseScreensLook {
     required this.lesson,
     required this.myCourses,
     this.accent,
+    this.flat = false,
   });
+
+  /// 258 B The main buttons solid in the accent, no gradient or glow
+  /// (`buttons` `flat`).
+  final bool flat;
 
   /// Null without a look this app knows: the screens stay as before.
   static CourseScreensLook? tryParse(Object? value) {
@@ -187,6 +192,7 @@ class CourseScreensLook {
     final accent = value['accent'];
     return CourseScreensLook(
       look: look,
+      flat: value['buttons'] == 'flat',
       accent: accent is String && RegExp(r'^#[0-9a-fA-F]{6}$').hasMatch(accent)
           ? Color(int.parse('FF${accent.substring(1)}', radix: 16))
           : null,

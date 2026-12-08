@@ -110,6 +110,8 @@ export interface CourseScreens {
   look: CourseLook;
   /** The look's accent (#RRGGBB); null, the project's second colour. */
   accent?: string | null;
+  /** 258 B The main buttons solid in the accent with white words, no gradient or glow (Bedo Pro's); missing, the look's own. */
+  buttons?: "flat";
   card?: CourseCardDesign;
   page?: CoursePageDesign;
   lesson?: LessonDesign;
@@ -260,6 +262,7 @@ export function parseCourseScreens(value: unknown, problems: string[]): CourseSc
     if (typeof v.accent === "string" && HEX.test(v.accent)) out.accent = v.accent.toUpperCase();
     else problems.push("The course screens' accent must be like #B8893A.");
   }
+  if (v.buttons === "flat") out.buttons = "flat";
   const c = record(v.card);
   if (c) {
     const card: CourseCardDesign = { hide: parts(CARD_PARTS, c.hide, problems, "The course card") };

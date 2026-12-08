@@ -193,12 +193,22 @@
   "courses": {
    "look": "index",
    "accent": "#D4202B",
+   "buttons": "flat",
    "page": {
     "hero": "sheet",
     "bar": "solid",
     "hide": [
      "teacher",
      "reviews"
+    ]
+   },
+   "lesson": {
+    "player": "cinema",
+    "progress": "segments",
+    "hide": [
+     "notes",
+     "resources",
+     "up_next"
     ]
    }
   },

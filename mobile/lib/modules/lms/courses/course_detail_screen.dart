@@ -954,6 +954,7 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen>
       words: textFor(design.cta, language),
       child: GoldButtons(
         color: colors.accent,
+        flat: studio.flat,
         child: PremiumPrice(child: bar),
       ),
     );

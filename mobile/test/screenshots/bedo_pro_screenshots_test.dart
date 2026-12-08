@@ -391,6 +391,7 @@ const _screens = <(String, String?, bool)>[
   ('learning', '/my-courses', true),
   ('exams', '/page/exams', true),
   ('course', '/course/102', true),
+  ('lesson', '/lesson/301', true),
 ];
 
 /// The tabs' places, opened as tabs (the others are pushed).

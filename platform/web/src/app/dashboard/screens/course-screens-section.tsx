@@ -155,6 +155,11 @@ export function CourseScreensSection({
             ) : (
               <span className="text-sm text-muted">{t("studio.csAccentHint")}</span>
             )}
+            {/* 258 B The main buttons solid, no gradient or glow. */}
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" checked={value.buttons === "flat"} onChange={(e) => onChange({ ...value, buttons: e.target.checked ? "flat" : undefined })} data-course-buttons-flat="" />
+              {t("studio.csButtonsFlat")}
+            </label>
           </div>
           <div role="tablist" aria-label={t("studio.csTitle")} className="flex flex-wrap gap-2">
             {SCREENS.map(({ part }) => (

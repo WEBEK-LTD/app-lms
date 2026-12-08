@@ -750,7 +750,7 @@ export const BEDO_PROJECT: TemplateProject = {
       // 258 B The catalog as the academy's contact sheet: Part 1 and Part 2 on a switch, the lead course, the postcards.
       looks: { catalog: "sheet", my_courses: "sheet" },
       // 258 B A course's page as the academy's: its photo with a sheet over it (its line, name and facts), the sections and a solid bar in red.
-      courses: { look: "index", accent: C.red, page: { hero: "sheet", bar: "solid", hide: ["teacher", "reviews"] } },
+      courses: { look: "index", accent: C.red, buttons: "flat", page: { hero: "sheet", bar: "solid", hide: ["teacher", "reviews"] }, lesson: { player: "cinema", progress: "segments", hide: ["notes", "resources", "up_next"] } },
       course_page: { cover: "full", bar: "classic", hide: [] },
       launch: {
         look: "crest",

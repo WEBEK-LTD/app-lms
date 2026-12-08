@@ -208,6 +208,10 @@ class Studio_Screens {
 		if ( null !== $accent ) {
 			$out['accent'] = $accent;
 		}
+		// 258 B Its main buttons solid.
+		if ( 'flat' === ( $raw['buttons'] ?? null ) ) {
+			$out['buttons'] = 'flat';
+		}
 		foreach ( self::COURSE_OPTIONS as $screen => $options ) {
 			if ( ! is_array( $raw[ $screen ] ?? null ) ) {
 				continue;

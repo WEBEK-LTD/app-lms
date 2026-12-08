@@ -375,6 +375,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     if (premium && lesson.renderMode != RenderMode.webview) {
       return Scaffold(
         body: GoldButtons(
+          flat: studio?.flat ?? false,
           color: studio != null
               ? CourseLookColors.of(context, studio).accent
               : Theme.of(context).colorScheme.secondary,
@@ -721,6 +722,7 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
           key: const ValueKey('studio-lesson-framed'),
           body: GoldButtons(
             color: accent,
+            flat: ref.watch(appConfigProvider).screens?.courses?.flat ?? false,
             child: SafeArea(
               bottom: false,
               child: Column(
@@ -759,6 +761,7 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
         key: const ValueKey('studio-lesson-cinema'),
         body: GoldButtons(
           color: accent,
+          flat: ref.watch(appConfigProvider).screens?.courses?.flat ?? false,
           child: Column(
             children: [
               PremiumPlayer(gold: accent, child: player),
@@ -772,6 +775,7 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
       return Scaffold(
         body: GoldButtons(
           color: gold,
+          flat: ref.watch(appConfigProvider).screens?.courses?.flat ?? false,
           child: Column(
             children: [
               PremiumPlayer(gold: gold, child: player),

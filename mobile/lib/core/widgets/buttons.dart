@@ -205,10 +205,11 @@ class PrimaryButton extends StatelessWidget {
     final p = context.palette;
     // 123 In a premium screen's gold scope: the second colour's gradient.
     final gold = GoldButtons.of(context);
+    final flat = gold != null && GoldButtons.flatOf(context);
     // 258 The band sign-in's: white on its colour, even before it can go.
     final ledger = gold == null ? LedgerButtons.of(context) : null;
     // On gold, the dark ink the premium academy writes on it.
-    final ink = ledger != null
+    final ink = ledger != null || flat
         ? Colors.white
         : gold == null
         ? p.onPrimary
@@ -252,6 +253,24 @@ class PrimaryButton extends StatelessWidget {
               ],
             ],
           );
+    // 258 B Flat: the colour, solid, its words white.
+    if (gold != null && flat) {
+      return FilledButton(
+        key: const ValueKey('flat-button'),
+        onPressed: loading ? null : onPressed,
+        style: FilledButton.styleFrom(
+          backgroundColor: gold,
+          foregroundColor: Colors.white,
+          disabledBackgroundColor: loading ? gold : p.segment,
+          disabledForegroundColor: p.textTertiary,
+          minimumSize: Size.fromHeight(height),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+        ),
+        child: child,
+      );
+    }
     if (gold != null) {
       final radius = BorderRadius.circular(18);
       final on = onPressed != null || loading;
@@ -342,15 +361,28 @@ class LedgerButtons extends InheritedWidget {
 }
 
 class GoldButtons extends InheritedWidget {
-  const GoldButtons({super.key, required this.color, required super.child});
+  const GoldButtons({
+    super.key,
+    required this.color,
+    this.flat = false,
+    required super.child,
+  });
 
   final Color color;
+
+  /// 258 B Solid in [color] with white words, no gradient or glow (the
+  /// course screens' `buttons` `flat`, Bedo Pro's).
+  final bool flat;
 
   static Color? of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<GoldButtons>()?.color;
 
+  static bool flatOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<GoldButtons>()?.flat ?? false;
+
   @override
-  bool updateShouldNotify(GoldButtons oldWidget) => oldWidget.color != color;
+  bool updateShouldNotify(GoldButtons oldWidget) =>
+      oldWidget.color != color || oldWidget.flat != flat;
 }
 
 /// The light button beside a primary one ("Previous").

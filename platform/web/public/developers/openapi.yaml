@@ -13459,6 +13459,7 @@ components:
               properties:
                 look: { type: string, enum: [cinema, ring, index, on_air] }
                 accent: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "The look's accent (the stars, the progress, the buttons); null, the app's second colour." }
+                buttons: { type: string, enum: [flat], description: "258 B The main buttons solid in the accent with white words, no gradient or glow; missing, the look's own." }
                 card:
                   type: object
                   properties:
