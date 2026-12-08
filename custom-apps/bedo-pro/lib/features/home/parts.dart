@@ -450,7 +450,7 @@ class Postcard extends StatelessWidget {
                       child: Container(
                         width: 30,
                         height: 30,
-                        decoration: const BoxDecoration(color: Brand.red, shape: BoxShape.circle),
+                        decoration: BoxDecoration(color: Brand.red, shape: BoxShape.circle),
                         child: Center(
                           child: Semantics(
                             label: s.enrolled,

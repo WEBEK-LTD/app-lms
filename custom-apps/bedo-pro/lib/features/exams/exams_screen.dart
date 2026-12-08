@@ -27,7 +27,9 @@ enum ExamPage {
   about('/about/'),
   faq('/faq/'),
   // The site's public account deletion page: the web route the stores ask for.
-  deleteAccount('/account/delete/');
+  deleteAccount('/account/delete/'),
+  // The page Home's announcement opens (its link from Studio; the site's home until one is set).
+  announcement('/');
 
   const ExamPage(this.path);
 
@@ -40,8 +42,16 @@ enum ExamPage {
   /// The academy's own site: opened signed in, its header and footer hidden.
   bool get ownSite => !path.startsWith('https://');
 
+  /// Addresses the academy changed in Studio (Look.linkKeys): a path on its
+  /// site, or a full address on it (checked by the platform).
+  static Map<String, String> overrides = const {};
+
   /// The page's address in the app's language.
-  String url({required bool arabic}) => ownSite ? '$site${arabic ? '/ar' : ''}$path' : path;
+  String url({required bool arabic}) {
+    final changed = overrides[name];
+    if (changed != null) return changed.startsWith('https://') ? changed : '$site${arabic ? '/ar' : ''}$changed';
+    return ownSite ? '$site${arabic ? '/ar' : ''}$path' : path;
+  }
 
   String title(S s) => switch (this) {
     mock => s.mockExam,
@@ -55,6 +65,7 @@ enum ExamPage {
     about => s.about,
     faq => s.faqTitle,
     deleteAccount => s.deleteAccount,
+    announcement => s.academy,
   };
 
   String line(S s) => switch (this) {
@@ -69,6 +80,7 @@ enum ExamPage {
     about => s.aboutLine,
     faq => s.helpLine,
     deleteAccount => s.deleteWebLine,
+    announcement => s.academyLine,
   };
 }
 

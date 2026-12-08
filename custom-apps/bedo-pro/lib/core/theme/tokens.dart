@@ -1,18 +1,41 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../look.dart';
+
 /// The Australian Dental Academy's WDA brand, as the app draws it.
 ///
 /// Navy carries the brand, red is the one action colour, sky is the second
 /// voice (numbers, links on navy). No gradients: every surface is a flat
 /// colour, and depth comes from hairlines and one soft shadow.
 abstract final class Brand {
-  static const navy = Color(0xFF0A2A47);
-  static const navyDeep = Color(0xFF0F3C63);
-  static const red = Color(0xFFD4202B);
-  static const redPressed = Color(0xFFB81A24);
-  static const sky = Color(0xFF4B89BC);
-  static const skyOnNavy = Color(0xFF8DB9E0);
+  static Color navy = Look.defaultNavy;
+  static Color navyDeep = _navyDeep;
+  static Color red = Look.defaultRed;
+  static Color redPressed = _redPressed;
+  static Color sky = Look.defaultSky;
+  static Color skyOnNavy = _skyOnNavy;
   static const mist = Color(0xFFA9BBD0);
+
+  /// The logo set in Studio, else the crest.
+  static String? logoUrl;
+
+  static const _navyDeep = Color(0xFF0F3C63);
+  static const _redPressed = Color(0xFFB81A24);
+  static const _skyOnNavy = Color(0xFF8DB9E0);
+
+  /// The academy's colours from Studio (Look). A colour left as designed keeps
+  /// its designed shades exactly; a changed one gets shades made from it.
+  static void apply(Look look) {
+    navy = look.navy;
+    logoUrl = look.logoUrl;
+    red = look.red;
+    sky = look.sky;
+    navyDeep = look.navy == Look.defaultNavy ? _navyDeep : Color.lerp(look.navy, Colors.white, 0.12)!;
+    redPressed = look.red == Look.defaultRed ? _redPressed : Color.lerp(look.red, Colors.black, 0.14)!;
+    skyOnNavy = look.sky == Look.defaultSky ? _skyOnNavy : Color.lerp(look.sky, Colors.white, 0.35)!;
+    Palette._light = Palette._lightFrom(look);
+    Palette._dark = Palette._darkFrom(look);
+  }
 }
 
 /// The colours of one appearance (light or dark).
@@ -71,28 +94,33 @@ class Palette extends ThemeExtension<Palette> {
   final Color shadow;
   final bool isDark;
 
-  static const light = Palette(
+  static Palette get light => _light;
+  static Palette get dark => _dark;
+  static Palette _light = _lightFrom(Look.defaults);
+  static Palette _dark = _darkFrom(Look.defaults);
+
+  static Palette _lightFrom(Look look) => Palette(
     ground: Color(0xFFF4F7FA),
     surface: Color(0xFFFFFFFF),
     raised: Color(0xFFEEF2F7),
-    ink: Color(0xFF0A2A47),
+    ink: look.navy,
     muted: Color(0xFF56657A),
     faint: Color(0xFF8A97A8),
     line: Color(0xFFE3E8EF),
-    navyBlock: Brand.navy,
+    navyBlock: look.navy,
     onNavy: Colors.white,
     onNavyMuted: Brand.mist,
-    accent: Brand.red,
-    accentText: Color(0xFFC41C26),
-    skyText: Color(0xFF2F6EA3),
-    skyTint: Color(0xFFE7F0F8),
-    redTint: Color(0xFFFBE9EA),
+    accent: look.red,
+    accentText: look.red == Look.defaultRed ? const Color(0xFFC41C26) : Color.lerp(look.red, Colors.black, 0.08)!,
+    skyText: look.sky == Look.defaultSky ? const Color(0xFF2F6EA3) : Color.lerp(look.sky, Colors.black, 0.25)!,
+    skyTint: look.sky == Look.defaultSky ? const Color(0xFFE7F0F8) : Color.lerp(look.sky, Colors.white, 0.86)!,
+    redTint: look.red == Look.defaultRed ? const Color(0xFFFBE9EA) : Color.lerp(look.red, Colors.white, 0.9)!,
     skeleton: Color(0xFFE6EBF1),
     shadow: Color(0x1A0A2A47),
     isDark: false,
   );
 
-  static const dark = Palette(
+  static Palette _darkFrom(Look look) => Palette(
     ground: Color(0xFF061B30),
     surface: Color(0xFF0C2742),
     raised: Color(0xFF12324F),
@@ -100,14 +128,14 @@ class Palette extends ThemeExtension<Palette> {
     muted: Color(0xFFA9BBD0),
     faint: Color(0xFF7189A3),
     line: Color(0xFF1A3D5E),
-    navyBlock: Color(0xFF0F3C63),
+    navyBlock: look.navy == Look.defaultNavy ? const Color(0xFF0F3C63) : Color.lerp(look.navy, Colors.white, 0.12)!,
     onNavy: Colors.white,
     onNavyMuted: Color(0xFFB7C8DA),
-    accent: Brand.red,
-    accentText: Color(0xFFFF6B73),
-    skyText: Color(0xFF8DB9E0),
-    skyTint: Color(0xFF123A5C),
-    redTint: Color(0xFF3A1A24),
+    accent: look.red,
+    accentText: look.red == Look.defaultRed ? const Color(0xFFFF6B73) : Color.lerp(look.red, Colors.white, 0.35)!,
+    skyText: look.sky == Look.defaultSky ? const Color(0xFF8DB9E0) : Color.lerp(look.sky, Colors.white, 0.35)!,
+    skyTint: look.sky == Look.defaultSky ? const Color(0xFF123A5C) : Color.lerp(look.sky, const Color(0xFF061B30), 0.7)!,
+    redTint: look.red == Look.defaultRed ? const Color(0xFF3A1A24) : Color.lerp(look.red, const Color(0xFF061B30), 0.8)!,
     skeleton: Color(0xFF12324F),
     shadow: Color(0x66000000),
     isDark: true,

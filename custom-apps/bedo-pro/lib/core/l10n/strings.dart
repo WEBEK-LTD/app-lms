@@ -8,19 +8,31 @@ class S {
 
   static S of(BuildContext context) => S._(Localizations.localeOf(context).languageCode == 'ar');
 
+  /// The words in one language ('en' or 'ar'), outside a screen.
+  factory S.language(String code) => S._(code == 'ar');
+
   String _(String en, String arabic) => ar ? arabic : en;
+
+  /// Texts the academy changed in Studio (Look.textKeys): key → language → text.
+  static Map<String, Map<String, String>> overrides = const {};
+
+  String _o(String key, String en, String arabic) {
+    final changed = overrides[key]?[ar ? 'ar' : 'en']?.trim();
+    return changed == null || changed.isEmpty ? _(en, arabic) : changed;
+  }
 
   // Brand
   String get appName => _('Bedo Pro', 'بيدو برو');
   String get academy => _('Australian Dental Academy', 'الأكاديمية الأسترالية لطب الأسنان');
   String get academyLine => _('Postgraduate dental education, online and in person.', 'تعليم عالٍ في طب الأسنان، عبر الإنترنت وحضوريًا.');
-  String get visionA => _('Our vision,', 'رؤيتنا،');
-  String get visionB => _('your future.', 'مستقبلك.');
+  String get visionA => _o('visionA', 'Our vision,', 'رؤيتنا،');
+  String get visionB => _o('visionB', 'your future.', 'مستقبلك.');
 
   // Welcome and sign-in
-  String get heroA => _('Advance your clinical career with', 'طوّر مسيرتك السريرية');
-  String get heroB => _('confidence.', 'بثقة.');
-  String get heroLine => _(
+  String get heroA => _o('heroA', 'Advance your clinical career with', 'طوّر مسيرتك السريرية');
+  String get heroB => _o('heroB', 'confidence.', 'بثقة.');
+  String get heroLine => _o(
+    'heroLine',
     'Preparation for the ADC Part 1 and Part 2 exams — live online classes and hands-on onsite courses in Melbourne and Parramatta, taught by dentists registered in Australia.',
     'التحضير لاختباري ADC الجزء الأول والثاني: حصص مباشرة عبر الإنترنت ودورات عملية حضورية في ملبورن وباراماتا، يقدّمها أطباء أسنان مسجّلون في أستراليا.',
   );

@@ -218,11 +218,11 @@ class _PlayerState extends State<_Player> {
                 border: Border.all(color: Colors.white.withValues(alpha: 0.3), width: 8, strokeAlign: BorderSide.strokeAlignOutside),
               ),
               child: v != null
-                  ? const Padding(
+                  ? Padding(
                       padding: EdgeInsets.all(24),
                       child: CircularProgressIndicator(strokeWidth: 3, color: Brand.navy),
                     )
-                  : const Center(child: Glyph(Symbols.play_arrow_rounded, size: 40, color: Brand.navy, fill: true)),
+                  : Center(child: Glyph(Symbols.play_arrow_rounded, size: 40, color: Brand.navy, fill: true)),
             ),
           ),
         ),

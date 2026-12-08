@@ -385,7 +385,7 @@ class _ItemRow extends StatelessWidget {
         ? Container(
             width: 22,
             height: 22,
-            decoration: const BoxDecoration(color: Brand.red, shape: BoxShape.circle),
+            decoration: BoxDecoration(color: Brand.red, shape: BoxShape.circle),
             child: const Center(child: Glyph(Symbols.check_rounded, size: 14, color: Colors.white, weight: 700)),
           )
         : item.locked

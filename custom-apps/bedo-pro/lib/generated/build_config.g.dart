@@ -9,3 +9,6 @@ const builtApiUrl = 'https://australiandentalacademy.com/wp-json/yallapp/v1';
 
 /// The app's id on the Yallapp platform ('' outside the pipeline).
 const builtAppId = '';
+
+/// The Yallapp platform, for the look set in Studio ('' outside the pipeline).
+const builtPlatformUrl = '';

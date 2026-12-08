@@ -6,6 +6,7 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../../core/data/models.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/look_controller.dart';
 import '../../core/motion.dart';
 import '../../core/state.dart';
 import '../../core/theme/tokens.dart';
@@ -21,6 +22,7 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(sessionProvider);
+    final look = ref.watch(lookProvider);
     final p = context.palette;
     final s = context.s;
     final top = MediaQuery.paddingOf(context).top;
@@ -48,31 +50,87 @@ class HomeScreen extends ConsumerWidget {
                 child: Stagger(index: 0, child: _SignInCard(onTap: () => context.push('/sign-in'))),
               ),
             const SliverToBoxAdapter(child: _OfflineNote()),
-            SliverToBoxAdapter(
-              child: SectionHead(kicker: s.theProgram, title: s.oneProgram),
-            ),
-            const SliverToBoxAdapter(child: Stagger(index: 2, child: PathwayPair())),
-            SliverToBoxAdapter(
-              child: SectionHead(kicker: s.examTools, title: s.examToolsLine, action: s.seeAll, onAction: () => context.go('/exams')),
-            ),
-            const SliverToBoxAdapter(child: ExamDesk()),
-            SliverToBoxAdapter(
-              child: SectionHead(kicker: s.startWith, title: s.startWithLine, action: s.seeAll, onAction: () => context.go('/courses')),
-            ),
-            const SliverToBoxAdapter(child: Postcards()),
-            SliverToBoxAdapter(
-              child: SectionHead(kicker: s.whyKicker, title: s.whyLine),
-            ),
-            const SliverToBoxAdapter(child: WhyLedger()),
-            SliverToBoxAdapter(
-              child: SectionHead(kicker: s.champions, title: s.championsLine),
-            ),
-            const SliverToBoxAdapter(child: Champions()),
-            const SliverToBoxAdapter(child: VisionPlate()),
+            // The academy's announcement from Studio, when it has one on.
+            if (look.bannerText(s.ar ? 'ar' : 'en') case final text?) SliverToBoxAdapter(child: _Announcement(text: text, link: look.bannerLink)),
+            // Home's sections in the order set in Studio (as designed unless changed), without the hidden ones.
+            for (final id in look.homeSections)
+              if (!look.hiddenSections.contains(id)) ..._section(context, id),
             const SliverToBoxAdapter(child: SizedBox(height: Space.section)),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// One of Home's sections (Look.defaultHomeSections): its heading and its body.
+List<Widget> _section(BuildContext context, String id) {
+  final s = context.s;
+  return switch (id) {
+    'program' => [
+      SliverToBoxAdapter(child: SectionHead(kicker: s.theProgram, title: s.oneProgram)),
+      const SliverToBoxAdapter(child: Stagger(index: 2, child: PathwayPair())),
+    ],
+    'exams' => [
+      SliverToBoxAdapter(
+        child: SectionHead(kicker: s.examTools, title: s.examToolsLine, action: s.seeAll, onAction: () => context.go('/exams')),
+      ),
+      const SliverToBoxAdapter(child: ExamDesk()),
+    ],
+    'courses' => [
+      SliverToBoxAdapter(
+        child: SectionHead(kicker: s.startWith, title: s.startWithLine, action: s.seeAll, onAction: () => context.go('/courses')),
+      ),
+      const SliverToBoxAdapter(child: Postcards()),
+    ],
+    'why' => [
+      SliverToBoxAdapter(child: SectionHead(kicker: s.whyKicker, title: s.whyLine)),
+      const SliverToBoxAdapter(child: WhyLedger()),
+    ],
+    'champions' => [
+      SliverToBoxAdapter(child: SectionHead(kicker: s.champions, title: s.championsLine)),
+      const SliverToBoxAdapter(child: Champions()),
+    ],
+    'vision' => [const SliverToBoxAdapter(child: VisionPlate())],
+    _ => const [],
+  };
+}
+
+/// The academy's announcement on Home (set in Studio): a flat sky band with
+/// its words, and its page when it links one.
+class _Announcement extends StatelessWidget {
+  const _Announcement({required this.text, this.link});
+  final String text;
+  final String? link;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final t = context.type;
+    final body = Container(
+      padding: const EdgeInsets.fromLTRB(Space.l, Space.m, Space.l, Space.m),
+      decoration: BoxDecoration(color: p.skyTint, borderRadius: BorderRadius.circular(Corner.card)),
+      child: Row(
+        children: [
+          Glyph(Symbols.campaign_rounded, size: 20, color: p.skyText),
+          const SizedBox(width: Space.m),
+          Expanded(child: Text(text, style: t.small.copyWith(color: p.ink, fontSize: 14))),
+          if (link != null) ...[
+            const SizedBox(width: Space.s),
+            Glyph(Symbols.chevron_right_rounded, size: 20, color: p.skyText, mirror: true),
+          ],
+        ],
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(Space.gutter, Space.m, Space.gutter, 0),
+      child: link == null
+          ? body
+          : Pressable(
+              semantics: text,
+              onTap: () => context.push('/page/${ExamPage.announcement.name}'),
+              child: body,
+            ),
     );
   }
 }
@@ -288,7 +346,7 @@ class ExamDesk extends StatelessWidget {
                             width: 46,
                             height: 46,
                             decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                            child: const Center(child: Glyph(Symbols.north_east_rounded, size: 22, color: Brand.navy, mirror: true, weight: 600)),
+                            child: Center(child: Glyph(Symbols.north_east_rounded, size: 22, color: Brand.navy, mirror: true, weight: 600)),
                           ),
                         ],
                       ),
