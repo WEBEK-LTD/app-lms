@@ -12998,4 +12998,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get mastheadWelcome => 'Hoş geldin';
+
+  @override
+  String get bandShow => 'Göster';
+
+  @override
+  String get bandHide => 'Gizle';
+
+  @override
+  String get bandForgot => 'Şifreni mi unuttun?';
+
+  @override
+  String get bandCreate => 'Hesap oluştur';
 }

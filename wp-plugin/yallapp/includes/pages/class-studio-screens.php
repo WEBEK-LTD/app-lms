@@ -355,13 +355,25 @@ class Studio_Screens {
 		if ( ! in_array( $raw['style'] ?? null, self::SIGN_IN_STYLES, true ) ) {
 			return null;
 		}
-		return array(
+		$look = array(
 			'style'     => $raw['style'],
 			'image_url' => self::url( $raw['image_url'] ?? null ),
 			'title'     => self::texts( $raw['title'] ?? null, 60 ),
 			'subtitle'  => self::texts( $raw['subtitle'] ?? null, 140 ),
 			'show_logo' => false !== ( $raw['show_logo'] ?? true ),
 		);
+		// 258 The band's line under the form and its page colours, when set.
+		$note = self::texts( $raw['note'] ?? null, 140 );
+		if ( is_array( $note ) ) {
+			$look['note'] = $note;
+		}
+		foreach ( array( 'background', 'dark_background' ) as $field ) {
+			$colour = self::hex( $raw[ $field ] ?? null );
+			if ( null !== $colour ) {
+				$look[ $field ] = $colour;
+			}
+		}
+		return $look;
 	}
 
 	/**

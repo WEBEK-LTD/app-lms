@@ -223,7 +223,7 @@ export function ScreensEditor({
 
   const screens: StudioScreens = useMemo(
     () => ({
-      sign_in: { ...look, title: clean(look.title), subtitle: clean(look.subtitle) },
+      sign_in: { ...look, title: clean(look.title), subtitle: clean(look.subtitle), ...(look.note ? { note: clean(look.note) } : {}) },
       account_menu: {
         header,
         ...(header === "night" && accent.toUpperCase() !== NIGHT_GOLD ? { accent: accent.toUpperCase() } : {}),
@@ -434,6 +434,37 @@ export function ScreensEditor({
               </div>
             ))}
           </div>
+          {/* 258 The band: a line under the form, and the page's colours under the band. */}
+          {look.style === "band" ? (
+            <div className="flex flex-col gap-3" data-sign-in-band-fields="">
+              <span className="text-[15px] font-bold">{t("studio.bandNote")}</span>
+              <span className="text-sm text-muted">{t("studio.bandNoteHint")}</span>
+              {languages.map((l) => (
+                <label key={l.code} className="flex flex-col gap-1 text-sm">
+                  <span className="font-semibold">{t("studio.bandNoteIn", { language: l.name })}</span>
+                  <input
+                    className="h-11 rounded-[10px] border border-line-strong px-3"
+                    maxLength={SCREEN_LIMITS.subtitle}
+                    value={look.note?.[l.code] ?? ""}
+                    onChange={(e) => setLook((v) => ({ ...v, note: { ...(v.note ?? {}), [l.code]: e.target.value } }))}
+                  />
+                </label>
+              ))}
+              <div className="flex flex-wrap gap-4">
+                {(["background", "dark_background"] as const).map((key) => (
+                  <label key={key} className="flex items-center gap-2 text-sm">
+                    <span className="font-semibold">{t(key === "background" ? "studio.bandPage" : "studio.bandPageDark")}</span>
+                    <input type="color" value={look[key] ?? (key === "background" ? "#FFFFFF" : "#14121F")} onChange={(e) => setLook((v) => ({ ...v, [key]: e.target.value.toUpperCase() }))} className="h-8 w-11 cursor-pointer rounded-md border border-line-strong bg-white p-0.5" />
+                    {look[key] ? (
+                      <button type="button" onClick={() => setLook((v) => ({ ...v, [key]: null }))} className="rounded-md border border-line-strong bg-white px-2 py-0.5 text-xs">
+                        {t("studio.liveLookAccentReset")}
+                      </button>
+                    ) : null}
+                  </label>
+                ))}
+              </div>
+            </div>
+          ) : null}
           <label className="flex cursor-pointer items-center gap-2.5 text-[15px]">
             <input type="checkbox" checked={look.show_logo} onChange={(e) => setLook((l) => ({ ...l, show_logo: e.target.checked }))} className="h-4 w-4 accent-midnight" />
             {t("studio.showLogo")}

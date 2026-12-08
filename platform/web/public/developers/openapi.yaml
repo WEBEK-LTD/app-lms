@@ -13266,6 +13266,9 @@ components:
                 title: { type: object, additionalProperties: { type: string }, description: 'Instead of "Welcome", per language code.', example: { en: Welcome to Safra, ar: أهلًا بك في سفرة } }
                 subtitle: { type: object, additionalProperties: { type: string }, description: 'The line under it, per language code.' }
                 show_logo: { type: boolean }
+                note: { type: object, additionalProperties: { type: string }, description: "258 For `band`: a line with an info icon under the form, per language code; missing, none." }
+                background: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 For `band`: the page under the band; missing, the app's background." }
+                dark_background: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 `background` by night; missing, the app's dark background." }
             account_menu:
               type: object
               required: [header, items]

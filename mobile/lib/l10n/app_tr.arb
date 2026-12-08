@@ -3479,5 +3479,9 @@
   "mastheadMorning": "Günaydın, {name}",
   "mastheadAfternoon": "İyi günler, {name}",
   "mastheadEvening": "İyi akşamlar, {name}",
-  "mastheadWelcome": "Hoş geldin"
+  "mastheadWelcome": "Hoş geldin",
+  "bandShow": "Göster",
+  "bandHide": "Gizle",
+  "bandForgot": "Şifreni mi unuttun?",
+  "bandCreate": "Hesap oluştur"
 }

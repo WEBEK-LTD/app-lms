@@ -20989,6 +20989,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Welcome'**
   String get mastheadWelcome;
+
+  /// 258 The band sign-in: shows the password typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get bandShow;
+
+  /// 258 The band sign-in: hides the password again.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get bandHide;
+
+  /// 258 The band sign-in: the link to set a new password.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get bandForgot;
+
+  /// 258 The band sign-in: the button to make a new account.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get bandCreate;
 }
 
 class _AppLocalizationsDelegate

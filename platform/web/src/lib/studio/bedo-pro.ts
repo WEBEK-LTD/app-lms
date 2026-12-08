@@ -522,6 +522,14 @@ export const BEDO_PROJECT: TemplateProject = {
           tr: "Australian Dental Academy öğrenci hesabını kullan.",
         },
         show_logo: true,
+        // The line under the form, and the paper colour under the band.
+        note: {
+          en: "New to the academy? Your account is the one you use on the website.",
+          ar: "جديد في الأكاديمية؟ حسابك هو نفسه الذي تستخدمه على الموقع.",
+          tr: "Akademide yeni misin? Hesabın, sitede kullandığın hesaptır.",
+        },
+        background: C.paper,
+        dark_background: C.night,
       },
       account_menu: {
         header: "card",

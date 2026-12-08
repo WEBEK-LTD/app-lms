@@ -46,6 +46,8 @@ class SignInScreen extends ConsumerStatefulWidget {
 }
 
 class _SignInScreenState extends ConsumerState<SignInScreen> {
+  // 258 The band sign-in's password, shown while asked.
+  bool _showPassword = false;
   final _phone = TextEditingController();
   final _email = TextEditingController();
   final _password = TextEditingController();
@@ -421,11 +423,17 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     final p = context.palette;
     final config = ref.read(appConfigProvider);
     final resetUrl = config.auth.passwordResetUrl;
-    final label = TextStyle(
-      fontSize: 14,
-      fontWeight: FontWeight.w600,
-      color: p.text,
-    );
+    // 258 The band: the fields as lines with their names small over them,
+    // nothing inside them, the password's Show, a short Forgot password?.
+    final band = config.screens?.signIn?.style == SignInLookStyle.band;
+    final label = band
+        ? TextStyle(
+            fontSize: 13,
+            height: 1.45,
+            fontWeight: FontWeight.w700,
+            color: p.textSecondary,
+          )
+        : TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: p.text);
     return [
       Text(context.l10n.emailAddress, style: label),
       const SizedBox(height: 10),
@@ -440,7 +448,9 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
         autofillHints: const [AutofillHints.email],
         inputFormatters: [LengthLimitingTextInputFormatter(191)],
         style: TextStyle(fontSize: 17, color: p.text),
-        decoration: InputDecoration(hintText: context.l10n.emailAddress),
+        decoration: InputDecoration(
+          hintText: band ? null : context.l10n.emailAddress,
+        ),
         onChanged: (_) => setState(() => _error = null),
         onSubmitted: (_) => _byPassword ? null : _submit(),
       ),
@@ -450,13 +460,32 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
         const SizedBox(height: 10),
         TextField(
           controller: _password,
-          obscureText: true,
+          obscureText: !(band && _showPassword),
           textInputAction: TextInputAction.done,
           autocorrect: false,
           enableSuggestions: false,
           autofillHints: const [AutofillHints.password],
           style: TextStyle(fontSize: 17, color: p.text),
-          decoration: InputDecoration(hintText: context.l10n.password),
+          decoration: InputDecoration(
+            hintText: band ? null : context.l10n.password,
+            suffixIcon: band
+                ? TextButton(
+                    key: const ValueKey('sign-in-band-show'),
+                    onPressed: () =>
+                        setState(() => _showPassword = !_showPassword),
+                    child: Text(
+                      _showPassword
+                          ? context.l10n.bandHide
+                          : context.l10n.bandShow,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: Theme.of(context).colorScheme.tertiary,
+                      ),
+                    ),
+                  )
+                : null,
+          ),
           onChanged: (_) => setState(() => _error = null),
           onSubmitted: (_) => _submit(),
         ),
@@ -465,7 +494,16 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
             alignment: AlignmentDirectional.centerEnd,
             child: TextButton(
               onPressed: () => openExternal(resetUrl),
-              child: Text(context.l10n.forgotPassword),
+              child: band
+                  ? Text(
+                      context.l10n.bandForgot,
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w700,
+                        color: Theme.of(context).colorScheme.tertiary,
+                      ),
+                    )
+                  : Text(context.l10n.forgotPassword),
             ),
           ),
       ],
@@ -648,9 +686,15 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       if (_error != null) ...[const SizedBox(height: 10), InlineError(_error!)],
       const SizedBox(height: 32),
       PrimaryButton(
-        label: _byPassword || _passwordMode
+        // 258 The band: "Continue →", as the academy's app.
+        label: style == SignInLookStyle.band
+            ? context.l10n.continueAction
+            : _byPassword || _passwordMode
             ? context.l10n.signIn
             : context.l10n.sendCode,
+        trailingIcon: style == SignInLookStyle.band
+            ? Symbols.arrow_forward_rounded
+            : null,
         loading: _sending,
         onPressed: _valid && !previewBlocked ? _submit : null,
       ),
@@ -681,7 +725,31 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
             ],
           ),
       ],
-      if (passwords == null || !config.auth.signupAllowed) ...[
+      // 258 The band's own line under the form, with an info icon.
+      if (style == SignInLookStyle.band &&
+          look != null &&
+          (textFor(look.note, language) ?? '').isNotEmpty) ...[
+        const SizedBox(height: 28),
+        Row(
+          key: const ValueKey('sign-in-band-note'),
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            AppIcon(Symbols.info_rounded, size: 18, color: p.textTertiary),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                textFor(look.note, language)!,
+                style: TextStyle(
+                  fontSize: 13,
+                  height: 1.45,
+                  fontWeight: FontWeight.w500,
+                  color: p.textSecondary,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ] else if (passwords == null || !config.auth.signupAllowed) ...[
         const SizedBox(height: 32),
         Text(
           _byPassword
@@ -743,7 +811,12 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     // 258 The band: the back button, the words and the logo in white on the
     // main colour across the top, the form under it.
     if (style == SignInLookStyle.band) {
+      final dark = Theme.of(context).brightness == Brightness.dark;
       return Scaffold(
+        // 258 The page under the band in the owner's colour.
+        backgroundColor: parseHexColor(
+          dark ? (look?.darkBackground ?? look?.background) : look?.background,
+        ),
         body: _band(
           context,
           logo: logo,

@@ -13119,4 +13119,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mastheadWelcome => 'Welcome';
+
+  @override
+  String get bandShow => 'Show';
+
+  @override
+  String get bandHide => 'Hide';
+
+  @override
+  String get bandForgot => 'Forgot password?';
+
+  @override
+  String get bandCreate => 'Create account';
 }

@@ -14541,5 +14541,21 @@
   "mastheadWelcome": "Welcome",
   "@mastheadWelcome": {
     "description": "258 The masthead header for someone without a first name."
+  },
+  "bandShow": "Show",
+  "@bandShow": {
+    "description": "258 The band sign-in: shows the password typed."
+  },
+  "bandHide": "Hide",
+  "@bandHide": {
+    "description": "258 The band sign-in: hides the password again."
+  },
+  "bandForgot": "Forgot password?",
+  "@bandForgot": {
+    "description": "258 The band sign-in: the link to set a new password."
+  },
+  "bandCreate": "Create account",
+  "@bandCreate": {
+    "description": "258 The band sign-in: the button to make a new account."
   }
 }

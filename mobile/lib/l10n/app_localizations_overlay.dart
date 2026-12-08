@@ -13905,4 +13905,16 @@ class OverlayLocalizations extends AppLocalizations {
   @override
   String get mastheadWelcome =>
       overlay.text('mastheadWelcome') ?? base.mastheadWelcome;
+
+  @override
+  String get bandShow => overlay.text('bandShow') ?? base.bandShow;
+
+  @override
+  String get bandHide => overlay.text('bandHide') ?? base.bandHide;
+
+  @override
+  String get bandForgot => overlay.text('bandForgot') ?? base.bandForgot;
+
+  @override
+  String get bandCreate => overlay.text('bandCreate') ?? base.bandCreate;
 }

@@ -3477,4 +3477,8 @@
 {"key":"mastheadMorning","en":"Good morning, {name}","ar":"صباح الخير، {name}","tr":"Günaydın, {name}","description":"258 The masthead header before noon.","placeholders":{"name":"String"}},
 {"key":"mastheadAfternoon","en":"Good afternoon, {name}","ar":"مساء الخير، {name}","tr":"İyi günler, {name}","description":"258 The masthead header from noon to six.","placeholders":{"name":"String"}},
 {"key":"mastheadEvening","en":"Good evening, {name}","ar":"مساء الخير، {name}","tr":"İyi akşamlar, {name}","description":"258 The masthead header from six.","placeholders":{"name":"String"}},
-{"key":"mastheadWelcome","en":"Welcome","ar":"أهلًا بك","tr":"Hoş geldin","description":"258 The masthead header for someone without a first name."}]}
+{"key":"mastheadWelcome","en":"Welcome","ar":"أهلًا بك","tr":"Hoş geldin","description":"258 The masthead header for someone without a first name."},
+{"key":"bandShow","en":"Show","ar":"إظهار","tr":"Göster","description":"258 The band sign-in: shows the password typed."},
+{"key":"bandHide","en":"Hide","ar":"إخفاء","tr":"Gizle","description":"258 The band sign-in: hides the password again."},
+{"key":"bandForgot","en":"Forgot password?","ar":"نسيت كلمة المرور؟","tr":"Şifreni mi unuttun?","description":"258 The band sign-in: the link to set a new password."},
+{"key":"bandCreate","en":"Create account","ar":"إنشاء حساب","tr":"Hesap oluştur","description":"258 The band sign-in: the button to make a new account."}]}

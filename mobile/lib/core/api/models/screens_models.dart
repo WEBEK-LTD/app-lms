@@ -39,6 +39,9 @@ class SignInLook {
     this.title = const {},
     this.subtitle = const {},
     this.showLogo = true,
+    this.note = const {},
+    this.background,
+    this.darkBackground,
   });
 
   factory SignInLook.fromJson(Json json) {
@@ -58,8 +61,18 @@ class SignInLook {
       title: _texts(json['title']),
       subtitle: _texts(json['subtitle']),
       showLogo: json['show_logo'] != false,
+      note: _texts(json['note']),
+      background: optString(json, 'background'),
+      darkBackground: optString(json, 'dark_background'),
     );
   }
+
+  /// 258 For `band`: a line with an info icon under the form, per language.
+  final Map<String, String> note;
+
+  /// 258 For `band`: the page under the band, by day and by night.
+  final String? background;
+  final String? darkBackground;
 
   final SignInLookStyle style;
   final String? imageUrl;

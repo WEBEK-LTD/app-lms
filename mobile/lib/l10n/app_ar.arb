@@ -3479,5 +3479,9 @@
   "mastheadMorning": "صباح الخير، {name}",
   "mastheadAfternoon": "مساء الخير، {name}",
   "mastheadEvening": "مساء الخير، {name}",
-  "mastheadWelcome": "أهلًا بك"
+  "mastheadWelcome": "أهلًا بك",
+  "bandShow": "إظهار",
+  "bandHide": "إخفاء",
+  "bandForgot": "نسيت كلمة المرور؟",
+  "bandCreate": "إنشاء حساب"
 }

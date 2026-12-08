@@ -13521,4 +13521,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mastheadWelcome => 'أهلًا بك';
+
+  @override
+  String get bandShow => 'إظهار';
+
+  @override
+  String get bandHide => 'إخفاء';
+
+  @override
+  String get bandForgot => 'نسيت كلمة المرور؟';
+
+  @override
+  String get bandCreate => 'إنشاء حساب';
 }

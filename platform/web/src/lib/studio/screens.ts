@@ -33,6 +33,11 @@ export interface SignInLook {
   title: ScreenTexts;
   subtitle: ScreenTexts;
   show_logo: boolean;
+  /** 258 For `band`: a line with an info icon under the form, per language; missing, none. */
+  note?: ScreenTexts;
+  /** 258 For `band`: the page under the band, by day and by night; missing, the app's. */
+  background?: string | null;
+  dark_background?: string | null;
 }
 
 /**
@@ -385,6 +390,13 @@ export function parseStudioScreens(input: unknown): { screens: StudioScreens; pr
       subtitle: texts(s.subtitle, SCREEN_LIMITS.subtitle, problems, "The line under the welcome"),
       show_logo: s.show_logo !== false,
     };
+    // 258 The band's line under the form and its page colours.
+    const note = texts(s.note, SCREEN_LIMITS.subtitle, problems, "The line under the form");
+    if (Object.keys(note).length) screens.sign_in.note = note;
+    for (const key of ["background", "dark_background"] as const) {
+      const colour = hexOrNull(s[key], problems);
+      if (colour) screens.sign_in[key] = colour;
+    }
   }
 
   const m = v.account_menu && typeof v.account_menu === "object" ? (v.account_menu as Record<string, unknown>) : null;

@@ -4939,6 +4939,26 @@ export const APP_STRING_NOTES: Record<string, { en?: string; ar: string; tr: str
     ar: "على تذكرة الرحلة: أين تتوقف الطائرة.",
     tr: "Yolculuk biletinde: uçağın aktarma yaptığı yer.",
   },
+  "258 The band sign-in: shows the password typed.": {
+    en: "On the band sign-in: shows the password typed.",
+    ar: "في تسجيل الدخول بالشريط: يُظهر كلمة المرور المكتوبة.",
+    tr: "Şeritli girişte: yazılan şifreyi gösterir.",
+  },
+  "258 The band sign-in: hides the password again.": {
+    en: "On the band sign-in: hides the password again.",
+    ar: "في تسجيل الدخول بالشريط: يُخفي كلمة المرور مرة أخرى.",
+    tr: "Şeritli girişte: şifreyi yeniden gizler.",
+  },
+  "258 The band sign-in: the link to set a new password.": {
+    en: "On the band sign-in: the link to set a new password.",
+    ar: "في تسجيل الدخول بالشريط: رابط تعيين كلمة مرور جديدة.",
+    tr: "Şeritli girişte: yeni şifre belirleme bağlantısı.",
+  },
+  "258 The band sign-in: the button to make a new account.": {
+    en: "On the band sign-in: the button to make a new account.",
+    ar: "في تسجيل الدخول بالشريط: زر إنشاء حساب جديد.",
+    tr: "Şeritli girişte: yeni hesap oluşturma düğmesi.",
+  },
   "258 The course on its plate: the next lesson.": {
     en: "On the course's plate: the next lesson (\"Next · …\").",
     ar: "على لوح الدورة: الدرس التالي («التالي · …»).",
