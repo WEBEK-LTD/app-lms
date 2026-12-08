@@ -76,6 +76,7 @@ const HEADER_NAMES: Record<AccountHeader, DashKey> = {
   tiles: "studio.menuTopTiles",
   night: "studio.menuTopNight",
   academy: "studio.menuTopAcademy",
+  ledger: "studio.menuTopLedger",
 };
 const HEADER_HINTS: Record<AccountHeader, DashKey> = {
   plain: "studio.menuTopPlainHint",
@@ -84,6 +85,7 @@ const HEADER_HINTS: Record<AccountHeader, DashKey> = {
   tiles: "studio.menuTopTilesHint",
   night: "studio.menuTopNightHint",
   academy: "studio.menuTopAcademyHint",
+  ledger: "studio.menuTopLedgerHint",
 };
 
 /** The app's own icon for each entry, for the list and the preview. */
@@ -904,7 +906,7 @@ function SystemAccountPhone({ look, dark, lang, brand, accent, image, testId }: 
 
 function MenuPreview({
   entries,
-  header,
+  header: own,
   color,
   accent,
   dark,
@@ -926,6 +928,8 @@ function MenuPreview({
   iconOf: (e: Entry) => IconName;
   t: ReturnType<typeof useDashT>;
 }) {
+  // 258 C The ledger drawn as the card on the main colour.
+  const header = own === "ledger" ? "card" : own;
   const night = header === "night";
   // 132.9 The app's own words for the sample person and signing out.
   const w = chromeWords(lang);

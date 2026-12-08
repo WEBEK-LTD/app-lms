@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../auth/country_codes.dart';
 import '../../../core/api/models/models.dart';
+import 'ledger_account_top.dart';
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/config/build_config_data.dart';
 import '../../../core/gate/app_gate.dart';
@@ -342,7 +343,8 @@ class ProfileScreen extends ConsumerWidget {
     // 118.3 The cover, tiles and night looks draw the whole page.
     if (design != null &&
         design.header != AccountMenuHeader.plain &&
-        design.header != AccountMenuHeader.card) {
+        design.header != AccountMenuHeader.card &&
+        design.header != AccountMenuHeader.ledger) {
       return AccountLook(
         design: design,
         entries: designedEntries(design),
@@ -360,76 +362,89 @@ class ProfileScreen extends ConsumerWidget {
           // 167 Its end past a tab bar floating over it, so Sign out shows.
           padding: EdgeInsets.fromLTRB(20, 24, 20, accountListEnd(context, 24)),
           children: [
-            Container(
-              key: onCard ? const ValueKey('account-card') : null,
-              padding: onCard ? const EdgeInsets.all(16) : EdgeInsets.zero,
-              decoration: onCard
-                  ? BoxDecoration(
-                      color: p.primary,
-                      borderRadius: BorderRadius.circular(context.shapes.r(20)),
-                    )
-                  : null,
-              child: Row(
-                children: [
-                  ClipOval(
-                    child: user?.avatarUrl != null
-                        ? AppNetworkImage(
-                            url: user!.avatarUrl,
-                            width: 64,
-                            height: 64,
-                          )
-                        : Container(
-                            width: 64,
-                            height: 64,
-                            color: p.placeholderFor(2),
-                            alignment: Alignment.center,
-                            child: AppIcon(
-                              AppIcons.account,
-                              size: 30,
-                              color: p.text,
-                            ),
-                          ),
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Semantics(
-                          header: true,
-                          child: Text(
-                            user?.name ?? '',
-                            style: TextStyle(
-                              fontSize: 19,
-                              fontWeight: FontWeight.w700,
-                              color: headText,
-                            ),
-                          ),
+            // 258 C The ledger's card and tiles.
+            if (design?.header == AccountMenuHeader.ledger)
+              LedgerAccountTop(
+                user: user,
+                onEdit: user == null
+                    ? null
+                    : () => context.push(Paths.editProfile),
+              )
+            else
+              Container(
+                key: onCard ? const ValueKey('account-card') : null,
+                padding: onCard ? const EdgeInsets.all(16) : EdgeInsets.zero,
+                decoration: onCard
+                    ? BoxDecoration(
+                        color: p.primary,
+                        borderRadius: BorderRadius.circular(
+                          context.shapes.r(20),
                         ),
-                        const SizedBox(height: 2),
-                        OnePhoneLine(
-                          ltrIsolate(formatPhone(user?.phone ?? '')),
-                          key: const ValueKey('account-phone'),
-                          style: TextStyle(fontSize: 14, color: headSub),
-                        ),
-                      ],
+                      )
+                    : null,
+                child: Row(
+                  children: [
+                    ClipOval(
+                      child: user?.avatarUrl != null
+                          ? AppNetworkImage(
+                              url: user!.avatarUrl,
+                              width: 64,
+                              height: 64,
+                            )
+                          : Container(
+                              width: 64,
+                              height: 64,
+                              color: p.placeholderFor(2),
+                              alignment: Alignment.center,
+                              child: AppIcon(
+                                AppIcons.account,
+                                size: 30,
+                                color: p.text,
+                              ),
+                            ),
                     ),
-                  ),
-                  OutlinedButton(
-                    style: onCard
-                        ? OutlinedButton.styleFrom(
-                            foregroundColor: p.onPrimary,
-                            side: BorderSide(color: p.onPrimary),
-                          )
-                        : null,
-                    onPressed: user == null
-                        ? null
-                        : () => context.push(Paths.editProfile),
-                    child: Text(context.l10n.edit),
-                  ),
-                ],
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Semantics(
+                            header: true,
+                            child: Text(
+                              user?.name ?? '',
+                              style: TextStyle(
+                                fontSize: 19,
+                                fontWeight: FontWeight.w700,
+                                color: headText,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          OnePhoneLine(
+                            ltrIsolate(formatPhone(user?.phone ?? '')),
+                            key: const ValueKey('account-phone'),
+                            style: TextStyle(fontSize: 14, color: headSub),
+                          ),
+                        ],
+                      ),
+                    ),
+                    OutlinedButton(
+                      style: onCard
+                          ? OutlinedButton.styleFrom(
+                              foregroundColor: p.onPrimary,
+                              // Never the theme's white under white words.
+                              backgroundColor: Colors.transparent,
+                              side: BorderSide(color: p.onPrimary),
+                            )
+                          : null,
+                      onPressed: user == null
+                          ? null
+                          : () => context.push(Paths.editProfile),
+                      child: Text(context.l10n.edit),
+                    ),
+                  ],
+                ),
               ),
-            ),
             const SizedBox(height: 18),
             if (hub != null) ...[
               SettingsGroup(

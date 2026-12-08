@@ -31,7 +31,7 @@
    "dark_accent": "#8DB9E0"
   },
   "account_menu": {
-   "header": "card",
+   "header": "ledger",
    "items": [
     {
      "key": "my_courses",
@@ -189,6 +189,14 @@
   "looks": {
    "catalog": "sheet",
    "my_courses": "sheet"
+  },
+  "system": {
+   "look": "band",
+   "screens": {
+    "account": "classic",
+    "sign_in": "classic",
+    "code": "classic"
+   }
   },
   "courses": {
    "look": "index",
@@ -2838,7 +2846,27 @@
        }
       ]
      },
-     "screen": "account"
+     "screen": "account",
+     "header": {
+      "type": "title",
+      "style": "band",
+      "title": "Account",
+      "buttons": [],
+      "background": "#EBF0F5",
+      "dark_background": "#08213A",
+      "color": "#0A2A47",
+      "dark_color": "#F2F6FA",
+      "accent": "#56657A",
+      "dark_accent": "#A9BBD0",
+      "translations": {
+       "ar": {
+        "title": "حسابي"
+       },
+       "tr": {
+        "title": "Hesap"
+       }
+      }
+     }
     },
     "show_title": false,
     "updated_at": "2026-12-08T10:00:00.000Z",
@@ -2936,7 +2964,15 @@
     "studio": {
      "header": {
       "type": "title",
+      "style": "band",
       "title": "Settings",
+      "buttons": [],
+      "background": "#EBF0F5",
+      "dark_background": "#08213A",
+      "color": "#0A2A47",
+      "dark_color": "#F2F6FA",
+      "accent": "#56657A",
+      "dark_accent": "#A9BBD0",
       "translations": {
        "ar": {
         "title": "الإعدادات"
@@ -2944,11 +2980,7 @@
        "tr": {
         "title": "Ayarlar"
        }
-      },
-      "background": "#F4F7FA",
-      "color": "#0A2A47",
-      "dark_background": "#061B30",
-      "dark_color": "#F2F6FA"
+      }
      },
      "body": {
       "id": "bp-161",
@@ -2975,7 +3007,15 @@
     "studio": {
      "header": {
       "type": "title",
+      "style": "band",
       "title": "Notifications",
+      "buttons": [],
+      "background": "#EBF0F5",
+      "dark_background": "#08213A",
+      "color": "#0A2A47",
+      "dark_color": "#F2F6FA",
+      "accent": "#56657A",
+      "dark_accent": "#A9BBD0",
       "translations": {
        "ar": {
         "title": "الإشعارات"
@@ -2983,11 +3023,7 @@
        "tr": {
         "title": "Bildirimler"
        }
-      },
-      "background": "#F4F7FA",
-      "color": "#0A2A47",
-      "dark_background": "#061B30",
-      "dark_color": "#F2F6FA"
+      }
      },
      "body": {
       "id": "bp-162",

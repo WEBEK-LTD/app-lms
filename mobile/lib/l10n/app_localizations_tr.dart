@@ -13022,4 +13022,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sheetRating => 'Puan';
+
+  @override
+  String get ledgerCertificates => 'Sertifikalar';
 }

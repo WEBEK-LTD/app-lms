@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 class Studio_Screens {
 
 	const SIGN_IN_STYLES = array( 'classic', 'photo', 'card', 'minimal', 'premium', 'band' );
-	const HEADERS        = array( 'plain', 'card', 'cover', 'tiles', 'night', 'academy' );
+	const HEADERS        = array( 'plain', 'card', 'cover', 'tiles', 'night', 'academy', 'ledger' );
 	const LOOKS          = array(
 		'catalog'    => 'explore',
 		'my_courses' => 'premium',
@@ -27,7 +27,7 @@ class Studio_Screens {
 		'cart'       => 'premium',
 	);
 	// 130.21 The system screens' premium looks and the screens they apply to.
-	const SYSTEM_LOOKS = array( 'large', 'glass', 'photo', 'brand', 'petal' );
+	const SYSTEM_LOOKS = array( 'large', 'glass', 'photo', 'brand', 'petal', 'band' );
 	// 131.25 The store's checkout looks.
 	const CHECKOUT_LOOKS = array( 'gift' );
 	const SYSTEM_SCREENS = array( 'account', 'settings', 'notifications', 'language', 'edit_profile', 'help', 'lists', 'sign_in', 'code', 'states' );

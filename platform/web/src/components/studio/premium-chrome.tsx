@@ -409,7 +409,14 @@ export function SystemScreen(props: SystemScreenProps) {
   const title = props.title?.trim() || fallback;
   const wash = props.look === "petal" ? `radial-gradient(120% 50% at 50% 0%, ${alpha(p.primary, p.dark ? 0.22 : 0.1)}, transparent 70%), ${p.background}` : props.look === "glass" ? `radial-gradient(120% 60% at 0% 0%, ${alpha(p.primary, p.dark ? 0.35 : 0.18)}, transparent 60%), radial-gradient(90% 50% at 100% 30%, ${alpha(t.accent, p.dark ? 0.25 : 0.14)}, transparent 60%), ${p.background}` : p.background;
   const heroFirst = props.screen === "account" && (props.look === "photo" || props.look === "brand" || props.look === "petal");
-  const largeTitle = !props.hidesTitle && !heroFirst ? (
+  const largeTitle = !props.hidesTitle && !heroFirst && props.look === "band" ? (
+    // 258 C The title band: the screen's title large over the pale band with a hairline.
+    <div data-chrome-header="band" style={{ padding: "18px 20px 24px", background: p.dark ? "#08213A" : "#EBF0F5", borderBottom: `1px solid ${alpha(p.text, 0.1)}`, marginBottom: 12 }}>
+      <span role="heading" aria-level={1} style={{ fontWeight: 700, fontSize: 38, lineHeight: 1.05, letterSpacing: -1.5, color: p.text }}>
+        {title}
+      </span>
+    </div>
+  ) : !props.hidesTitle && !heroFirst ? (
     <div style={{ padding: "14px 20px 6px", display: "flex", flexDirection: "column", gap: 10 }}>
       <span role="heading" aria-level={1} style={{ fontWeight: 800, fontSize: 30, letterSpacing: "-0.02em", color: p.text }}>
         {title}

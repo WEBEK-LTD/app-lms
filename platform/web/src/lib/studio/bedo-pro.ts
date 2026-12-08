@@ -511,12 +511,12 @@ export function bedoHome(ctx: SectionContext): StudioPage {
  * 258 B A screen's title band (custom-apps/bedo-pro TitleBlock): its title
  * large over its line, on the pale band with a hairline at its foot.
  */
-function titleBand(ctx: SectionContext, title: SectionWord, line: SectionWord): StudioHeader {
+function titleBand(ctx: SectionContext, title: SectionWord, line: SectionWord | null): StudioHeader {
   return {
     type: "title",
     style: "band",
     title: ctx.w(title),
-    subtitle: ctx.w(line),
+    ...(line ? { subtitle: ctx.w(line) } : {}),
     buttons: [],
     background: C.band,
     dark_background: C.nightBand,
@@ -529,11 +529,20 @@ function titleBand(ctx: SectionContext, title: SectionWord, line: SectionWord): 
 
 /** 258 B The Courses and Learning tabs' pages: the academy's title bands over their screens, nothing else over them. */
 function bedoTabPage(slug: string, page: StudioPage, made: SectionContext): StudioPage {
-  const bands: Record<string, [SectionWord, SectionWord]> = { courses: ["bpCoursesTitle", "bpCoursesSub"], learning: ["bpMyLearning", "bpLearningSub"] };
+  const bands: Record<string, [SectionWord, SectionWord | null]> = {
+    courses: ["bpCoursesTitle", "bpCoursesSub"],
+    learning: ["bpMyLearning", "bpLearningSub"],
+    // 258 C The account, settings and notifications under their bands too.
+    account: ["bpAccountTitle", null],
+    settings: ["bpSettingsTitle", null],
+    notifications: ["bpNotificationsTitle", null],
+  };
   const words = bands[slug];
   if (!words) return page;
   const { ctx, page: translated } = translating(made);
-  return translated({ ...page, header: titleBand(ctx, words[0], words[1]), body: { ...page.body, children: [] } });
+  // The account keeps its Sign out element; the others nothing over their screens.
+  const kept = slug === "account" ? (page.body.children ?? []) : [];
+  return translated({ ...page, header: titleBand(ctx, words[0], words[1]), body: { ...page.body, children: kept } });
 }
 
 /** 258 B The Exam centre (custom-apps/bedo-pro ExamsScreen): the mock exam on its plate, the results and verification, the free lectures, a line that the academy keeps them signed in. */
@@ -740,7 +749,7 @@ export const BEDO_PROJECT: TemplateProject = {
         dark_accent: C.skyOnNavy,
       },
       account_menu: {
-        header: "card",
+        header: "ledger",
         items: [
           ...(["my_courses", "certificates", "quiz_results", "live_classes", "settings", "help", "privacy", "terms"] as const).map((key) => ({ key, hidden: false, label: {}, icon: null })),
           ...ACCOUNT_ITEMS.filter((key) => !["my_courses", "certificates", "quiz_results", "live_classes", "settings", "help", "privacy", "terms"].includes(key)).map((key) => ({ key, hidden: true, label: {}, icon: null })),
@@ -749,6 +758,8 @@ export const BEDO_PROJECT: TemplateProject = {
       course_card: { style: "tile", radius: 16, hide: ["price"] },
       // 258 B The catalog as the academy's contact sheet: Part 1 and Part 2 on a switch, the lead course, the postcards.
       looks: { catalog: "sheet", my_courses: "sheet" },
+      // 258 C Settings and notifications under the academy's title band; the account (its card), sign-in and its code keep their own.
+      system: { look: "band", screens: { account: "classic", sign_in: "classic", code: "classic" } },
       // 258 B A course's page as the academy's: its photo with a sheet over it (its line, name and facts), the sections and a solid bar in red.
       courses: { look: "index", accent: C.red, buttons: "flat", page: { hero: "sheet", bar: "solid", hide: ["teacher", "reviews"] }, lesson: { player: "cinema", progress: "segments", hide: ["notes", "resources", "up_next"] } },
       course_page: { cover: "full", bar: "classic", hide: [] },

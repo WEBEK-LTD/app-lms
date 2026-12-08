@@ -109,7 +109,18 @@ class SignInLook {
 /// 123 `academy`: the premium academy's card with the student's courses,
 /// certificates and learning hours, and the dark mode, notifications and
 /// language at hand.
-enum AccountMenuHeader { plain, card, cover, tiles, night, academy }
+enum AccountMenuHeader {
+  plain,
+  card,
+  cover,
+  tiles,
+  night,
+  academy,
+
+  /// 258 C The card in the main colour with the initials, the academy's
+  /// name, the email and a pencil, two tiles under it (Bedo Pro's).
+  ledger,
+}
 
 class AccountMenuEntry {
   const AccountMenuEntry({
@@ -375,7 +386,16 @@ Color? _hex(String? value) {
 
 /// 130.21 The premium looks of the system screens (`Config.screens.system`);
 /// 131.23 `petal`, Leqaa's, for every app.
-enum SystemLook { large, glass, photo, brand, petal }
+enum SystemLook {
+  large,
+  glass,
+  photo,
+  brand,
+  petal,
+
+  /// 258 C The title band (Bedo Pro's).
+  band,
+}
 
 /// 130.21 The system screens a look applies to.
 enum SystemScreen {

@@ -392,10 +392,15 @@ const _screens = <(String, String?, bool)>[
   ('exams', '/page/exams', true),
   ('course', '/course/102', true),
   ('lesson', '/lesson/301', true),
+  // Phase C's: the account, settings, notifications and search.
+  ('account', '/account', true),
+  ('settings', '/account/settings', true),
+  ('notifications', '/notifications', true),
+  ('search', '/search', true),
 ];
 
 /// The tabs' places, opened as tabs (the others are pushed).
-const _tabs = {'/courses', '/my-courses', '/page/exams'};
+const _tabs = {'/courses', '/my-courses', '/page/exams', '/account'};
 
 /// The whole home to its end, to set beside the academy's app drawn as tall.
 const _whole = Size(360, 4600);

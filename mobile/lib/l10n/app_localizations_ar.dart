@@ -13545,4 +13545,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sheetRating => 'التقييم';
+
+  @override
+  String get ledgerCertificates => 'الشهادات';
 }

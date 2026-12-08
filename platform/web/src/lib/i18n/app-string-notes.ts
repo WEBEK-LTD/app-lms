@@ -4969,6 +4969,11 @@ export const APP_STRING_NOTES: Record<string, { en?: string; ar: string; tr: str
     ar: "في ورقة صفحة الكورس: العنوان تحت تقييم الكورس.",
     tr: "Kurs sayfasının sayfasında: kursun puanının altındaki etiket.",
   },
+  "258 C The ledger account top: the tile with how many certificates the student has.": {
+    en: "On the ledger account top: the tile with how many certificates the student has.",
+    ar: "في أعلى الحساب (ledger): المربع اللي فيه عدد شهادات الطالب.",
+    tr: "Defter hesap üst kısmında: öğrencinin sertifika sayısını gösteren kutu.",
+  },
   "258 B The contact sheet catalog: the search line's hint.": {
     en: "On the contact sheet catalog: the search line's hint.",
     ar: "في كتالوج الورقة المصوّرة: تلميح سطر البحث.",

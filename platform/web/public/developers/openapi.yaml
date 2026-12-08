@@ -13279,8 +13279,11 @@ components:
               properties:
                 header:
                   type: string
-                  enum: [plain, card, cover, tiles, night, academy]
+                  enum: [plain, card, cover, tiles, night, academy, ledger]
                   description: |
+                    258 C `ledger`: a card in the main colour with the initials, the academy's
+                    name, the email and a pencil, two tiles under it (courses in progress,
+                    certificates).
                     The menu's top. `plain`: the name and number. `card`: on a card in
                     the app's main color. `cover`: a cover in the app's main color with
                     the photo on a card and the first entries as shortcuts (the points,
@@ -13398,20 +13401,20 @@ components:
                 screen as before; an app that doesn't know a value keeps the screen's own.
               required: [look]
               properties:
-                look: { type: string, enum: [large, glass, photo, brand, petal] }
+                look: { type: string, enum: [large, glass, photo, brand, petal, band], description: "258 C `band`: each screen's title large over a pale band with a hairline." }
                 screens:
                   type: object
                   properties:
-                    account: { type: string, enum: [classic, large, glass, photo, brand, petal] }
-                    settings: { type: string, enum: [classic, large, glass, photo, brand, petal] }
-                    notifications: { type: string, enum: [classic, large, glass, photo, brand, petal] }
-                    language: { type: string, enum: [classic, large, glass, photo, brand, petal] }
-                    edit_profile: { type: string, enum: [classic, large, glass, photo, brand, petal] }
-                    help: { type: string, enum: [classic, large, glass, photo, brand, petal] }
-                    lists: { type: string, enum: [classic, large, glass, photo, brand, petal] }
-                    sign_in: { type: string, enum: [classic, large, glass, photo, brand, petal] }
-                    code: { type: string, enum: [classic, large, glass, photo, brand, petal] }
-                    states: { type: string, enum: [classic, large, glass, photo, brand, petal] }
+                    account: { type: string, enum: [classic, large, glass, photo, brand, petal, band] }
+                    settings: { type: string, enum: [classic, large, glass, photo, brand, petal, band] }
+                    notifications: { type: string, enum: [classic, large, glass, photo, brand, petal, band] }
+                    language: { type: string, enum: [classic, large, glass, photo, brand, petal, band] }
+                    edit_profile: { type: string, enum: [classic, large, glass, photo, brand, petal, band] }
+                    help: { type: string, enum: [classic, large, glass, photo, brand, petal, band] }
+                    lists: { type: string, enum: [classic, large, glass, photo, brand, petal, band] }
+                    sign_in: { type: string, enum: [classic, large, glass, photo, brand, petal, band] }
+                    code: { type: string, enum: [classic, large, glass, photo, brand, petal, band] }
+                    states: { type: string, enum: [classic, large, glass, photo, brand, petal, band] }
                 image_url: { type: [string, 'null'], format: uri, description: "The `photo` look's photo." }
             checkout: { $ref: '#/components/schemas/CheckoutLook' }
             courses:

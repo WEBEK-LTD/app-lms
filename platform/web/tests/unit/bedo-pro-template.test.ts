@@ -101,7 +101,7 @@ describe("258 Bedo Pro, a Studio template", () => {
     expect(parseStudioScreens({ looks: { catalog: "neon" } }).screens.looks).toBeUndefined();
     expect(screens.sign_in).toMatchObject({ style: "band", email_label: { en: "Email or username", ar: "البريد الإلكتروني أو اسم المستخدم" }, register_url: `${BEDO_SITE}/student-registration/` });
     expect(parsed.screens.sign_in).toMatchObject({ email_label: { en: "Email or username" }, register_url: `${BEDO_SITE}/student-registration/` });
-    expect(screens.account_menu).toMatchObject({ header: "card" });
+    expect(screens.account_menu).toMatchObject({ header: "ledger" });
   });
 
   it("opens only the academy's own pages, and none to buy, pay or call (store rules)", () => {

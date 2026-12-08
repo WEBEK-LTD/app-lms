@@ -21037,6 +21037,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rating'**
   String get sheetRating;
+
+  /// 258 C The ledger account top: the tile with how many certificates the student has.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificates'**
+  String get ledgerCertificates;
 }
 
 class _AppLocalizationsDelegate

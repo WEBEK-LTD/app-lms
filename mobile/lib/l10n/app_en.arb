@@ -14573,5 +14573,9 @@
   "sheetRating": "Rating",
   "@sheetRating": {
     "description": "258 B The course page's sheet: the label under its rating."
+  },
+  "ledgerCertificates": "Certificates",
+  "@ledgerCertificates": {
+    "description": "258 C The ledger account top: the tile with how many certificates the student has."
   }
 }

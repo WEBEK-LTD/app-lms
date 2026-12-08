@@ -58,7 +58,9 @@ export function screenDrawing(screen: string | null | undefined, appType: string
       return { screen: "my_courses", look: looks.my_courses === "premium" ? "premium" : looks.my_courses === "sheet" ? "sheet" : "default" };
     case "account": {
       // The cover, tiles and night tops have no drawing yet.
-      const header = screens?.account_menu?.header ?? "plain";
+      const own = screens?.account_menu?.header ?? "plain";
+      // 258 C The ledger drawn as the card on the main colour.
+      const header = own === "ledger" ? "card" : own;
       if (header !== "academy" && header !== "plain" && header !== "card") return null;
       return { screen: "account", look: header, screens: screens ?? null };
     }
