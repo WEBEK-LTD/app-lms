@@ -102,6 +102,12 @@ export const AUDIT_ACTIONS = {
   "contract.auto_note": "Automatic contract's note saved (a new version sent)",
   "contract.subscribers": "Contracts sent to current subscribers without one",
   "switches.save": "Switches changed",
+  // 255 Custom apps and who may use them.
+  "custom_app.add": "Custom app added",
+  "custom_app.edit": "Custom app changed",
+  "custom_app.assign": "Custom app assigned",
+  "custom_app.unassign": "Custom app assignment removed",
+  "custom_app.kit": "Custom app store kit changed",
   "team.invite": "Team member invited",
   "team.role": "Team role changed",
   "team.remove": "Team member removed",
@@ -226,6 +232,8 @@ export const AUDIT_TARGETS = {
   setting: "Platform setting",
   plan: "Plan",
   switches: "Switches",
+  // 255
+  custom_app: "Custom app",
   admin: "Team member",
   content: "Website content",
   email_template: "Email template",

@@ -1198,6 +1198,13 @@
       "when": 1796533040710,
       "tag": "0187_contracts_auto",
       "breakpoints": true
+    },
+    {
+      "idx": 172,
+      "version": "5",
+      "when": 1796708278055,
+      "tag": "0188_custom_apps",
+      "breakpoints": true
     }
   ]
 }

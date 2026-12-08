@@ -66,12 +66,17 @@ jobs:
       AUTO_PUBLISH: ${{ matrix.build.auto_publish }}
       # 89.2 A share of Google Play's production users first, when the owner asked.
       ANDROID_ROLLOUT: ${{ matrix.build.android_rollout }}
+      # The custom app this build makes (custom-apps/<slug>/), or empty for mobile/ (app_code.py).
+      CUSTOM_APP: ${{ matrix.build.custom_app }}
       FILES_BASE_URL: ${{ vars.FILES_BASE_URL }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           # 87.3 A rebuild of an earlier build checks out the code it was made from.
           ref: ${{ matrix.build.source_ref || github.sha }}
+      - id: code
+        name: Which app (the Yallapp app, or a custom app)
+        run: python3 build/scripts/app_code.py env "$CUSTOM_APP" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
           distribution: temurin
@@ -103,10 +108,10 @@ jobs:
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: stable
-          flutter-version: 3.47.5
+          flutter-version: ${{ steps.code.outputs.flutter }}
           cache: true
       - name: Install packages
-        working-directory: mobile
+        working-directory: ${{ steps.code.outputs.dir }}
         run: flutter pub get --enforce-lockfile
       - name: Build, sign and upload
         env:
@@ -140,6 +145,8 @@ jobs:
       AUTO_PUBLISH: ${{ matrix.build.auto_publish }}
       # 89.2 Apple's phased release, when the owner asked.
       IOS_PHASED: ${{ matrix.build.ios_phased }}
+      # The custom app this build makes (custom-apps/<slug>/), or empty for mobile/ (app_code.py).
+      CUSTOM_APP: ${{ matrix.build.custom_app }}
       FILES_BASE_URL: ${{ vars.FILES_BASE_URL }}
       FASTLANE_SKIP_UPDATE_CHECK: '1'
       FASTLANE_HIDE_CHANGELOG: '1'
@@ -165,6 +172,10 @@ jobs:
             echo '{"stages":{"ios":"skipped","upload_testflight":"skipped","app_review":"skipped"},"artifacts":[],"message":"No iOS app in this build: add your App Store Connect key in App setup › Publishing, on a plan with the iOS app."}' > "$RUNNER_TEMP/result/result.json"
             python3 build/scripts/platform.py status "${{ matrix.build.id }}" '{"stages":{"ios":"skipped","upload_testflight":"skipped","app_review":"skipped"}}'
           fi
+      - if: steps.check.outputs.ios == 'yes'
+        id: code
+        name: Which app (the Yallapp app, or a custom app)
+        run: python3 build/scripts/app_code.py env "$CUSTOM_APP" >> "$GITHUB_OUTPUT"
       # From April 2027 Apple takes only uploads built with the iOS 27 SDK
       # (ITMS-90725): use the newest released Xcode, 27 or later, on GitHub's
       # xcode-27 runner.
@@ -198,11 +209,11 @@ jobs:
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: stable
-          flutter-version: 3.47.5
+          flutter-version: ${{ steps.code.outputs.flutter }}
           cache: true
       - if: steps.check.outputs.ios == 'yes'
         name: Install packages
-        working-directory: mobile
+        working-directory: ${{ steps.code.outputs.dir }}
         run: flutter pub get --enforce-lockfile
       - if: steps.check.outputs.ios == 'yes'
         name: Build, sign and upload

@@ -294,6 +294,7 @@ import type { CouponClaimLimits, UserSession, UserTwoFactor } from "./types";
 import type { AppError, ClientMilestone, JobRun, MilestoneKind, ProductDay, RekeyCell, TeamAlert, TeamAlertKind, WatchedJob } from "./types";
 import type { Listing, ListingFavorite, ListingInput, ListingInquiry, ListingInquiryMessage, ListingInquiryRow, ListingInquiryStatus, ListingSettings } from "./types";
 import type { TradeInRequest, TradeInStatus } from "./types";
+import type { CustomApp, CustomAppAssignment, CustomAppPatch } from "./types";
 
 export type ClientFilter = "all" | "pending" | "active" | "expired";
 
@@ -2859,4 +2860,17 @@ export interface DataStore {
   /** The apps with someone still waiting (for the job). */
   listAppsWithStockAlerts(limit: number): Promise<string[]>;
   markStockAlertsNotified(appId: string, ids: number[], now: Date): Promise<void>;
+
+  // 255 Custom apps and who may use them (Admin › Custom apps).
+  listCustomApps(): Promise<CustomApp[]>;
+  getCustomApp(id: string): Promise<CustomApp | null>;
+  /** False when another custom app has the slug. */
+  createCustomApp(customApp: CustomApp): Promise<boolean>;
+  /** False when another custom app has the slug. */
+  updateCustomApp(id: string, patch: CustomAppPatch, now: Date): Promise<boolean>;
+  /** A custom app's assignments, or a client's (newest first). */
+  listCustomAppAssignments(filter: { customAppId?: string; clientId?: string }): Promise<CustomAppAssignment[]>;
+  /** False when the app (or, with appId null, the whole account) already has a custom app. */
+  createCustomAppAssignment(assignment: CustomAppAssignment): Promise<boolean>;
+  deleteCustomAppAssignment(id: string): Promise<CustomAppAssignment | null>;
 }
