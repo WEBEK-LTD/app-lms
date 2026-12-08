@@ -27,6 +27,19 @@ separate release workflow and nothing is uploaded from this repository.
    confirmation) puts the app back on the normal Yallapp app at its next
    build.
 
+## The store kit in the admin
+
+Admin › Custom apps › Bedo Pro › Store kit holds everything below for the
+team: the screenshots (every size, English and Arabic, one by one or all as
+a zip), the icons and feature graphic, the listing texts and the privacy,
+age rating and review drafts, each with a copy button. The team can replace
+an image or edit a text there; the files in `store/` are the originals.
+
+For an assigned app, the build's store listing keeps the client's own texts
+and screenshots, and takes the kit's screenshots and Arabic listing where
+the client has none. The subtitle, keywords and promotional text aren't
+sent by the pipeline: paste them in App Store Connect from the kit.
+
 ## What the academy needs on its own accounts
 
 **Google Play Console**
