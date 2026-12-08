@@ -107,6 +107,7 @@ export const AUDIT_ACTIONS = {
   "custom_app.edit": "Custom app changed",
   "custom_app.assign": "Custom app assigned",
   "custom_app.unassign": "Custom app assignment removed",
+  "custom_app.kit": "Custom app store kit changed",
   "team.invite": "Team member invited",
   "team.role": "Team role changed",
   "team.remove": "Team member removed",

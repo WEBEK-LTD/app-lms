@@ -98,6 +98,7 @@ import type { AutoScreenshots, BuildFailure, BuildRelease, BuildVariant, LangTex
 import type { ApiWebhookData, OwnFontFile, StorePurchaseEventKind, StoreAccountSource, StoreBillingItem, StoreBillingSettings, StorePlatform, StoreProductKind, StoreProductSync } from "../data/types";
 import type { AnnouncementAudience, AnnouncementKind, AnnouncementSeverity, CouponDiscount, CouponRedemption } from "../data/types";
 import type { CustomAppStatus } from "../data/types";
+import type { CustomAppKitChanges } from "../custom-apps/kit";
 import type { Plan, PlanFeature } from "../plans";
 // 133 Add-ons
 import type { AddonBilling, AddonKind, AddonLimit, AddonTaskStatus, AppAddonStatus, PaidAddon } from "../addons/types";
@@ -6526,6 +6527,8 @@ export const customApps = mysqlTable(
     status: varchar("status", { length: 16 }).notNull().default("active").$type<CustomAppStatus>(),
     notes: text("notes").notNull(),
     screenshots: jsonText<string[]>("screenshots").notNull(),
+    // The team's changes to its store kit (lib/custom-apps/kit.ts); null: the repository's as it is.
+    kit: jsonText<CustomAppKitChanges>("kit"),
     createdAt: time("created_at").notNull(),
     updatedAt: time("updated_at").notNull(),
   },

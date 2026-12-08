@@ -1,3 +1,4 @@
+import type { CustomAppKitChanges } from "../custom-apps/kit";
 import type { OrderMoney } from "../market/money";
 import type { Plan, PlanExtrasSetting, PlanSetting } from "../plans";
 import type { PeriodMonths } from "../billing/periods";
@@ -8201,11 +8202,13 @@ export interface CustomApp {
   notes: string;
   /** Preview screenshots: image addresses (absolute, or paths on this site). */
   screenshots: string[];
+  /** The team's changes to its store kit (lib/custom-apps/kit.ts), on top of the repository's; null: none. */
+  kit: CustomAppKitChanges | null;
   createdAt: Date;
   updatedAt: Date;
 }
 
-export type CustomAppPatch = Partial<Pick<CustomApp, "slug" | "name" | "siteName" | "siteUrl" | "status" | "notes" | "screenshots">>;
+export type CustomAppPatch = Partial<Pick<CustomApp, "slug" | "name" | "siteName" | "siteUrl" | "status" | "notes" | "screenshots" | "kit">>;
 
 /** Who may use a custom app: one client's app, or (appId null) every app of the client. */
 export interface CustomAppAssignment {

@@ -14,6 +14,7 @@ export const BEDO_PRO_SEED: CustomApp = {
   status: "active",
   notes: "The academy's own app: ADC Part 1 and Part 2 courses, lessons, the exam centre and live classes, in English and Arabic. Connects to the academy's WordPress site through the Yallapp plugin.",
   screenshots: ["/custom-apps/bedo-pro/01-home.png", "/custom-apps/bedo-pro/02-courses.png", "/custom-apps/bedo-pro/03-exams.png"],
+  kit: null,
   createdAt: new Date("2026-12-08T00:00:00.000Z"),
   updatedAt: new Date("2026-12-08T00:00:00.000Z"),
 };

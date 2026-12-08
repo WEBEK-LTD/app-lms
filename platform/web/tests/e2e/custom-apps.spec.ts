@@ -45,8 +45,10 @@ async function makeApp(who: typeof ada, appName: string) {
   await admin.goto(`/admin/clients?q=${encodeURIComponent(who.email)}`);
   await admin.getByRole("link", { name: who.name, exact: true }).first().click();
   await expect(admin).toHaveURL(/\/admin\/clients\/[0-9a-f-]{36}$/);
+  await admin.getByRole("tab", { name: "Apps", exact: true }).click();
   const card = admin.getByRole("region", { name: "Apps: create, move, copy" });
-  await card.getByText("Create an app for this client").click();
+  // Open already when the client has no app yet.
+  await card.locator("details", { hasText: "Create an app for this client" }).evaluate((d) => ((d as HTMLDetailsElement).open = true));
   await card.getByLabel("Starts from").selectOption("kind:store");
   await card.getByLabel("App name").fill(appName);
   await card.getByRole("button", { name: "Create it and open it as the client" }).click();
@@ -83,6 +85,53 @@ test("the team sees Bedo Pro with its real website, assigned to nobody", async (
   await expect(bedo().getByRole("heading", { level: 2 })).toHaveText("Bedo Pro · Australian Dental Academy · australiandentalacademy.com");
   await expect(bedo()).toContainText("custom-apps/bedo-pro/");
   await expect(bedo()).toContainText("Nobody yet.");
+});
+
+test("the store kit: every screenshot and image to download, texts to copy and edit, images to replace", async () => {
+  await admin.goto("/admin/custom-apps");
+  await bedo().getByRole("link", { name: "Store kit" }).click();
+  await expect(admin).toHaveURL(/\/admin\/custom-apps\/[0-9a-f-]{36}\/kit$/);
+  await expect(admin.getByRole("heading", { level: 1 })).toHaveText("Store kit · Bedo Pro");
+  for (const gallery of ["iphone-6.9/en", "iphone-6.9/ar", "iphone-6.5/en", "iphone-6.5/ar", "android-phone/en", "android-phone/ar"]) {
+    await expect(admin.locator(`[data-kit-gallery="${gallery}"] [data-kit-image]`)).toHaveCount(6);
+  }
+  for (const key of ["featureGraphic", "iosIcon", "playIcon"]) await expect(admin.locator(`[data-kit-image="${key}"] img`)).toBeVisible();
+  // The images are there to download.
+  const icon = await admin.locator('[data-kit-image="iosIcon"]').getByRole("link", { name: "Download" }).getAttribute("href");
+  expect((await admin.request.get(icon!)).status()).toBe(200);
+  // Texts in both languages, links and drafts, each with its own Copy.
+  await expect(admin.getByLabel(/^App name/).first()).toHaveValue("Bedo Pro");
+  await expect(admin.locator('[data-kit-field="url.accountDeletion"] input')).toHaveValue("https://australiandentalacademy.com/account/delete/");
+  await expect(admin.locator('[data-kit-field="draft.reviewNotes"] textarea')).toHaveValue(/Bedo Pro/);
+  await expect(admin.locator("[data-kit-field]").getByRole("button", { name: "Copy" })).toHaveCount(2 * 7 + 3 + 4);
+
+  // Edit a text: it's saved.
+  await admin.locator('[data-kit-field="text.ar.promoText"] textarea, [data-kit-field="text.ar.promoText"] input').fill("نص ترويجي من الفريق");
+  await admin.getByRole("button", { name: "Save the kit" }).click();
+  await expect(admin.getByRole("status").filter({ hasText: "Saved." })).toBeVisible();
+  await admin.reload();
+  await expect(admin.locator('[data-kit-field="text.ar.promoText"] input')).toHaveValue("نص ترويجي من الفريق");
+
+  // Replace an image, then put the original back.
+  const shot = admin.locator('[data-kit-image="shot/iphone-6.9/ar/01-home"]');
+  const png = Buffer.from("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6360000002000154a24f5d0000000049454e44ae426082", "hex");
+  await shot.locator('input[type="file"]').setInputFiles({ name: "home.png", mimeType: "image/png", buffer: png });
+  await shot.getByRole("button", { name: "Replace", exact: true }).click();
+  await expect(shot).toContainText("Replaced");
+  const replaced = await shot.locator("img").getAttribute("src");
+  expect(replaced).toMatch(/^\/api\/custom-apps\/kit\/[0-9a-f-]{36}\.png$/);
+  expect((await admin.request.get(replaced!)).status()).toBe(200);
+  await shot.getByRole("button", { name: "Back to the original" }).click();
+  await expect(shot).not.toContainText("Replaced");
+  await expect(shot.locator("img")).toHaveAttribute("src", "/custom-apps/bedo-pro/kit/screenshots/iphone-6.9/ar/01-home.jpg");
+
+  // Download all: one zip.
+  const download = admin.waitForEvent("download", { timeout: 60_000 });
+  await admin.getByRole("button", { name: "Download all" }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe("bedo-pro-store-kit.zip");
+  const zipPath = await file.path();
+  expect(zipPath).toBeTruthy();
 });
 
 test("assigning it to one client's app shows the line on that client's Publishing only", async ({ browser }) => {

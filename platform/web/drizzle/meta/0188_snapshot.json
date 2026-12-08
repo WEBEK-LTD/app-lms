@@ -1,7 +1,7 @@
 {
   "version": "5",
   "dialect": "mysql",
-  "id": "e7b1dae2-0edc-4be9-a115-ab6b8503f9fb",
+  "id": "deb22c3f-9ea6-452b-9e76-98025765b221",
   "prevId": "0773dc15-4637-488a-af47-5226f9b124fd",
   "tables": {
     "account_deletion_requests": {
@@ -9816,6 +9816,13 @@
           "type": "longtext",
           "primaryKey": false,
           "notNull": true,
+          "autoincrement": false
+        },
+        "kit": {
+          "name": "kit",
+          "type": "longtext",
+          "primaryKey": false,
+          "notNull": false,
           "autoincrement": false
         },
         "created_at": {

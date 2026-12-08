@@ -1,5 +1,7 @@
 import type { DataStore } from "@/lib/data/store";
 import type { App, CustomApp, CustomAppAssignment } from "@/lib/data/types";
+import { effectiveKit, type CustomAppKit } from "./kit";
+import { KIT_DEFAULTS } from "./kits.generated";
 
 export { KNOWN_CUSTOM_APPS, isKnownCustomApp, type KnownCustomApp } from "./known";
 
@@ -31,4 +33,9 @@ export function siteHost(url: string): string {
   } catch {
     return url;
   }
+}
+
+/** 255 A custom app's store kit: the repository's, with the team's changes. */
+export function customAppKit(customApp: Pick<CustomApp, "slug" | "kit">): CustomAppKit {
+  return effectiveKit(KIT_DEFAULTS[customApp.slug], customApp.kit);
 }

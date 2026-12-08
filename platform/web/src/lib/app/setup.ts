@@ -28,7 +28,8 @@ import { autoOn, captionsWithDefaults, freshAutoScreenshots, listingScreenshotId
 import { CLIENT_APP_RELEASE } from "../builds/app-release";
 import { usesYallappFirebase } from "../firebase/mode";
 import { siteRestBase, usesRestRoute } from "./rest-base";
-import { customAppOf } from "../custom-apps";
+import { customAppKit, customAppOf } from "../custom-apps";
+import { listingWithKit } from "../custom-apps/kit";
 
 export const SETUP_STEPS = ["app-type", "website", "branding", "listing", "publishing"] as const;
 export type SetupStep = (typeof SETUP_STEPS)[number];
@@ -435,7 +436,9 @@ export async function queueBuild(
     await store.updateBuild(running.id, { status: "failed", message: STALLED_MESSAGE, finishedAt: now }, now);
   }
   // 255 The app's custom app, as assigned now (the main app only; a rebuild follows today's assignment too).
+  // Its store kit fills what the client's listing doesn't have (screenshots, the Arabic listing); the client's own wins.
   const customApp = variant === "app" ? await customAppOf(store, app) : null;
+  const storeListing = customApp && !input.from ? listingWithKit(listing, customAppKit(customApp), appUrl()) : listing;
   let build: Build;
   try {
     build = await store.createBuild(
@@ -448,7 +451,7 @@ export async function queueBuild(
         status: "queued",
         stages: initialStages(autoPublish, app, ios, only),
         config: validation.config,
-        storeListing: listing,
+        storeListing,
         autoPublish,
         artifacts: [],
         message: null,

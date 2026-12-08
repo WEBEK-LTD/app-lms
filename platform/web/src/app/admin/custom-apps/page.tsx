@@ -136,11 +136,17 @@ export default async function CustomAppsPage({ searchParams }: PageProps<"/admin
                     <Badge tone={STATUS_TONE[c.status]}>{statusLabel(c.status)}</Badge>
                   </span>
                 </div>
-                {editable ? (
-                  <Link href={editing ? "/admin/custom-apps" : `/admin/custom-apps?edit=${c.id}`} className={`${btn.secondary} h-10 px-4 text-sm`}>
-                    {editing ? t("customApps.cancel") : t("customApps.edit")}
+                <div className="flex flex-wrap gap-2">
+                  <Link href={`/admin/custom-apps/${c.id}/kit`} className={`${btn.secondary} h-10 px-4 text-sm`}>
+                    <Icon name="storefront" size={18} />
+                    {t("customApps.storeKit")}
                   </Link>
-                ) : null}
+                  {editable ? (
+                    <Link href={editing ? "/admin/custom-apps" : `/admin/custom-apps?edit=${c.id}`} className={`${btn.secondary} h-10 px-4 text-sm`}>
+                      {editing ? t("customApps.cancel") : t("customApps.edit")}
+                    </Link>
+                  ) : null}
+                </div>
               </div>
               {c.notes ? <p className="m-0 text-[15px] whitespace-pre-line">{c.notes}</p> : null}
               {c.screenshots.length ? (
