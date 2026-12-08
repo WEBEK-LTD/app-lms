@@ -23,7 +23,7 @@ import { buildOnly, isInProgress } from "./view";
  * build config: the app's build config is checked key by key by mobile/'s
  * tool, and nothing in the app changes with the number itself.
  */
-export const CLIENT_APP_RELEASE = 17;
+export const CLIENT_APP_RELEASE = 18;
 /*
  * The releases:
  * 1  Builds before Phase 138.
@@ -151,6 +151,10 @@ export const CLIENT_APP_RELEASE = 17;
  *    entries with their categories, a short line and whether the student is
  *    enrolled (the `tag`, `enrolled` and `line` binds); a look's own day
  *    colours (`light_background`, `light_surface`, `light_link`).
+ * 18 258 C The `band` system look (the account's, settings' and
+ *    notifications' title band) and the `ledger` account top (the card with
+ *    the initials, the academy's name, the email and a pencil, and the
+ *    courses in progress and certificates under it).
  */
 
 /** Builds made before 138 count as this release, so shipping 138 rebuilds nothing by itself. */
