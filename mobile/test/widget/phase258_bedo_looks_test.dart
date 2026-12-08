@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yallapp/core/api/models/models.dart';
 import 'package:yallapp/core/config/build_config_data.dart';
+import 'package:yallapp/modules/shared/auth/sign_in_screen.dart'
+    show PhoneNumberField;
 import 'package:yallapp/modules/shared/pages/content_blocks.dart'
     show pageClockProvider;
 
@@ -34,10 +36,7 @@ void main() {
     expect(studioLearningStyle('panel'), StudioLearningStyle.panel);
     expect(studioLearningStyle('ring'), StudioLearningStyle.ring);
     expect(studioLearningStyle('halo'), StudioLearningStyle.card);
-    expect(
-      SignInLook.fromJson({'style': 'band'}).style,
-      SignInLookStyle.band,
-    );
+    expect(SignInLook.fromJson({'style': 'band'}).style, SignInLookStyle.band);
   });
 
   FakeApi homeApi() {
@@ -146,6 +145,7 @@ void main() {
     expect(find.byKey(const ValueKey('sign-in-band')), findsOneWidget);
     expect(find.text('Sign in.'), findsOneWidget);
     expect(find.text('Use your academy student account.'), findsOneWidget);
-    expect(find.byKey(const ValueKey('phone-field')), findsOneWidget);
+    // The form under the band.
+    expect(find.byType(PhoneNumberField), findsOneWidget);
   });
 }

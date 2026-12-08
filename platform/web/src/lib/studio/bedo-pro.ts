@@ -91,20 +91,40 @@ export function bedoHome(ctx: SectionContext): StudioPage {
       ...(action ? [text("bpSeeAll", { font: { size: 14, weight: 700 }, color: C.skyText, dark_color: C.skyOnNavy, padding: pad(4, 2), action })] : []),
     ],
   });
-  const part = (n: string, kind: SectionWord, title: SectionWord, navy: boolean): StudioNode => ({
+  // ADC Part 1 on the card, Part 2 on navy: the part's number set huge with an arrow at its end, then at its foot the kind, the name and a line (custom-apps/bedo-pro PathwayPair).
+  const part = (n: string, kind: SectionWord, title: SectionWord, line: SectionWord, navy: boolean): StudioNode => ({
     id: id(),
     type: "column",
     name: w(title),
     width: "fill",
-    gap: 6,
-    radius: 16,
-    padding: pad(16, 16),
+    min_height: 232,
+    align: "between",
+    gap: 16,
+    radius: 20,
+    padding: pad(18, 18),
     ...(navy ? { background: C.navy, dark_background: C.navyDeep } : card),
     action: courses,
     children: [
-      { id: id(), type: "text", text: n, font: { size: 44, weight: 800, line_height: 1 }, color: navy ? "#FFFFFF" : C.red, dark_color: navy ? "#FFFFFF" : C.nightRed },
-      text(kind, { font: { size: 11, weight: 800, letter_spacing: 1.2, uppercase: true }, color: navy ? C.skyOnNavy : C.skyText, dark_color: C.skyOnNavy }),
-      text(title, { font: { size: 15, weight: 800, line_height: 1.2 }, color: navy ? "#FFFFFF" : C.ink, dark_color: C.nightInk }),
+      {
+        id: id(),
+        type: "row",
+        cross: "start",
+        align: "between",
+        children: [
+          { id: id(), type: "text", text: n, font: { size: 76, weight: 700, line_height: 0.86, letter_spacing: -3.4 }, color: navy ? C.skyOnNavy : C.red, dark_color: navy ? C.skyOnNavy : C.nightRed },
+          { id: id(), type: "icon", icon: "arrow_outward", icon_size: 22, color: navy ? "#FFFFFF" : C.ink, dark_color: navy ? "#FFFFFF" : C.nightInk },
+        ],
+      },
+      {
+        id: id(),
+        type: "column",
+        gap: 6,
+        children: [
+          text(kind, { font: { size: 11, weight: 800, letter_spacing: 1.6, uppercase: true }, color: navy ? C.skyOnNavy : C.redText, dark_color: navy ? C.skyOnNavy : C.nightRed }),
+          text(title, { font: { size: 17.5, weight: 700, line_height: 1.25, letter_spacing: -0.25 }, color: navy ? "#FFFFFF" : C.ink, dark_color: C.nightInk }),
+          text(line, { font: { size: 12.5, weight: 500, line_height: 1.45 }, color: navy ? C.mist : C.muted, dark_color: C.nightMuted }),
+        ],
+      },
     ],
   });
   const examRow = (icon: string, title: SectionWord, path: string): StudioNode => ({
@@ -201,7 +221,7 @@ export function bedoHome(ctx: SectionContext): StudioPage {
         { id: id(), type: "learning", name: w("bpLive"), learning: { section: "live", style: "panel" }, visibility: "signed_in", radius: 16, margin: { top: 12 }, ...card },
         // The program in its two parts.
         head("bpProgram", "bpOneProgram"),
-        { id: id(), type: "row", name: w("bpOneProgram"), gap: 12, cross: "stretch", children: [part("1", "bpPart1Kind", "bpPart1", false), part("2", "bpPart2Kind", "bpPart2", true)] },
+        { id: id(), type: "row", name: w("bpOneProgram"), gap: 12, cross: "stretch", children: [part("1", "bpPart1Kind", "bpPart1", "bpPart1Line", false), part("2", "bpPart2Kind", "bpPart2", "bpPart2Line", true)] },
         // The exam centre: the mock exam on its photo, then the results and the free lectures.
         head("bpExams", "bpExamsLine"),
         {

@@ -68,6 +68,8 @@ export type SectionWord =
   | "bpPart2"
   | "bpPart1Kind"
   | "bpPart2Kind"
+  | "bpPart1Line"
+  | "bpPart2Line"
   | "bpExams"
   | "bpExamsLine"
   | "bpMock"

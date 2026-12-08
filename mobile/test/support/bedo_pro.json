@@ -573,15 +573,17 @@
          {
           "id": "bp-14",
           "type": "column",
-          "name": "Part 1",
+          "name": "ADC Part 1 preparation",
           "width": "fill",
-          "gap": 6,
-          "radius": 16,
+          "min_height": 232,
+          "align": "between",
+          "gap": 16,
+          "radius": 20,
           "padding": {
-           "top": 16,
-           "end": 16,
-           "bottom": 16,
-           "start": 16
+           "top": 18,
+           "end": 18,
+           "bottom": 18,
+           "start": 18
           },
           "background": "#FFFFFF",
           "dark_background": "#0C2742",
@@ -595,71 +597,118 @@
           "children": [
            {
             "id": "bp-15",
-            "type": "text",
-            "text": "1",
-            "font": {
-             "size": 44,
-             "weight": 800,
-             "line_height": 1
-            },
-            "color": "#D4202B",
-            "dark_color": "#FF6B73"
+            "type": "row",
+            "cross": "start",
+            "align": "between",
+            "children": [
+             {
+              "id": "bp-16",
+              "type": "text",
+              "text": "1",
+              "font": {
+               "size": 76,
+               "weight": 700,
+               "line_height": 0.86,
+               "letter_spacing": -3.4
+              },
+              "color": "#D4202B",
+              "dark_color": "#FF6B73"
+             },
+             {
+              "id": "bp-17",
+              "type": "icon",
+              "icon": "arrow_outward",
+              "icon_size": 22,
+              "color": "#0A2A47",
+              "dark_color": "#F2F6FA"
+             }
+            ]
            },
            {
-            "id": "bp-16",
-            "type": "text",
-            "text": "Written exam",
-            "font": {
-             "size": 11,
-             "weight": 800,
-             "letter_spacing": 1.2,
-             "uppercase": true
-            },
-            "color": "#2F6EA3",
-            "dark_color": "#8DB9E0",
-            "translations": {
-             "ar": {
-              "text": "الاختبار الكتابي"
+            "id": "bp-18",
+            "type": "column",
+            "gap": 6,
+            "children": [
+             {
+              "id": "bp-19",
+              "type": "text",
+              "text": "Written exam",
+              "font": {
+               "size": 11,
+               "weight": 800,
+               "letter_spacing": 1.6,
+               "uppercase": true
+              },
+              "color": "#C41C26",
+              "dark_color": "#FF6B73",
+              "translations": {
+               "ar": {
+                "text": "الاختبار الكتابي"
+               },
+               "tr": {
+                "text": "Yazılı sınav"
+               }
+              }
              },
-             "tr": {
-              "text": "Yazılı sınav"
-             }
-            }
-           },
-           {
-            "id": "bp-17",
-            "type": "text",
-            "text": "Part 1",
-            "font": {
-             "size": 15,
-             "weight": 800,
-             "line_height": 1.2
-            },
-            "color": "#0A2A47",
-            "dark_color": "#F2F6FA",
-            "translations": {
-             "ar": {
-              "text": "الجزء الأول"
+             {
+              "id": "bp-20",
+              "type": "text",
+              "text": "ADC Part 1 preparation",
+              "font": {
+               "size": 17.5,
+               "weight": 700,
+               "line_height": 1.25,
+               "letter_spacing": -0.25
+              },
+              "color": "#0A2A47",
+              "dark_color": "#F2F6FA",
+              "translations": {
+               "ar": {
+                "text": "التحضير للجزء الأول من ADC"
+               },
+               "tr": {
+                "text": "ADC 1. Bölüm hazırlığı"
+               }
+              }
              },
-             "tr": {
-              "text": "1. Bölüm"
+             {
+              "id": "bp-21",
+              "type": "text",
+              "text": "The ADC written exam, topic by topic.",
+              "font": {
+               "size": 12.5,
+               "weight": 500,
+               "line_height": 1.45
+              },
+              "color": "#56657A",
+              "dark_color": "#A9BBD0",
+              "translations": {
+               "ar": {
+                "text": "اختبار ADC الكتابي، موضوعًا بموضوع."
+               },
+               "tr": {
+                "text": "ADC yazılı sınavı, konu konu."
+               }
+              }
              }
-            }
+            ]
            }
           ]
          },
          {
-          "id": "bp-18",
+          "id": "bp-22",
           "type": "column",
-          "name": "Part 2",
+          "name": "ADC Part 2 preparation",
           "width": "fill",
-          "gap": 6,
-          "radius": 16,
+          "min_height": 232,
+          "align": "between",
+          "gap": 16,
+          "radius": 20,
           "padding": {
-           "top": 16,
-           "end": 16,
-           "bottom": 16,
-           "start": 16
+           "top": 18,
+           "end": 18,
+           "bottom": 18,
+           "start": 18
           },
           "background": "#0A2A47",
           "dark_background": "#0F3C63",
@@ -669,64 +718,109 @@
           },
           "children": [
            {
-            "id": "bp-19",
-            "type": "text",
-            "text": "2",
-            "font": {
-             "size": 44,
-             "weight": 800,
-             "line_height": 1
-            },
-            "color": "#FFFFFF",
-            "dark_color": "#FFFFFF"
+            "id": "bp-23",
+            "type": "row",
+            "cross": "start",
+            "align": "between",
+            "children": [
+             {
+              "id": "bp-24",
+              "type": "text",
+              "text": "2",
+              "font": {
+               "size": 76,
+               "weight": 700,
+               "line_height": 0.86,
+               "letter_spacing": -3.4
+              },
+              "color": "#8DB9E0",
+              "dark_color": "#8DB9E0"
+             },
+             {
+              "id": "bp-25",
+              "type": "icon",
+              "icon": "arrow_outward",
+              "icon_size": 22,
+              "color": "#FFFFFF",
+              "dark_color": "#FFFFFF"
+             }
+            ]
            },
            {
-            "id": "bp-20",
-            "type": "text",
-            "text": "Practical exam",
-            "font": {
-             "size": 11,
-             "weight": 800,
-             "letter_spacing": 1.2,
-             "uppercase": true
-            },
-            "color": "#8DB9E0",
-            "dark_color": "#8DB9E0",
-            "translations": {
-             "ar": {
-              "text": "الاختبار العملي"
+            "id": "bp-26",
+            "type": "column",
+            "gap": 6,
+            "children": [
+             {
+              "id": "bp-27",
+              "type": "text",
+              "text": "Practical exam",
+              "font": {
+               "size": 11,
+               "weight": 800,
+               "letter_spacing": 1.6,
+               "uppercase": true
+              },
+              "color": "#8DB9E0",
+              "dark_color": "#8DB9E0",
+              "translations": {
+               "ar": {
+                "text": "الاختبار العملي"
+               },
+               "tr": {
+                "text": "Uygulamalı sınav"
+               }
+              }
              },
-             "tr": {
-              "text": "Uygulamalı sınav"
-             }
-            }
-           },
-           {
-            "id": "bp-21",
-            "type": "text",
-            "text": "Part 2",
-            "font": {
-             "size": 15,
-             "weight": 800,
-             "line_height": 1.2
-            },
-            "color": "#FFFFFF",
-            "dark_color": "#F2F6FA",
-            "translations": {
-             "ar": {
-              "text": "الجزء الثاني"
+             {
+              "id": "bp-28",
+              "type": "text",
+              "text": "ADC Part 2 preparation",
+              "font": {
+               "size": 17.5,
+               "weight": 700,
+               "line_height": 1.25,
+               "letter_spacing": -0.25
+              },
+              "color": "#FFFFFF",
+              "dark_color": "#F2F6FA",
+              "translations": {
+               "ar": {
+                "text": "التحضير للجزء الثاني من ADC"
+               },
+               "tr": {
+                "text": "ADC 2. Bölüm hazırlığı"
+               }
+              }
              },
-             "tr": {
-              "text": "2. Bölüm"
+             {
+              "id": "bp-29",
+              "type": "text",
+              "text": "Technical + OSCE · onsite & online.",
+              "font": {
+               "size": 12.5,
+               "weight": 500,
+               "line_height": 1.45
+              },
+              "color": "#A9BBD0",
+              "dark_color": "#A9BBD0",
+              "translations": {
+               "ar": {
+                "text": "تقني + OSCE · حضوريًا وعبر الإنترنت."
+               },
+               "tr": {
+                "text": "Teknik + OSCE · yüz yüze ve çevrim içi."
+               }
+              }
              }
-            }
+            ]
            }
           ]
          }
         ]
        },
        {
-        "id": "bp-22",
+        "id": "bp-30",
         "type": "row",
         "name": "Exam centre",
         "cross": "end",
@@ -736,13 +830,13 @@
         },
         "children": [
          {
-          "id": "bp-23",
+          "id": "bp-31",
           "type": "column",
           "width": "fill",
           "gap": 6,
           "children": [
            {
-            "id": "bp-24",
+            "id": "bp-32",
             "type": "text",
             "text": "Exam centre",
             "font": {
@@ -763,7 +857,7 @@
             }
            },
            {
-            "id": "bp-25",
+            "id": "bp-33",
             "type": "text",
             "text": "Practise for the real day.",
             "font": {
@@ -787,7 +881,7 @@
         ]
        },
        {
-        "id": "bp-26",
+        "id": "bp-34",
         "type": "stack",
         "name": "Mock exam",
         "height": 220,
@@ -805,7 +899,7 @@
         },
         "children": [
          {
-          "id": "bp-27",
+          "id": "bp-35",
           "type": "column",
           "height": 220,
           "align": "end",
@@ -818,7 +912,7 @@
           },
           "children": [
            {
-            "id": "bp-28",
+            "id": "bp-36",
             "type": "text",
             "text": "Mock exam",
             "font": {
@@ -838,7 +932,7 @@
             }
            },
            {
-            "id": "bp-29",
+            "id": "bp-37",
             "type": "text",
             "text": "Timed mock exams with instant results.",
             "font": {
@@ -861,7 +955,7 @@
         ]
        },
        {
-        "id": "bp-30",
+        "id": "bp-38",
         "type": "column",
         "name": "Exam centre",
         "radius": 20,
@@ -875,7 +969,7 @@
         "border_width": 1,
         "children": [
          {
-          "id": "bp-31",
+          "id": "bp-39",
           "type": "row",
           "name": "My past results",
           "cross": "center",
@@ -893,7 +987,7 @@
           },
           "children": [
            {
-            "id": "bp-32",
+            "id": "bp-40",
             "type": "icon",
             "icon": "history",
             "icon_size": 20,
@@ -906,7 +1000,7 @@
             "height": 36
            },
            {
-            "id": "bp-33",
+            "id": "bp-41",
             "type": "text",
             "text": "My past results",
             "width": "fill",
@@ -926,7 +1020,7 @@
             }
            },
            {
-            "id": "bp-34",
+            "id": "bp-42",
             "type": "icon",
             "icon": "chevron_right",
             "icon_size": 22,
@@ -936,7 +1030,7 @@
           ]
          },
          {
-          "id": "bp-35",
+          "id": "bp-43",
           "type": "row",
           "name": "Free lectures",
           "cross": "center",
@@ -954,7 +1048,7 @@
           },
           "children": [
            {
-            "id": "bp-36",
+            "id": "bp-44",
             "type": "icon",
             "icon": "play_lesson",
             "icon_size": 20,
@@ -967,7 +1061,7 @@
             "height": 36
            },
            {
-            "id": "bp-37",
+            "id": "bp-45",
             "type": "text",
             "text": "Free lectures",
             "width": "fill",
@@ -987,7 +1081,7 @@
             }
            },
            {
-            "id": "bp-38",
+            "id": "bp-46",
             "type": "icon",
             "icon": "chevron_right",
             "icon_size": 22,
@@ -999,7 +1093,7 @@
         ]
        },
        {
-        "id": "bp-39",
+        "id": "bp-47",
         "type": "row",
         "name": "Courses",
         "cross": "end",
@@ -1009,13 +1103,13 @@
         },
         "children": [
          {
-          "id": "bp-40",
+          "id": "bp-48",
           "type": "column",
           "width": "fill",
           "gap": 6,
           "children": [
            {
-            "id": "bp-41",
+            "id": "bp-49",
             "type": "text",
             "text": "Courses",
             "font": {
@@ -1036,7 +1130,7 @@
             }
            },
            {
-            "id": "bp-42",
+            "id": "bp-50",
             "type": "text",
             "text": "Start with a single course.",
             "font": {
@@ -1058,7 +1152,7 @@
           ]
          },
          {
-          "id": "bp-43",
+          "id": "bp-51",
           "type": "text",
           "text": "See all",
           "font": {
@@ -1089,7 +1183,7 @@
         ]
        },
        {
-        "id": "bp-44",
+        "id": "bp-52",
         "type": "items",
         "source": "courses",
         "layout": "carousel",
@@ -1102,7 +1196,7 @@
          "ids": []
         },
         "card": {
-         "id": "bp-45",
+         "id": "bp-53",
          "type": "column",
          "width": 240,
          "radius": 16,
@@ -1113,7 +1207,7 @@
          "border_width": 1,
          "children": [
           {
-           "id": "bp-46",
+           "id": "bp-54",
            "type": "image",
            "bind": "image",
            "width": "fill",
@@ -1124,7 +1218,7 @@
            }
           },
           {
-           "id": "bp-47",
+           "id": "bp-55",
            "type": "column",
            "padding": {
             "top": 12,
@@ -1135,7 +1229,7 @@
            "gap": 4,
            "children": [
             {
-             "id": "bp-48",
+             "id": "bp-56",
              "type": "text",
              "bind": "title",
              "max_lines": 2,
@@ -1148,7 +1242,7 @@
              "dark_color": "#F2F6FA"
             },
             {
-             "id": "bp-49",
+             "id": "bp-57",
              "type": "text",
              "bind": "subtitle",
              "max_lines": 1,
@@ -1164,7 +1258,7 @@
         }
        },
        {
-        "id": "bp-50",
+        "id": "bp-58",
         "type": "row",
         "name": "Why the academy",
         "cross": "end",
@@ -1174,13 +1268,13 @@
         },
         "children": [
          {
-          "id": "bp-51",
+          "id": "bp-59",
           "type": "column",
           "width": "fill",
           "gap": 6,
           "children": [
            {
-            "id": "bp-52",
+            "id": "bp-60",
             "type": "text",
             "text": "Why the academy",
             "font": {
@@ -1201,7 +1295,7 @@
             }
            },
            {
-            "id": "bp-53",
+            "id": "bp-61",
             "type": "text",
             "text": "Learned the way it’s practised.",
             "font": {
@@ -1225,12 +1319,12 @@
         ]
        },
        {
-        "id": "bp-54",
+        "id": "bp-62",
         "type": "column",
         "name": "Why the academy",
         "children": [
          {
-          "id": "bp-55",
+          "id": "bp-63",
           "type": "row",
           "name": "Hands-on clinical workshops",
           "gap": 14,
@@ -1244,7 +1338,7 @@
           "dark_border_color": "#1A3D5E",
           "children": [
            {
-            "id": "bp-56",
+            "id": "bp-64",
             "type": "text",
             "text": "01",
             "font": {
@@ -1255,13 +1349,13 @@
             "dark_color": "#8DB9E0"
            },
            {
-            "id": "bp-57",
+            "id": "bp-65",
             "type": "column",
             "width": "fill",
             "gap": 4,
             "children": [
              {
-              "id": "bp-58",
+              "id": "bp-66",
               "type": "text",
               "text": "Hands-on clinical workshops",
               "font": {
@@ -1280,7 +1374,7 @@
               }
              },
              {
-              "id": "bp-59",
+              "id": "bp-67",
               "type": "text",
               "text": "Every part ends in supervised sessions on models and patients.",
               "font": {
@@ -1303,7 +1397,7 @@
           ]
          },
          {
-          "id": "bp-60",
+          "id": "bp-68",
           "type": "row",
           "name": "Small cohorts",
           "gap": 14,
@@ -1317,7 +1411,7 @@
           "dark_border_color": "#1A3D5E",
           "children": [
            {
-            "id": "bp-61",
+            "id": "bp-69",
             "type": "text",
             "text": "02",
             "font": {
@@ -1328,13 +1422,13 @@
             "dark_color": "#8DB9E0"
            },
            {
-            "id": "bp-62",
+            "id": "bp-70",
             "type": "column",
             "width": "fill",
             "gap": 4,
             "children": [
              {
-              "id": "bp-63",
+              "id": "bp-71",
               "type": "text",
               "text": "Small cohorts",
               "font": {
@@ -1353,7 +1447,7 @@
               }
              },
              {
-              "id": "bp-64",
+              "id": "bp-72",
               "type": "text",
               "text": "Limited seats so every participant gets direct feedback.",
               "font": {
@@ -1376,7 +1470,7 @@
           ]
          },
          {
-          "id": "bp-65",
+          "id": "bp-73",
           "type": "row",
           "name": "Certificate per part",
           "gap": 14,
@@ -1390,7 +1484,7 @@
           "dark_border_color": "#1A3D5E",
           "children": [
            {
-            "id": "bp-66",
+            "id": "bp-74",
             "type": "text",
             "text": "03",
             "font": {
@@ -1401,13 +1495,13 @@
             "dark_color": "#8DB9E0"
            },
            {
-            "id": "bp-67",
+            "id": "bp-75",
             "type": "column",
             "width": "fill",
             "gap": 4,
             "children": [
              {
-              "id": "bp-68",
+              "id": "bp-76",
               "type": "text",
               "text": "Certificate per part",
               "font": {
@@ -1426,7 +1520,7 @@
               }
              },
              {
-              "id": "bp-69",
+              "id": "bp-77",
               "type": "text",
               "text": "A separate certificate on completing Part 1 and Part 2.",
               "font": {
@@ -1451,7 +1545,7 @@
         ]
        },
        {
-        "id": "bp-70",
+        "id": "bp-78",
         "type": "row",
         "name": "Our champions",
         "cross": "end",
@@ -1461,13 +1555,13 @@
         },
         "children": [
          {
-          "id": "bp-71",
+          "id": "bp-79",
           "type": "column",
           "width": "fill",
           "gap": 6,
           "children": [
            {
-            "id": "bp-72",
+            "id": "bp-80",
             "type": "text",
             "text": "Our champions",
             "font": {
@@ -1488,7 +1582,7 @@
             }
            },
            {
-            "id": "bp-73",
+            "id": "bp-81",
             "type": "text",
             "text": "Real candidates.\nReal results.",
             "font": {
@@ -1512,13 +1606,13 @@
         ]
        },
        {
-        "id": "bp-74",
+        "id": "bp-82",
         "type": "row",
         "name": "Our champions",
         "gap": 12,
         "children": [
          {
-          "id": "bp-75",
+          "id": "bp-83",
           "type": "image",
           "image_url": "http://localhost:3000/stories/bedo-pro/candidate.jpg",
           "width": "fill",
@@ -1527,7 +1621,7 @@
           "fit": "cover"
          },
          {
-          "id": "bp-76",
+          "id": "bp-84",
           "type": "image",
           "image_url": "http://localhost:3000/stories/bedo-pro/team.jpg",
           "width": "fill",
@@ -1538,7 +1632,7 @@
         ]
        },
        {
-        "id": "bp-77",
+        "id": "bp-85",
         "type": "column",
         "name": "Our vision,",
         "radius": 20,
@@ -1556,7 +1650,7 @@
         "dark_background": "#0F3C63",
         "children": [
          {
-          "id": "bp-78",
+          "id": "bp-86",
           "type": "image",
           "image_url": "http://localhost:3000/stories/bedo-pro/crest.png",
           "width": 52,
@@ -1567,7 +1661,7 @@
           }
          },
          {
-          "id": "bp-79",
+          "id": "bp-87",
           "type": "text",
           "text": "Our vision,",
           "font": {
@@ -1586,7 +1680,7 @@
           }
          },
          {
-          "id": "bp-80",
+          "id": "bp-88",
           "type": "text",
           "text": "your future.",
           "font": {
@@ -1605,7 +1699,7 @@
           }
          },
          {
-          "id": "bp-81",
+          "id": "bp-89",
           "type": "text",
           "text": "Australian Dental Academy",
           "font": {
@@ -1663,11 +1757,11 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-82",
+      "id": "bp-90",
       "type": "column",
       "children": [
        {
-        "id": "bp-83",
+        "id": "bp-91",
         "type": "row",
         "name": "Note",
         "gap": 10,
@@ -1689,7 +1783,7 @@
         "dark_background": "#11192A",
         "children": [
          {
-          "id": "bp-84",
+          "id": "bp-92",
           "type": "icon",
           "icon": "school",
           "icon_size": 22,
@@ -1697,7 +1791,7 @@
           "dark_color": "#919FAC"
          },
          {
-          "id": "bp-85",
+          "id": "bp-93",
           "type": "text",
           "text": "Learn from teachers who know their subject.",
           "translations": {
@@ -1743,11 +1837,11 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-86",
+      "id": "bp-94",
       "type": "column",
       "children": [
        {
-        "id": "bp-87",
+        "id": "bp-95",
         "type": "row",
         "name": "Note",
         "gap": 10,
@@ -1769,7 +1863,7 @@
         "dark_background": "#11192A",
         "children": [
          {
-          "id": "bp-88",
+          "id": "bp-96",
           "type": "icon",
           "icon": "play_circle",
           "icon_size": 22,
@@ -1777,7 +1871,7 @@
           "dark_color": "#919FAC"
          },
          {
-          "id": "bp-89",
+          "id": "bp-97",
           "type": "text",
           "text": "Pick up where you left off.",
           "translations": {
@@ -1820,11 +1914,11 @@
     },
     "studio": {
      "body": {
-      "id": "bp-90",
+      "id": "bp-98",
       "type": "column",
       "children": [
        {
-        "id": "bp-91",
+        "id": "bp-99",
         "type": "button",
         "name": "Sign out",
         "text": "Sign out",
@@ -1897,7 +1991,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-92",
+      "id": "bp-100",
       "type": "column",
       "children": []
      },
@@ -1936,7 +2030,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-93",
+      "id": "bp-101",
       "type": "column",
       "children": []
      },
@@ -1975,7 +2069,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-94",
+      "id": "bp-102",
       "type": "column",
       "children": []
      },
@@ -2014,7 +2108,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-95",
+      "id": "bp-103",
       "type": "column",
       "children": []
      },
@@ -2053,7 +2147,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-96",
+      "id": "bp-104",
       "type": "column",
       "children": []
      },
@@ -2092,7 +2186,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-97",
+      "id": "bp-105",
       "type": "column",
       "children": []
      },
@@ -2107,7 +2201,7 @@
     "title": "Change password",
     "studio": {
      "body": {
-      "id": "bp-98",
+      "id": "bp-106",
       "type": "column",
       "children": []
      },
@@ -2122,7 +2216,7 @@
     "title": "A conversation",
     "studio": {
      "body": {
-      "id": "bp-99",
+      "id": "bp-107",
       "type": "column",
       "children": []
      },
@@ -2137,7 +2231,7 @@
     "title": "A course",
     "studio": {
      "body": {
-      "id": "bp-100",
+      "id": "bp-108",
       "type": "column",
       "children": []
      },
@@ -2152,7 +2246,7 @@
     "title": "A bundle",
     "studio": {
      "body": {
-      "id": "bp-101",
+      "id": "bp-109",
       "type": "column",
       "children": []
      },
@@ -2167,7 +2261,7 @@
     "title": "A lesson",
     "studio": {
      "body": {
-      "id": "bp-102",
+      "id": "bp-110",
       "type": "column",
       "children": []
      },
@@ -2182,7 +2276,7 @@
     "title": "A quiz",
     "studio": {
      "body": {
-      "id": "bp-103",
+      "id": "bp-111",
       "type": "column",
       "children": []
      },
@@ -2197,7 +2291,7 @@
     "title": "An assignment",
     "studio": {
      "body": {
-      "id": "bp-104",
+      "id": "bp-112",
       "type": "column",
       "children": []
      },
@@ -2212,7 +2306,7 @@
     "title": "A live session",
     "studio": {
      "body": {
-      "id": "bp-105",
+      "id": "bp-113",
       "type": "column",
       "children": []
      },
@@ -2227,7 +2321,7 @@
     "title": "A question",
     "studio": {
      "body": {
-      "id": "bp-106",
+      "id": "bp-114",
       "type": "column",
       "children": []
      },
@@ -2266,7 +2360,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-107",
+      "id": "bp-115",
       "type": "column",
       "children": []
      },
@@ -2281,7 +2375,7 @@
     "title": "A learning path",
     "studio": {
      "body": {
-      "id": "bp-108",
+      "id": "bp-116",
       "type": "column",
       "children": []
      },
@@ -2320,7 +2414,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-109",
+      "id": "bp-117",
       "type": "column",
       "children": []
      },
@@ -2359,7 +2453,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-110",
+      "id": "bp-118",
       "type": "column",
       "children": []
      },
@@ -2398,7 +2492,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-111",
+      "id": "bp-119",
       "type": "column",
       "children": []
      },
@@ -2437,7 +2531,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-112",
+      "id": "bp-120",
       "type": "column",
       "children": []
      },
@@ -2476,7 +2570,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-113",
+      "id": "bp-121",
       "type": "column",
       "children": []
      },
@@ -2515,7 +2609,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-114",
+      "id": "bp-122",
       "type": "column",
       "children": []
      },
@@ -2554,7 +2648,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-115",
+      "id": "bp-123",
       "type": "column",
       "children": []
      },
@@ -2593,7 +2687,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-116",
+      "id": "bp-124",
       "type": "column",
       "children": []
      },
