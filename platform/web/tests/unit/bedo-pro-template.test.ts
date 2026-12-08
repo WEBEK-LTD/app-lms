@@ -67,7 +67,7 @@ describe("258 Bedo Pro, a Studio template", () => {
     const checked = parseLayoutContent(project, { app, now: NOW });
     expect(checked.ok ? [] : checked.errors).toEqual([]);
     expect(project.appearance).toMatchObject({ secondary_color: BEDO_COLORS.red, font: "Plus Jakarta Sans", arabic_font: "Cairo" });
-    expect(project.tab_bar).toMatchObject({ design: "line", active: BEDO_COLORS.navy });
+    expect(project.tab_bar).toMatchObject({ design: "ledger", active: BEDO_COLORS.navy, indicator: BEDO_COLORS.red });
     // Home, Courses, My learning, Exams, Account.
     expect(project.tabs.map((t) => t.icon)).toHaveLength(5);
     expect(project.tabs.some((t) => t.target.type === "url" && (t.target.url ?? "").includes("mock_exam"))).toBe(true);

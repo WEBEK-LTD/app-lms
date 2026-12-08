@@ -2725,7 +2725,7 @@
    }
   ],
   "tab_bar": {
-   "design": "line",
+   "design": "ledger",
    "radius": 0,
    "margin": 0,
    "labels": "always",
@@ -2734,7 +2734,9 @@
    "active": "#0A2A47",
    "dark_active": "#F2F6FA",
    "inactive": "#8A97A8",
-   "dark_inactive": "#A9BBD0"
+   "dark_inactive": "#A9BBD0",
+   "indicator": "#D4202B",
+   "dark_indicator": "#D4202B"
   }
  }
 }

@@ -217,6 +217,12 @@ class AppNavBar extends StatelessWidget {
         const EdgeInsets.fromLTRB(8, 0, 8, 12),
         p.divider,
       ),
+      // 258 The ledger: 64 high on a hairline, a little room under it.
+      TabBarDesign.ledger => (
+        70.0,
+        const EdgeInsets.only(bottom: 6),
+        p.divider,
+      ),
       TabBarDesign.lift => (
         76.0,
         const EdgeInsets.fromLTRB(8, 8, 8, 12),
@@ -499,7 +505,12 @@ class AppNavBar extends StatelessWidget {
       );
     }
 
-    Widget name(Color color, {double size = 12, bool bold = false}) => Padding(
+    Widget name(
+      Color color, {
+      double size = 12,
+      bool bold = false,
+      FontWeight? weight,
+    }) => Padding(
       // 110 Each tab's name on one line inside its own tab, with a little
       // room between neighbours ("MembershipAppointme…" ran together with
       // five tabs on a phone).
@@ -512,7 +523,7 @@ class AppNavBar extends StatelessWidget {
         textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3),
         style: TextStyle(
           fontSize: size,
-          fontWeight: bold ? FontWeight.w700 : FontWeight.w400,
+          fontWeight: weight ?? (bold ? FontWeight.w700 : FontWeight.w400),
           color: color,
           fontFamily: fontFamily,
         ),
@@ -762,6 +773,46 @@ class AppNavBar extends StatelessWidget {
                     ),
                   )
                 : icon(22, quiet),
+          );
+        case TabBarDesign.ledger:
+          // 258 A short line in its own colour over the open tab, on the bar's
+          // hairline; the icon and its name in the middle (Bedo Pro's).
+          final color = selected ? tone : quiet;
+          final line = dark
+              ? (_colour(style?.darkIndicator) ?? _colour(style?.indicator))
+              : _colour(style?.indicator);
+          content = Stack(
+            clipBehavior: Clip.none,
+            alignment: Alignment.center,
+            children: [
+              if (selected)
+                Positioned(
+                  top: -1,
+                  child: Container(
+                    key: mark,
+                    width: 22,
+                    height: 3,
+                    decoration: BoxDecoration(
+                      color: line ?? tone,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                ),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  icon(25, color, filled: selected),
+                  if (showLabel) ...[
+                    const SizedBox(height: 4),
+                    name(
+                      color,
+                      size: 11.5,
+                      weight: selected ? FontWeight.w700 : FontWeight.w500,
+                    ),
+                  ],
+                ],
+              ),
+            ],
           );
         case TabBarDesign.dot:
         case TabBarDesign.line:

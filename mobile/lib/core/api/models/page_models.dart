@@ -98,6 +98,9 @@ enum TabBarDesign {
   // 131.22 Leqaa's petal: a floating bar on a soft wash, the open tab on a
   // petal-cut leaf, the middle tab a raised bloom.
   petal,
+  // 258 The ledger (Bedo Pro's): flat on a hairline, a short line in its own
+  // colour over the open tab.
+  ledger,
 }
 
 /// 109 How the bottom tabs look, set by the owner (`TabBar`); a field left
@@ -111,6 +114,8 @@ class TabBarStyle {
     this.inactive,
     this.darkActive,
     this.darkInactive,
+    this.indicator,
+    this.darkIndicator,
     this.radius = 0,
     this.margin = 0,
     this.font,
@@ -127,6 +132,8 @@ class TabBarStyle {
     inactive: _hex(json['inactive']),
     darkActive: _hex(json['dark_active']),
     darkInactive: _hex(json['dark_inactive']),
+    indicator: _hex(json['indicator']),
+    darkIndicator: _hex(json['dark_indicator']),
     radius: (optInt(json, 'radius') ?? 0).clamp(0, 32).toDouble(),
     margin: (optInt(json, 'margin') ?? 0).clamp(0, 24).toDouble(),
     font: optString(json, 'font'),
@@ -149,6 +156,10 @@ class TabBarStyle {
   /// 119 In dark mode; null, [active] and [inactive] made readable there.
   final String? darkActive;
   final String? darkInactive;
+
+  /// 258 For the ledger: the line over the open tab, by day and by night.
+  final String? indicator;
+  final String? darkIndicator;
 
   /// 119 Null, the template's own design.
   final TabBarDesign? design;

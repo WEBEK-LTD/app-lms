@@ -671,6 +671,8 @@ function Tabs({ look, dark, lang, defaultLang, editing }: ViewProps) {
             }}
           >
             {design === "drop" && active ? <span style={{ position: "absolute", top: -9, width: 26, height: 8, borderRadius: "0 0 12px 12px", background: activeColour }} /> : null}
+            {/* 258 The ledger: a short line in its own colour over the open tab, on the bar's hairline. */}
+            {design === "ledger" && active ? <span data-studio-tab-ledger="" style={{ position: "absolute", top: -9, width: 22, height: 3, borderRadius: 2, background: (dark ? (style.dark_indicator ?? style.indicator) : style.indicator) ?? activeColour }} /> : null}
             {wrapped}
             {design === "dot" ? <span style={{ width: 4, height: 4, borderRadius: 2, background: active ? activeColour : "transparent" }} /> : null}
             {showLabel ? name : null}

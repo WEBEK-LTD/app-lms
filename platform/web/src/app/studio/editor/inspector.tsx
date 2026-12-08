@@ -1881,6 +1881,8 @@ function TabsPanel(props: Props) {
             { label: t("studio.background"), value: style.background, onChange: (background) => setStyle({ background }) },
             { label: t("studio.tabActive"), value: style.active, onChange: (active) => setStyle({ active }) },
             { label: t("studio.tabInactive"), value: style.inactive, onChange: (inactive) => setStyle({ inactive }) },
+            // 258 The ledger's line over the open tab.
+            ...(style.design === "ledger" ? [{ label: t("studio.tabIndicator"), value: style.indicator, onChange: (indicator: string | null) => setStyle({ indicator }) }] : []),
           ]}
         />
         <details>
@@ -1892,6 +1894,7 @@ function TabsPanel(props: Props) {
                 { label: t("studio.background"), value: style.dark_background, onChange: (dark_background) => setStyle({ dark_background }) },
                 { label: t("studio.tabActive"), value: style.dark_active, onChange: (dark_active) => setStyle({ dark_active }) },
                 { label: t("studio.tabInactive"), value: style.dark_inactive, onChange: (dark_inactive) => setStyle({ dark_inactive }) },
+                ...(style.design === "ledger" ? [{ label: t("studio.tabIndicator"), value: style.dark_indicator, onChange: (dark_indicator: string | null) => setStyle({ dark_indicator }) }] : []),
               ]}
             />
             <p className="m-0 text-xs" style={{ color: "var(--sf-muted)" }}>

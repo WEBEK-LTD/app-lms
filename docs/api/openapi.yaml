@@ -17343,7 +17343,7 @@ components:
       properties:
         design:
           type: string
-          enum: [classic, pill, minimal, dot, line, bubble, glass, notch, lift, outline, square, text, island, segment, folder, drop, glow, colours, float, dock, petal]
+          enum: [classic, pill, minimal, dot, line, bubble, glass, notch, lift, outline, square, text, island, segment, folder, drop, glow, colours, float, dock, petal, ledger]
           description: |
             119 The bar's design; missing, the app template's own (Classic,
             Bold's pill, Minimal). `classic`: the open tab's icon in a soft
@@ -17383,6 +17383,8 @@ components:
         inactive: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "The other tabs' icons and names; null, the app's muted text colour." }
         dark_active: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "119 In dark mode; null, `active` lightened when it would be hard to see on a dark bar." }
         dark_inactive: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "119 In dark mode; null, `inactive` lightened the same way, or the app's dark muted text." }
+        indicator: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 For `ledger`: the short line over the open tab; null, `active`." }
+        dark_indicator: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 `indicator` in dark mode; null, `indicator`." }
         radius: { type: integer, minimum: 0, maximum: 32, default: 0, description: "How round the bar's corners are, in logical pixels." }
         margin: { type: integer, minimum: 0, maximum: 24, default: 0, description: "The space around the bar, in logical pixels: 0, across the bottom of the screen; more, a floating bar." }
         font: { type: [string, 'null'], description: "The names' font family (`StudioFont.family`); null, or one the app can't show, the app's font." }

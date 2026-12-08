@@ -2553,7 +2553,7 @@ function parseTabBar(raw: unknown, tabs: LayoutTab[], c: { fail: (where: string,
     if (oneOf(TAB_BAR_DESIGNS, v.design)) out.design = v.design;
     else c.fail("Tabs", "choose one of the tab bar's designs.");
   }
-  for (const key of ["background", "dark_background", "active", "inactive", "dark_active", "dark_inactive"] as const) {
+  for (const key of ["background", "dark_background", "active", "inactive", "dark_active", "dark_inactive", "indicator", "dark_indicator"] as const) {
     const colour = v[key];
     if (colour === undefined || colour === null) continue;
     if (typeof colour === "string" && HEX.test(colour)) out[key] = colour.toUpperCase();

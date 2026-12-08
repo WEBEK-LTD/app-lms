@@ -353,7 +353,7 @@ export const BEDO_PROJECT: TemplateProject = {
   primary: C.navy,
   // The ledger bar: flat on the surface, a line over the open tab, the open tab in navy and the others quiet.
   tab_bar: {
-    design: "line",
+    design: "ledger",
     radius: 0,
     margin: 0,
     labels: "always",
@@ -363,6 +363,9 @@ export const BEDO_PROJECT: TemplateProject = {
     dark_active: C.nightInk,
     inactive: C.faint,
     dark_inactive: C.nightMuted,
+    // The short red line over the open tab.
+    indicator: C.red,
+    dark_indicator: C.red,
   },
   page_header: { background: C.paper, color: C.ink, dark_background: C.night, dark_color: C.nightInk },
   bare_tab_pages: false,

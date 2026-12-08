@@ -1818,6 +1818,9 @@ export interface TabBarStyle {
   /** 119 In dark mode; null, `active`/`inactive` made readable on a dark bar. */
   dark_active?: string | null;
   dark_inactive?: string | null;
+  /** 258 For `ledger`: the line over the open tab, by day and by night; null, `active`. */
+  indicator?: string | null;
+  dark_indicator?: string | null;
   /** 0 to 32. */
   radius?: number;
   /** 0 to 24: 0, across the bottom of the screen; more, a floating bar. */
@@ -1865,6 +1868,8 @@ export const TAB_BAR_DESIGNS = [
   "dock",
   // 131.22 Leqaa's petal (for every app): a floating bar on a soft wash, the open tab a petal-shaped pill, the middle tab a raised bloom.
   "petal",
+  // 258 The ledger (Bedo Pro's, for every app): flat on a hairline, a short line in its own colour over the open tab.
+  "ledger",
 ] as const;
 export type TabBarDesign = (typeof TAB_BAR_DESIGNS)[number];
 export type TabLabels = (typeof TAB_LABELS)[number];
