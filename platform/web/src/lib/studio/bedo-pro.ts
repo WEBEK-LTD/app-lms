@@ -761,7 +761,24 @@ export const BEDO_PROJECT: TemplateProject = {
       // 258 C Settings and notifications under the academy's title band; the account (its card), sign-in and its code keep their own.
       system: { look: "band", screens: { account: "classic", sign_in: "classic", code: "classic" } },
       // 258 B A course's page as the academy's: its photo with a sheet over it (its line, name and facts), the sections and a solid bar in red.
-      courses: { look: "index", accent: C.red, buttons: "flat", page: { hero: "sheet", bar: "solid", hide: ["teacher", "reviews"] }, lesson: { player: "cinema", progress: "segments", hide: ["notes", "resources", "up_next"] } },
+      courses: {
+        look: "index",
+        accent: C.red,
+        buttons: "flat",
+        page: { hero: "sheet", bar: "solid", text: "muted", hide: ["teacher", "reviews"] },
+        // 258 B The lesson as the academy's: a close bar, the kicker over its name, an outlined Mark as done, Previous and Next at the foot.
+        lesson: { layout: "ledger", player: "cinema", progress: "segments", hide: ["notes", "resources", "up_next"] },
+        // 258 B The academy's own words for them (custom-apps/bedo-pro strings).
+        words: {
+          about: { en: "About this course", ar: "عن هذه الدورة", tr: "Bu kurs hakkında" },
+          locked_title: { en: "Open to enrolled students", ar: "متاحة للطلاب المسجّلين", tr: "Kayıtlı öğrencilere açık" },
+          locked_line: { en: "Your lessons appear here once the academy adds you to this course.", ar: "تظهر دروسك هنا بعد أن تضيفك الأكاديمية إلى هذه الدورة.", tr: "Akademi seni bu kursa eklediğinde derslerin burada görünür." },
+          in_progress: { en: "In progress", ar: "قيد التعلّم", tr: "Devam eden" },
+          completed: { en: "Completed", ar: "مكتملة", tr: "Tamamlanan" },
+          lesson_kicker: { en: "In this lesson", ar: "في هذا الدرس", tr: "Bu derste" },
+          mark_done: { en: "Mark as done", ar: "تحديد كمكتمل", tr: "Tamamlandı olarak işaretle" },
+        },
+      },
       course_page: { cover: "full", bar: "classic", hide: [] },
       launch: {
         look: "crest",

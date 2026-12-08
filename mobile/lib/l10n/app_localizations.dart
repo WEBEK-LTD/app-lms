@@ -21043,6 +21043,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Certificates'**
   String get ledgerCertificates;
+
+  /// 258 B The ledger lesson: the small line over the lesson's name.
+  ///
+  /// In en, this message translates to:
+  /// **'In this lesson'**
+  String get ledgerInThisLesson;
+
+  /// 258 B The ledger lesson: the outlined button that marks the lesson done.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as done'**
+  String get ledgerMarkDone;
 }
 
 class _AppLocalizationsDelegate

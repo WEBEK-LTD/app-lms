@@ -42,10 +42,12 @@ class Studio_Screens {
 		'page'       => array(
 			'hero' => array( 'cinema', 'framed', 'split', 'sheet' ),
 			'bar'  => array( 'glass', 'solid', 'floating' ),
+			'text' => array( 'muted' ),
 		),
 		'lesson'     => array(
 			'player'   => array( 'cinema', 'framed' ),
 			'progress' => array( 'bar', 'segments', 'ring' ),
+			'layout'   => array( 'ledger' ),
 		),
 		'my_courses' => array(
 			'layout'   => array( 'grid', 'list' ),
@@ -211,6 +213,19 @@ class Studio_Screens {
 		// 258 B Its main buttons solid.
 		if ( 'flat' === ( $raw['buttons'] ?? null ) ) {
 			$out['buttons'] = 'flat';
+		}
+		// 258 B The looks' own words, each per language.
+		if ( is_array( $raw['words'] ?? null ) ) {
+			$words = array();
+			foreach ( array( 'about', 'locked_title', 'locked_line', 'in_progress', 'completed', 'lesson_kicker', 'mark_done' ) as $key ) {
+				$one = self::texts( $raw['words'][ $key ] ?? null, 80 );
+				if ( is_array( $one ) ) {
+					$words[ $key ] = $one;
+				}
+			}
+			if ( $words ) {
+				$out['words'] = $words;
+			}
 		}
 		foreach ( self::COURSE_OPTIONS as $screen => $options ) {
 			if ( ! is_array( $raw[ $screen ] ?? null ) ) {

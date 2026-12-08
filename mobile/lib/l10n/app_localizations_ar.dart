@@ -13548,4 +13548,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ledgerCertificates => 'الشهادات';
+
+  @override
+  String get ledgerInThisLesson => 'في هذا الدرس';
+
+  @override
+  String get ledgerMarkDone => 'تحديد كمكتمل';
 }

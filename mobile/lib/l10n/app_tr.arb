@@ -3488,5 +3488,7 @@
   "sheetMostChosen": "En çok seçilen",
   "sheetLength": "Süre",
   "sheetRating": "Puan",
-  "ledgerCertificates": "Sertifikalar"
+  "ledgerCertificates": "Sertifikalar",
+  "ledgerInThisLesson": "Bu derste",
+  "ledgerMarkDone": "Tamamlandı olarak işaretle"
 }

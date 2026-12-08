@@ -13463,6 +13463,10 @@ components:
                 look: { type: string, enum: [cinema, ring, index, on_air] }
                 accent: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "The look's accent (the stars, the progress, the buttons); null, the app's second colour." }
                 buttons: { type: string, enum: [flat], description: "258 B The main buttons solid in the accent with white words, no gradient or glow; missing, the look's own." }
+                words:
+                  type: object
+                  description: "258 B The looks' own words per language code (`about` the course page's About, `locked_title` and `locked_line` its note for a course not on the student's account, `in_progress` and `completed` My courses' tabs, `lesson_kicker` and `mark_done` the ledger lesson's); a word left out, the app's own."
+                  additionalProperties: { type: object, additionalProperties: { type: string, maxLength: 80 } }
                 card:
                   type: object
                   properties:
@@ -13478,6 +13482,7 @@ components:
                   type: object
                   properties:
                     hero: { type: string, enum: [cinema, framed, split, sheet] }
+                    text: { type: string, enum: [muted], description: "258 B The course's words in the page's quieter colour." }
                     bar: { type: string, enum: [glass, solid, floating] }
                     hide:
                       type: array
@@ -13487,6 +13492,7 @@ components:
                 lesson:
                   type: object
                   properties:
+                    layout: { type: string, enum: [ledger], description: "258 B A close bar with the course's name over the player, the kicker, the lesson's name, an outlined Mark as done, its words, Previous and Next pinned at the foot." }
                     player: { type: string, enum: [cinema, framed] }
                     progress: { type: string, enum: [bar, segments, ring] }
                     hide:

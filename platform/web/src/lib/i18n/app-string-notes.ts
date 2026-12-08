@@ -4973,6 +4973,15 @@ export const APP_STRING_NOTES: Record<string, { en?: string; ar: string; tr: str
     en: "On the ledger account top: the tile with how many certificates the student has.",
     ar: "في أعلى الحساب (ledger): المربع اللي فيه عدد شهادات الطالب.",
     tr: "Defter hesap üst kısmında: öğrencinin sertifika sayısını gösteren kutu.",
+  "258 B The ledger lesson: the small line over the lesson's name.": {
+    en: "On the ledger lesson: the small line over the lesson's name.",
+    ar: "في درس الدفتر: السطر الصغير فوق اسم الدرس.",
+    tr: "Defter dersinde: dersin adının üstündeki küçük satır.",
+  },
+  "258 B The ledger lesson: the outlined button that marks the lesson done.": {
+    en: "On the ledger lesson: the outlined button that marks the lesson done.",
+    ar: "في درس الدفتر: الزرار بإطار اللي بيحدد الدرس كمكتمل.",
+    tr: "Defter dersinde: dersi tamamlandı olarak işaretleyen çerçeveli düğme.",
   },
   "258 B The contact sheet catalog: the search line's hint.": {
     en: "On the contact sheet catalog: the search line's hint.",

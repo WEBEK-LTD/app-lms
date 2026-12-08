@@ -205,12 +205,14 @@
    "page": {
     "hero": "sheet",
     "bar": "solid",
+    "text": "muted",
     "hide": [
      "teacher",
      "reviews"
     ]
    },
    "lesson": {
+    "layout": "ledger",
     "player": "cinema",
     "progress": "segments",
     "hide": [
@@ -218,6 +220,43 @@
      "resources",
      "up_next"
     ]
+   },
+   "words": {
+    "about": {
+     "en": "About this course",
+     "ar": "عن هذه الدورة",
+     "tr": "Bu kurs hakkında"
+    },
+    "locked_title": {
+     "en": "Open to enrolled students",
+     "ar": "متاحة للطلاب المسجّلين",
+     "tr": "Kayıtlı öğrencilere açık"
+    },
+    "locked_line": {
+     "en": "Your lessons appear here once the academy adds you to this course.",
+     "ar": "تظهر دروسك هنا بعد أن تضيفك الأكاديمية إلى هذه الدورة.",
+     "tr": "Akademi seni bu kursa eklediğinde derslerin burada görünür."
+    },
+    "in_progress": {
+     "en": "In progress",
+     "ar": "قيد التعلّم",
+     "tr": "Devam eden"
+    },
+    "completed": {
+     "en": "Completed",
+     "ar": "مكتملة",
+     "tr": "Tamamlanan"
+    },
+    "lesson_kicker": {
+     "en": "In this lesson",
+     "ar": "في هذا الدرس",
+     "tr": "Bu derste"
+    },
+    "mark_done": {
+     "en": "Mark as done",
+     "ar": "تحديد كمكتمل",
+     "tr": "Tamamlandı olarak işaretle"
+    }
    }
   },
   "course_page": {

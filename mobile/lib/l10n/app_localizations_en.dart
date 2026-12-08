@@ -13146,4 +13146,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerCertificates => 'Certificates';
+
+  @override
+  String get ledgerInThisLesson => 'In this lesson';
+
+  @override
+  String get ledgerMarkDone => 'Mark as done';
 }

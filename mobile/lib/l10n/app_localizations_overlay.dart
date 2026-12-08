@@ -13934,4 +13934,12 @@ class OverlayLocalizations extends AppLocalizations {
   @override
   String get ledgerCertificates =>
       overlay.text('ledgerCertificates') ?? base.ledgerCertificates;
+
+  @override
+  String get ledgerInThisLesson =>
+      overlay.text('ledgerInThisLesson') ?? base.ledgerInThisLesson;
+
+  @override
+  String get ledgerMarkDone =>
+      overlay.text('ledgerMarkDone') ?? base.ledgerMarkDone;
 }

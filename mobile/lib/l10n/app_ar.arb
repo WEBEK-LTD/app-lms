@@ -3488,5 +3488,7 @@
   "sheetMostChosen": "الأكثر اختيارًا",
   "sheetLength": "المدة",
   "sheetRating": "التقييم",
-  "ledgerCertificates": "الشهادات"
+  "ledgerCertificates": "الشهادات",
+  "ledgerInThisLesson": "في هذا الدرس",
+  "ledgerMarkDone": "تحديد كمكتمل"
 }

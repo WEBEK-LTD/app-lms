@@ -781,11 +781,20 @@ class StudioCourseSections extends ConsumerWidget {
     // 258 B Under the sheet hero the course's own words come first, as the
     // academy's app has them.
     final aboutFirst = page.hero == CoursePageHero.sheet;
+    // 258 B The look's own word for it, and its words in the quieter colour.
+    final language = Localizations.localeOf(context).languageCode;
     final aboutPart = <Widget>[
       if (page.shows(CoursePagePart.about) && about.isNotEmpty) ...[
-        CourseSectionTitle(l10n.aboutCourse, colors: colors, number: ++number),
+        CourseSectionTitle(
+          look.word('about', language) ?? l10n.aboutCourse,
+          colors: colors,
+          number: ++number,
+        ),
         const SizedBox(height: 10),
-        HtmlContent(html: course.descriptionHtml),
+        HtmlContent(
+          html: course.descriptionHtml,
+          color: page.mutedText ? context.palette.textSecondary : null,
+        ),
       ],
     ];
     final parts = <Widget>[

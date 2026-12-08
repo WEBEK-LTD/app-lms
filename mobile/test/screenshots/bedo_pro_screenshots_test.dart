@@ -342,6 +342,14 @@ DemoApi _api(bool arabic) {
         ? '<p>تغطية كاملة لكل مهام OSCE المهارية، مع جلسات مسجلة مسبقًا ودليل PDF كامل.</p>'
         : '<p>Complete coverage of all skilled OSCE tasks, with pre-recorded sessions and a full PDF guide.</p>',
   };
+  // 258 B The lesson the custom app's demo opens: its name and words.
+  api.lessons[301] = {
+    ...?api.lessons[301],
+    'title': arabic ? 'صناعة التاج المؤقت' : 'Provisional crown fabrication',
+    'html': arabic
+        ? '<p>اصنع تاجًا مؤقتًا على السن المحضّر كما يقيّمه الممتحنون: انطباق الحواف، والشكل، ونقاط التماس، والإطباق.</p><h3>في يوم الاختبار</h3><ul><li>أحضر نظارات السلامة وهوية بصورة وحذاءً واقيًا.</li></ul>'
+        : '<p>Fabricate a provisional crown on the prepared tooth the way the examiners mark it: marginal fit, contour, contacts and occlusion.</p><h3>On the day</h3><ul><li>Bring safety glasses, photo ID and protective shoes.</li></ul>',
+  };
   api.pages = {
     for (final MapEntry(:key, :value) in api.pages.entries)
       key: _withCourses(value, arabic) as Map<String, dynamic>,

@@ -14577,5 +14577,13 @@
   "ledgerCertificates": "Certificates",
   "@ledgerCertificates": {
     "description": "258 C The ledger account top: the tile with how many certificates the student has."
+  },
+  "ledgerInThisLesson": "In this lesson",
+  "@ledgerInThisLesson": {
+    "description": "258 B The ledger lesson: the small line over the lesson's name."
+  },
+  "ledgerMarkDone": "Mark as done",
+  "@ledgerMarkDone": {
+    "description": "258 B The ledger lesson: the outlined button that marks the lesson done."
   }
 }
