@@ -25,7 +25,7 @@ void main() {
       'site_url': 'https://smile.example.org/',
       'android_package': 'org.example.smile',
       'ios_bundle_id': 'org.example.smile-ios',
-      'links': {'app_id': 'a1b2'},
+      'links': {'app_id': 'a1b2', 'yallapp_base_url': 'https://yallapp.com.tr/'},
     });
     check(c);
     final identity = renderIdentity(c);
@@ -36,6 +36,7 @@ void main() {
     expect(dart, contains("builtSiteUrl = 'https://smile.example.org';"));
     expect(dart, contains("builtApiUrl = 'https://smile.example.org/wp-json/yallapp/v1';"));
     expect(dart, contains("builtAppId = 'a1b2';"));
+    expect(dart, contains("builtPlatformUrl = 'https://yallapp.com.tr';"));
   });
 
   test('the API: api_base_url, else a rest_base on the same site, else wp-json', () {

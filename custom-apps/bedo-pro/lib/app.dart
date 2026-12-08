@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'core/look_controller.dart';
 import 'core/motion.dart';
 import 'core/state.dart';
 import 'core/theme/tokens.dart';
@@ -82,6 +83,8 @@ class BedoApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(settingsProvider);
+    // The look set in Studio: a change redraws every screen in it.
+    final look = ref.watch(lookProvider);
     // A session that stopped working: say why, and ask to sign in again.
     ref.listen(sessionProvider.select((x) => x.expired), (_, expired) {
       if (expired) ref.read(routerProvider).go('/expired');
@@ -96,13 +99,14 @@ class BedoApp extends ConsumerWidget {
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       themeMode: settings.themeMode,
       theme: buildTheme(Palette.light, arabic: arabic),
+      // (Palette follows the look: LookController applies it before this rebuild.)
       darkTheme: buildTheme(Palette.dark, arabic: arabic),
       builder: (context, child) {
         // Large text grows, but not past what the layouts hold.
         final mq = MediaQuery.of(context);
         return MediaQuery(
           data: mq.copyWith(textScaler: mq.textScaler.clamp(maxScaleFactor: 1.35)),
-          child: DemoOverlay(child: child!),
+          child: DemoOverlay(child: KeyedSubtree(key: ObjectKey(look), child: child!)),
         );
       },
     );

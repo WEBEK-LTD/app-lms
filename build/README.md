@@ -213,6 +213,7 @@ and the team publishes from the admin's Publishing page.
 |---|---|
 | `scripts/platform.py` | Calls the pipeline API |
 | `scripts/app_code.py` | Which project a build makes: `mobile/`, or a custom app's `custom-apps/<slug>/` and its Flutter version |
+| `scripts/custom_app_preview.sh` | A custom app's live preview for Studio (its web build, into `platform/web/public/custom-apps/<slug>/preview/`); `--check` in CI |
 | `scripts/android.sh`, `scripts/ios.sh` | Build, sign and upload one app |
 | `scripts/upload.sh` | Uploads files over FTPS and prints their artifact list |
 | `scripts/galaxy_store.py` | Uploads the APK to Samsung Galaxy Store and submits it (35) |

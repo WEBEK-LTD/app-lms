@@ -2,6 +2,7 @@
 
 import { useActionState, useState, useTransition } from "react";
 import { assignCustomAppAction, removeCustomAppAssignmentAction, saveCustomAppAction } from "@/app/actions/admin-custom-apps";
+import { resetCustomAppLookAction } from "@/app/actions/studio-custom-app";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { btn } from "@/components/ui";
 import { initialFormState, type FormState } from "@/lib/forms";
@@ -195,5 +196,27 @@ export function RemoveAssignmentButton({ assignmentId, label, confirm }: { assig
         </span>
       ) : null}
     </span>
+  );
+}
+
+/** 257 An app's Studio changes back to the custom app's defaults, after asking. */
+export function ResetLookButton({ appId, label, confirm }: { appId: string; label: string; confirm: string }) {
+  const [pending, start] = useTransition();
+  return (
+    <button
+      type="button"
+      disabled={pending}
+      className={`${btn.danger} h-9 px-3 text-[13px]`}
+      onClick={() => {
+        if (!window.confirm(confirm)) return;
+        const data = new FormData();
+        data.set("appId", appId);
+        start(async () => {
+          await resetCustomAppLookAction(data);
+        });
+      }}
+    >
+      {label}
+    </button>
   );
 }

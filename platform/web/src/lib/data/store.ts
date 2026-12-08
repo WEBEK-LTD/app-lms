@@ -294,7 +294,7 @@ import type { CouponClaimLimits, UserSession, UserTwoFactor } from "./types";
 import type { AppError, ClientMilestone, JobRun, MilestoneKind, ProductDay, RekeyCell, TeamAlert, TeamAlertKind, WatchedJob } from "./types";
 import type { Listing, ListingFavorite, ListingInput, ListingInquiry, ListingInquiryMessage, ListingInquiryRow, ListingInquiryStatus, ListingSettings } from "./types";
 import type { TradeInRequest, TradeInStatus } from "./types";
-import type { CustomApp, CustomAppAssignment, CustomAppPatch } from "./types";
+import type { CustomApp, CustomAppAssignment, CustomAppLook, CustomAppPatch } from "./types";
 
 export type ClientFilter = "all" | "pending" | "active" | "expired";
 
@@ -2873,4 +2873,10 @@ export interface DataStore {
   /** False when the app (or, with appId null, the whole account) already has a custom app. */
   createCustomAppAssignment(assignment: CustomAppAssignment): Promise<boolean>;
   deleteCustomAppAssignment(id: string): Promise<CustomAppAssignment | null>;
+  // 257 Each app's changes to its custom app in Studio.
+  getCustomAppLook(appId: string): Promise<CustomAppLook | null>;
+  /** A custom app's changed apps (latest first). */
+  listCustomAppLooks(customAppId: string): Promise<CustomAppLook[]>;
+  saveCustomAppLook(look: CustomAppLook): Promise<void>;
+  deleteCustomAppLook(appId: string): Promise<CustomAppLook | null>;
 }

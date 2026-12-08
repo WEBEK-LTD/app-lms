@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../core/l10n/strings.dart';
+import '../../core/look_controller.dart';
 import '../../core/motion.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/theme/type.dart';
@@ -11,26 +13,30 @@ import '../../widgets/kit.dart';
 /// The five tabs on a ledger: a paper strip with one hairline on top, and a
 /// short red tick that slides along that line to the open tab, which fills
 /// its icon and darkens its name.
-class Shell extends StatelessWidget {
+class Shell extends ConsumerWidget {
   const Shell({super.key, required this.shell});
   final StatefulNavigationShell shell;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final s = context.s;
-    final tabs = [
-      (Symbols.home_rounded, s.tabHome),
-      (Symbols.school_rounded, s.tabCourses),
-      (Symbols.play_circle_rounded, s.tabLearning),
-      (Symbols.quiz_rounded, s.tabExams),
-      (Symbols.person_rounded, s.tabAccount),
+    // The tabs, as designed, without the ones hidden in Studio (Home and Account always show).
+    final hidden = ref.watch(lookProvider).hiddenTabs;
+    final all = [
+      ('home', Symbols.home_rounded, s.tabHome),
+      ('courses', Symbols.school_rounded, s.tabCourses),
+      ('learning', Symbols.play_circle_rounded, s.tabLearning),
+      ('exams', Symbols.quiz_rounded, s.tabExams),
+      ('account', Symbols.person_rounded, s.tabAccount),
     ];
+    final branches = [for (var i = 0; i < all.length; i++) if (!hidden.contains(all[i].$1)) i];
+    final shown = branches.indexOf(shell.currentIndex);
     return Scaffold(
       body: shell,
       bottomNavigationBar: LedgerBar(
-        index: shell.currentIndex,
-        tabs: tabs,
-        onTap: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
+        index: shown < 0 ? 0 : shown,
+        tabs: [for (final i in branches) (all[i].$2, all[i].$3)],
+        onTap: (i) => shell.goBranch(branches[i], initialLocation: branches[i] == shell.currentIndex),
       ),
     );
   }

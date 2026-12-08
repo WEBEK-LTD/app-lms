@@ -316,7 +316,7 @@ class _Facts extends StatelessWidget {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Glyph(Symbols.star_rounded, size: 17, color: Brand.red, fill: true),
+              Glyph(Symbols.star_rounded, size: 17, color: Brand.red, fill: true),
               const SizedBox(width: 4),
               Text(
                 course.rating!.toStringAsFixed(1),

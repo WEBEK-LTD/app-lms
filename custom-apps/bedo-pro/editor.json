@@ -1,0 +1,417 @@
+{
+  "version": 1,
+  "about": "The fields the client can change in Yallapp Studio for Bedo Pro. Each default is the app as designed (lib/core/look.dart and lib/core/l10n/strings.dart; test/editor_test.dart checks they match). The app reads the client's values from the platform at start.",
+  "groups": [
+    {
+      "id": "brand",
+      "title": {
+        "en": "Colours and logo",
+        "ar": "الألوان والشعار",
+        "tr": "Renkler ve logo"
+      },
+      "fields": [
+        {
+          "id": "navy",
+          "type": "color",
+          "label": {
+            "en": "Main colour",
+            "ar": "اللون الأساسي",
+            "tr": "Ana renk"
+          },
+          "default": "#0A2A47"
+        },
+        {
+          "id": "red",
+          "type": "color",
+          "label": {
+            "en": "Action colour",
+            "ar": "لون الأزرار",
+            "tr": "Eylem rengi"
+          },
+          "default": "#D4202B"
+        },
+        {
+          "id": "sky",
+          "type": "color",
+          "label": {
+            "en": "Second colour",
+            "ar": "اللون الثاني",
+            "tr": "İkinci renk"
+          },
+          "default": "#4B89BC"
+        },
+        {
+          "id": "logo",
+          "type": "image",
+          "label": {
+            "en": "Logo in the app",
+            "ar": "الشعار داخل التطبيق",
+            "tr": "Uygulamadaki logo"
+          },
+          "default": null,
+          "note": "publish"
+        }
+      ]
+    },
+    {
+      "id": "texts",
+      "title": {
+        "en": "Launch and welcome",
+        "ar": "شاشة البداية والترحيب",
+        "tr": "Açılış ve karşılama"
+      },
+      "fields": [
+        {
+          "id": "visionA",
+          "type": "text",
+          "label": {
+            "en": "Launch line, first part",
+            "ar": "سطر البداية، الجزء الأول",
+            "tr": "Açılış satırı, ilk kısım"
+          },
+          "localized": true,
+          "maxLength": 30,
+          "default": {
+            "en": "Our vision,",
+            "ar": "رؤيتنا،"
+          }
+        },
+        {
+          "id": "visionB",
+          "type": "text",
+          "label": {
+            "en": "Launch line, second part",
+            "ar": "سطر البداية، الجزء الثاني",
+            "tr": "Açılış satırı, ikinci kısım"
+          },
+          "localized": true,
+          "maxLength": 30,
+          "default": {
+            "en": "your future.",
+            "ar": "مستقبلك."
+          }
+        },
+        {
+          "id": "heroA",
+          "type": "text",
+          "label": {
+            "en": "Welcome title",
+            "ar": "عنوان الترحيب",
+            "tr": "Karşılama başlığı"
+          },
+          "localized": true,
+          "maxLength": 60,
+          "default": {
+            "en": "Advance your clinical career with",
+            "ar": "طوّر مسيرتك السريرية"
+          }
+        },
+        {
+          "id": "heroB",
+          "type": "text",
+          "label": {
+            "en": "Welcome title, highlighted end",
+            "ar": "نهاية عنوان الترحيب المميّزة",
+            "tr": "Karşılama başlığı, vurgulu son"
+          },
+          "localized": true,
+          "maxLength": 30,
+          "default": {
+            "en": "confidence.",
+            "ar": "بثقة."
+          }
+        },
+        {
+          "id": "heroLine",
+          "type": "text",
+          "label": {
+            "en": "Welcome line",
+            "ar": "سطر الترحيب",
+            "tr": "Karşılama satırı"
+          },
+          "localized": true,
+          "maxLength": 240,
+          "long": true,
+          "default": {
+            "en": "Preparation for the ADC Part 1 and Part 2 exams — live online classes and hands-on onsite courses in Melbourne and Parramatta, taught by dentists registered in Australia.",
+            "ar": "التحضير لاختباري ADC الجزء الأول والثاني: حصص مباشرة عبر الإنترنت ودورات عملية حضورية في ملبورن وباراماتا، يقدّمها أطباء أسنان مسجّلون في أستراليا."
+          }
+        }
+      ]
+    },
+    {
+      "id": "announcement",
+      "title": {
+        "en": "Home announcement",
+        "ar": "إعلان الرئيسية",
+        "tr": "Ana sayfa duyurusu"
+      },
+      "fields": [
+        {
+          "id": "bannerOn",
+          "type": "toggle",
+          "label": {
+            "en": "Show an announcement on Home",
+            "ar": "إظهار إعلان في الرئيسية",
+            "tr": "Ana sayfada duyuru göster"
+          },
+          "default": false
+        },
+        {
+          "id": "banner",
+          "type": "text",
+          "label": {
+            "en": "Announcement",
+            "ar": "الإعلان",
+            "tr": "Duyuru"
+          },
+          "localized": true,
+          "maxLength": 120,
+          "default": {
+            "en": "",
+            "ar": ""
+          }
+        },
+        {
+          "id": "bannerLink",
+          "type": "link",
+          "label": {
+            "en": "Announcement link (a page on your site)",
+            "ar": "رابط الإعلان (صفحة على موقعك)",
+            "tr": "Duyuru bağlantısı (sitenizde bir sayfa)"
+          },
+          "default": ""
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "title": {
+        "en": "Home sections",
+        "ar": "أقسام الرئيسية",
+        "tr": "Ana sayfa bölümleri"
+      },
+      "fields": [
+        {
+          "id": "homeSections",
+          "type": "sections",
+          "label": {
+            "en": "Order and show or hide",
+            "ar": "الترتيب والإظهار والإخفاء",
+            "tr": "Sıra ve göster/gizle"
+          },
+          "items": [
+            {
+              "id": "program",
+              "label": {
+                "en": "The program",
+                "ar": "البرنامج",
+                "tr": "Program"
+              }
+            },
+            {
+              "id": "exams",
+              "label": {
+                "en": "Exam centre",
+                "ar": "مركز الاختبارات",
+                "tr": "Sınav merkezi"
+              }
+            },
+            {
+              "id": "courses",
+              "label": {
+                "en": "Courses",
+                "ar": "الدورات",
+                "tr": "Kurslar"
+              }
+            },
+            {
+              "id": "why",
+              "label": {
+                "en": "Why the academy",
+                "ar": "لماذا الأكاديمية",
+                "tr": "Neden akademi"
+              }
+            },
+            {
+              "id": "champions",
+              "label": {
+                "en": "Our champions",
+                "ar": "أبطالنا",
+                "tr": "Şampiyonlarımız"
+              }
+            },
+            {
+              "id": "vision",
+              "label": {
+                "en": "Vision",
+                "ar": "الرؤية",
+                "tr": "Vizyon"
+              }
+            }
+          ],
+          "default": [
+            {
+              "id": "program",
+              "visible": true
+            },
+            {
+              "id": "exams",
+              "visible": true
+            },
+            {
+              "id": "courses",
+              "visible": true
+            },
+            {
+              "id": "why",
+              "visible": true
+            },
+            {
+              "id": "champions",
+              "visible": true
+            },
+            {
+              "id": "vision",
+              "visible": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tabs",
+      "title": {
+        "en": "Tabs",
+        "ar": "التبويبات",
+        "tr": "Sekmeler"
+      },
+      "fields": [
+        {
+          "id": "tabs",
+          "type": "toggles",
+          "label": {
+            "en": "Tabs at the bottom (Home and Account always show)",
+            "ar": "التبويبات في الأسفل (الرئيسية وحسابي يظهران دائمًا)",
+            "tr": "Alttaki sekmeler (Ana sayfa ve Hesap her zaman görünür)"
+          },
+          "items": [
+            {
+              "id": "courses",
+              "label": {
+                "en": "Courses",
+                "ar": "الدورات",
+                "tr": "Kurslar"
+              }
+            },
+            {
+              "id": "learning",
+              "label": {
+                "en": "Learning",
+                "ar": "تعلّمي",
+                "tr": "Öğrenme"
+              }
+            },
+            {
+              "id": "exams",
+              "label": {
+                "en": "Exams",
+                "ar": "الاختبارات",
+                "tr": "Sınavlar"
+              }
+            }
+          ],
+          "default": {
+            "courses": true,
+            "learning": true,
+            "exams": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "links",
+      "title": {
+        "en": "Your site's pages",
+        "ar": "صفحات موقعك",
+        "tr": "Sitenizin sayfaları"
+      },
+      "fields": [
+        {
+          "id": "links",
+          "type": "links",
+          "label": {
+            "en": "Pages the app opens (on your site)",
+            "ar": "الصفحات التي يفتحها التطبيق (على موقعك)",
+            "tr": "Uygulamanın açtığı sayfalar (sitenizde)"
+          },
+          "items": [
+            {
+              "id": "mock",
+              "label": {
+                "en": "Mock exam",
+                "ar": "الاختبار التجريبي",
+                "tr": "Deneme sınavı"
+              },
+              "default": "/mock_exam/"
+            },
+            {
+              "id": "lectures",
+              "label": {
+                "en": "Free lectures",
+                "ar": "محاضرات مجانية",
+                "tr": "Ücretsiz dersler"
+              },
+              "default": "/dashboard/free_lectures/"
+            },
+            {
+              "id": "results",
+              "label": {
+                "en": "My past results",
+                "ar": "نتائجي السابقة",
+                "tr": "Geçmiş sonuçlarım"
+              },
+              "default": "/dashboard/my-past-results/"
+            },
+            {
+              "id": "privacy",
+              "label": {
+                "en": "Privacy policy",
+                "ar": "سياسة الخصوصية",
+                "tr": "Gizlilik politikası"
+              },
+              "default": "/privacy-policy/"
+            },
+            {
+              "id": "terms",
+              "label": {
+                "en": "Terms",
+                "ar": "الشروط",
+                "tr": "Şartlar"
+              },
+              "default": "/terms-and-conditions/"
+            },
+            {
+              "id": "contact",
+              "label": {
+                "en": "Contact",
+                "ar": "تواصل معنا",
+                "tr": "İletişim"
+              },
+              "default": "/contact/"
+            },
+            {
+              "id": "deleteAccount",
+              "label": {
+                "en": "Account deletion",
+                "ar": "حذف الحساب",
+                "tr": "Hesap silme"
+              },
+              "default": "/account/delete/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

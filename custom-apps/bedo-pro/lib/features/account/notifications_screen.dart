@@ -138,7 +138,7 @@ class _NoticeRow extends StatelessWidget {
                         Container(
                           width: 8,
                           height: 8,
-                          decoration: const BoxDecoration(color: Brand.red, shape: BoxShape.circle),
+                          decoration: BoxDecoration(color: Brand.red, shape: BoxShape.circle),
                         ),
                     ],
                   ),

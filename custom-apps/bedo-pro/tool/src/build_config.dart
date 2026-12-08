@@ -61,6 +61,14 @@ String appIdOf(Map<String, dynamic> c) {
   return '';
 }
 
+/// The Yallapp platform the app reads its Studio look from (the build config's
+/// links.yallapp_base_url), '' outside the pipeline.
+String platformUrlOf(Map<String, dynamic> c) {
+  final links = c['links'];
+  final url = links is Map && links['yallapp_base_url'] is String ? (links['yallapp_base_url'] as String).trim() : '';
+  return url.startsWith('https://') ? _trimSlashes(url) : '';
+}
+
 /// A value safe inside an .xcconfig line (`//` starts a comment there).
 String xcconfigValue(String value) =>
     value.replaceAll(RegExp(r'[\x00-\x1f\x7f]'), ' ').replaceAll(r'$', r'$$').replaceAll('//', r'/$()/').trim();
@@ -92,6 +100,9 @@ const builtApiUrl = ${dartString(apiUrlOf(c))};
 
 /// The app's id on the Yallapp platform ('' outside the pipeline).
 const builtAppId = ${dartString(appIdOf(c))};
+
+/// The Yallapp platform, for the look set in Studio ('' outside the pipeline).
+const builtPlatformUrl = ${dartString(platformUrlOf(c))};
 ''';
 
 /// Replaces the `version:` line of pubspec.yaml.

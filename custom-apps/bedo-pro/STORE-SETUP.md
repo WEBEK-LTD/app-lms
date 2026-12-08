@@ -23,7 +23,15 @@ separate release workflow and nothing is uploaded from this repository.
      academy's plan and publishing settings say (Google Play internal
      testing and TestFlight, and on to review when automatic publishing is
      on).
-3. **Taking it away**: removing the assignment (Admin › Custom apps, with a
+3. **Changing it**: the academy opens Studio on the app and changes Bedo Pro's
+   colours, logo, launch and welcome texts, the Home announcement, the order
+   of Home's sections, the tabs and its site's pages (`editor.json`), with
+   the real app live beside them. Saved changes reach the app the next time
+   it opens, with no new build; a new logo or name reaches the icon and the
+   stores with the next Publish. Links can only open pages on the academy's
+   own site, never a page to buy, pay or call. The team sees what changed in
+   Admin › Custom apps and can put it back to the defaults.
+4. **Taking it away**: removing the assignment (Admin › Custom apps, with a
    confirmation) puts the app back on the normal Yallapp app at its next
    build.
 

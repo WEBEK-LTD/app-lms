@@ -476,8 +476,13 @@ class Crest extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) =>
-      Image.asset('assets/photos/crest.png', width: size, height: size, fit: BoxFit.contain, semanticLabel: 'Australian Dental Academy');
+  Widget build(BuildContext context) {
+    final asset = Image.asset('assets/photos/crest.png', width: size, height: size, fit: BoxFit.contain, semanticLabel: 'Australian Dental Academy');
+    // The logo set in Studio, when there is one (the crest while it loads or if it can't).
+    final logo = Brand.logoUrl;
+    if (logo == null) return asset;
+    return Image.network(logo, width: size, height: size, fit: BoxFit.contain, semanticLabel: 'Australian Dental Academy', errorBuilder: (_, _, _) => asset);
+  }
 }
 
 /// A person's initials in a ring (no stock face stands in for anyone).

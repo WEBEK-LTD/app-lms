@@ -4,5 +4,13 @@
   "site_name": "Australian Dental Academy",
   "site_url": "https://australiandentalacademy.com",
   "flutter_version": "3.50.1",
-  "platforms": ["android", "ios"]
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "preview": {
+    "dart_defines": [
+      "BEDO_DEMO=true"
+    ]
+  }
 }
