@@ -13539,4 +13539,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sheetMostChosen => 'الأكثر اختيارًا';
+
+  @override
+  String get sheetLength => 'المدة';
+
+  @override
+  String get sheetRating => 'التقييم';
 }

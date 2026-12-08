@@ -190,6 +190,18 @@
    "catalog": "sheet",
    "my_courses": "sheet"
   },
+  "courses": {
+   "look": "index",
+   "accent": "#D4202B",
+   "page": {
+    "hero": "sheet",
+    "bar": "solid",
+    "hide": [
+     "teacher",
+     "reviews"
+    ]
+   }
+  },
   "course_page": {
    "cover": "full",
    "bar": "classic",

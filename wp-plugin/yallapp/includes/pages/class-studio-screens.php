@@ -40,7 +40,7 @@ class Studio_Screens {
 			'ratio'  => array( 'wide', 'tall', 'square' ),
 		),
 		'page'       => array(
-			'hero' => array( 'cinema', 'framed', 'split' ),
+			'hero' => array( 'cinema', 'framed', 'split', 'sheet' ),
 			'bar'  => array( 'glass', 'solid', 'floating' ),
 		),
 		'lesson'     => array(

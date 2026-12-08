@@ -13137,4 +13137,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sheetMostChosen => 'Most chosen';
+
+  @override
+  String get sheetLength => 'Length';
+
+  @override
+  String get sheetRating => 'Rating';
 }

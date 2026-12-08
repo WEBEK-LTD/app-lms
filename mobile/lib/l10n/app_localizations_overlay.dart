@@ -13924,4 +13924,10 @@ class OverlayLocalizations extends AppLocalizations {
   @override
   String get sheetMostChosen =>
       overlay.text('sheetMostChosen') ?? base.sheetMostChosen;
+
+  @override
+  String get sheetLength => overlay.text('sheetLength') ?? base.sheetLength;
+
+  @override
+  String get sheetRating => overlay.text('sheetRating') ?? base.sheetRating;
 }

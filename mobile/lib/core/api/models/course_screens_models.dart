@@ -14,7 +14,15 @@ enum CourseCardRatio { wide, tall, square }
 
 enum CourseCardPart { teacher, rating, lessons, price, progress }
 
-enum CoursePageHero { cinema, framed, split }
+enum CoursePageHero {
+  cinema,
+  framed,
+  split,
+
+  /// 258 B The photo, then a sheet over it with a grabber, the course's
+  /// line, its name and its lessons, length and rating (Bedo Pro's).
+  sheet,
+}
 
 enum CourseEnrolBar { glass, solid, floating }
 

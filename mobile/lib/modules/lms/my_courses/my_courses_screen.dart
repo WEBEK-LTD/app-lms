@@ -64,6 +64,12 @@ class _MyCoursesScreenState extends ConsumerState<MyCoursesScreen> {
     final selected = tabs.contains(_tab) ? _tab : MyCoursesTab.inProgress;
     // 123 The premium academy's My courses.
     final gate = ref.watch(appGateProvider);
+    // 258 B The contact sheet's (Bedo Pro's My learning), before the
+    // course screens' look.
+    if (gate is GateReady &&
+        (gate.config.screens?.has(ScreenLookKey.myCoursesSheet) ?? false)) {
+      return SheetMyCourses(completed: selected == MyCoursesTab.completed);
+    }
     // 130.52 In Studio's course screens' look, in place of it.
     if (gate is GateReady && gate.config.screens?.courses != null) {
       return StudioMyCourses(
@@ -81,11 +87,6 @@ class _MyCoursesScreenState extends ConsumerState<MyCoursesScreen> {
             setState(() => _tab = tabs[i.clamp(0, tabs.length - 1)]),
         wishlist: const _WishlistList(),
       );
-    }
-    // 258 B The contact sheet's (Bedo Pro's My learning).
-    if (gate is GateReady &&
-        (gate.config.screens?.has(ScreenLookKey.myCoursesSheet) ?? false)) {
-      return SheetMyCourses(completed: selected == MyCoursesTab.completed);
     }
     if (gate is GateReady &&
         (gate.config.screens?.has(ScreenLookKey.myCourses) ?? false)) {

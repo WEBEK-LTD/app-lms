@@ -3485,5 +3485,7 @@
   "bandForgot": "نسيت كلمة المرور؟",
   "bandCreate": "إنشاء حساب",
   "sheetSearch": "ابحث في الدورات",
-  "sheetMostChosen": "الأكثر اختيارًا"
+  "sheetMostChosen": "الأكثر اختيارًا",
+  "sheetLength": "المدة",
+  "sheetRating": "التقييم"
 }

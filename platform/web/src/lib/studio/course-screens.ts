@@ -46,7 +46,8 @@ export type CourseCardRatio = (typeof CARD_RATIOS)[number];
 export const CARD_PARTS = ["teacher", "rating", "lessons", "price", "progress"] as const;
 export type CourseCardPart = (typeof CARD_PARTS)[number];
 
-export const PAGE_HEROES = ["cinema", "framed", "split"] as const;
+/** 258 B `sheet`: the photo, then a sheet over it with a grabber, the course's line, its name and its lessons, length and rating (Bedo Pro's). */
+export const PAGE_HEROES = ["cinema", "framed", "split", "sheet"] as const;
 export type CoursePageHero = (typeof PAGE_HEROES)[number];
 export const PAGE_BARS = ["glass", "solid", "floating"] as const;
 export type CoursePageBar = (typeof PAGE_BARS)[number];

@@ -4959,6 +4959,16 @@ export const APP_STRING_NOTES: Record<string, { en?: string; ar: string; tr: str
     ar: "في تسجيل الدخول بالشريط: زر إنشاء حساب جديد.",
     tr: "Şeritli girişte: yeni hesap oluşturma düğmesi.",
   },
+  "258 B The course page's sheet: the label under its length.": {
+    en: "On the course page's sheet: the label under the course's length.",
+    ar: "في ورقة صفحة الكورس: العنوان تحت مدة الكورس.",
+    tr: "Kurs sayfasının sayfasında: kursun süresinin altındaki etiket.",
+  },
+  "258 B The course page's sheet: the label under its rating.": {
+    en: "On the course page's sheet: the label under the course's rating.",
+    ar: "في ورقة صفحة الكورس: العنوان تحت تقييم الكورس.",
+    tr: "Kurs sayfasının sayfasında: kursun puanının altındaki etiket.",
+  },
   "258 B The contact sheet catalog: the search line's hint.": {
     en: "On the contact sheet catalog: the search line's hint.",
     ar: "في كتالوج الورقة المصوّرة: تلميح سطر البحث.",

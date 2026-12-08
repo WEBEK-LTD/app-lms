@@ -3483,4 +3483,6 @@
 {"key":"bandForgot","en":"Forgot password?","ar":"نسيت كلمة المرور؟","tr":"Şifreni mi unuttun?","description":"258 The band sign-in: the link to set a new password."},
 {"key":"bandCreate","en":"Create account","ar":"إنشاء حساب","tr":"Hesap oluştur","description":"258 The band sign-in: the button to make a new account."},
 {"key":"sheetSearch","en":"Search courses","ar":"ابحث في الدورات","tr":"Kurslarda ara","description":"258 B The contact sheet catalog: the search line's hint."},
-{"key":"sheetMostChosen","en":"Most chosen","ar":"الأكثر اختيارًا","tr":"En çok seçilen","description":"258 B The contact sheet catalog: the lead course's kicker when it is one of the academy's three with the most students."}]}
+{"key":"sheetMostChosen","en":"Most chosen","ar":"الأكثر اختيارًا","tr":"En çok seçilen","description":"258 B The contact sheet catalog: the lead course's kicker when it is one of the academy's three with the most students."},
+{"key":"sheetLength","en":"Length","ar":"المدة","tr":"Süre","description":"258 B The course page's sheet: the label under its length."},
+{"key":"sheetRating","en":"Rating","ar":"التقييم","tr":"Puan","description":"258 B The course page's sheet: the label under its rating."}]}

@@ -322,6 +322,26 @@ DemoApi _api(bool arabic) {
       enrolled: true,
     ),
   ];
+  // 258 B The Skilled OSCE course's page, as the custom app's demo has it:
+  // not enrolled, open to the academy's students.
+  api.course = {
+    ...api.course,
+    'id': 102,
+    'title': arabic ? 'دورة OSCE المهارات' : 'Skilled OSCE course',
+    'image_url': _photo('osce'),
+    'subtitle': _lines[102]![arabic ? 1 : 0],
+    'lesson_count': 9,
+    'duration_minutes': 720,
+    'rating': 4.9,
+    'rating_count': 88,
+    'enrolled': false,
+    'categories': [part2],
+    // Bought on the academy's site: the app opens it to its students.
+    'purchase': {'action': 'none'},
+    'description_html': arabic
+        ? '<p>تغطية كاملة لكل مهام OSCE المهارية، مع جلسات مسجلة مسبقًا ودليل PDF كامل.</p>'
+        : '<p>Complete coverage of all skilled OSCE tasks, with pre-recorded sessions and a full PDF guide.</p>',
+  };
   api.pages = {
     for (final MapEntry(:key, :value) in api.pages.entries)
       key: _withCourses(value, arabic) as Map<String, dynamic>,
@@ -370,7 +390,7 @@ const _screens = <(String, String?, bool)>[
   ('courses', '/courses', true),
   ('learning', '/my-courses', true),
   ('exams', '/page/exams', true),
-  ('course', '/course/101', true),
+  ('course', '/course/102', true),
 ];
 
 /// The tabs' places, opened as tabs (the others are pushed).

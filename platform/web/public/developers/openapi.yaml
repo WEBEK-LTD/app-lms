@@ -13473,7 +13473,7 @@ components:
                 page:
                   type: object
                   properties:
-                    hero: { type: string, enum: [cinema, framed, split] }
+                    hero: { type: string, enum: [cinema, framed, split, sheet] }
                     bar: { type: string, enum: [glass, solid, floating] }
                     hide:
                       type: array

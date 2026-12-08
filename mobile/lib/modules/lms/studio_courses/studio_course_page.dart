@@ -55,6 +55,7 @@ class StudioCourseHero extends StatelessWidget {
       CoursePageHero.cinema => _Cinema(hero: this, colors: colors),
       CoursePageHero.framed => _Framed(hero: this, colors: colors),
       CoursePageHero.split => _Split(hero: this, colors: colors),
+      CoursePageHero.sheet => _Sheet(hero: this, colors: colors),
     };
   }
 
@@ -565,6 +566,185 @@ class _Split extends StatelessWidget {
   }
 }
 
+/// 258 B The photo, then a sheet over it: a grabber, the course's line as
+/// a kicker, its name large, and its lessons, length and rating in three
+/// cells between hairlines (custom-apps/bedo-pro CourseScreen).
+class _Sheet extends StatelessWidget {
+  const _Sheet({required this.hero, required this.colors});
+
+  final StudioCourseHero hero;
+  final CourseLookColors colors;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final l10n = context.l10n;
+    final course = hero.course;
+    final top = MediaQuery.paddingOf(context).top;
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
+    final kicker = course.subtitle ?? course.level ?? hero.subject;
+    Widget cell(String value, String label) => Expanded(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              value,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 20,
+                height: 1,
+                fontWeight: FontWeight.w700,
+                letterSpacing: arabic ? 0 : -0.9,
+                fontFeatures: const [FontFeature.tabularFigures()],
+                color: p.text,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 12,
+                height: 1.45,
+                fontWeight: FontWeight.w500,
+                color: p.textSecondary,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    final rule = Container(width: 1, height: 36, color: colors.line);
+    final minutes = course.durationMinutes;
+    // The photo 400 high, the sheet over its last 74.
+    return Stack(
+      key: const ValueKey('studio-course-hero-sheet'),
+      children: [
+        Positioned(
+          left: 0,
+          right: 0,
+          top: 0,
+          height: 400,
+          child: AppNetworkImage(
+            url: course.introVideo?.posterUrl ?? course.imageUrl,
+            seed: course.id,
+          ),
+        ),
+        // Only the way back, on glass, as the academy's app.
+        PositionedDirectional(
+          top: top + 12,
+          start: 16,
+          child: CourseRoundButton(
+            key: const ValueKey('studio-course-back'),
+            icon: Symbols.arrow_back_rounded,
+            label: l10n.back,
+            onPhoto: true,
+            onPressed: hero.onBack,
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: 326),
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(20, 28, 20, 0),
+            decoration: BoxDecoration(
+              color: p.background,
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(26),
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Container(
+                    width: 36,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: colors.line,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                if (kicker != null) ...[
+                  Text(
+                    arabic ? kicker : kicker.toUpperCase(),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: arabic
+                        ? TextStyle(
+                            fontSize: 12.5,
+                            height: 1.3,
+                            fontWeight: FontWeight.w700,
+                            color: colors.accent,
+                          )
+                        : TextStyle(
+                            fontSize: 11,
+                            height: 1.2,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1.6,
+                            color: colors.accent,
+                          ),
+                  ),
+                  const SizedBox(height: 10),
+                ],
+                Semantics(
+                  header: true,
+                  child: Text(
+                    course.title,
+                    style: TextStyle(
+                      fontSize: 30,
+                      height: arabic ? 1.35 : 1.08,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: arabic ? 0 : -1,
+                      color: p.text,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Container(
+                  key: const ValueKey('studio-course-sheet-facts'),
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  decoration: BoxDecoration(
+                    border: Border.symmetric(
+                      horizontal: BorderSide(color: colors.line),
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      cell(
+                        '${course.lessonCount}',
+                        l10n
+                            .lessonCount(course.lessonCount)
+                            .replaceFirst(RegExp(r'^\S+\s*'), ''),
+                      ),
+                      rule,
+                      minutes != null && minutes > 0
+                          ? cell(formatMinutes(minutes), l10n.sheetLength)
+                          : course.hasCertificate
+                          ? cell('✓', l10n.certificate)
+                          : cell('${course.ratingCount}', l10n.sheetRating),
+                      rule,
+                      cell(
+                        course.rating?.toStringAsFixed(1) ?? '—',
+                        l10n.sheetRating,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 /// The page's sections under the hero, each the course's own.
 class StudioCourseSections extends ConsumerWidget {
   const StudioCourseSections({
@@ -598,7 +778,18 @@ class StudioCourseSections extends ConsumerWidget {
     final learn = course.about.learn;
     final items = topics.value ?? const <Topic>[];
     final about = course.descriptionHtml.trim();
+    // 258 B Under the sheet hero the course's own words come first, as the
+    // academy's app has them.
+    final aboutFirst = page.hero == CoursePageHero.sheet;
+    final aboutPart = <Widget>[
+      if (page.shows(CoursePagePart.about) && about.isNotEmpty) ...[
+        CourseSectionTitle(l10n.aboutCourse, colors: colors, number: ++number),
+        const SizedBox(height: 10),
+        HtmlContent(html: course.descriptionHtml),
+      ],
+    ];
     final parts = <Widget>[
+      if (aboutFirst) ...aboutPart,
       if (page.shows(CoursePagePart.teacher) &&
           teacher != null &&
           teacher.name.trim().isNotEmpty) ...[
@@ -630,11 +821,7 @@ class StudioCourseSections extends ConsumerWidget {
       ],
       if (page.shows(CoursePagePart.reviews) && reviews)
         _Reviews(courseId: course.id, colors: colors, number: ++number),
-      if (page.shows(CoursePagePart.about) && about.isNotEmpty) ...[
-        CourseSectionTitle(l10n.aboutCourse, colors: colors, number: ++number),
-        const SizedBox(height: 10),
-        HtmlContent(html: course.descriptionHtml),
-      ],
+      if (!aboutFirst) ...aboutPart,
       if (questions)
         _Link(
           key: const ValueKey('studio-course-questions'),

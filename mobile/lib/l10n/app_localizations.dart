@@ -21025,6 +21025,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Most chosen'**
   String get sheetMostChosen;
+
+  /// 258 B The course page's sheet: the label under its length.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get sheetLength;
+
+  /// 258 B The course page's sheet: the label under its rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get sheetRating;
 }
 
 class _AppLocalizationsDelegate

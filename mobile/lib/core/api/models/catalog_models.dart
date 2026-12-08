@@ -244,6 +244,7 @@ class CourseDetail extends CourseSummary {
     this.level,
     this.hasCertificate = false,
     super.categories,
+    super.subtitle,
     this.qna,
     this.studentCount,
     this.about = CourseAbout.empty,
@@ -275,6 +276,8 @@ class CourseDetail extends CourseSummary {
       ratingCount: summary.ratingCount,
       enrolled: summary.enrolled,
       wishlisted: summary.wishlisted,
+      // 258 B Its short line (its format), as in the lists.
+      subtitle: summary.subtitle,
       descriptionHtml: reqString(json, 'description_html'),
       introVideo: optObject(json, 'intro_video', Video.fromJson),
       durationMinutes: optInt(json, 'duration_minutes'),

@@ -13016,4 +13016,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sheetMostChosen => 'En çok seçilen';
+
+  @override
+  String get sheetLength => 'Süre';
+
+  @override
+  String get sheetRating => 'Puan';
 }

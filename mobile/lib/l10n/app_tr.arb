@@ -3485,5 +3485,7 @@
   "bandForgot": "Şifreni mi unuttun?",
   "bandCreate": "Hesap oluştur",
   "sheetSearch": "Kurslarda ara",
-  "sheetMostChosen": "En çok seçilen"
+  "sheetMostChosen": "En çok seçilen",
+  "sheetLength": "Süre",
+  "sheetRating": "Puan"
 }
