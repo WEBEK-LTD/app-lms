@@ -20,21 +20,24 @@ import '../navigation.dart';
 /// then each course on a card: its photo, its line as a kicker, its name,
 /// the next lesson (or Completed), a ring of how far they are, and a line
 /// of how many lessons are done.
-class SheetMyCourses extends StatefulWidget {
+class SheetMyCourses extends ConsumerStatefulWidget {
   const SheetMyCourses({super.key, this.completed = false});
 
   final bool completed;
 
   @override
-  State<SheetMyCourses> createState() => _SheetMyCoursesState();
+  ConsumerState<SheetMyCourses> createState() => _SheetMyCoursesState();
 }
 
-class _SheetMyCoursesState extends State<SheetMyCourses> {
+class _SheetMyCoursesState extends ConsumerState<SheetMyCourses> {
   late bool _completed = widget.completed;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    // 258 B The course looks' own words for the two.
+    final look = ref.watch(appConfigProvider).screens?.courses;
+    final language = Localizations.localeOf(context).languageCode;
     return Scaffold(
       body: SafeArea(
         bottom: false,
@@ -44,8 +47,8 @@ class _SheetMyCoursesState extends State<SheetMyCourses> {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 28, 20, 20),
               child: SheetTwoWay(
-                left: l10n.inProgress,
-                right: l10n.completed,
+                left: look?.word('in_progress', language) ?? l10n.inProgress,
+                right: look?.word('completed', language) ?? l10n.completed,
                 value: _completed,
                 onChanged: (v) => setState(() => _completed = v),
               ),

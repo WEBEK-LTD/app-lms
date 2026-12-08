@@ -109,7 +109,12 @@ class CoursePageDesign {
     required this.bar,
     this.hide = const {},
     this.cta = const {},
+    this.mutedText = false,
   });
+
+  /// 258 B The course's words in the page's quieter colour (`text`
+  /// `muted`), as Bedo Pro's.
+  final bool mutedText;
 
   final CoursePageHero hero;
   final CourseEnrolBar bar;
@@ -121,12 +126,21 @@ class CoursePageDesign {
   bool shows(CoursePagePart part) => !hide.contains(part);
 }
 
+/// 258 B The lesson's layout: the look's own, or `ledger` (a close bar
+/// with the course's name over the player, then a kicker, the lesson's
+/// name, an outlined Mark as done and its text, Previous and Next pinned at
+/// the foot; Bedo Pro's).
+enum LessonLayout { look, ledger }
+
 class LessonDesign {
   const LessonDesign({
     required this.player,
     required this.progress,
     this.hide = const {},
+    this.layout = LessonLayout.look,
   });
+
+  final LessonLayout layout;
 
   final LessonPlayer player;
   final LessonProgress progress;
@@ -163,7 +177,20 @@ class CourseScreensLook {
     required this.myCourses,
     this.accent,
     this.flat = false,
+    this.words = const {},
   });
+
+  /// 258 B The looks' own words per key and language (`words`: about,
+  /// in_progress, completed, locked_title, locked_line, lesson_kicker,
+  /// mark_done); a word left out, the app's own.
+  final Map<String, Map<String, String>> words;
+
+  /// [key]'s word in [language] (else English, else none).
+  String? word(String key, String language) {
+    final w = words[key];
+    if (w == null || w.isEmpty) return null;
+    return w[language] ?? w['en'];
+  }
 
   /// 258 B The main buttons solid in the accent, no gradient or glow
   /// (`buttons` `flat`).
@@ -193,6 +220,11 @@ class CourseScreensLook {
     return CourseScreensLook(
       look: look,
       flat: value['buttons'] == 'flat',
+      words: {
+        if (value['words'] case final Map<Object?, Object?> all)
+          for (final MapEntry(:key, :value) in all.entries)
+            if (key is String && _words(value).isNotEmpty) key: _words(value),
+      },
       accent: accent is String && RegExp(r'^#[0-9a-fA-F]{6}$').hasMatch(accent)
           ? Color(int.parse('FF${accent.substring(1)}', radix: 16))
           : null,
@@ -208,12 +240,16 @@ class CourseScreensLook {
         bar: _pick(CourseEnrolBar.values, p['bar']) ?? d.page.bar,
         hide: _parts(CoursePagePart.values, p['hide']),
         cta: _words(p['cta']),
+        mutedText: p['text'] == 'muted',
       ),
       lesson: LessonDesign(
         player: _pick(LessonPlayer.values, l['player']) ?? d.lesson.player,
         progress:
             _pick(LessonProgress.values, l['progress']) ?? d.lesson.progress,
         hide: _parts(LessonPart.values, l['hide']),
+        layout: l['layout'] == 'ledger'
+            ? LessonLayout.ledger
+            : LessonLayout.look,
       ),
       myCourses: MyCoursesDesign(
         layout:

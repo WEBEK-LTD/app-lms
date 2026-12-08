@@ -13930,4 +13930,12 @@ class OverlayLocalizations extends AppLocalizations {
 
   @override
   String get sheetRating => overlay.text('sheetRating') ?? base.sheetRating;
+
+  @override
+  String get ledgerInThisLesson =>
+      overlay.text('ledgerInThisLesson') ?? base.ledgerInThisLesson;
+
+  @override
+  String get ledgerMarkDone =>
+      overlay.text('ledgerMarkDone') ?? base.ledgerMarkDone;
 }

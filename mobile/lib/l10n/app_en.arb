@@ -14573,5 +14573,13 @@
   "sheetRating": "Rating",
   "@sheetRating": {
     "description": "258 B The course page's sheet: the label under its rating."
+  },
+  "ledgerInThisLesson": "In this lesson",
+  "@ledgerInThisLesson": {
+    "description": "258 B The ledger lesson: the small line over the lesson's name."
+  },
+  "ledgerMarkDone": "Mark as done",
+  "@ledgerMarkDone": {
+    "description": "258 B The ledger lesson: the outlined button that marks the lesson done."
   }
 }

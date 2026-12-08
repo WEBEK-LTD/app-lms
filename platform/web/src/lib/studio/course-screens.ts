@@ -71,7 +71,11 @@ export type MyCoursesPart = (typeof MINE_PARTS)[number];
 /** Per language code (en, ar, tr, …): the owner's words. */
 export type CourseTexts = Record<string, string>;
 
-export const COURSE_SCREEN_LIMITS = { scrim: 90, radius: 32, cta: 24, headline: 60 } as const;
+export const COURSE_SCREEN_LIMITS = { scrim: 90, radius: 32, cta: 24, headline: 60, word: 80 } as const;
+
+/** 258 B The course looks' own words: the course page's About and its note for a course not on the student's account, My courses' two tabs, the lesson's kicker and Mark as done. */
+export const COURSE_WORDS = ["about", "locked_title", "locked_line", "in_progress", "completed", "lesson_kicker", "mark_done"] as const;
+export type CourseWord = (typeof COURSE_WORDS)[number];
 
 export interface CourseCardDesign {
   layout?: CourseCardLayout;
@@ -84,6 +88,8 @@ export interface CourseCardDesign {
 }
 
 export interface CoursePageDesign {
+  /** 258 B `muted`: the course's words in the page's quieter colour. */
+  text?: "muted";
   hero?: CoursePageHero;
   bar?: CoursePageBar;
   hide: CoursePagePart[];
@@ -92,6 +98,8 @@ export interface CoursePageDesign {
 }
 
 export interface LessonDesign {
+  /** 258 B `ledger`: a close bar with the course's name over the player, the kicker, the lesson's name, an outlined Mark as done, its words, Previous and Next pinned at the foot. */
+  layout?: "ledger";
   player?: LessonPlayer;
   progress?: LessonProgress;
   hide: LessonPart[];
@@ -112,6 +120,8 @@ export interface CourseScreens {
   accent?: string | null;
   /** 258 B The main buttons solid in the accent with white words, no gradient or glow (Bedo Pro's); missing, the look's own. */
   buttons?: "flat";
+  /** 258 B The looks' own words per language (COURSE_WORDS); a word left out, the app's own. */
+  words?: Partial<Record<CourseWord, CourseTexts>>;
   card?: CourseCardDesign;
   page?: CoursePageDesign;
   lesson?: LessonDesign;
@@ -263,6 +273,15 @@ export function parseCourseScreens(value: unknown, problems: string[]): CourseSc
     else problems.push("The course screens' accent must be like #B8893A.");
   }
   if (v.buttons === "flat") out.buttons = "flat";
+  const wv = record(v.words);
+  if (wv) {
+    const words: Partial<Record<CourseWord, CourseTexts>> = {};
+    for (const key of COURSE_WORDS) {
+      const t = texts(wv[key], COURSE_SCREEN_LIMITS.word, problems, "The course screens' words");
+      if (t) words[key] = t;
+    }
+    if (Object.keys(words).length) out.words = words;
+  }
   const c = record(v.card);
   if (c) {
     const card: CourseCardDesign = { hide: parts(CARD_PARTS, c.hide, problems, "The course card") };
@@ -285,6 +304,7 @@ export function parseCourseScreens(value: unknown, problems: string[]): CourseSc
     if (hero) page.hero = hero;
     if (bar) page.bar = bar;
     if (cta) page.cta = cta;
+    if (p.text === "muted") page.text = "muted";
     out.page = page;
   }
   const l = record(v.lesson);
@@ -294,6 +314,7 @@ export function parseCourseScreens(value: unknown, problems: string[]): CourseSc
     const progress = oneOf(LESSON_PROGRESS, l.progress, problems, "The lesson's progress");
     if (player) lesson.player = player;
     if (progress) lesson.progress = progress;
+    if (l.layout === "ledger") lesson.layout = "ledger";
     out.lesson = lesson;
   }
   const m = record(v.my_courses);

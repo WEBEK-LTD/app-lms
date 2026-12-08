@@ -114,6 +114,17 @@ class _PremiumLessonBodyState extends ConsumerState<PremiumLessonBody> {
     final next = position.next;
     final quiz = _quizAhead(position, lesson.id);
     final signedIn = ref.watch(authControllerProvider).isSignedIn;
+    // 258 B The ledger lesson (Bedo Pro's).
+    if (design?.layout == LessonLayout.ledger) {
+      return _LedgerLesson(
+        lesson: lesson,
+        position: position,
+        completed: widget.completed,
+        completing: widget.completing,
+        onComplete: widget.onComplete,
+        look: widget.studio!,
+      );
+    }
 
     return ListView(
       key: const ValueKey('premium-lesson'),
@@ -935,6 +946,178 @@ class _Kind extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
       ),
       child: Icon(icon, size: 22, color: color),
+    );
+  }
+}
+
+/// 258 B The ledger lesson (`lesson.layout` `ledger`, Bedo Pro's): the
+/// look's kicker over the lesson's name, an outlined Mark as done, the
+/// lesson's words in the quieter colour, and the lessons either side
+/// pinned at the foot.
+class _LedgerLesson extends StatelessWidget {
+  const _LedgerLesson({
+    required this.lesson,
+    required this.position,
+    required this.completed,
+    required this.completing,
+    required this.onComplete,
+    required this.look,
+  });
+
+  final Lesson lesson;
+  final LessonPosition position;
+  final bool completed;
+  final bool completing;
+  final VoidCallback onComplete;
+  final CourseScreensLook look;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final l10n = context.l10n;
+    final language = Localizations.localeOf(context).languageCode;
+    final arabic = language == 'ar';
+    final accent = CourseLookColors.of(context, look).accent;
+    final kicker =
+        look.word('lesson_kicker', language) ?? l10n.ledgerInThisLesson;
+    final hasText = (lesson.html ?? '').trim().isNotEmpty;
+    final previous = position.previous;
+    final next = position.next;
+    void go(CurriculumItem item) => openCurriculumItem(
+      context,
+      item,
+      courseId: lesson.courseId,
+      replace: true,
+    );
+    return Column(
+      key: const ValueKey('ledger-lesson'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
+            children: [
+              Text(
+                arabic ? kicker : kicker.toUpperCase(),
+                style: arabic
+                    ? TextStyle(
+                        fontSize: 12.5,
+                        height: 1.3,
+                        fontWeight: FontWeight.w700,
+                        color: accent,
+                      )
+                    : TextStyle(
+                        fontSize: 11,
+                        height: 1.2,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1.6,
+                        color: accent,
+                      ),
+              ),
+              const SizedBox(height: 8),
+              Semantics(
+                header: true,
+                child: Text(
+                  lesson.title,
+                  style: TextStyle(
+                    fontSize: 26,
+                    height: arabic ? 1.35 : 1.1,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: arabic ? 0 : -0.9,
+                    color: p.text,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+              Semantics(
+                button: true,
+                checked: completed,
+                child: InkWell(
+                  key: const ValueKey('ledger-lesson-done'),
+                  borderRadius: BorderRadius.circular(14),
+                  onTap: completed || completing ? null : onComplete,
+                  child: Container(
+                    height: 52,
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    decoration: BoxDecoration(
+                      color: p.surface,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: p.border, width: 1.4),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(
+                          completed
+                              ? Symbols.check_circle_rounded
+                              : Symbols.radio_button_unchecked_rounded,
+                          size: 22,
+                          fill: completed ? 1 : 0,
+                          color: completed ? p.link : p.textSecondary,
+                        ),
+                        const SizedBox(width: 12),
+                        Text(
+                          completed
+                              ? l10n.completed
+                              : (look.word('mark_done', language) ??
+                                    l10n.ledgerMarkDone),
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                            color: p.text,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              if (hasText) ...[
+                const SizedBox(height: 24),
+                HtmlContent(
+                  html: lesson.html!,
+                  title: lesson.title,
+                  color: p.textSecondary,
+                ),
+              ],
+            ],
+          ),
+        ),
+        Container(
+          key: const ValueKey('ledger-lesson-steps'),
+          padding: EdgeInsets.fromLTRB(
+            20,
+            12,
+            20,
+            12 + MediaQuery.paddingOf(context).bottom,
+          ),
+          decoration: BoxDecoration(
+            color: p.background,
+            border: Border(top: BorderSide(color: p.divider)),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: SecondaryButton(
+                  key: const ValueKey('ledger-lesson-previous'),
+                  label: l10n.previous,
+                  height: 56,
+                  onPressed: previous == null ? null : () => go(previous),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: PrimaryButton(
+                  key: const ValueKey('ledger-lesson-next'),
+                  label: l10n.upNext,
+                  trailingIcon: Symbols.arrow_forward_rounded,
+                  height: 56,
+                  onPressed: next == null ? null : () => go(next),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

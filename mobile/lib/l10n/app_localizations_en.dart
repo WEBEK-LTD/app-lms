@@ -13143,4 +13143,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sheetRating => 'Rating';
+
+  @override
+  String get ledgerInThisLesson => 'In this lesson';
+
+  @override
+  String get ledgerMarkDone => 'Mark as done';
 }

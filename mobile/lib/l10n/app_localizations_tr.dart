@@ -13022,4 +13022,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sheetRating => 'Puan';
+
+  @override
+  String get ledgerInThisLesson => 'Bu derste';
+
+  @override
+  String get ledgerMarkDone => 'Tamamlandı olarak işaretle';
 }

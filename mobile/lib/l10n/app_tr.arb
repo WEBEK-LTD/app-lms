@@ -3487,5 +3487,7 @@
   "sheetSearch": "Kurslarda ara",
   "sheetMostChosen": "En çok seçilen",
   "sheetLength": "Süre",
-  "sheetRating": "Puan"
+  "sheetRating": "Puan",
+  "ledgerInThisLesson": "Bu derste",
+  "ledgerMarkDone": "Tamamlandı olarak işaretle"
 }

@@ -1596,13 +1596,52 @@ class _CtaBar extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: Text(
-                  context.l10n.errorPurchaseNotAllowed,
-                  style: TextStyle(
-                    fontSize: 14,
-                    height: 1.5,
-                    color: p.textSecondary,
-                  ),
+                child: Consumer(
+                  builder: (context, ref, _) {
+                    // 258 B The course looks' own title and line for it.
+                    final look = ref.watch(appConfigProvider).screens?.courses;
+                    final language = Localizations.localeOf(context)
+                        .languageCode;
+                    final title = look?.word('locked_title', language);
+                    final line = look?.word('locked_line', language);
+                    if (title == null) {
+                      return Text(
+                        line ?? context.l10n.errorPurchaseNotAllowed,
+                        style: TextStyle(
+                          fontSize: 14,
+                          height: 1.5,
+                          color: p.textSecondary,
+                        ),
+                      );
+                    }
+                    return Column(
+                      key: const ValueKey('cta-unavailable-words'),
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          title,
+                          style: TextStyle(
+                            fontSize: 14,
+                            height: 1.2,
+                            fontWeight: FontWeight.w700,
+                            color: p.text,
+                          ),
+                        ),
+                        if (line != null) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            line,
+                            style: TextStyle(
+                              fontSize: 12,
+                              height: 1.45,
+                              color: p.textSecondary,
+                            ),
+                          ),
+                        ],
+                      ],
+                    );
+                  },
                 ),
               ),
             ],

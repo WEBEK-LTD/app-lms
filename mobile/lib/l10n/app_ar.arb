@@ -3487,5 +3487,7 @@
   "sheetSearch": "ابحث في الدورات",
   "sheetMostChosen": "الأكثر اختيارًا",
   "sheetLength": "المدة",
-  "sheetRating": "التقييم"
+  "sheetRating": "التقييم",
+  "ledgerInThisLesson": "في هذا الدرس",
+  "ledgerMarkDone": "تحديد كمكتمل"
 }
