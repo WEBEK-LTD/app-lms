@@ -126,8 +126,8 @@ export function CustomAppStudio({
           <span className="text-[13px] opacity-80">{words.bannerLine}</span>
         </div>
       </div>
-      <div className="flex flex-1 flex-wrap gap-6 p-5 max-sm:p-3">
-        <form action={action} className="flex min-w-[300px] flex-1 flex-col gap-4" style={{ maxWidth: 620 }}>
+      <div className="grid flex-1 items-start justify-center gap-6 p-5 max-sm:p-3 lg:grid-cols-[minmax(0,620px)_auto]">
+        <form action={action} className="flex min-w-0 flex-col gap-4">
           <input type="hidden" name="values" value={JSON.stringify(values)} />
           {groups.length === 0 ? (
             <p className="rounded-2xl p-5 text-sm" style={{ background: C.surface, border: `1px solid ${C.line}` }} data-custom-app-empty="">
@@ -158,7 +158,7 @@ export function CustomAppStudio({
             ) : null}
           </div>
         </form>
-        <aside className="flex flex-col items-center gap-3" aria-label={words.preview}>
+        <aside className="flex flex-col items-center gap-3 lg:sticky lg:top-4" aria-label={words.preview}>
           <div className="flex flex-wrap items-center gap-2">
             {SCREENS.map((s) => (
               <button key={s.id} type="button" onClick={() => setScreen(s.id)} aria-pressed={screen === s.id} className="h-8 rounded-full px-3 text-xs font-bold" style={screen === s.id ? { background: C.ink, color: C.board } : { background: C.surface, border: `1px solid ${C.line}` }}>

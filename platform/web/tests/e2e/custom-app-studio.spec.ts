@@ -71,7 +71,18 @@ test.beforeAll(async ({ browser }) => {
 });
 
 test.afterAll(async () => {
-  await admin?.context().close();
+  // Bedo Pro back to nobody, as the other specs expect it.
+  if (admin) {
+    await admin.goto("/admin/custom-apps");
+    admin.on("dialog", (dialog) => void dialog.accept());
+    const remove = bedo().locator("[data-assignment]").getByRole("button", { name: "Remove" });
+    while ((await remove.count()) > 0) {
+      await remove.first().click();
+      await admin.waitForTimeout(800);
+      await admin.goto("/admin/custom-apps");
+    }
+    await admin.context().close();
+  }
 });
 
 test("the client's Studio is Bedo Pro's: the banner, its fields, the real app live", async ({ browser }) => {
@@ -97,12 +108,13 @@ test("the client's Studio is Bedo Pro's: the banner, its fields, the real app li
   await client.locator('[data-field="bannerOn"] input').check();
   await client.locator("#f-banner-en").fill("Part 2 intake opens Monday");
   await client.waitForTimeout(2500);
+  await client.evaluate(() => window.scrollTo(0, 0));
   if (SHOTS) await client.screenshot({ path: `${SHOTS}/studio-bedo-pro-changed.png` });
 
   // A link that sells is refused, and nothing is saved.
   await client.locator('[data-link="privacy"] input').fill("/checkout/");
   await client.getByRole("button", { name: "Save", exact: true }).click();
-  await expect(client.getByRole("alert").first()).toContainText("can't open a page to buy, pay, order or call");
+  await expect(client.getByText("A link can't open a page to buy, pay, order or call")).toBeVisible();
   await client.locator('[data-link="privacy"] input').fill("");
   await client.getByRole("button", { name: "Save", exact: true }).click();
   await expect(client.getByRole("status").filter({ hasText: "Saved." })).toBeVisible();
