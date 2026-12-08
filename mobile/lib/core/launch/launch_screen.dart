@@ -1419,21 +1419,25 @@ class _Crest extends StatelessWidget {
               ],
               if (d.look.loader != LaunchLoader.none) ...[
                 const SizedBox(height: 36),
-                _Loop(
-                  period: const Duration(milliseconds: 1800),
-                  still: 1,
-                  builder: (context, t) => SizedBox(
-                    key: const ValueKey('launch-crest-line'),
-                    width: 120,
-                    height: 2,
-                    child: Stack(
-                      children: [
-                        Container(color: c.text.withValues(alpha: 0.12)),
-                        FractionallySizedBox(
-                          widthFactor: Curves.easeOut.transform(t),
-                          child: Container(color: c.accent),
-                        ),
-                      ],
+                // Read out as the other looks' loading signs are.
+                Semantics(
+                  label: context.l10n.loading,
+                  child: _Loop(
+                    period: const Duration(milliseconds: 1800),
+                    still: 1,
+                    builder: (context, t) => SizedBox(
+                      key: const ValueKey('launch-crest-line'),
+                      width: 120,
+                      height: 2,
+                      child: Stack(
+                        children: [
+                          Container(color: c.text.withValues(alpha: 0.12)),
+                          FractionallySizedBox(
+                            widthFactor: Curves.easeOut.transform(t),
+                            child: Container(color: c.accent),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
