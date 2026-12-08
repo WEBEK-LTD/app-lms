@@ -20965,6 +20965,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Resume'**
   String get learningResumeShort;
+
+  /// 258 The masthead header before noon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning, {name}'**
+  String mastheadMorning(String name);
+
+  /// 258 The masthead header from noon to six.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon, {name}'**
+  String mastheadAfternoon(String name);
+
+  /// 258 The masthead header from six.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening, {name}'**
+  String mastheadEvening(String name);
+
+  /// 258 The masthead header for someone without a first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get mastheadWelcome;
 }
 
 class _AppLocalizationsDelegate

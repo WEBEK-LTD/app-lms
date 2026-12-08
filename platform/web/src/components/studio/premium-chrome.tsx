@@ -132,6 +132,27 @@ export function PremiumHeader(props: PremiumHeaderProps) {
         </div>
       </div>
     );
+  } else if (style === "masthead") {
+    // 258 The masthead (Bedo Pro's): round buttons at the top, today's date as a kicker over the greeting, large on two lines.
+    const dateInk = (dark ? (header.dark_accent ?? header.accent) : header.accent) ?? muted;
+    const round = (name: string) => (
+      <span key={name} style={{ width: 44, height: 44, borderRadius: 22, background: dark ? "#0C2742" : "#FFFFFF", border: `1px solid ${dark ? "#1A3D5E" : "#E3E8EF"}`, display: "flex", alignItems: "center", justifyContent: "center", color: ink }}>
+        <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: 22 }}>
+          {name === "notifications" ? "notifications" : name === "cart" ? "shopping_bag" : name === "account" ? "person" : name}
+        </span>
+      </span>
+    );
+    body = (
+      <div data-chrome-header="masthead" style={{ position: "relative", height: 150 + 24, padding: "24px 20px 0", background: own ?? "transparent" }}>
+        <div style={{ position: "absolute", insetInlineEnd: 20, top: 34, display: "flex", gap: 8 }}>{buttons.map(round)}</div>
+        <div style={{ position: "absolute", insetInlineStart: 20, insetInlineEnd: 120, bottom: 18, display: "flex", flexDirection: "column", gap: 8 }}>
+          <span style={{ fontSize: rtl ? 12.5 : 11, fontWeight: rtl ? 700 : 800, letterSpacing: rtl ? 0 : 1.6, textTransform: "uppercase", color: dateInk }}>{props.subtitle ?? (rtl ? "الثلاثاء ٨ ديسمبر" : "Tuesday 8 December")}</span>
+          <span role="heading" aria-level={1} style={{ fontSize: 30, lineHeight: rtl ? 1.35 : 1.08, fontWeight: 700, letterSpacing: rtl ? 0 : -1, color: ink, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+            {props.title}
+          </span>
+        </div>
+      </div>
+    );
   } else if (style === "petal") {
     // 131.21 The petal: a soft wash of the main and second colours (or the photo under a soft shade), the wordmark in the middle,
     // its line under it, a fine floral line and a curved petal edge at the foot.

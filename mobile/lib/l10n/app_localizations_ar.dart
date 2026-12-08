@@ -13503,4 +13503,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get learningResumeShort => 'متابعة';
+
+  @override
+  String mastheadMorning(String name) {
+    return 'صباح الخير، $name';
+  }
+
+  @override
+  String mastheadAfternoon(String name) {
+    return 'مساء الخير، $name';
+  }
+
+  @override
+  String mastheadEvening(String name) {
+    return 'مساء الخير، $name';
+  }
+
+  @override
+  String get mastheadWelcome => 'أهلًا بك';
 }

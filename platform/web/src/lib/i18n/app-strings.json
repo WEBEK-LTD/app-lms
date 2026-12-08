@@ -3473,4 +3473,8 @@
 {"key":"communityMembers","en":"{count, plural, =1{1 member} other{{count} members}}","ar":"{count, plural, =0{لا أعضاء} =1{عضو واحد} =2{عضوان} few{{count} أعضاء} many{{count} عضوًا} other{{count} عضو}}","tr":"{count, plural, other{{count} üye}}","description":"235 A group's members.","placeholders":{"count":"int"}},
 {"key":"learningNextShort","en":"Next · {title}","ar":"التالي · {title}","tr":"Sıradaki · {title}","description":"258 The course on its plate: the next lesson.","placeholders":{"title":"String"}},
 {"key":"learningDoneOf","en":"{done} of {total} done","ar":"{done} من {total} مكتمل","tr":"{total} dersten {done} tamamlandı","description":"258 The course on its plate: how many of its lessons are done.","placeholders":{"done":"int","total":"int"}},
-{"key":"learningResumeShort","en":"Resume","ar":"متابعة","tr":"Devam et","description":"258 The course on its plate: its button, when the element has no words of its own."}]}
+{"key":"learningResumeShort","en":"Resume","ar":"متابعة","tr":"Devam et","description":"258 The course on its plate: its button, when the element has no words of its own."},
+{"key":"mastheadMorning","en":"Good morning, {name}","ar":"صباح الخير، {name}","tr":"Günaydın, {name}","description":"258 The masthead header before noon.","placeholders":{"name":"String"}},
+{"key":"mastheadAfternoon","en":"Good afternoon, {name}","ar":"مساء الخير، {name}","tr":"İyi günler, {name}","description":"258 The masthead header from noon to six.","placeholders":{"name":"String"}},
+{"key":"mastheadEvening","en":"Good evening, {name}","ar":"مساء الخير، {name}","tr":"İyi akşamlar, {name}","description":"258 The masthead header from six.","placeholders":{"name":"String"}},
+{"key":"mastheadWelcome","en":"Welcome","ar":"أهلًا بك","tr":"Hoş geldin","description":"258 The masthead header for someone without a first name."}]}

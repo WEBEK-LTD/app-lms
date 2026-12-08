@@ -2069,7 +2069,10 @@ enum StudioHeaderButton { menu, search, cart, notifications, chat, account }
 /// 130.20 A header's premium style (`StudioHeader.style`): a large title
 /// that collapses, a frosted bar the page scrolls under, a photo cover, the
 /// brand in the middle, the title with a search pill.
-enum StudioHeaderStyle { large, glass, photo, brand, search, petal }
+/// 258 `masthead`: today's date over a large greeting with the person's
+/// first name, round buttons at the top, folding into a bar with the logo
+/// and the app's name (Bedo Pro's).
+enum StudioHeaderStyle { large, glass, photo, brand, search, petal, masthead }
 // ——— end 130.20 ———
 
 /// 103R `StudioHeader`: the bar at the top of a Studio page.
@@ -2088,6 +2091,8 @@ class StudioHeader {
     this.imageUrl,
     this.collapse = true,
     this.menuPage,
+    this.accent,
+    this.darkAccent,
   });
 
   /// Null for none, or a type this app doesn't know.
@@ -2115,8 +2120,15 @@ class StudioHeader {
       imageUrl: optString(json, 'image_url'),
       collapse: json['collapse'] != false,
       menuPage: optString(json, 'menu_page'),
+      accent: optString(json, 'accent'),
+      darkAccent: optString(json, 'dark_accent'),
     );
   }
+
+  /// 258 The masthead's date, by day and by night; null, the page's muted
+  /// text.
+  final String? accent;
+  final String? darkAccent;
 
   /// 208 The page its menu button opens (the category menu's), full
   /// screen; null, the side menu as before.

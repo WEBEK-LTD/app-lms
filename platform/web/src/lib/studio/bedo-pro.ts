@@ -164,7 +164,8 @@ export function bedoHome(ctx: SectionContext): StudioPage {
     ],
   });
   return {
-    header: { type: "greeting", title: w("bpGreeting"), buttons: ["search", "notifications"], color: C.ink, dark_color: C.nightInk },
+    // The masthead: the date over the greeting, the round search and bell; folded, the crest and the name on the page's colour.
+    header: { type: "greeting", style: "masthead", title: w("bpWelcome"), buttons: ["search", "notifications"], background: C.paper, dark_background: C.night, color: C.ink, dark_color: C.nightInk, accent: C.muted, dark_accent: C.nightMuted },
     background: C.paper,
     dark_background: C.night,
     body: {

@@ -3475,5 +3475,9 @@
   "communityMembers": "{count, plural, =0{لا أعضاء} =1{عضو واحد} =2{عضوان} few{{count} أعضاء} many{{count} عضوًا} other{{count} عضو}}",
   "learningNextShort": "التالي · {title}",
   "learningDoneOf": "{done} من {total} مكتمل",
-  "learningResumeShort": "متابعة"
+  "learningResumeShort": "متابعة",
+  "mastheadMorning": "صباح الخير، {name}",
+  "mastheadAfternoon": "مساء الخير، {name}",
+  "mastheadEvening": "مساء الخير، {name}",
+  "mastheadWelcome": "أهلًا بك"
 }

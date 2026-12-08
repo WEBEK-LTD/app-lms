@@ -14510,5 +14510,36 @@
   "learningResumeShort": "Resume",
   "@learningResumeShort": {
     "description": "258 The course on its plate: its button, when the element has no words of its own."
+  },
+  "mastheadMorning": "Good morning, {name}",
+  "@mastheadMorning": {
+    "description": "258 The masthead header before noon.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mastheadAfternoon": "Good afternoon, {name}",
+  "@mastheadAfternoon": {
+    "description": "258 The masthead header from noon to six.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mastheadEvening": "Good evening, {name}",
+  "@mastheadEvening": {
+    "description": "258 The masthead header from six.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mastheadWelcome": "Welcome",
+  "@mastheadWelcome": {
+    "description": "258 The masthead header for someone without a first name."
   }
 }

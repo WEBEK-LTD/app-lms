@@ -169,6 +169,8 @@ const symbolsByName = <String, IconData>{
   'local_fire_department': Symbols.local_fire_department_rounded,
   'sensors': Symbols.sensors_rounded,
   'north_east': Symbols.north_east_rounded,
+  // 258 Bedo Pro's program tiles: the arrow out of the tile.
+  'arrow_outward': Symbols.arrow_outward_rounded,
   // 130.1–130.6 The food, marketplace and delivery Signature looks: a dish's
   // add button, the location button over a map and the barcode in a search.
   'add_circle': Symbols.add_circle_rounded,

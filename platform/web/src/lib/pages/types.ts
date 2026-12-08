@@ -193,7 +193,7 @@ export const STUDIO_HEADER_BUTTONS = ["menu", "search", "cart", "notifications",
  * soft shade) with a curved petal edge at its foot, a fine floral line, the logo or the app's name as a centred wordmark
  * between round glass buttons and the line under it; it folds into a compact bar with the title in the middle.
  */
-export const STUDIO_HEADER_STYLES = ["large", "glass", "photo", "brand", "search", "petal"] as const;
+export const STUDIO_HEADER_STYLES = ["large", "glass", "photo", "brand", "search", "petal", "masthead"] as const;
 export type StudioHeaderStyle = (typeof STUDIO_HEADER_STYLES)[number];
 // ——— end 130.20 premium chrome ———
 export const STUDIO_ALIGNS = ["start", "center", "end", "between", "around"] as const;
@@ -1766,6 +1766,9 @@ export interface StudioHeader {
   image_url?: string | null;
   /** 130.20 `large`, `photo` and `search` collapse on scroll; false keeps them open. */
   collapse?: boolean;
+  /** 258 The masthead's date, by day and by night; missing, the page's muted text. */
+  accent?: string | null;
+  dark_accent?: string | null;
   // ——— end 130.20 premium chrome ———
   /**
    * 208 The page its menu button opens (a page's address, the category menu's), full screen over

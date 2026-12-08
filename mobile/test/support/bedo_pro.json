@@ -332,19 +332,24 @@
     "studio": {
      "header": {
       "type": "greeting",
-      "title": "Good morning",
+      "style": "masthead",
+      "title": "Welcome",
       "buttons": [
        "search",
        "notifications"
       ],
+      "background": "#F4F7FA",
+      "dark_background": "#061B30",
       "color": "#0A2A47",
       "dark_color": "#F2F6FA",
+      "accent": "#56657A",
+      "dark_accent": "#A9BBD0",
       "translations": {
        "ar": {
-        "title": "صباح الخير"
+        "title": "أهلًا بك"
        },
        "tr": {
-        "title": "Günaydın"
+        "title": "Hoş geldin"
        }
       }
      },

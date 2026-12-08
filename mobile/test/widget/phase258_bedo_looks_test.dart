@@ -80,7 +80,14 @@ void main() {
                 {
                   'id': 'ticket',
                   'type': 'learning',
-                  'learning': {'section': 'live', 'style': 'panel'},
+                  // The element's own kicker.
+                  'title': 'Live sessions',
+                  'learning': {
+                    'section': 'live',
+                    'style': 'panel',
+                    'accent': '#C41C26',
+                    'tint': '#FBE9EA',
+                  },
                 },
               ],
             },
@@ -120,12 +127,17 @@ void main() {
     );
     expect(find.byKey(const ValueKey('learning-panel-ring')), findsOneWidget);
     expect(find.text('CONTINUE LEARNING'), findsOneWidget);
-    expect(find.text('Resume lesson'), findsOneWidget);
+    // The app's words without the element's own: Resume, Next · and how
+    // many lessons are done.
+    expect(find.text('Resume'), findsOneWidget);
+    expect(find.textContaining('Next · '), findsOneWidget);
+    expect(find.textContaining(' done'), findsOneWidget);
     // Not the photo card.
     expect(find.byKey(const ValueKey('learning-continue-photo')), findsNothing);
     expect(find.byKey(const ValueKey('learning-live-panel')), findsOneWidget);
     expect(find.byKey(const ValueKey('learning-live-stub')), findsOneWidget);
     expect(find.text('Roleplays with your lecturers'), findsOneWidget);
+    expect(find.textContaining('LIVE SESSIONS · '), findsOneWidget);
   });
 
   testWidgets('sign-in on a band of the main colour, the form under it', (

@@ -17525,7 +17525,9 @@ components:
       required: [type]
       properties:
         type: { type: string, enum: [logo_center, title_search, logo_actions, transparent, title, greeting] }
-        style: { type: string, enum: [large, glass, photo, brand, search, petal], description: "130.20 The premium style; missing, the header is drawn by `type` as before. 131.21 `petal`: a soft wash of the main and second colours (or `image_url` under a soft shade) with a curved petal edge at its foot, a fine floral line, the logo or the title as a centred wordmark between round glass buttons and `subtitle` under it; it folds into a compact bar with the title in the middle." }
+        style: { type: string, enum: [large, glass, photo, brand, search, petal, masthead], description: "130.20 The premium style; missing, the header is drawn by `type` as before. 131.21 `petal`: a soft wash of the main and second colours (or `image_url` under a soft shade) with a curved petal edge at its foot, a fine floral line, the logo or the title as a centred wordmark between round glass buttons and `subtitle` under it; it folds into a compact bar with the title in the middle." }
+        accent: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 For `masthead` (today's date as a kicker over a greeting with the person's first name, large on two lines, round buttons at the top, folding into a bar with the logo and the app's name): the date's colour; missing, the page's muted text." }
+        dark_accent: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 `accent` by night; missing, `accent`." }
         subtitle: { type: [string, 'null'], maxLength: 80, description: "130.20 A line under the title (`large`, `photo`, `brand`, 131.21 `petal`), in the language asked for." }
         image_url: { type: [string, 'null'], format: uri, description: "130.20 The `photo` style's photo (131.21 and the `petal` style's); null, the main to second colour gradient." }
         collapse: { type: boolean, description: "130.20 False keeps `large`, `photo`, `search` and 131.21 `petal` open as the page scrolls. Missing, true." }

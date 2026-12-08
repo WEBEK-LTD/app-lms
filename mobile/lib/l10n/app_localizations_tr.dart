@@ -12980,4 +12980,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get learningResumeShort => 'Devam et';
+
+  @override
+  String mastheadMorning(String name) {
+    return 'Günaydın, $name';
+  }
+
+  @override
+  String mastheadAfternoon(String name) {
+    return 'İyi günler, $name';
+  }
+
+  @override
+  String mastheadEvening(String name) {
+    return 'İyi akşamlar, $name';
+  }
+
+  @override
+  String get mastheadWelcome => 'Hoş geldin';
 }

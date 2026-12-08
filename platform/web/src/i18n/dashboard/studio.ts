@@ -830,6 +830,10 @@ export const en = {
   sec_land_luxe: "One hero product",
   // 131.21–131.27 Leqaa's signature chrome for every app (the petal header, bar, system screens and landing), its looks, sections and the gift checkout.
   chromeStyle_petal: "Petal",
+  chromeStyle_masthead: "Masthead",
+  mastheadDate: "Date colour",
+  mastheadDateDark: "Date colour at night",
+  mastheadHint: "Today's date over a greeting with the person's first name; signed out, the header's title.",
   chromeLook_petal: "Petal",
   chromeLookHint_petal: "A soft wash of your two colours with a curved petal edge, the person in a ring in the middle, petal-cut icons.",
   tabDesign_petal: "Petal with a raised bloom",
@@ -3102,6 +3106,10 @@ export const ar: Messages = {
   sec_land_luxe: "منتج واحد بطل",
   // 131.21–131.27 Leqaa's signature chrome for every app (the petal header, bar, system screens and landing), its looks, sections and the gift checkout.
   chromeStyle_petal: "بتلة",
+  chromeStyle_masthead: "ترويسة",
+  mastheadDate: "لون التاريخ",
+  mastheadDateDark: "لون التاريخ بالليل",
+  mastheadHint: "تاريخ النهارده فوق تحية باسم الشخص الأول؛ ولو مش داخل، عنوان الرأس.",
   chromeLook_petal: "بتلة",
   chromeLookHint_petal: "لونينك بنعومة وحافة بتلة مقوّسة، والشخص جوه حلقة في النص، وأيقونات على شكل بتلة.",
   tabDesign_petal: "بتلة وزرار مرفوع في النص",
@@ -5352,6 +5360,10 @@ export const tr: Messages = {
   sec_land_luxe: "Tek yıldız ürün",
   // 131.21–131.27 Leqaa's signature chrome for every app (the petal header, bar, system screens and landing), its looks, sections and the gift checkout.
   chromeStyle_petal: "Taç yaprağı",
+  chromeStyle_masthead: "Manşet",
+  mastheadDate: "Tarih rengi",
+  mastheadDateDark: "Gece tarih rengi",
+  mastheadHint: "Bugünün tarihi, kişinin adıyla bir selamlamanın üstünde; giriş yapmamışsa başlığın adı.",
   chromeLook_petal: "Taç yaprağı",
   chromeLookHint_petal: "İki renginizden yumuşak bir geçiş, kavisli taç yaprağı kenarı, ortada halka içinde kişi, taç yaprağı biçimli simgeler.",
   tabDesign_petal: "Ortası yükseltilmiş taç yaprağı",

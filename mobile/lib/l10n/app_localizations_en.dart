@@ -13101,4 +13101,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get learningResumeShort => 'Resume';
+
+  @override
+  String mastheadMorning(String name) {
+    return 'Good morning, $name';
+  }
+
+  @override
+  String mastheadAfternoon(String name) {
+    return 'Good afternoon, $name';
+  }
+
+  @override
+  String mastheadEvening(String name) {
+    return 'Good evening, $name';
+  }
+
+  @override
+  String get mastheadWelcome => 'Welcome';
 }

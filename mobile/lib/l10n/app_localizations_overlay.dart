@@ -13886,4 +13886,23 @@ class OverlayLocalizations extends AppLocalizations {
   @override
   String get learningResumeShort =>
       overlay.text('learningResumeShort') ?? base.learningResumeShort;
+
+  @override
+  String mastheadMorning(String name) =>
+      overlay.format('mastheadMorning', {'name': name}) ??
+      base.mastheadMorning(name);
+
+  @override
+  String mastheadAfternoon(String name) =>
+      overlay.format('mastheadAfternoon', {'name': name}) ??
+      base.mastheadAfternoon(name);
+
+  @override
+  String mastheadEvening(String name) =>
+      overlay.format('mastheadEvening', {'name': name}) ??
+      base.mastheadEvening(name);
+
+  @override
+  String get mastheadWelcome =>
+      overlay.text('mastheadWelcome') ?? base.mastheadWelcome;
 }
