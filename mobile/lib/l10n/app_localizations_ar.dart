@@ -13533,4 +13533,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get bandCreate => 'إنشاء حساب';
+
+  @override
+  String get sheetSearch => 'ابحث في الدورات';
+
+  @override
+  String get sheetMostChosen => 'الأكثر اختيارًا';
 }

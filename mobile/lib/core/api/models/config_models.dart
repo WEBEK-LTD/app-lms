@@ -882,6 +882,9 @@ class Appearance {
     this.header,
     this.darkBackground,
     this.darkSurface,
+    this.lightBackground,
+    this.lightSurface,
+    this.lightLink,
   });
 
   factory Appearance.fromJson(Json json) => Appearance(
@@ -904,6 +907,9 @@ class Appearance {
         : null,
     darkBackground: optString(json, 'dark_background'),
     darkSurface: optString(json, 'dark_surface'),
+    lightBackground: optString(json, 'light_background'),
+    lightSurface: optString(json, 'light_surface'),
+    lightLink: optString(json, 'light_link'),
   );
 
   /// 131.29 The look's background by night, on every screen (#RRGGBB);
@@ -913,6 +919,16 @@ class Appearance {
   /// 131.29 Its cards and bars by night; null, a little lighter than
   /// [darkBackground].
   final String? darkSurface;
+
+  /// 258 B The look's background by day, the lines, tracks and fields
+  /// mixed from it (#RRGGBB); null, the app's own.
+  final String? lightBackground;
+
+  /// 258 B Its cards and bars by day; null, white.
+  final String? lightSurface;
+
+  /// 258 B Its links and quiet highlights by day; null, the app's own.
+  final String? lightLink;
 
   final AppTemplate? template;
   final AppearanceMode? themeMode;

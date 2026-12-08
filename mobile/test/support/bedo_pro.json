@@ -186,6 +186,9 @@
     "price"
    ]
   },
+  "looks": {
+   "catalog": "sheet"
+  },
   "course_page": {
    "cover": "full",
    "bar": "classic",
@@ -236,6 +239,9 @@
    "arabic_font": "Cairo",
    "dark_background": "#061B30",
    "dark_surface": "#0C2742",
+   "light_background": "#F4F7FA",
+   "light_surface": "#FFFFFF",
+   "light_link": "#2F6EA3",
    "arabic_font_files": [
     {
      "url": "http://localhost:3000/api/v1/fonts/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf",

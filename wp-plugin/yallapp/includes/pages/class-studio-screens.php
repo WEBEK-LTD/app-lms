@@ -106,6 +106,10 @@ class Studio_Screens {
 				$looks[ $screen ] = $look;
 			}
 		}
+		// 258 B Or the catalog as a contact sheet (Bedo Pro's Courses).
+		if ( 'sheet' === ( $asked['catalog'] ?? null ) ) {
+			$looks['catalog'] = 'sheet';
+		}
 		if ( $looks ) {
 			$out['looks'] = $looks;
 		}

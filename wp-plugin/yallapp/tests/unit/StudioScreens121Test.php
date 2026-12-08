@@ -199,5 +199,8 @@ class StudioScreens121Test extends TestCase {
 			),
 			$looks['looks']
 		);
+		// 258 B Or the catalog as a contact sheet.
+		$sheet = Studio_Screens::of_status( array( 'screens' => array( 'looks' => array( 'catalog' => 'sheet' ) ) ) );
+		$this->assertSame( array( 'catalog' => 'sheet' ), $sheet['looks'] );
 	}
 }

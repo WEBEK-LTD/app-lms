@@ -13917,4 +13917,11 @@ class OverlayLocalizations extends AppLocalizations {
 
   @override
   String get bandCreate => overlay.text('bandCreate') ?? base.bandCreate;
+
+  @override
+  String get sheetSearch => overlay.text('sheetSearch') ?? base.sheetSearch;
+
+  @override
+  String get sheetMostChosen =>
+      overlay.text('sheetMostChosen') ?? base.sheetMostChosen;
 }

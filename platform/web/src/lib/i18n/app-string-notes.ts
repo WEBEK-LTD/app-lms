@@ -4959,6 +4959,16 @@ export const APP_STRING_NOTES: Record<string, { en?: string; ar: string; tr: str
     ar: "في تسجيل الدخول بالشريط: زر إنشاء حساب جديد.",
     tr: "Şeritli girişte: yeni hesap oluşturma düğmesi.",
   },
+  "258 B The contact sheet catalog: the search line's hint.": {
+    en: "On the contact sheet catalog: the search line's hint.",
+    ar: "في كتالوج الورقة المصوّرة: تلميح سطر البحث.",
+    tr: "Temas sayfası kataloğunda: arama satırının ipucu.",
+  },
+  "258 B The contact sheet catalog: the lead course's kicker when it is one of the academy's three with the most students.": {
+    en: "On the contact sheet catalog: the small line over the first course when it's one of the academy's three most chosen.",
+    ar: "في كتالوج الورقة المصوّرة: السطر الصغير فوق أول دورة لما تكون من أكتر ٣ دورات اختيارًا.",
+    tr: "Temas sayfası kataloğunda: ilk kurs akademinin en çok seçilen üç kursundan biriyse üstündeki küçük satır.",
+  },
   "258 The course on its plate: the next lesson.": {
     en: "On the course's plate: the next lesson (\"Next · …\").",
     ar: "على لوح الدورة: الدرس التالي («التالي · …»).",

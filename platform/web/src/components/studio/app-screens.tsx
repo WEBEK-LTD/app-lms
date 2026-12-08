@@ -260,7 +260,7 @@ export function AppScreen(props: AppScreenProps) {
   const d = props.drawing;
   const body =
     d.screen === "catalog" ? (
-      d.look === "explore" ? <Explore ctx={ctx} card={d.card} /> : <Catalog ctx={ctx} card={d.card} />
+      d.look === "explore" ? <Explore ctx={ctx} card={d.card} /> : d.look === "sheet" ? <Sheet ctx={ctx} /> : <Catalog ctx={ctx} card={d.card} />
     ) : d.screen === "my_courses" ? (
       d.look === "premium" ? <PremiumMyCourses ctx={ctx} /> : <MyCourses ctx={ctx} />
     ) : d.screen === "account" ? (
@@ -320,6 +320,69 @@ function Explore({ ctx, card: look }: { ctx: Ctx; card: CourseCardLook | null })
         <InkChips p={p} labels={[w.all, w.freeChip, w.topRated, w.newest]} icons={[null, null, "star", null]} height={34} fontSize={12.5} />
       </div>
       <CourseList ctx={ctx} look={look} />
+    </div>
+  );
+}
+
+/**
+ * 258 B The contact sheet (sheet_catalog.dart): a search line, the first categories on a switch, the first course wide,
+ * the others as postcards in two offset columns with their category's tag and an enrolled tick.
+ */
+function Sheet({ ctx }: { ctx: Ctx }) {
+  const { p, w, rtl } = ctx;
+  const tags = (ctx.props.categories.length ? ctx.props.categories : w.subjects).slice(0, 2);
+  const courses = ctx.props.courses.slice(0, 5);
+  const lead = courses[0];
+  const caps = (s: string) => (rtl ? s : s.toUpperCase());
+  const kicker = { fontSize: rtl ? 12.5 : 11, fontWeight: rtl ? 700 : 800, letterSpacing: rtl ? 0 : 1.6 } as const;
+  const photo = (url: string | null | undefined, height: number | string, radius: number) => (
+    <span style={{ display: "block", height, borderRadius: radius, background: url ? `url("${url}") center / cover no-repeat` : p.divider }} />
+  );
+  const card = (c: (typeof courses)[number], i: number) => {
+    const tag = tags[i % tags.length];
+    const onMain = i % 2 === 1;
+    return (
+      <div key={c.id} data-sheet-postcard="" style={{ display: "flex", flexDirection: "column", marginBottom: 24 }}>
+        <div style={{ position: "relative" }}>
+          {photo(c.imageUrl, i % 3 === 0 ? 180 : 150, 14)}
+          {tag ? <span data-sheet-tag="" style={{ position: "absolute", top: 10, insetInlineStart: 10, padding: "5px 9px", borderRadius: 9, background: onMain ? p.primary : "#FFFFFF", color: onMain ? "#FFFFFF" : p.primary, ...kicker }}>{caps(tag)}</span> : null}
+          {i === 0 ? (
+            <span data-sheet-enrolled="" style={{ position: "absolute", top: 10, insetInlineEnd: 10, width: 26, height: 26, borderRadius: 13, background: p.accent, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <I name="check" size={16} color="#FFFFFF" />
+            </span>
+          ) : null}
+        </div>
+        <span style={{ marginTop: 12, fontSize: 15, fontWeight: 700, lineHeight: 1.25, color: p.text }}>{c.title}</span>
+      </div>
+    );
+  };
+  const rest = courses.slice(1);
+  return (
+    <div style={{ display: "flex", flexDirection: "column", padding: "20px 20px 24px" }} data-catalog-look="sheet">
+      <div style={{ height: 54, display: "flex", alignItems: "center", gap: 12, paddingInline: 16, background: p.surface, borderRadius: 14, border: `1px solid ${p.divider}` }}>
+        <I name="search" size={22} color={p.textSecondary} />
+        <span style={{ fontSize: 15, color: p.textSecondary }}>{w.sheetSearch}</span>
+      </div>
+      <div style={{ marginTop: 16, height: 48, padding: 4, borderRadius: 14, background: p.dark ? "#14243A" : "#EAEFF4", display: "flex" }}>
+        {[w.all, ...tags].map((name, i) => (
+          <span key={name} style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 10, fontSize: 14, fontWeight: 700, background: i === 0 ? p.primary : "transparent", color: i === 0 ? "#FFFFFF" : p.textSecondary }}>
+            {name}
+          </span>
+        ))}
+      </div>
+      {lead ? (
+        <div style={{ marginTop: 20, display: "flex", flexDirection: "column" }}>
+          {photo(lead.imageUrl, 200, 20)}
+          <span style={{ marginTop: 16, color: p.textSecondary, ...kicker }}>
+            <span style={{ color: p.accent }}>{caps(w.sheetMostChosen)}</span>
+          </span>
+          <span style={{ marginTop: 8, fontSize: 26, fontWeight: 700, lineHeight: rtl ? 1.35 : 1.08, letterSpacing: rtl ? 0 : -1, color: p.text }}>{lead.title}</span>
+        </div>
+      ) : null}
+      <div style={{ marginTop: 28, display: "flex", gap: 16, alignItems: "flex-start" }}>
+        <div style={{ flex: 1, minWidth: 0 }}>{rest.filter((_, i) => i % 2 === 0).map((c, i) => card(c, i * 2))}</div>
+        <div style={{ flex: 1, minWidth: 0, paddingTop: 48 }}>{rest.filter((_, i) => i % 2 === 1).map((c, i) => card(c, i * 2 + 1))}</div>
+      </div>
     </div>
   );
 }

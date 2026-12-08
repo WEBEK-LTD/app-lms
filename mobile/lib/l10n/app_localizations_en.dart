@@ -13131,4 +13131,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bandCreate => 'Create account';
+
+  @override
+  String get sheetSearch => 'Search courses';
+
+  @override
+  String get sheetMostChosen => 'Most chosen';
 }

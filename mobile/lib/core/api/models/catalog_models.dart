@@ -168,6 +168,8 @@ class CourseSummary {
     this.ratingCount = 0,
     this.wishlisted = false,
     this.badge,
+    this.categories = const [],
+    this.subtitle,
   });
 
   factory CourseSummary.fromJson(Json json) => CourseSummary(
@@ -186,6 +188,8 @@ class CourseSummary {
       'bestseller' => CourseBadge.bestseller,
       _ => null,
     },
+    categories: listOf(json, 'categories', Category.fromJson),
+    subtitle: optString(json, 'subtitle'),
   );
 
   final int id;
@@ -201,6 +205,12 @@ class CourseSummary {
 
   /// 123 New (published lately) or one of the three with the most students.
   final CourseBadge? badge;
+
+  /// 258 B Its categories (a contact sheet's tag on its photo).
+  final List<Category> categories;
+
+  /// 258 B A short line under its name (its format); null, none.
+  final String? subtitle;
 }
 
 /// What the course page's main button does on this platform. 100 `store`:
@@ -233,7 +243,7 @@ class CourseDetail extends CourseSummary {
     this.durationMinutes,
     this.level,
     this.hasCertificate = false,
-    this.categories = const [],
+    super.categories,
     this.qna,
     this.studentCount,
     this.about = CourseAbout.empty,
@@ -297,7 +307,6 @@ class CourseDetail extends CourseSummary {
   final int? durationMinutes;
   final String? level;
   final bool hasCertificate;
-  final List<Category> categories;
   final PurchaseAction purchaseAction;
 
   /// Whether the course has Q&A on. Null from older plugins, which only

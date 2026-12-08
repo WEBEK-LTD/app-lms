@@ -2622,9 +2622,14 @@ class DemoApi extends FakeApi {
     ];
   });
 
+  /// 258 B An academy's own categories and courses (Bedo Pro's); null,
+  /// the demo's.
+  List<Map<String, dynamic>>? categoryList;
+  List<Map<String, dynamic>>? courseList;
+
   @override
   Future<List<Category>> listCategories() => super.listCategories().then(
-    (_) => [for (final c in _categories) Category.fromJson(c)],
+    (_) => [for (final c in categoryList ?? _categories) Category.fromJson(c)],
   );
 
   @override
@@ -2632,7 +2637,16 @@ class DemoApi extends FakeApi {
       .listCourses(query)
       .then(
         (_) => Paged.fromJson(
-          pageJson([for (final c in _courses(arabic)) _pictured(c)]),
+          pageJson([
+            for (final c
+                in courseList ??
+                    [for (final c in _courses(arabic)) _pictured(c)])
+              if (query.category == null ||
+                  ((c['categories'] as List?) ?? const []).any(
+                    (k) => (k as Map)['id'] == query.category,
+                  ))
+                c,
+          ]),
           CourseSummary.fromJson,
         ),
       );

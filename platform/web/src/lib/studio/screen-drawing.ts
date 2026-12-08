@@ -20,7 +20,7 @@ import type { CheckoutLook } from "./checkout-look";
  * dart and lesson/.
  */
 export type ScreenDrawing =
-  | { screen: "catalog"; look: "explore" | "default"; card: CourseCardLook | null }
+  | { screen: "catalog"; look: "explore" | "sheet" | "default"; card: CourseCardLook | null }
   | { screen: "my_courses"; look: "premium" | "default" }
   | { screen: "account"; look: "academy" | "plain" | "card"; screens: StudioScreens | null }
   | { screen: "course"; look: "premium" | "default"; page: CoursePageLook }
@@ -50,7 +50,7 @@ export function screenDrawing(screen: string | null | undefined, appType: string
   const looks = screens?.looks ?? {};
   switch (screen) {
     case "courses":
-      return { screen: "catalog", look: looks.catalog === "explore" ? "explore" : "default", card: screens?.course_card ?? null };
+      return { screen: "catalog", look: looks.catalog === "explore" ? "explore" : looks.catalog === "sheet" ? "sheet" : "default", card: screens?.course_card ?? null };
     case "my_courses":
       return { screen: "my_courses", look: looks.my_courses === "premium" ? "premium" : "default" };
     case "account": {

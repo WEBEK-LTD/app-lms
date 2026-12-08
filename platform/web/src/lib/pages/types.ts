@@ -682,6 +682,12 @@ export interface Appearance {
   dark_background?: string;
   /** 131.29 The cards and bars by night; missing: a little lighter than `dark_background`. */
   dark_surface?: string;
+  /** 258 B The background by day on every screen (#RRGGBB), the lines, tracks and fields mixed from it; missing: the app's own. */
+  light_background?: string;
+  /** 258 B The cards and bars by day; missing: white. */
+  light_surface?: string;
+  /** 258 B Links and quiet highlights by day (Enrolled, Show), when the page has its own colours; missing: from the second colour. */
+  light_link?: string;
 }
 
 /** 101 `AppHeader` in the app API: its layout and its buttons, from the start. */

@@ -13360,9 +13360,12 @@ components:
                 search with the filters in it, the subjects as icons, chips in ink);
                 `my_courses`, `lesson`, `code` (the sign-in code) and `cart`
                 `premium`. A screen left out has the app's own look; an app that
-                doesn't know one leaves it so.
+                doesn't know one leaves it so. 258 B `catalog` `sheet`: the catalog
+                as a contact sheet (a search line, the first categories on a switch,
+                the first course wide, the others as postcards in two offset columns
+                with their category's tag and an enrolled tick).
               properties:
-                catalog: { type: string, enum: [explore] }
+                catalog: { type: string, enum: [explore, sheet] }
                 my_courses: { type: string, enum: [premium] }
                 lesson: { type: string, enum: [premium] }
                 code: { type: string, enum: [premium] }
@@ -13866,6 +13869,14 @@ components:
           type: [string, 'null']
           enum: [new, bestseller, null]
           description: 123 `new` published in the last 30 days, `bestseller` one of the academy's three with the most students; null, neither. Apps that don't know one show none.
+        categories:
+          type: array
+          description: "258 B The course's categories (a contact sheet's tag on its photo, Bedo Pro's PART 1 and PART 2); missing from older plugins, none."
+          items: { $ref: '#/components/schemas/Category' }
+        subtitle:
+          type: [string, 'null']
+          maxLength: 90
+          description: "258 B A short line under the course's name (its format: Onsite · 3 weeks), the course's excerpt when it is that short; null, none."
 
     LearningTime:
       type: object
@@ -17196,6 +17207,9 @@ components:
         secondary_color: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', example: '#E8B04B' }
         dark_background: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "131.29 The app's background by night (#RRGGBB), on every screen; missing or null: the app's own dark background. A Signature look sets its own (Leqaa B's forest)." }
         dark_surface: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "131.29 The cards and bars by night; missing or null: one a little lighter than `dark_background`, else the app's own." }
+        light_background: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 B The background by day on every screen, the lines, tracks and fields mixed from it; missing or null, the app's own." }
+        light_surface: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 B The cards and bars by day; missing or null, white." }
+        light_link: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 B Links and quiet highlights by day (Enrolled, Show) with `light_background`; missing or null, from the second colour." }
         font:
           type: string
           enum: [Bricolage Grotesque, Plus Jakarta Sans, Outfit, Manrope, DM Sans, Lexend]

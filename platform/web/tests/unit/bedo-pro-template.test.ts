@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { screenDrawing } from "@/lib/studio/screen-drawing";
 import { describe, expect, it } from "vitest";
 import { newApp } from "@/lib/app/setup";
 import type { App } from "@/lib/data/types";
@@ -67,6 +68,9 @@ describe("258 Bedo Pro, a Studio template", () => {
     const checked = parseLayoutContent(project, { app, now: NOW });
     expect(checked.ok ? [] : checked.errors).toEqual([]);
     expect(project.appearance).toMatchObject({ secondary_color: BEDO_COLORS.red, font: "Plus Jakarta Sans", arabic_font: "Cairo" });
+    // 258 B Its own day: the paper page, white cards and sky links, kept when saved; a colour that isn't one refused.
+    expect(checked.ok && checked.value.appearance).toMatchObject({ light_background: BEDO_COLORS.paper, light_surface: "#FFFFFF", light_link: BEDO_COLORS.skyText });
+    expect(parseLayoutContent({ ...project, appearance: { ...project.appearance, light_background: "paper" } }, { app, now: NOW }).ok).toBe(false);
     expect(project.tab_bar).toMatchObject({ design: "ledger", active: BEDO_COLORS.navy, indicator: BEDO_COLORS.red });
     // Home, Courses, My learning, Exams, Account.
     expect(project.tabs.map((t) => t.icon)).toHaveLength(5);
@@ -89,6 +93,11 @@ describe("258 Bedo Pro, a Studio template", () => {
     const parsed = parseStudioScreens(JSON.parse(JSON.stringify(screens)));
     expect(parsed.problems).toEqual([]);
     expect(screens.launch).toMatchObject({ look: "crest" });
+    // 258 B The catalog as a contact sheet, kept when saved and drawn on the canvas.
+    expect(screens.looks).toEqual({ catalog: "sheet" });
+    expect(parsed.screens.looks).toEqual({ catalog: "sheet" });
+    expect(screenDrawing("courses", "lms", parsed.screens)).toMatchObject({ screen: "catalog", look: "sheet" });
+    expect(parseStudioScreens({ looks: { catalog: "neon" } }).screens.looks).toBeUndefined();
     expect(screens.sign_in).toMatchObject({ style: "band", email_label: { en: "Email or username", ar: "البريد الإلكتروني أو اسم المستخدم" }, register_url: `${BEDO_SITE}/student-registration/` });
     expect(parsed.screens.sign_in).toMatchObject({ email_label: { en: "Email or username" }, register_url: `${BEDO_SITE}/student-registration/` });
     expect(screens.account_menu).toMatchObject({ header: "card" });

@@ -21013,6 +21013,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create account'**
   String get bandCreate;
+
+  /// 258 B The contact sheet catalog: the search line's hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search courses'**
+  String get sheetSearch;
+
+  /// 258 B The contact sheet catalog: the lead course's kicker when it is one of the academy's three with the most students.
+  ///
+  /// In en, this message translates to:
+  /// **'Most chosen'**
+  String get sheetMostChosen;
 }
 
 class _AppLocalizationsDelegate

@@ -14557,5 +14557,13 @@
   "bandCreate": "Create account",
   "@bandCreate": {
     "description": "258 The band sign-in: the button to make a new account."
+  },
+  "sheetSearch": "Search courses",
+  "@sheetSearch": {
+    "description": "258 B The contact sheet catalog: the search line's hint."
+  },
+  "sheetMostChosen": "Most chosen",
+  "@sheetMostChosen": {
+    "description": "258 B The contact sheet catalog: the lead course's kicker when it is one of the academy's three with the most students."
   }
 }

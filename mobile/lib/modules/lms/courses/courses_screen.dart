@@ -17,6 +17,7 @@ import '../../../core/l10n/l10n.dart';
 import '../widgets/designed_course_card.dart';
 import '../../../core/gate/app_gate.dart';
 import 'explore_parts.dart';
+import 'sheet_catalog.dart';
 
 String orderLabel(CourseOrder order) => switch (order) {
   CourseOrder.newest => currentL10n.sortNewest,
@@ -135,6 +136,17 @@ class _CoursesScreenState extends ConsumerState<CoursesScreen> {
     final explore =
         gate is GateReady &&
         (gate.config.screens?.has(ScreenLookKey.catalog) ?? false);
+    // 258 B The contact sheet (Bedo Pro's Courses).
+    final sheet =
+        gate is GateReady &&
+        (gate.config.screens?.has(ScreenLookKey.catalogSheet) ?? false);
+    if (sheet) {
+      return _sheet(
+        context,
+        state,
+        categories.where((c) => c.count > 0).take(3).toList(),
+      );
+    }
     if (explore) {
       return Scaffold(
         body: SafeArea(
@@ -294,6 +306,82 @@ class _CoursesScreenState extends ConsumerState<CoursesScreen> {
                 ),
               ),
               ..._results(context, state),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// 258 B The contact sheet: the search line, the categories on a
+  /// switch, the first course wide and the others as postcards.
+  Widget _sheet(
+    BuildContext context,
+    PagedState<CourseSummary> s,
+    List<Category> tags,
+  ) {
+    final items = s.items;
+    return Scaffold(
+      body: SafeArea(
+        bottom: false,
+        child: RefreshIndicator(
+          onRefresh: () => ref.read(coursesProvider(_query).notifier).refresh(),
+          child: CustomScrollView(
+            controller: _scroll,
+            slivers: [
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
+                sliver: SliverList.list(
+                  children: [
+                    SheetSearch(
+                      controller: _search,
+                      focusNode: _searchFocus,
+                      onChanged: _onSearchChanged,
+                    ),
+                    if (tags.isNotEmpty) ...[
+                      const SizedBox(height: 16),
+                      SheetSwitch(
+                        categories: tags,
+                        selected: _query.category,
+                        onChanged: (id) => setState(
+                          () => _query = _query.copyWith(
+                            category: id,
+                            clearCategory: id == null,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              if (items.isEmpty)
+                ..._results(context, s)
+              else ...[
+                SliverPadding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  sliver: SliverToBoxAdapter(
+                    child: SheetLead(
+                      course: items.first,
+                      onTap: () => openCourse(context, items.first.id),
+                    ),
+                  ),
+                ),
+                SliverPadding(
+                  padding: EdgeInsets.fromLTRB(
+                    20,
+                    28,
+                    20,
+                    endRoom(context, 44),
+                  ),
+                  sliver: SliverToBoxAdapter(
+                    child: SheetColumns(
+                      courses: items.skip(1).toList(),
+                      tags: tags,
+                      onTap: (c) => openCourse(context, c.id),
+                    ),
+                  ),
+                ),
+              ],
             ],
           ),
         ),

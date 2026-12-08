@@ -696,6 +696,21 @@ export function ScreensEditor({
                   {t(`studio.look_${key}` as DashKey)}
                 </label>
               ))}
+              {/* 258 B Or the catalog as a contact sheet (Bedo Pro's Courses). */}
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  data-screen-look="catalog-sheet"
+                  checked={looks.catalog === "sheet"}
+                  onChange={(e) => {
+                    const next: Record<string, string> = { ...looks };
+                    if (e.target.checked) next.catalog = "sheet";
+                    else delete next.catalog;
+                    setLooks(next as ScreenLooks);
+                  }}
+                />
+                {t("studio.look_catalog_sheet")}
+              </label>
             </fieldset>
           </section>
         ) : null}

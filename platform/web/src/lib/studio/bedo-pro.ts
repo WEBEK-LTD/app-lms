@@ -680,7 +680,7 @@ export const BEDO_PROJECT: TemplateProject = {
   pages: (ctx) => [{ slug: "exams", title: ctx.w("bpExams"), studio: bedoExams(ctx) }],
   bare_tab_pages: false,
   // The minimal template: the screens on white, as the academy's paper, not the classic ivory.
-  appearance: { template: "minimal", secondary_color: C.red, font: BEDO_FONT, arabic_font: BEDO_ARABIC_FONT, dark_background: C.night, dark_surface: C.nightCard },
+  appearance: { template: "minimal", secondary_color: C.red, font: BEDO_FONT, arabic_font: BEDO_ARABIC_FONT, dark_background: C.night, dark_surface: C.nightCard, light_background: C.paper, light_surface: C.surface, light_link: C.skyText },
   tabs: (tabs) => bedoTabs(tabs),
   screens: (platform) => {
     const base = platform.replace(/\/+$/, "");
@@ -717,6 +717,8 @@ export const BEDO_PROJECT: TemplateProject = {
         ],
       },
       course_card: { style: "tile", radius: 16, hide: ["price"] },
+      // 258 B The catalog as the academy's contact sheet: Part 1 and Part 2 on a switch, the lead course, the postcards.
+      looks: { catalog: "sheet" },
       course_page: { cover: "full", bar: "classic", hide: [] },
       launch: {
         look: "crest",
