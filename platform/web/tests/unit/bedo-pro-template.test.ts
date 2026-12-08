@@ -109,7 +109,8 @@ describe("258 Bedo Pro, a Studio template", () => {
     // The academy's site, and its ID verification portal (as custom-apps/bedo-pro opens it).
     for (const link of links) expect(link.startsWith(BEDO_SITE) || link === "https://verificationacademy.com.tr/", link).toBe(true);
     const all = JSON.stringify({ pages: project.pages, tabs: project.tabs, screens: BEDO_PROJECT.screens(appUrl()) });
-    expect(all).not.toMatch(/tel:|cart|checkout|\/shop|\/buy|price_label|enroll/i);
+    // 258 B The `enrolled` tick is no way to enrol: an enrol button or link is.
+    expect(all).not.toMatch(/tel:|cart|checkout|\/shop|\/buy|price_label|enroll(?!ed)/i);
     // The courses' cards show no price.
     expect(BEDO_PROJECT.screens(appUrl()).course_card).toMatchObject({ hide: ["price"] });
   });

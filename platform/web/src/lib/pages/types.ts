@@ -215,6 +215,11 @@ export const STUDIO_BINDS = [
   // 131 A product's sale: the share off ("−20%"), and its price before it struck through; nothing when it isn't on sale.
   "sale",
   "was_price",
+  // 258 B An entry's first category (a course's PART 2), and shown only when the student is enrolled ("Enrolled" as text).
+  "tag",
+  "enrolled",
+  // 258 B A course's short line under its name (its format).
+  "line",
 ] as const;
 export const STUDIO_ENTERS = ["none", "fade", "slide_up", "slide_down", "slide_start", "slide_end", "zoom"] as const;
 export const STUDIO_PRESSES = ["none", "shrink", "bounce"] as const;

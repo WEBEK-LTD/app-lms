@@ -678,6 +678,9 @@ class PageItem {
     this.action,
     this.sale,
     this.price,
+    this.tag,
+    this.enrolled = false,
+    this.line,
   });
 
   factory PageItem.fromJson(Json json) => PageItem(
@@ -696,7 +699,19 @@ class PageItem {
     action: PageAction.tryParse(json['action']),
     sale: ProductSale.tryParse(json['sale']),
     price: _itemPrice(json['price']),
+    tag: optString(json, 'tag'),
+    enrolled: boolOr(json, 'enrolled', false),
+    line: optString(json, 'line'),
   );
+
+  /// 258 B A course's short line under its name (its format); null, none.
+  final String? line;
+
+  /// 258 B Its first category (a course's PART 2); null, none.
+  final String? tag;
+
+  /// 258 B Whether the student is enrolled in it (a course).
+  final bool enrolled;
 
   static ProductPrice? _itemPrice(Object? raw) {
     if (raw is! Map) return null;
@@ -2917,7 +2932,25 @@ enum StudioShadow { none, light, medium, strong, soft }
 enum StudioTextAlign { start, center, end }
 
 /// 128.8 `rating`: the element's own text, a star and the entry's rating.
-enum StudioBind { title, subtitle, image, price, badge, rating, sale, wasPrice }
+enum StudioBind {
+  title,
+  subtitle,
+  image,
+  price,
+  badge,
+  rating,
+  sale,
+  wasPrice,
+
+  /// 258 B An entry's first category (a course's PART 2); nothing without.
+  tag,
+
+  /// 258 B Shown only when the student is enrolled ("Enrolled" as text).
+  enrolled,
+
+  /// 258 B A course's short line (its format); nothing without.
+  line,
+}
 
 enum StudioVisibility { everyone, signedIn, signedOut }
 

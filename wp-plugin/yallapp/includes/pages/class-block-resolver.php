@@ -564,7 +564,15 @@ class Block_Resolver {
 			if ( $wishlist ) {
 				$item['favorited'] = ! empty( $course['wishlisted'] );
 			}
-			$item['action'] = array(
+			// 258 B Its first category (a card's `tag`), whether the student is enrolled (`enrolled`) and its short line (`line`).
+			if ( ! empty( $course['categories'][0]['name'] ) ) {
+				$item['tag'] = (string) $course['categories'][0]['name'];
+			}
+			$item['enrolled'] = ! empty( $course['enrolled'] );
+			if ( ! empty( $course['subtitle'] ) ) {
+				$item['line'] = (string) $course['subtitle'];
+			}
+			$item['action']   = array(
 				'type'      => 'course',
 				'course_id' => (int) $course['id'],
 			);
@@ -1397,7 +1405,7 @@ class Block_Resolver {
 			'fit'           => array( 'cover', 'contain' ),
 			'icon_position' => array( 'start', 'end' ),
 			'layout'        => array( 'list', 'grid', 'carousel' ),
-			'bind'          => array( 'title', 'subtitle', 'image', 'price', 'badge', 'rating', /* 131 */ 'sale', 'was_price' ),
+			'bind'          => array( 'title', 'subtitle', 'image', 'price', 'badge', 'rating', /* 131 */ 'sale', 'was_price', /* 258 B */ 'tag', 'enrolled', 'line' ),
 			'visibility'    => array( 'everyone', 'signed_in', 'signed_out' ),
 			// 112.4 How a slider shows where it is, and how categories look.
 			'indicator'     => array( 'dots', 'progress', 'count', 'pill' ),

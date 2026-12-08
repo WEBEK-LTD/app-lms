@@ -1622,14 +1622,78 @@
          "children": [
           {
            "id": "bp-81",
-           "type": "image",
-           "bind": "image",
-           "width": "fill",
-           "height": 230,
-           "radius": 16
+           "type": "stack",
+           "cross": "start",
+           "children": [
+            {
+             "id": "bp-82",
+             "type": "image",
+             "bind": "image",
+             "width": "fill",
+             "height": 230,
+             "radius": 16
+            },
+            {
+             "id": "bp-83",
+             "type": "row",
+             "width": "fill",
+             "align": "between",
+             "cross": "start",
+             "padding": {
+              "top": 12,
+              "end": 12,
+              "bottom": 12,
+              "start": 12
+             },
+             "children": [
+              {
+               "id": "bp-84",
+               "type": "row",
+               "bind": "tag",
+               "width": "hug",
+               "radius": 10,
+               "background": "#0A2A47",
+               "padding": {
+                "top": 6,
+                "end": 10,
+                "bottom": 6,
+                "start": 10
+               },
+               "children": [
+                {
+                 "id": "bp-85",
+                 "type": "text",
+                 "bind": "tag",
+                 "max_lines": 1,
+                 "font": {
+                  "size": 11,
+                  "weight": 800,
+                  "letter_spacing": 1.6,
+                  "line_height": 1.2,
+                  "uppercase": true
+                 },
+                 "color": "#FFFFFF"
+                }
+               ]
+              },
+              {
+               "id": "bp-86",
+               "type": "icon",
+               "bind": "enrolled",
+               "icon": "check",
+               "icon_size": 18,
+               "color": "#FFFFFF",
+               "background": "#D4202B",
+               "radius": 15,
+               "width": 30,
+               "height": 30
+              }
+             ]
+            }
+           ]
           },
           {
-           "id": "bp-82",
+           "id": "bp-87",
            "type": "text",
            "bind": "title",
            "max_lines": 2,
@@ -1646,9 +1710,9 @@
            "dark_color": "#F2F6FA"
           },
           {
-           "id": "bp-83",
+           "id": "bp-88",
            "type": "text",
-           "bind": "subtitle",
+           "bind": "line",
            "max_lines": 1,
            "margin": {
             "top": 4
@@ -1665,7 +1729,7 @@
         }
        },
        {
-        "id": "bp-84",
+        "id": "bp-89",
         "type": "row",
         "name": "Why the academy",
         "cross": "end",
@@ -1675,13 +1739,13 @@
         },
         "children": [
          {
-          "id": "bp-85",
+          "id": "bp-90",
           "type": "column",
           "width": "fill",
           "gap": 8,
           "children": [
            {
-            "id": "bp-86",
+            "id": "bp-91",
             "type": "text",
             "text": "Why the academy",
             "font": {
@@ -1703,7 +1767,7 @@
             }
            },
            {
-            "id": "bp-87",
+            "id": "bp-92",
             "type": "text",
             "text": "Learned the way it’s practised.",
             "font": {
@@ -1728,24 +1792,24 @@
         ]
        },
        {
-        "id": "bp-88",
+        "id": "bp-93",
         "type": "column",
         "name": "Why the academy",
         "children": [
          {
-          "id": "bp-89",
+          "id": "bp-94",
           "type": "column",
           "name": "Hands-on clinical workshops",
           "children": [
            {
-            "id": "bp-90",
+            "id": "bp-95",
             "type": "divider",
             "height": 1,
             "background": "#E3E8EF",
             "dark_background": "#1A3D5E"
            },
            {
-            "id": "bp-91",
+            "id": "bp-96",
             "type": "row",
             "cross": "start",
             "padding": {
@@ -1756,7 +1820,7 @@
             },
             "children": [
              {
-              "id": "bp-92",
+              "id": "bp-97",
               "type": "text",
               "text": "01",
               "width": 56,
@@ -1770,13 +1834,13 @@
               "dark_color": "#8DB9E0"
              },
              {
-              "id": "bp-93",
+              "id": "bp-98",
               "type": "column",
               "width": "fill",
               "gap": 6,
               "children": [
                {
-                "id": "bp-94",
+                "id": "bp-99",
                 "type": "text",
                 "text": "Hands-on clinical workshops",
                 "font": {
@@ -1797,7 +1861,7 @@
                 }
                },
                {
-                "id": "bp-95",
+                "id": "bp-100",
                 "type": "text",
                 "text": "Every part ends in supervised sessions on models and patients.",
                 "font": {
@@ -1823,19 +1887,19 @@
           ]
          },
          {
-          "id": "bp-96",
+          "id": "bp-101",
           "type": "column",
           "name": "Small cohorts",
           "children": [
            {
-            "id": "bp-97",
+            "id": "bp-102",
             "type": "divider",
             "height": 1,
             "background": "#E3E8EF",
             "dark_background": "#1A3D5E"
            },
            {
-            "id": "bp-98",
+            "id": "bp-103",
             "type": "row",
             "cross": "start",
             "padding": {
@@ -1846,7 +1910,7 @@
             },
             "children": [
              {
-              "id": "bp-99",
+              "id": "bp-104",
               "type": "text",
               "text": "02",
               "width": 56,
@@ -1860,13 +1924,13 @@
               "dark_color": "#8DB9E0"
              },
              {
-              "id": "bp-100",
+              "id": "bp-105",
               "type": "column",
               "width": "fill",
               "gap": 6,
               "children": [
                {
-                "id": "bp-101",
+                "id": "bp-106",
                 "type": "text",
                 "text": "Small cohorts",
                 "font": {
@@ -1887,7 +1951,7 @@
                 }
                },
                {
-                "id": "bp-102",
+                "id": "bp-107",
                 "type": "text",
                 "text": "Limited seats so every participant gets direct feedback.",
                 "font": {
@@ -1913,19 +1977,19 @@
           ]
          },
          {
-          "id": "bp-103",
+          "id": "bp-108",
           "type": "column",
           "name": "Certificate per part",
           "children": [
            {
-            "id": "bp-104",
+            "id": "bp-109",
             "type": "divider",
             "height": 1,
             "background": "#E3E8EF",
             "dark_background": "#1A3D5E"
            },
            {
-            "id": "bp-105",
+            "id": "bp-110",
             "type": "row",
             "cross": "start",
             "padding": {
@@ -1936,7 +2000,7 @@
             },
             "children": [
              {
-              "id": "bp-106",
+              "id": "bp-111",
               "type": "text",
               "text": "03",
               "width": 56,
@@ -1950,13 +2014,13 @@
               "dark_color": "#8DB9E0"
              },
              {
-              "id": "bp-107",
+              "id": "bp-112",
               "type": "column",
               "width": "fill",
               "gap": 6,
               "children": [
                {
-                "id": "bp-108",
+                "id": "bp-113",
                 "type": "text",
                 "text": "Certificate per part",
                 "font": {
@@ -1977,7 +2041,7 @@
                 }
                },
                {
-                "id": "bp-109",
+                "id": "bp-114",
                 "type": "text",
                 "text": "A separate certificate on completing Part 1 and Part 2.",
                 "font": {
@@ -2003,19 +2067,19 @@
           ]
          },
          {
-          "id": "bp-110",
+          "id": "bp-115",
           "type": "column",
           "name": "Two campuses",
           "children": [
            {
-            "id": "bp-111",
+            "id": "bp-116",
             "type": "divider",
             "height": 1,
             "background": "#E3E8EF",
             "dark_background": "#1A3D5E"
            },
            {
-            "id": "bp-112",
+            "id": "bp-117",
             "type": "row",
             "cross": "start",
             "padding": {
@@ -2026,7 +2090,7 @@
             },
             "children": [
              {
-              "id": "bp-113",
+              "id": "bp-118",
               "type": "text",
               "text": "04",
               "width": 56,
@@ -2040,13 +2104,13 @@
               "dark_color": "#8DB9E0"
              },
              {
-              "id": "bp-114",
+              "id": "bp-119",
               "type": "column",
               "width": "fill",
               "gap": 6,
               "children": [
                {
-                "id": "bp-115",
+                "id": "bp-120",
                 "type": "text",
                 "text": "Two campuses",
                 "font": {
@@ -2067,7 +2131,7 @@
                 }
                },
                {
-                "id": "bp-116",
+                "id": "bp-121",
                 "type": "text",
                 "text": "Melbourne Docklands — minutes from the ADC exam centre — and Parramatta, Sydney.",
                 "font": {
@@ -2093,7 +2157,7 @@
           ]
          },
          {
-          "id": "bp-117",
+          "id": "bp-122",
           "type": "divider",
           "height": 1,
           "background": "#E3E8EF",
@@ -2102,7 +2166,7 @@
         ]
        },
        {
-        "id": "bp-118",
+        "id": "bp-123",
         "type": "row",
         "name": "Our champions",
         "cross": "end",
@@ -2112,13 +2176,13 @@
         },
         "children": [
          {
-          "id": "bp-119",
+          "id": "bp-124",
           "type": "column",
           "width": "fill",
           "gap": 8,
           "children": [
            {
-            "id": "bp-120",
+            "id": "bp-125",
             "type": "text",
             "text": "Our champions",
             "font": {
@@ -2140,7 +2204,7 @@
             }
            },
            {
-            "id": "bp-121",
+            "id": "bp-126",
             "type": "text",
             "text": "Real candidates.\nReal results.",
             "font": {
@@ -2165,7 +2229,7 @@
         ]
        },
        {
-        "id": "bp-122",
+        "id": "bp-127",
         "type": "row",
         "name": "Our champions",
         "cross": "end",
@@ -2180,13 +2244,13 @@
         "dark_background": "#0F3C63",
         "children": [
          {
-          "id": "bp-123",
+          "id": "bp-128",
           "type": "column",
           "width": "fill",
           "gap": 6,
           "children": [
            {
-            "id": "bp-124",
+            "id": "bp-129",
             "type": "text",
             "text": "100%",
             "font": {
@@ -2198,7 +2262,7 @@
             "color": "#FFFFFF"
            },
            {
-            "id": "bp-125",
+            "id": "bp-130",
             "type": "text",
             "text": "recommend us",
             "font": {
@@ -2220,13 +2284,13 @@
           ]
          },
          {
-          "id": "bp-126",
+          "id": "bp-131",
           "type": "column",
           "cross": "end",
           "gap": 4,
           "children": [
            {
-            "id": "bp-127",
+            "id": "bp-132",
             "type": "text",
             "text": "349",
             "font": {
@@ -2238,7 +2302,7 @@
             "color": "#FFFFFF"
            },
            {
-            "id": "bp-128",
+            "id": "bp-133",
             "type": "text",
             "text": "reviews on Facebook",
             "width": 110,
@@ -2263,7 +2327,7 @@
         ]
        },
        {
-        "id": "bp-129",
+        "id": "bp-134",
         "type": "column",
         "name": "Matias Martin",
         "radius": 20,
@@ -2284,7 +2348,7 @@
         "shadow": "soft",
         "children": [
          {
-          "id": "bp-130",
+          "id": "bp-135",
           "type": "text",
           "text": "“",
           "font": {
@@ -2296,7 +2360,7 @@
           "dark_color": "#FF6B73"
          },
          {
-          "id": "bp-131",
+          "id": "bp-136",
           "type": "text",
           "text": "Thanks to you I finally passed the ADC practical exam, after attempting it before with other mentors. Dr Bedo’s team is the best — special thanks to the Parramatta academy.",
           "font": {
@@ -2315,7 +2379,7 @@
           }
          },
          {
-          "id": "bp-132",
+          "id": "bp-137",
           "type": "row",
           "cross": "center",
           "gap": 12,
@@ -2324,7 +2388,7 @@
           },
           "children": [
            {
-            "id": "bp-133",
+            "id": "bp-138",
             "type": "text",
             "text": "MM",
             "width": 38,
@@ -2347,12 +2411,12 @@
             "dark_color": "#8DB9E0"
            },
            {
-            "id": "bp-134",
+            "id": "bp-139",
             "type": "column",
             "width": "fill",
             "children": [
              {
-              "id": "bp-135",
+              "id": "bp-140",
               "type": "text",
               "text": "Matias Martin",
               "font": {
@@ -2364,7 +2428,7 @@
               "dark_color": "#F2F6FA"
              },
              {
-              "id": "bp-136",
+              "id": "bp-141",
               "type": "text",
               "text": "Parramatta · Passed ADC Part 2",
               "font": {
@@ -2390,7 +2454,7 @@
         ]
        },
        {
-        "id": "bp-137",
+        "id": "bp-142",
         "type": "column",
         "name": "Haya Noor",
         "radius": 20,
@@ -2411,7 +2475,7 @@
         "shadow": "soft",
         "children": [
          {
-          "id": "bp-138",
+          "id": "bp-143",
           "type": "text",
           "text": "“",
           "font": {
@@ -2423,7 +2487,7 @@
           "dark_color": "#FF6B73"
          },
          {
-          "id": "bp-139",
+          "id": "bp-144",
           "type": "text",
           "text": "The Part 2 technical course was super useful and gave me confidence for the exam. All the tutors are very helpful and supportive. Highly recommend!",
           "font": {
@@ -2442,7 +2506,7 @@
           }
          },
          {
-          "id": "bp-140",
+          "id": "bp-145",
           "type": "row",
           "cross": "center",
           "gap": 12,
@@ -2451,7 +2515,7 @@
           },
           "children": [
            {
-            "id": "bp-141",
+            "id": "bp-146",
             "type": "text",
             "text": "HN",
             "width": 38,
@@ -2474,12 +2538,12 @@
             "dark_color": "#8DB9E0"
            },
            {
-            "id": "bp-142",
+            "id": "bp-147",
             "type": "column",
             "width": "fill",
             "children": [
              {
-              "id": "bp-143",
+              "id": "bp-148",
               "type": "text",
               "text": "Haya Noor",
               "font": {
@@ -2491,7 +2555,7 @@
               "dark_color": "#F2F6FA"
              },
              {
-              "id": "bp-144",
+              "id": "bp-149",
               "type": "text",
               "text": "Facebook review",
               "font": {
@@ -2517,7 +2581,7 @@
         ]
        },
        {
-        "id": "bp-145",
+        "id": "bp-150",
         "type": "column",
         "name": "Our vision,",
         "radius": 20,
@@ -2534,7 +2598,7 @@
         "dark_background": "#0F3C63",
         "children": [
          {
-          "id": "bp-146",
+          "id": "bp-151",
           "type": "image",
           "image_url": "http://localhost:3000/stories/bedo-pro/crest.png",
           "width": 56,
@@ -2545,7 +2609,7 @@
           }
          },
          {
-          "id": "bp-147",
+          "id": "bp-152",
           "type": "text",
           "text": "Our vision,",
           "font": {
@@ -2565,7 +2629,7 @@
           }
          },
          {
-          "id": "bp-148",
+          "id": "bp-153",
           "type": "text",
           "text": "your future.",
           "font": {
@@ -2585,7 +2649,7 @@
           }
          },
          {
-          "id": "bp-149",
+          "id": "bp-154",
           "type": "text",
           "text": "Postgraduate dental education, online and in person.",
           "font": {
@@ -2648,7 +2712,7 @@
       }
      },
      "body": {
-      "id": "bp-150",
+      "id": "bp-155",
       "type": "column",
       "children": []
      },
@@ -2686,7 +2750,7 @@
       }
      },
      "body": {
-      "id": "bp-151",
+      "id": "bp-156",
       "type": "column",
       "children": []
      },
@@ -2709,11 +2773,11 @@
     },
     "studio": {
      "body": {
-      "id": "bp-152",
+      "id": "bp-157",
       "type": "column",
       "children": [
        {
-        "id": "bp-153",
+        "id": "bp-158",
         "type": "button",
         "name": "Sign out",
         "text": "Sign out",
@@ -2786,7 +2850,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-154",
+      "id": "bp-159",
       "type": "column",
       "children": []
      },
@@ -2825,7 +2889,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-155",
+      "id": "bp-160",
       "type": "column",
       "children": []
      },
@@ -2864,7 +2928,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-156",
+      "id": "bp-161",
       "type": "column",
       "children": []
      },
@@ -2903,7 +2967,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-157",
+      "id": "bp-162",
       "type": "column",
       "children": []
      },
@@ -2942,7 +3006,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-158",
+      "id": "bp-163",
       "type": "column",
       "children": []
      },
@@ -2981,7 +3045,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-159",
+      "id": "bp-164",
       "type": "column",
       "children": []
      },
@@ -2996,7 +3060,7 @@
     "title": "Change password",
     "studio": {
      "body": {
-      "id": "bp-160",
+      "id": "bp-165",
       "type": "column",
       "children": []
      },
@@ -3011,7 +3075,7 @@
     "title": "A conversation",
     "studio": {
      "body": {
-      "id": "bp-161",
+      "id": "bp-166",
       "type": "column",
       "children": []
      },
@@ -3026,7 +3090,7 @@
     "title": "A course",
     "studio": {
      "body": {
-      "id": "bp-162",
+      "id": "bp-167",
       "type": "column",
       "children": []
      },
@@ -3041,7 +3105,7 @@
     "title": "A bundle",
     "studio": {
      "body": {
-      "id": "bp-163",
+      "id": "bp-168",
       "type": "column",
       "children": []
      },
@@ -3056,7 +3120,7 @@
     "title": "A lesson",
     "studio": {
      "body": {
-      "id": "bp-164",
+      "id": "bp-169",
       "type": "column",
       "children": []
      },
@@ -3071,7 +3135,7 @@
     "title": "A quiz",
     "studio": {
      "body": {
-      "id": "bp-165",
+      "id": "bp-170",
       "type": "column",
       "children": []
      },
@@ -3086,7 +3150,7 @@
     "title": "An assignment",
     "studio": {
      "body": {
-      "id": "bp-166",
+      "id": "bp-171",
       "type": "column",
       "children": []
      },
@@ -3101,7 +3165,7 @@
     "title": "A live session",
     "studio": {
      "body": {
-      "id": "bp-167",
+      "id": "bp-172",
       "type": "column",
       "children": []
      },
@@ -3116,7 +3180,7 @@
     "title": "A question",
     "studio": {
      "body": {
-      "id": "bp-168",
+      "id": "bp-173",
       "type": "column",
       "children": []
      },
@@ -3155,7 +3219,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-169",
+      "id": "bp-174",
       "type": "column",
       "children": []
      },
@@ -3170,7 +3234,7 @@
     "title": "A learning path",
     "studio": {
      "body": {
-      "id": "bp-170",
+      "id": "bp-175",
       "type": "column",
       "children": []
      },
@@ -3209,7 +3273,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-171",
+      "id": "bp-176",
       "type": "column",
       "children": []
      },
@@ -3248,7 +3312,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-172",
+      "id": "bp-177",
       "type": "column",
       "children": []
      },
@@ -3287,7 +3351,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-173",
+      "id": "bp-178",
       "type": "column",
       "children": []
      },
@@ -3326,7 +3390,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-174",
+      "id": "bp-179",
       "type": "column",
       "children": []
      },
@@ -3365,7 +3429,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-175",
+      "id": "bp-180",
       "type": "column",
       "children": []
      },
@@ -3404,7 +3468,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-176",
+      "id": "bp-181",
       "type": "column",
       "children": []
      },
@@ -3443,7 +3507,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-177",
+      "id": "bp-182",
       "type": "column",
       "children": []
      },
@@ -3482,7 +3546,7 @@
       "dark_color": "#F2F6FA"
      },
      "body": {
-      "id": "bp-178",
+      "id": "bp-183",
       "type": "column",
       "children": []
      },
@@ -3522,7 +3586,7 @@
      "background": "#F4F7FA",
      "dark_background": "#061B30",
      "body": {
-      "id": "bp-179",
+      "id": "bp-184",
       "type": "column",
       "padding": {
        "top": 28,
@@ -3532,7 +3596,7 @@
       },
       "children": [
        {
-        "id": "bp-180",
+        "id": "bp-185",
         "type": "column",
         "name": "Mock exam",
         "radius": 20,
@@ -3540,14 +3604,14 @@
         "dark_background": "#0F3C63",
         "children": [
          {
-          "id": "bp-181",
+          "id": "bp-186",
           "type": "image",
           "image_url": "http://localhost:3000/stories/bedo-pro/sim-lab.jpg",
           "width": "fill",
           "height": 200
          },
          {
-          "id": "bp-182",
+          "id": "bp-187",
           "type": "column",
           "padding": {
            "top": 22,
@@ -3557,13 +3621,13 @@
           },
           "children": [
            {
-            "id": "bp-183",
+            "id": "bp-188",
             "type": "row",
             "cross": "center",
             "gap": 12,
             "children": [
              {
-              "id": "bp-184",
+              "id": "bp-189",
               "type": "text",
               "text": "01",
               "font": {
@@ -3574,7 +3638,7 @@
               "color": "#8DB9E0"
              },
              {
-              "id": "bp-185",
+              "id": "bp-190",
               "type": "text",
               "text": "Mock exam · Timed",
               "width": "fill",
@@ -3599,7 +3663,7 @@
             ]
            },
            {
-            "id": "bp-186",
+            "id": "bp-191",
             "type": "text",
             "text": "Timed mock exams with instant results.",
             "margin": {
@@ -3622,7 +3686,7 @@
             }
            },
            {
-            "id": "bp-187",
+            "id": "bp-192",
             "type": "text",
             "text": "Practise under exam conditions, answer within the time limit and review your results straight away.",
             "margin": {
@@ -3644,7 +3708,7 @@
             }
            },
            {
-            "id": "bp-188",
+            "id": "bp-193",
             "type": "button",
             "text": "Start a mock exam",
             "width": "fill",
@@ -3683,7 +3747,7 @@
         ]
        },
        {
-        "id": "bp-189",
+        "id": "bp-194",
         "type": "column",
         "name": "My past results",
         "radius": 20,
@@ -3698,7 +3762,7 @@
         "shadow": "soft",
         "children": [
          {
-          "id": "bp-190",
+          "id": "bp-195",
           "type": "row",
           "name": "My past results",
           "cross": "center",
@@ -3716,7 +3780,7 @@
           },
           "children": [
            {
-            "id": "bp-191",
+            "id": "bp-196",
             "type": "icon",
             "icon": "history",
             "icon_size": 20,
@@ -3729,13 +3793,13 @@
             "height": 36
            },
            {
-            "id": "bp-192",
+            "id": "bp-197",
             "type": "column",
             "width": "fill",
             "gap": 2,
             "children": [
              {
-              "id": "bp-193",
+              "id": "bp-198",
               "type": "text",
               "text": "My past results",
               "font": {
@@ -3756,7 +3820,7 @@
               }
              },
              {
-              "id": "bp-194",
+              "id": "bp-199",
               "type": "text",
               "text": "Your previous attempts, saved.",
               "max_lines": 1,
@@ -3779,7 +3843,7 @@
             ]
            },
            {
-            "id": "bp-195",
+            "id": "bp-200",
             "type": "text",
             "text": "02",
             "font": {
@@ -3791,7 +3855,7 @@
             "dark_color": "#A9BBD0"
            },
            {
-            "id": "bp-196",
+            "id": "bp-201",
             "type": "icon",
             "icon": "chevron_right",
             "icon_size": 22,
@@ -3801,7 +3865,7 @@
           ]
          },
          {
-          "id": "bp-197",
+          "id": "bp-202",
           "type": "divider",
           "height": 1,
           "background": "#E3E8EF",
@@ -3811,7 +3875,7 @@
           }
          },
          {
-          "id": "bp-198",
+          "id": "bp-203",
           "type": "row",
           "name": "ID verification",
           "cross": "center",
@@ -3829,7 +3893,7 @@
           },
           "children": [
            {
-            "id": "bp-199",
+            "id": "bp-204",
             "type": "icon",
             "icon": "verified_user",
             "icon_size": 20,
@@ -3842,13 +3906,13 @@
             "height": 36
            },
            {
-            "id": "bp-200",
+            "id": "bp-205",
             "type": "column",
             "width": "fill",
             "gap": 2,
             "children": [
              {
-              "id": "bp-201",
+              "id": "bp-206",
               "type": "text",
               "text": "ID verification",
               "font": {
@@ -3869,7 +3933,7 @@
               }
              },
              {
-              "id": "bp-202",
+              "id": "bp-207",
               "type": "text",
               "text": "On the verification portal.",
               "max_lines": 1,
@@ -3892,7 +3956,7 @@
             ]
            },
            {
-            "id": "bp-203",
+            "id": "bp-208",
             "type": "text",
             "text": "03",
             "font": {
@@ -3904,7 +3968,7 @@
             "dark_color": "#A9BBD0"
            },
            {
-            "id": "bp-204",
+            "id": "bp-209",
             "type": "icon",
             "icon": "chevron_right",
             "icon_size": 22,
@@ -3916,7 +3980,7 @@
         ]
        },
        {
-        "id": "bp-205",
+        "id": "bp-210",
         "type": "column",
         "name": "Free lectures",
         "radius": 20,
@@ -3936,14 +4000,14 @@
         "shadow": "soft",
         "children": [
          {
-          "id": "bp-206",
+          "id": "bp-211",
           "type": "image",
           "image_url": "http://localhost:3000/stories/bedo-pro/class.jpg",
           "width": "fill",
           "height": 150
          },
          {
-          "id": "bp-207",
+          "id": "bp-212",
           "type": "row",
           "cross": "start",
           "gap": 12,
@@ -3955,7 +4019,7 @@
           },
           "children": [
            {
-            "id": "bp-208",
+            "id": "bp-213",
             "type": "text",
             "text": "04",
             "font": {
@@ -3967,13 +4031,13 @@
             "dark_color": "#8DB9E0"
            },
            {
-            "id": "bp-209",
+            "id": "bp-214",
             "type": "column",
             "width": "fill",
             "gap": 4,
             "children": [
              {
-              "id": "bp-210",
+              "id": "bp-215",
               "type": "text",
               "text": "Free lectures",
               "font": {
@@ -3994,7 +4058,7 @@
               }
              },
              {
-              "id": "bp-211",
+              "id": "bp-216",
               "type": "text",
               "text": "Free recorded lectures from our tutors — a taste of how we teach.",
               "font": {
@@ -4016,7 +4080,7 @@
             ]
            },
            {
-            "id": "bp-212",
+            "id": "bp-217",
             "type": "icon",
             "icon": "arrow_outward",
             "mirror": true,
@@ -4029,7 +4093,7 @@
         ]
        },
        {
-        "id": "bp-213",
+        "id": "bp-218",
         "type": "row",
         "cross": "center",
         "gap": 8,
@@ -4038,7 +4102,7 @@
         },
         "children": [
          {
-          "id": "bp-214",
+          "id": "bp-219",
           "type": "icon",
           "icon": "lock",
           "icon_size": 18,
@@ -4046,7 +4110,7 @@
           "dark_color": "#A9BBD0"
          },
          {
-          "id": "bp-215",
+          "id": "bp-220",
           "type": "text",
           "text": "You stay signed in to the academy.",
           "width": "fill",

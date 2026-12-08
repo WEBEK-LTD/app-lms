@@ -2591,6 +2591,10 @@ String? studioOwnText(StudioNode node, StudioScope scope) {
         null => '',
       },
       StudioBind.wasPrice => entry.sale?.wasFormatted ?? '',
+      // 258 B Its category's name; "Enrolled" when the student is.
+      StudioBind.tag => entry.tag ?? '',
+      StudioBind.enrolled => entry.enrolled ? currentL10n.enrolled : '',
+      StudioBind.line => entry.line ?? '',
     };
   }
   return node.text;

@@ -399,9 +399,39 @@ export function bedoHome(ctx: SectionContext): StudioPage {
             type: "column",
             width: 214,
             children: [
-              { id: id(), type: "image", bind: "image", width: "fill", height: 230, radius: 16 },
+              // 258 B Its photo with its part's tag at the top start and the red tick when the student is enrolled (custom-apps/bedo-pro Postcard).
+              {
+                id: id(),
+                type: "stack",
+                cross: "start",
+                children: [
+                  { id: id(), type: "image", bind: "image", width: "fill", height: 230, radius: 16 },
+                  {
+                    id: id(),
+                    type: "row",
+                    width: "fill",
+                    align: "between",
+                    cross: "start",
+                    padding: pad(12, 12),
+                    children: [
+                      {
+                        id: id(),
+                        type: "row",
+                        bind: "tag",
+                        width: "hug",
+                        radius: 10,
+                        background: C.navy,
+                        padding: pad(6, 10),
+                        children: [{ id: id(), type: "text", bind: "tag", max_lines: 1, font: { size: 11, weight: 800, letter_spacing: 1.6, line_height: 1.2, uppercase: true }, color: "#FFFFFF" }],
+                      },
+                      { id: id(), type: "icon", bind: "enrolled", icon: "check", icon_size: 18, color: "#FFFFFF", background: C.red, radius: 15, width: 30, height: 30 },
+                    ],
+                  },
+                ],
+              },
               { id: id(), type: "text", bind: "title", max_lines: 2, margin: { top: 14 }, font: { size: 17, weight: 700, line_height: 1.25, letter_spacing: -0.25 }, color: C.ink, dark_color: C.nightInk },
-              { id: id(), type: "text", bind: "subtitle", max_lines: 1, margin: { top: 4 }, font: { size: 13, weight: 500, line_height: 1.45 }, color: C.muted, dark_color: C.nightMuted },
+              // 258 B Its format under its name (Onsite · 1.5 days), as the academy's app.
+              { id: id(), type: "text", bind: "line", max_lines: 1, margin: { top: 4 }, font: { size: 13, weight: 500, line_height: 1.45 }, color: C.muted, dark_color: C.nightMuted },
             ],
           },
         },

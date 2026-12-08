@@ -89,9 +89,26 @@ List<Map<String, dynamic>> _courses(bool arabic) => [
       'badge': null,
       'rating': rating,
       'favorited': false,
+      // 258 B Its part and whether the student is enrolled, as the
+      // custom app's demo has them.
+      'tag': id == 106
+          ? (arabic ? 'الجزء الأول' : 'Part 1')
+          : (arabic ? 'الجزء الثاني' : 'Part 2'),
+      'enrolled': id == 101 || id == 103 || id == 106,
+      'line': _lines[id]![arabic ? 1 : 0],
       'action': {'type': 'course', 'course_id': id},
     },
 ];
+
+/// 258 B Each course's format, as the custom app's demo has it.
+const _lines = {
+  101: ['Onsite · Melbourne & Parramatta', 'حضوري · ملبورن وباراماتا'],
+  102: ['Onsite · 1.5 days', 'حضوري · يوم ونصف'],
+  103: ['Online · live on Zoom', 'عبر الإنترنت · مباشر على Zoom'],
+  104: ['Online · live demos', 'عبر الإنترنت · عروض مباشرة'],
+  105: ['Onsite · supervised', 'حضوري · تحت الإشراف'],
+  106: ['Part 1 · Foundations', 'الجزء الأول · الأساسيات'],
+};
 
 /// The page's lists with the academy's courses.
 Object? _withCourses(Object? json, bool arabic) => switch (json) {

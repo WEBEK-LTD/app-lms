@@ -17950,7 +17950,7 @@ components:
         source: { $ref: '#/components/schemas/ItemSource' }
         layout: { type: string, enum: [list, grid, carousel], default: grid, description: "For `items`." }
         card: { $ref: '#/components/schemas/StudioNode', description: "For `items`: the card drawn for each entry, its elements' `bind` filled from the entry. Missing, the app's own card." }
-        bind: { type: [string, 'null'], enum: [title, subtitle, image, price, badge, rating, sale, was_price, null], description: "Inside an `items` card: this element's text (or a picture's address) comes from the entry. 128.8 `rating`: the element's own `text`, a star drawn as an icon and the entry's `rating` with one decimal; nothing when the entry has none. 131 `sale`: the entry's share off (\"−20%\"), `was_price` its price before the sale struck through, and `price` its sale price; nothing when it isn't on sale (`Item.sale`)." }
+        bind: { type: [string, 'null'], enum: [title, subtitle, image, price, badge, rating, sale, was_price, tag, enrolled, line, null], description: "Inside an `items` card: this element's text (or a picture's address) comes from the entry. 258 B `tag` the entry's first category (a course's PART 2), `enrolled` the word Enrolled when the student is: an element bound to either (a pill, a tick) shows only when the entry has it; `line` a course's short line (its format). 128.8 `rating`: the element's own `text`, a star drawn as an icon and the entry's `rating` with one decimal; nothing when the entry has none. 131 `sale`: the entry's share off (\"−20%\"), `was_price` its price before the sale struck through, and `price` its sale price; nothing when it isn't on sale (`Item.sale`)." }
         flash_sale:
           type: [object, 'null']
           description: |
@@ -18787,6 +18787,9 @@ components:
         price: { $ref: '#/components/schemas/ItemPrice' }
         badge: { type: [string, 'null'], example: Negotiable }
         rating: { type: [number, 'null'], minimum: 0, maximum: 5, description: "128.8 A course's average rating, for a card's `rating` element; null or missing without one.", example: 4.9 }
+        tag: { type: [string, 'null'], description: "258 B A course's first category, for a card's `tag` element; null or missing without one.", example: Part 2 }
+        enrolled: { type: boolean, description: "258 B Whether the student is enrolled in the course, for a card's `enrolled` element." }
+        line: { type: [string, 'null'], description: "258 B A course's short line under its name (its format, `CourseSummary.subtitle`), for a card's `line` element; null or missing without one.", example: Onsite · 1.5 days }
         sale: { $ref: '#/components/schemas/ProductSale' }
         favorited: { type: boolean }
         action: { $ref: '#/components/schemas/Action' }

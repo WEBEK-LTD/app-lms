@@ -92,6 +92,32 @@ void main() {
     );
   });
 
+  test("a list's entry: its part, whether enrolled, its line; binds", () {
+    final item = PageItem.fromJson({
+      'source': 'courses',
+      'id': '101',
+      'title': 'Three-week technical course',
+      'tag': 'Part 2',
+      'enrolled': true,
+      'line': 'Onsite · Melbourne & Parramatta',
+    });
+    expect(item.tag, 'Part 2');
+    expect(item.enrolled, isTrue);
+    expect(item.line, 'Onsite · Melbourne & Parramatta');
+    final old = PageItem.fromJson({
+      'source': 'courses',
+      'id': '1',
+      'title': 'Old',
+    });
+    expect([old.tag, old.enrolled, old.line], [null, false, null]);
+    for (final bind in ['tag', 'enrolled', 'line']) {
+      expect(
+        StudioNode.tryParse({'id': 'n', 'type': 'text', 'bind': bind})!.bind,
+        StudioBind.values.byName(bind),
+      );
+    }
+  });
+
   testWidgets('the contact sheet: switch, lead, postcards with tags and '
       'ticks; a part on the switch narrows it', (tester) async {
     final api = _SheetApi();

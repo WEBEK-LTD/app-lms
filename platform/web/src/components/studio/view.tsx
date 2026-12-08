@@ -1333,7 +1333,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         {shown.map((entry, i) =>
           n.card ? (
             <span key={entry.id} style={layout === "carousel" ? { flex: "0 0 60%" } : quickAdd ? { display: "flex", flexDirection: "column" } : undefined}>
-              <CardOf {...p} node={n.card} entry={{ id: entry.id, title: entry.title, price: entry.price ?? "", subtitle: entry.subtitle ?? "", imageUrl: entry.imageUrl ?? null, badge: entry.badge ?? "", rating: entry.rating ?? null, sale: entry.sale ?? null }} />
+              <CardOf {...p} node={n.card} entry={{ id: entry.id, title: entry.title, price: entry.price ?? "", subtitle: entry.subtitle ?? "", imageUrl: entry.imageUrl ?? null, badge: entry.badge ?? "", rating: entry.rating ?? null, sale: entry.sale ?? null, tag: entry.tag ?? null, enrolled: entry.enrolled === true, line: entry.line ?? null }} />
               {quickAdd ? addButton : null}
             </span>
           ) : (
@@ -1386,7 +1386,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
 }
 
 /** An items element's card for one entry: its bound elements show the entry. */
-function CardOf(props: ViewProps & { node: StudioNode; entry: { id: string; title: string; price: string; subtitle: string; imageUrl: string | null; badge: string; rating?: number | null; sale?: PickableEntry["sale"] } }) {
+function CardOf(props: ViewProps & { node: StudioNode; entry: { id: string; title: string; price: string; subtitle: string; imageUrl: string | null; badge: string; rating?: number | null; sale?: PickableEntry["sale"]; tag?: string | null; enrolled?: boolean; line?: string | null } }) {
   const { entry } = props;
   // 131 A product's sale: the share off and its price before it; nothing when it isn't on sale.
   const sale = (node: StudioNode): string => (node.bind === "sale" ? (entry.sale ? `−${entry.sale.percentOff}%` : "") : entry.sale ? entry.sale.was : "");
@@ -1405,7 +1405,20 @@ function CardOf(props: ViewProps & { node: StudioNode; entry: { id: string; titl
               ? rating(node)
               : node.bind === "sale" || node.bind === "was_price"
                 ? sale(node)
-                : null;
+                : // 258 B Its category; "Enrolled" when the student is (an element bound to either shows only then).
+                  node.bind === "tag"
+                  ? (entry.tag ?? "")
+                  : node.bind === "line"
+                    ? (entry.line ?? "")
+                  : node.bind === "enrolled"
+                    ? entry.enrolled
+                      ? props.lang === "ar"
+                        ? "مسجّل"
+                        : props.lang === "tr"
+                          ? "Kayıtlı"
+                          : "Enrolled"
+                      : ""
+                    : null;
   const fill = (node: StudioNode): StudioNode => ({
     ...node,
     ...(bound(node) !== null ? { text: bound(node)!, translations: undefined } : {}),
