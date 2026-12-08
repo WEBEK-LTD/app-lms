@@ -2179,6 +2179,16 @@ function parseNode(ctx: Context, where: string, value: unknown, state: { count: 
       // 130.18 This week's days under a streak.
       if (oneOf(STUDIO_LEARNING_DAYS, l.days)) node.learning.days = l.days;
       else if (l.days !== undefined && l.days !== null) bad("choose how this week's days are drawn from the list.");
+      // 258 The plate's kicker and the ticket's day, and the ticket's stub, by day and by night.
+      for (const [key, what] of [
+        ["accent", "the card's accent"],
+        ["dark_accent", "the card's dark accent"],
+        ["tint", "the ticket's stub colour"],
+        ["dark_tint", "the ticket's dark stub colour"],
+      ] as const) {
+        const colour = optionalColor(c, where, l[key], what);
+        if (colour) node.learning[key] = colour;
+      }
       break;
     }
     case "live_status": {

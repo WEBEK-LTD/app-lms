@@ -1535,6 +1535,13 @@ class Block_Resolver {
 				if ( in_array( $days, array( 'letters', 'pills' ), true ) ) {
 					$node['learning']['days'] = $days;
 				}
+				// 258 The plate's kicker and the ticket's day, and the ticket's stub, by day and by night.
+				foreach ( array( 'accent', 'dark_accent', 'tint', 'dark_tint' ) as $field ) {
+					$colour = self::hex( $raw['learning'][ $field ] ?? null );
+					if ( null !== $colour ) {
+						$node['learning'][ $field ] = $colour;
+					}
+				}
 				break;
 			case 'live_status':
 				// 128.10 The person's order on its way (food delivery and marketplaces: the app shows nothing without one).

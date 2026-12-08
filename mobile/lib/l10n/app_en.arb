@@ -14485,5 +14485,30 @@
         "type": "int"
       }
     }
+  },
+  "learningNextShort": "Next · {title}",
+  "@learningNextShort": {
+    "description": "258 The course on its plate: the next lesson.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "learningDoneOf": "{done} of {total} done",
+  "@learningDoneOf": {
+    "description": "258 The course on its plate: how many of its lessons are done.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "learningResumeShort": "Resume",
+  "@learningResumeShort": {
+    "description": "258 The course on its plate: its button, when the element has no words of its own."
   }
 }

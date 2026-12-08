@@ -364,15 +364,28 @@
         "id": "bp-2",
         "type": "learning",
         "name": "Pick up where you left off.",
+        "title": "Pick up where you left off.",
+        "text": "Resume",
         "learning": {
          "section": "continue",
-         "style": "panel"
+         "style": "panel",
+         "accent": "#8DB9E0"
         },
         "visibility": "signed_in",
         "radius": 20,
         "background": "#0A2A47",
         "dark_background": "#0F3C63",
-        "color": "#FFFFFF"
+        "color": "#FFFFFF",
+        "translations": {
+         "ar": {
+          "text": "متابعة",
+          "title": "تابع من حيث توقفت."
+         },
+         "tr": {
+          "text": "Devam et",
+          "title": "Kaldığın yerden devam et."
+         }
+        }
        },
        {
         "id": "bp-3",
@@ -487,9 +500,14 @@
         "id": "bp-8",
         "type": "learning",
         "name": "Live sessions",
+        "title": "Live sessions",
         "learning": {
          "section": "live",
-         "style": "panel"
+         "style": "panel",
+         "accent": "#C41C26",
+         "dark_accent": "#FF6B73",
+         "tint": "#FBE9EA",
+         "dark_tint": "#3A1A24"
         },
         "visibility": "signed_in",
         "radius": 16,
@@ -500,7 +518,15 @@
         "dark_background": "#0C2742",
         "border_color": "#E3E8EF",
         "dark_border_color": "#1A3D5E",
-        "border_width": 1
+        "border_width": 1,
+        "translations": {
+         "ar": {
+          "title": "الجلسات المباشرة"
+         },
+         "tr": {
+          "title": "Canlı oturumlar"
+         }
+        }
        },
        {
         "id": "bp-9",

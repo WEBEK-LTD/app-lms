@@ -20947,6 +20947,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 member} other{{count} members}}'**
   String communityMembers(int count);
+
+  /// 258 The course on its plate: the next lesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Next · {title}'**
+  String learningNextShort(String title);
+
+  /// 258 The course on its plate: how many of its lessons are done.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String learningDoneOf(int done, int total);
+
+  /// 258 The course on its plate: its button, when the element has no words of its own.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get learningResumeShort;
 }
 
 class _AppLocalizationsDelegate

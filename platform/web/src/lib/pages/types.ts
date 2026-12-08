@@ -1100,6 +1100,15 @@ export interface StudioLearning {
   style?: (typeof STUDIO_LEARNING_STYLES)[number];
   /** 130.18 For `streak`: this week's days under it; missing, none (the card look keeps its bars). */
   days?: (typeof STUDIO_LEARNING_DAYS)[number];
+  /**
+   * 258 For `panel`: the kicker's colour over the plate (`continue`), the day's on the ticket's stub (`live`), by day
+   * and by night; missing, the app's second colour.
+   */
+  accent?: string;
+  dark_accent?: string;
+  /** 258 For `panel` `live`: the ticket's stub, by day and by night; missing, the accent lightened. */
+  tint?: string;
+  dark_tint?: string;
 }
 
 /**

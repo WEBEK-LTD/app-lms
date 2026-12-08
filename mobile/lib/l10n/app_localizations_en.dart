@@ -13088,4 +13088,17 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String learningNextShort(String title) {
+    return 'Next · $title';
+  }
+
+  @override
+  String learningDoneOf(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String get learningResumeShort => 'Resume';
 }

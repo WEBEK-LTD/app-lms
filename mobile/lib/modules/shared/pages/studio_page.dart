@@ -1943,6 +1943,18 @@ class StudioNodeView extends ConsumerWidget {
                 ? (node.darkBackground ?? node.background)
                 : node.background,
           ),
+          // 258 The panel's button words and colours.
+          button: node.text,
+          accent: parseHexColor(
+            scope.dark
+                ? (node.learningDarkAccent ?? node.learningAccent)
+                : node.learningAccent,
+          ),
+          tint: parseHexColor(
+            scope.dark
+                ? (node.learningDarkTint ?? node.learningTint)
+                : node.learningTint,
+          ),
         );
       case StudioNodeType.liveStatus:
         final source = node.liveStatus;

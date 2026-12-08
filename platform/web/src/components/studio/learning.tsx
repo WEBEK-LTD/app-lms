@@ -208,34 +208,37 @@ const GOLD_LIGHT = "#E7C982";
  * the kicker, name, next lesson, a line and a button in the app's second colour; the live class as a ticket with its
  * day on a tinted stub. As the app draws them (mobile/lib/modules/lms/home/learning_panel.dart).
  */
-function PanelCard({ section, dark, color, words, title, accent }: { section: string; dark: boolean; color: string | null; words: LearningWords; title: string | null; accent: string }) {
+function PanelCard({ node, section, dark, color, words, title, accent }: { node: StudioNode; section: string; dark: boolean; color: string | null; words: LearningWords; title: string | null; accent: string }) {
   const icon = (name: string, style: CSSProperties) => (
     <span className="material-symbols-rounded" aria-hidden="true" style={{ fontVariationSettings: "'FILL' 1", ...style }}>
       {name}
     </span>
   );
+  const own = (dark ? (node.learning?.dark_accent ?? node.learning?.accent) : node.learning?.accent) ?? null;
   if (section === "continue") {
     const ink = color ?? "#FFFFFF";
+    const plate = (dark ? (node.dark_background ?? node.background) : node.background) ?? "#0A2A47";
     return (
       <div data-studio-learning-panel="continue" style={{ position: "relative", color: ink }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={SAMPLE_PHOTO} alt="" style={{ display: "block", width: "100%", height: 150, objectFit: "cover" }} />
-        <span style={{ position: "absolute", insetInlineStart: 20, top: 112, width: 76, height: 76, borderRadius: 38, padding: 6, background: "inherit", display: "flex" }}>
-          <span style={{ flex: 1, borderRadius: "50%", background: `conic-gradient(${accent} 0 61%, rgba(255,255,255,.14) 61% 100%)`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <span style={{ width: 54, height: 54, borderRadius: 27, background: "rgba(0,0,0,.25)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, fontWeight: 800 }}>61%</span>
+        <span style={{ position: "absolute", insetInlineStart: 20, top: 112, width: 76, height: 76, borderRadius: 38, padding: 6, background: plate, display: "flex" }}>
+          <span style={{ flex: 1, borderRadius: "50%", background: `conic-gradient(${accent} 0 42%, rgba(255,255,255,.14) 42% 100%)`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <span style={{ width: 54, height: 54, borderRadius: 27, background: plate, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17, fontWeight: 700 }}>42%</span>
           </span>
         </span>
         <div style={{ padding: "50px 20px 20px" }}>
-          <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 1.4, opacity: 0.72, textTransform: "uppercase" }}>{words.ringKicker ?? LEARNING_WORDS_EN.ringKicker}</div>
-          <div style={{ fontSize: 21, lineHeight: 1.15, fontWeight: 800, marginTop: 8 }}>{title ?? words.photoCourse ?? LEARNING_WORDS_EN.photoCourse}</div>
+          <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 1.6, textTransform: "uppercase", color: own ?? accent }}>{title ?? words.ringKicker ?? LEARNING_WORDS_EN.ringKicker}</div>
+          <div style={{ fontSize: 23, lineHeight: 1.14, fontWeight: 700, letterSpacing: -0.6, marginTop: 8 }}>{words.photoCourse ?? LEARNING_WORDS_EN.photoCourse}</div>
+          <div style={{ fontSize: 13, fontWeight: 500, opacity: 0.72, marginTop: 6 }}>{words.ringLine ?? LEARNING_WORDS_EN.ringLine}</div>
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 16 }}>
-            <span style={{ flex: 1, height: 3, borderRadius: 2, background: "rgba(255,255,255,.14)" }}>
-              <i style={{ display: "block", width: "61%", height: 3, borderRadius: 2, background: accent }} />
+            <span style={{ flex: 1, height: 3, borderRadius: 3, background: "rgba(255,255,255,.14)" }}>
+              <i style={{ display: "block", width: "42%", height: 3, borderRadius: 3, background: accent }} />
             </span>
             <span style={{ fontSize: 12, opacity: 0.72 }}>{words.ringChip ?? LEARNING_WORDS_EN.ringChip}</span>
           </div>
-          <div style={{ marginTop: 16, height: 52, borderRadius: 14, background: accent, color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontSize: 16, fontWeight: 800 }}>
-            {words.ringResume ?? LEARNING_WORDS_EN.ringResume}
+          <div style={{ marginTop: 16, height: 56, borderRadius: 14, background: accent, color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", gap: 10, fontSize: 15.5, fontWeight: 700 }}>
+            {node.text || (words.ringResume ?? LEARNING_WORDS_EN.ringResume)}
             {icon("play_arrow", { fontSize: 20 })}
           </div>
         </div>
@@ -243,20 +246,23 @@ function PanelCard({ section, dark, color, words, title, accent }: { section: st
     );
   }
   if (section === "live") {
-    const ink = color ?? (dark ? "#F2F6FA" : "#0E1B2C");
+    const ink = color ?? (dark ? "#F2F6FA" : "#0A2A47");
+    const day = own ?? accent;
+    const stub = (dark ? (node.learning?.dark_tint ?? node.learning?.tint) : node.learning?.tint) ?? `color-mix(in srgb, ${day} 10%, transparent)`;
     return (
       <div data-studio-learning-panel="live" style={{ display: "flex", alignItems: "stretch", color: ink }}>
-        <span style={{ width: 78, background: `color-mix(in srgb, ${accent} 10%, transparent)`, color: accent, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+        <span style={{ width: 78, background: stub, color: day, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
           <b style={{ fontSize: 30, lineHeight: 1 }}>12</b>
-          <b style={{ fontSize: 11, letterSpacing: 1.2, marginTop: 4 }}>NOV</b>
+          <b style={{ fontSize: 11, letterSpacing: 1.6, marginTop: 2 }}>NOV</b>
         </span>
         <span style={{ borderInlineStart: "1px dashed rgba(127,127,127,.35)" }} />
         <div style={{ flex: 1, padding: 16 }}>
-          <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 1.2, opacity: 0.62, display: "flex", alignItems: "center", gap: 6 }}>
+          <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 1.6, opacity: 0.62, display: "flex", alignItems: "center", gap: 6, textTransform: "uppercase" }}>
             <span style={{ width: 7, height: 7, borderRadius: 4, background: accent }} />
-            {title ?? words.liveAt ?? LEARNING_WORDS_EN.liveAt}
+            {(title ?? words.live) + " · 19:30"}
           </div>
-          <div style={{ fontSize: 17, fontWeight: 800, marginTop: 6 }}>{words.sampleLive}</div>
+          <div style={{ fontSize: 17, fontWeight: 700, marginTop: 6 }}>{words.sampleLive}</div>
+          <div style={{ fontSize: 13, opacity: 0.62, marginTop: 2 }}>{words.photoCourse ?? LEARNING_WORDS_EN.photoCourse}</div>
         </div>
         <span style={{ display: "flex", alignItems: "center", paddingInlineEnd: 16, color: accent }}>{icon("videocam", { fontSize: 24 })}</span>
       </div>
@@ -269,7 +275,7 @@ export function LearningCard({ node, dark, color, words, title, accent }: { node
   const section = node.learning?.section ?? "continue";
   // 258 The panel: the course on a plate, the live class as a ticket; its other cards as on a photo.
   if (node.learning?.style === "panel") {
-    const panel = PanelCard({ section, dark, color, words, title, accent: accent ?? "#FF5A1F" });
+    const panel = PanelCard({ node, section, dark, color, words, title, accent: accent ?? "#FF5A1F" });
     if (panel) return panel;
   }
   // 130.18 The ring: the course they are taking in a gold ring; its other cards as on a photo.

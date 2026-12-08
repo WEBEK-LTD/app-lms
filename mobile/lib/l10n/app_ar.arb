@@ -3472,5 +3472,8 @@
   "noNotificationsMessageCommunity": "ستظهر هنا الردود والإجابات والرسائل وأخبار المجتمع.",
   "communityAnswers": "{count, plural, =0{لا إجابات} =1{إجابة واحدة} =2{إجابتان} few{{count} إجابات} many{{count} إجابة} other{{count} إجابة}}",
   "communityComments": "{count, plural, =0{لا تعليقات} =1{تعليق واحد} =2{تعليقان} few{{count} تعليقات} many{{count} تعليقًا} other{{count} تعليق}}",
-  "communityMembers": "{count, plural, =0{لا أعضاء} =1{عضو واحد} =2{عضوان} few{{count} أعضاء} many{{count} عضوًا} other{{count} عضو}}"
+  "communityMembers": "{count, plural, =0{لا أعضاء} =1{عضو واحد} =2{عضوان} few{{count} أعضاء} many{{count} عضوًا} other{{count} عضو}}",
+  "learningNextShort": "التالي · {title}",
+  "learningDoneOf": "{done} من {total} مكتمل",
+  "learningResumeShort": "متابعة"
 }

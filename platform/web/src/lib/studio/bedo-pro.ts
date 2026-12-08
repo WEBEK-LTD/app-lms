@@ -177,7 +177,9 @@ export function bedoHome(ctx: SectionContext): StudioPage {
           id: id(),
           type: "learning",
           name: w("bpContinue"),
-          learning: { section: "continue", style: "panel" },
+          title: w("bpContinue"),
+          text: w("bpResume"),
+          learning: { section: "continue", style: "panel", accent: C.skyOnNavy },
           visibility: "signed_in",
           radius: 20,
           background: C.navy,
@@ -218,7 +220,7 @@ export function bedoHome(ctx: SectionContext): StudioPage {
           ],
         },
         // The next live session with the lecturers.
-        { id: id(), type: "learning", name: w("bpLive"), learning: { section: "live", style: "panel" }, visibility: "signed_in", radius: 16, margin: { top: 12 }, ...card },
+        { id: id(), type: "learning", name: w("bpLive"), title: w("bpLive"), learning: { section: "live", style: "panel", accent: C.redText, dark_accent: C.nightRed, tint: "#FBE9EA", dark_tint: "#3A1A24" }, visibility: "signed_in", radius: 16, margin: { top: 12 }, ...card },
         // The program in its two parts.
         head("bpProgram", "bpOneProgram"),
         { id: id(), type: "row", name: w("bpOneProgram"), gap: 12, cross: "stretch", children: [part("1", "bpPart1Kind", "bpPart1", "bpPart1Line", false), part("2", "bpPart2Kind", "bpPart2", "bpPart2Line", true)] },

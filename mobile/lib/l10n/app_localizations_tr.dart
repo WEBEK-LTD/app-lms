@@ -12967,4 +12967,17 @@ class AppLocalizationsTr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String learningNextShort(String title) {
+    return 'Sıradaki · $title';
+  }
+
+  @override
+  String learningDoneOf(int done, int total) {
+    return '$total dersten $done tamamlandı';
+  }
+
+  @override
+  String get learningResumeShort => 'Devam et';
 }

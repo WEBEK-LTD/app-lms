@@ -13872,4 +13872,18 @@ class OverlayLocalizations extends AppLocalizations {
   String communityMembers(int count) =>
       overlay.format('communityMembers', {'count': count}) ??
       base.communityMembers(count);
+
+  @override
+  String learningNextShort(String title) =>
+      overlay.format('learningNextShort', {'title': title}) ??
+      base.learningNextShort(title);
+
+  @override
+  String learningDoneOf(int done, int total) =>
+      overlay.format('learningDoneOf', {'done': done, 'total': total}) ??
+      base.learningDoneOf(done, total);
+
+  @override
+  String get learningResumeShort =>
+      overlay.text('learningResumeShort') ?? base.learningResumeShort;
 }

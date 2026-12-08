@@ -13490,4 +13490,17 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String learningNextShort(String title) {
+    return 'التالي · $title';
+  }
+
+  @override
+  String learningDoneOf(int done, int total) {
+    return '$done من $total مكتمل';
+  }
+
+  @override
+  String get learningResumeShort => 'متابعة';
 }

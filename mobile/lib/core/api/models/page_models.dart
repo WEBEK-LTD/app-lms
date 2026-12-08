@@ -2362,6 +2362,13 @@ enum StudioLearningSection { continueCourse, streak, live, week }
 /// class as a ticket with its day on a tinted stub.
 enum StudioLearningStyle { card, photo, ring, panel }
 
+/// 258 One of a `learning` card's own colours, when it has it.
+String? _learningColour(Json json, String key) {
+  final learning = json['learning'];
+  final value = learning is Map ? learning[key] : null;
+  return value is String && value.isNotEmpty ? value : null;
+}
+
 StudioLearningStyle studioLearningStyle(Object? value) => switch (value) {
   'photo' => StudioLearningStyle.photo,
   'ring' => StudioLearningStyle.ring,
@@ -2974,6 +2981,10 @@ class StudioNode {
     this.school,
     this.learningStyle = StudioLearningStyle.card,
     this.learningDays = StudioLearningDays.none,
+    this.learningAccent,
+    this.learningDarkAccent,
+    this.learningTint,
+    this.learningDarkTint,
     // 129 Premium motion & media.
     this.kenBurns = false,
     this.monoTone = false,
@@ -3168,6 +3179,10 @@ class StudioNode {
         learningDays: json['learning'] is Map
             ? studioLearningDays((json['learning'] as Map)['days'])
             : StudioLearningDays.none,
+        learningAccent: _learningColour(json, 'accent'),
+        learningDarkAccent: _learningColour(json, 'dark_accent'),
+        learningTint: _learningColour(json, 'tint'),
+        learningDarkTint: _learningColour(json, 'dark_tint'),
         // 129.11–129.20 A premium element's list and options; a layout's
         // premium card style.
         entries: StudioEntry.listFrom(json['entries']),
@@ -3623,6 +3638,13 @@ class StudioNode {
 
   /// 130.18 The week's days under a streak.
   final StudioLearningDays learningDays;
+
+  /// 258 For the `panel` look: the plate's kicker and the ticket's day
+  /// (`accent`), and the ticket's stub (`tint`), by day and by night (#RRGGBB).
+  final String? learningAccent;
+  final String? learningDarkAccent;
+  final String? learningTint;
+  final String? learningDarkTint;
 
   /// 129.11–129.20 A premium element's list (its quotes, plans, numbers,
   /// bars, steps or tiles) and its options.

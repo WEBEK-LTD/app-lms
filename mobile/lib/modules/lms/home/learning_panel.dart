@@ -9,18 +9,48 @@ import '../../../core/routing/paths.dart';
 import '../../../core/widgets/common.dart';
 import '../navigation.dart';
 
+/// 258 A kicker as the academy's app sets it: capitals in English, tracked;
+/// in Arabic as written, a little larger.
+TextStyle _kicker(BuildContext context, Color color) {
+  final arabic = Localizations.localeOf(context).languageCode == 'ar';
+  return arabic
+      ? TextStyle(
+          fontSize: 12.5,
+          fontWeight: FontWeight.w700,
+          height: 1.3,
+          color: color,
+        )
+      : TextStyle(
+          fontSize: 11,
+          fontWeight: FontWeight.w800,
+          height: 1.2,
+          letterSpacing: 1.6,
+          color: color,
+        );
+}
+
+String _caps(BuildContext context, String text) =>
+    Localizations.localeOf(context).languageCode == 'ar'
+    ? text
+    : text.toUpperCase();
+
 /// 258 `panel`: the course they are taking as its photo over a plate in the
 /// element's own colour (its background), a ring of how far they are half
-/// over the photo's edge, then a kicker, the course's name, the next lesson,
-/// a progress line and a button in the app's second colour that opens the
-/// lesson (the academy's plate in custom-apps/bedo-pro). The words in the
-/// element's text colour (missing, white).
+/// over the photo's edge, then the kicker (the element's `title`, in its
+/// `accent`), the course's name, the next lesson, a line of how far they
+/// are with the lessons done, and a button in the app's second colour (the
+/// element's `text`) that opens the lesson: the academy's plate in
+/// custom-apps/bedo-pro. The words in the element's text colour (missing,
+/// white).
 class PanelContinueCard extends StatelessWidget {
   const PanelContinueCard({
     super.key,
     required this.course,
     this.color,
     this.plate,
+    this.kicker,
+    this.button,
+    this.accent,
   });
 
   final MyCourse course;
@@ -29,21 +59,33 @@ class PanelContinueCard extends StatelessWidget {
   /// The element's own background, for the ring to sit on.
   final Color? plate;
 
+  /// The element's words: the kicker and the button; null, the app's.
+  final String? kicker;
+  final String? button;
+
+  /// The kicker's colour; null, the app's second colour.
+  final Color? accent;
+
   static const _band = 150.0;
   static const _ring = 76.0;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final accent = Theme.of(context).colorScheme.secondary;
-    final onAccent = Theme.of(context).colorScheme.onSecondary;
+    final second = Theme.of(context).colorScheme.secondary;
     final ink = color ?? Colors.white;
-    final soft = ink.withValues(alpha: 0.72);
+    final soft = Color.alphaBlend(
+      ink.withValues(alpha: 0.66),
+      plate ?? const Color(0xFF0A2A47),
+    );
+    final track = ink.withValues(alpha: 0.14);
     final progress = course.progress;
     final total = progress.totalItems < 1 ? 1 : progress.totalItems;
+    final done = progress.completedItems.clamp(0, total);
     final value = (progress.percent / 100).clamp(0.0, 1.0);
     final next = course.nextItem;
     final picture = course.course.imageUrl;
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
     return Semantics(
       button: true,
       label: course.course.title,
@@ -72,13 +114,8 @@ class PanelContinueCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        l10n.continueLearning.toUpperCase(),
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 1.4,
-                          color: soft,
-                        ),
+                        _caps(context, kicker ?? l10n.continueLearning),
+                        style: _kicker(context, accent ?? second),
                       ),
                       const SizedBox(height: 8),
                       Text(
@@ -86,19 +123,25 @@ class PanelContinueCard extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 21,
-                          height: 1.15,
-                          fontWeight: FontWeight.w800,
+                          fontSize: 23,
+                          height: 1.14,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: arabic ? 0 : -0.6,
                           color: ink,
                         ),
                       ),
                       if (next != null) ...[
                         const SizedBox(height: 6),
                         Text(
-                          next.title,
+                          l10n.learningNextShort(next.title),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 13, color: soft),
+                          style: TextStyle(
+                            fontSize: 13,
+                            height: 1.45,
+                            fontWeight: FontWeight.w500,
+                            color: soft,
+                          ),
                         ),
                       ],
                       const SizedBox(height: 16),
@@ -106,50 +149,60 @@ class PanelContinueCard extends StatelessWidget {
                         children: [
                           Expanded(
                             child: ClipRRect(
-                              borderRadius: BorderRadius.circular(2),
+                              borderRadius: BorderRadius.circular(3),
                               child: LinearProgressIndicator(
                                 value: value,
                                 minHeight: 3,
-                                color: accent,
-                                backgroundColor: ink.withValues(alpha: 0.14),
+                                color: second,
+                                backgroundColor: track,
                               ),
                             ),
                           ),
                           const SizedBox(width: 12),
                           Text(
-                            l10n.learningLessonShort(
-                              progress.completedItems.clamp(0, total),
-                              total,
+                            l10n.learningDoneOf(done, total),
+                            style: TextStyle(
+                              fontSize: 12,
+                              height: 1.45,
+                              fontWeight: FontWeight.w500,
+                              color: soft,
                             ),
-                            style: TextStyle(fontSize: 12, color: soft),
                           ),
                         ],
                       ),
                       const SizedBox(height: 16),
                       Container(
                         key: const ValueKey('learning-panel-button'),
-                        height: 52,
+                        height: 56,
+                        padding: const EdgeInsets.symmetric(horizontal: 24),
                         decoration: BoxDecoration(
-                          color: accent,
+                          color: second,
                           borderRadius: BorderRadius.circular(14),
                         ),
                         alignment: Alignment.center,
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Text(
-                              l10n.learningResumeLesson,
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w800,
-                                color: onAccent,
+                            Flexible(
+                              child: Text(
+                                button ?? l10n.learningResumeShort,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 15.5,
+                                  height: 1.2,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: arabic ? 0 : -0.1,
+                                  color: Colors.white,
+                                ),
                               ),
                             ),
-                            const SizedBox(width: 8),
-                            Icon(
+                            const SizedBox(width: 10),
+                            const Icon(
                               Symbols.play_arrow_rounded,
                               size: 20,
-                              color: onAccent,
+                              weight: 500,
+                              color: Colors.white,
                             ),
                           ],
                         ),
@@ -175,15 +228,19 @@ class PanelContinueCard extends StatelessWidget {
                       child: CircularProgressIndicator(
                         value: value,
                         strokeWidth: 5,
-                        color: accent,
-                        backgroundColor: ink.withValues(alpha: 0.14),
+                        strokeCap: StrokeCap.round,
+                        color: second,
+                        backgroundColor: track,
                       ),
                     ),
                     Text(
                       '${progress.percent}%',
                       style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 17,
+                        height: 1,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: arabic ? 0 : -0.77,
+                        fontFeatures: const [FontFeature.tabularFigures()],
                         color: ink,
                       ),
                     ),
@@ -198,27 +255,42 @@ class PanelContinueCard extends StatelessWidget {
   }
 }
 
-/// 258 `panel` for the next live class: its day as a stub tinted in the
-/// app's second colour on the start, a dotted line, then when, what and
-/// which course, and a camera (the academy's ticket in
-/// custom-apps/bedo-pro). On the element's own background.
+/// 258 `panel` for the next live class: its day as a stub on the start
+/// (the element's `tint`; its day in its `accent`), a dotted line, then a
+/// dot, the kicker (the element's `title`) and the time, the class and its
+/// course, and a camera: the academy's ticket in custom-apps/bedo-pro. On
+/// the element's own background.
 class PanelLiveCard extends StatelessWidget {
-  const PanelLiveCard({super.key, required this.live, this.color});
+  const PanelLiveCard({
+    super.key,
+    required this.live,
+    required this.now,
+    this.color,
+    this.kicker,
+    this.accent,
+    this.tint,
+  });
 
   final LiveSession live;
+  final DateTime now;
   final Color? color;
+  final String? kicker;
+  final Color? accent;
+  final Color? tint;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final accent = theme.colorScheme.secondary;
+    final second = theme.colorScheme.secondary;
+    final day = accent ?? second;
     final ink = color ?? theme.colorScheme.onSurface;
-    final soft = ink.withValues(alpha: 0.62);
+    final soft = ink.withValues(alpha: 0.66);
     final lang = Localizations.localeOf(context).languageCode;
+    final arabic = lang == 'ar';
     final starts = live.startsAt.toLocal();
-    final day = DateFormat('d', lang).format(starts);
-    final month = DateFormat('MMM', lang).format(starts).toUpperCase();
+    final ends = live.endsAt.toLocal();
+    final on = !now.isBefore(starts) && now.isBefore(ends);
     final time = DateFormat.jm(lang).format(starts);
     final radius = BorderRadiusDirectional.horizontal(
       start: const Radius.circular(16),
@@ -237,30 +309,26 @@ class PanelLiveCard extends StatelessWidget {
                 key: const ValueKey('learning-live-stub'),
                 width: 78,
                 decoration: BoxDecoration(
-                  color: accent.withValues(alpha: 0.1),
+                  color: tint ?? Color.lerp(day, Colors.white, 0.9),
                   borderRadius: radius,
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      day,
+                      DateFormat('d', lang).format(starts),
                       style: TextStyle(
                         fontSize: 30,
                         height: 1,
-                        fontWeight: FontWeight.w800,
-                        color: accent,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: arabic ? 0 : -1.35,
+                        color: day,
                       ),
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 2),
                     Text(
-                      month,
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 1.2,
-                        color: accent,
-                      ),
+                      _caps(context, DateFormat('MMM', lang).format(starts)),
+                      style: _kicker(context, day),
                     ),
                   ],
                 ),
@@ -268,7 +336,7 @@ class PanelLiveCard extends StatelessWidget {
               SizedBox(
                 width: 1,
                 child: CustomPaint(
-                  painter: _Dashes(ink.withValues(alpha: 0.16)),
+                  painter: _Dashes(ink.withValues(alpha: 0.14)),
                 ),
               ),
               Expanded(
@@ -284,22 +352,17 @@ class PanelLiveCard extends StatelessWidget {
                             width: 7,
                             height: 7,
                             decoration: BoxDecoration(
-                              color: accent,
+                              color: on ? second : day,
                               shape: BoxShape.circle,
                             ),
                           ),
                           const SizedBox(width: 6),
                           Flexible(
                             child: Text(
-                              '${l10n.learningLiveTitle.toUpperCase()} · $time',
+                              '${_caps(context, kicker ?? l10n.learningLiveTitle)} · $time',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: 1.2,
-                                color: soft,
-                              ),
+                              style: _kicker(context, soft),
                             ),
                           ),
                         ],
@@ -311,8 +374,9 @@ class PanelLiveCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 17,
-                          height: 1.2,
-                          fontWeight: FontWeight.w800,
+                          height: 1.25,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: arabic ? 0 : -0.25,
                           color: ink,
                         ),
                       ),
@@ -322,7 +386,12 @@ class PanelLiveCard extends StatelessWidget {
                           live.courseTitle,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 13, color: soft),
+                          style: TextStyle(
+                            fontSize: 13,
+                            height: 1.45,
+                            fontWeight: FontWeight.w500,
+                            color: soft,
+                          ),
                         ),
                       ],
                     ],
@@ -331,7 +400,7 @@ class PanelLiveCard extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsetsDirectional.only(end: 16),
-                child: Icon(Symbols.videocam_rounded, size: 24, color: accent),
+                child: Icon(Symbols.videocam_rounded, size: 24, color: second),
               ),
             ],
           ),

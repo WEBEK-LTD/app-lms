@@ -77,10 +77,19 @@ class StudioLearningCard extends ConsumerWidget {
     this.days = StudioLearningDays.none,
     this.ownPicture = false,
     this.plate,
+    this.button,
+    this.accent,
+    this.tint,
   });
 
   /// 258 The element's own background, under a panel's ring.
   final Color? plate;
+
+  /// 258 The panel's button words (the element's `text`), and its accent
+  /// and stub colours.
+  final String? button;
+  final Color? accent;
+  final Color? tint;
 
   /// 130.18 The week's days under a streak.
   final StudioLearningDays days;
@@ -123,9 +132,19 @@ class StudioLearningCard extends ConsumerWidget {
             course: _taking(ref)!,
             color: color,
             plate: plate,
+            kicker: title,
+            button: button,
+            accent: accent,
           );
         case StudioLearningSection.live:
-          return PanelLiveCard(live: _nextLive(ref)!, color: color);
+          return PanelLiveCard(
+            live: _nextLive(ref)!,
+            now: ref.watch(pageClockProvider)(),
+            color: color,
+            kicker: title,
+            accent: accent,
+            tint: tint,
+          );
         case StudioLearningSection.streak:
         case StudioLearningSection.week:
           break;

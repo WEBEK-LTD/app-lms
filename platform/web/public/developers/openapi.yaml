@@ -18388,6 +18388,17 @@ components:
             streak's days when those aren't known) filled in gold, today
             ringed, the days to come quiet. Missing, none (the `card` look
             keeps its own bars). Apps that don't know it leave it out.
+        accent:
+          type: string
+          pattern: '^#[0-9A-Fa-f]{6}$'
+          description: |
+            258 For `panel`: the kicker's colour over the plate (`continue`),
+            the day's on the ticket's stub (`live`); missing, the app's second
+            colour. With `panel`, the element's `title` is the kicker (missing,
+            the app's words) and, for `continue`, its `text` the button's words.
+        dark_accent: { type: string, pattern: '^#[0-9A-Fa-f]{6}$', description: "258 `accent` by night; missing, `accent`." }
+        tint: { type: string, pattern: '^#[0-9A-Fa-f]{6}$', description: "258 For `panel` `live`: the ticket's stub; missing, the accent lightened." }
+        dark_tint: { type: string, pattern: '^#[0-9A-Fa-f]{6}$', description: "258 `tint` by night; missing, `tint`." }
     StudioTracking:
       type: [object, 'null']
       description: |

@@ -93,16 +93,22 @@ class StudioLearningRing13018Test extends TestCase {
 					'id'       => 'plate',
 					'type'     => 'learning',
 					'learning' => array(
-						'section' => 'continue',
-						'style'   => 'panel',
+						'section'     => 'continue',
+						'style'       => 'panel',
+						'accent'      => '#8DB9E0',
+						'dark_accent' => '#8DB9E0',
+						'tint'        => 'red',
 					),
 				),
 			)
 		);
+		// Its colours kept, one that isn't a colour left out.
 		$this->assertSame(
 			array(
-				'section' => 'continue',
-				'style'   => 'panel',
+				'section'     => 'continue',
+				'style'       => 'panel',
+				'accent'      => '#8DB9E0',
+				'dark_accent' => '#8DB9E0',
 			),
 			$served[0]['learning']
 		);
