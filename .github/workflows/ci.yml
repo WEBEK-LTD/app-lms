@@ -55,7 +55,7 @@ jobs:
             if match '^(lms-theme/|\.github/workflows/ci\.yml$)'; then echo theme=true; else echo theme=false; fi
             # Drop 37 Yalla Exams (exams-plugin), with its copy of Yalla LMS's certificate designer.
             if match '^(exams-plugin/|lms-plugin/includes/cert-designer/|lms-plugin/bin/check-dom-sinks\.py$|\.github/workflows/ci\.yml$)'; then echo exams=true; else echo exams=false; fi
-            if match '^(build/|business/store/|brand/stores/|\.github/workflows/business-release\.yml$|wp-plugin/yallapp/tests/integration/run\.sh$|wp-plugin/yallapp/bin/plugin-check\.sh$|\.github/workflows/ci\.yml$)'; then echo pipeline=true; else echo pipeline=false; fi
+            if match '^(build/|custom-apps/[^/]+/custom-app\.json$|\.github/workflows/build-apps\.yml$|business/store/|brand/stores/|\.github/workflows/business-release\.yml$|wp-plugin/yallapp/tests/integration/run\.sh$|wp-plugin/yallapp/bin/plugin-check\.sh$|\.github/workflows/ci\.yml$)'; then echo pipeline=true; else echo pipeline=false; fi
           } >> "$GITHUB_OUTPUT"
 
   api-contract:

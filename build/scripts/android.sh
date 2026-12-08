@@ -44,6 +44,17 @@ PY
 }
 result '{"android":"failed"}' '[]' "The Android app couldn't be built."
 
+# The Flutter project: mobile/, or the custom app the queue names (CUSTOM_APP, set by the
+# admin in Admin › Custom apps; app_code.py). Without one, mobile/ exactly as before.
+if [ -n "${CUSTOM_APP:-}" ]; then
+	MOBILE="$ROOT/$(python3 "$SCRIPTS/app_code.py" dir "$CUSTOM_APP")"
+	if ! python3 "$SCRIPTS/app_code.py" env "$CUSTOM_APP" | grep -q '^platforms=.*android'; then
+		result '{"android":"skipped"}' '[]' "This app's own design has no Android app."
+		platform status "$BUILD_ID" '{"stages":{"android":"skipped"}}'
+		exit 0
+	fi
+fi
+
 platform status "$BUILD_ID" '{"stages":{"android":"running"}}'
 platform config "$BUILD_ID" "$WORK/config.json"
 platform secrets "$BUILD_ID" "$WORK/secrets.json"

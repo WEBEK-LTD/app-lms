@@ -90,6 +90,9 @@ def queue_entry(build):
         "android": build.get("android") is not False,
         "ios": build.get("ios") is not False,
         "only": build.get("only") or "",
+        # The custom app this build makes (custom-apps/<slug>/, Admin › Custom apps), or "" for
+        # the Yallapp app (mobile/). Builds from before custom apps say nothing: mobile/.
+        "custom_app": build.get("custom_app") or "",
     }
 
 
