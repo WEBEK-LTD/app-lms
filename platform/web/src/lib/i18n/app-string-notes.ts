@@ -4939,6 +4939,41 @@ export const APP_STRING_NOTES: Record<string, { en?: string; ar: string; tr: str
     ar: "على تذكرة الرحلة: أين تتوقف الطائرة.",
     tr: "Yolculuk biletinde: uçağın aktarma yaptığı yer.",
   },
+  "258 The course on its plate: the next lesson.": {
+    en: "On the course's plate: the next lesson (\"Next · …\").",
+    ar: "على لوح الدورة: الدرس التالي («التالي · …»).",
+    tr: "Kursun plakasında: sıradaki ders (\"Sıradaki · …\").",
+  },
+  "258 The course on its plate: how many of its lessons are done.": {
+    en: "On the course's plate: how many of its lessons are done.",
+    ar: "على لوح الدورة: كم درسًا اكتمل منها.",
+    tr: "Kursun plakasında: derslerinden kaçının bittiği.",
+  },
+  "258 The course on its plate: its button, when the element has no words of its own.": {
+    en: "On the course's plate: its button, when the element has no words of its own.",
+    ar: "على لوح الدورة: زرّها، عندما لا تكون للعنصر كلماته الخاصة.",
+    tr: "Kursun plakasında: düğmesi, öğenin kendi sözcükleri yokken.",
+  },
+  "258 The masthead header before noon.": {
+    en: "The masthead header's greeting before noon.",
+    ar: "تحية رأس الصفحة الكبير قبل الظهر.",
+    tr: "Büyük başlığın öğleden önceki selamı.",
+  },
+  "258 The masthead header from noon to six.": {
+    en: "The masthead header's greeting from noon to six.",
+    ar: "تحية رأس الصفحة الكبير من الظهر حتى السادسة.",
+    tr: "Büyük başlığın öğleden altıya kadarki selamı.",
+  },
+  "258 The masthead header from six.": {
+    en: "The masthead header's greeting from six in the evening.",
+    ar: "تحية رأس الصفحة الكبير من السادسة مساءً.",
+    tr: "Büyük başlığın akşam altıdan sonraki selamı.",
+  },
+  "258 The masthead header for someone without a first name.": {
+    en: "The masthead header's greeting for someone without a first name.",
+    ar: "تحية رأس الصفحة الكبير لمن ليس له اسم أول.",
+    tr: "Büyük başlığın adı olmayan biri için selamı.",
+  },
   "130.18 The button under the course in its gold ring (the Signature looks).": {
     en: "The button under the course in its gold ring.",
     ar: "الزر تحت الدورة داخل حلقتها الذهبية.",

@@ -70,25 +70,41 @@ export function bedoHome(ctx: SectionContext): StudioPage {
   const text = (word: SectionWord, extra: Partial<StudioNode>): StudioNode => ({ id: id(), type: "text", text: w(word), ...extra });
   const crest = bedoPhoto(ctx, "crest");
   const card = { background: C.surface, dark_background: C.nightCard, border_color: C.line, dark_border_color: C.nightLine, border_width: 1 };
-  // A section's heading: the red kicker over the large navy title, "See all" at its end when it opens a list.
+  // A section's heading (custom-apps/bedo-pro SectionHead): the red kicker over the title, "See all →" at its end when it opens a list.
   const head = (kicker: SectionWord, title: SectionWord, action?: Action): StudioNode => ({
     id: id(),
     type: "row",
     name: w(kicker),
     cross: "end",
-    margin: { top: 32, bottom: 14 },
+    margin: { top: 44, bottom: 16 },
     children: [
       {
         id: id(),
         type: "column",
         width: "fill",
-        gap: 6,
+        gap: 8,
         children: [
-          text(kicker, { font: { size: 12, weight: 800, letter_spacing: 1.4, uppercase: true }, color: C.redText, dark_color: C.nightRed }),
-          text(title, { font: { size: 26, weight: 800, line_height: 1.1 }, color: C.ink, dark_color: C.nightInk }),
+          text(kicker, { font: { size: 11, weight: 800, letter_spacing: 1.6, line_height: 1.2, uppercase: true }, color: C.redText, dark_color: C.nightRed }),
+          text(title, { font: { size: 23, weight: 700, line_height: 1.14, letter_spacing: -0.6 }, color: C.ink, dark_color: C.nightInk }),
         ],
       },
-      ...(action ? [text("bpSeeAll", { font: { size: 14, weight: 700 }, color: C.skyText, dark_color: C.skyOnNavy, padding: pad(4, 2), action })] : []),
+      ...(action
+        ? [
+            {
+              id: id(),
+              type: "row" as const,
+              name: w("bpSeeAll"),
+              cross: "center" as const,
+              gap: 4,
+              padding: { top: 0, end: 0, bottom: 3, start: 12 },
+              action,
+              children: [
+                text("bpSeeAll", { font: { size: 14, weight: 700, line_height: 1.2, letter_spacing: -0.1 }, color: C.ink, dark_color: C.nightInk }),
+                { id: id(), type: "icon" as const, icon: "arrow_forward", icon_size: 18, color: C.ink, dark_color: C.nightInk },
+              ],
+            },
+          ]
+        : []),
     ],
   });
   // ADC Part 1 on the card, Part 2 on navy: the part's number set huge with an arrow at its end, then at its foot the kind, the name and a line (custom-apps/bedo-pro PathwayPair).
@@ -127,38 +143,89 @@ export function bedoHome(ctx: SectionContext): StudioPage {
       },
     ],
   });
-  const examRow = (icon: string, title: SectionWord, path: string): StudioNode => ({
+  // One of the exam centre's pages (custom-apps/bedo-pro ExamIndexRow): its icon on a sky tile, its name and line, its number and a chevron.
+  const examRow = (n: string, icon: string, title: SectionWord, line: SectionWord, action: Action): StudioNode => ({
     id: id(),
     type: "row",
     name: w(title),
     cross: "center",
     gap: 12,
-    padding: pad(14, 16),
-    action: sitePage(path),
+    padding: pad(16, 16),
+    action,
     children: [
       { id: id(), type: "icon", icon, icon_size: 20, color: C.skyText, dark_color: C.skyOnNavy, background: C.skyTint, dark_background: C.nightLine, radius: 12, width: 36, height: 36 },
-      text(title, { width: "fill", font: { size: 16, weight: 700 }, color: C.ink, dark_color: C.nightInk }),
-      { id: id(), type: "icon", icon: "chevron_right", icon_size: 22, color: C.faint, dark_color: C.nightMuted },
-    ],
-  });
-  const why = (n: string, title: SectionWord, line: SectionWord): StudioNode => ({
-    id: id(),
-    type: "row",
-    name: w(title),
-    gap: 14,
-    padding: pad(14, 0),
-    border_color: C.line,
-    dark_border_color: C.nightLine,
-    children: [
-      { id: id(), type: "text", text: n, font: { size: 14, weight: 800 }, color: C.skyText, dark_color: C.skyOnNavy },
       {
         id: id(),
         type: "column",
         width: "fill",
-        gap: 4,
+        gap: 2,
         children: [
-          text(title, { font: { size: 17, weight: 800 }, color: C.ink, dark_color: C.nightInk }),
-          text(line, { font: { size: 14, line_height: 1.45 }, color: C.muted, dark_color: C.nightMuted }),
+          text(title, { font: { size: 16, weight: 700, line_height: 1.25, letter_spacing: -0.25 }, color: C.ink, dark_color: C.nightInk }),
+          text(line, { max_lines: 1, font: { size: 12.5, weight: 500, line_height: 1.45 }, color: C.muted, dark_color: C.nightMuted }),
+        ],
+      },
+      { id: id(), type: "text", text: n, font: { size: 13, weight: 700, letter_spacing: -0.6 }, color: C.faint, dark_color: C.nightMuted },
+      { id: id(), type: "icon", icon: "chevron_right", icon_size: 22, color: C.faint, dark_color: C.nightMuted },
+    ],
+  });
+  const hairline: StudioNode = { id: id(), type: "divider", height: 1, background: C.line, dark_background: C.nightLine, margin: { start: 64 } };
+  // Why the academy (custom-apps/bedo-pro WhyLedger): a ruled list, each reason's number in sky.
+  const why = (n: string, title: SectionWord, line: SectionWord): StudioNode => ({
+    id: id(),
+    type: "column",
+    name: w(title),
+    children: [
+      { id: id(), type: "divider", height: 1, background: C.line, dark_background: C.nightLine },
+      {
+        id: id(),
+        type: "row",
+        cross: "start",
+        padding: pad(20, 0),
+        children: [
+          { id: id(), type: "text", text: n, width: 56, font: { size: 26, weight: 700, line_height: 1, letter_spacing: -1.2 }, color: C.skyText, dark_color: C.skyOnNavy },
+          {
+            id: id(),
+            type: "column",
+            width: "fill",
+            gap: 6,
+            children: [
+              text(title, { font: { size: 17, weight: 700, line_height: 1.25, letter_spacing: -0.25 }, color: C.ink, dark_color: C.nightInk }),
+              text(line, { font: { size: 14, weight: 500, line_height: 1.45 }, color: C.muted, dark_color: C.nightMuted }),
+            ],
+          },
+        ],
+      },
+    ],
+  });
+  // A candidate's own words (custom-apps/bedo-pro Champions): the red quote mark, the words, their initials, name and where.
+  const quote = (words: SectionWord, name: string, where: SectionWord): StudioNode => ({
+    id: id(),
+    type: "column",
+    name,
+    radius: 20,
+    padding: { top: 16, end: 20, bottom: 20, start: 20 },
+    margin: { top: 12 },
+    ...card,
+    children: [
+      { id: id(), type: "text", text: "\u201C", font: { size: 54, weight: 700, line_height: 1 }, color: C.red, dark_color: C.nightRed },
+      text(words, { font: { size: 15, line_height: 1.55 }, color: C.ink, dark_color: C.nightInk }),
+      {
+        id: id(),
+        type: "row",
+        cross: "center",
+        gap: 12,
+        margin: { top: 16 },
+        children: [
+          { id: id(), type: "text", text: name.split(" ").map((x) => x[0]).join(""), width: 38, height: 38, radius: 19, text_align: "center", padding: pad(10, 0), font: { size: 13, weight: 700 }, background: C.skyTint, dark_background: C.nightLine, color: C.skyText, dark_color: C.skyOnNavy },
+          {
+            id: id(),
+            type: "column",
+            width: "fill",
+            children: [
+              { id: id(), type: "text", text: name, font: { size: 14, weight: 700, line_height: 1.2 }, color: C.ink, dark_color: C.nightInk },
+              text(where, { font: { size: 12, weight: 500, line_height: 1.45 }, color: C.muted, dark_color: C.nightMuted }),
+            ],
+          },
         ],
       },
     ],
@@ -225,29 +292,59 @@ export function bedoHome(ctx: SectionContext): StudioPage {
         // The program in its two parts.
         head("bpProgram", "bpOneProgram"),
         { id: id(), type: "row", name: w("bpOneProgram"), gap: 12, cross: "stretch", children: [part("1", "bpPart1Kind", "bpPart1", "bpPart1Line", false), part("2", "bpPart2Kind", "bpPart2", "bpPart2Line", true)] },
-        // The exam centre: the mock exam on its photo, then the results and the free lectures.
-        head("bpExams", "bpExamsLine"),
+        // The exam centre: the mock exam on its photo with its Timed tag and its arrow, then its other pages.
+        head("bpExams", "bpExamsLine", { type: "url", url: `${BEDO_SITE}/mock_exam/`, open_in: "in_app" }),
         {
           id: id(),
-          type: "stack",
+          type: "column",
           name: w("bpMock"),
-          height: 220,
           radius: 20,
           background: C.navy,
-          image_background_url: bedoPhoto(ctx, "lab"),
-          overlay: { color: C.navy, opacity: 0.6 },
+          dark_background: C.navyDeep,
           action: sitePage("/mock_exam/"),
           children: [
             {
               id: id(),
-              type: "column",
-              height: 220,
-              align: "end",
-              gap: 8,
-              padding: pad(18, 18),
+              type: "stack",
+              height: 156,
+              image_background_url: bedoPhoto(ctx, "sim-lab"),
               children: [
-                text("bpMock", { font: { size: 12, weight: 800, letter_spacing: 1.4, uppercase: true }, color: C.skyOnNavy }),
-                text("bpMockLine", { font: { size: 22, weight: 800, line_height: 1.15 }, color: "#FFFFFF" }),
+                {
+                  id: id(),
+                  type: "row",
+                  cross: "center",
+                  gap: 5,
+                  radius: 10,
+                  background: C.red,
+                  padding: pad(6, 10),
+                  margin: { top: 16, start: 16 },
+                  width: "hug",
+                  self_align: "start",
+                  children: [
+                    { id: id(), type: "icon", icon: "timer", icon_size: 15, color: "#FFFFFF" },
+                    text("bpTimed", { font: { size: 11, weight: 800, letter_spacing: 1.6, uppercase: true }, color: "#FFFFFF" }),
+                  ],
+                },
+              ],
+            },
+            {
+              id: id(),
+              type: "row",
+              cross: "center",
+              gap: 12,
+              padding: { top: 16, end: 16, bottom: 18, start: 20 },
+              children: [
+                {
+                  id: id(),
+                  type: "column",
+                  width: "fill",
+                  gap: 4,
+                  children: [
+                    text("bpMock", { font: { size: 22, weight: 700, line_height: 1.14, letter_spacing: -0.6 }, color: "#FFFFFF" }),
+                    text("bpMockLine", { font: { size: 13, weight: 500, line_height: 1.45 }, color: C.mist }),
+                  ],
+                },
+                { id: id(), type: "icon", icon: "north_east", icon_size: 22, color: C.navy, background: "#FFFFFF", radius: 23, width: 46, height: 46 },
               ],
             },
           ],
@@ -256,73 +353,102 @@ export function bedoHome(ctx: SectionContext): StudioPage {
           id: id(),
           type: "column",
           name: w("bpExams"),
-          radius: 20,
+          radius: 16,
           margin: { top: 12 },
           ...card,
-          children: [examRow("history", "bpResults", "/dashboard/my-past-results/"), examRow("play_lesson", "bpLectures", "/dashboard/free_lectures/")],
+          children: [
+            examRow("02", "history", "bpResults", "bpResultsLine", sitePage("/dashboard/my-past-results/")),
+            hairline,
+            examRow("03", "verified_user", "bpVerify", "bpVerifyLine", { type: "url", url: "https://verificationacademy.com.tr/", open_in: "in_app" }),
+            { ...hairline, id: id() },
+            examRow("04", "co_present", "bpLectures", "bpLecturesLine", sitePage("/dashboard/free_lectures/")),
+          ],
         },
-        // The courses, as cards with their photos.
+        // The courses as postcards: the photo, then the name and how it's taught under it.
         head("bpCourses", "bpCoursesLine", courses),
         {
           id: id(),
           type: "items",
           source: ctx.source ?? undefined,
           layout: "carousel",
-          gap: 12,
+          gap: 16,
           query: { limit: 6, category_id: null, featured: false, sort: "popular", ids: [] },
           card: {
             id: id(),
             type: "column",
-            width: 240,
-            radius: 16,
-            ...card,
+            width: 214,
             children: [
-              { id: id(), type: "image", bind: "image", width: "fill", height: 130, corners: { top_start: 16, top_end: 16 } },
-              {
-                id: id(),
-                type: "column",
-                padding: pad(12, 14),
-                gap: 4,
-                children: [
-                  { id: id(), type: "text", bind: "title", max_lines: 2, font: { size: 16, weight: 800, line_height: 1.2 }, color: C.ink, dark_color: C.nightInk },
-                  { id: id(), type: "text", bind: "subtitle", max_lines: 1, font: { size: 13 }, color: C.muted, dark_color: C.nightMuted },
-                ],
-              },
+              { id: id(), type: "image", bind: "image", width: "fill", height: 230, radius: 16 },
+              { id: id(), type: "text", bind: "title", max_lines: 2, margin: { top: 14 }, font: { size: 17, weight: 700, line_height: 1.25, letter_spacing: -0.25 }, color: C.ink, dark_color: C.nightInk },
+              { id: id(), type: "text", bind: "subtitle", max_lines: 1, margin: { top: 4 }, font: { size: 13, weight: 500, line_height: 1.45 }, color: C.muted, dark_color: C.nightMuted },
             ],
           },
         },
-        // Why the academy.
+        // Why the academy: four reasons, ruled.
         head("bpWhy", "bpWhyLine"),
-        { id: id(), type: "column", name: w("bpWhy"), children: [why("01", "bpWhy1", "bpWhy1Line"), why("02", "bpWhy2", "bpWhy2Line"), why("03", "bpWhy3", "bpWhy3Line")] },
-        // Its champions: real candidates.
+        {
+          id: id(),
+          type: "column",
+          name: w("bpWhy"),
+          children: [
+            why("01", "bpWhy1", "bpWhy1Line"),
+            why("02", "bpWhy2", "bpWhy2Line"),
+            why("03", "bpWhy3", "bpWhy3Line"),
+            why("04", "bpWhy4", "bpWhy4Line"),
+            { id: id(), type: "divider", height: 1, background: C.line, dark_background: C.nightLine },
+          ],
+        },
+        // Its champions: its figures on navy, then two candidates' own words.
         head("bpChampions", "bpChampionsLine"),
         {
           id: id(),
           type: "row",
           name: w("bpChampions"),
-          gap: 12,
-          // Without Yallapp's address (no pictures to point at), the owner adds their own.
-          children: (["candidate", "team"] as const).flatMap((photo) => {
-            const url = bedoPhoto(ctx, photo);
-            return url ? [{ id: id(), type: "image" as const, image_url: url, width: "fill" as const, height: 180, radius: 16, fit: "cover" as const }] : [];
-          }),
+          cross: "end",
+          radius: 20,
+          padding: pad(22, 22),
+          background: C.navy,
+          dark_background: C.navyDeep,
+          children: [
+            {
+              id: id(),
+              type: "column",
+              width: "fill",
+              gap: 6,
+              children: [
+                { id: id(), type: "text", text: "100%", font: { size: 64, weight: 700, line_height: 1, letter_spacing: -2.9 }, color: "#FFFFFF" },
+                text("bpRecommend", { font: { size: 17, weight: 700, line_height: 1.25, letter_spacing: -0.25 }, color: C.skyOnNavy }),
+              ],
+            },
+            {
+              id: id(),
+              type: "column",
+              cross: "end",
+              gap: 4,
+              children: [
+                { id: id(), type: "text", text: "349", font: { size: 30, weight: 700, line_height: 1, letter_spacing: -1.35 }, color: "#FFFFFF" },
+                text("bpReviews", { width: 110, text_align: "end", font: { size: 12, weight: 500, line_height: 1.45 }, color: C.mist }),
+              ],
+            },
+          ],
         },
+        quote("bpQuote1", "Matias Martin", "bpQuote1Where"),
+        quote("bpQuote2", "Haya Noor", "bpQuote2Where"),
         // Its vision, on navy with the crest.
         {
           id: id(),
           type: "column",
           name: w("bpVisionA"),
           radius: 20,
-          gap: 6,
-          padding: pad(24, 22),
-          margin: { top: 32 },
+          padding: { top: 28, end: 22, bottom: 28, start: 22 },
+          margin: { top: 44 },
           background: C.navy,
           dark_background: C.navyDeep,
           children: [
-            ...(crest ? [{ id: id(), type: "image" as const, image_url: crest, width: 52, height: 52, fit: "contain" as const, margin: { bottom: 14 } }] : []),
-            text("bpVisionA", { font: { size: 30, weight: 800, line_height: 1.05 }, color: "#FFFFFF" }),
-            text("bpVisionB", { font: { size: 30, weight: 800, line_height: 1.05 }, color: C.skyOnNavy }),
-            text("bpAcademy", { font: { size: 13, weight: 700 }, color: C.mist, margin: { top: 10 } }),
+            ...(crest ? [{ id: id(), type: "image" as const, image_url: crest, width: 56, height: 56, fit: "contain" as const, margin: { bottom: 20 } }] : []),
+            text("bpVisionA", { font: { size: 36, weight: 700, line_height: 1.02, letter_spacing: -1.7 }, color: "#FFFFFF" }),
+            text("bpVisionB", { font: { size: 36, weight: 700, line_height: 1.02, letter_spacing: -1.7 }, color: C.skyOnNavy }),
+            text("bpAcademyLine", { font: { size: 14, weight: 500, line_height: 1.45 }, color: C.mist, margin: { top: 16 } }),
           ],
         },
       ],

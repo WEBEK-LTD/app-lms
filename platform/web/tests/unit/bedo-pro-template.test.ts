@@ -87,7 +87,8 @@ describe("258 Bedo Pro, a Studio template", () => {
   it("opens only the academy's own pages, and none to buy, pay or call (store rules)", () => {
     const links = [...urls(project.pages), ...urls(project.tabs), ...urls(BEDO_PROJECT.screens(appUrl()))].filter((u) => /^https?:/.test(u) && !u.startsWith(appUrl()));
     expect(links.length).toBeGreaterThan(0);
-    for (const link of links) expect(link.startsWith(BEDO_SITE), link).toBe(true);
+    // The academy's site, and its ID verification portal (as custom-apps/bedo-pro opens it).
+    for (const link of links) expect(link.startsWith(BEDO_SITE) || link === "https://verificationacademy.com.tr/", link).toBe(true);
     const all = JSON.stringify({ pages: project.pages, tabs: project.tabs, screens: BEDO_PROJECT.screens(appUrl()) });
     expect(all).not.toMatch(/tel:|cart|checkout|\/shop|\/buy|price_label|enroll/i);
     // The courses' cards show no price.

@@ -227,7 +227,23 @@ const _screens = <(String, String?, bool)>[
   ('sign-in', '/sign-in', false),
 ];
 
+/// The whole home to its end, to set beside the academy's app drawn as tall.
+const _whole = Size(360, 3000);
+
 List<Shot> get _shots => [
+  for (final arabic in [false, true])
+    Shot(
+      'bedo-pro-home-whole${arabic ? '-ar' : ''}',
+      language: arabic ? 'ar' : 'en',
+      appName: 'Bedo Pro',
+      appType: AppType.lms,
+      template: AppTemplate.minimal,
+      size: _whole,
+      shadows: true,
+      api: () => _api(arabic),
+      prepare: _prepare,
+      overrides: premiumAcademyOverrides,
+    ),
   for (final (screen, location, signedIn) in _screens)
     for (final variant in ['', '-dark', '-ar'])
       Shot(

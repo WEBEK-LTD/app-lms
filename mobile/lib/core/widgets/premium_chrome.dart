@@ -875,6 +875,20 @@ class ChromeHeaderBar extends StatelessWidget {
                   ),
                 ),
               ),
+              // A page opened over the tabs: its back button (and the menu).
+              if (leading.isNotEmpty)
+                PositionedDirectional(
+                  start: 20,
+                  top: top + 10,
+                  child: Row(
+                    children: [
+                      for (final (i, w) in leading.indexed) ...[
+                        if (i > 0) const SizedBox(width: 8),
+                        w,
+                      ],
+                    ],
+                  ),
+                ),
               PositionedDirectional(
                 end: 20,
                 top: top + 10,
