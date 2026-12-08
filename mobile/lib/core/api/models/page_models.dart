@@ -2072,7 +2072,18 @@ enum StudioHeaderButton { menu, search, cart, notifications, chat, account }
 /// 258 `masthead`: today's date over a large greeting with the person's
 /// first name, round buttons at the top, folding into a bar with the logo
 /// and the app's name (Bedo Pro's).
-enum StudioHeaderStyle { large, glass, photo, brand, search, petal, masthead }
+enum StudioHeaderStyle {
+  large,
+  glass,
+  photo,
+  brand,
+  search,
+  petal,
+  masthead,
+
+  /// 258 B The title band.
+  band,
+}
 // ——— end 130.20 ———
 
 /// 103R `StudioHeader`: the bar at the top of a Studio page.

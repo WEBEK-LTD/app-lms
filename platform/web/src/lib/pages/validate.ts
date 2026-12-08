@@ -1190,7 +1190,7 @@ function parseStudioHeader(ctx: Context, where: string, value: unknown): StudioH
     ["color", "the header's text colour"],
     ["dark_background", "the header's dark colour"],
     ["dark_color", "the header's dark text colour"],
-    // 258 The masthead's date.
+    // 258 The masthead's date; the band's line.
     ["accent", "the header's date colour"],
     ["dark_accent", "the header's dark date colour"],
   ] as const) {

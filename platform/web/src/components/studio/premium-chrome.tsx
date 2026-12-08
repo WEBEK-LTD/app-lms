@@ -157,6 +157,25 @@ export function PremiumHeader(props: PremiumHeaderProps) {
         </div>
       </div>
     );
+  } else if (style === "band") {
+    // 258 B The title band (Bedo Pro's screens): the page's title large with its line under it, on a band in the header's colour with a hairline at its foot.
+    const lineInk = (dark ? (header.dark_accent ?? header.accent) : header.accent) ?? muted;
+    const ground = own ?? (dark ? "#08213A" : "#EBF0F5");
+    body = (
+      <div data-chrome-header="band" style={{ position: "relative", padding: "34px 20px 28px", background: ground, borderBottom: `1px solid ${alpha(ink, 0.1)}` }}>
+        {lead.length || buttons.length ? (
+          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
+            {lead.map(glass)}
+            <span style={{ flex: 1 }} />
+            {buttons.map(glass)}
+          </div>
+        ) : null}
+        <span role="heading" aria-level={1} style={{ display: "block", fontSize: 42, lineHeight: rtl ? 1.3 : 1.02, fontWeight: 700, letterSpacing: rtl ? 0 : -1.7, color: ink }}>
+          {props.title}
+        </span>
+        {line ? <span style={{ display: "block", marginTop: 8, fontSize: 15, lineHeight: rtl ? 1.7 : 1.55, color: lineInk }}>{props.subtitle}</span> : null}
+      </div>
+    );
   } else if (style === "petal") {
     // 131.21 The petal: a soft wash of the main and second colours (or the photo under a soft shade), the wordmark in the middle,
     // its line under it, a fine floral line and a curved petal edge at the foot.

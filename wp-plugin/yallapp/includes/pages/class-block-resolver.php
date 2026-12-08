@@ -1297,8 +1297,8 @@ class Block_Resolver {
 		}
 		// 130.20 Premium chrome: the header's premium style, the line under its title, its photo and whether it collapses.
 		// 131.21 And Leqaa's `petal`, for every app.
-		// 258 And Bedo Pro's `masthead`, with its date's colour by day and by night.
-		if ( in_array( $raw['style'] ?? null, array( 'large', 'glass', 'photo', 'brand', 'search', 'petal', 'masthead' ), true ) ) {
+		// 258 And Bedo Pro's `masthead`, with its date's colour by day and by night, and its title `band`.
+		if ( in_array( $raw['style'] ?? null, array( 'large', 'glass', 'photo', 'brand', 'search', 'petal', 'masthead', 'band' ), true ) ) {
 			$header['style'] = $raw['style'];
 			foreach ( array( 'accent', 'dark_accent' ) as $field ) {
 				$colour = self::hex( $raw[ $field ] ?? null );

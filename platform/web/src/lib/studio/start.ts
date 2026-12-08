@@ -3,7 +3,7 @@ import { withProjectLook } from "../fonts/look";
 import { demoDesign } from "../demo/look";
 import { demoTabBar } from "../demo/screens";
 import { designLayout } from "../pages/layout";
-import type { LayoutContent } from "../pages/types";
+import type { LayoutContent, StudioPage } from "../pages/types";
 import { demoPageTabs, demoScreenPages, demoTabPages, isSignOut } from "./demo-pages";
 import { signatureDesign } from "./demo-designs";
 import { signatureProject } from "./demo-designs/signature";
@@ -43,10 +43,15 @@ export function startLayout(app: App, template: TemplateInfo, ready: LayoutConte
   // 123 A template whose screens draw their own large titles has nothing over its tabs' screens.
   // 167 The account keeps its Sign out element.
   const ownTabPages = demoTabPages(layout.tabs, ctx).map((p) => (project?.bare_tab_pages ? { ...p, studio: { body: { ...p.studio.body, children: (p.studio.body.children ?? []).filter(isSignOut) }, screen: p.studio.screen } } : p));
+  const fresh = <P extends { studio: StudioPage }>(p: P) => ({ ...p, show_title: false, updated_at: now.toISOString(), blocks: [] });
   const tabPages = [...ownTabPages, ...demoScreenPages(app, layout.tabs, ctx, taken)]
     .filter((p) => !taken.has(p.slug))
-    .map((p) => ({ ...p, show_title: false, updated_at: now.toISOString(), blocks: [] }))
-    .map((p) => (project?.page_header && p.studio.header ? { ...p, studio: { ...p.studio, header: { ...p.studio.header, ...project.page_header } } } : p));
+    .map(fresh)
+    .map((p) => (project?.page_header && p.studio.header ? { ...p, studio: { ...p.studio, header: { ...p.studio.header, ...project.page_header } } } : p))
+    // 258 B The template's own make-over of its tabs' pages (after their colours: a title band keeps its own).
+    .map((p) => (project?.tab_page ? { ...p, studio: project.tab_page(p.slug, p.studio, ctx) } : p));
+  // 258 B And its own pages its tabs open.
+  const projectPages = (project?.pages?.(ctx) ?? []).filter((p) => !taken.has(p.slug) && !tabPages.some((t) => t.slug === p.slug)).map(fresh);
   const tabBar = template.demo ? demoTabBar(template.demo, template.look) : project!.tab_bar;
-  return { ...layout, pages: [...pages, ...tabPages], tabs: demoPageTabs(layout.tabs, ctx), tab_bar: structuredClone(tabBar) };
+  return { ...layout, pages: [...pages, ...tabPages, ...projectPages], tabs: demoPageTabs(layout.tabs, ctx), tab_bar: structuredClone(tabBar) };
 }

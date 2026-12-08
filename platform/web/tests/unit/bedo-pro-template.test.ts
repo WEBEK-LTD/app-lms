@@ -70,7 +70,16 @@ describe("258 Bedo Pro, a Studio template", () => {
     expect(project.tab_bar).toMatchObject({ design: "ledger", active: BEDO_COLORS.navy, indicator: BEDO_COLORS.red });
     // Home, Courses, My learning, Exams, Account.
     expect(project.tabs.map((t) => t.icon)).toHaveLength(5);
-    expect(project.tabs.some((t) => t.target.type === "url" && (t.target.url ?? "").includes("mock_exam"))).toBe(true);
+    // 258 B Exams opens the Exam centre, a page of the template's own; Courses and Learning under their title bands.
+    expect(project.tabs.find((t) => t.id === "exams")?.target).toEqual({ type: "page", page_slug: "exams" });
+    const exams = project.pages.find((p) => p.slug === "exams")!.studio!;
+    expect(exams.header).toMatchObject({ style: "band", title: "Exam centre", subtitle: "Mock exams, your results, free lectures and ID verification.", translations: { ar: { title: "مركز الاختبارات" } } });
+    expect(JSON.stringify(exams.body)).toContain("mock_exam");
+    for (const [slug, title] of [["courses", "Courses"], ["learning", "My learning"]] as const) {
+      const page = project.pages.find((p) => p.slug === slug)!.studio!;
+      expect(page.header, slug).toMatchObject({ style: "band", title, background: BEDO_COLORS.band });
+      expect(page.screen, slug).toBeTruthy();
+    }
     const home = project.pages[0]!.studio!;
     expect(home.body.children!.length).toBeGreaterThan(6);
   });

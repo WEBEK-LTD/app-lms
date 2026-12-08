@@ -88,7 +88,15 @@ void main() {
   }
 
   group('130.20 the premium headers', () {
-    for (final style in ['large', 'glass', 'photo', 'brand', 'search']) {
+    // 258 B And Bedo Pro's title band.
+    for (final style in [
+      'large',
+      'glass',
+      'photo',
+      'brand',
+      'search',
+      'band',
+    ]) {
       for (final (dark, language) in [(false, 'en'), (true, 'ar')]) {
         testWidgets('$style, ${dark ? 'dark, right to left' : 'light'}', (
           tester,
@@ -142,6 +150,34 @@ void main() {
       await tester.pump();
       expect(tester.getSize(header).height, lessThan(open0));
       await tester.pump(const Duration(seconds: 3));
+    });
+
+    testWidgets('258 B the band: its title and line, folding on scroll', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        studio({
+          'type': 'title',
+          'style': 'band',
+          'title': 'Exam centre',
+          'subtitle':
+              'Mock exams, your results, free lectures and ID '
+              'verification.',
+        }),
+      );
+      final header = find.byKey(const ValueKey('chrome-header-band'));
+      expect(find.text('Exam centre'), findsWidgets);
+      expect(
+        find.text(
+          'Mock exams, your results, free lectures and ID verification.',
+        ),
+        findsOneWidget,
+      );
+      final open0 = tester.getSize(header).height;
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -300));
+      await tester.pumpAndSettle();
+      expect(tester.getSize(header).height, lessThan(open0));
     });
 
     testWidgets('large stays open with collapse false', (tester) async {

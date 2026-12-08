@@ -29,6 +29,7 @@ ChromeHeaderStyle chromeStyleOfHeader(StudioHeaderStyle style) =>
       StudioHeaderStyle.search => ChromeHeaderStyle.search,
       StudioHeaderStyle.petal => ChromeHeaderStyle.petal,
       StudioHeaderStyle.masthead => ChromeHeaderStyle.masthead,
+      StudioHeaderStyle.band => ChromeHeaderStyle.band,
     };
 
 /// 130.20 A Studio page's premium header (`StudioHeader.style`): its title

@@ -222,12 +222,21 @@ Future<void> _prepare(WidgetTester tester) async {
   }
 }
 
-/// Phase A's screens: the home signed in and out, and the sign-in.
+/// Phase A's screens: the home signed in and out, and the sign-in; 258 B
+/// the Courses, Learning and Exams tabs and a course.
 const _screens = <(String, String?, bool)>[
   ('home', null, true),
   ('home-guest', null, false),
   ('sign-in', '/sign-in', false),
+  // Phase B's: the tabs' pages (opened as tabs) and a course.
+  ('courses', '/courses', true),
+  ('learning', '/my-courses', true),
+  ('exams', '/page/exams', true),
+  ('course', '/course/101', true),
 ];
+
+/// The tabs' places, opened as tabs (the others are pushed).
+const _tabs = {'/courses', '/my-courses', '/page/exams'};
 
 /// The whole home to its end, to set beside the academy's app drawn as tall.
 const _whole = Size(360, 4600);
@@ -262,7 +271,9 @@ List<Shot> get _shots => [
         overrides: premiumAcademyOverrides,
         after: location == null
             ? null
-            : (tester, router) async => unawaited(router.push(location)),
+            : (tester, router) async => _tabs.contains(location)
+                  ? router.go(location)
+                  : unawaited(router.push(location)),
       ),
 ];
 

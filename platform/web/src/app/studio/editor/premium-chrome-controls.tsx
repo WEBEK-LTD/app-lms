@@ -25,6 +25,7 @@ const STYLE_NAMES: Record<StudioHeaderStyle, DashKey> = {
   search: "studio.chromeStyle_search",
   petal: "studio.chromeStyle_petal",
   masthead: "studio.chromeStyle_masthead",
+  band: "studio.chromeStyle_band",
 };
 
 const LOOK_NAMES: Record<SystemLook, DashKey> = {
@@ -88,11 +89,11 @@ export function HeaderStyleControls({ header, onChange, lang, defaultLang }: { h
             </div>
           ) : null}
           {/* 258 The masthead: today's date over the greeting; the date's colour by day and by night. */}
-          {style === "masthead" ? (
+          {style === "masthead" || style === "band" ? (
             <div className="flex flex-col gap-1.5" data-studio-masthead-controls="">
               {(["accent", "dark_accent"] as const).map((key) => (
                 <label key={key} className="flex items-center justify-between gap-2">
-                  <span>{t(key === "accent" ? "studio.mastheadDate" : "studio.mastheadDateDark")}</span>
+                  <span>{t(style === "band" ? (key === "accent" ? "studio.bandLine" : "studio.bandLineDark") : key === "accent" ? "studio.mastheadDate" : "studio.mastheadDateDark")}</span>
                   <span className="flex items-center gap-1">
                     <input type="color" value={header[key] ?? "#56657A"} onChange={(e) => onChange({ [key]: e.target.value.toUpperCase() })} className="h-7 w-10 cursor-pointer rounded-md bg-white p-0.5" style={FIELD} />
                     {header[key] ? (
@@ -104,11 +105,11 @@ export function HeaderStyleControls({ header, onChange, lang, defaultLang }: { h
                 </label>
               ))}
               <span className="text-xs" style={{ color: "var(--sf-muted)" }}>
-                {t("studio.mastheadHint")}
+                {t(style === "band" ? "studio.bandHeaderHint" : "studio.mastheadHint")}
               </span>
             </div>
           ) : null}
-          {style === "large" || style === "photo" || style === "search" || style === "petal" || style === "masthead" ? (
+          {style === "large" || style === "photo" || style === "search" || style === "petal" || style === "masthead" || style === "band" ? (
             <label className="flex items-center gap-1.5">
               <input type="checkbox" checked={header.collapse !== false} onChange={(e) => onChange({ collapse: e.target.checked ? undefined : false })} style={{ accentColor: "#1F8A4C" }} />
               {t("studio.chromeCollapse")}

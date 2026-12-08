@@ -233,6 +233,10 @@ export interface TemplateProject {
   tabs: (tabs: readonly LayoutTab[], site: string | null) => LayoutTab[];
   /** The sign-in screen, the account menu and the courses' looks; `platform` Yallapp's address, for its pictures. */
   screens: (platform: string) => StudioScreens;
+  /** 258 B Its tabs' pages made over (their headers, the elements over their screens), made with `ctx`. */
+  tab_page?: (slug: string, page: StudioPage, ctx: SectionContext) => StudioPage;
+  /** 258 B Pages of its own its tabs open (Bedo Pro's Exam centre), made with `ctx` in its words. */
+  pages?: (ctx: SectionContext) => { slug: string; title: string; studio: StudioPage }[];
 }
 
 /** The owner's website as an https address without a trailing slash, or null. */
