@@ -13504,7 +13504,7 @@ components:
                 colours unless `main_color` and `second_color` change them.
               required: [look, background]
               properties:
-                look: { type: string, enum: [signature, cinema, aurora, editorial, monogram] }
+                look: { type: string, enum: [signature, cinema, aurora, editorial, monogram, crest], description: "258 `crest`: the logo large as it is, the app's name in spaced capitals, the subtitle, a short line filling in the second colour, the title quietly at the foot, a crest's fine lines in a corner." }
                 background:
                   description: "The background in light (and, while `background_dark` is null, a photo in dark too, darker)."
                   type: object

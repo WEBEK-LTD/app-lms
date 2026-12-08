@@ -532,7 +532,7 @@ export const BEDO_PROJECT: TemplateProject = {
       course_card: { style: "tile", radius: 16, hide: ["price"] },
       course_page: { cover: "full", bar: "classic", hide: [] },
       launch: {
-        look: "signature",
+        look: "crest",
         background: { type: "color", color: C.navy, from: null, to: null, direction: "vertical", image_url: null, overlay: null, text_color: "#FFFFFF" },
         background_dark: null,
         logo: "picture",

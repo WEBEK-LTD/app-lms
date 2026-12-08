@@ -7,7 +7,10 @@ import 'json.dart';
 /// picture with the logo over its edge, `monogram` the mark in a turning
 /// ring. Each part has the look's own default. The app keeps it on the
 /// phone and shows it from its next start ([LaunchStore]).
-enum LaunchStyle { signature, cinema, aurora, editorial, monogram }
+/// 258 `crest` (Bedo Pro's): the logo large as it is, the app's name in
+/// spaced capitals, the subtitle, a short line filling in the second colour,
+/// the title quietly at the foot, a crest's fine lines in a corner.
+enum LaunchStyle { signature, cinema, aurora, editorial, monogram, crest }
 
 enum LaunchBackgroundType { color, gradient, photo }
 
@@ -64,7 +67,9 @@ extension on String {
 
 /// Each look's own loading sign and background.
 LaunchLoader launchDefaultLoader(LaunchStyle look) => switch (look) {
-  LaunchStyle.signature || LaunchStyle.cinema => LaunchLoader.bar,
+  LaunchStyle.signature ||
+  LaunchStyle.cinema ||
+  LaunchStyle.crest => LaunchLoader.bar,
   LaunchStyle.aurora => LaunchLoader.dots,
   LaunchStyle.editorial => LaunchLoader.steps,
   LaunchStyle.monogram => LaunchLoader.ring,
@@ -83,6 +88,7 @@ int launchDefaultOverlay(LaunchStyle look, {required bool dark}) =>
       LaunchStyle.aurora => dark ? 50 : 35,
       LaunchStyle.editorial => dark ? 28 : 0,
       LaunchStyle.monogram => dark ? 60 : 45,
+      LaunchStyle.crest => dark ? 55 : 40,
     };
 
 class LaunchBackground {

@@ -31,7 +31,7 @@ class Studio_Screens {
 	// 131.25 The store's checkout looks.
 	const CHECKOUT_LOOKS = array( 'gift' );
 	const SYSTEM_SCREENS = array( 'account', 'settings', 'notifications', 'language', 'edit_profile', 'help', 'lists', 'sign_in', 'code', 'states' );
-	const LAUNCH_LOOKS   = array( 'signature', 'cinema', 'aurora', 'editorial', 'monogram' );
+	const LAUNCH_LOOKS   = array( 'signature', 'cinema', 'aurora', 'editorial', 'monogram', 'crest' );
 	// 130.52 Studio's course screens: the looks, and each screen's options the app knows.
 	const COURSE_LOOKS   = array( 'cinema', 'ring', 'index', 'on_air' );
 	const COURSE_OPTIONS = array(
@@ -64,6 +64,7 @@ class Studio_Screens {
 		'aurora'    => 'dots',
 		'editorial' => 'steps',
 		'monogram'  => 'ring',
+		'crest'     => 'bar',
 	);
 	const ITEMS          = array( 'orders', 'points', 'certificates', 'memberships', 'quiz_results', 'live_classes', 'learning_paths', 'achievements', 'wishlist', 'downloads', 'my_courses', 'restaurant', 'teachers', 'teacher', 'teach', 'shipments', 'food_orders', 'rides', 'chat', 'notifications', 'settings', 'help', 'privacy', 'terms', 'link' );
 

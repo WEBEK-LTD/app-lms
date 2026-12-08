@@ -48,7 +48,7 @@ export function LaunchPreview({ launch, brand, dark, title, subtitle, welcome, r
   return (
     <div className="relative overflow-hidden rounded-[30px] shadow-[0_16px_40px_rgba(22,22,29,.14)]" style={{ width, height: Math.round(844 * scale) }} data-testid="launch-preview" data-look={launch.look} data-dark={dark ? "" : undefined}>
       <div dir={rtl ? "rtl" : "ltr"} className="yl-launch absolute top-0 left-0 overflow-hidden" style={{ width: 390, height: 844, transform: `scale(${scale})`, transformOrigin: "top left", fontWeight: 400 }}>
-        {launch.look === "cinema" ? <Cinema {...props} /> : launch.look === "aurora" ? <Aurora {...props} /> : launch.look === "editorial" ? <Editorial {...props} /> : launch.look === "monogram" ? <Monogram {...props} /> : <Signature {...props} />}
+        {launch.look === "cinema" ? <Cinema {...props} /> : launch.look === "aurora" ? <Aurora {...props} /> : launch.look === "editorial" ? <Editorial {...props} /> : launch.look === "monogram" ? <Monogram {...props} /> : launch.look === "crest" ? <Crest {...props} /> : <Signature {...props} />}
       </div>
     </div>
   );
@@ -248,6 +248,45 @@ function Editorial(p: LookProps) {
       <div style={{ ...abs, insetInlineStart: 36, bottom: 64 }}>
         <Loader kind={p.launch.loader} c={c} dot={dotOf(c)} />
       </div>
+    </div>
+  );
+}
+
+/** 258 Crest (Bedo Pro's): the logo large as it is, the name in spaced capitals, the subtitle, a short line in the second colour, the title at the foot, a crest's fine lines in a corner. */
+function Crest(p: LookProps) {
+  const { c, k } = p;
+  const line = withAlpha(c.text, 0.06);
+  const shield = (i: number) => {
+    const w = 281;
+    const inset = i * w * 0.075;
+    const x = 360 - w * 0.62 + inset;
+    const y = -w * 0.32 + inset * 1.15;
+    const ww = w - inset * 2;
+    const hh = w * 1.18 - inset * 2.3;
+    return `M${x} ${y + hh * 0.08} Q${x + ww * 0.5} ${y - hh * 0.04} ${x + ww} ${y + hh * 0.08} L${x + ww} ${y + hh * 0.52} C${x + ww} ${y + hh * 0.78} ${x + ww * 0.72} ${y + hh * 0.92} ${x + ww * 0.5} ${y + hh} C${x + ww * 0.28} ${y + hh * 0.92} ${x} ${y + hh * 0.78} ${x} ${y + hh * 0.52} Z`;
+  };
+  return (
+    <div data-launch-look="crest" style={{ ...abs, inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+      <Fill fill={c.screen} />
+      <svg aria-hidden="true" viewBox="0 0 360 780" preserveAspectRatio="xMaxYMin slice" style={{ ...abs, inset: 0, width: "100%", height: "100%", transform: p.rtl ? "scaleX(-1)" : undefined }}>
+        {[0, 1, 2].map((i) => (
+          <path key={i} d={shield(i)} fill="none" stroke={line} strokeWidth="1" />
+        ))}
+        {Array.from({ length: 7 }, (_, i) => (
+          <line key={i} x1="12" x2="20" y1={160 + i * 14} y2={160 + i * 14} stroke={line} strokeWidth="1" />
+        ))}
+      </svg>
+      <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <Tile p={p} size={112 * k} radius={28 * k} letters={56 * k} />
+        <div style={{ marginTop: 28, fontSize: 22, fontWeight: 800, lineHeight: 1, letterSpacing: p.rtl ? 0 : 10, color: c.text }}>{p.rtl ? p.brand.appName : p.brand.appName.toLocaleUpperCase()}</div>
+        {p.subtitle ? <div style={{ marginTop: 10, fontSize: 13, fontWeight: 500, letterSpacing: p.rtl ? 0 : 0.4, color: c.muted }}>{p.subtitle}</div> : null}
+        {p.launch.loader !== "none" ? (
+          <div style={{ marginTop: 36, width: 120, height: 2, background: withAlpha(c.text, 0.12) }}>
+            <div style={{ width: "60%", height: 2, background: c.accent }} />
+          </div>
+        ) : null}
+      </div>
+      <div style={{ ...abs, bottom: 28, left: 0, right: 0, textAlign: "center", fontSize: 13, fontWeight: 500, color: withAlpha(c.muted, 0.8) }}>{p.title}</div>
     </div>
   );
 }

@@ -82,6 +82,7 @@ class LaunchScreen extends StatelessWidget {
             LaunchStyle.aurora => _Aurora(data),
             LaunchStyle.editorial => _Editorial(data),
             LaunchStyle.monogram => _Monogram(data),
+            LaunchStyle.crest => _Crest(data, name: appName),
           },
         ),
       ),
@@ -1351,4 +1352,186 @@ class _Monogram extends StatelessWidget {
       ],
     );
   }
+}
+
+/// 258 · Crest (Bedo Pro's): on the look's colour, the logo large as it is,
+/// the app's name in spaced capitals, the subtitle, a short line filling in
+/// the second colour, the title quietly at the foot, and a crest's fine
+/// lines in the top corner.
+class _Crest extends StatelessWidget {
+  const _Crest(this.d, {required this.name});
+
+  final _Launch d;
+  final String name;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = d.c;
+    final k = d.k;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final soft = c.muted;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        _Fill(c.screen),
+        Positioned.fill(
+          child: IgnorePointer(
+            child: CustomPaint(
+              key: const ValueKey('launch-crest-lines'),
+              painter: _CrestLines(
+                color: c.text.withValues(alpha: 0.06),
+                rtl: rtl,
+              ),
+            ),
+          ),
+        ),
+        Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _Logo(d, size: 112 * k, radius: 28 * k, letters: 56 * k),
+              const SizedBox(height: 28),
+              Text(
+                d.upper(name),
+                key: const ValueKey('launch-crest-name'),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 22,
+                  height: 1,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: d.spacing(name, 10),
+                  color: c.text,
+                ),
+              ),
+              if (d.subtitle != null) ...[
+                const SizedBox(height: 10),
+                Text(
+                  d.subtitle!,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 13,
+                    height: 1.45,
+                    fontWeight: FontWeight.w500,
+                    letterSpacing: d.spacing(d.subtitle!, 0.4),
+                    color: soft,
+                  ),
+                ),
+              ],
+              if (d.look.loader != LaunchLoader.none) ...[
+                const SizedBox(height: 36),
+                _Loop(
+                  period: const Duration(milliseconds: 1800),
+                  still: 1,
+                  builder: (context, t) => SizedBox(
+                    key: const ValueKey('launch-crest-line'),
+                    width: 120,
+                    height: 2,
+                    child: Stack(
+                      children: [
+                        Container(color: c.text.withValues(alpha: 0.12)),
+                        FractionallySizedBox(
+                          widthFactor: Curves.easeOut.transform(t),
+                          child: Container(color: c.accent),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: MediaQuery.paddingOf(context).bottom + 28,
+          child: Text(
+            d.title,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 13,
+              height: 1.45,
+              fontWeight: FontWeight.w500,
+              color: soft.withValues(alpha: 0.8),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// 258 A crest's three nested outlines over the top end corner and a short
+/// ledger of rules down the start margin (Bedo Pro's backdrop).
+class _CrestLines extends CustomPainter {
+  _CrestLines({required this.color, required this.rtl});
+
+  final Color color;
+  final bool rtl;
+
+  static Path _shield(Rect r) {
+    final w = r.width, h = r.height;
+    return Path()
+      ..moveTo(r.left, r.top + h * 0.08)
+      ..quadraticBezierTo(
+        r.left + w * 0.5,
+        r.top - h * 0.04,
+        r.right,
+        r.top + h * 0.08,
+      )
+      ..lineTo(r.right, r.top + h * 0.52)
+      ..cubicTo(
+        r.right,
+        r.top + h * 0.78,
+        r.left + w * 0.72,
+        r.top + h * 0.92,
+        r.left + w * 0.5,
+        r.bottom,
+      )
+      ..cubicTo(
+        r.left + w * 0.28,
+        r.top + h * 0.92,
+        r.left,
+        r.top + h * 0.78,
+        r.left,
+        r.top + h * 0.52,
+      )
+      ..close();
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1;
+    canvas.save();
+    if (rtl) {
+      canvas.translate(size.width, 0);
+      canvas.scale(-1, 1);
+    }
+    final w = (size.width * 0.78).clamp(0.0, 340.0);
+    final origin = Offset(size.width - w * 0.62, -w * 0.32);
+    for (var i = 0; i < 3; i++) {
+      final inset = i * w * 0.075;
+      canvas.drawPath(
+        _shield(
+          Rect.fromLTWH(
+            origin.dx + inset,
+            origin.dy + inset * 1.15,
+            w - inset * 2,
+            w * 1.18 - inset * 2.3,
+          ),
+        ),
+        paint,
+      );
+    }
+    for (var y = 160.0; y < 160 + 7 * 14; y += 14) {
+      canvas.drawLine(Offset(12, y), Offset(20, y), paint);
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_CrestLines old) => old.color != color || old.rtl != rtl;
 }

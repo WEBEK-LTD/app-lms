@@ -75,11 +75,11 @@ describe("258 Bedo Pro, a Studio template", () => {
     expect(home.body.children!.length).toBeGreaterThan(6);
   });
 
-  it("has its screens: the launch on navy with the crest, the band sign-in, the account card", () => {
+  it("has its screens: the crest launch on navy, the band sign-in, the account card", () => {
     const screens = BEDO_PROJECT.screens(appUrl());
     const parsed = parseStudioScreens(JSON.parse(JSON.stringify(screens)));
     expect(parsed.problems).toEqual([]);
-    expect(screens.launch).toMatchObject({ look: "signature" });
+    expect(screens.launch).toMatchObject({ look: "crest" });
     expect(screens.sign_in).toMatchObject({ style: "band" });
     expect(screens.account_menu).toMatchObject({ header: "card" });
   });

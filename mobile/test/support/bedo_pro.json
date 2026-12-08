@@ -177,7 +177,7 @@
    "hide": []
   },
   "launch": {
-   "look": "signature",
+   "look": "crest",
    "background": {
     "type": "color",
     "color": "#0A2A47",

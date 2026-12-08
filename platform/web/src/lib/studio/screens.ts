@@ -173,7 +173,9 @@ export type ScreenLooks = Partial<{ [K in ScreenLookKey]: (typeof SCREEN_LOOKS)[
  * default; the colours follow the project's main and second colours unless
  * changed here. The app keeps it and shows it from its next start.
  */
-export const LAUNCH_LOOKS = ["signature", "cinema", "aurora", "editorial", "monogram"] as const;
+// 258 `crest` (Bedo Pro's): the logo large as it is, the app's name in spaced capitals, the subtitle, a short line
+// filling in the second colour, the title quietly at the foot, a crest's fine lines in a corner.
+export const LAUNCH_LOOKS = ["signature", "cinema", "aurora", "editorial", "monogram", "crest"] as const;
 export type LaunchStyle = (typeof LAUNCH_LOOKS)[number];
 export const LAUNCH_BACKGROUNDS = ["color", "gradient", "photo"] as const;
 export type LaunchBackgroundType = (typeof LAUNCH_BACKGROUNDS)[number];
@@ -191,8 +193,8 @@ export const LAUNCH_THEMES = ["system", "light", "dark"] as const;
 export type LaunchTheme = (typeof LAUNCH_THEMES)[number];
 
 /** Each look's own loading sign and background. */
-export const LAUNCH_DEFAULT_LOADER: Record<LaunchStyle, LaunchLoader> = { signature: "bar", cinema: "bar", aurora: "dots", editorial: "steps", monogram: "ring" };
-export const LAUNCH_DEFAULT_BACKGROUND: Record<LaunchStyle, LaunchBackgroundType> = { signature: "color", cinema: "photo", aurora: "color", editorial: "photo", monogram: "color" };
+export const LAUNCH_DEFAULT_LOADER: Record<LaunchStyle, LaunchLoader> = { signature: "bar", cinema: "bar", aurora: "dots", editorial: "steps", monogram: "ring", crest: "bar" };
+export const LAUNCH_DEFAULT_BACKGROUND: Record<LaunchStyle, LaunchBackgroundType> = { signature: "color", cinema: "photo", aurora: "color", editorial: "photo", monogram: "color", crest: "color" };
 /** How dark a photo is made under the words, in light and in dark (0 to 80 %). */
 export const LAUNCH_DEFAULT_OVERLAY: Record<LaunchStyle, { light: number; dark: number }> = {
   signature: { light: 40, dark: 55 },
@@ -200,6 +202,7 @@ export const LAUNCH_DEFAULT_OVERLAY: Record<LaunchStyle, { light: number; dark: 
   aurora: { light: 35, dark: 50 },
   editorial: { light: 0, dark: 28 },
   monogram: { light: 45, dark: 60 },
+  crest: { light: 40, dark: 55 },
 };
 export const LAUNCH_LIMITS = { title: 40, subtitle: 80, overlay: 80 } as const;
 
