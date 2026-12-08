@@ -223,7 +223,7 @@ export function ScreensEditor({
 
   const screens: StudioScreens = useMemo(
     () => ({
-      sign_in: { ...look, title: clean(look.title), subtitle: clean(look.subtitle), ...(look.note ? { note: clean(look.note) } : {}) },
+      sign_in: { ...look, title: clean(look.title), subtitle: clean(look.subtitle), ...(look.note ? { note: clean(look.note) } : {}), ...(look.email_label ? { email_label: clean(look.email_label) } : {}), ...(look.register_url?.trim() ? { register_url: look.register_url.trim() } : { register_url: null }) },
       account_menu: {
         header,
         ...(header === "night" && accent.toUpperCase() !== NIGHT_GOLD ? { accent: accent.toUpperCase() } : {}),
@@ -450,6 +450,34 @@ export function ScreensEditor({
                   />
                 </label>
               ))}
+              {/* 258 The first field's name, and the page Create account opens. */}
+              <span className="text-[15px] font-bold">{t("studio.bandEmailLabel")}</span>
+              <span className="text-sm text-muted">{t("studio.bandEmailLabelHint")}</span>
+              {languages.map((l) => (
+                <label key={`email-${l.code}`} className="flex flex-col gap-1 text-sm">
+                  <span className="font-semibold">{t("studio.bandNoteIn", { language: l.name })}</span>
+                  <input
+                    className="h-11 rounded-[10px] border border-line-strong px-3"
+                    maxLength={SCREEN_LIMITS.label}
+                    value={look.email_label?.[l.code] ?? ""}
+                    onChange={(e) => setLook((v) => ({ ...v, email_label: { ...(v.email_label ?? {}), [l.code]: e.target.value } }))}
+                    data-band-email-label={l.code}
+                  />
+                </label>
+              ))}
+              <label className="flex flex-col gap-1 text-sm">
+                <span className="text-[15px] font-bold">{t("studio.bandRegister")}</span>
+                <span className="text-sm text-muted">{t("studio.bandRegisterHint")}</span>
+                <input
+                  type="url"
+                  dir="ltr"
+                  placeholder="https://"
+                  className="h-11 rounded-[10px] border border-line-strong px-3"
+                  value={look.register_url ?? ""}
+                  onChange={(e) => setLook((v) => ({ ...v, register_url: e.target.value }))}
+                  data-band-register=""
+                />
+              </label>
               <div className="flex flex-wrap gap-4">
                 {(["background", "dark_background", "accent", "dark_accent"] as const).map((key) => (
                   <label key={key} className="flex items-center gap-2 text-sm">

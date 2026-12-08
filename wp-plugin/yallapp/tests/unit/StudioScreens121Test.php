@@ -66,6 +66,35 @@ class StudioScreens121Test extends TestCase {
 		// 258 The band (Bedo Pro's template).
 		$band = Studio_Screens::of_status( array( 'screens' => array( 'sign_in' => array( 'style' => 'band' ) ) ) );
 		$this->assertSame( 'band', $band['sign_in']['style'] );
+		$this->assertArrayNotHasKey( 'register_url', $band['sign_in'] );
+		// 258 Its first field's name and its Create account page; not https, none.
+		$own = Studio_Screens::of_status(
+			array(
+				'screens' => array(
+					'sign_in' => array(
+						'style'        => 'band',
+						'email_label'  => array(
+							'en' => 'Email or username',
+							'ar' => 'البريد الإلكتروني أو اسم المستخدم',
+						),
+						'register_url' => 'https://academy.test/student-registration/',
+					),
+				),
+			)
+		);
+		$this->assertSame( 'Email or username', $own['sign_in']['email_label']['en'] );
+		$this->assertSame( 'https://academy.test/student-registration/', $own['sign_in']['register_url'] );
+		$plain = Studio_Screens::of_status(
+			array(
+				'screens' => array(
+					'sign_in' => array(
+						'style'        => 'band',
+						'register_url' => 'http://academy.test/register',
+					),
+				),
+			)
+		);
+		$this->assertArrayNotHasKey( 'register_url', $plain['sign_in'] );
 		// 123 The premium academy's account header.
 		$academy = Studio_Screens::of_status( array( 'screens' => array( 'account_menu' => array( 'header' => 'academy' ) ) ) );
 		$this->assertSame( 'academy', $academy['account_menu']['header'] );

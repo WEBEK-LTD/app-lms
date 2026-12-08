@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yallapp/core/api/models/models.dart';
 import 'package:yallapp/core/config/build_config_data.dart';
+import 'package:yallapp/core/widgets/buttons.dart';
 import 'package:yallapp/modules/shared/auth/sign_in_screen.dart'
     show PhoneNumberField;
 import 'package:yallapp/modules/shared/pages/content_blocks.dart'
@@ -159,5 +160,78 @@ void main() {
     expect(find.text('Use your academy student account.'), findsOneWidget);
     // The form under the band.
     expect(find.byType(PhoneNumberField), findsOneWidget);
+  });
+
+  testWidgets('the band names its first field, takes a username, and opens the '
+      "owner's registration page from an outlined Create account", (
+    tester,
+  ) async {
+    final config = configJson();
+    config['auth'] = {
+      ...(config['auth'] as Map<String, dynamic>),
+      'methods': ['email'],
+      'email_sign_in': 'password',
+    };
+    config['screens'] = {
+      'sign_in': {
+        'style': 'band',
+        'image_url': null,
+        'title': {'en': 'Sign in.'},
+        'subtitle': <String, String>{},
+        'show_logo': false,
+        'email_label': {'en': 'Email or username'},
+        'register_url': 'https://academy.test/student-registration/',
+      },
+    };
+    await TestApp(api: FakeApi(config: config)).pump(tester);
+    expect(find.text('Email or username'), findsOneWidget);
+    expect(find.text('Email address'), findsNothing);
+    // A username is taken with a password.
+    await tester.enterText(
+      find.byKey(const ValueKey('sign-in-email')),
+      'mariam.k',
+    );
+    await tester.enterText(find.byType(TextField).last, 'secret-pass');
+    await tester.pump();
+    final button = tester.widget<PrimaryButton>(find.byType(PrimaryButton));
+    expect(button.onPressed, isNotNull);
+    // The outlined Create account, instead of the app's own.
+    final register = find.byKey(const ValueKey('sign-in-band-register'));
+    expect(register, findsOneWidget);
+    expect(find.text('Create account'), findsOneWidget);
+    expect(find.text('Create an account'), findsNothing);
+  });
+
+  testWidgets('without a page, no Create account; without a name, the email', (
+    tester,
+  ) async {
+    final config = configJson();
+    config['auth'] = {
+      ...(config['auth'] as Map<String, dynamic>),
+      'methods': ['email'],
+      'email_sign_in': 'password',
+    };
+    config['screens'] = {
+      'sign_in': {
+        'style': 'band',
+        'image_url': null,
+        'title': {'en': 'Sign in.'},
+        'subtitle': <String, String>{},
+        'show_logo': false,
+      },
+    };
+    await TestApp(api: FakeApi(config: config)).pump(tester);
+    expect(find.text('Email address'), findsOneWidget);
+    expect(find.byKey(const ValueKey('sign-in-band-register')), findsNothing);
+    await tester.enterText(
+      find.byKey(const ValueKey('sign-in-email')),
+      'mariam.k',
+    );
+    await tester.enterText(find.byType(TextField).last, 'secret-pass');
+    await tester.pump();
+    expect(
+      tester.widget<PrimaryButton>(find.byType(PrimaryButton)).onPressed,
+      isNull,
+    );
   });
 }

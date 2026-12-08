@@ -373,6 +373,15 @@ class Studio_Screens {
 				$look[ $field ] = $colour;
 			}
 		}
+		// 258 The band's first field's name and the page Create account opens.
+		$email_label = self::texts( $raw['email_label'] ?? null, 40 );
+		if ( is_array( $email_label ) ) {
+			$look['email_label'] = $email_label;
+		}
+		$register = self::url( $raw['register_url'] ?? null );
+		if ( null !== $register ) {
+			$look['register_url'] = $register;
+		}
 		return $look;
 	}
 

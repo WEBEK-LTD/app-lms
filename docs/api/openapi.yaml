@@ -13271,6 +13271,8 @@ components:
                 dark_background: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 `background` by night; missing, the app's dark background." }
                 accent: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 For `band`: its links (Show, Forgot password?); missing, the app's link colour." }
                 dark_accent: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 `accent` by night; missing, `accent`." }
+                email_label: { type: object, additionalProperties: { type: string, maxLength: 40 }, description: "258 For `band`: the first field's name per language code (e.g. Email or username); with it a username is taken too where sign-in is by password. Missing, the app's Email address." }
+                register_url: { type: [string, 'null'], format: uri, description: "258 For `band`: the site's registration page (https); set, an outlined Create account under the button opens it in the app with the site's header and footer hidden. Missing, no button." }
             account_menu:
               type: object
               required: [header, items]

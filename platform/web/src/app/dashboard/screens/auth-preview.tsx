@@ -96,7 +96,7 @@ function Logo({ url, appName, color, glass, size = 28 }: { url?: string | null; 
 }
 
 /** The form of each screen: the phone number, the six boxes of the code, or the name; then its button. */
-function Form({ screen, th, color, gold, w }: { screen: AuthScreen; th: Theme; color: string; gold?: boolean; w: AuthWords }) {
+function Form({ screen, th, color, gold, w, first }: { screen: AuthScreen; th: Theme; color: string; gold?: boolean; w: AuthWords; first?: string | null }) {
   const field = (label: string) => (
     <span className="flex h-6 w-full items-center rounded-md border px-1.5 text-[8px]" style={{ borderColor: th.fieldLine, background: th.field, color: th.muted }}>
       {label}
@@ -114,6 +114,9 @@ function Form({ screen, th, color, gold, w }: { screen: AuthScreen; th: Theme; c
         </span>
       ) : screen === "signup" ? (
         field(w.fullName)
+      ) : first ? (
+        // 258 The band's first field by its owner's name.
+        field(first)
       ) : (
         <span className="flex gap-1" dir="ltr">
           <span className="flex h-6 flex-none items-center rounded-md border px-1 text-[8px] font-semibold" style={{ borderColor: th.fieldLine, background: th.field, color: th.text }}>
@@ -270,7 +273,13 @@ function OwnAuthPreview({ screen, look, photo, title, subtitle, appName, color, 
           {line ? <span className="leading-snug opacity-80">{line}</span> : null}
         </div>
         <div className="absolute inset-x-2.5 top-[40%] flex flex-col gap-1.5" style={{ color: th.text }} data-preview-form="under-band">
-          <Form screen={screen} th={th} color={color} w={w} />
+          <Form screen={screen} th={th} color={color} w={w} first={look.email_label?.[lang]?.trim() || null} />
+          {/* 258 The outlined Create account, with a page to open. */}
+          {screen === "sign_in" && look.register_url ? (
+            <span className="flex h-6 w-full items-center justify-center rounded-md border font-bold" style={{ borderColor: th.fieldLine, color: th.text }} data-preview-register="">
+              {w.createAccount}
+            </span>
+          ) : null}
         </div>
       </Frame>
     );

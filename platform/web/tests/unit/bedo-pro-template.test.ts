@@ -80,7 +80,8 @@ describe("258 Bedo Pro, a Studio template", () => {
     const parsed = parseStudioScreens(JSON.parse(JSON.stringify(screens)));
     expect(parsed.problems).toEqual([]);
     expect(screens.launch).toMatchObject({ look: "crest" });
-    expect(screens.sign_in).toMatchObject({ style: "band" });
+    expect(screens.sign_in).toMatchObject({ style: "band", email_label: { en: "Email or username", ar: "البريد الإلكتروني أو اسم المستخدم" }, register_url: `${BEDO_SITE}/student-registration/` });
+    expect(parsed.screens.sign_in).toMatchObject({ email_label: { en: "Email or username" }, register_url: `${BEDO_SITE}/student-registration/` });
     expect(screens.account_menu).toMatchObject({ header: "card" });
   });
 

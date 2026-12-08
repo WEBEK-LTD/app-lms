@@ -19,6 +19,12 @@
     "ar": "جديد في الأكاديمية؟ حسابك هو نفسه الذي تستخدمه على الموقع.",
     "tr": "Akademide yeni misin? Hesabın, sitede kullandığın hesaptır."
    },
+   "email_label": {
+    "en": "Email or username",
+    "ar": "البريد الإلكتروني أو اسم المستخدم",
+    "tr": "E-posta veya kullanıcı adı"
+   },
+   "register_url": "https://australiandentalacademy.com/student-registration/",
    "background": "#F4F7FA",
    "dark_background": "#061B30",
    "accent": "#2F6EA3",

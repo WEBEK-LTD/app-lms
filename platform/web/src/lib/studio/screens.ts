@@ -41,6 +41,10 @@ export interface SignInLook {
   /** 258 For `band`: its links (Show, Forgot password?), by day and by night; missing, the app's link colour. */
   accent?: string | null;
   dark_accent?: string | null;
+  /** 258 For `band`: the first field's name, per language (e.g. "Email or username"); missing, the app's "Email address". With it, a username is taken too where sign-in is by password. */
+  email_label?: ScreenTexts;
+  /** 258 For `band`: the site's registration page; set, an outlined "Create account" under the button opens it in the app with the site's header and footer hidden. Missing, no button. */
+  register_url?: string | null;
 }
 
 /**
@@ -396,6 +400,12 @@ export function parseStudioScreens(input: unknown): { screens: StudioScreens; pr
     // 258 The band's line under the form and its page colours.
     const note = texts(s.note, SCREEN_LIMITS.subtitle, problems, "The line under the form");
     if (Object.keys(note).length) screens.sign_in.note = note;
+    // 258 The band's first field's name and its Create account page.
+    const emailLabel = texts(s.email_label, SCREEN_LIMITS.label, problems, "The first field's name");
+    if (Object.keys(emailLabel).length) screens.sign_in.email_label = emailLabel;
+    const register = httpsUrl(s.register_url);
+    if (s.register_url && !register) problems.push("The Create account page's address isn't one the app can open.");
+    if (register) screens.sign_in.register_url = register;
     for (const key of ["background", "dark_background", "accent", "dark_accent"] as const) {
       const colour = hexOrNull(s[key], problems);
       if (colour) screens.sign_in[key] = colour;

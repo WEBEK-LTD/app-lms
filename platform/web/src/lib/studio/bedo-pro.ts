@@ -528,6 +528,9 @@ export const BEDO_PROJECT: TemplateProject = {
           ar: "جديد في الأكاديمية؟ حسابك هو نفسه الذي تستخدمه على الموقع.",
           tr: "Akademide yeni misin? Hesabın, sitede kullandığın hesaptır.",
         },
+        // The first field as the academy's app names it, and its Create account: the site's registration page.
+        email_label: { en: "Email or username", ar: "البريد الإلكتروني أو اسم المستخدم", tr: "E-posta veya kullanıcı adı" },
+        register_url: `${BEDO_SITE}/student-registration/`,
         background: C.paper,
         dark_background: C.night,
         accent: C.skyText,

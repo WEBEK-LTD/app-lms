@@ -22,6 +22,7 @@ import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/widgets/buttons.dart';
+import '../../../core/web/web_page_screen.dart';
 import '../../../core/widgets/common.dart';
 import 'country_codes.dart';
 import 'otp_screen.dart';
@@ -186,6 +187,16 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     PasswordWay.username => _usernamePattern.hasMatch(_username.text.trim()),
   };
 
+  /// 258 The band with its own name for the first field ("Email or
+  /// username"): with a password, a username is taken too (the site's
+  /// sign-in takes either).
+  bool get _usernameToo {
+    final look = ref.read(appConfigProvider).screens?.signIn;
+    if (!_byPassword || look?.style != SignInLookStyle.band) return false;
+    final language = Localizations.localeOf(context).languageCode;
+    return (textFor(look!.emailLabel, language) ?? '').isNotEmpty;
+  }
+
   bool get _byPassword =>
       _method == SignInMethod.email &&
       ref.read(appConfigProvider).auth.emailSignIn == EmailSignIn.password;
@@ -196,7 +207,9 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
           SignInMethod.phone =>
             nationalNumber(_phone.text, _dialCode).length >= 6,
           SignInMethod.email =>
-            _emailPattern.hasMatch(_email.text.trim()) &&
+            (_emailPattern.hasMatch(_email.text.trim()) ||
+                    (_usernameToo &&
+                        _usernamePattern.hasMatch(_email.text.trim()))) &&
                 (!_byPassword || _password.text.isNotEmpty),
         };
 
@@ -442,10 +455,20 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
             color: p.textSecondary,
           )
         : TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: p.text);
+    final language = Localizations.localeOf(context).languageCode;
+    final ownName = band && own != null
+        ? textFor(own.emailLabel, language)
+        : null;
     return [
-      Text(context.l10n.emailAddress, style: label),
+      Text(
+        ownName != null && ownName.isNotEmpty
+            ? ownName
+            : context.l10n.emailAddress,
+        style: label,
+      ),
       const SizedBox(height: 10),
       TextField(
+        key: const ValueKey('sign-in-email'),
         controller: _email,
         keyboardType: TextInputType.emailAddress,
         textInputAction: _byPassword
@@ -453,7 +476,9 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
             : TextInputAction.send,
         autocorrect: false,
         textDirection: TextDirection.ltr,
-        autofillHints: const [AutofillHints.email],
+        autofillHints: _usernameToo
+            ? const [AutofillHints.email, AutofillHints.username]
+            : const [AutofillHints.email],
         inputFormatters: [LengthLimitingTextInputFormatter(191)],
         style: TextStyle(fontSize: 17, color: p.text),
         decoration: InputDecoration(
@@ -709,10 +734,28 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
         loading: _sending,
         onPressed: _valid && !previewBlocked ? _submit : null,
       ),
+      // 258 The band's outlined Create account: the owner's registration
+      // page in the app, the site's header and footer hidden.
+      if (style == SignInLookStyle.band && look?.registerUrl != null) ...[
+        const SizedBox(height: 12),
+        _BandOutlined(
+          key: const ValueKey('sign-in-band-register'),
+          label: context.l10n.bandCreate,
+          onTap: () => context.push(
+            Paths.web,
+            extra: WebPageArgs(
+              url: look!.registerUrl!,
+              title: '',
+              look: const WebPageLook(hideHeader: true, hideFooter: true),
+            ),
+          ),
+        ),
+      ],
       // 118 With passwords: creating an account, or back to signing in.
       // 160 A code instead of a password is never offered: the ways above
       // are each what the owner chose for them.
-      if (passwords != null) ...[
+      if (passwords != null &&
+          !(style == SignInLookStyle.band && look?.registerUrl != null)) ...[
         const SizedBox(height: 12),
         if (_creating)
           TextButton(
@@ -1991,4 +2034,51 @@ class _BandBack extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// 258 The band's outlined button (Create account): as tall as the button
+/// over it, its corners, a line in the page's border colour and the words
+/// in the text colour.
+class _BandOutlined extends StatelessWidget {
+  const _BandOutlined({super.key, required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
+    return Semantics(
+      button: true,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(14),
+          child: Container(
+            height: 56,
+            padding: const EdgeInsets.symmetric(horizontal: 22),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: p.border, width: 1.4),
+            ),
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 15.5,
+                height: 1.2,
+                fontWeight: FontWeight.w700,
+                letterSpacing: arabic ? 0 : -0.1,
+                color: p.text,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

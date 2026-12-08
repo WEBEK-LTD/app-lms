@@ -124,6 +124,18 @@ describe("132.6 saved, then served to the app", () => {
     expect(authLookOf(served)).toEqual({ kind: "system", look, image: PHOTO });
   });
 
+  it("258 the band's first field's name and its Create account page: kept when https, refused otherwise", () => {
+    const ok = parseStudioScreens({ sign_in: { ...signIn("band"), email_label: { en: " Email or username ", ar: "البريد الإلكتروني أو اسم المستخدم", xx_bad: "x" }, register_url: "https://site.test/student-registration/" } });
+    expect(ok.problems).toEqual([]);
+    expect(ok.screens.sign_in).toMatchObject({ email_label: { en: "Email or username", ar: "البريد الإلكتروني أو اسم المستخدم" }, register_url: "https://site.test/student-registration/" });
+    const bad = parseStudioScreens({ sign_in: { ...signIn("band"), email_label: { en: "x".repeat(41) }, register_url: "http://site.test/register" } });
+    expect(bad.problems).toHaveLength(2);
+    expect(bad.screens.sign_in?.register_url).toBeUndefined();
+    expect(bad.screens.sign_in?.email_label).toBeUndefined();
+    // Missing, none: an old look as it was.
+    expect(parseStudioScreens({ sign_in: signIn("band") }).screens.sign_in).not.toHaveProperty("register_url");
+  });
+
   it("a WordPress site gets the same in its license status", async () => {
     const saved = await save({ sign_in: signIn("premium"), system: { look: "petal", screens: { sign_in: "classic", code: "classic" } } }, "wordpress");
     expect(screensConfig(saved).screens).toEqual({ sign_in: signIn("premium"), system: { look: "petal", screens: { sign_in: "classic", code: "classic" } } });

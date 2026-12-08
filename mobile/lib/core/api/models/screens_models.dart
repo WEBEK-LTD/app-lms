@@ -44,6 +44,8 @@ class SignInLook {
     this.darkBackground,
     this.accent,
     this.darkAccent,
+    this.emailLabel = const {},
+    this.registerUrl,
   });
 
   factory SignInLook.fromJson(Json json) {
@@ -68,8 +70,21 @@ class SignInLook {
       darkBackground: optString(json, 'dark_background'),
       accent: optString(json, 'accent'),
       darkAccent: optString(json, 'dark_accent'),
+      emailLabel: _texts(json['email_label']),
+      registerUrl: _https(optString(json, 'register_url')),
     );
   }
+
+  static String? _https(String? url) =>
+      url != null && url.startsWith('https://') ? url : null;
+
+  /// 258 For `band`: the first field's name, per language; set, a username
+  /// is taken too where sign-in is by password.
+  final Map<String, String> emailLabel;
+
+  /// 258 For `band`: the site's registration page, opened in the app with
+  /// the site's header and footer hidden by an outlined Create account.
+  final String? registerUrl;
 
   /// 258 For `band`: a line with an info icon under the form, per language.
   final Map<String, String> note;
