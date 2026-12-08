@@ -1,0 +1,20 @@
+Bedo Pro is the Australian Dental Academy's app for dentists preparing for the Australian Dental Council (ADC) Part 1 and Part 2 exams. Students follow the courses they are enrolled in at australiandentalacademy.com.
+
+Sign-in: use the demo account in the sign-in information (email and password). It is enrolled in an ADC Part 1 course and a free course, with lessons in progress, a finished course with a certificate, past exam results and notifications.
+[OWNER: add the demo account's email and password in App Store Connect, App Review Information, Sign-in required. Never in this file.]
+
+How to reach every screen:
+- First launch: the landing story (swipe the three chapters), then Sign in, Create account (email, then a 6-digit code sent by email, then name and password), Forgot password, or Continue as guest (catalog only).
+- Home (first tab): next lesson to continue, next live session, Part 1 and Part 2, the exam centre. Search is the magnifier at the top.
+- Courses (second tab): Part 1 and Part 2 courses; tap a course for its curriculum; tap a lesson to open it (video and notes) and mark it as done.
+- My learning (third tab): courses in progress and finished.
+- Exams (fourth tab): mock exam, past results, free lectures and ID verification. These are the academy's own web pages, opened inside the app and already signed in.
+- Account (fifth tab): profile, certificates, notifications, settings (language English/Arabic, appearance, notification preferences), edit profile, change password, signed-in devices, privacy and data, help and FAQ, legal pages, sign out.
+
+No in-app purchases. The app sells nothing and shows no prices, buy buttons or links to buy. Paid courses are bought on the academy's website, outside the app (Guideline 3.1.3(a), reader-style access to content the student already has). A paid course the student isn't enrolled in only says it opens to enrolled students.
+
+Account deletion (5.1.1(v)): Account, Privacy and data, Delete account. It deletes the account after a confirmation. It can also be deleted at https://australiandentalacademy.com/account/delete/.
+
+Privacy policy: https://australiandentalacademy.com/privacy-policy/ (also in the app: Account, Privacy policy).
+
+Notifications are only about the student's own courses (new lessons, live sessions). No tracking, no advertising, no third-party analytics.

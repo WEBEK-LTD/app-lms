@@ -1,4 +1,4 @@
-package tr.com.yallapp.bedo_pro
+package com.australiandentalacademy.bedopro
 
 import io.flutter.embedding.android.FlutterActivity
 

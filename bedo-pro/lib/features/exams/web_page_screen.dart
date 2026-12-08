@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../core/l10n/strings.dart';
@@ -17,10 +18,20 @@ import 'exams_screen.dart';
 /// One of the exam pages inside the app: the app's own bar over it (its
 /// name, the site's name, reload, close) and a red line while it loads.
 /// The academy's own pages open signed in, with the site's header and
-/// footer hidden; links on the page stay inside.
+/// footer hidden. Links to the academy's sites stay inside; any other
+/// address opens in the phone's browser (no open web browsing in the app).
 class WebPageScreen extends ConsumerStatefulWidget {
   const WebPageScreen({super.key, required this.which});
   final ExamPage which;
+
+  /// The sites the app's own pages may move between.
+  static bool staysInside(Uri uri) {
+    if (uri.scheme == 'about' || uri.scheme == 'data' || uri.scheme == 'blob') return true;
+    if (uri.scheme != 'https') return false;
+    final host = uri.host.toLowerCase();
+    bool on(String site) => host == site || host.endsWith('.$site');
+    return on(Uri.parse(ExamPage.site).host.replaceFirst('www.', '')) || on(Uri.parse(ExamPage.verification.path).host);
+  }
 
   static bool get canShowPages =>
       !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS) && WebViewPlatform.instance != null;
@@ -53,6 +64,16 @@ class _WebPageScreenState extends ConsumerState<WebPageScreen> {
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setNavigationDelegate(
         NavigationDelegate(
+          onNavigationRequest: (request) {
+            // Embedded frames (a lecture's video player) load as the page asks.
+            if (!request.isMainFrame) return NavigationDecision.navigate;
+            final uri = Uri.tryParse(request.url);
+            if (uri == null || WebPageScreen.staysInside(uri)) return NavigationDecision.navigate;
+            if (uri.scheme == 'https' || uri.scheme == 'http' || uri.scheme == 'mailto' || uri.scheme == 'tel') {
+              launchUrl(uri, mode: LaunchMode.externalApplication);
+            }
+            return NavigationDecision.prevent;
+          },
           onProgress: (p) => mounted ? setState(() => _progress = p / 100) : null,
           onPageFinished: (_) {
             if (page.ownSite) _web?.runJavaScript(_hideChrome);

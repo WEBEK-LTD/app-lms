@@ -1,0 +1,336 @@
+name: Bedo Pro release
+
+# Bedo Pro (bedo-pro/, the Australian Dental Academy's app). Run it by hand from
+# Actions › "Bedo Pro release" › Run workflow; it never runs on a push.
+#
+# It builds the release App Bundle (Android) and IPA (iOS) and attaches both to the
+# run. With `upload` on, and only when the store secrets are set, the App Bundle goes
+# to Google Play's internal testing track and the IPA to TestFlight. It never submits
+# anything for review and never touches a production track.
+#
+# Secrets and variables (names only; values live in Settings › Secrets and variables ›
+# Actions): bedo-pro/STORE-SETUP.md. The app's id and name: bedo-pro/identity.xcconfig.
+# Secrets are written only to $RUNNER_TEMP, never printed, and deleted at the end.
+
+on:
+  workflow_dispatch:
+    inputs:
+      stores:
+        description: Which stores
+        type: choice
+        options: [both, android, ios]
+        default: both
+      version:
+        description: Version name, like 1.0.1 (empty = the version in bedo-pro/pubspec.yaml)
+        type: string
+        required: false
+        default: ''
+      upload:
+        description: Upload to Google Play internal testing and TestFlight (needs the store secrets)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bedo-pro-release
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: 3.50.1
+
+jobs:
+  prepare:
+    name: Version and what's set up
+    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
+      build: ${{ steps.plan.outputs.build }}
+      app_id: ${{ steps.plan.outputs.app_id }}
+      android: ${{ steps.plan.outputs.android }}
+      ios: ${{ steps.plan.outputs.ios }}
+      play_upload: ${{ steps.plan.outputs.play_upload }}
+      ios_signed: ${{ steps.plan.outputs.ios_signed }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout: |
+            bedo-pro/pubspec.yaml
+            bedo-pro/identity.xcconfig
+          sparse-checkout-cone-mode: false
+      - id: plan
+        name: Version, build number and the secrets each store needs
+        env:
+          STORES: ${{ inputs.stores }}
+          UPLOAD: ${{ inputs.upload }}
+          VERSION_INPUT: ${{ inputs.version }}
+          OFFSET: ${{ vars.BEDO_BUILD_NUMBER_OFFSET }}
+          # Only whether each one is set, never its value.
+          HAS_BEDO_ANDROID_UPLOAD_KEYSTORE: ${{ secrets.BEDO_ANDROID_UPLOAD_KEYSTORE != '' }}
+          HAS_BEDO_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.BEDO_ANDROID_KEYSTORE_PASSWORD != '' }}
+          HAS_BEDO_ANDROID_KEY_ALIAS: ${{ secrets.BEDO_ANDROID_KEY_ALIAS != '' }}
+          HAS_BEDO_ANDROID_KEY_PASSWORD: ${{ secrets.BEDO_ANDROID_KEY_PASSWORD != '' }}
+          HAS_BEDO_PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.BEDO_PLAY_SERVICE_ACCOUNT_JSON != '' }}
+          HAS_BEDO_ASC_KEY_ID: ${{ secrets.BEDO_ASC_KEY_ID != '' }}
+          HAS_BEDO_ASC_ISSUER_ID: ${{ secrets.BEDO_ASC_ISSUER_ID != '' }}
+          HAS_BEDO_ASC_PRIVATE_KEY: ${{ secrets.BEDO_ASC_PRIVATE_KEY != '' }}
+          HAS_BEDO_APPLE_TEAM_ID: ${{ vars.BEDO_APPLE_TEAM_ID != '' }}
+        run: |
+          version="$VERSION_INPUT"
+          if [ -z "$version" ]; then
+            version=$(sed -n 's/^version: *\([0-9.]*\).*/\1/p' bedo-pro/pubspec.yaml)
+          fi
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::The version must look like 1.0.1, not \"$version\"."
+            exit 1
+          fi
+          # Both stores need a build number that only goes up: this workflow's run
+          # number, with room for re-runs of the same run.
+          attempt=$(( GITHUB_RUN_ATTEMPT > 9 ? 9 : GITHUB_RUN_ATTEMPT ))
+          build=$(( ${OFFSET:-0} + GITHUB_RUN_NUMBER * 10 + attempt ))
+          app_id=$(sed -n 's/^APP_ID *= *\(.*\)$/\1/p' bedo-pro/identity.xcconfig | tr -d '[:space:]')
+
+          all_set() { for name in "$@"; do v="HAS_$name"; [ "${!v}" = true ] || return 1; done; }
+          row() { for name in "$@"; do v="HAS_$name"; if [ "${!v}" = true ]; then echo "| \`$name\` | set |"; else echo "| \`$name\` | **missing** |"; fi; done; }
+
+          android=no; ios=no; play_upload=no; ios_signed=no
+          [ "$STORES" != ios ] && android=yes
+          [ "$STORES" != android ] && ios=yes
+          if all_set BEDO_ASC_KEY_ID BEDO_ASC_ISSUER_ID BEDO_ASC_PRIVATE_KEY BEDO_APPLE_TEAM_ID; then ios_signed=yes; fi
+          if [ "$UPLOAD" = true ] && all_set BEDO_PLAY_SERVICE_ACCOUNT_JSON BEDO_ANDROID_UPLOAD_KEYSTORE BEDO_ANDROID_KEYSTORE_PASSWORD; then play_upload=yes; fi
+          {
+            echo "version=$version"
+            echo "build=$build"
+            echo "app_id=$app_id"
+            echo "android=$android"
+            echo "ios=$ios"
+            echo "play_upload=$play_upload"
+            echo "ios_signed=$ios_signed"
+          } >> "$GITHUB_OUTPUT"
+
+          {
+            echo "## Bedo Pro $version (build $build)"
+            echo
+            echo "App id \`$app_id\`. Stores: **$STORES**. Upload: **$UPLOAD**."
+            echo
+            if [ "$android" = yes ]; then
+              echo "### Google Play"
+              echo
+              echo "| Secret | |"
+              echo "|---|---|"
+              row BEDO_ANDROID_UPLOAD_KEYSTORE BEDO_ANDROID_KEYSTORE_PASSWORD BEDO_ANDROID_KEY_ALIAS BEDO_ANDROID_KEY_PASSWORD BEDO_PLAY_SERVICE_ACCOUNT_JSON
+              echo
+              if ! all_set BEDO_ANDROID_UPLOAD_KEYSTORE BEDO_ANDROID_KEYSTORE_PASSWORD; then
+                echo "No upload key: the App Bundle is built and signed with a throwaway debug key, as a check only. Google Play won't take it."
+              fi
+              if [ "$UPLOAD" = true ] && [ "$play_upload" != yes ]; then
+                echo "**Not uploaded**: the upload key and \`BEDO_PLAY_SERVICE_ACCOUNT_JSON\` are needed (bedo-pro/STORE-SETUP.md)."
+              fi
+              echo
+            fi
+            if [ "$ios" = yes ]; then
+              echo "### App Store"
+              echo
+              echo "| Secret or variable | |"
+              echo "|---|---|"
+              row BEDO_ASC_KEY_ID BEDO_ASC_ISSUER_ID BEDO_ASC_PRIVATE_KEY BEDO_APPLE_TEAM_ID
+              echo
+              if [ "$ios_signed" != yes ]; then
+                echo "Without the App Store Connect key and \`BEDO_APPLE_TEAM_ID\` the iOS app is only compiled (unsigned): no IPA, nothing uploaded."
+              fi
+              echo
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  android:
+    name: Google Play
+    needs: prepare
+    if: ${{ needs.prepare.outputs.android == 'yes' }}
+    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
+    timeout-minutes: 60
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+      BUILD: ${{ needs.prepare.outputs.build }}
+      APP_ID: ${{ needs.prepare.outputs.app_id }}
+    defaults:
+      run:
+        working-directory: bedo-pro
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Android SDK (own runners)
+        if: runner.environment == 'self-hosted'
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Install packages
+        run: flutter pub get --enforce-lockfile
+
+      # The upload key, from the four BEDO_ANDROID_* secrets, only in $RUNNER_TEMP.
+      - name: Upload key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.BEDO_ANDROID_UPLOAD_KEYSTORE }}
+          STORE_PASSWORD: ${{ secrets.BEDO_ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.BEDO_ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.BEDO_ANDROID_KEY_PASSWORD }}
+        run: |
+          umask 077
+          if [ -z "$(printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]')" ] || [ -z "$STORE_PASSWORD" ]; then
+            echo "No upload key: this App Bundle is signed with the debug key (a check build, not for Google Play)." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          keystore="$RUNNER_TEMP/bedo-upload.jks"
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$keystore"
+          {
+            echo "BEDO_KEYSTORE_PATH=$keystore"
+            echo "BEDO_KEYSTORE_PASSWORD=$STORE_PASSWORD"
+            echo "BEDO_KEY_ALIAS=${KEY_ALIAS:-upload}"
+            echo "BEDO_KEY_PASSWORD=${KEY_PASSWORD:-$STORE_PASSWORD}"
+          } >> "$GITHUB_ENV"
+
+      - name: Build the App Bundle
+        run: flutter build appbundle --release --build-name="$VERSION" --build-number="$BUILD"
+
+      - name: Remove the upload key from the runner
+        if: always()
+        run: rm -f "$RUNNER_TEMP/bedo-upload.jks"
+
+      - name: Attach the App Bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: bedo-pro-aab
+          path: |
+            bedo-pro/build/app/outputs/bundle/release/app-release.aab
+            bedo-pro/build/app/outputs/mapping/release/mapping.txt
+          if-no-files-found: error
+          retention-days: 14
+
+      # Google Play internal testing only, as a draft-free release testers can install.
+      # Only with `upload` on and the upload key and service account set.
+      - uses: ruby/setup-ruby@e1bd6146574da5e0795075b5319b300edb30c5b0 # v1.333.0
+        if: ${{ needs.prepare.outputs.play_upload == 'yes' }}
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+          working-directory: build
+      - name: Upload to Google Play internal testing
+        if: ${{ needs.prepare.outputs.play_upload == 'yes' }}
+        working-directory: build
+        env:
+          PLAY_JSON: ${{ secrets.BEDO_PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          umask 077
+          key="$RUNNER_TEMP/bedo-play.json"
+          printf '%s' "$PLAY_JSON" > "$key"
+          trap 'rm -f "$key"' EXIT
+          bundle exec fastlane run upload_to_play_store \
+            package_name:"$APP_ID" \
+            track:internal \
+            release_status:completed \
+            aab:"$GITHUB_WORKSPACE/bedo-pro/build/app/outputs/bundle/release/app-release.aab" \
+            mapping:"$GITHUB_WORKSPACE/bedo-pro/build/app/outputs/mapping/release/mapping.txt" \
+            json_key:"$key" \
+            skip_upload_metadata:true skip_upload_changelogs:true skip_upload_images:true skip_upload_screenshots:true
+          echo "Uploaded build $BUILD to Google Play internal testing." >> "$GITHUB_STEP_SUMMARY"
+
+  ios:
+    name: App Store
+    needs: prepare
+    if: ${{ needs.prepare.outputs.ios == 'yes' }}
+    runs-on: xcode-27
+    timeout-minutes: 90
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+      BUILD: ${{ needs.prepare.outputs.build }}
+      SIGNED: ${{ needs.prepare.outputs.ios_signed }}
+      UPLOAD: ${{ inputs.upload }}
+    defaults:
+      run:
+        working-directory: bedo-pro
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Install packages
+        run: flutter pub get --enforce-lockfile
+
+      - name: Compile only (no App Store Connect key)
+        if: ${{ env.SIGNED != 'yes' }}
+        run: |
+          flutter build ios --release --no-codesign --build-name="$VERSION" --build-number="$BUILD"
+          echo "Compiled for iOS without signing: no IPA (add the App Store Connect key, bedo-pro/STORE-SETUP.md)." >> "$GITHUB_STEP_SUMMARY"
+
+      # Signing is Xcode's own (automatic, cloud-managed certificates) with the App
+      # Store Connect API key: no certificate or profile is kept anywhere.
+      - name: App Store Connect key
+        if: ${{ env.SIGNED == 'yes' }}
+        env:
+          ASC_PRIVATE_KEY: ${{ secrets.BEDO_ASC_PRIVATE_KEY }}
+        run: |
+          umask 077
+          printf '%s\n' "$ASC_PRIVATE_KEY" > "$RUNNER_TEMP/bedo-asc.p8"
+
+      - name: Archive and export the IPA
+        if: ${{ env.SIGNED == 'yes' }}
+        env:
+          ASC_KEY_ID: ${{ secrets.BEDO_ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.BEDO_ASC_ISSUER_ID }}
+          TEAM_ID: ${{ vars.BEDO_APPLE_TEAM_ID }}
+        run: |
+          flutter build ios --release --config-only --build-name="$VERSION" --build-number="$BUILD"
+          auth=(-allowProvisioningUpdates
+                -authenticationKeyPath "$RUNNER_TEMP/bedo-asc.p8"
+                -authenticationKeyID "$ASC_KEY_ID"
+                -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Runner.xcarchive" \
+            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic \
+            "${auth[@]}" archive | tail -n 40
+          # With `upload` on, the export goes straight to App Store Connect (TestFlight);
+          # otherwise it writes the IPA only.
+          destination=export
+          [ "$UPLOAD" = true ] && destination=upload
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>$destination</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>$TEAM_ID</string>
+            <key>uploadSymbols</key><true/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict>
+          </plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Runner.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/ipa" \
+            "${auth[@]}" | tail -n 40
+          if [ "$destination" = upload ]; then
+            echo "Uploaded build $BUILD to App Store Connect: it appears in TestFlight once Apple has processed it." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # The IPA is attached only when it was exported here (not uploaded straight away).
+      - name: Attach the IPA
+        if: ${{ env.SIGNED == 'yes' && inputs.upload != true }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: bedo-pro-ipa
+          path: ${{ runner.temp }}/ipa/*.ipa
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Remove the key from the runner
+        if: always()
+        run: rm -f "$RUNNER_TEMP/bedo-asc.p8"

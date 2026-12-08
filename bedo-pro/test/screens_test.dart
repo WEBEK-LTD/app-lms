@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:bedo_pro/app.dart';
 import 'package:bedo_pro/core/state.dart';
 import 'package:bedo_pro/features/exams/exams_screen.dart';
+import 'package:bedo_pro/features/exams/web_page_screen.dart';
 
 /// Every main screen in demo mode, in English and Arabic, by day and by
 /// night, on a small phone and a large one, at the largest text the app
@@ -253,5 +254,20 @@ void main() {
     expect(ExamPage.lectures.url(arabic: true), 'https://australiandentalacademy.com/ar/dashboard/free_lectures/');
     expect(ExamPage.verification.url(arabic: true), 'https://verificationacademy.com.tr/');
     expect(ExamPage.values.where((p) => p.path.contains('refund')), isEmpty);
+  });
+
+  test('the in-app pages stay on the academy\u2019s sites; other links leave for the browser', () {
+    bool inside(String url) => WebPageScreen.staysInside(Uri.parse(url));
+    for (final page in ExamPage.values) {
+      expect(inside(page.url(arabic: false)), isTrue, reason: page.name);
+      expect(inside(page.url(arabic: true)), isTrue, reason: page.name);
+    }
+    expect(inside('https://www.australiandentalacademy.com/ar/faq/'), isTrue);
+    expect(inside('about:blank'), isTrue);
+    expect(inside('http://australiandentalacademy.com/'), isFalse);
+    expect(inside('https://australiandentalacademy.com.example.org/'), isFalse);
+    expect(inside('https://notaustraliandentalacademy.com/'), isFalse);
+    expect(inside('https://www.youtube.com/watch?v=1'), isFalse);
+    expect(inside('https://checkout.example.com/pay'), isFalse);
   });
 }

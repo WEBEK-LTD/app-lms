@@ -90,9 +90,25 @@ flutter test            # every main screen: en/ar × light/dark, a 320×640 pho
 flutter build web --dart-define=BEDO_DEMO=true   # screenshots: ?at=/home&lang=ar&theme=dark&signed=out&state=offline&overlay=signout
 ```
 
+## Release
+
+```sh
+flutter build appbundle --release   # signed with the upload key from BEDO_KEYSTORE_* (else the debug key)
+flutter build ios --release --no-codesign
+```
+
+The app's id and name are in `identity.xcconfig` (both platforms). Store
+listings, privacy answers, icons, screenshots and the owner's steps for
+Google Play and the App Store: `STORE-SETUP.md`. Releases run by hand from
+Actions › "Bedo Pro release" (`.github/workflows/bedo-pro-release.yml`);
+pull requests run analyze and the tests (`bedo-pro.yml`).
+
 ## Assets
 
 - `assets/photos`: the Australian Dental Academy's own photographs and crest
   (from its WDA website design).
 - `assets/fonts`: Plus Jakarta Sans and Cairo, SIL Open Font License 1.1
   (`OFL.txt` beside each).
+- `brand/crest.png`: the academy's crest at full size (from
+  australiandentalacademy.com), the source of the app icons
+  (`tool/store_art.py icons`).

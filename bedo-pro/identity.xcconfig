@@ -1,0 +1,7 @@
+// Bedo Pro's identity, the one place it is set. iOS reads it through
+// ios/Flutter/Debug.xcconfig and Release.xcconfig (bundle id, display name);
+// Android reads it in android/app/build.gradle.kts (application id, label).
+// The bundle id is a placeholder until the academy confirms it: change it
+// here only, before the first upload (it can't change after that).
+APP_ID = com.australiandentalacademy.bedopro
+APP_NAME = Bedo Pro

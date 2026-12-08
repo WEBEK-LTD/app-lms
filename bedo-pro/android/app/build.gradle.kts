@@ -4,8 +4,21 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// The app's id and name, set once for both platforms in identity.xcconfig.
+val identity: Map<String, String> =
+    rootProject.file("../identity.xcconfig").readLines()
+        .map { it.trim() }
+        .filter { it.isNotEmpty() && !it.startsWith("//") && it.contains("=") }
+        .associate { it.substringBefore("=").trim() to it.substringAfter("=").trim() }
+
+// Release signing with the upload key, from the environment only (the release
+// workflow writes the keystore from repository secrets to the runner's temp
+// folder): BEDO_KEYSTORE_PATH, BEDO_KEYSTORE_PASSWORD, BEDO_KEY_ALIAS,
+// BEDO_KEY_PASSWORD. No keystore or password is ever in the repository.
+val keystorePath: String? = System.getenv("BEDO_KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
+
 android {
-    namespace = "tr.com.yallapp.bedo_pro"
+    namespace = "com.australiandentalacademy.bedopro"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -15,25 +28,38 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "tr.com.yallapp.bedo_pro"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
+        applicationId = identity.getValue("APP_ID")
+        manifestPlaceholders["appName"] = identity.getValue("APP_NAME")
         minSdk = flutter.minSdkVersion
-        targetSdk = flutter.targetSdkVersion
-        // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
-        // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
-        // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`
-        // flag during build.
+        // Google Play: new apps and updates must target Android 15 (API 35)
+        // or later; Flutter's default is 36.
+        targetSdk = maxOf(flutter.targetSdkVersion, 35)
+        // The version and build number from pubspec.yaml, or --build-name and
+        // --build-number (the release workflow sets a build number that only goes up).
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (keystorePath != null) {
+            create("upload") {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("BEDO_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("BEDO_KEY_ALIAS") ?: "upload"
+                keyPassword = System.getenv("BEDO_KEY_PASSWORD") ?: System.getenv("BEDO_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // Without the upload key (local builds, pull request checks) the
+            // release build is signed with the debug key: it runs, but Google
+            // Play won't take it.
+            signingConfig = signingConfigs.findByName("upload") ?: signingConfigs.getByName("debug")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
 }
