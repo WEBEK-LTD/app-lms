@@ -572,7 +572,7 @@ class Block_Resolver {
 			if ( ! empty( $course['subtitle'] ) ) {
 				$item['line'] = (string) $course['subtitle'];
 			}
-			$item['action']   = array(
+			$item['action'] = array(
 				'type'      => 'course',
 				'course_id' => (int) $course['id'],
 			);
