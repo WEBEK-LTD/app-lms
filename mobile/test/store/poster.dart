@@ -110,6 +110,7 @@ class StorePoster extends StatelessWidget {
     required this.tablet,
     required this.dark,
     required this.darkScreen,
+    this.apple = false,
   });
 
   final ui.Image screen;
@@ -122,6 +123,10 @@ class StorePoster extends StatelessWidget {
 
   /// The screen itself is dark (the door scanner): light status bar icons.
   final bool darkScreen;
+
+  /// An iPhone or iPad for the App Store: no status bar time or icons and no
+  /// camera, only the screen (App Review, guideline 2.3.10).
+  final bool apple;
 
   @override
   Widget build(BuildContext context) {
@@ -208,6 +213,7 @@ class StorePoster extends StatelessWidget {
                         tablet: tablet,
                         onDark: dark,
                         darkScreen: darkScreen,
+                        apple: apple,
                       ),
                     ),
                   ),
@@ -230,6 +236,7 @@ class _Device extends StatelessWidget {
     required this.tablet,
     required this.onDark,
     required this.darkScreen,
+    required this.apple,
   });
 
   final ui.Image screen;
@@ -238,6 +245,7 @@ class _Device extends StatelessWidget {
   final bool tablet;
   final bool onDark;
   final bool darkScreen;
+  final bool apple;
 
   @override
   Widget build(BuildContext context) {
@@ -286,46 +294,48 @@ class _Device extends StatelessWidget {
                   filterQuality: FilterQuality.high,
                 ),
               ),
-              // The status bar, as on a phone at rest.
-              Positioned(
-                left: 0,
-                right: 0,
-                top: 0,
-                height: bars.top,
-                child: Directionality(
-                  textDirection: TextDirection.ltr,
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: tablet
-                          ? bars.top
-                          : size.width * (island ? 0.1 : 0.07),
-                    ),
-                    child: Row(
-                      children: [
-                        Text('9:41', style: barText),
-                        const Spacer(),
-                        for (final icon in const [
-                          Symbols.signal_cellular_alt_rounded,
-                          Symbols.wifi_rounded,
-                          Symbols.battery_full_rounded,
-                        ])
-                          Padding(
-                            padding: const EdgeInsets.only(left: 3),
-                            child: Icon(
-                              icon,
-                              size: island ? 16 : bars.top * 0.6,
-                              color: barInk,
-                              fill: 1,
+              // The status bar, as on a phone at rest. An Apple device's bar
+              // stays the screen's own: no Android-style time and icons.
+              if (!apple)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: 0,
+                  height: bars.top,
+                  child: Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: tablet
+                            ? bars.top
+                            : size.width * (island ? 0.1 : 0.07),
+                      ),
+                      child: Row(
+                        children: [
+                          Text('9:41', style: barText),
+                          const Spacer(),
+                          for (final icon in const [
+                            Symbols.signal_cellular_alt_rounded,
+                            Symbols.wifi_rounded,
+                            Symbols.battery_full_rounded,
+                          ])
+                            Padding(
+                              padding: const EdgeInsets.only(left: 3),
+                              child: Icon(
+                                icon,
+                                size: island ? 16 : bars.top * 0.6,
+                                color: barInk,
+                                fill: 1,
+                              ),
                             ),
-                          ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
               // An iPhone's island, an Android phone's camera hole; a
               // tablet's camera sits in its bezel, out of sight.
-              if (island)
+              if (island && !apple)
                 Positioned(
                   top: bars.top * 0.19,
                   left: (size.width - size.width * 0.29) / 2,
@@ -338,7 +348,7 @@ class _Device extends StatelessWidget {
                     ),
                   ),
                 )
-              else if (!tablet)
+              else if (!tablet && !apple)
                 Positioned(
                   top: (bars.top - camera) / 2,
                   left: (size.width - camera) / 2,

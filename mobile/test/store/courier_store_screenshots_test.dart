@@ -16,6 +16,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -56,6 +57,7 @@ class Device {
     this.pixelRatio,
     this.padding, {
     this.tablet = false,
+    this.apple = false,
   });
 
   final String name;
@@ -63,6 +65,9 @@ class Device {
   final double pixelRatio;
   final EdgeInsets padding;
   final bool tablet;
+
+  /// An App Store size: the app runs as on iOS, the poster draws no status bar.
+  final bool apple;
 
   Size get logical => pixels / pixelRatio;
 }
@@ -83,12 +88,19 @@ const devices = [
     EdgeInsets.only(top: 24, bottom: 16),
     tablet: true,
   ),
-  Device('iphone', Size(1290, 2796), 3, EdgeInsets.only(top: 59, bottom: 34)),
+  Device(
+    'iphone',
+    Size(1290, 2796),
+    3,
+    EdgeInsets.only(top: 59, bottom: 34),
+    apple: true,
+  ),
   Device(
     'iphone-65',
     Size(1284, 2778),
     3,
     EdgeInsets.only(top: 47, bottom: 34),
+    apple: true,
   ),
   Device(
     'ipad',
@@ -96,6 +108,7 @@ const devices = [
     2,
     EdgeInsets.only(top: 24, bottom: 20),
     tablet: true,
+    apple: true,
   ),
 ];
 
@@ -344,7 +357,7 @@ class CourierPhone {
             role: AppRole.courier,
             courierHub: true,
           ),
-          platform: DevicePlatform.android,
+          platform: device.apple ? DevicePlatform.ios : DevicePlatform.android,
           appVersion: '1.0.0',
           deviceId: 'device-1',
           deviceName: 'Phone',
@@ -490,6 +503,10 @@ void main() {
         testWidgets('${device.name} $lang ${shot.name}', (tester) async {
           // Real shadows, as on a phone (tests turn them off by default).
           debugDisableShadows = false;
+          // The App Store's sizes as on an iPhone or iPad.
+          if (device.apple) {
+            debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+          }
           try {
             seedMapTiles(lat: 30.008, lng: 31.293);
             final app = CourierPhone(lang);
@@ -510,6 +527,7 @@ void main() {
                     tablet: device.tablet,
                     dark: index.isEven,
                     darkScreen: false,
+                    apple: device.apple,
                   ),
                 ),
               );
@@ -552,6 +570,7 @@ void main() {
             await tester.pump(const Duration(minutes: 5));
           } finally {
             debugDisableShadows = true;
+            debugDefaultTargetPlatformOverride = null;
           }
         });
       }
