@@ -316,7 +316,7 @@ export function outfitHome(ctx: SectionContext): StudioPage {
   const t = sigTexts(ctx, { title: "obdHello" });
   return {
     // The day's question as a large title over the search, the menu (the category menu) and the bell as round buttons.
-    header: { type: "title_search", title: t.title, translations: t.translations, buttons: ["menu", "notifications"], menu_page: OUTFIT_MENU_PAGE, style: "search", background: K.page, dark_background: K.darkPage, color: K.ink, dark_color: K.darkInk },
+    header: { type: "title_search", title: t.title, translations: t.translations, buttons: ["menu", "notifications"], ...(ctx.ownPages === false ? {} : { menu_page: OUTFIT_MENU_PAGE }), style: "search", background: K.page, dark_background: K.darkPage, color: K.ink, dark_color: K.darkInk },
     background: K.page,
     dark_background: K.darkPage,
     body: {

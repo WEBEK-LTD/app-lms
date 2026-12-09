@@ -286,7 +286,9 @@ describe("209 Toot's two looks: Toot, playful, and Mukaab, calm and educational"
       // Made alone, as a check of the home by itself (the look's own pages are made with it in a project).
       const home = d.home({ ...ctx(lang), ownPages: false });
       expect(home.header?.buttons).toContain("menu");
-      expect(home.header?.menu_page).toBe(MENU_PAGE);
+      // 259 Made alone, the menu button opens no page; with its own pages, the category menu.
+      expect(home.header?.menu_page).toBeUndefined();
+      expect(d.home(ctx(lang)).header?.menu_page).toBe(MENU_PAGE);
       const nodes = allNodes(home);
       const hero = nodes.find((n) => n.type === "slider")!;
       expect(hero.height).toBe(210);

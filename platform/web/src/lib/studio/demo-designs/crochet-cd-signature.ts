@@ -363,7 +363,7 @@ function marketHome(ctx: SectionContext): StudioPage {
   const l = LOOK_C;
   const t = sigTexts(ctx, { title: "gcWordmark", subtitle: "gcWordmarkLine" });
   return {
-    header: { type: "logo_center", ...t, buttons: ["menu", "cart"], menu_page: GC_MENU_PAGE, background: C.page, dark_background: C.darkPage, color: C.ink, dark_color: C.darkInk },
+    header: { type: "logo_center", ...t, buttons: ["menu", "cart"], ...(ctx.ownPages === false ? {} : { menu_page: GC_MENU_PAGE }), background: C.page, dark_background: C.darkPage, color: C.ink, dark_color: C.darkInk },
     background: C.page,
     dark_background: C.darkPage,
     body: {
@@ -623,7 +623,7 @@ function classRow(ctx: SectionContext, l: Look): StudioNode {
 function cozyHome(ctx: SectionContext): StudioPage {
   const l = LOOK_D;
   return {
-    header: { type: "logo_actions", ...sigTexts(ctx, { title: "gdWordmark" }), buttons: ["menu", "cart"], menu_page: GC_MENU_PAGE, background: D.page, dark_background: D.darkPage, color: D.ink, dark_color: D.darkInk },
+    header: { type: "logo_actions", ...sigTexts(ctx, { title: "gdWordmark" }), buttons: ["menu", "cart"], ...(ctx.ownPages === false ? {} : { menu_page: GC_MENU_PAGE }), background: D.page, dark_background: D.darkPage, color: D.ink, dark_color: D.darkInk },
     background: D.page,
     dark_background: D.darkPage,
     body: {

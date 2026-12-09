@@ -1955,6 +1955,9 @@ function TabDesignSample({ design, brand }: { design: TabBarDesign | undefined; 
         return <span key={key}>{col(<>{box(open)}<span style={{ width: 3, height: 3, borderRadius: 2, background: open ? brand : "transparent" }} /></>)}</span>;
       case "line":
         return <span key={key}>{col(<>{box(open)}{name(open)}</>, { borderTop: `2px solid ${open ? brand : "transparent"}`, paddingTop: 2 })}</span>;
+      // 259 The ledger: flat on a hairline, a short line over the open tab.
+      case "ledger":
+        return <span key={key}>{col(<><span style={{ width: 8, height: 2, borderRadius: 1, marginBottom: 1, background: open ? brand : "transparent" }} />{box(open, 8)}{name(open)}</>)}</span>;
       case "minimal":
         return <span key={key}>{col(<>{box(open, 7)}<span style={{ width: 8, height: 2, borderRadius: 2, background: open ? brand : "#D6D3E0" }} /></>)}</span>;
       case "glass":
@@ -2004,7 +2007,9 @@ function TabDesignSample({ design, brand }: { design: TabBarDesign | undefined; 
           ? { background: brand }
           : design === "glass"
             ? { margin: "0 4px", borderRadius: 10, background: "linear-gradient(120deg,#F2B544,#E2623A 45%,#1F6F5C)" }
-            : { background: "#F6F4FB" };
+            : design === "ledger"
+              ? { borderRadius: 0, background: "#FFFFFF", borderTop: "1px solid #E4E1EC" }
+              : { background: "#F6F4FB" };
   return (
     <span aria-hidden="true" style={{ display: "flex", justifyContent: "space-around", alignItems: "center", height: 26, borderRadius: 7, overflow: "visible", ...track }}>
       {[0, 1, 2].map((i) => tab(i === 1, i))}

@@ -91,7 +91,7 @@ export function MediaPicker({ kind, onPick, label, share = false, library = fals
             <p className="m-0 text-[15px] text-ink-4">
               {richText(available ? t(words.none) : t("media.unavailable"), {
                 link: (chunk) => (
-                  <Link href="/dashboard/media" target="_blank">
+                  <Link href={mediaHref} target="_blank">
                     {chunk}
                   </Link>
                 ),

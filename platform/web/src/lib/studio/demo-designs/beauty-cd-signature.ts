@@ -362,7 +362,7 @@ function clinicHome(ctx: SectionContext): StudioPage {
   const l = LOOK_C;
   const t = sigTexts(ctx, { title: "vcWordmark", subtitle: "vcWordmarkLine" });
   return {
-    header: { type: "logo_center", ...t, buttons: ["menu", "cart"], menu_page: CD_MENU_PAGE, background: C.page, dark_background: C.darkPage, color: C.ink, dark_color: C.darkInk },
+    header: { type: "logo_center", ...t, buttons: ["menu", "cart"], ...(ctx.ownPages === false ? {} : { menu_page: CD_MENU_PAGE }), background: C.page, dark_background: C.darkPage, color: C.ink, dark_color: C.darkInk },
     background: C.page,
     dark_background: C.darkPage,
     body: {
@@ -630,7 +630,7 @@ function shadeHome(ctx: SectionContext): StudioPage {
   const l = LOOK_D;
   const t = sigTexts(ctx, { title: "vdWordmark" });
   return {
-    header: { type: "logo_actions", ...t, buttons: ["menu", "search", "cart"], menu_page: CD_MENU_PAGE, background: "#3A0C2A", dark_background: "#120610", color: "#FFFFFF", dark_color: "#FFFFFF" },
+    header: { type: "logo_actions", ...t, buttons: ["menu", "search", "cart"], ...(ctx.ownPages === false ? {} : { menu_page: CD_MENU_PAGE }), background: "#3A0C2A", dark_background: "#120610", color: "#FFFFFF", dark_color: "#FFFFFF" },
     background: D.page,
     dark_background: D.darkPage,
     body: {

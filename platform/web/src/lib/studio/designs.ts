@@ -521,6 +521,20 @@ function relink(node: StudioNode, slugs: ReadonlyMap<string, string | null>): St
   return out;
 }
 
+/** 259 A page's links followed, its header's menu button too (the page it opens is where it now is, else none). */
+function relinkPage(studio: StudioPage, slugs: ReadonlyMap<string, string | null>): StudioPage {
+  const out: StudioPage = { ...studio, body: relink(studio.body, slugs) };
+  const menu = studio.header?.menu_page;
+  if (studio.header && menu && slugs.has(menu)) {
+    const header = { ...studio.header };
+    const to = slugs.get(menu);
+    if (to) header.menu_page = to;
+    else delete header.menu_page;
+    out.header = header;
+  }
+  return out;
+}
+
 export interface ApplyOptions {
   /** The whole project's design, or only the open page's (from the design's page at `pageIndex`). */
   mode: "project" | "page";
@@ -565,7 +579,7 @@ export function applyWholeDesign(current: LayoutContent, fitted: LayoutPage[], l
     if (!from?.studio || !open) return current;
     const slugs = new Map<string, string | null>(fitted.map((p) => [p.slug, current.pages.some((c) => c.slug === p.slug) ? p.slug : null]));
     const studio = studioOf(open, from);
-    return { ...current, pages: current.pages.map((p) => (p.slug === open.slug ? { ...p, studio: { ...studio, body: relink(studio.body, slugs) }, updated_at: opts.now } : p)) };
+    return { ...current, pages: current.pages.map((p) => (p.slug === open.slug ? { ...p, studio: relinkPage(studio, slugs), updated_at: opts.now } : p)) };
   }
   if (!opts.demo && look?.tabs?.length) return applyProjectFile(current, fitted, look, opts);
   const slugs = new Map<string, string | null>(fitted.map((p, i) => [p.slug, studioPages[i]?.slug ?? p.slug]));
@@ -576,11 +590,11 @@ export function applyWholeDesign(current: LayoutContent, fitted: LayoutPage[], l
     const studio = studioOf(p, from);
     // 120 A demo's page keeps its own name too: its tab opens it.
     const named = opts.demo ? { title: from.title, translations: from.translations } : {};
-    const next = { ...p, ...named, studio: { ...studio, body: relink(studio.body, slugs) }, updated_at: opts.now };
+    const next = { ...p, ...named, studio: relinkPage(studio, slugs), updated_at: opts.now };
     if (!next.translations) delete next.translations;
     return next;
   });
-  const added = fitted.slice(studioPages.length).map((p) => ({ ...p, studio: { ...p.studio!, body: relink(p.studio!.body, slugs) } }));
+  const added = fitted.slice(studioPages.length).map((p) => ({ ...p, studio: relinkPage(p.studio!, slugs) }));
   const appearance = { ...lookBase(current.appearance, look), ...(look?.font ? { font_family: look.font } : {}), ...(look?.secondary_color !== undefined ? { secondary_color: look.secondary_color } : {}) };
   // 130.30 A premium design's floating bar.
   const bar = !opts.demo && look?.tab_bar ? { tab_bar: structuredClone(look.tab_bar) } : {};
@@ -638,11 +652,11 @@ function applyProjectFile(current: LayoutContent, fitted: LayoutPage[], look: No
     const from = into.get(p.slug);
     if (!from?.studio) return p;
     const body = opts.keep && p.studio ? keepContent(p.studio.body, from.studio.body) : from.studio.body;
-    const next: LayoutPage = { ...p, title: from.title, translations: from.translations, studio: { ...from.studio, body: relink(body, slugs) }, updated_at: opts.now };
+    const next: LayoutPage = { ...p, title: from.title, translations: from.translations, studio: relinkPage({ ...from.studio, body }, slugs), updated_at: opts.now };
     if (!next.translations) delete next.translations;
     return next;
   });
-  const added = fitted.filter((_, i) => target[i] === null).map((p) => ({ ...p, studio: { ...p.studio!, body: relink(p.studio!.body, slugs) } }));
+  const added = fitted.filter((_, i) => target[i] === null).map((p) => ({ ...p, studio: relinkPage(p.studio!, slugs) }));
   const all = [...pages, ...added];
   const tabs = (look.tabs ?? [])
     .map((tab) => {

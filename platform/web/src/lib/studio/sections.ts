@@ -59,7 +59,6 @@ export type SectionWord =
   | "acForYou"
   | "acSeeAll"
   | "acTabExplore"
-  | "bpGreeting"
   | "bpContinue"
   | "bpLive"
   | "bpProgram"

@@ -1073,7 +1073,8 @@ export function StudioEditor(props: StudioEditorProps) {
     if (!window.confirm(t("studioKit.deleteTemplateConfirm", { name }))) return;
     const r = await deleteStudioTemplateAction(id).catch(() => null);
     if (r?.ok) setMyTemplates((list) => list.filter((x) => x.id !== id));
-    else setNotice(t("studioKit.deleteTemplateFailed"));
+    // 258 Only the person who saved it, or the account owner, can delete it.
+    else setNotice(t(r && !r.ok && r.error === "not_yours" ? "studio.deleteNotYours" : "studioKit.deleteTemplateFailed"));
   }
 
   // ——— 108.2 Designs taken out and brought in as files ———
@@ -1359,7 +1360,8 @@ export function StudioEditor(props: StudioEditorProps) {
     if (!window.confirm(t("studioKit.deleteDesignConfirm", { name }))) return;
     const r = await deleteStudioDesignAction(id).catch(() => null);
     if (r?.ok) setOwnDesigns((list) => list.filter((d) => d.id !== id));
-    else setNotice(t("studioKit.deleteTemplateFailed"));
+    // 258 Only the person who saved it, or the account owner, can delete it.
+    else setNotice(t(r && !r.ok && r.error === "not_yours" ? "studio.deleteNotYours" : "studioKit.deleteTemplateFailed"));
   }
 
   // ——— Labels ———

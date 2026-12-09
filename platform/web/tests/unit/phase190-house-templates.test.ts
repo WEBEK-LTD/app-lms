@@ -312,7 +312,8 @@ function comparable(layout: LayoutContent): { pages: Map<string, unknown>; tabs:
     const link = action?.type === "page" && action.page_slug ? { ...action, page_slug: named.get(action.page_slug) ?? action.page_slug } : action;
     return { ...rest, ...(link ? { action: link } : {}), ...(children ? { children: children.map(strip) } : {}), ...(card ? { card: strip(card) } : {}) };
   };
-  const page = (s: StudioPage): unknown => ({ ...s, body: strip(s.body) });
+  // 259 The header's menu button by the page it opens, as a tap's page.
+  const page = (s: StudioPage): unknown => ({ ...s, ...(s.header?.menu_page ? { header: { ...s.header, menu_page: named.get(s.header.menu_page) ?? s.header.menu_page } } : {}), body: strip(s.body) });
   return {
     pages: new Map(layout.pages.filter((p) => p.studio).map((p) => [key(p), { title: p.title, translations: p.translations ?? null, studio: page(p.studio!) }])),
     tabs: layout.tabs.map((t: LayoutTab) => ({ ...t, target: t.target.type === "page" && t.target.page_slug ? { ...t.target, page_slug: named.get(t.target.page_slug) } : t.target })),

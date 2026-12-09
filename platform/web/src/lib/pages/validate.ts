@@ -323,6 +323,8 @@ export function parseAppearance(value: unknown, c: Checker = new Checker(), wher
     if (typeof value === "string" && HEX.test(value)) night[key] = value.toUpperCase();
     else c.fail(where, key.startsWith("light") ? "the colour by day must look like #F4F7FA." : "the colour by night must look like #0A120E.");
   }
+  // 259 The cards and links by day go with a background by day: the app takes them only with it.
+  if ((night.light_surface || night.light_link) && !night.light_background) c.fail(where, "choose the background by day too: the cards and links by day go with it.");
   return {
     template: v.template as Appearance["template"],
     theme_mode: v.theme_mode as Appearance["theme_mode"],
@@ -1216,6 +1218,8 @@ function parseStudioHeader(ctx: Context, where: string, value: unknown): StudioH
   // 208 The page its menu button opens.
   if (v.menu_page !== undefined && v.menu_page !== null && v.menu_page !== "") {
     if (typeof v.menu_page !== "string" || !SLUG.test(v.menu_page) || v.menu_page.length > 40) c.fail(where, "choose the page the menu button opens.");
+    // 259 One of the draft's pages, as a tap's page is.
+    else if (!ctx.slugs.has(v.menu_page)) c.fail(where, "the menu button opens a page the app doesn't have: choose a page that exists.");
     else header.menu_page = v.menu_page;
   }
   const translations = parseTranslations(ctx, where, v.translations, TRANSLATABLE.studioHeader, { title: 80, subtitle: 80 });
