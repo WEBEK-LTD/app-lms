@@ -17261,8 +17261,8 @@ components:
         dark_background: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "131.29 The app's background by night (#RRGGBB), on every screen; missing or null: the app's own dark background. A Signature look sets its own (Leqaa B's forest)." }
         dark_surface: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "131.29 The cards and bars by night; missing or null: one a little lighter than `dark_background`, else the app's own." }
         light_background: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 B The background by day on every screen, the lines, tracks and fields mixed from it; missing or null, the app's own." }
-        light_surface: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 B The cards and bars by day; missing or null, white." }
-        light_link: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 B Links and quiet highlights by day (Enrolled, Show) with `light_background`; missing or null, from the second colour." }
+        light_surface: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 B The cards and bars by day; missing or null, white. 259 Only with `light_background`: without it the look is refused." }
+        light_link: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 B Links and quiet highlights by day (Enrolled, Show) with `light_background`; missing or null, from the second colour. 259 Only with `light_background`: without it the look is refused." }
         font:
           type: string
           enum: [Bricolage Grotesque, Plus Jakarta Sans, Outfit, Manrope, DM Sans, Lexend]

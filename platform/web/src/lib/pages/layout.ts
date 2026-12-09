@@ -142,6 +142,12 @@ export async function saveDraft(store: DataStore, app: App, input: unknown, now:
 }
 
 /**
+ * A publish: the published record, or why not. `planRefused` is the draft
+ * as saved when only the plan refused it (the draft itself is fine).
+ */
+export type PublishResult = ParseResult<AppLayoutRecord> | { ok: false; errors: string[]; blocks?: undefined; planRefused: AppLayoutRecord };
+
+/**
  * Saves the draft (when given) and publishes it with a new version. 13.1
  * `plan`: the app's plan, whose limits the published layout must keep (more
  * languages than it includes are refused).
@@ -153,7 +159,7 @@ export async function publishLayout(
   by: string,
   now: Date,
   plan: PlanInfo | null = null,
-): Promise<ParseResult<AppLayoutRecord>> {
+): Promise<PublishResult> {
   let record = await loadLayout(store, app, now);
   if (input !== undefined) {
     const saved = await saveDraft(store, app, input, now);
@@ -165,7 +171,8 @@ export async function publishLayout(
     if (!parsed.ok) return parsed;
   }
   const planErrors = planLayoutErrors(record.draft, plan);
-  if (planErrors.length) return { ok: false, errors: planErrors };
+  // 258 Refused by the plan: the draft is saved all the same (the editor says so apart from its save state).
+  if (planErrors.length) return { ok: false, errors: planErrors, planRefused: record };
   const count = record.publishCount + 1;
   // A page the publish doesn't change keeps its published time; the others carry the time of their last edit.
   const before = new Map((record.published?.pages ?? []).map((p) => [p.slug, p]));

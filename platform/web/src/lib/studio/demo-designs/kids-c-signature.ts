@@ -312,7 +312,7 @@ export function storyHome(ctx: SectionContext): StudioPage {
   const id = idOf(ctx);
   const t = sigTexts(ctx, { title: "stwWordmark" });
   return {
-    header: { type: "logo_actions", title: t.title, translations: t.translations, buttons: ["menu", "search", "notifications"], menu_page: STORY_MENU_PAGE, background: K.page, dark_background: K.darkPage, color: K.ink, dark_color: K.darkInk },
+    header: { type: "logo_actions", title: t.title, translations: t.translations, buttons: ["menu", "search", "notifications"], ...(ctx.ownPages === false ? {} : { menu_page: STORY_MENU_PAGE }), background: K.page, dark_background: K.darkPage, color: K.ink, dark_color: K.darkInk },
     background: K.page,
     dark_background: K.darkPage,
     body: {

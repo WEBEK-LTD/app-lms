@@ -129,7 +129,6 @@ export const en = {
   acSeeAll: "See all",
   acTabExplore: "Explore",
   // 258 Bedo Pro, the Australian Dental Academy's template (lib/studio/bedo-pro.ts).
-  bpGreeting: "Good morning",
   bpContinue: "Pick up where you left off.",
   bpLive: "Live sessions",
   bpResume: "Resume",
@@ -2019,7 +2018,6 @@ export const ar: Record<AppWord, string> = {
   acForYou: "مختارة لك",
   acSeeAll: "عرض الكل",
   acTabExplore: "استكشف",
-  bpGreeting: "صباح الخير",
   bpContinue: "تابع من حيث توقفت.",
   bpLive: "الجلسات المباشرة",
   bpResume: "متابعة",
@@ -3895,7 +3893,6 @@ export const tr: Record<AppWord, string> = {
   acForYou: "Senin için seçtiklerimiz",
   acSeeAll: "Tümünü gör",
   acTabExplore: "Keşfet",
-  bpGreeting: "Günaydın",
   bpContinue: "Kaldığın yerden devam et.",
   bpLive: "Canlı oturumlar",
   bpResume: "Devam et",

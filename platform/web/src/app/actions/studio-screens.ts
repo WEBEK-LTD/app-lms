@@ -5,6 +5,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { recordStaffChange } from "@/lib/admin/audit";
 import { clientFor, mayUseDashboard } from "@/lib/auth/session";
+import { editorSession } from "@/lib/pages/editor-session";
+import type { EditorRefused } from "@/lib/pages/editor-access";
 import { getStore } from "@/lib/data";
 import { DEFAULT_HOSTED_SETTINGS } from "@/lib/data/types";
 import type { AppPatch } from "@/lib/data/store";
@@ -60,9 +62,11 @@ export async function saveStudioScreensAction(_: FormState, formData: FormData):
  * demo app has them (lib/demo/screens.ts). Nothing for an app whose screens
  * Studio doesn't design.
  */
-export async function applyDemoScreensAction(demo: string, look?: string | null): Promise<{ ok: boolean }> {
-  const context = await clientFor("settings");
-  if (!context || !mayUseDashboard(context)) return { ok: false };
+export async function applyDemoScreensAction(demo: string, look?: string | null): Promise<{ ok: boolean } | EditorRefused> {
+  // 258 Called by the Studio editor: why the person can't is an answer, never a redirect.
+  const access = await editorSession();
+  if (!access.ok) return access;
+  const context = access.context;
   const app = context.app;
   if (!app || !studioScreensOn(app) || !(STUDIO_DEMO_TYPES as readonly string[]).includes(demo) || !isStudioDemo(demo as StudioDemoId)) return { ok: false };
   // 130 Its Signature look's when the whole design was one of its looks (223 C, D, A or B; else the demo's, its main look).
@@ -81,9 +85,11 @@ export async function applyDemoScreensAction(demo: string, look?: string | null)
  * looks of its screens (Studio › Screens). Each is checked as on its own
  * page; one that can't be is left as it was. Returns what was saved.
  */
-export async function applyDesignLookAction(input: { primary?: string | null; screens?: unknown; replace?: boolean }): Promise<{ ok: boolean; primary?: string; screens?: StudioScreens }> {
-  const context = await clientFor("settings");
-  if (!context || !mayUseDashboard(context)) return { ok: false };
+export async function applyDesignLookAction(input: { primary?: string | null; screens?: unknown; replace?: boolean }): Promise<{ ok: boolean; primary?: string; screens?: StudioScreens } | EditorRefused> {
+  // 258 Called by the Studio editor: why the person can't is an answer, never a redirect.
+  const access = await editorSession();
+  if (!access.ok) return access;
+  const context = access.context;
   const app = context.app;
   if (!app) return { ok: false };
   const update: AppPatch = {};
@@ -126,9 +132,11 @@ export async function applyDesignLookAction(input: { primary?: string | null; sc
  * chosen in Studio's editor, keeping the rest of Studio › Screens; `look` null goes back to the app's own.
  * Returns the screens as saved, for the canvas.
  */
-export async function saveSystemLookAction(input: { look: string | null }): Promise<{ ok: boolean; screens?: StudioScreens | null }> {
-  const context = await clientFor("settings");
-  if (!context || !mayUseDashboard(context)) return { ok: false };
+export async function saveSystemLookAction(input: { look: string | null }): Promise<{ ok: boolean; screens?: StudioScreens | null } | EditorRefused> {
+  // 258 Called by the Studio editor: why the person can't is an answer, never a redirect.
+  const access = await editorSession();
+  if (!access.ok) return access;
+  const context = access.context;
   const app = context.app;
   if (!app || !studioScreensOn(app)) return { ok: false };
   const saved = draftScreensOf(app) ?? {};

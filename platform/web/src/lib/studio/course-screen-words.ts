@@ -15,6 +15,9 @@ export interface CourseScreenWords {
   previous: string;
   continueLearning: string;
   viewCertificate: string;
+  /** 259 The ledger lesson: the small line over the lesson's name and its outlined button. */
+  inThisLesson: string;
+  markDone: string;
   ratings: (n: number) => string;
   /** The sample of what a course teaches, while the editor has no course of its own. */
   sampleLearn: string[];
@@ -32,6 +35,8 @@ const EN: CourseScreenWords = {
   previous: "Previous",
   continueLearning: "Continue learning",
   viewCertificate: "View certificate",
+  inThisLesson: "In this lesson",
+  markDone: "Mark as done",
   ratings: (n) => (n === 1 ? "1 rating" : `${n} ratings`),
   sampleLearn: ["Talk to users and map their journey", "Wireframes that answer real questions", "Clickable prototypes, tested with five people"],
   sampleReview: "Clear, practical and well paced. I redesigned our booking form during module 2.",
@@ -48,6 +53,8 @@ const AR: CourseScreenWords = {
   previous: "السابق",
   continueLearning: "تابع التعلّم",
   viewCertificate: "عرض الشهادة",
+  inThisLesson: "في هذا الدرس",
+  markDone: "تحديد كمكتمل",
   ratings: (n) => (n === 1 ? "تقييم واحد" : n === 2 ? "تقييمان" : n % 100 >= 3 && n % 100 <= 10 ? `${n} تقييمات` : `${n} تقييمًا`),
   sampleLearn: ["البحث مع المستخدمين ورسم رحلتهم", "مخططات أولية تجيب عن الأسئلة", "نماذج قابلة للنقر واختبارها مع خمسة أشخاص"],
   sampleReview: "واضحة وعملية ومتوازنة الإيقاع. أعدت تصميم نموذج الحجز لدينا خلال الوحدة الثانية.",
@@ -64,6 +71,8 @@ const TR: CourseScreenWords = {
   previous: "Önceki",
   continueLearning: "Öğrenmeye devam et",
   viewCertificate: "Sertifikayı görüntüle",
+  inThisLesson: "Bu derste",
+  markDone: "Tamamlandı olarak işaretle",
   ratings: (n) => `${n} değerlendirme`,
   sampleLearn: ["Kullanıcılarla konuşun ve yolculuklarını çizin", "Gerçek sorulara cevap veren tel kafesler", "Beş kişiyle test edilen tıklanabilir prototipler"],
   sampleReview: "Açık, pratik ve iyi tempolu. Rezervasyon formumuzu 2. modülde yeniden tasarladım.",

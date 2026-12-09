@@ -586,7 +586,8 @@ function Lesson({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
   const { p, d, w, c } = k;
   const entry = props.courses[0];
   const shows = (part: (typeof d.lesson.hide)[number]) => !d.lesson.hide.includes(part);
-  const cinema = d.lesson.player === "cinema";
+  // 259 The ledger's player runs edge to edge under its close bar.
+  const cinema = d.lesson.player === "cinema" || d.lesson.layout === "ledger";
   const total = 8;
   const done = 3;
   const share = Math.round((done / total) * 100);
@@ -616,6 +617,7 @@ function Lesson({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
       </span>
     </div>
   );
+  if (d.lesson.layout === "ledger") return <LedgerLesson props={props} k={k} player={player} />;
   const label = <span style={{ fontSize: 11, fontWeight: 800, letterSpacing: 0.4, color: p.textSecondary }}>{c.yourProgress}</span>;
   const counts = <b style={{ fontSize: 11.5, color: p.text }}>{w.doneOf(done, total)}</b>;
   const progress = shows("progress") ? (
@@ -712,6 +714,54 @@ function Lesson({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
             <span style={{ fontSize: 11, color: p.textSecondary }}>1.2 MB</span>
           </span>
         ) : null}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * 259 The ledger lesson (`lesson.layout` `ledger`, Bedo Pro's), as the app
+ * draws it (mobile premium_lesson.dart): a close bar with the course's name
+ * on the main colour darkened, the player, the kicker over the lesson's
+ * name, an outlined Mark as done, the lesson's words in the quieter colour,
+ * and Previous and Next pinned at the foot over a hairline.
+ */
+function LedgerLesson({ props, k, player }: { props: CourseScreenDrawingProps; k: Kit; player: ReactNode }) {
+  const { p, d, w, c } = k;
+  const entry = props.courses[0];
+  const arabic = props.lang === "ar";
+  const kicker = courseText(d.words?.lesson_kicker, props.lang) ?? c.inThisLesson;
+  const flat = d.buttons === "flat";
+  return (
+    <div data-course-lesson="ledger" style={{ display: "flex", flexDirection: "column", background: p.background, flex: "1 0 auto" }}>
+      <div style={{ background: mix(props.brand, "#000000", 0.55), paddingTop: props.top ?? 0 }}>
+        <span data-course-ledger-bar="" style={{ display: "flex", alignItems: "center", gap: 12, padding: "8px 16px" }}>
+          <span style={{ width: 44, height: 44, flex: "none", borderRadius: "50%", border: "1px solid rgba(255,255,255,.3)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+            <I name="close" size={22} color="#FFFFFF" />
+          </span>
+          <b style={{ fontSize: 14, fontWeight: 600, color: "#FFFFFF", ...one }}>{entry?.title ?? w.sampleCourse}</b>
+        </span>
+        {player}
+      </div>
+      <div style={{ flex: 1, display: "flex", flexDirection: "column", padding: "24px 20px" }}>
+        <span style={arabic ? { fontSize: 12.5, lineHeight: 1.3, fontWeight: 700, color: k.accent } : { fontSize: 11, lineHeight: 1.2, fontWeight: 800, letterSpacing: 1.6, color: k.accent }}>{arabic ? kicker : kicker.toUpperCase()}</span>
+        <b style={{ marginTop: 8, fontSize: 26, lineHeight: arabic ? 1.35 : 1.1, fontWeight: 700, letterSpacing: arabic ? 0 : -0.9, color: p.text }}>{w.sampleLesson}</b>
+        <span data-course-ledger-done="" style={{ marginTop: 20, height: 52, padding: "0 16px", borderRadius: 14, background: p.surface, border: `1.4px solid ${p.border}`, display: "flex", alignItems: "center", gap: 12 }}>
+          <I name="radio_button_unchecked" size={22} color={p.textSecondary} />
+          <span style={{ fontSize: 15, fontWeight: 600, color: p.text }}>{courseText(d.words?.mark_done, props.lang) ?? c.markDone}</span>
+        </span>
+        <span aria-hidden="true" style={{ marginTop: 24, display: "flex", flexDirection: "column", gap: 9 }}>
+          {[100, 92, 96, 64].map((width, i) => (
+            <span key={i} style={{ width: `${width}%`, height: 8, borderRadius: 4, background: k.track }} />
+          ))}
+        </span>
+      </div>
+      <div data-course-ledger-steps="" style={{ display: "flex", gap: 12, padding: "12px 20px", background: p.background, borderTop: `1px solid ${k.line}` }}>
+        <span style={{ flex: 1, height: 56, borderRadius: 14, border: `1px solid ${p.border}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: 700, color: p.text }}>{c.previous}</span>
+        <span style={{ flex: 1, height: 56, borderRadius: 14, background: flat ? k.accent : `linear-gradient(135deg, ${mix(k.accent, "#FFFFFF", 0.3)}, ${k.accent})`, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontSize: 14, fontWeight: 800, color: flat ? "#FFFFFF" : k.onAccent }}>
+          {w.upNext}
+          <I name="arrow_forward" size={18} flip={k.rtl} />
+        </span>
       </div>
     </div>
   );

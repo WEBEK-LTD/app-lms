@@ -359,7 +359,7 @@ export function runwayHome(ctx: SectionContext): StudioPage {
   const t = sigTexts(ctx, { title: "rwyWordmark" });
   return {
     // The tiny wordmark in the middle, over the looks; the menu opens the category menu.
-    header: { type: "transparent", title: t.title, translations: t.translations, buttons: ["menu", "search", "cart"], menu_page: RUNWAY_MENU_PAGE, color: WHITE, dark_color: WHITE },
+    header: { type: "transparent", title: t.title, translations: t.translations, buttons: ["menu", "search", "cart"], ...(ctx.ownPages === false ? {} : { menu_page: RUNWAY_MENU_PAGE }), color: WHITE, dark_color: WHITE },
     background: K.page,
     dark_background: K.darkPage,
     body: {

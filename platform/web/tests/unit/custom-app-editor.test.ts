@@ -253,7 +253,8 @@ describe("257 saving in Studio and the app reading it live", () => {
     expect((await lookOf("not-an-id")).status).toBe(404);
     const user = (await state.store.getUserById(setup.client.userId))!;
     state.context = { user, staff: null, client: setup.client, app };
-    await expect(saveCustomAppLookAction({}, form({ values: "{}" }))).rejects.toThrow("redirect /studio");
+    // 258 Called by the Studio editor: an answer, never a redirect.
+    expect(await saveCustomAppLookAction({}, form({ values: "{}" }))).toEqual({ message: "This app has no custom app any more. Reload the page." });
   });
 
   it("unassigned, the app goes back to the Yallapp app: its look is no longer served", async () => {

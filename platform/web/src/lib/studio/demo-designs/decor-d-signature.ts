@@ -294,7 +294,7 @@ function home(ctx: SectionContext): StudioPage {
   const id = idOf(ctx);
   const t = sigTexts(ctx, { title: "dcWordmark" });
   return {
-    header: { type: "greeting", ...t, buttons: ["menu", "search", "cart"], menu_page: MENU_PAGE, background: K.page, dark_background: K.darkPage, color: K.ink, dark_color: K.darkInk },
+    header: { type: "greeting", ...t, buttons: ["menu", "search", "cart"], ...(ctx.ownPages === false ? {} : { menu_page: MENU_PAGE }), background: K.page, dark_background: K.darkPage, color: K.ink, dark_color: K.darkInk },
     background: K.page,
     dark_background: K.darkPage,
     body: {
