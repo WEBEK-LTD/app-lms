@@ -129,5 +129,5 @@ export function premiumHeader(header: StudioHeader, style: StudioHeaderStyle): S
 
 /** 130.20 Whether a header's style collapses on scroll (`large`, `photo`, `search`, 131.21 `petal`), unless `collapse` is false. */
 export function headerCollapses(header: Pick<StudioHeader, "style" | "collapse">): boolean {
-  return (header.style === "large" || header.style === "photo" || header.style === "search" || header.style === "petal") && header.collapse !== false;
+  return (header.style === "large" || header.style === "photo" || header.style === "search" || header.style === "petal" || header.style === "masthead" || header.style === "band") && header.collapse !== false;
 }

@@ -36,7 +36,7 @@ const PICTURES: Record<string, string> = {
 
 /** 130 A Signature look's picture: `<demo's address>-sig-<look>-home.png` (lib/demo/picker.ts LOOK_SHOTS), the eighteen alike. */
 function lookPicture(id: string): string | null {
-  const m = /^(.+)_signature_([ab])$/.exec(id);
+  const m = /^(.+)_signature_([a-d])$/.exec(id);
   const demo = m && (STUDIO_DEMO_TYPES as readonly string[]).includes(m[1]!) ? (m[1] as StudioDemoId) : null;
   return demo ? `/screens/${DEMO_SLUGS[demo]}-sig-${m![2]}-home.png` : null;
 }

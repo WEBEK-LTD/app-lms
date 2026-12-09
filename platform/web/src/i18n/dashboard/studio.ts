@@ -551,6 +551,8 @@ export const en = {
   lw_sampleCourse: "Python programming",
   lw_sampleTeacher: "Khaled Fouad · Lists and dictionaries",
   lw_sampleLive: "Content marketing",
+  lw_liveDay: "12",
+  lw_liveMonth: "NOV",
   lw_weekdays: "S,S,M,T,W,T,F",
   // 128.8 The student's cards on a photo.
   lw_photoChip: "Lesson 12 of 18 · 14 min left",
@@ -2903,6 +2905,8 @@ export const ar: Messages = {
   lw_sampleCourse: "البرمجة بلغة بايثون",
   lw_sampleTeacher: "م. خالد فؤاد · القوائم والقواميس",
   lw_sampleLive: "التسويق بالمحتوى",
+  lw_liveDay: "١٢",
+  lw_liveMonth: "نوفمبر",
   lw_weekdays: "س,ح,ن,ث,ر,خ,ج",
   // 128.8 The student's cards on a photo.
   lw_photoChip: "الدرس ١٢ من ١٨ · متبقٍ ١٤ د",
@@ -5226,6 +5230,8 @@ export const tr: Messages = {
   lw_sampleCourse: "Python ile programlama",
   lw_sampleTeacher: "Khaled Fouad · Listeler ve sözlükler",
   lw_sampleLive: "İçerik pazarlaması",
+  lw_liveDay: "12",
+  lw_liveMonth: "KAS",
   lw_weekdays: "C,P,P,S,Ç,P,C",
   // 128.8 The student's cards on a photo.
   lw_photoChip: "18 dersten 12. · 14 dk kaldı",

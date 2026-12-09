@@ -1,5 +1,6 @@
 "use client";
 
+import { isRtl } from "@/lib/i18n/locales";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type DragEvent, type MouseEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { deleteStudioDesignAction, deleteStudioTemplateAction, loadStudioDesignAction, saveStudioDesignAction, saveStudioTemplateAction, uploadDesignPictureAction } from "@/app/actions/studio";
@@ -623,14 +624,17 @@ export function StudioEditor(props: StudioEditorProps) {
 
   function startWith(make: () => StudioPage) {
     if (!page) return;
-    const fresh = make();
+    const made = make();
+    // 258 The page keeps the screen it is drawn around and whether it shows the tabs.
+    const was = page.studio;
+    const fresh: StudioPage = { ...made, ...(was?.screen ? { screen: was.screen } : {}), ...(was?.show_tabs !== undefined ? { show_tabs: was.show_tabs } : {}) };
     change((current) => ({ ...current, pages: current.pages.map((p) => (p.slug === page.slug ? { ...p, studio: fresh, updated_at: new Date().toISOString() } : p)) }));
     setSelectedId(null);
   }
 
   function applyTemplate(id: string) {
     const tpl = TEMPLATES.find((x) => x.id === id) ?? PAGE_TEMPLATES.find((x) => x.id === id);
-    if (tpl) startWith(() => tpl.make(sectionContext));
+    if (tpl) startWith(() => tpl.make(designContext(sectionContext, def, app.name)));
   }
 
   function deleteSelected() {
@@ -643,8 +647,9 @@ export function StudioEditor(props: StudioEditorProps) {
     if (selectedId === studio.body.id) return;
     const place = placeOf(studio.body, selectedId);
     changePage((p) => removeNode(p, selectedId));
+    // 258 Next to it, else what held it; nothing when it had no place.
     const siblings = place?.parent.children ?? [];
-    setSelectedId(siblings[place!.index + 1]?.id ?? siblings[place!.index - 1]?.id ?? place?.parent.id ?? null);
+    setSelectedId(place ? (siblings[place.index + 1]?.id ?? siblings[place.index - 1]?.id ?? place.parent.id) : null);
   }
 
   function copySelected() {
@@ -813,7 +818,7 @@ export function StudioEditor(props: StudioEditorProps) {
         setPreviewing(null);
       } else if (selectedId && (e.key === "ArrowUp" || e.key === "ArrowDown" || e.key === "ArrowLeft" || e.key === "ArrowRight")) {
         e.preventDefault();
-        const rtl = editLang === "ar";
+        const rtl = isRtl(editLang);
         const back = e.key === "ArrowUp" || e.key === (rtl ? "ArrowRight" : "ArrowLeft");
         nudge(back ? -1 : 1);
       }
@@ -826,7 +831,7 @@ export function StudioEditor(props: StudioEditorProps) {
 
   function dragGhost(e: DragEvent, label: string, icon: string) {
     const ghost = document.createElement("div");
-    ghost.dir = dashLang === "ar" ? "rtl" : "ltr";
+    ghost.dir = isRtl(dashLang) ? "rtl" : "ltr";
     // 132.70 Drawn on the page's body, outside the editor: a frame of its own, so it takes Studio's light or dark (`--sf-…`).
     ghost.setAttribute("data-studio-frame", "");
     ghost.setAttribute("style", `position:fixed;top:-200px;inset-inline-start:-200px;display:flex;align-items:center;gap:8px;background:${C.surface};border:1px solid ${C.accent};border-radius:12px;padding:8px 12px;font:700 13px Cairo,system-ui,sans-serif;color:${C.ink};box-shadow:0 10px 24px rgba(14,13,36,0.18);transform:rotate(-4deg)`);
@@ -854,7 +859,7 @@ export function StudioEditor(props: StudioEditorProps) {
   /** Where the pointer is among a layout's children: the index to drop before. */
   function indexAmong(parent: StudioNode, x: number, y: number): number {
     const kids = parent.children ?? [];
-    const rtl = editLang === "ar";
+    const rtl = isRtl(editLang);
     const across = parent.type === "row" || parent.type === "slider";
     for (let i = 0; i < kids.length; i++) {
       const el = board.current?.querySelector(`[data-studio-node="${kids[i]!.id}"]`);
@@ -885,7 +890,7 @@ export function StudioEditor(props: StudioEditorProps) {
       if (layers && holdsChildren(node) && e.clientY > box.top + box.height * 0.3 && e.clientY < box.bottom - box.height * 0.3) target = { parentId: node.id, index: node.children?.length ?? 0 };
       else if (place) {
         const across = !layers && (place.parent.type === "row" || place.parent.type === "slider");
-        const rtl = editLang === "ar";
+        const rtl = isRtl(editLang);
         const after = across ? (rtl ? e.clientX < box.left + box.width / 2 : e.clientX > box.left + box.width / 2) : e.clientY > box.top + box.height / 2;
         target = { parentId: place.parent.id, index: place.index + (after ? 1 : 0) };
       } else target = { parentId: studio.body.id, index: studio.body.children?.length ?? 0 };
@@ -923,7 +928,7 @@ export function StudioEditor(props: StudioEditorProps) {
     const el = board.current?.querySelector<HTMLElement>(`[data-studio-node="${selected.id}"]`);
     const m = selected.motion;
     if (!el || !m) return;
-    const rtl = editLang === "ar";
+    const rtl = isRtl(editLang);
     // 129.8 The entrance as the canvas plays it when the element first shows (lib/studio/motion.ts).
     const first = entranceFrom(m.enter, rtl);
     if (first) el.animate([first, { opacity: 1, transform: "none" }], { duration: m.duration_ms ?? 400, delay: m.delay_ms ?? 0, easing: ENTRANCE_EASING });
@@ -1196,7 +1201,7 @@ export function StudioEditor(props: StudioEditorProps) {
     for (const p of file.pages) for (const url of picturesIn(p.studio)) if (/^https?:\/\//.test(url)) pictures.set(url, url);
     const fitted = designPages(file, { sources: props.sources, categorySources: props.categorySources, screens: props.screens.map((s) => s.value), newId: newNodeId, pages: current.pages, languages: current.languages, pictures, now: new Date().toISOString() });
     // Templates = demos: the demo's whole design is the demo, its look and tabs too.
-    const demo = mode === "project" && file.demo && props.demoTabs ? demoProjectLook(file.demo, props.demoTabs, sectionContext.lang, file.demo_look) : undefined;
+    const demo = mode === "project" && file.demo && props.demoTabs ? demoProjectLook(file.demo, props.demoTabs, designContext(sectionContext, def, app.name).lang, file.demo_look) : undefined;
     const next = applyWholeDesign(current, fitted, mode === "project" ? file.look : undefined, { mode, openSlug: slug, pageIndex, keep, now: new Date().toISOString(), demo, designSlugs: file.pages.map((p) => p.slug) });
     // 120 The demo's sign-in screen and account menu too.
     const failed = () => setNotice(t("studio.appLookFailed"));
@@ -1691,11 +1696,17 @@ export function StudioEditor(props: StudioEditorProps) {
           onUseTemplate={(id) => {
             // 132.74 Seen first, full size, then used or not.
             const tpl = TEMPLATES.find((x) => x.id === id) ?? PAGE_TEMPLATES.find((x) => x.id === id);
-            if (tpl) setPreviewing({ title: t(`studio.tpl_${id}` as DashKey), page: tpl.make(sectionContext) });
+            if (tpl) setPreviewing({ title: t(`studio.tpl_${id}` as DashKey), page: tpl.make(designContext(sectionContext, def, app.name)) });
           }}
           onAddPicture={(payload) => add(payload)}
           onLayerChange={(id, patch) => changePage((p) => updateNode(p, id, patch))}
-          onUseMyTemplate={(tpl) => setPreviewing({ title: tpl.name, page: structuredClone(tpl.page) })}
+          // 258 Made to fit this project, as a paste is (a template saved in another kind of project).
+          onUseMyTemplate={(tpl) =>
+            setPreviewing({
+              title: tpl.name,
+              page: { ...structuredClone(tpl.page), body: forPaste(tpl.page.body, { sources: props.sources, categorySources: props.categorySources, pageSlugs: layout.pages.map((p) => p.slug), screens: props.screens.map((s) => s.value), newId: newNodeId }) },
+            })
+          }
           onDeleteMyTemplate={(id) => void deleteTemplate(id)}
           myTemplates={myTemplates}
           sections={kindSections}
@@ -1795,7 +1806,7 @@ export function StudioEditor(props: StudioEditorProps) {
                 ) : null}
                 {/* 248 A page with nothing on it yet says how to fill it; drops go through it to the page. */}
                 {studio && !studio.body.children?.length ? (
-                  <div className="pointer-events-none absolute inset-x-6 top-[38%] flex flex-col items-center gap-2 rounded-2xl px-5 py-5 text-center" style={{ border: `1.5px dashed ${dark ? "#4A4766" : "#C9C2B2"}`, background: dark ? "rgba(30,28,46,0.92)" : "rgba(255,255,255,0.88)", color: dark ? "#ECE8F4" : C.ink, fontFamily: "var(--font-studio), 'Cairo', system-ui, sans-serif" }} dir={dashLang === "ar" ? "rtl" : "ltr"} data-studio-empty-page="">
+                  <div className="pointer-events-none absolute inset-x-6 top-[38%] flex flex-col items-center gap-2 rounded-2xl px-5 py-5 text-center" style={{ border: `1.5px dashed ${dark ? "#4A4766" : "#C9C2B2"}`, background: dark ? "rgba(30,28,46,0.92)" : "rgba(255,255,255,0.88)", color: dark ? "#ECE8F4" : C.ink, fontFamily: "var(--font-studio), 'Cairo', system-ui, sans-serif" }} dir={isRtl(dashLang) ? "rtl" : "ltr"} data-studio-empty-page="">
                     <Glyph name="pan_tool" size={26} />
                     <b className="text-[15px]">{t("studio.emptyPageTitle")}</b>
                     <span className="text-[13px] leading-snug" style={{ color: dark ? "#B8B3C8" : C.muted }}>

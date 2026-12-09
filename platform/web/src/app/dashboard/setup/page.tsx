@@ -457,6 +457,8 @@ async function brandingDesigns(store: DataStore, app: App, { t, lang }: Awaited<
       return {
         id: projectDesignId(template.id),
         name,
+        // 258 Its main colour, put in the colour field when it is chosen.
+        primary: template.project?.primary ?? null,
         description: t(`studio.tplText_${template.id}` as DashKey),
         ...(src ? { picture: { src, alt: t("studio.tplPicture", { name }) } } : {}),
         layout: await projectTemplateLayout(store, app, template, now, words),

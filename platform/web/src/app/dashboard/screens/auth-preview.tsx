@@ -263,6 +263,8 @@ function OwnAuthPreview({ screen, look, photo, title, subtitle, appName, color, 
     // 258 The words in white on a band of the main colour across the top, the form on the page under it.
     return (
       <Frame dark={dark} th={th} style="band" rtl={rtl}>
+        {/* 258 The page under the band in the owner's colour, by day and by night (else the app's). */}
+        {(dark ? look.dark_background : look.background) ? <span className="absolute inset-0" style={{ background: (dark ? look.dark_background : look.background)! }} data-preview-band-page="" /> : null}
         <div className="absolute inset-x-0 top-0 flex flex-col gap-1 px-3 pt-7 pb-4 text-white" style={{ background: color }} data-preview-band="">
           {look.show_logo && screen === "sign_in" ? (
             <span className="absolute end-3 top-6">
@@ -273,11 +275,25 @@ function OwnAuthPreview({ screen, look, photo, title, subtitle, appName, color, 
           {line ? <span className="leading-snug opacity-80">{line}</span> : null}
         </div>
         <div className="absolute inset-x-2.5 top-[40%] flex flex-col gap-1.5" style={{ color: th.text }} data-preview-form="under-band">
-          <Form screen={screen} th={th} color={color} w={w} first={look.email_label?.[lang]?.trim() || null} />
+          {/* 258 The first field's name as the app picks it: the language's, else the first one given. */}
+          <Form screen={screen} th={th} color={color} w={w} first={bandText(look.email_label, lang)} />
+          {/* 258 The forgotten password link in the owner's link colour. */}
+          {screen === "sign_in" && (dark ? (look.dark_accent ?? look.accent) : look.accent) ? (
+            <span className="self-end text-[8px] font-bold" style={{ color: (dark ? (look.dark_accent ?? look.accent) : look.accent)! }} data-preview-band-link="">
+              {w.forgotPassword}
+            </span>
+          ) : null}
           {/* 258 The outlined Create account, with a page to open. */}
           {screen === "sign_in" && look.register_url ? (
             <span className="flex h-6 w-full items-center justify-center rounded-md border font-bold" style={{ borderColor: th.fieldLine, color: th.text }} data-preview-register="">
               {w.createAccount}
+            </span>
+          ) : null}
+          {/* 258 The line with an info icon under the form. */}
+          {screen === "sign_in" && bandText(look.note, lang) ? (
+            <span className="flex items-start gap-1 text-[8px] leading-snug" style={{ color: th.muted }} data-preview-band-note="">
+              <Icon name="info" size={10} />
+              {bandText(look.note, lang)}
             </span>
           ) : null}
         </div>
@@ -355,4 +371,11 @@ export function ScaledPhone({ children, width = 180, ratio = 19 / 9, label }: { 
       </div>
     </div>
   );
+}
+
+/** 258 A text of the band in the language shown, as the app picks it: the language's, its base's, else the first given. */
+function bandText(texts: Record<string, string> | undefined, lang: string): string | null {
+  if (!texts) return null;
+  const v = texts[lang] ?? texts[lang.split(/[-_]/)[0]!] ?? Object.values(texts)[0];
+  return v?.trim() || null;
 }

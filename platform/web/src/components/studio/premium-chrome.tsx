@@ -151,7 +151,7 @@ export function PremiumHeader(props: PremiumHeaderProps) {
         {lead.length ? <div style={{ position: "absolute", insetInlineStart: 20, top: 34, display: "flex", gap: 8 }}>{lead.map(glass)}</div> : null}
         <div style={{ position: "absolute", insetInlineEnd: 20, top: 34, display: "flex", gap: 8 }}>{buttons.map(round)}</div>
         <div style={{ position: "absolute", insetInlineStart: 20, insetInlineEnd: 120, bottom: 18, display: "flex", flexDirection: "column", gap: 8 }}>
-          <span style={{ fontSize: rtl ? 12.5 : 11, fontWeight: rtl ? 700 : 800, letterSpacing: rtl ? 0 : 1.6, textTransform: "uppercase", color: dateInk }}>{props.subtitle ?? (rtl ? "الثلاثاء ٨ ديسمبر" : "Tuesday 8 December")}</span>
+          <span style={{ fontSize: rtl ? 12.5 : 11, fontWeight: rtl ? 700 : 800, letterSpacing: rtl ? 0 : 1.6, textTransform: "uppercase", color: dateInk }}>{/* 258 Today's date, as the app shows it (a sample day). */ rtl ? "الثلاثاء ٨ ديسمبر" : "Tuesday 8 December"}</span>
           <span role="heading" aria-level={1} style={{ fontSize: 30, lineHeight: rtl ? 1.35 : 1.08, fontWeight: 700, letterSpacing: rtl ? 0 : -1, color: ink, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
             {props.title}
           </span>

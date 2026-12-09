@@ -144,3 +144,42 @@ it("P7 a draft saved again keeps its time apart from the one loaded", async () =
   const saved = await saveDraft(store, app, first.draft, later);
   expect(saved.ok && saved.value.draftUpdatedAt.toISOString()).not.toBe(first.draftUpdatedAt.toISOString());
 });
+
+describe("phase 2 review fixes", () => {
+  it("a paste drops the taps of its entries, photos and stories to pages this project hasn't", async () => {
+    const { forPaste } = await import("@/lib/studio/clipboard");
+    let n = 0;
+    const node = forPaste(
+      {
+        id: "a",
+        type: "column",
+        entries: [{ title: "Here", action: { type: "page", page_slug: "here" } }, { title: "Gone", action: { type: "page", page_slug: "gone" } }],
+        slides: [{ image_url: "https://x.test/a.png", action: { type: "page", page_slug: "gone" } }],
+      } as never,
+      { sources: [], categorySources: [], pageSlugs: ["here"], screens: [], newId: () => `n${++n}` },
+    ) as unknown as { entries: { action?: unknown }[]; slides: { action?: unknown }[] };
+    expect(node.entries[0]!.action).toEqual({ type: "page", page_slug: "here" });
+    expect(node.entries[1]!.action).toBeUndefined();
+    expect(node.slides[0]!.action).toBeUndefined();
+  });
+
+  it("Delete page finds the page opened from an entry or the header's menu button", async () => {
+    const { studioPageOpeners } = await import("@/lib/studio/tree");
+    const page = (slug: string, studio: unknown) => ({ slug, title: slug, studio: studio as never });
+    const layout = {
+      tabs: [],
+      pages: [page("home", { header: { type: "logo_center", menu_page: "menu" }, body: { id: "r", type: "column", children: [] } }), page("about", { body: { id: "r", type: "column", entries: [{ title: "x", action: { type: "page", page_slug: "faq" } }] } }), page("menu", null), page("faq", null)],
+    };
+    expect(studioPageOpeners(layout, "menu").map((o) => o.name)).toEqual(["home"]);
+    expect(studioPageOpeners(layout, "faq").map((o) => o.name)).toEqual(["about"]);
+  });
+
+  it("the canvas keeps the course looks' flat buttons, muted words, ledger lesson and own words", async () => {
+    const { resolveCourseScreens } = await import("@/lib/studio/course-screens");
+    const r = resolveCourseScreens({ look: "index", buttons: "flat", words: { about: { en: "Overview" } }, page: { text: "muted" }, lesson: { layout: "ledger" } } as never);
+    expect(r.buttons).toBe("flat");
+    expect(r.words?.about).toEqual({ en: "Overview" });
+    expect(r.page.text).toBe("muted");
+    expect(r.lesson.layout).toBe("ledger");
+  });
+});

@@ -540,8 +540,8 @@ function CoursePage({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
     );
   if (shows("about"))
     sections.push(
-      <Section key="a" title={w.aboutCourse} k={k} number={++n}>
-        <span style={{ fontSize: 13, lineHeight: 1.55, color: p.textSecondary }}>{k.c.sampleLearn.join(". ")}.</span>
+      <Section key="a" title={courseText(d.words?.about, props.lang) ?? w.aboutCourse} k={k} number={++n}>
+        <span style={{ fontSize: 13, lineHeight: 1.55, color: d.page.text === "muted" ? p.textSecondary : p.text }}>{k.c.sampleLearn.join(". ")}.</span>
       </Section>,
     );
   const cta = courseText(d.page.cta, props.lang) ?? w.joinNow;
@@ -565,7 +565,7 @@ function CoursePage({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
       }}
     >
       <b style={{ fontSize: 21, color: p.text, flex: "none" }}>{price}</b>
-      <span style={{ flex: 1, height: 50, borderRadius: 16, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, background: `linear-gradient(135deg, ${mix(k.accent, "#FFFFFF", 0.3)}, ${k.accent})`, color: k.onAccent, fontWeight: 800, fontSize: 14.5 }}>
+      <span style={{ flex: 1, height: 50, borderRadius: 16, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, background: d.buttons === "flat" ? k.accent : `linear-gradient(135deg, ${mix(k.accent, "#FFFFFF", 0.3)}, ${k.accent})`, color: d.buttons === "flat" ? "#FFFFFF" : k.onAccent, fontWeight: 800, fontSize: 14.5 }}>
         <I name="shopping_bag" size={18} />
         {cta}
       </span>
@@ -726,7 +726,7 @@ function MyCourses({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
   const rings = d.my_courses.progress === "rings";
   const headline = courseText(d.my_courses.headline, props.lang);
   const first = list[0];
-  const chips = [`${w.inProgress} ${Math.min(3, list.length)}`, ...(shows("completed") ? [`${w.completed} 1`] : []), w.saved];
+  const chips = [`${courseText(d.words?.in_progress, props.lang) ?? w.inProgress} ${Math.min(3, list.length)}`, ...(shows("completed") ? [`${courseText(d.words?.completed, props.lang) ?? w.completed} 1`] : []), w.saved];
   const progressOf = (i: number) => SAMPLE_PROGRESS[i % SAMPLE_PROGRESS.length]!;
   const progress = (value: number, onPhoto = false, size = 42) =>
     rings ? (

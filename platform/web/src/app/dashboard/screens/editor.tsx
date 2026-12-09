@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useMemo, useState, type ReactNode } from "react";
+import { useActionState, useMemo, useState, type ReactNode, Fragment } from "react";
 import { saveStudioScreensAction } from "@/app/actions/studio-screens";
 import { useDashT } from "@/components/dashboard-i18n";
 import { FormMessage, SubmitButton } from "@/components/form";
@@ -925,7 +925,7 @@ export function ScreensEditor({
             // 130.21 The account in the system screens' look, as Studio's canvas draws it, made small.
             <SystemAccountPhone look={accountChrome} dark={previewDark} lang={previewLang} brand={main} accent={second} image={system?.image_url ?? look.image_url ?? null} testId="menu-preview" />
           ) : (
-            <MenuPreview entries={shownEntries} header={header} color={color} accent={accent} dark={previewDark} nameOf={nameOf} iconOf={iconOf} t={t} lang={previewLang} testId="menu-preview" />
+            <MenuPreview entries={shownEntries} header={header} color={color} accent={accent} dark={previewDark} nameOf={nameOf} iconOf={iconOf} t={t} lang={previewLang} testId="menu-preview" listTiles={listTiles && grouping} />
           )}
         </div>
       </aside>
@@ -958,10 +958,13 @@ function MenuPreview({
   t,
   lang,
   testId,
+  listTiles = false,
 }: {
   /** 132.9 The app language shown: the sample person's name and Sign out in the app's words, its reading direction. */
   lang: string;
   testId?: string;
+  /** 258 C The entries' icons on soft tiles, in their groups. */
+  listTiles?: boolean;
   entries: Entry[];
   header: AccountHeader;
   color: string;
@@ -1074,12 +1077,30 @@ function MenuPreview({
           </div>
         )}
         <div className={`flex flex-col overflow-hidden rounded-xl ${night ? "border" : ""}`} style={{ background: th.surface, borderColor: th.line }}>
-          {listed.slice(0, header === "plain" || header === "card" ? 9 : 5).map((e) => (
-            <span key={e.uid} className="flex items-center gap-1.5 border-b px-2 py-1.5" style={{ borderColor: th.line }}>
-              <Icon name={iconOf(e)} size={13} />
-              <span className="truncate">{nameOf(e)}</span>
-            </span>
-          ))}
+          {listed.slice(0, header === "plain" || header === "card" ? 9 : 5).map((e) => {
+            // 258 C A group's heading where an entry starts one (the plain, card and ledger tops).
+            const grouped = header === "plain" || header === "card";
+            const section = grouped ? (e.section?.[lang] ?? Object.values(e.section ?? {})[0] ?? "").trim() : "";
+            return (
+              <Fragment key={e.uid}>
+                {section ? (
+                  <span className="px-2 pt-2 pb-0.5 text-[8px] font-extrabold tracking-wider uppercase" style={{ color: th.muted }} data-menu-preview-section="">
+                    {section}
+                  </span>
+                ) : null}
+                <span className="flex items-center gap-1.5 border-b px-2 py-1.5" style={{ borderColor: th.line }}>
+                  {grouped && listTiles ? (
+                    <span className="inline-flex h-5 w-5 flex-none items-center justify-center rounded-md" style={{ background: `color-mix(in srgb, ${accent} 16%, transparent)`, color: accent }} data-menu-preview-tile="">
+                      <Icon name={iconOf(e)} size={12} />
+                    </span>
+                  ) : (
+                    <Icon name={iconOf(e)} size={13} />
+                  )}
+                  <span className="truncate">{nameOf(e)}</span>
+                </span>
+              </Fragment>
+            );
+          })}
         </div>
         <span className="block rounded-xl px-2 py-1.5 font-bold" style={{ background: th.surface, color: dark ? "#F0907F" : "#B42318" }}>
           {w.rows.logOut}

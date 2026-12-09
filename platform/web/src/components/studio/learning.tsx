@@ -19,6 +19,9 @@ export interface LearningWords {
   sampleCourse: string;
   sampleTeacher: string;
   sampleLive: string;
+  /** 258 The live class's sample day and month on its stub. */
+  liveDay?: string;
+  liveMonth?: string;
   weekdays: string;
   /** 128.8 The photo look's chip, live class time and sample course. */
   photoChip?: string;
@@ -43,6 +46,8 @@ export const LEARNING_WORDS_EN: LearningWords = {
   sampleCourse: "Python programming",
   sampleTeacher: "Khaled Fouad · Lists and dictionaries",
   sampleLive: "Content marketing",
+  liveDay: "12",
+  liveMonth: "NOV",
   weekdays: "S,S,M,T,W,T,F",
   photoChip: "Lesson 12 of 18 · 14 min left",
   liveAt: "LIVE AT 19:30",
@@ -252,8 +257,8 @@ function PanelCard({ node, section, dark, color, words, title, accent }: { node:
     return (
       <div data-studio-learning-panel="live" style={{ display: "flex", alignItems: "stretch", color: ink }}>
         <span style={{ width: 78, background: stub, color: day, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-          <b style={{ fontSize: 30, lineHeight: 1 }}>12</b>
-          <b style={{ fontSize: 11, letterSpacing: 1.6, marginTop: 2 }}>NOV</b>
+          <b style={{ fontSize: 30, lineHeight: 1 }}>{words.liveDay ?? LEARNING_WORDS_EN.liveDay}</b>
+          <b style={{ fontSize: 11, letterSpacing: 1.6, marginTop: 2 }}>{words.liveMonth ?? LEARNING_WORDS_EN.liveMonth}</b>
         </span>
         <span style={{ borderInlineStart: "1px dashed rgba(127,127,127,.35)" }} />
         <div style={{ flex: 1, padding: 16 }}>
