@@ -162,6 +162,33 @@ void main() {
     expect(find.byType(PhoneNumberField), findsOneWidget);
   });
 
+  testWidgets('at night the band page takes only its night colour', (
+    tester,
+  ) async {
+    final config = configJson();
+    config['screens'] = {
+      'sign_in': {
+        'style': 'band',
+        'image_url': null,
+        'background': '#FBF8F2',
+        'show_logo': true,
+      },
+    };
+    await TestApp(
+      api: FakeApi(config: config),
+      preferences: {'settings.theme_mode': 'dark'},
+    ).pump(tester);
+    final page = tester.widget<Scaffold>(
+      find
+          .ancestor(
+            of: find.byKey(const ValueKey('sign-in-band')),
+            matching: find.byType(Scaffold),
+          )
+          .first,
+    );
+    expect(page.backgroundColor, isNot(const Color(0xFFFBF8F2)));
+  });
+
   testWidgets('the band names its first field, takes a username, and opens the '
       "owner's registration page from an outlined Create account", (
     tester,

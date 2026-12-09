@@ -27,7 +27,7 @@ import { isStudioProject } from "@/lib/studio/section";
 import { studioDemoOf } from "@/lib/studio/demo-templates";
 import { projectDemoOf } from "@/lib/studio/designs";
 import { PREMIUM_ACADEMY_DEMO } from "@/lib/demo/constants";
-import { screensConfig, studioScreensOn } from "@/lib/studio/screens";
+import { draftScreensOf, screensConfig, studioScreensOn } from "@/lib/studio/screens";
 import { screenTextForms } from "@/lib/demo/screen-text-forms";
 import { demoDesign } from "@/lib/demo/look";
 import { getDashT } from "@/i18n/dashboard";
@@ -102,7 +102,7 @@ export default async function StudioEditorPage({ searchParams }: PageProps<"/stu
         // Editor audit 3.3: the kept publishes, to bring one back.
         history: await layoutHistory(store, app.id),
       }}
-      app={{ name: app.appName ?? t("setup.yourApp"), brand: app.primaryColor, logoUrl: app.logoAssetId ? assetUrl(app.logoAssetId) : null }}
+      app={{ id: app.id, name: app.appName ?? t("setup.yourApp"), brand: app.primaryColor, logoUrl: app.logoAssetId ? assetUrl(app.logoAssetId) : null }}
       sources={sources}
       categorySources={categorySourcesFor(app).filter((s) => sources.includes(s))}
       screens={screenOptionsFor(app)}
@@ -127,6 +127,7 @@ export default async function StudioEditorPage({ searchParams }: PageProps<"/stu
       // 174.4 The app gets the elements' motion with "Motion in the editor" on the plan (before activation, everything; Yallapp's Studio demos always).
       motionOff={plan && !hasFeature(plan, "studio_motion") && !(app.demo && app.section === "studio") ? { plans: motionPlans(plans, lang), href: "/studio/project/license" } : null}
       kind={{ type: app.appType, vertical: app.vertical ?? null }}
+      site={app.siteUrl ?? null}
       // 247 A shop type's own elements (Build your PC, a size chart) only for its shops and the general store.
       shopElements={shopElementsOf(app)}
       shopDemo={ownDemo}
@@ -141,7 +142,7 @@ export default async function StudioEditorPage({ searchParams }: PageProps<"/stu
       market={await marketCanvasOf(app, { store, assetUrl, platformUrl: appUrl() }, now)}
       // 124.8 The screens drawn on the canvas in the looks the app gets, and where those are chosen.
       // 156 Each language's texts as the app shows them.
-      studioScreens={screensConfig(app, { language: record.draft.languages.default, words: screenTextForms() }).screens ?? null}
+      studioScreens={screensConfig({ ...app, hostedSettings: app.hostedSettings ? { ...app.hostedSettings, studioScreens: draftScreensOf(app) } : app.hostedSettings }, { language: record.draft.languages.default, words: screenTextForms() }).screens ?? null}
       screensHref={studioScreensOn(app) ? "/studio/project/screens" : null}
       // 128 The canvas's sample cards in the language being edited.
       canvasWords={Object.fromEntries(record.draft.languages.available.filter((l): l is Lang => (LANGS as readonly string[]).includes(l)).map((l) => [l, canvasWords(getDashT(l))]))}

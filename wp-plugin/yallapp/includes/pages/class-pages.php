@@ -40,6 +40,11 @@ class Pages {
 	const TAB_BAR_DESIGNS = array( 'classic', 'pill', 'minimal', 'dot', 'line', 'bubble', 'glass', 'notch', 'lift', 'outline', 'square', 'text', 'island', 'segment', 'folder', 'drop', 'glow', 'colours', 'float', 'dock', 'petal', 'ledger' );
 
 	/**
+	 * 258 The most faces of the pages' own (Appearance.page_fonts), as the platform sends.
+	 */
+	const PAGE_FONTS_MAX = 4;
+
+	/**
 	 * 97.1 The Appearance fields naming a free font, each with the field of its files.
 	 */
 	const FONTS = array(
@@ -182,6 +187,11 @@ class Pages {
 				$appearance[ $files ] = $list;
 			}
 		}
+		// 258 The pages' own faces besides the look's two, each with its files, checked as theirs are.
+		$page_fonts = self::page_fonts( $raw['page_fonts'] ?? null );
+		if ( $page_fonts ) {
+			$appearance['page_fonts'] = $page_fonts;
+		}
 		// 97.3 The Figma look's main color and logo, over the site's branding.
 		if ( isset( $raw['primary_color'] ) && is_string( $raw['primary_color'] ) && preg_match( '/^#[0-9A-Fa-f]{6}$/', $raw['primary_color'] ) ) {
 			$appearance['primary_color'] = strtoupper( $raw['primary_color'] );
@@ -218,6 +228,34 @@ class Pages {
 			'layout' => $raw['layout'],
 			'icons'  => array_slice( $icons, 0, 4 ),
 		);
+	}
+
+	/**
+	 * 258 The pages' own faces (Appearance.page_fonts): up to four, each a name and its
+	 * files as font_files checks them; one that isn't well formed is left out.
+	 *
+	 * @param mixed $raw Stored faces.
+	 * @return array
+	 */
+	private static function page_fonts( $raw ) {
+		if ( ! is_array( $raw ) || count( $raw ) > self::PAGE_FONTS_MAX ) {
+			return array();
+		}
+		$fonts = array();
+		foreach ( $raw as $font ) {
+			$family = is_array( $font ) ? ( $font['family'] ?? null ) : null;
+			if ( ! is_string( $family ) || ! preg_match( '/^[A-Za-z0-9 ]{1,64}$/', $family ) ) {
+				continue;
+			}
+			$files = self::font_files( $font['files'] ?? null );
+			if ( $files ) {
+				$fonts[] = array(
+					'family' => $family,
+					'files'  => $files,
+				);
+			}
+		}
+		return $fonts;
 	}
 
 	/**

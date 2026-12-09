@@ -12,7 +12,7 @@ import { seedForDesign } from "../samples/server";
 import { siteAddress } from "./academy";
 import { isStudioProject } from "./section";
 import { DEMO_SLUGS, STUDIO_DEMO_TYPES, type StudioDemoId } from "../demo/constants";
-import { templatesFor, type SectionContext, type SectionWord, type TemplateInfo } from "./sections";
+import { TEMPLATES, templatesFor, type SectionContext, type SectionWord, type TemplateInfo } from "./sections";
 import { startLayout } from "./start";
 
 /**
@@ -47,19 +47,20 @@ export function projectDesignId(templateId: string): string {
 }
 
 /** The templates for the whole project this app may take: a Studio project's, of a kind that has them; none for a regular app. */
-export function projectTemplatesFor(app: Pick<App, "section" | "appType"> & { vertical?: App["vertical"] }): TemplateInfo[] {
+export function projectTemplatesFor(app: Pick<App, "section" | "appType"> & { vertical?: App["vertical"]; siteUrl?: App["siteUrl"] }): TemplateInfo[] {
   if (!isStudioProject(app)) return [];
-  return templatesFor({ type: app.appType, vertical: app.vertical ?? null }).filter((t) => t.project);
+  // 258 A client's own template (Bedo Pro) only for the app on its site.
+  return templatesFor({ type: app.appType, vertical: app.vertical ?? null }, { site: app.siteUrl }).filter((t) => t.project);
 }
 
 /** The template a Branding step's design id names, when this app may take it. */
-export function projectTemplateOf(app: Pick<App, "section" | "appType"> & { vertical?: App["vertical"] }, designId: string): TemplateInfo | null {
+export function projectTemplateOf(app: Pick<App, "section" | "appType"> & { vertical?: App["vertical"]; siteUrl?: App["siteUrl"] }, designId: string): TemplateInfo | null {
   if (!designId.startsWith(PREFIX)) return null;
   return projectTemplatesFor(app).find((t) => projectDesignId(t.id) === designId) ?? null;
 }
 
 /** The Branding step's id of the template the app last started from (its `design`), or null. */
-export function chosenProjectDesign(app: Pick<App, "section" | "appType" | "design"> & { vertical?: App["vertical"] }): string | null {
+export function chosenProjectDesign(app: Pick<App, "section" | "appType" | "design"> & { vertical?: App["vertical"]; siteUrl?: App["siteUrl"] }): string | null {
   const template = projectTemplatesFor(app).find((t) => t.id === app.design);
   return template ? projectDesignId(template.id) : null;
 }
@@ -123,9 +124,25 @@ export async function applyProjectTemplate(
   }
   const saved = await saveDraft(store, app, await projectTemplateLayout(store, app, template, now, words, look), now);
   if (!saved.ok) return saved;
+  // 258 Its screens wait for the next publish, as its pages do: the app is served what's published till then.
   const screens = project.screens(appUrl());
-  await store.updateApp(app.id, { design: template.id, hostedSettings: { ...DEFAULT_HOSTED_SETTINGS, ...(app.hostedSettings ?? {}), studioScreens: screens } }, now);
+  await store.updateApp(app.id, { design: template.id, hostedSettings: { ...DEFAULT_HOSTED_SETTINGS, ...(app.hostedSettings ?? {}), studioScreensPending: screens } }, now);
   // Content kept in Yallapp: the empty lists its pages show get sample entries.
   await seedForDesign(store, app.id, saved.value.draft.pages, now);
   return saved;
+}
+
+/**
+ * 258 An app leaving its template for the whole project for a regular
+ * design: the draft drops the template's day and night page colours and its
+ * Arabic font, and (`mode` "all") its screens go back to the app's own at
+ * the next publish. Nothing for an app that didn't start from one.
+ */
+export async function leaveProjectTemplate(store: DataStore, app: App, now: Date, mode: DesignMode = "all"): Promise<void> {
+  if (!TEMPLATES.some((t) => t.project && t.id === app.design)) return;
+  const record = await loadLayout(store, app, now);
+  const { arabic_font: _arabic, ...appearance } = withProjectLook(record.draft.appearance, {});
+  void _arabic;
+  await saveDraft(store, app, { ...record.draft, appearance }, now);
+  if (mode === "all") await store.updateApp(app.id, { hostedSettings: { ...DEFAULT_HOSTED_SETTINGS, ...(app.hostedSettings ?? {}), studioScreensPending: {} } }, now);
 }

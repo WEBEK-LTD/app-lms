@@ -120,6 +120,11 @@ class ProfileScreen extends ConsumerWidget {
     // 258 C Whether the owner's menu lists an entry, shown.
     bool listed(String key) =>
         design?.items.any((i) => i.key == key && !i.hidden) ?? false;
+    // 258 C A menu saved with groups or tiles lists My courses on purpose;
+    // older menus list it by default, so there it stays as before.
+    final grouped =
+        design != null &&
+        (design.tiles || design.items.any((i) => i.section.isNotEmpty));
     // Each entry the app has here, by its key in `Config.screens.account_menu`.
     final available = <String, _MenuEntry>{
       if ((store && showOrders) || showOrders || purchases)
@@ -194,11 +199,12 @@ class ProfileScreen extends ConsumerWidget {
           value: savedBytes > 0 ? formatBytes(savedBytes) : null,
         ),
       // 258 C Or where the owner lists it (Bedo Pro's My learning).
-      if (lms && (!learningShown || listed('my_courses')))
+      if (lms && (!learningShown || (grouped && listed('my_courses'))))
         'my_courses': _MenuEntry(
           AppIcons.myCourses,
           context.l10n.tabMyCourses,
           () => openLocation(context, Paths.myCourses),
+          tileKey: 'account-my-courses',
         ),
       if (restaurant)
         'restaurant': _MenuEntry(

@@ -100,8 +100,12 @@ void main() {
     );
   });
 
-  Future<TestApp> open(WidgetTester tester, String location) async {
-    final api = FakeApi(config: {...configJson(), 'screens': screens})
+  Future<TestApp> open(
+    WidgetTester tester,
+    String location, {
+    Map<String, dynamic>? config,
+  }) async {
+    final api = FakeApi(config: config ?? {...configJson(), 'screens': screens})
       ..notifications = [
         {...notificationJson(), 'title': 'Live session tonight'},
         {...notificationJson(id: 2, read: true), 'title': '2027 intakes open'},
@@ -139,8 +143,8 @@ void main() {
     expect(find.byKey(const ValueKey('settings-appearance-light')), findsOne);
     expect(find.byKey(const ValueKey('settings-appearance-dark')), findsOne);
     expect(find.byKey(const ValueKey('settings-appearance-system')), findsOne);
-    // The rows' video settings aren't in the cards.
-    expect(find.text('Autoplay next lesson'), findsNothing);
+    // The rest of the settings follow the cards, as the rows have them.
+    expect(find.text('Autoplay next lesson'), findsOneWidget);
     // Edit profile is in the menu: Delete account moved there.
     expect(find.byKey(const ValueKey('account-delete')), findsNothing);
   });
@@ -167,5 +171,28 @@ void main() {
           .text,
       'OSCE',
     );
+  });
+
+  testWidgets('an older menu listing My courses keeps it out, as before', (
+    tester,
+  ) async {
+    final config = configJson();
+    final features = {...(config['features'] as Map), 'wishlist': true};
+    await open(
+      tester,
+      '/account',
+      config: {
+        ...config,
+        'features': features,
+        'screens': {
+          'account_menu': {
+            'header': 'plain',
+            'items': [entry('my_courses'), entry('notifications')],
+          },
+        },
+      },
+    );
+    expect(find.text('Notifications'), findsWidgets);
+    expect(find.byKey(const ValueKey('account-my-courses')), findsNothing);
   });
 }

@@ -807,7 +807,21 @@ export function BrandingStep({
   const [name, setName] = useState(v(state, "appName", values.appName));
 
   return (
-    <form key={formKey} action={action} noValidate className="flex flex-wrap items-start gap-6" {...guard}>
+    <form
+      key={formKey}
+      action={action}
+      noValidate
+      className="flex flex-wrap items-start gap-6"
+      {...guard}
+      onSubmit={(event) => {
+        // 258 Taking another design's pages over the app's own asks first.
+        if (switching && designMode === "all" && !window.confirm(t("setup.designReplaceConfirm"))) {
+          event.preventDefault();
+          return;
+        }
+        guard.onSubmit();
+      }}
+    >
       {/* Sent from state: React resets the form's own radios after each submit. */}
       <input type="hidden" name="template" value={template} />
       <input type="hidden" name="design" value={design} />

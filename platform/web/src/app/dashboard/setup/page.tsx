@@ -468,6 +468,7 @@ async function brandingDesigns(store: DataStore, app: App, { t, lang }: Awaited<
     current: record.draft,
     design: chosenProjectDesign(app) ?? (chosen && (await designFitsApp(store, chosen, app)) ? chosen.id : null),
     // 99.2 An app with pages of its own can take a design's look only.
-    established: record.published !== null || app.design != null,
+    // 258 Or a draft with Studio pages of its own (a demo's, a template's), not yet published.
+    established: record.published !== null || app.design != null || record.draft.pages.some((page) => page.studio),
   };
 }

@@ -86,6 +86,23 @@ export const ACCOUNT_ITEMS = [
 ] as const;
 export type AccountItemKey = (typeof ACCOUNT_ITEMS)[number];
 
+/** 258 C The account's own pages: newer than the menus saved before them. */
+const NEWER_ITEMS: ReadonlySet<string> = new Set(["edit_profile", "password", "devices", "language", "appearance"]);
+
+/**
+ * The saved entries, then every entry the app knows that isn't there, in its
+ * order. A menu saved before the account's own pages were entries gets them
+ * off, so the app shows it as before until the owner turns them on.
+ */
+export function menuWithAllItems(saved: readonly AccountMenuEntry[] | undefined): AccountMenuEntry[] {
+  const list: AccountMenuEntry[] = [...(saved ?? [])];
+  for (const key of ACCOUNT_ITEMS) {
+    if (list.some((e) => e.key === key)) continue;
+    list.push({ key, hidden: !!saved?.length && NEWER_ITEMS.has(key), label: {}, icon: null });
+  }
+  return list;
+}
+
 /** 118.3 Always shown: Settings has "Delete account", and the stores ask for the privacy policy and the terms. Sign out is always last. */
 export const REQUIRED_ACCOUNT_ITEMS: readonly AccountItemKey[] = ["settings", "privacy", "terms"];
 
@@ -564,6 +581,16 @@ export function parseStudioScreens(input: unknown): { screens: StudioScreens; pr
  */
 export function studioScreensOn(app: Pick<App, "section" | "backend"> & { hostedSettings?: App["hostedSettings"] }): boolean {
   return app.section === "studio" && (app.backend === "hosted" || app.backend === "wordpress" || yallappSignsIn(app));
+}
+
+/** 258 The screens Studio shows and edits: a template's waiting for the next publish, else the app's. */
+export function draftScreensOf(app: { hostedSettings?: App["hostedSettings"] }): StudioScreens | null {
+  return app.hostedSettings?.studioScreensPending ?? app.hostedSettings?.studioScreens ?? null;
+}
+
+/** 258 The app's settings with screens the owner saved: live at once, and nothing waiting any more. */
+export function withLiveScreens<T extends { studioScreens?: StudioScreens | null; studioScreensPending?: StudioScreens | null }>(settings: T, screens: StudioScreens | null): T {
+  return { ...settings, studioScreens: screens, studioScreensPending: null };
 }
 
 /**

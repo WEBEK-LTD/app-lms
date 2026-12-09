@@ -8,7 +8,7 @@ import { ownerLang } from "@/lib/app/owner-lang";
 import { startDraftIn, startLanguages, wordsLangOf } from "@/lib/app/start-language";
 import { inMainLanguage } from "@/lib/pages/builtin";
 import { STUDIO_ONLY_KINDS, isStudioProject, studioPathFor } from "@/lib/studio/section";
-import { applyProjectTemplate, projectTemplateOf } from "@/lib/studio/project-templates";
+import { applyProjectTemplate, leaveProjectTemplate, projectTemplateOf } from "@/lib/studio/project-templates";
 import { appWords } from "@/lib/studio/app-words";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { checkApi, type ApiCheckResult } from "@/lib/app/api-check";
@@ -645,6 +645,8 @@ export async function saveBrandingAction(_: FormState, formData: FormData): Prom
   // 99.2 Or only its look, when the owner keeps their pages.
   const mode = formData.get("designMode") === "look" ? "look" : "all";
   if (design && design.id !== context.app.design) {
+    // 258 Leaving a template for the whole project: its page colours, Arabic font and screens go.
+    await leaveProjectTemplate(store, { ...context.app, ...patch }, now, mode);
     const saved = await saveDesignDraft(store, { ...context.app, ...patch }, design, now, { template: parsed.data.template, ...lookFont(parsed.data.font) }, { mode });
     if (!saved.ok) return { errors: { design: "This design couldn't be applied to your app. Choose another one." }, values };
     // 110.2 The empty lists the design shows get sample entries.

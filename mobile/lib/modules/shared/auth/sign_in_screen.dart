@@ -867,9 +867,10 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     if (style == SignInLookStyle.band) {
       final dark = Theme.of(context).brightness == Brightness.dark;
       return Scaffold(
-        // 258 The page under the band in the owner's colour.
+        // 258 The page under the band in the owner's colour; at night only
+        // its night colour, else the theme's.
         backgroundColor: parseHexColor(
-          dark ? (look?.darkBackground ?? look?.background) : look?.background,
+          dark ? look?.darkBackground : look?.background,
         ),
         body: _band(
           context,

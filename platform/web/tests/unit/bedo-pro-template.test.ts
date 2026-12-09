@@ -54,11 +54,13 @@ function urls(value: unknown, out: string[] = []): string[] {
 
 describe("258 Bedo Pro, a Studio template", () => {
   it("is offered to an academy, recommended, for the whole project", () => {
-    const offered = templatesFor({ type: "lms", vertical: null }).map((t) => t.id);
+    // 258 Only to the Australian Dental Academy's own app (review-258-fixes.test.ts).
+    const offered = templatesFor({ type: "lms", vertical: null }, { site: "https://australiandentalacademy.com" }).map((t) => t.id);
     expect(offered).toContain("bedo_pro");
+    expect(templatesFor({ type: "lms", vertical: null }).map((t) => t.id)).not.toContain("bedo_pro");
     expect(template.recommended).toBe(true);
     expect(template.project).toBe(BEDO_PROJECT);
-    expect(templatesFor({ type: "store", vertical: null }).map((t) => t.id)).not.toContain("bedo_pro");
+    expect(templatesFor({ type: "store", vertical: null }, { site: "https://australiandentalacademy.com" }).map((t) => t.id)).not.toContain("bedo_pro");
     // Its real picture, as the app draws its home (App setup's Branding).
     const picture = projectTemplatePicture(template)!;
     expect(existsSync(join(process.cwd(), "public", picture))).toBe(true);

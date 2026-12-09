@@ -40,6 +40,7 @@ import {
   type StudioScreens,
   type SettingsLook,
   type SearchLook,
+  menuWithAllItems,
 } from "@/lib/studio/screens";
 import { MoreScreensSection } from "./more-screens-section";
 import type { LaunchBrand } from "./launch-preview";
@@ -137,11 +138,8 @@ type Entry = AccountMenuEntry & { uid: string };
 
 /** The saved entries, then every entry the app knows that isn't there, in its order. */
 function startingEntries(saved: AccountMenuEntry[] | undefined): Entry[] {
-  const list: Entry[] = (saved ?? []).map((e, i) => ({ ...e, uid: `${e.key}-${i}` }));
-  for (const key of ACCOUNT_ITEMS) {
-    if (!list.some((e) => e.key === key)) list.push({ key, hidden: false, label: {}, icon: null, uid: key });
-  }
-  return list;
+  const seen = new Set((saved ?? []).map((e) => e.key));
+  return menuWithAllItems(saved).map((e, i) => ({ ...e, uid: seen.has(e.key) ? `${e.key}-${i}` : e.key }));
 }
 
 const clean = (texts: ScreenTexts): ScreenTexts => Object.fromEntries(Object.entries(texts).filter(([, v]) => v.trim()));

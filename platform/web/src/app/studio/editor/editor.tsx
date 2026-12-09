@@ -39,7 +39,7 @@ import { localePath } from "@/i18n/paths";
 import { applyTextStyle, textStylesOf, textStyleUse } from "@/lib/studio/text-styles";
 import { forTablet, tabletPatch } from "@/lib/studio/tablet";
 import { automaticSize, backToAutomatic, byHand, sizedByHand } from "@/lib/studio/auto-size";
-import { DESIGN_FILE_EXTENSION, designPages, designSection, fontsIn, picturesIn, readDesignFile, withoutFonts, withPictures, writeDesignFile, type DesignFile, type DesignFileFont, type DesignFilePicture, type DesignKind } from "@/lib/studio/design-file";
+import { DESIGN_FILE_EXTENSION, LOOK_COLOURS, designPages, designSection, fontsIn, picturesIn, readDesignFile, withoutFonts, withPictures, writeDesignFile, type DesignFile, type DesignFileFont, type DesignFilePicture, type DesignKind } from "@/lib/studio/design-file";
 import { applyWholeDesign, demoProjectLook, designName, designPageCount, designsFor, isNewDesign, makeDesign } from "@/lib/studio/designs";
 import type { OwnDesignView } from "@/lib/studio/own-designs";
 import { canvasWords, type CanvasWords } from "./canvas-words";
@@ -101,7 +101,7 @@ export interface StudioEditorProps {
     /** Editor audit 3.3: the kept publishes, newest first. */
     history?: LayoutHistoryEntry[];
   };
-  app: { name: string; brand: string; logoUrl: string | null };
+  app: { id: string; name: string; brand: string; logoUrl: string | null };
   sources: ItemSource[];
   categorySources: ItemSource[];
   screens: ScreenOption[];
@@ -125,6 +125,8 @@ export interface StudioEditorProps {
   motionOff?: { plans: string[]; href: string } | null;
   /** 103R.7 The project's type: its own templates and sections come first. */
   kind: ProjectKind;
+  /** 258 The app's site: a client's own template (Bedo Pro) is offered on its site alone. */
+  site?: string | null;
   /** 247 The shop types whose own elements are offered (lib/studio/shop-types.ts shopElementsOf); missing: none. */
   shopElements?: ShopTypeId | "any" | null;
   /** 247 The shop type's demo (or the flower shop's) its whole designs start with (lib/studio/shop-types.ts shopDemoOf); 250 #46 the premium academy's, for a project started as it (designs.ts projectDemoOf). */
@@ -165,8 +167,14 @@ export function StudioEditor(props: StudioEditorProps) {
   // Editor audit 3.3: the project's text styles and how many elements follow each.
   const textStyles = useMemo(() => textStylesOf(layout), [layout]);
   const textStyleCount = useMemo(() => textStyleUse(layout), [layout]);
-  const [slug, setSlug] = useState(() => layout.pages.find((p) => p.slug === props.startSlug)?.slug ?? layout.pages.find((p) => p.studio)?.slug ?? layout.pages[0]?.slug ?? "");
-  const [selectedId, setSelectedId] = useState<string | null>(() => props.startSelect ?? null);
+  const [chosenSlug, setSlug] = useState(() => layout.pages.find((p) => p.slug === props.startSlug)?.slug ?? layout.pages.find((p) => p.studio)?.slug ?? layout.pages[0]?.slug ?? "");
+  const [chosenId, setSelectedId] = useState<string | null>(() => props.startSelect ?? null);
+  // 258 After undo, redo or a jump the page may be gone: the first page then, nothing selected on it.
+  const pageGone = !layout.pages.some((p) => p.slug === chosenSlug);
+  const slug = pageGone ? (layout.pages.find((p) => p.studio)?.slug ?? layout.pages[0]?.slug ?? "") : chosenSlug;
+  const onPage = layout.pages.find((p) => p.slug === slug)?.studio;
+  // And an element no longer there is no longer selected.
+  const selectedId = pageGone || (chosenId && chosenId !== "header" && chosenId !== "tabs" && (!onPage || !findNode(onPage.body, chosenId))) ? null : chosenId;
   // 181 A story's ring picked on the canvas, or its fields in the inspector.
   const [storyPicked, setStoryPicked] = useState<{ id: string; index: number } | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -184,6 +192,10 @@ export function StudioEditor(props: StudioEditorProps) {
   const [drop, setDrop] = useState<{ parentId: string; index: number } | null>(null);
   const [status, setStatus] = useState<Status>("saved");
   const [savedAt, setSavedAt] = useState(props.initial.savedAt);
+  // 258 The app's colour and screens a whole design's step wrote, to put back on Undo (and again on Redo).
+  const appLooks = useRef(new WeakMap<LayoutContent, { back: () => void; again: () => void }>());
+  // 258 The draft this editor last loaded or saved: a save over a newer one is refused.
+  const savedAtRef = useRef(props.initial.savedAt);
   // App audit: the saved draft differs from what the app shows (its last publish).
   const [unpublished, setUnpublished] = useState(props.initial.changes ?? false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -308,9 +320,9 @@ export function StudioEditor(props: StudioEditorProps) {
   const kindSections = useMemo(() => sectionsFor(props.kind, { categories: props.categorySources.length > 0 }), [props.kind, props.categorySources]);
   // Editor audit 3.3: the page templates (About, FAQ) come before the blank page, beside the rest.
   const kindTemplates = useMemo(() => {
-    const list = templatesFor(props.kind);
+    const list = templatesFor(props.kind, { site: props.site });
     return [...list.filter((x) => x.id !== "blank"), ...PAGE_TEMPLATES, ...list.filter((x) => x.id === "blank")];
-  }, [props.kind]);
+  }, [props.kind, props.site]);
   const mainScreen = useMemo(() => mainScreenOfApp({ appType: props.kind.type, vertical: props.kind.vertical }), [props.kind]);
   const sectionContext: SectionContext = {
     brand: app.brand,
@@ -436,6 +448,10 @@ export function StudioEditor(props: StudioEditorProps) {
 
   function step(back: boolean) {
     lastChange.current = { at: 0, key: "" };
+    // 258 A whole design's step: the app's colour and screens follow it back and forth.
+    const leaving = back ? history.present : history.future[0];
+    const looks = leaving ? appLooks.current.get(leaving) : undefined;
+    if (looks) (back ? looks.back : looks.again)();
     setHistory((h) => (back ? undo(h) : redo(h)));
     setNotice(null);
     edits.current += 1;
@@ -448,8 +464,14 @@ export function StudioEditor(props: StudioEditorProps) {
       if (!r.ok) {
         if (edits.current === sent) setStatus("invalid");
         setProblem(known(r.errors[0] ?? ""));
+        // 258 Changed elsewhere since: offered to load it, never saved over.
+        if (r.conflict && window.confirm(t("studio.draftConflict"))) {
+          dirty.current = false;
+          window.location.reload();
+        }
         return false;
       }
+      savedAtRef.current = r.savedAt;
       setSavedAt(r.savedAt);
       setUnpublished(r.changes);
       setNow(Date.now());
@@ -460,7 +482,7 @@ export function StudioEditor(props: StudioEditorProps) {
       }
       return true;
     },
-    [known],
+    [known, t],
   );
 
   // Editor audit 3.1: a save that didn't reach the server is sent again on
@@ -472,7 +494,7 @@ export function StudioEditor(props: StudioEditorProps) {
       const sent = edits.current;
       setStatus("saving");
       try {
-        applied(await saveLayoutDraftAction(JSON.stringify(draft)), sent);
+        applied(await saveLayoutDraftAction(JSON.stringify(draft), { appId: props.app.id, savedAt: savedAtRef.current }), sent);
         failures.current = 0;
       } catch {
         setStatus("unsaved");
@@ -482,7 +504,7 @@ export function StudioEditor(props: StudioEditorProps) {
         setTimeout(() => setRetry((n) => n + 1), wait);
       }
     },
-    [applied, t],
+    [applied, t, props.app.id],
   );
 
   useEffect(() => {
@@ -511,7 +533,7 @@ export function StudioEditor(props: StudioEditorProps) {
     setNotice(null);
     const sent = edits.current;
     try {
-      const r = await publishLayoutAction(JSON.stringify(layout));
+      const r = await publishLayoutAction(JSON.stringify(layout), { appId: props.app.id });
       if (applied(r, sent) && r.ok) setNotice(!props.studioOnPlan ? t("studio.publishedOff") : toWrite.length ? `${t("studio.published")} ${t("studio.publishedToWrite", { count: toWrite.length })}` : t("studio.published"));
       if (r.ok && r.history) setPublishes(r.history);
     } catch {
@@ -532,7 +554,7 @@ export function StudioEditor(props: StudioEditorProps) {
     if (!window.confirm(t("studio.restoreConfirm", { date: when }))) return;
     setRestoring(true);
     try {
-      const r = await restoreLayoutVersionAction(entry.number);
+      const r = await restoreLayoutVersionAction(entry.number, { appId: props.app.id });
       if (!r.ok) {
         setNotice(known(r.errors[0] ?? ""));
         return;
@@ -976,6 +998,8 @@ export function StudioEditor(props: StudioEditorProps) {
       tabs: layout.tabs,
       ...(layout.tab_bar ? { tab_bar: layout.tab_bar } : {}),
       ...(studioScreens ? { screens: studioScreens } : {}),
+      // 258 Its page colours by day and by night.
+      ...Object.fromEntries(LOOK_COLOURS.filter((key) => layout.appearance[key]).map((key) => [key, layout.appearance[key]])),
     };
   }
 
@@ -1164,7 +1188,10 @@ export function StudioEditor(props: StudioEditorProps) {
   }
 
   function applyDesign(file: DesignFile, mode: "project" | "page", pageIndex: number, keep: boolean) {
+    // 258 A whole project changes the app's colour and screens too: asked first.
+    if (mode === "project" && !window.confirm(t("studio.designProjectConfirm"))) return;
     const current = latest.current;
+    const before = { brand: app.brand, screens: studioScreens };
     const pictures = new Map<string, string>();
     for (const p of file.pages) for (const url of picturesIn(p.studio)) if (/^https?:\/\//.test(url)) pictures.set(url, url);
     const fitted = designPages(file, { sources: props.sources, categorySources: props.categorySources, screens: props.screens.map((s) => s.value), newId: newNodeId, pages: current.pages, languages: current.languages, pictures, now: new Date().toISOString() });
@@ -1172,19 +1199,45 @@ export function StudioEditor(props: StudioEditorProps) {
     const demo = mode === "project" && file.demo && props.demoTabs ? demoProjectLook(file.demo, props.demoTabs, sectionContext.lang, file.demo_look) : undefined;
     const next = applyWholeDesign(current, fitted, mode === "project" ? file.look : undefined, { mode, openSlug: slug, pageIndex, keep, now: new Date().toISOString(), demo, designSlugs: file.pages.map((p) => p.slug) });
     // 120 The demo's sign-in screen and account menu too.
-    if (demo && file.demo) void applyDemoScreensAction(file.demo, file.demo_look).catch(() => null);
+    const failed = () => setNotice(t("studio.appLookFailed"));
+    if (demo && file.demo)
+      void applyDemoScreensAction(file.demo, file.demo_look)
+        .then((r) => (r.ok ? undefined : failed()))
+        .catch(failed);
     // 124.11 A project's own file: its main colour and its screens' looks, which are the app's.
     else if (mode === "project" && file.look && (file.look.primary_color || file.look.screens)) {
       void applyDesignLookAction({ primary: file.look.primary_color ?? null, screens: file.look.screens ?? null })
         .then((r) => {
+          if (!r.ok) return failed();
           if (r.primary) setBrand(r.primary);
           if (r.screens) setStudioScreens(r.screens);
         })
-        .catch(() => null);
+        .catch(failed);
     }
     change(() => next);
+    // 258 Undo puts back the app's colour and screens as they were; Redo takes the design's again.
+    if (mode === "project") {
+      appLooks.current.set(next, {
+        back: () =>
+          void applyDesignLookAction({ primary: before.brand, screens: before.screens ?? {}, replace: true })
+            .then((r) => {
+              if (!r.ok) return failed();
+              setBrand(before.brand);
+              setStudioScreens(before.screens);
+            })
+            .catch(failed),
+        again: () =>
+          void applyDesignLookAction({ primary: file.look?.primary_color ?? null, screens: demo ? null : (file.look?.screens ?? null) })
+            .then((r) => {
+              if (!r.ok) return failed();
+              if (r.primary) setBrand(r.primary);
+              if (r.screens) setStudioScreens(r.screens);
+            })
+            .catch(failed),
+      });
+    }
     // 110.2 The empty lists the design's pages show get sample entries; a demo's design, the demo's own (as "Start from demo" does).
-    if (mode === "project") void seedSamplesAction([...sourcesIn(fitted)], file.demo ?? null).catch(() => null);
+    if (mode === "project") void seedSamplesAction([...sourcesIn(fitted)], file.demo ?? null).catch(failed);
     if (mode === "project" && !current.pages.some((p) => p.slug === slug && p.studio)) setSlug(next.pages.find((p) => p.studio)?.slug ?? slug);
     setSelectedId(null);
     setDesignsOpen(false);
@@ -1798,8 +1851,9 @@ export function StudioEditor(props: StudioEditorProps) {
                       void saveSystemLookAction({ look })
                         .then((r) => {
                           if (r.ok) setStudioScreens(r.screens ?? null);
+                          else setNotice(t("studio.appLookFailed"));
                         })
-                        .catch(() => null)
+                        .catch(() => setNotice(t("studio.appLookFailed")))
                         .finally(() => setSystemBusy(false));
                     },
                   }

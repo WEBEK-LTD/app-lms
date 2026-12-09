@@ -168,6 +168,150 @@ class SettingsScreen extends ConsumerWidget {
       storeBillingProvider.select((state) => state.restoring),
     );
 
+    // The groups both looks draw.
+    Widget currencyTile() => SettingsTile(
+      key: const ValueKey('currency-tile'),
+      icon: AppIcons.currency,
+      title: l10n.currencyLabel,
+      value: currency == null
+          ? null
+          : currencyPicked
+          ? currency
+          : l10n.currencyFromRegion(currency),
+      onTap: () => showCurrencyPicker(context),
+    );
+    Widget videoGroup() => SettingsGroup(
+      title: l10n.video,
+      children: [
+        SettingsTile(
+          icon: AppIcons.quality,
+          title: l10n.defaultQuality,
+          value: settings.videoQuality.label,
+          onTap: () => _pick<VideoQuality>(
+            context,
+            title: l10n.defaultQuality,
+            values: VideoQuality.values,
+            current: settings.videoQuality,
+            label: (q) => q.label,
+            onPicked: controller.setVideoQuality,
+          ),
+        ),
+        SettingsTile(
+          icon: AppIcons.speed,
+          title: l10n.playbackSpeed,
+          value: speedLabel(settings.playbackSpeed),
+          onTap: () => _pick<double>(
+            context,
+            title: l10n.playbackSpeed,
+            values: playbackSpeeds,
+            current: settings.playbackSpeed,
+            label: speedLabel,
+            onPicked: controller.setPlaybackSpeed,
+          ),
+        ),
+        toggle(
+          l10n.autoplayNext,
+          settings.autoplayNext,
+          controller.setAutoplayNext,
+          icon: AppIcons.autoplay,
+        ),
+      ],
+    );
+    Widget otherAlerts() => SettingsGroup(
+      title: l10n.notifications,
+      children: [
+        // 23 News & blog apps that push new articles.
+        if (news)
+          toggle(
+            l10n.notifyBreakingNews,
+            n.news,
+            (v) => controller.setNotifications(n.copyWith(news: v)),
+          ),
+        // 29 Charity apps that send campaign updates (off until turned on).
+        if (campaignUpdates)
+          toggle(
+            l10n.notifyCampaignUpdates,
+            n.donations,
+            (v) => controller.setNotifications(n.copyWith(donations: v)),
+          ),
+        if (orderUpdates)
+          toggle(
+            l10n.notifyOrderUpdates,
+            n.orders,
+            (v) => controller.setNotifications(n.copyWith(orders: v)),
+          ),
+        toggle(
+          l10n.newsAndOffers,
+          n.announcements,
+          (v) => controller.setNotifications(n.copyWith(announcements: v)),
+        ),
+      ],
+    );
+    List<Widget> privacy() => [
+      SettingsGroup(
+        title: l10n.privacyGroup,
+        children: [
+          if (analytics.available)
+            toggle(
+              l10n.shareUsageStatistics,
+              settings.shareUsage,
+              controller.setShareUsage,
+              icon: AppIcons.usageStats,
+              subtitle: l10n.shareUsageNote(env.build.appName),
+              key: const ValueKey('share-usage'),
+            ),
+          if (crashReportsOn)
+            toggle(
+              l10n.sendCrashReports,
+              settings.crashReports,
+              ref.read(localSettingsProvider.notifier).setCrashReports,
+              icon: AppIcons.crashReports,
+            ),
+        ],
+      ),
+      if (crashReportsOn)
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(4, 6, 4, 0),
+          child: Text(
+            l10n.sendCrashReportsHint,
+            style: TextStyle(fontSize: 12, color: p.textSecondary),
+          ),
+        ),
+    ];
+    Widget purchases() => SettingsGroup(
+      title: l10n.storePurchasesGroup,
+      children: [
+        SettingsTile(
+          key: const ValueKey('settings-restore-purchases'),
+          icon: AppIcons.restorePurchases,
+          title: l10n.storeRestorePurchases,
+          chevron: false,
+          onTap: restoring
+              ? null
+              : !ref.read(authControllerProvider).isSignedIn
+              ? () => context.push(
+                  Uri(
+                    path: Paths.signIn,
+                    queryParameters: {'from': Paths.settings},
+                  ).toString(),
+                )
+              : () => ref.read(storeBillingProvider.notifier).restore(),
+        ),
+        SettingsTile(
+          key: const ValueKey('settings-manage-subscription'),
+          icon: AppIcons.manageSubscription,
+          title: l10n.storeManageSubscription,
+          trailing: AppIcon(
+            AppIcons.openInNew,
+            size: 18,
+            color: p.textSecondary,
+          ),
+          chevron: false,
+          onTap: () => openExternal(manageSubscriptionsUrl(env)),
+        ),
+      ],
+    );
+
     // 258 C Settings as picture cards (Bedo Pro's).
     final cards = ref.watch(appConfigProvider).screens?.settings;
     if (cards != null) {
@@ -239,39 +383,21 @@ class SettingsScreen extends ConsumerWidget {
               AlertCards(alerts: alerts),
               const SizedBox(height: 26),
             ],
+            // The rest of the app's settings, as the rows have them.
+            if (sells) ...[
+              SettingsGroup(title: l10n.display, children: [currencyTile()]),
+              const SizedBox(height: 26),
+            ],
+            if (lms) ...[videoGroup(), const SizedBox(height: 26)],
             if (pushEnabled && !lms) ...[
-              SettingsGroup(
-                title: l10n.notifications,
-                children: [
-                  toggle(
-                    l10n.notifyAnnouncements,
-                    n.announcements,
-                    (v) => controller.setNotifications(
-                      n.copyWith(announcements: v),
-                    ),
-                  ),
-                ],
-              ),
+              otherAlerts(),
               const SizedBox(height: 26),
             ],
-            if (storeBilling) ...[
-              SettingsGroup(
-                title: l10n.storePurchasesGroup,
-                children: [
-                  SettingsTile(
-                    key: const ValueKey('settings-restore-purchases'),
-                    icon: AppIcons.restorePurchases,
-                    title: l10n.storeRestorePurchases,
-                    chevron: false,
-                    onTap: restoring
-                        ? null
-                        : () =>
-                              ref.read(storeBillingProvider.notifier).restore(),
-                  ),
-                ],
-              ),
+            if (analytics.available || crashReportsOn) ...[
+              ...privacy(),
               const SizedBox(height: 26),
             ],
+            if (storeBilling) ...[purchases(), const SizedBox(height: 26)],
             // The password and devices, unless the account menu has them;
             // Delete account here unless Edit profile (in the menu) has it.
             if (!(inMenu('password') || config.auth.passwordSignIn == null) ||
@@ -328,18 +454,7 @@ class SettingsScreen extends ConsumerWidget {
               title: l10n.display,
               children: [
                 // 135.5 The currency prices also show in.
-                if (sells)
-                  SettingsTile(
-                    key: const ValueKey('currency-tile'),
-                    icon: AppIcons.currency,
-                    title: l10n.currencyLabel,
-                    value: currency == null
-                        ? null
-                        : currencyPicked
-                        ? currency
-                        : l10n.currencyFromRegion(currency),
-                    onTap: () => showCurrencyPicker(context),
-                  ),
+                if (sells) currencyTile(),
                 if (languages.length > 1)
                   SettingsTile(
                     key: const ValueKey('language-tile'),
@@ -403,78 +518,11 @@ class SettingsScreen extends ConsumerWidget {
           if (lms) ...[
             if (look.userCanChangeMode || languages.length > 1 || sells)
               const SizedBox(height: 16),
-            SettingsGroup(
-              title: l10n.video,
-              children: [
-                SettingsTile(
-                  icon: AppIcons.quality,
-                  title: l10n.defaultQuality,
-                  value: settings.videoQuality.label,
-                  onTap: () => _pick<VideoQuality>(
-                    context,
-                    title: l10n.defaultQuality,
-                    values: VideoQuality.values,
-                    current: settings.videoQuality,
-                    label: (q) => q.label,
-                    onPicked: controller.setVideoQuality,
-                  ),
-                ),
-                SettingsTile(
-                  icon: AppIcons.speed,
-                  title: l10n.playbackSpeed,
-                  value: speedLabel(settings.playbackSpeed),
-                  onTap: () => _pick<double>(
-                    context,
-                    title: l10n.playbackSpeed,
-                    values: playbackSpeeds,
-                    current: settings.playbackSpeed,
-                    label: speedLabel,
-                    onPicked: controller.setPlaybackSpeed,
-                  ),
-                ),
-                toggle(
-                  l10n.autoplayNext,
-                  settings.autoplayNext,
-                  controller.setAutoplayNext,
-                  icon: AppIcons.autoplay,
-                ),
-              ],
-            ),
+            videoGroup(),
           ],
           if (pushEnabled && !lms) ...[
             const SizedBox(height: 16),
-            SettingsGroup(
-              title: l10n.notifications,
-              children: [
-                // 23 News & blog apps that push new articles.
-                if (news)
-                  toggle(
-                    l10n.notifyBreakingNews,
-                    n.news,
-                    (v) => controller.setNotifications(n.copyWith(news: v)),
-                  ),
-                // 29 Charity apps that send campaign updates (off until turned on).
-                if (campaignUpdates)
-                  toggle(
-                    l10n.notifyCampaignUpdates,
-                    n.donations,
-                    (v) =>
-                        controller.setNotifications(n.copyWith(donations: v)),
-                  ),
-                if (orderUpdates)
-                  toggle(
-                    l10n.notifyOrderUpdates,
-                    n.orders,
-                    (v) => controller.setNotifications(n.copyWith(orders: v)),
-                  ),
-                toggle(
-                  l10n.newsAndOffers,
-                  n.announcements,
-                  (v) =>
-                      controller.setNotifications(n.copyWith(announcements: v)),
-                ),
-              ],
-            ),
+            otherAlerts(),
           ],
           if (pushEnabled && lms) ...[
             const SizedBox(height: 16),
@@ -506,72 +554,9 @@ class SettingsScreen extends ConsumerWidget {
           // build sends them and the owner allows it.
           if (analytics.available || crashReportsOn) ...[
             const SizedBox(height: 16),
-            SettingsGroup(
-              title: l10n.privacyGroup,
-              children: [
-                if (analytics.available)
-                  toggle(
-                    l10n.shareUsageStatistics,
-                    settings.shareUsage,
-                    controller.setShareUsage,
-                    icon: AppIcons.usageStats,
-                    subtitle: l10n.shareUsageNote(env.build.appName),
-                    key: const ValueKey('share-usage'),
-                  ),
-                if (crashReportsOn)
-                  toggle(
-                    l10n.sendCrashReports,
-                    settings.crashReports,
-                    ref.read(localSettingsProvider.notifier).setCrashReports,
-                    icon: AppIcons.crashReports,
-                  ),
-              ],
-            ),
-            if (crashReportsOn)
-              Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(4, 6, 4, 0),
-                child: Text(
-                  l10n.sendCrashReportsHint,
-                  style: TextStyle(fontSize: 12, color: p.textSecondary),
-                ),
-              ),
+            ...privacy(),
           ],
-          if (storeBilling) ...[
-            const SizedBox(height: 16),
-            SettingsGroup(
-              title: l10n.storePurchasesGroup,
-              children: [
-                SettingsTile(
-                  key: const ValueKey('settings-restore-purchases'),
-                  icon: AppIcons.restorePurchases,
-                  title: l10n.storeRestorePurchases,
-                  chevron: false,
-                  onTap: restoring
-                      ? null
-                      : !ref.read(authControllerProvider).isSignedIn
-                      ? () => context.push(
-                          Uri(
-                            path: Paths.signIn,
-                            queryParameters: {'from': Paths.settings},
-                          ).toString(),
-                        )
-                      : () => ref.read(storeBillingProvider.notifier).restore(),
-                ),
-                SettingsTile(
-                  key: const ValueKey('settings-manage-subscription'),
-                  icon: AppIcons.manageSubscription,
-                  title: l10n.storeManageSubscription,
-                  trailing: AppIcon(
-                    AppIcons.openInNew,
-                    size: 18,
-                    color: p.textSecondary,
-                  ),
-                  chevron: false,
-                  onTap: () => openExternal(manageSubscriptionsUrl(env)),
-                ),
-              ],
-            ),
-          ],
+          if (storeBilling) ...[const SizedBox(height: 16), purchases()],
           const SizedBox(height: 16),
           SettingsGroup(
             title: l10n.security,
