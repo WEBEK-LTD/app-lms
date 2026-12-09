@@ -21026,24 +21026,6 @@ abstract class AppLocalizations {
   /// **'Most chosen'**
   String get sheetMostChosen;
 
-  /// 258 B The course page's sheet: the label under its length.
-  ///
-  /// In en, this message translates to:
-  /// **'Length'**
-  String get sheetLength;
-
-  /// 258 B The course page's sheet: the label under its number of lessons.
-  ///
-  /// In en, this message translates to:
-  /// **'Lessons'**
-  String get sheetLessons;
-
-  /// 258 B The course page's sheet: the label under its rating.
-  ///
-  /// In en, this message translates to:
-  /// **'Rating'**
-  String get sheetRating;
-
   /// 258 C The ledger account top: the tile with how many certificates the student has.
   ///
   /// In en, this message translates to:

@@ -13541,15 +13541,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sheetMostChosen => 'الأكثر اختيارًا';
 
   @override
-  String get sheetLength => 'المدة';
-
-  @override
-  String get sheetLessons => 'الدروس';
-
-  @override
-  String get sheetRating => 'التقييم';
-
-  @override
   String get ledgerCertificates => 'الشهادات';
 
   @override

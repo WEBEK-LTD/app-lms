@@ -13018,15 +13018,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sheetMostChosen => 'En çok seçilen';
 
   @override
-  String get sheetLength => 'Süre';
-
-  @override
-  String get sheetLessons => 'Ders';
-
-  @override
-  String get sheetRating => 'Puan';
-
-  @override
   String get ledgerCertificates => 'Sertifikalar';
 
   @override

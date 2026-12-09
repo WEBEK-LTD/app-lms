@@ -413,7 +413,7 @@ function CoursePage({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
         </span>
       </div>
     ) : d.page.hero === "sheet" ? (
-      // 258 B The photo, then a sheet over it: a grabber, the course's line, its name and its lessons, length and rating between hairlines.
+      // 258 B The photo, then a sheet over it: a grabber, the course's line and its name, with no figures under it (no lessons, rating or students).
       <div data-course-hero="sheet">
         <Photo url={entry?.imageUrl} k={k} seed={0} style={{ height: 300 }}>
           <div style={{ position: "absolute", top: (props.top ?? 0) + 10, insetInline: 14 }}>
@@ -424,14 +424,6 @@ function CoursePage({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
           <span style={{ alignSelf: "center", width: 36, height: 4, borderRadius: 2, background: k.line }} />
           <span style={{ marginTop: 18, fontSize: 11, letterSpacing: 1.6, fontWeight: 800, color: k.accent }}>{w.sampleSubject.toUpperCase()}</span>
           <b style={{ marginTop: 10, fontSize: 28, lineHeight: 1.08, letterSpacing: -1, fontWeight: 700, color: p.text }}>{title}</b>
-          <div style={{ display: "flex", alignItems: "center", borderTop: `1px solid ${k.line}`, borderBottom: `1px solid ${k.line}`, marginTop: 18, padding: "14px 0" }}>
-            {[String(w.sampleLessons.length * 3), "12h", (rating ?? 4.9).toFixed(1)].map((value, i) => (
-              <span key={i} style={{ flex: 1, display: "flex", flexDirection: "column", gap: 4, padding: "0 12px", borderInlineStart: i ? `1px solid ${k.line}` : undefined }}>
-                <b style={{ fontSize: 19, color: p.text }}>{value}</b>
-                <span style={{ fontSize: 11.5, color: p.textSecondary }}>{facts[i]?.[1] ?? ""}</span>
-              </span>
-            ))}
-          </div>
         </div>
       </div>
     ) : (
