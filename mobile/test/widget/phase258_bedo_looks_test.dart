@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yallapp/core/api/models/models.dart';
 import 'package:yallapp/core/config/build_config_data.dart';
+import 'package:yallapp/core/services/external_links.dart';
 import 'package:yallapp/core/widgets/buttons.dart';
 import 'package:yallapp/modules/shared/auth/sign_in_screen.dart'
     show PhoneNumberField;
 import 'package:yallapp/modules/shared/pages/content_blocks.dart'
-import 'package:yallapp/core/services/external_links.dart';
     show pageClockProvider;
 
 import '../support/fake_api.dart';
@@ -230,19 +230,28 @@ void main() {
     expect(find.text('Create an account'), findsNothing);
   });
 
-  test('the Create account page: the app\'s own site only, in its language', () {
-    const site = 'https://your-academy.com';
-    expect(
-      ownPageInLanguage('https://www.your-academy.com/join/', site, 'ar'),
-      'https://www.your-academy.com/join/?lang=ar',
-    );
-    expect(
-      ownPageInLanguage('https://your-academy.com/join/?lang=en', site, 'ar'),
-      'https://your-academy.com/join/?lang=en',
-    );
-    expect(ownPageInLanguage('https://other.example/join/', site, 'en'), isNull);
-    expect(ownPageInLanguage('http://your-academy.com/join/', site, 'en'), isNull);
-  });
+  test(
+    'the Create account page: the app\'s own site only, in its language',
+    () {
+      const site = 'https://your-academy.com';
+      expect(
+        ownPageInLanguage('https://www.your-academy.com/join/', site, 'ar'),
+        'https://www.your-academy.com/join/?lang=ar',
+      );
+      expect(
+        ownPageInLanguage('https://your-academy.com/join/?lang=en', site, 'ar'),
+        'https://your-academy.com/join/?lang=en',
+      );
+      expect(
+        ownPageInLanguage('https://other.example/join/', site, 'en'),
+        isNull,
+      );
+      expect(
+        ownPageInLanguage('http://your-academy.com/join/', site, 'en'),
+        isNull,
+      );
+    },
+  );
 
   testWidgets('without a page, no Create account; without a name, the email', (
     tester,

@@ -52,7 +52,8 @@ String? ownPageInLanguage(String url, String siteUrl, String lang) {
   final uri = Uri.tryParse(url);
   final site = Uri.tryParse(siteUrl);
   if (uri == null || site == null || uri.scheme != 'https') return null;
-  String bare(String host) => host.toLowerCase().replaceFirst(RegExp(r'^www\.'), '');
+  String bare(String host) =>
+      host.toLowerCase().replaceFirst(RegExp(r'^www\.'), '');
   if (site.host.isEmpty || bare(uri.host) != bare(site.host)) return null;
   if (uri.queryParameters.containsKey('lang')) return url;
   return uri

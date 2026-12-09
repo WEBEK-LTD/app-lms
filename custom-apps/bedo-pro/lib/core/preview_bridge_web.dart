@@ -20,11 +20,16 @@ void listenForStudio(void Function(Map<String, dynamic> values) onLook) {
       if (event.origin != own) return;
       try {
         final data = jsonDecode((event.data as JSString?)?.toDart ?? '');
-        if (data is Map<String, dynamic> && data['type'] == 'yallapp-look' && data['values'] is Map<String, dynamic>) {
+        if (data is Map<String, dynamic> &&
+            data['type'] == 'yallapp-look' &&
+            data['values'] is Map<String, dynamic>) {
           onLook(data['values'] as Map<String, dynamic>);
         }
       } catch (_) {}
     }).toJS,
   );
-  if (web.window.parent != null) web.window.parent!.postMessage('{"type":"yallapp-look-ready"}'.toJS, own.toJS);
+  final parent = web.window.parent;
+  if (parent != null) {
+    parent.postMessage('{"type":"yallapp-look-ready"}'.toJS, own.toJS);
+  }
 }
