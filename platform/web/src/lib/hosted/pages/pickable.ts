@@ -47,6 +47,11 @@ export interface PickableEntry {
   badge?: string | null;
   /** 128.8 A course's rating, for a card's `rating` element. */
   rating?: number | null;
+  /** 258 B A course's first category (a card's `tag`), and whether the student is enrolled (`enrolled`). */
+  tag?: string | null;
+  enrolled?: boolean;
+  /** 258 B A course's short line (a card's `line`). */
+  line?: string | null;
   /** 131 A product's sale (`ProductSummary.sale`), for a card's `sale` and `was_price` elements and the flash sale. */
   sale?: { was: string; now: string; percentOff: number; endsAt: string | null; remaining: number | null; total: number | null } | null;
   /** 211 A product's specs (Yallapp's catalog), for the tech elements on the canvas; missing: none. */

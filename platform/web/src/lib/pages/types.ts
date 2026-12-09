@@ -193,7 +193,7 @@ export const STUDIO_HEADER_BUTTONS = ["menu", "search", "cart", "notifications",
  * soft shade) with a curved petal edge at its foot, a fine floral line, the logo or the app's name as a centred wordmark
  * between round glass buttons and the line under it; it folds into a compact bar with the title in the middle.
  */
-export const STUDIO_HEADER_STYLES = ["large", "glass", "photo", "brand", "search", "petal", "masthead"] as const;
+export const STUDIO_HEADER_STYLES = ["large", "glass", "photo", "brand", "search", "petal", "masthead", "band"] as const;
 export type StudioHeaderStyle = (typeof STUDIO_HEADER_STYLES)[number];
 // ——— end 130.20 premium chrome ———
 export const STUDIO_ALIGNS = ["start", "center", "end", "between", "around"] as const;
@@ -215,6 +215,11 @@ export const STUDIO_BINDS = [
   // 131 A product's sale: the share off ("−20%"), and its price before it struck through; nothing when it isn't on sale.
   "sale",
   "was_price",
+  // 258 B An entry's first category (a course's PART 2), and shown only when the student is enrolled ("Enrolled" as text).
+  "tag",
+  "enrolled",
+  // 258 B A course's short line under its name (its format).
+  "line",
 ] as const;
 export const STUDIO_ENTERS = ["none", "fade", "slide_up", "slide_down", "slide_start", "slide_end", "zoom"] as const;
 export const STUDIO_PRESSES = ["none", "shrink", "bounce"] as const;
@@ -682,6 +687,12 @@ export interface Appearance {
   dark_background?: string;
   /** 131.29 The cards and bars by night; missing: a little lighter than `dark_background`. */
   dark_surface?: string;
+  /** 258 B The background by day on every screen (#RRGGBB), the lines, tracks and fields mixed from it; missing: the app's own. */
+  light_background?: string;
+  /** 258 B The cards and bars by day; missing: white. */
+  light_surface?: string;
+  /** 258 B Links and quiet highlights by day (Enrolled, Show), when the page has its own colours; missing: from the second colour. */
+  light_link?: string;
 }
 
 /** 101 `AppHeader` in the app API: its layout and its buttons, from the start. */
@@ -1772,7 +1783,7 @@ export interface StudioHeader {
   image_url?: string | null;
   /** 130.20 `large`, `photo` and `search` collapse on scroll; false keeps them open. */
   collapse?: boolean;
-  /** 258 The masthead's date, by day and by night; missing, the page's muted text. */
+  /** 258 The masthead's date, by day and by night; missing, the page's muted text. 258 B The band's line under its title. */
   accent?: string | null;
   dark_accent?: string | null;
   // ——— end 130.20 premium chrome ———

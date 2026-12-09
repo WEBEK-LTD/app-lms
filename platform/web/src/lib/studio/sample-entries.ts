@@ -68,6 +68,10 @@ function entriesIn(lang: (typeof SAMPLE_LANGS)[number], now: Date): Entries {
       badge: null,
       // 128.8 A sample rating for a card's `rating` element.
       rating: SAMPLE_RATINGS[i % SAMPLE_RATINGS.length],
+      // 258 B A sample category and the first course enrolled, for a card's `tag` and `enrolled` elements.
+      tag: itemWords(lang).sampleTag,
+      line: itemWords(lang).sampleLine,
+      enrolled: i === 0,
     })),
   };
 }

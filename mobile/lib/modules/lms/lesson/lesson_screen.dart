@@ -375,6 +375,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     if (premium && lesson.renderMode != RenderMode.webview) {
       return Scaffold(
         body: GoldButtons(
+          flat: studio?.flat ?? false,
           color: studio != null
               ? CourseLookColors.of(context, studio).accent
               : Theme.of(context).colorScheme.secondary,
@@ -721,6 +722,7 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
           key: const ValueKey('studio-lesson-framed'),
           body: GoldButtons(
             color: accent,
+            flat: ref.watch(appConfigProvider).screens?.courses?.flat ?? false,
             child: SafeArea(
               bottom: false,
               child: Column(
@@ -759,8 +761,12 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
         key: const ValueKey('studio-lesson-cinema'),
         body: GoldButtons(
           color: accent,
+          flat: ref.watch(appConfigProvider).screens?.courses?.flat ?? false,
           child: Column(
             children: [
+              // 258 B The ledger lesson: a close bar with the course's name.
+              if (studio.lesson.layout == LessonLayout.ledger)
+                LedgerLessonBar(title: widget.courseTitle),
               PremiumPlayer(gold: accent, child: player),
               Expanded(child: premium),
             ],
@@ -772,6 +778,7 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
       return Scaffold(
         body: GoldButtons(
           color: gold,
+          flat: ref.watch(appConfigProvider).screens?.courses?.flat ?? false,
           child: Column(
             children: [
               PremiumPlayer(gold: gold, child: player),
@@ -1097,6 +1104,66 @@ class StudioLessonTop extends StatelessWidget {
                 fontSize: 14,
                 fontWeight: FontWeight.w800,
                 color: p.text,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 258 B The ledger lesson's bar over the player: a round close button and
+/// the course's name, on the player's dark colour.
+class LedgerLessonBar extends StatelessWidget {
+  const LedgerLessonBar({super.key, this.title});
+
+  final String? title;
+
+  @override
+  Widget build(BuildContext context) {
+    final top = MediaQuery.paddingOf(context).top;
+    return Container(
+      key: const ValueKey('ledger-lesson-bar'),
+      color: Color.alphaBlend(
+        Colors.black.withValues(alpha: 0.55),
+        context.palette.primary,
+      ),
+      padding: EdgeInsets.fromLTRB(16, top + 8, 16, 8),
+      child: Row(
+        children: [
+          Semantics(
+            button: true,
+            label: MaterialLocalizations.of(context).closeButtonTooltip,
+            child: GestureDetector(
+              onTap: () => Navigator.of(context).maybePop(),
+              child: Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.3),
+                  ),
+                ),
+                child: const Icon(
+                  Symbols.close_rounded,
+                  size: 22,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              title ?? '',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: Colors.white,
               ),
             ),
           ),

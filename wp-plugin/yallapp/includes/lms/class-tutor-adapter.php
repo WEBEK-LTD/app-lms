@@ -1471,7 +1471,36 @@ class Tutor_Adapter implements Lms_Adapter, Store_Enrolment, Woo_Course_Products
 			'enrolled'     => $this->is_enrolled( $post->ID, $user_id ),
 			'wishlisted'   => $user_id > 0 && (bool) tutor_utils()->is_wishlisted( $post->ID, $user_id ),
 			'badge'        => $this->badge( $post ),
+			// 258 B Its categories (a contact sheet's tag) and a short line under its name.
+			'categories'   => $this->summary_categories( $post->ID ),
+			'subtitle'     => self::short_line( $post ),
 		);
+	}
+
+	/**
+	 * 258 B A course's categories for its summary.
+	 *
+	 * @param int $course_id Course.
+	 * @return array
+	 */
+	private function summary_categories( $course_id ) {
+		$terms = get_the_terms( $course_id, 'course-category' );
+		return is_array( $terms ) ? array_map( array( $this, 'category_shape' ), $terms ) : array();
+	}
+
+	/**
+	 * 258 B The course's excerpt as the line under its name, when it is
+	 * short (its format: "Onsite · 3 weeks"), else null.
+	 *
+	 * @param WP_Post $post Course.
+	 * @return string|null
+	 */
+	private static function short_line( WP_Post $post ) {
+		$line = trim( html_entity_decode( wp_strip_all_tags( (string) $post->post_excerpt ), ENT_QUOTES, 'UTF-8' ) );
+		if ( '' === $line ) {
+			return null;
+		}
+		return ( function_exists( 'mb_strlen' ) ? mb_strlen( $line ) : strlen( $line ) ) <= 90 ? $line : null;
 	}
 
 	/**

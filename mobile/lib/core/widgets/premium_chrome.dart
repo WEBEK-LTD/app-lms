@@ -380,7 +380,16 @@ class ChromeIconTile extends StatelessWidget {
 // ----------------------------------------------------------------- Header
 
 /// 130.20 A premium header's look; 131.21 `petal`, Leqaa's, for every app.
-enum ChromeHeaderStyle { large, glass, photo, brand, search, petal, masthead }
+enum ChromeHeaderStyle {
+  large,
+  glass,
+  photo,
+  brand,
+  search,
+  petal,
+  masthead,
+  band,
+}
 
 /// 130.20 How far a header is folded, from the scroll: 0 open, 1 folded;
 /// with reduced motion it snaps, never in between.
@@ -533,6 +542,10 @@ class ChromeHeaderBar extends StatelessWidget {
       ChromeHeaderStyle.petal => top + bar + line + 24 + petalEdge,
       // 258 The masthead's date and greeting under its buttons.
       ChromeHeaderStyle.masthead => top + 150,
+      // 258 B The band: its title and one line, an estimate (it measures
+      // its words when drawn, [bandHeight]).
+      ChromeHeaderStyle.band =>
+        top + 20 + 43 + (line > 0 ? 8 + 47 : 0) + 28 + (_bandButtons ? 54 : 0),
     };
   }
 
@@ -543,6 +556,7 @@ class ChromeHeaderBar extends StatelessWidget {
     ChromeHeaderStyle.photo when collapses => top + bar,
     ChromeHeaderStyle.petal when collapses => top + bar + petalEdgeFolded,
     ChromeHeaderStyle.masthead when collapses => top + 64,
+    ChromeHeaderStyle.band when collapses => top + bar,
     _ => openHeight(),
   };
 
@@ -550,6 +564,7 @@ class ChromeHeaderBar extends StatelessWidget {
   Widget build(BuildContext context) {
     if (style == ChromeHeaderStyle.petal) return _petal(context);
     if (style == ChromeHeaderStyle.masthead) return _masthead(context);
+    if (style == ChromeHeaderStyle.band) return _band(context);
     final p = context.palette;
     final onColour = onColourOf(style);
     final t = collapses ? fold : 0.0;
@@ -911,6 +926,189 @@ class ChromeHeaderBar extends StatelessWidget {
                 ),
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  bool get _bandButtons => leading.isNotEmpty || trailing.isNotEmpty;
+
+  static TextStyle _bandTitle(bool arabic, Color ink) => TextStyle(
+    fontSize: 42,
+    height: arabic ? 1.3 : 1.02,
+    fontWeight: FontWeight.w700,
+    letterSpacing: arabic ? 0 : -1.7,
+    color: ink,
+  );
+
+  static TextStyle _bandLine(bool arabic, Color ink) => TextStyle(
+    fontSize: 15,
+    height: arabic ? 1.7 : 1.55,
+    fontWeight: FontWeight.w400,
+    letterSpacing: arabic ? 0 : -0.05,
+    color: ink,
+  );
+
+  /// 258 B The band's height, open: its words measured at the screen's
+  /// width, so a line on two rows keeps its room.
+  double bandHeight(BuildContext context) {
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
+    final width = MediaQuery.sizeOf(context).width - 40;
+    final scaler = MediaQuery.textScalerOf(context);
+    final direction = Directionality.of(context);
+    final base = DefaultTextStyle.of(context).style;
+    double measure(String text, TextStyle style) {
+      final painter = TextPainter(
+        text: TextSpan(text: text, style: base.merge(style)),
+        textDirection: direction,
+        textScaler: scaler,
+      )..layout(maxWidth: width);
+      final h = painter.height;
+      painter.dispose();
+      return h;
+    }
+
+    final hasLine = subtitle != null && subtitle!.isNotEmpty;
+    return top +
+        20 +
+        (_bandButtons ? 54 : 0) +
+        measure(title, _bandTitle(arabic, Colors.black)) +
+        (hasLine
+            ? 8 + measure(subtitle!, _bandLine(arabic, Colors.black))
+            : 0) +
+        28;
+  }
+
+  /// 258 B The title band (Bedo Pro's Courses, My learning and Exam
+  /// centre): open, [title] large (42) with [subtitle] under it in
+  /// [accent], on [background] (else a pale tint of the page) with a
+  /// hairline at its foot, the buttons over them; folded, the title in a
+  /// slim bar.
+  Widget _band(BuildContext context) {
+    final p = context.palette;
+    final f = collapses ? fold : 0.0;
+    final ink = foreground ?? p.text;
+    final ground =
+        background ??
+        (p.isDark ? const Color(0xFF08213A) : const Color(0xFFEBF0F5));
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
+    final open = bandHeight(context);
+    final height = lerpDouble(open, collapses ? top + bar : open, f)!;
+    final hasLine = subtitle != null && subtitle!.isNotEmpty;
+    final buttons = _bandButtons;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: ground.computeLuminance() < 0.4
+          ? SystemUiOverlayStyle.light
+          : SystemUiOverlayStyle.dark,
+      child: SizedBox(
+        key: const ValueKey('chrome-header-band'),
+        height: height,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: ground,
+            border: Border(
+              bottom: BorderSide(color: ink.withValues(alpha: 0.1)),
+            ),
+          ),
+          child: ClipRect(
+            child: Stack(
+              children: [
+                // Open: the title and its line, rising away as it folds.
+                PositionedDirectional(
+                  start: 20,
+                  end: 20,
+                  top: top + 20 + (buttons ? 54 : 0) - (open - height),
+                  child: IgnorePointer(
+                    child: Opacity(
+                      opacity:
+                          1 - Curves.easeOut.transform((f * 1.6).clamp(0, 1)),
+                      child: Semantics(
+                        header: true,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(title, style: _bandTitle(arabic, ink)),
+                            if (hasLine) ...[
+                              const SizedBox(height: 8),
+                              Text(
+                                subtitle!,
+                                style: _bandLine(
+                                  arabic,
+                                  accent ?? ink.withValues(alpha: 0.66),
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                // Folded: the title in a slim bar.
+                if (collapses)
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    top: top,
+                    height: bar,
+                    child: IgnorePointer(
+                      child: Opacity(
+                        opacity: Curves.easeIn.transform(f),
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: buttons ? 72 : 20,
+                          ),
+                          child: Align(
+                            alignment: buttons
+                                ? Alignment.center
+                                : AlignmentDirectional.centerStart,
+                            child: Text(
+                              title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 17,
+                                height: 1.25,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: arabic ? 0 : -0.25,
+                                color: ink,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                if (leading.isNotEmpty)
+                  PositionedDirectional(
+                    start: 20,
+                    top: top + 6,
+                    child: Row(
+                      children: [
+                        for (final (i, w) in leading.indexed) ...[
+                          if (i > 0) const SizedBox(width: 8),
+                          w,
+                        ],
+                      ],
+                    ),
+                  ),
+                if (trailing.isNotEmpty)
+                  PositionedDirectional(
+                    end: 20,
+                    top: top + 6,
+                    child: Row(
+                      children: [
+                        for (final (i, w) in trailing.indexed) ...[
+                          if (i > 0) const SizedBox(width: 8),
+                          w,
+                        ],
+                      ],
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),

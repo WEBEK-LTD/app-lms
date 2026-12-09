@@ -3483,5 +3483,11 @@
   "bandShow": "Göster",
   "bandHide": "Gizle",
   "bandForgot": "Şifreni mi unuttun?",
-  "bandCreate": "Hesap oluştur"
+  "bandCreate": "Hesap oluştur",
+  "sheetSearch": "Kurslarda ara",
+  "sheetMostChosen": "En çok seçilen",
+  "sheetLength": "Süre",
+  "sheetRating": "Puan",
+  "ledgerInThisLesson": "Bu derste",
+  "ledgerMarkDone": "Tamamlandı olarak işaretle"
 }

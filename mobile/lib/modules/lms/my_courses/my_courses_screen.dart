@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'premium_my_courses.dart';
+import 'sheet_my_courses.dart';
 import '../studio_courses/studio_my_courses.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -63,6 +64,12 @@ class _MyCoursesScreenState extends ConsumerState<MyCoursesScreen> {
     final selected = tabs.contains(_tab) ? _tab : MyCoursesTab.inProgress;
     // 123 The premium academy's My courses.
     final gate = ref.watch(appGateProvider);
+    // 258 B The contact sheet's (Bedo Pro's My learning), before the
+    // course screens' look.
+    if (gate is GateReady &&
+        (gate.config.screens?.has(ScreenLookKey.myCoursesSheet) ?? false)) {
+      return SheetMyCourses(completed: selected == MyCoursesTab.completed);
+    }
     // 130.52 In Studio's course screens' look, in place of it.
     if (gate is GateReady && gate.config.screens?.courses != null) {
       return StudioMyCourses(

@@ -163,8 +163,8 @@ class Pages {
 			'corners'              => $look['corners'],
 			'cards'                => $look['cards'],
 		);
-		// 131.29 The look's own colours by night, each only when it is a colour.
-		foreach ( array( 'dark_background', 'dark_surface' ) as $field ) {
+		// 131.29 The look's own colours by night (258 B and by day), each only when it is a colour.
+		foreach ( array( 'dark_background', 'dark_surface', 'light_background', 'light_surface', 'light_link' ) as $field ) {
 			if ( isset( $raw[ $field ] ) && is_string( $raw[ $field ] ) && preg_match( '/^#[0-9A-Fa-f]{6}$/', $raw[ $field ] ) ) {
 				$appearance[ $field ] = strtoupper( $raw[ $field ] );
 			}

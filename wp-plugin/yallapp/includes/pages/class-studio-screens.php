@@ -40,12 +40,14 @@ class Studio_Screens {
 			'ratio'  => array( 'wide', 'tall', 'square' ),
 		),
 		'page'       => array(
-			'hero' => array( 'cinema', 'framed', 'split' ),
+			'hero' => array( 'cinema', 'framed', 'split', 'sheet' ),
 			'bar'  => array( 'glass', 'solid', 'floating' ),
+			'text' => array( 'muted' ),
 		),
 		'lesson'     => array(
 			'player'   => array( 'cinema', 'framed' ),
 			'progress' => array( 'bar', 'segments', 'ring' ),
+			'layout'   => array( 'ledger' ),
 		),
 		'my_courses' => array(
 			'layout'   => array( 'grid', 'list' ),
@@ -104,6 +106,12 @@ class Studio_Screens {
 		foreach ( self::LOOKS as $screen => $look ) {
 			if ( isset( $asked[ $screen ] ) && $asked[ $screen ] === $look ) {
 				$looks[ $screen ] = $look;
+			}
+		}
+		// 258 B Or the catalog and My courses as a contact sheet (Bedo Pro's Courses and My learning).
+		foreach ( array( 'catalog', 'my_courses' ) as $screen ) {
+			if ( 'sheet' === ( $asked[ $screen ] ?? null ) ) {
+				$looks[ $screen ] = 'sheet';
 			}
 		}
 		if ( $looks ) {
@@ -201,6 +209,23 @@ class Studio_Screens {
 		$accent = self::hex( $raw['accent'] ?? null );
 		if ( null !== $accent ) {
 			$out['accent'] = $accent;
+		}
+		// 258 B Its main buttons solid.
+		if ( 'flat' === ( $raw['buttons'] ?? null ) ) {
+			$out['buttons'] = 'flat';
+		}
+		// 258 B The looks' own words, each per language.
+		if ( is_array( $raw['words'] ?? null ) ) {
+			$words = array();
+			foreach ( array( 'about', 'locked_title', 'locked_line', 'in_progress', 'completed', 'lesson_kicker', 'mark_done' ) as $key ) {
+				$one = self::texts( $raw['words'][ $key ] ?? null, 80 );
+				if ( is_array( $one ) ) {
+					$words[ $key ] = $one;
+				}
+			}
+			if ( $words ) {
+				$out['words'] = $words;
+			}
 		}
 		foreach ( self::COURSE_OPTIONS as $screen => $options ) {
 			if ( ! is_array( $raw[ $screen ] ?? null ) ) {

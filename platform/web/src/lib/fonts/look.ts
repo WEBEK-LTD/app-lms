@@ -114,10 +114,14 @@ export function pageFontFamilies(pages: readonly { studio?: { body?: Faced | nul
  * the template the app had before never staying (a template sets its own,
  * or none: the app's own dark ones).
  */
-export function withProjectLook<T extends Pick<Appearance, "font" | "font_family" | "dark_background" | "dark_surface">>(base: T, look: Partial<Appearance>): T {
-  const { dark_background: _night, dark_surface: _surface, ...rest } = base;
+export function withProjectLook<T extends Pick<Appearance, "font" | "font_family" | "dark_background" | "dark_surface" | "light_background" | "light_surface" | "light_link">>(base: T, look: Partial<Appearance>): T {
+  // 258 B And its day colours.
+  const { dark_background: _night, dark_surface: _surface, light_background: _day, light_surface: _daySurface, light_link: _dayLink, ...rest } = base;
   void _night;
   void _surface;
+  void _day;
+  void _daySurface;
+  void _dayLink;
   return withLook(rest as T, look);
 }
 

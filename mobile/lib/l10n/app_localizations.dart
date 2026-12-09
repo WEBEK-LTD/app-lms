@@ -21013,6 +21013,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create account'**
   String get bandCreate;
+
+  /// 258 B The contact sheet catalog: the search line's hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search courses'**
+  String get sheetSearch;
+
+  /// 258 B The contact sheet catalog: the lead course's kicker when it is one of the academy's three with the most students.
+  ///
+  /// In en, this message translates to:
+  /// **'Most chosen'**
+  String get sheetMostChosen;
+
+  /// 258 B The course page's sheet: the label under its length.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get sheetLength;
+
+  /// 258 B The course page's sheet: the label under its rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get sheetRating;
+
+  /// 258 B The ledger lesson: the small line over the lesson's name.
+  ///
+  /// In en, this message translates to:
+  /// **'In this lesson'**
+  String get ledgerInThisLesson;
+
+  /// 258 B The ledger lesson: the outlined button that marks the lesson done.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as done'**
+  String get ledgerMarkDone;
 }
 
 class _AppLocalizationsDelegate

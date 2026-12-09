@@ -301,9 +301,11 @@ class StudioScreens {
       looks: {
         if (value['looks'] case final Map<String, dynamic> looks)
           for (final MapEntry(:key, :value) in looks.entries)
-            if (ScreenLookKey.values.where((k) => k.wire == key).firstOrNull
-                case final k? when value == k.look)
-              k,
+            // 258 B A screen can have more than one look (the catalog's
+            // Explore or contact sheet): the one named.
+            ?ScreenLookKey.values
+                .where((k) => k.wire == key && k.look == value)
+                .firstOrNull,
       },
       launch: LaunchLook.fromJson(value['launch']),
       system: SystemScreensLook.tryParse(value['system']),
@@ -346,7 +348,13 @@ class StudioScreens {
 /// name of that look: the catalog as Explore, the others premium.
 enum ScreenLookKey {
   catalog('catalog', 'explore'),
+
+  /// 258 B The catalog as a contact sheet (Bedo Pro's Courses).
+  catalogSheet('catalog', 'sheet'),
   myCourses('my_courses', 'premium'),
+
+  /// 258 B My courses as the contact sheet's (Bedo Pro's My learning).
+  myCoursesSheet('my_courses', 'sheet'),
   lesson('lesson', 'premium'),
   code('code', 'premium'),
   cart('cart', 'premium');

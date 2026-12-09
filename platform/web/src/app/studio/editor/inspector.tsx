@@ -1673,6 +1673,10 @@ function DataTab(props: Props & { node: StudioNode }) {
               {/* 131 A product's sale: the share off, and its price before it. */}
               <option value="sale">{t("studio.bindSale")}</option>
               <option value="was_price">{t("studio.bindWasPrice")}</option>
+              {/* 258 B A course's category, and shown only when the student is enrolled. */}
+              <option value="tag">{t("studio.bindTag")}</option>
+              <option value="enrolled">{t("studio.bindEnrolled")}</option>
+              <option value="line">{t("studio.bindLine")}</option>
             </>
           )}
         </select>

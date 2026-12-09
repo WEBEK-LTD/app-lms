@@ -315,12 +315,13 @@ export function parseAppearance(value: unknown, c: Checker = new Checker(), wher
   if (!oneOf(CARD_STYLES, v.cards)) c.fail(where, "choose the card style.");
   const header = v.header === undefined || v.header === null ? null : parseHeader(v.header, c, where);
   // 131.29 The look's own colours by night.
-  const night: Pick<Appearance, "dark_background" | "dark_surface"> = {};
-  for (const key of ["dark_background", "dark_surface"] as const) {
+  // 258 B And by day.
+  const night: Pick<Appearance, "dark_background" | "dark_surface" | "light_background" | "light_surface" | "light_link"> = {};
+  for (const key of ["dark_background", "dark_surface", "light_background", "light_surface", "light_link"] as const) {
     const value = v[key];
     if (value === undefined || value === null || value === "") continue;
     if (typeof value === "string" && HEX.test(value)) night[key] = value.toUpperCase();
-    else c.fail(where, "the colour by night must look like #0A120E.");
+    else c.fail(where, key.startsWith("light") ? "the colour by day must look like #F4F7FA." : "the colour by night must look like #0A120E.");
   }
   return {
     template: v.template as Appearance["template"],
@@ -1190,7 +1191,7 @@ function parseStudioHeader(ctx: Context, where: string, value: unknown): StudioH
     ["color", "the header's text colour"],
     ["dark_background", "the header's dark colour"],
     ["dark_color", "the header's dark text colour"],
-    // 258 The masthead's date.
+    // 258 The masthead's date; the band's line.
     ["accent", "the header's date colour"],
     ["dark_accent", "the header's dark date colour"],
   ] as const) {

@@ -140,6 +140,9 @@ ThemeData buildAppTheme({
   List<String> fallback = fontFallback,
   Color? darkBackground,
   Color? darkSurface,
+  Color? lightBackground,
+  Color? lightSurface,
+  Color? lightLink,
 }) {
   final p = AppPalette.build(
     primary: primary,
@@ -148,6 +151,9 @@ ThemeData buildAppTheme({
     template: template,
     darkBackground: darkBackground,
     darkSurface: darkSurface,
+    lightBackground: lightBackground,
+    lightSurface: lightSurface,
+    lightLink: lightLink,
   );
   final shapes = AppShapes.forTemplate(
     template,

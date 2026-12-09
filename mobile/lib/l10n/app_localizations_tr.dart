@@ -13010,4 +13010,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get bandCreate => 'Hesap oluştur';
+
+  @override
+  String get sheetSearch => 'Kurslarda ara';
+
+  @override
+  String get sheetMostChosen => 'En çok seçilen';
+
+  @override
+  String get sheetLength => 'Süre';
+
+  @override
+  String get sheetRating => 'Puan';
+
+  @override
+  String get ledgerInThisLesson => 'Bu derste';
+
+  @override
+  String get ledgerMarkDone => 'Tamamlandı olarak işaretle';
 }

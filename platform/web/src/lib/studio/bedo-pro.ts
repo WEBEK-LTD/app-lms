@@ -1,6 +1,7 @@
-import type { Action, LayoutTab, StudioNode, StudioPage } from "../pages/types";
+import type { Action, LayoutTab, StudioHeader, StudioNode, StudioPage } from "../pages/types";
 import type { AppFont } from "../build-config/types";
 import { ar as arWords, en as enWords, tr as trWords } from "./app-words";
+import { translating } from "./demo-templates";
 import { newNodeId } from "./elements";
 import { ACCOUNT_ITEMS } from "./screens";
 import type { TemplateProject } from "./academy";
@@ -44,6 +45,9 @@ export const BEDO_COLORS = {
   nightInk: "#F2F6FA",
   nightMuted: "#A9BBD0",
   nightRed: "#FF6B73",
+  // 258 B A screen's title band (TitleBlock), by day and by night.
+  band: "#EBF0F5",
+  nightBand: "#08213A",
 } as const;
 const C = BEDO_COLORS;
 export const BEDO_FONT: AppFont = "Plus Jakarta Sans";
@@ -62,6 +66,37 @@ export function bedoPhoto(ctx: Pick<SectionContext, "picture">, name: BedoPhoto 
 /** An academy page opened in the app with its site's header and footer hidden. */
 const sitePage = (path: string): Action => ({ type: "url", url: `${BEDO_SITE}${path}`, open_in: "in_app" });
 const courses: Action = { type: "screen", screen: "courses" };
+
+/** One of the exam centre's pages (custom-apps/bedo-pro ExamIndexRow): its icon on a sky tile, its name and line, its number and a chevron. */
+function bedoExamRow(ctx: SectionContext, n: string, icon: string, title: SectionWord, line: SectionWord, action: Action): StudioNode {
+  const id = () => (ctx.newId ?? newNodeId)();
+  const w = (word: SectionWord) => ctx.w(word);
+  const text = (word: SectionWord, extra: Partial<StudioNode>): StudioNode => ({ id: id(), type: "text", text: w(word), ...extra });
+  return {
+    id: id(),
+    type: "row",
+    name: w(title),
+    cross: "center",
+    gap: 12,
+    padding: pad(16, 16),
+    action,
+    children: [
+      { id: id(), type: "icon", icon, icon_size: 20, color: C.skyText, dark_color: C.skyOnNavy, background: C.skyTint, dark_background: C.nightLine, radius: 12, width: 36, height: 36 },
+      {
+        id: id(),
+        type: "column",
+        width: "fill",
+        gap: 2,
+        children: [
+          text(title, { font: { size: 16, weight: 700, line_height: 1.25, letter_spacing: -0.25 }, color: C.ink, dark_color: C.nightInk }),
+          text(line, { max_lines: 1, font: { size: 12.5, weight: 500, line_height: 1.45 }, color: C.muted, dark_color: C.nightMuted }),
+        ],
+      },
+      { id: id(), type: "text", text: n, font: { size: 13, weight: 700, letter_spacing: -0.6 }, color: C.faint, dark_color: C.nightMuted },
+      { id: id(), type: "icon", icon: "chevron_right", icon_size: 22, color: C.faint, dark_color: C.nightMuted },
+    ],
+  };
+}
 
 /** Bedo Pro's home, as the app draws it (custom-apps/bedo-pro/lib/features/home). */
 export function bedoHome(ctx: SectionContext): StudioPage {
@@ -144,31 +179,7 @@ export function bedoHome(ctx: SectionContext): StudioPage {
       },
     ],
   });
-  // One of the exam centre's pages (custom-apps/bedo-pro ExamIndexRow): its icon on a sky tile, its name and line, its number and a chevron.
-  const examRow = (n: string, icon: string, title: SectionWord, line: SectionWord, action: Action): StudioNode => ({
-    id: id(),
-    type: "row",
-    name: w(title),
-    cross: "center",
-    gap: 12,
-    padding: pad(16, 16),
-    action,
-    children: [
-      { id: id(), type: "icon", icon, icon_size: 20, color: C.skyText, dark_color: C.skyOnNavy, background: C.skyTint, dark_background: C.nightLine, radius: 12, width: 36, height: 36 },
-      {
-        id: id(),
-        type: "column",
-        width: "fill",
-        gap: 2,
-        children: [
-          text(title, { font: { size: 16, weight: 700, line_height: 1.25, letter_spacing: -0.25 }, color: C.ink, dark_color: C.nightInk }),
-          text(line, { max_lines: 1, font: { size: 12.5, weight: 500, line_height: 1.45 }, color: C.muted, dark_color: C.nightMuted }),
-        ],
-      },
-      { id: id(), type: "text", text: n, font: { size: 13, weight: 700, letter_spacing: -0.6 }, color: C.faint, dark_color: C.nightMuted },
-      { id: id(), type: "icon", icon: "chevron_right", icon_size: 22, color: C.faint, dark_color: C.nightMuted },
-    ],
-  });
+  const examRow = (n: string, icon: string, title: SectionWord, line: SectionWord, action: Action): StudioNode => bedoExamRow(ctx, n, icon, title, line, action);
   const hairline: StudioNode = { id: id(), type: "divider", height: 1, background: C.line, dark_background: C.nightLine, margin: { start: 64 } };
   // Why the academy (custom-apps/bedo-pro WhyLedger): a ruled list, each reason's number in sky.
   const why = (n: string, title: SectionWord, line: SectionWord): StudioNode => ({
@@ -388,9 +399,39 @@ export function bedoHome(ctx: SectionContext): StudioPage {
             type: "column",
             width: 214,
             children: [
-              { id: id(), type: "image", bind: "image", width: "fill", height: 230, radius: 16 },
+              // 258 B Its photo with its part's tag at the top start and the red tick when the student is enrolled (custom-apps/bedo-pro Postcard).
+              {
+                id: id(),
+                type: "stack",
+                cross: "start",
+                children: [
+                  { id: id(), type: "image", bind: "image", width: "fill", height: 230, radius: 16 },
+                  {
+                    id: id(),
+                    type: "row",
+                    width: "fill",
+                    align: "between",
+                    cross: "start",
+                    padding: pad(12, 12),
+                    children: [
+                      {
+                        id: id(),
+                        type: "row",
+                        bind: "tag",
+                        width: "hug",
+                        radius: 10,
+                        background: C.navy,
+                        padding: pad(6, 10),
+                        children: [{ id: id(), type: "text", bind: "tag", max_lines: 1, font: { size: 11, weight: 800, letter_spacing: 1.6, line_height: 1.2, uppercase: true }, color: "#FFFFFF" }],
+                      },
+                      { id: id(), type: "icon", bind: "enrolled", icon: "check", icon_size: 18, color: "#FFFFFF", background: C.red, radius: 15, width: 30, height: 30 },
+                    ],
+                  },
+                ],
+              },
               { id: id(), type: "text", bind: "title", max_lines: 2, margin: { top: 14 }, font: { size: 17, weight: 700, line_height: 1.25, letter_spacing: -0.25 }, color: C.ink, dark_color: C.nightInk },
-              { id: id(), type: "text", bind: "subtitle", max_lines: 1, margin: { top: 4 }, font: { size: 13, weight: 500, line_height: 1.45 }, color: C.muted, dark_color: C.nightMuted },
+              // 258 B Its format under its name (Onsite · 1.5 days), as the academy's app.
+              { id: id(), type: "text", bind: "line", max_lines: 1, margin: { top: 4 }, font: { size: 13, weight: 500, line_height: 1.45 }, color: C.muted, dark_color: C.nightMuted },
             ],
           },
         },
@@ -466,6 +507,164 @@ export function bedoHome(ctx: SectionContext): StudioPage {
   };
 }
 
+/**
+ * 258 B A screen's title band (custom-apps/bedo-pro TitleBlock): its title
+ * large over its line, on the pale band with a hairline at its foot.
+ */
+function titleBand(ctx: SectionContext, title: SectionWord, line: SectionWord): StudioHeader {
+  return {
+    type: "title",
+    style: "band",
+    title: ctx.w(title),
+    subtitle: ctx.w(line),
+    buttons: [],
+    background: C.band,
+    dark_background: C.nightBand,
+    color: C.ink,
+    dark_color: C.nightInk,
+    accent: C.muted,
+    dark_accent: C.nightMuted,
+  };
+}
+
+/** 258 B The Courses and Learning tabs' pages: the academy's title bands over their screens, nothing else over them. */
+function bedoTabPage(slug: string, page: StudioPage, made: SectionContext): StudioPage {
+  const bands: Record<string, [SectionWord, SectionWord]> = { courses: ["bpCoursesTitle", "bpCoursesSub"], learning: ["bpMyLearning", "bpLearningSub"] };
+  const words = bands[slug];
+  if (!words) return page;
+  const { ctx, page: translated } = translating(made);
+  return translated({ ...page, header: titleBand(ctx, words[0], words[1]), body: { ...page.body, children: [] } });
+}
+
+/** 258 B The Exam centre (custom-apps/bedo-pro ExamsScreen): the mock exam on its plate, the results and verification, the free lectures, a line that the academy keeps them signed in. */
+export function bedoExams(made: SectionContext): StudioPage {
+  const { ctx, page } = translating(made);
+  const id = () => (ctx.newId ?? newNodeId)();
+  const w = (word: SectionWord) => ctx.w(word);
+  const text = (word: SectionWord, extra: Partial<StudioNode>): StudioNode => ({ id: id(), type: "text", text: w(word), ...extra });
+  const card = { background: C.surface, dark_background: C.nightCard, border_color: C.line, dark_border_color: C.nightLine, border_width: 1, shadow: "soft" as const };
+  const hairline = (): StudioNode => ({ id: id(), type: "divider", height: 1, background: C.line, dark_background: C.nightLine, margin: { start: 64 } });
+  return page({
+    header: titleBand(ctx, "bpExams", "bpExamsSub"),
+    background: C.paper,
+    dark_background: C.night,
+    body: {
+      id: id(),
+      type: "column",
+      padding: { top: 28, end: 20, bottom: 44, start: 20 },
+      children: [
+        // The mock exam on navy: its photo, its number and kicker, its line, and the red button.
+        {
+          id: id(),
+          type: "column",
+          name: w("bpMock"),
+          radius: 20,
+          background: C.navy,
+          dark_background: C.navyDeep,
+          children: [
+            { id: id(), type: "image", image_url: bedoPhoto(ctx, "sim-lab"), width: "fill", height: 200 },
+            {
+              id: id(),
+              type: "column",
+              padding: pad(22, 22),
+              children: [
+                {
+                  id: id(),
+                  type: "row",
+                  cross: "center",
+                  gap: 12,
+                  children: [
+                    { id: id(), type: "text", text: "01", font: { size: 14, weight: 700, letter_spacing: -0.6 }, color: C.skyOnNavy },
+                    text("bpMockKicker", { width: "fill", max_lines: 1, font: { size: 11, weight: 800, letter_spacing: 1.6, line_height: 1.2, uppercase: true }, color: C.skyOnNavy }),
+                  ],
+                },
+                text("bpMockLine", { margin: { top: 12 }, font: { size: 25, weight: 700, line_height: 1.14, letter_spacing: -0.6 }, color: "#FFFFFF" }),
+                text("bpMockBody", { margin: { top: 8 }, font: { size: 14, weight: 500, line_height: 1.45 }, color: C.mist }),
+                {
+                  id: id(),
+                  type: "button",
+                  text: w("bpStartMock"),
+                  width: "fill",
+                  height: 56,
+                  radius: 14,
+                  background: C.red,
+                  color: "#FFFFFF",
+                  font: { weight: 700, size: 15.5 },
+                  margin: { top: 20 },
+                  icon: "arrow_forward",
+                  icon_position: "end",
+                  motion: { press: "shrink" },
+                  action: sitePage("/mock_exam/"),
+                },
+              ],
+            },
+          ],
+        },
+        // The results and the verification portal, ruled.
+        {
+          id: id(),
+          type: "column",
+          name: w("bpResults"),
+          radius: 20,
+          margin: { top: 12 },
+          ...card,
+          children: [
+            bedoExamRow(ctx, "02", "history", "bpResults", "bpResultsLine", sitePage("/dashboard/my-past-results/")),
+            hairline(),
+            bedoExamRow(ctx, "03", "verified_user", "bpVerify", "bpVerifyLine", { type: "url", url: "https://verificationacademy.com.tr/", open_in: "in_app" }),
+          ],
+        },
+        // The free lectures on their photo.
+        {
+          id: id(),
+          type: "column",
+          name: w("bpLectures"),
+          radius: 20,
+          margin: { top: 12 },
+          action: sitePage("/dashboard/free_lectures/"),
+          ...card,
+          children: [
+            { id: id(), type: "image", image_url: bedoPhoto(ctx, "class"), width: "fill", height: 150 },
+            {
+              id: id(),
+              type: "row",
+              cross: "start",
+              gap: 12,
+              padding: pad(20, 20),
+              children: [
+                { id: id(), type: "text", text: "04", font: { size: 14, weight: 700, letter_spacing: -0.6 }, color: C.skyText, dark_color: C.skyOnNavy },
+                {
+                  id: id(),
+                  type: "column",
+                  width: "fill",
+                  gap: 4,
+                  children: [
+                    text("bpLectures", { font: { size: 19, weight: 700, line_height: 1.25, letter_spacing: -0.25 }, color: C.ink, dark_color: C.nightInk }),
+                    text("bpLecturesLine", { font: { size: 13, weight: 500, line_height: 1.45 }, color: C.muted, dark_color: C.nightMuted }),
+                  ],
+                },
+                { id: id(), type: "icon", icon: "arrow_outward", mirror: true, icon_size: 22, color: C.ink, dark_color: C.nightInk },
+              ],
+            },
+          ],
+        },
+        // They stay signed in to the academy.
+        {
+          id: id(),
+          type: "row",
+          cross: "center",
+          gap: 8,
+          margin: { top: 28 },
+          children: [
+            { id: id(), type: "icon", icon: "lock", icon_size: 18, color: C.faint, dark_color: C.nightMuted },
+            text("bpWebSignedIn", { width: "fill", font: { size: 13, weight: 500, line_height: 1.45 }, color: C.muted, dark_color: C.nightMuted }),
+          ],
+        },
+      ],
+    },
+  });
+}
+
 /** The tabs as Bedo Pro has them: Home, Courses, Learning, Exams (the academy's exam centre, its own pages), Account. */
 function bedoTabs(tabs: readonly LayoutTab[]): LayoutTab[] {
   // The project's main language: the one its first tab has no translation for (its label is in it).
@@ -480,7 +679,8 @@ function bedoTabs(tabs: readonly LayoutTab[]): LayoutTab[] {
   const out = structuredClone([...tabs]).map((t) =>
     t.id === "courses" ? { ...t, icon: "school" } : t.id === "learning" ? { ...t, ...named("bpTabLearning"), icon: "play_circle" } : t,
   );
-  const exams: LayoutTab = { id: "exams", ...named("bpTabExams"), icon: "quiz", target: { type: "url", url: `${BEDO_SITE}/mock_exam/`, open_in: "in_app" } };
+  // 258 B The Exam centre, a page of its own (bedoExams).
+  const exams: LayoutTab = { id: "exams", ...named("bpTabExams"), icon: "quiz", target: { type: "page", page_slug: "exams" } };
   const at = out.findIndex((t) => t.id === "account");
   out.splice(at === -1 ? out.length : at, 0, exams);
   return out;
@@ -505,9 +705,12 @@ export const BEDO_PROJECT: TemplateProject = {
     dark_indicator: C.red,
   },
   page_header: { background: C.paper, color: C.ink, dark_background: C.night, dark_color: C.nightInk },
+  // 258 B Courses and Learning under their title bands, and the Exam centre.
+  tab_page: bedoTabPage,
+  pages: (ctx) => [{ slug: "exams", title: ctx.w("bpExams"), studio: bedoExams(ctx) }],
   bare_tab_pages: false,
   // The minimal template: the screens on white, as the academy's paper, not the classic ivory.
-  appearance: { template: "minimal", secondary_color: C.red, font: BEDO_FONT, arabic_font: BEDO_ARABIC_FONT, dark_background: C.night, dark_surface: C.nightCard },
+  appearance: { template: "minimal", secondary_color: C.red, font: BEDO_FONT, arabic_font: BEDO_ARABIC_FONT, dark_background: C.night, dark_surface: C.nightCard, light_background: C.paper, light_surface: C.surface, light_link: C.skyText },
   tabs: (tabs) => bedoTabs(tabs),
   screens: (platform) => {
     const base = platform.replace(/\/+$/, "");
@@ -544,6 +747,27 @@ export const BEDO_PROJECT: TemplateProject = {
         ],
       },
       course_card: { style: "tile", radius: 16, hide: ["price"] },
+      // 258 B The catalog as the academy's contact sheet: Part 1 and Part 2 on a switch, the lead course, the postcards.
+      looks: { catalog: "sheet", my_courses: "sheet" },
+      // 258 B A course's page as the academy's: its photo with a sheet over it (its line, name and facts), the sections and a solid bar in red.
+      courses: {
+        look: "index",
+        accent: C.red,
+        buttons: "flat",
+        page: { hero: "sheet", bar: "solid", text: "muted", hide: ["teacher", "reviews"] },
+        // 258 B The lesson as the academy's: a close bar, the kicker over its name, an outlined Mark as done, Previous and Next at the foot.
+        lesson: { layout: "ledger", player: "cinema", progress: "segments", hide: ["notes", "resources", "up_next"] },
+        // 258 B The academy's own words for them (custom-apps/bedo-pro strings).
+        words: {
+          about: { en: "About this course", ar: "عن هذه الدورة", tr: "Bu kurs hakkında" },
+          locked_title: { en: "Open to enrolled students", ar: "متاحة للطلاب المسجّلين", tr: "Kayıtlı öğrencilere açık" },
+          locked_line: { en: "Your lessons appear here once the academy adds you to this course.", ar: "تظهر دروسك هنا بعد أن تضيفك الأكاديمية إلى هذه الدورة.", tr: "Akademi seni bu kursa eklediğinde derslerin burada görünür." },
+          in_progress: { en: "In progress", ar: "قيد التعلّم", tr: "Devam eden" },
+          completed: { en: "Completed", ar: "مكتملة", tr: "Tamamlanan" },
+          lesson_kicker: { en: "In this lesson", ar: "في هذا الدرس", tr: "Bu derste" },
+          mark_done: { en: "Mark as done", ar: "تحديد كمكتمل", tr: "Tamamlandı olarak işaretle" },
+        },
+      },
       course_page: { cover: "full", bar: "classic", hide: [] },
       launch: {
         look: "crest",

@@ -10,6 +10,9 @@ export interface ScreenWords {
   myCourses: string;
   allCourses: string;
   exploreSearch: string;
+  /** 258 B The contact sheet's search line and its lead's kicker. */
+  sheetSearch: string;
+  sheetMostChosen: string;
   searchCourses: string;
   all: string;
   free: string;
@@ -98,6 +101,8 @@ const EN: ScreenWords = {
   myCourses: "My courses",
   allCourses: "All courses",
   exploreSearch: "Course, skill or teacher",
+  sheetSearch: "Search courses",
+  sheetMostChosen: "Most chosen",
   searchCourses: "Course or instructor name",
   all: "All",
   free: "Free",
@@ -203,6 +208,8 @@ const AR: ScreenWords = {
   myCourses: "دوراتي",
   allCourses: "كل الدورات",
   exploreSearch: "دورة، مهارة، أو معلم",
+  sheetSearch: "ابحث في الدورات",
+  sheetMostChosen: "الأكثر اختيارًا",
   searchCourses: "اسم الدورة أو المدرّب",
   all: "الكل",
   free: "مجاني",
@@ -306,6 +313,8 @@ const TR: ScreenWords = {
   myCourses: "Kurslarım",
   allCourses: "Tüm kurslar",
   exploreSearch: "Kurs, beceri veya öğretmen",
+  sheetSearch: "Kurslarda ara",
+  sheetMostChosen: "En çok seçilen",
   searchCourses: "Kurs veya eğitmen adı",
   all: "Tümü",
   free: "Ücretsiz",

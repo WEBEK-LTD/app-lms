@@ -89,9 +89,26 @@ List<Map<String, dynamic>> _courses(bool arabic) => [
       'badge': null,
       'rating': rating,
       'favorited': false,
+      // 258 B Its part and whether the student is enrolled, as the
+      // custom app's demo has them.
+      'tag': id == 106
+          ? (arabic ? 'الجزء الأول' : 'Part 1')
+          : (arabic ? 'الجزء الثاني' : 'Part 2'),
+      'enrolled': id == 101 || id == 103 || id == 106,
+      'line': _lines[id]![arabic ? 1 : 0],
       'action': {'type': 'course', 'course_id': id},
     },
 ];
+
+/// 258 B Each course's format, as the custom app's demo has it.
+const _lines = {
+  101: ['Onsite · Melbourne & Parramatta', 'حضوري · ملبورن وباراماتا'],
+  102: ['Onsite · 1.5 days', 'حضوري · يوم ونصف'],
+  103: ['Online · live on Zoom', 'عبر الإنترنت · مباشر على Zoom'],
+  104: ['Online · live demos', 'عبر الإنترنت · عروض مباشرة'],
+  105: ['Onsite · supervised', 'حضوري · تحت الإشراف'],
+  106: ['Part 1 · Foundations', 'الجزء الأول · الأساسيات'],
+};
 
 /// The page's lists with the academy's courses.
 Object? _withCourses(Object? json, bool arabic) => switch (json) {
@@ -151,6 +168,7 @@ DemoApi _api(bool arabic) {
                 : 'Three-week technical course',
             'image_url': _photo('lab'),
             'enrolled': true,
+            'subtitle': _lines[101]![arabic ? 1 : 0],
           },
           'progress': {
             'course_id': 101,
@@ -184,6 +202,154 @@ DemoApi _api(bool arabic) {
             : 'Roleplays with your lecturers',
       },
   ];
+  // 258 B The academy's courses and its two parts, as the custom app's
+  // demo has them (custom-apps/bedo-pro DemoRepository).
+  final part1 = {
+    'id': 1,
+    'name': arabic ? 'الجزء الأول' : 'Part 1',
+    'count': 1,
+  };
+  final part2 = {
+    'id': 2,
+    'name': arabic ? 'الجزء الثاني' : 'Part 2',
+    'count': 5,
+  };
+  api.categoryList = [part1, part2];
+  Map<String, dynamic> bedoCourse(
+    int id,
+    String en,
+    String ar,
+    String lineEn,
+    String lineAr,
+    String photo,
+    int lessons,
+    double rating,
+    int ratings,
+    Map<String, dynamic> part, {
+    bool enrolled = false,
+    String? badge,
+  }) => {
+    'id': id,
+    'title': arabic ? ar : en,
+    'image_url': '$_base/stories/bedo-pro/$photo.jpg',
+    'instructor': null,
+    'price': {'is_free': false, 'amount': null, 'currency': null},
+    'lesson_count': lessons,
+    'rating': rating,
+    'rating_count': ratings,
+    'enrolled': enrolled,
+    'wishlisted': false,
+    'badge': badge,
+    'categories': [part],
+    'subtitle': arabic ? lineAr : lineEn,
+  };
+  api.courseList = [
+    bedoCourse(
+      101,
+      'Three-week technical course',
+      'الدورة التقنية لثلاثة أسابيع',
+      'Onsite · Melbourne & Parramatta',
+      'حضوري · ملبورن وباراماتا',
+      'lab',
+      18,
+      4.9,
+      126,
+      part2,
+      enrolled: true,
+      badge: 'bestseller',
+    ),
+    bedoCourse(
+      102,
+      'Skilled OSCE course',
+      'دورة OSCE المهارات',
+      'Onsite · 1.5 days',
+      'حضوري · يوم ونصف',
+      'osce',
+      9,
+      4.9,
+      88,
+      part2,
+    ),
+    bedoCourse(
+      103,
+      'Communication OSCE course',
+      'دورة OSCE التواصل',
+      'Online · live on Zoom',
+      'عبر الإنترنت · مباشر على Zoom',
+      'class',
+      16,
+      4.8,
+      64,
+      part2,
+      enrolled: true,
+      badge: 'new',
+    ),
+    bedoCourse(
+      104,
+      'Online technical course',
+      'الدورة التقنية عبر الإنترنت',
+      'Online · live demos',
+      'عبر الإنترنت · عروض مباشرة',
+      'sim-lab',
+      12,
+      4.8,
+      41,
+      part2,
+    ),
+    bedoCourse(
+      105,
+      'Third practice week',
+      'أسبوع التدريب الثالث',
+      'Onsite · supervised',
+      'حضوري · تحت الإشراف',
+      'workshop',
+      5,
+      4.9,
+      37,
+      part2,
+    ),
+    bedoCourse(
+      106,
+      'Endodontics I: Access to Obturation',
+      'علاج الجذور 1: من الوصول إلى الحشو',
+      'Part 1 · Foundations',
+      'الجزء الأول · الأساسيات',
+      'candidate',
+      14,
+      4.7,
+      52,
+      part1,
+      enrolled: true,
+    ),
+  ];
+  // 258 B The Skilled OSCE course's page, as the custom app's demo has it:
+  // not enrolled, open to the academy's students.
+  api.course = {
+    ...api.course,
+    'id': 102,
+    'title': arabic ? 'دورة OSCE المهارات' : 'Skilled OSCE course',
+    'image_url': _photo('osce'),
+    'subtitle': _lines[102]![arabic ? 1 : 0],
+    'lesson_count': 9,
+    'duration_minutes': 720,
+    'rating': 4.9,
+    'rating_count': 88,
+    'enrolled': false,
+    'categories': [part2],
+    // Bought on the academy's site: the app opens it to its students.
+    'purchase': {'action': 'none'},
+    'description_html': arabic
+        ? '<p>تغطية كاملة لكل مهام OSCE المهارية، مع جلسات مسجلة مسبقًا ودليل PDF كامل.</p>'
+        : '<p>Complete coverage of all skilled OSCE tasks, with pre-recorded sessions and a full PDF guide.</p>',
+  };
+  // 258 B The lesson the custom app's demo opens: its name and words.
+  api.lessons[301] = {
+    ...?api.lessons[301],
+    'title': arabic ? 'صناعة التاج المؤقت' : 'Provisional crown fabrication',
+    'html': arabic
+        ? '<p>اصنع تاجًا مؤقتًا على السن المحضّر كما يقيّمه الممتحنون: انطباق الحواف، والشكل، ونقاط التماس، والإطباق.</p><h3>في يوم الاختبار</h3><ul><li>أحضر نظارات السلامة وهوية بصورة وحذاءً واقيًا.</li></ul>'
+        : '<p>Fabricate a provisional crown on the prepared tooth the way the examiners mark it: marginal fit, contour, contacts and occlusion.</p><h3>On the day</h3><ul><li>Bring safety glasses, photo ID and protective shoes.</li></ul>',
+  };
   api.pages = {
     for (final MapEntry(:key, :value) in api.pages.entries)
       key: _withCourses(value, arabic) as Map<String, dynamic>,
@@ -222,12 +388,22 @@ Future<void> _prepare(WidgetTester tester) async {
   }
 }
 
-/// Phase A's screens: the home signed in and out, and the sign-in.
+/// Phase A's screens: the home signed in and out, and the sign-in; 258 B
+/// the Courses, Learning and Exams tabs and a course.
 const _screens = <(String, String?, bool)>[
   ('home', null, true),
   ('home-guest', null, false),
   ('sign-in', '/sign-in', false),
+  // Phase B's: the tabs' pages (opened as tabs) and a course.
+  ('courses', '/courses', true),
+  ('learning', '/my-courses', true),
+  ('exams', '/page/exams', true),
+  ('course', '/course/102', true),
+  ('lesson', '/lesson/301', true),
 ];
+
+/// The tabs' places, opened as tabs (the others are pushed).
+const _tabs = {'/courses', '/my-courses', '/page/exams'};
 
 /// The whole home to its end, to set beside the academy's app drawn as tall.
 const _whole = Size(360, 4600);
@@ -262,7 +438,9 @@ List<Shot> get _shots => [
         overrides: premiumAcademyOverrides,
         after: location == null
             ? null
-            : (tester, router) async => unawaited(router.push(location)),
+            : (tester, router) async => _tabs.contains(location)
+                  ? router.go(location)
+                  : unawaited(router.push(location)),
       ),
 ];
 

@@ -20,8 +20,8 @@ import type { CheckoutLook } from "./checkout-look";
  * dart and lesson/.
  */
 export type ScreenDrawing =
-  | { screen: "catalog"; look: "explore" | "default"; card: CourseCardLook | null }
-  | { screen: "my_courses"; look: "premium" | "default" }
+  | { screen: "catalog"; look: "explore" | "sheet" | "default"; card: CourseCardLook | null }
+  | { screen: "my_courses"; look: "premium" | "sheet" | "default" }
   | { screen: "account"; look: "academy" | "plain" | "card"; screens: StudioScreens | null }
   | { screen: "course"; look: "premium" | "default"; page: CoursePageLook }
   | { screen: "lesson"; look: "premium" | "default" }
@@ -45,14 +45,17 @@ export function screenDrawing(screen: string | null | undefined, appType: string
   if (screen === "cart" && appType === "store" && screens?.checkout?.look === "gift") return { screen: "checkout", look: screens.checkout };
   if (!screen || appType !== "lms") return null;
   // 130.52 The course screens in Studio's course screens' look, before the older looks.
+  // 258 B The contact sheet's catalog and My courses, before the course screens' look (as the app).
+  if (screen === "courses" && screens?.looks?.catalog === "sheet") return { screen: "catalog", look: "sheet", card: screens?.course_card ?? null };
+  if (screen === "my_courses" && screens?.looks?.my_courses === "sheet") return { screen: "my_courses", look: "sheet" };
   const part = (COURSE_PARTS as Record<string, (typeof COURSE_PARTS)[keyof typeof COURSE_PARTS]>)[screen];
   if (part && screens?.courses) return { screen: "courses", part, look: resolveCourseScreens(screens.courses) };
   const looks = screens?.looks ?? {};
   switch (screen) {
     case "courses":
-      return { screen: "catalog", look: looks.catalog === "explore" ? "explore" : "default", card: screens?.course_card ?? null };
+      return { screen: "catalog", look: looks.catalog === "explore" ? "explore" : looks.catalog === "sheet" ? "sheet" : "default", card: screens?.course_card ?? null };
     case "my_courses":
-      return { screen: "my_courses", look: looks.my_courses === "premium" ? "premium" : "default" };
+      return { screen: "my_courses", look: looks.my_courses === "premium" ? "premium" : looks.my_courses === "sheet" ? "sheet" : "default" };
     case "account": {
       // The cover, tiles and night tops have no drawing yet.
       const header = screens?.account_menu?.header ?? "plain";

@@ -4959,6 +4959,36 @@ export const APP_STRING_NOTES: Record<string, { en?: string; ar: string; tr: str
     ar: "في تسجيل الدخول بالشريط: زر إنشاء حساب جديد.",
     tr: "Şeritli girişte: yeni hesap oluşturma düğmesi.",
   },
+  "258 B The course page's sheet: the label under its length.": {
+    en: "On the course page's sheet: the label under the course's length.",
+    ar: "في ورقة صفحة الكورس: العنوان تحت مدة الكورس.",
+    tr: "Kurs sayfasının sayfasında: kursun süresinin altındaki etiket.",
+  },
+  "258 B The course page's sheet: the label under its rating.": {
+    en: "On the course page's sheet: the label under the course's rating.",
+    ar: "في ورقة صفحة الكورس: العنوان تحت تقييم الكورس.",
+    tr: "Kurs sayfasının sayfasında: kursun puanının altındaki etiket.",
+  },
+  "258 B The ledger lesson: the small line over the lesson's name.": {
+    en: "On the ledger lesson: the small line over the lesson's name.",
+    ar: "في درس الدفتر: السطر الصغير فوق اسم الدرس.",
+    tr: "Defter dersinde: dersin adının üstündeki küçük satır.",
+  },
+  "258 B The ledger lesson: the outlined button that marks the lesson done.": {
+    en: "On the ledger lesson: the outlined button that marks the lesson done.",
+    ar: "في درس الدفتر: الزرار بإطار اللي بيحدد الدرس كمكتمل.",
+    tr: "Defter dersinde: dersi tamamlandı olarak işaretleyen çerçeveli düğme.",
+  },
+  "258 B The contact sheet catalog: the search line's hint.": {
+    en: "On the contact sheet catalog: the search line's hint.",
+    ar: "في كتالوج الورقة المصوّرة: تلميح سطر البحث.",
+    tr: "Temas sayfası kataloğunda: arama satırının ipucu.",
+  },
+  "258 B The contact sheet catalog: the lead course's kicker when it is one of the academy's three with the most students.": {
+    en: "On the contact sheet catalog: the small line over the first course when it's one of the academy's three most chosen.",
+    ar: "في كتالوج الورقة المصوّرة: السطر الصغير فوق أول دورة لما تكون من أكتر ٣ دورات اختيارًا.",
+    tr: "Temas sayfası kataloğunda: ilk kurs akademinin en çok seçilen üç kursundan biriyse üstündeki küçük satır.",
+  },
   "258 The course on its plate: the next lesson.": {
     en: "On the course's plate: the next lesson (\"Next · …\").",
     ar: "على لوح الدورة: الدرس التالي («التالي · …»).",
