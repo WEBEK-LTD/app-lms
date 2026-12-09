@@ -135,7 +135,8 @@ class _OwnFrame extends StatelessWidget {
         (style == SignInLookStyle.photo && photo != null) ||
         style == SignInLookStyle.premium;
     final minimal = style == SignInLookStyle.minimal;
-    final ink = onPhoto ? Colors.white : p.text;
+    final band = style == SignInLookStyle.band;
+    final ink = onPhoto || band ? Colors.white : p.text;
     final heading = Column(
       crossAxisAlignment: minimal
           ? CrossAxisAlignment.center
@@ -164,7 +165,7 @@ class _OwnFrame extends StatelessWidget {
             style: TextStyle(
               fontSize: 15,
               height: 1.5,
-              color: style == SignInLookStyle.premium
+              color: style == SignInLookStyle.premium || band
                   ? Colors.white.withValues(alpha: 0.82)
                   : p.textSecondary,
             ),
@@ -378,6 +379,47 @@ class _OwnFrame extends StatelessWidget {
                 ),
               ),
             ],
+          ),
+        );
+      case SignInLookStyle.band:
+        // 258 The words on a band of the main colour, the form under it.
+        return Scaffold(
+          key: const ValueKey('auth-look-band'),
+          bottomNavigationBar: footer,
+          body: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Container(
+                  key: const ValueKey('auth-look-band-top'),
+                  color: p.primary,
+                  padding: EdgeInsets.fromLTRB(
+                    16,
+                    MediaQuery.paddingOf(context).top + 12,
+                    16,
+                    32,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: AppBackButton(onDark: true, onPressed: onBack),
+                      ),
+                      const SizedBox(height: 28),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        child: heading,
+                      ),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+                  child: form,
+                ),
+              ],
+            ),
           ),
         );
       case SignInLookStyle.minimal:

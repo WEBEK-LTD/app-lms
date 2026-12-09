@@ -120,6 +120,7 @@ const STYLE_WORDS: Record<SignInStyle, { label: DashKey; hint: DashKey }> = {
   card: { label: "studio.styleCard", hint: "studio.styleCardHint" },
   minimal: { label: "studio.styleMinimal", hint: "studio.styleMinimalHint" },
   premium: { label: "studio.stylePremium", hint: "studio.stylePremiumHint" },
+  band: { label: "studio.styleBand", hint: "studio.styleBandHint" },
 };
 
 type Entry = AccountMenuEntry & { uid: string };
@@ -222,7 +223,7 @@ export function ScreensEditor({
 
   const screens: StudioScreens = useMemo(
     () => ({
-      sign_in: { ...look, title: clean(look.title), subtitle: clean(look.subtitle) },
+      sign_in: { ...look, title: clean(look.title), subtitle: clean(look.subtitle), ...(look.note ? { note: clean(look.note) } : {}), ...(look.email_label ? { email_label: clean(look.email_label) } : {}), ...(look.register_url?.trim() ? { register_url: look.register_url.trim() } : { register_url: null }) },
       account_menu: {
         header,
         ...(header === "night" && accent.toUpperCase() !== NIGHT_GOLD ? { accent: accent.toUpperCase() } : {}),
@@ -433,6 +434,65 @@ export function ScreensEditor({
               </div>
             ))}
           </div>
+          {/* 258 The band: a line under the form, and the page's colours under the band. */}
+          {look.style === "band" ? (
+            <div className="flex flex-col gap-3" data-sign-in-band-fields="">
+              <span className="text-[15px] font-bold">{t("studio.bandNote")}</span>
+              <span className="text-sm text-muted">{t("studio.bandNoteHint")}</span>
+              {languages.map((l) => (
+                <label key={l.code} className="flex flex-col gap-1 text-sm">
+                  <span className="font-semibold">{t("studio.bandNoteIn", { language: l.name })}</span>
+                  <input
+                    className="h-11 rounded-[10px] border border-line-strong px-3"
+                    maxLength={SCREEN_LIMITS.subtitle}
+                    value={look.note?.[l.code] ?? ""}
+                    onChange={(e) => setLook((v) => ({ ...v, note: { ...(v.note ?? {}), [l.code]: e.target.value } }))}
+                  />
+                </label>
+              ))}
+              {/* 258 The first field's name, and the page Create account opens. */}
+              <span className="text-[15px] font-bold">{t("studio.bandEmailLabel")}</span>
+              <span className="text-sm text-muted">{t("studio.bandEmailLabelHint")}</span>
+              {languages.map((l) => (
+                <label key={`email-${l.code}`} className="flex flex-col gap-1 text-sm">
+                  <span className="font-semibold">{t("studio.bandNoteIn", { language: l.name })}</span>
+                  <input
+                    className="h-11 rounded-[10px] border border-line-strong px-3"
+                    maxLength={SCREEN_LIMITS.label}
+                    value={look.email_label?.[l.code] ?? ""}
+                    onChange={(e) => setLook((v) => ({ ...v, email_label: { ...(v.email_label ?? {}), [l.code]: e.target.value } }))}
+                    data-band-email-label={l.code}
+                  />
+                </label>
+              ))}
+              <label className="flex flex-col gap-1 text-sm">
+                <span className="text-[15px] font-bold">{t("studio.bandRegister")}</span>
+                <span className="text-sm text-muted">{t("studio.bandRegisterHint")}</span>
+                <input
+                  type="url"
+                  dir="ltr"
+                  placeholder="https://"
+                  className="h-11 rounded-[10px] border border-line-strong px-3"
+                  value={look.register_url ?? ""}
+                  onChange={(e) => setLook((v) => ({ ...v, register_url: e.target.value }))}
+                  data-band-register=""
+                />
+              </label>
+              <div className="flex flex-wrap gap-4">
+                {(["background", "dark_background", "accent", "dark_accent"] as const).map((key) => (
+                  <label key={key} className="flex items-center gap-2 text-sm">
+                    <span className="font-semibold">{t(key === "background" ? "studio.bandPage" : key === "dark_background" ? "studio.bandPageDark" : key === "accent" ? "studio.bandLinks" : "studio.bandLinksDark")}</span>
+                    <input type="color" value={look[key] ?? (key === "background" ? "#FFFFFF" : key === "dark_background" ? "#14121F" : "#2F6EA3")} onChange={(e) => setLook((v) => ({ ...v, [key]: e.target.value.toUpperCase() }))} className="h-8 w-11 cursor-pointer rounded-md border border-line-strong bg-white p-0.5" />
+                    {look[key] ? (
+                      <button type="button" onClick={() => setLook((v) => ({ ...v, [key]: null }))} className="rounded-md border border-line-strong bg-white px-2 py-0.5 text-xs">
+                        {t("studio.liveLookAccentReset")}
+                      </button>
+                    ) : null}
+                  </label>
+                ))}
+              </div>
+            </div>
+          ) : null}
           <label className="flex cursor-pointer items-center gap-2.5 text-[15px]">
             <input type="checkbox" checked={look.show_logo} onChange={(e) => setLook((l) => ({ ...l, show_logo: e.target.checked }))} className="h-4 w-4 accent-midnight" />
             {t("studio.showLogo")}

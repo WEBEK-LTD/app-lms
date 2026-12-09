@@ -20947,6 +20947,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 member} other{{count} members}}'**
   String communityMembers(int count);
+
+  /// 258 The course on its plate: the next lesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Next · {title}'**
+  String learningNextShort(String title);
+
+  /// 258 The course on its plate: how many of its lessons are done.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String learningDoneOf(int done, int total);
+
+  /// 258 The course on its plate: its button, when the element has no words of its own.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get learningResumeShort;
+
+  /// 258 The masthead header before noon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning, {name}'**
+  String mastheadMorning(String name);
+
+  /// 258 The masthead header from noon to six.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon, {name}'**
+  String mastheadAfternoon(String name);
+
+  /// 258 The masthead header from six.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening, {name}'**
+  String mastheadEvening(String name);
+
+  /// 258 The masthead header for someone without a first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get mastheadWelcome;
+
+  /// 258 The band sign-in: shows the password typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get bandShow;
+
+  /// 258 The band sign-in: hides the password again.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get bandHide;
+
+  /// 258 The band sign-in: the link to set a new password.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get bandForgot;
+
+  /// 258 The band sign-in: the button to make a new account.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get bandCreate;
 }
 
 class _AppLocalizationsDelegate

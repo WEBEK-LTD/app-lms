@@ -16,6 +16,7 @@ import '../coursework/coursework_providers.dart';
 import '../data/lms_providers.dart';
 import '../learning/learning_providers.dart';
 import '../navigation.dart';
+import 'learning_panel.dart';
 import 'learning_ring.dart';
 import '../../shared/pages/content_blocks.dart' show pageClockProvider;
 import '../../../core/format/text_case.dart';
@@ -75,7 +76,24 @@ class StudioLearningCard extends ConsumerWidget {
     this.style = StudioLearningStyle.card,
     this.days = StudioLearningDays.none,
     this.ownPicture = false,
+    this.plate,
+    this.button,
+    this.accent,
+    this.tint,
+    this.idle,
   });
+
+  /// 258 The element's own background, under a panel's ring.
+  final Color? plate;
+
+  /// 258 The panel's button words (the element's `text`), and its accent
+  /// and stub colours.
+  final String? button;
+  final Color? accent;
+  final Color? tint;
+
+  /// 258 The ticket's dot before the class starts.
+  final Color? idle;
 
   /// 130.18 The week's days under a streak.
   final StudioLearningDays days;
@@ -108,6 +126,34 @@ class StudioLearningCard extends ConsumerWidget {
     if (style == StudioLearningStyle.ring &&
         section == StudioLearningSection.continueCourse) {
       return RingContinueCard(course: _taking(ref)!, color: color, dark: dark);
+    }
+    // 258 The panel: the course on a plate, the live class as a ticket; its
+    // other cards as on a photo.
+    if (style == StudioLearningStyle.panel) {
+      switch (section) {
+        case StudioLearningSection.continueCourse:
+          return PanelContinueCard(
+            course: _taking(ref)!,
+            color: color,
+            plate: plate,
+            kicker: title,
+            button: button,
+            accent: accent,
+          );
+        case StudioLearningSection.live:
+          return PanelLiveCard(
+            live: _nextLive(ref)!,
+            now: ref.watch(pageClockProvider)(),
+            color: color,
+            kicker: title,
+            accent: accent,
+            tint: tint,
+            idle: idle,
+          );
+        case StudioLearningSection.streak:
+        case StudioLearningSection.week:
+          break;
+      }
     }
     if (style != StudioLearningStyle.card) {
       switch (section) {

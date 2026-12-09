@@ -60,7 +60,8 @@ describe("124.6 the premium academy in App setup", () => {
   it("is offered to a Studio academy only: not to a regular academy, an academy of many teachers or another kind", async () => {
     const studio = await project("academy");
     // 130.17 130.18 Ufuq Academy's Signature looks too, first.
-    expect(projectTemplatesFor(studio).map((t) => t.id)).toEqual(["premium_academy_signature_a", "premium_academy_signature_b", "academy_premium"]);
+    // 258 And Bedo Pro's.
+    expect(projectTemplatesFor(studio).map((t) => t.id)).toEqual(["premium_academy_signature_a", "premium_academy_signature_b", "academy_premium", "bedo_pro"]);
     expect(projectTemplateOf(studio, "studio-academy_premium")?.id).toBe("academy_premium");
     expect(projectDesignId("academy_premium")).toBe("studio-academy_premium");
     expect(projectTemplatePicture(TEMPLATE)).toBe("/screens/premium-home.png");

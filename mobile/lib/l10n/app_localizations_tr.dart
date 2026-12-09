@@ -12967,4 +12967,47 @@ class AppLocalizationsTr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String learningNextShort(String title) {
+    return 'Sıradaki · $title';
+  }
+
+  @override
+  String learningDoneOf(int done, int total) {
+    return '$total dersten $done tamamlandı';
+  }
+
+  @override
+  String get learningResumeShort => 'Devam et';
+
+  @override
+  String mastheadMorning(String name) {
+    return 'Günaydın, $name';
+  }
+
+  @override
+  String mastheadAfternoon(String name) {
+    return 'İyi günler, $name';
+  }
+
+  @override
+  String mastheadEvening(String name) {
+    return 'İyi akşamlar, $name';
+  }
+
+  @override
+  String get mastheadWelcome => 'Hoş geldin';
+
+  @override
+  String get bandShow => 'Göster';
+
+  @override
+  String get bandHide => 'Gizle';
+
+  @override
+  String get bandForgot => 'Şifreni mi unuttun?';
+
+  @override
+  String get bandCreate => 'Hesap oluştur';
 }

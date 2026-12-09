@@ -19,7 +19,7 @@ import { parseCheckoutLook, type CheckoutLook } from "./checkout-look";
  */
 
 /** 123 `premium`: the premium academy's, the welcome large over the photo (or the app's colours) and the form on a card at the foot. */
-export const SIGN_IN_STYLES = ["classic", "photo", "card", "minimal", "premium"] as const;
+export const SIGN_IN_STYLES = ["classic", "photo", "card", "minimal", "premium", "band"] as const;
 export type SignInStyle = (typeof SIGN_IN_STYLES)[number];
 
 /** Per language code (en, ar, tr, …): the owner's words. */
@@ -33,6 +33,18 @@ export interface SignInLook {
   title: ScreenTexts;
   subtitle: ScreenTexts;
   show_logo: boolean;
+  /** 258 For `band`: a line with an info icon under the form, per language; missing, none. */
+  note?: ScreenTexts;
+  /** 258 For `band`: the page under the band, by day and by night; missing, the app's. */
+  background?: string | null;
+  dark_background?: string | null;
+  /** 258 For `band`: its links (Show, Forgot password?), by day and by night; missing, the app's link colour. */
+  accent?: string | null;
+  dark_accent?: string | null;
+  /** 258 For `band`: the first field's name, per language (e.g. "Email or username"); missing, the app's "Email address". With it, a username is taken too where sign-in is by password. */
+  email_label?: ScreenTexts;
+  /** 258 For `band`: the site's registration page; set, an outlined "Create account" under the button opens it in the app with the site's header and footer hidden. Missing, no button. */
+  register_url?: string | null;
 }
 
 /**
@@ -173,7 +185,9 @@ export type ScreenLooks = Partial<{ [K in ScreenLookKey]: (typeof SCREEN_LOOKS)[
  * default; the colours follow the project's main and second colours unless
  * changed here. The app keeps it and shows it from its next start.
  */
-export const LAUNCH_LOOKS = ["signature", "cinema", "aurora", "editorial", "monogram"] as const;
+// 258 `crest` (Bedo Pro's): the logo large as it is, the app's name in spaced capitals, the subtitle, a short line
+// filling in the second colour, the title quietly at the foot, a crest's fine lines in a corner.
+export const LAUNCH_LOOKS = ["signature", "cinema", "aurora", "editorial", "monogram", "crest"] as const;
 export type LaunchStyle = (typeof LAUNCH_LOOKS)[number];
 export const LAUNCH_BACKGROUNDS = ["color", "gradient", "photo"] as const;
 export type LaunchBackgroundType = (typeof LAUNCH_BACKGROUNDS)[number];
@@ -191,8 +205,8 @@ export const LAUNCH_THEMES = ["system", "light", "dark"] as const;
 export type LaunchTheme = (typeof LAUNCH_THEMES)[number];
 
 /** Each look's own loading sign and background. */
-export const LAUNCH_DEFAULT_LOADER: Record<LaunchStyle, LaunchLoader> = { signature: "bar", cinema: "bar", aurora: "dots", editorial: "steps", monogram: "ring" };
-export const LAUNCH_DEFAULT_BACKGROUND: Record<LaunchStyle, LaunchBackgroundType> = { signature: "color", cinema: "photo", aurora: "color", editorial: "photo", monogram: "color" };
+export const LAUNCH_DEFAULT_LOADER: Record<LaunchStyle, LaunchLoader> = { signature: "bar", cinema: "bar", aurora: "dots", editorial: "steps", monogram: "ring", crest: "bar" };
+export const LAUNCH_DEFAULT_BACKGROUND: Record<LaunchStyle, LaunchBackgroundType> = { signature: "color", cinema: "photo", aurora: "color", editorial: "photo", monogram: "color", crest: "color" };
 /** How dark a photo is made under the words, in light and in dark (0 to 80 %). */
 export const LAUNCH_DEFAULT_OVERLAY: Record<LaunchStyle, { light: number; dark: number }> = {
   signature: { light: 40, dark: 55 },
@@ -200,6 +214,7 @@ export const LAUNCH_DEFAULT_OVERLAY: Record<LaunchStyle, { light: number; dark: 
   aurora: { light: 35, dark: 50 },
   editorial: { light: 0, dark: 28 },
   monogram: { light: 45, dark: 60 },
+  crest: { light: 40, dark: 55 },
 };
 export const LAUNCH_LIMITS = { title: 40, subtitle: 80, overlay: 80 } as const;
 
@@ -382,6 +397,19 @@ export function parseStudioScreens(input: unknown): { screens: StudioScreens; pr
       subtitle: texts(s.subtitle, SCREEN_LIMITS.subtitle, problems, "The line under the welcome"),
       show_logo: s.show_logo !== false,
     };
+    // 258 The band's line under the form and its page colours.
+    const note = texts(s.note, SCREEN_LIMITS.subtitle, problems, "The line under the form");
+    if (Object.keys(note).length) screens.sign_in.note = note;
+    // 258 The band's first field's name and its Create account page.
+    const emailLabel = texts(s.email_label, SCREEN_LIMITS.label, problems, "The first field's name");
+    if (Object.keys(emailLabel).length) screens.sign_in.email_label = emailLabel;
+    const register = httpsUrl(s.register_url);
+    if (s.register_url && !register) problems.push("The Create account page's address isn't one the app can open.");
+    if (register) screens.sign_in.register_url = register;
+    for (const key of ["background", "dark_background", "accent", "dark_accent"] as const) {
+      const colour = hexOrNull(s[key], problems);
+      if (colour) screens.sign_in[key] = colour;
+    }
   }
 
   const m = v.account_menu && typeof v.account_menu === "object" ? (v.account_menu as Record<string, unknown>) : null;

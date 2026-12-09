@@ -28,7 +28,9 @@ Map<String, String> _texts(Object? value) => {
 
 /// 123 `premium`: the premium academy's, the owner's words large over the
 /// photo (or the app's colours) and the form on a card at the foot.
-enum SignInLookStyle { classic, photo, card, minimal, premium }
+/// 258 `band`: the words in white on a band of the app's main colour across
+/// the top, the form under it on the page.
+enum SignInLookStyle { classic, photo, card, minimal, premium, band }
 
 class SignInLook {
   const SignInLook({
@@ -37,6 +39,13 @@ class SignInLook {
     this.title = const {},
     this.subtitle = const {},
     this.showLogo = true,
+    this.note = const {},
+    this.background,
+    this.darkBackground,
+    this.accent,
+    this.darkAccent,
+    this.emailLabel = const {},
+    this.registerUrl,
   });
 
   factory SignInLook.fromJson(Json json) {
@@ -56,8 +65,37 @@ class SignInLook {
       title: _texts(json['title']),
       subtitle: _texts(json['subtitle']),
       showLogo: json['show_logo'] != false,
+      note: _texts(json['note']),
+      background: optString(json, 'background'),
+      darkBackground: optString(json, 'dark_background'),
+      accent: optString(json, 'accent'),
+      darkAccent: optString(json, 'dark_accent'),
+      emailLabel: _texts(json['email_label']),
+      registerUrl: _https(optString(json, 'register_url')),
     );
   }
+
+  static String? _https(String? url) =>
+      url != null && url.startsWith('https://') ? url : null;
+
+  /// 258 For `band`: the first field's name, per language; set, a username
+  /// is taken too where sign-in is by password.
+  final Map<String, String> emailLabel;
+
+  /// 258 For `band`: the site's registration page, opened in the app with
+  /// the site's header and footer hidden by an outlined Create account.
+  final String? registerUrl;
+
+  /// 258 For `band`: a line with an info icon under the form, per language.
+  final Map<String, String> note;
+
+  /// 258 For `band`: the page under the band, by day and by night.
+  final String? background;
+  final String? darkBackground;
+
+  /// 258 For `band`: its links, by day and by night.
+  final String? accent;
+  final String? darkAccent;
 
   final SignInLookStyle style;
   final String? imageUrl;

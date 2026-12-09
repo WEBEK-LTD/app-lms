@@ -13088,4 +13088,47 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String learningNextShort(String title) {
+    return 'Next · $title';
+  }
+
+  @override
+  String learningDoneOf(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String get learningResumeShort => 'Resume';
+
+  @override
+  String mastheadMorning(String name) {
+    return 'Good morning, $name';
+  }
+
+  @override
+  String mastheadAfternoon(String name) {
+    return 'Good afternoon, $name';
+  }
+
+  @override
+  String mastheadEvening(String name) {
+    return 'Good evening, $name';
+  }
+
+  @override
+  String get mastheadWelcome => 'Welcome';
+
+  @override
+  String get bandShow => 'Show';
+
+  @override
+  String get bandHide => 'Hide';
+
+  @override
+  String get bandForgot => 'Forgot password?';
+
+  @override
+  String get bandCreate => 'Create account';
 }

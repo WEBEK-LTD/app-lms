@@ -1297,9 +1297,16 @@ class Block_Resolver {
 		}
 		// 130.20 Premium chrome: the header's premium style, the line under its title, its photo and whether it collapses.
 		// 131.21 And Leqaa's `petal`, for every app.
-		if ( in_array( $raw['style'] ?? null, array( 'large', 'glass', 'photo', 'brand', 'search', 'petal' ), true ) ) {
+		// 258 And Bedo Pro's `masthead`, with its date's colour by day and by night.
+		if ( in_array( $raw['style'] ?? null, array( 'large', 'glass', 'photo', 'brand', 'search', 'petal', 'masthead' ), true ) ) {
 			$header['style'] = $raw['style'];
-			$subtitle        = self::text( $raw['subtitle'] ?? null );
+			foreach ( array( 'accent', 'dark_accent' ) as $field ) {
+				$colour = self::hex( $raw[ $field ] ?? null );
+				if ( null !== $colour ) {
+					$header[ $field ] = $colour;
+				}
+			}
+			$subtitle = self::text( $raw['subtitle'] ?? null );
 			if ( null !== $subtitle ) {
 				$header['subtitle'] = mb_substr( $subtitle, 0, 80 );
 			}
@@ -1385,7 +1392,7 @@ class Block_Resolver {
 			'cross'         => array( 'start', 'center', 'end', 'stretch' ),
 			'self_align'    => array( 'start', 'center', 'end', 'stretch' ),
 			'pin'           => array( 'none', 'top', 'bottom' ),
-			'shadow'        => array( 'none', 'light', 'medium', 'strong' ),
+			'shadow'        => array( 'none', 'light', 'medium', 'strong', 'soft' ),
 			'text_align'    => array( 'start', 'center', 'end' ),
 			'fit'           => array( 'cover', 'contain' ),
 			'icon_position' => array( 'start', 'end' ),
@@ -1416,7 +1423,8 @@ class Block_Resolver {
 			}
 		}
 		// 129.1 A slider's slow zoom over its photos.
-		foreach ( array( 'autoplay', 'dots', 'ken_burns' ) as $field ) {
+		// 258 And an icon that turns round right to left.
+		foreach ( array( 'autoplay', 'dots', 'ken_burns', 'mirror' ) as $field ) {
 			if ( isset( $raw[ $field ] ) && is_bool( $raw[ $field ] ) ) {
 				$node[ $field ] = $raw[ $field ];
 			}
@@ -1527,13 +1535,20 @@ class Block_Resolver {
 				$node['learning'] = array( 'section' => $section );
 				// 128.8 On a photo, as the approved academy home draws them; 130.18 in a gold ring.
 				$style = $raw['learning']['style'] ?? null;
-				if ( in_array( $style, array( 'photo', 'ring' ), true ) ) {
+				if ( in_array( $style, array( 'photo', 'ring', 'panel' ), true ) ) {
 					$node['learning']['style'] = $style;
 				}
 				// 130.18 This week's days under a streak.
 				$days = $raw['learning']['days'] ?? null;
 				if ( in_array( $days, array( 'letters', 'pills' ), true ) ) {
 					$node['learning']['days'] = $days;
+				}
+				// 258 The plate's kicker and the ticket's day, and the ticket's stub, by day and by night.
+				foreach ( array( 'accent', 'dark_accent', 'tint', 'dark_tint', 'idle', 'dark_idle' ) as $field ) {
+					$colour = self::hex( $raw['learning'][ $field ] ?? null );
+					if ( null !== $colour ) {
+						$node['learning'][ $field ] = $colour;
+					}
 				}
 				break;
 			case 'live_status':

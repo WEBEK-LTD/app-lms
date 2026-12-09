@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Studio_Screens {
 
-	const SIGN_IN_STYLES = array( 'classic', 'photo', 'card', 'minimal', 'premium' );
+	const SIGN_IN_STYLES = array( 'classic', 'photo', 'card', 'minimal', 'premium', 'band' );
 	const HEADERS        = array( 'plain', 'card', 'cover', 'tiles', 'night', 'academy' );
 	const LOOKS          = array(
 		'catalog'    => 'explore',
@@ -31,7 +31,7 @@ class Studio_Screens {
 	// 131.25 The store's checkout looks.
 	const CHECKOUT_LOOKS = array( 'gift' );
 	const SYSTEM_SCREENS = array( 'account', 'settings', 'notifications', 'language', 'edit_profile', 'help', 'lists', 'sign_in', 'code', 'states' );
-	const LAUNCH_LOOKS   = array( 'signature', 'cinema', 'aurora', 'editorial', 'monogram' );
+	const LAUNCH_LOOKS   = array( 'signature', 'cinema', 'aurora', 'editorial', 'monogram', 'crest' );
 	// 130.52 Studio's course screens: the looks, and each screen's options the app knows.
 	const COURSE_LOOKS   = array( 'cinema', 'ring', 'index', 'on_air' );
 	const COURSE_OPTIONS = array(
@@ -64,6 +64,7 @@ class Studio_Screens {
 		'aurora'    => 'dots',
 		'editorial' => 'steps',
 		'monogram'  => 'ring',
+		'crest'     => 'bar',
 	);
 	const ITEMS          = array( 'orders', 'points', 'certificates', 'memberships', 'quiz_results', 'live_classes', 'learning_paths', 'achievements', 'wishlist', 'downloads', 'my_courses', 'restaurant', 'teachers', 'teacher', 'teach', 'shipments', 'food_orders', 'rides', 'chat', 'notifications', 'settings', 'help', 'privacy', 'terms', 'link' );
 
@@ -354,13 +355,34 @@ class Studio_Screens {
 		if ( ! in_array( $raw['style'] ?? null, self::SIGN_IN_STYLES, true ) ) {
 			return null;
 		}
-		return array(
+		$look = array(
 			'style'     => $raw['style'],
 			'image_url' => self::url( $raw['image_url'] ?? null ),
 			'title'     => self::texts( $raw['title'] ?? null, 60 ),
 			'subtitle'  => self::texts( $raw['subtitle'] ?? null, 140 ),
 			'show_logo' => false !== ( $raw['show_logo'] ?? true ),
 		);
+		// 258 The band's line under the form and its page colours, when set.
+		$note = self::texts( $raw['note'] ?? null, 140 );
+		if ( is_array( $note ) ) {
+			$look['note'] = $note;
+		}
+		foreach ( array( 'background', 'dark_background', 'accent', 'dark_accent' ) as $field ) {
+			$colour = self::hex( $raw[ $field ] ?? null );
+			if ( null !== $colour ) {
+				$look[ $field ] = $colour;
+			}
+		}
+		// 258 The band's first field's name and the page Create account opens.
+		$email_label = self::texts( $raw['email_label'] ?? null, 40 );
+		if ( is_array( $email_label ) ) {
+			$look['email_label'] = $email_label;
+		}
+		$register = self::url( $raw['register_url'] ?? null );
+		if ( null !== $register ) {
+			$look['register_url'] = $register;
+		}
+		return $look;
 	}
 
 	/**

@@ -3472,5 +3472,16 @@
   "noNotificationsMessageCommunity": "Topluluktan yanıtlar, cevaplar, mesajlar ve haberler burada görünecek.",
   "communityAnswers": "{count, plural, =0{Yanıt yok} other{{count} yanıt}}",
   "communityComments": "{count, plural, =0{Yorum yok} other{{count} yorum}}",
-  "communityMembers": "{count, plural, other{{count} üye}}"
+  "communityMembers": "{count, plural, other{{count} üye}}",
+  "learningNextShort": "Sıradaki · {title}",
+  "learningDoneOf": "{total} dersten {done} tamamlandı",
+  "learningResumeShort": "Devam et",
+  "mastheadMorning": "Günaydın, {name}",
+  "mastheadAfternoon": "İyi günler, {name}",
+  "mastheadEvening": "İyi akşamlar, {name}",
+  "mastheadWelcome": "Hoş geldin",
+  "bandShow": "Göster",
+  "bandHide": "Gizle",
+  "bandForgot": "Şifreni mi unuttun?",
+  "bandCreate": "Hesap oluştur"
 }

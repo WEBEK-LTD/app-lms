@@ -22,6 +22,7 @@ import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/widgets/buttons.dart';
+import '../../../core/web/web_page_screen.dart';
 import '../../../core/widgets/common.dart';
 import 'country_codes.dart';
 import 'otp_screen.dart';
@@ -46,6 +47,8 @@ class SignInScreen extends ConsumerStatefulWidget {
 }
 
 class _SignInScreenState extends ConsumerState<SignInScreen> {
+  // 258 The band sign-in's password, shown while asked.
+  bool _showPassword = false;
   final _phone = TextEditingController();
   final _email = TextEditingController();
   final _password = TextEditingController();
@@ -184,6 +187,16 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     PasswordWay.username => _usernamePattern.hasMatch(_username.text.trim()),
   };
 
+  /// 258 The band with its own name for the first field ("Email or
+  /// username"): with a password, a username is taken too (the site's
+  /// sign-in takes either).
+  bool get _usernameToo {
+    final look = ref.read(appConfigProvider).screens?.signIn;
+    if (!_byPassword || look?.style != SignInLookStyle.band) return false;
+    final language = Localizations.localeOf(context).languageCode;
+    return (textFor(look!.emailLabel, language) ?? '').isNotEmpty;
+  }
+
   bool get _byPassword =>
       _method == SignInMethod.email &&
       ref.read(appConfigProvider).auth.emailSignIn == EmailSignIn.password;
@@ -194,7 +207,9 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
           SignInMethod.phone =>
             nationalNumber(_phone.text, _dialCode).length >= 6,
           SignInMethod.email =>
-            _emailPattern.hasMatch(_email.text.trim()) &&
+            (_emailPattern.hasMatch(_email.text.trim()) ||
+                    (_usernameToo &&
+                        _usernamePattern.hasMatch(_email.text.trim()))) &&
                 (!_byPassword || _password.text.isNotEmpty),
         };
 
@@ -421,15 +436,39 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     final p = context.palette;
     final config = ref.read(appConfigProvider);
     final resetUrl = config.auth.passwordResetUrl;
-    final label = TextStyle(
-      fontSize: 14,
-      fontWeight: FontWeight.w600,
-      color: p.text,
-    );
+    // 258 The band: the fields as lines with their names small over them,
+    // nothing inside them, the password's Show, a short Forgot password?.
+    final band = config.screens?.signIn?.style == SignInLookStyle.band;
+    final own = config.screens?.signIn;
+    final linkColour =
+        parseHexColor(
+          Theme.of(context).brightness == Brightness.dark
+              ? (own?.darkAccent ?? own?.accent)
+              : own?.accent,
+        ) ??
+        Theme.of(context).colorScheme.tertiary;
+    final label = band
+        ? TextStyle(
+            fontSize: 13,
+            height: 1.45,
+            fontWeight: FontWeight.w700,
+            color: p.textSecondary,
+          )
+        : TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: p.text);
+    final language = Localizations.localeOf(context).languageCode;
+    final ownName = band && own != null
+        ? textFor(own.emailLabel, language)
+        : null;
     return [
-      Text(context.l10n.emailAddress, style: label),
+      Text(
+        ownName != null && ownName.isNotEmpty
+            ? ownName
+            : context.l10n.emailAddress,
+        style: label,
+      ),
       const SizedBox(height: 10),
       TextField(
+        key: const ValueKey('sign-in-email'),
         controller: _email,
         keyboardType: TextInputType.emailAddress,
         textInputAction: _byPassword
@@ -437,10 +476,14 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
             : TextInputAction.send,
         autocorrect: false,
         textDirection: TextDirection.ltr,
-        autofillHints: const [AutofillHints.email],
+        autofillHints: _usernameToo
+            ? const [AutofillHints.email, AutofillHints.username]
+            : const [AutofillHints.email],
         inputFormatters: [LengthLimitingTextInputFormatter(191)],
         style: TextStyle(fontSize: 17, color: p.text),
-        decoration: InputDecoration(hintText: context.l10n.emailAddress),
+        decoration: InputDecoration(
+          hintText: band ? null : context.l10n.emailAddress,
+        ),
         onChanged: (_) => setState(() => _error = null),
         onSubmitted: (_) => _byPassword ? null : _submit(),
       ),
@@ -450,13 +493,32 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
         const SizedBox(height: 10),
         TextField(
           controller: _password,
-          obscureText: true,
+          obscureText: !(band && _showPassword),
           textInputAction: TextInputAction.done,
           autocorrect: false,
           enableSuggestions: false,
           autofillHints: const [AutofillHints.password],
           style: TextStyle(fontSize: 17, color: p.text),
-          decoration: InputDecoration(hintText: context.l10n.password),
+          decoration: InputDecoration(
+            hintText: band ? null : context.l10n.password,
+            suffixIcon: band
+                ? TextButton(
+                    key: const ValueKey('sign-in-band-show'),
+                    onPressed: () =>
+                        setState(() => _showPassword = !_showPassword),
+                    child: Text(
+                      _showPassword
+                          ? context.l10n.bandHide
+                          : context.l10n.bandShow,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: linkColour,
+                      ),
+                    ),
+                  )
+                : null,
+          ),
           onChanged: (_) => setState(() => _error = null),
           onSubmitted: (_) => _submit(),
         ),
@@ -465,7 +527,16 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
             alignment: AlignmentDirectional.centerEnd,
             child: TextButton(
               onPressed: () => openExternal(resetUrl),
-              child: Text(context.l10n.forgotPassword),
+              child: band
+                  ? Text(
+                      context.l10n.bandForgot,
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w700,
+                        color: linkColour,
+                      ),
+                    )
+                  : Text(context.l10n.forgotPassword),
             ),
           ),
       ],
@@ -648,16 +719,43 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       if (_error != null) ...[const SizedBox(height: 10), InlineError(_error!)],
       const SizedBox(height: 32),
       PrimaryButton(
-        label: _byPassword || _passwordMode
+        // 258 The band: "Continue →", as the academy's app.
+        label: style == SignInLookStyle.band
+            ? context.l10n.continueAction
+            : _byPassword || _passwordMode
             ? context.l10n.signIn
             : context.l10n.sendCode,
+        // Pointing onwards as the academy's app draws it, in Arabic too.
+        trailingIcon: style != SignInLookStyle.band
+            ? null
+            : Directionality.of(context) == TextDirection.rtl
+            ? Symbols.arrow_back_rounded
+            : Symbols.arrow_forward_rounded,
         loading: _sending,
         onPressed: _valid && !previewBlocked ? _submit : null,
       ),
+      // 258 The band's outlined Create account: the owner's registration
+      // page in the app, the site's header and footer hidden.
+      if (style == SignInLookStyle.band && look?.registerUrl != null) ...[
+        const SizedBox(height: 12),
+        _BandOutlined(
+          key: const ValueKey('sign-in-band-register'),
+          label: context.l10n.bandCreate,
+          onTap: () => context.push(
+            Paths.web,
+            extra: WebPageArgs(
+              url: look!.registerUrl!,
+              title: '',
+              look: const WebPageLook(hideHeader: true, hideFooter: true),
+            ),
+          ),
+        ),
+      ],
       // 118 With passwords: creating an account, or back to signing in.
       // 160 A code instead of a password is never offered: the ways above
       // are each what the owner chose for them.
-      if (passwords != null) ...[
+      if (passwords != null &&
+          !(style == SignInLookStyle.band && look?.registerUrl != null)) ...[
         const SizedBox(height: 12),
         if (_creating)
           TextButton(
@@ -681,7 +779,31 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
             ],
           ),
       ],
-      if (passwords == null || !config.auth.signupAllowed) ...[
+      // 258 The band's own line under the form, with an info icon.
+      if (style == SignInLookStyle.band &&
+          look != null &&
+          (textFor(look.note, language) ?? '').isNotEmpty) ...[
+        const SizedBox(height: 28),
+        Row(
+          key: const ValueKey('sign-in-band-note'),
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            AppIcon(Symbols.info_rounded, size: 18, color: p.textTertiary),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                textFor(look.note, language)!,
+                style: TextStyle(
+                  fontSize: 13,
+                  height: 1.45,
+                  fontWeight: FontWeight.w500,
+                  color: p.textSecondary,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ] else if (passwords == null || !config.auth.signupAllowed) ...[
         const SizedBox(height: 32),
         Text(
           _byPassword
@@ -740,6 +862,26 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       );
     }
     // ——— end 130.24 ———
+    // 258 The band: the back button, the words and the logo in white on the
+    // main colour across the top, the form under it.
+    if (style == SignInLookStyle.band) {
+      final dark = Theme.of(context).brightness == Brightness.dark;
+      return Scaffold(
+        // 258 The page under the band in the owner's colour.
+        backgroundColor: parseHexColor(
+          dark ? (look?.darkBackground ?? look?.background) : look?.background,
+        ),
+        body: _band(
+          context,
+          logo: logo,
+          showLogo: showLogo,
+          title: ownTitle ?? context.l10n.welcome,
+          subtitle: introLine,
+          back: canGoBack,
+          children: [...preview, ...fields],
+        ),
+      );
+    }
     final formChildren = [...intro, ...preview, ...fields];
     return Scaffold(
       body: _framed(context, style, look?.imageUrl, formChildren),
@@ -1116,6 +1258,152 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
 
   /// 118.3 The form as the look lays it out: on the page (classic,
   /// minimal), in a panel over a full-screen photo, or in a card under one.
+  /// 258 Sign-in's `band` style (Studio › Screens): the owner's words in
+  /// white on a band of the app's main colour, the logo at its end, the
+  /// form on the page under it.
+  Widget _band(
+    BuildContext context, {
+    required String? logo,
+    required bool showLogo,
+    required String title,
+    required String subtitle,
+    required bool back,
+    required List<Widget> children,
+  }) {
+    final p = context.palette;
+    final config = ref.watch(appConfigProvider);
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
+    // The page at least the screen's height, so the form's foot (the terms)
+    // sits at the bottom as on the other looks.
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: IntrinsicHeight(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Container(
+                  key: const ValueKey('sign-in-band'),
+                  color: p.primary,
+                  padding: EdgeInsets.fromLTRB(
+                    20,
+                    MediaQuery.paddingOf(context).top + 8,
+                    20,
+                    32,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 36),
+                        child: Row(
+                          children: [
+                            if (back)
+                              _BandBack(
+                                onTap: () => context.canPop()
+                                    ? context.pop()
+                                    : context.go(Paths.home),
+                              ),
+                            const Spacer(),
+                            if (showLogo)
+                              logo != null
+                                  ? AppNetworkImage(
+                                      key: const ValueKey('sign-in-band-logo'),
+                                      url: logo,
+                                      height: 34,
+                                      fit: BoxFit.contain,
+                                      clearPlaceholder: true,
+                                    )
+                                  : SizedBox(
+                                      height: 34,
+                                      child: SignInLogo(
+                                        url: logo,
+                                        name: config.site.name,
+                                      ),
+                                    ),
+                          ],
+                        ),
+                      ),
+                      Semantics(
+                        header: true,
+                        child: Text(
+                          title,
+                          style: TextStyle(
+                            fontSize: 42,
+                            height: arabic ? 1.3 : 1.02,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: arabic ? 0 : -1.7,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        subtitle,
+                        style: TextStyle(
+                          fontSize: 15,
+                          height: arabic ? 1.7 : 1.55,
+                          letterSpacing: arabic ? 0 : -0.05,
+                          color: Colors.white.withValues(alpha: 0.72),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+                    // The form as a ledger: each field a line with its name
+                    // over it, the button in the second colour.
+                    child: Theme(
+                      data: _ledger(Theme.of(context)),
+                      child: LedgerButtons(
+                        color: Theme.of(context).colorScheme.secondary,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: children,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// 258 The band's form: fields as lines (a hairline, the main colour
+  /// under the one being typed in); its button in the second colour
+  /// ([LedgerButtons]).
+  static ThemeData _ledger(ThemeData theme) {
+    final scheme = theme.colorScheme;
+    final line = theme.dividerColor;
+    return theme.copyWith(
+      inputDecorationTheme: theme.inputDecorationTheme.copyWith(
+        filled: false,
+        isDense: true,
+        contentPadding: const EdgeInsets.symmetric(vertical: 12),
+        border: UnderlineInputBorder(borderSide: BorderSide(color: line)),
+        enabledBorder: UnderlineInputBorder(
+          borderSide: BorderSide(color: line),
+        ),
+        focusedBorder: UnderlineInputBorder(
+          borderSide: BorderSide(color: scheme.primary, width: 2),
+        ),
+      ),
+      textTheme: theme.textTheme.copyWith(
+        bodyLarge: theme.textTheme.bodyLarge?.copyWith(
+          fontSize: 19,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    );
+  }
+
   Widget _framed(
     BuildContext context,
     SignInLookStyle style,
@@ -1707,6 +1995,88 @@ class _CountrySheetState extends State<_CountrySheet> {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 258 The band's back button: round, on the band's shade with a light
+/// edge, a white arrow (Bedo Pro's).
+class _BandBack extends StatelessWidget {
+  const _BandBack({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: MaterialLocalizations.of(context).backButtonTooltip,
+    child: GestureDetector(
+      key: const ValueKey('sign-in-band-back'),
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Container(
+        width: 44,
+        height: 44,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: const Color(0xFF061B30).withValues(alpha: 0.45),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
+        ),
+        child: Icon(
+          Directionality.of(context) == TextDirection.rtl
+              ? Symbols.arrow_forward_rounded
+              : Symbols.arrow_back_rounded,
+          size: 22,
+          color: Colors.white,
+        ),
+      ),
+    ),
+  );
+}
+
+/// 258 The band's outlined button (Create account): as tall as the button
+/// over it, its corners, a line in the page's border colour and the words
+/// in the text colour.
+class _BandOutlined extends StatelessWidget {
+  const _BandOutlined({super.key, required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
+    return Semantics(
+      button: true,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(14),
+          child: Container(
+            height: 56,
+            padding: const EdgeInsets.symmetric(horizontal: 22),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: p.border, width: 1.4),
+            ),
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 15.5,
+                height: 1.2,
+                fontWeight: FontWeight.w700,
+                letterSpacing: arabic ? 0 : -0.1,
+                color: p.text,
+              ),
+            ),
+          ),
         ),
       ),
     );

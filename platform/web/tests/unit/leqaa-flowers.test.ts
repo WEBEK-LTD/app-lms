@@ -291,14 +291,15 @@ describe("131.20 the demo app is look A", () => {
 
 describe("131.21–131.27 the flower shop's signature chrome, for every app", () => {
   it("adds `petal` to the header styles, the bars and the system looks, and the gift checkout, after the ones there were", () => {
-    expect(STUDIO_HEADER_STYLES.at(-1)).toBe("petal");
-    expect(TAB_BAR_DESIGNS.at(-1)).toBe("petal");
+    // 258 Bedo Pro's masthead and ledger after it.
+    expect(STUDIO_HEADER_STYLES.slice(-2)).toEqual(["petal", "masthead"]);
+    expect(TAB_BAR_DESIGNS.slice(-2)).toEqual(["petal", "ledger"]);
     expect(SYSTEM_LOOKS.at(-1)).toBe("petal");
     expect(LOOK_HEADER.petal).toBe("petal");
     expect(CHECKOUT_LOOKS).toEqual(["gift"]);
     const contract = readFileSync(join(ROOT, "../../docs/api/openapi.yaml"), "utf8");
-    expect(contract).toContain("enum: [large, glass, photo, brand, search, petal]");
-    expect(contract).toContain("float, dock, petal]");
+    expect(contract).toContain("enum: [large, glass, photo, brand, search, petal, masthead]");
+    expect(contract).toContain("float, dock, petal, ledger]");
     expect(contract).toContain("look: { type: string, enum: [large, glass, photo, brand, petal] }");
     // One CheckoutLook schema for both sides: the commerce side's fields, and the premium look by day and by night.
     expect(contract).toContain('look: { type: string, enum: [gift], description: "131.25 The premium gift checkout in five steps; it implies `mode: gift`." }');

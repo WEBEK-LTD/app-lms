@@ -1190,6 +1190,9 @@ function parseStudioHeader(ctx: Context, where: string, value: unknown): StudioH
     ["color", "the header's text colour"],
     ["dark_background", "the header's dark colour"],
     ["dark_color", "the header's dark text colour"],
+    // 258 The masthead's date.
+    ["accent", "the header's date colour"],
+    ["dark_accent", "the header's dark date colour"],
   ] as const) {
     const color = optionalColor(c, where, v[key], what);
     if (color) header[key] = color;
@@ -2173,12 +2176,24 @@ function parseNode(ctx: Context, where: string, value: unknown, state: { count: 
         break;
       }
       node.learning = { section: l.section };
-      // 128.8 Its photo look; the card's own left out. 130.18 The gold ring.
-      if (l.style === "photo" || l.style === "ring") node.learning.style = l.style;
+      // 128.8 Its photo look; the card's own left out. 130.18 The gold ring. 258 The plate.
+      if (l.style === "photo" || l.style === "ring" || l.style === "panel") node.learning.style = l.style;
       else if (l.style !== undefined && l.style !== null && l.style !== "card") bad("choose how the student's card is drawn from the list.");
       // 130.18 This week's days under a streak.
       if (oneOf(STUDIO_LEARNING_DAYS, l.days)) node.learning.days = l.days;
       else if (l.days !== undefined && l.days !== null) bad("choose how this week's days are drawn from the list.");
+      // 258 The plate's kicker and the ticket's day, and the ticket's stub, by day and by night.
+      for (const [key, what] of [
+        ["accent", "the card's accent"],
+        ["dark_accent", "the card's dark accent"],
+        ["tint", "the ticket's stub colour"],
+        ["dark_tint", "the ticket's dark stub colour"],
+        ["idle", "the ticket's dot before the class"],
+        ["dark_idle", "the ticket's dark dot before the class"],
+      ] as const) {
+        const colour = optionalColor(c, where, l[key], what);
+        if (colour) node.learning[key] = colour;
+      }
       break;
     }
     case "live_status": {
@@ -2316,6 +2331,8 @@ function parseNode(ctx: Context, where: string, value: unknown, state: { count: 
   }
   // 129.1 A photo growing slowly: a slider's open slide's, a photo hero's, a picture's or a banner's.
   if (v.ken_burns === true && (STUDIO_KEN_BURNS_TYPES as readonly string[]).includes(node.type)) node.ken_burns = true;
+  // 258 An icon that turns round right to left.
+  if (v.mirror === true && node.type === "icon") node.mirror = true;
   // 130.61 A photo in black and white: a picture's, a photo hero's or a banner's.
   if (v.tone === "mono" && (STUDIO_TONE_TYPES as readonly string[]).includes(node.type)) node.tone = "mono";
   if (node.type === "button" || node.type === "icon" || node.type === "bullets") {
@@ -2543,7 +2560,7 @@ function parseTabBar(raw: unknown, tabs: LayoutTab[], c: { fail: (where: string,
     if (oneOf(TAB_BAR_DESIGNS, v.design)) out.design = v.design;
     else c.fail("Tabs", "choose one of the tab bar's designs.");
   }
-  for (const key of ["background", "dark_background", "active", "inactive", "dark_active", "dark_inactive"] as const) {
+  for (const key of ["background", "dark_background", "active", "inactive", "dark_active", "dark_inactive", "indicator", "dark_indicator"] as const) {
     const colour = v[key];
     if (colour === undefined || colour === null) continue;
     if (typeof colour === "string" && HEX.test(colour)) out[key] = colour.toUpperCase();

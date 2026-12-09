@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart' show DateFormat;
 
 import '../../../../core/api/models/models.dart';
 import '../../../../core/auth/auth_controller.dart';
@@ -14,6 +15,7 @@ import '../../../../core/widgets/common.dart';
 import '../../../../core/widgets/premium_chrome.dart';
 import '../../../lms/data/lms_providers.dart' show unreadNotificationsProvider;
 import '../app_header.dart';
+import '../content_blocks.dart' show pageClockProvider;
 import '../page_actions.dart' show headerMenuPage, openHeaderMenuPage;
 import '../side_menu.dart';
 
@@ -26,6 +28,7 @@ ChromeHeaderStyle chromeStyleOfHeader(StudioHeaderStyle style) =>
       StudioHeaderStyle.brand => ChromeHeaderStyle.brand,
       StudioHeaderStyle.search => ChromeHeaderStyle.search,
       StudioHeaderStyle.petal => ChromeHeaderStyle.petal,
+      StudioHeaderStyle.masthead => ChromeHeaderStyle.masthead,
     };
 
 /// 130.20 A Studio page's premium header (`StudioHeader.style`): its title
@@ -135,35 +138,63 @@ class StudioPremiumHeader extends ConsumerWidget {
                 // The search style's pill is its search.
                 !(style == ChromeHeaderStyle.search &&
                     icon == HeaderIcon.search))
-          ChromeGlassButton(
-            key: ValueKey('studio-header-${icon.name}'),
-            // App audit: the cart a bag, as the Studio editor draws it.
-            icon: switch (icon) {
-              HeaderIcon.search => AppIcons.search,
-              HeaderIcon.cart => AppIcons.bag,
-              HeaderIcon.notifications => AppIcons.notifications,
-              HeaderIcon.chat => AppIcons.chat,
-              HeaderIcon.account => AppIcons.account,
-            },
-            label: switch (icon) {
-              HeaderIcon.search => l10n.headerSearch,
-              HeaderIcon.cart => l10n.tabCart,
-              HeaderIcon.notifications =>
-                unread > 0
-                    ? l10n.notificationsUnread(unread)
-                    : l10n.notifications,
-              HeaderIcon.chat => l10n.tabChat,
-              HeaderIcon.account => l10n.tabAccount,
-            },
-            onColour: onColour,
-            dot: icon == HeaderIcon.notifications && unread > 0,
-            onPressed: () => openHeaderIcon(context, ref, icon),
-            child: icon == HeaderIcon.account && avatar != null
-                ? ClipOval(
-                    child: AppNetworkImage(url: avatar, width: 34, height: 34),
-                  )
-                : null,
-          ),
+          style == ChromeHeaderStyle.masthead
+              ? MastheadButton(
+                  key: ValueKey('studio-header-${icon.name}'),
+                  icon: switch (icon) {
+                    HeaderIcon.search => AppIcons.search,
+                    HeaderIcon.cart => AppIcons.bag,
+                    HeaderIcon.notifications => AppIcons.notifications,
+                    HeaderIcon.chat => AppIcons.chat,
+                    HeaderIcon.account => AppIcons.account,
+                  },
+                  label: switch (icon) {
+                    HeaderIcon.search => l10n.headerSearch,
+                    HeaderIcon.cart => l10n.tabCart,
+                    HeaderIcon.notifications =>
+                      unread > 0
+                          ? l10n.notificationsUnread(unread)
+                          : l10n.notifications,
+                    HeaderIcon.chat => l10n.tabChat,
+                    HeaderIcon.account => l10n.tabAccount,
+                  },
+                  dot: icon == HeaderIcon.notifications && unread > 0,
+                  color: own,
+                  onPressed: () => openHeaderIcon(context, ref, icon),
+                )
+              : ChromeGlassButton(
+                  key: ValueKey('studio-header-${icon.name}'),
+                  // App audit: the cart a bag, as the Studio editor draws it.
+                  icon: switch (icon) {
+                    HeaderIcon.search => AppIcons.search,
+                    HeaderIcon.cart => AppIcons.bag,
+                    HeaderIcon.notifications => AppIcons.notifications,
+                    HeaderIcon.chat => AppIcons.chat,
+                    HeaderIcon.account => AppIcons.account,
+                  },
+                  label: switch (icon) {
+                    HeaderIcon.search => l10n.headerSearch,
+                    HeaderIcon.cart => l10n.tabCart,
+                    HeaderIcon.notifications =>
+                      unread > 0
+                          ? l10n.notificationsUnread(unread)
+                          : l10n.notifications,
+                    HeaderIcon.chat => l10n.tabChat,
+                    HeaderIcon.account => l10n.tabAccount,
+                  },
+                  onColour: onColour,
+                  dot: icon == HeaderIcon.notifications && unread > 0,
+                  onPressed: () => openHeaderIcon(context, ref, icon),
+                  child: icon == HeaderIcon.account && avatar != null
+                      ? ClipOval(
+                          child: AppNetworkImage(
+                            url: avatar,
+                            width: 34,
+                            height: 34,
+                          ),
+                        )
+                      : null,
+                ),
     ];
     final ink = foreground ?? (onColour ? Colors.white : context.palette.text);
     final mark = logo != null
@@ -192,8 +223,20 @@ class StudioPremiumHeader extends ConsumerWidget {
       key: ValueKey('studio-header-style-${style.name}'),
       child: ChromeHeaderBar(
         style: style,
-        title: title,
-        subtitle: header.subtitle,
+        // 258 The masthead: the greeting under today's date.
+        title: style == ChromeHeaderStyle.masthead
+            ? mastheadGreeting(context, ref, title)
+            : title,
+        subtitle: style == ChromeHeaderStyle.masthead
+            ? DateFormat(
+                'EEEE d MMMM',
+                Localizations.localeOf(context).languageCode,
+              ).format(ref.watch(pageClockProvider)())
+            : header.subtitle,
+        accent: parseHexColor(
+          dark ? (header.darkAccent ?? header.accent) : header.accent,
+        ),
+        name: style == ChromeHeaderStyle.masthead ? build.appName : null,
         top: top,
         fold: chromeFold(context, offset, 72),
         collapses: header.collapse,
@@ -203,7 +246,16 @@ class StudioPremiumHeader extends ConsumerWidget {
         background: style == ChromeHeaderStyle.photo ? null : background,
         foreground: foreground,
         // 131.21 The petal's wordmark: the logo on a logo header (a home's), else the page's title.
-        mark: style != ChromeHeaderStyle.petal
+        mark: style == ChromeHeaderStyle.masthead
+            ? (logo != null
+                  ? AppNetworkImage(
+                      url: logo,
+                      height: 30,
+                      fit: BoxFit.contain,
+                      clearPlaceholder: true,
+                    )
+                  : null)
+            : style != ChromeHeaderStyle.petal
             ? mark
             : header.type == StudioHeaderType.logoCenter && logo != null
             ? mark
@@ -225,6 +277,23 @@ class StudioPremiumHeader extends ConsumerWidget {
     StudioHeaderButton.chat => HeaderIcon.chat,
     StudioHeaderButton.account => HeaderIcon.account,
   };
+}
+
+/// 258 The masthead's greeting: signed out, the header's title (else the
+/// app's name); signed in, good morning, afternoon or evening with the
+/// person's first name (without one, Welcome).
+String mastheadGreeting(BuildContext context, WidgetRef ref, String title) {
+  final l10n = context.l10n;
+  final auth = ref.watch(authControllerProvider);
+  if (auth is! SignedIn) return title;
+  final name = (auth.user?.name ?? '').trim().split(RegExp(r'\s+')).first;
+  if (name.isEmpty) return l10n.mastheadWelcome;
+  final hour = ref.watch(pageClockProvider)().hour;
+  return hour < 12
+      ? l10n.mastheadMorning(name)
+      : hour < 18
+      ? l10n.mastheadAfternoon(name)
+      : l10n.mastheadEvening(name);
 }
 
 /// 180.19 The darkest a cover's shade is under its words (Safra's navy).

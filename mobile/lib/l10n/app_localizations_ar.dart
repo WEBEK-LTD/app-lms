@@ -13490,4 +13490,47 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String learningNextShort(String title) {
+    return 'التالي · $title';
+  }
+
+  @override
+  String learningDoneOf(int done, int total) {
+    return '$done من $total مكتمل';
+  }
+
+  @override
+  String get learningResumeShort => 'متابعة';
+
+  @override
+  String mastheadMorning(String name) {
+    return 'صباح الخير، $name';
+  }
+
+  @override
+  String mastheadAfternoon(String name) {
+    return 'مساء الخير، $name';
+  }
+
+  @override
+  String mastheadEvening(String name) {
+    return 'مساء الخير، $name';
+  }
+
+  @override
+  String get mastheadWelcome => 'أهلًا بك';
+
+  @override
+  String get bandShow => 'إظهار';
+
+  @override
+  String get bandHide => 'إخفاء';
+
+  @override
+  String get bandForgot => 'نسيت كلمة المرور؟';
+
+  @override
+  String get bandCreate => 'إنشاء حساب';
 }

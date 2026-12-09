@@ -98,6 +98,9 @@ enum TabBarDesign {
   // 131.22 Leqaa's petal: a floating bar on a soft wash, the open tab on a
   // petal-cut leaf, the middle tab a raised bloom.
   petal,
+  // 258 The ledger (Bedo Pro's): flat on a hairline, a short line in its own
+  // colour over the open tab.
+  ledger,
 }
 
 /// 109 How the bottom tabs look, set by the owner (`TabBar`); a field left
@@ -111,6 +114,8 @@ class TabBarStyle {
     this.inactive,
     this.darkActive,
     this.darkInactive,
+    this.indicator,
+    this.darkIndicator,
     this.radius = 0,
     this.margin = 0,
     this.font,
@@ -127,6 +132,8 @@ class TabBarStyle {
     inactive: _hex(json['inactive']),
     darkActive: _hex(json['dark_active']),
     darkInactive: _hex(json['dark_inactive']),
+    indicator: _hex(json['indicator']),
+    darkIndicator: _hex(json['dark_indicator']),
     radius: (optInt(json, 'radius') ?? 0).clamp(0, 32).toDouble(),
     margin: (optInt(json, 'margin') ?? 0).clamp(0, 24).toDouble(),
     font: optString(json, 'font'),
@@ -149,6 +156,10 @@ class TabBarStyle {
   /// 119 In dark mode; null, [active] and [inactive] made readable there.
   final String? darkActive;
   final String? darkInactive;
+
+  /// 258 For the ledger: the line over the open tab, by day and by night.
+  final String? indicator;
+  final String? darkIndicator;
 
   /// 119 Null, the template's own design.
   final TabBarDesign? design;
@@ -2058,7 +2069,10 @@ enum StudioHeaderButton { menu, search, cart, notifications, chat, account }
 /// 130.20 A header's premium style (`StudioHeader.style`): a large title
 /// that collapses, a frosted bar the page scrolls under, a photo cover, the
 /// brand in the middle, the title with a search pill.
-enum StudioHeaderStyle { large, glass, photo, brand, search, petal }
+/// 258 `masthead`: today's date over a large greeting with the person's
+/// first name, round buttons at the top, folding into a bar with the logo
+/// and the app's name (Bedo Pro's).
+enum StudioHeaderStyle { large, glass, photo, brand, search, petal, masthead }
 // ——— end 130.20 ———
 
 /// 103R `StudioHeader`: the bar at the top of a Studio page.
@@ -2077,6 +2091,8 @@ class StudioHeader {
     this.imageUrl,
     this.collapse = true,
     this.menuPage,
+    this.accent,
+    this.darkAccent,
   });
 
   /// Null for none, or a type this app doesn't know.
@@ -2104,8 +2120,15 @@ class StudioHeader {
       imageUrl: optString(json, 'image_url'),
       collapse: json['collapse'] != false,
       menuPage: optString(json, 'menu_page'),
+      accent: optString(json, 'accent'),
+      darkAccent: optString(json, 'dark_accent'),
     );
   }
+
+  /// 258 The masthead's date, by day and by night; null, the page's muted
+  /// text.
+  final String? accent;
+  final String? darkAccent;
 
   /// 208 The page its menu button opens (the category menu's), full
   /// screen; null, the side menu as before.
@@ -2356,12 +2379,23 @@ enum StudioLearningSection { continueCourse, streak, live, week }
 
 /// 128.8 How a `learning` card is drawn: as 123 drew it, or on a photo
 /// (`StudioLearning.style` `photo`). 130.18 `ring`: the course they are
-/// taking as its photo in a gold ring filled to how far they are.
-enum StudioLearningStyle { card, photo, ring }
+/// taking as its photo in a gold ring filled to how far they are. 258
+/// `panel`: the course's photo over a plate in the element's colour, a ring
+/// half over its edge and a button in the app's second colour; the live
+/// class as a ticket with its day on a tinted stub.
+enum StudioLearningStyle { card, photo, ring, panel }
+
+/// 258 One of a `learning` card's own colours, when it has it.
+String? _learningColour(Json json, String key) {
+  final learning = json['learning'];
+  final value = learning is Map ? learning[key] : null;
+  return value is String && value.isNotEmpty ? value : null;
+}
 
 StudioLearningStyle studioLearningStyle(Object? value) => switch (value) {
   'photo' => StudioLearningStyle.photo,
   'ring' => StudioLearningStyle.ring,
+  'panel' => StudioLearningStyle.panel,
   _ => StudioLearningStyle.card,
 };
 
@@ -2866,7 +2900,8 @@ enum StudioCross { start, center, end, stretch }
 
 enum StudioPin { none, top, bottom }
 
-enum StudioShadow { none, light, medium, strong }
+/// 258 `soft`: a wide, very light shadow under a card, by day only.
+enum StudioShadow { none, light, medium, strong, soft }
 
 enum StudioTextAlign { start, center, end }
 
@@ -2970,7 +3005,14 @@ class StudioNode {
     this.school,
     this.learningStyle = StudioLearningStyle.card,
     this.learningDays = StudioLearningDays.none,
+    this.learningAccent,
+    this.learningDarkAccent,
+    this.learningTint,
+    this.learningDarkTint,
+    this.learningIdle,
+    this.learningDarkIdle,
     // 129 Premium motion & media.
+    this.mirror = false,
     this.kenBurns = false,
     this.monoTone = false,
     this.slides = const [],
@@ -3164,6 +3206,12 @@ class StudioNode {
         learningDays: json['learning'] is Map
             ? studioLearningDays((json['learning'] as Map)['days'])
             : StudioLearningDays.none,
+        learningAccent: _learningColour(json, 'accent'),
+        learningDarkAccent: _learningColour(json, 'dark_accent'),
+        learningTint: _learningColour(json, 'tint'),
+        learningDarkTint: _learningColour(json, 'dark_tint'),
+        learningIdle: _learningColour(json, 'idle'),
+        learningDarkIdle: _learningColour(json, 'dark_idle'),
         // 129.11–129.20 A premium element's list and options; a layout's
         // premium card style.
         entries: StudioEntry.listFrom(json['entries']),
@@ -3186,6 +3234,7 @@ class StudioNode {
         hidden: boolOr(json, 'hidden', false),
         // 129 Premium motion & media.
         kenBurns: boolOr(json, 'ken_burns', false),
+        mirror: boolOr(json, 'mirror', false),
         // 130.61 A photo in black and white (`tone` mono).
         monoTone: json['tone'] == 'mono',
         slides: _entries(json, 'slides', StudioStoryEntry.tryParse),
@@ -3483,6 +3532,9 @@ class StudioNode {
   final bool scroll;
 
   /// 129.1 For a slider: the open slide's photo grows slowly (Ken Burns).
+  /// 258 An icon drawn the other way round right to left.
+  final bool mirror;
+
   final bool kenBurns;
 
   /// 130.61 For a picture, a photo hero or a parallax banner: its photo in
@@ -3619,6 +3671,17 @@ class StudioNode {
 
   /// 130.18 The week's days under a streak.
   final StudioLearningDays learningDays;
+
+  /// 258 For the `panel` look: the plate's kicker and the ticket's day
+  /// (`accent`), and the ticket's stub (`tint`), by day and by night (#RRGGBB).
+  final String? learningAccent;
+  final String? learningDarkAccent;
+  final String? learningTint;
+  final String? learningDarkTint;
+
+  /// 258 The ticket's dot before the class starts, by day and by night.
+  final String? learningIdle;
+  final String? learningDarkIdle;
 
   /// 129.11–129.20 A premium element's list (its quotes, plans, numbers,
   /// bars, steps or tiles) and its options.

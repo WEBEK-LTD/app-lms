@@ -30,6 +30,8 @@ const PREFIX = "studio-";
 /** The template's real picture, as the app draws its home (public/screens). */
 const PICTURES: Record<string, string> = {
   academy_premium: "/screens/premium-home.png",
+  // 258 Bedo Pro's home as the app draws it (mobile/test/screenshots/bedo_pro_screenshots_test.dart).
+  bedo_pro: "/screens/bedo-pro-home.png",
 };
 
 /** 130 A Signature look's picture: `<demo's address>-sig-<look>-home.png` (lib/demo/picker.ts LOOK_SHOTS), the eighteen alike. */

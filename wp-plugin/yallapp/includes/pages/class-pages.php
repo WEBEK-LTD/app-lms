@@ -37,7 +37,7 @@ class Pages {
 	/**
 	 * 119 The bottom bar's designs (`TabBar.design`); 128 the floating pill, 129 the small dock, 131.22 the petal.
 	 */
-	const TAB_BAR_DESIGNS = array( 'classic', 'pill', 'minimal', 'dot', 'line', 'bubble', 'glass', 'notch', 'lift', 'outline', 'square', 'text', 'island', 'segment', 'folder', 'drop', 'glow', 'colours', 'float', 'dock', 'petal' );
+	const TAB_BAR_DESIGNS = array( 'classic', 'pill', 'minimal', 'dot', 'line', 'bubble', 'glass', 'notch', 'lift', 'outline', 'square', 'text', 'island', 'segment', 'folder', 'drop', 'glow', 'colours', 'float', 'dock', 'petal', 'ledger' );
 
 	/**
 	 * 97.1 The Appearance fields naming a free font, each with the field of its files.
@@ -405,7 +405,7 @@ class Pages {
 		if ( isset( $raw['design'] ) && in_array( $raw['design'], self::TAB_BAR_DESIGNS, true ) ) {
 			$out['design'] = $raw['design'];
 		}
-		foreach ( array( 'background', 'dark_background', 'active', 'inactive', 'dark_active', 'dark_inactive' ) as $key ) {
+		foreach ( array( 'background', 'dark_background', 'active', 'inactive', 'dark_active', 'dark_inactive', 'indicator', 'dark_indicator' ) as $key ) {
 			if ( isset( $raw[ $key ] ) && is_string( $raw[ $key ] ) && preg_match( '/^#[0-9A-Fa-f]{6}$/', $raw[ $key ] ) ) {
 				$out[ $key ] = strtoupper( $raw[ $key ] );
 			}

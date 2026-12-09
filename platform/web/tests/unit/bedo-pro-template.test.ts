@@ -1,0 +1,111 @@
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { newApp } from "@/lib/app/setup";
+import type { App } from "@/lib/data/types";
+import { appUrl } from "@/lib/env";
+import { pageFontFamilies, servedAppearance } from "@/lib/fonts/look";
+import { BUILT_IN_APP_DEFAULTS, defaultLayout } from "@/lib/pages/defaults";
+import { itemSourcesFor } from "@/lib/pages/sources";
+import { parseLayoutContent } from "@/lib/pages/validate";
+import { en as appEn } from "@/lib/studio/app-words";
+import { BEDO_COLORS, BEDO_PROJECT, BEDO_SITE } from "@/lib/studio/bedo-pro";
+import { projectTemplatePicture } from "@/lib/studio/project-templates";
+import { parseStudioScreens } from "@/lib/studio/screens";
+import { TEMPLATES, templatesFor, type SectionContext, type SectionWord } from "@/lib/studio/sections";
+import { startLayout } from "@/lib/studio/start";
+
+/**
+ * 258 Bedo Pro as a Studio template: the Australian Dental Academy's app
+ * (custom-apps/bedo-pro) made of Studio's own pages, tabs, bar, look and
+ * screens, so every page, section, text and colour is the owner's to change
+ * in Studio. With YALLAPP_WRITE_BEDO_PRO=1 it writes the project the app's
+ * pictures draw (mobile/test/support/bedo_pro.json).
+ */
+
+const NOW = new Date("2026-12-08T10:00:00Z");
+
+const app: App = { ...newApp("client", null, NOW, "lms", null), section: "studio", backend: "wordpress", appName: "Bedo Pro", primaryColor: BEDO_PROJECT.primary };
+
+const ctx: SectionContext = {
+  brand: app.primaryColor,
+  source: itemSourcesFor(app)[0] ?? null,
+  app: "Bedo Pro",
+  lang: "en",
+  w: (word: SectionWord) => String(appEn[word]).replaceAll("{app}", "Bedo Pro"),
+  picture: (f) => `${appUrl()}/design-pictures/${f}`,
+};
+
+const template = TEMPLATES.find((t) => t.id === "bedo_pro")!;
+const project = startLayout(app, template, defaultLayout(app, BUILT_IN_APP_DEFAULTS, NOW), NOW, ctx, BEDO_SITE);
+
+/** Every link in the project: a page's url actions and the tabs' targets. */
+function urls(value: unknown, out: string[] = []): string[] {
+  if (Array.isArray(value)) for (const v of value) urls(v, out);
+  else if (value && typeof value === "object") {
+    for (const [k, v] of Object.entries(value)) {
+      if (k === "url" && typeof v === "string") out.push(v);
+      else urls(v, out);
+    }
+  }
+  return out;
+}
+
+describe("258 Bedo Pro, a Studio template", () => {
+  it("is offered to an academy, recommended, for the whole project", () => {
+    const offered = templatesFor({ type: "lms", vertical: null }).map((t) => t.id);
+    expect(offered).toContain("bedo_pro");
+    expect(template.recommended).toBe(true);
+    expect(template.project).toBe(BEDO_PROJECT);
+    expect(templatesFor({ type: "store", vertical: null }).map((t) => t.id)).not.toContain("bedo_pro");
+    // Its real picture, as the app draws its home (App setup's Branding).
+    const picture = projectTemplatePicture(template)!;
+    expect(existsSync(join(process.cwd(), "public", picture))).toBe(true);
+  });
+
+  it("starts a project the platform accepts, in the academy's navy, red and fonts", () => {
+    const checked = parseLayoutContent(project, { app, now: NOW });
+    expect(checked.ok ? [] : checked.errors).toEqual([]);
+    expect(project.appearance).toMatchObject({ secondary_color: BEDO_COLORS.red, font: "Plus Jakarta Sans", arabic_font: "Cairo" });
+    expect(project.tab_bar).toMatchObject({ design: "ledger", active: BEDO_COLORS.navy, indicator: BEDO_COLORS.red });
+    // Home, Courses, My learning, Exams, Account.
+    expect(project.tabs.map((t) => t.icon)).toHaveLength(5);
+    expect(project.tabs.some((t) => t.target.type === "url" && (t.target.url ?? "").includes("mock_exam"))).toBe(true);
+    const home = project.pages[0]!.studio!;
+    expect(home.body.children!.length).toBeGreaterThan(6);
+  });
+
+  it("has its screens: the crest launch on navy, the band sign-in, the account card", () => {
+    const screens = BEDO_PROJECT.screens(appUrl());
+    const parsed = parseStudioScreens(JSON.parse(JSON.stringify(screens)));
+    expect(parsed.problems).toEqual([]);
+    expect(screens.launch).toMatchObject({ look: "crest" });
+    expect(screens.sign_in).toMatchObject({ style: "band", email_label: { en: "Email or username", ar: "البريد الإلكتروني أو اسم المستخدم" }, register_url: `${BEDO_SITE}/student-registration/` });
+    expect(parsed.screens.sign_in).toMatchObject({ email_label: { en: "Email or username" }, register_url: `${BEDO_SITE}/student-registration/` });
+    expect(screens.account_menu).toMatchObject({ header: "card" });
+  });
+
+  it("opens only the academy's own pages, and none to buy, pay or call (store rules)", () => {
+    const links = [...urls(project.pages), ...urls(project.tabs), ...urls(BEDO_PROJECT.screens(appUrl()))].filter((u) => /^https?:/.test(u) && !u.startsWith(appUrl()));
+    expect(links.length).toBeGreaterThan(0);
+    // The academy's site, and its ID verification portal (as custom-apps/bedo-pro opens it).
+    for (const link of links) expect(link.startsWith(BEDO_SITE) || link === "https://verificationacademy.com.tr/", link).toBe(true);
+    const all = JSON.stringify({ pages: project.pages, tabs: project.tabs, screens: BEDO_PROJECT.screens(appUrl()) });
+    expect(all).not.toMatch(/tel:|cart|checkout|\/shop|\/buy|price_label|enroll/i);
+    // The courses' cards show no price.
+    expect(BEDO_PROJECT.screens(appUrl()).course_card).toMatchObject({ hide: ["price"] });
+  });
+
+  it("is the project the app's pictures draw (mobile/test/support/bedo_pro.json)", () => {
+    // The pages' elements numbered in order (a new element's id is random), so the file is the same each time.
+    let n = 0;
+    const numbered = (v: unknown): unknown =>
+      Array.isArray(v) ? v.map(numbered) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === "id" && typeof x === "string" ? `bp-${++n}` : numbered(x)])) : v;
+    const pages = project.pages.map((p) => (p.studio ? { ...p, studio: numbered(p.studio) as typeof p.studio } : p));
+    const served = { ...project, pages, appearance: servedAppearance(project.appearance, appUrl(), [], pageFontFamilies(pages, project.appearance)) };
+    const data = `${JSON.stringify({ screens: BEDO_PROJECT.screens(appUrl()), layout: served }, null, 1)}\n`;
+    const file = join(process.cwd(), "..", "..", "mobile", "test", "support", "bedo_pro.json");
+    if (process.env.YALLAPP_WRITE_BEDO_PRO) writeFileSync(file, data);
+    expect(readFileSync(file, "utf8")).toBe(data);
+  });
+});

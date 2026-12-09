@@ -13872,4 +13872,49 @@ class OverlayLocalizations extends AppLocalizations {
   String communityMembers(int count) =>
       overlay.format('communityMembers', {'count': count}) ??
       base.communityMembers(count);
+
+  @override
+  String learningNextShort(String title) =>
+      overlay.format('learningNextShort', {'title': title}) ??
+      base.learningNextShort(title);
+
+  @override
+  String learningDoneOf(int done, int total) =>
+      overlay.format('learningDoneOf', {'done': done, 'total': total}) ??
+      base.learningDoneOf(done, total);
+
+  @override
+  String get learningResumeShort =>
+      overlay.text('learningResumeShort') ?? base.learningResumeShort;
+
+  @override
+  String mastheadMorning(String name) =>
+      overlay.format('mastheadMorning', {'name': name}) ??
+      base.mastheadMorning(name);
+
+  @override
+  String mastheadAfternoon(String name) =>
+      overlay.format('mastheadAfternoon', {'name': name}) ??
+      base.mastheadAfternoon(name);
+
+  @override
+  String mastheadEvening(String name) =>
+      overlay.format('mastheadEvening', {'name': name}) ??
+      base.mastheadEvening(name);
+
+  @override
+  String get mastheadWelcome =>
+      overlay.text('mastheadWelcome') ?? base.mastheadWelcome;
+
+  @override
+  String get bandShow => overlay.text('bandShow') ?? base.bandShow;
+
+  @override
+  String get bandHide => overlay.text('bandHide') ?? base.bandHide;
+
+  @override
+  String get bandForgot => overlay.text('bandForgot') ?? base.bandForgot;
+
+  @override
+  String get bandCreate => overlay.text('bandCreate') ?? base.bandCreate;
 }

@@ -166,6 +166,8 @@ const SHADOWS: Record<string, string> = {
   light: "0 2px 6px rgba(14,13,36,0.10)",
   medium: "0 6px 14px rgba(14,13,36,0.22)",
   strong: "0 14px 30px rgba(14,13,36,0.30)",
+  // 258 Wide and very light, by day only.
+  soft: "0 10px 24px -12px rgba(10,42,71,0.10)",
 };
 
 function sides(s: StudioSides | undefined, prop: "padding" | "margin"): CSSProperties {
@@ -671,6 +673,8 @@ function Tabs({ look, dark, lang, defaultLang, editing }: ViewProps) {
             }}
           >
             {design === "drop" && active ? <span style={{ position: "absolute", top: -9, width: 26, height: 8, borderRadius: "0 0 12px 12px", background: activeColour }} /> : null}
+            {/* 258 The ledger: a short line in its own colour over the open tab, on the bar's hairline. */}
+            {design === "ledger" && active ? <span data-studio-tab-ledger="" style={{ position: "absolute", top: -9, width: 22, height: 3, borderRadius: 2, background: (dark ? (style.dark_indicator ?? style.indicator) : style.indicator) ?? activeColour }} /> : null}
             {wrapped}
             {design === "dot" ? <span style={{ width: 4, height: 4, borderRadius: 2, background: active ? activeColour : "transparent" }} /> : null}
             {showLabel ? name : null}
@@ -764,7 +768,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
     ...cornersStyle(node),
     transform: node.rotation ? `rotate(${node.rotation}deg)` : undefined,
     border: node.border_width && node.border_color ? `${node.border_width}px solid ${(dark ? node.dark_border_color : null) ?? node.border_color}` : undefined,
-    boxShadow: node.shadow && node.shadow !== "none" ? SHADOWS[node.shadow] : undefined,
+    boxShadow: node.shadow && node.shadow !== "none" && !(node.shadow === "soft" && dark) ? SHADOWS[node.shadow] : undefined,
     opacity: node.opacity,
     fontFamily: node.font?.family ? `'${node.font.family}', '${look.font}', sans-serif` : undefined,
     fontWeight: node.font?.weight,
@@ -931,7 +935,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         return <FlashSaleCanvas node={n} title={text} pickable={p.pickable} dark={dark} brand={look.brand} words={p.commerceWords ?? COMMERCE_WORDS_EN} />;
       case "learning":
         // 123 The student's card as the app draws it, with sample learning.
-        return <LearningCard node={n} dark={dark} color={color ?? null} words={p.learningWords ?? LEARNING_WORDS_EN} title={((lang !== defaultLang ? (n.translations?.[lang]?.title as string | undefined) : undefined) ?? n.title) || null} />;
+        return <LearningCard node={n} dark={dark} color={color ?? null} accent={look.accent ?? null} words={p.learningWords ?? LEARNING_WORDS_EN} title={((lang !== defaultLang ? (n.translations?.[lang]?.title as string | undefined) : undefined) ?? n.title) || null} />;
       case "live_status":
         // 128 The person's order on its way, with sample words.
         // 130 Or in one of the live cards' premium looks.
@@ -1017,7 +1021,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         );
       case "icon":
         return (
-          <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: n.icon_size ?? 24, display: "block", ...mirrored(n.icon, lang === "ar") }}>
+          <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: n.icon_size ?? 24, display: "block", ...(n.mirror && lang === "ar" ? { transform: "scaleX(-1)" } : mirrored(n.icon, lang === "ar")) }}>
             {n.icon}
           </span>
         );

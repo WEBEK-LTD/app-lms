@@ -1,0 +1,3598 @@
+{
+ "screens": {
+  "sign_in": {
+   "style": "band",
+   "image_url": "http://localhost:3000/stories/bedo-pro/sim-lab.jpg",
+   "title": {
+    "en": "Sign in.",
+    "ar": "تسجيل الدخول.",
+    "tr": "Giriş yap."
+   },
+   "subtitle": {
+    "en": "Use your Australian Dental Academy student account.",
+    "ar": "استخدم حساب الطالب في الأكاديمية الأسترالية لطب الأسنان.",
+    "tr": "Australian Dental Academy öğrenci hesabını kullan."
+   },
+   "show_logo": true,
+   "note": {
+    "en": "New to the academy? Your account is the one you use on the website.",
+    "ar": "جديد في الأكاديمية؟ حسابك هو نفسه الذي تستخدمه على الموقع.",
+    "tr": "Akademide yeni misin? Hesabın, sitede kullandığın hesaptır."
+   },
+   "email_label": {
+    "en": "Email or username",
+    "ar": "البريد الإلكتروني أو اسم المستخدم",
+    "tr": "E-posta veya kullanıcı adı"
+   },
+   "register_url": "https://australiandentalacademy.com/student-registration/",
+   "background": "#F4F7FA",
+   "dark_background": "#061B30",
+   "accent": "#2F6EA3",
+   "dark_accent": "#8DB9E0"
+  },
+  "account_menu": {
+   "header": "card",
+   "items": [
+    {
+     "key": "my_courses",
+     "hidden": false,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "certificates",
+     "hidden": false,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "quiz_results",
+     "hidden": false,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "live_classes",
+     "hidden": false,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "settings",
+     "hidden": false,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "help",
+     "hidden": false,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "privacy",
+     "hidden": false,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "terms",
+     "hidden": false,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "orders",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "points",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "memberships",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "learning_paths",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "achievements",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "wishlist",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "downloads",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "restaurant",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "teachers",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "teacher",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "teach",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "shipments",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "food_orders",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "rides",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "chat",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    },
+    {
+     "key": "notifications",
+     "hidden": true,
+     "label": {},
+     "icon": null
+    }
+   ]
+  },
+  "course_card": {
+   "style": "tile",
+   "radius": 16,
+   "hide": [
+    "price"
+   ]
+  },
+  "course_page": {
+   "cover": "full",
+   "bar": "classic",
+   "hide": []
+  },
+  "launch": {
+   "look": "crest",
+   "background": {
+    "type": "color",
+    "color": "#0A2A47",
+    "from": null,
+    "to": null,
+    "direction": "vertical",
+    "image_url": null,
+    "overlay": null,
+    "text_color": "#FFFFFF"
+   },
+   "background_dark": null,
+   "logo": "picture",
+   "logo_url": "http://localhost:3000/stories/bedo-pro/crest.png",
+   "logo_size": "l",
+   "logo_shape": "as_is",
+   "title": {
+    "en": "Our vision, your future.",
+    "ar": "رؤيتنا، مستقبلك.",
+    "tr": "Vizyonumuz, geleceğin."
+   },
+   "subtitle": {
+    "en": "Australian Dental Academy",
+    "ar": "الأكاديمية الأسترالية لطب الأسنان",
+    "tr": "Australian Dental Academy"
+   },
+   "loader": "bar",
+   "theme": "light",
+   "main_color": "#0A2A47",
+   "second_color": "#D4202B"
+  }
+ },
+ "layout": {
+  "appearance": {
+   "template": "minimal",
+   "theme_mode": "system",
+   "user_can_change_mode": true,
+   "font": "Plus Jakarta Sans",
+   "corners": "soft",
+   "cards": "outlined",
+   "secondary_color": "#D4202B",
+   "arabic_font": "Cairo",
+   "dark_background": "#061B30",
+   "dark_surface": "#0C2742",
+   "arabic_font_files": [
+    {
+     "url": "http://localhost:3000/api/v1/fonts/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf",
+     "weight": null
+    }
+   ]
+  },
+  "languages": {
+   "default": "en",
+   "available": [
+    "en"
+   ]
+  },
+  "tabs": [
+   {
+    "id": "home",
+    "label": "Home",
+    "icon": "home",
+    "target": {
+     "type": "page",
+     "page_slug": "home"
+    },
+    "translations": {
+     "ar": {
+      "label": "الرئيسية"
+     },
+     "tr": {
+      "label": "Ana sayfa"
+     }
+    }
+   },
+   {
+    "id": "courses",
+    "label": "Courses",
+    "icon": "school",
+    "target": {
+     "type": "page",
+     "page_slug": "courses"
+    },
+    "translations": {
+     "ar": {
+      "label": "الدورات"
+     },
+     "tr": {
+      "label": "Kurslar"
+     }
+    }
+   },
+   {
+    "id": "learning",
+    "label": "Learning",
+    "icon": "play_circle",
+    "target": {
+     "type": "page",
+     "page_slug": "learning"
+    },
+    "translations": {
+     "ar": {
+      "label": "تعلّمي"
+     },
+     "tr": {
+      "label": "Öğrenme"
+     }
+    }
+   },
+   {
+    "id": "exams",
+    "label": "Exams",
+    "translations": {
+     "ar": {
+      "label": "الاختبارات"
+     },
+     "tr": {
+      "label": "Sınavlar"
+     }
+    },
+    "icon": "quiz",
+    "target": {
+     "type": "url",
+     "url": "https://australiandentalacademy.com/mock_exam/",
+     "open_in": "in_app"
+    }
+   },
+   {
+    "id": "account",
+    "label": "Account",
+    "icon": "person",
+    "target": {
+     "type": "page",
+     "page_slug": "account"
+    },
+    "translations": {
+     "ar": {
+      "label": "حسابي"
+     },
+     "tr": {
+      "label": "Hesabım"
+     }
+    }
+   }
+  ],
+  "pages": [
+   {
+    "slug": "home",
+    "title": "Home",
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": [],
+    "studio": {
+     "header": {
+      "type": "greeting",
+      "style": "masthead",
+      "title": "Welcome",
+      "buttons": [
+       "search",
+       "notifications"
+      ],
+      "background": "#F4F7FA",
+      "dark_background": "#061B30",
+      "color": "#0A2A47",
+      "dark_color": "#F2F6FA",
+      "accent": "#56657A",
+      "dark_accent": "#A9BBD0",
+      "translations": {
+       "ar": {
+        "title": "أهلًا بك"
+       },
+       "tr": {
+        "title": "Hoş geldin"
+       }
+      }
+     },
+     "background": "#F4F7FA",
+     "dark_background": "#061B30",
+     "body": {
+      "id": "bp-1",
+      "type": "column",
+      "padding": {
+       "top": 8,
+       "end": 20,
+       "bottom": 32,
+       "start": 20
+      },
+      "children": [
+       {
+        "id": "bp-2",
+        "type": "learning",
+        "name": "Pick up where you left off.",
+        "title": "Pick up where you left off.",
+        "text": "Resume",
+        "learning": {
+         "section": "continue",
+         "style": "panel",
+         "accent": "#8DB9E0"
+        },
+        "visibility": "signed_in",
+        "radius": 20,
+        "background": "#0A2A47",
+        "dark_background": "#0F3C63",
+        "color": "#FFFFFF",
+        "translations": {
+         "ar": {
+          "text": "متابعة",
+          "title": "تابع من حيث توقفت."
+         },
+         "tr": {
+          "text": "Devam et",
+          "title": "Kaldığın yerden devam et."
+         }
+        }
+       },
+       {
+        "id": "bp-3",
+        "type": "column",
+        "name": "Sign in to see your courses",
+        "visibility": "signed_out",
+        "radius": 20,
+        "background": "#0A2A47",
+        "dark_background": "#0F3C63",
+        "gap": 10,
+        "padding": {
+         "top": 22,
+         "end": 20,
+         "bottom": 22,
+         "start": 20
+        },
+        "children": [
+         {
+          "id": "bp-4",
+          "type": "text",
+          "text": "Australian Dental Academy",
+          "font": {
+           "size": 11,
+           "weight": 800,
+           "letter_spacing": 1.4,
+           "uppercase": true
+          },
+          "color": "#8DB9E0",
+          "translations": {
+           "ar": {
+            "text": "الأكاديمية الأسترالية لطب الأسنان"
+           },
+           "tr": {
+            "text": "Australian Dental Academy"
+           }
+          }
+         },
+         {
+          "id": "bp-5",
+          "type": "text",
+          "text": "Sign in to see your courses",
+          "font": {
+           "size": 22,
+           "weight": 800,
+           "line_height": 1.15
+          },
+          "color": "#FFFFFF",
+          "translations": {
+           "ar": {
+            "text": "سجّل الدخول لترى دوراتك"
+           },
+           "tr": {
+            "text": "Kurslarını görmek için giriş yap"
+           }
+          }
+         },
+         {
+          "id": "bp-6",
+          "type": "text",
+          "text": "Your lessons, progress and certificates follow your academy account.",
+          "font": {
+           "size": 13,
+           "line_height": 1.45
+          },
+          "color": "#A9BBD0",
+          "translations": {
+           "ar": {
+            "text": "دروسك وتقدّمك وشهاداتك مرتبطة بحسابك في الأكاديمية."
+           },
+           "tr": {
+            "text": "Dersler, ilerlemen ve sertifikaların akademi hesabına bağlı."
+           }
+          }
+         },
+         {
+          "id": "bp-7",
+          "type": "button",
+          "text": "Sign in",
+          "width": "fill",
+          "height": 52,
+          "radius": 14,
+          "background": "#D4202B",
+          "color": "#FFFFFF",
+          "font": {
+           "weight": 800,
+           "size": 15
+          },
+          "margin": {
+           "top": 8
+          },
+          "icon": "arrow_forward",
+          "icon_position": "end",
+          "motion": {
+           "press": "shrink"
+          },
+          "action": {
+           "type": "screen",
+           "screen": "account"
+          },
+          "translations": {
+           "ar": {
+            "text": "تسجيل الدخول"
+           },
+           "tr": {
+            "text": "Giriş yap"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "id": "bp-8",
+        "type": "learning",
+        "name": "Live sessions",
+        "title": "Live sessions",
+        "learning": {
+         "section": "live",
+         "style": "panel",
+         "accent": "#C41C26",
+         "dark_accent": "#FF6B73",
+         "tint": "#FBE9EA",
+         "dark_tint": "#3A1A24",
+         "idle": "#2F6EA3",
+         "dark_idle": "#8DB9E0"
+        },
+        "visibility": "signed_in",
+        "radius": 16,
+        "margin": {
+         "top": 12
+        },
+        "background": "#FFFFFF",
+        "dark_background": "#0C2742",
+        "border_color": "#E3E8EF",
+        "dark_border_color": "#1A3D5E",
+        "border_width": 1,
+        "shadow": "soft",
+        "translations": {
+         "ar": {
+          "title": "الجلسات المباشرة"
+         },
+         "tr": {
+          "title": "Canlı oturumlar"
+         }
+        }
+       },
+       {
+        "id": "bp-9",
+        "type": "row",
+        "name": "The program",
+        "cross": "end",
+        "margin": {
+         "top": 44,
+         "bottom": 16
+        },
+        "children": [
+         {
+          "id": "bp-10",
+          "type": "column",
+          "width": "fill",
+          "gap": 8,
+          "children": [
+           {
+            "id": "bp-11",
+            "type": "text",
+            "text": "The program",
+            "font": {
+             "size": 11,
+             "weight": 800,
+             "letter_spacing": 1.6,
+             "line_height": 1.2,
+             "uppercase": true
+            },
+            "color": "#C41C26",
+            "dark_color": "#FF6B73",
+            "translations": {
+             "ar": {
+              "text": "البرنامج"
+             },
+             "tr": {
+              "text": "Program"
+             }
+            }
+           },
+           {
+            "id": "bp-12",
+            "type": "text",
+            "text": "One program.\nTwo parts.",
+            "font": {
+             "size": 23,
+             "weight": 700,
+             "line_height": 1.14,
+             "letter_spacing": -0.6
+            },
+            "color": "#0A2A47",
+            "dark_color": "#F2F6FA",
+            "translations": {
+             "ar": {
+              "text": "برنامج واحد.\nجزآن."
+             },
+             "tr": {
+              "text": "Tek program.\nİki bölüm."
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "bp-13",
+        "type": "row",
+        "name": "One program.\nTwo parts.",
+        "gap": 12,
+        "cross": "stretch",
+        "children": [
+         {
+          "id": "bp-14",
+          "type": "column",
+          "name": "ADC Part 1 preparation",
+          "width": "fill",
+          "min_height": 232,
+          "align": "between",
+          "gap": 16,
+          "radius": 20,
+          "padding": {
+           "top": 18,
+           "end": 18,
+           "bottom": 18,
+           "start": 18
+          },
+          "background": "#FFFFFF",
+          "dark_background": "#0C2742",
+          "border_color": "#E3E8EF",
+          "dark_border_color": "#1A3D5E",
+          "border_width": 1,
+          "shadow": "soft",
+          "action": {
+           "type": "screen",
+           "screen": "courses"
+          },
+          "children": [
+           {
+            "id": "bp-15",
+            "type": "row",
+            "cross": "start",
+            "align": "between",
+            "children": [
+             {
+              "id": "bp-16",
+              "type": "text",
+              "text": "1",
+              "font": {
+               "size": 76,
+               "weight": 700,
+               "line_height": 0.86,
+               "letter_spacing": -3.4
+              },
+              "color": "#D4202B",
+              "dark_color": "#FF6B73"
+             },
+             {
+              "id": "bp-17",
+              "type": "icon",
+              "icon": "arrow_outward",
+              "mirror": true,
+              "icon_size": 22,
+              "color": "#0A2A47",
+              "dark_color": "#F2F6FA"
+             }
+            ]
+           },
+           {
+            "id": "bp-18",
+            "type": "column",
+            "gap": 6,
+            "children": [
+             {
+              "id": "bp-19",
+              "type": "text",
+              "text": "Written exam",
+              "font": {
+               "size": 11,
+               "weight": 800,
+               "letter_spacing": 1.6,
+               "uppercase": true
+              },
+              "color": "#C41C26",
+              "dark_color": "#FF6B73",
+              "translations": {
+               "ar": {
+                "text": "الاختبار الكتابي"
+               },
+               "tr": {
+                "text": "Yazılı sınav"
+               }
+              }
+             },
+             {
+              "id": "bp-20",
+              "type": "text",
+              "text": "ADC Part 1 preparation",
+              "font": {
+               "size": 17.5,
+               "weight": 700,
+               "line_height": 1.25,
+               "letter_spacing": -0.25
+              },
+              "color": "#0A2A47",
+              "dark_color": "#F2F6FA",
+              "translations": {
+               "ar": {
+                "text": "التحضير للجزء الأول من ADC"
+               },
+               "tr": {
+                "text": "ADC 1. Bölüm hazırlığı"
+               }
+              }
+             },
+             {
+              "id": "bp-21",
+              "type": "text",
+              "text": "The ADC written exam, topic by topic.",
+              "font": {
+               "size": 12.5,
+               "weight": 500,
+               "line_height": 1.45
+              },
+              "color": "#56657A",
+              "dark_color": "#A9BBD0",
+              "translations": {
+               "ar": {
+                "text": "اختبار ADC الكتابي، موضوعًا بموضوع."
+               },
+               "tr": {
+                "text": "ADC yazılı sınavı, konu konu."
+               }
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "bp-22",
+          "type": "column",
+          "name": "ADC Part 2 preparation",
+          "width": "fill",
+          "min_height": 232,
+          "align": "between",
+          "gap": 16,
+          "radius": 20,
+          "padding": {
+           "top": 18,
+           "end": 18,
+           "bottom": 18,
+           "start": 18
+          },
+          "background": "#0A2A47",
+          "dark_background": "#0F3C63",
+          "action": {
+           "type": "screen",
+           "screen": "courses"
+          },
+          "children": [
+           {
+            "id": "bp-23",
+            "type": "row",
+            "cross": "start",
+            "align": "between",
+            "children": [
+             {
+              "id": "bp-24",
+              "type": "text",
+              "text": "2",
+              "font": {
+               "size": 76,
+               "weight": 700,
+               "line_height": 0.86,
+               "letter_spacing": -3.4
+              },
+              "color": "#8DB9E0",
+              "dark_color": "#8DB9E0"
+             },
+             {
+              "id": "bp-25",
+              "type": "icon",
+              "icon": "arrow_outward",
+              "mirror": true,
+              "icon_size": 22,
+              "color": "#FFFFFF",
+              "dark_color": "#FFFFFF"
+             }
+            ]
+           },
+           {
+            "id": "bp-26",
+            "type": "column",
+            "gap": 6,
+            "children": [
+             {
+              "id": "bp-27",
+              "type": "text",
+              "text": "Practical exam",
+              "font": {
+               "size": 11,
+               "weight": 800,
+               "letter_spacing": 1.6,
+               "uppercase": true
+              },
+              "color": "#8DB9E0",
+              "dark_color": "#8DB9E0",
+              "translations": {
+               "ar": {
+                "text": "الاختبار العملي"
+               },
+               "tr": {
+                "text": "Uygulamalı sınav"
+               }
+              }
+             },
+             {
+              "id": "bp-28",
+              "type": "text",
+              "text": "ADC Part 2 preparation",
+              "font": {
+               "size": 17.5,
+               "weight": 700,
+               "line_height": 1.25,
+               "letter_spacing": -0.25
+              },
+              "color": "#FFFFFF",
+              "dark_color": "#F2F6FA",
+              "translations": {
+               "ar": {
+                "text": "التحضير للجزء الثاني من ADC"
+               },
+               "tr": {
+                "text": "ADC 2. Bölüm hazırlığı"
+               }
+              }
+             },
+             {
+              "id": "bp-29",
+              "type": "text",
+              "text": "Technical + OSCE · onsite & online.",
+              "font": {
+               "size": 12.5,
+               "weight": 500,
+               "line_height": 1.45
+              },
+              "color": "#A9BBD0",
+              "dark_color": "#A9BBD0",
+              "translations": {
+               "ar": {
+                "text": "تقني + OSCE · حضوريًا وعبر الإنترنت."
+               },
+               "tr": {
+                "text": "Teknik + OSCE · yüz yüze ve çevrim içi."
+               }
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "bp-30",
+        "type": "row",
+        "name": "Exam centre",
+        "cross": "end",
+        "margin": {
+         "top": 44,
+         "bottom": 16
+        },
+        "children": [
+         {
+          "id": "bp-31",
+          "type": "column",
+          "width": "fill",
+          "gap": 8,
+          "children": [
+           {
+            "id": "bp-32",
+            "type": "text",
+            "text": "Exam centre",
+            "font": {
+             "size": 11,
+             "weight": 800,
+             "letter_spacing": 1.6,
+             "line_height": 1.2,
+             "uppercase": true
+            },
+            "color": "#C41C26",
+            "dark_color": "#FF6B73",
+            "translations": {
+             "ar": {
+              "text": "مركز الاختبارات"
+             },
+             "tr": {
+              "text": "Sınav merkezi"
+             }
+            }
+           },
+           {
+            "id": "bp-33",
+            "type": "text",
+            "text": "Practise for the real day.",
+            "font": {
+             "size": 23,
+             "weight": 700,
+             "line_height": 1.14,
+             "letter_spacing": -0.6
+            },
+            "color": "#0A2A47",
+            "dark_color": "#F2F6FA",
+            "translations": {
+             "ar": {
+              "text": "تدرّب ليوم الاختبار الحقيقي."
+             },
+             "tr": {
+              "text": "Gerçek gün için pratik yap."
+             }
+            }
+           }
+          ]
+         },
+         {
+          "id": "bp-34",
+          "type": "row",
+          "name": "See all",
+          "cross": "center",
+          "gap": 4,
+          "padding": {
+           "top": 0,
+           "end": 0,
+           "bottom": 3,
+           "start": 12
+          },
+          "action": {
+           "type": "url",
+           "url": "https://australiandentalacademy.com/mock_exam/",
+           "open_in": "in_app"
+          },
+          "children": [
+           {
+            "id": "bp-35",
+            "type": "text",
+            "text": "See all",
+            "font": {
+             "size": 14,
+             "weight": 700,
+             "line_height": 1.2,
+             "letter_spacing": -0.1
+            },
+            "color": "#0A2A47",
+            "dark_color": "#F2F6FA",
+            "translations": {
+             "ar": {
+              "text": "عرض الكل"
+             },
+             "tr": {
+              "text": "Tümünü gör"
+             }
+            }
+           },
+           {
+            "id": "bp-36",
+            "type": "icon",
+            "icon": "arrow_forward",
+            "icon_size": 18,
+            "color": "#0A2A47",
+            "dark_color": "#F2F6FA"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "bp-37",
+        "type": "column",
+        "name": "Mock exam",
+        "radius": 20,
+        "background": "#0A2A47",
+        "dark_background": "#0F3C63",
+        "action": {
+         "type": "url",
+         "url": "https://australiandentalacademy.com/mock_exam/",
+         "open_in": "in_app"
+        },
+        "children": [
+         {
+          "id": "bp-38",
+          "type": "stack",
+          "height": 156,
+          "image_background_url": "http://localhost:3000/stories/bedo-pro/sim-lab.jpg",
+          "children": [
+           {
+            "id": "bp-39",
+            "type": "row",
+            "width": "fill",
+            "align": "start",
+            "cross": "start",
+            "padding": {
+             "top": 16,
+             "end": 16,
+             "bottom": 0,
+             "start": 16
+            },
+            "children": [
+             {
+              "id": "bp-40",
+              "type": "row",
+              "cross": "center",
+              "gap": 5,
+              "radius": 10,
+              "background": "#D4202B",
+              "padding": {
+               "top": 6,
+               "end": 10,
+               "bottom": 6,
+               "start": 10
+              },
+              "width": "hug",
+              "children": [
+               {
+                "id": "bp-41",
+                "type": "icon",
+                "icon": "timer",
+                "icon_size": 15,
+                "color": "#FFFFFF"
+               },
+               {
+                "id": "bp-42",
+                "type": "text",
+                "text": "Timed",
+                "font": {
+                 "size": 11,
+                 "weight": 800,
+                 "letter_spacing": 1.6,
+                 "uppercase": true
+                },
+                "color": "#FFFFFF",
+                "translations": {
+                 "ar": {
+                  "text": "موقوت"
+                 },
+                 "tr": {
+                  "text": "Süreli"
+                 }
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "bp-43",
+          "type": "row",
+          "cross": "center",
+          "gap": 12,
+          "padding": {
+           "top": 16,
+           "end": 16,
+           "bottom": 18,
+           "start": 20
+          },
+          "children": [
+           {
+            "id": "bp-44",
+            "type": "column",
+            "width": "fill",
+            "gap": 4,
+            "children": [
+             {
+              "id": "bp-45",
+              "type": "text",
+              "text": "Mock exam",
+              "font": {
+               "size": 22,
+               "weight": 700,
+               "line_height": 1.14,
+               "letter_spacing": -0.6
+              },
+              "color": "#FFFFFF",
+              "translations": {
+               "ar": {
+                "text": "الاختبار التجريبي"
+               },
+               "tr": {
+                "text": "Deneme sınavı"
+               }
+              }
+             },
+             {
+              "id": "bp-46",
+              "type": "text",
+              "text": "Timed mock exams with instant results.",
+              "font": {
+               "size": 13,
+               "weight": 500,
+               "line_height": 1.45
+              },
+              "color": "#A9BBD0",
+              "translations": {
+               "ar": {
+                "text": "اختبارات تجريبية موقوتة بنتائج فورية."
+               },
+               "tr": {
+                "text": "Anında sonuçlu, süreli deneme sınavları."
+               }
+              }
+             }
+            ]
+           },
+           {
+            "id": "bp-47",
+            "type": "icon",
+            "icon": "north_east",
+            "mirror": true,
+            "icon_size": 22,
+            "color": "#0A2A47",
+            "background": "#FFFFFF",
+            "radius": 23,
+            "width": 46,
+            "height": 46
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "bp-48",
+        "type": "column",
+        "name": "Exam centre",
+        "radius": 16,
+        "margin": {
+         "top": 12
+        },
+        "background": "#FFFFFF",
+        "dark_background": "#0C2742",
+        "border_color": "#E3E8EF",
+        "dark_border_color": "#1A3D5E",
+        "border_width": 1,
+        "shadow": "soft",
+        "children": [
+         {
+          "id": "bp-49",
+          "type": "row",
+          "name": "My past results",
+          "cross": "center",
+          "gap": 12,
+          "padding": {
+           "top": 16,
+           "end": 16,
+           "bottom": 16,
+           "start": 16
+          },
+          "action": {
+           "type": "url",
+           "url": "https://australiandentalacademy.com/dashboard/my-past-results/",
+           "open_in": "in_app"
+          },
+          "children": [
+           {
+            "id": "bp-50",
+            "type": "icon",
+            "icon": "history",
+            "icon_size": 20,
+            "color": "#2F6EA3",
+            "dark_color": "#8DB9E0",
+            "background": "#E7F0F8",
+            "dark_background": "#1A3D5E",
+            "radius": 12,
+            "width": 36,
+            "height": 36
+           },
+           {
+            "id": "bp-51",
+            "type": "column",
+            "width": "fill",
+            "gap": 2,
+            "children": [
+             {
+              "id": "bp-52",
+              "type": "text",
+              "text": "My past results",
+              "font": {
+               "size": 16,
+               "weight": 700,
+               "line_height": 1.25,
+               "letter_spacing": -0.25
+              },
+              "color": "#0A2A47",
+              "dark_color": "#F2F6FA",
+              "translations": {
+               "ar": {
+                "text": "نتائجي السابقة"
+               },
+               "tr": {
+                "text": "Geçmiş sonuçlarım"
+               }
+              }
+             },
+             {
+              "id": "bp-53",
+              "type": "text",
+              "text": "Your previous attempts, saved.",
+              "max_lines": 1,
+              "font": {
+               "size": 12.5,
+               "weight": 500,
+               "line_height": 1.45
+              },
+              "color": "#56657A",
+              "dark_color": "#A9BBD0",
+              "translations": {
+               "ar": {
+                "text": "محاولاتك السابقة، محفوظة."
+               },
+               "tr": {
+                "text": "Önceki denemelerin, kaydedildi."
+               }
+              }
+             }
+            ]
+           },
+           {
+            "id": "bp-54",
+            "type": "text",
+            "text": "02",
+            "font": {
+             "size": 13,
+             "weight": 700,
+             "letter_spacing": -0.6
+            },
+            "color": "#8A97A8",
+            "dark_color": "#A9BBD0"
+           },
+           {
+            "id": "bp-55",
+            "type": "icon",
+            "icon": "chevron_right",
+            "icon_size": 22,
+            "color": "#8A97A8",
+            "dark_color": "#A9BBD0"
+           }
+          ]
+         },
+         {
+          "id": "bp-56",
+          "type": "divider",
+          "height": 1,
+          "background": "#E3E8EF",
+          "dark_background": "#1A3D5E",
+          "margin": {
+           "start": 64
+          }
+         },
+         {
+          "id": "bp-57",
+          "type": "row",
+          "name": "ID verification",
+          "cross": "center",
+          "gap": 12,
+          "padding": {
+           "top": 16,
+           "end": 16,
+           "bottom": 16,
+           "start": 16
+          },
+          "action": {
+           "type": "url",
+           "url": "https://verificationacademy.com.tr/",
+           "open_in": "in_app"
+          },
+          "children": [
+           {
+            "id": "bp-58",
+            "type": "icon",
+            "icon": "verified_user",
+            "icon_size": 20,
+            "color": "#2F6EA3",
+            "dark_color": "#8DB9E0",
+            "background": "#E7F0F8",
+            "dark_background": "#1A3D5E",
+            "radius": 12,
+            "width": 36,
+            "height": 36
+           },
+           {
+            "id": "bp-59",
+            "type": "column",
+            "width": "fill",
+            "gap": 2,
+            "children": [
+             {
+              "id": "bp-60",
+              "type": "text",
+              "text": "ID verification",
+              "font": {
+               "size": 16,
+               "weight": 700,
+               "line_height": 1.25,
+               "letter_spacing": -0.25
+              },
+              "color": "#0A2A47",
+              "dark_color": "#F2F6FA",
+              "translations": {
+               "ar": {
+                "text": "التحقق من الهوية"
+               },
+               "tr": {
+                "text": "Kimlik doğrulama"
+               }
+              }
+             },
+             {
+              "id": "bp-61",
+              "type": "text",
+              "text": "On the verification portal.",
+              "max_lines": 1,
+              "font": {
+               "size": 12.5,
+               "weight": 500,
+               "line_height": 1.45
+              },
+              "color": "#56657A",
+              "dark_color": "#A9BBD0",
+              "translations": {
+               "ar": {
+                "text": "عبر بوابة التحقق."
+               },
+               "tr": {
+                "text": "Doğrulama portalında."
+               }
+              }
+             }
+            ]
+           },
+           {
+            "id": "bp-62",
+            "type": "text",
+            "text": "03",
+            "font": {
+             "size": 13,
+             "weight": 700,
+             "letter_spacing": -0.6
+            },
+            "color": "#8A97A8",
+            "dark_color": "#A9BBD0"
+           },
+           {
+            "id": "bp-63",
+            "type": "icon",
+            "icon": "chevron_right",
+            "icon_size": 22,
+            "color": "#8A97A8",
+            "dark_color": "#A9BBD0"
+           }
+          ]
+         },
+         {
+          "id": "bp-64",
+          "type": "divider",
+          "height": 1,
+          "background": "#E3E8EF",
+          "dark_background": "#1A3D5E",
+          "margin": {
+           "start": 64
+          }
+         },
+         {
+          "id": "bp-65",
+          "type": "row",
+          "name": "Free lectures",
+          "cross": "center",
+          "gap": 12,
+          "padding": {
+           "top": 16,
+           "end": 16,
+           "bottom": 16,
+           "start": 16
+          },
+          "action": {
+           "type": "url",
+           "url": "https://australiandentalacademy.com/dashboard/free_lectures/",
+           "open_in": "in_app"
+          },
+          "children": [
+           {
+            "id": "bp-66",
+            "type": "icon",
+            "icon": "co_present",
+            "icon_size": 20,
+            "color": "#2F6EA3",
+            "dark_color": "#8DB9E0",
+            "background": "#E7F0F8",
+            "dark_background": "#1A3D5E",
+            "radius": 12,
+            "width": 36,
+            "height": 36
+           },
+           {
+            "id": "bp-67",
+            "type": "column",
+            "width": "fill",
+            "gap": 2,
+            "children": [
+             {
+              "id": "bp-68",
+              "type": "text",
+              "text": "Free lectures",
+              "font": {
+               "size": 16,
+               "weight": 700,
+               "line_height": 1.25,
+               "letter_spacing": -0.25
+              },
+              "color": "#0A2A47",
+              "dark_color": "#F2F6FA",
+              "translations": {
+               "ar": {
+                "text": "محاضرات مجانية"
+               },
+               "tr": {
+                "text": "Ücretsiz dersler"
+               }
+              }
+             },
+             {
+              "id": "bp-69",
+              "type": "text",
+              "text": "Free recorded lectures from our tutors — a taste of how we teach.",
+              "max_lines": 1,
+              "font": {
+               "size": 12.5,
+               "weight": 500,
+               "line_height": 1.45
+              },
+              "color": "#56657A",
+              "dark_color": "#A9BBD0",
+              "translations": {
+               "ar": {
+                "text": "محاضرات مسجّلة مجانية من مدرّسينا، لتتعرّف على طريقتنا في التدريس."
+               },
+               "tr": {
+                "text": "Eğitmenlerimizden ücretsiz kayıtlı dersler: nasıl öğrettiğimizin bir tadı."
+               }
+              }
+             }
+            ]
+           },
+           {
+            "id": "bp-70",
+            "type": "text",
+            "text": "04",
+            "font": {
+             "size": 13,
+             "weight": 700,
+             "letter_spacing": -0.6
+            },
+            "color": "#8A97A8",
+            "dark_color": "#A9BBD0"
+           },
+           {
+            "id": "bp-71",
+            "type": "icon",
+            "icon": "chevron_right",
+            "icon_size": 22,
+            "color": "#8A97A8",
+            "dark_color": "#A9BBD0"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "bp-72",
+        "type": "row",
+        "name": "Courses",
+        "cross": "end",
+        "margin": {
+         "top": 44,
+         "bottom": 16
+        },
+        "children": [
+         {
+          "id": "bp-73",
+          "type": "column",
+          "width": "fill",
+          "gap": 8,
+          "children": [
+           {
+            "id": "bp-74",
+            "type": "text",
+            "text": "Courses",
+            "font": {
+             "size": 11,
+             "weight": 800,
+             "letter_spacing": 1.6,
+             "line_height": 1.2,
+             "uppercase": true
+            },
+            "color": "#C41C26",
+            "dark_color": "#FF6B73",
+            "translations": {
+             "ar": {
+              "text": "الدورات"
+             },
+             "tr": {
+              "text": "Kurslar"
+             }
+            }
+           },
+           {
+            "id": "bp-75",
+            "type": "text",
+            "text": "Start with a single course.",
+            "font": {
+             "size": 23,
+             "weight": 700,
+             "line_height": 1.14,
+             "letter_spacing": -0.6
+            },
+            "color": "#0A2A47",
+            "dark_color": "#F2F6FA",
+            "translations": {
+             "ar": {
+              "text": "ابدأ بدورة واحدة."
+             },
+             "tr": {
+              "text": "Tek bir kursla başla."
+             }
+            }
+           }
+          ]
+         },
+         {
+          "id": "bp-76",
+          "type": "row",
+          "name": "See all",
+          "cross": "center",
+          "gap": 4,
+          "padding": {
+           "top": 0,
+           "end": 0,
+           "bottom": 3,
+           "start": 12
+          },
+          "action": {
+           "type": "screen",
+           "screen": "courses"
+          },
+          "children": [
+           {
+            "id": "bp-77",
+            "type": "text",
+            "text": "See all",
+            "font": {
+             "size": 14,
+             "weight": 700,
+             "line_height": 1.2,
+             "letter_spacing": -0.1
+            },
+            "color": "#0A2A47",
+            "dark_color": "#F2F6FA",
+            "translations": {
+             "ar": {
+              "text": "عرض الكل"
+             },
+             "tr": {
+              "text": "Tümünü gör"
+             }
+            }
+           },
+           {
+            "id": "bp-78",
+            "type": "icon",
+            "icon": "arrow_forward",
+            "icon_size": 18,
+            "color": "#0A2A47",
+            "dark_color": "#F2F6FA"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "bp-79",
+        "type": "items",
+        "source": "courses",
+        "layout": "carousel",
+        "gap": 16,
+        "query": {
+         "limit": 6,
+         "category_id": null,
+         "featured": false,
+         "sort": "popular",
+         "ids": []
+        },
+        "card": {
+         "id": "bp-80",
+         "type": "column",
+         "width": 214,
+         "children": [
+          {
+           "id": "bp-81",
+           "type": "image",
+           "bind": "image",
+           "width": "fill",
+           "height": 230,
+           "radius": 16
+          },
+          {
+           "id": "bp-82",
+           "type": "text",
+           "bind": "title",
+           "max_lines": 2,
+           "margin": {
+            "top": 14
+           },
+           "font": {
+            "size": 17,
+            "weight": 700,
+            "line_height": 1.25,
+            "letter_spacing": -0.25
+           },
+           "color": "#0A2A47",
+           "dark_color": "#F2F6FA"
+          },
+          {
+           "id": "bp-83",
+           "type": "text",
+           "bind": "subtitle",
+           "max_lines": 1,
+           "margin": {
+            "top": 4
+           },
+           "font": {
+            "size": 13,
+            "weight": 500,
+            "line_height": 1.45
+           },
+           "color": "#56657A",
+           "dark_color": "#A9BBD0"
+          }
+         ]
+        }
+       },
+       {
+        "id": "bp-84",
+        "type": "row",
+        "name": "Why the academy",
+        "cross": "end",
+        "margin": {
+         "top": 44,
+         "bottom": 16
+        },
+        "children": [
+         {
+          "id": "bp-85",
+          "type": "column",
+          "width": "fill",
+          "gap": 8,
+          "children": [
+           {
+            "id": "bp-86",
+            "type": "text",
+            "text": "Why the academy",
+            "font": {
+             "size": 11,
+             "weight": 800,
+             "letter_spacing": 1.6,
+             "line_height": 1.2,
+             "uppercase": true
+            },
+            "color": "#C41C26",
+            "dark_color": "#FF6B73",
+            "translations": {
+             "ar": {
+              "text": "لماذا الأكاديمية"
+             },
+             "tr": {
+              "text": "Neden akademi"
+             }
+            }
+           },
+           {
+            "id": "bp-87",
+            "type": "text",
+            "text": "Learned the way it’s practised.",
+            "font": {
+             "size": 23,
+             "weight": 700,
+             "line_height": 1.14,
+             "letter_spacing": -0.6
+            },
+            "color": "#0A2A47",
+            "dark_color": "#F2F6FA",
+            "translations": {
+             "ar": {
+              "text": "تُتعلَّم كما تُمارَس."
+             },
+             "tr": {
+              "text": "Uygulandığı gibi öğrenilir."
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "bp-88",
+        "type": "column",
+        "name": "Why the academy",
+        "children": [
+         {
+          "id": "bp-89",
+          "type": "column",
+          "name": "Hands-on clinical workshops",
+          "children": [
+           {
+            "id": "bp-90",
+            "type": "divider",
+            "height": 1,
+            "background": "#E3E8EF",
+            "dark_background": "#1A3D5E"
+           },
+           {
+            "id": "bp-91",
+            "type": "row",
+            "cross": "start",
+            "padding": {
+             "top": 20,
+             "end": 0,
+             "bottom": 20,
+             "start": 0
+            },
+            "children": [
+             {
+              "id": "bp-92",
+              "type": "text",
+              "text": "01",
+              "width": 56,
+              "font": {
+               "size": 26,
+               "weight": 700,
+               "line_height": 1,
+               "letter_spacing": -1.2
+              },
+              "color": "#2F6EA3",
+              "dark_color": "#8DB9E0"
+             },
+             {
+              "id": "bp-93",
+              "type": "column",
+              "width": "fill",
+              "gap": 6,
+              "children": [
+               {
+                "id": "bp-94",
+                "type": "text",
+                "text": "Hands-on clinical workshops",
+                "font": {
+                 "size": 17,
+                 "weight": 700,
+                 "line_height": 1.25,
+                 "letter_spacing": -0.25
+                },
+                "color": "#0A2A47",
+                "dark_color": "#F2F6FA",
+                "translations": {
+                 "ar": {
+                  "text": "ورش سريرية عملية"
+                 },
+                 "tr": {
+                  "text": "Uygulamalı klinik atölyeler"
+                 }
+                }
+               },
+               {
+                "id": "bp-95",
+                "type": "text",
+                "text": "Every part ends in supervised sessions on models and patients.",
+                "font": {
+                 "size": 14,
+                 "weight": 500,
+                 "line_height": 1.45
+                },
+                "color": "#56657A",
+                "dark_color": "#A9BBD0",
+                "translations": {
+                 "ar": {
+                  "text": "ينتهي كل جزء بجلسات تحت الإشراف على النماذج والمرضى."
+                 },
+                 "tr": {
+                  "text": "Her bölüm, modeller ve hastalar üzerinde gözetimli oturumlarla biter."
+                 }
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "bp-96",
+          "type": "column",
+          "name": "Small cohorts",
+          "children": [
+           {
+            "id": "bp-97",
+            "type": "divider",
+            "height": 1,
+            "background": "#E3E8EF",
+            "dark_background": "#1A3D5E"
+           },
+           {
+            "id": "bp-98",
+            "type": "row",
+            "cross": "start",
+            "padding": {
+             "top": 20,
+             "end": 0,
+             "bottom": 20,
+             "start": 0
+            },
+            "children": [
+             {
+              "id": "bp-99",
+              "type": "text",
+              "text": "02",
+              "width": 56,
+              "font": {
+               "size": 26,
+               "weight": 700,
+               "line_height": 1,
+               "letter_spacing": -1.2
+              },
+              "color": "#2F6EA3",
+              "dark_color": "#8DB9E0"
+             },
+             {
+              "id": "bp-100",
+              "type": "column",
+              "width": "fill",
+              "gap": 6,
+              "children": [
+               {
+                "id": "bp-101",
+                "type": "text",
+                "text": "Small cohorts",
+                "font": {
+                 "size": 17,
+                 "weight": 700,
+                 "line_height": 1.25,
+                 "letter_spacing": -0.25
+                },
+                "color": "#0A2A47",
+                "dark_color": "#F2F6FA",
+                "translations": {
+                 "ar": {
+                  "text": "مجموعات صغيرة"
+                 },
+                 "tr": {
+                  "text": "Küçük gruplar"
+                 }
+                }
+               },
+               {
+                "id": "bp-102",
+                "type": "text",
+                "text": "Limited seats so every participant gets direct feedback.",
+                "font": {
+                 "size": 14,
+                 "weight": 500,
+                 "line_height": 1.45
+                },
+                "color": "#56657A",
+                "dark_color": "#A9BBD0",
+                "translations": {
+                 "ar": {
+                  "text": "مقاعد محدودة ليحصل كل مشارك على ملاحظات مباشرة."
+                 },
+                 "tr": {
+                  "text": "Her katılımcı doğrudan geri bildirim alsın diye sınırlı kontenjan."
+                 }
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "bp-103",
+          "type": "column",
+          "name": "Certificate per part",
+          "children": [
+           {
+            "id": "bp-104",
+            "type": "divider",
+            "height": 1,
+            "background": "#E3E8EF",
+            "dark_background": "#1A3D5E"
+           },
+           {
+            "id": "bp-105",
+            "type": "row",
+            "cross": "start",
+            "padding": {
+             "top": 20,
+             "end": 0,
+             "bottom": 20,
+             "start": 0
+            },
+            "children": [
+             {
+              "id": "bp-106",
+              "type": "text",
+              "text": "03",
+              "width": 56,
+              "font": {
+               "size": 26,
+               "weight": 700,
+               "line_height": 1,
+               "letter_spacing": -1.2
+              },
+              "color": "#2F6EA3",
+              "dark_color": "#8DB9E0"
+             },
+             {
+              "id": "bp-107",
+              "type": "column",
+              "width": "fill",
+              "gap": 6,
+              "children": [
+               {
+                "id": "bp-108",
+                "type": "text",
+                "text": "Certificate per part",
+                "font": {
+                 "size": 17,
+                 "weight": 700,
+                 "line_height": 1.25,
+                 "letter_spacing": -0.25
+                },
+                "color": "#0A2A47",
+                "dark_color": "#F2F6FA",
+                "translations": {
+                 "ar": {
+                  "text": "شهادة لكل جزء"
+                 },
+                 "tr": {
+                  "text": "Her bölüme sertifika"
+                 }
+                }
+               },
+               {
+                "id": "bp-109",
+                "type": "text",
+                "text": "A separate certificate on completing Part 1 and Part 2.",
+                "font": {
+                 "size": 14,
+                 "weight": 500,
+                 "line_height": 1.45
+                },
+                "color": "#56657A",
+                "dark_color": "#A9BBD0",
+                "translations": {
+                 "ar": {
+                  "text": "شهادة مستقلة عند إتمام الجزء الأول والثاني."
+                 },
+                 "tr": {
+                  "text": "1. ve 2. Bölümü tamamlayınca ayrı bir sertifika."
+                 }
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "bp-110",
+          "type": "column",
+          "name": "Two campuses",
+          "children": [
+           {
+            "id": "bp-111",
+            "type": "divider",
+            "height": 1,
+            "background": "#E3E8EF",
+            "dark_background": "#1A3D5E"
+           },
+           {
+            "id": "bp-112",
+            "type": "row",
+            "cross": "start",
+            "padding": {
+             "top": 20,
+             "end": 0,
+             "bottom": 20,
+             "start": 0
+            },
+            "children": [
+             {
+              "id": "bp-113",
+              "type": "text",
+              "text": "04",
+              "width": 56,
+              "font": {
+               "size": 26,
+               "weight": 700,
+               "line_height": 1,
+               "letter_spacing": -1.2
+              },
+              "color": "#2F6EA3",
+              "dark_color": "#8DB9E0"
+             },
+             {
+              "id": "bp-114",
+              "type": "column",
+              "width": "fill",
+              "gap": 6,
+              "children": [
+               {
+                "id": "bp-115",
+                "type": "text",
+                "text": "Two campuses",
+                "font": {
+                 "size": 17,
+                 "weight": 700,
+                 "line_height": 1.25,
+                 "letter_spacing": -0.25
+                },
+                "color": "#0A2A47",
+                "dark_color": "#F2F6FA",
+                "translations": {
+                 "ar": {
+                  "text": "حرمان"
+                 },
+                 "tr": {
+                  "text": "İki kampüs"
+                 }
+                }
+               },
+               {
+                "id": "bp-116",
+                "type": "text",
+                "text": "Melbourne Docklands — minutes from the ADC exam centre — and Parramatta, Sydney.",
+                "font": {
+                 "size": 14,
+                 "weight": 500,
+                 "line_height": 1.45
+                },
+                "color": "#56657A",
+                "dark_color": "#A9BBD0",
+                "translations": {
+                 "ar": {
+                  "text": "ملبورن دوكلاندز، على بعد دقائق من مركز اختبار ADC، وباراماتا في سيدني."
+                 },
+                 "tr": {
+                  "text": "Melbourne Docklands (ADC sınav merkezine dakikalar) ve Sidney'de Parramatta."
+                 }
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "bp-117",
+          "type": "divider",
+          "height": 1,
+          "background": "#E3E8EF",
+          "dark_background": "#1A3D5E"
+         }
+        ]
+       },
+       {
+        "id": "bp-118",
+        "type": "row",
+        "name": "Our champions",
+        "cross": "end",
+        "margin": {
+         "top": 44,
+         "bottom": 16
+        },
+        "children": [
+         {
+          "id": "bp-119",
+          "type": "column",
+          "width": "fill",
+          "gap": 8,
+          "children": [
+           {
+            "id": "bp-120",
+            "type": "text",
+            "text": "Our champions",
+            "font": {
+             "size": 11,
+             "weight": 800,
+             "letter_spacing": 1.6,
+             "line_height": 1.2,
+             "uppercase": true
+            },
+            "color": "#C41C26",
+            "dark_color": "#FF6B73",
+            "translations": {
+             "ar": {
+              "text": "أبطالنا"
+             },
+             "tr": {
+              "text": "Şampiyonlarımız"
+             }
+            }
+           },
+           {
+            "id": "bp-121",
+            "type": "text",
+            "text": "Real candidates.\nReal results.",
+            "font": {
+             "size": 23,
+             "weight": 700,
+             "line_height": 1.14,
+             "letter_spacing": -0.6
+            },
+            "color": "#0A2A47",
+            "dark_color": "#F2F6FA",
+            "translations": {
+             "ar": {
+              "text": "مرشحون حقيقيون.\nنتائج حقيقية."
+             },
+             "tr": {
+              "text": "Gerçek adaylar.\nGerçek sonuçlar."
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "bp-122",
+        "type": "row",
+        "name": "Our champions",
+        "cross": "end",
+        "radius": 20,
+        "padding": {
+         "top": 22,
+         "end": 22,
+         "bottom": 22,
+         "start": 22
+        },
+        "background": "#0A2A47",
+        "dark_background": "#0F3C63",
+        "children": [
+         {
+          "id": "bp-123",
+          "type": "column",
+          "width": "fill",
+          "gap": 6,
+          "children": [
+           {
+            "id": "bp-124",
+            "type": "text",
+            "text": "100%",
+            "font": {
+             "size": 64,
+             "weight": 700,
+             "line_height": 1,
+             "letter_spacing": -2.9
+            },
+            "color": "#FFFFFF"
+           },
+           {
+            "id": "bp-125",
+            "type": "text",
+            "text": "recommend us",
+            "font": {
+             "size": 17,
+             "weight": 700,
+             "line_height": 1.25,
+             "letter_spacing": -0.25
+            },
+            "color": "#8DB9E0",
+            "translations": {
+             "ar": {
+              "text": "يوصون بنا"
+             },
+             "tr": {
+              "text": "bizi öneriyor"
+             }
+            }
+           }
+          ]
+         },
+         {
+          "id": "bp-126",
+          "type": "column",
+          "cross": "end",
+          "gap": 4,
+          "children": [
+           {
+            "id": "bp-127",
+            "type": "text",
+            "text": "349",
+            "font": {
+             "size": 30,
+             "weight": 700,
+             "line_height": 1,
+             "letter_spacing": -1.35
+            },
+            "color": "#FFFFFF"
+           },
+           {
+            "id": "bp-128",
+            "type": "text",
+            "text": "reviews on Facebook",
+            "width": 110,
+            "text_align": "end",
+            "font": {
+             "size": 12,
+             "weight": 500,
+             "line_height": 1.45
+            },
+            "color": "#A9BBD0",
+            "translations": {
+             "ar": {
+              "text": "مراجعة على فيسبوك"
+             },
+             "tr": {
+              "text": "Facebook yorumu"
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "bp-129",
+        "type": "column",
+        "name": "Matias Martin",
+        "radius": 20,
+        "padding": {
+         "top": 16,
+         "end": 20,
+         "bottom": 20,
+         "start": 20
+        },
+        "margin": {
+         "top": 12
+        },
+        "background": "#FFFFFF",
+        "dark_background": "#0C2742",
+        "border_color": "#E3E8EF",
+        "dark_border_color": "#1A3D5E",
+        "border_width": 1,
+        "shadow": "soft",
+        "children": [
+         {
+          "id": "bp-130",
+          "type": "text",
+          "text": "“",
+          "font": {
+           "size": 54,
+           "weight": 700,
+           "line_height": 1
+          },
+          "color": "#D4202B",
+          "dark_color": "#FF6B73"
+         },
+         {
+          "id": "bp-131",
+          "type": "text",
+          "text": "Thanks to you I finally passed the ADC practical exam, after attempting it before with other mentors. Dr Bedo’s team is the best — special thanks to the Parramatta academy.",
+          "font": {
+           "size": 15,
+           "line_height": 1.55
+          },
+          "color": "#0A2A47",
+          "dark_color": "#F2F6FA",
+          "translations": {
+           "ar": {
+            "text": "Thanks to you I finally passed the ADC practical exam, after attempting it before with other mentors. Dr Bedo’s team is the best — special thanks to the Parramatta academy."
+           },
+           "tr": {
+            "text": "Thanks to you I finally passed the ADC practical exam, after attempting it before with other mentors. Dr Bedo’s team is the best — special thanks to the Parramatta academy."
+           }
+          }
+         },
+         {
+          "id": "bp-132",
+          "type": "row",
+          "cross": "center",
+          "gap": 12,
+          "margin": {
+           "top": 16
+          },
+          "children": [
+           {
+            "id": "bp-133",
+            "type": "text",
+            "text": "MM",
+            "width": 38,
+            "height": 38,
+            "radius": 19,
+            "text_align": "center",
+            "padding": {
+             "top": 10,
+             "end": 0,
+             "bottom": 10,
+             "start": 0
+            },
+            "font": {
+             "size": 13,
+             "weight": 700
+            },
+            "background": "#E7F0F8",
+            "dark_background": "#1A3D5E",
+            "color": "#2F6EA3",
+            "dark_color": "#8DB9E0"
+           },
+           {
+            "id": "bp-134",
+            "type": "column",
+            "width": "fill",
+            "children": [
+             {
+              "id": "bp-135",
+              "type": "text",
+              "text": "Matias Martin",
+              "font": {
+               "size": 14,
+               "weight": 700,
+               "line_height": 1.2
+              },
+              "color": "#0A2A47",
+              "dark_color": "#F2F6FA"
+             },
+             {
+              "id": "bp-136",
+              "type": "text",
+              "text": "Parramatta · Passed ADC Part 2",
+              "font": {
+               "size": 12,
+               "weight": 500,
+               "line_height": 1.45
+              },
+              "color": "#56657A",
+              "dark_color": "#A9BBD0",
+              "translations": {
+               "ar": {
+                "text": "Parramatta · Passed ADC Part 2"
+               },
+               "tr": {
+                "text": "Parramatta · Passed ADC Part 2"
+               }
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "bp-137",
+        "type": "column",
+        "name": "Haya Noor",
+        "radius": 20,
+        "padding": {
+         "top": 16,
+         "end": 20,
+         "bottom": 20,
+         "start": 20
+        },
+        "margin": {
+         "top": 12
+        },
+        "background": "#FFFFFF",
+        "dark_background": "#0C2742",
+        "border_color": "#E3E8EF",
+        "dark_border_color": "#1A3D5E",
+        "border_width": 1,
+        "shadow": "soft",
+        "children": [
+         {
+          "id": "bp-138",
+          "type": "text",
+          "text": "“",
+          "font": {
+           "size": 54,
+           "weight": 700,
+           "line_height": 1
+          },
+          "color": "#D4202B",
+          "dark_color": "#FF6B73"
+         },
+         {
+          "id": "bp-139",
+          "type": "text",
+          "text": "The Part 2 technical course was super useful and gave me confidence for the exam. All the tutors are very helpful and supportive. Highly recommend!",
+          "font": {
+           "size": 15,
+           "line_height": 1.55
+          },
+          "color": "#0A2A47",
+          "dark_color": "#F2F6FA",
+          "translations": {
+           "ar": {
+            "text": "The Part 2 technical course was super useful and gave me confidence for the exam. All the tutors are very helpful and supportive. Highly recommend!"
+           },
+           "tr": {
+            "text": "The Part 2 technical course was super useful and gave me confidence for the exam. All the tutors are very helpful and supportive. Highly recommend!"
+           }
+          }
+         },
+         {
+          "id": "bp-140",
+          "type": "row",
+          "cross": "center",
+          "gap": 12,
+          "margin": {
+           "top": 16
+          },
+          "children": [
+           {
+            "id": "bp-141",
+            "type": "text",
+            "text": "HN",
+            "width": 38,
+            "height": 38,
+            "radius": 19,
+            "text_align": "center",
+            "padding": {
+             "top": 10,
+             "end": 0,
+             "bottom": 10,
+             "start": 0
+            },
+            "font": {
+             "size": 13,
+             "weight": 700
+            },
+            "background": "#E7F0F8",
+            "dark_background": "#1A3D5E",
+            "color": "#2F6EA3",
+            "dark_color": "#8DB9E0"
+           },
+           {
+            "id": "bp-142",
+            "type": "column",
+            "width": "fill",
+            "children": [
+             {
+              "id": "bp-143",
+              "type": "text",
+              "text": "Haya Noor",
+              "font": {
+               "size": 14,
+               "weight": 700,
+               "line_height": 1.2
+              },
+              "color": "#0A2A47",
+              "dark_color": "#F2F6FA"
+             },
+             {
+              "id": "bp-144",
+              "type": "text",
+              "text": "Facebook review",
+              "font": {
+               "size": 12,
+               "weight": 500,
+               "line_height": 1.45
+              },
+              "color": "#56657A",
+              "dark_color": "#A9BBD0",
+              "translations": {
+               "ar": {
+                "text": "Facebook review"
+               },
+               "tr": {
+                "text": "Facebook review"
+               }
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "bp-145",
+        "type": "column",
+        "name": "Our vision,",
+        "radius": 20,
+        "padding": {
+         "top": 28,
+         "end": 22,
+         "bottom": 28,
+         "start": 22
+        },
+        "margin": {
+         "top": 44
+        },
+        "background": "#0A2A47",
+        "dark_background": "#0F3C63",
+        "children": [
+         {
+          "id": "bp-146",
+          "type": "image",
+          "image_url": "http://localhost:3000/stories/bedo-pro/crest.png",
+          "width": 56,
+          "height": 56,
+          "fit": "contain",
+          "margin": {
+           "bottom": 20
+          }
+         },
+         {
+          "id": "bp-147",
+          "type": "text",
+          "text": "Our vision,",
+          "font": {
+           "size": 36,
+           "weight": 700,
+           "line_height": 1.02,
+           "letter_spacing": -1.7
+          },
+          "color": "#FFFFFF",
+          "translations": {
+           "ar": {
+            "text": "رؤيتنا،"
+           },
+           "tr": {
+            "text": "Vizyonumuz,"
+           }
+          }
+         },
+         {
+          "id": "bp-148",
+          "type": "text",
+          "text": "your future.",
+          "font": {
+           "size": 36,
+           "weight": 700,
+           "line_height": 1.02,
+           "letter_spacing": -1.7
+          },
+          "color": "#8DB9E0",
+          "translations": {
+           "ar": {
+            "text": "مستقبلك."
+           },
+           "tr": {
+            "text": "geleceğin."
+           }
+          }
+         },
+         {
+          "id": "bp-149",
+          "type": "text",
+          "text": "Postgraduate dental education, online and in person.",
+          "font": {
+           "size": 14,
+           "weight": 500,
+           "line_height": 1.45
+          },
+          "color": "#A9BBD0",
+          "margin": {
+           "top": 16
+          },
+          "translations": {
+           "ar": {
+            "text": "تعليم عالٍ في طب الأسنان، عبر الإنترنت وحضوريًا."
+           },
+           "tr": {
+            "text": "Çevrim içi ve yüz yüze diş hekimliği lisansüstü eğitimi."
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "slug": "courses",
+    "title": "Courses",
+    "translations": {
+     "ar": {
+      "title": "الدورات"
+     },
+     "tr": {
+      "title": "Kurslar"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Courses",
+      "buttons": [
+       "notifications"
+      ],
+      "translations": {
+       "ar": {
+        "title": "الدورات"
+       },
+       "tr": {
+        "title": "Kurslar"
+       }
+      },
+      "background": "#F4F7FA",
+      "color": "#0A2A47",
+      "dark_background": "#061B30",
+      "dark_color": "#F2F6FA"
+     },
+     "body": {
+      "id": "bp-150",
+      "type": "column",
+      "children": [
+       {
+        "id": "bp-151",
+        "type": "row",
+        "name": "Note",
+        "gap": 10,
+        "cross": "center",
+        "padding": {
+         "top": 12,
+         "end": 14,
+         "bottom": 12,
+         "start": 14
+        },
+        "margin": {
+         "top": 10,
+         "end": 16,
+         "bottom": 2,
+         "start": 16
+        },
+        "radius": 16,
+        "background": "#E2E5E9",
+        "dark_background": "#11192A",
+        "children": [
+         {
+          "id": "bp-152",
+          "type": "icon",
+          "icon": "school",
+          "icon_size": 22,
+          "color": "#0A2A47",
+          "dark_color": "#919FAC"
+         },
+         {
+          "id": "bp-153",
+          "type": "text",
+          "text": "Learn from teachers who know their subject.",
+          "translations": {
+           "ar": {
+            "text": "تعلّم من معلمين متمكّنين من موادهم."
+           },
+           "tr": {
+            "text": "Konusunu bilen öğretmenlerden öğrenin."
+           }
+          },
+          "width": "fill",
+          "font": {
+           "size": 14,
+           "weight": 600,
+           "line_height": 1.35
+          },
+          "color": "#24222F",
+          "dark_color": "#EDE9F6"
+         }
+        ]
+       }
+      ]
+     },
+     "screen": "courses"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "learning",
+    "title": "Learning",
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Learning",
+      "buttons": [
+       "notifications"
+      ],
+      "background": "#F4F7FA",
+      "color": "#0A2A47",
+      "dark_background": "#061B30",
+      "dark_color": "#F2F6FA"
+     },
+     "body": {
+      "id": "bp-154",
+      "type": "column",
+      "children": [
+       {
+        "id": "bp-155",
+        "type": "row",
+        "name": "Note",
+        "gap": 10,
+        "cross": "center",
+        "padding": {
+         "top": 12,
+         "end": 14,
+         "bottom": 12,
+         "start": 14
+        },
+        "margin": {
+         "top": 10,
+         "end": 16,
+         "bottom": 2,
+         "start": 16
+        },
+        "radius": 16,
+        "background": "#E2E5E9",
+        "dark_background": "#11192A",
+        "children": [
+         {
+          "id": "bp-156",
+          "type": "icon",
+          "icon": "play_circle",
+          "icon_size": 22,
+          "color": "#0A2A47",
+          "dark_color": "#919FAC"
+         },
+         {
+          "id": "bp-157",
+          "type": "text",
+          "text": "Pick up where you left off.",
+          "translations": {
+           "ar": {
+            "text": "تابع من حيث توقفت."
+           },
+           "tr": {
+            "text": "Kaldığınız yerden devam edin."
+           }
+          },
+          "width": "fill",
+          "font": {
+           "size": 14,
+           "weight": 600,
+           "line_height": 1.35
+          },
+          "color": "#24222F",
+          "dark_color": "#EDE9F6"
+         }
+        ]
+       }
+      ]
+     },
+     "screen": "my_courses"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "account",
+    "title": "Account",
+    "translations": {
+     "ar": {
+      "title": "حسابي"
+     },
+     "tr": {
+      "title": "Hesabım"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "bp-158",
+      "type": "column",
+      "children": [
+       {
+        "id": "bp-159",
+        "type": "button",
+        "name": "Sign out",
+        "text": "Sign out",
+        "translations": {
+         "ar": {
+          "text": "تسجيل الخروج"
+         },
+         "tr": {
+          "text": "Çıkış yap"
+         }
+        },
+        "action": {
+         "type": "sign_out"
+        },
+        "visibility": "signed_in",
+        "width": "fill",
+        "height": 48,
+        "radius": 14,
+        "border_color": "#B42318",
+        "dark_border_color": "#F0907F",
+        "border_width": 1.5,
+        "color": "#B42318",
+        "dark_color": "#F0907F",
+        "font": {
+         "size": 15,
+         "weight": 700
+        },
+        "text_align": "center",
+        "margin": {
+         "top": 16,
+         "end": 16,
+         "bottom": 16,
+         "start": 16
+        }
+       }
+      ]
+     },
+     "screen": "account"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "favorites",
+    "title": "Wishlist",
+    "translations": {
+     "ar": {
+      "title": "المفضلة"
+     },
+     "tr": {
+      "title": "Favoriler"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Wishlist",
+      "translations": {
+       "ar": {
+        "title": "المفضلة"
+       },
+       "tr": {
+        "title": "Favoriler"
+       }
+      },
+      "background": "#F4F7FA",
+      "color": "#0A2A47",
+      "dark_background": "#061B30",
+      "dark_color": "#F2F6FA"
+     },
+     "body": {
+      "id": "bp-160",
+      "type": "column",
+      "children": []
+     },
+     "screen": "favorites"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "orders",
+    "title": "My orders",
+    "translations": {
+     "ar": {
+      "title": "طلباتي"
+     },
+     "tr": {
+      "title": "Siparişlerim"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "My orders",
+      "translations": {
+       "ar": {
+        "title": "طلباتي"
+       },
+       "tr": {
+        "title": "Siparişlerim"
+       }
+      },
+      "background": "#F4F7FA",
+      "color": "#0A2A47",
+      "dark_background": "#061B30",
+      "dark_color": "#F2F6FA"
+     },
+     "body": {
+      "id": "bp-161",
+      "type": "column",
+      "children": []
+     },
+     "screen": "orders"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "settings",
+    "title": "Settings",
+    "translations": {
+     "ar": {
+      "title": "الإعدادات"
+     },
+     "tr": {
+      "title": "Ayarlar"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Settings",
+      "translations": {
+       "ar": {
+        "title": "الإعدادات"
+       },
+       "tr": {
+        "title": "Ayarlar"
+       }
+      },
+      "background": "#F4F7FA",
+      "color": "#0A2A47",
+      "dark_background": "#061B30",
+      "dark_color": "#F2F6FA"
+     },
+     "body": {
+      "id": "bp-162",
+      "type": "column",
+      "children": []
+     },
+     "screen": "settings"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "notifications",
+    "title": "Notifications",
+    "translations": {
+     "ar": {
+      "title": "الإشعارات"
+     },
+     "tr": {
+      "title": "Bildirimler"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Notifications",
+      "translations": {
+       "ar": {
+        "title": "الإشعارات"
+       },
+       "tr": {
+        "title": "Bildirimler"
+       }
+      },
+      "background": "#F4F7FA",
+      "color": "#0A2A47",
+      "dark_background": "#061B30",
+      "dark_color": "#F2F6FA"
+     },
+     "body": {
+      "id": "bp-163",
+      "type": "column",
+      "children": []
+     },
+     "screen": "notifications"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "edit-profile",
+    "title": "Edit profile",
+    "translations": {
+     "ar": {
+      "title": "تعديل الملف الشخصي"
+     },
+     "tr": {
+      "title": "Profili düzenle"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Edit profile",
+      "translations": {
+       "ar": {
+        "title": "تعديل الملف الشخصي"
+       },
+       "tr": {
+        "title": "Profili düzenle"
+       }
+      },
+      "background": "#F4F7FA",
+      "color": "#0A2A47",
+      "dark_background": "#061B30",
+      "dark_color": "#F2F6FA"
+     },
+     "body": {
+      "id": "bp-164",
+      "type": "column",
+      "children": []
+     },
+     "screen": "edit_profile"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "devices",
+    "title": "Devices",
+    "translations": {
+     "ar": {
+      "title": "الأجهزة"
+     },
+     "tr": {
+      "title": "Cihazlar"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Devices",
+      "translations": {
+       "ar": {
+        "title": "الأجهزة"
+       },
+       "tr": {
+        "title": "Cihazlar"
+       }
+      },
+      "background": "#F4F7FA",
+      "color": "#0A2A47",
+      "dark_background": "#061B30",
+      "dark_color": "#F2F6FA"
+     },
+     "body": {
+      "id": "bp-165",
+      "type": "column",
+      "children": []
+     },
+     "screen": "devices"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "change-password",
+    "title": "Change password",
+    "studio": {
+     "body": {
+      "id": "bp-166",
+      "type": "column",
+      "children": []
+     },
+     "screen": "change_password"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "chat-conversation",
+    "title": "A conversation",
+    "studio": {
+     "body": {
+      "id": "bp-167",
+      "type": "column",
+      "children": []
+     },
+     "screen": "chat_conversation"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "course",
+    "title": "A course",
+    "studio": {
+     "body": {
+      "id": "bp-168",
+      "type": "column",
+      "children": []
+     },
+     "screen": "course"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "bundle",
+    "title": "A bundle",
+    "studio": {
+     "body": {
+      "id": "bp-169",
+      "type": "column",
+      "children": []
+     },
+     "screen": "bundle"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "lesson",
+    "title": "A lesson",
+    "studio": {
+     "body": {
+      "id": "bp-170",
+      "type": "column",
+      "children": []
+     },
+     "screen": "lesson"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "quiz",
+    "title": "A quiz",
+    "studio": {
+     "body": {
+      "id": "bp-171",
+      "type": "column",
+      "children": []
+     },
+     "screen": "quiz"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "assignment",
+    "title": "An assignment",
+    "studio": {
+     "body": {
+      "id": "bp-172",
+      "type": "column",
+      "children": []
+     },
+     "screen": "assignment"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "live",
+    "title": "A live session",
+    "studio": {
+     "body": {
+      "id": "bp-173",
+      "type": "column",
+      "children": []
+     },
+     "screen": "live"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "question",
+    "title": "A question",
+    "studio": {
+     "body": {
+      "id": "bp-174",
+      "type": "column",
+      "children": []
+     },
+     "screen": "question"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "learning-paths",
+    "title": "Learning paths",
+    "translations": {
+     "ar": {
+      "title": "مسارات التعلم"
+     },
+     "tr": {
+      "title": "Öğrenme yolları"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Learning paths",
+      "translations": {
+       "ar": {
+        "title": "مسارات التعلم"
+       },
+       "tr": {
+        "title": "Öğrenme yolları"
+       }
+      },
+      "background": "#F4F7FA",
+      "color": "#0A2A47",
+      "dark_background": "#061B30",
+      "dark_color": "#F2F6FA"
+     },
+     "body": {
+      "id": "bp-175",
+      "type": "column",
+      "children": []
+     },
+     "screen": "learning_paths"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "learning-path",
+    "title": "A learning path",
+    "studio": {
+     "body": {
+      "id": "bp-176",
+      "type": "column",
+      "children": []
+     },
+     "screen": "learning_path"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "leaderboard",
+    "title": "Leaderboard",
+    "translations": {
+     "ar": {
+      "title": "لوحة المتصدرين"
+     },
+     "tr": {
+      "title": "Liderlik tablosu"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Leaderboard",
+      "translations": {
+       "ar": {
+        "title": "لوحة المتصدرين"
+       },
+       "tr": {
+        "title": "Liderlik tablosu"
+       }
+      },
+      "background": "#F4F7FA",
+      "color": "#0A2A47",
+      "dark_background": "#061B30",
+      "dark_color": "#F2F6FA"
+     },
+     "body": {
+      "id": "bp-177",
+      "type": "column",
+      "children": []
+     },
+     "screen": "leaderboard"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "course-notes",
+    "title": "My notes",
+    "translations": {
+     "ar": {
+      "title": "ملاحظاتي"
+     },
+     "tr": {
+      "title": "Notlarım"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "My notes",
+      "translations": {
+       "ar": {
+        "title": "ملاحظاتي"
+       },
+       "tr": {
+        "title": "Notlarım"
+       }
+      },
+      "background": "#F4F7FA",
+      "color": "#0A2A47",
+      "dark_background": "#061B30",
+      "dark_color": "#F2F6FA"
+     },
+     "body": {
+      "id": "bp-178",
+      "type": "column",
+      "children": []
+     },
+     "screen": "course_notes"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "lesson-discussion",
+    "title": "Discussion",
+    "translations": {
+     "ar": {
+      "title": "النقاش"
+     },
+     "tr": {
+      "title": "Tartışma"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Discussion",
+      "translations": {
+       "ar": {
+        "title": "النقاش"
+       },
+       "tr": {
+        "title": "Tartışma"
+       }
+      },
+      "background": "#F4F7FA",
+      "color": "#0A2A47",
+      "dark_background": "#061B30",
+      "dark_color": "#F2F6FA"
+     },
+     "body": {
+      "id": "bp-179",
+      "type": "column",
+      "children": []
+     },
+     "screen": "lesson_discussion"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "certificates",
+    "title": "Certificates",
+    "translations": {
+     "ar": {
+      "title": "الشهادات"
+     },
+     "tr": {
+      "title": "Sertifikalar"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Certificates",
+      "translations": {
+       "ar": {
+        "title": "الشهادات"
+       },
+       "tr": {
+        "title": "Sertifikalar"
+       }
+      },
+      "background": "#F4F7FA",
+      "color": "#0A2A47",
+      "dark_background": "#061B30",
+      "dark_color": "#F2F6FA"
+     },
+     "body": {
+      "id": "bp-180",
+      "type": "column",
+      "children": []
+     },
+     "screen": "certificates"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "quiz-results",
+    "title": "Quiz results",
+    "translations": {
+     "ar": {
+      "title": "نتائج الاختبارات"
+     },
+     "tr": {
+      "title": "Sınav sonuçları"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Quiz results",
+      "translations": {
+       "ar": {
+        "title": "نتائج الاختبارات"
+       },
+       "tr": {
+        "title": "Sınav sonuçları"
+       }
+      },
+      "background": "#F4F7FA",
+      "color": "#0A2A47",
+      "dark_background": "#061B30",
+      "dark_color": "#F2F6FA"
+     },
+     "body": {
+      "id": "bp-181",
+      "type": "column",
+      "children": []
+     },
+     "screen": "quiz_results"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "live-classes",
+    "title": "Live classes",
+    "translations": {
+     "ar": {
+      "title": "الحصص المباشرة"
+     },
+     "tr": {
+      "title": "Canlı dersler"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Live classes",
+      "translations": {
+       "ar": {
+        "title": "الحصص المباشرة"
+       },
+       "tr": {
+        "title": "Canlı dersler"
+       }
+      },
+      "background": "#F4F7FA",
+      "color": "#0A2A47",
+      "dark_background": "#061B30",
+      "dark_color": "#F2F6FA"
+     },
+     "body": {
+      "id": "bp-182",
+      "type": "column",
+      "children": []
+     },
+     "screen": "live_classes"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "achievements",
+    "title": "Achievements",
+    "translations": {
+     "ar": {
+      "title": "الإنجازات"
+     },
+     "tr": {
+      "title": "Başarılar"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Achievements",
+      "translations": {
+       "ar": {
+        "title": "الإنجازات"
+       },
+       "tr": {
+        "title": "Başarılar"
+       }
+      },
+      "background": "#F4F7FA",
+      "color": "#0A2A47",
+      "dark_background": "#061B30",
+      "dark_color": "#F2F6FA"
+     },
+     "body": {
+      "id": "bp-183",
+      "type": "column",
+      "children": []
+     },
+     "screen": "achievements"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "downloads",
+    "title": "Downloads",
+    "translations": {
+     "ar": {
+      "title": "التنزيلات"
+     },
+     "tr": {
+      "title": "İndirilenler"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Downloads",
+      "translations": {
+       "ar": {
+        "title": "التنزيلات"
+       },
+       "tr": {
+        "title": "İndirilenler"
+       }
+      },
+      "background": "#F4F7FA",
+      "color": "#0A2A47",
+      "dark_background": "#061B30",
+      "dark_color": "#F2F6FA"
+     },
+     "body": {
+      "id": "bp-184",
+      "type": "column",
+      "children": []
+     },
+     "screen": "downloads"
+    },
+    "show_title": false,
+    "updated_at": "2026-12-08T10:00:00.000Z",
+    "blocks": []
+   }
+  ],
+  "tab_bar": {
+   "design": "ledger",
+   "radius": 0,
+   "margin": 0,
+   "labels": "always",
+   "background": "#FFFFFF",
+   "dark_background": "#0C2742",
+   "active": "#0A2A47",
+   "dark_active": "#F2F6FA",
+   "inactive": "#8A97A8",
+   "dark_inactive": "#A9BBD0",
+   "indicator": "#D4202B",
+   "dark_indicator": "#D4202B"
+  }
+ }
+}
