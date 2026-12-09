@@ -9,6 +9,7 @@ import { parseSystemLook, type SystemScreensLook } from "./premium-chrome";
 import { parseCourseScreens, type CourseScreens } from "./course-screens";
 // 131 The store checkout's look (131.25 its premium gift look too).
 import { parseCheckoutLook, type CheckoutLook } from "./checkout-look";
+import { siteLinkProblem } from "../site-link";
 
 /**
  * 118.3 Yallapp Studio: the sign-in screen's look and the account menu, as
@@ -434,7 +435,16 @@ function texts(value: unknown, max: number, problems: string[], what: string): S
  * required entries never hidden, each kind of entry once, links with an
  * address. `problems` lists what to fix (English; the dashboard translates).
  */
-export function parseStudioScreens(input: unknown): { screens: StudioScreens; problems: string[] } {
+/**
+ * 258 With the app's site: its Create account page must be a page there that doesn't sell or pay. A page
+ * the owner typed is a problem ("problem"); one a design brings from another site is left out ("drop").
+ */
+export interface ScreensSite {
+  site?: string | null;
+  foreign?: "problem" | "drop";
+}
+
+export function parseStudioScreens(input: unknown, { site = null, foreign = "problem" }: ScreensSite = {}): { screens: StudioScreens; problems: string[] } {
   const problems: string[] = [];
   const v = input && typeof input === "object" ? (input as Record<string, unknown>) : {};
   const screens: StudioScreens = {};
@@ -460,7 +470,11 @@ export function parseStudioScreens(input: unknown): { screens: StudioScreens; pr
     if (Object.keys(emailLabel).length) screens.sign_in.email_label = emailLabel;
     const register = httpsUrl(s.register_url);
     if (s.register_url && !register) problems.push("The Create account page's address isn't one the app can open.");
-    if (register) screens.sign_in.register_url = register;
+    const where = register && site ? siteLinkProblem(register, site) : null;
+    if (where && foreign === "problem") {
+      problems.push(where === "site" ? "The Create account page must be on your own site." : "The Create account page can't be one that sells or takes payments.");
+    }
+    if (register && !where) screens.sign_in.register_url = register;
     for (const key of ["background", "dark_background", "accent", "dark_accent"] as const) {
       const colour = hexOrNull(s[key], problems);
       if (colour) screens.sign_in[key] = colour;

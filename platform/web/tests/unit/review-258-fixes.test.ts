@@ -183,3 +183,34 @@ describe("phase 2 review fixes", () => {
     expect(r.lesson.layout).toBe("ledger");
   });
 });
+
+describe("258 phase 3: links the app opens", () => {
+  it("a site link refuses other hosts, broken escapes, posts by number and selling pages in every language", async () => {
+    const { siteLinkProblem } = await import("@/lib/site-link");
+    const site = "https://academy.example";
+    expect(siteLinkProblem("/about/", site)).toBeNull();
+    expect(siteLinkProblem("https://www.academy.example/series/", site)).toBeNull();
+    expect(siteLinkProblem("/سلسلة-الدروس/", site)).toBeNull();
+    expect(siteLinkProblem("https://other.example/", site)).toBe("site");
+    expect(siteLinkProblem("/bad-%E0%A4%A/", site)).toBe("site");
+    expect(siteLinkProblem("/?page_id=7", site)).toBe("selling");
+    expect(siteLinkProblem("/?p=7", site)).toBe("selling");
+    expect(siteLinkProblem("/?add-to-cart=7", site)).toBe("selling");
+    expect(siteLinkProblem(`/${encodeURIComponent("الدفع")}/`, site)).toBe("selling");
+    expect(siteLinkProblem("/sepet/", site)).toBe("selling");
+    expect(siteLinkProblem("/ödeme/", site)).toBe("selling");
+  });
+
+  it("the sign-in's Create account page is a page on the app's site that doesn't sell", async () => {
+    const { parseStudioScreens } = await import("@/lib/studio/screens");
+    const look = (url: string) => ({ sign_in: { style: "band", title: {}, subtitle: {}, show_logo: true, register_url: url } });
+    const site = "https://academy.example";
+    expect(parseStudioScreens(look("https://academy.example/join/"), { site }).screens.sign_in?.register_url).toBe("https://academy.example/join/");
+    expect(parseStudioScreens(look("https://other.example/join/"), { site }).problems).toContain("The Create account page must be on your own site.");
+    expect(parseStudioScreens(look("https://academy.example/checkout/"), { site }).problems).toContain("The Create account page can't be one that sells or takes payments.");
+    // A design from another site: left out, nothing refused.
+    const dropped = parseStudioScreens(look("https://other.example/join/"), { site, foreign: "drop" });
+    expect(dropped.problems).toEqual([]);
+    expect(dropped.screens.sign_in?.register_url).toBeUndefined();
+  });
+});

@@ -95,6 +95,20 @@ class StudioScreens121Test extends TestCase {
 			)
 		);
 		$this->assertArrayNotHasKey( 'register_url', $plain['sign_in'] );
+		// 258 Only a page on this site that doesn't sell or take payments.
+		foreach ( array( 'https://evil.test/register/', 'https://academy.test/checkout/', 'https://academy.test/?page_id=12', 'https://academy.test/%D8%A7%D9%84%D8%AF%D9%81%D8%B9/' ) as $url ) {
+			$other = Studio_Screens::of_status(
+				array(
+					'screens' => array(
+						'sign_in' => array(
+							'style'        => 'band',
+							'register_url' => $url,
+						),
+					),
+				)
+			);
+			$this->assertArrayNotHasKey( 'register_url', $other['sign_in'], $url );
+		}
 		// 123 The premium academy's account header.
 		$academy = Studio_Screens::of_status( array( 'screens' => array( 'account_menu' => array( 'header' => 'academy' ) ) ) );
 		$this->assertSame( 'academy', $academy['account_menu']['header'] );

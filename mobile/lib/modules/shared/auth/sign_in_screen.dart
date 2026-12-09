@@ -568,6 +568,12 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     final style = look?.style ?? SignInLookStyle.classic;
     final language = Localizations.localeOf(context).languageCode;
     final ownTitle = look == null ? null : textFor(look.title, language);
+    // 258 The band's Create account page: on the app's own site only, in the
+    // app's language.
+    final registerUrl = look?.registerUrl;
+    final registerPage = registerUrl == null
+        ? null
+        : ownPageInLanguage(registerUrl, env.build.siteUrl, language);
     final ownSubtitle = look == null || _creating
         ? null
         : textFor(look.subtitle, language);
@@ -738,7 +744,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       ),
       // 258 The band's outlined Create account: the owner's registration
       // page in the app, the site's header and footer hidden.
-      if (style == SignInLookStyle.band && look?.registerUrl != null) ...[
+      if (style == SignInLookStyle.band && registerPage != null) ...[
         const SizedBox(height: 12),
         _BandOutlined(
           key: const ValueKey('sign-in-band-register'),
@@ -746,7 +752,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
           onTap: () => context.push(
             Paths.web,
             extra: WebPageArgs(
-              url: look!.registerUrl!,
+              url: registerPage,
               title: '',
               look: const WebPageLook(hideHeader: true, hideFooter: true),
             ),
@@ -757,7 +763,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       // 160 A code instead of a password is never offered: the ways above
       // are each what the owner chose for them.
       if (passwords != null &&
-          !(style == SignInLookStyle.band && look?.registerUrl != null)) ...[
+          !(style == SignInLookStyle.band && registerPage != null)) ...[
         const SizedBox(height: 12),
         if (_creating)
           TextButton(

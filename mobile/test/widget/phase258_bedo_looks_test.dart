@@ -6,6 +6,7 @@ import 'package:yallapp/core/widgets/buttons.dart';
 import 'package:yallapp/modules/shared/auth/sign_in_screen.dart'
     show PhoneNumberField;
 import 'package:yallapp/modules/shared/pages/content_blocks.dart'
+import 'package:yallapp/core/services/external_links.dart';
     show pageClockProvider;
 
 import '../support/fake_api.dart';
@@ -207,7 +208,7 @@ void main() {
         'subtitle': <String, String>{},
         'show_logo': false,
         'email_label': {'en': 'Email or username'},
-        'register_url': 'https://academy.test/student-registration/',
+        'register_url': 'https://www.your-academy.com/student-registration/',
       },
     };
     await TestApp(api: FakeApi(config: config)).pump(tester);
@@ -227,6 +228,20 @@ void main() {
     expect(register, findsOneWidget);
     expect(find.text('Create account'), findsOneWidget);
     expect(find.text('Create an account'), findsNothing);
+  });
+
+  test('the Create account page: the app\'s own site only, in its language', () {
+    const site = 'https://your-academy.com';
+    expect(
+      ownPageInLanguage('https://www.your-academy.com/join/', site, 'ar'),
+      'https://www.your-academy.com/join/?lang=ar',
+    );
+    expect(
+      ownPageInLanguage('https://your-academy.com/join/?lang=en', site, 'ar'),
+      'https://your-academy.com/join/?lang=en',
+    );
+    expect(ownPageInLanguage('https://other.example/join/', site, 'en'), isNull);
+    expect(ownPageInLanguage('http://your-academy.com/join/', site, 'en'), isNull);
   });
 
   testWidgets('without a page, no Create account; without a name, the email', (

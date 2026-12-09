@@ -94,6 +94,18 @@ if ( ! function_exists( 'esc_url_raw' ) ) {
 		return parse_url( (string) $url, $component ); // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url
 	}
 
+	if ( ! function_exists( 'home_url' ) ) {
+		/**
+		 * The test site's address.
+		 *
+		 * @param string $path Path.
+		 * @return string
+		 */
+		function home_url( $path = '' ) {
+			return 'https://academy.test' . ( '' === $path ? '' : '/' . ltrim( (string) $path, '/' ) );
+		}
+	}
+
 	/**
 	 * Removes trailing slashes.
 	 *

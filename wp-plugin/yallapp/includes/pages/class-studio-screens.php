@@ -454,7 +454,7 @@ class Studio_Screens {
 		if ( is_array( $email_label ) ) {
 			$look['email_label'] = $email_label;
 		}
-		$register = self::url( $raw['register_url'] ?? null );
+		$register = self::own_page( self::url( $raw['register_url'] ?? null ) );
 		if ( null !== $register ) {
 			$look['register_url'] = $register;
 		}
@@ -571,6 +571,36 @@ class Studio_Screens {
 			}
 		}
 		return $out ? $out : new \stdClass();
+	}
+
+	/**
+	 * 258 The Create account page: a page on this site that doesn't sell or take payments, or null.
+	 *
+	 * @param string|null $url An https address.
+	 * @return string|null
+	 */
+	private static function own_page( $url ) {
+		if ( null === $url ) {
+			return null;
+		}
+		$strip = static function ( $host ) {
+			return preg_replace( '/^www\./', '', strtolower( (string) $host ) );
+		};
+		$host  = wp_parse_url( $url, PHP_URL_HOST );
+		$query = (string) wp_parse_url( $url, PHP_URL_QUERY );
+		if ( $strip( $host ) !== $strip( wp_parse_url( home_url(), PHP_URL_HOST ) ) ) {
+			return null;
+		}
+		// A post or product by number: which page it opens can't be read from the link.
+		if ( preg_match( '/(^|&)(p|page_id|post|product|add-to-cart|post_type|attachment_id|wc-api|wc-ajax)=/i', $query ) ) {
+			return null;
+		}
+		$path = strtolower( rawurldecode( (string) wp_parse_url( $url, PHP_URL_PATH ) . '?' . $query ) );
+		if ( preg_match( '/(^|[^a-z])(checkout|cart|basket|payments?|pay|pricing|buy|purchase|orders?|subscribe|subscription|plans?|membership|shop|store|products?|donate|odeme|sepet|satin-al|abonelik|magaza|siparis)([^a-z]|$)/', $path )
+			|| preg_match( '/(الدفع|ادفع|شراء|اشتر|السلة|اشتراك|متجر|اسعار|أسعار|الطلبات|المنتجات|تبرع|ödeme|satın|mağaza|sipariş)/u', $path ) ) {
+			return null;
+		}
+		return $url;
 	}
 
 	/**

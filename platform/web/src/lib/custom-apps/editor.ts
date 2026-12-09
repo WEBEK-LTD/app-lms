@@ -1,4 +1,5 @@
 import { EDITORS } from "./editors.generated";
+import { siteLinkProblem } from "../site-link";
 
 /**
  * 257 A custom app's editor in Studio: the fields its editor.json declares
@@ -76,26 +77,8 @@ export function effectiveValues(schema: EditorSchema, changes: Record<string, un
   return out;
 }
 
-// What a link may never open: buying, paying or calling (App Store 3.1.1, Google Play payments).
-const SELLING = /(^|[^a-z])(checkout|cart|basket|payment|payments|pay|price|prices|pricing|buy|purchase|order|orders|subscribe|subscription|plans?|membership|shop|store|product|products|donate|tel|call|whatsapp)([^a-z]|$)/;
-
 /** A link the app may open: a path on the app's own site, or a full https address on it; never a page that sells, pays or calls. */
-export function linkProblem(value: string, siteUrl: string): "site" | "selling" | null {
-  if (!value) return null;
-  let url: URL;
-  let site: URL;
-  try {
-    site = new URL(siteUrl);
-    if (value.startsWith("/") && !value.startsWith("//")) url = new URL(value, site);
-    else url = new URL(value);
-  } catch {
-    return "site";
-  }
-  const host = (h: string) => h.toLowerCase().replace(/^www\./, "");
-  if (url.protocol !== "https:" || host(url.hostname) !== host(site.hostname) || url.username || url.password) return "site";
-  if (SELLING.test(decodeURIComponent(`${url.pathname}${url.search}${url.hash}`).toLowerCase())) return "selling";
-  return null;
-}
+export const linkProblem = siteLinkProblem;
 
 /** An uploaded logo: the platform's own address of it (POST in Studio, /api/custom-apps/look/<name>). */
 export const LOOK_IMAGE_NAME = /^[0-9a-f-]{36}\.(png|jpg)$/;
