@@ -4,6 +4,7 @@ import type { SystemLook, SystemScreenKey } from "@/lib/studio/premium-chrome";
 import type { SettingsLook } from "@/lib/studio/screens";
 import { chromeWords, type ChromeWords } from "@/lib/studio/premium-chrome-words";
 import { alpha, appPalette, mix } from "./app-screens";
+import { canvasPage, type PageColours } from "@/lib/studio/page-colours";
 
 /**
  * 130.20–130.29 Premium chrome on Studio's canvas, as the app draws it
@@ -57,6 +58,8 @@ export interface PremiumHeaderProps {
   subtitle: string | null;
   brand: string;
   accent: string | null;
+  /** 258 The look's page colours; left out, the app's own. */
+  pageColours?: PageColours;
   logoUrl: string | null;
   dark: boolean;
   rtl: boolean;
@@ -74,7 +77,7 @@ export function PremiumHeader(props: PremiumHeaderProps) {
   const style = header.style!;
   const p = appPalette(dark, props.brand, props.accent);
   const accent = props.accent ?? "#FF5A1F";
-  const page = dark ? "#14121F" : "#FBF8F2";
+  const page = canvasPage(dark, props.pageColours);
   const own = dark ? (header.dark_background ?? header.background) : header.background;
   const ownInk = dark ? (header.dark_color ?? header.color) : header.color;
   const onColour = style === "photo" || style === "brand";

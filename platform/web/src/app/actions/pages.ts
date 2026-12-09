@@ -24,6 +24,7 @@ import { refreshSitesSoon } from "@/lib/license/refresh-soon";
 import { designFitsApp, findDesign } from "@/lib/pages/designs/catalog";
 import { demoOfDesign } from "@/lib/demo/look";
 import { seedForDesign } from "@/lib/samples/server";
+import { editorAccess, isRedirectThrow, refusedSave } from "@/lib/pages/editor-access";
 
 // 10.4 The page and look editor's saves: the draft, publishing and discarding it.
 
@@ -49,6 +50,10 @@ export type LayoutSaveResult =
       draftSaved?: true;
       /** 258 The draft changed since the editor loaded it (another tab, another person): reload. */
       conflict?: true;
+      /** 258 The session ended: nothing was saved; the editor keeps the changes and asks to sign in again. */
+      signedOut?: true;
+      /** 258 Only the plan refused the publish: the draft is saved as it is (the save state stays "saved"). */
+      planRefused?: { savedAt: string; changes: boolean };
     };
 
 /**
@@ -76,6 +81,23 @@ async function requireLayoutApp(): Promise<ClientContext & { app: App }> {
   if (!mayUseDashboard(context)) redirect("/pending");
   if (!context.app) redirect("/dashboard/app-type");
   return context as ClientContext & { app: App };
+}
+
+/**
+ * 258 The editor's saves: the app, or why not as an answer (never a
+ * redirect, which would throw the editor's unsaved changes away).
+ */
+async function layoutAppOrRefusal(): Promise<{ ok: true; context: ClientContext & { app: App } } | ReturnType<typeof refusedSave>> {
+  let context: ClientContext | null;
+  try {
+    context = await clientFor("settings");
+  } catch (error) {
+    if (isRedirectThrow(error)) return refusedSave("denied");
+    throw error;
+  }
+  const access = editorAccess(context, mayUseDashboard);
+  if (!access.ok) return refusedSave(access.refusal);
+  return { ok: true, context: access.context as ClientContext & { app: App } };
 }
 
 function result(record: AppLayoutRecord, message?: string): LayoutSaved {
@@ -244,7 +266,9 @@ function parseJson(json: string): unknown {
 
 /** Saves the draft; apps don't see it until it's published. */
 export async function saveLayoutDraftAction(json: string, guard?: LayoutWriteGuard): Promise<LayoutSaveResult> {
-  const { app } = await requireLayoutApp();
+  const access = await layoutAppOrRefusal();
+  if (!access.ok) return access;
+  const { app } = access.context;
   if (otherApp(app, guard)) return { ok: false, errors: [OTHER_APP] };
   const store = await getStore();
   // 258 Never over a draft saved since the editor's (another tab, another person).
@@ -258,7 +282,9 @@ export async function saveLayoutDraftAction(json: string, guard?: LayoutWriteGua
 }
 
 export async function publishLayoutAction(json: string, guard?: LayoutWriteGuard): Promise<LayoutSaveResult> {
-  const { app, user, staff, license } = await requireLayoutApp();
+  const access = await layoutAppOrRefusal();
+  if (!access.ok) return access;
+  const { app, user, staff, license } = access.context;
   if (otherApp(app, guard)) return { ok: false, errors: [OTHER_APP] };
   const store = await getStore();
   const now = new Date();
@@ -266,6 +292,11 @@ export async function publishLayoutAction(json: string, guard?: LayoutWriteGuard
   const input = parseJson(json);
   const published = await publishLayout(store, app, input, (staff ?? user).email, now, await appPlan(store, license, now));
   if (!published.ok) {
+    // 258 The plan said no: the draft is saved, which the editor shows apart from the refusal.
+    if ("planRefused" in published) {
+      const saved = result(published.planRefused);
+      return { ok: false, errors: published.errors, planRefused: { savedAt: saved.savedAt, changes: saved.changes } };
+    }
     // 1.1 Blocks still to fill in: the draft is saved without them, as the autosave does.
     if (!published.blocks?.length) return published;
     const saved = await saveDraftKeepingIncomplete(store, app, input, now);
@@ -286,7 +317,9 @@ export async function publishLayoutAction(json: string, guard?: LayoutWriteGuard
  * publish again. What's published stays until then.
  */
 export async function restoreLayoutVersionAction(number: number, guard?: LayoutWriteGuard): Promise<LayoutSaveResult> {
-  const { app } = await requireLayoutApp();
+  const access = await layoutAppOrRefusal();
+  if (!access.ok) return access;
+  const { app } = access.context;
   if (otherApp(app, guard)) return { ok: false, errors: [OTHER_APP] };
   const now = new Date();
   const restored = Number.isSafeInteger(number) ? await restoreLayoutVersion(await getStore(), app, number, now) : null;
@@ -349,7 +382,9 @@ export async function undoDesignAction(json: string, primaryColor: string, desig
 
 /** Back to the published layout (or the defaults). */
 export async function discardLayoutDraftAction(guard?: LayoutWriteGuard): Promise<LayoutSaveResult> {
-  const { app } = await requireLayoutApp();
+  const access = await layoutAppOrRefusal();
+  if (!access.ok) return access;
+  const { app } = access.context;
   if (otherApp(app, guard)) return { ok: false, errors: [OTHER_APP] };
   const record = await discardDraft(await getStore(), app, new Date());
   return result(record, record.published ? "Draft discarded. You're back to the published pages." : "Draft discarded. You're back to the starting pages.");

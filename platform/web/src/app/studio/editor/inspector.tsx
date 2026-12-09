@@ -2,6 +2,7 @@
 // 130.20 130.21 Premium chrome: the header's premium style and the system screens' look.
 import { HeaderStyleControls, SystemLookControl } from "./premium-chrome-controls";
 import type { SystemLook } from "@/lib/studio/premium-chrome";
+import { APP_PAGE, PAGE_COLOUR_KEYS, type PageColours } from "@/lib/studio/page-colours";
 
 import Link from "next/link";
 import { useId, useState, type CSSProperties, type ReactNode } from "react";
@@ -161,6 +162,8 @@ interface Props {
   motionOff?: { plans: string[]; href: string } | null;
   /** 174 The canvas shows dark mode: the dark colours are opened and the light ones said to be light. */
   dark?: boolean;
+  /** 258 The project's page colours by day and by night (the look's), each cleared back to the app's own. */
+  pageColours?: { value: PageColours; onChange: (key: keyof PageColours, value: string | null) => void };
 }
 
 export function Inspector(props: Props) {
@@ -581,7 +584,8 @@ export function TapAction({ id, action, onChange, pages, sources, screens, picka
           <option value="url">{opens(t("studio.tapLink"))}</option>
           {sources.includes("products") ? <option value="category">{opens(t("studio.tapCategory"))}</option> : null}
           {entrySources.length || action?.type === "item" ? <option value="item">{opens(t(onlyProducts || product ? "studio.tapProduct" : "studio.tapItem"))}</option> : null}
-          {sources.includes("courses") || action?.type === "course" ? <option value="course">{opens(t("studio.tapCourse"))}</option> : null}
+          {/* 258 A course to open only when the project has one; a button already opening one keeps it. */}
+          {(sources.includes("courses") && (pickable.items.courses?.length ?? 0) > 0) || action?.type === "course" ? <option value="course">{opens(t("studio.tapCourse"))}</option> : null}
           {/* 167 Studio's Sign out element. */}
           <option value="sign_out">{t("studio.tapSignOut")}</option>
         </select>
@@ -2025,6 +2029,7 @@ function PagePanel(props: Props) {
           ]}
         />
         <Check label={t("studio.showTabs")} checked={props.page.show_tabs !== false} onChange={(on) => props.onPage({ show_tabs: on ? undefined : false })} />
+        {props.pageColours ? <PageColoursControl {...props.pageColours} palette={props.palette} /> : null}
         {/* 120 The app's own screen under the page's elements. */}
         <label className="flex flex-col gap-1 font-bold">
           {t("studio.pageScreen")}
@@ -2056,6 +2061,26 @@ function PagePanel(props: Props) {
           {t("studio.keyboard")}
         </p>
       </div>
+    </div>
+  );
+}
+
+/**
+ * 258 Every page's colours by day and by night, for the whole project: the
+ * background, the cards and bars and (by day) the links. One cleared is the
+ * app's own colour again.
+ */
+function PageColoursControl({ value, onChange, palette }: { value: PageColours; onChange: (key: keyof PageColours, value: string | null) => void; palette: string[] }) {
+  const t = useDashT();
+  const row = (key: keyof PageColours) => ({ label: t(`studio.pageColour_${key}` as DashKey), value: value[key] ?? null, onChange: (v: string | null) => onChange(key, v) });
+  return (
+    <div className="flex flex-col gap-2" data-page-colours="">
+      <span className="font-bold">{t("studio.pageColours")}</span>
+      {/* The app's own page colours first (never another app's), then the editor's. */}
+      <Colors palette={[...new Set([APP_PAGE.light, "#FFFFFF", APP_PAGE.dark, "#17162E", ...palette])]} rows={PAGE_COLOUR_KEYS.map(row)} />
+      <span className="text-xs" style={{ color: "var(--sf-muted)" }}>
+        {t("studio.pageColoursHint")}
+      </span>
     </div>
   );
 }
