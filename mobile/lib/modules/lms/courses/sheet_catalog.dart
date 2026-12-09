@@ -96,6 +96,17 @@ class SheetSearch extends StatelessWidget {
   }
 }
 
+/// The switch's categories: the academy's first three with courses; the
+/// chosen one (from a link or the home page) in the third's place when it
+/// isn't among them, so the switch always shows what is open.
+List<Category> sheetTags(List<Category> categories, int? selected) {
+  final tags = categories.where((c) => c.count > 0).take(3).toList();
+  if (selected == null || tags.any((c) => c.id == selected)) return tags;
+  final chosen = categories.where((c) => c.id == selected).firstOrNull;
+  if (chosen == null) return tags;
+  return [...tags.take(2), chosen];
+}
+
 /// All and the academy's first categories on a track; the chosen one a
 /// pill in the main colour under its name.
 class SheetSwitch extends StatelessWidget {
@@ -115,7 +126,8 @@ class SheetSwitch extends StatelessWidget {
     final p = context.palette;
     final ids = <int?>[null, ...categories.map((c) => c.id)];
     final names = [context.l10n.filterAll, ...categories.map((c) => c.name)];
-    final at = ids.indexOf(selected).clamp(0, ids.length - 1);
+    // A category not on the switch lights none of it, never All.
+    final at = ids.indexOf(selected);
     final pill = p.isDark ? p.link : p.primary;
     final onPill = p.isDark ? p.primary : p.onPrimary;
     return Container(

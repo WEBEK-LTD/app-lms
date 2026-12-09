@@ -8,6 +8,7 @@ import '../../../core/gate/app_gate.dart';
 import '../../../core/l10n/currency.dart';
 import '../../../core/l10n/language.dart';
 import '../../../core/providers.dart';
+import '../../../core/purchase/purchase_rules.dart';
 import '../../../core/purchase/store_billing.dart';
 import '../../../core/purchase/store_billing_widgets.dart';
 import '../../../core/services/external_links.dart';
@@ -154,7 +155,17 @@ class SettingsScreen extends ConsumerWidget {
     // too; 149 unless the owner turned it off for the app, or allowed only
     // the shop's own.
     final shopCurrency = shopCurrencyOf(ref.watch(appConfigProvider));
+    // 100 Courses and memberships bought through Google Play or the App Store.
+    final storeBilling = ref.watch(storeClientProvider) != null;
+    // 258 An academy that sells nothing in the app (Bedo Pro: no enrol
+    // button, no store) has no prices, so no currency to pick.
+    final academySells =
+        !lms ||
+        storeBilling ||
+        (canOpenCheckout(env.platform) &&
+            ref.watch(appConfigProvider).purchases.enrollButton);
     final sells =
+        academySells &&
         shopCurrency != null &&
         ref
             .watch(appConfigProvider)
@@ -162,8 +173,6 @@ class SettingsScreen extends ConsumerWidget {
             .offersChoice(shop: shopCurrency);
     final currency = ref.watch(appCurrencyProvider);
     final currencyPicked = settings.currency != null;
-    // 100 Courses and memberships bought through Google Play or the App Store.
-    final storeBilling = ref.watch(storeClientProvider) != null;
     final restoring = ref.watch(
       storeBillingProvider.select((state) => state.restoring),
     );

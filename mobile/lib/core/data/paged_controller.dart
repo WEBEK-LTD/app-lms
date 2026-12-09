@@ -23,6 +23,10 @@ class PagedState<T> {
   final Object? error;
 
   bool get hasMore => page < totalPages;
+
+  /// How many there are on every page: the server's total, else as many as
+  /// are loaded when it sends none.
+  int get count => total > items.length ? total : items.length;
   bool get isInitialLoading => loading && items.isEmpty;
   bool get isEmpty => !loading && error == null && items.isEmpty && page > 0;
 

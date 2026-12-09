@@ -730,6 +730,9 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
           captured: widget.captured,
           onProgress: widget.onProgress,
           onEnded: widget.onEnded,
+          // The poster here too, as in the plain player.
+          posterStart: studio.lesson.posterStart,
+          posterFallback: widget.courseImage,
         );
         return Scaffold(
           key: const ValueKey('studio-lesson-framed'),

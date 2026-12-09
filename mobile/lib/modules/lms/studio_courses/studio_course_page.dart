@@ -567,8 +567,8 @@ class _Split extends StatelessWidget {
 }
 
 /// 258 B The photo, then a sheet over it: a grabber, the course's line as
-/// a kicker, its name large, and its lessons, length and rating in three
-/// cells between hairlines (custom-apps/bedo-pro CourseScreen).
+/// a kicker and its name large (custom-apps/bedo-pro CourseScreen), with
+/// no figures under it.
 class _Sheet extends StatelessWidget {
   const _Sheet({required this.hero, required this.colors});
 
@@ -583,43 +583,6 @@ class _Sheet extends StatelessWidget {
     final top = MediaQuery.paddingOf(context).top;
     final arabic = Localizations.localeOf(context).languageCode == 'ar';
     final kicker = course.subtitle ?? course.level ?? hero.subject;
-    Widget cell(String value, String label) => Expanded(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              value,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 20,
-                height: 1,
-                fontWeight: FontWeight.w700,
-                letterSpacing: arabic ? 0 : -0.9,
-                fontFeatures: const [FontFeature.tabularFigures()],
-                color: p.text,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 12,
-                height: 1.45,
-                fontWeight: FontWeight.w500,
-                color: p.textSecondary,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-    final rule = Container(width: 1, height: 36, color: colors.line);
-    final minutes = course.durationMinutes;
     // The photo 400 high, the sheet over its last 74.
     return Stack(
       key: const ValueKey('studio-course-hero-sheet'),
@@ -705,32 +668,8 @@ class _Sheet extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 20),
-                Container(
-                  key: const ValueKey('studio-course-sheet-facts'),
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  decoration: BoxDecoration(
-                    border: Border.symmetric(
-                      horizontal: BorderSide(color: colors.line),
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      cell('${course.lessonCount}', l10n.sheetLessons),
-                      rule,
-                      minutes != null && minutes > 0
-                          ? cell(formatMinutes(minutes), l10n.sheetLength)
-                          : course.hasCertificate
-                          ? cell('✓', l10n.certificate)
-                          : cell('${course.ratingCount}', l10n.sheetRating),
-                      rule,
-                      cell(
-                        course.rating?.toStringAsFixed(1) ?? '—',
-                        l10n.sheetRating,
-                      ),
-                    ],
-                  ),
-                ),
+                // 258 No figures under its name: no lessons, rating or students.
+                const SizedBox(height: 8),
               ],
             ),
           ),
