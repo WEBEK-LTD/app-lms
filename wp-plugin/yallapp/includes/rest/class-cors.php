@@ -21,7 +21,7 @@ class Cors {
 	/**
 	 * Request headers the app may send, besides the ones WordPress allows.
 	 */
-	const REQUEST_HEADERS = array( 'Accept-Language', 'If-None-Match', 'X-Yallapp-Preview' );
+	const REQUEST_HEADERS = array( 'Accept-Language', 'If-None-Match', 'X-Currency', 'X-Yallapp-Preview' );
 
 	/**
 	 * Response headers the app may read.

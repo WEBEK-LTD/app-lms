@@ -159,6 +159,7 @@ under the Apache License 2.0, included as inline SVG.
 = 0.4.60 =
 * The sign-in screen's Create account button opens only a page on your own website, never one to buy, pay or order, and in the app's language when your site has a registration page in each.
 * Courses from LearnDash, LearnPress, LifterLMS, Masteriyo, MasterStudy and Sensei carry their categories and the short line under their name (their excerpt), as Tutor LMS courses do, for the cards that show them.
+* The app preview in your Yallapp dashboard opens again after a customer's currency is chosen: your site lets the preview send it. Tutor LMS categories always reach the app as a list, whatever another plugin does to them.
 
 = 0.4.59 =
 * Your app's Settings, account menu, notifications, search and lessons take the looks you choose for them in Yallapp Studio: Settings as cards, the account menu in groups, the notifications under New and Earlier, a search page with words to try, and a lesson's picture until it plays.

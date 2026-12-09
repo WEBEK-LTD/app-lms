@@ -135,7 +135,7 @@ class Tutor_Adapter implements Lms_Adapter, Store_Enrolment, Woo_Course_Products
 		if ( is_wp_error( $terms ) ) {
 			return array();
 		}
-		return array_map( array( $this, 'category_shape' ), $terms );
+		return array_values( array_map( array( $this, 'category_shape' ), $terms ) );
 	}
 
 	/**
