@@ -2,10 +2,12 @@
 
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
 import { recordAudit } from "@/lib/admin/audit";
 import { appLabel } from "@/lib/app/label";
-import { clientFor, mayUseDashboard, requireAdmin } from "@/lib/auth/session";
+import { requireAdmin, type ClientContext } from "@/lib/auth/session";
+import { editorSession } from "@/lib/pages/editor-session";
+import type { App } from "@/lib/data/types";
+import type { DataStore } from "@/lib/data/store";
 import { getBlobStore } from "@/lib/blobs";
 import { customAppOf } from "@/lib/custom-apps";
 import { checkLook, editorOf, LOOK_IMAGE_PREFIX, lookImagePath, needsPublish } from "@/lib/custom-apps/editor";
@@ -22,21 +24,23 @@ import { dashboardText } from "@/lib/dashboard-lang";
 
 const LOGO_BYTES = 1024 * 1024;
 
-async function clientApp() {
-  const context = await clientFor("settings");
-  if (!context) redirect("/sign-in");
-  if (!mayUseDashboard(context)) redirect("/pending");
+/** 258 Called by the Studio editor: why the person can't is the form's message (with `signedOut`), never a redirect. */
+async function clientApp(): Promise<{ ok: true; context: ClientContext; app: App; store: DataStore; customApp: NonNullable<Awaited<ReturnType<typeof customAppOf>>> } | { ok: false; state: FormState & { signedOut?: true } }> {
+  const access = await editorSession();
+  if (!access.ok) return { ok: false, state: { message: access.errors[0], ...(access.signedOut ? { signedOut: true as const } : {}) } };
+  const { context } = access;
   const app = context.app;
-  if (!app) redirect("/studio");
   const store = await getStore();
   const customApp = await customAppOf(store, app);
-  if (!customApp) redirect("/studio");
-  return { context, app, store, customApp };
+  if (!customApp) return { ok: false, state: { message: (await dashboardText()).t("customLook.errNoCustomApp") } };
+  return { ok: true, context, app, store, customApp };
 }
 
 /** Saves the Studio fields of the app's custom app. */
 export async function saveCustomAppLookAction(_: FormState, formData: FormData): Promise<FormState> {
-  const { context, app, store, customApp } = await clientApp();
+  const found = await clientApp();
+  if (!found.ok) return found.state;
+  const { context, app, store, customApp } = found;
   const { t } = await dashboardText();
   let input: Record<string, unknown> = {};
   try {
@@ -71,7 +75,8 @@ export async function saveCustomAppLookAction(_: FormState, formData: FormData):
 
 /** Puts a logo for the app's custom app (PNG or JPEG, up to 1 MB) and answers its address. */
 export async function uploadCustomAppLogoAction(_: FormState, formData: FormData): Promise<FormState> {
-  await clientApp();
+  const found = await clientApp();
+  if (!found.ok) return found.state;
   const { t } = await dashboardText();
   const file = formData.get("image");
   if (!(file instanceof File) || file.size === 0) return { message: t("customLook.errImage") };

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { importFigmaFramesAction, importFigmaPagesAction, readFigmaLinkAction, uploadFigmaImageAction, type FigmaLinkError } from "@/app/actions/pages";
 import { useDashFormat, useDashT, useKnownText } from "@/components/dashboard-i18n";
+import { isEditorRefused } from "@/lib/pages/editor-access";
 import { Icon } from "@/components/icon";
 import { btn } from "@/components/ui";
 import type { FigmaFrame } from "@/lib/figma/api";
@@ -100,7 +101,7 @@ export function FigmaLookPanel({
     setBusy(true);
     try {
       const result = await readFigmaLinkAction(link, token);
-      if (!result.ok) return setStatus({ ok: false, text: figmaError(result.error, result.retryAfterSeconds) });
+      if (!result.ok) return setStatus({ ok: false, text: isEditorRefused(result) ? known(result.errors[0] ?? "") : figmaError(result.error, result.retryAfterSeconds) });
       await choose(result.file.tokens, result.file.name, "link", result.file.frames);
     } finally {
       setBusy(false);
@@ -172,7 +173,7 @@ export function FigmaLookPanel({
         token,
         frames.map((f) => ({ id: f.id, name: f.name })),
       );
-      if (!result.ok) return setStatus({ ok: false, text: figmaError(result.error, result.retryAfterSeconds) });
+      if (!result.ok) return setStatus({ ok: false, text: isEditorRefused(result) ? known(result.errors[0] ?? "") : figmaError(result.error, result.retryAfterSeconds) });
       if (!result.pages.length) return setStatus({ ok: false, text: t("pages.figmaPagesNone", { frames: frames.map((f) => f.name).join(", ") }) });
       const added = onAddPages(result.pages, useTabs ? result.tabs : null);
       if (!added) return setStatus({ ok: false, text: t("pages.figmaPagesFull") });
@@ -202,7 +203,7 @@ export function FigmaLookPanel({
           token,
           frames.map((f) => ({ id: f.id, name: f.name })),
         );
-        if (!result.ok) return setStatus({ ok: false, text: figmaError(result.error, result.retryAfterSeconds) });
+        if (!result.ok) return setStatus({ ok: false, text: isEditorRefused(result) ? known(result.errors[0] ?? "") : figmaError(result.error, result.retryAfterSeconds) });
         const fromLogo = result.pictures.find((p) => p.frameId === logoFrame);
         if (fromLogo) chosenLogo = { asset_id: fromLogo.assetId, name: fromLogo.name };
         chosenPictures = [...pictures, ...result.pictures.filter((p) => p.frameId !== logoFrame || pictureFrames.includes(p.frameId)).map((p) => ({ asset_id: p.assetId, name: p.name }))].slice(0, MAX_PICTURES);

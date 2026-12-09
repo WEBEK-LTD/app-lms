@@ -124,7 +124,7 @@ describe("110.2 sample entries in the dashboard's actions", () => {
     // A demo that isn't the project's kind's gets 110.2's samples, as no demo does.
     for (const other of ["food", null]) {
       const app = await zad();
-      expect((await seedSamplesAction(["restaurants"], other)).lists).toEqual(["restaurants"]);
+      expect(await seedSamplesAction(["restaurants"], other)).toMatchObject({ lists: ["restaurants"] });
       expect((await places(app)).some((name) => MARKET_VENDORS.some((v) => v.name === name)), String(other)).toBe(false);
     }
   });

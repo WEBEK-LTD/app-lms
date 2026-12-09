@@ -23,9 +23,23 @@ export function editorAccess<T extends { app?: unknown }>(context: T | null, may
   return { ok: true, context };
 }
 
-/** The refusal as an editor save's answer. */
-export function refusedSave(refusal: EditorRefusal): { ok: false; errors: string[]; signedOut?: true } {
-  return { ok: false, errors: [EDITOR_REFUSAL_TEXT[refusal]], ...(refusal === "signed_out" ? { signedOut: true as const } : {}) };
+/** An editor action's answer when the person can't use it now (every action the Studio editor calls). */
+export interface EditorRefused {
+  ok: false;
+  refusal: EditorRefusal;
+  errors: string[];
+  signedOut?: true;
+}
+
+/** The refusal as an editor action's answer. */
+export function refusedSave(refusal: EditorRefusal): EditorRefused {
+  return { ok: false, refusal, errors: [EDITOR_REFUSAL_TEXT[refusal]], ...(refusal === "signed_out" ? { signedOut: true as const } : {}) };
+}
+
+/** An action's answer is a refusal (signed out, not active, no app, not allowed). */
+export function isEditorRefused(answer: unknown): answer is EditorRefused {
+  const a = answer as Partial<EditorRefused> | null | undefined;
+  return !!a && a.ok === false && typeof a.refusal === "string" && a.refusal in EDITOR_REFUSAL_TEXT;
 }
 
 /** A redirect Next.js throws (from the session checks): read as "may not", not let through to the editor as a page change. */

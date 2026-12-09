@@ -8,6 +8,7 @@ import type { MediaKind } from "@/lib/data/types";
 import { Icon } from "./icon";
 import { btn } from "./ui";
 import { useDashT, useKnownText } from "./dashboard-i18n";
+import { isEditorRefused } from "@/lib/pages/editor-access";
 import { SHAPE_NAMES, type LibraryPicture } from "@/lib/pages/picture-library";
 import { richText } from "@/i18n/rich";
 import type { DashKey } from "@/i18n/dashboard";
@@ -44,6 +45,11 @@ export function MediaPicker({ kind, onPick, label, share = false, library = fals
   const load = () =>
     start(async () => {
       const result = await listMediaAction({ kind, library });
+      // 258 Signed out (or not allowed): nothing to list; the picker stays on the page with its changes.
+      if (isEditorRefused(result)) {
+        setItems([]);
+        return;
+      }
       setItems(result.items);
       setPictures(result.library);
       setFigma(result.figma);

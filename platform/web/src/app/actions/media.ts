@@ -5,6 +5,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { recordStaffChange } from "@/lib/admin/audit";
 import { clientFor, mayUseDashboard, requestIp, type ClientContext, TEAM_CANT_PAY } from "@/lib/auth/session";
+import { editorSession } from "@/lib/pages/editor-session";
+import type { EditorRefused } from "@/lib/pages/editor-access";
 import type { TeamPermission } from "@/lib/team/permissions";
 import { readBilling } from "@/lib/billing/plan-payment";
 import { getStore } from "@/lib/data";
@@ -147,8 +149,11 @@ export interface PickableMedia {
 }
 
 /** The app's ready files for a picker (lesson videos, pictures in pages, products and listings). */
-export async function listMediaAction(input: { kind: MediaKind; library?: boolean }): Promise<{ items: PickableMedia[]; available: boolean; library: LibraryPicture[]; figma: { name: string; url: string }[]; products: { name: string; url: string }[] }> {
-  const context = await mediaContext(["media", "catalog", "settings"]);
+export async function listMediaAction(input: { kind: MediaKind; library?: boolean }): Promise<{ items: PickableMedia[]; available: boolean; library: LibraryPicture[]; figma: { name: string; url: string }[]; products: { name: string; url: string }[] } | EditorRefused> {
+  // 258 Also the Studio editor's pictures: why the person can't is an answer, never a redirect.
+  const access = await editorSession(["media", "catalog", "settings"]);
+  if (!access.ok) return access;
+  const context = access.context;
   const storage = getMediaStorage();
   const store = await getStore();
   const files = await store.listMediaFiles(context.app.id, { kind: input.kind, status: "ready", limit: 300 });
@@ -175,8 +180,10 @@ function pickable(file: MediaFile, storage: ReturnType<typeof getMediaStorage>):
 }
 
 /** A video picked for a page block: anyone with the app may watch it, so its link opens for everyone. */
-export async function shareMediaAction(input: { id: string }): Promise<{ ok: boolean }> {
-  const context = await mediaContext(["media", "catalog", "settings"]);
+export async function shareMediaAction(input: { id: string }): Promise<{ ok: boolean } | EditorRefused> {
+  const access = await editorSession(["media", "catalog", "settings"]);
+  if (!access.ok) return access;
+  const context = access.context;
   if (!isMediaId(input.id)) return { ok: false };
   const store = await getStore();
   const file = await store.getMediaFile(context.app.id, input.id);

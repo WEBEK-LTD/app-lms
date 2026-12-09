@@ -69,6 +69,8 @@ import { designContext } from "@/lib/studio/design-language";
 import { canvasPage, pageColoursOf, withPageColour } from "@/lib/studio/page-colours";
 import { atPageLimit, newPageTitle, pageTitles, PAGE_TITLE_MAX, renamedPage } from "@/lib/studio/page-titles";
 import { LAYOUT_LIMITS } from "@/lib/pages/types";
+import type { EditorRefused } from "@/lib/pages/editor-access";
+import { REFUSED_EVENT, refusedAnswer } from "./refused";
 import type { ShopTypeId } from "@/lib/studio/shop-types";
 import type { StudioDemoId } from "@/lib/demo/constants";
 
@@ -567,6 +569,18 @@ export function StudioEditor(props: StudioEditorProps) {
     return () => window.removeEventListener("beforeunload", warn);
   }, []);
 
+  // 258 Any of the editor's actions answering that the person can't now (./refused.ts): signed out shows Sign in again,
+  // and nothing on the canvas is lost.
+  useEffect(() => {
+    const told = (e: Event) => {
+      const r = (e as CustomEvent<EditorRefused>).detail;
+      if (r.signedOut) setSignedOut(true);
+      setNotice(known(r.errors[0] ?? ""));
+    };
+    window.addEventListener(REFUSED_EVENT, told);
+    return () => window.removeEventListener(REFUSED_EVENT, told);
+  }, [known]);
+
   async function publish() {
     setPublishing(true);
     setNotice(null);
@@ -655,7 +669,7 @@ export function StudioEditor(props: StudioEditorProps) {
         ? { ...made, text: appWord(def, "newText", app.name), ...(translations ? { translations } : {}), ...(made.color ? {} : textColourFor(studio.body, where.parentId)) }
         : made;
     // A project's own picture is made public as the media picker does, so the app can show it.
-    if (payload.kind === "picture" && payload.share) void shareMediaAction({ id: payload.share }).catch(() => undefined);
+    if (payload.kind === "picture" && payload.share) void shareMediaAction({ id: payload.share }).then(refusedAnswer).catch(() => undefined);
     changePage((p) => insertNode(p, where.parentId, node, where.index));
     setSelectedId(node.id);
     setInspectorTab("design");
@@ -1062,6 +1076,7 @@ export function StudioEditor(props: StudioEditorProps) {
   async function saveTemplate(name: string): Promise<string | null> {
     if (!studio) return null;
     const r = await saveStudioTemplateAction(name, JSON.stringify(studio));
+    if (refusedAnswer(r)) return known(r.errors[0] ?? "");
     if (!r.ok) return known(r.error);
     setMyTemplates((list) => [r.template, ...list]);
     return null;
@@ -1072,6 +1087,7 @@ export function StudioEditor(props: StudioEditorProps) {
     const name = myTemplates.find((x) => x.id === id)?.name ?? "";
     if (!window.confirm(t("studioKit.deleteTemplateConfirm", { name }))) return;
     const r = await deleteStudioTemplateAction(id).catch(() => null);
+    if (refusedAnswer(r)) return;
     if (r?.ok) setMyTemplates((list) => list.filter((x) => x.id !== id));
     // 258 Only the person who saved it, or the account owner, can delete it.
     else setNotice(t(r && !r.ok && r.error === "not_yours" ? "studio.deleteNotYours" : "studioKit.deleteTemplateFailed"));
@@ -1162,7 +1178,8 @@ export function StudioEditor(props: StudioEditorProps) {
       if (r?.ok) moved.set(url, r.url);
       else {
         failed += 1;
-        if (r && r.error === "busy") busy = true;
+        // 258 Signed out (or not allowed): the rest aren't tried either.
+        if (refusedAnswer(r) || (r && r.error === "busy")) busy = true;
       }
     }
     const appFont = new Set(choice.appFont);
@@ -1173,7 +1190,7 @@ export function StudioEditor(props: StudioEditorProps) {
       if (r?.ok) setOwnFonts((list) => (list.some((f) => f.family === family) ? list : [...list, { family, previewUrl: "", files: [] }]));
       else {
         appFont.add(family);
-        fontFailed.push(`${t("studio.importFontFailed", { family })}${r ? ` ${t(`pages.ownFontErr_${r.error}` as DashKey, { file: r.file ?? "" })}` : ""}`);
+        fontFailed.push(`${t("studio.importFontFailed", { family })}${r && !refusedAnswer(r) ? ` ${t(`pages.ownFontErr_${r.error}` as DashKey, { file: r.file ?? "" })}` : ""}`);
       }
     }
     const file = withoutFonts(design, appFont);
@@ -1211,6 +1228,7 @@ export function StudioEditor(props: StudioEditorProps) {
         return;
       }
       const r = await saveStudioDesignAction(file.name || app.name, "imported", writeDesignFile(kept)).catch(() => null);
+      if (refusedAnswer(r)) return;
       if (r?.ok) setOwnDesigns((list) => [r.design, ...list]);
       setNotice(r?.ok ? t("studio.importKept") : t(r && r.error === "plan" ? "studio.designsErrPlan" : r && r.error === "limit" ? "studio.designsErrLimit" : "studio.designsCantKeep"));
       return;
@@ -1274,7 +1292,7 @@ export function StudioEditor(props: StudioEditorProps) {
 
   async function loadOwnDesign(id: string): Promise<DesignFile | null> {
     const r = await loadStudioDesignAction(id).catch(() => null);
-    if (!r?.ok) return null;
+    if (refusedAnswer(r) || !r?.ok) return null;
     const read = readDesignFile(r.text);
     return read.ok ? read.file : null;
   }
@@ -1292,12 +1310,13 @@ export function StudioEditor(props: StudioEditorProps) {
     const failed = () => setNotice(t("studio.appLookFailed"));
     if (demo && file.demo)
       void applyDemoScreensAction(file.demo, file.demo_look)
-        .then((r) => (r.ok ? undefined : failed()))
+        .then((r) => (r.ok || refusedAnswer(r) ? undefined : failed()))
         .catch(failed);
     // 124.11 A project's own file: its main colour and its screens' looks, which are the app's.
     else if (mode === "project" && file.look && (file.look.primary_color || file.look.screens)) {
       void applyDesignLookAction({ primary: file.look.primary_color ?? null, screens: file.look.screens ?? null })
         .then((r) => {
+          if (refusedAnswer(r)) return;
           if (!r.ok) return failed();
           if (r.primary) setBrand(r.primary);
           if (r.screens) setStudioScreens(r.screens);
@@ -1311,6 +1330,7 @@ export function StudioEditor(props: StudioEditorProps) {
         back: () =>
           void applyDesignLookAction({ primary: before.brand, screens: before.screens ?? {}, replace: true })
             .then((r) => {
+              if (refusedAnswer(r)) return;
               if (!r.ok) return failed();
               setBrand(before.brand);
               setStudioScreens(before.screens);
@@ -1319,6 +1339,7 @@ export function StudioEditor(props: StudioEditorProps) {
         again: () =>
           void applyDesignLookAction({ primary: file.look?.primary_color ?? null, screens: demo ? null : (file.look?.screens ?? null) })
             .then((r) => {
+              if (refusedAnswer(r)) return;
               if (!r.ok) return failed();
               if (r.primary) setBrand(r.primary);
               if (r.screens) setStudioScreens(r.screens);
@@ -1327,7 +1348,7 @@ export function StudioEditor(props: StudioEditorProps) {
       });
     }
     // 110.2 The empty lists the design's pages show get sample entries; a demo's design, the demo's own (as "Start from demo" does).
-    if (mode === "project") void seedSamplesAction([...sourcesIn(fitted)], file.demo ?? null).catch(failed);
+    if (mode === "project") void seedSamplesAction([...sourcesIn(fitted)], file.demo ?? null).then(refusedAnswer).catch(failed);
     if (mode === "project" && !current.pages.some((p) => p.slug === slug && p.studio)) setSlug(next.pages.find((p) => p.studio)?.slug ?? slug);
     setSelectedId(null);
     setDesignsOpen(false);
@@ -1351,6 +1372,7 @@ export function StudioEditor(props: StudioEditorProps) {
       setOwnDesigns((list) => [r.design, ...list]);
       return null;
     }
+    if (refusedAnswer(r)) return known(r.errors[0] ?? "");
     return t(r && r.error === "plan" ? "studio.designsErrPlan" : r && r.error === "limit" ? "studio.designsErrLimit" : "studio.designsCantKeep");
   }
 
@@ -1359,6 +1381,7 @@ export function StudioEditor(props: StudioEditorProps) {
     const name = ownDesigns.find((d) => d.id === id)?.name ?? "";
     if (!window.confirm(t("studioKit.deleteDesignConfirm", { name }))) return;
     const r = await deleteStudioDesignAction(id).catch(() => null);
+    if (refusedAnswer(r)) return;
     if (r?.ok) setOwnDesigns((list) => list.filter((d) => d.id !== id));
     // 258 Only the person who saved it, or the account owner, can delete it.
     else setNotice(t(r && !r.ok && r.error === "not_yours" ? "studio.deleteNotYours" : "studioKit.deleteTemplateFailed"));
@@ -2019,6 +2042,7 @@ export function StudioEditor(props: StudioEditorProps) {
                       setSystemBusy(true);
                       void saveSystemLookAction({ look })
                         .then((r) => {
+                          if (refusedAnswer(r)) return;
                           if (r.ok) setStudioScreens(r.screens ?? null);
                           else setNotice(t("studio.appLookFailed"));
                         })

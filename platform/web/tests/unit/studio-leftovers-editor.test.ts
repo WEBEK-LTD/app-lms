@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { newApp } from "@/lib/app/setup";
 import { MemoryStore } from "@/lib/data/memory";
 import { discardDraft, loadLayout, publishLayout, saveDraft } from "@/lib/pages/layout";
-import { editorAccess, EDITOR_REFUSAL_TEXT, isRedirectThrow, refusedSave } from "@/lib/pages/editor-access";
+import { editorAccess, EDITOR_REFUSAL_TEXT, isEditorRefused, isRedirectThrow, refusedSave } from "@/lib/pages/editor-access";
 import { LAYOUT_LIMITS, type LayoutPage } from "@/lib/pages/types";
 import { PLAN_INFO, type PlanInfo } from "@/lib/plans";
 import { APP_PAGE, canvasPage, pageColoursOf, withPageColour } from "@/lib/studio/page-colours";
@@ -76,8 +76,10 @@ describe("258 a save that finds the owner signed out answers instead of redirect
     const context = { active: true, app: { id: "a" } };
     expect(editorAccess(context, may)).toEqual({ ok: true, context });
 
-    expect(refusedSave("signed_out")).toEqual({ ok: false, errors: [EDITOR_REFUSAL_TEXT.signed_out], signedOut: true });
-    expect(refusedSave("pending")).toEqual({ ok: false, errors: [EDITOR_REFUSAL_TEXT.pending] });
+    expect(refusedSave("signed_out")).toEqual({ ok: false, refusal: "signed_out", errors: [EDITOR_REFUSAL_TEXT.signed_out], signedOut: true });
+    expect(refusedSave("pending")).toEqual({ ok: false, refusal: "pending", errors: [EDITOR_REFUSAL_TEXT.pending] });
+    expect(isEditorRefused(refusedSave("no_app"))).toBe(true);
+    expect(isEditorRefused({ ok: false, error: "busy" })).toBe(false);
     expect(refusedSave("denied")).not.toHaveProperty("signedOut");
   });
 

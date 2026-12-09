@@ -1,7 +1,7 @@
 "use server";
 
-import { redirect } from "next/navigation";
-import { clientFor, mayUseDashboard } from "@/lib/auth/session";
+import { editorSession } from "@/lib/pages/editor-session";
+import type { EditorRefused } from "@/lib/pages/editor-access";
 import { newId } from "@/lib/crypto/tokens";
 import { currentPlanId } from "@/lib/billing/plan-change";
 import { getStore } from "@/lib/data";
@@ -23,17 +23,17 @@ const MAX_STUDIO_TEMPLATES = 50;
 
 export type StudioTemplateView = Pick<StudioTemplate, "id" | "name" | "page">;
 
-async function requireStudioApp() {
-  const context = await clientFor("settings");
-  if (!context) redirect("/sign-in");
-  if (!mayUseDashboard(context)) redirect("/pending");
-  if (!context.app) redirect("/dashboard/app-type");
-  return { ...context, app: context.app };
+/** 258 Every action here is the Studio editor's: why the person can't is an answer, never a redirect. */
+async function studioApp() {
+  const access = await editorSession();
+  return access.ok ? { ok: true as const, ...access.context } : access;
 }
 
 /** Saves a Studio page as one of the account's own templates. */
-export async function saveStudioTemplateAction(name: string, pageJson: string): Promise<{ ok: true; template: StudioTemplateView } | { ok: false; error: string }> {
-  const { app, user, staff, member, license } = await requireStudioApp();
+export async function saveStudioTemplateAction(name: string, pageJson: string): Promise<{ ok: true; template: StudioTemplateView } | { ok: false; error: string } | EditorRefused> {
+  const studio = await studioApp();
+  if (!studio.ok) return studio;
+  const { app, user, staff, member, license } = studio;
   const store = await getStore();
   // 103R Own templates with "Save pages as own templates" on the plan; before activation, to try.
   const planId = license ? currentPlanId(license, new Date()) : null;
@@ -57,8 +57,10 @@ export async function saveStudioTemplateAction(name: string, pageJson: string): 
 }
 
 /** Deletes one of the account's own templates: 259 only whoever saved it, or the account's owner. */
-export async function deleteStudioTemplateAction(id: string): Promise<{ ok: true } | { ok: false; error?: "not_yours" }> {
-  const { app, member } = await requireStudioApp();
+export async function deleteStudioTemplateAction(id: string): Promise<{ ok: true } | { ok: false; error?: "not_yours" } | EditorRefused> {
+  const studio = await studioApp();
+  if (!studio.ok) return studio;
+  const { app, member } = studio;
   if (typeof id !== "string") return { ok: false };
   const store = await getStore();
   const template = (await store.listStudioTemplates(app.clientId)).find((x) => x.id === id);
@@ -68,8 +70,10 @@ export async function deleteStudioTemplateAction(id: string): Promise<{ ok: true
 }
 
 /** 108.2 A picture of a design brought into Studio, kept as the account's file; its address for the page. */
-export async function uploadDesignPictureAction(formData: FormData): Promise<{ ok: true; url: string } | { ok: false; error: "type" | "size" | "busy" }> {
-  const { app } = await requireStudioApp();
+export async function uploadDesignPictureAction(formData: FormData): Promise<{ ok: true; url: string } | { ok: false; error: "type" | "size" | "busy" } | EditorRefused> {
+  const studio = await studioApp();
+  if (!studio.ok) return studio;
+  const { app } = studio;
   const file = formData.get("file");
   if (!(file instanceof File) || file.size === 0) return { ok: false, error: "type" };
   if (file.size > FIGMA_IMAGE_BYTES) return { ok: false, error: "size" };
@@ -81,8 +85,10 @@ export async function uploadDesignPictureAction(formData: FormData): Promise<{ o
 }
 
 /** 108.7 Keeps a whole design (saved from the project, or kept from an import) as one of the account's own. */
-export async function saveStudioDesignAction(name: string, source: "saved" | "imported", text: string): Promise<{ ok: true; design: OwnDesignView } | { ok: false; error: OwnDesignError | "plan" }> {
-  const { app, user, staff, member, license } = await requireStudioApp();
+export async function saveStudioDesignAction(name: string, source: "saved" | "imported", text: string): Promise<{ ok: true; design: OwnDesignView } | { ok: false; error: OwnDesignError | "plan" } | EditorRefused> {
+  const studio = await studioApp();
+  if (!studio.ok) return studio;
+  const { app, user, staff, member, license } = studio;
   const store = await getStore();
   // With "Save pages as own templates" on the plan, like own templates; before activation, to try.
   const planId = license ? currentPlanId(license, new Date()) : null;
@@ -93,15 +99,19 @@ export async function saveStudioDesignAction(name: string, source: "saved" | "im
 }
 
 /** 108.7 One of the account's own whole designs, as its design file's text. */
-export async function loadStudioDesignAction(id: string): Promise<{ ok: true; text: string } | { ok: false }> {
-  const { app } = await requireStudioApp();
+export async function loadStudioDesignAction(id: string): Promise<{ ok: true; text: string } | { ok: false } | EditorRefused> {
+  const studio = await studioApp();
+  if (!studio.ok) return studio;
+  const { app } = studio;
   const text = typeof id === "string" ? await loadOwnDesign({ store: await getStore(), blobs: getBlobStore() }, app.clientId, id) : null;
   return text ? { ok: true, text } : { ok: false };
 }
 
 /** 108.7 Deletes one of the account's own whole designs: 259 only whoever kept it, or the account's owner. */
-export async function deleteStudioDesignAction(id: string): Promise<{ ok: true } | { ok: false; error?: "not_yours" }> {
-  const { app, member } = await requireStudioApp();
+export async function deleteStudioDesignAction(id: string): Promise<{ ok: true } | { ok: false; error?: "not_yours" } | EditorRefused> {
+  const studio = await studioApp();
+  if (!studio.ok) return studio;
+  const { app, member } = studio;
   if (typeof id !== "string") return { ok: false };
   const store = await getStore();
   const design = await store.getStudioDesign(app.clientId, id);
