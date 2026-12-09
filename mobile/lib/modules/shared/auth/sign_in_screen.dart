@@ -22,6 +22,7 @@ import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/palette.dart';
 import '../../../core/widgets/buttons.dart';
+import '../../../core/web/url_policy.dart';
 import '../../../core/web/web_page_screen.dart';
 import '../../../core/widgets/common.dart';
 import 'country_codes.dart';
@@ -32,6 +33,17 @@ import '../../../core/widgets/premium_chrome.dart';
 import 'premium_auth_frame.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/format/text_case.dart';
+
+/// The band's Create account page: the owner's registration page only when
+/// it is https on the app's own site; else null, and the app's own sign-up
+/// is offered.
+String? bandRegisterUrl(SignInLook? look, String siteUrl) {
+  final url = Uri.tryParse(look?.registerUrl ?? '');
+  if (url == null || url.scheme != 'https' || url.userInfo.isNotEmpty) {
+    return null;
+  }
+  return isSiteHost(url, siteUrl) ? look!.registerUrl : null;
+}
 
 /// Sign in with a mobile number (design: Main), or by email when the app
 /// offers it (18: `Config.auth.methods`): a code by email, or the account's
@@ -566,6 +578,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     // 118.3 A Studio app's own sign-in look: its words, its logo, its photo.
     final look = config.screens?.signIn;
     final style = look?.style ?? SignInLookStyle.classic;
+    final registerUrl = bandRegisterUrl(look, env.build.siteUrl);
     final language = Localizations.localeOf(context).languageCode;
     final ownTitle = look == null ? null : textFor(look.title, language);
     final ownSubtitle = look == null || _creating
@@ -738,7 +751,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       ),
       // 258 The band's outlined Create account: the owner's registration
       // page in the app, the site's header and footer hidden.
-      if (style == SignInLookStyle.band && look?.registerUrl != null) ...[
+      if (style == SignInLookStyle.band && registerUrl != null) ...[
         const SizedBox(height: 12),
         _BandOutlined(
           key: const ValueKey('sign-in-band-register'),
@@ -746,7 +759,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
           onTap: () => context.push(
             Paths.web,
             extra: WebPageArgs(
-              url: look!.registerUrl!,
+              url: registerUrl,
               title: '',
               look: const WebPageLook(hideHeader: true, hideFooter: true),
             ),
@@ -757,7 +770,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       // 160 A code instead of a password is never offered: the ways above
       // are each what the owner chose for them.
       if (passwords != null &&
-          !(style == SignInLookStyle.band && look?.registerUrl != null)) ...[
+          !(style == SignInLookStyle.band && registerUrl != null)) ...[
         const SizedBox(height: 12),
         if (_creating)
           TextButton(

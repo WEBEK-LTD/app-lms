@@ -4,7 +4,7 @@ import 'package:yallapp/core/api/models/models.dart';
 import 'package:yallapp/core/config/build_config_data.dart';
 import 'package:yallapp/core/widgets/buttons.dart';
 import 'package:yallapp/modules/shared/auth/sign_in_screen.dart'
-    show PhoneNumberField;
+    show PhoneNumberField, bandRegisterUrl;
 import 'package:yallapp/modules/shared/pages/content_blocks.dart'
     show pageClockProvider;
 
@@ -207,7 +207,7 @@ void main() {
         'subtitle': <String, String>{},
         'show_logo': false,
         'email_label': {'en': 'Email or username'},
-        'register_url': 'https://academy.test/student-registration/',
+        'register_url': 'https://your-academy.com/student-registration/',
       },
     };
     await TestApp(api: FakeApi(config: config)).pump(tester);
@@ -260,5 +260,59 @@ void main() {
       tester.widget<PrimaryButton>(find.byType(PrimaryButton)).onPressed,
       isNull,
     );
+  });
+  test("Create account opens only https on the app's own site", () {
+    SignInLook look(String url) =>
+        SignInLook.fromJson({'style': 'band', 'register_url': url});
+    const site = 'https://your-academy.com';
+    expect(
+      bandRegisterUrl(look('https://your-academy.com/register/'), site),
+      'https://your-academy.com/register/',
+    );
+    expect(
+      bandRegisterUrl(look('https://www.your-academy.com/register/'), site),
+      'https://www.your-academy.com/register/',
+    );
+    for (final url in [
+      'https://evil.example/register/',
+      'https://your-academy.com.evil.example/',
+      'http://your-academy.com/register/',
+      'https://user:pass@your-academy.com/register/',
+      'javascript:alert(1)',
+      '',
+    ]) {
+      expect(bandRegisterUrl(look(url), site), isNull, reason: url);
+    }
+    expect(bandRegisterUrl(null, site), isNull);
+  });
+
+  testWidgets("another site's page: the app's own sign-up instead", (
+    tester,
+  ) async {
+    final config = configJson();
+    config['auth'] = {
+      ...(config['auth'] as Map<String, dynamic>),
+      'methods': ['email'],
+      'email_sign_in': 'code',
+      'password_sign_in': {
+        'by': ['email'],
+        'codes': <String>[],
+        'recovery': 'email',
+        'min_length': 8,
+      },
+    };
+    config['screens'] = {
+      'sign_in': {
+        'style': 'band',
+        'image_url': null,
+        'title': {'en': 'Sign in.'},
+        'subtitle': <String, String>{},
+        'show_logo': false,
+        'register_url': 'https://evil.example/student-registration/',
+      },
+    };
+    await TestApp(api: FakeApi(config: config)).pump(tester);
+    expect(find.byKey(const ValueKey('sign-in-band-register')), findsNothing);
+    expect(find.text('Create an account'), findsOneWidget);
   });
 }
