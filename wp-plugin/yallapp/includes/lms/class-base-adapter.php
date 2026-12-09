@@ -300,6 +300,25 @@ abstract class Base_Adapter implements Lms_Adapter {
 	}
 
 	/**
+	 * 258 B The course's excerpt as the line under its name, when it is
+	 * short (its format: "Onsite · 3 weeks"), else null.
+	 *
+	 * @param WP_Post $post Course.
+	 * @return string|null
+	 */
+	protected static function short_line( WP_Post $post ) {
+		// A course behind a password keeps its excerpt to itself.
+		if ( '' !== (string) $post->post_password ) {
+			return null;
+		}
+		$line = trim( html_entity_decode( wp_strip_all_tags( (string) $post->post_excerpt ), ENT_QUOTES, 'UTF-8' ) );
+		if ( '' === $line ) {
+			return null;
+		}
+		return ( function_exists( 'mb_strlen' ) ? mb_strlen( $line ) : strlen( $line ) ) <= 90 ? $line : null;
+	}
+
+	/**
 	 * Categories of a taxonomy, or of one course.
 	 *
 	 * @param string $taxonomy  Taxonomy.

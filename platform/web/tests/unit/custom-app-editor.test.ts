@@ -47,6 +47,7 @@ vi.mock("@/lib/blobs", () => ({
   getBlobStore: () => ({
     put: async (key: string, data: Buffer, contentType: string) => void blobs.set(key, { data, contentType }),
     get: async (key: string) => blobs.get(key) ?? null,
+    delete: async (key: string) => void blobs.delete(key),
   }),
 }));
 vi.mock("@/lib/dashboard-lang", async () => {
@@ -220,13 +221,23 @@ describe("257 saving in Studio and the app reading it live", () => {
     const up = await uploadCustomAppLogoAction({}, form({ image: new File([png], "logo.png", { type: "image/png" }) }));
     expect(up.ok).toBe(true);
     const url = up.values!.url!;
-    expect(url).toMatch(/^\/api\/custom-apps\/look\/[0-9a-f-]{36}\.png$/);
+    // 258 Named after its app.
+    expect(url).toMatch(new RegExp(`^/api/custom-apps/look/${app.id}_[0-9a-f-]{36}\\.png$`));
     const name = url.split("/").pop()!;
     const served = await logoRoute(new Request(`https://yallapp.com.tr${url}`), { params: Promise.resolve({ name }) });
     expect(served.status).toBe(200);
     expect(served.headers.get("content-type")).toBe("image/png");
     expect((await saveCustomAppLookAction({}, form({ values: JSON.stringify({ logo: url }) }))).message).toContain("Publish");
     expect(((await (await lookOf(app.id)).json()) as { values: { logo: string } }).values.logo).toBe(`https://yallapp.com.tr${url}`);
+    // 258 Saved again unchanged: nothing written. Another app's logo is refused; the old one goes once replaced.
+    const audits = audit.mock.calls.length;
+    await saveCustomAppLookAction({}, form({ values: JSON.stringify({ logo: url }) }));
+    expect(audit.mock.calls.length).toBe(audits);
+    const foreign = `/api/custom-apps/look/00000000-0000-0000-0000-000000000000_${"1".repeat(8)}-1111-1111-1111-${"1".repeat(12)}.png`;
+    expect((await saveCustomAppLookAction({}, form({ values: JSON.stringify({ logo: foreign }) }))).ok).toBeUndefined();
+    const next = (await uploadCustomAppLogoAction({}, form({ image: new File([png], "logo.png", { type: "image/png" }) }))).values!.url!;
+    await saveCustomAppLookAction({}, form({ values: JSON.stringify({ logo: next }) }));
+    expect((await logoRoute(new Request(`https://yallapp.com.tr${url}`), { params: Promise.resolve({ name }) })).status).toBe(404);
   });
 
   it("an app without a custom app has no look and no Studio editor of this kind", async () => {

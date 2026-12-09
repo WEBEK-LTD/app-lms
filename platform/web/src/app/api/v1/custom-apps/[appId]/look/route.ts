@@ -30,8 +30,8 @@ export async function GET(_request: Request, { params }: RouteContext<"/api/v1/c
     { custom_app: customApp.slug, updated_at: look?.updatedAt.toISOString() ?? null, values },
     {
       headers: {
-        // A change shows within a minute or so; the CDN keeps it a little longer and refreshes behind.
-        "cache-control": "public, max-age=60, s-maxage=120, stale-while-revalidate=600",
+        // 258 A change shows within a minute: the app and the CDN keep it 30 seconds, then refresh behind for 30 more.
+        "cache-control": "public, max-age=30, s-maxage=30, stale-while-revalidate=30",
         "access-control-allow-origin": "*",
       },
     },

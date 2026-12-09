@@ -865,6 +865,9 @@ class LifterLMS_Adapter extends Base_Adapter implements Store_Enrolment {
 			'rating_count' => 0,
 			'enrolled'     => $this->is_enrolled( $post->ID, $user_id ),
 			'wishlisted'   => false,
+			// 258 Its categories and the short line under its name, as Tutor's.
+			'categories'   => $this->terms( 'course_cat', $post->ID ),
+			'subtitle'     => self::short_line( $post ),
 		);
 	}
 

@@ -1008,6 +1008,9 @@ class MasterStudy_Adapter extends Base_Adapter implements Store_Enrolment {
 			'rating_count' => $rating['rating_count'],
 			'enrolled'     => $this->is_enrolled( $post->ID, $user_id ),
 			'wishlisted'   => $user_id > 0 && in_array( (int) $post->ID, array_map( 'intval', (array) STM_LMS_User::get_wishlist( (int) $user_id ) ), true ),
+			// 258 Its categories and the short line under its name, as Tutor's.
+			'categories'   => $this->terms( 'stm_lms_course_taxonomy', $post->ID ),
+			'subtitle'     => self::short_line( $post ),
 		);
 	}
 

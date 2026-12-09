@@ -865,6 +865,9 @@ class Sensei_Adapter extends Base_Adapter implements Store_Enrolment {
 			'rating_count' => 0,
 			'enrolled'     => $this->is_enrolled( $post->ID, $user_id ),
 			'wishlisted'   => false,
+			// 258 Its categories and the short line under its name, as Tutor's.
+			'categories'   => taxonomy_exists( 'course-category' ) ? $this->terms( 'course-category', $post->ID ) : array(),
+			'subtitle'     => self::short_line( $post ),
 		);
 	}
 

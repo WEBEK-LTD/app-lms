@@ -1123,6 +1123,9 @@ class LearnDash_Adapter extends Base_Adapter implements Store_Enrolment {
 			'rating_count' => 0,
 			'enrolled'     => $this->is_enrolled( $post->ID, $user_id ),
 			'wishlisted'   => false,
+			// 258 Its categories and the short line under its name, as Tutor's.
+			'categories'   => taxonomy_exists( self::CATEGORY ) ? $this->terms( self::CATEGORY, $post->ID ) : array(),
+			'subtitle'     => self::short_line( $post ),
 		);
 	}
 

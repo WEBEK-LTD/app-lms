@@ -81,7 +81,12 @@ export function effectiveValues(schema: EditorSchema, changes: Record<string, un
 export const linkProblem = siteLinkProblem;
 
 /** An uploaded logo: the platform's own address of it (POST in Studio, /api/custom-apps/look/<name>). */
-export const LOOK_IMAGE_NAME = /^[0-9a-f-]{36}\.(png|jpg)$/;
+// 258 A new upload's name starts with its app's id ("<app>_<file>"), so only that app's look takes it.
+export const LOOK_IMAGE_NAME = /^(?:[0-9a-f-]{36}_)?[0-9a-f-]{36}\.(png|jpg)$/;
+/** A new logo's name, tied to its app. */
+export const lookImageName = (appId: string, file: string, extension: "png" | "jpg") => `${appId}_${file}.${extension}`;
+/** The app a logo's name ties it to, or null for an older one. */
+export const lookImageApp = (name: string): string | null => /^([0-9a-f-]{36})_/.exec(name)?.[1] ?? null;
 export const LOOK_IMAGE_PREFIX = "custom-app-look/";
 export const lookImagePath = (name: string) => `/api/custom-apps/look/${name}`;
 
@@ -96,7 +101,7 @@ const sameJson = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringif
 const clean = (s: string) => s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim();
 
 /** Checks a client's values against the editor and keeps only the changes. */
-export function checkLook(schema: EditorSchema, input: Record<string, unknown>, siteUrl: string): LookCheck {
+export function checkLook(schema: EditorSchema, input: Record<string, unknown>, siteUrl: string, appId: string | null = null): LookCheck {
   const changes: Record<string, unknown> = {};
   const errors: LookCheck["errors"] = {};
   for (const field of editorFields(schema)) {
@@ -111,7 +116,8 @@ export function checkLook(schema: EditorSchema, input: Record<string, unknown>, 
       case "image": {
         if (v === null || v === "") break;
         const name = typeof v === "string" ? v.replace(/^\/api\/custom-apps\/look\//, "") : "";
-        if (!LOOK_IMAGE_NAME.test(name)) errors[field.id] = "invalid";
+        const owner = lookImageApp(name);
+        if (!LOOK_IMAGE_NAME.test(name) || (appId && owner && owner !== appId)) errors[field.id] = "invalid";
         else changes[field.id] = lookImagePath(name);
         break;
       }
