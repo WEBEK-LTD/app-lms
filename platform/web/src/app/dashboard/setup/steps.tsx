@@ -1931,12 +1931,16 @@ export function PublishingStep({
         </fieldset>
 
         {mode === "managed" ? (
-          (teamNotice ?? (
-            <p className="m-0 flex gap-2 rounded-xl border border-line bg-sand p-4 text-[15px] leading-relaxed text-ink-4">
-              <Icon name="storefront" size={20} className="text-muted" />
-              <span>{richText(t("setup.noKeys"), { link: (chunk) => <Link href={here("/dashboard/publishing")}>{chunk}</Link> })}</span>
-            </p>
-          ))
+          <>
+            {teamNotice ?? (
+              <p className="m-0 flex gap-2 rounded-xl border border-line bg-sand p-4 text-[15px] leading-relaxed text-ink-4">
+                <Icon name="storefront" size={20} className="text-muted" />
+                <span>{richText(t("setup.noKeys"), { link: (chunk) => <Link href={here("/dashboard/publishing")}>{chunk}</Link> })}</span>
+              </p>
+            )}
+            {/* 258 The iPhone app is built and signed with the App Store Connect key, whoever publishes it. */}
+            {ios ? <AppStoreKeyFields state={state} saved={saved.appStore} optional /> : null}
+          </>
         ) : (
           <>
             <p className="m-0 text-[15px] leading-relaxed text-ink-4">{t("setup.keysText")}</p>
