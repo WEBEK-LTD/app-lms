@@ -6,6 +6,8 @@ import 'package:yallapp/core/config/build_config_data.dart';
 import 'package:yallapp/core/routing/app_router.dart';
 import 'package:yallapp/core/routing/paths.dart';
 import 'package:yallapp/core/theme/palette.dart';
+import 'package:yallapp/l10n/app_localizations.dart';
+import 'package:yallapp/modules/lms/courses/sheet_catalog.dart';
 
 import '../support/fake_api.dart';
 import '../support/fixtures.dart';
@@ -202,5 +204,53 @@ void main() {
       lightBackground: const Color(0xFFF4F7FA),
     );
     expect(night.background, isNot(const Color(0xFFF4F7FA)));
+  });
+
+  testWidgets('258 the switch lights only the category chosen, never All for '
+      'one chosen elsewhere', (tester) async {
+    final palette = AppPalette.build(
+      primary: const Color(0xFF0A2A47),
+      brightness: Brightness.light,
+      template: AppTemplate.minimal,
+    );
+    Future<void> pump(int? selected) => tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(extensions: [palette]),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: SheetSwitch(
+            categories: const [
+              Category(id: 1, name: 'Part 1', count: 2),
+              Category(id: 2, name: 'Part 2', count: 3),
+            ],
+            selected: selected,
+            onChanged: (_) {},
+          ),
+        ),
+      ),
+    );
+    bool lit(String name) =>
+        tester
+            .widget<Semantics>(
+              find
+                  .ancestor(
+                    of: find.text(name),
+                    matching: find.byType(Semantics),
+                  )
+                  .first,
+            )
+            .properties
+            .selected ==
+        true;
+    await pump(null);
+    expect(lit('All'), isTrue);
+    await pump(2);
+    expect(lit('Part 2'), isTrue);
+    expect(lit('All'), isFalse);
+    await pump(9);
+    expect(lit('All'), isFalse);
+    expect(lit('Part 1'), isFalse);
+    expect(lit('Part 2'), isFalse);
   });
 }

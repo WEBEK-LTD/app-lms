@@ -9,7 +9,7 @@ import { pageFontFamilies, servedAppearance } from "@/lib/fonts/look";
 import { BUILT_IN_APP_DEFAULTS, defaultLayout } from "@/lib/pages/defaults";
 import { itemSourcesFor } from "@/lib/pages/sources";
 import { parseLayoutContent } from "@/lib/pages/validate";
-import { en as appEn } from "@/lib/studio/app-words";
+import { ar as appAr, en as appEn } from "@/lib/studio/app-words";
 import { BEDO_COLORS, BEDO_PROJECT, BEDO_SITE } from "@/lib/studio/bedo-pro";
 import { projectTemplatePicture } from "@/lib/studio/project-templates";
 import { parseStudioScreens } from "@/lib/studio/screens";
@@ -74,7 +74,7 @@ describe("258 Bedo Pro, a Studio template", () => {
     expect(checked.ok && checked.value.appearance).toMatchObject({ light_background: BEDO_COLORS.paper, light_surface: "#FFFFFF", light_link: BEDO_COLORS.skyText });
     expect(parseLayoutContent({ ...project, appearance: { ...project.appearance, light_background: "paper" } }, { app, now: NOW }).ok).toBe(false);
     // 258 A day surface or link without the day background it goes with is refused.
-    const { light_background: _day, ...noDay } = project.appearance;
+    const noDay = { ...project.appearance, light_background: undefined };
     expect(parseLayoutContent({ ...project, appearance: noDay }, { app, now: NOW }).ok).toBe(false);
     expect(parseLayoutContent({ ...project, appearance: { ...noDay, light_surface: undefined, light_link: undefined } }, { app, now: NOW }).ok).toBe(true);
     expect(project.tab_bar).toMatchObject({ design: "ledger", active: BEDO_COLORS.navy, indicator: BEDO_COLORS.red });
@@ -145,5 +145,24 @@ describe("258 Bedo Pro, a Studio template", () => {
     const file = join(process.cwd(), "..", "..", "mobile", "test", "support", "bedo_pro.json");
     if (process.env.YALLAPP_WRITE_BEDO_PRO) writeFileSync(file, data);
     expect(readFileSync(file, "utf8")).toBe(data);
+  });
+});
+
+describe("258 page templates in the project's language", () => {
+  it("every page template made in Arabic carries none of the English words it uses in English", () => {
+    const made = (lang: "en" | "ar") => ({ ...ctx, lang, w: (word: SectionWord) => String((lang === "ar" ? appAr : appEn)[word]).replaceAll("{app}", "Bedo Pro") });
+    const words = Object.keys(appEn) as SectionWord[];
+    for (const template of TEMPLATES) {
+      if (!template.make || template.id === "blank") continue;
+      // The texts as written, without the other languages a template keeps as translations.
+      const own = (value: unknown) => JSON.stringify(value, (key, v) => (key === "translations" ? undefined : v));
+      const english = own(template.make(made("en")));
+      const arabic = own(template.make(made("ar")));
+      for (const word of words) {
+        const en = String(appEn[word]).replaceAll("{app}", "Bedo Pro");
+        if (en.length < 14 || en === String(appAr[word]).replaceAll("{app}", "Bedo Pro") || !english.includes(JSON.stringify(en).slice(1, -1))) continue;
+        expect(arabic.includes(JSON.stringify(en).slice(1, -1)), `${template.id}: ${word}`).toBe(false);
+      }
+    }
   });
 });

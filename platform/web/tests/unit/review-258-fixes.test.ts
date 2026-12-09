@@ -214,3 +214,24 @@ describe("258 phase 3: links the app opens", () => {
     expect(dropped.screens.sign_in?.register_url).toBeUndefined();
   });
 });
+
+describe("258 phase 3: one template for the whole project to another", () => {
+  for (const nextId of ["academy_premium", "premium_academy_signature_a"]) {
+    it(`Bedo Pro to ${nextId}: the next template's look and screens, none of Bedo Pro's left`, async () => {
+      const next = TEMPLATES.find((t) => t.id === nextId)!;
+      const app = await academy("https://www.australiandentalacademy.com");
+      await applyProjectTemplate(store, app, BEDO, NOW, words("Academy"));
+      let after = (await store.getAppById(app.id))!;
+      await applyProjectTemplate(store, after, next, NOW, words("Academy"));
+      after = (await store.getAppById(app.id))!;
+      const draft = (await loadLayout(store, after, NOW)).draft;
+      // Bedo Pro's day and night page colours go: only the next template's own (or none) are left.
+      const own = next.project!.appearance as Record<string, unknown>;
+      for (const key of ["light_background", "light_surface", "light_link", "dark_background", "dark_surface"] as const) {
+        expect(draft.appearance[key], key).toBe(own[key]);
+      }
+      expect(draftScreensOf(after)).toEqual(next.project!.screens(appUrl()));
+      expect(after.design).toBe(nextId);
+    });
+  }
+});

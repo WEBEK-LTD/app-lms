@@ -115,7 +115,9 @@ class SheetSwitch extends StatelessWidget {
     final p = context.palette;
     final ids = <int?>[null, ...categories.map((c) => c.id)];
     final names = [context.l10n.filterAll, ...categories.map((c) => c.name)];
-    final at = ids.indexOf(selected).clamp(0, ids.length - 1);
+    // 258 A category chosen elsewhere (the filters) that isn't one of these:
+    // nothing lit, never All.
+    final at = ids.indexOf(selected);
     final pill = p.isDark ? p.link : p.primary;
     final onPill = p.isDark ? p.primary : p.onPrimary;
     return Container(

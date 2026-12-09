@@ -154,10 +154,10 @@ class LedgerAccountTop extends ConsumerWidget {
       ),
     );
     if (!academy || user == null) return card;
+    // 258 Every course in progress, not only those on the first page.
     final inProgress = ref
         .watch(myCoursesProvider(MyCoursesStatus.inProgress))
-        .items
-        .length;
+        .total;
     final certificates = config.features.certificates
         ? ref.watch(certificatesProvider).value?.length
         : null;
