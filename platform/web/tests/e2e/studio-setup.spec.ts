@@ -271,6 +271,8 @@ test("Academy with pages of its own: another design's look only, its pages, or k
   await expectChosen("academy-kids");
   await designRadio("academy-online").click();
   await expect(take().getByRole("radio", { name: "Its pages and look" })).toBeChecked();
+  // 258 Replacing the app's own pages asks first.
+  own.once("dialog", (dialog) => void (expect(dialog.message()).toContain("Replace your pages and tabs"), dialog.accept()));
   await own.getByRole("button", { name: "Save & continue" }).click();
   await expect(own).toHaveURL(/step=listing$/);
   const online = await draftPages(request);
@@ -295,6 +297,8 @@ test("124.6 Academy: the premium academy's whole project from App setup, then sh
   await expect(take().getByRole("radio", { name: "Its pages and look" })).toBeChecked();
   // The template's font comes with it (128.8 Manrope).
   await expect(own.getByLabel("Font", { exact: true })).toHaveValue("Manrope");
+  // 258 Replacing the app's own pages asks first.
+  own.once("dialog", (dialog) => void (expect(dialog.message()).toContain("Replace your pages and tabs"), dialog.accept()));
   await own.getByRole("button", { name: "Save & continue" }).click();
   await expect(own).toHaveURL(/step=listing$/);
   // The project as a new one from the template starts: its tabs. 242 A Studio project on the hosted API has no site
@@ -392,6 +396,8 @@ for (const [kind, short] of KINDS) {
     const second = pageDesigns[1]!;
     await designRadio(second).click();
     await expectChosen(second);
+    // 258 Replacing the app's own pages asks first.
+    own.once("dialog", (dialog) => void dialog.accept());
     await own.getByRole("button", { name: "Save & continue" }).click();
     await expect(own).toHaveURL(/step=listing$/);
     expect((await draftPages(request)).home).not.toEqual(first.home);

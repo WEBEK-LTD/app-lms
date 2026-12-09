@@ -1193,8 +1193,6 @@ export function StudioEditor(props: StudioEditorProps) {
   }
 
   function applyDesign(file: DesignFile, mode: "project" | "page", pageIndex: number, keep: boolean) {
-    // 258 A whole project changes the app's colour and screens too: asked first.
-    if (mode === "project" && !window.confirm(t("studio.designProjectConfirm"))) return;
     const current = latest.current;
     const before = { brand: app.brand, screens: studioScreens };
     const pictures = new Map<string, string>();
