@@ -62,6 +62,17 @@ describe("P2 Bedo Pro for the Australian Dental Academy alone", () => {
     }
   });
 
+  it("is offered to the academy's WordPress app too, not a Studio project, of any academy kind", async () => {
+    for (const vertical of [null, "instructors"] as const) {
+      const app = { section: "regular" as const, appType: "lms" as const, vertical, siteUrl: "https://www.australiandentalacademy.com" };
+      expect(projectTemplatesFor(app).map((t) => t.id)).toEqual(["bedo_pro"]);
+      expect(projectTemplateOf(app, "studio-bedo_pro")?.id).toBe("bedo_pro");
+    }
+    // Not to another WordPress academy, nor to an app of another type on its site.
+    expect(projectTemplatesFor({ section: "regular" as const, appType: "lms", siteUrl: "https://nour.academy" })).toEqual([]);
+    expect(projectTemplatesFor({ section: "regular" as const, appType: "store", siteUrl: "https://australiandentalacademy.com" })).toEqual([]);
+  });
+
   it("is never offered to another academy, a look-alike host or a new project", async () => {
     for (const site of ["https://nour.academy", "https://australiandentalacademy.com.evil.test", "https://notaustraliandentalacademy.com"]) {
       const app = await academy(site);
