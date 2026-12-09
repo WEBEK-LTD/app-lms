@@ -88,7 +88,9 @@ class _PremiumLessonBodyState extends ConsumerState<PremiumLessonBody> {
         widget.enrolled &&
         features.notes &&
         (design?.shows(LessonPart.notes) ?? true);
-    final hasText = (lesson.html ?? '').trim().isNotEmpty;
+    // 258 Its words, or only what it embeds (a page or an exam in a frame).
+    final hasText =
+        (lesson.html ?? '').trim().isNotEmpty || lesson.embeds.isNotEmpty;
     final files = (design?.shows(LessonPart.resources) ?? true)
         ? lesson.attachments
         : const <Attachment>[];
@@ -227,7 +229,7 @@ class _PremiumLessonBodyState extends ConsumerState<PremiumLessonBody> {
           ),
           _Chip.files => _Files(attachments: files),
           _Chip.overview => HtmlContent(
-            html: lesson.html!,
+            html: lesson.html ?? '',
             embeds: lesson.embeds,
             title: lesson.title,
             embedHeight: lesson.embedHeight,
@@ -985,7 +987,9 @@ class _LedgerLesson extends StatelessWidget {
     final accent = CourseLookColors.of(context, look).accent;
     final kicker =
         look.word('lesson_kicker', language) ?? l10n.ledgerInThisLesson;
-    final hasText = (lesson.html ?? '').trim().isNotEmpty;
+    // 258 Its words, or only what it embeds (a page or an exam in a frame).
+    final hasText =
+        (lesson.html ?? '').trim().isNotEmpty || lesson.embeds.isNotEmpty;
     final previous = position.previous;
     final next = position.next;
     void go(CurriculumItem item) => openCurriculumItem(
@@ -1079,9 +1083,12 @@ class _LedgerLesson extends StatelessWidget {
                 ),
               if (hasText) ...[
                 const SizedBox(height: 24),
+                // 258 With what the lesson embeds (an exam on another site in a frame).
                 HtmlContent(
-                  html: lesson.html!,
+                  html: lesson.html ?? '',
+                  embeds: lesson.embeds,
                   title: lesson.title,
+                  embedHeight: lesson.embedHeight,
                   color: p.textSecondary,
                   lightHeadings: true,
                 ),
