@@ -4,7 +4,7 @@ import { isRtl } from "@/lib/i18n/locales";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type DragEvent, type MouseEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { deleteStudioDesignAction, deleteStudioTemplateAction, loadStudioDesignAction, saveStudioDesignAction, saveStudioTemplateAction, uploadDesignPictureAction } from "@/app/actions/studio";
-import { publishLayoutAction, restoreLayoutVersionAction, saveLayoutDraftAction, uploadOwnFontAction, type LayoutSaveResult } from "@/app/actions/pages";
+import { discardLayoutDraftAction, publishLayoutAction, restoreLayoutVersionAction, saveLayoutDraftAction, uploadOwnFontAction, type LayoutSaveResult } from "@/app/actions/pages";
 import { shareMediaAction } from "@/app/actions/media";
 import type { LayoutHistoryEntry } from "@/lib/pages/layout";
 import { useDashLang, useDashT, useKnownText } from "@/components/dashboard-i18n";
@@ -21,7 +21,7 @@ import { uniqueSlug } from "@/lib/pages/model";
 import { editedTranslations, placeholdersIn, type StoreFacts } from "@/lib/pages/template-translations";
 import { appLanguageName } from "@/lib/i18n/language-names";
 import { moreLabel } from "@/lib/pages/tab-bar";
-import { STUDIO_HEADER_TYPES, type ItemSource, type LanguageCode, type LayoutContent, type LayoutPage, type LayoutTab, type StudioHeader, type StudioNode, type StudioPage } from "@/lib/pages/types";
+import { LAYOUT_LIMITS, ownPageCount, STUDIO_HEADER_TYPES, type ItemSource, type LanguageCode, type LayoutContent, type LayoutPage, type LayoutTab, type StudioHeader, type StudioNode, type StudioPage } from "@/lib/pages/types";
 import { duplicateNode, historyOf, holdsChildren, insertNode, isInside, moveNode, placeOf, pushHistory, redo, removeNode, undo, updateNode, wrapNode, type History } from "@/lib/studio/edit";
 import { ELEMENTS, elementInfo, newNode, newNodeId, type NewText } from "@/lib/studio/elements";
 import { ENTRANCE_EASING, entranceFrom } from "@/lib/studio/motion";
@@ -535,6 +535,12 @@ export function StudioEditor(props: StudioEditorProps) {
     const sent = edits.current;
     try {
       const r = await publishLayoutAction(JSON.stringify(layout), { appId: props.app.id });
+      // 258 A publish refused for the app (its plan, another tab's app) leaves the draft's save state alone:
+      // said on the bar, apart from Saved.
+      if (!r.ok && !r.blocks?.length && !r.conflict) {
+        setNotice(known(r.errors[0] ?? "") || t("studioKit.publishFailed"));
+        return;
+      }
       if (applied(r, sent) && r.ok) setNotice(!props.studioOnPlan ? t("studio.publishedOff") : toWrite.length ? `${t("studio.published")} ${t("studio.publishedToWrite", { count: toWrite.length })}` : t("studio.published"));
       if (r.ok && r.history) setPublishes(r.history);
     } catch {
@@ -565,6 +571,30 @@ export function StudioEditor(props: StudioEditorProps) {
       if (!r.draft.pages.some((p) => p.slug === slug && p.studio)) setSlug(r.draft.pages.find((p) => p.studio)?.slug ?? r.draft.pages[0]?.slug ?? "");
       setSelectedId(null);
       setNotice(t("studio.restored", { date: when }));
+    } catch {
+      setNotice(t("pages.cantSave"));
+    } finally {
+      setRestoring(false);
+    }
+  }
+
+  /** 258 The draft dropped: back to what the app shows now (the last publish), as one change Undo brings back. */
+  async function discardDraft() {
+    if (!window.confirm(t("studio.discardConfirm"))) return;
+    setPagesOpen(false);
+    setRestoring(true);
+    try {
+      const r = await discardLayoutDraftAction({ appId: props.app.id });
+      if (!r.ok) {
+        setNotice(known(r.errors[0] ?? ""));
+        return;
+      }
+      savedAtRef.current = r.savedAt;
+      change(() => r.draft, "discard");
+      if (!r.draft.pages.some((p) => p.slug === slug && p.studio)) setSlug(r.draft.pages.find((p) => p.studio)?.slug ?? r.draft.pages[0]?.slug ?? "");
+      setSelectedId(null);
+      setUnpublished(false);
+      setNotice(t("studio.discarded"));
     } catch {
       setNotice(t("pages.cantSave"));
     } finally {
@@ -943,15 +973,38 @@ export function StudioEditor(props: StudioEditorProps) {
 
   // ——— Pages ———
 
+  // 258 An app has at most LAYOUT_LIMITS.maxPages pages of its own (those drawn around the app's screens apart).
+  const pagesFull = ownPageCount(layout.pages) >= LAYOUT_LIMITS.maxPages;
+
   function addPage() {
     const title = newTitle.trim();
-    if (!title) return;
+    if (!title || pagesFull) return;
     const pageSlug = uniqueSlug(title, layout.pages.map((p) => p.slug));
     const fresh: LayoutPage = { slug: pageSlug, title, show_title: false, updated_at: new Date().toISOString(), blocks: [], studio: TEMPLATES.find((x) => x.id === "blank")!.make(sectionContext) };
     change((current) => ({ ...current, pages: [...current.pages, fresh] }));
     setSlug(pageSlug);
     setSelectedId(null);
     setNewTitle("");
+    setPagesOpen(false);
+  }
+
+  /** 258 The open page renamed in the language being edited: its title, or its translation in another language. */
+  function renamePage() {
+    if (!page) return;
+    const typed = window.prompt(t("studio.renamePrompt", { lang: editLang.toUpperCase() }), pageTitle(page));
+    const title = typed?.trim().slice(0, 60);
+    if (!title) return;
+    const at = page.slug;
+    change((current) => ({
+      ...current,
+      pages: current.pages.map((p) => {
+        if (p.slug !== at) return p;
+        if (editLang === def) return { ...p, title, updated_at: new Date().toISOString() };
+        const translations = { ...(p.translations ?? {}) } as NonNullable<LayoutPage["translations"]>;
+        translations[editLang] = { ...(translations[editLang] ?? {}), title };
+        return { ...p, translations, updated_at: new Date().toISOString() };
+      }),
+    }));
     setPagesOpen(false);
   }
 
@@ -1457,6 +1510,19 @@ export function StudioEditor(props: StudioEditorProps) {
                       <span className="min-w-0 flex-1 truncate">{label}</span>
                     </button>
                   ))}
+                {page ? (
+                  <button type="button" role="menuitem" onClick={() => renamePage()} className="flex items-center gap-2 rounded-lg border-0 bg-transparent px-2.5 py-2 text-start">
+                    <Glyph name="edit" size={18} />
+                    <span className="min-w-0 flex-1 truncate">{t("studio.renamePage")}</span>
+                  </button>
+                ) : null}
+                {/* 258 The draft dropped, back to what the app shows. */}
+                {unpublished ? (
+                  <button type="button" role="menuitem" onClick={() => void discardDraft()} className="flex items-center gap-2 rounded-lg border-0 bg-transparent px-2.5 py-2 text-start">
+                    <Glyph name="undo" size={18} />
+                    <span className="min-w-0 flex-1 truncate">{t("studio.discardDraft")}</span>
+                  </button>
+                ) : null}
                 {/* 124 The open page deleted, never the home. */}
                 {page && page.slug !== "home" && page !== layout.pages[0] ? (
                   <button type="button" role="menuitem" onClick={() => deletePage()} className="flex items-center gap-2 rounded-lg border-0 bg-transparent px-2.5 py-2 text-start" style={{ color: "var(--color-danger)" }}>
@@ -1473,8 +1539,24 @@ export function StudioEditor(props: StudioEditorProps) {
                   addPage();
                 }}
               >
-                <input aria-label={t("studio.newPageName")} placeholder={t("studio.newPage")} value={newTitle} maxLength={60} onChange={(e) => setNewTitle(e.target.value)} className="h-9 min-w-0 flex-1 rounded-lg px-2.5 text-sm" style={{ border: `1px solid ${C.line}` }} />
-                <button type="submit" aria-label={t("studio.addPage")} title={t("studio.addPage")} className="flex size-9 items-center justify-center rounded-lg border-0" style={{ background: C.ink, color: C.ivory }}>
+                <input
+                  aria-label={t("studio.newPageName")}
+                  placeholder={pagesFull ? t("studio.pagesFull", { max: LAYOUT_LIMITS.maxPages }) : t("studio.newPage")}
+                  value={newTitle}
+                  maxLength={60}
+                  disabled={pagesFull}
+                  onChange={(e) => setNewTitle(e.target.value)}
+                  className="h-9 min-w-0 flex-1 rounded-lg px-2.5 text-sm disabled:opacity-60"
+                  style={{ border: `1px solid ${C.line}` }}
+                />
+                <button
+                  type="submit"
+                  disabled={pagesFull}
+                  aria-label={t("studio.addPage")}
+                  title={pagesFull ? t("studio.pagesFull", { max: LAYOUT_LIMITS.maxPages }) : t("studio.addPage")}
+                  className="flex size-9 items-center justify-center rounded-lg border-0 disabled:opacity-50"
+                  style={{ background: C.ink, color: C.ivory }}
+                >
                   <Glyph name="add" size={20} />
                 </button>
               </form>
@@ -1942,6 +2024,7 @@ export function StudioEditor(props: StudioEditorProps) {
             screens={props.screens}
             mainScreen={mainScreen}
             pageScreens={props.pageScreens}
+            usedScreens={layout.pages.filter((p) => p.slug !== slug && p.studio?.screen).map((p) => p.studio!.screen!)}
             pickable={props.pickable}
             fontLabels={fontLabels}
             textStyles={textStyles}

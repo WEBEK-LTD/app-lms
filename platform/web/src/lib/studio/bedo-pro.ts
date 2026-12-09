@@ -58,7 +58,7 @@ export const BEDO_ARABIC_FONT = "Cairo";
 /** The academy's site: the template's pages open its own (the mock exam, results, lectures). */
 export const BEDO_SITE = "https://australiandentalacademy.com";
 
-type BedoPhoto = "class" | "lab" | "osce" | "sim-lab" | "workshop" | "candidate" | "team";
+type BedoPhoto = "class" | "lab" | "osce" | "sim-lab" | "workshop" | "candidate";
 
 /** One of the academy's photos (public/stories/bedo-pro) at the platform's address. */
 export function bedoPhoto(ctx: Pick<SectionContext, "picture">, name: BedoPhoto | "crest"): string | null {

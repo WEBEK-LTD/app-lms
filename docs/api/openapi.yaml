@@ -13263,16 +13263,16 @@ components:
                   enum: [classic, photo, card, minimal, premium, band]
                   description: "`classic`: the app's own. `photo`: the form over a full-screen photo. `card`: the photo on top, the form in a card over it. `minimal`: the logo and the form, centred. `premium` (123): the welcome large over the photo (or the app's colours when there is none), the form on a card at the foot with its button in gold. `band` (258): the welcome and the logo in white on a band of the app's main colour at the top, the form on the page under it."
                 image_url: { type: [string, 'null'], format: uri, description: "The photo of `photo`, `card` and `premium`." }
-                title: { type: object, additionalProperties: { type: string }, description: 'Instead of "Welcome", per language code.', example: { en: Welcome to Safra, ar: أهلًا بك في سفرة } }
-                subtitle: { type: object, additionalProperties: { type: string }, description: 'The line under it, per language code.' }
+                title: { type: object, additionalProperties: { type: string, maxLength: 60 }, description: 'Instead of "Welcome", per language code.', example: { en: Welcome to Safra, ar: أهلًا بك في سفرة } }
+                subtitle: { type: object, additionalProperties: { type: string, maxLength: 140 }, description: 'The line under it, per language code.' }
                 show_logo: { type: boolean }
-                note: { type: object, additionalProperties: { type: string }, description: "258 For `band`: a line with an info icon under the form, per language code; missing, none." }
+                note: { type: object, additionalProperties: { type: string, maxLength: 140 }, description: "258 For `band`: a line with an info icon under the form, per language code; missing, none." }
                 background: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 For `band`: the page under the band; missing, the app's background." }
                 dark_background: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 `background` by night; missing, the app's dark background." }
                 accent: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 For `band`: its links (Show, Forgot password?); missing, the app's link colour." }
                 dark_accent: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 `accent` by night; missing, `accent`." }
                 email_label: { type: object, additionalProperties: { type: string, maxLength: 40 }, description: "258 For `band`: the first field's name per language code (e.g. Email or username); with it a username is taken too where sign-in is by password. Missing, the app's Email address." }
-                register_url: { type: [string, 'null'], format: uri, description: "258 For `band`: the site's registration page (https); set, an outlined Create account under the button opens it in the app with the site's header and footer hidden. Missing, no button." }
+                register_url: { type: [string, 'null'], format: uri, pattern: '^https://', maxLength: 2048, description: "258 For `band`: the site's registration page (https, on the app's own site, never one that sells or takes payments; the app adds `lang`); set, an outlined Create account under the button opens it in the app with the site's header and footer hidden. Missing, no button." }
             account_menu:
               type: object
               required: [header, items]
@@ -13601,7 +13601,7 @@ components:
                 logo_shape: { type: string, enum: [rounded, circle, as_is], description: "`as_is`: the picture whole, without a tile. Missing: `rounded`." }
                 title: { type: object, additionalProperties: { type: string, maxLength: 40 }, description: "Per language code; empty, the app's name." }
                 subtitle: { type: object, additionalProperties: { type: string, maxLength: 80 }, description: "The line under it, per language code; empty, none." }
-                loader: { type: string, enum: [bar, ring, dots, steps, none], description: "The loading sign. Missing: the look's own (`bar` for Signature and Cinema, `dots` Aurora, `steps` Editorial, `ring` Monogram)." }
+                loader: { type: string, enum: [bar, ring, dots, steps, none], description: "The loading sign. Missing: the look's own (`bar` for Signature and Cinema, `dots` Aurora, `steps` Editorial, `ring` Monogram, `bar` Crest)." }
                 theme: { type: string, enum: [system, light, dark], description: "`system`: as the phone, and the app's own setting, are. Missing: `system`." }
                 main_color: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "Null: the app's main colour." }
                 second_color: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "Null: the app's second colour (its accent)." }

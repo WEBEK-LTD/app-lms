@@ -78,6 +78,15 @@ async function requireLayoutApp(): Promise<ClientContext & { app: App }> {
   return context as ClientContext & { app: App };
 }
 
+/** 258 For the autosave: the app, or null when signed out or the app is gone. A redirect would leave the editor and lose the edits. */
+async function layoutAppOrNull(): Promise<(ClientContext & { app: App }) | null> {
+  const context = await clientFor("settings");
+  if (!context || !mayUseDashboard(context) || !context.app) return null;
+  return context as ClientContext & { app: App };
+}
+
+const SIGNED_OUT = "You're signed out. Sign in again in another tab, then come back: your changes are still here.";
+
 function result(record: AppLayoutRecord, message?: string): LayoutSaved {
   return {
     ok: true,
@@ -244,7 +253,9 @@ function parseJson(json: string): unknown {
 
 /** Saves the draft; apps don't see it until it's published. */
 export async function saveLayoutDraftAction(json: string, guard?: LayoutWriteGuard): Promise<LayoutSaveResult> {
-  const { app } = await requireLayoutApp();
+  const context = await layoutAppOrNull();
+  if (!context) return { ok: false, errors: [SIGNED_OUT] };
+  const { app } = context;
   if (otherApp(app, guard)) return { ok: false, errors: [OTHER_APP] };
   const store = await getStore();
   // 258 Never over a draft saved since the editor's (another tab, another person).

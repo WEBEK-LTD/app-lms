@@ -73,6 +73,10 @@ describe("258 Bedo Pro, a Studio template", () => {
     // 258 B Its own day: the paper page, white cards and sky links, kept when saved; a colour that isn't one refused.
     expect(checked.ok && checked.value.appearance).toMatchObject({ light_background: BEDO_COLORS.paper, light_surface: "#FFFFFF", light_link: BEDO_COLORS.skyText });
     expect(parseLayoutContent({ ...project, appearance: { ...project.appearance, light_background: "paper" } }, { app, now: NOW }).ok).toBe(false);
+    // 258 A day surface or link without the day background it goes with is refused.
+    const { light_background: _day, ...noDay } = project.appearance;
+    expect(parseLayoutContent({ ...project, appearance: noDay }, { app, now: NOW }).ok).toBe(false);
+    expect(parseLayoutContent({ ...project, appearance: { ...noDay, light_surface: undefined, light_link: undefined } }, { app, now: NOW }).ok).toBe(true);
     expect(project.tab_bar).toMatchObject({ design: "ledger", active: BEDO_COLORS.navy, indicator: BEDO_COLORS.red });
     // Home, Courses, My learning, Exams, Account.
     expect(project.tabs.map((t) => t.icon)).toHaveLength(5);

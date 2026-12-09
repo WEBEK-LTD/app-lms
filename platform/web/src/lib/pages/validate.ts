@@ -323,6 +323,8 @@ export function parseAppearance(value: unknown, c: Checker = new Checker(), wher
     if (typeof value === "string" && HEX.test(value)) night[key] = value.toUpperCase();
     else c.fail(where, key.startsWith("light") ? "the colour by day must look like #F4F7FA." : "the colour by night must look like #0A120E.");
   }
+  // 258 A day surface or link colour goes with the day background it was chosen against.
+  if ((night.light_surface || night.light_link) && !night.light_background) c.fail(where, "choose the background by day before its cards' or links' colour.");
   return {
     template: v.template as Appearance["template"],
     theme_mode: v.theme_mode as Appearance["theme_mode"],

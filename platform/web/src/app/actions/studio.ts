@@ -56,10 +56,21 @@ export async function saveStudioTemplateAction(name: string, pageJson: string): 
   return { ok: true, template: { id: template.id, name: template.name, page: template.page } };
 }
 
-/** Deletes one of the account's own templates. */
+/** 258 Who may delete a template or a design: the person who made it, the account's owner, or the team. */
+function mayDelete(context: Awaited<ReturnType<typeof requireStudioApp>>, createdBy: string | null | undefined): boolean {
+  if (context.staff) return true;
+  if (context.client && context.user.id === context.client.userId) return true;
+  return !!createdBy && createdBy.toLowerCase() === context.user.email.toLowerCase();
+}
+
+/** Deletes one of the account's own templates: by the person who made it or the account's owner. */
 export async function deleteStudioTemplateAction(id: string): Promise<{ ok: boolean }> {
-  const { app } = await requireStudioApp();
-  return { ok: typeof id === "string" && (await (await getStore()).deleteStudioTemplate(app.clientId, id)) };
+  const context = await requireStudioApp();
+  if (typeof id !== "string") return { ok: false };
+  const store = await getStore();
+  const template = (await store.listStudioTemplates(context.app.clientId)).find((t) => t.id === id);
+  if (!template || !mayDelete(context, template.createdBy)) return { ok: false };
+  return { ok: await store.deleteStudioTemplate(context.app.clientId, id) };
 }
 
 /** 108.2 A picture of a design brought into Studio, kept as the account's file; its address for the page. */
@@ -96,6 +107,11 @@ export async function loadStudioDesignAction(id: string): Promise<{ ok: true; te
 
 /** 108.7 Deletes one of the account's own whole designs. */
 export async function deleteStudioDesignAction(id: string): Promise<{ ok: boolean }> {
-  const { app } = await requireStudioApp();
-  return { ok: typeof id === "string" && (await removeOwnDesign({ store: await getStore(), blobs: getBlobStore() }, app.clientId, id)) };
+  const context = await requireStudioApp();
+  if (typeof id !== "string") return { ok: false };
+  const store = await getStore();
+  // 258 By the person who brought it in or the account's owner.
+  const design = await store.getStudioDesign(context.app.clientId, id);
+  if (!design || !mayDelete(context, design.createdBy)) return { ok: false };
+  return { ok: await removeOwnDesign({ store, blobs: getBlobStore() }, context.app.clientId, id) };
 }

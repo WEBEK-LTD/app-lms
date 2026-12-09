@@ -269,7 +269,12 @@ class _LessonVideoPlayerState extends ConsumerState<LessonVideoPlayer> {
       video = BrandlessVideo(
         siteControls: !hideBranding,
         video: hosted,
-        posterUrl: widget.video.posterUrl,
+        // 258 C A look that starts on its poster: without the lesson's own,
+        // the course's picture.
+        posterUrl:
+            (widget.video.posterUrl?.isNotEmpty ?? false) || !widget.posterStart
+            ? widget.video.posterUrl
+            : widget.posterFallback,
         startSeconds: widget.startSeconds,
         tracker: _tracker,
         onProgress: widget.onProgress,

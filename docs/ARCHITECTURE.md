@@ -147,6 +147,13 @@ upload to the Media library (below). The page reports
 state, time and duration to the app over a JavaScript channel (watch
 tracking, resume, the watermark and the screen-capture cover work as for
 files) and takes play, pause, seek, speed, captions and quality commands.
+(258 C) A Studio lesson look that starts on its poster (`lesson.layout`
+with `posterStart`) shows the picture and a large play button only for a
+file the app plays itself: an embedded video (YouTube, Vimeo, Bunny Stream
+and the rest) loads the site's player, which shows its own first frame or
+the lesson's `poster_url`; the course's picture is used as its poster there
+too, but the site's player decides when it can start, so the first tap may
+only wake the player.
 Wistia, Dailymotion and Loom keep their own player with the branding options
 they offer. In every video web view nothing may replace the page and frames
 may not load the sites' own pages or app links, so no tap opens the site,

@@ -149,6 +149,8 @@ interface Props {
   mainScreen?: Action;
   /** 120 The screens a page can be drawn around. */
   pageScreens: { value: string; label: string }[];
+  /** 258 The screens other pages are already drawn around: greyed out. */
+  usedScreens?: string[];
   pickable: Pickable;
   fontLabels: { arabicOnly: string; none: string; sample: string; hint?: string };
   /** Editor audit 3.3: the project's text styles, filled in from the defaults. */
@@ -581,7 +583,8 @@ export function TapAction({ id, action, onChange, pages, sources, screens, picka
           <option value="url">{opens(t("studio.tapLink"))}</option>
           {sources.includes("products") ? <option value="category">{opens(t("studio.tapCategory"))}</option> : null}
           {entrySources.length || action?.type === "item" ? <option value="item">{opens(t(onlyProducts || product ? "studio.tapProduct" : "studio.tapItem"))}</option> : null}
-          {sources.includes("courses") || action?.type === "course" ? <option value="course">{opens(t("studio.tapCourse"))}</option> : null}
+          {/* 258 Only a project with courses to open (a course already chosen stays). */}
+          {(sources.includes("courses") && (pickable.items.courses?.length ?? 0) > 0) || action?.type === "course" ? <option value="course">{opens(t("studio.tapCourse"))}</option> : null}
           {/* 167 Studio's Sign out element. */}
           <option value="sign_out">{t("studio.tapSignOut")}</option>
         </select>
@@ -1977,6 +1980,9 @@ function TabDesignSample({ design, brand }: { design: TabBarDesign | undefined; 
       // 131.22 The petal: the middle tab a raised bloom ringed in the bar's colour.
       case "petal":
         return open ? <span key={key} style={{ width: 16, height: 16, borderRadius: "50% 50% 50% 18%", transform: "rotate(-45deg)", marginTop: -12, background: `linear-gradient(135deg, ${brand}, #E8A486)`, boxShadow: "0 0 0 3px #FFF6F2, 0 3px 6px rgba(0,0,0,.2)" }} /> : <span key={key} style={{ width: 9, height: 9, borderRadius: "50% 50% 50% 20%", background: grey }} />;
+      // 258 The ledger: flat, a short line over the open tab, its name in small capitals.
+      case "ledger":
+        return <span key={key}>{col(<>{box(open, 8)}<span style={{ width: 12, height: 2, borderRadius: 1, background: open ? brand : "#D6D3E0" }} /></>, { borderTop: `2px solid ${open ? "#B08D57" : "transparent"}`, paddingTop: 3, marginTop: -3 })}</span>;
       case "colours": {
         const c = ["#1F6F5C", "#B26A00", "#2F4FB5"][key] ?? brand;
         return <span key={key} style={{ width: 13, height: 13, borderRadius: "50%", background: `${c}26`, border: open ? `1.5px solid ${c}` : "1.5px solid transparent", display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ width: 5, height: 5, borderRadius: 2, background: c }} /></span>;
@@ -1998,6 +2004,8 @@ function TabDesignSample({ design, brand }: { design: TabBarDesign | undefined; 
         ? { margin: "0 4px", borderRadius: 8, background: "#E3E7E5" }
         : design === "folder"
           ? { background: brand }
+          : design === "ledger"
+            ? { background: "#FFFFFF", borderTop: "1px solid #E4E1EC", borderRadius: 0 }
           : design === "glass"
             ? { margin: "0 4px", borderRadius: 10, background: "linear-gradient(120deg,#F2B544,#E2623A 45%,#1F6F5C)" }
             : { background: "#F6F4FB" };
@@ -2040,11 +2048,14 @@ function PagePanel(props: Props) {
             style={{ border: "1px solid var(--sf-line)" }}
           >
             <option value="">{t("studio.pageScreenNone")}</option>
-            {props.pageScreens.map((s) => (
-                <option key={s.value} value={s.value}>
-                  {s.label}
+            {props.pageScreens.map((s) => {
+              const used = s.value !== props.page.screen && !!props.usedScreens?.includes(s.value);
+              return (
+                <option key={s.value} value={s.value} disabled={used}>
+                  {used ? t("studio.pageScreenUsed", { screen: s.label }) : s.label}
                 </option>
-              ))}
+              );
+            })}
           </select>
           <span className="text-xs font-normal" style={{ color: "var(--sf-muted)" }}>
             {t("studio.pageScreenHint")}
