@@ -1,3 +1,4 @@
+import { siteLinkProblem } from "../links/selling";
 import { EDITORS } from "./editors.generated";
 
 /**
@@ -76,31 +77,59 @@ export function effectiveValues(schema: EditorSchema, changes: Record<string, un
   return out;
 }
 
-// What a link may never open: buying, paying or calling (App Store 3.1.1, Google Play payments).
-const SELLING = /(^|[^a-z])(checkout|cart|basket|payment|payments|pay|price|prices|pricing|buy|purchase|order|orders|subscribe|subscription|plans?|membership|shop|store|product|products|donate|tel|call|whatsapp)([^a-z]|$)/;
-
-/** A link the app may open: a path on the app's own site, or a full https address on it; never a page that sells, pays or calls. */
+/**
+ * A link the app may open: a path on the app's own site, or a full https
+ * address on it; never a page that sells, pays or calls (lib/links/selling.ts:
+ * in English, Arabic and Turkish, and never a page opened by its number such
+ * as `?page_id=` or `?p=`). A bad `%` escape is a problem, never a crash.
+ */
 export function linkProblem(value: string, siteUrl: string): "site" | "selling" | null {
-  if (!value) return null;
-  let url: URL;
-  let site: URL;
-  try {
-    site = new URL(siteUrl);
-    if (value.startsWith("/") && !value.startsWith("//")) url = new URL(value, site);
-    else url = new URL(value);
-  } catch {
-    return "site";
-  }
-  const host = (h: string) => h.toLowerCase().replace(/^www\./, "");
-  if (url.protocol !== "https:" || host(url.hostname) !== host(site.hostname) || url.username || url.password) return "site";
-  if (SELLING.test(decodeURIComponent(`${url.pathname}${url.search}${url.hash}`).toLowerCase())) return "selling";
-  return null;
+  return siteLinkProblem(value, siteUrl, { paths: true });
 }
 
-/** An uploaded logo: the platform's own address of it (POST in Studio, /api/custom-apps/look/<name>). */
-export const LOOK_IMAGE_NAME = /^[0-9a-f-]{36}\.(png|jpg)$/;
+/**
+ * An uploaded logo: the platform's own address of it (POST in Studio,
+ * /api/custom-apps/look/<name>). Its name starts with its app's ID
+ * (`<app>_<file>.png`, kept under `custom-app-look/<app>/`), so an app
+ * only ever shows its own and its old ones can be found and removed; a
+ * name without one is from before (`custom-app-look/<file>.png`).
+ */
+export const LOOK_IMAGE_NAME = /^(?:[0-9a-f-]{36}_)?[0-9a-f-]{36}\.(png|jpg)$/;
 export const LOOK_IMAGE_PREFIX = "custom-app-look/";
 export const lookImagePath = (name: string) => `/api/custom-apps/look/${name}`;
+
+/** The app a logo's name ties it to; null for one from before. */
+export function lookImageApp(name: string): string | null {
+  const at = name.indexOf("_");
+  return at > 0 && LOOK_IMAGE_NAME.test(name) ? name.slice(0, at) : null;
+}
+
+/** Where a logo is kept: under its app's folder, or (from before) at the top. */
+export function lookImageKey(name: string): string {
+  const app = lookImageApp(name);
+  return app ? `${LOOK_IMAGE_PREFIX}${app}/${name.slice(app.length + 1)}` : `${LOOK_IMAGE_PREFIX}${name}`;
+}
+
+/** The folder of an app's logos. */
+export const lookImageFolder = (appId: string) => `${LOOK_IMAGE_PREFIX}${appId}/`;
+
+/** The logos (names) the saved changes show. */
+export function lookImageNames(schema: EditorSchema, changes: Record<string, unknown> | null | undefined): string[] {
+  const names: string[] = [];
+  for (const field of editorFields(schema)) {
+    const v = changes?.[field.id];
+    if (field.type !== "image" || typeof v !== "string") continue;
+    const name = v.replace(/^\/api\/custom-apps\/look\//, "");
+    if (LOOK_IMAGE_NAME.test(name)) names.push(name);
+  }
+  return names;
+}
+
+/** The app's kept logos (keys under its folder) that its saved changes no longer show. */
+export function staleLookImageKeys(appId: string, keys: readonly string[], shown: readonly string[]): string[] {
+  const kept = new Set(shown.map(lookImageKey));
+  return keys.filter((key) => key.startsWith(lookImageFolder(appId)) && !kept.has(key));
+}
 
 export interface LookCheck {
   /** Only what differs from the defaults. */
@@ -112,8 +141,12 @@ export interface LookCheck {
 const sameJson = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const clean = (s: string) => s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim();
 
-/** Checks a client's values against the editor and keeps only the changes. */
-export function checkLook(schema: EditorSchema, input: Record<string, unknown>, siteUrl: string): LookCheck {
+/**
+ * Checks a client's values against the editor and keeps only the changes.
+ * With `owner`, a logo must be one uploaded for that app (or, from before,
+ * the one it already shows).
+ */
+export function checkLook(schema: EditorSchema, input: Record<string, unknown>, siteUrl: string, owner?: { appId: string; saved?: Record<string, unknown> | null }): LookCheck {
   const changes: Record<string, unknown> = {};
   const errors: LookCheck["errors"] = {};
   for (const field of editorFields(schema)) {
@@ -128,7 +161,8 @@ export function checkLook(schema: EditorSchema, input: Record<string, unknown>, 
       case "image": {
         if (v === null || v === "") break;
         const name = typeof v === "string" ? v.replace(/^\/api\/custom-apps\/look\//, "") : "";
-        if (!LOOK_IMAGE_NAME.test(name)) errors[field.id] = "invalid";
+        const ownedBefore = owner && !lookImageApp(name) && owner.saved?.[field.id] === lookImagePath(name);
+        if (!LOOK_IMAGE_NAME.test(name) || (owner && lookImageApp(name) !== owner.appId && !ownedBefore)) errors[field.id] = "invalid";
         else changes[field.id] = lookImagePath(name);
         break;
       }
@@ -224,6 +258,13 @@ export function checkLook(schema: EditorSchema, input: Record<string, unknown>, 
   }
   return { changes, errors };
 }
+
+/**
+ * How long the app and the CDN keep the look (GET /api/v1/custom-apps/<app>/look):
+ * a saved change is in the app within about a minute and a half, the CDN
+ * serving the old one only briefly while it refreshes.
+ */
+export const LOOK_CACHE = "public, max-age=30, s-maxage=30, stale-while-revalidate=60";
 
 /** The look as the app reads it: the changes, with an uploaded logo's full address. */
 export function lookForApp(changes: Record<string, unknown>, platformUrl: string): Record<string, unknown> {

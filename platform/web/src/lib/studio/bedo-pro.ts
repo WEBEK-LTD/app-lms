@@ -7,7 +7,7 @@ import { ACCOUNT_ITEMS, type AccountMenuEntry } from "./screens";
 
 /** The account menu's entries, typed as the screens take them. */
 const menuEntries = (entries: AccountMenuEntry[]): AccountMenuEntry[] => entries;
-import type { TemplateProject } from "./academy";
+import { siteAddress, type TemplateProject } from "./academy";
 import type { SectionContext, SectionWord } from "./sections";
 
 /**
@@ -66,8 +66,37 @@ export function bedoPhoto(ctx: Pick<SectionContext, "picture">, name: BedoPhoto 
   return any ? any.replace(/design-pictures\/photo\.jpg$/, `stories/bedo-pro/${name}.${name === "crest" ? "png" : "jpg"}`) : null;
 }
 
-/** An academy page opened in the app with its site's header and footer hidden. */
-const sitePage = (path: string): Action => ({ type: "url", url: `${BEDO_SITE}${path}`, open_in: "in_app" });
+/**
+ * The sign-in's Create account: the registration page on the app's own
+ * site (never another's). On the academy's site, its page in each of its
+ * languages (the Arabic and Turkish pages have their own addresses); on
+ * another site, the LMS's student registration page; with no site, none.
+ */
+export const BEDO_REGISTER: Record<"en" | "ar" | "tr", string> = {
+  en: `${BEDO_SITE}/student-registration/`,
+  ar: `${BEDO_SITE}/ar/${encodeURIComponent("تسجيل-الطلاب")}/`,
+  tr: `${BEDO_SITE}/tr/ogrenci-kaydi/`,
+};
+
+export function bedoRegister(site: string | null): { register_url?: string; register_urls?: Record<string, string> } {
+  const own = siteAddress(site);
+  if (!own) return {};
+  const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
+  if (host(own) === host(BEDO_SITE)) return { register_url: BEDO_REGISTER.en, register_urls: { ...BEDO_REGISTER } };
+  return { register_url: `${own}/student-registration/` };
+}
+
+/**
+ * An academy page in the language the template is written in: the site
+ * keeps its Arabic and Turkish pages under /ar/ and /tr/ (one it has only
+ * in English, it sends there).
+ */
+export function bedoSiteUrl(path: string, lang?: "en" | "ar" | "tr"): string {
+  return `${BEDO_SITE}${lang === "ar" || lang === "tr" ? `/${lang}` : ""}${path}`;
+}
+
+/** An academy page opened in the app with its site's header and footer hidden, in the template's language. */
+const sitePage = (path: string, lang?: "en" | "ar" | "tr"): Action => ({ type: "url", url: bedoSiteUrl(path, lang), open_in: "in_app" });
 const courses: Action = { type: "screen", screen: "courses" };
 
 /** One of the exam centre's pages (custom-apps/bedo-pro ExamIndexRow): its icon on a sky tile, its name and line, its number and a chevron. */
@@ -308,7 +337,7 @@ export function bedoHome(ctx: SectionContext): StudioPage {
         head("bpProgram", "bpOneProgram"),
         { id: id(), type: "row", name: w("bpOneProgram"), gap: 12, cross: "stretch", children: [part("1", "bpPart1Kind", "bpPart1", "bpPart1Line", false), part("2", "bpPart2Kind", "bpPart2", "bpPart2Line", true)] },
         // The exam centre: the mock exam on its photo with its Timed tag and its arrow, then its other pages.
-        head("bpExams", "bpExamsLine", { type: "url", url: `${BEDO_SITE}/mock_exam/`, open_in: "in_app" }),
+        head("bpExams", "bpExamsLine", sitePage("/mock_exam/", ctx.lang)),
         {
           id: id(),
           type: "column",
@@ -316,7 +345,7 @@ export function bedoHome(ctx: SectionContext): StudioPage {
           radius: 20,
           background: C.navy,
           dark_background: C.navyDeep,
-          action: sitePage("/mock_exam/"),
+          action: sitePage("/mock_exam/", ctx.lang),
           children: [
             {
               id: id(),
@@ -381,11 +410,11 @@ export function bedoHome(ctx: SectionContext): StudioPage {
           margin: { top: 12 },
           ...card,
           children: [
-            examRow("02", "history", "bpResults", "bpResultsLine", sitePage("/dashboard/my-past-results/")),
+            examRow("02", "history", "bpResults", "bpResultsLine", sitePage("/dashboard/my-past-results/", ctx.lang)),
             hairline,
             examRow("03", "verified_user", "bpVerify", "bpVerifyLine", { type: "url", url: "https://verificationacademy.com.tr/", open_in: "in_app" }),
             { ...hairline, id: id() },
-            examRow("04", "co_present", "bpLectures", "bpLecturesLine", sitePage("/dashboard/free_lectures/")),
+            examRow("04", "co_present", "bpLectures", "bpLecturesLine", sitePage("/dashboard/free_lectures/", ctx.lang)),
           ],
         },
         // The courses as postcards: the photo, then the name and how it's taught under it.
@@ -606,7 +635,7 @@ export function bedoExams(made: SectionContext): StudioPage {
                   icon: "arrow_forward",
                   icon_position: "end",
                   motion: { press: "shrink" },
-                  action: sitePage("/mock_exam/"),
+                  action: sitePage("/mock_exam/", ctx.lang),
                 },
               ],
             },
@@ -621,7 +650,7 @@ export function bedoExams(made: SectionContext): StudioPage {
           margin: { top: 12 },
           ...card,
           children: [
-            bedoExamRow(ctx, "02", "history", "bpResults", "bpResultsLine", sitePage("/dashboard/my-past-results/")),
+            bedoExamRow(ctx, "02", "history", "bpResults", "bpResultsLine", sitePage("/dashboard/my-past-results/", ctx.lang)),
             hairline(),
             bedoExamRow(ctx, "03", "verified_user", "bpVerify", "bpVerifyLine", { type: "url", url: "https://verificationacademy.com.tr/", open_in: "in_app" }),
           ],
@@ -633,7 +662,7 @@ export function bedoExams(made: SectionContext): StudioPage {
           name: w("bpLectures"),
           radius: 20,
           margin: { top: 12 },
-          action: sitePage("/dashboard/free_lectures/"),
+          action: sitePage("/dashboard/free_lectures/", ctx.lang),
           ...card,
           children: [
             { id: id(), type: "image", image_url: bedoPhoto(ctx, "class"), width: "fill", height: 150 },
@@ -724,7 +753,7 @@ export const BEDO_PROJECT: TemplateProject = {
   // The minimal template: the screens on white, as the academy's paper, not the classic ivory.
   appearance: { template: "minimal", secondary_color: C.red, font: BEDO_FONT, arabic_font: BEDO_ARABIC_FONT, dark_background: C.night, dark_surface: C.nightCard, light_background: C.paper, light_surface: C.surface, light_link: C.skyText },
   tabs: (tabs) => bedoTabs(tabs),
-  screens: (platform) => {
+  screens: (platform, site) => {
     const base = platform.replace(/\/+$/, "");
     return {
       sign_in: {
@@ -745,7 +774,7 @@ export const BEDO_PROJECT: TemplateProject = {
         },
         // The first field as the academy's app names it, and its Create account: the site's registration page.
         email_label: { en: "Email or username", ar: "البريد الإلكتروني أو اسم المستخدم", tr: "E-posta veya kullanıcı adı" },
-        register_url: `${BEDO_SITE}/student-registration/`,
+        ...bedoRegister(site ?? null),
         background: C.paper,
         dark_background: C.night,
         accent: C.skyText,

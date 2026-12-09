@@ -42,7 +42,8 @@ export async function saveStudioScreensAction(_: FormState, formData: FormData):
     } catch {
       input = null;
     }
-    const parsed = parseStudioScreens(input);
+    // The Create account page must be on the app's own site.
+    const parsed = parseStudioScreens(input, { siteUrl: app.siteUrl });
     if (parsed.problems.length) return { message: parsed.problems[0], ok: false };
     screens = parsed.screens;
   }
@@ -99,7 +100,8 @@ export async function applyDesignLookAction(input: { primary?: string | null; sc
     out.primary = primary;
   }
   if (input.screens && studioScreensOn(app)) {
-    const parsed = parseStudioScreens(input.screens);
+    // A whole design's Create account page for another site is left out.
+    const parsed = parseStudioScreens(input.screens, { siteUrl: app.siteUrl, dropBadLinks: true });
     if (!parsed.problems.length) {
       // 130.22 A whole design that brings only the system screens' look keeps the project's sign-in, menu and the rest;
       // 130.60 its course screens too (an academy's card and course page in the design's look).

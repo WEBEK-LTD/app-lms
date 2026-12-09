@@ -91,8 +91,8 @@ describe("258 Bedo Pro, a Studio template", () => {
   });
 
   it("has its screens: the crest launch on navy, the band sign-in, the account card", () => {
-    const screens = BEDO_PROJECT.screens(appUrl());
-    const parsed = parseStudioScreens(JSON.parse(JSON.stringify(screens)));
+    const screens = BEDO_PROJECT.screens(appUrl(), BEDO_SITE);
+    const parsed = parseStudioScreens(JSON.parse(JSON.stringify(screens)), { siteUrl: BEDO_SITE });
     expect(parsed.problems).toEqual([]);
     expect(screens.launch).toMatchObject({ look: "crest" });
     // 258 B The catalog as a contact sheet, kept when saved and drawn on the canvas.
@@ -119,11 +119,11 @@ describe("258 Bedo Pro, a Studio template", () => {
   });
 
   it("opens only the academy's own pages, and none to buy, pay or call (store rules)", () => {
-    const links = [...urls(project.pages), ...urls(project.tabs), ...urls(BEDO_PROJECT.screens(appUrl()))].filter((u) => /^https?:/.test(u) && !u.startsWith(appUrl()));
+    const links = [...urls(project.pages), ...urls(project.tabs), ...urls(BEDO_PROJECT.screens(appUrl(), BEDO_SITE))].filter((u) => /^https?:/.test(u) && !u.startsWith(appUrl()));
     expect(links.length).toBeGreaterThan(0);
     // The academy's site, and its ID verification portal (as custom-apps/bedo-pro opens it).
     for (const link of links) expect(link.startsWith(BEDO_SITE) || link === "https://verificationacademy.com.tr/", link).toBe(true);
-    const all = JSON.stringify({ pages: project.pages, tabs: project.tabs, screens: BEDO_PROJECT.screens(appUrl()) });
+    const all = JSON.stringify({ pages: project.pages, tabs: project.tabs, screens: BEDO_PROJECT.screens(appUrl(), BEDO_SITE) });
     // 258 B The `enrolled` tick is no way to enrol: an enrol button or link is.
     expect(all).not.toMatch(/tel:|cart|checkout|\/shop|\/buy|price_label|enroll(?!ed)/i);
     // The courses' cards show no price.
@@ -137,7 +137,10 @@ describe("258 Bedo Pro, a Studio template", () => {
       Array.isArray(v) ? v.map(numbered) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === "id" && typeof x === "string" ? `bp-${++n}` : numbered(x)])) : v;
     const pages = project.pages.map((p) => (p.studio ? { ...p, studio: numbered(p.studio) as typeof p.studio } : p));
     const served = { ...project, pages, appearance: servedAppearance(project.appearance, appUrl(), [], pageFontFamilies(pages, project.appearance)) };
-    const data = `${JSON.stringify({ screens: BEDO_PROJECT.screens(appUrl()), layout: served }, null, 1)}\n`;
+    // The academy's own app (its site): the screens as the app reads them, its Create account page in each language (`register_urls`) not drawn.
+    const { register_urls: _languages, ...signIn } = BEDO_PROJECT.screens(appUrl(), BEDO_SITE).sign_in!;
+    expect(Object.keys(_languages ?? {})).toEqual(["en", "ar", "tr"]);
+    const data = `${JSON.stringify({ screens: { ...BEDO_PROJECT.screens(appUrl(), BEDO_SITE), sign_in: signIn }, layout: served }, null, 1)}\n`;
     const file = join(process.cwd(), "..", "..", "mobile", "test", "support", "bedo_pro.json");
     if (process.env.YALLAPP_WRITE_BEDO_PRO) writeFileSync(file, data);
     expect(readFileSync(file, "utf8")).toBe(data);

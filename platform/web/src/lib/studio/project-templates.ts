@@ -12,7 +12,7 @@ import { seedForDesign } from "../samples/server";
 import { siteAddress } from "./academy";
 import { isStudioProject } from "./section";
 import { DEMO_SLUGS, STUDIO_DEMO_TYPES, type StudioDemoId } from "../demo/constants";
-import { TEMPLATES, templatesFor, type SectionContext, type SectionWord, type TemplateInfo } from "./sections";
+import { TEMPLATES, templateAllowed, templatesFor, type SectionContext, type SectionWord, type TemplateInfo } from "./sections";
 import { startLayout } from "./start";
 
 /**
@@ -46,11 +46,18 @@ export function projectDesignId(templateId: string): string {
   return `${PREFIX}${templateId}`;
 }
 
-/** The templates for the whole project this app may take: a Studio project's, of a kind that has them; none for a regular app. */
+/**
+ * The templates for the whole project this app may take: a Studio project's,
+ * of a kind that has them; and a client's own template (Bedo Pro) for the app
+ * on its site, a Studio project or not (the academy's WordPress app), of any
+ * vertical of its type.
+ */
 export function projectTemplatesFor(app: Pick<App, "section" | "appType"> & { vertical?: App["vertical"]; siteUrl?: App["siteUrl"] }): TemplateInfo[] {
-  if (!isStudioProject(app)) return [];
-  // 258 A client's own template (Bedo Pro) only for the app on its site.
-  return templatesFor({ type: app.appType, vertical: app.vertical ?? null }, { site: app.siteUrl }).filter((t) => t.project);
+  // 258 A client's own template only for the app on its site.
+  const own = TEMPLATES.filter((t) => t.project && t.sites && templateAllowed(t, app.siteUrl) && (!t.fits?.types || (!!app.appType && t.fits.types.includes(app.appType))));
+  if (!isStudioProject(app)) return own;
+  const kind = templatesFor({ type: app.appType, vertical: app.vertical ?? null }, { site: app.siteUrl }).filter((t) => t.project);
+  return [...own, ...kind.filter((t) => !own.includes(t))];
 }
 
 /** The template a Branding step's design id names, when this app may take it. */
@@ -125,7 +132,7 @@ export async function applyProjectTemplate(
   const saved = await saveDraft(store, app, await projectTemplateLayout(store, app, template, now, words, look), now);
   if (!saved.ok) return saved;
   // 258 Its screens wait for the next publish, as its pages do: the app is served what's published till then.
-  const screens = project.screens(appUrl());
+  const screens = project.screens(appUrl(), app.siteUrl);
   await store.updateApp(app.id, { design: template.id, hostedSettings: { ...DEFAULT_HOSTED_SETTINGS, ...(app.hostedSettings ?? {}), studioScreensPending: screens } }, now);
   // Content kept in Yallapp: the empty lists its pages show get sample entries.
   await seedForDesign(store, app.id, saved.value.draft.pages, now);
