@@ -854,6 +854,8 @@ test("103R the team offers a Studio plan; the client makes a Studio project apar
   await expect(designs.getByLabel("Keep the texts and pictures I changed")).toBeChecked();
   const screenBackground = () => own.locator(".studio-screen > div").first().evaluate((el) => getComputedStyle(el).backgroundColor);
   const before = await screenBackground();
+  // 258 A whole project asks first: its colour and screens change too.
+  own.once("dialog", (dialog) => void dialog.accept());
   await designs.getByRole("button", { name: "Replace the whole project's design" }).click();
   await expect(designs).toHaveCount(0);
   await expect(own.getByRole("status").filter({ hasText: "The design is applied." })).toBeVisible();
