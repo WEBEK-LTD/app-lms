@@ -34,6 +34,9 @@ const membershipWalletKey = 'bookings.memberships';
 /// phone; forgotten on sign-out.
 const savedPlacesKey = 'rides.places';
 
+/// 258 C The courses this person searched for lately (cleared on sign-out).
+const recentCourseSearchesKey = 'courses.recent_searches';
+
 /// 126.10 The boarding passes kept on this phone to show offline (travel
 /// apps): one key per app, signed-in person and booking; all forgotten on
 /// sign-out.

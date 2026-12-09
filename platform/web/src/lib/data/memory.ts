@@ -28,7 +28,7 @@ import type {
 import type { ProductReview, ProductReviewInput, ProductReviewPatch, ShopWishlistItem, StockAlert } from "./types";
 import type { MarketDiscount, MarketDiscountKind } from "./types";
 import type { YallaCode, YallaCodePatch, YallaCodeSite, YallaDownload, YallaEntitlement, YallaGrant, YallaProduct, YallaSiteBind } from "../yalla/types";
-import type { Contract, ContractCode, ContractEvent, ContractFilter, ContractSignature, ContractStatus, ContractTemplate, ContractTemplateReview, ContractVersion, ContractVersionStatus } from "../contracts/types";
+import type { Contract, ContractCode, ContractEvent, ContractFilter, ContractSignature, ContractStatus, ContractSync, ContractTemplate, ContractTemplateReview, ContractVersion, ContractVersionStatus } from "../contracts/types";
 import { clientAccountState, longestLicense } from "../license/status";
 import { newId } from "../crypto/tokens";
 import { SAMPLE_RIDER_NAME } from "../rides/sample";
@@ -176,6 +176,9 @@ import type {
 } from "./types";
 // 11.3, 11.4, 11.6 and 11.8
 import type { Announcement, AnnouncementPatch, Coupon, CouponPatch, CouponRedemption, EmailTemplateRecord, SiteContentRecord } from "./types";
+import type { CustomApp, CustomAppAssignment, CustomAppLook, CustomAppPatch } from "./types";
+import { BEDO_PRO_SEED } from "../custom-apps/seed";
+
 // 23 News & blog
 import type { Article, ArticleCategory, ArticleInput, NewsSettings } from "./types";
 // 28 Events & tickets
@@ -6017,6 +6020,82 @@ export class MemoryStore implements DataStore {
     else this.emailTemplates.set(key, { key, subject: template.subject, body: template.body, updatedAt: now, updatedBy });
   }
 
+  // 255 Custom apps: Bedo Pro from the start, as the migration adds it.
+  private customApps = new Map<string, CustomApp>([[BEDO_PRO_SEED.id, clone(BEDO_PRO_SEED)]]);
+  private customAppAssignments = new Map<string, CustomAppAssignment>();
+  private customAppLooks = new Map<string, CustomAppLook>();
+
+  private customAppSlugTaken(slug: string, exceptId: string | null): boolean {
+    for (const customApp of this.customApps.values()) if (customApp.slug === slug && customApp.id !== exceptId) return true;
+    return false;
+  }
+
+  async listCustomApps(): Promise<CustomApp[]> {
+    return [...this.customApps.values()].sort((a, b) => a.name.localeCompare(b.name)).map(clone);
+  }
+
+  async getCustomApp(id: string): Promise<CustomApp | null> {
+    const customApp = this.customApps.get(id);
+    return customApp ? clone(customApp) : null;
+  }
+
+  async createCustomApp(customApp: CustomApp): Promise<boolean> {
+    if (this.customAppSlugTaken(customApp.slug, null)) return false;
+    this.customApps.set(customApp.id, clone(customApp));
+    return true;
+  }
+
+  async updateCustomApp(id: string, patch: CustomAppPatch, now: Date): Promise<boolean> {
+    const customApp = this.customApps.get(id);
+    if (!customApp) return true;
+    if (patch.slug !== undefined && this.customAppSlugTaken(patch.slug, id)) return false;
+    this.customApps.set(id, clone({ ...customApp, ...patch, updatedAt: now }));
+    return true;
+  }
+
+  async listCustomAppAssignments(filter: { customAppId?: string; clientId?: string }): Promise<CustomAppAssignment[]> {
+    return [...this.customAppAssignments.values()]
+      .filter((a) => (!filter.customAppId || a.customAppId === filter.customAppId) && (!filter.clientId || a.clientId === filter.clientId))
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
+      .map(clone);
+  }
+
+  async createCustomAppAssignment(assignment: CustomAppAssignment): Promise<boolean> {
+    for (const a of this.customAppAssignments.values()) if (a.clientId === assignment.clientId && a.appId === assignment.appId) return false;
+    this.customAppAssignments.set(assignment.id, clone(assignment));
+    return true;
+  }
+
+  async deleteCustomAppAssignment(id: string): Promise<CustomAppAssignment | null> {
+    const assignment = this.customAppAssignments.get(id);
+    if (!assignment) return null;
+    this.customAppAssignments.delete(id);
+    return clone(assignment);
+  }
+
+  async getCustomAppLook(appId: string): Promise<CustomAppLook | null> {
+    const look = this.customAppLooks.get(appId);
+    return look ? clone(look) : null;
+  }
+
+  async listCustomAppLooks(customAppId: string): Promise<CustomAppLook[]> {
+    return [...this.customAppLooks.values()]
+      .filter((l) => l.customAppId === customAppId)
+      .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime())
+      .map(clone);
+  }
+
+  async saveCustomAppLook(look: CustomAppLook): Promise<void> {
+    this.customAppLooks.set(look.appId, clone(look));
+  }
+
+  async deleteCustomAppLook(appId: string): Promise<CustomAppLook | null> {
+    const look = this.customAppLooks.get(appId);
+    if (!look) return null;
+    this.customAppLooks.delete(appId);
+    return clone(look);
+  }
+
   // 11.6 Coupons
   private coupons = new Map<string, Coupon>();
   private couponRedemptions: CouponRedemption[] = [];
@@ -6065,6 +6144,17 @@ export class MemoryStore implements DataStore {
     );
     if (limits.maxRedemptions !== null && counted.length >= limits.maxRedemptions) return false;
     if (limits.maxPerClient !== null && counted.filter((r) => r.clientId === redemption.clientId).length >= limits.maxPerClient) return false;
+    // 253 One use among an offer's codes, in the same synchronous step.
+    if (limits.oneOfCoupons?.length) {
+      const group = new Set(limits.oneOfCoupons);
+      const held = this.couponRedemptions.some(
+        (r) =>
+          group.has(r.couponId) &&
+          r.clientId === redemption.clientId &&
+          (r.status === "redeemed" || (r.status === "pending" && r.createdAt.getTime() > limits.pendingSince.getTime())),
+      );
+      if (held) return false;
+    }
     if (payment) this.planPayments.set(payment.id, clone(payment));
     this.couponRedemptions.push(clone(redemption));
     return true;
@@ -6857,6 +6947,8 @@ export class MemoryStore implements DataStore {
 
   async createContract(contract: Contract, version: ContractVersion): Promise<void> {
     if ([...this.contracts.values()].some((c) => c.number === contract.number)) throw new Error("Duplicate contract number.");
+    // Like the unique key: one automatic contract per account.
+    if (contract.autoClientId && [...this.contracts.values()].some((c) => c.autoClientId === contract.autoClientId)) throw Object.assign(new Error("Duplicate automatic contract."), { code: "ER_DUP_ENTRY" });
     this.contracts.set(contract.id, clone(contract));
     this.contractVersions.set(version.id, clone(version));
   }
@@ -6871,6 +6963,11 @@ export class MemoryStore implements DataStore {
     return c ? clone(this.liveContract(c)) : null;
   }
 
+  async getAutoContract(clientId: string): Promise<Contract | null> {
+    const c = [...this.contracts.values()].find((x) => x.autoClientId === clientId);
+    return c ? clone(this.liveContract(c)) : null;
+  }
+
   async getContractByNumber(number: string): Promise<Contract | null> {
     const c = [...this.contracts.values()].find((x) => x.number === number);
     return c ? clone(this.liveContract(c)) : null;
@@ -6880,13 +6977,13 @@ export class MemoryStore implements DataStore {
     const email = filter.email?.toLowerCase();
     return [...this.contracts.values()]
       .map((c) => this.liveContract(c))
-      .filter((c) => (filter.clientId === undefined || c.clientId === filter.clientId) && (email === undefined || c.recipientEmail.toLowerCase() === email) && (!filter.statuses || filter.statuses.includes(c.status)))
+      .filter((c) => (filter.clientId === undefined || c.clientId === filter.clientId) && (email === undefined || c.recipientEmail.toLowerCase() === email) && (!filter.statuses || filter.statuses.includes(c.status)) && (filter.auto === undefined || (c.autoClientId !== null) === filter.auto))
       .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime() || b.id.localeCompare(a.id))
       .slice(0, filter.limit ?? 500)
       .map(clone);
   }
 
-  async updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail">>): Promise<void> {
+  async updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail" | "note">>): Promise<void> {
     const c = this.contracts.get(id);
     if (c) this.contracts.set(id, { ...c, ...clone(patch) });
   }
@@ -6983,6 +7080,65 @@ export class MemoryStore implements DataStore {
 
   async addContractEvent(event: ContractEvent): Promise<void> {
     this.contractEvents.push(clone(event));
+  }
+
+  async markContractsAccountDeleted(clientId: string, now: Date): Promise<string[]> {
+    const ids: string[] = [];
+    for (const c of this.contracts.values()) {
+      if (c.clientId !== clientId || c.accountDeletedAt) continue;
+      this.contracts.set(c.id, { ...c, accountDeletedAt: new Date(now) });
+      ids.push(c.id);
+    }
+    return ids;
+  }
+
+  async deleteContractsOfDeletedAccounts(before: Date): Promise<number> {
+    const gone = new Set([...this.contracts.values()].filter((c) => c.accountDeletedAt && c.accountDeletedAt.getTime() < before.getTime()).map((c) => c.id));
+    if (!gone.size) return 0;
+    const versions = new Set([...this.contractVersions.values()].filter((v) => gone.has(v.contractId)).map((v) => v.id));
+    for (const id of gone) this.contracts.delete(id);
+    for (const id of versions) {
+      this.contractVersions.delete(id);
+      this.contractSignatures.delete(id);
+    }
+    for (const [id, code] of this.contractCodes) if (versions.has(code.versionId)) this.contractCodes.delete(id);
+    this.contractEvents = this.contractEvents.filter((e) => !gone.has(e.contractId));
+    return gone.size;
+  }
+
+  private contractSyncs = new Map<string, ContractSync>();
+
+  async requestContractSync(clientId: string, dueAt: Date, now: Date): Promise<void> {
+    if (!this.clients.has(clientId)) return;
+    const row = this.contractSyncs.get(clientId);
+    if (!row) this.contractSyncs.set(clientId, { clientId, dueAt: new Date(dueAt), attempts: 0, lastError: null, failedAt: null, createdAt: new Date(now), updatedAt: new Date(now) });
+    else this.contractSyncs.set(clientId, { ...row, dueAt: new Date(Math.min(row.dueAt.getTime(), dueAt.getTime())), updatedAt: new Date(now) });
+  }
+
+  async listDueContractSyncs(now: Date, limit: number): Promise<ContractSync[]> {
+    return [...this.contractSyncs.values()]
+      .filter((s) => this.clients.has(s.clientId) && s.dueAt.getTime() <= now.getTime())
+      .sort((a, b) => a.dueAt.getTime() - b.dueAt.getTime() || a.clientId.localeCompare(b.clientId))
+      .slice(0, limit)
+      .map(clone);
+  }
+
+  async listContractSyncs(): Promise<ContractSync[]> {
+    return [...this.contractSyncs.values()].filter((s) => this.clients.has(s.clientId)).sort((a, b) => a.dueAt.getTime() - b.dueAt.getTime()).map(clone);
+  }
+
+  async getContractSync(clientId: string): Promise<ContractSync | null> {
+    const s = this.contractSyncs.get(clientId);
+    return s && this.clients.has(clientId) ? clone(s) : null;
+  }
+
+  async deleteContractSync(clientId: string): Promise<void> {
+    this.contractSyncs.delete(clientId);
+  }
+
+  async failContractSync(clientId: string, error: string, nextDue: Date, now: Date): Promise<void> {
+    const s = this.contractSyncs.get(clientId);
+    if (s) this.contractSyncs.set(clientId, { ...s, attempts: s.attempts + 1, lastError: error.slice(0, 500), failedAt: new Date(now), dueAt: new Date(nextDue), updatedAt: new Date(now) });
   }
 
   async listContractEvents(contractId: string): Promise<ContractEvent[]> {

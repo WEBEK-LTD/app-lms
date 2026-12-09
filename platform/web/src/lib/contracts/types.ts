@@ -72,6 +72,12 @@ export interface Contract {
   createdAt: Date;
   updatedAt: Date;
   cancelledAt: Date | null;
+  /** 252 When the client's account was deleted: the contract is kept CONTRACT_KEEP_DAYS more, then deleted. */
+  accountDeletedAt: Date | null;
+  /** 254 The account whose automatic contract this is (one per account); null for a contract the team made. */
+  autoClientId: string | null;
+  /** 254 The team's note on an automatic contract, added to its services. */
+  note: string | null;
 }
 
 /** Each side as the version names it (Yallapp's from Admin › Contracts › Yallapp's details). */
@@ -107,6 +113,8 @@ export interface ContractVersion {
   signedAt: Date | null;
   createdBy: string;
   createdAt: Date;
+  /** 254 An automatic contract's services, as a key: a version is made when it changes (not on a plain renewal). */
+  servicesKey: string | null;
 }
 
 export const SIGNATURE_METHODS = ["typed", "drawn", "touch"] as const;
@@ -172,5 +180,22 @@ export interface ContractFilter {
   /** Contracts sent to this address (an account that has none yet). */
   email?: string;
   statuses?: readonly ContractStatus[];
+  /** 254 Only automatic contracts (true), or only the team's (false). */
+  auto?: boolean;
   limit?: number;
+}
+
+/**
+ * 254 An account waiting for its automatic contract to be made or brought
+ * up to date: due after a short wait (changes in a row make one version);
+ * a failure keeps it here with its error, for the team to see and retry.
+ */
+export interface ContractSync {
+  clientId: string;
+  dueAt: Date;
+  attempts: number;
+  lastError: string | null;
+  failedAt: Date | null;
+  createdAt: Date;
+  updatedAt: Date;
 }

@@ -10,6 +10,10 @@ export interface ItemWords {
   /** BCP 47 locale for dates, with Latin digits as the app shows them. */
   locale: string;
   free: string;
+  /** 258 B A sample course category on the canvas (a card's `tag`). */
+  sampleTag: string;
+  /** 258 B A sample course line on the canvas (a card's `line`). */
+  sampleLine: string;
   sale: string;
   soldOut: string;
   outOfStock: string;
@@ -37,6 +41,8 @@ export interface ItemWords {
 const EN: ItemWords = {
   locale: "en-GB",
   free: "Free",
+  sampleTag: "Part 2",
+  sampleLine: "Onsite · 3 weeks",
   sale: "Sale",
   soldOut: "Sold out",
   outOfStock: "Sold out",
@@ -68,6 +74,8 @@ const WORDS: Record<string, ItemWords> = {
   ar: {
     locale: "ar-u-nu-latn",
     free: "مجاني",
+    sampleTag: "الجزء الثاني",
+    sampleLine: "حضوري · ٣ أسابيع",
     sale: "تخفيض",
     soldOut: "نفدت التذاكر",
     outOfStock: "نفد من المخزون",
@@ -94,6 +102,8 @@ const WORDS: Record<string, ItemWords> = {
   tr: {
     locale: "tr",
     free: "Ücretsiz",
+    sampleTag: "Bölüm 2",
+    sampleLine: "Yüz yüze · 3 hafta",
     sale: "İndirim",
     soldOut: "Tükendi",
     outOfStock: "Stokta yok",

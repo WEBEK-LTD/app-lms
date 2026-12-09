@@ -20947,6 +20947,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 member} other{{count} members}}'**
   String communityMembers(int count);
+
+  /// 258 The course on its plate: the next lesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Next · {title}'**
+  String learningNextShort(String title);
+
+  /// 258 The course on its plate: how many of its lessons are done.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String learningDoneOf(int done, int total);
+
+  /// 258 The course on its plate: its button, when the element has no words of its own.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get learningResumeShort;
+
+  /// 258 The masthead header before noon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning, {name}'**
+  String mastheadMorning(String name);
+
+  /// 258 The masthead header from noon to six.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon, {name}'**
+  String mastheadAfternoon(String name);
+
+  /// 258 The masthead header from six.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening, {name}'**
+  String mastheadEvening(String name);
+
+  /// 258 The masthead header for someone without a first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get mastheadWelcome;
+
+  /// 258 The band sign-in: shows the password typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get bandShow;
+
+  /// 258 The band sign-in: hides the password again.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get bandHide;
+
+  /// 258 The band sign-in: the link to set a new password.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get bandForgot;
+
+  /// 258 The band sign-in: the button to make a new account.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get bandCreate;
+
+  /// 258 B The contact sheet catalog: the search line's hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search courses'**
+  String get sheetSearch;
+
+  /// 258 B The contact sheet catalog: the lead course's kicker when it is one of the academy's three with the most students.
+  ///
+  /// In en, this message translates to:
+  /// **'Most chosen'**
+  String get sheetMostChosen;
+
+  /// 258 B The course page's sheet: the label under its length.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get sheetLength;
+
+  /// 258 B The course page's sheet: the label under its number of lessons.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons'**
+  String get sheetLessons;
+
+  /// 258 B The course page's sheet: the label under its rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get sheetRating;
+
+  /// 258 C The ledger account top: the tile with how many certificates the student has.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificates'**
+  String get ledgerCertificates;
+
+  /// 258 B The ledger lesson: the small line over the lesson's name.
+  ///
+  /// In en, this message translates to:
+  /// **'In this lesson'**
+  String get ledgerInThisLesson;
+
+  /// 258 B The ledger lesson: the outlined button that marks the lesson done.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as done'**
+  String get ledgerMarkDone;
+
+  /// 258 C The grouped notifications' heading over the unread ones.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get notesNew;
+
+  /// 258 C The grouped notifications' heading over the read ones.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get notesEarlier;
+
+  /// 258 C Settings' cards: the look that follows the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get settingsAuto;
+
+  /// 258 C The search page: what the student searched lately.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get searchRecent;
+
+  /// 258 C The search page: the owner's words to try.
+  ///
+  /// In en, this message translates to:
+  /// **'Try'**
+  String get searchTry;
+
+  /// 258 C The search page: empties the line.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get searchClear;
+
+  /// 258 C The search page with no course found.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get searchNothing;
+
+  /// 258 C The search page with no course found: the line under it.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another word, or a subject below.'**
+  String get searchNothingLine;
+
+  /// 258 C The search page: how many courses were found.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 course} other{{count} courses}}'**
+  String searchResults(int count);
 }
 
 class _AppLocalizationsDelegate

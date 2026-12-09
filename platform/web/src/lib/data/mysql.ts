@@ -218,7 +218,7 @@ import type { UniAttendance, UniCourse, UniDepartment, UniEnrolment, UniEnrolmen
 import type { MediaFile, MediaFilePatch, MediaKind, MediaStatus, StoragePack, StoragePackPatch } from "./types";
 import type { AddonTaskStatus, AppAddon, AppAddonPatch } from "../addons/types";
 import type { YallaCode, YallaCodePatch, YallaCodeSite, YallaDownload, YallaEntitlement, YallaGrant, YallaProduct, YallaSiteBind } from "../yalla/types";
-import type { Contract, ContractCode, ContractEvent, ContractFilter, ContractSignature, ContractStatus, ContractTemplate, ContractTemplateReview, ContractVersion, ContractVersionStatus } from "../contracts/types";
+import type { Contract, ContractCode, ContractEvent, ContractFilter, ContractSignature, ContractStatus, ContractSync, ContractTemplate, ContractTemplateReview, ContractVersion, ContractVersionStatus } from "../contracts/types";
 import type { OwnerNotice, OwnerNoticeKind, OwnerNoticePatch } from "./types";
 import type { DemoPurgeCounts } from "./types";
 // 46 Links and crash reports
@@ -304,6 +304,8 @@ import type {
 import { ACTIVE_BOOKING_STATUSES } from "./types";
 // 11.3, 11.4, 11.6 and 11.8
 import type { Announcement, AnnouncementPatch, Coupon, CouponPatch, CouponRedemption, EmailTemplateRecord, SiteContentRecord } from "./types";
+import type { CustomApp, CustomAppAssignment, CustomAppLook, CustomAppPatch } from "./types";
+
 // 23 News & blog
 import type { Article, ArticleCategory, ArticleInput, NewsSettings } from "./types";
 // 28 Events & tickets
@@ -7257,6 +7259,95 @@ export class MysqlStore implements DataStore {
     await this.run((db) => db.insert(schema.emailTemplates).values({ key, ...set }).onDuplicateKeyUpdate({ set }));
   }
 
+  // 255 Custom apps
+
+  async listCustomApps(): Promise<CustomApp[]> {
+    return this.run((db) => db.select().from(schema.customApps).orderBy(asc(schema.customApps.name)));
+  }
+
+  async getCustomApp(id: string): Promise<CustomApp | null> {
+    const rows = await this.run((db) => db.select().from(schema.customApps).where(eq(schema.customApps.id, id)).limit(1));
+    return rows[0] ?? null;
+  }
+
+  async createCustomApp(customApp: CustomApp): Promise<boolean> {
+    try {
+      await this.run((db) => db.insert(schema.customApps).values(customApp));
+      return true;
+    } catch (error) {
+      if (errorCode(error) === "ER_DUP_ENTRY") return false;
+      throw error;
+    }
+  }
+
+  async updateCustomApp(id: string, patch: CustomAppPatch, now: Date): Promise<boolean> {
+    try {
+      await this.run((db) => db.update(schema.customApps).set({ ...patch, updatedAt: now }).where(eq(schema.customApps.id, id)));
+      return true;
+    } catch (error) {
+      if (errorCode(error) === "ER_DUP_ENTRY") return false;
+      throw error;
+    }
+  }
+
+  async listCustomAppAssignments(filter: { customAppId?: string; clientId?: string }): Promise<CustomAppAssignment[]> {
+    const rows = await this.run((db) =>
+      db
+        .select()
+        .from(schema.customAppAssignments)
+        .where(
+          and(
+            filter.customAppId ? eq(schema.customAppAssignments.customAppId, filter.customAppId) : undefined,
+            filter.clientId ? eq(schema.customAppAssignments.clientId, filter.clientId) : undefined,
+          ),
+        )
+        .orderBy(desc(schema.customAppAssignments.createdAt)),
+    );
+    return rows.map(customAppAssignmentOf);
+  }
+
+  async createCustomAppAssignment(assignment: CustomAppAssignment): Promise<boolean> {
+    try {
+      await this.run((db) => db.insert(schema.customAppAssignments).values({ ...assignment, scope: assignment.appId ?? "*" }));
+      return true;
+    } catch (error) {
+      if (errorCode(error) === "ER_DUP_ENTRY") return false;
+      throw error;
+    }
+  }
+
+  async deleteCustomAppAssignment(id: string): Promise<CustomAppAssignment | null> {
+    const rows = await this.run((db) => db.select().from(schema.customAppAssignments).where(eq(schema.customAppAssignments.id, id)).limit(1));
+    if (!rows[0]) return null;
+    await this.run((db) => db.delete(schema.customAppAssignments).where(eq(schema.customAppAssignments.id, id)));
+    return customAppAssignmentOf(rows[0]);
+  }
+
+  async getCustomAppLook(appId: string): Promise<CustomAppLook | null> {
+    const rows = await this.run((db) => db.select().from(schema.customAppLooks).where(eq(schema.customAppLooks.appId, appId)).limit(1));
+    return rows[0] ?? null;
+  }
+
+  async listCustomAppLooks(customAppId: string): Promise<CustomAppLook[]> {
+    return this.run((db) => db.select().from(schema.customAppLooks).where(eq(schema.customAppLooks.customAppId, customAppId)).orderBy(desc(schema.customAppLooks.updatedAt)));
+  }
+
+  async saveCustomAppLook(look: CustomAppLook): Promise<void> {
+    await this.run((db) =>
+      db
+        .insert(schema.customAppLooks)
+        .values(look)
+        .onDuplicateKeyUpdate({ set: { customAppId: look.customAppId, values: look.values, updatedAt: look.updatedAt, updatedBy: look.updatedBy } }),
+    );
+  }
+
+  async deleteCustomAppLook(appId: string): Promise<CustomAppLook | null> {
+    const before = await this.getCustomAppLook(appId);
+    if (!before) return null;
+    await this.run((db) => db.delete(schema.customAppLooks).where(eq(schema.customAppLooks.appId, appId)));
+    return before;
+  }
+
   // 11.6 Coupons
 
   async createCoupon(coupon: Coupon): Promise<boolean> {
@@ -7302,9 +7393,15 @@ export class MysqlStore implements DataStore {
     return this.run((db) =>
       db.transaction(async (tx) => {
         // 70 The coupon's row is locked until the use is saved: two payments at once count one after the other.
-        const locked = await tx.select({ id: schema.coupons.id }).from(schema.coupons).where(eq(schema.coupons.id, redemption.couponId)).for("update");
-        if (!locked.length) return false;
+        // 253 With an offer's codes (`oneOfCoupons`), all their rows, always in the order of their ids (no deadlock).
+        const group = [...new Set([redemption.couponId, ...(limits.oneOfCoupons ?? [])])].sort();
+        const locked = await tx.select({ id: schema.coupons.id }).from(schema.coupons).where(inArray(schema.coupons.id, group)).orderBy(asc(schema.coupons.id)).for("update");
+        if (!locked.some((row) => row.id === redemption.couponId)) return false;
         const counted = or(eq(t.status, "redeemed"), and(eq(t.status, "pending"), gt(t.createdAt, limits.pendingSince)));
+        if (limits.oneOfCoupons?.length) {
+          const [held] = await tx.select({ n: count() }).from(t).where(and(inArray(t.couponId, group), eq(t.clientId, redemption.clientId), counted));
+          if (Number(held?.n ?? 0) > 0) return false;
+        }
         if (limits.maxRedemptions !== null) {
           const [all] = await tx.select({ n: count() }).from(t).where(and(eq(t.couponId, redemption.couponId), counted));
           if (Number(all?.n ?? 0) >= limits.maxRedemptions) return false;
@@ -8527,6 +8624,12 @@ export class MysqlStore implements DataStore {
     return row ?? null;
   }
 
+  async getAutoContract(clientId: string): Promise<Contract | null> {
+    const c = schema.contracts;
+    const [row] = await this.run((db) => db.select().from(c).where(eq(c.autoClientId, clientId)).limit(1));
+    return row ?? null;
+  }
+
   async getContractByNumber(number: string): Promise<Contract | null> {
     const c = schema.contracts;
     const [row] = await this.run((db) => db.select().from(c).where(eq(c.number, number)).limit(1));
@@ -8539,6 +8642,7 @@ export class MysqlStore implements DataStore {
       filter.clientId !== undefined ? eq(c.clientId, filter.clientId) : undefined,
       filter.email !== undefined ? eq(c.recipientEmail, filter.email.toLowerCase()) : undefined,
       filter.statuses ? (filter.statuses.length ? inArray(c.status, [...filter.statuses]) : sql`false`) : undefined,
+      filter.auto === undefined ? undefined : filter.auto ? isNotNull(c.autoClientId) : isNull(c.autoClientId),
     );
     return this.run((db) =>
       db
@@ -8550,7 +8654,7 @@ export class MysqlStore implements DataStore {
     );
   }
 
-  async updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail">>): Promise<void> {
+  async updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail" | "note">>): Promise<void> {
     if (!Object.keys(patch).length) return;
     const c = schema.contracts;
     await this.run((db) => db.update(c).set(patch).where(eq(c.id, id)));
@@ -8661,6 +8765,63 @@ export class MysqlStore implements DataStore {
 
   async addContractEvent(event: ContractEvent): Promise<void> {
     await this.run((db) => db.insert(schema.contractEvents).values(event));
+  }
+
+  async markContractsAccountDeleted(clientId: string, now: Date): Promise<string[]> {
+    const c = schema.contracts;
+    const rows = await this.run((db) => db.select({ id: c.id }).from(c).where(and(eq(c.clientId, clientId), isNull(c.accountDeletedAt))));
+    if (!rows.length) return [];
+    await this.run((db) => db.update(c).set({ accountDeletedAt: now }).where(and(eq(c.clientId, clientId), isNull(c.accountDeletedAt))));
+    return rows.map((r) => r.id);
+  }
+
+  async deleteContractsOfDeletedAccounts(before: Date): Promise<number> {
+    const c = schema.contracts;
+    // Versions, signatures, codes and events go with each contract (on delete cascade).
+    const [result] = await this.run((db) => db.delete(c).where(and(isNotNull(c.accountDeletedAt), lt(c.accountDeletedAt, before))));
+    return result.affectedRows;
+  }
+
+  async requestContractSync(clientId: string, dueAt: Date, now: Date): Promise<void> {
+    const s = schema.contractSyncs;
+    try {
+      await this.run((db) =>
+        db
+          .insert(s)
+          .values({ clientId, dueAt, attempts: 0, lastError: null, failedAt: null, createdAt: now, updatedAt: now })
+          .onDuplicateKeyUpdate({ set: { dueAt: sql`LEAST(${s.dueAt}, VALUES(${s.dueAt}))`, updatedAt: now } }),
+      );
+    } catch (error) {
+      // An account deleted a moment ago: nothing to bring up to date.
+      if (errorCode(error) === "ER_NO_REFERENCED_ROW_2") return;
+      throw error;
+    }
+  }
+
+  async listDueContractSyncs(now: Date, limit: number): Promise<ContractSync[]> {
+    const s = schema.contractSyncs;
+    return this.run((db) => db.select().from(s).where(lte(s.dueAt, now)).orderBy(asc(s.dueAt), asc(s.clientId)).limit(limit));
+  }
+
+  async listContractSyncs(): Promise<ContractSync[]> {
+    const s = schema.contractSyncs;
+    return this.run((db) => db.select().from(s).orderBy(asc(s.dueAt)));
+  }
+
+  async getContractSync(clientId: string): Promise<ContractSync | null> {
+    const s = schema.contractSyncs;
+    const [row] = await this.run((db) => db.select().from(s).where(eq(s.clientId, clientId)).limit(1));
+    return row ?? null;
+  }
+
+  async deleteContractSync(clientId: string): Promise<void> {
+    const s = schema.contractSyncs;
+    await this.run((db) => db.delete(s).where(eq(s.clientId, clientId)));
+  }
+
+  async failContractSync(clientId: string, error: string, nextDue: Date, now: Date): Promise<void> {
+    const s = schema.contractSyncs;
+    await this.run((db) => db.update(s).set({ attempts: sql`${s.attempts} + 1`, lastError: error.slice(0, 500), failedAt: now, dueAt: nextDue, updatedAt: now }).where(eq(s.clientId, clientId)));
   }
 
   async listContractEvents(contractId: string): Promise<ContractEvent[]> {
@@ -12422,6 +12583,12 @@ function toBuild(row: typeof schema.builds.$inferSelect): Build {
     storeListing: row.storeListing as unknown as StoreListing,
     artifacts: row.artifacts as Artifact[],
   };
+}
+
+/** 255 An assignment row without its scope (the app's id, or "*" for every app of the client). */
+function customAppAssignmentOf({ scope: _scope, ...row }: typeof schema.customAppAssignments.$inferSelect): CustomAppAssignment {
+  void _scope;
+  return row;
 }
 
 /** 78.3 A team alert row without its open key. */

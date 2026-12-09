@@ -10,7 +10,7 @@ import type { SignInLook } from "@/lib/studio/screens";
  * 132.6 Studio › Screens' preview of sign-in, the code screen and a new
  * account, as the app draws them (mobile/lib/modules/shared/auth): in the
  * system screens' look when sign-in follows it (`PremiumAuthFrame`), else
- * in sign-in's own look (classic, photo, card, minimal, premium;
+ * in sign-in's own look (classic, photo, card, minimal, premium, 258 band;
  * `sign_in_screen.dart` and `auth_look.dart`), with "Not now" where the
  * app has it, in light or dark. 132.9 In the app's own words and reading
  * direction, with its logo; the same drawing makes the pictures of the
@@ -96,7 +96,7 @@ function Logo({ url, appName, color, glass, size = 28 }: { url?: string | null; 
 }
 
 /** The form of each screen: the phone number, the six boxes of the code, or the name; then its button. */
-function Form({ screen, th, color, gold, w }: { screen: AuthScreen; th: Theme; color: string; gold?: boolean; w: AuthWords }) {
+function Form({ screen, th, color, gold, w, first }: { screen: AuthScreen; th: Theme; color: string; gold?: boolean; w: AuthWords; first?: string | null }) {
   const field = (label: string) => (
     <span className="flex h-6 w-full items-center rounded-md border px-1.5 text-[8px]" style={{ borderColor: th.fieldLine, background: th.field, color: th.muted }}>
       {label}
@@ -114,6 +114,9 @@ function Form({ screen, th, color, gold, w }: { screen: AuthScreen; th: Theme; c
         </span>
       ) : screen === "signup" ? (
         field(w.fullName)
+      ) : first ? (
+        // 258 The band's first field by its owner's name.
+        field(first)
       ) : (
         <span className="flex gap-1" dir="ltr">
           <span className="flex h-6 flex-none items-center rounded-md border px-1 text-[8px] font-semibold" style={{ borderColor: th.fieldLine, background: th.field, color: th.text }}>
@@ -256,6 +259,47 @@ function OwnAuthPreview({ screen, look, photo, title, subtitle, appName, color, 
       </Frame>
     );
   }
+  if (look.style === "band") {
+    // 258 The words in white on a band of the main colour across the top, the form on the page under it.
+    return (
+      <Frame dark={dark} th={th} style="band" rtl={rtl}>
+        {/* 258 The page under the band in the owner's colour, by day and by night (else the app's). */}
+        {(dark ? look.dark_background : look.background) ? <span className="absolute inset-0" style={{ background: (dark ? look.dark_background : look.background)! }} data-preview-band-page="" /> : null}
+        <div className="absolute inset-x-0 top-0 flex flex-col gap-1 px-3 pt-7 pb-4 text-white" style={{ background: color }} data-preview-band="">
+          {look.show_logo && screen === "sign_in" ? (
+            <span className="absolute end-3 top-6">
+              <Logo url={logoUrl} appName={appName} color={color} glass size={22} />
+            </span>
+          ) : null}
+          <span className="mt-4 text-[16px] leading-tight font-extrabold">{heading}</span>
+          {line ? <span className="leading-snug opacity-80">{line}</span> : null}
+        </div>
+        <div className="absolute inset-x-2.5 top-[40%] flex flex-col gap-1.5" style={{ color: th.text }} data-preview-form="under-band">
+          {/* 258 The first field's name as the app picks it: the language's, else the first one given. */}
+          <Form screen={screen} th={th} color={color} w={w} first={bandText(look.email_label, lang)} />
+          {/* 258 The forgotten password link in the owner's link colour. */}
+          {screen === "sign_in" && (dark ? (look.dark_accent ?? look.accent) : look.accent) ? (
+            <span className="self-end text-[8px] font-bold" style={{ color: (dark ? (look.dark_accent ?? look.accent) : look.accent)! }} data-preview-band-link="">
+              {w.forgotPassword}
+            </span>
+          ) : null}
+          {/* 258 The outlined Create account, with a page to open. */}
+          {screen === "sign_in" && look.register_url ? (
+            <span className="flex h-6 w-full items-center justify-center rounded-md border font-bold" style={{ borderColor: th.fieldLine, color: th.text }} data-preview-register="">
+              {w.createAccount}
+            </span>
+          ) : null}
+          {/* 258 The line with an info icon under the form. */}
+          {screen === "sign_in" && bandText(look.note, lang) ? (
+            <span className="flex items-start gap-1 text-[8px] leading-snug" style={{ color: th.muted }} data-preview-band-note="">
+              <Icon name="info" size={10} />
+              {bandText(look.note, lang)}
+            </span>
+          ) : null}
+        </div>
+      </Frame>
+    );
+  }
   const needsPhoto = look.style === "photo" || look.style === "card";
   const shown = needsPhoto ? photo : null;
   const hasPhoto = Boolean(shown) || (needsPhoto && placeholder === true);
@@ -327,4 +371,11 @@ export function ScaledPhone({ children, width = 180, ratio = 19 / 9, label }: { 
       </div>
     </div>
   );
+}
+
+/** 258 A text of the band in the language shown, as the app picks it: the language's, its base's, else the first given. */
+function bandText(texts: Record<string, string> | undefined, lang: string): string | null {
+  if (!texts) return null;
+  const v = texts[lang] ?? texts[lang.split(/[-_]/)[0]!] ?? Object.values(texts)[0];
+  return v?.trim() || null;
 }

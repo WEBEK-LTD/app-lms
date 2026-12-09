@@ -413,18 +413,23 @@ String? itemLocation(ItemRef item, AppType appType) {
 }
 
 /// The search screen for a list source, when this app type has one.
-String? searchLocation(ItemSource? source, AppType appType) =>
-    switch ((source, appType)) {
-      (ItemSource.courses, AppType.lms) => '${Paths.courses}?focus=1',
-      (ItemSource.products, AppType.store) => '${Paths.shop}?focus=1',
-      (ItemSource.services, AppType.booking) => Paths.services,
-      (ItemSource.listings, AppType.realEstate) => '${Paths.search}?focus=1',
-      (ItemSource.articles, final type) when articleListTypes.contains(type) =>
-        Paths.articlesFiltered(focus: true),
-      (ItemSource.events, AppType.events) => Paths.eventsFiltered(focus: true),
-      (ItemSource.hotels, AppType.travel) => TravelPaths.hotels,
-      _ => null,
-    };
+/// 258 C An academy with its own search page (`searchPage`) opens it.
+String? searchLocation(
+  ItemSource? source,
+  AppType appType, {
+  bool searchPage = false,
+}) => switch ((source, appType)) {
+  (ItemSource.courses, AppType.lms) when searchPage => Paths.search,
+  (ItemSource.courses, AppType.lms) => '${Paths.courses}?focus=1',
+  (ItemSource.products, AppType.store) => '${Paths.shop}?focus=1',
+  (ItemSource.services, AppType.booking) => Paths.services,
+  (ItemSource.listings, AppType.realEstate) => '${Paths.search}?focus=1',
+  (ItemSource.articles, final type) when articleListTypes.contains(type) =>
+    Paths.articlesFiltered(focus: true),
+  (ItemSource.events, AppType.events) => Paths.eventsFiltered(focus: true),
+  (ItemSource.hotels, AppType.travel) => TravelPaths.hotels,
+  _ => null,
+};
 
 /// The catalog filtered to a category, when this app type has one.
 String? categoryLocation(ItemSource? source, AppType appType, int id) =>

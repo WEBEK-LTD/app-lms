@@ -13260,20 +13260,30 @@ components:
               properties:
                 style:
                   type: string
-                  enum: [classic, photo, card, minimal, premium]
-                  description: "`classic`: the app's own. `photo`: the form over a full-screen photo. `card`: the photo on top, the form in a card over it. `minimal`: the logo and the form, centred. `premium` (123): the welcome large over the photo (or the app's colours when there is none), the form on a card at the foot with its button in gold."
+                  enum: [classic, photo, card, minimal, premium, band]
+                  description: "`classic`: the app's own. `photo`: the form over a full-screen photo. `card`: the photo on top, the form in a card over it. `minimal`: the logo and the form, centred. `premium` (123): the welcome large over the photo (or the app's colours when there is none), the form on a card at the foot with its button in gold. `band` (258): the welcome and the logo in white on a band of the app's main colour at the top, the form on the page under it."
                 image_url: { type: [string, 'null'], format: uri, description: "The photo of `photo`, `card` and `premium`." }
                 title: { type: object, additionalProperties: { type: string }, description: 'Instead of "Welcome", per language code.', example: { en: Welcome to Safra, ar: أهلًا بك في سفرة } }
                 subtitle: { type: object, additionalProperties: { type: string }, description: 'The line under it, per language code.' }
                 show_logo: { type: boolean }
+                note: { type: object, additionalProperties: { type: string }, description: "258 For `band`: a line with an info icon under the form, per language code; missing, none." }
+                background: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 For `band`: the page under the band; missing, the app's background." }
+                dark_background: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 `background` by night; missing, the app's dark background." }
+                accent: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 For `band`: its links (Show, Forgot password?); missing, the app's link colour." }
+                dark_accent: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 `accent` by night; missing, `accent`." }
+                email_label: { type: object, additionalProperties: { type: string, maxLength: 40 }, description: "258 For `band`: the first field's name per language code (e.g. Email or username); with it a username is taken too where sign-in is by password. Missing, the app's Email address." }
+                register_url: { type: [string, 'null'], format: uri, description: "258 For `band`: the site's registration page (https); set, an outlined Create account under the button opens it in the app with the site's header and footer hidden. Missing, no button." }
             account_menu:
               type: object
               required: [header, items]
               properties:
                 header:
                   type: string
-                  enum: [plain, card, cover, tiles, night, academy]
+                  enum: [plain, card, cover, tiles, night, academy, ledger]
                   description: |
+                    258 C `ledger`: a card in the main colour with the initials, the academy's
+                    name, the email and a pencil, two tiles under it (courses in progress,
+                    certificates).
                     The menu's top. `plain`: the name and number. `card`: on a card in
                     the app's main color. `cover`: a cover in the app's main color with
                     the photo on a card and the first entries as shortcuts (the points,
@@ -13301,12 +13311,50 @@ components:
                     properties:
                       key:
                         type: string
-                        enum: [orders, points, certificates, memberships, quiz_results, live_classes, learning_paths, achievements, wishlist, downloads, my_courses, restaurant, teachers, teacher, teach, shipments, food_orders, rides, chat, notifications, settings, help, privacy, terms, link]
+                        enum: [orders, points, certificates, memberships, quiz_results, live_classes, learning_paths, achievements, wishlist, downloads, my_courses, restaurant, teachers, teacher, teach, shipments, food_orders, rides, chat, notifications, edit_profile, password, devices, language, appearance, settings, help, privacy, terms, link]
+                        description: "258 C `edit_profile`, `password` (apps that sign in with a password), `devices`, `language` (with the app's language) and `appearance` (with light, dark or auto): the account's pages and the app's choices as entries of their own."
                       hidden: { type: boolean }
                       label: { type: object, additionalProperties: { type: string }, description: The owner's name for it per language code; empty or missing means the app's own. }
                       icon: { type: [string, 'null'], description: A Material Symbols name; null means the app's own. }
                       url: { type: [string, 'null'], format: uri }
                       page_slug: { type: [string, 'null'] }
+                      section: { type: object, additionalProperties: { type: string, maxLength: 40 }, description: "258 C A heading per language code that starts a new group at this entry; missing, the entry stays in the group above." }
+                list: { type: string, enum: [rows, tiles], description: "258 C `tiles`: each entry's icon on a soft tile in the link colour and the groups' headings in small spaced capitals; missing, rows." }
+            settings:
+              type: object
+              description: |
+                258 C Settings as picture cards: the app's languages as cards with a sample of
+                their letters, light, dark and auto as cards with a small picture of each, the
+                alerts (academies) each with its name and a line under it in the owner's order,
+                and the logo with the version at the foot; Delete account stays, quietly, under
+                them. An alert left out follows in the app's order; `hidden` leaves it out.
+                Missing, the app's own rows; an app that doesn't know it keeps them.
+              required: [look, alerts]
+              properties:
+                look: { type: string, enum: [cards] }
+                alerts:
+                  type: array
+                  items:
+                    type: object
+                    required: [key, hidden]
+                    properties:
+                      key: { type: string, enum: [new_lessons, announcements, daily_reminder] }
+                      hidden: { type: boolean }
+                      title: { type: object, additionalProperties: { type: string, maxLength: 40 }, description: "Its name per language code; missing, the app's own." }
+                      line: { type: object, additionalProperties: { type: string, maxLength: 80 }, description: "The line under it per language code; missing, none." }
+            search:
+              type: object
+              description: |
+                258 C The academy's search on a page of its own: a back button and the line to
+                type in at the top, then what the student searched lately and `suggestions`,
+                words to try as chips; the results as rows with the course's photo. Missing,
+                the catalog's own search.
+              required: [suggestions]
+              properties:
+                suggestions:
+                  type: array
+                  maxItems: 8
+                  items: { type: object, additionalProperties: { type: string, maxLength: 40 } }
             course_card:
               type: object
               description: |
@@ -13353,13 +13401,19 @@ components:
                 search with the filters in it, the subjects as icons, chips in ink);
                 `my_courses`, `lesson`, `code` (the sign-in code) and `cart`
                 `premium`. A screen left out has the app's own look; an app that
-                doesn't know one leaves it so.
+                doesn't know one leaves it so. 258 B `catalog` `sheet`: the catalog
+                as a contact sheet (a search line, the first categories on a switch,
+                the first course wide, the others as postcards in two offset columns
+                with their category's tag and an enrolled tick); `my_courses` `sheet`:
+                In progress and Completed on a track, each course on a card with its
+                line, the next lesson, a ring and the lessons done.
               properties:
-                catalog: { type: string, enum: [explore] }
-                my_courses: { type: string, enum: [premium] }
+                catalog: { type: string, enum: [explore, sheet] }
+                my_courses: { type: string, enum: [premium, sheet] }
                 lesson: { type: string, enum: [premium] }
                 code: { type: string, enum: [premium] }
                 cart: { type: string, enum: [premium] }
+                notifications: { type: string, enum: [grouped], description: "258 C The new notifications under New, the rest under Earlier, each with its icon on a tile; every app." }
             system:
               type: object
               description: |
@@ -13386,20 +13440,20 @@ components:
                 screen as before; an app that doesn't know a value keeps the screen's own.
               required: [look]
               properties:
-                look: { type: string, enum: [large, glass, photo, brand, petal] }
+                look: { type: string, enum: [large, glass, photo, brand, petal, band], description: "258 C `band`: each screen's title large over a pale band with a hairline." }
                 screens:
                   type: object
                   properties:
-                    account: { type: string, enum: [classic, large, glass, photo, brand, petal] }
-                    settings: { type: string, enum: [classic, large, glass, photo, brand, petal] }
-                    notifications: { type: string, enum: [classic, large, glass, photo, brand, petal] }
-                    language: { type: string, enum: [classic, large, glass, photo, brand, petal] }
-                    edit_profile: { type: string, enum: [classic, large, glass, photo, brand, petal] }
-                    help: { type: string, enum: [classic, large, glass, photo, brand, petal] }
-                    lists: { type: string, enum: [classic, large, glass, photo, brand, petal] }
-                    sign_in: { type: string, enum: [classic, large, glass, photo, brand, petal] }
-                    code: { type: string, enum: [classic, large, glass, photo, brand, petal] }
-                    states: { type: string, enum: [classic, large, glass, photo, brand, petal] }
+                    account: { type: string, enum: [classic, large, glass, photo, brand, petal, band] }
+                    settings: { type: string, enum: [classic, large, glass, photo, brand, petal, band] }
+                    notifications: { type: string, enum: [classic, large, glass, photo, brand, petal, band] }
+                    language: { type: string, enum: [classic, large, glass, photo, brand, petal, band] }
+                    edit_profile: { type: string, enum: [classic, large, glass, photo, brand, petal, band] }
+                    help: { type: string, enum: [classic, large, glass, photo, brand, petal, band] }
+                    lists: { type: string, enum: [classic, large, glass, photo, brand, petal, band] }
+                    sign_in: { type: string, enum: [classic, large, glass, photo, brand, petal, band] }
+                    code: { type: string, enum: [classic, large, glass, photo, brand, petal, band] }
+                    states: { type: string, enum: [classic, large, glass, photo, brand, petal, band] }
                 image_url: { type: [string, 'null'], format: uri, description: "The `photo` look's photo." }
             checkout: { $ref: '#/components/schemas/CheckoutLook' }
             courses:
@@ -13447,6 +13501,11 @@ components:
               properties:
                 look: { type: string, enum: [cinema, ring, index, on_air] }
                 accent: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "The look's accent (the stars, the progress, the buttons); null, the app's second colour." }
+                buttons: { type: string, enum: [flat], description: "258 B The main buttons solid in the accent with white words, no gradient or glow; missing, the look's own." }
+                words:
+                  type: object
+                  description: "258 B The looks' own words per language code (`about` the course page's About, `locked_title` and `locked_line` its note for a course not on the student's account, `in_progress` and `completed` My courses' tabs, `lesson_kicker` and `mark_done` the ledger lesson's); a word left out, the app's own."
+                  additionalProperties: { type: object, additionalProperties: { type: string, maxLength: 80 } }
                 card:
                   type: object
                   properties:
@@ -13461,7 +13520,8 @@ components:
                 page:
                   type: object
                   properties:
-                    hero: { type: string, enum: [cinema, framed, split] }
+                    hero: { type: string, enum: [cinema, framed, split, sheet] }
+                    text: { type: string, enum: [muted], description: "258 B The course's words in the page's quieter colour." }
                     bar: { type: string, enum: [glass, solid, floating] }
                     hide:
                       type: array
@@ -13471,6 +13531,8 @@ components:
                 lesson:
                   type: object
                   properties:
+                    layout: { type: string, enum: [ledger], description: "258 B A close bar with the course's name over the player, the kicker, the lesson's name, an outlined Mark as done, its words, Previous and Next pinned at the foot." }
+                    start: { type: string, enum: [poster], description: "258 C Before the student plays it, the lesson's picture (else the course's photo) with a large white play button; the controls once it plays." }
                     player: { type: string, enum: [cinema, framed] }
                     progress: { type: string, enum: [bar, segments, ring] }
                     hide:
@@ -13504,7 +13566,7 @@ components:
                 colours unless `main_color` and `second_color` change them.
               required: [look, background]
               properties:
-                look: { type: string, enum: [signature, cinema, aurora, editorial, monogram] }
+                look: { type: string, enum: [signature, cinema, aurora, editorial, monogram, crest], description: "258 `crest`: the logo large as it is, the app's name in spaced capitals, the subtitle, a short line filling in the second colour, the title quietly at the foot, a crest's fine lines in a corner." }
                 background:
                   description: "The background in light (and, while `background_dark` is null, a photo in dark too, darker)."
                   type: object
@@ -13859,6 +13921,14 @@ components:
           type: [string, 'null']
           enum: [new, bestseller, null]
           description: 123 `new` published in the last 30 days, `bestseller` one of the academy's three with the most students; null, neither. Apps that don't know one show none.
+        categories:
+          type: array
+          description: "258 B The course's categories (a contact sheet's tag on its photo, Bedo Pro's PART 1 and PART 2); missing from older plugins, none."
+          items: { $ref: '#/components/schemas/Category' }
+        subtitle:
+          type: [string, 'null']
+          maxLength: 90
+          description: "258 B A short line under the course's name (its format: Onsite · 3 weeks), the course's excerpt when it is that short; null, none."
 
     LearningTime:
       type: object
@@ -17189,6 +17259,9 @@ components:
         secondary_color: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', example: '#E8B04B' }
         dark_background: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "131.29 The app's background by night (#RRGGBB), on every screen; missing or null: the app's own dark background. A Signature look sets its own (Leqaa B's forest)." }
         dark_surface: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "131.29 The cards and bars by night; missing or null: one a little lighter than `dark_background`, else the app's own." }
+        light_background: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 B The background by day on every screen, the lines, tracks and fields mixed from it; missing or null, the app's own." }
+        light_surface: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 B The cards and bars by day; missing or null, white." }
+        light_link: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 B Links and quiet highlights by day (Enrolled, Show) with `light_background`; missing or null, from the second colour." }
         font:
           type: string
           enum: [Bricolage Grotesque, Plus Jakarta Sans, Outfit, Manrope, DM Sans, Lexend]
@@ -17343,7 +17416,7 @@ components:
       properties:
         design:
           type: string
-          enum: [classic, pill, minimal, dot, line, bubble, glass, notch, lift, outline, square, text, island, segment, folder, drop, glow, colours, float, dock, petal]
+          enum: [classic, pill, minimal, dot, line, bubble, glass, notch, lift, outline, square, text, island, segment, folder, drop, glow, colours, float, dock, petal, ledger]
           description: |
             119 The bar's design; missing, the app template's own (Classic,
             Bold's pill, Minimal). `classic`: the open tab's icon in a soft
@@ -17383,6 +17456,8 @@ components:
         inactive: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "The other tabs' icons and names; null, the app's muted text colour." }
         dark_active: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "119 In dark mode; null, `active` lightened when it would be hard to see on a dark bar." }
         dark_inactive: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "119 In dark mode; null, `inactive` lightened the same way, or the app's dark muted text." }
+        indicator: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 For `ledger`: the short line over the open tab; null, `active`." }
+        dark_indicator: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 `indicator` in dark mode; null, `indicator`." }
         radius: { type: integer, minimum: 0, maximum: 32, default: 0, description: "How round the bar's corners are, in logical pixels." }
         margin: { type: integer, minimum: 0, maximum: 24, default: 0, description: "The space around the bar, in logical pixels: 0, across the bottom of the screen; more, a floating bar." }
         font: { type: [string, 'null'], description: "The names' font family (`StudioFont.family`); null, or one the app can't show, the app's font." }
@@ -17523,7 +17598,9 @@ components:
       required: [type]
       properties:
         type: { type: string, enum: [logo_center, title_search, logo_actions, transparent, title, greeting] }
-        style: { type: string, enum: [large, glass, photo, brand, search, petal], description: "130.20 The premium style; missing, the header is drawn by `type` as before. 131.21 `petal`: a soft wash of the main and second colours (or `image_url` under a soft shade) with a curved petal edge at its foot, a fine floral line, the logo or the title as a centred wordmark between round glass buttons and `subtitle` under it; it folds into a compact bar with the title in the middle." }
+        style: { type: string, enum: [large, glass, photo, brand, search, petal, masthead, band], description: "130.20 The premium style; missing, the header is drawn by `type` as before. 258 B `band`: the title large (42) with `subtitle` under it in `accent`, on a band in `background` with a hairline at its foot; it folds to a slim bar with the title. 131.21 `petal`: a soft wash of the main and second colours (or `image_url` under a soft shade) with a curved petal edge at its foot, a fine floral line, the logo or the title as a centred wordmark between round glass buttons and `subtitle` under it; it folds into a compact bar with the title in the middle." }
+        accent: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 For `masthead` (today's date as a kicker over a greeting with the person's first name, large on two lines, round buttons at the top, folding into a bar with the logo and the app's name): the date's colour; missing, the page's muted text." }
+        dark_accent: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: "258 `accent` by night; missing, `accent`." }
         subtitle: { type: [string, 'null'], maxLength: 80, description: "130.20 A line under the title (`large`, `photo`, `brand`, 131.21 `petal`), in the language asked for." }
         image_url: { type: [string, 'null'], format: uri, description: "130.20 The `photo` style's photo (131.21 and the `petal` style's); null, the main to second colour gradient." }
         collapse: { type: boolean, description: "130.20 False keeps `large`, `photo`, `search` and 131.21 `petal` open as the page scrolls. Missing, true." }
@@ -17652,7 +17729,7 @@ components:
         border_color: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$' }
         dark_border_color: { type: [string, 'null'], pattern: '^#[0-9A-Fa-f]{6}$', description: '128.8 The border in dark mode; missing, `border_color`.' }
         border_width: { type: number, minimum: 0, maximum: 20, default: 0 }
-        shadow: { type: string, enum: [none, light, medium, strong], default: none }
+        shadow: { type: string, enum: [none, light, medium, strong, soft], default: none, description: "258 `soft`: a wide, very light shadow under a card, by day only." }
         opacity: { type: number, minimum: 0, maximum: 1, default: 1 }
         font: { $ref: '#/components/schemas/StudioFont' }
         text_align: { type: string, enum: [start, center, end], default: start }
@@ -17665,6 +17742,7 @@ components:
         icon: { type: [string, 'null'], description: "A Google Material Symbols (Rounded) name: an `icon`, or a button's icon." }
         icon_position: { type: string, enum: [start, end], default: end }
         icon_size: { type: number, minimum: 8, maximum: 200, default: 24 }
+        mirror: { type: boolean, default: false, description: "258 For `icon`: drawn the other way round in a right-to-left language (an arrow that points onwards). Apps that don't know it draw the icon as it is." }
         video_url: { type: [string, 'null'], format: uri, description: "For `video`, a YouTube, Vimeo or MP4 address." }
         autoplay: { type: boolean, default: false, description: "For `video` (muted) and `slider` (every `interval_ms`)." }
         interval_ms: { type: integer, minimum: 1500, maximum: 20000, default: 4000, description: "For `slider`: each slide's time; 129.2 for `stories`, each story's (2000 to 15000, 5000 missing)." }
@@ -17924,7 +18002,7 @@ components:
         source: { $ref: '#/components/schemas/ItemSource' }
         layout: { type: string, enum: [list, grid, carousel], default: grid, description: "For `items`." }
         card: { $ref: '#/components/schemas/StudioNode', description: "For `items`: the card drawn for each entry, its elements' `bind` filled from the entry. Missing, the app's own card." }
-        bind: { type: [string, 'null'], enum: [title, subtitle, image, price, badge, rating, sale, was_price, null], description: "Inside an `items` card: this element's text (or a picture's address) comes from the entry. 128.8 `rating`: the element's own `text`, a star drawn as an icon and the entry's `rating` with one decimal; nothing when the entry has none. 131 `sale`: the entry's share off (\"−20%\"), `was_price` its price before the sale struck through, and `price` its sale price; nothing when it isn't on sale (`Item.sale`)." }
+        bind: { type: [string, 'null'], enum: [title, subtitle, image, price, badge, rating, sale, was_price, tag, enrolled, line, null], description: "Inside an `items` card: this element's text (or a picture's address) comes from the entry. 258 B `tag` the entry's first category (a course's PART 2), `enrolled` the word Enrolled when the student is: an element bound to either (a pill, a tick) shows only when the entry has it; `line` a course's short line (its format). 128.8 `rating`: the element's own `text`, a star drawn as an icon and the entry's `rating` with one decimal; nothing when the entry has none. 131 `sale`: the entry's share off (\"−20%\"), `was_price` its price before the sale struck through, and `price` its sale price; nothing when it isn't on sale (`Item.sale`)." }
         flash_sale:
           type: [object, 'null']
           description: |
@@ -18351,7 +18429,7 @@ components:
         section: { type: string, enum: [continue, streak, live, week] }
         style:
           type: string
-          enum: [card, photo, ring]
+          enum: [card, photo, ring, panel]
           description: |
             128.8 How the card is drawn; missing, `card` (as above). `photo`:
             `continue` over the element's picture (else the course's) under
@@ -18369,6 +18447,15 @@ components:
             are, and a button that opens the lesson, centred, in the
             element's colour; the other sections as `photo`. Apps that don't
             know it draw `photo`'s or the card.
+            258 `panel`: `continue` as the course's photo over a plate in the
+            element's background, a ring of how far they are half over the
+            photo's edge, then "Continue learning", the course's name, the
+            next lesson, a line of how far they are and a button in the
+            app's second colour that opens the lesson; `live` as a ticket,
+            its day on a stub tinted in the second colour, a dotted line,
+            then the time, the class and its course, and a camera; the other
+            sections as `photo`. Apps that don't know it draw `photo`'s or
+            the card.
         days:
           type: string
           enum: [letters, pills]
@@ -18379,6 +18466,19 @@ components:
             streak's days when those aren't known) filled in gold, today
             ringed, the days to come quiet. Missing, none (the `card` look
             keeps its own bars). Apps that don't know it leave it out.
+        accent:
+          type: string
+          pattern: '^#[0-9A-Fa-f]{6}$'
+          description: |
+            258 For `panel`: the kicker's colour over the plate (`continue`),
+            the day's on the ticket's stub (`live`); missing, the app's second
+            colour. With `panel`, the element's `title` is the kicker (missing,
+            the app's words) and, for `continue`, its `text` the button's words.
+        dark_accent: { type: string, pattern: '^#[0-9A-Fa-f]{6}$', description: "258 `accent` by night; missing, `accent`." }
+        tint: { type: string, pattern: '^#[0-9A-Fa-f]{6}$', description: "258 For `panel` `live`: the ticket's stub; missing, the accent lightened." }
+        dark_tint: { type: string, pattern: '^#[0-9A-Fa-f]{6}$', description: "258 `tint` by night; missing, `tint`." }
+        idle: { type: string, pattern: '^#[0-9A-Fa-f]{6}$', description: "258 For `panel` `live`: the dot before the class starts; missing, `accent`. Live, the dot is the app's second colour." }
+        dark_idle: { type: string, pattern: '^#[0-9A-Fa-f]{6}$', description: "258 `idle` by night; missing, `idle`." }
     StudioTracking:
       type: [object, 'null']
       description: |
@@ -18739,6 +18839,9 @@ components:
         price: { $ref: '#/components/schemas/ItemPrice' }
         badge: { type: [string, 'null'], example: Negotiable }
         rating: { type: [number, 'null'], minimum: 0, maximum: 5, description: "128.8 A course's average rating, for a card's `rating` element; null or missing without one.", example: 4.9 }
+        tag: { type: [string, 'null'], description: "258 B A course's first category, for a card's `tag` element; null or missing without one.", example: Part 2 }
+        enrolled: { type: boolean, description: "258 B Whether the student is enrolled in the course, for a card's `enrolled` element." }
+        line: { type: [string, 'null'], description: "258 B A course's short line under its name (its format, `CourseSummary.subtitle`), for a card's `line` element; null or missing without one.", example: Onsite · 1.5 days }
         sale: { $ref: '#/components/schemas/ProductSale' }
         favorited: { type: boolean }
         action: { $ref: '#/components/schemas/Action' }

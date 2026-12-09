@@ -1,10 +1,10 @@
 import type { Lang } from "@/i18n/config";
 
 /**
- * 252 The starting service agreement, in English, Arabic and Turkish. A
- * draft in plain, firm words: the admin marks it "Draft, have a lawyer review
- * before sending" until the team marks a version reviewed. It is not legal
- * advice. What Yallapp does is what the product does (lib/plans.ts, the
+ * 252 The starting service agreement, in English, Arabic and Turkish, in
+ * plain, firm words, reviewed by a lawyer (the owner, 5 December 2026). A
+ * new version the team saves is a draft ("Draft, have a lawyer review
+ * before sending") until it is marked reviewed. What Yallapp does is what the product does (lib/plans.ts, the
  * terms of service): the apps, the dashboard, Studio, hosting, publishing
  * help, updates and support. The fields ({{service}}, {{price}}, …) are
  * filled for each contract; a field left empty drops its line.

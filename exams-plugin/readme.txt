@@ -4,7 +4,7 @@ Tags: exams, quiz, tests, question bank, lms
 Requires at least: 6.3
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: Proprietary
 
 Exams, quizzes and tests for WordPress, on their own or inside Yalla LMS.
@@ -42,7 +42,8 @@ site.
 * Works on its own, with its own admin screens. With Yalla LMS active, its
   screens open inside Yalla Admin, exams sit in course curricula, and existing
   Yalla LMS exams, questions and results keep working without any move.
-* Imports exams, questions, results and settings from Quiz Maker's tables.
+* Imports exams, questions of every type, results with each answer, certificates
+  and settings from Quiz Maker's tables, step by step.
 * Arabic and Turkish included.
 * Activated with the code from yallapp.com.tr › Your account › Downloads and
   codes. Without an active licence, published exams keep running; creating and
@@ -64,6 +65,22 @@ deleted" in Exams › Exam settings › General. Exams, questions and results ar
 shared with Yalla LMS and are only erased when Yalla LMS is not on the site.
 
 == Changelog ==
+
+= 1.0.4 =
+* Import from Quiz Maker brings everything over: fill in the blanks, dropdown blanks
+  and matching become full questions (their blanks, wrong choices and wrong
+  matches included) instead of drafts.
+* Results come with each answer the student gave and its mark, as Quiz Maker
+  checked it. The answer statistics include them.
+* Certificates Quiz Maker gave become Yalla Exams certificates, dated as they were,
+  with Quiz Maker's code kept as their old code. An option also gives one to every
+  result that reached the certificate score. Guests keep their old certificate file
+  linked to their result. No email or message is sent.
+* The import runs step by step in batches, one quiz at a time, with a report per
+  exam: pick the quizzes, the whole question bank, results, certificates and the
+  general settings.
+* Imported results keep their dates in the site's time zone and their attempt
+  number.
 
 = 1.0.3 =
 * Security: the "Buy the exam" button opens only this site's own checkout address.

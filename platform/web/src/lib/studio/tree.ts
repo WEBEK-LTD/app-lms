@@ -64,12 +64,11 @@ export function studioPageOpeners(
   for (const m of layout.menu ?? []) if (opens(m.target)) out.push({ kind: "menu", name: m.label || "" });
   for (const p of layout.pages) {
     if (p.slug === slug) continue;
-    let found = JSON.stringify(p.blocks ?? []).includes(`"page_slug":${JSON.stringify(slug)}`);
-    if (!found && p.studio) {
-      eachNode(p.studio.body, (n) => {
-        if (opens(n.action ?? null) || (n.card && JSON.stringify(n.card).includes(`"page_slug":${JSON.stringify(slug)}`))) found = true;
-      });
-    }
+    // 258 Anywhere on it: its blocks, its elements and their cards, entries,
+    // photos and stories, and its header's menu button.
+    const named = JSON.stringify(slug);
+    const studio = p.studio ? JSON.stringify(p.studio) : "";
+    const found = JSON.stringify(p.blocks ?? []).includes(`"page_slug":${named}`) || studio.includes(`"page_slug":${named}`) || studio.includes(`"menu_page":${named}`);
     if (found) out.push({ kind: "page", name: p.title || p.slug });
   }
   return out;

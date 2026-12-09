@@ -193,14 +193,15 @@ export const STUDIO_HEADER_BUTTONS = ["menu", "search", "cart", "notifications",
  * soft shade) with a curved petal edge at its foot, a fine floral line, the logo or the app's name as a centred wordmark
  * between round glass buttons and the line under it; it folds into a compact bar with the title in the middle.
  */
-export const STUDIO_HEADER_STYLES = ["large", "glass", "photo", "brand", "search", "petal"] as const;
+export const STUDIO_HEADER_STYLES = ["large", "glass", "photo", "brand", "search", "petal", "masthead", "band"] as const;
 export type StudioHeaderStyle = (typeof STUDIO_HEADER_STYLES)[number];
 // ——— end 130.20 premium chrome ———
 export const STUDIO_ALIGNS = ["start", "center", "end", "between", "around"] as const;
 export const STUDIO_CROSS = ["start", "center", "end", "stretch"] as const;
 export const STUDIO_TEXT_ALIGNS = ["start", "center", "end"] as const;
 export const STUDIO_PINS = ["none", "top", "bottom"] as const;
-export const STUDIO_SHADOWS = ["none", "light", "medium", "strong"] as const;
+// 258 `soft`: a wide, very light shadow under a card, by day only (Bedo Pro's cards).
+export const STUDIO_SHADOWS = ["none", "light", "medium", "strong", "soft"] as const;
 export const STUDIO_FITS = ["cover", "contain"] as const;
 export const STUDIO_FONT_WEIGHTS = [300, 400, 500, 600, 700, 800, 900] as const;
 export const STUDIO_BINDS = [
@@ -214,6 +215,11 @@ export const STUDIO_BINDS = [
   // 131 A product's sale: the share off ("−20%"), and its price before it struck through; nothing when it isn't on sale.
   "sale",
   "was_price",
+  // 258 B An entry's first category (a course's PART 2), and shown only when the student is enrolled ("Enrolled" as text).
+  "tag",
+  "enrolled",
+  // 258 B A course's short line under its name (its format).
+  "line",
 ] as const;
 export const STUDIO_ENTERS = ["none", "fade", "slide_up", "slide_down", "slide_start", "slide_end", "zoom"] as const;
 export const STUDIO_PRESSES = ["none", "shrink", "bounce"] as const;
@@ -681,6 +687,12 @@ export interface Appearance {
   dark_background?: string;
   /** 131.29 The cards and bars by night; missing: a little lighter than `dark_background`. */
   dark_surface?: string;
+  /** 258 B The background by day on every screen (#RRGGBB), the lines, tracks and fields mixed from it; missing: the app's own. */
+  light_background?: string;
+  /** 258 B The cards and bars by day; missing: white. */
+  light_surface?: string;
+  /** 258 B Links and quiet highlights by day (Enrolled, Show), when the page has its own colours; missing: from the second colour. */
+  light_link?: string;
 }
 
 /** 101 `AppHeader` in the app API: its layout and its buttons, from the start. */
@@ -1092,7 +1104,7 @@ export const STUDIO_LEARNING_SECTIONS = ["continue", "streak", "live", "week"] a
  * course's name, the minutes left and how far they are, and a button that
  * opens the lesson, centred; the other cards as on a photo.
  */
-export const STUDIO_LEARNING_STYLES = ["card", "photo", "ring"] as const;
+export const STUDIO_LEARNING_STYLES = ["card", "photo", "ring", "panel"] as const;
 /** 130.18 This week's days under a streak: round letters or short pills, the days learned filled, today ringed. */
 export const STUDIO_LEARNING_DAYS = ["letters", "pills"] as const;
 export interface StudioLearning {
@@ -1100,6 +1112,18 @@ export interface StudioLearning {
   style?: (typeof STUDIO_LEARNING_STYLES)[number];
   /** 130.18 For `streak`: this week's days under it; missing, none (the card look keeps its bars). */
   days?: (typeof STUDIO_LEARNING_DAYS)[number];
+  /**
+   * 258 For `panel`: the kicker's colour over the plate (`continue`), the day's on the ticket's stub (`live`), by day
+   * and by night; missing, the app's second colour.
+   */
+  accent?: string;
+  dark_accent?: string;
+  /** 258 For `panel` `live`: the ticket's stub, by day and by night; missing, the accent lightened. */
+  tint?: string;
+  dark_tint?: string;
+  /** 258 For `panel` `live`: the dot before the class starts, by day and by night; missing, `accent` (live, the second colour). */
+  idle?: string;
+  dark_idle?: string;
 }
 
 /**
@@ -1608,6 +1632,8 @@ export interface StudioNode {
   // ——— 129.1–129.8 Premium motion & media ———
   /** 129.1 For `slider`: the open slide's photo grows slowly (Ken Burns); for a photo hero, a picture or a banner, again and again (STUDIO_KEN_BURNS_TYPES). */
   ken_burns?: boolean;
+  /** 258 For `icon`: drawn the other way round in a right-to-left language (an arrow that points onwards). */
+  mirror?: boolean;
   /** 130.61 For a picture, a photo hero or a parallax banner (STUDIO_TONE_TYPES): its photo in black and white; missing, in colour. */
   tone?: StudioTone;
   /** 129.1 For `slider`: where its indicator sits, its colour and a count beside it. */
@@ -1757,6 +1783,9 @@ export interface StudioHeader {
   image_url?: string | null;
   /** 130.20 `large`, `photo` and `search` collapse on scroll; false keeps them open. */
   collapse?: boolean;
+  /** 258 The masthead's date, by day and by night; missing, the page's muted text. 258 B The band's line under its title. */
+  accent?: string | null;
+  dark_accent?: string | null;
   // ——— end 130.20 premium chrome ———
   /**
    * 208 The page its menu button opens (a page's address, the category menu's), full screen over
@@ -1809,6 +1838,9 @@ export interface TabBarStyle {
   /** 119 In dark mode; null, `active`/`inactive` made readable on a dark bar. */
   dark_active?: string | null;
   dark_inactive?: string | null;
+  /** 258 For `ledger`: the line over the open tab, by day and by night; null, `active`. */
+  indicator?: string | null;
+  dark_indicator?: string | null;
   /** 0 to 32. */
   radius?: number;
   /** 0 to 24: 0, across the bottom of the screen; more, a floating bar. */
@@ -1856,6 +1888,8 @@ export const TAB_BAR_DESIGNS = [
   "dock",
   // 131.22 Leqaa's petal (for every app): a floating bar on a soft wash, the open tab a petal-shaped pill, the middle tab a raised bloom.
   "petal",
+  // 258 The ledger (Bedo Pro's, for every app): flat on a hairline, a short line in its own colour over the open tab.
+  "ledger",
 ] as const;
 export type TabBarDesign = (typeof TAB_BAR_DESIGNS)[number];
 export type TabLabels = (typeof TAB_LABELS)[number];

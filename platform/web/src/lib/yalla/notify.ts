@@ -1,4 +1,5 @@
 import "server-only";
+import { afterPaidForContract } from "../contracts/auto-env";
 import { formatDate } from "@/components/ui";
 import { paymentLine } from "../billing/plan-mail";
 import type { DataStore } from "../data/store";
@@ -42,6 +43,8 @@ export async function afterYallaPaid(store: DataStore, client: Client, payment: 
     },
     { lang, ...(attachments ? { attachments } : {}) },
   ).catch((error: unknown) => console.error("[mail] Yalla LMS & theme email failed", error));
+  // 254 The account's automatic contract follows its services (never fails the payment).
+  await afterPaidForContract(store, client.id);
 }
 
 const DAY = 86_400_000;

@@ -12967,4 +12967,106 @@ class AppLocalizationsTr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String learningNextShort(String title) {
+    return 'Sıradaki · $title';
+  }
+
+  @override
+  String learningDoneOf(int done, int total) {
+    return '$total dersten $done tamamlandı';
+  }
+
+  @override
+  String get learningResumeShort => 'Devam et';
+
+  @override
+  String mastheadMorning(String name) {
+    return 'Günaydın, $name';
+  }
+
+  @override
+  String mastheadAfternoon(String name) {
+    return 'İyi günler, $name';
+  }
+
+  @override
+  String mastheadEvening(String name) {
+    return 'İyi akşamlar, $name';
+  }
+
+  @override
+  String get mastheadWelcome => 'Hoş geldin';
+
+  @override
+  String get bandShow => 'Göster';
+
+  @override
+  String get bandHide => 'Gizle';
+
+  @override
+  String get bandForgot => 'Şifreni mi unuttun?';
+
+  @override
+  String get bandCreate => 'Hesap oluştur';
+
+  @override
+  String get sheetSearch => 'Kurslarda ara';
+
+  @override
+  String get sheetMostChosen => 'En çok seçilen';
+
+  @override
+  String get sheetLength => 'Süre';
+
+  @override
+  String get sheetLessons => 'Ders';
+
+  @override
+  String get sheetRating => 'Puan';
+
+  @override
+  String get ledgerCertificates => 'Sertifikalar';
+
+  @override
+  String get ledgerInThisLesson => 'Bu derste';
+
+  @override
+  String get ledgerMarkDone => 'Tamamlandı olarak işaretle';
+
+  @override
+  String get notesNew => 'Yeni';
+
+  @override
+  String get notesEarlier => 'Daha önce';
+
+  @override
+  String get settingsAuto => 'Otomatik';
+
+  @override
+  String get searchRecent => 'Son aramalar';
+
+  @override
+  String get searchTry => 'Dene';
+
+  @override
+  String get searchClear => 'Aramayı temizle';
+
+  @override
+  String get searchNothing => 'Bir şey bulunamadı';
+
+  @override
+  String get searchNothingLine => 'Başka bir kelime ya da konu dene.';
+
+  @override
+  String searchResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kurs',
+      one: '1 kurs',
+    );
+    return '$_temp0';
+  }
 }

@@ -1184,6 +1184,34 @@
       "when": 1796446139280,
       "tag": "0185_contracts",
       "breakpoints": true
+    },
+    {
+      "idx": 170,
+      "version": "5",
+      "when": 1796462485544,
+      "tag": "0186_contracts_keep",
+      "breakpoints": true
+    },
+    {
+      "idx": 171,
+      "version": "5",
+      "when": 1796533040710,
+      "tag": "0187_contracts_auto",
+      "breakpoints": true
+    },
+    {
+      "idx": 172,
+      "version": "5",
+      "when": 1796708278055,
+      "tag": "0188_custom_apps",
+      "breakpoints": true
+    },
+    {
+      "idx": 173,
+      "version": "5",
+      "when": 1796725403841,
+      "tag": "0189_custom_app_looks",
+      "breakpoints": true
     }
   ]
 }

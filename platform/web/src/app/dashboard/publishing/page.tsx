@@ -57,6 +57,7 @@ import type { DashKey } from "@/i18n/dashboard";
 import type { App, PublishingStatus } from "@/lib/data/types";
 import { SamplesStoreNotice } from "@/components/samples";
 import { usesYallappFirebase } from "@/lib/firebase/mode";
+import { customAppOf } from "@/lib/custom-apps";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await dashboardText()).t("publishing.title") };
@@ -120,6 +121,8 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
   const query = await searchParams;
   const store = await getStore();
   const request = await store.getPublishingRequest(app.id);
+  // 255 An app the team builds from a custom app says so; nothing else changes for the client.
+  const customApp = await customAppOf(store, app);
   const mode = app.publishingMode ?? request?.mode ?? null;
   // 138 The app's own publishing account (given now, the first time), else the publishing team email.
   const teamEmail = (await appPublishingEmail(store, app)).email;
@@ -146,6 +149,11 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
       </KitBar>
       {/* 110.2 Sample entries left: nothing goes to the stores. */}
       <SamplesStoreNotice app={app} />
+      {customApp ? (
+        <KitCallout icon="design_services" role="status">
+          <strong>{t("customApps.usesOwn", { name: customApp.name })}</strong> {t("customApps.usesOwnLine")} <Link href="/studio/editor">{t("customLook.openEditor")}</Link>
+        </KitCallout>
+      ) : null}
       {/* 201 The links the stores ask for, whoever publishes: delete account page, privacy policy, support email. */}
       <StoreLinks app={app} platformUrl={appUrl()} text={text} name={name} />
     </>

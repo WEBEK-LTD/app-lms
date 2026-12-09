@@ -5,7 +5,8 @@ import { DEMO_TAB_BARS } from "../demo/screens";
 import { demoPageTabs, demoScreenPages, demoTabPages, isSignOut, tabScreen, type DemoTabPage } from "./demo-pages";
 import { kindTabs } from "../pages/defaults";
 import { demoTemplateId, studioDemoOf } from "./demo-templates";
-import { DESIGN_FILE_FORMAT, DESIGN_FILE_VERSION, type DesignFile } from "./design-file";
+import { DESIGN_FILE_FORMAT, DESIGN_FILE_VERSION, LOOK_COLOURS, type DesignFile } from "./design-file";
+import { withProjectLook } from "../fonts/look";
 import { TEMPLATES, templatesFor, type ProjectKind, type SectionContext } from "./sections";
 // 130.23 The whole designs' premium chrome.
 import { THEME_CHROME } from "./demo-designs/chrome";
@@ -543,6 +544,18 @@ export interface ApplyOptions {
  * second colour become the look's. For one page: the open page takes the
  * chosen page. Links to the design's pages follow; the others go.
  */
+/**
+ * 258 The appearance a whole design's look goes over: without the page
+ * colours and Arabic font of the look before it (a template's), then the
+ * design's own colours. No look: the appearance as it is.
+ */
+function lookBase(appearance: Appearance, look: DesignFile["look"]): Appearance {
+  if (!look) return appearance;
+  const { arabic_font: _arabic, ...rest } = withProjectLook(appearance, {});
+  void _arabic;
+  return { ...rest, ...Object.fromEntries(LOOK_COLOURS.filter((key) => look[key]).map((key) => [key, look[key]])) };
+}
+
 export function applyWholeDesign(current: LayoutContent, fitted: LayoutPage[], look: DesignFile["look"], opts: ApplyOptions): LayoutContent {
   const studioPages = current.pages.filter((p) => p.studio);
   const studioOf = (target: LayoutPage, from: LayoutPage): StudioPage => ({ ...from.studio!, body: opts.keep && target.studio ? keepContent(target.studio.body, from.studio!.body) : from.studio!.body });
@@ -568,7 +581,7 @@ export function applyWholeDesign(current: LayoutContent, fitted: LayoutPage[], l
     return next;
   });
   const added = fitted.slice(studioPages.length).map((p) => ({ ...p, studio: { ...p.studio!, body: relink(p.studio!.body, slugs) } }));
-  const appearance = { ...current.appearance, ...(look?.font ? { font_family: look.font } : {}), ...(look?.secondary_color !== undefined ? { secondary_color: look.secondary_color } : {}) };
+  const appearance = { ...lookBase(current.appearance, look), ...(look?.font ? { font_family: look.font } : {}), ...(look?.secondary_color !== undefined ? { secondary_color: look.secondary_color } : {}) };
   // 130.30 A premium design's floating bar.
   const bar = !opts.demo && look?.tab_bar ? { tab_bar: structuredClone(look.tab_bar) } : {};
   if (opts.demo) {
@@ -639,7 +652,7 @@ function applyProjectFile(current: LayoutContent, fitted: LayoutPage[], look: No
     })
     .filter((tab) => tab.target.type !== "page" || all.some((p) => p.slug === tab.target.page_slug));
   const appearance = {
-    ...current.appearance,
+    ...lookBase(current.appearance, look),
     ...(look.font ? { font_family: look.font } : {}),
     ...(look.arabic_font ? { arabic_font: look.arabic_font } : {}),
     ...(look.secondary_color !== undefined ? { secondary_color: look.secondary_color } : {}),

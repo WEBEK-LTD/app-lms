@@ -2,6 +2,7 @@ import type { AppType, AppVertical } from "../data/types";
 import type { Action, ItemSource, LayoutBlock, StudioMarket, StudioNode, StudioPage } from "../pages/types";
 import type { StudioDemoId } from "../demo/constants";
 import { ACADEMY_PROJECT, academyHome, type TemplateProject } from "./academy";
+import { BEDO_PROJECT, BEDO_SITE, bedoHome } from "./bedo-pro";
 import { DEMO_HOME_TEMPLATES, DEMO_ICONS, demoTemplateId, studioDemoOf, studioNoteOf, translating } from "./demo-templates";
 import { newNodeId } from "./elements";
 import { SLIDER_SECTIONS, STORE_SECTIONS } from "./store-sections";
@@ -58,6 +59,74 @@ export type SectionWord =
   | "acForYou"
   | "acSeeAll"
   | "acTabExplore"
+  | "bpGreeting"
+  | "bpContinue"
+  | "bpLive"
+  | "bpProgram"
+  | "bpOneProgram"
+  | "bpPart1"
+  | "bpPart2"
+  | "bpPart1Kind"
+  | "bpPart2Kind"
+  | "bpPart1Line"
+  | "bpResume"
+  | "bpWelcome"
+  | "bpTimed"
+  | "bpResultsLine"
+  | "bpVerify"
+  | "bpVerifyLine"
+  | "bpLecturesLine"
+  | "bpWhy4"
+  | "bpWhy4Line"
+  | "bpRecommend"
+  | "bpReviews"
+  | "bpQuote1"
+  | "bpQuote1Where"
+  | "bpQuote2"
+  | "bpQuote2Where"
+  | "bpAcademyLine"
+  | "bpPart2Line"
+  | "bpExams"
+  | "bpExamsLine"
+  | "bpMock"
+  | "bpMockLine"
+  | "bpResults"
+  | "bpLectures"
+  | "bpCourses"
+  | "bpCoursesLine"
+  | "bpSeeAll"
+  | "bpWhy"
+  | "bpWhyLine"
+  | "bpWhy1"
+  | "bpWhy1Line"
+  | "bpWhy2"
+  | "bpWhy2Line"
+  | "bpWhy3"
+  | "bpWhy3Line"
+  | "bpChampions"
+  | "bpChampionsLine"
+  | "bpVisionA"
+  | "bpVisionB"
+  | "bpAcademy"
+  | "bpSignIn"
+  | "bpSignInLine"
+  | "bpCoursesTitle"
+  | "bpCoursesSub"
+  | "bpMyLearning"
+  | "bpLearningSub"
+  | "bpExamsSub"
+  | "bpMockBody"
+  | "bpStartMock"
+  | "bpMockKicker"
+  | "bpAccountTitle"
+  | "bpSettingsTitle"
+  | "bpNotificationsTitle"
+  | "bpWebSignedIn"
+  | "bpSeeCourses"
+  | "bpSeeCoursesLine"
+  | "bpSignInButton"
+  | "bpTabLearning"
+  | "bpTabExams"
   | "travTabStays"
   | "travTabFlights"
   | "travTabTrips"
@@ -412,6 +481,23 @@ export interface SectionInfo {
   needsCategories?: boolean;
   /** 130.62 Marked new in Studio's list. */
   isNew?: boolean;
+}
+
+/** The host of a site address, without www (`australiandentalacademy.com`), or null. */
+export function siteHost(site: string | null | undefined): string | null {
+  if (!site) return null;
+  try {
+    return new URL(/^https?:\/\//i.test(site) ? site : `https://${site}`).hostname.toLowerCase().replace(/^www\./, "");
+  } catch {
+    return null;
+  }
+}
+
+/** Whether an app on this site may take the template: every template, but a client's own only on its site. */
+export function templateAllowed(template: Pick<TemplateInfo, "sites">, site: string | null | undefined): boolean {
+  if (!template.sites) return true;
+  const host = siteHost(site);
+  return !!host && template.sites.includes(host);
 }
 
 /** The project's type and vertical (`App.appType`, `App.vertical`). */
@@ -1222,6 +1308,8 @@ export interface TemplateInfo {
   project?: TemplateProject;
   /** 130.62 Marked new in Studio's list. */
   isNew?: boolean;
+  /** 258 Offered only to the apps on these sites (their host, without www): a client's own template. */
+  sites?: readonly string[];
 }
 
 function pageOf(ctx: SectionContext, sections: string[], header: StudioPage["header"]): StudioPage {
@@ -1316,6 +1404,20 @@ export const TEMPLATES: readonly TemplateInfo[] = [
       return page(academyHome(words));
     },
   },
+  // 258 Bedo Pro, the Australian Dental Academy's app: the whole project in its navy, red and sky (lib/studio/bedo-pro.ts).
+  {
+    id: "bedo_pro",
+    icon: "school",
+    fits: { types: ["lms"] },
+    // The academy's own: offered to its app alone.
+    sites: [siteHost(BEDO_SITE)!],
+    recommended: true,
+    project: BEDO_PROJECT,
+    make: (ctx: SectionContext) => {
+      const { ctx: words, page } = translating(ctx);
+      return page(bedoHome(words));
+    },
+  },
   typed("courses", "school", { types: ["lms"] }, ["hero", "stats", "products", "review"], { type: "logo_actions", buttons: ["menu", "notifications", "account"] }, { word: "ctaLearn", action: screen("courses") }),
   typed("services", "event_available", { types: ["booking"] }, ["hero", "features", "products", "review"], { type: "logo_center", buttons: ["menu", "notifications"] }, { word: "ctaBook", action: screen("services") }),
   typed("listings", "home_work", { types: ["real_estate"] }, ["search", "hero", "products", "contact"], { type: "logo_actions", buttons: ["menu", "notifications", "account"] }, { word: "ctaListings", action: screen("favorites") }),
@@ -1368,10 +1470,11 @@ export const TEMPLATES: readonly TemplateInfo[] = [
  * 103R.7 The templates for a project: its type's own first, then the ones
  * for every project. A restaurant gets its menu, not the shop's.
  */
-export function templatesFor(kind: ProjectKind | null): TemplateInfo[] {
+export function templatesFor(kind: ProjectKind | null, options: { site?: string | null } = {}): TemplateInfo[] {
   // Templates = demos: the kind's demo first, recommended; then its own templates as before.
   const demo = studioDemoOf(kind);
-  const others = TEMPLATES.filter((tpl) => !tpl.demo);
+  // 258 A client's own template only for the app on its site.
+  const others = TEMPLATES.filter((tpl) => !tpl.demo && templateAllowed(tpl, options.site));
   const own = others.filter((tpl) => tpl.fits && fitsKind(tpl.fits, kind));
   const best = own.some((tpl) => tpl.fits?.verticals) ? own.filter((tpl) => tpl.fits?.verticals) : own;
   // 130 A kind with no demo of its own (an academy: the premium academy's) gets the Signature looks made for its type alone, first.

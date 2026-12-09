@@ -97,6 +97,8 @@ import type {
 import type { AutoScreenshots, BuildFailure, BuildRelease, BuildVariant, LangText, ListingTranslation, ReviewsRow, RolloutState, ScreenshotFrame, StagedRelease } from "../data/types";
 import type { ApiWebhookData, OwnFontFile, StorePurchaseEventKind, StoreAccountSource, StoreBillingItem, StoreBillingSettings, StorePlatform, StoreProductKind, StoreProductSync } from "../data/types";
 import type { AnnouncementAudience, AnnouncementKind, AnnouncementSeverity, CouponDiscount, CouponRedemption } from "../data/types";
+import type { CustomAppStatus } from "../data/types";
+import type { CustomAppKitChanges } from "../custom-apps/kit";
 import type { Plan, PlanFeature } from "../plans";
 // 133 Add-ons
 import type { AddonBilling, AddonKind, AddonLimit, AddonTaskStatus, AppAddonStatus, PaidAddon } from "../addons/types";
@@ -528,6 +530,8 @@ export const builds = mysqlTable(
     rebuildOf: int("rebuild_of"),
     // 89.2 How it's released.
     release: jsonText<BuildRelease>("release"),
+    // 255 The custom app it's built from (custom-apps/<slug>/); null: Yallapp's own app.
+    customApp: varchar("custom_app", { length: 64 }),
     createdAt: time("created_at").notNull(),
     startedAt: time("started_at"),
     finishedAt: time("finished_at"),
@@ -6387,8 +6391,14 @@ export const contracts = mysqlTable(
     createdAt: time("created_at").notNull(),
     updatedAt: time("updated_at").notNull(),
     cancelledAt: time("cancelled_at"),
+    /** 252 When the client's account was deleted: the contract goes CONTRACT_KEEP_DAYS later. */
+    accountDeletedAt: time("account_deleted_at"),
+    /** 254 The account of an automatic contract: unique, so a payment's webhook and its redirect make one. */
+    autoClientId: id("auto_client_id"),
+    /** 254 The team's note on an automatic contract. */
+    note: varchar("note", { length: 1000 }),
   },
-  (t) => [uniqueIndex("contracts_number_unique").on(t.number), index("contracts_client_idx").on(t.clientId), index("contracts_status_idx").on(t.status, t.updatedAt), index("contracts_email_idx").on(t.recipientEmail)],
+  (t) => [uniqueIndex("contracts_auto_client_unique").on(t.autoClientId), index("contracts_account_deleted_idx").on(t.accountDeletedAt), uniqueIndex("contracts_number_unique").on(t.number), index("contracts_client_idx").on(t.clientId), index("contracts_status_idx").on(t.status, t.updatedAt), index("contracts_email_idx").on(t.recipientEmail)],
 );
 
 /**
@@ -6416,6 +6426,8 @@ export const contractVersions = mysqlTable(
     signedAt: time("signed_at"),
     createdBy: varchar("created_by", { length: 191 }).notNull(),
     createdAt: time("created_at").notNull(),
+    /** 254 An automatic contract's services as a key (lib/contracts/services.ts). */
+    servicesKey: varchar("services_key", { length: 64 }),
   },
   (t) => [uniqueIndex("contract_versions_contract_version_unique").on(t.contractId, t.version), uniqueIndex("contract_versions_token_unique").on(t.tokenHash)],
 );
@@ -6485,3 +6497,74 @@ export const contractEvents = mysqlTable(
   },
   (t) => [index("contract_events_contract_idx").on(t.contractId, t.createdAt)],
 );
+
+/** 254 Accounts whose automatic contract is due to be made or brought up to date, and the ones that failed. */
+export const contractSyncs = mysqlTable(
+  "contract_syncs",
+  {
+    clientId: id("client_id")
+      .primaryKey()
+      .references(() => clients.id, { onDelete: "cascade" }),
+    dueAt: time("due_at").notNull(),
+    attempts: int("attempts").notNull().default(0),
+    lastError: varchar("last_error", { length: 500 }),
+    failedAt: time("failed_at"),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+  },
+  (t) => [index("contract_syncs_due_idx").on(t.dueAt)],
+);
+
+/** 255 Custom apps: apps of their own (custom-apps/<slug>/) the team assigns to clients' apps. */
+export const customApps = mysqlTable(
+  "custom_apps",
+  {
+    id: id("id").primaryKey(),
+    slug: varchar("slug", { length: 64 }).notNull(),
+    name: varchar("name", { length: 120 }).notNull(),
+    siteName: varchar("site_name", { length: 160 }).notNull(),
+    siteUrl: varchar("site_url", { length: 500 }).notNull(),
+    status: varchar("status", { length: 16 }).notNull().default("active").$type<CustomAppStatus>(),
+    notes: text("notes").notNull(),
+    screenshots: jsonText<string[]>("screenshots").notNull(),
+    // The team's changes to its store kit (lib/custom-apps/kit.ts); null: the repository's as it is.
+    kit: jsonText<CustomAppKitChanges>("kit"),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+  },
+  (t) => [uniqueIndex("custom_apps_slug_unique").on(t.slug)],
+);
+
+/** 255 Who may use a custom app: one app of a client, or every app of the client (scope "*"). */
+export const customAppAssignments = mysqlTable(
+  "custom_app_assignments",
+  {
+    id: id("id").primaryKey(),
+    customAppId: id("custom_app_id")
+      .notNull()
+      .references(() => customApps.id, { onDelete: "cascade" }),
+    clientId: id("client_id")
+      .notNull()
+      .references(() => clients.id, { onDelete: "cascade" }),
+    appId: id("app_id").references(() => apps.id, { onDelete: "cascade" }),
+    // The app's id, or "*" for every app of the client: one custom app per app, and one for the whole account.
+    scope: varchar("scope", { length: 36 }).notNull(),
+    createdAt: time("created_at").notNull(),
+    createdBy: varchar("created_by", { length: 191 }).notNull(),
+  },
+  (t) => [uniqueIndex("custom_app_assignments_scope_unique").on(t.clientId, t.scope), index("custom_app_assignments_app_idx").on(t.customAppId)],
+);
+
+/** 257 What a client changed in Studio on an app built from a custom app (its editor.json fields); the app reads it live. */
+export const customAppLooks = mysqlTable("custom_app_looks", {
+  appId: id("app_id")
+    .primaryKey()
+    .references(() => apps.id, { onDelete: "cascade" }),
+  customAppId: id("custom_app_id")
+    .notNull()
+    .references(() => customApps.id, { onDelete: "cascade" }),
+  // Only the fields that differ from the custom app's defaults (lib/custom-apps/editor.ts).
+  values: jsonText<Record<string, unknown>>("values").notNull(),
+  updatedAt: time("updated_at").notNull(),
+  updatedBy: varchar("updated_by", { length: 191 }).notNull(),
+});

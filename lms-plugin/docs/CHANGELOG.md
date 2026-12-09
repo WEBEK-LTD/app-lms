@@ -1,5 +1,30 @@
 # Yalla LMS changelog
 
+## 1.4.18
+
+- **Activation screen fits laptop screens.** The activation code field was pushed above the top of the screen when the purchase offers were shown under it (at 1366×768 and on phones), so it could only be seen by zooming out. The right side now starts at the top and scrolls when it is taller than the screen, and is centred only when it fits. Shorter screens get tighter spacing, and on phones the code field shows the whole format.
+
+## 1.4.17
+
+- **Import from Tutor LMS.** Yalla Admin › Import courses (administrators) moves courses from Tutor LMS on the same site, whether Tutor LMS is on or off. Tutor LMS's data is only read, never changed or deleted:
+  - courses with their description, image, categories, tags, level, what students learn, requirements, audience, materials, duration, intro video, settings and price (copied as they are; a course sold through a WooCommerce product keeps that product). A paid course with no price is saved as a draft, and the report asks for its price;
+  - sections, lessons (videos, files, preview, drip), quizzes as exams with their settings and questions (single and multiple choice, true/false, fill in the blanks, short answer and open ended as written answers, matching, image matching and ordering; drawn questions as a question pool), and assignments, in the same order. Questions go to the Question Bank under Tutor LMS › course › quiz;
+  - students: enrolments with their date and access period, finished lessons, quiz results (the score, without each answer; a result still waiting for review moves with the marks it had then), assignment answers (Tutor LMS Pro) and finished courses. Enrolments waiting for payment are left out;
+  - reviews (those waiting for approval stay waiting), Q&A with replies, announcements, co-instructors (given the Yalla instructor role) and prerequisites;
+  - the old course, lesson and quiz addresses send visitors to the new pages (301).
+  - One course at a time, students in batches of 50, with a report per course: what moved, what needs a look (a live meeting or a question type Yalla LMS doesn't have), and a link to the course builder. Running it again skips what was moved and adds new students and posts; no email or notification is sent. Orders and payments stay where they are. The filter yalla_lms_can_import decides who may use the screen.
+
+## 1.4.16
+
+- **Enrol many students at once.** Yalla Admin › Students › Enrol students (administrators):
+  - choose one or more courses, then the students: find them by name, email or phone, paste a list (one per line: an email or phone, and a name after a comma), or upload a CSV file; the three can be mixed, and a student is in the list once;
+  - an email with no account gets one (a switch, on by default): the student receives WordPress's email with a link to set a password; a phone number alone can't make an account;
+  - "Tell the students" (on by default) sends the enrolment email, WhatsApp message and app notification turned on in Settings › Notifications; off, nothing is sent. Instructors aren't emailed for each student of a bulk change;
+  - "Remove" ends the access to the chosen courses, after a confirmation; the progress is kept, so enrolling the student again brings it back;
+  - the list is sent in batches of 50, with a report (enrolled, already enrolled, new account, removed, no account, not an email or phone number) that can be downloaded as CSV. If the site stops answering, the people done so far stay done and the rest stay in the list;
+  - "Add to courses" on a student's page opens the screen with that student in the list.
+  - Enrolments made here are recorded with the source "manual". The filter yalla_lms_can_bulk_enrol decides who may use the screen.
+
 ## 1.4.15
 
 - **Works with Site Kit by Google.** With Site Kit on the site, Yalla SEO reads the Google Analytics and Tag Manager IDs Site Kit is set up with (it never changes Site Kit's settings):

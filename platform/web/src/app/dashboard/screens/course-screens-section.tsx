@@ -12,6 +12,7 @@ import {
   COURSE_LOOK_DEFAULTS,
   COURSE_LOOKS,
   COURSE_SCREEN_LIMITS,
+  COURSE_WORDS,
   LESSON_PARTS,
   LESSON_PLAYERS,
   LESSON_PROGRESS,
@@ -155,6 +156,11 @@ export function CourseScreensSection({
             ) : (
               <span className="text-sm text-muted">{t("studio.csAccentHint")}</span>
             )}
+            {/* 258 B The main buttons solid, no gradient or glow. */}
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" checked={value.buttons === "flat"} onChange={(e) => onChange({ ...value, buttons: e.target.checked ? "flat" : undefined })} data-course-buttons-flat="" />
+              {t("studio.csButtonsFlat")}
+            </label>
           </div>
           <div role="tablist" aria-label={t("studio.csTitle")} className="flex flex-wrap gap-2">
             {SCREENS.map(({ part }) => (
@@ -195,6 +201,26 @@ export function CourseScreensSection({
                         ))
                       : null}
                   </div>
+                  {/* 258 B The course page's words in grey; the lesson as the ledger. */}
+                  {key === "page" ? (
+                    <label className="flex items-center gap-2 text-sm">
+                      <input type="checkbox" checked={saved.text === "muted"} onChange={(e) => patch("page", { text: e.target.checked ? "muted" : undefined })} data-course-option="page.text" />
+                      {t("studio.csTextMuted")}
+                    </label>
+                  ) : null}
+                  {key === "lesson" ? (
+                    <label className="flex items-center gap-2 text-sm">
+                      <input type="checkbox" checked={saved.layout === "ledger"} onChange={(e) => patch("lesson", { layout: e.target.checked ? "ledger" : undefined })} data-course-option="lesson.layout" />
+                      {t("studio.csLessonLedger")}
+                    </label>
+                  ) : null}
+                  {/* 258 C The player's picture with a large play button until it plays. */}
+                  {key === "lesson" ? (
+                    <label className="flex items-center gap-2 text-sm">
+                      <input type="checkbox" checked={saved.start === "poster"} onChange={(e) => patch("lesson", { start: e.target.checked ? "poster" : undefined })} data-course-option="lesson.start" />
+                      {t("studio.csLessonPoster")}
+                    </label>
+                  ) : null}
                   <fieldset className="m-0 flex flex-wrap gap-x-4 gap-y-2 border-0 p-0">
                     <legend className="mb-1.5 text-sm font-bold">{t("studio.csShows")}</legend>
                     {PARTS[key].map((p) => (
@@ -240,6 +266,33 @@ export function CourseScreensSection({
               </div>
             );
           })}
+          {/* 258 B The looks' own words, each per language. */}
+          <details className="rounded-xl border border-line p-3" data-course-words-panel="">
+            <summary className="cursor-pointer text-sm font-bold">{t("studio.csWords")}</summary>
+            <div className="mt-3 flex flex-col gap-3">
+              {COURSE_WORDS.map((word) => (
+                <fieldset key={word} className="m-0 flex flex-col gap-1.5 border-0 p-0">
+                  <legend className="mb-1 text-sm font-semibold">{t(`studio.csWord_${word}` as DashKey)}</legend>
+                  {languages.map((l) => (
+                    <label key={l.code} className="flex items-center gap-2 text-sm">
+                      <span className="w-24 shrink-0 text-muted">{l.name}</span>
+                      <input
+                        className={`${FIELD} min-w-0 flex-1`}
+                        dir={l.code === "ar" ? "rtl" : "ltr"}
+                        maxLength={COURSE_SCREEN_LIMITS.word}
+                        value={value.words?.[word]?.[l.code] ?? ""}
+                        onChange={(e) => {
+                          const one = { ...(value.words?.[word] ?? {}), [l.code]: e.target.value };
+                          onChange({ ...value, words: { ...(value.words ?? {}), [word]: one } });
+                        }}
+                        data-course-word={`${word}.${l.code}`}
+                      />
+                    </label>
+                  ))}
+                </fieldset>
+              ))}
+            </div>
+          </details>
         </>
       ) : null}
     </section>

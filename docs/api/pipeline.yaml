@@ -603,6 +603,16 @@ components:
           type: [string, 'null']
           enum: [android, ios, null]
           description: "142 The one platform the owner started this build for (Builds › Android only / iPhone only); null: both. A build for the iPhone only is ready when its iOS app was built."
+        custom_app:
+          type: [string, 'null']
+          pattern: '^[a-z0-9][a-z0-9-]{0,63}$'
+          description: |
+            255 The custom app this build is made from: the folder
+            custom-apps/<custom_app>/ (its custom-app.json says how), with the
+            same config, identity, icons, signing and version steps as
+            mobile/. Set when the team assigned an active custom app to the app
+            (Admin › Custom apps) at the time it was queued; null (or missing
+            from builds queued before): Yallapp's own app, mobile/, as always.
         release:
           description: |
             89.2 How "We publish for you" releases this build. With

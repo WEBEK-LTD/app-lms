@@ -169,6 +169,10 @@ const symbolsByName = <String, IconData>{
   'local_fire_department': Symbols.local_fire_department_rounded,
   'sensors': Symbols.sensors_rounded,
   'north_east': Symbols.north_east_rounded,
+  // 258 Bedo Pro's program tiles: the arrow out of the tile.
+  'arrow_outward': Symbols.arrow_outward_rounded,
+  // 258 Bedo Pro's mock exam tag (Studio offered it, the app drew a stand-in).
+  'timer': Symbols.timer_rounded,
   // 130.1–130.6 The food, marketplace and delivery Signature looks: a dish's
   // add button, the location button over a map and the barcode in a search.
   'add_circle': Symbols.add_circle_rounded,
@@ -239,6 +243,12 @@ const symbolsByName = <String, IconData>{
   'cable': Symbols.cable_rounded,
   'photo_camera_back': Symbols.photo_camera_back_rounded,
   'filter_list': Symbols.filter_list_rounded,
+  // 258 C Bedo Pro's account entries.
+  'contrast': Symbols.contrast_rounded,
+  'shield_lock': Symbols.shield_lock_rounded,
+  'gavel': Symbols.gavel_rounded,
+  'badge': Symbols.badge_rounded,
+  'translate': Symbols.translate_rounded,
 };
 
 /// Shown for a name the app doesn't have.

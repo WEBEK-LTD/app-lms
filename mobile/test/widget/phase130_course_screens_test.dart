@@ -281,6 +281,37 @@ void main() {
       }
     }
 
+    testWidgets('index keeps its numbers: about the course comes last', (
+      tester,
+    ) async {
+      await open(tester, api(courses: {'look': 'index'}), '/course/1');
+      final page = find
+          .descendant(
+            of: find.byKey(const ValueKey('studio-course-page')),
+            matching: find.byType(Scrollable),
+          )
+          .first;
+      await tester.scrollUntilVisible(
+        find.textContaining('ABOUT THE COURSE'),
+        300,
+        scrollable: page,
+      );
+      expect(find.textContaining('01  ABOUT THE COURSE'), findsNothing);
+      expect(
+        find.textContaining(RegExp(r'^0[2-9]  ABOUT THE COURSE')),
+        findsOneWidget,
+      );
+      await tester.scrollUntilVisible(
+        find.textContaining('01  '),
+        -300,
+        scrollable: page,
+      );
+      expect(
+        find.textContaining(RegExp(r'^01  (INSTRUCTOR|WHAT)')),
+        findsOneWidget,
+      );
+    });
+
     testWidgets("the owner's words on the button, and the parts left out", (
       tester,
     ) async {

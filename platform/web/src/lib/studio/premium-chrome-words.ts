@@ -26,6 +26,8 @@ export interface ChromeWords {
   email: string;
   save: string;
   today: string;
+  /** 258 C Settings' cards and the notifications' groups. */
+  cards: { language: string; appearance: string; notifications: string; light: string; dark: string; auto: string; version: string; newer: string; earlier: string; english: string; arabic: string; alerts: Record<"new_lessons" | "announcements" | "daily_reminder", string> };
   earlier: string;
   notes: [string, string][];
   orders: { title: string; meta: string; status: string }[];
@@ -53,6 +55,7 @@ const EN: ChromeWords = {
   phone: "Phone number",
   email: "Email",
   save: "Save",
+  cards: { language: "Language", appearance: "Appearance", notifications: "Notifications", light: "Light", dark: "Dark", auto: "Auto", version: "Version 1.0.0", newer: "New", earlier: "Earlier", english: "English", arabic: "العربية", alerts: { new_lessons: "New lessons", announcements: "Announcements", daily_reminder: "Daily reminder" } },
   today: "Today",
   earlier: "Earlier",
   notes: [
@@ -89,6 +92,7 @@ const AR: ChromeWords = {
   phone: "رقم الهاتف",
   email: "البريد الإلكتروني",
   save: "حفظ",
+  cards: { language: "اللغة", appearance: "المظهر", notifications: "الإشعارات", light: "فاتح", dark: "داكن", auto: "تلقائي", version: "الإصدار 1.0.0", newer: "جديد", earlier: "سابقًا", english: "English", arabic: "العربية", alerts: { new_lessons: "دروس جديدة", announcements: "الإعلانات", daily_reminder: "التذكير اليومي" } },
   today: "اليوم",
   earlier: "سابقًا",
   notes: [
@@ -125,6 +129,7 @@ const TR: ChromeWords = {
   phone: "Telefon numarası",
   email: "E-posta",
   save: "Kaydet",
+  cards: { language: "Dil", appearance: "Görünüm", notifications: "Bildirimler", light: "Açık", dark: "Koyu", auto: "Otomatik", version: "Sürüm 1.0.0", newer: "Yeni", earlier: "Daha önce", english: "English", arabic: "العربية", alerts: { new_lessons: "Yeni dersler", announcements: "Duyurular", daily_reminder: "Günlük hatırlatma" } },
   today: "Bugün",
   earlier: "Daha önce",
   notes: [

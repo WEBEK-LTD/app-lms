@@ -67,7 +67,7 @@
 			row.remove();
 		} else if ( b.hasAttribute( 'data-gdel' ) ) {
 			e.preventDefault();
-			if ( window.confirm( 'Remove this group and its links?' ) ) {
+			if ( window.confirm( form.getAttribute( 'data-confirm-group' ) || 'Remove this group and its links?' ) ) {
 				group.remove();
 			}
 		} else if ( b.hasAttribute( 'data-up' ) && row.previousElementSibling ) {
@@ -82,7 +82,7 @@
 		} else if ( b.hasAttribute( 'data-gdown' ) && group.nextElementSibling ) {
 			e.preventDefault();
 			groupsBox.insertBefore( group.nextElementSibling, group );
-		} else if ( b.hasAttribute( 'data-wca-reset' ) && ! window.confirm( 'Reset every setting of the contact button to the defaults?' ) ) {
+		} else if ( b.hasAttribute( 'data-wca-reset' ) && ! window.confirm( b.getAttribute( 'data-wca-reset' ) || 'Reset every setting of the contact button to the defaults?' ) ) {
 			e.preventDefault();
 		}
 	} );

@@ -60,6 +60,7 @@ describe("124.6 the premium academy in App setup", () => {
   it("is offered to a Studio academy only: not to a regular academy, an academy of many teachers or another kind", async () => {
     const studio = await project("academy");
     // 130.17 130.18 Ufuq Academy's Signature looks too, first.
+    // 258 Never Bedo Pro, the Australian Dental Academy's own (review-258-fixes.test.ts).
     expect(projectTemplatesFor(studio).map((t) => t.id)).toEqual(["premium_academy_signature_a", "premium_academy_signature_b", "academy_premium"]);
     expect(projectTemplateOf(studio, "studio-academy_premium")?.id).toBe("academy_premium");
     expect(projectDesignId("academy_premium")).toBe("studio-academy_premium");
@@ -85,7 +86,9 @@ describe("124.6 the premium academy in App setup", () => {
     const after = (await store.getAppById(app.id))!;
     expect(after.design).toBe("academy_premium");
     expect(chosenProjectDesign(after)).toBe("studio-academy_premium");
-    expect(after.hostedSettings?.studioScreens).toEqual(ACADEMY_PROJECT.screens(appUrl()));
+    // 258 Its screens wait for the next publish.
+    expect(after.hostedSettings?.studioScreensPending).toEqual(ACADEMY_PROJECT.screens(appUrl()));
+    expect(after.hostedSettings?.studioScreens ?? null).toEqual(app.hostedSettings?.studioScreens ?? null);
     const draft = (await loadLayout(store, after, NOW)).draft;
     // As a project made from the template: its pages, tabs (the Blog from the sign-up website), bar and look.
     const made = await project("academy", TEMPLATE);

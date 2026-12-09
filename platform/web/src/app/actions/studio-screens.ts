@@ -13,7 +13,8 @@ import { isStudioDemo, STUDIO_DEMO_TYPES, type StudioDemoId } from "@/lib/demo/c
 import { demoStudioScreens } from "@/lib/demo/screens";
 import { appUrl } from "@/lib/env";
 import { refreshSitesSoon } from "@/lib/license/refresh-soon";
-import { parseStudioScreens, studioScreensOn, type StudioScreens } from "@/lib/studio/screens";
+import { TEMPLATES } from "@/lib/studio/sections";
+import { draftScreensOf, parseStudioScreens, studioScreensOn, withLiveScreens, type StudioScreens } from "@/lib/studio/screens";
 // 130.21 The system screens' premium look.
 import { parseSystemLook } from "@/lib/studio/premium-chrome";
 
@@ -43,7 +44,7 @@ export async function saveStudioScreensAction(_: FormState, formData: FormData):
     if (parsed.problems.length) return { message: parsed.problems[0], ok: false };
     screens = parsed.screens;
   }
-  const settings = { ...DEFAULT_HOSTED_SETTINGS, ...(app.hostedSettings ?? {}), studioScreens: screens };
+  const settings = withLiveScreens({ ...DEFAULT_HOSTED_SETTINGS, ...(app.hostedSettings ?? {}) }, screens);
   await (await getStore()).updateApp(app.id, { hostedSettings: settings }, new Date());
   await recordStaffChange(context, "Changed the sign-in screen and the account menu", { studioScreens: app.hostedSettings?.studioScreens ?? null }, { studioScreens: screens });
   // 121 A WordPress site gets them with its license status: it asks again now.
@@ -65,7 +66,7 @@ export async function applyDemoScreensAction(demo: string, look?: string | null)
   if (!app || !studioScreensOn(app) || !(STUDIO_DEMO_TYPES as readonly string[]).includes(demo) || !isStudioDemo(demo as StudioDemoId)) return { ok: false };
   // 130 Its Signature look's when the whole design was one of its looks (223 C, D, A or B; else the demo's, its main look).
   const screens = demoStudioScreens(demo as StudioDemoId, appUrl(), (SIGNATURE_LOOKS as readonly string[]).includes(look ?? "") ? (look as SignatureLook) : undefined);
-  const settings = { ...DEFAULT_HOSTED_SETTINGS, ...(app.hostedSettings ?? {}), studioScreens: screens };
+  const settings = withLiveScreens({ ...DEFAULT_HOSTED_SETTINGS, ...(app.hostedSettings ?? {}) }, screens);
   await (await getStore()).updateApp(app.id, { hostedSettings: settings }, new Date());
   await recordStaffChange(context, "Took the demo's sign-in screen and account menu", { studioScreens: app.hostedSettings?.studioScreens ?? null }, { studioScreens: screens });
   if (app.backend === "wordpress") refreshSitesSoon([app.id]);
@@ -79,7 +80,7 @@ export async function applyDemoScreensAction(demo: string, look?: string | null)
  * looks of its screens (Studio › Screens). Each is checked as on its own
  * page; one that can't be is left as it was. Returns what was saved.
  */
-export async function applyDesignLookAction(input: { primary?: string | null; screens?: unknown }): Promise<{ ok: boolean; primary?: string; screens?: StudioScreens }> {
+export async function applyDesignLookAction(input: { primary?: string | null; screens?: unknown; replace?: boolean }): Promise<{ ok: boolean; primary?: string; screens?: StudioScreens }> {
   const context = await clientFor("settings");
   if (!context || !mayUseDashboard(context)) return { ok: false };
   const app = context.app;
@@ -97,8 +98,10 @@ export async function applyDesignLookAction(input: { primary?: string | null; sc
       // 130.22 A whole design that brings only the system screens' look keeps the project's sign-in, menu and the rest;
       // 130.60 its course screens too (an academy's card and course page in the design's look).
       const only = Object.keys(parsed.screens).every((k) => k === "system" || k === "course_card" || k === "course_page");
-      const screens = only ? { ...(app.hostedSettings?.studioScreens ?? {}), ...parsed.screens } : parsed.screens;
-      update.hostedSettings = { ...DEFAULT_HOSTED_SETTINGS, ...(app.hostedSettings ?? {}), studioScreens: screens };
+      // 258 Never over a template's screens (Bedo Pro's): those go with the template.
+      const fromTemplate = TEMPLATES.some((t) => t.project && t.id === app.design);
+      const screens = only && !fromTemplate && !input.replace ? { ...(draftScreensOf(app) ?? {}), ...parsed.screens } : parsed.screens;
+      update.hostedSettings = withLiveScreens({ ...DEFAULT_HOSTED_SETTINGS, ...(app.hostedSettings ?? {}) }, screens);
       out.screens = screens;
     }
   }
@@ -126,12 +129,12 @@ export async function saveSystemLookAction(input: { look: string | null }): Prom
   if (!context || !mayUseDashboard(context)) return { ok: false };
   const app = context.app;
   if (!app || !studioScreensOn(app)) return { ok: false };
-  const saved = app.hostedSettings?.studioScreens ?? {};
+  const saved = draftScreensOf(app) ?? {};
   const { system: was, ...rest } = saved;
   const next = input.look === null ? null : parseSystemLook({ ...(was ?? {}), look: input.look }, []);
   if (input.look !== null && !next) return { ok: false };
   const screens: StudioScreens = next ? { ...rest, system: next } : rest;
-  const settings = { ...DEFAULT_HOSTED_SETTINGS, ...(app.hostedSettings ?? {}), studioScreens: screens };
+  const settings = withLiveScreens({ ...DEFAULT_HOSTED_SETTINGS, ...(app.hostedSettings ?? {}) }, screens);
   await (await getStore()).updateApp(app.id, { hostedSettings: settings }, new Date());
   await recordStaffChange(context, "Changed the system screens' look", { studioScreens: app.hostedSettings?.studioScreens ?? null }, { studioScreens: screens });
   if (app.backend === "wordpress") refreshSitesSoon([app.id]);

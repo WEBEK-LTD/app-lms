@@ -199,7 +199,7 @@ describe("32 search engines", () => {
   it("list every public page in the sitemap, and nothing private", () => {
     const entries = sitemapEntries(BASE, { "/terms": "15 October 2026", "/privacy": "not a date" });
     const urls = entries.map((e) => e.url);
-    for (const path of ["", "/solutions", "/features", "/integrations", "/how-it-works", "/pricing", "/yallapp-studio", "/demo", "/demo/studio", "/docs", "/developers", "/faq", "/contact", "/terms", "/privacy", "/refund", "/delete-account", "/black-friday", "/yallapp-community", "/yallapp-courier"]) {
+    for (const path of ["", "/solutions", "/features", "/integrations", "/how-it-works", "/pricing", "/yallapp-studio", "/demo", "/demo/studio", "/docs", "/developers", "/faq", "/contact", "/terms", "/privacy", "/refund", "/delete-account", "/black-friday", "/new-year", "/yallapp-community", "/yallapp-courier"]) {
       expect(urls).toContain(`${BASE}${path}`);
     }
     for (const s of ALL_SOLUTIONS) expect(urls).toContain(`${BASE}/solutions/${s.id}`);
@@ -207,7 +207,8 @@ describe("32 search engines", () => {
     for (const id of STORY_IDS) expect(urls).toContain(`${BASE}${storyPath(id)}`);
     // 106.13 With /templates (its templates come from the store: tests/unit/studio-market-public.test.ts).
     expect(urls).toContain(`${BASE}/templates`);
-    expect(urls).toHaveLength(22 + compareParams().length + ALL_SOLUTIONS.length + DOCS.length + STORY_IDS.length);
+    // 253 With New Year's page.
+    expect(urls).toHaveLength(23 + compareParams().length + ALL_SOLUTIONS.length + DOCS.length + STORY_IDS.length);
     expect(new Set(urls).size).toBe(urls.length);
     for (const url of urls) {
       expect(url.startsWith(BASE)).toBe(true);
@@ -551,10 +552,11 @@ describe("67 Google: the favicon, and every public page indexed", () => {
     }
     const robotsSources = async () =>
       (await nextConfig.headers!()).filter((rule) => rule.headers.some((h) => h.key.toLowerCase() === "x-robots-tag")).map((rule) => rule.source);
+    // Only the app previews (mobile/'s, and 257 each custom app's for Studio) stay out of search engines in production.
     process.env.CONTEXT = "production";
-    expect(await robotsSources()).toEqual(["/preview-app/:path*"]);
+    expect(await robotsSources()).toEqual(["/custom-apps/:slug/preview/:path*", "/preview-app/:path*"]);
     process.env.CONTEXT = "deploy-preview";
-    expect(await robotsSources()).toEqual(["/preview-app/:path*", "/:path*"]);
+    expect(await robotsSources()).toEqual(["/custom-apps/:slug/preview/:path*", "/preview-app/:path*", "/:path*"]);
     // The root layout and the Arabic and Turkish one never say noindex.
     expect(readFileSync(path.join(APP, "layout.tsx"), "utf8")).not.toMatch(/robots/);
     expect(readFileSync(path.join(APP, "[lang]/layout.tsx"), "utf8")).not.toMatch(/robots/);

@@ -14,6 +14,8 @@ import { PROVIDER_NAME } from "../payments/provider";
 import { planReceiptPdf, receiptAttachment } from "../receipts/service";
 import type { PlanPayment } from "../data/types";
 import { isLifetimeEnd, periodOfMonths } from "./periods";
+import { notifyWebsiteOwed } from "../occasions/websites";
+import { afterPaidForContract } from "../contracts/auto-env";
 
 /** 133 A plan payment's period, in the email's language: "6 months", "Lifetime". */
 const EMAIL_PERIOD = { "1": "addons.email.p1", "6": "addons.email.p6", "12": "addons.email.p12", "24": "addons.email.p24", "36": "addons.email.p36", lifetime: "addons.email.lifetime" } as const;
@@ -71,4 +73,8 @@ export async function sendPlanPaidMail(store: DataStore, client: Client, outcome
         )
       : sendTemplate("plan_renewed", user.email, { name: user.name, app_name: appName, plan, active_until: until, dashboard_url: dashboard, payment_line }, { lang, attachments })
   ).catch((error: unknown) => console.error("[mail] payment email failed", error));
+  // 253 A New Year code on it: the team is told a website is owed (Admin › Occasions lists them).
+  await notifyWebsiteOwed(store, client, outcome.payment).catch((error: unknown) => console.error("[occasions] website owed notice failed", error));
+  // 254 The account's automatic contract: made at the first paid plan, a new version when its services change (never fails the payment).
+  await afterPaidForContract(store, client.id);
 }

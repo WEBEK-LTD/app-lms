@@ -13490,4 +13490,110 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String learningNextShort(String title) {
+    return 'التالي · $title';
+  }
+
+  @override
+  String learningDoneOf(int done, int total) {
+    return '$done من $total مكتمل';
+  }
+
+  @override
+  String get learningResumeShort => 'متابعة';
+
+  @override
+  String mastheadMorning(String name) {
+    return 'صباح الخير، $name';
+  }
+
+  @override
+  String mastheadAfternoon(String name) {
+    return 'مساء الخير، $name';
+  }
+
+  @override
+  String mastheadEvening(String name) {
+    return 'مساء الخير، $name';
+  }
+
+  @override
+  String get mastheadWelcome => 'أهلًا بك';
+
+  @override
+  String get bandShow => 'إظهار';
+
+  @override
+  String get bandHide => 'إخفاء';
+
+  @override
+  String get bandForgot => 'نسيت كلمة المرور؟';
+
+  @override
+  String get bandCreate => 'إنشاء حساب';
+
+  @override
+  String get sheetSearch => 'ابحث في الدورات';
+
+  @override
+  String get sheetMostChosen => 'الأكثر اختيارًا';
+
+  @override
+  String get sheetLength => 'المدة';
+
+  @override
+  String get sheetLessons => 'الدروس';
+
+  @override
+  String get sheetRating => 'التقييم';
+
+  @override
+  String get ledgerCertificates => 'الشهادات';
+
+  @override
+  String get ledgerInThisLesson => 'في هذا الدرس';
+
+  @override
+  String get ledgerMarkDone => 'تحديد كمكتمل';
+
+  @override
+  String get notesNew => 'جديد';
+
+  @override
+  String get notesEarlier => 'سابقًا';
+
+  @override
+  String get settingsAuto => 'تلقائي';
+
+  @override
+  String get searchRecent => 'الأخيرة';
+
+  @override
+  String get searchTry => 'جرّب';
+
+  @override
+  String get searchClear => 'مسح البحث';
+
+  @override
+  String get searchNothing => 'لا توجد نتائج';
+
+  @override
+  String get searchNothingLine => 'جرّب كلمة أخرى أو موضوعًا آخر.';
+
+  @override
+  String searchResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دورة',
+      many: '$count دورة',
+      few: '$count دورات',
+      two: 'دورتان',
+      one: 'دورة واحدة',
+      zero: 'لا دورات',
+    );
+    return '$_temp0';
+  }
 }

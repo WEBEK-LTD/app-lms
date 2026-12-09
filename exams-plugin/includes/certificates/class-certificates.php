@@ -329,7 +329,7 @@ final class Certificates {
 	}
 
 	/** A new code (standalone): Settings › Certificates › Code format. */
-	private static function new_code( $exam_id ) {
+	public static function new_code( $exam_id ) {
 		$fmt = trim( (string) Settings::get( 'certificate_code_format', 'YE-{year}-{number}' ) );
 		$fmt = '' !== $fmt ? $fmt : 'YE-{year}-{number}';
 		$n   = (int) get_option( 'yalla_exams_cert_counter', 0 ) + 1;

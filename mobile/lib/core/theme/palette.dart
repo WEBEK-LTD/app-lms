@@ -55,6 +55,9 @@ class AppPalette extends ThemeExtension<AppPalette> {
     Color? secondary,
     Color? darkBackground,
     Color? darkSurface,
+    Color? lightBackground,
+    Color? lightSurface,
+    Color? lightLink,
   }) {
     var palette = AppPalette._base(
       primary: primary,
@@ -72,7 +75,18 @@ class AppPalette extends ThemeExtension<AppPalette> {
             ),
       );
     }
-    return secondary == null ? palette : palette._withAccent(secondary);
+    // 258 B A look's own day: its background and cards, the lines, tracks
+    // and fields mixed from them and its main colour.
+    if (brightness == Brightness.light && lightBackground != null) {
+      palette = palette._withDay(lightBackground, lightSurface ?? Colors.white);
+    }
+    palette = secondary == null ? palette : palette._withAccent(secondary);
+    // 258 B Its own link colour by day, over the second colour's.
+    return brightness == Brightness.light &&
+            lightBackground != null &&
+            lightLink != null
+        ? palette._withLink(lightLink)
+        : palette;
   }
 
   factory AppPalette._base({
@@ -213,6 +227,78 @@ class AppPalette extends ThemeExtension<AppPalette> {
       placeholders: placeholders,
     );
   }
+
+  /// 258 B This light palette on [background] and [surface]: the muted
+  /// surfaces, lines and fields mixed from them with a touch of the main
+  /// colour (a dark main colour, Bedo Pro's navy, its quieter words too).
+  AppPalette _withDay(Color background, Color surface) {
+    Color tint(double a, Color under) =>
+        Color.alphaBlend(primary.withValues(alpha: a), under);
+    final inked = primary.computeLuminance() < 0.08;
+    return AppPalette(
+      brightness: brightness,
+      primary: primary,
+      onPrimary: onPrimary,
+      primarySoft: primarySoft,
+      onPrimarySoft: onPrimarySoft,
+      onPrimaryMuted: onPrimaryMuted,
+      primaryTrack: tint(0.12, surface),
+      background: background,
+      surface: surface,
+      surfaceMuted: tint(0.03, surface),
+      segment: tint(0.035, background),
+      border: tint(0.1, surface),
+      divider: tint(0.07, surface),
+      inputBorder: tint(0.16, surface),
+      text: inked ? primary : text,
+      textBody: inked ? tint(0.9, surface) : textBody,
+      textSecondary: inked ? tint(0.7, surface) : textSecondary,
+      textTertiary: inked ? tint(0.48, surface) : textTertiary,
+      accent: accent,
+      accentSoft: accentSoft,
+      link: link,
+      success: success,
+      successSoft: successSoft,
+      danger: danger,
+      star: star,
+      timerSoft: timerSoft,
+      onTimerSoft: onTimerSoft,
+      inlineCode: tint(0.05, surface),
+      placeholders: placeholders,
+    );
+  }
+
+  AppPalette _withLink(Color colour) => AppPalette(
+    brightness: brightness,
+    primary: primary,
+    onPrimary: onPrimary,
+    primarySoft: primarySoft,
+    onPrimarySoft: onPrimarySoft,
+    onPrimaryMuted: onPrimaryMuted,
+    primaryTrack: primaryTrack,
+    background: background,
+    surface: surface,
+    surfaceMuted: surfaceMuted,
+    segment: segment,
+    border: border,
+    divider: divider,
+    inputBorder: inputBorder,
+    text: text,
+    textBody: textBody,
+    textSecondary: textSecondary,
+    textTertiary: textTertiary,
+    accent: accent,
+    accentSoft: accentSoft,
+    link: colour,
+    success: success,
+    successSoft: successSoft,
+    danger: danger,
+    star: star,
+    timerSoft: timerSoft,
+    onTimerSoft: onTimerSoft,
+    inlineCode: inlineCode,
+    placeholders: placeholders,
+  );
 
   AppPalette _withAccent(Color secondary) {
     final soft = Color.alphaBlend(

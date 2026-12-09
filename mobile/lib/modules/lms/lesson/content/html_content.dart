@@ -23,7 +23,15 @@ class HtmlContent extends ConsumerStatefulWidget {
     this.embeds = const [],
     this.title = '',
     this.embedHeight,
+    this.color,
+    this.lightHeadings = false,
   });
+
+  /// 258 C The headings larger and in a regular weight (the ledger lesson).
+  final bool lightHeadings;
+
+  /// 258 B The words' colour; null, the page's body text.
+  final Color? color;
 
   final String html;
   final List<Embed> embeds;
@@ -83,7 +91,11 @@ class _HtmlContentState extends ConsumerState<HtmlContent> {
   Widget _html(BuildContext context, AppPalette p, bool highlight) {
     return HtmlWidget(
       _prepared,
-      textStyle: TextStyle(fontSize: 15, height: 1.7, color: p.textBody),
+      textStyle: TextStyle(
+        fontSize: 15,
+        height: 1.7,
+        color: widget.color ?? p.textBody,
+      ),
       // 242 A link in an article or a lesson: one to the app's site opens
       // natively (its screen, `GET /links/resolve`); a phone, email or text
       // link opens as one; any other address is blocked.
@@ -101,18 +113,18 @@ class _HtmlContentState extends ConsumerState<HtmlContent> {
         },
         'a' => {'color': _css(p.link)},
         'h1' => {
-          'font-size': '22px',
-          'font-weight': '700',
+          'font-size': widget.lightHeadings ? '24px' : '22px',
+          'font-weight': widget.lightHeadings ? '500' : '700',
           'color': _css(p.text),
         },
         'h2' => {
-          'font-size': '17px',
-          'font-weight': '700',
+          'font-size': widget.lightHeadings ? '21px' : '17px',
+          'font-weight': widget.lightHeadings ? '500' : '700',
           'color': _css(p.text),
         },
         'h3' => {
-          'font-size': '16px',
-          'font-weight': '700',
+          'font-size': widget.lightHeadings ? '20px' : '16px',
+          'font-weight': widget.lightHeadings ? '500' : '700',
           'color': _css(p.text),
         },
         'blockquote' => {

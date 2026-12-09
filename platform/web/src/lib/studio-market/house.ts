@@ -1,3 +1,4 @@
+import { withProjectLook } from "../fonts/look";
 import { createHash } from "node:crypto";
 import { messagesFor } from "@/i18n";
 import { KINDS } from "../app/kinds";
@@ -163,7 +164,7 @@ export function houseProject(demo: StudioDemoId, look: SignatureLook, platform: 
  * colour by night the look doesn't have, the app doesn't keep either: a new
  * project from the look has none.
  */
-export type TemplateLook = Partial<Pick<Appearance, "template" | "font" | "font_family" | "arabic_font" | "secondary_color" | "corners" | "cards" | "dark_background" | "dark_surface">>;
+export type TemplateLook = Partial<Pick<Appearance, "template" | "font" | "font_family" | "arabic_font" | "secondary_color" | "corners" | "cards" | "dark_background" | "dark_surface" | "light_background" | "light_surface" | "light_link">>;
 
 export interface TemplateLookFile {
   format: "yallapp-template-look";
@@ -189,12 +190,11 @@ export async function readTemplateLook(blobs: BlobStore, version: Pick<MarketTem
 
 /** The look over the appearance the design made: the look's own, and none of the free fonts or night colours it doesn't have. */
 export function withTemplateLook(appearance: Appearance, look: TemplateLook): Appearance {
-  const { font_family: _font, arabic_font: _arabic, dark_background: _night, dark_surface: _surface, ...rest } = appearance;
+  // 258 And none of the day colours it doesn't have.
+  const { font_family: _font, arabic_font: _arabic, ...rest } = appearance;
   void _font;
   void _arabic;
-  void _night;
-  void _surface;
-  return { ...rest, ...look };
+  return { ...withProjectLook(rest, {}), ...look };
 }
 
 /** The look's project as a design file and its look; null when it doesn't pass the page checker (the tests keep every look passing). */
@@ -215,6 +215,9 @@ export function houseDesign(demo: StudioDemoId, look: SignatureLook, platform: s
       cards: a.cards,
       ...(a.dark_background ? { dark_background: a.dark_background } : {}),
       ...(a.dark_surface ? { dark_surface: a.dark_surface } : {}),
+      ...(a.light_background ? { light_background: a.light_background } : {}),
+      ...(a.light_surface ? { light_surface: a.light_surface } : {}),
+      ...(a.light_link ? { light_link: a.light_link } : {}),
     },
   };
 }

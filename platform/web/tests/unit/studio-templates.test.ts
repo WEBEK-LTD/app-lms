@@ -31,6 +31,7 @@ describe("103R.7 Studio's templates and sections for each project type", () => {
     expect(ownTemplates(kindOf("restaurant")).map((t) => t.id)).toEqual(["menu", "brand", "contact", "blank"]);
     // 123 The premium academy first, then the courses.
     // 130.17 130.18 Ufuq Academy's Signature looks first (the premium academy demo's, offered to every academy), then the premium academy.
+    // 258 Bedo Pro, the Australian Dental Academy's own, only on its site (review-258-fixes.test.ts).
     expect(templatesFor(kindOf("academy")).map((t) => t.id).slice(0, 4)).toEqual(["premium_academy_signature_a", "premium_academy_signature_b", "academy_premium", "courses"]);
     expect(ownTemplates(kindOf("bookings"))[0]!.id).toBe("services");
     expect(ownTemplates(kindOf("clinic"))[0]!.id).toBe("services");

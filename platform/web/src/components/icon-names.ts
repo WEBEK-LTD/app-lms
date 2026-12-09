@@ -293,6 +293,8 @@ export const ICON_NAMES = [
   "barcode_scanner",
   // 130.13–130.18 The school's and the academies' Signature looks: a link's arrow, the live tab.
   "north_east",
+  // 258 Bedo Pro's program tiles.
+  "arrow_outward",
   "sensors",
   // 179 Nakhla's forms to sign (its call to action's lead).
   "signature",
@@ -360,6 +362,9 @@ export const ICON_NAMES = [
   "nightlife",
   "wb_twilight",
   "format_list_bulleted",
+  // 258 C
+  "contrast",
+  "shield_lock",
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

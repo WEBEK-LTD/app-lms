@@ -97,7 +97,19 @@ export const AUDIT_ACTIONS = {
   "contract.cancel": "Contract cancelled",
   "contract.template": "Contract template saved",
   "contract.party": "Yallapp's contract details saved",
+  // 254 Automatic contracts
+  "contract.auto_retry": "Automatic contract tried again",
+  "contract.auto_note": "Automatic contract's note saved (a new version sent)",
+  "contract.subscribers": "Contracts sent to current subscribers without one",
   "switches.save": "Switches changed",
+  // 255 Custom apps and who may use them.
+  "custom_app.add": "Custom app added",
+  "custom_app.edit": "Custom app changed",
+  "custom_app.assign": "Custom app assigned",
+  "custom_app.unassign": "Custom app assignment removed",
+  "custom_app.kit": "Custom app store kit changed",
+  "custom_app.look": "Custom app changed in Studio",
+  "custom_app.look_reset": "Custom app's Studio changes reset",
   "team.invite": "Team member invited",
   "team.role": "Team role changed",
   "team.remove": "Team member removed",
@@ -121,6 +133,8 @@ export const AUDIT_ACTIONS = {
   "occasion.create": "Occasion created",
   "occasion.update": "Occasion saved",
   "occasion.next_year": "Occasion run again next year",
+  // 253 Where the team is with a New Year buyer's website.
+  "occasion.website": "Occasion website status changed",
   "occasion.delete": "Occasion deleted",
   "announcement.create": "Announcement created",
   "announcement.update": "Announcement saved",
@@ -220,6 +234,8 @@ export const AUDIT_TARGETS = {
   setting: "Platform setting",
   plan: "Plan",
   switches: "Switches",
+  // 255
+  custom_app: "Custom app",
   admin: "Team member",
   content: "Website content",
   email_template: "Email template",

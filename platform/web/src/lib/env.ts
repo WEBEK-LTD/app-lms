@@ -554,3 +554,15 @@ export function ownerPushCaptureDir(): string | undefined {
   const dir = read("YALLAPP_OWNER_PUSH_DIR");
   return dir && !isNetlify() ? dir : undefined;
 }
+
+/**
+ * 254 How long a change to an account's services waits before its
+ * automatic contract is brought up to date, so changes in a row make one
+ * version: CONTRACT_SYNC_DEBOUNCE_MINUTES, 0 to 1440, 10 by default (the
+ * end-to-end tests use 0: at once).
+ */
+export function contractSyncDebounceMinutes(): number {
+  const raw = process.env.CONTRACT_SYNC_DEBOUNCE_MINUTES;
+  const n = raw === undefined || raw === "" ? 10 : Number(raw);
+  return Number.isInteger(n) && n >= 0 && n <= 1440 ? n : 10;
+}

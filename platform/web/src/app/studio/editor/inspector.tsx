@@ -837,12 +837,8 @@ function DesignTab(props: Props & { node: StudioNode }) {
         <div className="flex flex-col gap-2">
           <Heading>{t("studio.picture")}</Heading>
           <div className="flex items-center gap-2">
+            {/* 258 An Image always has its picture: replaced here, or the element deleted. */}
             <MediaPicker kind="image" share library onPick={(url) => onChange({ image_url: url })} label={t("studio.choosePicture")} />
-            {node.image_url ? (
-              <button type="button" onClick={() => onChange({ image_url: null })} className="rounded-md bg-white px-2 py-0.5" style={{ border: "1px solid var(--sf-line)" }}>
-                {t("studio.removePicture")}
-              </button>
-            ) : null}
           </div>
           <Segments label={t("studio.fit")} value={node.fit ?? "cover"} onChange={(fit) => onChange({ fit })} options={[{ value: "cover", label: t("studio.fitCover") }, { value: "contain", label: t("studio.fitContain") }]} />
         </div>
@@ -851,6 +847,8 @@ function DesignTab(props: Props & { node: StudioNode }) {
         <div className="flex flex-col gap-2">
           <IconPicker id={`icon-${node.id}`} label={t("studio.icon")} value={node.icon ?? null} optional={node.type !== "icon"} onChange={(icon) => onChange({ icon: icon ?? undefined })} />
           {node.icon && node.type !== "live_status" ? <RangeField label={t("studio.iconSize")} value={node.icon_size ?? 24} min={12} max={96} step={2} unit="px" fallback={24} presets={[{ value: 16 }, { value: 24 }, { value: 32 }, { value: 48 }]} onChange={(icon_size) => onChange({ icon_size })} /> : null}
+          {/* 258 An arrow that points onwards, turned round right to left. */}
+          {node.type === "icon" ? <Check label={t("studio.iconMirror")} checked={Boolean(node.mirror)} onChange={(on) => onChange({ mirror: on || undefined })} /> : null}
           {node.type === "button" && node.icon ? (
             <Segments label={t("studio.icon")} value={node.icon_position ?? "end"} onChange={(icon_position) => onChange({ icon_position })} options={[{ value: "start", label: t("studio.iconStart") }, { value: "end", label: t("studio.iconEnd") }]} />
           ) : null}
@@ -905,7 +903,7 @@ function DesignTab(props: Props & { node: StudioNode }) {
         </div>
       ) : null}
       {node.type === "market" ? <MarketControls node={node} onChange={onChange} /> : null}
-      {node.type === "learning" ? <LearningControls node={node} onChange={onChange} /> : null}
+      {node.type === "learning" ? <LearningControls node={node} onChange={onChange} lang={props.lang} defaultLang={props.defaultLang} /> : null}
       {node.type === "live_status" ? <LiveStatusControls node={node} onChange={onChange} /> : null}
       {node.type === "photo_hero" || node.type === "map_header" ? <CoverControls node={node} onChange={onChange} /> : null}
       {/* 128 The shade over a photo hero's photo, as over any picture. */}
@@ -1233,6 +1231,7 @@ function DesignTab(props: Props & { node: StudioNode }) {
             { value: "light", label: t("studio.shadowLight") },
             { value: "medium", label: t("studio.shadowMedium") },
             { value: "strong", label: t("studio.shadowStrong") },
+            { value: "soft", label: t("studio.shadowSoft") },
           ]}
         />
       </div>
@@ -1670,6 +1669,10 @@ function DataTab(props: Props & { node: StudioNode }) {
               {/* 131 A product's sale: the share off, and its price before it. */}
               <option value="sale">{t("studio.bindSale")}</option>
               <option value="was_price">{t("studio.bindWasPrice")}</option>
+              {/* 258 B A course's category, and shown only when the student is enrolled. */}
+              <option value="tag">{t("studio.bindTag")}</option>
+              <option value="enrolled">{t("studio.bindEnrolled")}</option>
+              <option value="line">{t("studio.bindLine")}</option>
             </>
           )}
         </select>
@@ -1832,7 +1835,7 @@ function TabsPanel(props: Props) {
               </div>
               <label className="flex flex-col gap-1">
                 <span style={{ color: "var(--sf-muted)" }}>{t("studio.tabName")}</span>
-                <input value={labelOf(tab)} placeholder={other ? tab.label : undefined} maxLength={24} onChange={(e) => setLabel(i, e.target.value)} className={field} style={line} dir={props.lang === "ar" ? "rtl" : undefined} />
+                <input value={labelOf(tab)} placeholder={other ? tab.label : undefined} maxLength={20} onChange={(e) => setLabel(i, e.target.value)} className={field} style={line} dir={isRtl(props.lang) ? "rtl" : undefined} />
               </label>
               <IconPicker id={`tab-${tab.id}-icon`} label={t("studio.tabIcon")} value={tab.icon} onChange={(icon) => setTab(i, { icon: icon ?? tab.icon })} />
               <OwnIcon
@@ -1881,6 +1884,8 @@ function TabsPanel(props: Props) {
             { label: t("studio.background"), value: style.background, onChange: (background) => setStyle({ background }) },
             { label: t("studio.tabActive"), value: style.active, onChange: (active) => setStyle({ active }) },
             { label: t("studio.tabInactive"), value: style.inactive, onChange: (inactive) => setStyle({ inactive }) },
+            // 258 The ledger's line over the open tab.
+            ...(style.design === "ledger" ? [{ label: t("studio.tabIndicator"), value: style.indicator, onChange: (indicator: string | null) => setStyle({ indicator }) }] : []),
           ]}
         />
         <details>
@@ -1892,6 +1897,7 @@ function TabsPanel(props: Props) {
                 { label: t("studio.background"), value: style.dark_background, onChange: (dark_background) => setStyle({ dark_background }) },
                 { label: t("studio.tabActive"), value: style.dark_active, onChange: (dark_active) => setStyle({ dark_active }) },
                 { label: t("studio.tabInactive"), value: style.dark_inactive, onChange: (dark_inactive) => setStyle({ dark_inactive }) },
+                ...(style.design === "ledger" ? [{ label: t("studio.tabIndicator"), value: style.dark_indicator, onChange: (dark_indicator: string | null) => setStyle({ dark_indicator }) }] : []),
               ]}
             />
             <p className="m-0 text-xs" style={{ color: "var(--sf-muted)" }}>
@@ -2056,10 +2062,54 @@ function PagePanel(props: Props) {
 
 /** 115.14 A marketplace section: which one, and for the places, how many, which and in what order. */
 /** 123 Which of the student's cards a `learning` element is. */
-function LearningControls({ node, onChange }: { node: StudioNode; onChange: (patch: Partial<StudioNode>) => void }) {
+function LearningControls({ node, onChange, lang, defaultLang }: { node: StudioNode; onChange: (patch: Partial<StudioNode>) => void; lang: LanguageCode; defaultLang: LanguageCode }) {
   const t = useDashT();
   type Learning = NonNullable<StudioNode["learning"]>;
   const style = node.learning?.style ?? "card";
+  // 258 The plate's kicker and button, in the language being edited; its colours.
+  const panel = style === "panel" && (node.learning?.section === "continue" || node.learning?.section === "live");
+  const setColour = (key: "accent" | "dark_accent" | "tint" | "dark_tint" | "idle" | "dark_idle", value: string | undefined) => {
+    const next: Learning = { ...(node.learning ?? { section: "continue" }) };
+    if (value) next[key] = value;
+    else delete next[key];
+    onChange({ learning: next });
+  };
+  const colour = (label: string, key: "accent" | "dark_accent" | "tint" | "dark_tint" | "idle" | "dark_idle") => (
+    <label key={key} className="flex items-center justify-between gap-2">
+      <span>{label}</span>
+      <span className="flex items-center gap-1">
+        <input type="color" value={node.learning?.[key] ?? "#D4202B"} onChange={(e) => setColour(key, e.target.value.toUpperCase())} className="h-7 w-10 cursor-pointer rounded-md bg-white p-0.5" style={{ border: "1px solid var(--sf-line)" }} />
+        {node.learning?.[key] ? (
+          <button type="button" onClick={() => setColour(key, undefined)} className="rounded-md bg-white px-2 py-0.5 text-xs" style={{ border: "1px solid var(--sf-line)" }}>
+            {t("studio.liveLookAccentReset")}
+          </button>
+        ) : null}
+      </span>
+    </label>
+  );
+  const panelControls = panel ? (
+    <div className="flex flex-col gap-2" data-learning-panel-controls="">
+      <label className="flex flex-col gap-1 font-bold">
+        {t("studio.learningPanelKicker")}
+        <input value={titleOf(node, lang, defaultLang)} maxLength={120} onChange={(e) => onChange(withTitle(node, e.target.value, lang, defaultLang))} placeholder={lang === defaultLang ? undefined : (node.title ?? "")} className="h-9 rounded-lg px-2.5 font-normal" style={{ border: "1px solid var(--sf-line)" }} />
+      </label>
+      {node.learning?.section === "continue" ? (
+        <label className="flex flex-col gap-1 font-bold">
+          {t("studio.learningPanelButton")}
+          <input value={textOf(node, lang, defaultLang)} maxLength={60} onChange={(e) => onChange(withText(node, e.target.value, lang, defaultLang))} placeholder={lang === defaultLang ? undefined : (node.text ?? "")} className="h-9 rounded-lg px-2.5 font-normal" style={{ border: "1px solid var(--sf-line)" }} />
+        </label>
+      ) : null}
+      {colour(t("studio.learningPanelAccent"), "accent")}
+      {colour(t("studio.learningPanelDarkAccent"), "dark_accent")}
+      {node.learning?.section === "live" ? colour(t("studio.learningPanelTint"), "tint") : null}
+      {node.learning?.section === "live" ? colour(t("studio.learningPanelDarkTint"), "dark_tint") : null}
+      {node.learning?.section === "live" ? colour(t("studio.learningPanelIdle"), "idle") : null}
+      {node.learning?.section === "live" ? colour(t("studio.learningPanelDarkIdle"), "dark_idle") : null}
+      <span className="text-xs font-normal" style={{ color: "var(--sf-muted)" }}>
+        {t("studio.learningPanelHint")}
+      </span>
+    </div>
+  ) : null;
   return (
     <div className="flex flex-col gap-3">
       <label className="flex flex-col gap-1 font-bold">
@@ -2123,6 +2173,7 @@ function LearningControls({ node, onChange }: { node: StudioNode; onChange: (pat
           </select>
         </label>
       ) : null}
+      {panelControls}
     </div>
   );
 }

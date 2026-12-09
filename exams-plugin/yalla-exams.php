@@ -3,7 +3,7 @@
  * Plugin Name:       Yalla Exams
  * Plugin URI:        https://yallapp.com.tr
  * Description:       Exams, quizzes and tests: a question bank, a full exam builder, timed exams, grading, results, certificates and reports. Works on its own and inside Yalla LMS. Activated with a code from your Yallapp dashboard.
- * Version:           1.0.3
+ * Version:           1.0.4
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Yallapp
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'YALLA_EXAMS_VERSION', '1.0.3' );
+define( 'YALLA_EXAMS_VERSION', '1.0.4' );
 define( 'YALLA_EXAMS_DB_VERSION', 1 );
 define( 'YALLA_EXAMS_FILE', __FILE__ );
 define( 'YALLA_EXAMS_DIR', plugin_dir_path( __FILE__ ) );

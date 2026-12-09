@@ -44,6 +44,17 @@ PY
 }
 result '{"ios":"failed"}' '[]' "The iOS app couldn't be built."
 
+# The Flutter project: mobile/, or the custom app the queue names (CUSTOM_APP, set by the
+# admin in Admin › Custom apps; app_code.py). Without one, mobile/ exactly as before.
+if [ -n "${CUSTOM_APP:-}" ]; then
+	MOBILE="$ROOT/$(python3 "$SCRIPTS/app_code.py" dir "$CUSTOM_APP")"
+	if ! python3 "$SCRIPTS/app_code.py" env "$CUSTOM_APP" | grep -q '^platforms=.*ios'; then
+		result '{"ios":"skipped","upload_testflight":"skipped","app_review":"skipped"}' '[]' "This app's own design has no iOS app."
+		platform status "$BUILD_ID" '{"stages":{"ios":"skipped","upload_testflight":"skipped","app_review":"skipped"}}'
+		exit 0
+	fi
+fi
+
 platform secrets "$BUILD_ID" "$WORK/secrets.json"
 # 87.3 The commit the app is built from, kept on the build so it can be rebuilt as it was.
 COMMIT=$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || true)

@@ -14485,5 +14485,150 @@
         "type": "int"
       }
     }
+  },
+  "learningNextShort": "Next · {title}",
+  "@learningNextShort": {
+    "description": "258 The course on its plate: the next lesson.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "learningDoneOf": "{done} of {total} done",
+  "@learningDoneOf": {
+    "description": "258 The course on its plate: how many of its lessons are done.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "learningResumeShort": "Resume",
+  "@learningResumeShort": {
+    "description": "258 The course on its plate: its button, when the element has no words of its own."
+  },
+  "mastheadMorning": "Good morning, {name}",
+  "@mastheadMorning": {
+    "description": "258 The masthead header before noon.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mastheadAfternoon": "Good afternoon, {name}",
+  "@mastheadAfternoon": {
+    "description": "258 The masthead header from noon to six.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mastheadEvening": "Good evening, {name}",
+  "@mastheadEvening": {
+    "description": "258 The masthead header from six.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mastheadWelcome": "Welcome",
+  "@mastheadWelcome": {
+    "description": "258 The masthead header for someone without a first name."
+  },
+  "bandShow": "Show",
+  "@bandShow": {
+    "description": "258 The band sign-in: shows the password typed."
+  },
+  "bandHide": "Hide",
+  "@bandHide": {
+    "description": "258 The band sign-in: hides the password again."
+  },
+  "bandForgot": "Forgot password?",
+  "@bandForgot": {
+    "description": "258 The band sign-in: the link to set a new password."
+  },
+  "bandCreate": "Create account",
+  "@bandCreate": {
+    "description": "258 The band sign-in: the button to make a new account."
+  },
+  "sheetSearch": "Search courses",
+  "@sheetSearch": {
+    "description": "258 B The contact sheet catalog: the search line's hint."
+  },
+  "sheetMostChosen": "Most chosen",
+  "@sheetMostChosen": {
+    "description": "258 B The contact sheet catalog: the lead course's kicker when it is one of the academy's three with the most students."
+  },
+  "sheetLength": "Length",
+  "@sheetLength": {
+    "description": "258 B The course page's sheet: the label under its length."
+  },
+  "sheetLessons": "Lessons",
+  "@sheetLessons": {
+    "description": "258 B The course page's sheet: the label under its number of lessons."
+  },
+  "sheetRating": "Rating",
+  "@sheetRating": {
+    "description": "258 B The course page's sheet: the label under its rating."
+  },
+  "ledgerCertificates": "Certificates",
+  "@ledgerCertificates": {
+    "description": "258 C The ledger account top: the tile with how many certificates the student has."
+  },
+  "ledgerInThisLesson": "In this lesson",
+  "@ledgerInThisLesson": {
+    "description": "258 B The ledger lesson: the small line over the lesson's name."
+  },
+  "ledgerMarkDone": "Mark as done",
+  "@ledgerMarkDone": {
+    "description": "258 B The ledger lesson: the outlined button that marks the lesson done."
+  },
+  "notesNew": "New",
+  "@notesNew": {
+    "description": "258 C The grouped notifications' heading over the unread ones."
+  },
+  "notesEarlier": "Earlier",
+  "@notesEarlier": {
+    "description": "258 C The grouped notifications' heading over the read ones."
+  },
+  "settingsAuto": "Auto",
+  "@settingsAuto": {
+    "description": "258 C Settings' cards: the look that follows the phone."
+  },
+  "searchRecent": "Recent",
+  "@searchRecent": {
+    "description": "258 C The search page: what the student searched lately."
+  },
+  "searchTry": "Try",
+  "@searchTry": {
+    "description": "258 C The search page: the owner's words to try."
+  },
+  "searchClear": "Clear search",
+  "@searchClear": {
+    "description": "258 C The search page: empties the line."
+  },
+  "searchNothing": "Nothing found",
+  "@searchNothing": {
+    "description": "258 C The search page with no course found."
+  },
+  "searchNothingLine": "Try another word, or a subject below.",
+  "@searchNothingLine": {
+    "description": "258 C The search page with no course found: the line under it."
+  },
+  "searchResults": "{count, plural, =1{1 course} other{{count} courses}}",
+  "@searchResults": {
+    "description": "258 C The search page: how many courses were found.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

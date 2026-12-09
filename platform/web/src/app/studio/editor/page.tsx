@@ -27,7 +27,7 @@ import { isStudioProject } from "@/lib/studio/section";
 import { studioDemoOf } from "@/lib/studio/demo-templates";
 import { projectDemoOf } from "@/lib/studio/designs";
 import { PREMIUM_ACADEMY_DEMO } from "@/lib/demo/constants";
-import { screensConfig, studioScreensOn } from "@/lib/studio/screens";
+import { draftScreensOf, screensConfig, studioScreensOn } from "@/lib/studio/screens";
 import { screenTextForms } from "@/lib/demo/screen-text-forms";
 import { demoDesign } from "@/lib/demo/look";
 import { getDashT } from "@/i18n/dashboard";
@@ -37,6 +37,10 @@ import { StudioEditor } from "./editor";
 import { FirstSteps } from "@/components/first-steps";
 import { shopDemoOf, shopElementsOf, shopTypeOfDesign } from "@/lib/studio/shop-types";
 import type { DashKey } from "@/i18n/dashboard";
+import { customAppOf } from "@/lib/custom-apps";
+import { editorDefaults, editorOf, effectiveValues, localized } from "@/lib/custom-apps/editor";
+import { CustomAppStudio, type StudioGroup } from "./custom-app-studio";
+import { StudioScreen } from "../chrome";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await dashboardText();
@@ -55,6 +59,11 @@ function motionPlans(plans: Record<Plan, PlanInfo>, lang: Lang): string[] {
 /** 103R.4 Yallapp Studio's editor: the app's pages, designed element by element, in the layout's draft. */
 export default async function StudioEditorPage({ searchParams }: PageProps<"/studio/editor">) {
   const { app, license } = await requireClient("settings");
+  // 257 An app built from a custom app (Admin › Custom apps), Studio project or not: that app's own editor.
+  if (app) {
+    const custom = await customAppOf(await getStore(), app);
+    if (custom) return <CustomAppEditor app={app} customApp={custom} />;
+  }
   // 103R.3 Studio's editor is for Studio projects; a regular app keeps the dashboard's page editor.
   if (!app || !isStudioProject(app)) redirect("/studio");
   const { t, k, lang } = await dashboardText();
@@ -93,7 +102,7 @@ export default async function StudioEditorPage({ searchParams }: PageProps<"/stu
         // Editor audit 3.3: the kept publishes, to bring one back.
         history: await layoutHistory(store, app.id),
       }}
-      app={{ name: app.appName ?? t("setup.yourApp"), brand: app.primaryColor, logoUrl: app.logoAssetId ? assetUrl(app.logoAssetId) : null }}
+      app={{ id: app.id, name: app.appName ?? t("setup.yourApp"), brand: app.primaryColor, logoUrl: app.logoAssetId ? assetUrl(app.logoAssetId) : null }}
       sources={sources}
       categorySources={categorySourcesFor(app).filter((s) => sources.includes(s))}
       screens={screenOptionsFor(app)}
@@ -118,6 +127,7 @@ export default async function StudioEditorPage({ searchParams }: PageProps<"/stu
       // 174.4 The app gets the elements' motion with "Motion in the editor" on the plan (before activation, everything; Yallapp's Studio demos always).
       motionOff={plan && !hasFeature(plan, "studio_motion") && !(app.demo && app.section === "studio") ? { plans: motionPlans(plans, lang), href: "/studio/project/license" } : null}
       kind={{ type: app.appType, vertical: app.vertical ?? null }}
+      site={app.siteUrl ?? null}
       // 247 A shop type's own elements (Build your PC, a size chart) only for its shops and the general store.
       shopElements={shopElementsOf(app)}
       shopDemo={ownDemo}
@@ -132,7 +142,7 @@ export default async function StudioEditorPage({ searchParams }: PageProps<"/stu
       market={await marketCanvasOf(app, { store, assetUrl, platformUrl: appUrl() }, now)}
       // 124.8 The screens drawn on the canvas in the looks the app gets, and where those are chosen.
       // 156 Each language's texts as the app shows them.
-      studioScreens={screensConfig(app, { language: record.draft.languages.default, words: screenTextForms() }).screens ?? null}
+      studioScreens={screensConfig({ ...app, hostedSettings: app.hostedSettings ? { ...app.hostedSettings, studioScreens: draftScreensOf(app) } : app.hostedSettings }, { language: record.draft.languages.default, words: screenTextForms() }).screens ?? null}
       screensHref={studioScreensOn(app) ? "/studio/project/screens" : null}
       // 128 The canvas's sample cards in the language being edited.
       canvasWords={Object.fromEntries(record.draft.languages.available.filter((l): l is Lang => (LANGS as readonly string[]).includes(l)).map((l) => [l, canvasWords(getDashT(l))]))}
@@ -140,5 +150,45 @@ export default async function StudioEditorPage({ searchParams }: PageProps<"/stu
     {/* 127 A project started from a demo on /start: its first steps over the canvas, until done or hidden. */}
     <FirstSteps app={app} editor="/studio/editor" />
     </>
+  );
+}
+
+/** 257 Studio for an app built from a custom app: its editor.json's fields and the real app live in a phone. */
+async function CustomAppEditor({ app, customApp }: { app: { id: string }; customApp: { id: string; name: string; slug: string } }) {
+  const { t, lang, dir } = await dashboardText();
+  const schema = editorOf(customApp.slug);
+  const look = await (await getStore()).getCustomAppLook(app.id);
+  const groups: StudioGroup[] = schema.groups.map((g) => ({
+    id: g.id,
+    title: localized(g.title, lang),
+    fields: g.fields.map((f) => {
+      const base = { id: f.id, label: localized(f.label, lang), ...(f.note ? { note: f.note } : {}) };
+      switch (f.type) {
+        case "text":
+          return { ...base, type: f.type, maxLength: f.maxLength, ...(f.long ? { long: true } : {}) };
+        case "sections":
+        case "toggles":
+          return { ...base, type: f.type, items: f.items.map((i) => ({ id: i.id, label: localized(i.label, lang) })) };
+        case "links":
+          return { ...base, type: f.type, items: f.items.map((i) => ({ id: i.id, label: localized(i.label, lang), default: i.default })) };
+        default:
+          return { ...base, type: f.type };
+      }
+    }),
+  }));
+  const keys = ["banner", "bannerLine", "preview", "previewNote", "save", "saving", "publishNote", "noFields", "backToDesign", "uploadLogo", "removeLogo", "logoHint", "textEn", "textAr", "on", "off", "moveUp", "moveDown", "linkHint", "linkDefault"] as const;
+  return (
+    <StudioScreen dir={dir} lang={lang}>
+      <CustomAppStudio
+        name={customApp.name}
+        slug={customApp.slug}
+        groups={groups}
+        defaults={editorDefaults(schema)}
+        initial={effectiveValues(schema, look && look.customAppId === customApp.id ? look.values : null)}
+        words={Object.fromEntries(keys.map((key) => [key, t(`customLook.${key}`)])) as Record<(typeof keys)[number], string>}
+        screenWords={{ home: t("customLook.screenHome"), welcome: t("customLook.screenWelcome"), launch: t("customLook.screenLaunch") }}
+        lang={lang}
+      />
+    </StudioScreen>
   );
 }

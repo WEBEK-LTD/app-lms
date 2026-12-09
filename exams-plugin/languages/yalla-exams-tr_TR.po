@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Yalla Exams 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yalla-exams\n"
-"POT-Creation-Date: 2026-12-04T18:14:26+00:00\n"
+"POT-Creation-Date: 2026-12-07T11:23:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -36,8 +36,8 @@ msgstr "https://yallapp.com.tr"
 #: yalla-exams.php
 msgid ""
 "Exams, quizzes and tests: a question bank, a full exam builder, timed exams, "
-"grading, results, certificates and reports. Works on its own and inside "
-"Yalla LMS. Activated with a code from your Yallapp dashboard."
+"grading, results, certificates and reports. Works on its own and inside Yalla"
+" LMS. Activated with a code from your Yallapp dashboard."
 msgstr ""
 "Sınavlar, testler ve quizler: soru bankası, tam bir sınav oluşturucu, süreli "
 "sınavlar, notlandırma, sonuçlar, sertifikalar ve raporlar. Tek başına ve "
@@ -134,9 +134,8 @@ msgstr "%s (kopya)"
 msgid "All questions"
 msgstr "Tüm sorular"
 
-#: includes/admin/class-builder.php:65 templates/admin/core/import.php:21
-#: assets/js/builder/library.js:131 assets/js/builder/library.js:141
-#: assets/js/builder/library.js:167
+#: includes/admin/class-builder.php:65 assets/js/builder/library.js:131
+#: assets/js/builder/library.js:141 assets/js/builder/library.js:167
 msgid "Question tags"
 msgstr "Soru etiketleri"
 
@@ -148,9 +147,8 @@ msgstr "Özel alanlar"
 
 #: includes/admin/class-builder.php:81 includes/admin/class-builder.php:179
 #: includes/core/class-post-types.php:85 includes/editor/class-widgets.php:291
-#: includes/frontend/class-stats.php:76 templates/admin/core/import.php:23
-#: assets/js/builder/builder.js:917 assets/js/builder/builder.js:1139
-#: assets/js/builder/library.js:242
+#: includes/frontend/class-stats.php:76 assets/js/builder/builder.js:917
+#: assets/js/builder/builder.js:1139 assets/js/builder/library.js:242
 msgid "Exam categories"
 msgstr "Sınav kategorileri"
 
@@ -171,7 +169,7 @@ msgstr "Yükleniyor…"
 
 #. translators: %s: drafts
 #: includes/admin/class-builder.php:176 includes/admin/class-transfer.php:155
-#: includes/frontend/class-view.php:1216
+#: includes/core/class-admin.php:371 includes/frontend/class-view.php:1216
 #: includes/integrations/automator/class-trigger.php:120
 #: includes/player/class-config.php:222 includes/results/class-export.php:358
 #: includes/settings/exam/settings.php:72
@@ -197,7 +195,7 @@ msgstr "Yükleniyor…"
 #: includes/settings/exam/styles.php:1265
 #: includes/settings/exam/styles.php:1274
 #: includes/settings/exam/styles.php:1292
-#: includes/settings/general/export.php:31 templates/admin/core/import.php:22
+#: includes/settings/general/export.php:31 templates/admin/core/import.php:45
 #: templates/admin/exams.php:235 templates/admin/results/stats.php:30
 #: templates/admin/results/stats.php:327 templates/exam/start.php:141
 #: templates/front/exams.php:73 templates/front/exams.php:76
@@ -616,10 +614,10 @@ msgid "Chain saved."
 msgstr "Zincir kaydedildi."
 
 #. translators: %s: number
-#: includes/core/class-admin.php:63 includes/core/class-post-types.php:53
-#: includes/editor/class-widgets.php:39 includes/editor/class-widgets.php:58
-#: includes/editor/class-widgets.php:238 includes/frontend/class-stats.php:75
-#: includes/results/class-export.php:374 templates/admin/core/import.php:24
+#: includes/core/class-admin.php:63 includes/core/class-admin.php:370
+#: includes/core/class-post-types.php:53 includes/editor/class-widgets.php:39
+#: includes/editor/class-widgets.php:58 includes/editor/class-widgets.php:238
+#: includes/frontend/class-stats.php:75 includes/results/class-export.php:374
 #: templates/admin/core/shell.php:21 templates/admin/exams.php:142
 #: templates/admin/results/results.php:131
 #: templates/admin/results/stats.php:300 templates/admin/results/stats.php:765
@@ -635,19 +633,19 @@ msgid "Exam builder"
 msgstr "Sınav oluşturucu"
 
 #. translators: %d: count
-#: includes/core/class-admin.php:78 templates/admin/exams.php:149
-#: assets/js/builder/builder.js:1488
+#: includes/core/class-admin.php:78 includes/core/class-admin.php:367
+#: templates/admin/exams.php:149 assets/js/builder/builder.js:1488
 msgid "Question bank"
 msgstr "Soru bankası"
 
 #. translators: %s: exam
-#: includes/core/class-admin.php:85 includes/core/class-registry.php:52
-#: includes/frontend/class-stats.php:70 includes/frontend/class-view.php:680
-#: includes/frontend/class-view.php:683 includes/frontend/class-view.php:1098
-#: includes/results/class-export.php:264 includes/results/class-export.php:288
-#: includes/results/class-screens.php:87 templates/admin/core/import.php:25
-#: templates/admin/exams.php:144 templates/admin/exams.php:309
-#: templates/admin/results/results.php:170
+#: includes/core/class-admin.php:85 includes/core/class-admin.php:372
+#: includes/core/class-registry.php:52 includes/frontend/class-stats.php:70
+#: includes/frontend/class-view.php:680 includes/frontend/class-view.php:683
+#: includes/frontend/class-view.php:1098 includes/results/class-export.php:264
+#: includes/results/class-export.php:288 includes/results/class-screens.php:87
+#: templates/admin/core/import.php:47 templates/admin/exams.php:144
+#: templates/admin/exams.php:309 templates/admin/results/results.php:170
 #: templates/admin/results/results.php:253 templates/admin/results/stats.php:88
 #: templates/admin/results/stats.php:202 templates/front/dashboard.php:30
 #: templates/front/dashboard.php:154 assets/js/builder/builder.js:529
@@ -655,14 +653,13 @@ msgid "Results"
 msgstr "Sonuçlar"
 
 #: includes/core/class-admin.php:92 includes/integrations/class-screen.php:256
-#: templates/admin/core/import.php:30 templates/admin/core/settings.php:39
+#: templates/admin/core/import.php:22 templates/admin/core/settings.php:39
 #: assets/js/builder/builder.js:535
 msgid "Exam settings"
 msgstr "Sınav ayarları"
 
-#: includes/core/class-admin.php:100 templates/admin/core/import.php:30
-#: templates/admin/core/import.php:82 templates/admin/core/settings.php:42
-#: assets/js/builder/builder.js:1494
+#: includes/core/class-admin.php:100 templates/admin/core/import.php:22
+#: templates/admin/core/settings.php:42 assets/js/builder/builder.js:1494
 msgid "Import"
 msgstr "İçe aktar"
 
@@ -697,11 +694,123 @@ msgstr "Varsayılan ses"
 msgid "No sound"
 msgstr "Ses yok"
 
-#: includes/core/class-admin.php:375 includes/integrations/class-screen.php:389
+#. translators: %d: number of quizzes
+#: includes/core/class-admin.php:341
+#, php-format
+msgid "Quizzes picked: %d"
+msgstr "Seçilen testler: %d"
+
+#: includes/core/class-admin.php:342
+msgid "Pick at least one quiz."
+msgstr "En az bir test seçin."
+
+#: includes/core/class-admin.php:343
+msgid "No quiz picked: only the options below are imported."
+msgstr "Test seçilmedi: yalnızca aşağıdaki seçenekler içe aktarılır."
+
+#: includes/core/class-admin.php:344
+msgid "Working…"
+msgstr "Çalışıyor…"
+
+#: includes/core/class-admin.php:345
+msgid ""
+"The import stopped. Check your connection and start it again: what was "
+"imported is kept."
+msgstr ""
+"İçe aktarma durdu. Bağlantınızı kontrol edip yeniden başlatın: içe "
+"aktarılanlar korunur."
+
+#: includes/core/class-admin.php:346
+msgid "Done"
+msgstr "Bitti"
+
+#: includes/core/class-admin.php:347 includes/payments/class-checkout.php:152
+#: templates/front/admin-requests.php:85
+msgid "Open the exam"
+msgstr "Sınavı aç"
+
+#: includes/core/class-admin.php:348 templates/admin/core/import.php:94
+msgid "Imported"
+msgstr "İçe aktarıldı"
+
+#: includes/core/class-admin.php:349
+msgid "Imported before. New results are added below."
+msgstr "Daha önce içe aktarıldı. Yeni sonuçlar aşağıda eklenir."
+
+#. translators: %d: number of questions
+#: includes/core/class-admin.php:351
+#, php-format
+msgid "Exam with its settings · Questions: %d"
+msgstr "Ayarlarıyla sınav · Sorular: %d"
+
+#. translators: 1: results 2: results with answers
+#: includes/core/class-admin.php:353
+#, php-format
+msgid "Results: %1$d · With answers: %2$d"
+msgstr "Sonuçlar: %1$d · Cevaplarıyla: %2$d"
+
+#. translators: %d: number of certificates
+#: includes/core/class-admin.php:355
+#, php-format
+msgid "Certificates: %d"
+msgstr "Sertifikalar: %d"
+
+#. translators: %d: number of reviews
+#: includes/core/class-admin.php:357
+#, php-format
+msgid "Reviews: %d"
+msgstr "Değerlendirmeler: %d"
+
+#. translators: %d: number of results
+#: includes/core/class-admin.php:359
+#, php-format
+msgid "Already here: %d"
+msgstr "Zaten var: %d"
+
+#. translators: %d: number of results
+#: includes/core/class-admin.php:361
+#, php-format
+msgid ""
+"Guest certificates: %d. Guests have no account, so their Quiz Maker "
+"certificate file stays linked to their result."
+msgstr ""
+"Misafir sertifikaları: %d. Misafirlerin hesabı yok; bu yüzden Quiz Maker "
+"sertifika dosyaları sonuçlarına bağlı kalır."
+
+#. translators: %d: number of notes
+#: includes/core/class-admin.php:363
+#, php-format
+msgid "Notes: %d"
+msgstr "Notlar: %d"
+
+#: includes/core/class-admin.php:364
+msgid "General settings"
+msgstr "Genel ayarlar"
+
+#. translators: %d: number of settings
+#: includes/core/class-admin.php:366
+#, php-format
+msgid "Settings brought over: %d"
+msgstr "Aktarılan ayarlar: %d"
+
+#. translators: %d: number of questions
+#: includes/core/class-admin.php:369
+#, php-format
+msgid "Questions: %d"
+msgstr "Sorular: %d"
+
+#: includes/core/class-admin.php:373 includes/results/class-screens.php:92
+#: includes/results/class-settings-fields.php:169
+#: templates/admin/results/certificates.php:48 templates/front/dashboard.php:32
+#: templates/front/dashboard.php:272
+msgid "Certificates"
+msgstr "Sertifikalar"
+
+#: includes/core/class-admin.php:432 includes/integrations/class-screen.php:389
 msgid "You can’t change these settings."
 msgstr "Bu ayarları değiştiremezsiniz."
 
-#: includes/core/class-admin.php:380 includes/integrations/class-module.php:214
+#: includes/core/class-admin.php:437 includes/integrations/class-module.php:214
 #: includes/integrations/class-screen.php:399
 #: includes/integrations/class-screen.php:426
 msgid ""
@@ -710,7 +819,7 @@ msgstr ""
 "Yalla Exams için Yallapp planınız etkin değil, bu yüzden ayarlar "
 "değiştirilemez."
 
-#: includes/core/class-admin.php:393 includes/integrations/class-screen.php:412
+#: includes/core/class-admin.php:450 includes/integrations/class-screen.php:412
 msgid "Settings saved."
 msgstr "Ayarlar kaydedildi."
 
@@ -816,7 +925,7 @@ msgstr "Genel"
 msgid "Styles"
 msgstr "Stiller"
 
-#: includes/core/class-registry.php:51 templates/admin/core/import.php:27
+#: includes/core/class-registry.php:51
 msgid "Settings"
 msgstr "Ayarlar"
 
@@ -1015,8 +1124,8 @@ msgstr "Sınav listesi"
 
 #: includes/editor/class-widgets.php:240
 #: includes/payments/class-orders-screen.php:222
-#: includes/settings/exam/results.php:660 templates/admin/exams.php:30
-#: templates/admin/results/reports.php:135
+#: includes/settings/exam/results.php:660 templates/admin/core/import.php:78
+#: templates/admin/exams.php:30 templates/admin/results/reports.php:135
 #: templates/admin/results/reviews.php:96 templates/front/exams.php:62
 #: assets/js/builder/library.js:310
 msgid "All"
@@ -1822,8 +1931,8 @@ msgstr "Bu talep boş."
 
 #: includes/frontend/class-requests.php:240
 msgid ""
-"None of the questions of this request could be saved. Check that each has "
-"its correct answer."
+"None of the questions of this request could be saved. Check that each has its"
+" correct answer."
 msgstr ""
 "Bu talepteki soruların hiçbiri kaydedilemedi. Her birinin doğru cevabı "
 "olduğunu kontrol edin."
@@ -2046,7 +2155,7 @@ msgstr "Sınavdaki sorular"
 msgid "Questions in the bank"
 msgstr "Bankadaki sorular"
 
-#: includes/frontend/class-stats.php:77 templates/admin/core/import.php:20
+#: includes/frontend/class-stats.php:77 templates/admin/core/import.php:46
 msgid "Question categories"
 msgstr "Soru kategorileri"
 
@@ -2276,8 +2385,8 @@ msgstr "Girdiğiniz sınavlar ve sonuçlarınız burada görünür."
 
 #: includes/frontend/class-view.php:665
 msgid ""
-"Only staff can see this table. Turn on “Guests can see it” in Exam settings "
-"› Shortcodes to show it to everyone."
+"Only staff can see this table. Turn on “Guests can see it” in Exam settings ›"
+" Shortcodes to show it to everyone."
 msgstr ""
 "Bu tabloyu yalnızca ekip görebilir. Herkese göstermek için Sınav ayarları › "
 "Kısa kodlar bölümünde “Misafirler görebilir” seçeneğini açın."
@@ -2716,42 +2825,56 @@ msgstr "En az iki eşleşme ekleyin."
 msgid "Add at least two items, in the correct order."
 msgstr "Doğru sırayla en az iki öğe ekleyin."
 
+#: includes/import/class-quiz-maker.php:236 includes/import/class-screen.php:53
+msgid "Unknown import step."
+msgstr "Bilinmeyen içe aktarma adımı."
+
 #. translators: %s: question type
-#: includes/import/class-quiz-maker.php:362
+#: includes/import/class-quiz-maker.php:583
 #, php-format
 msgid "Questions of type “%s” were skipped: there is no matching type."
 msgstr "“%s” türündeki sorular atlandı: eşleşen bir tür yok."
 
-#: includes/import/class-quiz-maker.php:448
-msgid ""
-"Fill-in-the-blank and matching questions were imported as drafts: open each "
-"one in the question bank to set its answers again."
-msgstr ""
-"Boşluk doldurma ve eşleştirme soruları taslak olarak içe aktarıldı: "
-"cevaplarını yeniden ayarlamak için her birini soru bankasında açın."
+#. translators: 1: question title 2: the reason
+#: includes/import/class-quiz-maker.php:759
+#, php-format
+msgid "“%1$s” was kept as a draft in the question bank: %2$s"
+msgstr "“%1$s” soru bankasında taslak olarak tutuldu: %2$s"
 
-#: includes/import/class-screen.php:26
+#: includes/import/class-quiz-maker.php:803
+msgid "This quiz is no longer in Quiz Maker’s data."
+msgstr "Bu test artık Quiz Maker verilerinde yok."
+
+#. translators: %d: number of questions
+#: includes/import/class-quiz-maker.php:860
+#, php-format
+msgid ""
+"%d question of this quiz is no longer in Quiz Maker’s data, so the exam has "
+"one question less."
+msgid_plural ""
+"%d questions of this quiz are no longer in Quiz Maker’s data, so the exam has"
+" fewer questions."
+msgstr[0] ""
+"Bu testin %d sorusu artık Quiz Maker verilerinde yok; bu yüzden sınavda daha "
+"az soru var."
+msgstr[1] ""
+"Bu testin %d sorusu artık Quiz Maker verilerinde yok; bu yüzden sınavda daha "
+"az soru var."
+
+#: includes/import/class-screen.php:41
 msgid "You can’t import into Yalla Exams."
 msgstr "Yalla Exams’e içe aktaramazsınız."
 
-#: includes/import/class-screen.php:30
+#: includes/import/class-screen.php:45
 msgid ""
 "Your Yallapp plan for Yalla Exams isn’t active, so nothing can be imported."
 msgstr ""
 "Yalla Exams için Yallapp planınız etkin değil, bu yüzden hiçbir şey içe "
 "aktarılamaz."
 
-#: includes/import/class-screen.php:32
+#: includes/import/class-screen.php:48
 msgid "No Quiz Maker data was found on this site."
 msgstr "Bu sitede Quiz Maker verisi bulunamadı."
-
-#: includes/import/class-screen.php:37
-msgid "Pick what to import."
-msgstr "İçe aktarılacakları seçin."
-
-#: includes/import/class-screen.php:41
-msgid "Import finished. What was brought over is listed below."
-msgstr "İçe aktarma tamamlandı. Aktarılanlar aşağıda listelenmiştir."
 
 #. translators: %1$s: exam picker
 #: includes/integrations/automator/class-completed.php:21
@@ -2790,8 +2913,8 @@ msgid ""
 "{{An exam:%1$s}} score in {{percent or points:%2$s}} is {{comparison:%3$s}} "
 "{{a value:%4$s}}"
 msgstr ""
-"{{Bir sınav:%1$s}} puanı {{yüzde veya puan:%2$s}} cinsinden {{karşılaştırma:"
-"%3$s}} {{bir değer:%4$s}}"
+"{{Bir sınav:%1$s}} puanı {{yüzde veya puan:%2$s}} cinsinden "
+"{{karşılaştırma:%3$s}} {{bir değer:%4$s}}"
 
 #: includes/integrations/automator/class-score.php:23
 msgid "{{An exam}} score matches a condition"
@@ -2980,8 +3103,8 @@ msgid ""
 "Add a public https webhook address in Exam settings › Integrations › Zapier "
 "and webhooks."
 msgstr ""
-"Sınav ayarları › Entegrasyonlar › Zapier ve webhook’lar bölümüne herkese "
-"açık bir https webhook adresi ekleyin."
+"Sınav ayarları › Entegrasyonlar › Zapier ve webhook’lar bölümüne herkese açık"
+" bir https webhook adresi ekleyin."
 
 #: includes/integrations/class-automation.php:160
 msgid "Could not reach the webhook address."
@@ -3266,8 +3389,8 @@ msgstr "Boş bırakılırsa ilk sayfa kullanılır."
 
 #: includes/integrations/class-fields.php:80
 msgid ""
-"The spreadsheet’s address or ID. Share it with the service account’s email "
-"as an editor."
+"The spreadsheet’s address or ID. Share it with the service account’s email as"
+" an editor."
 msgstr ""
 "E-tablonun adresi veya ID’si. Hizmet hesabının e-postasıyla düzenleyici "
 "olarak paylaşın."
@@ -3303,8 +3426,8 @@ msgstr "Hizmet hesabı anahtarı (JSON)"
 
 #: includes/integrations/class-fields.php:159
 msgid ""
-"Make a service account in Google Cloud, turn on the Sheets API, and paste "
-"its JSON key."
+"Make a service account in Google Cloud, turn on the Sheets API, and paste its"
+" JSON key."
 msgstr ""
 "Google Cloud’da bir hizmet hesabı oluşturun, Sheets API’yi açın ve JSON "
 "anahtarını yapıştırın."
@@ -3597,8 +3720,8 @@ msgstr ""
 
 #: includes/integrations/class-screen.php:107
 msgid ""
-"Card payments on Stripe Checkout. Use a secret key (sk_…) or a restricted "
-"key that can write Checkout Sessions."
+"Card payments on Stripe Checkout. Use a secret key (sk_…) or a restricted key"
+" that can write Checkout Sessions."
 msgstr ""
 "Stripe Checkout ile kartla ödeme. Gizli bir anahtar (sk_…) veya Checkout "
 "Sessions yazabilen kısıtlı bir anahtar kullanın."
@@ -3695,8 +3818,8 @@ msgid ""
 "Each finished exam is sent as JSON to the address: a Zapier “Catch Hook”, "
 "Make, n8n or your own endpoint."
 msgstr ""
-"Biten her sınav JSON olarak adrese gönderilir: bir Zapier “Catch Hook”, "
-"Make, n8n veya kendi uç noktanız."
+"Biten her sınav JSON olarak adrese gönderilir: bir Zapier “Catch Hook”, Make,"
+" n8n veya kendi uç noktanız."
 
 #. translators: %s: workspace
 #: includes/integrations/class-screen.php:170
@@ -3733,9 +3856,9 @@ msgstr "Biten her sınav için, her sınavın belirttiği e-tabloda bir satır."
 
 #: includes/integrations/class-screen.php:190
 msgid ""
-"Triggers: a user completes, passes or fails an exam, or scores above or "
-"below a value. Tokens: exam, score, percent, points, answers, time, form "
-"answers and more."
+"Triggers: a user completes, passes or fails an exam, or scores above or below"
+" a value. Tokens: exam, score, percent, points, answers, time, form answers "
+"and more."
 msgstr ""
 "Tetikleyiciler: bir kullanıcı sınavı tamamlar, geçer veya kalır ya da bir "
 "değerin üstünde veya altında puan alır. Belirteçler: sınav, puan, yüzde, "
@@ -4039,8 +4162,8 @@ msgid ""
 "Add the Mad Mimi user name (your account email) and API key in Exam settings "
 "› Integrations first."
 msgstr ""
-"Önce Sınav ayarları › Entegrasyonlar bölümüne Mad Mimi kullanıcı adını "
-"(hesap e-postanız) ve API anahtarını ekleyin."
+"Önce Sınav ayarları › Entegrasyonlar bölümüne Mad Mimi kullanıcı adını (hesap"
+" e-postanız) ve API anahtarını ekleyin."
 
 #: includes/integrations/lists/class-mad-mimi.php:71
 msgid "Choose a Mad Mimi list on the exam."
@@ -4168,8 +4291,8 @@ msgstr ""
 
 #: includes/license/class-client.php:527
 msgid ""
-"This code doesn’t include Yalla Exams. Check it in your Yallapp dashboard, "
-"or get Yalla Exams below."
+"This code doesn’t include Yalla Exams. Check it in your Yallapp dashboard, or"
+" get Yalla Exams below."
 msgstr ""
 "Bu kod Yalla Exams’i içermiyor. Yallapp panelinizden kontrol edin veya "
 "aşağıdan Yalla Exams edinin."
@@ -4572,11 +4695,6 @@ msgstr "Bu sınav şu anda satışta değil."
 msgid "You already have access to this exam."
 msgstr "Bu sınava zaten erişiminiz var."
 
-#: includes/payments/class-checkout.php:152
-#: templates/front/admin-requests.php:85
-msgid "Open the exam"
-msgstr "Sınavı aç"
-
 #: includes/payments/class-checkout.php:156
 msgid "What you get"
 msgstr "Neler alırsınız"
@@ -4797,8 +4915,8 @@ msgstr "Webhook ID"
 
 #: includes/payments/class-fields.php:247
 msgid ""
-"From the webhook you add in your PayPal app. Refunds and late payments "
-"arrive through it."
+"From the webhook you add in your PayPal app. Refunds and late payments arrive"
+" through it."
 msgstr ""
 "PayPal uygulamanıza eklediğiniz webhook’tan. İadeler ve geç ödemeler bunun "
 "üzerinden gelir."
@@ -5245,9 +5363,9 @@ msgid "Page %1$s of %2$s"
 msgstr "Sayfa %1$s / %2$s"
 
 #: includes/payments/class-orders-screen.php:311
-#: includes/results/class-filters.php:287 templates/admin/exams.php:334
-#: templates/front/admin-requests.php:169 assets/js/builder/builder.js:1597
-#: assets/js/builder/library.js:430
+#: includes/results/class-filters.php:287 templates/admin/core/import.php:127
+#: templates/admin/exams.php:334 templates/front/admin-requests.php:169
+#: assets/js/builder/builder.js:1597 assets/js/builder/library.js:430
 msgid "Next"
 msgstr "Sonraki"
 
@@ -5268,8 +5386,8 @@ msgid ""
 "Mark this order refunded? Access ends now. Return the money at the payment "
 "provider yourself."
 msgstr ""
-"Bu sipariş iade edildi olarak işaretlensin mi? Erişim hemen sona erer. "
-"Parayı ödeme sağlayıcısında kendiniz iade edin."
+"Bu sipariş iade edildi olarak işaretlensin mi? Erişim hemen sona erer. Parayı"
+" ödeme sağlayıcısında kendiniz iade edin."
 
 #: includes/payments/class-orders-screen.php:328
 msgid "Cancel this order?"
@@ -6306,17 +6424,17 @@ msgid ""
 "send the student to another page."
 msgstr ""
 "Başlangıç ve bitiş değerleri, “Puan aralığını şuna göre göster” ayarına göre "
-"yüzde, puan veya anahtar kelime sayısıdır. Her satır bir görsel "
-"gösterebilir, sonuç e-postasına bir dosya ekleyebilir ve öğrenciyi başka bir "
-"sayfaya gönderebilir."
+"yüzde, puan veya anahtar kelime sayısıdır. Her satır bir görsel gösterebilir,"
+" sonuç e-postasına bir dosya ekleyebilir ve öğrenciyi başka bir sayfaya "
+"gönderebilir."
 
 #: includes/player/class-settings-ext.php:228
 msgid ""
 "One coupon per row. Each finished attempt gets the next unused one; show it "
 "with {exam_coupon}."
 msgstr ""
-"Her satıra bir kupon. Biten her deneme kullanılmamış bir sonraki kuponu "
-"alır; {exam_coupon} ile gösterin."
+"Her satıra bir kupon. Biten her deneme kullanılmamış bir sonraki kuponu alır;"
+" {exam_coupon} ile gösterin."
 
 #: includes/player/class-settings-ext.php:231
 msgid ""
@@ -6327,11 +6445,8 @@ msgstr ""
 "tane (örneğin utm_source)."
 
 #: includes/player/class-settings-ext.php:234
-msgid ""
-"A message for each keyword: [ { \"keyword\": \"A\", \"message\": \"…\" } ]."
-msgstr ""
-"Her anahtar kelime için bir mesaj: [ { \"keyword\": \"A\", \"message\": \"…"
-"\" } ]."
+msgid "A message for each keyword: [ { \"keyword\": \"A\", \"message\": \"…\" } ]."
+msgstr "Her anahtar kelime için bir mesaj: [ { \"keyword\": \"A\", \"message\": \"…\" } ]."
 
 #: includes/player/class-settings-ext.php:248
 #: includes/player/class-settings-ext.php:258
@@ -7212,7 +7327,7 @@ msgstr "Ad, e-posta, deneme ara…"
 msgid "All exams"
 msgstr "Tüm sınavlar"
 
-#: includes/results/class-filters.php:150
+#: includes/results/class-filters.php:150 templates/admin/core/import.php:83
 #: templates/admin/results/results.php:225
 msgid "(no title)"
 msgstr "(başlıksız)"
@@ -7343,7 +7458,8 @@ msgstr "Teşekkürler. Bildiriminiz eğitmene gönderildi."
 msgid "Question reported in “%s”"
 msgstr "“%s” sınavında bir soru bildirildi"
 
-#. translators: 1: student 2: exam 3: question 4: reason 5: student's text 6: link
+#. translators: 1: student 2: exam 3: question 4: reason 5: student's text 6:
+#. link
 #: includes/results/class-question-reports.php:185
 #, php-format
 msgid ""
@@ -7572,16 +7688,9 @@ msgstr "Etkinlik takibi"
 msgid "Exam certificates"
 msgstr "Sınav sertifikaları"
 
-#: includes/results/class-screens.php:89 templates/admin/core/import.php:26
+#: includes/results/class-screens.php:89 templates/admin/core/import.php:48
 msgid "Reviews"
 msgstr "Değerlendirmeler"
-
-#: includes/results/class-screens.php:92
-#: includes/results/class-settings-fields.php:169
-#: templates/admin/results/certificates.php:48 templates/front/dashboard.php:32
-#: templates/front/dashboard.php:272
-msgid "Certificates"
-msgstr "Sertifikalar"
 
 #: includes/results/class-screens.php:111
 #: templates/admin/results/certificates.php:48
@@ -7601,16 +7710,16 @@ msgid ""
 "{correct_count}, {wrong_count}, {skipped_count}, {question_count}, "
 "{time_taken}, {current_date}, {unique_code}, {result_id}, "
 "{results_by_category}, {interval_message}, {certificate_link}, "
-"{download_certificate}, {result_link}, {results_table}, {site_title}. The %"
-"%name%% form works too."
+"{download_certificate}, {result_link}, {results_table}, {site_title}. The "
+"%%name%% form works too."
 msgstr ""
 "Değişkenler: {user_name}, {user_first_name}, {user_email}, {exam_name}, "
 "{score}, {points}, {max_points}, {pass_score}, {passed_text}, "
 "{correct_count}, {wrong_count}, {skipped_count}, {question_count}, "
 "{time_taken}, {current_date}, {unique_code}, {result_id}, "
 "{results_by_category}, {interval_message}, {certificate_link}, "
-"{download_certificate}, {result_link}, {results_table}, {site_title}. %%name%"
-"% biçimi de çalışır."
+"{download_certificate}, {result_link}, {results_table}, {site_title}. "
+"%%name%% biçimi de çalışır."
 
 #: includes/results/class-settings-fields.php:35
 #: assets/js/results/results.js:315
@@ -7722,8 +7831,8 @@ msgid ""
 "The author also gets the email about answers that wait for grading, from the "
 "Grading settings."
 msgstr ""
-"Yazar, Notlandırma ayarlarından notlandırma bekleyen cevaplarla ilgili e-"
-"postayı da alır."
+"Yazar, Notlandırma ayarlarından notlandırma bekleyen cevaplarla ilgili "
+"e-postayı da alır."
 
 #: includes/results/class-settings-fields.php:54
 msgid "More addresses"
@@ -7892,8 +8001,8 @@ msgid ""
 "Yalla LMS templates are designed in Yalla LMS › Certificates. The PDF "
 "attached to emails always uses the built-in design."
 msgstr ""
-"Yalla LMS şablonları Yalla LMS › Sertifikalar bölümünde tasarlanır. E-"
-"postalara eklenen PDF her zaman yerleşik tasarımı kullanır."
+"Yalla LMS şablonları Yalla LMS › Sertifikalar bölümünde tasarlanır. "
+"E-postalara eklenen PDF her zaman yerleşik tasarımı kullanır."
 
 #: includes/results/class-settings-fields.php:163
 msgid "Title, text, frame and background below shape the certificate."
@@ -11177,8 +11286,8 @@ msgid ""
 "Leaving the exam tab and for how long, copied text and opened hints, shown "
 "with each result and in Exams › Activity. Off: nothing new is recorded."
 msgstr ""
-"Sınav sekmesinden ayrılma ve süresi, kopyalanan metin ve açılan ipuçları; "
-"her sonuçla birlikte ve Sınavlar › Etkinlik bölümünde gösterilir. Kapalıyken "
+"Sınav sekmesinden ayrılma ve süresi, kopyalanan metin ve açılan ipuçları; her"
+" sonuçla birlikte ve Sınavlar › Etkinlik bölümünde gösterilir. Kapalıyken "
 "yeni bir şey kaydedilmez."
 
 #: includes/settings/general/general.php:106
@@ -12023,8 +12132,8 @@ msgid ""
 "Building and editing exams needs an active Yallapp plan for Yalla Exams. "
 "Published exams keep working for your students."
 msgstr ""
-"Sınav oluşturmak ve düzenlemek için Yalla Exams’e ait etkin bir Yallapp "
-"planı gerekir. Yayımlanmış sınavlar öğrencileriniz için çalışmaya devam eder."
+"Sınav oluşturmak ve düzenlemek için Yalla Exams’e ait etkin bir Yallapp planı"
+" gerekir. Yayımlanmış sınavlar öğrencileriniz için çalışmaya devam eder."
 
 #: templates/admin/core/activation.php:42
 msgid "This site:"
@@ -12066,8 +12175,8 @@ msgstr "yallapp.com.tr › Hesabınız › İndirmeler ve kodlar bölümünü a�
 
 #: templates/admin/core/activation.php:63
 msgid ""
-"Copy your code. Your account has one code for everything it owns, Yalla "
-"Exams included."
+"Copy your code. Your account has one code for everything it owns, Yalla Exams"
+" included."
 msgstr ""
 "Kodunuzu kopyalayın. Hesabınızın sahip olduğu her şey için tek bir kodu "
 "vardır; Yalla Exams da buna dahildir."
@@ -12102,27 +12211,23 @@ msgstr "veya"
 msgid "Connect with my Yallapp account"
 msgstr "Yallapp hesabımla bağlan"
 
-#: templates/admin/core/import.php:31
+#: templates/admin/core/import.php:23
 msgid "Back to settings"
 msgstr "Ayarlara dön"
 
-#: templates/admin/core/import.php:36
-msgid "Last import"
-msgstr "Son içe aktarma"
+#: templates/admin/core/import.php:27
+msgid ""
+"Your Yallapp plan for Yalla Exams isn’t active, so nothing can be imported "
+"until you renew it."
+msgstr ""
+"Yalla Exams için Yallapp planınız etkin değil; yenileyene kadar hiçbir şey "
+"içe aktarılamaz."
 
-#: templates/admin/core/import.php:38
-msgid "Nothing new: everything picked was imported before."
-msgstr "Yeni bir şey yok: seçilen her şey daha önce içe aktarılmış."
-
-#: templates/admin/core/import.php:53
-msgid "From Quiz Maker"
-msgstr "Quiz Maker’dan"
-
-#: templates/admin/core/import.php:55
+#: templates/admin/core/import.php:31
 msgid "No Quiz Maker data on this site"
 msgstr "Bu sitede Quiz Maker verisi yok"
 
-#: templates/admin/core/import.php:55
+#: templates/admin/core/import.php:31
 msgid ""
 "Its tables stay in the database after that plugin is removed. When they are "
 "here, this screen finds them."
@@ -12130,42 +12235,183 @@ msgstr ""
 "Tabloları, o eklenti kaldırıldıktan sonra da veritabanında kalır. Buradaysa "
 "bu ekran onları bulur."
 
-#: templates/admin/core/import.php:57
+#: templates/admin/core/import.php:40
+msgid "Quiz Maker on this site"
+msgstr "Bu sitedeki Quiz Maker"
+
+#: templates/admin/core/import.php:44 templates/admin/core/import.php:77
+#: templates/admin/core/import.php:79
+msgid "Quizzes"
+msgstr "Testler"
+
+#: templates/admin/core/import.php:56
+msgid "What comes over"
+msgstr "Neler aktarılır"
+
+#: templates/admin/core/import.php:58
+msgid "Quizzes as exams, with their settings, categories and images"
+msgstr "Testler, ayarları, kategorileri ve görselleriyle sınav olarak"
+
+#: templates/admin/core/import.php:59
 msgid ""
-"Only the data is read: the other plugin doesn’t need to be active. Importing "
-"again only adds what is new."
+"Every question type, fill in the blanks, lists and matching included, with "
+"categories and tags"
 msgstr ""
-"Yalnızca veriler okunur: diğer eklentinin etkin olması gerekmez. Yeniden içe "
-"aktarma yalnızca yenileri ekler."
+"Boşluk doldurma, listeler ve eşleştirme dahil her soru türü, kategorileri ve "
+"etiketleriyle"
 
-#: templates/admin/core/import.php:58
-msgid "Found"
-msgstr "Bulunan"
+#: templates/admin/core/import.php:60
+msgid "Results with each answer the student gave and its mark"
+msgstr "Öğrencinin verdiği her cevap ve puanıyla sonuçlar"
 
-#: templates/admin/core/import.php:58
-msgid "Rows"
-msgstr "Satır"
+#: templates/admin/core/import.php:61
+msgid "Certificate settings and the certificates already given"
+msgstr "Sertifika ayarları ve verilmiş sertifikalar"
 
-#: templates/admin/core/import.php:58
-msgid "Imported before"
-msgstr "Daha önce içe aktarılan"
+#: templates/admin/core/import.php:62
+msgid "Reviews, general settings and button texts"
+msgstr "Değerlendirmeler, genel ayarlar ve düğme metinleri"
 
-#: templates/admin/core/import.php:77
+#: templates/admin/core/import.php:66
+msgid "Good to know"
+msgstr "Bilmeniz iyi olur"
+
+#: templates/admin/core/import.php:68
+msgid ""
+"Quiz Maker’s data is only read, never changed or deleted. It doesn’t need to "
+"be active."
+msgstr ""
+"Quiz Maker verileri yalnızca okunur; asla değiştirilmez veya silinmez. Etkin "
+"olması gerekmez."
+
+#: templates/admin/core/import.php:69
+msgid ""
+"You can run it again: what was imported before is skipped, and new results "
+"are added."
+msgstr ""
+"Yeniden çalıştırabilirsiniz: daha önce içe aktarılanlar atlanır, yeni "
+"sonuçlar eklenir."
+
+#: templates/admin/core/import.php:70
+msgid "No email or message is sent to students."
+msgstr "Öğrencilere e-posta veya mesaj gönderilmez."
+
+#: templates/admin/core/import.php:71
+msgid "Scores stay exactly as Quiz Maker gave them."
+msgstr "Puanlar tam olarak Quiz Maker'ın verdiği gibi kalır."
+
+#: templates/admin/core/import.php:72
+msgid ""
+"Each certificate gets a new, safer code. Quiz Maker’s code is kept with it as"
+" its old code."
+msgstr ""
+"Her sertifika yeni ve daha güvenli bir kod alır. Quiz Maker'ın kodu eski kodu"
+" olarak onunla birlikte saklanır."
+
+#. translators: 1: questions 2: results
+#: templates/admin/core/import.php:87
+#, php-format
+msgid "Questions: %1$d · Results: %2$d"
+msgstr "Sorular: %1$d · Sonuçlar: %2$d"
+
+#: templates/admin/core/import.php:91 templates/admin/exams.php:290
+#: assets/js/builder/builder.js:548 assets/js/builder/builder.js:741
+#: assets/js/builder/builder.js:914 assets/js/builder/builder.js:1503
+#: assets/js/builder/builder.js:1590 assets/js/builder/library.js:47
+#: assets/js/builder/library.js:136 assets/js/builder/library.js:147
+#: assets/js/builder/library.js:238 assets/js/builder/library.js:253
+#: assets/js/builder/library.js:288
+msgid "Draft"
+msgstr "Taslak"
+
+#: templates/admin/core/import.php:100 assets/js/builder/builder.js:817
+#: assets/js/builder/fields.js:224
+msgid "Options"
+msgstr "Seçenekler"
+
+#: templates/admin/core/import.php:103
+msgid "The whole question bank"
+msgstr "Tüm soru bankası"
+
+#: templates/admin/core/import.php:103
+msgid ""
+"Also the questions no quiz uses. The quizzes’ own questions always come with "
+"them."
+msgstr ""
+"Hiçbir testin kullanmadığı sorular da. Testlerin kendi soruları her zaman "
+"onlarla gelir."
+
+#: templates/admin/core/import.php:104
+msgid "Results and reviews"
+msgstr "Sonuçlar ve değerlendirmeler"
+
+#: templates/admin/core/import.php:104
+msgid ""
+"Each result with the answers given, its marks and its date. Results of "
+"students who no longer have an account stay as guest results."
+msgstr ""
+"Her sonuç, verilen cevaplar, puanları ve tarihiyle. Artık hesabı olmayan "
+"öğrencilerin sonuçları misafir sonucu olarak kalır."
+
+#: templates/admin/core/import.php:105
+msgid "Certificates Quiz Maker gave"
+msgstr "Quiz Maker'ın verdiği sertifikalar"
+
+#: templates/admin/core/import.php:105
+msgid ""
+"A Yalla Exams certificate for each one, dated as it was. Guests had no "
+"account, so their old certificate file stays linked to their result."
+msgstr ""
+"Her biri için tarihi korunarak bir Yalla Exams sertifikası. Misafirlerin "
+"hesabı yoktu; bu yüzden eski sertifika dosyaları sonuçlarına bağlı kalır."
+
+#: templates/admin/core/import.php:106
+msgid "Certificates for every result that reached the certificate score"
+msgstr "Sertifika puanına ulaşan her sonuç için sertifika"
+
+#: templates/admin/core/import.php:106
+msgid ""
+"Also for results Quiz Maker didn’t send a certificate for. Off: only the "
+"certificates that were given."
+msgstr ""
+"Quiz Maker'ın sertifika göndermediği sonuçlar için de. Kapalı: yalnızca "
+"verilmiş sertifikalar."
+
+#: templates/admin/core/import.php:107
 msgid "General settings and button texts"
 msgstr "Genel ayarlar ve düğme metinleri"
 
-#: templates/admin/core/import.php:78
-msgid "Question bank: categories, tags and questions"
-msgstr "Soru bankası: kategoriler, etiketler ve sorular"
+#: templates/admin/core/import.php:107
+msgid "Replaces the matching Yalla Exams settings with Quiz Maker’s."
+msgstr "Eşleşen Yalla Exams ayarlarını Quiz Maker'ınkilerle değiştirir."
 
-#: templates/admin/core/import.php:79
-msgid "Exams with their categories and settings"
-msgstr "Kategorileri ve ayarlarıyla sınavlar"
+#: templates/admin/core/import.php:117
+msgid "Start the import"
+msgstr "İçe aktarmayı başlat"
 
-#: templates/admin/core/import.php:80
-msgid "Results and reviews (scores only, without the answers given)"
+#: templates/admin/core/import.php:122 templates/front/admin-chains.php:52
+msgid "Report"
+msgstr "Rapor"
+
+#: templates/admin/core/import.php:129
+msgid "Open a few exams and results and check them."
+msgstr "Birkaç sınavı ve sonucu açıp kontrol edin."
+
+#: templates/admin/core/import.php:130
+msgid ""
+"Put the new exams on your pages: old Quiz Maker shortcodes open the imported "
+"exams once Quiz Maker is off."
 msgstr ""
-"Sonuçlar ve değerlendirmeler (yalnızca puanlar, verilen cevaplar olmadan)"
+"Yeni sınavları sayfalarınıza ekleyin: Quiz Maker kapatıldığında eski Quiz "
+"Maker kısa kodları içe aktarılan sınavları açar."
+
+#: templates/admin/core/import.php:131
+msgid ""
+"Turn Quiz Maker off in Plugins. Keep it installed until you are sure; its "
+"data stays."
+msgstr ""
+"Eklentiler'den Quiz Maker'ı kapatın. Emin olana kadar kurulu tutun; verileri "
+"kalır."
 
 #: templates/admin/core/settings.php:50
 msgid "Settings tabs"
@@ -12341,8 +12587,8 @@ msgid ""
 "Exams moved to the trash wait here until you restore them or delete them for "
 "good."
 msgstr ""
-"Çöp kutusuna taşınan sınavlar, geri yükleyene veya kalıcı olarak silene "
-"kadar burada bekler."
+"Çöp kutusuna taşınan sınavlar, geri yükleyene veya kalıcı olarak silene kadar"
+" burada bekler."
 
 #: templates/admin/exams.php:199
 msgid "No exams match"
@@ -12361,8 +12607,8 @@ msgid ""
 "Add questions of any of 16 types, or draw them at random from the question "
 "bank. Add the exam to a course from its curriculum."
 msgstr ""
-"16 türden herhangi birinde soru ekleyin veya soru bankasından rastgele "
-"çekin. Sınavı bir kursa, kursun müfredatından ekleyin."
+"16 türden herhangi birinde soru ekleyin veya soru bankasından rastgele çekin."
+" Sınavı bir kursa, kursun müfredatından ekleyin."
 
 #: templates/admin/exams.php:208
 msgid "Ticked exams"
@@ -12434,15 +12680,6 @@ msgstr "%s puan"
 #: templates/admin/exams.php:290
 msgid "In the trash"
 msgstr "Çöp kutusunda"
-
-#: templates/admin/exams.php:290 assets/js/builder/builder.js:548
-#: assets/js/builder/builder.js:741 assets/js/builder/builder.js:914
-#: assets/js/builder/builder.js:1503 assets/js/builder/builder.js:1590
-#: assets/js/builder/library.js:47 assets/js/builder/library.js:136
-#: assets/js/builder/library.js:147 assets/js/builder/library.js:238
-#: assets/js/builder/library.js:253 assets/js/builder/library.js:288
-msgid "Draft"
-msgstr "Taslak"
 
 #. translators: %s: time
 #: templates/admin/exams.php:295 templates/front/admin-requests.php:73
@@ -12727,8 +12964,8 @@ msgid ""
 "Turn on Exam › Email › Issue a certificate. Signed-in students who reach the "
 "certificate score get one, and it shows up here."
 msgstr ""
-"Sınav › E-posta › Sertifika düzenle seçeneğini açın. Sertifika puanına "
-"ulaşan giriş yapmış öğrenciler bir sertifika alır ve burada görünür."
+"Sınav › E-posta › Sertifika düzenle seçeneğini açın. Sertifika puanına ulaşan"
+" giriş yapmış öğrenciler bir sertifika alır ve burada görünür."
 
 #. translators: %s: number
 #: templates/admin/results/certificates.php:80
@@ -12918,8 +13155,8 @@ msgstr "Yalnızca yeniler"
 msgid ""
 "Finished exams show up here. Try another exam or period if you expected some."
 msgstr ""
-"Biten sınavlar burada görünür. Sonuç bekliyorsanız başka bir sınav veya "
-"dönem deneyin."
+"Biten sınavlar burada görünür. Sonuç bekliyorsanız başka bir sınav veya dönem"
+" deneyin."
 
 #: templates/admin/results/results.php:327
 msgid "Nothing to grade"
@@ -13006,8 +13243,8 @@ msgid ""
 "Delete the picked results? Their answers are removed for good and the "
 "attempts no longer count."
 msgstr ""
-"Seçilen sonuçlar silinsin mi? Cevapları kalıcı olarak kaldırılır ve "
-"denemeler artık sayılmaz."
+"Seçilen sonuçlar silinsin mi? Cevapları kalıcı olarak kaldırılır ve denemeler"
+" artık sayılmaz."
 
 #. translators: %d: stars
 #: templates/admin/results/reviews.php:49
@@ -13028,8 +13265,8 @@ msgid ""
 "Turn on Exam › Results › Ask for a rating to let students rate an exam when "
 "they finish it."
 msgstr ""
-"Öğrencilerin bir sınavı bitirdiklerinde puanlayabilmesi için Sınav › "
-"Sonuçlar › Değerlendirme iste seçeneğini açın."
+"Öğrencilerin bir sınavı bitirdiklerinde puanlayabilmesi için Sınav › Sonuçlar"
+" › Değerlendirme iste seçeneğini açın."
 
 #. translators: 1: reviews 2: with text
 #: templates/admin/results/reviews.php:81
@@ -13298,8 +13535,8 @@ msgstr "Henüz anahtar kelime seçilmedi"
 
 #: templates/admin/results/stats.php:521
 msgid ""
-"Give answers keywords (A, B, C…) in personality-style exams to see which "
-"ones students pick."
+"Give answers keywords (A, B, C…) in personality-style exams to see which ones"
+" students pick."
 msgstr ""
 "Öğrencilerin hangilerini seçtiğini görmek için kişilik tarzı sınavlarda "
 "cevaplara anahtar kelimeler (A, B, C…) verin."
@@ -13574,8 +13811,8 @@ msgid ""
 "Get the results of the day, week or month in one email: finished exams, "
 "average score and pass rate, exam by exam."
 msgstr ""
-"Günün, haftanın veya ayın sonuçlarını tek bir e-postada alın: biten "
-"sınavlar, ortalama puan ve başarı oranı, sınav sınav."
+"Günün, haftanın veya ayın sonuçlarını tek bir e-postada alın: biten sınavlar,"
+" ortalama puan ve başarı oranı, sınav sınav."
 
 #. translators: %s: number
 #: templates/admin/results/summary.php:160
@@ -13621,9 +13858,9 @@ msgid ""
 "Turn on Exam › Proctoring › Track what students do to record leaving the "
 "window, copying, pasting and hints during an exam."
 msgstr ""
-"Sınav sırasında pencereden ayrılmayı, kopyalamayı, yapıştırmayı ve "
-"ipuçlarını kaydetmek için Sınav › Gözetim › Öğrencilerin yaptıklarını izle "
-"seçeneğini açın."
+"Sınav sırasında pencereden ayrılmayı, kopyalamayı, yapıştırmayı ve ipuçlarını"
+" kaydetmek için Sınav › Gözetim › Öğrencilerin yaptıklarını izle seçeneğini "
+"açın."
 
 #: templates/admin/results/tracking.php:99
 msgid "What happened"
@@ -13870,8 +14107,8 @@ msgid ""
 "Your instructor will grade the answers. You’ll get an email when your final "
 "result is ready."
 msgstr ""
-"Eğitmeniniz cevapları notlandıracak. Kesin sonucunuz hazır olduğunda bir e-"
-"posta alacaksınız."
+"Eğitmeniniz cevapları notlandıracak. Kesin sonucunuz hazır olduğunda bir "
+"e-posta alacaksınız."
 
 #. translators: %s: pass mark, like 70%
 #: templates/exam/result.php:149
@@ -14382,8 +14619,8 @@ msgstr "Arka arkaya girilen sınavlar"
 
 #: templates/front/admin-chains.php:34
 msgid ""
-"A chain opens each exam once the one before is done, or passed, and ends "
-"with a report."
+"A chain opens each exam once the one before is done, or passed, and ends with"
+" a report."
 msgstr ""
 "Zincir, her sınavı bir öncekinin bitirilmesinden veya geçilmesinden sonra "
 "açar ve bir raporla biter."
@@ -14400,10 +14637,6 @@ msgstr "Kısa kod"
 #: templates/front/chain.php:59
 msgid "Pass to continue"
 msgstr "Devam etmek için geçin"
-
-#: templates/front/admin-chains.php:52
-msgid "Report"
-msgstr "Rapor"
 
 #: templates/front/admin-chains.php:72
 msgid "This chain doesn’t exist."
@@ -15503,8 +15736,8 @@ msgstr "En fazla kelime"
 msgid ""
 "Essays wait for you to grade them. The student is emailed when you finish."
 msgstr ""
-"Kompozisyonlar sizin notlandırmanızı bekler. Bitirdiğinizde öğrenciye e-"
-"posta gönderilir."
+"Kompozisyonlar sizin notlandırmanızı bekler. Bitirdiğinizde öğrenciye e-posta"
+" gönderilir."
 
 #: assets/js/builder/builder.js:296
 msgid "Scale"
@@ -15556,8 +15789,8 @@ msgstr "Bilgi kutularının cevabı yoktur ve numaralandırılmaz."
 
 #: assets/js/builder/builder.js:313
 msgid ""
-"No blanks yet. Put the cursor where a word is missing and press “Blank”. "
-"Each blank shows here so you can give its answer."
+"No blanks yet. Put the cursor where a word is missing and press “Blank”. Each"
+" blank shows here so you can give its answer."
 msgstr ""
 "Henüz boşluk yok. İmleci eksik kelimenin yerine koyup “Boşluk”a basın. Her "
 "boşluk burada görünür, böylece cevabını girebilirsiniz."
@@ -15603,7 +15836,7 @@ msgid "It couldn’t be saved."
 msgstr "Kaydedilemedi."
 
 #: assets/js/builder/builder.js:420 assets/js/builder/builder.js:1349
-#: assets/js/builder/fields.js:316
+#: assets/js/builder/fields.js:317
 msgid "Link address"
 msgstr "Bağlantı adresi"
 
@@ -15883,10 +16116,6 @@ msgstr "E-posta listeleri ve hizmetler"
 msgid "More limits"
 msgstr "Diğer sınırlar"
 
-#: assets/js/builder/builder.js:817 assets/js/builder/fields.js:224
-msgid "Options"
-msgstr "Seçenekler"
-
 #: assets/js/builder/builder.js:844
 msgid "Sections"
 msgstr "Bölümler"
@@ -15929,8 +16158,8 @@ msgstr "Öğrenciler kategorileri seçer"
 
 #: assets/js/builder/builder.js:907
 msgid ""
-"The student chooses which question categories to answer (set up in Settings "
-"› Pick categories)."
+"The student chooses which question categories to answer (set up in Settings ›"
+" Pick categories)."
 msgstr ""
 "Öğrenci hangi soru kategorilerini cevaplayacağını seçer (Ayarlar › Kategori "
 "seçimi bölümünde ayarlanır)."
@@ -16056,8 +16285,8 @@ msgid ""
 "No fields yet. Drag a saved field here, or make a new one, for example "
 "“School” or “Student ID”."
 msgstr ""
-"Henüz alan yok. Buraya kayıtlı bir alan sürükleyin veya “Okul” ya da "
-"“Öğrenci numarası” gibi yeni bir alan oluşturun."
+"Henüz alan yok. Buraya kayıtlı bir alan sürükleyin veya “Okul” ya da “Öğrenci"
+" numarası” gibi yeni bir alan oluşturun."
 
 #: assets/js/builder/builder.js:966
 msgid "Students it opens for (0 = no limit)"
@@ -16164,8 +16393,8 @@ msgid ""
 "No categories yet. Add the categories to draw from and how many questions "
 "each gives."
 msgstr ""
-"Henüz kategori yok. Soruların çekileceği kategorileri ve her birinin kaç "
-"soru vereceğini ekleyin."
+"Henüz kategori yok. Soruların çekileceği kategorileri ve her birinin kaç soru"
+" vereceğini ekleyin."
 
 #: assets/js/builder/builder.js:1081 assets/js/builder/builder.js:1115
 msgid "Choose a category"
@@ -16209,11 +16438,11 @@ msgstr "cevaplandı"
 
 #: assets/js/builder/builder.js:1103
 msgid ""
-"No conditions yet. A condition shows its own message, email text or next "
-"page when the answers match its rules."
+"No conditions yet. A condition shows its own message, email text or next page"
+" when the answers match its rules."
 msgstr ""
-"Henüz koşul yok. Bir koşul, cevaplar kurallarına uyduğunda kendi mesajını, e-"
-"posta metnini veya sonraki sayfasını gösterir."
+"Henüz koşul yok. Bir koşul, cevaplar kurallarına uyduğunda kendi mesajını, "
+"e-posta metnini veya sonraki sayfasını gösterir."
 
 #: assets/js/builder/builder.js:1103
 msgid ""
@@ -16441,8 +16670,8 @@ msgstr[1] "%d işaretli"
 msgid ""
 "Delete %d question? Exams that use it stop serving it. Past results keep it."
 msgid_plural ""
-"Delete %d questions? Exams that use them stop serving them. Past results "
-"keep them."
+"Delete %d questions? Exams that use them stop serving them. Past results keep"
+" them."
 msgstr[0] ""
 "%d soru silinsin mi? Onu kullanan sınavlar artık sunmaz. Geçmiş sonuçlar "
 "korur."
@@ -16548,8 +16777,8 @@ msgid ""
 "Delete this question? It’s used in %d exam and will stop being served there. "
 "Past results keep it."
 msgid_plural ""
-"Delete this question? It’s used in %d exams and will stop being served "
-"there. Past results keep it."
+"Delete this question? It’s used in %d exams and will stop being served there."
+" Past results keep it."
 msgstr[0] ""
 "Bu soru silinsin mi? %d sınavda kullanılıyor ve orada artık sunulmayacak. "
 "Geçmiş sonuçlarda korunur."
@@ -16715,11 +16944,11 @@ msgstr "Telefonlar"
 msgid "No one chosen yet."
 msgstr "Henüz kimse seçilmedi."
 
-#: assets/js/builder/fields.js:334
+#: assets/js/builder/fields.js:335
 msgid "No one matches."
 msgstr "Eşleşen kimse yok."
 
-#: assets/js/builder/fields.js:335
+#: assets/js/builder/fields.js:336
 msgid "People couldn’t be searched."
 msgstr "Kişiler aranamadı."
 
@@ -17395,3 +17624,51 @@ msgstr "Listeler yüklendi."
 #: includes/integrations/assets/admin.js:110
 msgid "No lists found."
 msgstr "Liste bulunamadı."
+
+#~ msgid ""
+#~ "Fill-in-the-blank and matching questions were imported as drafts: open each "
+#~ "one in the question bank to set its answers again."
+#~ msgstr ""
+#~ "Boşluk doldurma ve eşleştirme soruları taslak olarak içe aktarıldı: "
+#~ "cevaplarını yeniden ayarlamak için her birini soru bankasında açın."
+
+#~ msgid "Pick what to import."
+#~ msgstr "İçe aktarılacakları seçin."
+
+#~ msgid "Import finished. What was brought over is listed below."
+#~ msgstr "İçe aktarma tamamlandı. Aktarılanlar aşağıda listelenmiştir."
+
+#~ msgid "Last import"
+#~ msgstr "Son içe aktarma"
+
+#~ msgid "Nothing new: everything picked was imported before."
+#~ msgstr "Yeni bir şey yok: seçilen her şey daha önce içe aktarılmış."
+
+#~ msgid "From Quiz Maker"
+#~ msgstr "Quiz Maker’dan"
+
+#~ msgid ""
+#~ "Only the data is read: the other plugin doesn’t need to be active. Importing "
+#~ "again only adds what is new."
+#~ msgstr ""
+#~ "Yalnızca veriler okunur: diğer eklentinin etkin olması gerekmez. Yeniden içe "
+#~ "aktarma yalnızca yenileri ekler."
+
+#~ msgid "Found"
+#~ msgstr "Bulunan"
+
+#~ msgid "Rows"
+#~ msgstr "Satır"
+
+#~ msgid "Imported before"
+#~ msgstr "Daha önce içe aktarılan"
+
+#~ msgid "Question bank: categories, tags and questions"
+#~ msgstr "Soru bankası: kategoriler, etiketler ve sorular"
+
+#~ msgid "Exams with their categories and settings"
+#~ msgstr "Kategorileri ve ayarlarıyla sınavlar"
+
+#~ msgid "Results and reviews (scores only, without the answers given)"
+#~ msgstr ""
+#~ "Sonuçlar ve değerlendirmeler (yalnızca puanlar, verilen cevaplar olmadan)"

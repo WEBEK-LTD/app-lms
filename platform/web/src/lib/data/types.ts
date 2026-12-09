@@ -1,3 +1,4 @@
+import type { CustomAppKitChanges } from "../custom-apps/kit";
 import type { OrderMoney } from "../market/money";
 import type { Plan, PlanExtrasSetting, PlanSetting } from "../plans";
 import type { PeriodMonths } from "../billing/periods";
@@ -453,6 +454,13 @@ export interface HostedSettings {
   passwordSignIn?: PasswordSignInSettings | null;
   /** 118.3 Yallapp Studio: the sign-in screen's look and the account menu (lib/studio/screens.ts). */
   studioScreens?: StudioScreens | null;
+  /**
+   * 258 A template for the whole project taken on the Branding step: its
+   * screens wait here for the next publish (lib/pages/layout.ts
+   * publishLayout), and go with a discarded draft. The app is served
+   * `studioScreens` meanwhile.
+   */
+  studioScreensPending?: StudioScreens | null;
   /** 127 The app was started from one of our demos (/start): the editor's "Your first steps", until they are done or hidden. */
   firstSteps?: FirstSteps | null;
   /** 18 The owner's own WhatsApp number on WABEK, for this app's phone codes; Yallapp's sender when missing. */
@@ -1070,6 +1078,8 @@ export interface Build {
   rebuildOf?: number | null;
   /** 89.2 How "We publish for you" releases it (the app's staged release when queued); null: as before. */
   release?: BuildRelease | null;
+  /** 255 The custom app it's built from (custom-apps/<slug>/); null or missing: Yallapp's own app (mobile/). */
+  customApp?: string | null;
   createdAt: Date;
   startedAt: Date | null;
   finishedAt: Date | null;
@@ -3958,8 +3968,10 @@ export interface PlatformSettingValues {
   designs: DesignsSetting;
 }
 
-/** 124 The kinds of occasion the site has a page for (lib/occasions). */
-export type OccasionTemplate = "black_friday";
+/** 124 The kinds of occasion the site has a page for (lib/occasions); 253 New Year's Studio bundle. */
+export type OccasionTemplate = "black_friday" | "new_year";
+/** 253 Where the team is with a website an offer's buyer is owed: to start, in progress, delivered. */
+export type OccasionWebsiteStatus = "to_start" | "in_progress" | "delivered";
 /** The plans an occasion's offer is for. */
 export type OccasionPlans = "all" | "regular" | "studio";
 /** 124 An occasion (Admin › Occasions): an offer for a season with its page, coupon and email. Days are Istanbul's, inclusive. */
@@ -3981,6 +3993,18 @@ export interface OccasionRecord {
   active: boolean;
   /** The coupon saving the occasion made or updated. */
   couponId: string | null;
+  /**
+   * 253 New Year: the one plan the offer is for (a Studio plan, the one the
+   * team named Business), in place of `plans`. With it, `percent` and
+   * `couponCode` are the yearly price's code (12 months only) and the
+   * `lifetime*` fields the lifetime price's (0 months only).
+   */
+  plan?: Plan | null;
+  lifetimePercent?: number;
+  lifetimeCouponCode?: string;
+  lifetimeCouponId?: string | null;
+  /** 253 The websites its buyers are owed, by plan payment (plan_payments.id); a payment without one is "to_start". */
+  websites?: Record<string, OccasionWebsiteStatus>;
   /** ISO time. */
   updatedAt: string;
   updatedBy: string;
@@ -6639,6 +6663,14 @@ export interface CouponClaimLimits {
   maxPerClient: number | null;
   /** Pending uses started after this still hold their place. */
   pendingSince: Date;
+  /**
+   * 253 One use per client among these coupons (a New Year offer's two
+   * codes): all of them are locked, in the order of their ids, and the
+   * client's uses of any of them counted, in the same transaction as the
+   * new use, so two payments at the same instant with the two codes can't
+   * both pass.
+   */
+  oneOfCoupons?: string[];
 }
 
 // 77 Chat in the app
@@ -8158,3 +8190,48 @@ export * from "./studio-market-types";
 
 // 212 A store's wishlist, reviews with photos, back in stock and product languages
 export * from "./shop-features-types";
+
+// 255 Custom apps: apps of their own (custom-apps/<slug>/ in the repository) the team assigns to clients' apps.
+export const CUSTOM_APP_STATUSES = ["active", "draft", "retired"] as const;
+/** active: assigned apps are built from it; draft: not ready, assigned apps build as usual; retired: no longer used. */
+export type CustomAppStatus = (typeof CUSTOM_APP_STATUSES)[number];
+
+export interface CustomApp {
+  id: string;
+  /** The folder the build pipeline builds (custom-apps/<slug>/), one of KNOWN_CUSTOM_APPS. */
+  slug: string;
+  name: string;
+  /** The real website it was made for: its name and address. */
+  siteName: string;
+  siteUrl: string;
+  status: CustomAppStatus;
+  /** The team's notes; never shown to clients. */
+  notes: string;
+  /** Preview screenshots: image addresses (absolute, or paths on this site). */
+  screenshots: string[];
+  /** The team's changes to its store kit (lib/custom-apps/kit.ts), on top of the repository's; null: none. */
+  kit: CustomAppKitChanges | null;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export type CustomAppPatch = Partial<Pick<CustomApp, "slug" | "name" | "siteName" | "siteUrl" | "status" | "notes" | "screenshots" | "kit">>;
+
+/** Who may use a custom app: one client's app, or (appId null) every app of the client. */
+/** 257 A client's changes to their custom app in Studio (only the fields that differ from editor.json's defaults). */
+export interface CustomAppLook {
+  appId: string;
+  customAppId: string;
+  values: Record<string, unknown>;
+  updatedAt: Date;
+  updatedBy: string;
+}
+
+export interface CustomAppAssignment {
+  id: string;
+  customAppId: string;
+  clientId: string;
+  appId: string | null;
+  createdAt: Date;
+  createdBy: string;
+}

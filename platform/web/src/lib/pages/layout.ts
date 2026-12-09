@@ -1,6 +1,7 @@
 import { sha256Hex } from "../crypto/tokens";
 import type { DataStore } from "../data/store";
 import type { App, AppLayoutRecord } from "../data/types";
+import { DEFAULT_HOSTED_SETTINGS } from "../data/types";
 import { foreignFigmaImages } from "../figma/images";
 import { pageFontFamilies, servedAppearance, shownAppearance, withLook } from "../fonts/look";
 import { platformSetting } from "../settings/platform";
@@ -185,6 +186,9 @@ export async function publishLayout(
     publishCount: count,
   };
   await store.saveAppLayout(published);
+  // 258 A template's screens waiting for this publish go live with it.
+  const pending = app.hostedSettings?.studioScreensPending;
+  if (pending) await store.updateApp(app.id, { hostedSettings: { ...DEFAULT_HOSTED_SETTINGS, ...app.hostedSettings, studioScreens: pending, studioScreensPending: null } }, now);
   // 82.4 Kept in the publish history, to go back to.
   await store.addLayoutVersion({ appId: app.id, number: count, layout: published.published!, publishedAt: now, publishedBy: by }, LAYOUT_VERSIONS_KEPT);
   // 139 What the app shows changed: its automatic store screenshots are made again in a few minutes (when they're on and it shows).
@@ -333,6 +337,8 @@ export async function discardDraft(store: DataStore, app: App, now: Date): Promi
   const draft = record.published ? contentOf(record.published) : inMainLanguage(defaultLayout(app, { ...(await appDefaults(store)), languages: record.draft.languages }, now));
   const saved = { ...record, draft, draftUpdatedAt: now };
   await store.saveAppLayout(saved);
+  // 258 A template's screens waiting for the publish go with the draft.
+  if (app.hostedSettings?.studioScreensPending) await store.updateApp(app.id, { hostedSettings: { ...DEFAULT_HOSTED_SETTINGS, ...app.hostedSettings, studioScreensPending: null } }, now);
   return saved;
 }
 

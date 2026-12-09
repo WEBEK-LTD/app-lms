@@ -120,6 +120,13 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   contract_codes: "account",
   contract_events: "account",
   contract_templates: "account",
+  // 254 An account's automatic contract waiting to be made or brought up to date.
+  contract_syncs: "account",
+  // 255 Custom apps and who may use them: the team's, never copied or moved with an app.
+  custom_apps: "account",
+  custom_app_assignments: "account",
+  // 257 A client's changes to their custom app in Studio: the app's own look, as its builds are (moves with it, never copied).
+  custom_app_looks: "builds",
 
   apps: "app",
 

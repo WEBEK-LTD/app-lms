@@ -260,9 +260,9 @@ export function AppScreen(props: AppScreenProps) {
   const d = props.drawing;
   const body =
     d.screen === "catalog" ? (
-      d.look === "explore" ? <Explore ctx={ctx} card={d.card} /> : <Catalog ctx={ctx} card={d.card} />
+      d.look === "explore" ? <Explore ctx={ctx} card={d.card} /> : d.look === "sheet" ? <Sheet ctx={ctx} /> : <Catalog ctx={ctx} card={d.card} />
     ) : d.screen === "my_courses" ? (
-      d.look === "premium" ? <PremiumMyCourses ctx={ctx} /> : <MyCourses ctx={ctx} />
+      d.look === "premium" ? <PremiumMyCourses ctx={ctx} /> : d.look === "sheet" ? <SheetMine ctx={ctx} /> : <MyCourses ctx={ctx} />
     ) : d.screen === "account" ? (
       d.look === "academy" ? <AcademyAccount ctx={ctx} screens={d.screens} /> : <Account ctx={ctx} screens={d.screens} onCard={d.look === "card"} />
     ) : d.screen === "course" ? (
@@ -320,6 +320,108 @@ function Explore({ ctx, card: look }: { ctx: Ctx; card: CourseCardLook | null })
         <InkChips p={p} labels={[w.all, w.freeChip, w.topRated, w.newest]} icons={[null, null, "star", null]} height={34} fontSize={12.5} />
       </div>
       <CourseList ctx={ctx} look={look} />
+    </div>
+  );
+}
+
+/** 258 B My courses as the contact sheet's (sheet_my_courses.dart): In progress and Completed on a track, each course on a card with a ring and its lessons done. */
+function SheetMine({ ctx }: { ctx: Ctx }) {
+  const { p, w, rtl } = ctx;
+  const courses = ctx.props.courses.slice(0, 3);
+  const kicker = { fontSize: rtl ? 12.5 : 11, fontWeight: rtl ? 700 : 800, letterSpacing: rtl ? 0 : 1.6, textTransform: rtl ? undefined : ("uppercase" as const) };
+  const shares = [42, 68, 15];
+  return (
+    <div style={{ display: "flex", flexDirection: "column", padding: "28px 20px 24px", gap: 12 }} data-my-courses-look="sheet">
+      <div style={{ height: 48, padding: 4, borderRadius: 14, background: p.dark ? "#14243A" : "#EAEFF4", display: "flex", marginBottom: 8 }}>
+        {[w.inProgress, w.completed].map((name, i) => (
+          <span key={name} style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 10, fontSize: 14, fontWeight: 700, background: i === 0 ? p.surface : "transparent", color: i === 0 ? p.text : p.textSecondary }}>
+            {name}
+          </span>
+        ))}
+      </div>
+      {courses.map((c, i) => {
+        const share = shares[i % shares.length]!;
+        return (
+          <div key={c.id} style={{ padding: 16, borderRadius: 20, background: p.surface, border: `1px solid ${p.divider}`, display: "flex", flexDirection: "column", gap: 16 }}>
+            <div style={{ display: "flex", gap: 16, alignItems: "flex-start" }}>
+              <span style={{ width: 82, height: 96, flex: "none", borderRadius: 18, background: c.imageUrl ? `url("${c.imageUrl}") center / cover no-repeat` : p.divider }} />
+              <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 6 }}>
+                <span style={{ color: p.textSecondary, ...kicker }}>{c.subtitle}</span>
+                <span style={{ fontSize: 17, fontWeight: 700, lineHeight: 1.25, color: p.text }}>{c.title}</span>
+              </div>
+              <span style={{ width: 52, height: 52, flex: "none", borderRadius: 26, border: `4px solid ${p.accent}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15, fontWeight: 700, color: p.text }}>{share}</span>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <span style={{ flex: 1, height: 3, borderRadius: 3, background: p.divider, overflow: "hidden" }}>
+                <span style={{ display: "block", width: `${share}%`, height: 3, background: p.accent }} />
+              </span>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/**
+ * 258 B The contact sheet (sheet_catalog.dart): a search line, the first categories on a switch, the first course wide,
+ * the others as postcards in two offset columns with their category's tag and an enrolled tick.
+ */
+function Sheet({ ctx }: { ctx: Ctx }) {
+  const { p, w, rtl } = ctx;
+  const tags = (ctx.props.categories.length ? ctx.props.categories : w.subjects).slice(0, 2);
+  const courses = ctx.props.courses.slice(0, 5);
+  const lead = courses[0];
+  const caps = (s: string) => (rtl ? s : s.toUpperCase());
+  const kicker = { fontSize: rtl ? 12.5 : 11, fontWeight: rtl ? 700 : 800, letterSpacing: rtl ? 0 : 1.6 } as const;
+  const photo = (url: string | null | undefined, height: number | string, radius: number) => (
+    <span style={{ display: "block", height, borderRadius: radius, background: url ? `url("${url}") center / cover no-repeat` : p.divider }} />
+  );
+  const card = (c: (typeof courses)[number], i: number) => {
+    const tag = tags[i % tags.length];
+    const onMain = i % 2 === 1;
+    return (
+      <div key={c.id} data-sheet-postcard="" style={{ display: "flex", flexDirection: "column", marginBottom: 24 }}>
+        <div style={{ position: "relative" }}>
+          {photo(c.imageUrl, i % 3 === 0 ? 180 : 150, 14)}
+          {tag ? <span data-sheet-tag="" style={{ position: "absolute", top: 10, insetInlineStart: 10, padding: "5px 9px", borderRadius: 9, background: onMain ? p.primary : "#FFFFFF", color: onMain ? "#FFFFFF" : p.primary, ...kicker }}>{caps(tag)}</span> : null}
+          {i === 0 ? (
+            <span data-sheet-enrolled="" style={{ position: "absolute", top: 10, insetInlineEnd: 10, width: 26, height: 26, borderRadius: 13, background: p.accent, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <I name="check" size={16} color="#FFFFFF" />
+            </span>
+          ) : null}
+        </div>
+        <span style={{ marginTop: 12, fontSize: 15, fontWeight: 700, lineHeight: 1.25, color: p.text }}>{c.title}</span>
+      </div>
+    );
+  };
+  const rest = courses.slice(1);
+  return (
+    <div style={{ display: "flex", flexDirection: "column", padding: "20px 20px 24px" }} data-catalog-look="sheet">
+      <div style={{ height: 54, display: "flex", alignItems: "center", gap: 12, paddingInline: 16, background: p.surface, borderRadius: 14, border: `1px solid ${p.divider}` }}>
+        <I name="search" size={22} color={p.textSecondary} />
+        <span style={{ fontSize: 15, color: p.textSecondary }}>{w.sheetSearch}</span>
+      </div>
+      <div style={{ marginTop: 16, height: 48, padding: 4, borderRadius: 14, background: p.dark ? "#14243A" : "#EAEFF4", display: "flex" }}>
+        {[w.all, ...tags].map((name, i) => (
+          <span key={name} style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 10, fontSize: 14, fontWeight: 700, background: i === 0 ? p.primary : "transparent", color: i === 0 ? "#FFFFFF" : p.textSecondary }}>
+            {name}
+          </span>
+        ))}
+      </div>
+      {lead ? (
+        <div style={{ marginTop: 20, display: "flex", flexDirection: "column" }}>
+          {photo(lead.imageUrl, 200, 20)}
+          <span style={{ marginTop: 16, color: p.textSecondary, ...kicker }}>
+            <span style={{ color: p.accent }}>{caps(w.sheetMostChosen)}</span>
+          </span>
+          <span style={{ marginTop: 8, fontSize: 26, fontWeight: 700, lineHeight: rtl ? 1.35 : 1.08, letterSpacing: rtl ? 0 : -1, color: p.text }}>{lead.title}</span>
+        </div>
+      ) : null}
+      <div style={{ marginTop: 28, display: "flex", gap: 16, alignItems: "flex-start" }}>
+        <div style={{ flex: 1, minWidth: 0 }}>{rest.filter((_, i) => i % 2 === 0).map((c, i) => card(c, i * 2))}</div>
+        <div style={{ flex: 1, minWidth: 0, paddingTop: 48 }}>{rest.filter((_, i) => i % 2 === 1).map((c, i) => card(c, i * 2 + 1))}</div>
+      </div>
     </div>
   );
 }
@@ -623,6 +725,11 @@ const ITEM_ICONS: Record<string, string> = {
   teach: "school",
   chat: "chat",
   notifications: "notifications",
+  edit_profile: "badge",
+  password: "key",
+  devices: "devices",
+  language: "translate",
+  appearance: "dark_mode",
   settings: "tune",
   help: "help",
   privacy: "article",
@@ -630,13 +737,15 @@ const ITEM_ICONS: Record<string, string> = {
   link: "link",
 };
 /** The entries an academy's app has (the others belong to other kinds of app). */
-const ACADEMY_ITEMS = new Set(["orders", "certificates", "memberships", "quiz_results", "live_classes", "learning_paths", "achievements", "wishlist", "downloads", "my_courses", "teachers", "teacher", "teach", "chat", "notifications", "settings", "help", "privacy", "terms", "link"]);
+const ACADEMY_ITEMS = new Set(["orders", "certificates", "memberships", "quiz_results", "live_classes", "learning_paths", "achievements", "wishlist", "downloads", "my_courses", "teachers", "teacher", "teach", "chat", "notifications", "edit_profile", "password", "devices", "language", "appearance", "settings", "help", "privacy", "terms", "link"]);
 const REQUIRED = new Set(["settings", "privacy", "terms"]);
 
 interface Line {
   key: string;
   icon: string;
   title: string;
+  /** 258 C The heading of the group this entry starts. */
+  section?: string;
 }
 
 function menuLines(ctx: Ctx, screens: StudioScreens | null): Line[] | null {
@@ -644,7 +753,8 @@ function menuLines(ctx: Ctx, screens: StudioScreens | null): Line[] | null {
   if (!items) return null;
   const lang = ctx.props.lang;
   const name = (e: AccountMenuEntry) => e.label[lang] || Object.values(e.label)[0] || ctx.w.items[e.key] || e.key;
-  return items.filter((e) => !e.hidden && ACADEMY_ITEMS.has(e.key)).map((e) => ({ key: e.key, icon: e.icon ?? ITEM_ICONS[e.key] ?? "link", title: name(e) }));
+  const heading = (e: AccountMenuEntry) => (e.section ? e.section[lang] || Object.values(e.section)[0] : undefined);
+  return items.filter((e) => !e.hidden && ACADEMY_ITEMS.has(e.key)).map((e) => ({ key: e.key, icon: e.icon ?? ITEM_ICONS[e.key] ?? "link", title: name(e), ...(heading(e) ? { section: heading(e) } : {}) }));
 }
 
 function Chevron({ ctx, size = 18 }: { ctx: Ctx; size?: number }) {
@@ -737,18 +847,39 @@ function Account({ ctx, screens, onCard }: { ctx: Ctx; screens: StudioScreens | 
       {chevron ? <Chevron ctx={ctx} size={20} /> : null}
     </div>
   );
+  // 258 C The tiles look: each icon on a soft tile in the link colour, the headings in small spaced capitals.
+  const tiles = screens?.account_menu?.list === "tiles";
+  const link = p.dark ? "#8CC4EE" : "#1F6FB2";
+  const tiled = (icon: string, title: string) => (
+    <div style={{ minHeight: 56, display: "flex", alignItems: "center", gap: 12, padding: "10px 16px", boxSizing: "border-box" }}>
+      <span style={{ width: 30, height: 30, borderRadius: 9, flex: "none", display: "flex", alignItems: "center", justifyContent: "center", background: alpha(link, p.dark ? 0.2 : 0.12) }}>
+        <I name={icon} size={18} color={link} />
+      </span>
+      <span style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: 600, color: p.text, ...one }}>{title}</span>
+      <Chevron ctx={ctx} size={20} />
+    </div>
+  );
   const group = (title: string | null, lines: Line[]) => (
-    <div>
-      {title ? <div style={{ padding: "0 4px 8px", fontSize: 13, fontWeight: 600, color: p.textSecondary }}>{title}</div> : null}
+    <div key={`${title}-${lines[0]?.key}`}>
+      {title ? <div data-account-section={tiles ? "tiles" : undefined} style={tiles ? { padding: "0 4px 10px", fontSize: 11, fontWeight: 800, letterSpacing: "0.14em", textTransform: "uppercase", color: p.textSecondary } : { padding: "0 4px 8px", fontSize: 13, fontWeight: 600, color: p.textSecondary }}>{title}</div> : null}
       <div style={{ ...card(p), overflow: "hidden" }}>
         {lines.map((l, i) => (
-          <div key={`${l.key}-${i}`} style={{ borderTop: i ? `1px solid ${p.divider}` : undefined }}>
-            {tile(l.icon, l.title)}
+          <div key={`${l.key}-${i}`} style={{ borderTop: i ? `1px solid ${p.divider}` : undefined, marginInlineStart: i && tiles ? 58 : 0 }}>
+            {tiles ? tiled(l.icon, l.title) : tile(l.icon, l.title)}
           </div>
         ))}
       </div>
     </div>
   );
+  // 258 C Each entry with a heading starts a group.
+  const groups = (lines: Line[]) => {
+    const out: { title: string; lines: Line[] }[] = [];
+    for (const l of lines) {
+      if (l.section || !out.length) out.push({ title: l.section ?? w.accountAndApp, lines: [] });
+      out[out.length - 1]!.lines.push(l);
+    }
+    return out.map((g) => group(g.title, g.lines));
+  };
   const item = (key: string): Line => ({ key, icon: ITEM_ICONS[key]!, title: w.items[key]! });
   return (
     <div style={{ padding: "24px 20px 24px", display: "flex", flexDirection: "column", gap: 18 }}>
@@ -765,7 +896,7 @@ function Account({ ctx, screens, onCard }: { ctx: Ctx; screens: StudioScreens | 
         <span style={{ padding: "8px 16px", borderRadius: 999, border: `1px solid ${onCard ? p.onPrimary : p.border}`, color: onCard ? p.onPrimary : p.primary, fontSize: 14, fontWeight: 600 }}>{w.edit}</span>
       </div>
       {designed ? (
-        group(w.accountAndApp, designed)
+        groups(designed)
       ) : (
         <>
           {group(w.learningGroup, ["certificates", "quiz_results", "wishlist", "orders"].map(item))}

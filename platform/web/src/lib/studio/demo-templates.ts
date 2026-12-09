@@ -255,9 +255,11 @@ export function translating(ctx: SectionContext): { ctx: SectionContext; transla
   // 128.11 The whole page: its elements and its header's title the template wrote (the premium academy's greeting, signed out), in the other languages too.
   const page = (made: StudioPage): StudioPage => {
     const titles = made.header ? all(made.header.title) : null;
+    // 258 B And its line (a title band's).
+    const lines = made.header ? all(made.header.subtitle) : null;
     const header =
-      made.header && titles
-        ? { ...made.header, translations: Object.fromEntries(others.map((l) => [l, { ...(made.header!.translations?.[l] ?? {}), title: titles[l]! }])) as NonNullable<StudioPage["header"]>["translations"] }
+      made.header && (titles || lines)
+        ? { ...made.header, translations: Object.fromEntries(others.map((l) => [l, { ...(made.header!.translations?.[l] ?? {}), ...(titles ? { title: titles[l]! } : {}), ...(lines ? { subtitle: lines[l]! } : {}) }])) as NonNullable<StudioPage["header"]>["translations"] }
         : made.header;
     return { ...made, ...(header !== undefined ? { header } : {}), body: translate(made.body) };
   };

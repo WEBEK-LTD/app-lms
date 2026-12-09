@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { cancelContractAction, resendContractAction, sendContractAction } from "@/app/actions/admin-contracts";
+import { cancelContractAction, resendContractAction, saveAutoNoteAction, sendContractAction } from "@/app/actions/admin-contracts";
 import { ContractText } from "@/components/contract-text";
 import { Icon } from "@/components/icon";
 import { ConfirmSubmit } from "@/components/studio-market/confirm";
@@ -9,7 +9,7 @@ import { Badge, btn } from "@/components/ui";
 import { can } from "@/lib/admin/permissions";
 import { requireAdmin } from "@/lib/auth/session";
 import { contractTime } from "@/lib/contracts/pdf";
-import { CONTRACT_REFUSALS, ensureDefaultTemplates, newestTemplates, partyReady, versionIntact, yallappParty, type ContractRefusal } from "@/lib/contracts/service";
+import { CONTRACT_KEEP_DAYS, CONTRACT_REFUSALS, contractDeletesOn, ensureDefaultTemplates, newestTemplates, partyReady, versionIntact, yallappParty, type ContractRefusal } from "@/lib/contracts/service";
 import { getStore } from "@/lib/data";
 import { ChangeContractForm } from "../forms";
 import { LANG_NAME, STATUS_LABEL, STATUS_TONE, VERSION_LABEL } from "../labels";
@@ -23,6 +23,8 @@ const DONE: Record<string, string> = {
   resent: "Sent again with a new link. The earlier link no longer works.",
   version: "The new version is saved and sent. The client signs it again; the versions before it are kept as they were.",
   cancelled: "The contract is cancelled. Its signed versions stay as they were.",
+  auto: "This account has a subscription: its automatic contract, made from its services, is below.",
+  auto_failed: "The note is saved, but the new version couldn't be made. See Needs attention on the Contracts page.",
 };
 
 const EVENT_LABEL: Record<string, string> = {
@@ -101,6 +103,11 @@ export default async function ContractPage({ params, searchParams }: PageProps<"
       {refused ? (
         <p role="alert" className="m-0 rounded-xl bg-danger-bg px-4 py-3 text-sm font-semibold text-danger">
           {refused}
+        </p>
+      ) : null}
+      {contract.accountDeletedAt ? (
+        <p role="status" className="m-0 rounded-xl bg-ivory px-4 py-3 text-sm font-semibold">
+          The client&apos;s account was deleted on {contractTime(contract.accountDeletedAt)}. This contract is kept {CONTRACT_KEEP_DAYS} days, then deleted on {contractTime(contractDeletesOn(contract)!)} with its versions and signatures.
         </p>
       ) : null}
       {usedTemplate?.review === "draft" && open ? (
@@ -197,7 +204,33 @@ export default async function ContractPage({ params, searchParams }: PageProps<"
         <ContractText body={latest.body} lang={contract.lang} />
       </section>
 
-      {manage && open && chosen ? (
+      {contract.autoClientId ? (
+        <section aria-labelledby="h-auto" className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-5 sm:p-6">
+          <div className="flex flex-col gap-1">
+            <h2 id="h-auto" className="m-0 flex items-center gap-2 text-[19px] font-bold">
+              <Icon name="sync" size={20} />
+              Automatic contract
+            </h2>
+            <p className="m-0 text-[13px] text-muted">
+              Made from the account&apos;s services (its apps&apos; plans with the period and price paid, the plans&apos; features and limits, paid add-ons, Yalla products and a bundle offer). A change to them makes a new version to sign; a renewal doesn&apos;t. The services aren&apos;t picked here: only a note.
+            </p>
+          </div>
+          {manage && open ? (
+            <form action={saveAutoNoteAction} className="flex flex-col gap-3">
+              <input type="hidden" name="id" value={contract.id} />
+              <label htmlFor="f-auto-note" className="text-sm font-semibold">
+                Note
+              </label>
+              <textarea id="f-auto-note" name="note" maxLength={1000} defaultValue={contract.note ?? ""} className="min-h-[80px] w-full rounded-[10px] border border-line-strong bg-white px-3 py-2 text-sm" />
+              <ConfirmSubmit confirm={`Save the note and send version ${latest.version + 1} to sign?`} className={`${btn.primary} h-10 w-fit cursor-pointer text-sm`}>
+                Save the note and send a new version
+              </ConfirmSubmit>
+            </form>
+          ) : null}
+        </section>
+      ) : null}
+
+      {manage && open && chosen && !contract.autoClientId ? (
         <section aria-labelledby="h-change" className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-5 sm:p-6">
           <div className="flex flex-col gap-1">
             <h2 id="h-change" className="m-0 text-[19px] font-bold">

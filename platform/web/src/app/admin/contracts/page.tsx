@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { retryContractSyncAction, sendToCurrentSubscribersAction } from "@/app/actions/admin-contracts";
 import { Icon } from "@/components/icon";
+import { ConfirmSubmit } from "@/components/studio-market/confirm";
+import { subscribersWithoutContract } from "@/lib/contracts/auto";
+import { contractTime } from "@/lib/contracts/pdf";
 import { ReadOnly } from "@/components/read-only";
 import { Badge, btn, formatDate } from "@/components/ui";
 import { can } from "@/lib/admin/permissions";
@@ -12,6 +16,15 @@ import { ContractPartyForm } from "./forms";
 import { LANG_NAME, STATUS_LABEL, STATUS_TONE } from "./labels";
 
 export const metadata: Metadata = { title: "Contracts" };
+
+const RETRIED: Record<string, string> = {
+  created: "Done: the contract was made and sent.",
+  new_version: "Done: a new version was made and sent.",
+  unchanged: "Done: the contract already matches the account's services.",
+  no_subscription: "The account has no paid plan now: there is nothing to make.",
+  cancelled: "The account's contract was cancelled: nothing was made.",
+  failed: "It failed again. The error is below.",
+};
 
 const FILTERS = [{ id: "all", label: "All" }, { id: "not_signed", label: "Not signed" }, ...CONTRACT_STATUSES.map((s) => ({ id: s, label: STATUS_LABEL[s] }))] as const;
 
@@ -26,7 +39,20 @@ export default async function ContractsPage({ searchParams }: PageProps<"/admin/
   const query = await searchParams;
   const filter = typeof query.status === "string" && FILTERS.some((f) => f.id === query.status) ? query.status : "all";
   const store = await getStore();
-  const [all, party] = await Promise.all([store.listContracts({ limit: 1000 }), yallappParty(store)]);
+  const now = new Date();
+  const [all, party, syncs, waitingSubscribers] = await Promise.all([store.listContracts({ limit: 1000 }), yallappParty(store), store.listContractSyncs(), subscribersWithoutContract(store, now)]);
+  // 254 Automatic contracts that failed, with their account, for the team to retry.
+  const failures = await Promise.all(
+    syncs
+      .filter((s) => s.lastError)
+      .map(async (s) => {
+        const client = await store.getClientById(s.clientId);
+        const user = client ? await store.getUserById(client.userId) : null;
+        return { ...s, name: user?.name ?? s.clientId, email: user?.email ?? "" };
+      }),
+  );
+  const subscribersDone = typeof query.subscribers === "string" ? /^(\d+)\.(\d+)$/.exec(query.subscribers) : null;
+  const retried = typeof query.retried === "string" ? RETRIED[query.retried] : undefined;
   const count = (id: string) => (id === "all" ? all.length : id === "not_signed" ? all.filter((c) => NOT_SIGNED.includes(c.status)).length : all.filter((c) => c.status === id).length);
   const rows = filter === "all" ? all : filter === "not_signed" ? all.filter((c) => NOT_SIGNED.includes(c.status)) : all.filter((c) => c.status === (filter as ContractStatus));
   const manage = can(adminRole, "contracts.manage");
@@ -55,6 +81,75 @@ export default async function ContractsPage({ searchParams }: PageProps<"/admin/
         <p role="status" className="m-0 rounded-xl bg-warn-bg px-4 py-3 text-sm font-semibold text-warn">
           Save Yallapp&apos;s legal name and registration below before sending a contract. They are kept in the database, never in the code.
         </p>
+      ) : null}
+
+      {retried ? (
+        <p role="status" className="m-0 rounded-xl bg-ivory px-4 py-3 text-sm font-semibold">
+          {retried}
+        </p>
+      ) : null}
+      {subscribersDone ? (
+        <p role="status" className="m-0 rounded-xl bg-ivory px-4 py-3 text-sm font-semibold">
+          {subscribersDone[1] === "0" ? "Every current subscriber has a contract: nothing was sent." : `${subscribersDone[1]} asked for: ${subscribersDone[2]} sent now${Number(subscribersDone[1]) > Number(subscribersDone[2]) ? ", the rest in the next minutes (or under Needs attention)" : ""}.`}
+        </p>
+      ) : null}
+
+      {failures.length ? (
+        <section aria-labelledby="h-attention" className="flex flex-col rounded-2xl border border-line bg-white">
+          <div className="flex flex-col gap-1 border-b border-line-soft px-5 py-4">
+            <h2 id="h-attention" className="m-0 flex items-center gap-2 text-[19px] font-bold">
+              <Icon name="warning" size={20} className="text-warn" />
+              Needs attention
+            </h2>
+            <p className="m-0 text-[13px] text-muted">Automatic contracts that couldn&apos;t be made or sent. Payments are never held for them; each is tried again an hour later, or now with Retry.</p>
+          </div>
+          <ul className="m-0 list-none p-0" aria-label="Needs attention">
+            {failures.map((f) => (
+              <li key={f.clientId} data-contract-attention={f.clientId} className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line-soft px-5 py-3.5 last:border-b-0">
+                <span className="flex min-w-0 flex-[1_1_320px] flex-col gap-0.5">
+                  <Link href={`/admin/clients/${f.clientId}`} className="text-[15px] font-bold">
+                    {f.name}
+                  </Link>
+                  <span className="text-[13px] text-muted">
+                    {f.email} · {f.attempts} {f.attempts === 1 ? "try" : "tries"}, last {f.failedAt ? contractTime(f.failedAt) : "—"}, next {contractTime(f.dueAt)}
+                  </span>
+                  <span className="text-[13px] text-danger">{f.lastError}</span>
+                </span>
+                {manage ? (
+                  <form action={retryContractSyncAction}>
+                    <input type="hidden" name="clientId" value={f.clientId} />
+                    <button type="submit" className={`${btn.pill} h-9 cursor-pointer`}>
+                      <Icon name="refresh" size={17} />
+                      Retry
+                    </button>
+                  </form>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {manage ? (
+        <section aria-labelledby="h-subscribers" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-white p-5">
+          <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-1">
+            <h2 id="h-subscribers" className="m-0 text-[17px] font-bold">
+              Automatic contracts
+            </h2>
+            <p className="m-0 text-[13px] text-muted">
+              An account&apos;s first paid plan makes its contract from its services and sends it; a change to its services makes a new version to sign. Subscribers from before get theirs only when you send them here.
+            </p>
+          </div>
+          <form action={sendToCurrentSubscribersAction}>
+            <ConfirmSubmit
+              confirm={`Send a contract to ${waitingSubscribers.length} current ${waitingSubscribers.length === 1 ? "subscriber" : "subscribers"} without one? Each gets an email to sign it.`}
+              className={`${btn.secondary} h-10 cursor-pointer text-sm`}
+            >
+              <Icon name="send" size={18} />
+              Send to current subscribers without a contract ({waitingSubscribers.length})
+            </ConfirmSubmit>
+          </form>
+        </section>
       ) : null}
 
       <section aria-labelledby="h-contracts" className="flex flex-col rounded-2xl border border-line bg-white">
@@ -88,6 +183,7 @@ export default async function ContractsPage({ searchParams }: PageProps<"/admin/
                     <span className="text-[13px] text-muted">
                       {c.number} · version {c.currentVersion} · {LANG_NAME[c.lang]} · {c.recipientEmail}
                       {c.clientId ? " · on Yallapp" : ""}
+                      {c.autoClientId ? " · automatic" : ""}
                     </span>
                   </span>
                   <span className="text-[13px] text-muted">Changed {formatDate(c.updatedAt)}</span>

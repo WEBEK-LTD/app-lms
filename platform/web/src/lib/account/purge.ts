@@ -1,4 +1,5 @@
 import { purgeAppFiles, type PurgeDeps } from "../apps/deletion";
+import { keepContractsOfDeletedAccount } from "../contracts/service";
 import { appLabel } from "../app/label";
 import { receiptNumber } from "../billing/receipt";
 import { newId } from "../crypto/tokens";
@@ -131,6 +132,8 @@ export async function carryOutAccountDeletion(deps: AccountPurgeDeps, requestId:
       if (waiting.some((d) => d.id === deletion.id)) await store.purgeDeletedApp(deletion.id, by, now, deletion.pendingBuilds);
       else await store.createAppDeletionRecord(deletion);
     }
+    // 252 Its contracts with Yallapp are kept 90 days more (lib/contracts/service.ts), then the daily job deletes them.
+    await keepContractsOfDeletedAccount(store, client.id, now);
     await store.deleteUserAccount(user.id);
     appCount = apps.length;
   }

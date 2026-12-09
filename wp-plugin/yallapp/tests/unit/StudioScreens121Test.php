@@ -63,6 +63,38 @@ class StudioScreens121Test extends TestCase {
 		// 123 The premium academy's sign-in.
 		$premium = Studio_Screens::of_status( array( 'screens' => array( 'sign_in' => array( 'style' => 'premium' ) ) ) );
 		$this->assertSame( 'premium', $premium['sign_in']['style'] );
+		// 258 The band (Bedo Pro's template).
+		$band = Studio_Screens::of_status( array( 'screens' => array( 'sign_in' => array( 'style' => 'band' ) ) ) );
+		$this->assertSame( 'band', $band['sign_in']['style'] );
+		$this->assertArrayNotHasKey( 'register_url', $band['sign_in'] );
+		// 258 Its first field's name and its Create account page; not https, none.
+		$own = Studio_Screens::of_status(
+			array(
+				'screens' => array(
+					'sign_in' => array(
+						'style'        => 'band',
+						'email_label'  => array(
+							'en' => 'Email or username',
+							'ar' => 'البريد الإلكتروني أو اسم المستخدم',
+						),
+						'register_url' => 'https://academy.test/student-registration/',
+					),
+				),
+			)
+		);
+		$this->assertSame( 'Email or username', $own['sign_in']['email_label']['en'] );
+		$this->assertSame( 'https://academy.test/student-registration/', $own['sign_in']['register_url'] );
+		$plain = Studio_Screens::of_status(
+			array(
+				'screens' => array(
+					'sign_in' => array(
+						'style'        => 'band',
+						'register_url' => 'http://academy.test/register',
+					),
+				),
+			)
+		);
+		$this->assertArrayNotHasKey( 'register_url', $plain['sign_in'] );
 		// 123 The premium academy's account header.
 		$academy = Studio_Screens::of_status( array( 'screens' => array( 'account_menu' => array( 'header' => 'academy' ) ) ) );
 		$this->assertSame( 'academy', $academy['account_menu']['header'] );
@@ -167,5 +199,58 @@ class StudioScreens121Test extends TestCase {
 			),
 			$looks['looks']
 		);
+		// 258 B Or the catalog as a contact sheet.
+		$sheet = Studio_Screens::of_status( array( 'screens' => array( 'looks' => array( 'catalog' => 'sheet' ) ) ) );
+		$this->assertSame( array( 'catalog' => 'sheet' ), $sheet['looks'] );
+	}
+
+	public function test_keeps_the_settings_cards_the_menu_groups_the_grouped_notifications_and_the_search_page() {
+		$out = Studio_Screens::of_status(
+			array(
+				'screens' => array(
+					'account_menu' => array(
+						'header' => 'ledger',
+						'list'   => 'tiles',
+						'items'  => array(
+							array(
+								'key'     => 'my_courses',
+								'hidden'  => false,
+								'section' => array( 'en' => 'Learning' ),
+							),
+							array(
+								'key'    => 'devices',
+								'hidden' => false,
+							),
+						),
+					),
+					'looks'        => array( 'notifications' => 'grouped' ),
+					'settings'     => array(
+						'look'   => 'cards',
+						'alerts' => array(
+							array(
+								'key'    => 'daily_reminder',
+								'hidden' => false,
+								'title'  => array( 'en' => 'Study reminders' ),
+								'line'   => array( 'en' => 'A nudge.' ),
+							),
+							array(
+								'key'    => 'daily_reminder',
+								'hidden' => true,
+							),
+							array( 'key' => 'nope' ),
+						),
+					),
+					'search'       => array( 'suggestions' => array( array( 'en' => 'OSCE' ), array( 'en' => '' ) ) ),
+				),
+			)
+		);
+		$this->assertSame( 'tiles', $out['account_menu']['list'] );
+		$this->assertSame( array( 'en' => 'Learning' ), $out['account_menu']['items'][0]['section'] );
+		$this->assertArrayNotHasKey( 'section', $out['account_menu']['items'][1] );
+		$this->assertSame( 'devices', $out['account_menu']['items'][1]['key'] );
+		$this->assertSame( array( 'notifications' => 'grouped' ), $out['looks'] );
+		$this->assertCount( 1, $out['settings']['alerts'] );
+		$this->assertSame( array( 'en' => 'Study reminders' ), $out['settings']['alerts'][0]['title'] );
+		$this->assertSame( array( array( 'en' => 'OSCE' ) ), $out['search']['suggestions'] );
 	}
 }

@@ -2622,9 +2622,14 @@ class DemoApi extends FakeApi {
     ];
   });
 
+  /// 258 B An academy's own categories and courses (Bedo Pro's); null,
+  /// the demo's.
+  List<Map<String, dynamic>>? categoryList;
+  List<Map<String, dynamic>>? courseList;
+
   @override
   Future<List<Category>> listCategories() => super.listCategories().then(
-    (_) => [for (final c in _categories) Category.fromJson(c)],
+    (_) => [for (final c in categoryList ?? _categories) Category.fromJson(c)],
   );
 
   @override
@@ -2632,7 +2637,16 @@ class DemoApi extends FakeApi {
       .listCourses(query)
       .then(
         (_) => Paged.fromJson(
-          pageJson([for (final c in _courses(arabic)) _pictured(c)]),
+          pageJson([
+            for (final c
+                in courseList ??
+                    [for (final c in _courses(arabic)) _pictured(c)])
+              if (query.category == null ||
+                  ((c['categories'] as List?) ?? const []).any(
+                    (k) => (k as Map)['id'] == query.category,
+                  ))
+                c,
+          ]),
           CourseSummary.fromJson,
         ),
       );
@@ -2653,6 +2667,9 @@ class DemoApi extends FakeApi {
   /// 130.52 The student's courses in each list (the course screens'
   /// gallery); null, the one course in progress in both.
   Map<MyCoursesStatus, List<Map<String, dynamic>>>? myCourseLists;
+
+  /// 258 C The notifications a demo shows; null, the two below.
+  List<Map<String, dynamic>>? demoNotifications;
 
   /// 130.52 The academy's courses (in its language), its first course's
   /// page and its lesson, as [DemoApi.academy] has them.
@@ -2832,19 +2849,23 @@ class DemoApi extends FakeApi {
       .listNotifications(page: page, perPage: perPage)
       .then(
         (_) => NotificationPage.fromJson({
-          ...pageJson([
-            {
-              ...notificationJson(),
-              'title': 'New lesson: Running a usability test',
-              'body': 'Module 3 is ready in UX Design Fundamentals.',
-              'type': 'new_lesson',
-            },
-            {
-              ...notificationJson(id: 2, read: true),
-              'title': 'Live Q&A on Thursday',
-              'body': 'Join Deniz at 19:00 for questions about your project.',
-            },
-          ]),
+          ...pageJson(
+            demoNotifications ??
+                [
+                  {
+                    ...notificationJson(),
+                    'title': 'New lesson: Running a usability test',
+                    'body': 'Module 3 is ready in UX Design Fundamentals.',
+                    'type': 'new_lesson',
+                  },
+                  {
+                    ...notificationJson(id: 2, read: true),
+                    'title': 'Live Q&A on Thursday',
+                    'body':
+                        'Join Deniz at 19:00 for questions about your project.',
+                  },
+                ],
+          ),
           'unread_count': 1,
         }),
       );

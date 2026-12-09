@@ -13872,4 +13872,108 @@ class OverlayLocalizations extends AppLocalizations {
   String communityMembers(int count) =>
       overlay.format('communityMembers', {'count': count}) ??
       base.communityMembers(count);
+
+  @override
+  String learningNextShort(String title) =>
+      overlay.format('learningNextShort', {'title': title}) ??
+      base.learningNextShort(title);
+
+  @override
+  String learningDoneOf(int done, int total) =>
+      overlay.format('learningDoneOf', {'done': done, 'total': total}) ??
+      base.learningDoneOf(done, total);
+
+  @override
+  String get learningResumeShort =>
+      overlay.text('learningResumeShort') ?? base.learningResumeShort;
+
+  @override
+  String mastheadMorning(String name) =>
+      overlay.format('mastheadMorning', {'name': name}) ??
+      base.mastheadMorning(name);
+
+  @override
+  String mastheadAfternoon(String name) =>
+      overlay.format('mastheadAfternoon', {'name': name}) ??
+      base.mastheadAfternoon(name);
+
+  @override
+  String mastheadEvening(String name) =>
+      overlay.format('mastheadEvening', {'name': name}) ??
+      base.mastheadEvening(name);
+
+  @override
+  String get mastheadWelcome =>
+      overlay.text('mastheadWelcome') ?? base.mastheadWelcome;
+
+  @override
+  String get bandShow => overlay.text('bandShow') ?? base.bandShow;
+
+  @override
+  String get bandHide => overlay.text('bandHide') ?? base.bandHide;
+
+  @override
+  String get bandForgot => overlay.text('bandForgot') ?? base.bandForgot;
+
+  @override
+  String get bandCreate => overlay.text('bandCreate') ?? base.bandCreate;
+
+  @override
+  String get sheetSearch => overlay.text('sheetSearch') ?? base.sheetSearch;
+
+  @override
+  String get sheetMostChosen =>
+      overlay.text('sheetMostChosen') ?? base.sheetMostChosen;
+
+  @override
+  String get sheetLength => overlay.text('sheetLength') ?? base.sheetLength;
+
+  @override
+  String get sheetLessons => overlay.text('sheetLessons') ?? base.sheetLessons;
+
+  @override
+  String get sheetRating => overlay.text('sheetRating') ?? base.sheetRating;
+
+  @override
+  String get ledgerCertificates =>
+      overlay.text('ledgerCertificates') ?? base.ledgerCertificates;
+
+  @override
+  String get ledgerInThisLesson =>
+      overlay.text('ledgerInThisLesson') ?? base.ledgerInThisLesson;
+
+  @override
+  String get ledgerMarkDone =>
+      overlay.text('ledgerMarkDone') ?? base.ledgerMarkDone;
+
+  @override
+  String get notesNew => overlay.text('notesNew') ?? base.notesNew;
+
+  @override
+  String get notesEarlier => overlay.text('notesEarlier') ?? base.notesEarlier;
+
+  @override
+  String get settingsAuto => overlay.text('settingsAuto') ?? base.settingsAuto;
+
+  @override
+  String get searchRecent => overlay.text('searchRecent') ?? base.searchRecent;
+
+  @override
+  String get searchTry => overlay.text('searchTry') ?? base.searchTry;
+
+  @override
+  String get searchClear => overlay.text('searchClear') ?? base.searchClear;
+
+  @override
+  String get searchNothing =>
+      overlay.text('searchNothing') ?? base.searchNothing;
+
+  @override
+  String get searchNothingLine =>
+      overlay.text('searchNothingLine') ?? base.searchNothingLine;
+
+  @override
+  String searchResults(int count) =>
+      overlay.format('searchResults', {'count': count}) ??
+      base.searchResults(count);
 }

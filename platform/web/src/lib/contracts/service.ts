@@ -52,6 +52,13 @@ export const PROOF_MINUTES = 30;
 /** The cookie holding the page's proof of a confirmed email (path /contracts). */
 export const PROOF_COOKIE = "yallapp_contract_proof";
 
+/**
+ * How long an account's contracts are kept after the account is deleted
+ * (the owner, 5 December 2026); then the daily job deletes them, with their
+ * versions, signatures, codes and history.
+ */
+export const CONTRACT_KEEP_DAYS = 90;
+
 /** The statuses "Not signed" filters on. */
 export const NOT_SIGNED: readonly ContractStatus[] = ["draft", "sent", "opened", "new_version"];
 
@@ -80,13 +87,17 @@ export function partyReady(party: ContractParty): boolean {
   return party.name.trim() !== "" && party.registration.trim() !== "";
 }
 
-/** The starting templates (a draft each), once, when there are none of their family. */
+/**
+ * The starting templates, once, when there are none of their family. A
+ * lawyer reviewed their words (the owner, 5 December 2026), so they start
+ * reviewed; migration 0186 marks the copies made before that.
+ */
 export async function ensureDefaultTemplates(store: DataStore, now: Date): Promise<void> {
   const all = await store.listContractTemplates();
   for (const lang of CONTRACT_LANGS) {
     if (all.some((t) => t.family === DEFAULT_TEMPLATE_FAMILY && t.lang === lang)) continue;
     const words = DEFAULT_TEMPLATES[lang];
-    await store.createContractTemplate({ id: newId(), family: DEFAULT_TEMPLATE_FAMILY, lang, version: 1, ...words, review: "draft", createdBy: "system", createdAt: now });
+    await store.createContractTemplate({ id: newId(), family: DEFAULT_TEMPLATE_FAMILY, lang, version: 1, ...words, review: "reviewed", createdBy: "system", createdAt: now });
   }
 }
 
@@ -190,9 +201,16 @@ export interface NewContractInput {
   recipientEmail: string;
   fields: ContractFields;
   actor: string;
+  /** 254 An automatic contract: the account it is for (one per account), its services' key and the team's note. */
+  auto?: { clientId: string; servicesKey: string; note: string | null };
 }
 
-/** A new contract: a draft, version 1, from the template's words. */
+/**
+ * A new contract: a draft, version 1, from the template's words. 254 An
+ * account's automatic contract is made once: when another was made a
+ * moment before (a payment's webhook and its redirect), that one is
+ * returned.
+ */
 export async function createContract(deps: Pick<ContractDeps, "store" | "now">, input: NewContractInput): Promise<Contract> {
   const { store, now } = deps;
   const party = await yallappParty(store);
@@ -214,12 +232,17 @@ export async function createContract(deps: Pick<ContractDeps, "store" | "now">, 
       createdAt: now,
       updatedAt: now,
       cancelledAt: null,
+      accountDeletedAt: null,
+      autoClientId: input.auto?.clientId ?? null,
+      note: input.auto?.note ?? null,
     };
     const words = versionWords({ template: input.template, fields: input.fields, parties, number, version: 1, lang });
-    const version: ContractVersion = { id: newId(), contractId: contract.id, version: 1, status: "draft", ...words, fields: input.fields, parties, tokenHash: null, sentAt: null, openedAt: null, signedAt: null, createdBy: input.actor, createdAt: now };
+    const version: ContractVersion = { id: newId(), contractId: contract.id, version: 1, status: "draft", ...words, fields: input.fields, parties, tokenHash: null, sentAt: null, openedAt: null, signedAt: null, createdBy: input.actor, createdAt: now, servicesKey: input.auto?.servicesKey ?? null };
     try {
       await store.createContract(contract, version);
     } catch (error) {
+      const existing = input.auto ? await store.getAutoContract(input.auto.clientId) : null;
+      if (existing) return existing;
       // A number taken already (rare): another one.
       if (attempt < 4) continue;
       throw error;
@@ -245,7 +268,7 @@ export const CONTRACT_REFUSALS: Record<ContractRefusal, string> = {
  * after that a new version, sent at once (the one before it is replaced,
  * or stays signed).
  */
-export async function changeContract(deps: ContractDeps, contractId: string, input: { fields: ContractFields; recipientEmail: string; template: ContractTemplate; actor: string }): Promise<{ ok: true; newVersion: boolean } | { ok: false; reason: ContractRefusal }> {
+export async function changeContract(deps: ContractDeps, contractId: string, input: { fields: ContractFields; recipientEmail: string; template: ContractTemplate; actor: string; servicesKey?: string | null }): Promise<{ ok: true; newVersion: boolean } | { ok: false; reason: ContractRefusal }> {
   const { store, now } = deps;
   const contract = await store.getContract(contractId);
   if (!contract) return { ok: false, reason: "not_found" };
@@ -266,7 +289,7 @@ export async function changeContract(deps: ContractDeps, contractId: string, inp
   const number = latest.version + 1;
   const words = versionWords({ template: input.template, fields: input.fields, parties, number: contract.number, version: number, lang: contract.lang });
   const token = randomToken(32);
-  const version: ContractVersion = { id: newId(), contractId: contract.id, version: number, status: "sent", ...words, fields: input.fields, parties, tokenHash: sha256Hex(token), sentAt: now, openedAt: null, signedAt: null, createdBy: input.actor, createdAt: now };
+  const version: ContractVersion = { id: newId(), contractId: contract.id, version: number, status: "sent", ...words, fields: input.fields, parties, tokenHash: sha256Hex(token), sentAt: now, openedAt: null, signedAt: null, createdBy: input.actor, createdAt: now, servicesKey: input.servicesKey ?? latest.servicesKey };
   if (!(await store.createContractVersion(version))) return { ok: false, reason: "busy" };
   // The version before it can't be signed any more (a signed one stays signed).
   await store.moveContractVersion(latest.id, ["sent", "opened", "draft"], { status: "superseded" });
@@ -551,4 +574,30 @@ export async function verifySigned(store: DataStore, code: string): Promise<{ co
   if (!version || version.status !== "signed" || !version.contentHash.startsWith(match[3]!) || !versionIntact(contract, version)) return null;
   const signature = await store.getContractSignature(version.id);
   return signature && signature.contentHash === version.contentHash ? { contract, version, signature } : null;
+}
+
+/**
+ * An account is being deleted: its contracts are kept CONTRACT_KEEP_DAYS
+ * from now, and a version still waiting for a signature can no longer be
+ * signed (the contract is cancelled; signed versions stay as they are).
+ */
+export async function keepContractsOfDeletedAccount(store: DataStore, clientId: string, now: Date): Promise<number> {
+  const ids = await store.markContractsAccountDeleted(clientId, now);
+  for (const id of ids) {
+    const contract = await store.getContract(id);
+    if (!contract || contract.cancelledAt) continue;
+    const latest = (await store.listContractVersions(id)).at(-1);
+    if (latest && (latest.status === "draft" || latest.status === "sent" || latest.status === "opened")) await cancelContract({ store, now }, id, "system", "The client's account was deleted.");
+  }
+  return ids.length;
+}
+
+/** The daily job: the contracts of accounts deleted more than CONTRACT_KEEP_DAYS ago go. */
+export async function purgeContractsOfDeletedAccounts(store: DataStore, now: Date): Promise<number> {
+  return store.deleteContractsOfDeletedAccounts(new Date(now.getTime() - CONTRACT_KEEP_DAYS * 86_400_000));
+}
+
+/** When an account's contract will be deleted (its account was deleted), or null. */
+export function contractDeletesOn(contract: Pick<Contract, "accountDeletedAt">): Date | null {
+  return contract.accountDeletedAt ? new Date(contract.accountDeletedAt.getTime() + CONTRACT_KEEP_DAYS * 86_400_000) : null;
 }

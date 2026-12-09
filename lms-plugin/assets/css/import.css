@@ -1,0 +1,47 @@
+/* Yalla Admin › Import. */
+.yi-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:14px;align-items:start}
+.yi-grid>.yl-form:has(+.yi-report[hidden]){grid-column:1 / -1}
+.yi-report{position:sticky;top:0;display:grid;gap:14px;max-height:calc(100vh - 140px);overflow:auto}
+.yl-h2 .yl-tag{margin-inline-start:8px}
+.yi-tot{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:4px 0 14px}
+.yi-n{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;min-width:0}
+.yi-n b{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.yi-n span{color:var(--mut);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yi-what{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:4px 0 16px;border-bottom:1px solid var(--line-2)}
+.yi-wh{display:flex;align-items:center;gap:7px;font-weight:600;font-size:14px;margin-bottom:6px}
+.yi-wh svg{color:var(--mut)}
+.yi-what ul{margin:0;padding-inline-start:18px;display:grid;gap:5px;color:var(--ink-2);font-size:13.5px}
+.yl-sec:has(.yi-all){display:flex;align-items:center;justify-content:space-between;gap:10px}
+.yi-all{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--mut);cursor:pointer}
+.yi-all input,.yi-course input{width:16px;height:16px;margin:0;accent-color:var(--brand);flex:none}
+.yi-courses{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--input);padding:4px;margin-bottom:6px}
+.yi-course{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;cursor:pointer;font-size:14px;flex-wrap:wrap}
+.yi-course:hover{background:var(--chip)}
+.yi-course .t{flex:1 1 200px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yi-course .m{color:var(--mut);font-size:12.5px}
+.yi-course .yl-tag{margin:0}
+.yi-prog{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--mut)}
+.yi-prog .yl-meter{flex:0 0 140px}
+.yi-prog .yl-meter i{width:0}
+.yi-sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.yi-sum:empty{display:none}
+.yi-stat{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid}
+.yi-stat b{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.yi-stat span{color:var(--mut);font-size:12.5px}
+.yi-rows{display:grid}
+.yi-row{display:grid;gap:4px;padding:10px 0;border-bottom:1px solid var(--line-2);font-size:13.5px}
+.yi-row .h{display:flex;align-items:center;gap:8px;min-width:0}
+.yi-row .h b{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.yi-row .h a{display:inline-flex;color:var(--mut)}
+.yi-row .h a:hover{color:var(--ink)}
+.yi-row .s{color:var(--mut)}
+.yi-row.bad .s{color:var(--bad)}
+.yi-row details{font-size:13px}
+.yi-row summary{cursor:pointer;color:var(--ink-2);font-weight:600}
+.yi-row details ul{margin:6px 0 0;padding-inline-start:18px;display:grid;gap:4px;color:var(--ink-2)}
+.yi-row li.price{color:var(--bad)}
+.yi-after{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px}
+.yi-after ol{margin:6px 0 0;padding-inline-start:18px;display:grid;gap:4px;color:var(--ink-2)}
+.yi-after[hidden]{display:none}
+@media (max-width:1100px){.yi-grid{grid-template-columns:minmax(0,1fr)}.yi-report{position:static;max-height:none}}
+@media (max-width:720px){.yi-tot{grid-template-columns:repeat(2,minmax(0,1fr))}.yi-what{grid-template-columns:minmax(0,1fr)}}

@@ -265,7 +265,7 @@ import type { PaymentRefund, RefundKind } from "./types";
 import type { MediaFile, MediaFilePatch, MediaKind, MediaStatus, StoragePack, StoragePackPatch } from "./types";
 import type { AddonTaskStatus, AppAddon, AppAddonPatch } from "../addons/types";
 import type { YallaCode, YallaCodePatch, YallaCodeSite, YallaDownload, YallaEntitlement, YallaGrant, YallaProduct, YallaSiteBind } from "../yalla/types";
-import type { Contract, ContractCode, ContractEvent, ContractFilter, ContractSignature, ContractStatus, ContractTemplate, ContractTemplateReview, ContractVersion, ContractVersionStatus } from "../contracts/types";
+import type { Contract, ContractCode, ContractEvent, ContractFilter, ContractSignature, ContractStatus, ContractSync, ContractTemplate, ContractTemplateReview, ContractVersion, ContractVersionStatus } from "../contracts/types";
 // 10.7 Listings
 // 58 Yallapp Business
 import type { OwnerDevice, OwnerDevicePatch } from "./types";
@@ -294,6 +294,7 @@ import type { CouponClaimLimits, UserSession, UserTwoFactor } from "./types";
 import type { AppError, ClientMilestone, JobRun, MilestoneKind, ProductDay, RekeyCell, TeamAlert, TeamAlertKind, WatchedJob } from "./types";
 import type { Listing, ListingFavorite, ListingInput, ListingInquiry, ListingInquiryMessage, ListingInquiryRow, ListingInquiryStatus, ListingSettings } from "./types";
 import type { TradeInRequest, TradeInStatus } from "./types";
+import type { CustomApp, CustomAppAssignment, CustomAppLook, CustomAppPatch } from "./types";
 
 export type ClientFilter = "all" | "pending" | "active" | "expired";
 
@@ -1978,12 +1979,14 @@ export interface DataStore {
   /** A new contract with its first version (a draft). */
   createContract(contract: Contract, version: ContractVersion): Promise<void>;
   getContract(id: string): Promise<Contract | null>;
+  /** 254 The account's automatic contract (one per account), or null. */
+  getAutoContract(clientId: string): Promise<Contract | null>;
   /** By its number (the PDF's QR check page). */
   getContractByNumber(number: string): Promise<Contract | null>;
   /** Newest change first; at most `limit` (default 500). */
   listContracts(filter: ContractFilter): Promise<Contract[]>;
   /** The contract's state as the lists show it. */
-  updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail">>): Promise<void>;
+  updateContract(id: string, patch: Partial<Pick<Contract, "status" | "currentVersion" | "updatedAt" | "cancelledAt" | "clientId" | "companyName" | "recipientEmail" | "note">>): Promise<void>;
   /** Oldest first. */
   listContractVersions(contractId: string): Promise<ContractVersion[]>;
   getContractVersion(id: string): Promise<ContractVersion | null>;
@@ -2017,6 +2020,24 @@ export interface DataStore {
   /** Uses a verified code for a signature, once (false when it isn't verified, or was used). */
   useContractCode(id: string, now: Date): Promise<boolean>;
   addContractEvent(event: ContractEvent): Promise<void>;
+  /** The account's contracts, when it is deleted: marked with the time (they are kept CONTRACT_KEEP_DAYS more). Their ids. */
+  markContractsAccountDeleted(clientId: string, now: Date): Promise<string[]>;
+  /** Deletes the contracts of accounts deleted before `before`, with their versions, signatures, codes and events; how many. */
+  deleteContractsOfDeletedAccounts(before: Date): Promise<number>;
+  /**
+   * 254 The account's automatic contract is due at `dueAt`: a new row, or
+   * the earlier of the two times (changes in a row make one version; a
+   * failed one is tried again sooner).
+   */
+  requestContractSync(clientId: string, dueAt: Date, now: Date): Promise<void>;
+  /** 254 The rows due at `now`, the oldest first. */
+  listDueContractSyncs(now: Date, limit: number): Promise<ContractSync[]>;
+  /** 254 Every row (the admin's "needs attention": those with an error). */
+  listContractSyncs(): Promise<ContractSync[]>;
+  getContractSync(clientId: string): Promise<ContractSync | null>;
+  deleteContractSync(clientId: string): Promise<void>;
+  /** 254 A failed try: its error, and when to try again. */
+  failContractSync(clientId: string, error: string, nextDue: Date, now: Date): Promise<void>;
   /** Oldest first. */
   listContractEvents(contractId: string): Promise<ContractEvent[]>;
 
@@ -2839,4 +2860,23 @@ export interface DataStore {
   /** The apps with someone still waiting (for the job). */
   listAppsWithStockAlerts(limit: number): Promise<string[]>;
   markStockAlertsNotified(appId: string, ids: number[], now: Date): Promise<void>;
+
+  // 255 Custom apps and who may use them (Admin › Custom apps).
+  listCustomApps(): Promise<CustomApp[]>;
+  getCustomApp(id: string): Promise<CustomApp | null>;
+  /** False when another custom app has the slug. */
+  createCustomApp(customApp: CustomApp): Promise<boolean>;
+  /** False when another custom app has the slug. */
+  updateCustomApp(id: string, patch: CustomAppPatch, now: Date): Promise<boolean>;
+  /** A custom app's assignments, or a client's (newest first). */
+  listCustomAppAssignments(filter: { customAppId?: string; clientId?: string }): Promise<CustomAppAssignment[]>;
+  /** False when the app (or, with appId null, the whole account) already has a custom app. */
+  createCustomAppAssignment(assignment: CustomAppAssignment): Promise<boolean>;
+  deleteCustomAppAssignment(id: string): Promise<CustomAppAssignment | null>;
+  // 257 Each app's changes to its custom app in Studio.
+  getCustomAppLook(appId: string): Promise<CustomAppLook | null>;
+  /** A custom app's changed apps (latest first). */
+  listCustomAppLooks(customAppId: string): Promise<CustomAppLook[]>;
+  saveCustomAppLook(look: CustomAppLook): Promise<void>;
+  deleteCustomAppLook(appId: string): Promise<CustomAppLook | null>;
 }

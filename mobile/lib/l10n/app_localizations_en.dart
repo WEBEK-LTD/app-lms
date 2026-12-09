@@ -13088,4 +13088,106 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String learningNextShort(String title) {
+    return 'Next · $title';
+  }
+
+  @override
+  String learningDoneOf(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String get learningResumeShort => 'Resume';
+
+  @override
+  String mastheadMorning(String name) {
+    return 'Good morning, $name';
+  }
+
+  @override
+  String mastheadAfternoon(String name) {
+    return 'Good afternoon, $name';
+  }
+
+  @override
+  String mastheadEvening(String name) {
+    return 'Good evening, $name';
+  }
+
+  @override
+  String get mastheadWelcome => 'Welcome';
+
+  @override
+  String get bandShow => 'Show';
+
+  @override
+  String get bandHide => 'Hide';
+
+  @override
+  String get bandForgot => 'Forgot password?';
+
+  @override
+  String get bandCreate => 'Create account';
+
+  @override
+  String get sheetSearch => 'Search courses';
+
+  @override
+  String get sheetMostChosen => 'Most chosen';
+
+  @override
+  String get sheetLength => 'Length';
+
+  @override
+  String get sheetLessons => 'Lessons';
+
+  @override
+  String get sheetRating => 'Rating';
+
+  @override
+  String get ledgerCertificates => 'Certificates';
+
+  @override
+  String get ledgerInThisLesson => 'In this lesson';
+
+  @override
+  String get ledgerMarkDone => 'Mark as done';
+
+  @override
+  String get notesNew => 'New';
+
+  @override
+  String get notesEarlier => 'Earlier';
+
+  @override
+  String get settingsAuto => 'Auto';
+
+  @override
+  String get searchRecent => 'Recent';
+
+  @override
+  String get searchTry => 'Try';
+
+  @override
+  String get searchClear => 'Clear search';
+
+  @override
+  String get searchNothing => 'Nothing found';
+
+  @override
+  String get searchNothingLine => 'Try another word, or a subject below.';
+
+  @override
+  String searchResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count courses',
+      one: '1 course',
+    );
+    return '$_temp0';
+  }
 }

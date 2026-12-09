@@ -26,7 +26,7 @@ class QueueEntryTest(unittest.TestCase):
     def test_a_build_from_before_is_released_as_before(self):
         self.assertEqual(
             yallapp_platform.queue_entry(build()),
-            {"id": "b1", "auto_publish": True, "source_ref": "", "android_rollout": "", "ios_phased": False, "android": True, "ios": True, "only": ""},
+            {"id": "b1", "auto_publish": True, "source_ref": "", "android_rollout": "", "ios_phased": False, "android": True, "ios": True, "only": "", "custom_app": ""},
         )
 
     def test_142_which_apps_a_build_makes_reach_the_jobs(self):

@@ -20,6 +20,12 @@ talks to the platform through [`docs/api/pipeline.yaml`](../docs/api/pipeline.ya
    no Android job, and one for Android alone, or without the iPhone app (no
    iOS on its plan, no App Store Connect key), takes no Mac. The report
    (`report.py`) reads the jobs that ran.
+   **Custom apps:** a build whose app was given a custom app in Admin ›
+   Custom apps carries its slug (`custom_app` in the queue). The jobs then
+   build `custom-apps/<slug>/` instead of `mobile/`, with the Flutter version
+   in its `custom-app.json` (`scripts/app_code.py`), and every step below is
+   the same: the client's identity, icon, signing keys, version and stores.
+   Without one (every other build) they build `mobile/` exactly as before.
 3. **Android** (Ubuntu), per build:
    - Applies the build config to `mobile/` (`tool/apply_config.dart`) and
      writes the client's launcher icons (`scripts/make_icons.py`). With the
@@ -206,6 +212,8 @@ and the team publishes from the admin's Publishing page.
 | Path | What it does |
 |---|---|
 | `scripts/platform.py` | Calls the pipeline API |
+| `scripts/app_code.py` | Which project a build makes: `mobile/`, or a custom app's `custom-apps/<slug>/` and its Flutter version |
+| `scripts/custom_app_preview.sh` | A custom app's live preview for Studio (its web build, into `platform/web/public/custom-apps/<slug>/preview/`); `--check` in CI |
 | `scripts/android.sh`, `scripts/ios.sh` | Build, sign and upload one app |
 | `scripts/upload.sh` | Uploads files over FTPS and prints their artifact list |
 | `scripts/galaxy_store.py` | Uploads the APK to Samsung Galaxy Store and submits it (35) |

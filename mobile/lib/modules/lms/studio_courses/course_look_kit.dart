@@ -556,7 +556,11 @@ class CourseSectionTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    final index = colors.look.look == CourseLook.faculty;
+    // 258 B Under the sheet hero, plain titles as the academy's app sets
+    // them, unnumbered.
+    final sheet = colors.look.page.hero == CoursePageHero.sheet;
+    final index = colors.look.look == CourseLook.faculty && !sheet;
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
     final heading = Semantics(
       header: true,
       child: Text(
@@ -568,6 +572,14 @@ class CourseSectionTitle extends StatelessWidget {
                 fontSize: 12.5,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 1.4,
+                color: p.text,
+              )
+            : sheet
+            ? TextStyle(
+                fontSize: 21,
+                fontWeight: FontWeight.w700,
+                height: 1.14,
+                letterSpacing: arabic ? 0 : -0.6,
                 color: p.text,
               )
             : TextStyle(

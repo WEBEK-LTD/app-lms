@@ -205,9 +205,18 @@ class PrimaryButton extends StatelessWidget {
     final p = context.palette;
     // 123 In a premium screen's gold scope: the second colour's gradient.
     final gold = GoldButtons.of(context);
+    final flat = gold != null && GoldButtons.flatOf(context);
+    // 258 The band sign-in's: white on its colour, even before it can go.
+    final ledger = gold == null ? LedgerButtons.of(context) : null;
     // On gold, the dark ink the premium academy writes on it.
-    final ink = gold == null ? p.onPrimary : const Color(0xFF2A1D05);
-    final fg = onPressed == null && !loading ? p.textTertiary : ink;
+    final ink = ledger != null || flat
+        ? Colors.white
+        : gold == null
+        ? p.onPrimary
+        : const Color(0xFF2A1D05);
+    final fg = onPressed == null && !loading && ledger == null
+        ? p.textTertiary
+        : ink;
     final child = loading
         ? SizedBox(
             width: 22,
@@ -229,8 +238,10 @@ class PrimaryButton extends StatelessWidget {
                 child: _ButtonText(
                   label,
                   style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
+                    fontSize: ledger != null ? 15.5 : 16,
+                    fontWeight: ledger != null
+                        ? FontWeight.w700
+                        : FontWeight.w600,
                     height: 1.2,
                     color: fg,
                   ),
@@ -242,6 +253,24 @@ class PrimaryButton extends StatelessWidget {
               ],
             ],
           );
+    // 258 B Flat: the colour, solid, its words white.
+    if (gold != null && flat) {
+      return FilledButton(
+        key: const ValueKey('flat-button'),
+        onPressed: loading ? null : onPressed,
+        style: FilledButton.styleFrom(
+          backgroundColor: gold,
+          foregroundColor: Colors.white,
+          disabledBackgroundColor: loading ? gold : p.segment,
+          disabledForegroundColor: p.textTertiary,
+          minimumSize: Size.fromHeight(height),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+        ),
+        child: child,
+      );
+    }
     if (gold != null) {
       final radius = BorderRadius.circular(18);
       final on = onPressed != null || loading;
@@ -280,6 +309,26 @@ class PrimaryButton extends StatelessWidget {
         ),
       );
     }
+    if (ledger != null) {
+      return FilledButton(
+        key: const ValueKey('ledger-button'),
+        onPressed: loading ? null : onPressed,
+        style: FilledButton.styleFrom(
+          backgroundColor: ledger,
+          foregroundColor: Colors.white,
+          // Its full colour while it works; paler when it can't be pressed.
+          disabledBackgroundColor: loading
+              ? ledger
+              : ledger.withValues(alpha: 0.45),
+          disabledForegroundColor: Colors.white,
+          minimumSize: Size.fromHeight(height),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+        ),
+        child: child,
+      );
+    }
     return FilledButton(
       onPressed: loading ? null : onPressed,
       style: FilledButton.styleFrom(
@@ -298,16 +347,43 @@ class PrimaryButton extends StatelessWidget {
 /// 123 A premium screen's main buttons in gold: the second colour's
 /// gradient, as the premium academy has them (a course's purchase, the
 /// cart's payment, signing in).
-class GoldButtons extends InheritedWidget {
-  const GoldButtons({super.key, required this.color, required super.child});
+/// 258 A screen's main buttons in one colour with white words (the band
+/// sign-in's red, as Bedo Pro's), paler until they can be pressed.
+class LedgerButtons extends InheritedWidget {
+  const LedgerButtons({super.key, required this.color, required super.child});
 
   final Color color;
 
   static Color? of(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<GoldButtons>()?.color;
+      context.dependOnInheritedWidgetOfExactType<LedgerButtons>()?.color;
 
   @override
-  bool updateShouldNotify(GoldButtons oldWidget) => oldWidget.color != color;
+  bool updateShouldNotify(LedgerButtons oldWidget) => oldWidget.color != color;
+}
+
+class GoldButtons extends InheritedWidget {
+  const GoldButtons({
+    super.key,
+    required this.color,
+    this.flat = false,
+    required super.child,
+  });
+
+  final Color color;
+
+  /// 258 B Solid in [color] with white words, no gradient or glow (the
+  /// course screens' `buttons` `flat`, Bedo Pro's).
+  final bool flat;
+
+  static Color? of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<GoldButtons>()?.color;
+
+  static bool flatOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<GoldButtons>()?.flat ?? false;
+
+  @override
+  bool updateShouldNotify(GoldButtons oldWidget) =>
+      oldWidget.color != color || oldWidget.flat != flat;
 }
 
 /// The light button beside a primary one ("Previous").

@@ -55,7 +55,7 @@ jobs:
             if match '^(lms-theme/|\.github/workflows/ci\.yml$)'; then echo theme=true; else echo theme=false; fi
             # Drop 37 Yalla Exams (exams-plugin), with its copy of Yalla LMS's certificate designer.
             if match '^(exams-plugin/|lms-plugin/includes/cert-designer/|lms-plugin/bin/check-dom-sinks\.py$|\.github/workflows/ci\.yml$)'; then echo exams=true; else echo exams=false; fi
-            if match '^(build/|business/store/|brand/stores/|\.github/workflows/business-release\.yml$|wp-plugin/yallapp/tests/integration/run\.sh$|wp-plugin/yallapp/bin/plugin-check\.sh$|\.github/workflows/ci\.yml$)'; then echo pipeline=true; else echo pipeline=false; fi
+            if match '^(build/|custom-apps/[^/]+/custom-app\.json$|\.github/workflows/build-apps\.yml$|business/store/|brand/stores/|\.github/workflows/business-release\.yml$|wp-plugin/yallapp/tests/integration/run\.sh$|wp-plugin/yallapp/bin/plugin-check\.sh$|\.github/workflows/ci\.yml$)'; then echo pipeline=true; else echo pipeline=false; fi
           } >> "$GITHUB_OUTPUT"
 
   api-contract:
@@ -152,7 +152,7 @@ jobs:
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ~/.cache/yallapp-dev
-          key: yallapp-dev-wp7.1.3-sqlite3.1.0-cli2.12.0-plugin-check2.1.0
+          key: yallapp-dev-wp7.2-sqlite3.1.0-cli2.12.0-plugin-check2.1.0
       - name: Plugin Check on the zip
         run: bin/plugin-check.sh "$RUNNER_TEMP/plugin-check"
 
@@ -383,7 +383,7 @@ jobs:
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ~/.cache/yallapp-dev
-          key: yallapp-dev-wp7.1.3-tutor4.1.1-sqlite3.1.0-cli2.12.0
+          key: yallapp-dev-wp7.2-tutor4.1.1-sqlite3.1.0-cli2.12.0
       - name: Build the dev site and run the API checks
         run: tests/integration/run.sh "$RUNNER_TEMP/site"
       - name: PHP log
@@ -429,7 +429,7 @@ jobs:
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ~/.cache/yallapp-dev
-          key: yallapp-dev-wp7.1.3-tutor-woo-${{ matrix.memberships || '0' }}-${{ hashFiles('wp-plugin/yallapp/tests/dev-site/setup.sh') }}
+          key: yallapp-dev-wp7.2-tutor-woo-${{ matrix.memberships || '0' }}-${{ hashFiles('wp-plugin/yallapp/tests/dev-site/setup.sh') }}
       - name: Build the dev site and run the checks
         env:
           WOO: ${{ matrix.woo }}
@@ -463,7 +463,7 @@ jobs:
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ~/.cache/yallapp-dev
-          key: yallapp-dev-wp7.1.3-${{ matrix.lms }}-${{ hashFiles('wp-plugin/yallapp/tests/dev-site/setup.sh') }}
+          key: yallapp-dev-wp7.2-${{ matrix.lms }}-${{ hashFiles('wp-plugin/yallapp/tests/dev-site/setup.sh') }}
       - name: Build the dev site with ${{ matrix.lms }} and run the API checks
         env:
           LMS: ${{ matrix.lms }}
@@ -488,7 +488,7 @@ jobs:
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ~/.cache/yallapp-dev
-          key: yallapp-dev-wp7.1.3-store-${{ hashFiles('wp-plugin/yallapp/tests/dev-site/setup.sh') }}
+          key: yallapp-dev-wp7.2-store-${{ hashFiles('wp-plugin/yallapp/tests/dev-site/setup.sh') }}
       - name: Build a WooCommerce shop and run the store checks
         env:
           APP: store
@@ -513,7 +513,7 @@ jobs:
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ~/.cache/yallapp-dev
-          key: yallapp-dev-wp7.1.3-news-${{ hashFiles('wp-plugin/yallapp/tests/dev-site/setup.sh') }}
+          key: yallapp-dev-wp7.2-news-${{ hashFiles('wp-plugin/yallapp/tests/dev-site/setup.sh') }}
       - name: Build a news site and run the News checks
         env:
           APP: news

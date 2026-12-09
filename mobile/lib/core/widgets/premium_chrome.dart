@@ -380,7 +380,16 @@ class ChromeIconTile extends StatelessWidget {
 // ----------------------------------------------------------------- Header
 
 /// 130.20 A premium header's look; 131.21 `petal`, Leqaa's, for every app.
-enum ChromeHeaderStyle { large, glass, photo, brand, search, petal }
+enum ChromeHeaderStyle {
+  large,
+  glass,
+  photo,
+  brand,
+  search,
+  petal,
+  masthead,
+  band,
+}
 
 /// 130.20 How far a header is folded, from the scroll: 0 open, 1 folded;
 /// with reduced motion it snaps, never in between.
@@ -388,6 +397,69 @@ double chromeFold(BuildContext context, double offset, double range) {
   final t = range <= 0 ? 0.0 : (offset / range).clamp(0.0, 1.0);
   if (MediaQuery.disableAnimationsOf(context)) return t < 0.5 ? 0 : 1;
   return t;
+}
+
+/// 258 The masthead's round button: on the card colour with a hairline,
+/// the icon in the page's ink, and a red dot while something is unread.
+class MastheadButton extends StatelessWidget {
+  const MastheadButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+    this.dot = false,
+    this.color,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onPressed;
+  final bool dot;
+
+  /// The icon's colour; null, the page's ink.
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Semantics(
+      button: true,
+      label: label,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onPressed,
+        child: Container(
+          width: 44,
+          height: 44,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: p.surface,
+            border: Border.all(color: p.divider),
+          ),
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              AppIcon(icon, size: 22, color: color ?? p.text),
+              if (dot)
+                PositionedDirectional(
+                  top: 11,
+                  end: 12,
+                  child: Container(
+                    width: 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.secondary,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: p.surface, width: 1.5),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// 130.20 The premium header: its background, the round glass buttons at
@@ -410,7 +482,15 @@ class ChromeHeaderBar extends StatelessWidget {
     this.mark,
     this.search,
     this.collapses = true,
+    this.accent,
+    this.name,
   });
+
+  /// 258 The masthead's date colour; null, the page's muted text.
+  final Color? accent;
+
+  /// 258 The masthead's name beside the logo, folded; null, none.
+  final String? name;
 
   final ChromeHeaderStyle style;
   final String title;
@@ -460,6 +540,12 @@ class ChromeHeaderBar extends StatelessWidget {
       ChromeHeaderStyle.glass => top + bar,
       // 131.21 The wordmark's bar, its line, the floral line and the petal edge.
       ChromeHeaderStyle.petal => top + bar + line + 24 + petalEdge,
+      // 258 The masthead's date and greeting under its buttons.
+      ChromeHeaderStyle.masthead => top + 150,
+      // 258 B The band: its title and one line, an estimate (it measures
+      // its words when drawn, [bandHeight]).
+      ChromeHeaderStyle.band =>
+        top + 20 + 43 + (line > 0 ? 8 + 47 : 0) + 28 + (_bandButtons ? 54 : 0),
     };
   }
 
@@ -469,12 +555,16 @@ class ChromeHeaderBar extends StatelessWidget {
     ChromeHeaderStyle.large ||
     ChromeHeaderStyle.photo when collapses => top + bar,
     ChromeHeaderStyle.petal when collapses => top + bar + petalEdgeFolded,
+    ChromeHeaderStyle.masthead when collapses => top + 64,
+    ChromeHeaderStyle.band when collapses => top + bar,
     _ => openHeight(),
   };
 
   @override
   Widget build(BuildContext context) {
     if (style == ChromeHeaderStyle.petal) return _petal(context);
+    if (style == ChromeHeaderStyle.masthead) return _masthead(context);
+    if (style == ChromeHeaderStyle.band) return _band(context);
     final p = context.palette;
     final onColour = onColourOf(style);
     final t = collapses ? fold : 0.0;
@@ -684,6 +774,352 @@ class ChromeHeaderBar extends StatelessWidget {
   /// the round glass buttons, its line and a fine floral line under it, and
   /// the curved petal edge at its foot; it folds into a compact bar with the
   /// title in the middle (snapping with reduced motion, [chromeFold]).
+  /// 258 The masthead (Bedo Pro's): open, [subtitle] (today's date) as a
+  /// kicker over [title] (the greeting) large on two lines, the buttons at
+  /// the top; folded, the [mark] and [name] in a 64 high bar on the page's
+  /// colour with a hairline under it.
+  Widget _masthead(BuildContext context) {
+    final p = context.palette;
+    final f = collapses ? fold : 0.0;
+    final ink = foreground ?? p.text;
+    final ground = background ?? p.background;
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
+    final date = subtitle ?? '';
+    final height = lerpDouble(openHeight(), foldedHeight(), f)!;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: p.isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+      child: SizedBox(
+        key: const ValueKey('chrome-header-masthead'),
+        height: height,
+        child: ColoredBox(
+          color: ground.withValues(alpha: f),
+          child: Stack(
+            children: [
+              // Folded: the logo and the name, in a slim bar.
+              Positioned(
+                left: 0,
+                right: 0,
+                top: top,
+                height: 64,
+                child: IgnorePointer(
+                  ignoring: f < 0.5,
+                  child: Opacity(
+                    opacity: Curves.easeIn.transform(f),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Row(
+                        children: [
+                          if (mark != null) ...[
+                            SizedBox(height: 30, child: mark),
+                            const SizedBox(width: 10),
+                          ],
+                          if (name != null)
+                            Flexible(
+                              child: Text(
+                                name!,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 17,
+                                  height: 1.25,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: arabic ? 0 : -0.25,
+                                  color: ink,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              // Open: the date and the greeting.
+              PositionedDirectional(
+                start: 20,
+                end: 120,
+                bottom: 18 + 8 * f,
+                child: IgnorePointer(
+                  child: Opacity(
+                    opacity:
+                        1 - Curves.easeOut.transform((f * 1.6).clamp(0, 1)),
+                    child: Transform.translate(
+                      offset: Offset(0, -12 * f),
+                      // 258 Large text grows only as far as the masthead
+                      // holds it, never under its buttons.
+                      child: MediaQuery.withClampedTextScaling(
+                        maxScaleFactor: 1.25,
+                        child: Semantics(
+                          header: true,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                arabic ? date : date.toUpperCase(),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: arabic
+                                    ? TextStyle(
+                                        fontSize: 12.5,
+                                        height: 1.3,
+                                        fontWeight: FontWeight.w700,
+                                        color: accent ?? p.textSecondary,
+                                      )
+                                    : TextStyle(
+                                        fontSize: 11,
+                                        height: 1.2,
+                                        fontWeight: FontWeight.w800,
+                                        letterSpacing: 1.6,
+                                        color: accent ?? p.textSecondary,
+                                      ),
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                title,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 30,
+                                  height: arabic ? 1.35 : 1.08,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: arabic ? 0 : -1,
+                                  color: ink,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              // A page opened over the tabs: its back button (and the menu).
+              if (leading.isNotEmpty)
+                PositionedDirectional(
+                  start: 20,
+                  top: top + 10,
+                  child: Row(
+                    children: [
+                      for (final (i, w) in leading.indexed) ...[
+                        if (i > 0) const SizedBox(width: 8),
+                        w,
+                      ],
+                    ],
+                  ),
+                ),
+              PositionedDirectional(
+                end: 20,
+                top: top + 10,
+                child: Row(
+                  children: [
+                    for (final (i, w) in trailing.indexed) ...[
+                      if (i > 0) const SizedBox(width: 8),
+                      w,
+                    ],
+                  ],
+                ),
+              ),
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: Opacity(
+                  opacity: f,
+                  child: Container(height: 1, color: p.divider),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  bool get _bandButtons => leading.isNotEmpty || trailing.isNotEmpty;
+
+  static TextStyle _bandTitle(bool arabic, Color ink) => TextStyle(
+    fontSize: 42,
+    height: arabic ? 1.3 : 1.02,
+    fontWeight: FontWeight.w700,
+    letterSpacing: arabic ? 0 : -1.7,
+    color: ink,
+  );
+
+  static TextStyle _bandLine(bool arabic, Color ink) => TextStyle(
+    fontSize: 15,
+    height: arabic ? 1.7 : 1.55,
+    fontWeight: FontWeight.w400,
+    letterSpacing: arabic ? 0 : -0.05,
+    color: ink,
+  );
+
+  /// 258 B The band's height, open: its words measured at the screen's
+  /// width, so a line on two rows keeps its room.
+  double bandHeight(BuildContext context) {
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
+    final width = MediaQuery.sizeOf(context).width - 40;
+    final scaler = MediaQuery.textScalerOf(context);
+    final direction = Directionality.of(context);
+    final base = DefaultTextStyle.of(context).style;
+    double measure(String text, TextStyle style) {
+      final painter = TextPainter(
+        text: TextSpan(text: text, style: base.merge(style)),
+        textDirection: direction,
+        textScaler: scaler,
+      )..layout(maxWidth: width);
+      final h = painter.height;
+      painter.dispose();
+      return h;
+    }
+
+    final hasLine = subtitle != null && subtitle!.isNotEmpty;
+    return top +
+        20 +
+        (_bandButtons ? 54 : 0) +
+        measure(title, _bandTitle(arabic, Colors.black)) +
+        (hasLine
+            ? 8 + measure(subtitle!, _bandLine(arabic, Colors.black))
+            : 0) +
+        28;
+  }
+
+  /// 258 B The title band (Bedo Pro's Courses, My learning and Exam
+  /// centre): open, [title] large (42) with [subtitle] under it in
+  /// [accent], on [background] (else a pale tint of the page) with a
+  /// hairline at its foot, the buttons over them; folded, the title in a
+  /// slim bar.
+  Widget _band(BuildContext context) {
+    final p = context.palette;
+    final f = collapses ? fold : 0.0;
+    final ink = foreground ?? p.text;
+    final ground =
+        background ??
+        (p.isDark ? const Color(0xFF08213A) : const Color(0xFFEBF0F5));
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
+    final open = bandHeight(context);
+    final height = lerpDouble(open, collapses ? top + bar : open, f)!;
+    final hasLine = subtitle != null && subtitle!.isNotEmpty;
+    final buttons = _bandButtons;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: ground.computeLuminance() < 0.4
+          ? SystemUiOverlayStyle.light
+          : SystemUiOverlayStyle.dark,
+      child: SizedBox(
+        key: const ValueKey('chrome-header-band'),
+        height: height,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: ground,
+            border: Border(
+              bottom: BorderSide(color: ink.withValues(alpha: 0.1)),
+            ),
+          ),
+          child: ClipRect(
+            child: Stack(
+              children: [
+                // Open: the title and its line, rising away as it folds.
+                PositionedDirectional(
+                  start: 20,
+                  end: 20,
+                  top: top + 20 + (buttons ? 54 : 0) - (open - height),
+                  child: IgnorePointer(
+                    child: Opacity(
+                      opacity:
+                          1 - Curves.easeOut.transform((f * 1.6).clamp(0, 1)),
+                      child: Semantics(
+                        header: true,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(title, style: _bandTitle(arabic, ink)),
+                            if (hasLine) ...[
+                              const SizedBox(height: 8),
+                              Text(
+                                subtitle!,
+                                style: _bandLine(
+                                  arabic,
+                                  accent ?? ink.withValues(alpha: 0.66),
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                // Folded: the title in a slim bar.
+                if (collapses)
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    top: top,
+                    height: bar,
+                    child: IgnorePointer(
+                      child: Opacity(
+                        opacity: Curves.easeIn.transform(f),
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: buttons ? 72 : 20,
+                          ),
+                          child: Align(
+                            alignment: buttons
+                                ? Alignment.center
+                                : AlignmentDirectional.centerStart,
+                            child: Text(
+                              title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 17,
+                                height: 1.25,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: arabic ? 0 : -0.25,
+                                color: ink,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                if (leading.isNotEmpty)
+                  PositionedDirectional(
+                    start: 20,
+                    top: top + 6,
+                    child: Row(
+                      children: [
+                        for (final (i, w) in leading.indexed) ...[
+                          if (i > 0) const SizedBox(width: 8),
+                          w,
+                        ],
+                      ],
+                    ),
+                  ),
+                if (trailing.isNotEmpty)
+                  PositionedDirectional(
+                    end: 20,
+                    top: top + 6,
+                    child: Row(
+                      children: [
+                        for (final (i, w) in trailing.indexed) ...[
+                          if (i > 0) const SizedBox(width: 8),
+                          w,
+                        ],
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _petal(BuildContext context) {
     final p = context.palette;
     final photo = imageUrl;

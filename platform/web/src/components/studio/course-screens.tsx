@@ -412,6 +412,28 @@ function CoursePage({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
           ))}
         </span>
       </div>
+    ) : d.page.hero === "sheet" ? (
+      // 258 B The photo, then a sheet over it: a grabber, the course's line, its name and its lessons, length and rating between hairlines.
+      <div data-course-hero="sheet">
+        <Photo url={entry?.imageUrl} k={k} seed={0} style={{ height: 300 }}>
+          <div style={{ position: "absolute", top: (props.top ?? 0) + 10, insetInline: 14 }}>
+            <Buttons k={k} onPhoto />
+          </div>
+        </Photo>
+        <div style={{ marginTop: -60, position: "relative", borderRadius: "26px 26px 0 0", background: p.background, padding: "24px 20px 4px", display: "flex", flexDirection: "column" }}>
+          <span style={{ alignSelf: "center", width: 36, height: 4, borderRadius: 2, background: k.line }} />
+          <span style={{ marginTop: 18, fontSize: 11, letterSpacing: 1.6, fontWeight: 800, color: k.accent }}>{w.sampleSubject.toUpperCase()}</span>
+          <b style={{ marginTop: 10, fontSize: 28, lineHeight: 1.08, letterSpacing: -1, fontWeight: 700, color: p.text }}>{title}</b>
+          <div style={{ display: "flex", alignItems: "center", borderTop: `1px solid ${k.line}`, borderBottom: `1px solid ${k.line}`, marginTop: 18, padding: "14px 0" }}>
+            {[String(w.sampleLessons.length * 3), "12h", (rating ?? 4.9).toFixed(1)].map((value, i) => (
+              <span key={i} style={{ flex: 1, display: "flex", flexDirection: "column", gap: 4, padding: "0 12px", borderInlineStart: i ? `1px solid ${k.line}` : undefined }}>
+                <b style={{ fontSize: 19, color: p.text }}>{value}</b>
+                <span style={{ fontSize: 11.5, color: p.textSecondary }}>{facts[i]?.[1] ?? ""}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
     ) : (
       <div data-course-hero="split">
         <Photo url={entry?.imageUrl} k={k} seed={0} style={{ height: 250 }}>
@@ -518,8 +540,8 @@ function CoursePage({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
     );
   if (shows("about"))
     sections.push(
-      <Section key="a" title={w.aboutCourse} k={k} number={++n}>
-        <span style={{ fontSize: 13, lineHeight: 1.55, color: p.textSecondary }}>{k.c.sampleLearn.join(". ")}.</span>
+      <Section key="a" title={courseText(d.words?.about, props.lang) ?? w.aboutCourse} k={k} number={++n}>
+        <span style={{ fontSize: 13, lineHeight: 1.55, color: d.page.text === "muted" ? p.textSecondary : p.text }}>{k.c.sampleLearn.join(". ")}.</span>
       </Section>,
     );
   const cta = courseText(d.page.cta, props.lang) ?? w.joinNow;
@@ -543,7 +565,7 @@ function CoursePage({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
       }}
     >
       <b style={{ fontSize: 21, color: p.text, flex: "none" }}>{price}</b>
-      <span style={{ flex: 1, height: 50, borderRadius: 16, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, background: `linear-gradient(135deg, ${mix(k.accent, "#FFFFFF", 0.3)}, ${k.accent})`, color: k.onAccent, fontWeight: 800, fontSize: 14.5 }}>
+      <span style={{ flex: 1, height: 50, borderRadius: 16, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, background: d.buttons === "flat" ? k.accent : `linear-gradient(135deg, ${mix(k.accent, "#FFFFFF", 0.3)}, ${k.accent})`, color: d.buttons === "flat" ? "#FFFFFF" : k.onAccent, fontWeight: 800, fontSize: 14.5 }}>
         <I name="shopping_bag" size={18} />
         {cta}
       </span>
@@ -570,7 +592,15 @@ function Lesson({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
   const share = Math.round((done / total) * 100);
   const player = (
     <div data-course-player={d.lesson.player} style={{ position: "relative", aspectRatio: "16 / 9", background: "linear-gradient(180deg,#1A1636,#3A2A62 55%,#15122A)", borderRadius: cinema ? 0 : 22, overflow: "hidden", boxShadow: cinema ? undefined : `0 12px 28px ${alpha(k.accent, 0.22)}` }}>
-      {entry?.imageUrl ? <Photo url={entry.imageUrl} k={k} seed={0} style={{ position: "absolute", inset: 0, opacity: 0.55 }} /> : null}
+      {entry?.imageUrl ? <Photo url={entry.imageUrl} k={k} seed={0} style={{ position: "absolute", inset: 0, opacity: d.lesson.start === "poster" ? 1 : 0.55 }} /> : null}
+      {d.lesson.start === "poster" ? (
+        // 258 C The picture with a large white play button until it plays.
+        <span data-course-poster="" style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <span style={{ width: 58, height: 58, borderRadius: "50%", background: "#FFFFFF", boxShadow: "0 0 0 7px rgba(255,255,255,.25)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+            <I name="play_arrow" size={32} fill color="#0A1626" />
+          </span>
+        </span>
+      ) : (
       <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 26, color: "#FFFFFF" }}>
         <I name="replay_10" size={24} />
         <span style={{ ...glass(28), width: 56, height: 56, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
@@ -578,6 +608,7 @@ function Lesson({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
         </span>
         <I name="forward_10" size={24} />
       </span>
+      )}
       <span style={{ position: "absolute", insetInline: 14, bottom: 12, display: "flex", gap: 3 }}>
         {[0, 1, 2, 3, 4, 5].map((i) => (
           <span key={i} style={{ flex: 1, height: 3, borderRadius: 3, background: i < 2 ? k.accent : i === 2 ? `linear-gradient(90deg, ${k.accent} 40%, rgba(255,255,255,.35) 40%)` : "rgba(255,255,255,.35)" }} />
@@ -695,7 +726,7 @@ function MyCourses({ props, k }: { props: CourseScreenDrawingProps; k: Kit }) {
   const rings = d.my_courses.progress === "rings";
   const headline = courseText(d.my_courses.headline, props.lang);
   const first = list[0];
-  const chips = [`${w.inProgress} ${Math.min(3, list.length)}`, ...(shows("completed") ? [`${w.completed} 1`] : []), w.saved];
+  const chips = [`${courseText(d.words?.in_progress, props.lang) ?? w.inProgress} ${Math.min(3, list.length)}`, ...(shows("completed") ? [`${courseText(d.words?.completed, props.lang) ?? w.completed} 1`] : []), w.saved];
   const progressOf = (i: number) => SAMPLE_PROGRESS[i % SAMPLE_PROGRESS.length]!;
   const progress = (value: number, onPhoto = false, size = 42) =>
     rings ? (

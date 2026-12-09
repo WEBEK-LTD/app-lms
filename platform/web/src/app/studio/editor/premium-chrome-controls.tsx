@@ -24,6 +24,8 @@ const STYLE_NAMES: Record<StudioHeaderStyle, DashKey> = {
   brand: "studio.chromeStyle_brand",
   search: "studio.chromeStyle_search",
   petal: "studio.chromeStyle_petal",
+  masthead: "studio.chromeStyle_masthead",
+  band: "studio.chromeStyle_band",
 };
 
 const LOOK_NAMES: Record<SystemLook, DashKey> = {
@@ -32,6 +34,7 @@ const LOOK_NAMES: Record<SystemLook, DashKey> = {
   photo: "studio.chromeLook_photo",
   brand: "studio.chromeLook_brand",
   petal: "studio.chromeLook_petal",
+  band: "studio.chromeLook_band",
 };
 
 export function HeaderStyleControls({ header, onChange, lang, defaultLang }: { header: StudioHeader; onChange: (patch: Partial<StudioHeader>) => void; lang: LanguageCode; defaultLang: LanguageCode }) {
@@ -67,7 +70,7 @@ export function HeaderStyleControls({ header, onChange, lang, defaultLang }: { h
       </span>
       {style ? (
         <>
-          {style !== "glass" && style !== "search" ? (
+          {style !== "glass" && style !== "search" && style !== "masthead" ? (
             <label className="flex flex-col gap-1">
               {t("studio.chromeSubtitle")}
               <input value={subtitle} maxLength={80} onChange={(e) => setSubtitle(e.target.value)} className="h-9 rounded-lg px-2" style={FIELD} />
@@ -86,7 +89,28 @@ export function HeaderStyleControls({ header, onChange, lang, defaultLang }: { h
               </span>
             </div>
           ) : null}
-          {style === "large" || style === "photo" || style === "search" || style === "petal" ? (
+          {/* 258 The masthead: today's date over the greeting; the date's colour by day and by night. */}
+          {style === "masthead" || style === "band" ? (
+            <div className="flex flex-col gap-1.5" data-studio-masthead-controls="">
+              {(["accent", "dark_accent"] as const).map((key) => (
+                <label key={key} className="flex items-center justify-between gap-2">
+                  <span>{t(style === "band" ? (key === "accent" ? "studio.bandLine" : "studio.bandLineDark") : key === "accent" ? "studio.mastheadDate" : "studio.mastheadDateDark")}</span>
+                  <span className="flex items-center gap-1">
+                    <input type="color" value={header[key] ?? "#56657A"} onChange={(e) => onChange({ [key]: e.target.value.toUpperCase() })} className="h-7 w-10 cursor-pointer rounded-md bg-white p-0.5" style={FIELD} />
+                    {header[key] ? (
+                      <button type="button" onClick={() => onChange({ [key]: undefined })} className="rounded-md bg-white px-2 py-0.5 text-xs" style={FIELD}>
+                        {t("studio.liveLookAccentReset")}
+                      </button>
+                    ) : null}
+                  </span>
+                </label>
+              ))}
+              <span className="text-xs" style={{ color: "var(--sf-muted)" }}>
+                {t(style === "band" ? "studio.bandHeaderHint" : "studio.mastheadHint")}
+              </span>
+            </div>
+          ) : null}
+          {style === "large" || style === "photo" || style === "search" || style === "petal" || style === "masthead" || style === "band" ? (
             <label className="flex items-center gap-1.5">
               <input type="checkbox" checked={header.collapse !== false} onChange={(e) => onChange({ collapse: e.target.checked ? undefined : false })} style={{ accentColor: "#1F8A4C" }} />
               {t("studio.chromeCollapse")}

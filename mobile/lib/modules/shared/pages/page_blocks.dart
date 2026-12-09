@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/gate/app_gate.dart';
+
 import 'package:go_router/go_router.dart';
 
 import '../../../core/api/models/models.dart';
@@ -1217,7 +1220,11 @@ class _Search extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final p = context.palette;
     final appType = ref.watch(appEnvironmentProvider).build.appType;
-    final location = searchLocation(block.source, appType);
+    final location = searchLocation(
+      block.source,
+      appType,
+      searchPage: ref.watch(appConfigProvider).screens?.search != null,
+    );
     final pill = style.template == AppTemplate.bold;
     return Semantics(
       button: true,

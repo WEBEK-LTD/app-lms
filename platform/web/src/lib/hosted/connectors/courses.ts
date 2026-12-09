@@ -543,6 +543,9 @@ export class CoursesConnector implements Connector {
       enrolled: enrolled.has(c.id),
       wishlisted: false,
       ...(badges ? { badge } : {}),
+      // 258 B Its categories (a contact sheet's tag), as the plugin sends them; no line under its name kept here.
+      categories: this.setup.categories.filter((cat) => c.categoryIds.includes(cat.id)).map((cat) => ({ ...cat, count: 0 })),
+      subtitle: null,
     };
   }
 

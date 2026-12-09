@@ -16,6 +16,7 @@ import { LanguageList } from "./language-switcher";
 import { SiteNav } from "./site-nav";
 import { LiveActivity } from "./live-activity";
 import { blackFridayLink } from "@/site/occasions/load";
+import { newYearLink } from "@/site/occasions/new-year-load";
 
 export type { SitePage };
 
@@ -73,7 +74,9 @@ function productLinks(lang: Lang, m: Messages): { id: string; href: string; labe
 
 /** The dark footer. `full` (marketing pages) adds the WhatsApp button and a contact column, and the live activity card (outside the dark band, so it takes the page's light or dark colors). */
 export async function SiteFooter({ full = false, lang = DEFAULT_LANG }: { full?: boolean; lang?: Lang }) {
-  const [contact, offer] = await Promise.all([getContact(), blackFridayLink(lang)]);
+  const [contact, blackFriday, newYear] = await Promise.all([getContact(), blackFridayLink(lang), newYearLink(lang)]);
+  // 253 The offers on now or about to start: Black Friday's, New Year's.
+  const offers = [blackFriday, newYear].filter((o): o is NonNullable<typeof o> => o !== null);
   const m = messagesFor(lang);
   const f = m.footer;
   const b = m.businessApp;
@@ -113,13 +116,13 @@ export async function SiteFooter({ full = false, lang = DEFAULT_LANG }: { full?:
           </div>
           <nav aria-label={m.nav.product} className="flex flex-[1_1_140px] flex-col gap-3 text-[15px]">
             <FooterHeading>{f.product}</FooterHeading>
-            {/* 124 Black Friday's page, while the offer is on or about to start (Admin › Occasions). */}
-            {offer ? (
-              <Link href={offer.href} className={`${footerLink} flex items-center gap-1.5 font-bold`} data-occasion-link="">
+            {/* 124 Black Friday's page, 253 and New Year's, while the offer is on or about to start (Admin › Occasions). */}
+            {offers.map((offer) => (
+              <Link key={offer.href} href={offer.href} className={`${footerLink} flex items-center gap-1.5 font-bold`} data-occasion-link="">
                 <Icon name="local_offer" size={18} className="text-ember" />
                 {offer.label}
               </Link>
-            ) : null}
+            ))}
             {productLinks(lang, m).map((page) => (
               <Link key={page.id} href={page.href} className={footerLink}>
                 {page.label}

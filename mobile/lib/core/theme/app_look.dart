@@ -27,6 +27,9 @@ class AppLook {
     this.header,
     this.darkBackground,
     this.darkSurface,
+    this.lightBackground,
+    this.lightSurface,
+    this.lightLink,
   });
 
   /// [ready]: the free fonts on the phone now (`remoteFontsProvider`).
@@ -71,6 +74,9 @@ class AppLook {
       header: appearance?.header,
       darkBackground: parseHexColor(appearance?.darkBackground),
       darkSurface: parseHexColor(appearance?.darkSurface),
+      lightBackground: parseHexColor(appearance?.lightBackground),
+      lightSurface: parseHexColor(appearance?.lightSurface),
+      lightLink: parseHexColor(appearance?.lightLink),
     );
   }
 
@@ -102,6 +108,11 @@ class AppLook {
   final Color? darkBackground;
   final Color? darkSurface;
 
+  /// 258 B And by day (Bedo Pro's paper): null, the app's own.
+  final Color? lightBackground;
+  final Color? lightSurface;
+  final Color? lightLink;
+
   /// The student's choice when allowed and made, else the client's default.
   ThemeMode themeModeFor(LocalSettings settings) =>
       userCanChangeMode && settings.themeModeChosen
@@ -119,6 +130,9 @@ class AppLook {
     fallback: fallback,
     darkBackground: darkBackground,
     darkSurface: darkSurface,
+    lightBackground: lightBackground,
+    lightSurface: lightSurface,
+    lightLink: lightLink,
   );
 }
 

@@ -1,0 +1,93 @@
+name: Custom apps
+
+# Checks the custom apps (custom-apps/<slug>/, built for one client each and
+# assigned in Admin › Custom apps) on pull requests that change them: each
+# one's analyze and tests, with the Flutter version in its custom-app.json, and
+# that it appears in Studio (its editor.json, and its web preview builds and is
+# the committed one).
+# Releases go through the client's own publishing (build-apps.yml).
+
+on:
+  pull_request:
+    paths:
+      - 'custom-apps/**'
+      - 'build/scripts/app_code.py'
+      - 'build/scripts/custom_app_preview.sh'
+      - 'platform/web/public/custom-apps/**'
+      - '.github/workflows/custom-apps.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: custom-apps-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apps:
+    name: Which custom apps
+    runs-on: ubuntu-24.04
+    outputs:
+      apps: ${{ steps.list.outputs.apps }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - id: list
+        name: Every custom app and its Flutter version
+        run: |
+          apps=$(python3 - <<'PY'
+          import json, pathlib, subprocess
+          out = []
+          for manifest in sorted(pathlib.Path("custom-apps").glob("*/custom-app.json")):
+              slug = manifest.parent.name
+              env = subprocess.run(["python3", "build/scripts/app_code.py", "env", slug], capture_output=True, text=True, check=True).stdout
+              values = dict(line.split("=", 1) for line in env.split())
+              out.append({"slug": slug, "dir": values["dir"], "flutter": values["flutter"]})
+          print(json.dumps(out))
+          PY
+          )
+          echo "apps=$apps" >> "$GITHUB_OUTPUT"
+
+  check:
+    name: ${{ matrix.app.slug }}
+    needs: apps
+    # A pull request from a fork runs on GitHub's runners, never on ours (see ci.yml).
+    runs-on: ${{ github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.apps.outputs.apps) }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.app.dir }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          channel: stable
+          flutter-version: ${{ matrix.app.flutter }}
+          cache: true
+      - name: Install packages
+        run: flutter pub get --enforce-lockfile
+      - name: The checked-in build config is the example
+        run: |
+          dart run tool/apply_config.dart config/example.json
+          git diff --exit-code -- . || { echo "::error::Run 'dart run tool/apply_config.dart config/example.json' and commit the result."; exit 1; }
+      - name: Analyze
+        run: flutter analyze
+      - name: Test
+        run: flutter test
+      # 257 Every custom app appears in Studio: its fields (editor.json) and its live preview,
+      # which must build and be the one committed for its sources.
+      - name: Studio fields (editor.json)
+        run: |
+          test -f editor.json || { echo "::error::custom-apps/${{ matrix.app.slug }} has no editor.json: every custom app must have one (it may list no fields)."; exit 1; }
+          python3 -c 'import json; d = json.load(open("editor.json")); assert isinstance(d.get("groups"), list), "editor.json needs a groups list"'
+      - name: Studio preview is up to date
+        working-directory: .
+        run: build/scripts/custom_app_preview.sh "${{ matrix.app.slug }}" --check
+      - name: Studio preview builds (web)
+        run: |
+          defines=$(python3 -c 'import json; print(" ".join("--dart-define=" + d for d in json.load(open("custom-app.json")).get("preview", {}).get("dart_defines", [])))')
+          # shellcheck disable=SC2086
+          flutter build web --release --base-href "/custom-apps/${{ matrix.app.slug }}/preview/" --no-wasm-dry-run --no-web-resources-cdn $defines

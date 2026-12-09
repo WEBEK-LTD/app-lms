@@ -37,7 +37,12 @@ class Pages {
 	/**
 	 * 119 The bottom bar's designs (`TabBar.design`); 128 the floating pill, 129 the small dock, 131.22 the petal.
 	 */
-	const TAB_BAR_DESIGNS = array( 'classic', 'pill', 'minimal', 'dot', 'line', 'bubble', 'glass', 'notch', 'lift', 'outline', 'square', 'text', 'island', 'segment', 'folder', 'drop', 'glow', 'colours', 'float', 'dock', 'petal' );
+	const TAB_BAR_DESIGNS = array( 'classic', 'pill', 'minimal', 'dot', 'line', 'bubble', 'glass', 'notch', 'lift', 'outline', 'square', 'text', 'island', 'segment', 'folder', 'drop', 'glow', 'colours', 'float', 'dock', 'petal', 'ledger' );
+
+	/**
+	 * 258 The most faces of the pages' own (Appearance.page_fonts), as the platform sends.
+	 */
+	const PAGE_FONTS_MAX = 4;
 
 	/**
 	 * 97.1 The Appearance fields naming a free font, each with the field of its files.
@@ -163,8 +168,8 @@ class Pages {
 			'corners'              => $look['corners'],
 			'cards'                => $look['cards'],
 		);
-		// 131.29 The look's own colours by night, each only when it is a colour.
-		foreach ( array( 'dark_background', 'dark_surface' ) as $field ) {
+		// 131.29 The look's own colours by night (258 B and by day), each only when it is a colour.
+		foreach ( array( 'dark_background', 'dark_surface', 'light_background', 'light_surface', 'light_link' ) as $field ) {
 			if ( isset( $raw[ $field ] ) && is_string( $raw[ $field ] ) && preg_match( '/^#[0-9A-Fa-f]{6}$/', $raw[ $field ] ) ) {
 				$appearance[ $field ] = strtoupper( $raw[ $field ] );
 			}
@@ -181,6 +186,11 @@ class Pages {
 			if ( $list ) {
 				$appearance[ $files ] = $list;
 			}
+		}
+		// 258 The pages' own faces besides the look's two, each with its files, checked as theirs are.
+		$page_fonts = self::page_fonts( $raw['page_fonts'] ?? null );
+		if ( $page_fonts ) {
+			$appearance['page_fonts'] = $page_fonts;
 		}
 		// 97.3 The Figma look's main color and logo, over the site's branding.
 		if ( isset( $raw['primary_color'] ) && is_string( $raw['primary_color'] ) && preg_match( '/^#[0-9A-Fa-f]{6}$/', $raw['primary_color'] ) ) {
@@ -218,6 +228,34 @@ class Pages {
 			'layout' => $raw['layout'],
 			'icons'  => array_slice( $icons, 0, 4 ),
 		);
+	}
+
+	/**
+	 * 258 The pages' own faces (Appearance.page_fonts): up to four, each a name and its
+	 * files as font_files checks them; one that isn't well formed is left out.
+	 *
+	 * @param mixed $raw Stored faces.
+	 * @return array
+	 */
+	private static function page_fonts( $raw ) {
+		if ( ! is_array( $raw ) || count( $raw ) > self::PAGE_FONTS_MAX ) {
+			return array();
+		}
+		$fonts = array();
+		foreach ( $raw as $font ) {
+			$family = is_array( $font ) ? ( $font['family'] ?? null ) : null;
+			if ( ! is_string( $family ) || ! preg_match( '/^[A-Za-z0-9 ]{1,64}$/', $family ) ) {
+				continue;
+			}
+			$files = self::font_files( $font['files'] ?? null );
+			if ( $files ) {
+				$fonts[] = array(
+					'family' => $family,
+					'files'  => $files,
+				);
+			}
+		}
+		return $fonts;
 	}
 
 	/**
@@ -405,7 +443,7 @@ class Pages {
 		if ( isset( $raw['design'] ) && in_array( $raw['design'], self::TAB_BAR_DESIGNS, true ) ) {
 			$out['design'] = $raw['design'];
 		}
-		foreach ( array( 'background', 'dark_background', 'active', 'inactive', 'dark_active', 'dark_inactive' ) as $key ) {
+		foreach ( array( 'background', 'dark_background', 'active', 'inactive', 'dark_active', 'dark_inactive', 'indicator', 'dark_indicator' ) as $key ) {
 			if ( isset( $raw[ $key ] ) && is_string( $raw[ $key ] ) && preg_match( '/^#[0-9A-Fa-f]{6}$/', $raw[ $key ] ) ) {
 				$out[ $key ] = strtoupper( $raw[ $key ] );
 			}

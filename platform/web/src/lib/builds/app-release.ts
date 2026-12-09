@@ -23,7 +23,7 @@ import { buildOnly, isInProgress } from "./view";
  * build config: the app's build config is checked key by key by mobile/'s
  * tool, and nothing in the app changes with the number itself.
  */
-export const CLIENT_APP_RELEASE = 15;
+export const CLIENT_APP_RELEASE = 18;
 /*
  * The releases:
  * 1  Builds before Phase 138.
@@ -138,6 +138,30 @@ export const CLIENT_APP_RELEASE = 15;
  *    plain choice sheet scrolls to its last choice (158.3, 158.8); with
  *    200.3, a forgotten password's email code asked for as one, so its
  *    email is worded for a new password. 176 has no app change.
+ * 16 258 Bedo Pro's template, its new looks for every app: the student's
+ *    cards on a plate (`learning` style `panel`, its kicker, button and
+ *    colours the owner's) and the live class as a ticket; sign-in's `band`
+ *    (fields as lines, the button in the second colour); the `ledger` tab
+ *    bar (a short line in its own colour); the `masthead` header (the date
+ *    over a greeting, folding into the logo and the name); the
+ *    arrow_outward icon.
+ * 17 258 B Bedo Pro's course screens, for every app: the `band` header (a
+ *    title band); the catalog and My courses as a contact sheet; the course
+ *    page's `sheet` hero; flat course buttons; course summaries and list
+ *    entries with their categories, a short line and whether the student is
+ *    enrolled (the `tag`, `enrolled` and `line` binds); a look's own day
+ *    colours (`light_background`, `light_surface`, `light_link`).
+ * 18 258 C The `band` system look (the account's, settings' and
+ *    notifications' title band) and the `ledger` account top (the card with
+ *    the initials, the academy's name, the email and a pencil, and the
+ *    courses in progress and certificates under it); the account menu's
+ *    groups (`section`) on tiles (`list: tiles`) and its new entries (Edit
+ *    profile, the password, the devices, the language, the appearance);
+ *    Settings as picture cards (`settings`); the notifications under New and
+ *    Earlier (`looks.notifications`); the academy's search page with words
+ *    to try (`search`); the lesson's picture with a large play button until
+ *    it plays (`courses.lesson.start` `poster`), the ledger lesson's quieter
+ *    headings.
  */
 
 /** Builds made before 138 count as this release, so shipping 138 rebuilds nothing by itself. */

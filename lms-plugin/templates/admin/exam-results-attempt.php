@@ -12,6 +12,7 @@ use YallaLMS\Exams\Exam;
 use YallaLMS\Exams\Exams;
 use YallaLMS\Exams\Attempts;
 use YallaLMS\Exams\Exam_Admin;
+use YallaLMS\Exams\Exam_Extras;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -70,7 +71,9 @@ $yalla_x = Exam_Admin::extras( $a );
 <form class="yr-att" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 	<input type="hidden" name="action" value="yalla_exam_grade"><input type="hidden" name="attempt" value="<?php echo (int) $a['id']; ?>"><?php wp_nonce_field( 'yalla_exam_grade' ); ?>
 <div class="yl-tile yr-ans">
-	<?php if ( ! $rows ) : ?>
+	<?php if ( ! $rows && ! empty( Exam_Extras::extra( $a )['moved_from'] ) ) : ?>
+	<div class="yl-empty yl-empty-lg"><?php esc_html_e( 'This result was moved from Tutor LMS, so each answer isn’t shown here.', 'yalla-lms' ); ?></div>
+	<?php elseif ( ! $rows ) : ?>
 	<div class="yl-empty yl-empty-lg"><?php esc_html_e( 'This attempt has no questions.', 'yalla-lms' ); ?></div>
 	<?php endif; ?>
 	<?php

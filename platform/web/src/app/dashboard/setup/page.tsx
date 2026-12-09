@@ -17,6 +17,7 @@ import { twoAppsOf } from "@/lib/delivery/two-apps";
 import { StaffAppChoice } from "@/components/staff-app";
 import { hasStaffApp, staffAppKindOf, staffAppNameOf, staffAppOnPlan, staffAppPlaceOf, staffBundleIdOf, staffPackageOf } from "@/lib/school/staff-app";
 import { dashboardText } from "@/lib/dashboard-lang";
+import { customAppOf } from "@/lib/custom-apps";
 import { SETUP_STEPS, STEP_LABEL, hasStoreKeys, isSetupStep, nextStep, stepStatus, type SetupStep } from "@/lib/app/setup";
 import { currentPlanId } from "@/lib/billing/plan-change";
 import { effectivePlans } from "@/lib/entitlements";
@@ -165,6 +166,8 @@ export default async function SetupPage({ searchParams }: PageProps<"/dashboard/
     : null;
   const query = await searchParams;
   const text = await dashboardText();
+  // 255 On the Publishing step (the app's bundle ID and name): an app the team builds from a custom app says so.
+  const customApp = step === "publishing" ? await customAppOf(store, app) : null;
 
   return (
     <>
@@ -192,6 +195,12 @@ export default async function SetupPage({ searchParams }: PageProps<"/dashboard/
       ) : state === "pending" && client.status === "active" ? (
         <Notice tone="warn" icon="hourglass_top">
           {richText(t("setup.waiting", { app: name, page: k(licensePageName(app)) }), { license: (chunk) => <Link href={here("/dashboard/license")}>{chunk}</Link> })}
+        </Notice>
+      ) : null}
+
+      {customApp ? (
+        <Notice tone="info" icon="design_services" role="status">
+          <strong>{t("customApps.usesOwn", { name: customApp.name })}</strong> {t("customApps.usesOwnLine")} <Link href="/studio/editor">{t("customLook.openEditor")}</Link>
         </Notice>
       ) : null}
 
@@ -448,6 +457,8 @@ async function brandingDesigns(store: DataStore, app: App, { t, lang }: Awaited<
       return {
         id: projectDesignId(template.id),
         name,
+        // 258 Its main colour, put in the colour field when it is chosen.
+        primary: template.project?.primary ?? null,
         description: t(`studio.tplText_${template.id}` as DashKey),
         ...(src ? { picture: { src, alt: t("studio.tplPicture", { name }) } } : {}),
         layout: await projectTemplateLayout(store, app, template, now, words),
@@ -459,6 +470,7 @@ async function brandingDesigns(store: DataStore, app: App, { t, lang }: Awaited<
     current: record.draft,
     design: chosenProjectDesign(app) ?? (chosen && (await designFitsApp(store, chosen, app)) ? chosen.id : null),
     // 99.2 An app with pages of its own can take a design's look only.
-    established: record.published !== null || app.design != null,
+    // 258 Or a regular app's draft with Studio pages of its own (a demo's), not yet published. A Studio project starts with Studio pages.
+    established: record.published !== null || app.design != null || (!isStudioProject(app) && record.draft.pages.some((page) => page.studio)),
   };
 }

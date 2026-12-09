@@ -14,6 +14,7 @@ namespace YallaLMS\Core;
 
 use YallaLMS\Auth\Account;
 use YallaLMS\Courses\Course;
+use YallaLMS\Courses\Enrolments;
 use YallaLMS\Courses\Learning;
 use YallaLMS\Courses\Post_Types;
 use YallaLMS\Admin\Yalla_Admin;
@@ -154,14 +155,19 @@ final class Emails {
 
 	public function enrolled( $user_id, $course_id, $source = '', $order_id = 0 ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- the action's arguments.
 		$title = get_the_title( $course_id );
-		self::to_student(
-			$user_id,
-			'student_emails_course_enrolled',
-			/* translators: %s: course */
-			sprintf( __( 'You’re enrolled in “%s”', 'yalla-lms' ), $title ),
-			/* translators: 1: name 2: course 3: link */
-			sprintf( __( "Hi %1\$s,\n\nYou’re enrolled in “%2\$s”. Start learning here:\n%3\$s", 'yalla-lms' ), self::first_name( $user_id ), $title, Learning::resume_url( (int) $user_id, (int) $course_id ) )
-		);
+		if ( ! Enrolments::quiet() ) {
+			self::to_student(
+				$user_id,
+				'student_emails_course_enrolled',
+				/* translators: %s: course */
+				sprintf( __( 'You’re enrolled in “%s”', 'yalla-lms' ), $title ),
+				/* translators: 1: name 2: course 3: link */
+				sprintf( __( "Hi %1\$s,\n\nYou’re enrolled in “%2\$s”. Start learning here:\n%3\$s", 'yalla-lms' ), self::first_name( $user_id ), $title, Learning::resume_url( (int) $user_id, (int) $course_id ) )
+			);
+		}
+		if ( Enrolments::bulk() ) {
+			return; // An admin enrolled many students at once: no email to the team for each one.
+		}
 		self::to_team(
 			$course_id,
 			'instructor_emails_student_enrolled',
@@ -250,7 +256,7 @@ final class Emails {
 	}
 
 	public function removed( $user_id, $course_id, $status = 'cancelled' ) {
-		if ( 'expired' === $status ) {
+		if ( 'expired' === $status || Enrolments::quiet() ) {
 			return; // The expiry email covers it.
 		}
 		$title = get_the_title( $course_id );

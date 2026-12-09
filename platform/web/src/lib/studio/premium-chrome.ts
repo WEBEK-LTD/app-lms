@@ -35,7 +35,8 @@ import type { StudioHeader, StudioHeaderStyle } from "../pages/types";
  */
 
 /** The premium looks of the system screens; `classic` (only per screen) is the app's own. */
-export const SYSTEM_LOOKS = ["large", "glass", "photo", "brand", "petal"] as const;
+/** 258 C `band`: the screen's title band (Bedo Pro's Account, Settings and Notifications). */
+export const SYSTEM_LOOKS = ["large", "glass", "photo", "brand", "petal", "band"] as const;
 export type SystemLook = (typeof SYSTEM_LOOKS)[number];
 export type SystemScreenLook = SystemLook | "classic";
 
@@ -53,7 +54,7 @@ export interface SystemScreensLook {
 }
 
 /** The premium header each system look goes with (the screens' own bars, and a demo's pages). */
-export const LOOK_HEADER: Record<SystemLook, StudioHeaderStyle> = { large: "large", glass: "glass", photo: "photo", brand: "brand", petal: "petal" };
+export const LOOK_HEADER: Record<SystemLook, StudioHeaderStyle> = { large: "large", glass: "glass", photo: "photo", brand: "brand", petal: "petal", band: "band" };
 
 /** The look one system screen has in this project; null, the app's own. */
 export function systemLookFor(system: SystemScreensLook | null | undefined, screen: SystemScreenKey): SystemLook | null {
@@ -128,5 +129,5 @@ export function premiumHeader(header: StudioHeader, style: StudioHeaderStyle): S
 
 /** 130.20 Whether a header's style collapses on scroll (`large`, `photo`, `search`, 131.21 `petal`), unless `collapse` is false. */
 export function headerCollapses(header: Pick<StudioHeader, "style" | "collapse">): boolean {
-  return (header.style === "large" || header.style === "photo" || header.style === "search" || header.style === "petal") && header.collapse !== false;
+  return (header.style === "large" || header.style === "photo" || header.style === "search" || header.style === "petal" || header.style === "masthead" || header.style === "band") && header.collapse !== false;
 }

@@ -28,6 +28,7 @@ import { currentPlanId, planChangeFor, scheduledPlan } from "@/lib/billing/plan-
 import { appPlan, effectivePlans } from "@/lib/entitlements";
 import { getSwitches } from "@/lib/switches";
 import { PlanPaymentForm } from "@/components/plan-payment-form";
+import { COUPON_CODE, normalizeCouponCode } from "@/lib/billing/coupons";
 import { analyticsEventsKeepText, analyticsKeepText } from "@/components/plan-cards";
 import { addonsPath, licensePath } from "@/lib/studio/section";
 import { getPlans, platformSetting, yallappPlanAccount } from "@/lib/settings/platform";
@@ -88,7 +89,9 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
   const text = await dashboardText();
   const { t, k, lang } = text;
   const date = (d: Date | null | undefined) => formatDate(d, lang);
-  const { released, payment, plan: wanted, plan_change: planChange, period: wantedPeriod } = await searchParams;
+  const { released, payment, plan: wanted, plan_change: planChange, period: wantedPeriod, coupon: linkCoupon } = await searchParams;
+  // 253 A code from an occasion's link ("Get the offer"), applied on the payment form; the server checks it again on payment.
+  const couponFromLink = typeof linkCoupon === "string" && COUPON_CODE.test(normalizeCouponCode(linkCoupon)) ? normalizeCouponCode(linkCoupon) : null;
   // 133 The period the client looks at on the plan cards (and starts the payment form on).
   const askedPeriod: PeriodKey | null = isPeriodKey(wantedPeriod) ? wantedPeriod : null;
   const store = await getStore();
@@ -526,7 +529,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
       {payable.length ? (
         <KitSection id="renew" titleId="h-pay" title={payTitle} description={state === "pending" ? t("license.payPending", { app: name }) : t("license.payActive")}>
           <PlanPaymentForm
-            key={`${selected ?? "none"}:${askedPeriod ?? ""}`}
+            key={`${selected ?? "none"}:${askedPeriod ?? ""}:${couponFromLink ?? ""}`}
             plans={notes}
             current={selected}
             currentPeriod={askedPeriod}
@@ -534,6 +537,7 @@ export default async function LicensePage({ searchParams }: PageProps<"/dashboar
             appId={app?.id ?? null}
             provider={yallappAccount ? PROVIDER_NAME[yallappAccount.provider] : "iyzico"}
             storageRenewal={storageRenewal}
+            initialCoupon={couponFromLink}
           />
         </KitSection>
       ) : null}

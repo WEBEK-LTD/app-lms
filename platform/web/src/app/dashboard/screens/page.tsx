@@ -4,7 +4,7 @@ import { requireClient } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
 import { dashboardText } from "@/lib/dashboard-lang";
 import { draftLayout } from "@/lib/pages/layout";
-import { studioScreensOn } from "@/lib/studio/screens";
+import { draftScreensOf, studioScreensOn } from "@/lib/studio/screens";
 import { appLanguageName } from "@/lib/i18n/language-names";
 import { assetUrl } from "@/lib/assets";
 import { ScreensEditor } from "./editor";
@@ -37,7 +37,7 @@ export default async function ScreensPage() {
     <div className="flex flex-col gap-6">
       <PageHeader title={t("studio.screensTitle")} description={t("studio.screensIntro")} />
       <ScreensEditor
-        initial={app.hostedSettings?.studioScreens ?? null}
+        initial={draftScreensOf(app)}
         languages={languages}
         pages={pages}
         appName={app.appName ?? ""}
@@ -46,7 +46,7 @@ export default async function ScreensPage() {
         store={app.appType === "store"}
         // 181 What each language shows: the owner's own translation, or the template's.
         mainLanguage={layout.languages.default}
-        templateWords={screenWordsIn(app.hostedSettings?.studioScreens ?? null, screenTextForms(), app.appName)}
+        templateWords={screenWordsIn(draftScreensOf(app), screenTextForms(), app.appName)}
         sampleCourses={app.appType === "lms" ? Object.fromEntries(Object.entries(sampleEntries(new Date())).map(([l, e]) => [l, e?.courses ?? []])) : undefined}
         brand={{
           main: layout.appearance.primary_color ?? app.primaryColor ?? "#0E1424",
