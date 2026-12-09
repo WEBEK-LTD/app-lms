@@ -869,7 +869,7 @@ function values(ctx: SectionContext): StudioNode {
 /** The home's header: the wordmark at its start, the menu (the category menu) and the bell at its end. */
 function homeHeader(ctx: SectionContext, l: Look): StudioPage["header"] {
   const t = sigTexts(ctx, { title: "kdWordmark" });
-  return { type: "logo_actions", title: t.title, translations: t.translations, buttons: ["menu", "notifications"], menu_page: KIDS_MENU_PAGE, background: l.k.page, dark_background: l.k.darkPage, color: l.k.ink, dark_color: l.k.darkInk };
+  return { type: "logo_actions", title: t.title, translations: t.translations, buttons: ["menu", "notifications"], ...(ctx.ownPages === false ? {} : { menu_page: KIDS_MENU_PAGE }), background: l.k.page, dark_background: l.k.darkPage, color: l.k.ink, dark_color: l.k.darkInk };
 }
 
 // ——— A · TOOTA ———

@@ -14,7 +14,7 @@ import { getBlobStore } from "@/lib/blobs";
 import { FIGMA_IMAGE_BYTES, saveFigmaImage } from "@/lib/figma/images";
 import { assetUrl } from "@/lib/assets";
 import { hitRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
-import { loadOwnDesign, ownDesignView, removeOwnDesign, saveOwnDesign, type OwnDesignError, type OwnDesignView } from "@/lib/studio/own-designs";
+import { loadOwnDesign, mayDeleteOwn, ownDesignView, removeOwnDesign, saveOwnDesign, type OwnDesignError, type OwnDesignView } from "@/lib/studio/own-designs";
 
 /** 103R Yallapp Studio: an account's own templates. */
 
@@ -33,7 +33,7 @@ async function requireStudioApp() {
 
 /** Saves a Studio page as one of the account's own templates. */
 export async function saveStudioTemplateAction(name: string, pageJson: string): Promise<{ ok: true; template: StudioTemplateView } | { ok: false; error: string }> {
-  const { app, user, staff, license } = await requireStudioApp();
+  const { app, user, staff, member, license } = await requireStudioApp();
   const store = await getStore();
   // 103R Own templates with "Save pages as own templates" on the plan; before activation, to try.
   const planId = license ? currentPlanId(license, new Date()) : null;
@@ -51,15 +51,20 @@ export async function saveStudioTemplateAction(name: string, pageJson: string): 
   const layout = await loadLayout(store, app, now);
   const parsed = parseStudioPage(value, app, layout.draft.languages, layout.draft.pages.map((p) => p.slug));
   if (!parsed.ok) return { ok: false, error: parsed.errors[0] ?? "The page isn't valid." };
-  const template: StudioTemplate = { id: newId(), clientId: app.clientId, name: title, page: parsed.value, createdAt: now, createdBy: (staff ?? user).email };
+  const template: StudioTemplate = { id: newId(), clientId: app.clientId, name: title, page: parsed.value, createdAt: now, createdBy: (staff ?? member ?? user).email };
   await store.createStudioTemplate(template);
   return { ok: true, template: { id: template.id, name: template.name, page: template.page } };
 }
 
-/** Deletes one of the account's own templates. */
-export async function deleteStudioTemplateAction(id: string): Promise<{ ok: boolean }> {
-  const { app } = await requireStudioApp();
-  return { ok: typeof id === "string" && (await (await getStore()).deleteStudioTemplate(app.clientId, id)) };
+/** Deletes one of the account's own templates: 259 only whoever saved it, or the account's owner. */
+export async function deleteStudioTemplateAction(id: string): Promise<{ ok: true } | { ok: false; error?: "not_yours" }> {
+  const { app, member } = await requireStudioApp();
+  if (typeof id !== "string") return { ok: false };
+  const store = await getStore();
+  const template = (await store.listStudioTemplates(app.clientId)).find((x) => x.id === id);
+  if (!template) return { ok: false };
+  if (!mayDeleteOwn(template.createdBy, { member })) return { ok: false, error: "not_yours" };
+  return (await store.deleteStudioTemplate(app.clientId, id)) ? { ok: true } : { ok: false };
 }
 
 /** 108.2 A picture of a design brought into Studio, kept as the account's file; its address for the page. */
@@ -77,13 +82,13 @@ export async function uploadDesignPictureAction(formData: FormData): Promise<{ o
 
 /** 108.7 Keeps a whole design (saved from the project, or kept from an import) as one of the account's own. */
 export async function saveStudioDesignAction(name: string, source: "saved" | "imported", text: string): Promise<{ ok: true; design: OwnDesignView } | { ok: false; error: OwnDesignError | "plan" }> {
-  const { app, user, staff, license } = await requireStudioApp();
+  const { app, user, staff, member, license } = await requireStudioApp();
   const store = await getStore();
   // With "Save pages as own templates" on the plan, like own templates; before activation, to try.
   const planId = license ? currentPlanId(license, new Date()) : null;
   if (planId && !hasFeature((await effectivePlans(store))[planId], "studio_templates")) return { ok: false, error: "plan" };
   if (typeof name !== "string" || typeof text !== "string") return { ok: false, error: "not_ours" };
-  const saved = await saveOwnDesign({ store, blobs: getBlobStore(), now: new Date() }, app.clientId, { name, source: source === "imported" ? "imported" : "saved", text, by: (staff ?? user).email });
+  const saved = await saveOwnDesign({ store, blobs: getBlobStore(), now: new Date() }, app.clientId, { name, source: source === "imported" ? "imported" : "saved", text, by: (staff ?? member ?? user).email });
   return saved.ok ? { ok: true, design: ownDesignView(saved.design) } : saved;
 }
 
@@ -94,8 +99,13 @@ export async function loadStudioDesignAction(id: string): Promise<{ ok: true; te
   return text ? { ok: true, text } : { ok: false };
 }
 
-/** 108.7 Deletes one of the account's own whole designs. */
-export async function deleteStudioDesignAction(id: string): Promise<{ ok: boolean }> {
-  const { app } = await requireStudioApp();
-  return { ok: typeof id === "string" && (await removeOwnDesign({ store: await getStore(), blobs: getBlobStore() }, app.clientId, id)) };
+/** 108.7 Deletes one of the account's own whole designs: 259 only whoever kept it, or the account's owner. */
+export async function deleteStudioDesignAction(id: string): Promise<{ ok: true } | { ok: false; error?: "not_yours" }> {
+  const { app, member } = await requireStudioApp();
+  if (typeof id !== "string") return { ok: false };
+  const store = await getStore();
+  const design = await store.getStudioDesign(app.clientId, id);
+  if (!design) return { ok: false };
+  if (!mayDeleteOwn(design.createdBy, { member })) return { ok: false, error: "not_yours" };
+  return (await removeOwnDesign({ store, blobs: getBlobStore() }, app.clientId, id)) ? { ok: true } : { ok: false };
 }

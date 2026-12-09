@@ -225,6 +225,11 @@ describe("211 Nawah's two looks: NAWAH and SILICA", () => {
           n.action = { type: "screen", screen: "search" };
         }
       }
+      // 259 And the header's menu button, which opens the category menu.
+      if (copy.header?.menu_page) {
+        expect(own).toContain(copy.header.menu_page);
+        delete copy.header.menu_page;
+      }
       return copy;
     };
     expect(parseStudioPage(alone(d.home(ctx())), app, languages)).toEqual(expect.objectContaining({ ok: true }));

@@ -2213,6 +2213,10 @@ export const en = {
   pmPhotoLink: "Photo {number} opens",
   // ——— end 129 premium motion & media ———
   known: {
+    // 259 The editor's saves and designs.
+    draftChangedElsewhere: "Your draft changed in another tab or by someone else. Reload to see it.",
+    designColourPick: "Choose one of the colours shown.",
+    figmaPictureNotYours: "Figma look: a picture isn't one of your files. Import it again.",
     screensSaved: "Saved. The app shows it the next time it opens; no new build is needed.",
     screensReset: "Back to the app's own screens. The app shows them the next time it opens.",
     screensBadPhoto: "The photo's address isn't one the app can open.",
@@ -4540,6 +4544,9 @@ export const ar: Messages = {
   pmPhotoLink: "صورة {number} بتفتح",
   // ——— end 129 premium motion & media ———
   known: {
+    draftChangedElsewhere: "المسودة اتغيّرت في تبويب تاني أو من حد تاني. اعمل تحميل للصفحة تاني عشان تشوفها.",
+    designColourPick: "اختار لون من الألوان اللي قدامك.",
+    figmaPictureNotYours: "مظهر Figma: صورة مش من ملفاتك. استوردها تاني.",
     screensSaved: "اتحفظ. التطبيق بيعرضه أول ما يتفتح تاني، من غير بناء جديد.",
     screensReset: "رجعنا لشاشات التطبيق العادية. التطبيق بيعرضها أول ما يتفتح تاني.",
     screensBadPhoto: "لينك الصورة مش هينفع يفتح في التطبيق.",
@@ -6862,6 +6869,9 @@ export const tr: Messages = {
   pmPhotoLink: "Fotoğraf {number} açar",
   // ——— end 129 premium motion & media ———
   known: {
+    draftChangedElsewhere: "Taslağınız başka bir sekmede ya da başka biri tarafından değiştirildi. Görmek için sayfayı yeniden yükleyin.",
+    designColourPick: "Gösterilen renklerden birini seçin.",
+    figmaPictureNotYours: "Figma görünümü: bir resim dosyalarınızdan biri değil. Yeniden içe aktarın.",
     screensSaved: "Kaydedildi. Uygulama bir sonraki açılışta gösterir; yeni derleme gerekmez.",
     screensReset: "Uygulamanın kendi ekranlarına dönüldü. Uygulama bir sonraki açılışta gösterir.",
     screensBadPhoto: "Fotoğrafın adresi uygulamanın açabileceği bir adres değil.",
