@@ -6,6 +6,7 @@ import { listMediaAction, type PickableMedia } from "@/app/actions/media";
 import { useDashT } from "@/components/dashboard-i18n";
 import type { LibraryPicture } from "@/lib/pages/picture-library";
 import { Glyph, type DragPayload } from "./shared";
+import { refusedAnswer } from "./refused";
 
 /**
  * Editor audit 3.3: the project's pictures and Yallapp's, always beside the
@@ -23,6 +24,8 @@ export function PicturesPanel({ query, onAdd, onDragStart }: { query: string; on
     listMediaAction({ kind: "image", library: true })
       .then((r) => {
         if (!live) return;
+        // 258 Signed out: the editor says so (Sign in again); the panel says it couldn't list them.
+        if (refusedAnswer(r)) return setFailed(true);
         setItems(r.items);
         setLibrary(r.library);
       })

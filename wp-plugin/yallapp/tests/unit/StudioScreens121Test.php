@@ -80,7 +80,8 @@ class StudioScreens121Test extends TestCase {
 						'register_url' => 'https://academy.test/student-registration/',
 					),
 				),
-			)
+			),
+			'https://academy.test'
 		);
 		$this->assertSame( 'Email or username', $own['sign_in']['email_label']['en'] );
 		$this->assertSame( 'https://academy.test/student-registration/', $own['sign_in']['register_url'] );

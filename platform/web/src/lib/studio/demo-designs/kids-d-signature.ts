@@ -273,7 +273,7 @@ export function nurseryHome(ctx: SectionContext): StudioPage {
   const id = idOf(ctx);
   const t = sigTexts(ctx, { title: "nrsWordmark" });
   return {
-    header: { type: "logo_center", title: t.title, translations: t.translations, buttons: ["menu", "cart"], menu_page: NURSERY_MENU_PAGE, background: K.page, dark_background: K.darkPage, color: K.ink, dark_color: K.darkInk },
+    header: { type: "logo_center", title: t.title, translations: t.translations, buttons: ["menu", "cart"], ...(ctx.ownPages === false ? {} : { menu_page: NURSERY_MENU_PAGE }), background: K.page, dark_background: K.darkPage, color: K.ink, dark_color: K.darkInk },
     background: K.page,
     dark_background: K.darkPage,
     body: {

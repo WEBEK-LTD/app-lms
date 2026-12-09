@@ -1054,6 +1054,9 @@ class Masteriyo_Adapter extends Base_Adapter implements Store_Enrolment {
 			'rating_count' => $count,
 			'enrolled'     => $this->is_enrolled( $post->ID, $user_id ),
 			'wishlisted'   => false,
+			// 258 B Its categories (a card's tag) and a short line under its name, as the Tutor LMS adapter sends them.
+			'categories'   => $this->terms( 'course_cat', $post->ID ),
+			'subtitle'     => self::summary_line( $post ),
 		);
 	}
 

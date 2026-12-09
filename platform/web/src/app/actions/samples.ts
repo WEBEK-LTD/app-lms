@@ -4,6 +4,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { recordStaffChange } from "@/lib/admin/audit";
 import { clientFor, mayUseDashboard, type ClientContext } from "@/lib/auth/session";
+import { editorSession } from "@/lib/pages/editor-session";
+import type { EditorRefused } from "@/lib/pages/editor-access";
 import { getBlobStore } from "@/lib/blobs";
 import { getStore } from "@/lib/data";
 import type { App } from "@/lib/data/types";
@@ -59,8 +61,11 @@ export async function removeAllSamplesAction(formData: FormData): Promise<void> 
  * get samples; (templates = demos) the demo's own entries when it is the
  * project's kind's demo's design, as "Start from demo" brings them.
  */
-export async function seedSamplesAction(sources: string[], demo: string | null = null): Promise<{ ok: boolean; lists: SampleList[] }> {
-  const { app } = await requireApp();
+export async function seedSamplesAction(sources: string[], demo: string | null = null): Promise<{ ok: boolean; lists: SampleList[] } | EditorRefused> {
+  // 258 Called by the Studio editor: why the person can't is an answer, never a redirect.
+  const access = await editorSession();
+  if (!access.ok) return access;
+  const { app } = access.context;
   if (!Array.isArray(sources) || sources.some((s) => typeof s !== "string")) return { ok: false, lists: [] };
   const blobs = getBlobStore();
   const deps: SampleDeps = { store: await getStore(), putBlob: (key, data, type) => blobs.put(key, data, type), now: new Date() };

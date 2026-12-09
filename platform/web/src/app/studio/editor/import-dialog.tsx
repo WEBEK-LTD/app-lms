@@ -5,7 +5,8 @@ import { importFigmaStudioAction, readFigmaLinkAction, uploadOwnFontAction, type
 import type { FigmaFileRead } from "@/lib/figma/api";
 import { newNodeId } from "@/lib/studio/elements";
 import { screensToDesign } from "@/lib/studio/import/design";
-import { useDashT } from "@/components/dashboard-i18n";
+import { useDashT, useKnownText } from "@/components/dashboard-i18n";
+import { refusedAnswer } from "./refused";
 import type { DashKey } from "@/i18n/dashboard";
 import type { Languages, StudioPage } from "@/lib/pages/types";
 import { fontsIn, picturesIn, withPictures, type DesignFile, type DesignFilePicture, type DesignPlace } from "@/lib/studio/design-file";
@@ -249,6 +250,7 @@ function Button(props: { children: ReactNode; onClick?: () => void; primary?: bo
 
 function Found(props: Parameters<typeof ImportDialog>[0] & { read: ImportRead; onBack: () => void }) {
   const t = useDashT();
+  const known = useKnownText();
   const { design } = props.read;
   const section = design.kind === "section";
   const [chosen, setChosen] = useState<number[]>(() => design.pages.map((_, i) => i));
@@ -310,6 +312,11 @@ function Found(props: Parameters<typeof ImportDialog>[0] & { read: ImportRead; o
     form.set("licence", "on");
     for (const file of Array.from(files)) form.append("files", file);
     const r = await uploadOwnFontAction(form);
+    // 258 Signed out: said here and by the editor, which keeps the changes.
+    if (refusedAnswer(r)) {
+      setFontProblem(known(r.errors[0] ?? ""));
+      return;
+    }
     if (!r.ok) {
       setFontProblem(`${t("studio.importFontFailed", { family })} ${t(`pages.ownFontErr_${r.error}` as DashKey, { file: r.file ?? "" })}`);
       return;
@@ -512,6 +519,7 @@ const FIGMA_ERRORS: Record<FigmaLinkError, DashKey> = {
  */
 function FigmaTab({ languages, onReady }: { languages: Languages; onReady: (read: ImportRead) => void }) {
   const t = useDashT();
+  const known = useKnownText();
   const [link, setLink] = useState("");
   const [token, setToken] = useState("");
   const [file, setFile] = useState<FigmaFileRead | null>(null);
@@ -526,6 +534,7 @@ function FigmaTab({ languages, onReady }: { languages: Languages; onReady: (read
     setProblem(null);
     const r = await readFigmaLinkAction(link, token).catch(() => ({ ok: false as const, error: "unreachable" as const }));
     setBusy(null);
+    if (refusedAnswer(r)) return setProblem(known(r.errors[0] ?? ""));
     if (!r.ok) return fail(r);
     setFile(r.file);
     setPicked(r.file.frames.filter((f) => !/logo|brand|mark/i.test(f.name)).slice(0, 1).map((f) => f.id));
@@ -538,6 +547,7 @@ function FigmaTab({ languages, onReady }: { languages: Languages; onReady: (read
     const frames = file.frames.filter((f) => picked.includes(f.id)).map((f) => ({ id: f.id, name: f.name }));
     const r = await importFigmaStudioAction(link, token, frames).catch(() => ({ ok: false as const, error: "unreachable" as const }));
     setBusy(null);
+    if (refusedAnswer(r)) return setProblem(known(r.errors[0] ?? ""));
     if (!r.ok) return fail(r);
     if (!r.frames.length) return setProblem(t("pages.figmaErrEmpty"));
     const { design, cut } = screensToDesign({ frames: r.frames, pictures: {} }, file.name, languages, newNodeId);
@@ -614,6 +624,7 @@ function FigmaTab({ languages, onReady }: { languages: Languages; onReady: (read
 /** 108.3 A font of the owner's own added before importing: its name, its files and its licence. */
 function OwnFontBox({ onAdded }: { onAdded: (family: string) => void }) {
   const t = useDashT();
+  const known = useKnownText();
   const [open, setOpen] = useState(false);
   const [family, setFamily] = useState("");
   const [files, setFiles] = useState<FileList | null>(null);
@@ -636,7 +647,8 @@ function OwnFontBox({ onAdded }: { onAdded: (family: string) => void }) {
       setFamily("");
       setFiles(null);
       setOpen(false);
-    } else setMessage({ ok: false, text: r ? t(`pages.ownFontErr_${r.error}` as DashKey, { file: r.file ?? "" }) : t("studio.importBroken") });
+    } else if (refusedAnswer(r)) setMessage({ ok: false, text: known(r.errors[0] ?? "") });
+    else setMessage({ ok: false, text: r ? t(`pages.ownFontErr_${r.error}` as DashKey, { file: r.file ?? "" }) : t("studio.importBroken") });
   }
 
   return (

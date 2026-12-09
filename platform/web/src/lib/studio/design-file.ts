@@ -333,6 +333,12 @@ export function designPages(file: DesignFile, fit: DesignFit): LayoutPage[] {
   return file.pages.map((page) => {
     const body = forPaste(inLanguages(withPictures(relink(page.studio.body), fit.pictures), file.languages, fit.languages), ctx);
     const header = page.studio.header ? { ...page.studio.header } : page.studio.header;
+    // 259 The menu button opens the file's page where it now is; a page the file hasn't, none.
+    if (header?.menu_page) {
+      const to = slugs.get(header.menu_page);
+      if (to) header.menu_page = to;
+      else if (!fit.pages.some((p) => p.slug === header.menu_page)) delete header.menu_page;
+    }
     if (header?.logo_url) {
       const to = fit.pictures.get(header.logo_url);
       if (to) header.logo_url = to;

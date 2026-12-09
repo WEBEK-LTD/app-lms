@@ -564,7 +564,7 @@ function recent(ctx: SectionContext, l: Look): StudioNode {
 /** The home's header: the wordmark at its start, the menu (the category menu), the bell and the bag at its end. */
 function homeHeader(ctx: SectionContext, l: Look): StudioPage["header"] {
   const t = sigTexts(ctx, { title: "elWordmark" });
-  return { type: "logo_actions", title: t.title, translations: t.translations, buttons: ["menu", "notifications", "cart"], menu_page: MENU_PAGE, background: l.k.page, dark_background: l.k.darkPage, color: l.k.ink, dark_color: l.k.darkInk };
+  return { type: "logo_actions", title: t.title, translations: t.translations, buttons: ["menu", "notifications", "cart"], ...(ctx.ownPages === false ? {} : { menu_page: MENU_PAGE }), background: l.k.page, dark_background: l.k.darkPage, color: l.k.ink, dark_color: l.k.darkInk };
 }
 
 // ——— A · MADAR ———

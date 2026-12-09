@@ -19,6 +19,16 @@ export const OWN_DESIGN_LIMITS = {
 
 export type OwnDesignError = "not_ours" | "pictures_inside" | "too_big" | "limit" | "name";
 
+/**
+ * 259 Who may delete an account's own template or design: whoever saved it,
+ * or the account's owner (also our team working on the account). A team
+ * member who didn't save it can't.
+ */
+export function mayDeleteOwn(createdBy: string | null, person: { member: { email: string } | null }): boolean {
+  if (!person.member) return true;
+  return !!createdBy && createdBy.trim().toLowerCase() === person.member.email.trim().toLowerCase();
+}
+
 export interface OwnDesignDeps {
   store: DataStore;
   blobs: BlobStore;

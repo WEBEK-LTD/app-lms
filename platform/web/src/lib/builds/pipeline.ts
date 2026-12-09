@@ -172,6 +172,7 @@ export function buildSummary(build: Build) {
     // 138
     ...(build.release?.play ? { play: build.release.play } : {}),
     // 255 The custom app to build (custom-apps/<slug>/); null: Yallapp's own app (mobile/).
+    // Its Studio changes (the logo inside the app included) aren't part of the build: the app reads them live. The icon and store name are the app's own, from Publishing.
     custom_app: build.customApp ?? null,
     created_at: build.createdAt.toISOString(),
     started_at: build.startedAt?.toISOString() ?? null,

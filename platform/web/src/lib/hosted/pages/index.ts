@@ -638,8 +638,18 @@ export function courseItem(course: Record<string, unknown>, lang: LanguageCode):
     badge: null,
     // 128.8 Its rating, for a card's `rating` element.
     rating: typeof course.rating === "number" && course.rating > 0 ? Math.round(course.rating * 10) / 10 : null,
+    // 258 B Its first category (a card's `tag`), whether the student is enrolled (`enrolled`) and its short line (`line`), as the plugin sends them.
+    ...courseCardFacts(course),
     action: { type: "course", course_id: id },
   };
+}
+
+/** 258 B A course's `tag`, `enrolled` and `line` for a card (class-block-resolver.php does the same): a tag or line only when the course has one. */
+function courseCardFacts(course: Record<string, unknown>): Pick<Item, "tag" | "enrolled" | "line"> {
+  const first = Array.isArray(course.categories) ? (course.categories[0] as { name?: unknown } | undefined) : undefined;
+  const tag = str(first?.name);
+  const line = str(course.subtitle);
+  return { ...(tag ? { tag } : {}), enrolled: course.enrolled === true, ...(line ? { line } : {}) };
 }
 
 async function listCourses(pc: PageContext, query: ItemsQuery): Promise<Item[]> {

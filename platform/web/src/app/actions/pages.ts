@@ -24,6 +24,8 @@ import { refreshSitesSoon } from "@/lib/license/refresh-soon";
 import { designFitsApp, findDesign } from "@/lib/pages/designs/catalog";
 import { demoOfDesign } from "@/lib/demo/look";
 import { seedForDesign } from "@/lib/samples/server";
+import type { EditorRefused, EditorRefusal } from "@/lib/pages/editor-access";
+import { editorSession } from "@/lib/pages/editor-session";
 
 // 10.4 The page and look editor's saves: the draft, publishing and discarding it.
 
@@ -49,6 +51,12 @@ export type LayoutSaveResult =
       draftSaved?: true;
       /** 258 The draft changed since the editor loaded it (another tab, another person): reload. */
       conflict?: true;
+      /** 258 The session ended: nothing was saved; the editor keeps the changes and asks to sign in again. */
+      signedOut?: true;
+      /** 258 Only the plan refused the publish: the draft is saved as it is (the save state stays "saved"). */
+      planRefused?: { savedAt: string; changes: boolean };
+      /** 258 Why the person couldn't save at all (signed out, not active, no app, not allowed). */
+      refusal?: EditorRefusal;
     };
 
 /**
@@ -91,8 +99,10 @@ function result(record: AppLayoutRecord, message?: string): LayoutSaved {
 }
 
 /** 97.2 Uploads a font of the owner's own (or more weights of one), for the app's look. */
-export async function uploadOwnFontAction(formData: FormData): Promise<{ ok: true; fonts: OwnFontView[] } | { ok: false; error: OwnFontError; file?: string }> {
-  const { app, user, staff } = await requireLayoutApp();
+export async function uploadOwnFontAction(formData: FormData): Promise<{ ok: true; fonts: OwnFontView[] } | { ok: false; error: OwnFontError; file?: string } | EditorRefused> {
+  const access = await editorSession();
+  if (!access.ok) return access;
+  const { app, user, staff } = access.context;
   const store = await getStore();
   const files: { name: string; data: Buffer }[] = [];
   for (const entry of formData.getAll("files")) {
@@ -142,8 +152,10 @@ export async function uploadFigmaImageAction(formData: FormData): Promise<{ ok: 
 export type FigmaLinkError = FigmaApiError | "busy";
 
 /** 97.4 Checks the link and token, and the account's reads of Figma this hour. */
-async function figmaCall(link: unknown, token: unknown): Promise<{ ok: true; key: string; token: string; app: App } | { ok: false; error: FigmaLinkError }> {
-  const { app, client } = await requireLayoutApp();
+async function figmaCall(link: unknown, token: unknown): Promise<{ ok: true; key: string; token: string; app: App } | { ok: false; error: FigmaLinkError } | EditorRefused> {
+  const access = await editorSession();
+  if (!access.ok) return access;
+  const { app, client } = access.context;
   const key = typeof link === "string" ? figmaFileKey(link) : null;
   if (!key) return { ok: false, error: "link" };
   if (typeof token !== "string" || !figmaTokenLooksRight(token.trim())) return { ok: false, error: "token" };
@@ -155,7 +167,7 @@ async function figmaCall(link: unknown, token: unknown): Promise<{ ok: true; key
  * 97.4 Reads a Figma file from its link with the client's personal access
  * token, which is used for this call only and never saved.
  */
-export async function readFigmaLinkAction(link: string, token: string): Promise<{ ok: true; file: FigmaFileRead } | { ok: false; error: FigmaLinkError; retryAfterSeconds?: number }> {
+export async function readFigmaLinkAction(link: string, token: string): Promise<{ ok: true; file: FigmaFileRead } | { ok: false; error: FigmaLinkError; retryAfterSeconds?: number } | EditorRefused> {
   const checked = await figmaCall(link, token);
   if (!checked.ok) return checked;
   const read = await readFigmaFile(checked.key, checked.token, figmaDeps());
@@ -167,7 +179,7 @@ export async function importFigmaFramesAction(
   link: string,
   token: string,
   frames: { id: string; name: string }[],
-): Promise<{ ok: true; pictures: { frameId: string; assetId: string; name: string }[]; failed: string[] } | { ok: false; error: FigmaLinkError; retryAfterSeconds?: number }> {
+): Promise<{ ok: true; pictures: { frameId: string; assetId: string; name: string }[]; failed: string[] } | { ok: false; error: FigmaLinkError; retryAfterSeconds?: number } | EditorRefused> {
   const picked = (Array.isArray(frames) ? frames : []).filter((f) => f && typeof f.id === "string" && figmaNodeId(f.id) && typeof f.name === "string").slice(0, FIGMA_LINK_LIMITS.picks);
   const checked = await figmaCall(link, token);
   if (!checked.ok) return checked;
@@ -197,7 +209,7 @@ export async function importFigmaPagesAction(
   link: string,
   token: string,
   frames: { id: string; name: string }[],
-): Promise<{ ok: true; pages: FigmaImportedPage[]; tabs: string[]; failed: string[] } | { ok: false; error: FigmaLinkError; retryAfterSeconds?: number }> {
+): Promise<{ ok: true; pages: FigmaImportedPage[]; tabs: string[]; failed: string[] } | { ok: false; error: FigmaLinkError; retryAfterSeconds?: number } | EditorRefused> {
   const picked = (Array.isArray(frames) ? frames : []).filter((f) => f && typeof f.id === "string" && figmaNodeId(f.id) && typeof f.name === "string");
   const ids = [...new Set(picked.map((f) => f.id))].slice(0, FIGMA_PAGE_LIMITS.frames);
   const checked = await figmaCall(link, token);
@@ -244,7 +256,9 @@ function parseJson(json: string): unknown {
 
 /** Saves the draft; apps don't see it until it's published. */
 export async function saveLayoutDraftAction(json: string, guard?: LayoutWriteGuard): Promise<LayoutSaveResult> {
-  const { app } = await requireLayoutApp();
+  const access = await editorSession();
+  if (!access.ok) return access;
+  const { app } = access.context;
   if (otherApp(app, guard)) return { ok: false, errors: [OTHER_APP] };
   const store = await getStore();
   // 258 Never over a draft saved since the editor's (another tab, another person).
@@ -258,7 +272,9 @@ export async function saveLayoutDraftAction(json: string, guard?: LayoutWriteGua
 }
 
 export async function publishLayoutAction(json: string, guard?: LayoutWriteGuard): Promise<LayoutSaveResult> {
-  const { app, user, staff, license } = await requireLayoutApp();
+  const access = await editorSession();
+  if (!access.ok) return access;
+  const { app, user, staff, license } = access.context;
   if (otherApp(app, guard)) return { ok: false, errors: [OTHER_APP] };
   const store = await getStore();
   const now = new Date();
@@ -266,6 +282,11 @@ export async function publishLayoutAction(json: string, guard?: LayoutWriteGuard
   const input = parseJson(json);
   const published = await publishLayout(store, app, input, (staff ?? user).email, now, await appPlan(store, license, now));
   if (!published.ok) {
+    // 258 The plan said no: the draft is saved, which the editor shows apart from the refusal.
+    if ("planRefused" in published) {
+      const saved = result(published.planRefused);
+      return { ok: false, errors: published.errors, planRefused: { savedAt: saved.savedAt, changes: saved.changes } };
+    }
     // 1.1 Blocks still to fill in: the draft is saved without them, as the autosave does.
     if (!published.blocks?.length) return published;
     const saved = await saveDraftKeepingIncomplete(store, app, input, now);
@@ -286,7 +307,9 @@ export async function publishLayoutAction(json: string, guard?: LayoutWriteGuard
  * publish again. What's published stays until then.
  */
 export async function restoreLayoutVersionAction(number: number, guard?: LayoutWriteGuard): Promise<LayoutSaveResult> {
-  const { app } = await requireLayoutApp();
+  const access = await editorSession();
+  if (!access.ok) return access;
+  const { app } = access.context;
   if (otherApp(app, guard)) return { ok: false, errors: [OTHER_APP] };
   const now = new Date();
   const restored = Number.isSafeInteger(number) ? await restoreLayoutVersion(await getStore(), app, number, now) : null;
@@ -349,7 +372,9 @@ export async function undoDesignAction(json: string, primaryColor: string, desig
 
 /** Back to the published layout (or the defaults). */
 export async function discardLayoutDraftAction(guard?: LayoutWriteGuard): Promise<LayoutSaveResult> {
-  const { app } = await requireLayoutApp();
+  const access = await editorSession();
+  if (!access.ok) return access;
+  const { app } = access.context;
   if (otherApp(app, guard)) return { ok: false, errors: [OTHER_APP] };
   const record = await discardDraft(await getStore(), app, new Date());
   return result(record, record.published ? "Draft discarded. You're back to the published pages." : "Draft discarded. You're back to the starting pages.");
@@ -394,7 +419,7 @@ export async function importFigmaStudioAction(
   link: string,
   token: string,
   frames: { id: string; name: string }[],
-): Promise<{ ok: true; frames: DesignFrame[]; failed: string[]; missing: number } | { ok: false; error: FigmaLinkError; retryAfterSeconds?: number }> {
+): Promise<{ ok: true; frames: DesignFrame[]; failed: string[]; missing: number } | { ok: false; error: FigmaLinkError; retryAfterSeconds?: number } | EditorRefused> {
   const picked = (Array.isArray(frames) ? frames : []).filter((f) => f && typeof f.id === "string" && figmaNodeId(f.id) && typeof f.name === "string");
   const ids = [...new Set(picked.map((f) => f.id))].slice(0, FIGMA_PAGE_LIMITS.frames);
   const checked = await figmaCall(link, token);

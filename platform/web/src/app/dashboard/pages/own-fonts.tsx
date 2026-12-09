@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import { deleteOwnFontAction, uploadOwnFontAction } from "@/app/actions/pages";
-import { useDashT } from "@/components/dashboard-i18n";
+import { useDashT, useKnownText } from "@/components/dashboard-i18n";
+import { isEditorRefused } from "@/lib/pages/editor-access";
 import { Icon } from "@/components/icon";
 import { btn } from "@/components/ui";
 import type { OwnFontView } from "@/lib/fonts/own";
@@ -15,6 +16,7 @@ import { formatBytes } from "@/lib/media/quota";
  */
 export function OwnFonts({ fonts, onChange }: { fonts: OwnFontView[]; onChange: (fonts: OwnFontView[], removed?: string) => void }) {
   const t = useDashT();
+  const known = useKnownText();
   const form = useRef<HTMLFormElement>(null);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
@@ -29,7 +31,8 @@ export function OwnFonts({ fonts, onChange }: { fonts: OwnFontView[]; onChange: 
         form.current?.reset();
         setStatus({ ok: true, text: t("pages.ownFontAdded") });
       } else {
-        setStatus({ ok: false, text: t(`pages.ownFontErr_${result.error}`, { file: result.file ?? "" }) });
+        // 258 Signed out (or not allowed): the action says why instead of leaving the page.
+        setStatus({ ok: false, text: isEditorRefused(result) ? known(result.errors[0] ?? "") : t(`pages.ownFontErr_${result.error}`, { file: result.file ?? "" }) });
       }
     } finally {
       setBusy(false);

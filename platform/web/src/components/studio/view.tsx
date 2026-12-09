@@ -43,6 +43,7 @@ import { BeforeAfter, edge, GalleryGrid, MediaBanner, Marquee, PremiumMotionStyl
 import { isPremiumContent, PREMIUM_WORDS_EN, PremiumElement, SurfaceExtras, surfaceStyle, type PremiumWords } from "./premium";
 // 130.20 The premium page headers.
 import { PremiumHeader, SystemScreen } from "./premium-chrome";
+import { canvasPage, type PageColours } from "@/lib/studio/page-colours";
 import { GiftCheckout } from "./gift-checkout";
 import { quickAddLabel } from "./quick-add";
 // 208 The category menu and the size chart.
@@ -74,6 +75,8 @@ export interface StudioLook {
   moreLabel?: string;
   /** The app's second colour (`secondary_color`), for its accents; missing, Ember. */
   accent?: string | null;
+  /** 258 The look's page colours by day and by night; one left out, the app's own. */
+  pageColours?: PageColours;
 }
 
 export interface StudioEditing {
@@ -276,7 +279,7 @@ export function StudioView(givenProps: ViewProps) {
   const body = autoSized(listed.tablet ? (mapTree(visible, forTablet) ?? visible) : visible);
   const props = body === listed.page.body ? listed : { ...listed, page: { ...listed.page, body } };
   const { page, dark, look } = props;
-  const bg = (dark ? (page.dark_background ?? page.background) : page.background) ?? (dark ? "#14121F" : "#FBF8F2");
+  const bg = (dark ? (page.dark_background ?? page.background) : page.background) ?? canvasPage(dark, look.pageColours);
   const rtl = isRtl(props.lang);
   const showTabs = page.show_tabs !== false && look.tabs.length > 0;
   // 128.10 Under a transparent header a page starting with anything but a cover starts below the status bar, as the app draws it.
@@ -356,6 +359,7 @@ function Header(props: ViewProps & { header: StudioHeader; under?: { scrolled: b
         subtitle={subtitle}
         brand={look.brand}
         accent={look.accent ?? null}
+        pageColours={look.pageColours}
         logoUrl={logo}
         dark={dark}
         rtl={isRtl(props.lang)}
@@ -467,7 +471,7 @@ function Tabs({ look, dark, lang, defaultLang, editing }: ViewProps) {
   // 119 In dark mode its own colours, else the light ones made readable on a dark bar.
   const activeColour = dark ? (style.dark_active ?? readableOnDark(style.active ?? look.brand)) : (style.active ?? look.brand);
   const inactiveColour = dark ? (style.dark_inactive ?? (style.inactive ? readableOnDark(style.inactive) : "#A7A3C2")) : (style.inactive ?? "#5E5B70");
-  const page = dark ? "#14121F" : "#FBF8F2";
+  const page = canvasPage(dark, look.pageColours);
   const background =
     own ??
     (design === "island"

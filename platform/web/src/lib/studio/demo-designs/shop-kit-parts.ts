@@ -788,7 +788,7 @@ export function kitRecent(ctx: SectionContext, l: KitLook): StudioNode {
 /** The home's header: the wordmark (and a line under it), the menu (the category menu), the bell and the bag. */
 export function kitHomeHeader(ctx: SectionContext, l: KitLook, wordmark: SectionWord, line?: SectionWord): StudioPage["header"] {
   const t = line ? sigTexts(ctx, { title: wordmark, subtitle: line }) : sigTexts(ctx, { title: wordmark });
-  return { type: "logo_actions", ...t, buttons: ["menu", "notifications", "cart"], menu_page: KIT_MENU_PAGE, background: l.k.page, dark_background: l.k.darkPage, color: l.k.ink, dark_color: l.k.darkInk };
+  return { type: "logo_actions", ...t, buttons: ["menu", "notifications", "cart"], ...(ctx.ownPages === false ? {} : { menu_page: KIT_MENU_PAGE }), background: l.k.page, dark_background: l.k.darkPage, color: l.k.ink, dark_color: l.k.darkInk };
 }
 
 /**

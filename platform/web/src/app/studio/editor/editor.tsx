@@ -4,7 +4,7 @@ import { isRtl } from "@/lib/i18n/locales";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type DragEvent, type MouseEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { deleteStudioDesignAction, deleteStudioTemplateAction, loadStudioDesignAction, saveStudioDesignAction, saveStudioTemplateAction, uploadDesignPictureAction } from "@/app/actions/studio";
-import { publishLayoutAction, restoreLayoutVersionAction, saveLayoutDraftAction, uploadOwnFontAction, type LayoutSaveResult } from "@/app/actions/pages";
+import { discardLayoutDraftAction, publishLayoutAction, restoreLayoutVersionAction, saveLayoutDraftAction, uploadOwnFontAction, type LayoutSaveResult } from "@/app/actions/pages";
 import { shareMediaAction } from "@/app/actions/media";
 import type { LayoutHistoryEntry } from "@/lib/pages/layout";
 import { useDashLang, useDashT, useKnownText } from "@/components/dashboard-i18n";
@@ -66,6 +66,11 @@ import { fitZoom, ZOOM_STEPS, zoomOf, type ZoomChoice } from "@/lib/studio/zoom"
 import { textColourFor, wordTranslations } from "@/lib/studio/new-text";
 import { nameIn, parentName } from "@/lib/studio/layer-names";
 import { designContext } from "@/lib/studio/design-language";
+import { canvasPage, pageColoursOf, withPageColour } from "@/lib/studio/page-colours";
+import { atPageLimit, newPageTitle, pageTitles, PAGE_TITLE_MAX, renamedPage } from "@/lib/studio/page-titles";
+import { LAYOUT_LIMITS } from "@/lib/pages/types";
+import type { EditorRefused } from "@/lib/pages/editor-access";
+import { REFUSED_EVENT, refusedAnswer } from "./refused";
 import type { ShopTypeId } from "@/lib/studio/shop-types";
 import type { StudioDemoId } from "@/lib/demo/constants";
 
@@ -200,6 +205,13 @@ export function StudioEditor(props: StudioEditorProps) {
   // App audit: the saved draft differs from what the app shows (its last publish).
   const [unpublished, setUnpublished] = useState(props.initial.changes ?? false);
   const [problem, setProblem] = useState<string | null>(null);
+  // 258 The session ended: saves wait (the changes stay here) until the owner signs in again.
+  const [signedOut, setSignedOut] = useState(false);
+  // 258 The plan refused the last publish: said apart from the save state (the draft is saved).
+  const [planProblem, setPlanProblem] = useState<string | null>(null);
+  // 258 The open page renamed from the pages menu: its name in each language.
+  const [renaming, setRenaming] = useState<Record<string, string> | null>(null);
+  const [discarding, setDiscarding] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [publishing, setPublishing] = useState(false);
   const [publishes, setPublishes] = useState<LayoutHistoryEntry[]>(props.initial.history ?? []);
@@ -288,7 +300,11 @@ export function StudioEditor(props: StudioEditorProps) {
     tabBar: layout.tab_bar,
     moreLabel: moreLabel(editLang),
     accent: layout.appearance.secondary_color,
+    // 258 The look's page colours by day and by night.
+    pageColours: pageColoursOf(layout.appearance),
   };
+  // 258 The phone's page behind the elements: the look's by day or by night, else the app's own.
+  const canvasBackground = canvasPage(dark, look.pageColours);
   // 124.6 The canvas in the fonts the app draws the page in (the look's and each element's), not the dashboard's.
   useStudioFonts(fontsOfPage(studio?.body, look.font), ownFonts);
   const palette = useMemo(() => [...new Set([brand, layout.appearance.secondary_color, "#FFFFFF", "#0E0D24", "#F4EFE6", "#FF5A1F"].filter((c): c is string => !!c))], [brand, layout.appearance.secondary_color]);
@@ -462,6 +478,29 @@ export function StudioEditor(props: StudioEditorProps) {
 
   const applied = useCallback(
     (r: LayoutSaveResult, sent: number) => {
+      if (!r.ok && r.planRefused) {
+        // 258 Saved, but the plan doesn't take it: the save state says saved, the bar says why it isn't published.
+        savedAtRef.current = r.planRefused.savedAt;
+        setSavedAt(r.planRefused.savedAt);
+        setUnpublished(r.planRefused.changes);
+        setNow(Date.now());
+        setProblem(null);
+        setSignedOut(false);
+        setPlanProblem(known(r.errors[0] ?? ""));
+        setNotice(t("studio.planRefusedNotice", { problem: known(r.errors[0] ?? "") }));
+        if (edits.current === sent) {
+          dirty.current = false;
+          setStatus("saved");
+        }
+        return false;
+      }
+      if (!r.ok && r.signedOut) {
+        // 258 Signed out: nothing saved and nothing lost; the changes wait here for the owner to sign in again.
+        setStatus("unsaved");
+        setSignedOut(true);
+        setProblem(known(r.errors[0] ?? ""));
+        return false;
+      }
       if (!r.ok) {
         if (edits.current === sent) setStatus("invalid");
         setProblem(known(r.errors[0] ?? ""));
@@ -477,6 +516,7 @@ export function StudioEditor(props: StudioEditorProps) {
       setUnpublished(r.changes);
       setNow(Date.now());
       setProblem(null);
+      setSignedOut(false);
       if (edits.current === sent) {
         dirty.current = false;
         setStatus("saved");
@@ -529,12 +569,25 @@ export function StudioEditor(props: StudioEditorProps) {
     return () => window.removeEventListener("beforeunload", warn);
   }, []);
 
+  // 258 Any of the editor's actions answering that the person can't now (./refused.ts): signed out shows Sign in again,
+  // and nothing on the canvas is lost.
+  useEffect(() => {
+    const told = (e: Event) => {
+      const r = (e as CustomEvent<EditorRefused>).detail;
+      if (r.signedOut) setSignedOut(true);
+      setNotice(known(r.errors[0] ?? ""));
+    };
+    window.addEventListener(REFUSED_EVENT, told);
+    return () => window.removeEventListener(REFUSED_EVENT, told);
+  }, [known]);
+
   async function publish() {
     setPublishing(true);
     setNotice(null);
     const sent = edits.current;
     try {
       const r = await publishLayoutAction(JSON.stringify(layout), { appId: props.app.id });
+      if (r.ok) setPlanProblem(null);
       if (applied(r, sent) && r.ok) setNotice(!props.studioOnPlan ? t("studio.publishedOff") : toWrite.length ? `${t("studio.published")} ${t("studio.publishedToWrite", { count: toWrite.length })}` : t("studio.published"));
       if (r.ok && r.history) setPublishes(r.history);
     } catch {
@@ -616,7 +669,7 @@ export function StudioEditor(props: StudioEditorProps) {
         ? { ...made, text: appWord(def, "newText", app.name), ...(translations ? { translations } : {}), ...(made.color ? {} : textColourFor(studio.body, where.parentId)) }
         : made;
     // A project's own picture is made public as the media picker does, so the app can show it.
-    if (payload.kind === "picture" && payload.share) void shareMediaAction({ id: payload.share }).catch(() => undefined);
+    if (payload.kind === "picture" && payload.share) void shareMediaAction({ id: payload.share }).then(refusedAnswer).catch(() => undefined);
     changePage((p) => insertNode(p, where.parentId, node, where.index));
     setSelectedId(node.id);
     setInspectorTab("design");
@@ -945,9 +998,10 @@ export function StudioEditor(props: StudioEditorProps) {
 
   function addPage() {
     const title = newTitle.trim();
-    if (!title) return;
+    if (!title || atPageLimit(layout.pages)) return;
     const pageSlug = uniqueSlug(title, layout.pages.map((p) => p.slug));
-    const fresh: LayoutPage = { slug: pageSlug, title, show_title: false, updated_at: new Date().toISOString(), blocks: [], studio: TEMPLATES.find((x) => x.id === "blank")!.make(sectionContext) };
+    // 258 Its name in the language being edited.
+    const fresh: LayoutPage = { slug: pageSlug, ...newPageTitle(title, editLang, def), show_title: false, updated_at: new Date().toISOString(), blocks: [], studio: TEMPLATES.find((x) => x.id === "blank")!.make(sectionContext) };
     change((current) => ({ ...current, pages: [...current.pages, fresh] }));
     setSlug(pageSlug);
     setSelectedId(null);
@@ -974,9 +1028,55 @@ export function StudioEditor(props: StudioEditorProps) {
     setPagesOpen(false);
   }
 
+  /** 258 The open page's name in each language, from the pages menu (the main language's is needed). */
+  function renamePage() {
+    if (!page || !renaming) return;
+    const named = renamedPage(page, renaming, layout.languages.available, def);
+    if (!named) {
+      setNotice(t("studio.renameNeedMain", { lang: appLanguageName(def, dashLang) }));
+      return;
+    }
+    const target = page.slug;
+    change((current) => ({ ...current, pages: current.pages.map((p) => (p.slug === target ? { ...named, updated_at: new Date().toISOString() } : p)) }));
+    setRenaming(null);
+    setPagesOpen(false);
+  }
+
+  /**
+   * 258 The draft thrown away, back to what's published (or the starting
+   * pages): asked first, as it can't be undone.
+   */
+  async function discardDraft() {
+    setPagesOpen(false);
+    if (!window.confirm(t(publishes.length ? "studio.discardDraftConfirm" : "studio.discardDraftConfirmNew"))) return;
+    setDiscarding(true);
+    edits.current += 1;
+    const sent = edits.current;
+    try {
+      const r = await discardLayoutDraftAction({ appId: props.app.id });
+      if (!r.ok) {
+        applied(r, sent);
+        setNotice(known(r.errors[0] ?? ""));
+        return;
+      }
+      lastChange.current = { at: 0, key: "" };
+      setHistory(historyOf(r.draft));
+      if (!r.draft.pages.some((p) => p.slug === slug)) setSlug(r.draft.pages.find((p) => p.studio)?.slug ?? r.draft.pages[0]?.slug ?? "home");
+      setSelectedId(null);
+      applied(r, sent);
+      setPlanProblem(null);
+      setNotice(known(r.message ?? ""));
+    } catch {
+      setNotice(t("studio.discardDraftFailed"));
+    } finally {
+      setDiscarding(false);
+    }
+  }
+
   async function saveTemplate(name: string): Promise<string | null> {
     if (!studio) return null;
     const r = await saveStudioTemplateAction(name, JSON.stringify(studio));
+    if (refusedAnswer(r)) return known(r.errors[0] ?? "");
     if (!r.ok) return known(r.error);
     setMyTemplates((list) => [r.template, ...list]);
     return null;
@@ -987,8 +1087,10 @@ export function StudioEditor(props: StudioEditorProps) {
     const name = myTemplates.find((x) => x.id === id)?.name ?? "";
     if (!window.confirm(t("studioKit.deleteTemplateConfirm", { name }))) return;
     const r = await deleteStudioTemplateAction(id).catch(() => null);
+    if (refusedAnswer(r)) return;
     if (r?.ok) setMyTemplates((list) => list.filter((x) => x.id !== id));
-    else setNotice(t("studioKit.deleteTemplateFailed"));
+    // 258 Only the person who saved it, or the account owner, can delete it.
+    else setNotice(t(r && !r.ok && r.error === "not_yours" ? "studio.deleteNotYours" : "studioKit.deleteTemplateFailed"));
   }
 
   // ——— 108.2 Designs taken out and brought in as files ———
@@ -1076,7 +1178,8 @@ export function StudioEditor(props: StudioEditorProps) {
       if (r?.ok) moved.set(url, r.url);
       else {
         failed += 1;
-        if (r && r.error === "busy") busy = true;
+        // 258 Signed out (or not allowed): the rest aren't tried either.
+        if (refusedAnswer(r) || (r && r.error === "busy")) busy = true;
       }
     }
     const appFont = new Set(choice.appFont);
@@ -1087,7 +1190,7 @@ export function StudioEditor(props: StudioEditorProps) {
       if (r?.ok) setOwnFonts((list) => (list.some((f) => f.family === family) ? list : [...list, { family, previewUrl: "", files: [] }]));
       else {
         appFont.add(family);
-        fontFailed.push(`${t("studio.importFontFailed", { family })}${r ? ` ${t(`pages.ownFontErr_${r.error}` as DashKey, { file: r.file ?? "" })}` : ""}`);
+        fontFailed.push(`${t("studio.importFontFailed", { family })}${r && !refusedAnswer(r) ? ` ${t(`pages.ownFontErr_${r.error}` as DashKey, { file: r.file ?? "" })}` : ""}`);
       }
     }
     const file = withoutFonts(design, appFont);
@@ -1125,6 +1228,7 @@ export function StudioEditor(props: StudioEditorProps) {
         return;
       }
       const r = await saveStudioDesignAction(file.name || app.name, "imported", writeDesignFile(kept)).catch(() => null);
+      if (refusedAnswer(r)) return;
       if (r?.ok) setOwnDesigns((list) => [r.design, ...list]);
       setNotice(r?.ok ? t("studio.importKept") : t(r && r.error === "plan" ? "studio.designsErrPlan" : r && r.error === "limit" ? "studio.designsErrLimit" : "studio.designsCantKeep"));
       return;
@@ -1150,7 +1254,8 @@ export function StudioEditor(props: StudioEditorProps) {
       next = { ...current, pages: current.pages.map((p) => (p.slug === slug ? { ...p, studio: studio2, updated_at: now } : p)) };
     }
     const look = choice.takeLook ? file.look : undefined;
-    if (look) next = { ...next, appearance: { ...next.appearance, ...(look.font ? { font_family: look.font } : {}), ...(look.secondary_color !== undefined ? { secondary_color: look.secondary_color } : {}) } };
+    // 258 With its page colours by day and by night.
+    if (look) next = { ...next, appearance: { ...next.appearance, ...(look.font ? { font_family: look.font } : {}), ...(look.secondary_color !== undefined ? { secondary_color: look.secondary_color } : {}), ...pageColoursOf(look) } };
     // One change: one undo step.
     change(() => next);
     if (opened) setSlug(opened);
@@ -1187,7 +1292,7 @@ export function StudioEditor(props: StudioEditorProps) {
 
   async function loadOwnDesign(id: string): Promise<DesignFile | null> {
     const r = await loadStudioDesignAction(id).catch(() => null);
-    if (!r?.ok) return null;
+    if (refusedAnswer(r) || !r?.ok) return null;
     const read = readDesignFile(r.text);
     return read.ok ? read.file : null;
   }
@@ -1205,12 +1310,13 @@ export function StudioEditor(props: StudioEditorProps) {
     const failed = () => setNotice(t("studio.appLookFailed"));
     if (demo && file.demo)
       void applyDemoScreensAction(file.demo, file.demo_look)
-        .then((r) => (r.ok ? undefined : failed()))
+        .then((r) => (r.ok || refusedAnswer(r) ? undefined : failed()))
         .catch(failed);
     // 124.11 A project's own file: its main colour and its screens' looks, which are the app's.
     else if (mode === "project" && file.look && (file.look.primary_color || file.look.screens)) {
       void applyDesignLookAction({ primary: file.look.primary_color ?? null, screens: file.look.screens ?? null })
         .then((r) => {
+          if (refusedAnswer(r)) return;
           if (!r.ok) return failed();
           if (r.primary) setBrand(r.primary);
           if (r.screens) setStudioScreens(r.screens);
@@ -1224,6 +1330,7 @@ export function StudioEditor(props: StudioEditorProps) {
         back: () =>
           void applyDesignLookAction({ primary: before.brand, screens: before.screens ?? {}, replace: true })
             .then((r) => {
+              if (refusedAnswer(r)) return;
               if (!r.ok) return failed();
               setBrand(before.brand);
               setStudioScreens(before.screens);
@@ -1232,6 +1339,7 @@ export function StudioEditor(props: StudioEditorProps) {
         again: () =>
           void applyDesignLookAction({ primary: file.look?.primary_color ?? null, screens: demo ? null : (file.look?.screens ?? null) })
             .then((r) => {
+              if (refusedAnswer(r)) return;
               if (!r.ok) return failed();
               if (r.primary) setBrand(r.primary);
               if (r.screens) setStudioScreens(r.screens);
@@ -1240,7 +1348,7 @@ export function StudioEditor(props: StudioEditorProps) {
       });
     }
     // 110.2 The empty lists the design's pages show get sample entries; a demo's design, the demo's own (as "Start from demo" does).
-    if (mode === "project") void seedSamplesAction([...sourcesIn(fitted)], file.demo ?? null).catch(failed);
+    if (mode === "project") void seedSamplesAction([...sourcesIn(fitted)], file.demo ?? null).then(refusedAnswer).catch(failed);
     if (mode === "project" && !current.pages.some((p) => p.slug === slug && p.studio)) setSlug(next.pages.find((p) => p.studio)?.slug ?? slug);
     setSelectedId(null);
     setDesignsOpen(false);
@@ -1264,6 +1372,7 @@ export function StudioEditor(props: StudioEditorProps) {
       setOwnDesigns((list) => [r.design, ...list]);
       return null;
     }
+    if (refusedAnswer(r)) return known(r.errors[0] ?? "");
     return t(r && r.error === "plan" ? "studio.designsErrPlan" : r && r.error === "limit" ? "studio.designsErrLimit" : "studio.designsCantKeep");
   }
 
@@ -1272,8 +1381,10 @@ export function StudioEditor(props: StudioEditorProps) {
     const name = ownDesigns.find((d) => d.id === id)?.name ?? "";
     if (!window.confirm(t("studioKit.deleteDesignConfirm", { name }))) return;
     const r = await deleteStudioDesignAction(id).catch(() => null);
+    if (refusedAnswer(r)) return;
     if (r?.ok) setOwnDesigns((list) => list.filter((d) => d.id !== id));
-    else setNotice(t("studioKit.deleteTemplateFailed"));
+    // 258 Only the person who saved it, or the account owner, can delete it.
+    else setNotice(t(r && !r.ok && r.error === "not_yours" ? "studio.deleteNotYours" : "studioKit.deleteTemplateFailed"));
   }
 
   // ——— Labels ———
@@ -1382,6 +1493,7 @@ export function StudioEditor(props: StudioEditorProps) {
   // 132.73 Every step kept: those undone, the one on screen, those that can be done again.
   const timeline = [...history.past, history.present, ...history.future];
   const languages = layout.languages.available;
+  const pageLimit = atPageLimit(layout.pages);
 
   return (
     <div data-site-theme="" data-studio-frame="" className="studio flex min-h-dvh flex-col lg:h-[calc(100dvh-var(--team-bar,0px))] lg:overflow-hidden" style={{ fontFamily: "var(--font-studio), 'Cairo', system-ui, sans-serif", color: C.ink, background: C.board }} onDragEnd={endDrag}>
@@ -1457,6 +1569,53 @@ export function StudioEditor(props: StudioEditorProps) {
                       <span className="min-w-0 flex-1 truncate">{label}</span>
                     </button>
                   ))}
+                {/* 258 The open page renamed, a name per language. */}
+                {page ? (
+                  <button type="button" role="menuitem" aria-expanded={renaming !== null} onClick={() => setRenaming(renaming ? null : pageTitles(page, languages, def))} className="flex items-center gap-2 rounded-lg border-0 bg-transparent px-2.5 py-2 text-start">
+                    <Glyph name="edit" size={18} />
+                    <span className="min-w-0 flex-1 truncate">{t("studio.renamePage")}</span>
+                  </button>
+                ) : null}
+                {renaming && page ? (
+                  <form
+                    className="flex flex-col gap-1.5 px-2.5 pb-1.5"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      renamePage();
+                    }}
+                    data-rename-page=""
+                  >
+                    {languages.map((code) => (
+                      <label key={code} className="flex flex-col gap-0.5 text-xs font-bold" style={{ color: C.muted }}>
+                        {code === def ? t("studio.renameMain", { lang: appLanguageName(code, dashLang) }) : t("studio.renameIn", { lang: appLanguageName(code, dashLang) })}
+                        <input
+                          lang={code}
+                          dir={isRtl(code) ? "rtl" : "ltr"}
+                          value={renaming[code] ?? ""}
+                          maxLength={PAGE_TITLE_MAX}
+                          required={code === def}
+                          placeholder={code === def ? undefined : (renaming[def] ?? "")}
+                          onChange={(e) => setRenaming({ ...renaming, [code]: e.target.value })}
+                          className="h-9 min-w-0 rounded-lg px-2.5 text-sm font-normal"
+                          style={{ border: `1px solid ${C.line}`, color: C.ink }}
+                        />
+                      </label>
+                    ))}
+                    <div className="flex gap-1.5">
+                      <button type="submit" className="h-8 flex-1 rounded-lg border-0 px-3 text-[13px] font-semibold" style={{ background: C.ink, color: C.ivory }}>
+                        {t("studio.renameSave")}
+                      </button>
+                      <button type="button" onClick={() => setRenaming(null)} className="h-8 rounded-lg px-3 text-[13px] font-semibold" style={{ border: `1px solid ${C.line}`, background: "transparent", color: C.ink }}>
+                        {t("studio.renameCancel")}
+                      </button>
+                    </div>
+                  </form>
+                ) : null}
+                {/* 258 The draft thrown away, back to what's published (asked first). */}
+                <button type="button" role="menuitem" disabled={discarding} onClick={() => void discardDraft()} className="flex items-center gap-2 rounded-lg border-0 bg-transparent px-2.5 py-2 text-start disabled:opacity-60">
+                  <Glyph name="restart_alt" size={18} />
+                  <span className="min-w-0 flex-1 truncate">{t("studio.discardDraft")}</span>
+                </button>
                 {/* 124 The open page deleted, never the home. */}
                 {page && page.slug !== "home" && page !== layout.pages[0] ? (
                   <button type="button" role="menuitem" onClick={() => deletePage()} className="flex items-center gap-2 rounded-lg border-0 bg-transparent px-2.5 py-2 text-start" style={{ color: "var(--color-danger)" }}>
@@ -1473,11 +1632,17 @@ export function StudioEditor(props: StudioEditorProps) {
                   addPage();
                 }}
               >
-                <input aria-label={t("studio.newPageName")} placeholder={t("studio.newPage")} value={newTitle} maxLength={60} onChange={(e) => setNewTitle(e.target.value)} className="h-9 min-w-0 flex-1 rounded-lg px-2.5 text-sm" style={{ border: `1px solid ${C.line}` }} />
-                <button type="submit" aria-label={t("studio.addPage")} title={t("studio.addPage")} className="flex size-9 items-center justify-center rounded-lg border-0" style={{ background: C.ink, color: C.ivory }}>
+                <input aria-label={t("studio.newPageName")} placeholder={t("studio.newPage")} value={newTitle} maxLength={PAGE_TITLE_MAX} disabled={pageLimit} aria-describedby={pageLimit ? "studio-page-limit" : undefined} onChange={(e) => setNewTitle(e.target.value)} className="h-9 min-w-0 flex-1 rounded-lg px-2.5 text-sm disabled:opacity-60" style={{ border: `1px solid ${C.line}` }} />
+                <button type="submit" disabled={pageLimit} aria-label={t("studio.addPage")} title={pageLimit ? t("studio.pageLimit", { count: LAYOUT_LIMITS.maxPages }) : t("studio.addPage")} className="flex size-9 items-center justify-center rounded-lg border-0 disabled:opacity-60" style={{ background: C.ink, color: C.ivory }}>
                   <Glyph name="add" size={20} />
                 </button>
               </form>
+              {/* 258 As many of its own pages as an app can have: why Add is off. */}
+              {pageLimit ? (
+                <p id="studio-page-limit" role="note" className="m-0 px-1 pt-1.5 text-xs leading-snug" style={{ color: C.muted }} data-page-limit="">
+                  {t("studio.pageLimit", { count: LAYOUT_LIMITS.maxPages })}
+                </p>
+              ) : null}
             </div>
           ) : null}
         </div>
@@ -1556,6 +1721,14 @@ export function StudioEditor(props: StudioEditorProps) {
             {t("studio.saveNow")}
           </button>
         ) : null}
+        {/* 258 Signed out: signing in again in a new tab keeps the changes here, then Save now saves them. */}
+        {signedOut ? (
+          <a href="/sign-in" target="_blank" rel="noopener" className="flex h-[30px] items-center gap-1 rounded-lg px-2.5 text-[13px] font-semibold no-underline" style={{ border: `1px solid ${C.barLine}`, color: C.barText }} data-studio-signed-out="">
+            <Glyph name="login" size={16} />
+            {t("studio.signInAgain")}
+            <span className="sr-only">{t("common.opensInNewTab")}</span>
+          </a>
+        ) : null}
         {/* 129.30 The editor's help: every element and its settings, in the dashboard's language. */}
         <a href={localePath(dashLang, "/docs/studio-elements")} target="_blank" rel="noopener" title={t("studio.help")} className="flex h-[38px] items-center gap-1.5 rounded-[10px] px-2.5 text-sm font-semibold no-underline" style={{ color: C.barMuted }}>
           <Glyph name="help" size={18} />
@@ -1621,6 +1794,14 @@ export function StudioEditor(props: StudioEditorProps) {
             <span className="sr-only">{t("studio.toWriteHint", { count: toWrite.length })}</span>
           </button>
         ) : null}
+        {/* 258 The plan refused the publish: said here, apart from the save state (the draft is saved, Publish stays on). */}
+        {planProblem ? (
+          <span role="note" title={planProblem} className="flex h-[30px] min-w-0 max-w-[220px] items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold" style={{ background: C.barSoft, color: "#FFD27A" }} data-studio-plan-refused="">
+            <Glyph name="workspace_premium" size={16} />
+            <span className="truncate max-2xl:sr-only">{t("studio.planRefused")}</span>
+            <span className="sr-only">{planProblem}</span>
+          </span>
+        ) : null}
         <button type="button" onClick={() => void publish()} disabled={publishing || status === "invalid"} className="flex h-[38px] items-center gap-1.5 rounded-[10px] border-0 px-[18px] text-sm font-extrabold disabled:opacity-60" style={{ background: C.accent, color: C.onAccent }}>
           <Glyph name="rocket_launch" size={18} />
           {publishing ? t("studio.publishing") : t("studio.publish")}
@@ -1641,7 +1822,7 @@ export function StudioEditor(props: StudioEditorProps) {
               {t("studioKit.tplPreviewTitle", { name: previewing.title })}
             </h2>
             <div className="mx-auto min-h-0 flex-none rounded-[34px] p-2" style={{ background: C.bar }} dir="ltr">
-              <div className="overflow-x-hidden overflow-y-auto rounded-[26px]" style={{ width: 288, height: "min(560px, calc(100dvh - 260px))", background: dark ? "#14121F" : "#FBF8F2" }}>
+              <div className="overflow-x-hidden overflow-y-auto rounded-[26px]" style={{ width: 288, height: "min(560px, calc(100dvh - 260px))", background: canvasBackground }}>
                 {/* Drawn at the phone's 360 pixels, then zoomed to fit: it scrolls as tall as it is. */}
                 <div style={{ width: 360, zoom: 0.8, pointerEvents: "none" }}>
                   <StudioView page={previewing.page} lang={editLang} defaultLang={layout.languages.default} dark={dark} signedIn={signedIn} look={look} pickable={props.pickable} market={props.market} words={words} learningWords={learningWords} liveWords={liveWords} schoolWords={{ ...schoolWords, date: greeting.date }} greeting={greeting} premiumWords={premiumWords} commerceWords={commerceWords} quickAdd={quickAdd} />
@@ -1796,7 +1977,7 @@ export function StudioEditor(props: StudioEditorProps) {
 
           <div style={{ width: frame.width * (zoom / 100), height: frame.height * (zoom / 100), flex: "none" }}>
             <div data-studio-phone-frame="" style={{ position: "relative", width: frame.width, height: frame.height, transform: `scale(${zoom / 100})`, transformOrigin: "top left", borderRadius: frame.radius, background: C.bar, padding: 10, boxSizing: "border-box", boxShadow: "0 30px 60px rgba(14,13,36,0.25)" }} dir="ltr">
-              <div className="studio-screen" style={{ width: "100%", height: "100%", borderRadius: frame.radius - 9, overflow: "hidden auto", position: "relative", background: dark ? "#14121F" : "#FBF8F2" }}>
+              <div className="studio-screen" style={{ width: "100%", height: "100%", borderRadius: frame.radius - 9, overflow: "hidden auto", position: "relative", background: canvasBackground }}>
                 {studio ? (
                   <StudioView page={studio} lang={editLang} defaultLang={def} dark={dark} signedIn={signedIn} look={look} pickable={props.pickable} market={props.market} editing={editing} words={words} learningWords={learningWords} liveWords={liveWords} schoolWords={{ ...schoolWords, date: greeting.date }} greeting={greeting} tablet={device === "tablet"} screenPart={screenPart} premiumWords={premiumWords} commerceWords={commerceWords} quickAdd={quickAdd} />
                 ) : page ? (
@@ -1849,6 +2030,8 @@ export function StudioEditor(props: StudioEditorProps) {
           <Inspector
             motionOff={props.motionOff ?? null}
             dark={dark}
+            // 258 The project's page colours by day and by night.
+            pageColours={{ value: pageColoursOf(layout.appearance), onChange: (key, value) => change((l) => ({ ...l, appearance: withPageColour(l.appearance, key, value) }), `page_colour:${key}`) }}
             // 130.21 The system screens' look, saved with Studio › Screens and drawn on the canvas at once.
             system={
               props.screensHref
@@ -1859,6 +2042,7 @@ export function StudioEditor(props: StudioEditorProps) {
                       setSystemBusy(true);
                       void saveSystemLookAction({ look })
                         .then((r) => {
+                          if (refusedAnswer(r)) return;
                           if (r.ok) setStudioScreens(r.screens ?? null);
                           else setNotice(t("studio.appLookFailed"));
                         })
