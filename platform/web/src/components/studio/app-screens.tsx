@@ -725,6 +725,11 @@ const ITEM_ICONS: Record<string, string> = {
   teach: "school",
   chat: "chat",
   notifications: "notifications",
+  edit_profile: "badge",
+  password: "key",
+  devices: "devices",
+  language: "translate",
+  appearance: "dark_mode",
   settings: "tune",
   help: "help",
   privacy: "article",
@@ -732,13 +737,15 @@ const ITEM_ICONS: Record<string, string> = {
   link: "link",
 };
 /** The entries an academy's app has (the others belong to other kinds of app). */
-const ACADEMY_ITEMS = new Set(["orders", "certificates", "memberships", "quiz_results", "live_classes", "learning_paths", "achievements", "wishlist", "downloads", "my_courses", "teachers", "teacher", "teach", "chat", "notifications", "settings", "help", "privacy", "terms", "link"]);
+const ACADEMY_ITEMS = new Set(["orders", "certificates", "memberships", "quiz_results", "live_classes", "learning_paths", "achievements", "wishlist", "downloads", "my_courses", "teachers", "teacher", "teach", "chat", "notifications", "edit_profile", "password", "devices", "language", "appearance", "settings", "help", "privacy", "terms", "link"]);
 const REQUIRED = new Set(["settings", "privacy", "terms"]);
 
 interface Line {
   key: string;
   icon: string;
   title: string;
+  /** 258 C The heading of the group this entry starts. */
+  section?: string;
 }
 
 function menuLines(ctx: Ctx, screens: StudioScreens | null): Line[] | null {
@@ -746,7 +753,8 @@ function menuLines(ctx: Ctx, screens: StudioScreens | null): Line[] | null {
   if (!items) return null;
   const lang = ctx.props.lang;
   const name = (e: AccountMenuEntry) => e.label[lang] || Object.values(e.label)[0] || ctx.w.items[e.key] || e.key;
-  return items.filter((e) => !e.hidden && ACADEMY_ITEMS.has(e.key)).map((e) => ({ key: e.key, icon: e.icon ?? ITEM_ICONS[e.key] ?? "link", title: name(e) }));
+  const heading = (e: AccountMenuEntry) => (e.section ? e.section[lang] || Object.values(e.section)[0] : undefined);
+  return items.filter((e) => !e.hidden && ACADEMY_ITEMS.has(e.key)).map((e) => ({ key: e.key, icon: e.icon ?? ITEM_ICONS[e.key] ?? "link", title: name(e), ...(heading(e) ? { section: heading(e) } : {}) }));
 }
 
 function Chevron({ ctx, size = 18 }: { ctx: Ctx; size?: number }) {
@@ -839,18 +847,39 @@ function Account({ ctx, screens, onCard }: { ctx: Ctx; screens: StudioScreens | 
       {chevron ? <Chevron ctx={ctx} size={20} /> : null}
     </div>
   );
+  // 258 C The tiles look: each icon on a soft tile in the link colour, the headings in small spaced capitals.
+  const tiles = screens?.account_menu?.list === "tiles";
+  const link = p.dark ? "#8CC4EE" : "#1F6FB2";
+  const tiled = (icon: string, title: string) => (
+    <div style={{ minHeight: 56, display: "flex", alignItems: "center", gap: 12, padding: "10px 16px", boxSizing: "border-box" }}>
+      <span style={{ width: 30, height: 30, borderRadius: 9, flex: "none", display: "flex", alignItems: "center", justifyContent: "center", background: alpha(link, p.dark ? 0.2 : 0.12) }}>
+        <I name={icon} size={18} color={link} />
+      </span>
+      <span style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: 600, color: p.text, ...one }}>{title}</span>
+      <Chevron ctx={ctx} size={20} />
+    </div>
+  );
   const group = (title: string | null, lines: Line[]) => (
-    <div>
-      {title ? <div style={{ padding: "0 4px 8px", fontSize: 13, fontWeight: 600, color: p.textSecondary }}>{title}</div> : null}
+    <div key={`${title}-${lines[0]?.key}`}>
+      {title ? <div data-account-section={tiles ? "tiles" : undefined} style={tiles ? { padding: "0 4px 10px", fontSize: 11, fontWeight: 800, letterSpacing: "0.14em", textTransform: "uppercase", color: p.textSecondary } : { padding: "0 4px 8px", fontSize: 13, fontWeight: 600, color: p.textSecondary }}>{title}</div> : null}
       <div style={{ ...card(p), overflow: "hidden" }}>
         {lines.map((l, i) => (
-          <div key={`${l.key}-${i}`} style={{ borderTop: i ? `1px solid ${p.divider}` : undefined }}>
-            {tile(l.icon, l.title)}
+          <div key={`${l.key}-${i}`} style={{ borderTop: i ? `1px solid ${p.divider}` : undefined, marginInlineStart: i && tiles ? 58 : 0 }}>
+            {tiles ? tiled(l.icon, l.title) : tile(l.icon, l.title)}
           </div>
         ))}
       </div>
     </div>
   );
+  // 258 C Each entry with a heading starts a group.
+  const groups = (lines: Line[]) => {
+    const out: { title: string; lines: Line[] }[] = [];
+    for (const l of lines) {
+      if (l.section || !out.length) out.push({ title: l.section ?? w.accountAndApp, lines: [] });
+      out[out.length - 1]!.lines.push(l);
+    }
+    return out.map((g) => group(g.title, g.lines));
+  };
   const item = (key: string): Line => ({ key, icon: ITEM_ICONS[key]!, title: w.items[key]! });
   return (
     <div style={{ padding: "24px 20px 24px", display: "flex", flexDirection: "column", gap: 18 }}>
@@ -867,7 +896,7 @@ function Account({ ctx, screens, onCard }: { ctx: Ctx; screens: StudioScreens | 
         <span style={{ padding: "8px 16px", borderRadius: 999, border: `1px solid ${onCard ? p.onPrimary : p.border}`, color: onCard ? p.onPrimary : p.primary, fontSize: 14, fontWeight: 600 }}>{w.edit}</span>
       </div>
       {designed ? (
-        group(w.accountAndApp, designed)
+        groups(designed)
       ) : (
         <>
           {group(w.learningGroup, ["certificates", "quiz_results", "wishlist", "orders"].map(item))}

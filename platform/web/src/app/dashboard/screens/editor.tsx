@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useMemo, useState, type ReactNode } from "react";
+import { useActionState, useMemo, useState, type ReactNode, Fragment } from "react";
 import { saveStudioScreensAction } from "@/app/actions/studio-screens";
 import { useDashT } from "@/components/dashboard-i18n";
 import { FormMessage, SubmitButton } from "@/components/form";
@@ -38,7 +38,11 @@ import {
   type SignInLook,
   type SignInStyle,
   type StudioScreens,
+  type SettingsLook,
+  type SearchLook,
+  menuWithAllItems,
 } from "@/lib/studio/screens";
+import { MoreScreensSection } from "./more-screens-section";
 import type { LaunchBrand } from "./launch-preview";
 import { LaunchSection, newLaunch } from "./launch-section";
 // 130.21 The system screens' premium look.
@@ -76,6 +80,7 @@ const HEADER_NAMES: Record<AccountHeader, DashKey> = {
   tiles: "studio.menuTopTiles",
   night: "studio.menuTopNight",
   academy: "studio.menuTopAcademy",
+  ledger: "studio.menuTopLedger",
 };
 const HEADER_HINTS: Record<AccountHeader, DashKey> = {
   plain: "studio.menuTopPlainHint",
@@ -84,6 +89,7 @@ const HEADER_HINTS: Record<AccountHeader, DashKey> = {
   tiles: "studio.menuTopTilesHint",
   night: "studio.menuTopNightHint",
   academy: "studio.menuTopAcademyHint",
+  ledger: "studio.menuTopLedgerHint",
 };
 
 /** The app's own icon for each entry, for the list and the preview. */
@@ -108,6 +114,11 @@ const ITEM_ICONS: Record<AccountItemKey, IconName> = {
   rides: "local_taxi",
   chat: "chat",
   notifications: "notifications",
+  edit_profile: "badge",
+  password: "key",
+  devices: "devices",
+  language: "translate",
+  appearance: "dark_mode",
   settings: "settings",
   help: "help",
   privacy: "description",
@@ -127,11 +138,8 @@ type Entry = AccountMenuEntry & { uid: string };
 
 /** The saved entries, then every entry the app knows that isn't there, in its order. */
 function startingEntries(saved: AccountMenuEntry[] | undefined): Entry[] {
-  const list: Entry[] = (saved ?? []).map((e, i) => ({ ...e, uid: `${e.key}-${i}` }));
-  for (const key of ACCOUNT_ITEMS) {
-    if (!list.some((e) => e.key === key)) list.push({ key, hidden: false, label: {}, icon: null, uid: key });
-  }
-  return list;
+  const seen = new Set((saved ?? []).map((e) => e.key));
+  return menuWithAllItems(saved).map((e, i) => ({ ...e, uid: seen.has(e.key) ? `${e.key}-${i}` : e.key }));
 }
 
 const clean = (texts: ScreenTexts): ScreenTexts => Object.fromEntries(Object.entries(texts).filter(([, v]) => v.trim()));
@@ -178,6 +186,10 @@ export function ScreensEditor({
   const [accent, setAccent] = useState<string>(initial?.account_menu?.accent ?? NIGHT_GOLD);
   const [entries, setEntries] = useState<Entry[]>(() => startingEntries(initial?.account_menu?.items));
   const [open, setOpen] = useState<string | null>(null);
+  // 258 C The menu's icons on tiles; Settings' cards; the search page.
+  const [listTiles, setListTiles] = useState(initial?.account_menu?.list === "tiles");
+  const [settingsLook, setSettingsLook] = useState<SettingsLook | null>(initial?.settings ?? null);
+  const [searchLook, setSearchLook] = useState<SearchLook | null>(initial?.search ?? null);
   const [previewLang, setPreviewLang] = useState(languages[0]?.code ?? "en");
   // 119 Every look in light and dark mode: the preview shows either.
   const [previewDark, setPreviewDark] = useState(false);
@@ -203,6 +215,8 @@ export function ScreensEditor({
   // 132.6 With a system screens' look, sign-in (and the code, and a new account) follows it unless given its own; the account too.
   const signInChrome = systemLookFor(system, "sign_in");
   const accountChrome = systemLookFor(system, "account");
+  // 258 C Groups and tiles show under the plain, card and ledger tops (the others draw their own page).
+  const grouping = !accountChrome && (header === "plain" || header === "card" || header === "ledger");
   const pickSignInStyle = (style: SignInStyle) => {
     // A look with a photo takes the one the project had (the template's) when it has none of its own.
     setLook((l) => ({ ...l, style, image_url: style === "photo" || style === "card" || style === "premium" ? (l.image_url ?? lastPhoto) : l.image_url }));
@@ -229,11 +243,18 @@ export function ScreensEditor({
         ...(header === "night" && accent.toUpperCase() !== NIGHT_GOLD ? { accent: accent.toUpperCase() } : {}),
         items: entries.map(({ uid: _uid, ...e }) => {
           void _uid;
-          return { ...e, label: clean(e.label) };
+          const section = e.section ? clean(e.section) : {};
+          const { section: _s, ...rest } = e;
+          void _s;
+          return { ...rest, label: clean(e.label), ...(Object.keys(section).length ? { section } : {}) };
         }),
+        ...(listTiles ? { list: "tiles" as const } : {}),
       },
+      // 258 C
+      ...(settingsLook ? { settings: { look: "cards" as const, alerts: settingsLook.alerts.map((a) => ({ ...a, title: clean(a.title), line: clean(a.line) })) } } : {}),
+      ...(courses && searchLook ? { search: { suggestions: searchLook.suggestions.map(clean).filter((w) => Object.keys(w).length) } } : {}),
       ...(courses ? { course_card: card, course_page: coursePage } : {}),
-      ...(courses && Object.keys(looks).length ? { looks } : {}),
+      ...(Object.keys(courses ? looks : looks.notifications ? { notifications: looks.notifications } : {}).length ? { looks: courses ? looks : { notifications: looks.notifications } } : {}),
       ...(launchOwn ? { launch: { ...launch, title: clean(launch.title), subtitle: clean(launch.subtitle) } } : {}),
       // 130.21
       ...(system ? { system } : {}),
@@ -242,7 +263,7 @@ export function ScreensEditor({
       // 131.25
       ...(store && checkout ? { checkout } : {}),
     }),
-    [look, header, accent, entries, courses, card, coursePage, looks, launch, launchOwn, system, courseLook, store, checkout],
+    [look, header, accent, entries, listTiles, settingsLook, searchLook, courses, card, coursePage, looks, launch, launchOwn, system, courseLook, store, checkout],
   );
 
   const move = (index: number, by: number) =>
@@ -555,6 +576,14 @@ export function ScreensEditor({
               </div>
             </fieldset>
           ) : null}
+          {/* 258 C The entries' icons on soft tiles, the groups' headings in small capitals. */}
+          <label className="flex items-start gap-2 text-sm" hidden={!grouping}>
+            <input type="checkbox" data-menu-list="tiles" className="mt-1" checked={listTiles} onChange={(e) => setListTiles(e.target.checked)} />
+            <span>
+              <span className="font-semibold">{t("studio.menuListTiles")}</span>
+              <span className="block text-muted">{t("studio.menuListTilesHint")}</span>
+            </span>
+          </label>
           <p className="m-0 text-sm text-muted">{t("studio.menuNote")}</p>
           <ol className="m-0 flex list-none flex-col gap-2 p-0">
             {entries.map((e, i) => {
@@ -594,6 +623,19 @@ export function ScreensEditor({
                             onChange={(ev) => patch(e.uid, { label: { ...e.label, [l.code]: ev.target.value } })}
                           />
                           <ScreenTextState texts={e.label} lang={l.code} />
+                        </label>
+                      ))}
+                      {/* 258 C A heading that starts a group at this entry. */}
+                      {(grouping ? languages : []).map((l) => (
+                        <label key={`section-${l.code}`} className="flex flex-col gap-1 text-sm">
+                          <span className="font-semibold">{t("studio.itemSectionIn", { language: l.name })}</span>
+                          <input
+                            data-entry-section={`${e.key}-${l.code}`}
+                            className="h-10 rounded-[10px] border border-line-strong px-3"
+                            maxLength={SCREEN_LIMITS.label}
+                            value={e.section?.[l.code] ?? ""}
+                            onChange={(ev) => patch(e.uid, { section: { ...(e.section ?? {}), [l.code]: ev.target.value } })}
+                          />
                         </label>
                       ))}
                       <label className="flex flex-col gap-1 text-sm">
@@ -680,7 +722,7 @@ export function ScreensEditor({
             </div>
             <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
               <legend className="sr-only">{t("studio.looksTitle")}</legend>
-              {(Object.keys(SCREEN_LOOKS) as ScreenLookKey[]).map((key) => (
+              {(Object.keys(SCREEN_LOOKS) as ScreenLookKey[]).filter((key) => key !== "notifications").map((key) => (
                 <label key={key} className="flex items-center gap-2 text-sm">
                   <input
                     type="checkbox"
@@ -729,6 +771,9 @@ export function ScreensEditor({
             </fieldset>
           </section>
         ) : null}
+
+        {/* 258 C Settings' cards, the notifications' groups and the search page. */}
+        <MoreScreensSection languages={languages} courses={!!courses} settings={settingsLook} onSettings={setSettingsLook} looks={looks} onLooks={setLooks} search={searchLook} onSearch={setSearchLook} />
 
         {courses ? (
           <section aria-labelledby="h-course-card" className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-5 sm:p-6">
@@ -880,7 +925,7 @@ export function ScreensEditor({
             // 130.21 The account in the system screens' look, as Studio's canvas draws it, made small.
             <SystemAccountPhone look={accountChrome} dark={previewDark} lang={previewLang} brand={main} accent={second} image={system?.image_url ?? look.image_url ?? null} testId="menu-preview" />
           ) : (
-            <MenuPreview entries={shownEntries} header={header} color={color} accent={accent} dark={previewDark} nameOf={nameOf} iconOf={iconOf} t={t} lang={previewLang} testId="menu-preview" />
+            <MenuPreview entries={shownEntries} header={header} color={color} accent={accent} dark={previewDark} nameOf={nameOf} iconOf={iconOf} t={t} lang={previewLang} testId="menu-preview" listTiles={listTiles && grouping} />
           )}
         </div>
       </aside>
@@ -904,7 +949,7 @@ function SystemAccountPhone({ look, dark, lang, brand, accent, image, testId }: 
 
 function MenuPreview({
   entries,
-  header,
+  header: own,
   color,
   accent,
   dark,
@@ -913,10 +958,13 @@ function MenuPreview({
   t,
   lang,
   testId,
+  listTiles = false,
 }: {
   /** 132.9 The app language shown: the sample person's name and Sign out in the app's words, its reading direction. */
   lang: string;
   testId?: string;
+  /** 258 C The entries' icons on soft tiles, in their groups. */
+  listTiles?: boolean;
   entries: Entry[];
   header: AccountHeader;
   color: string;
@@ -926,6 +974,8 @@ function MenuPreview({
   iconOf: (e: Entry) => IconName;
   t: ReturnType<typeof useDashT>;
 }) {
+  // 258 C The ledger drawn as the card on the main colour.
+  const header = own === "ledger" ? "card" : own;
   const night = header === "night";
   // 132.9 The app's own words for the sample person and signing out.
   const w = chromeWords(lang);
@@ -1027,12 +1077,30 @@ function MenuPreview({
           </div>
         )}
         <div className={`flex flex-col overflow-hidden rounded-xl ${night ? "border" : ""}`} style={{ background: th.surface, borderColor: th.line }}>
-          {listed.slice(0, header === "plain" || header === "card" ? 9 : 5).map((e) => (
-            <span key={e.uid} className="flex items-center gap-1.5 border-b px-2 py-1.5" style={{ borderColor: th.line }}>
-              <Icon name={iconOf(e)} size={13} />
-              <span className="truncate">{nameOf(e)}</span>
-            </span>
-          ))}
+          {listed.slice(0, header === "plain" || header === "card" ? 9 : 5).map((e) => {
+            // 258 C A group's heading where an entry starts one (the plain, card and ledger tops).
+            const grouped = header === "plain" || header === "card";
+            const section = grouped ? (e.section?.[lang] ?? Object.values(e.section ?? {})[0] ?? "").trim() : "";
+            return (
+              <Fragment key={e.uid}>
+                {section ? (
+                  <span className="px-2 pt-2 pb-0.5 text-[8px] font-extrabold tracking-wider uppercase" style={{ color: th.muted }} data-menu-preview-section="">
+                    {section}
+                  </span>
+                ) : null}
+                <span className="flex items-center gap-1.5 border-b px-2 py-1.5" style={{ borderColor: th.line }}>
+                  {grouped && listTiles ? (
+                    <span className="inline-flex h-5 w-5 flex-none items-center justify-center rounded-md" style={{ background: `color-mix(in srgb, ${accent} 16%, transparent)`, color: accent }} data-menu-preview-tile="">
+                      <Icon name={iconOf(e)} size={12} />
+                    </span>
+                  ) : (
+                    <Icon name={iconOf(e)} size={13} />
+                  )}
+                  <span className="truncate">{nameOf(e)}</span>
+                </span>
+              </Fragment>
+            );
+          })}
         </div>
         <span className="block rounded-xl px-2 py-1.5 font-bold" style={{ background: th.surface, color: dark ? "#F0907F" : "#B42318" }}>
           {w.rows.logOut}

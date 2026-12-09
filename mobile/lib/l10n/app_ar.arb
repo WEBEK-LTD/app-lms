@@ -3487,7 +3487,18 @@
   "sheetSearch": "ابحث في الدورات",
   "sheetMostChosen": "الأكثر اختيارًا",
   "sheetLength": "المدة",
+  "sheetLessons": "الدروس",
   "sheetRating": "التقييم",
+  "ledgerCertificates": "الشهادات",
   "ledgerInThisLesson": "في هذا الدرس",
-  "ledgerMarkDone": "تحديد كمكتمل"
+  "ledgerMarkDone": "تحديد كمكتمل",
+  "notesNew": "جديد",
+  "notesEarlier": "سابقًا",
+  "settingsAuto": "تلقائي",
+  "searchRecent": "الأخيرة",
+  "searchTry": "جرّب",
+  "searchClear": "مسح البحث",
+  "searchNothing": "لا توجد نتائج",
+  "searchNothingLine": "جرّب كلمة أخرى أو موضوعًا آخر.",
+  "searchResults": "{count, plural, =0{لا دورات} =1{دورة واحدة} =2{دورتان} few{{count} دورات} many{{count} دورة} other{{count} دورة}}"
 }

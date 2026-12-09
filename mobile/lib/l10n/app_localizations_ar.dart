@@ -13544,11 +13544,56 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sheetLength => 'المدة';
 
   @override
+  String get sheetLessons => 'الدروس';
+
+  @override
   String get sheetRating => 'التقييم';
+
+  @override
+  String get ledgerCertificates => 'الشهادات';
 
   @override
   String get ledgerInThisLesson => 'في هذا الدرس';
 
   @override
   String get ledgerMarkDone => 'تحديد كمكتمل';
+
+  @override
+  String get notesNew => 'جديد';
+
+  @override
+  String get notesEarlier => 'سابقًا';
+
+  @override
+  String get settingsAuto => 'تلقائي';
+
+  @override
+  String get searchRecent => 'الأخيرة';
+
+  @override
+  String get searchTry => 'جرّب';
+
+  @override
+  String get searchClear => 'مسح البحث';
+
+  @override
+  String get searchNothing => 'لا توجد نتائج';
+
+  @override
+  String get searchNothingLine => 'جرّب كلمة أخرى أو موضوعًا آخر.';
+
+  @override
+  String searchResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دورة',
+      many: '$count دورة',
+      few: '$count دورات',
+      two: 'دورتان',
+      one: 'دورة واحدة',
+      zero: 'لا دورات',
+    );
+    return '$_temp0';
+  }
 }

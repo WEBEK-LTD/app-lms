@@ -27,6 +27,7 @@ import 'package:yallapp/core/api/models/models.dart';
 import 'package:yallapp/core/api/yallapp_api.dart' show MyCoursesStatus;
 import 'package:yallapp/core/l10n/l10n.dart';
 import 'package:yallapp/core/theme/app_look.dart';
+import 'package:yallapp/core/services/push_registration.dart';
 
 import '../support/test_app.dart';
 import 'support/demo_api.dart';
@@ -137,6 +138,11 @@ DemoApi _api(bool arabic) {
       ...(api.config['site'] as Map<String, dynamic>),
       'name': 'Bedo Pro',
     },
+    // 258 C The academy's two languages.
+    'languages': {
+      'default': arabic ? 'ar' : 'en',
+      'available': ['en', 'ar'],
+    },
     // The academy's crest as the app's logo.
     'branding': {
       'logo_url': '$_base/stories/bedo-pro/crest.png',
@@ -153,6 +159,37 @@ DemoApi _api(bool arabic) {
       'default_country_code': '+61',
     },
   };
+  // 258 C The custom app's notices: two new, one earlier.
+  api.demoNotifications = [
+    {
+      'id': 1,
+      'type': 'event_soon',
+      'title': arabic ? 'جلسة مباشرة الليلة' : 'Live session tonight',
+      'body': arabic
+          ? 'OSCE التواصل · لعب أدوار مع محاضريك الساعة 7:00 مساءً.'
+          : 'Communication OSCE · roleplays with your lecturers at 7:00 pm.',
+      'created_at': '2026-12-07T15:10:00',
+      'read': false,
+    },
+    {
+      'id': 2,
+      'type': 'new_lesson',
+      'title': arabic ? 'درس جديد' : 'New lesson',
+      'body': arabic ? 'تحضير فتحة الوصول اللبي جاهز في دورتك التقنية.' : 'Endodontic access cavity preparation is ready in your technical course.',
+      'created_at': '2026-12-06T09:30:00',
+      'read': false,
+    },
+    {
+      'id': 3,
+      'type': 'announcement',
+      'title': arabic ? 'التسجيل لدفعات 2027 مفتوح' : '2027 intakes open',
+      'body': arabic
+          ? 'دورات الجزء الثاني متاحة للتسجيل الآن في ملبورن وباراماتا.'
+          : 'Part 2 courses are now enrolling in Melbourne and Parramatta.',
+      'created_at': '2026-12-02T11:00:00',
+      'read': true,
+    },
+  ];
   // Mariam's course in progress and tonight's live session, as the custom
   // app's demo has them.
   final course = api.academyCourses[1];
@@ -400,10 +437,15 @@ const _screens = <(String, String?, bool)>[
   ('exams', '/page/exams', true),
   ('course', '/course/102', true),
   ('lesson', '/lesson/301', true),
+  // Phase C's: the account, settings, notifications and search.
+  ('account', '/account', true),
+  ('settings', '/account/settings', true),
+  ('notifications', '/notifications', true),
+  ('search', '/search', true),
 ];
 
 /// The tabs' places, opened as tabs (the others are pushed).
-const _tabs = {'/courses', '/my-courses', '/page/exams'};
+const _tabs = {'/courses', '/my-courses', '/page/exams', '/account'};
 
 /// The whole home to its end, to set beside the academy's app drawn as tall.
 const _whole = Size(360, 4600);
@@ -435,7 +477,11 @@ List<Shot> get _shots => [
         shadows: true,
         api: () => _api(variant == '-ar'),
         prepare: _prepare,
-        overrides: premiumAcademyOverrides,
+        // 258 C The alerts in Settings: push on, as on a phone.
+        overrides: [
+          ...premiumAcademyOverrides,
+          pushEnabledProvider.overrideWithValue(true),
+        ],
         after: location == null
             ? null
             : (tester, router) async => _tabs.contains(location)

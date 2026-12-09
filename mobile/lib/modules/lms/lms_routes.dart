@@ -27,6 +27,7 @@ import 'learning/learning_screens.dart';
 import 'my_courses/my_courses_screen.dart';
 import 'quiz/quiz_screen.dart';
 import 'teachers/teach_apply_screen.dart';
+import 'courses/course_search_screen.dart';
 import 'teachers/teacher_course_screen.dart';
 import 'teachers/teacher_desk_screen.dart';
 import 'teachers/teachers_screen.dart';
@@ -53,7 +54,11 @@ final lmsModule = AppModule(
     BuiltInScreen.articles => Paths.articles,
     BuiltInScreen.courses => Paths.courses,
     BuiltInScreen.myCourses => Paths.myCourses,
-    BuiltInScreen.search => '${Paths.courses}?focus=1',
+    // 258 C Or its own page, where Studio gives the academy one.
+    BuiltInScreen.search =>
+      config?.screens?.search != null
+          ? Paths.search
+          : '${Paths.courses}?focus=1',
     BuiltInScreen.favorites =>
       (config?.features.wishlist ?? false)
           ? Paths.myCoursesTab('wishlist')
@@ -214,6 +219,14 @@ List<TabScreen> _screens() => [
 ];
 
 List<RouteBase> _pushedRoutes() => [
+  // 258 C The academy's search on a page of its own (`Config.screens.search`).
+  GoRoute(
+    path: Paths.search,
+    pageBuilder: (context, state) => appPage(
+      state,
+      CourseSearchScreen(initial: state.uri.queryParameters['q'] ?? ''),
+    ),
+  ),
   // 123 The academy's course cart.
   GoRoute(
     path: Paths.courseCart,

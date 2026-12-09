@@ -4,7 +4,7 @@ Tags: lms, mobile app, tutor lms, digits, otp
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.4.58
+Stable tag: 0.4.59
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -155,6 +155,11 @@ Symbols Rounded by Google (the material-design-icons project),
 under the Apache License 2.0, included as inline SVG.
 
 == Changelog ==
+
+= 0.4.59 =
+* Your app's Settings, account menu, notifications, search and lessons take the looks you choose for them in Yallapp Studio: Settings as cards, the account menu in groups, the notifications under New and Earlier, a search page with words to try, and a lesson's picture until it plays.
+* A course protected by a password no longer shows its excerpt under its name in the app.
+* The fonts you choose for single texts on your app's pages reach the app.
 
 = 0.4.58 =
 * The Sign out button on your app's Account page works: it asks first, then signs the person out, and it no longer shows a second Sign out at the top of the Account screen.

@@ -756,7 +756,7 @@ function lookOf(a: Appearance): Partial<Appearance> {
 /** 33 The ready-made designs the Branding step offers, each as the draft it makes. */
 export interface BrandingDesigns {
   /** 124.6 `picture`: the design's real picture, shown instead of its pages drawn small (a Studio template for the whole project). */
-  designs: { id: string; name: string; description: string; layout: LayoutContent; picture?: { src: string; alt: string } }[];
+  designs: { id: string; name: string; description: string; layout: LayoutContent; picture?: { src: string; alt: string }; primary?: string | null }[];
   /** The draft as it is, for "Keep my pages". */
   current: LayoutContent;
   /** The design the app last started from. */
@@ -793,6 +793,9 @@ export function BrandingStep({
   const [designMode, setDesignMode] = useState(v(state, "designMode", "all"));
   // 99.2 Another design than the app's, for an app with pages of its own: its pages too, or its look only.
   const switching = designs.established && design !== "" && design !== designs.design;
+  // 258 The template for the whole project the app started from, taken again.
+  const [reapply, setReapply] = useState(false);
+  const again = design !== "" && design === designs.design && design.startsWith("studio-");
   // A design brings its template and font; both can still be changed below.
   function chooseDesign(id: string) {
     setDesign(id);
@@ -800,6 +803,8 @@ export function BrandingStep({
     if (chosen) {
       setTemplate(chosen.layout.appearance.template);
       setFont(chosen.layout.appearance.font_family ?? chosen.layout.appearance.font);
+      // 258 A template for the whole project brings its main colour too; it can still be changed.
+      if (chosen.primary) setPrimary(chosen.primary);
     }
   }
   const [logoFile, setLogoFile] = useState(logo);
@@ -807,7 +812,21 @@ export function BrandingStep({
   const [name, setName] = useState(v(state, "appName", values.appName));
 
   return (
-    <form key={formKey} action={action} noValidate className="flex flex-wrap items-start gap-6" {...guard}>
+    <form
+      key={formKey}
+      action={action}
+      noValidate
+      className="flex flex-wrap items-start gap-6"
+      {...guard}
+      onSubmit={(event) => {
+        // 258 Taking another design's pages over the app's own asks first.
+        if (((switching && designMode === "all") || (again && reapply)) && !window.confirm(t("setup.designReplaceConfirm"))) {
+          event.preventDefault();
+          return;
+        }
+        guard.onSubmit();
+      }}
+    >
       {/* Sent from state: React resets the form's own radios after each submit. */}
       <input type="hidden" name="template" value={template} />
       <input type="hidden" name="design" value={design} />
@@ -924,6 +943,12 @@ export function BrandingStep({
               );
             })}
           </div>
+          {again ? (
+            <label className="flex cursor-pointer items-center gap-2 text-sm">
+              <input type="checkbox" name="reapply" value="1" checked={reapply} onChange={(e) => setReapply(e.target.checked)} className="m-0 h-[18px] w-[18px] accent-midnight" />
+              {t("setup.designReapply")}
+            </label>
+          ) : null}
           {switching ? (
             <fieldset className="m-0 flex flex-wrap gap-x-4 gap-y-1.5 border-0 p-0">
               <legend className="mb-1 p-0 text-sm font-semibold">{t("setup.designTake")}</legend>

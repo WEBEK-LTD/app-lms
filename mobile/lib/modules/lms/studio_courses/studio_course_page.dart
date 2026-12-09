@@ -716,12 +716,7 @@ class _Sheet extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      cell(
-                        '${course.lessonCount}',
-                        l10n
-                            .lessonCount(course.lessonCount)
-                            .replaceFirst(RegExp(r'^\S+\s*'), ''),
-                      ),
+                      cell('${course.lessonCount}', l10n.sheetLessons),
                       rule,
                       minutes != null && minutes > 0
                           ? cell(formatMinutes(minutes), l10n.sheetLength)
@@ -783,7 +778,8 @@ class StudioCourseSections extends ConsumerWidget {
     final aboutFirst = page.hero == CoursePageHero.sheet;
     // 258 B The look's own word for it, and its words in the quieter colour.
     final language = Localizations.localeOf(context).languageCode;
-    final aboutPart = <Widget>[
+    // Numbered where it stands, so the other looks keep their numbers.
+    List<Widget> aboutPart() => [
       if (page.shows(CoursePagePart.about) && about.isNotEmpty) ...[
         CourseSectionTitle(
           look.word('about', language) ?? l10n.aboutCourse,
@@ -798,7 +794,7 @@ class StudioCourseSections extends ConsumerWidget {
       ],
     ];
     final parts = <Widget>[
-      if (aboutFirst) ...aboutPart,
+      if (aboutFirst) ...aboutPart(),
       if (page.shows(CoursePagePart.teacher) &&
           teacher != null &&
           teacher.name.trim().isNotEmpty) ...[
@@ -830,7 +826,7 @@ class StudioCourseSections extends ConsumerWidget {
       ],
       if (page.shows(CoursePagePart.reviews) && reviews)
         _Reviews(courseId: course.id, colors: colors, number: ++number),
-      if (!aboutFirst) ...aboutPart,
+      if (!aboutFirst) ...aboutPart(),
       if (questions)
         _Link(
           key: const ValueKey('studio-course-questions'),

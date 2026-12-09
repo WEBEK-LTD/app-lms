@@ -3,7 +3,10 @@ import type { AppFont } from "../build-config/types";
 import { ar as arWords, en as enWords, tr as trWords } from "./app-words";
 import { translating } from "./demo-templates";
 import { newNodeId } from "./elements";
-import { ACCOUNT_ITEMS } from "./screens";
+import { ACCOUNT_ITEMS, type AccountMenuEntry } from "./screens";
+
+/** The account menu's entries, typed as the screens take them. */
+const menuEntries = (entries: AccountMenuEntry[]): AccountMenuEntry[] => entries;
 import type { TemplateProject } from "./academy";
 import type { SectionContext, SectionWord } from "./sections";
 
@@ -511,12 +514,12 @@ export function bedoHome(ctx: SectionContext): StudioPage {
  * 258 B A screen's title band (custom-apps/bedo-pro TitleBlock): its title
  * large over its line, on the pale band with a hairline at its foot.
  */
-function titleBand(ctx: SectionContext, title: SectionWord, line: SectionWord): StudioHeader {
+function titleBand(ctx: SectionContext, title: SectionWord, line: SectionWord | null): StudioHeader {
   return {
     type: "title",
     style: "band",
     title: ctx.w(title),
-    subtitle: ctx.w(line),
+    ...(line ? { subtitle: ctx.w(line) } : {}),
     buttons: [],
     background: C.band,
     dark_background: C.nightBand,
@@ -529,11 +532,20 @@ function titleBand(ctx: SectionContext, title: SectionWord, line: SectionWord): 
 
 /** 258 B The Courses and Learning tabs' pages: the academy's title bands over their screens, nothing else over them. */
 function bedoTabPage(slug: string, page: StudioPage, made: SectionContext): StudioPage {
-  const bands: Record<string, [SectionWord, SectionWord]> = { courses: ["bpCoursesTitle", "bpCoursesSub"], learning: ["bpMyLearning", "bpLearningSub"] };
+  const bands: Record<string, [SectionWord, SectionWord | null]> = {
+    courses: ["bpCoursesTitle", "bpCoursesSub"],
+    learning: ["bpMyLearning", "bpLearningSub"],
+    // 258 C The account, settings and notifications under their bands too.
+    account: ["bpAccountTitle", null],
+    settings: ["bpSettingsTitle", null],
+    notifications: ["bpNotificationsTitle", null],
+  };
   const words = bands[slug];
   if (!words) return page;
   const { ctx, page: translated } = translating(made);
-  return translated({ ...page, header: titleBand(ctx, words[0], words[1]), body: { ...page.body, children: [] } });
+  // The account keeps its Sign out element; the others nothing over their screens.
+  const kept = slug === "account" ? (page.body.children ?? []) : [];
+  return translated({ ...page, header: titleBand(ctx, words[0], words[1]), body: { ...page.body, children: kept } });
 }
 
 /** 258 B The Exam centre (custom-apps/bedo-pro ExamsScreen): the mock exam on its plate, the results and verification, the free lectures, a line that the academy keeps them signed in. */
@@ -740,15 +752,49 @@ export const BEDO_PROJECT: TemplateProject = {
         dark_accent: C.skyOnNavy,
       },
       account_menu: {
-        header: "card",
-        items: [
-          ...(["my_courses", "certificates", "quiz_results", "live_classes", "settings", "help", "privacy", "terms"] as const).map((key) => ({ key, hidden: false, label: {}, icon: null })),
-          ...ACCOUNT_ITEMS.filter((key) => !["my_courses", "certificates", "quiz_results", "live_classes", "settings", "help", "privacy", "terms"].includes(key)).map((key) => ({ key, hidden: true, label: {}, icon: null })),
+        header: "ledger",
+        // 258 C The academy's groups (Learning, Account, App, The academy), each icon on a sky tile.
+        list: "tiles",
+        items: menuEntries([
+          { key: "my_courses", hidden: false, label: { en: "My learning", ar: "تعلّمي", tr: "Öğrenimim" }, icon: "play_circle", section: { en: "Learning", ar: "التعلّم", tr: "Öğrenim" } },
+          { key: "certificates", hidden: false, label: { en: "Certificates", ar: "الشهادات", tr: "Sertifikalar" }, icon: "workspace_premium" },
+          { key: "link", hidden: false, label: { en: "Exam centre", ar: "مركز الاختبارات", tr: "Sınav merkezi" }, icon: "quiz", page_slug: "exams" },
+          { key: "notifications", hidden: false, label: {}, icon: "notifications" },
+          { key: "edit_profile", hidden: false, label: {}, icon: "badge", section: { en: "Account", ar: "حسابي", tr: "Hesap" } },
+          { key: "password", hidden: false, label: {}, icon: "key" },
+          { key: "devices", hidden: false, label: { en: "Devices", ar: "الأجهزة", tr: "Cihazlar" }, icon: "devices" },
+          { key: "language", hidden: false, label: {}, icon: "translate", section: { en: "App", ar: "التطبيق", tr: "Uygulama" } },
+          { key: "appearance", hidden: false, label: {}, icon: "contrast" },
+          { key: "settings", hidden: false, label: {}, icon: "tune" },
+          { key: "help", hidden: false, label: { en: "Help & contact", ar: "المساعدة والتواصل", tr: "Yardım ve iletişim" }, icon: "help", section: { en: "The academy", ar: "الأكاديمية", tr: "Akademi" } },
+          { key: "privacy", hidden: false, label: { en: "Privacy & data", ar: "الخصوصية والبيانات", tr: "Gizlilik ve veriler" }, icon: "shield_lock" },
+          { key: "terms", hidden: false, label: { en: "Terms", ar: "الشروط", tr: "Koşullar" }, icon: "gavel" },
+          ...ACCOUNT_ITEMS.filter((key) => !["my_courses", "certificates", "notifications", "edit_profile", "password", "devices", "language", "appearance", "settings", "help", "privacy", "terms"].includes(key)).map((key) => ({ key, hidden: true, label: {}, icon: null })),
+        ]),
+      },
+      // 258 C Settings as the academy's cards: the languages, the looks, two alerts with their lines.
+      settings: {
+        look: "cards",
+        alerts: [
+          { key: "daily_reminder", hidden: false, title: { en: "Study reminders", ar: "تذكيرات الدراسة", tr: "Çalışma hatırlatmaları" }, line: { en: "A nudge on days you haven’t studied.", ar: "تنبيه في الأيام التي لم تدرس فيها.", tr: "Çalışmadığın günlerde küçük bir hatırlatma." } },
+          { key: "announcements", hidden: false, title: { en: "Live session alerts", ar: "تنبيهات الجلسات المباشرة", tr: "Canlı oturum uyarıları" }, line: { en: "Before a live session starts.", ar: "قبل بدء الجلسة المباشرة.", tr: "Canlı bir oturum başlamadan önce." } },
+          { key: "new_lessons", hidden: true, title: {} as Record<string, string>, line: {} as Record<string, string> },
+        ],
+      },
+      // 258 C The academy's search on its own page, with its subjects to try.
+      search: {
+        suggestions: [
+          { en: "OSCE", ar: "OSCE", tr: "OSCE" },
+          { en: "Technical", ar: "تقني", tr: "Teknik" },
+          { en: "Endodontics", ar: "علاج الجذور", tr: "Endodonti" },
         ],
       },
       course_card: { style: "tile", radius: 16, hide: ["price"] },
       // 258 B The catalog as the academy's contact sheet: Part 1 and Part 2 on a switch, the lead course, the postcards.
-      looks: { catalog: "sheet", my_courses: "sheet" },
+      // 258 C The notifications under New and Earlier.
+      looks: { catalog: "sheet", my_courses: "sheet", notifications: "grouped" },
+      // 258 C Settings and notifications under the academy's title band; the account (its card), sign-in and its code keep their own.
+      system: { look: "band", screens: { account: "classic", sign_in: "classic", code: "classic" } },
       // 258 B A course's page as the academy's: its photo with a sheet over it (its line, name and facts), the sections and a solid bar in red.
       courses: {
         look: "index",
@@ -756,7 +802,7 @@ export const BEDO_PROJECT: TemplateProject = {
         buttons: "flat",
         page: { hero: "sheet", bar: "solid", text: "muted", hide: ["teacher", "reviews"] },
         // 258 B The lesson as the academy's: a close bar, the kicker over its name, an outlined Mark as done, Previous and Next at the foot.
-        lesson: { layout: "ledger", player: "cinema", progress: "segments", hide: ["notes", "resources", "up_next"] },
+        lesson: { layout: "ledger", start: "poster", player: "cinema", progress: "segments", hide: ["notes", "resources", "up_next"] },
         // 258 B The academy's own words for them (custom-apps/bedo-pro strings).
         words: {
           about: { en: "About this course", ar: "عن هذه الدورة", tr: "Bu kurs hakkında" },

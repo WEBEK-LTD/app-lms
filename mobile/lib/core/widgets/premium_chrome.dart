@@ -845,45 +845,50 @@ class ChromeHeaderBar extends StatelessWidget {
                         1 - Curves.easeOut.transform((f * 1.6).clamp(0, 1)),
                     child: Transform.translate(
                       offset: Offset(0, -12 * f),
-                      child: Semantics(
-                        header: true,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              arabic ? date : date.toUpperCase(),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: arabic
-                                  ? TextStyle(
-                                      fontSize: 12.5,
-                                      height: 1.3,
-                                      fontWeight: FontWeight.w700,
-                                      color: accent ?? p.textSecondary,
-                                    )
-                                  : TextStyle(
-                                      fontSize: 11,
-                                      height: 1.2,
-                                      fontWeight: FontWeight.w800,
-                                      letterSpacing: 1.6,
-                                      color: accent ?? p.textSecondary,
-                                    ),
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              title,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 30,
-                                height: arabic ? 1.35 : 1.08,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: arabic ? 0 : -1,
-                                color: ink,
+                      // 258 Large text grows only as far as the masthead
+                      // holds it, never under its buttons.
+                      child: MediaQuery.withClampedTextScaling(
+                        maxScaleFactor: 1.25,
+                        child: Semantics(
+                          header: true,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                arabic ? date : date.toUpperCase(),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: arabic
+                                    ? TextStyle(
+                                        fontSize: 12.5,
+                                        height: 1.3,
+                                        fontWeight: FontWeight.w700,
+                                        color: accent ?? p.textSecondary,
+                                      )
+                                    : TextStyle(
+                                        fontSize: 11,
+                                        height: 1.2,
+                                        fontWeight: FontWeight.w800,
+                                        letterSpacing: 1.6,
+                                        color: accent ?? p.textSecondary,
+                                      ),
                               ),
-                            ),
-                          ],
+                              const SizedBox(height: 8),
+                              Text(
+                                title,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 30,
+                                  height: arabic ? 1.35 : 1.08,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: arabic ? 0 : -1,
+                                  color: ink,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),

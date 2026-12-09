@@ -837,12 +837,8 @@ function DesignTab(props: Props & { node: StudioNode }) {
         <div className="flex flex-col gap-2">
           <Heading>{t("studio.picture")}</Heading>
           <div className="flex items-center gap-2">
+            {/* 258 An Image always has its picture: replaced here, or the element deleted. */}
             <MediaPicker kind="image" share library onPick={(url) => onChange({ image_url: url })} label={t("studio.choosePicture")} />
-            {node.image_url ? (
-              <button type="button" onClick={() => onChange({ image_url: null })} className="rounded-md bg-white px-2 py-0.5" style={{ border: "1px solid var(--sf-line)" }}>
-                {t("studio.removePicture")}
-              </button>
-            ) : null}
           </div>
           <Segments label={t("studio.fit")} value={node.fit ?? "cover"} onChange={(fit) => onChange({ fit })} options={[{ value: "cover", label: t("studio.fitCover") }, { value: "contain", label: t("studio.fitContain") }]} />
         </div>
@@ -1839,7 +1835,7 @@ function TabsPanel(props: Props) {
               </div>
               <label className="flex flex-col gap-1">
                 <span style={{ color: "var(--sf-muted)" }}>{t("studio.tabName")}</span>
-                <input value={labelOf(tab)} placeholder={other ? tab.label : undefined} maxLength={24} onChange={(e) => setLabel(i, e.target.value)} className={field} style={line} dir={props.lang === "ar" ? "rtl" : undefined} />
+                <input value={labelOf(tab)} placeholder={other ? tab.label : undefined} maxLength={20} onChange={(e) => setLabel(i, e.target.value)} className={field} style={line} dir={isRtl(props.lang) ? "rtl" : undefined} />
               </label>
               <IconPicker id={`tab-${tab.id}-icon`} label={t("studio.tabIcon")} value={tab.icon} onChange={(icon) => setTab(i, { icon: icon ?? tab.icon })} />
               <OwnIcon

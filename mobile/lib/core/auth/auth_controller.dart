@@ -248,6 +248,8 @@ class AuthController extends Notifier<AuthState> {
       await ref.read(sharedPreferencesProvider).remove(membershipWalletKey);
       // 112.1 And their Home, Work and recent places.
       await ref.read(sharedPreferencesProvider).remove(savedPlacesKey);
+      // 258 C And their recent course searches.
+      await ref.read(sharedPreferencesProvider).remove(recentCourseSearchesKey);
       // 126.10 And their boarding passes.
       final prefs = ref.read(sharedPreferencesProvider);
       for (final key in prefs.getKeys().toList()) {

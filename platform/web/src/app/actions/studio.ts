@@ -49,7 +49,7 @@ export async function saveStudioTemplateAction(name: string, pageJson: string): 
   }
   const now = new Date();
   const layout = await loadLayout(store, app, now);
-  const parsed = parseStudioPage(value, app, layout.draft.languages);
+  const parsed = parseStudioPage(value, app, layout.draft.languages, layout.draft.pages.map((p) => p.slug));
   if (!parsed.ok) return { ok: false, error: parsed.errors[0] ?? "The page isn't valid." };
   const template: StudioTemplate = { id: newId(), clientId: app.clientId, name: title, page: parsed.value, createdAt: now, createdBy: (staff ?? user).email };
   await store.createStudioTemplate(template);

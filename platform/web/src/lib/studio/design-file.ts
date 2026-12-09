@@ -61,7 +61,16 @@ export interface DesignFileLook {
   tab_bar?: TabBarStyle;
   /** 124.11 The looks chosen in Studio › Screens (sign-in, account menu, courses, the premium screens). Checked again when applied. */
   screens?: StudioScreens;
+  /** 258 The page colours by day and by night (#RRGGBB). */
+  light_background?: string;
+  light_surface?: string;
+  light_link?: string;
+  dark_background?: string;
+  dark_surface?: string;
 }
+
+/** 258 The page colours a design file's look carries. */
+export const LOOK_COLOURS = ["light_background", "light_surface", "light_link", "dark_background", "dark_surface"] as const;
 
 export interface DesignFile {
   format: typeof DESIGN_FILE_FORMAT;
@@ -277,6 +286,7 @@ export function readDesignFile(text: string): { ok: true; file: DesignFile } | {
               ...(Array.isArray(look.tabs) ? { tabs: look.tabs as LayoutTab[] } : {}),
               ...(record(look.tab_bar) ? { tab_bar: look.tab_bar as TabBarStyle } : {}),
               ...(record(look.screens) ? { screens: look.screens as StudioScreens } : {}),
+              ...Object.fromEntries(LOOK_COLOURS.filter((key) => typeof look[key] === "string" && /^#[0-9a-f]{6}$/i.test(look[key] as string)).map((key) => [key, (look[key] as string).toUpperCase()])),
             },
           }
         : {}),

@@ -77,6 +77,12 @@ export const PAGE_ICONS = [
   "bed",
   "flight",
   "luggage",
+  // 258 C Bedo Pro's account entries.
+  "contrast",
+  "shield_lock",
+  "gavel",
+  "badge",
+  "translate",
 ] as const;
 
 /** A Material Symbols name: lowercase letters, digits and underscores. */

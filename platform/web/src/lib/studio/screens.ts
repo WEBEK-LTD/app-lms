@@ -73,12 +73,35 @@ export const ACCOUNT_ITEMS = [
   "rides",
   "chat",
   "notifications",
+  // 258 C The account's own pages and the app's choices, as entries of their own (Bedo Pro's groups).
+  "edit_profile",
+  "password",
+  "devices",
+  "language",
+  "appearance",
   "settings",
   "help",
   "privacy",
   "terms",
 ] as const;
 export type AccountItemKey = (typeof ACCOUNT_ITEMS)[number];
+
+/** 258 C The account's own pages: newer than the menus saved before them. */
+const NEWER_ITEMS: ReadonlySet<string> = new Set(["edit_profile", "password", "devices", "language", "appearance"]);
+
+/**
+ * The saved entries, then every entry the app knows that isn't there, in its
+ * order. A menu saved before the account's own pages were entries gets them
+ * off, so the app shows it as before until the owner turns them on.
+ */
+export function menuWithAllItems(saved: readonly AccountMenuEntry[] | undefined): AccountMenuEntry[] {
+  const list: AccountMenuEntry[] = [...(saved ?? [])];
+  for (const key of ACCOUNT_ITEMS) {
+    if (list.some((e) => e.key === key)) continue;
+    list.push({ key, hidden: !!saved?.length && NEWER_ITEMS.has(key), label: {}, icon: null });
+  }
+  return list;
+}
 
 /** 118.3 Always shown: Settings has "Delete account", and the stores ask for the privacy policy and the terms. Sign out is always last. */
 export const REQUIRED_ACCOUNT_ITEMS: readonly AccountItemKey[] = ["settings", "privacy", "terms"];
@@ -94,11 +117,14 @@ export interface AccountMenuEntry {
   /** `link`: an https address, or a Studio page of the app. */
   url?: string | null;
   page_slug?: string | null;
+  /** 258 C A heading that starts a new group at this entry (per language); missing, the entry stays in the group above. */
+  section?: ScreenTexts;
 }
 
 /** 118.3 The menu's top: the name and photo, a card in the app's colour, a cover with shortcuts, quick tiles, or a dark page with a membership card. */
 /** 123 `academy`: the premium academy's card with the courses, certificates and hours, and the dark mode, notifications and language at hand. */
-export const ACCOUNT_HEADERS = ["plain", "card", "cover", "tiles", "night", "academy"] as const;
+/** 258 C `ledger`: the card in the main colour with the initials, the academy's name, the email and a pencil, and two tiles under it (Bedo Pro's). */
+export const ACCOUNT_HEADERS = ["plain", "card", "cover", "tiles", "night", "academy", "ledger"] as const;
 export type AccountHeader = (typeof ACCOUNT_HEADERS)[number];
 
 export interface AccountMenu {
@@ -107,7 +133,10 @@ export interface AccountMenu {
   accent?: string | null;
   /** In the order shown. Entries the app knows that aren't here follow, in its own order. */
   items: AccountMenuEntry[];
+  /** 258 C `tiles`: each icon on a soft tile in the link colour, the headings in small spaced capitals (Bedo Pro's); missing, rows. */
+  list?: (typeof ACCOUNT_LISTS)[number];
 }
+export const ACCOUNT_LISTS = ["rows", "tiles"] as const;
 
 /**
  * 122 How a course shows in the lists (the catalog, My courses, a teacher's
@@ -164,6 +193,29 @@ export interface StudioScreens {
   courses?: CourseScreens | null;
   /** 131 The store checkout's look, and the gift checkout (131.25 its premium five-step look; lib/studio/checkout-look.ts); missing, the app's own. */
   checkout?: CheckoutLook | null;
+  /** 258 C Settings as picture cards (the language, the appearance) and the alerts with a line each; missing, the app's rows. */
+  settings?: SettingsLook | null;
+  /** 258 C The academy's search on a page of its own: the line to type in at the top, then words to try; missing, the catalog's search. */
+  search?: SearchLook | null;
+}
+
+/** 258 C The alerts Settings shows in its cards look (academies), in the owner's order, names and lines. */
+export const SETTINGS_ALERTS = ["new_lessons", "announcements", "daily_reminder"] as const;
+export type SettingsAlertKey = (typeof SETTINGS_ALERTS)[number];
+export interface SettingsAlert {
+  key: SettingsAlertKey;
+  hidden: boolean;
+  /** The owner's name and the line under it, per language; empty: the app's own name, no line. */
+  title: ScreenTexts;
+  line: ScreenTexts;
+}
+export interface SettingsLook {
+  look: "cards";
+  alerts: SettingsAlert[];
+}
+export interface SearchLook {
+  /** Words to try under the line, per language (at most [SCREEN_LIMITS.suggestions]). */
+  suggestions: ScreenTexts[];
 }
 
 /**
@@ -172,7 +224,8 @@ export interface StudioScreens {
  * it, the subjects as icons), My courses, a lesson, the code screen and the
  * cart in their premium looks.
  */
-export const SCREEN_LOOKS = { catalog: "explore", my_courses: "premium", lesson: "premium", code: "premium", cart: "premium" } as const;
+// 258 C `notifications: grouped`: the new ones under New, the rest under Earlier, each with its icon on a tile (Bedo Pro's).
+export const SCREEN_LOOKS = { catalog: "explore", my_courses: "premium", lesson: "premium", code: "premium", cart: "premium", notifications: "grouped" } as const;
 export type ScreenLookKey = keyof typeof SCREEN_LOOKS;
 /** 258 B The catalog's other look: a contact sheet (Bedo Pro's Courses). */
 export const CATALOG_SHEET = "sheet" as const;
@@ -344,7 +397,7 @@ export function withLaunchPictures(launch: LaunchLook, moved: ReadonlyMap<string
   };
 }
 
-export const SCREEN_LIMITS = { title: 60, subtitle: 140, label: 40, links: 8 } as const;
+export const SCREEN_LIMITS = { title: 60, subtitle: 140, label: 40, links: 8, suggestions: 8, line: 80 } as const;
 
 const LANGUAGE = /^[a-z]{2,3}(-[A-Za-z]{2,4})?$/;
 const SLUG = /^[a-z0-9][a-z0-9-]{0,79}$/;
@@ -429,6 +482,9 @@ export function parseStudioScreens(input: unknown): { screens: StudioScreens; pr
       if (builtIn && seen.has(key)) continue;
       const icon = typeof e.icon === "string" && ICON_NAME.test(e.icon) ? e.icon : null;
       const label = texts(e.label, SCREEN_LIMITS.label, problems, "A name in the menu");
+      // 258 C A group's heading.
+      const heading = e.section && typeof e.section === "object" ? texts(e.section, SCREEN_LIMITS.label, problems, "A group's heading in the menu") : {};
+      const section = Object.keys(heading).length ? { section: heading } : {};
       if (key === "link") {
         links += 1;
         if (links > SCREEN_LIMITS.links) {
@@ -445,15 +501,16 @@ export function parseStudioScreens(input: unknown): { screens: StudioScreens; pr
           problems.push("Give each of your own entries a name.");
           continue;
         }
-        items.push({ key: "link", hidden: e.hidden === true, label, icon: icon ?? "link", ...(slug ? { page_slug: slug } : { url }) });
+        items.push({ key: "link", hidden: e.hidden === true, label, icon: icon ?? "link", ...(slug ? { page_slug: slug } : { url }), ...section });
         continue;
       }
       seen.add(key);
       const required = (REQUIRED_ACCOUNT_ITEMS as readonly string[]).includes(key);
-      items.push({ key: key as AccountItemKey, hidden: required ? false : e.hidden === true, label, icon });
+      items.push({ key: key as AccountItemKey, hidden: required ? false : e.hidden === true, label, icon, ...section });
     }
     const accent = typeof m.accent === "string" && /^#[0-9a-fA-F]{6}$/.test(m.accent) ? m.accent.toUpperCase() : null;
-    screens.account_menu = { header, ...(header === "night" && accent ? { accent } : {}), items };
+    const list = m.list === "tiles" ? ({ list: "tiles" } as const) : {};
+    screens.account_menu = { header, ...(header === "night" && accent ? { accent } : {}), items, ...list };
   }
   // 122 The courses' card.
   const cc = v.course_card && typeof v.course_card === "object" ? (v.course_card as Record<string, unknown>) : null;
@@ -493,6 +550,24 @@ export function parseStudioScreens(input: unknown): { screens: StudioScreens; pr
   // 131 The store checkout's look (131.25 its premium gift look too).
   const checkout = parseCheckoutLook(v.checkout, problems);
   if (checkout) screens.checkout = checkout;
+  // 258 C Settings' cards and the search page.
+  const st = v.settings && typeof v.settings === "object" ? (v.settings as Record<string, unknown>) : null;
+  if (st && st.look === "cards") {
+    const alerts: SettingsAlert[] = [];
+    for (const raw of Array.isArray(st.alerts) ? st.alerts : []) {
+      if (!raw || typeof raw !== "object") continue;
+      const a = raw as Record<string, unknown>;
+      if (!(SETTINGS_ALERTS as readonly unknown[]).includes(a.key) || alerts.some((x) => x.key === a.key)) continue;
+      alerts.push({ key: a.key as SettingsAlertKey, hidden: a.hidden === true, title: texts(a.title, SCREEN_LIMITS.label, problems, "An alert's name"), line: texts(a.line, SCREEN_LIMITS.line, problems, "An alert's line") });
+    }
+    screens.settings = { look: "cards", alerts };
+  }
+  const se = v.search && typeof v.search === "object" ? (v.search as Record<string, unknown>) : null;
+  if (se) {
+    const all = (Array.isArray(se.suggestions) ? se.suggestions : []).map((w) => texts(w, SCREEN_LIMITS.label, problems, "A word to try")).filter((w) => Object.keys(w).length);
+    if (all.length > SCREEN_LIMITS.suggestions) problems.push(`Keep at most ${SCREEN_LIMITS.suggestions} words to try.`);
+    screens.search = { suggestions: all.slice(0, SCREEN_LIMITS.suggestions) };
+  }
   return { screens, problems: [...new Set(problems)] };
 }
 
@@ -506,6 +581,16 @@ export function parseStudioScreens(input: unknown): { screens: StudioScreens; pr
  */
 export function studioScreensOn(app: Pick<App, "section" | "backend"> & { hostedSettings?: App["hostedSettings"] }): boolean {
   return app.section === "studio" && (app.backend === "hosted" || app.backend === "wordpress" || yallappSignsIn(app));
+}
+
+/** 258 The screens Studio shows and edits: a template's waiting for the next publish, else the app's. */
+export function draftScreensOf(app: { hostedSettings?: App["hostedSettings"] }): StudioScreens | null {
+  return app.hostedSettings?.studioScreensPending ?? app.hostedSettings?.studioScreens ?? null;
+}
+
+/** 258 The app's settings with screens the owner saved: live at once, and nothing waiting any more. */
+export function withLiveScreens<T extends { studioScreens?: StudioScreens | null; studioScreensPending?: StudioScreens | null }>(settings: T, screens: StudioScreens | null): T {
+  return { ...settings, studioScreens: screens, studioScreensPending: null };
 }
 
 /**
@@ -532,6 +617,9 @@ export function screensConfig(
   if (saved.system) screens.system = saved.system;
   // 130.52 The course screens' look.
   if (saved.courses) screens.courses = saved.courses;
+  // 258 C Settings' cards and the search page.
+  if (saved.settings) screens.settings = saved.settings;
+  if (saved.search) screens.search = saved.search;
   // 131 The store checkout's look (131.25 its premium gift look too).
   if (saved.checkout) screens.checkout = saved.checkout;
   return Object.keys(screens).length ? { screens } : {};

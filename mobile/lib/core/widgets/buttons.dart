@@ -316,9 +316,10 @@ class PrimaryButton extends StatelessWidget {
         style: FilledButton.styleFrom(
           backgroundColor: ledger,
           foregroundColor: Colors.white,
-          // As the academy's app: its full colour before the fields are
-          // filled too (pressing then says what's missing).
-          disabledBackgroundColor: ledger,
+          // Its full colour while it works; paler when it can't be pressed.
+          disabledBackgroundColor: loading
+              ? ledger
+              : ledger.withValues(alpha: 0.45),
           disabledForegroundColor: Colors.white,
           minimumSize: Size.fromHeight(height),
           shape: RoundedRectangleBorder(
@@ -346,8 +347,8 @@ class PrimaryButton extends StatelessWidget {
 /// 123 A premium screen's main buttons in gold: the second colour's
 /// gradient, as the premium academy has them (a course's purchase, the
 /// cart's payment, signing in).
-/// 258 A screen's main buttons in one colour with white words, the same
-/// before they can be pressed (the band sign-in's red, as Bedo Pro's).
+/// 258 A screen's main buttons in one colour with white words (the band
+/// sign-in's red, as Bedo Pro's), paler until they can be pressed.
 class LedgerButtons extends InheritedWidget {
   const LedgerButtons({super.key, required this.color, required super.child});
 

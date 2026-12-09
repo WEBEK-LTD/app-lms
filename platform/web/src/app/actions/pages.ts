@@ -47,7 +47,26 @@ export type LayoutSaveResult =
       blocks?: BlockIssue[];
       /** 1.1 Not published, but the draft is saved without those blocks. */
       draftSaved?: true;
+      /** 258 The draft changed since the editor loaded it (another tab, another person): reload. */
+      conflict?: true;
     };
+
+/**
+ * 258 What the editor sends with a write: the app it was opened for (a
+ * switch of app in another tab never writes into another app) and, for a
+ * draft save, the draft it last loaded or saved.
+ */
+export interface LayoutWriteGuard {
+  appId?: string;
+  savedAt?: string;
+}
+
+const OTHER_APP = "You switched to another app in another tab. Reload the page.";
+
+/** 258 The guard's app isn't the one the dashboard is on now. */
+function otherApp(app: App, guard: LayoutWriteGuard | undefined): boolean {
+  return typeof guard?.appId === "string" && guard.appId !== app.id;
+}
 
 type LayoutSaved = Extract<LayoutSaveResult, { ok: true }>;
 
@@ -224,15 +243,23 @@ function parseJson(json: string): unknown {
 }
 
 /** Saves the draft; apps don't see it until it's published. */
-export async function saveLayoutDraftAction(json: string): Promise<LayoutSaveResult> {
+export async function saveLayoutDraftAction(json: string, guard?: LayoutWriteGuard): Promise<LayoutSaveResult> {
   const { app } = await requireLayoutApp();
-  const saved = await saveDraftKeepingIncomplete(await getStore(), app, parseJson(json), new Date());
+  if (otherApp(app, guard)) return { ok: false, errors: [OTHER_APP] };
+  const store = await getStore();
+  // 258 Never over a draft saved since the editor's (another tab, another person).
+  if (typeof guard?.savedAt === "string") {
+    const stored = await store.getAppLayout(app.id);
+    if (stored && stored.draftUpdatedAt.toISOString() !== guard.savedAt) return { ok: false, errors: ["Your draft changed in another tab or by someone else. Reload to see it."], conflict: true };
+  }
+  const saved = await saveDraftKeepingIncomplete(store, app, parseJson(json), new Date());
   if (!saved.ok) return saved;
   return saved.incomplete.length ? { ...result(saved.value), incomplete: saved.incomplete } : result(saved.value);
 }
 
-export async function publishLayoutAction(json: string): Promise<LayoutSaveResult> {
+export async function publishLayoutAction(json: string, guard?: LayoutWriteGuard): Promise<LayoutSaveResult> {
   const { app, user, staff, license } = await requireLayoutApp();
+  if (otherApp(app, guard)) return { ok: false, errors: [OTHER_APP] };
   const store = await getStore();
   const now = new Date();
   // 13.1 The published layout keeps to the app's plan (its languages).
@@ -258,8 +285,9 @@ export async function publishLayoutAction(json: string): Promise<LayoutSaveResul
  * 82.4 An earlier publish as the draft: to look at in the preview and
  * publish again. What's published stays until then.
  */
-export async function restoreLayoutVersionAction(number: number): Promise<LayoutSaveResult> {
+export async function restoreLayoutVersionAction(number: number, guard?: LayoutWriteGuard): Promise<LayoutSaveResult> {
   const { app } = await requireLayoutApp();
+  if (otherApp(app, guard)) return { ok: false, errors: [OTHER_APP] };
   const now = new Date();
   const restored = Number.isSafeInteger(number) ? await restoreLayoutVersion(await getStore(), app, number, now) : null;
   if (!restored) return { ok: false, errors: ["This publish isn't kept anymore. Choose another one."] };
@@ -320,8 +348,9 @@ export async function undoDesignAction(json: string, primaryColor: string, desig
 }
 
 /** Back to the published layout (or the defaults). */
-export async function discardLayoutDraftAction(): Promise<LayoutSaveResult> {
+export async function discardLayoutDraftAction(guard?: LayoutWriteGuard): Promise<LayoutSaveResult> {
   const { app } = await requireLayoutApp();
+  if (otherApp(app, guard)) return { ok: false, errors: [OTHER_APP] };
   const record = await discardDraft(await getStore(), app, new Date());
   return result(record, record.published ? "Draft discarded. You're back to the published pages." : "Draft discarded. You're back to the starting pages.");
 }

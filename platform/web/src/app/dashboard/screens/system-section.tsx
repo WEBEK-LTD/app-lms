@@ -20,6 +20,7 @@ export const LOOK_NAMES: Record<SystemLook, DashKey> = {
   photo: "studio.chromeLook_photo",
   brand: "studio.chromeLook_brand",
   petal: "studio.chromeLook_petal",
+  band: "studio.chromeLook_band",
 };
 const LOOK_HINTS: Record<SystemLook, DashKey> = {
   large: "studio.chromeLookHint_large",
@@ -27,6 +28,7 @@ const LOOK_HINTS: Record<SystemLook, DashKey> = {
   photo: "studio.chromeLookHint_photo",
   brand: "studio.chromeLookHint_brand",
   petal: "studio.chromeLookHint_petal",
+  band: "studio.chromeLookHint_band",
 };
 const SCREEN_NAMES: Record<SystemScreenKey, DashKey> = {
   account: "studio.chromeScreen_account",

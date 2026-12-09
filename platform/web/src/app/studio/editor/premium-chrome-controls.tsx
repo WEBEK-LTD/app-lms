@@ -34,6 +34,7 @@ const LOOK_NAMES: Record<SystemLook, DashKey> = {
   photo: "studio.chromeLook_photo",
   brand: "studio.chromeLook_brand",
   petal: "studio.chromeLook_petal",
+  band: "studio.chromeLook_band",
 };
 
 export function HeaderStyleControls({ header, onChange, lang, defaultLang }: { header: StudioHeader; onChange: (patch: Partial<StudioHeader>) => void; lang: LanguageCode; defaultLang: LanguageCode }) {

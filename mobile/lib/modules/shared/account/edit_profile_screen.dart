@@ -9,6 +9,9 @@ import '../../../core/theme/palette.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/common.dart';
 import 'account_scaffold.dart';
+import 'sign_out.dart';
+import '../../../core/gate/app_gate.dart';
+import '../../../core/theme/app_icons.dart';
 import '../../../core/l10n/l10n.dart';
 
 /// Edit name, email and city (`PATCH /me`). The phone number is the sign-in
@@ -70,6 +73,13 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   Widget build(BuildContext context) {
     final p = context.palette;
     final phone = ref.watch(authControllerProvider).user?.phone ?? '';
+    final screens = ref.watch(appConfigProvider).screens;
+    final deleteHere =
+        screens?.settings != null &&
+        (screens?.accountMenu?.items.any(
+              (i) => i.key == 'edit_profile' && !i.hidden,
+            ) ??
+            false);
     InputDecoration deco(String hint) => InputDecoration(hintText: hint);
     Widget label(String text) => Padding(
       padding: const EdgeInsets.only(bottom: 8, top: 16),
@@ -139,6 +149,23 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
               context.l10n.mobileNumberLocked,
               style: TextStyle(fontSize: 13, color: p.textSecondary),
             ),
+            // 258 C With Settings as cards and Edit profile in the menu,
+            // Delete account is here (the stores ask for it in the app).
+            if (deleteHere) ...[
+              const SizedBox(height: 32),
+              OutlinedButton.icon(
+                key: const ValueKey('account-delete'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: p.danger,
+                  backgroundColor: Colors.transparent,
+                  side: BorderSide(color: p.danger, width: 1.4),
+                  minimumSize: const Size.fromHeight(52),
+                ),
+                onPressed: () => confirmDeleteAccount(context, ref),
+                icon: AppIcon(AppIcons.delete, size: 20, color: p.danger),
+                label: Text(context.l10n.deleteAccount),
+              ),
+            ],
           ],
         ),
       ),

@@ -214,6 +214,13 @@ export function CourseScreensSection({
                       {t("studio.csLessonLedger")}
                     </label>
                   ) : null}
+                  {/* 258 C The player's picture with a large play button until it plays. */}
+                  {key === "lesson" ? (
+                    <label className="flex items-center gap-2 text-sm">
+                      <input type="checkbox" checked={saved.start === "poster"} onChange={(e) => patch("lesson", { start: e.target.checked ? "poster" : undefined })} data-course-option="lesson.start" />
+                      {t("studio.csLessonPoster")}
+                    </label>
+                  ) : null}
                   <fieldset className="m-0 flex flex-wrap gap-x-4 gap-y-2 border-0 p-0">
                     <legend className="mb-1.5 text-sm font-bold">{t("studio.csShows")}</legend>
                     {PARTS[key].map((p) => (

@@ -20,6 +20,7 @@ export interface AuthWords {
   createYourAccount: string;
   fullName: string;
   createAccount: string;
+  forgotPassword: string;
 }
 
 const EN: AuthWords = {
@@ -37,6 +38,7 @@ const EN: AuthWords = {
   createYourAccount: "Create your account",
   fullName: "Full name",
   createAccount: "Create account",
+  forgotPassword: "Forgot your password?",
 };
 
 const AR: AuthWords = {
@@ -54,6 +56,7 @@ const AR: AuthWords = {
   createYourAccount: "أنشئ حسابك",
   fullName: "الاسم الكامل",
   createAccount: "إنشاء الحساب",
+  forgotPassword: "هل نسيت كلمة المرور؟",
 };
 
 const TR: AuthWords = {
@@ -71,6 +74,7 @@ const TR: AuthWords = {
   createYourAccount: "Hesabınızı oluşturun",
   fullName: "Ad soyad",
   createAccount: "Hesap oluştur",
+  forgotPassword: "Şifrenizi mi unuttunuz?",
 };
 
 /** The words in an app language (its base language), English for the others. */

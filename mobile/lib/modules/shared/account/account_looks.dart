@@ -22,7 +22,11 @@ class AccountLookEntry {
     this.value,
     this.tileKey,
     this.required = false,
+    this.section,
   });
+
+  /// 258 C The heading of the group this entry starts; null, none.
+  final String? section;
 
   /// The app's key for it (`orders`, `points`, …), or `link`.
   final String key;
@@ -1138,4 +1142,144 @@ class _Ring extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// 258 C The owner's entries in groups: each entry with a heading starts
+/// one; the entries before the first heading go under [fallback].
+List<({String title, List<AccountLookEntry> entries})> accountGroups(
+  List<AccountLookEntry> entries,
+  String fallback,
+) {
+  final groups = <({String title, List<AccountLookEntry> entries})>[];
+  for (final e in entries) {
+    if (e.section != null || groups.isEmpty) {
+      groups.add((title: e.section ?? fallback, entries: <AccountLookEntry>[]));
+    }
+    groups.last.entries.add(e);
+  }
+  return groups;
+}
+
+/// 258 C A group of the account menu on tiles (`account_menu.list` `tiles`,
+/// Bedo Pro's): its heading in small spaced capitals, then a card whose
+/// rows carry their icon on a soft tile in the link colour.
+class TiledAccountGroup extends StatelessWidget {
+  const TiledAccountGroup({
+    super.key,
+    required this.title,
+    required this.entries,
+  });
+
+  final String title;
+  final List<AccountLookEntry> entries;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsetsDirectional.only(start: 4, bottom: 12),
+          child: Semantics(
+            header: true,
+            child: Text(
+              arabic ? title : title.toUpperCase(),
+              key: const ValueKey('account-group-heading'),
+              style: arabic
+                  ? TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                      color: p.textSecondary,
+                    )
+                  : TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1.6,
+                      color: p.textSecondary,
+                    ),
+            ),
+          ),
+        ),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            color: p.surface,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: p.border),
+          ),
+          child: Column(
+            children: [
+              for (final (i, e) in entries.indexed) ...[
+                if (i > 0)
+                  Divider(
+                    height: 1,
+                    thickness: 1,
+                    indent: 62,
+                    color: p.divider,
+                  ),
+                _TiledRow(entry: e),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _TiledRow extends StatelessWidget {
+  const _TiledRow({required this.entry});
+
+  final AccountLookEntry entry;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Semantics(
+      button: true,
+      child: InkWell(
+        key: entry.widgetKey,
+        onTap: entry.onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+          child: Row(
+            children: [
+              Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                  color: p.link.withValues(alpha: p.isDark ? 0.18 : 0.1),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                alignment: Alignment.center,
+                child: AppIcon(entry.icon, size: 19, color: p.link),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  entry.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: p.text,
+                  ),
+                ),
+              ),
+              if (entry.value != null) ...[
+                Text(
+                  entry.value!,
+                  style: TextStyle(fontSize: 13, color: p.textSecondary),
+                ),
+                const SizedBox(width: 4),
+              ],
+              AppIcon(AppIcons.forward, size: 20, color: p.textTertiary),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }

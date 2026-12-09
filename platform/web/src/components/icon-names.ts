@@ -362,6 +362,9 @@ export const ICON_NAMES = [
   "nightlife",
   "wb_twilight",
   "format_list_bulleted",
+  // 258 C
+  "contrast",
+  "shield_lock",
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

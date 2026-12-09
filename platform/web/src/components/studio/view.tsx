@@ -1,5 +1,6 @@
 "use client";
 
+import { isRtl } from "@/lib/i18n/locales";
 import { withDashboardStories } from "@/lib/stories/canvas";
 import { shownSlide, storiesSlider } from "@/lib/studio/slides";
 import { COMMERCE_WORDS_EN, CouponCanvas, FlashSaleCanvas, type CommerceWords } from "./commerce";
@@ -276,7 +277,7 @@ export function StudioView(givenProps: ViewProps) {
   const props = body === listed.page.body ? listed : { ...listed, page: { ...listed.page, body } };
   const { page, dark, look } = props;
   const bg = (dark ? (page.dark_background ?? page.background) : page.background) ?? (dark ? "#14121F" : "#FBF8F2");
-  const rtl = props.lang === "ar";
+  const rtl = isRtl(props.lang);
   const showTabs = page.show_tabs !== false && look.tabs.length > 0;
   // 128.10 Under a transparent header a page starting with anything but a cover starts below the status bar, as the app draws it.
   // 130.20 A premium style is drawn in the page's flow, whatever its type.
@@ -357,7 +358,7 @@ function Header(props: ViewProps & { header: StudioHeader; under?: { scrolled: b
         accent={look.accent ?? null}
         logoUrl={logo}
         dark={dark}
-        rtl={props.lang === "ar"}
+        rtl={isRtl(props.lang)}
         searchWord={props.words.search}
         back={header.type === "title"}
         selected={selected}
@@ -746,7 +747,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
   // 107.2 A hidden element shows only in the editor, faded.
   if (node.hidden && !editing) return null;
   const overlay = node.overlay ? tint(node.overlay.color, node.overlay.opacity) : null;
-  const scrim = node.scrim ? scrimCss(node.scrim, lang === "ar") : null;
+  const scrim = node.scrim ? scrimCss(node.scrim, isRtl(lang)) : null;
   const decoration = [node.font?.underline ? "underline" : "", node.font?.strike ? "line-through" : ""].filter(Boolean).join(" ");
   const background = (dark ? (node.dark_background ?? node.background) : node.background) ?? undefined;
   const color = (dark ? (node.dark_color ?? node.color) : node.color) ?? undefined;
@@ -802,7 +803,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
     // 129.20 The bar stays at the foot of the page while it scrolls, above the tabs.
     if (node.type === "cta_bar") Object.assign(style, { position: "sticky", bottom: 0, zIndex: 3 });
   }
-  if (node.surface) Object.assign(style, surfaceStyle(node.surface, dark, typeof style.background === "string" ? style.background : undefined, lang === "ar"));
+  if (node.surface) Object.assign(style, surfaceStyle(node.surface, dark, typeof style.background === "string" ? style.background : undefined, isRtl(lang)));
   // ——— end 129.11–129.20 ———
   if (parentDir === "stack") {
     // 124.6 As the app's layers: after the first, an element filling the height fills the layer; any other is as tall as
@@ -821,7 +822,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
   // 112.4 A spot on a picture: the point at the same share of it sits there, as the app's alignment does.
   if (parentDir === "stack" && node.place) {
     const { x, y } = node.place;
-    Object.assign(style, { position: "absolute", insetInlineStart: `${x}%`, top: `${y}%`, transform: `translate(${lang === "ar" ? x : -x}%, ${-y}%)${node.rotation ? ` rotate(${node.rotation}deg)` : ""}`, zIndex: 1 });
+    Object.assign(style, { position: "absolute", insetInlineStart: `${x}%`, top: `${y}%`, transform: `translate(${isRtl(lang) ? x : -x}%, ${-y}%)${node.rotation ? ` rotate(${node.rotation}deg)` : ""}`, zIndex: 1 });
   }
   if (parentDir === "slider") Object.assign(style, { scrollSnapAlign: "start", flex: "0 0 auto" });
   // 112.4 A slider's height (or shape) is its slides'; the dots go under them.
@@ -869,7 +870,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
       {content}
       {selected && editing ? (
         <>
-          <SelectionHandles id={node.id} rtl={lang === "ar"} onResize={node.id === props.page.body.id || locked ? undefined : editing.onResize} onAsk={sizedByHand(node) ? undefined : editing.onAskByHand} onAuto={editing.onAutoSize} />
+          <SelectionHandles id={node.id} rtl={isRtl(lang)} onResize={node.id === props.page.body.id || locked ? undefined : editing.onResize} onAsk={sizedByHand(node) ? undefined : editing.onAskByHand} onAuto={editing.onAutoSize} />
           <Tag text={editing.tagOf(node)} />
         </>
       ) : null}
@@ -957,7 +958,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         // 128.10 What it holds may be see-through on it (a frosted button).
         const inside = { ...p, inCover: true };
         const front = Children({ ...inside, node: { ...n, type: "column", children: hang ? kids.slice(0, -1) : kids } });
-        return <Cover node={n} dark={dark} rtl={lang === "ar"} lang={lang} front={front} last={hang ? <Node {...inside} node={hang} parentDir="column" /> : null} />;
+        return <Cover node={n} dark={dark} rtl={isRtl(lang)} lang={lang} front={front} last={hang ? <Node {...inside} node={hang} parentDir="column" /> : null} />;
       }
       // 128 The person's shipment or ride on its way, or the taxis near them, and a greeting: samples here.
       case "tracking":
@@ -971,16 +972,16 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         // 181 Each ring picked on its own in the editor (a locked element's are left alone).
         return <StoriesRow node={n} lang={lang} defaultLang={defaultLang} dark={dark} brand={look.brand} accent={look.accent} pick={editing?.onSelectPart && !locked ? (i) => editing.onSelectPart!(n.id, i) : undefined} picked={editing?.part?.id === n.id ? editing.part.index : null} />;
       case "marquee":
-        return <Marquee node={n} text={text} rtl={lang === "ar"} accent={look.accent} dark={dark} />;
+        return <Marquee node={n} text={text} rtl={isRtl(lang)} accent={look.accent} dark={dark} />;
       case "before_after":
         return <BeforeAfter node={n} lang={lang} defaultLang={defaultLang} dark={dark} words={p.words} />;
       case "segments":
-        return <Segments node={n} dark={dark} rtl={lang === "ar"} />;
+        return <Segments node={n} dark={dark} rtl={isRtl(lang)} />;
       case "gallery":
         return <GalleryGrid node={n} lang={lang} defaultLang={defaultLang} dark={dark} words={p.words} />;
       case "video_hero":
       case "parallax_banner":
-        return <MediaBanner node={n} dark={dark} rtl={lang === "ar"} front={Children({ ...p, node: { ...n, type: "column" } })} />;
+        return <MediaBanner node={n} dark={dark} rtl={isRtl(lang)} front={Children({ ...p, node: { ...n, type: "column" } })} />;
       // 129.11–129.20 The premium elements; a profile card's own elements under the person.
       case "testimonials":
       case "pricing":
@@ -1012,7 +1013,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         return (
           <span style={{ display: "flex", alignItems: "center", justifyContent: n.text_align === "start" ? "flex-start" : n.text_align === "end" ? "flex-end" : "center", gap: 8, height: "100%", flexDirection: n.icon_position === "start" ? "row" : "row-reverse", minHeight: 40, paddingInline: n.padding ? 0 : 16 }}>
             {n.icon ? (
-              <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: n.icon_size ?? 20, ...mirrored(n.icon, lang === "ar") }}>
+              <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: n.icon_size ?? 20, ...mirrored(n.icon, isRtl(lang)) }}>
                 {n.icon}
               </span>
             ) : null}
@@ -1021,7 +1022,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
         );
       case "icon":
         return (
-          <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: n.icon_size ?? 24, display: "block", ...(n.mirror && lang === "ar" ? { transform: "scaleX(-1)" } : mirrored(n.icon, lang === "ar")) }}>
+          <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: n.icon_size ?? 24, display: "block", ...(n.mirror && isRtl(lang) ? { transform: "scaleX(-1)" } : mirrored(n.icon, isRtl(lang))) }}>
             {n.icon}
           </span>
         );
@@ -1238,12 +1239,12 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
           {editing && labels && count > 1 ? (
             <span data-studio-slide-nav="" style={{ position: "absolute", insetInline: 8, top: "50%", transform: "translateY(-50%)", display: "flex", justifyContent: "space-between", pointerEvents: "none", zIndex: 4 }}>
               <button type="button" aria-label={labels.previous} title={labels.previous} onClick={go(open - 1)} style={round}>
-                <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: 22, transform: lang === "ar" ? "scaleX(-1)" : undefined }}>
+                <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: 22, transform: isRtl(lang) ? "scaleX(-1)" : undefined }}>
                   chevron_left
                 </span>
               </button>
               <button type="button" aria-label={labels.next} title={labels.next} onClick={go(open + 1)} style={round}>
-                <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: 22, transform: lang === "ar" ? "scaleX(-1)" : undefined }}>
+                <span className="material-symbols-rounded" aria-hidden="true" style={{ fontSize: 22, transform: isRtl(lang) ? "scaleX(-1)" : undefined }}>
                   chevron_right
                 </span>
               </button>
@@ -1279,7 +1280,7 @@ function Node(props: ViewProps & { node: StudioNode; parentDir: Dir; inStack?: I
             // 129.1 At the top or the foot, as far from it as the owner set, in their colour.
             <span data-studio-indicator="progress" aria-hidden="true" style={{ position: "absolute", insetInline: 16, ...edge(n.indicator_look), display: "flex", gap: 4 }}>
               {Array.from({ length: count }, (_, i) => (
-                <span key={i} style={{ flex: "1 1 0", height: 3, borderRadius: 2, background: i < open ? (n.indicator_look?.color ?? "#FFFFFF") : i === open ? `linear-gradient(${lang === "ar" ? 270 : 90}deg, ${n.indicator_look?.color ?? "#FFFFFF"} 55%, rgba(255,255,255,0.45) 55%)` : "rgba(255,255,255,0.45)" }} />
+                <span key={i} style={{ flex: "1 1 0", height: 3, borderRadius: 2, background: i < open ? (n.indicator_look?.color ?? "#FFFFFF") : i === open ? `linear-gradient(${isRtl(lang) ? 270 : 90}deg, ${n.indicator_look?.color ?? "#FFFFFF"} 55%, rgba(255,255,255,0.45) 55%)` : "rgba(255,255,255,0.45)" }} />
               ))}
             </span>
           ) : null}
@@ -1412,7 +1413,7 @@ function CardOf(props: ViewProps & { node: StudioNode; entry: { id: string; titl
                     ? (entry.line ?? "")
                   : node.bind === "enrolled"
                     ? entry.enrolled
-                      ? props.lang === "ar"
+                      ? isRtl(props.lang)
                         ? "مسجّل"
                         : props.lang === "tr"
                           ? "Kayıtlı"
@@ -1502,6 +1503,8 @@ function ScreenPart(props: ViewProps) {
             title={tabLabel}
             hidesTitle={Boolean(page.header)}
             top={page.header || page.body.children?.length || props.editing ? 0 : 30}
+            settingsLook={part.drawing.settings ?? null}
+            grouped={part.drawing.grouped ?? false}
           />
         ) : part.drawing.screen === "checkout" ? (
           // 131.25 The store's checkout in the gift look (gift-checkout.tsx), drawn with a sample order.

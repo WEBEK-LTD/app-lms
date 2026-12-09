@@ -16,6 +16,7 @@ ChromeHeaderStyle chromeStyleOf(SystemLook look) => switch (look) {
   SystemLook.photo => ChromeHeaderStyle.photo,
   SystemLook.brand => ChromeHeaderStyle.brand,
   SystemLook.petal => ChromeHeaderStyle.petal,
+  SystemLook.band => ChromeHeaderStyle.band,
 };
 
 /// 130.21 The photo of the photo look: the system look's own, else the

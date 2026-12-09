@@ -1496,6 +1496,10 @@ class Tutor_Adapter implements Lms_Adapter, Store_Enrolment, Woo_Course_Products
 	 * @return string|null
 	 */
 	private static function short_line( WP_Post $post ) {
+		// A course behind a password keeps its excerpt to itself.
+		if ( '' !== (string) $post->post_password ) {
+			return null;
+		}
 		$line = trim( html_entity_decode( wp_strip_all_tags( (string) $post->post_excerpt ), ENT_QUOTES, 'UTF-8' ) );
 		if ( '' === $line ) {
 			return null;

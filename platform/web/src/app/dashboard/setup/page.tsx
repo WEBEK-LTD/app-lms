@@ -457,6 +457,8 @@ async function brandingDesigns(store: DataStore, app: App, { t, lang }: Awaited<
       return {
         id: projectDesignId(template.id),
         name,
+        // 258 Its main colour, put in the colour field when it is chosen.
+        primary: template.project?.primary ?? null,
         description: t(`studio.tplText_${template.id}` as DashKey),
         ...(src ? { picture: { src, alt: t("studio.tplPicture", { name }) } } : {}),
         layout: await projectTemplateLayout(store, app, template, now, words),
@@ -468,6 +470,7 @@ async function brandingDesigns(store: DataStore, app: App, { t, lang }: Awaited<
     current: record.draft,
     design: chosenProjectDesign(app) ?? (chosen && (await designFitsApp(store, chosen, app)) ? chosen.id : null),
     // 99.2 An app with pages of its own can take a design's look only.
-    established: record.published !== null || app.design != null,
+    // 258 Or a regular app's draft with Studio pages of its own (a demo's), not yet published. A Studio project starts with Studio pages.
+    established: record.published !== null || app.design != null || (!isStudioProject(app) && record.draft.pages.some((page) => page.studio)),
   };
 }

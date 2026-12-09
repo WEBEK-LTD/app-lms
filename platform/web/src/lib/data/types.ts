@@ -454,6 +454,13 @@ export interface HostedSettings {
   passwordSignIn?: PasswordSignInSettings | null;
   /** 118.3 Yallapp Studio: the sign-in screen's look and the account menu (lib/studio/screens.ts). */
   studioScreens?: StudioScreens | null;
+  /**
+   * 258 A template for the whole project taken on the Branding step: its
+   * screens wait here for the next publish (lib/pages/layout.ts
+   * publishLayout), and go with a discarded draft. The app is served
+   * `studioScreens` meanwhile.
+   */
+  studioScreensPending?: StudioScreens | null;
   /** 127 The app was started from one of our demos (/start): the editor's "Your first steps", until they are done or hidden. */
   firstSteps?: FirstSteps | null;
   /** 18 The owner's own WhatsApp number on WABEK, for this app's phone codes; Yallapp's sender when missing. */

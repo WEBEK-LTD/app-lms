@@ -13021,11 +13021,52 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sheetLength => 'Süre';
 
   @override
+  String get sheetLessons => 'Ders';
+
+  @override
   String get sheetRating => 'Puan';
+
+  @override
+  String get ledgerCertificates => 'Sertifikalar';
 
   @override
   String get ledgerInThisLesson => 'Bu derste';
 
   @override
   String get ledgerMarkDone => 'Tamamlandı olarak işaretle';
+
+  @override
+  String get notesNew => 'Yeni';
+
+  @override
+  String get notesEarlier => 'Daha önce';
+
+  @override
+  String get settingsAuto => 'Otomatik';
+
+  @override
+  String get searchRecent => 'Son aramalar';
+
+  @override
+  String get searchTry => 'Dene';
+
+  @override
+  String get searchClear => 'Aramayı temizle';
+
+  @override
+  String get searchNothing => 'Bir şey bulunamadı';
+
+  @override
+  String get searchNothingLine => 'Başka bir kelime ya da konu dene.';
+
+  @override
+  String searchResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kurs',
+      one: '1 kurs',
+    );
+    return '$_temp0';
+  }
 }

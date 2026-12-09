@@ -4964,15 +4964,70 @@ export const APP_STRING_NOTES: Record<string, { en?: string; ar: string; tr: str
     ar: "في ورقة صفحة الكورس: العنوان تحت مدة الكورس.",
     tr: "Kurs sayfasının sayfasında: kursun süresinin altındaki etiket.",
   },
+  "258 B The course page's sheet: the label under its number of lessons.": {
+    en: "On the course page's sheet: the label under the course's number of lessons.",
+    ar: "في ورقة صفحة الكورس: العنوان تحت عدد دروس الكورس.",
+    tr: "Kurs sayfasının sayfasında: kursun ders sayısının altındaki etiket.",
+  },
   "258 B The course page's sheet: the label under its rating.": {
     en: "On the course page's sheet: the label under the course's rating.",
     ar: "في ورقة صفحة الكورس: العنوان تحت تقييم الكورس.",
     tr: "Kurs sayfasının sayfasında: kursun puanının altındaki etiket.",
   },
+  "258 C The ledger account top: the tile with how many certificates the student has.": {
+    en: "On the ledger account top: the tile with how many certificates the student has.",
+    ar: "في أعلى الحساب (ledger): المربع اللي فيه عدد شهادات الطالب.",
+    tr: "Defter hesap üst kısmında: öğrencinin sertifika sayısını gösteren kutu.",
+  },
   "258 B The ledger lesson: the small line over the lesson's name.": {
     en: "On the ledger lesson: the small line over the lesson's name.",
     ar: "في درس الدفتر: السطر الصغير فوق اسم الدرس.",
     tr: "Defter dersinde: dersin adının üstündeki küçük satır.",
+  },
+  "258 C The grouped notifications' heading over the unread ones.": {
+    en: "On the notifications in groups: the heading over the new ones.",
+    ar: "في الإشعارات المجمّعة: العنوان فوق الإشعارات الجديدة.",
+    tr: "Gruplanmış bildirimlerde: yenilerin üstündeki başlık.",
+  },
+  "258 C The grouped notifications' heading over the read ones.": {
+    en: "On the notifications in groups: the heading over the ones already seen.",
+    ar: "في الإشعارات المجمّعة: العنوان فوق الإشعارات اللي اتشافت.",
+    tr: "Gruplanmış bildirimlerde: daha önce görülenlerin üstündeki başlık.",
+  },
+  "258 C Settings' cards: the look that follows the phone.": {
+    en: "On Settings as cards: the look that follows the phone's light or dark.",
+    ar: "في الإعدادات ككروت: المظهر اللي بيمشي مع فاتح أو داكن الموبايل.",
+    tr: "Kart olarak ayarlarda: telefonun açık ya da koyu görünümünü izleyen görünüm.",
+  },
+  "258 C The search page: what the student searched lately.": {
+    en: "On the search page: the heading over what the student searched lately.",
+    ar: "في صفحة البحث: العنوان فوق اللي الطالب بحث عنه قريب.",
+    tr: "Arama sayfasında: öğrencinin son aramalarının üstündeki başlık.",
+  },
+  "258 C The search page: the owner's words to try.": {
+    en: "On the search page: the heading over your words to try.",
+    ar: "في صفحة البحث: العنوان فوق كلماتك اللي يجربها الطالب.",
+    tr: "Arama sayfasında: denenecek kelimelerinin üstündeki başlık.",
+  },
+  "258 C The search page: empties the line.": {
+    en: "On the search page: the button that empties the search line.",
+    ar: "في صفحة البحث: الزرار اللي بيفضّي سطر البحث.",
+    tr: "Arama sayfasında: arama satırını boşaltan düğme.",
+  },
+  "258 C The search page with no course found.": {
+    en: "On the search page, when no course is found: the title.",
+    ar: "في صفحة البحث لما مفيش كورس: العنوان.",
+    tr: "Arama sayfasında hiç kurs bulunamadığında: başlık.",
+  },
+  "258 C The search page with no course found: the line under it.": {
+    en: "On the search page, when no course is found: the line under the title.",
+    ar: "في صفحة البحث لما مفيش كورس: السطر تحت العنوان.",
+    tr: "Arama sayfasında hiç kurs bulunamadığında: başlığın altındaki satır.",
+  },
+  "258 C The search page: how many courses were found.": {
+    en: "On the search page: how many courses were found.",
+    ar: "في صفحة البحث: عدد الكورسات اللي اتلقت.",
+    tr: "Arama sayfasında: bulunan kurs sayısı.",
   },
   "258 B The ledger lesson: the outlined button that marks the lesson done.": {
     en: "On the ledger lesson: the outlined button that marks the lesson done.",

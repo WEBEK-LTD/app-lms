@@ -18,16 +18,18 @@ defined( 'ABSPATH' ) || exit;
 class Studio_Screens {
 
 	const SIGN_IN_STYLES = array( 'classic', 'photo', 'card', 'minimal', 'premium', 'band' );
-	const HEADERS        = array( 'plain', 'card', 'cover', 'tiles', 'night', 'academy' );
+	const HEADERS        = array( 'plain', 'card', 'cover', 'tiles', 'night', 'academy', 'ledger' );
 	const LOOKS          = array(
-		'catalog'    => 'explore',
-		'my_courses' => 'premium',
-		'lesson'     => 'premium',
-		'code'       => 'premium',
-		'cart'       => 'premium',
+		'catalog'       => 'explore',
+		'my_courses'    => 'premium',
+		'lesson'        => 'premium',
+		'code'          => 'premium',
+		'cart'          => 'premium',
+		// 258 C The notifications under New and Earlier.
+		'notifications' => 'grouped',
 	);
 	// 130.21 The system screens' premium looks and the screens they apply to.
-	const SYSTEM_LOOKS = array( 'large', 'glass', 'photo', 'brand', 'petal' );
+	const SYSTEM_LOOKS = array( 'large', 'glass', 'photo', 'brand', 'petal', 'band' );
 	// 131.25 The store's checkout looks.
 	const CHECKOUT_LOOKS = array( 'gift' );
 	const SYSTEM_SCREENS = array( 'account', 'settings', 'notifications', 'language', 'edit_profile', 'help', 'lists', 'sign_in', 'code', 'states' );
@@ -48,6 +50,8 @@ class Studio_Screens {
 			'player'   => array( 'cinema', 'framed' ),
 			'progress' => array( 'bar', 'segments', 'ring' ),
 			'layout'   => array( 'ledger' ),
+			// 258 C The picture with a large play button until it plays.
+			'start'    => array( 'poster' ),
 		),
 		'my_courses' => array(
 			'layout'   => array( 'grid', 'list' ),
@@ -68,7 +72,9 @@ class Studio_Screens {
 		'monogram'  => 'ring',
 		'crest'     => 'bar',
 	);
-	const ITEMS          = array( 'orders', 'points', 'certificates', 'memberships', 'quiz_results', 'live_classes', 'learning_paths', 'achievements', 'wishlist', 'downloads', 'my_courses', 'restaurant', 'teachers', 'teacher', 'teach', 'shipments', 'food_orders', 'rides', 'chat', 'notifications', 'settings', 'help', 'privacy', 'terms', 'link' );
+	const ITEMS          = array( 'orders', 'points', 'certificates', 'memberships', 'quiz_results', 'live_classes', 'learning_paths', 'achievements', 'wishlist', 'downloads', 'my_courses', 'restaurant', 'teachers', 'teacher', 'teach', 'shipments', 'food_orders', 'rides', 'chat', 'notifications', 'edit_profile', 'password', 'devices', 'language', 'appearance', 'settings', 'help', 'privacy', 'terms', 'link' );
+	// 258 C The alerts Settings' cards show.
+	const ALERTS = array( 'new_lessons', 'announcements', 'daily_reminder' );
 
 	/**
 	 * The screens from a license status, or null without any.
@@ -137,7 +143,52 @@ class Studio_Screens {
 		if ( $checkout ) {
 			$out['checkout'] = $checkout;
 		}
+		// 258 C Settings as picture cards, and the academy's search on a page of its own.
+		$settings = is_array( $raw['settings'] ?? null ) ? self::settings( $raw['settings'] ) : null;
+		if ( $settings ) {
+			$out['settings'] = $settings;
+		}
+		if ( is_array( $raw['search'] ?? null ) ) {
+			$words = array();
+			foreach ( is_array( $raw['search']['suggestions'] ?? null ) ? $raw['search']['suggestions'] : array() as $word ) {
+				$word = self::texts( $word, 40 );
+				if ( is_array( $word ) && count( $words ) < 8 ) {
+					$words[] = $word;
+				}
+			}
+			$out['search'] = array( 'suggestions' => $words );
+		}
 		return $out ? $out : null;
+	}
+
+	/**
+	 * 258 C Settings' cards: the alerts in the owner's order with their names and lines.
+	 *
+	 * @param array $raw The platform's.
+	 * @return array|null
+	 */
+	private static function settings( array $raw ) {
+		if ( 'cards' !== ( $raw['look'] ?? null ) ) {
+			return null;
+		}
+		$alerts = array();
+		$seen   = array();
+		foreach ( is_array( $raw['alerts'] ?? null ) ? $raw['alerts'] : array() as $alert ) {
+			if ( ! is_array( $alert ) || ! in_array( $alert['key'] ?? null, self::ALERTS, true ) || isset( $seen[ $alert['key'] ] ) ) {
+				continue;
+			}
+			$seen[ $alert['key'] ] = true;
+			$alerts[]              = array(
+				'key'    => $alert['key'],
+				'hidden' => true === ( $alert['hidden'] ?? false ),
+				'title'  => self::texts( $alert['title'] ?? null, 40 ),
+				'line'   => self::texts( $alert['line'] ?? null, 80 ),
+			);
+		}
+		return array(
+			'look'   => 'cards',
+			'alerts' => $alerts,
+		);
 	}
 
 	/**
@@ -438,6 +489,11 @@ class Studio_Screens {
 					continue;
 				}
 			}
+			// 258 C A heading that starts a group here.
+			$section = self::texts( $item['section'] ?? null, 40 );
+			if ( is_array( $section ) ) {
+				$entry['section'] = $section;
+			}
 			$items[] = $entry;
 		}
 		$menu = array(
@@ -446,6 +502,10 @@ class Studio_Screens {
 		);
 		if ( isset( $raw['accent'] ) && is_string( $raw['accent'] ) && preg_match( '/^#[0-9A-Fa-f]{6}$/', $raw['accent'] ) ) {
 			$menu['accent'] = strtoupper( $raw['accent'] );
+		}
+		// 258 C The icons on tiles.
+		if ( 'tiles' === ( $raw['list'] ?? null ) ) {
+			$menu['list'] = 'tiles';
 		}
 		return $menu;
 	}

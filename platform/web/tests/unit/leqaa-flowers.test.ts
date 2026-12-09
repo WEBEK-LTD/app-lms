@@ -294,13 +294,14 @@ describe("131.21–131.27 the flower shop's signature chrome, for every app", ()
     // 258 Bedo Pro's masthead and ledger after it, and its title band.
     expect(STUDIO_HEADER_STYLES.slice(-3)).toEqual(["petal", "masthead", "band"]);
     expect(TAB_BAR_DESIGNS.slice(-2)).toEqual(["petal", "ledger"]);
-    expect(SYSTEM_LOOKS.at(-1)).toBe("petal");
+    // 258 C Bedo Pro's title band after it.
+    expect(SYSTEM_LOOKS.slice(-2)).toEqual(["petal", "band"]);
     expect(LOOK_HEADER.petal).toBe("petal");
     expect(CHECKOUT_LOOKS).toEqual(["gift"]);
     const contract = readFileSync(join(ROOT, "../../docs/api/openapi.yaml"), "utf8");
     expect(contract).toContain("enum: [large, glass, photo, brand, search, petal, masthead, band]");
     expect(contract).toContain("float, dock, petal, ledger]");
-    expect(contract).toContain("look: { type: string, enum: [large, glass, photo, brand, petal] }");
+    expect(contract).toContain("look: { type: string, enum: [large, glass, photo, brand, petal, band]");
     // One CheckoutLook schema for both sides: the commerce side's fields, and the premium look by day and by night.
     expect(contract).toContain('look: { type: string, enum: [gift], description: "131.25 The premium gift checkout in five steps; it implies `mode: gift`." }');
     expect(contract).toContain("dark_accent: { type: [string, 'null']");

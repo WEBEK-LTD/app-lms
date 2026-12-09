@@ -92,6 +92,15 @@ void main() {
     );
   });
 
+  test('258 C the ledger account top and the band system look', () {
+    final screens = StudioScreens.fromJson({
+      'account_menu': {'header': 'ledger', 'items': <Object>[]},
+      'system': {'look': 'band'},
+    })!;
+    expect(screens.accountMenu?.header, AccountMenuHeader.ledger);
+    expect(screens.system?.look, SystemLook.band);
+  });
+
   test("a list's entry: its part, whether enrolled, its line; binds", () {
     final item = PageItem.fromJson({
       'source': 'courses',

@@ -33,6 +33,13 @@ class _SheetMyCoursesState extends ConsumerState<SheetMyCourses> {
   late bool _completed = widget.completed;
 
   @override
+  void didUpdateWidget(SheetMyCourses old) {
+    super.didUpdateWidget(old);
+    // Opened again on the other list (a link to it): that one shows.
+    if (old.completed != widget.completed) _completed = widget.completed;
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     // 258 B The course looks' own words for the two.

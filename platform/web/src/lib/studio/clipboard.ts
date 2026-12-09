@@ -97,6 +97,18 @@ export function forPaste(copied: StudioNode, ctx: PasteContext): StudioNode {
       if (ctx.categorySources[0]) out.source = ctx.categorySources[0];
       else delete out.source;
     }
+    // 258 And the taps of its entries, photos and stories.
+    const withActions = <T extends { action?: Action | null }>(list: T[] | undefined): T[] | undefined =>
+      list?.map((one) => {
+        const kept = keptAction(one.action, ctx);
+        if (kept !== undefined) return one;
+        const { action: _gone, ...rest } = one;
+        void _gone;
+        return rest as T;
+      });
+    if (node.entries) out.entries = withActions(node.entries);
+    if (node.images) out.images = withActions(node.images);
+    if (node.slides) out.slides = withActions(node.slides);
     if (node.children) out.children = node.children.map(fit);
     if (node.card) out.card = fit(node.card);
     return out;

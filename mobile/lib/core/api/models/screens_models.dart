@@ -109,7 +109,18 @@ class SignInLook {
 /// 123 `academy`: the premium academy's card with the student's courses,
 /// certificates and learning hours, and the dark mode, notifications and
 /// language at hand.
-enum AccountMenuHeader { plain, card, cover, tiles, night, academy }
+enum AccountMenuHeader {
+  plain,
+  card,
+  cover,
+  tiles,
+  night,
+  academy,
+
+  /// 258 C The card in the main colour with the initials, the academy's
+  /// name, the email and a pencil, two tiles under it (Bedo Pro's).
+  ledger,
+}
 
 class AccountMenuEntry {
   const AccountMenuEntry({
@@ -119,6 +130,7 @@ class AccountMenuEntry {
     this.icon,
     this.url,
     this.pageSlug,
+    this.section = const {},
   });
 
   factory AccountMenuEntry.fromJson(Json json) => AccountMenuEntry(
@@ -128,6 +140,7 @@ class AccountMenuEntry {
     icon: optString(json, 'icon'),
     url: optString(json, 'url'),
     pageSlug: optString(json, 'page_slug'),
+    section: _texts(json['section']),
   );
 
   /// One of the app's entries, or `link` (the owner's own).
@@ -138,6 +151,10 @@ class AccountMenuEntry {
   final String? url;
   final String? pageSlug;
 
+  /// 258 C A group's heading per language that starts at this entry; empty,
+  /// the entry stays in the group above.
+  final Map<String, String> section;
+
   bool get isLink => key == 'link';
 }
 
@@ -146,9 +163,11 @@ class AccountMenuDesign {
     this.header = AccountMenuHeader.plain,
     this.accent,
     this.items = const [],
+    this.tiles = false,
   });
 
   factory AccountMenuDesign.fromJson(Json json) => AccountMenuDesign(
+    tiles: optString(json, 'list') == 'tiles',
     header: AccountMenuHeader.values.firstWhere(
       (h) => h.name == optString(json, 'header'),
       orElse: () => AccountMenuHeader.plain,
@@ -165,6 +184,71 @@ class AccountMenuDesign {
   /// `night`: the membership card's colour; null: gold.
   final Color? accent;
   final List<AccountMenuEntry> items;
+
+  /// 258 C Each icon on a soft tile in the link colour, the groups' headings
+  /// in small spaced capitals (Bedo Pro's).
+  final bool tiles;
+}
+
+/// 258 C Settings as picture cards (`Config.screens.settings`): the
+/// languages and looks as cards, the alerts with the owner's names and lines.
+class SettingsCardsLook {
+  const SettingsCardsLook({this.alerts = const []});
+
+  static SettingsCardsLook? tryParse(Object? value) {
+    if (value is! Map<String, dynamic> || value['look'] != 'cards') {
+      return null;
+    }
+    return SettingsCardsLook(
+      alerts: [
+        for (final a in value['alerts'] is List ? value['alerts'] as List : [])
+          if (a is Map<String, dynamic> && optString(a, 'key') != null)
+            SettingsAlert(
+              key: optString(a, 'key')!,
+              hidden: a['hidden'] == true,
+              title: _texts(a['title']),
+              line: _texts(a['line']),
+            ),
+      ],
+    );
+  }
+
+  /// In the owner's order; an alert left out follows in the app's.
+  final List<SettingsAlert> alerts;
+}
+
+class SettingsAlert {
+  const SettingsAlert({
+    required this.key,
+    this.hidden = false,
+    this.title = const {},
+    this.line = const {},
+  });
+
+  /// `new_lessons`, `announcements` or `daily_reminder`.
+  final String key;
+  final bool hidden;
+  final Map<String, String> title;
+  final Map<String, String> line;
+}
+
+/// 258 C The academy's search on a page of its own (`Config.screens.search`),
+/// with words to try.
+class SearchPageLook {
+  const SearchPageLook({this.suggestions = const []});
+
+  static SearchPageLook? tryParse(Object? value) {
+    if (value is! Map<String, dynamic>) return null;
+    return SearchPageLook(
+      suggestions: [
+        for (final w
+            in value['suggestions'] is List ? value['suggestions'] as List : [])
+          if (_texts(w).isNotEmpty) _texts(w),
+      ],
+    );
+  }
+
+  final List<Map<String, String>> suggestions;
 }
 
 /// 122 How a course shows in the lists (the catalog, My courses, a
@@ -277,6 +361,8 @@ class StudioScreens {
     this.system,
     this.courses,
     this.checkout,
+    this.settings,
+    this.search,
   });
 
   static StudioScreens? fromJson(Object? value) {
@@ -311,8 +397,16 @@ class StudioScreens {
       system: SystemScreensLook.tryParse(value['system']),
       courses: CourseScreensLook.tryParse(value['courses']),
       checkout: CheckoutLook.tryParse(value['checkout']),
+      settings: SettingsCardsLook.tryParse(value['settings']),
+      search: SearchPageLook.tryParse(value['search']),
     );
   }
+
+  /// 258 C Settings as picture cards; null, the app's rows.
+  final SettingsCardsLook? settings;
+
+  /// 258 C The academy's search on its own page; null, the catalog's.
+  final SearchPageLook? search;
 
   /// 131 How the store checkout is drawn, and the gift checkout (131.25
   /// its premium five-step look too); null, the app's own.
@@ -357,7 +451,10 @@ enum ScreenLookKey {
   myCoursesSheet('my_courses', 'sheet'),
   lesson('lesson', 'premium'),
   code('code', 'premium'),
-  cart('cart', 'premium');
+  cart('cart', 'premium'),
+
+  /// 258 C The notifications under New and Earlier (every app).
+  notificationsGrouped('notifications', 'grouped');
 
   const ScreenLookKey(this.wire, this.look);
   final String wire;
@@ -375,7 +472,16 @@ Color? _hex(String? value) {
 
 /// 130.21 The premium looks of the system screens (`Config.screens.system`);
 /// 131.23 `petal`, Leqaa's, for every app.
-enum SystemLook { large, glass, photo, brand, petal }
+enum SystemLook {
+  large,
+  glass,
+  photo,
+  brand,
+  petal,
+
+  /// 258 C The title band (Bedo Pro's).
+  band,
+}
 
 /// 130.21 The system screens a look applies to.
 enum SystemScreen {

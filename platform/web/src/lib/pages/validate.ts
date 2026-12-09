@@ -1104,14 +1104,15 @@ function liveAccents(c: Checker, where: string, v: Record<string, unknown>): { a
 }
 
 /** 103R A Studio page on its own (an owner's own template): checked as in a layout of the app's. */
-export function parseStudioPage(value: unknown, app: Pick<App, "appType" | "backend" | "vertical">, languages: Languages): ParseResult<StudioPage> {
+export function parseStudioPage(value: unknown, app: Pick<App, "appType" | "backend" | "vertical">, languages: Languages, slugs: Iterable<string> = []): ParseResult<StudioPage> {
   const c = new Checker();
   const ctx: Context = {
     c,
     app,
     sources: itemSourcesFor(app),
     categorySources: categorySourcesFor(app),
-    slugs: new Set(),
+    // 258 The app's pages, for a tap that opens one of them.
+    slugs: new Set(slugs),
     languages,
     blockIssues: [],
   };
