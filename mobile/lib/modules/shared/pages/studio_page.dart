@@ -1907,13 +1907,17 @@ class StudioNodeView extends ConsumerWidget {
       case StudioNodeType.icon:
         // 128 Without its own colour, the colour of what holds it (the
         // dark ink of a white "Now" pill, by night too).
+        final symbol = symbolByName(node.icon);
         final glyph = AppIcon(
-          symbolByName(node.icon),
+          symbol,
           size: node.iconSize,
           color: color ?? _StudioInk.of(context) ?? p.text,
         );
-        // 258 Turned round right to left when the owner asks.
-        return node.mirror && Directionality.of(context) == TextDirection.rtl
+        // 258 Turned round right to left when the owner asks, unless it
+        // already turns itself.
+        return node.mirror &&
+                Directionality.of(context) == TextDirection.rtl &&
+                !AppIcon.turnsRightToLeft(symbol)
             ? Transform.flip(flipX: true, child: glyph)
             : glyph;
       case StudioNodeType.items:

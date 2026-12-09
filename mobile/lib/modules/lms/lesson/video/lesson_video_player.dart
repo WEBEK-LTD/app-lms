@@ -174,6 +174,10 @@ class _LessonVideoPlayerState extends ConsumerState<LessonVideoPlayer> {
         _controller = controller;
         _loading = false;
       });
+      // 258 The poster tapped before the video was ready: it plays now.
+      if (widget.posterStart && _started && !controller.value.isPlaying) {
+        unawaited(controller.play());
+      }
       _reloaded = false;
       await old?.dispose();
     } on Object catch (e) {

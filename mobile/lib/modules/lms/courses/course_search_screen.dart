@@ -7,6 +7,7 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../core/api/models/models.dart';
 import '../../../core/api/yallapp_api.dart';
+import '../../../core/auth/auth_controller.dart';
 import '../../../core/gate/app_gate.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/routing/paths.dart';
@@ -21,11 +22,14 @@ import 'sheet_catalog.dart' show sheetCaps, sheetKicker;
 /// 258 C What the student searched lately, kept on the phone (newest first,
 /// at most six).
 class RecentCourseSearches extends Notifier<List<String>> {
-  static const _key = 'courses.recent_searches';
+  static const _key = recentCourseSearchesKey;
 
   @override
-  List<String> build() =>
-      ref.watch(sharedPreferencesProvider).getStringList(_key) ?? const [];
+  List<String> build() {
+    // Read again after a sign-out, which clears them.
+    ref.watch(authControllerProvider.select((s) => s.isSignedIn));
+    return ref.watch(sharedPreferencesProvider).getStringList(_key) ?? const [];
+  }
 
   void add(String query) {
     final q = query.trim();

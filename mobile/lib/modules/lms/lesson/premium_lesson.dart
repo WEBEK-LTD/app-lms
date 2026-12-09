@@ -123,6 +123,7 @@ class _PremiumLessonBodyState extends ConsumerState<PremiumLessonBody> {
         completing: widget.completing,
         onComplete: widget.onComplete,
         look: widget.studio!,
+        signedIn: signedIn,
       );
     }
 
@@ -962,6 +963,7 @@ class _LedgerLesson extends StatelessWidget {
     required this.completing,
     required this.onComplete,
     required this.look,
+    required this.signedIn,
   });
 
   final Lesson lesson;
@@ -970,6 +972,9 @@ class _LedgerLesson extends StatelessWidget {
   final bool completing;
   final VoidCallback onComplete;
   final CourseScreensLook look;
+
+  /// Mark as done is for a signed-in student only.
+  final bool signedIn;
 
   @override
   Widget build(BuildContext context) {
@@ -1028,49 +1033,50 @@ class _LedgerLesson extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 20),
-              Semantics(
-                button: true,
-                checked: completed,
-                child: InkWell(
-                  key: const ValueKey('ledger-lesson-done'),
-                  borderRadius: BorderRadius.circular(14),
-                  onTap: completed || completing ? null : onComplete,
-                  child: Container(
-                    height: 52,
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    decoration: BoxDecoration(
-                      color: p.surface,
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: p.border, width: 1.4),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(
-                          completed
-                              ? Symbols.check_circle_rounded
-                              : Symbols.radio_button_unchecked_rounded,
-                          size: 22,
-                          fill: completed ? 1 : 0,
-                          color: completed ? p.link : p.textSecondary,
-                        ),
-                        const SizedBox(width: 12),
-                        Text(
-                          completed
-                              ? l10n.completed
-                              : (look.word('mark_done', language) ??
-                                    l10n.ledgerMarkDone),
-                          style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
-                            color: p.text,
+              if (signedIn) const SizedBox(height: 20),
+              if (signedIn)
+                Semantics(
+                  button: true,
+                  checked: completed,
+                  child: InkWell(
+                    key: const ValueKey('ledger-lesson-done'),
+                    borderRadius: BorderRadius.circular(14),
+                    onTap: completed || completing ? null : onComplete,
+                    child: Container(
+                      height: 52,
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      decoration: BoxDecoration(
+                        color: p.surface,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: p.border, width: 1.4),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            completed
+                                ? Symbols.check_circle_rounded
+                                : Symbols.radio_button_unchecked_rounded,
+                            size: 22,
+                            fill: completed ? 1 : 0,
+                            color: completed ? p.link : p.textSecondary,
                           ),
-                        ),
-                      ],
+                          const SizedBox(width: 12),
+                          Text(
+                            completed
+                                ? l10n.completed
+                                : (look.word('mark_done', language) ??
+                                      l10n.ledgerMarkDone),
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                              color: p.text,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
               if (hasText) ...[
                 const SizedBox(height: 24),
                 HtmlContent(

@@ -322,6 +322,11 @@ class AppIcon extends StatelessWidget {
     Symbols.send_rounded,
   ];
 
+  /// Whether the icon already points the other way right to left (its own
+  /// glyph, or [AppIcon] turning it): not to be turned again.
+  static bool turnsRightToLeft(IconData icon) =>
+      icon.matchTextDirection || _directional.contains(icon);
+
   @override
   Widget build(BuildContext context) {
     final glyph = Icon(

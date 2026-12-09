@@ -179,7 +179,8 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     );
   }
 
-  static final _usernamePattern = RegExp(r'^[a-zA-Z][a-zA-Z0-9._]{2,29}$');
+  // 258 As WordPress takes them: letters, numbers, spaces and - . _ @.
+  static final _usernamePattern = RegExp(r'^[a-zA-Z0-9 ._@-]{1,60}$');
 
   bool get _identifierValid => switch (_way) {
     PasswordWay.email => _emailPattern.hasMatch(_email.text.trim()),
@@ -725,11 +726,10 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
             : _byPassword || _passwordMode
             ? context.l10n.signIn
             : context.l10n.sendCode,
-        // Pointing onwards as the academy's app draws it, in Arabic too.
+        // Pointing onwards as the academy's app draws it; the arrow turns
+        // itself right to left.
         trailingIcon: style != SignInLookStyle.band
             ? null
-            : Directionality.of(context) == TextDirection.rtl
-            ? Symbols.arrow_back_rounded
             : Symbols.arrow_forward_rounded,
         loading: _sending,
         onPressed: _valid && !previewBlocked ? _submit : null,
@@ -2025,13 +2025,8 @@ class _BandBack extends StatelessWidget {
           color: const Color(0xFF061B30).withValues(alpha: 0.45),
           border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
         ),
-        child: Icon(
-          Directionality.of(context) == TextDirection.rtl
-              ? Symbols.arrow_forward_rounded
-              : Symbols.arrow_back_rounded,
-          size: 22,
-          color: Colors.white,
-        ),
+        // The arrow turns itself right to left.
+        child: Icon(Symbols.arrow_back_rounded, size: 22, color: Colors.white),
       ),
     ),
   );

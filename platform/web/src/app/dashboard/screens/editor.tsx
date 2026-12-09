@@ -215,6 +215,8 @@ export function ScreensEditor({
   // 132.6 With a system screens' look, sign-in (and the code, and a new account) follows it unless given its own; the account too.
   const signInChrome = systemLookFor(system, "sign_in");
   const accountChrome = systemLookFor(system, "account");
+  // 258 C Groups and tiles show under the plain, card and ledger tops (the others draw their own page).
+  const grouping = !accountChrome && (header === "plain" || header === "card" || header === "ledger");
   const pickSignInStyle = (style: SignInStyle) => {
     // A look with a photo takes the one the project had (the template's) when it has none of its own.
     setLook((l) => ({ ...l, style, image_url: style === "photo" || style === "card" || style === "premium" ? (l.image_url ?? lastPhoto) : l.image_url }));
@@ -575,7 +577,7 @@ export function ScreensEditor({
             </fieldset>
           ) : null}
           {/* 258 C The entries' icons on soft tiles, the groups' headings in small capitals. */}
-          <label className="flex items-start gap-2 text-sm">
+          <label className="flex items-start gap-2 text-sm" hidden={!grouping}>
             <input type="checkbox" data-menu-list="tiles" className="mt-1" checked={listTiles} onChange={(e) => setListTiles(e.target.checked)} />
             <span>
               <span className="font-semibold">{t("studio.menuListTiles")}</span>
@@ -624,7 +626,7 @@ export function ScreensEditor({
                         </label>
                       ))}
                       {/* 258 C A heading that starts a group at this entry. */}
-                      {languages.map((l) => (
+                      {(grouping ? languages : []).map((l) => (
                         <label key={`section-${l.code}`} className="flex flex-col gap-1 text-sm">
                           <span className="font-semibold">{t("studio.itemSectionIn", { language: l.name })}</span>
                           <input

@@ -66,7 +66,10 @@ class _MyCoursesScreenState extends ConsumerState<MyCoursesScreen> {
     final gate = ref.watch(appGateProvider);
     // 258 B The contact sheet's (Bedo Pro's My learning), before the
     // course screens' look.
+    // The wishlist (the account menu's entry) has no place there: the list
+    // with its own tab.
     if (gate is GateReady &&
+        selected != MyCoursesTab.wishlist &&
         (gate.config.screens?.has(ScreenLookKey.myCoursesSheet) ?? false)) {
       return SheetMyCourses(completed: selected == MyCoursesTab.completed);
     }
