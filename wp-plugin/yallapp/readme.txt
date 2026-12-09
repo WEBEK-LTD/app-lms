@@ -4,7 +4,7 @@ Tags: lms, mobile app, tutor lms, digits, otp
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.4.59
+Stable tag: 0.4.60
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -155,6 +155,10 @@ Symbols Rounded by Google (the material-design-icons project),
 under the Apache License 2.0, included as inline SVG.
 
 == Changelog ==
+
+= 0.4.60 =
+* The sign-in screen's Create account button opens only a page on your own website, never one to buy, pay or order, and in the app's language when your site has a registration page in each.
+* Courses from LearnDash, LearnPress, LifterLMS, Masteriyo, MasterStudy and Sensei carry their categories and the short line under their name (their excerpt), as Tutor LMS courses do, for the cards that show them.
 
 = 0.4.59 =
 * Your app's Settings, account menu, notifications, search and lessons take the looks you choose for them in Yallapp Studio: Settings as cards, the account menu in groups, the notifications under New and Earlier, a search page with words to try, and a lesson's picture until it plays.

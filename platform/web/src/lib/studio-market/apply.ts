@@ -130,7 +130,8 @@ export function designedLayout(app: App, draft: LayoutContent, file: DesignFile,
 /** The template's screens' looks for this app, when it has Studio's screens and they pass their checker. */
 function screensFor(app: App, file: DesignFile): StudioScreens | null {
   if (!file.look?.screens || !studioScreensOn(app)) return null;
-  const parsed = parseStudioScreens(file.look.screens);
+  // A template's Create account page for another site is left out.
+  const parsed = parseStudioScreens(file.look.screens, { siteUrl: app.siteUrl, dropBadLinks: true });
   return parsed.problems.length ? null : parsed.screens;
 }
 

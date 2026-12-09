@@ -125,7 +125,7 @@ export async function applyProjectTemplate(
   const saved = await saveDraft(store, app, await projectTemplateLayout(store, app, template, now, words, look), now);
   if (!saved.ok) return saved;
   // 258 Its screens wait for the next publish, as its pages do: the app is served what's published till then.
-  const screens = project.screens(appUrl());
+  const screens = project.screens(appUrl(), app.siteUrl);
   await store.updateApp(app.id, { design: template.id, hostedSettings: { ...DEFAULT_HOSTED_SETTINGS, ...(app.hostedSettings ?? {}), studioScreensPending: screens } }, now);
   // Content kept in Yallapp: the empty lists its pages show get sample entries.
   await seedForDesign(store, app.id, saved.value.draft.pages, now);

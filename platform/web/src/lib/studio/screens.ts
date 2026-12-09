@@ -1,5 +1,6 @@
 import type { App } from "../data/types";
 import { yallappSignsIn } from "../hosted/sign-in-methods";
+import { siteLinkProblem } from "../links/selling";
 import { ICON_NAME } from "../pages/icons";
 import { withoutStaleScreenTexts, type WordForms } from "../pages/template-translations";
 import { isLanguageCode } from "../i18n/locales";
@@ -43,8 +44,13 @@ export interface SignInLook {
   dark_accent?: string | null;
   /** 258 For `band`: the first field's name, per language (e.g. "Email or username"); missing, the app's "Email address". With it, a username is taken too where sign-in is by password. */
   email_label?: ScreenTexts;
-  /** 258 For `band`: the site's registration page; set, an outlined "Create account" under the button opens it in the app with the site's header and footer hidden. Missing, no button. */
+  /**
+   * 258 For `band`: the site's registration page; set, an outlined "Create account" under the button opens it in the app with the site's header and footer hidden. Missing, no button.
+   * Always an https page on the app's own site, never one to buy, pay or order (lib/links/selling.ts).
+   */
   register_url?: string | null;
+  /** The registration page per language code, for a site with a page in each (`ar`: its Arabic one); the app's main language's is served as `register_url`. */
+  register_urls?: Record<string, string>;
 }
 
 /**
@@ -397,6 +403,17 @@ export function withLaunchPictures(launch: LaunchLook, moved: ReadonlyMap<string
   };
 }
 
+/**
+ * What the screens are checked against: the app's own website (the
+ * sign-in's Create account page must be on it), and whether a link that
+ * fails is left out (a template's or a design file's screens) instead of
+ * being a problem to fix (the owner's own).
+ */
+export interface ScreensParseOptions {
+  siteUrl?: string | null;
+  dropBadLinks?: boolean;
+}
+
 export const SCREEN_LIMITS = { title: 60, subtitle: 140, label: 40, links: 8, suggestions: 8, line: 80 } as const;
 
 const LANGUAGE = /^[a-z]{2,3}(-[A-Za-z]{2,4})?$/;
@@ -434,7 +451,7 @@ function texts(value: unknown, max: number, problems: string[], what: string): S
  * required entries never hidden, each kind of entry once, links with an
  * address. `problems` lists what to fix (English; the dashboard translates).
  */
-export function parseStudioScreens(input: unknown): { screens: StudioScreens; problems: string[] } {
+export function parseStudioScreens(input: unknown, options: ScreensParseOptions = {}): { screens: StudioScreens; problems: string[] } {
   const problems: string[] = [];
   const v = input && typeof input === "object" ? (input as Record<string, unknown>) : {};
   const screens: StudioScreens = {};
@@ -458,9 +475,31 @@ export function parseStudioScreens(input: unknown): { screens: StudioScreens; pr
     // 258 The band's first field's name and its Create account page.
     const emailLabel = texts(s.email_label, SCREEN_LIMITS.label, problems, "The first field's name");
     if (Object.keys(emailLabel).length) screens.sign_in.email_label = emailLabel;
-    const register = httpsUrl(s.register_url);
-    if (s.register_url && !register) problems.push("The Create account page's address isn't one the app can open.");
-    if (register) screens.sign_in.register_url = register;
+    // The Create account page: on the app's own site, never a page to buy, pay or order.
+    const registerProblem = (raw: unknown): string | null => {
+      const url = httpsUrl(raw);
+      if (!url) return "The Create account page's address isn't one the app can open.";
+      const problem = siteLinkProblem(url, options.siteUrl ?? null);
+      if (problem === "site") return "The Create account page must be a page on the app's own website (https).";
+      if (problem === "selling") return "The Create account page can't be a page to buy, pay or order.";
+      return null;
+    };
+    const register = s.register_url ? httpsUrl(s.register_url) : null;
+    if (s.register_url) {
+      const problem = registerProblem(s.register_url);
+      if (problem && !options.dropBadLinks) problems.push(problem);
+      else if (!problem && register) screens.sign_in.register_url = register;
+    }
+    if (s.register_urls && typeof s.register_urls === "object" && !Array.isArray(s.register_urls)) {
+      const urls: Record<string, string> = {};
+      for (const [lang, raw] of Object.entries(s.register_urls as Record<string, unknown>)) {
+        if (!LANGUAGE.test(lang) || !raw) continue;
+        const problem = registerProblem(raw);
+        if (problem && !options.dropBadLinks) problems.push(problem);
+        else if (!problem) urls[lang] = httpsUrl(raw)!;
+      }
+      if (Object.keys(urls).length && screens.sign_in.register_url) screens.sign_in.register_urls = urls;
+    }
     for (const key of ["background", "dark_background", "accent", "dark_accent"] as const) {
       const colour = hexOrNull(s[key], problems);
       if (colour) screens.sign_in[key] = colour;
@@ -594,20 +633,35 @@ export function withLiveScreens<T extends { studioScreens?: StudioScreens | null
 }
 
 /**
+ * The sign-in screen as the app gets it: its Create account page only when
+ * it is on the app's own site and not one to buy or pay (one saved before
+ * that check, or a template's for another site, is left out), in the app's
+ * main language when the site has a page in it.
+ */
+export function signInServed(look: SignInLook, siteUrl: string | null, language: string | null): SignInLook {
+  const ok = (url: string | null | undefined): url is string => !!url && siteLinkProblem(url, siteUrl) === null;
+  const { register_url, register_urls, ...rest } = look;
+  if (!ok(register_url)) return rest;
+  const urls = Object.fromEntries(Object.entries(register_urls ?? {}).filter(([, url]) => ok(url)));
+  const main = language ? (urls[language] ?? urls[language.split("-")[0] ?? language]) : undefined;
+  return { ...rest, register_url: main ?? register_url, ...(Object.keys(urls).length ? { register_urls: urls } : {}) };
+}
+
+/**
  * 118.3 `Config.screens`, or nothing when the owner hasn't designed them.
  * 156 With the app's main language (`language`), without the template's
  * words in other languages for a text the owner changed in it
  * (lib/pages/template-translations.ts).
  */
 export function screensConfig(
-  app: Pick<App, "section" | "backend"> & { hostedSettings?: App["hostedSettings"]; appName?: string | null },
+  app: Pick<App, "section" | "backend"> & { hostedSettings?: App["hostedSettings"]; appName?: string | null; siteUrl?: string | null },
   options: { language?: string | null; words?: readonly WordForms[] } = {},
 ): { screens?: StudioScreens } {
   const stored = app.hostedSettings?.studioScreens;
   const saved = stored ? withoutStaleScreenTexts(stored, options.language, isLanguageCode, { appName: app.appName, more: options.words }) : stored;
   if (!saved || !studioScreensOn(app)) return {};
   const screens: StudioScreens = {};
-  if (saved.sign_in) screens.sign_in = saved.sign_in;
+  if (saved.sign_in) screens.sign_in = signInServed(saved.sign_in, app.siteUrl ?? null, options.language ?? null);
   if (saved.account_menu) screens.account_menu = saved.account_menu;
   if (saved.course_card) screens.course_card = saved.course_card;
   if (saved.course_page) screens.course_page = saved.course_page;

@@ -526,6 +526,11 @@ export class CoursesConnector implements Connector {
     return { status: 204, body: null };
   }
 
+  /** How many of the shown courses are in a category (as WordPress counts a term's posts). */
+  private categoryCount(id: number): number {
+    return this.active().filter((c) => c.categoryIds.includes(id)).length;
+  }
+
   private summary(c: Course, enrolled: Set<number>, ratings: Ratings = [], badges?: { bestsellers: Set<number>; now: Date }) {
     const rated = ratingSummary(ratings, c.id);
     // 123 One of the three with the most students, or published in the last 30 days.
@@ -543,8 +548,8 @@ export class CoursesConnector implements Connector {
       enrolled: enrolled.has(c.id),
       wishlisted: false,
       ...(badges ? { badge } : {}),
-      // 258 B Its categories (a contact sheet's tag), as the plugin sends them; no line under its name kept here.
-      categories: this.setup.categories.filter((cat) => c.categoryIds.includes(cat.id)).map((cat) => ({ ...cat, count: 0 })),
+      // 258 B Its categories (a contact sheet's tag) with how many courses each has, as the plugin sends them; no line under its name kept here.
+      categories: this.setup.categories.filter((cat) => c.categoryIds.includes(cat.id)).map((cat) => ({ ...cat, count: this.categoryCount(cat.id) })),
       subtitle: null,
     };
   }

@@ -75,20 +75,31 @@ class Studio_Screens {
 	const ITEMS          = array( 'orders', 'points', 'certificates', 'memberships', 'quiz_results', 'live_classes', 'learning_paths', 'achievements', 'wishlist', 'downloads', 'my_courses', 'restaurant', 'teachers', 'teacher', 'teach', 'shipments', 'food_orders', 'rides', 'chat', 'notifications', 'edit_profile', 'password', 'devices', 'language', 'appearance', 'settings', 'help', 'privacy', 'terms', 'link' );
 	// 258 C The alerts Settings' cards show.
 	const ALERTS = array( 'new_lessons', 'announcements', 'daily_reminder' );
+	// A link never opens a page to buy, pay, order or call (App Store 3.1.1, Google Play payments): English words whole,
+	// Turkish ones with their endings, Arabic ones whole with "the", "and", "with" or "for" before them.
+	const SELLING_EN = '/(^|[^a-z])(checkout|cart|basket|payment|payments|pay|price|prices|pricing|buy|purchase|order|orders|subscribe|subscription|plans?|membership|shop|store|product|products|donate|tel|call|whatsapp)([^a-z]|$)/';
+	const SELLING_TR = '/(^|[^a-zçğıöşüâîû])(sepet|ödeme|odeme|satın|satin|mağaza|magaza|abone|sipariş|siparis|fiyat|ürün|urun|bağış|bagis|kasa)([a-zçğıöşüâîû]*)([^a-zçğıöşüâîû]|$)/u';
+	const SELLING_AR = '/(^|[^\x{0600}-\x{06FF}])(?:و|ف|ب|ل)?(?:ال|لل)?(سلة|سله|عربة|عربه|دفع|ادفع|الدفع|شراء|اشتر|اشتري|متجر|اشتراك|اشتراكات|طلب|طلبات|سعر|أسعار|اسعار|منتج|منتجات|تبرع|اتصل|واتساب|باقات|سداد)([^\x{0600}-\x{06FF}]|$)/u';
+	// Query keys that open a post, a product or a cart by its number or name: the page can't be told from the address.
+	const OPAQUE_KEYS = array( 'p', 'page_id', 'post', 'post_id', 'attachment_id', 'preview_id', 'post_type', 'name', 'pagename', 'product', 'product_id', 'product_cat', 'add-to-cart', 'add_to_cart', 'wc-ajax', 'wc-api', 'edd_action', 'download_id', 'level', 'plan', 'pmpro_level', 'membership' );
 
 	/**
 	 * The screens from a license status, or null without any.
 	 *
-	 * @param array $result License status from the platform.
+	 * @param array       $result License status from the platform.
+	 * @param string|null $site   The site's address (the sign-in's Create account page must be on it); null, this site's.
 	 * @return array|null
 	 */
-	public static function of_status( array $result ) {
+	public static function of_status( array $result, $site = null ) {
 		$raw = $result['screens'] ?? null;
 		if ( ! is_array( $raw ) ) {
 			return null;
 		}
+		if ( null === $site ) {
+			$site = function_exists( 'home_url' ) ? (string) home_url() : '';
+		}
 		$out     = array();
-		$sign_in = is_array( $raw['sign_in'] ?? null ) ? self::sign_in( $raw['sign_in'] ) : null;
+		$sign_in = is_array( $raw['sign_in'] ?? null ) ? self::sign_in( $raw['sign_in'], (string) $site ) : null;
 		if ( $sign_in ) {
 			$out['sign_in'] = $sign_in;
 		}
@@ -424,10 +435,11 @@ class Studio_Screens {
 	/**
 	 * The sign-in screen's look, or null.
 	 *
-	 * @param array $raw The platform's.
+	 * @param array  $raw  The platform's.
+	 * @param string $site The site's address.
 	 * @return array|null
 	 */
-	private static function sign_in( array $raw ) {
+	private static function sign_in( array $raw, $site ) {
 		if ( ! in_array( $raw['style'] ?? null, self::SIGN_IN_STYLES, true ) ) {
 			return null;
 		}
@@ -454,9 +466,20 @@ class Studio_Screens {
 		if ( is_array( $email_label ) ) {
 			$look['email_label'] = $email_label;
 		}
-		$register = self::url( $raw['register_url'] ?? null );
+		// Only a page on this site, never one to buy, pay or order; per language too, when the site has one in each.
+		$register = self::register_url( $raw['register_url'] ?? null, $site );
 		if ( null !== $register ) {
 			$look['register_url'] = $register;
+			$urls                 = array();
+			foreach ( is_array( $raw['register_urls'] ?? null ) ? $raw['register_urls'] : array() as $lang => $url ) {
+				$url = self::register_url( $url, $site );
+				if ( is_string( $lang ) && preg_match( '/^[a-z]{2,3}(-[A-Za-z]{2,4})?$/', $lang ) && null !== $url ) {
+					$urls[ $lang ] = $url;
+				}
+			}
+			if ( $urls ) {
+				$look['register_urls'] = $urls;
+			}
 		}
 		return $look;
 	}
@@ -571,6 +594,82 @@ class Studio_Screens {
 			}
 		}
 		return $out ? $out : new \stdClass();
+	}
+
+	/**
+	 * The Create account page: an https page on the site (`www.` or not), never
+	 * one to buy, pay or order; else null.
+	 *
+	 * @param mixed  $raw  The platform's.
+	 * @param string $site The site's address.
+	 * @return string|null
+	 */
+	private static function register_url( $raw, $site ) {
+		$url = self::url( $raw );
+		if ( null === $url ) {
+			return null;
+		}
+		$host = static function ( $address ) {
+			$h = wp_parse_url( (string) $address, PHP_URL_HOST );
+			return is_string( $h ) ? preg_replace( '/^www\./', '', strtolower( $h ) ) : '';
+		};
+		$own  = $host( $site );
+		if ( '' === $own || $host( $url ) !== $own || self::selling_url( $url ) ) {
+			return null;
+		}
+		return $url;
+	}
+
+	/**
+	 * Whether an address opens a page to buy, pay, order or call, in English,
+	 * Arabic or Turkish, or a page by its number (`?page_id=`, `?p=`) that
+	 * can't be told from its address (the platform's lib/links/selling.ts).
+	 *
+	 * @param string $url An address.
+	 * @return bool
+	 */
+	public static function selling_url( $url ) {
+		$query = (string) wp_parse_url( $url, PHP_URL_QUERY );
+		if ( '' !== $query ) {
+			foreach ( explode( '&', $query ) as $pair ) {
+				$key = strtolower( trim( self::decode( (string) strtok( $pair, '=' ) ) ) );
+				if ( in_array( $key, self::OPAQUE_KEYS, true ) ) {
+					return true;
+				}
+			}
+		}
+		$path   = (string) wp_parse_url( $url, PHP_URL_PATH ) . '?' . str_replace( '+', ' ', $query ) . '#' . (string) wp_parse_url( $url, PHP_URL_FRAGMENT );
+		$text   = self::decode( $path );
+		$text   = function_exists( 'mb_strtolower' ) ? mb_strtolower( str_replace( array( 'I', 'İ' ), array( 'ı', 'i' ), $text ), 'UTF-8' ) : strtolower( $text );
+		$latin  = str_replace( 'ı', 'i', $text );
+		$arabic = preg_replace( '/[\x{064B}-\x{0652}\x{0640}]/u', '', $text );
+		return (bool) preg_match( self::SELLING_EN, $text ) || (bool) preg_match( self::SELLING_EN, $latin )
+			|| (bool) preg_match( self::SELLING_TR, $text ) || (bool) preg_match( self::SELLING_AR, (string) $arabic );
+	}
+
+	/**
+	 * `%XX` escapes decoded where they can be (twice, for an address escaped
+	 * twice); a bad one stays as it is.
+	 *
+	 * @param string $value Text.
+	 * @return string
+	 */
+	private static function decode( $value ) {
+		for ( $i = 0; $i < 2; $i++ ) {
+			$next = preg_replace_callback(
+				'/(?:%[0-9a-f]{2})+/i',
+				static function ( $run ) {
+					$text = rawurldecode( $run[0] );
+					return preg_match( '//u', $text ) ? $text : $run[0];
+				},
+				$value
+			);
+			if ( null === $next || $next === $value ) {
+				break;
+			}
+			$value = $next;
+		}
+		return $value;
 	}
 
 	/**

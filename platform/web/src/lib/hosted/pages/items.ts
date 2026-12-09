@@ -22,6 +22,10 @@ export interface Item {
   /** 131 A product's sale (`ProductSale`): was and now, the share off, when it ends and what's left. */
   sale?: Record<string, unknown> | null;
   favorited?: boolean;
+  /** 258 B A course's first category (a card's `tag`), whether the student is enrolled (`enrolled`) and its short line (`line`), as the WordPress plugin sends them. */
+  tag?: string | null;
+  enrolled?: boolean;
+  line?: string | null;
   action?: Action;
 }
 
