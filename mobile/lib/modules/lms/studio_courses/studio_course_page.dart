@@ -716,12 +716,7 @@ class _Sheet extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      cell(
-                        '${course.lessonCount}',
-                        l10n
-                            .lessonCount(course.lessonCount)
-                            .replaceFirst(RegExp(r'^\S+\s*'), ''),
-                      ),
+                      cell('${course.lessonCount}', l10n.sheetLessons),
                       rule,
                       minutes != null && minutes > 0
                           ? cell(formatMinutes(minutes), l10n.sheetLength)

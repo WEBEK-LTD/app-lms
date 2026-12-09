@@ -21032,6 +21032,12 @@ abstract class AppLocalizations {
   /// **'Length'**
   String get sheetLength;
 
+  /// 258 B The course page's sheet: the label under its number of lessons.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons'**
+  String get sheetLessons;
+
   /// 258 B The course page's sheet: the label under its rating.
   ///
   /// In en, this message translates to:

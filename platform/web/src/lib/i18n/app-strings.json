@@ -3485,6 +3485,7 @@
 {"key":"sheetSearch","en":"Search courses","ar":"ابحث في الدورات","tr":"Kurslarda ara","description":"258 B The contact sheet catalog: the search line's hint."},
 {"key":"sheetMostChosen","en":"Most chosen","ar":"الأكثر اختيارًا","tr":"En çok seçilen","description":"258 B The contact sheet catalog: the lead course's kicker when it is one of the academy's three with the most students."},
 {"key":"sheetLength","en":"Length","ar":"المدة","tr":"Süre","description":"258 B The course page's sheet: the label under its length."},
+{"key":"sheetLessons","en":"Lessons","ar":"الدروس","tr":"Ders","description":"258 B The course page's sheet: the label under its number of lessons."},
 {"key":"sheetRating","en":"Rating","ar":"التقييم","tr":"Puan","description":"258 B The course page's sheet: the label under its rating."},
 {"key":"ledgerCertificates","en":"Certificates","ar":"الشهادات","tr":"Sertifikalar","description":"258 C The ledger account top: the tile with how many certificates the student has."},
 {"key":"ledgerInThisLesson","en":"In this lesson","ar":"في هذا الدرس","tr":"Bu derste","description":"258 B The ledger lesson: the small line over the lesson's name."},

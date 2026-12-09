@@ -313,7 +313,12 @@ class PanelLiveCard extends StatelessWidget {
                 key: const ValueKey('learning-live-stub'),
                 width: 78,
                 decoration: BoxDecoration(
-                  color: tint ?? Color.lerp(day, Colors.white, 0.9),
+                  // 258 By night a darker stub, not a pale one.
+                  color:
+                      tint ??
+                      (theme.brightness == Brightness.dark
+                          ? Color.lerp(day, theme.colorScheme.surface, 0.8)
+                          : Color.lerp(day, Colors.white, 0.9)),
                   borderRadius: radius,
                 ),
                 child: Column(

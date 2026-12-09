@@ -164,6 +164,8 @@ class _CourseSearchState extends ConsumerState<CourseSearchScreen> {
                   IconButton(
                     tooltip: l10n.searchClear,
                     onPressed: () {
+                      // A search still waiting to run doesn't bring it back.
+                      _debounce?.cancel();
                       _field.clear();
                       setState(() => _query = '');
                     },
@@ -222,9 +224,9 @@ class _CourseSearchState extends ConsumerState<CourseSearchScreen> {
                           spacing: 8,
                           runSpacing: 8,
                           children: [
-                            for (final w in words)
+                            for (final (i, w) in words.indexed)
                               Material(
-                                key: ValueKey('course-search-try-$w'),
+                                key: ValueKey('course-search-try-$i'),
                                 color: p.surface,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(10),

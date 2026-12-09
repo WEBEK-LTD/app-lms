@@ -13544,6 +13544,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sheetLength => 'المدة';
 
   @override
+  String get sheetLessons => 'الدروس';
+
+  @override
   String get sheetRating => 'التقييم';
 
   @override

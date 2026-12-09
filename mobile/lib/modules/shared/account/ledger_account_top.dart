@@ -40,7 +40,9 @@ class LedgerAccountTop extends ConsumerWidget {
     final config = ref.watch(appConfigProvider);
     final arabic = Localizations.localeOf(context).languageCode == 'ar';
     final name = user?.name ?? '';
-    final soft = Colors.white.withValues(alpha: 0.72);
+    // 258 C The words in the main colour's own ink.
+    final ink = p.onPrimary;
+    final soft = ink.withValues(alpha: 0.72);
     final kicker = arabic
         ? TextStyle(
             fontSize: 12.5,
@@ -70,7 +72,7 @@ class LedgerAccountTop extends ConsumerWidget {
             height: 64,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: Colors.white.withValues(alpha: 0.3)),
+              border: Border.all(color: ink.withValues(alpha: 0.3)),
             ),
             alignment: Alignment.center,
             child: user?.avatarUrl != null
@@ -83,10 +85,10 @@ class LedgerAccountTop extends ConsumerWidget {
                   )
                 : Text(
                     initials(name),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
-                      color: Colors.white,
+                      color: ink,
                     ),
                   ),
           ),
@@ -113,7 +115,7 @@ class LedgerAccountTop extends ConsumerWidget {
                       height: 1.2,
                       fontWeight: FontWeight.w700,
                       letterSpacing: arabic ? 0 : -0.6,
-                      color: Colors.white,
+                      color: ink,
                     ),
                   ),
                 ),
@@ -142,15 +144,9 @@ class LedgerAccountTop extends ConsumerWidget {
                   height: 40,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.3),
-                    ),
+                    border: Border.all(color: ink.withValues(alpha: 0.3)),
                   ),
-                  child: const Icon(
-                    Symbols.edit_rounded,
-                    size: 18,
-                    color: Colors.white,
-                  ),
+                  child: Icon(Symbols.edit_rounded, size: 18, color: ink),
                 ),
               ),
             ),

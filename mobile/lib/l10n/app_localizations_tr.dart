@@ -13021,6 +13021,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sheetLength => 'Süre';
 
   @override
+  String get sheetLessons => 'Ders';
+
+  @override
   String get sheetRating => 'Puan';
 
   @override

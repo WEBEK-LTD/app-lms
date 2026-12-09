@@ -457,7 +457,9 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
           )
         : TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: p.text);
     final language = Localizations.localeOf(context).languageCode;
-    final ownName = band && own != null
+    // Its own name only where it signs in with a password (a code goes to an
+    // email address alone).
+    final ownName = band && own != null && (_byPassword || _passwordMode)
         ? textFor(own.emailLabel, language)
         : null;
     return [

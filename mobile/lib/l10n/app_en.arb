@@ -14570,6 +14570,10 @@
   "@sheetLength": {
     "description": "258 B The course page's sheet: the label under its length."
   },
+  "sheetLessons": "Lessons",
+  "@sheetLessons": {
+    "description": "258 B The course page's sheet: the label under its number of lessons."
+  },
   "sheetRating": "Rating",
   "@sheetRating": {
     "description": "258 B The course page's sheet: the label under its rating."

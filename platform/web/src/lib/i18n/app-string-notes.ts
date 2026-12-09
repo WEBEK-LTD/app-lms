@@ -4964,6 +4964,11 @@ export const APP_STRING_NOTES: Record<string, { en?: string; ar: string; tr: str
     ar: "في ورقة صفحة الكورس: العنوان تحت مدة الكورس.",
     tr: "Kurs sayfasının sayfasında: kursun süresinin altındaki etiket.",
   },
+  "258 B The course page's sheet: the label under its number of lessons.": {
+    en: "On the course page's sheet: the label under the course's number of lessons.",
+    ar: "في ورقة صفحة الكورس: العنوان تحت عدد دروس الكورس.",
+    tr: "Kurs sayfasının sayfasında: kursun ders sayısının altındaki etiket.",
+  },
   "258 B The course page's sheet: the label under its rating.": {
     en: "On the course page's sheet: the label under the course's rating.",
     ar: "في ورقة صفحة الكورس: العنوان تحت تقييم الكورس.",
