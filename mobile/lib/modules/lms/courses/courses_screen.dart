@@ -141,11 +141,7 @@ class _CoursesScreenState extends ConsumerState<CoursesScreen> {
         gate is GateReady &&
         (gate.config.screens?.has(ScreenLookKey.catalogSheet) ?? false);
     if (sheet) {
-      return _sheet(
-        context,
-        state,
-        categories.where((c) => c.count > 0).take(3).toList(),
-      );
+      return _sheet(context, state, sheetTags(categories, _query.category));
     }
     if (explore) {
       return Scaffold(
