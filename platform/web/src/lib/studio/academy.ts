@@ -231,8 +231,8 @@ export interface TemplateProject {
   appearance: Partial<Pick<Appearance, "secondary_color" | "font" | "font_family" | "arabic_font" | "dark_background" | "dark_surface" | "light_background" | "light_surface" | "light_link" | "template">>;
   /** The kind's tabs as the template has them; `site` the owner's website, when known. */
   tabs: (tabs: readonly LayoutTab[], site: string | null) => LayoutTab[];
-  /** The sign-in screen, the account menu and the courses' looks; `platform` Yallapp's address, for its pictures. */
-  screens: (platform: string) => StudioScreens;
+  /** The sign-in screen, the account menu and the courses' looks; `platform` Yallapp's address, for its pictures; `site` the owner's website, when known (a Create account page is only ever on it). */
+  screens: (platform: string, site?: string | null) => StudioScreens;
   /** 258 B Its tabs' pages made over (their headers, the elements over their screens), made with `ctx`. */
   tab_page?: (slug: string, page: StudioPage, ctx: SectionContext) => StudioPage;
   /** 258 B Pages of its own its tabs open (Bedo Pro's Exam centre), made with `ctx` in its words. */

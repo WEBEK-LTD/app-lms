@@ -17,11 +17,13 @@ class CorsTest extends TestCase {
 		$this->assertContains( 'Accept-Language', $allowed );
 		$this->assertContains( 'If-None-Match', $allowed );
 		$this->assertContains( 'X-Yallapp-Preview', $allowed );
+		// The customer's currency, which the app sends once one is chosen.
+		$this->assertContains( 'X-Currency', $allowed );
 	}
 
 	public function test_never_lists_a_header_twice_whatever_its_case() {
 		$allowed = Cors::allowed_headers( array( 'authorization', 'accept-language' ) );
-		$this->assertSame( array( 'authorization', 'accept-language', 'If-None-Match', 'X-Yallapp-Preview' ), $allowed );
+		$this->assertSame( array( 'authorization', 'accept-language', 'If-None-Match', 'X-Currency', 'X-Yallapp-Preview' ), $allowed );
 		$this->assertSame( $allowed, Cors::allowed_headers( $allowed ) );
 	}
 

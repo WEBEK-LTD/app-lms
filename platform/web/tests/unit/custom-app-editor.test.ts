@@ -23,7 +23,7 @@ const ROOT = path.resolve(WEB, "../..");
 const SITE = "https://australiandentalacademy.com";
 
 const state: { store: MemoryStore; role: AdminRole; context: { user: User; staff: null; client: Client; app: App | null } | null } = { store: new MemoryStore(), role: "admin", context: null };
-type Entry = { action: string; target: { type: string; id: unknown }; summary: string; clientId?: string | null; after?: unknown };
+type Entry = { action: string; target: { type: string; id: unknown }; summary: string; clientId?: string | null; after?: unknown; actor?: unknown };
 const audit = vi.fn<(entry: Entry) => Promise<null>>(async () => null);
 const blobs = new Map<string, { data: Buffer; contentType: string }>();
 
@@ -47,6 +47,8 @@ vi.mock("@/lib/blobs", () => ({
   getBlobStore: () => ({
     put: async (key: string, data: Buffer, contentType: string) => void blobs.set(key, { data, contentType }),
     get: async (key: string) => blobs.get(key) ?? null,
+    delete: async (key: string) => void blobs.delete(key),
+    list: async (prefix: string) => [...blobs.keys()].filter((key) => key.startsWith(prefix)),
   }),
 }));
 vi.mock("@/lib/dashboard-lang", async () => {
@@ -66,6 +68,19 @@ const { GET: lookRoute } = await import("@/app/api/v1/custom-apps/[appId]/look/r
 const { GET: logoRoute } = await import("@/app/api/custom-apps/look/[name]/route");
 
 const bedo = editorOf("bedo-pro");
+
+/** A PNG's signature and header (its IHDR chunk), `width` by `height`. */
+function pngOf(width: number, height: number): Buffer {
+  const head = Buffer.alloc(33);
+  Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).copy(head, 0);
+  head.writeUInt32BE(13, 8);
+  head.write("IHDR", 12, "ascii");
+  head.writeUInt32BE(width, 16);
+  head.writeUInt32BE(height, 20);
+  head.writeUInt8(8, 24);
+  head.writeUInt8(6, 25);
+  return head;
+}
 
 function form(values: Record<string, string | Blob>): FormData {
   const data = new FormData();
@@ -214,13 +229,13 @@ describe("257 saving in Studio and the app reading it live", () => {
 
   it("a logo: PNG or JPEG only, served at its own address, and the app gets its full address", async () => {
     const { app } = await assignedApp();
-    const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
+    const png = pngOf(512, 512);
     const bad = await uploadCustomAppLogoAction({}, form({ image: new File([Buffer.from("<svg/>")], "x.svg", { type: "image/svg+xml" }) }));
     expect(bad.ok).toBeUndefined();
-    const up = await uploadCustomAppLogoAction({}, form({ image: new File([png], "logo.png", { type: "image/png" }) }));
+    const up = await uploadCustomAppLogoAction({}, form({ image: new File([new Uint8Array(png)], "logo.png", { type: "image/png" }) }));
     expect(up.ok).toBe(true);
     const url = up.values!.url!;
-    expect(url).toMatch(/^\/api\/custom-apps\/look\/[0-9a-f-]{36}\.png$/);
+    expect(url).toMatch(new RegExp(`^/api/custom-apps/look/${app.id}_[0-9a-f-]{36}\\.png$`));
     const name = url.split("/").pop()!;
     const served = await logoRoute(new Request(`https://yallapp.com.tr${url}`), { params: Promise.resolve({ name }) });
     expect(served.status).toBe(200);
@@ -260,5 +275,86 @@ describe("257 saving in Studio and the app reading it live", () => {
     expect(await state.store.getCustomAppLook(app.id)).toBeNull();
     expect(audit).toHaveBeenCalledWith(expect.objectContaining({ action: "custom_app.look_reset" }));
     expect(((await (await lookOf(app.id)).json()) as { values: object }).values).toEqual({});
+  });
+});
+
+describe("custom-app logos and the audit log (the Studio review's leftovers)", () => {
+  const upload = async (data: Buffer) => uploadCustomAppLogoAction({}, form({ image: new File([new Uint8Array(data)], "logo.png", { type: "image/png" }) }));
+
+  it("a logo is tied to its app: kept in its folder, and another app's can't be saved", async () => {
+    const { app } = await assignedApp();
+    const up = await upload(pngOf(256, 256));
+    const name = up.values!.url!.split("/").pop()!;
+    expect([...blobs.keys()]).toEqual([`custom-app-look/${app.id}/${name.slice(app.id.length + 1)}`]);
+    // Another app's logo (or a made-up name) is refused.
+    const other = `/api/custom-apps/look/00000000-0000-4000-8000-000000000000_${"1".repeat(8)}-1111-4111-8111-${"1".repeat(12)}.png`;
+    const refused = await saveCustomAppLookAction({}, form({ values: JSON.stringify({ logo: other }) }));
+    expect(refused.errors?.logo).toBeTruthy();
+    // A logo from before (no app in its name) only when it is the one the app already shows.
+    const legacy = `/api/custom-apps/look/${"2".repeat(8)}-2222-4222-8222-${"2".repeat(12)}.png`;
+    expect((await saveCustomAppLookAction({}, form({ values: JSON.stringify({ logo: legacy }) }))).errors?.logo).toBeTruthy();
+    await state.store.saveCustomAppLook({ appId: app.id, customAppId: BEDO_PRO_SEED.id, values: { logo: legacy }, updatedAt: NOW, updatedBy: "x@y.test" });
+    expect((await saveCustomAppLookAction({}, form({ values: JSON.stringify({ logo: legacy, red: "#000000" }) }))).ok).toBe(true);
+  });
+
+  it("over 1 MB or 4096 pixels a side, or not a readable image: refused", async () => {
+    await assignedApp();
+    expect((await upload(pngOf(4097, 100))).message).toMatch(/4096/);
+    expect((await upload(Buffer.concat([pngOf(100, 100), Buffer.alloc(1024 * 1024)]))).message).toMatch(/1 MB/);
+    expect((await upload(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]))).ok).toBeUndefined();
+    expect(blobs.size).toBe(0);
+  });
+
+  it("a replaced or removed logo's file goes, and so do uploads never saved", async () => {
+    const { app } = await assignedApp();
+    const first = (await upload(pngOf(64, 64))).values!.url!;
+    const unsaved = (await upload(pngOf(64, 64))).values!.url!;
+    await saveCustomAppLookAction({}, form({ values: JSON.stringify({ logo: first }) }));
+    expect(blobs.size).toBe(1);
+    const second = (await upload(pngOf(64, 64))).values!.url!;
+    await saveCustomAppLookAction({}, form({ values: JSON.stringify({ logo: second }) }));
+    const keys = [...blobs.keys()];
+    expect(keys).toHaveLength(1);
+    expect(keys[0]).toContain(second.split("_").pop()!);
+    expect(keys.some((k) => k.includes(unsaved.split("_").pop()!))).toBe(false);
+    // Back to the designed logo: no file left.
+    await saveCustomAppLookAction({}, form({ values: JSON.stringify({ logo: null }) }));
+    expect(blobs.size).toBe(0);
+    // Admin's back to defaults removes its files too.
+    const third = (await upload(pngOf(64, 64))).values!.url!;
+    await saveCustomAppLookAction({}, form({ values: JSON.stringify({ logo: third }) }));
+    await resetCustomAppLookAction(form({ appId: app.id }));
+    expect(blobs.size).toBe(0);
+  });
+
+  it("the same values saved again: no audit entry; a real change: one, by whoever saved it", async () => {
+    const { app } = await assignedApp();
+    await saveCustomAppLookAction({}, form({ values: JSON.stringify({ red: "#000000" }) }));
+    expect(audit).toHaveBeenCalledTimes(1);
+    audit.mockClear();
+    // Sent again (defaults and all): nothing changed, nothing recorded.
+    expect((await saveCustomAppLookAction({}, form({ values: JSON.stringify({ ...editorDefaults(bedo), red: "#000000" }) }))).ok).toBe(true);
+    expect(audit).not.toHaveBeenCalled();
+    // Nothing changed on an app as designed: nothing either.
+    await saveCustomAppLookAction({}, form({ values: JSON.stringify(editorDefaults(bedo)) }));
+    audit.mockClear();
+    await saveCustomAppLookAction({}, form({ values: JSON.stringify(editorDefaults(bedo)) }));
+    expect(audit).not.toHaveBeenCalled();
+    // A staff member in the client's dashboard: the look and the log name them, not the client.
+    const staff = { ...state.context!.user, id: "u-staff", email: "staff@yallapp.test" };
+    state.context = { ...state.context!, staff } as unknown as typeof state.context;
+    await saveCustomAppLookAction({}, form({ values: JSON.stringify({ red: "#111111" }) }));
+    expect((await state.store.getCustomAppLook(app.id))?.updatedBy).toBe("staff@yallapp.test");
+    expect(audit).toHaveBeenCalledTimes(1);
+    expect(audit.mock.calls[0]![0]).toMatchObject({ actor: expect.objectContaining({ email: "staff@yallapp.test" }) });
+  });
+
+  it("the look is cached briefly: a change is in the app within about a minute and a half", async () => {
+    const { app } = await assignedApp();
+    const cache = (await lookOf(app.id)).headers.get("cache-control")!;
+    const seconds = (name: string) => Number(new RegExp(`${name}=(\\d+)`).exec(cache)?.[1] ?? NaN);
+    expect(seconds("max-age")).toBeLessThanOrEqual(30);
+    expect(seconds("s-maxage")).toBeLessThanOrEqual(30);
+    expect(seconds("stale-while-revalidate")).toBeLessThanOrEqual(60);
   });
 });

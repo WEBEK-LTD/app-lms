@@ -1,5 +1,5 @@
 import { customAppOf } from "@/lib/custom-apps";
-import { lookForApp } from "@/lib/custom-apps/editor";
+import { LOOK_CACHE, lookForApp } from "@/lib/custom-apps/editor";
 import { getStore } from "@/lib/data";
 import { appUrl } from "@/lib/env";
 
@@ -30,8 +30,8 @@ export async function GET(_request: Request, { params }: RouteContext<"/api/v1/c
     { custom_app: customApp.slug, updated_at: look?.updatedAt.toISOString() ?? null, values },
     {
       headers: {
-        // A change shows within a minute or so; the CDN keeps it a little longer and refreshes behind.
-        "cache-control": "public, max-age=60, s-maxage=120, stale-while-revalidate=600",
+        // A change shows within a minute or so: the CDN keeps it as long as the app does, and serves the old one only briefly while it refreshes.
+        "cache-control": LOOK_CACHE,
         "access-control-allow-origin": "*",
       },
     },
