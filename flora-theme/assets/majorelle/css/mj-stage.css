@@ -655,3 +655,4 @@
 /* These sections pad themselves: the outer wrapper adds nothing, so every title keeps the same rhythm. */
 .mj-s.mj-s--flash,.mj-s.mj-s--ring,.mj-s.mj-s--ranks,.mj-s.mj-s--scene,.mj-s.mj-s--spectrum,.mj-s.mj-s--catalogue,.mj-s.mj-s--addons,.mj-s.mj-s--panels{padding-block:0!important}
 @media (max-width:760px){.mj-ring__meta{padding-inline:16px}.mj-ring__line{max-inline-size:100%;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.5}}
+@media (max-width:760px){.mj-flash__pct{display:none}}

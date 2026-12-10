@@ -102,7 +102,8 @@ function yf_mj_no( $id ) {
  * @return int 0 when the name does not say.
  */
 function yf_mj_stems( $p ) {
-	$name = $p instanceof WC_Product ? $p->get_name() : (string) $p;
+	// The stored (original) name: translations are free text, the count is read the same in every language.
+	$name = $p instanceof WC_Product ? (string) get_post_field( 'post_title', $p->get_parent_id() ? $p->get_parent_id() : $p->get_id(), 'raw' ) : (string) $p;
 	if ( preg_match( '/\b(\d{1,3})\s+(?:[\p{L}\-]+\s+){0,2}(roses?|stems?|tulips?|lil(?:y|ies)|peonies|carnations?|orchids?|sunflowers?|flowers?)\b/iu', $name, $m ) ) {
 		$n = (int) $m[1];
 		return $n > 0 && $n <= 999 ? $n : 0;
