@@ -140,8 +140,25 @@ Recorded while building Herbier; each one can be revisited.
 - **Spectrum.** GD, no service: the photograph is reduced to 56×56, the
   studio background (the colour of the four corners) and greys are set
   aside, the rest is grouped by hue and lightness with the centre weighted
-  more, and 3–5 groups are kept. The main hue is stored on its own for the
-  colour filter (`?hue=<0-359>` or `?hue=n` for white and neutral, ±18°).
+  more, and 3–5 groups are kept. Pale, warm tints (cream and ivory petals)
+  are judged by chroma, not HSL saturation, so white roses read as white.
+  The swatches always come from the photograph; the colour *family*
+  (`_yf_hb_family`) comes first from a colour word in the product's own
+  name ("12 White Roses", "Orange roses box") and only then from the
+  photograph, because wrapping paper and foliage fool any sampler. Two
+  filters: `?colour=<family>` (the family chips) and `?hue=<0-359>` (a point
+  of the strip, ±18°; `n` for neutral). On a category or tag the strip
+  shows that listing's specimens only.
+- **The visitor's light.** When the palette follows the clock, the footer
+  offers Shop's clock · Dawn · Day · Dusk · Night; the choice is kept in the
+  visitor's browser only.
+- **Search.** The site search lists matching specimens (as plates, with a
+  link to the full product search) above pages and journal entries; the
+  search layer keeps the theme's live suggestions.
+- **Pinned rail.** A `products` section in the carousel layout becomes a
+  rail that holds the page while its plates pass (sticky panel, the track
+  moved by scroll); plain horizontal scrolling on phones and with reduced
+  motion.
 - **The living clock** reads Delivery's cut-off, delivery days and slots
   (`yf_delivery_day()`, `yf_delivery_earliest()`); after the cut-off it
   names the first slot of the next open day ("Tomorrow from 10:00").

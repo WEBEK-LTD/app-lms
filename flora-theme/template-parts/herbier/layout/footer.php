@@ -119,6 +119,21 @@ $hb_nlt    = (string) yf_opt_t( 'footer.nl_title', '' );
 					</ul>
 				</nav>
 			<?php endif; ?>
+			<?php if ( 'auto' === (string) yf_opt( 'herbier.tod', 'auto' ) ) : ?>
+				<div class="hb-tod" role="group" aria-label="<?php esc_attr_e( 'Light', 'yalla-flora' ); ?>" data-hb-tod-switch>
+					<?php
+					foreach ( array(
+						'auto'  => __( 'Shop’s clock', 'yalla-flora' ),
+						'dawn'  => __( 'Dawn', 'yalla-flora' ),
+						'day'   => __( 'Day', 'yalla-flora' ),
+						'dusk'  => __( 'Dusk', 'yalla-flora' ),
+						'night' => __( 'Night', 'yalla-flora' ),
+					) as $hb_k => $hb_l ) :
+						?>
+						<button type="button" data-hb-tod-set="<?php echo esc_attr( $hb_k ); ?>" aria-pressed="false"><?php echo esc_html( $hb_l ); ?></button>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
 			<p class="hb-footer__coord hb-mono" dir="ltr">31.63° N · 8.01° W</p>
 		</div>
 	</div>

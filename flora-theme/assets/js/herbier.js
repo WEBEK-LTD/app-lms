@@ -76,6 +76,42 @@
 		if (root.getAttribute('data-hb-tod') !== t) { root.setAttribute('data-hb-tod', t); }
 	}
 
+	/* ── The visitor's own light (footer switch) ──────────────────── */
+	function todSwitch() {
+		var box = $('[data-hb-tod-switch]');
+		if (!box) { return; }
+		var btns = $$('[data-hb-tod-set]', box);
+		function own() {
+			try { return localStorage.getItem('hbTod') || ''; } catch (e) { return ''; }
+		}
+		function keep(k) {
+			try {
+				if (k === 'auto') { localStorage.setItem('hbTod', ''); } else { localStorage.setItem('hbTod', k); }
+			} catch (e) {}
+		}
+		function mark() {
+			var o = own();
+			btns.forEach(function (b) {
+				var k = b.getAttribute('data-hb-tod-set');
+				b.setAttribute('aria-pressed', (o ? k === o : k === 'auto') ? 'true' : 'false');
+			});
+		}
+		btns.forEach(function (b) {
+			on(b, 'click', function () {
+				var k = b.getAttribute('data-hb-tod-set');
+				keep(k);
+				if (k === 'auto') {
+					var off = parseInt(C.offset, 10) || 0;
+					setTod(new Date(Date.now() + off * 1000).getUTCHours());
+				} else {
+					root.setAttribute('data-hb-tod', k);
+				}
+				mark();
+			});
+		});
+		mark();
+	}
+
 	/* ── Navigation panels ────────────────────────────────────────── */
 	function nav() {
 		$$('.hb-nav__open').forEach(function (b) {
@@ -352,7 +388,7 @@
 				}
 				pin.classList.add('is-pinned');
 				dist = Math.max(0, track.scrollWidth - outer.clientWidth + parseFloat(getComputedStyle(outer).paddingLeft) * 2);
-				pin.style.height = (w.innerHeight + dist) + 'px';
+				pin.style.height = (w.innerHeight - 70 + dist) + 'px';
 				upd();
 			}
 			function upd() {
@@ -364,7 +400,7 @@
 					return;
 				}
 				var r = pin.getBoundingClientRect();
-				var p = dist > 0 ? Math.min(1, Math.max(0, -r.top / dist)) : 0;
+				var p = dist > 0 ? Math.min(1, Math.max(0, (70 - r.top) / dist)) : 0;
 				var x = -p * dist * (C.rtl ? -1 : 1);
 				track.style.setProperty('--x', x.toFixed(1) + 'px');
 				if (meter) { meter.parentNode.parentNode.style.setProperty('--p', (0.08 + 0.92 * p).toFixed(3)); }
@@ -402,6 +438,7 @@
 
 	ready(function () {
 		clocks();
+		todSwitch();
 		nav();
 		progress();
 		reveals();

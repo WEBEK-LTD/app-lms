@@ -18,7 +18,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const YF_HB_SPECTRUM_VERSION = 2;
+const YF_HB_SPECTRUM_VERSION = 5;
+const YF_HB_STRIP_VERSION    = 3;
 
 /**
  * Stored swatches of a product.
@@ -199,7 +200,8 @@ function yf_hb_spectrum_sample( $file ) {
 			$dx = ( $x - $n / 2 ) / ( $n / 2 );
 			$dy = ( $y - $n / 2 ) / ( $n / 2 );
 			$cw = 1.4 - min( 1, sqrt( $dx * $dx + $dy * $dy ) ) * 0.8;
-			if ( $ss < 0.16 || $ll > 0.93 || $ll < 0.07 ) {
+			$chroma = max( $r, $g, $b ) - min( $r, $g, $b );
+			if ( $chroma < 26 || $ss < 0.12 || $ll > 0.94 || $ll < 0.07 ) {
 				$k = (int) floor( $ll * 5 );
 				if ( ! isset( $greys[ $k ] ) ) {
 					$greys[ $k ] = array( 0, 0, 0, 0 );
@@ -321,13 +323,37 @@ function yf_hb_spectrum_build( $id ) {
 	);
 	$hue = -1;
 	foreach ( $sw as $c ) {
-		if ( empty( $c['n'] ) && $c['s'] >= 0.22 ) {
+		if ( ! yf_hb_is_neutral( $c ) && (float) $c['w'] >= 0.12 ) {
 			$hue = (int) $c['h'];
 			break;
 		}
 	}
+	$fam   = yf_hb_family( $sw );
+	$named = yf_hb_named_family( $id );
+	if ( '' !== $named && $named !== $fam ) {
+		// The product's name states the colour: the photograph's matching swatch gives the hue.
+		$fam = $named;
+		$hue = -1;
+		foreach ( $sw as $c ) {
+			if ( ! yf_hb_is_neutral( $c ) && yf_hb_family_of( (int) $c['h'], (float) $c['s'], (float) $c['l'] ) === $named ) {
+				$hue = (int) $c['h'];
+				break;
+			}
+		}
+		if ( $hue < 0 && ! in_array( $named, array( 'white', 'dark' ), true ) ) {
+			$hue = array(
+				'red'    => 352,
+				'pink'   => 335,
+				'orange' => 24,
+				'yellow' => 50,
+				'green'  => 110,
+				'blue'   => 215,
+				'purple' => 280,
+			)[ $named ];
+		}
+	}
 	update_post_meta( $id, '_yf_hb_hue', $hue );
-	update_post_meta( $id, '_yf_hb_family', yf_hb_family( $sw ) );
+	update_post_meta( $id, '_yf_hb_family', $fam );
 	delete_transient( 'yf_hb_strip' );
 	return $sw;
 }
@@ -339,16 +365,114 @@ function yf_hb_spectrum_build( $id ) {
  * @return string red | pink | orange | yellow | green | blue | purple | white | dark
  */
 function yf_hb_family( array $sw ) {
+	$neutral = 0.0;
 	foreach ( $sw as $c ) {
-		if ( ! empty( $c['n'] ) || $c['s'] < 0.22 ) {
+		if ( yf_hb_is_neutral( $c ) && (float) $c['l'] > 0.55 ) {
+			$neutral += (float) $c['w'];
+		}
+	}
+	foreach ( $sw as $c ) {
+		if ( yf_hb_is_neutral( $c ) || (float) $c['w'] < 0.12 ) {
 			continue;
 		}
-		return yf_hb_family_of( (int) $c['h'], (float) $c['s'], (float) $c['l'] );
+		$fam = yf_hb_family_of( (int) $c['h'], (float) $c['s'], (float) $c['l'] );
+		// Leaves are not the flower: white flowers with their foliage are white.
+		if ( 'green' === $fam && (float) $c['w'] < 0.55 && $neutral >= 0.12 ) {
+			return 'white';
+		}
+		return $fam;
 	}
 	if ( $sw && (float) $sw[0]['l'] < 0.3 ) {
 		return 'dark';
 	}
 	return 'white';
+}
+
+/**
+ * Is a swatch a neutral (white, cream, ivory, grey, black) rather than a
+ * colour? Judged by chroma, not HSL saturation, which overstates pale tints.
+ *
+ * @param array $c Swatch.
+ * @return bool
+ */
+function yf_hb_is_neutral( array $c ) {
+	if ( ! empty( $c['n'] ) ) {
+		return true;
+	}
+	$hex = ltrim( (string) $c['hex'], '#' );
+	if ( 6 !== strlen( $hex ) ) {
+		return true;
+	}
+	$r      = hexdec( substr( $hex, 0, 2 ) );
+	$g      = hexdec( substr( $hex, 2, 2 ) );
+	$b      = hexdec( substr( $hex, 4, 2 ) );
+	$chroma = max( $r, $g, $b ) - min( $r, $g, $b );
+	$l      = (float) $c['l'];
+	$h      = (int) $c['h'];
+	if ( $chroma < 40 ) {
+		return true;
+	}
+	// Cream and ivory petals: pale, warm, little colour.
+	if ( $h >= 28 && $h <= 75 && $l > 0.6 && $chroma < 90 ) {
+		return true;
+	}
+	return false;
+}
+
+/**
+ * The colour a product's English name states ("12 White Roses", "Orange
+ * roses box"): the first colour word of the name, or the plants family.
+ *
+ * @param int $id Product.
+ * @return string Family, '' when the name names none.
+ */
+function yf_hb_named_family( $id ) {
+	$name  = strtolower( (string) get_post_field( 'post_title', (int) $id, 'raw' ) );
+	$words = array(
+		'red'      => 'red',
+		'scarlet'  => 'red',
+		'ruby'     => 'red',
+		'rouge'    => 'red',
+		'pink'     => 'pink',
+		'blush'    => 'pink',
+		'white'    => 'white',
+		'ivory'    => 'white',
+		'cream'    => 'white',
+		'blanc'    => 'white',
+		'blanche'  => 'white',
+		'yellow'   => 'yellow',
+		'sunflower' => 'yellow',
+		'orange'   => 'orange',
+		'peach'    => 'orange',
+		'purple'   => 'purple',
+		'lilac'    => 'purple',
+		'lavender' => 'purple',
+		'violet'   => 'purple',
+		'blue'     => 'blue',
+		'black'    => 'dark',
+	);
+	$best = '';
+	$pos  = PHP_INT_MAX;
+	foreach ( $words as $w => $f ) {
+		if ( preg_match( '/\b' . $w . '\b/', $name, $m, PREG_OFFSET_CAPTURE ) && $m[0][1] < $pos ) {
+			$pos  = $m[0][1];
+			$best = $f;
+		}
+	}
+	// "Black box" and "black wrapping" describe the packaging, not the flowers.
+	if ( 'dark' === $best && preg_match( '/black\s+(box|wrap|paper|vase|hat)/', $name ) ) {
+		$best = '';
+		foreach ( $words as $w => $f ) {
+			if ( 'dark' !== $f && preg_match( '/\b' . $w . '\b/', $name ) ) {
+				$best = $f;
+				break;
+			}
+		}
+	}
+	if ( '' === $best && has_term( 'plants-greenery', 'product_cat', (int) $id ) ) {
+		$best = 'green';
+	}
+	return $best;
 }
 
 /**
@@ -451,7 +575,7 @@ function yf_hb_spectrum_rebuild( $offset = 0, $limit = 0 ) {
 function yf_hb_strip() {
 	$cached = get_transient( 'yf_hb_strip' );
 	$lang   = yf_lang();
-	if ( is_array( $cached ) && isset( $cached['v'] ) && YF_HB_SPECTRUM_VERSION === $cached['v'] ) {
+	if ( is_array( $cached ) && isset( $cached['v'] ) && YF_HB_STRIP_VERSION === $cached['v'] ) {
 		return $cached['c'];
 	}
 	global $wpdb;
@@ -470,7 +594,7 @@ function yf_hb_strip() {
 		}
 		$main = null;
 		foreach ( $m['c'] as $c ) {
-			if ( empty( $c['n'] ) && $c['s'] >= 0.22 ) {
+			if ( ! yf_hb_is_neutral( $c ) && (float) $c['w'] >= 0.12 ) {
 				$main = $c;
 				break;
 			}
@@ -484,6 +608,7 @@ function yf_hb_strip() {
 			'hex' => (string) $main['hex'],
 			'h'   => (int) $main['h'],
 			'l'   => (float) $main['l'],
+			'f'   => yf_hb_family( (array) $m['c'] ),
 		);
 	}
 	usort(
@@ -506,7 +631,7 @@ function yf_hb_strip() {
 	set_transient(
 		'yf_hb_strip',
 		array(
-			'v' => YF_HB_SPECTRUM_VERSION,
+			'v' => YF_HB_STRIP_VERSION,
 			'c' => $out,
 		),
 		DAY_IN_SECONDS
@@ -532,12 +657,32 @@ function yf_hb_hue_param() {
 }
 
 /**
+ * The colour family asked for (?colour=pink), or ''.
+ *
+ * @return string
+ */
+function yf_hb_family_param() {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only filter.
+	$v = isset( $_GET['colour'] ) ? sanitize_key( wp_unslash( $_GET['colour'] ) ) : '';
+	return isset( yf_hb_families()[ $v ] ) ? $v : '';
+}
+
+/**
  * Applies the colour filter to the shop query: products whose main hue is
  * within 18° of the chosen one (or neutral ones).
  *
  * @param WP_Query $q Product query.
  */
 function yf_hb_spectrum_query( $q ) {
+	$fam = yf_hb_family_param();
+	if ( '' !== $fam ) {
+		$meta   = (array) $q->get( 'meta_query' );
+		$meta[] = array(
+			'key'   => '_yf_hb_family',
+			'value' => $fam,
+		);
+		$q->set( 'meta_query', $meta );
+	}
 	$hue = yf_hb_hue_param();
 	if ( null === $hue ) {
 		return;

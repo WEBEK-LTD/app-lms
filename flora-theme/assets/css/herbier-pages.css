@@ -52,3 +52,5 @@ html[dir="rtl"] .hb-prose--article>p:first-of-type::first-letter{float:none;font
 /* Comments */
 .hb .comment-list{list-style:none;padding:0}
 .hb .comment-respond input,.hb .comment-respond textarea{border:0;border-bottom:1px solid var(--hb-line);background:transparent;border-radius:0;width:100%;padding:10px 0;font:inherit}
+.hb-searchres__head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:18px}
+.hb-searchres__head .hb-label{margin:0}

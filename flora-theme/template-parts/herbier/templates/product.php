@@ -28,7 +28,7 @@ while ( have_posts() ) :
 	$hb_stems   = $hb_r['stems'] ? $hb_r['stems'] : ( $hb_vstems ? (int) reset( $hb_vstems ) : 0 );
 	$hb_head    = '';
 	foreach ( $hb_r['colours'] as $hb_c ) {
-		if ( empty( $hb_c['n'] ) ) {
+		if ( ! yf_hb_is_neutral( $hb_c ) ) {
 			$hb_head = $hb_c['hex'];
 			break;
 		}

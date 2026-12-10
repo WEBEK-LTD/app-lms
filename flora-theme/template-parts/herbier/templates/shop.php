@@ -124,11 +124,15 @@ $hb_sort = isset( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'
 			</div>
 		</div>
 
-		<?php if ( $hb_act || null !== $hb_hue ) : ?>
+		<?php $hb_fam = yf_hb_family_param(); ?>
+		<?php if ( $hb_act || null !== $hb_hue || '' !== $hb_fam ) : ?>
 			<ul class="hb-active">
 				<?php foreach ( $hb_act as $hb_a ) : ?>
 					<li><a href="<?php echo esc_url( $hb_a[1] ); ?>"><?php echo esc_html( $hb_a[0] ); ?> <span aria-hidden="true">×</span><span class="screen-reader-text"><?php esc_html_e( 'Remove', 'yalla-flora' ); ?></span></a></li>
 				<?php endforeach; ?>
+				<?php if ( '' !== $hb_fam ) : ?>
+					<li><a href="<?php echo esc_url( yf_hb_shop_url( array( 'colour' => null ) ) ); ?>"><?php echo esc_html( yf_hb_families()[ $hb_fam ] ); ?> <span aria-hidden="true">×</span><span class="screen-reader-text"><?php esc_html_e( 'Remove', 'yalla-flora' ); ?></span></a></li>
+				<?php endif; ?>
 				<?php if ( null !== $hb_hue ) : ?>
 					<li><a href="<?php echo esc_url( yf_hb_shop_url( array( 'hue' => null ) ) ); ?>"><i class="hb-hue-dot" style="--c:<?php echo esc_attr( $hb_hue < 0 ? '#e8e4dc' : 'hsl(' . (int) $hb_hue . ' 70% 50%)' ); ?>"></i><?php echo esc_html( $hb_hue < 0 ? yf_hb_families()['white'] : yf_hb_families()[ yf_hb_family_of( $hb_hue ) ] ); ?> <span aria-hidden="true">×</span></a></li>
 				<?php endif; ?>

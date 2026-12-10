@@ -110,7 +110,7 @@ function yf_hb_swatches( array $colours, $mode = 'row' ) {
 		$html = '<ol class="hb-swlist">';
 		foreach ( $colours as $c ) {
 			$fam   = yf_hb_families();
-			$name  = ! empty( $c['n'] ) || $c['s'] < 0.22 ? ( $c['l'] < 0.3 ? $fam['dark'] : $fam['white'] ) : $fam[ yf_hb_family_of( (int) $c['h'], (float) $c['s'], (float) $c['l'] ) ];
+			$name  = yf_hb_is_neutral( $c ) ? ( $c['l'] < 0.3 ? $fam['dark'] : $fam['white'] ) : $fam[ yf_hb_family_of( (int) $c['h'], (float) $c['s'], (float) $c['l'] ) ];
 			$html .= '<li><i style="--c:' . esc_attr( $c['hex'] ) . '"></i><span class="hb-swlist__n">' . esc_html( $name ) . '</span><span class="hb-mono hb-swlist__hex" dir="ltr">' . esc_html( strtoupper( $c['hex'] ) ) . '</span><span class="hb-mono hb-swlist__w">' . esc_html( (string) round( $c['w'] * 100 ) ) . '%</span></li>';
 		}
 		return $html . '</ol>';
@@ -133,7 +133,7 @@ function yf_hb_shop_url( array $changes ) {
 	$base = function_exists( 'yf_shop_filter_url' ) ? yf_shop_filter_url( array() ) : ( is_tax() ? get_term_link( get_queried_object() ) : wc_get_page_permalink( 'shop' ) );
 	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only filters.
 	$keep = array();
-	foreach ( array( 'hue', 'view' ) as $k ) {
+	foreach ( array( 'hue', 'colour', 'view' ) as $k ) {
 		if ( isset( $_GET[ $k ] ) && '' !== $_GET[ $k ] ) {
 			$keep[ $k ] = sanitize_text_field( wp_unslash( $_GET[ $k ] ) );
 		}
@@ -172,6 +172,36 @@ function yf_hb_strip_html( array $args = array() ) {
 		)
 	);
 	$strip = yf_hb_strip();
+	// On a category or tag, the strip holds that family's specimens only.
+	if ( 'shop' === $a['context'] && ( is_product_category() || is_product_tag() ) ) {
+		$term = get_queried_object();
+		if ( $term instanceof WP_Term ) {
+			$in    = array_flip(
+				get_posts(
+					array(
+						'post_type'      => 'product',
+						'post_status'    => 'publish',
+						'fields'         => 'ids',
+						'posts_per_page' => -1,
+						'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+							array(
+								'taxonomy' => $term->taxonomy,
+								'terms'    => $term->term_id,
+							),
+						),
+					)
+				)
+			);
+			$strip = array_values(
+				array_filter(
+					$strip,
+					function ( $c ) use ( $in ) {
+						return isset( $in[ $c['id'] ] );
+					}
+				)
+			);
+		}
+	}
 	if ( count( $strip ) < 6 ) {
 		return '';
 	}
@@ -188,32 +218,39 @@ function yf_hb_strip_html( array $args = array() ) {
 	$html .= '<ol class="hb-strip-colour__stops">';
 	foreach ( $strip as $i => $c ) {
 		$h      = $c['h'] < 0 ? 'n' : (string) $c['h'];
-		$url    = 'shop' === $a['context'] ? yf_hb_shop_url( array( 'hue' => $h ) ) : add_query_arg( 'hue', $h, $base );
+		$url    = 'shop' === $a['context'] ? yf_hb_shop_url( array( 'hue' => $h, 'colour' => null ) ) : add_query_arg( 'hue', $h, $base );
 		$on     = null !== $hue && ( ( $hue < 0 && $c['h'] < 0 ) || ( $hue >= 0 && $c['h'] >= 0 && min( abs( $hue - $c['h'] ), 360 - abs( $hue - $c['h'] ) ) <= 18 ) );
 		$label  = $c['h'] < 0 ? __( 'White & neutral', 'yalla-flora' ) : yf_hb_families()[ yf_hb_family_of( $c['h'], 0.6, $c['l'] ) ];
 		$html  .= '<li' . ( $on ? ' class="is-on"' : '' ) . ' style="--c:' . esc_attr( $c['hex'] ) . '"><a href="' . esc_url( $url ) . '" data-hue="' . esc_attr( $h ) . '" tabindex="-1" aria-hidden="true" title="' . esc_attr( $label . ' · ' . strtoupper( $c['hex'] ) ) . '"></a></li>';
 	}
 	$html .= '</ol></div>';
-	// Keyboard and screen readers: the families as plain links.
+	// Keyboard and screen readers (and everyone): the families as plain links.
 	$fams = array();
 	foreach ( $strip as $c ) {
-		$f = $c['h'] < 0 ? 'white' : yf_hb_family_of( $c['h'], 0.6, $c['l'] );
+		$f = ! empty( $c['f'] ) ? $c['f'] : ( $c['h'] < 0 ? 'white' : yf_hb_family_of( $c['h'], 0.6, $c['l'] ) );
 		if ( ! isset( $fams[ $f ] ) ) {
 			$fams[ $f ] = array(
-				'h'   => $c['h'] < 0 ? 'n' : (string) $c['h'],
 				'hex' => $c['hex'],
 				'n'   => 0,
 			);
 		}
 		++$fams[ $f ]['n'];
 	}
+	$order = array_keys( yf_hb_families() );
+	uksort(
+		$fams,
+		function ( $a, $b ) use ( $order ) {
+			return array_search( $a, $order, true ) <=> array_search( $b, $order, true );
+		}
+	);
+	$cur   = yf_hb_family_param();
 	$html .= '<ul class="hb-strip-colour__fams">';
 	foreach ( $fams as $f => $d ) {
-		$url   = 'shop' === $a['context'] ? yf_hb_shop_url( array( 'hue' => $d['h'] ) ) : add_query_arg( 'hue', $d['h'], $base );
-		$html .= '<li><a href="' . esc_url( $url ) . '"><i style="--c:' . esc_attr( $d['hex'] ) . '"></i>' . esc_html( yf_hb_families()[ $f ] ) . ' <span class="hb-mono hb-dim">' . esc_html( (string) $d['n'] ) . '</span></a></li>';
+		$url   = 'shop' === $a['context'] ? yf_hb_shop_url( array( 'colour' => $f, 'hue' => null ) ) : add_query_arg( 'colour', $f, $base );
+		$html .= '<li><a href="' . esc_url( $url ) . '"' . ( $cur === $f ? ' aria-current="true"' : '' ) . '><i style="--c:' . esc_attr( yf_hb_family_swatch( $f ) ) . '"></i>' . esc_html( yf_hb_families()[ $f ] ) . ' <span class="hb-mono hb-dim">' . esc_html( (string) $d['n'] ) . '</span></a></li>';
 	}
-	if ( null !== $hue && 'shop' === $a['context'] ) {
-		$html .= '<li class="hb-strip-colour__clear"><a href="' . esc_url( yf_hb_shop_url( array( 'hue' => null ) ) ) . '">' . esc_html__( 'Every colour', 'yalla-flora' ) . ' ×</a></li>';
+	if ( ( null !== $hue || '' !== $cur ) && 'shop' === $a['context'] ) {
+		$html .= '<li class="hb-strip-colour__clear"><a href="' . esc_url( yf_hb_shop_url( array( 'hue' => null, 'colour' => null ) ) ) . '">' . esc_html__( 'Every colour', 'yalla-flora' ) . ' ×</a></li>';
 	}
 	$html .= '</ul></div>';
 	return $html;
@@ -285,4 +322,25 @@ function yf_hb_products( $source, $limit = 8 ) {
 	}
 	$q = new WP_Query( $args );
 	return array_map( 'intval', $q->posts );
+}
+
+/**
+ * The swatch that stands for a colour family in the filters.
+ *
+ * @param string $family Family.
+ * @return string Hex.
+ */
+function yf_hb_family_swatch( $family ) {
+	$c = array(
+		'red'    => '#a8172e',
+		'pink'   => '#e58aa6',
+		'orange' => '#de7f3b',
+		'yellow' => '#e6c44a',
+		'green'  => '#58753a',
+		'blue'   => '#4b7cbe',
+		'purple' => '#7b4a9e',
+		'white'  => '#ece7da',
+		'dark'   => '#26221f',
+	);
+	return isset( $c[ $family ] ) ? $c[ $family ] : '#999999';
 }

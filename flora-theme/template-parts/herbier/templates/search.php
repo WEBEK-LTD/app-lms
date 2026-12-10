@@ -22,12 +22,31 @@ yf_hb_title_band(
 );
 $hb_products = array();
 $hb_other    = array();
+$hb_more     = 0;
+// Specimens are searched on their own (the site search lists pages and the journal).
+if ( yf_wc() && '' !== $hb_q ) {
+	$hb_pq = new WP_Query(
+		array(
+			'post_type'      => 'product',
+			'post_status'    => 'publish',
+			's'              => $hb_q,
+			'posts_per_page' => 12,
+		)
+	);
+	foreach ( $hb_pq->posts as $hb_pp ) {
+		$hb_p = wc_get_product( $hb_pp );
+		if ( $hb_p && $hb_p->is_visible() ) {
+			$hb_products[ $hb_p->get_id() ] = $hb_p;
+		}
+	}
+	$hb_more = (int) $hb_pq->found_posts;
+}
 while ( have_posts() ) {
 	the_post();
 	if ( 'product' === get_post_type() ) {
 		$hb_p = wc_get_product( get_the_ID() );
 		if ( $hb_p ) {
-			$hb_products[] = $hb_p;
+			$hb_products[ $hb_p->get_id() ] = $hb_p;
 		}
 	} else {
 		$hb_other[] = get_post();
@@ -37,8 +56,13 @@ while ( have_posts() ) {
 <div class="hb-wrap hb-searchres">
 	<?php if ( $hb_products ) : ?>
 		<section class="hb-searchres__block">
-			<p class="hb-label"><span class="hb-mono"><?php echo esc_html( yf_hb_no( count( $hb_products ) ) ); ?></span> <?php esc_html_e( 'Specimens', 'yalla-flora' ); ?></p>
-			<?php echo yf_hb_plates( $hb_products ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<header class="hb-searchres__head">
+				<p class="hb-label"><span class="hb-mono"><?php echo esc_html( yf_hb_no( max( $hb_more, count( $hb_products ) ) ) ); ?></span> <?php esc_html_e( 'Specimens', 'yalla-flora' ); ?></p>
+				<?php if ( $hb_more > count( $hb_products ) ) : ?>
+					<a class="hb-link" href="<?php echo esc_url( add_query_arg( array( 's' => rawurlencode( $hb_q ), 'post_type' => 'product' ), home_url( '/' ) ) ); ?>"><?php echo esc_html( sprintf( /* translators: %d: number of products */ __( 'See all %d specimens', 'yalla-flora' ), $hb_more ) ); ?> <span aria-hidden="true">→</span></a>
+				<?php endif; ?>
+			</header>
+			<?php echo yf_hb_plates( array_values( $hb_products ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		</section>
 	<?php endif; ?>
 	<?php if ( $hb_other ) : ?>
