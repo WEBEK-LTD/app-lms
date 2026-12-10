@@ -119,9 +119,10 @@ Sign-in 42, Emails 44), `system` (General 90, Demo 95).
 - `yf_delivery_promise( $product = null )` → text like "Order within 2 h 10 min for delivery today".
 - Writes the order meta shared with the Yallapp plugin (wp-plugin/yallapp/includes/store/class-checkout.php):
   `_yallapp_delivery_date` (Y-m-d), `_yallapp_delivery_slot`, `_yallapp_delivery_slot_label`, `_yallapp_gift_message`,
-  `_yallapp_sender` (array name/phone/email), `_yallapp_recipient` (array name/phone), `_yallapp_gift_anonymous`;
+  `_yallapp_sender` (array name/phone/email), `_yallapp_recipient` (array name/phone/email, email optional), `_yallapp_gift_anonymous`;
   plus `_yf_zone` (path of ids) and `_yf_zone_label` ("Morocco › Marrakech › Guéliz").
 - Checkout templates `woocommerce/checkout/*` belong to this module.
+- Order status "Out for delivery" is `wc-shipped` (the Yallapp plugin maps it to its out_for_delivery stage); moving an order to it fires `yf_delivery_out_for_delivery( $order )`.
 
 ### Marketing (module marketing)
 - Flash sales: `yf_flash_sale_active( $product )`, `yf_flash_sale_end( $product )`, `yf_flash_sale_products( $campaign_id = 0 )`, `yf_flash_campaigns()`.
