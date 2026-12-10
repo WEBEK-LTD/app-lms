@@ -14,7 +14,6 @@ $mj_cats = function_exists( 'yf_layout_popular_cats' ) ? yf_layout_popular_cats(
 <section class="mj-404">
 	<div class="mj-wrap mj-404__in">
 		<div class="mj-404__arch" aria-hidden="true">
-			<?php echo yf_mj_ornament( 'arch', 'mj-404__line' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
 			<span class="mj-404__no">404</span>
 		</div>
 		<div class="mj-404__text">

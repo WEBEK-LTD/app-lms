@@ -16,7 +16,9 @@ defined( 'ABSPATH' ) || exit;
 
 $s     = $args['s'];
 $uid   = $args['uid'];
-$style = in_array( $s['style'] ?? 'full', array( 'full', 'split', 'arch', 'minimal' ), true ) ? ( $s['style'] ?? 'full' ) : 'full';
+$style = (string) ( $s['style'] ?? 'full' );
+$style = 'arch' === $style ? 'stage' : $style; // "arch" was the earlier name of "stage".
+$style = in_array( $style, array( 'full', 'split', 'stage', 'minimal' ), true ) ? $style : 'full';
 $title = yf_mj_t( $s['title'] ?? '' );
 $lead  = yf_mj_t( $s['lead'] ?? '' );
 $eye   = yf_mj_t( $s['eyebrow'] ?? '' );
@@ -95,7 +97,6 @@ if ( 'full' === $style ) :
 	$many = count( $slides ) > 1;
 	?>
 	<div class="mj-hero mj-hero--full"<?php echo $many ? ' data-mj-slides role="region" aria-roledescription="' . esc_attr__( 'carousel', 'yalla-flora' ) . '" aria-label="' . esc_attr( wp_strip_all_tags( $title ) ) . '"' : ''; ?>>
-		<?php echo yf_mj_ornament( 'khatam', 'mj-hero__star' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
 		<div class="mj-wrap mj-hero__grid">
 			<div class="mj-hero__text">
 				<?php echo $intro . $heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
@@ -107,7 +108,6 @@ if ( 'full' === $style ) :
 			<?php if ( $slides ) : ?>
 				<div class="mj-hero__stage">
 					<div class="mj-hero__window">
-						<?php echo yf_mj_ornament( 'arch', 'mj-hero__archline' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
 						<div class="mj-hero__arch">
 							<?php foreach ( $slides as $i => $sl ) : ?>
 								<figure class="mj-hero__slide mj-obj mj-obj--ivory<?php echo 0 === $i ? ' is-on' : ''; ?>" data-mj-slide aria-roledescription="<?php esc_attr_e( 'slide', 'yalla-flora' ); ?>" aria-label="<?php echo esc_attr( ( $i + 1 ) . ' / ' . count( $slides ) ); ?>" aria-hidden="<?php echo 0 === $i ? 'false' : 'true'; ?>"><?php echo $sl['img']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image(). ?></figure>
@@ -173,10 +173,7 @@ $img = $refs ? yf_mj_img(
 		</div>
 		<?php if ( '' !== $img ) : ?>
 			<figure class="mj-hero__media">
-				<?php if ( 'arch' === $style ) : ?>
-					<?php echo yf_mj_ornament( 'arch', 'mj-hero__archline' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
-				<?php endif; ?>
-				<span class="mj-obj<?php echo 'arch' === $style ? ' mj-obj--arch' : ''; ?>" data-mj-reveal><?php echo $img; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image(). ?></span>
+				<span class="mj-obj<?php echo 'stage' === $style ? ' mj-obj--stage' : ''; ?>" data-mj-reveal><?php echo $img; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image(). ?></span>
 			</figure>
 		<?php endif; ?>
 	</div>

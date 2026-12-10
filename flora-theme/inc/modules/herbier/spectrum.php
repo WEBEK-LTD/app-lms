@@ -58,245 +58,31 @@ function yf_hb_spectrum_budget() {
 }
 
 /**
- * RGB → HSL.
- *
- * @param int $r Red 0–255.
- * @param int $g Green.
- * @param int $b Blue.
- * @return float[] h 0–360, s 0–1, l 0–1.
+ * Kept for Herbier: see yf_img_hsl() in inc/core/image-tools.php.
  */
 function yf_hb_hsl( $r, $g, $b ) {
-	$r  /= 255;
-	$g  /= 255;
-	$b  /= 255;
-	$max = max( $r, $g, $b );
-	$min = min( $r, $g, $b );
-	$l   = ( $max + $min ) / 2;
-	$d   = $max - $min;
-	if ( $d < 0.00001 ) {
-		return array( 0.0, 0.0, $l );
-	}
-	$s = $l > 0.5 ? $d / ( 2 - $max - $min ) : $d / ( $max + $min );
-	if ( $max === $r ) {
-		$h = ( $g - $b ) / $d + ( $g < $b ? 6 : 0 );
-	} elseif ( $max === $g ) {
-		$h = ( $b - $r ) / $d + 2;
-	} else {
-		$h = ( $r - $g ) / $d + 4;
-	}
-	return array( $h * 60, $s, $l );
+	return yf_img_hsl( $r, $g, $b );
 }
 
 /**
- * Opens an image file with GD.
- *
- * @param string $file Path.
- * @return resource|GdImage|false
+ * Kept for Herbier: see yf_img_open() in inc/core/image-tools.php.
  */
 function yf_hb_gd_open( $file ) {
-	if ( ! function_exists( 'imagecreatetruecolor' ) || ! is_readable( $file ) ) {
-		return false;
-	}
-	$type = function_exists( 'wp_check_filetype' ) ? wp_check_filetype( $file ) : array( 'type' => '' );
-	$mime = (string) $type['type'];
-	// phpcs:disable WordPress.PHP.NoSilencedErrors.Discouraged -- a broken photo must not break the page.
-	if ( 'image/webp' === $mime && function_exists( 'imagecreatefromwebp' ) ) {
-		return @imagecreatefromwebp( $file );
-	}
-	if ( 'image/png' === $mime ) {
-		return @imagecreatefrompng( $file );
-	}
-	if ( 'image/jpeg' === $mime ) {
-		return @imagecreatefromjpeg( $file );
-	}
-	if ( 'image/gif' === $mime ) {
-		return @imagecreatefromgif( $file );
-	}
-	$data = file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local upload.
-	return $data ? @imagecreatefromstring( $data ) : false;
-	// phpcs:enable
+	return yf_img_open( $file );
 }
 
 /**
- * The smallest stored size of an attachment that is still big enough to
- * sample (faster than the full photograph).
- *
- * @param int $att Attachment id.
- * @return string Path ('' when none).
+ * Kept for Herbier: see yf_img_sample_file() in inc/core/image-tools.php.
  */
 function yf_hb_spectrum_file( $att ) {
-	$file = (string) get_attached_file( $att );
-	if ( '' === $file ) {
-		return '';
-	}
-	$meta = wp_get_attachment_metadata( $att );
-	if ( is_array( $meta ) && ! empty( $meta['sizes'] ) ) {
-		$best = '';
-		$bw   = PHP_INT_MAX;
-		foreach ( $meta['sizes'] as $s ) {
-			$w = isset( $s['width'] ) ? (int) $s['width'] : 0;
-			if ( $w >= 140 && $w < $bw && ! empty( $s['file'] ) ) {
-				$bw   = $w;
-				$best = $s['file'];
-			}
-		}
-		if ( $best ) {
-			$p = trailingslashit( dirname( $file ) ) . $best;
-			if ( is_readable( $p ) ) {
-				return $p;
-			}
-		}
-	}
-	return $file;
+	return yf_img_sample_file( $att );
 }
 
 /**
- * Samples an image file into swatches.
- *
- * @param string $file Path.
- * @return array[] Swatches.
+ * Kept for Herbier: see yf_img_swatches() in inc/core/image-tools.php.
  */
 function yf_hb_spectrum_sample( $file ) {
-	$src = yf_hb_gd_open( $file );
-	if ( ! $src ) {
-		return array();
-	}
-	$w  = imagesx( $src );
-	$h  = imagesy( $src );
-	$n  = 56;
-	$im = imagecreatetruecolor( $n, $n );
-	imagecopyresampled( $im, $src, 0, 0, 0, 0, $n, $n, $w, $h );
-	imagedestroy( $src );
-
-	// The colour of the four corners is taken as the studio background.
-	$bg = array();
-	foreach ( array( array( 1, 1 ), array( $n - 2, 1 ), array( 1, $n - 2 ), array( $n - 2, $n - 2 ) ) as $c ) {
-		$rgb  = imagecolorat( $im, $c[0], $c[1] );
-		$bg[] = array( ( $rgb >> 16 ) & 255, ( $rgb >> 8 ) & 255, $rgb & 255 );
-	}
-
-	$bins   = array();
-	$total  = 0;
-	$greys  = array();
-	$gcount = 0;
-	for ( $y = 0; $y < $n; $y++ ) {
-		for ( $x = 0; $x < $n; $x++ ) {
-			$rgb = imagecolorat( $im, $x, $y );
-			$r   = ( $rgb >> 16 ) & 255;
-			$g   = ( $rgb >> 8 ) & 255;
-			$b   = $rgb & 255;
-			$far = true;
-			foreach ( $bg as $c ) {
-				if ( abs( $c[0] - $r ) + abs( $c[1] - $g ) + abs( $c[2] - $b ) < 36 ) {
-					$far = false;
-					break;
-				}
-			}
-			if ( ! $far ) {
-				continue;
-			}
-			list( $hh, $ss, $ll ) = yf_hb_hsl( $r, $g, $b );
-			// Centre pixels weigh more: the bouquet is in the middle of the photograph.
-			$dx = ( $x - $n / 2 ) / ( $n / 2 );
-			$dy = ( $y - $n / 2 ) / ( $n / 2 );
-			$cw = 1.4 - min( 1, sqrt( $dx * $dx + $dy * $dy ) ) * 0.8;
-			$chroma = max( $r, $g, $b ) - min( $r, $g, $b );
-			if ( $chroma < 26 || $ss < 0.12 || $ll > 0.94 || $ll < 0.07 ) {
-				$k = (int) floor( $ll * 5 );
-				if ( ! isset( $greys[ $k ] ) ) {
-					$greys[ $k ] = array( 0, 0, 0, 0 );
-				}
-				$greys[ $k ][0] += $r * $cw;
-				$greys[ $k ][1] += $g * $cw;
-				$greys[ $k ][2] += $b * $cw;
-				$greys[ $k ][3] += $cw;
-				$gcount         += $cw;
-				continue;
-			}
-			$key = (int) floor( $hh / 15 ) . ':' . (int) floor( $ll * 4 );
-			if ( ! isset( $bins[ $key ] ) ) {
-				$bins[ $key ] = array( 0, 0, 0, 0, 0 );
-			}
-			$wgt              = $cw * ( 0.6 + $ss );
-			$bins[ $key ][0] += $r * $wgt;
-			$bins[ $key ][1] += $g * $wgt;
-			$bins[ $key ][2] += $b * $wgt;
-			$bins[ $key ][3] += $wgt;
-			$bins[ $key ][4] += $cw;
-			$total           += $wgt;
-		}
-	}
-	imagedestroy( $im );
-
-	$cands = array();
-	foreach ( $bins as $bin ) {
-		if ( $bin[3] <= 0 ) {
-			continue;
-		}
-		$r       = (int) round( $bin[0] / $bin[3] );
-		$g       = (int) round( $bin[1] / $bin[3] );
-		$b       = (int) round( $bin[2] / $bin[3] );
-		$cands[] = array( $r, $g, $b, $bin[3] );
-	}
-	usort(
-		$cands,
-		function ( $a, $b ) {
-			return $b[3] <=> $a[3];
-		}
-	);
-	// Merge groups that look the same to the eye.
-	$kept = array();
-	foreach ( $cands as $c ) {
-		$merged = false;
-		foreach ( $kept as &$k ) {
-			if ( abs( $k[0] - $c[0] ) + abs( $k[1] - $c[1] ) + abs( $k[2] - $c[2] ) < 70 ) {
-				$k[3]  += $c[3];
-				$merged = true;
-				break;
-			}
-		}
-		unset( $k );
-		if ( ! $merged ) {
-			$kept[] = $c;
-		}
-	}
-	$all = $total + $gcount * 0.6;
-	$out = array();
-	foreach ( $kept as $c ) {
-		if ( $all > 0 && $c[3] / $all < 0.03 ) {
-			continue;
-		}
-		$out[] = array( $c[0], $c[1], $c[2], $all > 0 ? $c[3] / $all : 0, false );
-	}
-	// A white or neutral bouquet: its greys count as colours too.
-	krsort( $greys );
-	foreach ( $greys as $gr ) {
-		if ( $gr[3] <= 0 || ( $all > 0 && ( $gr[3] * 0.6 ) / $all < 0.12 ) ) {
-			continue;
-		}
-		$out[] = array( (int) round( $gr[0] / $gr[3] ), (int) round( $gr[1] / $gr[3] ), (int) round( $gr[2] / $gr[3] ), $all > 0 ? ( $gr[3] * 0.6 ) / $all : 0, true );
-	}
-	usort(
-		$out,
-		function ( $a, $b ) {
-			return $b[3] <=> $a[3];
-		}
-	);
-	$out = array_slice( $out, 0, 5 );
-	$sum = array_sum( array_column( $out, 3 ) );
-	$res = array();
-	foreach ( $out as $c ) {
-		list( $hh, $ss, $ll ) = yf_hb_hsl( $c[0], $c[1], $c[2] );
-		$res[]                = array(
-			'hex' => sprintf( '#%02x%02x%02x', $c[0], $c[1], $c[2] ),
-			'w'   => $sum > 0 ? round( $c[3] / $sum, 3 ) : 0,
-			'h'   => (int) round( $hh ) % 360,
-			's'   => round( $ss, 3 ),
-			'l'   => round( $ll, 3 ),
-			'n'   => $c[4] ? 1 : 0,
-		);
-	}
-	return $res;
+	return yf_img_swatches( $file );
 }
 
 /**

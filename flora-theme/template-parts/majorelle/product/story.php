@@ -32,7 +32,6 @@ $steps = array(
 	<div class="mj-wrap mj-story__in">
 		<?php if ( '' !== $img ) : ?>
 			<figure class="mj-story__media">
-				<?php echo yf_mj_ornament( 'arch', 'mj-story__arch' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
 				<span class="mj-obj mj-obj--arch mj-obj--ivory" data-mj-reveal><?php echo $img; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image(). ?></span>
 			</figure>
 		<?php endif; ?>

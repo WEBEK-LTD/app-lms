@@ -43,7 +43,7 @@ return array(
 		/* Hero */
 		array(
 			'type'    => 'hero',
-			'style'   => 'arch',
+			'style'   => 'stage',
 			'tone'    => 'ivory',
 			'eyebrow' => array(
 				'en' => 'The journal',

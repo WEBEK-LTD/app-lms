@@ -520,5 +520,5 @@ function yf_mj_icon( $name, $size = 24 ) {
 	$name = (string) $name;
 	$key  = isset( $map[ $name ] ) ? $map[ $name ] : str_replace( '_', '-', $name );
 	$svg  = yf_icon( $key, $size, 'mj-ic' );
-	return '' !== $svg ? $svg : yf_mj_ornament( 'star', 'mj-ic' );
+	return $svg;
 }

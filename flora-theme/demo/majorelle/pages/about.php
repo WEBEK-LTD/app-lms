@@ -44,7 +44,7 @@ return array(
 
 		array(
 			'type'    => 'hero',
-			'style'   => 'arch',
+			'style'   => 'stage',
 			'tone'    => 'paper',
 			'eyebrow' => array(
 				'en' => 'About us',

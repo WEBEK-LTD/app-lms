@@ -33,6 +33,25 @@ i18n, currency, layout, shop, delivery, marketing, sections, majorelle, seo,
 auth, mail, demo. A module must not fail when another is missing: guard calls with
 `function_exists()`.
 
+### Image tools (inc/core/image-tools.php)
+
+Shared by every template (Majorelle, Herbier), loaded before the modules:
+
+- `yf_img_open()`, `yf_img_sample_file()`, `yf_img_swatches()`,
+  `yf_img_hsl()`: GD sampling (Herbier's `yf_hb_*` names are thin wrappers).
+- `yf_img_rgb( $product_id )`: the product's dominant colour, meta `_yf_rgb`
+  (with `_yf_rgb_img`, the photo it was read from, and `_yf_swatches`).
+- `yf_img_cutout( $attachment_id, $compute )`: the transparent cut-out of a
+  photo, meta `_yf_cutout` (WebP with alpha at 760 and 360 px next to the
+  original). It is accepted only on a plain near-white ground (edge
+  standard deviation ≤ 12) keeping 15–92% of the picture; a picture that is
+  already transparent keeps its own alpha. Otherwise `ok` is false with a
+  `reason` (`ground`, `coverage`), and templates show a framed photo.
+- Made on upload, when a product's main photo changes, and by the demo
+  import; Products › Cut-out column (Regenerate), the bulk action "Rebuild
+  cut-outs and colours", and a product box to upload the shop's own cut-out,
+  which is never overwritten.
+
 ## Naming
 
 - PHP functions `yf_<module>_*` (public API functions listed below may be

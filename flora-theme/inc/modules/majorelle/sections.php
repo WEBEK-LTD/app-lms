@@ -17,13 +17,13 @@ defined( 'ABSPATH' ) || exit;
  */
 function yf_mj_section_types() {
 	return array(
-		'hero'       => array( __( 'Majorelle hero', 'yalla-flora' ), __( 'Opening of a page: full photograph, split, arch or minimal.', 'yalla-flora' ), 'design', 'eicon-header' ),
+		'hero'       => array( __( 'Majorelle hero', 'yalla-flora' ), __( 'Opening of a page: full photograph, split, stage or minimal.', 'yalla-flora' ), 'design', 'eicon-header' ),
 		'prose'      => array( __( 'Majorelle text', 'yalla-flora' ), __( 'A long text with an optional table of contents.', 'yalla-flora' ), 'article', 'eicon-text' ),
 		'split'      => array( __( 'Majorelle story', 'yalla-flora' ), __( 'Text beside a framed photograph.', 'yalla-flora' ), 'news', 'eicon-image-box' ),
 		'steps'      => array( __( 'Majorelle steps', 'yalla-flora' ), __( 'Numbered steps.', 'yalla-flora' ), 'list', 'eicon-number-field' ),
 		'cards'      => array( __( 'Majorelle cards', 'yalla-flora' ), __( 'Photographs with a title and a line, linked.', 'yalla-flora' ), 'grid', 'eicon-gallery-grid' ),
 		'products'   => array( __( 'Majorelle products', 'yalla-flora' ), __( 'Products in a grid, a rail or an editorial layout.', 'yalla-flora' ), 'store', 'eicon-products' ),
-		'categories' => array( __( 'Majorelle categories', 'yalla-flora' ), __( 'Categories as arched tiles or a rail.', 'yalla-flora' ), 'tag', 'eicon-product-categories' ),
+		'categories' => array( __( 'Majorelle categories', 'yalla-flora' ), __( 'Categories as stage tiles or a rail.', 'yalla-flora' ), 'tag', 'eicon-product-categories' ),
 		'occasions'  => array( __( 'Majorelle occasions', 'yalla-flora' ), __( 'A moving line of occasions with photographs.', 'yalla-flora' ), 'gift', 'eicon-slider-push' ),
 		'quote'      => array( __( 'Majorelle quote', 'yalla-flora' ), __( 'A short quotation beside a photograph.', 'yalla-flora' ), 'quote', 'eicon-blockquote' ),
 		'faq'        => array( __( 'Majorelle questions', 'yalla-flora' ), __( 'Questions and answers (FAQPage schema).', 'yalla-flora' ), 'question', 'eicon-accordion' ),
@@ -90,9 +90,6 @@ function yf_mj_get_section( array $s, array $ctx = array() ) {
 	$classes = array( 'mj-s', 'mj-s--' . $type );
 	if ( $tone ) {
 		$classes[] = 'mj-tone--' . $tone;
-	}
-	if ( in_array( $tone, array( 'ink', 'majorelle', 'moss' ), true ) ) {
-		$classes[] = 'mj-dark';
 	}
 	if ( 'hero' === $type ) {
 		$classes[] = 'mj-s--hero-' . sanitize_html_class( (string) ( $s['style'] ?? 'full' ) );
@@ -261,7 +258,7 @@ function yf_mj_section_controls( $type ) {
 						'options' => array(
 							'full'    => __( 'Full photograph', 'yalla-flora' ),
 							'split'   => __( 'Split', 'yalla-flora' ),
-							'arch'    => __( 'Arch', 'yalla-flora' ),
+							'stage'   => __( 'Stage', 'yalla-flora' ),
 							'minimal' => __( 'Minimal', 'yalla-flora' ),
 						),
 					)

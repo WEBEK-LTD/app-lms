@@ -27,7 +27,7 @@ $cats  = get_the_category( $p->ID );
 $min   = function_exists( 'yf_layout_reading_time' ) ? (int) yf_layout_reading_time( $p ) : 0;
 ?>
 <article class="mj-post<?php echo $big ? ' mj-post--big' : ''; ?>" data-mj-rise>
-	<a class="mj-obj mj-post__media" href="<?php echo esc_url( $link ); ?>" tabindex="-1" aria-hidden="true"><?php echo $thumb ? $thumb : yf_mj_ornament( 'khatam', 'mj-post__orn' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+	<a class="mj-obj mj-post__media" href="<?php echo esc_url( $link ); ?>" tabindex="-1" aria-hidden="true"><?php echo $thumb; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 	<div class="mj-post__body">
 		<p class="mj-post__meta">
 			<?php if ( $cats ) : ?>

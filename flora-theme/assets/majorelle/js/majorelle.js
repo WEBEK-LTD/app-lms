@@ -2,7 +2,7 @@
  * Majorelle — behaviour of the template's own pieces. Builds on window.YF
  * (assets/js/theme.js: layers, nav carets, reveal, toasts). No jQuery.
  *
- *   [data-mj-header]   folds the announcement line away on scroll
+ *   [data-mj-header]   the floating glass bar: stuck look, hides on the way down, the same-day clock
  *   [data-mj-mega]     the mega menu picture follows the link under the pointer or focus
  *   [data-mj-reveal]   image reveal (clip-path) once in view; [data-mj-rise] text rises
  *   [data-mj-rail]     horizontal rails: buttons, progress, keyboard
@@ -25,15 +25,66 @@
 	function on(el, ev, fn, opt) { if (el) { el.addEventListener(ev, fn, opt || false); } }
 	function ready(fn) { if (d.readyState !== 'loading') { fn(); } else { on(d, 'DOMContentLoaded', fn); } }
 
-	/* ── Header ─────────────────────────────────────────────────── */
+	/* ── Header: the floating glass bar, the clock, the footer sweep ─ */
 	function header() {
 		var h = $('[data-mj-header]');
-		if (!h) { return; }
-		var tb = $('.yf-topbar', h);
-		var set = function () { h.style.setProperty('--mj-tb-h', (tb && tb.offsetParent ? tb.offsetHeight : 0) + 'px'); };
-		set();
-		on(w, 'resize', set, { passive: true });
-		on(d, 'click', function (e) { if (e.target.closest && e.target.closest('[data-yf-topbar-close]')) { setTimeout(set, 30); } });
+		var tabs = $('.mj-tabbar');
+		var sweep = $('[data-mj-sweep]');
+		var last = w.pageYOffset;
+		var ticking = false;
+		var frame = function () {
+			ticking = false;
+			var y = w.pageYOffset;
+			var down = y > last + 4;
+			var up = y < last - 4;
+			if (h) {
+				h.classList.toggle('is-stuck', y > 40);
+				if (down && y > 320 && !h.contains(d.activeElement)) { h.classList.add('is-hidden'); }
+				if (up || y < 320) { h.classList.remove('is-hidden'); }
+			}
+			if (tabs) {
+				if (down && y > 320) { tabs.classList.add('is-hidden'); }
+				if (up) { tabs.classList.remove('is-hidden'); }
+			}
+			if (sweep && !reduce) {
+				var r = sweep.getBoundingClientRect();
+				var vh = w.innerHeight;
+				if (r.top < vh && r.bottom > 0) {
+					var p = 1 - Math.min(1, Math.max(0, (r.top + r.height) / (vh + r.height)));
+					sweep.style.setProperty('--mj-sweep', (100 - p * 100).toFixed(1) + '%');
+				}
+			}
+			last = y;
+		};
+		on(w, 'scroll', function () { if (!ticking) { ticking = true; w.requestAnimationFrame(frame); } }, { passive: true });
+		frame();
+		if (sweep && reduce) { sweep.style.setProperty('--mj-sweep', '50%'); }
+		clock();
+	}
+
+	/* The same-day clock counts down to the cut-off in Delivery settings. */
+	function clock() {
+		var c = $('[data-mj-clock]');
+		if (!c) { return; }
+		var t = $('[data-mj-clock-text]', c);
+		var until = parseInt(c.getAttribute('data-until'), 10) || 0;
+		var next = c.getAttribute('data-next') === '1';
+		var cfg = w.mjConfig || {};
+		var tick = function () {
+			var m = Math.floor((until - Date.now()) / 60000);
+			if (until && m >= 0) {
+				var txt = (m >= 60 ? Math.floor(m / 60) + 'h ' : '') + (m % 60) + 'm';
+				t.textContent = String(cfg.left || '%s').replace('%s', txt);
+				c.classList.remove('is-next');
+				return true;
+			}
+			t.textContent = next ? (cfg.next || '') : (cfg.later || '');
+			c.classList.add('is-next');
+			return false;
+		};
+		if (tick()) {
+			var id = setInterval(function () { if (!tick()) { clearInterval(id); } }, 20000);
+		}
 	}
 
 	/* ── Mega menu pictures ─────────────────────────────────────── */
@@ -500,7 +551,7 @@
 			src = $('.mj-card__img,.mj-gal__shot.is-on img,.mj-gal__shot img,.yf-qv img', scope);
 		}, true);
 		on(d.body, 'yf:added', function () {
-			var bag = $('.mj-header .yf-cartbtn') || $('.yf-cartbtn');
+			var bag = $$('.mj-tabbar .yf-cartbtn,.mj-header .yf-cartbtn,.yf-cartbtn').filter(function (b) { return b.getBoundingClientRect().width > 0; })[0];
 			if (!bag) { return; }
 			bag.classList.remove('is-bloom'); void bag.offsetWidth; bag.classList.add('is-bloom');
 			if (!src || reduce) { return; }
@@ -604,15 +655,6 @@
 		});
 	}
 
-	/* ── The opening, once a session ─────────────────────────────── */
-	function opening() {
-		var o = d.getElementById('mj-open');
-		if (!o) { return; }
-		var close = function () { o.classList.add('is-out'); setTimeout(function () { if (o.parentNode) { o.parentNode.removeChild(o); } }, 600); };
-		on(o, 'click', close);
-		setTimeout(close, 1100);
-	}
-
 	/* ── Checkout progress (mechanics only: no styling here) ─────────
 	 * The checkout form gets data-mj-done (steps completed), data-mj-total
 	 * and --mj-co-progress (0…1); "mj:checkout-step" fires on each change,
@@ -704,7 +746,6 @@
 
 
 	ready(function () {
-		opening();
 		split();
 		header();
 		mega();

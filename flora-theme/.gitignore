@@ -1,0 +1,2 @@
+# Screen recordings stay out of git (docs/LIGHT-STAGE.md §13).
+docs/screens/**/*.webm

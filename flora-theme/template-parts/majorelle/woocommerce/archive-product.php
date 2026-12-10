@@ -46,7 +46,6 @@ do_action( 'woocommerce_before_main_content' ); // phpcs:ignore WordPress.Naming
 			</div>
 			<?php if ( '' !== $mj_img ) : ?>
 				<figure class="mj-shophead__media">
-					<?php echo yf_mj_ornament( 'arch', 'mj-shophead__arch' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
 					<span class="mj-obj mj-obj--arch" data-mj-reveal><?php echo $mj_img; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image(). ?></span>
 				</figure>
 			<?php endif; ?>
@@ -71,7 +70,7 @@ do_action( 'woocommerce_before_main_content' ); // phpcs:ignore WordPress.Naming
 					// A pause in the grid, once, on the first page: the promise of the shop.
 					if ( 8 === $mj_n && 1 === $mj_paged && $mj_total > 12 ) {
 						$mj_promise = function_exists( 'yf_layout_promise_text' ) ? trim( wp_strip_all_tags( yf_layout_promise_text() ) ) : '';
-						echo '<li class="mj-interlude" aria-hidden="' . ( '' === $mj_promise ? 'true' : 'false' ) . '"><div class="mj-interlude__in">' . yf_mj_ornament( 'khatam', 'mj-interlude__orn' ) . '<p class="mj-interlude__t">' . yf_accent( __( 'Tied by hand on the {day} it leaves', 'yalla-flora' ), 'mj-em' ) . '</p>' . ( '' !== $mj_promise ? '<p class="mj-interlude__p">' . esc_html( $mj_promise ) . '</p>' : '' ) . '</div></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped.
+						echo '<li class="mj-interlude" aria-hidden="' . ( '' === $mj_promise ? 'true' : 'false' ) . '"><div class="mj-interlude__in">' . '<p class="mj-interlude__t">' . yf_accent( __( 'Tied by hand on the {day} it leaves', 'yalla-flora' ), 'mj-em' ) . '</p>' . ( '' !== $mj_promise ? '<p class="mj-interlude__p">' . esc_html( $mj_promise ) . '</p>' : '' ) . '</div></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped.
 					}
 				}
 			}

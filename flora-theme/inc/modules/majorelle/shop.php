@@ -154,7 +154,6 @@ function yf_mj_card_field() {
 		<summary class="mj-cardmsg__sum"><span class="mj-cardmsg__k"><?php esc_html_e( 'Write the card now', 'yalla-flora' ); ?></span><span class="mj-cardmsg__free"><?php esc_html_e( 'Free, written by hand', 'yalla-flora' ); ?></span></summary>
 		<div class="mj-cardmsg__in">
 			<div class="mj-cardmsg__card" aria-hidden="true">
-				<span class="mj-cardmsg__orn"><?php echo yf_mj_ornament( 'khatam' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?></span>
 				<p class="mj-cardmsg__out is-ph" data-mj-card-out data-ph="<?php echo esc_attr( $ph ); ?>"><?php echo esc_html( $ph ); ?></p>
 			</div>
 			<label class="mj-cardmsg__label" for="yf_mj_card"><?php esc_html_e( 'Your message', 'yalla-flora' ); ?> <span>(<span data-mj-card-left><?php echo (int) $max; ?></span>)</span></label>

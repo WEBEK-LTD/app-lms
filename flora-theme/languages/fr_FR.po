@@ -11433,3 +11433,66 @@ msgid "%d min read"
 msgid_plural "%d min read"
 msgstr[0] "%d min de lecture"
 msgstr[1] "%d min de lecture"
+
+msgid "Cut-out"
+msgstr "Détourage"
+
+msgid "Own"
+msgstr "Le vôtre"
+
+msgid "Photo kept: the ground is not plain white"
+msgstr "Photo conservée : le fond n’est pas d’un blanc uni"
+
+msgid "Photo kept: the subject fills too much or too little"
+msgstr "Photo conservée : le sujet occupe trop ou trop peu de place"
+
+msgid "Photo kept"
+msgstr "Photo conservée"
+
+msgid "Regenerate"
+msgstr "Régénérer"
+
+msgid "Rebuild cut-outs and colours"
+msgstr "Refaire les détourages et les couleurs"
+
+msgid "Cut-outs rebuilt: %1$d of %2$d products have one; the others keep their framed photo."
+msgstr "Détourages refaits : %1$d produits sur %2$d en ont un ; les autres gardent leur photo encadrée."
+
+msgid "Upload your own (PNG or WebP with a transparent ground)"
+msgstr "Envoyer le vôtre (PNG ou WebP à fond transparent)"
+
+msgid "Remove my own cut-out"
+msgstr "Retirer mon détourage"
+
+msgid "No cut-out: this photograph is shown in a rounded frame."
+msgstr "Pas de détourage : cette photo est montrée dans un cadre arrondi."
+
+msgid "Cut-outs and colours"
+msgstr "Détourages et couleurs"
+
+msgid "Same-day · %s left"
+msgstr "Le jour même · encore %s"
+
+msgid "Order now for a later day"
+msgstr "Commandez pour un autre jour"
+
+msgid "Shortcuts"
+msgstr "Raccourcis"
+
+msgid "Saved"
+msgstr "Favoris"
+
+msgid "The letter"
+msgstr "La lettre"
+
+msgid "New arrivals and occasion reminders, once a month."
+msgstr "Nouveautés et rappels des occasions, une fois par mois."
+
+msgid "Stage"
+msgstr "Scène"
+
+msgid "Opening of a page: full photograph, split, stage or minimal."
+msgstr "Ouverture de page : photo pleine, partagée, scène ou minimale."
+
+msgid "Categories as stage tiles or a rail."
+msgstr "Catégories en tuiles sur scène ou en rail."

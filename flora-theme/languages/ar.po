@@ -11533,3 +11533,66 @@ msgstr[2] "دقيقتا قراءة"
 msgstr[3] "%d دقائق قراءة"
 msgstr[4] "%d دقيقة قراءة"
 msgstr[5] "%d دقيقة قراءة"
+
+msgid "Cut-out"
+msgstr "صورة مفرغة"
+
+msgid "Own"
+msgstr "خاصتك"
+
+msgid "Photo kept: the ground is not plain white"
+msgstr "أُبقيت الصورة: الخلفية ليست بيضاء صافية"
+
+msgid "Photo kept: the subject fills too much or too little"
+msgstr "أُبقيت الصورة: المنتج يملأ مساحة كبيرة أو صغيرة جدًا"
+
+msgid "Photo kept"
+msgstr "أُبقيت الصورة"
+
+msgid "Regenerate"
+msgstr "إعادة الإنشاء"
+
+msgid "Rebuild cut-outs and colours"
+msgstr "إعادة إنشاء الصور المفرغة والألوان"
+
+msgid "Cut-outs rebuilt: %1$d of %2$d products have one; the others keep their framed photo."
+msgstr "أُعيد إنشاء الصور المفرغة: %1$d من %2$d منتجًا لديه واحدة، والباقي يحتفظ بصورته داخل إطار."
+
+msgid "Upload your own (PNG or WebP with a transparent ground)"
+msgstr "ارفع صورتك (PNG أو WebP بخلفية شفافة)"
+
+msgid "Remove my own cut-out"
+msgstr "إزالة صورتي المفرغة"
+
+msgid "No cut-out: this photograph is shown in a rounded frame."
+msgstr "لا توجد صورة مفرغة: تُعرض هذه الصورة داخل إطار مستدير."
+
+msgid "Cut-outs and colours"
+msgstr "الصور المفرغة والألوان"
+
+msgid "Same-day · %s left"
+msgstr "نفس اليوم · باقي %s"
+
+msgid "Order now for a later day"
+msgstr "اطلب الآن ليوم لاحق"
+
+msgid "Shortcuts"
+msgstr "اختصارات"
+
+msgid "Saved"
+msgstr "المحفوظات"
+
+msgid "The letter"
+msgstr "النشرة"
+
+msgid "New arrivals and occasion reminders, once a month."
+msgstr "الجديد وتذكير بالمناسبات، مرة كل شهر."
+
+msgid "Stage"
+msgstr "منصة"
+
+msgid "Opening of a page: full photograph, split, stage or minimal."
+msgstr "افتتاحية الصفحة: صورة كاملة أو مقسومة أو منصة أو بسيطة."
+
+msgid "Categories as stage tiles or a rail."
+msgstr "الأقسام كبلاطات على المنصة أو كشريط."

@@ -41,7 +41,7 @@ return array(
 
 		array(
 			'type'    => 'hero',
-			'style'   => 'arch',
+			'style'   => 'stage',
 			'tone'    => 'blush',
 			'eyebrow' => array( 'en' => 'Occasions — Birthday', 'fr' => 'Occasions — Anniversaire', 'ar' => 'المناسبات — عيد الميلاد' ),
 			'title'   => array(
