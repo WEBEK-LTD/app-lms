@@ -500,9 +500,9 @@ HTML
 						'ar' => 'هل يمكنني الحصول على فاتورة باسم شركتي؟',
 					),
 					'a' => array(
-						'en' => '<p>Yes. Send us the company name and its ICE number by email or WhatsApp when you order, before delivery. An invoice cannot be changed once issued, so please check them before you pay.</p>',
-						'fr' => '<p>Oui. Envoyez-nous la raison sociale et l’ICE de la société par e-mail ou WhatsApp lors de la commande, avant la livraison. Une facture émise ne pouvant plus être modifiée, vérifiez-les avant de payer.</p>',
-						'ar' => '<p>نعم. أرسل إلينا اسم الشركة ورقم تعريفها الموحد عبر البريد الإلكتروني أو WhatsApp عند الطلب، قبل التوصيل. ولأن الفاتورة لا تُعدّل بعد إصدارها، تحقق منهما قبل الدفع.</p>',
+						'en' => '<p>Yes. Send us the company name and its ICE number by email or WhatsApp when you order, before delivery. An invoice cannot be changed once issued, so please send them with your order.</p>',
+						'fr' => '<p>Oui. Envoyez-nous la raison sociale et l’ICE de la société par e-mail ou WhatsApp lors de la commande, avant la livraison. Une facture émise ne pouvant plus être modifiée, transmettez-les avec votre commande.</p>',
+						'ar' => '<p>نعم. أرسل إلينا اسم الشركة ورقم تعريفها الموحد عبر البريد الإلكتروني أو WhatsApp عند الطلب، قبل التوصيل. ولأن الفاتورة لا تُعدّل بعد إصدارها، أرسلهما مع طلبك.</p>',
 					),
 				),
 				array(
