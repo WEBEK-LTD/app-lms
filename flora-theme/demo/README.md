@@ -26,7 +26,7 @@ Product fields:
 Prices run from 99 to 2,199 MAD.
 
 ## Gaps / notes
-- **Images** are in `images/`: 87 product photos (`<slug>-<n>.webp`), 2 category images and 2 banners, WebP at most 1000 px, quality 78 (3.8 MB). The importer finds them by file name; the parallax banner was left out until its licence is checked.
+- **Images.** These were downloaded later, once `static.wixstatic.com` was allowed. They are at max 1000 px, WebP q78, in `images/<slug>-<n>.webp`, `images/categories/` and `images/banners/`. In `catalog.json` the `images` / `image` / `file` fields are still empty, so the importer finds files by name. `fetch_images.py` can re-download everything; its defaults are 1400 px / q80.
 - **Translations are mostly missing on the site itself.**
   - The site translates its category names (12 of 26 have fr/ar names).
   - Only 4 product names have Arabic versions.
@@ -43,3 +43,20 @@ Prices run from 99 to 2,199 MAD.
 - The delivery cut-off is inconsistent on the site: the shipping policy says same-day for orders before 15:00, the FAQ says 17:00.
 - The parallax banner (`9cef8832…jpg`) looks like a Wix stock image. Check its licence before shipping it with the theme.
 - The reference texts (delivery policy, FAQ, about, events, contact, refund) are in `docs/kechflora-reference.json`, which is not shipped in the theme zip, because they contain real business contact details.
+
+## Full catalog (`catalog-full.json`)
+A second, complete export: the same shape as `catalog.json`, plus `categories[].products`. It was collected on 2026-12-10.
+
+| Item | Count |
+|---|---|
+| Products | 193, every product on the site (the 7 with accented URLs included) |
+| Product images | 201, every image of every product, in `images/<slug>-<n>.webp` (max 1000 px, q78) |
+| Categories | 26, each with its product slugs |
+| HD banners | 4 in `images/banners-hd/` (max 2400 px, q80): hero, promo graphic, and the 2 category images. The stock parallax image was skipped. |
+
+Notes:
+- `catalog-full.json` carries the hand-written en/fr/ar texts of the 80 products and 26 categories from `catalog.json`; the other 113 products are translated in a second pass.
+- The site's 15 pages (visible text, en and fr/ar where translated) are in `docs/kechflora-pages.json`, not shipped in the zip, because the contact pages hold real contact details.
+- `images/red-roses-white-lilies-1.webp` comes from a 400 px original. It is the only image smaller than 1000 px.
+- `category-get-well` looks like a Wix stock image. Check its licence before shipping it with the theme.
+- Blog posts were not collected.
