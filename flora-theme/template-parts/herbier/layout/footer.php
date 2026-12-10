@@ -129,6 +129,9 @@ $hb_nlt    = (string) yf_opt_t( 'footer.nl_title', '' );
 						'dusk'  => __( 'Dusk', 'yalla-flora' ),
 						'night' => __( 'Night', 'yalla-flora' ),
 					) as $hb_k => $hb_l ) :
+						if ( 'night' === $hb_k && ! yf_hb_night_on() ) {
+							continue;
+						}
 						?>
 						<button type="button" data-hb-tod-set="<?php echo esc_attr( $hb_k ); ?>" aria-pressed="false"><?php echo esc_html( $hb_l ); ?></button>
 					<?php endforeach; ?>

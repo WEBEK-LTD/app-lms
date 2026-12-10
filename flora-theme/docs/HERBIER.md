@@ -223,3 +223,25 @@ Recorded while building Herbier; each one can be revisited.
 - **Keyboard.** Navigation panels open from their button (or on hover), not
   on focus, so Tab walks the top level; Escape closes a panel and returns
   focus to its button.
+- **No black by default.** The owner ruled out a dark flower shop. Two
+  Design › Herbier options, both off by default: *Dark night palette* (off:
+  after 20:00 the clock keeps the dusk paper, and the visitor's light switch
+  offers no night) and *Dark bands* (off: ink sections and the footer are
+  drawn on deep cream, through the `hb-soft` class that swaps the inverse
+  tokens). Contrast stays AA either way.
+- **Cut-outs.** At import (demo step "Cut-outs") and in the background when
+  a product gets a new main photograph, `inc/modules/herbier/cutout.php`
+  makes a transparent WebP of the photograph as an extra attachment
+  (`_yf_hb_cutout` on the photograph, `_yf_hb_cutout_of` on the cut-out;
+  `yf_hb_product_cutout()` returns it). The original is never changed. PHP
+  GD only: a plain white or black ground is recognised from the border; a
+  strict, edge-stopped flood fill from the border takes the ground, a gentler
+  pass takes smooth neutral shadows and the rim, small cut-off specks are
+  dropped, and the rim gets partial alpha with the ground's tint removed.
+  White flowers: the strict pass only takes near-exact ground colour and
+  stops at any brightness edge, and holes enclosed by the bouquet are kept,
+  so white petals survive. A photograph is left without a cut-out when its
+  ground is not plain, or on a black ground when much of the subject is
+  itself near-black (chocolate cakes, black boxes). On the demo catalogue:
+  178 of 193 made, about 0.7 s each. Cut-outs are hidden from the media grid
+  and deleted with their photograph.

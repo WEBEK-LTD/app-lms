@@ -11,13 +11,36 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Time of day at the shop for a timestamp.
+ * Whether the dark night palette is offered. Off by default: after dark
+ * the clock keeps the dusk paper.
  *
- * @param int|null $ts Timestamp (now when null).
- * @return string dawn | day | dusk | night
+ * @return bool
+ */
+function yf_hb_night_on() {
+	return (bool) yf_opt( 'herbier.night', false );
+}
+
+/**
+ * Whether ink sections and the footer are drawn dark. Off by default: they
+ * take a deep cream and the page never turns black.
+ *
+ * @return bool
+ */
+function yf_hb_ink_on() {
+	return (bool) yf_opt( 'herbier.ink', false );
+}
+
+/**
+ * The palette for an hour of the shop's day.
+ *
+ * @param int|null $ts Timestamp.
+ * @return string dawn|day|dusk|night
  */
 function yf_hb_tod( $ts = null ) {
 	$mode = (string) yf_opt( 'herbier.tod', 'auto' );
+	if ( 'night' === $mode && ! yf_hb_night_on() ) {
+		$mode = 'dusk';
+	}
 	if ( in_array( $mode, array( 'dawn', 'day', 'dusk', 'night' ), true ) ) {
 		return $mode;
 	}
@@ -25,6 +48,9 @@ function yf_hb_tod( $ts = null ) {
 		return 'day';
 	}
 	$h = (int) wp_date( 'G', null === $ts ? time() : (int) $ts );
+	if ( ( $h >= 20 || $h < 5 ) && ! yf_hb_night_on() ) {
+		return 'dusk';
+	}
 	if ( $h >= 5 && $h < 8 ) {
 		return 'dawn';
 	}
@@ -75,6 +101,7 @@ function yf_hb_assets() {
 		'window.hbConfig=' . wp_json_encode(
 			array(
 				'tod'      => (string) yf_opt( 'herbier.tod', 'auto' ),
+				'night'    => yf_hb_night_on(),
 				'offset'   => (int) $clock['offset'],
 				'motion'   => yf_on( 'herbier.motion' ),
 				'rtl'      => yf_rtl(),
@@ -127,13 +154,17 @@ add_action( 'wp', 'yf_hb_head_swap', 30 );
  * palette never flashes), the font preloads and the LCP image preloads.
  */
 function yf_hb_head() {
-	$mode = (string) yf_opt( 'herbier.tod', 'auto' );
-	$off  = (int) yf_now()->getOffset();
+	$mode  = (string) yf_opt( 'herbier.tod', 'auto' );
+	$night = yf_hb_night_on();
+	if ( 'night' === $mode && ! $night ) {
+		$mode = 'dusk';
+	}
+	$off = (int) yf_now()->getOffset();
 	// Tiny and inline on purpose: it must run before the first paint.
-	$js  = '(function(d){d.className+=" yf-js hb-root";var m=' . wp_json_encode( $mode ) . ',t="day";';
-	$js .= 'if(m==="auto"){var n=new Date(Date.now()+' . ( $off * 1000 ) . '),h=n.getUTCHours();t=h>=5&&h<8?"dawn":h>=8&&h<17?"day":h>=17&&h<20?"dusk":"night";}';
+	$js  = '(function(d){d.className+=" yf-js hb-root' . ( yf_hb_ink_on() ? '' : ' hb-soft' ) . '";var m=' . wp_json_encode( $mode ) . ',t="day",N=' . ( $night ? '1' : '0' ) . ';';
+	$js .= 'if(m==="auto"){var n=new Date(Date.now()+' . ( $off * 1000 ) . '),h=n.getUTCHours();t=h>=5&&h<8?"dawn":h>=8&&h<17?"day":h>=17&&h<20?"dusk":N?"night":"dusk";}';
 	$js .= 'else if(m!=="off"){t=m;}';
-	$js .= 'try{var o=localStorage.getItem("hbTod");if(o&&m!=="off"&&/^(dawn|day|dusk|night)$/.test(o))t=o}catch(e){}';
+	$js .= 'try{var o=localStorage.getItem("hbTod");if(o&&m!=="off"&&/^(dawn|day|dusk|night)$/.test(o)&&(N||o!=="night"))t=o}catch(e){}';
 	$js .= 'd.setAttribute("data-hb-tod",t);if(!window.matchMedia||!matchMedia("(prefers-reduced-motion: reduce)").matches)d.className+=" hb-motion";})(document.documentElement);';
 	echo '<script>' . $js . "</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static script with JSON-encoded values.
 
