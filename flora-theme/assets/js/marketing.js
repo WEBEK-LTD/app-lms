@@ -221,7 +221,12 @@
     writeJSON('s', 'yf_pop_clicked', list);
   }
 
+  var lastAdd = 0;
   function onAddedToCart() {
+    // The theme's shop script fires both its own event and WooCommerce's jQuery one.
+    var now = Date.now();
+    if (now - lastAdd < 1500) return;
+    lastAdd = now;
     var list = readJSON('s', 'yf_pop_clicked', []);
     if (list.length) {
       list.forEach(function (id) { beacon(id, 'conversion'); });
@@ -352,6 +357,7 @@
   // the block cart, and the theme's own shop script.
   if (window.jQuery) window.jQuery(doc.body).on('added_to_cart', onAddedToCart);
   doc.body.addEventListener('wc-blocks_added_to_cart', onAddedToCart);
+  doc.addEventListener('yf:added', onAddedToCart);
   doc.addEventListener('yf:added-to-cart', onAddedToCart);
   if (C.added) {
     var list = readJSON('s', 'yf_pop_clicked', []);
