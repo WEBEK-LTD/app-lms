@@ -398,6 +398,11 @@ function yf_demo_import_settings() {
 		foreach ( (array) ( $c['woocommerce'] ?? array() ) as $name => $value ) {
 			yf_demo_set_option( (string) $name, $value );
 		}
+		// A new WooCommerce store starts in "Coming soon" mode, which hides the
+		// shop pages the demo just filled. Open the store (put back on removal).
+		if ( 'yes' === get_option( 'woocommerce_coming_soon' ) ) {
+			yf_demo_set_option( 'woocommerce_coming_soon', 'no' );
+		}
 	}
 	return array(
 		'done'  => 1,

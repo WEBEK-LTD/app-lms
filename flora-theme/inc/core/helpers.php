@@ -21,6 +21,7 @@ function yf_module_order() {
 		'delivery',  // Zones (country › city › area), delivery days and slots, checkout.
 		'marketing', // Popups, flash sales, free gifts, offers.
 		'sections',  // Page sections for the Yalla Editor and Elementor.
+		'majorelle', // The second template: its parts, sections, assets and demo.
 		'seo',       // Meta, schema, sitemaps, robots, redirects.
 		'auth',      // Sign-in with WhatsApp (Waabek) or email.
 		'mail',      // SMTP, email templates, log.
@@ -123,6 +124,14 @@ function yf_kses_icons() {
  * @param array  $args Variables for the part ($args in the part).
  */
 function yf_part( $slug, array $args = array() ) {
+	/**
+	 * Which part to load: the active template may replace a part with its
+	 * own (see inc/modules/majorelle/).
+	 *
+	 * @param string $slug Path under template-parts/, without .php.
+	 * @param array  $args Arguments.
+	 */
+	$slug = (string) apply_filters( 'yf_part_slug', $slug, $args );
 	get_template_part( 'template-parts/' . $slug, null, $args );
 }
 

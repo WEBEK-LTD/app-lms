@@ -202,6 +202,8 @@ a:hover .yf-arch img,a.yf-arch:hover img{transform:scale(1.03)}
 /* ── Notices (and WooCommerce's) ───────────────────────────────── */
 .yf-notice,.woocommerce-message,.woocommerce-info,.woocommerce-error,.woocommerce-notice{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 20px;padding:14px 18px;border:0;border-inline-start:3px solid var(--yf-pollen);border-radius:var(--yf-radius-sm);background:var(--yf-paper-2);color:var(--yf-ink);font-size:var(--yf-fs-sm);line-height:1.5;list-style:none}
 .woocommerce-message::before,.woocommerce-info::before,.woocommerce-error::before{content:none!important}
+:is(.woocommerce-message,.woocommerce-info,.woocommerce-error,.woocommerce-notice)[class]{border-block-start:0}
+:is(.yf-notice,.woocommerce-message,.woocommerce-info,.woocommerce-error,.woocommerce-notice)[tabindex="-1"]:focus{outline:none}
 .woocommerce-error{flex-direction:column;align-items:stretch}
 .woocommerce-error li{margin:0}
 .yf-notice--success,.woocommerce-message{border-inline-start-color:var(--yf-success)}

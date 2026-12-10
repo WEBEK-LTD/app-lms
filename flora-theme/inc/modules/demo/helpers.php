@@ -16,11 +16,18 @@ defined( 'ABSPATH' ) || exit;
  * @return array{categories:array,products:array,banners:array,occasions:array}
  */
 function yf_demo_catalog() {
-	static $cat = null;
-	if ( null !== $cat ) {
-		return $cat;
+	static $cache = array();
+	/**
+	 * The catalogue file of the import being run (the Majorelle demo reads
+	 * demo/catalog-full.json).
+	 *
+	 * @param string $file Path.
+	 */
+	$file = (string) apply_filters( 'yf_demo_catalog_file', YF_DIR . 'demo/catalog.json' );
+	if ( isset( $cache[ $file ] ) ) {
+		return $cache[ $file ];
 	}
-	$file = YF_DIR . 'demo/catalog.json';
+	$cat  = &$cache[ $file ];
 	$raw  = is_readable( $file ) ? file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local theme file.
 	$cat  = $raw ? json_decode( $raw, true ) : null;
 	$cat  = is_array( $cat ) ? $cat : array();

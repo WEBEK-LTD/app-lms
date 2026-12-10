@@ -634,3 +634,26 @@ function yf_flash_card_countdown( $product = null ) {
 	);
 }
 add_action( 'yf_product_card_after_price', 'yf_flash_card_countdown', 10 );
+
+/**
+ * A product in a flash sale is "on sale" for WooCommerce too: drop the
+ * shop's own sale ribbon so the card shows one discount, the flash one.
+ *
+ * @param array      $ribbons [ [type, label], … ].
+ * @param WC_Product $product Product.
+ * @return array
+ */
+function yf_flash_card_ribbons( $ribbons, $product ) {
+	if ( $product instanceof WC_Product && yf_flash_sale_active( $product ) ) {
+		$ribbons = array_values(
+			array_filter(
+				(array) $ribbons,
+				function ( $r ) {
+					return ! isset( $r[0] ) || 'sale' !== $r[0];
+				}
+			)
+		);
+	}
+	return $ribbons;
+}
+add_filter( 'yf_product_ribbons', 'yf_flash_card_ribbons', 10, 2 );

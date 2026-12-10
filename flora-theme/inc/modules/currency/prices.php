@@ -282,6 +282,25 @@ function yf_currency_symbol( $symbol, $currency ) {
 add_filter( 'woocommerce_currency_symbol', 'yf_currency_symbol', 50, 2 );
 
 /**
+ * A symbol written in Arabic script (د.م., د.إ, ر.س) reads backwards inside
+ * an English or French price: Latin pages show the currency code instead.
+ *
+ * @param string $symbol   Symbol.
+ * @param string $currency Code.
+ * @return string
+ */
+function yf_currency_symbol_script( $symbol, $currency ) {
+	if ( is_admin() && ! wp_doing_ajax() ) {
+		return $symbol;
+	}
+	if ( function_exists( 'yf_rtl' ) && ! yf_rtl() && preg_match( '/\p{Arabic}/u', html_entity_decode( (string) $symbol, ENT_QUOTES, 'UTF-8' ) ) ) {
+		return esc_html( (string) $currency );
+	}
+	return $symbol;
+}
+add_filter( 'woocommerce_currency_symbol', 'yf_currency_symbol_script', 60, 2 );
+
+/**
  * Decimals of the visitor's currency.
  *
  * @param int $decimals Decimals.

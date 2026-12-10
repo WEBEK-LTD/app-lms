@@ -11377,3 +11377,159 @@ msgstr "عمود التذييل 4"
 #: header.php:21
 msgid "Skip to content"
 msgstr "تخطَّ إلى المحتوى"
+
+msgid "Your words, written by hand in ink…"
+msgstr "كلماتكم، مكتوبة باليد بالحبر…"
+
+msgid "Write the card now"
+msgstr "اكتبوا البطاقة الآن"
+
+msgid "Free, written by hand"
+msgstr "مجانية، مكتوبة باليد"
+
+msgid "You can change it, sign it or leave it anonymous at the checkout."
+msgstr "يمكنكم تعديلها أو توقيعها أو تركها دون اسم عند إتمام الطلب."
+
+msgid "On this page"
+msgstr "في هذه الصفحة"
+
+msgid "A message from %s"
+msgstr "رسالة من %s"
+
+msgid "Tied by hand on the {day} it leaves"
+msgstr "يُنسَّق باليد في {يوم} خروجه"
+
+msgid "Photograph %1$d of %2$d"
+msgstr "الصورة %1$d من %2$d"
+
+msgid "Photographs of %s"
+msgstr "صور %s"
+
+msgid "See the photograph full screen"
+msgstr "عرض الصورة بملء الشاشة"
+
+msgid "Today, ordered before %s"
+msgstr "اليوم، للطلب قبل %s"
+
+msgid "On the day you choose"
+msgstr "في اليوم الذي تختارونه"
+
+msgid "Free delivery from %s"
+msgstr "توصيل مجاني ابتداءً من %s"
+
+msgid "Elsewhere in Morocco"
+msgstr "في باقي المغرب"
+
+msgid "Last updated"
+msgstr "آخر تحديث"
+
+msgid "Write to a florist"
+msgstr "راسلوا منسّق الزهور"
+
+msgid "Telephone"
+msgstr "الهاتف"
+
+msgid "Thank you. A florist will answer you within the day."
+msgstr "شكرًا لكم. سيرد عليكم منسّق الزهور خلال اليوم."
+
+msgid "Please give your name, a valid email address and a message."
+msgstr "يرجى كتابة الاسم وبريد إلكتروني صحيح ورسالة."
+
+msgid "Too many messages in a short time. Please try again a little later."
+msgstr "رسائل كثيرة في وقت قصير. يرجى المحاولة بعد قليل."
+
+msgid "Telephone or WhatsApp (optional)"
+msgstr "الهاتف أو واتساب (اختياري)"
+
+msgid "Send the message"
+msgstr "أرسلوا الرسالة"
+
+msgid "Previous photograph"
+msgstr "الصورة السابقة"
+
+msgid "Next photograph"
+msgstr "الصورة التالية"
+
+msgid "See them all"
+msgstr "عرض الكل"
+
+msgid "The piece of the week"
+msgstr "قطعة الأسبوع"
+
+msgid "The whole journal"
+msgstr "كل المجلة"
+
+msgid "Nothing {here} yet"
+msgstr "لا شيء {هنا} بعد"
+
+msgid "Try other words, or look through the shop."
+msgstr "جرّبوا كلمات أخرى، أو تصفحوا المتجر."
+
+msgid "The journal"
+msgstr "المجلة"
+
+msgid "Read {next}"
+msgstr "اقرؤوا {أيضًا}"
+
+msgid "This stem has {gone}"
+msgstr "هذه الزهرة {رحلت}"
+
+msgid "The page you were looking for has moved or no longer exists. Search the shop, or start again from one of the collections."
+msgstr "الصفحة التي تبحثون عنها انتقلت أو لم تعد موجودة. ابحثوا في المتجر، أو ابدؤوا من إحدى المجموعات."
+
+msgid "Start {here}"
+msgstr "ابدؤوا {من هنا}"
+
+msgid "Search the maison"
+msgstr "ابحثوا في الدار"
+
+msgid "Delivered by hand in"
+msgstr "التسليم يدًا بيد في"
+
+msgid "Letters from {Marrakech}"
+msgstr "رسائل من {مراكش}"
+
+msgid "Chosen and cut"
+msgstr "تُختار وتُقص"
+
+msgid "A florist reads your order, chooses each stem and cuts it the day it leaves."
+msgstr "يقرأ منسّق الزهور طلبكم، ويختار كل ساق ويقصّها في يوم خروجها."
+
+msgid "Your card, in ink"
+msgstr "بطاقتكم، بالحبر"
+
+msgid "Up to %d characters, written by hand, signed as you wish or left anonymous."
+msgstr "حتى %d حرفًا، مكتوبة باليد، موقّعة كما تريدون أو دون اسم."
+
+msgid "Carried by hand"
+msgstr "تُحمل يدًا بيد"
+
+msgid "Ordered before %s, delivered the same day in Marrakech by our own drivers."
+msgstr "للطلب قبل %s، تُسلَّم في اليوم نفسه بمراكش بواسطة سائقينا."
+
+msgid "Fresh, or replaced"
+msgstr "طازجة، أو نستبدلها"
+
+msgid "Something not right? Send us a photo within 24 hours and we make it right."
+msgstr "هل هناك ما لا يرضيكم؟ أرسلوا لنا صورة خلال 24 ساعة ونصلح الأمر."
+
+msgid "The piece"
+msgstr "القطعة"
+
+msgid "%s piece"
+msgid_plural "%s pieces"
+msgstr[0] "%s قطعة"
+msgstr[1] "قطعة واحدة"
+msgstr[2] "قطعتان"
+msgstr[3] "%s قطع"
+msgstr[4] "%s قطعة"
+msgstr[5] "%s قطعة"
+
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] "%d دقيقة قراءة"
+msgstr[1] "دقيقة قراءة"
+msgstr[2] "دقيقتا قراءة"
+msgstr[3] "%d دقائق قراءة"
+msgstr[4] "%d دقيقة قراءة"
+msgstr[5] "%d دقيقة قراءة"

@@ -62,7 +62,13 @@ function yf_sections_home_suggested() {
  * @return array<int,array{id:string,on:bool}>
  */
 function yf_sections_home_rows() {
-	$all   = yf_sections();
+	// Sections registered with 'home' => false (the Majorelle widgets) are for pages only.
+	$all   = array_filter(
+		yf_sections(),
+		function ( $def ) {
+			return ! isset( $def['home'] ) || false !== $def['home'];
+		}
+	);
 	$saved = yf_opt( 'sections.home', array() );
 	$rows  = array();
 	$seen  = array();
@@ -195,3 +201,35 @@ function yf_sections_home_template( $template ) {
 	return YF_DIR . 'inc/modules/sections/home-template.php';
 }
 add_filter( 'template_include', 'yf_sections_home_template', 50 );
+
+/**
+ * The header is drawn transparent over the home page only when the home
+ * stack opens on a full photograph (the hero's "panel" or "slideshow"
+ * layout). Over the split hero, a light paper band, its light text would be
+ * unreadable.
+ *
+ * @param array $state Header state.
+ * @return array
+ */
+function yf_sections_header_over( $state ) {
+	if ( empty( $state['over'] ) || ! is_front_page() || ! function_exists( 'yf_sections_home_needed' ) || ! yf_sections_home_needed() ) {
+		return $state;
+	}
+	$first = null;
+	foreach ( yf_sections_home_rows() as $r ) {
+		if ( ! empty( $r['on'] ) ) {
+			$first = $r['id'];
+			break;
+		}
+	}
+	$photo = false;
+	if ( 'hero-atelier' === $first && ( $def = yf_section_def( $first ) ) ) { // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments
+		$s     = (array) apply_filters( 'yf_section_settings', yf_sections_normalize( $def, array() ), $first, array( 'builder' => 'home', 'edit' => false, 'el' => '' ) );
+		$photo = isset( $s['variant'] ) && in_array( $s['variant'], array( 'panel', 'slideshow' ), true );
+	}
+	if ( ! $photo ) {
+		$state['over'] = false;
+	}
+	return $state;
+}
+add_filter( 'yf_header_state', 'yf_sections_header_over' );
