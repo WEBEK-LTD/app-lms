@@ -184,6 +184,68 @@ export interface SubmitInput {
   review: AppReviewSecret | null;
   /** Where the previous run stopped. */
   state: AppReviewState | null;
+  /** 259 What the version needs for review that the build's listing doesn't send; set where empty. */
+  fill?: ListingFill | null;
+}
+
+/**
+ * 259 App Store Connect turns a version down for review without keywords and
+ * a support URL in each language, and without a copyright. The build's
+ * listing doesn't carry them, so they're made from what it does carry, and
+ * set only where App Store Connect has none: a value typed there stays.
+ */
+export interface ListingFill {
+  /** Keywords by language (the first part of the code: "en", "ar"), "" for the main language when one isn't listed. */
+  keywords: Record<string, string>;
+  supportUrl: string | null;
+  copyright: string | null;
+}
+
+/** Apple's keywords: comma-separated, at most 100 bytes. */
+const KEYWORDS_BYTES = 100;
+
+/** The words of the texts, each once, as App Store keywords. */
+export function keywordsOf(...texts: (string | null | undefined)[]): string {
+  const seen = new Set<string>();
+  const words: string[] = [];
+  let bytes = 0;
+  for (const text of texts) {
+    for (const word of String(text ?? "").split(/[^\p{L}\p{N}]+/u)) {
+      const key = word.toLocaleLowerCase();
+      if ([...word].length < 2 || seen.has(key)) continue;
+      const size = Buffer.byteLength(word, "utf8") + (words.length ? 1 : 0);
+      if (bytes + size > KEYWORDS_BYTES) continue;
+      seen.add(key);
+      words.push(word);
+      bytes += size;
+    }
+  }
+  return words.join(",");
+}
+
+/** The fill for one build: its listing's words, the app's site (else the privacy page's) and "<year> <name>". */
+export function listingFillOf(app: Pick<App, "siteUrl" | "privacyUrl" | "appName" | "storeTitle">, build: Pick<Build, "storeListing">, now: Date): ListingFill {
+  const listing = build.storeListing;
+  const name = (listing?.storeTitle || app.storeTitle || app.appName || "").trim();
+  const keywords: Record<string, string> = {};
+  const main = (listing?.language ?? "en").slice(0, 2).toLowerCase();
+  keywords[main] = keywordsOf(listing?.storeTitle, listing?.shortDescription) || keywordsOf(name);
+  keywords[""] = keywords[main]!;
+  for (const item of listing?.translations ?? []) {
+    const code = item.language.slice(0, 2).toLowerCase();
+    if (!keywords[code]) keywords[code] = keywordsOf(item.storeTitle, item.shortDescription) || keywords[main]!;
+  }
+  return { keywords, supportUrl: siteOf(app.siteUrl) ?? siteOf(listing?.privacyUrl || app.privacyUrl), copyright: name ? `${now.getUTCFullYear()} ${name}` : null };
+}
+
+/** The site's home page, from any of its addresses. */
+function siteOf(url: string | null | undefined): string | null {
+  try {
+    const parsed = new URL(String(url ?? ""));
+    return parsed.protocol === "https:" || parsed.protocol === "http:" ? `${parsed.origin}/` : null;
+  } catch {
+    return null;
+  }
 }
 
 export type SubmitOutcome =
@@ -281,15 +343,23 @@ export async function submitForReview(api: AppleApi, input: SubmitInput): Promis
     await api.call("DELETE", `/appStoreVersionPhasedReleases/${enc(phase.id)}`);
   }
 
-  // What's New, for an update, where a language has none.
-  if (update) {
-    for (const localization of await api.list(`/appStoreVersions/${enc(version.id)}/appStoreVersionLocalizations?limit=50`)) {
-      if (String(attr(localization, "whatsNew") ?? "").trim()) continue;
-      const locale = String(attr(localization, "locale") ?? "en").slice(0, 2).toLowerCase();
-      await api.call("PATCH", `/appStoreVersionLocalizations/${enc(localization.id)}`, {
-        data: { type: "appStoreVersionLocalizations", id: localization.id, attributes: { whatsNew: WHATS_NEW[locale] ?? WHATS_NEW.en } },
-      });
-    }
+  // 259 The copyright, where the version has none.
+  const fill = input.fill ?? null;
+  if (fill?.copyright && !String(attr(version, "copyright") ?? "").trim()) {
+    await api.call("PATCH", `/appStoreVersions/${enc(version.id)}`, { data: { type: "appStoreVersions", id: version.id, attributes: { copyright: fill.copyright } } });
+  }
+
+  // Each language: What's New for an update, and 259 keywords and the support URL, where it has none.
+  for (const localization of await api.list(`/appStoreVersions/${enc(version.id)}/appStoreVersionLocalizations?limit=50`)) {
+    const locale = String(attr(localization, "locale") ?? "en").slice(0, 2).toLowerCase();
+    const empty = (name: string) => !String(attr(localization, name) ?? "").trim();
+    const attributes: Record<string, string> = {};
+    if (update && empty("whatsNew")) attributes.whatsNew = WHATS_NEW[locale] ?? WHATS_NEW.en!;
+    const keywords = fill ? (fill.keywords[locale] ?? fill.keywords[""]) : "";
+    if (keywords && empty("keywords")) attributes.keywords = keywords;
+    if (fill?.supportUrl && empty("supportUrl")) attributes.supportUrl = fill.supportUrl;
+    if (!Object.keys(attributes).length) continue;
+    await api.call("PATCH", `/appStoreVersionLocalizations/${enc(localization.id)}`, { data: { type: "appStoreVersionLocalizations", id: localization.id, attributes } });
   }
 
   // The reviewers' sign-in, where App Review Information has none (the build's own lane sets it too).
@@ -423,6 +493,7 @@ export async function runAppReviewSubmissions(deps: AppReviewDeps): Promise<AppR
           phased: Boolean(build.release?.iosPhased),
           review,
           state: previous,
+          fill: listingFillOf(app, build, now),
         });
       } catch (error) {
         if (!(error instanceof AppleRefusal)) {
