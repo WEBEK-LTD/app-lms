@@ -26,7 +26,7 @@ Product fields:
 Prices run from 99 to 2,199 MAD.
 
 ## Gaps / notes
-- **No images were downloaded.** They are served from `static.wixstatic.com`, which the build environment's network blocks. `images/` is therefore empty and every image is listed as `remote_images` / `remote_image`. Once that host is allowed, run `python3 flora-theme/demo/fetch_images.py`. It writes `images/<slug>-<n>.webp`, `images/categories/*.webp` and `images/banners/*.webp` (WebP q80, max 1400 px) and fills in the local paths in `catalog.json`.
+- **Images** are in `images/`: 87 product photos (`<slug>-<n>.webp`), 2 category images and 2 banners, WebP at most 1000 px, quality 78 (3.8 MB). The importer finds them by file name; the parallax banner was left out until its licence is checked.
 - **Translations are mostly missing on the site itself.**
   - The site translates its category names (12 of 26 have fr/ar names).
   - Only 4 product names have Arabic versions.
