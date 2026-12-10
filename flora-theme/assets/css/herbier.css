@@ -76,9 +76,10 @@
 	color-scheme:light;
 }
 /* Default: no black bands. Ink sections and the footer take a deep cream (Design › Herbier › Dark bands turns ink back on). */
-:root.hb-root.hb-soft:not([data-hb-tod="night"]){--hb-inv-bg:#e2dbcc;--hb-inv-fg:#141311;--hb-inv-signal:#b2331a;--hb-inv-on-signal:#fff}
+:root.hb-root.hb-soft:not(.hb-dark[data-hb-tod="night"]){--hb-inv-bg:#e2dbcc;--hb-inv-fg:#141311;--hb-inv-signal:#b2331a;--hb-inv-on-signal:#fff}
 :root.hb-root.hb-soft[data-hb-tod="dusk"]{--hb-inv-bg:#d8cdbb}
 :root.hb-root.hb-soft[data-hb-tod="dawn"]{--hb-inv-bg:#ddd2cc}
+:root.hb-root.hb-soft[data-hb-tod="night"]:not(.hb-dark){--hb-inv-bg:#d0c3bc}
 /* Bands that swap ink and paper re-declare the shared aliases, so links and components inside them follow the band. */
 .hb-tone-ink,.hb-footer{--hb-signal:var(--hb-inv-signal);--hb-on-signal:var(--hb-inv-on-signal);--yf-rose-2:var(--hb-signal);--yf-pollen:var(--hb-signal)}
 .hb-tone-ink,.hb-tone-field,.hb-footer{
@@ -90,7 +91,9 @@
 /* Time of day at the shop (assets/js/herbier.js keeps it current). */
 :root.hb-root[data-hb-tod="dawn"]{--hb-bg:#efeae6;--hb-bg-2:#e5ddd9;--hb-bg-3:#dcd2cd;--hb-plate:#e7e0dc;--hb-fg:#16141a;--hb-fg-2:#4d4852;--hb-fg-3:#625c66;--hb-signal:#b33d27}
 :root.hb-root[data-hb-tod="dusk"]{--hb-bg:#e9e1d6;--hb-bg-2:#ddd3c6;--hb-bg-3:#d1c5b6;--hb-plate:#ded4c7;--hb-fg:#1b1612;--hb-fg-2:#54493f;--hb-fg-3:#5f554b;--hb-signal:#ab3a15}
-:root.hb-root[data-hb-tod="night"]{
+:root.hb-root[data-hb-tod="night"]{--hb-bg:#e4dad5;--hb-bg-2:#d9cdc8;--hb-bg-3:#cec1bb;--hb-plate:#dbd0cb;--hb-fg:#1a1517;--hb-fg-2:#4f4448;--hb-fg-3:#544a4e;--hb-signal:#9d3219}
+/* The dark night: only with Design › Herbier › Dark night palette (off by default). */
+:root.hb-root.hb-dark[data-hb-tod="night"]{
 	--hb-bg:#0f0f0e;--hb-bg-2:#1a1a18;--hb-bg-3:#222220;
 	--hb-fg:#ecebe6;--hb-fg-2:#b2b0a8;--hb-fg-3:#908e87;
 	--hb-line:rgba(236,235,230,.2);--hb-line-2:rgba(236,235,230,.09);

@@ -24,7 +24,7 @@ function yf_hb_admin_tabs() {
 		'sections' => array(
 			array(
 				'title'  => __( 'Time of day', 'yalla-flora' ),
-				'desc'   => __( 'Herbier’s paper follows the shop’s clock: dawn, day, dusk and night (night is the dark version, offered only when switched on below). Switch it off, or keep one of them all day.', 'yalla-flora' ),
+				'desc'   => __( 'Herbier’s paper follows the shop’s clock: dawn, day, dusk and night (every phase is light paper; night is a dimmer blush). Switch it off, or keep one of them all day.', 'yalla-flora' ),
 				'fields' => array(
 					array(
 						'key'     => 'herbier.tod',
@@ -42,7 +42,7 @@ function yf_hb_admin_tabs() {
 						'key'   => 'herbier.night',
 						'type'  => 'toggle',
 						'label' => __( 'Dark night palette', 'yalla-flora' ),
-						'desc'  => __( 'Off: after 20:00 the shop keeps its dusk paper and visitors are not offered a dark version.', 'yalla-flora' ),
+						'desc'  => __( 'Off: night is a dimmer blush and cream paper. On: from 20:00 the shop turns dark.', 'yalla-flora' ),
 					),
 					array(
 						'key'   => 'herbier.ink',
