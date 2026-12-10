@@ -1,0 +1,96 @@
+/* Yalla Flora SEO: the SEO box in the WordPress editor and the Flora Admin › SEO screens.
+ * Logical properties only. The box lives in the WordPress admin, so it uses its own
+ * small palette; the Flora Admin parts use the yl variables. */
+
+/* ------------------------------------------------------------ SEO box */
+.yf-seo-box{--yfs-brand:#8e2c48;--yfs-soft:#f7ecef;--yfs-line:#dcdcde;--yfs-mut:#646970;--yfs-ok:#1f7a4d;--yfs-w:#9a6200;--yfs-b:#b32d2e;font-size:13px;line-height:1.5}
+.yf-seo-box *{box-sizing:border-box}
+.yf-seo-note{margin:0 0 12px;padding:8px 12px;border-inline-start:3px solid var(--yfs-w);background:#fcf9e8;color:#3c3c3c}
+.yf-seo-tabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 14px;border-block-end:1px solid var(--yfs-line)}
+.yf-seo-tabs [role=tab]{display:inline-flex;align-items:center;gap:6px;margin-block-end:-1px;padding:8px 12px;border:1px solid transparent;border-block-end:0;border-start-start-radius:6px;border-start-end-radius:6px;background:none;color:var(--yfs-mut);font:inherit;cursor:pointer}
+.yf-seo-tabs [role=tab][aria-selected=true]{border-color:var(--yfs-line);background:#fff;color:#1d2327;font-weight:600}
+.yf-seo-tabs [role=tab]:focus-visible{outline:2px solid var(--yfs-brand);outline-offset:1px}
+.yf-seo-dot{inline-size:8px;block-size:8px;border-radius:50%;background:var(--yfs-line)}
+.yf-seo-dot.is-ok{background:var(--yfs-ok)}
+.yf-seo-dot.is-w{background:var(--yfs-w)}
+.yf-seo-dot.is-b{background:var(--yfs-b)}
+.yf-seo-untr{font-style:normal;font-size:11px;color:var(--yfs-w)}
+
+/* Google preview */
+.yf-seo-serp{max-inline-size:620px;margin:0 0 16px;padding:14px 16px;border:1px solid var(--yfs-line);border-radius:10px;background:#fff;font-family:arial,sans-serif}
+.yf-seo-serp__site{display:flex;align-items:center;gap:10px;margin-block-end:4px}
+.yf-seo-serp__fav{display:grid;place-items:center;inline-size:28px;block-size:28px;border-radius:50%;background:#f1f3f4;flex:none;overflow:hidden}
+.yf-seo-serp__who{display:flex;flex-direction:column;min-inline-size:0;font-size:12px;line-height:1.3}
+.yf-seo-serp__who b{font-weight:400;color:#202124}
+.yf-seo-serp__who cite{font-style:normal;color:#4d5156;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:start}
+.yf-seo-serp__title{color:#1a0dab;font-size:20px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.yf-seo-serp__desc{margin-block-start:4px;color:#4d5156;font-size:14px;line-height:1.58;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.yf-seo-serp__desc.is-auto{font-style:italic}
+
+/* Fields */
+.yf-seo-grid{display:grid;gap:14px;margin-block-end:14px}
+.yf-seo-grid--2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-block-start:12px}
+.yf-seo-field label,.yf-seo-label{display:block;margin-block-end:4px;font-weight:600;color:#1d2327}
+.yf-seo-field select+select{margin-block-start:6px}
+.yf-seo-help{margin:4px 0 0;color:var(--yfs-mut);font-size:12px}
+.yf-seo-meter{block-size:4px;margin-block-start:6px;border-radius:2px;background:#f0f0f1;overflow:hidden}
+.yf-seo-meter i{display:block;block-size:100%;inline-size:0;background:var(--yfs-line);transition:inline-size .2s}
+.yf-seo-meter.is-ok i{background:var(--yfs-ok)}
+.yf-seo-meter.is-w i{background:var(--yfs-w)}
+.yf-seo-meter.is-b i{background:var(--yfs-b)}
+.yf-seo-meter.is-auto i{opacity:.45}
+.yf-seo-tokens{display:flex;flex-wrap:wrap;gap:4px 10px;margin-block-start:6px}
+.yf-seo-tokens .button-link{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--yfs-brand);text-decoration:none;direction:ltr}
+.yf-seo-tokens .button-link:hover,.yf-seo-tokens .button-link:focus-visible{text-decoration:underline}
+
+/* Checks */
+.yf-seo-checks{margin-block-end:12px;padding:12px 14px;border:1px solid var(--yfs-line);border-radius:8px;background:#fcfcfc}
+.yf-seo-checks h4{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px;font-size:13px}
+.yf-seo-checks h4 b{padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:#f0f0f1}
+.yf-seo-checks h4 b.is-ok{background:#e6f4ec;color:var(--yfs-ok)}
+.yf-seo-checks h4 b.is-w{background:#fcf3e0;color:var(--yfs-w)}
+.yf-seo-checks h4 b.is-b{background:#fbeaea;color:var(--yfs-b)}
+.yf-seo-checks ul{margin:0;padding:0;list-style:none}
+.yf-seo-checks li{position:relative;margin:0;padding-block:3px;padding-inline-start:18px}
+.yf-seo-checks li::before{content:"";position:absolute;inset-inline-start:2px;inset-block-start:10px;inline-size:8px;block-size:8px;border-radius:50%;background:var(--yfs-line)}
+.yf-seo-checks li.is-ok::before{background:var(--yfs-ok)}
+.yf-seo-checks li.is-w::before{background:var(--yfs-w)}
+.yf-seo-checks li.is-b::before{background:var(--yfs-b)}
+.yf-seo-checks li.is-info{color:var(--yfs-mut)}
+
+/* Advanced, social image, main category */
+.yf-seo-adv{border-block-start:1px solid var(--yfs-line);padding-block-start:10px}
+.yf-seo-adv summary{cursor:pointer;font-weight:600;color:var(--yfs-brand)}
+.yf-seo-img{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.yf-seo-img img{inline-size:120px;block-size:63px;object-fit:cover;border-radius:6px;border:1px solid var(--yfs-line)}
+.yf-seo-img [hidden]{display:none}
+.yf-seo-primary{margin-block-start:14px;padding-block-start:12px;border-block-start:1px solid var(--yfs-line)}
+.yf-seo-termbox .inside{padding-block:4px 12px}
+.yf-seo-pane[hidden]{display:none}
+
+/* ------------------------------------------------- Flora Admin screens */
+.yf-seo-path{padding:1px 6px;border-radius:6px;background:var(--chip);color:var(--ink);font-size:12px;direction:ltr;unicode-bidi:isolate;word-break:break-all}
+.yf-seo-score{display:block;font-size:26px;line-height:1.2;margin-block:2px 6px}
+.yf-seo-score.ok{color:var(--ok)}
+.yf-seo-score.w{color:var(--warn)}
+.yf-seo-score.b{color:var(--bad)}
+.yf-seo-checkchips{display:flex;flex-wrap:wrap;gap:6px;margin-block:12px}
+.yf-seo-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--chip);color:var(--ink);font-size:12px;text-decoration:none}
+.yf-seo-chip i{inline-size:8px;block-size:8px;border-radius:50%;background:var(--mut)}
+.yf-seo-chip.s-b i{background:var(--bad)}
+.yf-seo-chip.s-w i{background:var(--warn)}
+.yf-seo-chip.s-i i{background:var(--mut)}
+.yf-seo-chip b{font-weight:600;color:var(--mut)}
+.yf-seo-chip:hover,.yf-seo-chip:focus-visible{border-color:var(--brand)}
+.yf-seo-chip.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.yf-seo-meta{display:flex;align-items:center;gap:6px;margin-block-start:2px;font-size:12px;color:var(--mut)}
+.yf-seo-tool{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-block-start:10px}
+.yf-seo-log{margin:10px 0 0;padding:0;list-style:none;max-block-size:260px;overflow:auto}
+.yf-seo-log li{display:flex;align-items:center;gap:8px;padding-block:5px;border-block-end:1px solid var(--line);font-size:12px}
+.yf-seo-log__u{flex:1 1 auto;min-inline-size:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:start}
+.yf-seo-sm__index{margin-block:0 12px}
+.yf-seo-sm__index .yl-btn{direction:ltr}
+.yf-seo-pre{margin:0;padding:14px 16px;max-block-size:340px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--chip);color:var(--ink);font:12px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;direction:ltr;text-align:start}
+.yf-seo-form .yl-f.is-off{opacity:.5}
+
+@media (prefers-reduced-motion:reduce){.yf-seo-meter i{transition:none}}
