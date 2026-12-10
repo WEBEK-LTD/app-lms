@@ -181,6 +181,16 @@ function yf_delivery_admin_view() {
 										'required' => __( 'Required', 'yalla-flora' ),
 									),
 								),
+								array(
+									'key'     => 'delivery.recipient_email',
+									'type'    => 'seg',
+									'label'   => __( 'Recipient’s email', 'yalla-flora' ),
+									'desc'    => __( 'Used once, for the “flowers on the way” email when the order is marked Out for delivery.', 'yalla-flora' ),
+									'options' => array(
+										'off'      => __( 'Hidden', 'yalla-flora' ),
+										'optional' => __( 'Optional', 'yalla-flora' ),
+									),
+								),
 								array( 'key' => 'delivery.landmark', 'type' => 'toggle', 'label' => __( 'Landmark', 'yalla-flora' ), 'desc' => __( '“Near the Majorelle garden, blue door” — drivers rely on it in the Médina.', 'yalla-flora' ) ),
 								array( 'key' => 'delivery.map_link', 'type' => 'toggle', 'label' => __( 'Map link', 'yalla-flora' ), 'desc' => __( 'An optional Google Maps link or the customer’s current location.', 'yalla-flora' ) ),
 								array( 'key' => 'delivery.instructions', 'type' => 'toggle', 'label' => __( 'Delivery instructions', 'yalla-flora' ), 'desc' => __( 'Replaces WooCommerce’s order notes.', 'yalla-flora' ) ),

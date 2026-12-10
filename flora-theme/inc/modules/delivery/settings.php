@@ -100,6 +100,7 @@ function yf_delivery_defaults( $d ) {
 			'delivery.force_classic'          => true,
 			'delivery.sender_last_name'       => 'optional',
 			'delivery.recipient_phone'        => 'required',
+			'delivery.recipient_email'        => 'optional',
 			'delivery.landmark'               => true,
 			'delivery.map_link'               => true,
 			'delivery.instructions'           => true,

@@ -27,3 +27,4 @@ require YF_DELIVERY_DIR . 'admin-zones.php';
 require YF_DELIVERY_DIR . 'shipping.php';
 require YF_DELIVERY_DIR . 'checkout.php';
 require YF_DELIVERY_DIR . 'orders.php';
+require YF_DELIVERY_DIR . 'status.php';

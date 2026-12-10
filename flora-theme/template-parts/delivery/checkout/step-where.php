@@ -62,7 +62,7 @@ yf_delivery_step_open( 'where', (int) $args['no'], $args['title'], __( 'Choose t
 <div class="woocommerce-shipping-fields yf-co__set">
 	<?php do_action( 'woocommerce_before_checkout_shipping_form', $checkout ); ?>
 	<div class="yf-co__fields">
-		<?php yf_delivery_fields( $checkout, 'shipping', array(), array( 'shipping_first_name', 'shipping_phone' ) ); ?>
+		<?php yf_delivery_fields( $checkout, 'shipping', array(), array( 'shipping_first_name', 'shipping_phone', 'shipping_yf_email' ) ); ?>
 	</div>
 	<?php do_action( 'woocommerce_after_checkout_shipping_form', $checkout ); ?>
 </div>

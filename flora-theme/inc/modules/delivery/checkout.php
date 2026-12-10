@@ -227,6 +227,18 @@ function yf_delivery_checkout_fields( $fields ) {
 		'priority'     => 20,
 		'class'        => array( 'form-row-wide', 'yf-phone-row' ),
 	);
+	if ( $gift && 'off' !== yf_opt( 'delivery.recipient_email', 'optional' ) ) {
+		$fields['shipping']['shipping_yf_email'] = array(
+			'label'        => __( 'Their email', 'yalla-flora' ),
+			'description'  => __( 'Optional. We write to them once, the moment the flowers leave the shop.', 'yalla-flora' ),
+			'type'         => 'email',
+			'required'     => false,
+			'validate'     => array( 'email' ),
+			'autocomplete' => 'off',
+			'priority'     => 30,
+			'class'        => array( 'form-row-wide' ),
+		);
+	}
 	$fields['shipping']['shipping_address_1'] = array_merge(
 		(array) ( $fields['shipping']['shipping_address_1'] ?? array() ),
 		array(
@@ -569,6 +581,7 @@ function yf_delivery_save_order( $order, $data ) {
 			array(
 				'name'    => (string) ( $data['shipping_first_name'] ?? '' ),
 				'phone'   => (string) ( $data['shipping_phone'] ?? '' ),
+				'email'   => sanitize_email( (string) ( $data['shipping_yf_email'] ?? '' ) ),
 				'address' => $address,
 				'city'    => (string) ( $data['shipping_city'] ?? '' ),
 				'country' => (string) ( $data['shipping_country'] ?? '' ),

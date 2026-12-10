@@ -346,15 +346,14 @@ function yf_mail_order_action_on_the_way( $order ) {
 add_action( 'woocommerce_order_action_yf_mail_on_the_way', 'yf_mail_order_action_on_the_way' );
 
 /**
- * Automatic sending when the order goes "Out for delivery" (a status the
- * delivery module may register) or when the delivery module says so.
+ * Automatic sending when the delivery module moves the order to
+ * "Out for delivery" (yf_delivery_out_for_delivery).
  *
  * @param int|WC_Order $order Order or id.
  */
 function yf_mail_auto_on_the_way( $order ) {
 	yf_mail_send_on_the_way( $order, true );
 }
-add_action( 'woocommerce_order_status_out-for-delivery', 'yf_mail_auto_on_the_way' );
 add_action( 'yf_delivery_out_for_delivery', 'yf_mail_auto_on_the_way' );
 
 /* ------------------------------------------------------------ review request */
