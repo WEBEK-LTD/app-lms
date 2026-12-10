@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource-variable/bricolage-grotesque/standard.css">
+<link rel="stylesheet" href="node_modules/@fontsource-variable/inter-tight/index.css">
+<link rel="stylesheet" href="node_modules/@fontsource/jetbrains-mono/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/jetbrains-mono/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource-variable/readex-pro/index.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1C1418;--mute:#8A7F84;--rose:#E3245C;--hair:rgba(28,20,24,.1)}
+body{display:flex;width:3330px;background:#EFE6E1;font-family:"Inter Tight Variable",sans-serif;color:var(--ink)}
+.board{width:2910px;padding:60px 50px 70px;display:flex;gap:44px;background:radial-gradient(60% 80% at 30% 20%,#FFE9EE,#F3EAE5 70%)}
+.col{display:flex;flex-direction:column;gap:22px;align-items:center}
+.cap{font:500 13px "JetBrains Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--mute);display:flex;gap:10px;align-items:center}
+.cap b{width:26px;height:26px;border-radius:50%;background:#FF2D78;color:#fff;display:grid;place-items:center;font:700 12px "Inter Tight Variable";letter-spacing:0}
+.phone{width:418px;height:872px;border-radius:62px;padding:14px;background:linear-gradient(145deg,#FFFFFF,#E8DCD7);box-shadow:0 60px 100px rgba(120,40,70,.22),inset 0 0 0 1px rgba(255,255,255,.9)}
+.scr{position:relative;width:390px;height:844px;border-radius:48px;overflow:hidden;background:#FBF7F3}
+.sb{position:absolute;left:0;right:0;top:0;height:50px;display:flex;justify-content:space-between;align-items:center;padding:6px 34px 0;font:600 15px "Inter Tight Variable";z-index:60}
+.isl{position:absolute;left:50%;top:11px;width:122px;height:35px;border-radius:20px;background:#0c0a0b;transform:translateX(-50%);z-index:61}
+.m{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.d{font-family:"Bricolage Grotesque Variable",sans-serif}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.5));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 18px 40px rgba(120,40,70,.12)}
+.hd{position:absolute;left:12px;right:12px;top:54px;height:54px;border-radius:30px;display:flex;justify-content:space-between;align-items:center;padding:0 8px 0 18px;z-index:50}
+.burger{display:flex;flex-direction:column;gap:5px}.burger i{width:20px;height:1.6px;background:var(--ink);display:block}.burger i:last-child{width:13px}
+.word{font-family:"Bricolage Grotesque Variable";font-size:22px;font-weight:800;font-stretch:75%;letter-spacing:-.04em}
+.word i{font-style:normal;font-weight:200;font-stretch:100%}
+.bag{width:40px;height:40px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font:600 13px "JetBrains Mono"}
+.tab{position:absolute;left:12px;right:12px;bottom:12px;height:66px;border-radius:36px;display:flex;justify-content:space-around;align-items:center;z-index:55}
+.tab span{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;color:rgba(28,20,24,.55)}
+.tab span svg{width:22px;height:22px}
+.tab span.on{color:var(--ink);font-weight:600}
+.tab span.on:after{content:"";width:4px;height:4px;border-radius:50%;background:var(--rose);position:absolute;bottom:7px}
+.tab .bk{width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;position:relative}
+.tab .bk em{position:absolute;right:-3px;top:-3px;width:18px;height:18px;border-radius:50%;background:var(--rose);font:600 10px/18px "JetBrains Mono";font-style:normal;text-align:center;color:#fff}
+.h2{font-family:"Bricolage Grotesque Variable";font-size:42px;line-height:.88;letter-spacing:-.05em;font-weight:800;font-stretch:75%}
+.h2 em{font-style:normal;font-weight:200;font-stretch:100%}
+.kick{display:flex;align-items:center;gap:8px;color:var(--mute)}.kick i{width:16px;height:1px;background:var(--rose)}
+.price{font:500 13px "JetBrains Mono"}.price s{color:var(--mute);margin-right:6px;font-weight:400}
+.plus{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:400 19px/1 "Inter Tight Variable";flex:none}
+.plus.r{background:var(--rose)}
+.petal{position:absolute;width:26px;height:34px;border-radius:70% 70% 70% 70%/80% 80% 45% 45%;background:radial-gradient(120% 90% at 40% 30%,#FFD3DD,#FF7E9C 55%,#D23A60);z-index:20}
+.pin{position:absolute;z-index:90;width:28px;height:28px;border-radius:50%;background:#FF2D78;color:#fff;font:700 13px/28px "Inter Tight Variable";text-align:center;box-shadow:0 0 0 5px rgba(255,45,120,.25)}
+/* P1 */
+.p1{background:radial-gradient(80% 55% at 50% 40%,#FFE0E8,#FBF7F3 75%)}
+.p1 .clock{position:absolute;left:50%;top:120px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;color:var(--rose);white-space:nowrap;z-index:30}
+.p1 .clock i{width:6px;height:6px;border-radius:50%;background:var(--rose);box-shadow:0 0 8px var(--rose)}
+.giant{position:absolute;left:0;right:0;top:146px;text-align:center;font-family:"Bricolage Grotesque Variable";font-size:168px;line-height:.8;font-weight:800;font-stretch:75%;letter-spacing:-.06em;background:linear-gradient(180deg,#2A1820 0%,rgba(150,40,75,.7) 50%,rgba(227,36,92,.04) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.p1 .hb{position:absolute;left:50%;top:262px;width:270px;transform:translateX(-50%);z-index:10;filter:drop-shadow(0 30px 30px rgba(140,40,70,.22))}
+.p1 .floor{position:absolute;left:50%;top:500px;width:360px;height:80px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,140,165,.4),transparent)}
+.thumbs{position:absolute;left:0;right:0;top:540px;display:flex;justify-content:center;gap:12px;z-index:30}
+.thumbs span{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.8);display:grid;place-items:center;position:relative;box-shadow:0 6px 14px rgba(120,40,70,.08)}
+.thumbs img{max-width:32px;max-height:34px}
+.thumbs svg{position:absolute;inset:-4px}
+.card{position:absolute;left:12px;right:12px;top:606px;border-radius:30px;padding:16px 16px 16px 20px;z-index:40}
+.card .k{display:flex;justify-content:space-between;color:var(--mute)}
+.card h3{font-family:"Bricolage Grotesque Variable";font-size:25px;font-weight:700;font-stretch:85%;letter-spacing:-.03em;margin:8px 0 6px}
+.card .r{display:flex;justify-content:space-between;align-items:center}
+.addb{height:46px;border-radius:30px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:10px;padding:0 8px 0 18px;font-weight:600;font-size:14px}
+.addb .plus{width:32px;height:32px;background:var(--rose)}
+/* P2 */
+.p2 .top{position:absolute;left:20px;top:124px}
+.bt{position:absolute;border-radius:24px;overflow:visible}
+.bt .bg{position:absolute;inset:0;border-radius:24px}
+.bt img{position:absolute;filter:drop-shadow(0 14px 14px rgba(120,40,60,.2));z-index:2}
+.bt b{position:absolute;left:14px;bottom:12px;font-family:"Bricolage Grotesque Variable";font-size:18px;font-weight:700;font-stretch:85%;letter-spacing:-.02em;z-index:3;line-height:1}
+.bt .n{position:absolute;right:12px;top:2px;font-family:"Bricolage Grotesque Variable";font-weight:800;font-stretch:75%;font-size:70px;color:transparent;-webkit-text-stroke:1.2px rgba(28,20,24,.15);z-index:1}
+.flashm{position:absolute;left:0;right:0;top:516px;height:328px;background:linear-gradient(125deg,#FFE2E9,#FFD0DB 50%,#FFE1CE)}
+.tk{height:32px;background:var(--rose);color:#fff;display:flex;align-items:center;white-space:nowrap;overflow:hidden;font:600 10.5px "JetBrains Mono";letter-spacing:.14em;text-transform:uppercase;gap:18px;padding-left:8px}
+.flashm h3{position:absolute;left:20px;top:50px;font-family:"Bricolage Grotesque Variable";font-size:44px;line-height:.84;font-weight:800;font-stretch:75%;letter-spacing:-.05em}
+.flashm h3 em{font-style:normal;font-weight:200;font-stretch:100%;color:var(--rose)}
+.flip{display:flex;gap:4px;align-items:center}
+.flip i{width:30px;height:42px;border-radius:7px;background:linear-gradient(180deg,#fff 49.5%,#F4ECEE 50.5%);box-shadow:0 8px 14px rgba(160,40,70,.14);font:700 27px/42px "Bricolage Grotesque Variable";font-stretch:80%;text-align:center;font-style:normal;position:relative}
+.flip i:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(28,20,24,.1)}
+.flip .c{font:300 26px "Bricolage Grotesque Variable";color:var(--rose)}
+.mdeck{position:absolute;right:-20px;top:60px;width:190px;height:230px}
+.mdeck .dc{position:absolute;width:150px;height:200px;border-radius:20px;left:20px;top:0}
+.mdeck img{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:118px;max-height:120px}
+.mdeck .lab{position:absolute;left:12px;bottom:12px;right:12px}
+.mdeck .lab b{display:block;font:700 14px "Bricolage Grotesque Variable";font-stretch:85%;margin-bottom:4px}
+.seal{position:absolute;right:16px;top:-16px;width:52px;height:52px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font:800 15px "Bricolage Grotesque Variable";font-stretch:75%;box-shadow:0 0 0 6px rgba(227,36,92,.15);z-index:3}
+/* P3 */
+.rk{position:absolute;top:220px;width:300px;height:400px}
+.rk .n{position:absolute;left:-4px;top:-10px;font-family:"Bricolage Grotesque Variable";font-weight:800;font-stretch:75%;font-size:300px;line-height:.9;letter-spacing:-.08em}
+.rk .n.f{background:linear-gradient(180deg,#E3245C,#FF9BB2 70%,rgba(255,200,215,.2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rk .n.o{color:transparent;-webkit-text-stroke:1.5px rgba(28,20,24,.16)}
+.rk img{position:absolute;left:96px;top:30px;max-width:220px;max-height:270px;filter:drop-shadow(0 22px 20px rgba(120,40,60,.22))}
+.rk .info{position:absolute;left:0;right:0;bottom:0;border-radius:24px;padding:14px 14px 14px 18px}
+.rk .info b{display:block;font:700 19px "Bricolage Grotesque Variable";font-stretch:85%;letter-spacing:-.02em;margin-bottom:8px}
+.mv{display:inline-flex;padding:3px 7px;border-radius:20px;font:500 10px "JetBrains Mono";background:rgba(46,160,90,.12);color:#1E8A4C;margin-left:6px;vertical-align:middle}
+.dots{position:absolute;left:20px;right:20px;top:640px;display:flex;align-items:center;gap:10px}
+.dots .bar{flex:1;height:2px;background:rgba(28,20,24,.1);position:relative}.dots .bar i{position:absolute;left:0;top:-1px;width:12%;height:4px;border-radius:4px;background:var(--rose)}
+.tubes{position:absolute;left:20px;right:20px;top:700px;height:70px;display:flex;gap:1px;align-items:flex-end}
+.tubes i{flex:1;border-radius:2px 2px 0 0}
+.lens{position:absolute;top:676px;left:120px;width:96px;height:96px;border-radius:50%;border:2px solid #fff;overflow:hidden;box-shadow:0 14px 30px rgba(120,40,70,.25);display:flex;gap:2px;z-index:3}
+.lens i{flex:1}
+/* P4 */
+.srch{position:absolute;left:12px;right:12px;top:54px;height:52px;border-radius:30px;display:flex;align-items:center;gap:10px;padding:0 8px 0 18px;z-index:50;color:var(--mute);font-size:14px}
+.srch .f{margin-left:auto;height:38px;padding:0 14px;border-radius:24px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:8px;font-size:13px}
+.chips{position:absolute;left:0;right:0;top:116px;display:flex;gap:6px;padding-left:12px;white-space:nowrap;z-index:50}
+.chip{padding:9px 13px;border-radius:30px;font-size:12.5px;background:rgba(255,255,255,.75);border:1px solid rgba(28,20,24,.08);flex:none}
+.chip sup{font:500 9.5px "JetBrains Mono";color:var(--mute);margin-left:4px;vertical-align:baseline}
+.chip.on{background:var(--ink);color:#fff}.chip.on sup{color:#FF8FAB}
+.g2{position:absolute;left:12px;right:12px;top:204px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc{position:relative;height:262px;border-radius:24px;overflow:hidden}
+.pc img{position:absolute;left:50%;top:30px;transform:translateX(-50%);max-width:80%;max-height:130px;filter:drop-shadow(0 14px 12px rgba(120,40,60,.2))}
+.pc .no{position:absolute;left:12px;top:12px;color:rgba(28,20,24,.5);font-size:9.5px}
+.pc .ht{position:absolute;right:10px;top:8px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.8);display:grid;place-items:center}
+.pc .bd{position:absolute;left:12px;right:10px;bottom:10px}
+.pc h4{font:700 15.5px/1.05 "Bricolage Grotesque Variable";font-stretch:85%;letter-spacing:-.02em;margin-bottom:6px}
+.pc .mm{font:400 9.5px "JetBrains Mono";letter-spacing:.05em;text-transform:uppercase;color:rgba(28,20,24,.5);margin-bottom:8px}
+.pc .r{display:flex;justify-content:space-between;align-items:center}
+.pc .r .plus{width:30px;height:30px;font-size:16px}
+.pc .price{font-size:11.5px}
+/* P5 */
+.p5{background:radial-gradient(80% 60% at 50% 32%,#FFE3E8,#FBF7F3 72%)}
+.nav5{position:absolute;left:12px;right:12px;top:54px;display:flex;justify-content:space-between;z-index:50}
+.nav5 span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:16px "JetBrains Mono"}
+.orb{position:absolute;border-radius:50%;border:1px solid rgba(28,20,24,.1);left:50%;top:270px;transform:translate(-50%,-50%)}
+.orb.d{border:1px dashed rgba(227,36,92,.45)}
+.p5 .obj{position:absolute;left:50%;top:100px;height:350px;transform:translateX(-50%);z-index:10;filter:drop-shadow(0 26px 24px rgba(120,20,40,.25))}
+.tg{position:absolute;padding:8px 10px;border-radius:14px;z-index:30}
+.tg .m{color:var(--mute);font-size:9px}
+.tg b{display:block;font:700 16px "Bricolage Grotesque Variable";font-stretch:85%;letter-spacing:-.02em;margin-top:2px}
+.dotp{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 5px rgba(227,36,92,.18);z-index:31}
+.p5 .nm{position:absolute;left:20px;right:20px;top:470px}
+.p5 .nm h3{font:800 34px/.92 "Bricolage Grotesque Variable";font-stretch:75%;letter-spacing:-.04em}
+.slot{position:absolute;left:20px;right:20px;top:560px}
+.slot .row{display:flex;gap:6px;margin-top:8px}
+.slot .row span{flex:1;text-align:center;padding:10px 0;border-radius:16px;font-size:12.5px;background:rgba(255,255,255,.75);border:1px solid rgba(28,20,24,.08)}
+.slot .row span small{display:block;font:400 9.5px "JetBrains Mono";color:var(--mute);margin-top:3px;letter-spacing:.04em}
+.slot .row span.on{background:var(--ink);color:#fff;border-color:var(--ink)}.slot .row span.on small{color:#FF8FAB}
+.mini{position:absolute;left:20px;right:0;top:660px;display:flex;gap:8px}
+.mini span{flex:none;width:112px;height:64px;border-radius:18px;display:flex;align-items:center;gap:6px;padding:6px 8px;font-size:11px;line-height:1.15}
+.mini img{max-width:40px;max-height:48px}
+.buy{position:absolute;left:12px;right:12px;bottom:14px;height:64px;border-radius:36px;background:var(--rose);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 24px;font-weight:600;font-size:16px;z-index:55;box-shadow:0 18px 36px rgba(227,36,92,.35)}
+.buy .plus{background:#fff;color:var(--rose)}
+/* P6 */
+.dim{position:absolute;inset:0;background:rgba(40,20,30,.28);z-index:40}
+.sheet{position:absolute;left:0;right:0;top:118px;bottom:0;border-radius:32px 32px 0 0;background:#FBF7F3;z-index:45;padding:12px 18px 0;box-shadow:0 -20px 60px rgba(60,10,30,.25)}
+.handle{width:40px;height:5px;border-radius:4px;background:rgba(28,20,24,.15);margin:0 auto 14px}
+.it{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--hair)}
+.it .ph{width:62px;height:62px;border-radius:16px;display:grid;place-items:center;flex:none}
+.it .ph img{max-width:50px;max-height:54px}
+.it b{display:block;font:700 15px "Bricolage Grotesque Variable";font-stretch:85%;letter-spacing:-.01em}
+.qty{margin-left:auto;display:flex;align-items:center;gap:10px;padding:4px;border-radius:20px;border:1px solid var(--hair);font:500 12px "JetBrains Mono"}
+.qty i{width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal}
+.meter{margin-top:14px;padding:12px 14px;border-radius:18px;background:linear-gradient(120deg,#FFE4EA,#FFEFE4)}
+.meter .bar{height:6px;border-radius:6px;background:rgba(28,20,24,.08);margin-top:8px;position:relative;overflow:hidden}
+.meter .bar i{position:absolute;left:0;top:0;bottom:0;width:97%;border-radius:6px;background:linear-gradient(90deg,#FF9BB2,#E3245C)}
+.wa{height:52px;border-radius:30px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:14px;border:1px solid var(--hair);background:#fff;margin-top:10px}
+.co{height:58px;border-radius:30px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 22px;font-weight:600;font-size:15px;margin-top:12px}
+.co .plus{background:var(--rose);width:42px;height:42px}
+.fly{position:absolute;z-index:70}
+/* notes */
+.notes{width:420px;background:#000;color:#EDEAE3;padding:48px 32px;font-family:"Readex Pro Variable",sans-serif;direction:rtl}
+.notes h1{font-size:26px;font-weight:700;line-height:1.35}
+.notes .sub2{color:#FF6F93;font-size:15.5px;margin:10px 0 22px;line-height:1.6}
+.notes ol{list-style:none}
+.notes li{display:grid;grid-template-columns:34px 1fr;gap:12px;font-size:14.5px;line-height:1.7;margin-bottom:14px}
+.notes li b{width:26px;height:26px;border-radius:50%;background:#FF2D78;color:#fff;font:700 12px/26px "Inter Tight Variable";text-align:center;margin-top:2px}
+.notes .fn{color:#9a968e;font-size:13px;line-height:1.8;border-top:1px solid #222;padding-top:16px;margin-top:10px}
+</style></head><body>
+<div class="board" id="board"></div>
+<aside class="notes">
+  <h1>نسخة الموبايل</h1>
+  <p class="sub2">مش نسخة مصغّرة من الكمبيوتر. متصممة للصباع: كل حاجة بالسحب، والأزرار تحت في متناول الإبهام.</p>
+  <ol>
+    <li><b>1</b><span>الرئيسية: نفس المسرح المنوّر، الكلمة العملاقة ورا الباقة والبتلات بتتحرك مع ميلان الموبايل (Gyroscope). تسحب يمين وشمال تتغير الباقة.</span></li>
+    <li><b>2</b><span>كارت زجاج ثابت تحت بالبيانات والسعر وزرار الإضافة.</span></li>
+    <li><b>3</b><span>شريط سفلي زجاجي فيه الرئيسية، المتجر، البحث، المحفوظات، والسلة. السلة بتنط لما تضيف حاجة.</span></li>
+    <li><b>4</b><span>الكاتيجوريز: بلاطات والمنتج طالع برّه حدودها، والرقم المفرّغ = عدد المنتجات.</span></li>
+    <li><b>5</b><span>الفلاش سيل: عدّاد بأرقام بتتقلب، والكروت رزمة بتسحبها بصباعك.</span></li>
+    <li><b>6</b><span>الأكثر مبيعاً: كارت واحد كبير برقمه، تسحب يظهر اللي بعده. وتحته التسوق باللون: تمشي صباعك على الشريط والعدسة بتكبّر.</span></li>
+    <li><b>7</b><span>كل المنتجات: بحث وفلاتر ثابتة فوق، والأقسام بأعدادها في شريط بيتسحب. عمودين، وبيحمّل لوحده مع السكرول.</span></li>
+    <li><b>8</b><span>صفحة المنتج: الباقة في المشهد والبيانات حواليها. تختار ميعاد التوصيل (النهارده / بكرة / تاريخ)، والإضافات بلمسة.</span></li>
+    <li><b>9</b><span>زرار الإضافة ثابت تحت بالسعر.</span></li>
+    <li><b>10</b><span>السلة بتطلع كـ «شيت» من تحت. المنتج بيطير لها. شريط الهدية المجانية، والدخول بالواتساب أو الإيميل، وبعدين الدفع.</span></li>
+  </ol>
+  <p class="fn">الأسماء والأسعار من الكتالوج الحقيقي. نفس التصميم هيتعمل بالعربي (من اليمين للشمال) وبالفرنساوي.</p>
+</aside>
+<script>
+const st='<div class="sb"><span>9:41</span><span style="display:flex;gap:6px;align-items:center"><svg width="18" height="11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#1C1418"/><rect x="5" y="5" width="3" height="6" rx="1" fill="#1C1418"/><rect x="10" y="2.5" width="3" height="8.5" rx="1" fill="#1C1418"/><rect x="15" y="0" width="3" height="11" rx="1" fill="#1C1418"/></svg><svg width="26" height="12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#1C1418" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#1C1418"/></svg></span></div><div class="isl"></div>';
+const I={home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/></svg>',shop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',srch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>',bud:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 21c-4.2-2.6-7-6-7-9.6C5 8.4 7 6.6 9.3 6.6c1.2 0 2.1.5 2.7 1.3.6-.8 1.5-1.3 2.7-1.3C17 6.6 19 8.4 19 11.4c0 3.6-2.8 7-7 9.6z"/><path d="M12 8v4M9.5 3.5C10.5 5 11.3 6 12 7.9 12.7 6 13.5 5 14.5 3.5"/></svg>',bag:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>'};
+const tab=(on,n)=>`<div class="tab glass"><span class="${on==0?'on':''}">${I.home}Home</span><span class="${on==1?'on':''}">${I.shop}Shop</span><span class="${on==2?'on':''}">${I.srch}Search</span><span>${I.bud}Saved</span><span class="bk">${I.bag}<em>${n}</em></span></div>`;
+const hd='<div class="hd glass"><span class="burger"><i></i><i></i></span><span class="word">kech<i>flora</i></span><span class="bag">2</span></div>';
+const C=n=>'cut/'+n+'.png';
+const screens=[];
+// P1
+screens.push(['Home · hero',`<div class="scr p1">${st}${hd}
+<div class="clock m"><i></i>Same-day · 2h 28m left</div>
+<div class="giant">ROSES</div><div class="floor"></div>
+<img class="hb" src="${C('bouquet-of-100-pink-roses')}">
+<span class="petal" style="left:30px;top:250px;transform:scale(1.6) rotate(30deg);filter:blur(3px);z-index:41"></span><span class="petal" style="left:330px;top:200px;transform:scale(.8) rotate(-40deg)"></span><span class="petal" style="left:300px;top:450px;transform:scale(1.2) rotate(120deg);filter:blur(1.5px)"></span><span class="petal" style="left:70px;top:470px;transform:scale(.6) rotate(80deg)"></span><span class="petal" style="left:190px;top:180px;transform:scale(.5) rotate(10deg);filter:blur(1px)"></span>
+<div class="thumbs"><span><img src="${C('bouquet-of-100-pink-roses')}"><svg width="54" height="54"><circle cx="27" cy="27" r="25" fill="none" stroke="rgba(28,20,24,.1)" stroke-width="2"/><circle cx="27" cy="27" r="25" fill="none" stroke="#E3245C" stroke-width="2" stroke-dasharray="157" stroke-dashoffset="60" transform="rotate(-90 27 27)"/></svg></span><span><img src="${C('30-red-roses-in-vase')}"></span><span><img src="${C('100-white-roses-bouquet')}"></span><span><img src="${C('orange-roses-box')}"></span><span><img src="${C('pure-elegance-white-lilies-in-vase')}"></span></div>
+<div class="card glass"><div class="k m"><span>No. 017 · 100 stems</span><span>18.0 / stem</span></div><h3>Bouquet of 100 Pink Roses</h3><div class="r"><span class="price" style="font-size:15px"><s>1 999</s>1 799 MAD</span><span class="addb">Add<span class="plus">+</span></span></div></div>
+${tab(0,2)}
+<span class="pin" style="left:330px;top:150px">1</span><span class="pin" style="left:20px;top:620px">2</span><span class="pin" style="left:350px;top:770px">3</span></div>`]);
+// P2
+screens.push(['Home · categories + flash sale',`<div class="scr p2">${st}${hd}
+<div class="top"><div class="kick m"><i></i>26 collections</div><h2 class="h2" style="margin-top:10px">Every kind<br><em>of gift.</em></h2></div>
+<div class="bt" style="left:12px;top:232px;width:366px;height:128px"><div class="bg" style="background:radial-gradient(90% 90% at 70% 70%,#FFC9D4,#FFEEF1)"></div><span class="n" style="font-size:120px;left:12px;right:auto;top:-8px">117</span><img src="${C('bouquet-of-25-red-roses')}" style="right:18px;bottom:8px;height:170px"><b style="font-size:24px">Roses &amp; Bouquets</b></div>
+<div class="bt" style="left:12px;top:372px;width:178px;height:130px"><div class="bg" style="background:radial-gradient(90% 90% at 70% 80%,#FFD7C2,#FFF0E6)"></div><span class="n">69</span><img src="${C('heart-box-of-roses')}" style="right:10px;bottom:36px;height:112px"><b>Box flowers</b></div>
+<div class="bt" style="left:200px;top:372px;width:178px;height:130px"><div class="bg" style="background:radial-gradient(90% 90% at 70% 80%,#F1DFD4,#FAF1EB)"></div><span class="n">32</span><img src="${C('box-of-flowers-with-chocolates')}" style="right:14px;bottom:36px;height:110px"><b>Flowers &amp; chocolate</b></div>
+<div class="flashm"><div class="tk"><span>Flash sale</span><span>✶</span><span>−10% on red roses</span><span>✶</span><span>Ends tonight 23:59</span><span>✶</span><span>Flash sale</span></div>
+<h3>Red roses<br><em>week.</em></h3>
+<div style="position:absolute;left:20px;top:146px"><div class="flip"><i>0</i><i>7</i><span class="c">:</span><i>4</i><i>2</i><span class="c">:</span><i>1</i><i style="transform:perspective(200px) rotateX(-28deg)">8</i></div><div class="m" style="color:var(--mute);margin-top:8px">Hours · Min · Sec</div></div>
+<div class="mdeck"><div class="dc glass" style="transform:rotate(12deg) translateX(30px)"></div><div class="dc" style="background:#fff;box-shadow:0 26px 40px rgba(170,40,80,.25)"><span class="seal">−10%</span><img src="${C('50-red-roses')}"><div class="lab"><b>51 red roses</b><span class="price" style="font-size:11px"><s>999</s>899 MAD</span></div></div></div>
+</div>
+${tab(0,2)}
+<span class="pin" style="left:330px;top:250px">4</span><span class="pin" style="left:150px;top:690px">5</span></div>`]);
+// P3
+screens.push(['Home · best sellers + colour',`<div class="scr" style="background:#FFFDFB">${st}${hd}
+<div style="position:absolute;left:20px;top:124px"><div class="kick m"><i></i>Best sellers · this week</div><h2 class="h2" style="margin-top:10px">The ten<br><em>most sent.</em></h2></div>
+<div class="rk" style="left:20px"><span class="n f">1</span><img src="${C('bouquet-of-25-red-roses')}"><div class="info glass"><b>Bouquet of 25 red roses <span class="mv">▲ 2</span></b><div style="display:flex;justify-content:space-between;align-items:center"><span class="price"><s>499</s>449 MAD</span><span class="plus r">+</span></div></div></div>
+<div class="rk" style="left:336px;opacity:.9"><span class="n o">2</span><img src="${C('100-white-roses-bouquet')}" style="left:70px"></div>
+<div class="dots"><span class="m">01</span><div class="bar"><i></i></div><span class="m">10</span></div>
+<div class="tubes" id="tb"></div><div class="lens" id="ln"></div>
+<div class="m" style="position:absolute;left:20px;top:680px;color:var(--mute);z-index:4"></div>
+${tab(0,2)}
+<span class="pin" style="left:300px;top:250px">6</span></div>`]);
+// P4
+const G=[['bouquet-of-12-pink-roses','Bouquet of 12 Pink Roses','12 stems',280,252],['30-red-roses-in-vase','30 red roses in vase','30 stems',799,719],['heart-box-of-roses','Heart box of roses','Box',899,809],['pure-elegance-white-lilies-in-vase','White Lilies in Vase','Lilies',699,629],['orange-roses-box','Orange roses box','Box',799,719],['rosalia','Rosalia','Same-day',389,350]];
+screens.push(['Shop · all products',`<div class="scr">${st}
+<div class="srch glass">${I.srch.replace('<svg','<svg width="20" height="20"')}Search 193 gifts<span class="f">Filter · 2</span></div>
+<div class="chips"><span class="chip on">All<sup>193</sup></span><span class="chip">Romantic<sup>122</sup></span><span class="chip">Roses<sup>117</sup></span><span class="chip">Birthday<sup>80</sup></span><span class="chip">Same-day<sup>80</sup></span></div>
+<div class="m" style="position:absolute;left:20px;top:172px;color:var(--mute);display:flex;justify-content:space-between;right:20px"><span>193 gifts</span><span>Sort · Best sellers ▾</span></div>
+<div class="g2" id="g2"></div>
+${tab(1,2)}
+<span class="pin" style="left:340px;top:120px">7</span></div>`]);
+// P5
+screens.push(['Product page',`<div class="scr p5">${st}
+<div class="nav5"><span class="glass">←</span><span class="glass" style="color:var(--rose)">${I.bud.replace('<svg','<svg width="22" height="22"')}</span></div>
+<div class="orb" style="width:380px;height:380px"></div><div class="orb d" style="width:300px;height:300px"></div>
+<img class="obj" src="${C('30-red-roses-in-vase')}">
+<span class="dotp" style="left:150px;top:170px"></span><div class="tg glass" style="left:14px;top:126px"><span class="m">Stems</span><b>30 red roses</b></div>
+<span class="dotp" style="left:250px;top:250px"></span><div class="tg glass" style="right:14px;top:210px"><span class="m">Per stem</span><b>24.0 MAD</b></div>
+<span class="dotp" style="left:170px;top:360px"></span><div class="tg glass" style="left:14px;top:330px"><span class="m">Arrives</span><b>Today · 2h 28m</b></div>
+<div class="nm"><span class="m" style="color:var(--mute)">No. 054 · Vase included</span><h3 style="margin-top:6px">30 red roses in vase</h3><span class="price" style="font-size:15px;display:block;margin-top:8px"><s>799</s>719 MAD</span></div>
+<div class="slot"><span class="m" style="color:var(--mute)">Delivery</span><div class="row"><span class="on">Today<small>Before 18:00</small></span><span>Tomorrow<small>Any slot</small></span><span>Pick a date<small>+ hour</small></span></div></div>
+<div class="mini"><span class="glass"><img src="${C('ferrero-8-pieces')}">Ferrero 8<br>+89</span><span class="glass"><img src="${C('lindt-lindor-chocolat-au-lait-200-g')}">Lindt 200 g<br>+252</span><span class="glass"><img src="${C('giant-red-teddy-bear-140-cm')}">Teddy<br>+1 799</span></div>
+<div class="buy">Add to basket · 719 MAD<span class="plus">+</span></div>
+<span class="pin" style="left:330px;top:120px">8</span><span class="pin" style="left:340px;top:580px">9</span></div>`]);
+// P6
+screens.push(['Basket sheet',`<div class="scr p5">${st}
+<img src="${C('30-red-roses-in-vase')}" style="position:absolute;left:50%;top:80px;height:300px;transform:translateX(-50%);filter:blur(3px)">
+<div class="dim"></div>
+<div class="sheet"><div class="handle"></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 class="h2" style="font-size:34px">Your basket</h2><span class="m" style="color:var(--mute)">2 items</span></div>
+<div class="it" style="margin-top:8px"><span class="ph" style="background:#FFE3E8"><img src="${C('30-red-roses-in-vase')}"></span><span><b>30 red roses in vase</b><span class="price">719 MAD</span></span><span class="qty"><i>−</i>1<i>+</i></span></div>
+<div class="it"><span class="ph" style="background:#FBE0DA"><img src="${C('lindt-lindor-chocolat-au-lait-200-g')}"></span><span><b>Lindt Lindor 200 g</b><span class="price">252 MAD</span></span><span class="qty"><i>−</i>1<i>+</i></span></div>
+<div class="meter"><div style="display:flex;justify-content:space-between;font-size:12.5px"><span class="m" style="color:var(--rose)">Free gift</span><span>Add <b class="price">28 MAD</b> → Ferrero free</span></div><div class="bar"><i></i></div></div>
+<div class="slot" style="position:static;margin-top:14px"><span class="m" style="color:var(--mute)">Delivery · Today before 18:00</span></div>
+<div style="display:flex;justify-content:space-between;margin-top:14px;font-size:15px"><span>Total</span><b class="price" style="font-size:17px">971 MAD</b></div>
+<div class="co">Checkout<span class="plus">→</span></div>
+<div class="wa"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#1C1418" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm0 1.6a7.4 7.4 0 1 1-3.8 13.8l-.3-.2-2.7.7.7-2.6-.2-.3A7.4 7.4 0 0 1 12 4.6zm-3 3.6c-.2 0-.5 0-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.2.2 1.8 2.8 4.4 3.8 2.1.8 2.6.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6 6 0 0 1-3-2.6c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.5-.4z"/></svg>Sign in with WhatsApp</div><div class="m" style="text-align:center;color:var(--mute);margin-top:12px">or with email · or as a guest</div>
+</div>
+<img class="fly" src="${C('ferrero-8-pieces')}" style="left:250px;top:76px;width:90px;transform:rotate(-14deg);filter:drop-shadow(0 14px 14px rgba(0,0,0,.25))">
+<svg style="position:absolute;inset:0;z-index:65" viewBox="0 0 390 844"><path d="M300 120 C 330 200, 330 300, 300 380" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/></svg>
+<span class="pin" style="left:340px;top:140px">10</span></div>`]);
+const B=document.getElementById('board');
+screens.forEach(([t,h],i)=>{const c=document.createElement('div');c.className='col';c.innerHTML=`<div class="cap"><b>${String.fromCharCode(65+i)}</b>${t}</div><div class="phone">${h}</div>`;B.appendChild(c)});
+fetch('spectrum.json').then(r=>r.json()).then(sp=>{
+ const map={};sp.forEach(x=>map[x.slug]=x.rgb);
+ const g=document.getElementById('g2');
+ G.forEach((p,i)=>{const rgb=map[p[0]]||[240,200,210];const mix=k=>rgb.map(v=>Math.round(v+(255-v)*k)).join(',');
+  const c=document.createElement('div');c.className='pc';c.style.background=`radial-gradient(90% 70% at 50% 40%,rgb(${mix(.72)}),rgb(${mix(.9)}))`;
+  c.innerHTML=`<span class="no m">No. ${String(i*23+31).padStart(3,'0')}</span><span class="ht" style="color:${i==4?'#E3245C':'#1C1418'}">${I.bud.replace('<svg','<svg width="17" height="17"'+(i==4?' style="fill:#E3245C"':''))}</span><img src="${C(p[0])}"><div class="bd"><h4>${p[1]}</h4><div class="mm">${p[2]}</div><div class="r"><span class="price"><s>${p[3]}</s>${p[4]}</span><span class="plus">+</span></div></div>`;g.appendChild(c)});
+ const T=document.getElementById('tb'),L=document.getElementById('ln');
+ sp.forEach((x,i)=>{const e=document.createElement('i');e.style.height=(30+Math.round(40*Math.abs(Math.sin(i*.37))))+'px';e.style.background=`rgb(${x.rgb.join(',')})`;T.appendChild(e)});
+ sp.slice(60,70).forEach(x=>{const e=document.createElement('i');e.style.background=`rgb(${x.rgb.join(',')})`;L.appendChild(e)});
+ document.body.dataset.ready=1;
+});
+</script>
+</body></html>

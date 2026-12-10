@@ -12,12 +12,13 @@
  *   --yf-fx-c2  the deep or shadow tone
  *   --yf-fx-c3  the highlight (the light caught, undersides of petals)
  *   --yf-fx-c4  a support tone (bokeh, rings, second light)
+ *   --yf-fx-c5  optional second firework colour on light pages (New Year)
  *   --yf-fx-tint  optional: recolours the petal/leaf art (set by the admin's
  *               colour tweak; unset = the art's own colours)
  * Light forms (lanterns, crescent): --yf-fx-line, --yf-fx-core, --yf-fx-halo.
  * Greeting: --yf-fx-ribbon-bg, --yf-fx-ribbon-ink, --yf-fx-ribbon-edge,
  * --yf-fx-ribbon-bg-dark, --yf-fx-ribbon-ink-dark, --yf-fx-ribbon-edge-dark,
- * --yf-fx-sweep, --yf-fx-font. Header mark: --yf-fx-mark-size, --yf-fx-mark-bg(-dark).
+ * --yf-fx-sweep, --yf-fx-ribbon-dot, --yf-fx-font. Header mark: --yf-fx-mark-size, --yf-fx-mark-bg(-dark).
  * Surface: --yf-fx-surface (light | dark); on dark the pieces carry .is-dark.
  * Layers: --yf-fx-z (overlay, above the header), --yf-fx-hang-z (hanging
  * pieces, under the header), --yf-fx-hero-z (canvas inside a hero),
@@ -28,7 +29,7 @@
  */
 
 /* ── palettes (retune after the art direction is approved) ──────── */
-.yf-fx-k--foil{--yf-fx-c1:var(--yf-fx-accent,#c9a24a);--yf-fx-c2:#6e4f17;--yf-fx-c3:#fff6d8;--yf-fx-c4:#ecd39a}
+.yf-fx-k--foil{--yf-fx-c1:var(--yf-fx-accent,#c9a24a);--yf-fx-c2:#6e4f17;--yf-fx-c3:#fff6d8;--yf-fx-c4:#ecd39a;--yf-fx-c5:#e3245c}
 .yf-fx-k--snow{--yf-fx-c1:#ffffff;--yf-fx-c2:#8fa6c0;--yf-fx-c3:#ffffff;--yf-fx-c4:var(--yf-fx-accent,#b9cfe6)}
 .yf-fx-k--petals{--yf-fx-c1:var(--yf-fx-accent,#a3173a);--yf-fx-c2:#4a0414;--yf-fx-c3:#ffd9e1;--yf-fx-c4:var(--yf-fx-accent,#a3173a)}
 .yf-fx-k--breeze{--yf-fx-c1:var(--yf-fx-accent,#e17d9b);--yf-fx-c2:#8f2c4f;--yf-fx-c3:#fff1f5;--yf-fx-c4:#f4b3c5}
@@ -97,13 +98,14 @@
    script places it (left/top) where it covers no image or text. */
 .yf-fx-ribbon{position:absolute;top:18px;left:50%;transform:translateX(-50%);pointer-events:none}
 .yf-fx-ribbon.is-placed{transform:none}
-.yf-fx-ribbon__pill{position:relative;display:flex;flex-direction:column;align-items:center;max-width:min(90vw,600px);padding:12px 30px 13px;border-radius:999px;overflow:hidden;background:var(--yf-fx-ribbon-bg,linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.5)));border:1px solid var(--yf-fx-ribbon-edge,rgba(255,255,255,.8));box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 18px 44px -22px var(--yf-fx-c1);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);color:var(--yf-fx-ribbon-ink,var(--yf-ink,#1f1a17));animation:yf-fx-pill-in 1s cubic-bezier(.16,1,.3,1) .5s both;transition:opacity .6s ease,transform .7s cubic-bezier(.65,0,.35,1)}
+.yf-fx-ribbon__pill{position:relative;display:flex;align-items:center;gap:11px;max-width:min(90vw,600px);padding:12px 30px 13px;border-radius:999px;overflow:hidden;background:var(--yf-fx-ribbon-bg,linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.5)));border:1px solid var(--yf-fx-ribbon-edge,rgba(255,255,255,.8));box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 18px 44px -22px var(--yf-fx-c1);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);color:var(--yf-fx-ribbon-ink,var(--yf-ink,#1f1a17));animation:yf-fx-pill-in 1s cubic-bezier(.16,1,.3,1) .5s both;transition:opacity .6s ease,transform .7s cubic-bezier(.65,0,.35,1)}
 .yf-fx-ribbon__pill::before{content:"";position:absolute;inset:-1px;background:linear-gradient(105deg,transparent 30%,var(--yf-fx-sweep,rgba(255,255,255,.75)) 50%,transparent 70%);transform:translateX(-130%);animation:yf-fx-sweep 7s cubic-bezier(.65,0,.35,1) 1.2s infinite;pointer-events:none}
 .yf-fx-ribbon__text{position:relative;display:block;font:600 12.5px/1.3 var(--yf-fx-font,var(--yf-font-body,system-ui,sans-serif));letter-spacing:.26em;text-transform:uppercase;white-space:nowrap;max-width:100%}
 .yf-fx-ribbon__ch{display:inline-block;white-space:pre;opacity:0;transform:translateY(.5em);filter:blur(6px);animation:yf-fx-ch .8s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(.85s + var(--i,0) * 34ms)}
 .yf-fx-ribbon[dir="rtl"] .yf-fx-ribbon__text{letter-spacing:0;text-transform:none;font-size:15px}
 .yf-fx-ribbon[dir="rtl"] .yf-fx-ribbon__ch{animation-delay:calc(.85s + var(--i,0) * 90ms)}
-.yf-fx-ribbon__line{position:relative;display:block;width:72%;height:1px;margin-top:7px;background:linear-gradient(90deg,transparent,var(--yf-fx-c1),transparent);transform:scaleX(0);animation:yf-fx-scale-in 1.2s cubic-bezier(.16,1,.3,1) 1.5s forwards}
+.yf-fx-ribbon__dot{position:relative;flex:none;width:7px;height:7px;border-radius:50%;background:var(--yf-fx-ribbon-dot,var(--yf-fx-accent,var(--yf-fx-c1)));box-shadow:0 0 0 3px color-mix(in srgb,var(--yf-fx-ribbon-dot,var(--yf-fx-accent,var(--yf-fx-c1))) 22%,transparent),0 0 12px var(--yf-fx-ribbon-dot,var(--yf-fx-accent,var(--yf-fx-c1)))}
+.yf-fx-ribbon__line{position:absolute;left:18%;bottom:5px;display:block;width:64%;height:1px;background:linear-gradient(90deg,transparent,var(--yf-fx-c1),transparent);transform:scaleX(0);animation:yf-fx-scale-in 1.2s cubic-bezier(.16,1,.3,1) 1.5s forwards}
 .yf-fx-ribbon.is-tucked .yf-fx-ribbon__pill{opacity:0;transform:translateY(-22px)}
 .yf-fx-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* On a dark stage: smoked glass, light text with a glow. */
@@ -122,7 +124,14 @@
 .yf-fx-toggle:focus-visible{outline:2px solid var(--yf-fx-c1);outline-offset:3px}
 .yf-fx-toggle.is-done{opacity:0 !important;visibility:hidden;animation:none}
 .yf-fx-toggle.is-dark{--yf-fx-toggle-bg:rgba(20,18,24,.62);--yf-fx-toggle-edge:rgba(255,255,255,.16);--yf-fx-toggle-ink:#f4efe9;box-shadow:0 10px 30px -12px rgba(0,0,0,.7)}
+.yf-fx-hang:not(.is-dark) .yf-fx-pend .yf-fx-form{filter:drop-shadow(0 0 4px var(--yf-fx-halo)) drop-shadow(0 10px 18px color-mix(in srgb,var(--yf-fx-halo) 45%,transparent))}
+.yf-fx-hang:not(.is-dark) .yf-fx-pend .yf-fx-form__line{stroke-width:1.9}
+.yf-fx-hang:not(.is-dark) .yf-fx-pend .yf-fx-form__s1{stop-opacity:.75}
+.yf-fx-hang:not(.is-dark) .yf-fx-pend__halo{opacity:.42;animation-name:yf-fx-breathe-hi}
+.yf-fx-hang:not(.is-dark) .yf-fx-pend__cord{width:1.5px;opacity:.9}
 .yf-fx-hang.is-dark .yf-fx-form{filter:drop-shadow(0 0 3px var(--yf-fx-halo)) drop-shadow(0 0 16px var(--yf-fx-halo))}
+.yf-fx-toggle.is-end{inset-inline-start:auto;inset-inline-end:20px}
+.yf-fx-toggle.is-mid{bottom:auto;top:calc(50% - 19px)}
 body:has(.yf-wa-float--start) .yf-fx-toggle{bottom:calc(88px + var(--yf-float-offset,0px))}
 
 /* ── admin previews and small boxes ──────────────────────────────── */
@@ -151,6 +160,7 @@ body:has(.yf-wa-float--start) .yf-fx-toggle{bottom:calc(88px + var(--yf-float-of
 
 @keyframes yf-fx-flicker{0%,100%{opacity:1;transform:scale(1)}18%{opacity:.86;transform:scale(.97)}34%{opacity:1;transform:scale(1.02)}52%{opacity:.9}71%{opacity:.97;transform:scale(.99)}}
 @keyframes yf-fx-breathe{0%,100%{opacity:.16}50%{opacity:.3}}
+@keyframes yf-fx-breathe-hi{0%,100%{opacity:.34}50%{opacity:.55}}
 @keyframes yf-fx-float{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 @keyframes yf-fx-draw{to{stroke-dashoffset:0}}
 @keyframes yf-fx-line-in{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:.9}}

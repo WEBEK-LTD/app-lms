@@ -54,7 +54,7 @@ function yf_festive_occasions() {
 	$list = array(
 		'newyear'       => array(
 			'name'      => __( 'New Year', 'yalla-flora' ),
-			'about'     => __( 'Gold-foil flecks that catch the light as they turn, soft bokeh, and one firework bloom on the first visit.', 'yalla-flora' ),
+			'about'     => __( 'Gold-foil flecks that catch the light as they turn, soft bokeh, and fireworks in gold and rose that bloom every few seconds.', 'yalla-flora' ),
 			'effect'    => 'foil',
 			'date'      => array( 'type' => 'fixed', 'md' => '01-01' ),
 			'before'    => 1,
@@ -119,7 +119,7 @@ function yf_festive_occasions() {
 			'ribbon'    => true,
 			'prio'      => 50,
 			'accent'    => '#e7a53c',
-			'intensity' => 'light',
+			'intensity' => 'medium',
 			'greeting'  => array( 'en' => 'Ramadan Kareem', 'fr' => 'Ramadan Moubarak', 'ar' => 'رمضان كريم' ),
 		),
 		'eid_fitr'      => array(
@@ -161,7 +161,7 @@ function yf_festive_occasions() {
 			'ribbon'    => false,
 			'prio'      => 74,
 			'accent'    => '#e2b25c',
-			'intensity' => 'light',
+			'intensity' => 'medium',
 			'greeting'  => array( 'en' => 'Happy Islamic New Year', 'fr' => 'Bonne année de l’Hégire', 'ar' => 'سنة هجرية سعيدة' ),
 		),
 		'mawlid'        => array(
@@ -175,7 +175,7 @@ function yf_festive_occasions() {
 			'ribbon'    => false,
 			'prio'      => 74,
 			'accent'    => '#3f8a5c',
-			'intensity' => 'light',
+			'intensity' => 'medium',
 			'greeting'  => array( 'en' => 'Mawlid Mubarak', 'fr' => 'Mawlid Moubarak', 'ar' => 'مولد نبوي مبارك' ),
 		),
 		'mothers'       => array(
@@ -203,7 +203,7 @@ function yf_festive_occasions() {
 			'ribbon'    => false,
 			'prio'      => 84,
 			'accent'    => '#6f8f86',
-			'intensity' => 'light',
+			'intensity' => 'medium',
 			'greeting'  => array( 'en' => 'Happy Father’s Day', 'fr' => 'Bonne fête des pères', 'ar' => 'عيد أب سعيد' ),
 		),
 		'spring'        => array(
@@ -217,7 +217,7 @@ function yf_festive_occasions() {
 			'ribbon'    => false,
 			'prio'      => 20,
 			'accent'    => '#e17d9b',
-			'intensity' => 'light',
+			'intensity' => 'medium',
 			'greeting'  => array( 'en' => 'The rose season is here', 'fr' => 'La saison des roses est là', 'ar' => 'حلّ موسم الورد' ),
 		),
 		'throne'        => array(
@@ -231,7 +231,7 @@ function yf_festive_occasions() {
 			'ribbon'    => false,
 			'prio'      => 76,
 			'accent'    => '#c1272d',
-			'intensity' => 'light',
+			'intensity' => 'medium',
 			'greeting'  => array( 'en' => 'Happy Throne Day', 'fr' => 'Bonne fête du Trône', 'ar' => 'عيد عرش مجيد' ),
 		),
 		'green_march'   => array(
@@ -245,7 +245,7 @@ function yf_festive_occasions() {
 			'ribbon'    => false,
 			'prio'      => 76,
 			'accent'    => '#c1272d',
-			'intensity' => 'light',
+			'intensity' => 'medium',
 			'greeting'  => array( 'en' => 'Green March anniversary', 'fr' => 'Anniversaire de la Marche verte', 'ar' => 'ذكرى المسيرة الخضراء المظفرة' ),
 		),
 		'independence'  => array(
@@ -259,7 +259,7 @@ function yf_festive_occasions() {
 			'ribbon'    => false,
 			'prio'      => 76,
 			'accent'    => '#c1272d',
-			'intensity' => 'light',
+			'intensity' => 'medium',
 			'greeting'  => array( 'en' => 'Happy Independence Day', 'fr' => 'Bonne fête de l’Indépendance', 'ar' => 'عيد استقلال مجيد' ),
 		),
 		'christmas'     => array(
