@@ -613,6 +613,96 @@
 		setTimeout(close, 1100);
 	}
 
+	/* ── Checkout progress (mechanics only: no styling here) ─────────
+	 * The checkout form gets data-mj-done (steps completed), data-mj-total
+	 * and --mj-co-progress (0…1); "mj:checkout-step" fires on each change,
+	 * so the template's own progress drawing can follow. */
+	function checkoutProgress() {
+		var steps = $$('[data-yf-step]').filter(function (s) { return s.getAttribute('data-yf-step') !== 'pay'; });
+		if (!steps.length) { return; }
+		var rootEl = steps[0].closest('form') || d.body;
+		var last = -1;
+		var update = function () {
+			var done = steps.filter(function (s) { return s.classList.contains('is-done'); }).length;
+			if (done === last) { return; }
+			last = done;
+			rootEl.setAttribute('data-mj-done', String(done));
+			rootEl.setAttribute('data-mj-total', String(steps.length));
+			rootEl.style.setProperty('--mj-co-progress', (done / steps.length).toFixed(3));
+			try { rootEl.dispatchEvent(new CustomEvent('mj:checkout-step', { bubbles: true, detail: { done: done, total: steps.length } })); } catch (x) {}
+		};
+		if ('MutationObserver' in w) {
+			var mo = new MutationObserver(update);
+			steps.forEach(function (s) { mo.observe(s, { attributes: true, attributeFilter: ['class'] }); });
+		}
+		update();
+	}
+
+	/* ── Order placed (mechanics only) ───────────────────────────────
+	 * [data-mj-celebrate] is printed on the thank-you page; it gets is-on
+	 * (never with reduced motion) and "mj:order-placed" fires with the
+	 * order number. */
+	function orderPlaced() {
+		var c = $('[data-mj-celebrate]');
+		if (!c) { return; }
+		w.requestAnimationFrame(function () {
+			setTimeout(function () {
+				if (!reduce) { c.classList.add('is-on'); }
+				try { c.dispatchEvent(new CustomEvent('mj:order-placed', { bubbles: true, detail: { order: c.getAttribute('data-order') || '' } })); } catch (x) {}
+			}, 120);
+		});
+	}
+
+	/* ── Lightbox: pinch and wheel zoom, drag to pan, double tap resets ── */
+	function pinch() {
+		var box = $('[data-mj-lightbox]');
+		var img = box ? $('.mj-lightbox__img', box) : null;
+		if (!img) { return; }
+		var sc = 1, tx = 0, ty = 0, start = null;
+		var pts = new Map();
+		img.style.touchAction = 'none';
+		var apply = function () { img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + sc + ')'; };
+		var reset = function () { sc = 1; tx = 0; ty = 0; apply(); };
+		var dist = function () {
+			if (pts.size < 2) { return 0; }
+			var v = Array.from(pts.values());
+			return Math.hypot(v[0].x - v[1].x, v[0].y - v[1].y);
+		};
+		var begin = function (x, y) { start = { sc: sc, tx: tx, ty: ty, d: dist(), x: x, y: y }; };
+		on(img, 'pointerdown', function (e) {
+			img.setPointerCapture(e.pointerId);
+			pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+			begin(e.clientX, e.clientY);
+		});
+		on(img, 'pointermove', function (e) {
+			if (!pts.has(e.pointerId) || !start) { return; }
+			pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+			if (pts.size >= 2 && start.d) {
+				sc = Math.max(1, Math.min(5, start.sc * dist() / start.d));
+			} else if (pts.size === 1 && sc > 1) {
+				tx = start.tx + (e.clientX - start.x);
+				ty = start.ty + (e.clientY - start.y);
+			}
+			apply();
+		});
+		var up = function (e) {
+			pts['delete'](e.pointerId);
+			if (pts.size) { begin(e.clientX, e.clientY); } else { start = null; }
+			if (sc <= 1) { reset(); }
+		};
+		on(img, 'pointerup', up);
+		on(img, 'pointercancel', up);
+		on(img, 'wheel', function (e) {
+			e.preventDefault();
+			sc = Math.max(1, Math.min(5, sc * (e.deltaY < 0 ? 1.15 : 0.87)));
+			if (sc === 1) { tx = 0; ty = 0; }
+			apply();
+		}, { passive: false });
+		on(img, 'dblclick', function () { if (sc > 1) { reset(); } else { sc = 2.5; apply(); } });
+		on(box, 'yf:close', reset);
+	}
+
+
 	ready(function () {
 		opening();
 		split();
@@ -634,6 +724,9 @@
 		reveals();
 		narrative();
 		counters();
+		checkoutProgress();
+		orderPlaced();
+		pinch();
 		on(d.body, 'yf:loaded', function (e) { reveal(e.target); });
 	});
 	w.MJ = { reveal: reveal };

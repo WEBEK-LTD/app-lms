@@ -222,3 +222,19 @@ function yf_mj_card_prefill() {
 	echo '<script>(function(){var m=' . wp_json_encode( $msg ) . ';function f(){var t=document.getElementById("yf_gift_message");if(t&&!t.value){t.value=m;t.dispatchEvent(new Event("input",{bubbles:true}));}}if(document.readyState!=="loading"){f();}else{document.addEventListener("DOMContentLoaded",f);}})();</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON-encoded.
 }
 add_action( 'wp_footer', 'yf_mj_card_prefill', 30 );
+
+/**
+ * The thank-you page carries an empty stage for the template's celebration
+ * (mechanics in majorelle.js: [data-mj-celebrate] gets is-on and fires
+ * "mj:order-placed"). Nothing visible until a stylesheet draws it.
+ *
+ * @param int $order_id Order.
+ */
+function yf_mj_thankyou_stage( $order_id ) {
+	if ( ! yf_mj_active() ) {
+		return;
+	}
+	$order = $order_id ? wc_get_order( $order_id ) : null;
+	echo '<div class="mj-celebrate" data-mj-celebrate data-order="' . esc_attr( $order ? $order->get_order_number() : '' ) . '" aria-hidden="true"></div>';
+}
+add_action( 'woocommerce_before_thankyou', 'yf_mj_thankyou_stage', 5 );

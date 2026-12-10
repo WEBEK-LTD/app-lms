@@ -477,6 +477,9 @@ function yf_mj_demo_pages( $offset, $limit ) {
  */
 function yf_mj_demo_posts( $offset, $limit ) {
 	$notes = array();
+	if ( 0 === (int) $offset ) {
+		yf_mj_demo_hide_hello();
+	}
 	$done  = 0;
 	$keys  = yf_mj_demo_post_keys();
 	foreach ( array_slice( $keys, $offset, $limit ) as $n => $slug ) {
@@ -729,3 +732,42 @@ function yf_mj_demo_finish() {
 		yf_sections_cache_flush();
 	}
 }
+
+/**
+ * WordPress's sample post ("Hello world!") would open the journal. It goes
+ * to the trash during the import only while untouched (ID 1, its original
+ * title and text, never edited); removing the demo brings it back.
+ */
+function yf_mj_demo_hide_hello() {
+	$p = get_post( 1 );
+	if ( ! $p || 'post' !== $p->post_type || 'publish' !== $p->post_status || 'hello-world' !== $p->post_name ) {
+		return;
+	}
+	$untouched = in_array( $p->post_title, array( 'Hello world!', __( 'Hello world!' ) ), true ) // phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- WordPress's own string.
+		&& false !== strpos( (string) $p->post_content, 'Welcome to WordPress.' )
+		&& $p->post_modified_gmt === $p->post_date_gmt;
+	if ( ! $untouched ) {
+		return;
+	}
+	if ( wp_trash_post( 1 ) ) {
+		update_option( 'yf_mj_demo_trashed', array( 1 ), false );
+	}
+}
+
+/**
+ * Removing the demo brings back what the import put in the trash.
+ */
+function yf_mj_demo_restore_hello() {
+	foreach ( (array) get_option( 'yf_mj_demo_trashed', array() ) as $id ) {
+		if ( 'trash' === get_post_status( (int) $id ) ) {
+			wp_untrash_post( (int) $id );
+			wp_publish_post( (int) $id );
+			// Back exactly as it was: its dates untouched, so it still counts as WordPress's sample.
+			global $wpdb;
+			$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->posts} SET post_modified = post_date, post_modified_gmt = post_date_gmt WHERE ID = %d", (int) $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( (int) $id );
+		}
+	}
+	delete_option( 'yf_mj_demo_trashed' );
+}
+add_action( 'yf_demo_removed', 'yf_mj_demo_restore_hello' );
