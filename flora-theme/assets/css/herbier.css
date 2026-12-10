@@ -440,6 +440,7 @@ html[dir="rtl"] .hb-strip-colour__band{transform:scaleX(-1)}
 .hb-strip-colour__fams a{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:1px solid var(--hb-line);font-size:13px;transition:border-color .2s,background-color .2s}
 .hb-strip-colour__fams a:hover{border-color:var(--hb-fg)}
 .hb-strip-colour__fams a[aria-current]{border-color:var(--hb-fg);background:var(--hb-fg);color:var(--hb-bg)}
+.hb-strip-colour__fams a[aria-current] .hb-dim{color:inherit}
 .hb-strip-colour__fams i{width:10px;height:10px;background:var(--c);outline:1px solid var(--hb-line)}
 .hb-strip-colour__clear a{background:var(--hb-fg);color:var(--hb-bg);border-color:var(--hb-fg)}
 .hb-strip-colour__tip{position:absolute;z-index:5;pointer-events:none;font-family:var(--hb-mono);font-size:11px;background:var(--hb-fg);color:var(--hb-bg);padding:5px 8px;white-space:nowrap;transform:translate(-50%,-140%);top:0}
