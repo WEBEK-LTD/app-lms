@@ -42,4 +42,4 @@ Prices run from 99 to 2,199 MAD.
 - 7 products with accented characters in their URLs were not fetched (a crawler limitation). Plenty of other products were available, so the selection didn't need them.
 - The delivery cut-off is inconsistent on the site: the shipping policy says same-day for orders before 15:00, the FAQ says 17:00.
 - The parallax banner (`9cef8832…jpg`) looks like a Wix stock image. Check its licence before shipping it with the theme.
-- The texts under `reference` contain real business contact details (phones, e-mail, address). They are for reference only; replace them with placeholders in public demo content.
+- The reference texts (delivery policy, FAQ, about, events, contact, refund) are in `docs/kechflora-reference.json`, which is not shipped in the theme zip, because they contain real business contact details.
