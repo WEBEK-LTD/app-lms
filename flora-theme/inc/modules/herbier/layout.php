@@ -173,7 +173,7 @@ function yf_hb_tools() {
 		$html .= '<a class="hb-tool" href="' . esc_url( $acc ) . '"' . ( $in ? '' : ' data-yf-auth-open aria-haspopup="dialog"' ) . '>' . yf_hb_icon( 'user', 20 ) . '<span class="hb-tool__t">' . ( $in ? esc_html__( 'Account', 'yalla-flora' ) : esc_html__( 'Sign in', 'yalla-flora' ) ) . '</span></a>';
 		$catalog = function_exists( 'yf_shop_catalog_mode' ) && yf_shop_catalog_mode();
 		if ( ! $catalog ) {
-			$html .= '<a class="hb-tool hb-bag" href="' . esc_url( wc_get_cart_url() ) . '" data-yf-cart-open aria-controls="yf-minicart" aria-haspopup="dialog">' . yf_hb_icon( 'bag', 20 ) . '<span class="hb-tool__t">' . esc_html__( 'Bag', 'yalla-flora' ) . '</span>' . yf_hb_cart_count_html() . '</a>';
+			$html .= '<a class="hb-tool hb-bag" href="' . esc_url( wc_get_cart_url() ) . '" data-yf-cart-open aria-controls="yf-minicart" aria-haspopup="dialog">' . yf_hb_icon( 'bag', 20 ) . '<span class="hb-tool__t">' . esc_html__( 'Basket', 'yalla-flora' ) . '</span>' . yf_hb_cart_count_html() . '</a>';
 		}
 	}
 	$html .= '<button type="button" class="hb-tool hb-burger" data-yf-open="hb-menu" aria-controls="hb-menu" aria-haspopup="dialog">' . yf_hb_icon( 'menu', 22 ) . '<span class="hb-tool__t">' . esc_html__( 'Index', 'yalla-flora' ) . '</span></button>';

@@ -17,7 +17,7 @@
 @font-face{font-family:'HB Readex';font-style:normal;font-display:swap;font-weight:160 700;src:url(../fonts/herbier/readex-pro-latin-wght-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 /* ── Tokens ──────────────────────────────────────────────────────── */
-:root.hb-root{
+:root.hb-root,.hb-scope{
 	--hb-bone:#f2f1ec;
 	--hb-signal:#d8401f;
 	--hb-bg:#f2f1ec;      /* page */
@@ -92,11 +92,12 @@ html[dir="rtl"].hb-root,html[lang^="ar"].hb-root{
 
 /* ── Base ───────────────────────────────────────────────────────── */
 html.hb-root{background:var(--hb-bg);scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+.hb-scope{background:var(--hb-bg);color:var(--hb-fg);font-family:var(--hb-sans);font-weight:300;font-size:16px;line-height:1.6}
 .hb-root body.hb{background:var(--hb-bg);color:var(--hb-fg);font-family:var(--hb-sans);font-weight:300;font-size:16px;line-height:1.6;letter-spacing:0;transition:background-color .8s ease,color .8s ease;font-feature-settings:"kern","liga"}
 .hb ::selection{background:var(--hb-fg);color:var(--hb-bg)}
-.hb :where(a){color:inherit;text-decoration:none}
-.hb :where(img){max-width:100%;height:auto;display:block}
-.hb :where(button){font:inherit;color:inherit}
+:where(.hb) :where(a){color:inherit;text-decoration:none}
+:where(.hb) :where(img){max-width:100%;height:auto;display:block}
+:where(.hb) :where(button){font:inherit;color:inherit}
 .hb :focus-visible{outline:1px solid var(--hb-fg);outline-offset:3px;box-shadow:none}
 .hb .screen-reader-text{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
 .hb-skip{position:absolute;inset-inline-start:8px;top:-60px;z-index:100;background:var(--hb-fg);color:var(--hb-bg);padding:10px 14px;font-family:var(--hb-mono);font-size:12px}
@@ -394,8 +395,7 @@ html[dir="rtl"] .hb-hero__t{font-size:clamp(2.6rem,1.2rem + 5vw,6.4rem);line-hei
 .hb-hero--split .hb-hero__t,.hb-hero--arch .hb-hero__t{font-size:clamp(2.6rem,1.2rem + 4.6vw,6.2rem)}
 .hb-hero--arch .hb-hero__text{grid-column:1 / span 7;align-self:center}
 .hb-hero--arch .hb-hero__figs{grid-column:9 / -1}
-.hb-hero--arch .hb-hero__frame{aspect-ratio:3 / 5;border-radius:999px 999px 0 0;clip-path:none}
-.hb-hero--arch .hb-hero__frame{border-radius:0;clip-path:polygon(50% 0,100% 18%,100% 100%,0 100%,0 18%)}
+.hb-hero--arch .hb-hero__frame{aspect-ratio:3 / 5}
 .hb-hero--minimal .hb-hero__text{grid-column:1 / span 10}
 .hb-hero--minimal .hb-hero__t{font-size:clamp(2.6rem,1.2rem + 4.8vw,6.6rem)}
 @media (max-width:900px){
@@ -446,6 +446,7 @@ html[dir="rtl"] .hb-prose h2,html[dir="rtl"] .hb-prose h3{font-weight:400;line-h
 .hb-prose ol>li::before{content:counter(hb,decimal-leading-zero);position:absolute;inset-inline-start:0;font-family:var(--hb-mono);font-size:12px;top:.3em;color:var(--hb-fg-3)}
 .hb-prose blockquote{margin:1.6em 0;padding:0 0 0 24px;border-inline-start:1px solid var(--hb-fg);font-family:var(--hb-display);font-size:1.5rem;line-height:1.3}
 .hb-prose table{width:100%;border-collapse:collapse;margin:1.4em 0;font-size:15px}
+@media (max-width:700px){.hb-prose table{display:block;overflow-x:auto;max-width:100%}}
 .hb-prose th,.hb-prose td{text-align:start;padding:10px 12px 10px 0;border-bottom:1px solid var(--hb-line);vertical-align:top}
 .hb-prose th{font-family:var(--hb-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:400;color:var(--hb-fg-2)}
 .hb-prose strong{font-weight:500}
@@ -641,7 +642,7 @@ html[dir="rtl"] .hb-zones__facts dt{font-family:var(--hb-sans);font-size:12px}
 html[dir="rtl"] .hb-field label{font-family:var(--hb-sans);font-size:13px;letter-spacing:0}
 .hb-field input,.hb-field select,.hb-field textarea{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid var(--hb-line);background:transparent;border-radius:0;font:inherit;font-size:18px;padding:10px 0;color:var(--hb-fg);outline:0;transition:border-color .25s}
 .hb-field input:focus,.hb-field select:focus,.hb-field textarea:focus{border-color:var(--hb-fg)}
-.hb-form__hp{position:absolute!important;left:-9999px}
+.hb-form__hp,.hb .yf-hp,.hb .yf-auth__hp,.hb .yf-mk-hp{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap;left:auto!important;right:auto!important}
 .hb-notice{padding:14px 16px;border:1px solid var(--hb-fg);margin:0 0 20px;font-size:15px}
 .hb-notice.is-err{border-color:var(--hb-signal)}
 
@@ -724,3 +725,5 @@ html[dir="rtl"] .hb-crumbs{font-family:var(--hb-sans);font-size:12px}
 
 /* The shared back-to-top button, in Herbier's frame */
 .hb .yf-totop,.hb .yf-backtop,.hb [data-yf-totop]{border-radius:0!important;background:var(--hb-fg)!important;color:var(--hb-bg)!important;box-shadow:none!important;border:0}
+/* Fields show focus on their own rule, not with a box around them. */
+.hb input:not([type=checkbox]):not([type=radio]):focus-visible,.hb textarea:focus-visible,.hb select:focus-visible{outline:0;box-shadow:0 1px 0 0 var(--hb-fg)}

@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 $hb_step = '';
 if ( is_cart() ) {
-	$hb_step = __( 'The bag', 'yalla-flora' );
+	$hb_step = __( 'The basket', 'yalla-flora' );
 } elseif ( is_checkout() && function_exists( 'is_order_received_page' ) && is_order_received_page() ) {
 	$hb_step = __( 'Received', 'yalla-flora' );
 } elseif ( is_checkout() ) {

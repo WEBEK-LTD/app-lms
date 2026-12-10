@@ -189,9 +189,16 @@ function yf_hb_term( $slug, $tax = 'product_cat' ) {
  * @return string URL ('' when it points nowhere).
  */
 function yf_hb_link( $link ) {
+	if ( is_array( $link ) ) {
+		$link = isset( $link['url'] ) ? (string) $link['url'] : '';
+	}
 	$link = trim( (string) $link );
 	if ( '' === $link ) {
 		return '';
+	}
+	// A plain address typed in a builder.
+	if ( '#' === $link[0] || '/' === $link[0] || preg_match( '#^(https?:|mailto:|tel:)#', $link ) ) {
+		return '/' === $link[0] && 0 !== strpos( $link, '//' ) ? home_url( $link ) : $link;
 	}
 	if ( 'wa' === $link ) {
 		return function_exists( 'yf_layout_whatsapp_url' ) ? (string) yf_layout_whatsapp_url() : '';
@@ -421,7 +428,7 @@ function yf_hb_js_strings() {
 		'min'       => _x( 'min', 'minutes, short', 'yalla-flora' ),
 		'plates'    => __( 'Plates', 'yalla-flora' ),
 		'index'     => __( 'Index', 'yalla-flora' ),
-		'added'     => __( 'Added to the bag', 'yalla-flora' ),
+		'added'     => __( 'Added to your basket.', 'yalla-flora' ),
 		'error'     => __( 'Something went wrong. Please try again.', 'yalla-flora' ),
 		'card'      => __( 'Your words will appear here, written by hand on the card.', 'yalla-flora' ),
 		'from'      => __( 'From', 'yalla-flora' ),

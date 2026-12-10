@@ -51,9 +51,8 @@ function yf_hb_assets() {
 	wp_enqueue_style( 'yf-herbier-shop', yf_asset( 'css/herbier-shop.css' ), array( 'yf-herbier' ), YF_VERSION );
 	wp_enqueue_style( 'yf-herbier-pages', yf_asset( 'css/herbier-pages.css' ), array( 'yf-herbier' ), YF_VERSION );
 	wp_enqueue_style( 'yf-herbier-marketing', yf_asset( 'css/herbier-marketing.css' ), array( 'yf-herbier' ), YF_VERSION );
-	if ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() ) ) {
-		wp_enqueue_style( 'yf-herbier-commerce', yf_asset( 'css/herbier-commerce.css' ), array( 'yf-herbier' ), YF_VERSION );
-	}
+	// The sign-in dialog and the mini basket appear on every page: the commerce sheet is always there.
+	wp_enqueue_style( 'yf-herbier-commerce', yf_asset( 'css/herbier-commerce.css' ), array( 'yf-herbier' ), YF_VERSION );
 	$accent = sanitize_hex_color( (string) yf_opt( 'herbier.accent', '#d8401f' ) );
 	if ( $accent ) {
 		wp_add_inline_style( 'yf-herbier', ':root.hb-root{--hb-signal:' . $accent . '}' );
@@ -116,6 +115,8 @@ function yf_hb_head_swap() {
 	remove_action( 'wp_head', 'yf_layout_head', 2 );
 	remove_action( 'wp_head', 'yf_layout_meta_theme_color', 3 );
 	remove_action( 'wp_footer', 'yf_shop_sticky_bar', 5 );
+	// Herbier's living clock replaces the promise strip under the header.
+	remove_action( 'yf_after_header', 'yf_layout_promise_strip' );
 	add_action( 'wp_head', 'yf_hb_head', 2 );
 }
 add_action( 'wp', 'yf_hb_head_swap', 30 );

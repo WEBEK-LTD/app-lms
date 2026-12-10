@@ -112,6 +112,43 @@
 		mark();
 	}
 
+	/* ── The card, written live at checkout ─────────────────────────── */
+	function cardPreview() {
+		var box = $('[data-hb-cardw]');
+		if (!box) { return; }
+		var form = box.closest('form') || d;
+		var sheet = $('[data-hb-card]', box);
+		var to = $('[data-hb-card-to]', box);
+		var day = $('[data-hb-card-day]', box);
+		var msg = $('[data-yf-msg]', box);
+		var fmt = null;
+		try { fmt = new Intl.DateTimeFormat((C.lang || 'en') === 'ar' ? 'ar-MA-u-nu-latn' : (C.lang || 'en'), { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }); } catch (e) { fmt = null; }
+		var last = '';
+		function sync() {
+			var n = form.querySelector('[name="shipping_first_name"]');
+			if (to) { to.textContent = n && n.value.trim() ? n.value.trim() : '—'; }
+			var dt = form.querySelector('[name="yf_delivery_date"]');
+			var v = dt ? dt.value : '';
+			if (day && v !== last) {
+				last = v;
+				var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+				day.textContent = m && fmt ? fmt.format(new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]))) : (v || '—');
+			}
+			if (sheet && msg) {
+				var len = msg.value.length;
+				sheet.style.setProperty('--hb-len', String(Math.min(1, len / 320)));
+			}
+		}
+		on(form, 'input', sync);
+		on(form, 'change', sync);
+		if (msg && sheet) {
+			on(msg, 'focus', function () { sheet.classList.add('is-writing'); });
+			on(msg, 'blur', function () { sheet.classList.remove('is-writing'); });
+		}
+		setInterval(sync, 800);
+		sync();
+	}
+
 	/* ── Navigation panels ────────────────────────────────────────── */
 	function nav() {
 		$$('.hb-nav__open').forEach(function (b) {
@@ -157,7 +194,11 @@
 	function reveals() {
 		var els = $$('[data-hb-reveal]');
 		var sda = w.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
-		if (!motion || sda || !('IntersectionObserver' in w)) {
+		// Inside a builder's preview (an iframe), everything shows at once.
+		var framed = false;
+		try { framed = w.self !== w.top; } catch (e) { framed = true; }
+		if (framed) { root.classList.remove('hb-motion'); }
+		if (!motion || sda || framed || !('IntersectionObserver' in w)) {
 			els.forEach(function (e) { e.classList.add('is-in'); });
 			return;
 		}
@@ -449,5 +490,6 @@
 		morph();
 		pins();
 		toc();
+		cardPreview();
 	});
 })();

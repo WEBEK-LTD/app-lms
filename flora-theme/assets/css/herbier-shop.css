@@ -83,7 +83,7 @@ html[dir="rtl"] .hb-title__h{line-height:1.2;letter-spacing:0;font-size:clamp(2.
 .hb-title__extra{grid-column:1 / span 8;margin-top:24px}
 .hb-title.has-figure .hb-title__h{grid-column:1 / span 7}
 .hb-title.has-figure .hb-title__lead{grid-column:1 / span 6}
-.hb-title__fig{grid-column:9 / -1;grid-row:1 / span 4;margin:0;aspect-ratio:4 / 5;position:relative;align-self:start}
+.hb-title__fig{grid-column:9 / -1;grid-row:2 / span 4;margin:0;aspect-ratio:4 / 5;position:relative;align-self:start}
 .hb-title__fig img{mix-blend-mode:var(--hb-blend)}
 .hb-title__fig figcaption{position:absolute;bottom:-22px;inset-inline-start:0;font-size:11px}
 @media (max-width:900px){.hb-title__h,.hb-title__lead,.hb-title.has-figure .hb-title__h,.hb-title.has-figure .hb-title__lead,.hb-title__extra{grid-column:1 / -1}.hb-title__fig{grid-column:1 / -1;grid-row:auto;margin-top:28px;max-width:420px}}
@@ -168,7 +168,7 @@ html[dir="rtl"] .hb-index__name a{font-size:15px}
 .hb-index__price del{color:var(--hb-fg-3);margin-inline-end:6px}
 .hb-index__price ins{text-decoration:none}
 .hb-index__row.is-out{opacity:.5}
-@media (max-width:760px){.hb-index__cat,.hb-index__col{display:none}.hb-index__table{min-width:0}}
+@media (max-width:760px){.hb-index__cat,.hb-index__col,.hb-index__stems{display:none}.hb-index__table{min-width:0;table-layout:fixed;width:100%}.hb-index__no{width:40px}.hb-index__img{width:48px}.hb-index__price{width:92px}.hb-index__name a{overflow-wrap:anywhere}.hb-index__price{white-space:normal!important}.hb-index__price del{display:block;margin:0}}
 
 /* ── Product sheet ──────────────────────────────────────────────── */
 .hb-sheet{padding-block:24px 0}

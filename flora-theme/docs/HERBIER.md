@@ -182,3 +182,33 @@ Recorded while building Herbier; each one can be revisited.
 - **Screenshots** are WebP (JPEG is several times larger); pages taller
   than 16,000 px are cut into `-part1`, `-part2`… because of WebP's size
   limit.
+- **Checkout.** The checkout keeps the delivery module's steps and script
+  (from, for, where, when, card, review and pay); Herbier restyles them as
+  a numbered record and replaces only the card step's part
+  (`template-parts/herbier/delivery/checkout/step-card.php`, through the
+  shared part lookup) with a card folded open: the recipient, the delivery
+  day and the bouquet's number on one page, the words as they are typed and
+  the sender's name (or "A secret admirer") on the other. The field names
+  and data attributes are the module's, so saving and validation do not
+  change. In Arabic the card opens the other way.
+- **Receipt.** `template-parts/herbier/woocommerce/checkout/thankyou.php`:
+  the order number set large, the bouquets with their catalogue numbers,
+  the totals, the delivery record and the card as it will be written, and
+  "what happens next" following the order status (received, prepared, out
+  for delivery, delivered). The delivery record part is shared with My
+  Account › Order.
+- **Wording.** Herbier says "basket", like every module, rather than a word
+  of its own.
+- **Builder canvases.** When the theme's own `header.php`/`footer.php` are
+  used (the Yalla Editor canvas, a plugin's template), Herbier's parts
+  replace Atelier's through the part lookup (`layout/header`,
+  `layout/footer`, `layout/drawer`, `layout/search`, an empty
+  `layout/newsletter-band`), and the promise strip under the header steps
+  aside for the living clock.
+- **Editors.** Every section type of the contract, plus the colour strip,
+  is registered with the theme's section registry as `hb-<type>`: a Yalla
+  Editor widget (`flora-hb-<type>`) and an Elementor widget (category
+  "Flower shop") with the same controls, keyed like the content files. A
+  Herbier widget placed while another template is active is wrapped in
+  `.hb-scope`, which carries Herbier's tokens, and loads its stylesheets.
+  Reveals show at once inside a builder's preview.
