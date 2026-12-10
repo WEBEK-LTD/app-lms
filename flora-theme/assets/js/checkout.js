@@ -331,6 +331,16 @@
     if (!dateIn.value || !W.map[dateIn.value] || !W.map[dateIn.value].open || !W.ready) return false;
     return !W.slots || !W.slots.length || !!slotIn.value;
   }
+  // Calendar arrows, built as nodes (no HTML strings).
+  function chevron(d) {
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('width', '18'); svg.setAttribute('height', '18'); svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none'); svg.setAttribute('stroke', 'currentColor'); svg.setAttribute('stroke-width', '1.5'); svg.setAttribute('aria-hidden', 'true');
+    var path = document.createElementNS(NS, 'path'); path.setAttribute('d', d); svg.appendChild(path);
+    return svg;
+  }
+
   function whenLabel() {
     var d = W.map[dateIn.value];
     if (!d) return '';
@@ -501,8 +511,8 @@
     var minMonth = C.today.slice(0, 7), last = W.days && W.days.length ? W.days[W.days.length - 1].date.slice(0, 7) : minMonth;
     cal.innerHTML = '';
     var head = el('div', 'yf-cal__head');
-    var prev = el('button', 'yf-cal__nav yf-flip'); prev.type = 'button'; prev.setAttribute('aria-label', T.prevMonth); prev.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
-    var next = el('button', 'yf-cal__nav yf-flip'); next.type = 'button'; next.setAttribute('aria-label', T.nextMonth); next.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+    var prev = el('button', 'yf-cal__nav yf-flip'); prev.type = 'button'; prev.setAttribute('aria-label', T.prevMonth); prev.appendChild(chevron('M15 5l-7 7 7 7'));
+    var next = el('button', 'yf-cal__nav yf-flip'); next.type = 'button'; next.setAttribute('aria-label', T.nextMonth); next.appendChild(chevron('M9 5l7 7-7 7'));
     prev.disabled = W.month <= minMonth; next.disabled = W.month >= last;
     prev.addEventListener('click', function () { shiftMonth(-1); });
     next.addEventListener('click', function () { shiftMonth(1); });

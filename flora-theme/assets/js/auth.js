@@ -300,10 +300,17 @@
 			if (on) { el.setAttribute('aria-invalid', 'true'); } else { el.removeAttribute('aria-invalid'); }
 		}
 
+		/* A redirect target never leaves the shop: other origins fall back to this page. */
+		function sameSite(to) {
+			var u;
+			try { u = new URL(String(to || ''), w.location.href); } catch (e) { u = null; }
+			if (!u || u.origin !== w.location.origin || !/^https?:$/.test(u.protocol)) { u = new URL(w.location.href); }
+			return u.pathname + u.search + u.hash;
+		}
+
 		function go(to) {
-			var u = to || back || w.location.href;
 			say(T.welcome || '', 'ok');
-			w.location.assign(u);
+			w.location.assign(sameSite(to || back));
 		}
 
 		/* Errors from the server: message, then the field or the next step. */

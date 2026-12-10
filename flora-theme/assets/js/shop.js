@@ -385,7 +385,14 @@
 
 	Variations.prototype.needChoice = function () {
 		var all = this.selects.every(function (s) { return s.value !== ''; });
-		if (this.out) { this.out.innerHTML = '<p class="yf-variation-need" role="alert">' + (all ? (T.unavailable || '') : (T.choose || '')) + '</p>'; }
+		if (this.out) {
+			var need = doc.createElement('p');
+			need.className = 'yf-variation-need';
+			need.setAttribute('role', 'alert');
+			need.textContent = all ? (T.unavailable || '') : (T.choose || '');
+			this.out.textContent = '';
+			this.out.appendChild(need);
+		}
 		var empty = this.selects.filter(function (s) { return s.value === ''; })[0];
 		var target = null;
 		if (empty) {
