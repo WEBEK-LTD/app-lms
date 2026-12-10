@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 
 $s     = $args['s'];
 $uid   = $args['uid'];
-$style = in_array( $s['style'] ?? 'full', array( 'full', 'split', 'arch', 'minimal' ), true ) ? $s['style'] : 'full';
+$style = in_array( $s['style'] ?? 'full', array( 'full', 'split', 'arch', 'minimal' ), true ) ? ( $s['style'] ?? 'full' ) : 'full';
 $title = yf_mj_t( $s['title'] ?? '' );
 $lead  = yf_mj_t( $s['lead'] ?? '' );
 $eye   = yf_mj_t( $s['eyebrow'] ?? '' );

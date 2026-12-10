@@ -14,7 +14,7 @@ if ( ! yf_wc() ) {
 }
 $s      = $args['s'];
 $uid    = $args['uid'];
-$layout = in_array( $s['layout'] ?? 'grid', array( 'grid', 'carousel', 'editorial', 'index' ), true ) ? $s['layout'] : 'grid';
+$layout = in_array( $s['layout'] ?? 'grid', array( 'grid', 'carousel', 'editorial', 'index' ), true ) ? ( $s['layout'] ?? 'grid' ) : 'grid';
 $limit  = (int) ( $s['limit'] ?? ( 'editorial' === $layout ? 5 : 8 ) );
 $ids    = yf_mj_product_ids( $s['source'] ?? 'best', $limit ? $limit : 8 );
 if ( ! $ids ) {

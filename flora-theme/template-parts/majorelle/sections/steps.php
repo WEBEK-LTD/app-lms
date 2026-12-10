@@ -15,7 +15,7 @@ $items = array_values( array_filter( (array) ( $s['items'] ?? array() ), 'is_arr
 if ( ! $items ) {
 	return;
 }
-$layout = in_array( $s['layout'] ?? 'ledger', array( 'ledger', 'sticky', 'columns' ), true ) ? $s['layout'] : 'ledger';
+$layout = in_array( $s['layout'] ?? 'ledger', array( 'ledger', 'sticky', 'columns' ), true ) ? ( $s['layout'] ?? 'ledger' ) : 'ledger';
 if ( 'sticky' === $layout ) :
 	?>
 	<div class="mj-wrap mj-steps mj-steps--sticky" data-mj-sticky>

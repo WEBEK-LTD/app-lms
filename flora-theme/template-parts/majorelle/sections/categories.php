@@ -14,7 +14,7 @@ if ( ! yf_wc() ) {
 }
 $s      = $args['s'];
 $uid    = $args['uid'];
-$layout = in_array( $s['layout'] ?? 'tiles', array( 'tiles', 'rail', 'list' ), true ) ? $s['layout'] : 'tiles';
+$layout = in_array( $s['layout'] ?? 'tiles', array( 'tiles', 'rail', 'list' ), true ) ? ( $s['layout'] ?? 'tiles' ) : 'tiles';
 $terms  = array();
 foreach ( (array) ( $s['slugs'] ?? array() ) as $slug ) {
 	$t = yf_mj_term( (string) $slug );

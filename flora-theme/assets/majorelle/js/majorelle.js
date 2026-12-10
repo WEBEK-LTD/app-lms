@@ -359,8 +359,25 @@
 					if (c.nodeType === 3) {
 						var parts = c.textContent.split(/(\s+)/);
 						var frag = d.createDocumentFragment();
-						parts.forEach(function (p) {
+						// Punctuation right after an accent (", kept") stays on its line.
+						var glue = parts[0] && c.previousSibling && c.previousSibling.nodeType === 1 ? c.previousSibling : null;
+						parts.forEach(function (p, pi) {
 							if (!p) { return; }
+							if (pi === 0 && glue) {
+								var nb = d.createElement('span');
+								nb.style.whiteSpace = 'nowrap';
+								node.insertBefore(nb, glue);
+								nb.appendChild(glue);
+								var wg = d.createElement('span');
+								wg.className = 'mj-w';
+								var ig = d.createElement('span');
+								ig.className = 'mj-w__i';
+								ig.style.setProperty('--mj-i', n++);
+								ig.textContent = p;
+								wg.appendChild(ig);
+								nb.appendChild(wg);
+								return;
+							}
 							if (/^\s+$/.test(p)) { frag.appendChild(d.createTextNode(p)); return; }
 							var w = d.createElement('span');
 							w.className = 'mj-w';
