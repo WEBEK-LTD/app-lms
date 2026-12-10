@@ -93,7 +93,9 @@ function yf_seo_indexnow_submit( array $urls ) {
 			)
 		)
 	);
-	if ( ! $urls || ! yf_seo_public() ) {
+	// Search engines can't reach a local or development site: don't ping them.
+	$local = in_array( wp_get_environment_type(), array( 'local', 'development' ), true ) || in_array( $host, array( 'localhost', '127.0.0.1', '::1' ), true ) || (bool) preg_match( '/\.(test|local|localhost|invalid|example)$/', $host );
+	if ( ! $urls || ! yf_seo_public() || $local ) {
 		return '';
 	}
 	$key  = yf_seo_indexnow_key();

@@ -55,8 +55,8 @@
 .yf-co__set{display:grid;gap:var(--yf-s4)}
 .yf-co__fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--yf-s4) var(--yf-s4)}
 .yf-co__fields>*{grid-column:1/-1}
-.yf-co__fields>.form-row-first,.yf-co__fields>.form-row-last{grid-column:auto}
-@media (max-width:420px){.yf-co__fields>.form-row-first,.yf-co__fields>.form-row-last{grid-column:1/-1}}
+.woocommerce form .yf-co__fields>.form-row-first,.woocommerce form .yf-co__fields>.form-row-last{grid-column:auto;inline-size:auto;float:none}
+@media (max-width:420px){.woocommerce form .yf-co__fields>.form-row-first,.woocommerce form .yf-co__fields>.form-row-last{grid-column:1/-1}}
 .yf-co .form-row{margin:0;padding:0;display:grid;gap:6px;float:none;inline-size:auto}
 .yf-co .form-row label,.yf-co .yf-label{display:block;font-size:var(--yf-fs-sm);font-weight:600;color:var(--yf-ink);line-height:1.35}
 .yf-co .form-row .optional{font-weight:400;color:var(--yf-ink-3)}
