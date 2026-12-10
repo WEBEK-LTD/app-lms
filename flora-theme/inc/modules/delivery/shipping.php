@@ -99,7 +99,7 @@ add_filter( 'woocommerce_cart_shipping_packages', 'yf_delivery_packages' );
  * The price of a delivery: zone price (free over the threshold), slot fee, special-day fee.
  *
  * @param array $sel           zone, date, slot.
- * @param float $contents_cost Items total (base currency).
+ * @param float $contents_cost Items total in the visitor's currency (converted to base here).
  * @return array{ok:bool,zone:?array,base:float,free:bool,slot_fee:float,special_fee:float,cost:float,slot:?array,label:string,meta:array}
  */
 function yf_delivery_quote( array $sel, $contents_cost ) {
@@ -122,7 +122,8 @@ function yf_delivery_quote( array $sel, $contents_cost ) {
 	$out['zone'] = $zone;
 	$out['ok']   = true;
 	$out['base'] = (float) $zone['price'];
-	if ( $zone['free_over'] > 0 && (float) $contents_cost >= $zone['free_over'] ) {
+	$contents_base = function_exists( 'yf_currency_to_base' ) ? yf_currency_to_base( (float) $contents_cost ) : (float) $contents_cost;
+	if ( $zone['free_over'] > 0 && $contents_base >= $zone['free_over'] ) {
 		$out['base'] = 0.0;
 		$out['free'] = true;
 	}

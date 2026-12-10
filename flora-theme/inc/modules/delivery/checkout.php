@@ -406,7 +406,9 @@ function yf_delivery_cart_value() {
 	if ( ! function_exists( 'WC' ) || ! WC()->cart ) {
 		return 0.0;
 	}
-	return (float) WC()->cart->get_cart_contents_total();
+	$v = (float) WC()->cart->get_cart_contents_total();
+	// Cart amounts are in the visitor's currency; zone thresholds are in the base currency.
+	return function_exists( 'yf_currency_to_base' ) ? yf_currency_to_base( $v ) : $v;
 }
 
 /**
