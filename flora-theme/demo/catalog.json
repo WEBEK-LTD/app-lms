@@ -1,0 +1,3847 @@
+{
+ "source": "kechflora.com",
+ "platform": "Wix (Wix Stores)",
+ "currency": "MAD",
+ "languages": [
+  "en",
+  "fr",
+  "ar"
+ ],
+ "collected": "2026-12-10",
+ "categories": [
+  {
+   "slug": "romanticgifts",
+   "id": "d4c813a3-84e9-407b-9235-6996b6b7155a",
+   "name": {
+    "en": "Romantic Gifts",
+    "fr": "Anniversaire",
+    "ar": "عيد ميلاد"
+   },
+   "description": {
+    "en": "Express your love with our curated selection of romantic gift combinations. From roses paired with chocolates to teddy bears and flowers, each gift is designed to create unforgettable moments and convey your deepest affection.",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": ""
+  },
+  {
+   "slug": "bouquets",
+   "id": "e8475d92-17dd-4cbf-a40b-d96265b1b5e7",
+   "name": {
+    "en": "Cakes & Desserts",
+    "fr": "Bouquets",
+    "ar": "باقات"
+   },
+   "description": {
+    "en": "Indulge in our delectable selection of freshly baked cakes and premium desserts. Each creation is crafted with the finest ingredients to deliver an unforgettable taste experience. Perfect for celebrations, special occasions, or simply treating yourself.",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": ""
+  },
+  {
+   "slug": "lilies",
+   "id": "dc0dbe7e-5fbd-4ec9-9bba-9089dc776d1a",
+   "name": {
+    "en": "Lilies & Floral Arrangements",
+    "fr": "Lys",
+    "ar": "الزنابق"
+   },
+   "description": {
+    "en": "Discover the timeless beauty of lilies and elegant floral arrangements. Our collection features stunning lilies in various colors, mixed arrangements with lilies and complementary flowers, and sophisticated vase displays. Perfect for expressing sympathy, celebrating new beginnings, or adding refined elegance to any occasion.",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": ""
+  },
+  {
+   "slug": "collection-parfums-1",
+   "id": "169a85d3-f361-f304-88e3-bd86c4192424",
+   "name": {
+    "en": "collection parfums",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Discover our exquisite collection parfums at our Marrakech flower shop. Explore unique scents in our collection parfums to find your signature fragrance.",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": "https://static.wixstatic.com/media/af5644_9ca7d405a10a4881b6b8a192958ecff0~mv2.avif"
+  },
+  {
+   "slug": "plants-greenery",
+   "id": "3cd5789e-2ff9-4150-bc22-22108646501b",
+   "name": {
+    "en": "Plants & Greenery",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Bring natural beauty into your home with our collection of premium plants and greenery. From elegant orchids to lush botanical arrangements, each plant is carefully selected for quality and longevity.",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": ""
+  },
+  {
+   "slug": "flowers-teddy-bears",
+   "id": "12409b14-e65d-426d-8403-04ab483ae7a5",
+   "name": {
+    "en": "Flowers & Teddy Bears",
+    "fr": "Fleurs et ours en peluche",
+    "ar": "الزهور والدببة المحشوة"
+   },
+   "description": {
+    "en": "Combine the warmth of soft teddy bears with the beauty of fresh flowers. Perfect for expressing love, comfort, and affection on any special occasion.",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": ""
+  },
+  {
+   "slug": "roses",
+   "id": "34581805-dbf9-4fca-b05c-adaa71769149",
+   "name": {
+    "en": "Roses & Bouquets",
+    "fr": "Roses",
+    "ar": "الورود"
+   },
+   "description": {
+    "en": "Discover our exquisite collection of premium roses and elegant bouquets. Each arrangement is carefully crafted to express your deepest emotions with vibrant colors and fresh blooms. Perfect for any occasion, from romantic gestures to heartfelt celebrations.",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": ""
+  },
+  {
+   "slug": "vase-arrangements",
+   "id": "fdb008f7-2234-411e-b919-123340f83fab",
+   "name": {
+    "en": "Vase Arrangements",
+    "fr": "Arrangements de vases",
+    "ar": "تنسيقات المزهريات"
+   },
+   "description": {
+    "en": "",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": ""
+  },
+  {
+   "slug": "birthday",
+   "id": "16409326-8a36-7851-fc78-03871ef5181b",
+   "name": {
+    "en": "birthday",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "birthday",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": ""
+  },
+  {
+   "slug": "add-to-gifts",
+   "id": "ba48c6f1-96b0-e9a2-3e48-1bed5b9c0122",
+   "name": {
+    "en": "add to gifts",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": ""
+  },
+  {
+   "slug": "best-sellers",
+   "id": "7b50b8d1-50da-428d-9360-550ccbc3f3c9",
+   "name": {
+    "en": "Best Sellers",
+    "fr": "meilleures ventes",
+    "ar": "الأكثر مبيعا"
+   },
+   "description": {
+    "en": "Discover our most popular and best-selling gift collections. These customer favorites have been carefully selected for their exceptional quality, stunning presentation, and ability to delight recipients. Shop the items that customers love most.",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": ""
+  },
+  {
+   "slug": "corporate-bulk-gifts",
+   "id": "1c5c7db8-be9d-46f4-b097-ce6b2592d672",
+   "name": {
+    "en": "Corporate & Bulk Gifts",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Elevate your corporate gifting with our professional selection of bulk gifts and corporate packages. Ideal for employee appreciation, client gifts, and business events. Customizable options available for large orders.",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": ""
+  },
+  {
+   "slug": "satin-rose-collection",
+   "id": "4fbeb74b-023b-98cf-0ae0-722cf4a66465",
+   "name": {
+    "en": "Satin rose collection",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": ""
+  },
+  {
+   "slug": "all-products",
+   "id": "79a6e5f4-3d5c-4f52-b7b3-513b53d0e4e6",
+   "name": {
+    "en": "All Products",
+    "fr": "Tous les produits",
+    "ar": "جميع المنتجات"
+   },
+   "description": {
+    "en": "Browse our complete collection of premium gifts, flowers, cakes, and gift baskets. Discover the perfect present for every occasion with our diverse selection of carefully curated items.",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": ""
+  },
+  {
+   "slug": "baby-new-arrival-gifts",
+   "id": "f86e9c25-66c4-4158-95e2-088fb2ae2a9b",
+   "name": {
+    "en": "Baby & New Arrival Gifts",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Welcome your new arrivals and celebrate special moments with our charming baby and new arrival gifts. Our collection includes adorable gift sets featuring plush teddy bears, soft blankets, and essential baby items. Each gift is thoughtfully packaged to bring warmth and joy to new parents.",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": ""
+  },
+  {
+   "slug": "flowers-chocolate-combinations",
+   "id": "306d9cf3-48a6-4175-9da1-0c57fc4ee9eb",
+   "name": {
+    "en": "Chocolate & Flower",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Combine the beauty of fresh flowers with the sweetness of premium chocolates. Our hybrid gift collections offer the perfect blend of elegance and indulgence for romantic occasions.",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": ""
+  },
+  {
+   "slug": "chocolate-flower",
+   "id": "a1da454d-0dc1-4f74-be44-649ab15ccf74",
+   "name": {
+    "en": "Wellness & Health",
+    "fr": "Chocolat et fleurs",
+    "ar": "الشوكولاتة والزهور"
+   },
+   "description": {
+    "en": "Nurture your loved ones with our wellness-focused gift collections. From vitamin-enriched baskets to health-conscious treats, each item is selected to promote wellbeing and vitality.",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": ""
+  },
+  {
+   "slug": "marrakech",
+   "id": "417e67b9-1174-7383-763d-161a6c004a2c",
+   "name": {
+    "en": "Combo Gifts",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Discover our expertly curated combo gifts that combine the best of multiple categories. Each package is thoughtfully assembled to create the ultimate gift experience with flowers, treats, and special touches.",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": ""
+  },
+  {
+   "slug": "flower-cake",
+   "id": "beec0cee-f314-4822-8c5e-5e03789776ac",
+   "name": {
+    "en": "Flower & Cake Combinations",
+    "fr": "Fleur et gâteau",
+    "ar": "زهرة وكعكة"
+   },
+   "description": {
+    "en": "Combine the beauty of fresh flowers with delicious cakes. Our hybrid gift collections offer the perfect blend of elegance and indulgence for celebrations and special occasions.",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": ""
+  },
+  {
+   "slug": "gift-baskets-hampers",
+   "id": "f667787b-aabd-4fd7-92f8-eb7b1b9cc871",
+   "name": {
+    "en": "Gift Baskets & Hampers",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Explore our premium selection of gift baskets and hampers, thoughtfully curated with the finest treats. From sweet delights to gourmet coffee and chocolate combinations, each basket is beautifully arranged.",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": ""
+  },
+  {
+   "slug": "seasonal-gifts",
+   "id": "4db37eb7-8b7d-7cf3-3bc2-7e056892452a",
+   "name": {
+    "en": "Seasonal gifts",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": ""
+  },
+  {
+   "slug": "same-day-delivery",
+   "id": "69dae6e8-aaf3-338a-9c5c-d7690326510a",
+   "name": {
+    "en": "Same Day Delivery",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Need a gift today? Our same-day delivery collection features our most popular items available for quick delivery. Perfect for last-minute gifts and urgent occasions.",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": ""
+  },
+  {
+   "slug": "basket-arrangements",
+   "id": "825f5940-8584-421a-b819-84bcea2448df",
+   "name": {
+    "en": "Basket Arrangements",
+    "fr": "Arrangements de paniers",
+    "ar": "ترتيبات السلة"
+   },
+   "description": {
+    "en": "Discover our stunning basket flower arrangements, beautifully designed and ready to impress. Each basket combines fresh flowers with elegant presentation, perfect for any occasion from celebrations to sympathy.",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": ""
+  },
+  {
+   "slug": "box-flowers",
+   "id": "e7fc8ad5-cd97-4d34-9ae4-4e2d0706dde2",
+   "name": {
+    "en": "Box Flowers",
+    "fr": "fleurs en boîte",
+    "ar": "زهور الصندوق"
+   },
+   "description": {
+    "en": "Experience the elegance of our premium box flower arrangements. Each beautifully presented box contains fresh, vibrant flowers arranged with artistic flair. Perfect for gifting or brightening any space with natural beauty.",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": ""
+  },
+  {
+   "slug": "chocolat",
+   "id": "0380a2c9-d34a-e9e6-1d0b-d85e23763c51",
+   "name": {
+    "en": "Chocolat",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Chocolat",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": ""
+  },
+  {
+   "slug": "get-well",
+   "id": "9016a93d-1048-7aae-4ac0-a1fa60ea8eb3",
+   "name": {
+    "en": "Get Well",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Get Well",
+    "fr": "",
+    "ar": ""
+   },
+   "image": "",
+   "remote_image": "https://static.wixstatic.com/media/4fcd259d4be94158a96dfb8bc8f73c16.jpg"
+  }
+ ],
+ "products": [
+  {
+   "slug": "big-teddy-bears",
+   "name": {
+    "en": "Big Teddy Bears",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "birthday",
+    "all-products",
+    "flowers-teddy-bears",
+    "baby-new-arrival-gifts"
+   ],
+   "price": 449.0,
+   "sale_price": 404.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover our irresistible Big Teddy Bears, perfect for any occasion. Surprise your loved ones with the ultimate huggable gift today!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Surprise your loved ones with this irresistibly cute and huggable Big Teddy Bears. Made from ultra-soft, high-quality plush fabric, it’s perfect for birthdays, anniversaries, Valentine's Day, or just to say “I'm thinking of you.”\nWith its charming smile and cozy feel, it’s more than just a gift it’s a warm hug that lasts.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [
+    {
+     "label": "Teddy Size: 30CM",
+     "price": 449.0
+    },
+    {
+     "label": "Teddy Size: 60CM",
+     "price": 799.0
+    },
+    {
+     "label": "Teddy Size: 90CM",
+     "price": 1149.0
+    },
+    {
+     "label": "Teddy Size: 120CM",
+     "price": 1799.0
+    }
+   ],
+   "occasions": [
+    "Birthday",
+    "New Baby"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_67fee8ac7b114643977a3616b183d401~mv2.webp"
+   ]
+  },
+  {
+   "slug": "divine-elixir",
+   "name": {
+    "en": "DIVINE ELIXIR",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "all-products",
+    "collection-parfums-1"
+   ],
+   "price": 1399.0,
+   "sale_price": null,
+   "sale_note": "",
+   "short": {
+    "en": "Discover the allure of 'DIVINE ELIXIR' at our Marrakech Flower Shop. Experience the captivating, floral fragrance of Gaultier Divine Elixir today!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Captivante, magnétique, Gaultier Divine Elixir révèle la puissance d'une femme rayonnante et irrésistible à travers son parfum ambré floral. Imaginé par Quentin Bisch, Gaultier Divine Elixir est un parfum envoûtant dans toute sa singularité. Une tubéreuse onctueuse offre une sensation d'opulence florale et crémeuse. Une fève tonka brûlante attise sa sensualité sans retenue. Une note salée vibrante enrobe la fragrance et parfait son exubérance. Une fragrance si séduisante que personne n'y resiste !",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [
+    {
+     "label": "Size: 30ML",
+     "price": 1399.0
+    },
+    {
+     "label": "Size: 50ML",
+     "price": 1699.0
+    },
+    {
+     "label": "Size: 100ML",
+     "price": 2198.0
+    }
+   ],
+   "occasions": [],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_aa7c24ef85b343bb9b22aafae254a348~mv2.jpg",
+    "https://static.wixstatic.com/media/af5644_9808e17760254fbebfb7b662cf2d7375~mv2.avif"
+   ]
+  },
+  {
+   "slug": "chocolate-crunch-delight-cake",
+   "name": {
+    "en": "Chocolate Crunch Delight Cake",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "bouquets",
+    "chocolat",
+    "add-to-gifts",
+    "all-products",
+    "birthday",
+    "same-day-delivery"
+   ],
+   "price": 600.0,
+   "sale_price": 540.0,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "A rich chocolate cake decorated with smooth chocolate frosting, crunchy chocolate wafer bars, and delicious chocolate pieces, finished with a beautiful red satin ribbon for an elegant touch. Perfect for birthdays, celebrations, and chocolate lovers.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "A rich chocolate cake decorated with smooth chocolate frosting, crunchy chocolate wafer bars, and delicious chocolate pieces, finished with a beautiful red satin ribbon for an elegant touch. Perfect for birthdays, celebrations, and chocolate lovers.\nPlease note: We will do our best to recreate the cake as closely as possible to the reference picture. However, slight variations in the decorations, chocolate brands, arrangement, and finishing details may occur. The overall design, colors, and style will remain as close as possible to the original image.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [
+    {
+     "label": "Size: 1 kilo",
+     "price": 600.0
+    },
+    {
+     "label": "Size: 2 kilo",
+     "price": 800.0
+    }
+   ],
+   "occasions": [
+    "Birthday",
+    "Same-day delivery"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_322ae69c02b842e3ad0aadbc92f66d71~mv2.png"
+   ]
+  },
+  {
+   "slug": "classic-red-roses-in-white-box",
+   "name": {
+    "en": "Classic Red Roses In red Box",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "roses",
+    "romanticgifts",
+    "box-flowers",
+    "chocolate-flower",
+    "all-products",
+    "baby-new-arrival-gifts"
+   ],
+   "price": 599.0,
+   "sale_price": 539.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the elegance of Classic Red Roses In White Box. Perfect for any occasion, this stunning arrangement is a timeless gift. Visit now!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "This stunning arrangement of classic 18 red roses in a sleek white box is the perfect way to show your love and affection. The vibrant red roses are expertly arranged to create a beautiful and elegant look that will instantly brighten any room.\nThe white box adds a touch of modern sophistication to the traditional red roses, making it a versatile and eye-catching gift for any occasion. Additionally, this arrangement also includes 12 Ferrero Rocher chocolates, adding a sweet and indulgent treat to complement the beauty of the roses.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [
+    {
+     "label": "box color: #FFFFFF",
+     "price": null
+    },
+    {
+     "label": "box color: #000000",
+     "price": null
+    }
+   ],
+   "occasions": [
+    "Love & Romance",
+    "New Baby"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_2e73f13954f140d4b2e48ec87cfafc54~mv2.png"
+   ]
+  },
+  {
+   "slug": "chocolate-heart",
+   "name": {
+    "en": "Chocolate heart",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "flowers-chocolate-combinations",
+    "roses",
+    "romanticgifts",
+    "box-flowers",
+    "chocolat",
+    "corporate-bulk-gifts",
+    "all-products",
+    "marrakech",
+    "birthday",
+    "get-well"
+   ],
+   "price": 299.0,
+   "sale_price": 269.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Chocolate heart",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Chocolate heart\nCelebrate with pure sweetness and heartfelt emotion. Our Golden Delight Gift Box is a stunning and elegant red heart-shaped box that holds a treasure of indulgence:  pieces of premium Ferrero Rocher chocolates. Each rich, luxurious bite is a moment of pure bliss, making this the perfect gift to show someone they are golden.\nNote:\nWe strive to make the bouquet exactly as pictured, but in some cases, we may need to substitute some flowers depending on market availability, time of year, and other factors. Rest assured that we will ensure your bouquet is absolutely stunning.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [
+    {
+     "label": "Size box: 8 pieces",
+     "price": 299.0
+    },
+    {
+     "label": "Size box: 16pieces",
+     "price": 399.0
+    },
+    {
+     "label": "Size box: 24 pieces",
+     "price": 499.0
+    },
+    {
+     "label": "Size box: 32 pieces",
+     "price": 599.0
+    },
+    {
+     "label": "Size box: 64pieces",
+     "price": 699.0
+    }
+   ],
+   "occasions": [
+    "Love & Romance",
+    "Corporate",
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_79212cfcf43b4318afd17dae5f2d5d8e~mv2.png",
+    "https://static.wixstatic.com/media/af5644_e0f2c97f9244490db347915bceebc2db~mv2.jpg"
+   ]
+  },
+  {
+   "slug": "divine-le-parfum",
+   "name": {
+    "en": "DIVINE LE PARFUM",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "collection-parfums-1",
+    "all-products"
+   ],
+   "price": 1299.0,
+   "sale_price": null,
+   "sale_note": "",
+   "short": {
+    "en": "Discover the essence of femininity with DIVINE LE PARFUM. Experience Jean Paul Gaultier's intense Eau de Parfum, DIVINE LE PARFUM, today.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "GAULTIER DIVINE LE PARFUM, Eau de Parfum Intense. Exprimer fièrement sa véritable nature, son authenticité, et le merveilleux pouvoir d’être soi. Quoi de plus divin qu’être femme chez Jean Paul Gaultier ? D’un corset à l’autre, le créateur se fait une joie de célébrer les femmes sous toutes les silhouettes, proclamant pour toujours son amour pour elles. Sa nouvelle muse est une Reine. Intensément divine et divinement inspirante, solaire comme jamais. Oui, Gaultier Divine Le Parfum est plus qu’un parfum : une déclaration. La féminité à son zénith.\nLE FLACON: Divinement femme en corset de lumière, magistralement Gaultier… Parce que les femmes sont les reines des catwalks Jean Paul Gaultier, il fallait un flacon à leur image qui capture leur puissance lumineuse et leur esprit indompté. Sculpté dans le métal, ciselé à la perfection, le body corset se pare d’or ambré et s’illumine d’une nouvelle intensité. L’effet bijou est spectaculaire, les courbes resplendissantes.\nFloral Ambré Marin: Des facettes solaires magnifiées, un twist d’audace et plus de sensualité signent cette expression intense de l’accord original. Au majestueux lys s’entrelacent les pétales ardents d’une fleur de frangipanier, insufflant une féminité lumineuse divinement sexy. Le précieux benjoin sublime le sillage de son opulence ambrée tandis qu’un baiser salé dépose sa touche fraîche. Gaultier Divine !",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [
+    {
+     "label": "Size: 30ML",
+     "price": 1299.0
+    },
+    {
+     "label": "Size: 50ML",
+     "price": 1649.0
+    },
+    {
+     "label": "Size: 100ML",
+     "price": 2198.0
+    }
+   ],
+   "occasions": [],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_4de649e6a550453dbfd323c75dd0b6aa~mv2.jpg",
+    "https://static.wixstatic.com/media/af5644_40fef3a39af74d71ad94ea83d60845a6~mv2.avif"
+   ]
+  },
+  {
+   "slug": "scandal-intense",
+   "name": {
+    "en": "SCANDAL INTENSE",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "all-products",
+    "collection-parfums-1"
+   ],
+   "price": 1050.0,
+   "sale_price": null,
+   "sale_note": "",
+   "short": {
+    "en": "Discover SCANDAL INTENSE, a fragrance journey by Jean Paul Gaultier. Indulge in its sensual ylang and vanilla notes. Visit SCANDAL INTENSE now!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Chez Jean Paul Gaultier, le voyage est toujours plus excitant que la destination. Surtout la nuit. Dans son train nommé plaisir, la plus indisciplinée des passagères n’a qu’un désir : tout se permettre. Exit les convenances, bonsoir la décadence ! Avec ce parfum d’ylang aussi charnel et cette somptueuse vanille, l’addiction n’en sera que meilleure. Vous l’avez compris, votre aller simple pour le SCANDAL Intense commence ici...",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [
+    {
+     "label": "Bouquet Size: 30 ml",
+     "price": 1050.0
+    },
+    {
+     "label": "Bouquet Size: 50 ml",
+     "price": 1499.0
+    },
+    {
+     "label": "Bouquet Size: 80 ml",
+     "price": 1899.0
+    }
+   ],
+   "occasions": [],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_f889c9022dc2406fb15953196331f433~mv2.jpg",
+    "https://static.wixstatic.com/media/af5644_26fa88f9ba6647ac9909d8f95daef3a5~mv2.avif"
+   ]
+  },
+  {
+   "slug": "l-interdit-parfum",
+   "name": {
+    "en": "L'INTERDIT PARFUM",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "collection-parfums-1",
+    "all-products"
+   ],
+   "price": 1699.0,
+   "sale_price": null,
+   "sale_note": "",
+   "short": {
+    "en": "Discover the enchanting L'INTERDIT PARFUM, a sophisticated floral fragrance with Mimosa and precious balms. Visit us in Marrakech for L'INTERDIT PARFUM.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Une fragrance florale boisée enivrée d'un Absolu de Mimosa et de baumes précieux qui laisse un sillage plus intense et sophistiqué jamais. La signature iconique de l'Interdit réinventée dans un écrin d'exception. L'Interdit Parfum de Givenchy dévoile une création précieuse où le bouquet blanc iconique de l'Interdit composé de Fleur d'Oranger, de Tubéreuse et de Jasmin se fond au contact des notes florales et veloutées de l'Absolu de Mimosa et de l'Essence d'Amande amère.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [
+    {
+     "label": "Bouquet Size: 50 ml",
+     "price": null
+    }
+   ],
+   "occasions": [],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_b69405cfc9ec4eaa95df6fe616f0a1d1~mv2.jpg",
+    "https://static.wixstatic.com/media/af5644_cf9e728550884ea593ec65fd344b938f~mv2.avif"
+   ]
+  },
+  {
+   "slug": "nina-rouge-crush",
+   "name": {
+    "en": "NINA ROUGE CRUSH",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "collection-parfums-1",
+    "all-products"
+   ],
+   "price": 999.0,
+   "sale_price": null,
+   "sale_note": "",
+   "short": {
+    "en": "Discover the allure of NINA ROUGE CRUSH, the captivating new fragrance from Nina Ricci. Visit our Marrakech shop to experience NINA ROUGE CRUSH today!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Préparez-vous à succomber à votre nouveau crush. Découvrez Nina Rouge Crush, la nouvelle Eau de Parfum féminine signée Nina Ricci. Présentée dans un flacon rouge croqué ultrabrillant, cette irrésistible fragrance florale ambrée fruitée promet de devenir votre prochaine obsession.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [
+    {
+     "label": "Size: 30ML",
+     "price": 999.0
+    },
+    {
+     "label": "Size: 50ML",
+     "price": 1349.0
+    },
+    {
+     "label": "Size: 100ML",
+     "price": 1598.0
+    }
+   ],
+   "occasions": [],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_c4ccc1deb7dd4b28a09dfdff72663d13~mv2.jpg",
+    "https://static.wixstatic.com/media/af5644_21bfca97db8142dbab90298ec7fd34af~mv2.avif"
+   ]
+  },
+  {
+   "slug": "q-by-dolce-gabbana-parfum",
+   "name": {
+    "en": "Q BY DOLCE & GABBANA PARFUM",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "collection-parfums-1",
+    "all-products"
+   ],
+   "price": 1499.0,
+   "sale_price": null,
+   "sale_note": "",
+   "short": {
+    "en": "Discover the bold elegance of Q BY DOLCE & GABBANA PARFUM. Experience its powerful, sensual scent. Explore Q BY DOLCE & GABBANA PARFUM now!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Une interprétation encore plus audacieuse que l'originale, Q by Dolce&Gabbana Parfum . Une présence puissante, un désir irrésistible, un parfum intensément féminin empreint de sensualité et d'élégance. Q by Dolce&Gabbana Parfum : une composition boisée et ambrée aux notes puissantes, mais élégantes. Le parfum a été créé par Daphné Bugey, en exclusivité pour Dolce&Gabbana.\nTÊTE: La fragrance s'ouvre sur une délicieuse note sucrée de cerise confite.\nCŒUR: Le cœur de Q by Dolce&Gabbana Parfum révèle un jasmin riche et enveloppant.\nFOND: La vanille vient apporter la touche finale, d'une profonde sensualité, à cette composition.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [
+    {
+     "label": "Size: 30ML",
+     "price": 1499.0
+    },
+    {
+     "label": "Size: 50ML",
+     "price": 1849.0
+    },
+    {
+     "label": "Size: 100ML",
+     "price": 2498.0
+    }
+   ],
+   "occasions": [],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_b03c02ed3649477386806beb11ccb84f~mv2.jpg",
+    "https://static.wixstatic.com/media/af5644_957a23c9a4c84dfb894a2e178d7c6398~mv2.avif"
+   ]
+  },
+  {
+   "slug": "i-love-you-box-fresh-roses",
+   "name": {
+    "en": "I Love You Box (Roses)",
+    "fr": "",
+    "ar": "صندوق أحبك (ورود طازجة)"
+   },
+   "categories": [
+    "romanticgifts",
+    "roses",
+    "box-flowers",
+    "all-products"
+   ],
+   "price": 1259.1,
+   "sale_price": 1399.0,
+   "sale_note": "compare-at price",
+   "short": {
+    "en": "Discover the perfect gift with the I Love You Box (Roses) from our Flower Shop. Express your love with 30 fresh red roses in Marrakech.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "The I Love You Box WITH 30 RED Roses is the perfect way to express your love and affection to that special someone in your life. Each box comes with thirty vibrant and fresh red roses, carefully selected to convey your deepest emotions.\nThe elegant presentation of the roses in the box makes it an exquisite gift for birthdays, anniversaries, or just because. The roses are expertly arranged to ensure maximum freshness and longevity, so your loved one can enjoy their beauty for days to come.",
+    "fr": "",
+    "ar": "صندوق \"أحبك\" المكون من 30 وردة حمراء هو الطريقة الأمثل للتعبير عن حبك وعاطفتك لمن تحب. يحتوي كل صندوق على ثلاثين وردة حمراء نابضة بالحياة، مختارة بعناية لتعبر عن أعمق مشاعرك. يجعل العرض الأنيق للورود في الصندوق هدية رائعة لأعياد الميلاد والذكرى السنوية، أو حتى للمناسبات الخاصة. صُممت الورود باحترافية لضمان أقصى درجات النضارة وطول العمر، ليستمتع بها من تحب لأيام قادمة. عبّر عن حبك بأكثر الطرق رومانسية ودلالًا مع صندوق \"أحبك\" المكون من 30 وردة حمراء."
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/a621a5_0e95de2844c541cbbf7c51240ee017ed~mv2.webp"
+   ]
+  },
+  {
+   "slug": "welcome-a-new-life",
+   "name": {
+    "en": "New BABY arrival",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "all-products",
+    "baby-new-arrival-gifts",
+    "box-flowers",
+    "marrakech"
+   ],
+   "price": 599.0,
+   "sale_price": 539.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Celebrate the New BABY arrival with our exquisite bouquets. Perfect for welcoming newborns, our New BABY arrival flowers are crafted with care.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "elcome the newest little one with a delicate bouquet designed to celebrate life’s sweetest moment. Soft pastel tones and gentle blooms make this arrangement perfect for congratulating new parents with beauty and grace.Although the actual bouquet may not precisely match the photo, its temperament will. Occasionally, substitutions of flowers and/or containers happen due to weather, seasonality and market conditions which may affect availability. If this is the case with the gift you’ve selected, we will ensure that the style, theme and color scheme of your arrangement is preserved and will only substitute items of equal value or higher value.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [
+    {
+     "label": "box color: #00ACFF",
+     "price": null
+    },
+    {
+     "label": "box color: #ffc0cb",
+     "price": null
+    }
+   ],
+   "occasions": [
+    "New Baby"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_85eae3a606874f6f807a58e717a5e6fd~mv2.png"
+   ]
+  },
+  {
+   "slug": "flower-delights",
+   "name": {
+    "en": "Flower Delights",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "gift-baskets-hampers",
+    "roses",
+    "romanticgifts",
+    "box-flowers",
+    "corporate-bulk-gifts",
+    "all-products",
+    "baby-new-arrival-gifts",
+    "flower-cake",
+    "birthday",
+    "basket-arrangements",
+    "get-well",
+    "lilies"
+   ],
+   "price": 999.0,
+   "sale_price": 899.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Sometimes words fail to express your feelings, but flowers can! So express your emotions with this beautiful floral bouquet in an elegant box.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Sometimes words fail to express your feelings, but flowers can! So express your emotions with this beautiful floral bouquet in an elegant box.\nThis bouquet contains a mix of pink, white, purple, and peach roses.\nDon't worry if the flowers arrive in closed buds; they will bloom beautifully in time.\nNote: We strive to make the bouquet exactly as pictured, but in some cases, we may need to substitute some flowers depending on market availability, time of year, and other factors. Rest assured that we will ensure your bouquet is absolutely stunning.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Corporate",
+    "New Baby",
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_fc64491bcfd44295a9b183ddfc71a528~mv2.jpg"
+   ]
+  },
+  {
+   "slug": "sweet-cuddly-gift-basket",
+   "name": {
+    "en": "Sweet & Cuddly Gift Basket",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "gift-baskets-hampers",
+    "flowers-chocolate-combinations",
+    "romanticgifts",
+    "chocolate-flower",
+    "corporate-bulk-gifts",
+    "all-products",
+    "marrakech",
+    "birthday",
+    "same-day-delivery",
+    "seasonal-gifts"
+   ],
+   "price": 899.0,
+   "sale_price": 809.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the perfect Sweet & Cuddly Gift Basket filled with roses, chocolates, and seasonal strawberries. Order your Sweet & Cuddly Gift Basket today!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "A charming woven wicker Sweet & Cuddly Gift Basket delicate baby’s breath flowers, and an irresistible selection of premium chocolates including Twix, KitKat, Kinder Country, Maltesers, and Snickers. When in season, the basket is accented with fresh, juicy strawberries for an extra touch of sweetness. Please note: if strawberries are out of season, they will not be included. Perfect for Valentine’s Day, anniversaries, birthdays, or any heartfelt celebration.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Corporate",
+    "Birthday",
+    "Same-day delivery",
+    "Seasonal / Christmas"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_5381a4f12a824890bd52a80c3bd574a8~mv2.png"
+   ]
+  },
+  {
+   "slug": "flowers-chocolate-and-balloon-arrangement",
+   "name": {
+    "en": "Flowers chocolate and Balloon Arrangement",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "gift-baskets-hampers",
+    "flowers-chocolate-combinations",
+    "roses",
+    "romanticgifts",
+    "bouquets",
+    "box-flowers",
+    "chocolat",
+    "all-products",
+    "best-sellers",
+    "birthday",
+    "get-well"
+   ],
+   "price": 999.0,
+   "sale_price": 899.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Flowers chocolate and Balloon Arrangement: Pink roses, Ferrero Rocher chocolates & heart balloon—buy Flowers chocolate and Balloon Arrangement",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Flowers chocolate and Balloon Arrangement\nA charming pink-themed gift tower featuring a round white hat box filled with fresh pink roses, topped with a 24-piece box of Ferrero Rocher chocolates tied with a satin pink ribbon, and crowned with a metallic pink heart foil balloon—a sweet, romantic choice for birthdays or anniversaries.\nNote:\nWe strive to make the bouquet exactly as pictured, but in some cases, we may need to substitute some flowers depending on market availability, time of year, and other factors. Rest assured that we will ensure your bouquet is absolutely stunning.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_1f9f34d7810b487a977f1de073b4ab2b~mv2.jpg"
+   ]
+  },
+  {
+   "slug": "prefer-to-be-pink-bouquet",
+   "name": {
+    "en": "Prefer To Be Pink Bouquet",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "flowers-chocolate-combinations",
+    "flowers-teddy-bears",
+    "roses",
+    "romanticgifts",
+    "corporate-bulk-gifts",
+    "all-products",
+    "baby-new-arrival-gifts",
+    "flower-cake",
+    "birthday",
+    "basket-arrangements",
+    "get-well"
+   ],
+   "price": 380.0,
+   "sale_price": 342.0,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Excelling the beauty of nature with its astounding pink appearance, buy now this beautiful 20 Stems Pink Rose Hand Bouquet to surprise your loved ones.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Excelling the beauty of nature with its astounding pink appearance, buy now this beautiful 20 Stems Pink Rose Hand Bouquet to surprise your loved ones.\nNote: We strive to make the bouquet exactly as pictured, but in some cases, we may need to substitute some flowers depending on market availability, time of year, and other factors. Rest assured that we will ensure your bouquet is absolutely stunning.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Corporate",
+    "New Baby",
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_61ccda38a97543ccaad4db6e28e40244~mv2.jpg"
+   ]
+  },
+  {
+   "slug": "chocolate-cake-1",
+   "name": {
+    "en": "chocolate cake",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "flowers-chocolate-combinations",
+    "roses",
+    "bouquets",
+    "chocolate-flower",
+    "chocolat",
+    "add-to-gifts",
+    "all-products",
+    "birthday",
+    "get-well",
+    "lilies"
+   ],
+   "price": 449.0,
+   "sale_price": 404.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover Kech FLORA's decadent chocolate cake, crafted to complement our exquisite floral arrangements. Indulge in chocolate cake today!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "At Kech FLORA, we believe every celebration deserves a touch of sweetness alongside the beauty of fresh flowers. Our rich, decadent chocolate cake is crafted with premium ingredients to complement our exquisite floral arrangements perfectly. Whether you’re marking a special occasion or simply brightening someone’s day, this indulgence adds warmth and joy to your thoughtful gift. Experience the harmony of taste and elegance with Kech FLORA’s signature offerings, where exquisite blooms meet delightful flavors. Elevate your moments with a combination that truly speaks from the heart.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_bb33278521ef4aa8a10c057dfd73d5de~mv2.jpg"
+   ]
+  },
+  {
+   "slug": "ethereal-elegance-with-3-white-lilies",
+   "name": {
+    "en": "Ethereal Elegance – 3 White Lilies Arrangement",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "romanticgifts",
+    "vase-arrangements",
+    "all-products",
+    "marrakech",
+    "same-day-delivery",
+    "get-well",
+    "lilies"
+   ],
+   "price": 349.0,
+   "sale_price": 314.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover Ethereal Elegance With 3 White Lilies from Kech FLORA. Perfect for any occasion, these lilies bring timeless beauty and sophistication.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "A graceful and refined floral gift that embodies purity, serenity and timeless beauty.\nThis arrangement features:\n3 premium white lilies – known for their divine elegance and soft fragranceA stylish floral presentation – arranged to highlight each bloom’s natural charmPerfect for any occasion – sympathy, congratulations, birthdays, décor, or thoughtful gestures\nWhite lilies express respect, admiration and pure emotions—a simple arrangement that makes a truly powerful impression.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Same-day delivery",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_9842a9ec3f924d7a990c4b4535df04bf~mv2.webp"
+   ]
+  },
+  {
+   "slug": "sweet-hugs",
+   "name": {
+    "en": "Sweet Hugs",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "gift-baskets-hampers",
+    "flowers-teddy-bears",
+    "corporate-bulk-gifts",
+    "all-products",
+    "baby-new-arrival-gifts",
+    "marrakech",
+    "basket-arrangements",
+    "get-well",
+    "seasonal-gifts"
+   ],
+   "price": 699.0,
+   "sale_price": 629.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Send Sweet Hugs to your loved ones with our charming gift set. Sweet Hugs includes a teddy bear & Lindt chocolates, perfect for any occasion.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Make your dear one feel special - send him or her this classic gift set. A huggable Teddy Bear (15-20cm) will arrive accompanied by high-quality delicious Chocolates from Lindt and Toblerone (3 bars total). All festively packaged in a romantic gift Bag or a Box, the Sweet Hugs Gift Set will sure make hearts melt.\n- Brown Teddy Bear 20 cm;\n- 2 Lindt Chocolate Bars (100 gr each);\n- Toblerone Chocolate Bar;\n- Gift Wrapping;\n- Greeting Card.\nPLEASE NOTE gift packaging and the exact brands and types of sweets and Teddy color and type may vary depending on delivery location. The heart is used for the decoration only and may be not included into the gift depending on availability.\nWhat's in Sweet Hugs",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Corporate",
+    "New Baby",
+    "Get Well",
+    "Seasonal / Christmas"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_77714b1dda0e4721b4083c772e648d78~mv2.webp"
+   ]
+  },
+  {
+   "slug": "satin-blush-roses",
+   "name": {
+    "en": "Satin Blush Roses (satin roses)",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "box-flowers",
+    "chocolate-flower",
+    "all-products",
+    "satin-rose-collection",
+    "baby-new-arrival-gifts",
+    "birthday",
+    "same-day-delivery",
+    "get-well"
+   ],
+   "price": 600.0,
+   "sale_price": 540.0,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "A delicate arrangement of handcrafted 20 satin roses in soft blush pink and ivory tones, beautifully arranged in a sleek round box. Finished with delicate accents and elegant ribbons, this everlasting bouquet brings a romantic and sophisticated touch to any occasion. Perfect as a timeless gift for birthdays, anniversaries, celebrations, or simply to make someone feel special.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "A delicate arrangement of handcrafted 20 satin roses in soft blush pink and ivory tones, beautifully arranged in a sleek round box. Finished with delicate accents and elegant ribbons, this everlasting bouquet brings a romantic and sophisticated touch to any occasion. Perfect as a timeless gift for birthdays, anniversaries, celebrations, or simply to make someone feel special.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "New Baby",
+    "Birthday",
+    "Same-day delivery",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_976d571bded649ee938e06107faaba69~mv2.png"
+   ]
+  },
+  {
+   "slug": "fancy-assorted-nuts-in-a-wood-tray",
+   "name": {
+    "en": "Fancy Assorted Nuts in a Wood Tray",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "gift-baskets-hampers",
+    "romanticgifts",
+    "box-flowers",
+    "corporate-bulk-gifts",
+    "all-products",
+    "baby-new-arrival-gifts",
+    "flower-cake",
+    "birthday",
+    "basket-arrangements",
+    "get-well",
+    "lilies"
+   ],
+   "price": 449.0,
+   "sale_price": 404.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the perfect gift with our Fancy Assorted Nuts in a Wood Tray. Elevate any occasion with Fancy Assorted Nuts in a Wood Tray.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Elevate your gift-giving experience with our Fancy Assorted Nuts in a Wood Tray, a perfect complement to the exquisite floral arrangements at Kech FLORA. Carefully selected premium nuts are artfully arranged in a handcrafted wooden tray, combining natural beauty with gourmet indulgence. This elegant offering reflects Kech FLORA’s commitment to quality and thoughtful presentation, ideal for celebrations or as a sophisticated treat. Enhance your heartfelt gestures with this tasteful blend of nature’s finest, uniquely curated for our discerning clientele.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Corporate",
+    "New Baby",
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_c8a7b24d5d9f4676a6f27fcae888c5bc~mv2.webp"
+   ]
+  },
+  {
+   "slug": "valentine-elegance-in-red-roses-teddy",
+   "name": {
+    "en": "Valentine Elegance in Red roses  & teddy",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "flowers-chocolate-combinations",
+    "flowers-teddy-bears",
+    "roses",
+    "romanticgifts",
+    "all-products",
+    "best-sellers",
+    "marrakech",
+    "birthday",
+    "same-day-delivery",
+    "get-well"
+   ],
+   "price": 559.0,
+   "sale_price": 503.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Celebrate love with the Valentine gift set that blends romance and warmth. This arrangement speaks the language of timeless affection, combining 15 red roses, Ferrero Rocher chocolates, and a teddy to create a gift that feels heartfelt and memorable.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Celebrate love with the Valentine gift set that blends romance and warmth. This arrangement speaks the language of timeless affection, combining 15 red roses, Ferrero Rocher chocolates, and a teddy to create a gift that feels heartfelt and memorable.\n15 Stem Red Roses.\n16 Pcs Ferrero Rocher.\nTeddy .\nNote: We strive to make the bouquet exactly as pictured, but in some cases, we may need to substitute some flowers depending on market availability, time of year, and other factors. Rest assured that we will ensure your bouquet is absolutely stunning.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Birthday",
+    "Same-day delivery",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_8204f91851a4496d855cd1a8d874adc1~mv2.jpg"
+   ]
+  },
+  {
+   "slug": "lindt-lindor-assorti-chocolat-au-lait-noir-blanc-200g",
+   "name": {
+    "en": "Lindt Lindor Assorti Chocolat Au Lait Noir Blanc 200g​​​​​​​",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "flowers-chocolate-combinations",
+    "roses",
+    "bouquets",
+    "chocolate-flower",
+    "chocolat",
+    "add-to-gifts",
+    "all-products",
+    "birthday",
+    "get-well",
+    "lilies"
+   ],
+   "price": 299.0,
+   "sale_price": 269.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Lindt Lindor Assorti Chocolat Au Lait, Noir, Blanc 200g",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Lindt Lindor Assorti Chocolat Au Lait, Noir, Blanc 200g\nIndulge in the exquisite taste of Lindt Lindor Assorti Chocolat Au Lait, Noir, Blanc 200g, now available at Kech FLORA. Perfectly complementing our fresh floral arrangements, these smooth and creamy chocolate truffles offer a luxurious treat for any special occasion. Whether celebrating love, gratitude, or friendship, this assorted selection of milk, dark, and white chocolates adds an elegant touch to your heartfelt gifts. At Kech FLORA, we pride ourselves on combining the finest flowers with premium delicacies, ensuring your moments are truly unforgettable. Elevate your gifting experience with this sophisticated blend of flavors that beautifully harmonizes with our dedication to quality and care.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_7e68c04764e243c49ea67f86514305bc~mv2.webp"
+   ]
+  },
+  {
+   "slug": "24-red-roses-bouquet-with-black-wrapping",
+   "name": {
+    "en": "24 Red Roses Bouquet with Black Wrapping",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "flowers-teddy-bears",
+    "roses",
+    "romanticgifts",
+    "box-flowers",
+    "all-products",
+    "best-sellers",
+    "flower-cake",
+    "birthday",
+    "get-well"
+   ],
+   "price": 499.0,
+   "sale_price": 449.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the elegance of our 24 Red Roses Bouquet with Black Wrapping. Perfect for expressing love, this bouquet is a stunning romantic gift.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "24 Red Roses Bouquet with Black Wrapping\nA luxurious bouquet of 24 fresh red roses, beautifully arranged and wrapped in elegant black wrapping paper. The striking contrast creates a sophisticated and romantic look, making it the perfect gift to express love, passion, and devotion on any special occasion.\nNote:\nWe strive to make the bouquet exactly as pictured, but in some cases, we may need to substitute some flowers depending on market availability, time of year, and other factors. Rest assured that we will ensure your bouquet is absolutely stunning.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_b25fd5d340ca450c998d0f071b738e3f~mv2.jpg"
+   ]
+  },
+  {
+   "slug": "sweet-coffee-gift-basket",
+   "name": {
+    "en": "Sweet & Coffee Gift Basket",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "gift-baskets-hampers",
+    "romanticgifts",
+    "corporate-bulk-gifts",
+    "all-products",
+    "marrakech",
+    "basket-arrangements",
+    "same-day-delivery",
+    "seasonal-gifts"
+   ],
+   "price": 1399.0,
+   "sale_price": 1259.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover our Sweet & Coffee Gift Basket, a perfect blend of chocolates and premium coffee in a charming basket. Ideal for any occasion!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "A delightful mix Sweet & Coffee Gift Basket, carefully arranged in a charming medium basket. Perfect for birthdays, thank-you gifts, or simply to brighten someone’s day.\nComposition:\nMedium elegant basket2 boxes of chocolates1 pack of premium coffeeCrunchy wafersFresh cookies4  chocolate bars  MIXTAssorted l chocolatesFinished with a decorative ribbon\nNote: The appearance and brands of products may vary depending on availability.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Corporate",
+    "Same-day delivery",
+    "Seasonal / Christmas"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_031776175c9a41c6adcd08d36243e417~mv2.jpg"
+   ]
+  },
+  {
+   "slug": "lindt-lindor-chocolat-au-lait-200-g",
+   "name": {
+    "en": "Lindt Lindor Chocolat au Lait 200 g",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "flowers-chocolate-combinations",
+    "roses",
+    "chocolate-flower",
+    "chocolat",
+    "add-to-gifts",
+    "all-products",
+    "birthday",
+    "get-well",
+    "lilies"
+   ],
+   "price": 280.0,
+   "sale_price": 252.0,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the perfect gift at Kech FLORA with Lindt Lindor Chocolat au Lait 200 g. Indulge in smooth milk chocolate and elevate any occasion.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Complement the elegance of Kech FLORA’s exquisite floral arrangements with the indulgent Lindt Lindor Chocolat au Lait 200 g. This smooth milk chocolate with a rich, melting center makes the perfect gift to celebrate special moments or add a touch of sweetness to any occasion. At Kech FLORA, we are committed to delivering quality and thoughtful surprises, and pairing our blooms with Lindt Lindor ensures your gesture is both vibrant and delightful. Treat your loved ones to the perfect harmony of fresh flowers and gourmet chocolate, all available through our seamless service. Experience the essence of refined gifting with Kech FLORA’s exclusive selections.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_48833ef75ece47cf870240240f29cc50~mv2.webp"
+   ]
+  },
+  {
+   "slug": "12-pink-roses-in-vase",
+   "name": {
+    "en": "13 pink Roses in vase",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "roses",
+    "romanticgifts",
+    "vase-arrangements",
+    "all-products",
+    "baby-new-arrival-gifts",
+    "marrakech",
+    "same-day-delivery"
+   ],
+   "price": 399.0,
+   "sale_price": 359.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the elegance of 12 pink Roses in vase, perfect for expressing gratitude or love. Order your 12 pink Roses in vase today in Marrakech.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Express your feelings with grace through this elegant bouquet of 13 fresh pink roses in vase a symbol of gentleness, gratitude, and budding love. Perfect for a tender gesture, a heartfelt thank-you, or a subtle romantic message.\nExpress your feelings with grace through this elegant bouquet of 13 fresh pink roses — a symbol of gentleness, gratitude, and budding love. Perfect for a tender gesture, a heartfelt thank-you, or a subtle romantic message.\nEach rose is carefully selected for its freshness and delicate hue, then artfully arranged into a charming, harmonious bouquet — ideal for a romantic gift, a birthday, or simply to brighten someone’s day.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "New Baby",
+    "Same-day delivery"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_0041ce887fed4416ba88ee3b9cbe1ffe~mv2.png"
+   ]
+  },
+  {
+   "slug": "ruby-chocolate-heart",
+   "name": {
+    "en": "Ruby Chocolate Heart (satin roses)",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "romanticgifts",
+    "box-flowers",
+    "chocolat",
+    "all-products",
+    "satin-rose-collection",
+    "birthday",
+    "same-day-delivery"
+   ],
+   "price": 649.0,
+   "sale_price": 584.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "A luxurious heart-shaped arrangement of deep red satin roses surrounding a generous selection of golden Ferrero Rocher chocolates. Beautifully finished with elegant satin details, this romantic gift combines everlasting beauty with a touch of sweetness perfect for anniversaries, birthdays, Valentine’s Day, or any special occasion.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "A luxurious heart-shaped arrangement of deep red satin roses surrounding a generous selection of golden Ferrero Rocher chocolates. Beautifully finished with elegant satin details, this romantic gift combines everlasting beauty with a touch of sweetness perfect for anniversaries, birthdays, Valentine’s Day, or any special occasion.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Birthday",
+    "Same-day delivery"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_0a2e04075e88441ebfd177c3e8d17e89~mv2.jpg"
+   ]
+  },
+  {
+   "slug": "plante-de-palmier",
+   "name": {
+    "en": "PALM plant",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "plants-greenery",
+    "all-products"
+   ],
+   "price": 499.0,
+   "sale_price": null,
+   "sale_note": "",
+   "short": {
+    "en": "Discover the elegance of the PALM plant at our Marrakech Flower Shop. Enhance your space with this low-maintenance, air-purifying PALM plant.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Add an exotic and refined touch to your space with this beautiful PALM plant. With its lush foliage and graceful silhouette, it brings a fresh, natural vibe to any room. Low-maintenance and air-purifying, it creates a soothing atmosphere perfect for relaxation and style.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/a621a5_70908e80ce8e4f369f4ab98b2d216c7b~mv2.webp"
+   ]
+  },
+  {
+   "slug": "white-preserved-rose-box",
+   "name": {
+    "en": "White preserved rose box",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "flowers-teddy-bears",
+    "roses",
+    "romanticgifts",
+    "box-flowers",
+    "all-products",
+    "best-sellers",
+    "flower-cake",
+    "birthday",
+    "get-well"
+   ],
+   "price": 699.0,
+   "sale_price": 629.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover timeless elegance with our White preserved rose box. Perfect for any occasion, this White preserved rose box symbolizes love and purity.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "White Preserved Rose Box – Timeless Elegance\nA beautifully preserved white rose presented in an elegant gift box, symbolizing purity, love, and everlasting beauty.\nDetails:\nPreserved 24 white rose – designed to maintain its beauty for a long timeElegant gift box – sophisticated and ready to presentPerfect for anniversaries, birthdays, romantic surprises, weddings, and special celebrations. 🤍🌹\nNote:\nWe strive to make the bouquet exactly as pictured, but in some cases, we may need to substitute some flowers depending on market availability, time of year, and other factors. Rest assured that we will ensure your bouquet is absolutely stunning.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_cc4e07c61ff04fcf88cef2cef82b3bbf~mv2.webp"
+   ]
+  },
+  {
+   "slug": "sweet-delights-gift-basket",
+   "name": {
+    "en": "Sweet Delights Gift Basket",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "gift-baskets-hampers",
+    "romanticgifts",
+    "corporate-bulk-gifts",
+    "all-products",
+    "marrakech",
+    "basket-arrangements",
+    "same-day-delivery",
+    "seasonal-gifts"
+   ],
+   "price": 1199.0,
+   "sale_price": 1079.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the perfect Sweet Delights Gift Basket filled with premium chocolates and treats. Order your Sweet Delights Gift Basket today!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "A charming gift to satisfy every Sweet Delights Gift Basket! This basket is filled with a variety of delicious treats, making it perfect for birthdays, celebrations, or simply to share a moment of joy.\nComposition:\nMedium elegant basketRefreshing lemonade1 premium chocolate bar6 assorted mini chocolate barsSmooth chocolate pasteCrispy chocolate drageesFinished with a decorative ribbon\nNote: The appearance and brands of products may vary depending on availability.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Corporate",
+    "Same-day delivery",
+    "Seasonal / Christmas"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_b14662b7d84141c0b7d532633fb5f604~mv2.jpg"
+   ]
+  },
+  {
+   "slug": "chocobloom-bouquet",
+   "name": {
+    "en": "Choco Bloom Bouquet",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "gift-baskets-hampers",
+    "flowers-chocolate-combinations",
+    "romanticgifts",
+    "box-flowers",
+    "chocolate-flower",
+    "corporate-bulk-gifts",
+    "all-products",
+    "marrakech",
+    "birthday",
+    "same-day-delivery"
+   ],
+   "price": 649.0,
+   "sale_price": 584.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the Choco Bloom Bouquet, a stunning chocolate and floral arrangement perfect for any occasion. Order your Choco Bloom Bouquet today!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "This is a stylish Choco Bloom Bouquet presented in a black wrap with white polka dots, tied beautifully with a bold red ribbon. The bouquet features an assortment of popular chocolates including KitKat, Snickers, Mars, Twix, and more, paired with fresh red roses and delicate white baby’s breath for an elegant touch. A perfect gift combining sweetness, freshness, and charm ideal for birthdays, anniversaries, or any special celebration.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Corporate",
+    "Birthday",
+    "Same-day delivery"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_ef9efc114e134505a184e37bc76227b1~mv2.png"
+   ]
+  },
+  {
+   "slug": "ferrero-8-pieces",
+   "name": {
+    "en": "Ferrero 8 pieces",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "flowers-chocolate-combinations",
+    "bouquets",
+    "chocolat",
+    "add-to-gifts",
+    "all-products",
+    "baby-new-arrival-gifts",
+    "birthday",
+    "get-well"
+   ],
+   "price": 99.0,
+   "sale_price": 89.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Découvrez un élégant coffret renfermant les emblématiques spécialités Ferrero dorées. Cette boîte de 8 chocolats est un cadeau idéal en toute occasion. Vous pourrez toujours compter sur Ferrero Rocher pour exprimer votre affection.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Découvrez un élégant coffret renfermant les emblématiques spécialités Ferrero dorées. Cette boîte de 8 chocolats est un cadeau idéal en toute occasion. Vous pourrez toujours compter sur Ferrero Rocher pour exprimer votre affection.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "New Baby",
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_5a7de701e4be4150b3d7aa31b7a4d2d4~mv2.webp"
+   ]
+  },
+  {
+   "slug": "black-round-rose-box-heart-balloon",
+   "name": {
+    "en": "Black Round Rose Box & Heart Balloon",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "gift-baskets-hampers",
+    "roses",
+    "romanticgifts",
+    "box-flowers",
+    "all-products",
+    "marrakech",
+    "birthday",
+    "basket-arrangements",
+    "get-well",
+    "lilies"
+   ],
+   "price": 899.0,
+   "sale_price": 809.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover elegance with Kech FLORA's Black Round Rose Box & Heart Balloon. Perfect for any occasion, this Black Round Rose Box & Heart Balloon set will impress.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Celebrate your special moments with Kech FLORA’s Black Round Rose Box & Heart Balloon, a sophisticated combination that speaks volumes of elegance and affection. Expertly arranged with fresh, long-lasting roses nestled in a sleek black box, paired with a charming heart-shaped balloon, this gift sets a perfect tone for romance or appreciation. At Kech FLORA, we prioritize quality and thoughtful presentation, ensuring every detail reflects our commitment to excellence and customer satisfaction. Ideal for anniversaries, birthdays, or just because, this ensemble brings a refined touch to any occasion. Trust Kech FLORA to deliver beauty and emotion wrapped in one exquisite package.\nNB: color of the box and the balloons may differ depending on availability.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_a64ef13c1cf545e19da76140ba4e44d9~mv2.png"
+   ]
+  },
+  {
+   "slug": "sweetmomentsgiftbasket",
+   "name": {
+    "en": "Sweet Moments Gift Basket",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "gift-baskets-hampers",
+    "romanticgifts",
+    "corporate-bulk-gifts",
+    "all-products",
+    "marrakech",
+    "basket-arrangements",
+    "same-day-delivery",
+    "seasonal-gifts"
+   ],
+   "price": 1399.0,
+   "sale_price": 1259.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the Sweet Moments Gift Basket, a delightful mix of sweets and coffee, perfect for any occasion. Order your Sweet Moments Gift Basket today!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "An irresistible combination of sweets and coffee, beautifully Sweet Moments Gift Basket. Perfect for celebrations, special occasions, or as a thoughtful surprise for someone you love.\nComposition:\nLarge elegant basket\n2 boxes of assorted chocolates\nAssorted chocolates\nDelicious cookies\n3 assorted chocolate bars\n1 packs of premium coffee\nA set of fine chocolates\nDecorative ribbon finish\nNote: The appearance and brands of products may vary depending on availability.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Corporate",
+    "Same-day delivery",
+    "Seasonal / Christmas"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_48f6facc540446118976bef6e2c3dfb2~mv2.png"
+   ]
+  },
+  {
+   "slug": "giant-red-teddy-bear-140-cm",
+   "name": {
+    "en": "Giant Red Teddy Bear – 140 cm",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "flowers-teddy-bears",
+    "roses",
+    "chocolate-flower",
+    "add-to-gifts",
+    "all-products",
+    "birthday",
+    "get-well",
+    "lilies"
+   ],
+   "price": 1999.0,
+   "sale_price": 1799.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the Giant Red Teddy Bear – 140 cm at Kech FLORA, a perfect plush companion to complement our exquisite flower arrangements. Shop now!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Celebrate your special moments with the Giant Red Teddy Bear – 140 cm, available at Kech FLORA. This lovable, plush companion perfectly complements our exquisite flower arrangements, adding a warm and heartfelt touch to any gift. Crafted with care, the teddy bear is ideal for expressing love and affection on birthdays, anniversaries, or just because. At Kech FLORA, we pride ourselves on delivering not only beautiful blooms but also memorable gifts that bring joy and comfort. Enhance your thoughtful gesture today with this charming giant teddy bear, making every occasion truly unforgettable.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_cb7fc386623848bd820366b6548ad91c~mv2.jpg"
+   ]
+  },
+  {
+   "slug": "pink-lush",
+   "name": {
+    "en": "Pink Lush",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "flowers-chocolate-combinations",
+    "flowers-teddy-bears",
+    "roses",
+    "romanticgifts",
+    "box-flowers",
+    "all-products",
+    "baby-new-arrival-gifts",
+    "birthday",
+    "basket-arrangements",
+    "get-well"
+   ],
+   "price": 480.0,
+   "sale_price": 432.0,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Pink Lush Flowers:",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Pink Lush Flowers:\nThis beautiful lush 23-25 stems pink rose in a white box is made to celebrate one for every moment of life.\nNote: We strive to make the bouquet exactly as pictured, but in some cases, we may need to substitute some flowers depending on market availability, time of year, and other factors. Rest assured that we will ensure your bouquet is absolutely stunning.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "New Baby",
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_5d95cd7f7ccd46fe98712af9d7309801~mv2.jpg"
+   ]
+  },
+  {
+   "slug": "scarlet-romance",
+   "name": {
+    "en": "Scarlet Romance (satin roses)",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "roses",
+    "chocolate-flower",
+    "all-products",
+    "satin-rose-collection",
+    "birthday",
+    "same-day-delivery",
+    "get-well"
+   ],
+   "price": 529.0,
+   "sale_price": 476.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "A luxurious combination of deep red satin roses and golden Ferrero Rocher chocolates, beautifully arranged in an elegant heart-shaped gift box. Finished with a delicate butterfly detail and satin ribbon, this romantic arrangement is designed to make a lasting impression  perfect for anniversaries, birthdays, Valentine’s Day, or any special celebration.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "A luxurious combination of deep red satin roses and golden Ferrero Rocher chocolates, beautifully arranged in an elegant heart-shaped gift box. Finished with a delicate butterfly detail and satin ribbon, this romantic arrangement is designed to make a lasting impression  perfect for anniversaries, birthdays, Valentine’s Day, or any special celebration.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Birthday",
+    "Same-day delivery",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_03d84d74cb9540ad9e4bd30ca9af1d60~mv2.png"
+   ]
+  },
+  {
+   "slug": "teddy-bear-cake-combo-sweet-surprise",
+   "name": {
+    "en": "Teddy Bear & Cake Combo – Sweet Surprise",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "flowers-teddy-bears",
+    "bouquets",
+    "chocolat",
+    "all-products",
+    "marrakech",
+    "flower-cake",
+    "birthday"
+   ],
+   "price": 799.0,
+   "sale_price": 719.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the Teddy Bear & Cake Combo – Sweet Surprise, the perfect gift for any occasion. Delight loved ones with this charming Teddy Bear & Cake Combo!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Teddy Bear & Cake Combo – Sweet Surprise\nA delightful gift that perfectly blends softness and sweetness.\nThis charming combo is designed to create smiles and unforgettable moments.\nIncludes:\nSoft, cuddly teddy bear – adorable and comfortingDelicious cake – freshly prepared to sweeten any celebrationBeautiful presentation – ready to gift and enjoy\nPerfect for:\nBirthdays, anniversaries, romantic surprises, kids’ celebrations, or special occasions.\nA lovely way to say “I care” with hugs and sweetness 🧸🎂",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Birthday"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_666bb054d49a423eb5c969f21abe790f~mv2.webp"
+   ]
+  },
+  {
+   "slug": "gourmet-coffee-chocolate-basket",
+   "name": {
+    "en": "Gourmet Coffee & Chocolate Basket",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "gift-baskets-hampers",
+    "romanticgifts",
+    "corporate-bulk-gifts",
+    "all-products",
+    "marrakech",
+    "basket-arrangements",
+    "same-day-delivery",
+    "seasonal-gifts"
+   ],
+   "price": 1299.0,
+   "sale_price": 1169.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the perfect gift with our Gourmet Coffee & Chocolate Basket. Delight coffee and chocolate lovers with this exquisite Gourmet Coffee & Chocolate Basket.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "A delightful gift for every coffee and chocolate lover! This beautifully arranged basket is filled with premium treats, making it the perfect choice for birthdays, thank-you gifts, or special occasions.\nComposition: Gourmet Coffee & Chocolate Basket\nLarge elegant basket2 packs of premium coffee4 boxes of assorted chocolates (different shapes)2 fine chocolate barsDecorative ribbon finish\nNote: The appearance and brands of the products may vary depending on availability.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Corporate",
+    "Same-day delivery",
+    "Seasonal / Christmas"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_bdf4be463fe44361a6feb881a3ccd6bf~mv2.jpg"
+   ]
+  },
+  {
+   "slug": "ferrero-rocher-chocolates-16-pieces",
+   "name": {
+    "en": "Ferrero Rocher Chocolates – 16 Pieces",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "roses",
+    "chocolate-flower",
+    "chocolat",
+    "add-to-gifts",
+    "all-products",
+    "birthday",
+    "get-well",
+    "lilies"
+   ],
+   "price": 180.0,
+   "sale_price": 162.0,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Indulge in Ferrero Rocher Chocolates – 16 Pieces, a perfect gift from our Marrakech store. Savor the harmony of hazelnut and creamy chocolate.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Ferrero Rocher Chocolates – 16 Pieces\nA refined chocolate gift made for true indulgence.\nThis elegant box includes 16 Ferrero Rocher chocolates, each offering a perfect harmony of crunchy hazelnut, smooth cream filling, and rich milk chocolate.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_ad25a9a614f343edb50f1718a438eac4~mv2.png"
+   ]
+  },
+  {
+   "slug": "12-red-roses-with-1kg-chocolate-cake",
+   "name": {
+    "en": "12 Red Roses with 1kg chocolate cake",
+    "fr": "",
+    "ar": "12 وردة حمراء مع كعكة شوكولاتة وزنها 1 كجم"
+   },
+   "categories": [
+    "roses",
+    "romanticgifts",
+    "bouquets",
+    "all-products",
+    "best-sellers",
+    "flower-cake"
+   ],
+   "price": 999.0,
+   "sale_price": 899.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the perfect gift with 12 Red Roses with 1kg chocolate cake. Order now for delivery in Marrakech and surprise your loved ones!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "love and sweetness with our exquisite gift set featuring 12 red roses, symbolizing passion and romance, paired with a rich 1kg chocolate cake. The perfect combination of fresh, vibrant flowers and indulgent chocolate cake for any special occasion. Available for delivery in Marrakech, bringing joy and sweetness to your loved ones.”",
+    "fr": "",
+    "ar": "دللي نفسكِ بالحب والجمال مع مجموعة هدايانا الرائعة المكونة من ١٢ وردة حمراء، رمزًا للحب والرومانسية، مع كعكة شوكولاتة غنية وزنها كيلوغرام واحد. مزيج مثالي من الزهور النضرة والحيوية وكعكة شوكولاتة فاخرة لأي مناسبة خاصة. متوفرة للتوصيل في مراكش، لتضفي البهجة والجمال على أحبائكِ."
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/a621a5_bead49b415ae4a74ad95ec691c80fe26~mv2.png"
+   ]
+  },
+  {
+   "slug": "pure-serenity",
+   "name": {
+    "en": "Pure serenity",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "roses",
+    "vase-arrangements",
+    "all-products",
+    "marrakech",
+    "lilies"
+   ],
+   "price": 799.0,
+   "sale_price": 719.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover Pure Serenity with our elegant white flower arrangement, capturing timeless beauty and peace. Visit Pure Serenity in Marrakech today!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "A graceful arrangement of mixed white flowers, elegantly displayed in a clear vase. This bouquet captures the essence of purity, peace, and timeless beauty  perfect for any occasion that calls for elegance and calm.\nPlease note: Flower types and vase style may vary slightly depending on seasonal and stock availability.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_ceb24c05ccaf46d5b02757580c0a1cbc~mv2.png"
+   ]
+  },
+  {
+   "slug": "luxury-heart-box",
+   "name": {
+    "en": "Luxury Heart Box",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "romanticgifts",
+    "box-flowers",
+    "chocolate-flower",
+    "all-products",
+    "best-sellers",
+    "marrakech",
+    "birthday",
+    "same-day-delivery"
+   ],
+   "price": 899.0,
+   "sale_price": 809.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the Luxury Heart Box, a stunning gift filled with roses and chocolates. Perfect for any celebration. Find your Luxury Heart Box today!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "A stunning Luxury Heart Box in elegant black, tied with a rich red satin ribbon. One half is filled with velvety red roses, while the other half overflows with golden Ferrero Rocher chocolates. A perfect harmony of romance and indulgence, making it the ultimate gift for anniversaries, Valentine’s Day, or any unforgettable celebration.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Birthday",
+    "Same-day delivery"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_c7fcee724fdb4d50b3f9367bdb9cddcc~mv2.png"
+   ]
+  },
+  {
+   "slug": "premium-chocolate-nut-basket",
+   "name": {
+    "en": "Premium Chocolate & Nut Basket",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "romanticgifts",
+    "corporate-bulk-gifts",
+    "all-products",
+    "marrakech",
+    "birthday",
+    "basket-arrangements",
+    "same-day-delivery",
+    "seasonal-gifts"
+   ],
+   "price": 699.0,
+   "sale_price": 629.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover our Premium Chocolate & Nut Basket, a luxurious treat with imported chocolates and nuts. Perfect for gifting or indulgence. Visit now!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "A delightful cane basket filled with a handpicked selection of imported chocolates and crunchy nuts. Indulge in the rich flavors of Twix, Snickers, Mars, Bounty, Galaxy, and M&M’s, paired perfectly with premium almonds and cashews. A luxurious gift that blends sweetness with a healthy crunch — ideal for celebrations, gifting, or simply treating yourself.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Corporate",
+    "Birthday",
+    "Same-day delivery",
+    "Seasonal / Christmas"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_7b5cb405adb14e8a9266fa70fb84eed8~mv2.png"
+   ]
+  },
+  {
+   "slug": "luxury-chocolate-gift-basket",
+   "name": {
+    "en": "Luxury Chocolate Gift Basket",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "gift-baskets-hampers",
+    "flowers-chocolate-combinations",
+    "roses",
+    "romanticgifts",
+    "chocolat",
+    "corporate-bulk-gifts",
+    "all-products",
+    "birthday",
+    "get-well"
+   ],
+   "price": 699.0,
+   "sale_price": 629.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Explore the Luxury Chocolate Gift Basket from Fellora, gracefully presented and ready to give. Shop your Luxury Chocolate Gift Basket now.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Luxury Chocolate Gift Basket\nThe Luxury Chocolate Gift Basket is a basket of luxury chocolates put together by Fellora, a florist and gift shop in Dubai. It is presented in an elegant basket that arrives ready to give.\nNote:\nWe strive to make the bouquet exactly as pictured, but in some cases, we may need to substitute some flowers depending on market availability, time of year, and other factors. Rest assured that we will ensure your bouquet is absolutely stunning.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Corporate",
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_c55b2c272f544b5f803f1d6706328eff~mv2.jpg"
+   ]
+  },
+  {
+   "slug": "plante-kentia",
+   "name": {
+    "en": "KENTIA plant",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "plants-greenery",
+    "all-products"
+   ],
+   "price": 699.0,
+   "sale_price": null,
+   "sale_note": "",
+   "short": {
+    "en": "Discover the elegance of the KENTIA plant at our Marrakech Flower Shop. Perfect for any space, the KENTIA plant purifies air and adds style.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Bring natural elegance into your space with the Kentia, a sleek indoor plant known for its refined, tropical foliage. Easy to care for and stylish in any setting, it not only purifies the air but also creates a calm, relaxing atmosphere — perfect for home or office décor.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/a621a5_4b8a12ed3e13452ca4bd5aad1414c298~mv2.webp"
+   ]
+  },
+  {
+   "slug": "eternity-love",
+   "name": {
+    "en": "Eternity Love",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "romanticgifts",
+    "bouquets",
+    "box-flowers",
+    "chocolat",
+    "add-to-gifts",
+    "all-products",
+    "same-day-delivery"
+   ],
+   "price": 399.0,
+   "sale_price": 359.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Express your deepest emotions with our Eternity Love",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Express your deepest emotions with our Eternity Love\n, a stunning arrangement of roses tailored to your preferences. Choose the rose colors that best symbolize your feelings, and let this elegant box convey your message of love and admiration.\nBeautifully arranged , this arrangement is perfect for anniversaries, romantic celebrations, or as a surprise to say \"I love you.\" Thoughtfully crafted with attention to detail,\nThese images are an indication of the style. Best Buds will choose the best in seasonal produce. Please note flower varieties may change depending on climate and availability with growers. We have amazing growers who will always provide us the best buds in season.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Same-day delivery"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_4ea46bc7a612488bad858657fdc2e95e~mv2.jpg"
+   ]
+  },
+  {
+   "slug": "ferrero-rocher-and-fruit-basket-with-teddy-bear",
+   "name": {
+    "en": "Sweet & Cuddly Gift",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "gift-baskets-hampers",
+    "romanticgifts",
+    "box-flowers",
+    "corporate-bulk-gifts",
+    "all-products",
+    "baby-new-arrival-gifts",
+    "marrakech",
+    "birthday",
+    "same-day-delivery"
+   ],
+   "price": 999.0,
+   "sale_price": 899.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the Sweet & Cuddly Gift at our flower shop in Marrakech. Perfect for any occasion, this Sweet & Cuddly Gift combines charm and luxury.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "This charming gift set features a cuddly teddy bear paired with a beautifully arranged basket of fresh, seasonal fruits and indulgent Ferrero Rocher chocolates. The vibrant fruits bring a burst of color and freshness, while the golden-wrapped chocolates add a touch of luxury. Perfect for expressing love, care, and warm wishes on any special occasion.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Corporate",
+    "New Baby",
+    "Birthday",
+    "Same-day delivery"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_6e7ef8f2053c493a9313b332d63078cd~mv2.jpg"
+   ]
+  },
+  {
+   "slug": "heart-box-passion",
+   "name": {
+    "en": "Heart Box “Passion”",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "roses",
+    "romanticgifts",
+    "box-flowers",
+    "chocolate-flower",
+    "all-products",
+    "best-sellers",
+    "lilies"
+   ],
+   "price": 799.0,
+   "sale_price": 719.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the Heart Box “Passion” at our Marrakech Flower Shop. Featuring 20 red roses and Ferrero Rocher chocolates, it's love in a box!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "An elegant heart-shaped gift box featuring 15 stunning red roses the timeless symbol of love  paired with 16 irresistible Ferrero Rocher chocolates. A perfect harmony of floral passion and sweet indulgence, designed to express your feelings with style and sincerity.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/a621a5_aa7ad304e8114a3ea2e49252560fcaff~mv2.webp"
+   ]
+  },
+  {
+   "slug": "traditional-fruit-basket-a-fresh-thoughtful-gift",
+   "name": {
+    "en": "Fruit Basket",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "gift-baskets-hampers",
+    "bouquets",
+    "all-products",
+    "marrakech",
+    "basket-arrangements",
+    "seasonal-gifts"
+   ],
+   "price": 599.0,
+   "sale_price": 539.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "A timeless gesture of care and generosity, our Traditional 5 kilo Fruit Basket is filled with a delicious assortment of seasonal, premium-quality fruits. Beautifully arranged in a woven basket, this gift is perfect for any occasion — from thank-yous to get-well-soon wishes.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "A timeless gesture of care and generosity, our Traditional 5 kilo Fruit Basket is filled with a delicious assortment of seasonal, premium-quality fruits. Beautifully arranged in a woven basket, this gift is perfect for any occasion — from thank-yous to get-well-soon wishes.\nWhile the exact fruit selection may vary based on seasonality and availability, your basket will always reflect the same style, freshness, and value. Any substitutions will be made with equal or higher-quality items to ensure a delightful gift.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Seasonal / Christmas"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_4680b1f03ad34792b504b75dcbb9d577~mv2.jpg"
+   ]
+  },
+  {
+   "slug": "romantic-gift-set",
+   "name": {
+    "en": "Romantic Gift Set",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "flowers-teddy-bears",
+    "box-flowers",
+    "chocolate-flower",
+    "all-products",
+    "baby-new-arrival-gifts",
+    "birthday",
+    "same-day-delivery",
+    "get-well"
+   ],
+   "price": 649.0,
+   "sale_price": 584.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the Romantic Gift Set: a blend of a soft teddy bear and fresh red roses, perfect for expressing love. Visit our Flower Shop in Marrakech!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "A heartwarming gift that blends romance and sweetness in one elegant presentation.This beautiful box features a soft teddy bear nestled alongside fresh red roses, creating a perfect surprise for someone special.\nDetails:\nSoft, cuddly teddy bear adorable and comforting\nFresh red roses  a timeless symbol of love and passion\nElegant box presentation  stylish, modern, and ready to gift\nNB: they might be a color substitute depending on availability.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "New Baby",
+    "Birthday",
+    "Same-day delivery",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_4ea6dbea9902460e82e75f00f72c202a~mv2.png"
+   ]
+  },
+  {
+   "slug": "i-love-you-trio-luxury-box",
+   "name": {
+    "en": "I Love You Trio Luxury Box",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "romanticgifts",
+    "bouquets",
+    "box-flowers",
+    "chocolat",
+    "add-to-gifts",
+    "all-products",
+    "same-day-delivery"
+   ],
+   "price": 2199.0,
+   "sale_price": 1979.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Please note the box pictured is the luxury - 120 stems size.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Please note the box pictured is the luxury - 120 stems size.\nI Love You Trio Luxury Box – Personalized Roses for Every Occasion\nExpress your deepest emotions with our I Love You Trio Luxury Box, a stunning arrangement of roses tailored to your preferences. Choose the rose colors that best symbolize your feelings, and let this elegant box convey your message of love and admiration.\nBeautifully arranged in a luxurious trio-style box, this arrangement is perfect for anniversaries, romantic celebrations, or as a surprise to say \"I love you.\" Thoughtfully crafted with attention to detail, the I Love You Trio Luxury Box is a timeless expression of love and elegance.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Same-day delivery"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_66cf195c0d4848be851ccfba2359528c~mv2.avif"
+   ]
+  },
+  {
+   "slug": "12-stem-deep-red-roses-bouquet-timeless-elegance",
+   "name": {
+    "en": "12-Stem Deep Red Roses Bouquet – Timeless Elegance",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "flowers-teddy-bears",
+    "roses",
+    "romanticgifts",
+    "box-flowers",
+    "all-products",
+    "flower-cake",
+    "birthday",
+    "get-well"
+   ],
+   "price": 299.0,
+   "sale_price": 269.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the 12-Stem Deep Red Roses Bouquet – Timeless Elegance, a stunning expression of love and passion. Perfect for any special occasion.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "12-Stem Deep Red Roses Bouquet – Timeless Elegance 🌹\nA beautiful bouquet of 12 deep red roses, carefully selected for their rich color and freshness. Elegantly arranged and wrapped, it is a timeless expression of love, passion, and devotion—perfect for anniversaries, romantic surprises, or any special occasion.\nNote: We strive to make the bouquet exactly as pictured, but in some cases, we may need to substitute some flowers depending on market availability, time of year, and other factors. Rest assured that we will ensure your bouquet is absolutely stunning.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_72adacabed7d4852a3dc80784eba94c8~mv2.png"
+   ]
+  },
+  {
+   "slug": "12-red-roses-and-chocolates",
+   "name": {
+    "en": "12 Red Roses And Chocolates",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "roses",
+    "chocolate-flower",
+    "vase-arrangements",
+    "all-products",
+    "same-day-delivery"
+   ],
+   "price": 449.0,
+   "sale_price": 404.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the perfect gift with 12 Red Roses And Chocolates. Impress your loved one with 12 Red Roses And Chocolates, ideal for any special occasion.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "“Indulge your loved one with the perfect combination of 12 stunning red roses and luxurious Ferrero chocolates. Ideal for romantic gestures or special occasions, this elegant pairing of fresh roses and delectable treats is sure to impress. Order now for fast delivery and make your special moments unforgettable with this exquisite gift set.”",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Same-day delivery"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/821d88_17166285028841ba80c399e0a5da2a69~mv2.png"
+   ]
+  },
+  {
+   "slug": "20redrosescaketeddy",
+   "name": {
+    "en": "21 Red Roses Cake Teddy",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "roses",
+    "romanticgifts",
+    "bouquets",
+    "chocolate-flower",
+    "all-products",
+    "marrakech",
+    "birthday",
+    "basket-arrangements"
+   ],
+   "price": 999.0,
+   "sale_price": 899.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "20 Red Roses Cake Teddy\n\n",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "21 Red Roses Cake TeddyA romantic combo of 21 Red Roses Cake Teddy , a kg Black Forest cake, and a cute 6-inch teddy bear — the perfect gift to express love and sweetness.\nPlease note:\nImage is for illustration purposes only. Products may vary by availability and season.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Birthday"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_ab6d3bb8834f460c809f61b21ebb862d~mv2.png"
+   ]
+  },
+  {
+   "slug": "teddy-bear-surrounded-by-roses-in-a-box-a-sweet-romantic-gift",
+   "name": {
+    "en": "Teddy Bear Surrounded by Roses in a Box – A Sweet Romantic Gift",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "flowers-teddy-bears",
+    "roses",
+    "romanticgifts",
+    "box-flowers",
+    "all-products",
+    "flower-cake",
+    "birthday",
+    "get-well"
+   ],
+   "price": 699.0,
+   "sale_price": 629.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the perfect romantic gift with our Teddy Bear Surrounded by Roses in a Box – A Sweet Romantic Gift. Order now for delivery in Marrakech!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "A charming and elegant gift featuring a soft teddy bear beautifully surrounded by fresh roses in a luxury box. A perfect way to express love, affection, and tenderness on birthdays, anniversaries, or any special occasion.\nNote: We strive to make the bouquet exactly as pictured, but in some cases, we may need to substitute some flowers depending on market availability, time of year, and other factors. Rest assured that we will ensure your bouquet is absolutely stunning.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_a698d0ff50c44bd1a9ae37eb391e46d2~mv2.jpg"
+   ]
+  },
+  {
+   "slug": "hues-of-love-heart-shape-roses-box-with-chocolates-teddy",
+   "name": {
+    "en": "Hues of Love – Heart Shape Roses Box with Chocolates & Teddy",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "roses",
+    "chocolate-flower",
+    "all-products",
+    "best-sellers",
+    "birthday",
+    "get-well",
+    "lilies"
+   ],
+   "price": 999.0,
+   "sale_price": 899.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Surprise your loved one with Hues of Love – a romantic heart-shaped roses box with chocolates and a cute teddy. The perfect gift for love, anniversaries, and Valentine’s Day in Morocco. 💖🌹🧸",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Hues of Love – Heart Shape Roses Box with Chocolates & Teddy\nA romantic masterpiece designed to express love in the most beautiful way.\nHues of Love combines elegance, sweetness, and tenderness in one unforgettable gift.\nWhat’s Inside:\n35 Red & White Roses – artistically arranged in a heart-shaped box, symbolizing passion (red) and purity (white)Lindt Chocolates (200 g) – premium Swiss chocolates for a rich and indulgent treatSoft Teddy Bear – adding warmth, comfort, and a sweet emotional touch\nPerfect For:\n❤️ Anniversaries\n❤️ Valentine’s Day\n❤️ Romantic surprises\n❤️ Birthdays\n❤️ Saying “I love you” in a truly special way\nA gift that blends colors, emotions, and sweetness — Hues of Love is made to melt hearts at first sight 🌹🍫🧸",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_ab382b8d85c24b52ac69aea9668ef5be~mv2.jpg"
+   ]
+  },
+  {
+   "slug": "single-rose-with-ferrero-elegant-sweet",
+   "name": {
+    "en": "Single Rose with Ferrero – Elegant & Sweet",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "roses",
+    "romanticgifts",
+    "chocolate-flower",
+    "chocolat",
+    "all-products",
+    "baby-new-arrival-gifts",
+    "marrakech",
+    "same-day-delivery"
+   ],
+   "price": 349.0,
+   "sale_price": 314.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "A simple yet powerful way to express your feelings — this luxurious single red rose paired with Ferrero Rocher chocolates creates a timeless gift of love and appreciation.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "A simple yet powerful way to express your feelings — this luxurious single red rose paired with Ferrero Rocher chocolates creates a timeless gift of love and appreciation.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "New Baby",
+    "Same-day delivery"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_bb12551ad24e4e21891a8af4d3b3a7db~mv2.png"
+   ]
+  },
+  {
+   "slug": "healthy-drynuts-fruits",
+   "name": {
+    "en": "Healthy Drynuts & Fruits",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "chocolate-flower",
+    "corporate-bulk-gifts",
+    "all-products",
+    "marrakech",
+    "basket-arrangements",
+    "seasonal-gifts"
+   ],
+   "price": 599.0,
+   "sale_price": 539.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover our Healthy Drynuts & Fruits selection, perfect for nutritious snacking. Order Healthy Drynuts & Fruits for same-day delivery in Kathmandu!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Healthy Drynuts & FruitsThis wooden tray contains a selection of healthy dried fruits and nuts, perfect for snacking at home. A great source of essential vitamins and minerals, they make for a tasty and nutritious treat. Same-day delivery available inside Kathmandu valley.\nPremium dry fruits and nuts tray - (includes cashews, almonds, pistachio, kismis, walnuts, dried cranberry ~150g each)Dried kiwi - 125gImpressively arranged and gift wrapped",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Corporate",
+    "Seasonal / Christmas"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_be738e0b15d94e669d709639d33c0cff~mv2.jpg"
+   ]
+  },
+  {
+   "slug": "roses-and-lilies-vase",
+   "name": {
+    "en": "Vase of roses And Lilies",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "roses",
+    "romanticgifts",
+    "vase-arrangements",
+    "all-products",
+    "lilies"
+   ],
+   "price": 599.0,
+   "sale_price": 539.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Elevate any occasion with the exquisite Vase of Roses and Lilies. This stunning arrangement combines the timeless beauty of roses with the elegant charm of lilies, perfect for adding a touch of sophistication to your space. Known for our dedication to excellence.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Elevate any occasion with the exquisite Vase of Roses and Lilies. This stunning arrangement combines the timeless beauty of roses with the elegant charm of lilies, perfect for adding a touch of sophistication to your space. Known for our dedication to excellence.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_84cc806fb85243adbb2fe12eed583af6~mv2.png"
+   ]
+  },
+  {
+   "slug": "basket-with-2-5kg-fruits",
+   "name": {
+    "en": "Basket with 2,5kg fruits",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "gift-baskets-hampers",
+    "add-to-gifts",
+    "all-products",
+    "basket-arrangements",
+    "seasonal-gifts"
+   ],
+   "price": 399.0,
+   "sale_price": 359.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Seasonal / Christmas"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/821d88_e51c582dd4ec4be38dfe611c97b063c1~mv2.jpg"
+   ]
+  },
+  {
+   "slug": "cherishdearly35pinkyroses",
+   "name": {
+    "en": "Cherish Dearly 35 pinky roses",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "roses",
+    "romanticgifts",
+    "box-flowers",
+    "all-products",
+    "best-sellers",
+    "baby-new-arrival-gifts",
+    "same-day-delivery"
+   ],
+   "price": 699.0,
+   "sale_price": 629.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the Cherish Dearly 35 pinky roses, a stunning bouquet perfect for expressing love. Order Cherish Dearly 35 pinky roses today!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Introducing the Cherish Dearly 35 pinky roses - a stunning bouquet that will truly capture your heart. This exquisite arrangement features 35 beautiful roses in a delicate and feminine color palette, making it the perfect gift to express your love and appreciation. Each rose is carefully selected for its lush, full blooms and vibrant color, creating a truly breathtaking display. Whether you're celebrating an anniversary, Valentine's Day, or simply want to show someone special how much they mean to you.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "New Baby",
+    "Same-day delivery"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_98230efcb45b456b86bd3b127a22f078~mv2.png"
+   ]
+  },
+  {
+   "slug": "boite-chocolats-250-g",
+   "name": {
+    "en": "Boite chocolats  250 G",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "romanticgifts",
+    "chocolate-flower",
+    "chocolat",
+    "corporate-bulk-gifts",
+    "all-products",
+    "marrakech",
+    "birthday",
+    "get-well"
+   ],
+   "price": 499.0,
+   "sale_price": 449.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Indulge in a sweet escape with Boite chocolats 250 G. Discover 20 assorted chocolates & almond delights. Visit us in Marrakech for Boite chocolats 250 G.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Soyez assurés d'un grand moment de gourmandise avec cette boîte de 20 chocolats assortis Boite chocolats 250 Get d'amandes enrobées de chocolat,",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Corporate",
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_c043006adfea458196f7b4c44e0c6bcf~mv2.jpg"
+   ]
+  },
+  {
+   "slug": "multicolored-100-roses-in-basket",
+   "name": {
+    "en": "Multicolored 100 Roses in Basket",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "gift-baskets-hampers",
+    "roses",
+    "box-flowers",
+    "all-products",
+    "flower-cake",
+    "birthday",
+    "get-well"
+   ],
+   "price": 1399.0,
+   "sale_price": 1259.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Multicolored 100 Roses in Basket – A Vibrant Celebration of Beauty and Joy",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Multicolored 100 Roses in Basket – A Vibrant Celebration of Beauty and Joy\nThe Multicolored Roses in Basket is a breathtaking floral arrangement that brings together the rich symbolism and beauty of red, yellow, white, orange, and pink roses. Presented in a charming wicker basket, this colorful bouquet radiates warmth, love, and happiness, making it a perfect gift for any special occasion.\nThe roses are beautifully arranged in a rustic basket, giving the gift a charming and timeless appeal. The blend of vibrant hues creates a lively and joyful basket that brightens any space. deal for birthdays, anniversaries, congratulations, or as a heartfelt gesture of appreciation.\nNote:\nWe strive to make the bouquet exactly as pictured, but in some cases, we may need to substitute some flowers depending on market availability, time of year, and other factors. Rest assured that we will ensure your bouquet is absolutely stunning.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_d69cc9f5204f4e66a0366f20fc299baf~mv2.webp"
+   ]
+  },
+  {
+   "slug": "with-all-our-sympathy-lily-arrangement",
+   "name": {
+    "en": "Lilies arrangment",
+    "fr": "",
+    "ar": "مع كل تعازينا، ترتيبات ليلي"
+   },
+   "categories": [
+    "roses",
+    "romanticgifts",
+    "vase-arrangements",
+    "all-products",
+    "lilies"
+   ],
+   "price": 799.0,
+   "sale_price": 719.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "With All Our Sympathy Lily Arrangement",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "With All Our Sympathy Lily Arrangement\nThis arrangement is an elegant tribute to a beautiful life. Designed with white lilies, white roses, and fragrant eucalyptus, this arrangement will bring comfort to those who have lost their loved one.",
+    "fr": "",
+    "ar": "باقة زنابق \"مع كل تعاطفنا\"\nهذه الباقة تُجسّد حياةً جميلةً بجمالها. صُممت هذه الباقة بزنابق بيضاء وورود بيضاء وأوكالبتوس عطري، لتمنح من فقدوا أحباءهم الراحة والسكينة."
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/a621a5_d324c0b515af4608b5b3a73f5cb995b5~mv2.webp"
+   ]
+  },
+  {
+   "slug": "peluche-stitch-60-cm-felpa-lilo-stitch-color",
+   "name": {
+    "en": "Peluche Stitch 60 Cm Felpa Lilo & Stitch Color",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "flowers-teddy-bears",
+    "roses",
+    "chocolate-flower",
+    "all-products",
+    "birthday",
+    "get-well",
+    "lilies"
+   ],
+   "price": 999.0,
+   "sale_price": 899.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the Peluche Stitch 60 Cm Felpa Lilo & Stitch Color at Kech FLORA. Perfectly paired with floral gifts, this plush adds charm and joy.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Add a touch of playful charm to your floral gifts with the Peluche Stitch 60 Cm Felpa Lilo & Stitch Color, available at Kech FLORA. This soft, vibrant plush character perfectly complements our fresh flower arrangements, making any occasion more memorable. Crafted with high-quality materials, it embodies the warmth and care that Kech FLORA values in every product and service. Whether for birthdays, anniversaries, or special moments, this delightful plush adds an extra layer of joy to your thoughtful gift. Experience the perfect blend of nature’s beauty and heartfelt affection with Kech FLORA.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_1300a89f612f4b86a8d1b981b47cc95f~mv2.webp"
+   ]
+  },
+  {
+   "slug": "white-and-red-roses-box-with-numbers",
+   "name": {
+    "en": "White and Red Roses Box with Numbers",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "gift-baskets-hampers",
+    "roses",
+    "box-flowers",
+    "all-products",
+    "flower-cake",
+    "birthday",
+    "get-well"
+   ],
+   "price": 1199.0,
+   "sale_price": 1079.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the elegance of our White and Red Roses Box with Numbers. Personalize your gift with initials or numbers for a unique floral experience.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "CREATE YOUR BESPOKE ROSES INITIAL BOX\nPersonalize your gift by specifying the initials or numbers you desire for your Bespoke Roses Initial Box during checkout.\nTo ensure we craft the exact initial or number you have in mind, follow these simple steps:\nAdd the Bespoke Roses Initial Box to your shopping cart.Proceed to your shopping cart.In the “PERSONAL MESSAGE” field (before or after your message to the recipient), please type the initials or number you would like us to create.\nWith your precise input, we'll create a stunning arrangement that embodies your chosen initials or numbers, adding a meaningful touch to your gift.\nWhite and Red Roses Box with Numbers: A Personalized Floral Gift for Every Occasion\nDiscover the elegance of our White and Red Roses Box with Numbers, a stunning combination of passion and purity designed to elevate your gifting experience. Perfect for birthdays, anniversaries, or any special occasion, this beautiful arrangement blends fresh red and white roses, symbolizing love and purity in the most exquisite way.\nEach rose is handpicked for its vibrant color and freshness, creating a striking contrast that’s visually captivating. The addition of personalized numbers — whether for a milestone age, anniversary date, or meaningful figure — adds a sentimental touch, making this floral box truly unique.\nNote:\nWe strive to make the bouquet exactly as pictured, but in some cases, we may need to substitute some flowers depending on market availability, time of year, and other factors. Rest assured that we will ensure your bouquet is absolutely stunning.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_8e168ace916a441d856455735f861247~mv2.webp"
+   ]
+  },
+  {
+   "slug": "red-roses-raffaello-chocolate-heart-box",
+   "name": {
+    "en": "RAFFAELLO CHOCOLATE HEART BOX",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "romanticgifts",
+    "box-flowers",
+    "all-products",
+    "best-sellers",
+    "marrakech",
+    "birthday",
+    "same-day-delivery"
+   ],
+   "price": 799.0,
+   "sale_price": 719.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the RAFFAELLO CHOCOLATE HEART BOX, a romantic gift with red roses and Ferrero Raffaello chocolates. Perfect for expressing love and appreciation.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "heart shaped red gift box, elegantly divided into two sections: one half filled with luscious red roses arranged tightly together, and the other half brimming with individually wrapped Ferrero Raffaello coconut chocolates. The combination of fresh blooms and premium sweets creates a romantic and luxurious gift perfect for expressing love and appreciation.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Birthday",
+    "Same-day delivery"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_0c3f3f5fc32c47348c5acc4234f34838~mv2.jpg"
+   ]
+  },
+  {
+   "slug": "heart-of-roses-chocolate-delight",
+   "name": {
+    "en": "Heart of Roses & Chocolate Delight",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "flowers-chocolate-combinations",
+    "box-flowers",
+    "chocolate-flower",
+    "all-products",
+    "marrakech",
+    "birthday",
+    "same-day-delivery"
+   ],
+   "price": 899.0,
+   "sale_price": 809.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the Heart of Roses & Chocolate Delight, a romantic gift blending pink roses and Ferrero Rocher chocolates. Order Heart of Roses & Chocolate Delight now!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "A romantic Heart of Roses & Chocolate Delightarranged with half fresh pink roses and half Ferrero Rocher chocolates. Perfect for expressing love, celebrating special moments, or gifting someone dear with both sweetness and elegance.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Birthday",
+    "Same-day delivery"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_834d44bba18e49dbb957dc6d85197cf4~mv2.png"
+   ]
+  },
+  {
+   "slug": "pink-and-white-roses-initial-flower-box",
+   "name": {
+    "en": "Pink and White Roses Initial Flower Box",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "gift-baskets-hampers",
+    "roses",
+    "box-flowers",
+    "all-products",
+    "flower-cake",
+    "birthday",
+    "get-well"
+   ],
+   "price": 799.0,
+   "sale_price": 719.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the elegance of our Pink and White Roses Initial Flower Box. Perfect for any occasion, this Pink and White Roses Initial Flower Box adds a touch of grace.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "CREATE YOUR BESPOKE ROSES INITIAL BOX\nPersonalize your gift by specifying the initials or numbers you desire for your Bespoke Roses Initial Box during checkout.\nTo ensure we craft the exact initial or number you have in mind, follow these simple steps:\nAdd the Bespoke Roses Initial Box to your shopping cart.Proceed to your shopping cart.In the “PERSONAL MESSAGE” field (before or after your message to the recipient), please type the initials or number you would like us to create.\nWith your precise input, we'll create a stunning arrangement that embodies your chosen initials or numbers, adding a meaningful touch to your gift.\nNote:\nWe strive to make the bouquet exactly as pictured, but in some cases, we may need to substitute some flowers depending on market availability, time of year, and other factors. Rest assured that we will ensure your bouquet is absolutely stunning.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_2c0454b0ea864d18b4fe1ee833f13353~mv2.webp"
+   ]
+  },
+  {
+   "slug": "serenity-and-bliss",
+   "name": {
+    "en": "Serenity and Bliss",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "roses",
+    "romanticgifts",
+    "vase-arrangements",
+    "all-products",
+    "lilies"
+   ],
+   "price": 799.0,
+   "sale_price": 719.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "A simple way to express you love without saying anything, this arrangement is sure to do the trick. The white and pinks of this bouquet are exquisite, without being overstated. The roses and lilies complement each other, surrounded by other pastel accents in a classic ginger vase. The Serenity and Bliss bouquet is great for any occasion whether you're celebrating a birthday, anniversary or just because.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "A simple way to express you love without saying anything, this arrangement is sure to do the trick. The white and pinks of this bouquet are exquisite, without being overstated. The roses and lilies complement each other, surrounded by other pastel accents in a classic ginger vase. The Serenity and Bliss bouquet is great for any occasion whether you're celebrating a birthday, anniversary or just because.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/a621a5_ebe23684625149b8bba9719dbd1b040b~mv2.webp"
+   ]
+  },
+  {
+   "slug": "elegant-whisper-box",
+   "name": {
+    "en": "Elegant Whisper Box",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "roses",
+    "romanticgifts",
+    "all-products",
+    "baby-new-arrival-gifts",
+    "marrakech",
+    "basket-arrangements",
+    "same-day-delivery"
+   ],
+   "price": 559.0,
+   "sale_price": 503.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the Elegant Whisper Box, a chic floral purse with creamy white roses and chrysanthemums. Perfect for refined gifts or heartfelt condolences.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "A sophisticated floral arrangement that exudes elegance and purity. This modern black handbag-style box is filled with a stunning mix of creamy white roses and chrysanthemums, all artfully arranged to resemble a chic floral purse. Perfect for expressing condolences, celebrating milestones, or offering a graceful, minimalist gift for any refined occasion.\nTO BE NOTED: color of the bag may differ based on the available.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "New Baby",
+    "Same-day delivery"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_c250e5b00d1047fda6ace01b741e6137~mv2.png"
+   ]
+  },
+  {
+   "slug": "premium-fruit-basket",
+   "name": {
+    "en": "Premium Fruit Basket",
+    "fr": "",
+    "ar": "سلة فواكه مميزة"
+   },
+   "categories": [
+    "gift-baskets-hampers",
+    "romanticgifts",
+    "bouquets",
+    "all-products",
+    "seasonal-gifts"
+   ],
+   "price": 599.0,
+   "sale_price": 539.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover our Premium Fruit Basket, a luxurious selection of fresh fruits perfect for any occasion. Order your Premium Fruit Basket today!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Premium Fruit Basket\nOffrez un panier de fruits haut de gamme, soigneusement sélectionnés : pommes croquantes, raisins juteux, ananas exotique, oranges rafraîchissantes et baies savoureuses. Présenté dans un élégant panier, c'est le cadeau idéal pour toutes les occasions.",
+    "fr": "",
+    "ar": "سلة فواكه فاخرة - نضارة وأناقة\nأهدي سلة من فواكه فاخرة مختارة بعناية: تفاح مقرمش، عنب غني، أناناس فاخر، برتقال منعش، وتوت لذيذ. مقدمة في سلة أنيقة، إنها الهدية المثالية لأي مناسبة. 🍎🍍🍇"
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Seasonal / Christmas"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/a621a5_e52dd49f95f44e97910f44a383103f29~mv2.webp"
+   ]
+  },
+  {
+   "slug": "10-red-roses-with-teddy",
+   "name": {
+    "en": "9 Red Roses with Teddy",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "flowers-teddy-bears",
+    "romanticgifts",
+    "all-products",
+    "best-sellers",
+    "marrakech",
+    "birthday"
+   ],
+   "price": 499.0,
+   "sale_price": 449.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the perfect gift with 10 Red Roses with Teddy. Express love and affection with 10 Red Roses with Teddy, ideal for any occasion.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "9 Red Roses with Teddy\nSend this charming combo of 10 Red Roses with Teddy , beautifully arranged and paired with a soft 15-inch teddy bear. The deep red roses symbolize love and passion, while the teddy bear adds a warm, affectionate touch, making it a perfect gift to express heartfelt emotions on any special occasion — from birthdays to romantic surprises in Marrakech, Morocco.\nProduct Details:• 10 Fresh Red Roses• Premium Wrapping Paper• 15-Inch Teddy Bear (Approx.)\nPlease note: The image is for illustration purposes only. Product brands, colors, and packaging may vary depending on availability and season.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Birthday"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_518a956ea11d4fe7aaa5788e588cbdaf~mv2.png"
+   ]
+  },
+  {
+   "slug": "chrysanthemum-bouquet",
+   "name": {
+    "en": "Chrysanthemum Bouquet",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "roses",
+    "chocolate-flower",
+    "all-products",
+    "baby-new-arrival-gifts",
+    "birthday",
+    "get-well",
+    "lilies"
+   ],
+   "price": 399.0,
+   "sale_price": 359.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the elegance of our Chrysanthemum Bouquet, perfect for any occasion. Enjoy vibrant blooms and lasting freshness with our Chrysanthemum Bouquet.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "A beautiful bouquet that symbolizes joy, longevity, and sincerity.\nThis elegant arrangement features fresh chrysanthemums, known for their rich texture, vibrant blooms, and long-lasting freshness.\nDetails:\nPremium fresh chrysanthemums – full, lively, and naturally beautifulElegant bouquet style – carefully arranged for a balanced, refined lookLong-lasting flowers – perfect for enjoying beauty day after day\nPerfect for:\nBirthdays, congratulations, thank-you gifts, home décor, or expressing warm wishes with grace and simplicity.\nA timeless bouquet that brings freshness and positive energy to any occasion 🌼",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "New Baby",
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_33939b28e7184d208cb666f086ba4efb~mv2.jpg"
+   ]
+  },
+  {
+   "slug": "white-and-pink-roses-box",
+   "name": {
+    "en": "White and Pink Roses Box",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "gift-baskets-hampers",
+    "roses",
+    "box-flowers",
+    "all-products",
+    "flower-cake",
+    "birthday",
+    "get-well"
+   ],
+   "price": 999.0,
+   "sale_price": 899.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the elegance of the White and Pink Roses Box, a perfect blend of beauty and romance. Order your White and Pink Roses Box today!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "White and Pink Roses Box - A Perfect Blend of Elegance and Romance\nThe White and Pink Roses Box is a beautiful floral arrangement that combines the timeless elegance of white roses with the soft, romantic charm of pink roses. This exquisite mix symbolizes purity, love, and admiration, making it a perfect gift for any special occasion. Whether you're celebrating a birthday, anniversary, Mother’s Day, or simply sending a gesture of affection, this stunning box of roses is sure to impress.\nThe white roses in this arrangement symbolize purity, innocence, and new beginnings, while the pink roses express admiration, grace, and appreciation. Together, they create a stunning and harmonious box that conveys a deep sense of love and respect. The elegant box design ensures a sophisticated and modern touch to this classic floral gift.\nShow your loved ones how much you care with the elegant and beautiful White and Pink Roses Box. This stunning arrangement is a timeless gift that will brighten any occasion and leave a lasting impression on the recipient.\nNote:\nWe strive to make the bouquet exactly as pictured, but in some cases, we may need to substitute some flowers depending on market availability, time of year, and other factors. Rest assured that we will ensure your bouquet is absolutely stunning.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_527fdfadbe94482a8baee8d39f3363e2~mv2.webp"
+   ]
+  },
+  {
+   "slug": "red-and-white-roses-box",
+   "name": {
+    "en": "Red and White Roses Box",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "gift-baskets-hampers",
+    "roses",
+    "box-flowers",
+    "all-products",
+    "flower-cake",
+    "birthday",
+    "get-well"
+   ],
+   "price": 599.0,
+   "sale_price": 539.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the elegance of our Red and White Roses Box, a perfect blend of passion and purity. Ideal for any occasion, order your Red and White Roses Box today!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Red and White Roses Box | A Perfect Blend of Passion and Purity\nThe Red and White Roses Box is a timeless and elegant floral arrangement, perfect for any occasion where love, admiration, and grace are to be celebrated. This exquisite box showcases the classic beauty of both red and white roses, creating a harmonious and sophisticated display.\nThis Red and White Roses Box is perfect for anniversaries, weddings, Valentine's Day or as a heartfelt gift for any special moment. Whether you're expressing your love, appreciation, or admiration, this arrangement speaks volumes with its timeless beauty.\nNote:\nWe strive to make the bouquet exactly as pictured, but in some cases, we may need to substitute some flowers depending on market availability, time of year, and other factors. Rest assured that we will ensure your bouquet is absolutely stunning.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Birthday",
+    "Get Well"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_d8ff416d6e3e4e6d905848b0447ff0c6~mv2.webp"
+   ]
+  },
+  {
+   "slug": "golden-bloom-delight",
+   "name": {
+    "en": "Golden Bloom Delight",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "box-flowers",
+    "chocolate-flower",
+    "all-products",
+    "baby-new-arrival-gifts",
+    "marrakech",
+    "birthday",
+    "same-day-delivery"
+   ],
+   "price": 699.0,
+   "sale_price": 629.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the exquisite Golden Bloom Delight at our Marrakech Flower Shop. Perfect for special occasions, this Golden Bloom Delight is a luxurious gift.",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "This is a luxurious round pink gift box filled with a delightful mix of fresh blooms and chocolates. Inside, elegant cream and soft coral roses are beautifully arranged alongside Ferrero Rocher chocolates wrapped in signature golden foil. Sprigs of delicate white baby’s breath add a romantic and refined touch, making this arrangement perfect for expressing love, appreciation, or celebrating special occasions.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "New Baby",
+    "Birthday",
+    "Same-day delivery"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_bb1964a41eeb43bb811c65b8a4c02199~mv2.png"
+   ]
+  },
+  {
+   "slug": "bouquet-of-25-red-roses",
+   "name": {
+    "en": "Bouquet of 25 red roses",
+    "fr": "",
+    "ar": ""
+   },
+   "categories": [
+    "roses",
+    "romanticgifts",
+    "all-products",
+    "best-sellers",
+    "marrakech",
+    "birthday",
+    "same-day-delivery"
+   ],
+   "price": 499.0,
+   "sale_price": 449.1,
+   "sale_note": "automatic store-wide discount (\"Autumn offer\", -10%) at crawl time",
+   "short": {
+    "en": "Discover the elegance of our Bouquet of 25 Red Roses, crafted by Kech FLORA in Marrakech. Perfect for love and gratitude. Shop our Bouquet of 25 Red Roses now!",
+    "fr": "",
+    "ar": ""
+   },
+   "description": {
+    "en": "Discover the timeless elegance of our Bouquet of 25 Red Roses, meticulously curated by Kech FLORA. Each vibrant bloom is a testament to our commitment to quality and beauty, perfect for expressing love, admiration, or heartfelt gratitude.\nOur professional florists ensure that every arrangement captures the essence of the occasion, adding a touch of sophistication to any setting. Trust Kech FLORA for exquisite floral creations that symbolize your most cherished moments.",
+    "fr": "",
+    "ar": ""
+   },
+   "variants": [],
+   "occasions": [
+    "Love & Romance",
+    "Birthday",
+    "Same-day delivery"
+   ],
+   "ribbon": "",
+   "images": [],
+   "remote_images": [
+    "https://static.wixstatic.com/media/af5644_3a20737c0d0c419d9b993f5576580f22~mv2.jpg"
+   ]
+  }
+ ],
+ "banners": [
+  {
+   "file": "",
+   "remote_image": "https://static.wixstatic.com/media/af5644_69647d6265d0447fbdfd1a75737fd805~mv2.png",
+   "alt": "Homepage hero / social share image",
+   "name": "hero-home"
+  },
+  {
+   "file": "",
+   "remote_image": "https://static.wixstatic.com/media/af5644_2816fec753e0409b8531420e74c8cf55~mv2.png",
+   "alt": "Homepage promo graphic (\"Design sans titre 2\")",
+   "name": "home-promo"
+  },
+  {
+   "file": "",
+   "remote_image": "https://static.wixstatic.com/media/9cef8832c4d64de79c7ee1b04e2d80d7.jpg",
+   "alt": "Homepage parallax background \"Christmas Gifts Arrangement\" (looks like a Wix stock image, check licence)",
+   "name": "home-parallax-christmas"
+  }
+ ],
+ "occasions": [
+  "Anniversary",
+  "Birthday",
+  "Corporate",
+  "Get Well",
+  "Love & Romance",
+  "New Baby",
+  "Same-day delivery",
+  "Seasonal / Christmas",
+  "Thank you",
+  "Weddings & Events"
+ ],
+ "reference": {
+  "delivery": "🚚 Shipping & Delivery Policy | Kech FLORA\nShipping & Delivery Policy – Kech Flora\nLast Updated: November 2026\nAt Kech Flora, we are committed to making every flower and gift delivery a beautiful and memorable experience. Our online store allows customers from anywhere in the world to order flowers and gifts for their loved ones, with local delivery exclusively in Marrakech, Morocco.\nPlease read our Shipping & Delivery Policy carefully before placing your order.\n1. Delivery Locations\nKech Flora currently provides flower and gift delivery exclusively within Marrakech, Morocco.\nYou can place an order from any country in the world, including France, the United Kingdom, the United States, Canada, Germany, Spain, and other international destinations.\nHowever, please note:\nOrders can be placed online from anywhere in the world.\nAll deliveries are made exclusively within Marrakech, Morocco.\nWe do not currently offer delivery to other Moroccan cities.\nWe do not provide international shipping or delivery outside Marrakech.\nWhen placing your order, please ensure that the recipient's delivery address is located within our service area.\n2. Delivery Hours\nOur delivery service operates every day.\nDelivery Schedule:\nDays: Monday to Sunday.\nDelivery hours: 10:00 AM – 9:00 PM.\nSame-day delivery: Available for eligible orders placed before 3:00 PM.\nSame-day delivery depends on product availability, order confirmation, and delivery arrangements.\nOrders placed after 3:00 PM may be scheduled for the next available delivery day.\n3. Order Processing & Confirmation\nOnce you place your order through our website, our team will review the order details and begin preparing your flowers or gifts.\nAn order is considered confirmed once payment has been successfully received and the order has been accepted by our team.\nFor certain special arrangements or large orders, additional preparation time may be required.\nIf we need further information about your order or delivery address, our customer support team may contact you through WhatsApp, email, or phone.\n4. Delivery Address & Recipient Information\nCustomers are responsible for providing accurate and complete delivery information.\nPlease ensure that your order includes:\nRecipient's full name.\nComplete delivery address in Marrakech.\nRecipient's contact phone number.\nAny additional delivery instructions, if necessary.\nKech Flora cannot guarantee successful delivery if the address or recipient information provided is incorrect or incomplete.\nIf you need to modify your delivery details, please contact us as soon as possible.\n5. Delivery Attempts & Recipient Availability\nWe recommend ensuring that the recipient is available to receive the delivery at the requested address.\nIf the recipient is unavailable, our team will make reasonable efforts to contact the recipient and arrange an appropriate solution.\nAdditional delivery arrangements may be subject to availability and possible additional charges.\n6. Flower Freshness & Product Presentation\nAt Kech Flora, we take special care in preparing and presenting every bouquet and gift.\nFlowers are seasonal and naturally vary in appearance. Therefore, slight differences in flower shades, wrapping, or decorative details may occur depending on availability.\nIf a particular flower or product is unavailable, we may contact you to discuss a suitable alternative of similar quality and value.\nOur goal is to ensure that every order maintains the beauty, quality, and overall presentation expected from Kech Flora.\n7. Delivery Delays\nAlthough we make every effort to deliver orders within the expected timeframe, occasional delays may occur due to circumstances beyond our control, including:\nTraffic conditions in Marrakech.\nWeather conditions.\nIncorrect or incomplete delivery information.\nUnexpected operational or logistical circumstances.\nSpecial occasions and periods of high demand.\nIf a significant delay occurs, our team will make reasonable efforts to inform the customer.\n8. Delivery Fees\nDelivery fees, if applicable, are displayed during the checkout process before payment confirmation.\nAny additional delivery charges resulting from changes to the original delivery address or special delivery arrangements will be communicated to the customer in advance.\n9. Order Tracking & Customer Support\nIf you have questions about your order, delivery status, or delivery arrangements, our customer support team will be happy to assist you.\nYou can contact us through:\nWhatsApp: +212 661 849 147\nEmail:\ncontact@kechflora.com\nWebsite:\nhttps://www.kechflora.com/\n10. Important Information\nBy placing an order with Kech Flora, you acknowledge and agree to the following:\nCustomers can order from anywhere in the world.\nDelivery is available exclusively in Marrakech, Morocco.\nAll delivery addresses must be within our service area.\nSame-day delivery is subject to the stated conditions and product availability.\nAccurate recipient and delivery information must be provided.\n11. Contact Us\nFor any questions regarding our Shipping & Delivery Policy, please contact our team.\nKech Flora\nMarrakech, Morocco\nEmail:\ncontact@kechflora.com\nWhatsApp: +212 661 849 147\nWebsite:\nhttps://www.kechflora.com/\nKech Flora – Order Worldwide, Deliver Locally in Marrakech.",
+  "delivery_faq": "FAQ\n1. Can I get same-day flower delivery in Marrakech?\nYes. Kech Flora offers same-day flower delivery in Marrakech when the order is placed before the applicable cut-off time and the selected flowers are available.\n2. What time should I order for same-day flower delivery?\nFor the best chance of same-day delivery, we recommend placing your order before 17:00. Availability may depend on the product, delivery address and daily schedule.\n3. Can I order flowers online for delivery today in Marrakech?\nYes. You can choose your flowers online and provide the recipient's delivery details. For urgent orders, contact Kech Flora to confirm same-day availability.\n4. Can I send same-day flowers to a hotel or riad in Marrakech?\nYes, delivery to many hotels and riads in Marrakech may be possible. Please provide the recipient's name, hotel or riad name, address and phone number.\n5. Can I order flowers for someone in Marrakech from another country?\nYes. You can order flowers online from outside Morocco and have them delivered to someone in Marrakech. This is a convenient option for birthdays, anniversaries and romantic surprises.\n6. What flowers can I send for same-day delivery?\nDepending on availability, you can choose from roses, mixed bouquets, luxury floral arrangements and flower-and-gift combinations. Red roses are particularly popular for romantic occasions.\n7. Can I send birthday flowers on the same day?\nYes. Same-day birthday flower delivery can be arranged in Marrakech when the order meets the delivery conditions. You can also include a personalized birthday message.\n8. Can I send anniversary flowers today?\nYes. Anniversary bouquets, including romantic rose arrangements, can be available for same-day delivery depending on stock and delivery conditions.\n9. Can I add chocolates or another gift to my flowers?\nYes. Kech Flora offers same-day flower delivery in Marrakech when the order is placed before the applicable cut-off time and the selected flowers are available.\n10. Can I add a personal message to my flower delivery?\nYes. You can include a personalized message with your order to make your birthday, anniversary or romantic flower delivery more meaningful.\n11. What information is needed for flower delivery in Marrakech?\nYou should provide the recipient's full name, phone number and complete delivery address. For hotels or riads, include the property name and any useful delivery instructions.\n12. What if I have a problem with my delivery address or payment?\nIf you have an issue with your address or payment, contact Kech Flora through WhatsApp at +212 661 849 147 for assistance.\n13. Can I request a specific delivery time?\nYou can communicate your preferred delivery time when placing your order. Specific delivery times depend on the day's delivery schedule and availability.\n14. Does Kech Flora deliver flowers throughout Marrakech?\nKech Flora provides flower and gift delivery in Marrakech. For a specific address or urgent order, contact the team to confirm delivery availability.\n15. How can I contact Kech Flora for an urgent flower delivery?\nFor urgent orders or questions about same-day delivery, contact Kech Flora through WhatsApp at +212 661 849 147 or visit\nhttps://www.kechflora.com/\n.\n16. How much does same-day flower delivery in Marrakech cost?\nThe total price depends on the flower arrangement, gift selected and delivery details. You can check the current price of each product directly on the Kech Flora online store.\n17. Can I send luxury flowers for same-day delivery in Marrakech?\nYes. Luxury flower arrangements may be available for same-day delivery depending on the selected product and current availability. For special requests, contact Kech Flora before ordering.\n18. Can I send red roses to Marrakech today?\nYes. Red roses are one of the most popular choices for same-day delivery. Availability depends on the bouquet selected and the time of your order.\n19. Can I send flowers as a surprise in Marrakech?\nYes. Flower delivery is a popular way to organize a surprise for a birthday, anniversary, romantic occasion or special celebration.\n20. Can I send flowers to my partner in Marrakech?\nYes. Kech Flora offers romantic bouquets and rose arrangements that can be delivered to your partner in Marrakech, depending on availability and delivery conditions.\n21. Can I order flowers for a birthday at the last minute?\nLast-minute birthday flower delivery may be possible depending on the order time, product availability and delivery location. Contact Kech Flora as soon as possible for urgent requests.\n22. Can I send flowers to a Marrakech restaurant?\nDelivery to a restaurant may be possible depending on the location and the restaurant's delivery arrangements. Provide the complete address and recipient information when placing your order.\n23. Can I send flowers to a workplace in Marrakech?\nYes. Flowers may be delivered to offices and workplaces in Marrakech. Make sure to provide the company name, recipient's name, address and phone number.\n24. Can I order a flower bouquet for a special surprise today?\nYes. You can choose a suitable bouquet or gift from the Kech Flora collection and request same-day delivery when available.\n25. Are same-day flowers available every day in Marrakech?\nKech Flora provides deliveries every day, subject to product availability, delivery conditions and the daily delivery schedule.\n26. Can I send flowers to someone visiting Marrakech?\nYes. You can arrange delivery to a hotel, riad or other accommodation in Marrakech. Providing accurate booking and contact information helps facilitate delivery.\n27. Can I send flowers anonymously in Marrakech?\nYou can include a personal message with your order. If you have a special request about the sender information, contact Kech Flora before placing the order to discuss the available options.\n28. Can I order flowers and gifts together for same-day delivery?\nYes. You can choose a suitable bouquet or gift from the Kech Flora collection and request same-day delivery when available.\n29. What happens if the recipient is not available when the flowers arrive?\nIf the recipient cannot be reached, the delivery team may contact the provided phone number to help arrange the delivery. Providing an active recipient phone number is important.\n30. Can I order same-day flowers for Valentine's Day in Marrakech?\nYes. Valentine's Day is one of the most popular occasions for flower delivery in Marrakech. Because demand can be high, ordering as early as possible is recommended.\n31. Can I order same-day flowers for Mother's Day in Marrakech?\nYes. Flowers can be a thoughtful Mother's Day gift. Availability and same-day delivery depend on the order time and product availability.\n32. Can I order flowers for International Women's Day in Marrakech?\nYes. Flower bouquets and gift arrangements can be ordered for International Women's Day. During busy periods, early ordering is recommended.\n33. Can I send flowers to someone who lives in Marrakech but I live abroad?\nYes. You can order online from outside Morocco and provide the local recipient's details for delivery in Marrakech.\n34. Do I need to visit the flower shop to order?\nNo. You can order flowers online through the Kech Flora website. If you need assistance, you can contact the team through WhatsApp.\n35. How can I check if my address is covered for same-day delivery?\nEnter your complete delivery information when ordering. If you are unsure whether a particular address can receive same-day delivery, contact Kech Flora at +212 661 849 147 before placing the order.\n24. Can I order a flower bouquet for a special surprise today?\nYes. You can choose a suitable bouquet or gift from the Kech Flora collection and request same-day delivery when available.\n36. What payment methods are available for flower orders in Marrakech?\nKech Flora offers secure online payment options available during checkout. The payment methods shown may depend on your location and the current payment system.\n37. Can I pay for flowers from outside Morocco?\nYes. Customers living outside Morocco can place an order online and complete payment through the available secure payment options at checkout.\n38. Is online payment secure at Kech Flora?\nYes. Online payments are processed through secure payment systems designed to protect your payment information.\n39. Can I pay by credit or debit card?\nYes, card payment may be available during checkout. Follow the payment instructions displayed on the Kech Flora website when completing your order.\n40. Can I pay for a flower delivery in Marrakech with a foreign bank card?\nInternational customers can use the payment methods available at checkout. If your card is declined or you experience a payment problem, contact Kech Flora for assistance.\n41. What should I do if my payment does not go through?\nYes. Customers living outside Morocco can place an order online and complete payment through the available secure payment options at checkout.\n42. I was charged but did not receive an order confirmation. What should I do?\nIf your payment appears to have been completed but you have not received an order confirmation, contact Kech Flora as soon as possible and provide the payment details or transaction information so the team can assist you.\n43. Can I contact Kech Flora before making a payment?\nYes. If you have questions about the product, delivery address, payment or order, you can contact Kech Flora through WhatsApp at +212 661 849 147 before completing your purchase.\n44. Can I pay online and have the flowers delivered to someone else?\nYes. The person making the payment does not have to be the person receiving the flowers. You can enter the recipient's name, phone number and delivery address during the order process.\n45. Can I order flowers for someone in Marrakech while I am abroad?\nYes. You can place an online order from another country, make the payment through the available checkout options and provide the local recipient's information for delivery in Marrakech.\n46. What should I do if my payment is declined?\nIf your payment is declined, check your card information and try again. If the issue continues, contact your bank or contact Kech Flora through WhatsApp for assistance with your order.\n47. Do I need to contact Kech Flora after making an online payment?\nNormally, you can complete your order through the website. However, if you have a payment issue, address problem or urgent delivery request, contacting Kech Flora can help resolve the issue quickly.\n48. Can I pay for flowers and gifts in one order?\nYes. When available, you can select flowers and additional gifts such as chocolates or teddy bears and pay for the order together during checkout.\n49. Can I change my order after payment?\nIf you need to change an order after payment, contact Kech Flora as soon as possible. Changes may depend on whether the order has already been prepared or dispatched for delivery.\n50. What information should I provide if I have a payment problem?\nWhen contacting Kech Flora about a payment issue, provide your name, order information and a description of the problem. Never send your full card number, CVV or password through WhatsApp.\n51. Can I cancel my flower order after payment?\nCancellation may be possible if the order has not yet been prepared or dispatched. Because flowers are often prepared specifically for each order, customers should contact Kech Flora as soon as possible if they need to cancel.\n52. Can I cancel a same-day flower delivery?\nIf you need to cancel a same-day delivery, contact Kech Flora immediately at +212 661 849 147. Cancellation may depend on whether the flowers have already been prepared or dispatched.\n53. Can I get a refund if I cancel my order?\nRefund eligibility depends on the status of the order and the applicable cancellation policy. If you wish to request a refund, contact Kech Flora as soon as possible with your order details.\n54. How do I request a refund from Kech Flora?\nTo request a refund, contact Kech Flora through WhatsApp at +212 661 849 147 or through the available customer support channels. Include your order number, name and a brief explanation of your request.\n55.Where to find flower delivery services in the Marrakech medina?\nYou can order flowers online from a local Marrakech florist such as Kech Flora and request delivery to addresses within the Medina, subject to accessibility and delivery conditions.\n56. How to order flowers online in Morocco?\nOrdering flowers online in Morocco is simple with Kech Flora. Browse our collection of fresh flowers, bouquets, luxury arrangements, and gift options on\nkechflora.com\n, choose your preferred product, and add it to your cart.\n57.Where can I get event floral decoration in Marrakech?\nYou can get professional event floral decoration in Marrakech from Kech Flora Events, a luxury floral and event design service specializing in weddings, private celebrations, corporate events, and destination events.\n58. Where to order birthday flower bouquets in Marrakech?\nYou can order birthday flower bouquets in Marrakech from Kech Flora, a local flower and gift delivery service offering a wide selection of fresh bouquets and floral arrangements for birthdays.\n55.Where to find flower delivery services in the Marrakech medina?\nYou can order flowers online from a local Marrakech florist such as Kech Flora and request delivery to addresses within the Medina, subject to accessibility and delivery conditions.",
+  "about": "Discover Flowers in Marrakech\nFlower Shop in Marrakech\nDiscover Kech Flora, your online flower shop in Marrakech, offering a beautiful selection of fresh flowers, elegant bouquets, and unique floral arrangements for every occasion. Whether you are looking for classic roses, seasonal flowers, or luxurious floral gifts, our collection is designed to make every moment special. Explore our flower collection and find the perfect bouquet to celebrate birthdays, anniversaries, romantic gestures, and meaningful moments with your loved ones in Marrakech.\nFlower Delivery in Marrakech\nMake someone’s day unforgettable with flower delivery in Marrakech from Kech Flora. Explore our collection of fresh flower bouquets, romantic roses, and thoughtful floral gifts, perfect for surprising someone special at home, at work, or on an important occasion. Whether you want to send flowers for a birthday, anniversary, celebration, or simply to express your feelings, discover beautiful flower arrangements and convenient online flower ordering in Marrakech.\nRoses and Romantic Bouquets\nExpress your love and emotions with beautiful rose bouquets in Marrakech from Kech Flora. From timeless red roses to delicate pink roses and elegant white roses, our floral arrangements are designed to make every romantic gesture memorable. Whether you are celebrating an anniversary, planning a surprise, or looking for a thoughtful gift for someone special, discover rose bouquets and romantic flower gifts that bring beauty, elegance, and meaning to every occasion.\nWedding Flowers in Marrakech\nDiscover elegant wedding flowers in Marrakech with Kech Flora, creating beautiful floral touches for life’s most memorable celebrations. From romantic rose arrangements and sophisticated bridal flowers to floral decorations for weddings and special events, flowers bring beauty and personality to every setting. Whether you are planning an intimate celebration or a larger wedding, explore floral inspiration and arrangements that complement your vision and help create unforgettable moments in Marrakech.\nFast & Free Delivery\nReliable\nOver 10k products\nSecure Payment\n100% secure payments\n24/7 Support\nDedicated support in 24h\nComments\nWrite a comment\nWrite a comment\nShare Your Thoughts\nBe the first to write a comment.\nKech FLORA\nFollow Us on\nSubscribe to our newsletter\nEmail\n*\nYes, subscribe me to your newsletter.\nSubmit\n🌸 Send Flowers to Morocco with KechFlora – Nationwide Delivery Across the Kingdom\nSending flowers to your loved ones has never been easier or more elegant. With\nKechFlora.com\n, your trusted online florist based in Marrakech, you can deliver fresh flowers and elegant gifts anywhere in Morocco, including the most remote areas.\nAt KechFlora, we are committed to providing the highest floral quality through a network of professional and creative florists, capable of crafting stunning arrangements for any occasion.\nFlower Delivery in Morocco – Fast & Reliable\nOur online flower delivery service in Morocco offers:\nSame-day delivery in major Moroccan cities (Marrakech, Casablanca, Rabat, Fes…)\nReal-time order tracking\nFreshly handpicked flowers every morning\nCustom floral designs tailored to your preferences\nUnlike other services, KechFlora ensures fast, reliable, and elegant delivery, no matter the location or time.\nMore Than Flowers: Elegant Gift Options\nBecause sometimes flowers alone aren't enough, KechFlora also offers exclusive gifts to pair with your bouquet:\nHandcrafted chocolates\nTraditional Moroccan pastries\nGourmet gift baskets\nCute teddy bears\nPerfumes and self-care sets\nPersonalized balloons and cards\nBrowse our Gifts Section to find the perfect combination for your message!\nWhy Choose KechFlora as Your Florist in Morocco?\nKechFlora is more than a florist. It’s an emotional experience and a guarantee of excellence:\n✅ Based in Marrakech, the heart of our logistics\n✅ Present in all major cities and rural regions\n✅ Elegant packaging with every delivery\n✅ 7-day-a-week customer service via WhatsApp or phone\n✅ Easy and secure online payments\n✅ Same-day delivery even on holidays\nVisit our website:\nwww.kechflora.com\nOur Florists Across Morocco\nWorking with local floral artisans in every region, we ensure:\nUnique, seasonally inspired designs\nA wide variety of flowers: roses, lilies, peonies, daisies, orchids, tulips, and more\nPersonalized arrangements for all tastes and occasions\nA responsive and professional local service\nDiscover our delivery zones and our event floral services.\nKechFlora – Florist for All Occasions\nWe help you celebrate life’s most meaningful moments:\nWeddings & engagements\nBirthdays\nNewborn celebrations\nCondolences & memorials\nValentine’s Day\nEid, Ramadan & religious holidays\nCorporate events\nOur services also include event floral decoration, rental of floral structures, and full floral coordination.",
+  "weddings_events": "Event and Wedding Decoration in Marrakech by\nKech FLORA\n: Where Flowers Become Art\nWeddings & Events  Celebrate Life with Elegance and Meaning\nAt KechFlora, we believe every celebration deserves beauty, emotion, and unforgettable moments. Our Weddings and Events service is dedicated to transforming your most important occasions into magical experiences filled with color, scent, and style. Whether you are planning an intimate gathering or a grand celebration, our team is here to craft a unique atmosphere that reflects your personal taste, cultural traditions, and dreams.\nWeddings: A Floral Journey of Love\nFrom the first proposal to the last dance, your wedding should be a reflection of your love story. At KechFlora, we offer full-service floral and event design for weddings of all sizes and styles. Our expertise includes:\nBridal bouquets tailored to your dress and personality\nCeremony decor, from arches to aisle arrangements\nTable centerpieces that blend elegance and harmony\nCorsages and boutonnieres for your bridal party\nVenue styling with custom themes, lighting, and accessories\nWe work hand-in-hand with you (and your wedding planner, if applicable) to ensure every floral detail is thoughtful, cohesive, and breathtaking. Whether your vision is traditional Moroccan elegance, boho-chic, minimalist, or luxurious glam, we bring it to life with precision and passion.\nEvents: Designed to Impress, Styled to Celebrate\nLife is full of moments worth celebrating — and we’re here to elevate each one. KechFlora provides event decoration and floral styling for:\nEngagements & bridal showers\nAnniversaries\nBaby showers & gender reveals\nCorporate events & galas\nBirthday parties & private gatherings\nEvery event is an opportunity to create joy and beauty. We design floral concepts that fit your event theme, color palette, and ambiance. From lush flower walls to elegant table decor, we transform spaces into unforgettable experiences.\nWhy Choose KechFlora?\nLocally sourced, fresh premium flowers\nCustomized designs tailored to your style and occasion\nProfessional setup & delivery across Morocco\nMultilingual service (Arabic, French, English)\nAttention to detail, creativity, and reliability\nWhether your event is in Marrakech, Casablanca, Rabat, or beyond, we are proud to offer a premium, client-focused approach to floral and event styling. With years of experience and a deep passion for design, KechFlora is your trusted partner for life’s most cherished moments.\nLet’s Plan Something Beautiful Together\nReady to start planning? Contact our team to schedule a free consultation. We’ll listen to your ideas, share inspiration, and help you create a floral experience that’s as unforgettable as your occasion.\nKechFlora – Where celebrations bloom beautifully.\nView More\nView More\nContact us\nfull name\nPhone\nEmail\n*\nEvent Date\nMonth\nDay\nYear\nSelect Event Type\nEvent\nBirthday\nEngagement\nWedding\nCorporate Event\nPrivate Party\nOther\nNumber of Guests\nMessage\n*\nSubmit\nContact Us\nReady to bring your dream event to life? Whether you're planning a wedding, party, or special celebration in Marrakech, our team at Tamo Flowers is here to help.\n📞 Call or WhatsApp: +212 661 849 147\n📧 Email: contact@kechflora.com\n📍 Visit us:, Marrakesh Opération Faracha, Magasin N° 20,  40150\nLet’s create something beautiful together!",
+  "contact": "Contact Us – Kech FLORA\nContact Us – Kech FLORA\nWe are always happy to hear from you! Whether you have questions about our flowers, gifts, orders, or special events, our team is ready to assist you.\nKech FLORA – Contact Information\nPhone & WhatsApp:\n+212 661 849 147\n+212 688 888 430\n+212 727 635 350\nEmail:\ncontact@kechflora.com\nAddress:\nOperation Faracha, Massira 3, Marrakech, Morocco.\nMain Website:\nhttps://www.kechflora.com/\nWeddings & Events:\nhttps://events.kechflora.com/\nThank you for choosing Kech FLORA. We look forward to serving you!",
+  "refund": "Refund & Return Policy | Kech FLORA\nRefund & Return Policy – Kech Flora\nLast Updated: November 22, 2026\nAt Kech Flora, customer satisfaction is very important to us. We take great care in preparing and delivering our flowers and gifts to ensure that every order meets our quality standards.\nThis Refund & Return Policy explains the conditions under which customers may request a cancellation, refund, replacement, or report an issue with an order placed through our website.\n1. Delivery Area\nKech Flora accepts online orders from customers worldwide. However, our delivery service is exclusively available in Marrakech, Morocco.\nAll orders must have a valid delivery address within our service area.\n2. Fresh Flowers and Perishable Products\nFlowers are natural and perishable products. Once an order has been prepared or delivered, returns are generally not accepted for reasons such as a change of mind or personal preference.\nHowever, this does not affect your rights if a product arrives damaged, defective, significantly different from its description, or does not meet the agreed order specifications.\nWe encourage customers to contact us promptly if they experience any problem with their order.\n3. Damaged, Incorrect, or Unsatisfactory Orders\nIf your order arrives damaged, contains incorrect items, or does not correspond to the product ordered, please contact us as soon as possible.\nTo help us investigate and resolve the issue, please provide:\nYour order number.\nA clear description of the problem.\nPhotos of the received product, where applicable.\nYour contact information.\nWe recommend reporting delivery-related issues within 24 hours of receiving the order.\nAfter reviewing your request, Kech Flora may offer an appropriate solution, depending on the circumstances:\nReplacement of the affected product.\nRedelivery of the correct product, where possible.\nA partial refund.\nA full refund when appropriate.\nAll requests will be reviewed individually.\n4. Order Cancellation\nCustomers who wish to cancel an order should contact Kech Flora as soon as possible.\nCancellation requests are subject to the following conditions:\nOrders that have not yet been prepared may be eligible for cancellation and a full refund.\nOrders that are already being prepared may not be eligible for cancellation because flowers and gifts may have been specially selected or arranged.\nOrders that have already been dispatched or delivered cannot normally be cancelled.\nPlease contact our customer support team before requesting a cancellation to confirm the status of your order.\n5. Refund Conditions\nRefunds may be considered in the following circumstances:\nAn order was paid for but could not be fulfilled by Kech Flora.\nAn order was cancelled and the cancellation was approved.\nA product was delivered damaged or incorrectly, and a refund is considered the appropriate solution.\nA significant problem occurred with the order that could not be resolved through replacement or redelivery.\nRefund eligibility is assessed according to the circumstances of each case and applicable consumer protection laws.\n6. Refund Processing Time\nOnce a refund has been approved, it will be processed through the original payment method whenever possible.\nThe time required for the refunded amount to appear in your account depends on your bank, card issuer, or payment service provider.\nKech Flora will initiate the approved refund as soon as reasonably possible and provide confirmation when available.\nPlease note that bank processing times are outside our control.\n7. Non-Refundable Situations\nA refund or return may not be available in the following situations, subject to applicable consumer protection laws:\nThe customer changes their mind after a fresh flower arrangement has been prepared.\nThe recipient refuses delivery for personal reasons.\nIncorrect delivery information was provided by the customer.\nThe recipient is unavailable at the agreed delivery address.\nMinor natural variations in flower color, shape, or seasonal availability occur.\nThe product differs slightly from illustrative photographs while maintaining its overall design and value.\nThis section does not exclude any rights customers may have under applicable law.\n8. Personalized Gifts and Special Orders\nPersonalized products, custom arrangements, and specially prepared gifts may have specific cancellation and refund conditions.\nIf you have ordered a customized arrangement or a special gift, please contact us as soon as possible if you wish to make any changes.\nWhere a product is defective, damaged, or does not match the agreed specifications, your applicable legal rights remain unaffected.\n9. How to Request a Refund or Report a Problem\nTo request a cancellation, refund, replacement, or report an issue, please contact our customer support team using one of the following channels:\nWhatsApp: +212 661 849 147\nEmail:\ncontact@kechflora.com\nWebsite:\nhttps://www.kechflora.com/\nPlease include your order number and all relevant information so that our team can review your request efficiently.\nOur team will examine your request and contact you with the next steps.\n10. Customer Support\nWe are committed to providing a transparent and reliable shopping experience. If you have any questions about this policy or need assistance with an order, please contact us.\nKech Flora\nMarrakech, Morocco\nEmail:\ncontact@kechflora.com\nWhatsApp: +212 661 849 147\nWebsite:\nhttps://www.kechflora.com/\nKech Flora – Beautiful Flowers, Thoughtful Gifts, and Reliable Service in Marrakech.\n11. Policy Updates\nKech Flora reserves the right to update this Refund & Return Policy when necessary. Any updates will be published on this page with the revised date.\nWe encourage customers to review this page before placing an order.",
+  "summary": {
+   "zones": "Marrakech only (orders accepted from any country; no other Moroccan cities, no international shipping)",
+   "days_hours": "Monday-Sunday, 10:00-21:00",
+   "same_day": "Yes, for eligible orders placed before 15:00 (shipping policy); the FAQ page says 17:00",
+   "time_slots": "No fixed slots; preferred delivery time can be requested and depends on the day schedule",
+   "fees": "Shown at checkout if applicable; no fixed amounts published",
+   "greeting_card": "Free personalised greeting card with every order",
+   "payment_currency": "MAD (currency switcher on site)"
+  }
+ }
+}
