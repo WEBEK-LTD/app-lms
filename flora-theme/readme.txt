@@ -68,5 +68,8 @@ This theme bundles the following resources:
 * DM Sans, Copyright 2014 The DM Sans Project Authors, SIL Open Font License 1.1 (assets/fonts/dm-sans/OFL.txt).
 * Amiri, Copyright 2010-2022 The Amiri Project Authors, SIL Open Font License 1.1 (assets/fonts/amiri/OFL.txt).
 * IBM Plex Sans Arabic, Copyright 2019 IBM Corp., SIL Open Font License 1.1 (assets/fonts/ibm-plex-sans-arabic/OFL.txt).
+* Newsreader (Herbier template), Copyright 2020 The Newsreader Project Authors, SIL Open Font License 1.1 (assets/fonts/herbier/OFL-newsreader.txt).
+* Geist Mono (Herbier template), Copyright 2024 The Geist Project Authors, SIL Open Font License 1.1 (assets/fonts/herbier/OFL-geist-mono.txt).
+* Readex Pro (Herbier template), Copyright 2019 The Readex Pro Project Authors, SIL Open Font License 1.1 (assets/fonts/herbier/OFL-readex-pro.txt).
 * Material Symbols icons, Copyright Google LLC, Apache License 2.0.
 * Demo catalogue and product photos: Kech Flora, Marrakech, used with permission for the demo content.

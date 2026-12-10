@@ -92,3 +92,137 @@ Code lives under `inc/modules/herbier/`, `template-parts/herbier/`,
 `hb-`. No external requests at runtime, no new plugins, PHP 7.4, WordPress
 6.0+, icons from Material Symbols only. Screenshots of every screen in EN and
 AR, desktop and phone, go in `docs/screens/herbier/`.
+
+## Decisions
+
+Recorded while building Herbier; each one can be revisited.
+
+- **Where Herbier plugs in.** Herbier is the module `inc/modules/herbier/`
+  (added to `yf_module_order()`), inert unless it is the active template.
+  It reads the choice through `yf_template()` when the shared template
+  switch defines it, otherwise through the setting `design.template`
+  (`atelier | majorelle | herbier`), and registers itself on the
+  `yf_templates` filter. Until the shared switch lands it also adds the
+  Template tab to Flora Admin › Design (skipped when a Template tab already
+  exists) plus its own Herbier tab. An administrator can preview it on any
+  address with `?yf_template=herbier`.
+- **Whole templates, not patched parts.** Herbier swaps the page template on
+  `template_include` (`template-parts/herbier/templates/<route>.php`) and
+  draws its own header and footer, so no Herbier screen falls back to
+  Atelier's look. Shared components that other modules print (mini basket,
+  sign-in, checkout steps, flash sales, offers, popups) keep their markup;
+  Herbier re-points the shared `--yf-*` tokens at its own and restyles
+  them in `herbier-marketing.css` / `herbier-shop.css`.
+- **Fonts.** Newsreader (display, at its largest optical size and light
+  weights; Majorelle took Bodoni Moda, so Herbier keeps away from Didones),
+  Geist Mono (data:
+  catalogue numbers, prices, stems, labels) and Readex Pro (Arabic, and the
+  Latin body text, so Arabic and Latin share one family). All OFL, from the
+  `@fontsource-variable` packages, bundled in `assets/fonts/herbier/`.
+  Arabic headings are Readex Pro at light weights; the italic accent of a
+  Latin headline becomes the accent colour in Arabic (Arabic has no italic).
+- **Palette.** Bone `#f2f1ec` and ink `#121211`, hairlines, one accent
+  (`#d8401f`, editable). Product photographs are mounted on a slightly
+  darker "plate" paper with `mix-blend-mode: multiply`, so the studio white
+  of the photographs sinks into the page.
+- **Time of day.** Dawn 05–08, day 08–17, dusk 17–20, night 20–05, by the
+  shop's own time zone (WordPress settings). Set before the first paint by
+  an inline script; the setting can follow the clock, stay on day, or force
+  dawn, dusk or night.
+- **Catalogue numbers.** Each product gets `_yf_hb_no` once, in creation
+  order (the demo imports in catalogue order, so No. 001 is the first
+  product of the catalogue). New products get the next number. "Catalogue
+  order" in the shop sorts by it.
+- **Stem count.** Read only from facts: the product's own stems field or
+  `stems` attribute, a variation's stems attribute, or a number followed by
+  a flower word in the product's name ("12 Red Roses", "101 roses");
+  sizes (cm, g, kg, ml, pieces) are ignored. No count, no stem field.
+- **Botanical names.** Only the genus, and only from a flower word in the
+  English product name (Rosa, Lilium, Tulipa…). Satin and artificial
+  flowers get none.
+- **Spectrum.** GD, no service: the photograph is reduced to 56×56, the
+  studio background (the colour of the four corners) and greys are set
+  aside, the rest is grouped by hue and lightness with the centre weighted
+  more, and 3–5 groups are kept. Pale, warm tints (cream and ivory petals)
+  are judged by chroma, not HSL saturation, so white roses read as white.
+  The swatches always come from the photograph; the colour *family*
+  (`_yf_hb_family`) comes first from a colour word in the product's own
+  name ("12 White Roses", "Orange roses box") and only then from the
+  photograph, because wrapping paper and foliage fool any sampler. Two
+  filters: `?colour=<family>` (the family chips) and `?hue=<0-359>` (a point
+  of the strip, ±18°; `n` for neutral). On a category or tag the strip
+  shows that listing's specimens only.
+- **The visitor's light.** When the palette follows the clock, the footer
+  offers Shop's clock · Dawn · Day · Dusk · Night; the choice is kept in the
+  visitor's browser only.
+- **Search.** The site search lists matching specimens (as plates, with a
+  link to the full product search) above pages and journal entries; the
+  search layer keeps the theme's live suggestions.
+- **Pinned rail.** A `products` section in the carousel layout becomes a
+  rail that holds the page while its plates pass (sticky panel, the track
+  moved by scroll); plain horizontal scrolling on phones and with reduced
+  motion.
+- **The living clock** reads Delivery's cut-off, delivery days and slots
+  (`yf_delivery_day()`, `yf_delivery_earliest()`); after the cut-off it
+  names the first slot of the next open day ("Tomorrow from 10:00").
+- **Content.** Pages render the section maps of `demo/majorelle/pages/`
+  directly from the files (by the page's demo key) unless the page has
+  `_yf_sections` meta or a builder layout of its own, so every page is
+  complete without copying content into the database. Eyebrows that start
+  with "No. 01 —" lose that prefix: Herbier numbers its sections itself
+  (§ 01, § 02…). Majorelle's tones map to Herbier's three: plain, field,
+  ink.
+- **Demo.** "Herbier template" is its own mode in Flora Admin › Demo
+  (through new `yf_demo_modes`, `yf_demo_plan` and `yf_demo_run_step`
+  filters in the demo steps). It imports the full catalogue, every
+  Majorelle page and journal entry, the Majorelle menus and settings,
+  samples Spectrum, numbers the products and switches the template. It
+  sets the time zone to Africa/Casablanca only when the site still runs on
+  UTC.
+- **Translations.** Herbier's strings live in `languages/herbier-<locale>.po/.mo`
+  and join the `yalla-flora` domain when the theme's file for that locale
+  loads, so they never collide with edits to the main catalogues.
+- **Screenshots** are WebP (JPEG is several times larger); pages taller
+  than 16,000 px are cut into `-part1`, `-part2`… because of WebP's size
+  limit.
+- **Checkout.** The checkout keeps the delivery module's steps and script
+  (from, for, where, when, card, review and pay); Herbier restyles them as
+  a numbered record and replaces only the card step's part
+  (`template-parts/herbier/delivery/checkout/step-card.php`, through the
+  shared part lookup) with a card folded open: the recipient, the delivery
+  day and the bouquet's number on one page, the words as they are typed and
+  the sender's name (or "A secret admirer") on the other. The field names
+  and data attributes are the module's, so saving and validation do not
+  change. In Arabic the card opens the other way.
+- **Receipt.** `template-parts/herbier/woocommerce/checkout/thankyou.php`:
+  the order number set large, the bouquets with their catalogue numbers,
+  the totals, the delivery record and the card as it will be written, and
+  "what happens next" following the order status (received, prepared, out
+  for delivery, delivered). The delivery record part is shared with My
+  Account › Order.
+- **Wording.** Herbier says "basket", like every module, rather than a word
+  of its own.
+- **Builder canvases.** When the theme's own `header.php`/`footer.php` are
+  used (the Yalla Editor canvas, a plugin's template), Herbier's parts
+  replace Atelier's through the part lookup (`layout/header`,
+  `layout/footer`, `layout/drawer`, `layout/search`, an empty
+  `layout/newsletter-band`), and the promise strip under the header steps
+  aside for the living clock.
+- **Editors.** Every section type of the contract, plus the colour strip,
+  is registered with the theme's section registry as `hb-<type>`: a Yalla
+  Editor widget (`flora-hb-<type>`) and an Elementor widget (category
+  "Flower shop") with the same controls, keyed like the content files. A
+  Herbier widget placed while another template is active is wrapped in
+  `.hb-scope`, which carries Herbier's tokens, and loads its stylesheets.
+  Reveals show at once inside a builder's preview.
+- **Contrast.** Every palette (dawn, day, dusk, night) passes WCAG 2 AA text
+  contrast, and every page, post and shop view passes axe-core's WCAG 2 A/AA
+  rules in EN, FR and AR (104 URLs).
+  The dim grey and the signal red were darkened for that (day red `#c2381a`).
+  Dark bands (ink sections, footer) carry their own red and re-declare the
+  shared colour aliases, so theme links and components inside them follow
+  the band rather than the page. A custom accent set in Design › Herbier
+  replaces the day red only.
+- **Keyboard.** Navigation panels open from their button (or on hover), not
+  on focus, so Tab walks the top level; Escape closes a panel and returns
+  focus to its button.
