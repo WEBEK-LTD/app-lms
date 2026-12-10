@@ -26,6 +26,27 @@ function yf_layout_admin_views() {
 			'order' => 30,
 			'intro' => __( 'The colours, type and shapes of the whole shop. The atelier palette is already balanced: change a colour only to match your brand.', 'yalla-flora' ),
 			'tabs'  => array(
+				'template' => array(
+					'title'    => __( 'Template', 'yalla-flora' ),
+					'icon'     => 'layers',
+					'sections' => array(
+						array(
+							'title'  => __( 'Template', 'yalla-flora' ),
+							'desc'   => __( 'Atelier: warm paper, garden rose and arched frames. Majorelle: a maison de fleurs in Marrakech, bone paper and deep ink with Majorelle blue, editorial layouts and the complete demo (every product and page). Your products, pages and settings stay the same when you switch.', 'yalla-flora' ),
+							'fields' => array(
+								array(
+									'key'     => 'design.template',
+									'type'    => 'seg',
+									'label'   => __( 'Template', 'yalla-flora' ),
+									'options' => array(
+										'atelier'   => __( 'Atelier', 'yalla-flora' ),
+										'majorelle' => __( 'Majorelle', 'yalla-flora' ),
+									),
+								),
+							),
+						),
+					),
+				),
 				'colours' => array(
 					'title'    => __( 'Colours', 'yalla-flora' ),
 					'icon'     => 'palette',

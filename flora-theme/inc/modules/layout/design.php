@@ -74,12 +74,18 @@ function yf_layout_font_pair() {
 function yf_layout_font_preloads() {
 	$pair = yf_layout_font_pair();
 	if ( 'system' === $pair ) {
-		return array();
+		$files = array();
+	} elseif ( yf_rtl() ) {
+		$files = array( 'amiri/amiri-arabic-400-normal.woff2', 'ibm-plex-sans-arabic/ibm-plex-sans-arabic-arabic-400-normal.woff2' );
+	} else {
+		$files = yf_layout_font_pairs()[ $pair ]['preload'];
 	}
-	if ( yf_rtl() ) {
-		return array( 'amiri/amiri-arabic-400-normal.woff2', 'ibm-plex-sans-arabic/ibm-plex-sans-arabic-arabic-400-normal.woff2' );
-	}
-	return yf_layout_font_pairs()[ $pair ]['preload'];
+	/**
+	 * Font files to preload: paths under assets/fonts/, or full addresses.
+	 *
+	 * @param string[] $files Files.
+	 */
+	return (array) apply_filters( 'yf_font_preloads', $files );
 }
 
 /**

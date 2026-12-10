@@ -84,7 +84,8 @@ function yf_layout_head() {
 	echo "<script>(function(d){d.className+=' yf-js';try{if(localStorage.getItem('yfTopbar')===" . wp_json_encode( $hash ) . ")d.className+=' yf-topbar-off'}catch(e){}})(document.documentElement);</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static script, JSON-encoded value.
 
 	foreach ( yf_layout_font_preloads() as $file ) {
-		echo '<link rel="preload" href="' . esc_url( yf_asset( 'fonts/' . $file ) ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+		$href = preg_match( '#^https?://#', (string) $file ) ? (string) $file : yf_asset( 'fonts/' . $file );
+		echo '<link rel="preload" href="' . esc_url( $href ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 	}
 
 	$images = array();
