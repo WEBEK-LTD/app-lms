@@ -38,6 +38,11 @@ class ReviewInformationTest(unittest.TestCase):
             info,
         )
 
+    def test_259_the_platforms_words_say_how_to_sign_in(self):
+        words = "Enter +905320000000 on the sign-in screen and tap Continue (or Send code), then type the code 246810 on the next screen."
+        info = app_review.review_information(payload(notes=f"{words}\n\nOpen My courses."))
+        self.assertEqual(f"{words}\n\nOpen My courses.", info["notes"])
+
     def test_account_apps_keep_the_password_out_of_the_notes(self):
         info = app_review.review_information(payload(kind="account", demo_user="review@academy.test", demo_password="s3cret pass", notes=None))
         self.assertEqual("review@academy.test", info["demo_user"])

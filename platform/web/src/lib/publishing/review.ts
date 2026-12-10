@@ -5,6 +5,7 @@ import type { App, PublishingRequest, PublishingStatus, PublishingTrack, Rejecti
 import { keyContext } from "../builds/signing";
 import { noteMilestones } from "../milestones/record";
 import { notifyPublishingStatus } from "./service";
+import { approvedSinceOn, iosSideEnded, reviewModeSide } from "./review-mode";
 
 /**
  * 88.3 What the stores say about a version under review. The App Store's
@@ -154,6 +155,22 @@ export interface ReviewSyncReport {
   checked: number;
   changed: number;
   failed: number;
+  /** 259 Apps whose iPhone reviewer sign-in turned off because Apple approved the version (missing: none). */
+  reviewerOff?: number;
+}
+
+/**
+ * 259 Apple approved the version of a build that shows "Sign in as
+ * reviewer": the iPhone side turns off now, not 14 days on. True when it did.
+ */
+export async function endIosReviewModeOnApproval(store: DataStore, app: App, reading: { state: string; version: string }, now: Date): Promise<boolean> {
+  const side = reviewModeSide(app, "ios", now);
+  if (!side) return false;
+  if (!approvedSinceOn(side, reading, await store.listBuildsByApp(app.id, 50, "app"))) return false;
+  const settings = iosSideEnded(app);
+  if (!settings) return false;
+  await store.updateApp(app.id, { hostedSettings: settings }, now);
+  return true;
 }
 
 /**
@@ -161,15 +178,21 @@ export interface ReviewSyncReport {
  * version was sent, is in review or was turned down, at most every
  * REVIEW_CHECK_MINUTES. A new status is recorded in the history (by "App
  * Store Connect") and emailed to the client, as when the team sets it.
+ *
+ * 259 Also, while the iPhone's reviewer sign-in is on, an app already on
+ * the store (an update in review keeps its "live" status): its status stays
+ * as it is, and the iPhone side turns off once Apple approved the version.
  */
 export async function syncReviewStatuses(deps: { store: DataStore; key: Buffer; now: Date; fetcher?: typeof fetch }): Promise<ReviewSyncReport> {
   const report: ReviewSyncReport = { checked: 0, changed: 0, failed: 0 };
   const fetcher = deps.fetcher ?? fetch;
   for (const request of await deps.store.listManagedPublishingRequests()) {
     const track = request.ios;
-    if (!WATCHED.includes(track.status)) continue;
+    const watched = WATCHED.includes(track.status);
+    if (!watched && track.status !== "live") continue;
     if (track.checkedAt && deps.now.getTime() - track.checkedAt.getTime() < REVIEW_CHECK_MINUTES * 60_000) continue;
     const app = await deps.store.getAppById(request.appId);
+    if (!watched && (!app || !reviewModeSide(app, "ios", deps.now))) continue;
     const credentials = app?.iosBundleId ? credentialsOf(app, deps.key) : null;
     if (!app?.iosBundleId || !credentials) continue;
     report.checked++;
@@ -177,6 +200,12 @@ export async function syncReviewStatuses(deps: { store: DataStore; key: Buffer; 
     if (!reading.ok) {
       report.failed++;
       await deps.store.savePublishingRequest({ ...request, ios: { ...track, checkedAt: deps.now } });
+      continue;
+    }
+    if (await endIosReviewModeOnApproval(deps.store, app, reading, deps.now)) report.reviewerOff = (report.reviewerOff ?? 0) + 1;
+    // 259 Only read for the reviewer sign-in: what Apple says is kept, the status stays the team's.
+    if (!watched) {
+      await deps.store.savePublishingRequest({ ...request, ios: { ...track, storeState: reading.state, checkedAt: deps.now } });
       continue;
     }
     const next = nextAppleTrack(track, reading, deps.now);

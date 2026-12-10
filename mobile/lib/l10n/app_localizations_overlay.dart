@@ -13967,4 +13967,8 @@ class OverlayLocalizations extends AppLocalizations {
   String searchResults(int count) =>
       overlay.format('searchResults', {'count': count}) ??
       base.searchResults(count);
+
+  @override
+  String get signInAsReviewer =>
+      overlay.text('signInAsReviewer') ?? base.signInAsReviewer;
 }

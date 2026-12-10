@@ -261,11 +261,17 @@ function versionState(version: Resource): string {
   return String(attr(version, "appVersionState") ?? attr(version, "appStoreState") ?? "");
 }
 
-/** The reviewers' sign-in in App Review Information's names, as the pipeline's app_review.py writes it. */
+/**
+ * The reviewers' sign-in in App Review Information's names, as the pipeline's
+ * app_review.py writes it. 259 A code app's notes that already say how to
+ * sign in (they name the review number) get no line of their own before.
+ */
 export function reviewAttributes(review: AppReviewSecret): Record<string, unknown> {
   const signIn =
     review.kind === "code"
-      ? `Sign in with ${review.demo_user} and the code ${review.demo_password}; no message is sent.`
+      ? (review.notes ?? "").includes(review.demo_user)
+        ? null
+        : `Sign in with ${review.demo_user} and the code ${review.demo_password}; no message is sent.`
       : `Sign in with the account ${review.demo_user} and the password in the demo account fields.`;
   const notes = [signIn, (review.notes ?? "").trim()].filter(Boolean).join("\n\n").slice(0, 4000);
   return {
@@ -485,7 +491,7 @@ export async function runAppReviewSubmissions(deps: AppReviewDeps): Promise<AppR
     if (!app || !api) outcome = { state: "blocked", reason: "key" };
     else {
       try {
-        const review = await reviewSecretOf(store, app, deps.key);
+        const review = await reviewSecretOf(store, app, deps.key, now);
         outcome = await submitForReview(api, {
           bundleId,
           versionName: build.versionName,
@@ -535,11 +541,11 @@ export async function runAppReviewSubmissions(deps: AppReviewDeps): Promise<AppR
 }
 
 /** The reviewers' sign-in for App Review Information, as the build's keys carry it. */
-async function reviewSecretOf(store: DataStore, app: App, key: Buffer): Promise<AppReviewSecret | null> {
+async function reviewSecretOf(store: DataStore, app: App, key: Buffer, now: Date): Promise<AppReviewSecret | null> {
   const [publishing, client] = await Promise.all([store.getPublishingRequest(app.id), store.getClientById(app.clientId)]);
   const user = client ? await store.getUserById(client.userId) : null;
   try {
-    return appReviewSecret(app, key, { listingNotes: publishing?.listing.reviewNotes ?? null, client, user });
+    return appReviewSecret(app, key, { listingNotes: publishing?.listing.reviewNotes ?? null, client, user, now });
   } catch {
     return null;
   }

@@ -21,6 +21,9 @@ NOTES_MAX = 4000
 def sign_in_line(review):
     who = review["demo_user"]
     if review.get("kind") == "code":
+        # 259 The platform's notes say how to sign in (they name the review number): no line of our own before them.
+        if who in (review.get("notes") or ""):
+            return None
         return f"Sign in with {who} and the code {review['demo_password']}; no message is sent."
     return f"Sign in with the account {who} and the password in the demo account fields."
 

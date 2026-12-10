@@ -3497,5 +3497,6 @@
   "searchClear": "مسح البحث",
   "searchNothing": "لا توجد نتائج",
   "searchNothingLine": "جرّب كلمة أخرى أو موضوعًا آخر.",
-  "searchResults": "{count, plural, =0{لا دورات} =1{دورة واحدة} =2{دورتان} few{{count} دورات} many{{count} دورة} other{{count} دورة}}"
+  "searchResults": "{count, plural, =0{لا دورات} =1{دورة واحدة} =2{دورتان} few{{count} دورات} many{{count} دورة} other{{count} دورة}}",
+  "signInAsReviewer": "تسجيل الدخول كمراجِع"
 }

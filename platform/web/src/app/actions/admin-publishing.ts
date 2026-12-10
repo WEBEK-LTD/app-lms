@@ -8,6 +8,7 @@ import { getStore } from "@/lib/data";
 import type { PublishingRequest, PublishingStatus, PublishingStore, RejectionReason } from "@/lib/data/types";
 import type { FormState } from "@/lib/forms";
 import { notifyPublishingStatus } from "@/lib/publishing/service";
+import { iosSideEnded } from "@/lib/publishing/review-mode";
 import { isMoreStore, PUBLISHING_STATUS_LABEL, requestStores, STORE_TITLE, trackChangeProblems, trackOf } from "@/lib/publishing/steps";
 import { noteMilestones } from "@/lib/milestones/record";
 import { sampleTotal } from "@/lib/samples/lists";
@@ -64,13 +65,16 @@ export async function updatePublishingTrackAction(_: FormState, formData: FormDa
   if (changed) await noteMilestones(store, request.clientId, now);
 
   const app = await store.getAppById(request.appId);
+  // 259 Live on the App Store: the iPhone's reviewer sign-in has done its job and turns off now.
+  const reviewerOff = changed && which === "ios" && status === "live" && app ? iosSideEnded(app) : null;
+  if (app && reviewerOff) await store.updateApp(app.id, { hostedSettings: reviewerOff }, now);
   await recordAudit({
     actor: admin,
     action: "publishing.status",
     target: { type: "app", id: request.appId },
     clientId: request.clientId,
     summary: changed
-      ? `${STORE_TITLE[which]}: ${PUBLISHING_STATUS_LABEL[before.status]} → ${PUBLISHING_STATUS_LABEL[status]} (${appLabel(app)})`
+      ? `${STORE_TITLE[which]}: ${PUBLISHING_STATUS_LABEL[before.status]} → ${PUBLISHING_STATUS_LABEL[status]} (${appLabel(app)})${reviewerOff ? "; iPhone reviewer sign-in turned off" : ""}`
       : `${STORE_TITLE[which]}: changed the note or store link (${appLabel(app)})`,
     before,
     after: track,

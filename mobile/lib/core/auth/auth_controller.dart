@@ -130,6 +130,17 @@ class AuthController extends Notifier<AuthState> {
     return session.user;
   }
 
+  /// 259 Signs in the store review account with the reviewer button.
+  Future<User> signInAsReviewer() async {
+    final env = ref.read(appEnvironmentProvider);
+    final session = await _api.signInAsReviewer(
+      build: env.build.versionCode,
+      device: env.deviceInput,
+    );
+    await _startSession(session);
+    return session.user;
+  }
+
   /// 118 [reset]: the code is for a forgotten password.
   Future<VerifyOutcome> verifyCode({
     required String requestId,

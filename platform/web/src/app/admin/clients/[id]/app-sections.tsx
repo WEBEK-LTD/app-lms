@@ -28,7 +28,20 @@ import { loadReport, rangeFrom } from "@/lib/analytics/report";
 import { appZone } from "@/lib/analytics/zone";
 import { siteMatch } from "@/lib/app/site-match";
 import { ActivateForm } from "../../forms";
-import { AppSwitchesForm, ClientNotificationForm, ConnectionCheckForm, WordpressReadyForm } from "./forms";
+import { AppSwitchesForm, ClientNotificationForm, ConnectionCheckForm, ReviewModeForm, WordpressReadyForm } from "./forms";
+import { reviewCodeWho, reviewSignInKind } from "@/lib/publishing/review-account";
+import {
+  newestBuildFor,
+  PLATFORM_LABEL,
+  REVIEW_MODE_CHOICE_LABEL,
+  REVIEW_MODE_CHOICES,
+  REVIEW_MODE_DAYS,
+  REVIEW_PLATFORMS,
+  reviewModeAllowed,
+  reviewModeChoice,
+  reviewModeSide,
+  reviewSignInNotes,
+} from "@/lib/publishing/review-mode";
 import { APP_SWITCHES, appSwitches, SWITCH_INFO } from "@/lib/app/switches";
 import { connectorOfApp } from "@/lib/hosted/connectors/versions";
 import { packOffers } from "@/lib/media/packs";
@@ -726,5 +739,68 @@ export function SwitchesCard({ client, app, may }: { client: Client; app: App; m
                 </ul>
               )}
             </Card>
+  );
+}
+
+/**
+ * 259 Reviewer sign-in: the team's switch for "Sign in as reviewer" on the
+ * app's sign-in screen, per platform, with the build each starts from and
+ * when it ends; and what the reviewers read.
+ */
+export async function ReviewModeCard({ client, app, now, may }: { client: Client; app: App; now: Date; may: { edit: boolean } }) {
+  const kind = reviewSignInKind(app);
+  const allowed = reviewModeAllowed(app);
+  const builds = allowed ? await (await getStore()).listBuildsByApp(app.id, 50, "app") : [];
+  const mode = app.hostedSettings?.reviewMode ?? null;
+  const rows: [string, React.ReactNode][] = REVIEW_PLATFORMS.map((platform) => {
+    const side = mode?.[platform] ?? null;
+    const on = reviewModeSide(app, platform, now);
+    const value = on
+      ? `On for build ${on.fromBuild} and later, until ${formatDateTime(new Date(on.until))} (turned on by ${on.by} on ${formatDateTime(new Date(on.since))})`
+      : side
+        ? `Off: it ended on ${formatDateTime(new Date(side.until))}`
+        : "Off";
+    return [PLATFORM_LABEL[platform], value];
+  });
+  const notes = reviewSignInNotes(app, "ios", now);
+  return (
+    <Card id={`h-review-mode-${app.id}`} title="Reviewer sign-in" level={3}>
+      <p className="m-0 text-sm text-muted">
+        While it&apos;s on for a platform, the app&apos;s sign-in screen shows “Sign in as reviewer”: one tap signs in the store review account, with no number and no code. Only builds
+        numbered as the newest build Yallapp had made for the platform when you turned it on, or later, show it: older versions on the stores never do. It turns itself off after{" "}
+        {REVIEW_MODE_DAYS} days, and the iPhone side as soon as App Store Connect says the version was approved (apps our team publishes; otherwise after the {REVIEW_MODE_DAYS} days).
+        Turn it on once the build sent for review is made.
+      </p>
+      {app.demo ? (
+        <p className="m-0 text-sm">Demo apps keep the public demo number: no reviewer sign-in.</p>
+      ) : kind === "account" ? (
+        <p className="m-0 text-sm">This app&apos;s reviewers sign in with an account of its own website or API: a button would give its password away, so it has no reviewer sign-in.</p>
+      ) : !reviewCodeWho(app) ? (
+        <p className="m-0 text-sm font-semibold text-danger">Store review number (or email) and code: missing. The owner sets them on App sign-in.</p>
+      ) : (
+        <>
+          <Facts
+            rows={[
+              ...rows,
+              ["Newest builds now", REVIEW_PLATFORMS.map((p) => `${PLATFORM_LABEL[p]} ${newestBuildFor(builds, p) || "none"}`).join(" · ")],
+            ]}
+          />
+          {may.edit ? (
+            <ReviewModeForm
+              clientId={client.id}
+              appId={app.id}
+              current={reviewModeChoice(app, now)}
+              choices={REVIEW_MODE_CHOICES.map((value) => ({ value, label: REVIEW_MODE_CHOICE_LABEL[value] }))}
+            />
+          ) : null}
+        </>
+      )}
+      {allowed && notes ? (
+        <details className="text-sm">
+          <summary className="cursor-pointer font-semibold">What the App Store reviewers read</summary>
+          <p className="mt-2 mb-0 whitespace-pre-line">{notes}</p>
+        </details>
+      ) : null}
+    </Card>
   );
 }

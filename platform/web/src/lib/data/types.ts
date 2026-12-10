@@ -540,6 +540,29 @@ export interface HostedSettings {
    * (lib/app/video-branding.ts).
    */
   hideVideoBranding?: boolean;
+  /**
+   * 259 Reviewer sign-in (lib/publishing/review-mode.ts): the team's switch
+   * in the admin, per platform, never the owner's. Missing or null: off.
+   */
+  reviewMode?: ReviewMode | null;
+}
+
+/**
+ * 259 One platform's reviewer sign-in: builds numbered `fromBuild` or later
+ * show "Sign in as reviewer" until `until` (ISO time), when it turns itself
+ * off. `since` and `by`: when and by whom the team turned it on.
+ */
+export interface ReviewModeSide {
+  fromBuild: number;
+  until: string;
+  since: string;
+  by: string;
+}
+
+/** 259 Reviewer sign-in on the iPhone and Android apps; a missing side is off. */
+export interface ReviewMode {
+  ios?: ReviewModeSide | null;
+  android?: ReviewModeSide | null;
 }
 
 /**

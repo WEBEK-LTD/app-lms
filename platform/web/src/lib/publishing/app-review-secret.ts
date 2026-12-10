@@ -1,6 +1,7 @@
 import type { App, Client, User } from "../data/types";
 import { reviewNotesFor } from "./review-notes";
 import { reviewSignIn } from "./review-account";
+import { reviewSignInNotes } from "./review-mode";
 
 /**
  * 102.2 The reviewers' sign-in, sent to the pipeline with the build's keys
@@ -8,6 +9,11 @@ import { reviewSignIn } from "./review-account";
  * iOS build that uploads with the client's App Store Connect key sets the
  * version's App Review Information itself. Google Play has no API for App
  * access: that stays with Yallapp's team (Admin › Publishing).
+ *
+ * 259 For an app Yallapp signs people in to, the notes start with how to
+ * sign in, in English (lib/publishing/review-mode.ts): the reviewer button
+ * while the team has it on for the iPhone, else the number, Continue and the
+ * code on the next screen, with no SMS to wait for. The owner's notes follow.
  *
  * The contact Apple calls is the client: first and last name from the
  * account's name, the phone from its WhatsApp number, the email from the
@@ -20,7 +26,7 @@ export interface AppReviewSecret {
   demo_user: string;
   /** The fixed code or the account's password. */
   demo_password: string;
-  /** The owner's notes for the reviewers (the account's and Publishing's), in English; null for none. */
+  /** 259 How to sign in (apps Yallapp signs people in to), then the owner's notes for the reviewers (the account's and Publishing's), in English; null for none. */
   notes: string | null;
   contact: { first_name: string | null; last_name: string | null; phone: string | null; email: string | null };
 }
@@ -45,11 +51,12 @@ function contactOf(app: Pick<App, "supportEmail">, client: Pick<Client, "whatsap
 export function appReviewSecret(
   app: App,
   key: Buffer,
-  context: { listingNotes: string | null; client: Pick<Client, "whatsapp"> | null; user: Pick<User, "name" | "email"> | null },
+  context: { listingNotes: string | null; client: Pick<Client, "whatsapp"> | null; user: Pick<User, "name" | "email"> | null; now?: Date },
 ): AppReviewSecret | null {
   const signIn = reviewSignIn(app, key);
   if (!signIn) return null;
-  const notes = [signIn.notes, reviewNotesFor(app, context.listingNotes)]
+  const howTo = signIn.kind === "code" ? reviewSignInNotes(app, "ios", context.now ?? new Date()) : null;
+  const notes = [howTo, signIn.notes, reviewNotesFor(app, context.listingNotes)]
     .map((part) => (part ?? "").trim())
     .filter(Boolean)
     .join("\n\n");

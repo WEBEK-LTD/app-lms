@@ -3497,5 +3497,6 @@
   "searchClear": "Aramayı temizle",
   "searchNothing": "Bir şey bulunamadı",
   "searchNothingLine": "Başka bir kelime ya da konu dene.",
-  "searchResults": "{count, plural, =1{1 kurs} other{{count} kurs}}"
+  "searchResults": "{count, plural, =1{1 kurs} other{{count} kurs}}",
+  "signInAsReviewer": "İnceleyici olarak giriş yap"
 }
