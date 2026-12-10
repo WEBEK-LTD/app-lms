@@ -75,6 +75,10 @@
 	--yf-track-eyebrow:.08em;
 	color-scheme:light;
 }
+/* Default: no black bands. Ink sections and the footer take a deep cream (Design › Herbier › Dark bands turns ink back on). */
+:root.hb-root.hb-soft:not([data-hb-tod="night"]){--hb-inv-bg:#e2dbcc;--hb-inv-fg:#141311;--hb-inv-signal:#b2331a;--hb-inv-on-signal:#fff}
+:root.hb-root.hb-soft[data-hb-tod="dusk"]{--hb-inv-bg:#d8cdbb}
+:root.hb-root.hb-soft[data-hb-tod="dawn"]{--hb-inv-bg:#ddd2cc}
 /* Bands that swap ink and paper re-declare the shared aliases, so links and components inside them follow the band. */
 .hb-tone-ink,.hb-footer{--hb-signal:var(--hb-inv-signal);--hb-on-signal:var(--hb-inv-on-signal);--yf-rose-2:var(--hb-signal);--yf-pollen:var(--hb-signal)}
 .hb-tone-ink,.hb-tone-field,.hb-footer{
@@ -294,7 +298,7 @@ html[dir="rtl"] .hb-search__input{font-weight:250}
 .hb-search .yf-suggest__all{display:inline-block;margin-top:18px;font-family:var(--hb-mono);font-size:12px;text-transform:uppercase;border-bottom:1px solid var(--hb-fg)}
 
 /* ── Footer ─────────────────────────────────────────────────────── */
-.hb-footer{background:var(--hb-inv-bg);color:var(--hb-inv-fg);position:relative;z-index:2;padding-top:clamp(56px,7vw,110px);overflow:hidden;--hb-fg:var(--hb-inv-fg);--hb-bg:var(--hb-inv-bg);--hb-fg-2:color-mix(in srgb,var(--hb-inv-fg) 70%,var(--hb-inv-bg));--hb-fg-3:color-mix(in srgb,var(--hb-inv-fg) 62%,var(--hb-inv-bg));--hb-line:color-mix(in srgb,var(--hb-inv-fg) 22%,transparent);--hb-line-2:color-mix(in srgb,var(--hb-inv-fg) 11%,transparent)}
+.hb-footer{background:var(--hb-inv-bg);color:var(--hb-inv-fg);position:relative;z-index:2;padding-top:clamp(56px,7vw,110px);overflow:hidden;--hb-fg:var(--hb-inv-fg);--hb-bg:var(--hb-inv-bg);--hb-fg-2:color-mix(in srgb,var(--hb-inv-fg) 70%,var(--hb-inv-bg));--hb-fg-3:color-mix(in srgb,var(--hb-inv-fg) 70%,var(--hb-inv-bg));--hb-line:color-mix(in srgb,var(--hb-inv-fg) 22%,transparent);--hb-line-2:color-mix(in srgb,var(--hb-inv-fg) 11%,transparent)}
 .hb-footer__letter{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--hb-gap);padding-bottom:clamp(48px,6vw,90px);border-bottom:1px solid var(--hb-line)}
 .hb-footer__letter .hb-label{grid-column:1 / -1}
 .hb-footer__letter-t{grid-column:1 / span 6;font-family:var(--hb-display);font-weight:400;font-size:clamp(2rem,1.2rem + 3vw,4rem);line-height:1;letter-spacing:-.02em;margin:0}
@@ -356,7 +360,7 @@ html[dir="rtl"] .hb-footer__base{font-family:var(--hb-sans);font-size:12px}
 .hb-section{padding-block:var(--hb-sec);position:relative;border-top:1px solid var(--hb-line)}
 .hb-home>.hb-section:first-child,.hb-page>.hb-section:first-child{border-top:0}
 .hb-tone-field{background:var(--hb-bg-2)}
-.hb-tone-ink{background:var(--hb-inv-bg);color:var(--hb-inv-fg);--hb-fg:var(--hb-inv-fg);--hb-bg:var(--hb-inv-bg);--hb-fg-2:color-mix(in srgb,var(--hb-inv-fg) 72%,var(--hb-inv-bg));--hb-fg-3:color-mix(in srgb,var(--hb-inv-fg) 62%,var(--hb-inv-bg));--hb-line:color-mix(in srgb,var(--hb-inv-fg) 22%,transparent);--hb-line-2:color-mix(in srgb,var(--hb-inv-fg) 11%,transparent);border-top-color:transparent}
+.hb-tone-ink{background:var(--hb-inv-bg);color:var(--hb-inv-fg);--hb-fg:var(--hb-inv-fg);--hb-bg:var(--hb-inv-bg);--hb-fg-2:color-mix(in srgb,var(--hb-inv-fg) 72%,var(--hb-inv-bg));--hb-fg-3:color-mix(in srgb,var(--hb-inv-fg) 70%,var(--hb-inv-bg));--hb-line:color-mix(in srgb,var(--hb-inv-fg) 22%,transparent);--hb-line-2:color-mix(in srgb,var(--hb-inv-fg) 11%,transparent);border-top-color:transparent}
 .hb-sec-head{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--hb-gap);margin-bottom:clamp(32px,4vw,56px);align-items:end}
 .hb-sec-head .hb-label{grid-column:1 / -1}
 .hb-sec-head .hb-h2{grid-column:1 / span 8}
@@ -747,3 +751,4 @@ html[dir="rtl"] .hb-crumbs{font-family:var(--hb-sans);font-size:12px}
 .hb .yf-totop,.hb .yf-backtop,.hb [data-yf-totop]{border-radius:0!important;background:var(--hb-fg)!important;color:var(--hb-bg)!important;box-shadow:none!important;border:0}
 /* Fields show focus on their own rule, not with a box around them. */
 .hb input:not([type=checkbox]):not([type=radio]):focus-visible,.hb textarea:focus-visible,.hb select:focus-visible{outline:0;box-shadow:0 1px 0 0 var(--hb-fg)}
+.hb-soft .hb-footer{border-top:1px solid var(--hb-line)}
