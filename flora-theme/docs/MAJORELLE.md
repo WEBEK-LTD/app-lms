@@ -98,3 +98,14 @@ and the existing demo pages state (prices in MAD, 15:00 same-day cut-off,
 delivery 10:00–21:00, hand-written card, replacement within 24 h with a
 photo). Contact details are placeholders: [Phone / WhatsApp], [Contact email],
 [Address]. Policies keep the placeholders already used by the Atelier demo.
+
+## Menus and settings files
+
+- `demo/majorelle/menus.php` returns `location => array( 'name' => …, 'items' => list )`
+  for the locations primary, mobile, footer and legal. An item is
+  `array( 'link' => <link in the syntax above>, 'label' => t, 'mega' => columns (optional), 'children' => list (optional) )`.
+  Every item carries its own label.
+- `demo/majorelle/settings.php` returns a flat map of `yf_settings` keys to
+  values (translated keys as `key`, `key@fr`, `key@ar`). Site-wide WordPress
+  and WooCommerce options (blog name, currency) come from the Atelier
+  demo's settings.

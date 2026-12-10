@@ -334,9 +334,9 @@ HTML
 				'ar' => 'حين لا تستطيعون {الحضور}',
 			),
 			'lead'    => array(
-				'en' => 'Many of our orders come from another country: a mother’s birthday, a new baby in the family, a friend who is unwell. This is how it works.',
-				'fr' => 'Beaucoup de nos commandes viennent de l’étranger : l’anniversaire d’une mère, une naissance dans la famille, un ami souffrant. Voici comment cela se passe.',
-				'ar' => 'كثير من طلباتنا يأتي من بلد آخر: عيد ميلاد أمّ، أو مولود جديد في العائلة، أو صديق مريض. وهكذا يجري الأمر.',
+				'en' => 'Many people send flowers to Marrakech from another country: for a mother’s birthday, a new baby in the family, a friend who is unwell. This is how it works.',
+				'fr' => 'Beaucoup de gens envoient des fleurs à Marrakech depuis l’étranger : pour l’anniversaire d’une mère, une naissance dans la famille, un ami souffrant. Voici comment cela se passe.',
+				'ar' => 'كثيرون يرسلون الزهور إلى مراكش من بلد آخر: لعيد ميلاد أمّ، أو لمولود جديد في العائلة، أو لصديق مريض. وهكذا يجري الأمر.',
 			),
 			'items'   => array(
 				array(
