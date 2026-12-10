@@ -86,7 +86,7 @@ add_filter( 'bulk_actions-woocommerce_page_wc-orders', 'yf_delivery_bulk_action'
  * @param int      $order_id Order id.
  * @param WC_Order $order    Order.
  */
-function yf_delivery_status_changed( $order_id, $order = null ) {
+function yf_delivery_on_shipped( $order_id, $order = null ) {
 	if ( ! $order instanceof WC_Order ) {
 		$order = wc_get_order( $order_id );
 	}
@@ -99,4 +99,4 @@ function yf_delivery_status_changed( $order_id, $order = null ) {
 		do_action( 'yf_delivery_out_for_delivery', $order );
 	}
 }
-add_action( 'woocommerce_order_status_shipped', 'yf_delivery_status_changed', 10, 2 );
+add_action( 'woocommerce_order_status_shipped', 'yf_delivery_on_shipped', 10, 2 );
