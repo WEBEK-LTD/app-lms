@@ -1,0 +1,33 @@
+/* Flora Admin › Demo. Logical properties only (the admin can be RTL). */
+.yf-demo__status{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-block-end:14px}
+.yf-demo__status-main{display:flex;flex-direction:column;gap:6px;min-inline-size:0}
+.yf-demo__status-main p{margin:0}
+.yf-demo__grid{align-items:start}
+.yf-demo__list{list-style:none;margin:0 0 14px;padding:0}
+.yf-demo__list li{display:flex;gap:12px;align-items:flex-start;padding-block:10px;border-block-end:1px solid var(--line);font-size:14px;line-height:1.5}
+.yf-demo__list li:last-child{border-block-end:0}
+.yf-demo__list .yl-ic{flex:none;margin-block-start:2px;color:var(--mut)}
+.yf-demo__replace{margin:0}
+.yf-demo__modes{border:0;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:8px}
+.yf-demo__modes legend{padding:0;margin-block-end:8px;font-size:13px}
+.yf-demo__mode{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:14px}
+.yf-demo__mode:has(input:checked){border-color:var(--pri-bg)}
+.yf-demo__mode:has(input:disabled){opacity:.5;cursor:not-allowed}
+.yf-demo__mode input{margin:0}
+.yf-demo__note{font-size:13px;margin:0 0 14px}
+.yf-demo__actions{display:flex;flex-wrap:wrap;gap:10px}
+.yf-demo__progress{margin-block-start:18px;padding-block-start:16px;border-block-start:1px solid var(--line)}
+.yf-demo__bar{block-size:8px;border-radius:99px;background:var(--chip);overflow:hidden}
+.yf-demo__bar span{display:block;block-size:100%;inline-size:0;background:var(--pri-bg);border-radius:inherit;transition:inline-size .4s ease}
+.yf-demo__now{margin:10px 0 8px;font-size:14px;font-weight:600}
+.yf-demo__steps{margin:0 0 8px;padding-inline-start:20px;font-size:13px;color:var(--mut)}
+.yf-demo__steps li{padding-block:2px}
+.yf-demo__steps li.is-run{color:inherit;font-weight:600}
+.yf-demo__steps li.is-done{color:var(--ok)}
+.yf-demo__steps li.is-bad{color:var(--bad)}
+.yf-demo__notes{list-style:none;margin:0;padding:0;font-size:13px;max-block-size:220px;overflow:auto}
+.yf-demo__notes li{padding:6px 10px;border-radius:8px;margin-block-end:4px;background:var(--chip)}
+.yf-demo__notes li.is-w{background:var(--warn-soft)}
+.yf-demo__notes li.is-bad{background:var(--bad-soft)}
+.yf-demo__notes li.is-ok{background:var(--ok-soft)}
+@media (prefers-reduced-motion:reduce){.yf-demo__bar span{transition:none}}
