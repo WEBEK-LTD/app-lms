@@ -3,7 +3,7 @@ Contributors: yallapp
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,9 @@ Yes. Orders keep the same delivery, sender, recipient and gift-message fields, a
 Products, categories and pages have French and Arabic tabs in their edit screens. Theme texts are in languages/ (fr_FR and ar) and can be changed in Flora Admin › Languages › Strings.
 
 == Changelog ==
+
+= 1.0.1 =
+* Licence activation now reaches Yallapp (the request carries plugin_version).
 
 = 1.0.0 =
 * First release.

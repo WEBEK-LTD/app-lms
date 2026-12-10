@@ -353,11 +353,13 @@ function yalla_theme_lic_error_code( $data ) {
  */
 function yalla_theme_lic_body( $key, $site_url = '' ) {
 	return array(
-		'license_key' => $key,
-		'site_url'    => '' !== $site_url ? $site_url : yalla_theme_site_home(),
-		'product'     => YALLA_THEME_LIC_PRODUCT,
-		'version'     => YALLA_THEME_VERSION,
-		'wp_version'  => get_bloginfo( 'version' ),
+		'license_key'    => $key,
+		'site_url'       => '' !== $site_url ? $site_url : yalla_theme_site_home(),
+		'product'        => YALLA_THEME_LIC_PRODUCT,
+		'version'        => YALLA_THEME_VERSION,
+		// Yallapp's licence API reads the installed version from plugin_version, as for Yalla LMS.
+		'plugin_version' => YALLA_THEME_VERSION,
+		'wp_version'     => get_bloginfo( 'version' ),
 	);
 }
 
