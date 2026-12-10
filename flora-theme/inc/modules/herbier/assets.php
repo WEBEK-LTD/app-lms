@@ -11,8 +11,8 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Whether the dark night palette is offered. Off by default: after dark
- * the clock keeps the dusk paper.
+ * Whether night turns dark. Off by default: night is a dimmer blush and
+ * cream paper, like every other phase.
  *
  * @return bool
  */
@@ -38,9 +38,6 @@ function yf_hb_ink_on() {
  */
 function yf_hb_tod( $ts = null ) {
 	$mode = (string) yf_opt( 'herbier.tod', 'auto' );
-	if ( 'night' === $mode && ! yf_hb_night_on() ) {
-		$mode = 'dusk';
-	}
 	if ( in_array( $mode, array( 'dawn', 'day', 'dusk', 'night' ), true ) ) {
 		return $mode;
 	}
@@ -48,9 +45,6 @@ function yf_hb_tod( $ts = null ) {
 		return 'day';
 	}
 	$h = (int) wp_date( 'G', null === $ts ? time() : (int) $ts );
-	if ( ( $h >= 20 || $h < 5 ) && ! yf_hb_night_on() ) {
-		return 'dusk';
-	}
 	if ( $h >= 5 && $h < 8 ) {
 		return 'dawn';
 	}
@@ -101,7 +95,6 @@ function yf_hb_assets() {
 		'window.hbConfig=' . wp_json_encode(
 			array(
 				'tod'      => (string) yf_opt( 'herbier.tod', 'auto' ),
-				'night'    => yf_hb_night_on(),
 				'offset'   => (int) $clock['offset'],
 				'motion'   => yf_on( 'herbier.motion' ),
 				'rtl'      => yf_rtl(),
@@ -155,16 +148,12 @@ add_action( 'wp', 'yf_hb_head_swap', 30 );
  */
 function yf_hb_head() {
 	$mode  = (string) yf_opt( 'herbier.tod', 'auto' );
-	$night = yf_hb_night_on();
-	if ( 'night' === $mode && ! $night ) {
-		$mode = 'dusk';
-	}
 	$off = (int) yf_now()->getOffset();
 	// Tiny and inline on purpose: it must run before the first paint.
-	$js  = '(function(d){d.className+=" yf-js hb-root' . ( yf_hb_ink_on() ? '' : ' hb-soft' ) . '";var m=' . wp_json_encode( $mode ) . ',t="day",N=' . ( $night ? '1' : '0' ) . ';';
-	$js .= 'if(m==="auto"){var n=new Date(Date.now()+' . ( $off * 1000 ) . '),h=n.getUTCHours();t=h>=5&&h<8?"dawn":h>=8&&h<17?"day":h>=17&&h<20?"dusk":N?"night":"dusk";}';
+	$js  = '(function(d){d.className+=" yf-js hb-root' . ( yf_hb_ink_on() ? '' : ' hb-soft' ) . ( yf_hb_night_on() ? ' hb-dark' : '' ) . '";var m=' . wp_json_encode( $mode ) . ',t="day";';
+	$js .= 'if(m==="auto"){var n=new Date(Date.now()+' . ( $off * 1000 ) . '),h=n.getUTCHours();t=h>=5&&h<8?"dawn":h>=8&&h<17?"day":h>=17&&h<20?"dusk":"night";}';
 	$js .= 'else if(m!=="off"){t=m;}';
-	$js .= 'try{var o=localStorage.getItem("hbTod");if(o&&m!=="off"&&/^(dawn|day|dusk|night)$/.test(o)&&(N||o!=="night"))t=o}catch(e){}';
+	$js .= 'try{var o=localStorage.getItem("hbTod");if(o&&m!=="off"&&/^(dawn|day|dusk|night)$/.test(o))t=o}catch(e){}';
 	$js .= 'd.setAttribute("data-hb-tod",t);if(!window.matchMedia||!matchMedia("(prefers-reduced-motion: reduce)").matches)d.className+=" hb-motion";})(document.documentElement);';
 	echo '<script>' . $js . "</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static script with JSON-encoded values.
 
@@ -179,7 +168,7 @@ function yf_hb_head() {
 		'dawn'  => '#efe9e4',
 		'day'   => '#f2f1ec',
 		'dusk'  => '#e6ded4',
-		'night' => '#0f0f0e',
+		'night' => yf_hb_night_on() ? '#0f0f0e' : '#e4dad5',
 	);
 	echo '<meta name="theme-color" content="' . esc_attr( $colors[ $tod ] ) . '">' . "\n";
 	echo '<meta name="view-transition" content="same-origin">' . "\n";

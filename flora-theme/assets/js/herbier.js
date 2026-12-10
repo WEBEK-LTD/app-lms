@@ -71,7 +71,7 @@
 		setInterval(tick, 1000);
 	}
 	function setTod(h) {
-		var t = h >= 5 && h < 8 ? 'dawn' : h >= 8 && h < 17 ? 'day' : h >= 17 && h < 20 ? 'dusk' : C.night ? 'night' : 'dusk';
+		var t = h >= 5 && h < 8 ? 'dawn' : h >= 8 && h < 17 ? 'day' : h >= 17 && h < 20 ? 'dusk' : 'night';
 		try { if (localStorage.getItem('hbTod')) { return; } } catch (e) {}
 		if (root.getAttribute('data-hb-tod') !== t) { root.setAttribute('data-hb-tod', t); }
 	}
