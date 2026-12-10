@@ -1,0 +1,44 @@
+/* Flora Admin: Yalla LMS's admin (yl-admin.css) with the florist's rose accent and the theme's own controls. */
+.yf-admin{--brand:#f0789a;--brand-ink:#1a0710;--brand-soft:rgba(240,120,154,.13)}
+.yf-admin[data-yl-theme="light"]{--brand:#b3264f;--brand-ink:#fff;--brand-soft:rgba(179,38,79,.09)}
+.yf-admin-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand)}
+.yf-admin .yl-brand img{object-fit:contain;background:#fff}
+.yf-even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.yf-tabbody{min-width:0}
+.yf-tabbody>.yl-tile+.yl-tile{margin-top:14px}
+.yf-checklist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.yf-checklist li{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;color:var(--mut)}
+.yf-checklist li.ok{color:var(--ink)}.yf-checklist li.ok .yl-ic{color:var(--ok)}
+.yf-checklist a:hover{text-decoration:underline}
+/* language tabs on translatable fields */
+.yf-i18n{display:grid;gap:6px;min-width:0}
+.yf-i18n__tabs{display:flex;gap:4px}
+.yf-i18n__tabs button{all:unset;cursor:pointer;font:600 11.5px/1 var(--font);letter-spacing:.06em;padding:6px 9px;border-radius:8px;color:var(--mut);background:transparent;border:1px solid var(--line)}
+.yf-i18n__tabs button.on{background:var(--brand-soft);color:var(--brand);border-color:transparent}
+.yf-i18n__tabs button.has::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ok);margin-inline-start:6px;vertical-align:middle}
+/* editable tables */
+.yf-rows__wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.yf-rows__tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.yf-rows__tbl th{text-align:start;font-weight:600;color:var(--mut);font-size:12.5px;padding:9px 8px;white-space:nowrap}
+.yf-rows__tbl td{padding:6px 8px;border-top:1px solid var(--line-2);vertical-align:middle}
+.yf-rows__tbl td .yl-field{min-width:90px;height:38px}
+.yf-rows__tbl td.yf-rm{width:1%}
+.yf-cell-i18n{display:grid;gap:4px;min-width:180px}
+.yf-rows>.yl-btn{margin-top:8px}
+/* images */
+.yf-img{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.yf-img img{max-height:64px;max-width:200px;border-radius:8px;border:1px solid var(--line);background:#fff;padding:4px}
+.yf-gallery__list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.yf-gallery__list img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.yf-rich{background:#fff;border-radius:12px;overflow:hidden;color:#111}
+/* small shared pieces for module screens */
+.yf-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.yf-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--chip);color:var(--mut)}
+.yf-pill.ok{background:var(--ok-soft);color:var(--ok)}.yf-pill.w{background:var(--warn-soft);color:var(--warn)}.yf-pill.b{background:var(--bad-soft);color:var(--bad)}
+.yf-list{display:grid;gap:10px}
+.yf-item{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--tile)}
+.yf-item .t{flex:1;min-width:0}.yf-item .t b{display:block}.yf-item .t span{color:var(--mut);font-size:13px}
+.yf-modal{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;background:rgba(0,0,0,.55);padding:20px}
+.yf-modal[hidden]{display:none}
+.yf-modal>.yl-tile{width:min(720px,100%);max-height:88vh;overflow:auto;padding:24px;background:var(--bg-2)}
+@media (max-width:900px){.yf-even{grid-template-columns:1fr}}

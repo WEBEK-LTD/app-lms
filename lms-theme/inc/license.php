@@ -25,7 +25,8 @@
  *
  * Calls (https://yallapp.com.tr/api/v1, the same licence system as Yalla LMS):
  * POST /licenses/activate|check|deactivate with product "yalla_theme",
- * GET /theme/yalla/info for updates, GET /plugin/yalla-lms/offer for prices.
+ * GET /theme/yalla/info for updates (another Yalla theme that shares this
+ * file names its own release with YALLA_THEME_RELEASE_SLUG), GET /plugin/yalla-lms/offer for prices.
  * The code is only ever sent to Yallapp; it is never printed in a page.
  *
  * @package Yalla
@@ -577,7 +578,7 @@ function yalla_theme_lic_release_info() {
 		return $hit ? $hit : null;
 	}
 	$r    = wp_remote_get(
-		yalla_theme_lic_api() . '/theme/yalla/info?' . http_build_query(
+		yalla_theme_lic_api() . '/theme/' . ( defined( 'YALLA_THEME_RELEASE_SLUG' ) ? YALLA_THEME_RELEASE_SLUG : 'yalla' ) . '/info?' . http_build_query(
 			array(
 				'license_key' => $key,
 				'site_url'    => yalla_theme_site_home(),

@@ -1,0 +1,31 @@
+/* Appearance › Theme licence. Restrained, WordPress admin colours. */
+.ylic{max-width:980px}
+.ylic-lead{font-size:14px;color:#50575e;max-width:720px}
+.ylic-card,.ylic-offer{background:#fff;border:1px solid #dcdcde;border-radius:12px;padding:20px 22px;margin-top:16px}
+.ylic-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.ylic-host{color:#50575e;font-weight:600}
+.ylic-tag{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:7px;font-size:12px;font-weight:600;background:#f0f0f1;color:#1d2327}
+.ylic-tag.is-ok{background:#edfaef;color:#00703c}
+.ylic-tag.is-warn{background:#fcf9e8;color:#8a6100}
+.ylic-tag.is-bad{background:#fcf0f1;color:#b32d2e}
+.ylic-dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:0 0 14px}
+.ylic-dl dt{color:#646970}
+.ylic-dl dd{margin:0;color:#1d2327}
+.ylic-acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.ylic-acts form{margin:0}
+.ylic-quiet{color:#b32d2e!important;border-color:#dcdcde!important}
+.ylic-form{border-top:1px solid #f0f0f1;padding-top:14px}
+.ylic-form label{display:block;font-weight:600;margin-bottom:6px}
+.ylic-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ylic-in input{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em}
+.ylic-offer h2{margin:0 0 4px}
+.ylic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.ylic-item{display:flex;flex-direction:column;gap:8px;border:1px solid #dcdcde;border-radius:10px;padding:16px}
+.ylic-item.is-best{border-color:#2271b1}
+.ylic-item b{font-size:15px}
+.ylic-item p{margin:0;color:#646970;flex:1}
+.ylic-price{color:#646970}
+.ylic-price strong{font-size:22px;color:#1d2327;font-variant-numeric:tabular-nums}
+.ylic-price s{color:#8c8f94}
+.ylic-off{font-size:12.5px;font-weight:600;color:#00703c}
+.ylic-item .button{align-self:flex-start}

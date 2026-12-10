@@ -1,0 +1,75 @@
+/*
+ * Yalla Flora design tokens. Every stylesheet of the theme uses these
+ * variables; Flora Admin › Design overrides the colour and font values
+ * (printed inline after this file). Read docs/DESIGN.md first.
+ */
+:root{
+	/* Colour: an atelier palette named after the materials of a flower shop. */
+	--yf-paper:#faf6f0;      /* ivory petal: page background */
+	--yf-paper-2:#f3ece2;    /* linen: alternate bands, cards on paper */
+	--yf-paper-3:#ebe1d3;    /* kraft: wrapping-paper tone, input fills */
+	--yf-blush:#f2d8d0;      /* blush petal: soft highlight bands */
+	--yf-rose:#8e2c48;       /* garden rose: primary actions, links */
+	--yf-rose-2:#a8405e;     /* rose, hover */
+	--yf-wine:#4a1427;       /* deep wine: dark bands, footer */
+	--yf-moss:#34483a;       /* stem green: secondary */
+	--yf-sage:#a9b8a0;       /* sage leaf: quiet accents, success */
+	--yf-pollen:#c08a4a;     /* pollen gold: tiny accents, seals, stars */
+	--yf-ink:#1f1a17;        /* text */
+	--yf-ink-2:#5b524c;      /* secondary text */
+	--yf-ink-3:#8d847d;      /* hints */
+	--yf-line:rgba(31,26,23,.12);
+	--yf-line-2:rgba(31,26,23,.07);
+	--yf-on-dark:#f7efe6;    /* text on wine/moss */
+	--yf-danger:#a23a2a;
+	--yf-success:#3f6b4a;
+
+	/* Type */
+	--yf-font-display:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;
+	--yf-font-body:"DM Sans","Helvetica Neue",Arial,sans-serif;
+	--yf-font-ar-display:"Amiri","Noto Naskh Arabic","Times New Roman",serif;
+	--yf-font-ar-body:"IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,sans-serif;
+	--yf-fs-xs:.75rem;
+	--yf-fs-sm:.875rem;
+	--yf-fs-md:1rem;
+	--yf-fs-lg:1.125rem;
+	--yf-fs-xl:clamp(1.35rem,1.1rem + .9vw,1.75rem);
+	--yf-fs-2xl:clamp(1.75rem,1.3rem + 1.8vw,2.6rem);
+	--yf-fs-3xl:clamp(2.3rem,1.5rem + 3.2vw,4rem);
+	--yf-fs-4xl:clamp(2.9rem,1.6rem + 5.4vw,6.2rem);
+	--yf-lh-tight:1.04;
+	--yf-lh-head:1.12;
+	--yf-lh-body:1.65;
+	--yf-track-eyebrow:.18em;
+
+	/* Space and shape */
+	--yf-s1:4px;--yf-s2:8px;--yf-s3:12px;--yf-s4:16px;--yf-s5:24px;--yf-s6:32px;--yf-s7:48px;--yf-s8:72px;--yf-s9:112px;
+	--yf-section:clamp(64px,5vw + 40px,136px); /* vertical rhythm between sections */
+	--yf-wrap:1320px;
+	--yf-wrap-narrow:880px;
+	--yf-gutter:clamp(18px,3vw,40px);
+	--yf-radius-sm:6px;
+	--yf-radius:14px;
+	--yf-radius-lg:28px;
+	--yf-arch:999px 999px var(--yf-radius-sm) var(--yf-radius-sm); /* the signature arch frame */
+	--yf-pill:999px;
+
+	/* Depth and motion */
+	--yf-shadow-1:0 1px 2px rgba(31,26,23,.05),0 8px 24px -16px rgba(31,26,23,.25);
+	--yf-shadow-2:0 2px 6px rgba(31,26,23,.06),0 30px 60px -30px rgba(74,20,39,.35);
+	--yf-ease:cubic-bezier(.2,.7,.1,1);
+	--yf-ease-out:cubic-bezier(.16,1,.3,1);
+	--yf-dur:.45s;
+	--yf-dur-slow:.9s;
+	--yf-focus:0 0 0 3px rgba(142,44,72,.28);
+}
+:root[dir="rtl"],html[lang^="ar"]{
+	--yf-font-display:var(--yf-font-ar-display);
+	--yf-font-body:var(--yf-font-ar-body);
+	--yf-track-eyebrow:0;
+	--yf-lh-head:1.35;
+	--yf-lh-body:1.85;
+}
+@media (prefers-reduced-motion:reduce){
+	:root{--yf-dur:0s;--yf-dur-slow:0s}
+}

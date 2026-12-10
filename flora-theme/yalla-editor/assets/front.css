@@ -1,0 +1,183 @@
+/* Yalla Editor pages: the layout and the basic widgets. Every rule here sits
+   in :where() (no weight), so the settings chosen for an element always win.
+   Colours come from the theme's tokens, so pages follow the Academy or Noir
+   style and light or dark mode. */
+/* The widgets' own tokens: the classic theme's when it is loaded, else the
+   Yalla Academy look's, else plain values. Set on the page box, so dark
+   bands and modes of the theme follow. */
+:where(.ye-page){
+  --ye-brand:var(--brand,var(--yac-red,#1f6f5c));--ye-brand-t:var(--brand-t,var(--yac-navy,#1f6f5c));--ye-brand-ink:var(--brand-ink,#fff);--ye-brand-soft:var(--brand-soft,var(--yac-chip,#eef4f2));--ye-ink:var(--ink,var(--yac-ink,#1d2327));--ye-ink-2:var(--ink-2,var(--yac-text,#3c434a));--ye-mut:var(--mut,var(--yac-muted,#646970));--ye-line:var(--line,var(--yac-line,#e3e8e6));--ye-soft:var(--soft,var(--yac-mist,#f4f6f5));--ye-soft-2:var(--soft-2,var(--yac-line-2,#e9eeec));--ye-panel:var(--panel,var(--yac-navy,#0b1311));--ye-surface:var(--surface,#fff);--ye-ok:var(--ok,#1a7f37);--ye-ok-soft:var(--ok-soft,#e9f6ec);--ye-warn:var(--warn,#9a6700);--ye-warn-soft:var(--warn-soft,#fff8c5);--ye-bad:var(--bad,#d1242f);--ye-bad-soft:var(--bad-soft,#ffebe9);--ye-r-sm:var(--r-sm,var(--yac-r-sm,12px));--ye-r-xs:var(--r-xs,8px);--ye-ease:var(--ease,var(--yac-ease,ease));--ye-wrap:var(--wrap,calc(var(--yac-wrap,1280px) - 2 * var(--yac-gutter,20px)));--ye-gx:var(--gx,var(--yac-gutter,20px));--ye-star:var(--star,var(--ye-brand));
+  --ye-g-primary:var(--ye-brand);--ye-g-accent:var(--ye-brand-t);--ye-g-text:var(--ye-ink);--ye-g-muted:var(--ye-mut);
+  --ye-g-panel:var(--ye-panel);--ye-g-soft:var(--ye-soft);--ye-g-surface:var(--ye-surface);--ye-g-line:var(--ye-line);
+  --ye-boxed:var(--ye-wrap)
+}
+:where(.ye-page){display:block;position:relative}
+:where(.ye-page) *,:where(.ye-page) *::before,:where(.ye-page) *::after{box-sizing:border-box}
+:where(.ye-el){position:relative;min-width:0}
+:where(.ye-con){display:flex;flex-direction:column;width:100%}
+:where(.ye-con > .ye-con-in){display:flex;flex-direction:column;gap:20px;width:100%;margin-inline:auto;min-width:0}
+:where(.ye-con-boxed > .ye-con-in){max-width:var(--ye-boxed)}
+/* A boxed section on the page keeps the theme's side gap at every width, as its own sections do. */
+:where(.ye-page > .ye-con-boxed > .ye-con-in){max-width:min(var(--ye-boxed),100% - 2 * var(--ye-gx))}
+:where(.ye-con-grid > .ye-con-in){display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+:where(.ye-con-in > .ye-con){flex:0 1 auto}
+:where(.ye-con-link){position:absolute;inset:0;z-index:2}
+/* Free arrangement: each element at the place its Position settings give
+   (as CSS variables, from the start side and the top), the area at least as
+   tall as its lowest element (measured by the editor, --ye-free-h). On
+   mobile the elements stand one under the other, unless the container keeps
+   their places. These rules carry weight: the place wins over the element's
+   own margin and width. */
+:where(.ye-el){--ye-fx:0px;--ye-fy:0px;--ye-fw:auto;--ye-fh:auto}
+:where(.ye-con-in){--ye-free-h:0px;--ye-min-h:0px}
+@media (min-width:768px){
+  .ye-con.ye-con-free > .ye-con-in{display:block;position:relative;isolation:isolate;min-height:max(var(--ye-free-h),var(--ye-min-h))}
+  .ye-con.ye-con-free > .ye-con-in > .ye-el{position:absolute;inset-inline-start:var(--ye-fx);top:var(--ye-fy);width:var(--ye-fw);height:var(--ye-fh);max-width:none;margin:0}
+}
+@media (max-width:767px){
+  .ye-con.ye-con-free.ye-free-m > .ye-con-in{display:block;position:relative;isolation:isolate;min-height:max(var(--ye-free-h),var(--ye-min-h))}
+  .ye-con.ye-con-free.ye-free-m > .ye-con-in > .ye-el{position:absolute;inset-inline-start:var(--ye-fx);top:var(--ye-fy);width:var(--ye-fw);height:var(--ye-fh);max-width:none;margin:0}
+}
+:where(.ye-page img){max-width:100%;height:auto;vertical-align:middle}
+
+/* Hidden per device */
+@media (min-width:1025px){.ye-page .ye-hide-d{display:none!important}}
+@media (min-width:768px) and (max-width:1024px){.ye-page .ye-hide-t{display:none!important}}
+@media (max-width:767px){.ye-page .ye-hide-m{display:none!important}}
+
+/* Heading and text */
+:where(.ye-heading){margin:0;color:var(--ye-ink);line-height:1.2;font-weight:700}
+:where(.ye-heading.ye-size-sm){font-size:18px}
+:where(.ye-heading.ye-size-md){font-size:24px}
+:where(.ye-heading.ye-size-lg){font-size:clamp(28px,4vw,36px)}
+:where(.ye-heading.ye-size-xl){font-size:clamp(34px,6vw,56px);letter-spacing:-.02em}
+:where(.ye-heading a){color:inherit;text-decoration:none}
+:where(.ye-text){color:var(--ye-ink-2);line-height:1.7}
+:where(.ye-text) > :first-child{margin-top:0}
+:where(.ye-text) > :last-child{margin-bottom:0}
+:where(.ye-text a){color:var(--ye-brand-t)}
+
+/* Image */
+:where(.ye-figure){margin:0}
+:where(.ye-figure figcaption){margin-top:8px;font-size:14px;color:var(--ye-mut)}
+
+/* Button: the theme's button styles, and these under the Yalla Academy look
+   (which has its own). One class of weight: above the look's link colours,
+   below an element's own settings. */
+.yac :where(.ye-btn-wrap .yl-btn){display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 22px;border-radius:999px;border:1px solid transparent;background:none;font-weight:700;font-size:15px;line-height:1;white-space:nowrap;text-decoration:none;transition:background-color .2s,border-color .2s,color .2s}
+.yac :where(.ye-btn-wrap .yl-btn.is-pri),.yac :where(.ye-btn-wrap .yl-btn.is-pri:hover){background:var(--ye-brand);color:#fff}
+.yac :where(.ye-btn-wrap .yl-btn.is-line),.yac :where(.ye-btn-wrap .yl-btn.is-line:hover){border-color:var(--ye-ink);color:var(--ye-ink);background:var(--ye-surface)}
+.yac :where(.ye-btn-wrap .yl-btn.is-dark),.yac :where(.ye-btn-wrap .yl-btn.is-dark:hover){background:var(--ye-panel);color:#fff}
+.yac :where(.ye-btn-wrap .yl-btn.is-soft),.yac :where(.ye-btn-wrap .yl-btn.is-soft:hover){background:var(--ye-soft);color:var(--ye-ink)}
+.yac :where(.ye-btn-wrap .yl-btn.is-ghost),.yac :where(.ye-btn-wrap .yl-btn.is-ghost:hover){color:var(--ye-brand-t);padding-inline:0}
+.yac :where(.ye-btn-wrap .yl-btn:hover){filter:brightness(1.08)}
+.yac :where(.ye-btn-wrap .yl-btn.is-sm){height:40px;padding:0 16px;font-size:14px}
+.yac :where(.ye-btn-wrap .yl-btn.is-xs){height:34px;padding:0 13px;font-size:13.5px}
+.yac :where(.ye-btn-wrap .yl-btn.is-lg){height:54px;padding:0 26px;font-size:16px}
+:where(.ye-btn-wrap .yl-btn.is-wide){width:100%}
+:where(.ye-btn-wrap .ye-btn-i){flex:none}
+
+/* Icon */
+:where(.ye-icon){--ye-i:48px;display:inline-flex;align-items:center;justify-content:center;color:var(--ye-brand-t);line-height:0;transition:color .2s,background-color .2s}
+:where(.ye-icon svg){width:var(--ye-i);height:var(--ye-i)}
+:where(.ye-icon.is-stacked){background:var(--ye-brand-soft);padding:.4em;border-radius:12px}
+:where(.ye-icon.is-framed){border:2px solid currentColor;padding:.4em;border-radius:12px}
+:where(.ye-icon.is-circle){border-radius:50%}
+:where(.ye-icon.is-square){border-radius:0}
+:where(.ye-icon-wrap a){display:inline-flex;color:inherit}
+
+/* Icon box, image box */
+:where(.ye-box){display:flex;flex-direction:column;gap:16px}
+:where(.ye-box-media){flex:none;line-height:0}
+:where(.ye-box-media .ye-icon){--ye-i:32px}
+:where(.ye-box-title){margin:0 0 6px;font-size:20px;color:var(--ye-ink);line-height:1.3}
+:where(.ye-box-title a){color:inherit;text-decoration:none}
+:where(.ye-box-desc){margin:0;color:var(--ye-ink-2);line-height:1.6}
+:where(.ye-box-media img){border-radius:var(--ye-r-sm,12px)}
+
+/* Divider, spacer */
+:where(.ye-divider){display:flex;align-items:center;gap:14px;width:100%;padding-block:12px}
+:where(.ye-divider-line){flex:1;border-block-start:1px solid var(--ye-line)}
+:where(.ye-divider-el){flex:none;color:var(--ye-mut);line-height:1}
+:where(.ye-spacer){height:50px}
+
+/* Video, map */
+:where(.ye-video){position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:var(--ye-r-sm,12px);background:#000}
+:where(.ye-video iframe,.ye-video video){position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+:where(.ye-map iframe){display:block;width:100%;height:350px;border:0;border-radius:var(--ye-r-sm,12px)}
+
+/* Icon list */
+:where(.ye-ilist){list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+:where(.ye-ilist.is-inline){flex-direction:row;flex-wrap:wrap;gap:20px}
+:where(.ye-ilist li),:where(.ye-ilist li > a){display:flex;align-items:center;gap:10px;color:var(--ye-ink-2)}
+:where(.ye-ilist a){text-decoration:none}
+:where(.ye-ilist svg){flex:none;width:18px;height:18px;color:var(--ye-brand-t)}
+
+/* Tabs */
+:where(.ye-tabs){display:flex;flex-direction:column}
+:where(.ye-tabs-nav){display:flex;flex-wrap:wrap;gap:4px;border-block-end:1px solid var(--ye-line)}
+:where(.ye-tabs .ye-pane-t){appearance:none;border:0;background:none;padding:12px 18px;font:inherit;font-weight:600;color:var(--ye-mut);cursor:pointer;border-block-end:2px solid transparent;margin-block-end:-1px}
+:where(.ye-tabs .ye-pane-t.is-on){color:var(--ye-ink);border-block-end-color:var(--ye-brand)}
+:where(.ye-tabs .ye-pane-c){padding:18px 2px;color:var(--ye-ink-2);line-height:1.7}
+:where(.ye-tabs.is-vertical){flex-direction:row;gap:24px}
+:where(.ye-tabs.is-vertical .ye-tabs-nav){flex-direction:column;border-block-end:0;border-inline-end:1px solid var(--ye-line);flex:none;min-width:180px}
+:where(.ye-tabs.is-vertical .ye-pane-t){text-align:start;border-block-end:0;border-inline-end:2px solid transparent;margin-inline-end:-1px}
+:where(.ye-tabs.is-vertical .ye-pane-t.is-on){border-inline-end-color:var(--ye-brand)}
+@media (max-width:767px){:where(.ye-tabs.is-vertical){flex-direction:column}:where(.ye-tabs.is-vertical .ye-tabs-nav){flex-direction:row;border-inline-end:0;border-block-end:1px solid var(--ye-line)}}
+
+/* Accordion */
+:where(.ye-acc){display:flex;flex-direction:column;gap:10px}
+:where(.ye-acc details){border:1px solid var(--ye-line);border-radius:var(--ye-r-sm,12px);background:var(--ye-surface)}
+:where(.ye-acc .ye-pane-t){display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;cursor:pointer;list-style:none;font-weight:600;color:var(--ye-ink)}
+:where(.ye-acc .ye-pane-t)::-webkit-details-marker{display:none}
+:where(.ye-acc .ye-pane-h){margin:0;font:inherit;color:inherit}
+:where(.ye-acc .ye-pane-i){flex:none;transition:transform .2s}
+:where(.ye-acc details[open] .ye-pane-i){transform:rotate(180deg)}
+:where(.ye-acc .ye-pane-c){padding:0 18px 16px;color:var(--ye-ink-2);line-height:1.7}
+
+/* Counter, progress, rating */
+:where(.ye-counter-n){font-size:44px;font-weight:800;line-height:1.1;color:var(--ye-ink);font-variant-numeric:tabular-nums}
+:where(.ye-counter-t){margin-top:6px;color:var(--ye-mut)}
+:where(.ye-prog-top){display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;font-weight:600;color:var(--ye-ink)}
+:where(.ye-prog-track){height:10px;border-radius:999px;background:var(--ye-soft-2,var(--ye-soft));overflow:hidden}
+:where(.ye-prog-fill){height:100%;border-radius:inherit;background:var(--ye-brand);color:var(--ye-brand-ink);font-size:12px;line-height:1;display:flex;align-items:center;padding-inline:8px;white-space:nowrap;transition:width 1.2s var(--ye-ease,ease)}
+:where(.ye-rating){display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+:where(.ye-rating-t){color:var(--ye-ink);font-weight:600}
+:where(.ye-stars){--ye-i:20px;position:relative;display:inline-flex;color:var(--ye-line);line-height:0}
+:where(.ye-stars svg){width:var(--ye-i);height:var(--ye-i);flex:none}
+:where(.ye-stars-on){position:absolute;inset-block:0;inset-inline-start:0;display:inline-flex;overflow:hidden;color:var(--ye-star,var(--ye-brand))}
+
+/* Testimonial */
+:where(.ye-testi){margin:0}
+:where(.ye-testi-q){margin:0 0 16px;font-size:18px;line-height:1.6;color:var(--ye-ink)}
+:where(.ye-testi-who){display:flex;align-items:center;gap:12px}
+:where(.ye-testi-who img){width:52px;height:52px;border-radius:50%;object-fit:cover}
+:where(.ye-testi-who > span){display:flex;flex-direction:column}
+:where(.ye-testi-n){font-weight:700;color:var(--ye-ink)}
+:where(.ye-testi-j){font-size:14px;color:var(--ye-mut)}
+
+/* Gallery */
+:where(.ye-gallery){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+:where(.ye-gallery figure){margin:0}
+:where(.ye-gallery img){display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--ye-r-xs,8px)}
+
+/* Social links */
+:where(.ye-social){list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+:where(.ye-social a){display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--ye-line);border-radius:999px;color:var(--ye-ink);text-decoration:none;font-size:14px;transition:color .2s,border-color .2s}
+:where(.ye-social a:hover){border-color:var(--ye-brand);color:var(--ye-brand-t)}
+
+/* Alert */
+:where(.ye-alert){display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:1px solid var(--ye-line);border-radius:var(--ye-r-sm,12px);background:var(--ye-soft);color:var(--ye-ink)}
+:where(.ye-alert.is-success){background:var(--ye-ok-soft);border-color:color-mix(in srgb,var(--ye-ok) 30%,transparent)}
+:where(.ye-alert.is-warning){background:var(--ye-warn-soft);border-color:color-mix(in srgb,var(--ye-warn) 30%,transparent)}
+:where(.ye-alert.is-danger){background:var(--ye-bad-soft);border-color:color-mix(in srgb,var(--ye-bad) 30%,transparent)}
+:where(.ye-alert > div){flex:1;display:flex;flex-direction:column;gap:2px}
+:where(.ye-alert-i){flex:none;margin-top:2px}
+:where(.ye-alert.is-success .ye-alert-i){color:var(--ye-ok)}
+:where(.ye-alert.is-warning .ye-alert-i){color:var(--ye-warn)}
+:where(.ye-alert.is-danger .ye-alert-i){color:var(--ye-bad)}
+:where(.ye-alert-d){color:var(--ye-ink-2)}
+:where(.ye-alert-x){flex:none;appearance:none;border:0;background:none;padding:2px;color:inherit;cursor:pointer;line-height:0}
+
+/* Canvas template */
+:where(body.ye-canvas){margin:0}
