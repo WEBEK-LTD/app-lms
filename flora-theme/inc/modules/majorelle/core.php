@@ -8,104 +8,34 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Is Majorelle the template of this request? (Flora Admin › Design ›
- * Template; an administrator can preview the other template with
- * ?yf_template=majorelle|atelier.)
+ * Registers Majorelle with the templates (inc/core/templates.php).
+ *
+ * @param array $list Templates.
+ * @return array
+ */
+function yf_mj_register_template( $list ) {
+	$list['majorelle'] = array(
+		'label' => __( 'Majorelle', 'yalla-flora' ),
+		'dir'   => 'majorelle',
+		'demo'  => 'mj-',
+	);
+	return $list;
+}
+add_filter( 'yf_templates', 'yf_mj_register_template' );
+
+/**
+ * Is Majorelle the template of this request?
  *
  * @return bool
  */
 function yf_mj_active() {
-	static $on = null;
-	if ( null !== $on && did_action( 'wp' ) ) {
-		return $on;
-	}
-	$tpl = (string) yf_opt( 'design.template', 'atelier' );
-	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only preview switch for administrators.
-	if ( isset( $_GET['yf_template'] ) && did_action( 'init' ) && current_user_can( 'edit_theme_options' ) ) {
-		$tpl = sanitize_key( wp_unslash( $_GET['yf_template'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	}
 	/**
 	 * Whether the Majorelle template draws this request.
 	 *
 	 * @param bool $on On.
 	 */
-	$on = (bool) apply_filters( 'yf_mj_active', 'majorelle' === $tpl );
-	return $on;
+	return (bool) apply_filters( 'yf_mj_active', function_exists( 'yf_template' ) && 'majorelle' === yf_template() );
 }
-
-/**
- * The part path Majorelle has for a part, if any.
- *
- * @param string $slug Path under template-parts/ without .php.
- * @return string
- */
-function yf_mj_part_slug( $slug ) {
-	if ( ! yf_mj_active() || 0 === strpos( $slug, 'majorelle/' ) ) {
-		return $slug;
-	}
-	return is_readable( YF_DIR . 'template-parts/majorelle/' . $slug . '.php' ) ? 'majorelle/' . $slug : $slug;
-}
-add_filter( 'yf_part_slug', 'yf_mj_part_slug' );
-
-/**
- * Page templates: template-parts/majorelle/templates/<file> for the theme's
- * own templates, template-parts/majorelle/woocommerce/<file> for WooCommerce's.
- *
- * @param string $template Chosen template.
- * @return string
- */
-function yf_mj_template_include( $template ) {
-	if ( ! yf_mj_active() || ! is_string( $template ) || '' === $template ) {
-		return $template;
-	}
-	$file  = wp_normalize_path( $template );
-	$theme = wp_normalize_path( YF_DIR );
-	$rel   = '';
-	if ( 0 === strpos( $file, $theme ) ) {
-		$rel = substr( $file, strlen( $theme ) );
-	} elseif ( yf_wc() && 0 === strpos( $file, wp_normalize_path( WC()->plugin_path() . '/templates/' ) ) ) {
-		$rel = 'woocommerce/' . substr( $file, strlen( wp_normalize_path( WC()->plugin_path() . '/templates/' ) ) );
-	}
-	if ( '' === $rel || 0 === strpos( $rel, 'template-parts/' ) ) {
-		return $template;
-	}
-	$cand = 0 === strpos( $rel, 'woocommerce/' ) ? 'template-parts/majorelle/' . $rel : 'template-parts/majorelle/templates/' . $rel;
-	return is_readable( YF_DIR . $cand ) ? YF_DIR . $cand : $template;
-}
-add_filter( 'template_include', 'yf_mj_template_include', 1000 );
-
-/**
- * WooCommerce templates (cart, checkout, account, loop…), except emails.
- *
- * @param string $template      Located template.
- * @param string $template_name Name like "cart/cart.php".
- * @return string
- */
-function yf_mj_wc_template( $template, $template_name ) {
-	if ( ! yf_mj_active() || 0 === strpos( (string) $template_name, 'emails/' ) ) {
-		return $template;
-	}
-	$cand = YF_DIR . 'template-parts/majorelle/woocommerce/' . ltrim( (string) $template_name, '/' );
-	return is_readable( $cand ) ? $cand : $template;
-}
-add_filter( 'wc_get_template', 'yf_mj_wc_template', 20, 2 );
-
-/**
- * WooCommerce template parts (content-product.php…).
- *
- * @param string $template Located part.
- * @param string $slug     Slug.
- * @param string $name     Name.
- * @return string
- */
-function yf_mj_wc_template_part( $template, $slug, $name ) {
-	if ( ! yf_mj_active() ) {
-		return $template;
-	}
-	$cand = YF_DIR . 'template-parts/majorelle/woocommerce/' . $slug . ( $name ? '-' . $name : '' ) . '.php';
-	return is_readable( $cand ) ? $cand : $template;
-}
-add_filter( 'wc_get_template_part', 'yf_mj_wc_template_part', 20, 3 );
 
 /**
  * Body classes.
@@ -115,7 +45,6 @@ add_filter( 'wc_get_template_part', 'yf_mj_wc_template_part', 20, 3 );
  */
 function yf_mj_body_class( $classes ) {
 	if ( yf_mj_active() ) {
-		$classes[] = 'yf-tpl-majorelle';
 		$classes[] = 'mj';
 	}
 	return $classes;

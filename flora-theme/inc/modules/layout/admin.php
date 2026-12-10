@@ -38,10 +38,7 @@ function yf_layout_admin_views() {
 									'key'     => 'design.template',
 									'type'    => 'seg',
 									'label'   => __( 'Template', 'yalla-flora' ),
-									'options' => array(
-										'atelier'   => __( 'Atelier', 'yalla-flora' ),
-										'majorelle' => __( 'Majorelle', 'yalla-flora' ),
-									),
+									'options' => function_exists( 'yf_templates' ) ? wp_list_pluck( yf_templates(), 'label' ) : array( 'atelier' => __( 'Atelier', 'yalla-flora' ) ),
 								),
 							),
 						),

@@ -18,7 +18,7 @@ function yf_mj_toc( $html, $uid ) {
 	$items = array();
 	$n     = 0;
 	$html  = (string) preg_replace_callback(
-		'#<(h2|h3)([^>]*)>(.*?)</\1>#is',
+		'#<(h2|h3|h4)([^>]*)>(.*?)</\1>#is',
 		function ( $m ) use ( &$items, &$n, $uid ) {
 			++$n;
 			$text = trim( wp_strip_all_tags( $m[3] ) );
@@ -28,14 +28,18 @@ function yf_mj_toc( $html, $uid ) {
 		},
 		$html
 	);
-	// Only one level in the contents: the top one the text uses.
-	$top = array_filter(
-		$items,
-		function ( $i ) {
-			return 'h2' === $i[0];
-		}
+	// Only one level in the contents: the highest the text uses (policies start at h3).
+	$levels = array_unique( wp_list_pluck( $items, 0 ) );
+	sort( $levels );
+	$level  = $levels ? $levels[0] : 'h2';
+	$top    = array_values(
+		array_filter(
+			$items,
+			function ( $i ) use ( $level ) {
+				return $level === $i[0];
+			}
+		)
 	);
-	$top = $top ? $top : $items;
 	if ( count( $top ) < 2 ) {
 		return array( $html, '' );
 	}

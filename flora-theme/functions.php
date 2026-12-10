@@ -33,6 +33,7 @@ require YF_DIR . 'inc/core/helpers.php';
 require YF_DIR . 'inc/core/options.php';
 require YF_DIR . 'inc/core/i18n-base.php';
 require YF_DIR . 'inc/core/setup.php';
+require YF_DIR . 'inc/core/templates.php';
 require YF_DIR . 'inc/yalla/license.php';
 require YF_DIR . 'inc/yalla/compat.php';
 require YF_DIR . 'inc/admin/framework.php';
