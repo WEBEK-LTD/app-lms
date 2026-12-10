@@ -479,3 +479,11 @@ body.mj ::selection{background:var(--mj-blue);color:var(--mj-ivory)}
 	.yf-cartbtn.is-bloom,.yf-cartbtn.is-bloom .yf-cartbtn__count,.yf-wish[aria-pressed="true"] .yf-wish__on{animation:none}
 	.mj-card.has-alt .mj-card__img--alt{transition:none}
 }
+/* The drawer's menu: full width, set in the display face */
+.mj-dnav.yf-nav{display:block;inline-size:100%}
+.mj-dnav .mj-dnav__list{display:block;inline-size:100%}
+.mj-dnav .mj-nav__item{display:flex;flex-wrap:wrap;align-items:center;inline-size:100%}
+.mj-dnav .mj-nav__item--d0>.mj-nav__link{flex:1;display:block;min-block-size:0;padding:16px 0;font:400 1.75rem/1.1 var(--mj-display);letter-spacing:0;text-transform:none}
+:root[dir="rtl"] .mj-dnav .mj-nav__item--d0>.mj-nav__link{font:400 1.6rem/1.5 var(--mj-ar-display)}
+.mj-dnav .mj-nav__item--d0>.mj-nav__link::after{display:none}
+.mj-dnav .mj-nav__item--d0.is-current>.mj-nav__link{color:var(--mj-blue)}
