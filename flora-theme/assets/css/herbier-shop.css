@@ -206,7 +206,7 @@ html[dir="rtl"] .hb-sheet__name{font-size:clamp(1.8rem,1.2rem + 1.6vw,2.6rem);li
 @keyframes hb-draw{to{stroke-dashoffset:0}}
 @keyframes hb-bloom{to{transform:scale(1)}}
 .hb-stems__cap{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:end;min-width:110px}
-.hb-stems__n{font-family:var(--hb-serif);font-size:68px;line-height:.8;letter-spacing:-.04em;font-variation-settings:"opsz" 96;font-feature-settings:"lnum","tnum"}
+.hb-stems__n{font-family:var(--hb-serif);font-size:68px;line-height:.8;letter-spacing:-.04em;font-variation-settings:"opsz" 72;font-feature-settings:"lnum","tnum"}
 .hb-stems__u{font-size:12px;color:var(--hb-fg-2);max-width:12ch}
 
 .hb-sheet__spectrum{margin-top:22px;padding-top:14px;border-top:1px solid var(--hb-line)}

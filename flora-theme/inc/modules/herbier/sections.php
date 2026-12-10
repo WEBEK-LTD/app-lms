@@ -5,8 +5,10 @@
  *
  * A page's sections come from, in order: the page's own builder content
  * (Yalla Editor, Elementor, blocks: drawn as they are), the page meta
- * _yf_sections (a list of sections, set by a demo importer), or the demo
- * page file the page was made from (demo/majorelle/pages/<key>.php).
+ * _yf_mj_sections (set by the Majorelle and Herbier demos, shared by both
+ * templates), or the demo page file the page was made from
+ * (demo/majorelle/pages/<key>.php). Parts live in template-parts/herbier/folio/
+ * (not sections/, so the theme's own section parts are never replaced).
  *
  * @package YallaFlora
  */
@@ -63,9 +65,11 @@ function yf_hb_page_key( $id ) {
  * @return array[]
  */
 function yf_hb_page_sections( $id ) {
-	$meta = get_post_meta( (int) $id, '_yf_sections', true );
-	if ( is_array( $meta ) && $meta ) {
-		return $meta;
+	foreach ( array( '_yf_mj_sections', '_yf_sections' ) as $mk ) {
+		$meta = get_post_meta( (int) $id, $mk, true );
+		if ( is_array( $meta ) && $meta ) {
+			return array_values( array_filter( $meta, 'is_array' ) );
+		}
 	}
 	$key = yf_hb_page_key( $id );
 	if ( '' === $key ) {
@@ -152,7 +156,7 @@ function yf_hb_section( $type, array $s, array $ctx = array() ) {
 		return '';
 	}
 	$inner = yf_hb_get_part(
-		'sections/' . $type,
+		'folio/' . $type,
 		array(
 			's'   => $s,
 			'ctx' => $ctx,
@@ -393,9 +397,11 @@ add_action( 'admin_post_yf_hb_contact', 'yf_hb_contact_submit' );
  * @return array[]
  */
 function yf_hb_post_sections( $id ) {
-	$meta = get_post_meta( (int) $id, '_yf_sections', true );
-	if ( is_array( $meta ) && $meta ) {
-		return $meta;
+	foreach ( array( '_yf_mj_sections', '_yf_sections' ) as $mk ) {
+		$meta = get_post_meta( (int) $id, $mk, true );
+		if ( is_array( $meta ) && $meta ) {
+			return array_values( array_filter( $meta, 'is_array' ) );
+		}
 	}
 	$demo = (string) get_post_meta( (int) $id, '_yf_demo', true );
 	$slug = 0 === strpos( $demo, 'post:' ) ? substr( $demo, 5 ) : (string) get_post_field( 'post_name', (int) $id );

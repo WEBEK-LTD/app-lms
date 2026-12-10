@@ -1,9 +1,8 @@
 <?php
 /**
- * Flora Admin › Design › Template: the choice of template and Herbier's
- * own settings (time of day, grid, motion, clock, shop view, accent), and
- * the Spectrum rebuild. When the shared template switch already draws a
- * Template tab, Herbier only adds its settings tab.
+ * Flora Admin › Design › Herbier: Herbier's own settings (time of day,
+ * grid, motion, clock, shop view, accent) and the Spectrum rebuild. The
+ * choice of template is the shared Design › Template tab.
  *
  * @package YallaFlora
  */
@@ -19,33 +18,6 @@ function yf_hb_admin_tabs() {
 		return;
 	}
 	$tabs = (array) $view['tabs'];
-	if ( ! isset( $tabs['template'] ) ) {
-		$opts = array();
-		foreach ( yf_hb_templates() as $id => $t ) {
-			$opts[ $id ] = isset( $t['label'] ) ? $t['label'] : $id;
-		}
-		$tabs = array(
-			'template' => array(
-				'title'    => __( 'Template', 'yalla-flora' ),
-				'icon'     => 'palette',
-				'sections' => array(
-					array(
-						'title'  => __( 'Template', 'yalla-flora' ),
-						'desc'   => __( 'The whole look of the shop. Products, pages, orders and settings stay the same when you switch.', 'yalla-flora' ),
-						'fields' => array(
-							array(
-								'key'     => 'design.template',
-								'type'    => 'select',
-								'label'   => __( 'Template', 'yalla-flora' ),
-								'options' => $opts,
-								'desc'    => __( 'Preview any template before switching: add ?yf_template=herbier to an address of the shop while you are signed in.', 'yalla-flora' ),
-							),
-						),
-					),
-				),
-			),
-		) + $tabs;
-	}
 	$tabs['herbier'] = array(
 		'title'    => __( 'Herbier', 'yalla-flora' ),
 		'icon'     => 'palette',

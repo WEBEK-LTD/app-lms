@@ -137,7 +137,7 @@ function yf_hb_head() {
 
 	$fonts = yf_rtl()
 		? array( 'readex-pro-arabic-wght-normal.woff2', 'geist-mono-latin-wght-normal.woff2' )
-		: array( 'bodoni-moda-latin-opsz-normal.woff2', 'readex-pro-latin-wght-normal.woff2', 'geist-mono-latin-wght-normal.woff2' );
+		: array( 'newsreader-latin-opsz-normal.woff2', 'readex-pro-latin-wght-normal.woff2', 'geist-mono-latin-wght-normal.woff2' );
 	foreach ( $fonts as $f ) {
 		echo '<link rel="preload" href="' . esc_url( yf_asset( 'fonts/herbier/' . $f ) ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 	}

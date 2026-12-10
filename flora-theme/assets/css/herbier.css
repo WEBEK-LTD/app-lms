@@ -6,10 +6,10 @@
  */
 
 /* ── Fonts (assets/fonts/herbier/, SIL Open Font License) ─────────── */
-@font-face{font-family:'HB Bodoni';font-style:normal;font-display:swap;font-weight:400 900;src:url(../fonts/herbier/bodoni-moda-latin-ext-opsz-normal.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'HB Bodoni';font-style:normal;font-display:swap;font-weight:400 900;src:url(../fonts/herbier/bodoni-moda-latin-opsz-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'HB Bodoni';font-style:italic;font-display:swap;font-weight:400 900;src:url(../fonts/herbier/bodoni-moda-latin-ext-opsz-italic.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'HB Bodoni';font-style:italic;font-display:swap;font-weight:400 900;src:url(../fonts/herbier/bodoni-moda-latin-opsz-italic.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'HB Newsreader';font-style:normal;font-display:swap;font-weight:200 800;src:url(../fonts/herbier/newsreader-latin-ext-opsz-normal.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'HB Newsreader';font-style:normal;font-display:swap;font-weight:200 800;src:url(../fonts/herbier/newsreader-latin-opsz-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'HB Newsreader';font-style:italic;font-display:swap;font-weight:200 800;src:url(../fonts/herbier/newsreader-latin-ext-opsz-italic.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'HB Newsreader';font-style:italic;font-display:swap;font-weight:200 800;src:url(../fonts/herbier/newsreader-latin-opsz-italic.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'HB Geist Mono';font-style:normal;font-display:swap;font-weight:100 900;src:url(../fonts/herbier/geist-mono-latin-ext-wght-normal.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'HB Geist Mono';font-style:normal;font-display:swap;font-weight:100 900;src:url(../fonts/herbier/geist-mono-latin-wght-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'HB Readex';font-style:normal;font-display:swap;font-weight:160 700;src:url(../fonts/herbier/readex-pro-arabic-wght-normal.woff2) format('woff2-variations');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
@@ -33,7 +33,7 @@
 	--hb-inv-bg:#121211;
 	--hb-inv-fg:#efeee9;
 
-	--hb-serif:'HB Bodoni','Bodoni 72','Didot','Bodoni MT',Georgia,serif;
+	--hb-serif:'HB Newsreader','Iowan Old Style','Palatino Linotype',Georgia,serif;
 	--hb-sans:'HB Readex',system-ui,-apple-system,'Segoe UI',sans-serif;
 	--hb-mono:'HB Geist Mono','HB Readex',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
 	--hb-display:var(--hb-serif);
@@ -105,7 +105,7 @@ html.hb-root{background:var(--hb-bg);scroll-padding-top:88px;-webkit-text-size-a
 .hb-wrap{width:100%;max-width:var(--hb-wrap);margin-inline:auto;padding-inline:var(--hb-gut);box-sizing:border-box}
 .hb-mono{font-family:var(--hb-mono);font-weight:400;font-feature-settings:"tnum","zero";letter-spacing:0}
 .hb-dim{color:var(--hb-fg-3)}
-.hb-it{font-family:var(--hb-serif);font-style:italic;font-weight:400}
+.hb-it{font-family:var(--hb-serif);font-style:italic;font-weight:300}
 html[dir="rtl"] .hb-it{font-family:var(--hb-sans);font-style:normal;font-weight:500;color:var(--hb-signal)}
 .hb-label{font-family:var(--hb-mono);font-size:11px;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;color:var(--hb-fg-2);margin:0 0 14px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .hb-label .hb-mono{color:var(--hb-fg)}
@@ -114,7 +114,7 @@ html[dir="rtl"] .hb-label .hb-mono{font-family:var(--hb-mono)}
 .hb-i{display:inline-block;vertical-align:-.2em;flex:none}
 
 /* Display type */
-.hb-h2,.hb-title__h,.hb-hero__t,.hb-cta__t,.hb-sheet__name{font-family:var(--hb-display);font-weight:400;font-variation-settings:"opsz" 96;letter-spacing:-.02em;margin:0;color:var(--hb-fg);text-wrap:balance}
+.hb-h2,.hb-title__h,.hb-hero__t,.hb-cta__t,.hb-sheet__name{font-family:var(--hb-display);font-weight:300;font-variation-settings:"opsz" 72;letter-spacing:-.02em;margin:0;color:var(--hb-fg);text-wrap:balance}
 .hb-h2{font-size:clamp(2.1rem,1.2rem + 3.2vw,4.4rem);line-height:.98}
 .hb-lead{font-size:clamp(1.02rem,.95rem + .3vw,1.2rem);line-height:1.55;color:var(--hb-fg-2);max-width:56ch;margin:18px 0 0}
 html[dir="rtl"] .hb-h2,html[dir="rtl"] .hb-title__h,html[dir="rtl"] .hb-hero__t,html[dir="rtl"] .hb-cta__t,html[dir="rtl"] .hb-sheet__name{font-weight:250;letter-spacing:0;line-height:1.22}
@@ -181,7 +181,7 @@ html[dir="rtl"] .hb-clock__cut{font-family:var(--hb-sans);font-size:12px}
 .hb-header__rule i{position:absolute;inset-block:0;inset-inline-start:0;width:100%;background:var(--hb-fg);transform:scaleX(var(--p,0));transform-origin:0 50%}
 html[dir="rtl"] .hb-header__rule i{transform-origin:100% 50%}
 .hb-mark{display:flex;align-items:baseline;gap:10px;color:var(--hb-fg);white-space:nowrap}
-.hb-mark__name{font-family:var(--hb-serif);font-size:28px;line-height:1;letter-spacing:-.02em;font-variation-settings:"opsz" 28}
+.hb-mark__name{font-family:var(--hb-serif);font-size:28px;line-height:1;letter-spacing:-.02em;font-variation-settings:"opsz" 36}
 .hb-mark__sub{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--hb-fg-2);border:1px solid var(--hb-line);padding:3px 6px 2px}
 html[dir="rtl"] .hb-mark__sub{font-family:var(--hb-mono)}
 .hb-nav__list{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:clamp(14px,2vw,30px)}
@@ -302,7 +302,7 @@ html[dir="rtl"] .hb-footer__col a:hover{transform:translateX(-4px)}
 .hb-footer__table td{text-align:end;color:var(--hb-fg);font-size:12px}
 .hb-footer__cities-t{margin-top:24px}
 .hb-footer__cities{font-size:13px;color:var(--hb-fg-2);margin:0}
-.hb-footer__word{font-family:var(--hb-serif);font-size:clamp(4rem,1rem + 15.5vw,15.5rem);line-height:.8;letter-spacing:-.045em;margin:0;white-space:nowrap;text-align:center;font-variation-settings:"opsz" 96;transform:translateY(.06em);color:var(--hb-inv-fg)}
+.hb-footer__word{font-family:var(--hb-serif);font-size:clamp(4rem,1rem + 15.5vw,15.5rem);line-height:.8;letter-spacing:-.045em;margin:0;white-space:nowrap;text-align:center;font-variation-settings:"opsz" 72;transform:translateY(.06em);color:var(--hb-inv-fg)}
 .hb-footer__base{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;border-top:1px solid var(--hb-line);padding-block:18px 24px;font-family:var(--hb-mono);font-size:11px;color:var(--hb-fg-2)}
 .hb-footer__base p{margin:0}
 .hb-footer__legal ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 20px}

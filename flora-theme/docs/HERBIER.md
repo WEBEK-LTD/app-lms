@@ -110,7 +110,9 @@ Recorded while building Herbier; each one can be revisited.
   sign-in, checkout steps, flash sales, offers, popups) keep their markup;
   Herbier re-points the shared `--yf-*` tokens at its own and restyles
   them in `herbier-marketing.css` / `herbier-shop.css`.
-- **Fonts.** Bodoni Moda (display, numbers in headings), Geist Mono (data:
+- **Fonts.** Newsreader (display, at its largest optical size and light
+  weights; Majorelle took Bodoni Moda, so Herbier keeps away from Didones),
+  Geist Mono (data:
   catalogue numbers, prices, stems, labels) and Readex Pro (Arabic, and the
   Latin body text, so Arabic and Latin share one family). All OFL, from the
   `@fontsource-variable` packages, bundled in `assets/fonts/herbier/`.

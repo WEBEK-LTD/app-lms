@@ -2,11 +2,8 @@
 /**
  * Herbier and the template switch (Flora Admin › Design › Template).
  *
- * The switch is shared by the three templates. Until a shared switch is
- * present, Herbier provides the minimum itself: the "design.template"
- * setting (atelier | majorelle | herbier), the list on the "yf_templates"
- * filter and a Template tab in Flora Admin › Design. When a shared
- * yf_template() exists, Herbier only registers itself and reads it.
+ * The switch is shared by the three templates (inc/core/templates.php):
+ * Herbier registers itself and reads yf_template().
  *
  * @package YallaFlora
  */
@@ -14,60 +11,32 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Herbier's entry in the template list.
+ * Herbier in the shared template registry (inc/core/templates.php): its
+ * files are in template-parts/herbier/, its demo modes start with "hb-".
  *
- * @param array $templates id => [ label, desc, demo ].
+ * @param array $list Templates.
  * @return array
  */
-function yf_hb_register_template( $templates ) {
-	$templates = (array) $templates;
-	if ( ! isset( $templates['atelier'] ) ) {
-		$templates = array(
-			'atelier' => array(
-				'label' => __( 'Atelier', 'yalla-flora' ),
-				'desc'  => __( 'The first template: arched frames, serif headlines, paper and ribbon.', 'yalla-flora' ),
-			),
-		) + $templates;
-	}
-	$templates['herbier'] = array(
+function yf_hb_register_template( $list ) {
+	$list['herbier'] = array(
 		'label' => __( 'Herbier', 'yalla-flora' ),
-		'desc'  => __( 'A living herbarium: every bouquet as a numbered specimen plate, colours taken from its photograph, a live clock with the same-day cut-off.', 'yalla-flora' ),
-		'demo'  => 'herbier',
+		'dir'   => 'herbier',
+		'demo'  => 'hb-',
 	);
-	return $templates;
+	return $list;
 }
 add_filter( 'yf_templates', 'yf_hb_register_template', 30 );
 
 /**
- * Every template the shop can choose.
- *
- * @return array id => [ label, desc ].
- */
-function yf_hb_templates() {
-	/**
-	 * The templates of the shop (Flora Admin › Design › Template).
-	 *
-	 * @param array $templates id => [ label, desc, demo ].
-	 */
-	return (array) apply_filters( 'yf_templates', array() );
-}
-
-/**
  * The active template id.
  *
- * @return string atelier | majorelle | herbier | …
+ * @return string
  */
 function yf_hb_template() {
 	if ( function_exists( 'yf_template' ) ) {
 		return (string) yf_template();
 	}
-	$t = (string) yf_opt( 'design.template', 'atelier' );
-	/**
-	 * The active template (a preview may change it for one request).
-	 *
-	 * @param string $template Template id.
-	 */
-	return (string) apply_filters( 'yf_active_template', $t );
+	return (string) yf_opt( 'design.template', 'atelier' );
 }
 
 /**
@@ -76,37 +45,8 @@ function yf_hb_template() {
  * @return bool
  */
 function yf_hb_active() {
-	static $on = null;
-	if ( null !== $on ) {
-		return $on;
-	}
-	$v = 'herbier' === yf_hb_template();
-	// The preview depends on the user: remember the answer once they are known.
-	if ( did_action( 'set_current_user' ) ) {
-		$on = $v;
-	}
-	return $v;
+	return 'herbier' === yf_hb_template();
 }
-
-/**
- * Lets an administrator look at a template before switching to it:
- * ?yf_template=herbier on any front-end address (only for users who can
- * change the design; nobody else ever sees it).
- *
- * @param string $t Template.
- * @return string
- */
-function yf_hb_preview_template( $t ) {
-	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only preview for administrators.
-	if ( isset( $_GET['yf_template'] ) && ! is_admin() && function_exists( 'current_user_can' ) && did_action( 'set_current_user' ) && current_user_can( 'edit_theme_options' ) ) {
-		$want = sanitize_key( wp_unslash( $_GET['yf_template'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		if ( isset( yf_hb_templates()[ $want ] ) ) {
-			return $want;
-		}
-	}
-	return $t;
-}
-add_filter( 'yf_active_template', 'yf_hb_preview_template' );
 
 /**
  * Default of the shared setting and Herbier's own settings.
@@ -115,9 +55,6 @@ add_filter( 'yf_active_template', 'yf_hb_preview_template' );
  * @return array
  */
 function yf_hb_defaults( $d ) {
-	if ( ! isset( $d['design.template'] ) ) {
-		$d['design.template'] = 'atelier';
-	}
 	$d['herbier.tod']        = 'auto';   // auto | off | dawn | day | dusk | night.
 	$d['herbier.grid']       = true;     // The visible 12-column grid on wide screens.
 	$d['herbier.motion']     = true;     // Scroll choreography (always off with reduced motion).
