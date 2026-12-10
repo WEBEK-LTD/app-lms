@@ -2727,7 +2727,7 @@ msgstr "Rechercher des zones…"
 msgid "Add a country"
 msgstr "Ajouter un pays"
 
-#: inc/modules/delivery/admin-zones.php:34 inc/modules/seo/admin-screens.php:241
+#: inc/modules/delivery/admin-zones.php:34 inc/modules/seo/admin-screens.php:241 inc/modules/demo/admin.php:183
 msgid "Import"
 msgstr "Importer"
 
@@ -3454,7 +3454,7 @@ msgstr "Grand titre à empattements à côté d’une haute photo en arche avec 
 
 #: inc/modules/sections/defs.php:85 inc/modules/sections/defs.php:276 inc/modules/mail/admin.php:62 inc/modules/mail/admin.php:68 inc/modules/layout/admin.php:144 inc/modules/layout/admin.php:148
 msgid "Layout"
-msgstr "Disposition"
+msgstr "Mise en page"
 
 #: inc/modules/sections/defs.php:89
 msgid "Split: text and arched photo"
@@ -3481,8 +3481,8 @@ msgid "Hand-tied {this morning}, at their door by tonight"
 msgstr "Composé {ce matin}, à leur porte ce soir"
 
 #: inc/modules/sections/defs.php:97
-msgid "Garden roses, ranunculus and eucalyptus from the Ourika valley, wrapped in kraft paper and carried across Marrakech by our own couriers."
-msgstr "Roses de jardin, renoncules et eucalyptus de la vallée de l’Ourika, emballés dans du papier kraft et portés à travers Marrakech par nos propres livreurs."
+msgid "Roses, seasonal stems and greenery, wrapped in kraft paper and carried across Marrakech by hand."
+msgstr "Roses, fleurs de saison et feuillages, emballés dans du papier kraft et portés à la main à travers Marrakech."
 
 #: inc/modules/sections/defs.php:98 inc/modules/sections/defs.php:925
 msgid "First button"
@@ -3809,24 +3809,24 @@ msgid "Our atelier"
 msgstr "Notre atelier"
 
 #: inc/modules/sections/defs.php:368
-msgid "Twelve years of {early mornings}"
-msgstr "Douze ans de {petits matins}"
+msgid "Made by hand, {every morning}"
+msgstr "Fait main, {chaque matin}"
 
 #: inc/modules/sections/defs.php:369
-msgid "Every morning at five we drive to the flower market on the Ourika road and choose stems one by one: garden roses for their scent, ranunculus for their layers, eucalyptus for the silver it brings."
-msgstr "Chaque matin à cinq heures, nous partons au marché aux fleurs sur la route de l’Ourika et choisissons les tiges une à une : les roses de jardin pour leur parfum, les renoncules pour leurs pétales en couches, l’eucalyptus pour sa touche argentée."
+msgid "Every morning we choose the stems one by one: roses for their scent, seasonal flowers for their colour, greenery for the movement it brings."
+msgstr "Chaque matin, nous choisissons les tiges une à une : les roses pour leur parfum, les fleurs de saison pour leur couleur, les feuillages pour le mouvement qu’ils apportent."
 
 #: inc/modules/sections/defs.php:369
-msgid "Back at the atelier in Guéliz, each bouquet is tied by hand, wrapped in kraft paper and finished with a card written in ink."
-msgstr "De retour à l’atelier de Guéliz, chaque bouquet est noué à la main, emballé dans du papier kraft et accompagné d’une carte écrite à l’encre."
+msgid "Back at the atelier, each bouquet is tied by hand, wrapped in kraft paper and finished with a card written in ink."
+msgstr "De retour à l’atelier, chaque bouquet est noué à la main, emballé dans du papier kraft et accompagné d’une carte écrite à l’encre."
 
 #: inc/modules/sections/defs.php:370
 msgid "Signature"
 msgstr "Signature"
 
 #: inc/modules/sections/defs.php:370
-msgid "Salma & the atelier"
-msgstr "Salma et l’atelier"
+msgid "The atelier"
+msgstr "L’atelier"
 
 #: inc/modules/sections/defs.php:371
 msgid "Under the signature"
@@ -4252,7 +4252,7 @@ msgstr "Lien du profil"
 msgid "Empty: Instagram from Flora Admin › General › Social links."
 msgstr "Vide : l’Instagram défini dans Flora Admin › Général › Réseaux sociaux."
 
-#: inc/modules/sections/defs.php:736
+#: inc/modules/sections/defs.php:736 inc/modules/demo/steps.php:51
 msgid "Photographs"
 msgstr "Photos"
 
@@ -4370,7 +4370,7 @@ msgstr "Première question ouverte"
 
 #: inc/modules/sections/defs.php:798
 msgid "One open at a time"
-msgstr "Une seule ouverte à la fois"
+msgstr "Un seul ouvert à la fois"
 
 #: inc/modules/sections/defs.php:799
 msgid "FAQ structured data for Google"
@@ -4632,7 +4632,7 @@ msgstr "Ouvrir dans Elementor"
 
 #: inc/modules/sections/admin.php:112
 msgid "View"
-msgstr "Voir"
+msgstr "Affichage"
 
 #: inc/modules/sections/admin.php:115
 msgid "Opening the home page in a builder starts from these sections; once you save there, the builder’s layout is shown instead of this list."
@@ -5470,7 +5470,7 @@ msgstr "Vide : l’adresse de la boutique définie dans Général est utilisée.
 
 #: inc/modules/mail/admin.php:87 inc/modules/layout/footer.php:37 inc/modules/layout/admin.php:329 inc/admin/views-core.php:50
 msgid "Social links"
-msgstr "Réseaux sociaux"
+msgstr "Liens sociaux"
 
 #: inc/modules/mail/admin.php:87
 msgid "The networks filled in General › Social links, as quiet text links."
@@ -6160,7 +6160,7 @@ msgstr "Newsletter et mises en avant légères."
 
 #: inc/modules/layout/admin.php:49 inc/modules/seo/admin-screens.php:109 inc/modules/seo/admin-screens.php:110 inc/modules/seo/admin-screens.php:184 inc/modules/marketing/admin-schemas.php:377
 msgid "Type"
-msgstr "Typographie"
+msgstr "Type"
 
 #: inc/modules/layout/admin.php:53
 msgid "Fonts"
@@ -6208,11 +6208,11 @@ msgstr "Pilule"
 
 #: inc/modules/layout/admin.php:89
 msgid "Rounded"
-msgstr "Arrondis"
+msgstr "Arrondi"
 
 #: inc/modules/layout/admin.php:90 inc/modules/layout/admin.php:101 inc/modules/shop/settings.php:90
 msgid "Square"
-msgstr "Carrés"
+msgstr "Carré"
 
 #: inc/modules/layout/admin.php:97
 msgid "Shape of the photos in product grids."
@@ -7576,7 +7576,7 @@ msgstr "Erreurs uniquement"
 msgid "Warnings only"
 msgstr "Avertissements uniquement"
 
-#: inc/modules/seo/admin-screens.php:741 inc/modules/i18n/admin.php:342
+#: inc/modules/seo/admin-screens.php:741 inc/modules/demo/steps.php:24 inc/modules/i18n/admin.php:342
 msgid "Everything"
 msgstr "Tout"
 
@@ -10447,6 +10447,251 @@ msgstr "Touchez le cœur d’un bouquet pour le garder ici pour plus tard, ou po
 msgid "Your {wishlist}"
 msgstr "Votre {liste de souhaits}"
 
+#: inc/modules/demo/import-marketing.php:34
+msgid "The marketing module is not available: no popups, flash sale or offers were added."
+msgstr "Le module Marketing n’est pas disponible : aucune popup, vente flash ni offre n’a été ajoutée."
+
+#: inc/modules/demo/import-marketing.php:76
+msgid "Flash sale skipped: its rose bouquets are not imported."
+msgstr "Vente flash ignorée : ses bouquets de roses ne sont pas importés."
+
+#. translators: 1: term slug, 2: error
+#: inc/modules/demo/import-shop.php:135
+msgid "Category “%1$s” was not created: %2$s"
+msgstr "La catégorie « %1$s » n’a pas été créée : %2$s"
+
+#: inc/modules/demo/import-shop.php:186
+msgid "WooCommerce is not active: products were skipped."
+msgstr "WooCommerce n’est pas actif : les produits ont été ignorés."
+
+#. translators: %s: product name
+#: inc/modules/demo/import-shop.php:299
+msgid "Kept your own product “%s” (same address); the demo one was not added."
+msgstr "Votre propre produit « %s » a été conservé (même adresse) ; celui de la démo n’a pas été ajouté."
+
+#. translators: %s: product slug
+#: inc/modules/demo/import-shop.php:365
+msgid "Product “%s” could not be saved."
+msgstr "Le produit « %s » n’a pas pu être enregistré."
+
+#. translators: 1: file name, 2: error
+#: inc/modules/demo/import-shop.php:623
+msgid "Photo %1$s could not be downloaded (%2$s). Skipped."
+msgstr "La photo %1$s n’a pas pu être téléchargée (%2$s). Ignorée."
+
+#. translators: %s: file name
+#: inc/modules/demo/import-shop.php:630
+msgid "Photo %s could not be copied. Skipped."
+msgstr "La photo %s n’a pas pu être copiée. Ignorée."
+
+#. translators: 1: file name, 2: error
+#: inc/modules/demo/import-shop.php:642
+msgid "Photo %1$s was not added (%2$s). Skipped."
+msgstr "La photo %1$s n’a pas été ajoutée (%2$s). Ignorée."
+
+#. translators: %s: page title
+#: inc/modules/demo/import-site.php:81
+msgid "Kept your own page “%s” (same address); the demo page was not added."
+msgstr "Votre propre page « %s » a été conservée (même adresse) ; la page de démo n’a pas été ajoutée."
+
+#. translators: 1: page title, 2: error
+#: inc/modules/demo/import-site.php:103
+msgid "Page “%1$s” was not saved: %2$s"
+msgstr "La page « %1$s » n’a pas été enregistrée : %2$s"
+
+#. translators: %s: menu location
+#: inc/modules/demo/import-site.php:212
+msgid "The %s menu could not be created."
+msgstr "Le menu %s n’a pas pu être créé."
+
+#: inc/modules/demo/import-site.php:390
+msgid "The delivery module is not active: zones were not set."
+msgstr "Le module de livraison n’est pas actif : les zones n’ont pas été définies."
+
+#: inc/modules/demo/steps.php:25
+msgid "Pages and settings only"
+msgstr "Pages et réglages uniquement"
+
+#: inc/modules/demo/steps.php:26
+msgid "Products only"
+msgstr "Produits uniquement"
+
+#: inc/modules/demo/steps.php:41
+msgid "Categories and occasions"
+msgstr "Catégories et occasions"
+
+#: inc/modules/demo/steps.php:63 inc/admin/framework.php:280
+msgid "Menus"
+msgstr "Menus"
+
+#: inc/modules/demo/steps.php:68
+msgid "Settings, delivery zones and home page"
+msgstr "Réglages, zones de livraison et page d’accueil"
+
+#: inc/modules/demo/steps.php:73
+msgid "Popups, flash sale and offers"
+msgstr "Popups, vente flash et offres"
+
+#: inc/modules/demo/steps.php:80
+msgid "Finishing"
+msgstr "Finalisation"
+
+#: inc/modules/demo/steps.php:108
+msgid "Unknown import step."
+msgstr "Étape d’importation inconnue."
+
+#: inc/modules/demo/admin.php:18
+msgid "Demo"
+msgstr "Démo"
+
+#: inc/modules/demo/admin.php:22
+msgid "Fill the shop with the Kech Flora demo: bouquets, pages in English, French and Arabic, menus, delivery zones and marketing samples. Remove it in one click when your own content is ready."
+msgstr "Remplissez la boutique avec la démo Kech Flora : bouquets, pages en anglais, français et arabe, menus, zones de livraison et exemples marketing. Supprimez-la en un clic quand votre propre contenu est prêt."
+
+#: inc/modules/demo/admin.php:61
+msgid "Import the demo now? Pages, products and settings are added; a second import updates them instead of adding copies."
+msgstr "Importer la démo maintenant ? Les pages, produits et réglages sont ajoutés ; une deuxième importation les met à jour au lieu d’ajouter des copies."
+
+#: inc/modules/demo/admin.php:62
+msgid "Remove everything the demo import created? Your own products, pages and orders are not touched."
+msgstr "Supprimer tout ce que l’importation de la démo a créé ? Vos propres produits, pages et commandes ne sont pas modifiés."
+
+#: inc/modules/demo/admin.php:63
+msgid "Working…"
+msgstr "Traitement en cours…"
+
+#: inc/modules/demo/admin.php:64
+msgid "The demo is in place. Open the site to see it."
+msgstr "La démo est en place. Ouvrez le site pour la voir."
+
+#: inc/modules/demo/admin.php:65
+msgid "Removing demo content…"
+msgstr "Suppression du contenu de démo…"
+
+#: inc/modules/demo/admin.php:66
+msgid "The demo content was removed."
+msgstr "Le contenu de démo a été supprimé."
+
+#: inc/modules/demo/admin.php:67
+msgid "The import stopped. You can run it again: what is already there is updated, not copied."
+msgstr "L’importation s’est arrêtée. Vous pouvez la relancer : ce qui existe déjà est mis à jour, pas copié."
+
+#: inc/modules/demo/admin.php:68
+msgid "done"
+msgstr "terminé"
+
+#: inc/modules/demo/admin.php:69
+msgid "The import is still running. Leave anyway?"
+msgstr "L’importation est toujours en cours. Quitter quand même ?"
+
+#. translators: 1: number of products, 2: number with sizes
+#: inc/modules/demo/admin.php:113
+msgid "%1$d products from the Kech Flora catalogue (%2$d with sizes or options), prices in MAD."
+msgstr "%1$d produits du catalogue Kech Flora (%2$d avec tailles ou options), prix en MAD."
+
+#. translators: %d: number of categories
+#: inc/modules/demo/admin.php:115
+msgid "%d categories and the occasion tags, named in English, French and Arabic."
+msgstr "%d catégories et les étiquettes d’occasion, nommées en anglais, français et arabe."
+
+#. translators: 1: number of photographs, 2: number found in the theme
+#: inc/modules/demo/admin.php:118
+msgid "%1$d product photographs (%2$d from the theme’s demo folder, the rest downloaded)."
+msgstr "%1$d photos de produits (%2$d issues du dossier de démo du thème, les autres téléchargées)."
+
+#. translators: %d: number of photographs
+#: inc/modules/demo/admin.php:120
+msgid "%d product photographs, downloaded from the catalogue’s image server. A photo that fails is skipped; the import goes on."
+msgstr "%d photos de produits, téléchargées depuis le serveur d’images du catalogue. Une photo qui échoue est ignorée ; l’importation continue."
+
+#. translators: %d: number of pages
+#: inc/modules/demo/admin.php:122
+msgid "%d pages in three languages: home, about, contact, FAQ, delivery, weddings, corporate gifts and five policies (privacy, terms, refunds, delivery, cookies), plus the shop, basket, checkout and account pages when missing."
+msgstr "%d pages en trois langues : accueil, à propos, contact, FAQ, livraison, mariages, cadeaux d’entreprise et cinq politiques (confidentialité, conditions, remboursements, livraison, cookies), ainsi que les pages boutique, panier, validation de commande et compte si elles manquent."
+
+#. translators: %d: number of pages
+#: inc/modules/demo/admin.php:123
+msgid "Main, mobile, footer and legal menus, with their labels in each language."
+msgstr "Menus principal, mobile, pied de page et mentions légales, avec leurs libellés dans chaque langue."
+
+#: inc/modules/demo/admin.php:124
+msgid "Shop name and tagline, English / French / Arabic, MAD, calling code 212, delivery zones for Morocco (Marrakech the same day, other cities the next day), delivery slots, the home page sections."
+msgstr "Nom et slogan de la boutique, anglais / français / arabe, MAD, indicatif 212, zones de livraison pour le Maroc (Marrakech le jour même, les autres villes le lendemain), créneaux de livraison, sections de la page d’accueil."
+
+#: inc/modules/demo/admin.php:127
+msgid "Marketing samples: a welcome popup, a basket reminder with a code, a seven-day flash sale on four rose bouquets, a free chocolate box over 500 MAD, paid add-ons and one offer of each kind."
+msgstr "Exemples marketing : une popup de bienvenue, un rappel de panier avec un code, une vente flash de sept jours sur quatre bouquets de roses, une boîte de chocolats offerte dès 500 MAD, des compléments payants et une offre de chaque type."
+
+#: inc/modules/demo/admin.php:146
+msgid "The demo catalogue (demo/catalog.json) is missing or unreadable. Products cannot be imported."
+msgstr "Le catalogue de démo (demo/catalog.json) est manquant ou illisible. Les produits ne peuvent pas être importés."
+
+#: inc/modules/demo/admin.php:152
+msgid "Demo installed"
+msgstr "Démo installée"
+
+#. translators: %s: date and time
+#: inc/modules/demo/admin.php:157
+msgid "Last import: %s."
+msgstr "Dernière importation : %s."
+
+#. translators: 1: products, 2: pages, 3: photographs
+#: inc/modules/demo/admin.php:160
+msgid "%1$d products, %2$d pages and %3$d photographs come from the demo."
+msgstr "%1$d produits, %2$d pages et %3$d photos proviennent de la démo."
+
+#: inc/modules/demo/admin.php:164
+msgid "View the site"
+msgstr "Voir le site"
+
+#: inc/modules/demo/admin.php:170
+msgid "What the import brings"
+msgstr "Ce qu’apporte l’importation"
+
+#: inc/modules/demo/admin.php:178
+msgid "Before you open the shop to clients, replace the placeholders in the policies ([Company legal name], [ICE number], [Contact email]…), add your phone and WhatsApp in General, and swap the sample client quotes on the home page for real reviews. docs/CONTENT.md lists every one."
+msgstr "Avant d’ouvrir la boutique aux clients, remplacez les espaces réservés dans les politiques ([Company legal name], [ICE number], [Contact email]…), ajoutez votre téléphone et votre WhatsApp dans Général, et remplacez les témoignages clients d’exemple de la page d’accueil par de vrais avis. docs/CONTENT.md les liste tous."
+
+#: inc/modules/demo/admin.php:185
+msgid "WooCommerce is not active: only pages, menus and settings can be imported."
+msgstr "WooCommerce n’est pas actif : seuls les pages, les menus et les réglages peuvent être importés."
+
+#: inc/modules/demo/admin.php:188
+msgid "What to import"
+msgstr "Éléments à importer"
+
+#: inc/modules/demo/admin.php:203
+msgid "Running it again updates what the demo made (matched by address) instead of adding copies. Your own products and pages with the same address are left alone."
+msgstr "Relancer l’importation met à jour ce que la démo a créé (repéré par l’adresse) au lieu d’ajouter des copies. Vos propres produits et pages à la même adresse ne sont pas modifiés."
+
+#: inc/modules/demo/admin.php:205
+msgid "Import again"
+msgstr "Importer à nouveau"
+
+#: inc/modules/demo/admin.php:205
+msgid "Import the demo"
+msgstr "Importer la démo"
+
+#: inc/modules/demo/admin.php:206
+msgid "Remove demo content"
+msgstr "Supprimer le contenu de démo"
+
+#: inc/modules/demo/admin.php:208
+msgid "The import runs in small steps in your browser: please turn JavaScript on."
+msgstr "L’importation s’effectue par petites étapes dans votre navigateur : veuillez activer JavaScript."
+
+#: inc/modules/demo/admin.php:227
+msgid "Your session has expired. Reload the page and try again."
+msgstr "Votre session a expiré. Rechargez la page et réessayez."
+
+#: inc/modules/demo/admin.php:230
+msgid "You are not allowed to import or remove demo content."
+msgstr "Vous n’avez pas l’autorisation d’importer ou de supprimer le contenu de démo."
+
+#: inc/modules/demo/admin.php:243 inc/modules/demo/admin.php:265
+msgid "Another demo step is still running. Wait a moment and try again."
+msgstr "Une autre étape de la démo est encore en cours. Patientez un instant et réessayez."
+
 #: inc/modules/i18n/strings.php:22
 msgid "Theme"
 msgstr "Thème"
@@ -10808,10 +11053,6 @@ msgstr "Yalla Flora · Admin"
 #: inc/admin/framework.php:277
 msgid "Payments"
 msgstr "Paiements"
-
-#: inc/admin/framework.php:280
-msgid "Menus"
-msgstr "Menus"
 
 #: inc/admin/framework.php:281
 msgid "WordPress dashboard"

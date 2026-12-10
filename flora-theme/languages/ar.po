@@ -2775,7 +2775,7 @@ msgstr "البحث في المناطق…"
 msgid "Add a country"
 msgstr "إضافة دولة"
 
-#: inc/modules/delivery/admin-zones.php:34 inc/modules/seo/admin-screens.php:241
+#: inc/modules/delivery/admin-zones.php:34 inc/modules/seo/admin-screens.php:241 inc/modules/demo/admin.php:183
 msgid "Import"
 msgstr "استيراد"
 
@@ -3529,8 +3529,8 @@ msgid "Hand-tied {this morning}, at their door by tonight"
 msgstr "منسّقة يدويًا {هذا الصباح}، وعند بابهم الليلة"
 
 #: inc/modules/sections/defs.php:97
-msgid "Garden roses, ranunculus and eucalyptus from the Ourika valley, wrapped in kraft paper and carried across Marrakech by our own couriers."
-msgstr "ورود الحدائق والرانونكولوس والأوكالبتوس من وادي أوريكا، ملفوفة بورق الكرافت، يحملها مندوبونا إلى كل أنحاء مراكش."
+msgid "Roses, seasonal stems and greenery, wrapped in kraft paper and carried across Marrakech by hand."
+msgstr "ورود وزهور موسمية وأغصان خضراء، ملفوفة بورق الكرافت ونحملها باليد إلى كل أنحاء مراكش."
 
 #: inc/modules/sections/defs.php:98 inc/modules/sections/defs.php:925
 msgid "First button"
@@ -3857,24 +3857,24 @@ msgid "Our atelier"
 msgstr "الأتيليه"
 
 #: inc/modules/sections/defs.php:368
-msgid "Twelve years of {early mornings}"
-msgstr "اثنا عشر عامًا من {الصباحات الباكرة}"
+msgid "Made by hand, {every morning}"
+msgstr "مصنوعة يدويًا، {كل صباح}"
 
 #: inc/modules/sections/defs.php:369
-msgid "Every morning at five we drive to the flower market on the Ourika road and choose stems one by one: garden roses for their scent, ranunculus for their layers, eucalyptus for the silver it brings."
-msgstr "كل صباح عند الخامسة، نقصد سوق الزهور على طريق أوريكا وننتقي السيقان واحدة تلو الأخرى: ورود الحدائق لعطرها، والرانونكولوس لطبقاتها، والأوكالبتوس للمسة الفضية التي يضفيها."
+msgid "Every morning we choose the stems one by one: roses for their scent, seasonal flowers for their colour, greenery for the movement it brings."
+msgstr "كل صباح ننتقي السيقان واحدة تلو الأخرى: الورود لعطرها، والزهور الموسمية للونها، والأغصان الخضراء للحركة التي تضفيها."
 
 #: inc/modules/sections/defs.php:369
-msgid "Back at the atelier in Guéliz, each bouquet is tied by hand, wrapped in kraft paper and finished with a card written in ink."
-msgstr "وبعد العودة إلى الأتيليه في جيليز، تُنسَّق كل باقة يدويًا، وتُلف بورق الكرافت، وتُزيَّن ببطاقة مكتوبة بالحبر."
+msgid "Back at the atelier, each bouquet is tied by hand, wrapped in kraft paper and finished with a card written in ink."
+msgstr "وبعد العودة إلى الأتيليه، تُنسَّق كل باقة يدويًا، وتُلف بورق الكرافت، وتُزيَّن ببطاقة مكتوبة بالحبر."
 
 #: inc/modules/sections/defs.php:370
 msgid "Signature"
 msgstr "التوقيع"
 
 #: inc/modules/sections/defs.php:370
-msgid "Salma & the atelier"
-msgstr "سلمى وفريق الأتيليه"
+msgid "The atelier"
+msgstr "الأتيليه"
 
 #: inc/modules/sections/defs.php:371
 msgid "Under the signature"
@@ -4300,7 +4300,7 @@ msgstr "رابط الملف الشخصي"
 msgid "Empty: Instagram from Flora Admin › General › Social links."
 msgstr "إذا تُرك فارغًا: Instagram من Flora Admin › عام › روابط التواصل الاجتماعي."
 
-#: inc/modules/sections/defs.php:736
+#: inc/modules/sections/defs.php:736 inc/modules/demo/steps.php:51
 msgid "Photographs"
 msgstr "الصور"
 
@@ -7636,7 +7636,7 @@ msgstr "الأخطاء فقط"
 msgid "Warnings only"
 msgstr "التحذيرات فقط"
 
-#: inc/modules/seo/admin-screens.php:741 inc/modules/i18n/admin.php:342
+#: inc/modules/seo/admin-screens.php:741 inc/modules/demo/steps.php:24 inc/modules/i18n/admin.php:342
 msgid "Everything"
 msgstr "الكل"
 
@@ -10535,6 +10535,251 @@ msgstr "اضغط على القلب في أي باقة لتحتفظ بها هنا
 msgid "Your {wishlist}"
 msgstr "{مفضلتك}"
 
+#: inc/modules/demo/import-marketing.php:34
+msgid "The marketing module is not available: no popups, flash sale or offers were added."
+msgstr "وحدة التسويق غير متاحة: لم تُضَف أي نوافذ منبثقة أو تخفيضات خاطفة أو عروض."
+
+#: inc/modules/demo/import-marketing.php:76
+msgid "Flash sale skipped: its rose bouquets are not imported."
+msgstr "تم تخطي التخفيض الخاطف: باقات الورد الخاصة به لم تُستورَد."
+
+#. translators: 1: term slug, 2: error
+#: inc/modules/demo/import-shop.php:135
+msgid "Category “%1$s” was not created: %2$s"
+msgstr "لم يُنشأ التصنيف «%1$s»: %2$s"
+
+#: inc/modules/demo/import-shop.php:186
+msgid "WooCommerce is not active: products were skipped."
+msgstr "WooCommerce غير مفعّل: تم تخطي المنتجات."
+
+#. translators: %s: product name
+#: inc/modules/demo/import-shop.php:299
+msgid "Kept your own product “%s” (same address); the demo one was not added."
+msgstr "تم الإبقاء على منتجك «%s» (العنوان نفسه)؛ ولم يُضَف المنتج التجريبي."
+
+#. translators: %s: product slug
+#: inc/modules/demo/import-shop.php:365
+msgid "Product “%s” could not be saved."
+msgstr "تعذّر حفظ المنتج «%s»."
+
+#. translators: 1: file name, 2: error
+#: inc/modules/demo/import-shop.php:623
+msgid "Photo %1$s could not be downloaded (%2$s). Skipped."
+msgstr "تعذّر تنزيل الصورة %1$s (%2$s). تم تخطيها."
+
+#. translators: %s: file name
+#: inc/modules/demo/import-shop.php:630
+msgid "Photo %s could not be copied. Skipped."
+msgstr "تعذّر نسخ الصورة %s. تم تخطيها."
+
+#. translators: 1: file name, 2: error
+#: inc/modules/demo/import-shop.php:642
+msgid "Photo %1$s was not added (%2$s). Skipped."
+msgstr "لم تُضَف الصورة %1$s (%2$s). تم تخطيها."
+
+#. translators: %s: page title
+#: inc/modules/demo/import-site.php:81
+msgid "Kept your own page “%s” (same address); the demo page was not added."
+msgstr "تم الإبقاء على صفحتك «%s» (العنوان نفسه)؛ ولم تُضَف الصفحة التجريبية."
+
+#. translators: 1: page title, 2: error
+#: inc/modules/demo/import-site.php:103
+msgid "Page “%1$s” was not saved: %2$s"
+msgstr "لم تُحفَظ الصفحة «%1$s»: %2$s"
+
+#. translators: %s: menu location
+#: inc/modules/demo/import-site.php:212
+msgid "The %s menu could not be created."
+msgstr "تعذّر إنشاء القائمة %s."
+
+#: inc/modules/demo/import-site.php:390
+msgid "The delivery module is not active: zones were not set."
+msgstr "وحدة التوصيل غير مفعّلة: لم تُضبَط المناطق."
+
+#: inc/modules/demo/steps.php:25
+msgid "Pages and settings only"
+msgstr "الصفحات والإعدادات فقط"
+
+#: inc/modules/demo/steps.php:26
+msgid "Products only"
+msgstr "المنتجات فقط"
+
+#: inc/modules/demo/steps.php:41
+msgid "Categories and occasions"
+msgstr "التصنيفات والمناسبات"
+
+#: inc/modules/demo/steps.php:63 inc/admin/framework.php:280
+msgid "Menus"
+msgstr "القوائم"
+
+#: inc/modules/demo/steps.php:68
+msgid "Settings, delivery zones and home page"
+msgstr "الإعدادات ومناطق التوصيل والصفحة الرئيسية"
+
+#: inc/modules/demo/steps.php:73
+msgid "Popups, flash sale and offers"
+msgstr "النوافذ المنبثقة والتخفيض الخاطف والعروض"
+
+#: inc/modules/demo/steps.php:80
+msgid "Finishing"
+msgstr "اللمسات الأخيرة"
+
+#: inc/modules/demo/steps.php:108
+msgid "Unknown import step."
+msgstr "خطوة استيراد غير معروفة."
+
+#: inc/modules/demo/admin.php:18
+msgid "Demo"
+msgstr "المحتوى التجريبي"
+
+#: inc/modules/demo/admin.php:22
+msgid "Fill the shop with the Kech Flora demo: bouquets, pages in English, French and Arabic, menus, delivery zones and marketing samples. Remove it in one click when your own content is ready."
+msgstr "املأ المتجر بالمحتوى التجريبي لـ Kech Flora: باقات، وصفحات بالإنجليزية والفرنسية والعربية، وقوائم، ومناطق توصيل، ونماذج تسويقية. احذفه بنقرة واحدة حين يصبح محتواك جاهزًا."
+
+#: inc/modules/demo/admin.php:61
+msgid "Import the demo now? Pages, products and settings are added; a second import updates them instead of adding copies."
+msgstr "هل تريد استيراد المحتوى التجريبي الآن؟ ستُضاف الصفحات والمنتجات والإعدادات؛ والاستيراد الثاني يحدّثها بدلًا من إضافة نسخ منها."
+
+#: inc/modules/demo/admin.php:62
+msgid "Remove everything the demo import created? Your own products, pages and orders are not touched."
+msgstr "هل تريد حذف كل ما أنشأه استيراد المحتوى التجريبي؟ لن تُمسّ منتجاتك وصفحاتك وطلباتك الخاصة."
+
+#: inc/modules/demo/admin.php:63
+msgid "Working…"
+msgstr "جارٍ التنفيذ…"
+
+#: inc/modules/demo/admin.php:64
+msgid "The demo is in place. Open the site to see it."
+msgstr "المحتوى التجريبي جاهز. افتح الموقع لمشاهدته."
+
+#: inc/modules/demo/admin.php:65
+msgid "Removing demo content…"
+msgstr "جارٍ حذف المحتوى التجريبي…"
+
+#: inc/modules/demo/admin.php:66
+msgid "The demo content was removed."
+msgstr "تم حذف المحتوى التجريبي."
+
+#: inc/modules/demo/admin.php:67
+msgid "The import stopped. You can run it again: what is already there is updated, not copied."
+msgstr "توقّف الاستيراد. يمكنك تشغيله مرة أخرى: ما هو موجود بالفعل سيُحدَّث ولن يُنسَخ."
+
+#: inc/modules/demo/admin.php:68
+msgid "done"
+msgstr "تم"
+
+#: inc/modules/demo/admin.php:69
+msgid "The import is still running. Leave anyway?"
+msgstr "لا يزال الاستيراد جاريًا. هل تريد المغادرة رغم ذلك؟"
+
+#. translators: 1: number of products, 2: number with sizes
+#: inc/modules/demo/admin.php:113
+msgid "%1$d products from the Kech Flora catalogue (%2$d with sizes or options), prices in MAD."
+msgstr "%1$d منتجًا من كتالوج Kech Flora (منها %2$d بأحجام أو خيارات)، والأسعار بالدرهم MAD."
+
+#. translators: %d: number of categories
+#: inc/modules/demo/admin.php:115
+msgid "%d categories and the occasion tags, named in English, French and Arabic."
+msgstr "%d تصنيفًا ووسوم المناسبات، بأسماء بالإنجليزية والفرنسية والعربية."
+
+#. translators: 1: number of photographs, 2: number found in the theme
+#: inc/modules/demo/admin.php:118
+msgid "%1$d product photographs (%2$d from the theme’s demo folder, the rest downloaded)."
+msgstr "%1$d صورة للمنتجات (%2$d منها من مجلد المحتوى التجريبي في القالب، والباقي يُنزَّل)."
+
+#. translators: %d: number of photographs
+#: inc/modules/demo/admin.php:120
+msgid "%d product photographs, downloaded from the catalogue’s image server. A photo that fails is skipped; the import goes on."
+msgstr "%d صورة للمنتجات، تُنزَّل من خادم صور الكتالوج. الصورة التي يتعذّر تنزيلها تُتخطّى؛ ويستمر الاستيراد."
+
+#. translators: %d: number of pages
+#: inc/modules/demo/admin.php:122
+msgid "%d pages in three languages: home, about, contact, FAQ, delivery, weddings, corporate gifts and five policies (privacy, terms, refunds, delivery, cookies), plus the shop, basket, checkout and account pages when missing."
+msgstr "%d صفحة بثلاث لغات: الرئيسية، ومن نحن، واتصل بنا، والأسئلة الشائعة، والتوصيل، والأعراس، وهدايا الشركات، وخمس سياسات (الخصوصية، والشروط، والاسترداد، والتوصيل، وملفات تعريف الارتباط)، إضافة إلى صفحات المتجر والسلة وإتمام الطلب والحساب إن لم تكن موجودة."
+
+#. translators: %d: number of pages
+#: inc/modules/demo/admin.php:123
+msgid "Main, mobile, footer and legal menus, with their labels in each language."
+msgstr "القائمة الرئيسية وقائمة الجوال وقائمة التذييل والقائمة القانونية، مع تسمياتها بكل لغة."
+
+#: inc/modules/demo/admin.php:124
+msgid "Shop name and tagline, English / French / Arabic, MAD, calling code 212, delivery zones for Morocco (Marrakech the same day, other cities the next day), delivery slots, the home page sections."
+msgstr "اسم المتجر وشعاره النصي، الإنجليزية / الفرنسية / العربية، الدرهم MAD، رمز الاتصال 212، مناطق التوصيل في المغرب (مراكش في اليوم نفسه، وباقي المدن في اليوم التالي)، مواعيد التوصيل، أقسام الصفحة الرئيسية."
+
+#: inc/modules/demo/admin.php:127
+msgid "Marketing samples: a welcome popup, a basket reminder with a code, a seven-day flash sale on four rose bouquets, a free chocolate box over 500 MAD, paid add-ons and one offer of each kind."
+msgstr "نماذج تسويقية: نافذة منبثقة للترحيب، وتذكير بالسلة مع رمز خصم، وتخفيض خاطف لسبعة أيام على أربع باقات ورد، وعلبة شوكولاتة مجانية للطلبات فوق 500 MAD، وإضافات مدفوعة، وعرض واحد من كل نوع."
+
+#: inc/modules/demo/admin.php:146
+msgid "The demo catalogue (demo/catalog.json) is missing or unreadable. Products cannot be imported."
+msgstr "كتالوج المحتوى التجريبي (demo/catalog.json) مفقود أو غير قابل للقراءة. لا يمكن استيراد المنتجات."
+
+#: inc/modules/demo/admin.php:152
+msgid "Demo installed"
+msgstr "تم تثبيت المحتوى التجريبي"
+
+#. translators: %s: date and time
+#: inc/modules/demo/admin.php:157
+msgid "Last import: %s."
+msgstr "آخر استيراد: %s."
+
+#. translators: 1: products, 2: pages, 3: photographs
+#: inc/modules/demo/admin.php:160
+msgid "%1$d products, %2$d pages and %3$d photographs come from the demo."
+msgstr "المنتجات: %1$d، والصفحات: %2$d، والصور: %3$d، كلها من المحتوى التجريبي."
+
+#: inc/modules/demo/admin.php:164
+msgid "View the site"
+msgstr "عرض الموقع"
+
+#: inc/modules/demo/admin.php:170
+msgid "What the import brings"
+msgstr "ما يضيفه الاستيراد"
+
+#: inc/modules/demo/admin.php:178
+msgid "Before you open the shop to clients, replace the placeholders in the policies ([Company legal name], [ICE number], [Contact email]…), add your phone and WhatsApp in General, and swap the sample client quotes on the home page for real reviews. docs/CONTENT.md lists every one."
+msgstr "قبل فتح المتجر للعملاء، استبدل العناصر المؤقتة في السياسات ([Company legal name]، [ICE number]، [Contact email]…)، وأضف رقم هاتفك وWhatsApp في «عام»، واستبدل آراء العملاء النموذجية في الصفحة الرئيسية بتقييمات حقيقية. يسردها الملف docs/CONTENT.md كلها."
+
+#: inc/modules/demo/admin.php:185
+msgid "WooCommerce is not active: only pages, menus and settings can be imported."
+msgstr "WooCommerce غير مفعّل: لا يمكن استيراد سوى الصفحات والقوائم والإعدادات."
+
+#: inc/modules/demo/admin.php:188
+msgid "What to import"
+msgstr "العناصر المراد استيرادها"
+
+#: inc/modules/demo/admin.php:203
+msgid "Running it again updates what the demo made (matched by address) instead of adding copies. Your own products and pages with the same address are left alone."
+msgstr "إعادة التشغيل تحدّث ما أنشأه المحتوى التجريبي (بمطابقة العنوان) بدلًا من إضافة نسخ. أما منتجاتك وصفحاتك الخاصة التي تحمل العنوان نفسه فتبقى كما هي."
+
+#: inc/modules/demo/admin.php:205
+msgid "Import again"
+msgstr "استيراد مرة أخرى"
+
+#: inc/modules/demo/admin.php:205
+msgid "Import the demo"
+msgstr "استيراد المحتوى التجريبي"
+
+#: inc/modules/demo/admin.php:206
+msgid "Remove demo content"
+msgstr "حذف المحتوى التجريبي"
+
+#: inc/modules/demo/admin.php:208
+msgid "The import runs in small steps in your browser: please turn JavaScript on."
+msgstr "يجري الاستيراد على خطوات صغيرة في متصفحك: يُرجى تفعيل JavaScript."
+
+#: inc/modules/demo/admin.php:227
+msgid "Your session has expired. Reload the page and try again."
+msgstr "انتهت صلاحية جلستك. أعد تحميل الصفحة وحاول مرة أخرى."
+
+#: inc/modules/demo/admin.php:230
+msgid "You are not allowed to import or remove demo content."
+msgstr "ليست لديك صلاحية استيراد المحتوى التجريبي أو حذفه."
+
+#: inc/modules/demo/admin.php:243 inc/modules/demo/admin.php:265
+msgid "Another demo step is still running. Wait a moment and try again."
+msgstr "لا تزال خطوة أخرى من المحتوى التجريبي قيد التنفيذ. انتظر قليلًا ثم حاول مرة أخرى."
+
 #: inc/modules/i18n/strings.php:22
 msgid "Theme"
 msgstr "القالب"
@@ -10900,10 +11145,6 @@ msgstr "Yalla Flora · الإدارة"
 #: inc/admin/framework.php:277
 msgid "Payments"
 msgstr "المدفوعات"
-
-#: inc/admin/framework.php:280
-msgid "Menus"
-msgstr "القوائم"
 
 #: inc/admin/framework.php:281
 msgid "WordPress dashboard"
