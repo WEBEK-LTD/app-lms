@@ -184,9 +184,9 @@
 :root[dir="rtl"] .mj-loop__item a{letter-spacing:0}
 @media (max-width:1100px){.mj-bento__grid{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:220px}.mj-tile,.mj-tile--1,.mj-tile--2,.mj-tile--3,.mj-tile--4,.mj-tile--5{grid-column:span 2}.mj-tile--0{grid-column:span 6;grid-row:span 2}}
 @media (max-width:760px){
-	.mj-bento__grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:190px;gap:12px}
+	.mj-bento__grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:240px;grid-auto-rows:190px;gap:12px}
 	.mj-tile,.mj-tile--1,.mj-tile--2,.mj-tile--3,.mj-tile--4,.mj-tile--5{grid-column:span 1}
-	.mj-tile--0{grid-column:span 2;grid-row:span 1;min-block-size:240px}
+	.mj-tile--0{grid-column:span 2;grid-row:span 1}
 	.mj-tile:nth-child(n+8){display:none}
 	.mj-tile__num{font-size:110px}.mj-tile--0 .mj-tile__num{font-size:150px}
 	.mj-tile--0 .mj-tile__obj{inset-inline:40% 2%;inset-block:-12% 6%}
