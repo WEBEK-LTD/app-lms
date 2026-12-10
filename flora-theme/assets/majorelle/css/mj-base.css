@@ -419,3 +419,4 @@ body.mj ::selection{background:var(--mj-blue);color:var(--mj-ivory)}
 @media (max-width:900px){.mj-titleband__in{grid-template-columns:1fr}.mj-titleband .mj-lead{justify-self:start}}
 
 @media print{.mj-header-wrap,.mj-footer,.mj-letter{display:none!important}}
+.mj-card__media:has(img.mj-tone-dark) .mj-card__today{color:var(--mj-on-dark-2)}

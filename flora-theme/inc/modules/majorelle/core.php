@@ -183,7 +183,7 @@ function yf_mj_image_tone( $id, $fresh = false ) {
 				$lum[] = ( $c['red'] * 299 + $c['green'] * 587 + $c['blue'] * 114 ) / 1000;
 			}
 			imagedestroy( $img );
-			if ( min( $lum ) > 232 ) {
+			if ( min( $lum ) > 222 ) {
 				$tone = 'light';
 			} elseif ( max( $lum ) < 28 ) {
 				$tone = 'dark';

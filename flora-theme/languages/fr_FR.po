@@ -11285,3 +11285,151 @@ msgstr "Colonne de pied de page 4"
 #: header.php:21
 msgid "Skip to content"
 msgstr "Aller au contenu"
+
+msgid "Your words, written by hand in ink…"
+msgstr "Vos mots, écrits à la main, à l’encre…"
+
+msgid "Write the card now"
+msgstr "Écrire la carte maintenant"
+
+msgid "Free, written by hand"
+msgstr "Offerte, écrite à la main"
+
+msgid "You can change it, sign it or leave it anonymous at the checkout."
+msgstr "Vous pourrez la modifier, la signer ou la laisser anonyme au moment de commander."
+
+msgid "On this page"
+msgstr "Sur cette page"
+
+msgid "A message from %s"
+msgstr "Un message de %s"
+
+msgid "Tied by hand on the {day} it leaves"
+msgstr "Noué à la main le {jour} de son départ"
+
+msgid "Photograph %1$d of %2$d"
+msgstr "Photographie %1$d sur %2$d"
+
+msgid "Photographs of %s"
+msgstr "Photographies de %s"
+
+msgid "See the photograph full screen"
+msgstr "Voir la photographie en plein écran"
+
+msgid "Today, ordered before %s"
+msgstr "Aujourd’hui, commandé avant %s"
+
+msgid "On the day you choose"
+msgstr "Le jour de votre choix"
+
+msgid "Free delivery from %s"
+msgstr "Livraison offerte dès %s"
+
+msgid "Elsewhere in Morocco"
+msgstr "Ailleurs au Maroc"
+
+msgid "Last updated"
+msgstr "Dernière mise à jour"
+
+msgid "Write to a florist"
+msgstr "Écrire à un fleuriste"
+
+msgid "Telephone"
+msgstr "Téléphone"
+
+msgid "Thank you. A florist will answer you within the day."
+msgstr "Merci. Un fleuriste vous répondra dans la journée."
+
+msgid "Please give your name, a valid email address and a message."
+msgstr "Indiquez votre nom, une adresse e-mail valide et un message."
+
+msgid "Too many messages in a short time. Please try again a little later."
+msgstr "Trop de messages en peu de temps. Réessayez un peu plus tard."
+
+msgid "Telephone or WhatsApp (optional)"
+msgstr "Téléphone ou WhatsApp (facultatif)"
+
+msgid "Send the message"
+msgstr "Envoyer le message"
+
+msgid "Previous photograph"
+msgstr "Photographie précédente"
+
+msgid "Next photograph"
+msgstr "Photographie suivante"
+
+msgid "See them all"
+msgstr "Tout voir"
+
+msgid "The piece of the week"
+msgstr "La pièce de la semaine"
+
+msgid "The whole journal"
+msgstr "Tout le journal"
+
+msgid "Nothing {here} yet"
+msgstr "Rien {ici} pour l’instant"
+
+msgid "Try other words, or look through the shop."
+msgstr "Essayez d’autres mots, ou parcourez la boutique."
+
+msgid "The journal"
+msgstr "Le journal"
+
+msgid "Read {next}"
+msgstr "À lire {ensuite}"
+
+msgid "This stem has {gone}"
+msgstr "Cette tige s’est {envolée}"
+
+msgid "The page you were looking for has moved or no longer exists. Search the shop, or start again from one of the collections."
+msgstr "La page que vous cherchiez a changé d’adresse ou n’existe plus. Cherchez dans la boutique, ou repartez d’une collection."
+
+msgid "Start {here}"
+msgstr "Commencer {ici}"
+
+msgid "Search the maison"
+msgstr "Chercher dans la maison"
+
+msgid "Delivered by hand in"
+msgstr "Livré en main propre à"
+
+msgid "Letters from {Marrakech}"
+msgstr "Lettres de {Marrakech}"
+
+msgid "Chosen and cut"
+msgstr "Choisies et coupées"
+
+msgid "A florist reads your order, chooses each stem and cuts it the day it leaves."
+msgstr "Un fleuriste lit votre commande, choisit chaque tige et la coupe le jour du départ."
+
+msgid "Your card, in ink"
+msgstr "Votre carte, à l’encre"
+
+msgid "Up to %d characters, written by hand, signed as you wish or left anonymous."
+msgstr "Jusqu’à %d caractères, écrits à la main, signés comme vous le souhaitez ou anonymes."
+
+msgid "Carried by hand"
+msgstr "Portées en main propre"
+
+msgid "Ordered before %s, delivered the same day in Marrakech by our own drivers."
+msgstr "Commandées avant %s, livrées le jour même à Marrakech par nos propres livreurs."
+
+msgid "Fresh, or replaced"
+msgstr "Fraîches, ou remplacées"
+
+msgid "Something not right? Send us a photo within 24 hours and we make it right."
+msgstr "Quelque chose ne va pas ? Envoyez-nous une photo sous 24 heures et nous arrangeons tout."
+
+msgid "The piece"
+msgstr "La pièce"
+
+msgid "%s piece"
+msgid_plural "%s pieces"
+msgstr[0] "%s pièce"
+msgstr[1] "%s pièces"
+
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] "%d min de lecture"
+msgstr[1] "%d min de lecture"

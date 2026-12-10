@@ -124,7 +124,7 @@ if ( 'full' === $style ) :
 						</div>
 						<?php if ( $many ) : ?>
 							<div class="mj-hero__ctrl">
-								<span class="mj-hero__count"><span data-mj-count>01</span> / <?php echo esc_html( sprintf( '%02d', count( $slides ) ) ); ?></span>
+								<span class="mj-hero__count" dir="ltr"><span data-mj-count>01</span> / <?php echo esc_html( sprintf( '%02d', count( $slides ) ) ); ?></span>
 								<button type="button" class="mj-hero__step" data-mj-step="-1" aria-label="<?php esc_attr_e( 'Previous photograph', 'yalla-flora' ); ?>"><?php echo yf_mj_arrow(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 								<button type="button" class="mj-hero__step mj-hero__step--next" data-mj-step="1" aria-label="<?php esc_attr_e( 'Next photograph', 'yalla-flora' ); ?>"><?php echo yf_mj_arrow(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 							</div>

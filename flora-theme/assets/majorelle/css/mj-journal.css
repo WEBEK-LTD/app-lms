@@ -1,0 +1,46 @@
+/*
+ * Majorelle — journal, stories, search results, 404.
+ */
+.mj-journal{padding-block:clamp(40px,5vw,80px) var(--mj-section)}
+.mj-journal__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,5vw,80px) clamp(18px,2.4vw,40px)}
+.mj-journal__grid .mj-post--big{grid-column:1/-1;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:end}
+.mj-journal__grid .mj-post:nth-child(3n+3):not(.mj-post--big){margin-block-start:clamp(28px,4vw,72px)}
+.mj-journal__more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+@media (max-width:900px){.mj-journal__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mj-journal__grid .mj-post--big{grid-template-columns:1fr}.mj-journal__grid .mj-post:nth-child(n){margin-block-start:0}}
+@media (max-width:600px){.mj-journal__grid,.mj-journal__more{grid-template-columns:1fr}}
+.mj-pages,.mj .pagination{margin-block-start:clamp(48px,5vw,80px)}
+.mj .nav-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.mj .nav-links .page-numbers{display:grid;place-items:center;min-inline-size:44px;block-size:44px;text-decoration:none;font-size:14px;border:1px solid transparent}
+.mj .nav-links .page-numbers.current{background:var(--mj-ink);color:var(--mj-ivory)}
+.mj .nav-links .prev .mj-arrow{transform:scaleX(-1)}
+:root[dir="rtl"] .mj .nav-links .prev .mj-arrow{transform:none}
+:root[dir="rtl"] .mj .nav-links .next .mj-arrow{transform:scaleX(-1)}
+/* A story */
+.mj-story-post__head{padding-block:clamp(28px,3vw,48px) clamp(32px,4vw,56px);max-inline-size:calc(1100px + 2 * var(--mj-gutter))}
+.mj-story-post__head .yf-crumbs,.mj-story-post__head nav{margin-block-end:clamp(28px,4vw,56px)}
+.mj-story-post__title{max-inline-size:18ch;margin-block:14px 0}
+.mj-story-post__lead{margin-block-start:28px;font-size:clamp(1.15rem,1rem + .5vw,1.45rem);max-inline-size:36em}
+.mj-story-post__media{margin:0 auto clamp(40px,5vw,80px);max-inline-size:calc(1100px + 2 * var(--mj-gutter))}
+.mj-story-post__media .mj-obj{aspect-ratio:16/10}
+.mj-story-post__body{font-size:1.125rem;line-height:1.8}
+.mj-story-post__body>p:first-of-type::first-letter{float:inline-start;margin:.06em .12em 0 0;font:400 4.6em/.8 var(--mj-display);color:var(--mj-blue)}
+:root[dir="rtl"] .mj-story-post__body>p:first-of-type::first-letter{float:none;font:inherit;margin:0;color:inherit}
+.mj-story-post__body h2{font:400 2rem/1.15 var(--mj-display);color:var(--mj-ink);margin-block:1.8em .6em}
+.mj-story-post__foot{padding-block:clamp(40px,4vw,64px) var(--mj-section)}
+.mj-story-post__tags{text-align:center;font-size:13px;color:var(--mj-ink-3)}
+.mj-comments{padding-block-end:var(--mj-section)}
+/* Nothing found */
+.mj-none{display:grid;justify-items:center;gap:16px;padding-block:clamp(48px,6vw,96px);text-align:center}
+.mj-none__orn{inline-size:56px;block-size:56px}
+.mj-none .mj-searchform{inline-size:min(100%,560px)}
+.mj-searchform--small input[type="search"],.mj-searchform--small .yf-searchform__input{font-size:clamp(1.4rem,1rem + 1.4vw,2rem)!important}
+/* 404 */
+.mj-404{padding-block:clamp(40px,5vw,96px) 0}
+.mj-404__in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,120px);align-items:center}
+.mj-404__arch{position:relative;aspect-ratio:3/4;display:grid;place-items:center;background:var(--mj-sand);border-radius:var(--mj-arch)}
+.mj-404__line{position:absolute;inset:-18px;inline-size:calc(100% + 36px);block-size:calc(100% + 36px);color:var(--mj-blue);opacity:.5}
+.mj-404__no{font:italic 400 clamp(5rem,3rem + 6vw,10rem)/1 var(--mj-display);color:var(--mj-ink)}
+.mj-404__text .mj-lead{margin-block:24px}
+.mj-404__search{max-inline-size:560px}
+.mj-404__cats .mj-s{padding-block-end:var(--mj-section)}
+@media (max-width:900px){.mj-404__in{grid-template-columns:1fr}.mj-404__arch{max-inline-size:280px}}

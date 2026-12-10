@@ -118,3 +118,107 @@ function yf_mj_price( $p ) {
 	}
 	return (string) $p->get_price_html();
 }
+
+/**
+ * The description has its own spread on the Majorelle product page.
+ *
+ * @param array $items Accordions.
+ * @return array
+ */
+function yf_mj_accordions( $items ) {
+	if ( yf_mj_active() ) {
+		unset( $items['description'] );
+	}
+	return $items;
+}
+add_filter( 'yf_product_accordions', 'yf_mj_accordions' );
+
+/**
+ * The card on the product page: write the message now and see it on the
+ * card as it will be written. It travels with the piece in the basket and
+ * fills the card step of the checkout.
+ */
+function yf_mj_card_field() {
+	if ( ! yf_mj_active() || ! yf_on( 'delivery.card' ) || ! is_product() ) {
+		return;
+	}
+	static $done = false;
+	if ( $done ) {
+		return;
+	}
+	$done = true;
+	$max  = function_exists( 'yf_delivery_card_max' ) ? (int) yf_delivery_card_max() : (int) yf_opt( 'delivery.card_max', 250 );
+	$ph   = __( 'Your words, written by hand in ink…', 'yalla-flora' );
+	?>
+	<details class="mj-cardmsg" data-mj-card data-max="<?php echo (int) $max; ?>">
+		<summary class="mj-cardmsg__sum"><span class="mj-cardmsg__k"><?php esc_html_e( 'Write the card now', 'yalla-flora' ); ?></span><span class="mj-cardmsg__free"><?php esc_html_e( 'Free, written by hand', 'yalla-flora' ); ?></span></summary>
+		<div class="mj-cardmsg__in">
+			<div class="mj-cardmsg__card" aria-hidden="true">
+				<span class="mj-cardmsg__orn"><?php echo yf_mj_ornament( 'khatam' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?></span>
+				<p class="mj-cardmsg__out is-ph" data-mj-card-out data-ph="<?php echo esc_attr( $ph ); ?>"><?php echo esc_html( $ph ); ?></p>
+			</div>
+			<label class="mj-cardmsg__label" for="yf_mj_card"><?php esc_html_e( 'Your message', 'yalla-flora' ); ?> <span>(<span data-mj-card-left><?php echo (int) $max; ?></span>)</span></label>
+			<textarea class="mj-input" id="yf_mj_card" name="yf_mj_card" rows="3" maxlength="<?php echo (int) $max; ?>"></textarea>
+			<p class="mj-cardmsg__note"><?php esc_html_e( 'You can change it, sign it or leave it anonymous at the checkout.', 'yalla-flora' ); ?></p>
+		</div>
+	</details>
+	<?php
+}
+add_action( 'woocommerce_before_add_to_cart_button', 'yf_mj_card_field', 8 );
+
+/**
+ * Keeps the card message with the piece in the basket.
+ *
+ * @param array $data Cart item data.
+ * @return array
+ */
+function yf_mj_card_cart_data( $data ) {
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- WooCommerce's add-to-cart request.
+	$msg = isset( $_POST['yf_mj_card'] ) ? sanitize_textarea_field( wp_unslash( $_POST['yf_mj_card'] ) ) : '';
+	$msg = trim( $msg );
+	if ( '' !== $msg ) {
+		$max                = function_exists( 'yf_delivery_card_max' ) ? (int) yf_delivery_card_max() : 250;
+		$data['yf_mj_card'] = mb_substr( $msg, 0, max( 20, $max ) );
+	}
+	return $data;
+}
+add_filter( 'woocommerce_add_cart_item_data', 'yf_mj_card_cart_data' );
+
+/**
+ * Shows the card message under the piece in the basket.
+ *
+ * @param array $meta Item data shown.
+ * @param array $item Cart item.
+ * @return array
+ */
+function yf_mj_card_item_data( $meta, $item ) {
+	if ( ! empty( $item['yf_mj_card'] ) ) {
+		$meta[] = array(
+			'key'   => __( 'Card', 'yalla-flora' ),
+			'value' => wp_trim_words( (string) $item['yf_mj_card'], 12 ),
+		);
+	}
+	return $meta;
+}
+add_filter( 'woocommerce_get_item_data', 'yf_mj_card_item_data', 10, 2 );
+
+/**
+ * The checkout's card step starts from the message written on the product.
+ */
+function yf_mj_card_prefill() {
+	if ( ! function_exists( 'is_checkout' ) || ! is_checkout() || ! WC()->cart ) {
+		return;
+	}
+	$msg = '';
+	foreach ( WC()->cart->get_cart() as $item ) {
+		if ( ! empty( $item['yf_mj_card'] ) ) {
+			$msg = (string) $item['yf_mj_card'];
+			break;
+		}
+	}
+	if ( '' === $msg ) {
+		return;
+	}
+	echo '<script>(function(){var m=' . wp_json_encode( $msg ) . ';function f(){var t=document.getElementById("yf_gift_message");if(t&&!t.value){t.value=m;t.dispatchEvent(new Event("input",{bubbles:true}));}}if(document.readyState!=="loading"){f();}else{document.addEventListener("DOMContentLoaded",f);}})();</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON-encoded.
+}
+add_action( 'wp_footer', 'yf_mj_card_prefill', 30 );
