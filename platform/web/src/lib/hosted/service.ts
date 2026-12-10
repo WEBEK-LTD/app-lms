@@ -72,6 +72,8 @@ import { storeBillingConfig } from "../store-billing/config";
 import type { PurchaseDeps } from "../store-billing/purchases";
 import { accountForBillingToken } from "../store-billing/sessions";
 import { usesPlugin } from "../app/label";
+import { reviewModeSide, reviewSignInConfig } from "../publishing/review-mode";
+import { reviewUser } from "./test-token";
 import { screensConfig } from "../studio/screens";
 
 /**
@@ -358,6 +360,9 @@ async function route(ctx: HostedContext, req: HostedRequest): Promise<HostedResu
       return requestCode(ctx, record(req.body));
     case "POST /auth/email/request":
       return requestEmailCode(ctx, record(req.body));
+    // 259 The store reviewers' own button, while the team has reviewer sign-in on.
+    case "POST /auth/review":
+      return reviewerSignIn(ctx, record(req.body));
     case "POST /auth/otp/verify":
       return verifyCode(ctx, record(req.body));
     case "POST /auth/register":
@@ -647,7 +652,7 @@ async function config(ctx: HostedContext, req: HostedRequest): Promise<HostedRes
       // Yallapp, when the owner left them on) and the plan has offline mode.
       downloads: extra.features?.downloads === true && ctx.plan !== undefined && hasFeature(ctx.plan, "offline_downloads"),
     },
-    auth: authConfig(app, ctx.ownerCountry, await ctx.store.getDeliverySettings(app.id)),
+    auth: authConfig(app, ctx.ownerCountry, await ctx.store.getDeliverySettings(app.id), { platform, now: ctx.now }),
     // 118.3 Studio apps: the sign-in screen's look and the account menu.
     // 156 Without the template's words in other languages for a text the owner changed in the main one.
     ...screensConfig(app, { language: looks.languages.default, words: screenTextForms() }),
@@ -728,9 +733,10 @@ async function schoolConfigOf(ctx: HostedContext) {
   return { ...schoolConfig(settings, feesByCardReady(ctx.app, ctx.plan, settings)), ...(await schoolPartsConfig(ctx.store, ctx.app.id)), university, staff_app: staffAppPlaceOf(ctx.app) };
 }
 
-/** `Config.auth`: the owner's sign-in choices. */
-function authConfig(app: App, ownerCountry: string | null | undefined, delivery?: DeliverySettings | null) {
+/** `Config.auth`: the owner's sign-in choices. 259 With the reviewer sign-in of the platform asking, while the team has it on. */
+function authConfig(app: App, ownerCountry: string | null | undefined, delivery: DeliverySettings | null | undefined, asking: { platform: "android" | "ios"; now: Date }) {
   const settings = hostedSettings(app);
+  const review = reviewSignInConfig(app, asking.platform, asking.now);
   return {
     signup_allowed: settings.signupAllowed,
     signup_fields: signupFields(settings),
@@ -744,6 +750,8 @@ function authConfig(app: App, ownerCountry: string | null | undefined, delivery?
     ...passwordConfig(app),
     // 17 `preview: true` at /auth/otp/request signs in only the store review number.
     preview_sign_in: true,
+    // 259 "Sign in as reviewer" (`POST /auth/review`) in builds numbered `from_build` or later.
+    ...(review ? { review_sign_in: review } : {}),
   };
 }
 
@@ -777,7 +785,7 @@ async function signInConfig(ctx: HostedContext, req: HostedRequest): Promise<Hos
     },
     branding: { logo_url: app.logoAssetId ? ctx.assetUrl(app.logoAssetId) : null, primary_color: app.primaryColor },
     features: { lms: null, lms_version: "", pro: false, certificates: false, quizzes: false, wishlist: false, reviews: false, qna: false, push: false },
-    auth: { ...authConfig(app, ctx.ownerCountry, await ctx.store.getDeliverySettings(app.id)), provider: "yallapp", base_url: ctx.yallappSignIn!.baseUrl },
+    auth: { ...authConfig(app, ctx.ownerCountry, await ctx.store.getDeliverySettings(app.id), { platform, now: ctx.now }), provider: "yallapp", base_url: ctx.yallappSignIn!.baseUrl },
     // 118.3 A Studio app on its own API: the app takes these with the sign-in rules.
     ...screensConfig(app, { language: (await publishedLayout(ctx.store, app.id))?.languages.default ?? null, words: screenTextForms() }),
     purchases: { enroll_button: false, free_enrollment: false },
@@ -997,6 +1005,34 @@ async function requestEmailCode(ctx: HostedContext, body: Record<string, unknown
   }
   if (Math.random() < 0.05) await ctx.store.purgeHostedExpired(ctx.now);
   return ok({ request_id: requestId, code_length: CODE_LENGTH, resend_after_seconds: RESEND_SECONDS, expires_in_seconds: CODE_TTL_SECONDS });
+}
+
+const REVIEW_MODE_OFF = "Reviewer sign-in is off for this app. Sign in with the store review number and its code.";
+
+/**
+ * 259 "Sign in as reviewer": the store review account (lib/hosted/test-token.ts
+ * `reviewUser`, never a customer's), with no number and no code, while the
+ * team has reviewer sign-in on for the device's platform and the build is
+ * one it shows in (lib/publishing/review-mode.ts). Limited per app with the
+ * review number's code (HOSTED_LIMITS.review).
+ */
+async function reviewerSignIn(ctx: HostedContext, body: Record<string, unknown>): Promise<HostedResult> {
+  const device = record(body.device);
+  const platform = device.platform;
+  if (platform !== "android" && platform !== "ios") return error(400, "invalid_device", "Device details are missing.");
+  // 1. On for this platform and not ended (16 never in a demo app: it keeps the demo number).
+  const side = ctx.app.demo ? null : reviewModeSide(ctx.app, platform, ctx.now);
+  if (!side) return error(403, "review_mode_off", REVIEW_MODE_OFF);
+  // 2. A build Yallapp made since the team turned it on: older versions on the stores never sign in this way.
+  const build = typeof body.build === "number" && Number.isSafeInteger(body.build) ? body.build : null;
+  if (build === null || build < side.fromBuild) return error(403, "review_mode_off", REVIEW_MODE_OFF);
+  // 3. The review number's limit: the button signs in again and again, never past it.
+  const wait = await limited(ctx, HOSTED_LIMITS.review, "review");
+  if (wait) return wait;
+  // 4. The store review account, made when it doesn't exist yet, on this device.
+  const user = await reviewUser(ctx.store, ctx.app, ctx.now);
+  if (!user) return error(403, "review_mode_off", REVIEW_MODE_OFF);
+  return session(ctx, user, device);
 }
 
 async function verifyCode(ctx: HostedContext, body: Record<string, unknown>): Promise<HostedResult> {

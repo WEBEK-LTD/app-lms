@@ -104,7 +104,8 @@ tags:
       the app (`https://yallapp.com.tr/api/app/{app_id}`, `Config.auth.base_url`)
       serves `GET /config` (only its `auth` counts), the Auth endpoints
       (`/auth/otp/request`, `/auth/email/request`, `/auth/otp/verify`,
-      `/auth/register`, `/auth/refresh`, `/auth/logout`), `GET`, `PATCH` and
+      `/auth/register`, `/auth/refresh`, `/auth/logout`, and roadmap 259's
+      `/auth/review`), `GET`, `PATCH` and
       `DELETE /me`, `GET /me/devices` and `DELETE /me/devices/{device_id}`,
       with the sign-in methods, codes, store review access and device limit
       the owner set in Yallapp. The client's API serves everything else,
@@ -997,6 +998,54 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
         '502': { $ref: '#/components/responses/ProviderError' }
+
+  /auth/review:
+    post:
+      tags: [Auth]
+      operationId: signInAsReviewer
+      summary: Sign in as the store reviewer
+      description: |
+        Roadmap 259, the hosted API (and Yallapp sign-in for an own API): the
+        "Sign in as reviewer" button on the sign-in screen, shown only while
+        `Config.auth.review_sign_in` is set and the app's own build number is
+        `review_sign_in.from_build` or later. It signs in the app's store review
+        account (the fixed review number or email of App sign-in, made when it
+        doesn't exist yet; never anyone else's account) with no number and no
+        code, and answers a Session like any sign-in.
+
+        Yallapp's team turns it on per app and platform (iPhone, Android or
+        both) in its admin; it turns itself off after 14 days, and the iPhone
+        side once App Store Connect says the version was approved. Only for apps
+        whose sign-in Yallapp runs; never for demo apps, WordPress sites or an
+        own API that signs people in itself. While it's off for the device's
+        platform, for a `build` older than `from_build`, or for an app without
+        a store review number or email with its code: 403 `review_mode_off`.
+        Limited per app like the review number's code (30 an hour for the
+        number, the address and this button together; then 429).
+
+        WordPress sites never serve it: their `Config.auth` has no
+        `review_sign_in`.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [build, device]
+              properties:
+                build: { type: integer, minimum: 0, description: "The app's own build number (Android's version code, the iPhone's build number), compared with `Config.auth.review_sign_in.from_build`.", example: 42 }
+                device: { $ref: '#/components/schemas/DeviceInput' }
+      responses:
+        '200':
+          description: Signed in as the store reviewer
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Session' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
 
   /auth/password:
     post:
@@ -13229,6 +13278,19 @@ components:
                 recovery: { type: string, enum: [phone, email] }
                 min_length: { type: integer, example: 8 }
             preview_sign_in: { type: boolean, description: "Whether `POST /auth/otp/request` honours `preview: true` (only the store review number signs in, no code is sent). The app preview offers sign-in only when this is true. Missing means false." }
+            review_sign_in:
+              type: object
+              required: [from_build, until]
+              description: |
+                Roadmap 259. Sent only while Yallapp's team has reviewer sign-in on for
+                the platform in `GET /config?platform=` (the hosted API, and Yallapp
+                sign-in for an own API). The sign-in screen then shows "Sign in as
+                reviewer" (`POST /auth/review`) in builds whose own build number is
+                `from_build` or later; older builds never show it. `until`: when it
+                turns itself off. Missing: no reviewer button.
+              properties:
+                from_build: { type: integer, minimum: 0, example: 42 }
+                until: { type: string, format: date-time }
             provider:
               type: string
               enum: [own, yallapp]

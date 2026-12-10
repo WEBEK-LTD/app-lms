@@ -12,6 +12,7 @@ import { getStore } from "@/lib/data";
 import { smtpConfigured } from "@/lib/mail";
 import { reviewNotesFor } from "@/lib/publishing/review-notes";
 import { reviewSignIn } from "@/lib/publishing/review-account";
+import { reviewSignInNotes } from "@/lib/publishing/review-mode";
 import { reviewNotes } from "@/lib/delivery/review";
 import { courierHubSetting, hubReviewCompany, hubReviewNotes, hubReviewWho } from "@/lib/courier-hub/review";
 import { schoolReviewNotes } from "@/lib/school/review";
@@ -487,6 +488,8 @@ function RequestDetail({
 function ReviewSignIn({ app, delivery }: { app: App | null; delivery: { customer: string; courier: string | null } | null }) {
   const signIn = app ? reviewSignIn(app, encryptionKey()) : null;
   if (!signIn) return <p className="m-0 text-sm font-semibold text-danger">Store review account: missing</p>;
+  // 259 A code app's notes say how to sign in (the reviewer button while it's on for Android), as the App Store's do.
+  const notes = signIn.kind === "code" && app ? reviewSignInNotes(app, "android", new Date()) : signIn.notes;
   const copied = (value: string, children: ReactNode) => (
     <dd className="m-0 flex flex-wrap items-start justify-between gap-2">
       <span className="min-w-0 flex-1 break-all whitespace-pre-line">{children}</span>
@@ -502,10 +505,10 @@ function ReviewSignIn({ app, delivery }: { app: App | null; delivery: { customer
         {copied(signIn.who, signIn.who)}
         <dt className="text-muted">{signIn.kind === "code" ? "Fixed code" : "Password"}</dt>
         {copied(signIn.secret, <code>{signIn.secret}</code>)}
-        {signIn.notes ? (
+        {notes ? (
           <>
             <dt className="text-muted">Notes</dt>
-            {copied(signIn.notes, signIn.notes)}
+            {copied(notes, notes)}
           </>
         ) : null}
         {delivery ? (

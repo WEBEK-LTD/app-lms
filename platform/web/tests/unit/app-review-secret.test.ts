@@ -14,13 +14,16 @@ describe("102.2 the review sign-in for the pipeline", () => {
   const hosted = (patch: Partial<App> = {}) =>
     site({ backend: "hosted", hostedSettings: { ...DEFAULT_HOSTED_SETTINGS, reviewPhone: "+905320000000", reviewCode: "246810" }, ...patch });
   const owner = { client: { whatsapp: "905321112233" }, user: { name: "Layla Ahmed Hassan", email: "layla@academy.test" } };
+  // 259 A code app's notes start with how to sign in.
+  const HOW_TO =
+    "Enter +905320000000 on the sign-in screen and tap Continue (or Send code), then type the code 246810 on the next screen. No SMS is sent to this review number, so don't wait for one; the code is fixed.";
 
   it("sends the fixed code with the owner's contact for apps Yallapp signs in", () => {
     expect(appReviewSecret(hosted({ supportEmail: "help@academy.test" }), KEY, { listingNotes: "Open My courses.", ...owner })).toEqual({
       kind: "code",
       demo_user: "+905320000000",
       demo_password: "246810",
-      notes: "Open My courses.",
+      notes: `${HOW_TO}\n\nOpen My courses.`,
       contact: { first_name: "Layla", last_name: "Ahmed Hassan", phone: "+905321112233", email: "help@academy.test" },
     });
   });
@@ -40,9 +43,9 @@ describe("102.2 the review sign-in for the pipeline", () => {
   it("leaves out contact fields it doesn't have, uses the suggested notes, and keeps Apple's limit", () => {
     const secret = appReviewSecret(hosted({ appType: "donations" }), KEY, { listingNotes: null, client: { whatsapp: "not a number" }, user: { name: "Layla", email: "" } });
     expect(secret?.contact).toEqual({ first_name: "Layla", last_name: null, phone: null, email: null });
-    expect(secret?.notes).toBe(DONATIONS_REVIEW_NOTE);
+    expect(secret?.notes).toBe(`${HOW_TO}\n\n${DONATIONS_REVIEW_NOTE}`);
     expect(appReviewSecret(hosted(), KEY, { listingNotes: null, client: null, user: null })).toMatchObject({
-      notes: null,
+      notes: HOW_TO,
       contact: { first_name: null, last_name: null, phone: null, email: null },
     });
     expect(appReviewSecret(hosted(), KEY, { listingNotes: "n".repeat(5000), ...owner })?.notes).toHaveLength(APP_REVIEW_NOTES_MAX);

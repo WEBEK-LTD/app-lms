@@ -13060,4 +13060,7 @@ class AppLocalizationsTr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get signInAsReviewer => 'İnceleyici olarak giriş yap';
 }

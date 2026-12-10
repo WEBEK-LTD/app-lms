@@ -2076,6 +2076,12 @@ test environment:
 
 ## Known gaps
 
+- 259 Reviewer sign-in needs a new client app release (`CLIENT_APP_RELEASE`)
+  before apps show the button; until then the review notes' number and code
+  still work. Apple's notes are written at upload, so turning it on after a
+  build is uploaded leaves that build's notes with the number and code.
+  The iPhone side ends on approval only for "Publish it for me" apps (and
+  when the team marks iOS live); other apps and Android rely on the 14 days.
 - 252 The privacy policy doesn't yet mention the signatures, IP addresses
   and emails kept with signed contracts (the owner will word it later).
 - 155 Apple Pay inside the iPhone app's web view and Google Pay inside the

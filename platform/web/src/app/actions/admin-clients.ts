@@ -32,7 +32,10 @@ import { resolveStorageNotices } from "@/lib/media/usage";
 import { platformSetting } from "@/lib/settings/platform";
 import { getPlans } from "@/lib/settings/platform";
 import { featureOn, getSwitches } from "@/lib/switches";
-import { formatDate } from "@/components/ui";
+import { formatDate, formatDateTime } from "@/components/ui";
+import { DEFAULT_HOSTED_SETTINGS } from "@/lib/data/types";
+import { reviewSignInKind } from "@/lib/publishing/review-account";
+import { chosenReviewMode, PLATFORM_LABEL, REVIEW_MODE_CHOICE_LABEL, REVIEW_MODE_CHOICES, REVIEW_PLATFORMS, reviewModeAllowed, type ReviewModeChoice } from "@/lib/publishing/review-mode";
 
 /**
  * Actions on a client's page in the admin (roadmap 11.2), each limited by
@@ -230,6 +233,51 @@ export async function setTravelPartsAction(_: FormState, formData: FormData): Pr
   });
   revalidatePath(`/admin/clients/${client.id}`);
   return { ok: true, message: "Saved. The app builds its tabs from them on its next start." };
+}
+
+/**
+ * 259 Reviewer sign-in (Admin › the app › Store review): off, iPhone only,
+ * Android only or both. Each platform chosen starts again from now: the
+ * newest build Yallapp made for it and REVIEW_MODE_DAYS (lib/publishing/review-mode.ts).
+ * Only for apps whose sign-in Yallapp runs, with the review number or email
+ * and its code; never a demo app.
+ */
+export async function setReviewModeAction(_: FormState, formData: FormData): Promise<FormState> {
+  const { admin, store, client, app, apps } = await clientFrom(formData, "publishing.manage");
+  if (!app) return { message: "Choose the app first." };
+  const choice = String(formData.get("reviewMode") ?? "");
+  if (!(REVIEW_MODE_CHOICES as readonly string[]).includes(choice)) return { errors: { reviewMode: "Choose off, iPhone only, Android only or both." }, values: { reviewMode: choice } };
+  const chosen = choice as ReviewModeChoice;
+  if (chosen !== "off" && !reviewModeAllowed(app)) {
+    const why = app.demo
+      ? "Demo apps keep the public demo number."
+      : reviewSignInKind(app) === "account"
+        ? "This app's reviewers sign in with an account of its own website or API: the button would give its password away."
+        : "Set the store review number (or email) and its code on the app's App sign-in first.";
+    return { message: why, values: { reviewMode: choice } };
+  }
+  const now = new Date();
+  const before = app.hostedSettings?.reviewMode ?? null;
+  const builds = chosen === "off" ? [] : await store.listBuildsByApp(app.id, 50, "app");
+  const after = chosenReviewMode(chosen, builds, now, admin.email);
+  await store.updateApp(app.id, { hostedSettings: { ...DEFAULT_HOSTED_SETTINGS, ...(app.hostedSettings ?? {}), reviewMode: after } }, now);
+  const sides = REVIEW_PLATFORMS.filter((p) => after?.[p]).map((p) => `${PLATFORM_LABEL[p]} from build ${after![p]!.fromBuild}`);
+  await recordAudit({
+    actor: admin,
+    action: "client.review_mode",
+    target: { type: "app", id: app.id },
+    clientId: client.id,
+    summary: `Reviewer sign-in: ${REVIEW_MODE_CHOICE_LABEL[chosen]}${sides.length ? ` (${sides.join(", ")}; ends ${formatDateTime(new Date(after!.ios?.until ?? after!.android!.until))})` : ""}${onApp(app, apps)}`,
+    before: { reviewMode: before },
+    after: { reviewMode: after },
+  });
+  revalidatePath(`/admin/clients/${client.id}`);
+  revalidatePath(`/admin/clients/${client.id}/apps/${app.id}`);
+  return {
+    ok: true,
+    message: after ? `Saved. The app shows “Sign in as reviewer” from its next start, in these builds only, until ${formatDateTime(new Date(after.ios?.until ?? after.android!.until))}.` : "Saved. Reviewer sign-in is off.",
+    values: { reviewMode: choice },
+  };
 }
 
 /** The activation email again: with the license key for an app on WordPress (75). */

@@ -7,6 +7,7 @@ import type { DashboardText } from "@/lib/dashboard-lang";
 import type { App } from "@/lib/data/types";
 import { encryptionKey } from "@/lib/env";
 import { reviewAccountPassword, reviewCodeWho, reviewSignInKind } from "@/lib/publishing/review-account";
+import { reviewSignInNotes } from "@/lib/publishing/review-mode";
 import { ReviewAccountForm, SecretValue } from "./forms";
 
 /**
@@ -34,6 +35,8 @@ export function ReviewSection({
   const who = kind === "code" ? reviewCodeWho(app) : (account?.username ?? null);
   const secret = kind === "code" ? (who ? (app.hostedSettings?.reviewCode ?? null) : null) : account ? reviewAccountPassword(app.id, account, encryptionKey()) : null;
   const set = who !== null && secret !== null;
+  // 259 The words the reviewers need with a fixed code (in English, as the stores read them): Google Play's App access takes them as they are.
+  const notes = kind === "code" ? reviewSignInNotes(app, "android", new Date()) : (account?.notes ?? null);
   const steps = (key: "publishing.reviewPlaySteps" | "publishing.reviewAppleSteps") => t(key).split("|");
   // 132.140 The premium kit: its state as a pill, the explanation behind "?", the form or what to enter in the stores, and
   // where to enter it in each store folded behind one line.
@@ -75,11 +78,11 @@ export function ReviewSection({
             <dd className="m-0">
               <SecretValue value={secret!} label={t("publishing.reviewShow")} />
             </dd>
-            {account?.notes ? (
+            {notes ? (
               <>
                 <dt className="font-semibold">{t("publishing.reviewNotesLabel")}</dt>
-                <dd className="m-0 break-words whitespace-pre-line" dir="ltr">
-                  {account.notes}
+                <dd className="m-0 break-words whitespace-pre-line" dir="ltr" data-review-notes="sign-in">
+                  {notes}
                 </dd>
               </>
             ) : null}

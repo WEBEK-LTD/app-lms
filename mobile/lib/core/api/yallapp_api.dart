@@ -554,6 +554,13 @@ abstract class YallappApi {
     required DeviceInput device,
   });
 
+  /// 259 "Sign in as reviewer" (`POST /auth/review`): the store review
+  /// account, with no number and no code, from a build numbered [build].
+  Future<Session> signInAsReviewer({
+    required int build,
+    required DeviceInput device,
+  });
+
   /// 118 Sets a forgotten password again with the token of its code.
   Future<Session> resetPassword({
     required String resetToken,
@@ -1944,6 +1951,19 @@ class HttpYallappApi implements YallappApi {
       'device': device.toJson(),
       if (preview) 'preview': true,
     },
+    account: true,
+  );
+
+  @override
+  Future<Session> signInAsReviewer({
+    required int build,
+    required DeviceInput device,
+  }) => _send(
+    'POST',
+    '/auth/review',
+    _public,
+    (data) => Session.fromJson(asJson(data)),
+    body: {'build': build, 'device': device.toJson()},
     account: true,
   );
 

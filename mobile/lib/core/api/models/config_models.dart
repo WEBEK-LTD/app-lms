@@ -659,6 +659,31 @@ class PasswordSignIn {
   ];
 }
 
+/// 259 `Config.auth.review_sign_in`: "Sign in as reviewer" while Yallapp's
+/// team has it on for this platform, in builds numbered [fromBuild] or later
+/// (older versions on the stores never show it), until [until].
+class ReviewSignIn {
+  const ReviewSignIn({required this.fromBuild, this.until});
+
+  /// Null when it's missing or not what the contract says.
+  static ReviewSignIn? fromJson(Object? value) {
+    if (value is! Map<String, dynamic>) return null;
+    final from = value['from_build'];
+    if (from is! int || from < 0) return null;
+    final until = value['until'];
+    return ReviewSignIn(
+      fromBuild: from,
+      until: until is String ? DateTime.tryParse(until) : null,
+    );
+  }
+
+  final int fromBuild;
+  final DateTime? until;
+
+  /// Whether a build numbered [build] shows the button.
+  bool showsIn(int build) => build >= fromBuild;
+}
+
 class AuthRules {
   const AuthRules({
     required this.signupAllowed,
@@ -669,6 +694,7 @@ class AuthRules {
     this.emailSignIn = EmailSignIn.code,
     this.passwordResetUrl,
     this.passwordSignIn,
+    this.reviewSignIn,
   });
 
   factory AuthRules.fromJson(Json json) {
@@ -688,6 +714,7 @@ class AuthRules {
           : EmailSignIn.code,
       passwordResetUrl: optString(json, 'password_reset_url'),
       passwordSignIn: PasswordSignIn.fromJson(json['password_sign_in']),
+      reviewSignIn: ReviewSignIn.fromJson(json['review_sign_in']),
     );
   }
 
@@ -709,6 +736,9 @@ class AuthRules {
   /// asks with `preview: true` (and never sends a code). Missing on older
   /// servers: the preview then doesn't offer sign-in.
   final bool previewSignIn;
+
+  /// 259 The store reviewers' own button; null: none.
+  final ReviewSignIn? reviewSignIn;
 }
 
 List<SignupField> parseSignupFields(Json json, String key) => [

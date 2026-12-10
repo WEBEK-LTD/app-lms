@@ -429,6 +429,49 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     if (picked != null) setState(() => _dialCode = picked);
   }
 
+  /// 259 "Sign in as reviewer": while Yallapp's team has it on for this
+  /// platform (`Config.auth.review_sign_in`), and only in a build numbered
+  /// as the newest one Yallapp had made then or later, so the versions
+  /// already on the stores never show it. Never in the preview.
+  bool get _showsReviewer {
+    final env = ref.read(appEnvironmentProvider);
+    final review = ref.read(appConfigProvider).auth.reviewSignIn;
+    return !env.isPreview &&
+        review != null &&
+        review.showsIn(env.build.versionCode);
+  }
+
+  /// 259 One tap: the store review account, with no number and no code.
+  Future<void> _signInAsReviewer() async {
+    if (_sending) return;
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _sending = true;
+      _error = null;
+    });
+    try {
+      await ref.read(authControllerProvider.notifier).signInAsReviewer();
+      // Signed in: the router leaves the sign-in screens by itself.
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = otpRequestError(e));
+    } finally {
+      if (mounted) setState(() => _sending = false);
+    }
+  }
+
+  /// 259 The reviewers' button, under the way in, in every sign-in look.
+  List<Widget> _reviewer(BuildContext context, {double gap = 12}) => [
+    if (_showsReviewer) ...[
+      SizedBox(height: gap),
+      SecondaryButton(
+        key: const ValueKey('sign-in-reviewer'),
+        label: context.l10n.signInAsReviewer,
+        icon: Symbols.verified_user_rounded,
+        onPressed: _sending ? null : _signInAsReviewer,
+      ),
+    ],
+  ];
+
   /// "Not now": back to the screen sign-in was opened over, else into the
   /// app as a guest, at its start (132.7).
   void _browse() {
@@ -749,6 +792,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
         loading: _sending,
         onPressed: _valid && !previewBlocked ? _submit : null,
       ),
+      ..._reviewer(context),
       // 258 The band's outlined Create account: the owner's registration
       // page in the app, the site's header and footer hidden.
       if (style == SignInLookStyle.band && registerUrl != null) ...[
@@ -1089,6 +1133,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
             loading: _sending,
             onPressed: _valid && !previewBlocked ? _submit : null,
           ),
+          ..._reviewer(context, gap: 10),
           if (other != null || account != null) ...[
             const SizedBox(height: 10),
             Row(

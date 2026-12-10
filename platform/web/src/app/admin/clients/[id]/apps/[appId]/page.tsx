@@ -14,7 +14,7 @@ import { ACCOUNT_STATE_LABEL, appState } from "@/lib/license/status";
 import { plansWith } from "@/lib/plans";
 import { getPlans } from "@/lib/settings/platform";
 import { getSwitches, websiteOf, websiteOn } from "@/lib/switches";
-import { AnalyticsCard, AppCard, BuildsCard, HostedSection, PlanCard, StorageCard, SwitchesCard, TravelCard } from "../../app-sections";
+import { AnalyticsCard, AppCard, BuildsCard, HostedSection, PlanCard, ReviewModeCard, StorageCard, SwitchesCard, TravelCard } from "../../app-sections";
 import { DONE, RERUN_FAILED, orElse, panel, stateTone } from "../../shared";
 import { Tabs, type TabDef } from "../../tabs";
 
@@ -33,7 +33,7 @@ const DONE_TAB: Record<string, string> = {
 
 /**
  * One app of a client (Admin › Clients › a client › an app): its plan and
- * license, the app, builds, app switches, app users and notifications,
+ * license, the app, builds, 259 store review (reviewer sign-in), app switches, app users and notifications,
  * analytics, media storage and (travel projects) travel, as tabs.
  */
 export default async function ClientAppPage({ params, searchParams }: PageProps<"/admin/clients/[id]/apps/[appId]">) {
@@ -62,6 +62,8 @@ export default async function ClientAppPage({ params, searchParams }: PageProps<
   const tabs: TabDef[] = [
     { id: "overview", label: "Plan & app" },
     { id: "builds", label: "Builds" },
+    // 259 Reviewer sign-in for the store reviewers.
+    { id: "review", label: "Store review" },
     ...(app.backend === "hosted" ? [{ id: "users", label: "App users" }] : []),
     { id: "switches", label: "App switches" },
     { id: "analytics", label: "Analytics" },
@@ -96,6 +98,7 @@ export default async function ClientAppPage({ params, searchParams }: PageProps<
       </div>
     ),
     builds: await panel(client.id, { id: `h-builds-${app.id}`, title: "Builds" }, () => BuildsCard({ client, app, now, may: { builds: may("builds.manage") }, from: "app" })),
+    review: await panel(client.id, { id: `h-review-mode-${app.id}`, title: "Reviewer sign-in" }, () => ReviewModeCard({ client, app, now, may: { edit: may("publishing.manage") && !app.movedAt } })),
     switches: await panel(client.id, { id: `h-switches-${app.id}`, title: "App switches" }, () => SwitchesCard({ client, app, may: { switches: may("switches.edit") } })),
     analytics: await panel(client.id, { id: `h-analytics-${app.id}`, title: "Analytics, last 30 days" }, () => AnalyticsCard({ app, now })),
     storage: await panel(client.id, { id: `h-storage-${app.id}`, title: "Media storage" }, () => StorageCard({ clientId: client.id, app, until: license?.expiresAt ?? null, now, may: { edit: may("clients.license") }, from: "app" })),

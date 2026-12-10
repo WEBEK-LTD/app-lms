@@ -650,6 +650,8 @@ export const SERVER_MESSAGES_TR: Record<string, string> = {
   "That day has passed.": "O gün geçti.",
   // 123 Learning time.
   "Send the course and 1 to 300 seconds.": "Kursu ve 1 ile 300 saniye arasını gönderin.",
+  // 259 Reviewer sign-in.
+  "Reviewer sign-in is off for this app. Sign in with the store review number and its code.": "Bu uygulamada inceleyici girişi kapalı. Mağaza inceleme numarası ve koduyla giriş yapın.",
   // 118 Password sign-in (Yallapp Studio apps).
   "This app doesn't use passwords.": "Bu uygulama şifre kullanmıyor.",
   "There is no account with this email address.": "Bu e-posta adresiyle bir hesap yok.",

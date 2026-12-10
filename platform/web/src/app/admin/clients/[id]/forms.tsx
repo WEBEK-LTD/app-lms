@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { wordpressReadyAction } from "@/app/actions/admin";
-import { checkConnectionAction, sendClientNotificationAction, setAppSwitchesAction } from "@/app/actions/admin-clients";
+import { checkConnectionAction, sendClientNotificationAction, setAppSwitchesAction, setReviewModeAction } from "@/app/actions/admin-clients";
 import { Field, FieldError, FormMessage, SubmitButton } from "@/components/form";
 import { Icon } from "@/components/icon";
 import { initialFormState } from "@/lib/forms";
@@ -140,6 +140,32 @@ export function AppSwitchesForm({
       </ul>
       <SubmitButton className="h-9 self-start px-3 text-sm" pendingText="Saving…">
         Save switches
+      </SubmitButton>
+    </form>
+  );
+}
+
+/** 259 Reviewer sign-in: off, iPhone only, Android only or both (each chosen starts again from now). */
+export function ReviewModeForm({ clientId, appId, current, choices }: { clientId: string; appId: string; current: string; choices: { value: string; label: string }[] }) {
+  const [state, action] = useActionState(setReviewModeAction, initialFormState);
+  const chosen = state.values?.reviewMode ?? current;
+  return (
+    <form action={action} className="flex flex-col gap-3" aria-label="Reviewer sign-in">
+      <input type="hidden" name="clientId" value={clientId} />
+      <input type="hidden" name="appId" value={appId} />
+      <FormMessage message={state.message} ok={state.ok} />
+      <fieldset className="m-0 flex flex-col gap-2 border-0 p-0" aria-describedby={state.errors?.reviewMode ? "f-review-mode-error" : undefined}>
+        <legend className="mb-1 text-sm font-semibold">Show “Sign in as reviewer”</legend>
+        {choices.map((c) => (
+          <label key={c.value} className="flex cursor-pointer items-center gap-2.5 text-[15px]">
+            <input type="radio" name="reviewMode" value={c.value} defaultChecked={chosen === c.value} className="h-4 w-4 accent-midnight" />
+            {c.label}
+          </label>
+        ))}
+      </fieldset>
+      <FieldError id="f-review-mode-error" error={state.errors?.reviewMode} />
+      <SubmitButton className="h-9 self-start px-3 text-sm" pendingText="Saving…">
+        Save reviewer sign-in
       </SubmitButton>
     </form>
   );

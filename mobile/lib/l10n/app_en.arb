@@ -14618,5 +14618,9 @@
         "type": "int"
       }
     }
+  },
+  "signInAsReviewer": "Sign in as reviewer",
+  "@signInAsReviewer": {
+    "description": "259 The store reviewers' button on the sign-in screen, while Yallapp's team has reviewer sign-in on: one tap signs in the store review account, with no number and no code."
   }
 }

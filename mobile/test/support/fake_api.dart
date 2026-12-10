@@ -136,6 +136,18 @@ class FakeApi implements YallappApi {
     return _answer('signInWithPassword', () => Session.fromJson(sessionJson()));
   }
 
+  /// 259 The build the last reviewer sign-in came from.
+  int? lastReviewerBuild;
+
+  @override
+  Future<Session> signInAsReviewer({
+    required int build,
+    required DeviceInput device,
+  }) {
+    lastReviewerBuild = build;
+    return _answer('signInAsReviewer', () => Session.fromJson(sessionJson()));
+  }
+
   String? lastResetToken;
 
   @override

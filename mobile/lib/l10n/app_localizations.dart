@@ -21097,6 +21097,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 course} other{{count} courses}}'**
   String searchResults(int count);
+
+  /// 259 The store reviewers' button on the sign-in screen, while Yallapp's team has reviewer sign-in on: one tap signs in the store review account, with no number and no code.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in as reviewer'**
+  String get signInAsReviewer;
 }
 
 class _AppLocalizationsDelegate
