@@ -151,6 +151,7 @@ function yf_mj_head( array $s, $uid, array $opt = array() ) {
 			'tag'   => 'h2',
 			'class' => '',
 			'lead'  => true,
+			'under' => false, // The lead under the title instead of beside it.
 			'aside' => '',
 			'size'  => 'mj-h2',
 		)
@@ -167,6 +168,10 @@ function yf_mj_head( array $s, $uid, array $opt = array() ) {
 	}
 	if ( '' !== $title ) {
 		$out .= '<' . $opt['tag'] . ' class="' . esc_attr( $opt['size'] ) . ' mj-head__title" id="' . esc_attr( $uid ) . '-t" data-mj-split>' . yf_mj_title( $title ) . '</' . $opt['tag'] . '>';
+	}
+	if ( $opt['under'] && '' !== $lead ) {
+		$out .= '<p class="mj-lead mj-head__under">' . esc_html( $lead ) . '</p>';
+		$lead  = '';
 	}
 	$out .= '</div>';
 	if ( '' !== $lead || '' !== $opt['aside'] ) {

@@ -42,7 +42,7 @@ $count = '<p class="mj-ring__count"><b class="mj-num" data-mj-ring-n>' . esc_htm
 ?>
 <div class="mj-ringsec">
 	<div class="mj-wrap">
-		<?php echo yf_mj_head( $s, $uid, array( 'aside' => $count ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
+		<?php echo yf_mj_head( $s, $uid, array( 'aside' => $count, 'under' => true, 'class' => 'mj-head--ring' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 	</div>
 	<div class="mj-ring" data-mj-ring data-mj-cursor="drag" tabindex="0" role="group" aria-roledescription="<?php esc_attr_e( 'carousel', 'yalla-flora' ); ?>" aria-label="<?php esc_attr_e( 'Every product. Use the arrow keys to turn.', 'yalla-flora' ); ?>">
 		<div class="mj-ring__plate" aria-hidden="true"></div>
