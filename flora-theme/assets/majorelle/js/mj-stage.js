@@ -502,7 +502,7 @@
 		var narrow = r.clientWidth < 600;
 		var SLOTS = Math.min(narrow ? 9 : 12, N);
 		var step = 360 / SLOTS;
-		var radius = function () { return narrow ? r.clientWidth * 0.36 : clamp(r.clientWidth * 0.44, 300, 620); };
+		var radius = function () { return narrow ? r.clientWidth * 0.36 : clamp(r.clientWidth * 0.46, 300, 680); };
 		var pool = [];
 		for (var i = 0; i < SLOTS; i++) {
 			var b = el('button', 'mj-ring__item');
@@ -550,11 +550,14 @@
 				}
 				// Pictures load only near the front.
 				if (!s.img.getAttribute('src') && Math.abs(rel) < 7) { s.img.src = data[k].img; }
-				var x = Math.sin(rad) * R, z = Math.cos(rad) * R - R;
-				var sc = narrow ? 0.3 + depth * 0.5 : 0.5 + depth * 0.9;
+				// A wide, shallow ellipse: the full width across, little depth.
+				var x = Math.sin(rad) * R, z = (Math.cos(rad) - 1) * (narrow ? R : Math.min(R, 260));
+				// Front about 280 px tall, its neighbours about 200, the next ones smaller.
+				var sc = narrow ? 0.3 + depth * 0.5 : 0.35 + Math.pow(depth, 6) * 0.8;
 				s.b.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,' + z.toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
 				s.b.style.zIndex = String(Math.round(depth * 100));
-				s.b.style.opacity = depth < (narrow ? 0.7 : 0.08) ? '0' : '1';
+				// About five show at once: the front, two each side; the back half stays out of sight.
+				s.b.style.opacity = depth < (narrow ? 0.7 : 0.55) ? '0' : '1';
 				if (!calm) { s.b.style.filter = 'blur(' + ((1 - depth) * 4).toFixed(1) + 'px) saturate(' + (0.4 + depth * 0.6).toFixed(2) + ')'; }
 			});
 			meta(wrap(Math.round(pos)));
@@ -744,11 +747,11 @@
 		};
 		on(tb, 'pointermove', function (e) { at(e.clientX); }, { passive: true });
 		on(tb, 'pointerdown', function (e) { at(e.clientX); });
-		on(tb, 'pointerleave', function (e) { if (e.pointerType === 'mouse') { tb.classList.remove('is-live'); } });
 		on(tb, 'click', function () {
 			if (group) { location.href = shop + (shop.indexOf('?') > -1 ? '&' : '?') + 'mj_colour=' + encodeURIComponent(group); }
 		});
-		if (!fine) { inView(tb, function (v) { if (v) { var r = tb.getBoundingClientRect(); at(r.left + r.width * 0.3); } }, { once: true, threshold: 0.6 }); }
+		// The lens rests over the first colour until the visitor moves it.
+		inView(tb, function (v) { if (v) { var r = tb.getBoundingClientRect(); at(r.left + r.width * 0.22); } }, { once: true, threshold: 0.4 });
 	}
 
 	/* ── Catalogue: filters over REST, FLIP, more ───────────────── */
@@ -1004,7 +1007,7 @@
 		on(body, 'yf:added', function () {
 			var bags = $$('[data-mj-bagpill],.mj-tabbar .yf-cartbtn,.mj-header .yf-cartbtn,.yf-cartbtn').filter(function (b) {
 				var r = b.getBoundingClientRect();
-				return r.width > 0 && r.bottom > 0 && r.top < w.innerHeight;
+				return r.width > 0 && r.bottom > 0 && r.top < w.innerHeight && !b.classList.contains('is-empty');
 			});
 			var bag = bags[0];
 			if (!bag) { return; }
@@ -1056,6 +1059,8 @@
 				var money = (c.totals.currency_prefix || '') + Math.round(sub).toLocaleString('en-US').replace(/,/g, ' ') + (c.totals.currency_suffix || '');
 				if (pillT) { pillT.textContent = money.trim(); }
 				if (pillC) { pillC.textContent = String(c.items_count || 0); }
+				var pill = $('[data-mj-bagpill]', ad);
+				if (pill) { pill.classList.toggle('is-empty', !c.items_count); }
 				if (meter) {
 					var min = parseFloat(meter.getAttribute('data-min')) || 0;
 					var pct = min ? clamp(sub / min, 0, 1) : 1;

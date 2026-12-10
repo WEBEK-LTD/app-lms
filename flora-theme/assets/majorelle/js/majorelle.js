@@ -41,6 +41,8 @@
 				h.classList.toggle('is-stuck', y > 40);
 				if (down && y > 320 && !h.contains(d.activeElement)) { h.classList.add('is-hidden'); }
 				if (up || y < 320) { h.classList.remove('is-hidden'); }
+				// Sticky bars (the shop filters) sit under the header, or take its place when it hides.
+				d.body.classList.toggle('mj-head-off', h.classList.contains('is-hidden'));
 			}
 			if (tabs) {
 				if (down && y > 320) { tabs.classList.add('is-hidden'); }

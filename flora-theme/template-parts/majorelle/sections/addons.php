@@ -19,7 +19,7 @@ if ( ! $term ) {
 	return;
 }
 $items = array();
-foreach ( yf_mj_cat_ids( $term->term_id, 9 ) as $pid ) {
+foreach ( yf_mj_cat_ids( $term->term_id, 12 ) as $pid ) {
 	$d = yf_mj_pdata( $pid );
 	if ( $d && ( $d['cut'] || $d['att'] ) ) {
 		$items[] = $d;
@@ -28,6 +28,9 @@ foreach ( yf_mj_cat_ids( $term->term_id, 9 ) as $pid ) {
 if ( count( $items ) < 3 ) {
 	return;
 }
+// Eight at most on the arc (LIGHT-STAGE §6.10); the rest behind "More extras".
+$more  = max( 0, (int) $term->count - 8 );
+$items = array_slice( $items, 0, 8 );
 $meter = yf_mj_gift_meter();
 $n     = count( $items );
 $cart  = ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart : null;
@@ -35,7 +38,8 @@ $cart  = ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart : null;
 <div class="mj-addons" data-mj-addons>
 	<div class="mj-wrap mj-addons__head">
 		<?php echo yf_mj_head( $s, $uid ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
-		<p class="mj-pill mj-glass" data-mj-bagpill aria-hidden="true">
+		<?php $mj_cnt = $cart ? (int) $cart->get_cart_contents_count() : 0; ?>
+		<p class="mj-pill mj-glass<?php echo $mj_cnt ? '' : ' is-empty'; ?>" data-mj-bagpill aria-hidden="true">
 			<span class="mj-mono"><?php esc_html_e( 'Basket', 'yalla-flora' ); ?></span>
 			<b class="mj-num" data-mj-bag-total><?php echo esc_html( yf_mj_money( $cart ? (float) $cart->get_subtotal() + (float) $cart->get_subtotal_tax() : 0 ) ); ?></b>
 			<i class="mj-num" data-mj-bag-count><?php echo esc_html( (string) ( $cart ? (int) $cart->get_cart_contents_count() : 0 ) ); ?></i>
@@ -53,6 +57,9 @@ $cart  = ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart : null;
 			</li>
 		<?php endforeach; ?>
 	</ul>
+	<?php if ( $more ) : ?>
+		<p class="mj-addons__more"><a class="mj-chip" href="<?php echo esc_url( (string) get_term_link( $term ) ); ?>"><?php esc_html_e( 'More extras', 'yalla-flora' ); ?> <span class="mj-num"><?php echo esc_html( '+' . $more ); ?></span></a></p>
+	<?php endif; ?>
 	<?php if ( $meter ) : ?>
 		<div class="mj-wrap">
 			<div class="mj-meter mj-glass" data-mj-meter data-min="<?php echo esc_attr( (string) $meter['min'] ); ?>" data-total="<?php echo esc_attr( (string) $meter['total'] ); ?>" data-gift="<?php echo esc_attr( $meter['gift'] ); ?>">

@@ -27,6 +27,7 @@ foreach ( (array) ( $s['slides'] ?? yf_opt( 'mj.slides', array() ) ) as $r ) {
 		);
 	}
 }
+$auto = ! $rows;
 if ( ! $rows && function_exists( 'wc_get_featured_product_ids' ) ) {
 	foreach ( array_slice( array_intersect( array_map( 'intval', wc_get_featured_product_ids() ), yf_mj_all_ids() ), 0, 5 ) as $pid ) {
 		$rows[] = array(
@@ -53,6 +54,28 @@ foreach ( $rows as $r ) {
 }
 if ( ! $slides ) {
 	return;
+}
+if ( $auto ) {
+	// Chosen automatically: a cut-out with a known stem count opens the stage
+	// (its card then shows stems and price per stem), keeping the order otherwise.
+	$rank = array();
+	foreach ( $slides as $k => $d ) {
+		$rank[] = array( ( $d['cut'] ? 0 : 2 ) + ( $d['stems'] ? 0 : 1 ), $k, $d );
+	}
+	sort( $rank );
+	$slides = array_column( $rank, 2 );
+	if ( ! $slides[0]['cut'] || ! $slides[0]['stems'] ) {
+		// None has both: the best seller that has both opens instead.
+		foreach ( yf_mj_product_ids( 'best', 24 ) as $pid ) {
+			$d = yf_mj_pdata( $pid );
+			if ( $d && $d['cut'] && $d['stems'] && ! in_array( $d['id'], array_column( $slides, 'id' ), true ) ) {
+				$d['word'] = yf_mj_giant_word( $d );
+				array_unshift( $slides, $d );
+				$slides = array_slice( $slides, 0, 5 );
+				break;
+			}
+		}
+	}
 }
 $first = $slides[0];
 $tag   = 0 === (int) ( $args['index'] ?? 1 ) ? 'h1' : 'h2';

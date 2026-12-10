@@ -130,6 +130,9 @@ $views = '<div class="mj-seg mj-glass" role="radiogroup" aria-label="' . esc_att
 					</label>
 				</div>
 			</div>
+		</div>
+	</div>
+	<div class="mj-wrap">
 			<div class="mj-filters__line mj-mono">
 				<span data-mj-showing>
 					<?php
@@ -146,7 +149,6 @@ $views = '<div class="mj-seg mj-glass" role="radiogroup" aria-label="' . esc_att
 					</span>
 				<?php endif; ?>
 			</div>
-		</div>
 	</div>
 	<div class="mj-wrap">
 		<ul class="mj-grid mj-cat__grid" data-mj-grid data-yf-grid aria-live="polite" aria-busy="false">
