@@ -1,0 +1,1340 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Yalla Editor\n"
+"Report-Msgid-Bugs-To: https://yallapp.com.tr\n"
+"POT-Creation-Date: 2026-12-10 00:00+0000\n"
+"PO-Revision-Date: 2026-12-10 00:00+0000\n"
+"Last-Translator: WEBEK LTD <info@webek.org>\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Domain: yalla\n"
+
+#: inc/rest.php:84
+msgid "That version was not found."
+msgstr "لم يُعثر على هذه النسخة."
+
+#: inc/rest.php:212 inc/store.php:392
+msgid "This page is too big. Split it into smaller pages."
+msgstr "هذه الصفحة كبيرة جدًا. قسّمها إلى صفحات أصغر."
+
+#: inc/rest.php:279
+msgid "There is no earlier version of this page to restore."
+msgstr "لا توجد نسخة سابقة من هذه الصفحة لاستعادتها."
+
+#: inc/screen.php:57
+msgid "This can’t be edited with Yalla Editor."
+msgstr "لا يمكن تعديل هذا باستخدام Yalla Editor."
+
+#: inc/screen.php:60
+msgid "You can’t edit this page."
+msgstr "لا يمكنك تعديل هذه الصفحة."
+
+#: inc/screen.php:63
+msgid "Yalla Editor is turned off in Customizer › Yalla theme › Page builders."
+msgstr "Yalla Editor متوقف في أداة التخصيص › قالب Yalla › أدوات بناء الصفحات."
+
+#: inc/screen.php:77
+msgid "Yalla Editor comes with the Yalla theme licence. Activate or renew it to edit pages; the pages you built stay on the site as they are."
+msgstr "يأتي Yalla Editor مع ترخيص قالب Yalla. فعّله أو جدّده لتعديل الصفحات؛ وتبقى الصفحات التي أنشأتها على الموقع كما هي."
+
+#: inc/screen.php:105
+msgid "Open the theme licence"
+msgstr "افتح ترخيص القالب"
+
+#: inc/screen.php:107 inc/screen.php:286
+msgid "Yalla Editor"
+msgstr "Yalla Editor"
+
+#: inc/screen.php:127
+msgid "Yalla Editor: %s"
+msgstr "Yalla Editor: %s"
+
+#: inc/screen.php:136
+msgid "Opening Yalla Editor…"
+msgstr "جارٍ فتح Yalla Editor…"
+
+#: inc/screen.php:179 inc/widgets-basic.php:1012 inc/widgets-basic.php:1118 inc/registry.php:124 inc/registry.php:154 inc/registry.php:213
+msgid "Layout"
+msgstr "التخطيط"
+
+#: inc/screen.php:180
+msgid "Basic"
+msgstr "أساسية"
+
+#: inc/screen.php:181
+msgid "General"
+msgstr "عام"
+
+#: inc/screen.php:182
+msgid "Yalla sections"
+msgstr "أقسام Yalla"
+
+#: inc/screen.php:268 inc/screen.php:308
+msgid "Edit with Yalla Editor"
+msgstr "التعديل باستخدام Yalla Editor"
+
+#: inc/screen.php:270
+msgid "Yalla Editor (licence needed)"
+msgstr "Yalla Editor (يتطلب ترخيصًا)"
+
+#: inc/store.php:387
+msgid "That page was not found."
+msgstr "لم يُعثر على هذه الصفحة."
+
+#: inc/store.php:578
+msgid "Brand"
+msgstr "العلامة التجارية"
+
+#: inc/store.php:583
+msgid "Brand text"
+msgstr "نص العلامة"
+
+#: inc/store.php:588 inc/widgets-basic.php:256 inc/widgets-basic.php:260 inc/widgets-basic.php:280 inc/widgets-basic.php:416 inc/widgets-basic.php:799
+msgid "Text"
+msgstr "النص"
+
+#: inc/store.php:593
+msgid "Muted text"
+msgstr "نص باهت"
+
+#: inc/store.php:598
+msgid "Panel"
+msgstr "لوحة داكنة"
+
+#: inc/store.php:603
+msgid "Soft background"
+msgstr "خلفية هادئة"
+
+#: inc/store.php:608
+msgid "Surface"
+msgstr "السطح"
+
+#: inc/store.php:613
+msgid "Lines"
+msgstr "الخطوط الفاصلة"
+
+#: inc/import.php:2656
+msgid "Our instructors"
+msgstr "مدرّسونا"
+
+#: inc/import.php:2658
+msgid "Every instructor still practises what they teach."
+msgstr "كل مدرّس لدينا ما زال يمارس ما يدرّسه."
+
+#: inc/import.php:2683
+msgid "Legal"
+msgstr "قانوني"
+
+#: inc/import.php:3439 inc/widgets-basic.php:198
+msgid "Add your heading here"
+msgstr "أضف عنوانك هنا"
+
+#: inc/import.php:3507 inc/widgets-basic.php:417
+msgid "Click here"
+msgstr "انقر هنا"
+
+#: inc/controls.php:74
+msgid "Theme font"
+msgstr "خط القالب"
+
+#: inc/controls.php:75
+msgid "System sans-serif"
+msgstr "خط النظام (Sans-serif)"
+
+#: inc/controls.php:76
+msgid "Serif"
+msgstr "مذيَّل (Serif)"
+
+#: inc/controls.php:77
+msgid "Monospace"
+msgstr "ثابت العرض (Monospace)"
+
+#: inc/controls.php:491
+msgid "Typography"
+msgstr "الخطوط"
+
+#: inc/controls.php:499
+msgid "Font"
+msgstr "الخط"
+
+#: inc/controls.php:505 inc/controls.php:697 inc/widgets-basic.php:214 inc/widgets-basic.php:438 inc/widgets-basic.php:588 inc/widgets-basic.php:698
+msgid "Size"
+msgstr "الحجم"
+
+#: inc/controls.php:514 inc/widgets-basic.php:821
+msgid "Weight"
+msgstr "السُّمك"
+
+#: inc/controls.php:517 inc/controls.php:552 inc/controls.php:565 inc/controls.php:576 inc/controls.php:606 inc/widgets-basic.php:217
+msgid "Default"
+msgstr "الافتراضي"
+
+#: inc/controls.php:529
+msgid "Line height"
+msgstr "ارتفاع السطر"
+
+#: inc/controls.php:539
+msgid "Letter spacing"
+msgstr "تباعد الأحرف"
+
+#: inc/controls.php:549
+msgid "Letter case"
+msgstr "حالة الأحرف"
+
+#: inc/controls.php:553
+msgid "Uppercase"
+msgstr "أحرف كبيرة"
+
+#: inc/controls.php:554
+msgid "Lowercase"
+msgstr "أحرف صغيرة"
+
+#: inc/controls.php:555
+msgid "Capitalize"
+msgstr "أول حرف كبير"
+
+#: inc/controls.php:556 inc/controls.php:566
+msgid "Normal"
+msgstr "عادي"
+
+#: inc/controls.php:562 inc/widgets-basic.php:765
+msgid "Style"
+msgstr "الشكل"
+
+#: inc/controls.php:567
+msgid "Italic"
+msgstr "مائل"
+
+#: inc/controls.php:573
+msgid "Decoration"
+msgstr "زخرفة النص"
+
+#: inc/controls.php:577 inc/controls.php:607 inc/controls.php:656 inc/widgets-basic.php:1530
+msgid "None"
+msgstr "بدون"
+
+#: inc/controls.php:578
+msgid "Underline"
+msgstr "تسطير"
+
+#: inc/controls.php:579
+msgid "Line through"
+msgstr "يتوسطه خط"
+
+#: inc/controls.php:598 inc/widgets-basic.php:372 inc/widgets-basic.php:482 inc/registry.php:229 inc/registry.php:233 inc/registry.php:579
+msgid "Border"
+msgstr "الحدود"
+
+#: inc/controls.php:603
+msgid "Border type"
+msgstr "نوع الحدود"
+
+#: inc/controls.php:608 inc/widgets-basic.php:768
+msgid "Solid"
+msgstr "متصل"
+
+#: inc/controls.php:609 inc/widgets-basic.php:769
+msgid "Dashed"
+msgstr "متقطع"
+
+#: inc/controls.php:610 inc/widgets-basic.php:770
+msgid "Dotted"
+msgstr "منقّط"
+
+#: inc/controls.php:611 inc/widgets-basic.php:771
+msgid "Double"
+msgstr "مزدوج"
+
+#: inc/controls.php:617 inc/widgets-basic.php:337 inc/widgets-basic.php:702 inc/widgets-basic.php:775 inc/registry.php:158 inc/registry.php:351
+msgid "Width"
+msgstr "العرض"
+
+#: inc/controls.php:627 inc/controls.php:657 inc/controls.php:663 inc/widgets-basic.php:820
+msgid "Colour"
+msgstr "اللون"
+
+#: inc/controls.php:647 inc/widgets-basic.php:1639 inc/widgets-basic.php:1705 inc/registry.php:219 inc/registry.php:223 inc/registry.php:569
+msgid "Background"
+msgstr "الخلفية"
+
+#: inc/controls.php:653
+msgid "Background type"
+msgstr "نوع الخلفية"
+
+#: inc/controls.php:658 inc/controls.php:670 inc/widgets-basic.php:693
+msgid "Picture"
+msgstr "الصورة"
+
+#: inc/controls.php:678
+msgid "Position"
+msgstr "الترتيب"
+
+#: inc/controls.php:682 inc/widgets-basic.php:34 inc/widgets-basic.php:783 inc/widgets-basic.php:1026 inc/widgets-basic.php:1628 inc/registry.php:191
+msgid "Centre"
+msgstr "الوسط"
+
+#: inc/controls.php:683 inc/widgets-basic.php:673
+msgid "Top"
+msgstr "الأعلى"
+
+#: inc/controls.php:684
+msgid "Bottom"
+msgstr "الأسفل"
+
+#: inc/controls.php:685
+msgid "Left"
+msgstr "يسار"
+
+#: inc/controls.php:686
+msgid "Right"
+msgstr "يمين"
+
+#: inc/controls.php:687
+msgid "Top left"
+msgstr "أعلى اليسار"
+
+#: inc/controls.php:688
+msgid "Top right"
+msgstr "أعلى اليمين"
+
+#: inc/controls.php:689
+msgid "Bottom left"
+msgstr "أسفل اليسار"
+
+#: inc/controls.php:690
+msgid "Bottom right"
+msgstr "أسفل اليمين"
+
+#: inc/controls.php:701 inc/widgets-basic.php:346
+msgid "Cover"
+msgstr "تغطية"
+
+#: inc/controls.php:702 inc/widgets-basic.php:347
+msgid "Contain"
+msgstr "احتواء"
+
+#: inc/controls.php:703
+msgid "Original size"
+msgstr "الحجم الأصلي"
+
+#: inc/controls.php:710 inc/controls.php:714
+msgid "Repeat"
+msgstr "التكرار"
+
+#: inc/controls.php:713
+msgid "No repeat"
+msgstr "بدون تكرار"
+
+#: inc/controls.php:715
+msgid "Repeat across"
+msgstr "تكرار أفقي"
+
+#: inc/controls.php:716
+msgid "Repeat down"
+msgstr "تكرار عمودي"
+
+#: inc/controls.php:723
+msgid "Scrolling"
+msgstr "التمرير"
+
+#: inc/controls.php:726
+msgid "With the page"
+msgstr "مع الصفحة"
+
+#: inc/controls.php:727
+msgid "Fixed"
+msgstr "ثابت"
+
+#: inc/controls.php:734
+msgid "Overlay colour"
+msgstr "لون الطبقة العلوية"
+
+#: inc/render.php:121
+msgid "This section is made for the classic looks. On Yalla Academy, use the Yalla Academy sections."
+msgstr "هذا القسم مصمم للأشكال الكلاسيكية. في شكل يلا أكاديمي استخدم أقسام يلا أكاديمي."
+
+#: inc/widgets-basic.php:33 inc/widgets-basic.php:672 inc/widgets-basic.php:782 inc/widgets-basic.php:1025 inc/widgets-basic.php:1627 inc/registry.php:190
+msgid "Start"
+msgstr "البداية"
+
+#: inc/widgets-basic.php:35 inc/widgets-basic.php:674 inc/widgets-basic.php:784 inc/widgets-basic.php:1027 inc/widgets-basic.php:1629 inc/registry.php:192
+msgid "End"
+msgstr "النهاية"
+
+#: inc/widgets-basic.php:38
+msgid "Justified"
+msgstr "مضبوط"
+
+#: inc/widgets-basic.php:42 inc/widgets-basic.php:778 inc/widgets-basic.php:1021 inc/widgets-basic.php:1623
+msgid "Alignment"
+msgstr "المحاذاة"
+
+#: inc/widgets-basic.php:169
+msgid "Thumbnail"
+msgstr "مصغّرة"
+
+#: inc/widgets-basic.php:170 inc/widgets-basic.php:219 inc/widgets-basic.php:443
+msgid "Medium"
+msgstr "متوسط"
+
+#: inc/widgets-basic.php:171
+msgid "Medium large"
+msgstr "متوسط كبير"
+
+#: inc/widgets-basic.php:172 inc/widgets-basic.php:220 inc/widgets-basic.php:444
+msgid "Large"
+msgstr "كبير"
+
+#: inc/widgets-basic.php:173
+msgid "Full size"
+msgstr "الحجم الكامل"
+
+#: inc/widgets-basic.php:187 inc/widgets-basic.php:193 inc/widgets-basic.php:228
+msgid "Heading"
+msgstr "العنوان"
+
+#: inc/widgets-basic.php:197 inc/widgets-basic.php:653 inc/widgets-basic.php:1066 inc/widgets-basic.php:1067 inc/widgets-basic.php:1281 inc/widgets-basic.php:1321
+msgid "Title"
+msgstr "العنوان"
+
+#: inc/widgets-basic.php:203 inc/widgets-basic.php:329 inc/widgets-basic.php:421 inc/widgets-basic.php:570 inc/widgets-basic.php:663 inc/widgets-basic.php:988
+msgid "Link"
+msgstr "الرابط"
+
+#: inc/widgets-basic.php:208 inc/registry.php:458
+msgid "HTML tag"
+msgstr "وسم HTML"
+
+#: inc/widgets-basic.php:218 inc/widgets-basic.php:442
+msgid "Small"
+msgstr "صغير"
+
+#: inc/widgets-basic.php:221
+msgid "Extra large"
+msgstr "كبير جدًا"
+
+#: inc/widgets-basic.php:230 inc/widgets-basic.php:282 inc/widgets-basic.php:386 inc/widgets-basic.php:475 inc/widgets-basic.php:1039 inc/widgets-basic.php:1402
+msgid "Text colour"
+msgstr "لون النص"
+
+#: inc/widgets-basic.php:250
+msgid "Text editor"
+msgstr "محرر النصوص"
+
+#: inc/widgets-basic.php:261
+msgid "Write your text here. Select it to make words bold, add links or lists."
+msgstr "اكتب نصك هنا. حدّده لتجعل الكلمات عريضة أو تضيف روابط أو قوائم."
+
+#: inc/widgets-basic.php:265 inc/widgets-basic.php:1498 inc/registry.php:500
+msgid "Columns"
+msgstr "الأعمدة"
+
+#: inc/widgets-basic.php:283
+msgid "Link colour"
+msgstr "لون الروابط"
+
+#: inc/widgets-basic.php:302 inc/widgets-basic.php:308 inc/widgets-basic.php:335
+msgid "Image"
+msgstr "الصورة"
+
+#: inc/widgets-basic.php:312 inc/widgets-basic.php:636
+msgid "Choose a picture"
+msgstr "اختر صورة"
+
+#: inc/widgets-basic.php:317 inc/widgets-basic.php:1507
+msgid "Image size"
+msgstr "حجم الصورة"
+
+#: inc/widgets-basic.php:324 inc/widgets-basic.php:384
+msgid "Caption"
+msgstr "التعليق"
+
+#: inc/widgets-basic.php:338
+msgid "Maximum width"
+msgstr "الحد الأقصى للعرض"
+
+#: inc/widgets-basic.php:339 inc/widgets-basic.php:504 inc/widgets-basic.php:851 inc/widgets-basic.php:1348 inc/widgets-basic.php:1811
+msgid "Height"
+msgstr "الارتفاع"
+
+#: inc/widgets-basic.php:342
+msgid "Fit"
+msgstr "الملاءمة"
+
+#: inc/widgets-basic.php:353
+msgid "Opacity"
+msgstr "الشفافية"
+
+#: inc/widgets-basic.php:362 inc/widgets-basic.php:487 inc/widgets-basic.php:706 inc/widgets-basic.php:946 inc/widgets-basic.php:1542 inc/registry.php:237
+msgid "Corner radius"
+msgstr "استدارة الزوايا"
+
+#: inc/widgets-basic.php:377 inc/widgets-basic.php:507 inc/registry.php:246 inc/registry.php:596
+msgid "Shadow"
+msgstr "الظل"
+
+#: inc/widgets-basic.php:406 inc/widgets-basic.php:412 inc/widgets-basic.php:472
+msgid "Button"
+msgstr "الزر"
+
+#: inc/widgets-basic.php:426 inc/widgets-basic.php:1676
+msgid "Type"
+msgstr "النوع"
+
+#: inc/widgets-basic.php:429
+msgid "Main (brand colour)"
+msgstr "رئيسي (لون العلامة)"
+
+#: inc/widgets-basic.php:430
+msgid "Outline"
+msgstr "محدَّد"
+
+#: inc/widgets-basic.php:431
+msgid "Soft"
+msgstr "ناعمة"
+
+#: inc/widgets-basic.php:432
+msgid "Dark"
+msgstr "داكن"
+
+#: inc/widgets-basic.php:433
+msgid "Text only"
+msgstr "نص فقط"
+
+#: inc/widgets-basic.php:441
+msgid "Extra small"
+msgstr "صغير جدًا"
+
+#: inc/widgets-basic.php:449 inc/widgets-basic.php:534 inc/widgets-basic.php:540 inc/widgets-basic.php:544 inc/widgets-basic.php:582 inc/widgets-basic.php:619
+msgid "Icon"
+msgstr "الأيقونة"
+
+#: inc/widgets-basic.php:454 inc/widgets-basic.php:668
+msgid "Icon position"
+msgstr "موضع الأيقونة"
+
+#: inc/widgets-basic.php:457
+msgid "Before"
+msgstr "قبل"
+
+#: inc/widgets-basic.php:458
+msgid "After"
+msgstr "بعد"
+
+#: inc/widgets-basic.php:465
+msgid "Button ID"
+msgstr "معرّف الزر"
+
+#: inc/widgets-basic.php:476
+msgid "Background colour"
+msgstr "لون الخلفية"
+
+#: inc/widgets-basic.php:477 inc/widgets-basic.php:1640
+msgid "Text colour on hover"
+msgstr "لون النص عند التمرير"
+
+#: inc/widgets-basic.php:478
+msgid "Background on hover"
+msgstr "الخلفية عند التمرير"
+
+#: inc/widgets-basic.php:479
+msgid "Border colour on hover"
+msgstr "لون الحدود عند التمرير"
+
+#: inc/widgets-basic.php:497 inc/registry.php:137
+msgid "Padding"
+msgstr "الحشو الداخلي"
+
+#: inc/widgets-basic.php:549 inc/widgets-basic.php:624
+msgid "View"
+msgstr "عرض"
+
+#: inc/widgets-basic.php:553 inc/widgets-basic.php:628
+msgid "Stacked (filled shape)"
+msgstr "مكدّس (شكل مملوء)"
+
+#: inc/widgets-basic.php:554 inc/widgets-basic.php:629
+msgid "Framed (outlined shape)"
+msgstr "مؤطَّر (شكل بإطار)"
+
+#: inc/widgets-basic.php:559 inc/widgets-basic.php:904 inc/widgets-basic.php:1513
+msgid "Shape"
+msgstr "الشكل"
+
+#: inc/widgets-basic.php:562
+msgid "Circle"
+msgstr "دائرة"
+
+#: inc/widgets-basic.php:563
+msgid "Rounded"
+msgstr "مستدير الزوايا"
+
+#: inc/widgets-basic.php:564
+msgid "Square"
+msgstr "مربع"
+
+#: inc/widgets-basic.php:575
+msgid "Text for screen readers"
+msgstr "نص لقارئات الشاشة"
+
+#: inc/widgets-basic.php:584 inc/widgets-basic.php:696 inc/widgets-basic.php:1037
+msgid "Icon colour"
+msgstr "لون الأيقونة"
+
+#: inc/widgets-basic.php:585 inc/widgets-basic.php:697
+msgid "Shape colour"
+msgstr "لون الشكل"
+
+#: inc/widgets-basic.php:586
+msgid "Frame colour"
+msgstr "لون الإطار"
+
+#: inc/widgets-basic.php:587
+msgid "Icon colour on hover"
+msgstr "لون الأيقونة عند التمرير"
+
+#: inc/widgets-basic.php:589
+msgid "Space around the icon"
+msgstr "المسافة حول الأيقونة"
+
+#: inc/widgets-basic.php:592
+msgid "Rotate (degrees)"
+msgstr "التدوير (بالدرجات)"
+
+#: inc/widgets-basic.php:643 inc/widgets-basic.php:649
+msgid "Icon box"
+msgstr "صندوق أيقونة"
+
+#: inc/widgets-basic.php:643 inc/widgets-basic.php:649
+msgid "Image box"
+msgstr "صندوق صورة"
+
+#: inc/widgets-basic.php:654
+msgid "This is the heading"
+msgstr "هذا هو العنوان"
+
+#: inc/widgets-basic.php:658
+msgid "Description"
+msgstr "الوصف"
+
+#: inc/widgets-basic.php:659
+msgid "A short line about this. Click to edit it."
+msgstr "سطر قصير عن هذا. انقر لتعديله."
+
+#: inc/widgets-basic.php:668
+msgid "Picture position"
+msgstr "موضع الصورة"
+
+#: inc/widgets-basic.php:685 inc/widgets-basic.php:1179
+msgid "Title HTML tag"
+msgstr "وسم HTML للعنوان"
+
+#: inc/widgets-basic.php:699 inc/widgets-basic.php:703
+msgid "Space after"
+msgstr "المسافة بعدها"
+
+#: inc/widgets-basic.php:716 inc/widgets-basic.php:1071
+msgid "Content"
+msgstr "المحتوى"
+
+#: inc/widgets-basic.php:718 inc/widgets-basic.php:1094 inc/widgets-basic.php:1292 inc/widgets-basic.php:1349 inc/widgets-basic.php:1707
+msgid "Title colour"
+msgstr "لون العنوان"
+
+#: inc/widgets-basic.php:719 inc/widgets-basic.php:1097 inc/widgets-basic.php:1293
+msgid "Title typography"
+msgstr "خطوط العنوان"
+
+#: inc/widgets-basic.php:720
+msgid "Description colour"
+msgstr "لون الوصف"
+
+#: inc/widgets-basic.php:721
+msgid "Description typography"
+msgstr "خطوط الوصف"
+
+#: inc/widgets-basic.php:755 inc/widgets-basic.php:761 inc/widgets-basic.php:806 inc/widgets-basic.php:818
+msgid "Divider"
+msgstr "فاصل"
+
+#: inc/widgets-basic.php:795
+msgid "Add in the middle"
+msgstr "إضافة في المنتصف"
+
+#: inc/widgets-basic.php:798
+msgid "Nothing"
+msgstr "لا شيء"
+
+#: inc/widgets-basic.php:822
+msgid "Space above and below"
+msgstr "المسافة أعلاه وأسفله"
+
+#: inc/widgets-basic.php:823
+msgid "Text or icon colour"
+msgstr "لون النص أو الأيقونة"
+
+#: inc/widgets-basic.php:843 inc/widgets-basic.php:849
+msgid "Spacer"
+msgstr "مسافة فارغة"
+
+#: inc/widgets-basic.php:864 inc/widgets-basic.php:870 inc/widgets-basic.php:942 inc/widgets-basic.php:1935
+msgid "Video"
+msgstr "فيديو"
+
+#: inc/widgets-basic.php:874
+msgid "Source"
+msgstr "المصدر"
+
+#: inc/widgets-basic.php:879
+msgid "From the media library"
+msgstr "من مكتبة الوسائط"
+
+#: inc/widgets-basic.php:884
+msgid "Video address"
+msgstr "رابط الفيديو"
+
+#: inc/widgets-basic.php:891
+msgid "Video file"
+msgstr "ملف الفيديو"
+
+#: inc/widgets-basic.php:898
+msgid "Cover picture"
+msgstr "صورة الغلاف"
+
+#: inc/widgets-basic.php:918
+msgid "Play on its own (muted)"
+msgstr "تشغيل تلقائي (بدون صوت)"
+
+#: inc/widgets-basic.php:923
+msgid "Loop"
+msgstr "تكرار التشغيل"
+
+#: inc/widgets-basic.php:928
+msgid "Player controls"
+msgstr "أزرار التحكم في المشغّل"
+
+#: inc/widgets-basic.php:933
+msgid "Start at (seconds)"
+msgstr "البدء عند (بالثواني)"
+
+#: inc/widgets-basic.php:963
+msgid "Icon list"
+msgstr "قائمة أيقونات"
+
+#: inc/widgets-basic.php:969 inc/widgets-basic.php:1034
+msgid "List"
+msgstr "القائمة"
+
+#: inc/widgets-basic.php:973 inc/widgets-basic.php:1061 inc/registry.php:479
+msgid "Items"
+msgstr "العناصر"
+
+#: inc/widgets-basic.php:979
+msgid "List item"
+msgstr "عنصر القائمة"
+
+#: inc/widgets-basic.php:995
+msgid "List item one"
+msgstr "عنصر القائمة الأول"
+
+#: inc/widgets-basic.php:1000
+msgid "List item two"
+msgstr "عنصر القائمة الثاني"
+
+#: inc/widgets-basic.php:1005
+msgid "List item three"
+msgstr "عنصر القائمة الثالث"
+
+#: inc/widgets-basic.php:1015
+msgid "One under the other"
+msgstr "واحد تحت الآخر"
+
+#: inc/widgets-basic.php:1016
+msgid "In a row"
+msgstr "في صف واحد"
+
+#: inc/widgets-basic.php:1036 inc/widgets-basic.php:1539 inc/widgets-basic.php:1641 inc/registry.php:521
+msgid "Space between"
+msgstr "مسافة بينية"
+
+#: inc/widgets-basic.php:1038
+msgid "Icon size"
+msgstr "حجم الأيقونة"
+
+#: inc/widgets-basic.php:1072
+msgid "Content of this item."
+msgstr "محتوى هذا العنصر."
+
+#: inc/widgets-basic.php:1078
+msgid "First item"
+msgstr "العنصر الأول"
+
+#: inc/widgets-basic.php:1079
+msgid "Content of the first item."
+msgstr "محتوى العنصر الأول."
+
+#: inc/widgets-basic.php:1083
+msgid "Second item"
+msgstr "العنصر الثاني"
+
+#: inc/widgets-basic.php:1084
+msgid "Content of the second item."
+msgstr "محتوى العنصر الثاني."
+
+#: inc/widgets-basic.php:1088
+msgid "Third item"
+msgstr "العنصر الثالث"
+
+#: inc/widgets-basic.php:1089
+msgid "Content of the third item."
+msgstr "محتوى العنصر الثالث."
+
+#: inc/widgets-basic.php:1095
+msgid "Open title colour"
+msgstr "لون العنوان المفتوح"
+
+#: inc/widgets-basic.php:1096
+msgid "Title background"
+msgstr "خلفية العنوان"
+
+#: inc/widgets-basic.php:1098
+msgid "Content colour"
+msgstr "لون المحتوى"
+
+#: inc/widgets-basic.php:1099
+msgid "Content background"
+msgstr "خلفية المحتوى"
+
+#: inc/widgets-basic.php:1100
+msgid "Content typography"
+msgstr "خطوط المحتوى"
+
+#: inc/widgets-basic.php:1101 inc/widgets-basic.php:1706
+msgid "Border colour"
+msgstr "لون الحدود"
+
+#: inc/widgets-basic.php:1106 inc/widgets-basic.php:1113 inc/widgets-basic.php:1126
+msgid "Tabs"
+msgstr "التبويبات"
+
+#: inc/widgets-basic.php:1121
+msgid "Across"
+msgstr "أفقي"
+
+#: inc/widgets-basic.php:1122
+msgid "Down the side"
+msgstr "عمودي على الجانب"
+
+#: inc/widgets-basic.php:1148 inc/widgets-basic.php:1155 inc/widgets-basic.php:1194
+msgid "Accordion"
+msgstr "أكورديون"
+
+#: inc/widgets-basic.php:1160
+msgid "First item open"
+msgstr "العنصر الأول مفتوح"
+
+#: inc/widgets-basic.php:1165
+msgid "One open at a time"
+msgstr "فتح عنصر واحد في كل مرة"
+
+#: inc/widgets-basic.php:1173
+msgid "Arrow"
+msgstr "سهم"
+
+#: inc/widgets-basic.php:1174
+msgid "Plus"
+msgstr "علامة زائد"
+
+#: inc/widgets-basic.php:1190
+msgid "Mark as questions and answers for search engines"
+msgstr "تمييزها كأسئلة وأجوبة لمحركات البحث"
+
+#: inc/widgets-basic.php:1238 inc/widgets-basic.php:1245 inc/widgets-basic.php:1288
+msgid "Counter"
+msgstr "عدّاد"
+
+#: inc/widgets-basic.php:1249
+msgid "Start number"
+msgstr "رقم البداية"
+
+#: inc/widgets-basic.php:1254
+msgid "End number"
+msgstr "رقم النهاية"
+
+#: inc/widgets-basic.php:1259
+msgid "Before the number"
+msgstr "قبل الرقم"
+
+#: inc/widgets-basic.php:1264
+msgid "After the number"
+msgstr "بعد الرقم"
+
+#: inc/widgets-basic.php:1269
+msgid "Animation time (ms)"
+msgstr "مدة الحركة (بالملي ثانية)"
+
+#: inc/widgets-basic.php:1276
+msgid "Thousands separator"
+msgstr "فاصل الآلاف"
+
+#: inc/widgets-basic.php:1282
+msgid "Happy students"
+msgstr "طلاب سعداء"
+
+#: inc/widgets-basic.php:1290
+msgid "Number colour"
+msgstr "لون الرقم"
+
+#: inc/widgets-basic.php:1291
+msgid "Number typography"
+msgstr "خطوط الرقم"
+
+#: inc/widgets-basic.php:1310 inc/widgets-basic.php:1317 inc/widgets-basic.php:1344
+msgid "Progress bar"
+msgstr "شريط التقدّم"
+
+#: inc/widgets-basic.php:1322
+msgid "My skill"
+msgstr "مهارتي"
+
+#: inc/widgets-basic.php:1326
+msgid "Percent"
+msgstr "النسبة المئوية"
+
+#: inc/widgets-basic.php:1333
+msgid "Show the percent"
+msgstr "إظهار النسبة المئوية"
+
+#: inc/widgets-basic.php:1338
+msgid "Text inside the bar"
+msgstr "النص داخل الشريط"
+
+#: inc/widgets-basic.php:1346
+msgid "Bar colour"
+msgstr "لون الشريط"
+
+#: inc/widgets-basic.php:1347
+msgid "Track colour"
+msgstr "لون خلفية الشريط"
+
+#: inc/widgets-basic.php:1368 inc/widgets-basic.php:1374 inc/widgets-basic.php:1400
+msgid "Testimonial"
+msgstr "رأي طالب"
+
+#: inc/widgets-basic.php:1378
+msgid "What they said"
+msgstr "ما قالوه"
+
+#: inc/widgets-basic.php:1379
+msgid "The course changed how I work. Clear lessons and real projects."
+msgstr "غيّر الكورس طريقة عملي. دروس واضحة ومشاريع حقيقية."
+
+#: inc/widgets-basic.php:1383
+msgid "Photo"
+msgstr "الصورة"
+
+#: inc/widgets-basic.php:1388
+msgid "Name"
+msgstr "الاسم"
+
+#: inc/widgets-basic.php:1389
+msgid "Student name"
+msgstr "اسم الطالب"
+
+#: inc/widgets-basic.php:1393
+msgid "Title or job"
+msgstr "اللقب أو الوظيفة"
+
+#: inc/widgets-basic.php:1403
+msgid "Text typography"
+msgstr "خطوط النص"
+
+#: inc/widgets-basic.php:1404
+msgid "Name colour"
+msgstr "لون الاسم"
+
+#: inc/widgets-basic.php:1405
+msgid "Name typography"
+msgstr "خطوط الاسم"
+
+#: inc/widgets-basic.php:1406
+msgid "Job colour"
+msgstr "لون الوظيفة"
+
+#: inc/widgets-basic.php:1407
+msgid "Photo size"
+msgstr "حجم الصورة الشخصية"
+
+#: inc/widgets-basic.php:1426
+msgid "Star rating"
+msgstr "تقييم بالنجوم"
+
+#: inc/widgets-basic.php:1432 inc/widgets-basic.php:1436
+msgid "Rating"
+msgstr "التقييم"
+
+#: inc/widgets-basic.php:1444
+msgid "Out of"
+msgstr "من أصل"
+
+#: inc/widgets-basic.php:1460
+msgid "Stars"
+msgstr "النجوم"
+
+#: inc/widgets-basic.php:1462
+msgid "Star colour"
+msgstr "لون النجوم"
+
+#: inc/widgets-basic.php:1463
+msgid "Empty star colour"
+msgstr "لون النجوم الفارغة"
+
+#: inc/widgets-basic.php:1472
+msgid "Rated %1$s out of %2$s"
+msgstr "التقييم %1$s من %2$s"
+
+#: inc/widgets-basic.php:1483
+msgid "Image gallery"
+msgstr "معرض الصور"
+
+#: inc/widgets-basic.php:1489 inc/widgets-basic.php:1537
+msgid "Gallery"
+msgstr "المعرض"
+
+#: inc/widgets-basic.php:1493
+msgid "Pictures"
+msgstr "الصور"
+
+#: inc/widgets-basic.php:1516
+msgid "As the picture"
+msgstr "حسب الصورة الأصلية"
+
+#: inc/widgets-basic.php:1531
+msgid "The full picture"
+msgstr "الصورة بالحجم الكامل"
+
+#: inc/widgets-basic.php:1570
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#: inc/widgets-basic.php:1571
+msgid "Website"
+msgstr "الموقع الإلكتروني"
+
+#: inc/widgets-basic.php:1576 inc/widgets-basic.php:1582
+msgid "Social links"
+msgstr "روابط التواصل الاجتماعي"
+
+#: inc/widgets-basic.php:1586 inc/widgets-basic.php:1636
+msgid "Links"
+msgstr "الروابط"
+
+#: inc/widgets-basic.php:1591
+msgid "Network"
+msgstr "الشبكة"
+
+#: inc/widgets-basic.php:1618
+msgid "Show a link icon"
+msgstr "إظهار أيقونة الرابط"
+
+#: inc/widgets-basic.php:1656
+msgid "Follow us"
+msgstr "تابعنا"
+
+#: inc/widgets-basic.php:1665 inc/widgets-basic.php:1672 inc/widgets-basic.php:1703
+msgid "Alert"
+msgstr "تنبيه"
+
+#: inc/widgets-basic.php:1679
+msgid "Information"
+msgstr "معلومات"
+
+#: inc/widgets-basic.php:1680
+msgid "Success"
+msgstr "نجاح"
+
+#: inc/widgets-basic.php:1681
+msgid "Warning"
+msgstr "تحذير"
+
+#: inc/widgets-basic.php:1682
+msgid "Danger"
+msgstr "خطر"
+
+#: inc/widgets-basic.php:1688
+msgid "This is an alert"
+msgstr "هذا تنبيه"
+
+#: inc/widgets-basic.php:1693
+msgid "Something worth knowing."
+msgstr "شيء يستحق المعرفة."
+
+#: inc/widgets-basic.php:1697
+msgid "Close button"
+msgstr "زر الإغلاق"
+
+#: inc/widgets-basic.php:1719
+msgid "Close"
+msgstr "إغلاق"
+
+#: inc/widgets-basic.php:1731 inc/widgets-basic.php:1737
+msgid "HTML"
+msgstr "HTML"
+
+#: inc/widgets-basic.php:1741
+msgid "HTML code"
+msgstr "كود HTML"
+
+#: inc/widgets-basic.php:1764 inc/widgets-basic.php:1770 inc/widgets-basic.php:1774
+msgid "Shortcode"
+msgstr "الكود المختصر"
+
+#: inc/widgets-basic.php:1776
+msgid "For example [contact-form id=\"1\"]."
+msgstr "مثل [contact-form id=\"1\"]."
+
+#: inc/widgets-basic.php:1791 inc/widgets-basic.php:1797
+msgid "Map"
+msgstr "الخريطة"
+
+#: inc/widgets-basic.php:1801
+msgid "Address or place"
+msgstr "العنوان أو المكان"
+
+#: inc/widgets-basic.php:1806
+msgid "Zoom"
+msgstr "التكبير"
+
+#: inc/widgets-basic.php:1838
+msgid "Menu anchor"
+msgstr "مرساة القائمة"
+
+#: inc/widgets-basic.php:1844
+msgid "Anchor"
+msgstr "المرساة"
+
+#: inc/widgets-basic.php:1849
+msgid "Anchor name"
+msgstr "اسم المرساة"
+
+#: inc/widgets-basic.php:1851
+msgid "Link to it from a menu or button with #name."
+msgstr "اربط إليها من قائمة أو زر باستخدام #name."
+
+#: inc/front.php:202
+msgid "Yalla Editor canvas (no header or footer)"
+msgstr "لوحة Yalla Editor (بدون رأس أو تذييل)"
+
+#: inc/registry.php:128
+msgid "Margin"
+msgstr "الهامش الخارجي"
+
+#: inc/registry.php:163
+msgid "Full width (100%)"
+msgstr "عرض كامل (100%)"
+
+#: inc/registry.php:164
+msgid "Inline (as wide as its content)"
+msgstr "ضمن السطر (بعرض محتواه)"
+
+#: inc/registry.php:165
+msgid "Custom"
+msgstr "مخصص"
+
+#: inc/registry.php:176
+msgid "Custom width"
+msgstr "عرض مخصص"
+
+#: inc/registry.php:186
+msgid "Align self"
+msgstr "محاذاة العنصر نفسه"
+
+#: inc/registry.php:193 inc/registry.php:537
+msgid "Stretch"
+msgstr "تمديد"
+
+#: inc/registry.php:199
+msgid "Order"
+msgstr "الطلب"
+
+#: inc/registry.php:204
+msgid "First"
+msgstr "الأول"
+
+#: inc/registry.php:205
+msgid "Last"
+msgstr "الأخير"
+
+#: inc/registry.php:255
+msgid "Visibility"
+msgstr "الظهور"
+
+#: inc/registry.php:259
+msgid "Hide on desktop"
+msgstr "إخفاء على الحاسوب"
+
+#: inc/registry.php:264
+msgid "Hide on tablet"
+msgstr "إخفاء على الجهاز اللوحي"
+
+#: inc/registry.php:269
+msgid "Hide on mobile"
+msgstr "إخفاء على الجوال"
+
+#: inc/registry.php:276
+msgid "Attributes"
+msgstr "السمات"
+
+#: inc/registry.php:280
+msgid "CSS ID (for links to this part: #id)"
+msgstr "معرّف CSS (للروابط إلى هذا الجزء: #id)"
+
+#: inc/registry.php:286
+msgid "CSS classes"
+msgstr "فئات CSS"
+
+#: inc/registry.php:292
+msgid "Name in the navigator"
+msgstr "الاسم في المستكشف"
+
+#: inc/registry.php:309
+msgid "Z-index (stacking)"
+msgstr "Z-index (ترتيب التراكب)"
+
+#: inc/registry.php:335
+msgctxt "where an element is placed in its container"
+msgid "Position"
+msgstr "الموضع"
+
+#: inc/registry.php:339
+msgid "From the start side"
+msgstr "من جهة البداية"
+
+#: inc/registry.php:345
+msgid "From the top"
+msgstr "من الأعلى"
+
+#: inc/registry.php:357
+msgid "Height (empty: as tall as its content)"
+msgstr "الارتفاع (فارغ: بارتفاع محتواه)"
+
+#: inc/registry.php:378 inc/registry.php:616
+msgid "Container"
+msgstr "حاوية"
+
+#: inc/registry.php:382
+msgid "Arrangement"
+msgstr "الترتيب"
+
+#: inc/registry.php:384
+msgid "Free: drag each element to an exact place, overlapping others if you like."
+msgstr "حر: اسحب كل عنصر إلى مكان محدد، ويمكن أن يتداخل مع غيره إن أردت."
+
+#: inc/registry.php:386
+msgid "Automatic"
+msgstr "تلقائي"
+
+#: inc/registry.php:387
+msgctxt "arrangement of a container: elements placed anywhere"
+msgid "Free"
+msgstr "حر"
+
+#: inc/registry.php:392
+msgid "Keep free positions on mobile"
+msgstr "الاحتفاظ بالمواضع الحرة على الجوال"
+
+#: inc/registry.php:394
+msgid "Off: on mobile the elements stand one under the other."
+msgstr "عند الإيقاف: تظهر العناصر على الجوال واحدًا تحت الآخر."
+
+#: inc/registry.php:400
+msgid "Height of the free area"
+msgstr "ارتفاع المساحة الحرة"
+
+#: inc/registry.php:415
+msgid "Flexbox"
+msgstr "Flexbox"
+
+#: inc/registry.php:416
+msgid "Grid"
+msgstr "شبكة"
+
+#: inc/registry.php:421
+msgid "Content width"
+msgstr "عرض المحتوى"
+
+#: inc/registry.php:424
+msgid "Boxed"
+msgstr "بعرض محدود"
+
+#: inc/registry.php:425
+msgid "Full width"
+msgstr "عرض كامل"
+
+#: inc/registry.php:430
+msgid "Content width (boxed)"
+msgstr "عرض المحتوى (المحدود)"
+
+#: inc/registry.php:449
+msgid "Minimum height"
+msgstr "الحد الأدنى للارتفاع"
+
+#: inc/registry.php:472
+msgid "Link (the whole container)"
+msgstr "الرابط (الحاوية بالكامل)"
+
+#: inc/registry.php:483
+msgid "Direction"
+msgstr "الاتجاه"
+
+#: inc/registry.php:491
+msgid "Row"
+msgstr "صف"
+
+#: inc/registry.php:492
+msgid "Column"
+msgstr "عمود"
+
+#: inc/registry.php:493
+msgid "Row, reversed"
+msgstr "صف معكوس"
+
+#: inc/registry.php:494
+msgid "Column, reversed"
+msgstr "عمود معكوس"
+
+#: inc/registry.php:513
+msgid "Justify content"
+msgstr "توزيع المحتوى"
+
+#: inc/registry.php:522
+msgid "Space around"
+msgstr "مسافة حول العناصر"
+
+#: inc/registry.php:523
+msgid "Space evenly"
+msgstr "مسافات متساوية"
+
+#: inc/registry.php:529
+msgid "Align items"
+msgstr "محاذاة العناصر"
+
+#: inc/registry.php:543
+msgid "Gap between items"
+msgstr "المسافة بين العناصر"
+
+#: inc/registry.php:552 inc/registry.php:561
+msgid "Wrap"
+msgstr "الالتفاف"
+
+#: inc/registry.php:560
+msgid "No wrap"
+msgstr "بدون التفاف"
+
+#: inc/registry.php:694
+msgid "Scripts and some HTML are removed when you save: your account can’t add unfiltered HTML."
+msgstr "تُزال السكربتات وبعض أكواد HTML عند الحفظ: لا يمكن لحسابك إضافة HTML غير مفلتر."
