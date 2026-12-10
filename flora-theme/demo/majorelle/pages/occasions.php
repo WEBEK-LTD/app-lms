@@ -256,9 +256,9 @@ HTML
 				'ar' => 'مهما كانت {اللحظة}، اليوم',
 			),
 			'body'    => array(
-				'en' => 'Order before 15:00 and we deliver by hand anywhere in Marrakech today, with your card written in ink.',
-				'fr' => 'Commandez avant 15 h et nous livrons en main propre partout à Marrakech aujourd’hui, avec votre carte écrite à l’encre.',
-				'ar' => 'اطلب قبل 15:00 ونسلّم يداً بيد في أي مكان بمراكش اليوم، مع بطاقتك مكتوبة بالحبر.',
+				'en' => 'Order before 15:00 and we deliver by hand anywhere in Marrakech today, with your card written by hand.',
+				'fr' => 'Commandez avant 15 h et nous livrons en main propre partout à Marrakech aujourd’hui, avec votre carte écrite à la main.',
+				'ar' => 'اطلب قبل 15:00 ونسلّم يداً بيد في أي مكان بمراكش اليوم، مع بطاقتك مكتوبة باليد.',
 			),
 			'image'   => 'banner:home-promo',
 			'cta'     => array(

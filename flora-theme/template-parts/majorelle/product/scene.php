@@ -52,7 +52,7 @@ if ( '' !== $arrive ) {
 	<?php foreach ( $tags as $k => $t ) : ?>
 		<p class="mj-tag mj-tag--<?php echo (int) $k + 1; ?> mj-glass">
 			<span class="mj-mono"><?php echo esc_html( $t[1] ); ?></span>
-			<b class="mj-num"<?php echo 'arrive' === $t[0] && $until ? ' data-mj-until="' . esc_attr( (string) ( $until * 1000 ) ) . '"' : ''; ?>><?php echo esc_html( $t[2] ); ?><?php echo 'arrive' === $t[0] && $until ? ' · <bdi dir="ltr" data-mj-left>' . esc_html( yf_mj_clock_left( $until ) ) . '</bdi>' : ''; ?></b>
+			<b class="mj-num"<?php echo 'arrive' === $t[0] && $until ? ' data-mj-until="' . esc_attr( (string) ( $until * 1000 ) ) . '"' : ''; ?>><?php echo esc_html( $t[2] ); ?><?php echo 'arrive' === $t[0] && $until ? ' · <bdi data-mj-left>' . esc_html( yf_mj_clock_left( $until ) ) . '</bdi>' : ''; ?></b>
 		</p>
 	<?php endforeach; ?>
 	<?php if ( $sw ) : ?>

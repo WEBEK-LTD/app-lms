@@ -21,9 +21,10 @@ if ( is_search() ) {
 	$mj_pid   = (int) get_option( 'page_for_posts' );
 	$mj_eye   = __( 'The journal', 'yalla-flora' );
 	$mj_title = $mj_pid ? yf_layout_title_html( get_post( $mj_pid ) ) : esc_html__( 'Journal', 'yalla-flora' );
-	$mj_lead  = $mj_pid ? wp_strip_all_tags( (string) get_post_field( 'post_excerpt', $mj_pid ) ) : '';
-	if ( '' === $mj_lead && $mj_pid && function_exists( 'yf_tr_post' ) ) {
-		$mj_lead = wp_strip_all_tags( (string) yf_tr_post( $mj_pid, 'excerpt' ) );
+	// The excerpt in the page's language (yf_tr_post falls back to the original).
+	$mj_lead = $mj_pid && function_exists( 'yf_tr_post' ) ? wp_strip_all_tags( (string) yf_tr_post( $mj_pid, 'excerpt' ) ) : '';
+	if ( '' === $mj_lead && $mj_pid ) {
+		$mj_lead = wp_strip_all_tags( (string) get_post_field( 'post_excerpt', $mj_pid ) );
 	}
 } else {
 	$mj_eye   = __( 'The journal', 'yalla-flora' );

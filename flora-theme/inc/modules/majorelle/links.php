@@ -381,7 +381,7 @@ function yf_mj_img( $ref, $size = 'large', array $attr = array() ) {
 	$id = yf_mj_image_id( $ref );
 	// A photograph with a cut-out stands on the stage as the cut-out (§4),
 	// unless the caller asks for the photograph itself ('photo' => true).
-	$cut = $id && empty( $attr['photo'] ) && function_exists( 'yf_img_cutout' ) ? yf_img_cutout( $id ) : null;
+	$cut = $id && empty( $attr['photo'] ) && function_exists( 'yf_img_cutout' ) ? yf_mj_cut( $id ) : null;
 	unset( $attr['photo'] );
 	if ( $cut ) {
 		$k = min( 1, 360 / max( 1, $cut['w'], $cut['h'] ) );

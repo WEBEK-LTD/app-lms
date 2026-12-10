@@ -22,6 +22,10 @@ $ids = array_values( array_filter( array_merge( array( (int) $product->get_image
 $nm  = $product->get_name();
 ?>
 <div class="mj-pscene" data-mj-pscene>
+	<?php if ( $d ) : ?>
+		<?php // Phones: the name and price above the scene, so they are on the first screen (the title proper follows the scene). ?>
+		<p class="mj-pscene__head" aria-hidden="true"><b><?php echo esc_html( $nm ); ?></b><span class="mj-num"><?php echo '' !== $d['was'] ? '<s>' . esc_html( $d['was'] ) . '</s> ' : ''; ?><?php echo esc_html( $d['price'] ); ?></span></p>
+	<?php endif; ?>
 	<?php
 	if ( $d && ( $d['cut'] || $d['att'] ) ) {
 		yf_part(

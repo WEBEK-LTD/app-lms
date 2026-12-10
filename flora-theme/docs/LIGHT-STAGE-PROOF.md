@@ -11,8 +11,8 @@ All stills are in `docs/screens/majorelle/`, as JPEG, 1440 px wide or less.
 | What | Files |
 | --- | --- |
 | Home, one picture per section, 1440 and 390, EN and AR, plus FR at 1440 | `proof-{en,ar}-{1440,390}-<section>.jpg`, `proof-fr-1440-<section>.jpg` |
-| Other page types (shop, product, basket, checkout, thank-you, account, sign-in, journal, 404, pages), EN and AR | `ls3-*.jpg` |
-| Earlier home stills (stage 2) | `ls2-*.jpg` |
+| Other page types (shop, category, product, basket, checkout, account, page, journal, post, 404), EN and AR, 1440 and 390 | `ls4-{en,ar}-{1440,390}-<page>.jpg` |
+| Review fixes that need their own picture | `fix-*.jpg` |
 | Side by side with the approved desktop picture | `compare-desktop-<section>.jpg` |
 | Side by side with the approved phone picture | `compare-mobile-{A-hero,B-categories-flash,C-bestsellers-colour,D-shop,E-product,F-basket}.jpg` |
 
@@ -41,7 +41,7 @@ and offers must come from the shop's real data and never be typed in.
 1. **Real data.** Names, prices, stem counts, the "N gifts" and "N collections" counts,
    the category numbers and the "from" prices all come from WooCommerce. So the words
    differ from the mockup. For example, the hero shows "Romantic" and the store's own
-   bouquets, not "Roses".
+   bouquets.
 2. **Best sellers.** The demo shop has no orders yet. So the ranks fall back to the
    "Best sellers" category, and there are no up/down arrows until real sales exist.
    The period tabs still work.
@@ -50,10 +50,10 @@ and offers must come from the shop's real data and never be typed in.
    is longer than the mockup's "Red roses week". So the outline percentage sits in the gap
    between the text and the card deck, not under the title. The countdown has a days
    group, because the sale runs for more than a day.
-4. **Cut-outs.** 155 of the 193 product photos are cut out automatically. The other 38
-   have a busy background or a subject that is too small or too big. They show as a
-   rounded photo "window" instead of a floating cut-out. A shop owner can upload a
-   cut-out by hand from the product screen, or rebuild them in bulk.
+4. **Cut-outs.** 182 of the 193 product photos are cut out automatically: 159 from a white
+   ground and 23 that were already transparent. The other 11 have no plain ground. They
+   show as a rounded photo "window" instead of a floating cut-out. A shop owner can
+   upload a cut-out by hand from the product screen, or rebuild them in bulk.
 5. **An extra home slot.** The home list has one more slot, "page", which shows the front
    page's own content sections. It can be hidden or moved in Flora › Pages › Majorelle home.
 6. **The giant word** is sized to fit its own length, so long category names stay on one line.
@@ -64,6 +64,12 @@ and offers must come from the shop's real data and never be typed in.
    patterns and no dark bands. The tones of the older Majorelle sections were moved to light.
 10. **Short desktop screens** (height 1000 px or less) use smaller hero thumbnails that
     start higher up, so they never overlap the lede.
+11. **Popups wait.** On Majorelle a timed popup opens after 25 seconds at the earliest,
+    even when Marketing sets less, and a scroll popup after 50% of the page. The page
+    behind is lightly blurred, not darkened.
+12. **Basket add-ons.** On wide screens the basket panel suggests two or three gift
+    add-ons that are not already in it. They come from the add-on category set in
+    Design › Majorelle.
 
 ## Checks
 

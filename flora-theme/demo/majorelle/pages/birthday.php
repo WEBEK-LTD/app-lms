@@ -50,9 +50,9 @@ return array(
 				'ar' => 'عام جديد، وورود {أكثر}',
 			),
 			'lead'    => array(
-				'en' => 'Hand-tied bouquets, boxes shaped into their age, a cake for the table and a bear for the shelf. Order before 15:00 and we ring their door in Marrakech today, card written in ink.',
-				'fr' => 'Des bouquets noués à la main, des boîtes qui dessinent leur âge, un gâteau pour la table et un ourson pour l’étagère. Commandez avant 15 h : nous sonnons chez eux à Marrakech aujourd’hui, la carte écrite à l’encre.',
-				'ar' => 'باقات تُربط باليد، وعلب ترسم عمرهم بالورود، وكعكة للمائدة، ودبدوب للرفّ. اطلب قبل الساعة 15:00 ونطرق بابهم في مراكش اليوم، والبطاقة مكتوبة بالحبر.',
+				'en' => 'Hand-tied bouquets, boxes shaped into their age, a cake for the table and a bear for the shelf. Order before 15:00 and we ring their door in Marrakech today, with a card written by hand.',
+				'fr' => 'Des bouquets noués à la main, des boîtes qui dessinent leur âge, un gâteau pour la table et un ourson pour l’étagère. Commandez avant 15 h : nous sonnons chez eux à Marrakech aujourd’hui, avec une carte écrite à la main.',
+				'ar' => 'باقات تُربط باليد، وعلب ترسم عمرهم بالورود، وكعكة للمائدة، ودبدوب للرفّ. اطلب قبل الساعة 15:00 ونطرق بابهم في مراكش اليوم، مع بطاقة مكتوبة باليد.',
 			),
 			'image'   => 'product:multicolored-100-roses-in-basket',
 			'cta'     => array(

@@ -77,6 +77,41 @@ $yf_has  = $yf_cart && ! $yf_cart->is_empty();
 			do_action( 'woocommerce_mini_cart_contents' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
 			?>
 		</ul>
+		<?php
+		// Wide screens: two or three add-ons from the gift add-on category (Design › Majorelle), not already in the basket.
+		$mj_term = yf_mj_term( (string) yf_opt( 'mj.addons', 'add-to-gifts' ) );
+		$mj_adds = array();
+		if ( $mj_term ) {
+			$mj_in = array();
+			foreach ( $yf_cart->get_cart() as $yf_item ) {
+				$mj_in[] = (int) $yf_item['product_id'];
+			}
+			foreach ( yf_mj_cat_ids( $mj_term->term_id, 12 ) as $mj_pid ) {
+				$mj_a = in_array( (int) $mj_pid, $mj_in, true ) ? null : yf_mj_pdata( $mj_pid );
+				if ( $mj_a && $mj_a['simple'] && $mj_a['cut'] ) {
+					$mj_adds[] = $mj_a;
+				}
+				if ( 3 === count( $mj_adds ) ) {
+					break;
+				}
+			}
+		}
+		?>
+		<?php if ( count( $mj_adds ) >= 2 ) : ?>
+			<div class="mj-mini__adds">
+				<p class="mj-kick mj-mono"><?php esc_html_e( 'Add to the gift', 'yalla-flora' ); ?></p>
+				<ul>
+					<?php foreach ( $mj_adds as $mj_a ) : ?>
+						<li style="<?php echo esc_attr( yf_mj_tint( $mj_a['rgb'] ) ); ?>">
+							<span class="mj-mini__addobj"><?php echo yf_mj_obj( $mj_a, '', array( 'alt' => '', 'small' => true ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></span>
+							<a class="mj-mini__addname" href="<?php echo esc_url( $mj_a['link'] ); ?>"><?php echo esc_html( $mj_a['name'] ); ?></a>
+							<span class="mj-num mj-mini__addprice"><?php echo esc_html( $mj_a['price'] ); ?></span>
+							<?php echo yf_mj_add( $mj_a, 'mj-mini__addgo', __( 'Add', 'yalla-flora' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
+		<?php endif; ?>
 		<div class="yf-minicart__foot">
 			<?php
 			/**

@@ -35,13 +35,29 @@ $mj_title = (string) $mj_head['title'];
 if ( false === strpos( $mj_title, '{' ) && preg_match( '/^(.*\S)\s+(\S+)$/u', $mj_title, $mj_m ) ) {
 	$mj_title = $mj_m[1] . ' {' . $mj_m[2] . '}';
 }
+// The hero object: the best seller with a cut-out. On a category, the best
+// seller that belongs to that category first of all (its main category), so
+// categories that share best sellers still each get their own bouquet.
 $mj_lead_d = null;
-foreach ( array_slice( $mj_ids, 0, 8 ) as $mj_id ) {
+$mj_pool   = array();
+foreach ( array_slice( $mj_ids, 0, $mj_cat ? 24 : 8 ) as $mj_id ) {
 	$mj_d = yf_mj_pdata( $mj_id );
 	if ( $mj_d && $mj_d['cut'] ) {
-		$mj_lead_d = $mj_d;
-		break;
+		$mj_pool[] = $mj_d;
 	}
+}
+if ( $mj_cat && $mj_pool ) {
+	$mj_own = array();
+	foreach ( $mj_pool as $mj_d ) {
+		$mj_cats = wc_get_product_cat_ids( $mj_d['id'] );
+		if ( $mj_cats && $mj_cat === (int) end( $mj_cats ) ) {
+			$mj_own[] = $mj_d;
+		}
+	}
+	$mj_pick   = $mj_own ? $mj_own : array_slice( $mj_pool, 0, 6 );
+	$mj_lead_d = $mj_own ? $mj_own[0] : $mj_pick[ $mj_cat % count( $mj_pick ) ];
+} elseif ( $mj_pool ) {
+	$mj_lead_d = $mj_pool[0];
 }
 
 do_action( 'woocommerce_before_main_content' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.

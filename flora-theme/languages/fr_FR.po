@@ -3817,8 +3817,8 @@ msgid "Every morning we choose the stems one by one: roses for their scent, seas
 msgstr "Chaque matin, nous choisissons les tiges une à une : les roses pour leur parfum, les fleurs de saison pour leur couleur, les feuillages pour le mouvement qu’ils apportent."
 
 #: inc/modules/sections/defs.php:369
-msgid "Back at the atelier, each bouquet is tied by hand, wrapped in kraft paper and finished with a card written in ink."
-msgstr "De retour à l’atelier, chaque bouquet est noué à la main, emballé dans du papier kraft et accompagné d’une carte écrite à l’encre."
+msgid "Back at the atelier, each bouquet is tied by hand, wrapped and finished with a card written by hand."
+msgstr "De retour à l’atelier, chaque bouquet est noué à la main, emballé et accompagné d’une carte écrite à la main."
 
 #: inc/modules/sections/defs.php:370
 msgid "Signature"
@@ -12205,3 +12205,12 @@ msgstr "ou en invité"
 
 msgid "or with email"
 msgstr "ou par e-mail"
+
+msgid "Add to the gift"
+msgstr "À ajouter au cadeau"
+
+msgid "%1$dh %2$dm"
+msgstr "%1$d h %2$d min"
+
+msgid "%dm"
+msgstr "%d min"

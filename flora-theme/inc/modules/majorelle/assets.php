@@ -208,6 +208,10 @@ function yf_mj_js_strings() {
 					'view'  => __( 'View', 'yalla-flora' ),
 					/* translators: %s: time left, e.g. "2h 28m". */
 					'left'  => __( 'Same-day · %s left', 'yalla-flora' ),
+					/* translators: 1: hours, 2: minutes (short units, e.g. "2h 28m"). */
+					'hm'    => __( '%1$dh %2$dm', 'yalla-flora' ),
+					/* translators: %d: minutes (short unit, e.g. "28m"). */
+					'mOnly' => __( '%dm', 'yalla-flora' ),
 					'next'  => __( 'Next-day delivery', 'yalla-flora' ),
 					'later' => __( 'Order now for a later day', 'yalla-flora' ),
 					'turn'  => __( 'Drag to turn', 'yalla-flora' ),

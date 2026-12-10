@@ -366,7 +366,7 @@ function yf_sections_register_defaults() {
 			'eicon'    => 'eicon-image-box',
 			'keywords' => array_merge( $kw, array( 'about', 'story', 'atelier', 'team', 'stats' ) ),
 			'controls' => yf_sec_heading( __( 'Our atelier', 'yalla-flora' ), '03', __( 'Made by hand, {every morning}', 'yalla-flora' ) ) + array(
-				'body'      => yf_sec_t( __( 'Story', 'yalla-flora' ), '<p>' . __( 'Every morning we choose the stems one by one: roses for their scent, seasonal flowers for their colour, greenery for the movement it brings.', 'yalla-flora' ) . '</p><p>' . __( 'Back at the atelier, each bouquet is tied by hand, wrapped in kraft paper and finished with a card written in ink.', 'yalla-flora' ) . '</p>', 'richtext' ),
+				'body'      => yf_sec_t( __( 'Story', 'yalla-flora' ), '<p>' . __( 'Every morning we choose the stems one by one: roses for their scent, seasonal flowers for their colour, greenery for the movement it brings.', 'yalla-flora' ) . '</p><p>' . __( 'Back at the atelier, each bouquet is tied by hand, wrapped and finished with a card written by hand.', 'yalla-flora' ) . '</p>', 'richtext' ),
 				'signature' => yf_sec_t( __( 'Signature', 'yalla-flora' ), __( 'The atelier', 'yalla-flora' ) ),
 				'role'      => yf_sec_t( __( 'Under the signature', 'yalla-flora' ), __( 'Head florist, Kech Flora', 'yalla-flora' ) ),
 				'image'     => yf_sec_c( 'image', __( 'Large photograph', 'yalla-flora' ), array() ),

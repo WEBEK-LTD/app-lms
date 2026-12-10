@@ -83,11 +83,8 @@ $petals = array(
 	</div>
 	<div class="mj-stage__objs" data-mj-turn data-mj-cursor="turn">
 		<?php foreach ( $slides as $i => $d ) : ?>
-			<figure class="mj-stage__obj<?php echo 0 === $i ? ' is-on' : ''; ?>" data-i="<?php echo (int) $i; ?>" data-word="<?php echo esc_attr( $d['word'] ); ?>" data-tint="<?php echo esc_attr( yf_mj_tint( $d['rgb'] ) ); ?>"<?php echo 0 === $i ? '' : ' aria-hidden="true"'; ?>>
+			<figure class="mj-stage__obj<?php echo 0 === $i ? ' is-on' : ''; ?><?php echo yf_mj_is_pale( $d['rgb'] ) ? ' is-pale' : ''; ?>" data-i="<?php echo (int) $i; ?>" data-word="<?php echo esc_attr( $d['word'] ); ?>" data-tint="<?php echo esc_attr( yf_mj_tint( $d['rgb'] ) ); ?>"<?php echo 0 === $i ? '' : ' aria-hidden="true"'; ?>>
 				<?php echo yf_mj_obj( $d, 'mj-stage__img', array( 'eager' => 0 === $i, 'sizes' => '(min-width: 900px) 520px, 80vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
-				<?php if ( $d['cut'] ) : ?>
-					<img class="mj-stage__refl" src="<?php echo esc_url( $d['cut']['url_sm'] ); ?>" alt="" aria-hidden="true" loading="lazy" decoding="async">
-				<?php endif; ?>
 			</figure>
 		<?php endforeach; ?>
 		<canvas class="mj-stage__fx" aria-hidden="true"></canvas>

@@ -44,7 +44,7 @@ $clock = yf_mj_clock();
 					<span data-mj-clock-text><?php
 					if ( $clock['on'] ) {
 						/* translators: %s: time left, e.g. "2h 28m". */
-						printf( esc_html__( 'Same-day · %s left', 'yalla-flora' ), esc_html( yf_mj_clock_left( $clock['until'] ) ) );
+						printf( esc_html__( 'Same-day · %s left', 'yalla-flora' ), "\u{2068}" . esc_html( yf_mj_clock_left( $clock['until'] ) ) . "\u{2069}" );
 					} else {
 						esc_html_e( 'Next-day delivery', 'yalla-flora' );
 					}

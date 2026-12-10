@@ -497,9 +497,12 @@
 		var stageEl = el('div', 'mj-ring__stage');
 		r.appendChild(stageEl);
 		r.classList.add('is-live');
-		var SLOTS = Math.min(24, N);
+		// Desktop: 12 places on a ring of about 600 px, the front one at 280 px.
+		// Phones: a coverflow of three, each fully on the screen.
+		var narrow = r.clientWidth < 600;
+		var SLOTS = Math.min(narrow ? 9 : 12, N);
 		var step = 360 / SLOTS;
-		var radius = function () { return clamp(r.clientWidth * 0.42, 260, 620); };
+		var radius = function () { return narrow ? r.clientWidth * 0.36 : clamp(r.clientWidth * 0.44, 300, 620); };
 		var pool = [];
 		for (var i = 0; i < SLOTS; i++) {
 			var b = el('button', 'mj-ring__item');
@@ -528,7 +531,7 @@
 			if (prEl) { prEl.textContent = it.p; }
 		};
 		var R = radius();
-		on(w, 'resize', function () { R = radius(); draw(); });
+		on(w, 'resize', function () { narrow = r.clientWidth < 600; R = radius(); draw(); });
 		var draw = function () {
 			var base = Math.round(pos);
 			pool.forEach(function (s, j) {
@@ -548,10 +551,10 @@
 				// Pictures load only near the front.
 				if (!s.img.getAttribute('src') && Math.abs(rel) < 7) { s.img.src = data[k].img; }
 				var x = Math.sin(rad) * R, z = Math.cos(rad) * R - R;
-				var sc = 0.62 + depth * 0.5;
+				var sc = narrow ? 0.3 + depth * 0.5 : 0.5 + depth * 0.9;
 				s.b.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,' + z.toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
 				s.b.style.zIndex = String(Math.round(depth * 100));
-				s.b.style.opacity = depth < 0.08 ? '0' : '1';
+				s.b.style.opacity = depth < (narrow ? 0.7 : 0.08) ? '0' : '1';
 				if (!calm) { s.b.style.filter = 'blur(' + ((1 - depth) * 4).toFixed(1) + 'px) saturate(' + (0.4 + depth * 0.6).toFixed(2) + ')'; }
 			});
 			meta(wrap(Math.round(pos)));
@@ -705,7 +708,7 @@
 			var upd = function () {
 				var m = Math.floor((until - Date.now()) / 60000);
 				if (m < 0) { clearInterval(id); return; }
-				if (left) { left.textContent = (m >= 60 ? Math.floor(m / 60) + 'h ' : '') + (m % 60) + 'm'; }
+				if (left && w.mjHm) { left.textContent = w.mjHm(m); }
 			};
 			var id = setInterval(upd, 30000);
 		});

@@ -35,9 +35,9 @@ return array(
 			'ar' => 'عن Kech Flora، بائع زهور في مراكش',
 		),
 		'desc'  => array(
-			'en' => 'Kech Flora prepares bouquets, flower boxes and gift baskets to order in Marrakech and delivers them by hand every day, with a card written in ink.',
-			'fr' => 'Kech Flora prépare bouquets, fleurs en boîte et paniers cadeaux à la commande à Marrakech et les livre en main propre chaque jour, carte à l’encre.',
-			'ar' => 'تُحضّر Kech Flora الباقات والزهور في العلب وسلال الهدايا حسب الطلب في مراكش، وتسلّمها يدًا بيد كل يوم مع بطاقة مكتوبة بالحبر.',
+			'en' => 'Kech Flora prepares bouquets, flower boxes and gift baskets to order in Marrakech and delivers them by hand every day, with a card written by hand.',
+			'fr' => 'Kech Flora prépare bouquets, fleurs en boîte et paniers cadeaux à la commande à Marrakech et les livre en main propre chaque jour, carte écrite à la main.',
+			'ar' => 'تُحضّر Kech Flora الباقات والزهور في العلب وسلال الهدايا حسب الطلب في مراكش، وتسلّمها يدًا بيد كل يوم مع بطاقة مكتوبة باليد.',
 		),
 	),
 	'sections' => array(

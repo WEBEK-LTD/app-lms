@@ -264,7 +264,7 @@ add_action( 'wp_footer', 'yf_popups_footer', 40 );
  * @return array
  */
 function yf_popup_config( array $p, $preview = false ) {
-	return array(
+	$cfg = array(
 		'id'        => $p['id'],
 		'trigger'   => $preview ? 'now' : $p['trigger'],
 		'delay'     => $p['delay'],
@@ -278,6 +278,15 @@ function yf_popup_config( array $p, $preview = false ) {
 		'added'     => (bool) did_action( 'woocommerce_add_to_cart' ),
 		'capture'   => yf_popup_captures( $p ) ? $p['capture'] : '',
 	);
+	/**
+	 * Filters the browser-side settings of a popup (a template may hold back
+	 * a popup it should never show on the first screen).
+	 *
+	 * @param array $cfg     Settings.
+	 * @param array $p       Popup.
+	 * @param bool  $preview Preview.
+	 */
+	return (array) apply_filters( 'yf_popup_config', $cfg, $p, $preview );
 }
 
 /**

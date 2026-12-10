@@ -182,3 +182,25 @@ function yf_mj_product_body( $c ) {
 	return $c;
 }
 add_filter( 'body_class', 'yf_mj_product_body' );
+
+/**
+ * Sign-in and account (LIGHT-STAGE "Account"): beside the forms, the shop's
+ * best seller with a cut-out stands on a lit floor, like the shop hero.
+ *
+ * @param string $html Markup so far.
+ * @return string
+ */
+function yf_mj_auth_art( $html ) {
+	if ( ! yf_mj_active() || '' !== $html ) {
+		return $html;
+	}
+	$ranks = yf_mj_ranks( 'month' );
+	foreach ( (array) ( $ranks['rows'] ?? array() ) as $row ) {
+		$d = yf_mj_pdata( (int) $row['id'] );
+		if ( $d && $d['cut'] ) {
+			return '<div class="mj-authstage" style="' . esc_attr( yf_mj_tint( $d['rgb'] ) ) . '"><i class="mj-authstage__glow"></i><svg class="mj-authstage__floor" viewBox="0 0 800 160" preserveAspectRatio="none" aria-hidden="true" focusable="false"><ellipse cx="400" cy="80" rx="390" ry="70"/><ellipse cx="400" cy="80" rx="280" ry="48"/></svg><figure class="mj-authstage__obj">' . yf_mj_obj( $d, '', array( 'alt' => '', 'sizes' => '(min-width: 900px) 360px, 60vw' ) ) . '</figure></div>';
+		}
+	}
+	return $html;
+}
+add_filter( 'yf_auth_art', 'yf_mj_auth_art' );

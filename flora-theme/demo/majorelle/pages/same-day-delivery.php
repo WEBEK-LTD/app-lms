@@ -36,9 +36,9 @@ return array(
 			'ar' => 'توصيل الزهور اليوم في مراكش – اطلبوا قبل 15:00',
 		),
 		'desc'  => array(
-			'en' => 'Order before 15:00 for flowers delivered by hand today anywhere in Marrakech, 10:00–21:00, with a free card written in ink. From 30 MAD.',
-			'fr' => 'Commandez avant 15 h : fleurs livrées en main propre aujourd’hui partout à Marrakech, de 10 h à 21 h, carte à l’encre offerte. Dès 30 MAD.',
-			'ar' => 'اطلبوا قبل 15:00 لتصل الزهور يدًا بيد اليوم إلى أي مكان في مراكش، من 10:00 إلى 21:00، مع بطاقة مجانية بالحبر. ابتداءً من 30 درهمًا.',
+			'en' => 'Order before 15:00 for flowers delivered by hand today anywhere in Marrakech, 10:00–21:00, with a free card written by hand. From 30 MAD.',
+			'fr' => 'Commandez avant 15 h : fleurs livrées en main propre aujourd’hui partout à Marrakech, de 10 h à 21 h, carte écrite à la main offerte. Dès 30 MAD.',
+			'ar' => 'اطلبوا قبل 15:00 لتصل الزهور يدًا بيد اليوم إلى أي مكان في مراكش، من 10:00 إلى 21:00، مع بطاقة مجانية مكتوبة باليد. ابتداءً من 30 درهمًا.',
 		),
 	),
 	'sections' => array(
@@ -120,9 +120,9 @@ return array(
 					'icon'  => 'edit_note',
 					'title' => array( 'en' => 'The card, still by hand', 'fr' => 'La carte, toujours à la main', 'ar' => 'البطاقة، باليد دائمًا' ),
 					'body'  => array(
-						'en' => 'Even at 14:55, your message is written in ink. It is free.',
-						'fr' => 'Même à 14 h 55, votre message est écrit à l’encre. Il est offert.',
-						'ar' => 'حتى في الساعة 14:55، تُكتب رسالتكم بالحبر، ومجانًا.',
+						'en' => 'Even at 14:55, your message is written by hand. It is free.',
+						'fr' => 'Même à 14 h 55, votre message est écrit à la main. Il est offert.',
+						'ar' => 'حتى في الساعة 14:55، تُكتب رسالتكم باليد، ومجانًا.',
 					),
 				),
 				array(

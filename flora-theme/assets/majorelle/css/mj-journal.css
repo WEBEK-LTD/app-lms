@@ -42,4 +42,5 @@
 .mj-404__text .mj-lead{margin-block:24px}
 .mj-404__search{max-inline-size:560px}
 .mj-404__cats .mj-s{padding-block-end:var(--mj-section)}
-@media (max-width:900px){.mj-404__in{grid-template-columns:1fr}.mj-404__arch{max-inline-size:280px}}
+@media (max-width:900px){.mj-404__in{grid-template-columns:minmax(0,1fr)}.mj-404__arch{max-inline-size:280px}}
+@media (max-width:600px){.mj-searchform--small input[type="search"],.mj-searchform--small .yf-searchform__input{font-size:1.125rem!important}.mj-searchform--small{gap:10px}}

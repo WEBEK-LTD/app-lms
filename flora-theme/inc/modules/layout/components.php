@@ -325,7 +325,7 @@ function yf_layout_contact( $args = array() ) {
 		$items .= '<li>' . yf_icon( 'f-whatsapp', 18 ) . '<a href="' . esc_url( $wa ) . '" target="_blank" rel="noopener">' . esc_html__( 'WhatsApp us', 'yalla-flora' ) . '</a></li>';
 	}
 	$email = (string) yf_opt( 'store.email', '' );
-	if ( is_email( $email ) ) {
+	if ( is_email( $email ) && ! yf_is_placeholder_email( $email ) ) {
 		$items .= '<li>' . yf_icon( 'f-mail-line', 18 ) . '<a href="' . esc_url( 'mailto:' . antispambot( $email ) ) . '">' . esc_html( antispambot( $email ) ) . '</a></li>';
 	}
 	$address = trim( (string) yf_opt_t( 'store.address', '' ) );
@@ -386,4 +386,18 @@ function yf_layout_icon_btn( $icon, $label, array $attrs = array(), $extra = '' 
 		$html .= ' ' . esc_attr( $k ) . '="' . ( 'href' === $k ? esc_url( $v ) : esc_attr( $v ) ) . '"';
 	}
 	return $html . '>' . yf_icon( $icon, 22 ) . $extra . '</' . ( $is_link ? 'a' : 'button' ) . '>';
+}
+
+/**
+ * True for an address that is not a real inbox: the example domains, the
+ * reserved test TLDs and localhost (a fresh install's admin address).
+ * Such an address is never shown to visitors.
+ *
+ * @param string $email Address.
+ * @return bool
+ */
+function yf_is_placeholder_email( $email ) {
+	$host = strtolower( (string) substr( strrchr( (string) $email, '@' ), 1 ) );
+	$fake = '' === $host || 'localhost' === $host || (bool) preg_match( '/(^|\.)example\.(com|net|org)$|\.(test|example|invalid|localhost|local)$/', $host );
+	return (bool) apply_filters( 'yf_is_placeholder_email', $fake, $email );
 }

@@ -231,7 +231,11 @@ function yf_mj_clock() {
  */
 function yf_mj_clock_left( $until ) {
 	$m = max( 0, (int) floor( ( (int) $until - time() ) / 60 ) );
-	return ( $m >= 60 ? intdiv( $m, 60 ) . 'h ' : '' ) . ( $m % 60 ) . 'm';
+	return $m >= 60
+		/* translators: 1: hours, 2: minutes (short units, e.g. "2h 28m"). */
+		? sprintf( __( '%1$dh %2$dm', 'yalla-flora' ), intdiv( $m, 60 ), $m % 60 )
+		/* translators: %d: minutes (short unit, e.g. "28m"). */
+		: sprintf( __( '%dm', 'yalla-flora' ), $m );
 }
 
 /**
@@ -271,3 +275,27 @@ function yf_mj_western_digits( $formatted ) {
 add_filter( 'number_format_i18n', 'yf_mj_western_digits', 99 );
 add_filter( 'woocommerce_price_format', 'yf_mj_western_digits', 99 );
 add_filter( 'formatted_woocommerce_price', 'yf_mj_western_digits', 99 );
+
+/**
+ * Majorelle never opens a popup on the first screen: a timed or immediate
+ * popup waits at least 25 seconds (the shop may set longer in Marketing),
+ * and the basket reminder keeps its exit intent. Previews are left alone.
+ *
+ * @param array $cfg     Browser-side settings.
+ * @param array $p       Popup.
+ * @param bool  $preview Preview.
+ * @return array
+ */
+function yf_mj_popup_patience( $cfg, $p, $preview ) {
+	if ( $preview || ! yf_mj_active() ) {
+		return $cfg;
+	}
+	if ( 'now' === $cfg['trigger'] || 'delay' === $cfg['trigger'] ) {
+		$cfg['trigger'] = 'delay';
+		$cfg['delay']   = max( 25, (int) $cfg['delay'] );
+	} elseif ( 'scroll' === $cfg['trigger'] ) {
+		$cfg['scroll'] = max( 50, (int) $cfg['scroll'] );
+	}
+	return $cfg;
+}
+add_filter( 'yf_popup_config', 'yf_mj_popup_patience', 10, 3 );

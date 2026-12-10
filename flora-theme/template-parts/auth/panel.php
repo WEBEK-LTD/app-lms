@@ -43,6 +43,17 @@ $yf_tagline = trim( (string) yf_opt_t( 'store.tagline', '' ) );
 	<script type="application/json" data-yf-auth-countries><?php echo yf_auth_countries_json(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON with </ escaped (JSON_HEX_TAG). ?></script>
 
 	<div class="yf-auth__art" aria-hidden="true">
+		<?php
+		/**
+		 * Filters the picture beside the sign-in forms ('' keeps the line drawing).
+		 *
+		 * @param string $html Markup, escaped by the callback.
+		 */
+		$yf_art = (string) apply_filters( 'yf_auth_art', '' );
+		if ( '' !== $yf_art ) :
+			echo $yf_art; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by the filter's callback.
+		else :
+			?>
 		<div class="yf-auth__arch">
 			<svg class="yf-auth__drawing" viewBox="0 0 240 320" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" focusable="false">
 				<path d="M120 260c-1-38 3-74 15-106"/>
@@ -67,6 +78,7 @@ $yf_tagline = trim( (string) yf_opt_t( 'store.tagline', '' ) );
 				<path d="M101 262c5-5 33-5 38 0"/>
 			</svg>
 		</div>
+		<?php endif; ?>
 		<p class="yf-auth__art-note"><?php echo esc_html( '' !== $yf_tagline ? $yf_tagline : __( 'Hand-tied each morning, delivered by hand.', 'yalla-flora' ) ); ?></p>
 	</div>
 

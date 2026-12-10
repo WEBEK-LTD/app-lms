@@ -385,14 +385,16 @@ function yf_img_tint( $hex, $w ) {
 
 /* ── Cut-outs ────────────────────────────────────────────────────── */
 
-const YF_IMG_CUTOUT_VERSION = 3;
+const YF_IMG_CUTOUT_VERSION = 4;
 
 /**
  * The cut-out of an attachment, if one is usable.
  *
  * @param int  $att     Attachment.
  * @param bool $compute Make it now when missing.
- * @return array{url:string,url_sm:string,w:int,h:int,own:bool}|null
+ * @return array{url:string,url_sm:string,w:int,h:int,own:bool,kind:string,rim:float}|null
+ *         kind: white|black (the ground it was cut from) or alpha (the file was transparent);
+ *         rim: share of edge pixels still close to the ground colour (0 clean … 1 fringed).
  */
 function yf_img_cutout( $att, $compute = false ) {
 	$att  = (int) $att;
@@ -413,6 +415,8 @@ function yf_img_cutout( $att, $compute = false ) {
 		'w'      => (int) $meta['w'],
 		'h'      => (int) $meta['h'],
 		'own'    => ! empty( $meta['own'] ),
+		'kind'   => (string) ( $meta['kind'] ?? 'white' ),
+		'rim'    => (float) ( $meta['rim'] ?? 0 ),
 	);
 }
 
@@ -454,7 +458,7 @@ function yf_img_cutout_make( $att ) {
 	}
 	$sw  = imagesx( $src );
 	$sh  = imagesy( $src );
-	$max = 760;
+	$max = 900;
 	$k   = min( 1, $max / max( $sw, $sh ) );
 	$w   = max( 1, (int) round( $sw * $k ) );
 	$h   = max( 1, (int) round( $sh * $k ) );
@@ -465,163 +469,180 @@ function yf_img_cutout_make( $att ) {
 	imagecopyresampled( $im, $src, 0, 0, 0, 0, $w, $h, $sw, $sh );
 	imagedestroy( $src );
 
-	// Read every pixel once; alpha is kept apart (GD: 0 opaque … 127 clear).
-	$px    = array();
-	$alpha = array();
-	for ( $y = 0; $y < $h; $y++ ) {
-		for ( $x = 0; $x < $w; $x++ ) {
-			$c       = imagecolorat( $im, $x, $y );
-			$px[]    = $c & 0xFFFFFF;
-			$alpha[] = ( $c >> 24 ) & 127;
-		}
-	}
 	// A picture already cut out (transparent edges) keeps its own mask.
 	$clear = 0;
 	$ring  = 0;
 	for ( $x = 0; $x < $w; $x += 2 ) {
-		$clear += ( $alpha[ $x ] > 100 ) + ( $alpha[ ( $h - 1 ) * $w + $x ] > 100 );
+		$clear += ( ( ( imagecolorat( $im, $x, 0 ) >> 24 ) & 127 ) > 100 ) + ( ( ( imagecolorat( $im, $x, $h - 1 ) >> 24 ) & 127 ) > 100 );
 		$ring  += 2;
 	}
 	for ( $y = 0; $y < $h; $y += 2 ) {
-		$clear += ( $alpha[ $y * $w ] > 100 ) + ( $alpha[ $y * $w + $w - 1 ] > 100 );
+		$clear += ( ( ( imagecolorat( $im, 0, $y ) >> 24 ) & 127 ) > 100 ) + ( ( ( imagecolorat( $im, $w - 1, $y ) >> 24 ) & 127 ) > 100 );
 		$ring  += 2;
 	}
 	$own_alpha = $clear / $ring >= 0.6;
-	// The ground: the edge pixels' colour, and how even it is.
-	$edge = array();
-	for ( $x = 0; $x < $w; $x += 2 ) {
-		$edge[] = $px[ $x ];
-		$edge[] = $px[ ( $h - 1 ) * $w + $x ];
-	}
-	for ( $y = 0; $y < $h; $y += 2 ) {
-		$edge[] = $px[ $y * $w ];
-		$edge[] = $px[ $y * $w + $w - 1 ];
-	}
-	$sum = array( 0, 0, 0 );
-	foreach ( $edge as $c ) {
-		$sum[0] += ( $c >> 16 ) & 255;
-		$sum[1] += ( $c >> 8 ) & 255;
-		$sum[2] += $c & 255;
-	}
-	$n    = count( $edge );
-	$mean = array( $sum[0] / $n, $sum[1] / $n, $sum[2] / $n );
-	$var  = 0;
-	foreach ( $edge as $c ) {
-		$d    = ( ( ( $c >> 16 ) & 255 ) - $mean[0] ) ** 2 + ( ( ( $c >> 8 ) & 255 ) - $mean[1] ) ** 2 + ( ( $c & 255 ) - $mean[2] ) ** 2;
-		$var += $d / 3;
-	}
-	$sd     = sqrt( $var / $n );
-	$bright = ( $mean[0] + $mean[1] + $mean[2] ) / 3;
-	$chroma = max( $mean ) - min( $mean );
-	if ( ! $own_alpha && ( $bright < 228 || $chroma > 18 || $sd > 12 ) ) {
+	$kind      = 'alpha';
+	$rim       = 0.0;
+	if ( ! $own_alpha ) {
+		// A photograph on a plain ground (white or black).
+		$res = yf_img_cutout_render( $im, $w, $h );
 		imagedestroy( $im );
-		return $fail( 'ground' );
-	}
-	// Flood the ground from the edges.
-	$tol  = (int) apply_filters( 'yf_img_cutout_tolerance', 16 );
-	$bg   = str_repeat( "\0", $w * $h );
-	if ( $own_alpha ) {
-		$mean = array( -999, -999, -999 ); // Nothing is "near" the ground: alpha alone decides.
-		for ( $i = 0, $len = $w * $h; $i < $len; $i++ ) {
-			if ( $alpha[ $i ] > 96 ) {
-				$bg[ $i ] = "\1";
+		if ( ! $res['im'] ) {
+			return $fail( $res['note'] );
+		}
+		$out  = $res['im'];
+		$cw   = imagesx( $out );
+		$ch   = imagesy( $out );
+		$keep = $res['keep'];
+		$kind = $res['kind'];
+		$rim  = $res['rim'];
+	} else {
+		// Read every pixel once; alpha is kept apart (GD: 0 opaque … 127 clear).
+		$px    = array();
+		$alpha = array();
+		for ( $y = 0; $y < $h; $y++ ) {
+			for ( $x = 0; $x < $w; $x++ ) {
+				$c       = imagecolorat( $im, $x, $y );
+				$px[]    = $c & 0xFFFFFF;
+				$alpha[] = ( $c >> 24 ) & 127;
 			}
 		}
-	}
-	$near = function ( $c ) use ( $mean, $tol ) {
-		return abs( ( ( $c >> 16 ) & 255 ) - $mean[0] ) < $tol && abs( ( ( $c >> 8 ) & 255 ) - $mean[1] ) < $tol && abs( ( $c & 255 ) - $mean[2] ) < $tol;
-	};
-	$stack = array();
-	for ( $x = 0; $x < $w; $x++ ) {
-		$stack[] = $x;
-		$stack[] = ( $h - 1 ) * $w + $x;
-	}
-	for ( $y = 0; $y < $h; $y++ ) {
-		$stack[] = $y * $w;
-		$stack[] = $y * $w + $w - 1;
-	}
-	while ( $stack ) {
-		$i = array_pop( $stack );
-		if ( "\0" !== $bg[ $i ] || ! $near( $px[ $i ] ) ) {
-			continue;
+		// The ground: the edge pixels' colour, and how even it is.
+		$edge = array();
+		for ( $x = 0; $x < $w; $x += 2 ) {
+			$edge[] = $px[ $x ];
+			$edge[] = $px[ ( $h - 1 ) * $w + $x ];
 		}
-		$bg[ $i ] = "\1";
-		$x        = $i % $w;
-		if ( $x > 0 ) {
-			$stack[] = $i - 1;
+		for ( $y = 0; $y < $h; $y += 2 ) {
+			$edge[] = $px[ $y * $w ];
+			$edge[] = $px[ $y * $w + $w - 1 ];
 		}
-		if ( $x < $w - 1 ) {
-			$stack[] = $i + 1;
+		$sum = array( 0, 0, 0 );
+		foreach ( $edge as $c ) {
+			$sum[0] += ( $c >> 16 ) & 255;
+			$sum[1] += ( $c >> 8 ) & 255;
+			$sum[2] += $c & 255;
 		}
-		if ( $i >= $w ) {
-			$stack[] = $i - $w;
+		$n    = count( $edge );
+		$mean = array( $sum[0] / $n, $sum[1] / $n, $sum[2] / $n );
+		$var  = 0;
+		foreach ( $edge as $c ) {
+			$d    = ( ( ( $c >> 16 ) & 255 ) - $mean[0] ) ** 2 + ( ( ( $c >> 8 ) & 255 ) - $mean[1] ) ** 2 + ( ( $c & 255 ) - $mean[2] ) ** 2;
+			$var += $d / 3;
 		}
-		if ( $i < ( $h - 1 ) * $w ) {
-			$stack[] = $i + $w;
+		$sd     = sqrt( $var / $n );
+		$bright = ( $mean[0] + $mean[1] + $mean[2] ) / 3;
+		$chroma = max( $mean ) - min( $mean );
+		if ( ! $own_alpha && ( $bright < 228 || $chroma > 18 || $sd > 12 ) ) {
+			imagedestroy( $im );
+			return $fail( 'ground' );
 		}
-	}
-	// Foreground mask, then open (erode + dilate), then erode once more.
-	$fg = strtr( $bg, "\0\1", "\1\0" );
-	$morph = function ( $m, $grow ) use ( $w, $h ) {
-		$out = $m;
-		$on  = $grow ? "\1" : "\0";
-		for ( $i = 0, $len = $w * $h; $i < $len; $i++ ) {
-			if ( ( $grow ? "\0" : "\1" ) !== $m[ $i ] ) {
+		// Flood the ground from the edges.
+		$tol  = (int) apply_filters( 'yf_img_cutout_tolerance', 16 );
+		$bg   = str_repeat( "\0", $w * $h );
+		if ( $own_alpha ) {
+			$mean = array( -999, -999, -999 ); // Nothing is "near" the ground: alpha alone decides.
+			for ( $i = 0, $len = $w * $h; $i < $len; $i++ ) {
+				if ( $alpha[ $i ] > 96 ) {
+					$bg[ $i ] = "\1";
+				}
+			}
+		}
+		$near = function ( $c ) use ( $mean, $tol ) {
+			return abs( ( ( $c >> 16 ) & 255 ) - $mean[0] ) < $tol && abs( ( ( $c >> 8 ) & 255 ) - $mean[1] ) < $tol && abs( ( $c & 255 ) - $mean[2] ) < $tol;
+		};
+		$stack = array();
+		for ( $x = 0; $x < $w; $x++ ) {
+			$stack[] = $x;
+			$stack[] = ( $h - 1 ) * $w + $x;
+		}
+		for ( $y = 0; $y < $h; $y++ ) {
+			$stack[] = $y * $w;
+			$stack[] = $y * $w + $w - 1;
+		}
+		while ( $stack ) {
+			$i = array_pop( $stack );
+			if ( "\0" !== $bg[ $i ] || ! $near( $px[ $i ] ) ) {
 				continue;
 			}
-			$x = $i % $w;
-			if ( ( $x > 0 && $on === $m[ $i - 1 ] ) || ( $x < $w - 1 && $on === $m[ $i + 1 ] ) || ( $i >= $w && $on === $m[ $i - $w ] ) || ( $i < $len - $w && $on === $m[ $i + $w ] ) ) {
-				$out[ $i ] = $on;
+			$bg[ $i ] = "\1";
+			$x        = $i % $w;
+			if ( $x > 0 ) {
+				$stack[] = $i - 1;
+			}
+			if ( $x < $w - 1 ) {
+				$stack[] = $i + 1;
+			}
+			if ( $i >= $w ) {
+				$stack[] = $i - $w;
+			}
+			if ( $i < ( $h - 1 ) * $w ) {
+				$stack[] = $i + $w;
 			}
 		}
-		return $out;
-	};
-	$fg   = $morph( $morph( $fg, false ), true );
-	$fg   = $morph( $fg, false );
-	$keep = substr_count( $fg, "\1" ) / ( $w * $h );
-	if ( $keep < 0.15 || $keep > 0.92 ) {
+		// Foreground mask, then open (erode + dilate), then erode once more.
+		$fg = strtr( $bg, "\0\1", "\1\0" );
+		$morph = function ( $m, $grow ) use ( $w, $h ) {
+			$out = $m;
+			$on  = $grow ? "\1" : "\0";
+			for ( $i = 0, $len = $w * $h; $i < $len; $i++ ) {
+				if ( ( $grow ? "\0" : "\1" ) !== $m[ $i ] ) {
+					continue;
+				}
+				$x = $i % $w;
+				if ( ( $x > 0 && $on === $m[ $i - 1 ] ) || ( $x < $w - 1 && $on === $m[ $i + 1 ] ) || ( $i >= $w && $on === $m[ $i - $w ] ) || ( $i < $len - $w && $on === $m[ $i + $w ] ) ) {
+					$out[ $i ] = $on;
+				}
+			}
+			return $out;
+		};
+		$fg   = $morph( $morph( $fg, false ), true );
+		$fg   = $morph( $fg, false );
+		$keep = substr_count( $fg, "\1" ) / ( $w * $h );
+		if ( $keep < 0.15 || $keep > 0.92 ) {
+			imagedestroy( $im );
+			return $fail( 'coverage' );
+		}
+		// Bounds.
+		$x0 = $w;
+		$y0 = $h;
+		$x1 = 0;
+		$y1 = 0;
+		for ( $i = 0, $len = $w * $h; $i < $len; $i++ ) {
+			if ( "\1" === $fg[ $i ] ) {
+				$x  = $i % $w;
+				$y  = intdiv( $i, $w );
+				$x0 = min( $x0, $x );
+				$x1 = max( $x1, $x );
+				$y0 = min( $y0, $y );
+				$y1 = max( $y1, $y );
+			}
+		}
+		$x0 = max( 0, $x0 - 2 );
+		$y0 = max( 0, $y0 - 2 );
+		$x1 = min( $w - 1, $x1 + 2 );
+		$y1 = min( $h - 1, $y1 + 2 );
+		$cw = $x1 - $x0 + 1;
+		$ch = $y1 - $y0 + 1;
+		$out = imagecreatetruecolor( $cw, $ch );
+		imagealphablending( $out, false );
+		imagesavealpha( $out, true );
+		imagefill( $out, 0, 0, imagecolorallocatealpha( $out, 255, 255, 255, 127 ) );
+		for ( $y = $y0; $y <= $y1; $y++ ) {
+			for ( $x = $x0; $x <= $x1; $x++ ) {
+				$i = $y * $w + $x;
+				if ( "\1" !== $fg[ $i ] ) {
+					continue;
+				}
+				// Feather: a pixel touching the ground is half transparent.
+				$edge_px = ( $x > 0 && "\0" === $fg[ $i - 1 ] ) || ( $x < $w - 1 && "\0" === $fg[ $i + 1 ] ) || ( $y > 0 && "\0" === $fg[ $i - $w ] ) || ( $y < $h - 1 && "\0" === $fg[ $i + $w ] );
+				$c       = $px[ $i ];
+				$a       = max( $alpha[ $i ], $edge_px ? 64 : 0 );
+				imagesetpixel( $out, $x - $x0, $y - $y0, imagecolorallocatealpha( $out, ( $c >> 16 ) & 255, ( $c >> 8 ) & 255, $c & 255, $a ) );
+			}
+		}
 		imagedestroy( $im );
-		return $fail( 'coverage' );
 	}
-	// Bounds.
-	$x0 = $w;
-	$y0 = $h;
-	$x1 = 0;
-	$y1 = 0;
-	for ( $i = 0, $len = $w * $h; $i < $len; $i++ ) {
-		if ( "\1" === $fg[ $i ] ) {
-			$x  = $i % $w;
-			$y  = intdiv( $i, $w );
-			$x0 = min( $x0, $x );
-			$x1 = max( $x1, $x );
-			$y0 = min( $y0, $y );
-			$y1 = max( $y1, $y );
-		}
-	}
-	$x0 = max( 0, $x0 - 2 );
-	$y0 = max( 0, $y0 - 2 );
-	$x1 = min( $w - 1, $x1 + 2 );
-	$y1 = min( $h - 1, $y1 + 2 );
-	$cw = $x1 - $x0 + 1;
-	$ch = $y1 - $y0 + 1;
-	$out = imagecreatetruecolor( $cw, $ch );
-	imagealphablending( $out, false );
-	imagesavealpha( $out, true );
-	imagefill( $out, 0, 0, imagecolorallocatealpha( $out, 255, 255, 255, 127 ) );
-	for ( $y = $y0; $y <= $y1; $y++ ) {
-		for ( $x = $x0; $x <= $x1; $x++ ) {
-			$i = $y * $w + $x;
-			if ( "\1" !== $fg[ $i ] ) {
-				continue;
-			}
-			// Feather: a pixel touching the ground is half transparent.
-			$edge_px = ( $x > 0 && "\0" === $fg[ $i - 1 ] ) || ( $x < $w - 1 && "\0" === $fg[ $i + 1 ] ) || ( $y > 0 && "\0" === $fg[ $i - $w ] ) || ( $y < $h - 1 && "\0" === $fg[ $i + $w ] );
-			$c       = $px[ $i ];
-			$a       = max( $alpha[ $i ], $edge_px ? 64 : 0 );
-			imagesetpixel( $out, $x - $x0, $y - $y0, imagecolorallocatealpha( $out, ( $c >> 16 ) & 255, ( $c >> 8 ) & 255, $c & 255, $a ) );
-		}
-	}
-	imagedestroy( $im );
 	$base = preg_replace( '/\.[a-z0-9]+$/i', '', $file );
 	$big  = $base . '-cut.webp';
 	$sm   = $base . '-cut-360.webp';
@@ -645,10 +666,371 @@ function yf_img_cutout_make( $att ) {
 		'w'       => $cw,
 		'h'       => $ch,
 		'keep'    => round( $keep, 3 ),
+		'kind'    => $kind,
+		'rim'     => round( $rim, 3 ),
 		'v'       => YF_IMG_CUTOUT_VERSION,
 	);
 	update_post_meta( $att, '_yf_cutout', $meta );
 	return $meta;
+}
+
+/**
+ * Separates a product from a plain studio ground (white or black) on an
+ * image already scaled for work. The method comes from the Herbier
+ * template and is shared by every template:
+ *
+ * 1. The ground is read from the border: most of it must be one plain,
+ *    near-white or near-black colour, or the photograph is left alone.
+ * 2. A strict fill from the border takes only pixels very close to that
+ *    colour and never crosses an edge (a jump in brightness), so the shaded
+ *    outline of a white petal stops it.
+ * 3. A gentler fill grows from that ground into soft shadows and the
+ *    anti-aliased rim, still stopped by edges.
+ * 4. Small islands left on the ground (dust, a fleck of shadow) become ground.
+ * 5. Pixels next to the ground get a partial alpha from their distance to it,
+ *    with the ground's tint taken out, so no halo is left.
+ *
+ * Holes enclosed by the bouquet are kept on purpose: a closed white area
+ * inside a bouquet is more often a white flower than the ground.
+ *
+ * @param resource|\GdImage $im Truecolor image (not destroyed here).
+ * @param int               $w  Width.
+ * @param int               $h  Height.
+ * @return array{im:resource|\GdImage|null,note:string,kind:string,keep:float,rim:float}
+ */
+function yf_img_cutout_render( $im, $w, $h ) {
+	$none = function ( $note, $kind = '' ) {
+		return array(
+			'im'   => null,
+			'note' => $note,
+			'kind' => $kind,
+			'keep' => 0.0,
+			'rim'  => 0.0,
+		);
+	};
+	$ground = yf_img_cutout_ground( $im, $w, $h );
+	if ( ! $ground ) {
+		return $none( 'ground' );
+	}
+	$white = 'white' === $ground['kind'];
+	$gr    = $ground['r'];
+	$gg    = $ground['g'];
+	$gb    = $ground['b'];
+	$glum  = 0.299 * $gr + 0.587 * $gg + 0.114 * $gb;
+	$n     = $w * $h;
+
+	// Brightness map, one byte a pixel.
+	$lum = str_repeat( "\0", $n );
+	for ( $y = 0; $y < $h; $y++ ) {
+		$row = $y * $w;
+		for ( $x = 0; $x < $w; $x++ ) {
+			$c                = imagecolorat( $im, $x, $y );
+			$lum[ $row + $x ] = chr( (int) ( ( ( ( $c >> 16 ) & 255 ) * 77 + ( ( $c >> 8 ) & 255 ) * 150 + ( $c & 255 ) * 29 ) >> 8 ) );
+		}
+	}
+	// 0 = subject, 1 = ground (strict), 2 = ground (shadow or rim).
+	$mask = str_repeat( "\0", $n );
+	$edge = function ( $i ) use ( $lum, $w, $h ) {
+		$x = $i % $w;
+		$y = (int) ( $i / $w );
+		$l = $x > 0 ? ord( $lum[ $i - 1 ] ) : ord( $lum[ $i ] );
+		$r = $x < $w - 1 ? ord( $lum[ $i + 1 ] ) : ord( $lum[ $i ] );
+		$u = $y > 0 ? ord( $lum[ $i - $w ] ) : ord( $lum[ $i ] );
+		$d = $y < $h - 1 ? ord( $lum[ $i + $w ] ) : ord( $lum[ $i ] );
+		return abs( $r - $l ) + abs( $d - $u );
+	};
+	$dist  = function ( $c ) use ( $gr, $gg, $gb ) {
+		return abs( ( ( $c >> 16 ) & 255 ) - $gr ) + abs( ( ( $c >> 8 ) & 255 ) - $gg ) + abs( ( $c & 255 ) - $gb );
+	};
+	$tight = (int) apply_filters( 'yf_img_cutout_tolerance', $white ? 14 : 30, $ground['kind'] ); // Black grounds carry more JPEG noise.
+
+	// Pass 1: strict ground from the border; a thin 1–2 px frame counts as ground.
+	$queue = array();
+	for ( $f = 0; $f < 2; $f++ ) {
+		for ( $x = 0; $x < $w; $x++ ) {
+			$mask[ $f * $w + $x ]              = "\1";
+			$mask[ ( $h - 1 - $f ) * $w + $x ] = "\1";
+			$queue[]                           = ( 2 * $w ) + $x;
+			$queue[]                           = ( $h - 3 ) * $w + $x;
+		}
+		for ( $y = 0; $y < $h; $y++ ) {
+			$mask[ $y * $w + $f ]          = "\1";
+			$mask[ $y * $w + $w - 1 - $f ] = "\1";
+			$queue[]                       = $y * $w + 2;
+			$queue[]                       = $y * $w + $w - 3;
+		}
+	}
+	for ( $q = 0; $q < count( $queue ); $q++ ) { // phpcs:ignore Generic.CodeAnalysis.ForLoopWithTestFunctionCall.NotAllowed -- the queue grows.
+		$i = $queue[ $q ];
+		if ( $i < 0 || $i >= $n || "\0" !== $mask[ $i ] ) {
+			continue;
+		}
+		$c = imagecolorat( $im, $i % $w, (int) ( $i / $w ) );
+		if ( $dist( $c ) > $tight || $edge( $i ) > ( $white ? 24 : 30 ) ) {
+			continue;
+		}
+		$mask[ $i ] = "\1";
+		$x          = $i % $w;
+		if ( $x > 0 ) {
+			$queue[] = $i - 1;
+		}
+		if ( $x < $w - 1 ) {
+			$queue[] = $i + 1;
+		}
+		if ( $i >= $w ) {
+			$queue[] = $i - $w;
+		}
+		if ( $i < $n - $w ) {
+			$queue[] = $i + $w;
+		}
+	}
+	// Pass 2: soft shadows and the rim, grown from the strict ground only.
+	$queue = array();
+	for ( $i = 0; $i < $n; $i++ ) {
+		if ( "\1" === $mask[ $i ] ) {
+			$queue[] = $i;
+		}
+	}
+	if ( count( $queue ) < $n * 0.08 ) {
+		return $none( 'small ground', $ground['kind'] );
+	}
+	for ( $q = 0; $q < count( $queue ); $q++ ) { // phpcs:ignore Generic.CodeAnalysis.ForLoopWithTestFunctionCall.NotAllowed -- the queue grows.
+		$i  = $queue[ $q ];
+		$x  = $i % $w;
+		$nb = array();
+		if ( $x > 0 ) {
+			$nb[] = $i - 1;
+		}
+		if ( $x < $w - 1 ) {
+			$nb[] = $i + 1;
+		}
+		if ( $i >= $w ) {
+			$nb[] = $i - $w;
+		}
+		if ( $i < $n - $w ) {
+			$nb[] = $i + $w;
+		}
+		foreach ( $nb as $j ) {
+			if ( "\0" !== $mask[ $j ] ) {
+				continue;
+			}
+			$c  = imagecolorat( $im, $j % $w, (int) ( $j / $w ) );
+			$r  = ( $c >> 16 ) & 255;
+			$g  = ( $c >> 8 ) & 255;
+			$b  = $c & 255;
+			$ch = max( $r, $g, $b ) - min( $r, $g, $b );
+			$l  = ord( $lum[ $j ] );
+			$e  = $edge( $j );
+			if ( $white ) {
+				// A shadow: neutral, smooth, darker than the ground but not dark.
+				$shadow = $ch <= 7 && $l >= 160 && $l <= $glum - 3 && $e <= 8;
+			} else {
+				// On black, a "shadow" is a lighter, neutral haze.
+				$shadow = ( $l <= 45 && $ch <= 16 && $e <= 14 ) || ( $ch <= 7 && $l <= 60 && $e <= 8 );
+			}
+			if ( $shadow || ( $dist( $c ) <= $tight * 2 && $e <= 14 ) ) {
+				$mask[ $j ] = "\2";
+				$queue[]    = $j;
+			}
+		}
+	}
+	unset( $queue );
+	// Specks: small islands cut off from everything else become ground.
+	$speck = max( 120, (int) ( $n * 0.0008 ) );
+	$seen  = str_repeat( "\0", $n );
+	for ( $s0 = 0; $s0 < $n; $s0++ ) {
+		if ( "\0" !== $mask[ $s0 ] || "\0" !== $seen[ $s0 ] ) {
+			continue;
+		}
+		$part        = array( $s0 );
+		$seen[ $s0 ] = "\1";
+		for ( $q = 0; $q < count( $part ) && count( $part ) <= $speck; $q++ ) { // phpcs:ignore Generic.CodeAnalysis.ForLoopWithTestFunctionCall.NotAllowed -- the list grows.
+			$i = $part[ $q ];
+			$x = $i % $w;
+			foreach ( array( $x > 0 ? $i - 1 : -1, $x < $w - 1 ? $i + 1 : -1, $i - $w, $i + $w ) as $j ) {
+				if ( $j >= 0 && $j < $n && "\0" === $mask[ $j ] && "\0" === $seen[ $j ] ) {
+					$seen[ $j ] = "\1";
+					$part[]     = $j;
+				}
+			}
+		}
+		if ( count( $part ) <= $speck ) {
+			foreach ( $part as $i ) {
+				$mask[ $i ] = "\2";
+			}
+		} else {
+			$stack = array_slice( $part, $q );
+			while ( $stack ) {
+				$i = array_pop( $stack );
+				$x = $i % $w;
+				foreach ( array( $x > 0 ? $i - 1 : -1, $x < $w - 1 ? $i + 1 : -1, $i - $w, $i + $w ) as $j ) {
+					if ( $j >= 0 && $j < $n && "\0" === $mask[ $j ] && "\0" === $seen[ $j ] ) {
+						$seen[ $j ] = "\1";
+						$stack[]    = $j;
+					}
+				}
+			}
+		}
+	}
+	unset( $seen );
+
+	// Alpha, de-haloed rim, the crop box, and how clean the rim is.
+	$out = imagecreatetruecolor( $w, $h );
+	imagealphablending( $out, false );
+	imagesavealpha( $out, true );
+	imagefill( $out, 0, 0, imagecolorallocatealpha( $out, 0, 0, 0, 127 ) );
+	$minx  = $w;
+	$miny  = $h;
+	$maxx  = -1;
+	$maxy  = -1;
+	$soft  = $white ? 90 : 110;
+	$solid = 0;
+	$touch = 0;
+	$dirty = 0;
+	for ( $y = 0; $y < $h; $y++ ) {
+		for ( $x = 0; $x < $w; $x++ ) {
+			$i = $y * $w + $x;
+			if ( "\0" !== $mask[ $i ] ) {
+				continue;
+			}
+			++$solid;
+			$c  = imagecolorat( $im, $x, $y );
+			$r  = ( $c >> 16 ) & 255;
+			$g  = ( $c >> 8 ) & 255;
+			$b  = $c & 255;
+			$a  = 1.0;
+			$tc = ( $x > 0 && "\0" !== $mask[ $i - 1 ] ) || ( $x < $w - 1 && "\0" !== $mask[ $i + 1 ] ) || ( $y > 0 && "\0" !== $mask[ $i - $w ] ) || ( $y < $h - 1 && "\0" !== $mask[ $i + $w ] );
+			if ( $tc ) {
+				++$touch;
+				// A rim pixel still close to the ground shows as a fringe on a light page.
+				if ( $dist( $c ) <= $tight * 3 ) {
+					++$dirty;
+				}
+				$a = max( 0.25, min( 1, $dist( $c ) / $soft ) );
+				if ( $a < 1 ) {
+					$r = (int) max( 0, min( 255, ( $r - ( 1 - $a ) * $gr ) / $a ) );
+					$g = (int) max( 0, min( 255, ( $g - ( 1 - $a ) * $gg ) / $a ) );
+					$b = (int) max( 0, min( 255, ( $b - ( 1 - $a ) * $gb ) / $a ) );
+				}
+			}
+			imagesetpixel( $out, $x, $y, imagecolorallocatealpha( $out, $r, $g, $b, (int) round( 127 * ( 1 - $a ) ) ) );
+			$minx = min( $minx, $x );
+			$maxx = max( $maxx, $x );
+			$miny = min( $miny, $y );
+			$maxy = max( $maxy, $y );
+		}
+	}
+	$rim = $touch ? $dirty / $touch : 0.0;
+	// Black grounds: when much of what is left is itself near-black (a chocolate cake, a black box),
+	// the fill cannot tell subject from ground.
+	if ( ! $white ) {
+		$dark = 0;
+		$all  = 0;
+		for ( $i = 0; $i < $n; $i += 3 ) {
+			if ( "\0" !== $mask[ $i ] ) {
+				continue;
+			}
+			++$all;
+			if ( $dist( imagecolorat( $im, $i % $w, (int) ( $i / $w ) ) ) <= $tight ) {
+				++$dark;
+			}
+		}
+		if ( $dark / max( 1, $all ) > 0.1 ) {
+			imagedestroy( $out );
+			return $none( 'dark', $ground['kind'] );
+		}
+	}
+	$keep = $solid / max( 1, $n );
+	if ( $maxx < 0 || ( $maxx - $minx ) * ( $maxy - $miny ) < $n * 0.04 || $keep > 0.92 ) {
+		imagedestroy( $out );
+		return $none( 'coverage', $ground['kind'] );
+	}
+	$pad  = (int) round( max( $w, $h ) * 0.02 );
+	$minx = max( 0, $minx - $pad );
+	$miny = max( 0, $miny - $pad );
+	$cw   = min( $w, $maxx + $pad + 1 ) - $minx;
+	$chh  = min( $h, $maxy + $pad + 1 ) - $miny;
+	$crop = imagecreatetruecolor( $cw, $chh );
+	imagealphablending( $crop, false );
+	imagesavealpha( $crop, true );
+	imagefill( $crop, 0, 0, imagecolorallocatealpha( $crop, 0, 0, 0, 127 ) );
+	imagecopy( $crop, $out, 0, 0, $minx, $miny, $cw, $chh );
+	imagedestroy( $out );
+	return array(
+		'im'   => $crop,
+		'note' => '',
+		'kind' => $ground['kind'],
+		'keep' => $keep,
+		'rim'  => $rim,
+	);
+}
+
+/**
+ * The kind of plain ground along the border of an image.
+ *
+ * @param resource|\GdImage $im Image.
+ * @param int               $w  Width.
+ * @param int               $h  Height.
+ * @return array{kind:string,r:int,g:int,b:int,share:float}|null kind white|black, or null.
+ */
+function yf_img_cutout_ground( $im, $w, $h ) {
+	$px   = array();
+	$step = max( 1, (int) floor( min( $w, $h ) / 200 ) );
+	for ( $band = 0; $band < 3; $band++ ) {
+		for ( $x = 0; $x < $w; $x += $step ) {
+			$px[] = imagecolorat( $im, $x, $band );
+			$px[] = imagecolorat( $im, $x, $h - 1 - $band );
+		}
+		for ( $y = 0; $y < $h; $y += $step ) {
+			$px[] = imagecolorat( $im, $band, $y );
+			$px[] = imagecolorat( $im, $w - 1 - $band, $y );
+		}
+	}
+	$rs = array();
+	$gs = array();
+	$bs = array();
+	foreach ( $px as $c ) {
+		$rs[] = ( $c >> 16 ) & 255;
+		$gs[] = ( $c >> 8 ) & 255;
+		$bs[] = $c & 255;
+	}
+	sort( $rs );
+	sort( $gs );
+	sort( $bs );
+	$m      = (int) floor( count( $rs ) / 2 );
+	$r      = $rs[ $m ];
+	$g      = $gs[ $m ];
+	$b      = $bs[ $m ];
+	$lum    = 0.299 * $r + 0.587 * $g + 0.114 * $b;
+	$chroma = max( $r, $g, $b ) - min( $r, $g, $b );
+	if ( $chroma > 24 ) {
+		return null;
+	}
+	if ( $lum >= 215 ) {
+		$kind = 'white';
+	} elseif ( $lum <= 40 ) {
+		$kind = 'black';
+	} else {
+		return null;
+	}
+	// Most of the border must be that ground (a photograph cropped tight on the flowers is left alone).
+	$near = 0;
+	foreach ( $px as $c ) {
+		if ( abs( ( ( $c >> 16 ) & 255 ) - $r ) + abs( ( ( $c >> 8 ) & 255 ) - $g ) + abs( ( $c & 255 ) - $b ) <= 36 ) {
+			++$near;
+		}
+	}
+	$share = $near / max( 1, count( $px ) );
+	if ( $share < 0.6 ) {
+		return null;
+	}
+	return array(
+		'kind'  => $kind,
+		'r'     => $r,
+		'g'     => $g,
+		'b'     => $b,
+		'share' => $share,
+	);
 }
 
 /**

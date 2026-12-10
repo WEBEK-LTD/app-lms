@@ -41,12 +41,30 @@ Shared by every template (Majorelle, Herbier), loaded before the modules:
   `yf_img_hsl()`: GD sampling (Herbier's `yf_hb_*` names are thin wrappers).
 - `yf_img_rgb( $product_id )`: the product's dominant colour, meta `_yf_rgb`
   (with `_yf_rgb_img`, the photo it was read from, and `_yf_swatches`).
-- `yf_img_cutout( $attachment_id, $compute )`: the transparent cut-out of a
-  photo, meta `_yf_cutout` (WebP with alpha at 760 and 360 px next to the
-  original). It is accepted only on a plain near-white ground (edge
-  standard deviation ≤ 12) keeping 15–92% of the picture; a picture that is
-  already transparent keeps its own alpha. Otherwise `ok` is false with a
-  `reason` (`ground`, `coverage`), and templates show a framed photo.
+- `yf_img_cutout( $attachment_id, $compute = false )`: the transparent
+  cut-out of a photo, or null. It returns `{url, url_sm, w, h, own, kind,
+  rim}` from meta `_yf_cutout` (WebP with alpha at up to 900 px, plus a
+  360 px copy, next to the original). `kind` is `white`, `black` or `alpha`
+  (the file was already transparent). `rim` is the share of edge pixels
+  still close to the ground colour: 0 is clean, 1 is fringed.
+- `yf_img_cutout_make( $attachment_id )` builds it and stores the meta.
+  A picture that is already transparent keeps its own alpha. Any other
+  picture goes to `yf_img_cutout_render( $gd, $w, $h )`, which works as
+  Herbier's method did:
+  1. `yf_img_cutout_ground( $gd, $w, $h )` reads a plain white or black
+     ground from the border.
+  2. A strict fill stops at edges, then a gentler fill takes soft shadows.
+  3. Specks are removed, enclosed holes are kept (white flowers survive),
+     and the rim is de-haloed.
+  4. A black-ground photo whose subject is itself dark is refused.
+
+  On failure `ok` is false with a `reason`: `ground`, `small ground`,
+  `dark` or `coverage`, and templates show a framed photo. The tolerance
+  filter is `yf_img_cutout_tolerance` (14 on white, 30 on black). Majorelle
+  uses `yf_mj_cut()`, which also refuses a black-ground cut-out whose `rim`
+  is above 0.12 (filter `yf_mj_black_rim_max`), so a fringed edge never
+  shows on cream. With the demo shop, 182 of 193 products are cut: 159 from
+  white grounds and 23 already transparent.
 - Made on upload, when a product's main photo changes, and by the demo
   import; Products › Cut-out column (Regenerate), the bulk action "Rebuild
   cut-outs and colours", and a product box to upload the shop's own cut-out,

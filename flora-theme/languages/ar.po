@@ -3865,8 +3865,8 @@ msgid "Every morning we choose the stems one by one: roses for their scent, seas
 msgstr "كل صباح ننتقي السيقان واحدة تلو الأخرى: الورود لعطرها، والزهور الموسمية للونها، والأغصان الخضراء للحركة التي تضفيها."
 
 #: inc/modules/sections/defs.php:369
-msgid "Back at the atelier, each bouquet is tied by hand, wrapped in kraft paper and finished with a card written in ink."
-msgstr "وبعد العودة إلى الأتيليه، تُنسَّق كل باقة يدويًا، وتُلف بورق الكرافت، وتُزيَّن ببطاقة مكتوبة بالحبر."
+msgid "Back at the atelier, each bouquet is tied by hand, wrapped and finished with a card written by hand."
+msgstr "وبعد العودة إلى الأتيليه، تُنسَّق كل باقة يدويًا، وتُغلَّف، وتُرفَق ببطاقة مكتوبة باليد."
 
 #: inc/modules/sections/defs.php:370
 msgid "Signature"
@@ -12325,3 +12325,12 @@ msgstr "أو كضيف"
 
 msgid "or with email"
 msgstr "أو بالبريد الإلكتروني"
+
+msgid "Add to the gift"
+msgstr "أضيفوا إلى الهدية"
+
+msgid "%1$dh %2$dm"
+msgstr "%1$d س %2$d د"
+
+msgid "%dm"
+msgstr "%d د"

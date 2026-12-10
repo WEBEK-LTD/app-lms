@@ -63,6 +63,15 @@
 	}
 
 	/* The same-day clock counts down to the cut-off in Delivery settings. */
+	// Minutes as "2h 28m", in the page's language (Western digits).
+	function hm(m) {
+		var cfg = w.mjConfig || {};
+		return m >= 60
+			? String(cfg.hm || '%1$dh %2$dm').replace('%1$d', Math.floor(m / 60)).replace('%2$d', m % 60)
+			: String(cfg.mOnly || '%dm').replace('%d', m);
+	}
+	w.mjHm = hm;
+
 	function clock() {
 		var c = $('[data-mj-clock]');
 		if (!c) { return; }
@@ -73,8 +82,7 @@
 		var tick = function () {
 			var m = Math.floor((until - Date.now()) / 60000);
 			if (until && m >= 0) {
-				var txt = (m >= 60 ? Math.floor(m / 60) + 'h ' : '') + (m % 60) + 'm';
-				t.textContent = String(cfg.left || '%s').replace('%s', txt);
+				t.textContent = String(cfg.left || '%s').replace('%s', '\u2068' + hm(m) + '\u2069');
 				c.classList.remove('is-next');
 				return true;
 			}
@@ -744,6 +752,22 @@
 		on(box, 'yf:close', reset);
 	}
 
+	/* Checkout on a phone: the order folds into one line, "1 item · 424 MAD". */
+	function checkoutBag() {
+		var bag = $('.yf-co__bag');
+		var n = bag && $('.yf-co__bag-n', bag);
+		if (!n) { return; }
+		var base = n.textContent;
+		var sync = function () {
+			var t = $('.order-total .amount');
+			var v = base + (t ? ' \u00b7 ' + t.textContent.replace(/\s+/g, ' ').trim() : '');
+			if (n.textContent !== v) { n.textContent = v; }
+		};
+		sync();
+		if (w.matchMedia && w.matchMedia('(max-width: 760px)').matches) { bag.open = false; }
+		var review = $('.woocommerce-checkout-review-order') || $('form.checkout');
+		if (review && w.MutationObserver) { new MutationObserver(sync).observe(review, { childList: true, subtree: true }); }
+	}
 
 	ready(function () {
 		split();
@@ -766,6 +790,7 @@
 		narrative();
 		counters();
 		checkoutProgress();
+		checkoutBag();
 		orderPlaced();
 		pinch();
 		on(d.body, 'yf:loaded', function (e) { reveal(e.target); });

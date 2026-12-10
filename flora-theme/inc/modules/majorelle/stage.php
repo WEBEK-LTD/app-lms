@@ -188,7 +188,7 @@ function yf_mj_pdata( $p ) {
 	}
 	$id      = $p->get_id();
 	$att     = (int) $p->get_image_id();
-	$cut     = $att ? yf_img_cutout( $att ) : null;
+	$cut     = $att ? yf_mj_cut( $att ) : null;
 	$reg     = (float) $p->get_regular_price();
 	$now     = (float) $p->get_price();
 	if ( $p->is_type( 'variable' ) ) {
@@ -843,4 +843,38 @@ function yf_mj_card_json( $id ) {
 		'group' => $d['group'],
 		'now'   => $d['now'],
 	);
+}
+
+/**
+ * True when a colour is pale (a white or cream bouquet), so its reflection
+ * on the stage floor is kept faint.
+ *
+ * @param string $hex Colour such as #f4efe8.
+ * @return bool
+ */
+function yf_mj_is_pale( $hex ) {
+	$hex = ltrim( (string) $hex, '#' );
+	if ( 6 !== strlen( $hex ) || ! ctype_xdigit( $hex ) ) {
+		return false;
+	}
+	$r = hexdec( substr( $hex, 0, 2 ) );
+	$g = hexdec( substr( $hex, 2, 2 ) );
+	$b = hexdec( substr( $hex, 4, 2 ) );
+	return ( 0.2126 * $r + 0.7152 * $g + 0.0722 * $b ) > 200;
+}
+
+/**
+ * The cut-out Majorelle may stand on its light stage. A cut-out made from a
+ * black ground is used only when its rim is clean; a fringed one would show
+ * a dark edge on cream, so that product keeps its rounded photo window.
+ *
+ * @param int $att Attachment.
+ * @return array|null See yf_img_cutout().
+ */
+function yf_mj_cut( $att ) {
+	$cut = function_exists( 'yf_img_cutout' ) ? yf_img_cutout( (int) $att ) : null;
+	if ( $cut && 'black' === $cut['kind'] && empty( $cut['own'] ) && $cut['rim'] > (float) apply_filters( 'yf_mj_black_rim_max', 0.12 ) ) {
+		return null;
+	}
+	return $cut;
 }

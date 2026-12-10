@@ -34,9 +34,9 @@ return array(
 			'ar' => 'Kech Flora – بائع زهور في مراكش، توصيل في اليوم نفسه',
 		),
 		'desc'  => array(
-			'en' => 'Roses, flower boxes and gift baskets from a Marrakech florist. Order before 15:00 for delivery by hand today, with a card written in ink.',
-			'fr' => 'Roses, fleurs en boîte et paniers cadeaux d’un fleuriste de Marrakech. Avant 15 h, livrés en main propre le jour même, carte écrite à l’encre.',
-			'ar' => 'ورود وزهور في علب وسلال هدايا من بائع زهور في مراكش. اطلبوا قبل 15:00 لتصل يدًا بيد اليوم، مع بطاقة مكتوبة بالحبر.',
+			'en' => 'Roses, flower boxes and gift baskets from a Marrakech florist. Order before 15:00 for delivery by hand today, with a free card written by hand.',
+			'fr' => 'Roses, fleurs en boîte et paniers cadeaux d’un fleuriste de Marrakech. Avant 15 h, livrés en main propre le jour même, carte écrite à la main offerte.',
+			'ar' => 'ورود وزهور في علب وسلال هدايا من بائع زهور في مراكش. اطلبوا قبل 15:00 لتصل يدًا بيد اليوم، مع بطاقة مجانية مكتوبة باليد.',
 		),
 	),
 	'sections' => array(
@@ -58,9 +58,9 @@ return array(
 				'ar' => 'زهور تُنسَّق باليد في {مراكش}',
 			),
 			'lead'    => array(
-				'en' => 'Roses, flower boxes and gift baskets prepared on the day they leave, with your card written in ink. Order before 15:00 and we take them to the door today, from Guéliz to the gates of the medina.',
-				'fr' => 'Roses, fleurs en boîte et paniers cadeaux préparés le jour de leur départ, avec votre carte écrite à l’encre. Commandez avant 15 h : nous les portons à la porte aujourd’hui même, de Guéliz aux portes de la médina.',
-				'ar' => 'ورود وزهور في علب وسلال هدايا تُحضَّر في يوم خروجها، مع بطاقتكم مكتوبة بالحبر. اطلبوا قبل الساعة 15:00 ونحملها إلى الباب اليوم، من جليز إلى أبواب المدينة القديمة.',
+				'en' => 'Hand-tied bouquets, flower boxes and gift baskets, with a free card written by hand. Order before 15:00 for same-day delivery in Marrakech, every day from 10:00 to 21:00.',
+				'fr' => 'Bouquets noués à la main, fleurs en boîte et paniers cadeaux, avec une carte écrite à la main offerte. Commandez avant 15 h pour une livraison le jour même à Marrakech, tous les jours de 10 h à 21 h.',
+				'ar' => 'باقات تُربط باليد، وزهور في علب، وسلال هدايا، مع بطاقة مجانية مكتوبة باليد. اطلبوا قبل الساعة 15:00 للتوصيل في اليوم نفسه داخل مراكش، كل يوم من 10:00 إلى 21:00.',
 			),
 			'images'  => array(
 				'product:bouquet-of-25-red-roses',
