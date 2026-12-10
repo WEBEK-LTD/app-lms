@@ -12,6 +12,30 @@ the same form, does not pass. Test: put a screenshot next to the top five
 florist themes on ThemeForest; if ours does not look more considered, more
 alive and more specific to flowers, redo it.
 
+## Nothing traditional, at all
+
+The owner's words: "I don't want anything traditional, at all, at all, at all."
+Every template, section and effect is contemporary and forward-looking.
+
+- **No heritage ornament as decoration:** no zellige, horseshoe or keyhole
+  arches, khatam stars, Ruqaa or Naskh calligraphy, arabesques, wax seals,
+  vintage botanical engravings, aged paper, gold filigree or damask.
+- **No classic luxury typography:** no Didone, Bodoni or old-style serif as the
+  main voice, and no calligraphic Arabic. Use contemporary display faces
+  (grotesk, neo-grotesk, variable, experimental) and modern Arabic families
+  (geometric Kufi-based or contemporary sans), all OFL and bundled.
+- **No conventional layout:** not header, hero, grid of cards, footer. Use
+  editorial and experimental structures: oversized kinetic type, split and
+  layered compositions, horizontal sequences, sticky stacks, broken grids.
+- **Forward-looking technique:** WebGL (vanilla, no libraries) where it earns
+  its place: liquid/displacement image transitions, noise-driven light and
+  gradients, pointer-reactive flowers. Each has a canvas 2D or CSS fallback and
+  is off under reduced motion.
+- **Culture, the modern way:** Morocco and the occasions can be present, but
+  through colour, light, abstraction and photography, never through
+  traditional motifs. The festive effects (lanterns, crescents, stars) are drawn
+  as modern geometric light forms, not clip-art.
+
 ## What a free template does (never ship this)
 
 - A carousel with dots and arrows that slides one picture after another.
