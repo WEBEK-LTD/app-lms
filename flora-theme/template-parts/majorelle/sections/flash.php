@@ -38,7 +38,9 @@ $left  = max( 0, $end - time() );
 $ends  = $end ? wp_date( 'D H:i', $end ) : '';
 $tick  = array( __( 'Flash sale', 'yalla-flora' ), trim( $f['off'] . ' · ' . $f['name'] ), $ends ? sprintf( /* translators: %s: day and time */ __( 'Ends %s', 'yalla-flora' ), $ends ) : '' );
 $tick  = array_values( array_filter( $tick ) );
-$seal  = strtoupper( __( 'Flash sale', 'yalla-flora' ) . ' · ' . $f['name'] . ' · ' );
+$seal  = __( 'Flash sale', 'yalla-flora' ) . ' · ' . $f['name'] . ' · ';
+$seal  = function_exists( 'mb_strtoupper' ) ? mb_strtoupper( $seal ) : strtoupper( $seal );
+$seal  = ( function_exists( 'mb_strlen' ) ? mb_strlen( $seal ) : strlen( $seal ) ) > 22 ? $seal : $seal . $seal;
 $pct   = '' !== $f['pct'] ? '−' . rtrim( rtrim( number_format( (float) $f['pct'], 1, '.', '' ), '0' ), '.' ) . '%' : $f['off'];
 ?>
 <div class="mj-flash" data-mj-flash data-mj-end="<?php echo esc_attr( (string) ( $end * 1000 ) ); ?>">
@@ -98,7 +100,7 @@ $pct   = '' !== $f['pct'] ? '−' . rtrim( rtrim( number_format( (float) $f['pct
 		<?php if ( $cards ) : ?>
 			<div class="mj-deck" data-mj-deck data-mj-cursor="drag" aria-roledescription="<?php esc_attr_e( 'deck', 'yalla-flora' ); ?>">
 				<div class="mj-seal" aria-hidden="true">
-					<svg viewBox="0 0 130 130"><defs><path id="<?php echo esc_attr( $uid ); ?>-c" d="M65,65 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><text><textPath href="#<?php echo esc_attr( $uid ); ?>-c"><?php echo esc_html( $seal . $seal ); ?></textPath></text></svg>
+					<svg viewBox="0 0 130 130"><defs><path id="<?php echo esc_attr( $uid ); ?>-c" d="M65,65 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><text textLength="322" lengthAdjust="spacingAndGlyphs"><textPath href="#<?php echo esc_attr( $uid ); ?>-c" textLength="322" lengthAdjust="spacingAndGlyphs"><?php echo esc_html( $seal ); ?></textPath></text></svg>
 					<span class="mj-seal__core mj-num"><?php echo esc_html( $pct ); ?></span>
 				</div>
 				<?php foreach ( $cards as $k => $d ) : ?>
