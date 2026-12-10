@@ -29,8 +29,8 @@ docs/            this file, DESIGN.md, CONTENT.md
 ```
 
 Modules load in the order of `yf_module_order()` (inc/core/helpers.php):
-i18n, currency, layout, shop, delivery, marketing, sections, seo, auth,
-mail, demo. A module must not fail when another is missing: guard calls with
+i18n, currency, layout, shop, delivery, marketing, sections, majorelle, seo,
+auth, mail, demo. A module must not fail when another is missing: guard calls with
 `function_exists()`.
 
 ## Naming
@@ -133,6 +133,14 @@ Sign-in 42, Emails 44), `system` (General 90, Demo 95).
 ### Sections (module sections)
 - `yf_register_section( $id, $def )` with one schema of controls used by both editors; renders `template-parts/sections/<id>.php` through `yf_section( $id, $settings )`.
 - Adapters: Elementor widgets (category "Flower shop") and Yalla Editor widgets (`yalla_editor_register`, group `flora`, names `flora-<id>`), with the same keys and defaults.
+
+### Templates (module majorelle)
+- `yf_opt( 'design.template' )`: `atelier` (the theme's own parts) or `majorelle`. `yf_mj_active()` tells which draws the request (administrators can preview with `?yf_template=majorelle|atelier`).
+- `yf_part()` passes every part through the `yf_part_slug` filter: Majorelle answers `majorelle/<path>` when `template-parts/majorelle/<path>.php` exists. Theme templates are replaced from `template-parts/majorelle/templates/`, WooCommerce templates and parts from `template-parts/majorelle/woocommerce/` (`template_include`, `wc_get_template`, `wc_get_template_part`); anything not replaced falls back to Atelier.
+- Majorelle keeps the base styles and every module's markup; its tokens (`assets/majorelle/css/mj-base.css`) re-skin them, and one stylesheet per page type adds its own pieces. Its script (`assets/majorelle/js/majorelle.js`, handle `yf-mj`) builds on `window.YF`.
+- Pages keep their sections in the post meta `_yf_mj_sections` (docs/MAJORELLE.md); `yf_mj_sections( $list )` draws them. The same types are builder widgets `flora-mj-<type>`.
+- Demo hooks it uses (also open to other templates): filters `yf_demo_modes`, `yf_demo_plan`, `yf_demo_step`, `yf_demo_catalog_file`.
+- Other hooks: filter `yf_font_preloads` (layout), filter `yf_shop_classic_cart` (the theme's cart replaces the Cart block, default on), action `yf_mj_contact_sent`.
 
 ### SEO (module seo)
 - Owns `<title>`, meta description, canonical, robots, Open Graph/Twitter, hreflang, JSON-LD, XML sitemaps (per language), robots.txt, redirects, `yf_breadcrumbs()`.

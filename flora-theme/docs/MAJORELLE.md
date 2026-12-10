@@ -134,3 +134,30 @@ return array(
 Posts follow the same content rules as pages: real catalogue products and
 prices only, no invented facts about the shop, placeholders for contact
 details.
+
+## What the code adds (optional fields)
+
+The renderers accept everything above. These optional fields choose other
+layouts; a section without them keeps its default.
+
+| type | field | values (default first) |
+|---|---|---|
+| `products` | `layout` | `grid`, `carousel`, `editorial`, `index` (large names, the photo follows the pointer) |
+| `categories` | `layout` | `tiles`, `rail`, `list` (large names, the photo follows the pointer) |
+| `occasions` | `layout` | `marquee` (moving line), `list`, `tiles` |
+| `steps` | `layout` | `ledger`, `sticky` (pinned number, the steps scroll past), `columns` |
+| `hero` | `style` | `full` (slideshow when `images` has several), `split`, `arch`, `minimal` |
+
+- A link may end with an anchor: `'page:delivery#marrakech'`.
+- Links inside `body` HTML may use the reference syntax: `<a href="page:contact">`.
+- A menu item may carry `'image' => <image reference>`: the picture shown in
+  the mega menu while that link is under the pointer (otherwise the linked
+  category's or page's own photo).
+- A page's first section is its `<h1>`; a `hero` other than `full` shows the
+  breadcrumbs above it.
+
+Where the code lives: `inc/modules/majorelle/` (switch, overrides, links and
+images, sections, menus, shop helpers, contact form, demo importer),
+`template-parts/majorelle/` (layout, sections, product, content, templates,
+woocommerce), `assets/majorelle/` (fonts with their OFL licences, CSS per page
+type, one script). Screens: `docs/screens/majorelle/` (not in the zip).
