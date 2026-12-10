@@ -122,3 +122,54 @@ function yf_i18n_attribute_label( $label, $name = '' ) {
 	return isset( $map[ $key ][ yf_lang() ] ) && '' !== $map[ $key ][ yf_lang() ] ? (string) $map[ $key ][ yf_lang() ] : $label;
 }
 add_filter( 'woocommerce_attribute_label', 'yf_i18n_attribute_label', 10, 2 );
+
+/**
+ * A custom (per-product) attribute value in the visitor's language, from the
+ * product's meta _yf_tr_<lang>_attr_values (value => translation). Global
+ * attributes are terms and go through the term translations instead.
+ *
+ * @param string          $value   Value as stored.
+ * @param WC_Product|null $product Product or variation.
+ * @return string
+ */
+function yf_i18n_attr_value( $value, $product ) {
+	if ( ! yf_i18n_translating() || ! $product instanceof WC_Product ) {
+		return $value;
+	}
+	$id  = $product->is_type( 'variation' ) ? $product->get_parent_id() : $product->get_id();
+	$map = get_post_meta( (int) $id, '_yf_tr_' . yf_lang() . '_attr_values', true );
+	return is_array( $map ) && isset( $map[ (string) $value ] ) && '' !== (string) $map[ (string) $value ] ? (string) $map[ (string) $value ] : $value;
+}
+
+/**
+ * Option names in the variation picker and in the cart.
+ *
+ * @param string          $name      Option name.
+ * @param WP_Term|null    $term      Term for global attributes.
+ * @param string          $attribute Attribute.
+ * @param WC_Product|null $product   Product.
+ * @return string
+ */
+function yf_i18n_variation_option_name( $name, $term = null, $attribute = '', $product = null ) {
+	return $term ? $name : yf_i18n_attr_value( $name, $product );
+}
+add_filter( 'woocommerce_variation_option_name', 'yf_i18n_variation_option_name', 10, 4 );
+
+/**
+ * Variation values in orders (thank-you page, account, emails).
+ *
+ * @param string        $display Value shown.
+ * @param WC_Meta_Data  $meta    Meta.
+ * @param WC_Order_Item $item    Item.
+ * @return string
+ */
+function yf_i18n_order_attr_value( $display, $meta, $item ) {
+	if ( ! $item instanceof WC_Order_Item_Product || ! is_object( $meta ) || 0 === strpos( (string) $meta->key, 'pa_' ) ) {
+		return $display;
+	}
+	$product = $item->get_product();
+	$value   = (string) $meta->value;
+	$tr      = yf_i18n_attr_value( $value, $product );
+	return $tr !== $value ? esc_html( $tr ) : $display;
+}
+add_filter( 'woocommerce_order_item_display_meta_value', 'yf_i18n_order_attr_value', 10, 3 );

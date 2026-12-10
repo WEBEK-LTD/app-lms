@@ -368,6 +368,7 @@ function yf_demo_import_product( array $p ) {
 	yf_demo_track_post( $id, 'product' );
 	if ( 'variable' === $type ) {
 		yf_demo_sync_variations( $id, $variants );
+		yf_demo_variant_translations( $id, $p );
 	}
 	// Translations.
 	$titles = array();
@@ -390,6 +391,58 @@ function yf_demo_import_product( array $p ) {
 	yf_demo_tr_post_meta( $id, 'slug', $slugs );
 	yf_demo_seo_desc( $id, $seo );
 	return $id;
+}
+
+/**
+ * Stores the translated variant values (and the attribute names Size /
+ * Option) so the i18n module can show them in French and Arabic.
+ *
+ * @param int   $id Product.
+ * @param array $p  Catalogue product.
+ */
+function yf_demo_variant_translations( $id, array $p ) {
+	$per = array();
+	foreach ( (array) ( $p['variants'] ?? array() ) as $v ) {
+		$label = isset( $v['label'] ) ? trim( (string) $v['label'] ) : '';
+		if ( '' === $label || empty( $v['label_i18n'] ) || ! is_array( $v['label_i18n'] ) ) {
+			continue;
+		}
+		$pos   = strpos( $label, ':' );
+		$value = yf_demo_variant_value( trim( false === $pos ? $label : substr( $label, $pos + 1 ) ) );
+		foreach ( yf_demo_extra_langs() as $lang ) {
+			$tr = isset( $v['label_i18n'][ $lang ] ) ? trim( (string) $v['label_i18n'][ $lang ] ) : '';
+			if ( '' === $tr || '' === $value ) {
+				continue;
+			}
+			$cut = mb_strpos( $tr, ':' );
+			$val = trim( false === $cut ? $tr : mb_substr( $tr, $cut + 1 ) );
+			if ( '' !== $val ) {
+				$per[ $lang ][ $value ] = sanitize_text_field( $val );
+			}
+		}
+	}
+	foreach ( yf_demo_extra_langs() as $lang ) {
+		if ( ! empty( $per[ $lang ] ) ) {
+			update_post_meta( $id, '_yf_tr_' . $lang . '_attr_values', $per[ $lang ] );
+		}
+	}
+	$names = (array) yf_data( 'i18n_attrs', array() );
+	$add   = array(
+		'size'   => array( 'fr' => 'Taille', 'ar' => 'المقاس' ),
+		'option' => array( 'fr' => 'Option', 'ar' => 'الخيار' ),
+	);
+	$changed = false;
+	foreach ( $add as $key => $langs ) {
+		foreach ( $langs as $lang => $label ) {
+			if ( empty( $names[ $key ][ $lang ] ) ) {
+				$names[ $key ][ $lang ] = $label;
+				$changed                = true;
+			}
+		}
+	}
+	if ( $changed ) {
+		yf_set_data( 'i18n_attrs', $names );
+	}
 }
 
 /**
