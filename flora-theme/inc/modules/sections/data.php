@@ -403,7 +403,8 @@ function yf_sections_top_categories( $limit = 4 ) {
  * @return array[] Each: name, price (base currency, the lowest of its areas), same_day (bool), areas (count), free_over.
  */
 function yf_sections_delivery_places( $level = 'cities' ) {
-	$zones = yf_data( 'zones', array() );
+	// The delivery module's zones (its Morocco preset until the shop saves its own).
+	$zones = function_exists( 'yf_delivery_zones' ) ? yf_delivery_zones() : yf_data( 'zones', array() );
 	if ( ! is_array( $zones ) || ! $zones ) {
 		return array();
 	}
