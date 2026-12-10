@@ -66,9 +66,9 @@ function yf_layout_defaults( $d ) {
 				array(
 					'on'   => true,
 					'text' => array(
-						'en' => 'Hand-tied every morning with flowers from the Ourika valley',
-						'fr' => 'Bouquets noués à la main chaque matin, fleurs de la vallée de l’Ourika',
-						'ar' => 'باقات تُنسَّق يدويًا كل صباح بزهور من وادي أوريكا',
+						'en' => 'Hand-tied every morning, delivered by hand',
+						'fr' => 'Bouquets noués à la main chaque matin, livrés en main propre',
+						'ar' => 'باقات تُنسَّق يدويًا كل صباح وتُسلَّم يدًا بيد',
 					),
 					'link' => '',
 				),

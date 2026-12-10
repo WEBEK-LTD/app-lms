@@ -94,7 +94,7 @@ function yf_sections_register_defaults() {
 				),
 				'eyebrow'      => yf_sec_t( __( 'Eyebrow', 'yalla-flora' ), __( 'Flower atelier · Marrakech', 'yalla-flora' ) ),
 				'title'        => yf_sec_t( __( 'Headline', 'yalla-flora' ), __( 'Hand-tied {this morning}, at their door by tonight', 'yalla-flora' ), 'text', array( 'help' => __( 'Put one word in {braces} for the italic accent.', 'yalla-flora' ) ) ),
-				'lead'         => yf_sec_t( __( 'Intro', 'yalla-flora' ), __( 'Garden roses, ranunculus and eucalyptus from the Ourika valley, wrapped in kraft paper and carried across Marrakech by our own couriers.', 'yalla-flora' ), 'textarea' ),
+				'lead'         => yf_sec_t( __( 'Intro', 'yalla-flora' ), __( 'Roses, seasonal stems and greenery, wrapped in kraft paper and carried across Marrakech by hand.', 'yalla-flora' ), 'textarea' ),
 				'btn1'         => yf_sec_t( __( 'First button', 'yalla-flora' ), __( 'Shop today’s bouquets', 'yalla-flora' ) ),
 				'btn1_url'     => yf_sec_c( 'url', __( 'First button link', 'yalla-flora' ), array(), array( 'help' => __( 'Empty: the shop.', 'yalla-flora' ) ) ),
 				'btn2'         => yf_sec_t( __( 'Second button', 'yalla-flora' ), __( 'Choose by occasion', 'yalla-flora' ) ),
@@ -365,9 +365,9 @@ function yf_sections_register_defaults() {
 			'icon'     => 'article',
 			'eicon'    => 'eicon-image-box',
 			'keywords' => array_merge( $kw, array( 'about', 'story', 'atelier', 'team', 'stats' ) ),
-			'controls' => yf_sec_heading( __( 'Our atelier', 'yalla-flora' ), '03', __( 'Twelve years of {early mornings}', 'yalla-flora' ) ) + array(
-				'body'      => yf_sec_t( __( 'Story', 'yalla-flora' ), '<p>' . __( 'Every morning at five we drive to the flower market on the Ourika road and choose stems one by one: garden roses for their scent, ranunculus for their layers, eucalyptus for the silver it brings.', 'yalla-flora' ) . '</p><p>' . __( 'Back at the atelier in Guéliz, each bouquet is tied by hand, wrapped in kraft paper and finished with a card written in ink.', 'yalla-flora' ) . '</p>', 'richtext' ),
-				'signature' => yf_sec_t( __( 'Signature', 'yalla-flora' ), __( 'Salma & the atelier', 'yalla-flora' ) ),
+			'controls' => yf_sec_heading( __( 'Our atelier', 'yalla-flora' ), '03', __( 'Made by hand, {every morning}', 'yalla-flora' ) ) + array(
+				'body'      => yf_sec_t( __( 'Story', 'yalla-flora' ), '<p>' . __( 'Every morning we choose the stems one by one: roses for their scent, seasonal flowers for their colour, greenery for the movement it brings.', 'yalla-flora' ) . '</p><p>' . __( 'Back at the atelier, each bouquet is tied by hand, wrapped in kraft paper and finished with a card written in ink.', 'yalla-flora' ) . '</p>', 'richtext' ),
+				'signature' => yf_sec_t( __( 'Signature', 'yalla-flora' ), __( 'The atelier', 'yalla-flora' ) ),
 				'role'      => yf_sec_t( __( 'Under the signature', 'yalla-flora' ), __( 'Head florist, Kech Flora', 'yalla-flora' ) ),
 				'image'     => yf_sec_c( 'image', __( 'Large photograph', 'yalla-flora' ), array() ),
 				'image2'    => yf_sec_c( 'image', __( 'Small photograph', 'yalla-flora' ), array() ),
