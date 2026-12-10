@@ -69,7 +69,12 @@ function yf_mj_header_state( $state ) {
 	$state['over']    = false;
 	$state['topbar']  = false;
 	$state['promise'] = 'off';
-	if ( is_singular() || is_front_page() ) {
+	if ( is_front_page() && function_exists( 'yf_mj_home_visible' ) ) {
+		$vis = yf_mj_home_visible();
+		if ( $vis && 'stage' === $vis[0] ) {
+			$state['over'] = true;
+		}
+	} elseif ( is_singular() ) {
 		$first = yf_mj_page_sections( (int) get_queried_object_id() );
 		$first = $first ? reset( $first ) : null;
 		if ( $first && 'hero' === ( $first['type'] ?? '' ) ) {

@@ -69,6 +69,8 @@ function yf_mj_assets() {
 		return;
 	}
 	wp_enqueue_style( 'yf-mj-base', yf_mj_asset( 'css/mj-base.css' ), array( 'yf-layout' ), yf_mj_ver( 'css/mj-base.css' ) );
+	wp_enqueue_style( 'yf-mj-stage', yf_mj_asset( 'css/mj-stage.css' ), array( 'yf-mj-base' ), yf_mj_ver( 'css/mj-stage.css' ) );
+	wp_add_inline_style( 'yf-mj-base', yf_mj_design_css() );
 	foreach ( yf_mj_page_styles() as $k ) {
 		wp_enqueue_style( 'yf-mj-' . $k, yf_mj_asset( 'css/mj-' . $k . '.css' ), array( 'yf-mj-base' ), yf_mj_ver( 'css/mj-' . $k . '.css' ) );
 	}
@@ -82,8 +84,61 @@ function yf_mj_assets() {
 			'strategy'  => 'defer',
 		)
 	);
+	wp_enqueue_script(
+		'yf-mj-stage',
+		yf_mj_asset( 'js/mj-stage.js' ),
+		array( 'yf-mj' ),
+		yf_mj_ver( 'js/mj-stage.js' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
 }
 add_action( 'wp_enqueue_scripts', 'yf_mj_assets', 40 );
+
+/**
+ * Design › Majorelle as tokens: colours, glass strength, and the fonts
+ * switched off (the device's own faces).
+ *
+ * @return string CSS.
+ */
+function yf_mj_design_css() {
+	$css = '';
+	$map = array(
+		'mj.accent' => '--mj-accent',
+		'mj.bg'     => '--mj-bg',
+		'mj.blush'  => '--mj-blush',
+	);
+	foreach ( $map as $key => $var ) {
+		$v = sanitize_hex_color( (string) yf_opt( $key, '' ) );
+		if ( $v ) {
+			$css .= $var . ':' . $v . ';';
+		}
+	}
+	$css .= '--mj-glass-blur:' . max( 0, min( 40, (int) yf_opt( 'mj.glass', 20 ) ) ) . 'px;';
+	if ( ! yf_on( 'mj.fonts' ) ) {
+		$css .= '--mj-display:system-ui,-apple-system,"Segoe UI",sans-serif;--mj-text:system-ui,-apple-system,"Segoe UI",sans-serif;--mj-mono:ui-monospace,Menlo,monospace;--mj-ar:Tahoma,"Noto Sans Arabic",sans-serif;';
+	}
+	return ':root{' . $css . '}';
+}
+
+/**
+ * Body classes for the grain and the motion level.
+ *
+ * @param string[] $classes Classes.
+ * @return string[]
+ */
+function yf_mj_design_body( $classes ) {
+	if ( yf_mj_active() ) {
+		if ( ! yf_on( 'mj.grain' ) ) {
+			$classes[] = 'mj-no-grain';
+		}
+		$classes[] = 'mj-motion-' . sanitize_html_class( (string) yf_opt( 'mj.motion', 'full' ) );
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'yf_mj_design_body' );
 
 /**
  * Builders (Yalla Editor, Elementor) draw Majorelle sections in their
@@ -93,11 +148,17 @@ function yf_mj_section_styles() {
 	if ( ! wp_style_is( 'yf-mj-base', 'enqueued' ) && ! wp_style_is( 'yf-mj-base', 'done' ) ) {
 		wp_enqueue_style( 'yf-mj-base', yf_mj_asset( 'css/mj-base.css' ), array( 'yf-layout' ), yf_mj_ver( 'css/mj-base.css' ) );
 	}
+	if ( ! wp_style_is( 'yf-mj-stage', 'enqueued' ) && ! wp_style_is( 'yf-mj-stage', 'done' ) ) {
+		wp_enqueue_style( 'yf-mj-stage', yf_mj_asset( 'css/mj-stage.css' ), array( 'yf-mj-base' ), yf_mj_ver( 'css/mj-stage.css' ) );
+	}
 	if ( ! wp_style_is( 'yf-mj-sections', 'enqueued' ) && ! wp_style_is( 'yf-mj-sections', 'done' ) ) {
 		wp_enqueue_style( 'yf-mj-sections', yf_mj_asset( 'css/mj-sections.css' ), array( 'yf-mj-base' ), yf_mj_ver( 'css/mj-sections.css' ) );
 	}
 	if ( ! wp_script_is( 'yf-mj', 'enqueued' ) && ! wp_script_is( 'yf-mj', 'done' ) && wp_script_is( 'yf-theme', 'registered' ) ) {
 		wp_enqueue_script( 'yf-mj', yf_mj_asset( 'js/majorelle.js' ), array( 'yf-theme' ), yf_mj_ver( 'js/majorelle.js' ), true );
+	}
+	if ( ! wp_script_is( 'yf-mj-stage', 'enqueued' ) && ! wp_script_is( 'yf-mj-stage', 'done' ) && wp_script_is( 'yf-theme', 'registered' ) ) {
+		wp_enqueue_script( 'yf-mj-stage', yf_mj_asset( 'js/mj-stage.js' ), array( 'yf-mj' ), yf_mj_ver( 'js/mj-stage.js' ), true );
 	}
 }
 
@@ -149,6 +210,25 @@ function yf_mj_js_strings() {
 					'left'  => __( 'Same-day · %s left', 'yalla-flora' ),
 					'next'  => __( 'Next-day delivery', 'yalla-flora' ),
 					'later' => __( 'Order now for a later day', 'yalla-flora' ),
+					'turn'  => __( 'Drag to turn', 'yalla-flora' ),
+					'add'   => __( 'Add', 'yalla-flora' ),
+					'open'  => __( 'Open', 'yalla-flora' ),
+					/* translators: %s: product name */
+					'save'  => __( 'Save %s to your wishlist', 'yalla-flora' ),
+					/* translators: %s: product name */
+					'addTo' => __( 'Add %s to your basket', 'yalla-flora' ),
+					/* translators: %s: product name */
+					'choose' => __( 'Choose a size of %s', 'yalla-flora' ),
+					/* translators: 1: products shown, 2: products matching */
+					'showing' => __( 'Showing %1$s of %2$s', 'yalla-flora' ),
+					/* translators: 1: shown, 2: total, 3: left */
+					'moreNote' => __( '%1$d of %2$d · %3$d more · loads by itself as you scroll', 'yalla-flora' ),
+					/* translators: %s: gift name */
+					'giftOn' => __( '%s is on us with this order.', 'yalla-flora' ),
+					/* translators: 1: amount left, 2: gift name */
+					'giftLeft' => __( 'Add %1$s more and %2$s is on us.', 'yalla-flora' ),
+					'home'  => home_url( '/' ),
+					'store' => rest_url( 'wc/store/v1/' ),
 				)
 			) . ';',
 			'before'

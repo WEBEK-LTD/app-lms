@@ -16,13 +16,6 @@
 .mj-tone--blush .mj-obj,.mj-tone--blush .mj-card__media{background:rgba(255,255,255,.6)}
 
 /* Section head: title at the start, lead and tools at the end */
-.mj-head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px clamp(32px,6vw,120px);align-items:end;margin-block-end:clamp(40px,4.5vw,76px)}
-.mj-head__aside{display:grid;gap:22px;justify-items:start}
-.mj-head__aside:empty{display:none}
-.mj-head:not(:has(.mj-head__aside)){grid-template-columns:minmax(0,1fr)}
-.mj-head__title{max-inline-size:14ch}
-.mj-h3.mj-head__title{max-inline-size:22ch}
-@media (max-width:900px){.mj-head{grid-template-columns:1fr}.mj-head__title{max-inline-size:none}}
 
 /* ── Hero ─────────────────────────────────────────────────────────── */
 .mj-s--hero{padding-block:0}

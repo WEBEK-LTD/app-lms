@@ -29,7 +29,9 @@ function yf_mj_t( $v ) {
  * @return string
  */
 function yf_mj_title( $v, $cls = 'mj-em' ) {
-	return yf_accent( yf_mj_t( $v ), $cls );
+	// Punctuation right after the hairline part stays with it ("{send}?" → "{send?}").
+	$t = preg_replace( '/\}([.,!?؟…:;]+)/u', '$1}', yf_mj_t( $v ) );
+	return yf_accent( $t, $cls );
 }
 
 /**

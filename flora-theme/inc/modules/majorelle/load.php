@@ -42,10 +42,14 @@ require YF_MJ_DIR . 'core.php';
 require YF_MJ_DIR . 'links.php';
 require YF_MJ_DIR . 'assets.php';
 require YF_MJ_DIR . 'menus.php';
+require YF_MJ_DIR . 'stage.php';
+require YF_MJ_DIR . 'home.php';
 require YF_MJ_DIR . 'sections.php';
+require YF_MJ_DIR . 'rest.php';
 require YF_MJ_DIR . 'shop.php';
 require YF_MJ_DIR . 'forms.php';
 
 if ( is_admin() ) {
+	require YF_MJ_DIR . 'admin.php';
 	require YF_MJ_DIR . 'demo.php';
 }

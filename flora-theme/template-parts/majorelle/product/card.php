@@ -1,13 +1,15 @@
 <?php
 /**
- * Majorelle product card: the photograph set on paper like an object in a
- * catalogue raisonné (white grounds disappear into the paper, black ones
- * sit on ink), the second photograph on hover, its category in small caps,
- * the name in the display serif and the price. Quick add slides in on
- * hover; on touch screens it is a small round button.
+ * Majorelle product card (LIGHT-STAGE §6.9): a tile tinted with the colour
+ * read from the product's photo, its catalogue number, the cut-out standing
+ * in it (or the photo in a rounded window), a bud-heart to save it, the
+ * name, a mono line (stems and price per stem, or its kinds), the price
+ * and a round add button. On hover a glass panel offers a quick add with
+ * the add-ons of Marketing › Gifts.
  *
  * Same arguments and data attributes as the shop module's card, so quick
- * add, quick view and the wishlist keep working.
+ * add, quick view and the wishlist keep working. The REST catalogue builds
+ * the same markup from yf_mj_card_json() (assets/majorelle/js/mj-stage.js).
  *
  * @package YallaFlora
  */
@@ -18,145 +20,53 @@ $p = isset( $args['product'] ) ? $args['product'] : null;
 if ( ! $p instanceof WC_Product ) {
 	return;
 }
-$pid     = $p->get_id();
-$name    = $p->get_name();
-$url     = $p->get_permalink();
+$d = yf_mj_pdata( $p );
+if ( ! $d ) {
+	return;
+}
 $lazy    = ! empty( $args['lazy'] );
-$heading = in_array( $args['heading'] ?? 'h3', array( 'h2', 'h3', 'h4', 'p' ), true ) ? $args['heading'] : 'h3';
+$heading = $args['heading'] ?? 'h3';
+$heading = in_array( $heading, array( 'h2', 'h3', 'h4', 'p' ), true ) ? $heading : 'h3';
 $catalog = function_exists( 'yf_shop_catalog_mode' ) && yf_shop_catalog_mode();
-$sizes   = 'lg' === ( $args['size'] ?? 'md' ) ? '(min-width: 960px) 40vw, 90vw' : '(min-width: 1200px) 22vw, (min-width: 760px) 30vw, 48vw';
-
-$img_id = (int) $p->get_image_id();
-$alt_id = 0;
-$gal    = $p->get_gallery_image_ids();
-if ( yf_opt( 'shop.card_second', true ) && $gal ) {
-	$alt_id = (int) reset( $gal );
-}
-foreach ( array( $img_id, $alt_id ) as $aid ) {
-	if ( $aid && '' === (string) get_post_meta( $aid, '_yf_mj_tone', true ) ) {
-		yf_mj_image_tone( $aid );
-	}
-}
-$attr = array(
-	'class'    => 'mj-card__img',
-	'alt'      => $name,
-	'loading'  => $lazy ? 'lazy' : 'eager',
-	'decoding' => 'async',
-	'sizes'    => $sizes,
-);
-$img  = $img_id ? wp_get_attachment_image( $img_id, 'yf-card', false, $attr ) : wc_placeholder_img( 'yf-card', $attr );
-$alt  = $alt_id ? wp_get_attachment_image(
-	$alt_id,
-	'yf-card',
-	false,
-	array_merge(
-		$attr,
-		array(
-			'class'   => 'mj-card__img mj-card__img--alt',
-			'alt'     => '',
-			'loading' => 'lazy',
-		)
-	)
-) : '';
-
-$ribbons = function_exists( 'yf_shop_ribbons' ) ? yf_shop_ribbons( $p ) : array();
-$today   = ! $catalog && function_exists( 'yf_shop_same_day' ) && yf_shop_same_day( $p );
 $wish    = yf_opt( 'shop.wishlist', true ) && yf_opt( 'shop.card_wishlist', true );
-$wish_on = $wish && function_exists( 'yf_wishlist_has' ) && yf_wishlist_has( $pid );
+$wish_on = $wish && function_exists( 'yf_wishlist_has' ) && yf_wishlist_has( $d['id'] );
 $stock   = $p->is_in_stock();
-
-// The first category that says what the object is (not a promotion list).
-$cat  = '';
-$skip = array( 'best-sellers', 'same-day-delivery', 'all-products', 'seasonal-gifts', 'uncategorized' );
-foreach ( wc_get_product_terms( $pid, 'product_cat', array( 'orderby' => 'parent' ) ) as $t ) {
-	if ( ! in_array( $t->slug, $skip, true ) ) {
-		$cat = $t->name;
-		break;
-	}
-}
-
-$add = '';
-if ( ! empty( $args['show_quick_add'] ) && ! $catalog && $stock && $p->is_purchasable() ) {
-	$plus = '<svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><path d="M7 0v14M0 7h14" stroke="currentColor" stroke-width="1.2"/></svg>';
-	if ( $p->is_type( 'simple' ) ) {
-		/* translators: %s: product name */
-		$add = '<a class="mj-card__add yf-card__add" href="' . esc_url( $p->add_to_cart_url() ) . '" rel="nofollow" data-yf-add="' . (int) $pid . '" aria-label="' . esc_attr( sprintf( __( 'Add %s to your basket', 'yalla-flora' ), $name ) ) . '">' . $plus . '<span>' . esc_html__( 'Add to basket', 'yalla-flora' ) . '</span></a>';
-	} elseif ( $p->is_type( 'variable' ) ) {
-		/* translators: %s: product name */
-		$add = '<a class="mj-card__add yf-card__add" href="' . esc_url( $url ) . '" data-yf-quick="' . (int) $pid . '" aria-haspopup="dialog" aria-label="' . esc_attr( sprintf( __( 'Choose a size of %s', 'yalla-flora' ), $name ) ) . '">' . $plus . '<span>' . esc_html__( 'Choose a size', 'yalla-flora' ) . '</span></a>';
-	}
-}
-
+$badge   = yf_mj_card_badge( $d, $p );
+$meta    = yf_mj_card_meta( $d );
+$extras  = $catalog || ! $d['simple'] ? array() : yf_mj_card_extras();
 $classes = array( 'mj-card', 'yf-card' );
 if ( ! $stock ) {
 	$classes[] = 'is-oos';
 }
-if ( $alt ) {
-	$classes[] = 'has-alt';
-}
 ?>
-<article class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>" data-product-id="<?php echo (int) $pid; ?>">
-	<div class="mj-card__media">
-		<a class="mj-card__photo" href="<?php echo esc_url( $url ); ?>" tabindex="-1" aria-hidden="true">
-			<?php
-			echo $img; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image().
-			echo $alt; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image().
-			?>
-		</a>
-		<?php
-		// One quiet label (two at most): a sale first, "New" only when nothing else is said.
-		ob_start();
-		do_action( 'yf_product_card_badges', $p );
-		$extra = trim( (string) ob_get_clean() );
-		$marks = array();
-		if ( '' !== $extra && preg_match_all( '#<span class="yf-ribbon[^"]*".*?</span>#s', $extra, $mm ) ) {
-			foreach ( $mm[0] as $span ) {
-				$marks[ false !== strpos( $span, 'yf-ribbon--sale' ) || false !== strpos( $span, 'flash' ) ? 0 : 3 ][] = $span;
-			}
-		}
-		foreach ( $ribbons as $r ) {
-			$rank             = array(
-				'oos'    => 0,
-				'sale'   => 1,
-				'best'   => 2,
-				'season' => 2,
-				'gift'   => 4,
-				'new'    => 5,
-			);
-			$marks[ $rank[ $r[0] ] ?? 4 ][] = '<span class="yf-ribbon yf-ribbon--' . esc_attr( $r[0] ) . '">' . esc_html( $r[1] ) . '</span>';
-		}
-		ksort( $marks );
-		$marks = array_slice( array_merge( ...array_values( $marks ? $marks : array( array() ) ) ), 0, 2 );
-		if ( count( $marks ) > 1 && false !== strpos( $marks[1], 'yf-ribbon--new' ) ) {
-			array_pop( $marks );
-		}
-		?>
-		<?php if ( $marks ) : ?>
-			<div class="mj-card__badges yf-card__badges"><?php echo implode( '', $marks ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above or by the modules. ?></div>
-		<?php endif; ?>
-		<?php if ( $wish ) : ?>
-			<button type="button" class="mj-card__wish yf-wish yf-card__wish" data-yf-wish="<?php echo (int) $pid; ?>" aria-pressed="<?php echo $wish_on ? 'true' : 'false'; ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: product name */ __( 'Save %s to your wishlist', 'yalla-flora' ), $name ) ); ?>">
-				<?php
-				yf_e_icon( 'heart', 20, 'yf-wish__off' );
-				yf_e_icon( 'heart-fill', 20, 'yf-wish__on' );
-				?>
-			</button>
-		<?php endif; ?>
-		<?php if ( $today ) : ?>
-			<span class="mj-card__today"><?php esc_html_e( 'Delivered today', 'yalla-flora' ); ?></span>
-		<?php endif; ?>
-		<?php echo $add; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
+<article class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>" data-product-id="<?php echo (int) $d['id']; ?>" style="<?php echo esc_attr( yf_mj_tint( $d['rgb'] ) ); ?>">
+	<p class="mj-card__no mj-mono">No. <span class="mj-num"><?php echo esc_html( $d['no'] ); ?></span></p>
+	<?php if ( $badge ) : ?>
+		<p class="mj-card__badge mj-mono<?php echo 'sale' === $badge[0] ? ' is-sale' : ''; ?>"><?php echo esc_html( $badge[1] ); ?></p>
+	<?php endif; ?>
+	<?php if ( $wish ) : ?>
+		<button type="button" class="mj-card__wish yf-wish yf-card__wish" data-yf-wish="<?php echo (int) $d['id']; ?>" aria-pressed="<?php echo $wish_on ? 'true' : 'false'; ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: product name */ __( 'Save %s to your wishlist', 'yalla-flora' ), $d['name'] ) ); ?>">
+			<?php echo yf_mj_bud(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
+		</button>
+	<?php endif; ?>
+	<a class="mj-card__obj" href="<?php echo esc_url( $d['link'] ); ?>" tabindex="-1" aria-hidden="true"><?php echo yf_mj_obj( $d, 'mj-card__img', array( 'alt' => '', 'sizes' => '(min-width: 1200px) 300px, (min-width: 760px) 30vw, 46vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></a>
+	<<?php echo $heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- whitelisted. ?> class="mj-card__title"><a href="<?php echo esc_url( $d['link'] ); ?>"><?php echo esc_html( $d['name'] ); ?></a></<?php echo $heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+	<?php if ( '' !== $meta ) : ?>
+		<p class="mj-card__meta mj-mono"><?php echo esc_html( $meta ); ?></p>
+	<?php endif; ?>
+	<div class="mj-card__foot">
+		<p class="mj-card__price mj-num"><?php echo '' !== $d['was'] ? '<s>' . esc_html( $d['was'] ) . '</s> ' : ''; ?><span><?php echo esc_html( $d['price'] ); ?></span></p>
+		<?php echo $catalog || ! $stock ? '' : yf_mj_add( $d, 'mj-round mj-card__add yf-card__add' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 	</div>
-	<div class="mj-card__body">
-		<?php if ( '' !== $cat ) : ?>
-			<p class="mj-card__cat"><?php echo esc_html( $cat ); ?></p>
-		<?php endif; ?>
-		<<?php echo esc_html( $heading ); ?> class="mj-card__title"><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $name ); ?></a></<?php echo esc_html( $heading ); ?>>
-		<div class="mj-card__foot">
-			<?php if ( ! $catalog ) : ?>
-				<span class="yf-price mj-price"><?php echo wp_kses_post( function_exists( 'yf_shop_price_html' ) ? yf_shop_price_html( $p ) : $p->get_price_html() ); ?></span>
-			<?php endif; ?>
+	<?php if ( $extras ) : ?>
+		<div class="mj-quick mj-glass" data-mj-quick>
+			<p class="mj-mono mj-quick__k"><?php esc_html_e( 'Quick add · with a little extra', 'yalla-flora' ); ?></p>
+			<div class="mj-quick__chips">
+				<?php foreach ( $extras as $x ) : ?>
+					<button type="button" class="mj-quick__chip" aria-pressed="false" data-mj-extra="<?php echo (int) $x['id']; ?>" data-price="<?php echo esc_attr( (string) $x['now'] ); ?>"><?php echo esc_html( $x['short'] ); ?> <span class="mj-num">+<?php echo esc_html( $x['price'] ); ?></span></button>
+				<?php endforeach; ?>
+			</div>
+			<button type="button" class="mj-btn mj-btn--rose mj-btn--block mj-quick__go" data-mj-quick-add="<?php echo (int) $d['id']; ?>" data-base="<?php echo esc_attr( (string) $d['now'] ); ?>"><span><?php esc_html_e( 'Add to basket', 'yalla-flora' ); ?></span><span class="mj-num" data-mj-quick-total><?php echo esc_html( $d['price'] ); ?></span></button>
 		</div>
-		<?php do_action( 'yf_product_card_after_price', $p ); ?>
-	</div>
+	<?php endif; ?>
 </article>

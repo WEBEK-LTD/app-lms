@@ -167,6 +167,33 @@ images, sections, menus, shop helpers, contact form, demo importer),
 woocommerce), `assets/majorelle/` (fonts with their OFL licences, CSS per page
 type, one script). Screens: `docs/screens/majorelle/` (not in the zip).
 
+## The Light Stage home page (code)
+
+The front page of the Majorelle template is not a content file: it is the
+list of Flora Admin › Pages › **Majorelle home** (setting `mj.home`, order
+and visibility), drawn by `inc/modules/majorelle/home.php`. Each item is a
+section type that any page can also use (`_yf_mj_sections`, the Yalla
+Editor and Elementor widgets `flora-mj-<type>`):
+
+| Type | What it shows | Data (never typed) |
+|---|---|---|
+| `stage` | giant word, cut-out on a lit floor, petals, round slider, glass card | Design › Majorelle › Hero slides, else featured, else best sellers |
+| `bento` | category tiles with outline counts, then a moving line | categories: published count, lowest price, best products |
+| `flash` | ticker, flip countdown, swipeable deck, seal, offer tiles | Marketing › Flash sales (hidden when none runs), Gifts, Offers |
+| `ring` | every product on a 3D ring | all published products |
+| `ranks` | the ten most sent, ▲/▼ moves, week / month / all time | paid orders; else the Best sellers category, no moves |
+| `scene` | one product with its facts drawn around it | stems from the name, price per stem, Delivery promise, photo colours |
+| `spectrum` | one light per product, the lens | `_yf_rgb` of each product |
+| `catalogue` | every product, filters without reload, three views | REST `yf-mj/v1/catalogue` |
+| `addons` | the curved shelf and the free-gift meter | Design › Majorelle › Gift add-ons category; Marketing › Gifts |
+| `panels` | occasions as tilted panels | occasion tags and their counts |
+| `page` | the front page's own text sections | `_yf_mj_sections` (story, promises, questions…) |
+
+Kickers, titles and intros come from Pages › **Majorelle texts** in each
+language, else from the theme's words; `%count%`, `%cats%` and `%addons%`
+are replaced by live numbers. A section's own fields (a content file or a
+builder widget) win over both.
+
 ## Adding a template
 
 A template is a set of files that replace Atelier's, chosen in Flora Admin ›

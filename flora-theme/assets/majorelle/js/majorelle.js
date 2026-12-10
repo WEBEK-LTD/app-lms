@@ -760,7 +760,7 @@
 		drag();
 		marqueeSpeed();
 		magnet();
-		flight();
+		// The flight to the basket is mj-stage.js (an arc into the visible basket).
 		transitions();
 		reveals();
 		narrative();

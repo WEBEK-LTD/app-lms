@@ -11496,3 +11496,679 @@ msgstr "Ouverture de page : photo pleine, partagée, scène ou minimale."
 
 msgid "Categories as stage tiles or a rail."
 msgstr "Catégories en tuiles sur scène ou en rail."
+
+msgid "%1$d of %2$d · %3$d more · loads by itself as you scroll"
+msgstr "%1$d sur %2$d · encore %3$d · se charge seul en défilant"
+
+msgid "%cats% collections · %count% gifts"
+msgstr "%cats% collections · %count% cadeaux"
+
+msgid "%count% gifts, tied by hand. Turn one, read it stem by stem, and send it today."
+msgstr "%count% cadeaux, composés à la main. Faites-en tourner un, lisez-le tige par tige, et envoyez-le aujourd’hui."
+
+msgid "%s is on us with this order."
+msgstr "%s vous est offert avec cette commande."
+
+msgid "A band with a title, a line and buttons."
+msgstr "Un bandeau avec un titre, une ligne et des boutons."
+
+msgid "A category"
+msgstr "Une catégorie"
+
+msgid "A long text with an optional table of contents."
+msgstr "Un long texte avec une table des matières facultative."
+
+msgid "A moving line of occasions with photographs."
+msgstr "Une ligne d’occasions qui défile, avec photos."
+
+msgid "A pearl-and-blush stage lit from above. Leave a colour empty for the approved one."
+msgstr "Une scène nacre et rose éclairée d’en haut. Laissez une couleur vide pour garder celle approuvée."
+
+msgid "A policy with its table of contents and date."
+msgstr "Une politique avec sa table des matières et sa date."
+
+msgid "A short quotation beside a photograph."
+msgstr "Une courte citation à côté d’une photo."
+
+msgid "A table of prices, times or areas."
+msgstr "Un tableau de prix, d’horaires ou de zones."
+
+msgid "Add %1$s more and %2$s is on us."
+msgstr "Encore %1$s et %2$s vous est offert."
+
+msgid "Add a slide"
+msgstr "Ajouter une diapositive"
+
+msgid "Add to basket · %s"
+msgstr "Ajouter au panier · %s"
+
+msgid "Added by itself to any order over %s."
+msgstr "Ajouté de lui-même à toute commande de plus de %s."
+
+msgid "Added by itself to your order."
+msgstr "Ajouté de lui-même à votre commande."
+
+msgid "All %count% gifts. {Every single one.}"
+msgstr "Les %count% cadeaux. {Tous, sans exception.}"
+
+msgid "All products"
+msgstr "Tous les produits"
+
+msgid "All time"
+msgstr "Depuis toujours"
+
+msgid "Anchor (for links to #anchor)"
+msgstr "Ancre (pour les liens vers #ancre)"
+
+msgid "Arched tiles"
+msgstr "Tuiles"
+
+msgid "Areas, prices and times from the delivery settings."
+msgstr "Zones, prix et délais des réglages de livraison."
+
+msgid "Arrives"
+msgstr "Arrive"
+
+msgid "Badges, the clock, active states, sales. Default #E3245C."
+msgstr "Badges, horloge, états actifs, soldes. Par défaut #E3245C."
+
+msgid "Baskets"
+msgstr "Paniers"
+
+msgid "Behind the hero and the scenes. Default #FFE3EA."
+msgstr "Derrière l’ouverture et les scènes. Par défaut #FFE3EA."
+
+msgid "Best sellers · 10 gifts"
+msgstr "Meilleures ventes · 10 cadeaux"
+
+msgid "Blues"
+msgstr "Bleus"
+
+msgid "Bone paper"
+msgstr "Papier os"
+
+msgid "Bouquets on the stage"
+msgstr "Bouquets sur la scène"
+
+msgid "By"
+msgstr "Par"
+
+msgid "Cake"
+msgstr "Gâteau"
+
+msgid "Calm"
+msgstr "Calme"
+
+msgid "Calm keeps reveals and hovers and drops parallax, flights and the liquid slides. Visitors who ask their device for less motion always get the still version."
+msgstr "Calme garde les apparitions et survols, sans parallaxe, envols ni transition liquide. Les visiteurs qui demandent moins de mouvement à leur appareil voient toujours la version fixe."
+
+msgid "Category slugs, separated by commas"
+msgstr "Identifiants de catégories, séparés par des virgules"
+
+msgid "Channels, hours, map and the contact form."
+msgstr "Canaux, horaires, plan et formulaire de contact."
+
+msgid "Colours read from the photo"
+msgstr "Couleurs lues sur la photo"
+
+msgid "Deep ink"
+msgstr "Encre profonde"
+
+msgid "Default"
+msgstr "Par défaut"
+
+msgid "Default #FBF7F3 (pearl)."
+msgstr "Par défaut #FBF7F3 (nacre)."
+
+msgid "Drag"
+msgstr "Glisser"
+
+msgid "Drag to turn"
+msgstr "Glisser pour tourner"
+
+msgid "Each light is one bouquet, its colour read from its own photo. Move the lens: it magnifies and names the colour. Tap to see those bouquets."
+msgstr "Chaque lumière est un bouquet, sa couleur lue sur sa propre photo. Déplacez la loupe : elle agrandit et nomme la couleur. Touchez pour voir ces bouquets."
+
+msgid "Editorial"
+msgstr "Éditorial"
+
+msgid "Empty: the best seller of the week."
+msgstr "Vide : la meilleure vente de la semaine."
+
+msgid "Empty: your featured products (else the best sellers)."
+msgstr "Vide : vos produits mis en avant (sinon les meilleures ventes)."
+
+msgid "Ends %s"
+msgstr "Fin %s"
+
+msgid "Every bouquet stands on a turning ring. Drag to spin it, tap one to bring it forward: its price and stems lift into view."
+msgstr "Chaque bouquet se tient sur un anneau qui tourne. Glissez pour le faire tourner, touchez-en un pour l’avancer : son prix et ses tiges apparaissent."
+
+msgid "Every detail, {measured.}"
+msgstr "Chaque détail, {mesuré.}"
+
+msgid "Every kind of gift as a lit tile with its real count and lowest price, then a moving line of the others."
+msgstr "Chaque sorte de cadeau en tuile éclairée avec son vrai nombre et son prix le plus bas, puis une ligne défilante des autres."
+
+msgid "Every kind of gift as a lit tile with its real count and lowest price."
+msgstr "Chaque sorte de cadeau en tuile éclairée avec son vrai nombre et son prix le plus bas."
+
+msgid "Every kind of gift, {one tap away.}"
+msgstr "Chaque sorte de cadeau, {à portée de doigt.}"
+
+msgid "Every product on a turning 3D ring."
+msgstr "Tous les produits sur un anneau 3D qui tourne."
+
+msgid "Every product with filters that work without reloading."
+msgstr "Tous les produits, avec des filtres sans rechargement."
+
+msgid "Every product. Use the arrow keys to turn."
+msgstr "Tous les produits. Utilisez les flèches pour tourner."
+
+msgid "Flowers"
+msgstr "Fleurs"
+
+msgid "Full photograph"
+msgstr "Photo pleine page"
+
+msgid "Giant word (optional)"
+msgstr "Mot géant (facultatif)"
+
+msgid "Gift add-ons"
+msgstr "Petits extras"
+
+msgid "Gift add-ons category"
+msgstr "Catégorie des petits extras"
+
+msgid "Gift add-ons · %addons%"
+msgstr "Petits extras · %addons%"
+
+msgid "Glass blur"
+msgstr "Flou du verre"
+
+msgid "Glow"
+msgstr "Halo"
+
+msgid "Greens"
+msgstr "Verts"
+
+msgid "Hand-tied every morning, {delivered by hand.}"
+msgstr "Composés chaque matin, {livrés en main propre.}"
+
+msgid "Hero slides"
+msgstr "Diapositives d’ouverture"
+
+msgid "Hero stage"
+msgstr "Scène d’ouverture"
+
+msgid "Home page products"
+msgstr "Produits de l’accueil"
+
+msgid "Icon (Material Symbols name)"
+msgstr "Icône (nom Material Symbols)"
+
+msgid "Index list (photo follows the pointer)"
+msgstr "Liste index (la photo suit le pointeur)"
+
+msgid "Items"
+msgstr "Éléments"
+
+msgid "Ivory"
+msgstr "Ivoire"
+
+msgid "Kicker"
+msgstr "Surtitre"
+
+msgid "Last updated (YYYY-MM-DD)"
+msgstr "Dernière mise à jour (AAAA-MM-JJ)"
+
+msgid "Leave a field empty for the theme’s words. Put the second line in {braces}: it is set in the hairline weight. %count% is the number of products, %cats% of collections, %addons% of add-ons."
+msgstr "Laissez un champ vide pour les mots du thème. Mettez la seconde ligne entre {accolades} : elle s’écrit en graisse fine. %count% est le nombre de produits, %cats% de collections, %addons% d’extras."
+
+msgid "Ledger"
+msgstr "Registre"
+
+msgid "Lilies"
+msgstr "Lys"
+
+msgid "List (photo follows the pointer)"
+msgstr "Liste (la photo suit le pointeur)"
+
+msgid "Little extras on a curved shelf, with the free-gift meter."
+msgstr "Petits extras sur une étagère courbe, avec la jauge du cadeau offert."
+
+msgid "Majorelle"
+msgstr "Majorelle"
+
+msgid "Majorelle blue"
+msgstr "Bleu Majorelle"
+
+msgid "Majorelle call to action"
+msgstr "Majorelle appel à l’action"
+
+msgid "Majorelle cards"
+msgstr "Majorelle cartes"
+
+msgid "Majorelle categories"
+msgstr "Majorelle catégories"
+
+msgid "Majorelle contact"
+msgstr "Majorelle contact"
+
+msgid "Majorelle delivery areas"
+msgstr "Majorelle zones de livraison"
+
+msgid "Majorelle demo — every product and photograph"
+msgstr "Démo Majorelle — tous les produits et photos"
+
+msgid "Majorelle demo — everything (every product, every page)"
+msgstr "Démo Majorelle — tout (chaque produit, chaque page)"
+
+msgid "Majorelle demo — pages, journal, menus and settings"
+msgstr "Démo Majorelle — pages, journal, menus et réglages"
+
+msgid "Majorelle gallery"
+msgstr "Majorelle galerie"
+
+msgid "Majorelle hero"
+msgstr "Majorelle ouverture"
+
+msgid "Majorelle home"
+msgstr "Accueil Majorelle"
+
+msgid "Majorelle home page"
+msgstr "Page d’accueil Majorelle"
+
+msgid "Majorelle is not your template now (Design › Template): this order is kept for when it is."
+msgstr "Majorelle n’est pas votre modèle actuel (Design › Modèle) : cet ordre est gardé pour quand il le sera."
+
+msgid "Majorelle journal"
+msgstr "Majorelle journal"
+
+msgid "Majorelle legal text"
+msgstr "Majorelle texte légal"
+
+msgid "Majorelle letter"
+msgstr "Majorelle lettre"
+
+msgid "Majorelle occasions"
+msgstr "Majorelle occasions"
+
+msgid "Majorelle products"
+msgstr "Majorelle produits"
+
+msgid "Majorelle promises"
+msgstr "Majorelle promesses"
+
+msgid "Majorelle questions"
+msgstr "Majorelle questions"
+
+msgid "Majorelle quote"
+msgstr "Majorelle citation"
+
+msgid "Majorelle steps"
+msgstr "Majorelle étapes"
+
+msgid "Majorelle story"
+msgstr "Majorelle récit"
+
+msgid "Majorelle table"
+msgstr "Majorelle tableau"
+
+msgid "Majorelle text"
+msgstr "Majorelle texte"
+
+msgid "Majorelle texts"
+msgstr "Textes Majorelle"
+
+msgid "Make it {a little sweeter.}"
+msgstr "Rendez-le {un peu plus doux.}"
+
+msgid "Min"
+msgstr "Min"
+
+msgid "More collections"
+msgstr "Plus de collections"
+
+msgid "Mosaic"
+msgstr "Mosaïque"
+
+msgid "Motion"
+msgstr "Mouvement"
+
+msgid "Moving line"
+msgstr "Ligne défilante"
+
+msgid "Neutrals"
+msgstr "Neutres"
+
+msgid "Note under the table"
+msgstr "Note sous le tableau"
+
+msgid "Nothing matches these filters. Try fewer."
+msgstr "Rien ne correspond à ces filtres. Essayez-en moins."
+
+msgid "Number %d"
+msgstr "Numéro %d"
+
+msgid "Numbered steps."
+msgstr "Étapes numérotées."
+
+msgid "Occasions as tilted panels with their counts."
+msgstr "Les occasions en panneaux inclinés avec leur nombre."
+
+msgid "Off: the device’s own fonts, nothing to download."
+msgstr "Désactivé : les polices de l’appareil, rien à télécharger."
+
+msgid "Offer of the week"
+msgstr "Offre de la semaine"
+
+msgid "On the product page the bouquet sits in a scene of its own. Its facts orbit around it and draw themselves in as you scroll."
+msgstr "Sur la page produit, le bouquet a sa propre scène. Ses détails gravitent autour et se dessinent pendant que vous défilez."
+
+msgid "One bouquet in a scene of its own with its facts drawn around it."
+msgstr "Un bouquet dans sa propre scène, ses détails dessinés autour."
+
+msgid "One bouquet with its facts drawn around it."
+msgstr "Un bouquet avec ses détails dessinés autour."
+
+msgid "One light per product in its real colour."
+msgstr "Une lumière par produit, dans sa vraie couleur."
+
+msgid "One light per product in the colour read from its photo."
+msgstr "Une lumière par produit, de la couleur lue sur sa photo."
+
+msgid "Oranges"
+msgstr "Oranges"
+
+msgid "Orchids"
+msgstr "Orchidées"
+
+msgid "Page background"
+msgstr "Fond de page"
+
+msgid "Peonies"
+msgstr "Pivoines"
+
+msgid "Per stem"
+msgstr "Par tige"
+
+msgid "Period"
+msgstr "Période"
+
+msgid "Photograph on the other side"
+msgstr "Photo de l’autre côté"
+
+msgid "Photographs in a mosaic or a rail."
+msgstr "Photos en mosaïque ou en rail."
+
+msgid "Photographs with a title and a line, linked."
+msgstr "Photos avec un titre et une ligne, en lien."
+
+msgid "Pinks"
+msgstr "Roses"
+
+msgid "Plants"
+msgstr "Plantes"
+
+msgid "Price, high to low"
+msgstr "Prix décroissant"
+
+msgid "Price, low to high"
+msgstr "Prix croissant"
+
+msgid "Prices drop by themselves when the sale starts and go back when it ends."
+msgstr "Les prix baissent d’eux-mêmes au début de la vente et reviennent à la fin."
+
+msgid "Product"
+msgstr "Produit"
+
+msgid "Product of the scene"
+msgstr "Produit de la scène"
+
+msgid "Product scene"
+msgstr "Scène produit"
+
+msgid "Products in a grid, a rail or an editorial layout."
+msgstr "Produits en grille, en rail ou en mise en page éditoriale."
+
+msgid "Progress to the free gift"
+msgstr "Progression vers le cadeau offert"
+
+msgid "Purples"
+msgstr "Violets"
+
+msgid "Put one word in {braces} for italics."
+msgstr "Mettez un mot entre {accolades} pour la graisse fine."
+
+msgid "Questions and answers (FAQPage schema)."
+msgstr "Questions et réponses (schéma FAQPage)."
+
+msgid "Quick add · with a little extra"
+msgstr "Ajout rapide · avec un petit extra"
+
+msgid "Quotation"
+msgstr "Citation"
+
+msgid "Rail"
+msgstr "Rail"
+
+msgid "Reds"
+msgstr "Rouges"
+
+msgid "Rose accent"
+msgstr "Accent rose"
+
+msgid "Roses"
+msgstr "Roses"
+
+msgid "Rows (one per line, cells separated by |; the first line is the header)"
+msgstr "Lignes (une par ligne, cellules séparées par | ; la première est l’en-tête)"
+
+msgid "Same-day"
+msgstr "Le jour même"
+
+msgid "Same-day available on %1$d · order before %2$s"
+msgstr "Le jour même possible sur %1$d · commandez avant %2$s"
+
+msgid "Scroll"
+msgstr "Défiler"
+
+msgid "Sec"
+msgstr "Sec"
+
+msgid "See the whole shop"
+msgstr "Voir toute la boutique"
+
+msgid "Send it {for a reason.}"
+msgstr "Offrez-le {pour une raison.}"
+
+msgid "Settings, delivery zones and the Majorelle template"
+msgstr "Réglages, zones de livraison et modèle Majorelle"
+
+msgid "Shop by colour"
+msgstr "Par couleur"
+
+msgid "Shop by colour, {lit from within.}"
+msgstr "Par couleur, {éclairés de l’intérieur.}"
+
+msgid "Short facts: delivery, card, freshness."
+msgstr "Faits courts : livraison, carte, fraîcheur."
+
+msgid "Show more gifts"
+msgstr "Plus de cadeaux"
+
+msgid "Showing %1$s of %2$s"
+msgstr "%1$s sur %2$s"
+
+msgid "Slideshow photographs"
+msgstr "Photos du diaporama"
+
+msgid "Small extras that ride along with any bouquet, in the same delivery. One tap and they fly into the basket."
+msgstr "De petits extras qui accompagnent n’importe quel bouquet, dans la même livraison. Une touche et ils s’envolent dans le panier."
+
+msgid "Sorry, you are not allowed to do that."
+msgstr "Désolé, vous n’avez pas le droit de faire cela."
+
+msgid "Sort · %s"
+msgstr "Tri · %s"
+
+msgid "Split"
+msgstr "Partagé"
+
+msgid "Stage: all products"
+msgstr "Scène : tous les produits"
+
+msgid "Stage: best sellers"
+msgstr "Scène : meilleures ventes"
+
+msgid "Stage: categories"
+msgstr "Scène : catégories"
+
+msgid "Stage: flash sale"
+msgstr "Scène : vente flash"
+
+msgid "Stage: gift add-ons"
+msgstr "Scène : petits extras"
+
+msgid "Stage: hero"
+msgstr "Scène : ouverture"
+
+msgid "Stage: occasions"
+msgstr "Scène : occasions"
+
+msgid "Stage: product scene"
+msgstr "Scène : scène produit"
+
+msgid "Stage: shop by colour"
+msgstr "Scène : par couleur"
+
+msgid "Stage: the ring"
+msgstr "Scène : l’anneau"
+
+msgid "Stems"
+msgstr "Tiges"
+
+msgid "Sticky narrative"
+msgstr "Récit épinglé"
+
+msgid "Sweet"
+msgstr "Douceurs"
+
+msgid "Swipe the deck"
+msgstr "Faites défiler le paquet"
+
+msgid "Table of contents"
+msgstr "Table des matières"
+
+msgid "Teddy"
+msgstr "Nounours"
+
+msgid "Text beside a framed photograph."
+msgstr "Texte à côté d’une photo encadrée."
+
+msgid "The full shop"
+msgstr "Toute la boutique"
+
+msgid "The giant word, the bouquet on its turning floor, petals, the round slider and the glass card."
+msgstr "Le mot géant, le bouquet sur son sol tournant, les pétales, le carrousel rond et la carte de verre."
+
+msgid "The home page of the Majorelle template, between the glass header and the footer. Drag to change the order (or use the arrows), switch off what you don’t want. The words of each section are in “Majorelle texts”."
+msgstr "La page d’accueil du modèle Majorelle, entre l’en-tête de verre et le pied de page. Glissez pour changer l’ordre (ou utilisez les flèches), désactivez ce que vous ne voulez pas. Les mots de chaque section sont dans « Textes Majorelle »."
+
+msgid "The latest posts."
+msgstr "Les derniers articles."
+
+msgid "The newsletter form."
+msgstr "Le formulaire de lettre d’information."
+
+msgid "The ring"
+msgstr "L’anneau"
+
+msgid "The running flash sale of Marketing with its countdown and a deck of its products; hidden when none runs."
+msgstr "La vente flash en cours (Marketing), avec son compte à rebours et un paquet de ses produits ; masquée s’il n’y en a pas."
+
+msgid "The running flash sale with its countdown; hidden when none runs."
+msgstr "La vente flash en cours avec son compte à rebours ; masquée s’il n’y en a pas."
+
+msgid "The stage"
+msgstr "La scène"
+
+msgid "The story, promises, questions and journal of your home page."
+msgstr "Le récit, les promesses, les questions et le journal de votre page d’accueil."
+
+msgid "The template’s fonts"
+msgstr "Les polices du modèle"
+
+msgid "The ten most sent, ranked from real orders."
+msgstr "Les dix plus envoyés, classés d’après les vraies commandes."
+
+msgid "The ten most sent, ranked from real orders: this week, this month, all time."
+msgstr "Les dix plus envoyés, classés d’après les vraies commandes : cette semaine, ce mois, depuis toujours."
+
+msgid "The ten most sent, {this week.}"
+msgstr "Les dix plus envoyés, {cette semaine.}"
+
+msgid "The whole shop, {on one stage.}"
+msgstr "Toute la boutique, {sur une seule scène.}"
+
+msgid "This month"
+msgstr "Ce mois"
+
+msgid "This page’s own sections"
+msgstr "Les sections propres à la page"
+
+msgid "Tulips"
+msgstr "Tulipes"
+
+msgid "Whites"
+msgstr "Blancs"
+
+msgid "Yellows"
+msgstr "Jaunes"
+
+msgid "carousel"
+msgstr "carrousel"
+
+msgid "deck"
+msgstr "paquet de cartes"
+
+msgid "demo/majorelle/pages/%s.php has no English title: skipped."
+msgstr "demo/majorelle/pages/%s.php n’a pas de titre anglais : ignoré."
+
+msgid "down %d places"
+msgstr "recule de %d places"
+
+msgid "slide"
+msgstr "diapositive"
+
+msgid "up %d places"
+msgstr "gagne %d places"
+
+msgid "— Choose a product —"
+msgstr "— Choisir un produit —"
+
+msgid "%1$d stem · %2$s / stem"
+msgid_plural "%1$d stems · %2$s / stem"
+msgstr[0] "%1$d tige · %2$s / tige"
+msgstr[1] "%1$d tiges · %2$s / tige"
+
+msgid "%1$s · %2$d bouquet"
+msgid_plural "%1$s · %2$d bouquets"
+msgstr[0] "%1$s · %2$d bouquet"
+msgstr[1] "%1$s · %2$d bouquets"
+
+msgid "%d gift"
+msgid_plural "%d gifts"
+msgstr[0] "%d cadeau"
+msgstr[1] "%d cadeaux"
+
+msgid "%d stem"
+msgid_plural "%d stems"
+msgstr[0] "%d tige"
+msgstr[1] "%d tiges"
+
+msgid "%s gift"
+msgid_plural "%s gifts"
+msgstr[0] "%s cadeau"
+msgstr[1] "%s cadeaux"

@@ -306,6 +306,64 @@ function yf_img_rgb( $product_id, $compute = true ) {
 }
 
 /**
+ * The colour family of a #rrggbb colour, for "shop by colour".
+ *
+ * @param string $hex Colour.
+ * @return string reds | pinks | oranges | yellows | greens | blues | purples | whites | neutrals, or ''.
+ */
+function yf_img_hue_group( $hex ) {
+	$hex = ltrim( (string) $hex, '#' );
+	if ( ! preg_match( '/^[0-9a-f]{6}$/i', $hex ) ) {
+		return '';
+	}
+	list( $h, $sat, $l ) = yf_img_hsl( hexdec( substr( $hex, 0, 2 ) ), hexdec( substr( $hex, 2, 2 ) ), hexdec( substr( $hex, 4, 2 ) ) );
+	if ( $l > 0.86 || ( $sat < 0.14 && $l > 0.62 ) ) {
+		return 'whites';
+	}
+	if ( $sat < 0.16 ) {
+		return 'neutrals';
+	}
+	if ( $h >= 345 || $h < 12 ) {
+		return $l > 0.62 ? 'pinks' : 'reds';
+	}
+	if ( $h >= 290 ) {
+		return 'pinks';
+	}
+	if ( $h < 42 ) {
+		return $l > 0.7 && $h < 25 ? 'pinks' : 'oranges';
+	}
+	if ( $h < 70 ) {
+		return 'yellows';
+	}
+	if ( $h < 170 ) {
+		return 'greens';
+	}
+	if ( $h < 255 ) {
+		return 'blues';
+	}
+	return 'purples';
+}
+
+/**
+ * The colour families with their names.
+ *
+ * @return array<string,string>
+ */
+function yf_img_hue_groups() {
+	return array(
+		'reds'     => __( 'Reds', 'yalla-flora' ),
+		'pinks'    => __( 'Pinks', 'yalla-flora' ),
+		'oranges'  => __( 'Oranges', 'yalla-flora' ),
+		'yellows'  => __( 'Yellows', 'yalla-flora' ),
+		'greens'   => __( 'Greens', 'yalla-flora' ),
+		'blues'    => __( 'Blues', 'yalla-flora' ),
+		'purples'  => __( 'Purples', 'yalla-flora' ),
+		'whites'   => __( 'Whites', 'yalla-flora' ),
+		'neutrals' => __( 'Neutrals', 'yalla-flora' ),
+	);
+}
+
+/**
  * Mixes a #rrggbb colour with white.
  *
  * @param string $hex Colour.
