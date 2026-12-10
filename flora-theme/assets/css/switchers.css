@@ -1,0 +1,55 @@
+/*
+ * Yalla Flora — language and currency switchers (modules i18n, currency).
+ * Quiet, typographic: small tracked caps in the header, a paper card for the
+ * dropdown, a pollen hairline under the current choice. Logical properties
+ * only (RTL), 44px tap targets, visible focus, motion off when reduced.
+ */
+.yf-switch{position:relative;display:inline-flex;align-items:center;font-family:var(--yf-font-body);font-size:var(--yf-fs-xs);line-height:1;color:inherit}
+.yf-switch .screen-reader-text{position:absolute!important;inline-size:1px;block-size:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+
+/* Shared option */
+.yf-switch__list{display:flex;align-items:center;gap:var(--yf-s3);margin:0;padding:0;list-style:none}
+.yf-switch__opt{display:inline-flex;align-items:center;gap:var(--yf-s2);min-block-size:44px;color:inherit;text-decoration:none;font-weight:500;opacity:.68;transition:opacity var(--yf-dur) var(--yf-ease),color var(--yf-dur) var(--yf-ease)}
+.yf-switch__opt:hover,.yf-switch__opt.is-on{opacity:1}
+.yf-switch__opt:focus-visible,.yf-switch__btn:focus-visible{outline:none;box-shadow:var(--yf-focus);border-radius:var(--yf-radius-sm)}
+.yf-switch__sub{color:var(--yf-ink-3);font-variant-numeric:tabular-nums;font-size:var(--yf-fs-xs)}
+
+/* Minimal: EN · FR · ع */
+.yf-switch--minimal .yf-switch__list{gap:var(--yf-s1)}
+.yf-switch--minimal .yf-switch__opt{padding-inline:var(--yf-s1);letter-spacing:var(--yf-track-eyebrow);text-transform:uppercase}
+.yf-switch--minimal .yf-switch__opt.is-on{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px;text-decoration-color:var(--yf-pollen)}
+.yf-switch__sep{opacity:.4;user-select:none}
+
+/* Inline: names side by side */
+.yf-switch--inline .yf-switch__list{gap:var(--yf-s4)}
+.yf-switch--inline .yf-switch__opt{font-size:var(--yf-fs-sm)}
+.yf-switch--inline .yf-switch__opt .yf-switch__sub{color:inherit;opacity:.7}
+.yf-switch--inline .yf-switch__opt.is-on .yf-switch__name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px;text-decoration-color:var(--yf-pollen)}
+
+/* Dropdown */
+.yf-switch__btn{display:inline-flex;align-items:center;gap:6px;min-block-size:44px;min-inline-size:44px;justify-content:center;padding-block:0;padding-inline:var(--yf-s2);margin:0;background:none;border:0;border-radius:var(--yf-pill);color:inherit;font:inherit;font-weight:600;letter-spacing:var(--yf-track-eyebrow);text-transform:uppercase;cursor:pointer}
+.yf-switch__btn:hover .yf-switch__cur{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:var(--yf-pollen)}
+.yf-switch__chev{flex:none;opacity:.7;transition:transform var(--yf-dur) var(--yf-ease)}
+.yf-switch.is-open .yf-switch__chev{transform:rotate(180deg)}
+.yf-switch__menu{position:absolute;inset-block-start:calc(100% + 4px);inset-inline-end:0;z-index:80;min-inline-size:13.5rem;margin:0;padding:var(--yf-s2) var(--yf-s2);list-style:none;background:var(--yf-paper);color:var(--yf-ink);border:1px solid var(--yf-line);border-radius:var(--yf-radius-sm);box-shadow:var(--yf-shadow-2);text-align:start;animation:yf-switch-in var(--yf-dur) var(--yf-ease-out)}
+.yf-switch__menu[hidden]{display:none}
+.yf-switch__menu li+li .yf-switch__opt{border-block-start:1px solid var(--yf-line-2)}
+.yf-switch__menu .yf-switch__opt{display:flex;justify-content:space-between;inline-size:100%;padding-inline:var(--yf-s3);box-sizing:border-box;opacity:1;font-size:var(--yf-fs-sm);letter-spacing:0;text-transform:none;color:var(--yf-ink)}
+.yf-switch__menu .yf-switch__opt:hover{background:var(--yf-paper-2)}
+.yf-switch__menu .yf-switch__opt.is-on .yf-switch__name{font-family:var(--yf-font-display);font-style:italic;color:var(--yf-rose)}
+.yf-switch__menu .yf-switch__opt.is-on::after{content:"";inline-size:5px;block-size:5px;border-radius:50%;background:var(--yf-rose);flex:none;margin-inline-start:var(--yf-s2)}
+.yf-switch__menu .yf-switch__opt.is-on .yf-switch__sub{margin-inline-start:auto}
+@keyframes yf-switch-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* Arabic labels: their own font, no caps, no tracking, a touch larger */
+.yf-switch__opt[lang^="ar"],.yf-switch [lang^="ar"] .yf-switch__name{font-family:var(--yf-font-ar-body);letter-spacing:0;text-transform:none;font-size:1.08em}
+.yf-switch--minimal .yf-switch__opt[lang^="ar"]{font-size:1.2em}
+[dir="rtl"] .yf-switch__btn,[dir="rtl"] .yf-switch--minimal .yf-switch__opt{letter-spacing:0}
+
+/* Currency: the code reads as figures */
+.yf-switch--currency .yf-switch__cur,.yf-switch--currency .yf-switch__name{font-variant-numeric:tabular-nums}
+
+@media (prefers-reduced-motion:reduce){
+	.yf-switch__menu{animation:none}
+	.yf-switch__chev,.yf-switch__opt{transition:none}
+}
