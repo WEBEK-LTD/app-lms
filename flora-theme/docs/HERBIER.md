@@ -89,3 +89,77 @@ Code lives under `inc/modules/herbier/`, `template-parts/herbier/`,
 `hb-`. No external requests at runtime, no new plugins, PHP 7.4, WordPress
 6.0+, icons from Material Symbols only. Screenshots of every screen in EN and
 AR, desktop and phone, go in `docs/screens/herbier/`.
+
+## Decisions
+
+Recorded while building Herbier; each one can be revisited.
+
+- **Where Herbier plugs in.** Herbier is the module `inc/modules/herbier/`
+  (added to `yf_module_order()`), inert unless it is the active template.
+  It reads the choice through `yf_template()` when the shared template
+  switch defines it, otherwise through the setting `design.template`
+  (`atelier | majorelle | herbier`), and registers itself on the
+  `yf_templates` filter. Until the shared switch lands it also adds the
+  Template tab to Flora Admin › Design (skipped when a Template tab already
+  exists) plus its own Herbier tab. An administrator can preview it on any
+  address with `?yf_template=herbier`.
+- **Whole templates, not patched parts.** Herbier swaps the page template on
+  `template_include` (`template-parts/herbier/templates/<route>.php`) and
+  draws its own header and footer, so no Herbier screen falls back to
+  Atelier's look. Shared components that other modules print (mini basket,
+  sign-in, checkout steps, flash sales, offers, popups) keep their markup;
+  Herbier re-points the shared `--yf-*` tokens at its own and restyles
+  them in `herbier-marketing.css` / `herbier-shop.css`.
+- **Fonts.** Bodoni Moda (display, numbers in headings), Geist Mono (data:
+  catalogue numbers, prices, stems, labels) and Readex Pro (Arabic, and the
+  Latin body text, so Arabic and Latin share one family). All OFL, from the
+  `@fontsource-variable` packages, bundled in `assets/fonts/herbier/`.
+  Arabic headings are Readex Pro at light weights; the italic accent of a
+  Latin headline becomes the accent colour in Arabic (Arabic has no italic).
+- **Palette.** Bone `#f2f1ec` and ink `#121211`, hairlines, one accent
+  (`#d8401f`, editable). Product photographs are mounted on a slightly
+  darker "plate" paper with `mix-blend-mode: multiply`, so the studio white
+  of the photographs sinks into the page.
+- **Time of day.** Dawn 05–08, day 08–17, dusk 17–20, night 20–05, by the
+  shop's own time zone (WordPress settings). Set before the first paint by
+  an inline script; the setting can follow the clock, stay on day, or force
+  dawn, dusk or night.
+- **Catalogue numbers.** Each product gets `_yf_hb_no` once, in creation
+  order (the demo imports in catalogue order, so No. 001 is the first
+  product of the catalogue). New products get the next number. "Catalogue
+  order" in the shop sorts by it.
+- **Stem count.** Read only from facts: the product's own stems field or
+  `stems` attribute, a variation's stems attribute, or a number followed by
+  a flower word in the product's name ("12 Red Roses", "101 roses");
+  sizes (cm, g, kg, ml, pieces) are ignored. No count, no stem field.
+- **Botanical names.** Only the genus, and only from a flower word in the
+  English product name (Rosa, Lilium, Tulipa…). Satin and artificial
+  flowers get none.
+- **Spectrum.** GD, no service: the photograph is reduced to 56×56, the
+  studio background (the colour of the four corners) and greys are set
+  aside, the rest is grouped by hue and lightness with the centre weighted
+  more, and 3–5 groups are kept. The main hue is stored on its own for the
+  colour filter (`?hue=<0-359>` or `?hue=n` for white and neutral, ±18°).
+- **The living clock** reads Delivery's cut-off, delivery days and slots
+  (`yf_delivery_day()`, `yf_delivery_earliest()`); after the cut-off it
+  names the first slot of the next open day ("Tomorrow from 10:00").
+- **Content.** Pages render the section maps of `demo/majorelle/pages/`
+  directly from the files (by the page's demo key) unless the page has
+  `_yf_sections` meta or a builder layout of its own, so every page is
+  complete without copying content into the database. Eyebrows that start
+  with "No. 01 —" lose that prefix: Herbier numbers its sections itself
+  (§ 01, § 02…). Majorelle's tones map to Herbier's three: plain, field,
+  ink.
+- **Demo.** "Herbier template" is its own mode in Flora Admin › Demo
+  (through new `yf_demo_modes`, `yf_demo_plan` and `yf_demo_run_step`
+  filters in the demo steps). It imports the full catalogue, every
+  Majorelle page and journal entry, the Majorelle menus and settings,
+  samples Spectrum, numbers the products and switches the template. It
+  sets the time zone to Africa/Casablanca only when the site still runs on
+  UTC.
+- **Translations.** Herbier's strings live in `languages/herbier-<locale>.po/.mo`
+  and join the `yalla-flora` domain when the theme's file for that locale
+  loads, so they never collide with edits to the main catalogues.
+- **Screenshots** are WebP (JPEG is several times larger); pages taller
+  than 16,000 px are cut into `-part1`, `-part2`… because of WebP's size
+  limit.

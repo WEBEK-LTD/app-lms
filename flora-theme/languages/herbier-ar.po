@@ -1,0 +1,778 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Yalla Flora Herbier\n"
+"Last-Translator: WEBEK LTD <info@webek.org>\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Domain: yalla-flora\n"
+
+#: inc/modules/herbier/spectrum.php:391
+msgid "Red"
+msgstr "أحمر"
+
+#: inc/modules/herbier/spectrum.php:392
+msgid "Pink"
+msgstr "وردي"
+
+#: inc/modules/herbier/spectrum.php:393
+msgid "Orange & peach"
+msgstr "برتقالي وخوخي"
+
+#: inc/modules/herbier/spectrum.php:394
+msgid "Yellow"
+msgstr "أصفر"
+
+#: inc/modules/herbier/spectrum.php:395
+msgid "Green"
+msgstr "أخضر"
+
+#: inc/modules/herbier/spectrum.php:396
+msgid "Blue"
+msgstr "أزرق"
+
+#: inc/modules/herbier/spectrum.php:397
+msgid "Purple"
+msgstr "بنفسجي"
+
+#: inc/modules/herbier/spectrum.php:398 inc/modules/herbier/shop.php:193
+msgid "White & neutral"
+msgstr "أبيض ومحايد"
+
+#: inc/modules/herbier/spectrum.php:399
+msgid "Dark"
+msgstr "داكن"
+
+#: inc/modules/herbier/sections.php:375
+msgid "A message from the contact page"
+msgstr "رسالة من صفحة الاتصال"
+
+#: inc/modules/herbier/sections.php:376
+msgid "Name"
+msgstr "الاسم"
+
+#: inc/modules/herbier/sections.php:376
+#: template-parts/herbier/sections/contact.php:67
+msgid "Phone or email"
+msgstr "الهاتف أو البريد الإلكتروني"
+
+#: inc/modules/herbier/sections.php:376
+msgid "Topic"
+msgstr "الموضوع"
+
+#: inc/modules/herbier/switch.php:27
+msgid "Atelier"
+msgstr "Atelier"
+
+#: inc/modules/herbier/switch.php:28
+msgid "The first template: arched frames, serif headlines, paper and ribbon."
+msgstr "القالب الأول: إطارات مقوّسة وعناوين بخط مذيّل وورق وشريط."
+
+#: inc/modules/herbier/switch.php:33
+#: template-parts/herbier/layout/header.php:36
+msgid "Herbier"
+msgstr "Herbier"
+
+#: inc/modules/herbier/demo.php:42
+msgid "Herbier template — the full catalogue, every page and journal entry"
+msgstr "قالب Herbier — الكتالوج كاملًا وكل الصفحات وكل مقالات المدونة"
+
+#: inc/modules/herbier/demo.php:127
+msgid "Pages (Herbier)"
+msgstr "الصفحات (Herbier)"
+
+#: inc/modules/herbier/demo.php:132
+#: template-parts/herbier/templates/index.php:26
+#: template-parts/herbier/templates/single.php:30
+msgid "Journal"
+msgstr "المدونة"
+
+#: inc/modules/herbier/demo.php:137
+msgid "Menus"
+msgstr "القوائم"
+
+#: inc/modules/herbier/demo.php:142
+msgid "Settings and delivery"
+msgstr "الإعدادات والتوصيل"
+
+#: inc/modules/herbier/demo.php:148
+msgid "Popups, flash sale and offers"
+msgstr "النوافذ والتخفيضات السريعة والعروض"
+
+#: inc/modules/herbier/demo.php:155
+msgid "Spectrum: the colours of every photograph"
+msgstr "الطيف: ألوان كل صورة"
+
+#: inc/modules/herbier/demo.php:161
+msgid "Finishing"
+msgstr "اللمسات الأخيرة"
+
+#. translators: %s: title
+#: inc/modules/herbier/demo.php:394
+#, php-format
+msgid "Journal entry “%s” was not saved."
+msgstr "لم يُحفظ المقال «%s»."
+
+#: inc/modules/herbier/layout.php:78
+msgid "Shop"
+msgstr "المتجر"
+
+#. translators: %s: menu item
+#: inc/modules/herbier/layout.php:98
+#, php-format
+msgid "Open %s"
+msgstr "افتح %s"
+
+#: inc/modules/herbier/layout.php:132
+msgid "Language"
+msgstr "اللغة"
+
+#: inc/modules/herbier/layout.php:169
+#: template-parts/herbier/content/searchform.php:13
+#: template-parts/herbier/templates/search.php:16
+#: template-parts/herbier/layout/search.php:13
+#: template-parts/herbier/layout/search.php:25
+msgid "Search"
+msgstr "بحث"
+
+#: inc/modules/herbier/layout.php:173
+msgid "Account"
+msgstr "الحساب"
+
+#: inc/modules/herbier/layout.php:173
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+#: inc/modules/herbier/layout.php:176
+msgid "Bag"
+msgstr "الحقيبة"
+
+#: inc/modules/herbier/layout.php:179 inc/modules/herbier/helpers.php:423
+#: template-parts/herbier/templates/shop.php:122
+#: template-parts/herbier/layout/footer.php:64
+#: template-parts/herbier/layout/footer.php:65
+#: template-parts/herbier/layout/menu.php:15
+msgid "Index"
+msgstr "الفهرس"
+
+#: inc/modules/herbier/shop.php:216
+msgid "Every colour"
+msgstr "كل الألوان"
+
+#: inc/modules/herbier/helpers.php:413
+msgid "left"
+msgstr "متبقية"
+
+#. translators: %s: time left, like "2 h 14 min"
+#: inc/modules/herbier/helpers.php:415 inc/modules/herbier/clock.php:118
+#, php-format
+msgid "Same-day: %s left"
+msgstr "في اليوم نفسه: باقٍ %s"
+
+#. translators: %s: a time like 09:00
+#. translators: %s: a time like 10:00
+#: inc/modules/herbier/helpers.php:417 inc/modules/herbier/clock.php:84
+#, php-format
+msgid "Tomorrow from %s"
+msgstr "غدًا ابتداءً من %s"
+
+#. translators: %s: a day and time
+#: inc/modules/herbier/helpers.php:419
+#, php-format
+msgid "Next delivery %s"
+msgstr "التوصيل التالي %s"
+
+#: inc/modules/herbier/helpers.php:420 inc/modules/herbier/clock.php:116
+msgctxt "hours, short"
+msgid "h"
+msgstr "س"
+
+#: inc/modules/herbier/helpers.php:421 inc/modules/herbier/clock.php:116
+msgctxt "minutes, short"
+msgid "min"
+msgstr "د"
+
+#: inc/modules/herbier/helpers.php:422
+#: template-parts/herbier/templates/shop.php:121
+msgid "Plates"
+msgstr "اللوحات"
+
+#: inc/modules/herbier/helpers.php:424
+msgid "Added to the bag"
+msgstr "أُضيف إلى الحقيبة"
+
+#: inc/modules/herbier/helpers.php:425
+msgid "Something went wrong. Please try again."
+msgstr "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+
+#: inc/modules/herbier/helpers.php:426
+msgid "Your words will appear here, written by hand on the card."
+msgstr "ستظهر كلماتكم هنا، مكتوبة باليد على البطاقة."
+
+#: inc/modules/herbier/helpers.php:427
+msgid "From"
+msgstr "من"
+
+#: inc/modules/herbier/helpers.php:428
+msgid "A secret admirer"
+msgstr "معجب سري"
+
+#: inc/modules/herbier/helpers.php:429
+msgid "Copied"
+msgstr "نُسخ"
+
+#. translators: %s: a time like 16:00
+#: inc/modules/herbier/clock.php:87
+#, php-format
+msgid "Today from %s"
+msgstr "اليوم ابتداءً من %s"
+
+#. translators: 1: a day like "Saturday 12 December", 2: a time like 10:00
+#: inc/modules/herbier/clock.php:90
+#, php-format
+msgid "%1$s from %2$s"
+msgstr "%1$s ابتداءً من %2$s"
+
+#: template-parts/herbier/sections/zones.php:29
+msgid "Same-day cut-off"
+msgstr "آخر موعد للتوصيل في اليوم نفسه"
+
+#: template-parts/herbier/sections/zones.php:32
+msgid "Delivery times"
+msgstr "أوقات التوصيل"
+
+#: template-parts/herbier/sections/zones.php:35
+msgid "Right now"
+msgstr "الآن"
+
+#: template-parts/herbier/sections/zones.php:39
+msgid "Delivery areas"
+msgstr "مناطق التوصيل"
+
+#: template-parts/herbier/sections/zones.php:42
+msgid "Area"
+msgstr "الحي"
+
+#: template-parts/herbier/sections/zones.php:43
+msgid "Delivery"
+msgstr "التوصيل"
+
+#: template-parts/herbier/sections/zones.php:44
+msgid "Free over"
+msgstr "مجاني ابتداءً من"
+
+#: template-parts/herbier/sections/zones.php:45
+msgid "Same day"
+msgstr "في اليوم نفسه"
+
+#: template-parts/herbier/sections/zones.php:53
+msgid "Free"
+msgstr "مجاني"
+
+#: template-parts/herbier/sections/zones.php:55
+msgid "Yes"
+msgstr "نعم"
+
+#: template-parts/herbier/sections/zones.php:55
+msgid "Next day"
+msgstr "اليوم التالي"
+
+#: template-parts/herbier/sections/legal.php:24
+msgid "Last updated"
+msgstr "آخر تحديث"
+
+#: template-parts/herbier/sections/contact.php:23
+msgid "Please fill in your name, a way to reach you and your message."
+msgstr "يرجى كتابة اسمكم ووسيلة للتواصل معكم ورسالتكم."
+
+#: template-parts/herbier/sections/contact.php:25
+msgid "The page was open for too long. Please send your message again."
+msgstr "بقيت الصفحة مفتوحة مدة طويلة. يرجى إرسال رسالتكم مرة أخرى."
+
+#: template-parts/herbier/sections/contact.php:26
+msgid "The message could not be sent. Please write to us on WhatsApp instead."
+msgstr "تعذّر إرسال الرسالة. يرجى مراسلتنا عبر واتساب بدلًا من ذلك."
+
+#: template-parts/herbier/sections/contact.php:30
+msgid "Phone"
+msgstr "الهاتف"
+
+#: template-parts/herbier/sections/contact.php:33
+msgid "Write to us"
+msgstr "راسلونا"
+
+#: template-parts/herbier/sections/contact.php:36
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#: template-parts/herbier/sections/contact.php:39
+#: template-parts/herbier/templates/404.php:31
+msgid "Address"
+msgstr "العنوان"
+
+#: template-parts/herbier/sections/contact.php:42
+#: template-parts/herbier/layout/footer.php:92
+msgid "Hours"
+msgstr "المواعيد"
+
+#: template-parts/herbier/sections/contact.php:66
+msgid "Your name"
+msgstr "اسمكم"
+
+#: template-parts/herbier/sections/contact.php:68
+msgid "About"
+msgstr "بخصوص"
+
+#: template-parts/herbier/sections/contact.php:70
+msgid "An order"
+msgstr "طلب"
+
+#: template-parts/herbier/sections/contact.php:71
+msgid "A delivery"
+msgstr "توصيل"
+
+#: template-parts/herbier/sections/contact.php:72
+msgid "A wedding or an event"
+msgstr "زفاف أو مناسبة"
+
+#: template-parts/herbier/sections/contact.php:73
+msgid "Flowers for a company"
+msgstr "زهور لشركة"
+
+#: template-parts/herbier/sections/contact.php:74
+msgid "Something else"
+msgstr "شيء آخر"
+
+#: template-parts/herbier/sections/contact.php:77
+msgid "Message"
+msgstr "الرسالة"
+
+#: template-parts/herbier/sections/contact.php:78
+msgid "Send the message"
+msgstr "أرسلوا الرسالة"
+
+#: template-parts/herbier/sections/hero.php:61
+msgid "specimen filed"
+msgid_plural "specimens filed"
+msgstr[0] "عينة مصنّفة"
+msgstr[1] "عينة مصنّفة"
+msgstr[2] "عينتان مصنّفتان"
+msgstr[3] "عينات مصنّفة"
+msgstr[4] "عينة مصنّفة"
+msgstr[5] "عينة مصنّفة"
+
+#: template-parts/herbier/sections/hero.php:109
+msgid "Figures"
+msgstr "الصور"
+
+#: template-parts/herbier/sections/hero.php:120
+msgid "Shop by colour — every specimen, sorted by hue"
+msgstr "التسوق حسب اللون — كل العينات مرتّبة حسب درجة اللون"
+
+#: template-parts/herbier/sections/products.php:28
+msgid "Open the whole family"
+msgstr "افتحوا الفصيلة كاملة"
+
+#: template-parts/herbier/sections/journal.php:26
+msgid "The whole journal"
+msgstr "المدونة كاملة"
+
+#: template-parts/herbier/content/toc.php:18
+#: template-parts/herbier/content/toc.php:19
+msgid "Contents"
+msgstr "المحتويات"
+
+#: template-parts/herbier/content/commerce-page.php:12
+msgid "The bag"
+msgstr "الحقيبة"
+
+#: template-parts/herbier/content/commerce-page.php:14
+msgid "Received"
+msgstr "تم الاستلام"
+
+#: template-parts/herbier/content/commerce-page.php:16
+msgid "Checkout"
+msgstr "إتمام الطلب"
+
+#: template-parts/herbier/content/commerce-page.php:18
+msgid "Your account"
+msgstr "حسابكم"
+
+#: template-parts/herbier/content/searchform.php:11
+#: template-parts/herbier/layout/search.php:20
+msgid "Search for"
+msgstr "ابحثوا عن"
+
+#: template-parts/herbier/content/searchform.php:12
+#: template-parts/herbier/layout/search.php:21
+msgid "Roses, lilies, a colour, an occasion…"
+msgstr "ورود، زنابق، لون، مناسبة…"
+
+#. translators: %s: search terms
+#: template-parts/herbier/templates/search.php:19
+#, php-format
+msgid "Found for {%s}"
+msgstr "نتائج {%s}"
+
+#: template-parts/herbier/templates/search.php:40
+msgid "Specimens"
+msgstr "العينات"
+
+#: template-parts/herbier/templates/search.php:46
+msgid "Pages and journal"
+msgstr "الصفحات والمدونة"
+
+#: template-parts/herbier/templates/index.php:20
+msgid "The {journal}"
+msgstr "{المدونة}"
+
+#: template-parts/herbier/templates/single.php:18
+msgid "Filed"
+msgstr "تاريخ الأرشفة"
+
+#: template-parts/herbier/templates/single.php:19
+msgid "Section"
+msgstr "القسم"
+
+#. translators: %d: minutes
+#: template-parts/herbier/templates/single.php:21
+msgid "Reading"
+msgstr "مدة القراءة"
+
+#: template-parts/herbier/templates/single.php:21
+#, php-format
+msgid "%d min"
+msgid_plural "%d min"
+msgstr[0] "%d د"
+msgstr[1] "%d د"
+msgstr[2] "%d د"
+msgstr[3] "%d د"
+msgstr[4] "%d د"
+msgstr[5] "%d د"
+
+#: template-parts/herbier/templates/single.php:60
+msgid "Further reading"
+msgstr "قراءات أخرى"
+
+#. translators: %s: product name
+#: template-parts/herbier/templates/product.php:77
+#, php-format
+msgid "%s, another view"
+msgstr "%s، من زاوية أخرى"
+
+#: template-parts/herbier/templates/product.php:87
+#: template-parts/herbier/shop/index.php:21
+#: template-parts/herbier/product/plate.php:39
+msgid "No."
+msgstr "رقم"
+
+#. translators: %s: price of one stem
+#: template-parts/herbier/templates/product.php:106
+#, php-format
+msgid "%s per stem"
+msgstr "%s للساق الواحدة"
+
+#: template-parts/herbier/templates/product.php:125
+msgid "stem, counted one by one"
+msgid_plural "stems, counted one by one"
+msgstr[0] "ساق، تُعدّ واحدة واحدة"
+msgstr[1] "ساق، تُعدّ واحدة واحدة"
+msgstr[2] "ساقان، تُعدّان واحدة واحدة"
+msgstr[3] "سيقان، تُعدّ واحدة واحدة"
+msgstr[4] "ساقًا، تُعدّ واحدة واحدة"
+msgstr[5] "ساق، تُعدّ واحدة واحدة"
+
+#: template-parts/herbier/templates/product.php:132
+msgid "Spectrum"
+msgstr "الطيف"
+
+#: template-parts/herbier/templates/product.php:132
+msgid "taken from the photograph"
+msgstr "مأخوذ من الصورة"
+
+#: template-parts/herbier/templates/product.php:147
+#: template-parts/herbier/templates/404.php:29
+msgid "Record"
+msgstr "البطاقة"
+
+#: template-parts/herbier/templates/product.php:149
+msgid "Catalogue no."
+msgstr "رقم الكتالوج"
+
+#: template-parts/herbier/templates/product.php:151
+msgid "Reference"
+msgstr "المرجع"
+
+#: template-parts/herbier/templates/product.php:154
+msgid "Genus"
+msgstr "الجنس النباتي"
+
+#: template-parts/herbier/templates/product.php:156
+#: template-parts/herbier/templates/404.php:32
+#: template-parts/herbier/shop/index.php:24
+msgid "Stems"
+msgstr "السيقان"
+
+#: template-parts/herbier/templates/product.php:158
+msgid "Filed under"
+msgstr "مصنّف في"
+
+#: template-parts/herbier/templates/product.php:171
+msgid "Availability"
+msgstr "التوفر"
+
+#: template-parts/herbier/templates/product.php:171
+msgid "Made to order today"
+msgstr "يُحضَّر حسب الطلب اليوم"
+
+#: template-parts/herbier/templates/product.php:171
+#: template-parts/herbier/product/plate.php:50
+msgid "Out of season"
+msgstr "خارج الموسم"
+
+#: template-parts/herbier/templates/product.php:185
+msgid "Notes on the specimen"
+msgstr "ملاحظات حول العينة"
+
+#: template-parts/herbier/templates/product.php:209
+msgid "Neighbouring specimens"
+msgstr "عينات مجاورة"
+
+#: template-parts/herbier/templates/product.php:210
+msgid "Filed {beside} it"
+msgstr "مصنّفة {بجانبها}"
+
+#: template-parts/herbier/templates/404.php:17
+msgid "Not in the herbarium"
+msgstr "ليست في المعشبة"
+
+#: template-parts/herbier/templates/404.php:18
+msgid "This page was never {filed}"
+msgstr "هذه الصفحة لم {تُؤرشف} قط"
+
+#: template-parts/herbier/templates/404.php:23
+#: template-parts/herbier/shop/empty.php:16
+msgid "Every specimen"
+msgstr "كل العينات"
+
+#: template-parts/herbier/templates/404.php:25
+msgid "Home"
+msgstr "الرئيسية"
+
+#: template-parts/herbier/templates/404.php:33
+msgid "Status"
+msgstr "الحالة"
+
+#: template-parts/herbier/templates/404.php:33
+msgid "Not found"
+msgstr "غير موجودة"
+
+#: template-parts/herbier/templates/404.php:40
+msgid "Filed instead"
+msgstr "بدلًا منها"
+
+#. translators: %s: search terms
+#: template-parts/herbier/templates/shop.php:25
+#, php-format
+msgid "Specimens for {%s}"
+msgstr "عينات لـ {%s}"
+
+#: template-parts/herbier/templates/shop.php:30
+msgid "The {herbarium}"
+msgstr "{المعشبة}"
+
+#: template-parts/herbier/templates/shop.php:45
+msgid "Catalogue order"
+msgstr "ترتيب الكتالوج"
+
+#: template-parts/herbier/templates/shop.php:46
+msgid "Most sent"
+msgstr "الأكثر إهداءً"
+
+#: template-parts/herbier/templates/shop.php:47
+msgid "Newest"
+msgstr "الأحدث"
+
+#: template-parts/herbier/templates/shop.php:48
+msgid "Price, low to high"
+msgstr "السعر من الأقل إلى الأعلى"
+
+#: template-parts/herbier/templates/shop.php:49
+msgid "Price, high to low"
+msgstr "السعر من الأعلى إلى الأقل"
+
+#: template-parts/herbier/templates/shop.php:63
+msgid "specimen"
+msgid_plural "specimens"
+msgstr[0] "عينة"
+msgstr[1] "عينة"
+msgstr[2] "عينتان"
+msgstr[3] "عينات"
+msgstr[4] "عينة"
+msgstr[5] "عينة"
+
+#: template-parts/herbier/templates/shop.php:76
+msgid "Families"
+msgstr "الفصائل"
+
+#. translators: %s: number of products
+#: template-parts/herbier/templates/shop.php:90
+#, php-format
+msgid "%s specimen"
+msgid_plural "%s specimens"
+msgstr[0] "%s عينة"
+msgstr[1] "%s عينة"
+msgstr[2] "%s عينتان"
+msgstr[3] "%s عينات"
+msgstr[4] "%s عينة"
+msgstr[5] "%s عينة"
+
+#. translators: 1: first, 2: last, 3: total
+#: template-parts/herbier/templates/shop.php:93
+#, php-format
+msgid "%1$s–%2$s of %3$s"
+msgstr "%1$s–%2$s من %3$s"
+
+#: template-parts/herbier/templates/shop.php:99
+#: template-parts/herbier/templates/shop.php:170
+msgid "Refine"
+msgstr "تصفية"
+
+#: template-parts/herbier/templates/shop.php:102
+msgid "Order"
+msgstr "الترتيب"
+
+#: template-parts/herbier/templates/shop.php:118
+msgid "Sort"
+msgstr "رتّبوا"
+
+#: template-parts/herbier/templates/shop.php:120
+msgid "View"
+msgstr "العرض"
+
+#: template-parts/herbier/templates/shop.php:130
+msgid "Remove"
+msgstr "إزالة"
+
+#: template-parts/herbier/templates/shop.php:171
+#: template-parts/herbier/layout/search.php:17
+#: template-parts/herbier/layout/menu.php:16
+msgid "Close"
+msgstr "إغلاق"
+
+#: template-parts/herbier/templates/shop.php:188
+msgid "Clear every filter"
+msgstr "مسح كل عوامل التصفية"
+
+#: template-parts/herbier/layout/search.php:16
+msgid "Search the herbarium"
+msgstr "ابحثوا في المعشبة"
+
+#: template-parts/herbier/layout/search.php:27
+msgid "Suggestions"
+msgstr "اقتراحات"
+
+#: template-parts/herbier/layout/search.php:30
+msgid "Often looked for"
+msgstr "يُبحث عنها كثيرًا"
+
+#: template-parts/herbier/layout/footer.php:26
+msgid "The letter"
+msgstr "الرسالة"
+
+#: template-parts/herbier/layout/footer.php:27
+msgid "Letters from the {herbarium}"
+msgstr "رسائل من {المعشبة}"
+
+#: template-parts/herbier/layout/footer.php:46
+msgid "Colophon"
+msgstr "عن المتجر"
+
+#: template-parts/herbier/layout/footer.php:102
+msgid "Delivered to"
+msgstr "نوصل إلى"
+
+#: template-parts/herbier/layout/footer.php:114
+msgid "Legal"
+msgstr "القانونية"
+
+#: template-parts/herbier/layout/menu.php:12
+msgid "Menu"
+msgstr "القائمة"
+
+#: template-parts/herbier/layout/head.php:19
+msgid "Skip to content"
+msgstr "تخطَّ إلى المحتوى"
+
+#: template-parts/herbier/layout/header.php:21
+msgid "specimen in the herbarium"
+msgid_plural "specimens in the herbarium"
+msgstr[0] "عينة في المعشبة"
+msgstr[1] "عينة في المعشبة"
+msgstr[2] "عينتان في المعشبة"
+msgstr[3] "عينات في المعشبة"
+msgstr[4] "عينة في المعشبة"
+msgstr[5] "عينة في المعشبة"
+
+#: template-parts/herbier/layout/header.php:38
+msgid "Main menu"
+msgstr "القائمة الرئيسية"
+
+#: template-parts/herbier/shop/index.php:17
+msgid "Index of the specimens"
+msgstr "فهرس العينات"
+
+#: template-parts/herbier/shop/index.php:22
+msgid "Photograph"
+msgstr "الصورة"
+
+#: template-parts/herbier/shop/index.php:23
+msgid "Specimen"
+msgstr "العينة"
+
+#: template-parts/herbier/shop/index.php:25
+msgid "Colours"
+msgstr "الألوان"
+
+#: template-parts/herbier/shop/index.php:26
+msgid "Family"
+msgstr "الفصيلة"
+
+#: template-parts/herbier/shop/index.php:27
+msgid "Price"
+msgstr "السعر"
+
+#: template-parts/herbier/shop/empty.php:14
+msgid "No specimen is filed {here}"
+msgstr "لا توجد عينة مصنّفة {هنا}"
+
+#: template-parts/herbier/shop/pagination.php:21
+msgid "Previous"
+msgstr "السابق"
+
+#: template-parts/herbier/shop/pagination.php:22
+msgid "Next"
+msgstr "التالي"
+
+#: template-parts/herbier/shop/pagination.php:29
+msgid "Pages"
+msgstr "الصفحات"
+
+#: template-parts/herbier/product/plate.php:39
+msgid "Number"
+msgstr "الرقم"
+
+#. translators: %d: number of stems
+#: template-parts/herbier/product/plate.php:62
+#, php-format
+msgid "%d stem"
+msgid_plural "%d stems"
+msgstr[0] "%d ساق"
+msgstr[1] "%d ساق"
+msgstr[2] "%d ساقان"
+msgstr[3] "%d سيقان"
+msgstr[4] "%d ساقًا"
+msgstr[5] "%d ساق"

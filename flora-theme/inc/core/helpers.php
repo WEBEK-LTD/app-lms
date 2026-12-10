@@ -25,6 +25,7 @@ function yf_module_order() {
 		'auth',      // Sign-in with WhatsApp (Waabek) or email.
 		'mail',      // SMTP, email templates, log.
 		'demo',      // Demo content import (pages, products, zones) in three languages.
+		'herbier',   // The Herbier template: its renderers, Spectrum colours, living clock, demo.
 	);
 }
 

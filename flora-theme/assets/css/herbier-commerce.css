@@ -1,0 +1,6 @@
+/*
+ * Herbier — basket, checkout, thank-you and account pages.
+ */
+.hb-commerce{padding-block:clamp(28px,4vw,56px) var(--hb-sec)}
+.hb-commerce .button,.hb-commerce button.button,.hb-commerce .yf-btn{border-radius:0!important;font-family:var(--hb-mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;box-shadow:none!important}
+.hb-commerce input[type=text],.hb-commerce input[type=email],.hb-commerce input[type=tel],.hb-commerce input[type=password],.hb-commerce input[type=number],.hb-commerce select,.hb-commerce textarea{border-radius:0!important}

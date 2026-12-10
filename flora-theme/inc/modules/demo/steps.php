@@ -20,11 +20,17 @@ const YF_DEMO_IMAGE_BATCH = 3;
  * @return array<string,string>
  */
 function yf_demo_modes() {
-	return array(
+	$modes = array(
 		'all'  => __( 'Everything', 'yalla-flora' ),
 		'site' => __( 'Pages and settings only', 'yalla-flora' ),
 		'shop' => __( 'Products only', 'yalla-flora' ),
 	);
+	/**
+	 * Import modes (a template adds its own demo here).
+	 *
+	 * @param array $modes mode => label.
+	 */
+	return (array) apply_filters( 'yf_demo_modes', $modes );
 }
 
 /**
@@ -86,12 +92,19 @@ function yf_demo_plan( $mode ) {
 		$shop = array();
 	}
 	if ( 'shop' === $mode ) {
-		return $shop + $finish;
+		$plan = $shop + $finish;
+	} elseif ( 'site' === $mode ) {
+		$plan = $site + $finish;
+	} else {
+		$plan = $shop + $site + $finish;
 	}
-	if ( 'site' === $mode ) {
-		return $site + $finish;
-	}
-	return $shop + $site + $finish;
+	/**
+	 * The steps of an import mode.
+	 *
+	 * @param array  $plan step => [label, total, batch].
+	 * @param string $mode Mode.
+	 */
+	return (array) apply_filters( 'yf_demo_plan', $plan, $mode );
 }
 
 /**
@@ -109,7 +122,20 @@ function yf_demo_run_step( $step, $offset, $mode ) {
 	}
 	$def    = $plan[ $step ];
 	$offset = max( 0, (int) $offset );
-	switch ( $step ) {
+	/**
+	 * Runs a step a template added (return null to leave it to the theme).
+	 *
+	 * @param array|null $result {done, notes} or null.
+	 * @param string     $step   Step.
+	 * @param int        $offset First unit.
+	 * @param array      $def    Step definition.
+	 * @param string     $mode   Mode.
+	 */
+	$r   = apply_filters( 'yf_demo_run_step', null, $step, $offset, $def, $mode );
+	$run = null === $r ? $step : '_done';
+	switch ( $run ) {
+		case '_done':
+			break;
 		case 'terms':
 			$r = yf_demo_import_terms();
 			break;

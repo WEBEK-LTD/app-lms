@@ -1,0 +1,416 @@
+/*
+ * Herbier — the living clock, the time of day, the navigation panels,
+ * the hero's figures, the stem field, the colour strip, the shop's view
+ * switch, morphing navigation (View Transitions), the pinned rail, reveals
+ * and counters. Vanilla, no build step; every DOM write uses textContent,
+ * attributes or createElement(NS). Motion is off when the visitor's device
+ * asks for less of it.
+ */
+(function () {
+	'use strict';
+
+	var d = document;
+	var w = window;
+	var root = d.documentElement;
+	var C = w.hbConfig || {};
+	var T = C.i18n || {};
+	var reduce = !w.matchMedia || w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	var motion = !reduce && C.motion !== false;
+
+	function $(s, el) { return (el || d).querySelector(s); }
+	function $$(s, el) { return Array.prototype.slice.call((el || d).querySelectorAll(s)); }
+	function on(el, ev, fn, opt) { if (el) { el.addEventListener(ev, fn, opt || false); } }
+	function pad(n) { return (n < 10 ? '0' : '') + n; }
+	function ready(fn) { if (d.readyState !== 'loading') { fn(); } else { on(d, 'DOMContentLoaded', fn); } }
+
+	/* ── Living clock ─────────────────────────────────────────────── */
+	function fmtLeft(sec) {
+		var h = Math.floor(sec / 3600);
+		var m = Math.floor((sec % 3600) / 60);
+		if (h <= 0 && m <= 0) { m = 1; }
+		return (h > 0 ? h + ' ' + (T.h || 'h') + ' ' : '') + m + ' ' + (T.min || 'min');
+	}
+	function clocks() {
+		var els = $$('[data-hb-clock]');
+		if (!els.length) { return; }
+		var first = els[0];
+		var serverNow = parseInt(first.getAttribute('data-now'), 10) || Math.floor(Date.now() / 1000);
+		var drift = serverNow - Math.floor(Date.now() / 1000);
+		var offset = parseInt(first.getAttribute('data-offset'), 10) || 0;
+		function tick() {
+			var now = Math.floor(Date.now() / 1000) + drift;
+			var local = new Date((now + offset) * 1000);
+			var hh = pad(local.getUTCHours());
+			var mm = pad(local.getUTCMinutes());
+			var ss = pad(local.getUTCSeconds());
+			els.forEach(function (el) {
+				var t = $('[data-hb-clock-time]', el);
+				if (t && t.firstChild) { t.firstChild.nodeValue = hh + ':' + mm; }
+				var s = $('[data-hb-clock-s]', el);
+				if (s) { s.textContent = ':' + ss; }
+				var text = $('[data-hb-clock-text]', el);
+				var dl = parseInt(el.getAttribute('data-deadline'), 10) || 0;
+				var left = dl - now;
+				if (text) {
+					if (dl && left > 0) {
+						text.textContent = (T.sameDay || 'Same-day: %s left').replace('%s', fmtLeft(left));
+						el.classList.add('is-open');
+						el.classList.remove('is-closed');
+					} else {
+						var nx = el.getAttribute('data-next') || '';
+						if (nx && text.textContent !== nx) { text.textContent = nx; }
+						el.classList.remove('is-open');
+						el.classList.add('is-closed');
+					}
+				}
+			});
+			// Time of day follows the shop's clock (when the owner leaves it on auto).
+			if (C.tod === 'auto' && ss === '00') { setTod(local.getUTCHours()); }
+		}
+		tick();
+		setInterval(tick, 1000);
+	}
+	function setTod(h) {
+		var t = h >= 5 && h < 8 ? 'dawn' : h >= 8 && h < 17 ? 'day' : h >= 17 && h < 20 ? 'dusk' : 'night';
+		try { if (localStorage.getItem('hbTod')) { return; } } catch (e) {}
+		if (root.getAttribute('data-hb-tod') !== t) { root.setAttribute('data-hb-tod', t); }
+	}
+
+	/* ── Navigation panels ────────────────────────────────────────── */
+	function nav() {
+		$$('.hb-nav__open').forEach(function (b) {
+			on(b, 'click', function () {
+				var li = b.closest('.hb-nav__item');
+				var open = !li.classList.contains('is-open');
+				$$('.hb-nav__item.is-open').forEach(function (x) {
+					x.classList.remove('is-open');
+					var bb = $('.hb-nav__open', x);
+					if (bb) { bb.setAttribute('aria-expanded', 'false'); }
+				});
+				li.classList.toggle('is-open', open);
+				b.setAttribute('aria-expanded', open ? 'true' : 'false');
+			});
+		});
+		on(d, 'keydown', function (e) {
+			if (e.key === 'Escape') {
+				$$('.hb-nav__item.is-open').forEach(function (x) { x.classList.remove('is-open'); });
+			}
+		});
+		on(d, 'click', function (e) {
+			if (!e.target.closest('.hb-nav')) {
+				$$('.hb-nav__item.is-open').forEach(function (x) { x.classList.remove('is-open'); });
+			}
+		});
+	}
+
+	/* ── Reading progress on the header rule ──────────────────────── */
+	function progress() {
+		var bar = $('[data-hb-progress]');
+		if (!bar) { return; }
+		var raf = 0;
+		function upd() {
+			raf = 0;
+			var h = d.documentElement.scrollHeight - w.innerHeight;
+			bar.style.setProperty('--p', h > 0 ? Math.min(1, Math.max(0, w.scrollY / h)).toFixed(4) : 0);
+		}
+		on(w, 'scroll', function () { if (!raf) { raf = w.requestAnimationFrame(upd); } }, { passive: true });
+		upd();
+	}
+
+	/* ── Reveals (fallback where scroll-driven animations are missing) ── */
+	function reveals() {
+		var els = $$('[data-hb-reveal]');
+		var sda = w.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+		if (!motion || sda || !('IntersectionObserver' in w)) {
+			els.forEach(function (e) { e.classList.add('is-in'); });
+			return;
+		}
+		var io = new IntersectionObserver(function (en) {
+			en.forEach(function (x) {
+				if (x.isIntersecting) { x.target.classList.add('is-in'); io.unobserve(x.target); }
+			});
+		}, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+		els.forEach(function (e) { io.observe(e); });
+	}
+
+	/* ── Counting numbers ─────────────────────────────────────────── */
+	function counters() {
+		$$('[data-hb-count]').forEach(function (el) {
+			var to = parseInt(el.getAttribute('data-hb-count'), 10) || 0;
+			var len = String(el.textContent).trim().length;
+			function show(n) { var s = String(n); while (s.length < len) { s = '0' + s; } el.textContent = s; }
+			if (!motion || !('IntersectionObserver' in w)) { return; }
+			show(0);
+			var io = new IntersectionObserver(function (en) {
+				if (!en[0].isIntersecting) { return; }
+				io.disconnect();
+				var t0 = performance.now();
+				(function step(t) {
+					var p = Math.min(1, (t - t0) / 1400);
+					var e = 1 - Math.pow(1 - p, 3);
+					show(Math.round(to * e));
+					if (p < 1) { requestAnimationFrame(step); }
+				})(t0);
+			});
+			io.observe(el);
+		});
+	}
+
+	/* ── Hero: numbered figures that turn into one another ────────── */
+	function cycles() {
+		$$('[data-hb-cycle]').forEach(function (box) {
+			var items = $$('[data-hb-cycle-item]', box);
+			var ticks = $$('[data-hb-cycle-go]', box);
+			if (items.length < 2) { return; }
+			var i = 0;
+			var timer = 0;
+			var ms = 6000;
+			box.style.setProperty('--hb-cycle', ms / 1000 + 's');
+			function go(n) {
+				if (n === i) { return; }
+				var prev = items[i];
+				var next = items[n];
+				items.forEach(function (it) { it.classList.remove('is-enter', 'is-leave'); });
+				prev.classList.add('is-leave');
+				prev.classList.remove('is-on');
+				prev.setAttribute('aria-hidden', 'true');
+				next.classList.add('is-on');
+				next.removeAttribute('aria-hidden');
+				if (motion) { next.classList.add('is-enter'); }
+				ticks.forEach(function (t, k) {
+					if (k === n) { t.setAttribute('aria-current', 'true'); } else { t.removeAttribute('aria-current'); }
+				});
+				// Restart the tick's meter.
+				if (ticks[n]) { ticks[n].style.animation = 'none'; void ticks[n].offsetWidth; ticks[n].style.animation = ''; }
+				setTimeout(function () { prev.classList.remove('is-leave'); }, 1200);
+				i = n;
+			}
+			function start() { if (!reduce) { stop(); timer = setInterval(function () { go((i + 1) % items.length); }, ms); } }
+			function stop() { if (timer) { clearInterval(timer); timer = 0; } }
+			ticks.forEach(function (t) {
+				on(t, 'click', function () { go(parseInt(t.getAttribute('data-hb-cycle-go'), 10) || 0); start(); });
+			});
+			on(box, 'mouseenter', stop);
+			on(box, 'mouseleave', start);
+			on(d, 'visibilitychange', function () { if (d.hidden) { stop(); } else { start(); } });
+			start();
+		});
+	}
+
+	/* ── The stem field ───────────────────────────────────────────── */
+	var NS = 'http://www.w3.org/2000/svg';
+	function geometry(n) {
+		n = Math.max(1, Math.min(365, n | 0));
+		var r = Math.max(3.2, Math.min(13, 46 / Math.sqrt(n)));
+		var heads = [];
+		var g = 2.399963229728653;
+		for (var i = 0; i < n; i++) {
+			var k = n === 1 ? 0 : Math.sqrt((i + 0.5) / n);
+			var t = i * g;
+			heads.push([Math.round((200 + k * Math.cos(t) * 150) * 10) / 10, Math.round((118 + k * Math.sin(t) * 88) * 10) / 10]);
+		}
+		heads.sort(function (a, b) { return a[1] - b[1]; });
+		return { r: Math.round(r * 100) / 100, heads: heads };
+	}
+	function drawStems(fig, n) {
+		var svg = $('[data-hb-stems-svg]', fig);
+		if (!svg) { return; }
+		var g = geometry(n);
+		while (svg.firstChild) { svg.removeChild(svg.firstChild); }
+		var gs = d.createElementNS(NS, 'g');
+		gs.setAttribute('class', 'hb-stems__stems');
+		var gh = d.createElementNS(NS, 'g');
+		gh.setAttribute('class', 'hb-stems__heads');
+		g.heads.forEach(function (h, i) {
+			var cx = 200 + (h[0] - 200) * 0.12;
+			var p = d.createElementNS(NS, 'path');
+			p.setAttribute('d', 'M200 316 Q' + Math.round(cx * 10) / 10 + ' 230 ' + h[0] + ' ' + h[1]);
+			p.setAttribute('pathLength', '1');
+			p.setAttribute('style', '--i:' + (i % 60));
+			gs.appendChild(p);
+			var c = d.createElementNS(NS, 'circle');
+			c.setAttribute('cx', h[0]);
+			c.setAttribute('cy', h[1]);
+			c.setAttribute('r', g.r);
+			c.setAttribute('style', '--i:' + (i % 60));
+			gh.appendChild(c);
+		});
+		var tie = d.createElementNS(NS, 'path');
+		tie.setAttribute('class', 'hb-stems__tie');
+		tie.setAttribute('d', 'M190 284 H210');
+		svg.appendChild(gs);
+		svg.appendChild(gh);
+		svg.appendChild(tie);
+		fig.classList.remove('is-drawn');
+		void fig.offsetWidth;
+		fig.classList.add('is-drawn');
+		var num = $('[data-hb-stems-n]', fig);
+		if (num) { num.textContent = String(n); }
+		var cell = $('[data-hb-stems-cell]');
+		if (cell) { cell.textContent = String(n); }
+	}
+	function stems() {
+		var fig = $('[data-hb-stems]');
+		if (!fig) { return; }
+		if (!motion || !('IntersectionObserver' in w)) {
+			fig.classList.add('is-drawn');
+		} else {
+			var io = new IntersectionObserver(function (en) {
+				if (en[0].isIntersecting) { fig.classList.add('is-drawn'); io.disconnect(); }
+			}, { threshold: 0.3 });
+			io.observe(fig);
+		}
+		var map = {};
+		try { map = JSON.parse(fig.getAttribute('data-hb-vstems') || '{}') || {}; } catch (e) { map = {}; }
+		var base = parseInt(fig.getAttribute('data-hb-stems'), 10) || 0;
+		var per = $('[data-hb-per-stem]');
+		// WooCommerce announces the chosen variation with jQuery events.
+		if (w.jQuery) {
+			w.jQuery(d.body).on('found_variation', 'form.variations_form', function (ev, v) {
+				var n = v && map[v.variation_id] ? parseInt(map[v.variation_id], 10) : base;
+				if (n && n !== parseInt(fig.getAttribute('data-hb-current') || base, 10)) {
+					fig.setAttribute('data-hb-current', n);
+					drawStems(fig, n);
+				}
+				if (per && v && v.display_price && n > 1) {
+					var txt = per.textContent;
+					var m = txt.match(/[\d.,\s]+/);
+					if (m) {
+						var each = v.display_price / n;
+						per.textContent = txt.replace(m[0].trim(), each.toFixed(each < 10 ? 2 : 0));
+					}
+				}
+			});
+		}
+	}
+
+	/* ── Shop: view switch, sort, colour strip ─────────────────────── */
+	function shop() {
+		$$('[data-hb-view]').forEach(function (a) {
+			on(a, 'click', function () {
+				d.cookie = 'hb_view=' + a.getAttribute('data-hb-view') + ';path=/;max-age=31536000;samesite=lax';
+			});
+		});
+		$$('[data-hb-autosubmit]').forEach(function (s) {
+			on(s, 'change', function () { if (s.form) { s.form.submit(); } });
+		});
+		$$('[data-hb-spectrum]').forEach(function (strip) {
+			var band = $('.hb-strip-colour__band', strip);
+			if (!band) { return; }
+			var tip = d.createElement('span');
+			tip.className = 'hb-strip-colour__tip';
+			tip.hidden = true;
+			strip.style.position = 'relative';
+			strip.appendChild(tip);
+			on(band, 'mousemove', function (e) {
+				var a = e.target.closest('a');
+				if (!a) { tip.hidden = true; return; }
+				tip.textContent = a.getAttribute('title') || '';
+				var r = strip.getBoundingClientRect();
+				tip.style.left = (e.clientX - r.left) + 'px';
+				tip.hidden = false;
+			});
+			on(band, 'mouseleave', function () { tip.hidden = true; });
+		});
+	}
+
+	/* ── Morphing navigation (cross-document View Transitions) ─────── */
+	function morph() {
+		on(d, 'click', function (e) {
+			var a = e.target.closest('[data-hb-morph]');
+			if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) { return; }
+			$$('.hb-vt').forEach(function (x) { x.style.viewTransitionName = ''; x.classList.remove('hb-vt'); });
+			var row = a.closest('.hb-plate, .hb-index__row');
+			var img = row ? (row.querySelector('.hb-plate__fig') || row.querySelector('.hb-index__img img')) : null;
+			if (img) {
+				img.style.viewTransitionName = 'hb-specimen';
+				img.classList.add('hb-vt');
+			}
+		});
+		on(w, 'pageshow', function () {
+			$$('.hb-vt').forEach(function (x) { x.style.viewTransitionName = ''; x.classList.remove('hb-vt'); });
+		});
+	}
+
+	/* ── Pinned horizontal rail ───────────────────────────────────── */
+	function pins() {
+		var pinsEls = $$('[data-hb-pin]');
+		if (!pinsEls.length) { return; }
+		var wide = w.matchMedia('(min-width: 901px)');
+		pinsEls.forEach(function (pin) {
+			var track = $('.hb-plates--track', pin);
+			var meter = $('[data-hb-pin-meter]', pin);
+			var outer = $('[data-hb-pin-track]', pin);
+			if (!track || !outer) { return; }
+			var dist = 0;
+			function layout() {
+				if (!motion || !wide.matches) {
+					pin.classList.remove('is-pinned');
+					pin.style.height = '';
+					track.style.removeProperty('--x');
+					return;
+				}
+				pin.classList.add('is-pinned');
+				dist = Math.max(0, track.scrollWidth - outer.clientWidth + parseFloat(getComputedStyle(outer).paddingLeft) * 2);
+				pin.style.height = (w.innerHeight + dist) + 'px';
+				upd();
+			}
+			function upd() {
+				if (!pin.classList.contains('is-pinned')) {
+					if (meter) {
+						var m = outer.scrollWidth - outer.clientWidth;
+						meter.parentNode.parentNode.style.setProperty('--p', m > 0 ? (0.08 + 0.92 * outer.scrollLeft / m).toFixed(3) : 1);
+					}
+					return;
+				}
+				var r = pin.getBoundingClientRect();
+				var p = dist > 0 ? Math.min(1, Math.max(0, -r.top / dist)) : 0;
+				var x = -p * dist * (C.rtl ? -1 : 1);
+				track.style.setProperty('--x', x.toFixed(1) + 'px');
+				if (meter) { meter.parentNode.parentNode.style.setProperty('--p', (0.08 + 0.92 * p).toFixed(3)); }
+			}
+			on(w, 'scroll', function () { w.requestAnimationFrame(upd); }, { passive: true });
+			on(outer, 'scroll', function () { w.requestAnimationFrame(upd); }, { passive: true });
+			on(w, 'resize', layout);
+			on(w, 'load', layout);
+			layout();
+		});
+	}
+
+	/* ── Contents: the part being read ────────────────────────────── */
+	function toc() {
+		$$('[data-hb-toc]').forEach(function (nav) {
+			var links = $$('a[href^="#"]', nav);
+			var map = {};
+			var heads = links.map(function (a) {
+				var id = decodeURIComponent(a.getAttribute('href').slice(1));
+				map[id] = a;
+				return d.getElementById(id);
+			}).filter(Boolean);
+			if (!heads.length || !('IntersectionObserver' in w)) { return; }
+			var io = new IntersectionObserver(function (en) {
+				en.forEach(function (x) {
+					if (x.isIntersecting) {
+						links.forEach(function (l) { l.classList.remove('is-on'); });
+						if (map[x.target.id]) { map[x.target.id].classList.add('is-on'); }
+					}
+				});
+			}, { rootMargin: '-20% 0px -70% 0px' });
+			heads.forEach(function (h) { io.observe(h); });
+		});
+	}
+
+	ready(function () {
+		clocks();
+		nav();
+		progress();
+		reveals();
+		counters();
+		cycles();
+		stems();
+		shop();
+		morph();
+		pins();
+		toc();
+	});
+})();

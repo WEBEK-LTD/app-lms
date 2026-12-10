@@ -1,0 +1,229 @@
+<?php
+/**
+ * Herbier's frame: the <html> attributes, the numbered navigation, the
+ * header tools and the footer's columns.
+ *
+ * @package YallaFlora
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * <html> carries the Herbier class and the time of day even without JS.
+ *
+ * @param string $out Attributes.
+ * @return string
+ */
+function yf_hb_language_attributes( $out ) {
+	if ( ! yf_hb_active() || is_admin() ) {
+		return $out;
+	}
+	return $out . ' class="hb-root" data-hb-tod="' . esc_attr( yf_hb_tod() ) . '"';
+}
+add_filter( 'language_attributes', 'yf_hb_language_attributes', 30 );
+
+/**
+ * Menu items of a location as a tree (translated by the i18n module).
+ *
+ * @param string $location Theme location.
+ * @return array[] [ [title, url, current, children[]], … ]
+ */
+function yf_hb_menu_tree( $location ) {
+	$locs = get_nav_menu_locations();
+	if ( empty( $locs[ $location ] ) ) {
+		return array();
+	}
+	$items = wp_get_nav_menu_items( $locs[ $location ] );
+	if ( ! is_array( $items ) ) {
+		return array();
+	}
+	_wp_menu_item_classes_by_context( $items );
+	$by   = array();
+	$tree = array();
+	foreach ( $items as $i ) {
+		$by[ $i->ID ] = array(
+			'id'       => (int) $i->ID,
+			'title'    => (string) $i->title,
+			'url'      => (string) $i->url,
+			'current'  => ! empty( $i->current ) || ! empty( $i->current_item_ancestor ),
+			'parent'   => (int) $i->menu_item_parent,
+			'children' => array(),
+		);
+	}
+	foreach ( $by as $id => $node ) {
+		if ( $node['parent'] && isset( $by[ $node['parent'] ] ) ) {
+			$by[ $node['parent'] ]['children'][] = &$by[ $id ];
+		}
+	}
+	foreach ( $by as $id => $node ) {
+		if ( ! $node['parent'] || ! isset( $by[ $node['parent'] ] ) ) {
+			$tree[] = &$by[ $id ];
+		}
+	}
+	return $tree;
+}
+
+/**
+ * The main navigation: a numbered index ("01 Flowers"), each top item
+ * opening a panel of its entries with the count of specimens it holds.
+ *
+ * @return string Safe HTML.
+ */
+function yf_hb_nav() {
+	$tree = yf_hb_menu_tree( 'primary' );
+	if ( ! $tree ) {
+		$tree = array();
+		if ( yf_wc() ) {
+			$tree[] = array(
+				'title'    => __( 'Shop', 'yalla-flora' ),
+				'url'      => wc_get_page_permalink( 'shop' ),
+				'current'  => is_shop(),
+				'children' => array(),
+			);
+		}
+	}
+	$html = '<ol class="hb-nav__list">';
+	$n    = 0;
+	foreach ( $tree as $item ) {
+		++$n;
+		$has  = ! empty( $item['children'] );
+		$pid  = 'hb-nav-p' . $n;
+		$html .= '<li class="hb-nav__item' . ( $item['current'] ? ' is-current' : '' ) . ( $has ? ' has-panel' : '' ) . '">';
+		$html .= '<a class="hb-nav__link" href="' . esc_url( $item['url'] ) . '"' . ( $item['current'] ? ' aria-current="page"' : '' ) . '>';
+		$html .= '<span class="hb-nav__no">' . esc_html( str_pad( (string) $n, 2, '0', STR_PAD_LEFT ) ) . '</span>';
+		$html .= '<span class="hb-nav__t">' . esc_html( $item['title'] ) . '</span></a>';
+		if ( $has ) {
+			$html .= '<button type="button" class="hb-nav__open" aria-expanded="false" aria-controls="' . esc_attr( $pid ) . '"><span class="screen-reader-text">' . esc_html(
+				/* translators: %s: menu item */
+				sprintf( __( 'Open %s', 'yalla-flora' ), $item['title'] )
+			) . '</span>' . yf_hb_icon( 'chevron-down', 16 ) . '</button>';
+			$html .= '<div class="hb-nav__panel" id="' . esc_attr( $pid ) . '"><div class="hb-wrap hb-nav__panel-in">';
+			$html .= '<p class="hb-nav__panel-head"><span class="hb-mono">' . esc_html( str_pad( (string) $n, 2, '0', STR_PAD_LEFT ) ) . '</span> ' . esc_html( $item['title'] ) . '</p>';
+			$html .= '<ol class="hb-nav__sub">';
+			$m     = 0;
+			foreach ( $item['children'] as $c ) {
+				++$m;
+				$html .= '<li><a href="' . esc_url( $c['url'] ) . '"' . ( $c['current'] ? ' aria-current="page"' : '' ) . '><span class="hb-nav__no">' . esc_html( $n . '.' . $m ) . '</span><span>' . esc_html( $c['title'] ) . '</span></a>';
+				if ( ! empty( $c['children'] ) ) {
+					$html .= '<ul class="hb-nav__sub2">';
+					foreach ( $c['children'] as $g ) {
+						$html .= '<li><a href="' . esc_url( $g['url'] ) . '">' . esc_html( $g['title'] ) . '</a></li>';
+					}
+					$html .= '</ul>';
+				}
+				$html .= '</li>';
+			}
+			$html .= '</ol></div></div>';
+		}
+		$html .= '</li>';
+	}
+	return $html . '</ol>';
+}
+
+/**
+ * Language links as a short row: EN · FR · ع.
+ *
+ * @return string Safe HTML.
+ */
+function yf_hb_langs() {
+	if ( ! function_exists( 'yf_i18n_switcher_items' ) || ! function_exists( 'yf_i18n_codes' ) || count( yf_i18n_codes() ) < 2 ) {
+		return '';
+	}
+	$html = '<nav class="hb-langs" aria-label="' . esc_attr__( 'Language', 'yalla-flora' ) . '"><ul>';
+	foreach ( yf_i18n_switcher_items( 'code' ) as $it ) {
+		$short = 'ar' === substr( $it['lang'], 0, 2 ) ? 'ع' : strtoupper( substr( $it['lang'], 0, 2 ) );
+		$html .= '<li><a href="' . esc_url( $it['url'] ) . '" hreflang="' . esc_attr( $it['hreflang'] ) . '" lang="' . esc_attr( $it['lang'] ) . '"' . ( $it['active'] ? ' aria-current="true" class="is-on"' : '' ) . ' title="' . esc_attr( $it['label'] ) . '">' . esc_html( $short ) . '</a></li>';
+	}
+	return $html . '</ul></nav>';
+}
+
+/**
+ * The cart's count (a cart fragment keeps it fresh).
+ *
+ * @return string Safe HTML.
+ */
+function yf_hb_cart_count_html() {
+	$n = ( yf_wc() && WC()->cart ) ? (int) WC()->cart->get_cart_contents_count() : 0;
+	return '<span class="hb-bag__n" data-hb-cart-count>' . esc_html( str_pad( (string) $n, 2, '0', STR_PAD_LEFT ) ) . '</span>';
+}
+
+/**
+ * Cart fragment for Herbier's bag count.
+ *
+ * @param array $f Fragments.
+ * @return array
+ */
+function yf_hb_fragments( $f ) {
+	$f['[data-hb-cart-count]'] = yf_hb_cart_count_html();
+	return $f;
+}
+add_filter( 'woocommerce_add_to_cart_fragments', 'yf_hb_fragments', 30 );
+
+/**
+ * The header tools: search, account, bag.
+ *
+ * @return string Safe HTML.
+ */
+function yf_hb_tools() {
+	$html = '<div class="hb-tools">';
+	$html .= '<button type="button" class="hb-tool" data-yf-open="hb-search" aria-controls="hb-search" aria-haspopup="dialog">' . yf_hb_icon( 'search', 20 ) . '<span class="hb-tool__t">' . esc_html__( 'Search', 'yalla-flora' ) . '</span></button>';
+	if ( yf_wc() ) {
+		$acc   = wc_get_page_permalink( 'myaccount' );
+		$in    = is_user_logged_in();
+		$html .= '<a class="hb-tool" href="' . esc_url( $acc ) . '"' . ( $in ? '' : ' data-yf-auth-open aria-haspopup="dialog"' ) . '>' . yf_hb_icon( 'user', 20 ) . '<span class="hb-tool__t">' . ( $in ? esc_html__( 'Account', 'yalla-flora' ) : esc_html__( 'Sign in', 'yalla-flora' ) ) . '</span></a>';
+		$catalog = function_exists( 'yf_shop_catalog_mode' ) && yf_shop_catalog_mode();
+		if ( ! $catalog ) {
+			$html .= '<a class="hb-tool hb-bag" href="' . esc_url( wc_get_cart_url() ) . '" data-yf-cart-open aria-controls="yf-minicart" aria-haspopup="dialog">' . yf_hb_icon( 'bag', 20 ) . '<span class="hb-tool__t">' . esc_html__( 'Bag', 'yalla-flora' ) . '</span>' . yf_hb_cart_count_html() . '</a>';
+		}
+	}
+	$html .= '<button type="button" class="hb-tool hb-burger" data-yf-open="hb-menu" aria-controls="hb-menu" aria-haspopup="dialog">' . yf_hb_icon( 'menu', 22 ) . '<span class="hb-tool__t">' . esc_html__( 'Index', 'yalla-flora' ) . '</span></button>';
+	return $html . '</div>';
+}
+
+/**
+ * The shop's name as Herbier sets it.
+ *
+ * @return string
+ */
+function yf_hb_shop_name() {
+	return function_exists( 'yf_layout_shop_name' ) ? (string) yf_layout_shop_name() : get_bloginfo( 'name' );
+}
+
+/**
+ * Number of published products (the herbarium's count of specimens).
+ *
+ * @return int
+ */
+function yf_hb_specimen_count() {
+	if ( ! yf_wc() ) {
+		return 0;
+	}
+	$c = wp_count_posts( 'product' );
+	return isset( $c->publish ) ? (int) $c->publish : 0;
+}
+
+/**
+ * The legal and footer menus as flat lists.
+ *
+ * @param string $location Location.
+ * @return array[]
+ */
+function yf_hb_menu_flat( $location ) {
+	$out = array();
+	foreach ( yf_hb_menu_tree( $location ) as $i ) {
+		$out[] = $i;
+		foreach ( $i['children'] as $c ) {
+			$out[] = $c;
+		}
+	}
+	return $out;
+}
+
+/**
+ * The page's main heading block (title band) shared by content templates.
+ *
+ * @param array $a eyebrow, title (safe HTML), lead, no, meta (safe HTML), crumbs (bool).
+ */
+function yf_hb_title_band( array $a ) {
+	yf_hb_part( 'layout/title', $a );
+}
