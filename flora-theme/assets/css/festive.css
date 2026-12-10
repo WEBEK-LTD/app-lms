@@ -1,0 +1,145 @@
+/*
+ * Yalla Flora — Festive (occasion motion). Loaded only while an occasion plays.
+ *
+ * Every colour of the effects lives here as a custom property, so a template
+ * (Atelier, Majorelle, Herbier) retunes an effect in CSS alone. The engine
+ * (assets/js/festive.js) reads them from the scene element.
+ *
+ * Palette, per effect, on .yf-fx-k--<effect> (the scene, the hanging layer,
+ * the header mark and the pause button all carry it):
+ *   --yf-fx-c1  main light / material (defaults to --yf-fx-accent, which
+ *               Flora Admin › Occasions sets per occasion)
+ *   --yf-fx-c2  the deep or shadow tone
+ *   --yf-fx-c3  the highlight (the light caught, undersides of petals)
+ *   --yf-fx-c4  a support tone (bokeh, rings, second light)
+ *   --yf-fx-tint  optional: recolours the petal/leaf art (set by the admin's
+ *               colour tweak; unset = the art's own colours)
+ * Light forms (lanterns, crescent): --yf-fx-line, --yf-fx-core, --yf-fx-halo.
+ * Greeting: --yf-fx-ribbon-bg, --yf-fx-ribbon-ink, --yf-fx-ribbon-edge, --yf-fx-font.
+ * Layers: --yf-fx-z (overlay, above the header), --yf-fx-hang-z (hanging
+ * pieces, under the header), --yf-fx-hero-z (canvas inside a hero),
+ * --yf-fx-veil (mask that keeps the reading column clear).
+ * Hooks: body.yf-fx-on, .yf-fx--<effect>, .yf-fx-occ--<id>; mark a hero with
+ * [data-yf-fx-hero] and a header with [data-yf-fx-header].
+ */
+
+/* ── palettes (retune after the art direction is approved) ──────── */
+.yf-fx-k--foil{--yf-fx-c1:var(--yf-fx-accent,#c9a24a);--yf-fx-c2:#6e4f17;--yf-fx-c3:#fff6d8;--yf-fx-c4:#ecd39a}
+.yf-fx-k--snow{--yf-fx-c1:#ffffff;--yf-fx-c2:#8fa6c0;--yf-fx-c3:#ffffff;--yf-fx-c4:var(--yf-fx-accent,#b9cfe6)}
+.yf-fx-k--petals{--yf-fx-c1:var(--yf-fx-accent,#a3173a);--yf-fx-c2:#4a0414;--yf-fx-c3:#ffd9e1;--yf-fx-c4:var(--yf-fx-accent,#a3173a)}
+.yf-fx-k--breeze{--yf-fx-c1:var(--yf-fx-accent,#e17d9b);--yf-fx-c2:#8f2c4f;--yf-fx-c3:#fff1f5;--yf-fx-c4:#f4b3c5}
+.yf-fx-k--hearts{--yf-fx-c1:var(--yf-fx-accent,#e58fa3);--yf-fx-c2:#9b3a58;--yf-fx-c3:#fff5f7;--yf-fx-c4:#f6b9c2}
+.yf-fx-k--mimosa{--yf-fx-c1:var(--yf-fx-accent,#f2c21b);--yf-fx-c2:#6f8a57;--yf-fx-c3:#fff8c8;--yf-fx-c4:#f7d23a}
+.yf-fx-k--eucalyptus{--yf-fx-c1:var(--yf-fx-accent,#6f8f86);--yf-fx-c2:#2f4743;--yf-fx-c3:#f4f8f6;--yf-fx-c4:#93ada4}
+.yf-fx-k--lanterns{--yf-fx-c1:var(--yf-fx-accent,#e7a53c);--yf-fx-c2:#b0701c;--yf-fx-c3:#fff3d6;--yf-fx-c4:#f5d48f}
+.yf-fx-k--eid{--yf-fx-c1:var(--yf-fx-accent,#d4a44a);--yf-fx-c2:#94691d;--yf-fx-c3:#fff7df;--yf-fx-c4:#efd596}
+.yf-fx-k--adha{--yf-fx-c1:var(--yf-fx-accent,#0f5c3f);--yf-fx-c2:#c69c45;--yf-fx-c3:#fff2cc;--yf-fx-c4:#2f9a6a}
+.yf-fx-k--candles{--yf-fx-c1:var(--yf-fx-accent,#e2b25c);--yf-fx-c2:#ffb357;--yf-fx-c3:#fff1d0;--yf-fx-c4:#f3c77a}
+.yf-fx-k--yennayer{--yf-fx-c1:var(--yf-fx-accent,#e39b2d);--yf-fx-c2:#b4441a;--yf-fx-c3:#ffe3ad;--yf-fx-c4:#f5c46b}
+.yf-fx-k--national{--yf-fx-c1:var(--yf-fx-accent,#c1272d);--yf-fx-c2:#006233;--yf-fx-c3:#fff1e8;--yf-fx-c4:#e8c26a}
+[class*="yf-fx-k--"]{--yf-fx-line:var(--yf-fx-c2);--yf-fx-core:var(--yf-fx-c1);--yf-fx-halo:var(--yf-fx-c1)}
+
+/* ── the canvas layer ────────────────────────────────────────────── */
+.yf-fx{position:fixed;inset:0;z-index:var(--yf-fx-z,101);pointer-events:none;opacity:0;transition:opacity 1.4s cubic-bezier(.16,1,.3,1);contain:strict}
+.yf-fx.is-local{position:absolute;z-index:var(--yf-fx-hero-z,2)}
+.yf-fx.is-ready{opacity:1}
+.yf-fx-canvas{position:absolute;top:0;left:0;display:block;pointer-events:none}
+.yf-fx-canvas.is-veiled{-webkit-mask-image:var(--yf-fx-veil,radial-gradient(ellipse 44% 40% at 50% 54%,rgba(0,0,0,.38) 0,rgba(0,0,0,.38) 45%,#000 100%));mask-image:var(--yf-fx-veil,radial-gradient(ellipse 44% 40% at 50% 54%,rgba(0,0,0,.38) 0,rgba(0,0,0,.38) 45%,#000 100%))}
+.yf-fx-probe{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ── hanging light forms (lanterns, crescent) ───────────────────── */
+.yf-fx-hang{position:absolute;inset-inline:0;top:0;height:0;z-index:var(--yf-fx-hang-z,99);pointer-events:none;opacity:0;transition:opacity .8s ease}
+.yf-fx-hang.is-ready{opacity:1}
+.yf-fx-pend{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;width:calc(40px * var(--yf-fx-scale,1));margin-inline-start:calc(-20px * var(--yf-fx-scale,1));transform-origin:50% 0;transform:translate3d(0,-320px,0);will-change:transform}
+.yf-fx-pend__cord{display:block;width:1px;height:var(--yf-fx-len,80px);background:linear-gradient(to bottom,transparent,var(--yf-fx-line) 40%,var(--yf-fx-line));opacity:.75}
+.yf-fx-pend__body{position:relative;display:block;width:calc(40px * var(--yf-fx-scale,1));height:calc(100px * var(--yf-fx-scale,1));margin-top:-1px}
+.yf-fx-pend--crescent,.yf-fx-pend--crescent .yf-fx-pend__body{width:calc(54px * var(--yf-fx-scale,1))}
+.yf-fx-pend--crescent{margin-inline-start:calc(-27px * var(--yf-fx-scale,1))}
+.yf-fx-pend.is-end{margin-inline-start:0;margin-inline-end:calc(-20px * var(--yf-fx-scale,1))}
+.yf-fx-pend--crescent.is-end{margin-inline-end:calc(-27px * var(--yf-fx-scale,1))}
+.yf-fx-pend--crescent .yf-fx-pend__body{height:calc(54px * var(--yf-fx-scale,1))}
+.yf-fx-pend__halo{position:absolute;inset:-55% -110%;border-radius:50%;background:radial-gradient(closest-side,var(--yf-fx-halo),transparent);opacity:.22;animation:yf-fx-breathe 4.6s ease-in-out infinite}
+.yf-fx-form{position:relative;display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 2.5px var(--yf-fx-halo))}
+.yf-fx-form__line{fill:none;stroke:var(--yf-fx-line);stroke-width:1.35;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.yf-fx-form__line.is-faint{stroke-opacity:.38;stroke-width:1}
+.yf-fx-form__dot{fill:var(--yf-fx-line)}
+.yf-fx-form__s0{stop-color:var(--yf-fx-c3);stop-opacity:.95}
+.yf-fx-form__s1{stop-color:var(--yf-fx-core);stop-opacity:.5}
+.yf-fx-form__s2{stop-color:var(--yf-fx-core);stop-opacity:0}
+.yf-fx-form__core{animation:yf-fx-flicker 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.yf-fx-pend:nth-child(2n) .yf-fx-form__core{animation-duration:4.1s;animation-delay:-1.3s}
+.yf-fx-pend:nth-child(3n) .yf-fx-form__core{animation-duration:2.9s;animation-delay:-.6s}
+.yf-fx-corner{position:absolute;top:22px;inset-inline-end:7%;width:56px;height:56px;animation:yf-fx-float 9s ease-in-out infinite}
+.yf-fx-corner .yf-fx-form{filter:drop-shadow(0 0 3px var(--yf-fx-halo))}
+
+/* ── marks in the header: Yennayer, national days ───────────────── */
+.yf-fx-crest{position:absolute;inset-inline:0;bottom:0;height:0;pointer-events:none;z-index:2}
+.yf-fx-crest__line{position:absolute;inset-inline:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--yf-fx-c1) 18%,var(--yf-fx-c4) 50%,var(--yf-fx-c1) 82%,transparent);opacity:.9;transform-origin:50% 50%;animation:yf-fx-line-in 1.4s cubic-bezier(.16,1,.3,1) both;overflow:hidden}
+.yf-fx-crest__line::after{content:"";position:absolute;top:-1px;bottom:-1px;width:160px;inset-inline-start:-160px;background:linear-gradient(90deg,transparent,var(--yf-fx-c3),transparent);filter:blur(.5px);animation:yf-fx-run 7s linear 1.4s infinite}
+.yf-fx-crest__mark{position:absolute;top:12px;left:50%;width:var(--yf-fx-mark-size,46px);height:var(--yf-fx-mark-size,46px);margin-left:calc(var(--yf-fx-mark-size,46px) / -2)}
+.yf-fx-has-crest .yf-fx-ribbon{top:calc(var(--yf-fx-mark-size,46px) + 26px)}
+.yf-fx-crest__mark svg{display:block;width:100%;height:100%;overflow:visible}
+.yf-fx-crest__glow,.yf-fx-crest__draw{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.yf-fx-crest__glow{stroke:var(--yf-fx-c1);stroke-width:9;opacity:.18;filter:blur(2px);animation:yf-fx-draw 2.4s cubic-bezier(.65,0,.35,1) .5s forwards,yf-fx-breathe 5s ease-in-out 3s infinite}
+.yf-fx-crest__draw{stroke:var(--yf-fx-line);stroke-width:2.6;animation:yf-fx-draw 2.4s cubic-bezier(.65,0,.35,1) .5s forwards}
+.yf-fx-crest--yennayer{--yf-fx-line:var(--yf-fx-c1)}
+.yf-fx-crest--national .yf-fx-crest__line{height:2px;background:linear-gradient(90deg,transparent,var(--yf-fx-c1) 12%,var(--yf-fx-c1) 88%,transparent)}
+.yf-fx-crest--national{--yf-fx-mark-size:34px}
+.yf-fx-crest--national .yf-fx-crest__draw{stroke:var(--yf-fx-c2);stroke-width:2.4}
+.yf-fx-crest--national .yf-fx-crest__glow{stroke:var(--yf-fx-c2)}
+
+/* ── the greeting ────────────────────────────────────────────────── */
+.yf-fx-ribbon{position:absolute;top:18px;left:50%;display:flex;flex-direction:column;align-items:center;max-width:min(90vw,560px);padding:11px 26px 12px;border-radius:999px;transform:translateX(-50%);background:var(--yf-fx-ribbon-bg,rgba(255,255,255,.62));border:1px solid var(--yf-fx-ribbon-edge,rgba(255,255,255,.75));box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 18px 40px -22px var(--yf-fx-c1);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);color:var(--yf-fx-ribbon-ink,var(--yf-ink,#1f1a17));pointer-events:none;animation:yf-fx-ribbon-in .9s cubic-bezier(.16,1,.3,1) .5s both;transition:opacity .6s ease,transform .7s cubic-bezier(.65,0,.35,1)}
+.yf-fx-ribbon__text{display:block;font:600 12px/1.3 var(--yf-fx-font,var(--yf-font-body,system-ui,sans-serif));letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;background:linear-gradient(100deg,currentColor 42%,var(--yf-fx-c1) 50%,currentColor 58%) 100% 0/260% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;clip-path:inset(0 100% 0 0);animation:yf-fx-text-in 1.1s cubic-bezier(.65,0,.35,1) .9s forwards,yf-fx-sheen 5.5s ease-in-out 2.2s infinite}
+.yf-fx-ribbon[dir="rtl"] .yf-fx-ribbon__text{letter-spacing:0;text-transform:none;font-size:14px;clip-path:inset(0 0 0 100%)}
+.yf-fx-ribbon__line{display:block;width:72%;height:1px;margin-top:7px;background:linear-gradient(90deg,transparent,var(--yf-fx-c1),transparent);transform:scaleX(0);animation:yf-fx-scale-in 1.2s cubic-bezier(.16,1,.3,1) 1.3s forwards}
+.yf-fx-ribbon.is-tucked{opacity:0;transform:translate(-50%,-22px)}
+
+/* ── pause control (WCAG 2.2.2) ──────────────────────────────────── */
+.yf-fx-toggle{position:fixed;bottom:calc(20px + var(--yf-float-offset,0px));inset-inline-start:20px;z-index:95;display:inline-flex;align-items:center;gap:0;height:38px;min-width:38px;padding:0 11px;border:1px solid var(--yf-fx-toggle-edge,rgba(31,26,23,.12));border-radius:999px;background:var(--yf-fx-toggle-bg,rgba(255,255,255,.7));color:var(--yf-fx-toggle-ink,var(--yf-ink,#1f1a17));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px -18px rgba(31,26,23,.5);font:500 12.5px/1 var(--yf-font-body,system-ui,sans-serif);cursor:pointer;opacity:0;animation:yf-fx-fade-in .6s ease 1.6s forwards;transition:opacity .5s ease,visibility .5s,gap .35s cubic-bezier(.16,1,.3,1)}
+.yf-fx-toggle svg{flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.yf-fx-toggle__play{display:none;fill:currentColor;stroke:none}
+.yf-fx-toggle.is-paused .yf-fx-toggle__play{display:inline}
+.yf-fx-toggle.is-paused .yf-fx-toggle__pause{display:none}
+.yf-fx-toggle__label{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .45s cubic-bezier(.16,1,.3,1)}
+.yf-fx-toggle:hover,.yf-fx-toggle:focus-visible{gap:8px}
+.yf-fx-toggle:hover .yf-fx-toggle__label,.yf-fx-toggle:focus-visible .yf-fx-toggle__label{max-width:200px}
+.yf-fx-toggle:focus-visible{outline:2px solid var(--yf-fx-c1);outline-offset:3px}
+.yf-fx-toggle.is-done{opacity:0 !important;visibility:hidden;animation:none}
+body:has(.yf-wa-float--start) .yf-fx-toggle{bottom:calc(88px + var(--yf-float-offset,0px))}
+
+/* ── admin previews and small boxes ──────────────────────────────── */
+.yf-fx--box{position:absolute;inset:0;z-index:2}
+[data-yf-fx-box] .yf-fx-hang{z-index:3}
+[data-yf-fx-box] .yf-fx-ribbon{top:10px;padding:7px 16px 8px}
+[data-yf-fx-box] .yf-fx-ribbon__text{font-size:9.5px;letter-spacing:.2em}
+[data-yf-fx-box] .yf-fx-ribbon[dir="rtl"] .yf-fx-ribbon__text{font-size:11px}
+[data-yf-fx-box] .yf-fx-crest__mark{top:6px;width:26px;height:26px;margin-left:-13px}
+[data-yf-fx-box].yf-fx-has-crest .yf-fx-ribbon,[data-yf-fx-box] .yf-fx-has-crest .yf-fx-ribbon{top:40px}
+[data-yf-fx-box] .yf-fx-corner{top:10px;width:30px;height:30px}
+
+/* ── pause and still states ─────────────────────────────────────── */
+.is-paused,.is-paused *{animation-play-state:paused !important}
+.yf-fx.is-still ~ .yf-fx-hang .yf-fx-pend,.is-still .yf-fx-pend{transform:none}
+@media (prefers-reduced-motion:reduce){
+	.yf-fx-hang *,.yf-fx-crest *,.yf-fx-ribbon,.yf-fx-ribbon *,.yf-fx-corner,.yf-fx-toggle{animation:none !important;transition:none !important}
+	.yf-fx-pend{transform:none !important}
+	.yf-fx-crest__glow,.yf-fx-crest__draw{stroke-dashoffset:0}
+	.yf-fx-ribbon__text{clip-path:none}
+	.yf-fx-ribbon__line{transform:none}
+	.yf-fx-toggle{display:none}
+}
+
+@keyframes yf-fx-flicker{0%,100%{opacity:1;transform:scale(1)}18%{opacity:.86;transform:scale(.97)}34%{opacity:1;transform:scale(1.02)}52%{opacity:.9}71%{opacity:.97;transform:scale(.99)}}
+@keyframes yf-fx-breathe{0%,100%{opacity:.16}50%{opacity:.3}}
+@keyframes yf-fx-float{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@keyframes yf-fx-draw{to{stroke-dashoffset:0}}
+@keyframes yf-fx-line-in{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:.9}}
+@keyframes yf-fx-run{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 320px))}}
+@keyframes yf-fx-ribbon-in{from{opacity:0;transform:translate(-50%,-14px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes yf-fx-text-in{to{clip-path:inset(0 0 0 0)}}
+@keyframes yf-fx-sheen{0%,60%{background-position:100% 0}100%{background-position:0 0}}
+@keyframes yf-fx-scale-in{to{transform:scaleX(1)}}
+@keyframes yf-fx-fade-in{to{opacity:1}}
+[dir="rtl"] .yf-fx-crest__line::after{animation-name:yf-fx-run-rtl}
+@keyframes yf-fx-run-rtl{from{transform:translateX(0)}to{transform:translateX(calc(-100vw - 320px))}}
