@@ -1,0 +1,47 @@
+/* Flora Admin › Occasions: the cards and their live preview stages. */
+.yf-fx-now{display:flex;align-items:center;gap:14px;padding:16px 18px;margin-bottom:14px}
+.yf-fx-now>.yl-ic{color:var(--brand);flex:none}
+.yf-fx-now .t{flex:1;min-width:0}.yf-fx-now .t b{display:block}.yf-fx-now .t span{color:var(--mut);font-size:13px}
+
+.yf-fx-form{display:block}
+.yf-fx-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;align-items:start}
+.yf-fx-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.yf-fx-card__body{padding:16px 18px 14px}
+.yf-fx-card__hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.yf-fx-card__hd .yl-h2{font-size:16.5px}
+.yf-fx-card__hd .yf-pill{flex:none}
+.yf-fx-card__about{margin:6px 0 0;color:var(--mut);font-size:13.5px;line-height:1.45}
+.yf-fx-card__when{display:flex;align-items:center;gap:7px;margin:10px 0 2px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.yf-fx-card__when .yl-ic{color:var(--mut);flex:none}
+.yf-fx-card .yl-f{grid-template-columns:minmax(0,1fr) auto;padding:12px 0;gap:8px 16px}
+.yf-fx-card .yl-f:has(.yl-seg),.yf-fx-card .yl-f:has(.yf-i18n),.yf-fx-card .yl-f:has(select){grid-template-columns:minmax(0,1fr)}
+.yf-fx-card .yl-f .yl-unit{max-width:200px}
+.yf-fx-card .yl-f .yl-field{min-width:0}
+.yf-fx-card .yl-f .lb b{font-size:14px}.yf-fx-card .yl-f .lb span{font-size:12.5px}
+.yf-fx-card__more{border-top:1px solid var(--line-2,var(--line));margin-top:2px}
+.yf-fx-card__more>summary{display:flex;align-items:center;gap:8px;padding:12px 0;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink-2);list-style:none}
+.yf-fx-card__more>summary::-webkit-details-marker{display:none}
+.yf-fx-card__more>summary::after{content:"";margin-inline-start:auto;width:8px;height:8px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);transition:transform .2s}
+.yf-fx-card__more[open]>summary::after{transform:rotate(-135deg)}
+.yf-fx-card__more>.yl-f:last-child{border-bottom:0}
+.yf-fx-card__ft{display:flex;flex-wrap:wrap;gap:6px;margin:8px -8px 0}
+.yf-fx-card.is-custom .yf-fx-card__ft{margin-top:12px}
+.yf-fx-form>.yl-savebar{position:sticky;bottom:0;margin-top:14px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line);padding:12px 16px}
+
+/* The stage: a miniature light page (a header bar, a hero) the engine plays in. */
+.yf-fx-stage{position:relative;height:190px;overflow:hidden;isolation:isolate;background:#f8f5f0;color:#1f1a17;border-bottom:1px solid var(--line)}
+.yf-fx-stage__hd{position:relative;display:flex;align-items:center;gap:10px;height:34px;padding:0 16px;background:#fbf9f6;border-bottom:1px solid rgba(31,26,23,.1)}
+.yf-fx-stage__hd>i{width:46px;height:8px;border-radius:4px;background:#1f1a17;margin-inline-end:10px}
+.yf-fx-stage__hd>b{width:28px;height:5px;border-radius:3px;background:rgba(31,26,23,.28)}
+.yf-fx-stage__hero{position:absolute;inset:34px 0 0;padding:34px 16px 0}
+.yf-fx-stage__hero>b{display:block;height:7px;border-radius:4px;background:rgba(31,26,23,.16);margin-bottom:9px}
+.yf-fx-stage__hero>.a{width:24%;height:5px;background:rgba(150,40,70,.35)}
+.yf-fx-stage__hero>.b{width:46%;height:14px;background:rgba(31,26,23,.75)}
+.yf-fx-stage__hero>.c{width:38%}
+.yf-fx-stage__hero em{position:absolute;inset-inline-end:16px;top:20px;bottom:-30px;width:34%;border-radius:14px;background:linear-gradient(160deg,#d9c6b8,#b98e84 55%,#7f6a52)}
+
+.yf-fx-hijri{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px}
+.yf-fx-hijri li{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:8px 12px;border:1px solid var(--line);border-radius:10px}
+.yf-fx-hijri li span{color:var(--mut)}
+
+@media (max-width:600px){.yf-fx-cards{grid-template-columns:1fr}.yf-fx-now{flex-wrap:wrap}}

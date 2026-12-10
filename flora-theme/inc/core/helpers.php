@@ -21,6 +21,7 @@ function yf_module_order() {
 		'delivery',  // Zones (country › city › area), delivery days and slots, checkout.
 		'marketing', // Popups, flash sales, free gifts, offers.
 		'sections',  // Page sections for the Yalla Editor and Elementor.
+		'festive',   // Occasion decorations (Ramadan, Eid, New Year, Mother's Day…) and Flora Admin › Occasions.
 		'majorelle', // The second template: its parts, sections, assets and demo.
 		'seo',       // Meta, schema, sitemaps, robots, redirects.
 		'auth',      // Sign-in with WhatsApp (Waabek) or email.
