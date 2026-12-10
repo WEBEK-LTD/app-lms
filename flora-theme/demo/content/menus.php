@@ -54,11 +54,16 @@ $l_weddings  = array( 'en' => 'Weddings & events', 'fr' => 'Mariages & événeme
 $l_corporate = array( 'en' => 'Corporate gifts', 'fr' => 'Cadeaux d’entreprise', 'ar' => 'هدايا الشركات' );
 $l_about     = array( 'en' => 'About us', 'fr' => 'À propos', 'ar' => 'من نحن' );
 $l_contact   = array( 'en' => 'Contact', 'fr' => 'Contact', 'ar' => 'اتصل بنا' );
+$l_home      = array( 'en' => 'Home', 'fr' => 'Accueil', 'ar' => 'الرئيسية' );
 
 return array(
 	'primary' => array(
 		'name'  => 'Kech Flora — main menu',
 		'items' => array(
+			array(
+				'page'  => 'home',
+				'label' => $l_home,
+			),
 			array(
 				'cat'   => 'best-sellers',
 				'label' => array( 'en' => 'Best sellers', 'fr' => 'Meilleures ventes', 'ar' => 'الأكثر طلباً' ),
@@ -103,6 +108,10 @@ return array(
 		'name'  => 'Kech Flora — mobile menu',
 		'items' => array(
 			array(
+				'page'  => 'home',
+				'label' => $l_home,
+			),
+			array(
 				'wc'    => 'shop',
 				'label' => array( 'en' => 'All gifts', 'fr' => 'Tous les cadeaux', 'ar' => 'كل الهدايا' ),
 			),
@@ -146,6 +155,10 @@ return array(
 	'footer'  => array(
 		'name'  => 'Kech Flora — footer',
 		'items' => array(
+			array(
+				'page'  => 'home',
+				'label' => $l_home,
+			),
 			array(
 				'wc'    => 'shop',
 				'label' => array( 'en' => 'Shop all gifts', 'fr' => 'Toute la boutique', 'ar' => 'كل المتجر' ),
