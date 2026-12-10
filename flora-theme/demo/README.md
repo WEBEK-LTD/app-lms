@@ -26,7 +26,7 @@ Product fields:
 Prices run from 99 to 2,199 MAD.
 
 ## Gaps / notes
-- **No images were downloaded.** They are served from `static.wixstatic.com`, which the build environment's network blocks. `images/` is therefore empty and every image is listed as `remote_images` / `remote_image`. Once that host is allowed, run `python3 flora-theme/demo/fetch_images.py`. It writes `images/<slug>-<n>.webp`, `images/categories/*.webp` and `images/banners/*.webp` (WebP q80, max 1400 px) and fills in the local paths in `catalog.json`.
+- **Images.** These were downloaded later, once `static.wixstatic.com` was allowed. They are at max 1000 px, WebP q78, in `images/<slug>-<n>.webp`, `images/categories/` and `images/banners/`. In `catalog.json` the `images` / `image` / `file` fields are still empty, so the importer finds files by name. `fetch_images.py` can re-download everything; its defaults are 1400 px / q80.
 - **Translations are mostly missing on the site itself.**
   - The site translates its category names (12 of 26 have fr/ar names).
   - Only 4 product names have Arabic versions.
@@ -43,3 +43,22 @@ Prices run from 99 to 2,199 MAD.
 - The delivery cut-off is inconsistent on the site: the shipping policy says same-day for orders before 15:00, the FAQ says 17:00.
 - The parallax banner (`9cef8832…jpg`) looks like a Wix stock image. Check its licence before shipping it with the theme.
 - The texts under `reference` contain real business contact details (phones, e-mail, address). They are for reference only; replace them with placeholders in public demo content.
+
+## Full catalog (`catalog-full.json`)
+A second, complete export: the same shape as `catalog.json`, plus `categories[].products` and `pages`. It was collected on 2026-12-10.
+
+| Item | Count |
+|---|---|
+| Products | 193, every product on the site (the 7 with accented URLs included) |
+| Product images | 201, every image of every product, in `images/<slug>-<n>.webp` (max 1000 px, q78) |
+| Categories | 26, each with its product slugs |
+| Pages | 15, from the site's pages sitemap, with `title` / `text` in en and fr/ar where the site translates them |
+| HD banners | 4 in `images/banners-hd/` (max 2400 px, q80): hero, promo graphic, and the 2 category images. The stock parallax image was skipped. |
+
+Notes:
+- `catalog-full.json` contains no hand-written translations. Only text the site itself provides is included: 8 product names/descriptions in Arabic, and none in French.
+- Page `text` is the visible page text; the home and blog pages include product-grid text.
+- When a fr/ar page is identical to the English one, its field is empty. The FAQ and contact pages are not translated on the site.
+- `images/red-roses-white-lilies-1.webp` comes from a 400 px original. It is the only image smaller than 1000 px.
+- `category-get-well` looks like a Wix stock image. Check its licence before shipping it with the theme.
+- Blog posts were not collected.
