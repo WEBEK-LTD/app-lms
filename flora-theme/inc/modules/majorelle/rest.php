@@ -4,6 +4,8 @@
  * /wp-json/yf-mj/v1/catalogue filters every published product without a
  * page reload. Parameters:
  *   cat     category ID (children included)
+ *   tag     occasion (product tag) ID
+ *   s       words to search for
  *   colour  colour family (yf_img_hue_groups())
  *   price   "min-max" in the shop's currency (either side may be empty)
  *   sale    1 = on sale (the flash sale included)
@@ -30,6 +32,8 @@ function yf_mj_rest_routes() {
 			'callback'            => 'yf_mj_rest_catalogue',
 			'args'                => array(
 				'cat'    => array( 'sanitize_callback' => 'absint' ),
+				'tag'    => array( 'sanitize_callback' => 'absint' ),
+				's'      => array( 'sanitize_callback' => 'sanitize_text_field' ),
 				'colour' => array( 'sanitize_callback' => 'sanitize_key' ),
 				'price'  => array( 'sanitize_callback' => 'sanitize_text_field' ),
 				'sale'   => array( 'sanitize_callback' => 'absint' ),
@@ -71,6 +75,44 @@ function yf_mj_catalogue_ids( array $f ) {
 							'include_children' => true,
 						),
 					),
+				)
+			)
+		);
+		$ids = array_values( array_intersect( $ids, $in ) );
+	}
+	if ( ! empty( $f['tag'] ) ) {
+		$in  = array_map(
+			'intval',
+			get_posts(
+				array(
+					'post_type'        => 'product',
+					'post_status'      => 'publish',
+					'posts_per_page'   => -1,
+					'fields'           => 'ids',
+					'suppress_filters' => true,
+					'tax_query'        => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+						array(
+							'taxonomy' => 'product_tag',
+							'terms'    => array( (int) $f['tag'] ),
+						),
+					),
+				)
+			)
+		);
+		$ids = array_values( array_intersect( $ids, $in ) );
+	}
+	if ( isset( $f['s'] ) && '' !== trim( (string) $f['s'] ) ) {
+		// The shop's own search (the i18n module searches the translations too).
+		$in  = array_map(
+			'intval',
+			get_posts(
+				array(
+					'post_type'        => 'product',
+					'post_status'      => 'publish',
+					'posts_per_page'   => -1,
+					'fields'           => 'ids',
+					's'                => trim( (string) $f['s'] ),
+					'suppress_filters' => false,
 				)
 			)
 		);
@@ -156,6 +198,8 @@ function yf_mj_catalogue_ids( array $f ) {
 function yf_mj_rest_catalogue( WP_REST_Request $req ) {
 	$f      = array(
 		'cat'    => (int) $req->get_param( 'cat' ),
+		'tag'    => (int) $req->get_param( 'tag' ),
+		's'      => (string) $req->get_param( 's' ),
 		'colour' => (string) $req->get_param( 'colour' ),
 		'price'  => (string) $req->get_param( 'price' ),
 		'sale'   => (int) $req->get_param( 'sale' ),

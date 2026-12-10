@@ -385,7 +385,7 @@ function yf_img_tint( $hex, $w ) {
 
 /* ── Cut-outs ────────────────────────────────────────────────────── */
 
-const YF_IMG_CUTOUT_VERSION = 2;
+const YF_IMG_CUTOUT_VERSION = 3;
 
 /**
  * The cut-out of an attachment, if one is usable.
@@ -518,7 +518,7 @@ function yf_img_cutout_make( $att ) {
 		return $fail( 'ground' );
 	}
 	// Flood the ground from the edges.
-	$tol  = 34;
+	$tol  = (int) apply_filters( 'yf_img_cutout_tolerance', 16 );
 	$bg   = str_repeat( "\0", $w * $h );
 	if ( $own_alpha ) {
 		$mean = array( -999, -999, -999 ); // Nothing is "near" the ground: alpha alone decides.

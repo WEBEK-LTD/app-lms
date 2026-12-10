@@ -12292,3 +12292,36 @@ msgstr[2] "هديتان"
 msgstr[3] "%s هدايا"
 msgstr[4] "%s هدية"
 msgstr[5] "%s هدية"
+
+msgid "+ hour"
+msgstr "+ الساعة"
+
+msgid "Any slot"
+msgstr "أي موعد"
+
+msgid "Any time"
+msgstr "أي وقت"
+
+msgid "Before %s"
+msgstr "قبل %s"
+
+msgid "Hour"
+msgstr "الساعة"
+
+msgid "Photograph %1$d of %2$d, full screen"
+msgstr "الصورة %1$d من %2$d، ملء الشاشة"
+
+msgid "Search %d gifts"
+msgstr "ابحث في %d هدية"
+
+msgid "Sign in with WhatsApp"
+msgstr "الدخول عبر واتساب"
+
+msgid "Today before %s"
+msgstr "اليوم قبل %s"
+
+msgid "or as a guest"
+msgstr "أو كضيف"
+
+msgid "or with email"
+msgstr "أو بالبريد الإلكتروني"

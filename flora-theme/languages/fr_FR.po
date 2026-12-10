@@ -12172,3 +12172,36 @@ msgid "%s gift"
 msgid_plural "%s gifts"
 msgstr[0] "%s cadeau"
 msgstr[1] "%s cadeaux"
+
+msgid "+ hour"
+msgstr "+ heure"
+
+msgid "Any slot"
+msgstr "Tout créneau"
+
+msgid "Any time"
+msgstr "À tout moment"
+
+msgid "Before %s"
+msgstr "Avant %s"
+
+msgid "Hour"
+msgstr "Heure"
+
+msgid "Photograph %1$d of %2$d, full screen"
+msgstr "Photo %1$d sur %2$d, plein écran"
+
+msgid "Search %d gifts"
+msgstr "Chercher parmi %d cadeaux"
+
+msgid "Sign in with WhatsApp"
+msgstr "Se connecter avec WhatsApp"
+
+msgid "Today before %s"
+msgstr "Aujourd’hui avant %s"
+
+msgid "or as a guest"
+msgstr "ou en invité"
+
+msgid "or with email"
+msgstr "ou par e-mail"

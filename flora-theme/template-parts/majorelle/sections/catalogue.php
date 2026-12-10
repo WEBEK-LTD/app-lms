@@ -17,8 +17,12 @@ defined( 'ABSPATH' ) || exit;
 $s     = $args['s'];
 $uid   = $args['uid'];
 $cat   = absint( $s['cat'] ?? 0 );
+$tag   = absint( $s['tag'] ?? 0 );
+$q     = trim( (string) ( $s['s'] ?? '' ) );
 $f     = array(
 	'cat'    => $cat,
+	'tag'    => $tag,
+	's'      => $q,
 	'colour' => isset( $_GET['mj_colour'] ) ? sanitize_key( wp_unslash( $_GET['mj_colour'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification -- a public filter.
 	'sale'   => isset( $_GET['mj_sale'] ) ? 1 : 0, // phpcs:ignore WordPress.Security.NonceVerification
 	'price'  => '',
@@ -37,8 +41,8 @@ global $wpdb;
 $prices = array_map( 'floatval', (array) $wpdb->get_col( "SELECT l.min_price FROM {$wpdb->prefix}wc_product_meta_lookup l INNER JOIN {$wpdb->posts} p ON p.ID = l.product_id WHERE p.post_type = 'product' AND p.post_status = 'publish' AND l.min_price > 0 ORDER BY l.min_price" ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 if ( count( $prices ) >= 8 ) {
 	$cuts = array();
-	foreach ( array( 0.25, 0.5, 0.75 ) as $q ) {
-		$v      = $prices[ (int) floor( $q * ( count( $prices ) - 1 ) ) ];
+	foreach ( array( 0.25, 0.5, 0.75 ) as $quart ) {
+		$v      = $prices[ (int) floor( $quart * ( count( $prices ) - 1 ) ) ];
 		$r      = $v >= 1000 ? 100 : 50;
 		$cuts[] = (int) ( round( $v / $r ) * $r );
 	}
@@ -73,20 +77,22 @@ $views = '<div class="mj-seg mj-glass" role="radiogroup" aria-label="' . esc_att
 	. '<button type="button" role="radio" aria-checked="false" data-mj-view="index">' . esc_html__( 'Index', 'yalla-flora' ) . '</button>'
 	. '<button type="button" role="radio" aria-checked="false" data-mj-view="colour">' . esc_html__( 'Colour', 'yalla-flora' ) . '</button></div>';
 ?>
-<div class="mj-cat" data-mj-catalogue data-auto="<?php echo empty( $s['auto'] ) ? 'click' : 'scroll'; ?>" data-per="<?php echo (int) $per; ?>" data-total="<?php echo (int) $total; ?>" data-cat="<?php echo (int) $cat; ?>" data-colour="<?php echo esc_attr( $f['colour'] ); ?>" data-sale="<?php echo (int) $f['sale']; ?>" data-endpoint="<?php echo esc_url( rest_url( 'yf-mj/v1/catalogue' ) ); ?>" data-lang="<?php echo esc_attr( function_exists( 'yf_lang' ) ? yf_lang() : '' ); ?>">
+<div class="mj-cat" data-mj-catalogue data-auto="<?php echo empty( $s['auto'] ) ? 'click' : 'scroll'; ?>" data-per="<?php echo (int) $per; ?>" data-total="<?php echo (int) $total; ?>" data-cat="<?php echo (int) $cat; ?>" data-tag="<?php echo (int) $tag; ?>" data-s="<?php echo esc_attr( $q ); ?>" data-colour="<?php echo esc_attr( $f['colour'] ); ?>" data-sale="<?php echo (int) $f['sale']; ?>" data-endpoint="<?php echo esc_url( rest_url( 'yf-mj/v1/catalogue' ) ); ?>" data-lang="<?php echo esc_attr( function_exists( 'yf_lang' ) ? yf_lang() : '' ); ?>">
 	<?php if ( empty( $s['no_head'] ) ) : ?>
 		<div class="mj-wrap"><?php echo yf_mj_head( $s, $uid, array( 'aside' => $views ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></div>
 	<?php endif; ?>
 	<div class="mj-filters" data-mj-filters>
 		<div class="mj-wrap">
 			<div class="mj-filters__bar mj-glass">
+				<label class="mj-fsearch"><span class="mj-sr"><?php esc_html_e( 'Search the shop', 'yalla-flora' ); ?></span><?php echo yf_icon( 'search', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?><input type="search" data-mj-f-s value="<?php echo esc_attr( $q ); ?>" placeholder="<?php echo esc_attr( sprintf( /* translators: %d: number of products */ __( 'Search %d gifts', 'yalla-flora' ), $all ) ); ?>" autocomplete="off"></label>
+				<button type="button" class="mj-ftoggle" data-mj-ftoggle aria-expanded="false" aria-controls="<?php echo esc_attr( $uid ); ?>-tools"><?php echo yf_icon( 'filter', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?><span><?php esc_html_e( 'Filter', 'yalla-flora' ); ?></span><b class="mj-num" data-mj-fcount hidden>0</b></button>
 				<div class="mj-filters__chips" role="group" aria-label="<?php esc_attr_e( 'Collections', 'yalla-flora' ); ?>">
 					<a class="mj-fchip<?php echo $cat ? '' : ' is-on'; ?>" href="<?php echo esc_url( $shop ); ?>" data-mj-f-cat="0" aria-pressed="<?php echo $cat ? 'false' : 'true'; ?>"><?php esc_html_e( 'All', 'yalla-flora' ); ?> <sup class="mj-num"><?php echo (int) $all; ?></sup></a>
 					<?php foreach ( $cats as $c ) : ?>
 						<a class="mj-fchip<?php echo $cat === $c['term_id'] ? ' is-on' : ''; ?>" href="<?php echo esc_url( $c['link'] ); ?>" data-mj-f-cat="<?php echo (int) $c['term_id']; ?>" aria-pressed="<?php echo $cat === $c['term_id'] ? 'true' : 'false'; ?>"><?php echo esc_html( $c['name'] ); ?> <sup class="mj-num"><?php echo (int) $c['count']; ?></sup></a>
 					<?php endforeach; ?>
 				</div>
-				<div class="mj-filters__tools">
+				<div class="mj-filters__tools" id="<?php echo esc_attr( $uid ); ?>-tools">
 					<?php if ( $bands ) : ?>
 						<label class="mj-fsel"><span class="mj-sr"><?php esc_html_e( 'Price', 'yalla-flora' ); ?></span>
 							<select data-mj-f-price>

@@ -47,6 +47,7 @@ require YF_MJ_DIR . 'home.php';
 require YF_MJ_DIR . 'sections.php';
 require YF_MJ_DIR . 'rest.php';
 require YF_MJ_DIR . 'shop.php';
+require YF_MJ_DIR . 'product.php';
 require YF_MJ_DIR . 'forms.php';
 
 if ( is_admin() ) {

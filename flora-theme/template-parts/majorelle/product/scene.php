@@ -48,11 +48,11 @@ if ( '' !== $arrive ) {
 		<path d="M50 34 L22 24" pathLength="1"/><path d="M52 40 L80 24" pathLength="1"/><path d="M50 64 L80 82" pathLength="1"/><path d="M47 52 L20 64" pathLength="1"/>
 	</svg>
 	<i class="mj-scene__dot mj-scene__dot--1" aria-hidden="true"></i><i class="mj-scene__dot mj-scene__dot--2" aria-hidden="true"></i>
-	<div class="mj-scene__obj"><?php echo yf_mj_obj( $d, '', array( 'eager' => ! empty( $args['eager'] ), 'sizes' => '(min-width: 900px) 460px, 80vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></div>
+	<div class="mj-scene__obj" data-att="<?php echo (int) $d['att']; ?>"><?php echo yf_mj_obj( $d, '', array( 'eager' => ! empty( $args['eager'] ), 'sizes' => '(min-width: 900px) 460px, 80vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></div>
 	<?php foreach ( $tags as $k => $t ) : ?>
 		<p class="mj-tag mj-tag--<?php echo (int) $k + 1; ?> mj-glass">
 			<span class="mj-mono"><?php echo esc_html( $t[1] ); ?></span>
-			<b class="mj-num"<?php echo 'arrive' === $t[0] && $until ? ' data-mj-until="' . esc_attr( (string) ( $until * 1000 ) ) . '"' : ''; ?>><?php echo esc_html( $t[2] ); ?><?php echo 'arrive' === $t[0] && $until ? ' · <span data-mj-left>' . esc_html( yf_mj_clock_left( $until ) ) . '</span>' : ''; ?></b>
+			<b class="mj-num"<?php echo 'arrive' === $t[0] && $until ? ' data-mj-until="' . esc_attr( (string) ( $until * 1000 ) ) . '"' : ''; ?>><?php echo esc_html( $t[2] ); ?><?php echo 'arrive' === $t[0] && $until ? ' · <bdi dir="ltr" data-mj-left>' . esc_html( yf_mj_clock_left( $until ) ) . '</bdi>' : ''; ?></b>
 		</p>
 	<?php endforeach; ?>
 	<?php if ( $sw ) : ?>

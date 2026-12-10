@@ -77,7 +77,8 @@ function yf_mj_header_state( $state ) {
 	} elseif ( is_singular() ) {
 		$first = yf_mj_page_sections( (int) get_queried_object_id() );
 		$first = $first ? reset( $first ) : null;
-		if ( $first && 'hero' === ( $first['type'] ?? '' ) ) {
+		// Only a full photograph runs under the glass bar; other heroes keep their crumbs clear.
+		if ( $first && ( 'stage' === ( $first['type'] ?? '' ) || ( 'hero' === ( $first['type'] ?? '' ) && 'full' === ( $first['style'] ?? 'full' ) ) ) ) {
 			$state['over'] = true;
 		}
 	}
@@ -253,3 +254,20 @@ function yf_mj_wordmark( $context = 'header' ) {
 	}
 	return '<a class="mj-word yf-logo" href="' . esc_url( home_url( '/' ) ) . '" rel="home"><span class="mj-sr">' . esc_html( $name ) . '</span><span aria-hidden="true">' . $word . '</span></a>';
 }
+
+/**
+ * Numbers stay in Western digits in every language (LIGHT-STAGE §10):
+ * prices, counts and countdowns are set in the mono face.
+ *
+ * @param string $formatted Formatted number.
+ * @return string
+ */
+function yf_mj_western_digits( $formatted ) {
+	if ( ! yf_mj_active() ) {
+		return $formatted;
+	}
+	return strtr( (string) $formatted, array( '٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4', '٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9', '٫' => '.', '٬' => ',' ) );
+}
+add_filter( 'number_format_i18n', 'yf_mj_western_digits', 99 );
+add_filter( 'woocommerce_price_format', 'yf_mj_western_digits', 99 );
+add_filter( 'formatted_woocommerce_price', 'yf_mj_western_digits', 99 );

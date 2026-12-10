@@ -410,3 +410,27 @@ textarea.mj-input{resize:vertical;min-block-size:140px}
 .mj-steps__card .mj-steps__ic{justify-self:start;color:var(--mj-brass)}
 @media (max-width:900px){.mj-steps--sticky{grid-template-columns:1fr}.mj-steps__pin{position:static}.mj-steps__big{display:none}.mj-steps__card{opacity:1}.mj-steps__flow{padding:0;gap:28px}}
 @media (prefers-reduced-motion:reduce){.mj-steps__bign{transition:none}}
+
+/* ── Light Stage: objects on the inner pages (LIGHT-STAGE §4) ─────── */
+/* A cut-out stands on a glow instead of filling a box. */
+.mj-obj:has(> img.mj-cut),.mj-obj:has(> a > img.mj-cut){overflow:visible;background:radial-gradient(60% 50% at 50% 62%,var(--mj-tint-1,rgba(255,190,205,.55)),transparent 70%)}
+.mj-obj > img.mj-cut,.mj-obj > a > img.mj-cut{object-fit:contain;padding:6% 6% 4%;filter:drop-shadow(0 26px 26px rgba(140,60,40,.22))}
+.mj-obj:has(> img.mj-cut)::after{content:"";position:absolute;inset-inline:18%;inset-block-end:2%;block-size:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(140,60,40,.16),transparent);z-index:-1}
+.mj-obj:not(:has(img.mj-cut)) img{border-radius:inherit}
+/* Heroes of the inner pages: the image on a small stage */
+.mj-s--hero-stage,.mj-s--hero-split{background:radial-gradient(55% 80% at 78% 50%,var(--mj-blush),var(--mj-bg) 70%),var(--mj-bg)}
+.mj-hero--stage .mj-hero__media,.mj-hero--split .mj-hero__media{position:relative}
+.mj-hero--stage .mj-hero__media::after,.mj-hero--split .mj-hero__media::after{content:"";position:absolute;inset-inline:4%;inset-block-end:-14px;block-size:46px;border-radius:50%;border:1px solid rgba(28,20,24,.12);box-shadow:inset 0 0 0 26px transparent;pointer-events:none}
+.mj-hero--stage .mj-obj,.mj-hero--split .mj-obj{border-radius:var(--mj-radius)}
+.mj-hero__title .mj-em{display:block}
+/* Cards, lists and tables in the stage's materials */
+.mj-cards__item .mj-obj,.mj-cats__media,.mj-post__media{border-radius:var(--mj-radius)}
+.mj-features__list,.mj-steps__list{border-color:var(--mj-hair)}
+.mj-features__ic{color:var(--mj-accent)}
+.mj-steps__no,.mj-cards__no{font:500 13px/1 var(--mj-mono);color:var(--mj-accent)}
+.mj-faq__item{border-color:var(--mj-hair)}
+.mj-faq__q{font:700 1.15rem/1.3 var(--mj-display);font-stretch:85%;letter-spacing:-.02em}
+:root[dir="rtl"] .mj-faq__q{font:600 1.05rem/1.6 var(--mj-ar)}
+.mj-quote__text p{font-weight:300;letter-spacing:-.02em}
+.mj-table table{border-radius:18px;overflow:hidden;background:rgba(255,255,255,.7)}
+.mj-contact form,.mj-contact .mj-contact__form{border-radius:var(--mj-radius);background:rgba(255,255,255,.75);border:1px solid #fff;box-shadow:var(--mj-shadow);padding:clamp(20px,3vw,36px)}
