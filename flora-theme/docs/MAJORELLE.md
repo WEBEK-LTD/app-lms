@@ -1,6 +1,7 @@
 # Majorelle — the second template
 
-Yalla Flora ships two templates. **Atelier** (the first) stays as it is.
+Yalla Flora ships three templates. **Atelier** (the first) stays as it is;
+**Herbier** (the third, see `HERBIER.md`) uses this same content with its own design.
 **Majorelle** is the complete one: every Kech Flora product, every page written
 out in full, and a far richer design. The shop owner picks the template in
 Flora Admin › Design › Template, and the demo importer has one demo per

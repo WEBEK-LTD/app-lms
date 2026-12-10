@@ -32,8 +32,8 @@ return array(
 			'ar' => 'هدايا رمضان والعيد مع التوصيل في مراكش',
 		),
 		'desc'  => array(
-			'en' => 'Fruit baskets, nuts, coffee and chocolate to share in Ramadan, flowers for Eid al-Fitr and Eid al-Adha, delivered in Marrakech at the right time before iftar.',
-			'fr' => 'Paniers de fruits, fruits secs, café et chocolat pour le Ramadan, fleurs pour l’Aïd el-Fitr et l’Aïd el-Adha, livrés à Marrakech au bon moment avant le ftour.',
+			'en' => 'Fruit, nuts, coffee and chocolate to share in Ramadan, flowers for Eid al-Fitr and Eid al-Adha, delivered in Marrakech at the right time before iftar.',
+			'fr' => 'Fruits, fruits secs, café et chocolat pour le Ramadan, fleurs pour l’Aïd el-Fitr et l’Aïd el-Adha, livrés à Marrakech au bon moment avant le ftour.',
 			'ar' => 'سلال فواكه ومكسرات وقهوة وشوكولاتة لرمضان، وزهور لعيد الفطر وعيد الأضحى، تُوصَل في مراكش في الوقت المناسب قبل الإفطار.',
 		),
 	),
