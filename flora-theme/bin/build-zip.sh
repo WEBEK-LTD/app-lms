@@ -22,7 +22,7 @@ STAGE=$(mktemp -d)
 trap 'rm -rf "$STAGE"' EXIT
 mkdir "$STAGE/yalla-flora"
 (cd "$THEME_DIR" && find . -mindepth 1 -maxdepth 1 ! -name vendor ! -name dist ! -name bin ! -name docs ! -name node_modules ! -name 'composer.*' ! -name 'phpcs.xml*' ! -name '.*' -exec cp -R {} "$STAGE/yalla-flora/" \;)
-find "$STAGE/yalla-flora" \( -name '.DS_Store' -o -name '*.po~' \) -delete
+find "$STAGE/yalla-flora" \( -name '.DS_Store' -o -name '*.po~' -o -name '*.py' -o -name '__pycache__' \) -prune -exec rm -rf {} +
 
 ZIP="$OUT/yalla-flora-$VERSION.zip"
 rm -f "$ZIP"
