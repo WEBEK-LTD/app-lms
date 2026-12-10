@@ -253,3 +253,32 @@ function yf_shop_cart_thumb( $cart_item ) {
 	$p = $cart_item['data'];
 	return $p instanceof WC_Product ? $p->get_image( 'woocommerce_gallery_thumbnail', array( 'alt' => '' ) ) : '';
 }
+
+/**
+ * While the cart page still holds WooCommerce's Cart block (a new store),
+ * draw the theme's cart in its place: its gift progress, offers and hooks
+ * live in woocommerce/cart/cart.php, which the block never uses.
+ *
+ * @param string $content Block output.
+ * @return string
+ */
+function yf_shop_cart_block_fallback( $content ) {
+	if ( is_admin() || wp_is_json_request() || ! shortcode_exists( 'woocommerce_cart' ) ) {
+		return $content;
+	}
+	/**
+	 * Whether the theme's cart replaces the Cart block.
+	 *
+	 * @param bool $on On.
+	 */
+	if ( ! apply_filters( 'yf_shop_classic_cart', true ) ) {
+		return $content;
+	}
+	foreach ( array( 'wc-cart', 'wc-cart-fragments' ) as $h ) {
+		if ( wp_script_is( $h, 'registered' ) ) {
+			wp_enqueue_script( $h );
+		}
+	}
+	return do_shortcode( '[woocommerce_cart]' );
+}
+add_filter( 'render_block_woocommerce/cart', 'yf_shop_cart_block_fallback' );

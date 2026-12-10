@@ -37,6 +37,7 @@ function yf_layout_defaults( $d ) {
 			// Header.
 			'header.layout'                => 'atelier',
 			'header.logo'                  => 0,
+			'design.template'              => 'atelier',
 			'header.logo_width'            => 150,
 			'header.logo_width_m'          => 112,
 			'header.height'                => 84,

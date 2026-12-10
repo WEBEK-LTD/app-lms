@@ -62,7 +62,13 @@ function yf_sections_home_suggested() {
  * @return array<int,array{id:string,on:bool}>
  */
 function yf_sections_home_rows() {
-	$all   = yf_sections();
+	// Sections registered with 'home' => false (the Majorelle widgets) are for pages only.
+	$all   = array_filter(
+		yf_sections(),
+		function ( $def ) {
+			return ! isset( $def['home'] ) || false !== $def['home'];
+		}
+	);
 	$saved = yf_opt( 'sections.home', array() );
 	$rows  = array();
 	$seen  = array();

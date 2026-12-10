@@ -1,0 +1,57 @@
+/*
+ * Majorelle — cart, checkout, account and sign-in. The markup belongs to
+ * the shop, delivery and auth modules (their logic and fields stay); the
+ * tokens already re-skin them, this file adds the maison details.
+ */
+.mj .mj-wc-page{padding-block:clamp(28px,3vw,48px) var(--mj-section)}
+.mj .mj-titleband--small{padding-block:clamp(28px,3vw,48px) clamp(20px,2vw,32px)}
+.mj .mj-titleband--small h1{font-size:clamp(2.2rem,1.4rem + 2.4vw,3.6rem)}
+/* The checkout has its own heading: the title band only keeps the crumbs. */
+.mj.woocommerce-checkout .mj-titleband{padding-block:18px 0;border:0}
+.mj.woocommerce-checkout .mj-titleband__in{display:none}
+.mj :is(.woocommerce-message,.woocommerce-info,.woocommerce-error):focus-visible{box-shadow:none}
+.mj :is(.woocommerce-message,.woocommerce-info,.woocommerce-error,.yf-notice){border-radius:0;background:var(--mj-ivory);border-inline-start-color:var(--mj-blue)}
+
+/* Cart */
+.mj .yf-cart__title,.mj .yf-cart h2{font-family:var(--mj-display);font-weight:400}
+.mj .yf-mk-offer,.mj [class*="yf-mk-offer-banner"],.mj .yf-mk-banner{border-radius:0;background:var(--mj-ivory)!important;border:1px solid var(--mj-line);color:var(--mj-ink)}
+.mj .yf-seal{--yf-seal-bg:var(--mj-ink);--yf-seal-fg:var(--mj-on-dark)}
+.mj .yf-cart-item,.mj .woocommerce-cart-form__cart-item{border-color:var(--mj-line)}
+.mj .yf-cart-item img,.mj .woocommerce-cart-form__cart-item img{background:var(--mj-sand)}
+.mj .yf-cart-item img.mj-tone-light,.mj .woocommerce-cart-form__cart-item img.mj-tone-light{mix-blend-mode:multiply;object-fit:contain;padding:6%}
+.mj .cart_totals,.mj .yf-cart__aside,.mj .yf-totals{background:var(--mj-ivory);border:1px solid var(--mj-line);border-radius:0}
+.mj .cart_totals h2{font:400 1.8rem/1.1 var(--mj-display)}
+.mj .order-total .amount,.mj .yf-totals__total .amount{font:400 1.4rem/1 var(--mj-display)}
+.mj .yf-progress,.mj .yf-mk-progress{border-radius:0;background:var(--mj-ivory);border:1px solid var(--mj-line)}
+.mj .yf-progress__bar,.mj .yf-mk-progress__bar{border-radius:0;background:var(--mj-line)}
+.mj .yf-progress__bar span,.mj .yf-mk-progress__bar span,.mj .yf-mk-progress__fill{background:var(--mj-blue);border-radius:0}
+.mj .yf-mk-ticket{border-radius:0}
+
+/* Checkout: the six steps */
+.mj .yf-co__no,.mj .yf-step__no,.mj [class*="__num"]{color:var(--mj-blue)}
+.mj .yf-co__head h2,.mj .yf-step__title{font-family:var(--mj-display);font-weight:400}
+.mj .yf-co-aside,.mj .yf-co__aside,.mj .yf-summary{border-radius:0;background:var(--mj-ivory);border:1px solid var(--mj-line)}
+.mj .yf-slot,.mj .yf-day,.mj [class*="yf-dlv-day"],.mj [class*="yf-dlv-slot"]{border-radius:0}
+.mj .yf-slot.is-on,.mj .yf-day.is-on,.mj [class*="yf-dlv-day"].is-on,.mj [class*="yf-dlv-slot"].is-on,.mj [aria-pressed="true"][class*="yf-dlv"]{background:var(--mj-ink);color:var(--mj-ivory);border-color:var(--mj-ink)}
+.mj .yf-cardw,.mj .yf-cardw__paper{border-radius:0}
+.mj .yf-cardw__preview,.mj .yf-card-preview{font-family:var(--mj-display);font-style:italic;color:var(--mj-blue-2)}
+:root[dir="rtl"] .mj .yf-cardw__preview,:root[dir="rtl"] .mj .yf-card-preview{font-family:var(--mj-ar-display);font-style:normal}
+.mj #place_order{min-block-size:58px;inline-size:100%;background:var(--mj-ink);border-color:var(--mj-ink)}
+.mj #place_order:hover{background:var(--mj-blue);border-color:var(--mj-blue)}
+.mj .woocommerce-checkout-review-order-table{border-radius:0}
+.mj .woocommerce-checkout-review-order-table .order-total th,.mj .woocommerce-checkout-review-order-table .order-total td{font:400 1.3rem/1.2 var(--mj-display)}
+.mj .wc_payment_methods{border-radius:0;background:var(--mj-ivory)}
+
+/* Account and sign-in */
+.mj .yf-auth__arch{background:var(--mj-sand);border-radius:var(--mj-arch)}
+.mj .yf-auth__drawing,.mj .yf-auth__art .yf-botanical{color:var(--mj-ink);opacity:.7}
+.mj .yf-auth__tag{border-radius:0;background:var(--mj-ivory);font-family:var(--mj-display)}
+.mj .yf-auth__hello,.mj .yf-auth__head h2,.mj .yf-auth h1,.mj .yf-auth h2{font-family:var(--mj-display);font-weight:400}
+.mj .yf-auth__switch,.mj .yf-auth__opt{border-radius:0}
+.mj .yf-auth__opt[aria-selected="true"],.mj .yf-auth__opt.is-on{background:var(--mj-ink);color:var(--mj-ivory)}
+.mj .yf-auth__digit{border-radius:0;font-family:var(--mj-display)}
+.mj .yf-account__menu a{border-radius:0;font-size:15px}
+.mj .yf-account__menu .is-active a,.mj .yf-account__menu a[aria-current]{background:var(--mj-ink);color:var(--mj-ivory)}
+.mj .yf-account h2,.mj .woocommerce-MyAccount-content h2{font:400 var(--mj-h3)/1.15 var(--mj-display)}
+.mj .yf-ordercard,.mj .yf-order-card{border-radius:0;background:var(--mj-ivory);border:1px solid var(--mj-line)}
+.mj .woocommerce-orders-table,.mj .shop_table{border-radius:0}

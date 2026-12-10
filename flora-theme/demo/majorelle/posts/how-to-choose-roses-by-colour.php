@@ -44,7 +44,7 @@ return array(
 	),
 	'body'     => array(
 		'en' => <<<'HTML'
-<p>When a bouquet arrives at a door in Marrakech, the colour is the first thing anyone sees. Before the ribbon is untied, before the card is opened, before anyone counts the stems, the colour has already said something. That is why the question we hear most often on WhatsApp is not “how many roses?” but “which colour?”.</p>
+<p>When a bouquet arrives at a door in Marrakech, the colour is the first thing anyone sees. Before the ribbon is untied, before the card is opened, before anyone counts the stems, the colour has already said something. That is why, on WhatsApp, the first question is so often not “how many roses?” but “which colour?”.</p>
 <p>There is no rulebook that every family follows, and we would never tell you that a colour is wrong for someone you love. But some meanings are shared widely enough, here and abroad, that it is worth knowing them before you choose.</p>
 
 <h3>Red: the one everybody understands</h3>
@@ -91,7 +91,7 @@ return array(
 HTML
 		,
 		'fr' => <<<'HTML'
-<p>Quand un bouquet arrive à une porte de Marrakech, la couleur est la première chose que l’on voit. Avant que le ruban soit dénoué, avant que la carte soit ouverte, avant que quiconque compte les tiges, la couleur a déjà parlé. C’est pourquoi la question qu’on nous pose le plus souvent sur WhatsApp n’est pas « combien de roses ? », mais « quelle couleur ? ».</p>
+<p>Quand un bouquet arrive à une porte de Marrakech, la couleur est la première chose que l’on voit. Avant que le ruban soit dénoué, avant que la carte soit ouverte, avant que quiconque compte les tiges, la couleur a déjà parlé. C’est pourquoi, sur WhatsApp, la première question est si souvent non pas « combien de roses ? », mais « quelle couleur ? ».</p>
 <p>Il n’existe pas de règle que toutes les familles suivent, et nous ne vous dirons jamais qu’une couleur est mauvaise pour quelqu’un que vous aimez. Mais certaines significations sont assez largement partagées, ici comme ailleurs, pour qu’il vaille la peine de les connaître avant de choisir.</p>
 
 <h3>Le rouge : celui que tout le monde comprend</h3>
@@ -138,7 +138,7 @@ HTML
 HTML
 		,
 		'ar' => <<<'HTML'
-<p>حين تصل باقة إلى باب في مراكش، يكون اللون أول ما تقع عليه العين. قبل أن يُحلّ الشريط، وقبل أن تُفتح البطاقة، وقبل أن يعدّ أحد السيقان، يكون اللون قد قال شيئاً. ولهذا فإن السؤال الذي نسمعه أكثر من غيره على واتساب ليس «كم وردة؟» بل «أي لون؟».</p>
+<p>حين تصل باقة إلى باب في مراكش، يكون اللون أول ما تقع عليه العين. قبل أن يُحلّ الشريط، وقبل أن تُفتح البطاقة، وقبل أن يعدّ أحد السيقان، يكون اللون قد قال شيئاً. ولهذا كثيراً ما يكون السؤال الأول على واتساب ليس «كم وردة؟» بل «أي لون؟».</p>
 <p>لا توجد قاعدة تتّبعها كل العائلات، ولن نقول لك أبداً إن لوناً ما خطأ لشخص تحبه. لكن بعض المعاني متداولة على نطاق واسع، هنا وفي الخارج، بما يكفي لأن تستحق المعرفة قبل الاختيار.</p>
 
 <h3>الأحمر: اللون الذي يفهمه الجميع</h3>

@@ -110,3 +110,121 @@ photo). Contact details are placeholders: [Phone / WhatsApp], [Contact email],
   values (translated keys as `key`, `key@fr`, `key@ar`). Site-wide WordPress
   and WooCommerce options (blog name, currency) come from the Atelier
   demo's settings.
+
+## A post file
+
+Journal posts live in `demo/majorelle/posts/<slug>.php`, one post per file,
+named after the English slug. The importer creates them as WordPress posts
+and the `journal` section and the journal page (`pages/journal.php`) list
+them, newest first. A post links to another with `'post:<slug>'`.
+
+```php
+return array(
+	'slug'     => t,                    // URL slug per language (en/fr ASCII, ar in Arabic letters)
+	'title'    => t,
+	'excerpt'  => t,                    // one or two sentences, shown on the journal cards
+	'date'     => '2026-10-06',         // publication date, Y-m-d
+	'image'    => 'product:<slug>',     // featured image, same syntax as above
+	'category' => t,                    // one category name per post (Guides, Care, Traditions, Gifting…)
+	'seo'      => array( 'title' => t, 'desc' => t ),  // ≤ 60 / ≤ 155 characters
+	'body'     => t,                    // long HTML (900–1400 words in English); allowed tags as for `body` above, headings start at h3
+);
+```
+
+Posts follow the same content rules as pages: real catalogue products and
+prices only, no invented facts about the shop, placeholders for contact
+details.
+
+## What the code adds (optional fields)
+
+The renderers accept everything above. These optional fields choose other
+layouts; a section without them keeps its default.
+
+| type | field | values (default first) |
+|---|---|---|
+| `products` | `layout` | `grid`, `carousel`, `editorial`, `index` (large names, the photo follows the pointer) |
+| `categories` | `layout` | `tiles`, `rail`, `list` (large names, the photo follows the pointer) |
+| `occasions` | `layout` | `marquee` (moving line), `list`, `tiles` |
+| `steps` | `layout` | `ledger`, `sticky` (pinned number, the steps scroll past), `columns` |
+| `hero` | `style` | `full` (slideshow when `images` has several), `split`, `arch`, `minimal` |
+
+- A link may end with an anchor: `'page:delivery#marrakech'`.
+- Links inside `body` HTML may use the reference syntax: `<a href="page:contact">`.
+- A menu item may carry `'image' => <image reference>`: the picture shown in
+  the mega menu while that link is under the pointer (otherwise the linked
+  category's or page's own photo).
+- A page's first section is its `<h1>`; a `hero` other than `full` shows the
+  breadcrumbs above it.
+
+Where the code lives: `inc/modules/majorelle/` (switch, overrides, links and
+images, sections, menus, shop helpers, contact form, demo importer),
+`template-parts/majorelle/` (layout, sections, product, content, templates,
+woocommerce), `assets/majorelle/` (fonts with their OFL licences, CSS per page
+type, one script). Screens: `docs/screens/majorelle/` (not in the zip).
+
+## Adding a template
+
+A template is a set of files that replace Atelier's, chosen in Flora Admin ›
+Design › Template (setting `design.template`). The switch lives in
+`inc/core/templates.php`; Majorelle (`inc/modules/majorelle/`) is the worked
+example. To add one (Herbier, key `herbier`):
+
+1. **Register it** on the `yf_templates` filter, in your module
+   (`inc/modules/herbier/load.php`, and add `'herbier'` to `yf_module_order()`
+   after `'sections'`):
+
+   ```php
+   add_filter( 'yf_templates', function ( $list ) {
+       $list['herbier'] = array(
+           'label' => __( 'Herbier', 'yalla-flora' ),
+           'dir'   => 'herbier',   // folder under template-parts/
+           'demo'  => 'hb-',       // prefix of its demo modes
+       );
+       return $list;
+   } );
+   function yf_hb_active() { return 'herbier' === yf_template(); }
+   ```
+
+   It then appears in Design › Template; administrators can preview it on
+   any page with `?yf_template=herbier`. `yf_template()` gives the template
+   of the request, and the body gets the class `yf-tpl-herbier`.
+
+2. **Replace files by path** — whatever you don't replace stays Atelier's:
+   - `template-parts/herbier/<path>.php` replaces `template-parts/<path>.php`
+     (every `yf_part()` call: `layout/header`, `layout/footer`, `layout/drawer`,
+     `layout/search`, `layout/newsletter-band`, `layout/title-band`,
+     `product/card` (the card everywhere), `content/page`…);
+   - `template-parts/herbier/templates/<file>.php` replaces a theme template
+     (`front-page.php`, `page.php` through `content/page`, `single.php`,
+     `index.php`, `archive.php`, `search.php`, `404.php`);
+   - `template-parts/herbier/woocommerce/<path>` replaces a WooCommerce template
+     or part (`archive-product.php`, `content-product.php`,
+     `content-single-product.php`, `single-product/product-image.php`,
+     `loop/loop-start.php`, `cart/cart.php`…). Emails stay the theme's.
+
+3. **Assets**: enqueue yours on `wp_enqueue_scripts` at priority 40 when your
+   template is active, after the theme's (`yf-layout`, module styles), so
+   your rules win; set the theme tokens (`--yf-paper`, `--yf-ink`, `--yf-rose`,
+   `--yf-font-display`…) in your first stylesheet so every module's markup
+   (checkout, sign-in, popups, mini basket) takes your look. Font preloads:
+   the `yf_font_preloads` filter (paths under `assets/fonts/` or full URLs).
+   Your script can build on `window.YF` (layers, nav carets, toasts, reveal).
+
+4. **Content and sections**: pages hold the sections of this contract in
+   `_yf_mj_sections`. Either draw them with your own renderers (read the meta
+   with `yf_mj_page_sections( $id )`, resolve references with `yf_mj_t()`,
+   `yf_mj_link()`, `yf_mj_image_id()`), or reuse Majorelle's by calling
+   `yf_mj_sections( $list )` and overriding `template-parts/herbier/…` parts
+   only where you differ. Section parts are looked up as
+   `majorelle/sections/<type>`; your template may replace them through the
+   `yf_part_slug` filter (priority above 10).
+
+5. **Demo**: add your modes on `yf_demo_modes` (keys starting with your
+   prefix), return your plan on `yf_demo_plan` for those keys, and run your
+   own steps on `yf_demo_step` (return null to let the demo module run the
+   shared ones: `terms`, `products`, `images`, `marketing`, `finish`). Use
+   `yf_demo_catalog_file` to read `demo/catalog-full.json`. Everything goes
+   through the demo module's log, so "Remove demo content" removes it. The
+   simplest Herbier demo reuses Majorelle's steps
+   (`yf_mj_demo_plan_steps()`, `yf_mj_demo_step()`) and sets
+   `design.template` to `herbier` in its settings step.

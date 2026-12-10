@@ -20,17 +20,19 @@ const YF_DEMO_IMAGE_BATCH = 3;
  * @return array<string,string>
  */
 function yf_demo_modes() {
-	$modes = array(
-		'all'  => __( 'Everything', 'yalla-flora' ),
-		'site' => __( 'Pages and settings only', 'yalla-flora' ),
-		'shop' => __( 'Products only', 'yalla-flora' ),
-	);
 	/**
-	 * Import modes (a template adds its own demo here).
+	 * The import modes (another template's demo adds its own).
 	 *
-	 * @param array $modes mode => label.
+	 * @param array $modes key => label.
 	 */
-	return (array) apply_filters( 'yf_demo_modes', $modes );
+	return (array) apply_filters(
+		'yf_demo_modes',
+		array(
+			'all'  => __( 'Everything', 'yalla-flora' ),
+			'site' => __( 'Pages and settings only', 'yalla-flora' ),
+			'shop' => __( 'Products only', 'yalla-flora' ),
+		)
+	);
 }
 
 /**
@@ -41,6 +43,16 @@ function yf_demo_modes() {
  */
 function yf_demo_plan( $mode ) {
 	$mode     = isset( yf_demo_modes()[ $mode ] ) ? $mode : 'all';
+	/**
+	 * Another demo's plan for its own modes (null: the Atelier demo's plan).
+	 *
+	 * @param array|null $plan Plan.
+	 * @param string     $mode Mode.
+	 */
+	$custom = apply_filters( 'yf_demo_plan', null, $mode );
+	if ( is_array( $custom ) ) {
+		return $custom;
+	}
 	$products = count( yf_demo_products() );
 	$shop     = array(
 		'terms'    => array(
@@ -92,19 +104,12 @@ function yf_demo_plan( $mode ) {
 		$shop = array();
 	}
 	if ( 'shop' === $mode ) {
-		$plan = $shop + $finish;
-	} elseif ( 'site' === $mode ) {
-		$plan = $site + $finish;
-	} else {
-		$plan = $shop + $site + $finish;
+		return $shop + $finish;
 	}
-	/**
-	 * The steps of an import mode.
-	 *
-	 * @param array  $plan step => [label, total, batch].
-	 * @param string $mode Mode.
-	 */
-	return (array) apply_filters( 'yf_demo_plan', $plan, $mode );
+	if ( 'site' === $mode ) {
+		return $site + $finish;
+	}
+	return $shop + $site + $finish;
 }
 
 /**
@@ -123,18 +128,17 @@ function yf_demo_run_step( $step, $offset, $mode ) {
 	$def    = $plan[ $step ];
 	$offset = max( 0, (int) $offset );
 	/**
-	 * Runs a step a template added (return null to leave it to the theme).
+	 * Runs a step of another demo (null: one of the Atelier demo's steps).
 	 *
-	 * @param array|null $result {done, notes} or null.
-	 * @param string     $step   Step.
+	 * @param array|null $r      { done, notes }.
+	 * @param string     $step   Step id.
 	 * @param int        $offset First unit.
 	 * @param array      $def    Step definition.
 	 * @param string     $mode   Mode.
 	 */
-	$r   = apply_filters( 'yf_demo_run_step', null, $step, $offset, $def, $mode );
-	$run = null === $r ? $step : '_done';
-	switch ( $run ) {
-		case '_done':
+	$r = apply_filters( 'yf_demo_step', null, $step, $offset, $def, $mode );
+	switch ( is_array( $r ) ? '' : $step ) {
+		case '':
 			break;
 		case 'terms':
 			$r = yf_demo_import_terms();
