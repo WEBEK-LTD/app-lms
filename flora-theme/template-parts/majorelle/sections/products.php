@@ -14,10 +14,34 @@ if ( ! yf_wc() ) {
 }
 $s      = $args['s'];
 $uid    = $args['uid'];
-$layout = in_array( $s['layout'] ?? 'grid', array( 'grid', 'carousel', 'editorial' ), true ) ? $s['layout'] : 'grid';
+$layout = in_array( $s['layout'] ?? 'grid', array( 'grid', 'carousel', 'editorial', 'index' ), true ) ? $s['layout'] : 'grid';
 $limit  = (int) ( $s['limit'] ?? ( 'editorial' === $layout ? 5 : 8 ) );
 $ids    = yf_mj_product_ids( $s['source'] ?? 'best', $limit ? $limit : 8 );
 if ( ! $ids ) {
+	return;
+}
+if ( 'index' === $layout ) {
+	$rows = array();
+	foreach ( $ids as $pid ) {
+		$p = wc_get_product( $pid );
+		if ( $p ) {
+			$rows[] = array(
+				'title' => $p->get_name(),
+				'link'  => $p->get_permalink(),
+				'image' => (int) $p->get_image_id(),
+				'meta'  => html_entity_decode( wp_strip_all_tags( yf_mj_price( $p ) ), ENT_QUOTES, 'UTF-8' ),
+			);
+		}
+	}
+	yf_part(
+		'majorelle/sections/hover-list',
+		array(
+			's'     => $s,
+			'uid'   => $uid,
+			'class' => 'mj-products mj-products--index',
+			'rows'  => $rows,
+		)
+	);
 	return;
 }
 $more = '';

@@ -133,3 +133,39 @@ function yf_mj_theme_color() {
 	}
 }
 add_action( 'wp_head', 'yf_mj_theme_color', 4 );
+
+/**
+ * Words for the script (cursor labels).
+ */
+function yf_mj_js_strings() {
+	if ( yf_mj_active() && wp_script_is( 'yf-mj', 'enqueued' ) ) {
+		wp_add_inline_script(
+			'yf-mj',
+			'window.mjConfig=' . wp_json_encode(
+				array(
+					'drag' => __( 'Drag', 'yalla-flora' ),
+					'view' => __( 'View', 'yalla-flora' ),
+				)
+			) . ';',
+			'before'
+		);
+	}
+}
+add_action( 'wp_enqueue_scripts', 'yf_mj_js_strings', 41 );
+
+/**
+ * The opening: once a session, a zellige star draws itself and the name of
+ * the shop appears, then the page unfolds (under 1.2 s, a click skips it,
+ * nothing at all for visitors who ask for less motion).
+ */
+function yf_mj_opening() {
+	if ( ! yf_mj_active() || is_admin() || is_customize_preview() || ! is_front_page() ) {
+		return;
+	}
+	$name = function_exists( 'yf_layout_shop_name' ) ? yf_layout_shop_name() : get_bloginfo( 'name' );
+	?>
+	<div class="mj-open" id="mj-open" aria-hidden="true"><div class="mj-open__in"><?php echo yf_mj_ornament( 'khatam', 'mj-open__star' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?><p class="mj-open__name"><?php echo yf_layout_wordmark( $name ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></p></div></div>
+	<script>(function(){var o=document.getElementById('mj-open');try{if(sessionStorage.getItem('mjOpen')||matchMedia('(prefers-reduced-motion: reduce)').matches){o.parentNode.removeChild(o);return;}sessionStorage.setItem('mjOpen','1');}catch(e){o.parentNode.removeChild(o);}})();</script>
+	<?php
+}
+add_action( 'wp_body_open', 'yf_mj_opening', 1 );

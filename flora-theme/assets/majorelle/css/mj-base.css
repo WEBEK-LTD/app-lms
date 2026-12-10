@@ -420,3 +420,62 @@ body.mj ::selection{background:var(--mj-blue);color:var(--mj-ivory)}
 
 @media print{.mj-header-wrap,.mj-footer,.mj-letter{display:none!important}}
 .mj-card__media:has(img.mj-tone-dark) .mj-card__today{color:var(--mj-on-dark-2)}
+
+/* ── Motion ───────────────────────────────────────────────────────── */
+/* Headlines: words rise from a mask, once */
+.yf-js .mj-words[data-mj-rise]{opacity:1;transform:none}
+.mj-w{display:inline-block;overflow:hidden;vertical-align:top;padding-block-end:.08em;margin-block-end:-.08em}
+.mj-w__i{display:inline-block}
+.yf-js .mj-words:not(.is-in) .mj-w__i{transform:translateY(105%)}
+.yf-js .mj-words .mj-w__i{transition:transform .9s var(--mj-ease-out);transition-delay:calc(var(--mj-i,0) * 45ms)}
+/* Buttons: a fill sweeps in from the pointer's side */
+.mj-btn:not(.mj-btn--line){overflow:hidden;isolation:isolate;transition:transform .35s var(--mj-ease),border-color .35s,color .35s}
+.mj-btn:not(.mj-btn--line)::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--mj-blue);clip-path:circle(0% at var(--mx,50%) var(--my,50%));transition:clip-path .6s var(--mj-ease-out)}
+.mj-btn:not(.mj-btn--line):hover::before{clip-path:circle(150% at var(--mx,50%) var(--my,50%))}
+.mj-btn:not(.mj-btn--line):hover{background:var(--mj-ink)}
+.mj-dark .mj-btn:not(.mj-btn--line)::before,.mj-hero--full .mj-btn:not(.mj-btn--line)::before{background:var(--mj-brass-lt)}
+.mj-dark .mj-btn:not(.mj-btn--line):hover,.mj-hero--full .mj-btn:not(.mj-btn--line):hover{background:var(--mj-on-dark)}
+.mj-link{background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0 1px;border-block-end-color:transparent;transition:background-size .5s var(--mj-ease),color .3s}
+.mj-link{border-block-end:1px solid var(--mj-line)}
+.mj-link:hover{background-size:100% 1px}
+:root[dir="rtl"] .mj-link{background-position:100% 100%}
+/* The custom cursor over rails */
+.mj-cursor{position:fixed;inset-block-start:0;inset-inline-start:0;left:0;z-index:999;display:grid;place-items:center;inline-size:84px;block-size:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--mj-ink);color:var(--mj-ivory);font:500 11px/1 var(--mj-text);letter-spacing:.16em;text-transform:uppercase;pointer-events:none;opacity:0;scale:.4;transition:opacity .25s,scale .35s var(--mj-ease-out)}
+.mj-cursor.is-on{opacity:1;scale:1}
+.mj-rail__track.is-dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+@media (pointer:fine){.mj-rail__track{cursor:none}.mj-rail__track a,.mj-rail__track button{cursor:none}}
+/* Second photo through a mask */
+.mj-card.has-alt .mj-card__img--alt{opacity:1;clip-path:circle(0% at 50% 60%);transition:clip-path .8s var(--mj-ease-out)}
+.mj-card.has-alt:hover .mj-card__img:not(.mj-card__img--alt){opacity:1}
+.mj-card.has-alt:hover .mj-card__img--alt{clip-path:circle(75% at 50% 60%)}
+/* Basket: the photo flies in, the bag blooms */
+.mj-fly{position:fixed;z-index:1001;background:var(--mj-sand) center/contain no-repeat;pointer-events:none;mix-blend-mode:multiply}
+@keyframes mj-bloom{0%{transform:scale(1)}35%{transform:scale(1.28) rotate(-6deg)}70%{transform:scale(.92)}100%{transform:none}}
+.yf-cartbtn.is-bloom{animation:mj-bloom .7s var(--mj-ease-out)}
+.yf-cartbtn.is-bloom .yf-cartbtn__count{animation:mj-bloom .7s .15s var(--mj-ease-out)}
+/* Wishlist: the heart opens like a bud */
+@keyframes mj-bud{0%{transform:scale(.2) rotate(-35deg);opacity:0}60%{transform:scale(1.25) rotate(6deg);opacity:1}100%{transform:none}}
+.yf-wish[aria-pressed="true"] .yf-wish__on{animation:mj-bud .6s var(--mj-ease-out)}
+/* Page to page */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.22,.61,.12,1)}
+.mj-header-wrap{view-transition-name:mj-head}
+::view-transition-group(mj-photo){animation-duration:.6s;animation-timing-function:cubic-bezier(.22,.61,.12,1)}
+/* The opening */
+.mj-open{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:var(--mj-ink);color:var(--mj-on-dark);transition:clip-path .7s var(--mj-ease-out);clip-path:inset(0 0 0 0)}
+.mj-open.is-out{clip-path:inset(0 0 100% 0)}
+.mj-open__in{display:grid;justify-items:center;gap:20px}
+.mj-open__star{inline-size:86px;block-size:86px;color:var(--mj-brass-lt)}
+.mj-open__star *{stroke-dasharray:260;stroke-dashoffset:260;animation:mj-draw .9s var(--mj-ease-out) forwards}
+@keyframes mj-draw{to{stroke-dashoffset:0}}
+.mj-open__name{margin:0;font:400 2.4rem/1 var(--mj-display);opacity:0;animation:mj-in .6s .35s forwards}
+.mj-open__name em{font-style:italic;color:var(--mj-brass-lt)}
+@keyframes mj-in{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+	.mj-open{display:none}
+	.yf-js .mj-words:not(.is-in) .mj-w__i{transform:none}
+	.mj-btn:not(.mj-btn--line)::before{transition:none}
+	@view-transition{navigation:none}
+	.yf-cartbtn.is-bloom,.yf-cartbtn.is-bloom .yf-cartbtn__count,.yf-wish[aria-pressed="true"] .yf-wish__on{animation:none}
+	.mj-card.has-alt .mj-card__img--alt{transition:none}
+}

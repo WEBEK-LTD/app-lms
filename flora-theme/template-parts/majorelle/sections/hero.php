@@ -34,7 +34,7 @@ if ( ! empty( $s['images'] ) && is_array( $s['images'] ) ) {
 }
 $refs = array_values( array_filter( $refs ) );
 
-$heading = '' !== $title ? '<' . $tag . ' class="mj-hero__title ' . ( 'minimal' === $style ? 'mj-h1' : 'mj-display' ) . '" id="' . esc_attr( $uid ) . '-t" data-mj-rise>' . yf_mj_title( $title ) . '</' . $tag . '>' : '';
+$heading = '' !== $title ? '<' . $tag . ' class="mj-hero__title ' . ( 'minimal' === $style ? 'mj-h1' : 'mj-display' ) . '" id="' . esc_attr( $uid ) . '-t" data-mj-split>' . yf_mj_title( $title ) . '</' . $tag . '>' : '';
 $intro   = ( '' !== $eye ? yf_mj_eyebrow( $eye ) : '' );
 
 if ( 'minimal' === $style ) :
@@ -94,7 +94,7 @@ if ( 'full' === $style ) :
 	}
 	$many = count( $slides ) > 1;
 	?>
-	<div class="mj-hero mj-hero--full"<?php echo $many ? ' data-mj-slides' : ''; ?>>
+	<div class="mj-hero mj-hero--full"<?php echo $many ? ' data-mj-slides role="region" aria-roledescription="' . esc_attr__( 'carousel', 'yalla-flora' ) . '" aria-label="' . esc_attr( wp_strip_all_tags( $title ) ) . '"' : ''; ?>>
 		<?php echo yf_mj_ornament( 'khatam', 'mj-hero__star' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
 		<div class="mj-wrap mj-hero__grid">
 			<div class="mj-hero__text">
@@ -110,7 +110,7 @@ if ( 'full' === $style ) :
 						<?php echo yf_mj_ornament( 'arch', 'mj-hero__archline' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
 						<div class="mj-hero__arch">
 							<?php foreach ( $slides as $i => $sl ) : ?>
-								<figure class="mj-hero__slide mj-obj mj-obj--ivory<?php echo 0 === $i ? ' is-on' : ''; ?>" data-mj-slide aria-hidden="<?php echo 0 === $i ? 'false' : 'true'; ?>"><?php echo $sl['img']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image(). ?></figure>
+								<figure class="mj-hero__slide mj-obj mj-obj--ivory<?php echo 0 === $i ? ' is-on' : ''; ?>" data-mj-slide aria-roledescription="<?php esc_attr_e( 'slide', 'yalla-flora' ); ?>" aria-label="<?php echo esc_attr( ( $i + 1 ) . ' / ' . count( $slides ) ); ?>" aria-hidden="<?php echo 0 === $i ? 'false' : 'true'; ?>"><?php echo $sl['img']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image(). ?></figure>
 							<?php endforeach; ?>
 						</div>
 					</div>
@@ -124,13 +124,23 @@ if ( 'full' === $style ) :
 						</div>
 						<?php if ( $many ) : ?>
 							<div class="mj-hero__ctrl">
-								<span class="mj-hero__count" dir="ltr"><span data-mj-count>01</span> / <?php echo esc_html( sprintf( '%02d', count( $slides ) ) ); ?></span>
 								<button type="button" class="mj-hero__step" data-mj-step="-1" aria-label="<?php esc_attr_e( 'Previous photograph', 'yalla-flora' ); ?>"><?php echo yf_mj_arrow(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 								<button type="button" class="mj-hero__step mj-hero__step--next" data-mj-step="1" aria-label="<?php esc_attr_e( 'Next photograph', 'yalla-flora' ); ?>"><?php echo yf_mj_arrow(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 							</div>
 						<?php endif; ?>
 					</div>
+					<?php if ( $many ) : ?>
+						<ol class="mj-hero__time" dir="ltr">
+							<?php foreach ( $slides as $i => $sl ) : ?>
+								<li><button type="button" class="mj-hero__mark" data-mj-mark aria-current="<?php echo 0 === $i ? 'true' : 'false'; ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: 1: number, 2: count */ __( 'Photograph %1$d of %2$d', 'yalla-flora' ), $i + 1, count( $slides ) ) ); ?>"><span class="mj-hero__markno"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span><span class="mj-hero__bar"><i></i></span></button></li>
+							<?php endforeach; ?>
+						</ol>
+						<p class="mj-sr" aria-live="polite" data-mj-live></p>
+					<?php endif; ?>
 				</div>
+				<?php if ( $many ) : ?>
+					<button type="button" class="mj-hero__peek mj-obj mj-obj--ivory" data-mj-peek aria-label="<?php esc_attr_e( 'Next photograph', 'yalla-flora' ); ?>"><?php echo $slides[1]['img']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image(). ?></button>
+				<?php endif; ?>
 			<?php endif; ?>
 		</div>
 	</div>

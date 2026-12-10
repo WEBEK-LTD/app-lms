@@ -14,7 +14,7 @@ if ( ! yf_wc() ) {
 }
 $s      = $args['s'];
 $uid    = $args['uid'];
-$layout = 'rail' === ( $s['layout'] ?? 'tiles' ) ? 'rail' : 'tiles';
+$layout = in_array( $s['layout'] ?? 'tiles', array( 'tiles', 'rail', 'list' ), true ) ? $s['layout'] : 'tiles';
 $terms  = array();
 foreach ( (array) ( $s['slugs'] ?? array() ) as $slug ) {
 	$t = yf_mj_term( (string) $slug );
@@ -29,6 +29,30 @@ if ( ! $terms ) {
 	return;
 }
 $nav = 'rail' === $layout ? '<div class="mj-rail__nav"><button type="button" class="mj-rail__btn mj-rail__btn--prev" aria-label="' . esc_attr__( 'Previous', 'yalla-flora' ) . '">' . yf_mj_arrow() . '</button><button type="button" class="mj-rail__btn mj-rail__btn--next" aria-label="' . esc_attr__( 'Next', 'yalla-flora' ) . '">' . yf_mj_arrow() . '</button></div>' : '';
+if ( 'list' === $layout ) {
+	yf_part(
+		'majorelle/sections/hover-list',
+		array(
+			's'     => $s,
+			'uid'   => $uid,
+			'class' => 'mj-cats mj-cats--list',
+			'rows'  => array_map(
+				function ( $t ) {
+					$n = function_exists( 'yf_tr_term' ) ? (string) yf_tr_term( $t->term_id, 'name' ) : '';
+					$l = get_term_link( $t );
+					return array(
+						'title' => '' !== $n ? $n : $t->name,
+						'link'  => is_string( $l ) ? $l : '',
+						'image' => 'cat:' . $t->slug,
+						'meta'  => sprintf( '%02d', (int) $t->count ),
+					);
+				},
+				$terms
+			),
+		)
+	);
+	return;
+}
 ?>
 <div class="mj-wrap mj-cats mj-cats--<?php echo esc_attr( $layout ); ?>"<?php echo 'rail' === $layout ? ' data-mj-rail' : ''; ?>>
 	<?php echo yf_mj_head( $s, $uid, array( 'aside' => $nav ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>

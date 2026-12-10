@@ -39,7 +39,7 @@ do_action( 'woocommerce_before_main_content' ); // phpcs:ignore WordPress.Naming
 			<div class="mj-shophead__text">
 				<?php yf_shop_breadcrumbs(); ?>
 				<p class="mj-eyebrow"><span><?php echo esc_html( $mj_head['eyebrow'] ); ?></span><?php if ( $mj_total ) : ?><span class="mj-eyebrow__rule" aria-hidden="true"></span><span class="mj-shophead__count"><?php echo esc_html( sprintf( /* translators: %s: number of products */ _n( '%s piece', '%s pieces', $mj_total, 'yalla-flora' ), yf_num( $mj_total ) ) ); ?></span><?php endif; ?></p>
-				<h1 class="mj-display mj-shophead__title"><?php echo yf_accent( $mj_title, 'mj-em' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by yf_accent(). ?></h1>
+				<h1 class="mj-display mj-shophead__title" data-mj-split><?php echo yf_accent( $mj_title, 'mj-em' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by yf_accent(). ?></h1>
 				<?php if ( '' !== $mj_lead && 1 === $mj_paged ) : ?>
 					<p class="mj-lead mj-shophead__lead"><?php echo esc_html( $mj_lead ); ?></p>
 				<?php endif; ?>

@@ -16,6 +16,46 @@ $items = array_values( array_filter( (array) ( $s['items'] ?? array() ), 'is_arr
 if ( ! $items ) {
 	return;
 }
+if ( 'list' === ( $s['layout'] ?? '' ) ) {
+	yf_part(
+		'majorelle/sections/hover-list',
+		array(
+			's'     => $s,
+			'uid'   => $uid,
+			'class' => 'mj-occ mj-occ--list',
+			'rows'  => array_map(
+				function ( $it ) {
+					return array(
+						'title' => yf_mj_t( $it['title'] ?? '' ),
+						'link'  => yf_mj_link( $it['link'] ?? '' ),
+						'image' => $it['image'] ?? '',
+						'meta'  => '',
+					);
+				},
+				$items
+			),
+		)
+	);
+	return;
+}
+if ( 'tiles' === ( $s['layout'] ?? '' ) ) :
+	?>
+	<div class="mj-wrap mj-cats mj-cats--tiles mj-occ--tiles">
+		<?php echo yf_mj_head( $s, $uid ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
+		<ul class="mj-cats__grid">
+			<?php foreach ( $items as $i => $it ) : ?>
+				<li class="mj-cats__item" data-mj-rise style="--mj-delay:<?php echo (int) ( $i % 4 ) * 80; ?>ms">
+					<a class="mj-cats__in" href="<?php echo esc_url( yf_mj_link( $it['link'] ?? '' ) ); ?>">
+						<span class="mj-obj mj-obj--arch mj-cats__media"><?php echo yf_mj_img( $it['image'] ?? '', 'yf-arch', array( 'alt' => '', 'sizes' => '(min-width: 900px) 24vw, 46vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+						<span class="mj-cats__meta"><span class="mj-cats__name"><?php echo esc_html( yf_mj_t( $it['title'] ?? '' ) ); ?></span><span class="mj-cats__count"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span></span>
+					</a>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+	</div>
+	<?php
+	return;
+endif;
 ?>
 <div class="mj-occ">
 	<div class="mj-wrap"><?php echo yf_mj_head( $s, $uid ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></div>

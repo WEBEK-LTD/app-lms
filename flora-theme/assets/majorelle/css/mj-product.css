@@ -64,7 +64,7 @@
 .mj-product .yf-swatch[aria-checked="true"],.mj-product .yf-swatch.is-on,.mj-product .yf-swatch[aria-pressed="true"]{border-color:var(--mj-ink);background:var(--mj-ink);color:var(--mj-ivory)}
 .mj-product .yf-swatch__label{font:400 1.05rem/1.2 var(--mj-display)}
 .mj-product .yf-swatch__price{font-size:12px;opacity:.75;font-variant-numeric:tabular-nums}
-.mj-product .yf-swatch__label,.mj-product .yf-swatch__price{unicode-bidi:isolate}
+.mj-product .yf-swatch__label,.mj-product .yf-swatch__price{unicode-bidi:plaintext}
 .mj-product .reset_variations{font-size:12px}
 /* Quantity, add to basket, buy now */
 .mj-product form.cart{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
@@ -127,7 +127,7 @@
 .mj-story__steps strong{font:400 1.2rem/1.25 var(--mj-display)}
 :root[dir="rtl"] .mj-story__steps strong{font:600 1rem/1.5 var(--mj-ar-text)}
 .mj-story__steps span:last-child{font-size:14.5px;color:var(--mj-ink-2)}
-@media (max-width:900px){.mj-story__in{grid-template-columns:1fr}.mj-story__media{position:static;max-inline-size:420px}.mj-story__steps li{grid-template-columns:44px minmax(0,1fr)}.mj-story__steps span:last-child{grid-column:2}}
+@media (max-width:900px){.mj-story__in{grid-template-columns:1fr}.mj-story__media{position:relative;inset:auto;max-inline-size:420px}.mj-story__steps li{grid-template-columns:44px minmax(0,1fr)}.mj-story__steps span:last-child{grid-column:2}}
 
 /* What follows: pairs, reviews, recently seen (the shop module's sections) */
 .mj-product__after>*{padding-block:clamp(56px,6vw,110px)}

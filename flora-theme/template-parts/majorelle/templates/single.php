@@ -32,7 +32,7 @@ while ( have_posts() ) :
 				<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time>
 				<span><?php echo esc_html( sprintf( /* translators: %d: minutes */ _n( '%d min read', '%d min read', (int) yf_layout_reading_time(), 'yalla-flora' ), (int) yf_layout_reading_time() ) ); ?></span>
 			</p>
-			<h1 class="mj-h1 mj-story-post__title"><?php echo yf_layout_title_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by yf_accent(). ?></h1>
+			<h1 class="mj-h1 mj-story-post__title" data-mj-split><?php echo yf_layout_title_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by yf_accent(). ?></h1>
 			<?php if ( has_excerpt() ) : ?>
 				<p class="mj-lead mj-story-post__lead"><?php echo esc_html( wp_strip_all_tags( get_the_excerpt() ) ); ?></p>
 			<?php endif; ?>

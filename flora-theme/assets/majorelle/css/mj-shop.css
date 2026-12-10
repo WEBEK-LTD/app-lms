@@ -17,7 +17,7 @@
 
 .mj-shop__body{padding-block:clamp(28px,3vw,48px) var(--mj-section)}
 /* Category chips: a quiet line of names */
-.mj .yf-shopbar{display:grid;gap:18px;margin-block-end:clamp(28px,3vw,48px)}
+.mj .yf-shopbar{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-block-end:clamp(28px,3vw,48px)}
 .mj .yf-catchips__list{display:flex;gap:6px 26px;overflow-x:auto;scrollbar-width:none;margin:0;padding:0 0 4px;list-style:none}
 .mj .yf-catchips__list::-webkit-scrollbar{display:none}
 .mj .yf-catchips .yf-chip{padding:6px 0;border:0;border-block-end:1px solid transparent;border-radius:0;background:none;white-space:nowrap;font:400 1.05rem/1.2 var(--mj-display);color:var(--mj-ink-3)}
@@ -58,3 +58,4 @@
 .mj .woocommerce-no-products-found,.mj .yf-empty{padding-block:48px}
 .mj .yf-toolbar .yf-fpill,.mj .yf-toolbar [class*="pill"],.mj .yf-toolbar details>summary{border-radius:0}
 .mj .yf-fgroup__sum{border-radius:0}
+.mj .yf-catchips{min-inline-size:0}

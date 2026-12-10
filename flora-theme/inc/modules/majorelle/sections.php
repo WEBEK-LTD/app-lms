@@ -158,7 +158,7 @@ function yf_mj_head( array $s, $uid, array $opt = array() ) {
 		$out .= yf_mj_eyebrow( $eye );
 	}
 	if ( '' !== $title ) {
-		$out .= '<' . $opt['tag'] . ' class="' . esc_attr( $opt['size'] ) . ' mj-head__title" id="' . esc_attr( $uid ) . '-t">' . yf_mj_title( $title ) . '</' . $opt['tag'] . '>';
+		$out .= '<' . $opt['tag'] . ' class="' . esc_attr( $opt['size'] ) . ' mj-head__title" id="' . esc_attr( $uid ) . '-t" data-mj-split>' . yf_mj_title( $title ) . '</' . $opt['tag'] . '>';
 	}
 	$out .= '</div>';
 	if ( '' !== $lead || '' !== $opt['aside'] ) {
@@ -295,7 +295,22 @@ function yf_mj_section_controls( $type ) {
 			break;
 		case 'steps':
 		case 'features':
-			$out = $head + array(
+			$out = $head;
+			if ( 'steps' === $type ) {
+				$out['layout'] = $c(
+					'select',
+					__( 'Layout', 'yalla-flora' ),
+					'ledger',
+					array(
+						'options' => array(
+							'ledger'  => __( 'Ledger', 'yalla-flora' ),
+							'sticky'  => __( 'Sticky narrative', 'yalla-flora' ),
+							'columns' => __( 'Columns', 'yalla-flora' ),
+						),
+					)
+				);
+			}
+			$out = $out + array(
 				'items' => $c(
 					'repeater',
 					__( 'Items', 'yalla-flora' ),
@@ -335,6 +350,20 @@ function yf_mj_section_controls( $type ) {
 			if ( 'cards' === $type ) {
 				$out['columns'] = $c( 'number', __( 'Columns', 'yalla-flora' ), 3, array( 'min' => 2, 'max' => 4 ) );
 			}
+			if ( 'occasions' === $type ) {
+				$out['layout'] = $c(
+					'select',
+					__( 'Layout', 'yalla-flora' ),
+					'marquee',
+					array(
+						'options' => array(
+							'marquee' => __( 'Moving line', 'yalla-flora' ),
+							'list'    => __( 'List (photo follows the pointer)', 'yalla-flora' ),
+							'tiles'   => __( 'Arched tiles', 'yalla-flora' ),
+						),
+					)
+				);
+			}
 			break;
 		case 'products':
 			$out = $head + array(
@@ -362,6 +391,7 @@ function yf_mj_section_controls( $type ) {
 							'grid'      => __( 'Grid', 'yalla-flora' ),
 							'carousel'  => __( 'Rail', 'yalla-flora' ),
 							'editorial' => __( 'Editorial', 'yalla-flora' ),
+							'index'     => __( 'Index list (photo follows the pointer)', 'yalla-flora' ),
 						),
 					)
 				),
@@ -378,6 +408,7 @@ function yf_mj_section_controls( $type ) {
 						'options' => array(
 							'tiles' => __( 'Arched tiles', 'yalla-flora' ),
 							'rail'  => __( 'Rail', 'yalla-flora' ),
+							'list'  => __( 'List (photo follows the pointer)', 'yalla-flora' ),
 						),
 					)
 				),
