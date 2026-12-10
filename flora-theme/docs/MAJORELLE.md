@@ -110,3 +110,27 @@ photo). Contact details are placeholders: [Phone / WhatsApp], [Contact email],
   values (translated keys as `key`, `key@fr`, `key@ar`). Site-wide WordPress
   and WooCommerce options (blog name, currency) come from the Atelier
   demo's settings.
+
+## A post file
+
+Journal posts live in `demo/majorelle/posts/<slug>.php`, one post per file,
+named after the English slug. The importer creates them as WordPress posts
+and the `journal` section and the journal page (`pages/journal.php`) list
+them, newest first. A post links to another with `'post:<slug>'`.
+
+```php
+return array(
+	'slug'     => t,                    // URL slug per language (en/fr ASCII, ar in Arabic letters)
+	'title'    => t,
+	'excerpt'  => t,                    // one or two sentences, shown on the journal cards
+	'date'     => '2026-10-06',         // publication date, Y-m-d
+	'image'    => 'product:<slug>',     // featured image, same syntax as above
+	'category' => t,                    // one category name per post (Guides, Care, Traditions, Gifting…)
+	'seo'      => array( 'title' => t, 'desc' => t ),  // ≤ 60 / ≤ 155 characters
+	'body'     => t,                    // long HTML (900–1400 words in English); allowed tags as for `body` above, headings start at h3
+);
+```
+
+Posts follow the same content rules as pages: real catalogue products and
+prices only, no invented facts about the shop, placeholders for contact
+details.
