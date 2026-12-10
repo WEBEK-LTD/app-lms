@@ -423,6 +423,7 @@ p.stars:hover a:hover~a{background:var(--yf-line)}
 
 .yf-stickybar{position:fixed;inset-inline:0;inset-block-end:0;z-index:900;padding:10px var(--yf-gutter) calc(10px + env(safe-area-inset-bottom));background:var(--yf-paper);border-block-start:1px solid var(--yf-line);box-shadow:0 -12px 30px -24px rgba(31,26,23,.4);transform:translateY(110%);transition:transform var(--yf-dur) var(--yf-ease-out)}
 .yf-stickybar.is-on{transform:none}
+@media (max-width:959.98px){body:has(.yf-stickybar.is-on){--yf-float-offset:72px}}
 .yf-stickybar__in{display:flex;align-items:center;gap:12px}
 .yf-stickybar__img{flex:none;inline-size:44px;aspect-ratio:4 / 5;border-radius:4px;overflow:hidden;background:var(--yf-paper-2)}
 .yf-stickybar__img img{display:block;inline-size:100%;block-size:100%;object-fit:cover}
