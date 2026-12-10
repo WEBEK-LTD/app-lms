@@ -7,6 +7,11 @@ out in full, and a far richer design. The shop owner picks the template in
 Flora Admin › Design › Template, and the demo importer has one demo per
 template.
 
+**Its look is the approved Light Stage direction: see `LIGHT-STAGE.md`.** That
+file wins over any visual detail written here. The hero style `arch` (a
+horseshoe arch) is retired: it becomes `stage`, and the demo pages that used
+`arch` move to `stage`.
+
 This file is the contract between the code (template, renderers, importer)
 and the content (catalogue and pages). Both sides follow it.
 
@@ -64,7 +69,7 @@ Every section may also have `'id'` (anchor), `'tone'` (`paper`, `ivory`,
 
 | type | fields |
 |---|---|
-| `hero` | title, lead, image (or `images` list for a slideshow), cta (list of `{label: t, link}`), `style` (`full`, `split`, `arch`, `minimal`) |
+| `hero` | title, lead, image (or `images` list for a slideshow), cta (list of `{label: t, link}`), `style` (`full`, `split`, `stage`, `minimal`) |
 | `prose` | title, body (long HTML; `toc => true` adds a table of contents for legal pages) |
 | `split` | title, body, image, cta, `flip` (image on the other side) |
 | `steps` | title, lead, items: list of `{title, body, icon}` (icon = Material Symbols name) |
@@ -146,7 +151,7 @@ layouts; a section without them keeps its default.
 | `categories` | `layout` | `tiles`, `rail`, `list` (large names, the photo follows the pointer) |
 | `occasions` | `layout` | `marquee` (moving line), `list`, `tiles` |
 | `steps` | `layout` | `ledger`, `sticky` (pinned number, the steps scroll past), `columns` |
-| `hero` | `style` | `full` (slideshow when `images` has several), `split`, `arch`, `minimal` |
+| `hero` | `style` | `full` (slideshow when `images` has several), `split`, `stage`, `minimal` |
 
 - A link may end with an anchor: `'page:delivery#marrakech'`.
 - Links inside `body` HTML may use the reference syntax: `<a href="page:contact">`.

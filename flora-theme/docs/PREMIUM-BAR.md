@@ -12,6 +12,13 @@ the same form, does not pass. Test: put a screenshot next to the top five
 florist themes on ThemeForest; if ours does not look more considered, more
 alive and more specific to flowers, redo it.
 
+## The approved direction
+
+The owner approved the **Light Stage** direction on 10 December 2026 (see
+`LIGHT-STAGE.md` and the pictures in `art-direction/`). It is the measure for
+"premium" from now on: a light pearl-and-blush stage, products as cut-outs
+standing in space, glass, giant type, and motion everywhere. No dark stages.
+
 ## Nothing traditional, at all
 
 The owner's words: "I don't want anything traditional, at all, at all, at all."

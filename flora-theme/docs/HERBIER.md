@@ -53,7 +53,10 @@ motion that feels engineered, not decorative.
    from the delivery settings: "Same-day: 2 h 14 min left" turning to
    "Tomorrow from 09:00" after cut-off. No invented times: read the admin's.
 4. **Time of day.** The palette shifts by the shop's local time: dawn, day,
-   dusk, night (night = dark mode). The owner can switch it off or force one.
+   dusk, night. Every phase stays light (night is a dimmer blush and cream,
+   never black bands): the owner rejected a dark flower shop. A true dark mode
+   may exist only as an admin option, off by default. The owner can switch the
+   shifting off or force one phase.
 5. **Morphing navigation.** View Transitions API: the product image on a card
    morphs into the product page's image; the shop filter changes animate.
    Plain navigation where unsupported.
