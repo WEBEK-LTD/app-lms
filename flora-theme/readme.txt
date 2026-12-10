@@ -1,0 +1,69 @@
+=== Yalla Flora ===
+Contributors: yallapp
+Requires at least: 6.0
+Tested up to: 6.8
+Requires PHP: 7.4
+Stable tag: 1.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+A WooCommerce theme made for flower shops: gift checkout with sender and recipient, delivery zones with their own price and time, chosen delivery slots, three languages and several currencies, built on the Yalla Editor with full Elementor support.
+
+== Description ==
+
+Yalla Flora is a theme and a ready-made shop in one. It needs WooCommerce for the catalogue and payments. Elementor is optional; the Yalla Editor is built in. Everything else (languages, currencies, SEO, sign-in, emails, popups and offers) lives inside the theme, with no other plugin.
+
+* Gift checkout in three short steps: who it is from (name, phone, email), who it is for (name, phone, optional email) and when and where. The card message and an "anonymous" option come with it.
+* Delivery zones by country, city and area, each with its own price, free-delivery threshold, minimum order, preparation time, same-day and next-day rules and cut-off hour. The shop sets the time slots, closed days and how many orders each slot takes; the customer picks the same day, the next day or a date and slot.
+* "Out for delivery" order status, delivery tables on the dashboard for today and tomorrow, and an "on the way" email to the recipient.
+* English as the main language with French and Arabic (right to left): translated products, categories, pages, menus, slugs (/fr/, /ar/) and theme texts, a language switcher and hreflang.
+* Several currencies with rates and rounding rules; prices are stored once in the base currency.
+* Sign-in with a WhatsApp code (Waabek) or an email code or link, as well as the classic WooCommerce password.
+* Email system: premium templates in three languages, a design editor, SMTP with an encrypted password, a send log, abandoned-cart and review-request emails, and WooCommerce emails styled to match.
+* Marketing: promotional and sale popups (timed, scroll, exit, add-to-cart), flash sales with a countdown on one or many products, free gifts added for a product, a category or the whole shop, and offers (quantity tiers, bundles, coupon tickets, banners, progress to free delivery).
+* SEO: titles and descriptions with tokens, schema.org graph (Florist, Product, Offer, Breadcrumb, FAQ), XML sitemaps per language, robots, redirects with a 404 log, IndexNow, image alt text and a site audit.
+* Header and footer builder, design settings (colours, type, shape), and 19 home sections that work the same in the Yalla Editor and in Elementor.
+* Flora Admin: one full-screen admin for every setting, in the Yalla LMS design.
+* Demo import with a full catalogue, pages and policies in English, French and Arabic.
+
+== Installation ==
+
+1. Upload the theme (Appearance › Themes › Add New › Upload) and activate it.
+2. Install and activate WooCommerce.
+3. Enter your YALLAPP licence key in Appearance › Theme licence.
+4. Open Flora Admin › Demo to import the catalogue, pages, menus and sample offers, or start from an empty shop.
+5. Flora Admin › Delivery: set your zones, prices and time slots. Flora Admin › Sign-in: add your Waabek API key for WhatsApp codes. Flora Admin › Emails: set SMTP.
+6. Replace the placeholders in the policy pages ([Company legal name], [Registered address], [ICE number], [Contact email]).
+
+== Frequently Asked Questions ==
+
+= Do I need Elementor? =
+
+No. The Yalla Editor is built in and every section works there. If Elementor is active, the same sections appear in its panel under "Flower shop".
+
+= Does it work with the Yallapp plugin? =
+
+Yes. Orders keep the same delivery, sender, recipient and gift-message fields, and the "Out for delivery" status uses the plugin's status key.
+
+= Where do translations go? =
+
+Products, categories and pages have French and Arabic tabs in their edit screens. Theme texts are in languages/ (fr_FR and ar) and can be changed in Flora Admin › Languages › Strings.
+
+== Changelog ==
+
+= 1.0.0 =
+* First release.
+
+== Copyright ==
+
+Yalla Flora, Copyright 2026 WEBEK LTD.
+Yalla Flora is distributed under the terms of the GNU GPL v2 or later.
+
+This theme bundles the following resources:
+
+* Fraunces, Copyright 2020 The Fraunces Project Authors, SIL Open Font License 1.1 (assets/fonts/fraunces/OFL.txt).
+* DM Sans, Copyright 2014 The DM Sans Project Authors, SIL Open Font License 1.1 (assets/fonts/dm-sans/OFL.txt).
+* Amiri, Copyright 2010-2022 The Amiri Project Authors, SIL Open Font License 1.1 (assets/fonts/amiri/OFL.txt).
+* IBM Plex Sans Arabic, Copyright 2019 IBM Corp., SIL Open Font License 1.1 (assets/fonts/ibm-plex-sans-arabic/OFL.txt).
+* Material Symbols icons, Copyright Google LLC, Apache License 2.0.
+* Demo catalogue and product photos: Kech Flora, Marrakech, used with permission for the demo content.
