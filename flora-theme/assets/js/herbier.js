@@ -164,15 +164,30 @@
 				b.setAttribute('aria-expanded', open ? 'true' : 'false');
 			});
 		});
+		// Panels open from their button, not on focus: a keyboard walks the top
+		// level and steps into a panel only when asked to.
+		function shut(x, refocus) {
+			x.classList.remove('is-open');
+			var bb = $('.hb-nav__open', x);
+			if (bb) {
+				bb.setAttribute('aria-expanded', 'false');
+				if (refocus) { bb.focus(); }
+			}
+		}
 		on(d, 'keydown', function (e) {
 			if (e.key === 'Escape') {
-				$$('.hb-nav__item.is-open').forEach(function (x) { x.classList.remove('is-open'); });
+				$$('.hb-nav__item.is-open').forEach(function (x) { shut(x, x.contains(d.activeElement)); });
 			}
 		});
 		on(d, 'click', function (e) {
 			if (!e.target.closest('.hb-nav')) {
-				$$('.hb-nav__item.is-open').forEach(function (x) { x.classList.remove('is-open'); });
+				$$('.hb-nav__item.is-open').forEach(function (x) { shut(x, false); });
 			}
+		});
+		$$('.hb-nav__item.has-panel').forEach(function (li) {
+			on(li, 'focusout', function (e) {
+				if (li.classList.contains('is-open') && e.relatedTarget && !li.contains(e.relatedTarget)) { shut(li, false); }
+			});
 		});
 	}
 

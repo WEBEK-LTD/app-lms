@@ -62,7 +62,7 @@ function yf_hb_defaults( $d ) {
 	$d['herbier.view']       = 'plates'; // Default shop view: plates | index.
 	$d['herbier.per_page']   = 48;
 	$d['herbier.botanical']  = true;     // Botanical names on the plates.
-	$d['herbier.accent']     = '#d8401f';
+	$d['herbier.accent']     = '#c2381a';
 	return $d;
 }
 add_filter( 'yf_defaults', 'yf_hb_defaults' );

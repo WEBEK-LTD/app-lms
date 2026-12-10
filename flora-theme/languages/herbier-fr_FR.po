@@ -536,7 +536,7 @@ msgstr "restant"
 #: inc/modules/herbier/helpers.php:422 inc/modules/herbier/clock.php:118
 #, php-format
 msgid "Same-day: %s left"
-msgstr "Le jour même : encore %s"
+msgstr "Jour même : %s"
 
 #. translators: %s: a time like 09:00
 #. translators: %s: a time like 10:00

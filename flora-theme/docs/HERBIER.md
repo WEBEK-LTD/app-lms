@@ -212,3 +212,11 @@ Recorded while building Herbier; each one can be revisited.
   Herbier widget placed while another template is active is wrapped in
   `.hb-scope`, which carries Herbier's tokens, and loads its stylesheets.
   Reveals show at once inside a builder's preview.
+- **Contrast.** Every palette (dawn, day, dusk, night) passes WCAG 2 AA text
+  contrast, checked with axe-core on home, shop, product, delivery, cart,
+  checkout, account, contact, FAQ, journal, search and 404 in EN, FR and AR.
+  The dim grey and the signal red were darkened for that (day red `#c2381a`).
+  Dark bands (ink sections, footer) carry their own red and re-declare the
+  shared colour aliases, so theme links and components inside them follow
+  the band rather than the page. A custom accent set in Design › Herbier
+  replaces the day red only.

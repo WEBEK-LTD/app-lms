@@ -20,7 +20,7 @@
 .hb-plate__link:hover .hb-plate__img{transform:scale(1.045)}
 .hb-plate__ticks{position:absolute;left:10px;right:10px;bottom:10px;height:7px;background:repeating-linear-gradient(90deg,rgba(18,18,17,.55) 0 1px,transparent 1px 6px) 0 100%/100% 3px no-repeat,repeating-linear-gradient(90deg,rgba(18,18,17,.55) 0 1px,transparent 1px 30px) 0 100%/100% 7px no-repeat;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .45s var(--hb-ease)}
 .hb-plate__link:hover .hb-plate__ticks{opacity:1;transform:none}
-.hb-plate__flag{position:absolute;top:10px;inset-inline-start:10px;background:var(--hb-signal);color:#fff;font-size:11px;padding:3px 7px}
+.hb-plate__flag{position:absolute;top:10px;inset-inline-start:10px;background:var(--hb-signal);color:var(--hb-on-signal);font-size:11px;padding:3px 7px}
 .hb-plate .hb-swbar{position:absolute;inset-inline:0;bottom:0;height:4px}
 .hb-plate__body{display:flex;flex-direction:column;gap:4px;padding-top:12px;flex:1}
 .hb-plate__name{font-family:var(--hb-display);font-size:clamp(1.08rem,.95rem + .45vw,1.38rem);line-height:1.12;letter-spacing:-.01em;text-wrap:balance}

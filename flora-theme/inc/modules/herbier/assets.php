@@ -53,8 +53,9 @@ function yf_hb_assets() {
 	wp_enqueue_style( 'yf-herbier-marketing', yf_asset( 'css/herbier-marketing.css' ), array( 'yf-herbier' ), YF_VERSION );
 	// The sign-in dialog and the mini basket appear on every page: the commerce sheet is always there.
 	wp_enqueue_style( 'yf-herbier-commerce', yf_asset( 'css/herbier-commerce.css' ), array( 'yf-herbier' ), YF_VERSION );
-	$accent = sanitize_hex_color( (string) yf_opt( 'herbier.accent', '#d8401f' ) );
-	if ( $accent ) {
+	// The palettes carry their own reds, tuned for 4.5:1 text contrast; a chosen accent replaces the day red only.
+	$accent = sanitize_hex_color( (string) yf_opt( 'herbier.accent', '#c2381a' ) );
+	if ( $accent && ! in_array( strtolower( $accent ), array( '#c2381a', '#d8401f' ), true ) ) {
 		wp_add_inline_style( 'yf-herbier', ':root.hb-root{--hb-signal:' . $accent . '}' );
 	}
 
