@@ -168,6 +168,27 @@
       x.fillStyle = g; x.fillRect(0, 0, wd, wd);
     };
   }
+  // Snow for a light page: a white sphere with a cool shadow under it and a
+  // tinted rim, so it holds its shape on cream instead of vanishing.
+  function paperFlake(core, shade) {
+    return function (x, wd) {
+      var r = wd / 2, sh = x.createRadialGradient(r * 1.08, r * 1.16, 0, r * 1.08, r * 1.16, r * 0.92);
+      sh.addColorStop(0, rgba(shade, 0.55)); sh.addColorStop(0.6, rgba(shade, 0.22)); sh.addColorStop(1, rgba(shade, 0));
+      x.fillStyle = sh; x.fillRect(0, 0, wd, wd);
+      var g = x.createRadialGradient(r * 0.78, r * 0.72, 0, r, r, r * 0.62);
+      g.addColorStop(0, rgba(core, 1)); g.addColorStop(0.7, rgba(core, 0.98)); g.addColorStop(0.88, rgba(mix(core, shade, 0.45), 0.9)); g.addColorStop(1, rgba(shade, 0));
+      x.fillStyle = g; x.beginPath(); x.arc(r, r, r * 0.62, 0, TAU); x.fill();
+    };
+  }
+  // A disc of glass seen out of focus: a faint fill, a tinted rim and a highlight.
+  function glassDisc(core, shade) {
+    return function (x, wd) {
+      var r = wd / 2, g = x.createRadialGradient(r * 0.7, r * 0.6, 0, r, r, r * 0.9);
+      g.addColorStop(0, rgba(core, 0.7)); g.addColorStop(0.75, rgba(core, 0.32)); g.addColorStop(0.92, rgba(shade, 0.34)); g.addColorStop(1, rgba(shade, 0));
+      x.fillStyle = g; x.beginPath(); x.arc(r, r, r * 0.9, 0, TAU); x.fill();
+      x.strokeStyle = rgba(core, 0.9); x.lineWidth = wd * 0.03; x.beginPath(); x.arc(r, r, r * 0.74, Math.PI * 1.05, Math.PI * 1.55); x.stroke();
+    };
+  }
   function ring(col) {
     return function (x, wd) {
       var r = wd / 2;
@@ -222,12 +243,12 @@
     this.shadow = sprite(softDot([0, 0, 0], [0, 0, 0]), 32, dpr);
     opts.art.forEach(function (a) {
       var v = { w: a.w || 1, size: a.size, sets: [] };
-      [0, s.dark ? 1.8 : 1.4, s.dark ? 9 : 4.5].forEach(function (blur) {
+      [0, s.dark ? 1.8 : 1.4, s.dark ? 9 : s.paper ? 6 : 4.5].forEach(function (blur) {
         v.sets.push({
           base: sprite(a.img, a.size, dpr, { blur: blur, hue: hue, hueAmt: 0.6 }),
           lit: sprite(a.img, a.size, dpr, { blur: blur, hue: hue, hueAmt: 0.6, tint: rgba(s.c3, 0.14) }),
           back: sprite(a.img, a.size, dpr, { blur: blur, hue: hue, hueAmt: 0.6, tint: rgba(s.c3, opts.backAmt || 0.3) }),
-          shade: opts.shadow ? sprite(a.img, a.size, dpr, { blur: 3 + blur, tint: rgba(s.c2, 0.9) }) : null
+          shade: opts.shadow || (s.paper && opts.shadow !== false) ? sprite(a.img, a.size, dpr, { blur: 3 + blur, tint: rgba(s.c2, 0.9) }) : null
         });
       });
       self.v.push(v);
@@ -265,7 +286,7 @@
     p.v = this.weighted();
     p.near = z > 0.9 && !s.box; p.far = z < 0.22;
     p.set = p.v.sets[p.near ? 2 : p.far ? 1 : 0];
-    p.size = (o.size[0] + (o.size[1] - o.size[0]) * z) * (p.near ? (s.dark ? 2.6 : 1.45) : p.far && s.dark ? 0.75 : 1) * R(0.85, 1.15) * (s.box ? 0.62 : 1);
+    p.size = (o.size[0] + (o.size[1] - o.size[0]) * z) * (p.near ? (s.dark ? 2.6 : s.paper ? 1.9 : 1.45) : p.far && s.dark ? 0.75 : 1) * R(0.85, 1.15) * (s.box ? 0.62 : 1);
     p.fall = R(o.fall[0], o.fall[1]) * (0.55 + 0.75 * z) * (s.box ? 0.6 : 1);
     p.A = (o.sway || 30) * R(0.5, 1.2) * (0.6 + 0.6 * z) * (s.box ? 0.6 : 1);
     p.w = R(0.6, 1.4) * (o.glide ? 1.6 : 1);
@@ -352,7 +373,7 @@
         // A soft contact shadow under a resting piece.
         var ss = p.size * 1.25 / sh.nominal;
         x.setTransform(dpr * ss, 0, 0, dpr * ss * 0.3, dpr * p.x, dpr * (p.y + p.size * 0.12));
-        x.globalAlpha = (s.dark ? 0.5 : 0.16) * out; x.drawImage(sh, -sh.dw / 2, -sh.dh / 2, sh.dw, sh.dh);
+        x.globalAlpha = (s.dark ? 0.5 : s.paper ? 0.3 : 0.16) * out; x.drawImage(sh, -sh.dw / 2, -sh.dh / 2, sh.dw, sh.dh);
       }
       // Turning on two axes: rotation in the plane and a flip that foreshortens it.
       var c = Math.cos(p.flip), sn = Math.sin(p.flip);
@@ -362,8 +383,9 @@
       var a = cr * sx, b = sr * sx, cc = cr * sx * k - sr * sy, dd = sr * sx * k + cr * sy;
       var fade = Math.min(1, p.age / 0.9) * out;
       if (p.set.shade) {
-        x.setTransform(dpr * a, dpr * b, dpr * cc, dpr * dd, dpr * (p.x + 5), dpr * (p.y + 8));
-        x.globalAlpha = 0.16 * fade * p.alpha;
+        var off = p.near ? 2.2 : p.far ? 0.5 : 1;
+        x.setTransform(dpr * a, dpr * b, dpr * cc, dpr * dd, dpr * (p.x + 5 * off), dpr * (p.y + 9 * off));
+        x.globalAlpha = (s.paper ? 0.26 : 0.16) * fade * p.alpha;
         x.drawImage(p.set.shade, -img.dw / 2, -img.dh / 2, img.dw, img.dh);
       }
       x.setTransform(dpr * a, dpr * b, dpr * cc, dpr * dd, dpr * p.x, dpr * p.y);
@@ -484,18 +506,22 @@
       this.flakes.push(sprite(foilFlake(k + 1, s.c2, s.c1, s.c3), 22, dpr));
       this.lit.push(sprite(foilFlake(k + 1, s.c2, s.c1, s.c3), 22, dpr, { tint: rgba(s.c3, 0.55) }));
     }
-    this.flash = sprite(glint(s.c4, s.hi), 40, dpr);
+    // On paper the glint needs a darker gold around its bright core to read.
+    this.flash = sprite(s.paper ? glint(mix(s.c1, s.c2, 0.35), s.c3) : glint(s.c4, s.hi), 40, dpr);
     this.n = Math.max(6, Math.round(68 * s.k));
     for (var i = 0; i < this.n; i++) this.p.push(this.spawn({ z: Math.random() }, true));
     this.p.sort(function (a, b) { return a.z - b.z; });
     this.bokeh = new Motes(s, { count: 12, size: [36, 120], vy: [4, 12], alpha: [0.14, 0.32], imgs: [sprite(bokeh(s.c4, 0.6), 64, dpr, { blur: 2 }), sprite(bokeh(s.c1, 0.5), 64, dpr, { blur: 3.5 })], sway: 20 });
     this.dust = new Twinkles(s, { count: 34, size: [3, 7], imgs: [sprite(softDot(s.c4, s.hi), 12, dpr)], drift: [6, 16], speed: [1.5, 4], min: 0.05 });
+    if (s.paper) this.fore = new Motes(s, { count: 3, size: [110, 200], vy: [14, 30], alpha: [0.45, 0.7], imgs: [sprite(foilFlake(2, s.c2, s.c1, s.c3), 64, dpr, { blur: 8 }), sprite(foilFlake(5, s.c2, s.c1, s.c3), 64, dpr, { blur: 10 })], sway: 30, spin: 0.4 });
     if (s.dark) this.fore = new Motes(s, { count: 5, size: [120, 230], vy: [14, 30], alpha: [0.18, 0.34], imgs: [sprite(foilFlake(2, s.c2, s.c1, s.c3), 64, dpr, { blur: 10 }), sprite(bokeh(s.c4, 0.7), 64, dpr, { blur: 9 })], sway: 30, spin: 0.4 });
     // The firework: three shells on the first view (a preview always), then on a dark stage now and then one more.
     this.shells = [];
     this.spark = sprite(softDot(s.c4, s.hi), 10, dpr);
     this.halo = sprite(glow(s.c1, s.hi), 64, dpr);
     this.bloom = s.dark ? sprite(glow(s.c1, mix(s.c1, s.c3, 0.4)), 64, dpr, { blur: 8 }) : this.halo;
+    // On paper each colour gets its own spark and a bloom tinted with it (white would vanish).
+    this.tints = {};
     if (!s.reduce && (s.box || s.cfg.preview || !store('session', 'yf-fx-bloom-' + s.cfg.id))) {
       if (!s.box) store('session', 'yf-fx-bloom-' + s.cfg.id, '1');
       // Off to the sides of a full page, where the product usually stands in the middle.
@@ -503,11 +529,17 @@
       this.shell(s.box ? -1.3 : -1.5, s.box ? 0.3 : 0.77, 0.22, 0.85);
       this.shell(s.box ? -2.3 : -2.7, s.box ? 0.7 : 0.4, 0.18, 0.75);
     }
-    this.nextShell = s.dark ? R(4, 5) : R(9, 14);
+    this.nextShell = s.box ? R(9, 14) : R(4, 5);
   }
   Foil.prototype.shell = function (t, fx, fy, power) {
     var s = this.s;
-    this.shells.push({ t: t, x: (fx + R(-0.06, 0.06)) * s.W, top: Math.max((s.headerY() || 0) + 60, (fy + R(-0.04, 0.04)) * s.H), power: power, sparks: [], trail: [], col: pick([s.c4, s.c1, s.c3]) });
+    var col = s.paper ? pick([s.c1, s.c5, mix(s.c1, s.c2, 0.3), s.c5]) : pick([s.c4, s.c1, s.c3]);
+    this.shells.push({ t: t, x: (fx + R(-0.06, 0.06)) * s.W, top: Math.max((s.headerY() || 0) + 60, (fy + R(-0.04, 0.04)) * s.H), power: power, sparks: [], trail: [], col: col, tint: s.paper ? this.tinted(col) : null });
+  };
+  Foil.prototype.tinted = function (col) {
+    var key = col.join(','), dpr = this.s.dpr;
+    if (!this.tints[key]) this.tints[key] = { spark: sprite(softDot(col, mix(col, this.s.c3, 0.55)), 10, dpr), bloom: sprite(glow(col, mix(col, this.s.c3, 0.3)), 64, dpr, { blur: 8 }) };
+    return this.tints[key];
   };
   Foil.prototype.spawn = function (p, initial) {
     var s = this.s;
@@ -537,7 +569,7 @@
     live += this.bokeh.update(dt);
     live += this.dust.update(dt);
     if (this.fore) live += this.fore.update(dt);
-    if (s.dark && s.emit && !s.box && !s.reduce && s.time > this.nextShell) { var side = Math.random() < 0.5; this.shell(0, side ? R(0.12, 0.32) : R(0.68, 0.88), R(0.16, 0.3), R(0.65, 0.95)); this.nextShell = s.time + R(3.5, 6.5); }
+    if (s.emit && !s.box && !s.reduce && s.time > this.nextShell) { var side = Math.random() < 0.5; this.shell(0, side ? R(0.12, 0.32) : R(0.68, 0.88), R(0.16, 0.3), R(0.65, 0.95)); this.nextShell = s.time + R(3.5, 6.5); }
     for (var b = this.shells.length - 1; b >= 0; b--) { if (this.updateShell(this.shells[b], dt)) live++; else this.shells.splice(b, 1); }
     return live;
   };
@@ -560,7 +592,7 @@
     }
     if (!b.burst) {
       b.burst = true; b.trail.length = 0; b.flash = 1;
-      var big = s.dark && !s.box, n = Math.round((s.box ? 56 : big ? 190 : 150) * b.power), v0 = (s.box ? 95 : big ? 400 : 250) * b.power;
+      var n = Math.round((s.box ? 56 : s.dark ? 190 : 170) * b.power), v0 = (s.box ? 95 : s.dark ? 400 : 360) * b.power;
       for (var i = 0; i < n; i++) {
         // Points on a sphere, seen from the front: an even ring of directions, a random depth.
         var a = (i / n) * TAU + R(-0.04, 0.04), outer = Math.random() < 0.7, sp = (outer ? R(0.9, 1) : R(0.4, 0.62)) * v0 * Math.sqrt(1 - Math.pow(R(-0.6, 0.6), 2));
@@ -568,7 +600,7 @@
       }
     }
     b.flash = Math.max(0, b.flash - dt * 2.2);
-    var drag = Math.exp(-(s.dark ? 1.35 : 1.6) * dt), tl = s.dark && !s.box ? 22 : 12, alive = 0;
+    var drag = Math.exp(-(s.box ? 1.6 : s.dark ? 1.35 : 1.45) * dt), tl = s.box ? 12 : s.dark ? 22 : 18, alive = 0;
     for (var j = 0; j < b.sparks.length; j++) {
       var k = b.sparks[j]; if (k.t > k.life) continue;
       k.t += dt; k.vx *= drag; k.vy = k.vy * drag + 62 * dt;
@@ -626,31 +658,31 @@
     } else {
       if (b.flash > 0) {
         // The burst lights the air around it.
-        var fs = (s.box ? 200 : s.dark ? 820 : 560) * b.power / this.halo.nominal;
-        x.setTransform(dpr * fs, 0, 0, dpr * fs, dpr * b.x, dpr * b.top); x.globalAlpha = b.flash * (s.dark ? 0.42 : 0.25);
-        x.drawImage(this.bloom, -this.bloom.dw / 2, -this.bloom.dh / 2, this.bloom.dw, this.bloom.dh);
+        var bl = b.tint ? b.tint.bloom : this.bloom, fs = (s.box ? 200 : s.dark ? 820 : 640) * b.power / bl.nominal;
+        x.setTransform(dpr * fs, 0, 0, dpr * fs, dpr * b.x, dpr * b.top); x.globalAlpha = b.flash * (s.dark ? 0.42 : s.paper ? 0.3 : 0.25);
+        x.drawImage(bl, -bl.dw / 2, -bl.dh / 2, bl.dw, bl.dh);
         x.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-      var hs = 7 / this.spark.nominal;
+      var spk = b.tint ? b.tint.spark : this.spark, hs = (s.paper ? 8 : 7) / spk.nominal;
       for (var j = 0; j < b.sparks.length; j++) {
         var k = b.sparks[j]; if (k.t > k.life) continue;
         var life = 1 - k.t / k.life, glitter = k.gl && life < 0.5 ? (Math.sin(k.t * 40 + j) > 0.2 ? 1 : 0.15) : 1;
-        var col = mix(s.c3, b.col, Math.min(1, k.t / 0.9));
+        var col = s.paper ? mix(b.col, s.c2, Math.min(0.35, k.t / 6)) : mix(s.c3, b.col, Math.min(1, k.t / 0.9));
         if (k.tr.length >= 4) {
           // A tail of light: the last positions, fading out.
-          x.globalAlpha = life * 0.55 * glitter; x.strokeStyle = rgba(col, 1); x.lineWidth = s.dark ? 1 + 1.6 * life : 1.4;
+          x.globalAlpha = life * 0.55 * glitter; x.strokeStyle = rgba(col, 1); x.lineWidth = s.dark ? 1 + 1.6 * life : s.paper ? 0.9 + 1.4 * life : 1.4;
           x.beginPath(); x.moveTo(k.tr[0], k.tr[1]);
           for (var m = 2; m < k.tr.length; m += 2) x.lineTo(k.tr[m], k.tr[m + 1]);
           x.lineTo(k.x, k.y); x.stroke();
         }
         x.globalAlpha = life * glitter;
         x.setTransform(dpr * hs * (1 + life), 0, 0, dpr * hs * (1 + life), dpr * k.x, dpr * k.y);
-        x.drawImage(this.spark, -this.spark.dw / 2, -this.spark.dh / 2, this.spark.dw, this.spark.dh);
-        if (s.dark && (j & 3) === 0 && life > 0.3) {
+        x.drawImage(spk, -spk.dw / 2, -spk.dh / 2, spk.dw, spk.dh);
+        if (!s.box && (s.dark || b.tint) && (j & 3) === 0 && life > 0.3) {
           // Every fourth spark carries a little halo, so the bloom glows as a whole.
-          var gh = 26 * life / this.halo.nominal;
-          x.setTransform(dpr * gh, 0, 0, dpr * gh, dpr * k.x, dpr * k.y); x.globalAlpha = life * 0.22 * glitter;
-          x.drawImage(this.halo, -this.halo.dw / 2, -this.halo.dh / 2, this.halo.dw, this.halo.dh);
+          var hh = b.tint ? b.tint.bloom : this.halo, gh = 26 * life / hh.nominal;
+          x.setTransform(dpr * gh, 0, 0, dpr * gh, dpr * k.x, dpr * k.y); x.globalAlpha = life * (b.tint ? 0.16 : 0.22) * glitter;
+          x.drawImage(hh, -hh.dw / 2, -hh.dh / 2, hh.dw, hh.dh);
         }
         x.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
@@ -662,15 +694,19 @@
   // c1 flakes, c2 the drift's shade, c3 the drift's light, c4 bokeh tint.
   function Snow(s, imgs) {
     this.s = s; var dpr = s.dpr;
-    this.far = sprite(flake(s.c3, mix(s.c1, s.c2, 0.35), s.c2), 8, dpr);
-    this.mid = sprite(flake(s.c3, mix(s.c1, s.c2, 0.22), mix(s.c2, s.c4, 0.3)), 16, dpr, { blur: 0.4 });
-    this.near = sprite(bokeh(s.dark ? s.c3 : mix(s.c1, s.c2, 0.35), 0.75), 48, dpr, { blur: s.dark ? 7 : 3.2 });
+    var pp = s.paper;
+    this.far = sprite(pp ? paperFlake(s.c3, s.c2) : flake(s.c3, mix(s.c1, s.c2, 0.35), s.c2), 8, dpr, { blur: pp ? 0.5 : 0 });
+    this.mid = sprite(pp ? paperFlake(s.c3, s.c2) : flake(s.c3, mix(s.c1, s.c2, 0.22), mix(s.c2, s.c4, 0.3)), 16, dpr, { blur: pp ? 0.2 : 0.4 });
+    this.near = sprite(pp ? glassDisc(s.c3, s.c2) : bokeh(s.dark ? s.c3 : mix(s.c1, s.c2, 0.35), 0.75), 48, dpr, { blur: s.dark ? 7 : pp ? 3.5 : 3.2 });
+    this.shade = pp ? sprite(glow(s.c2, s.c2), 32, dpr) : null;
     this.glow = sprite(glow(s.c1, s.c3), 32, dpr);
     this.crystal = imgs['snowflake.svg'] ? sprite(imgs['snowflake.svg'], 26, dpr) : null;
+    // On paper a white crystal needs its own cool shadow to be seen.
+    this.crystalShade = pp && this.crystal ? sprite(imgs['snowflake.svg'], 26, dpr, { blur: 1.4, tint: rgba(s.c2, 0.95) }) : null;
     this.layers = [
-      { n: 130, size: [2.4, 4.4], vy: [16, 30], a: [0.55, 0.9], img: this.far, wk: 0.35, p: [] },
-      { n: 60, size: [6, 11], vy: [38, 62], a: [0.8, 1], img: this.mid, wk: 0.7, p: [], crystals: 0.14 },
-      { n: s.dark ? 12 : 8, size: s.dark ? [44, 120] : [26, 50], vy: [80, 130], a: s.dark ? [0.26, 0.5] : [0.22, 0.42], img: this.near, wk: 1.1, p: [] }
+      { n: 130, size: pp ? [4, 7] : [2.4, 4.4], vy: [16, 30], a: pp ? [0.7, 1] : [0.55, 0.9], img: this.far, wk: 0.35, p: [] },
+      { n: pp ? 84 : 60, size: pp ? [10, 19] : [6, 11], vy: [38, 62], a: [0.8, 1], img: this.mid, wk: 0.7, p: [], crystals: 0.14 },
+      { n: s.dark ? 12 : pp ? 9 : 8, size: s.dark ? [44, 120] : pp ? [40, 96] : [26, 50], vy: [80, 130], a: s.dark ? [0.26, 0.5] : pp ? [0.55, 0.85] : [0.22, 0.42], img: this.near, wk: 1.1, p: [] }
     ];
     // Snow that has settled on the stage floor: flakes at rest, kept until there are too many.
     this.rest = []; this.restCap = Math.round(260 * Math.min(1.3, s.k + 0.2));
@@ -681,7 +717,7 @@
     });
     this.cols = []; this.colW = 5; this.drift = null; this.driftAt = -1;
     if (s.headerY() !== null) { this.prefill(0.45); }
-    if (s.floor) for (var r = 0; r < this.restCap * 0.45; r++) { var f = s.floor; this.settle(f.cx + R(-0.9, 0.9) * f.rx, R(0.05, 0.85), s.dark ? R(4, 10) : R(3, 7), true); }
+    if (s.floor) for (var r = 0; r < this.restCap * 0.45; r++) { var f = s.floor; this.settle(f.cx + R(-0.9, 0.9) * f.rx, R(0.05, 0.85), s.dark || pp ? R(5, 11) : R(3, 7), true); }
   }
   Snow.prototype.settle = function (x, z, size, old) {
     var y = this.s.floorY(x, z); if (y === null) return false;
@@ -767,6 +803,14 @@
   };
   Snow.prototype.drawRest = function (x) {
     var s = this.s, dpr = s.dpr, img = this.mid, g = this.glow, f = s.floor;
+    if (f && s.paper) {
+      // On paper: a cool shadow under a soft white bank of snow.
+      var pr = Math.min(1, this.rest.length / this.restCap), sw = f.rx * 2 / this.shade.nominal;
+      x.setTransform(dpr * sw, 0, 0, dpr * sw * f.ry / f.rx * 0.8, dpr * f.cx, dpr * (f.cy + f.ry * 0.42));
+      x.globalAlpha = 0.1 + 0.12 * pr; x.drawImage(this.shade, -this.shade.dw / 2, -this.shade.dh / 2, this.shade.dw, this.shade.dh);
+      x.setTransform(dpr * sw * 0.96, 0, 0, dpr * sw * f.ry / f.rx * 0.7, dpr * f.cx, dpr * (f.cy + f.ry * 0.3));
+      x.globalAlpha = 0.45 + 0.4 * pr; x.drawImage(g, -g.dw / 2, -g.dh / 2, g.dw, g.dh);
+    }
     if (f && s.dark) {
       // The settled snow as a whole: a pale frost across the floor that thickens as flakes land.
       var fr = Math.min(1, this.rest.length / this.restCap), fs = f.rx * 2.1 / g.nominal;
@@ -794,6 +838,10 @@
         var p = L.p[i]; if (p.dead) continue;
         var img = p.cr ? self.crystal : L.img, sc = p.size / img.nominal, a = p.a * Math.min(1, p.age / 0.8);
         if (p.cr) { var cr = Math.cos(p.rot) * sc, sr = Math.sin(p.rot) * sc; x.setTransform(dpr * cr, dpr * sr, -dpr * sr, dpr * cr, dpr * p.x, dpr * p.y); } else x.setTransform(dpr * sc, 0, 0, dpr * sc, dpr * p.x, dpr * p.y);
+        if (p.cr && self.crystalShade) {
+          var cs = self.crystalShade; x.globalAlpha = a * 0.6;
+          x.drawImage(cs, -cs.dw / 2 + 1.5 / sc, -cs.dh / 2 + 2.5 / sc, cs.dw, cs.dh);
+        }
         x.globalAlpha = a;
         if (li === 2 && s.dark) x.globalCompositeOperation = 'lighter';
         x.drawImage(img, -img.dw / 2, -img.dh / 2, img.dw, img.dh);
@@ -891,7 +939,7 @@
   // of it on the floor (dark stage); on paper only a quiet halo.
   function Pools(s) {
     this.s = s; var dpr = s.dpr;
-    this.halo = sprite(glow(s.c1, s.hi), 64, dpr);
+    this.halo = sprite(s.paper ? glow(s.c1, s.c4) : glow(s.c1, s.hi), 64, dpr);
     this.pool = sprite(function (x, wd) { var r = wd / 2, g = x.createRadialGradient(r, r, 0, r, r, r); g.addColorStop(0, rgba(s.c1, 0.9)); g.addColorStop(0.4, rgba(s.c1, 0.35)); g.addColorStop(1, rgba(s.c1, 0)); x.fillStyle = g; x.fillRect(0, 0, wd, wd); }, 64, dpr);
   }
   Pools.prototype.update = function () { return 0; };
@@ -902,19 +950,19 @@
     for (var i = 0; i < P.length; i++) {
       var p = P[i]; if (p.bx === undefined || p.drop > 0.6) continue;
       var on = (1 - p.drop) * (0.85 + 0.15 * Math.sin(s.time * 2.3 + p.ph * 3)), sc = p.scale;
-      var hs = (dark ? 190 : 120) * sc / this.halo.nominal;
-      x.setTransform(dpr * hs, 0, 0, dpr * hs, dpr * p.bx, dpr * p.by); x.globalAlpha = on * (dark ? 0.5 : 0.16);
+      var hs = (dark ? 190 : s.paper ? 210 : 120) * sc / this.halo.nominal;
+      x.setTransform(dpr * hs, 0, 0, dpr * hs, dpr * p.bx, dpr * p.by); x.globalAlpha = on * (dark ? 0.5 : s.paper ? 0.34 : 0.16);
       x.drawImage(this.halo, -this.halo.dw / 2, -this.halo.dh / 2, this.halo.dw, this.halo.dh);
-      if (!dark) continue;
+      if (!dark && !s.paper) continue;
       var gy = f && Math.abs(p.bx - f.cx) < f.rx * 1.4 ? f.cy + f.ry * 0.4 : Math.min(s.H - 30, p.by + 260 + p.len);
       var top = p.by + 36 * sc, w0 = 10 * sc, w1 = 120 * sc;
       x.setTransform(dpr, 0, 0, dpr, 0, 0);
       var gr = x.createLinearGradient(0, top, 0, gy);
-      gr.addColorStop(0, rgba(s.c1, 0.16 * on)); gr.addColorStop(1, rgba(s.c1, 0));
+      gr.addColorStop(0, rgba(s.c1, (dark ? 0.16 : 0.14) * on)); gr.addColorStop(1, rgba(s.c1, 0));
       x.globalAlpha = 1; x.fillStyle = gr; x.beginPath();
       x.moveTo(p.bx - w0, top); x.lineTo(p.bx + w0, top); x.lineTo(p.bx + w1, gy); x.lineTo(p.bx - w1, gy); x.closePath(); x.fill();
       var ps = 220 * sc / this.pool.nominal;
-      x.setTransform(dpr * ps, 0, 0, dpr * ps * 0.2, dpr * p.bx, dpr * gy); x.globalAlpha = on * 0.32;
+      x.setTransform(dpr * ps, 0, 0, dpr * ps * 0.2, dpr * p.bx, dpr * gy); x.globalAlpha = on * (dark ? 0.32 : 0.4);
       x.drawImage(this.pool, -this.pool.dw / 2, -this.pool.dh / 2, this.pool.dw, this.pool.dh);
     }
     x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
@@ -925,8 +973,8 @@
   // point then flares; the figure fades and another begins elsewhere.
   function Constellations(s, count) {
     this.s = s; var dpr = s.dpr;
-    this.flare = sprite(glint(s.c1, s.hi), 32, dpr);
-    this.dot = sprite(softDot(s.c1, s.hi), 12, dpr);
+    this.flare = sprite(s.paper ? glint(mix(s.c1, s.c2, 0.3), s.c3) : glint(s.c1, s.hi), 32, dpr);
+    this.dot = sprite(softDot(s.paper ? mix(s.c1, s.c2, 0.3) : s.c1, s.hi), 12, dpr);
     this.list = [];
     var n = Math.max(2, Math.round((count || 4) * Math.min(1.3, s.k + 0.2)));
     for (var i = 0; i < n; i++) this.list.push(this.spawn({}, -i * 1.1));
@@ -944,7 +992,7 @@
     if (Math.random() < 0.5) pts.push([cx + R(-0.15, 0.15) * r, cy + R(-0.15, 0.15) * r]);
     var segs = [], tot = 0;
     for (var j = 1; j < pts.length; j++) { var l = Math.hypot(pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1]); segs.push(l); tot += l; }
-    c.pts = pts; c.segs = segs; c.len = tot; c.t = delay || 0; c.draw = R(1.6, 2.4); c.hold = R(2.6, 3.8); c.out = 1.4; c.dead = false; c.col = Math.random() < 0.6 ? s.c1 : s.c4;
+    c.pts = pts; c.segs = segs; c.len = tot; c.t = delay || 0; c.draw = R(1.6, 2.4); c.hold = R(2.6, 3.8); c.out = 1.4; c.dead = false; c.col = s.paper ? (Math.random() < 0.6 ? mix(s.c1, s.c2, 0.25) : s.c2) : Math.random() < 0.6 ? s.c1 : s.c4;
     return c;
   };
   Constellations.prototype.update = function (dt) {
@@ -973,7 +1021,7 @@
           tipX = c.pts[j - 1][0] + (c.pts[j][0] - c.pts[j - 1][0]) * f; tipY = c.pts[j - 1][1] + (c.pts[j][1] - c.pts[j - 1][1]) * f;
           x.lineTo(tipX, tipY); left -= c.segs[j - 1];
         }
-        x.strokeStyle = rgba(c.col, 1); x.lineWidth = pass ? 1.1 : 5; x.globalAlpha = fade * (pass ? 0.9 : (s.dark ? 0.18 : 0.1)); x.stroke();
+        x.strokeStyle = rgba(c.col, 1); x.lineWidth = pass ? (s.paper ? 1.6 : 1.1) : (s.paper ? 7 : 5); x.globalAlpha = fade * (pass ? 0.9 : (s.dark ? 0.18 : s.paper ? 0.16 : 0.1)); x.stroke();
       }
       // The travelling point of light while it draws.
       if (e < 1) { var ds = 14 / this.dot.nominal; x.setTransform(dpr * ds, 0, 0, dpr * ds, dpr * tipX, dpr * tipY); x.globalAlpha = 1; x.drawImage(this.dot, -this.dot.dw / 2, -this.dot.dh / 2, this.dot.dw, this.dot.dh); }
@@ -1005,11 +1053,12 @@
    * light (true: among the hanging pieces, 'corner': alone); crest: a mark in
    * the header (yennayer | national); drift: snow settles on the header.
    */
-  // Large, out-of-focus pieces drifting in front, on a dark stage only.
+  // Large, out-of-focus pieces drifting in front (a few on paper, more on a dark stage).
   function fore(s, imgs, o) {
-    if (!s.dark || s.box || !imgs.length) return null;
+    if (s.box || !imgs.length) return null;
     o = o || {};
-    return new Motes(s, { count: o.count || 4, size: o.size || [130, 240], vy: o.vy || [16, 34], alpha: o.alpha || [0.16, 0.32], imgs: imgs, sway: 26, spin: o.spin === undefined ? 0.5 : o.spin, add: !!o.add });
+    var paper = !s.dark;
+    return new Motes(s, { count: paper ? Math.min(3, o.count || 4) : o.count || 4, size: o.size || [130, 240], vy: o.vy || [16, 34], alpha: o.alpha || (paper ? (o.add ? [0.14, 0.26] : [0.45, 0.72]) : [0.16, 0.32]), imgs: imgs, sway: 26, spin: o.spin === undefined ? 0.5 : o.spin, add: !!o.add });
   }
   function blurred(s, img, size) { return img ? [sprite(img, size || 72, s.dpr, { blur: 11, hue: s.tint ? s.tintCss : '', hueAmt: 0.6 })] : []; }
   function bokehs(s) { return [sprite(bokeh(s.c1, 0.7), 64, s.dpr, { blur: 9 }), sprite(bokeh(s.c4, 0.6), 64, s.dpr, { blur: 12 })]; }
@@ -1074,7 +1123,7 @@
         return new Group([
           new Pools(s),
           new Twinkles(s, { count: 22, fixed: true, size: [8, 16], imgs: [sprite(glint(s.c4, s.hi), 24, s.dpr)], y: [0.04, 0.55], speed: [0.25, 0.7], min: 0.08, avoidCenter: true, add: true }),
-          new Motes(s, { count: s.dark ? 14 : 5, size: s.dark ? [3, 7] : [60, 120], vy: s.dark ? [-8, -18] : [-4, -9], alpha: s.dark ? [0.4, 0.9] : [0.08, 0.16], imgs: [sprite(s.dark ? softDot(s.c1, s.hi) : glow(s.c1, s.hi), s.dark ? 12 : 64, s.dpr)], breathe: true, sway: 10, add: true, twinkle: s.dark }),
+          new Motes(s, { count: s.dark ? 14 : 8, size: s.dark ? [3, 7] : [70, 140], vy: s.dark ? [-8, -18] : [-4, -9], alpha: s.dark ? [0.4, 0.9] : [0.14, 0.26], imgs: [sprite(s.dark ? softDot(s.c1, s.hi) : glow(s.c1, s.hi), s.dark ? 12 : 64, s.dpr)], breathe: true, sway: 10, add: true, twinkle: s.dark }),
           fore(s, bokehs(s), { vy: [-8, -16], spin: 0, add: true })
         ]);
       }
@@ -1107,8 +1156,8 @@
       crest: 'yennayer',
       canvas: function (s) {
         return new Group([
-          s.dark && new Constellations(s, 2),
-          new Motes(s, { count: 54, size: s.dark ? [6, 16] : [4, 10], vy: [-10, -26], alpha: [0.5, 0.95], imgs: [sprite(softDot(s.c1, s.hi), 12, s.dpr), sprite(softDot(s.c2, s.hi), 12, s.dpr)], curl: 16, twinkle: true, add: true, sway: 10 }),
+          !s.box && new Constellations(s, 2),
+          new Motes(s, { count: 54, size: s.dark ? [6, 16] : s.paper ? [6, 13] : [4, 10], vy: [-10, -26], alpha: [0.5, 0.95], imgs: s.paper ? [sprite(softDot(s.c1, mix(s.c1, s.c2, 0.4)), 12, s.dpr), sprite(softDot(s.c2, s.c2), 12, s.dpr)] : [sprite(softDot(s.c1, s.hi), 12, s.dpr), sprite(softDot(s.c2, s.hi), 12, s.dpr)], curl: 16, twinkle: true, add: true, sway: 10 }),
           new Twinkles(s, { count: 8, size: [14, 24], imgs: [sprite(glint(s.c1, s.hi), 28, s.dpr)], y: [0.1, 0.9], speed: [0.6, 1.4], min: 0, avoidCenter: true, add: true }),
           fore(s, bokehs(s), { vy: [-14, -26], spin: 0, add: true })
         ]);
@@ -1120,7 +1169,7 @@
         var hy = s.headerY(); hy = hy === null ? 0 : hy;
         return new Group([
           new Twinkles(s, { count: 7, fixed: true, size: [10, 18], imgs: [sprite(glint(s.c3, s.hi), 24, s.dpr)], y: [Math.max(0, (hy - 6) / s.H), Math.min(1, (hy + 40) / s.H)], speed: [0.5, 1.2], min: 0, add: true }),
-          s.dark && new Motes(s, { count: 30, size: [3, 7], vy: [-10, -24], alpha: [0.45, 0.9], imgs: [sprite(softDot(s.c1, s.hi), 12, s.dpr), sprite(softDot(s.c2, s.hi), 12, s.dpr)], curl: 14, twinkle: true, add: true, sway: 8 }),
+          !s.box && new Motes(s, { count: 30, size: s.paper ? [5, 10] : [3, 7], vy: [-10, -24], alpha: [0.45, 0.9], imgs: s.paper ? [sprite(softDot(s.c1, s.c1), 12, s.dpr), sprite(softDot(s.c2, s.c2), 12, s.dpr)] : [sprite(softDot(s.c1, s.hi), 12, s.dpr), sprite(softDot(s.c2, s.hi), 12, s.dpr)], curl: 14, twinkle: true, add: true, sway: 8 }),
           fore(s, bokehs(s), { count: 3, vy: [-8, -14], spin: 0, add: true })
         ]);
       }
@@ -1189,6 +1238,9 @@
     var mode = (w.getComputedStyle(r).getPropertyValue('--yf-fx-surface') || '').trim();
     this.dark = mode ? mode === 'dark' : surfaceLum(this.box ? this.host : d.body) < 0.4;
     this.blend = this.dark ? 'lighter' : 'source-over';
+    // A full light page (not an admin preview box): pieces get shadows and tinted light.
+    this.paper = !this.dark && !this.box;
+    this.c5 = cssColor(r, '--yf-fx-c5') || this.c1;
     // The bright core of sparks and glows: near white on dark, the accent itself on paper.
     this.hi = this.dark ? this.c3 : mix(this.c1, this.c3, 0.3);
   };
@@ -1200,7 +1252,7 @@
     this.cv.width = Math.round(this.W * this.dpr); this.cv.height = Math.round(this.H * this.dpr);
     this.cv.style.width = this.W + 'px'; this.cv.style.height = this.H + 'px';
     // On a dark stage light reads as points in the dark: give it more of them.
-    this.k = budget(this.cfg, this.W, this.H, this.box) * (this.dark && !this.box ? 1.4 : 1);
+    this.k = budget(this.cfg, this.W, this.H, this.box) * (this.box ? 1 : this.dark ? 1.4 : 1.3);
     this.readHeader();
   };
 
@@ -1273,6 +1325,7 @@
     if (this.fx.crest) this.buildCrest(this.fx.crest);
     if (!this.box && this.cfg.pause !== false && !this.reduce) this.buildToggle();
     if (this.cfg.ribbon) this.buildRibbon();
+    if (this.toggle) this.placeToggle();
     this.listen();
     this.root.classList.add('is-ready'); this.hang.classList.add('is-ready');
     emit('yf:festive:start', { id: this.cfg.id, effect: this.cfg.effect });
@@ -1341,7 +1394,7 @@
   Scene.prototype.buildHanging = function (kinds, withCrescent) {
     var Wd = this.box ? this.host.clientWidth : d.documentElement.clientWidth || w.innerWidth, self = this;
     var perSide = this.box ? 2 : Wd >= 1200 ? 3 : Wd >= 768 ? 2 : 1;
-    var big = this.dark && !this.box;
+    var big = !this.box;
     var lens = this.box ? [22, 48, 34] : big ? [46, 128, 84] : [34, 84, 56], ats = this.box ? [0.07, 0.17, 0.27] : big ? [0.035, 0.08, 0.125] : [0.03, 0.065, 0.1], scales = this.box ? [0.5, 0.6, 0.45] : big ? [0.95, 1.2, 0.8] : [0.7, 0.86, 0.6];
     var slots = [];
     for (var i = 0; i < perSide; i++) {
@@ -1406,6 +1459,7 @@
     r.setAttribute('dir', this.cfg.dir || 'ltr');
     if (this.cfg.lang) r.setAttribute('lang', this.cfg.lang);
     var pill = el('div', 'yf-fx-ribbon__pill', r);
+    el('i', 'yf-fx-ribbon__dot', pill);
     el('span', 'yf-fx-sr', pill).textContent = text;
     var t = el('span', 'yf-fx-ribbon__text', pill); t.setAttribute('aria-hidden', 'true');
     var parts = JOINED.test(text) ? text.split(/(\s+)/) : Array.from ? Array.from(text) : text.split('');
@@ -1428,13 +1482,13 @@
    * data-yf-fx-keep-clear, and every visible run of text. Read straight from
    * the layout (pointer-events: none does not hide anything from it).
    */
-  Scene.prototype.obstacles = function (top, bottom) {
+  Scene.prototype.obstacles = function (top, bottom, noToggle) {
     var out = [], mine = [this.hang, this.root, this.toggle].filter(Boolean);
     var ours = function (e) { for (var i = 0; i < mine.length; i++) if (mine[i].contains(e)) return true; return false; };
     var seen = function (e) { return !e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true }); };
     var add = function (rc) { if (rc.width > 2 && rc.height > 2 && rc.bottom > top && rc.top < bottom) out.push(rc); };
     var list = d.querySelectorAll('img,picture,video,iframe,canvas,svg,[data-yf-fx-keep-clear]'), i;
-    if (this.toggle) add(this.toggle.getBoundingClientRect());
+    if (this.toggle && !noToggle) add(this.toggle.getBoundingClientRect());
     for (i = 0; i < list.length; i++) {
       var e = list[i];
       if (ours(e) || (e.tagName.toLowerCase() === 'svg' && (e.getAttribute('aria-hidden') === 'true' || (e.parentElement && e.parentElement.closest('svg'))))) continue;
@@ -1479,7 +1533,7 @@
     var mark = this.crest ? (parseFloat(w.getComputedStyle(this.crest).getPropertyValue('--yf-fx-mark-size')) || 34) / 2 + 8 : 0;
     var X = { c: (W - rw) / 2, s: rtl ? W - pad - rw : pad, e: rtl ? pad : W - pad - rw };
     var low = vh - top - rh - 40;
-    var cands = [['c', 16 + mark], ['s', 16], ['e', 16], ['c', 64 + mark], ['s', 64], ['e', 64], ['c', -rh / 2], ['s', -rh / 2], ['e', -rh / 2], ['c', low], ['s', low], ['e', low]];
+    var cands = [['c', 12 + mark], ['s', 16], ['e', 16], ['c', 64 + mark], ['s', 64], ['e', 64], ['c', -rh / 2], ['s', -rh / 2], ['e', -rh / 2], ['c', low], ['s', low], ['e', low]];
     var obs = this.obstacles(top - rh, Math.max(top + 64 + mark + rh, vh));
     var pick0 = cands[0];
     for (var i = 0; i < cands.length; i++) {
@@ -1506,6 +1560,18 @@
     };
     this.toggleText();
     b.addEventListener('click', function () { self.setPaused(!self.paused); });
+  };
+  // The pause button goes in a corner where it covers no words or images:
+  // bottom start, bottom end, then halfway up either side.
+  Scene.prototype.placeToggle = function () {
+    var b = this.toggle; if (!b) return;
+    b.classList.remove('is-end', 'is-mid');
+    var rc = b.getBoundingClientRect(), bw = Math.max(38, rc.width), bh = Math.max(38, rc.height), vw = d.documentElement.clientWidth || w.innerWidth, vh = w.innerHeight || this.H;
+    var rtl = !!this.cfg.rtl, obs = this.obstacles(0, vh, true), cands = [[0, 0], [1, 0], [1, 1], [0, 1]];
+    for (var i = 0; i < cands.length; i++) {
+      var end = cands[i][0], mid = cands[i][1], l = (!end) !== rtl ? 20 : vw - 20 - bw, t = mid ? vh / 2 - bh / 2 : rc.top;
+      if (!this.covers({ l: l, t: t, r: l + bw, b: t + bh }, obs)) { b.classList.toggle('is-end', !!end); b.classList.toggle('is-mid', !!mid); return; }
+    }
   };
 
   Scene.prototype.setPaused = function (on, quiet) {
@@ -1546,7 +1612,7 @@
     var rs = 0;
     this.onResize = function () {
       clearTimeout(rs);
-      rs = setTimeout(function () { self.measure(); self.placeHang(); self.placeRibbon(); if (self.sys && self.sys.resize) self.sys.resize(); if (self.reduce) self.still(); }, 150);
+      rs = setTimeout(function () { self.measure(); self.placeHang(); self.placeRibbon(); self.placeToggle(); if (self.sys && self.sys.resize) self.sys.resize(); if (self.reduce) self.still(); }, 150);
     };
     w.addEventListener('resize', this.onResize);
     this.onVis = function () { if (d.hidden) self.stop(); else self.start(); };

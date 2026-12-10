@@ -11,10 +11,30 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Time of day at the shop for a timestamp.
+ * Whether night turns dark. Off by default: night is a dimmer blush and
+ * cream paper, like every other phase.
  *
- * @param int|null $ts Timestamp (now when null).
- * @return string dawn | day | dusk | night
+ * @return bool
+ */
+function yf_hb_night_on() {
+	return (bool) yf_opt( 'herbier.night', false );
+}
+
+/**
+ * Whether ink sections and the footer are drawn dark. Off by default: they
+ * take a deep cream and the page never turns black.
+ *
+ * @return bool
+ */
+function yf_hb_ink_on() {
+	return (bool) yf_opt( 'herbier.ink', false );
+}
+
+/**
+ * The palette for an hour of the shop's day.
+ *
+ * @param int|null $ts Timestamp.
+ * @return string dawn|day|dusk|night
  */
 function yf_hb_tod( $ts = null ) {
 	$mode = (string) yf_opt( 'herbier.tod', 'auto' );
@@ -127,10 +147,10 @@ add_action( 'wp', 'yf_hb_head_swap', 30 );
  * palette never flashes), the font preloads and the LCP image preloads.
  */
 function yf_hb_head() {
-	$mode = (string) yf_opt( 'herbier.tod', 'auto' );
-	$off  = (int) yf_now()->getOffset();
+	$mode  = (string) yf_opt( 'herbier.tod', 'auto' );
+	$off = (int) yf_now()->getOffset();
 	// Tiny and inline on purpose: it must run before the first paint.
-	$js  = '(function(d){d.className+=" yf-js hb-root";var m=' . wp_json_encode( $mode ) . ',t="day";';
+	$js  = '(function(d){d.className+=" yf-js hb-root' . ( yf_hb_ink_on() ? '' : ' hb-soft' ) . ( yf_hb_night_on() ? ' hb-dark' : '' ) . '";var m=' . wp_json_encode( $mode ) . ',t="day";';
 	$js .= 'if(m==="auto"){var n=new Date(Date.now()+' . ( $off * 1000 ) . '),h=n.getUTCHours();t=h>=5&&h<8?"dawn":h>=8&&h<17?"day":h>=17&&h<20?"dusk":"night";}';
 	$js .= 'else if(m!=="off"){t=m;}';
 	$js .= 'try{var o=localStorage.getItem("hbTod");if(o&&m!=="off"&&/^(dawn|day|dusk|night)$/.test(o))t=o}catch(e){}';
@@ -148,7 +168,7 @@ function yf_hb_head() {
 		'dawn'  => '#efe9e4',
 		'day'   => '#f2f1ec',
 		'dusk'  => '#e6ded4',
-		'night' => '#0f0f0e',
+		'night' => yf_hb_night_on() ? '#0f0f0e' : '#e4dad5',
 	);
 	echo '<meta name="theme-color" content="' . esc_attr( $colors[ $tod ] ) . '">' . "\n";
 	echo '<meta name="view-transition" content="same-origin">' . "\n";

@@ -182,9 +182,11 @@ Recorded while building Herbier; each one can be revisited.
 - **Translations.** Herbier's strings live in `languages/herbier-<locale>.po/.mo`
   and join the `yalla-flora` domain when the theme's file for that locale
   loads, so they never collide with edits to the main catalogues.
-- **Screenshots** are WebP (JPEG is several times larger); pages taller
-  than 16,000 px are cut into `-part1`, `-part2`… because of WebP's size
-  limit.
+- **Screenshots** in the repository are one representative set per page
+  type and language (EN and AR, desktop and phone): JPEG, quality 80, at most
+  1440 px wide, the top 2,400 px of a desktop page and 2,000 px of a phone
+  page. About 15 MB in all. Full-length captures of every page stay out of
+  git.
 - **Checkout.** The checkout keeps the delivery module's steps and script
   (from, for, where, when, card, review and pay); Herbier restyles them as
   a numbered record and replaces only the card step's part
@@ -226,3 +228,25 @@ Recorded while building Herbier; each one can be revisited.
 - **Keyboard.** Navigation panels open from their button (or on hover), not
   on focus, so Tab walks the top level; Escape closes a panel and returns
   focus to its button.
+- **No black by default.** The owner ruled out a dark flower shop. Every
+  phase is light: night (20–05) is a dimmer blush and cream paper. Two
+  Design › Herbier options, both off by default: *Dark night palette* (on:
+  the `hb-dark` class turns night dark) and *Dark bands* (off: ink sections
+  and the footer are drawn on deep cream, through the `hb-soft` class that
+  swaps the inverse tokens). Contrast stays AA in every combination.
+- **Cut-outs.** At import (demo step "Cut-outs") and in the background when
+  a product gets a new main photograph, `inc/modules/herbier/cutout.php`
+  makes a transparent WebP of the photograph as an extra attachment
+  (`_yf_hb_cutout` on the photograph, `_yf_hb_cutout_of` on the cut-out;
+  `yf_hb_product_cutout()` returns it). The original is never changed. PHP
+  GD only: a plain white or black ground is recognised from the border; a
+  strict, edge-stopped flood fill from the border takes the ground, a gentler
+  pass takes smooth neutral shadows and the rim, small cut-off specks are
+  dropped, and the rim gets partial alpha with the ground's tint removed.
+  White flowers: the strict pass only takes near-exact ground colour and
+  stops at any brightness edge, and holes enclosed by the bouquet are kept,
+  so white petals survive. A photograph is left without a cut-out when its
+  ground is not plain, or on a black ground when much of the subject is
+  itself near-black (chocolate cakes, black boxes). On the demo catalogue:
+  178 of 193 made, about 0.7 s each. Cut-outs are hidden from the media grid
+  and deleted with their photograph.

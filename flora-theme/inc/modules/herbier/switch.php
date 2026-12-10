@@ -63,6 +63,8 @@ function yf_hb_defaults( $d ) {
 	$d['herbier.per_page']   = 48;
 	$d['herbier.botanical']  = true;     // Botanical names on the plates.
 	$d['herbier.accent']     = '#c2381a';
+	$d['herbier.night']      = false;    // Dark night. Off: night is a dimmer blush paper, like every phase.
+	$d['herbier.ink']        = false;    // Dark bands (ink sections, footer). Off: they are drawn on deep cream.
 	return $d;
 }
 add_filter( 'yf_defaults', 'yf_hb_defaults' );

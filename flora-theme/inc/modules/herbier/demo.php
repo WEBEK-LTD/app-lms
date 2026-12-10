@@ -103,6 +103,11 @@ function yf_hb_demo_plan( $plan, $mode ) {
 			'total' => max( 1, count( yf_demo_products() ) ),
 			'batch' => 12,
 		);
+		$out['hb_cutouts'] = array(
+			'label' => __( 'Cut-outs: each bouquet lifted off its white or black ground', 'yalla-flora' ),
+			'total' => max( 1, count( yf_demo_products() ) ),
+			'batch' => 4,
+		);
 	}
 	$out['finish'] = array(
 		'label' => __( 'Finishing', 'yalla-flora' ),
@@ -202,6 +207,12 @@ function yf_hb_demo_step( $r, $step, $offset, $def, $mode ) {
 			return yf_hb_demo_settings();
 		case 'hb_spectrum':
 			$res = yf_hb_spectrum_rebuild( $offset, (int) $def['batch'] );
+			return array(
+				'done'  => (int) $res['done'],
+				'notes' => array(),
+			);
+		case 'hb_cutouts':
+			$res = yf_hb_cutout_rebuild( $offset, (int) $def['batch'] );
 			return array(
 				'done'  => (int) $res['done'],
 				'notes' => array(),

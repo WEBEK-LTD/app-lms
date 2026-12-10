@@ -18,7 +18,7 @@ function yf_hb_language_attributes( $out ) {
 	if ( ! yf_hb_active() || is_admin() ) {
 		return $out;
 	}
-	return $out . ' class="hb-root" data-hb-tod="' . esc_attr( yf_hb_tod() ) . '"';
+	return $out . ' class="hb-root' . ( yf_hb_ink_on() ? '' : ' hb-soft' ) . ( yf_hb_night_on() ? ' hb-dark' : '' ) . '" data-hb-tod="' . esc_attr( yf_hb_tod() ) . '"';
 }
 add_filter( 'language_attributes', 'yf_hb_language_attributes', 30 );
 

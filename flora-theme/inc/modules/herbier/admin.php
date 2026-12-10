@@ -24,7 +24,7 @@ function yf_hb_admin_tabs() {
 		'sections' => array(
 			array(
 				'title'  => __( 'Time of day', 'yalla-flora' ),
-				'desc'   => __( 'Herbier’s paper follows the shop’s clock: dawn, day, dusk and night (night is the dark version). Switch it off, or keep one of them all day.', 'yalla-flora' ),
+				'desc'   => __( 'Herbier’s paper follows the shop’s clock: dawn, day, dusk and night (every phase is light paper; night is a dimmer blush). Switch it off, or keep one of them all day.', 'yalla-flora' ),
 				'fields' => array(
 					array(
 						'key'     => 'herbier.tod',
@@ -37,6 +37,18 @@ function yf_hb_admin_tabs() {
 							'dusk'  => __( 'Dusk', 'yalla-flora' ),
 							'night' => __( 'Night', 'yalla-flora' ),
 						),
+					),
+					array(
+						'key'   => 'herbier.night',
+						'type'  => 'toggle',
+						'label' => __( 'Dark night palette', 'yalla-flora' ),
+						'desc'  => __( 'Off: night is a dimmer blush and cream paper. On: from 20:00 the shop turns dark.', 'yalla-flora' ),
+					),
+					array(
+						'key'   => 'herbier.ink',
+						'type'  => 'toggle',
+						'label' => __( 'Dark bands', 'yalla-flora' ),
+						'desc'  => __( 'Off: the bands that set a section apart, and the footer, are drawn on deep cream rather than ink.', 'yalla-flora' ),
 					),
 					array(
 						'key'   => 'herbier.accent',
