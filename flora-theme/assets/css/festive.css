@@ -15,12 +15,16 @@
  *   --yf-fx-tint  optional: recolours the petal/leaf art (set by the admin's
  *               colour tweak; unset = the art's own colours)
  * Light forms (lanterns, crescent): --yf-fx-line, --yf-fx-core, --yf-fx-halo.
- * Greeting: --yf-fx-ribbon-bg, --yf-fx-ribbon-ink, --yf-fx-ribbon-edge, --yf-fx-font.
+ * Greeting: --yf-fx-ribbon-bg, --yf-fx-ribbon-ink, --yf-fx-ribbon-edge,
+ * --yf-fx-ribbon-bg-dark, --yf-fx-ribbon-ink-dark, --yf-fx-ribbon-edge-dark,
+ * --yf-fx-sweep, --yf-fx-font. Header mark: --yf-fx-mark-size, --yf-fx-mark-bg(-dark).
+ * Surface: --yf-fx-surface (light | dark); on dark the pieces carry .is-dark.
  * Layers: --yf-fx-z (overlay, above the header), --yf-fx-hang-z (hanging
  * pieces, under the header), --yf-fx-hero-z (canvas inside a hero),
  * --yf-fx-veil (mask that keeps the reading column clear).
  * Hooks: body.yf-fx-on, .yf-fx--<effect>, .yf-fx-occ--<id>; mark a hero with
- * [data-yf-fx-hero] and a header with [data-yf-fx-header].
+ * [data-yf-fx-hero] and a header with [data-yf-fx-header]; on a dark stage,
+ * [data-yf-fx-floor] (where things settle) and [data-yf-fx-light] (a beam).
  */
 
 /* ── palettes (retune after the art direction is approved) ──────── */
@@ -76,24 +80,35 @@
 .yf-fx-crest{position:absolute;inset-inline:0;bottom:0;height:0;pointer-events:none;z-index:2}
 .yf-fx-crest__line{position:absolute;inset-inline:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--yf-fx-c1) 18%,var(--yf-fx-c4) 50%,var(--yf-fx-c1) 82%,transparent);opacity:.9;transform-origin:50% 50%;animation:yf-fx-line-in 1.4s cubic-bezier(.16,1,.3,1) both;overflow:hidden}
 .yf-fx-crest__line::after{content:"";position:absolute;top:-1px;bottom:-1px;width:160px;inset-inline-start:-160px;background:linear-gradient(90deg,transparent,var(--yf-fx-c3),transparent);filter:blur(.5px);animation:yf-fx-run 7s linear 1.4s infinite}
-.yf-fx-crest__mark{position:absolute;top:12px;left:50%;width:var(--yf-fx-mark-size,46px);height:var(--yf-fx-mark-size,46px);margin-left:calc(var(--yf-fx-mark-size,46px) / -2)}
-.yf-fx-has-crest .yf-fx-ribbon{top:calc(var(--yf-fx-mark-size,46px) + 26px)}
+.yf-fx-crest__mark{position:absolute;top:calc(var(--yf-fx-mark-size,40px) / -2);left:50%;box-sizing:border-box;width:var(--yf-fx-mark-size,40px);height:var(--yf-fx-mark-size,40px);margin-left:calc(var(--yf-fx-mark-size,40px) / -2);padding:7px;border-radius:50%;background:var(--yf-fx-mark-bg,rgba(255,255,255,.86));border:1px solid var(--yf-fx-c1);box-shadow:0 0 0 4px var(--yf-fx-mark-ring,rgba(255,255,255,.35)),0 10px 30px -10px var(--yf-fx-c1);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.yf-fx-crest.is-dark .yf-fx-crest__mark{background:var(--yf-fx-mark-bg-dark,rgba(12,10,14,.82));--yf-fx-mark-ring:rgba(255,255,255,.06);box-shadow:0 0 0 4px rgba(255,255,255,.05),0 0 34px -4px var(--yf-fx-c1)}
 .yf-fx-crest__mark svg{display:block;width:100%;height:100%;overflow:visible}
 .yf-fx-crest__glow,.yf-fx-crest__draw{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
 .yf-fx-crest__glow{stroke:var(--yf-fx-c1);stroke-width:9;opacity:.18;filter:blur(2px);animation:yf-fx-draw 2.4s cubic-bezier(.65,0,.35,1) .5s forwards,yf-fx-breathe 5s ease-in-out 3s infinite}
 .yf-fx-crest__draw{stroke:var(--yf-fx-line);stroke-width:2.6;animation:yf-fx-draw 2.4s cubic-bezier(.65,0,.35,1) .5s forwards}
 .yf-fx-crest--yennayer{--yf-fx-line:var(--yf-fx-c1)}
 .yf-fx-crest--national .yf-fx-crest__line{height:2px;background:linear-gradient(90deg,transparent,var(--yf-fx-c1) 12%,var(--yf-fx-c1) 88%,transparent)}
-.yf-fx-crest--national{--yf-fx-mark-size:34px}
+.yf-fx-crest--national{--yf-fx-mark-size:32px}
 .yf-fx-crest--national .yf-fx-crest__draw{stroke:var(--yf-fx-c2);stroke-width:2.4}
 .yf-fx-crest--national .yf-fx-crest__glow{stroke:var(--yf-fx-c2)}
 
 /* ── the greeting ────────────────────────────────────────────────── */
-.yf-fx-ribbon{position:absolute;top:18px;left:50%;display:flex;flex-direction:column;align-items:center;max-width:min(90vw,560px);padding:11px 26px 12px;border-radius:999px;transform:translateX(-50%);background:var(--yf-fx-ribbon-bg,rgba(255,255,255,.62));border:1px solid var(--yf-fx-ribbon-edge,rgba(255,255,255,.75));box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 18px 40px -22px var(--yf-fx-c1);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);color:var(--yf-fx-ribbon-ink,var(--yf-ink,#1f1a17));pointer-events:none;animation:yf-fx-ribbon-in .9s cubic-bezier(.16,1,.3,1) .5s both;transition:opacity .6s ease,transform .7s cubic-bezier(.65,0,.35,1)}
-.yf-fx-ribbon__text{display:block;font:600 12px/1.3 var(--yf-fx-font,var(--yf-font-body,system-ui,sans-serif));letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;background:linear-gradient(100deg,currentColor 42%,var(--yf-fx-c1) 50%,currentColor 58%) 100% 0/260% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;clip-path:inset(0 100% 0 0);animation:yf-fx-text-in 1.1s cubic-bezier(.65,0,.35,1) .9s forwards,yf-fx-sheen 5.5s ease-in-out 2.2s infinite}
-.yf-fx-ribbon[dir="rtl"] .yf-fx-ribbon__text{letter-spacing:0;text-transform:none;font-size:14px;clip-path:inset(0 0 0 100%)}
-.yf-fx-ribbon__line{display:block;width:72%;height:1px;margin-top:7px;background:linear-gradient(90deg,transparent,var(--yf-fx-c1),transparent);transform:scaleX(0);animation:yf-fx-scale-in 1.2s cubic-bezier(.16,1,.3,1) 1.3s forwards}
-.yf-fx-ribbon.is-tucked{opacity:0;transform:translate(-50%,-22px)}
+/* A glass pill, a sweep of light, the words revealed letter by letter. The
+   script places it (left/top) where it covers no image or text. */
+.yf-fx-ribbon{position:absolute;top:18px;left:50%;transform:translateX(-50%);pointer-events:none}
+.yf-fx-ribbon.is-placed{transform:none}
+.yf-fx-ribbon__pill{position:relative;display:flex;flex-direction:column;align-items:center;max-width:min(90vw,600px);padding:12px 30px 13px;border-radius:999px;overflow:hidden;background:var(--yf-fx-ribbon-bg,linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.5)));border:1px solid var(--yf-fx-ribbon-edge,rgba(255,255,255,.8));box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 18px 44px -22px var(--yf-fx-c1);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);color:var(--yf-fx-ribbon-ink,var(--yf-ink,#1f1a17));animation:yf-fx-pill-in 1s cubic-bezier(.16,1,.3,1) .5s both;transition:opacity .6s ease,transform .7s cubic-bezier(.65,0,.35,1)}
+.yf-fx-ribbon__pill::before{content:"";position:absolute;inset:-1px;background:linear-gradient(105deg,transparent 30%,var(--yf-fx-sweep,rgba(255,255,255,.75)) 50%,transparent 70%);transform:translateX(-130%);animation:yf-fx-sweep 7s cubic-bezier(.65,0,.35,1) 1.2s infinite;pointer-events:none}
+.yf-fx-ribbon__text{position:relative;display:block;font:600 12.5px/1.3 var(--yf-fx-font,var(--yf-font-body,system-ui,sans-serif));letter-spacing:.26em;text-transform:uppercase;white-space:nowrap;max-width:100%}
+.yf-fx-ribbon__ch{display:inline-block;white-space:pre;opacity:0;transform:translateY(.5em);filter:blur(6px);animation:yf-fx-ch .8s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(.85s + var(--i,0) * 34ms)}
+.yf-fx-ribbon[dir="rtl"] .yf-fx-ribbon__text{letter-spacing:0;text-transform:none;font-size:15px}
+.yf-fx-ribbon[dir="rtl"] .yf-fx-ribbon__ch{animation-delay:calc(.85s + var(--i,0) * 90ms)}
+.yf-fx-ribbon__line{position:relative;display:block;width:72%;height:1px;margin-top:7px;background:linear-gradient(90deg,transparent,var(--yf-fx-c1),transparent);transform:scaleX(0);animation:yf-fx-scale-in 1.2s cubic-bezier(.16,1,.3,1) 1.5s forwards}
+.yf-fx-ribbon.is-tucked .yf-fx-ribbon__pill{opacity:0;transform:translateY(-22px)}
+.yf-fx-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* On a dark stage: smoked glass, light text with a glow. */
+.yf-fx-hang.is-dark .yf-fx-ribbon__pill{background:var(--yf-fx-ribbon-bg-dark,linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03)));border-color:var(--yf-fx-ribbon-edge-dark,rgba(255,255,255,.18));color:var(--yf-fx-ribbon-ink-dark,#f4efe9);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 24px 60px -18px rgba(0,0,0,.65),0 0 46px -12px var(--yf-fx-c1);--yf-fx-sweep:rgba(255,255,255,.22)}
+.yf-fx-hang.is-dark .yf-fx-ribbon__ch{text-shadow:0 0 14px var(--yf-fx-c1)}
 
 /* ── pause control (WCAG 2.2.2) ──────────────────────────────────── */
 .yf-fx-toggle{position:fixed;bottom:calc(20px + var(--yf-float-offset,0px));inset-inline-start:20px;z-index:95;display:inline-flex;align-items:center;gap:0;height:38px;min-width:38px;padding:0 11px;border:1px solid var(--yf-fx-toggle-edge,rgba(31,26,23,.12));border-radius:999px;background:var(--yf-fx-toggle-bg,rgba(255,255,255,.7));color:var(--yf-fx-toggle-ink,var(--yf-ink,#1f1a17));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px -18px rgba(31,26,23,.5);font:500 12.5px/1 var(--yf-font-body,system-ui,sans-serif);cursor:pointer;opacity:0;animation:yf-fx-fade-in .6s ease 1.6s forwards;transition:opacity .5s ease,visibility .5s,gap .35s cubic-bezier(.16,1,.3,1)}
@@ -106,16 +121,19 @@
 .yf-fx-toggle:hover .yf-fx-toggle__label,.yf-fx-toggle:focus-visible .yf-fx-toggle__label{max-width:200px}
 .yf-fx-toggle:focus-visible{outline:2px solid var(--yf-fx-c1);outline-offset:3px}
 .yf-fx-toggle.is-done{opacity:0 !important;visibility:hidden;animation:none}
+.yf-fx-toggle.is-dark{--yf-fx-toggle-bg:rgba(20,18,24,.62);--yf-fx-toggle-edge:rgba(255,255,255,.16);--yf-fx-toggle-ink:#f4efe9;box-shadow:0 10px 30px -12px rgba(0,0,0,.7)}
+.yf-fx-hang.is-dark .yf-fx-form{filter:drop-shadow(0 0 3px var(--yf-fx-halo)) drop-shadow(0 0 16px var(--yf-fx-halo))}
 body:has(.yf-wa-float--start) .yf-fx-toggle{bottom:calc(88px + var(--yf-float-offset,0px))}
 
 /* ── admin previews and small boxes ──────────────────────────────── */
 .yf-fx--box{position:absolute;inset:0;z-index:2}
 [data-yf-fx-box] .yf-fx-hang{z-index:3}
-[data-yf-fx-box] .yf-fx-ribbon{top:10px;padding:7px 16px 8px}
+[data-yf-fx-box] .yf-fx-ribbon{top:10px}
+[data-yf-fx-box] .yf-fx-ribbon__pill{padding:7px 16px 8px}
 [data-yf-fx-box] .yf-fx-ribbon__text{font-size:9.5px;letter-spacing:.2em}
 [data-yf-fx-box] .yf-fx-ribbon[dir="rtl"] .yf-fx-ribbon__text{font-size:11px}
-[data-yf-fx-box] .yf-fx-crest__mark{top:6px;width:26px;height:26px;margin-left:-13px}
-[data-yf-fx-box].yf-fx-has-crest .yf-fx-ribbon,[data-yf-fx-box] .yf-fx-has-crest .yf-fx-ribbon{top:40px}
+[data-yf-fx-box] .yf-fx-crest__mark{top:-12px;width:24px;height:24px;margin-left:-12px;padding:4px}
+[data-yf-fx-box].yf-fx-has-crest .yf-fx-ribbon,[data-yf-fx-box] .yf-fx-has-crest .yf-fx-ribbon{top:22px}
 [data-yf-fx-box] .yf-fx-corner{top:10px;width:30px;height:30px}
 
 /* ── pause and still states ─────────────────────────────────────── */
@@ -125,7 +143,8 @@ body:has(.yf-wa-float--start) .yf-fx-toggle{bottom:calc(88px + var(--yf-float-of
 	.yf-fx-hang *,.yf-fx-crest *,.yf-fx-ribbon,.yf-fx-ribbon *,.yf-fx-corner,.yf-fx-toggle{animation:none !important;transition:none !important}
 	.yf-fx-pend{transform:none !important}
 	.yf-fx-crest__glow,.yf-fx-crest__draw{stroke-dashoffset:0}
-	.yf-fx-ribbon__text{clip-path:none}
+	.yf-fx-ribbon__ch{opacity:1;transform:none;filter:none}
+	.yf-fx-ribbon__pill::before{display:none}
 	.yf-fx-ribbon__line{transform:none}
 	.yf-fx-toggle{display:none}
 }
@@ -136,9 +155,9 @@ body:has(.yf-wa-float--start) .yf-fx-toggle{bottom:calc(88px + var(--yf-float-of
 @keyframes yf-fx-draw{to{stroke-dashoffset:0}}
 @keyframes yf-fx-line-in{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:.9}}
 @keyframes yf-fx-run{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 320px))}}
-@keyframes yf-fx-ribbon-in{from{opacity:0;transform:translate(-50%,-14px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
-@keyframes yf-fx-text-in{to{clip-path:inset(0 0 0 0)}}
-@keyframes yf-fx-sheen{0%,60%{background-position:100% 0}100%{background-position:0 0}}
+@keyframes yf-fx-pill-in{from{opacity:0;transform:translateY(-14px) scale(.94);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes yf-fx-ch{to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes yf-fx-sweep{0%{transform:translateX(-130%)}22%,100%{transform:translateX(130%)}}
 @keyframes yf-fx-scale-in{to{transform:scaleX(1)}}
 @keyframes yf-fx-fade-in{to{opacity:1}}
 [dir="rtl"] .yf-fx-crest__line::after{animation-name:yf-fx-run-rtl}
