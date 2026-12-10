@@ -4939,6 +4939,11 @@ export const APP_STRING_NOTES: Record<string, { en?: string; ar: string; tr: str
     ar: "على تذكرة الرحلة: أين تتوقف الطائرة.",
     tr: "Yolculuk biletinde: uçağın aktarma yaptığı yer.",
   },
+  "259 The store reviewers' button on the sign-in screen, while Yallapp's team has reviewer sign-in on: one tap signs in the store review account, with no number and no code.": {
+    en: "On the sign-in screen, only while store review is on: the reviewers' button that signs in the review account with no number or code.",
+    ar: "في شاشة تسجيل الدخول، فقط أثناء مراجعة المتجر: زر المراجعين الذي يُدخلهم إلى حساب المراجعة دون رقم أو رمز.",
+    tr: "Giriş ekranında, yalnızca mağaza incelemesi açıkken: inceleyicileri numara veya kod olmadan inceleme hesabına sokan düğme.",
+  },
   "258 The band sign-in: shows the password typed.": {
     en: "On the band sign-in: shows the password typed.",
     ar: "في تسجيل الدخول بالشريط: يُظهر كلمة المرور المكتوبة.",

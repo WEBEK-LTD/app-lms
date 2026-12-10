@@ -185,7 +185,9 @@ describe("GET /api/v1/builds/{id}/secrets", () => {
       kind: "code",
       demo_user: "+905320000000",
       demo_password: "246810",
-      notes: null,
+      // 259 How to type the number and the code, and that nothing is sent.
+      notes:
+        "Enter +905320000000 on the sign-in screen and tap Continue (or Send code), then type the code 246810 on the next screen. No SMS is sent to this review number, so don't wait for one; the code is fixed.",
       // No client account in this test: App Store Connect keeps its contact.
       contact: { first_name: null, last_name: null, phone: null, email: null },
     });
