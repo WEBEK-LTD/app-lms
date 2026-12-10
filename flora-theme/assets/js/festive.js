@@ -211,15 +211,18 @@
   /*
    * opts: art (list of {img, size, w}), count, size [min,max], fall [min,max],
    * sway, flip [min,max] (rad/s), spin, rise, glide, gust, shadow, pointer,
-   * alpha, zPow, tintable.
+   * alpha, zPow, tintable, rest (pieces settle on the stage floor).
    * Undersides take --yf-fx-c3, shadows --yf-fx-c2.
+   * Three depths: a tiny soft background, a sharp middle and, on a dark
+   * stage, a few large out-of-focus pieces in front.
    */
   function Tumblers(s, opts) {
-    this.s = s; this.o = opts; this.p = []; this.v = [];
+    this.s = s; this.o = opts; this.p = []; this.v = []; this.resting = 0;
     var dpr = s.dpr, self = this, hue = s.tint && opts.tintable !== false ? s.tintCss : '';
+    this.shadow = sprite(softDot([0, 0, 0], [0, 0, 0]), 32, dpr);
     opts.art.forEach(function (a) {
       var v = { w: a.w || 1, size: a.size, sets: [] };
-      [0, 1.4, 4.5].forEach(function (blur) {
+      [0, s.dark ? 1.8 : 1.4, s.dark ? 9 : 4.5].forEach(function (blur) {
         v.sets.push({
           base: sprite(a.img, a.size, dpr, { blur: blur, hue: hue, hueAmt: 0.6 }),
           lit: sprite(a.img, a.size, dpr, { blur: blur, hue: hue, hueAmt: 0.6, tint: rgba(s.c3, 0.14) }),
@@ -237,19 +240,32 @@
     return this.v[0];
   };
   Tumblers.prototype.resize = function (first) {
-    var n = Math.max(2, Math.round(this.o.count * this.s.k));
-    while (this.p.length < n) this.p.push({ dead: true, z: Math.pow(Math.random(), this.o.zPow || 1.15) });
+    var n = Math.max(2, Math.round(this.o.count * this.s.k * (this.s.dark ? 1.25 : 1)));
+    this.cap = this.o.rest ? Math.round(n * 0.6) : 0;
+    while (this.p.length < n + this.cap) this.p.push({ dead: true, z: Math.pow(Math.random(), this.o.zPow || 1.15) });
     this.p.sort(function (a, b) { return a.z - b.z; });
     this.n = n;
-    if (first) for (var i = 0; i < n; i++) this.spawn(this.p[i], true);
+    if (first) {
+      for (var i = 0; i < n; i++) this.spawn(this.p[Math.floor(i * this.p.length / n)], true);
+      // A few have already come to rest on the floor, so a still frame shows them.
+      if (this.cap && this.s.floor) for (var j = 0, k = 0; j < this.p.length && k < this.cap * 0.5; j++) if (this.p[j].dead && this.p[j].z < 0.9) { this.spawn(this.p[j], true); this.land(this.p[j], true); k++; }
+    }
+  };
+  Tumblers.prototype.land = function (p, settled) {
+    var s = this.s, fy = s.floorY(p.x, p.z);
+    if (fy === null) { var f = s.floor; p.x = f.cx + R(-0.8, 0.8) * f.rx; fy = s.floorY(p.x, p.z); }
+    p.rest = true; p.restT = settled ? R(0.5, 6) : 0; p.life = R(8, 16); p.y = fy;
+    p.tf = Math.cos(p.flip) >= 0 ? R(1.05, 1.3) : Math.PI - R(1.05, 1.3);
+    if (settled) { p.flip = p.tf; p.age = 2; }
+    p.ix = 0; p.iy = 0; this.resting++;
   };
   Tumblers.prototype.spawn = function (p, initial) {
     var s = this.s, o = this.o, z = p.z;
-    p.dead = false; p.age = initial ? R(-1.2, 0) : 0;
+    p.dead = false; p.age = initial ? R(-1.2, 0) : 0; p.rest = false; p.lands = !!o.rest && Math.random() < 0.6;
     p.v = this.weighted();
     p.near = z > 0.9 && !s.box; p.far = z < 0.22;
     p.set = p.v.sets[p.near ? 2 : p.far ? 1 : 0];
-    p.size = (o.size[0] + (o.size[1] - o.size[0]) * z) * (p.near ? 1.45 : 1) * R(0.85, 1.15) * (s.box ? 0.62 : 1);
+    p.size = (o.size[0] + (o.size[1] - o.size[0]) * z) * (p.near ? (s.dark ? 2.6 : 1.45) : p.far && s.dark ? 0.75 : 1) * R(0.85, 1.15) * (s.box ? 0.62 : 1);
     p.fall = R(o.fall[0], o.fall[1]) * (0.55 + 0.75 * z) * (s.box ? 0.6 : 1);
     p.A = (o.sway || 30) * R(0.5, 1.2) * (0.6 + 0.6 * z) * (s.box ? 0.6 : 1);
     p.w = R(0.6, 1.4) * (o.glide ? 1.6 : 1);
@@ -258,7 +274,7 @@
     p.flip = R(0, TAU); p.vf = R(o.flip[0], o.flip[1]) * (Math.random() < 0.5 ? -1 : 1);
     p.tilt = R(0.5, 0.9); p.rot0 = R(-0.4, 0.4);
     p.ix = 0; p.iy = 0;
-    p.alpha = (o.alpha || 1) * (p.far ? 0.62 : p.near ? 0.8 : 0.95);
+    p.alpha = (o.alpha || 1) * (p.far ? (s.dark ? 0.5 : 0.62) : p.near ? (s.dark ? 0.62 : 0.8) : 0.95);
     var W = s.W, H = s.H;
     if (o.rise) {
       p.x = R(-0.05, 1.05) * W; p.y = initial ? R(0.25, 1.15) * H : H + p.size + R(0, 60);
@@ -269,13 +285,25 @@
   Tumblers.prototype.update = function (dt) {
     var s = this.s, o = this.o, ptr = s.ptr, W = s.W, H = s.H, live = 0;
     var pr = s.box ? 70 : 150, pr2 = pr * pr, decay = Math.exp(-2.4 * dt), spin0 = Math.abs(o.flip[0] + o.flip[1]) * 0.5;
-    for (var i = 0; i < this.p.length; i++) {
+    var falling = 0, i;
+    for (i = 0; i < this.p.length; i++) if (!this.p[i].dead && !this.p[i].rest) falling++;
+    for (i = 0; i < this.p.length; i++) {
       var p = this.p[i];
       if (p.dead) {
-        if (i < this.n && s.emit) this.spawn(p, false); else continue;
+        if (s.emit && falling < this.n) { this.spawn(p, false); falling++; } else continue;
       }
       p.age += dt;
       if (p.age < 0) { live++; continue; }
+      if (p.rest) {
+        // At rest on the floor: settles flat, waits, fades; the pointer can lift it again.
+        p.restT += dt; p.flip += (p.tf - p.flip) * Math.min(1, dt * 5); p.vr *= Math.exp(-4 * dt); p.rot += p.vr * dt;
+        if (ptr.on) {
+          var rx = p.x - ptr.x, ry = p.y - ptr.y;
+          if (rx * rx + ry * ry < 3600 && Math.abs(ptr.vx) + Math.abs(ptr.vy) > 220) { p.rest = false; this.resting--; p.lands = false; p.iy = -R(160, 260); p.ix = ptr.vx * 0.3; p.vf = R(4, 8); p.vr = R(-3, 3); live++; continue; }
+        }
+        if (p.restT > p.life + 1.6) { p.dead = true; p.rest = false; this.resting--; continue; }
+        live++; continue;
+      }
       var depth = 0.35 + 0.65 * p.z, gust = o.gust ? s.gustAt(p.x) : 0;
       p.ph += p.w * dt;
       if (o.glide) {
@@ -304,6 +332,10 @@
       }
       p.ix *= decay; p.iy *= decay;
       p.x += (p.vx + p.ix) * dt; p.y += (p.vy + p.iy) * dt;
+      if (p.lands && !p.near && s.floor && this.resting < this.cap) {
+        var fy = s.floorY(p.x, p.z);
+        if (fy !== null && p.y >= fy) { this.land(p, false); live++; continue; }
+      }
       var m = p.size * 2;
       if ((o.rise ? p.y < -m : p.y > H + m) || p.x < -m * 3 - 120 || p.x > W + m * 3 + 120) { p.dead = true; continue; }
       live++;
@@ -311,17 +343,24 @@
     return live;
   };
   Tumblers.prototype.draw = function (x) {
-    var dpr = this.s.dpr;
+    var s = this.s, dpr = s.dpr, sh = this.shadow;
     for (var i = 0; i < this.p.length; i++) {
       var p = this.p[i];
       if (p.dead || p.age < 0) continue;
+      var out = p.rest ? clamp(1 - (p.restT - p.life) / 1.6, 0, 1) : 1;
+      if (p.rest) {
+        // A soft contact shadow under a resting piece.
+        var ss = p.size * 1.25 / sh.nominal;
+        x.setTransform(dpr * ss, 0, 0, dpr * ss * 0.3, dpr * p.x, dpr * (p.y + p.size * 0.12));
+        x.globalAlpha = (s.dark ? 0.5 : 0.16) * out; x.drawImage(sh, -sh.dw / 2, -sh.dh / 2, sh.dw, sh.dh);
+      }
       // Turning on two axes: rotation in the plane and a flip that foreshortens it.
       var c = Math.cos(p.flip), sn = Math.sin(p.flip);
       var img = c < 0 ? p.set.back : (sn > 0.35 ? p.set.lit : p.set.base);
       var sc = p.size / img.nominal, sx = sc, sy = sc * Math.max(0.1, Math.abs(c)), k = sn * 0.28;
       var cr = Math.cos(p.rot), sr = Math.sin(p.rot);
       var a = cr * sx, b = sr * sx, cc = cr * sx * k - sr * sy, dd = sr * sx * k + cr * sy;
-      var fade = Math.min(1, p.age / 0.9);
+      var fade = Math.min(1, p.age / 0.9) * out;
       if (p.set.shade) {
         x.setTransform(dpr * a, dpr * b, dpr * cc, dpr * dd, dpr * (p.x + 5), dpr * (p.y + 8));
         x.globalAlpha = 0.16 * fade * p.alpha;
@@ -330,6 +369,11 @@
       x.setTransform(dpr * a, dpr * b, dpr * cc, dpr * dd, dpr * p.x, dpr * p.y);
       x.globalAlpha = p.alpha * fade * (0.78 + 0.22 * Math.abs(c));
       x.drawImage(img, -img.dw / 2, -img.dh / 2, img.dw, img.dh);
+      if (s.dark && !p.far) {
+        // Crossing the stage light: the lit face glows.
+        var L = s.lightAt(p.x, p.y) * (0.55 + 0.45 * Math.max(0, sn));
+        if (L > 0.04) { x.globalCompositeOperation = 'lighter'; x.globalAlpha = L * 0.55 * fade; x.drawImage(p.set.lit, -img.dw / 2, -img.dh / 2, img.dw, img.dh); x.globalCompositeOperation = 'source-over'; }
+      }
     }
     x.globalAlpha = 1;
   };
@@ -397,14 +441,14 @@
     p.vy = R(o.vy[0], o.vy[1]) * (s.box ? 0.6 : 1); p.ph = R(0, TAU); p.w = R(0.3, 0.9); p.A = R(4, o.sway || 14);
     p.y = initial ? R(-0.05, 1.05) * s.H : (p.vy < 0 ? s.H + p.size : -p.size);
     p.img = pick(o.imgs); p.base = R(o.alpha[0], o.alpha[1]); p.age = initial ? R(-1.5, 0.5) : 0;
-    p.tw = o.twinkle ? R(1.5, 4) : 0;
+    p.tw = o.twinkle ? R(1.5, 4) : 0; p.rot = R(0, TAU); p.vr = o.spin ? R(-o.spin, o.spin) : 0;
     return p;
   };
   Motes.prototype.update = function (dt) {
     var s = this.s, o = this.o, live = 0;
     for (var i = 0; i < this.p.length; i++) {
       var p = this.p[i]; if (p.dead) continue;
-      p.age += dt; p.ph += p.w * dt;
+      p.age += dt; p.ph += p.w * dt; p.rot += p.vr * dt;
       var curl = o.curl ? Math.sin(p.y * 0.012 + s.time * 0.5 + p.ph) * o.curl : 0;
       p.x += (Math.sin(p.ph) * p.A * 0.4 + s.wind * (o.windK || 0.3) + curl) * dt;
       p.y += p.vy * dt;
@@ -423,7 +467,7 @@
       var breath = o.breathe ? 0.65 + 0.35 * Math.sin(p.ph * 1.7) : 1;
       var tw = p.tw ? Math.pow(0.5 + 0.5 * Math.sin(this.s.time * p.tw + p.ph * 3), 2) * 0.7 + 0.3 : 1;
       var sc = p.size / p.img.nominal;
-      x.setTransform(dpr * sc, 0, 0, dpr * sc, dpr * p.x, dpr * p.y);
+      if (p.vr) { var cr = Math.cos(p.rot) * sc, sr = Math.sin(p.rot) * sc; x.setTransform(dpr * cr, dpr * sr, -dpr * sr, dpr * cr, dpr * p.x, dpr * p.y); } else x.setTransform(dpr * sc, 0, 0, dpr * sc, dpr * p.x, dpr * p.y);
       x.globalAlpha = p.base * breath * tw * Math.min(1, p.age / 1.5);
       x.drawImage(p.img, -p.img.dw / 2, -p.img.dh / 2, p.img.dw, p.img.dh);
     }
@@ -446,13 +490,25 @@
     this.p.sort(function (a, b) { return a.z - b.z; });
     this.bokeh = new Motes(s, { count: 12, size: [36, 120], vy: [4, 12], alpha: [0.14, 0.32], imgs: [sprite(bokeh(s.c4, 0.6), 64, dpr, { blur: 2 }), sprite(bokeh(s.c1, 0.5), 64, dpr, { blur: 3.5 })], sway: 20 });
     this.dust = new Twinkles(s, { count: 34, size: [3, 7], imgs: [sprite(softDot(s.c4, s.hi), 12, dpr)], drift: [6, 16], speed: [1.5, 4], min: 0.05 });
-    this.bloom = null;
-    if (!s.reduce && (s.box || !store('session', 'yf-fx-bloom-' + s.cfg.id))) {
+    if (s.dark) this.fore = new Motes(s, { count: 5, size: [120, 230], vy: [14, 30], alpha: [0.18, 0.34], imgs: [sprite(foilFlake(2, s.c2, s.c1, s.c3), 64, dpr, { blur: 10 }), sprite(bokeh(s.c4, 0.7), 64, dpr, { blur: 9 })], sway: 30, spin: 0.4 });
+    // The firework: three shells on the first view (a preview always), then on a dark stage now and then one more.
+    this.shells = [];
+    this.spark = sprite(softDot(s.c4, s.hi), 10, dpr);
+    this.halo = sprite(glow(s.c1, s.hi), 64, dpr);
+    this.bloom = s.dark ? sprite(glow(s.c1, mix(s.c1, s.c3, 0.4)), 64, dpr, { blur: 8 }) : this.halo;
+    if (!s.reduce && (s.box || s.cfg.preview || !store('session', 'yf-fx-bloom-' + s.cfg.id))) {
       if (!s.box) store('session', 'yf-fx-bloom-' + s.cfg.id, '1');
-      this.bloom = { t: s.box ? -0.2 : -0.7, x: R(0.36, 0.64) * s.W, top: R(0.2, 0.3) * s.H, sparks: [], trail: [] };
-      this.spark = sprite(softDot(s.c4, s.hi), 10, dpr);
+      // Off to the sides of a full page, where the product usually stands in the middle.
+      this.shell(s.box ? -0.2 : -0.3, s.box ? 0.5 : 0.24, 0.26, 1);
+      this.shell(s.box ? -1.3 : -1.5, s.box ? 0.3 : 0.77, 0.22, 0.85);
+      this.shell(s.box ? -2.3 : -2.7, s.box ? 0.7 : 0.4, 0.18, 0.75);
     }
+    this.nextShell = s.dark ? R(4, 5) : R(9, 14);
   }
+  Foil.prototype.shell = function (t, fx, fy, power) {
+    var s = this.s;
+    this.shells.push({ t: t, x: (fx + R(-0.06, 0.06)) * s.W, top: Math.max((s.headerY() || 0) + 60, (fy + R(-0.04, 0.04)) * s.H), power: power, sparks: [], trail: [], col: pick([s.c4, s.c1, s.c3]) });
+  };
   Foil.prototype.spawn = function (p, initial) {
     var s = this.s;
     p.dead = false; p.k = (Math.random() * 6) | 0;
@@ -469,7 +525,8 @@
       var p = this.p[i];
       if (p.dead) { if (s.emit) this.spawn(p, false); else continue; }
       p.age += dt; p.ph += dt * 1.1; p.rot += p.vr * dt; p.flip += p.vf * dt;
-      p.x += (s.wind * (0.3 + 0.5 * p.z) + Math.sin(p.ph) * p.A) * dt; p.y += p.fall * dt;
+      p.vx = s.wind * (0.3 + 0.5 * p.z) + Math.sin(p.ph) * p.A;
+      p.x += p.vx * dt; p.y += p.fall * dt;
       if (s.ptr.on) {
         var dx = p.x - s.ptr.x, dy = p.y - s.ptr.y, d2 = dx * dx + dy * dy;
         if (d2 < 12000) { var f = 1 - Math.sqrt(d2) / 110; p.x += s.ptr.vx * f * 0.6 * dt; p.vf += f * 6 * dt; }
@@ -479,86 +536,126 @@
     }
     live += this.bokeh.update(dt);
     live += this.dust.update(dt);
-    if (this.bloom) { this.updateBloom(dt); live++; }
+    if (this.fore) live += this.fore.update(dt);
+    if (s.dark && s.emit && !s.box && !s.reduce && s.time > this.nextShell) { var side = Math.random() < 0.5; this.shell(0, side ? R(0.12, 0.32) : R(0.68, 0.88), R(0.16, 0.3), R(0.65, 0.95)); this.nextShell = s.time + R(3.5, 6.5); }
+    for (var b = this.shells.length - 1; b >= 0; b--) { if (this.updateShell(this.shells[b], dt)) live++; else this.shells.splice(b, 1); }
     return live;
   };
-  Foil.prototype.updateBloom = function (dt) {
-    var b = this.bloom, s = this.s;
+  // One shell: rises on an eased trail, bursts into a sphere of sparks that
+  // trail light, droop and glitter as they die.
+  Foil.prototype.updateShell = function (b, dt) {
+    var s = this.s;
     b.t += dt;
-    if (b.t < 0) return;
+    if (b.t < 0) return true;
+    if (!b.placed) {
+      b.placed = true;
+      // Keep the bloom off the greeting: move it to the other side if it would cover it.
+      var rb = s.ribbon && !s.box ? s.ribbon.getBoundingClientRect() : null, o = s.origin();
+      if (rb && rb.width && Math.abs(b.x - (rb.left + rb.right) / 2 + o.x) < rb.width / 2 + 300 && b.top < rb.bottom - o.y + 300) b.x = s.W - b.x;
+    }
     if (b.t < 1) {
-      // The shell rises with an ease-out, leaving a thin trail of light.
       var e = 1 - Math.pow(1 - b.t, 3), y = s.H * 1.02 + (b.top - s.H * 1.02) * e;
-      b.trail.push({ x: b.x + Math.sin(b.t * 9) * 2, y: y }); if (b.trail.length > 18) b.trail.shift();
-    } else if (!b.burst) {
+      b.trail.push({ x: b.x + Math.sin(b.t * 9) * 2, y: y }); if (b.trail.length > 22) b.trail.shift();
+      return true;
+    }
+    if (!b.burst) {
       b.burst = true; b.trail.length = 0; b.flash = 1;
-      var n = s.box ? 60 : 130;
+      var big = s.dark && !s.box, n = Math.round((s.box ? 56 : big ? 190 : 150) * b.power), v0 = (s.box ? 95 : big ? 400 : 250) * b.power;
       for (var i = 0; i < n; i++) {
-        var a = (i / n) * TAU + R(-0.03, 0.03), outer = Math.random() < 0.72, sp = (outer ? R(0.92, 1) : R(0.42, 0.58)) * (s.box ? 95 : 230);
-        b.sparks.push({ x: b.x, y: b.top, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * 0.92, life: R(1.7, 2.4), t: 0 });
+        // Points on a sphere, seen from the front: an even ring of directions, a random depth.
+        var a = (i / n) * TAU + R(-0.04, 0.04), outer = Math.random() < 0.7, sp = (outer ? R(0.9, 1) : R(0.4, 0.62)) * v0 * Math.sqrt(1 - Math.pow(R(-0.6, 0.6), 2));
+        b.sparks.push({ x: b.x, y: b.top, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * 0.94, life: R(1.8, 2.8), t: 0, tr: [], gl: Math.random() < 0.35 });
       }
     }
-    if (b.burst) {
-      b.flash = Math.max(0, b.flash - dt * 2.4);
-      var drag = Math.exp(-1.7 * dt), alive = 0;
-      for (var j = 0; j < b.sparks.length; j++) {
-        var k = b.sparks[j]; if (k.t > k.life) continue;
-        k.t += dt; k.vx *= drag; k.vy = k.vy * drag + 70 * dt;
-        k.x += k.vx * dt; k.y += k.vy * dt; alive++;
-      }
-      if (!alive) this.bloom = null;
+    b.flash = Math.max(0, b.flash - dt * 2.2);
+    var drag = Math.exp(-(s.dark ? 1.35 : 1.6) * dt), tl = s.dark && !s.box ? 22 : 12, alive = 0;
+    for (var j = 0; j < b.sparks.length; j++) {
+      var k = b.sparks[j]; if (k.t > k.life) continue;
+      k.t += dt; k.vx *= drag; k.vy = k.vy * drag + 62 * dt;
+      k.tr.push(k.x, k.y); if (k.tr.length > tl) k.tr.splice(0, 2);
+      k.x += k.vx * dt; k.y += k.vy * dt; alive++;
     }
+    return alive > 0;
   };
   Foil.prototype.draw = function (x) {
-    var s = this.s, dpr = s.dpr, b = this.bloom;
+    var s = this.s, dpr = s.dpr;
     this.bokeh.draw(x);
     this.dust.draw(x);
+    for (var q = 0; q < this.shells.length; q++) this.drawShell(x, this.shells[q]);
     for (var i = 0; i < this.p.length; i++) {
       var p = this.p[i]; if (p.dead || p.age < 0) continue;
-      var c = Math.cos(p.flip), sn = Math.sin(p.flip), facing = c > 0.86;
+      var L = s.dark ? s.lightAt(p.x, p.y) : 0;
+      if (s.dark && p.z > 0.3) {
+        // A short motion streak behind each flake, brighter in the light.
+        x.setTransform(dpr, 0, 0, dpr, 0, 0); x.globalCompositeOperation = 'lighter';
+        var gl = x.createLinearGradient(p.x - p.vx * 0.12, p.y - p.fall * 0.12, p.x, p.y);
+        gl.addColorStop(0, rgba(s.c1, 0)); gl.addColorStop(1, rgba(s.c1, 0.22 + 0.5 * L));
+        x.strokeStyle = gl; x.lineWidth = Math.max(0.6, p.size * 0.16); x.lineCap = 'round'; x.globalAlpha = Math.min(1, p.age / 0.8);
+        x.beginPath(); x.moveTo(p.x - p.vx * 0.12, p.y - p.fall * 0.12); x.lineTo(p.x, p.y); x.stroke();
+        x.globalCompositeOperation = 'source-over';
+      }
+      var c = Math.cos(p.flip), sn = Math.sin(p.flip), facing = c > 0.86 - L * 0.2;
       var img = facing ? this.lit[p.k] : this.flakes[p.k], sc = p.size / img.nominal;
       var sx = sc, sy = sc * Math.max(0.08, Math.abs(c)), cr = Math.cos(p.rot), sr = Math.sin(p.rot), k = sn * 0.3;
       x.setTransform(dpr * cr * sx, dpr * sr * sx, dpr * (cr * sx * k - sr * sy), dpr * (sr * sx * k + cr * sy), dpr * p.x, dpr * p.y);
       x.globalAlpha = Math.min(1, p.age / 0.8) * (0.55 + 0.45 * p.z) * (0.6 + 0.4 * Math.abs(c));
       x.drawImage(img, -img.dw / 2, -img.dh / 2, img.dw, img.dh);
-      if (c > 0.965) {
-        // Facing the light: a brief star of it.
-        var g = (c - 0.965) / 0.035, gs = p.size * 2.4 / this.flash.nominal;
+      var th = 0.965 - L * 0.12;
+      if (c > th) {
+        // Facing the light: a brief star of it, bigger in the stage light.
+        var g = (c - th) / (1 - th), gs = p.size * (2.4 + 3 * L) / this.flash.nominal;
         x.setTransform(dpr * gs, 0, 0, dpr * gs, dpr * p.x, dpr * p.y);
         x.globalCompositeOperation = this.s.blend; x.globalAlpha = g * 0.9;
         x.drawImage(this.flash, -this.flash.dw / 2, -this.flash.dh / 2, this.flash.dw, this.flash.dh);
         x.globalCompositeOperation = 'source-over';
       }
     }
-    if (b && b.t >= 0) {
-      x.setTransform(dpr, 0, 0, dpr, 0, 0);
-      x.globalCompositeOperation = s.blend;
-      if (!b.burst) {
-        for (var t = 1; t < b.trail.length; t++) {
-          x.globalAlpha = (t / b.trail.length) * 0.8; x.strokeStyle = rgba(s.c4, 1); x.lineWidth = 1.6 * (t / b.trail.length);
-          x.beginPath(); x.moveTo(b.trail[t - 1].x, b.trail[t - 1].y); x.lineTo(b.trail[t].x, b.trail[t].y); x.stroke();
-        }
-      } else {
-        if (b.flash > 0) {
-          var fs = (s.box ? 160 : 420) / this.flash.nominal;
-          x.setTransform(dpr * fs, 0, 0, dpr * fs, dpr * b.x, dpr * b.top); x.globalAlpha = b.flash * 0.35;
-          x.drawImage(this.flash, -this.flash.dw / 2, -this.flash.dh / 2, this.flash.dw, this.flash.dh);
-          x.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-        x.lineCap = 'round';
-        var hs = 7 / this.spark.nominal;
-        for (var j = 0; j < b.sparks.length; j++) {
-          var k2 = b.sparks[j]; if (k2.t > k2.life) continue;
-          var life = 1 - k2.t / k2.life, crackle = life < 0.35 ? (Math.random() < 0.5 ? 0.2 : 1) : 1;
-          x.globalAlpha = life * crackle; x.strokeStyle = rgba(mix(s.c3, s.c1, Math.min(1, k2.t / 1.2)), 1); x.lineWidth = 1.5;
-          x.beginPath(); x.moveTo(k2.x - k2.vx * 0.06, k2.y - k2.vy * 0.06); x.lineTo(k2.x, k2.y); x.stroke();
-          x.setTransform(dpr * hs, 0, 0, dpr * hs, dpr * k2.x, dpr * k2.y);
-          x.drawImage(this.spark, -this.spark.dw / 2, -this.spark.dh / 2, this.spark.dw, this.spark.dh);
-          x.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
+    if (this.fore) this.fore.draw(x);
+    x.globalAlpha = 1;
+  };
+  Foil.prototype.drawShell = function (x, b) {
+    var s = this.s, dpr = s.dpr;
+    if (b.t < 0) return;
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    x.globalCompositeOperation = s.blend; x.lineCap = 'round';
+    if (!b.burst) {
+      for (var t = 1; t < b.trail.length; t++) {
+        x.globalAlpha = (t / b.trail.length) * 0.85; x.strokeStyle = rgba(b.col, 1); x.lineWidth = 2 * (t / b.trail.length);
+        x.beginPath(); x.moveTo(b.trail[t - 1].x, b.trail[t - 1].y); x.lineTo(b.trail[t].x, b.trail[t].y); x.stroke();
       }
-      x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+    } else {
+      if (b.flash > 0) {
+        // The burst lights the air around it.
+        var fs = (s.box ? 200 : s.dark ? 820 : 560) * b.power / this.halo.nominal;
+        x.setTransform(dpr * fs, 0, 0, dpr * fs, dpr * b.x, dpr * b.top); x.globalAlpha = b.flash * (s.dark ? 0.42 : 0.25);
+        x.drawImage(this.bloom, -this.bloom.dw / 2, -this.bloom.dh / 2, this.bloom.dw, this.bloom.dh);
+        x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      var hs = 7 / this.spark.nominal;
+      for (var j = 0; j < b.sparks.length; j++) {
+        var k = b.sparks[j]; if (k.t > k.life) continue;
+        var life = 1 - k.t / k.life, glitter = k.gl && life < 0.5 ? (Math.sin(k.t * 40 + j) > 0.2 ? 1 : 0.15) : 1;
+        var col = mix(s.c3, b.col, Math.min(1, k.t / 0.9));
+        if (k.tr.length >= 4) {
+          // A tail of light: the last positions, fading out.
+          x.globalAlpha = life * 0.55 * glitter; x.strokeStyle = rgba(col, 1); x.lineWidth = s.dark ? 1 + 1.6 * life : 1.4;
+          x.beginPath(); x.moveTo(k.tr[0], k.tr[1]);
+          for (var m = 2; m < k.tr.length; m += 2) x.lineTo(k.tr[m], k.tr[m + 1]);
+          x.lineTo(k.x, k.y); x.stroke();
+        }
+        x.globalAlpha = life * glitter;
+        x.setTransform(dpr * hs * (1 + life), 0, 0, dpr * hs * (1 + life), dpr * k.x, dpr * k.y);
+        x.drawImage(this.spark, -this.spark.dw / 2, -this.spark.dh / 2, this.spark.dw, this.spark.dh);
+        if (s.dark && (j & 3) === 0 && life > 0.3) {
+          // Every fourth spark carries a little halo, so the bloom glows as a whole.
+          var gh = 26 * life / this.halo.nominal;
+          x.setTransform(dpr * gh, 0, 0, dpr * gh, dpr * k.x, dpr * k.y); x.globalAlpha = life * 0.22 * glitter;
+          x.drawImage(this.halo, -this.halo.dw / 2, -this.halo.dh / 2, this.halo.dw, this.halo.dh);
+        }
+        x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
     }
+    x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
   };
 
   /* ── Snow: three depths, pointer wind, settling on the header ─── */
@@ -567,13 +664,16 @@
     this.s = s; var dpr = s.dpr;
     this.far = sprite(flake(s.c3, mix(s.c1, s.c2, 0.35), s.c2), 8, dpr);
     this.mid = sprite(flake(s.c3, mix(s.c1, s.c2, 0.22), mix(s.c2, s.c4, 0.3)), 16, dpr, { blur: 0.4 });
-    this.near = sprite(bokeh(mix(s.c1, s.c2, 0.35), 0.75), 48, dpr, { blur: 3.2 });
+    this.near = sprite(bokeh(s.dark ? s.c3 : mix(s.c1, s.c2, 0.35), 0.75), 48, dpr, { blur: s.dark ? 7 : 3.2 });
+    this.glow = sprite(glow(s.c1, s.c3), 32, dpr);
     this.crystal = imgs['snowflake.svg'] ? sprite(imgs['snowflake.svg'], 26, dpr) : null;
     this.layers = [
       { n: 130, size: [2.4, 4.4], vy: [16, 30], a: [0.55, 0.9], img: this.far, wk: 0.35, p: [] },
       { n: 60, size: [6, 11], vy: [38, 62], a: [0.8, 1], img: this.mid, wk: 0.7, p: [], crystals: 0.14 },
-      { n: 8, size: [26, 50], vy: [80, 120], a: [0.22, 0.42], img: this.near, wk: 1.1, p: [] }
+      { n: s.dark ? 12 : 8, size: s.dark ? [44, 120] : [26, 50], vy: [80, 130], a: s.dark ? [0.26, 0.5] : [0.22, 0.42], img: this.near, wk: 1.1, p: [] }
     ];
+    // Snow that has settled on the stage floor: flakes at rest, kept until there are too many.
+    this.rest = []; this.restCap = Math.round(260 * Math.min(1.3, s.k + 0.2));
     var self = this;
     this.layers.forEach(function (L) {
       var n = Math.max(2, Math.round(L.n * s.k));
@@ -581,7 +681,15 @@
     });
     this.cols = []; this.colW = 5; this.drift = null; this.driftAt = -1;
     if (s.headerY() !== null) { this.prefill(0.45); }
+    if (s.floor) for (var r = 0; r < this.restCap * 0.45; r++) { var f = s.floor; this.settle(f.cx + R(-0.9, 0.9) * f.rx, R(0.05, 0.85), s.dark ? R(4, 10) : R(3, 7), true); }
   }
+  Snow.prototype.settle = function (x, z, size, old) {
+    var y = this.s.floorY(x, z); if (y === null) return false;
+    var q = this.rest.length >= this.restCap ? this.rest.shift() : {};
+    q.x = x; q.y = y; q.size = size * (0.55 + 0.6 * z); q.a = R(0.55, 0.95); q.t = old ? 2 : 0; q.z = z;
+    this.rest.push(q);
+    return true;
+  };
   Snow.prototype.spawn = function (L, p, initial) {
     var s = this.s;
     p.dead = false; p.size = R(L.size[0], L.size[1]) * (s.box ? 0.7 : 1); p.vy = R(L.vy[0], L.vy[1]) * (s.box ? 0.55 : 1);
@@ -603,8 +711,13 @@
         p.age += dt; p.ph += p.w * dt; p.rot += p.vr * dt;
         var py = p.y;
         p.x += (s.wind * L.wk + Math.sin(p.ph) * p.A) * dt; p.y += p.vy * dt;
-        if (settle && li > 0 && py < hy && p.y >= hy && p.x > 0 && p.x < s.W && Math.random() < (li === 1 ? 0.5 : 0.25)) {
+        if (settle && li > 0 && py < hy && p.y >= hy && p.x > s.hx0 && p.x < s.hx1 && Math.random() < (li === 1 ? 0.5 : 0.25)) {
           self.land(p.x, p.size * (p.cr ? 0.25 : 0.55)); p.dead = true; continue;
+        }
+        if (li < 2 && s.floor && !p.cr) {
+          if (p.fz === undefined) p.fz = li === 0 ? R(0, 0.45) : R(0.35, 0.9);
+          var fy = s.floorY(p.x, p.fz);
+          if (fy !== null && py < fy && p.y >= fy && Math.random() < 0.55) { self.settle(p.x, p.fz, p.size); p.dead = true; p.fz = undefined; continue; }
         }
         if (p.y > s.H + p.size) { p.dead = true; continue; }
         if (p.x < -60) p.x += s.W + 120; else if (p.x > s.W + 60) p.x -= s.W + 120;
@@ -622,8 +735,8 @@
     this.dirty = true;
   };
   Snow.prototype.prefill = function (k) {
-    var n = Math.ceil(this.s.W / this.colW) + 1; this.cols = []; k = k || 1;
-    for (var i = 0; i < n; i++) this.cols.push((2.5 + 2.5 * Math.abs(Math.sin(i * 0.21)) + Math.random()) * k);
+    var s = this.s, n = Math.ceil(s.W / this.colW) + 1; this.cols = []; k = k || 1;
+    for (var i = 0; i < n; i++) { var cx = i * this.colW; this.cols.push(cx < s.hx0 || cx > s.hx1 ? 0 : (2.5 + 2.5 * Math.abs(Math.sin(i * 0.21)) + Math.random()) * k); }
     this.dirty = true;
   };
   Snow.prototype.drawDrift = function (x, hy) {
@@ -634,12 +747,13 @@
       for (var i = 1; i < c.length - 1; i++) c[i] = c[i] * 0.9 + (c[i - 1] + c[i + 1]) * 0.05;
       var h = 16, dc = this.drift && this.drift.width === Math.ceil(s.W * dpr) ? this.drift : canvas(s.W * dpr, h * dpr), g = dc.getContext('2d');
       g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, dc.width, dc.height); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      g.beginPath(); g.moveTo(0, h);
-      for (var j = 0; j < c.length; j++) {
+      var j0 = Math.max(0, Math.ceil(s.hx0 / cw)), j1 = Math.min(c.length - 1, Math.floor(s.hx1 / cw));
+      g.beginPath(); g.moveTo(j0 * cw, h);
+      for (var j = j0; j <= j1; j++) {
         var xx = j * cw, yy = h - 3 - c[j];
-        if (j === 0) g.lineTo(0, yy); else g.quadraticCurveTo(xx - cw / 2, h - 3 - (c[j - 1] + c[j]) / 2, xx, yy);
+        if (j === j0) g.lineTo(xx, yy); else g.quadraticCurveTo(xx - cw / 2, h - 3 - (c[j - 1] + c[j]) / 2, xx, yy);
       }
-      g.lineTo(s.W, h); g.closePath();
+      g.lineTo(j1 * cw, h); g.closePath();
       var gr = g.createLinearGradient(0, 2, 0, h); gr.addColorStop(0, rgba(s.c3, 1)); gr.addColorStop(0.55, rgba(mix(s.c3, s.c2, 0.18), 1)); gr.addColorStop(1, rgba(mix(s.c3, s.c2, 0.55), 1));
       g.shadowColor = rgba(s.c2, 0.6); g.shadowBlur = 4; g.shadowOffsetY = 1.5;
       g.fillStyle = gr; g.fill();
@@ -651,16 +765,44 @@
       x.drawImage(this.drift, 0, Math.round((hy - 13) * dpr));
     }
   };
+  Snow.prototype.drawRest = function (x) {
+    var s = this.s, dpr = s.dpr, img = this.mid, g = this.glow, f = s.floor;
+    if (f && s.dark) {
+      // The settled snow as a whole: a pale frost across the floor that thickens as flakes land.
+      var fr = Math.min(1, this.rest.length / this.restCap), fs = f.rx * 2.1 / g.nominal;
+      x.setTransform(dpr * fs, 0, 0, dpr * fs * f.ry / f.rx, dpr * f.cx, dpr * (f.cy + f.ry * 0.25));
+      x.globalAlpha = 0.16 + 0.22 * fr; x.globalCompositeOperation = 'lighter';
+      x.drawImage(g, -g.dw / 2, -g.dh / 2, g.dw, g.dh); x.globalCompositeOperation = 'source-over';
+    }
+    for (var i = 0; i < this.rest.length; i++) {
+      var q = this.rest[i]; q.t += 1 / 60;
+      var sc = q.size / img.nominal, a = q.a * Math.min(1, q.t / 0.6) * (i < 12 && this.rest.length >= this.restCap ? i / 12 : 1);
+      x.setTransform(dpr * sc, 0, 0, dpr * sc * 0.8, dpr * q.x, dpr * q.y); x.globalAlpha = a;
+      x.drawImage(img, -img.dw / 2, -img.dh / 2, img.dw, img.dh);
+      if (s.dark) {
+        var L = s.lightAt(q.x, q.y);
+        if (L > 0.1 && (i % 3) === 0) { var gs = q.size * 3 / g.nominal; x.setTransform(dpr * gs, 0, 0, dpr * gs * 0.6, dpr * q.x, dpr * q.y); x.globalCompositeOperation = 'lighter'; x.globalAlpha = L * 0.35 * (0.6 + 0.4 * Math.sin(s.time * 2 + i)); x.drawImage(g, -g.dw / 2, -g.dh / 2, g.dw, g.dh); x.globalCompositeOperation = 'source-over'; }
+      }
+    }
+  };
   Snow.prototype.draw = function (x) {
-    var s = this.s, dpr = s.dpr, hy = s.headerY(), self = this;
+    var s = this.s, dpr = s.dpr, hy = s.headerY(), self = this, g = this.glow;
+    if (this.rest.length) this.drawRest(x);
     this.layers.forEach(function (L, li) {
       if (li === 2 && hy !== null && self.cols.length) self.drawDrift(x, hy);
       for (var i = 0; i < L.p.length; i++) {
         var p = L.p[i]; if (p.dead) continue;
-        var img = p.cr ? self.crystal : L.img, sc = p.size / img.nominal;
+        var img = p.cr ? self.crystal : L.img, sc = p.size / img.nominal, a = p.a * Math.min(1, p.age / 0.8);
         if (p.cr) { var cr = Math.cos(p.rot) * sc, sr = Math.sin(p.rot) * sc; x.setTransform(dpr * cr, dpr * sr, -dpr * sr, dpr * cr, dpr * p.x, dpr * p.y); } else x.setTransform(dpr * sc, 0, 0, dpr * sc, dpr * p.x, dpr * p.y);
-        x.globalAlpha = p.a * Math.min(1, p.age / 0.8);
+        x.globalAlpha = a;
+        if (li === 2 && s.dark) x.globalCompositeOperation = 'lighter';
         x.drawImage(img, -img.dw / 2, -img.dh / 2, img.dw, img.dh);
+        x.globalCompositeOperation = 'source-over';
+        if (s.dark && li < 2) {
+          // Snow catching the stage light blooms.
+          var Lt = s.lightAt(p.x, p.y);
+          if (Lt > 0.06) { var gs = p.size * (li ? 3.2 : 4.5) / g.nominal; x.setTransform(dpr * gs, 0, 0, dpr * gs, dpr * p.x, dpr * p.y); x.globalCompositeOperation = 'lighter'; x.globalAlpha = Lt * a * 0.7; x.drawImage(g, -g.dw / 2, -g.dh / 2, g.dw, g.dh); x.globalCompositeOperation = 'source-over'; }
+        }
       }
     });
     x.globalAlpha = 1;
@@ -744,6 +886,112 @@
     x.globalAlpha = 1;
   };
 
+  /* ── light cast by the hanging forms ─────────────────────────── */
+  // Each light form blooms, throws a soft cone of light downwards and a pool
+  // of it on the floor (dark stage); on paper only a quiet halo.
+  function Pools(s) {
+    this.s = s; var dpr = s.dpr;
+    this.halo = sprite(glow(s.c1, s.hi), 64, dpr);
+    this.pool = sprite(function (x, wd) { var r = wd / 2, g = x.createRadialGradient(r, r, 0, r, r, r); g.addColorStop(0, rgba(s.c1, 0.9)); g.addColorStop(0.4, rgba(s.c1, 0.35)); g.addColorStop(1, rgba(s.c1, 0)); x.fillStyle = g; x.fillRect(0, 0, wd, wd); }, 64, dpr);
+  }
+  Pools.prototype.update = function () { return 0; };
+  Pools.prototype.draw = function (x) {
+    var s = this.s, P = s.pendulums, dpr = s.dpr; if (!P) return;
+    var dark = s.dark, f = s.floor;
+    x.globalCompositeOperation = s.blend;
+    for (var i = 0; i < P.length; i++) {
+      var p = P[i]; if (p.bx === undefined || p.drop > 0.6) continue;
+      var on = (1 - p.drop) * (0.85 + 0.15 * Math.sin(s.time * 2.3 + p.ph * 3)), sc = p.scale;
+      var hs = (dark ? 190 : 120) * sc / this.halo.nominal;
+      x.setTransform(dpr * hs, 0, 0, dpr * hs, dpr * p.bx, dpr * p.by); x.globalAlpha = on * (dark ? 0.5 : 0.16);
+      x.drawImage(this.halo, -this.halo.dw / 2, -this.halo.dh / 2, this.halo.dw, this.halo.dh);
+      if (!dark) continue;
+      var gy = f && Math.abs(p.bx - f.cx) < f.rx * 1.4 ? f.cy + f.ry * 0.4 : Math.min(s.H - 30, p.by + 260 + p.len);
+      var top = p.by + 36 * sc, w0 = 10 * sc, w1 = 120 * sc;
+      x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var gr = x.createLinearGradient(0, top, 0, gy);
+      gr.addColorStop(0, rgba(s.c1, 0.16 * on)); gr.addColorStop(1, rgba(s.c1, 0));
+      x.globalAlpha = 1; x.fillStyle = gr; x.beginPath();
+      x.moveTo(p.bx - w0, top); x.lineTo(p.bx + w0, top); x.lineTo(p.bx + w1, gy); x.lineTo(p.bx - w1, gy); x.closePath(); x.fill();
+      var ps = 220 * sc / this.pool.nominal;
+      x.setTransform(dpr * ps, 0, 0, dpr * ps * 0.2, dpr * p.bx, dpr * gy); x.globalAlpha = on * 0.32;
+      x.drawImage(this.pool, -this.pool.dw / 2, -this.pool.dh / 2, this.pool.dw, this.pool.dh);
+    }
+    x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+  };
+
+  /* ── Eid: constellations that draw themselves, then sparkle ────── */
+  // A few points joined by lines of light, traced one after the other; each
+  // point then flares; the figure fades and another begins elsewhere.
+  function Constellations(s, count) {
+    this.s = s; var dpr = s.dpr;
+    this.flare = sprite(glint(s.c1, s.hi), 32, dpr);
+    this.dot = sprite(softDot(s.c1, s.hi), 12, dpr);
+    this.list = [];
+    var n = Math.max(2, Math.round((count || 4) * Math.min(1.3, s.k + 0.2)));
+    for (var i = 0; i < n; i++) this.list.push(this.spawn({}, -i * 1.1));
+  }
+  Constellations.prototype.spawn = function (c, delay) {
+    var s = this.s, hy = s.headerY() || 0, k = s.box ? 0.5 : 1, side = Math.random() < 0.5;
+    var cx, cy, r = R(70, 140) * k;
+    for (var t = 0; t < 10; t++) {
+      cx = (side ? R(0.06, 0.3) : R(0.7, 0.94)) * s.W; cy = R(hy + r + 20, Math.max(hy + r + 30, s.H * 0.62));
+      if (s.clearAt(cx, cy, r * 0.6)) break;
+      side = !side;
+    }
+    var m = 4 + ((Math.random() * 4) | 0), pts = [], a0 = R(0, TAU);
+    for (var i = 0; i < m; i++) { var a = a0 + i * TAU / m + R(-0.35, 0.35), rr = r * R(0.45, 1); pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * 0.8]); }
+    if (Math.random() < 0.5) pts.push([cx + R(-0.15, 0.15) * r, cy + R(-0.15, 0.15) * r]);
+    var segs = [], tot = 0;
+    for (var j = 1; j < pts.length; j++) { var l = Math.hypot(pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1]); segs.push(l); tot += l; }
+    c.pts = pts; c.segs = segs; c.len = tot; c.t = delay || 0; c.draw = R(1.6, 2.4); c.hold = R(2.6, 3.8); c.out = 1.4; c.dead = false; c.col = Math.random() < 0.6 ? s.c1 : s.c4;
+    return c;
+  };
+  Constellations.prototype.update = function (dt) {
+    var live = 0;
+    for (var i = 0; i < this.list.length; i++) {
+      var c = this.list[i]; if (c.dead) continue;
+      c.t += dt;
+      if (c.t > c.draw + c.hold + c.out) { if (this.s.emit) this.spawn(c, R(-1.2, 0)); else { c.dead = true; continue; } }
+      live++;
+    }
+    return live;
+  };
+  Constellations.prototype.draw = function (x) {
+    var s = this.s, dpr = s.dpr;
+    x.lineCap = 'round'; x.lineJoin = 'round';
+    for (var i = 0; i < this.list.length; i++) {
+      var c = this.list[i]; if (c.dead || c.t < 0) continue;
+      var e = Math.min(1, c.t / c.draw), want = (1 - Math.pow(1 - e, 2)) * c.len, fade = c.t > c.draw + c.hold ? Math.max(0, 1 - (c.t - c.draw - c.hold) / c.out) : 1;
+      x.setTransform(dpr, 0, 0, dpr, 0, 0); x.globalCompositeOperation = s.blend;
+      // The line so far, as a wide soft pass and a fine bright one.
+      for (var pass = 0; pass < 2; pass++) {
+        x.beginPath(); x.moveTo(c.pts[0][0], c.pts[0][1]);
+        var left = want, tipX = c.pts[0][0], tipY = c.pts[0][1];
+        for (var j = 1; j < c.pts.length && left > 0; j++) {
+          var f = Math.min(1, left / c.segs[j - 1]);
+          tipX = c.pts[j - 1][0] + (c.pts[j][0] - c.pts[j - 1][0]) * f; tipY = c.pts[j - 1][1] + (c.pts[j][1] - c.pts[j - 1][1]) * f;
+          x.lineTo(tipX, tipY); left -= c.segs[j - 1];
+        }
+        x.strokeStyle = rgba(c.col, 1); x.lineWidth = pass ? 1.1 : 5; x.globalAlpha = fade * (pass ? 0.9 : (s.dark ? 0.18 : 0.1)); x.stroke();
+      }
+      // The travelling point of light while it draws.
+      if (e < 1) { var ds = 14 / this.dot.nominal; x.setTransform(dpr * ds, 0, 0, dpr * ds, dpr * tipX, dpr * tipY); x.globalAlpha = 1; x.drawImage(this.dot, -this.dot.dw / 2, -this.dot.dh / 2, this.dot.dw, this.dot.dh); }
+      // Each point reached: a dot, then a flare that pulses.
+      var acc = 0;
+      for (var k = 0; k < c.pts.length; k++) {
+        if (k > 0) acc += c.segs[k - 1];
+        if (acc > want + 0.5) break;
+        var age = c.t - (acc / c.len) * c.draw, pulse = Math.pow(0.5 + 0.5 * Math.sin(age * 3.2 + k * 1.7), 3);
+        var fs = (s.box ? 14 : 26) * (0.6 + 0.8 * pulse) * Math.min(1, age * 3) / this.flare.nominal;
+        x.setTransform(dpr * fs, 0, 0, dpr * fs, dpr * c.pts[k][0], dpr * c.pts[k][1]); x.globalAlpha = fade * (0.5 + 0.5 * pulse);
+        x.drawImage(this.flare, -this.flare.dw / 2, -this.flare.dh / 2, this.flare.dw, this.flare.dh);
+      }
+      x.globalCompositeOperation = 'source-over';
+    }
+    x.globalAlpha = 1;
+  };
+
   /* ── a composite of systems ───────────────────────────────────── */
   function Group(list) { this.list = list.filter(Boolean); }
   Group.prototype.update = function (dt) { var n = 0; for (var i = 0; i < this.list.length; i++) n += this.list[i].update(dt) || 0; return n; };
@@ -757,27 +1005,45 @@
    * light (true: among the hanging pieces, 'corner': alone); crest: a mark in
    * the header (yennayer | national); drift: snow settles on the header.
    */
+  // Large, out-of-focus pieces drifting in front, on a dark stage only.
+  function fore(s, imgs, o) {
+    if (!s.dark || s.box || !imgs.length) return null;
+    o = o || {};
+    return new Motes(s, { count: o.count || 4, size: o.size || [130, 240], vy: o.vy || [16, 34], alpha: o.alpha || [0.16, 0.32], imgs: imgs, sway: 26, spin: o.spin === undefined ? 0.5 : o.spin, add: !!o.add });
+  }
+  function blurred(s, img, size) { return img ? [sprite(img, size || 72, s.dpr, { blur: 11, hue: s.tint ? s.tintCss : '', hueAmt: 0.6 })] : []; }
+  function bokehs(s) { return [sprite(bokeh(s.c1, 0.7), 64, s.dpr, { blur: 9 }), sprite(bokeh(s.c4, 0.6), 64, s.dpr, { blur: 12 })]; }
+
   var EFFECTS = {
     foil: { canvas: function (s) { return new Foil(s); } },
     snow: { art: ['snowflake.svg'], drift: true, canvas: function (s, im) { return new Snow(s, im); } },
     petals: {
       art: ['petal-rose.svg'],
       canvas: function (s, im) {
-        return im['petal-rose.svg'] ? new Tumblers(s, { art: [{ img: im['petal-rose.svg'], size: 48 }], count: 42, size: [15, 36], fall: [34, 62], sway: 34, flip: [1.3, 3], spin: 0.8, backAmt: 0.26 }) : null;
+        var a = im['petal-rose.svg'];
+        return a ? new Group([
+          new Tumblers(s, { art: [{ img: a, size: 48 }], count: 42, size: [15, 36], fall: [34, 62], sway: 34, flip: [1.3, 3], spin: 0.8, backAmt: 0.26, rest: true }),
+          fore(s, blurred(s, a), { vy: [40, 70], spin: 1.2 })
+        ]) : null;
       }
     },
     breeze: {
       art: ['petal-breeze.svg'], gust: true,
       canvas: function (s, im) {
-        return im['petal-breeze.svg'] ? new Tumblers(s, { art: [{ img: im['petal-breeze.svg'], size: 48 }], count: 36, size: [13, 30], fall: [20, 38], sway: 20, flip: [0.8, 2.2], spin: 1.3, gust: true, backAmt: 0.34 }) : null;
+        var a = im['petal-breeze.svg'];
+        return a ? new Group([
+          new Tumblers(s, { art: [{ img: a, size: 48 }], count: s.dark ? 54 : 36, size: [13, 30], fall: [20, 38], sway: 20, flip: [0.8, 2.2], spin: 1.3, gust: true, backAmt: 0.34, rest: true }),
+          fore(s, blurred(s, a), { vy: [24, 44], spin: 1 })
+        ]) : null;
       }
     },
     hearts: {
       art: ['petal-blush.svg', 'heart-paper.svg'],
       canvas: function (s, im) {
         return new Group([
-          im['petal-blush.svg'] && new Tumblers(s, { art: [{ img: im['petal-blush.svg'], size: 44 }], count: 28, size: [13, 28], fall: [26, 46], sway: 26, flip: [1, 2.4], backAmt: 0.36 }),
-          im['heart-paper.svg'] && new Tumblers(s, { art: [{ img: im['heart-paper.svg'], size: 56 }], count: 9, size: [20, 38], fall: [16, 28], sway: 14, flip: [0.5, 1.1], spin: 0.25, rise: true, shadow: true, pointer: false, zPow: 0.8, backAmt: 0.12 })
+          im['petal-blush.svg'] && new Tumblers(s, { art: [{ img: im['petal-blush.svg'], size: 44 }], count: 28, size: [13, 28], fall: [26, 46], sway: 26, flip: [1, 2.4], backAmt: 0.36, rest: true }),
+          im['heart-paper.svg'] && new Tumblers(s, { art: [{ img: im['heart-paper.svg'], size: 56 }], count: 9, size: [20, 38], fall: [16, 28], sway: 14, flip: [0.5, 1.1], spin: 0.25, rise: true, shadow: !s.dark, pointer: false, zPow: 0.8, backAmt: 0.12 }),
+          fore(s, blurred(s, im['petal-blush.svg']).concat(blurred(s, im['heart-paper.svg'])), { vy: [-20, -36] })
         ]);
       }
     },
@@ -785,24 +1051,31 @@
       art: ['mimosa.svg', 'leaf-mimosa.svg'],
       canvas: function (s, im) {
         return new Group([
-          im['leaf-mimosa.svg'] && new Tumblers(s, { art: [{ img: im['leaf-mimosa.svg'], size: 56 }], count: 11, size: [30, 54], fall: [24, 40], sway: 22, flip: [0.6, 1.4], glide: true, tintable: false, backAmt: 0.25 }),
-          im['mimosa.svg'] && new Tumblers(s, { art: [{ img: im['mimosa.svg'], size: 36 }], count: 44, size: [14, 30], fall: [30, 54], sway: 18, flip: [0.2, 0.5], spin: 2.2, backAmt: 0.1 }),
-          new Twinkles(s, { count: 18, size: [2, 4], imgs: [sprite(softDot(s.c1, s.hi), 8, s.dpr)], drift: [8, 18], speed: [1, 2.5], min: 0.2 })
+          im['leaf-mimosa.svg'] && new Tumblers(s, { art: [{ img: im['leaf-mimosa.svg'], size: 56 }], count: 11, size: [30, 54], fall: [24, 40], sway: 22, flip: [0.6, 1.4], glide: true, tintable: false, backAmt: 0.25, rest: true }),
+          im['mimosa.svg'] && new Tumblers(s, { art: [{ img: im['mimosa.svg'], size: 36 }], count: 44, size: [14, 30], fall: [30, 54], sway: 18, flip: [0.2, 0.5], spin: 2.2, backAmt: 0.1, rest: true }),
+          new Twinkles(s, { count: 18, size: [2, 4], imgs: [sprite(softDot(s.c1, s.hi), 8, s.dpr)], drift: [8, 18], speed: [1, 2.5], min: 0.2, add: true }),
+          fore(s, blurred(s, im['mimosa.svg'], 60), { size: [90, 170], vy: [30, 50] })
         ]);
       }
     },
     eucalyptus: {
       art: ['leaf-eucalyptus.svg'],
       canvas: function (s, im) {
-        return im['leaf-eucalyptus.svg'] ? new Tumblers(s, { art: [{ img: im['leaf-eucalyptus.svg'], size: 52 }], count: 22, size: [22, 42], fall: [26, 40], sway: 28, flip: [0.6, 1.2], glide: true, backAmt: 0.3 }) : null;
+        var a = im['leaf-eucalyptus.svg'];
+        return a ? new Group([
+          new Tumblers(s, { art: [{ img: a, size: 52 }], count: s.dark ? 34 : 22, size: [22, 42], fall: [26, 40], sway: 28, flip: [0.6, 1.2], glide: true, backAmt: 0.3, rest: true }),
+          fore(s, blurred(s, a), { vy: [26, 40] })
+        ]) : null;
       }
     },
     lanterns: {
       hang: ['prism', 'capsule', 'prism'], crescent: true,
       canvas: function (s) {
         return new Group([
-          new Twinkles(s, { count: 22, fixed: true, size: [8, 16], imgs: [sprite(glint(s.c4, s.hi), 24, s.dpr)], y: [0.04, 0.55], speed: [0.25, 0.7], min: 0.08, avoidCenter: true }),
-          new Motes(s, { count: 5, size: [60, 120], vy: [-4, -9], alpha: [0.08, 0.16], imgs: [sprite(glow(s.c1, s.hi), 64, s.dpr)], breathe: true, sway: 10 })
+          new Pools(s),
+          new Twinkles(s, { count: 22, fixed: true, size: [8, 16], imgs: [sprite(glint(s.c4, s.hi), 24, s.dpr)], y: [0.04, 0.55], speed: [0.25, 0.7], min: 0.08, avoidCenter: true, add: true }),
+          new Motes(s, { count: s.dark ? 14 : 5, size: s.dark ? [3, 7] : [60, 120], vy: s.dark ? [-8, -18] : [-4, -9], alpha: s.dark ? [0.4, 0.9] : [0.08, 0.16], imgs: [sprite(s.dark ? softDot(s.c1, s.hi) : glow(s.c1, s.hi), s.dark ? 12 : 64, s.dpr)], breathe: true, sway: 10, add: true, twinkle: s.dark }),
+          fore(s, bokehs(s), { vy: [-8, -16], spin: 0, add: true })
         ]);
       }
     },
@@ -810,19 +1083,23 @@
       hang: ['orb', 'diamond', 'orb'],
       canvas: function (s) {
         return new Group([
-          new Twinkles(s, { count: 26, size: [3, 6], imgs: [sprite(softDot(s.c1, s.hi), 10, s.dpr)], drift: [6, 14], speed: [1.5, 3.5], min: 0.05 }),
-          new Twinkles(s, { count: 12, size: [10, 22], imgs: [sprite(ring(s.c1), 32, s.dpr), sprite(ring(s.c4), 32, s.dpr, { blur: 1.5 })], drift: [8, 18], speed: [0.8, 1.6], min: 0.35, pulse: true, add: true }),
-          new Twinkles(s, { count: 12, size: [16, 32], imgs: [sprite(glint(s.c1, s.hi), 32, s.dpr)], y: [0.05, 0.85], speed: [0.9, 2], min: 0, avoidCenter: true, add: true })
+          new Pools(s),
+          new Constellations(s, 4),
+          new Twinkles(s, { count: 26, size: [3, 6], imgs: [sprite(softDot(s.c1, s.hi), 10, s.dpr)], drift: [6, 14], speed: [1.5, 3.5], min: 0.05, add: true }),
+          new Twinkles(s, { count: 12, size: [16, 32], imgs: [sprite(glint(s.c1, s.hi), 32, s.dpr)], y: [0.05, 0.85], speed: [0.9, 2], min: 0, avoidCenter: true, add: true }),
+          fore(s, bokehs(s), { vy: [10, 22], spin: 0, add: true })
         ]);
       }
     },
-    adha: { canvas: function (s) { return new Lines(s); } },
+    adha: { canvas: function (s) { return new Group([new Lines(s), new Constellations(s, s.dark ? 3 : 2), fore(s, bokehs(s), { vy: [10, 20], spin: 0, add: true })]); } },
     candles: {
       crescent: 'corner',
       canvas: function (s) {
         return new Group([
           new Motes(s, { count: 12, size: [40, 120], vy: [-3, -9], alpha: [0.18, 0.38], imgs: [sprite(glow(s.c1, s.hi), 64, s.dpr), sprite(glow(s.c2, s.hi), 64, s.dpr, { blur: 2 })], breathe: true, sway: 12, add: true }),
-          new Twinkles(s, { count: 22, fixed: true, size: [11, 20], imgs: [sprite(glint(s.c4, s.hi), 28, s.dpr)], y: [0.03, 0.6], speed: [0.2, 0.55], min: 0.18, avoidCenter: true })
+          new Twinkles(s, { count: 22, fixed: true, size: [11, 20], imgs: [sprite(glint(s.c4, s.hi), 28, s.dpr)], y: [0.03, 0.6], speed: [0.2, 0.55], min: 0.18, avoidCenter: true, add: true }),
+          new Constellations(s, s.dark ? 3 : 2),
+          fore(s, bokehs(s), { vy: [-8, -16], spin: 0, add: true })
         ]);
       }
     },
@@ -830,8 +1107,10 @@
       crest: 'yennayer',
       canvas: function (s) {
         return new Group([
-          new Motes(s, { count: 54, size: [4, 10], vy: [-10, -26], alpha: [0.5, 0.95], imgs: [sprite(softDot(s.c1, s.hi), 12, s.dpr), sprite(softDot(s.c2, s.hi), 12, s.dpr)], curl: 16, twinkle: true, add: true, sway: 10 }),
-          new Twinkles(s, { count: 8, size: [14, 24], imgs: [sprite(glint(s.c1, s.hi), 28, s.dpr)], y: [0.1, 0.9], speed: [0.6, 1.4], min: 0, avoidCenter: true, add: true })
+          s.dark && new Constellations(s, 2),
+          new Motes(s, { count: 54, size: s.dark ? [6, 16] : [4, 10], vy: [-10, -26], alpha: [0.5, 0.95], imgs: [sprite(softDot(s.c1, s.hi), 12, s.dpr), sprite(softDot(s.c2, s.hi), 12, s.dpr)], curl: 16, twinkle: true, add: true, sway: 10 }),
+          new Twinkles(s, { count: 8, size: [14, 24], imgs: [sprite(glint(s.c1, s.hi), 28, s.dpr)], y: [0.1, 0.9], speed: [0.6, 1.4], min: 0, avoidCenter: true, add: true }),
+          fore(s, bokehs(s), { vy: [-14, -26], spin: 0, add: true })
         ]);
       }
     },
@@ -839,7 +1118,11 @@
       crest: 'national',
       canvas: function (s) {
         var hy = s.headerY(); hy = hy === null ? 0 : hy;
-        return new Twinkles(s, { count: 7, fixed: true, size: [10, 18], imgs: [sprite(glint(s.c3, s.hi), 24, s.dpr)], y: [Math.max(0, (hy - 6) / s.H), Math.min(1, (hy + 40) / s.H)], speed: [0.5, 1.2], min: 0, add: true });
+        return new Group([
+          new Twinkles(s, { count: 7, fixed: true, size: [10, 18], imgs: [sprite(glint(s.c3, s.hi), 24, s.dpr)], y: [Math.max(0, (hy - 6) / s.H), Math.min(1, (hy + 40) / s.H)], speed: [0.5, 1.2], min: 0, add: true }),
+          s.dark && new Motes(s, { count: 30, size: [3, 7], vy: [-10, -24], alpha: [0.45, 0.9], imgs: [sprite(softDot(s.c1, s.hi), 12, s.dpr), sprite(softDot(s.c2, s.hi), 12, s.dpr)], curl: 14, twinkle: true, add: true, sway: 8 }),
+          fore(s, bokehs(s), { count: 3, vy: [-8, -14], spin: 0, add: true })
+        ]);
       }
     }
   };
@@ -869,8 +1152,10 @@
     this.root.setAttribute('data-occasion', cfg.id || '');
     this.hero = null;
     if (!this.box && cfg.where === 'hero' && cfg.hero) { try { this.hero = d.querySelector(cfg.hero); } catch (e) { this.hero = null; } }
-    this.header = null;
-    if (cfg.header) { try { this.header = (this.box ? host : d).querySelector(cfg.header); } catch (e) { this.header = null; } }
+    var find = function (sel) { if (!sel) return null; try { return (self.box ? host : d).querySelector(sel); } catch (e) { return null; } };
+    this.header = find(cfg.header);
+    this.floorEl = find(cfg.floor || '[data-yf-fx-floor]');
+    this.lampEl = find(cfg.lamp || '[data-yf-fx-light]');
     var wrap = this.box ? host : this.hero;
     if (wrap && w.getComputedStyle(wrap).position === 'static') wrap.style.position = 'relative';
     (wrap || d.body).appendChild(this.root);
@@ -880,7 +1165,8 @@
     this.palette();
     this.measure();
     // Hanging light forms and the greeting sit just under the header.
-    this.hang = el('div', this.cls('yf-fx-hang'), this.box ? host : d.body);
+    this.hang = el('div', this.cls('yf-fx-hang' + (this.dark ? ' is-dark' : '')), this.box ? host : d.body);
+    if (this.dark) this.root.classList.add('is-dark');
     this.hang.setAttribute('aria-hidden', 'true');
     this.placeHang();
     var base = cfg.base || '', files = (this.fx.art || []).slice();
@@ -913,17 +1199,53 @@
     this.W = Math.max(40, Math.round(r.width)); this.H = Math.max(40, Math.round(r.height));
     this.cv.width = Math.round(this.W * this.dpr); this.cv.height = Math.round(this.H * this.dpr);
     this.cv.style.width = this.W + 'px'; this.cv.style.height = this.H + 'px';
-    this.k = budget(this.cfg, this.W, this.H, this.box);
+    // On a dark stage light reads as points in the dark: give it more of them.
+    this.k = budget(this.cfg, this.W, this.H, this.box) * (this.dark && !this.box ? 1.4 : 1);
     this.readHeader();
   };
 
+  // Where the canvas sits in the viewport.
+  Scene.prototype.origin = function () {
+    if (this.box) { var br = this.host.getBoundingClientRect(); return { x: br.left, y: br.top }; }
+    if (this.root.classList.contains('is-local')) { var rr = this.root.getBoundingClientRect(); return { x: rr.left, y: rr.top }; }
+    return { x: 0, y: 0 };
+  };
+  /*
+   * The page's anchors, in canvas coordinates: the header's bottom edge (and
+   * its width), the stage floor ([data-yf-fx-floor]: an ellipse pieces come
+   * to rest on) and the stage light ([data-yf-fx-light]: a beam that pieces
+   * catch as they cross it; on a dark page without one, a soft light from above).
+   */
   Scene.prototype.readHeader = function () {
-    if (!this.header) { this.hb = null; this.hbDoc = 0; return; }
-    var hr = this.header.getBoundingClientRect();
-    if (this.box) { var br = this.host.getBoundingClientRect(); this.hb = hr.bottom - br.top; this.hbDoc = this.hb; return; }
-    var top = this.root.classList.contains('is-local') ? this.root.getBoundingClientRect().top : 0;
-    this.hb = hr.bottom - top;
-    this.hbDoc = hr.bottom + (w.pageYOffset || 0);
+    var o = this.origin();
+    if (!this.header) { this.hb = null; this.hbDoc = 0; this.hx0 = 0; this.hx1 = this.W; } else {
+      var hr = this.header.getBoundingClientRect();
+      this.hb = hr.bottom - o.y; this.hx0 = Math.max(0, hr.left - o.x); this.hx1 = Math.min(this.W, hr.right - o.x);
+      this.hbDoc = this.box ? this.hb : hr.bottom + (w.pageYOffset || 0);
+    }
+    this.floor = null; this.lamp = null;
+    if (this.floorEl) {
+      var fr = this.floorEl.getBoundingClientRect();
+      if (fr.width > 40 && fr.bottom > 0 && fr.top < (w.innerHeight || 1e4)) this.floor = { cx: fr.left + fr.width / 2 - o.x, cy: fr.top + fr.height / 2 - o.y, rx: fr.width / 2, ry: Math.max(6, fr.height / 2) };
+    }
+    if (this.lampEl) {
+      var lr = this.lampEl.getBoundingClientRect();
+      if (lr.width > 10) this.lamp = { x: lr.left + lr.width / 2 - o.x, y: lr.top - o.y, w: lr.width, h: Math.max(lr.height, 200) };
+    } else if (this.dark) this.lamp = { x: this.W / 2, y: -this.H * 0.1, w: this.W * 0.5, h: this.H * 1.1, soft: true };
+  };
+  // How much of the stage light falls on a point (0..1): a cone that widens and dims downwards.
+  Scene.prototype.lightAt = function (x, y) {
+    var L = this.lamp; if (!L) return 0;
+    var t = (y - L.y) / L.h; if (t < -0.05 || t > 1.2) return 0;
+    t = clamp(t, 0, 1);
+    var hw = L.w * (0.16 + 0.34 * t), dx = (x - L.x) / hw;
+    return Math.exp(-dx * dx * 1.4) * (1 - 0.5 * t) * (L.soft ? 0.55 : 1);
+  };
+  // Where a piece at depth z (0 back … 1 front) meets the floor at x, or null off the floor.
+  Scene.prototype.floorY = function (x, z) {
+    var f = this.floor; if (!f) return null;
+    var u = (x - f.cx) / f.rx; if (u <= -0.94 || u >= 0.94) return null;
+    return f.cy + (z * 2 - 1) * f.ry * Math.sqrt(1 - u * u) * 0.85;
   };
   // Is this spot free of text and controls? Used to place stars and shapes away from what people read.
   var TEXTY = /^(H[1-6]|P|A|BUTTON|LABEL|INPUT|SELECT|TEXTAREA|LI|DT|DD|BLOCKQUOTE|FIGCAPTION|SPAN|STRONG|EM|B|I|SMALL|NAV)$/;
@@ -949,8 +1271,8 @@
     if (this.fx.hang) this.buildHanging(this.fx.hang, this.fx.crescent === true);
     if (this.fx.crescent === 'corner') { var c = el('div', 'yf-fx-corner', this.hang); this.lightForm(c, 'crescent'); }
     if (this.fx.crest) this.buildCrest(this.fx.crest);
-    if (this.cfg.ribbon) this.buildRibbon();
     if (!this.box && this.cfg.pause !== false && !this.reduce) this.buildToggle();
+    if (this.cfg.ribbon) this.buildRibbon();
     this.listen();
     this.root.classList.add('is-ready'); this.hang.classList.add('is-ready');
     emit('yf:festive:start', { id: this.cfg.id, effect: this.cfg.effect });
@@ -964,7 +1286,7 @@
     var x = this.ctx;
     x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, this.cv.width, this.cv.height);
     if (!this.sys) return;
-    if (this.fx.drift && this.sys.drawDrift) { var hy = this.headerY(); if (hy !== null) { if (!this.sys.cols.length) this.sys.prefill(); this.sys.dirty = true; this.sys.driftAt = -1; this.sys.drawDrift(x, hy); } return; }
+    if (this.fx.drift && this.sys.drawDrift) { var hy = this.headerY(); if (hy !== null) { if (!this.sys.cols.length) this.sys.prefill(); this.sys.dirty = true; this.sys.driftAt = -1; this.sys.drawDrift(x, hy); } if (this.sys.rest && this.sys.rest.length) this.sys.drawRest(x); return; }
     if (this.sys instanceof Group) {
       // Only what doesn't fall: stars and glows, frozen.
       for (var i = 0; i < this.sys.list.length; i++) if (this.sys.list[i] instanceof Twinkles && !this.sys.list[i].o.drift) this.sys.list[i].draw(x);
@@ -1019,7 +1341,8 @@
   Scene.prototype.buildHanging = function (kinds, withCrescent) {
     var Wd = this.box ? this.host.clientWidth : d.documentElement.clientWidth || w.innerWidth, self = this;
     var perSide = this.box ? 2 : Wd >= 1200 ? 3 : Wd >= 768 ? 2 : 1;
-    var lens = this.box ? [22, 48, 34] : [34, 84, 56], ats = this.box ? [0.07, 0.17, 0.27] : [0.03, 0.065, 0.1], scales = this.box ? [0.5, 0.6, 0.45] : [0.7, 0.86, 0.6];
+    var big = this.dark && !this.box;
+    var lens = this.box ? [22, 48, 34] : big ? [46, 128, 84] : [34, 84, 56], ats = this.box ? [0.07, 0.17, 0.27] : big ? [0.035, 0.08, 0.125] : [0.03, 0.065, 0.1], scales = this.box ? [0.5, 0.6, 0.45] : big ? [0.95, 1.2, 0.8] : [0.7, 0.86, 0.6];
     var slots = [];
     for (var i = 0; i < perSide; i++) {
       slots.push({ end: false, at: ats[i], len: lens[i], scale: scales[i], kind: kinds[i % kinds.length] });
@@ -1037,7 +1360,7 @@
       el('span', 'yf-fx-pend__halo', body);
       self.lightForm(body, sl.kind);
       var T = R(2.6, 3.6) * (0.85 + sl.len / 300);
-      self.pendulums.push({ el: item, th: R(-0.05, 0.05), om: 0, w0: TAU / T, z: 0.07, drop: 1, dv: 0, delay: idx * 0.14, len: sl.len, scale: sl.scale, end: sl.end, at: sl.at, ph: R(0, TAU) });
+      self.pendulums.push({ el: item, th: R(-0.05, 0.05), om: 0, w0: TAU / T, z: 0.07, drop: 1, dv: 0, delay: idx * 0.14, len: sl.len, scale: sl.scale, end: sl.end, at: sl.at, ph: R(0, TAU), kind: sl.kind });
     });
     if (this.reduce) this.pendulums.forEach(function (p) { p.drop = 0; p.th = 0; p.el.style.transform = 'none'; });
   };
@@ -1047,7 +1370,7 @@
     var host = this.header || (this.box ? this.host : null);
     if (!host) return;
     if (w.getComputedStyle(host).position === 'static') host.style.position = 'relative';
-    var crest = el('div', this.cls('yf-fx-crest yf-fx-crest--' + kind), host);
+    var crest = el('div', this.cls('yf-fx-crest yf-fx-crest--' + kind + (this.dark ? ' is-dark' : '')), host);
     crest.setAttribute('aria-hidden', 'true');
     el('span', 'yf-fx-crest__line', crest);
     var mark = el('span', 'yf-fx-crest__mark', crest);
@@ -1067,19 +1390,31 @@
     this.hang.classList.add('yf-fx-has-crest');
   };
 
-  // The greeting: a line of light under the header, the words revealed by a sweep.
+  /*
+   * The greeting: a glass pill under the header, a sweep of light across it,
+   * the words revealed letter by letter (word by word in joined scripts such
+   * as Arabic). It is placed where it covers no image and no text: under the
+   * header in the middle, else at either end, else a little lower.
+   */
+  var JOINED = /[\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff\ufb50-\ufdff\ufe70-\ufeff]/;
   Scene.prototype.buildRibbon = function () {
-    var key = 'yf-fx-ribbon-' + this.cfg.id;
+    var key = 'yf-fx-ribbon-' + this.cfg.id, text = String(this.cfg.ribbon), self = this;
     if (!this.box && !this.cfg.preview && store('session', key)) return;
     var r = el('div', 'yf-fx-ribbon', this.hang);
     r.setAttribute('aria-hidden', 'false');
     r.setAttribute('role', 'note');
     r.setAttribute('dir', this.cfg.dir || 'ltr');
     if (this.cfg.lang) r.setAttribute('lang', this.cfg.lang);
-    var t = el('span', 'yf-fx-ribbon__text', r); t.textContent = this.cfg.ribbon;
-    el('span', 'yf-fx-ribbon__line', r);
+    var pill = el('div', 'yf-fx-ribbon__pill', r);
+    el('span', 'yf-fx-sr', pill).textContent = text;
+    var t = el('span', 'yf-fx-ribbon__text', pill); t.setAttribute('aria-hidden', 'true');
+    var parts = JOINED.test(text) ? text.split(/(\s+)/) : Array.from ? Array.from(text) : text.split('');
+    parts.forEach(function (ch, i) { if (ch === '') return; var c = el('span', 'yf-fx-ribbon__ch', t); c.textContent = ch; c.style.setProperty('--i', String(i)); });
+    el('span', 'yf-fx-ribbon__line', pill);
     this.ribbon = r;
     if (this.box) return;
+    this.placeRibbon();
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { self.placeRibbon(); });
     store('session', key, '1');
     var onScroll, tuck = function () { r.classList.add('is-tucked'); w.removeEventListener('scroll', onScroll); };
     onScroll = function () { if ((w.pageYOffset || 0) > 80) tuck(); };
@@ -1087,8 +1422,76 @@
     setTimeout(tuck, 9000);
   };
 
+  /*
+   * What the greeting must not cover, as viewport rects within a band:
+   * images, video, canvases, meaningful SVG (not aria-hidden), anything marked
+   * data-yf-fx-keep-clear, and every visible run of text. Read straight from
+   * the layout (pointer-events: none does not hide anything from it).
+   */
+  Scene.prototype.obstacles = function (top, bottom) {
+    var out = [], mine = [this.hang, this.root, this.toggle].filter(Boolean);
+    var ours = function (e) { for (var i = 0; i < mine.length; i++) if (mine[i].contains(e)) return true; return false; };
+    var seen = function (e) { return !e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true }); };
+    var add = function (rc) { if (rc.width > 2 && rc.height > 2 && rc.bottom > top && rc.top < bottom) out.push(rc); };
+    var list = d.querySelectorAll('img,picture,video,iframe,canvas,svg,[data-yf-fx-keep-clear]'), i;
+    if (this.toggle) add(this.toggle.getBoundingClientRect());
+    for (i = 0; i < list.length; i++) {
+      var e = list[i];
+      if (ours(e) || (e.tagName.toLowerCase() === 'svg' && (e.getAttribute('aria-hidden') === 'true' || (e.parentElement && e.parentElement.closest('svg'))))) continue;
+      var rc = e.getBoundingClientRect();
+      if (rc.bottom > top && rc.top < bottom && seen(e)) add(rc);
+    }
+    var walk = d.createTreeWalker(d.body, 4), n, rg = d.createRange();
+    while ((n = walk.nextNode())) {
+      var pe = n.parentElement;
+      if (!pe || !/\S/.test(n.nodeValue) || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|OPTION)$/.test(pe.tagName) || ours(pe)) continue;
+      var pr = pe.getBoundingClientRect();
+      if (pr.bottom <= top || pr.top >= bottom || !pr.width || !seen(pe)) continue;
+      rg.selectNodeContents(n);
+      var rs = rg.getClientRects();
+      for (var k = 0; k < rs.length; k++) add(rs[k]);
+    }
+    return out;
+  };
+  // Does a box (viewport px) meet an obstacle or a hanging light form?
+  Scene.prototype.covers = function (b, obs) {
+    var P = this.pendulums || [], i, top = (this.hbDoc || 0) - (w.pageYOffset || 0);
+    for (i = 0; i < P.length; i++) {
+      var p = P[i], hw = 34 * p.scale + 12, px = p.end === !!this.cfg.rtl ? this.W * p.at : this.W * (1 - p.at);
+      if (b.r > px - hw && b.l < px + hw && b.t < top + p.len + 110 * p.scale && b.b > top) return true;
+    }
+    for (i = 0; i < obs.length; i++) {
+      var rc = obs[i];
+      if (rc.right > b.l - 6 && rc.left < b.r + 6 && rc.bottom > b.t - 6 && rc.top < b.b + 6) return true;
+    }
+    return false;
+  };
+  /*
+   * Where the greeting goes: under the header in the middle, at the start,
+   * at the end; a little lower; then astride the header's lower edge; last,
+   * low in the first screen. The first place that covers nothing wins.
+   */
+  Scene.prototype.placeRibbon = function () {
+    var r = this.ribbon; if (!r || this.box) return;
+    r.classList.add('is-placed');
+    var rw = r.offsetWidth, rh = r.offsetHeight, W = this.hang.clientWidth || this.W, top = (this.hbDoc || 0) - (w.pageYOffset || 0);
+    var vh = w.innerHeight || this.H, rtl = !!this.cfg.rtl, pad = Math.max(24, (this.hx0 || 0) + 16);
+    var mark = this.crest ? (parseFloat(w.getComputedStyle(this.crest).getPropertyValue('--yf-fx-mark-size')) || 34) / 2 + 8 : 0;
+    var X = { c: (W - rw) / 2, s: rtl ? W - pad - rw : pad, e: rtl ? pad : W - pad - rw };
+    var low = vh - top - rh - 40;
+    var cands = [['c', 16 + mark], ['s', 16], ['e', 16], ['c', 64 + mark], ['s', 64], ['e', 64], ['c', -rh / 2], ['s', -rh / 2], ['e', -rh / 2], ['c', low], ['s', low], ['e', low]];
+    var obs = this.obstacles(top - rh, Math.max(top + 64 + mark + rh, vh));
+    var pick0 = cands[0];
+    for (var i = 0; i < cands.length; i++) {
+      var c = cands[i], l = X[c[0]], t = top + c[1];
+      if (!this.covers({ l: l, t: t, r: l + rw, b: t + rh }, obs)) { pick0 = c; break; }
+    }
+    r.style.left = Math.round(X[pick0[0]]) + 'px'; r.style.top = Math.round(pick0[1]) + 'px';
+    r.setAttribute('data-place', pick0[0] + (pick0[1] < 0 ? '-edge' : pick0[1] === low ? '-low' : ''));
+  };
+
   Scene.prototype.buildToggle = function () {
-    var b = el('button', this.cls('yf-fx-toggle'), d.body), T = this.cfg.i18n || {}, self = this;
+    var b = el('button', this.cls('yf-fx-toggle' + (this.dark ? ' is-dark' : '')), d.body), T = this.cfg.i18n || {}, self = this;
     b.type = 'button';
     var ic = sv('svg', { viewBox: '0 0 24 24', width: '16', height: '16', focusable: 'false', 'aria-hidden': 'true' }, b);
     sv('path', { class: 'yf-fx-toggle__pause', d: 'M9 6v12M15 6v12' }, ic);
@@ -1143,7 +1546,7 @@
     var rs = 0;
     this.onResize = function () {
       clearTimeout(rs);
-      rs = setTimeout(function () { self.measure(); self.placeHang(); if (self.sys && self.sys.resize) self.sys.resize(); if (self.reduce) self.still(); }, 150);
+      rs = setTimeout(function () { self.measure(); self.placeHang(); self.placeRibbon(); if (self.sys && self.sys.resize) self.sys.resize(); if (self.reduce) self.still(); }, 150);
     };
     w.addEventListener('resize', this.onResize);
     this.onVis = function () { if (d.hidden) self.stop(); else self.start(); };
@@ -1247,6 +1650,9 @@
         if (dx * dx + dy * dy < 4900) acc += clamp(ptr.vx, -600, 600) * 0.012;
       }
       p.om += acc * dt; p.th = clamp(p.th + p.om * dt, -0.6, 0.6);
+      // Where the light form's centre is, for the light it casts (canvas).
+      var sx = p.end === !!rtl ? Wd * p.at : Wd * (1 - p.at), dist = p.len + (p.kind === 'crescent' ? 27 : 50) * p.scale;
+      p.bx = sx - Math.sin(p.th) * dist; p.by = top + p.drop * -(p.len + 120) + Math.cos(p.th) * dist;
       p.el.style.transform = 'translate3d(0,' + (p.drop * -(p.len + 120)).toFixed(1) + 'px,0) rotate(' + p.th.toFixed(4) + 'rad)';
       if (Math.abs(p.om) > 0.002 || Math.abs(p.drop) > 0.002 || this.emit) moving++;
     }
