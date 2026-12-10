@@ -267,6 +267,16 @@ function yf_currency_symbol( $symbol, $currency ) {
 	if ( isset( $list[ $currency ] ) && empty( $list[ $currency ]['base'] ) ) {
 		return esc_html( $list[ $currency ]['symbol'] );
 	}
+	// WooCommerce's symbols for Arab currencies are in Arabic script; English and French pages read them in Latin.
+	if ( function_exists( 'yf_rtl' ) && ! yf_rtl() && preg_match( '/[\x{0600}-\x{06FF}\x{FDF0}-\x{FDFF}]/u', html_entity_decode( (string) $symbol, ENT_QUOTES, 'UTF-8' ) ) ) {
+		/**
+		 * The Latin symbol shown for a currency whose WooCommerce symbol is in Arabic script.
+		 *
+		 * @param string $latin    Default: the currency code ("MAD").
+		 * @param string $currency Code.
+		 */
+		return esc_html( (string) apply_filters( 'yf_currency_latin_symbol', $currency, $currency ) );
+	}
 	return $symbol;
 }
 add_filter( 'woocommerce_currency_symbol', 'yf_currency_symbol', 50, 2 );

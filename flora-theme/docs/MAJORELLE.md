@@ -1,6 +1,7 @@
 # Majorelle — the second template
 
-Yalla Flora ships two templates. **Atelier** (the first) stays as it is.
+Yalla Flora ships three templates. **Atelier** (the first) stays as it is;
+**Herbier** (the third, see `HERBIER.md`) uses this same content with its own design.
 **Majorelle** is the complete one: every Kech Flora product, every page written
 out in full, and a far richer design. The shop owner picks the template in
 Flora Admin › Design › Template, and the demo importer has one demo per
@@ -98,3 +99,38 @@ and the existing demo pages state (prices in MAD, 15:00 same-day cut-off,
 delivery 10:00–21:00, hand-written card, replacement within 24 h with a
 photo). Contact details are placeholders: [Phone / WhatsApp], [Contact email],
 [Address]. Policies keep the placeholders already used by the Atelier demo.
+
+## Menus and settings files
+
+- `demo/majorelle/menus.php` returns `location => array( 'name' => …, 'items' => list )`
+  for the locations primary, mobile, footer and legal. An item is
+  `array( 'link' => <link in the syntax above>, 'label' => t, 'mega' => columns (optional), 'children' => list (optional) )`.
+  Every item carries its own label.
+- `demo/majorelle/settings.php` returns a flat map of `yf_settings` keys to
+  values (translated keys as `key`, `key@fr`, `key@ar`). Site-wide WordPress
+  and WooCommerce options (blog name, currency) come from the Atelier
+  demo's settings.
+
+## A post file
+
+Journal posts live in `demo/majorelle/posts/<slug>.php`, one post per file,
+named after the English slug. The importer creates them as WordPress posts
+and the `journal` section and the journal page (`pages/journal.php`) list
+them, newest first. A post links to another with `'post:<slug>'`.
+
+```php
+return array(
+	'slug'     => t,                    // URL slug per language (en/fr ASCII, ar in Arabic letters)
+	'title'    => t,
+	'excerpt'  => t,                    // one or two sentences, shown on the journal cards
+	'date'     => '2026-10-06',         // publication date, Y-m-d
+	'image'    => 'product:<slug>',     // featured image, same syntax as above
+	'category' => t,                    // one category name per post (Guides, Care, Traditions, Gifting…)
+	'seo'      => array( 'title' => t, 'desc' => t ),  // ≤ 60 / ≤ 155 characters
+	'body'     => t,                    // long HTML (900–1400 words in English); allowed tags as for `body` above, headings start at h3
+);
+```
+
+Posts follow the same content rules as pages: real catalogue products and
+prices only, no invented facts about the shop, placeholders for contact
+details.
