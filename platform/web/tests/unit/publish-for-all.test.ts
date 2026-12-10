@@ -15,7 +15,7 @@ import { MORE_STORES_AUTO_TEXT } from "@/lib/stores";
 import { FEATURE_SWITCHES, LICENSE_FEATURE_SWITCHES } from "@/lib/switches";
 import { ACCOUNT_STEP_IDS, ACCOUNT_STEP_TEXT, accountStepLines, accountSteps, apnsKeyState } from "@/lib/publishing/account-steps";
 import { accountCounts, accountsOf, DEFAULT_ACCOUNT_LIMIT, moveAppAccount, newAccount, noticeEmailsFor, pickAccount, publishingEmailFor, type AccountDeps } from "@/lib/publishing/accounts";
-import { APP_REVIEW_TEXT, appleWords, reasonOf, runAppReviewSubmissions } from "@/lib/publishing/app-review-submit";
+import { APP_REVIEW_TEXT, appleWords, keywordsOf, listingFillOf, reasonOf, runAppReviewSubmissions } from "@/lib/publishing/app-review-submit";
 import { notePlayRelease, notifyPublishingTeam } from "@/lib/publishing/service";
 import { days, KEY, licenseOf, NOW, setupClient } from "./helpers";
 
@@ -118,6 +118,8 @@ function fakeAppStore(options: { processing?: string; released?: boolean; itemEr
     ] as { id: string; attributes: Record<string, unknown> }[],
     phase: null as { id: string; attributes: Record<string, unknown> } | null,
     whatsNew: {} as Record<string, string>,
+    /** 259 Keywords and support URL by locale, as each language's PATCH left them. */
+    localized: {} as Record<string, Record<string, unknown>>,
     attached: null as string | null,
     review: null as Record<string, unknown> | null,
     submission: null as string | null,
@@ -156,10 +158,13 @@ function fakeAppStore(options: { processing?: string; released?: boolean; itemEr
       state.phase = { id: "phase-1", attributes: body!.data.attributes! };
       return json(201, { data: state.phase });
     }
-    if (version?.[2] === "/appStoreVersionLocalizations") return json(200, { data: ["en-US", "ar-SA"].map((locale) => ({ id: `loc-${locale}`, attributes: { locale, whatsNew: state.whatsNew[locale] ?? null } })) });
+    if (version?.[2] === "/appStoreVersionLocalizations")
+      return json(200, { data: ["en-US", "ar-SA"].map((locale) => ({ id: `loc-${locale}`, attributes: { locale, whatsNew: state.whatsNew[locale] ?? null, ...state.localized[locale] } })) });
     const loc = /^\/appStoreVersionLocalizations\/loc-(.+)$/.exec(path);
     if (loc && method === "PATCH") {
-      state.whatsNew[loc[1]!] = String(body!.data.attributes!.whatsNew);
+      const { whatsNew, ...rest } = body!.data.attributes!;
+      if (whatsNew !== undefined) state.whatsNew[loc[1]!] = String(whatsNew);
+      state.localized[loc[1]!] = { ...state.localized[loc[1]!], ...rest };
       return json(200, {});
     }
     if (version?.[2] === "/appStoreReviewDetail") return state.review ? json(200, { data: { id: "rd-1", attributes: state.review } }) : json(404, { errors: [{ status: "404" }] });
@@ -196,10 +201,10 @@ function fakeAppStore(options: { processing?: string; released?: boolean; itemEr
 
 const { privateKey: p8 } = generateKeyPairSync("ec", { namedCurve: "P-256", privateKeyEncoding: { type: "pkcs8", format: "pem" }, publicKeyEncoding: { type: "spki", format: "pem" } });
 
-async function iphoneBuild(options: { phased?: boolean; stages?: Partial<BuildStages>; versionName?: string } = {}) {
+async function iphoneBuild(options: { phased?: boolean; stages?: Partial<BuildStages>; versionName?: string; storeListing?: Build["storeListing"]; siteUrl?: string | null } = {}) {
   const store = new MemoryStore();
   const base = completeApp("client-1");
-  const app: App = { ...base, ascKeyId: "2X9R4HXF34", ascIssuerId: "69a6de7e-0000-4000-8000-000000000000", ascPrivateKeyEncrypted: encrypt(p8, KEY, keyContext.appStore(base.id)) };
+  const app: App = { ...base, ...(options.siteUrl !== undefined ? { siteUrl: options.siteUrl } : {}), ascKeyId: "2X9R4HXF34", ascIssuerId: "69a6de7e-0000-4000-8000-000000000000", ascPrivateKeyEncrypted: encrypt(p8, KEY, keyContext.appStore(base.id)) };
   await store.createApp(app);
   const build = await store.createBuild({
     id: `b-${options.versionName ?? "1.0.1"}`,
@@ -209,7 +214,7 @@ async function iphoneBuild(options: { phased?: boolean; stages?: Partial<BuildSt
     status: "ready",
     stages: { queued: "done", android: "done", ios: "done", upload_play: "done", upload_testflight: "done", app_review: "pending", ...options.stages } as BuildStages,
     config: { ios_bundle_id: "com.adaacademy.app" } as unknown as Build["config"],
-    storeListing: { storeTitle: "", shortDescription: "", fullDescription: "", supportEmail: "", privacyUrl: "" },
+    storeListing: options.storeListing ?? { storeTitle: "", shortDescription: "", fullDescription: "", supportEmail: "", privacyUrl: "" },
     autoPublish: true,
     artifacts: [],
     message: null,
@@ -256,6 +261,42 @@ describe("138.3 the iPhone version sent to App Review", () => {
     const before = apple.calls.length;
     expect((await runAppReviewSubmissions(deps(new Date(later.getTime() + 60 * 60_000)))).looked).toBe(0);
     expect(apple.calls.length).toBe(before);
+  });
+
+  it("259 sets keywords, the support URL and the copyright where App Store Connect has none, and leaves typed ones", async () => {
+    const { store } = await iphoneBuild({
+      siteUrl: null,
+      storeListing: {
+        storeTitle: "Kech Flora",
+        shortDescription: "Fresh flowers, delivered today",
+        fullDescription: "",
+        supportEmail: "",
+        privacyUrl: "https://kechflora.example/privacy-policy",
+        language: "en",
+        translations: [{ language: "ar", storeTitle: "كيش فلورا", shortDescription: "ورود طازجة توصل اليوم", fullDescription: "", captions: [] }],
+      },
+    });
+    const apple = fakeAppStore();
+    // A keyword typed in App Store Connect stays.
+    apple.state.localized["ar-SA"] = { keywords: "ورد" };
+    expect(await runAppReviewSubmissions({ store, key: KEY, now: NOW, fetcher: apple.fetcher })).toMatchObject({ submitted: 1 });
+    expect(apple.state.localized["en-US"]).toEqual({ keywords: "Kech,Flora,Fresh,flowers,delivered,today", supportUrl: "https://kechflora.example/" });
+    expect(apple.state.localized["ar-SA"]).toEqual({ keywords: "ورد", supportUrl: "https://kechflora.example/" });
+    expect(apple.state.versions.find((v) => v.id === "v-new")!.attributes.copyright).toBe(`${NOW.getUTCFullYear()} Kech Flora`);
+    // Not an update: no What's New.
+    expect(apple.state.whatsNew).toEqual({});
+  });
+
+  it("259 makes keywords Apple takes: each word once, within 100 bytes, and the app's site before its privacy page", () => {
+    expect(keywordsOf("Learn, learn & LEARN", "a b cd")).toBe("Learn,cd");
+    expect(Buffer.byteLength(keywordsOf("word ".repeat(10) + Array.from({ length: 40 }, (_, i) => `term${i}`).join(" ")), "utf8")).toBeLessThanOrEqual(100);
+    const fill = listingFillOf(
+      { siteUrl: "https://academy.example/wp", privacyUrl: "https://other.example/privacy", appName: "Academy", storeTitle: null },
+      { storeListing: { storeTitle: "", shortDescription: "", fullDescription: "", supportEmail: "", privacyUrl: "" } },
+      NOW,
+    );
+    expect(fill).toEqual({ keywords: { en: "Academy", "": "Academy" }, supportUrl: "https://academy.example/", copyright: `${NOW.getUTCFullYear()} Academy` });
+    expect(listingFillOf({ siteUrl: null, privacyUrl: "not a url", appName: null, storeTitle: null }, { storeListing: null as unknown as Build["storeListing"] }, NOW)).toEqual({ keywords: { en: "", "": "" }, supportUrl: null, copyright: null });
   });
 
   it("tells in plain words what Apple's API can't do, and the publishing team once", async () => {
