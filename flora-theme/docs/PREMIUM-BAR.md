@@ -1,4 +1,9 @@
-# The premium bar for sliders and sections
+# The premium bar
+
+**This bar applies to everything we build**, not only sliders and sections:
+every page, the shop, product, cart, checkout, account, sign-in, popups and
+offers, emails, and the admin screens. Everything is premium, advanced, full
+of motion, and has a soul: it feels made by hand for flowers.
 
 The owner's verdict on Atelier: its sliders and sections look like something
 you could download for free from Envato. Majorelle and Herbier must clear the
@@ -63,6 +68,46 @@ change).
 - **Smooth everywhere.** 60 fps on a mid-range phone: transform and opacity
   only, no layout thrash, images in the right size and lazy-loaded, no
   layout shift.
+
+## Motion everywhere, with a soul
+
+Motion is part of the design, not added at the end. Every screen has it, and
+every motion means something about flowers, gifts or care. It is tasteful,
+quick (150–700 ms, custom easing curves, springs for drag), and never blocks
+the visitor.
+
+- **Page to page.** View Transitions between pages: the product photo grows
+  from its card into the product page, the header stays, content flows in.
+  A loading line in the template's own shape (a stem growing) on slow loads.
+- **First visit.** A short opening (under 1.2 s, once per session): the logo
+  or a single flower drawn in line, then the page unfolds. Skippable.
+- **Add to basket.** The product photo shrinks into a flower and lands in the
+  basket icon, which blooms and shows the new count. The mini-basket slides
+  in with its items staggered.
+- **Wishlist.** The heart opens like a bud. Removing closes it.
+- **Buttons and links.** Magnetic pull on primary buttons (desktop), a fill
+  that sweeps in from the pointer side, underlines that draw from left to
+  right (right to left in Arabic).
+- **Checkout.** Each step slides on a path; the progress line is a stem that
+  grows a leaf per completed step; the delivery calendar flips; the card
+  preview writes itself as the visitor types.
+- **Order placed.** A calm celebration: petals settle across the thank-you
+  page, the order number counts in, the delivery timeline draws itself.
+- **Empty and error states.** Empty basket, no search results and 404 each
+  have their own animated line illustration and a useful next step.
+- **Scroll.** Images arrive through masks, text rises line by line, counters
+  tick, sticky sections pin and change. Each element animates once.
+- **Ambient life.** Subtle and optional: a slow drift of light across hero
+  photos, leaves that sway when the pointer passes, a custom cursor that
+  becomes "View", "Drag" or "Add" over the right elements.
+- **Popups and offers.** They enter with their own choreography (a curtain,
+  an unfolding card, a wax-free ribbon), and the flash-sale countdown digits
+  flip.
+- **Admin.** Same care in Flora Admin: smooth tab changes, live previews that
+  animate the change, toasts that slide and settle.
+- **Respect.** `prefers-reduced-motion` turns movement into simple fades or
+  nothing; no motion ever hides content from screen readers or keyboards;
+  60 fps on a mid-range phone, transform and opacity only.
 
 ## Proof
 
