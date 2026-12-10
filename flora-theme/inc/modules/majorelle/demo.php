@@ -151,10 +151,10 @@ function yf_mj_demo_plan_steps( $mode ) {
 				'total' => yf_demo_image_units(),
 				'batch' => YF_DEMO_IMAGE_BATCH,
 			),
-			'mj_tones' => array(
-				'label' => __( 'Photographs set on paper', 'yalla-flora' ),
-				'total' => 1,
-				'batch' => 1,
+			'mj_cutouts' => array(
+				'label' => __( 'Cut-outs and colours', 'yalla-flora' ),
+				'total' => count( yf_demo_products() ),
+				'batch' => 12,
 			),
 		);
 	}
@@ -218,8 +218,8 @@ function yf_mj_demo_step( $r, $step, $offset, $def, $mode ) {
 	}
 	yf_mj_demo_running( true );
 	switch ( $step ) {
-		case 'mj_tones':
-			return yf_mj_demo_tones();
+		case 'mj_cutouts':
+			return yf_mj_demo_cutouts( $offset, (int) $def['batch'] );
 		case 'mj_pages':
 			return yf_mj_demo_pages( $offset, (int) $def['batch'] );
 		case 'mj_posts':
@@ -238,26 +238,34 @@ function yf_mj_demo_step( $r, $step, $offset, $def, $mode ) {
 add_filter( 'yf_demo_step', 'yf_mj_demo_step', 10, 5 );
 
 /**
- * Measures every demo photograph once (paper or ink ground).
+ * Builds the cut-out and reads the colour of every demo product, a batch
+ * at a time (see inc/core/image-tools.php).
  *
+ * @param int $offset First product.
+ * @param int $batch  How many.
  * @return array{done:int,notes:string[]}
  */
-function yf_mj_demo_tones() {
+function yf_mj_demo_cutouts( $offset, $batch ) {
 	$ids = get_posts(
 		array(
-			'post_type'        => 'attachment',
-			'post_status'      => 'inherit',
-			'numberposts'      => -1,
+			'post_type'        => 'product',
+			'post_status'      => 'any',
+			'numberposts'      => $batch,
+			'offset'           => $offset,
+			'orderby'          => 'ID',
+			'order'            => 'ASC',
 			'fields'           => 'ids',
 			'meta_key'         => '_yf_demo', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 			'suppress_filters' => true,
 		)
 	);
+	$cut = 0;
 	foreach ( $ids as $id ) {
-		yf_mj_image_tone( (int) $id, true );
+		yf_img_rgb( (int) $id );
+		$cut += yf_img_product_cutout( (int) $id, true ) ? 1 : 0;
 	}
 	return array(
-		'done'  => count( $ids ),
+		'done'  => max( 1, count( $ids ) ),
 		'notes' => array(),
 	);
 }

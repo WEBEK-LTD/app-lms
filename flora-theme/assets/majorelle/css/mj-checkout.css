@@ -1,57 +1,102 @@
 /*
- * Majorelle — cart, checkout, account and sign-in. The markup belongs to
- * the shop, delivery and auth modules (their logic and fields stay); the
- * tokens already re-skin them, this file adds the maison details.
+ * Majorelle — cart, checkout, thank-you, account and sign-in in the Light
+ * Stage look. The markup belongs to the shop, delivery and auth modules
+ * (their logic and fields stay); this file dresses it: glass panels, pill
+ * fields, and the checkout's six steps hanging on a stem that grows as
+ * each step is done (--mj-co-progress, set by majorelle.js).
  */
-.mj .mj-wc-page{padding-block:clamp(28px,3vw,48px) var(--mj-section)}
-.mj .mj-titleband--small{padding-block:clamp(28px,3vw,48px) clamp(20px,2vw,32px)}
-.mj .mj-titleband--small h1{font-size:clamp(2.2rem,1.4rem + 2.4vw,3.6rem)}
-/* The checkout has its own heading: the title band only keeps the crumbs. */
+.mj .mj-wc-page{padding-block:clamp(20px,3vw,40px) clamp(72px,8vw,110px)}
+.mj .mj-titleband--small{padding-block:clamp(20px,3vw,40px) clamp(16px,2vw,28px);border:0}
+.mj .mj-titleband--small h1{font-size:clamp(2.6rem,1.6rem + 3vw,4.5rem)}
 .mj.woocommerce-checkout .mj-titleband{padding-block:18px 0;border:0}
 .mj.woocommerce-checkout .mj-titleband__in{display:none}
-.mj :is(.woocommerce-message,.woocommerce-info,.woocommerce-error):focus-visible{box-shadow:none}
-.mj :is(.woocommerce-message,.woocommerce-info,.woocommerce-error,.yf-notice){border-radius:0;background:var(--mj-ivory);border-inline-start-color:var(--mj-blue)}
+.mj.woocommerce-cart,.mj.woocommerce-checkout,.mj.woocommerce-account{background:radial-gradient(60% 40% at 85% 0%,var(--mj-blush),var(--mj-bg) 60%) no-repeat,var(--mj-bg)}
+.mj :is(.woocommerce-message,.woocommerce-info,.woocommerce-error,.yf-notice){border-radius:18px;background:rgba(255,255,255,.8);border:1px solid #fff;border-inline-start:3px solid var(--mj-accent);box-shadow:var(--mj-shadow)}
+.mj :is(.woocommerce-message,.woocommerce-info,.woocommerce-error):focus-visible{box-shadow:var(--mj-focus)}
 
-/* Cart */
-.mj .yf-cart__title,.mj .yf-cart h2{font-family:var(--mj-display);font-weight:400}
-.mj .yf-mk-offer,.mj [class*="yf-mk-offer-banner"],.mj .yf-mk-banner{border-radius:0;background:var(--mj-ivory)!important;border:1px solid var(--mj-line);color:var(--mj-ink)}
-.mj .yf-seal{--yf-seal-bg:var(--mj-ink);--yf-seal-fg:var(--mj-on-dark)}
-.mj .yf-cart-item,.mj .woocommerce-cart-form__cart-item{border-color:var(--mj-line)}
-.mj .yf-cart-item img,.mj .woocommerce-cart-form__cart-item img{background:var(--mj-sand)}
-.mj .yf-cart-item img.mj-tone-light,.mj .woocommerce-cart-form__cart-item img.mj-tone-light{mix-blend-mode:multiply;object-fit:contain;padding:6%}
-.mj .cart_totals,.mj .yf-cart__aside,.mj .yf-totals{background:var(--mj-ivory);border:1px solid var(--mj-line);border-radius:0}
-.mj .cart_totals h2{font:400 1.8rem/1.1 var(--mj-display)}
-.mj .order-total .amount,.mj .yf-totals__total .amount{font:400 1.4rem/1 var(--mj-display)}
-.mj .yf-progress,.mj .yf-mk-progress{border-radius:0;background:var(--mj-ivory);border:1px solid var(--mj-line)}
-.mj .yf-progress__bar,.mj .yf-mk-progress__bar{border-radius:0;background:var(--mj-line)}
-.mj .yf-progress__bar span,.mj .yf-mk-progress__bar span,.mj .yf-mk-progress__fill{background:var(--mj-blue);border-radius:0}
-.mj .yf-mk-ticket{border-radius:0}
+/* Panels: glass */
+.mj :is(.cart_totals,.yf-cart__aside,.yf-totals,.yf-co-aside,.yf-co__aside,.yf-summary,.yf-ordercard,.yf-order-card,.yf-mk-progress--cart,.wc_payment_methods){border-radius:var(--mj-radius);background:rgba(255,255,255,.78);border:1px solid #fff;box-shadow:inset 0 1px 0 #fff,var(--mj-shadow)}
+@supports (backdrop-filter:blur(1px)){.mj :is(.cart_totals,.yf-co-aside,.yf-co__aside,.yf-summary){background:var(--mj-glass);backdrop-filter:blur(var(--mj-glass-blur)) saturate(140%)}}
+.mj :is(.cart_totals h2,.yf-cart__title,.yf-cart h2){font:800 clamp(1.75rem,1.3rem + 1.2vw,2.5rem)/.95 var(--mj-display);font-stretch:75%;letter-spacing:-.04em}
+.mj :is(.order-total .amount,.yf-totals__total .amount){font:500 1.4rem/1 var(--mj-mono)}
+.mj .yf-mk-goal__bar{block-size:6px;border-radius:6px;background:rgba(28,20,24,.08);overflow:hidden}
+.mj .yf-mk-goal__bar>*{border-radius:6px;background:linear-gradient(90deg,#FF9BB2,var(--mj-accent))}
+.mj .yf-mk-offer,.mj [class*="yf-mk-offer-banner"],.mj .yf-mk-banner{border-radius:22px;background:rgba(255,227,234,.6)!important;border:1px solid #fff;color:var(--mj-ink)}
+.mj .yf-mk-ticket{border-radius:18px;border:1px dashed rgba(227,36,92,.4);background:#fff}
 
-/* Checkout: the six steps */
-.mj .yf-co__no,.mj .yf-step__no,.mj [class*="__num"]{color:var(--mj-blue)}
-.mj .yf-co__head h2,.mj .yf-step__title{font-family:var(--mj-display);font-weight:400}
-.mj .yf-co-aside,.mj .yf-co__aside,.mj .yf-summary{border-radius:0;background:var(--mj-ivory);border:1px solid var(--mj-line)}
-.mj .yf-slot,.mj .yf-day,.mj [class*="yf-dlv-day"],.mj [class*="yf-dlv-slot"]{border-radius:0}
-.mj .yf-slot.is-on,.mj .yf-day.is-on,.mj [class*="yf-dlv-day"].is-on,.mj [class*="yf-dlv-slot"].is-on,.mj [aria-pressed="true"][class*="yf-dlv"]{background:var(--mj-ink);color:var(--mj-ivory);border-color:var(--mj-ink)}
-.mj .yf-cardw,.mj .yf-cardw__paper{border-radius:0}
-.mj .yf-cardw__preview,.mj .yf-card-preview{font-family:var(--mj-display);font-style:italic;color:var(--mj-blue-2)}
-:root[dir="rtl"] .mj .yf-cardw__preview,:root[dir="rtl"] .mj .yf-card-preview{font-family:var(--mj-ar-display);font-style:normal}
-.mj #place_order{min-block-size:58px;inline-size:100%;background:var(--mj-ink);border-color:var(--mj-ink)}
-.mj #place_order:hover{background:var(--mj-blue);border-color:var(--mj-blue)}
-.mj .woocommerce-checkout-review-order-table{border-radius:0}
-.mj .woocommerce-checkout-review-order-table .order-total th,.mj .woocommerce-checkout-review-order-table .order-total td{font:400 1.3rem/1.2 var(--mj-display)}
-.mj .wc_payment_methods{border-radius:0;background:var(--mj-ivory)}
+/* Cart lines */
+.mj :is(.yf-cart-item,.woocommerce-cart-form__cart-item){border-color:var(--mj-hair)}
+.mj :is(.yf-cart-item,.woocommerce-cart-form__cart-item) img{border-radius:16px;background:radial-gradient(90% 70% at 50% 45%,#fff,var(--mj-blush));object-fit:contain;padding:4px}
+.mj :is(.yf-cart-item,.woocommerce-cart-form__cart-item) .amount{font-family:var(--mj-mono)}
+
+/* Checkout: the rail of steps at the top */
+.mj .yf-co__intro h1,.mj .yf-co__intro .yf-h1,.mj .yf-co h1{font:800 clamp(2.5rem,1.6rem + 3vw,4.5rem)/.88 var(--mj-display);font-stretch:75%;letter-spacing:-.05em}
+.mj .yf-co__intro .yf-accent,.mj .yf-co h1 .yf-accent{font-weight:200;font-stretch:100%}
+:root[dir="rtl"] .mj .yf-co h1{font-weight:700;font-stretch:100%;letter-spacing:0;line-height:1.2}
+.mj .yf-co__rail{display:flex;flex-wrap:wrap;gap:8px;margin-block:22px 30px;padding:6px;border-radius:40px;background:rgba(255,255,255,.7);border:1px solid #fff;box-shadow:inset 0 1px 0 #fff;inline-size:max-content;max-inline-size:100%}
+.mj .yf-co__rail>*{display:inline-flex;align-items:center;gap:8px;min-block-size:38px;padding:0 14px;border-radius:30px;font-size:13px;color:rgba(28,20,24,.6)}
+.mj .yf-co__rail .is-on,.mj .yf-co__rail [aria-current]{background:var(--mj-ink);color:#fff}
+.mj .yf-co__rail .is-done{color:var(--mj-accent)}
+.mj .yf-co__rail-no{font:500 12px var(--mj-mono)}
+
+/* Checkout: the stem */
+.mj .yf-co__steps{position:relative;padding-inline-start:58px}
+.mj .yf-co__steps::before,.mj .yf-co__steps::after{content:"";position:absolute;inset-inline-start:21px;inset-block-start:26px;inline-size:2px;border-radius:2px}
+.mj .yf-co__steps::before{inset-block-end:26px;background:rgba(28,20,24,.1)}
+.mj .yf-co__steps::after{block-size:calc((100% - 52px) * var(--mj-co-progress,0));background:linear-gradient(180deg,#5f9e5a,#3f7d43);transition:block-size .9s var(--mj-ease-out)}
+.mj .yf-step{position:relative;border-color:var(--mj-hair)}
+.mj .yf-step__no{position:absolute;inset-inline-start:-58px;inset-block-start:16px;display:grid;place-items:center;inline-size:44px;block-size:44px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;background:#fff;border:1px solid rgba(28,20,24,.12);color:var(--mj-mute);font:500 14px/1 var(--mj-mono);z-index:1;transition:background-color .5s,color .5s,transform .6s var(--mj-spring),box-shadow .5s}
+.mj .yf-step.is-open .yf-step__no,.mj .yf-step.is-current .yf-step__no{border-color:var(--mj-accent);color:var(--mj-accent);box-shadow:0 0 0 6px rgba(227,36,92,.12)}
+.mj .yf-step.is-done .yf-step__no{background:var(--mj-accent);border-color:var(--mj-accent);color:#fff;transform:rotate(-8deg) scale(1.05)}
+.mj .yf-step.is-done .yf-step__no::after{content:"";position:absolute;inset-inline-start:-14px;inset-block-end:2px;inline-size:16px;block-size:9px;border-radius:0 100% 0 100%;background:#4f8f4c;transform:rotate(-25deg)}
+:root[dir="rtl"] .mj .yf-step.is-done .yf-step__no::after{transform:scaleX(-1) rotate(-25deg)}
+.mj .yf-step__title,.mj .yf-co__head h2{font:700 clamp(1.4rem,1.1rem + .8vw,1.875rem)/1.05 var(--mj-display);font-stretch:85%;letter-spacing:-.03em}
+:root[dir="rtl"] .mj .yf-step__title{font-weight:700;font-stretch:100%;letter-spacing:0}
+.mj .yf-step:not(.is-open):not(.is-done) .yf-step__title{color:rgba(28,20,24,.45)}
+.mj .yf-step__lead{color:var(--mj-mute)}
+.mj .yf-step__sum{font:400 12px var(--mj-mono);color:var(--mj-mute)}
+@media (max-width:760px){.mj .yf-co__steps{padding-inline-start:46px}.mj .yf-co__steps::before,.mj .yf-co__steps::after{inset-inline-start:17px}.mj .yf-step__no{inset-inline-start:-46px;inline-size:36px;block-size:36px}}
+
+/* Fields, days and hours */
+.mj .woocommerce form .form-row label,.mj .yf-field__label{font:600 13px/1.3 var(--mj-text)}
+.mj :is(.yf-slot,.yf-day,[class*="yf-dlv-day"],[class*="yf-dlv-slot"]){border-radius:16px;border-color:rgba(28,20,24,.12);background:rgba(255,255,255,.8)}
+.mj :is(.yf-slot.is-on,.yf-day.is-on,[class*="yf-dlv-day"].is-on,[class*="yf-dlv-slot"].is-on,[aria-pressed="true"][class*="yf-dlv"]){background:var(--mj-ink);color:#fff;border-color:var(--mj-ink)}
+.mj .yf-cardw,.mj .yf-cardw__paper{border-radius:22px}
+.mj .yf-cardw__preview,.mj .yf-card-preview{font-family:var(--mj-display);font-weight:300;color:var(--mj-ink)}
+:root[dir="rtl"] .mj :is(.yf-cardw__preview,.yf-card-preview){font-family:var(--mj-ar)}
+.mj .woocommerce-checkout-review-order-table{border-radius:18px;overflow:hidden}
+.mj .woocommerce-checkout-review-order-table .order-total :is(th,td){font:600 1.2rem/1.2 var(--mj-text)}
+.mj #place_order{min-block-size:60px;inline-size:100%;border-radius:40px;background:var(--mj-accent);border-color:var(--mj-accent);font-weight:600;box-shadow:0 18px 40px rgba(227,36,92,.3)}
+.mj #place_order:hover{background:#C8174B;border-color:#C8174B}
+
+/* Thank-you */
+.mj .woocommerce-order{display:grid;gap:24px}
+.mj .woocommerce-thankyou-order-received,.mj .yf-thanks h1{font:800 clamp(2.5rem,1.6rem + 3vw,4.5rem)/.9 var(--mj-display);font-stretch:75%;letter-spacing:-.05em}
+.mj .woocommerce-order-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.mj .woocommerce-order-overview li{margin:0;padding:16px 18px;border:0;border-radius:20px;background:rgba(255,255,255,.8);font:400 11px/1.4 var(--mj-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mj-mute)}
+.mj .woocommerce-order-overview strong{display:block;margin-block-start:6px;font:600 16px/1.3 var(--mj-text);letter-spacing:0;text-transform:none;color:var(--mj-ink)}
 
 /* Account and sign-in */
-.mj .yf-auth__arch{background:var(--mj-sand);border-radius:var(--mj-arch)}
-.mj .yf-auth__drawing,.mj .yf-auth__art .yf-botanical{color:var(--mj-ink);opacity:.7}
-.mj .yf-auth__tag{border-radius:0;background:var(--mj-ivory);font-family:var(--mj-display)}
-.mj .yf-auth__hello,.mj .yf-auth__head h2,.mj .yf-auth h1,.mj .yf-auth h2{font-family:var(--mj-display);font-weight:400}
-.mj .yf-auth__switch,.mj .yf-auth__opt{border-radius:0}
-.mj .yf-auth__opt[aria-selected="true"],.mj .yf-auth__opt.is-on{background:var(--mj-ink);color:var(--mj-ivory)}
-.mj .yf-auth__digit{border-radius:0;font-family:var(--mj-display)}
-.mj .yf-account__menu a{border-radius:0;font-size:15px}
-.mj .yf-account__menu .is-active a,.mj .yf-account__menu a[aria-current]{background:var(--mj-ink);color:var(--mj-ivory)}
-.mj .yf-account h2,.mj .woocommerce-MyAccount-content h2{font:400 var(--mj-h3)/1.15 var(--mj-display)}
-.mj .yf-ordercard,.mj .yf-order-card{border-radius:0;background:var(--mj-ivory);border:1px solid var(--mj-line)}
-.mj .woocommerce-orders-table,.mj .shop_table{border-radius:0}
+.mj .yf-auth__arch{background:radial-gradient(70% 70% at 50% 45%,#fff,var(--mj-blush));border-radius:var(--mj-radius)}
+.mj .yf-auth__drawing,.mj .yf-auth__art .yf-botanical{color:var(--mj-accent);opacity:.6}
+.mj .yf-auth__tag{border-radius:30px;background:rgba(255,255,255,.8);font:400 11px var(--mj-mono);letter-spacing:.06em;text-transform:uppercase}
+.mj :is(.yf-auth__hello,.yf-auth__head h2,.yf-auth h1,.yf-auth h2){font:800 clamp(2rem,1.5rem + 1.6vw,3rem)/.92 var(--mj-display);font-stretch:75%;letter-spacing:-.045em}
+:root[dir="rtl"] .mj :is(.yf-auth__hello,.yf-auth h1,.yf-auth h2){font-weight:700;font-stretch:100%;letter-spacing:0;line-height:1.2}
+.mj .yf-auth__switch{border-radius:40px;padding:5px;background:rgba(255,255,255,.7);border:1px solid #fff}
+.mj .yf-auth__opt{border-radius:30px}
+.mj .yf-auth__opt[aria-selected="true"],.mj .yf-auth__opt.is-on{background:var(--mj-ink);color:#fff}
+.mj .yf-auth__digit{border-radius:14px;font:500 22px var(--mj-mono)}
+.mj .yf-modal__panel,.mj .yf-auth__panel{border-radius:var(--mj-radius)}
+.mj .yf-account__menu{border-radius:var(--mj-radius);background:rgba(255,255,255,.7);padding:8px;border:1px solid #fff}
+.mj .yf-account__menu a{border-radius:16px;font-size:15px}
+.mj .yf-account__menu .is-active a,.mj .yf-account__menu a[aria-current]{background:var(--mj-ink);color:#fff}
+.mj :is(.yf-account h2,.woocommerce-MyAccount-content h2){font:800 var(--mj-h3)/1 var(--mj-display);font-stretch:75%;letter-spacing:-.03em}
+.mj :is(.woocommerce-orders-table,.shop_table){border-radius:18px;overflow:hidden}
+.mj .yf-step[data-yf-step="pay"]{margin-inline-start:58px}
+@media (max-width:760px){
+	.mj .yf-step[data-yf-step="pay"]{margin-inline-start:46px}
+	.mj .yf-co__rail{flex-wrap:nowrap;inline-size:auto;overflow-x:auto;scrollbar-width:none}
+	.mj .yf-co__rail::-webkit-scrollbar{display:none}
+	.mj .yf-co__rail>*{flex:none}
+	.mj.woocommerce-checkout .mj-tabbar{display:none}
+}

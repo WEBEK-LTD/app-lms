@@ -53,7 +53,6 @@ while ( have_posts() ) :
 			</div>
 		<?php endif; ?>
 		<footer class="mj-wrap mj-wrap--narrow mj-story-post__foot">
-			<div class="mj-rule"><?php echo yf_mj_ornament( 'star' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?></div>
 			<?php the_tags( '<p class="mj-story-post__tags">', ' · ', '</p>' ); ?>
 		</footer>
 	</article>

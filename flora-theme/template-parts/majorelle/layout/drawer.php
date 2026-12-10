@@ -38,7 +38,6 @@ $hours = function_exists( 'yf_layout_hours' ) ? yf_layout_hours() : array();
 		</div>
 		<?php if ( $hours ) : ?>
 			<div class="mj-drawer__foot">
-				<?php echo yf_mj_ornament( 'khatam', 'mj-drawer__orn' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
 				<ul class="mj-hours">
 					<?php foreach ( $hours as $l ) : ?>
 						<?php $p = preg_split( '/\s{2,}|\t/u', $l, 2 ); ?>

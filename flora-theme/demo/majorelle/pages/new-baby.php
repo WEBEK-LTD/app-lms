@@ -41,7 +41,7 @@ return array(
 
 		array(
 			'type'    => 'hero',
-			'style'   => 'arch',
+			'style'   => 'stage',
 			'tone'    => 'ivory',
 			'eyebrow' => array( 'en' => 'Occasions — New baby', 'fr' => 'Occasions — Naissance', 'ar' => 'المناسبات — مولود جديد' ),
 			'title'   => array(

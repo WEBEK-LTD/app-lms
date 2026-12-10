@@ -25,7 +25,6 @@ $flip = ! empty( $s['flip'] );
 <div class="mj-wrap mj-split<?php echo $flip ? ' mj-split--flip' : ''; ?><?php echo '' === $img ? ' mj-split--text' : ''; ?>">
 	<?php if ( '' !== $img ) : ?>
 		<figure class="mj-split__media">
-			<?php echo yf_mj_ornament( 'arch', 'mj-split__arch' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
 			<span class="mj-obj mj-split__frame" data-mj-reveal><?php echo $img; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image(). ?></span>
 		</figure>
 	<?php endif; ?>

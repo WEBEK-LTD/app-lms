@@ -73,7 +73,6 @@ endif;
 						<?php endif; ?>
 						<span class="mj-marquee__word"><?php echo esc_html( yf_mj_t( $it['title'] ?? '' ) ); ?></span>
 					</a>
-					<?php echo yf_mj_ornament( 'star', 'mj-marquee__sep' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
 				</li>
 			<?php endforeach; ?>
 		</ul>

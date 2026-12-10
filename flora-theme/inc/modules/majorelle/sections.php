@@ -17,13 +17,13 @@ defined( 'ABSPATH' ) || exit;
  */
 function yf_mj_section_types() {
 	return array(
-		'hero'       => array( __( 'Majorelle hero', 'yalla-flora' ), __( 'Opening of a page: full photograph, split, arch or minimal.', 'yalla-flora' ), 'design', 'eicon-header' ),
+		'hero'       => array( __( 'Majorelle hero', 'yalla-flora' ), __( 'Opening of a page: full photograph, split, stage or minimal.', 'yalla-flora' ), 'design', 'eicon-header' ),
 		'prose'      => array( __( 'Majorelle text', 'yalla-flora' ), __( 'A long text with an optional table of contents.', 'yalla-flora' ), 'article', 'eicon-text' ),
 		'split'      => array( __( 'Majorelle story', 'yalla-flora' ), __( 'Text beside a framed photograph.', 'yalla-flora' ), 'news', 'eicon-image-box' ),
 		'steps'      => array( __( 'Majorelle steps', 'yalla-flora' ), __( 'Numbered steps.', 'yalla-flora' ), 'list', 'eicon-number-field' ),
 		'cards'      => array( __( 'Majorelle cards', 'yalla-flora' ), __( 'Photographs with a title and a line, linked.', 'yalla-flora' ), 'grid', 'eicon-gallery-grid' ),
 		'products'   => array( __( 'Majorelle products', 'yalla-flora' ), __( 'Products in a grid, a rail or an editorial layout.', 'yalla-flora' ), 'store', 'eicon-products' ),
-		'categories' => array( __( 'Majorelle categories', 'yalla-flora' ), __( 'Categories as arched tiles or a rail.', 'yalla-flora' ), 'tag', 'eicon-product-categories' ),
+		'categories' => array( __( 'Majorelle categories', 'yalla-flora' ), __( 'Categories as stage tiles or a rail.', 'yalla-flora' ), 'tag', 'eicon-product-categories' ),
 		'occasions'  => array( __( 'Majorelle occasions', 'yalla-flora' ), __( 'A moving line of occasions with photographs.', 'yalla-flora' ), 'gift', 'eicon-slider-push' ),
 		'quote'      => array( __( 'Majorelle quote', 'yalla-flora' ), __( 'A short quotation beside a photograph.', 'yalla-flora' ), 'quote', 'eicon-blockquote' ),
 		'faq'        => array( __( 'Majorelle questions', 'yalla-flora' ), __( 'Questions and answers (FAQPage schema).', 'yalla-flora' ), 'question', 'eicon-accordion' ),
@@ -36,6 +36,17 @@ function yf_mj_section_types() {
 		'newsletter' => array( __( 'Majorelle letter', 'yalla-flora' ), __( 'The newsletter form.', 'yalla-flora' ), 'mail', 'eicon-email-field' ),
 		'cta'        => array( __( 'Majorelle call to action', 'yalla-flora' ), __( 'A band with a title, a line and buttons.', 'yalla-flora' ), 'send', 'eicon-call-to-action' ),
 		'legal'      => array( __( 'Majorelle legal text', 'yalla-flora' ), __( 'A policy with its table of contents and date.', 'yalla-flora' ), 'shield', 'eicon-document-file' ),
+		// Light Stage (docs/LIGHT-STAGE.md §6): the home page's sections, usable on any page.
+		'stage'      => array( __( 'Stage: hero', 'yalla-flora' ), __( 'The giant word, the bouquet on its turning floor, petals, the round slider and the glass card.', 'yalla-flora' ), 'f-bouquet', 'eicon-slider-3d' ),
+		'bento'      => array( __( 'Stage: categories', 'yalla-flora' ), __( 'Every kind of gift as a lit tile with its real count and lowest price.', 'yalla-flora' ), 'grid', 'eicon-gallery-justified' ),
+		'flash'      => array( __( 'Stage: flash sale', 'yalla-flora' ), __( 'The running flash sale with its countdown; hidden when none runs.', 'yalla-flora' ), 'timer', 'eicon-countdown' ),
+		'ring'       => array( __( 'Stage: the ring', 'yalla-flora' ), __( 'Every product on a turning 3D ring.', 'yalla-flora' ), 'refresh', 'eicon-carousel' ),
+		'ranks'      => array( __( 'Stage: best sellers', 'yalla-flora' ), __( 'The ten most sent, ranked from real orders.', 'yalla-flora' ), 'list', 'eicon-number-field' ),
+		'scene'      => array( __( 'Stage: product scene', 'yalla-flora' ), __( 'One bouquet with its facts drawn around it.', 'yalla-flora' ), 'eye', 'eicon-hotspot' ),
+		'spectrum'   => array( __( 'Stage: shop by colour', 'yalla-flora' ), __( 'One light per product in its real colour.', 'yalla-flora' ), 'f-flower', 'eicon-barcode' ),
+		'catalogue'  => array( __( 'Stage: all products', 'yalla-flora' ), __( 'Every product with filters that work without reloading.', 'yalla-flora' ), 'store', 'eicon-products' ),
+		'addons'     => array( __( 'Stage: gift add-ons', 'yalla-flora' ), __( 'Little extras on a curved shelf, with the free-gift meter.', 'yalla-flora' ), 'gift', 'eicon-cart' ),
+		'panels'     => array( __( 'Stage: occasions', 'yalla-flora' ), __( 'Occasions as tilted panels with their counts.', 'yalla-flora' ), 'calendar', 'eicon-flip-box' ),
 	);
 }
 
@@ -90,9 +101,6 @@ function yf_mj_get_section( array $s, array $ctx = array() ) {
 	$classes = array( 'mj-s', 'mj-s--' . $type );
 	if ( $tone ) {
 		$classes[] = 'mj-tone--' . $tone;
-	}
-	if ( in_array( $tone, array( 'ink', 'majorelle', 'moss' ), true ) ) {
-		$classes[] = 'mj-dark';
 	}
 	if ( 'hero' === $type ) {
 		$classes[] = 'mj-s--hero-' . sanitize_html_class( (string) ( $s['style'] ?? 'full' ) );
@@ -261,7 +269,7 @@ function yf_mj_section_controls( $type ) {
 						'options' => array(
 							'full'    => __( 'Full photograph', 'yalla-flora' ),
 							'split'   => __( 'Split', 'yalla-flora' ),
-							'arch'    => __( 'Arch', 'yalla-flora' ),
+							'stage'   => __( 'Stage', 'yalla-flora' ),
 							'minimal' => __( 'Minimal', 'yalla-flora' ),
 						),
 					)
@@ -498,6 +506,14 @@ function yf_mj_section_controls( $type ) {
  */
 function yf_mj_from_builder( $type, array $s ) {
 	$s['type'] = $type;
+	if ( isset( yf_mj_home_defs()[ $type ] ) && function_exists( 'yf_mj_home_section' ) ) {
+		// Empty texts take the theme's words (with the live numbers).
+		foreach ( yf_mj_home_section( $type ) as $k => $v ) {
+			if ( ! isset( $s[ $k ] ) || '' === trim( (string) yf_mj_t( $s[ $k ] ) ) ) {
+				$s[ $k ] = $v;
+			}
+		}
+	}
 	if ( 'products' === $type && 'cat' === ( $s['source'] ?? '' ) ) {
 		$s['source'] = array( 'cat' => (string) ( $s['source_cat'] ?? '' ) );
 	}

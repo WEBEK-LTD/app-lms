@@ -46,6 +46,9 @@ function yf_mj_active() {
 function yf_mj_body_class( $classes ) {
 	if ( yf_mj_active() ) {
 		$classes[] = 'mj';
+		if ( function_exists( 'yf_layout_header_state' ) && ! empty( yf_layout_header_state()['over'] ) ) {
+			$classes[] = 'mj-over';
+		}
 	}
 	return $classes;
 }
@@ -62,17 +65,22 @@ function yf_mj_header_state( $state ) {
 	if ( ! yf_mj_active() ) {
 		return $state;
 	}
-	$state['over'] = false;
-	if ( is_front_page() ) {
-		$first = yf_mj_page_sections( (int) get_queried_object_id() );
-		$first = $first ? reset( $first ) : null;
-		if ( $first && 'hero' === ( $first['type'] ?? '' ) && in_array( $first['style'] ?? 'full', array( 'full' ), true ) ) {
+	// The glass bar floats over a stage hero; its clock carries the promise.
+	$state['over']    = false;
+	$state['topbar']  = false;
+	$state['promise'] = 'off';
+	if ( is_front_page() && function_exists( 'yf_mj_home_visible' ) ) {
+		$vis = yf_mj_home_visible();
+		if ( $vis && 'stage' === $vis[0] ) {
 			$state['over'] = true;
 		}
-	}
-	if ( 'strip' === ( $state['promise'] ?? '' ) ) {
-		$state['promise'] = 'topbar';
-		$state['topbar']  = (bool) yf_on( 'header.topbar' ) || $state['topbar'];
+	} elseif ( is_singular() ) {
+		$first = yf_mj_page_sections( (int) get_queried_object_id() );
+		$first = $first ? reset( $first ) : null;
+		// Only a full photograph runs under the glass bar; other heroes keep their crumbs clear.
+		if ( $first && ( 'stage' === ( $first['type'] ?? '' ) || ( 'hero' === ( $first['type'] ?? '' ) && 'full' === ( $first['style'] ?? 'full' ) ) ) ) {
+			$state['over'] = true;
+		}
 	}
 	return $state;
 }
@@ -182,26 +190,84 @@ function yf_mj_page_sections( $post_id ) {
 }
 
 /**
- * An inline SVG ornament from the Majorelle set.
+ * The header's same-day clock, from Delivery settings: until when an order
+ * still leaves today. The page may be cached, so the script counts from the
+ * timestamp and turns to "tomorrow" by itself once it passes.
  *
- * @param string $name      khatam | arch | rule | star | stem | dot.
- * @param string $css_class Class.
+ * @return array{on:bool,until:int,cutoff:string,next:bool}
+ */
+function yf_mj_clock() {
+	$out = array(
+		'on'     => false,
+		'until'  => 0,
+		'cutoff' => '',
+		'next'   => false,
+	);
+	if ( ! function_exists( 'yf_delivery_rules' ) || ! function_exists( 'yf_delivery_day' ) ) {
+		return $out;
+	}
+	$r            = yf_delivery_rules();
+	$now          = yf_now();
+	$out['next']  = ! empty( $r['next_day'] );
+	$cut          = (string) $r['cutoff'];
+	$out['cutoff'] = $cut;
+	if ( empty( $r['same_day'] ) || '' === $cut ) {
+		return $out;
+	}
+	$day = yf_delivery_day( $now->format( 'Y-m-d' ), null, $now, false );
+	if ( empty( $day['open'] ) ) {
+		return $out;
+	}
+	$out['on']    = true;
+	$out['until'] = $now->setTime( (int) substr( $cut, 0, 2 ), (int) substr( $cut, 3, 2 ) )->getTimestamp();
+	return $out;
+}
+
+/**
+ * Time left until a timestamp, as "2h 28m" (Western digits, §10).
+ *
+ * @param int $until Unix time.
  * @return string
  */
-function yf_mj_ornament( $name, $css_class = '' ) {
-	$c = 'mj-orn mj-orn--' . $name . ( $css_class ? ' ' . $css_class : '' );
-	switch ( $name ) {
-		case 'khatam': // The eight-pointed star of zellige: two squares, one turned.
-			return '<svg class="' . esc_attr( $c ) . '" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1"><rect x="20" y="20" width="60" height="60"/><rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="12"/><path d="M50 8v12M50 80v12M8 50h12M80 50h12"/></g></svg>';
-		case 'star':
-			return '<svg class="' . esc_attr( $c ) . '" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1" d="M12 2l2.9 5.1L20 4l-3.1 5.1L22 12l-5.1 2.9L20 20l-5.1-3.1L12 22l-2.9-5.1L4 20l3.1-5.1L2 12l5.1-2.9L4 4l5.1 3.1z"/></svg>';
-		case 'rule': // A hairline broken by a small star.
-			return '<svg class="' . esc_attr( $c ) . '" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"><path d="M0 6h108M132 6h108"/><path d="M120 0l3 6-3 6-3-6z"/></g></svg>';
-		case 'arch': // A Moorish horseshoe arch line.
-			return '<svg class="' . esc_attr( $c ) . '" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" d="M8 140V58C8 26 26 6 50 6s42 20 42 52v82"/></svg>';
-		case 'stem':
-			return '<svg class="' . esc_attr( $c ) . '" viewBox="0 0 40 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><path d="M20 118C20 80 18 46 22 6"/><path d="M20 78c-8-2-14-10-14-18 8 1 13 8 14 18zM21 54c7-3 12-10 12-18-7 2-11 9-12 18z"/><circle cx="22" cy="6" r="3"/></g></svg>';
-		default:
-			return '';
-	}
+function yf_mj_clock_left( $until ) {
+	$m = max( 0, (int) floor( ( (int) $until - time() ) / 60 ) );
+	return ( $m >= 60 ? intdiv( $m, 60 ) . 'h ' : '' ) . ( $m % 60 ) . 'm';
 }
+
+/**
+ * The wordmark: the shop's logo image when one is set, else its name set as
+ * the bold / hairline pair ("kech" heavy and condensed, "flora" hairline).
+ *
+ * @param string $context header | footer.
+ * @return string
+ */
+function yf_mj_wordmark( $context = 'header' ) {
+	if ( 'header' === $context && function_exists( 'yf_layout_logo' ) && ( has_custom_logo() || (int) yf_opt( 'header.logo', 0 ) ) ) {
+		return yf_layout_logo( 'header' );
+	}
+	$name = function_exists( 'yf_layout_shop_name' ) ? yf_layout_shop_name() : get_bloginfo( 'name' );
+	$name = trim( (string) $name );
+	$bits = preg_split( '/\s+/u', $name, 2 );
+	$word = '<b>' . esc_html( $bits[0] ) . '</b>' . ( isset( $bits[1] ) ? '<i>' . esc_html( $bits[1] ) . '</i>' : '' );
+	if ( 'header' !== $context ) {
+		return '<span class="mj-word mj-word--' . esc_attr( $context ) . '" lang="' . esc_attr( preg_match( '/\p{Arabic}/u', $name ) ? 'ar' : 'en' ) . '">' . $word . '</span>';
+	}
+	return '<a class="mj-word yf-logo" href="' . esc_url( home_url( '/' ) ) . '" rel="home"><span class="mj-sr">' . esc_html( $name ) . '</span><span aria-hidden="true">' . $word . '</span></a>';
+}
+
+/**
+ * Numbers stay in Western digits in every language (LIGHT-STAGE §10):
+ * prices, counts and countdowns are set in the mono face.
+ *
+ * @param string $formatted Formatted number.
+ * @return string
+ */
+function yf_mj_western_digits( $formatted ) {
+	if ( ! yf_mj_active() ) {
+		return $formatted;
+	}
+	return strtr( (string) $formatted, array( '٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4', '٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9', '٫' => '.', '٬' => ',' ) );
+}
+add_filter( 'number_format_i18n', 'yf_mj_western_digits', 99 );
+add_filter( 'woocommerce_price_format', 'yf_mj_western_digits', 99 );
+add_filter( 'formatted_woocommerce_price', 'yf_mj_western_digits', 99 );

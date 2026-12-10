@@ -1,27 +1,23 @@
 <?php
 /**
- * Majorelle home page: the front page's stored sections; otherwise the
- * theme's own home page (builder content, or the sections stack).
+ * Majorelle home page (docs/LIGHT-STAGE.md §6): the stage sections in the
+ * order of Flora Admin › Pages › Majorelle home (inc/modules/majorelle/home.php).
+ * A home page built in the Yalla Editor or Elementor keeps its own layout.
  *
  * @package YallaFlora
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$mj_front    = 'page' === get_option( 'show_on_front' ) ? (int) get_option( 'page_on_front' ) : 0;
-$mj_sections = $mj_front ? yf_mj_page_sections( $mj_front ) : array();
+$mj_front   = 'page' === get_option( 'show_on_front' ) ? (int) get_option( 'page_on_front' ) : 0;
+$mj_builder = $mj_front && function_exists( 'yf_sections_page_builder' ) ? yf_sections_page_builder( $mj_front ) : '';
 
-if ( ! $mj_sections ) {
+if ( in_array( $mj_builder, array( 'yalla', 'elementor' ), true ) ) {
 	require YF_DIR . 'front-page.php';
 	return;
 }
-foreach ( $mj_sections as $mj_s ) {
-	if ( 'newsletter' === ( $mj_s['type'] ?? '' ) ) {
-		add_filter( 'yf_footer_newsletter', '__return_false' );
-	}
-}
 get_header();
 echo '<div class="mj-home">';
-yf_mj_sections( $mj_sections );
+yf_mj_home();
 echo '</div>';
 get_footer();

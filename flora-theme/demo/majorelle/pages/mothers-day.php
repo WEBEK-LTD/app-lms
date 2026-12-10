@@ -41,7 +41,7 @@ return array(
 
 		array(
 			'type'    => 'hero',
-			'style'   => 'arch',
+			'style'   => 'stage',
 			'tone'    => 'blush',
 			'eyebrow' => array( 'en' => 'Occasions — Mother’s Day', 'fr' => 'Occasions — Fête des Mères', 'ar' => 'المناسبات — عيد الأم' ),
 			'title'   => array(

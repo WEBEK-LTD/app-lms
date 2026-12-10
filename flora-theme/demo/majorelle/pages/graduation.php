@@ -41,7 +41,7 @@ return array(
 
 		array(
 			'type'    => 'hero',
-			'style'   => 'arch',
+			'style'   => 'stage',
 			'tone'    => 'majorelle',
 			'eyebrow' => array( 'en' => 'Occasions — Graduation', 'fr' => 'Occasions — Diplôme', 'ar' => 'المناسبات — التخرج' ),
 			'title'   => array(

@@ -11533,3 +11533,795 @@ msgstr[2] "دقيقتا قراءة"
 msgstr[3] "%d دقائق قراءة"
 msgstr[4] "%d دقيقة قراءة"
 msgstr[5] "%d دقيقة قراءة"
+
+msgid "Cut-out"
+msgstr "صورة مفرغة"
+
+msgid "Own"
+msgstr "خاصتك"
+
+msgid "Photo kept: the ground is not plain white"
+msgstr "أُبقيت الصورة: الخلفية ليست بيضاء صافية"
+
+msgid "Photo kept: the subject fills too much or too little"
+msgstr "أُبقيت الصورة: المنتج يملأ مساحة كبيرة أو صغيرة جدًا"
+
+msgid "Photo kept"
+msgstr "أُبقيت الصورة"
+
+msgid "Regenerate"
+msgstr "إعادة الإنشاء"
+
+msgid "Rebuild cut-outs and colours"
+msgstr "إعادة إنشاء الصور المفرغة والألوان"
+
+msgid "Cut-outs rebuilt: %1$d of %2$d products have one; the others keep their framed photo."
+msgstr "أُعيد إنشاء الصور المفرغة: %1$d من %2$d منتجًا لديه واحدة، والباقي يحتفظ بصورته داخل إطار."
+
+msgid "Upload your own (PNG or WebP with a transparent ground)"
+msgstr "ارفع صورتك (PNG أو WebP بخلفية شفافة)"
+
+msgid "Remove my own cut-out"
+msgstr "إزالة صورتي المفرغة"
+
+msgid "No cut-out: this photograph is shown in a rounded frame."
+msgstr "لا توجد صورة مفرغة: تُعرض هذه الصورة داخل إطار مستدير."
+
+msgid "Cut-outs and colours"
+msgstr "الصور المفرغة والألوان"
+
+msgid "Same-day · %s left"
+msgstr "نفس اليوم · باقي %s"
+
+msgid "Order now for a later day"
+msgstr "اطلب الآن ليوم لاحق"
+
+msgid "Shortcuts"
+msgstr "اختصارات"
+
+msgid "Saved"
+msgstr "المحفوظات"
+
+msgid "The letter"
+msgstr "النشرة"
+
+msgid "New arrivals and occasion reminders, once a month."
+msgstr "الجديد وتذكير بالمناسبات، مرة كل شهر."
+
+msgid "Stage"
+msgstr "منصة"
+
+msgid "Opening of a page: full photograph, split, stage or minimal."
+msgstr "افتتاحية الصفحة: صورة كاملة أو مقسومة أو منصة أو بسيطة."
+
+msgid "Categories as stage tiles or a rail."
+msgstr "الأقسام كبلاطات على المنصة أو كشريط."
+
+msgid "%1$d of %2$d · %3$d more · loads by itself as you scroll"
+msgstr "%1$d من %2$d · %3$d أخرى · تُحمَّل وحدها مع التمرير"
+
+msgid "%cats% collections · %count% gifts"
+msgstr "%cats% مجموعة · %count% هدية"
+
+msgid "%count% gifts, tied by hand. Turn one, read it stem by stem, and send it today."
+msgstr "%count% هدية منسّقة باليد. أدِر واحدة، واقرأها ساقًا ساقًا، وأرسلها اليوم."
+
+msgid "%s is on us with this order."
+msgstr "%s هدية منّا مع هذا الطلب."
+
+msgid "A band with a title, a line and buttons."
+msgstr "شريط بعنوان وسطر وأزرار."
+
+msgid "A category"
+msgstr "قسم"
+
+msgid "A long text with an optional table of contents."
+msgstr "نص طويل مع فهرس اختياري."
+
+msgid "A moving line of occasions with photographs."
+msgstr "شريط متحرك للمناسبات مع الصور."
+
+msgid "A pearl-and-blush stage lit from above. Leave a colour empty for the approved one."
+msgstr "منصة بلون اللؤلؤ والوردي مضاءة من الأعلى. اترك اللون فارغًا لاستخدام اللون المعتمد."
+
+msgid "A policy with its table of contents and date."
+msgstr "سياسة مع فهرسها وتاريخها."
+
+msgid "A short quotation beside a photograph."
+msgstr "اقتباس قصير بجانب صورة."
+
+msgid "A table of prices, times or areas."
+msgstr "جدول أسعار أو مواعيد أو مناطق."
+
+msgid "Add %1$s more and %2$s is on us."
+msgstr "أضف %1$s أخرى ويكون %2$s هدية منّا."
+
+msgid "Add a slide"
+msgstr "إضافة شريحة"
+
+msgid "Add to basket · %s"
+msgstr "أضف إلى السلة · %s"
+
+msgid "Added by itself to any order over %s."
+msgstr "يُضاف تلقائيًا لأي طلب يتجاوز %s."
+
+msgid "Added by itself to your order."
+msgstr "يُضاف تلقائيًا إلى طلبك."
+
+msgid "All %count% gifts. {Every single one.}"
+msgstr "كل الـ%count% هدية. {بلا استثناء.}"
+
+msgid "All products"
+msgstr "كل المنتجات"
+
+msgid "All time"
+msgstr "كل الأوقات"
+
+msgid "Anchor (for links to #anchor)"
+msgstr "مرساة (للروابط إلى #مرساة)"
+
+msgid "Arched tiles"
+msgstr "بلاطات"
+
+msgid "Areas, prices and times from the delivery settings."
+msgstr "المناطق والأسعار والمواعيد من إعدادات التوصيل."
+
+msgid "Arrives"
+msgstr "يصل"
+
+msgid "Badges, the clock, active states, sales. Default #E3245C."
+msgstr "الشارات والساعة والحالات النشطة والتخفيضات. الافتراضي #E3245C."
+
+msgid "Baskets"
+msgstr "سلال"
+
+msgid "Behind the hero and the scenes. Default #FFE3EA."
+msgstr "خلف الواجهة والمشاهد. الافتراضي #FFE3EA."
+
+msgid "Best sellers · 10 gifts"
+msgstr "الأكثر مبيعًا · 10 هدايا"
+
+msgid "Blues"
+msgstr "الأزرق"
+
+msgid "Bone paper"
+msgstr "ورق عاجي"
+
+msgid "Bouquets on the stage"
+msgstr "باقات على المنصة"
+
+msgid "By"
+msgstr "بقلم"
+
+msgid "Cake"
+msgstr "كيك"
+
+msgid "Calm"
+msgstr "هادئ"
+
+msgid "Calm keeps reveals and hovers and drops parallax, flights and the liquid slides. Visitors who ask their device for less motion always get the still version."
+msgstr "الهادئ يُبقي الظهور والتمرير ويُلغي العمق والطيران والانتقال السائل. ويرى الزوار الذين طلبوا حركة أقل من أجهزتهم النسخة الثابتة دائمًا."
+
+msgid "Category slugs, separated by commas"
+msgstr "معرّفات الأقسام مفصولة بفواصل"
+
+msgid "Channels, hours, map and the contact form."
+msgstr "قنوات التواصل والمواعيد والخريطة ونموذج التواصل."
+
+msgid "Colours read from the photo"
+msgstr "ألوان مقروءة من الصورة"
+
+msgid "Deep ink"
+msgstr "حبر داكن"
+
+msgid "Default"
+msgstr "افتراضي"
+
+msgid "Default #FBF7F3 (pearl)."
+msgstr "الافتراضي #FBF7F3 (لؤلؤي)."
+
+msgid "Drag"
+msgstr "اسحب"
+
+msgid "Drag to turn"
+msgstr "اسحب للتدوير"
+
+msgid "Each light is one bouquet, its colour read from its own photo. Move the lens: it magnifies and names the colour. Tap to see those bouquets."
+msgstr "كل ضوء باقة، ولونه مقروء من صورتها. حرّك العدسة لتكبّر اللون وتسمّيه، واضغط لترى تلك الباقات."
+
+msgid "Editorial"
+msgstr "تحريري"
+
+msgid "Empty: the best seller of the week."
+msgstr "فارغ: الأكثر مبيعًا هذا الأسبوع."
+
+msgid "Empty: your featured products (else the best sellers)."
+msgstr "فارغ: منتجاتك المميزة (وإلا فالأكثر مبيعًا)."
+
+msgid "Ends %s"
+msgstr "ينتهي %s"
+
+msgid "Every bouquet stands on a turning ring. Drag to spin it, tap one to bring it forward: its price and stems lift into view."
+msgstr "كل باقة واقفة على حلقة تدور. اسحب لتدويرها، واضغط على واحدة لتتقدّم ويظهر سعرها وعدد سيقانها."
+
+msgid "Every detail, {measured.}"
+msgstr "كل تفصيلة، {محسوبة.}"
+
+msgid "Every kind of gift as a lit tile with its real count and lowest price, then a moving line of the others."
+msgstr "كل نوع هدية في بلاطة مضيئة بعددها الحقيقي وأقل سعر، ثم شريط متحرك للباقي."
+
+msgid "Every kind of gift as a lit tile with its real count and lowest price."
+msgstr "كل نوع هدية في بلاطة مضيئة بعددها الحقيقي وأقل سعر."
+
+msgid "Every kind of gift, {one tap away.}"
+msgstr "كل أنواع الهدايا، {بلمسة واحدة.}"
+
+msgid "Every product on a turning 3D ring."
+msgstr "كل المنتجات على حلقة ثلاثية الأبعاد تدور."
+
+msgid "Every product with filters that work without reloading."
+msgstr "كل المنتجات مع فلاتر تعمل دون إعادة تحميل."
+
+msgid "Every product. Use the arrow keys to turn."
+msgstr "كل المنتجات. استخدم مفاتيح الأسهم للتدوير."
+
+msgid "Flowers"
+msgstr "زهور"
+
+msgid "Full photograph"
+msgstr "صورة كاملة"
+
+msgid "Giant word (optional)"
+msgstr "الكلمة العملاقة (اختياري)"
+
+msgid "Gift add-ons"
+msgstr "إضافات الهدايا"
+
+msgid "Gift add-ons category"
+msgstr "قسم إضافات الهدايا"
+
+msgid "Gift add-ons · %addons%"
+msgstr "إضافات الهدايا · %addons%"
+
+msgid "Glass blur"
+msgstr "ضبابية الزجاج"
+
+msgid "Glow"
+msgstr "التوهّج"
+
+msgid "Greens"
+msgstr "الأخضر"
+
+msgid "Hand-tied every morning, {delivered by hand.}"
+msgstr "تُنسَّق كل صباح، {وتُسلَّم يدًا بيد.}"
+
+msgid "Hero slides"
+msgstr "شرائح الواجهة"
+
+msgid "Hero stage"
+msgstr "منصة الواجهة"
+
+msgid "Home page products"
+msgstr "منتجات الصفحة الرئيسية"
+
+msgid "Icon (Material Symbols name)"
+msgstr "الأيقونة (اسم Material Symbols)"
+
+msgid "Index list (photo follows the pointer)"
+msgstr "قائمة فهرس (الصورة تتبع المؤشر)"
+
+msgid "Items"
+msgstr "العناصر"
+
+msgid "Ivory"
+msgstr "عاجي"
+
+msgid "Kicker"
+msgstr "عنوان صغير"
+
+msgid "Last updated (YYYY-MM-DD)"
+msgstr "آخر تحديث (YYYY-MM-DD)"
+
+msgid "Leave a field empty for the theme’s words. Put the second line in {braces}: it is set in the hairline weight. %count% is the number of products, %cats% of collections, %addons% of add-ons."
+msgstr "اترك الحقل فارغًا لاستخدام كلمات القالب. ضع السطر الثاني بين {قوسين}: يُكتب بالوزن الرفيع. %count% عدد المنتجات، و%cats% عدد المجموعات، و%addons% عدد الإضافات."
+
+msgid "Ledger"
+msgstr "سجل"
+
+msgid "Lilies"
+msgstr "زنابق"
+
+msgid "List (photo follows the pointer)"
+msgstr "قائمة (الصورة تتبع المؤشر)"
+
+msgid "Little extras on a curved shelf, with the free-gift meter."
+msgstr "إضافات صغيرة على رف مقوّس، مع مؤشر الهدية المجانية."
+
+msgid "Majorelle"
+msgstr "ماجوريل"
+
+msgid "Majorelle blue"
+msgstr "أزرق ماجوريل"
+
+msgid "Majorelle call to action"
+msgstr "ماجوريل دعوة للتصرف"
+
+msgid "Majorelle cards"
+msgstr "ماجوريل بطاقات"
+
+msgid "Majorelle categories"
+msgstr "ماجوريل الأقسام"
+
+msgid "Majorelle contact"
+msgstr "ماجوريل التواصل"
+
+msgid "Majorelle delivery areas"
+msgstr "ماجوريل مناطق التوصيل"
+
+msgid "Majorelle demo — every product and photograph"
+msgstr "عرض ماجوريل — كل المنتجات والصور"
+
+msgid "Majorelle demo — everything (every product, every page)"
+msgstr "عرض ماجوريل — كل شيء (كل منتج وكل صفحة)"
+
+msgid "Majorelle demo — pages, journal, menus and settings"
+msgstr "عرض ماجوريل — الصفحات والمدونة والقوائم والإعدادات"
+
+msgid "Majorelle gallery"
+msgstr "ماجوريل المعرض"
+
+msgid "Majorelle hero"
+msgstr "ماجوريل الواجهة"
+
+msgid "Majorelle home"
+msgstr "رئيسية ماجوريل"
+
+msgid "Majorelle home page"
+msgstr "الصفحة الرئيسية لماجوريل"
+
+msgid "Majorelle is not your template now (Design › Template): this order is kept for when it is."
+msgstr "ماجوريل ليس قالبك الحالي (التصميم › القالب): يُحفظ هذا الترتيب لحين اختياره."
+
+msgid "Majorelle journal"
+msgstr "ماجوريل المدونة"
+
+msgid "Majorelle legal text"
+msgstr "ماجوريل نص قانوني"
+
+msgid "Majorelle letter"
+msgstr "ماجوريل النشرة"
+
+msgid "Majorelle occasions"
+msgstr "ماجوريل المناسبات"
+
+msgid "Majorelle products"
+msgstr "ماجوريل المنتجات"
+
+msgid "Majorelle promises"
+msgstr "ماجوريل الوعود"
+
+msgid "Majorelle questions"
+msgstr "ماجوريل الأسئلة"
+
+msgid "Majorelle quote"
+msgstr "ماجوريل اقتباس"
+
+msgid "Majorelle steps"
+msgstr "ماجوريل الخطوات"
+
+msgid "Majorelle story"
+msgstr "ماجوريل الحكاية"
+
+msgid "Majorelle table"
+msgstr "ماجوريل جدول"
+
+msgid "Majorelle text"
+msgstr "ماجوريل نص"
+
+msgid "Majorelle texts"
+msgstr "نصوص ماجوريل"
+
+msgid "Make it {a little sweeter.}"
+msgstr "اجعلها {أحلى قليلًا.}"
+
+msgid "Min"
+msgstr "دقيقة"
+
+msgid "More collections"
+msgstr "مجموعات أخرى"
+
+msgid "Mosaic"
+msgstr "فسيفساء"
+
+msgid "Motion"
+msgstr "الحركة"
+
+msgid "Moving line"
+msgstr "شريط متحرك"
+
+msgid "Neutrals"
+msgstr "المحايد"
+
+msgid "Note under the table"
+msgstr "ملاحظة تحت الجدول"
+
+msgid "Nothing matches these filters. Try fewer."
+msgstr "لا شيء يطابق هذه الفلاتر. جرّب عددًا أقل."
+
+msgid "Number %d"
+msgstr "رقم %d"
+
+msgid "Numbered steps."
+msgstr "خطوات مرقّمة."
+
+msgid "Occasions as tilted panels with their counts."
+msgstr "المناسبات كألواح مائلة مع أعدادها."
+
+msgid "Off: the device’s own fonts, nothing to download."
+msgstr "متوقف: خطوط الجهاز نفسه، دون تنزيل."
+
+msgid "Offer of the week"
+msgstr "عرض الأسبوع"
+
+msgid "On the product page the bouquet sits in a scene of its own. Its facts orbit around it and draw themselves in as you scroll."
+msgstr "في صفحة المنتج تقف الباقة في مشهد خاص بها، وتدور بياناتها حولها وتُرسم مع التمرير."
+
+msgid "One bouquet in a scene of its own with its facts drawn around it."
+msgstr "باقة في مشهد خاص بها وبياناتها مرسومة حولها."
+
+msgid "One bouquet with its facts drawn around it."
+msgstr "باقة وبياناتها مرسومة حولها."
+
+msgid "One light per product in its real colour."
+msgstr "ضوء لكل منتج بلونه الحقيقي."
+
+msgid "One light per product in the colour read from its photo."
+msgstr "ضوء لكل منتج باللون المقروء من صورته."
+
+msgid "Oranges"
+msgstr "البرتقالي"
+
+msgid "Orchids"
+msgstr "أوركيد"
+
+msgid "Page background"
+msgstr "خلفية الصفحة"
+
+msgid "Peonies"
+msgstr "فاوانيا"
+
+msgid "Per stem"
+msgstr "للساق"
+
+msgid "Period"
+msgstr "الفترة"
+
+msgid "Photograph on the other side"
+msgstr "الصورة في الجهة الأخرى"
+
+msgid "Photographs in a mosaic or a rail."
+msgstr "صور في فسيفساء أو شريط."
+
+msgid "Photographs with a title and a line, linked."
+msgstr "صور بعنوان وسطر مع رابط."
+
+msgid "Pinks"
+msgstr "الوردي"
+
+msgid "Plants"
+msgstr "نباتات"
+
+msgid "Price, high to low"
+msgstr "السعر من الأعلى"
+
+msgid "Price, low to high"
+msgstr "السعر من الأقل"
+
+msgid "Prices drop by themselves when the sale starts and go back when it ends."
+msgstr "تنخفض الأسعار وحدها عند بدء العرض وتعود عند انتهائه."
+
+msgid "Product"
+msgstr "المنتج"
+
+msgid "Product of the scene"
+msgstr "منتج المشهد"
+
+msgid "Product scene"
+msgstr "مشهد المنتج"
+
+msgid "Products in a grid, a rail or an editorial layout."
+msgstr "منتجات في شبكة أو شريط أو تخطيط تحريري."
+
+msgid "Progress to the free gift"
+msgstr "التقدّم نحو الهدية المجانية"
+
+msgid "Purples"
+msgstr "البنفسجي"
+
+msgid "Put one word in {braces} for italics."
+msgstr "ضع كلمة بين {قوسين} لتُكتب بالوزن الرفيع."
+
+msgid "Questions and answers (FAQPage schema)."
+msgstr "أسئلة وأجوبة (مخطط FAQPage)."
+
+msgid "Quick add · with a little extra"
+msgstr "إضافة سريعة · مع إضافة صغيرة"
+
+msgid "Quotation"
+msgstr "اقتباس"
+
+msgid "Rail"
+msgstr "شريط"
+
+msgid "Reds"
+msgstr "الأحمر"
+
+msgid "Rose accent"
+msgstr "اللون الوردي المميز"
+
+msgid "Roses"
+msgstr "ورود"
+
+msgid "Rows (one per line, cells separated by |; the first line is the header)"
+msgstr "الصفوف (صف في كل سطر، والخلايا مفصولة بـ |؛ السطر الأول هو الرأس)"
+
+msgid "Same-day"
+msgstr "نفس اليوم"
+
+msgid "Same-day available on %1$d · order before %2$s"
+msgstr "التوصيل في نفس اليوم متاح لـ%1$d · اطلب قبل %2$s"
+
+msgid "Scroll"
+msgstr "مرّر"
+
+msgid "Sec"
+msgstr "ثانية"
+
+msgid "See the whole shop"
+msgstr "شاهد المتجر كله"
+
+msgid "Send it {for a reason.}"
+msgstr "أرسلها {لمناسبة.}"
+
+msgid "Settings, delivery zones and the Majorelle template"
+msgstr "الإعدادات ومناطق التوصيل وقالب ماجوريل"
+
+msgid "Shop by colour"
+msgstr "تسوّق باللون"
+
+msgid "Shop by colour, {lit from within.}"
+msgstr "تسوّق باللون، {مضاء من الداخل.}"
+
+msgid "Short facts: delivery, card, freshness."
+msgstr "معلومات قصيرة: التوصيل والبطاقة والنضارة."
+
+msgid "Show more gifts"
+msgstr "عرض هدايا أكثر"
+
+msgid "Showing %1$s of %2$s"
+msgstr "يُعرض %1$s من %2$s"
+
+msgid "Slideshow photographs"
+msgstr "صور العرض"
+
+msgid "Small extras that ride along with any bouquet, in the same delivery. One tap and they fly into the basket."
+msgstr "إضافات صغيرة ترافق أي باقة في نفس التوصيل. لمسة واحدة وتطير إلى السلة."
+
+msgid "Sorry, you are not allowed to do that."
+msgstr "عذرًا، لا يُسمح لك بذلك."
+
+msgid "Sort · %s"
+msgstr "الترتيب · %s"
+
+msgid "Split"
+msgstr "مقسوم"
+
+msgid "Stage: all products"
+msgstr "المنصة: كل المنتجات"
+
+msgid "Stage: best sellers"
+msgstr "المنصة: الأكثر مبيعًا"
+
+msgid "Stage: categories"
+msgstr "المنصة: الأقسام"
+
+msgid "Stage: flash sale"
+msgstr "المنصة: التخفيض السريع"
+
+msgid "Stage: gift add-ons"
+msgstr "المنصة: إضافات الهدايا"
+
+msgid "Stage: hero"
+msgstr "المنصة: الواجهة"
+
+msgid "Stage: occasions"
+msgstr "المنصة: المناسبات"
+
+msgid "Stage: product scene"
+msgstr "المنصة: مشهد المنتج"
+
+msgid "Stage: shop by colour"
+msgstr "المنصة: التسوّق باللون"
+
+msgid "Stage: the ring"
+msgstr "المنصة: الحلقة"
+
+msgid "Stems"
+msgstr "السيقان"
+
+msgid "Sticky narrative"
+msgstr "سرد مثبّت"
+
+msgid "Sweet"
+msgstr "حلويات"
+
+msgid "Swipe the deck"
+msgstr "اسحب البطاقات"
+
+msgid "Table of contents"
+msgstr "الفهرس"
+
+msgid "Teddy"
+msgstr "دبدوب"
+
+msgid "Text beside a framed photograph."
+msgstr "نص بجانب صورة في إطار."
+
+msgid "The full shop"
+msgstr "المتجر كاملًا"
+
+msgid "The giant word, the bouquet on its turning floor, petals, the round slider and the glass card."
+msgstr "الكلمة العملاقة والباقة على أرضيتها الدوّارة والبتلات والسلايدر الدائري والبطاقة الزجاجية."
+
+msgid "The home page of the Majorelle template, between the glass header and the footer. Drag to change the order (or use the arrows), switch off what you don’t want. The words of each section are in “Majorelle texts”."
+msgstr "الصفحة الرئيسية لقالب ماجوريل بين الشريط الزجاجي والتذييل. اسحب لتغيير الترتيب (أو استخدم الأسهم)، وأوقف ما لا تريده. نصوص كل قسم في «نصوص ماجوريل»."
+
+msgid "The latest posts."
+msgstr "أحدث المقالات."
+
+msgid "The newsletter form."
+msgstr "نموذج النشرة البريدية."
+
+msgid "The ring"
+msgstr "الحلقة"
+
+msgid "The running flash sale of Marketing with its countdown and a deck of its products; hidden when none runs."
+msgstr "التخفيض السريع الجاري من التسويق مع عدّاده وبطاقات منتجاته؛ يختفي إن لم يوجد."
+
+msgid "The running flash sale with its countdown; hidden when none runs."
+msgstr "التخفيض السريع الجاري مع عدّاده؛ يختفي إن لم يوجد."
+
+msgid "The stage"
+msgstr "المنصة"
+
+msgid "The story, promises, questions and journal of your home page."
+msgstr "الحكاية والوعود والأسئلة والمدونة في صفحتك الرئيسية."
+
+msgid "The template’s fonts"
+msgstr "خطوط القالب"
+
+msgid "The ten most sent, ranked from real orders."
+msgstr "العشرة الأكثر إرسالًا، مرتّبة من الطلبات الحقيقية."
+
+msgid "The ten most sent, ranked from real orders: this week, this month, all time."
+msgstr "العشرة الأكثر إرسالًا من الطلبات الحقيقية: هذا الأسبوع وهذا الشهر وكل الأوقات."
+
+msgid "The ten most sent, {this week.}"
+msgstr "العشرة الأكثر إرسالًا، {هذا الأسبوع.}"
+
+msgid "The whole shop, {on one stage.}"
+msgstr "المتجر كله، {على منصة واحدة.}"
+
+msgid "This month"
+msgstr "هذا الشهر"
+
+msgid "This page’s own sections"
+msgstr "أقسام الصفحة نفسها"
+
+msgid "Tulips"
+msgstr "توليب"
+
+msgid "Whites"
+msgstr "الأبيض"
+
+msgid "Yellows"
+msgstr "الأصفر"
+
+msgid "carousel"
+msgstr "عرض دوّار"
+
+msgid "deck"
+msgstr "مجموعة بطاقات"
+
+msgid "demo/majorelle/pages/%s.php has no English title: skipped."
+msgstr "الملف demo/majorelle/pages/%s.php بلا عنوان إنجليزي: تم تخطيه."
+
+msgid "down %d places"
+msgstr "تراجع %d مراكز"
+
+msgid "slide"
+msgstr "شريحة"
+
+msgid "up %d places"
+msgstr "تقدّم %d مراكز"
+
+msgid "— Choose a product —"
+msgstr "— اختر منتجًا —"
+
+msgid "%1$d stem · %2$s / stem"
+msgid_plural "%1$d stems · %2$s / stem"
+msgstr[0] "%1$d ساق · %2$s للساق"
+msgstr[1] "ساق واحدة · %2$s للساق"
+msgstr[2] "ساقان · %2$s للساق"
+msgstr[3] "%1$d سيقان · %2$s للساق"
+msgstr[4] "%1$d ساقًا · %2$s للساق"
+msgstr[5] "%1$d ساق · %2$s للساق"
+
+msgid "%1$s · %2$d bouquet"
+msgid_plural "%1$s · %2$d bouquets"
+msgstr[0] "%1$s · %2$d باقة"
+msgstr[1] "%1$s · باقة واحدة"
+msgstr[2] "%1$s · باقتان"
+msgstr[3] "%1$s · %2$d باقات"
+msgstr[4] "%1$s · %2$d باقة"
+msgstr[5] "%1$s · %2$d باقة"
+
+msgid "%d gift"
+msgid_plural "%d gifts"
+msgstr[0] "%d هدية"
+msgstr[1] "هدية واحدة"
+msgstr[2] "هديتان"
+msgstr[3] "%d هدايا"
+msgstr[4] "%d هدية"
+msgstr[5] "%d هدية"
+
+msgid "%d stem"
+msgid_plural "%d stems"
+msgstr[0] "%d ساق"
+msgstr[1] "ساق واحدة"
+msgstr[2] "ساقان"
+msgstr[3] "%d سيقان"
+msgstr[4] "%d ساقًا"
+msgstr[5] "%d ساق"
+
+msgid "%s gift"
+msgid_plural "%s gifts"
+msgstr[0] "%s هدية"
+msgstr[1] "هدية واحدة"
+msgstr[2] "هديتان"
+msgstr[3] "%s هدايا"
+msgstr[4] "%s هدية"
+msgstr[5] "%s هدية"
+
+msgid "+ hour"
+msgstr "+ الساعة"
+
+msgid "Any slot"
+msgstr "أي موعد"
+
+msgid "Any time"
+msgstr "أي وقت"
+
+msgid "Before %s"
+msgstr "قبل %s"
+
+msgid "Hour"
+msgstr "الساعة"
+
+msgid "Photograph %1$d of %2$d, full screen"
+msgstr "الصورة %1$d من %2$d، ملء الشاشة"
+
+msgid "Search %d gifts"
+msgstr "ابحث في %d هدية"
+
+msgid "Sign in with WhatsApp"
+msgstr "الدخول عبر واتساب"
+
+msgid "Today before %s"
+msgstr "اليوم قبل %s"
+
+msgid "or as a guest"
+msgstr "أو كضيف"
+
+msgid "or with email"
+msgstr "أو بالبريد الإلكتروني"

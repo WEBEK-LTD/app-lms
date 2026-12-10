@@ -29,7 +29,9 @@ function yf_mj_t( $v ) {
  * @return string
  */
 function yf_mj_title( $v, $cls = 'mj-em' ) {
-	return yf_accent( yf_mj_t( $v ), $cls );
+	// Punctuation right after the hairline part stays with it ("{send}?" → "{send?}").
+	$t = preg_replace( '/\}([.,!?؟…:;]+)/u', '$1}', yf_mj_t( $v ) );
+	return yf_accent( $t, $cls );
 }
 
 /**
@@ -377,6 +379,14 @@ function yf_mj_term_cover( $t ) {
  */
 function yf_mj_img( $ref, $size = 'large', array $attr = array() ) {
 	$id = yf_mj_image_id( $ref );
+	// A photograph with a cut-out stands on the stage as the cut-out (§4),
+	// unless the caller asks for the photograph itself ('photo' => true).
+	$cut = $id && empty( $attr['photo'] ) && function_exists( 'yf_img_cutout' ) ? yf_img_cutout( $id ) : null;
+	unset( $attr['photo'] );
+	if ( $cut ) {
+		$k = min( 1, 360 / max( 1, $cut['w'], $cut['h'] ) );
+		return '<img class="mj-cut ' . esc_attr( (string) ( $attr['class'] ?? '' ) ) . '" src="' . esc_url( $cut['url'] ) . '" srcset="' . esc_url( $cut['url_sm'] ) . ' ' . (int) round( $cut['w'] * $k ) . 'w, ' . esc_url( $cut['url'] ) . ' ' . (int) $cut['w'] . 'w" sizes="' . esc_attr( (string) ( $attr['sizes'] ?? '(min-width: 900px) 40vw, 90vw' ) ) . '" width="' . (int) $cut['w'] . '" height="' . (int) $cut['h'] . '" alt="' . esc_attr( (string) ( $attr['alt'] ?? '' ) ) . '" loading="' . esc_attr( (string) ( $attr['loading'] ?? 'lazy' ) ) . '"' . ( ! empty( $attr['fetchpriority'] ) ? ' fetchpriority="' . esc_attr( (string) $attr['fetchpriority'] ) . '"' : '' ) . ' decoding="async">';
+	}
 	if ( $id ) {
 		if ( '' === (string) get_post_meta( $id, '_yf_mj_tone', true ) ) {
 			yf_mj_image_tone( $id );
@@ -520,5 +530,5 @@ function yf_mj_icon( $name, $size = 24 ) {
 	$name = (string) $name;
 	$key  = isset( $map[ $name ] ) ? $map[ $name ] : str_replace( '_', '-', $name );
 	$svg  = yf_icon( $key, $size, 'mj-ic' );
-	return '' !== $svg ? $svg : yf_mj_ornament( 'star', 'mj-ic' );
+	return $svg;
 }
