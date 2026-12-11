@@ -109,22 +109,23 @@ function yf_hb_index_query( $q ) {
 add_action( 'woocommerce_product_query', 'yf_hb_index_query', 30 );
 
 /**
- * The shop view: plates | index, from ?view=, then the visitor's cookie
- * (set by the view switch), then the setting.
+ * The shop view: index | panes ("plates", its earlier name, reads as
+ * panes), from ?view=, then the visitor's cookie (set by the view switch),
+ * then the setting.
  *
  * @return string
  */
 function yf_hb_view() {
 	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- a display preference.
-	if ( isset( $_GET['view'] ) && in_array( $_GET['view'], array( 'plates', 'index' ), true ) ) {
-		return sanitize_key( wp_unslash( $_GET['view'] ) );
+	if ( isset( $_GET['view'] ) && in_array( $_GET['view'], array( 'panes', 'plates', 'index' ), true ) ) {
+		return 'index' === $_GET['view'] ? 'index' : 'panes';
 	}
 	// phpcs:enable
-	if ( isset( $_COOKIE['hb_view'] ) && in_array( $_COOKIE['hb_view'], array( 'plates', 'index' ), true ) ) {
-		return sanitize_key( wp_unslash( $_COOKIE['hb_view'] ) );
+	if ( isset( $_COOKIE['hb_view'] ) && in_array( $_COOKIE['hb_view'], array( 'panes', 'plates', 'index' ), true ) ) {
+		return 'index' === $_COOKIE['hb_view'] ? 'index' : 'panes';
 	}
-	$v = (string) yf_opt( 'herbier.view', 'plates' );
-	return 'index' === $v ? 'index' : 'plates';
+	$v = (string) yf_opt( 'herbier.view', 'index' );
+	return 'index' === $v ? 'index' : 'panes';
 }
 
 /**

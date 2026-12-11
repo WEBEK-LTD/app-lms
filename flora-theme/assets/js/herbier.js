@@ -66,10 +66,74 @@
 			});
 			// Time of day follows the shop's clock (when the owner leaves it on auto).
 			if (C.tod === 'auto' && ss === '00') { setTod(local.getUTCHours()); }
+			if (ss === '00' || !sunDone) { sun(now); sunDone = true; }
 		}
+		var sunDone = false;
 		tick();
 		setInterval(tick, 1000);
 	}
+
+	/* ── The sun: its place on the header's arc and in the sky ─────── */
+	function sun(now) {
+		var S = C.sun || {};
+		var rise = parseInt(S.rise, 10) || 0;
+		var set = parseInt(S.set, 10) || 0;
+		if (!rise || !set) { return; }
+		var f = (now - rise) / Math.max(1, set - rise);
+		var up = f >= 0 && f <= 1;
+		var g = Math.max(0, Math.min(1, f));
+		var a = Math.PI * g;
+		var W = C.sunWords || {};
+		var phase = f < 0 ? 'before' : f > 1 ? 'after' : f < 0.1 ? 'rise' : f < 0.35 ? 'morning' : f < 0.65 ? 'high' : f < 0.9 ? 'afternoon' : 'low';
+		$$('[data-hb-sun-dot]').forEach(function (c) {
+			c.setAttribute('cx', (37 - 33 * Math.cos(a)).toFixed(2));
+			c.setAttribute('cy', (34 - 33 * Math.sin(a)).toFixed(2));
+			c.classList.toggle('is-down', !up);
+		});
+		$$('[data-hb-sun-trail]').forEach(function (p) { p.setAttribute('stroke-dasharray', (g * 100).toFixed(1) + ' 100'); });
+		$$('[data-hb-sun-words]').forEach(function (el) { if (W[phase] && el.textContent !== W[phase]) { el.textContent = W[phase]; } });
+		var sky = $('[data-hb-sun]');
+		if (sky) {
+			var x = up ? 8 + 84 * g : 78;
+			var y = up ? 330 - 230 * Math.sin(a) : 120;
+			if (C.rtl) { x = 100 - x; }
+			sky.style.setProperty('--hb-sun-x', x.toFixed(2) + '%');
+			sky.style.setProperty('--hb-sun-y', Math.round(y) + 'px');
+		}
+	}
+
+	/* ── Header: glass after 40 px of scroll ──────────────────────── */
+	function header() {
+		var h = $('[data-hb-header]');
+		if (!h) { return; }
+		var raf = 0;
+		function upd() {
+			raf = 0;
+			h.classList.toggle('is-glass', w.scrollY > 40);
+		}
+		on(w, 'scroll', function () { if (!raf) { raf = w.requestAnimationFrame(upd); } }, { passive: true });
+		upd();
+		// The language pill closes when the pointer goes elsewhere, or on Escape.
+		var lang = $('[data-hb-lang]');
+		if (lang) {
+			on(d, 'click', function (e) { if (lang.open && !lang.contains(e.target)) { lang.open = false; } });
+			on(d, 'keydown', function (e) { if (e.key === 'Escape' && lang.open) { lang.open = false; lang.querySelector('summary').focus(); } });
+		}
+	}
+
+	/* ── The bag bumps when something is added ────────────────────── */
+	function bag() {
+		function bump() {
+			$$('[data-hb-bag]').forEach(function (b) {
+				b.classList.toggle('is-bump', false);
+				void b.offsetWidth;
+				b.classList.toggle('is-bump', true);
+			});
+		}
+		if (w.jQuery) { w.jQuery(d.body).on('added_to_cart', bump); }
+		on(d, 'yf:added', bump);
+	}
+
 	function setTod(h) {
 		var t = h >= 5 && h < 8 ? 'dawn' : h >= 8 && h < 17 ? 'day' : h >= 17 && h < 20 ? 'dusk' : 'night';
 		try { if (localStorage.getItem('hbTod')) { return; } } catch (e) {}
@@ -493,6 +557,8 @@
 	}
 
 	ready(function () {
+		header();
+		bag();
 		clocks();
 		todSwitch();
 		nav();

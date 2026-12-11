@@ -56,7 +56,7 @@ html[dir="rtl"] .hb .yf-mk-addons__h{font-weight:300!important}
 .hb .yf-mk-ticket::before,.hb .yf-mk-ticket::after{display:none!important}
 .hb .yf-mk-ticket__big{font-family:var(--hb-serif)!important;font-style:normal!important}
 .hb .yf-mk-ticket__code{border-radius:0!important;font-family:var(--hb-mono)!important;background:var(--hb-fg)!important;color:var(--hb-bg)!important;border:0!important}
-.hb .yf-btn{border-radius:0!important}
+.hb .yf-btn{border-radius:var(--hb-r-pill)!important}
 .hb .yf-btn--link{font-family:var(--hb-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
 
 /* Progress towards a goal (free delivery, free gift) */
