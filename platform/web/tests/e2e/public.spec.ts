@@ -14,6 +14,7 @@ const PAGES: { path: string; heading: RegExp; footer: boolean }[] = [
   { path: "/solutions/fitness", heading: /Your classes, booked from your members. phones/, footer: true },
   { path: "/docs/fitness", heading: /Gyms and studios: timetable, classes and memberships/, footer: true },
   { path: "/solutions/real-estate", heading: /Your listings, with search, favorites and messages/, footer: true },
+  { path: "/solutions/car-showroom", heading: /Your showroom, open on every customer.s phone/, footer: true },
   { path: "/features", heading: /Everything your app needs, built in/, footer: true },
   { path: "/integrations", heading: /Your content, from wherever it lives/, footer: true },
   { path: "/how-it-works", heading: /From sign-up to the app stores in five steps/, footer: true },
@@ -446,6 +447,21 @@ test("130.49 a Studio kind's solution page shows its demo as it is now, in its t
   await page.goto("/ar/solutions/school");
   await expect(page.locator('#looks [data-studio-looks="school"] figcaption').first()).toHaveText("الشكل A · فاتح");
   for (const screen of ["delivery-send", "school-today", "school-homework"]) await expect(page.locator(`main img[src*="${screen}.png"]`)).toHaveCount(0);
+});
+
+test("260.8 the car showroom's page shows the app's own screens, its photos and its three templates, in each language", async ({ page }) => {
+  await page.goto("/solutions/car-showroom");
+  for (const screen of ["showroom-diwan-home", "showroom-cars", "showroom-car", "showroom-rent"]) await expect(page.locator(`main img[src*="${screen}.webp"]`).first()).toBeVisible();
+  const templates = page.locator("#templates");
+  await expect(templates.getByRole("heading", { level: 3 })).toHaveText(["Diwan", "Mizan", "Layan"]);
+  for (const screen of ["showroom-diwan-home", "showroom-mizan-home", "showroom-layan-home"]) await expect(templates.locator(`img[src*="${screen}.webp"]`)).toHaveCount(1);
+  await expect(page.locator('main img[src*="showroom-photos"]')).toHaveCount(3);
+  await expect(page.locator('main a[href*="/demo/studio#"]')).toHaveCount(0);
+  await page.goto("/ar/solutions/car-showroom");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("معرضك مفتوح على هاتف كل عميل");
+  await expect(page.locator("#templates").getByRole("heading", { level: 3 })).toHaveText(["ديوان", "ميزان", "ليان"]);
+  await page.goto("/tr/solutions/car-showroom");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Galeriniz, her müşterinin telefonunda açık");
 });
 
 test("103R pricing keeps the regular plans and Studio's own plans apart, with the differences", async ({ page }) => {

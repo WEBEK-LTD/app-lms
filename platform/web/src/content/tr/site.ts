@@ -67,6 +67,11 @@ export const TR_SITE: SiteContentTranslation = {
     title: "Birçok öğretmen, tek akademi uygulaması",
     intro: "Her öğretmen sayfası, kursları ve öğrencileriyle; öğretmenler kursları uygulamada oluşturur ve siz incelersiniz, paylar ve hesap dökümleriyle, hepsi Yallapp Studio'dan.",
   },
+  "solution-car-showroom": {
+    eyebrow: "Otomobil galerisi uygulamaları",
+    title: "Galeriniz, her müşterinin telefonunda açık",
+    intro: "Satılık sıfır ve ikinci el araçlar, uygulamada ödenen kiralık araçlar, test sürüşleri ve size teklif edilen araçlar; hepsi Yallapp Studio'dan yönetilir.",
+  },
   "solution-delivery": {
     eyebrow: "Teslimat uygulamaları",
     title: "Teslimat şirketiniz, müşterilerinizin cebinde",

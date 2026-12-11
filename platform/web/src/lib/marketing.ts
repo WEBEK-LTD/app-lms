@@ -284,8 +284,27 @@ export const APP_SCREENS = [
   "electronics-sig-c-home-dark",
   "electronics-sig-d-home",
   "electronics-sig-d-home-dark",
+  // 260.8 The car showroom: Diwan's home, the cars, a car and renting one; Mizan's and Layan's homes (small WebP pictures, below).
+  "showroom-diwan-home",
+  "showroom-cars",
+  "showroom-car",
+  "showroom-rent",
+  "showroom-mizan-home",
+  "showroom-layan-home",
 ] as const;
 export type AppScreen = (typeof APP_SCREENS)[number];
+
+/**
+ * 260.8 Screens kept as 540 × 1170 WebP pictures (public/screens/<name>.webp,
+ * mobile/tool/showroom_screenshots.sh) instead of the 1080 × 2340 PNGs: the
+ * frames show them at most 272 pixels wide.
+ */
+export const WEBP_SCREENS: ReadonlySet<string> = new Set<AppScreen>(["showroom-diwan-home", "showroom-cars", "showroom-car", "showroom-rent", "showroom-mizan-home", "showroom-layan-home"]);
+
+/** A screen's picture in public/screens. */
+export function screenSrc(screen: string): string {
+  return `/screens/${screen}.${WEBP_SCREENS.has(screen) ? "webp" : "png"}`;
+}
 
 /** Screenshots of the client dashboard in public/screens (scripts/capture-dashboard-screens.ts). */
 export const DASHBOARD_SCREENS = ["dashboard-pages", "dashboard-setup", "dashboard-builds", "studio-editor", "studio-home", "studio-project"] as const;
@@ -531,6 +550,12 @@ export const SCREEN_ALT: Record<AppScreen | DashboardScreen, string> = {
   "electronics-sig-c-home-dark": "Madar's bento by night: dark glass tiles, the smart-home scene with its spec chips and the deal of the day",
   "electronics-sig-d-home": "Madar as a colour stage: story circles of the categories and big snapping cards, each device on its own colour",
   "electronics-sig-d-home-dark": "Madar's colour stage by night: the devices on coral, blue, gold and emerald, the lists on colour tiles",
+  "showroom-diwan-home": "A car showroom's app in its Diwan template: the new, used and for-rent cars, this week's featured car with its price, and the search",
+  "showroom-cars": "The showroom's cars, new, used and for rent, with the search, the filters and each car's year, kilometres and price",
+  "showroom-car": "A used car's page: its photo, price and stock number, the monthly payments estimate, Ask and Book a test drive",
+  "showroom-rent": "Renting a car for three days: the rent and insurance, the deposit paid in the app and the rest at pick-up, and the refundable security deposit",
+  "showroom-mizan-home": "The same showroom in its Mizan template, by night: new, used and for rent as three cells, and the featured car with its specs",
+  "showroom-layan-home": "The same showroom in its Layan template: a greeting, new, used and for rent as pills, and a car chosen for you",
   "studio-editor": "The Yallapp Studio editor: elements on the left, the page on the phone, its settings on the right",
   "studio-home": "Yallapp Studio's home with the account's projects",
   "studio-project": "A Studio project's dashboard",
@@ -573,6 +598,8 @@ export interface Solution extends SolutionCopy {
   key: string;
   /** SEO: its demo's anchor on /demo or /demo/studio (the kind's demo, else the page's id). */
   demoSlug: string;
+  /** 260.8 Whether there is a demo app to try (the car showroom has none: its page shows its templates instead). */
+  hasDemo: boolean;
   name: string;
   icon: IconName;
 }
@@ -1131,7 +1158,7 @@ const SOLUTION_COPY: SolutionCopy[] = [
 export const SOLUTIONS: Solution[] = SOLUTION_COPY.map((copy) => {
   const kind = kindById(copy.kind);
   if (!kind) throw new Error(`Unknown kind ${copy.kind}`);
-  return { ...copy, id: kind.marketing.slug, contentKey: `solution-${kind.marketing.slug}`, key: copy.kind, demoSlug: kind.marketing.slug, name: kind.name, icon: kind.marketing.icon };
+  return { ...copy, id: kind.marketing.slug, contentKey: `solution-${kind.marketing.slug}`, key: copy.kind, demoSlug: kind.marketing.slug, hasDemo: true, name: kind.name, icon: kind.marketing.icon };
 });
 
 /**
@@ -1688,6 +1715,91 @@ const STUDIO_SOLUTION_COPY: SolutionCopy[] = [
       },
     ],
   },
+  {
+    // 260.8 The car showroom: its pictures are the real app with the sample cars, in its Diwan template (public/screens/showroom-*.webp).
+    kind: "car_showroom",
+    summary: "New and used cars for sale, cars for rent paid in the app, test drives and cars people offer you.",
+    audience: "Car showrooms and dealers, used car lots and car rental offices.",
+    screens: ["showroom-diwan-home", "showroom-cars", "showroom-car", "showroom-rent"],
+    sources: ["No website: cars, rentals and the showroom's settings managed in Yallapp Studio"],
+    highlights: [
+      {
+        icon: "directions_car",
+        title: "New, used and for rent",
+        text: "Every car with its photos, specs, price and stock number, and a used car with its kilometres and inspection. People filter by make, body, fuel, gearbox, year and price, and save the cars they like.",
+      },
+      {
+        icon: "payments",
+        title: "Rentals paid in the app",
+        text: "People choose their days and see the price at once: the weekly rate when it's cheaper, insurance and delivery. They pay all of it in the app or a deposit with the rest at pick-up, as you choose, on your own payment page.",
+      },
+      {
+        icon: "verified_user",
+        title: "A security deposit, your way",
+        text: "A refundable security deposit paid in the app with the booking, paid at the showroom at pick-up, or none. Your rentals show what is owed back and when.",
+      },
+      {
+        icon: "event_available",
+        title: "Test drives in your hours",
+        text: "People book a test drive at a free time in the showroom's hours, at least an hour ahead, and a car is never booked for two at once.",
+      },
+      {
+        icon: "photo_camera",
+        title: "Sell your car",
+        text: "People offer you their own car with its details and up to 12 photos. You answer with your offer, and they see it in the app.",
+      },
+      {
+        icon: "forum",
+        title: "Inquiries and call-backs",
+        text: "A question about a car, a quote or a call-back, asked from the car's page. Cars for sale are bought by contact: nothing is paid for them in the app.",
+      },
+    ],
+    inTheApp: [
+      "New, used and for-rent cars, with filters and search",
+      "Each car's photos, specs and price, and a used car's inspection",
+      "An estimate of the monthly payments",
+      "Rent a car for some days and pay in the app",
+      "Book a test drive at a free time",
+      "Offer your own car, with photos",
+      "Ask about a car or ask for a call-back",
+      "Saved cars, and every booking in one tab",
+    ],
+    forYou: [
+      "Cars with their specs, photos, features and a used car's inspection",
+      "How rentals are paid: all in the app, or a deposit as a percent or an amount",
+      "The security deposit: in the app, at the showroom, or none",
+      "Each rental's steps: picked up, returned, deposit given back, refunded",
+      "Test drives, cars offered and inquiries, each answered here",
+      "The showroom's address, hours and rental rules",
+    ],
+    docs: [{ href: "/docs/yallapp-studio", label: "Yallapp Studio" }],
+    faq: [
+      {
+        q: "Can people buy a car in the app?",
+        a: "Cars for sale are bought by contact: people ask about a car, ask for a quote or a call-back, or book a test drive, and you take it from there. Only rentals are paid in the app.",
+      },
+      {
+        q: "How are rentals paid?",
+        a: "On your own payment page. You choose how: all of it in the app, or a deposit in the app, a percent of the rental or a fixed amount, with the rest at pick-up.",
+      },
+      {
+        q: "How does the security deposit work?",
+        a: "You choose whether it is paid in the app with the booking, at the showroom at pick-up, or not at all. It is refundable: each rental shows when it is owed back, and you give it back from your own payment account.",
+      },
+      {
+        q: "Can a car be rented twice for the same days?",
+        a: "No. A car is never rented twice on the same day, and its return day stays free for the next pick-up. A booking not yet paid holds the car for 30 minutes.",
+      },
+      {
+        q: "Can customers cancel a rental?",
+        a: "Yes, up to the number of hours before pick-up you set, and everything they paid is owed back to them.",
+      },
+      {
+        q: "Is a car showroom app a Yallapp Studio project?",
+        a: "Yes. It is made in Yallapp Studio, starts from one of three premium templates, Diwan, Mizan or Layan, and has Studio's own plans.",
+      },
+    ],
+  },
 ];
 
 function solutionFromCopy(copy: SolutionCopy): Solution {
@@ -1700,6 +1812,7 @@ function solutionFromCopy(copy: SolutionCopy): Solution {
     contentKey: `solution-${id}`,
     key: copy.slug ?? copy.kind,
     demoSlug: demoSlugOfKind(kind) ?? id,
+    hasDemo: demoSlugOfKind(kind) !== null,
     name: copy.pageName ?? kind.name,
     icon: kind.marketing.icon,
   };

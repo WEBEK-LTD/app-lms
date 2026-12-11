@@ -2356,6 +2356,69 @@ class DemoApi extends FakeApi {
     return api;
   }
 
+  /// 260.8 A car showroom with the sample cars, as the hosted API serves
+  /// them (test/support/showroom/api.json, written by
+  /// platform/web/tests/unit/phase260-showroom-shots.test.ts): its lists
+  /// filtered by listing and condition as the API does, each car's page,
+  /// the rental car's free days and a three-day quote.
+  factory DemoApi.showroom() {
+    final data = jsonDecode(
+      File('test/support/showroom/api.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    Map<String, dynamic> part(Object? value) =>
+        jsonDecode(jsonEncode(value)) as Map<String, dynamic>;
+    final api = DemoApi._(
+      config: {
+        ...configJson(lms: null, languages: _languages),
+        'site': _site('Diwan Motors'),
+        'showroom': part(data['config']),
+      },
+    );
+    api.me = {...userJson(), 'name': 'Layla Hassan'};
+    final cars = ((data['cars'] as Map)['items'] as List)
+        .cast<Map<String, dynamic>>();
+    final vehicles = data['vehicles'] as Map<String, dynamic>;
+    const none = {'items': <Object>[], 'total': 0, 'page': 1, 'per_page': 20};
+    api.showroomHandler = (method, path, query, body) {
+      if (method == 'POST' && path == '/showroom/rentals/quote') {
+        return part(data['quote']);
+      }
+      if (RegExp(r'^/showroom/vehicles/\d+/availability$').hasMatch(path)) {
+        return part(data['availability']);
+      }
+      if (RegExp(r'^/showroom/vehicles/\d+$').hasMatch(path)) {
+        final car = vehicles[path.split('/').last];
+        return car == null ? null : part(car);
+      }
+      if (path == '/showroom/filters') {
+        return part(
+          query?['listing'] == 'rent' ? data['rent_filters'] : data['filters'],
+        );
+      }
+      if (path == '/showroom/vehicles') {
+        final listing = query?['listing'];
+        final condition = query?['condition'];
+        final shown = [
+          for (final c in cars)
+            if ((listing == null || c['listing'] == listing) &&
+                (condition == null || c['condition'] == condition) &&
+                (query?['featured'] != true || c['featured'] == true))
+              part(c),
+        ];
+        return {
+          'items': shown,
+          'page': 1,
+          'per_page': 20,
+          'total': shown.length,
+          'total_pages': 1,
+        };
+      }
+      if (path == '/me/showroom/saved') return {'items': <Object>[]};
+      return none;
+    };
+    return api;
+  }
+
   static const _languages = {
     'default': 'en',
     'available': ['en', 'ar', 'tr'],

@@ -1,0 +1,2002 @@
+{
+ "config": {
+  "currency": "USD",
+  "showroom": {
+   "name": null,
+   "address": null,
+   "city": null,
+   "lat": null,
+   "lng": null,
+   "phone": null,
+   "whatsapp": null,
+   "email": null,
+   "opens": "09:00",
+   "closes": "21:00",
+   "closed_days": [],
+   "time_zone": "Europe/Istanbul"
+  },
+  "inquiries": true,
+  "test_drives": {
+   "minutes": 30,
+   "days_ahead": 14,
+   "note": null
+  },
+  "sell_your_car": {
+   "note": null,
+   "max_photos": 12
+  },
+  "rentals": {
+   "payment_mode": "deposit",
+   "deposit": {
+    "kind": "percent",
+    "percent": 20,
+    "cents": null
+   },
+   "security": {
+    "mode": "online",
+    "cents": 44500,
+    "return_days": 7
+   },
+   "min_days": 1,
+   "max_days": 30,
+   "days_ahead": 180,
+   "insurance_per_day_cents": 1800,
+   "delivery_cents": 2200,
+   "cancel_hours": 24,
+   "terms": null
+  },
+  "finance": {
+   "rate_percent": 3.95,
+   "down_percent": 20,
+   "months": [
+    24,
+    36,
+    48,
+    60
+   ]
+  }
+ },
+ "filters": {
+  "counts": {
+   "new": 1,
+   "used": 8,
+   "rent": 2
+  },
+  "makes": [
+   {
+    "name": "Mercedes-Benz",
+    "count": 4,
+    "models": [
+     {
+      "name": "280 SE",
+      "count": 1
+     },
+     {
+      "name": "300 SL Gullwing",
+      "count": 1
+     },
+     {
+      "name": "CLS 400",
+      "count": 1
+     },
+     {
+      "name": "E 300",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "name": "Porsche",
+    "count": 3,
+    "models": [
+     {
+      "name": "911 Carrera 2",
+      "count": 1
+     },
+     {
+      "name": "911 Carrera Cabriolet",
+      "count": 1
+     },
+     {
+      "name": "911 Carrera S",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "name": "Audi",
+    "count": 1,
+    "models": [
+     {
+      "name": "A4 allroad quattro",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "name": "BMW",
+    "count": 1,
+    "models": [
+     {
+      "name": "M4 Coupe",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "name": "Chevrolet",
+    "count": 1,
+    "models": [
+     {
+      "name": "Camaro ZL1",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "name": "Land Rover",
+    "count": 1,
+    "models": [
+     {
+      "name": "Defender 110",
+      "count": 1
+     }
+    ]
+   }
+  ],
+  "bodies": [
+   {
+    "id": "classic",
+    "count": 3
+   },
+   {
+    "id": "coupe",
+    "count": 3
+   },
+   {
+    "id": "sedan",
+    "count": 2
+   },
+   {
+    "id": "convertible",
+    "count": 1
+   },
+   {
+    "id": "suv",
+    "count": 1
+   },
+   {
+    "id": "wagon",
+    "count": 1
+   }
+  ],
+  "fuels": [
+   {
+    "id": "petrol",
+    "count": 10
+   },
+   {
+    "id": "diesel",
+    "count": 1
+   }
+  ],
+  "transmissions": [
+   {
+    "id": "automatic",
+    "count": 8
+   },
+   {
+    "id": "manual",
+    "count": 3
+   }
+  ],
+  "colours": [
+   {
+    "id": "Obsidian black",
+    "count": 2
+   },
+   {
+    "id": "Agate grey",
+    "count": 1
+   },
+   {
+    "id": "Alpine white",
+    "count": 1
+   },
+   {
+    "id": "Fuji white",
+    "count": 1
+   },
+   {
+    "id": "Glacier white",
+    "count": 1
+   },
+   {
+    "id": "Guards red",
+    "count": 1
+   },
+   {
+    "id": "Ivory",
+    "count": 1
+   },
+   {
+    "id": "Silver",
+    "count": 1
+   },
+   {
+    "id": "Speed yellow",
+    "count": 1
+   },
+   {
+    "id": "Summit white",
+    "count": 1
+   }
+  ],
+  "years": {
+   "min": 1955,
+   "max": 2025
+  },
+  "price": {
+   "min": 4980000,
+   "max": 167000000
+  },
+  "daily": {
+   "min": 15500,
+   "max": 19500
+  },
+  "mileage_max": 92000,
+  "sorts": [
+   "newest",
+   "price_asc",
+   "price_desc",
+   "year_desc",
+   "mileage_asc"
+  ]
+ },
+ "rent_filters": {
+  "counts": {
+   "new": 1,
+   "used": 8,
+   "rent": 2
+  },
+  "makes": [
+   {
+    "name": "Audi",
+    "count": 1,
+    "models": [
+     {
+      "name": "A4 allroad quattro",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "name": "Mercedes-Benz",
+    "count": 1,
+    "models": [
+     {
+      "name": "E 300",
+      "count": 1
+     }
+    ]
+   }
+  ],
+  "bodies": [
+   {
+    "id": "sedan",
+    "count": 1
+   },
+   {
+    "id": "wagon",
+    "count": 1
+   }
+  ],
+  "fuels": [
+   {
+    "id": "petrol",
+    "count": 2
+   }
+  ],
+  "transmissions": [
+   {
+    "id": "automatic",
+    "count": 2
+   }
+  ],
+  "colours": [
+   {
+    "id": "Glacier white",
+    "count": 1
+   },
+   {
+    "id": "Obsidian black",
+    "count": 1
+   }
+  ],
+  "years": {
+   "min": 2024,
+   "max": 2025
+  },
+  "price": null,
+  "daily": {
+   "min": 15500,
+   "max": 19500
+  },
+  "mileage_max": 0,
+  "sorts": [
+   "newest",
+   "price_asc",
+   "price_desc",
+   "year_desc",
+   "mileage_asc"
+  ]
+ },
+ "cars": {
+  "items": [
+   {
+    "id": 1,
+    "listing": "sale",
+    "condition": "used",
+    "title": "Porsche 911 Carrera 2",
+    "make": "Porsche",
+    "model": "911 Carrera 2",
+    "year": 1991,
+    "trim": "964",
+    "body": "classic",
+    "fuel": "petrol",
+    "transmission": "manual",
+    "mileage_km": 86000,
+    "colour": "Guards red",
+    "reference": "D-1991",
+    "currency": "USD",
+    "price_cents": 13800000,
+    "negotiable": false,
+    "daily_cents": null,
+    "weekly_cents": null,
+    "photo": "https://demo.yallapp.test/showroom-photos/porsche-964.jpg",
+    "status": "available",
+    "featured": true,
+    "saved": false
+   },
+   {
+    "id": 2,
+    "listing": "sale",
+    "condition": "used",
+    "title": "Mercedes-Benz CLS 400",
+    "make": "Mercedes-Benz",
+    "model": "CLS 400",
+    "year": 2018,
+    "trim": null,
+    "body": "sedan",
+    "fuel": "petrol",
+    "transmission": "automatic",
+    "mileage_km": 61000,
+    "colour": "Obsidian black",
+    "reference": "D-2291",
+    "currency": "USD",
+    "price_cents": 4980000,
+    "negotiable": true,
+    "daily_cents": null,
+    "weekly_cents": null,
+    "photo": "https://demo.yallapp.test/showroom-photos/mercedes-silhouette.jpg",
+    "status": "available",
+    "featured": false,
+    "saved": false
+   },
+   {
+    "id": 3,
+    "listing": "sale",
+    "condition": "new",
+    "title": "Chevrolet Camaro ZL1",
+    "make": "Chevrolet",
+    "model": "Camaro ZL1",
+    "year": 2024,
+    "trim": null,
+    "body": "coupe",
+    "fuel": "petrol",
+    "transmission": "automatic",
+    "mileage_km": 0,
+    "colour": "Summit white",
+    "reference": "N-0412",
+    "currency": "USD",
+    "price_cents": 9930000,
+    "negotiable": false,
+    "daily_cents": null,
+    "weekly_cents": null,
+    "photo": "https://demo.yallapp.test/showroom-photos/camaro.jpg",
+    "status": "available",
+    "featured": false,
+    "saved": false
+   },
+   {
+    "id": 4,
+    "listing": "sale",
+    "condition": "used",
+    "title": "Porsche 911 Carrera S",
+    "make": "Porsche",
+    "model": "911 Carrera S",
+    "year": 2019,
+    "trim": "PDK",
+    "body": "coupe",
+    "fuel": "petrol",
+    "transmission": "automatic",
+    "mileage_km": 38400,
+    "colour": "Agate grey",
+    "reference": "D-2310",
+    "currency": "USD",
+    "price_cents": 12700000,
+    "negotiable": false,
+    "daily_cents": null,
+    "weekly_cents": null,
+    "photo": "https://demo.yallapp.test/showroom-photos/porsche-rain.jpg",
+    "status": "available",
+    "featured": false,
+    "saved": false
+   },
+   {
+    "id": 5,
+    "listing": "sale",
+    "condition": "used",
+    "title": "Porsche 911 Carrera Cabriolet",
+    "make": "Porsche",
+    "model": "911 Carrera Cabriolet",
+    "year": 2011,
+    "trim": null,
+    "body": "convertible",
+    "fuel": "petrol",
+    "transmission": "automatic",
+    "mileage_km": 74000,
+    "colour": "Speed yellow",
+    "reference": "D-2207",
+    "currency": "USD",
+    "price_cents": 6490000,
+    "negotiable": false,
+    "daily_cents": null,
+    "weekly_cents": null,
+    "photo": "https://demo.yallapp.test/showroom-photos/porsche-yellow.jpg",
+    "status": "available",
+    "featured": false,
+    "saved": false
+   },
+   {
+    "id": 6,
+    "listing": "sale",
+    "condition": "used",
+    "title": "BMW M4 Coupe",
+    "make": "BMW",
+    "model": "M4 Coupe",
+    "year": 2021,
+    "trim": "Competition",
+    "body": "coupe",
+    "fuel": "petrol",
+    "transmission": "automatic",
+    "mileage_km": 24000,
+    "colour": "Alpine white",
+    "reference": "D-2342",
+    "currency": "USD",
+    "price_cents": 8560000,
+    "negotiable": false,
+    "daily_cents": null,
+    "weekly_cents": null,
+    "photo": "https://demo.yallapp.test/showroom-photos/bmw-m4.jpg",
+    "status": "available",
+    "featured": false,
+    "saved": false
+   },
+   {
+    "id": 7,
+    "listing": "sale",
+    "condition": "used",
+    "title": "Land Rover Defender 110",
+    "make": "Land Rover",
+    "model": "Defender 110",
+    "year": 2015,
+    "trim": null,
+    "body": "suv",
+    "fuel": "diesel",
+    "transmission": "manual",
+    "mileage_km": 92000,
+    "colour": "Fuji white",
+    "reference": "D-2015",
+    "currency": "USD",
+    "price_cents": 5600000,
+    "negotiable": true,
+    "daily_cents": null,
+    "weekly_cents": null,
+    "photo": "https://demo.yallapp.test/showroom-photos/defender.jpg",
+    "status": "available",
+    "featured": false,
+    "saved": false
+   },
+   {
+    "id": 8,
+    "listing": "sale",
+    "condition": "used",
+    "title": "Mercedes-Benz 300 SL Gullwing",
+    "make": "Mercedes-Benz",
+    "model": "300 SL Gullwing",
+    "year": 1955,
+    "trim": null,
+    "body": "classic",
+    "fuel": "petrol",
+    "transmission": "manual",
+    "mileage_km": 0,
+    "colour": "Silver",
+    "reference": "C-1955",
+    "currency": "USD",
+    "price_cents": 167000000,
+    "negotiable": false,
+    "daily_cents": null,
+    "weekly_cents": null,
+    "photo": "https://demo.yallapp.test/showroom-photos/gullwing.jpg",
+    "status": "available",
+    "featured": false,
+    "saved": false
+   },
+   {
+    "id": 9,
+    "listing": "sale",
+    "condition": "used",
+    "title": "Mercedes-Benz 280 SE",
+    "make": "Mercedes-Benz",
+    "model": "280 SE",
+    "year": 1971,
+    "trim": "W108",
+    "body": "classic",
+    "fuel": "petrol",
+    "transmission": "automatic",
+    "mileage_km": 0,
+    "colour": "Ivory",
+    "reference": "C-1971",
+    "currency": "USD",
+    "price_cents": 7260000,
+    "negotiable": false,
+    "daily_cents": null,
+    "weekly_cents": null,
+    "photo": "https://demo.yallapp.test/showroom-photos/mercedes-w108.jpg",
+    "status": "available",
+    "featured": false,
+    "saved": false
+   },
+   {
+    "id": 10,
+    "listing": "rent",
+    "condition": "new",
+    "title": "Audi A4 allroad quattro",
+    "make": "Audi",
+    "model": "A4 allroad quattro",
+    "year": 2024,
+    "trim": null,
+    "body": "wagon",
+    "fuel": "petrol",
+    "transmission": "automatic",
+    "mileage_km": 0,
+    "colour": "Glacier white",
+    "reference": "R-0204",
+    "currency": "USD",
+    "price_cents": null,
+    "negotiable": false,
+    "daily_cents": 15500,
+    "weekly_cents": 95000,
+    "photo": "https://demo.yallapp.test/showroom-photos/audi-allroad.jpg",
+    "status": "available",
+    "featured": false,
+    "saved": false
+   },
+   {
+    "id": 11,
+    "listing": "rent",
+    "condition": "new",
+    "title": "Mercedes-Benz E 300",
+    "make": "Mercedes-Benz",
+    "model": "E 300",
+    "year": 2025,
+    "trim": null,
+    "body": "sedan",
+    "fuel": "petrol",
+    "transmission": "automatic",
+    "mileage_km": 0,
+    "colour": "Obsidian black",
+    "reference": "R-0300",
+    "currency": "USD",
+    "price_cents": null,
+    "negotiable": false,
+    "daily_cents": 19500,
+    "weekly_cents": 119000,
+    "photo": "https://demo.yallapp.test/showroom-photos/mercedes-e.jpg",
+    "status": "available",
+    "featured": false,
+    "saved": false
+   }
+  ],
+  "page": 1,
+  "per_page": 30,
+  "total": 11,
+  "total_pages": 1
+ },
+ "vehicles": {
+  "1": {
+   "id": 1,
+   "listing": "sale",
+   "condition": "used",
+   "title": "Porsche 911 Carrera 2",
+   "make": "Porsche",
+   "model": "911 Carrera 2",
+   "year": 1991,
+   "trim": "964",
+   "body": "classic",
+   "fuel": "petrol",
+   "transmission": "manual",
+   "mileage_km": 86000,
+   "colour": "Guards red",
+   "reference": "D-1991",
+   "currency": "USD",
+   "price_cents": 13800000,
+   "negotiable": false,
+   "daily_cents": null,
+   "weekly_cents": null,
+   "photo": "https://demo.yallapp.test/showroom-photos/porsche-964.jpg",
+   "status": "available",
+   "featured": true,
+   "saved": false,
+   "photos": [
+    "https://demo.yallapp.test/showroom-photos/porsche-964.jpg"
+   ],
+   "description": "A 964 kept as it left the factory: the original engine, the service book stamped since 1991 and a recent full service.",
+   "features": [
+    "Service book",
+    "Sunroof",
+    "Leather seats"
+   ],
+   "engine": "3.6L flat-six",
+   "horsepower": 250,
+   "seats": 4,
+   "doors": 2,
+   "drive": "rwd",
+   "inspection": {
+    "score": 92,
+    "date": null,
+    "notes": null,
+    "parts": [
+     {
+      "name": "Body and paint",
+      "score": 90
+     },
+     {
+      "name": "Engine and gearbox",
+      "score": 94
+     },
+     {
+      "name": "Interior",
+      "score": 91
+     },
+     {
+      "name": "Tyres and brakes",
+      "score": 93
+     }
+    ]
+   },
+   "warranty_months": null,
+   "finance": {
+    "rate_percent": 3.95,
+    "down_percent": 20,
+    "down_cents": 2760000,
+    "months": [
+     {
+      "months": 24,
+      "monthly_cents": 479165
+     },
+     {
+      "months": 36,
+      "monthly_cents": 325699
+     },
+     {
+      "months": 48,
+      "monthly_cents": 249026
+     },
+     {
+      "months": 60,
+      "monthly_cents": 203069
+     }
+    ]
+   },
+   "can": {
+    "inquire": true,
+    "test_drive": true,
+    "rent": false
+   },
+   "similar": [
+    {
+     "id": 4,
+     "listing": "sale",
+     "condition": "used",
+     "title": "Porsche 911 Carrera S",
+     "make": "Porsche",
+     "model": "911 Carrera S",
+     "year": 2019,
+     "trim": "PDK",
+     "body": "coupe",
+     "fuel": "petrol",
+     "transmission": "automatic",
+     "mileage_km": 38400,
+     "colour": "Agate grey",
+     "reference": "D-2310",
+     "currency": "USD",
+     "price_cents": 12700000,
+     "negotiable": false,
+     "daily_cents": null,
+     "weekly_cents": null,
+     "photo": "https://demo.yallapp.test/showroom-photos/porsche-rain.jpg",
+     "status": "available",
+     "featured": false,
+     "saved": false
+    },
+    {
+     "id": 9,
+     "listing": "sale",
+     "condition": "used",
+     "title": "Mercedes-Benz 280 SE",
+     "make": "Mercedes-Benz",
+     "model": "280 SE",
+     "year": 1971,
+     "trim": "W108",
+     "body": "classic",
+     "fuel": "petrol",
+     "transmission": "automatic",
+     "mileage_km": 0,
+     "colour": "Ivory",
+     "reference": "C-1971",
+     "currency": "USD",
+     "price_cents": 7260000,
+     "negotiable": false,
+     "daily_cents": null,
+     "weekly_cents": null,
+     "photo": "https://demo.yallapp.test/showroom-photos/mercedes-w108.jpg",
+     "status": "available",
+     "featured": false,
+     "saved": false
+    },
+    {
+     "id": 5,
+     "listing": "sale",
+     "condition": "used",
+     "title": "Porsche 911 Carrera Cabriolet",
+     "make": "Porsche",
+     "model": "911 Carrera Cabriolet",
+     "year": 2011,
+     "trim": null,
+     "body": "convertible",
+     "fuel": "petrol",
+     "transmission": "automatic",
+     "mileage_km": 74000,
+     "colour": "Speed yellow",
+     "reference": "D-2207",
+     "currency": "USD",
+     "price_cents": 6490000,
+     "negotiable": false,
+     "daily_cents": null,
+     "weekly_cents": null,
+     "photo": "https://demo.yallapp.test/showroom-photos/porsche-yellow.jpg",
+     "status": "available",
+     "featured": false,
+     "saved": false
+    },
+    {
+     "id": 8,
+     "listing": "sale",
+     "condition": "used",
+     "title": "Mercedes-Benz 300 SL Gullwing",
+     "make": "Mercedes-Benz",
+     "model": "300 SL Gullwing",
+     "year": 1955,
+     "trim": null,
+     "body": "classic",
+     "fuel": "petrol",
+     "transmission": "manual",
+     "mileage_km": 0,
+     "colour": "Silver",
+     "reference": "C-1955",
+     "currency": "USD",
+     "price_cents": 167000000,
+     "negotiable": false,
+     "daily_cents": null,
+     "weekly_cents": null,
+     "photo": "https://demo.yallapp.test/showroom-photos/gullwing.jpg",
+     "status": "available",
+     "featured": false,
+     "saved": false
+    }
+   ]
+  },
+  "2": {
+   "id": 2,
+   "listing": "sale",
+   "condition": "used",
+   "title": "Mercedes-Benz CLS 400",
+   "make": "Mercedes-Benz",
+   "model": "CLS 400",
+   "year": 2018,
+   "trim": null,
+   "body": "sedan",
+   "fuel": "petrol",
+   "transmission": "automatic",
+   "mileage_km": 61000,
+   "colour": "Obsidian black",
+   "reference": "D-2291",
+   "currency": "USD",
+   "price_cents": 4980000,
+   "negotiable": true,
+   "daily_cents": null,
+   "weekly_cents": null,
+   "photo": "https://demo.yallapp.test/showroom-photos/mercedes-silhouette.jpg",
+   "status": "available",
+   "featured": false,
+   "saved": false,
+   "photos": [
+    "https://demo.yallapp.test/showroom-photos/mercedes-silhouette.jpg",
+    "https://demo.yallapp.test/showroom-photos/mercedes-interior.jpg"
+   ],
+   "description": "One owner, serviced at the dealer, with the night package and a camera all round.",
+   "features": [
+    "360° camera",
+    "Heated seats",
+    "Apple CarPlay"
+   ],
+   "engine": "3.0L V6 turbo",
+   "horsepower": 333,
+   "seats": 5,
+   "doors": 4,
+   "drive": "rwd",
+   "inspection": {
+    "score": 95,
+    "date": null,
+    "notes": null,
+    "parts": [
+     {
+      "name": "Body and paint",
+      "score": 96
+     },
+     {
+      "name": "Engine and gearbox",
+      "score": 95
+     },
+     {
+      "name": "Interior",
+      "score": 94
+     },
+     {
+      "name": "Tyres and brakes",
+      "score": 92
+     }
+    ]
+   },
+   "warranty_months": null,
+   "finance": {
+    "rate_percent": 3.95,
+    "down_percent": 20,
+    "down_cents": 996000,
+    "months": [
+     {
+      "months": 24,
+      "monthly_cents": 172916
+     },
+     {
+      "months": 36,
+      "monthly_cents": 117535
+     },
+     {
+      "months": 48,
+      "monthly_cents": 89866
+     },
+     {
+      "months": 60,
+      "monthly_cents": 73282
+     }
+    ]
+   },
+   "can": {
+    "inquire": true,
+    "test_drive": true,
+    "rent": false
+   },
+   "similar": [
+    {
+     "id": 9,
+     "listing": "sale",
+     "condition": "used",
+     "title": "Mercedes-Benz 280 SE",
+     "make": "Mercedes-Benz",
+     "model": "280 SE",
+     "year": 1971,
+     "trim": "W108",
+     "body": "classic",
+     "fuel": "petrol",
+     "transmission": "automatic",
+     "mileage_km": 0,
+     "colour": "Ivory",
+     "reference": "C-1971",
+     "currency": "USD",
+     "price_cents": 7260000,
+     "negotiable": false,
+     "daily_cents": null,
+     "weekly_cents": null,
+     "photo": "https://demo.yallapp.test/showroom-photos/mercedes-w108.jpg",
+     "status": "available",
+     "featured": false,
+     "saved": false
+    },
+    {
+     "id": 8,
+     "listing": "sale",
+     "condition": "used",
+     "title": "Mercedes-Benz 300 SL Gullwing",
+     "make": "Mercedes-Benz",
+     "model": "300 SL Gullwing",
+     "year": 1955,
+     "trim": null,
+     "body": "classic",
+     "fuel": "petrol",
+     "transmission": "manual",
+     "mileage_km": 0,
+     "colour": "Silver",
+     "reference": "C-1955",
+     "currency": "USD",
+     "price_cents": 167000000,
+     "negotiable": false,
+     "daily_cents": null,
+     "weekly_cents": null,
+     "photo": "https://demo.yallapp.test/showroom-photos/gullwing.jpg",
+     "status": "available",
+     "featured": false,
+     "saved": false
+    }
+   ]
+  },
+  "3": {
+   "id": 3,
+   "listing": "sale",
+   "condition": "new",
+   "title": "Chevrolet Camaro ZL1",
+   "make": "Chevrolet",
+   "model": "Camaro ZL1",
+   "year": 2024,
+   "trim": null,
+   "body": "coupe",
+   "fuel": "petrol",
+   "transmission": "automatic",
+   "mileage_km": 0,
+   "colour": "Summit white",
+   "reference": "N-0412",
+   "currency": "USD",
+   "price_cents": 9930000,
+   "negotiable": false,
+   "daily_cents": null,
+   "weekly_cents": null,
+   "photo": "https://demo.yallapp.test/showroom-photos/camaro.jpg",
+   "status": "available",
+   "featured": false,
+   "saved": false,
+   "photos": [
+    "https://demo.yallapp.test/showroom-photos/camaro.jpg"
+   ],
+   "description": "New, with the ten-speed automatic and the maker's three-year warranty.",
+   "features": [
+    "Magnetic ride",
+    "Head-up display",
+    "Recaro seats"
+   ],
+   "engine": "6.2L V8 supercharged",
+   "horsepower": 650,
+   "seats": 4,
+   "doors": 2,
+   "drive": "rwd",
+   "inspection": null,
+   "warranty_months": 36,
+   "finance": {
+    "rate_percent": 3.95,
+    "down_percent": 20,
+    "down_cents": 1986000,
+    "months": [
+     {
+      "months": 24,
+      "monthly_cents": 344791
+     },
+     {
+      "months": 36,
+      "monthly_cents": 234362
+     },
+     {
+      "months": 48,
+      "monthly_cents": 179190
+     },
+     {
+      "months": 60,
+      "monthly_cents": 146122
+     }
+    ]
+   },
+   "can": {
+    "inquire": true,
+    "test_drive": true,
+    "rent": false
+   },
+   "similar": [
+    {
+     "id": 6,
+     "listing": "sale",
+     "condition": "used",
+     "title": "BMW M4 Coupe",
+     "make": "BMW",
+     "model": "M4 Coupe",
+     "year": 2021,
+     "trim": "Competition",
+     "body": "coupe",
+     "fuel": "petrol",
+     "transmission": "automatic",
+     "mileage_km": 24000,
+     "colour": "Alpine white",
+     "reference": "D-2342",
+     "currency": "USD",
+     "price_cents": 8560000,
+     "negotiable": false,
+     "daily_cents": null,
+     "weekly_cents": null,
+     "photo": "https://demo.yallapp.test/showroom-photos/bmw-m4.jpg",
+     "status": "available",
+     "featured": false,
+     "saved": false
+    },
+    {
+     "id": 4,
+     "listing": "sale",
+     "condition": "used",
+     "title": "Porsche 911 Carrera S",
+     "make": "Porsche",
+     "model": "911 Carrera S",
+     "year": 2019,
+     "trim": "PDK",
+     "body": "coupe",
+     "fuel": "petrol",
+     "transmission": "automatic",
+     "mileage_km": 38400,
+     "colour": "Agate grey",
+     "reference": "D-2310",
+     "currency": "USD",
+     "price_cents": 12700000,
+     "negotiable": false,
+     "daily_cents": null,
+     "weekly_cents": null,
+     "photo": "https://demo.yallapp.test/showroom-photos/porsche-rain.jpg",
+     "status": "available",
+     "featured": false,
+     "saved": false
+    }
+   ]
+  },
+  "4": {
+   "id": 4,
+   "listing": "sale",
+   "condition": "used",
+   "title": "Porsche 911 Carrera S",
+   "make": "Porsche",
+   "model": "911 Carrera S",
+   "year": 2019,
+   "trim": "PDK",
+   "body": "coupe",
+   "fuel": "petrol",
+   "transmission": "automatic",
+   "mileage_km": 38400,
+   "colour": "Agate grey",
+   "reference": "D-2310",
+   "currency": "USD",
+   "price_cents": 12700000,
+   "negotiable": false,
+   "daily_cents": null,
+   "weekly_cents": null,
+   "photo": "https://demo.yallapp.test/showroom-photos/porsche-rain.jpg",
+   "status": "available",
+   "featured": false,
+   "saved": false,
+   "photos": [
+    "https://demo.yallapp.test/showroom-photos/porsche-rain.jpg"
+   ],
+   "description": "The PDK gearbox, the sport exhaust and the dealer's service history.",
+   "features": [
+    "Sport Chrono",
+    "Sport exhaust",
+    "Bose sound"
+   ],
+   "engine": "3.0L flat-six twin-turbo",
+   "horsepower": 450,
+   "seats": 4,
+   "doors": 2,
+   "drive": "rwd",
+   "inspection": null,
+   "warranty_months": null,
+   "finance": {
+    "rate_percent": 3.95,
+    "down_percent": 20,
+    "down_cents": 2540000,
+    "months": [
+     {
+      "months": 24,
+      "monthly_cents": 440971
+     },
+     {
+      "months": 36,
+      "monthly_cents": 299738
+     },
+     {
+      "months": 48,
+      "monthly_cents": 229176
+     },
+     {
+      "months": 60,
+      "monthly_cents": 186883
+     }
+    ]
+   },
+   "can": {
+    "inquire": true,
+    "test_drive": true,
+    "rent": false
+   },
+   "similar": [
+    {
+     "id": 1,
+     "listing": "sale",
+     "condition": "used",
+     "title": "Porsche 911 Carrera 2",
+     "make": "Porsche",
+     "model": "911 Carrera 2",
+     "year": 1991,
+     "trim": "964",
+     "body": "classic",
+     "fuel": "petrol",
+     "transmission": "manual",
+     "mileage_km": 86000,
+     "colour": "Guards red",
+     "reference": "D-1991",
+     "currency": "USD",
+     "price_cents": 13800000,
+     "negotiable": false,
+     "daily_cents": null,
+     "weekly_cents": null,
+     "photo": "https://demo.yallapp.test/showroom-photos/porsche-964.jpg",
+     "status": "available",
+     "featured": true,
+     "saved": false
+    },
+    {
+     "id": 3,
+     "listing": "sale",
+     "condition": "new",
+     "title": "Chevrolet Camaro ZL1",
+     "make": "Chevrolet",
+     "model": "Camaro ZL1",
+     "year": 2024,
+     "trim": null,
+     "body": "coupe",
+     "fuel": "petrol",
+     "transmission": "automatic",
+     "mileage_km": 0,
+     "colour": "Summit white",
+     "reference": "N-0412",
+     "currency": "USD",
+     "price_cents": 9930000,
+     "negotiable": false,
+     "daily_cents": null,
+     "weekly_cents": null,
+     "photo": "https://demo.yallapp.test/showroom-photos/camaro.jpg",
+     "status": "available",
+     "featured": false,
+     "saved": false
+    },
+    {
+     "id": 6,
+     "listing": "sale",
+     "condition": "used",
+     "title": "BMW M4 Coupe",
+     "make": "BMW",
+     "model": "M4 Coupe",
+     "year": 2021,
+     "trim": "Competition",
+     "body": "coupe",
+     "fuel": "petrol",
+     "transmission": "automatic",
+     "mileage_km": 24000,
+     "colour": "Alpine white",
+     "reference": "D-2342",
+     "currency": "USD",
+     "price_cents": 8560000,
+     "negotiable": false,
+     "daily_cents": null,
+     "weekly_cents": null,
+     "photo": "https://demo.yallapp.test/showroom-photos/bmw-m4.jpg",
+     "status": "available",
+     "featured": false,
+     "saved": false
+    },
+    {
+     "id": 5,
+     "listing": "sale",
+     "condition": "used",
+     "title": "Porsche 911 Carrera Cabriolet",
+     "make": "Porsche",
+     "model": "911 Carrera Cabriolet",
+     "year": 2011,
+     "trim": null,
+     "body": "convertible",
+     "fuel": "petrol",
+     "transmission": "automatic",
+     "mileage_km": 74000,
+     "colour": "Speed yellow",
+     "reference": "D-2207",
+     "currency": "USD",
+     "price_cents": 6490000,
+     "negotiable": false,
+     "daily_cents": null,
+     "weekly_cents": null,
+     "photo": "https://demo.yallapp.test/showroom-photos/porsche-yellow.jpg",
+     "status": "available",
+     "featured": false,
+     "saved": false
+    }
+   ]
+  },
+  "5": {
+   "id": 5,
+   "listing": "sale",
+   "condition": "used",
+   "title": "Porsche 911 Carrera Cabriolet",
+   "make": "Porsche",
+   "model": "911 Carrera Cabriolet",
+   "year": 2011,
+   "trim": null,
+   "body": "convertible",
+   "fuel": "petrol",
+   "transmission": "automatic",
+   "mileage_km": 74000,
+   "colour": "Speed yellow",
+   "reference": "D-2207",
+   "currency": "USD",
+   "price_cents": 6490000,
+   "negotiable": false,
+   "daily_cents": null,
+   "weekly_cents": null,
+   "photo": "https://demo.yallapp.test/showroom-photos/porsche-yellow.jpg",
+   "status": "available",
+   "featured": false,
+   "saved": false,
+   "photos": [
+    "https://demo.yallapp.test/showroom-photos/porsche-yellow.jpg"
+   ],
+   "description": "A soft top in good order and new tyres all round.",
+   "features": [
+    "Soft top",
+    "Parking sensors"
+   ],
+   "engine": "3.6L flat-six",
+   "horsepower": 345,
+   "seats": 4,
+   "doors": 2,
+   "drive": "rwd",
+   "inspection": null,
+   "warranty_months": null,
+   "finance": {
+    "rate_percent": 3.95,
+    "down_percent": 20,
+    "down_cents": 1298000,
+    "months": [
+     {
+      "months": 24,
+      "monthly_cents": 225347
+     },
+     {
+      "months": 36,
+      "monthly_cents": 153173
+     },
+     {
+      "months": 48,
+      "monthly_cents": 117114
+     },
+     {
+      "months": 60,
+      "monthly_cents": 95501
+     }
+    ]
+   },
+   "can": {
+    "inquire": true,
+    "test_drive": true,
+    "rent": false
+   },
+   "similar": [
+    {
+     "id": 4,
+     "listing": "sale",
+     "condition": "used",
+     "title": "Porsche 911 Carrera S",
+     "make": "Porsche",
+     "model": "911 Carrera S",
+     "year": 2019,
+     "trim": "PDK",
+     "body": "coupe",
+     "fuel": "petrol",
+     "transmission": "automatic",
+     "mileage_km": 38400,
+     "colour": "Agate grey",
+     "reference": "D-2310",
+     "currency": "USD",
+     "price_cents": 12700000,
+     "negotiable": false,
+     "daily_cents": null,
+     "weekly_cents": null,
+     "photo": "https://demo.yallapp.test/showroom-photos/porsche-rain.jpg",
+     "status": "available",
+     "featured": false,
+     "saved": false
+    },
+    {
+     "id": 1,
+     "listing": "sale",
+     "condition": "used",
+     "title": "Porsche 911 Carrera 2",
+     "make": "Porsche",
+     "model": "911 Carrera 2",
+     "year": 1991,
+     "trim": "964",
+     "body": "classic",
+     "fuel": "petrol",
+     "transmission": "manual",
+     "mileage_km": 86000,
+     "colour": "Guards red",
+     "reference": "D-1991",
+     "currency": "USD",
+     "price_cents": 13800000,
+     "negotiable": false,
+     "daily_cents": null,
+     "weekly_cents": null,
+     "photo": "https://demo.yallapp.test/showroom-photos/porsche-964.jpg",
+     "status": "available",
+     "featured": true,
+     "saved": false
+    }
+   ]
+  },
+  "6": {
+   "id": 6,
+   "listing": "sale",
+   "condition": "used",
+   "title": "BMW M4 Coupe",
+   "make": "BMW",
+   "model": "M4 Coupe",
+   "year": 2021,
+   "trim": "Competition",
+   "body": "coupe",
+   "fuel": "petrol",
+   "transmission": "automatic",
+   "mileage_km": 24000,
+   "colour": "Alpine white",
+   "reference": "D-2342",
+   "currency": "USD",
+   "price_cents": 8560000,
+   "negotiable": false,
+   "daily_cents": null,
+   "weekly_cents": null,
+   "photo": "https://demo.yallapp.test/showroom-photos/bmw-m4.jpg",
+   "status": "available",
+   "featured": false,
+   "saved": false,
+   "photos": [
+    "https://demo.yallapp.test/showroom-photos/bmw-m4.jpg"
+   ],
+   "description": "Competition, carbon seats, and the rest of the maker's warranty.",
+   "features": [
+    "Carbon seats",
+    "Laser lights"
+   ],
+   "engine": "3.0L inline-six twin-turbo",
+   "horsepower": 503,
+   "seats": 4,
+   "doors": 2,
+   "drive": "rwd",
+   "inspection": null,
+   "warranty_months": null,
+   "finance": {
+    "rate_percent": 3.95,
+    "down_percent": 20,
+    "down_cents": 1712000,
+    "months": [
+     {
+      "months": 24,
+      "monthly_cents": 297221
+     },
+     {
+      "months": 36,
+      "monthly_cents": 202028
+     },
+     {
+      "months": 48,
+      "monthly_cents": 154468
+     },
+     {
+      "months": 60,
+      "monthly_cents": 125962
+     }
+    ]
+   },
+   "can": {
+    "inquire": true,
+    "test_drive": true,
+    "rent": false
+   },
+   "similar": [
+    {
+     "id": 3,
+     "listing": "sale",
+     "condition": "new",
+     "title": "Chevrolet Camaro ZL1",
+     "make": "Chevrolet",
+     "model": "Camaro ZL1",
+     "year": 2024,
+     "trim": null,
+     "body": "coupe",
+     "fuel": "petrol",
+     "transmission": "automatic",
+     "mileage_km": 0,
+     "colour": "Summit white",
+     "reference": "N-0412",
+     "currency": "USD",
+     "price_cents": 9930000,
+     "negotiable": false,
+     "daily_cents": null,
+     "weekly_cents": null,
+     "photo": "https://demo.yallapp.test/showroom-photos/camaro.jpg",
+     "status": "available",
+     "featured": false,
+     "saved": false
+    },
+    {
+     "id": 4,
+     "listing": "sale",
+     "condition": "used",
+     "title": "Porsche 911 Carrera S",
+     "make": "Porsche",
+     "model": "911 Carrera S",
+     "year": 2019,
+     "trim": "PDK",
+     "body": "coupe",
+     "fuel": "petrol",
+     "transmission": "automatic",
+     "mileage_km": 38400,
+     "colour": "Agate grey",
+     "reference": "D-2310",
+     "currency": "USD",
+     "price_cents": 12700000,
+     "negotiable": false,
+     "daily_cents": null,
+     "weekly_cents": null,
+     "photo": "https://demo.yallapp.test/showroom-photos/porsche-rain.jpg",
+     "status": "available",
+     "featured": false,
+     "saved": false
+    }
+   ]
+  },
+  "7": {
+   "id": 7,
+   "listing": "sale",
+   "condition": "used",
+   "title": "Land Rover Defender 110",
+   "make": "Land Rover",
+   "model": "Defender 110",
+   "year": 2015,
+   "trim": null,
+   "body": "suv",
+   "fuel": "diesel",
+   "transmission": "manual",
+   "mileage_km": 92000,
+   "colour": "Fuji white",
+   "reference": "D-2015",
+   "currency": "USD",
+   "price_cents": 5600000,
+   "negotiable": true,
+   "daily_cents": null,
+   "weekly_cents": null,
+   "photo": "https://demo.yallapp.test/showroom-photos/defender.jpg",
+   "status": "available",
+   "featured": false,
+   "saved": false,
+   "photos": [
+    "https://demo.yallapp.test/showroom-photos/defender.jpg"
+   ],
+   "description": "The last of the classic Defenders, with a snorkel, a roof rack and seven seats.",
+   "features": [
+    "Roof rack",
+    "Snorkel",
+    "Seven seats"
+   ],
+   "engine": "2.2L diesel",
+   "horsepower": 122,
+   "seats": 7,
+   "doors": 5,
+   "drive": "awd",
+   "inspection": {
+    "score": 88,
+    "date": null,
+    "notes": null,
+    "parts": [
+     {
+      "name": "Body and paint",
+      "score": 84
+     },
+     {
+      "name": "Engine and gearbox",
+      "score": 90
+     },
+     {
+      "name": "Interior",
+      "score": 86
+     },
+     {
+      "name": "Tyres and brakes",
+      "score": 92
+     }
+    ]
+   },
+   "warranty_months": null,
+   "finance": {
+    "rate_percent": 3.95,
+    "down_percent": 20,
+    "down_cents": 1120000,
+    "months": [
+     {
+      "months": 24,
+      "monthly_cents": 194444
+     },
+     {
+      "months": 36,
+      "monthly_cents": 132168
+     },
+     {
+      "months": 48,
+      "monthly_cents": 101054
+     },
+     {
+      "months": 60,
+      "monthly_cents": 82405
+     }
+    ]
+   },
+   "can": {
+    "inquire": true,
+    "test_drive": true,
+    "rent": false
+   },
+   "similar": []
+  },
+  "8": {
+   "id": 8,
+   "listing": "sale",
+   "condition": "used",
+   "title": "Mercedes-Benz 300 SL Gullwing",
+   "make": "Mercedes-Benz",
+   "model": "300 SL Gullwing",
+   "year": 1955,
+   "trim": null,
+   "body": "classic",
+   "fuel": "petrol",
+   "transmission": "manual",
+   "mileage_km": 0,
+   "colour": "Silver",
+   "reference": "C-1955",
+   "currency": "USD",
+   "price_cents": 167000000,
+   "negotiable": false,
+   "daily_cents": null,
+   "weekly_cents": null,
+   "photo": "https://demo.yallapp.test/showroom-photos/gullwing.jpg",
+   "status": "available",
+   "featured": false,
+   "saved": false,
+   "photos": [
+    "https://demo.yallapp.test/showroom-photos/gullwing.jpg",
+    "https://demo.yallapp.test/showroom-photos/showroom-hall.jpg"
+   ],
+   "description": "A collector's car, shown by appointment only.",
+   "features": [
+    "Matching numbers"
+   ],
+   "engine": "3.0L inline-six",
+   "horsepower": 215,
+   "seats": 2,
+   "doors": 2,
+   "drive": "rwd",
+   "inspection": null,
+   "warranty_months": null,
+   "finance": {
+    "rate_percent": 3.95,
+    "down_percent": 20,
+    "down_cents": 33400000,
+    "months": [
+     {
+      "months": 24,
+      "monthly_cents": 5798597
+     },
+     {
+      "months": 36,
+      "monthly_cents": 3941434
+     },
+     {
+      "months": 48,
+      "monthly_cents": 3013573
+     },
+     {
+      "months": 60,
+      "monthly_cents": 2457434
+     }
+    ]
+   },
+   "can": {
+    "inquire": true,
+    "test_drive": true,
+    "rent": false
+   },
+   "similar": [
+    {
+     "id": 1,
+     "listing": "sale",
+     "condition": "used",
+     "title": "Porsche 911 Carrera 2",
+     "make": "Porsche",
+     "model": "911 Carrera 2",
+     "year": 1991,
+     "trim": "964",
+     "body": "classic",
+     "fuel": "petrol",
+     "transmission": "manual",
+     "mileage_km": 86000,
+     "colour": "Guards red",
+     "reference": "D-1991",
+     "currency": "USD",
+     "price_cents": 13800000,
+     "negotiable": false,
+     "daily_cents": null,
+     "weekly_cents": null,
+     "photo": "https://demo.yallapp.test/showroom-photos/porsche-964.jpg",
+     "status": "available",
+     "featured": true,
+     "saved": false
+    },
+    {
+     "id": 9,
+     "listing": "sale",
+     "condition": "used",
+     "title": "Mercedes-Benz 280 SE",
+     "make": "Mercedes-Benz",
+     "model": "280 SE",
+     "year": 1971,
+     "trim": "W108",
+     "body": "classic",
+     "fuel": "petrol",
+     "transmission": "automatic",
+     "mileage_km": 0,
+     "colour": "Ivory",
+     "reference": "C-1971",
+     "currency": "USD",
+     "price_cents": 7260000,
+     "negotiable": false,
+     "daily_cents": null,
+     "weekly_cents": null,
+     "photo": "https://demo.yallapp.test/showroom-photos/mercedes-w108.jpg",
+     "status": "available",
+     "featured": false,
+     "saved": false
+    },
+    {
+     "id": 2,
+     "listing": "sale",
+     "condition": "used",
+     "title": "Mercedes-Benz CLS 400",
+     "make": "Mercedes-Benz",
+     "model": "CLS 400",
+     "year": 2018,
+     "trim": null,
+     "body": "sedan",
+     "fuel": "petrol",
+     "transmission": "automatic",
+     "mileage_km": 61000,
+     "colour": "Obsidian black",
+     "reference": "D-2291",
+     "currency": "USD",
+     "price_cents": 4980000,
+     "negotiable": true,
+     "daily_cents": null,
+     "weekly_cents": null,
+     "photo": "https://demo.yallapp.test/showroom-photos/mercedes-silhouette.jpg",
+     "status": "available",
+     "featured": false,
+     "saved": false
+    }
+   ]
+  },
+  "9": {
+   "id": 9,
+   "listing": "sale",
+   "condition": "used",
+   "title": "Mercedes-Benz 280 SE",
+   "make": "Mercedes-Benz",
+   "model": "280 SE",
+   "year": 1971,
+   "trim": "W108",
+   "body": "classic",
+   "fuel": "petrol",
+   "transmission": "automatic",
+   "mileage_km": 0,
+   "colour": "Ivory",
+   "reference": "C-1971",
+   "currency": "USD",
+   "price_cents": 7260000,
+   "negotiable": false,
+   "daily_cents": null,
+   "weekly_cents": null,
+   "photo": "https://demo.yallapp.test/showroom-photos/mercedes-w108.jpg",
+   "status": "available",
+   "featured": false,
+   "saved": false,
+   "photos": [
+    "https://demo.yallapp.test/showroom-photos/mercedes-w108.jpg"
+   ],
+   "description": "Restored inside and out, with its original radio.",
+   "features": [
+    "Restored"
+   ],
+   "engine": "2.8L inline-six",
+   "horsepower": 160,
+   "seats": 5,
+   "doors": 4,
+   "drive": "rwd",
+   "inspection": null,
+   "warranty_months": null,
+   "finance": {
+    "rate_percent": 3.95,
+    "down_percent": 20,
+    "down_cents": 1452000,
+    "months": [
+     {
+      "months": 24,
+      "monthly_cents": 252083
+     },
+     {
+      "months": 36,
+      "monthly_cents": 171346
+     },
+     {
+      "months": 48,
+      "monthly_cents": 131009
+     },
+     {
+      "months": 60,
+      "monthly_cents": 106832
+     }
+    ]
+   },
+   "can": {
+    "inquire": true,
+    "test_drive": true,
+    "rent": false
+   },
+   "similar": [
+    {
+     "id": 2,
+     "listing": "sale",
+     "condition": "used",
+     "title": "Mercedes-Benz CLS 400",
+     "make": "Mercedes-Benz",
+     "model": "CLS 400",
+     "year": 2018,
+     "trim": null,
+     "body": "sedan",
+     "fuel": "petrol",
+     "transmission": "automatic",
+     "mileage_km": 61000,
+     "colour": "Obsidian black",
+     "reference": "D-2291",
+     "currency": "USD",
+     "price_cents": 4980000,
+     "negotiable": true,
+     "daily_cents": null,
+     "weekly_cents": null,
+     "photo": "https://demo.yallapp.test/showroom-photos/mercedes-silhouette.jpg",
+     "status": "available",
+     "featured": false,
+     "saved": false
+    },
+    {
+     "id": 1,
+     "listing": "sale",
+     "condition": "used",
+     "title": "Porsche 911 Carrera 2",
+     "make": "Porsche",
+     "model": "911 Carrera 2",
+     "year": 1991,
+     "trim": "964",
+     "body": "classic",
+     "fuel": "petrol",
+     "transmission": "manual",
+     "mileage_km": 86000,
+     "colour": "Guards red",
+     "reference": "D-1991",
+     "currency": "USD",
+     "price_cents": 13800000,
+     "negotiable": false,
+     "daily_cents": null,
+     "weekly_cents": null,
+     "photo": "https://demo.yallapp.test/showroom-photos/porsche-964.jpg",
+     "status": "available",
+     "featured": true,
+     "saved": false
+    },
+    {
+     "id": 8,
+     "listing": "sale",
+     "condition": "used",
+     "title": "Mercedes-Benz 300 SL Gullwing",
+     "make": "Mercedes-Benz",
+     "model": "300 SL Gullwing",
+     "year": 1955,
+     "trim": null,
+     "body": "classic",
+     "fuel": "petrol",
+     "transmission": "manual",
+     "mileage_km": 0,
+     "colour": "Silver",
+     "reference": "C-1955",
+     "currency": "USD",
+     "price_cents": 167000000,
+     "negotiable": false,
+     "daily_cents": null,
+     "weekly_cents": null,
+     "photo": "https://demo.yallapp.test/showroom-photos/gullwing.jpg",
+     "status": "available",
+     "featured": false,
+     "saved": false
+    }
+   ]
+  },
+  "10": {
+   "id": 10,
+   "listing": "rent",
+   "condition": "new",
+   "title": "Audi A4 allroad quattro",
+   "make": "Audi",
+   "model": "A4 allroad quattro",
+   "year": 2024,
+   "trim": null,
+   "body": "wagon",
+   "fuel": "petrol",
+   "transmission": "automatic",
+   "mileage_km": 0,
+   "colour": "Glacier white",
+   "reference": "R-0204",
+   "currency": "USD",
+   "price_cents": null,
+   "negotiable": false,
+   "daily_cents": 15500,
+   "weekly_cents": 95000,
+   "photo": "https://demo.yallapp.test/showroom-photos/audi-allroad.jpg",
+   "status": "available",
+   "featured": false,
+   "saved": false,
+   "photos": [
+    "https://demo.yallapp.test/showroom-photos/audi-allroad.jpg",
+    "https://demo.yallapp.test/showroom-photos/interior-day.jpg"
+   ],
+   "description": "Comfortable on long roads, with room for the luggage of four.",
+   "features": [
+    "Apple CarPlay",
+    "Cruise control"
+   ],
+   "engine": "2.0L TFSI",
+   "horsepower": 265,
+   "seats": 5,
+   "doors": 5,
+   "drive": "awd",
+   "inspection": null,
+   "warranty_months": null,
+   "finance": null,
+   "can": {
+    "inquire": true,
+    "test_drive": false,
+    "rent": true
+   },
+   "similar": []
+  },
+  "11": {
+   "id": 11,
+   "listing": "rent",
+   "condition": "new",
+   "title": "Mercedes-Benz E 300",
+   "make": "Mercedes-Benz",
+   "model": "E 300",
+   "year": 2025,
+   "trim": null,
+   "body": "sedan",
+   "fuel": "petrol",
+   "transmission": "automatic",
+   "mileage_km": 0,
+   "colour": "Obsidian black",
+   "reference": "R-0300",
+   "currency": "USD",
+   "price_cents": null,
+   "negotiable": false,
+   "daily_cents": 19500,
+   "weekly_cents": 119000,
+   "photo": "https://demo.yallapp.test/showroom-photos/mercedes-e.jpg",
+   "status": "available",
+   "featured": false,
+   "saved": false,
+   "photos": [
+    "https://demo.yallapp.test/showroom-photos/mercedes-e.jpg",
+    "https://demo.yallapp.test/showroom-photos/mercedes-interior.jpg"
+   ],
+   "description": "For business trips and the airport: quiet, with a driver's assistance package.",
+   "features": [
+    "Driver assistance",
+    "Burmester sound"
+   ],
+   "engine": "2.0L turbo",
+   "horsepower": 258,
+   "seats": 5,
+   "doors": 4,
+   "drive": "rwd",
+   "inspection": null,
+   "warranty_months": null,
+   "finance": null,
+   "can": {
+    "inquire": true,
+    "test_drive": false,
+    "rent": true
+   },
+   "similar": []
+  }
+ },
+ "rent_id": 10,
+ "availability": {
+  "vehicle_id": 10,
+  "from": "2027-03-01",
+  "to": "2027-05-30",
+  "busy": [],
+  "closed_days": [],
+  "bookable": true
+ },
+ "quote": {
+  "vehicle_id": 10,
+  "pickup_date": "2027-03-03",
+  "return_date": "2027-03-06",
+  "pickup_time": "10:00",
+  "insurance": true,
+  "delivery_address": null,
+  "currency": "USD",
+  "weekly_cents": 95000,
+  "days": 3,
+  "daily_cents": 15500,
+  "weeks": 0,
+  "rent_cents": 46500,
+  "insurance_cents": 5400,
+  "delivery_cents": 0,
+  "total_cents": 51900,
+  "payment_mode": "deposit",
+  "pay_now_cents": 10380,
+  "at_pickup_cents": 41520,
+  "security": {
+   "mode": "online",
+   "cents": 44500,
+   "return_days": 7
+  },
+  "due_now_cents": 54880,
+  "available": true,
+  "terms": null
+ }
+}

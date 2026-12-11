@@ -1,10 +1,11 @@
 import Image from "next/image";
-import { SCREEN_ALT, type AppScreen, type DashboardScreen } from "@/lib/marketing";
+import { SCREEN_ALT, screenSrc, type AppScreen, type DashboardScreen } from "@/lib/marketing";
 
 /**
  * Screenshots of the app and the dashboard in simple frames drawn with CSS:
  * no pictures of real phones or browsers. The app screens are 1080 × 2340
- * PNGs in public/screens, the dashboard screens 1920 × 1200.
+ * PNGs in public/screens (260.8 a few as smaller WebP pictures,
+ * `screenSrc`), the dashboard screens 1920 × 1200.
  */
 
 const PHONE_SIZES = {
@@ -71,7 +72,7 @@ export function DeviceFrame({
     <figure className={`m-0 flex max-w-full flex-none flex-col items-center gap-3 ${className}`}>
       <PhoneFrame className={PHONE_SIZES[size]} data-screen={screen}>
         <Image
-          src={`/screens/${screen}.png`}
+          src={screenSrc(screen)}
           alt={alt ?? SCREEN_ALT[screen]}
           fill
           sizes="(max-width: 640px) 60vw, 280px"

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DeviceFrame } from "@/components/device-frame";
@@ -91,6 +92,8 @@ export async function SolutionPage({ lang, id }: { lang: Lang; id: string }) {
   // The Studio story page that tells this kind's day, if there is one.
   const storyId = storyOfSolution(s.id);
   const story = storyId ? storyCopyFor(lang) : null;
+  // 260.8 The car showroom's own parts: its kinds of car with photos, and its three templates.
+  const showroom = s.kind === "car_showroom";
   return (
     <MarketingPage
       current="solutions"
@@ -151,6 +154,8 @@ export async function SolutionPage({ lang, id }: { lang: Lang; id: string }) {
         </div>
       </Section>
 
+      {showroom ? <ShowroomKinds lang={lang} /> : null}
+
       <Section tinted>
         <div className="flex flex-wrap items-start gap-10">
           <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-8">
@@ -176,6 +181,7 @@ export async function SolutionPage({ lang, id }: { lang: Lang; id: string }) {
           <StudioLooks id={looksOf} lang={lang} />
         </Section>
       ) : null}
+      {showroom ? <ShowroomTemplates lang={lang} /> : null}
 
       <Section>
         {/* SEO: Studio's kinds keep their content in Studio, so there's no source to choose. */}
@@ -207,21 +213,24 @@ export async function SolutionPage({ lang, id }: { lang: Lang; id: string }) {
         {studio ? null : <MoreLink href={lp("/integrations")}>{m.common.allIntegrations}</MoreLink>}
       </Section>
 
-      <Section>
-        <div className="flex flex-wrap items-center justify-between gap-6 rounded-[20px] bg-peach-soft p-6 sm:p-8">
-          <div className="flex max-w-[620px] flex-col gap-2">
-            <h2 className="m-0 text-[26px] font-extrabold tracking-[-0.5px]">{formatMessage(lang, t.tryTitle, { app: s.app })}</h2>
-            <p className="m-0 text-[16px] leading-relaxed text-ink-4">{formatMessage(lang, t.tryText, { demoApp: s.demoApp })}</p>
+      {/* 260.8 Only where there is a demo app to try (the car showroom shows its templates instead). */}
+      {s.hasDemo ? (
+        <Section>
+          <div className="flex flex-wrap items-center justify-between gap-6 rounded-[20px] bg-peach-soft p-6 sm:p-8">
+            <div className="flex max-w-[620px] flex-col gap-2">
+              <h2 className="m-0 text-[26px] font-extrabold tracking-[-0.5px]">{formatMessage(lang, t.tryTitle, { app: s.app })}</h2>
+              <p className="m-0 text-[16px] leading-relaxed text-ink-4">{formatMessage(lang, t.tryText, { demoApp: s.demoApp })}</p>
+            </div>
+            <Link
+              href={studio ? `${lp("/demo/studio")}#${s.demoSlug}` : `${lp("/demo")}#${s.demoSlug}`}
+              className="flex h-[50px] items-center gap-2.5 rounded-xl bg-midnight px-[22px] text-base font-bold text-white no-underline hover:bg-ink-3 hover:text-white"
+            >
+              <Icon name="smartphone" size={20} />
+              {formatMessage(lang, t.tryButton, { demo: s.demo })}
+            </Link>
           </div>
-          <Link
-            href={studio ? `${lp("/demo/studio")}#${s.demoSlug}` : `${lp("/demo")}#${s.demoSlug}`}
-            className="flex h-[50px] items-center gap-2.5 rounded-xl bg-midnight px-[22px] text-base font-bold text-white no-underline hover:bg-ink-3 hover:text-white"
-          >
-            <Icon name="smartphone" size={20} />
-            {formatMessage(lang, t.tryButton, { demo: s.demo })}
-          </Link>
-        </div>
-      </Section>
+        </Section>
+      ) : null}
 
       {s.faq ? (
         <Section>
@@ -282,5 +291,67 @@ export async function SolutionPage({ lang, id }: { lang: Lang; id: string }) {
         </div>
       </Section>
     </MarketingPage>
+  );
+}
+
+/** 260.8 The car showroom's photos (public/showroom-photos, CC0 1.0, credited in its CREDITS.md), one per kind of car. */
+const SHOWROOM_KINDS = [
+  { photo: "camaro", width: 760, height: 449, icon: "new_releases", title: "showroomNew", text: "showroomNewText" },
+  { photo: "porsche-964", width: 760, height: 506, icon: "directions_car", title: "showroomUsed", text: "showroomUsedText" },
+  { photo: "audi-allroad", width: 760, height: 425, icon: "key", title: "showroomRent", text: "showroomRentText" },
+] as const;
+
+/** 260.8 New, used and for rent: a photo and a line for each. */
+function ShowroomKinds({ lang }: { lang: Lang }) {
+  const t = messagesFor(lang).solutions;
+  return (
+    <Section>
+      <SectionTitle title={t.showroomKindsTitle} text={t.showroomKindsText} />
+      <div className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))]">
+        {SHOWROOM_KINDS.map((k) => (
+          <article key={k.photo} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white">
+            <div className="relative aspect-[3/2] w-full bg-sand">
+              <Image src={`/showroom-photos/${k.photo}.jpg`} alt="" fill sizes="(max-width: 640px) 100vw, 380px" className="object-cover" />
+            </div>
+            <div className="flex flex-col gap-2 p-6">
+              <h3 className="m-0 flex items-center gap-2.5 text-lg font-bold">
+                <Icon name={k.icon} size={24} />
+                {t[k.title]}
+              </h3>
+              <p className="m-0 text-[15px] leading-relaxed text-ink-4">{t[k.text]}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p className="m-0 text-[13px] text-ink-4">{t.showroomPhotos}</p>
+    </Section>
+  );
+}
+
+/** 260.8 Diwan, Mizan and Layan: each template's home as the app draws it with the sample cars. */
+const SHOWROOM_TEMPLATES = [
+  { screen: "showroom-diwan-home", name: "showroomDiwan", text: "showroomDiwanText" },
+  { screen: "showroom-mizan-home", name: "showroomMizan", text: "showroomMizanText" },
+  { screen: "showroom-layan-home", name: "showroomLayan", text: "showroomLayanText" },
+] as const;
+
+function ShowroomTemplates({ lang }: { lang: Lang }) {
+  const t = messagesFor(lang).solutions;
+  const alt = screenAltFor(lang);
+  return (
+    <Section id="templates">
+      <SectionTitle title={t.showroomLooksTitle} text={t.showroomLooksText} />
+      <div className="grid gap-8 [grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))]">
+        {SHOWROOM_TEMPLATES.map((tpl) => (
+          <div key={tpl.screen} className="flex flex-col items-center gap-4 text-center">
+            <DeviceFrame screen={tpl.screen} size="sm" alt={alt[tpl.screen]} />
+            <div className="flex max-w-[260px] flex-col gap-1">
+              <h3 className="m-0 text-lg font-bold">{t[tpl.name]}</h3>
+              <p className="m-0 text-[15px] leading-relaxed text-ink-4">{t[tpl.text]}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Section>
   );
 }

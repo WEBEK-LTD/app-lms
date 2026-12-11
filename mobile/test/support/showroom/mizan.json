@@ -1,0 +1,2239 @@
+{
+ "screens": {
+  "sign_in": {
+   "style": "photo",
+   "image_url": "https://demo.yallapp.test/showroom-photos/camaro.jpg",
+   "title": {
+    "en": "Sign in.",
+    "ar": "تسجيل الدخول.",
+    "tr": "Giriş yap."
+   },
+   "subtitle": {
+    "en": "Your saved cars, test drives and rentals in one place.",
+    "ar": "سياراتك المحفوظة وتجارب القيادة والإيجارات في مكان واحد.",
+    "tr": "Kaydettiğin araçlar, test sürüşleri ve kiralamalar tek yerde."
+   },
+   "show_logo": true
+  },
+  "launch": {
+   "look": "monogram",
+   "background": {
+    "type": "color",
+    "color": "#0C0D0F",
+    "from": null,
+    "to": null,
+    "direction": "vertical",
+    "image_url": null,
+    "overlay": null,
+    "text_color": "#F2F3F4"
+   },
+   "background_dark": null,
+   "logo": "icon",
+   "logo_url": "https://demo.yallapp.test/showroom-photos/mark-mizan.png",
+   "logo_size": "l",
+   "logo_shape": "rounded",
+   "title": {},
+   "subtitle": {
+    "en": "Your saved cars, test drives and rentals in one place.",
+    "ar": "سياراتك المحفوظة وتجارب القيادة والإيجارات في مكان واحد.",
+    "tr": "Kaydettiğin araçlar, test sürüşleri ve kiralamalar tek yerde."
+   },
+   "loader": "bar",
+   "theme": "system",
+   "main_color": "#0C0D0F",
+   "second_color": "#E1251B"
+  },
+  "system": {
+   "look": "glass"
+  }
+ },
+ "layout": {
+  "appearance": {
+   "template": "minimal",
+   "theme_mode": "dark",
+   "user_can_change_mode": true,
+   "font": "DM Sans",
+   "corners": "soft",
+   "cards": "outlined",
+   "secondary_color": "#0C0D0F",
+   "font_family": "IBM Plex Sans Condensed",
+   "arabic_font": "IBM Plex Sans Arabic",
+   "dark_background": "#0C0D0F",
+   "dark_surface": "#15171A",
+   "light_background": "#F2F3F4",
+   "light_surface": "#FFFFFF",
+   "light_link": "#E1251B",
+   "font_files": [
+    {
+     "url": "https://demo.yallapp.test/api/v1/fonts/ofl/ibmplexsanscondensed/IBMPlexSansCondensed-Regular.ttf",
+     "weight": 400
+    },
+    {
+     "url": "https://demo.yallapp.test/api/v1/fonts/ofl/ibmplexsanscondensed/IBMPlexSansCondensed-Medium.ttf",
+     "weight": 500
+    },
+    {
+     "url": "https://demo.yallapp.test/api/v1/fonts/ofl/ibmplexsanscondensed/IBMPlexSansCondensed-SemiBold.ttf",
+     "weight": 600
+    },
+    {
+     "url": "https://demo.yallapp.test/api/v1/fonts/ofl/ibmplexsanscondensed/IBMPlexSansCondensed-Bold.ttf",
+     "weight": 700
+    }
+   ],
+   "arabic_font_files": [
+    {
+     "url": "https://demo.yallapp.test/api/v1/fonts/ofl/ibmplexsansarabic/IBMPlexSansArabic-Regular.ttf",
+     "weight": 400
+    },
+    {
+     "url": "https://demo.yallapp.test/api/v1/fonts/ofl/ibmplexsansarabic/IBMPlexSansArabic-Medium.ttf",
+     "weight": 500
+    },
+    {
+     "url": "https://demo.yallapp.test/api/v1/fonts/ofl/ibmplexsansarabic/IBMPlexSansArabic-SemiBold.ttf",
+     "weight": 600
+    },
+    {
+     "url": "https://demo.yallapp.test/api/v1/fonts/ofl/ibmplexsansarabic/IBMPlexSansArabic-Bold.ttf",
+     "weight": 700
+    }
+   ],
+   "page_fonts": [
+    {
+     "family": "IBM Plex Mono",
+     "files": [
+      {
+       "url": "https://demo.yallapp.test/api/v1/fonts/ofl/ibmplexmono/IBMPlexMono-Regular.ttf",
+       "weight": 400
+      },
+      {
+       "url": "https://demo.yallapp.test/api/v1/fonts/ofl/ibmplexmono/IBMPlexMono-Medium.ttf",
+       "weight": 500
+      },
+      {
+       "url": "https://demo.yallapp.test/api/v1/fonts/ofl/ibmplexmono/IBMPlexMono-SemiBold.ttf",
+       "weight": 600
+      },
+      {
+       "url": "https://demo.yallapp.test/api/v1/fonts/ofl/ibmplexmono/IBMPlexMono-Bold.ttf",
+       "weight": 700
+      }
+     ]
+    }
+   ]
+  },
+  "languages": {
+   "default": "en",
+   "available": [
+    "en"
+   ]
+  },
+  "tabs": [
+   {
+    "id": "home",
+    "label": "Home",
+    "icon": "dashboard",
+    "target": {
+     "type": "page",
+     "page_slug": "home"
+    },
+    "translations": {
+     "ar": {
+      "label": "الرئيسية"
+     },
+     "tr": {
+      "label": "Ana sayfa"
+     }
+    }
+   },
+   {
+    "id": "cars",
+    "label": "Cars",
+    "icon": "directions_car",
+    "target": {
+     "type": "page",
+     "page_slug": "cars"
+    }
+   },
+   {
+    "id": "saved",
+    "label": "Saved",
+    "icon": "bookmark",
+    "target": {
+     "type": "page",
+     "page_slug": "saved"
+    },
+    "translations": {
+     "ar": {
+      "label": "المحفوظة"
+     },
+     "tr": {
+      "label": "Kaydedilenler"
+     }
+    }
+   },
+   {
+    "id": "bookings",
+    "label": "Bookings",
+    "icon": "event_available",
+    "target": {
+     "type": "page",
+     "page_slug": "bookings"
+    },
+    "translations": {
+     "ar": {
+      "label": "الحجوزات"
+     },
+     "tr": {
+      "label": "Rezervasyonlar"
+     }
+    }
+   },
+   {
+    "id": "account",
+    "label": "Account",
+    "icon": "person",
+    "target": {
+     "type": "page",
+     "page_slug": "account"
+    },
+    "translations": {
+     "ar": {
+      "label": "حسابي"
+     },
+     "tr": {
+      "label": "Hesabım"
+     }
+    }
+   }
+  ],
+  "pages": [
+   {
+    "slug": "home",
+    "title": "Home",
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": [],
+    "studio": {
+     "header": {
+      "type": "logo_actions",
+      "buttons": [
+       "menu",
+       "notifications",
+       "account"
+      ],
+      "background": "#F2F3F4",
+      "color": "#0C0D0F",
+      "dark_background": "#0C0D0F",
+      "dark_color": "#F2F3F4"
+     },
+     "background": "#F2F3F4",
+     "dark_background": "#0C0D0F",
+     "body": {
+      "id": "sr-1",
+      "type": "column",
+      "gap": 0,
+      "padding": {
+       "top": 0,
+       "end": 0,
+       "bottom": 28,
+       "start": 0
+      },
+      "children": [
+       {
+        "id": "sr-2",
+        "type": "row",
+        "cross": "center",
+        "gap": 10,
+        "padding": {
+         "top": 8,
+         "end": 16,
+         "bottom": 10,
+         "start": 16
+        },
+        "children": [
+         {
+          "id": "sr-3",
+          "type": "text",
+          "text": "00",
+          "color": "#E1251B",
+          "dark_color": "#E1251B",
+          "font": {
+           "family": "IBM Plex Mono",
+           "size": 12,
+           "weight": 500
+          }
+         },
+         {
+          "id": "sr-4",
+          "type": "text",
+          "text": "In stock now",
+          "color": "#0C0D0F",
+          "dark_color": "#F2F3F4",
+          "font": {
+           "size": 13,
+           "weight": 700,
+           "letter_spacing": 1.4,
+           "uppercase": true
+          },
+          "translations": {
+           "ar": {
+            "text": "المتوفر الآن"
+           },
+           "tr": {
+            "text": "Şu an stokta"
+           }
+          }
+         },
+         {
+          "id": "sr-5",
+          "type": "row",
+          "width": "fill",
+          "height": 1,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "sr-6",
+        "type": "row",
+        "gap": 8,
+        "padding": {
+         "top": 4,
+         "end": 16,
+         "bottom": 0,
+         "start": 16
+        },
+        "children": [
+         {
+          "id": "sr-7",
+          "type": "column",
+          "name": "New",
+          "width": "fill",
+          "gap": 10,
+          "padding": {
+           "top": 14,
+           "end": 12,
+           "bottom": 14,
+           "start": 12
+          },
+          "action": {
+           "type": "screen",
+           "screen": "showroom_cars"
+          },
+          "radius": 4,
+          "background": "#FFFFFF",
+          "dark_background": "#15171A",
+          "border_color": "#D5D8DC",
+          "dark_border_color": "#2B2F34",
+          "border_width": 1,
+          "children": [
+           {
+            "id": "sr-8",
+            "type": "icon",
+            "icon": "new_releases",
+            "icon_size": 22,
+            "color": "#E1251B",
+            "dark_color": "#E1251B"
+           },
+           {
+            "id": "sr-9",
+            "type": "text",
+            "text": "New",
+            "color": "#0C0D0F",
+            "dark_color": "#F2F3F4",
+            "font": {
+             "size": 13,
+             "weight": 700,
+             "letter_spacing": 0.6,
+             "uppercase": true
+            },
+            "max_lines": 1,
+            "translations": {
+             "ar": {
+              "text": "جديدة"
+             },
+             "tr": {
+              "text": "Sıfır"
+             }
+            }
+           }
+          ]
+         },
+         {
+          "id": "sr-10",
+          "type": "column",
+          "name": "Used",
+          "width": "fill",
+          "gap": 10,
+          "padding": {
+           "top": 14,
+           "end": 12,
+           "bottom": 14,
+           "start": 12
+          },
+          "action": {
+           "type": "screen",
+           "screen": "showroom_cars"
+          },
+          "radius": 4,
+          "background": "#FFFFFF",
+          "dark_background": "#15171A",
+          "border_color": "#D5D8DC",
+          "dark_border_color": "#2B2F34",
+          "border_width": 1,
+          "children": [
+           {
+            "id": "sr-11",
+            "type": "icon",
+            "icon": "verified",
+            "icon_size": 22,
+            "color": "#E1251B",
+            "dark_color": "#E1251B"
+           },
+           {
+            "id": "sr-12",
+            "type": "text",
+            "text": "Used",
+            "color": "#0C0D0F",
+            "dark_color": "#F2F3F4",
+            "font": {
+             "size": 13,
+             "weight": 700,
+             "letter_spacing": 0.6,
+             "uppercase": true
+            },
+            "max_lines": 1,
+            "translations": {
+             "ar": {
+              "text": "مستعملة"
+             },
+             "tr": {
+              "text": "İkinci el"
+             }
+            }
+           }
+          ]
+         },
+         {
+          "id": "sr-13",
+          "type": "column",
+          "name": "For rent",
+          "width": "fill",
+          "gap": 10,
+          "padding": {
+           "top": 14,
+           "end": 12,
+           "bottom": 14,
+           "start": 12
+          },
+          "action": {
+           "type": "screen",
+           "screen": "showroom_rent"
+          },
+          "radius": 4,
+          "background": "#FFFFFF",
+          "dark_background": "#15171A",
+          "border_color": "#D5D8DC",
+          "dark_border_color": "#2B2F34",
+          "border_width": 1,
+          "children": [
+           {
+            "id": "sr-14",
+            "type": "icon",
+            "icon": "key",
+            "icon_size": 22,
+            "color": "#E1251B",
+            "dark_color": "#E1251B"
+           },
+           {
+            "id": "sr-15",
+            "type": "text",
+            "text": "For rent",
+            "color": "#0C0D0F",
+            "dark_color": "#F2F3F4",
+            "font": {
+             "size": 13,
+             "weight": 700,
+             "letter_spacing": 0.6,
+             "uppercase": true
+            },
+            "max_lines": 1,
+            "translations": {
+             "ar": {
+              "text": "للإيجار"
+             },
+             "tr": {
+              "text": "Kiralık"
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "sr-16",
+        "type": "row",
+        "name": "Make, model or year",
+        "cross": "center",
+        "gap": 10,
+        "height": 50,
+        "padding": {
+         "top": 0,
+         "end": 14,
+         "bottom": 0,
+         "start": 14
+        },
+        "action": {
+         "type": "screen",
+         "screen": "showroom_cars"
+        },
+        "margin": {
+         "top": 12,
+         "end": 16,
+         "bottom": 0,
+         "start": 16
+        },
+        "radius": 4,
+        "background": "#FFFFFF",
+        "dark_background": "#15171A",
+        "border_color": "#D5D8DC",
+        "dark_border_color": "#2B2F34",
+        "border_width": 1,
+        "children": [
+         {
+          "id": "sr-17",
+          "type": "icon",
+          "icon": "search",
+          "icon_size": 20,
+          "color": "#5B6168",
+          "dark_color": "#8B9096"
+         },
+         {
+          "id": "sr-18",
+          "type": "text",
+          "text": "Make, model or year",
+          "color": "#5B6168",
+          "dark_color": "#8B9096",
+          "font": {
+           "size": 14
+          },
+          "width": "fill",
+          "max_lines": 1,
+          "translations": {
+           "ar": {
+            "text": "الماركة أو الطراز أو السنة"
+           },
+           "tr": {
+            "text": "Marka, model veya yıl"
+           }
+          }
+         },
+         {
+          "id": "sr-19",
+          "type": "icon",
+          "icon": "tune",
+          "icon_size": 20,
+          "color": "#0C0D0F",
+          "dark_color": "#F2F3F4"
+         }
+        ]
+       },
+       {
+        "id": "sr-20",
+        "type": "row",
+        "cross": "center",
+        "gap": 10,
+        "padding": {
+         "top": 24,
+         "end": 16,
+         "bottom": 10,
+         "start": 16
+        },
+        "children": [
+         {
+          "id": "sr-21",
+          "type": "text",
+          "text": "01",
+          "color": "#E1251B",
+          "dark_color": "#E1251B",
+          "font": {
+           "family": "IBM Plex Mono",
+           "size": 12,
+           "weight": 500
+          }
+         },
+         {
+          "id": "sr-22",
+          "type": "text",
+          "text": "Featured",
+          "color": "#0C0D0F",
+          "dark_color": "#F2F3F4",
+          "font": {
+           "size": 13,
+           "weight": 700,
+           "letter_spacing": 1.4,
+           "uppercase": true
+          },
+          "translations": {
+           "ar": {
+            "text": "المميّزة"
+           },
+           "tr": {
+            "text": "Öne çıkan"
+           }
+          }
+         },
+         {
+          "id": "sr-23",
+          "type": "row",
+          "width": "fill",
+          "height": 1,
+          "children": []
+         },
+         {
+          "id": "sr-24",
+          "type": "text",
+          "text": "See all",
+          "color": "#5B6168",
+          "dark_color": "#8B9096",
+          "font": {
+           "size": 12,
+           "weight": 600,
+           "letter_spacing": 0.8,
+           "uppercase": true
+          },
+          "action": {
+           "type": "screen",
+           "screen": "showroom_cars"
+          },
+          "translations": {
+           "ar": {
+            "text": "عرض الكل"
+           },
+           "tr": {
+            "text": "Tümünü gör"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "id": "sr-36",
+        "type": "items",
+        "name": "Featured",
+        "source": "showroom_cars",
+        "layout": "list",
+        "query": {
+         "limit": 1,
+         "category_id": null,
+         "featured": true,
+         "sort": "newest",
+         "ids": []
+        },
+        "card": {
+         "id": "sr-25",
+         "type": "column",
+         "width": "fill",
+         "gap": 0,
+         "radius": 4,
+         "background": "#FFFFFF",
+         "dark_background": "#15171A",
+         "border_color": "#D5D8DC",
+         "dark_border_color": "#2B2F34",
+         "border_width": 1,
+         "children": [
+          {
+           "id": "sr-26",
+           "type": "image",
+           "bind": "image",
+           "width": "fill",
+           "height": 200,
+           "fit": "cover",
+           "corners": {
+            "top_start": 4,
+            "top_end": 4
+           },
+           "background": "#D5D8DC",
+           "dark_background": "#2B2F34"
+          },
+          {
+           "id": "sr-27",
+           "type": "column",
+           "gap": 6,
+           "padding": {
+            "top": 14,
+            "end": 14,
+            "bottom": 14,
+            "start": 14
+           },
+           "children": [
+            {
+             "id": "sr-28",
+             "type": "row",
+             "gap": 8,
+             "cross": "center",
+             "children": [
+              {
+               "id": "sr-29",
+               "type": "text",
+               "bind": "tag",
+               "max_lines": 1,
+               "color": "#5B6168",
+               "dark_color": "#8B9096",
+               "font": {
+                "size": 11,
+                "weight": 700,
+                "letter_spacing": 1.4,
+                "uppercase": true
+               }
+              },
+              {
+               "id": "sr-30",
+               "type": "text",
+               "bind": "badge",
+               "max_lines": 1,
+               "color": "#FFFFFF",
+               "dark_color": "#FFFFFF",
+               "background": "#E1251B",
+               "dark_background": "#E1251B",
+               "radius": 2,
+               "padding": {
+                "top": 2,
+                "end": 6,
+                "bottom": 2,
+                "start": 6
+               },
+               "font": {
+                "size": 10.5,
+                "weight": 700,
+                "letter_spacing": 0.8,
+                "uppercase": true
+               }
+              }
+             ]
+            },
+            {
+             "id": "sr-31",
+             "type": "text",
+             "bind": "title",
+             "max_lines": 2,
+             "color": "#0C0D0F",
+             "dark_color": "#F2F3F4",
+             "font": {
+              "size": 22,
+              "weight": 700,
+              "line_height": 1.15
+             }
+            },
+            {
+             "id": "sr-32",
+             "type": "text",
+             "bind": "subtitle",
+             "max_lines": 1,
+             "color": "#5B6168",
+             "dark_color": "#8B9096",
+             "font": {
+              "size": 13
+             }
+            },
+            {
+             "id": "sr-33",
+             "type": "row",
+             "width": "fill",
+             "height": 1,
+             "background": "#D5D8DC",
+             "dark_background": "#2B2F34",
+             "margin": {
+              "top": 6,
+              "end": 0,
+              "bottom": 6,
+              "start": 0
+             },
+             "children": []
+            },
+            {
+             "id": "sr-34",
+             "type": "text",
+             "bind": "line",
+             "max_lines": 1,
+             "color": "#0C0D0F",
+             "dark_color": "#F2F3F4",
+             "font": {
+              "size": 13,
+              "weight": 600,
+              "letter_spacing": 0.4
+             }
+            },
+            {
+             "id": "sr-35",
+             "type": "text",
+             "bind": "price",
+             "max_lines": 1,
+             "color": "#0C0D0F",
+             "dark_color": "#F2F3F4",
+             "font": {
+              "size": 20,
+              "weight": 700
+             },
+             "margin": {
+              "top": 4,
+              "end": 0,
+              "bottom": 0,
+              "start": 0
+             }
+            }
+           ]
+          }
+         ]
+        },
+        "margin": {
+         "top": 0,
+         "end": 16,
+         "bottom": 0,
+         "start": 16
+        }
+       },
+       {
+        "id": "sr-37",
+        "type": "row",
+        "cross": "center",
+        "gap": 10,
+        "padding": {
+         "top": 24,
+         "end": 16,
+         "bottom": 10,
+         "start": 16
+        },
+        "children": [
+         {
+          "id": "sr-38",
+          "type": "text",
+          "text": "02",
+          "color": "#E1251B",
+          "dark_color": "#E1251B",
+          "font": {
+           "family": "IBM Plex Mono",
+           "size": 12,
+           "weight": 500
+          }
+         },
+         {
+          "id": "sr-39",
+          "type": "text",
+          "text": "The makes",
+          "color": "#0C0D0F",
+          "dark_color": "#F2F3F4",
+          "font": {
+           "size": 13,
+           "weight": 700,
+           "letter_spacing": 1.4,
+           "uppercase": true
+          },
+          "translations": {
+           "ar": {
+            "text": "الماركات"
+           },
+           "tr": {
+            "text": "Markalar"
+           }
+          }
+         },
+         {
+          "id": "sr-40",
+          "type": "row",
+          "width": "fill",
+          "height": 1,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "sr-41",
+        "type": "grid",
+        "name": "The makes",
+        "columns": 3,
+        "gap": 8,
+        "padding": {
+         "top": 0,
+         "end": 16,
+         "bottom": 0,
+         "start": 16
+        },
+        "children": [
+         {
+          "id": "sr-42",
+          "type": "row",
+          "cross": "center",
+          "gap": 4,
+          "height": 46,
+          "padding": {
+           "top": 0,
+           "end": 10,
+           "bottom": 0,
+           "start": 10
+          },
+          "action": {
+           "type": "screen",
+           "screen": "showroom_cars"
+          },
+          "radius": 4,
+          "background": "#FFFFFF",
+          "dark_background": "#15171A",
+          "border_color": "#D5D8DC",
+          "dark_border_color": "#2B2F34",
+          "border_width": 1,
+          "children": [
+           {
+            "id": "sr-43",
+            "type": "text",
+            "text": "Mercedes-Benz",
+            "color": "#0C0D0F",
+            "dark_color": "#F2F3F4",
+            "font": {
+             "size": 12.5,
+             "weight": 600
+            },
+            "width": "fill",
+            "max_lines": 1
+           },
+           {
+            "id": "sr-44",
+            "type": "icon",
+            "icon": "chevron_right",
+            "icon_size": 16,
+            "color": "#5B6168",
+            "dark_color": "#8B9096",
+            "mirror": true
+           }
+          ]
+         },
+         {
+          "id": "sr-45",
+          "type": "row",
+          "cross": "center",
+          "gap": 4,
+          "height": 46,
+          "padding": {
+           "top": 0,
+           "end": 10,
+           "bottom": 0,
+           "start": 10
+          },
+          "action": {
+           "type": "screen",
+           "screen": "showroom_cars"
+          },
+          "radius": 4,
+          "background": "#FFFFFF",
+          "dark_background": "#15171A",
+          "border_color": "#D5D8DC",
+          "dark_border_color": "#2B2F34",
+          "border_width": 1,
+          "children": [
+           {
+            "id": "sr-46",
+            "type": "text",
+            "text": "Porsche",
+            "color": "#0C0D0F",
+            "dark_color": "#F2F3F4",
+            "font": {
+             "size": 12.5,
+             "weight": 600
+            },
+            "width": "fill",
+            "max_lines": 1
+           },
+           {
+            "id": "sr-47",
+            "type": "icon",
+            "icon": "chevron_right",
+            "icon_size": 16,
+            "color": "#5B6168",
+            "dark_color": "#8B9096",
+            "mirror": true
+           }
+          ]
+         },
+         {
+          "id": "sr-48",
+          "type": "row",
+          "cross": "center",
+          "gap": 4,
+          "height": 46,
+          "padding": {
+           "top": 0,
+           "end": 10,
+           "bottom": 0,
+           "start": 10
+          },
+          "action": {
+           "type": "screen",
+           "screen": "showroom_cars"
+          },
+          "radius": 4,
+          "background": "#FFFFFF",
+          "dark_background": "#15171A",
+          "border_color": "#D5D8DC",
+          "dark_border_color": "#2B2F34",
+          "border_width": 1,
+          "children": [
+           {
+            "id": "sr-49",
+            "type": "text",
+            "text": "Lexus",
+            "color": "#0C0D0F",
+            "dark_color": "#F2F3F4",
+            "font": {
+             "size": 12.5,
+             "weight": 600
+            },
+            "width": "fill",
+            "max_lines": 1
+           },
+           {
+            "id": "sr-50",
+            "type": "icon",
+            "icon": "chevron_right",
+            "icon_size": 16,
+            "color": "#5B6168",
+            "dark_color": "#8B9096",
+            "mirror": true
+           }
+          ]
+         },
+         {
+          "id": "sr-51",
+          "type": "row",
+          "cross": "center",
+          "gap": 4,
+          "height": 46,
+          "padding": {
+           "top": 0,
+           "end": 10,
+           "bottom": 0,
+           "start": 10
+          },
+          "action": {
+           "type": "screen",
+           "screen": "showroom_cars"
+          },
+          "radius": 4,
+          "background": "#FFFFFF",
+          "dark_background": "#15171A",
+          "border_color": "#D5D8DC",
+          "dark_border_color": "#2B2F34",
+          "border_width": 1,
+          "children": [
+           {
+            "id": "sr-52",
+            "type": "text",
+            "text": "Range Rover",
+            "color": "#0C0D0F",
+            "dark_color": "#F2F3F4",
+            "font": {
+             "size": 12.5,
+             "weight": 600
+            },
+            "width": "fill",
+            "max_lines": 1
+           },
+           {
+            "id": "sr-53",
+            "type": "icon",
+            "icon": "chevron_right",
+            "icon_size": 16,
+            "color": "#5B6168",
+            "dark_color": "#8B9096",
+            "mirror": true
+           }
+          ]
+         },
+         {
+          "id": "sr-54",
+          "type": "row",
+          "cross": "center",
+          "gap": 4,
+          "height": 46,
+          "padding": {
+           "top": 0,
+           "end": 10,
+           "bottom": 0,
+           "start": 10
+          },
+          "action": {
+           "type": "screen",
+           "screen": "showroom_cars"
+          },
+          "radius": 4,
+          "background": "#FFFFFF",
+          "dark_background": "#15171A",
+          "border_color": "#D5D8DC",
+          "dark_border_color": "#2B2F34",
+          "border_width": 1,
+          "children": [
+           {
+            "id": "sr-55",
+            "type": "text",
+            "text": "Toyota",
+            "color": "#0C0D0F",
+            "dark_color": "#F2F3F4",
+            "font": {
+             "size": 12.5,
+             "weight": 600
+            },
+            "width": "fill",
+            "max_lines": 1
+           },
+           {
+            "id": "sr-56",
+            "type": "icon",
+            "icon": "chevron_right",
+            "icon_size": 16,
+            "color": "#5B6168",
+            "dark_color": "#8B9096",
+            "mirror": true
+           }
+          ]
+         },
+         {
+          "id": "sr-57",
+          "type": "row",
+          "cross": "center",
+          "gap": 4,
+          "height": 46,
+          "padding": {
+           "top": 0,
+           "end": 10,
+           "bottom": 0,
+           "start": 10
+          },
+          "action": {
+           "type": "screen",
+           "screen": "showroom_cars"
+          },
+          "radius": 4,
+          "background": "#FFFFFF",
+          "dark_background": "#15171A",
+          "border_color": "#D5D8DC",
+          "dark_border_color": "#2B2F34",
+          "border_width": 1,
+          "children": [
+           {
+            "id": "sr-58",
+            "type": "text",
+            "text": "BMW",
+            "color": "#0C0D0F",
+            "dark_color": "#F2F3F4",
+            "font": {
+             "size": 12.5,
+             "weight": 600
+            },
+            "width": "fill",
+            "max_lines": 1
+           },
+           {
+            "id": "sr-59",
+            "type": "icon",
+            "icon": "chevron_right",
+            "icon_size": 16,
+            "color": "#5B6168",
+            "dark_color": "#8B9096",
+            "mirror": true
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "sr-60",
+        "type": "row",
+        "cross": "center",
+        "gap": 10,
+        "padding": {
+         "top": 24,
+         "end": 16,
+         "bottom": 10,
+         "start": 16
+        },
+        "children": [
+         {
+          "id": "sr-61",
+          "type": "text",
+          "text": "03",
+          "color": "#E1251B",
+          "dark_color": "#E1251B",
+          "font": {
+           "family": "IBM Plex Mono",
+           "size": 12,
+           "weight": 500
+          }
+         },
+         {
+          "id": "sr-62",
+          "type": "text",
+          "text": "Just arrived",
+          "color": "#0C0D0F",
+          "dark_color": "#F2F3F4",
+          "font": {
+           "size": 13,
+           "weight": 700,
+           "letter_spacing": 1.4,
+           "uppercase": true
+          },
+          "translations": {
+           "ar": {
+            "text": "وصل حديثاً"
+           },
+           "tr": {
+            "text": "Yeni gelenler"
+           }
+          }
+         },
+         {
+          "id": "sr-63",
+          "type": "row",
+          "width": "fill",
+          "height": 1,
+          "children": []
+         },
+         {
+          "id": "sr-64",
+          "type": "text",
+          "text": "See all",
+          "color": "#5B6168",
+          "dark_color": "#8B9096",
+          "font": {
+           "size": 12,
+           "weight": 600,
+           "letter_spacing": 0.8,
+           "uppercase": true
+          },
+          "action": {
+           "type": "screen",
+           "screen": "showroom_cars"
+          },
+          "translations": {
+           "ar": {
+            "text": "عرض الكل"
+           },
+           "tr": {
+            "text": "Tümünü gör"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "id": "sr-71",
+        "type": "items",
+        "name": "Just arrived",
+        "source": "showroom_cars",
+        "layout": "list",
+        "query": {
+         "limit": 3,
+         "category_id": null,
+         "featured": false,
+         "sort": "newest",
+         "ids": []
+        },
+        "card": {
+         "id": "sr-65",
+         "type": "row",
+         "width": "fill",
+         "gap": 12,
+         "cross": "center",
+         "padding": {
+          "top": 10,
+          "end": 10,
+          "bottom": 10,
+          "start": 10
+         },
+         "radius": 4,
+         "background": "#FFFFFF",
+         "dark_background": "#15171A",
+         "border_color": "#D5D8DC",
+         "dark_border_color": "#2B2F34",
+         "border_width": 1,
+         "children": [
+          {
+           "id": "sr-66",
+           "type": "image",
+           "bind": "image",
+           "width": 104,
+           "height": 72,
+           "radius": 2,
+           "fit": "cover",
+           "background": "#D5D8DC",
+           "dark_background": "#2B2F34"
+          },
+          {
+           "id": "sr-67",
+           "type": "column",
+           "width": "fill",
+           "gap": 3,
+           "children": [
+            {
+             "id": "sr-68",
+             "type": "text",
+             "bind": "title",
+             "max_lines": 1,
+             "color": "#0C0D0F",
+             "dark_color": "#F2F3F4",
+             "font": {
+              "size": 15,
+              "weight": 700
+             }
+            },
+            {
+             "id": "sr-69",
+             "type": "text",
+             "bind": "subtitle",
+             "max_lines": 1,
+             "color": "#5B6168",
+             "dark_color": "#8B9096",
+             "font": {
+              "size": 12
+             }
+            },
+            {
+             "id": "sr-70",
+             "type": "text",
+             "bind": "price",
+             "max_lines": 1,
+             "color": "#0C0D0F",
+             "dark_color": "#F2F3F4",
+             "font": {
+              "size": 15,
+              "weight": 700
+             }
+            }
+           ]
+          }
+         ]
+        },
+        "gap": 8,
+        "margin": {
+         "top": 0,
+         "end": 16,
+         "bottom": 0,
+         "start": 16
+        }
+       },
+       {
+        "id": "sr-72",
+        "type": "row",
+        "cross": "center",
+        "gap": 10,
+        "padding": {
+         "top": 24,
+         "end": 16,
+         "bottom": 10,
+         "start": 16
+        },
+        "children": [
+         {
+          "id": "sr-73",
+          "type": "text",
+          "text": "04",
+          "color": "#E1251B",
+          "dark_color": "#E1251B",
+          "font": {
+           "family": "IBM Plex Mono",
+           "size": 12,
+           "weight": 500
+          }
+         },
+         {
+          "id": "sr-74",
+          "type": "text",
+          "text": "Cars for rent",
+          "color": "#0C0D0F",
+          "dark_color": "#F2F3F4",
+          "font": {
+           "size": 13,
+           "weight": 700,
+           "letter_spacing": 1.4,
+           "uppercase": true
+          },
+          "translations": {
+           "ar": {
+            "text": "سيارات للإيجار"
+           },
+           "tr": {
+            "text": "Kiralık araçlar"
+           }
+          }
+         },
+         {
+          "id": "sr-75",
+          "type": "row",
+          "width": "fill",
+          "height": 1,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "sr-76",
+        "type": "row",
+        "gap": 8,
+        "padding": {
+         "top": 0,
+         "end": 16,
+         "bottom": 0,
+         "start": 16
+        },
+        "children": [
+         {
+          "id": "sr-77",
+          "type": "column",
+          "name": "Rent by the day",
+          "width": "fill",
+          "gap": 8,
+          "padding": {
+           "top": 14,
+           "end": 14,
+           "bottom": 14,
+           "start": 14
+          },
+          "action": {
+           "type": "screen",
+           "screen": "showroom_rent"
+          },
+          "radius": 4,
+          "background": "#FFFFFF",
+          "dark_background": "#15171A",
+          "border_color": "#D5D8DC",
+          "dark_border_color": "#2B2F34",
+          "border_width": 1,
+          "children": [
+           {
+            "id": "sr-78",
+            "type": "row",
+            "cross": "center",
+            "children": [
+             {
+              "id": "sr-79",
+              "type": "icon",
+              "icon": "event_available",
+              "icon_size": 22,
+              "color": "#E1251B",
+              "dark_color": "#E1251B"
+             },
+             {
+              "id": "sr-80",
+              "type": "row",
+              "width": "fill",
+              "height": 1,
+              "children": []
+             },
+             {
+              "id": "sr-81",
+              "type": "icon",
+              "icon": "arrow_outward",
+              "icon_size": 18,
+              "color": "#5B6168",
+              "dark_color": "#8B9096",
+              "mirror": true
+             }
+            ]
+           },
+           {
+            "id": "sr-82",
+            "type": "text",
+            "text": "Rent by the day",
+            "color": "#0C0D0F",
+            "dark_color": "#F2F3F4",
+            "font": {
+             "size": 14,
+             "weight": 700,
+             "letter_spacing": 0.4,
+             "uppercase": true
+            },
+            "max_lines": 2,
+            "translations": {
+             "ar": {
+              "text": "استأجر باليوم"
+             },
+             "tr": {
+              "text": "Günlük kirala"
+             }
+            }
+           },
+           {
+            "id": "sr-83",
+            "type": "text",
+            "text": "Choose your days, pay a deposit in the app and the rest when you pick the car up.",
+            "color": "#5B6168",
+            "dark_color": "#8B9096",
+            "font": {
+             "size": 12,
+             "line_height": 1.45
+            },
+            "max_lines": 4,
+            "translations": {
+             "ar": {
+              "text": "اختر أيامك، وادفع عربوناً في التطبيق والباقي عند استلام السيارة."
+             },
+             "tr": {
+              "text": "Günlerini seç, uygulamada kapora öde, kalanını aracı teslim alırken öde."
+             }
+            }
+           }
+          ]
+         },
+         {
+          "id": "sr-84",
+          "type": "column",
+          "name": "Sell your car",
+          "width": "fill",
+          "gap": 8,
+          "padding": {
+           "top": 14,
+           "end": 14,
+           "bottom": 14,
+           "start": 14
+          },
+          "action": {
+           "type": "screen",
+           "screen": "showroom_sell"
+          },
+          "radius": 4,
+          "background": "#FFFFFF",
+          "dark_background": "#15171A",
+          "border_color": "#D5D8DC",
+          "dark_border_color": "#2B2F34",
+          "border_width": 1,
+          "children": [
+           {
+            "id": "sr-85",
+            "type": "row",
+            "cross": "center",
+            "children": [
+             {
+              "id": "sr-86",
+              "type": "icon",
+              "icon": "sell",
+              "icon_size": 22,
+              "color": "#E1251B",
+              "dark_color": "#E1251B"
+             },
+             {
+              "id": "sr-87",
+              "type": "row",
+              "width": "fill",
+              "height": 1,
+              "children": []
+             },
+             {
+              "id": "sr-88",
+              "type": "icon",
+              "icon": "arrow_outward",
+              "icon_size": 18,
+              "color": "#5B6168",
+              "dark_color": "#8B9096",
+              "mirror": true
+             }
+            ]
+           },
+           {
+            "id": "sr-89",
+            "type": "text",
+            "text": "Sell your car",
+            "color": "#0C0D0F",
+            "dark_color": "#F2F3F4",
+            "font": {
+             "size": 14,
+             "weight": 700,
+             "letter_spacing": 0.4,
+             "uppercase": true
+            },
+            "max_lines": 2,
+            "translations": {
+             "ar": {
+              "text": "بِع سيارتك"
+             },
+             "tr": {
+              "text": "Aracını sat"
+             }
+            }
+           },
+           {
+            "id": "sr-90",
+            "type": "text",
+            "text": "An offer on your car within 24 hours",
+            "color": "#5B6168",
+            "dark_color": "#8B9096",
+            "font": {
+             "size": 12,
+             "line_height": 1.45
+            },
+            "max_lines": 4,
+            "translations": {
+             "ar": {
+              "text": "عرض على سيارتك خلال 24 ساعة"
+             },
+             "tr": {
+              "text": "24 saat içinde aracına teklif"
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "sr-91",
+        "type": "button",
+        "text": "Book a test drive",
+        "width": "fill",
+        "height": 48,
+        "radius": 4,
+        "background": "#E1251B",
+        "dark_background": "#E1251B",
+        "color": "#FFFFFF",
+        "dark_color": "#FFFFFF",
+        "icon": "event_available",
+        "font": {
+         "size": 14,
+         "weight": 700,
+         "letter_spacing": 0.6,
+         "uppercase": true
+        },
+        "margin": {
+         "top": 16,
+         "end": 16,
+         "bottom": 0,
+         "start": 16
+        },
+        "action": {
+         "type": "screen",
+         "screen": "showroom_cars"
+        },
+        "motion": {
+         "press": "shrink"
+        },
+        "translations": {
+         "ar": {
+          "text": "احجز تجربة قيادة"
+         },
+         "tr": {
+          "text": "Test sürüşü ayırt"
+         }
+        }
+       },
+       {
+        "id": "sr-92",
+        "type": "text",
+        "text": "Thirty minutes at the showroom, at a time that suits you. Open a car to book.",
+        "color": "#5B6168",
+        "dark_color": "#8B9096",
+        "font": {
+         "size": 12,
+         "line_height": 1.45
+        },
+        "margin": {
+         "top": 8,
+         "end": 16,
+         "bottom": 0,
+         "start": 16
+        },
+        "text_align": "center",
+        "translations": {
+         "ar": {
+          "text": "ثلاثون دقيقة في المعرض في الوقت الذي يناسبك. افتح سيارة لتحجز."
+         },
+         "tr": {
+          "text": "Galeride, sana uyan bir saatte otuz dakika. Ayırtmak için bir araç aç."
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "slug": "cars",
+    "title": "Cars",
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Cars",
+      "buttons": [
+       "notifications"
+      ],
+      "background": "#F2F3F4",
+      "color": "#0C0D0F",
+      "dark_background": "#0C0D0F",
+      "dark_color": "#F2F3F4"
+     },
+     "body": {
+      "id": "sr-93",
+      "type": "column",
+      "children": []
+     },
+     "screen": "showroom_cars",
+     "background": "#F2F3F4",
+     "dark_background": "#0C0D0F"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "saved",
+    "title": "Saved",
+    "translations": {
+     "ar": {
+      "title": "المحفوظة"
+     },
+     "tr": {
+      "title": "Kaydedilenler"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Saved",
+      "buttons": [
+       "notifications"
+      ],
+      "translations": {
+       "ar": {
+        "title": "المحفوظة"
+       },
+       "tr": {
+        "title": "Kaydedilenler"
+       }
+      },
+      "background": "#F2F3F4",
+      "color": "#0C0D0F",
+      "dark_background": "#0C0D0F",
+      "dark_color": "#F2F3F4"
+     },
+     "body": {
+      "id": "sr-94",
+      "type": "column",
+      "children": []
+     },
+     "screen": "showroom_saved",
+     "background": "#F2F3F4",
+     "dark_background": "#0C0D0F"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "bookings",
+    "title": "Bookings",
+    "translations": {
+     "ar": {
+      "title": "الحجوزات"
+     },
+     "tr": {
+      "title": "Rezervasyonlar"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Bookings",
+      "buttons": [
+       "notifications"
+      ],
+      "translations": {
+       "ar": {
+        "title": "الحجوزات"
+       },
+       "tr": {
+        "title": "Rezervasyonlar"
+       }
+      },
+      "background": "#F2F3F4",
+      "color": "#0C0D0F",
+      "dark_background": "#0C0D0F",
+      "dark_color": "#F2F3F4"
+     },
+     "body": {
+      "id": "sr-95",
+      "type": "column",
+      "children": []
+     },
+     "screen": "my_showroom",
+     "background": "#F2F3F4",
+     "dark_background": "#0C0D0F"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "account",
+    "title": "Account",
+    "translations": {
+     "ar": {
+      "title": "حسابي"
+     },
+     "tr": {
+      "title": "Hesabım"
+     }
+    },
+    "studio": {
+     "body": {
+      "id": "sr-97",
+      "type": "column",
+      "children": [
+       {
+        "id": "sr-96",
+        "type": "button",
+        "name": "Sign out",
+        "text": "Sign out",
+        "translations": {
+         "ar": {
+          "text": "تسجيل الخروج"
+         },
+         "tr": {
+          "text": "Çıkış yap"
+         }
+        },
+        "action": {
+         "type": "sign_out"
+        },
+        "visibility": "signed_in",
+        "width": "fill",
+        "height": 48,
+        "radius": 14,
+        "border_color": "#B42318",
+        "dark_border_color": "#F0907F",
+        "border_width": 1.5,
+        "color": "#B42318",
+        "dark_color": "#F0907F",
+        "font": {
+         "size": 15,
+         "weight": 700
+        },
+        "text_align": "center",
+        "margin": {
+         "top": 16,
+         "end": 16,
+         "bottom": 16,
+         "start": 16
+        }
+       }
+      ]
+     },
+     "screen": "account",
+     "background": "#F2F3F4",
+     "dark_background": "#0C0D0F"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "messages",
+    "title": "Messages",
+    "translations": {
+     "ar": {
+      "title": "الرسائل"
+     },
+     "tr": {
+      "title": "Mesajlar"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Messages",
+      "translations": {
+       "ar": {
+        "title": "الرسائل"
+       },
+       "tr": {
+        "title": "Mesajlar"
+       }
+      },
+      "background": "#F2F3F4",
+      "color": "#0C0D0F",
+      "dark_background": "#0C0D0F",
+      "dark_color": "#F2F3F4"
+     },
+     "body": {
+      "id": "sr-98",
+      "type": "column",
+      "children": []
+     },
+     "screen": "messages",
+     "background": "#F2F3F4",
+     "dark_background": "#0C0D0F"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "settings",
+    "title": "Settings",
+    "translations": {
+     "ar": {
+      "title": "الإعدادات"
+     },
+     "tr": {
+      "title": "Ayarlar"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Settings",
+      "translations": {
+       "ar": {
+        "title": "الإعدادات"
+       },
+       "tr": {
+        "title": "Ayarlar"
+       }
+      },
+      "background": "#F2F3F4",
+      "color": "#0C0D0F",
+      "dark_background": "#0C0D0F",
+      "dark_color": "#F2F3F4"
+     },
+     "body": {
+      "id": "sr-99",
+      "type": "column",
+      "children": []
+     },
+     "screen": "settings",
+     "background": "#F2F3F4",
+     "dark_background": "#0C0D0F"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "notifications",
+    "title": "Notifications",
+    "translations": {
+     "ar": {
+      "title": "الإشعارات"
+     },
+     "tr": {
+      "title": "Bildirimler"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Notifications",
+      "translations": {
+       "ar": {
+        "title": "الإشعارات"
+       },
+       "tr": {
+        "title": "Bildirimler"
+       }
+      },
+      "background": "#F2F3F4",
+      "color": "#0C0D0F",
+      "dark_background": "#0C0D0F",
+      "dark_color": "#F2F3F4"
+     },
+     "body": {
+      "id": "sr-100",
+      "type": "column",
+      "children": []
+     },
+     "screen": "notifications",
+     "background": "#F2F3F4",
+     "dark_background": "#0C0D0F"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "edit-profile",
+    "title": "Edit profile",
+    "translations": {
+     "ar": {
+      "title": "تعديل الملف الشخصي"
+     },
+     "tr": {
+      "title": "Profili düzenle"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Edit profile",
+      "translations": {
+       "ar": {
+        "title": "تعديل الملف الشخصي"
+       },
+       "tr": {
+        "title": "Profili düzenle"
+       }
+      },
+      "background": "#F2F3F4",
+      "color": "#0C0D0F",
+      "dark_background": "#0C0D0F",
+      "dark_color": "#F2F3F4"
+     },
+     "body": {
+      "id": "sr-101",
+      "type": "column",
+      "children": []
+     },
+     "screen": "edit_profile",
+     "background": "#F2F3F4",
+     "dark_background": "#0C0D0F"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "devices",
+    "title": "Devices",
+    "translations": {
+     "ar": {
+      "title": "الأجهزة"
+     },
+     "tr": {
+      "title": "Cihazlar"
+     }
+    },
+    "studio": {
+     "header": {
+      "type": "title",
+      "title": "Devices",
+      "translations": {
+       "ar": {
+        "title": "الأجهزة"
+       },
+       "tr": {
+        "title": "Cihazlar"
+       }
+      },
+      "background": "#F2F3F4",
+      "color": "#0C0D0F",
+      "dark_background": "#0C0D0F",
+      "dark_color": "#F2F3F4"
+     },
+     "body": {
+      "id": "sr-102",
+      "type": "column",
+      "children": []
+     },
+     "screen": "devices",
+     "background": "#F2F3F4",
+     "dark_background": "#0C0D0F"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "change-password",
+    "title": "Change password",
+    "studio": {
+     "body": {
+      "id": "sr-103",
+      "type": "column",
+      "children": []
+     },
+     "screen": "change_password",
+     "background": "#F2F3F4",
+     "dark_background": "#0C0D0F"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "chat-conversation",
+    "title": "A conversation",
+    "studio": {
+     "body": {
+      "id": "sr-104",
+      "type": "column",
+      "children": []
+     },
+     "screen": "chat_conversation",
+     "background": "#F2F3F4",
+     "dark_background": "#0C0D0F"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "showroom-car",
+    "title": "A car's page",
+    "studio": {
+     "body": {
+      "id": "sr-105",
+      "type": "column",
+      "children": []
+     },
+     "screen": "showroom_car",
+     "background": "#F2F3F4",
+     "dark_background": "#0C0D0F"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "showroom-test-drive",
+    "title": "Booking a test drive",
+    "studio": {
+     "body": {
+      "id": "sr-106",
+      "type": "column",
+      "children": []
+     },
+     "screen": "showroom_test_drive",
+     "background": "#F2F3F4",
+     "dark_background": "#0C0D0F"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   },
+   {
+    "slug": "showroom-rental",
+    "title": "Renting a car",
+    "studio": {
+     "body": {
+      "id": "sr-107",
+      "type": "column",
+      "children": []
+     },
+     "screen": "showroom_rental",
+     "background": "#F2F3F4",
+     "dark_background": "#0C0D0F"
+    },
+    "show_title": false,
+    "updated_at": "2027-03-01T08:00:00.000Z",
+    "blocks": []
+   }
+  ],
+  "tab_bar": {
+   "design": "line",
+   "radius": 0,
+   "margin": 0,
+   "labels": "always",
+   "background": "#FFFFFF",
+   "dark_background": "#15171A",
+   "active": "#E1251B",
+   "dark_active": "#E1251B",
+   "inactive": "#5B6168",
+   "dark_inactive": "#8B9096"
+  }
+ },
+ "lists": {
+  "sr-36": [
+   {
+    "source": "showroom_cars",
+    "id": "1",
+    "title": "Porsche 911 Carrera 2",
+    "subtitle": "1991 · 86,000 km · 964",
+    "image_url": "https://demo.yallapp.test/showroom-photos/porsche-964.jpg",
+    "price_label": "$138,000",
+    "price": {
+     "amount": "138000.00",
+     "currency": "USD",
+     "formatted": "$138,000"
+    },
+    "badge": "Used",
+    "tag": "Porsche",
+    "line": "3.6L flat-six · 250 hp · Manual",
+    "action": {
+     "type": "item",
+     "item": {
+      "source": "showroom_cars",
+      "id": "1"
+     }
+    }
+   }
+  ],
+  "sr-71": [
+   {
+    "source": "showroom_cars",
+    "id": "1",
+    "title": "Porsche 911 Carrera 2",
+    "subtitle": "1991 · 86,000 km · 964",
+    "image_url": "https://demo.yallapp.test/showroom-photos/porsche-964.jpg",
+    "price_label": "$138,000",
+    "price": {
+     "amount": "138000.00",
+     "currency": "USD",
+     "formatted": "$138,000"
+    },
+    "badge": "Used",
+    "tag": "Porsche",
+    "line": "3.6L flat-six · 250 hp · Manual",
+    "action": {
+     "type": "item",
+     "item": {
+      "source": "showroom_cars",
+      "id": "1"
+     }
+    }
+   },
+   {
+    "source": "showroom_cars",
+    "id": "2",
+    "title": "Mercedes-Benz CLS 400",
+    "subtitle": "2018 · 61,000 km",
+    "image_url": "https://demo.yallapp.test/showroom-photos/mercedes-silhouette.jpg",
+    "price_label": "$49,800",
+    "price": {
+     "amount": "49800.00",
+     "currency": "USD",
+     "formatted": "$49,800"
+    },
+    "badge": "Used",
+    "tag": "Mercedes-Benz",
+    "line": "3.0L V6 turbo · 333 hp · Automatic",
+    "action": {
+     "type": "item",
+     "item": {
+      "source": "showroom_cars",
+      "id": "2"
+     }
+    }
+   },
+   {
+    "source": "showroom_cars",
+    "id": "3",
+    "title": "Chevrolet Camaro ZL1",
+    "subtitle": "2024",
+    "image_url": "https://demo.yallapp.test/showroom-photos/camaro.jpg",
+    "price_label": "$99,300",
+    "price": {
+     "amount": "99300.00",
+     "currency": "USD",
+     "formatted": "$99,300"
+    },
+    "badge": "New",
+    "tag": "Chevrolet",
+    "line": "6.2L V8 supercharged · 650 hp · Automatic",
+    "action": {
+     "type": "item",
+     "item": {
+      "source": "showroom_cars",
+      "id": "3"
+     }
+    }
+   }
+  ]
+ }
+}
