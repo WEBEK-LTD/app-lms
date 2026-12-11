@@ -240,9 +240,8 @@ class _ShowroomSellScreenState extends ConsumerState<ShowroomSellScreen> {
                       PillChip(
                         label: showroomFuelLabel(l10n, fuel),
                         selected: _fuel == fuel,
-                        onTap: () => setState(
-                          () => _fuel = _fuel == fuel ? null : fuel,
-                        ),
+                        onTap: () =>
+                            setState(() => _fuel = _fuel == fuel ? null : fuel),
                       ),
                   ],
                 ),

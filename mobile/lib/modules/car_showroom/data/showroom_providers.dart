@@ -201,9 +201,7 @@ final showroomSellRequestProvider = FutureProvider.autoDispose
 /// person's latest 50.
 final showroomTestDriveProvider = FutureProvider.autoDispose
     .family<ShowroomTestDrive, int>((ref, id) async {
-      final page = await ref
-          .watch(showroomApiProvider)
-          .testDrives(perPage: 50);
+      final page = await ref.watch(showroomApiProvider).testDrives(perPage: 50);
       final found = page.items.where((t) => t.id == id).firstOrNull;
       if (found == null) throw _notFound();
       return found;

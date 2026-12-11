@@ -140,10 +140,7 @@ class _CarBody extends ConsumerWidget {
                             tone: ShowroomTone.plain,
                           ),
                           if (status != null)
-                            ShowroomStatusPill(
-                              status,
-                              tone: ShowroomTone.over,
-                            ),
+                            ShowroomStatusPill(status, tone: ShowroomTone.over),
                         ],
                       ),
                       const SizedBox(height: 10),
@@ -174,13 +171,12 @@ class _CarBody extends ConsumerWidget {
                         const SizedBox(height: 4),
                         Text(
                           l10n.showroomStockNumber(c.reference!),
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: p.textTertiary,
-                          ),
+                          style: TextStyle(fontSize: 13, color: p.textTertiary),
                         ),
                       ],
-                      if (car.finance != null && !c.forRent)
+                      if (car.finance != null &&
+                          config.finance != null &&
+                          !c.forRent)
                         ShowroomSection(
                           title: l10n.showroomFinanceTitle,
                           child: _Finance(
@@ -544,10 +540,7 @@ class _Features extends StatelessWidget {
                 AppIcon(AppIcons.check, size: 16, color: p.success),
                 const SizedBox(width: 6),
                 Flexible(
-                  child: Text(
-                    f,
-                    style: TextStyle(fontSize: 13, color: p.text),
-                  ),
+                  child: Text(f, style: TextStyle(fontSize: 13, color: p.text)),
                 ),
               ],
             ),
@@ -614,10 +607,7 @@ class _Inspection extends StatelessWidget {
                     if (date != null)
                       Text(
                         l10n.showroomInspectedOn(isoDayLabel(date)),
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: p.textSecondary,
-                        ),
+                        style: TextStyle(fontSize: 13, color: p.textSecondary),
                       ),
                   ],
                 ),
@@ -879,7 +869,7 @@ class ShowroomPlaceCard extends StatelessWidget {
 }
 
 /// A clock time ("09:00") kept left to right in right-to-left text.
-String ltrTime(String time) => '⁦$time⁩';
+String ltrTime(String time) => '\u2066$time\u2069';
 
 class _Similar extends StatelessWidget {
   const _Similar({required this.cars});
@@ -888,7 +878,7 @@ class _Similar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final height = 170 + MediaQuery.textScalerOf(context).scale(80);
+    final height = 160 + MediaQuery.textScalerOf(context).scale(110);
     return SizedBox(
       height: height,
       child: ListView.separated(

@@ -13526,7 +13526,8 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Şimdi uygulamada ödenir, iadeden sonra $count gün içinde geri verilir.',
+      other:
+          'Şimdi uygulamada ödenir, iadeden sonra $count gün içinde geri verilir.',
       one: 'Şimdi uygulamada ödenir, iadeden sonra 1 gün içinde geri verilir.',
       zero: 'Şimdi uygulamada ödenir, iadede geri verilir.',
     );
@@ -13538,7 +13539,8 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Teslim alırken galeride ödenir, iadeden sonra $count gün içinde geri verilir.',
+      other:
+          'Teslim alırken galeride ödenir, iadeden sonra $count gün içinde geri verilir.',
       one: 'Teslim alırken galeride ödenir, iadeden sonra 1 gün içinde geri verilir.',
       zero: 'Teslim alırken galeride ödenir, iadede geri verilir.',
     );

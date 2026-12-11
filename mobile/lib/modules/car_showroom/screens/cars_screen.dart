@@ -579,9 +579,7 @@ class _ShowroomFiltersSheetState extends ConsumerState<ShowroomFiltersSheet> {
                         minHint: f.years?.min.toString(),
                         maxHint: f.years?.max.toString(),
                       ),
-                      heading(
-                        rent ? l10n.showroomDailyRange : l10n.priceRange,
-                      ),
+                      heading(rent ? l10n.showroomDailyRange : l10n.priceRange),
                       range(
                         _priceMin,
                         _priceMax,

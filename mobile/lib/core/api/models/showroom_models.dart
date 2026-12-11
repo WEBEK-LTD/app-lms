@@ -173,11 +173,7 @@ class ShowroomPlace {
 }
 
 class ShowroomTestDrives {
-  const ShowroomTestDrives({
-    this.minutes = 30,
-    this.daysAhead = 14,
-    this.note,
-  });
+  const ShowroomTestDrives({this.minutes = 30, this.daysAhead = 14, this.note});
 
   factory ShowroomTestDrives.fromJson(Json json) => ShowroomTestDrives(
     minutes: intOr(json, 'minutes', 30),
@@ -780,9 +776,7 @@ class ShowroomQuery {
   );
 
   String get _key => Uri(
-    queryParameters: {
-      for (final e in toQuery().entries) e.key: '${e.value}',
-    },
+    queryParameters: {for (final e in toQuery().entries) e.key: '${e.value}'},
   ).query;
 
   @override
@@ -828,9 +822,8 @@ class ShowroomAvailability {
   bool isClosed(DateTime day) => closedDays.contains(day.weekday % 7);
 
   /// Whether every day from [pickup] up to [back] is free.
-  bool freeBetween(DateTime pickup, DateTime back) => !busy.any(
-    (r) => r.from.isBefore(back) && pickup.isBefore(r.to),
-  );
+  bool freeBetween(DateTime pickup, DateTime back) =>
+      !busy.any((r) => r.from.isBefore(back) && pickup.isBefore(r.to));
 }
 
 class ShowroomSlot {

@@ -90,15 +90,14 @@ class ShowroomApi {
     ),
   );
 
-  Future<Paged<ShowroomRental>> rentals({int page = 1}) async =>
-      Paged.fromJson(
-        await _get(
-          '/me/showroom/rentals',
-          query: {'page': page, 'per_page': 20},
-          signedIn: true,
-        ),
-        ShowroomRental.fromJson,
-      );
+  Future<Paged<ShowroomRental>> rentals({int page = 1}) async => Paged.fromJson(
+    await _get(
+      '/me/showroom/rentals',
+      query: {'page': page, 'per_page': 20},
+      signedIn: true,
+    ),
+    ShowroomRental.fromJson,
+  );
 
   Future<ShowroomRental> rental(int id) async => ShowroomRental.fromJson(
     await _get('/me/showroom/rentals/$id', signedIn: true),

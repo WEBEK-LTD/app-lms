@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../core/api/api_exception.dart';
@@ -122,9 +122,8 @@ String? showroomCarStatusLabel(AppLocalizations l10n, ShowroomCarStatus s) =>
     };
 
 /// "45,000 km", in the app's language.
-String showroomKm(BuildContext context, int km) => context.l10n.showroomKm(
-  NumberFormat.decimalPattern('en').format(km),
-);
+String showroomKm(BuildContext context, int km) =>
+    context.l10n.showroomKm(NumberFormat.decimalPattern('en').format(km));
 
 /// A car's price: for sale, its price; for rent, its price a day; none,
 /// "Price on request".
@@ -711,10 +710,7 @@ class ShowroomBookedRow extends StatelessWidget {
                   line,
                   style: TextStyle(fontSize: 13, color: p.textSecondary),
                 ),
-                if (trailing != null) ...[
-                  const SizedBox(height: 8),
-                  trailing!,
-                ],
+                if (trailing != null) ...[const SizedBox(height: 8), trailing!],
               ],
             ),
           ),

@@ -13645,7 +13645,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Paid now in the app and given back within $count days of the return.',
+      other:
+          'Paid now in the app and given back within $count days of the return.',
       one: 'Paid now in the app and given back within 1 day of the return.',
       zero: 'Paid now in the app and given back at the return.',
     );
@@ -13657,7 +13658,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Paid at the showroom at pick-up and given back within $count days of the return.',
+      other:
+          'Paid at the showroom at pick-up and given back within $count days of the return.',
       one: 'Paid at the showroom at pick-up and given back within 1 day of the return.',
       zero: 'Paid at the showroom at pick-up and given back at the return.',
     );

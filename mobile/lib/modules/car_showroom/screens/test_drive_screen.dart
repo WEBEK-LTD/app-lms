@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/api/api_exception.dart';
-import '../../../core/api/models/models.dart';
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n/l10n.dart';
@@ -54,8 +53,7 @@ class _ShowroomTestDriveScreenState
     final ahead = config.testDrives?.daysAhead ?? 14;
     return [
       for (var i = 0; i <= ahead; i++)
-        if (addDays(_today, i) case final day
-            when !config.place.closedOn(day))
+        if (addDays(_today, i) case final day when !config.place.closedOn(day))
           day,
     ];
   }
@@ -87,9 +85,7 @@ class _ShowroomTestDriveScreenState
       context.pushReplacement(ShowroomPaths.testDriveBooked(booked.id));
     } on ApiException catch (e) {
       if (mounted) {
-        ref.invalidate(
-          showroomSlotsProvider((car: widget.carId, day: _day)),
-        );
+        ref.invalidate(showroomSlotsProvider((car: widget.carId, day: _day)));
         showMessage(context, e.message);
       }
     } finally {

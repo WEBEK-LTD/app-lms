@@ -92,20 +92,23 @@ class _ShowroomMineScreenState extends ConsumerState<ShowroomMineScreen> {
           if (!widget.standalone && parts.length > 1)
             SizedBox(
               height: chipRowHeight(context),
-              child: ListView(
+              // At most four chips: all built, so each can be scrolled to.
+              child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 20),
-                children: [
-                  for (final p in parts)
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(end: 8),
-                      child: PillChip(
-                        label: _label(l10n, p),
-                        selected: p == part,
-                        onTap: () => setState(() => _part = p),
+                child: Row(
+                  children: [
+                    for (final p in parts)
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(end: 8),
+                        child: PillChip(
+                          label: _label(l10n, p),
+                          selected: p == part,
+                          onTap: () => setState(() => _part = p),
+                        ),
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
             ),
           const SizedBox(height: 8),
@@ -466,8 +469,7 @@ class _ShowroomTestDriveDetailScreenState
                       label: l10n.showroomHowLong,
                       value: l10n.showroomMinutes(value.minutes),
                     ),
-                    if (value.note case final note?
-                        when note.trim().isNotEmpty)
+                    if (value.note case final note? when note.trim().isNotEmpty)
                       ShowroomLine(label: l10n.notes, value: note.trim()),
                   ],
                 ),
@@ -622,10 +624,7 @@ class ShowroomSellRequestScreen extends ConsumerWidget {
                         width: 96,
                         height: 72,
                         radius: 10,
-                        semanticLabel: l10n.photoOf(
-                          i + 1,
-                          value.photos.length,
-                        ),
+                        semanticLabel: l10n.photoOf(i + 1, value.photos.length),
                         placeholderIcon: ShowroomIcons.car,
                       ),
                   ],
@@ -657,10 +656,7 @@ class ShowroomInquiryScreen extends ConsumerWidget {
     return Scaffold(
       appBar: studioBar(
         context,
-        AppBar(
-          leading: appBarBack(context),
-          title: Text(l10n.showroomInquiry),
-        ),
+        AppBar(leading: appBarBack(context), title: Text(l10n.showroomInquiry)),
       ),
       body: switch (inquiry) {
         AsyncData(:final value) => ListView(

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yallapp/core/api/models/models.dart';
 import 'package:yallapp/core/config/build_config_data.dart';
@@ -29,19 +29,20 @@ FakeApi _api({
   bool testDrives = true,
   bool sell = true,
   bool finance = true,
-}) => FakeApi(
-  config: {
-    ...configJson(lms: null, languages: languagesJson()),
-    'showroom': showroomConfigJson(
-      rentals: rentals,
-      testDrives: testDrives,
-      sell: sell,
-      finance: finance,
-    ),
-  },
-)
-  ..me = userJson()
-  ..showroomHandler = showroomAnswer;
+}) =>
+    FakeApi(
+        config: {
+          ...configJson(lms: null, languages: languagesJson()),
+          'showroom': showroomConfigJson(
+            rentals: rentals,
+            testDrives: testDrives,
+            sell: sell,
+            finance: finance,
+          ),
+        },
+      )
+      ..me = userJson()
+      ..showroomHandler = showroomAnswer;
 
 TestApp _app(
   FakeApi api, {
@@ -83,8 +84,7 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
 
 /// The photos' API on the fake API, and a media gate that keeps the bytes.
 class _Uploads implements ChunkedUploads {
-  _Uploads(FakeApi api)
-    : _real = ShowroomUploads(api, MediaGate.standalone());
+  _Uploads(FakeApi api) : _real = ShowroomUploads(api, MediaGate.standalone());
 
   final ShowroomUploads _real;
   final sent = <int>[];
@@ -177,10 +177,7 @@ void main() {
       module.screenLocation(BuiltInScreen.showroomSell, on),
       ShowroomPaths.sell,
     );
-    expect(
-      module.screenLocation(BuiltInScreen.orders, on),
-      ShowroomPaths.mine,
-    );
+    expect(module.screenLocation(BuiltInScreen.orders, on), ShowroomPaths.mine);
   });
 
   testWidgets('260 renting: the days, the quote, then the payment page', (
@@ -235,7 +232,7 @@ void main() {
     final app = _app(api);
     await app.pump(tester);
     await _go(app, tester, ShowroomPaths.testDrive(1));
-    await _tap(tester, find.text('⁦10:00⁩'));
+    await _tap(tester, find.text('\u206610:00\u2069'));
     await _tap(tester, find.byType(PrimaryButton).last);
     final booked = api.showroomRequests.lastWhere(
       (r) => r.method == 'POST' && r.path == '/me/showroom/test-drives',
@@ -277,7 +274,15 @@ void main() {
       find.widgetWithText(TextFormField, 'Mileage (km)'),
       '90000',
     );
-    await _tap(tester, find.text('Add a photo'));
+    // The tile, scrolled to and settled before the tap (the form scrolls).
+    final add = find.ancestor(
+      of: find.text('Add a photo'),
+      matching: find.byType(InkWell),
+    );
+    await tester.ensureVisible(add);
+    await tester.pumpAndSettle();
+    await tester.tap(add);
+    await TestApp.settle(tester, 20);
     await _tap(tester, find.text('Send to the showroom'));
     expect(uploads.sent.length, 1500);
     final offered = api.showroomRequests.lastWhere(
@@ -354,10 +359,7 @@ void main() {
       pushTargetLocation({'type': 'showroom_update', 'inquiry_id': '3'}),
       ShowroomPaths.inquiry(3),
     );
-    expect(
-      pushTargetLocation({'type': 'showroom_update'}),
-      ShowroomPaths.mine,
-    );
+    expect(pushTargetLocation({'type': 'showroom_update'}), ShowroomPaths.mine);
     final n = InboxNotification.fromJson({
       'id': 1,
       'title': 'Rental confirmed',
