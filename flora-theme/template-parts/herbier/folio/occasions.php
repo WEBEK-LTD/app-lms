@@ -29,7 +29,7 @@ if ( ! $items ) {
 					<span class="hb-mono hb-occ__no"><?php echo esc_html( str_pad( (string) ( $k + 1 ), 2, '0', STR_PAD_LEFT ) ); ?></span>
 					<span class="hb-occ__t"><?php echo esc_html( yf_hb_plain( $it['title'] ?? '' ) ); ?></span>
 					<?php if ( $img ) : ?>
-						<span class="hb-occ__fig" aria-hidden="true"><?php echo wp_get_attachment_image( $img, 'medium_large', false, array( 'loading' => 'lazy', 'alt' => '' ) ); ?></span>
+						<span class="hb-occ__fig" aria-hidden="true"><?php echo yf_hb_att_img( $img, 'medium_large', false, array( 'loading' => 'lazy', 'alt' => '' ) ); ?></span>
 					<?php endif; ?>
 				</a>
 			</li>

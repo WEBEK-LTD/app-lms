@@ -2,9 +2,10 @@
 /**
  * Herbier: the home page.
  *
- * The page set as the front page draws its sections (or its own builder
- * layout). With no front page yet, the content of the demo home is drawn,
- * so the template never opens on an empty screen.
+ * The page set as the front page draws its own builder layout, or its own
+ * Greenhouse sections when it has them (saved with the Yalla Editor);
+ * otherwise the Greenhouse home (yf_hb_greenhouse_home()): the BLOOM hero,
+ * the Colour Bloom, the corridor, the sun sale and the Index.
  *
  * @package YallaFlora
  */
@@ -27,9 +28,15 @@ if ( $hb_page && ! $hb_secs && function_exists( 'yf_layout_has_builder' ) && yf_
 	$hb_done = true;
 }
 if ( ! $hb_done ) {
-	if ( ! $hb_secs ) {
-		$hb_home = yf_hb_content_file( 'pages', 'home' );
-		$hb_secs = isset( $hb_home['sections'] ) ? (array) $hb_home['sections'] : array();
+	$hb_own = false;
+	foreach ( $hb_secs as $hb_s ) {
+		if ( isset( $hb_s['type'] ) && in_array( $hb_s['type'], array( 'bloomhero', 'colourbloom', 'corridor', 'sunsale', 'catalogue' ), true ) ) {
+			$hb_own = true;
+			break;
+		}
+	}
+	if ( ! $hb_own ) {
+		$hb_secs = yf_hb_greenhouse_home();
 	}
 	echo '<div class="hb-home">';
 	yf_hb_render_sections( $hb_secs, array( 'page' => $hb_page ) );

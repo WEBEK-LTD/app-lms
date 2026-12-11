@@ -46,7 +46,7 @@ $hb_a = wp_parse_args(
 		<?php endif; ?>
 		<?php if ( $hb_a['image'] ) : ?>
 			<figure class="hb-title__fig hb-petal" data-hb-reveal>
-				<?php echo wp_get_attachment_image( (int) $hb_a['image'], 'large', false, array( 'fetchpriority' => 'high', 'loading' => 'eager' ) ); ?>
+				<?php echo yf_hb_att_img( (int) $hb_a['image'], 'large', false, array( 'fetchpriority' => 'high', 'loading' => 'eager' ) ); ?>
 				<figcaption class="hb-mono">Fig. 1</figcaption>
 			</figure>
 		<?php endif; ?>

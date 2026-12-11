@@ -63,6 +63,7 @@ function yf_hb_assets() {
 	wp_enqueue_style( 'yf-herbier-marketing', yf_asset( 'css/herbier-marketing.css' ), array( 'yf-herbier' ), YF_VERSION );
 	// The sign-in dialog and the mini basket appear on every page: the commerce sheet is always there.
 	wp_enqueue_style( 'yf-herbier-commerce', yf_asset( 'css/herbier-commerce.css' ), array( 'yf-herbier' ), YF_VERSION );
+	wp_enqueue_style( 'yf-herbier-home', yf_asset( 'css/herbier-home.css' ), array( 'yf-herbier' ), YF_VERSION );
 	// The colours of Design › Herbier, with their computed text tones.
 	$css = '';
 	foreach ( yf_hb_tokens() as $k => $v ) {
@@ -74,6 +75,17 @@ function yf_hb_assets() {
 		'yf-herbier',
 		yf_asset( 'js/herbier.js' ),
 		array( 'yf-theme' ),
+		YF_VERSION,
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+	// The home sections in motion (they may stand on any page, through the editors).
+	wp_enqueue_script(
+		'yf-herbier-home',
+		yf_asset( 'js/herbier-home.js' ),
+		array( 'yf-herbier' ),
 		YF_VERSION,
 		array(
 			'in_footer' => true,
@@ -110,7 +122,7 @@ function yf_hb_late_styles() {
 	if ( ! yf_hb_active() ) {
 		return;
 	}
-	foreach ( array( 'yf-herbier', 'yf-herbier-shop', 'yf-herbier-pages', 'yf-herbier-marketing', 'yf-herbier-commerce' ) as $h ) {
+	foreach ( array( 'yf-herbier', 'yf-herbier-shop', 'yf-herbier-pages', 'yf-herbier-marketing', 'yf-herbier-commerce', 'yf-herbier-home' ) as $h ) {
 		if ( wp_style_is( $h, 'enqueued' ) ) {
 			wp_dequeue_style( $h );
 			wp_enqueue_style( $h );

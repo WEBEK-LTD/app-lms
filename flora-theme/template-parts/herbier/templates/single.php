@@ -57,7 +57,7 @@ while ( have_posts() ) :
 			?>
 			<section class="hb-section hb-related">
 				<div class="hb-wrap">
-					<header class="hb-sec-head"><p class="hb-label"><span class="hb-mono">§</span> <?php esc_html_e( 'Further reading', 'yalla-flora' ); ?></p></header>
+					<header class="hb-sec-head"><p class="hb-label"><?php esc_html_e( 'Further reading', 'yalla-flora' ); ?></p></header>
 					<ol class="hb-register">
 						<?php foreach ( $hb_more as $hb_k => $hb_p ) : ?>
 							<li><?php yf_hb_part( 'content/entry', array( 'post' => $hb_p, 'n' => $hb_k + 1 ) ); ?></li>

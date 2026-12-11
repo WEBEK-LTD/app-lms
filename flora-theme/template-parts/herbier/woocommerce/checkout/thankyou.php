@@ -49,7 +49,7 @@ $hb_details = function_exists( 'yf_delivery_order_details' ) ? yf_delivery_order
 ?>
 <div class="hb-receipt">
 	<header class="hb-receipt__head">
-		<p class="hb-label"><span class="hb-mono">§</span> <?php esc_html_e( 'Receipt', 'yalla-flora' ); ?> · <time class="hb-mono" datetime="<?php echo esc_attr( $order->get_date_created() ? $order->get_date_created()->date( 'c' ) : '' ); ?>"><?php echo esc_html( $order->get_date_created() ? wc_format_datetime( $order->get_date_created() ) : '' ); ?></time></p>
+		<p class="hb-label"><?php esc_html_e( 'Receipt', 'yalla-flora' ); ?> · <time class="hb-mono" datetime="<?php echo esc_attr( $order->get_date_created() ? $order->get_date_created()->date( 'c' ) : '' ); ?>"><?php echo esc_html( $order->get_date_created() ? wc_format_datetime( $order->get_date_created() ) : '' ); ?></time></p>
 		<p class="hb-receipt__no"><span class="screen-reader-text"><?php esc_html_e( 'Order number', 'yalla-flora' ); ?> </span>No. <?php echo esc_html( $order->get_order_number() ); ?></p>
 		<p class="hb-receipt__lead"><?php esc_html_e( 'Thank you. Your flowers are filed for their day: we write the card by hand and tell you when they leave.', 'yalla-flora' ); ?></p>
 	</header>
@@ -66,7 +66,7 @@ $hb_details = function_exists( 'yf_delivery_order_details' ) ? yf_delivery_order
 				$hb_no  = $hb_p ? yf_hb_no( yf_hb_catalogue_no( $hb_p->is_type( 'variation' ) ? $hb_p->get_parent_id() : $hb_p->get_id() ) ) : '';
 				?>
 				<li class="hb-receipt__item">
-					<span class="hb-plate__fig"><?php echo $hb_img ? wp_get_attachment_image( $hb_img, 'thumbnail', false, array( 'class' => 'hb-plate__img', 'alt' => '' ) ) : ''; ?></span>
+					<span class="hb-plate__fig"><?php echo $hb_img ? yf_hb_att_img( $hb_img, 'thumbnail', false, array( 'class' => 'hb-plate__img', 'alt' => '' ) ) : ''; ?></span>
 					<span>
 						<span class="hb-receipt__item-t"><?php echo esc_html( $hb_item->get_name() ); ?></span>
 						<span class="hb-receipt__item-m"><?php echo esc_html( ( '' !== $hb_no ? 'No. ' . $hb_no . ' · ' : '' ) . '× ' . $hb_item->get_quantity() ); ?></span>

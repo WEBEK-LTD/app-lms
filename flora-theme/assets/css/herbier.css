@@ -206,6 +206,9 @@ html[dir="rtl"] .hb-link{letter-spacing:0;text-transform:none;font-size:14px}
 .hb-pill__dot{width:8px;height:8px;border-radius:50%;background:var(--hb-poppy)}
 .hb-bag{position:relative;width:50px;height:50px;border-radius:50%;background:var(--hb-ink);color:#fff;display:grid;place-items:center;font:700 13px/1 var(--hb-mono);flex:none;transition:transform .35s var(--hb-spring)}
 .hb a.hb-bag{color:#fff}
+/* An empty bag: quiet glass, the count in mute; ink once something is in it. */
+.hb-bag:has(.is-empty){background:var(--hb-glass);border:1px solid var(--hb-glass-edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),var(--hb-shadow-s)}
+.hb a.hb-bag:has(.is-empty),.hb-bag .is-empty{color:var(--hb-mute-t)}
 .hb-bag.is-bump{animation:hb-bump .6s var(--hb-spring)}
 @keyframes hb-bump{0%{transform:scale(1)}35%{transform:scale(1.22)}100%{transform:scale(1)}}
 
@@ -313,13 +316,17 @@ html[dir="rtl"] .hb-menu__link,html[dir="rtl"] .hb-menu__group>summary{letter-sp
 .hb-menu__langs{display:flex;gap:8px;flex-wrap:wrap}
 
 /* ── Footer: the sage band, the links, the outlined wordmark ───────── */
-.hb-footer{position:relative;z-index:2;background:var(--hb-sage);color:var(--hb-ink);padding:clamp(56px,6vw,90px) 0 30px;overflow:hidden}
+.hb-footer{position:relative;z-index:2;background:var(--hb-sage);color:var(--hb-ink);padding:clamp(40px,4.4vw,64px) 0 30px;overflow:hidden}
+/* The last band of a page meets the footer without an empty strip. */
+.hb-main>:last-child>.hb-section:last-child,.hb-main>.hb-section:last-child{padding-bottom:clamp(40px,4.4vw,72px)}
 .hb-footer__top{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(auto-fit,minmax(200px,1fr));gap:clamp(24px,3vw,48px);align-items:start}
 .hb-footer__letter-t{font-family:var(--hb-syne);font-weight:800;font-size:clamp(28px,2.4vw,38px);line-height:.92;letter-spacing:-.04em;margin:0 0 14px}
 html[dir="rtl"] .hb-footer__letter-t{font-weight:700;letter-spacing:0;line-height:1.2}
 .hb-footer__letter-p{color:var(--hb-mute-t);margin:0 0 18px;max-width:44ch}
 .hb-footer__col h2,.hb-footer__col .hb-kick{margin-bottom:16px}
-.hb-footer__col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hb-footer__col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px 24px}
+.hb-footer__col--links ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:1200px){.hb-footer__col--links{grid-column:span 2}.hb-footer__col--links ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .hb-footer__col a{font-weight:600;font-size:15px;transition:color .25s}
 .hb-footer__col a:hover{color:var(--hb-poppy-t)}
 .hb-footer__facts{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
@@ -328,7 +335,7 @@ html[dir="rtl"] .hb-footer__letter-t{font-weight:700;letter-spacing:0;line-heigh
 .hb-footer__contact ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
 .hb-footer__contact svg{display:none}
 .hb-footer__contact a{font-weight:600}
-.hb-footer__word{margin:clamp(40px,5vw,70px) 0 0;font-family:'HB Syne','HB Syne Fallback',sans-serif;font-weight:800;font-size:clamp(64px,16.4vw,236px);line-height:.8;letter-spacing:-.065em;color:transparent;-webkit-text-stroke:1.5px rgba(21,32,26,.25);white-space:nowrap;direction:ltr;text-align:start;user-select:none}
+.hb-footer__word{margin:clamp(40px,5vw,70px) 0 0;font-family:'HB Syne','HB Syne Fallback',sans-serif;font-weight:800;font-size:min(236px,calc((min(100vw,var(--hb-wrap)) - 2 * var(--hb-gut)) / (var(--hb-len,10) * .66)));line-height:.8;letter-spacing:-.065em;color:transparent;-webkit-text-stroke:1.5px rgba(21,32,26,.25);white-space:nowrap;direction:ltr;text-align:start;user-select:none}
 .hb-footer__word i{font-style:normal;color:var(--hb-poppy);-webkit-text-stroke:0}
 .hb-dark .hb-footer__word{-webkit-text-stroke-color:rgba(233,239,233,.25)}
 .hb-footer__base{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--hb-hair);padding-top:18px;margin-top:30px;color:var(--hb-mute-t)}
@@ -353,6 +360,8 @@ html[dir="rtl"] .hb-footer__letter-t{font-weight:700;letter-spacing:0;line-heigh
 	.hb-tabbar a[aria-current]::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--hb-poppy)}
 	.hb-tabbar .hb-tabbar__bag{width:44px;height:44px;min-width:44px;border-radius:50%;background:var(--hb-poppy);color:var(--hb-on-poppy);font:700 12px/1 var(--hb-mono);padding:0}
 	.hb-tabbar .hb-tabbar__bag::after{display:none}
+	.hb-tabbar .hb-tabbar__bag:has(.is-empty){background:transparent;border:1px solid var(--hb-hair)}
+	.hb-tabbar .hb-tabbar__bag .is-empty{color:var(--hb-mute-t)}
 	.hb-root body.hb{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 	.hb-root body.hb.woocommerce-checkout{padding-bottom:0}
 	.woocommerce-checkout .hb-tabbar{display:none}
@@ -768,4 +777,9 @@ html[dir="rtl"] .hb-crumbs{font-family:var(--hb-sans);font-size:12px}
 /* Back to top: a small glass disc, clear of the tab bar */
 .hb .yf-totop{width:46px;height:46px;border-radius:50%;background:var(--hb-glass-solid);color:var(--hb-ink);border:1px solid var(--hb-glass-edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),var(--hb-shadow-s);inset-inline-end:18px;inset-inline-start:auto;left:auto;bottom:24px}
 html[dir="rtl"] .hb .yf-totop{right:auto;left:18px}
-@media (max-width:760px){.hb .yf-totop{bottom:calc(80px + env(safe-area-inset-bottom))}}
+/* While the phone tab bar shows, back-to-top steps aside (the bar is always within reach). */
+@media (max-width:760px){.hb .yf-totop{display:none!important}}
+/* No rulers and no white plates: pictures stand on the light (cut-outs) or sit in glass. */
+.hb-fig__ruler{display:none!important}
+.hb .hb-petal,.hb .hb-split__frame,.hb .hb-hero__fig,.hb .hb-fig,.hb .hb-plate__fig{background:transparent!important;box-shadow:none}
+.hb .hb-petal>img.hb-cut,.hb .hb-split__frame>img.hb-cut,.hb .hb-fig img.hb-cut{object-fit:contain;mix-blend-mode:normal;background:transparent}

@@ -37,7 +37,7 @@ if ( ! $hb_products ) {
 				?>
 				<tr class="hb-index__row<?php echo $hb_r['stock'] ? '' : ' is-out'; ?>">
 					<td class="hb-index__no hb-mono"><?php echo esc_html( $hb_r['no'] ); ?></td>
-					<td class="hb-index__img"><?php echo $hb_r['img'] ? wp_get_attachment_image( $hb_r['img'], 'thumbnail', false, array( 'loading' => 'lazy', 'alt' => '' ) ) : ''; ?></td>
+					<td class="hb-index__img"><?php echo $hb_r['img'] ? yf_hb_att_img( $hb_r['img'], 'thumbnail', false, array( 'loading' => 'lazy', 'alt' => '' ) ) : ''; ?></td>
 					<th scope="row" class="hb-index__name">
 						<a href="<?php echo esc_url( $hb_r['url'] ); ?>" data-hb-morph="<?php echo (int) $hb_r['id']; ?>"><?php echo esc_html( $hb_r['name'] ); ?></a>
 						<?php if ( '' !== $hb_r['bot'] ) : ?>

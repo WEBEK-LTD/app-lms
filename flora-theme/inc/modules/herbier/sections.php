@@ -21,7 +21,24 @@ defined( 'ABSPATH' ) || exit;
  * @return string[]
  */
 function yf_hb_section_types() {
-	return array( 'hero', 'prose', 'split', 'steps', 'cards', 'products', 'categories', 'occasions', 'quote', 'faq', 'table', 'gallery', 'features', 'zones', 'contact', 'journal', 'newsletter', 'cta', 'legal', 'spectrum' );
+	return array( 'bloomhero', 'colourbloom', 'corridor', 'sunsale', 'catalogue', 'hero', 'prose', 'split', 'steps', 'cards', 'products', 'categories', 'occasions', 'quote', 'faq', 'table', 'gallery', 'features', 'zones', 'contact', 'journal', 'newsletter', 'cta', 'legal', 'spectrum' );
+}
+
+/**
+ * The Greenhouse home (docs/GREENHOUSE.md §6): the BLOOM hero, the Colour
+ * Bloom with its families, the corridor, the sun sale (only while a sale
+ * runs) and the Index.
+ *
+ * @return array[] Sections.
+ */
+function yf_hb_greenhouse_home() {
+	return array(
+		array( 'type' => 'bloomhero' ),
+		array( 'type' => 'colourbloom' ),
+		array( 'type' => 'corridor' ),
+		array( 'type' => 'sunsale' ),
+		array( 'type' => 'catalogue' ),
+	);
 }
 
 /**
@@ -201,7 +218,7 @@ function yf_hb_sec_head( array $s, array $opt = array() ) {
 	$no   = yf_hb_section_no();
 	$tag  = in_array( $o['tag'], array( 'h1', 'h2', 'h3' ), true ) ? $o['tag'] : 'h2';
 	$html = '<header class="hb-sec-head ' . esc_attr( $o['class'] ) . '">';
-	$html .= '<p class="hb-label"><span class="hb-mono">§ ' . esc_html( $no ) . '</span>' . ( '' !== $eyebrow ? ' <span class="hb-label__t">' . esc_html( $eyebrow ) . '</span>' : '' ) . '</p>';
+	$html .= '<p class="hb-label"><span class="hb-mono">' . esc_html( $no ) . '</span>' . ( '' !== $eyebrow ? ' · <span class="hb-label__t">' . esc_html( $eyebrow ) . '</span>' : '' ) . '</p>';
 	if ( '' !== $title ) {
 		$html .= '<' . $tag . ' class="hb-h2">' . yf_hb_title( $title ) . '</' . $tag . '>';
 	}

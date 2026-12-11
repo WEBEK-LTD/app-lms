@@ -47,7 +47,7 @@ if ( 'full' !== $style && 'minimal' !== $style && ! $ids ) {
 ?>
 <div class="hb-wrap hb-hero hb-hero--<?php echo esc_attr( $style ); ?>">
 	<div class="hb-hero__text">
-		<p class="hb-label"><span class="hb-mono">§ <?php echo esc_html( $no ); ?></span><?php echo '' !== $eyebrow ? ' <span class="hb-label__t">' . esc_html( $eyebrow ) . '</span>' : ''; ?></p>
+		<p class="hb-label"><span class="hb-mono"><?php echo esc_html( $no ); ?></span><?php echo '' !== $eyebrow ? ' · <span class="hb-label__t">' . esc_html( $eyebrow ) . '</span>' : ''; ?></p>
 		<<?php echo esc_html( $tag ); ?> class="hb-hero__t" data-hb-split><?php echo $title; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by yf_hb_title(). ?></<?php echo esc_html( $tag ); ?>>
 		<?php if ( '' !== $lead ) : ?>
 			<p class="hb-hero__lead"><?php echo esc_html( $lead ); ?></p>
@@ -80,10 +80,9 @@ if ( 'full' !== $style && 'minimal' !== $style && ! $ids ) {
 				}
 				?>
 				<figure class="hb-hero__fig<?php echo 0 === $k ? ' is-on' : ''; ?>" data-hb-cycle-item<?php echo 0 === $k ? '' : ' aria-hidden="true"'; ?>>
-					<span class="hb-fig__ruler hb-fig__ruler--x" aria-hidden="true"></span>
 					<span class="hb-hero__frame">
 						<?php
-						echo wp_get_attachment_image(
+						echo yf_hb_att_img(
 							$im['id'],
 							'large',
 							false,
@@ -108,7 +107,7 @@ if ( 'full' !== $style && 'minimal' !== $style && ! $ids ) {
 			<?php if ( count( $ids ) > 1 ) : ?>
 				<ol class="hb-hero__ticks" aria-label="<?php esc_attr_e( 'Figures', 'yalla-flora' ); ?>">
 					<?php foreach ( $ids as $k => $im ) : ?>
-						<li><button type="button" data-hb-cycle-go="<?php echo (int) $k; ?>"<?php echo 0 === $k ? ' aria-current="true"' : ''; ?>><?php echo wp_get_attachment_image( $im['id'], 'thumbnail', false, array( 'loading' => 'lazy', 'alt' => '' ) ); ?><span class="hb-mono"><span class="screen-reader-text">Fig. </span><?php echo (int) ( $k + 1 ); ?></span></button></li>
+						<li><button type="button" data-hb-cycle-go="<?php echo (int) $k; ?>"<?php echo 0 === $k ? ' aria-current="true"' : ''; ?>><?php echo yf_hb_att_img( $im['id'], 'thumbnail', false, array( 'loading' => 'lazy', 'alt' => '' ) ); ?><span class="hb-mono"><span class="screen-reader-text">Fig. </span><?php echo (int) ( $k + 1 ); ?></span></button></li>
 					<?php endforeach; ?>
 				</ol>
 			<?php endif; ?>

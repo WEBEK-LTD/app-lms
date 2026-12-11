@@ -426,7 +426,9 @@ function yf_hb_js_strings() {
 		'nextFrom'  => __( 'Next delivery %s', 'yalla-flora' ),
 		'h'         => _x( 'h', 'hours, short', 'yalla-flora' ),
 		'min'       => _x( 'min', 'minutes, short', 'yalla-flora' ),
-		'plates'    => __( 'Plates', 'yalla-flora' ),
+		'plates'    => __( 'Panes', 'yalla-flora' ),
+		/* translators: %s: a colour family, like "Reds" */
+		'seeAll'    => __( 'See all the %s', 'yalla-flora' ),
 		'index'     => __( 'Index', 'yalla-flora' ),
 		'added'     => __( 'Added to your basket.', 'yalla-flora' ),
 		'error'     => __( 'Something went wrong. Please try again.', 'yalla-flora' ),
@@ -686,4 +688,42 @@ function yf_hb_tokens() {
 		'--hb-leaf'     => $leaf,
 		'--hb-leaf-t'   => yf_hb_text_tone( $leaf, $grounds ),
 	);
+}
+
+/**
+ * Any picture for the light, with wp_get_attachment_image()'s arguments: its
+ * cut-out when core has one (standing in space), otherwise the photograph in
+ * a rounded glass pane. Never a bare white rectangle.
+ *
+ * @param int          $att  Attachment id.
+ * @param string|int[] $size Size.
+ * @param bool         $icon Unused (signature of wp_get_attachment_image()).
+ * @param array        $attr Attributes.
+ * @return string HTML.
+ */
+function yf_hb_att_img( $att, $size = 'large', $icon = false, $attr = array() ) {
+	$att  = (int) $att;
+	$attr = is_array( $attr ) ? $attr : array();
+	if ( ! $att ) {
+		return '';
+	}
+	$cut = yf_hb_cutout( $att );
+	if ( $cut ) {
+		$small = in_array( $size, array( 'thumbnail', 'medium', 'woocommerce_thumbnail', 'woocommerce_gallery_thumbnail' ), true );
+		$w     = (int) $cut['w'];
+		$h     = (int) $cut['h'];
+		if ( $small && $w > 0 ) {
+			$k = min( 1, 360 / max( $w, $h ) );
+			$w = (int) round( $w * $k );
+			$h = (int) round( $h * $k );
+		}
+		$alt = isset( $attr['alt'] ) ? (string) $attr['alt'] : (string) get_post_meta( $att, '_wp_attachment_image_alt', true );
+		$out = '<img class="hb-cut' . ( ! empty( $attr['class'] ) ? ' ' . esc_attr( $attr['class'] ) : '' ) . '" src="' . esc_url( $small ? $cut['url_sm'] : $cut['url'] ) . '" width="' . $w . '" height="' . $h . '" alt="' . esc_attr( $alt ) . '"';
+		$out .= ' loading="' . esc_attr( isset( $attr['loading'] ) ? (string) $attr['loading'] : 'lazy' ) . '" decoding="async"';
+		if ( ! empty( $attr['fetchpriority'] ) ) {
+			$out .= ' fetchpriority="' . esc_attr( $attr['fetchpriority'] ) . '"';
+		}
+		return $out . '>';
+	}
+	return '<span class="hb-pane-ph">' . wp_get_attachment_image( $att, $size, false, $attr ) . '</span>';
 }

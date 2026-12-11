@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<header class="hb-hdr" role="banner" data-hb-header>
+<header class="hb-hdr" role="banner" data-hb-header data-yf-fx-header>
 	<div class="hb-hdr__in">
 		<a class="hb-logo-link" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php echo yf_hb_wordmark(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></a>
 		<?php echo yf_hb_sunclock_html( 'header' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>

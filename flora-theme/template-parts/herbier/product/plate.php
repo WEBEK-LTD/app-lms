@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 $hb_p = $args['product'];
 $hb_r = $args['rec'];
 $hb_a = $args['args'];
-$hb_img = $hb_r['img'] ? wp_get_attachment_image(
+$hb_img = $hb_r['img'] ? yf_hb_att_img(
 	$hb_r['img'],
 	'lg' === $hb_a['size'] ? 'large' : 'woocommerce_thumbnail',
 	false,

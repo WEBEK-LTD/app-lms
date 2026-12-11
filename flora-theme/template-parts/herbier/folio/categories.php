@@ -46,7 +46,7 @@ $layout = isset( $s['layout'] ) ? (string) $s['layout'] : 'tiles';
 					<span class="hb-fam__count hb-mono"><?php echo esc_html( yf_hb_no( (int) $t->count ) ); ?></span>
 					<span class="hb-fam__go" aria-hidden="true">→</span>
 					<?php if ( $img ) : ?>
-						<span class="hb-fam__fig" aria-hidden="true"><?php echo wp_get_attachment_image( $img, 'medium_large', false, array( 'loading' => 'lazy', 'alt' => '' ) ); ?></span>
+						<span class="hb-fam__fig" aria-hidden="true"><?php echo yf_hb_att_img( $img, 'medium_large', false, array( 'loading' => 'lazy', 'alt' => '' ) ); ?></span>
 					<?php endif; ?>
 				</a>
 			</li>
