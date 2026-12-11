@@ -49,7 +49,7 @@ $hb_details = function_exists( 'yf_delivery_order_details' ) ? yf_delivery_order
 ?>
 <div class="hb-receipt">
 	<header class="hb-receipt__head">
-		<p class="hb-label"><?php esc_html_e( 'Receipt', 'yalla-flora' ); ?> · <time class="hb-mono" datetime="<?php echo esc_attr( $order->get_date_created() ? $order->get_date_created()->date( 'c' ) : '' ); ?>"><?php echo esc_html( $order->get_date_created() ? wc_format_datetime( $order->get_date_created() ) : '' ); ?></time></p>
+		<p class="hb-label"><?php esc_html_e( 'Receipt', 'yalla-flora' ); ?> · <time class="hb-mono" datetime="<?php echo esc_attr( $order->get_date_created() ? $order->get_date_created()->date( 'c' ) : '' ); ?>"><?php echo esc_html( $order->get_date_created() ? yf_hb_date_long( $order->get_date_created()->getTimestamp() ) : '' ); ?></time></p>
 		<p class="hb-receipt__no"><span class="screen-reader-text"><?php esc_html_e( 'Order number', 'yalla-flora' ); ?> </span>No. <?php echo esc_html( $order->get_order_number() ); ?></p>
 		<p class="hb-receipt__lead"><?php esc_html_e( 'Thank you. Your flowers are filed for their day: we write the card by hand and tell you when they leave.', 'yalla-flora' ); ?></p>
 	</header>
@@ -70,7 +70,7 @@ $hb_details = function_exists( 'yf_delivery_order_details' ) ? yf_delivery_order
 						<span class="hb-receipt__item-t"><?php echo esc_html( $hb_item->get_name() ); ?></span>
 						<span class="hb-receipt__item-m"><?php echo esc_html( ( '' !== $hb_no ? 'No. ' . $hb_no . ' · ' : '' ) . '× ' . $hb_item->get_quantity() ); ?></span>
 					</span>
-					<span class="hb-mono"><?php echo wp_kses_post( $order->get_formatted_line_subtotal( $hb_item ) ); ?></span>
+					<span class="hb-mono"><?php echo 0.0 === (float) $hb_item->get_subtotal() && 0.0 === (float) $hb_item->get_total() ? esc_html__( 'Free', 'yalla-flora' ) : wp_kses_post( $order->get_formatted_line_subtotal( $hb_item ) ); ?></span>
 				</li>
 			<?php endforeach; ?>
 		</ol>

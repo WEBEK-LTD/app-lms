@@ -305,3 +305,22 @@ function yf_hb_date_short( $ts ) {
 	/* translators: 1: weekday, 2: day of the month, 3: month (short names) */
 	return sprintf( __( '%1$s %2$s %3$s', 'yalla-flora' ), $days[ $w ], wp_date( 'j', (int) $ts ), $months[ $n ] );
 }
+
+/**
+ * A full date in the page's language: the site's own date format in the
+ * default language; elsewhere day, month and year with the month spelled
+ * from the theme's own translations, so it reads in Arabic and French even
+ * without WordPress's language packs (digits stay Western).
+ *
+ * @param int $ts Timestamp.
+ * @return string
+ */
+function yf_hb_date_long( $ts ) {
+	$ts = (int) $ts;
+	if ( ! function_exists( 'yf_lang' ) || ! function_exists( 'yf_default_lang' ) || yf_lang() === yf_default_lang() ) {
+		return wp_date( (string) get_option( 'date_format', 'F j, Y' ), $ts );
+	}
+	$months = array( __( 'January', 'yalla-flora' ), __( 'February', 'yalla-flora' ), __( 'March', 'yalla-flora' ), __( 'April', 'yalla-flora' ), __( 'May', 'yalla-flora' ), __( 'June', 'yalla-flora' ), __( 'July', 'yalla-flora' ), __( 'August', 'yalla-flora' ), __( 'September', 'yalla-flora' ), __( 'October', 'yalla-flora' ), __( 'November', 'yalla-flora' ), __( 'December', 'yalla-flora' ) );
+	/* translators: a full date: 1: day of the month, 2: month name, 3: year */
+	return sprintf( _x( '%1$s %2$s %3$s', 'full date: day, month, year', 'yalla-flora' ), wp_date( 'j', $ts ), $months[ (int) wp_date( 'n', $ts ) - 1 ], wp_date( 'Y', $ts ) );
+}

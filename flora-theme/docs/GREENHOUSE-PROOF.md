@@ -18,7 +18,7 @@ that is 390 px at 2×). Only the current set is kept.
 | Every other page type at 1440, EN and AR, with the fixed chrome hidden in scrolled stills | `greenhouse-3-<page>-{en,ar}-desktop.jpg` |
 | The phone pass: every page type at 390, EN and AR, with the real chrome visible (header, solid glass tab bar, the product's basket bar) | `greenhouse-4-<page>-{en,ar}-phone.jpg` |
 | Side by side with the approved pictures | `greenhouse-2-compare-{bloomhero,colourbloom,corridor,sunsale,catalogue,footer}.jpg` |
-| The home as one continuous page: desktop EN, phone EN, phone AR | `owner-home-en-desktop-{1..4}.jpg`, `owner-home-en-phone-{1..5}.jpg`, `owner-home-ar-phone-{1..6}.jpg` |
+| The home as one continuous page: desktop EN, phone EN, phone AR | `owner-home-en-desktop-{1..4}.jpg`, `owner-home-en-phone-{1..3}.jpg`, `owner-home-ar-phone-{1..3}.jpg` |
 
 Page types (`<page>`): `shop`, `category` (Panes view), `product`, `product-form` (price,
 offers, stem field, add-ons, delivery choice), `basket-sheet`, `basket`, `checkout`
@@ -27,11 +27,13 @@ offers, stem field, add-ons, delivery choice), `basket-sheet`, `basket`, `checko
 
 The continuous captures are scrolled and stitched one screen at a time, because a
 single full-page shot stretches the viewport and breaks the `vh` hero and the pinned
-corridor. The header shows only at the top; popups and the tab bar are off; the
-hero is given time to open; every reveal is run once and held at its end. The
-corridor's pinned walk therefore shows as successive frames of the walk. The Index
-loads all 193 rows as the page scrolls, so the captures are long: 24,949 px on
-desktop and 17,076 or 20,200 px on phones, in parts of at most 7000 px.
+corridor. The header shows only at the top; popups and the tab bar are off; the hero
+is given time to open; every reveal is run once and held at its end. The pinned
+corridor (desktop) appears once, at its fullest frame (the moment with the most panes
+on screen), and its pinned scroll is left out. On desktop the Index loads all 193 rows
+as the page scrolls, so the capture is 22,474 px. On phones the Index stops at 24 rows
+with "Show all 193", so the captures are 7,202 px (EN) and 7,739 px (AR), shown at 2×.
+All parts are at most 7000 px tall.
 
 ## Motion clips
 
@@ -66,7 +68,8 @@ from the shop's real data and is never typed in.
    the name and the product rises out of the lens at about 150 px.
 3. **Corridor (`compare-corridor`).** The panes are the shop's own collections (10 of
    25, with their real counts), ending at the same-day door with its real count (80
-   ready today).
+   ready today). The walk ends with the last panes still beside you and the door
+   glowing ahead, so the pin releases without an empty stage.
 4. **Sun sale (`compare-sunsale`).** The approved "−10% until sunset" is a mockup. The
    build shows the sale set in Marketing: "Red roses week, −15% until Thu 17 Dec", with
    its own lead text and its four products as chips. With more than a day left, the
@@ -75,8 +78,10 @@ from the shop's real data and is never typed in.
 5. **Index (`compare-catalogue`).** The collection tabs and their counts are the
    shop's. The approved picture highlights "Heart box of roses"; in the build, the
    hovered row lifts and its cut-out floats beside the cursor, with the offer stamp
-   when it is on sale. The list shows all 193 products: 20 rows are drawn on the
-   server and the rest load as you scroll, instead of an "All 193" button.
+   when it is on sale. On desktop the list shows all 193 products: 20 rows are drawn
+   on the server and the rest load as you scroll. On phones it stops at 24 rows, and
+   "Show all 193" opens the rest in place (the tabs filter the full set and stop at
+   24 again).
 6. **Footer (`compare-footer`).** The approved footer is the outlined wordmark and a
    line of links. The build keeps the wordmark (outer outline only: an SVG
    erode-and-cut filter, so Syne's overlapping strokes leave no seams). Above it are
@@ -120,6 +125,9 @@ from the shop's real data and is never typed in.
 - **WhatsApp sign-in** needs the Waabek key. For the sign-in stills it was set to a
   placeholder in the local `wp-config.php` only.
 - **Order lines** keep the names stored on the order, so an Arabic receipt lists the
-  products in English.
+  products in English. A free gift's line reads "Free" (مجانًا, Offert). The receipt's
+  date is spelled in the page's language from the theme's own month names, so it
+  reads in Arabic and French even without WordPress's language packs. Delivery's
+  "delivery day" line still uses WordPress's month names, which need those packs.
 - **The policy pages** show the demo's `[Company legal name]` placeholders. That is
   page content for the owner to fill in, not the template.

@@ -375,7 +375,9 @@
 		var wide = w.matchMedia ? w.matchMedia('(min-width: 900px)') : { matches: true };
 		var on3d = false;
 		var inView = false;
-		var depth = rows * 430 + 260;
+		// The walk ends with the last panes still close and the door just ahead,
+		// so the pin never runs on over an empty stage.
+		var depth = Math.max(1, rows - 1) * 430 + 320;
 		var raf = 0;
 		var z = panes.map(function (p) { return parseFloat(p.style.getPropertyValue('--z')) || 0; });
 
@@ -568,13 +570,37 @@
 		}
 		function tally(total) {
 			if (!count) { return; }
-			var tpl = shown >= total ? (count.getAttribute('data-tpl-end') || '') : (count.getAttribute('data-tpl') || '');
+			var tpl = shown >= total ? (count.getAttribute('data-tpl-end') || '') : (count.getAttribute(capped() ? 'data-tpl-short' : 'data-tpl') || '');
 			count.textContent = tpl.replace('%1$s', fmt(shown)).replace('%2$s', fmt(total));
+			if (allBtn) {
+				var hide = !capped() || shown >= total;
+				allBtn.hidden = hide;
+				if (!hide) { allBtn.textContent = (allBtn.getAttribute('data-tpl') || '%s').replace('%s', fmt(total)); }
+			}
 		}
+		// Phones stop at 24 rows; "Show all" opens the rest in place.
+		var phone = w.matchMedia ? w.matchMedia('(max-width: 760px)') : { matches: false };
+		var allBtn = $('[data-hb-ix-all]', el);
+		var open = false;
+		var CAP = 24;
+		function capped() { return phone.matches && !open; }
+		on(allBtn, 'click', function () {
+			open = true;
+			var before = shown;
+			more(filtered().length);
+			var next = list.children[before];
+			var link = next ? $('a', next) : null;
+			if (link) { link.focus({ preventScroll: true }); }
+		});
 		// The server drew the first rows of "All"; the rest come as the list scrolls.
 		if ('IntersectionObserver' in w && sentinel) {
 			new IntersectionObserver(function (es) {
-				es.forEach(function (e) { if (e.isIntersecting && shown < filtered().length) { more(20); } });
+				es.forEach(function (e) {
+					if (!e.isIntersecting) { return; }
+					var total = filtered().length;
+					if (capped()) { if (shown < Math.min(CAP, total)) { more(Math.min(CAP, total) - shown); } }
+					else if (shown < total) { more(20); }
+				});
 			}, { rootMargin: '600px 0px' }).observe(sentinel);
 		} else {
 			more(rows.length);
@@ -588,7 +614,8 @@
 				});
 				while (list.firstChild) { list.removeChild(list.firstChild); }
 				shown = 0;
-				more(first);
+				open = false;
+				more(capped() ? Math.min(first, CAP) : first);
 			});
 		});
 		tally(rows.length);

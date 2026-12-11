@@ -408,3 +408,5 @@ html[dir="rtl"] .hb-row:hover .hb-row__t,html[dir="rtl"] .hb-row:focus-within .h
 	.hb-cb__wheel:not(.hb-cb__wheel--mini) .hb-cb__lens-img{top:-26%;height:64%}
 	.hb-cb__wheel:not(.hb-cb__wheel--mini) .hb-cb__lens-n{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 }
+.hb-ix__all{display:flex;margin:22px auto 0;width:100%;max-width:360px;justify-content:center}
+.hb-ix__all[hidden]{display:none!important}

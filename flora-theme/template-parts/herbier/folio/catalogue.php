@@ -57,9 +57,11 @@ $fam   = yf_hb_family_labels();
 			}
 			?>
 		</ol>
+		<?php /* translators: %s: number of products in the list */ ?>
+		<button type="button" class="hb-btn hb-btn--line hb-ix__all" data-hb-ix-all data-tpl="<?php esc_attr_e( 'Show all %s', 'yalla-flora' ); ?>" hidden><?php echo esc_html( sprintf( __( 'Show all %s', 'yalla-flora' ), number_format_i18n( $n ) ) ); ?></button>
 		<div class="hb-ix__more">
 			<?php /* translators: 1: rows shown, 2: all rows */ ?>
-			<p class="hb-m hb-dim" data-hb-ix-count data-tpl="<?php esc_attr_e( '%1$s of %2$s · the list keeps going as you scroll', 'yalla-flora' ); ?>" data-tpl-end="<?php esc_attr_e( '%1$s of %2$s · that is all of them', 'yalla-flora' ); ?>"><?php echo esc_html( sprintf( __( '%1$s of %2$s · the list keeps going as you scroll', 'yalla-flora' ), number_format_i18n( min( $first, $n ) ), number_format_i18n( $n ) ) ); ?></p>
+			<p class="hb-m hb-dim" data-hb-ix-count data-tpl-short="<?php esc_attr_e( '%1$s of %2$s', 'yalla-flora' ); ?>" data-tpl="<?php esc_attr_e( '%1$s of %2$s · the list keeps going as you scroll', 'yalla-flora' ); ?>" data-tpl-end="<?php esc_attr_e( '%1$s of %2$s · that is all of them', 'yalla-flora' ); ?>"><?php echo esc_html( sprintf( __( '%1$s of %2$s · the list keeps going as you scroll', 'yalla-flora' ), number_format_i18n( min( $first, $n ) ), number_format_i18n( $n ) ) ); ?></p>
 			<?php /* translators: %s: number of products */ ?>
 			<a class="hb-btn" href="<?php echo esc_url( $shop ); ?>" data-hb-magnet><?php echo esc_html( sprintf( __( 'All %s', 'yalla-flora' ), number_format_i18n( $n ) ) ); ?><span class="hb-btn__arrow" aria-hidden="true"><?php echo yf_hb_icon( 'arrow_forward', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span></a>
 		</div>

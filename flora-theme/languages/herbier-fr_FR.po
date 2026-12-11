@@ -343,7 +343,7 @@ msgstr "mars"
 msgid "Apr"
 msgstr "avr."
 
-#: inc/modules/herbier/clock.php:302
+#: inc/modules/herbier/clock.php:302 inc/modules/herbier/clock.php:323
 msgid "May"
 msgstr "mai"
 
@@ -377,6 +377,56 @@ msgstr "déc."
 
 #: inc/modules/herbier/clock.php:306
 #, php-format
+msgid "%1$s %2$s %3$s"
+msgstr "%1$s %2$s %3$s"
+
+#: inc/modules/herbier/clock.php:323
+msgid "January"
+msgstr "janvier"
+
+#: inc/modules/herbier/clock.php:323
+msgid "February"
+msgstr "février"
+
+#: inc/modules/herbier/clock.php:323
+msgid "March"
+msgstr "mars"
+
+#: inc/modules/herbier/clock.php:323
+msgid "April"
+msgstr "avril"
+
+#: inc/modules/herbier/clock.php:323
+msgid "June"
+msgstr "juin"
+
+#: inc/modules/herbier/clock.php:323
+msgid "July"
+msgstr "juillet"
+
+#: inc/modules/herbier/clock.php:323
+msgid "August"
+msgstr "août"
+
+#: inc/modules/herbier/clock.php:323
+msgid "September"
+msgstr "septembre"
+
+#: inc/modules/herbier/clock.php:323
+msgid "October"
+msgstr "octobre"
+
+#: inc/modules/herbier/clock.php:323
+msgid "November"
+msgstr "novembre"
+
+#: inc/modules/herbier/clock.php:323
+msgid "December"
+msgstr "décembre"
+
+#: inc/modules/herbier/clock.php:325
+#, php-format
+msgctxt "full date: day, month, year"
 msgid "%1$s %2$s %3$s"
 msgstr "%1$s %2$s %3$s"
 
@@ -933,7 +983,7 @@ msgstr[1] "%d tiges"
 #: inc/modules/herbier/greenhouse.php:669
 #: template-parts/herbier/delivery/checkout/step-card.php:76
 #: template-parts/herbier/folio/bloomhero.php:98
-#: template-parts/herbier/folio/catalogue.php:70
+#: template-parts/herbier/folio/catalogue.php:72
 #: template-parts/herbier/product/plate.php:39
 #: template-parts/herbier/shop/index.php:21
 #: template-parts/herbier/templates/product.php:79
@@ -943,7 +993,7 @@ msgid "No."
 msgstr "N°"
 
 #: inc/modules/herbier/greenhouse.php:640
-#: template-parts/herbier/folio/catalogue.php:70
+#: template-parts/herbier/folio/catalogue.php:72
 #: template-parts/herbier/templates/shop.php:122
 #, php-format
 msgid "Best seller · %d"
@@ -951,13 +1001,13 @@ msgstr "Meilleure vente · %d"
 
 #: inc/modules/herbier/greenhouse.php:648
 #: inc/modules/herbier/greenhouse.php:682
-#: template-parts/herbier/folio/catalogue.php:70
+#: template-parts/herbier/folio/catalogue.php:72
 #, php-format
 msgid "Add %s to the basket"
 msgstr "Ajouter %s au panier"
 
 #: inc/modules/herbier/greenhouse.php:651
-#: template-parts/herbier/folio/catalogue.php:70
+#: template-parts/herbier/folio/catalogue.php:72
 #, php-format
 msgid "Choose %s"
 msgstr "Choisir %s"
@@ -990,7 +1040,7 @@ msgid "See all the %s"
 msgstr "Voir tous les %s"
 
 #: inc/modules/herbier/helpers.php:433
-#: template-parts/herbier/folio/catalogue.php:70
+#: template-parts/herbier/folio/catalogue.php:72
 msgid "Added to your basket."
 msgstr "Ajouté à votre panier."
 
@@ -1303,28 +1353,38 @@ msgstr "Serre"
 msgid "Filter the index"
 msgstr "Filtrer l’index"
 
-#: template-parts/herbier/folio/catalogue.php:62
+#: template-parts/herbier/folio/catalogue.php:61
+#, php-format
+msgid "Show all %s"
+msgstr "Tout voir (%s)"
+
+#: template-parts/herbier/folio/catalogue.php:64
+#, php-format
+msgid "%1$s of %2$s"
+msgstr "%1$s sur %2$s"
+
+#: template-parts/herbier/folio/catalogue.php:64
 #, php-format
 msgid "%1$s of %2$s · the list keeps going as you scroll"
 msgstr "%1$s sur %2$s · la liste continue quand vous descendez"
 
-#: template-parts/herbier/folio/catalogue.php:62
+#: template-parts/herbier/folio/catalogue.php:64
 #, php-format
 msgid "%1$s of %2$s · that is all of them"
 msgstr "%1$s sur %2$s · c’est tout"
 
-#: template-parts/herbier/folio/catalogue.php:64
+#: template-parts/herbier/folio/catalogue.php:66
 #, php-format
 msgid "All %s"
 msgstr "Les %s"
 
-#: template-parts/herbier/folio/catalogue.php:70
+#: template-parts/herbier/folio/catalogue.php:72
 #, php-format
 msgctxt "one stem, in the index"
 msgid "%d stem"
 msgstr "%d tige"
 
-#: template-parts/herbier/folio/catalogue.php:70
+#: template-parts/herbier/folio/catalogue.php:72
 #, php-format
 msgid "%d stems"
 msgstr "%d tiges"
@@ -1568,8 +1628,9 @@ msgid "Same day"
 msgstr "Le jour même"
 
 #: template-parts/herbier/folio/zones.php:53
+#: template-parts/herbier/woocommerce/checkout/thankyou.php:73
 msgid "Free"
-msgstr "Offerte"
+msgstr "Offert"
 
 #: template-parts/herbier/folio/zones.php:55
 msgid "Yes"
