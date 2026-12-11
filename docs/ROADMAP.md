@@ -5474,3 +5474,11 @@ The owner (11 December 2026): a new Studio app type, the car showroom (`car_show
 | [x] | 260.6 The contract: tag Showroom with 23 operations under `/showroom/…` and `/me/showroom/…`, `Config.showroom`, `car_showroom` in the app types, `showroom_update` notifications; the API reference regenerated and translated into Arabic and Turkish | `api-reference.test.ts`, `api-reference-i18n.test.ts`, `phase260-car-showroom.test.ts` (`expectContract`) |
 | [x] | 260.7 Stage B: the app's screens (Flutter module `car_showroom`: the cars and their filters, the car page, renting with the quote and the payment page, test drives, selling your car with photos sent in parts, saved cars, the Bookings tab, `showroom_update` pushes), Studio's sections, item source `showroom_cars` and inner screens, the three templates (Diwan, Mizan, Layan with its redrawn mark), designs, the premium pack, sample cars, auto-screenshots and the build config's app type | `phase260_car_showroom_test.dart`, `kinds.test.ts`, `designs.test.ts`, `samples.test.ts`, `phase130-premium-designs.test.ts` |
 | [ ] | 260.8 The marketing page (`/solutions/car-showroom`, with real screenshots) and the switch `app_type:car_showroom` on | |
+
+## Phase 261: The store review number need not be a real number
+
+The owner (11 December 2026): the App sign-in form's store review number took only Turkish numbers. It took any country typed with + and its country code, but only a real number in that country's plan, and its error showed a Turkish example. No message is ever sent to the review number, so it need not be real.
+
+| Done | What | Tests |
+| --- | --- | --- |
+| [x] | 261 `parseReviewPhone`: a real number as before, else a + (or 00) number of 8 to 15 digits whose country calling code exists (+1 555 000 0000); the App sign-in form keeps it, and its error asks for the number with + and its country code (en, ar, tr). Sign-in (`/auth/otp/request`, `/auth/sign-in`) takes a number that isn't real only when it is the app's review number (`parseSignInPhone`); the reviewer button and the plan's user limit read it the same way | `review-phone.test.ts`, `hosted.test.ts` |
