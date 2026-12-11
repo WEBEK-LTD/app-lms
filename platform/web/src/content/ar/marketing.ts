@@ -273,6 +273,7 @@ export const AR_MARKETING: MarketingTranslation = {
     // 154 The travel kind, as Studio names it (i18n/dashboard/studio.ts kindTravel).
     "Travel: hotels and flights": "سفر: فنادق وطيران",
     Community: "مجتمع",
+    "Car showroom": "معرض سيارات",
   },
   solutions: {
     food: {

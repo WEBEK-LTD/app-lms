@@ -106,7 +106,8 @@ describe("139 the main screens of each kind", () => {
       expect(screens[0]!.screen, kind).toBe("home");
       expect(screens.some((s) => s.screen === "account"), kind).toBe(false);
       // Rides and schools show a guest one screen: the owner adds a second of their own (Google Play asks for two).
-      if (kind !== "rides" && kind !== "school") expect(screens.length, kind).toBeGreaterThanOrEqual(SCREENSHOT_LIMITS.phone.min);
+      // 260 The car showroom's designs, samples and app screens come with its stage B.
+      if (kind !== "rides" && kind !== "school" && kind !== "car_showroom") expect(screens.length, kind).toBeGreaterThanOrEqual(SCREENSHOT_LIMITS.phone.min);
       expect(screens.length, kind).toBeLessThanOrEqual(SCREENSHOT_LIMITS.phone.max);
       expect(new Set(screens.map((s) => s.screen)).size, kind).toBe(screens.length);
       for (const s of screens) {

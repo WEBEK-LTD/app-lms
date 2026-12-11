@@ -177,11 +177,11 @@ const appOf = (appType: AppType, patch: Partial<App> = {}): App => ({ ...newApp(
 describe("20 app kinds registry", () => {
   it("lists the four engines and kinds with the values they had", () => {
     // 126 Travel, last.
-    expect(APP_TYPES).toEqual([...FOUR, "news", "events", "donations", "delivery", "food", "rides", "school", "travel", "community"]);
+    expect(APP_TYPES).toEqual([...FOUR, "news", "events", "donations", "delivery", "food", "rides", "school", "travel", "community", "car_showroom"]);
     // 21 Clinic is the first kind with a vertical; the four default kinds are as they were. 23 News is a new engine. 26 Restaurant & café after Store.
     // 27 Gym & fitness: the bookings engine with the fitness vertical, after Clinic. 28 Events & tickets, a new engine. 29 Charity & donations, a new
     // engine whose only kind has the charity vertical, last. 84.1 Services & companies: the bookings engine, after Gym & fitness.
-    expect(KINDS.map((k) => k.id)).toEqual(["academy", "store", "restaurant", "bookings", "clinic", "fitness", "services", "real_estate", "news", "events", "charity", "delivery", "food", "marketplace", "rides", "taxi", "school", "instructors", "travel", "community"]);
+    expect(KINDS.map((k) => k.id)).toEqual(["academy", "store", "restaurant", "bookings", "clinic", "fitness", "services", "real_estate", "news", "events", "charity", "delivery", "food", "marketplace", "rides", "taxi", "school", "instructors", "travel", "community", "car_showroom"]);
     for (const type of FOUR) {
       expect(ENGINES[type].name).toBe(BEFORE.names[type]);
       expect(ENGINES[type].icon).toBe(BEFORE.icons[type]);
@@ -202,7 +202,7 @@ describe("20 app kinds registry", () => {
       expect(suggestedCategories({ appType: type })).toEqual(BEFORE.categories[type]);
       expect(noWebsiteFor(type)).toBe(BEFORE.noWebsite[type]);
     }
-    expect(KINDS.filter((k) => k.vertical === null && k.engine !== "news" && k.engine !== "events" && k.engine !== "delivery" && k.engine !== "food" && k.engine !== "rides" && k.engine !== "school" && k.engine !== "travel" && k.engine !== "community").map((k) => [k.engine, k.name, k.icon, k.tile, k.description, k.requires])).toEqual(BEFORE.picker);
+    expect(KINDS.filter((k) => k.vertical === null && k.engine !== "news" && k.engine !== "events" && k.engine !== "delivery" && k.engine !== "food" && k.engine !== "rides" && k.engine !== "school" && k.engine !== "travel" && k.engine !== "community" && k.engine !== "car_showroom").map((k) => [k.engine, k.name, k.icon, k.tile, k.description, k.requires])).toEqual(BEFORE.picker);
   });
 
   it("gives the same demo slugs, switches, sidebar groups and admin labels", () => {
@@ -220,7 +220,7 @@ describe("20 app kinds registry", () => {
       expect(engineOfDemoSlug(slug)).toBe(type);
     }
     expect(demoTypeOfSlug("salon")).toBeNull();
-    expect(APP_TYPE_SWITCHES).toEqual([...Object.entries(BEFORE.names).map(([id, label]) => ({ id, label })), { id: "news", label: "News & blog" }, { id: "events", label: "Events & tickets" }, { id: "donations", label: "Charity & donations" }, { id: "delivery", label: "Delivery & couriers" }, { id: "food", label: "Food delivery" }, { id: "rides", label: "Ride hailing" }, { id: "school", label: "School" }, { id: "travel", label: "Travel" }, { id: "community", label: "Community" }]);
+    expect(APP_TYPE_SWITCHES).toEqual([...Object.entries(BEFORE.names).map(([id, label]) => ({ id, label })), { id: "news", label: "News & blog" }, { id: "events", label: "Events & tickets" }, { id: "donations", label: "Charity & donations" }, { id: "delivery", label: "Delivery & couriers" }, { id: "food", label: "Food delivery" }, { id: "rides", label: "Ride hailing" }, { id: "school", label: "School" }, { id: "travel", label: "Travel" }, { id: "community", label: "Community" }, { id: "car_showroom", label: "Car showroom" }]);
     const websites = switchGroups().find((g) => g.kind === "website")!.items;
     expect(Object.fromEntries(websites.filter((w) => isOwnContent(w.id)).map((w) => [w.id, w.label]))).toEqual({
       catalog: "No website: products in the dashboard",
@@ -236,6 +236,7 @@ describe("20 app kinds registry", () => {
       school: "No website: the school in the dashboard",
       travel: "No website: hotels and flights in the dashboard",
       community: "No website: a community run in the dashboard",
+      showroom: "No website: a car showroom in the dashboard",
     });
     for (const [kind, [label, ...items]] of Object.entries(BEFORE.contentNav)) {
       const nav = engineOfContent(kind)!.ownContent.nav;
@@ -303,7 +304,7 @@ describe("20 app kinds registry", () => {
 
   it("keeps Real estate on the hosted API only", () => {
     // 28 Events & tickets and 29 Charity & donations are hosted only too, for now.
-    expect(APP_TYPES.filter(hostedOnly)).toEqual(["real_estate", "events", "donations", "delivery", "food", "rides", "school", "travel", "community"]);
+    expect(APP_TYPES.filter(hostedOnly)).toEqual(["real_estate", "events", "donations", "delivery", "food", "rides", "school", "travel", "community", "car_showroom"]);
     const wordpress = appOf("real_estate", { websiteDoneAt: NOW });
     expect(websiteReady(wordpress)).toBe(false);
     expect(previewContentSource(wordpress, true)).toBe("none");
@@ -380,6 +381,7 @@ describe("20 app kinds registry", () => {
       { id: "school", label: "School" },
       { id: "travel", label: "Travel" },
       { id: "community", label: "Community" },
+      { id: "car_showroom", label: "Car showroom" },
     ]);
     expect(describeAudience({ kind: "app_type", appTypes: ["real_estate", "store"] }, planNames)).toBe("App types: Real estate, Store");
   });
@@ -514,6 +516,8 @@ describe("31 each engine's screens match its Flutter module", () => {
     school: "school",
     travel: "travel",
     community: "community",
+    // 260 Its module comes with stage B (the app's showroom screens); until then the engine opens only the shared screens.
+    car_showroom: "car_showroom",
   };
   const snake = (name: string) => name.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
 
@@ -533,7 +537,7 @@ describe("31 each engine's screens match its Flutter module", () => {
     return { opened: opened.sort(), all: all.sort() };
   }
 
-  it.each(APP_TYPES)("%s", (appType) => {
+  it.each(APP_TYPES.filter((t) => t !== "car_showroom"))("%s", (appType) => {
     const { opened, all } = screensOpenedBy(MODULES[appType]);
     // The switch covers every screen of the contract.
     expect(all).toEqual([...SCREENS].sort());

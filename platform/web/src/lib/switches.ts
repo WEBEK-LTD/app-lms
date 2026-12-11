@@ -56,7 +56,7 @@ export const switchKey = (kind: SwitchKind, id: string) => `${kind}:${id}`;
  * type (Yallapp Community in a client's own app), behind its switch while it
  * is new. Every other switch is on until turned off.
  */
-export const DEFAULT_OFF_SWITCHES: ReadonlySet<string> = new Set([switchKey("app_type", "community")]);
+export const DEFAULT_OFF_SWITCHES: ReadonlySet<string> = new Set([switchKey("app_type", "community"), switchKey("app_type", "car_showroom")]);
 
 const item = (kind: SwitchKind, id: string, label: string): SwitchItem => ({ key: switchKey(kind, id), kind, id, label });
 

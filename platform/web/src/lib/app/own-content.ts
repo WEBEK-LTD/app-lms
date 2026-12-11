@@ -29,6 +29,8 @@ export function ownContentSetup(kind: OwnContentKind, app: App, starting?: Catal
     case "school":
     // 126 And a travel company's bookings paid now.
     case "travel":
+    // 260 And a car showroom's rentals paid in the app.
+    case "showroom":
       return { connector: { kind }, catalogSettings: catalog };
     case "listings":
     case "articles":

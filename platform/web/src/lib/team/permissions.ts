@@ -170,6 +170,13 @@ export const DASHBOARD_PATHS: readonly (readonly [string, TeamPermission])[] = [
   // 126 A travel company's bookings are its orders; its hotels, flights and travel settings are its settings.
   ["/dashboard/travel/bookings", "orders"],
   ["/dashboard/travel", "settings"],
+  // 260 A car showroom's cars are its catalog; its rentals and test drives its orders; cars offered and inquiries its messages; the rest its settings.
+  ["/dashboard/showroom/vehicles", "catalog"],
+  ["/dashboard/showroom/rentals", "orders"],
+  ["/dashboard/showroom/test-drives", "orders"],
+  ["/dashboard/showroom/sell-requests", "messages"],
+  ["/dashboard/showroom/inquiries", "messages"],
+  ["/dashboard/showroom", "settings"],
   ["/dashboard/notifications", "notifications"],
   // 113.12 A school's salaries: only those given them (the owner and managers have every area).
   ["/dashboard/school/salaries", "salaries"],

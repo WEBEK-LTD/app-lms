@@ -75,6 +75,8 @@ export const SCREENS: Record<AppType, readonly ScreenPlan[]> = {
   school: [HOME],
   travel: [HOME, list("/stays")],
   community: [HOME, list("/community")],
+  // 260 The showroom's own screens come with its app module (stage B).
+  car_showroom: [HOME],
 };
 
 /** At most this many languages are made (each one is every screen at four sizes). */

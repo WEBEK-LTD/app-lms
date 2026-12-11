@@ -355,6 +355,24 @@ tags:
       price. Messages with the company use the chat (`/chat`). Connecting a
       hotel's own system, a hotel supplier or a live flight provider comes
       later; until then everything comes from the dashboard.
+  - name: Showroom
+    description: |
+      Roadmap 260. Car showroom apps (one showroom per app), on Yallapp's
+      hosted API. The showroom enters its new and used cars for sale and its
+      cars for rent (make, model, year, trim, body, fuel, transmission,
+      mileage, colour, price or daily and weekly rates, photos, features, a
+      used car's inspection) in the dashboard. People search and filter the
+      cars, save them, and buy by contact only: they ask about a car or for
+      a quote or a call back, book a test drive of a car for sale, or offer
+      the showroom their own car with photos; nothing is paid in the app for
+      a car for sale. A car for rent is booked for some days (never twice on
+      the same day) and paid in the app on the showroom's own payment page,
+      into its own account: all of it, or a deposit (a percent of the rental
+      or a fixed amount) with the rest at pick-up, as the showroom chose,
+      plus a refundable security deposit when the showroom asks one in the
+      app (or at the showroom). The showroom's answers come as
+      `showroom_update` pushes. Messages with the showroom use the chat
+      (`/chat`).
   - name: Rides
     description: |
       Roadmap 105.2. Ride hailing, on Yallapp's hosted API. The rider sets the
@@ -8418,6 +8436,730 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
 
+  /showroom/filters:
+    get:
+      tags: [Showroom]
+      operationId: showroomFilters
+      summary: The search's choices, with their counts
+      description: |
+        Roadmap 260. What the search can filter by, from the cars the app
+        shows: how many new, used and rental cars there are, the makes with
+        their models, bodies, fuels, transmissions, colours, and the years,
+        prices, daily rates and mileage they span. `listing` narrows it to
+        the cars for sale or for rent (the counts stay the whole showroom's).
+      security:
+        - {}
+      parameters:
+        - { name: listing, in: query, schema: { type: string, enum: [sale, rent] } }
+      responses:
+        '200':
+          description: The choices
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ShowroomFilters' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /showroom/vehicles:
+    get:
+      tags: [Showroom]
+      operationId: searchShowroomVehicles
+      summary: The showroom's cars, searched
+      description: |
+        Roadmap 260. The cars shown in the app (the showroom's own order,
+        available ones first), searched and filtered. A sold car stays for 14
+        days, marked `sold`. Prices are in minor units of
+        `ShowroomConfig.currency`. Several makes, bodies or fuels are sent
+        comma-separated. Signed in, each car says whether the person saved it.
+      security:
+        - {}
+        - bearerAuth: []
+      parameters:
+        - { name: listing, in: query, schema: { type: string, enum: [sale, rent] } }
+        - { name: condition, in: query, description: Cars for sale only, schema: { type: string, enum: [new, used] } }
+        - { name: make, in: query, description: 'One make or several, comma-separated (any case).', schema: { type: string, example: 'Toyota,Lexus' } }
+        - { name: model, in: query, schema: { type: string } }
+        - { name: body, in: query, description: 'Comma-separated.', schema: { type: string, example: 'suv,pickup' } }
+        - { name: fuel, in: query, description: 'Comma-separated.', schema: { type: string, example: 'hybrid,electric' } }
+        - { name: transmission, in: query, schema: { type: string, enum: [automatic, manual] } }
+        - { name: year_min, in: query, schema: { type: integer } }
+        - { name: year_max, in: query, schema: { type: integer } }
+        - { name: price_min, in: query, description: 'Minor units; the price of a car for sale, the daily rate of one for rent.', schema: { type: integer, minimum: 0 } }
+        - { name: price_max, in: query, schema: { type: integer, minimum: 0 } }
+        - { name: mileage_max, in: query, schema: { type: integer, minimum: 0 } }
+        - { name: colour, in: query, schema: { type: string } }
+        - { name: q, in: query, description: 'Words in the make, model, trim or stock number.', schema: { type: string, maxLength: 100 } }
+        - { name: featured, in: query, schema: { type: boolean } }
+        - { name: sort, in: query, schema: { type: string, enum: [newest, price_asc, price_desc, year_desc, mileage_asc], default: newest } }
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+      responses:
+        '200':
+          description: Cars
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Page'
+                  - type: object
+                    required: [items]
+                    properties:
+                      items:
+                        type: array
+                        items: { $ref: '#/components/schemas/ShowroomVehicle' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /showroom/vehicles/{vehicle_id}:
+    get:
+      tags: [Showroom]
+      operationId: getShowroomVehicle
+      summary: A car's page
+      description: |
+        Roadmap 260. Everything the app shows of a car (never its chassis
+        number): its photos, specs, features, a used car's inspection, the
+        monthly instalment estimate when the showroom shows one (an estimate,
+        not a finance offer), what the person can do with it (`can`), and
+        cars like it.
+      security:
+        - {}
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ShowroomVehicleId'
+      responses:
+        '200':
+          description: The car
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ShowroomVehicleDetail' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /showroom/vehicles/{vehicle_id}/availability:
+    get:
+      tags: [Showroom]
+      operationId: getShowroomVehicleAvailability
+      summary: The days a car for rent is taken
+      description: |
+        Roadmap 260. A car for rent's taken days between `from` (today by
+        default) and `to` (90 days later by default; at most a year), as
+        ranges (`to` is the day it is free again: a return day can be the
+        next pick-up), and the showroom's closed weekdays. `bookable`: the
+        car can be rented in the app now.
+      security:
+        - {}
+      parameters:
+        - $ref: '#/components/parameters/ShowroomVehicleId'
+        - { name: from, in: query, schema: { type: string, format: date } }
+        - { name: to, in: query, schema: { type: string, format: date } }
+      responses:
+        '200':
+          description: The taken days
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [vehicle_id, from, to, busy, closed_days, bookable]
+                properties:
+                  vehicle_id: { type: integer }
+                  from: { type: string, format: date }
+                  to: { type: string, format: date }
+                  busy:
+                    type: array
+                    items:
+                      type: object
+                      required: [from, to]
+                      properties:
+                        from: { type: string, format: date }
+                        to: { type: string, format: date, description: 'The first free day after it.' }
+                  closed_days: { type: array, items: { type: integer, minimum: 0, maximum: 6 }, description: '0 Sunday … 6 Saturday.' }
+                  bookable: { type: boolean }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /showroom/vehicles/{vehicle_id}/test-drive-slots:
+    get:
+      tags: [Showroom]
+      operationId: getShowroomTestDriveSlots
+      summary: A day's test-drive times for a car for sale
+      description: |
+        Roadmap 260. The day's slots in the showroom's hours (each
+        `ShowroomConfig.test_drives.minutes` long, starting an hour from now
+        at the soonest), each free or taken. None on a closed day, beyond
+        `days_ahead`, for a sold car or with test drives off.
+      security:
+        - {}
+      parameters:
+        - $ref: '#/components/parameters/ShowroomVehicleId'
+        - { name: date, in: query, required: true, schema: { type: string, format: date } }
+      responses:
+        '200':
+          description: The slots
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [date, minutes, slots]
+                properties:
+                  date: { type: string, format: date }
+                  minutes: { type: integer }
+                  slots:
+                    type: array
+                    items:
+                      type: object
+                      required: [time, starts_at, free]
+                      properties:
+                        time: { type: string, example: '10:30', description: "The showroom's local time." }
+                        starts_at: { type: string, format: date-time }
+                        free: { type: boolean }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /showroom/rentals/quote:
+    post:
+      tags: [Showroom]
+      operationId: quoteShowroomRental
+      summary: A rental's price, before booking
+      description: |
+        Roadmap 260. The price of renting a car for the days asked, with full
+        insurance and delivery when asked, and how it is paid: all of it in
+        the app, or a deposit in the app and the rest at pick-up
+        (`ShowroomConfig.rentals.payment_mode`), plus the security deposit
+        when there is one. `available`: the car is free those days now.
+        `409`: `too_short`, `too_long`, `too_far`, `closed`, `not_offered`
+        (insurance or delivery), `not_available` (the car isn't rentable).
+        `503 payments_unavailable` while the showroom can't take payments.
+      security:
+        - {}
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ShowroomRentalAsk' }
+      responses:
+        '200':
+          description: The price
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/ShowroomRentalPrice'
+                  - type: object
+                    required: [vehicle_id, pickup_date, return_date, pickup_time, insurance, delivery_address, currency, weekly_cents, available, terms]
+                    properties:
+                      vehicle_id: { type: integer }
+                      pickup_date: { type: string, format: date }
+                      return_date: { type: string, format: date }
+                      pickup_time: { type: string, example: '10:00' }
+                      insurance: { type: boolean }
+                      delivery_address: { type: [string, 'null'] }
+                      currency: { type: string, pattern: '^[A-Z]{3}$' }
+                      weekly_cents: { type: [integer, 'null'] }
+                      available: { type: boolean }
+                      terms: { type: [string, 'null'] }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
+  /showroom/uploads:
+    post:
+      tags: [Showroom]
+      operationId: startShowroomUpload
+      summary: Start sending a photo of a car to sell
+      description: |
+        Roadmap 260. A photo (JPEG, PNG or WebP) up to 8 MB of the car the
+        person offers the showroom, into the app's Media library (413
+        `storage_full` when its storage is full). Sent in chunks to
+        `upload_url` as chat files are, then `/complete`, then its `id` is
+        sent in `photo_ids` with `POST /me/showroom/sell-requests`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, size, type]
+              properties:
+                name: { type: string, maxLength: 120 }
+                size: { type: integer, minimum: 1 }
+                type: { type: string, enum: [image/jpeg, image/png, image/webp] }
+      responses:
+        '201':
+          description: Started
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SchoolUpload' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '413':
+          description: Over 8 MB (`too_big`), or the app's storage is full (`storage_full`).
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
+  /showroom/uploads/{upload_id}/resume:
+    post:
+      tags: [Showroom]
+      operationId: resumeShowroomUpload
+      summary: A fresh link to carry on with a photo
+      parameters:
+        - $ref: '#/components/parameters/UploadId'
+      responses:
+        '200':
+          description: A new link
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SchoolUpload' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
+  /showroom/uploads/{upload_id}/complete:
+    post:
+      tags: [Showroom]
+      operationId: completeShowroomUpload
+      summary: Finish sending a photo
+      description: 409 `incomplete` with the offset reached when part of the photo is missing.
+      parameters:
+        - $ref: '#/components/parameters/UploadId'
+      responses:
+        '200':
+          description: Ready to send with the car
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, url]
+                properties:
+                  id: { type: string, format: uuid }
+                  url: { type: string, format: uri }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
+  /me/showroom/rentals:
+    get:
+      tags: [Showroom]
+      operationId: listShowroomRentals
+      summary: The person's rentals
+      description: Newest first. A rental waiting for payment whose hold ended shows as cancelled.
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+      responses:
+        '200':
+          description: Rentals
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Page'
+                  - type: object
+                    required: [items]
+                    properties:
+                      items:
+                        type: array
+                        items: { $ref: '#/components/schemas/ShowroomRental' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [Showroom]
+      operationId: rentShowroomVehicle
+      summary: Rent a car
+      description: |
+        Roadmap 260. Books the car for the days asked, in the car's lock: one
+        car is never rented twice on the same day (`409 not_available` when
+        it was taken meanwhile). The rental waits for payment
+        (`awaiting_payment`) and holds the car for 30 minutes while the
+        person pays what is due now (`due_now_cents`: all of it, or the
+        deposit, and the security deposit when it is paid in the app) on the
+        showroom's payment page (`POST /me/showroom/rentals/{rental_id}/pay`),
+        into the showroom's own account; then it is confirmed, or let go.
+        The contact defaults to the person's own; a phone or an email is
+        needed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ShowroomRentalAsk'
+                - $ref: '#/components/schemas/ShowroomContactAsk'
+                - type: object
+                  properties:
+                    note: { type: [string, 'null'], maxLength: 500 }
+      responses:
+        '201':
+          description: The rental, waiting for payment
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ShowroomRental' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
+  /me/showroom/rentals/{rental_id}:
+    get:
+      tags: [Showroom]
+      operationId: getShowroomRental
+      summary: A rental
+      description: The car and days, the price, what was paid, what is still due at pick-up, the security deposit's state, and whether it can still be paid or cancelled.
+      parameters:
+        - $ref: '#/components/parameters/ShowroomRentalId'
+      responses:
+        '200':
+          description: The rental
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ShowroomRental' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /me/showroom/rentals/{rental_id}/pay:
+    post:
+      tags: [Showroom]
+      operationId: payShowroomRental
+      summary: Pay a rental
+      description: |
+        The showroom's payment page for what is due now (`due_now_cents`),
+        good for 60 minutes; the car's hold is kept while it is open. An open
+        page for the same amount is given again. `409 not_payable` when
+        nothing is due in the app.
+      parameters:
+        - $ref: '#/components/parameters/ShowroomRentalId'
+      responses:
+        '200':
+          description: The payment page
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [url, expires_at, amount_cents, currency]
+                properties:
+                  url: { type: string, format: uri }
+                  expires_at: { type: string, format: date-time }
+                  amount_cents: { type: integer }
+                  currency: { type: string, pattern: '^[A-Z]{3}$' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
+  /me/showroom/rentals/{rental_id}/cancel:
+    post:
+      tags: [Showroom]
+      operationId: cancelShowroomRental
+      summary: Cancel a rental
+      description: |
+        A rental waiting for payment, or a confirmed one until
+        `ShowroomConfig.rentals.cancel_hours` before its pick-up. Everything
+        paid in the app (the security deposit too) is owed back
+        (`refund_cents`); the showroom refunds it from its payment account.
+        `409 not_cancellable` otherwise.
+      parameters:
+        - $ref: '#/components/parameters/ShowroomRentalId'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason: { type: [string, 'null'], maxLength: 300 }
+      responses:
+        '200':
+          description: The cancelled rental
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ShowroomRental' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /me/showroom/test-drives:
+    get:
+      tags: [Showroom]
+      operationId: listShowroomTestDrives
+      summary: The person's test drives
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+      responses:
+        '200':
+          description: Test drives
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Page'
+                  - type: object
+                    required: [items]
+                    properties:
+                      items:
+                        type: array
+                        items: { $ref: '#/components/schemas/ShowroomTestDrive' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [Showroom]
+      operationId: bookShowroomTestDrive
+      summary: Ask for a test drive
+      description: |
+        Roadmap 260. A slot of `GET /showroom/vehicles/{vehicle_id}/test-drive-slots`
+        for a car for sale (no payment). It is `requested` until the showroom
+        confirms it (`showroom_update` push). `409`: `slot_unavailable` (not a
+        slot of that day), `slot_taken` (taken meanwhile), `not_available`
+        (sold), `too_many` (20 waiting already).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ShowroomContactAsk'
+                - type: object
+                  required: [vehicle_id, date, time]
+                  properties:
+                    vehicle_id: { type: integer }
+                    date: { type: string, format: date }
+                    time: { type: string, example: '10:30' }
+                    note: { type: [string, 'null'], maxLength: 500 }
+      responses:
+        '201':
+          description: The test drive
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ShowroomTestDrive' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /me/showroom/test-drives/{test_drive_id}/cancel:
+    post:
+      tags: [Showroom]
+      operationId: cancelShowroomTestDrive
+      summary: Cancel a test drive
+      description: Before it starts. `409 not_cancellable` otherwise.
+      parameters:
+        - { name: test_drive_id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200':
+          description: The cancelled test drive
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ShowroomTestDrive' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /me/showroom/sell-requests:
+    get:
+      tags: [Showroom]
+      operationId: listShowroomSellRequests
+      summary: The cars the person offered the showroom
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+      responses:
+        '200':
+          description: Cars offered
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Page'
+                  - type: object
+                    required: [items]
+                    properties:
+                      items:
+                        type: array
+                        items: { $ref: '#/components/schemas/ShowroomSellRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [Showroom]
+      operationId: offerShowroomCar
+      summary: Offer the showroom your car
+      description: |
+        Roadmap 260. "Sell your car": the car's make, model, year, mileage and
+        up to 12 photos (sent first with `POST /showroom/uploads`), the price
+        asked (or none, for an offer), and how to reach the person. The
+        showroom answers with an offer or a message (`showroom_update`
+        push). `409 too_many` with 20 waiting already.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ShowroomContactAsk'
+                - type: object
+                  required: [make, model, year, mileage_km]
+                  properties:
+                    make: { type: string, maxLength: 60 }
+                    model: { type: string, maxLength: 60 }
+                    year: { type: integer, minimum: 1900 }
+                    trim: { type: [string, 'null'], maxLength: 60 }
+                    mileage_km: { type: integer, minimum: 0 }
+                    fuel: { type: [string, 'null'], enum: [petrol, diesel, hybrid, plugin_hybrid, electric, lpg, null] }
+                    transmission: { type: [string, 'null'], enum: [automatic, manual, null] }
+                    colour: { type: [string, 'null'], maxLength: 40 }
+                    asking_cents: { type: [integer, 'null'], minimum: 1, description: "Minor units of the showroom's currency." }
+                    asking_price: { type: [string, 'null'], description: 'Or the price as typed ("85,000"), read in the showroom''s currency.' }
+                    notes: { type: [string, 'null'], maxLength: 2000 }
+                    photo_ids: { type: array, maxItems: 12, items: { type: string, format: uuid } }
+      responses:
+        '201':
+          description: The car offered
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ShowroomSellRequest' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /me/showroom/sell-requests/{sell_request_id}:
+    get:
+      tags: [Showroom]
+      operationId: getShowroomSellRequest
+      summary: A car the person offered
+      parameters:
+        - { name: sell_request_id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200':
+          description: The car offered, with the showroom's offer and reply
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ShowroomSellRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /me/showroom/inquiries:
+    get:
+      tags: [Showroom]
+      operationId: listShowroomInquiries
+      summary: The person's inquiries
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PerPage'
+      responses:
+        '200':
+          description: Inquiries
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Page'
+                  - type: object
+                    required: [items]
+                    properties:
+                      items:
+                        type: array
+                        items: { $ref: '#/components/schemas/ShowroomInquiry' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [Showroom]
+      operationId: sendShowroomInquiry
+      summary: Ask about a car, or ask for a quote or a call back
+      description: |
+        Roadmap 260. A question (a message is needed), a quote request or a
+        call-back request, about a car (`vehicle_id`) or the showroom. The
+        showroom's answer comes as a `showroom_update` push and in `reply`.
+        `403 feature_disabled` while the showroom has inquiries off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ShowroomContactAsk'
+                - type: object
+                  properties:
+                    kind: { type: string, enum: [question, quote, call_back], default: question }
+                    vehicle_id: { type: [integer, 'null'] }
+                    message: { type: string, maxLength: 2000 }
+      responses:
+        '201':
+          description: The inquiry
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ShowroomInquiry' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /me/showroom/saved:
+    get:
+      tags: [Showroom]
+      operationId: listShowroomSaved
+      summary: The person's saved cars
+      description: Cars no longer shown are left out.
+      responses:
+        '200':
+          description: Saved cars
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/ShowroomVehicle' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /me/showroom/saved/{vehicle_id}:
+    put:
+      tags: [Showroom]
+      operationId: saveShowroomVehicle
+      summary: Save a car
+      parameters:
+        - $ref: '#/components/parameters/ShowroomVehicleId'
+      responses:
+        '204': { description: Saved }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      tags: [Showroom]
+      operationId: unsaveShowroomVehicle
+      summary: Stop saving a car
+      parameters:
+        - $ref: '#/components/parameters/ShowroomVehicleId'
+      responses:
+        '204': { description: No longer saved }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
   /rides/estimate:
     post:
       tags: [Rides]
@@ -12677,7 +13419,7 @@ components:
       description: >-
         The type of the app asking (its build config's `app_type`). Default pages are built
         for it. Unknown values are ignored.
-      schema: { type: string, enum: [lms, store, booking, real_estate, news, events, donations, delivery, food, rides, school, travel] }
+      schema: { type: string, enum: [lms, store, booking, real_estate, news, events, donations, delivery, food, rides, school, travel, car_showroom] }
     ConversationId:
       name: conversation_id
       in: path
@@ -12939,6 +13681,16 @@ components:
       schema: { type: integer }
     TravelBookingId:
       name: booking_id
+      in: path
+      required: true
+      schema: { type: integer }
+    ShowroomVehicleId:
+      name: vehicle_id
+      in: path
+      required: true
+      schema: { type: integer }
+    ShowroomRentalId:
+      name: rental_id
       in: path
       required: true
       schema: { type: integer }
@@ -13776,6 +14528,7 @@ components:
         rides: { $ref: '#/components/schemas/RidesConfig' }
         school: { $ref: '#/components/schemas/SchoolConfig' }
         travel: { $ref: '#/components/schemas/TravelConfig' }
+        showroom: { $ref: '#/components/schemas/ShowroomConfig', description: 'Roadmap 260. Present for car showroom apps.' }
         community: { type: object, description: "Roadmap 235. Present (empty for now) for Community apps: the app's own community is the Community API under this app, https://yallapp.com.tr/api/app/{app_id}/community/v1 (docs/api/community.yaml); a customer gets its token with POST /auth/app there." }
         taxi:
           description: Roadmap 105.9. Ride apps' map (live taxi apps, and 112.1 ride hailing apps too); null or missing for other apps.
@@ -15208,7 +15961,7 @@ components:
         body: { type: string }
         type:
           type: string
-          enum: [new_lesson, announcement, enrolled, qna_answer, article, event, campaign_update, appointment_confirmed, appointment_reminder, class_soon, event_soon, membership_ending, cart_left, study_reminder, order_update, shipment_update, courier_job, food_order_update, restaurant_order, market_order_update, vendor_order, complaint_update, club_renewal, ride_update, ride_offer, new_course, teacher_course, teacher_question, school_absence, school_homework, school_grade, school_announcement, school_fee, live_class_soon, assignment_graded, school_exam, school_behaviour, school_bus, school_library, school_checkin, school_staff, school_leave, school_report, school_report_shared, school_slip, school_excuse, uni_registration, uni_seat, uni_results, uni_advisee, travel_update, travel_alert]
+          enum: [new_lesson, announcement, enrolled, qna_answer, article, event, campaign_update, appointment_confirmed, appointment_reminder, class_soon, event_soon, membership_ending, cart_left, study_reminder, order_update, shipment_update, courier_job, food_order_update, restaurant_order, market_order_update, vendor_order, complaint_update, club_renewal, ride_update, ride_offer, new_course, teacher_course, teacher_question, school_absence, school_homework, school_grade, school_announcement, school_fee, live_class_soon, assignment_graded, school_exam, school_behaviour, school_bus, school_library, school_checkin, school_staff, school_leave, school_report, school_report_shared, school_slip, school_excuse, uni_registration, uni_seat, uni_results, uni_advisee, travel_update, travel_alert, showroom_update]
           description: >-
             85.3 Automatic notifications on Yallapp's hosted API have their own types:
             `appointment_confirmed` and `appointment_reminder` (with `appointment_id`), `class_soon`,
@@ -15281,6 +16034,10 @@ components:
             news), a booking confirmed, changed or cancelled or its flight delayed, its gate or
             status changed, and opens the trip; `travel_alert` (with `alert_id`), a watched price
             went down, and opens the price alerts.
+            260 A car showroom app's: `showroom_update` (with `rental_id`, `test_drive_id`,
+            `sell_request_id` or `inquiry_id`), a rental confirmed or cancelled, a test drive
+            confirmed or cancelled, an offer or a reply for a car offered, an answer to an
+            inquiry, and opens it.
             An app that doesn't know a type opens Home.
         course_id: { type: [integer, 'null'] }
         lesson_id: { type: [integer, 'null'] }
@@ -15305,6 +16062,10 @@ components:
         report_id: { type: [integer, 'null'], description: "113.5 For school_report and school_report_shared, the teacher's report to open. Missing on older servers." }
         booking_id: { type: [integer, 'null'], description: "126 For travel_update, the trip to open. Missing on older servers." }
         alert_id: { type: [integer, 'null'], description: "126 For travel_alert, the price alert. Missing on older servers." }
+        rental_id: { type: [integer, 'null'], description: "260 For showroom_update about a rental, the rental to open. Missing otherwise." }
+        test_drive_id: { type: [integer, 'null'], description: "260 For showroom_update about a test drive. Missing otherwise." }
+        sell_request_id: { type: [integer, 'null'], description: "260 For showroom_update about a car offered. Missing otherwise." }
+        inquiry_id: { type: [integer, 'null'], description: "260 For showroom_update about an inquiry. Missing otherwise." }
         link: { type: [string, 'null'], format: uri, description: "46 A link in the format of the Links tag (`<base>/<kind>/<id>`): what the notification opens when no other field here says. 85.2 Or another `https` address (a campaign's web page), which the app opens in the browser. Push notifications carry it in their data too. Missing on older servers." }
         image_url:
           type: [string, 'null']
@@ -23961,6 +24722,411 @@ components:
           type: array
           items: { $ref: '#/components/schemas/UniHeldSection' }
         can_decide: { type: boolean }
+
+    ShowroomConfig:
+      type: object
+      description: |
+        Roadmap 260. Car showroom apps (Studio projects of the type
+        `car_showroom`): one showroom's place and hours, and what the app
+        offers. Cars for sale are bought by contact only (an inquiry, a quote,
+        a test drive, a call or WhatsApp): nothing is paid in the app for
+        them. Only rentals are paid in the app, on the showroom's own payment
+        page into its own account: `rentals` is null while the showroom has
+        them off or can't take payments, and the app then shows cars for rent
+        without booking. Every amount is the showroom's, in minor units of
+        `currency`; Yallapp takes no commission.
+      required: [currency, showroom, inquiries, test_drives, sell_your_car, rentals, finance]
+      properties:
+        currency: { type: string, pattern: '^[A-Z]{3}$' }
+        showroom:
+          type: object
+          required: [name, address, city, lat, lng, phone, whatsapp, email, opens, closes, closed_days, time_zone]
+          properties:
+            name: { type: [string, 'null'] }
+            address: { type: [string, 'null'] }
+            city: { type: [string, 'null'] }
+            lat: { type: [number, 'null'] }
+            lng: { type: [number, 'null'] }
+            phone: { type: [string, 'null'] }
+            whatsapp: { type: [string, 'null'] }
+            email: { type: [string, 'null'] }
+            opens: { type: string, example: '09:00' }
+            closes: { type: string, example: '21:00' }
+            closed_days: { type: array, items: { type: integer, minimum: 0, maximum: 6 }, description: '0 Sunday … 6 Saturday.' }
+            time_zone: { type: string, example: Asia/Riyadh }
+        inquiries: { type: boolean, description: 'Questions, quote and call-back requests (`POST /me/showroom/inquiries`).' }
+        test_drives:
+          description: Null while the showroom takes no test drives in the app.
+          oneOf:
+            - type: 'null'
+            - type: object
+              required: [minutes, days_ahead, note]
+              properties:
+                minutes: { type: integer, example: 30 }
+                days_ahead: { type: integer, example: 14 }
+                note: { type: [string, 'null'], example: Bring a valid driving licence. }
+        sell_your_car:
+          description: Null while the showroom buys no cars through the app.
+          oneOf:
+            - type: 'null'
+            - type: object
+              required: [note, max_photos]
+              properties:
+                note: { type: [string, 'null'] }
+                max_photos: { type: integer, example: 12 }
+        rentals:
+          oneOf:
+            - type: 'null'
+            - type: object
+              required: [payment_mode, deposit, security, min_days, max_days, days_ahead, insurance_per_day_cents, delivery_cents, cancel_hours, terms]
+              properties:
+                payment_mode: { type: string, enum: [full, deposit], description: '`full`: all of it in the app; `deposit`: the deposit in the app, the rest at pick-up.' }
+                deposit:
+                  description: With `deposit`, a percent of the rental's total (rounded to the currency's smallest unit) or a fixed amount, never more than the total; null with `full`.
+                  oneOf:
+                    - type: 'null'
+                    - type: object
+                      required: [kind, percent, cents]
+                      properties:
+                        kind: { type: string, enum: [percent, fixed] }
+                        percent: { type: [integer, 'null'], minimum: 1, maximum: 99 }
+                        cents: { type: [integer, 'null'] }
+                security:
+                  description: "The refundable security deposit: paid in the app with the rental (`online`) or at the showroom on pick-up (`showroom`), given back within `return_days` of the return; null when there is none."
+                  oneOf:
+                    - type: 'null'
+                    - type: object
+                      required: [mode, cents, return_days]
+                      properties:
+                        mode: { type: string, enum: [online, showroom] }
+                        cents: { type: integer }
+                        return_days: { type: integer }
+                min_days: { type: integer }
+                max_days: { type: integer }
+                days_ahead: { type: integer, description: How many days ahead a rental can start. }
+                insurance_per_day_cents: { type: [integer, 'null'], description: Full insurance offered per day; null when none is offered. }
+                delivery_cents: { type: [integer, 'null'], description: Bringing the car to the customer; null for pick-up at the showroom only. }
+                cancel_hours: { type: integer, description: 'Cancelled in the app until this many hours before the pick-up (0: until the pick-up).' }
+                terms: { type: [string, 'null'] }
+        finance:
+          description: "The monthly instalment estimate shown on cars for sale (an estimate, not a finance offer); null when off."
+          oneOf:
+            - type: 'null'
+            - type: object
+              required: [rate_percent, down_percent, months]
+              properties:
+                rate_percent: { type: number }
+                down_percent: { type: integer }
+                months: { type: array, items: { type: integer } }
+
+    ShowroomVehicle:
+      type: object
+      description: Roadmap 260. A car in a list. Prices in minor units of `currency`; a car for sale has `price_cents`, one for rent `daily_cents` (and `weekly_cents` when a week costs less than seven days).
+      required: [id, listing, condition, title, make, model, year, trim, body, fuel, transmission, mileage_km, colour, reference, currency, price_cents, negotiable, daily_cents, weekly_cents, photo, status, featured, saved]
+      properties:
+        id: { type: integer }
+        listing: { type: string, enum: [sale, rent] }
+        condition: { type: string, enum: [new, used] }
+        title: { type: string, example: Toyota Land Cruiser }
+        make: { type: string }
+        model: { type: string }
+        year: { type: integer }
+        trim: { type: [string, 'null'] }
+        body: { type: string, enum: [sedan, suv, hatchback, coupe, convertible, pickup, van, wagon, minivan, sports, classic] }
+        fuel: { type: string, enum: [petrol, diesel, hybrid, plugin_hybrid, electric, lpg] }
+        transmission: { type: string, enum: [automatic, manual] }
+        mileage_km: { type: integer }
+        colour: { type: [string, 'null'] }
+        reference: { type: [string, 'null'], description: "The showroom's stock number." }
+        currency: { type: string, pattern: '^[A-Z]{3}$' }
+        price_cents: { type: [integer, 'null'] }
+        negotiable: { type: boolean }
+        daily_cents: { type: [integer, 'null'] }
+        weekly_cents: { type: [integer, 'null'] }
+        photo: { type: [string, 'null'], format: uri }
+        status: { type: string, enum: [available, reserved, sold, rented] }
+        featured: { type: boolean }
+        saved: { type: boolean, description: 'Saved by the person signed in (false for guests).' }
+
+    ShowroomVehicleDetail:
+      allOf:
+        - $ref: '#/components/schemas/ShowroomVehicle'
+        - type: object
+          required: [photos, description, features, engine, horsepower, seats, doors, drive, inspection, warranty_months, finance, can, similar]
+          properties:
+            photos: { type: array, items: { type: string, format: uri } }
+            description: { type: [string, 'null'] }
+            features: { type: array, items: { type: string } }
+            engine: { type: [string, 'null'] }
+            horsepower: { type: [integer, 'null'] }
+            seats: { type: [integer, 'null'] }
+            doors: { type: [integer, 'null'] }
+            drive: { type: [string, 'null'], enum: [fwd, rwd, awd, null] }
+            inspection:
+              description: A used car's inspection at the showroom; null otherwise.
+              oneOf:
+                - type: 'null'
+                - type: object
+                  required: [score, date, notes, parts]
+                  properties:
+                    score: { type: integer, minimum: 0, maximum: 100 }
+                    date: { type: [string, 'null'], format: date }
+                    notes: { type: [string, 'null'] }
+                    parts:
+                      type: array
+                      items:
+                        type: object
+                        required: [name, score]
+                        properties:
+                          name: { type: string, example: Engine }
+                          score: { type: integer, minimum: 0, maximum: 100 }
+            warranty_months: { type: [integer, 'null'] }
+            finance:
+              description: The monthly instalment estimate for each term (an estimate, not a finance offer); null when the showroom shows none or the car isn't for sale.
+              oneOf:
+                - type: 'null'
+                - type: object
+                  required: [rate_percent, down_percent, down_cents, months]
+                  properties:
+                    rate_percent: { type: number }
+                    down_percent: { type: integer }
+                    down_cents: { type: integer }
+                    months:
+                      type: array
+                      items:
+                        type: object
+                        required: [months, monthly_cents]
+                        properties:
+                          months: { type: integer }
+                          monthly_cents: { type: integer }
+            can:
+              type: object
+              required: [inquire, test_drive, rent]
+              properties:
+                inquire: { type: boolean }
+                test_drive: { type: boolean }
+                rent: { type: boolean }
+            similar: { type: array, items: { $ref: '#/components/schemas/ShowroomVehicle' } }
+
+    ShowroomFilters:
+      type: object
+      required: [counts, makes, bodies, fuels, transmissions, colours, years, price, daily, mileage_max, sorts]
+      properties:
+        counts:
+          type: object
+          required: [new, used, rent]
+          properties:
+            new: { type: integer }
+            used: { type: integer }
+            rent: { type: integer }
+        makes:
+          type: array
+          items:
+            type: object
+            required: [name, count, models]
+            properties:
+              name: { type: string }
+              count: { type: integer }
+              models:
+                type: array
+                items:
+                  type: object
+                  required: [name, count]
+                  properties:
+                    name: { type: string }
+                    count: { type: integer }
+        bodies: { type: array, items: { $ref: '#/components/schemas/ShowroomCount' } }
+        fuels: { type: array, items: { $ref: '#/components/schemas/ShowroomCount' } }
+        transmissions: { type: array, items: { $ref: '#/components/schemas/ShowroomCount' } }
+        colours: { type: array, items: { $ref: '#/components/schemas/ShowroomCount' } }
+        years: { $ref: '#/components/schemas/ShowroomRange' }
+        price: { $ref: '#/components/schemas/ShowroomRange' }
+        daily: { $ref: '#/components/schemas/ShowroomRange' }
+        mileage_max: { type: [integer, 'null'] }
+        sorts: { type: array, items: { type: string, enum: [newest, price_asc, price_desc, year_desc, mileage_asc] } }
+
+    ShowroomCount:
+      type: object
+      required: [id, count]
+      properties:
+        id: { type: string }
+        count: { type: integer }
+
+    ShowroomRange:
+      description: Null when no car has it.
+      oneOf:
+        - type: 'null'
+        - type: object
+          required: [min, max]
+          properties:
+            min: { type: integer }
+            max: { type: integer }
+
+    ShowroomBookedVehicle:
+      type: object
+      description: The car as the rental, test drive or inquiry keeps it (`id` null once the showroom deleted it).
+      required: [id, title, make, model, year, photo]
+      properties:
+        id: { type: [integer, 'null'] }
+        title: { type: string }
+        make: { type: string }
+        model: { type: string }
+        year: { type: integer }
+        photo: { type: [string, 'null'], format: uri }
+
+    ShowroomContact:
+      type: object
+      required: [name, phone, email]
+      properties:
+        name: { type: string }
+        phone: { type: [string, 'null'] }
+        email: { type: [string, 'null'] }
+
+    ShowroomContactAsk:
+      type: object
+      description: How the showroom reaches the person; each defaults to the person's own, and a phone or an email is needed.
+      properties:
+        name: { type: string, maxLength: 120 }
+        phone: { type: [string, 'null'], maxLength: 24 }
+        email: { type: [string, 'null'], format: email }
+
+    ShowroomRentalAsk:
+      type: object
+      required: [vehicle_id, pickup_date, return_date]
+      properties:
+        vehicle_id: { type: integer }
+        pickup_date: { type: string, format: date }
+        return_date: { type: string, format: date, description: 'The day the car comes back; the rental is the days between (a return day can be the next pick-up).' }
+        pickup_time: { type: [string, 'null'], example: '10:00', description: "In the showroom's hours; its opening time when left out." }
+        insurance: { type: boolean, default: false, description: 'Full insurance, when `insurance_per_day_cents` is offered.' }
+        delivery_address: { type: [string, 'null'], minLength: 5, maxLength: 300, description: 'Bring the car here, when `delivery_cents` is offered.' }
+
+    ShowroomRentalPrice:
+      type: object
+      required: [days, daily_cents, weeks, rent_cents, insurance_cents, delivery_cents, total_cents, payment_mode, pay_now_cents, at_pickup_cents, security, due_now_cents]
+      properties:
+        days: { type: integer }
+        daily_cents: { type: integer }
+        weeks: { type: integer, description: 'Whole weeks charged at the weekly rate (0 when there is none or it is not cheaper).' }
+        rent_cents: { type: integer }
+        insurance_cents: { type: integer }
+        delivery_cents: { type: integer }
+        total_cents: { type: integer, description: 'The rental: rent, insurance and delivery (the security deposit is apart).' }
+        payment_mode: { type: string, enum: [full, deposit] }
+        pay_now_cents: { type: integer, description: 'Of the total, paid in the app: all of it, or the deposit.' }
+        at_pickup_cents: { type: integer, description: 'Of the total, paid at the showroom on pick-up.' }
+        security:
+          oneOf:
+            - type: 'null'
+            - type: object
+              required: [mode, cents, return_days]
+              properties:
+                mode: { type: string, enum: [online, showroom] }
+                cents: { type: integer }
+                return_days: { type: integer }
+        due_now_cents: { type: integer, description: 'Paid in the app now: `pay_now_cents`, plus the security deposit when it is `online`.' }
+
+    ShowroomRental:
+      type: object
+      description: |
+        Roadmap 260. A car rental. `status`: `awaiting_payment` (the car held
+        until `hold_until`), `confirmed`, `picked_up`, `returned`,
+        `cancelled`. `payment_status`: `unpaid`, `deposit_paid`, `paid`,
+        `refund_due` (the showroom owes `refund_cents` back), `refunded`.
+        `security_status`: `none`, `due` (at the showroom), `held`,
+        `return_due`, `returned`.
+      required: [id, reference, status, vehicle, pickup_date, return_date, pickup_time, delivery_address, insurance, contact, note, currency, price, paid_cents, refund_cents, due_now_cents, owed_at_pickup_cents, payment_status, security_status, hold_until, can_pay, can_cancel, cancellation, created_at]
+      properties:
+        id: { type: integer }
+        reference: { type: string, example: R-7KQ2MX }
+        status: { type: string, enum: [awaiting_payment, confirmed, picked_up, returned, cancelled] }
+        vehicle: { $ref: '#/components/schemas/ShowroomBookedVehicle' }
+        pickup_date: { type: string, format: date }
+        return_date: { type: string, format: date }
+        pickup_time: { type: string, example: '10:00' }
+        delivery_address: { type: [string, 'null'] }
+        insurance: { type: boolean }
+        contact: { $ref: '#/components/schemas/ShowroomContact' }
+        note: { type: [string, 'null'] }
+        currency: { type: string, pattern: '^[A-Z]{3}$' }
+        price: { $ref: '#/components/schemas/ShowroomRentalPrice' }
+        paid_cents: { type: integer }
+        refund_cents: { type: integer }
+        due_now_cents: { type: integer, description: 'Still to pay in the app now (0 once paid).' }
+        owed_at_pickup_cents: { type: integer, description: 'Still to pay at the showroom on pick-up (the rest of the total, and the security deposit when paid there).' }
+        payment_status: { type: string, enum: [unpaid, deposit_paid, paid, refund_due, refunded] }
+        security_status: { type: string, enum: [none, due, held, return_due, returned] }
+        hold_until: { type: [string, 'null'], format: date-time }
+        can_pay: { type: boolean }
+        can_cancel: { type: boolean }
+        cancellation:
+          oneOf:
+            - type: 'null'
+            - type: object
+              required: [at, by, reason]
+              properties:
+                at: { type: string, format: date-time }
+                by: { type: string, enum: [customer, showroom, unpaid], description: '`unpaid`: not paid before its hold ended.' }
+                reason: { type: [string, 'null'] }
+        created_at: { type: string, format: date-time }
+
+    ShowroomTestDrive:
+      type: object
+      required: [id, status, vehicle, starts_at, date, time, minutes, contact, note, reply, can_cancel, created_at]
+      properties:
+        id: { type: integer }
+        status: { type: string, enum: [requested, confirmed, completed, cancelled] }
+        vehicle: { $ref: '#/components/schemas/ShowroomBookedVehicle' }
+        starts_at: { type: string, format: date-time }
+        date: { type: string, format: date, description: "The showroom's local day." }
+        time: { type: string, example: '10:30' }
+        minutes: { type: integer }
+        contact: { $ref: '#/components/schemas/ShowroomContact' }
+        note: { type: [string, 'null'] }
+        reply: { type: [string, 'null'], description: "The showroom's word with its answer." }
+        can_cancel: { type: boolean }
+        created_at: { type: string, format: date-time }
+
+    ShowroomSellRequest:
+      type: object
+      required: [id, status, make, model, year, trim, mileage_km, fuel, transmission, colour, asking_cents, currency, notes, photos, contact, offer_cents, reply, created_at]
+      properties:
+        id: { type: integer }
+        status: { type: string, enum: [new, contacted, offer_made, bought, declined] }
+        make: { type: string }
+        model: { type: string }
+        year: { type: integer }
+        trim: { type: [string, 'null'] }
+        mileage_km: { type: integer }
+        fuel: { type: [string, 'null'], enum: [petrol, diesel, hybrid, plugin_hybrid, electric, lpg, null] }
+        transmission: { type: [string, 'null'], enum: [automatic, manual, null] }
+        colour: { type: [string, 'null'] }
+        asking_cents: { type: [integer, 'null'] }
+        currency: { type: string, pattern: '^[A-Z]{3}$' }
+        notes: { type: [string, 'null'] }
+        photos: { type: array, items: { type: string, format: uri } }
+        contact: { $ref: '#/components/schemas/ShowroomContact' }
+        offer_cents: { type: [integer, 'null'], description: "The showroom's offer." }
+        reply: { type: [string, 'null'] }
+        created_at: { type: string, format: date-time }
+
+    ShowroomInquiry:
+      type: object
+      required: [id, kind, status, vehicle, message, contact, reply, replied_at, created_at]
+      properties:
+        id: { type: integer }
+        kind: { type: string, enum: [question, quote, call_back] }
+        status: { type: string, enum: [new, answered, closed] }
+        vehicle:
+          description: The car it is about; null for the showroom.
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/ShowroomBookedVehicle'
+        message: { type: string }
+        contact: { $ref: '#/components/schemas/ShowroomContact' }
+        reply: { type: [string, 'null'] }
+        replied_at: { type: [string, 'null'], format: date-time }
+        created_at: { type: string, format: date-time }
 
     TravelConfig:
       type: object

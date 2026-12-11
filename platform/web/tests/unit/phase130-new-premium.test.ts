@@ -413,7 +413,8 @@ describe("130.63 the gallery for the owner's review (mobile/test/support/new_pre
   it("is Monochrome luxe for every kind and the six landings, as the app draws them", () => {
     const base = appUrl();
     // 235 The Community kind's designs are its own three (lib/pages/designs/community.ts), not in this gallery.
-    const mono = KINDS.filter((k) => k.engine !== "community").map((kind) => {
+    // 260 The car showroom's designs, samples and app screens come with its stage B.
+    const mono = KINDS.filter((k) => k.engine !== "community" && k.id !== "car_showroom").map((kind) => {
       const file = makeDesign(monoOf(kind), context(projectApp(kind)), words, LANGS);
       return { kind: kind.id, engine: kind.engine, vertical: kind.vertical, tabs: tabsOf(kind.id), font: file.look?.font, secondary: file.look?.secondary_color, accent: PREMIUM_PALETTES.mono.brand, tab_bar: file.look?.tab_bar, system: file.look?.screens?.system, home: file.pages[0]!.studio };
     });

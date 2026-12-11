@@ -259,7 +259,8 @@ describe("130.38 the gallery for the owner's review (mobile/test/support/premium
   it("is every kind's premium designs as the app draws them", () => {
     const base = appUrl();
     // 235 The Community kind's designs are its own three (lib/pages/designs/community.ts), not in this gallery.
-    const kinds = KINDS.filter((k) => k.engine !== "community").map((kind) => {
+    // 260 The car showroom's designs, samples and app screens come with its stage B.
+    const kinds = KINDS.filter((k) => k.engine !== "community" && k.id !== "car_showroom").map((kind) => {
       const app = projectApp(kind);
       const ctx = context(app);
       return {

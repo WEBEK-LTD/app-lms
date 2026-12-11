@@ -207,6 +207,8 @@ async function answer(request: Request, { params }: RouteContext<"/api/app/[appI
         rides: isTaxiApp(app) ? taxiOn(app, plan) : hasFeature(plan, "rides") || app.demo === true,
         // 126 Travel apps.
         travel: hasFeature(plan, "travel") || app.demo === true,
+        // 260 Car showrooms.
+        showroom: hasFeature(plan, "car_showroom") || app.demo === true,
         // 45 Lessons saved for offline viewing: offline mode in the plan and the owner's choice.
         downloads: hostedDownloadsOn(app, plan),
         // 51 Lesson videos from the Media library, signed for each request.

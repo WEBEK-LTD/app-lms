@@ -35,6 +35,8 @@ export const CONNECTOR_VERSIONS: Record<ConnectorId, ConnectorVersion> = {
   school: { name: "School: classes, people, homework, grades and fees", version: "1.0.0", api: "Yallapp" },
   // 126
   travel: { name: "Travel: hotels, rooms, flights and bookings", version: "1.0.0", api: "Yallapp" },
+  // 260
+  showroom: { name: "Car showroom: cars for sale and for rent, rentals, test drives and inquiries", version: "1.0.0", api: "Yallapp" },
   // 235
   community: { name: "Community: posts, questions, groups and messages", version: "1.0.0", api: "Yallapp" },
   // Platforms.

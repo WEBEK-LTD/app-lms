@@ -21,7 +21,7 @@ import type { Action, BlockType, ItemSource, LayoutBlock, LayoutTab, ScreenName 
 export const APP_VERTICALS = ["restaurant", "clinic", "fitness", "charity", "services", "instructors", "taxi", "marketplace"] as const satisfies readonly AppVertical[];
 
 /** Content the client manages in the dashboard, served by the hosted API (a connector kind). */
-export type OwnContentKind = Extract<ConnectorConfig["kind"], "catalog" | "courses" | "bookings" | "listings" | "articles" | "events" | "campaigns" | "deliveries" | "restaurants" | "rides" | "school" | "travel" | "community">;
+export type OwnContentKind = Extract<ConnectorConfig["kind"], "catalog" | "courses" | "bookings" | "listings" | "articles" | "events" | "campaigns" | "deliveries" | "restaurants" | "rides" | "school" | "travel" | "community" | "showroom">;
 
 /** The Website step's choices: where the app's content comes from. */
 export type WebsiteChoice = "wordpress" | "custom_api" | "setup_requested" | "shopify" | "catalog" | "platform";
@@ -1009,6 +1009,59 @@ export const ENGINES: Record<AppType, EngineInfo> = {
     },
     demo: null,
   },
+  // 260 Car showroom: one showroom's new and used cars for sale and its cars for rent, set in the dashboard, on the hosted API only. Admin › Switches app_type:car_showroom is off until the team turns it on (the app's screens come with stage B).
+  car_showroom: {
+    id: "car_showroom",
+    name: "Car showroom",
+    icon: "directions_car",
+    homePath: "/showroom/vehicles",
+    configCheck: { label: "Config has the showroom settings", fix: "Add `showroom` to /config.", key: "showroom", in: "root", type: "object" },
+    websites: ["catalog"],
+    sitePlaceholder: "https://your-showroom.com",
+    platformChoice: { title: "Another platform", text: "Your cars come from another platform." },
+    platformPhoneNote: null,
+    ownContent: {
+      kind: "showroom",
+      choice: {
+        title: "Cars managed in Yallapp",
+        text: "Add your new and used cars for sale and your cars for rent here in the dashboard. People ask about a car, book a test drive, offer you their own car, and rent a car paying in the app into your own iyzico, Kashier, Fawaterk, Stripe or PayPal account.",
+      },
+      next: "After this step, add your cars on the **Cars** page, then set your hours, test drives and how rentals are paid on the **Showroom settings** page; rentals, test drives, cars offered and inquiries each have their own page. Customers sign in to the app with",
+      switchLabel: "No website: a car showroom in the dashboard",
+      adminLabel: "Car showroom: cars for sale and for rent in the dashboard",
+      nav: {
+        label: "Your showroom",
+        items: [
+          { href: "/dashboard/showroom/vehicles", label: "Cars", icon: "directions_car" },
+          { href: "/dashboard/showroom/rentals", label: "Rentals", icon: "key" },
+          { href: "/dashboard/showroom/test-drives", label: "Test drives", icon: "event_available" },
+          { href: "/dashboard/showroom/sell-requests", label: "Cars offered", icon: "sell" },
+          { href: "/dashboard/showroom/inquiries", label: "Inquiries", icon: "forum" },
+          { href: "/dashboard/orders", label: "Paid orders", icon: "payments" },
+          { href: "/dashboard/showroom/settings", label: "Showroom settings", icon: "tune" },
+        ],
+      },
+    },
+    pages: {
+      // 260 The cars' own list, screens and tabs come with the app's showroom module (stage B).
+      source: "posts",
+      read: null,
+      blocks: [],
+      screens: ["messages", "account", "settings", "notifications"],
+      aliases: {},
+      tabs: [],
+      home: [],
+    },
+    categories: { play: "Auto & Vehicles", appStore: "Lifestyle" },
+    words: {
+      items: "cars",
+      storeDescription: "Describe your showroom: the cars you sell and rent, and how people ask about a car, book a test drive, offer you their car or rent one in the app.",
+      ratingExample: "For example: a car showroom's new and used cars for sale and cars for rent. No violence, gambling or dating. People can message the showroom. No ads.",
+      iphone: null,
+      cardPayments: "Take car rentals by card, through your payment page.",
+    },
+    demo: null,
+  },
 };
 
 /** What the app type picker offers, in its order. The first kind of each engine is its default (vertical null). */
@@ -1410,6 +1463,20 @@ export const KINDS: readonly KindInfo[] = [
     marketing: { slug: "community", icon: "groups" },
     reviewNote:
       "Members post, ask and answer questions, join groups and message each other. Every post, comment, message and member can be reported, and members can block each other; the app's owner moderates reports. The review account is a member of the sample community.",
+  },
+  {
+    // 260 The car showroom engine's one kind.
+    id: "car_showroom",
+    engine: "car_showroom",
+    vertical: null,
+    name: "Car showroom",
+    description: "People browse your new and used cars for sale and your cars for rent, ask about a car, book a test drive, offer you their own car and rent a car in the app.",
+    requires: "No website needed: you add your cars here in the dashboard · Your own iyzico, Kashier, Fawaterk, Stripe or PayPal account for rentals",
+    icon: "directions_car",
+    tile: "bg-tile-1 text-[#24476B]",
+    marketing: { slug: "car-showroom", icon: "directions_car" },
+    reviewNote:
+      "People browse the showroom's cars for sale and for rent, ask about a car, book a test drive and offer their own car; a car for rent is booked for some days and paid on the showroom's payment page. The review account sees the sample cars and can rent one and cancel it. No account is needed to browse.",
   },
 ];
 
