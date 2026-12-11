@@ -516,7 +516,6 @@ describe("31 each engine's screens match its Flutter module", () => {
     school: "school",
     travel: "travel",
     community: "community",
-    // 260 Its module comes with stage B (the app's showroom screens); until then the engine opens only the shared screens.
     car_showroom: "car_showroom",
   };
   const snake = (name: string) => name.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
@@ -537,7 +536,7 @@ describe("31 each engine's screens match its Flutter module", () => {
     return { opened: opened.sort(), all: all.sort() };
   }
 
-  it.each(APP_TYPES.filter((t) => t !== "car_showroom"))("%s", (appType) => {
+  it.each(APP_TYPES)("%s", (appType) => {
     const { opened, all } = screensOpenedBy(MODULES[appType]);
     // The switch covers every screen of the contract.
     expect(all).toEqual([...SCREENS].sort());
