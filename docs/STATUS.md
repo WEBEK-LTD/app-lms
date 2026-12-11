@@ -2076,9 +2076,9 @@ test environment:
 
 ## Known gaps
 
-- 259 Reviewer sign-in needs a new client app release (`CLIENT_APP_RELEASE`)
-  before apps show the button; until then the review notes' number and code
-  still work. Apple's notes are written at upload, so turning it on after a
+- 259 Reviewer sign-in reaches the apps with app release 19
+  (`CLIENT_APP_RELEASE` 19, a few apps an hour); until an app's new build
+  is out, the review notes' number and code still work. Apple's notes are written at upload, so turning it on after a
   build is uploaded leaves that build's notes with the number and code.
   The iPhone side ends on approval only for "Publish it for me" apps (and
   when the team marks iOS live); other apps and Android rely on the 14 days.

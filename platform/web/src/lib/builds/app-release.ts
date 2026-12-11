@@ -23,7 +23,7 @@ import { buildOnly, isInProgress } from "./view";
  * build config: the app's build config is checked key by key by mobile/'s
  * tool, and nothing in the app changes with the number itself.
  */
-export const CLIENT_APP_RELEASE = 18;
+export const CLIENT_APP_RELEASE = 19;
 /*
  * The releases:
  * 1  Builds before Phase 138.
@@ -162,6 +162,13 @@ export const CLIENT_APP_RELEASE = 18;
  *    to try (`search`); the lesson's picture with a large play button until
  *    it plays (`courses.lesson.start` `poster`), the ledger lesson's quieter
  *    headings.
+ * 19 259 The store reviewers' button on the sign-in screen (`Sign in as
+ *    reviewer`, `POST /auth/review`): shown only while Yallapp's team has
+ *    reviewer sign-in on for the phone's platform and the build, one tap
+ *    signs in the store review account with no number and no code; and
+ *    Bedo Pro's leftovers (#595): an exam inside its lesson, the course
+ *    sheet with its details only, and no currency picker for an academy
+ *    that sells nothing in the app.
  */
 
 /** Builds made before 138 count as this release, so shipping 138 rebuilds nothing by itself. */
