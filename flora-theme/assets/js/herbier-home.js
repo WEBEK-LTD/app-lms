@@ -183,7 +183,7 @@
 		var go = $('[data-hb-fam-go]', sec);
 		var dir = rtl ? -1 : 1;
 		var step = 360 / N;
-		var theta = 0;
+		var theta = parseFloat(g.getAttribute('data-theta')) || 0;
 		var at = -1;
 		var vel = 0;
 		var anim = 0;
@@ -470,12 +470,14 @@
 				if (label && units.textContent !== label) { units.textContent = label; }
 			}
 			var f = end > start ? clamp((now - start) / (end - start), 0, 1) : 0.5;
-			var a = Math.PI * f;
+			// The upper part of the arc only: 135° at the start, 45° at the end.
+			var deg = 135 - 90 * f;
+			var a = deg * Math.PI / 180;
 			if (sun) {
-				sun.style.setProperty('--x', (50 - 48 * Math.cos(a)).toFixed(2) + '%');
-				sun.style.setProperty('--y', (98 - 92 * Math.sin(a)).toFixed(2) + '%');
+				sun.style.setProperty('--x', (50 + 50 * Math.cos(a)).toFixed(2) + '%');
+				sun.style.setProperty('--y', (50 - 50 * Math.sin(a)).toFixed(2) + '%');
 			}
-			if (trail) { trail.setAttribute('stroke-dasharray', (f * 100).toFixed(2) + ' 100'); }
+			if (trail) { trail.setAttribute('stroke-dasharray', ((180 - deg) / 180 * 100).toFixed(2) + ' 100'); }
 			if (sr && now % 60 === 0) {
 				var h = Math.floor(left / 3600);
 				var m = Math.floor((left % 3600) / 60);

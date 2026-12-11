@@ -127,13 +127,23 @@
 		if (!els.length) { return; }
 		function run() {
 			els.forEach(function (el) {
-				var inner = el.firstElementChild || el;
+				// "shrink": only ever smaller than the sheet's size (the hero's word);
+				// otherwise the word fills its width exactly (the footer's wordmark).
+				var shrink = el.getAttribute('data-hb-fit') === 'shrink';
 				el.style.fontSize = '';
-				var size = parseFloat(w.getComputedStyle(el).fontSize) || 100;
-				var want = el.clientWidth;
-				var have = inner.getBoundingClientRect().width;
+				var cs = w.getComputedStyle(el);
+				var size = parseFloat(cs.fontSize) || 100;
+				var want = el.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+				var range = d.createRange();
+				range.selectNodeContents(el);
+				var have = range.getBoundingClientRect().width;
 				if (want > 0 && have > 0) {
-					el.style.fontSize = Math.min(236, size * want / have * 0.995).toFixed(2) + 'px';
+					var fitted = size * want / have * 0.99;
+					if (shrink) {
+						if (have > want) { el.style.fontSize = fitted.toFixed(2) + 'px'; }
+					} else {
+						el.style.fontSize = Math.min(236, fitted).toFixed(2) + 'px';
+					}
 				}
 			});
 		}

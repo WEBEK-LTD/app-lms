@@ -58,7 +58,17 @@ foreach ( $rows as $i => $r ) {
 	$d   = sprintf( 'M%.1f,%.1fQ%.1f,%.1f %.1f,%.1fQ%.1f,%.1f %.1f,%.1fZ', $x0, $y0, $c1x, $c1y, $x1, $y1, $c2x, $c2y, $x0, $y0 );
 	$paths .= '<path d="' . esc_attr( $d ) . '" fill="' . esc_attr( $r['hx'] ) . '" data-id="' . (int) $r['id'] . '" data-f="' . esc_attr( $r['f'] ) . '" style="--i:' . (int) $i . '"/>';
 }
-$first = $rows[0];
+// The bloom opens on the best-selling bouquet of the largest family.
+$start = yf_hb_bloom_start();
+$at    = 0;
+foreach ( $rows as $i => $r ) {
+	if ( (int) $r['id'] === $start ) {
+		$at = $i;
+		break;
+	}
+}
+$first = $rows[ $at ];
+$theta = -$at * 360 / $n;
 $title = isset( $s['title'] ) && '' !== yf_hb_t( $s['title'] ) ? yf_hb_t( $s['title'] ) : __( 'Every flower, one {bloom.}', 'yalla-flora' );
 $lead  = isset( $s['lead'] ) && '' !== yf_hb_t( $s['lead'] ) ? yf_hb_t( $s['lead'] ) : __( 'Each petal is one product, in the colour read from its own photo, its length set by its price. Turn the bloom with a finger or the wheel; the petal under the lens tells you what it is.', 'yalla-flora' );
 /* translators: %s: number of products */
@@ -87,11 +97,11 @@ $shop = yf_wc() ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
 		<div class="hb-cb__wheel" data-hb-wheel tabindex="0" role="group" aria-roledescription="<?php esc_attr_e( 'colour bloom', 'yalla-flora' ); ?>" aria-label="<?php esc_attr_e( 'Every product as a petal. Arrow keys turn the bloom; Enter opens the product under the lens.', 'yalla-flora' ); ?>">
 			<svg class="hb-cb__svg" viewBox="-500 -500 1000 1000" aria-hidden="true" focusable="false">
 				<circle r="470" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-dasharray="2 6"/>
-				<g class="hb-cb__petals" data-hb-petals><?php echo $paths; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?></g>
+				<g class="hb-cb__petals" data-hb-petals transform="rotate(<?php echo esc_attr( round( $theta, 3 ) ); ?>)" data-theta="<?php echo esc_attr( round( $theta, 3 ) ); ?>"><?php echo $paths; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?></g>
 				<path class="hb-cb__notch" d="M-9,-492L9,-492L0,-474Z"/>
 			</svg>
 			<a class="hb-cb__lens hb-glass" href="<?php echo esc_url( $first['u'] ); ?>" data-hb-lens aria-live="polite">
-				<span class="hb-cb__lens-img" data-hb-lens-img><?php echo yf_hb_cut_img( $first['id'], 'sm', array( 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></span>
+				<span class="hb-cb__lens-img" data-hb-lens-img><?php echo yf_hb_cut_img( $first['id'], 'lg', array( 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></span>
 				<b class="hb-cb__lens-n" data-hb-lens-n><?php echo esc_html( $first['n'] ); ?></b>
 				<span class="hb-m hb-cb__lens-m" data-hb-lens-m><?php echo esc_html( ( isset( $lab[ $first['f'] ] ) ? $lab[ $first['f'] ][0] . ' · ' : '' ) . $first['pt'] ); ?></span>
 			</a>

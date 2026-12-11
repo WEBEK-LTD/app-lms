@@ -341,3 +341,15 @@ Recorded while building Herbier; each one can be revisited.
   shows; an empty bag is quiet glass with a mute count; every product
   picture is the core cut-out or the glass pane (`yf_hb_att_img()`, same
   arguments as `wp_get_attachment_image()`), and the rulers are gone.
+- **Stage 2 review fixes.** BLOOM is measured to its width (`data-hb-fit="shrink"`:
+  only ever smaller than the sheet's size, 16 px clear each side), so a phone
+  or a long word of the admin's never cuts it. The phone hero keeps the tab
+  bar's height + 12 px clear. The lens's product rises out of the lens
+  (about 77% of its diameter) with a two-line name. The bloom opens on the
+  best-selling bouquet (stems and a cut-out) of the largest family. With no
+  hero products set, the hero prefers best sellers whose core cut-out has a
+  low rim score (below 0.06), then the cleanest of the rest; the admin's own
+  choice is never changed. The sale's arc is a full dashed circle cut by the
+  section's bottom; the sun keeps to its upper part (135° at the start, 45°
+  at the end) and the digits sit under its path. Section stills are taken
+  with the fixed chrome hidden (the second tab bar was the capture's own).

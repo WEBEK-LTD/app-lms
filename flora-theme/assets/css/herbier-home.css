@@ -342,3 +342,42 @@ html[dir="rtl"] .hb-row:hover .hb-row__t,html[dir="rtl"] .hb-row:focus-within .h
 .hb-row__nm{padding-block:16px}
 .hb-ix__head header{max-width:min(100%,780px)}
 .hb-ix{overflow-x:clip}
+
+/* Stage 2 review: the lens product rises out of the lens (≈230 px at 1440, ≈150 px on phones) */
+.hb-cb__lens{justify-content:flex-end;padding:0 9% 10%}
+.hb-cb__lens-img{top:-23%;height:77%;width:120%;left:50%;transform:translateX(-50%)}
+.hb-cb__lens-img img,.hb-cb__lens-img .hb-cut{height:100%;width:auto;max-width:100%;max-height:none;object-fit:contain;filter:drop-shadow(0 20px 20px rgba(40,70,50,.25))}
+.hb-cb__lens-img img.is-photo,.hb-cb__lens-img .hb-pane-ph{height:auto;width:58%;margin-top:12%}
+.hb-cb__lens-n{font-size:clamp(13px,1.15vw,17px);line-height:1.08;-webkit-line-clamp:unset;display:block;overflow:visible;margin-top:4px}
+.hb-cb__lens-m{margin-top:4px}
+@media (max-width:760px){
+	.hb-cb__lens-img{top:-58%;height:108%;width:150%}
+	.hb-cb__bar{margin-top:4px}
+}
+/* BLOOM is measured to its width (assets/js/herbier.js fit): never cut, 16 px clear on each side */
+.hb-bh__word{padding-inline:16px;box-sizing:border-box}
+@media (max-width:760px){
+	.hb-bh__word{align-self:stretch;text-align:center;padding-inline:16px;white-space:nowrap}
+	/* The lede and the pill stay clear of the tab bar: its height + 12 px */
+	.hb-bh{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+}
+
+/* Sun sale: the full dashed circle, cut by the section's bottom; the digits under the sun's path */
+.hb-ss__in{min-height:clamp(700px,60vw,860px)}
+.hb-ss__sky{position:absolute;left:50%;top:clamp(220px,18vw,260px);width:min(1000px,72vw);aspect-ratio:auto;height:auto;transform:translateX(-50%);z-index:1;color:var(--hb-poppy)}
+.hb-ss__orbit{position:relative;width:100%;aspect-ratio:1}
+.hb-ss__arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hb-ss__big{top:clamp(430px,36.1vw,520px)}
+.hb-ss__lab{top:clamp(540px,45.8vw,680px)}
+@media (max-width:900px){
+	.hb-ss__in{min-height:0}
+	.hb-ss__sky{position:relative;left:auto;top:auto;transform:none;width:100%;height:0;padding-bottom:52%;overflow:hidden;margin-top:20px}
+	.hb-ss__orbit{position:absolute;left:4%;top:12%;width:92%}
+	.hb-ss__big{margin-top:6px}
+}
+@media (max-width:900px){.hb-ss__big,.hb-ss__lab{top:auto}}
+.hb-cb__lens{padding:0 6% 9%}
+.hb-cb__lens-img{top:-24%;height:70%}
+.hb-cb__lens-n{font-size:clamp(12px,1vw,15px);line-height:1.1;max-width:92%}
+.hb-cb__lens-m{white-space:nowrap}
+@media (max-width:900px){.hb-ss__sky{overflow:visible;clip-path:inset(-200px -200px 0 -200px)}}

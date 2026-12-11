@@ -90,7 +90,7 @@ function yf_hb_rows() {
 	}
 	$flash = function_exists( 'yf_flash_state' ) ? (string) yf_flash_state()['key'] : '';
 	$cur   = function_exists( 'yf_currency_current' ) ? (string) yf_currency_current() : get_woocommerce_currency();
-	$key   = 'yf_hb_rows_' . md5( yf_lang() . '|' . $cur . '|' . $flash . '|' . (int) get_option( 'yf_hb_rows_v', 0 ) . '|4' );
+	$key   = 'yf_hb_rows_' . md5( yf_lang() . '|' . $cur . '|' . $flash . '|' . (int) get_option( 'yf_hb_rows_v', 0 ) . '|5' );
 	$hit   = get_transient( $key );
 	if ( is_array( $hit ) ) {
 		$mem = $hit;
@@ -143,6 +143,7 @@ function yf_hb_rows() {
 			'c'     => $cut ? (string) $cut['url_sm'] : '',
 			'cl'    => $cut ? (string) $cut['url'] : '',
 			'cw'    => $cut ? (int) $cut['w'] : 0,
+			'rim'   => $cut ? (float) $cut['rim'] : 1.0,
 			'ch'    => $cut ? (int) $cut['h'] : 0,
 			'ph'    => ( ! $cut && $att ) ? (string) wp_get_attachment_image_url( $att, 'medium' ) : '',
 			'cats'  => is_array( $cats ) ? array_map( 'intval', $cats ) : array(),
@@ -284,14 +285,39 @@ function yf_hb_hero_rows( array $ids = array() ) {
 		}
 	}
 	if ( ! $out ) {
-		foreach ( yf_hb_rows_sorted( 'best' ) as $r ) {
-			if ( '' !== $r['c'] && $r['cw'] && $r['ch'] / max( 1, $r['cw'] ) > 0.9 ) {
-				$out[] = $r;
+		// No choice in the admin: best sellers with a tall, clean cut-out (a low rim score:
+		// little of the old ground left on the edge), then the cleanest cut-outs of the rest.
+		$tall = array_values(
+			array_filter(
+				yf_hb_rows_sorted( 'best' ),
+				function ( $r ) {
+					return '' !== $r['c'] && $r['cw'] && $r['ch'] / max( 1, $r['cw'] ) > 0.9;
+				}
+			)
+		);
+		foreach ( $tall as $r ) {
+			if ( $r['b'] && $r['rim'] < 0.06 ) {
+				$out[ $r['id'] ] = $r;
 			}
 			if ( count( $out ) >= 5 ) {
 				break;
 			}
 		}
+		if ( count( $out ) < 5 ) {
+			usort(
+				$tall,
+				function ( $a, $b ) {
+					return $a['rim'] <=> $b['rim'];
+				}
+			);
+			foreach ( $tall as $r ) {
+				if ( count( $out ) >= 5 ) {
+					break;
+				}
+				$out[ $r['id'] ] = $r;
+			}
+		}
+		$out = array_values( $out );
 	}
 	return array_slice( $out, 0, 5 );
 }
@@ -549,3 +575,28 @@ function yf_hb_rows_print() {
 	);
 	return '<script type="application/json" id="hb-rows">' . wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>';
 }
+
+/**
+ * Where the Colour Bloom opens: the best-selling bouquet (a product with
+ * stems and a cut-out) of the largest colour family.
+ *
+ * @return int Product id (0 when there is none).
+ */
+function yf_hb_bloom_start() {
+	$fams = yf_hb_family_counts();
+	$fam  = $fams ? $fams[0]['key'] : '';
+	$best = null;
+	foreach ( yf_hb_rows_sorted( 'best' ) as $r ) {
+		if ( '' === $r['c'] || $r['f'] !== $fam ) {
+			continue;
+		}
+		if ( $r['st'] > 0 ) {
+			return (int) $r['id'];
+		}
+		if ( ! $best ) {
+			$best = $r;
+		}
+	}
+	return $best ? (int) $best['id'] : 0;
+}
+

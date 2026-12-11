@@ -52,7 +52,7 @@ $shop = yf_wc() ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
 ?>
 <div class="hb-bh" data-hb-hero data-yf-fx-hero data-auto="<?php echo esc_attr( count( $rows ) > 1 ? '6000' : '0' ); ?>">
 	<div class="hb-bh__line"><?php echo yf_hb_sunclock_html( 'line' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></div>
-	<p class="hb-bh__word" aria-hidden="true" data-hb-hero-word><?php echo $wordh; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?></p>
+	<p class="hb-bh__word" aria-hidden="true" data-hb-hero-word data-hb-fit="shrink"><?php echo $wordh; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?></p>
 
 	<?php if ( $rows ) : ?>
 		<div class="hb-bh__stage" data-hb-hero-stage data-yf-fx-floor>

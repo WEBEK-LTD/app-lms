@@ -34,7 +34,9 @@ $end_day = wp_date( 'Y-m-d', $sale['end'] ) === wp_date( 'Y-m-d', $now );
 /* translators: %s: when the sale ends, like "19:30" or "Thu 17 Dec" */
 $until   = sprintf( __( 'until %s', 'yalla-flora' ), $end_day ? wp_date( 'H:i', $sale['end'] ) : yf_hb_date_short( $sale['end'] ) );
 $name    = '' !== $sale['name'] ? $sale['name'] : __( 'The offer', 'yalla-flora' );
-$a       = M_PI * $f;
+// The sun keeps to the arc's upper part: from 135° (start) to 45° (end), so it never meets the digits.
+$ang     = deg2rad( 135 - 90 * $f );
+$trail   = ( 180 - rad2deg( $ang ) ) / 180;
 $chips   = array(
 	array( 76, 15 ),
 	array( 79, 46 ),
@@ -59,11 +61,13 @@ $chips   = array(
 		</header>
 
 		<div class="hb-ss__sky" aria-hidden="true">
-			<svg class="hb-ss__arc" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMax meet" focusable="false">
-				<path d="M20 510A480 480 0 0 1 980 510" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 9" stroke-opacity=".35"/>
-				<path class="hb-ss__trail" d="M20 510A480 480 0 0 1 980 510" pathLength="100" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="<?php echo esc_attr( round( $f * 100, 2 ) ); ?> 100" data-hb-sale-trail/>
-			</svg>
-			<i class="hb-ss__sun" data-hb-sale-sun style="--x:<?php echo esc_attr( round( 50 - 48 * cos( $a ), 2 ) ); ?>%;--y:<?php echo esc_attr( round( 98 - 92 * sin( $a ), 2 ) ); ?>%"></i>
+			<div class="hb-ss__orbit">
+				<svg class="hb-ss__arc" viewBox="0 0 1000 1000" focusable="false">
+					<circle cx="500" cy="500" r="498" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 9" stroke-opacity=".35"/>
+					<path class="hb-ss__trail" d="M2 500A498 498 0 0 1 998 500" pathLength="100" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="<?php echo esc_attr( round( $trail * 100, 2 ) ); ?> 100" data-hb-sale-trail/>
+				</svg>
+				<i class="hb-ss__sun" data-hb-sale-sun style="--x:<?php echo esc_attr( round( 50 + 50 * cos( $ang ), 2 ) ); ?>%;--y:<?php echo esc_attr( round( 50 - 50 * sin( $ang ), 2 ) ); ?>%"></i>
+			</div>
 		</div>
 
 		<p class="hb-ss__big" data-hb-sale-digits aria-hidden="true">
