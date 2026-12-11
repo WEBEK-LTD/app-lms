@@ -123,12 +123,13 @@ test("Links to your app: the fingerprint, the Team ID and Check links", async ({
   await expect(page.locator('[data-check="site_android"]')).toContainText("We couldn't find this site.");
 });
 
-test("a link without the app: the app's page, its store link, no price", async ({ page }) => {
+test("a link without the app: the app's page, no store link before it's live, no price", async ({ page }) => {
   for (const userAgent of ["Mozilla/5.0 (Linux; Android 14; Pixel 8)", "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)"]) {
     await page.setExtraHTTPHeaders({ "user-agent": userAgent });
     await page.goto(`/a/${appId}/product/12`);
     await expect(page.getByRole("heading", { name: "A product in Linden Shop" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Get it on Google Play" })).toHaveAttribute("href", `https://play.google.com/store/apps/details?id=${pkg}`);
+    // 262 Not live on Google Play yet: no store button that would lead nowhere.
+    await expect(page.getByRole("link", { name: "Get it on Google Play" })).toHaveCount(0);
     const text = await page.locator("main").innerText();
     expect(text).not.toMatch(/buy|add to cart|checkout|₺|\$|€/i);
   }

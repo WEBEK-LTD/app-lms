@@ -20,7 +20,9 @@ const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0
 
 async function yallappOwner(c: TestCommunity, appNames: string[]) {
   const { user, client } = await registerClient(c.deps.platform, { name: "Leqaa Owner", email: `owner-${appNames.length}@yallapp.test`, whatsapp: "+905446731947", siteUrl: "", password: null }, NOW);
-  for (const name of appNames) await c.deps.platform.createApp({ ...newApp(client.id, null, NOW, "store"), appName: name, androidPackage: `tr.example.${name.toLowerCase()}` });
+  // 262 Released on Google Play (a store link shows only for a store the app is live on).
+  const rollout = { android: { versionName: "1.0.0", versionCode: 1, fraction: 1, status: "completed" as const, at: NOW.toISOString() } };
+  for (const name of appNames) await c.deps.platform.createApp({ ...newApp(client.id, null, NOW, "store"), appName: name, androidPackage: `tr.example.${name.toLowerCase()}`, rollout });
   return user;
 }
 

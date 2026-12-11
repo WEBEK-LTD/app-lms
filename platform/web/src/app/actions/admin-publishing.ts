@@ -5,6 +5,7 @@ import { recordAudit } from "@/lib/admin/audit";
 import { appLabel } from "@/lib/app/label";
 import { requireAdmin } from "@/lib/auth/session";
 import { getStore } from "@/lib/data";
+import { ensureDownloadSlug } from "@/lib/download-page/slug";
 import type { PublishingRequest, PublishingStatus, PublishingStore, RejectionReason } from "@/lib/data/types";
 import type { FormState } from "@/lib/forms";
 import { notifyPublishingStatus } from "@/lib/publishing/service";
@@ -68,6 +69,8 @@ export async function updatePublishingTrackAction(_: FormState, formData: FormDa
   // 259 Live on the App Store: the iPhone's reviewer sign-in has done its job and turns off now.
   const reviewerOff = changed && which === "ios" && status === "live" && app ? iosSideEnded(app) : null;
   if (app && reviewerOff) await store.updateApp(app.id, { hostedSettings: reviewerOff }, now);
+  // 262 Live on a store: the app's download page opens at its address (given now if it had none).
+  if (app && status === "live") await ensureDownloadSlug(store, app, now);
   await recordAudit({
     actor: admin,
     action: "publishing.status",

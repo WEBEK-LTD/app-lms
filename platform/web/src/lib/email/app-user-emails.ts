@@ -1,4 +1,6 @@
 import type { Lang } from "@/i18n/config";
+import { readableOn } from "../app/setup";
+import { DOWNLOAD_WORDS } from "../download-page/words";
 import { appEmailHtml, cardRow, escapeHtml, heading, hexColour, paragraph, pill, tintColour } from "./app-email-shell";
 
 /**
@@ -152,6 +154,37 @@ export function appWelcomeEmail(brand: AppBrand, input: { name: string }): Rende
   return {
     subject: w.subject(brand.appName),
     text: [w.hello(input.name.trim()), "", w.ready(brand.appName), "", w.open].join("\n"),
+    html: appEmailHtml({ ...brand, title: w.subject(brand.appName), preheader: w.preheader(brand.appName), rows, footer: w.footer(brand.appName) }),
+  };
+}
+
+/**
+ * 262 The link someone asked for on the app's download page, in the app's
+ * look and their language: one button that opens the page (on a phone, its
+ * store), the address itself, and why they got it.
+ */
+export function appDownloadEmail(brand: AppBrand, input: { url: string }): RenderedAppEmail {
+  const w = DOWNLOAD_WORDS[brand.lang].email;
+  const colour = hexColour(brand.brand);
+  const url = escapeHtml(input.url);
+  const button =
+    `<div style="margin:22px 0 18px 0"><a href="${url}" style="display:inline-block;padding:14px 26px;border-radius:12px;background:${colour};color:${readableOn(colour)};` +
+    `font-size:16px;line-height:1.2;font-weight:700;text-decoration:none">${escapeHtml(w.button)}</a></div>`;
+  const link = `<p dir="ltr" style="margin:6px 0 18px 0;font-size:14px;line-height:1.5;word-break:break-all"><a href="${url}" style="color:${colour}">${url}</a></p>`;
+  const rows = cardRow(
+    brand.lang,
+    pill(colour, w.pill) +
+      heading(w.title(brand.appName)) +
+      paragraph(w.intro(brand.appName), { muted: true, margin: "0" }) +
+      button +
+      paragraph(w.orCopy, { size: 14, margin: "0" }) +
+      link +
+      paragraph(w.why(brand.appName), { muted: true, size: 13, margin: "0" }),
+    "30px 32px 30px 32px",
+  );
+  return {
+    subject: w.subject(brand.appName),
+    text: [w.title(brand.appName), "", w.intro(brand.appName), "", input.url, "", w.why(brand.appName)].join("\n"),
     html: appEmailHtml({ ...brand, title: w.subject(brand.appName), preheader: w.preheader(brand.appName), rows, footer: w.footer(brand.appName) }),
   };
 }

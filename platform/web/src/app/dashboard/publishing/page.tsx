@@ -39,6 +39,7 @@ import { ChecklistForm, ListingForm } from "./forms";
 import { ReadySection } from "./ready";
 import { ReviewSection } from "./review-section";
 import { StoreLinks } from "./store-links";
+import { DownloadPageSection } from "./download-page";
 import { PublishingTabs } from "./tabs";
 import { courierAppNameOf, hasCourierJobs, secondAppRoleOf } from "@/lib/delivery/courier-app";
 import { reviewNotes } from "@/lib/delivery/review";
@@ -140,6 +141,7 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
   // 132.171 The console's look: the title with one main action in Ember (the store texts when our team publishes, the
   // builds when the owner does), Publishing's own pages as tabs under it; where it stands as tiles, each store opening in
   // the inspector; the steps, the listing, the review account and the stores' checks as cards, their long guides folded.
+  const downloadPage = <DownloadPageSection store={store} app={app} request={request} text={text} name={name} />;
   const header = (main: ReactNode) => (
     <>
       <KitHeader icon="rocket_launch" title={t("publishing.title")} description={t("publishing.intro", { app: name })} actions={main} />
@@ -156,6 +158,8 @@ export default async function PublishingPage({ searchParams }: PageProps<"/dashb
       ) : null}
       {/* 201 The links the stores ask for, whoever publishes: delete account page, privacy policy, support email. */}
       <StoreLinks app={app} platformUrl={appUrl()} text={text} name={name} />
+      {/* 262 The app's download page: its link, QR code, own words and the badge for the owner's website. */}
+      {downloadPage}
     </>
   );
 

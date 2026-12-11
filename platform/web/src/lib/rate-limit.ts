@@ -162,4 +162,9 @@ export const RATE_LIMITS = {
   pushRelaySent: { name: "push-relay:sent", limit: Number.MAX_SAFE_INTEGER, windowSeconds: 24 * 60 * 60 },
   // Not a limit: the codes a license sent today (UTC), for the admin's client page.
   signInCodesSent: { name: "codes:sent", limit: Number.MAX_SAFE_INTEGER, windowSeconds: 24 * 60 * 60 },
+  // 262 "Send me the link" on an app's download page: per visitor's IP, per app, and one message a day to
+  // each number or email per app (its key holds a keyed hash of it, never the number or the email).
+  downloadLinkIp: { name: "download-link:ip", limit: 10, windowSeconds: 60 * 60 },
+  downloadLinkApp: { name: "download-link:app", limit: 500, windowSeconds: 24 * 60 * 60 },
+  downloadLinkTo: { name: "download-link:to", limit: 1, windowSeconds: 24 * 60 * 60 },
 } satisfies Record<string, RateLimitRule>;

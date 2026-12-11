@@ -8,6 +8,8 @@ Last updated: 11 December 2026.
 
 ## Current release
 
+Each app's download page (roadmap 262): `https://yallapp.com.tr/get/<slug>`, on every plan, once the app is live on Google Play or the App Store: the app's icon, name, headline, screenshots, store buttons and QR code in its colours, in English, Arabic and Turkish; a phone goes straight to its store (`/get/<slug>/open` for the QR code); "Send the link" by WhatsApp or email; and Publishing › Download page in the dashboard with the link, the QR code, the owner's own words and a badge for their website (migration 0191).
+
 New Year 2027 (roadmap 253): Admin › Occasions has the kind New Year, a bundle on Yallapp Studio's plan named Business only: 20% off its yearly price with NEWYEAR20 and 40% off its lifetime price with NEWYEAR40, each for its own period only, once per account, to the end of 1 January 2027 in Istanbul, and a website built for each buyer by webek.org (its Premium Design plan: up to 12 pages, a domain and 50 GB SSD hosting free for the first year, then renewed at webek.org at 50% off while the client stays subscribed to Yallapp; webek.org's team contacts the buyer and delivers in 3 days to 1 week). WABEK Business (waabek.com), its WhatsApp platform with campaigns, a team inbox, automation and the app's sign-in codes, is included for as long as the Yallapp plan, and the page shows what each choice saves. Its page is `/new-year` (en/ar/tr), in Christmas and New Year colours with motion; the page's button opens the Studio project's Plan page with the code applied (`?coupon=`). The buyers owed a website are listed on the occasion's page with a status, and the team is emailed at each. Off until the team turns it on; the lifetime choice shows once the plan's lifetime period is switched on and priced in Admin › Plans. The page is light by default and dark with the system or the site's switch, and it links only to Studio Business (its card on the pricing page, at its yearly price, when the offer isn't on).
 
 Admin › Clients redesign: the list is a command centre (revenue of the last 12 months from paid plan, storage, add-on and Yalla payments, by currency; the renewals of the next 14 days; clients grouped by what to do next: waiting to activate, renew within 30 days, expired, suspended, live; filters by plan, app type, country and Studio). The search palette (the admin header's field, Ctrl/⌘ K or "/", on every admin page) searches name, phone, email, website, app name and part of a license key on the server (`searchClientsAction`, rate limited per team member, never returning a key; copying one needs `clients.license`). A client's page is a column and tabs (Overview, Apps, Payments, Activity, Errors, Team) with the apps as cards; each app has its own page (`/admin/clients/<id>/apps/<app>`, tabs for plan and app, builds, app users, switches, analytics, media storage, travel). Old `#app-…` anchors and `?app=&users=` addresses go to the app's page. The team's note on a client (`clients.team_note`, migration 0183). Light or dark in the admin header, kept in a cookie as well as the browser.
@@ -2075,6 +2077,18 @@ test environment:
   search summaries.
 
 ## Known gaps
+
+- 262 Each app's download page (`/get/<slug>`) opens once the app is live
+  on a store. The App Store counts only when the team marks the iOS track
+  live with its store link: an owner who publishes on the App Store
+  themselves has no page for it (the App Store's address needs the app's
+  Apple ID, which Yallapp doesn't know), only Google Play's once a
+  production release went out through the Play API. "Send the link" by
+  WhatsApp needs a sender that sends text: the app's own WABEK number, or
+  Yallapp's when Settings › Sign-in codes is WABEK or `WAABEK_API_KEY` is
+  set; with WhatsApp's Cloud API or a code gateway alone, the form asks
+  for an email only. A WABEK Cloud API number outside the 24-hour window
+  sends through WABEK's default marketing template.
 
 - 260 The car showroom (Studio) is launched: its app type
   (`app_type:car_showroom`) is on for everyone and its page is

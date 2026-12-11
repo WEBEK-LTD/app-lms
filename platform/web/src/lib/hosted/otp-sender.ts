@@ -91,6 +91,69 @@ export function waabekSender(config: Extract<OtpSenderConfig, { kind: "waabek" }
   };
 }
 
+/**
+ * 262 Sends one WhatsApp message with words of ours (a link), not a code.
+ * Throws when the provider fails. `key` makes a retry of the same message
+ * a no-op where the provider supports it.
+ */
+export interface TextSender {
+  send(input: { phone: string; text: string; key: string }): Promise<void>;
+}
+
+/**
+ * 262 WABEK's `POST /api/v1/send` as plain text: no `type: "otp"` and no
+ * `code`, so it isn't sent through the authentication template. A number
+ * on WhatsApp Web always gets the text; a Cloud API number gets it inside
+ * the 24-hour window and, outside it, through the account's default
+ * marketing template (WABEK's own rule). WABEK reads 4 to 8 digits in a row
+ * as a code there, so the texts we send never have them (lib/download-page).
+ */
+export function waabekTextSender(config: Extract<OtpSenderConfig, { kind: "waabek" }>, fetcher: Fetch = fetch): TextSender {
+  return {
+    async send({ phone, text, key }) {
+      const response = await fetcher(new URL("/api/v1/send", config.baseUrl).toString(), {
+        method: "POST",
+        headers: { "x-api-key": config.apiKey, "content-type": "application/json", accept: "application/json", "idempotency-key": key },
+        body: JSON.stringify({ to: phone.replace(/^\+/, ""), message: text, ...(config.instanceId ? { instance_id: config.instanceId } : {}) }),
+        signal: AbortSignal.timeout(15_000),
+      });
+      const json = (await response.json().catch(() => null)) as { success?: unknown; error?: unknown; code?: unknown } | null;
+      if (response.ok && json?.success === true) return;
+      const reason = [json?.code, json?.error].filter((t): t is string => typeof t === "string" && t.length > 0).join(": ").slice(0, 200);
+      throw new OtpSendError(`WABEK answered HTTP ${response.status}${reason ? ` (${reason})` : ""}.`);
+    },
+  };
+}
+
+/** 262 Keeps the last message per number, for local runs and tests. */
+export class LogTextSender implements TextSender {
+  readonly sent = new Map<string, string>();
+
+  async send({ phone, text }: { phone: string; text: string }): Promise<void> {
+    this.sent.set(phone, text);
+    if (process.env.NODE_ENV !== "test") console.info(`[download page] WhatsApp message to ${phone.slice(0, 4)}…: ${text}`);
+  }
+}
+
+const logTextSender = new LogTextSender();
+
+/**
+ * 262 Yallapp's sender for a message with a link, from the sign-in codes'
+ * setting: WABEK sends text; WhatsApp's Cloud API (its authentication
+ * template only) and a code gateway (it takes a code, not words) can't, so
+ * they give null. Local runs log it.
+ */
+export function textSenderFrom(config: OtpSenderConfig | null): TextSender | null {
+  if (config?.kind === "waabek") return waabekTextSender(config);
+  if (config?.kind === "log") return logTextSender;
+  return null;
+}
+
+/** 262 The process-wide log of messages with a link, for local runs. */
+export function devLogTextSender(): LogTextSender {
+  return logTextSender;
+}
+
 /** Keeps the last code per number, for local runs and tests. */
 export class LogSender implements OtpSender {
   readonly sent = new Map<string, string>();

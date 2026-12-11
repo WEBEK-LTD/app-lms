@@ -650,6 +650,20 @@ export class MemoryStore implements DataStore {
     if (app) this.apps.set(id, clone({ ...app, ...patch, updatedAt: now }));
   }
 
+  async claimDownloadSlug(appId: string, slug: string, now: Date): Promise<"claimed" | "taken" | "has"> {
+    const app = this.apps.get(appId);
+    if (!app || app.downloadSlug) return "has";
+    // No await between the read and the write: one call at a time takes it.
+    if ([...this.apps.values(), ...this.deletedApps.values()].some((a) => a.downloadSlug === slug)) return "taken";
+    this.apps.set(appId, clone({ ...app, downloadSlug: slug, updatedAt: now }));
+    return "claimed";
+  }
+
+  async getAppByDownloadSlug(slug: string): Promise<App | null> {
+    const app = [...this.apps.values()].find((a) => a.downloadSlug === slug);
+    return app ? clone(app) : null;
+  }
+
   async claimPublishingAccount(appId: string, accountId: string, now: Date): Promise<{ id: string | null; claimed: boolean }> {
     const app = this.apps.get(appId);
     if (!app) return { id: null, claimed: false };

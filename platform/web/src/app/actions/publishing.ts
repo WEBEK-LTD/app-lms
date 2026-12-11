@@ -10,6 +10,8 @@ import { startPipeline } from "@/lib/builds/dispatch";
 import { getStore } from "@/lib/data";
 import type { DataStore } from "@/lib/data/store";
 import { DEFAULT_HOSTED_SETTINGS, type App, type PublishingRequest } from "@/lib/data/types";
+import { parseDownloadTexts } from "@/lib/download-page/page";
+import { DOWNLOAD_LANGS } from "@/lib/download-page/words";
 import { encryptionKey } from "@/lib/env";
 import { appPlanActive } from "@/lib/license/status";
 import type { FormState } from "@/lib/forms";
@@ -155,4 +157,28 @@ export async function saveReviewAccountAction(_: FormState, formData: FormData):
   await recordStaffChange(context, "Saved the store review account", saved ? { username: saved.username } : null, { username: account.username, passwordChanged: parsed.value.password !== null });
   revalidatePath(PAGE);
   return { ok: true, message: "Saved. Enter it in Google Play Console and App Store Connect as the steps say.", values: shown };
+}
+
+/**
+ * 262 The download page's own headline and words, for each language the
+ * owner wrote them in (empty: the store listing's). Every plan.
+ */
+export async function saveDownloadPageAction(_: FormState, formData: FormData): Promise<FormState> {
+  const context = await requireApp();
+  const app = context.app;
+  const values: Record<string, string> = {};
+  for (const lang of DOWNLOAD_LANGS) {
+    values[`headline_${lang}`] = String(formData.get(`headline_${lang}`) ?? "");
+    values[`words_${lang}`] = String(formData.get(`words_${lang}`) ?? "");
+  }
+  if (app.demo) return { message: "This is a demo app: it has no download page.", values };
+  const parsed = parseDownloadTexts(values);
+  if (!parsed.ok) return { errors: parsed.errors, values };
+  const store = await getStore();
+  const now = new Date();
+  await store.updateApp(app.id, { downloadPage: parsed.value }, now);
+  await recordStaffChange(context, "Saved the download page's texts", app.downloadPage ?? null, parsed.value);
+  revalidatePath(PAGE);
+  if (app.downloadSlug) revalidatePath(`/get/${app.downloadSlug}`);
+  return { ok: true, message: "Saved. The download page shows your words.", values };
 }

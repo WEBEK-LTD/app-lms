@@ -48,6 +48,8 @@ export type EmailTemplateKey =
   | "sign_in_code"
   // 199 The welcome after signing up in a client's app
   | "app_welcome"
+  // 262 The link from an app's download page
+  | "download_link"
 
   // 19 Sign-in gaps
   | "own_whatsapp_failed"
@@ -749,6 +751,21 @@ export const EMAIL_TEMPLATES: EmailTemplateDefinition[] = [
     body:
       "Hi {{name}},\n\nThank you for joining {{app_name}}. Your account is ready, and you're signed in on the app.\n\n" +
       "Open the app any time to pick up where you left off. If you have a question, reply to this email.",
+  },
+  // 262 To someone who asked for the app on its download page, in the app's name and look: no Yallapp signature.
+  {
+    key: "download_link",
+    name: "Download link",
+    description:
+      "To someone who typed their email in “Send me the link” on an app's download page (yallapp.com.tr/get/…), once a day at most. Sent in the app's name and look, from the app's own email server when its owner set one. The address is used only to send it and isn't kept. The email itself is in the visitor's language; an edit here changes its subject and its plain-text part.",
+    placeholders: [
+      { name: "app_name", description: "The app's name", sample: "Nour Academy" },
+      { name: "link", description: "The app's download page, which opens the phone's store", sample: "https://yallapp.com.tr/get/nour-academy" },
+    ],
+    subject: "Your link to download {{app_name}}",
+    body:
+      "Open this email on your phone and tap the link. It takes you to {{app_name}} on your phone's store.\n\n{{link}}\n\n" +
+      "You asked for this link on {{app_name}}'s download page. Your address was used only to send it, and isn't kept.",
   },
   {
     // 29 No tax-deductibility claims: whether a gift is deductible depends on the charity and the donor.

@@ -3,7 +3,7 @@ import { decrypt, encrypt } from "../crypto/encryption";
 import type { DataStore } from "../data/store";
 import { DEFAULT_HOSTED_SETTINGS, type App, type AppWhatsappSender } from "../data/types";
 import { hitRateLimit, RATE_LIMITS } from "../rate-limit";
-import { waabekSender, type OtpSender } from "./otp-sender";
+import { waabekSender, waabekTextSender, type OtpSender, type TextSender } from "./otp-sender";
 import type { Lang } from "@/i18n/config";
 import { mailOptions } from "../email/mail-lang";
 import { noteAppError } from "../watch/app-errors";
@@ -43,6 +43,17 @@ export function appOtpSender(
     return null;
   }
   return waabekSender({ kind: "waabek", apiKey, baseUrl, instanceId: saved.instanceId }, fetcher);
+}
+
+/** 262 The app's own WABEK number as a sender of messages with a link (the download page's), or null when it has none. */
+export function appTextSender(app: Pick<App, "id" | "hostedSettings">, encryptionKey: Buffer, baseUrl: string, fetcher: typeof fetch = fetch): TextSender | null {
+  const saved = app.hostedSettings?.whatsappSender;
+  if (!saved) return null;
+  try {
+    return waabekTextSender({ kind: "waabek", apiKey: decrypt(saved.apiKeyEncrypted, encryptionKey, context(app.id)), baseUrl, instanceId: saved.instanceId }, fetcher);
+  } catch {
+    return null;
+  }
 }
 
 /** Validates the form: the WABEK API key and an optional instance ID. */

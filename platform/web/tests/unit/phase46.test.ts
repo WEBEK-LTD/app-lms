@@ -441,6 +441,9 @@ describe("46 the link page without the app", () => {
     expect((await linkItem(store, withCourses, "course", "1"))?.title).toBe("Open course");
     expect(await linkItem(store, withCourses, "course", "2")).toBeNull();
     expect(await linkItem(store, withCourses, "event", "1")).toBeNull();
-    expect(storeLinks(app, null)).toEqual({ googlePlay: "https://play.google.com/store/apps/details?id=com.ada.academy", appStore: null });
+    // 262 Only stores the app is live on: Google Play once a release went out there.
+    expect(storeLinks(app, null)).toEqual({ googlePlay: null, appStore: null });
+    const released = { ...app, rollout: { android: { versionName: "1.0.0", versionCode: 1, fraction: 1, status: "completed" as const, at: NOW.toISOString() } } };
+    expect(storeLinks(released, null)).toEqual({ googlePlay: "https://play.google.com/store/apps/details?id=com.ada.academy", appStore: null });
   });
 });
