@@ -21,16 +21,6 @@ function yf_hb_night_on() {
 }
 
 /**
- * Whether ink sections and the footer are drawn dark. Off by default: they
- * take a deep cream and the page never turns black.
- *
- * @return bool
- */
-function yf_hb_ink_on() {
-	return (bool) yf_opt( 'herbier.ink', false );
-}
-
-/**
  * The palette for an hour of the shop's day.
  *
  * @param int|null $ts Timestamp.
@@ -73,11 +63,12 @@ function yf_hb_assets() {
 	wp_enqueue_style( 'yf-herbier-marketing', yf_asset( 'css/herbier-marketing.css' ), array( 'yf-herbier' ), YF_VERSION );
 	// The sign-in dialog and the mini basket appear on every page: the commerce sheet is always there.
 	wp_enqueue_style( 'yf-herbier-commerce', yf_asset( 'css/herbier-commerce.css' ), array( 'yf-herbier' ), YF_VERSION );
-	// The palettes carry their own reds, tuned for 4.5:1 text contrast; a chosen accent replaces the day red only.
-	$accent = sanitize_hex_color( (string) yf_opt( 'herbier.accent', '#c2381a' ) );
-	if ( $accent && ! in_array( strtolower( $accent ), array( '#c2381a', '#d8401f' ), true ) ) {
-		wp_add_inline_style( 'yf-herbier', ':root.hb-root{--hb-signal:' . $accent . '}' );
+	// The colours of Design › Herbier, with their computed text tones.
+	$css = '';
+	foreach ( yf_hb_tokens() as $k => $v ) {
+		$css .= $k . ':' . $v . ';';
 	}
+	wp_add_inline_style( 'yf-herbier', ':root.hb-root,.hb-scope{' . $css . '}' );
 
 	wp_enqueue_script(
 		'yf-herbier',
@@ -96,6 +87,8 @@ function yf_hb_assets() {
 			array(
 				'tod'      => (string) yf_opt( 'herbier.tod', 'auto' ),
 				'offset'   => (int) $clock['offset'],
+				'sun'      => array_intersect_key( yf_hb_sun(), array_flip( array( 'rise', 'set' ) ) ),
+				'sunWords' => yf_hb_sun_words(),
 				'motion'   => yf_on( 'herbier.motion' ),
 				'rtl'      => yf_rtl(),
 				'lang'     => yf_lang(),
@@ -150,25 +143,26 @@ function yf_hb_head() {
 	$mode  = (string) yf_opt( 'herbier.tod', 'auto' );
 	$off = (int) yf_now()->getOffset();
 	// Tiny and inline on purpose: it must run before the first paint.
-	$js  = '(function(d){d.className+=" yf-js hb-root' . ( yf_hb_ink_on() ? '' : ' hb-soft' ) . ( yf_hb_night_on() ? ' hb-dark' : '' ) . '";var m=' . wp_json_encode( $mode ) . ',t="day";';
+	$js  = '(function(d){d.className+=" yf-js hb-root' . ( yf_hb_night_on() ? ' hb-dark' : '' ) . '";var m=' . wp_json_encode( $mode ) . ',t="day";';
 	$js .= 'if(m==="auto"){var n=new Date(Date.now()+' . ( $off * 1000 ) . '),h=n.getUTCHours();t=h>=5&&h<8?"dawn":h>=8&&h<17?"day":h>=17&&h<20?"dusk":"night";}';
 	$js .= 'else if(m!=="off"){t=m;}';
 	$js .= 'try{var o=localStorage.getItem("hbTod");if(o&&m!=="off"&&/^(dawn|day|dusk|night)$/.test(o))t=o}catch(e){}';
-	$js .= 'd.setAttribute("data-hb-tod",t);if(!window.matchMedia||!matchMedia("(prefers-reduced-motion: reduce)").matches)d.className+=" hb-motion";})(document.documentElement);';
+	// Low-end phones drop the glass blur (navigator.deviceMemory where known).
+	$js .= 'd.setAttribute("data-hb-tod",t);if(!window.matchMedia||!matchMedia("(prefers-reduced-motion: reduce)").matches)d.className+=" hb-motion";if(navigator.deviceMemory&&navigator.deviceMemory<=2)d.className+=" hb-low";})(document.documentElement);';
 	echo '<script>' . $js . "</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static script with JSON-encoded values.
 
 	$fonts = yf_rtl()
-		? array( 'readex-pro-arabic-wght-normal.woff2', 'geist-mono-latin-wght-normal.woff2' )
-		: array( 'newsreader-latin-opsz-normal.woff2', 'readex-pro-latin-wght-normal.woff2', 'geist-mono-latin-wght-normal.woff2' );
+		? array( 'alexandria-arabic-700-normal.woff2', 'alexandria-arabic-400-normal.woff2', 'syne-latin-800-normal.woff2' )
+		: array( 'syne-latin-800-normal.woff2', 'manrope-latin-wght-normal.woff2', 'space-mono-latin-400-normal.woff2' );
 	foreach ( $fonts as $f ) {
 		echo '<link rel="preload" href="' . esc_url( yf_asset( 'fonts/herbier/' . $f ) ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 	}
 	$tod    = yf_hb_tod();
 	$colors = array(
-		'dawn'  => '#efe9e4',
-		'day'   => '#f2f1ec',
-		'dusk'  => '#e6ded4',
-		'night' => yf_hb_night_on() ? '#0f0f0e' : '#e4dad5',
+		'dawn'  => '#dbe4f2',
+		'day'   => '#d6e8f3',
+		'dusk'  => '#f7d9c6',
+		'night' => yf_hb_night_on() ? '#1b2430' : '#d4d8ea',
 	);
 	echo '<meta name="theme-color" content="' . esc_attr( $colors[ $tod ] ) . '">' . "\n";
 	echo '<meta name="view-transition" content="same-origin">' . "\n";

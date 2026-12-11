@@ -255,3 +255,44 @@ Recorded while building Herbier; each one can be revisited.
   itself near-black (chocolate cakes, black boxes). On the demo catalogue:
   178 of 193 made, about 0.7 s each. Cut-outs are hidden from the media grid
   and deleted with their photograph.
+
+### Greenhouse (approved 11 December 2026, docs/GREENHOUSE.md)
+
+- **Stage 1, foundation.** Syne 800/700, Manrope (variable), Space Mono
+  400/700 and Alexandria 400/700 from @fontsource replace Newsreader, Geist
+  Mono and Readex Pro, with size-adjusted local fallbacks so lines do not
+  jump while the fonts arrive. Tokens are `--hb-*`; Design › Herbier prints
+  the admin's colours after the sheet. The older token names (`--hb-fg`,
+  `--hb-signal`…) stay as aliases so pages not yet redrawn keep working.
+- **Readable accents, computed.** Poppy (#FF4D2E) and the quiet grey fail AA
+  as small text on sage and sky, so Herbier computes darker tones of
+  whatever colours the admin sets: `--hb-poppy-t` and `--hb-mute-t` (4.5:1
+  on every light ground: paper, footer sage, sky, sale apricot, night) and
+  `--hb-poppy-d` for display sizes (3:1). Text on a poppy fill uses ink.
+- **The sun.** Sunrise and sunset come from PHP's `date_sun_info()` at the
+  location of the shop's time zone (filter `yf_hb_sun_place` for exact
+  coordinates). The header arc, the sky's sun and the words ("sun high",
+  "after sunset") follow it; nothing is a fixed hour. The sky phases (dawn
+  05–08, day 08–17, dusk 17–20, night 20–05) stay as they were and blend over
+  60 s. Night is a dim lavender-blue and cream sky; the dark night is the
+  admin option, off.
+- **Review time.** On a local install only, `?hb_at=12:15` previews a page
+  at that time of today (clock, sun, cut-off together), so review captures
+  can show the midday sun of the approved picture. Production ignores it.
+- **Wordmark.** "kech·flora" is the shop's own name in lower case, its words
+  joined by a poppy middle dot, so it follows the setting.
+- **Header.** Search and the account moved into the menu sheet: the approved
+  header has the wordmark, the sun-clock and Shop · language · Menu · bag
+  only. Below 1100 px the clock keeps the cut-off line, below 860 px it
+  leaves the header (phones read it in the menu and on the home's sky).
+- **One cut-out pipeline.** `inc/modules/herbier/cutout.php` is retired.
+  `yf_hb_cutout()`, `yf_hb_product_cutout()`, `yf_hb_cutout_make()` and
+  `yf_hb_cutout_rebuild()` wrap core (`inc/core/image-tools.php`); the demo
+  step calls core. `inc/modules/herbier/upgrade.php` deletes Herbier's old
+  cut-out attachments (`_yf_hb_cutout_of`) twenty at a time from the admin
+  and WP-Cron, keeping the photographs (178 removed on the demo; core then
+  cut 182 of 193). Photos without a cut-out sit in a glass pane
+  (`yf_hb_cut_img()`).
+- **Footer.** The old coordinates line is gone (not computed from settings);
+  cities, hours and contact come from the settings, and the shared contact
+  helper already drops placeholder emails.

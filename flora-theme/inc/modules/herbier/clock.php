@@ -47,7 +47,7 @@ function yf_hb_clock_place() {
  *   next: words for the next delivery after the cut-off.
  */
 function yf_hb_clock() {
-	$now = yf_now();
+	$now = yf_hb_now();
 	$out = array(
 		'now'      => $now->getTimestamp(),
 		'offset'   => (int) $now->getOffset(),
@@ -131,3 +131,160 @@ function yf_hb_clock_html( $context = 'header' ) {
 	$html .= '</div>';
 	return $html;
 }
+
+/**
+ * Where the sun is at the shop today: sunrise and sunset from PHP's own
+ * astronomy (date_sun_info) at the location of the shop's time zone (the
+ * `yf_hb_sun_place` filter can set exact coordinates), and how far along
+ * its arc it is.
+ *
+ * @param int|null $ts Timestamp (now).
+ * @return array{rise:int,set:int,f:float,phase:string,words:string}
+ *   f: 0 at sunrise, 1 at sunset (below 0 or above 1 at night).
+ */
+function yf_hb_sun( $ts = null ) {
+	$ts  = null === $ts ? yf_hb_now()->getTimestamp() : (int) $ts;
+	$tz  = wp_timezone();
+	$loc = $tz->getLocation();
+	$lat = is_array( $loc ) && isset( $loc['latitude'] ) && 0.0 !== (float) $loc['latitude'] ? (float) $loc['latitude'] : 0.0;
+	$lon = is_array( $loc ) && isset( $loc['longitude'] ) ? (float) $loc['longitude'] : 0.0;
+	/**
+	 * Coordinates the sun is computed for.
+	 *
+	 * @param float[] $place [latitude, longitude].
+	 */
+	$place = (array) apply_filters( 'yf_hb_sun_place', array( $lat, $lon ) );
+	$noon  = ( new DateTimeImmutable( '@' . $ts ) )->setTimezone( $tz )->setTime( 12, 0 )->getTimestamp();
+	$info  = ( 0.0 === (float) $place[0] && 0.0 === (float) $place[1] ) ? false : date_sun_info( $noon, (float) $place[0], (float) $place[1] );
+	$rise  = is_array( $info ) && is_int( $info['sunrise'] ) ? $info['sunrise'] : $noon - 6 * HOUR_IN_SECONDS;
+	$set   = is_array( $info ) && is_int( $info['sunset'] ) ? $info['sunset'] : $noon + 6 * HOUR_IN_SECONDS;
+	$f     = ( $ts - $rise ) / max( 1, $set - $rise );
+	return array(
+		'rise'  => (int) $rise,
+		'set'   => (int) $set,
+		'f'     => round( $f, 4 ),
+		'phase' => yf_hb_sun_phase( $f ),
+		'words' => yf_hb_sun_words( yf_hb_sun_phase( $f ) ),
+	);
+}
+
+/**
+ * The sun's phase from its place on the arc.
+ *
+ * @param float $f 0 at sunrise, 1 at sunset.
+ * @return string before|rise|morning|high|afternoon|low|after
+ */
+function yf_hb_sun_phase( $f ) {
+	if ( $f < 0 ) {
+		return 'before';
+	}
+	if ( $f > 1 ) {
+		return 'after';
+	}
+	if ( $f < 0.1 ) {
+		return 'rise';
+	}
+	if ( $f < 0.35 ) {
+		return 'morning';
+	}
+	if ( $f < 0.65 ) {
+		return 'high';
+	}
+	if ( $f < 0.9 ) {
+		return 'afternoon';
+	}
+	return 'low';
+}
+
+/**
+ * Words for a phase of the sun.
+ *
+ * @param string $phase Phase.
+ * @return string
+ */
+function yf_hb_sun_words( $phase = '' ) {
+	$w = array(
+		'before'    => __( 'before sunrise', 'yalla-flora' ),
+		'rise'      => __( 'sunrise', 'yalla-flora' ),
+		'morning'   => __( 'morning sun', 'yalla-flora' ),
+		'high'      => __( 'sun high', 'yalla-flora' ),
+		'afternoon' => __( 'afternoon sun', 'yalla-flora' ),
+		'low'       => __( 'sun setting', 'yalla-flora' ),
+		'after'     => __( 'after sunset', 'yalla-flora' ),
+	);
+	return '' === $phase ? $w : ( $w[ $phase ] ?? '' );
+}
+
+/**
+ * Time left until a moment, as "2 h 44 min" (Arabic: "2 س 44 د").
+ *
+ * @param int $secs Seconds.
+ * @return string
+ */
+function yf_hb_dur( $secs ) {
+	$secs = max( 0, (int) $secs );
+	$h    = intdiv( $secs, 3600 );
+	$m    = intdiv( $secs % 3600, 60 );
+	return ( $h ? $h . ' ' . _x( 'h', 'hours, short', 'yalla-flora' ) . ' ' : '' ) . $m . ' ' . _x( 'min', 'minutes, short', 'yalla-flora' );
+}
+
+/**
+ * The sun-clock (header pill and phone line): the sun on its arc, the
+ * shop's place and time, the sun's phase and the same-day cut-off from
+ * Delivery ("Tomorrow from 10:00" after it). JS keeps it live.
+ *
+ * @param string $context header | line.
+ * @return string Safe HTML.
+ */
+function yf_hb_sunclock_html( $context = 'header' ) {
+	if ( ! yf_on( 'herbier.clock' ) ) {
+		return '';
+	}
+	$c    = yf_hb_clock();
+	$sun  = yf_hb_sun( $c['now'] );
+	$left = $c['deadline'] - $c['now'];
+	if ( 'today' === $c['state'] && $left > 0 ) {
+		/* translators: %s: time left, like "2 h 14 min" */
+		$text = sprintf( __( 'Same-day: %s left', 'yalla-flora' ), yf_hb_dur( $left ) );
+		$mode = 'open';
+	} else {
+		$text = $c['next'];
+		$mode = 'closed';
+	}
+	$f    = max( 0, min( 1, $sun['f'] ) );
+	$a    = M_PI * $f;
+	$x    = round( 37 - 33 * cos( $a ), 2 );
+	$y    = round( 34 - 33 * sin( $a ), 2 );
+	$up   = $sun['f'] >= 0 && $sun['f'] <= 1;
+	$time = wp_date( 'H:i', $c['now'] );
+	$data = ' data-hb-clock data-now="' . (int) $c['now'] . '" data-offset="' . (int) $c['offset'] . '" data-deadline="' . (int) $c['deadline'] . '" data-next="' . esc_attr( $c['next'] ) . '" data-rise="' . (int) $sun['rise'] . '" data-set="' . (int) $sun['set'] . '"';
+	$meta = '<span class="hb-m hb-sunclock__meta"><bdi data-hb-clock-place>' . esc_html( $c['place'] ) . '</bdi> · <time data-hb-clock-time dir="ltr">' . esc_html( $time ) . '</time> · <span data-hb-sun-words>' . esc_html( $sun['words'] ) . '</span></span>';
+	$cut  = '' !== $text ? '<b class="hb-sunclock__cut" data-hb-clock-text>' . esc_html( $text ) . '</b>' : '';
+	if ( 'line' === $context ) {
+		return '<p class="hb-sunline hb-m is-' . esc_attr( $mode ) . '"' . $data . '><time data-hb-clock-time dir="ltr">' . esc_html( $time ) . '</time> · <span data-hb-sun-words>' . esc_html( $sun['words'] ) . '</span>' . ( '' !== $text ? ' · <span data-hb-clock-text>' . esc_html( $text ) . '</span>' : '' ) . '</p>';
+	}
+	$svg  = '<svg class="hb-sunclock__arc" width="74" height="38" viewBox="0 0 74 38" aria-hidden="true" focusable="false">';
+	$svg .= '<path d="M4 34A33 33 0 0 1 70 34" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="1.5" stroke-dasharray="2 4"/>';
+	$svg .= '<path class="hb-sunclock__trail" d="M4 34A33 33 0 0 1 70 34" pathLength="100" fill="none" stroke-width="2" stroke-linecap="round" stroke-dasharray="' . round( $f * 100, 1 ) . ' 100" data-hb-sun-trail/>';
+	$svg .= '<circle class="hb-sunclock__sun' . ( $up ? '' : ' is-down' ) . '" cx="' . $x . '" cy="' . $y . '" r="4.5" data-hb-sun-dot/>';
+	$svg .= '</svg>';
+	return '<div class="hb-sunclock hb-glass is-' . esc_attr( $mode ) . '"' . $data . ' role="group" aria-label="' . esc_attr__( 'Time at the shop', 'yalla-flora' ) . '">' . $svg . '<span class="hb-sunclock__txt">' . $meta . $cut . '</span></div>';
+}
+
+/**
+ * The shop's "now". On a local development install only, `?hb_at=12:15`
+ * previews the page at that time of today (the clock, the sun and the
+ * cut-off together), for review captures. Everywhere else it is the real
+ * time.
+ *
+ * @return DateTimeImmutable
+ */
+function yf_hb_now() {
+	$now = yf_now();
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a read-only preview on local installs.
+	if ( 'local' === wp_get_environment_type() && isset( $_GET['hb_at'] ) && preg_match( '/^(\d{1,2}):(\d{2})$/', (string) wp_unslash( $_GET['hb_at'] ), $m ) ) {
+		$now = $now->setTime( min( 23, (int) $m[1] ), min( 59, (int) $m[2] ) );
+	}
+	return $now;
+}
+

@@ -68,8 +68,9 @@ This theme bundles the following resources:
 * DM Sans, Copyright 2014 The DM Sans Project Authors, SIL Open Font License 1.1 (assets/fonts/dm-sans/OFL.txt).
 * Amiri, Copyright 2010-2022 The Amiri Project Authors, SIL Open Font License 1.1 (assets/fonts/amiri/OFL.txt).
 * IBM Plex Sans Arabic, Copyright 2019 IBM Corp., SIL Open Font License 1.1 (assets/fonts/ibm-plex-sans-arabic/OFL.txt).
-* Newsreader (Herbier template), Copyright 2020 The Newsreader Project Authors, SIL Open Font License 1.1 (assets/fonts/herbier/OFL-newsreader.txt).
-* Geist Mono (Herbier template), Copyright 2024 The Geist Project Authors, SIL Open Font License 1.1 (assets/fonts/herbier/OFL-geist-mono.txt).
-* Readex Pro (Herbier template), Copyright 2019 The Readex Pro Project Authors, SIL Open Font License 1.1 (assets/fonts/herbier/OFL-readex-pro.txt).
+* Syne (Herbier template), Copyright 2019 The Syne Project Authors (https://gitlab.com/bonjour-monde/fonderie/syne-typeface), SIL Open Font License 1.1 (assets/fonts/herbier/OFL-syne.txt).
+* Manrope (Herbier template), Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope), SIL Open Font License 1.1 (assets/fonts/herbier/OFL-manrope.txt).
+* Space Mono (Herbier template), Copyright 2016 The Space Mono Project Authors (https://github.com/googlefonts/spacemono), SIL Open Font License 1.1 (assets/fonts/herbier/OFL-space-mono.txt).
+* Alexandria (Herbier template), Copyright 2022 The Alexandria Project Authors (https://github.com/Gue3bara/Alexandria), SIL Open Font License 1.1 (assets/fonts/herbier/OFL-alexandria.txt).
 * Material Symbols icons, Copyright Google LLC, Apache License 2.0.
 * Demo catalogue and product photos: Kech Flora, Marrakech, used with permission for the demo content.

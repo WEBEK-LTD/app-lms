@@ -487,3 +487,203 @@ function yf_hb_load_translations( $domain, $mofile ) {
 	$busy = false;
 }
 add_action( 'load_textdomain', 'yf_hb_load_translations', 10, 2 );
+
+/* ── Cut-outs: one pipeline, in core (inc/core/image-tools.php) ───── */
+
+/**
+ * The cut-out of an attachment (core's). Kept for code written against
+ * Herbier's earlier pipeline.
+ *
+ * @param int  $att     Attachment id.
+ * @param bool $compute Make it now when missing.
+ * @return array|null See yf_img_cutout().
+ */
+function yf_hb_cutout( $att, $compute = false ) {
+	return function_exists( 'yf_img_cutout' ) ? yf_img_cutout( (int) $att, (bool) $compute ) : null;
+}
+
+/**
+ * The cut-out of a product's main photograph (core's).
+ *
+ * @param int  $product_id Product id.
+ * @param bool $compute    Make it now when missing.
+ * @return array|null See yf_img_cutout().
+ */
+function yf_hb_product_cutout( $product_id, $compute = false ) {
+	return function_exists( 'yf_img_product_cutout' ) ? yf_img_product_cutout( (int) $product_id, (bool) $compute ) : null;
+}
+
+/**
+ * Makes (or remakes) the cut-out of one attachment (core's).
+ *
+ * @param int $att Attachment id.
+ * @return array Stored meta.
+ */
+function yf_hb_cutout_make( $att ) {
+	return function_exists( 'yf_img_cutout_make' ) ? yf_img_cutout_make( (int) $att ) : array();
+}
+
+/**
+ * Cut-outs (and colours) for a batch of products, through core.
+ *
+ * @param int $offset Offset.
+ * @param int $limit  Batch size (0: all).
+ * @return array{done:int,total:int,made:int}
+ */
+function yf_hb_cutout_rebuild( $offset = 0, $limit = 0 ) {
+	$ids   = get_posts(
+		array(
+			'post_type'      => 'product',
+			'post_status'    => array( 'publish', 'private', 'draft' ),
+			'fields'         => 'ids',
+			'posts_per_page' => -1,
+			'orderby'        => 'ID',
+			'order'          => 'ASC',
+		)
+	);
+	$total = count( $ids );
+	$slice = $limit ? array_slice( $ids, (int) $offset, (int) $limit ) : $ids;
+	$made  = function_exists( 'yf_img_rebuild' ) ? (int) yf_img_rebuild( $slice ) : 0;
+	return array(
+		'done'  => min( $total, (int) $offset + count( $slice ) ),
+		'total' => $total,
+		'made'  => $made,
+	);
+}
+
+/**
+ * A product's picture for the light: its cut-out when there is one,
+ * otherwise its photograph framed in a glass pane (never a bare rectangle).
+ *
+ * @param int    $product_id Product id.
+ * @param string $size       'sm' (lists, 360 px) or 'lg' (stages, 900 px).
+ * @param array  $attr       Extra attributes for the img (class, loading, sizes, alt).
+ * @return string HTML.
+ */
+function yf_hb_cut_img( $product_id, $size = 'sm', $attr = array() ) {
+	$product_id = (int) $product_id;
+	$cut        = yf_hb_product_cutout( $product_id );
+	$alt        = isset( $attr['alt'] ) ? (string) $attr['alt'] : get_the_title( $product_id );
+	$cls        = isset( $attr['class'] ) ? (string) $attr['class'] : '';
+	$loading    = isset( $attr['loading'] ) ? (string) $attr['loading'] : 'lazy';
+	if ( $cut ) {
+		$url = 'lg' === $size ? $cut['url'] : $cut['url_sm'];
+		$w   = (int) $cut['w'];
+		$h   = (int) $cut['h'];
+		if ( 'lg' !== $size && $w > 0 ) {
+			$k = min( 1, 360 / max( $w, $h ) );
+			$w = (int) round( $w * $k );
+			$h = (int) round( $h * $k );
+		}
+		return '<img class="hb-cut ' . esc_attr( $cls ) . '" src="' . esc_url( $url ) . '" width="' . $w . '" height="' . $h . '" alt="' . esc_attr( $alt ) . '" loading="' . esc_attr( $loading ) . '" decoding="async">';
+	}
+	$att = (int) get_post_thumbnail_id( $product_id );
+	if ( ! $att ) {
+		return '<span class="hb-pane-ph ' . esc_attr( $cls ) . '" aria-hidden="true"></span>';
+	}
+	$img = wp_get_attachment_image(
+		$att,
+		'lg' === $size ? 'large' : 'medium',
+		false,
+		array(
+			'alt'      => $alt,
+			'loading'  => $loading,
+			'decoding' => 'async',
+		)
+	);
+	return '<span class="hb-pane-ph ' . esc_attr( $cls ) . '">' . $img . '</span>';
+}
+
+/* ── Colour tokens (Design › Herbier) ───────────────────────────────── */
+
+/**
+ * Relative luminance of a hex colour (WCAG 2).
+ *
+ * @param string $hex #rrggbb.
+ * @return float
+ */
+function yf_hb_lum( $hex ) {
+	$hex = ltrim( (string) $hex, '#' );
+	if ( 3 === strlen( $hex ) ) {
+		$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+	}
+	$c = array();
+	foreach ( array( 0, 2, 4 ) as $i ) {
+		$v   = hexdec( substr( $hex, $i, 2 ) ) / 255;
+		$c[] = $v <= 0.03928 ? $v / 12.92 : pow( ( $v + 0.055 ) / 1.055, 2.4 );
+	}
+	return 0.2126 * $c[0] + 0.7152 * $c[1] + 0.0722 * $c[2];
+}
+
+/**
+ * Contrast ratio of two colours.
+ *
+ * @param string $a Hex.
+ * @param string $b Hex.
+ * @return float
+ */
+function yf_hb_contrast( $a, $b ) {
+	$x = yf_hb_lum( $a );
+	$y = yf_hb_lum( $b );
+	return ( max( $x, $y ) + 0.05 ) / ( min( $x, $y ) + 0.05 );
+}
+
+/**
+ * The colour darkened step by step (same hue) until small text in it
+ * reaches $ratio on every one of $grounds.
+ *
+ * @param string   $hex     Colour.
+ * @param string[] $grounds Grounds it is read on.
+ * @param float    $ratio   Target.
+ * @return string Hex.
+ */
+function yf_hb_text_tone( $hex, $grounds, $ratio = 4.6 ) {
+	$hex = ltrim( (string) $hex, '#' );
+	$rgb = array( hexdec( substr( $hex, 0, 2 ) ), hexdec( substr( $hex, 2, 2 ) ), hexdec( substr( $hex, 4, 2 ) ) );
+	for ( $k = 1.0; $k > 0.05; $k -= 0.02 ) {
+		$out = sprintf( '#%02x%02x%02x', (int) round( $rgb[0] * $k ), (int) round( $rgb[1] * $k ), (int) round( $rgb[2] * $k ) );
+		$ok  = true;
+		foreach ( (array) $grounds as $g ) {
+			if ( yf_hb_contrast( $out, $g ) < $ratio ) {
+				$ok = false;
+				break;
+			}
+		}
+		if ( $ok ) {
+			return $out;
+		}
+	}
+	return '#000000';
+}
+
+/**
+ * The colour tokens from Design › Herbier, with the text tones computed so
+ * every combination stays readable (WCAG AA).
+ *
+ * @return array<string,string> Custom property => value.
+ */
+function yf_hb_tokens() {
+	$hex = function ( $k, $d ) {
+		$v = sanitize_hex_color( (string) yf_opt( 'herbier.' . $k, $d ) );
+		return $v ? strtolower( $v ) : strtolower( $d );
+	};
+	$bg    = $hex( 'c_bg', '#F3F5EF' );
+	$ink   = $hex( 'c_ink', '#15201A' );
+	$mute  = $hex( 'c_mute', '#7A867E' );
+	$poppy = $hex( 'c_poppy', '#FF4D2E' );
+	$leaf  = $hex( 'c_leaf', '#2E6B4E' );
+	// Small text is read on the paper, the footer's sage, the sky and the sale's apricot.
+	$grounds = array( $bg, '#e3ece4', '#d6e8f3', '#ffe3d6', '#e9e2f0' );
+	return array(
+		'--hb-bg'       => $bg,
+		'--hb-ink'      => $ink,
+		'--hb-mute'     => $mute,
+		'--hb-mute-t'   => yf_hb_text_tone( $mute, $grounds ),
+		'--hb-poppy'    => $poppy,
+		'--hb-poppy-t'  => yf_hb_text_tone( $poppy, $grounds ),
+		'--hb-poppy-d'  => yf_hb_text_tone( $poppy, $grounds, 3.1 ),
+		'--hb-on-poppy' => yf_hb_contrast( '#ffffff', $poppy ) >= 4.5 ? '#ffffff' : $ink,
+		'--hb-leaf'     => $leaf,
+		'--hb-leaf-t'   => yf_hb_text_tone( $leaf, $grounds ),
+	);
+}

@@ -18,7 +18,7 @@ function yf_hb_language_attributes( $out ) {
 	if ( ! yf_hb_active() || is_admin() ) {
 		return $out;
 	}
-	return $out . ' class="hb-root' . ( yf_hb_ink_on() ? '' : ' hb-soft' ) . ( yf_hb_night_on() ? ' hb-dark' : '' ) . '" data-hb-tod="' . esc_attr( yf_hb_tod() ) . '"';
+	return $out . ' class="hb-root' . ( yf_hb_night_on() ? ' hb-dark' : '' ) . '" data-hb-tod="' . esc_attr( yf_hb_tod() ) . '"';
 }
 add_filter( 'language_attributes', 'yf_hb_language_attributes', 30 );
 
@@ -160,23 +160,87 @@ function yf_hb_fragments( $f ) {
 add_filter( 'woocommerce_add_to_cart_fragments', 'yf_hb_fragments', 30 );
 
 /**
- * The header tools: search, account, bag.
+ * The header's right side: Shop, the language pill, Menu and the bag.
+ * Search and the account live in the menu sheet.
  *
  * @return string Safe HTML.
  */
 function yf_hb_tools() {
-	$html = '<div class="hb-tools">';
-	$html .= '<button type="button" class="hb-tool" data-yf-open="hb-search" aria-controls="hb-search" aria-haspopup="dialog">' . yf_hb_icon( 'search', 20 ) . '<span class="hb-tool__t">' . esc_html__( 'Search', 'yalla-flora' ) . '</span></button>';
+	$html = '<div class="hb-hdr__rt">';
 	if ( yf_wc() ) {
-		$acc   = wc_get_page_permalink( 'myaccount' );
-		$in    = is_user_logged_in();
-		$html .= '<a class="hb-tool" href="' . esc_url( $acc ) . '"' . ( $in ? '' : ' data-yf-auth-open aria-haspopup="dialog"' ) . '>' . yf_hb_icon( 'user', 20 ) . '<span class="hb-tool__t">' . ( $in ? esc_html__( 'Account', 'yalla-flora' ) : esc_html__( 'Sign in', 'yalla-flora' ) ) . '</span></a>';
-		$catalog = function_exists( 'yf_shop_catalog_mode' ) && yf_shop_catalog_mode();
-		if ( ! $catalog ) {
-			$html .= '<a class="hb-tool hb-bag" href="' . esc_url( wc_get_cart_url() ) . '" data-yf-cart-open aria-controls="yf-minicart" aria-haspopup="dialog">' . yf_hb_icon( 'bag', 20 ) . '<span class="hb-tool__t">' . esc_html__( 'Basket', 'yalla-flora' ) . '</span>' . yf_hb_cart_count_html() . '</a>';
-		}
+		$html .= '<a class="hb-pill hb-pill--shop hb-glass" href="' . esc_url( wc_get_page_permalink( 'shop' ) ) . '">' . esc_html__( 'Shop', 'yalla-flora' ) . '</a>';
 	}
-	$html .= '<button type="button" class="hb-tool hb-burger" data-yf-open="hb-menu" aria-controls="hb-menu" aria-haspopup="dialog">' . yf_hb_icon( 'menu', 22 ) . '<span class="hb-tool__t">' . esc_html__( 'Index', 'yalla-flora' ) . '</span></button>';
+	$html .= yf_hb_lang_pill();
+	$html .= '<button type="button" class="hb-pill hb-pill--menu hb-glass" data-yf-open="hb-menu" aria-controls="hb-menu" aria-haspopup="dialog">' . esc_html__( 'Menu', 'yalla-flora' ) . '<span class="hb-pill__dot" aria-hidden="true"></span></button>';
+	if ( yf_wc() && ! ( function_exists( 'yf_shop_catalog_mode' ) && yf_shop_catalog_mode() ) ) {
+		$html .= '<a class="hb-bag" href="' . esc_url( wc_get_cart_url() ) . '" data-yf-cart-open aria-controls="yf-minicart" aria-haspopup="dialog" data-hb-bag><span class="hb-vh">' . esc_html__( 'Basket', 'yalla-flora' ) . '</span>' . yf_hb_cart_count_html() . '</a>';
+	}
+	return $html . '</div>';
+}
+
+/**
+ * The language pill: the current language, opening the others.
+ *
+ * @return string Safe HTML.
+ */
+function yf_hb_lang_pill() {
+	if ( ! function_exists( 'yf_i18n_switcher_items' ) || ! function_exists( 'yf_i18n_codes' ) || count( yf_i18n_codes() ) < 2 ) {
+		return '';
+	}
+	$items = yf_i18n_switcher_items( 'code' );
+	$cur   = '';
+	$list  = '';
+	foreach ( $items as $it ) {
+		$code = strtoupper( substr( $it['lang'], 0, 2 ) );
+		if ( $it['active'] ) {
+			$cur = $code;
+		}
+		$list .= '<li><a href="' . esc_url( $it['url'] ) . '" hreflang="' . esc_attr( $it['hreflang'] ) . '" lang="' . esc_attr( $it['lang'] ) . '"' . ( $it['active'] ? ' aria-current="true"' : '' ) . '>' . esc_html( $it['label'] ) . '</a></li>';
+	}
+	return '<details class="hb-lang" data-hb-lang><summary class="hb-pill hb-glass" aria-label="' . esc_attr__( 'Language', 'yalla-flora' ) . '"><span aria-hidden="true">' . esc_html( $cur ) . '</span></summary><ul class="hb-lang__list hb-glass">' . $list . '</ul></details>';
+}
+
+/**
+ * The wordmark: the shop's name in lower case, its words joined by a
+ * poppy middle dot ("kech·flora").
+ *
+ * @param string $tag  Element.
+ * @param string $cls  Class.
+ * @return string Safe HTML.
+ */
+function yf_hb_wordmark( $tag = 'span', $cls = 'hb-logo' ) {
+	$name  = trim( wp_strip_all_tags( yf_hb_shop_name() ) );
+	$lower = function_exists( 'mb_strtolower' ) ? mb_strtolower( $name ) : strtolower( $name );
+	$parts = preg_split( '/\s+/u', $lower );
+	$html  = implode( '<i aria-hidden="true">·</i>', array_map( 'esc_html', (array) $parts ) );
+	return '<' . tag_escape( $tag ) . ' class="' . esc_attr( $cls ) . '" aria-label="' . esc_attr( $name ) . '"><span aria-hidden="true">' . $html . '</span></' . tag_escape( $tag ) . '>';
+}
+
+/**
+ * The sky behind the top of the page: four phases (CSS blends them over a
+ * minute) and the sun at its height for this hour.
+ *
+ * @param string $mod Modifier ('' or 'short').
+ * @return string Safe HTML.
+ */
+function yf_hb_sky_html( $mod = '' ) {
+	$sun = yf_hb_sun();
+	$f   = (float) $sun['f'];
+	if ( $f >= 0 && $f <= 1 ) {
+		$x = 8 + 84 * $f;
+		$y = 330 - 230 * sin( M_PI * $f );
+	} else {
+		$x = 78;
+		$y = 120;
+	}
+	if ( yf_rtl() ) {
+		$x = 100 - $x;
+	}
+	$html = '<div class="hb-sky' . ( '' !== $mod ? ' hb-sky--' . esc_attr( $mod ) : '' ) . '" aria-hidden="true" data-hb-sky>';
+	foreach ( array( 'dawn', 'day', 'dusk', 'night' ) as $p ) {
+		$html .= '<i class="hb-sky__l hb-sky__l--' . $p . '"></i>';
+	}
+	$html .= '<i class="hb-sky__sun" data-hb-sun style="--hb-sun-x:' . round( $x, 2 ) . '%;--hb-sun-y:' . round( $y ) . 'px"></i>';
 	return $html . '</div>';
 }
 

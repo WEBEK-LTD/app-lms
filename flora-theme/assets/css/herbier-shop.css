@@ -76,7 +76,7 @@ html[dir="rtl"] .hb-pin__meter b{transform-origin:100% 50%}
 .hb-title{padding-block:clamp(36px,5vw,72px) clamp(28px,3.5vw,48px);border-bottom:1px solid var(--hb-line);position:relative}
 .hb-title__in{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--hb-gap);align-items:end}
 .hb-title__ref{grid-column:1 / -1}
-.hb-title__h{grid-column:1 / span 9;font-size:clamp(2.6rem,1.2rem + 5vw,6.6rem);line-height:.92;letter-spacing:-.035em}
+.hb-title__h{grid-column:1 / span 9;font-size:var(--hb-title);line-height:.86;letter-spacing:-.045em}
 html[dir="rtl"] .hb-title__h{line-height:1.2;letter-spacing:0;font-size:clamp(2.2rem,1.2rem + 3.6vw,4.8rem)}
 .hb-title__lead{grid-column:1 / span 6;font-size:clamp(1rem,.95rem + .3vw,1.18rem);line-height:1.55;color:var(--hb-fg-2);margin:22px 0 0;max-width:58ch}
 .hb-title__meta{grid-column:1 / -1;margin-top:24px}

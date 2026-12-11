@@ -55,16 +55,23 @@ function yf_hb_active() {
  * @return array
  */
 function yf_hb_defaults( $d ) {
-	$d['herbier.tod']        = 'auto';   // auto | off | dawn | day | dusk | night.
-	$d['herbier.grid']       = true;     // The visible 12-column grid on wide screens.
-	$d['herbier.motion']     = true;     // Scroll choreography (always off with reduced motion).
-	$d['herbier.clock']      = true;     // The living clock in the header.
-	$d['herbier.view']       = 'plates'; // Default shop view: plates | index.
+	$d['herbier.tod']        = 'auto';    // Sky: auto | off (always day) | dawn | day | dusk | night.
+	$d['herbier.night']      = false;     // Dark night (off: night is a dim lavender-blue and cream sky).
+	$d['herbier.motion']     = true;      // Scroll choreography (always off with reduced motion).
+	$d['herbier.clock']      = true;      // The sun-clock in the header.
+	$d['herbier.view']       = 'index';   // First shop view: index | panes.
 	$d['herbier.per_page']   = 48;
-	$d['herbier.botanical']  = true;     // Botanical names on the plates.
-	$d['herbier.accent']     = '#c2381a';
-	$d['herbier.night']      = false;    // Dark night. Off: night is a dimmer blush paper, like every phase.
-	$d['herbier.ink']        = false;    // Dark bands (ink sections, footer). Off: they are drawn on deep cream.
+	$d['herbier.botanical']  = true;      // Botanical names where a product's name says which flowers it holds.
+	$d['herbier.word']       = 'BLOOM';   // The hero's giant word (per language: herbier.word@fr, herbier.word@ar).
+	$d['herbier.hero']       = array();   // Hero products (empty: best sellers that have cut-outs).
+	$d['herbier.pin']        = true;      // The greenhouse corridor is pinned while you walk it.
+	$d['herbier.index_sort'] = 'best';    // The Index: best | no | name | price.
+	// Colours (§2 of docs/GREENHOUSE.md).
+	$d['herbier.c_bg']       = '#F3F5EF';
+	$d['herbier.c_ink']      = '#15201A';
+	$d['herbier.c_mute']     = '#7A867E';
+	$d['herbier.c_poppy']    = '#FF4D2E';
+	$d['herbier.c_leaf']     = '#2E6B4E';
 	return $d;
 }
 add_filter( 'yf_defaults', 'yf_hb_defaults' );
@@ -80,6 +87,9 @@ function yf_hb_body_class( $c ) {
 		return $c;
 	}
 	$c[] = 'hb';
+	if ( is_front_page() ) {
+		$c[] = 'hb-home';
+	}
 	$c   = array_values(
 		array_filter(
 			$c,

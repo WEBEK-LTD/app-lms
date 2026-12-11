@@ -1,13 +1,40 @@
 <?php
 /**
- * Flora Admin › Design › Herbier: Herbier's own settings (time of day,
- * grid, motion, clock, shop view, accent) and the Spectrum rebuild. The
+ * Flora Admin › Design › Herbier: Herbier's own settings (colours, sky,
+ * home page, shop) and the colour rebuild. The
  * choice of template is the shared Design › Template tab.
  *
  * @package YallaFlora
  */
 
 defined( 'ABSPATH' ) || exit;
+
+/**
+ * Products to choose from, by catalogue number.
+ *
+ * @return array<string,string>
+ */
+function yf_hb_admin_product_choices() {
+	if ( ! yf_wc() ) {
+		return array();
+	}
+	$ids = get_posts(
+		array(
+			'post_type'      => 'product',
+			'post_status'    => 'publish',
+			'fields'         => 'ids',
+			'posts_per_page' => -1,
+			'meta_key'       => '_yf_hb_no', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- admin list.
+			'orderby'        => 'meta_value_num',
+			'order'          => 'ASC',
+		)
+	);
+	$out = array();
+	foreach ( $ids as $id ) {
+		$out[ (string) $id ] = yf_hb_no( (int) get_post_meta( $id, '_yf_hb_no', true ) ) . ' · ' . get_the_title( $id );
+	}
+	return $out;
+}
 
 /**
  * Adds the tabs to the Design view.
@@ -18,18 +45,37 @@ function yf_hb_admin_tabs() {
 		return;
 	}
 	$tabs = (array) $view['tabs'];
+	$colour = function ( $key, $label, $desc = '' ) {
+		return array(
+			'key'   => 'herbier.' . $key,
+			'type'  => 'color',
+			'label' => $label,
+			'desc'  => $desc,
+		);
+	};
 	$tabs['herbier'] = array(
 		'title'    => __( 'Herbier', 'yalla-flora' ),
 		'icon'     => 'palette',
 		'sections' => array(
 			array(
-				'title'  => __( 'Time of day', 'yalla-flora' ),
-				'desc'   => __( 'Herbier’s paper follows the shop’s clock: dawn, day, dusk and night (every phase is light paper; night is a dimmer blush). Switch it off, or keep one of them all day.', 'yalla-flora' ),
+				'title'  => __( 'Colours', 'yalla-flora' ),
+				'desc'   => __( 'The greenhouse: sage paper, ink, one poppy accent and the green of the stems. Small poppy text is darkened automatically so it stays readable.', 'yalla-flora' ),
+				'fields' => array(
+					$colour( 'c_bg', __( 'Paper', 'yalla-flora' ) ),
+					$colour( 'c_ink', __( 'Ink', 'yalla-flora' ), __( 'Text, dark pills and the bag.', 'yalla-flora' ) ),
+					$colour( 'c_mute', __( 'Quiet text', 'yalla-flora' ), __( 'Secondary text and the small mono labels.', 'yalla-flora' ) ),
+					$colour( 'c_poppy', __( 'Poppy (accent)', 'yalla-flora' ), __( 'The second word of titles, dots, the active state, sales.', 'yalla-flora' ) ),
+					$colour( 'c_leaf', __( 'Leaf', 'yalla-flora' ), __( 'Stems, leaves and the same-day room.', 'yalla-flora' ) ),
+				),
+			),
+			array(
+				'title'  => __( 'Sky', 'yalla-flora' ),
+				'desc'   => __( 'The sky behind the page follows the hour at the shop: dawn, day, dusk and night, always light. The sun’s height follows the real sunrise and sunset.', 'yalla-flora' ),
 				'fields' => array(
 					array(
 						'key'     => 'herbier.tod',
 						'type'    => 'seg',
-						'label'   => __( 'Palette', 'yalla-flora' ),
+						'label'   => __( 'Sky', 'yalla-flora' ),
 						'options' => array(
 							'auto'  => __( 'Follow the clock', 'yalla-flora' ),
 							'off'   => __( 'Always day', 'yalla-flora' ),
@@ -41,43 +87,56 @@ function yf_hb_admin_tabs() {
 					array(
 						'key'   => 'herbier.night',
 						'type'  => 'toggle',
-						'label' => __( 'Dark night palette', 'yalla-flora' ),
-						'desc'  => __( 'Off: night is a dimmer blush and cream paper. On: from 20:00 the shop turns dark.', 'yalla-flora' ),
+						'label' => __( 'Dark night', 'yalla-flora' ),
+						'desc'  => __( 'Off: night is a dim lavender-blue and cream sky. On: from 20:00 the shop turns dark.', 'yalla-flora' ),
 					),
 					array(
-						'key'   => 'herbier.ink',
+						'key'   => 'herbier.clock',
 						'type'  => 'toggle',
-						'label' => __( 'Dark bands', 'yalla-flora' ),
-						'desc'  => __( 'Off: the bands that set a section apart, and the footer, are drawn on deep cream rather than ink.', 'yalla-flora' ),
-					),
-					array(
-						'key'   => 'herbier.accent',
-						'type'  => 'color',
-						'label' => __( 'Accent', 'yalla-flora' ),
-						'desc'  => __( 'The one sharp colour of the template: the live dot of the clock, a sale, the current part of a page. Everything else takes its colour from the flowers.', 'yalla-flora' ),
+						'label' => __( 'Sun-clock in the header', 'yalla-flora' ),
+						'desc'  => __( 'The shop’s time, the sun on its arc and the same-day cut-off from Delivery.', 'yalla-flora' ),
 					),
 				),
 			),
 			array(
-				'title'  => __( 'Frame and motion', 'yalla-flora' ),
+				'title'  => __( 'Home page', 'yalla-flora' ),
 				'fields' => array(
 					array(
-						'key'   => 'herbier.clock',
-						'type'  => 'toggle',
-						'label' => __( 'Living clock in the header', 'yalla-flora' ),
-						'desc'  => __( 'The shop’s local time and the same-day cut-off from Delivery, counting down.', 'yalla-flora' ),
+						'key'         => 'herbier.word',
+						'type'        => 'i18n',
+						'label'       => __( 'The giant word', 'yalla-flora' ),
+						'desc'        => __( 'BLOOM in every language unless you set your own word for a language.', 'yalla-flora' ),
+						'placeholder' => 'BLOOM',
 					),
 					array(
-						'key'   => 'herbier.grid',
+						'key'     => 'herbier.hero',
+						'type'    => 'multi',
+						'label'   => __( 'Hero products', 'yalla-flora' ),
+						'desc'    => __( 'Up to five, in this order, on the stem slider. None chosen: the best sellers that have a cut-out.', 'yalla-flora' ),
+						'options' => yf_hb_admin_product_choices(),
+					),
+					array(
+						'key'   => 'herbier.pin',
 						'type'  => 'toggle',
-						'label' => __( 'Show the 12-column grid', 'yalla-flora' ),
-						'desc'  => __( 'Faint column lines on wide screens.', 'yalla-flora' ),
+						'label' => __( 'Pin the greenhouse while walking it', 'yalla-flora' ),
+						'desc'  => __( 'The corridor of collections holds still while the scroll walks you down it. Off: it scrolls past like any section.', 'yalla-flora' ),
+					),
+					array(
+						'key'     => 'herbier.index_sort',
+						'type'    => 'seg',
+						'label'   => __( 'Order of the Index', 'yalla-flora' ),
+						'options' => array(
+							'best'  => __( 'Best sellers first', 'yalla-flora' ),
+							'no'    => __( 'Catalogue number', 'yalla-flora' ),
+							'name'  => __( 'Name', 'yalla-flora' ),
+							'price' => __( 'Price', 'yalla-flora' ),
+						),
 					),
 					array(
 						'key'   => 'herbier.motion',
 						'type'  => 'toggle',
-						'label' => __( 'Scroll choreography', 'yalla-flora' ),
-						'desc'  => __( 'Photographs open like petals, the collection rail is pinned, numbers count up. Always off for visitors who ask their device for less motion.', 'yalla-flora' ),
+						'label' => __( 'Motion', 'yalla-flora' ),
+						'desc'  => __( 'Petals open, the bloom turns, the greenhouse walks. Always off for visitors who ask their device for less motion.', 'yalla-flora' ),
 					),
 				),
 			),
@@ -89,15 +148,15 @@ function yf_hb_admin_tabs() {
 						'type'    => 'seg',
 						'label'   => __( 'First view of the shop', 'yalla-flora' ),
 						'options' => array(
-							'plates' => __( 'Plates', 'yalla-flora' ),
-							'index'  => __( 'Index', 'yalla-flora' ),
+							'index' => __( 'Index', 'yalla-flora' ),
+							'panes' => __( 'Panes', 'yalla-flora' ),
 						),
 						'desc'    => __( 'Each visitor’s own choice is remembered after that.', 'yalla-flora' ),
 					),
 					array(
 						'key'   => 'herbier.per_page',
 						'type'  => 'number',
-						'label' => __( 'Plates per page', 'yalla-flora' ),
+						'label' => __( 'Products per page', 'yalla-flora' ),
 						'min'   => 12,
 						'max'   => 400,
 						'step'  => 4,
@@ -110,7 +169,7 @@ function yf_hb_admin_tabs() {
 					),
 					array(
 						'type'   => 'html',
-						'label'  => __( 'Spectrum', 'yalla-flora' ),
+						'label'  => __( 'Colours from the photographs', 'yalla-flora' ),
 						'render' => 'yf_hb_admin_spectrum_box',
 					),
 				),
