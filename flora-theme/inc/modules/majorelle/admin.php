@@ -80,10 +80,10 @@ function yf_mj_admin_tabs() {
 		return;
 	}
 	$cats = array( '' => __( '— None —', 'yalla-flora' ) );
-	foreach ( get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false ) ) as $t ) {
-		if ( ! is_wp_error( $t ) ) {
-			$cats[ $t->slug ] = $t->name . ' (' . (int) $t->count . ')';
-		}
+	// Without WooCommerce the taxonomy is missing and get_terms() returns a WP_Error.
+	$terms = taxonomy_exists( 'product_cat' ) ? get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false ) ) : array();
+	foreach ( is_array( $terms ) ? $terms : array() as $t ) {
+		$cats[ $t->slug ] = $t->name . ' (' . (int) $t->count . ')';
 	}
 	$view['tabs']['majorelle'] = array(
 		'title'    => __( 'Majorelle', 'yalla-flora' ),

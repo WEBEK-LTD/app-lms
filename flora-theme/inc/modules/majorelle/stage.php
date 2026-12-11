@@ -342,6 +342,9 @@ function yf_mj_cat_ids( $term_id, $limit = 3 ) {
  */
 function yf_mj_cat_from( $term_id ) {
 	global $wpdb;
+	if ( ! yf_wc() ) {
+		return 0.0; // The lookup table is WooCommerce's.
+	}
 	$v = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- cached by yf_mj_cats().
 		$wpdb->prepare(
 			"SELECT MIN(l.min_price) FROM {$wpdb->prefix}wc_product_meta_lookup l

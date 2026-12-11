@@ -138,7 +138,7 @@ function yf_mj_catalogue_ids( array $f ) {
 	}
 	// Prices and sales, in one read of WooCommerce's lookup table.
 	$look = array();
-	if ( $ids ) {
+	if ( $ids && yf_wc() ) {
 		$rows = $wpdb->get_results( "SELECT product_id, min_price, total_sales FROM {$wpdb->prefix}wc_product_meta_lookup WHERE product_id IN (" . implode( ',', array_map( 'intval', $ids ) ) . ')', OBJECT_K ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared -- integers only.
 		foreach ( $rows as $id => $r ) {
 			$look[ (int) $id ] = array( (float) $r->min_price, (int) $r->total_sales );
