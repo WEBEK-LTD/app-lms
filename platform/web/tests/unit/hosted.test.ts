@@ -311,6 +311,21 @@ describe("hosted API", () => {
     expect(verified.body).toMatchObject({ signup_required: true });
   });
 
+  it("261 a store review number that isn't a real number still signs in, and only it", async () => {
+    const settings = { ...app.hostedSettings, reviewPhone: "+15550000000", reviewCode: "246810" } as App["hostedSettings"];
+    app = { ...app, hostedSettings: settings };
+    const requested = await call("POST", "/auth/otp/request", { body: { country_code: "+1", phone: "555 000 0000" } });
+    expect(requested.status).toBe(200);
+    expect(sender.sent.size).toBe(0);
+    const verified = await call("POST", "/auth/otp/verify", {
+      body: { request_id: (requested.body as { request_id: string }).request_id, code: "246810", device: DEVICE },
+    });
+    expect(verified.body).toMatchObject({ signup_required: true });
+    // Another number that isn't real is still refused.
+    const other = await call("POST", "/auth/otp/request", { body: { country_code: "+1", phone: "555 000 0001" } });
+    expect(other.status).toBe(400);
+  });
+
   it("69 limits the store review number's sign-ins per app, so its fixed code can't be guessed", async () => {
     const settings = { ...app.hostedSettings, reviewPhone: "+905550000000", reviewCode: "246810", signInMethods: ["phone", "email"], reviewEmail: "review@roseshop.test" } as App["hostedSettings"];
     app = { ...app, hostedSettings: settings };

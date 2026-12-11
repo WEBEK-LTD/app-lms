@@ -1,5 +1,5 @@
 import type { HostedSettings } from "../data/types";
-import { parseAnyPhone } from "./phone";
+import { parseAnyPhone, parseReviewPhone } from "./phone";
 import { normalizeEmail } from "./sign-in-methods";
 
 export type HostedSettingsForm = Record<string, string>;
@@ -50,10 +50,10 @@ export function parseHostedSettingsForm(
   const reviewPhoneRaw = (values.reviewPhone ?? "").trim();
   const reviewEmailRaw = (values.reviewEmail ?? "").trim();
   const reviewCode = (values.reviewCode ?? "").trim();
-  const reviewPhone = reviewPhoneRaw ? parseAnyPhone(reviewPhoneRaw, countryCode) : null;
+  const reviewPhone = reviewPhoneRaw ? parseReviewPhone(reviewPhoneRaw, countryCode) : null;
   // 19 Apps that sign in by email only need a review email address: reviewers can't use the number there.
   const reviewEmail = reviewEmailRaw ? normalizeEmail(reviewEmailRaw) : null;
-  if (reviewPhoneRaw && !reviewPhone) errors.reviewPhone = "Enter a phone number, like +90 555 000 00 00.";
+  if (reviewPhoneRaw && !reviewPhone) errors.reviewPhone = "Enter the number with + and its country code, like +20 100 000 0000.";
   if (reviewEmailRaw && !reviewEmail) errors.reviewEmail = "Enter an email address, like review@your-site.com.";
   if ((reviewPhoneRaw || reviewEmailRaw) && !/^\d{6}$/.test(reviewCode)) errors.reviewCode = "Enter the 6-digit code reviewers type.";
   if (!reviewPhoneRaw && !reviewEmailRaw && reviewCode) errors.reviewPhone = "Enter the number or email address reviewers sign in with, or clear the code.";
