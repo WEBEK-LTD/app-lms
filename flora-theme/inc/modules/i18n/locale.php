@@ -479,3 +479,39 @@ function yf_i18n_gateway_text( $text ) {
 add_filter( 'woocommerce_gateway_title', 'yf_i18n_gateway_text', 20 );
 add_filter( 'woocommerce_gateway_description', 'yf_i18n_gateway_text', 20 );
 add_filter( 'woocommerce_order_get_payment_method_title', 'yf_i18n_gateway_text', 20 );
+
+/**
+ * A payment method's instructions (printed on the receipt and in the
+ * customer email, with no filter of their own) in the reader's language,
+ * as the title and description are. Set just before they print; English
+ * gets the shop's text back, so the admin email that follows reads it.
+ */
+function yf_i18n_gateway_instructions() {
+	static $orig = array();
+	if ( ! function_exists( 'WC' ) || ! WC()->payment_gateways() ) {
+		return;
+	}
+	foreach ( (array) WC()->payment_gateways()->payment_gateways() as $id => $g ) {
+		if ( ! is_object( $g ) || ! isset( $g->instructions ) || ! is_string( $g->instructions ) ) {
+			continue;
+		}
+		if ( ! isset( $orig[ $id ] ) ) {
+			$orig[ $id ] = $g->instructions;
+		}
+		$g->instructions = (string) yf_i18n_gateway_text( $orig[ $id ] );
+	}
+}
+add_action( 'woocommerce_email_before_order_table', 'yf_i18n_gateway_instructions', 1 );
+
+/**
+ * Hooks the same just before each payment method's receipt text.
+ */
+function yf_i18n_gateway_instructions_hooks() {
+	if ( ! function_exists( 'WC' ) || ! WC()->payment_gateways() ) {
+		return;
+	}
+	foreach ( array_keys( (array) WC()->payment_gateways()->payment_gateways() ) as $id ) {
+		add_action( 'woocommerce_thankyou_' . $id, 'yf_i18n_gateway_instructions', 1 );
+	}
+}
+add_action( 'wp', 'yf_i18n_gateway_instructions_hooks' );

@@ -180,6 +180,9 @@ function yf_i18n_mail_capture( ...$args ) {
  */
 function yf_i18n_mail_release() {
 	yf_i18n_mail_order( false );
+	if ( function_exists( 'yf_i18n_admin_email_done' ) ) {
+		yf_i18n_admin_email_done(); // A shop email that was never sent.
+	}
 }
 
 /**
@@ -235,6 +238,56 @@ function yf_i18n_email_restore_locale( $restore ) {
 	return false;
 }
 add_filter( 'woocommerce_email_restore_locale', 'yf_i18n_email_restore_locale', 20 );
+
+/**
+ * The shop's own emails (new order, cancelled, failed...) are written in
+ * the shop's language, whoever's visit sends them. WooCommerce only
+ * switches customer emails: this switches the others from just before
+ * their subject is built (the recipient is read first) until they are sent.
+ *
+ * @param string|mixed $recipient Recipient(s).
+ * @param mixed        $object    Email object (order...).
+ * @param WC_Email     $email     Email.
+ * @return string|mixed
+ */
+function yf_i18n_admin_email_lang( $recipient, $object = null, $email = null ) {
+	if ( ! $email instanceof WC_Email || $email->is_customer_email() || '' === (string) $recipient || ! empty( $GLOBALS['yf_i18n_admin_mail'] ) || yf_lang() === yf_default_lang() ) {
+		return $recipient;
+	}
+	yf_switch_lang( yf_default_lang() );
+	$GLOBALS['yf_i18n_admin_mail'] = 1;
+	return $recipient;
+}
+
+/**
+ * …and back to the visitor's language once it is sent.
+ */
+function yf_i18n_admin_email_done() {
+	if ( empty( $GLOBALS['yf_i18n_admin_mail'] ) ) {
+		return;
+	}
+	$GLOBALS['yf_i18n_admin_mail'] = 0;
+	yf_restore_lang();
+}
+add_action( 'woocommerce_email_sent', 'yf_i18n_admin_email_done', 1 );
+add_action( 'woocommerce_after_resend_order_email', 'yf_i18n_admin_email_done', 1 );
+
+/**
+ * Hooks it on each of WooCommerce's emails.
+ *
+ * @param WC_Emails $mailer Mailer.
+ */
+function yf_i18n_admin_email_hooks( $mailer ) {
+	if ( ! is_object( $mailer ) || empty( $mailer->emails ) || count( yf_i18n_codes() ) < 2 ) {
+		return;
+	}
+	foreach ( (array) $mailer->emails as $email ) {
+		if ( $email instanceof WC_Email && ! $email->is_customer_email() ) {
+			add_filter( 'woocommerce_email_recipient_' . $email->id, 'yf_i18n_admin_email_lang', 1000, 3 );
+		}
+	}
+}
+add_action( 'woocommerce_email', 'yf_i18n_admin_email_hooks' );
 
 /* -------------------------------------------------------- cart fragments */
 
