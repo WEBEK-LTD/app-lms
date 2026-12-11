@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { deleteShowroomVehicleAction, moveShowroomVehicleAction, setShowroomVehicleStatusAction } from "@/app/actions/showroom";
 import { Icon } from "@/components/icon";
+import { SampleBadge, SampleEntries, type SampleQuery } from "@/components/samples";
 import { ItemList, ItemRow, Thumb } from "@/components/page-kit";
 import { Badge, btn, EmptyState, PageHeader, Section } from "@/components/ui";
 import type { DashKey } from "@/i18n/dashboard";
@@ -47,7 +48,7 @@ const NEXT: Record<ShowroomVehicle["listing"], Partial<Record<ShowroomVehicleSta
 };
 
 /** 260 The showroom's cars for sale and for rent, in the app's order. */
-export default async function ShowroomVehiclesPage({ searchParams }: { searchParams: Promise<{ filter?: string }> }) {
+export default async function ShowroomVehiclesPage({ searchParams }: { searchParams: Promise<{ filter?: string } & SampleQuery> }) {
   const { app, license } = await requireClient("catalog");
   const { t, lang } = await dashboardText();
   if (!isShowroom(app)) return <NotShowroom title={t("showroom.vehicles")} t={t} />;
@@ -70,6 +71,8 @@ export default async function ShowroomVehiclesPage({ searchParams }: { searchPar
         }
       />
       <ShowroomPlanNotice app={app} plan={plan} t={t} />
+      {/* 260 B The sample cars a template started with, and removing them. */}
+      <SampleEntries app={app} list="showroom_cars" query={query} />
       <Filters base="/dashboard/showroom/vehicles" current={filter.id} filters={FILTERS} t={t} />
       <Section titleId="h-vehicles" title={t("showroom.vehicles")} actions={<Badge tone="neutral">{t("showroom.vehiclesCount", { count: vehicles.length })}</Badge>} flush>
         {vehicles.length === 0 ? (
@@ -93,6 +96,7 @@ export default async function ShowroomVehiclesPage({ searchParams }: { searchPar
                       <Badge tone="neutral">{t(`showroom.listing_${v.listing}` as DashKey)}</Badge>
                       {v.listing === "sale" ? <Badge tone="neutral">{t(`showroom.condition_${v.condition}` as DashKey)}</Badge> : null}
                       <VehicleStatusBadge status={v.status} t={t} />
+                      <SampleBadge sample={v.sample} />
                       {v.featured ? <Badge tone="info">{t("showroom.featuredBadge")}</Badge> : null}
                       {v.active ? null : <Badge tone="neutral">{t("showroom.hidden")}</Badge>}
                     </>

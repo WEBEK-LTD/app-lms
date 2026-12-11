@@ -1043,14 +1043,25 @@ export const ENGINES: Record<AppType, EngineInfo> = {
       },
     },
     pages: {
-      // 260 The cars' own list, screens and tabs come with the app's showroom module (stage B).
-      source: "posts",
+      // 260 The showroom's cars (each opens its page), its screens (mobile/lib/modules/car_showroom) and its tabs: the cars, saved cars and the person's bookings.
+      source: "showroom_cars",
       read: null,
       blocks: [],
-      screens: ["messages", "account", "settings", "notifications"],
-      aliases: {},
-      tabs: [],
-      home: [],
+      screens: ["showroom_cars", "showroom_rent", "showroom_sell", "showroom_saved", "my_showroom", "messages", "account", "settings", "notifications"],
+      aliases: { courses: "showroom_cars", search: "showroom_cars", favorites: "showroom_saved", orders: "my_showroom" },
+      tabs: [tab("cars", "Cars", "directions_car", "showroom_cars"), tab("saved", "Saved", "favorite", "showroom_saved"), tab("bookings", "Bookings", "event_note", "my_showroom")],
+      home: [
+        {
+          id: "cars",
+          type: "items",
+          visibility: "everyone",
+          title: "New arrivals",
+          source: "showroom_cars",
+          layout: "carousel",
+          see_all: { type: "screen", screen: "showroom_cars" },
+          query: newest(10, false),
+        },
+      ],
     },
     categories: { play: "Auto & Vehicles", appStore: "Lifestyle" },
     words: {
@@ -1570,6 +1581,8 @@ const MAIN_SCREENS: Readonly<Record<string, ScreenName>> = {
   charity: "campaigns",
   travel: "explore",
   community: "community_feed",
+  // 260 The showroom's cars.
+  car_showroom: "showroom_cars",
   rides: "ride",
   taxi: "ride",
   school: "school",

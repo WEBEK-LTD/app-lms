@@ -242,5 +242,17 @@
   "community-everyday": {
     "primary": "#24476B",
     "secondary": "#FF5A1F"
+  },
+  "car-showroom-gazette": {
+    "primary": "#16130F",
+    "secondary": "#7B1E2C"
+  },
+  "car-showroom-telemetry": {
+    "primary": "#0C0D0F",
+    "secondary": "#E1251B"
+  },
+  "car-showroom-salon": {
+    "primary": "#2B2622",
+    "secondary": "#3B5563"
   }
 }

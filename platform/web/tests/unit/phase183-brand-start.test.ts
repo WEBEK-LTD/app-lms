@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { ENGINES, KINDS as ALL_KINDS, mainScreenOf, mainScreenOfApp, type KindInfo } from "@/lib/app/kinds";
+import { ENGINES, KINDS, mainScreenOf, mainScreenOfApp, type KindInfo } from "@/lib/app/kinds";
 import { registerClient } from "@/lib/auth/accounts";
 import { MemoryStore } from "@/lib/data/memory";
 import type { App } from "@/lib/data/types";
@@ -36,9 +36,6 @@ const NOW = new Date("2026-11-18T10:00:00Z");
 const BRAND = TEMPLATES.find((t) => t.id === "brand")!;
 const PLATFORM = "https://yallapp.test";
 
-// 260 The car showroom's designs, samples and app screens come with its stage B.
-const KINDS = ALL_KINDS.filter((k) => k.id !== "car_showroom");
-
 /** The screen each kind's "Start now" opens, as the coordinator decided it. */
 const EXPECTED: Record<string, string> = {
   store: "search",
@@ -61,6 +58,7 @@ const EXPECTED: Record<string, string> = {
   taxi: "ride",
   school: "school",
   delivery: "send_parcel",
+  car_showroom: "showroom_cars",
 };
 
 let store: MemoryStore;

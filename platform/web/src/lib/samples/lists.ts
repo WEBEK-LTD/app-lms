@@ -9,7 +9,7 @@ import type { ItemSource } from "../pages/types";
  * products, a salon's services, its team, …).
  */
 
-export const SAMPLE_LISTS = ["teachers", "courses", "products", "services", "staff", "listings", "articles", "events", "campaigns", "delivery_services", "restaurants", "vehicle_types", "school", "school_news", "hotels", "flights"] as const;
+export const SAMPLE_LISTS = ["teachers", "courses", "products", "services", "staff", "listings", "articles", "events", "campaigns", "delivery_services", "restaurants", "vehicle_types", "school", "school_news", "hotels", "flights", "showroom_cars"] as const;
 export type SampleList = (typeof SAMPLE_LISTS)[number];
 
 export function isSampleList(value: unknown): value is SampleList {
@@ -32,6 +32,8 @@ const LISTS_OF_SOURCE: Partial<Record<ItemSource, SampleList[]>> = {
   school_news: ["school", "school_news"],
   // 126 A travel project's hotels (with their rooms) and its flights.
   hotels: ["hotels", "flights"],
+  // 260 B A car showroom's cars (for sale and for rent).
+  showroom_cars: ["showroom_cars"],
 };
 
 /** The dashboard page of each list, where its banner shows. */
@@ -52,6 +54,7 @@ export const LIST_PAGE: Record<SampleList, string> = {
   school_news: "/dashboard/school/news",
   hotels: "/dashboard/travel/hotels",
   flights: "/dashboard/travel/flights",
+  showroom_cars: "/dashboard/showroom/vehicles",
 };
 
 /**
@@ -161,6 +164,8 @@ export async function countList(store: DataStore, app: App, list: SampleList): P
       return counted(await store.listTravelHotels(app.id));
     case "flights":
       return counted(await store.listTravelFlights(app.id));
+    case "showroom_cars":
+      return counted(await store.listShowroomVehicles(app.id));
   }
 }
 

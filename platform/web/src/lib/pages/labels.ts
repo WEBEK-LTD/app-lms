@@ -85,4 +85,10 @@ export const SCREEN_LABELS: Record<ScreenName, string> = {
   community_groups: "Groups",
   community_profile: "Member profile",
   community_messages: "Member messages",
+  // 260
+  showroom_cars: "Cars",
+  showroom_rent: "Cars for rent",
+  showroom_sell: "Sell your car",
+  showroom_saved: "Saved cars",
+  my_showroom: "My bookings",
 };

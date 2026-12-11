@@ -34,8 +34,7 @@ function backendsOf(design: Design): AppBackend[] {
 
 describe("ready-made designs", () => {
   it("has three or four designs for every kind, with unique IDs", () => {
-    // 260 The car showroom's designs, samples and app screens come with its stage B.
-    for (const kind of KINDS.filter((k) => k.id !== "car_showroom")) {
+    for (const kind of KINDS) {
       const count = DESIGNS.filter((d) => d.kind === kind.id).length;
       expect(count, kind.id).toBeGreaterThanOrEqual(3);
       expect(count, kind.id).toBeLessThanOrEqual(4);
