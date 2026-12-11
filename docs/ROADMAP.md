@@ -5481,4 +5481,4 @@ The owner (11 December 2026): the App sign-in form's store review number took on
 
 | Done | What | Tests |
 | --- | --- | --- |
-| [x] | 261 `parseReviewPhone`: a real number as before, else a + (or 00) number of 8 to 15 digits whose country calling code exists (+1 555 000 0000); the App sign-in form keeps it, and its error asks for the number with + and its country code (en, ar, tr). Sign-in (`/auth/otp/request`, `/auth/sign-in`) takes a number that isn't real only when it is the app's review number (`parseSignInPhone`); the reviewer button and the plan's user limit read it the same way | `review-phone.test.ts`, `hosted.test.ts` |
+| [x] | 261 `parseReviewPhone`: a real number as before, else a + (or 00) number of 8 to 15 digits whose country calling code exists (+1 555 000 0000); the App sign-in form keeps it, and its error asks for the number with + and its country code (en, ar, tr). Sign-in (`POST /auth/otp/request`, `POST /auth/password`) takes a number that isn't real only when it is the app's review number (`parseSignInPhone`); the reviewer button and the plan's user limit read it the same way | `review-phone.test.ts`, `hosted.test.ts` |
