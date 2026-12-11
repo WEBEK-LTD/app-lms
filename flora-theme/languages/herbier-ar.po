@@ -1382,6 +1382,10 @@ msgstr "%1$s من %2$s · هذه كلها"
 msgid "All %s"
 msgstr "الكل %s"
 
+#: template-parts/herbier/folio/catalogue.php:66
+msgid "The whole shop"
+msgstr "المتجر كله"
+
 #: template-parts/herbier/folio/catalogue.php:72
 #, php-format
 msgctxt "one stem, in the index"

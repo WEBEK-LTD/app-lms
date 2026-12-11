@@ -1378,6 +1378,10 @@ msgstr "%1$s sur %2$s · c’est tout"
 msgid "All %s"
 msgstr "Les %s"
 
+#: template-parts/herbier/folio/catalogue.php:66
+msgid "The whole shop"
+msgstr "Toute la boutique"
+
 #: template-parts/herbier/folio/catalogue.php:72
 #, php-format
 msgctxt "one stem, in the index"
