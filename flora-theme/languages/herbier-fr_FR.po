@@ -59,7 +59,7 @@ msgid "Stems, leaves and the same-day room."
 msgstr "Tiges, feuilles et la salle du jour même."
 
 #: inc/modules/herbier/admin.php:72 inc/modules/herbier/admin.php:78
-#: template-parts/herbier/layout/footer.php:116
+#: template-parts/herbier/layout/footer.php:117
 msgid "Sky"
 msgstr "Ciel"
 
@@ -76,17 +76,17 @@ msgid "Always day"
 msgstr "Toujours le jour"
 
 #: inc/modules/herbier/admin.php:82
-#: template-parts/herbier/layout/footer.php:120
+#: template-parts/herbier/layout/footer.php:121
 msgid "Dawn"
 msgstr "Aube"
 
 #: inc/modules/herbier/admin.php:83
-#: template-parts/herbier/layout/footer.php:122
+#: template-parts/herbier/layout/footer.php:123
 msgid "Dusk"
 msgstr "Crépuscule"
 
 #: inc/modules/herbier/admin.php:84
-#: template-parts/herbier/layout/footer.php:123
+#: template-parts/herbier/layout/footer.php:124
 msgid "Night"
 msgstr "Nuit"
 
@@ -176,12 +176,15 @@ msgstr "Premier affichage de la boutique"
 
 #: inc/modules/herbier/admin.php:151 inc/modules/herbier/helpers.php:432
 #: template-parts/herbier/layout/tabbar.php:22
-#: template-parts/herbier/templates/shop.php:122
+#: template-parts/herbier/templates/shop.php:186
+#: template-parts/herbier/templates/shop.php:258
 msgid "Index"
 msgstr "Index"
 
 #: inc/modules/herbier/admin.php:152 inc/modules/herbier/editors.php:125
 #: inc/modules/herbier/helpers.php:429
+#: template-parts/herbier/templates/shop.php:187
+#: template-parts/herbier/templates/shop.php:259
 msgid "Panes"
 msgstr "Vitres"
 
@@ -682,7 +685,8 @@ msgid "Pinned while walking"
 msgstr "Épinglé pendant la marche"
 
 #: inc/modules/herbier/editors.php:138
-#: template-parts/herbier/templates/shop.php:102
+#: template-parts/herbier/templates/shop.php:167
+#: template-parts/herbier/templates/shop.php:263
 msgid "Order"
 msgstr "Trier"
 
@@ -760,12 +764,12 @@ msgstr "Colonnes"
 msgid "Occasion"
 msgstr "Occasion"
 
-#: inc/modules/herbier/editors.php:239 inc/modules/herbier/greenhouse.php:460
+#: inc/modules/herbier/editors.php:239 inc/modules/herbier/greenhouse.php:486
 msgid "Best sellers"
 msgstr "Meilleures ventes"
 
 #: inc/modules/herbier/editors.php:240
-#: template-parts/herbier/templates/shop.php:47
+#: template-parts/herbier/templates/shop.php:96
 msgid "Newest"
 msgstr "Les plus récents"
 
@@ -786,7 +790,6 @@ msgid "How many"
 msgstr "Nombre"
 
 #: inc/modules/herbier/editors.php:254
-#: template-parts/herbier/templates/shop.php:121
 msgid "Plates"
 msgstr "Planches"
 
@@ -866,49 +869,103 @@ msgstr "Ancre (pour les liens vers #ancre)"
 msgid "Add content to this section to see it here."
 msgstr "Ajoutez du contenu à cette section pour la voir ici."
 
-#: inc/modules/herbier/greenhouse.php:222
+#: inc/modules/herbier/greenhouse.php:223
 msgid "Reds"
 msgstr "Rouges"
 
-#: inc/modules/herbier/greenhouse.php:223
+#: inc/modules/herbier/greenhouse.php:224
 msgid "Pinks"
 msgstr "Roses"
 
-#: inc/modules/herbier/greenhouse.php:224
+#: inc/modules/herbier/greenhouse.php:225
 msgid "Corals & oranges"
 msgstr "Corail et orangés"
 
-#: inc/modules/herbier/greenhouse.php:225
+#: inc/modules/herbier/greenhouse.php:226
 msgid "Yellows & creams"
 msgstr "Jaunes et crèmes"
 
-#: inc/modules/herbier/greenhouse.php:226
+#: inc/modules/herbier/greenhouse.php:227
 msgid "Greens"
 msgstr "Verts"
 
-#: inc/modules/herbier/greenhouse.php:227
+#: inc/modules/herbier/greenhouse.php:228
 msgid "Blues"
 msgstr "Bleus"
 
-#: inc/modules/herbier/greenhouse.php:228
+#: inc/modules/herbier/greenhouse.php:229
 msgid "Purples"
 msgstr "Violets"
 
-#: inc/modules/herbier/greenhouse.php:229
+#: inc/modules/herbier/greenhouse.php:230
 msgid "Whites & neutrals"
 msgstr "Blancs et neutres"
 
-#: inc/modules/herbier/greenhouse.php:230
+#: inc/modules/herbier/greenhouse.php:231
 msgid "Darks"
 msgstr "Sombres"
 
-#: inc/modules/herbier/greenhouse.php:445
+#: inc/modules/herbier/greenhouse.php:471
 msgid "All"
 msgstr "Tous"
 
-#: inc/modules/herbier/greenhouse.php:475
+#: inc/modules/herbier/greenhouse.php:501
 msgid "On offer"
 msgstr "En promotion"
+
+#: inc/modules/herbier/greenhouse.php:634
+#: template-parts/herbier/product/plate.php:62
+#, php-format
+msgid "%d stem"
+msgid_plural "%d stems"
+msgstr[0] "%d tige"
+msgstr[1] "%d tiges"
+
+#: inc/modules/herbier/greenhouse.php:636
+#: inc/modules/herbier/greenhouse.php:669
+#: template-parts/herbier/delivery/checkout/step-card.php:76
+#: template-parts/herbier/folio/bloomhero.php:98
+#: template-parts/herbier/folio/catalogue.php:70
+#: template-parts/herbier/product/plate.php:39
+#: template-parts/herbier/shop/index.php:21
+#: template-parts/herbier/templates/product.php:79
+#: template-parts/herbier/templates/product.php:111
+#: template-parts/herbier/templates/shop.php:122
+msgid "No."
+msgstr "N°"
+
+#: inc/modules/herbier/greenhouse.php:640
+#: template-parts/herbier/folio/catalogue.php:70
+#: template-parts/herbier/templates/shop.php:122
+#, php-format
+msgid "Best seller · %d"
+msgstr "Meilleure vente · %d"
+
+#: inc/modules/herbier/greenhouse.php:648
+#: inc/modules/herbier/greenhouse.php:682
+#: template-parts/herbier/folio/catalogue.php:70
+#, php-format
+msgid "Add %s to the basket"
+msgstr "Ajouter %s au panier"
+
+#: inc/modules/herbier/greenhouse.php:651
+#: template-parts/herbier/folio/catalogue.php:70
+#, php-format
+msgid "Choose %s"
+msgstr "Choisir %s"
+
+#: inc/modules/herbier/greenhouse.php:673
+#: template-parts/herbier/folio/bloomhero.php:98
+msgid "Same-day"
+msgstr "Le jour même"
+
+#: inc/modules/herbier/greenhouse.php:791
+msgid "colour bloom"
+msgstr "fleur des couleurs"
+
+#: inc/modules/herbier/greenhouse.php:791
+msgid "Every product as a petal. Arrow keys turn the bloom; Enter opens the product under the lens."
+msgstr "Chaque produit est un pétale. Les flèches font tourner la fleur ; Entrée ouvre le produit sous la loupe."
 
 #: inc/modules/herbier/helpers.php:420
 msgid "left"
@@ -925,7 +982,7 @@ msgid "See all the %s"
 msgstr "Voir tous les %s"
 
 #: inc/modules/herbier/helpers.php:433
-#: template-parts/herbier/folio/catalogue.php:90
+#: template-parts/herbier/folio/catalogue.php:70
 msgid "Added to your basket."
 msgstr "Ajouté à votre panier."
 
@@ -957,7 +1014,7 @@ msgid "Open %s"
 msgstr "Ouvrir %s"
 
 #: inc/modules/herbier/layout.php:132 inc/modules/herbier/layout.php:200
-#: template-parts/herbier/layout/footer.php:131
+#: template-parts/herbier/layout/footer.php:132
 #: template-parts/herbier/layout/menu.php:67
 msgid "Language"
 msgstr "Langue"
@@ -1024,6 +1081,65 @@ msgstr "Violet"
 msgid "Dark"
 msgstr "Sombre"
 
+#: inc/modules/herbier/woocommerce.php:67
+msgid "Today"
+msgstr "Aujourd’hui"
+
+#: inc/modules/herbier/woocommerce.php:67
+#, php-format
+msgid "Before %s"
+msgstr "Avant %s"
+
+#: inc/modules/herbier/woocommerce.php:67
+#: inc/modules/herbier/woocommerce.php:78
+msgid "Any slot"
+msgstr "Tout créneau"
+
+#: inc/modules/herbier/woocommerce.php:78
+msgid "Tomorrow"
+msgstr "Demain"
+
+#: inc/modules/herbier/woocommerce.php:78
+#, php-format
+msgid "From %s"
+msgstr "À partir de %s"
+
+#: inc/modules/herbier/woocommerce.php:81
+msgid "Pick a date"
+msgstr "Choisir une date"
+
+#: inc/modules/herbier/woocommerce.php:81
+msgid "and an hour"
+msgstr "et une heure"
+
+#: inc/modules/herbier/woocommerce.php:86
+#: inc/modules/herbier/woocommerce.php:234
+#: template-parts/herbier/folio/zones.php:43
+msgid "Delivery"
+msgstr "Livraison"
+
+#: inc/modules/herbier/woocommerce.php:97
+msgid "Date"
+msgstr "Date"
+
+#: inc/modules/herbier/woocommerce.php:98
+msgid "Hour"
+msgstr "Heure"
+
+#: inc/modules/herbier/woocommerce.php:98
+msgid "Any time"
+msgstr "À tout moment"
+
+#: inc/modules/herbier/woocommerce.php:144
+#, php-format
+msgid "Arrives today · %s"
+msgstr "Livré aujourd’hui · %s"
+
+#: inc/modules/herbier/woocommerce.php:180
+#, php-format
+msgid "Add to basket · %s"
+msgstr "Ajouter au panier · %s"
+
 #: template-parts/herbier/content/commerce-page.php:12
 msgid "The basket"
 msgstr "Le panier"
@@ -1040,21 +1156,25 @@ msgstr "Commande"
 msgid "Your account"
 msgstr "Votre compte"
 
+#: template-parts/herbier/content/commerce-page.php:22
+msgid "Order received"
+msgstr "Commande reçue"
+
 #: template-parts/herbier/content/entry.php:25
 msgid "Page"
 msgstr "Page"
 
-#: template-parts/herbier/content/searchform.php:11
+#: template-parts/herbier/content/searchform.php:12
 #: template-parts/herbier/layout/search.php:20
 msgid "Search for"
 msgstr "Rechercher"
 
-#: template-parts/herbier/content/searchform.php:12
+#: template-parts/herbier/content/searchform.php:13
 #: template-parts/herbier/layout/search.php:21
 msgid "Roses, lilies, a colour, an occasion…"
 msgstr "Roses, lys, une couleur, une occasion…"
 
-#: template-parts/herbier/content/searchform.php:13
+#: template-parts/herbier/content/searchform.php:14
 #: template-parts/herbier/layout/menu.php:26
 #: template-parts/herbier/layout/search.php:13
 #: template-parts/herbier/layout/search.php:25
@@ -1102,19 +1222,9 @@ msgstr "Pour"
 
 #: template-parts/herbier/delivery/checkout/step-card.php:74
 #: template-parts/herbier/delivery/order-details.php:47
-#: template-parts/herbier/layout/footer.php:121
+#: template-parts/herbier/layout/footer.php:122
 msgid "Day"
 msgstr "Jour"
-
-#: template-parts/herbier/delivery/checkout/step-card.php:76
-#: template-parts/herbier/folio/bloomhero.php:98
-#: template-parts/herbier/folio/catalogue.php:59
-#: template-parts/herbier/folio/catalogue.php:90
-#: template-parts/herbier/product/plate.php:39
-#: template-parts/herbier/shop/index.php:21
-#: template-parts/herbier/templates/product.php:85
-msgid "No."
-msgstr "N°"
 
 #: template-parts/herbier/delivery/checkout/step-card.php:86
 msgid "The card, opened. Our florist copies your words by hand, in ink."
@@ -1131,10 +1241,6 @@ msgstr "Ouvrir la carte"
 #: template-parts/herbier/folio/bloomhero.php:81
 msgid "Featured bouquets"
 msgstr "Bouquets à la une"
-
-#: template-parts/herbier/folio/bloomhero.php:98
-msgid "Same-day"
-msgstr "Le jour même"
 
 #: template-parts/herbier/folio/bloomhero.php:100
 #: template-parts/herbier/shop/index.php:26
@@ -1189,84 +1295,51 @@ msgstr "Serre"
 msgid "Filter the index"
 msgstr "Filtrer l’index"
 
-#: template-parts/herbier/folio/catalogue.php:56
-#: template-parts/herbier/product/plate.php:62
-#, php-format
-msgid "%d stem"
-msgid_plural "%d stems"
-msgstr[0] "%d tige"
-msgstr[1] "%d tiges"
-
-#: template-parts/herbier/folio/catalogue.php:63
-#: template-parts/herbier/folio/catalogue.php:90
-#, php-format
-msgid "Best seller · %d"
-msgstr "Meilleure vente · %d"
-
-#: template-parts/herbier/folio/catalogue.php:72
-#: template-parts/herbier/folio/catalogue.php:90
-#, php-format
-msgid "Add %s to the basket"
-msgstr "Ajouter %s au panier"
-
-#: template-parts/herbier/folio/catalogue.php:75
-#: template-parts/herbier/folio/catalogue.php:90
-#, php-format
-msgid "Choose %s"
-msgstr "Choisir %s"
-
-#: template-parts/herbier/folio/catalogue.php:82
+#: template-parts/herbier/folio/catalogue.php:62
 #, php-format
 msgid "%1$s of %2$s · the list keeps going as you scroll"
 msgstr "%1$s sur %2$s · la liste continue quand vous descendez"
 
-#: template-parts/herbier/folio/catalogue.php:82
+#: template-parts/herbier/folio/catalogue.php:62
 #, php-format
 msgid "%1$s of %2$s · that is all of them"
 msgstr "%1$s sur %2$s · c’est tout"
 
-#: template-parts/herbier/folio/catalogue.php:84
+#: template-parts/herbier/folio/catalogue.php:64
 #, php-format
 msgid "All %s"
 msgstr "Les %s"
 
-#: template-parts/herbier/folio/catalogue.php:90
+#: template-parts/herbier/folio/catalogue.php:70
 #, php-format
 msgctxt "one stem, in the index"
 msgid "%d stem"
 msgstr "%d tige"
 
-#: template-parts/herbier/folio/catalogue.php:90
+#: template-parts/herbier/folio/catalogue.php:70
 #, php-format
 msgid "%d stems"
 msgstr "%d tiges"
 
-#: template-parts/herbier/folio/colourbloom.php:62
+#: template-parts/herbier/folio/colourbloom.php:33
 msgid "Every flower, one {bloom.}"
 msgstr "Chaque fleur, une seule {floraison.}"
 
-#: template-parts/herbier/folio/colourbloom.php:63
+#: template-parts/herbier/folio/colourbloom.php:34
 msgid "Each petal is one product, in the colour read from its own photo, its length set by its price. Turn the bloom with a finger or the wheel; the petal under the lens tells you what it is."
 msgstr "Chaque pétale est un produit, dans la couleur lue sur sa propre photo, sa longueur réglée par son prix. Tournez la fleur du doigt ou à la molette ; le pétale sous la loupe vous dit ce qu’il est."
 
-#: template-parts/herbier/folio/colourbloom.php:65
+#: template-parts/herbier/folio/colourbloom.php:36
 #, php-format
 msgid "All %s · read from their photos"
 msgstr "Les %s · lues sur leurs photos"
 
-#: template-parts/herbier/folio/colourbloom.php:77
+#: template-parts/herbier/folio/colourbloom.php:48
+#: template-parts/herbier/templates/shop.php:133
 msgid "Colour families"
 msgstr "Familles de couleurs"
 
-#: template-parts/herbier/folio/colourbloom.php:87
-msgid "colour bloom"
-msgstr "fleur des couleurs"
-
-#: template-parts/herbier/folio/colourbloom.php:87
-msgid "Every product as a petal. Arrow keys turn the bloom; Enter opens the product under the lens."
-msgstr "Chaque produit est un pétale. Les flèches font tourner la fleur ; Entrée ouvre le produit sous la loupe."
-
-#: template-parts/herbier/folio/colourbloom.php:103
+#: template-parts/herbier/folio/colourbloom.php:59
 msgid "Turn with your thumb"
 msgstr "Tournez avec le pouce"
 
@@ -1303,7 +1376,7 @@ msgid "Email"
 msgstr "E-mail"
 
 #: template-parts/herbier/folio/contact.php:39
-#: template-parts/herbier/templates/404.php:31
+#: template-parts/herbier/templates/404.php:32
 msgid "Address"
 msgstr "Adresse"
 
@@ -1373,6 +1446,8 @@ msgstr[0] "%s prêt aujourd’hui"
 msgstr[1] "%s prêts aujourd’hui"
 
 #: template-parts/herbier/folio/corridor.php:61
+#: template-parts/herbier/templates/shop.php:75
+#: template-parts/herbier/templates/shop.php:155
 #, php-format
 msgid "%s gift"
 msgid_plural "%s gifts"
@@ -1422,12 +1497,12 @@ msgid "Open the whole family"
 msgstr "Ouvrir toute la famille"
 
 #: template-parts/herbier/folio/sunsale.php:28
-#: template-parts/herbier/folio/sunsale.php:80
+#: template-parts/herbier/folio/sunsale.php:84
 msgid "Days · hours · minutes left"
 msgstr "Jours · heures · minutes restantes"
 
 #: template-parts/herbier/folio/sunsale.php:31
-#: template-parts/herbier/folio/sunsale.php:80
+#: template-parts/herbier/folio/sunsale.php:84
 msgid "Hours · minutes · seconds left"
 msgstr "Heures · minutes · secondes restantes"
 
@@ -1440,18 +1515,18 @@ msgstr "jusqu’au %s"
 msgid "The offer"
 msgstr "L’offre"
 
-#: template-parts/herbier/folio/sunsale.php:51
+#: template-parts/herbier/folio/sunsale.php:53
 #, php-format
 msgid "Offer · %s gift"
 msgid_plural "Offer · %s gifts"
 msgstr[0] "Offre · %s cadeau"
 msgstr[1] "Offre · %s cadeaux"
 
-#: template-parts/herbier/folio/sunsale.php:80
+#: template-parts/herbier/folio/sunsale.php:84
 msgid "prices return by themselves at the end"
 msgstr "les prix reviennent d’eux-mêmes à la fin"
 
-#: template-parts/herbier/folio/sunsale.php:81
+#: template-parts/herbier/folio/sunsale.php:85
 #, php-format
 msgid "Time left: %s"
 msgstr "Temps restant : %s"
@@ -1475,10 +1550,6 @@ msgstr "Zones de livraison"
 #: template-parts/herbier/folio/zones.php:42
 msgid "Area"
 msgstr "Quartier"
-
-#: template-parts/herbier/folio/zones.php:43
-msgid "Delivery"
-msgstr "Livraison"
 
 #: template-parts/herbier/folio/zones.php:44
 msgid "Free over"
@@ -1520,11 +1591,11 @@ msgstr "La boutique"
 msgid "Delivered to"
 msgstr "Livré à"
 
-#: template-parts/herbier/layout/footer.php:107
+#: template-parts/herbier/layout/footer.php:108
 msgid "Legal"
 msgstr "Mentions"
 
-#: template-parts/herbier/layout/footer.php:119
+#: template-parts/herbier/layout/footer.php:120
 msgid "Shop’s clock"
 msgstr "Horloge de la boutique"
 
@@ -1534,15 +1605,17 @@ msgstr "Aller au contenu"
 
 #: template-parts/herbier/layout/menu.php:17
 #: template-parts/herbier/layout/search.php:17
-#: template-parts/herbier/templates/shop.php:175
+#: template-parts/herbier/templates/shop.php:253
 msgid "Close"
 msgstr "Fermer"
 
 #: template-parts/herbier/layout/menu.php:21
+#: template-parts/herbier/templates/shop.php:147
 msgid "Search the shop"
 msgstr "Chercher dans la boutique"
 
 #: template-parts/herbier/layout/menu.php:22
+#: template-parts/herbier/templates/shop.php:148
 msgid "A flower, a colour, a name…"
 msgstr "Une fleur, une couleur, un nom…"
 
@@ -1580,7 +1653,7 @@ msgid "Shortcuts"
 msgstr "Raccourcis"
 
 #: template-parts/herbier/layout/tabbar.php:20
-#: template-parts/herbier/templates/404.php:25
+#: template-parts/herbier/templates/404.php:26
 msgid "Home"
 msgstr "Accueil"
 
@@ -1589,7 +1662,7 @@ msgid "Number"
 msgstr "Numéro"
 
 #: template-parts/herbier/product/plate.php:50
-#: template-parts/herbier/templates/product.php:169
+#: template-parts/herbier/templates/product.php:177
 msgid "Out of season"
 msgstr "Hors saison"
 
@@ -1602,7 +1675,7 @@ msgid "Nothing matches these filters. Remove one, try another colour, or open th
 msgstr "Rien ne correspond à ces filtres. Retirez-en un, essayez une autre couleur ou ouvrez tout l’herbier."
 
 #: template-parts/herbier/shop/empty.php:16
-#: template-parts/herbier/templates/404.php:23
+#: template-parts/herbier/templates/404.php:24
 msgid "Every specimen"
 msgstr "Tous les spécimens"
 
@@ -1615,8 +1688,8 @@ msgid "Specimen"
 msgstr "Spécimen"
 
 #: template-parts/herbier/shop/index.php:24
-#: template-parts/herbier/templates/404.php:32
-#: template-parts/herbier/templates/product.php:154
+#: template-parts/herbier/templates/404.php:33
+#: template-parts/herbier/templates/product.php:162
 msgid "Stems"
 msgstr "Tiges"
 
@@ -1628,32 +1701,32 @@ msgstr "Précédent"
 msgid "Next"
 msgstr "Suivant"
 
-#: template-parts/herbier/templates/404.php:17
+#: template-parts/herbier/templates/404.php:18
 msgid "Not in the herbarium"
 msgstr "Absent de l’herbier"
 
-#: template-parts/herbier/templates/404.php:18
+#: template-parts/herbier/templates/404.php:19
 msgid "This page was never {filed}"
 msgstr "Cette page n’a jamais été {classée}"
 
-#: template-parts/herbier/templates/404.php:19
+#: template-parts/herbier/templates/404.php:20
 msgid "The address may have changed, or the bouquet left the shop. Search for it, or start again from the whole catalogue."
 msgstr "L’adresse a peut-être changé, ou le bouquet a quitté la boutique. Cherchez-le, ou repartez du catalogue complet."
 
-#: template-parts/herbier/templates/404.php:29
-#: template-parts/herbier/templates/product.php:145
+#: template-parts/herbier/templates/404.php:30
+#: template-parts/herbier/templates/product.php:153
 msgid "Record"
 msgstr "Fiche"
 
-#: template-parts/herbier/templates/404.php:33
+#: template-parts/herbier/templates/404.php:34
 msgid "Status"
 msgstr "Statut"
 
-#: template-parts/herbier/templates/404.php:33
+#: template-parts/herbier/templates/404.php:34
 msgid "Not found"
 msgstr "Introuvable"
 
-#: template-parts/herbier/templates/404.php:40
+#: template-parts/herbier/templates/404.php:41
 msgid "Filed instead"
 msgstr "Classés à la place"
 
@@ -1661,63 +1734,66 @@ msgstr "Classés à la place"
 msgid "The {journal}"
 msgstr "Le {journal}"
 
-#: template-parts/herbier/templates/product.php:75
-#, php-format
-msgid "%s, another view"
-msgstr "%s, autre vue"
+#: template-parts/herbier/templates/product.php:88
+msgid "stem"
+msgid_plural "stems"
+msgstr[0] "tige"
+msgstr[1] "tiges"
 
-#: template-parts/herbier/templates/product.php:104
+#: template-parts/herbier/templates/product.php:96
+msgid "Other views"
+msgstr "Autres vues"
+
+#: template-parts/herbier/templates/product.php:103
+#, php-format
+msgid "View %1$d of %2$s"
+msgstr "Vue %1$d de %2$s"
+
+#: template-parts/herbier/templates/product.php:124
+#: template-parts/herbier/templates/product.php:142
 #, php-format
 msgid "%s per stem"
 msgstr "%s la tige"
 
-#: template-parts/herbier/templates/product.php:123
+#: template-parts/herbier/templates/product.php:140
 msgid "stem, counted one by one"
 msgid_plural "stems, counted one by one"
 msgstr[0] "tige, comptée une à une"
 msgstr[1] "tiges, comptées une à une"
 
-#: template-parts/herbier/templates/product.php:130
-msgid "Spectrum"
-msgstr "Spectre"
-
-#: template-parts/herbier/templates/product.php:130
-msgid "taken from the photograph"
-msgstr "relevé sur la photographie"
-
-#: template-parts/herbier/templates/product.php:147
+#: template-parts/herbier/templates/product.php:155
 msgid "Catalogue no."
 msgstr "N° de catalogue"
 
-#: template-parts/herbier/templates/product.php:149
+#: template-parts/herbier/templates/product.php:157
 msgid "Reference"
 msgstr "Référence"
 
-#: template-parts/herbier/templates/product.php:152
+#: template-parts/herbier/templates/product.php:160
 msgid "Genus"
 msgstr "Genre"
 
-#: template-parts/herbier/templates/product.php:156
+#: template-parts/herbier/templates/product.php:164
 msgid "Filed under"
 msgstr "Classé dans"
 
-#: template-parts/herbier/templates/product.php:169
+#: template-parts/herbier/templates/product.php:177
 msgid "Availability"
 msgstr "Disponibilité"
 
-#: template-parts/herbier/templates/product.php:169
+#: template-parts/herbier/templates/product.php:177
 msgid "Made to order today"
 msgstr "Composé à la commande aujourd’hui"
 
-#: template-parts/herbier/templates/product.php:183
+#: template-parts/herbier/templates/product.php:190
 msgid "Notes on the specimen"
 msgstr "Notes sur le spécimen"
 
-#: template-parts/herbier/templates/product.php:207
+#: template-parts/herbier/templates/product.php:214
 msgid "Neighbouring specimens"
 msgstr "Spécimens voisins"
 
-#: template-parts/herbier/templates/product.php:208
+#: template-parts/herbier/templates/product.php:215
 msgid "Filed {beside} it"
 msgstr "Classés {à côté}"
 
@@ -1735,80 +1811,75 @@ msgstr "Spécimens"
 msgid "See all %d specimens"
 msgstr "Voir les %d spécimens"
 
-#: template-parts/herbier/templates/search.php:70
+#: template-parts/herbier/templates/search.php:76
 msgid "Pages and journal"
 msgstr "Pages et journal"
 
-#: template-parts/herbier/templates/shop.php:25
+#: template-parts/herbier/templates/shop.php:65
 #, php-format
-msgid "Specimens for {%s}"
-msgstr "Spécimens pour {%s}"
+msgid "Looking for {%s}"
+msgstr "Vous cherchez {%s}"
 
-#: template-parts/herbier/templates/shop.php:30
-msgid "The {herbarium}"
-msgstr "L’{herbier}"
+#: template-parts/herbier/templates/shop.php:71
+msgid "The whole {greenhouse.}"
+msgstr "Toute la {serre.}"
 
-#: template-parts/herbier/templates/shop.php:31
-msgid "Every bouquet of the shop, numbered and filed: open a plate to see its stems, its colours and when it can be at the door."
-msgstr "Chaque bouquet de la boutique, numéroté et classé : ouvrez une planche pour voir ses tiges, ses couleurs et quand il peut être à la porte."
+#: template-parts/herbier/templates/shop.php:72
+msgid "Every gift of the shop, by name or as glass panes. Turn the bloom to choose by colour."
+msgstr "Tous les cadeaux de la boutique, par nom ou en vitrines. Tournez la fleur pour choisir par couleur."
 
-#: template-parts/herbier/templates/shop.php:45
+#: template-parts/herbier/templates/shop.php:78
+#, php-format
+msgid "%s colour family"
+msgid_plural "%s colour families"
+msgstr[0] "%s famille de couleur"
+msgstr[1] "%s familles de couleur"
+
+#: template-parts/herbier/templates/shop.php:94
 msgid "Catalogue order"
 msgstr "Ordre du catalogue"
 
-#: template-parts/herbier/templates/shop.php:46
+#: template-parts/herbier/templates/shop.php:95
 msgid "Most sent"
 msgstr "Les plus offerts"
 
-#: template-parts/herbier/templates/shop.php:48
+#: template-parts/herbier/templates/shop.php:97
 msgid "Price, low to high"
 msgstr "Prix croissant"
 
-#: template-parts/herbier/templates/shop.php:49
+#: template-parts/herbier/templates/shop.php:98
 msgid "Price, high to low"
 msgstr "Prix décroissant"
 
-#: template-parts/herbier/templates/shop.php:63
-msgid "specimen"
-msgid_plural "specimens"
-msgstr[0] "spécimen"
-msgstr[1] "spécimens"
-
-#: template-parts/herbier/templates/shop.php:76
-msgid "Families"
-msgstr "Familles"
-
-#: template-parts/herbier/templates/shop.php:90
-#, php-format
-msgid "%s specimen"
-msgid_plural "%s specimens"
-msgstr[0] "%s spécimen"
-msgstr[1] "%s spécimens"
-
-#: template-parts/herbier/templates/shop.php:93
+#: template-parts/herbier/templates/shop.php:158
 #, php-format
 msgid "%1$s–%2$s of %3$s"
 msgstr "%1$s–%2$s sur %3$s"
 
-#: template-parts/herbier/templates/shop.php:99
-#: template-parts/herbier/templates/shop.php:174
-msgid "Refine"
-msgstr "Affiner"
+#: template-parts/herbier/templates/shop.php:164
+#: template-parts/herbier/templates/shop.php:252
+msgid "Filter"
+msgstr "Filtrer"
 
-#: template-parts/herbier/templates/shop.php:118
+#: template-parts/herbier/templates/shop.php:183
 msgid "Sort"
 msgstr "Trier"
 
-#: template-parts/herbier/templates/shop.php:120
+#: template-parts/herbier/templates/shop.php:185
+#: template-parts/herbier/templates/shop.php:256
 msgid "View"
 msgstr "Affichage"
 
-#: template-parts/herbier/templates/shop.php:131
-#: template-parts/herbier/templates/shop.php:134
+#: template-parts/herbier/templates/shop.php:196
+msgid "Collections"
+msgstr "Collections"
+
+#: template-parts/herbier/templates/shop.php:206
+#: template-parts/herbier/templates/shop.php:209
 msgid "Remove"
 msgstr "Retirer"
 
-#: template-parts/herbier/templates/shop.php:192
+#: template-parts/herbier/templates/shop.php:281
 msgid "Clear every filter"
 msgstr "Effacer tous les filtres"
 
@@ -1875,14 +1946,14 @@ msgstr "Numéro de commande"
 msgid "Thank you. Your flowers are filed for their day: we write the card by hand and tell you when they leave."
 msgstr "Merci. Vos fleurs sont classées pour leur jour : nous écrivons la carte à la main et vous prévenons quand elles partent."
 
-#: template-parts/herbier/woocommerce/checkout/thankyou.php:99
+#: template-parts/herbier/woocommerce/checkout/thankyou.php:98
 msgid "What happens next"
 msgstr "La suite"
 
-#: template-parts/herbier/woocommerce/checkout/thankyou.php:114
+#: template-parts/herbier/woocommerce/checkout/thankyou.php:113
 msgid "Follow the order"
 msgstr "Suivre la commande"
 
-#: template-parts/herbier/woocommerce/checkout/thankyou.php:116
+#: template-parts/herbier/woocommerce/checkout/thankyou.php:115
 msgid "Back to the herbarium"
 msgstr "Retour à l’herbier"

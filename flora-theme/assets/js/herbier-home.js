@@ -167,9 +167,8 @@
 	}
 
 	/* ── Colour Bloom and the families ─────────────────────────────── */
-	function bloom() {
-		var sec = $('[data-hb-bloom]');
-		if (!sec) { return; }
+	function bloom() { $$('[data-hb-bloom]').forEach(bloomOne); }
+	function bloomOne(sec) {
 		var wheel = $('[data-hb-wheel]', sec);
 		var g = $('[data-hb-petals]', sec);
 		var paths = $$('path', g);
@@ -183,7 +182,7 @@
 		var go = $('[data-hb-fam-go]', sec);
 		var dir = rtl ? -1 : 1;
 		var step = 360 / N;
-		var theta = 0;
+		var theta = parseFloat(g.getAttribute('data-theta')) || 0;
 		var at = -1;
 		var vel = 0;
 		var anim = 0;
@@ -470,12 +469,14 @@
 				if (label && units.textContent !== label) { units.textContent = label; }
 			}
 			var f = end > start ? clamp((now - start) / (end - start), 0, 1) : 0.5;
-			var a = Math.PI * f;
+			// The upper part of the arc only: 135° at the start, 45° at the end.
+			var deg = 135 - 90 * f;
+			var a = deg * Math.PI / 180;
 			if (sun) {
-				sun.style.setProperty('--x', (50 - 48 * Math.cos(a)).toFixed(2) + '%');
-				sun.style.setProperty('--y', (98 - 92 * Math.sin(a)).toFixed(2) + '%');
+				sun.style.setProperty('--x', (50 + 50 * Math.cos(a)).toFixed(2) + '%');
+				sun.style.setProperty('--y', (50 - 50 * Math.sin(a)).toFixed(2) + '%');
 			}
-			if (trail) { trail.setAttribute('stroke-dasharray', (f * 100).toFixed(2) + ' 100'); }
+			if (trail) { trail.setAttribute('stroke-dasharray', ((180 - deg) / 180 * 100).toFixed(2) + ' 100'); }
 			if (sr && now % 60 === 0) {
 				var h = Math.floor(left / 3600);
 				var m = Math.floor((left % 3600) / 60);
@@ -592,46 +593,56 @@
 		});
 		tally(rows.length);
 
-		// The cut-out floats beside the pointer, with a lag; the stamp spins in on an offer.
+		floatHover(el, list, flo, D);
+	}
+
+	/* ── The cut-out that floats beside the pointer over a list's rows ── */
+	function floatHover(el, list, flo, D) {
 		if (flo && w.matchMedia && w.matchMedia('(hover: hover)').matches) {
-			var holder = $('.hb-ix__float-img', flo);
-			var stamp = $('.hb-ix__stamp', flo);
-			var tx = 0;
-			var ty = 0;
-			var cx = 0;
-			var cy = 0;
-			var live = false;
-			var id = 0;
-			var loop = function () {
-				cx += (tx - cx) * (motion ? 0.16 : 1);
-				cy += (ty - cy) * (motion ? 0.16 : 1);
-				flo.style.setProperty('--fx', cx.toFixed(1) + 'px');
-				flo.style.setProperty('--fy', cy.toFixed(1) + 'px');
-				if (live && (Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5)) { w.requestAnimationFrame(loop); } else { live = false; }
-			};
-			on(list, 'pointermove', function (e) {
-				var li = e.target.closest ? e.target.closest('.hb-row') : null;
-				if (!li) { return; }
-				var b = el.getBoundingClientRect();
-				tx = e.clientX - b.left + (rtl ? -290 : 50);
-				ty = e.clientY - b.top - 150;
-				var r = D.by[li.getAttribute('data-id')];
-				if (r && r.id !== id) {
-					id = r.id;
-					while (holder.firstChild) { holder.removeChild(holder.firstChild); }
-					holder.appendChild(picture(r));
-					stamp.classList.remove('is-on');
-					if (r.pct > 0) {
-						stamp.textContent = '−' + r.pct + '%';
-						void stamp.offsetWidth;
-						stamp.classList.add('is-on');
-					}
+		var holder = $('.hb-ix__float-img', flo);
+		var stamp = $('.hb-ix__stamp', flo);
+		var tx = 0;
+		var ty = 0;
+		var cx = 0;
+		var cy = 0;
+		var live = false;
+		var id = 0;
+		var loop = function () {
+			cx += (tx - cx) * (motion ? 0.16 : 1);
+			cy += (ty - cy) * (motion ? 0.16 : 1);
+			flo.style.setProperty('--fx', cx.toFixed(1) + 'px');
+			flo.style.setProperty('--fy', cy.toFixed(1) + 'px');
+			if (live && (Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5)) { w.requestAnimationFrame(loop); } else { live = false; }
+		};
+		on(list, 'pointermove', function (e) {
+			var li = e.target.closest ? e.target.closest('.hb-row') : null;
+			if (!li) { return; }
+			var b = el.getBoundingClientRect();
+			tx = e.clientX - b.left + (rtl ? -290 : 50);
+			ty = e.clientY - b.top - 150;
+			var r = D.by[li.getAttribute('data-id')];
+			if (r && r.id !== id) {
+				id = r.id;
+				while (holder.firstChild) { holder.removeChild(holder.firstChild); }
+				holder.appendChild(picture(r));
+				stamp.classList.remove('is-on');
+				if (r.pct > 0) {
+					stamp.textContent = '−' + r.pct + '%';
+					void stamp.offsetWidth;
+					stamp.classList.add('is-on');
 				}
-				if (!flo.classList.contains('is-on')) { cx = tx; cy = ty; flo.classList.add('is-on'); }
-				if (!live) { live = true; w.requestAnimationFrame(loop); }
-			});
-			on(list, 'pointerleave', function () { flo.classList.remove('is-on'); id = 0; });
-		}
+			}
+			if (!flo.classList.contains('is-on')) { cx = tx; cy = ty; flo.classList.add('is-on'); }
+			if (!live) { live = true; w.requestAnimationFrame(loop); }
+		});
+		on(list, 'pointerleave', function () { flo.classList.remove('is-on'); id = 0; });
+	}
+	}
+
+	function shopRows() {
+		var shop = $('[data-hb-shop]');
+		var list = shop ? $('[data-hb-ix-rows]', shop) : null;
+		if (list) { floatHover(shop, list, $('[data-hb-float]', shop), data()); }
 	}
 
 	/* ── Adding: a cut-out flies into the bag ──────────────────────── */
@@ -685,6 +696,7 @@
 		corridor();
 		sale();
 		index();
+		shopRows();
 		flight();
 		magnets();
 	});

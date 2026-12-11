@@ -62,11 +62,10 @@ $hb_details = function_exists( 'yf_delivery_order_details' ) ? yf_delivery_order
 					continue;
 				}
 				$hb_p   = $hb_item->get_product();
-				$hb_img = $hb_p ? (int) $hb_p->get_image_id() : 0;
 				$hb_no  = $hb_p ? yf_hb_no( yf_hb_catalogue_no( $hb_p->is_type( 'variation' ) ? $hb_p->get_parent_id() : $hb_p->get_id() ) ) : '';
 				?>
 				<li class="hb-receipt__item">
-					<span class="hb-plate__fig"><?php echo $hb_img ? yf_hb_att_img( $hb_img, 'thumbnail', false, array( 'class' => 'hb-plate__img', 'alt' => '' ) ) : ''; ?></span>
+					<span class="hb-receipt__fig"><?php echo $hb_p ? yf_hb_cut_img( $hb_p->is_type( 'variation' ) ? $hb_p->get_parent_id() : $hb_p->get_id(), 'sm', array( 'alt' => '' ) ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></span>
 					<span>
 						<span class="hb-receipt__item-t"><?php echo esc_html( $hb_item->get_name() ); ?></span>
 						<span class="hb-receipt__item-m"><?php echo esc_html( ( '' !== $hb_no ? 'No. ' . $hb_no . ' · ' : '' ) . '× ' . $hb_item->get_quantity() ); ?></span>

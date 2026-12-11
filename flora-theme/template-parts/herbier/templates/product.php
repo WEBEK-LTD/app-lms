@@ -1,12 +1,13 @@
 <?php
 /**
- * Herbier: the product page, a specimen sheet.
+ * Herbier (Greenhouse): the product page.
  *
- * The figure (the photograph between two rulers, the other photographs as
- * further figures) on the start side; the record on the end side: number,
- * name, botanical name, the price and the price per stem, the stem field,
- * the colours taken from the photograph, the variations and the button,
- * the living clock, the record table and the notes.
+ * The product stands as a cut-out on the page's sky, its own glass petals
+ * open behind it, with the glass tag (No., family, swatches read from the
+ * photograph, stems and the live arrival from Delivery); the other views
+ * are glass buds. Beside it: the title in two tones, price and price per
+ * stem, the stem field, the basket form (variations, the delivery choice,
+ * add-ons on a leaf stem), the record and the notes. Neighbours as panes.
  *
  * @package YallaFlora
  */
@@ -41,138 +42,144 @@ while ( have_posts() ) :
 	$hb_short = $product->get_short_description();
 	$hb_notes = function_exists( 'yf_shop_accordion_items' ) ? yf_shop_accordion_items( $product ) : array();
 	?>
-	<article id="product-<?php the_ID(); ?>" <?php wc_product_class( 'hb-sheet', $product ); ?>>
+	<?php
+	$hb_row  = yf_hb_rows_by_ids( array( $product->get_id() ) );
+	$hb_row  = $hb_row ? $hb_row[0] : null;
+	$hb_labs = yf_hb_family_labels();
+	$hb_famk = $hb_row ? $hb_row['f'] : '';
+	$hb_arr  = yf_hb_arrival( $product );
+	$hb_clk  = yf_hb_clock();
+	$hb_tint = function_exists( 'yf_img_tint' ) && '' !== $hb_head ? yf_img_tint( $hb_head, 0.55 ) : '#ffc9bc';
+	?>
+	<article id="product-<?php the_ID(); ?>" <?php wc_product_class( 'hb-pd', $product ); ?> style="--hb-pd-tint:<?php echo esc_attr( $hb_tint ); ?>">
 		<?php do_action( 'woocommerce_before_single_product' ); ?>
-		<div class="hb-wrap hb-sheet__in">
-			<div class="hb-sheet__figs">
+		<div class="hb-wrap hb-pd__in">
+			<div class="hb-pd__stage">
 				<?php if ( function_exists( 'yf_breadcrumbs' ) ) : ?>
 					<div class="hb-crumbs"><?php yf_breadcrumbs(); ?></div>
 				<?php endif; ?>
-				<?php
-				$hb_f = 0;
-				foreach ( $hb_gallery as $hb_img ) :
-					++$hb_f;
-					?>
-					<figure class="hb-fig<?php echo 1 === $hb_f ? ' hb-fig--main' : ''; ?>"<?php echo 1 === $hb_f ? ' data-hb-morph-target="' . (int) $hb_r['id'] . '"' : ' data-hb-reveal'; ?>>
-						<span class="hb-fig__frame">
+				<figure class="hb-pd__fig" data-yf-fx-hero>
+					<span class="hb-pd__petals" aria-hidden="true"><?php echo str_repeat( '<i></i>', 9 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?></span>
+					<span class="hb-pd__img" data-hb-pd-img data-hb-morph-target="<?php echo (int) $hb_r['id']; ?>">
+						<?php
+						echo yf_hb_att_img( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+							$hb_gallery ? $hb_gallery[0] : 0,
+							'large',
+							false,
+							array(
+								'loading'       => 'eager',
+								'fetchpriority' => 'high',
+								'sizes'         => '(min-width: 1000px) 50vw, 100vw',
+								'alt'           => $hb_r['name'],
+							)
+						);
+						?>
+					</span>
+					<figcaption class="hb-pd__tag hb-glass">
+						<span class="hb-m"><?php echo esc_html__( 'No.', 'yalla-flora' ) . ' ' . esc_html( $hb_r['no'] ); ?><?php echo isset( $hb_labs[ $hb_famk ] ) ? ' · ' . esc_html( $hb_labs[ $hb_famk ][0] ) : ''; ?></span>
+						<?php if ( $hb_r['colours'] ) : ?>
+							<span class="hb-pd__sw" aria-hidden="true">
+								<?php foreach ( array_slice( $hb_r['colours'], 0, 6 ) as $hb_c ) : ?>
+									<i style="background:<?php echo esc_attr( $hb_c['hex'] ); ?>"></i>
+								<?php endforeach; ?>
+							</span>
+						<?php endif; ?>
+						<?php if ( $hb_stems ) : ?>
+							<span class="hb-pd__tag-st"><b data-hb-stems-tag><?php echo (int) $hb_stems; ?></b> <?php echo esc_html( _n( 'stem', 'stems', $hb_stems, 'yalla-flora' ) ); ?></span>
+						<?php endif; ?>
+						<?php if ( $hb_arr ) : ?>
+							<span class="hb-pd__arr" data-hb-clock data-now="<?php echo (int) $hb_clk['now']; ?>" data-offset="<?php echo (int) $hb_clk['offset']; ?>" data-deadline="<?php echo (int) $hb_arr['deadline']; ?>" data-next="<?php echo esc_attr( $hb_arr['next'] ); ?>" data-tpl="<?php echo esc_attr( $hb_arr['tpl'] ); ?>"><i class="hb-pd__dot" aria-hidden="true"></i><span data-hb-clock-text><?php echo esc_html( $hb_arr['text'] ); ?></span></span>
+						<?php endif; ?>
+					</figcaption>
+				</figure>
+				<?php if ( count( $hb_gallery ) > 1 ) : ?>
+					<div class="hb-pd__buds" role="group" aria-label="<?php esc_attr_e( 'Other views', 'yalla-flora' ); ?>">
+						<?php foreach ( $hb_gallery as $hb_i => $hb_img ) : ?>
 							<?php
-							echo yf_hb_att_img(
-								$hb_img,
-								'large',
-								false,
-								array(
-									'class'         => 'hb-fig__img',
-									'loading'       => 1 === $hb_f ? 'eager' : 'lazy',
-									'fetchpriority' => 1 === $hb_f ? 'high' : 'auto',
-									'sizes'         => '(min-width: 1000px) 55vw, 100vw',
-									'alt'           => 1 === $hb_f ? $hb_r['name'] : '',
-								)
-							);
+							$hb_cut = yf_hb_cutout( $hb_img );
+							$hb_big = $hb_cut ? $hb_cut['url'] : (string) wp_get_attachment_image_url( $hb_img, 'large' );
 							?>
-						</span>
-						<figcaption class="hb-fig__cap">
-							<span class="hb-mono">Fig. <?php echo (int) $hb_f; ?></span>
-							<span><?php echo esc_html( 1 === $hb_f ? $hb_r['name'] : sprintf( /* translators: %s: product name */ __( '%s, another view', 'yalla-flora' ), $hb_r['name'] ) ); ?></span>
-							<span class="hb-mono"><?php echo esc_html( $hb_r['no'] ); ?></span>
-						</figcaption>
-					</figure>
-				<?php endforeach; ?>
+							<button type="button" class="hb-pd__bud" data-hb-bud="<?php echo esc_url( $hb_big ); ?>" data-cut="<?php echo $hb_cut ? '1' : '0'; ?>" aria-pressed="<?php echo 0 === $hb_i ? 'true' : 'false'; ?>">
+								<?php echo yf_hb_att_img( $hb_img, 'thumbnail', false, array( 'alt' => sprintf( /* translators: 1: view number, 2: product name */ __( 'View %1$d of %2$s', 'yalla-flora' ), $hb_i + 1, $hb_r['name'] ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
+							</button>
+						<?php endforeach; ?>
+					</div>
+				<?php endif; ?>
 			</div>
 
-			<div class="hb-sheet__record">
-				<div class="hb-sheet__sticky">
-					<p class="hb-sheet__ref">
-						<span class="hb-mono"><?php esc_html_e( 'No.', 'yalla-flora' ); ?> <?php echo esc_html( $hb_r['no'] ); ?></span>
-						<?php if ( '' !== $hb_r['cat'] ) : ?>
-							<span><?php echo esc_html( $hb_r['cat'] ); ?></span>
-						<?php endif; ?>
-					</p>
-					<h1 class="hb-sheet__name product_title entry-title"><?php echo esc_html( $hb_r['name'] ); ?></h1>
-					<?php if ( '' !== $hb_r['bot'] ) : ?>
-						<p class="hb-sheet__bot"><?php echo esc_html( $hb_r['bot'] ); ?></p>
-					<?php endif; ?>
-					<?php do_action( 'yf_product_after_title', $product ); ?>
+			<div class="hb-pd__info">
+				<p class="hb-kick"><?php echo esc_html__( 'No.', 'yalla-flora' ) . ' ' . esc_html( $hb_r['no'] ); ?><?php echo '' !== $hb_r['cat'] ? ' · ' . esc_html( $hb_r['cat'] ) : ''; ?></p>
+				<h1 class="hb-pd__name hb-title product_title entry-title"><?php echo yf_hb_title( yf_hb_two_tone( $hb_r['name'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></h1>
+				<?php if ( '' !== $hb_r['bot'] ) : ?>
+					<p class="hb-pd__bot"><?php echo esc_html( $hb_r['bot'] ); ?></p>
+				<?php endif; ?>
+				<?php do_action( 'yf_product_after_title', $product ); ?>
 
-					<div class="hb-sheet__price">
-						<p class="price hb-mono"><?php echo wp_kses_post( $product->get_price_html() ); ?></p>
-						<?php if ( $hb_stems > 1 ) : ?>
-							<p class="hb-sheet__per hb-mono" data-hb-per-stem data-price="<?php echo esc_attr( (string) $hb_r['price'] ); ?>">
+				<div class="hb-pd__price">
+					<p class="price"><?php echo wp_kses_post( $product->get_price_html() ); ?></p>
+					<?php if ( $hb_stems > 1 ) : ?>
+						<p class="hb-pd__per hb-m" data-hb-per-stem data-price="<?php echo esc_attr( (string) $hb_r['price'] ); ?>">
+							<?php
+							/* translators: %s: price of one stem */
+							echo esc_html( sprintf( __( '%s per stem', 'yalla-flora' ), yf_hb_money_text( $hb_r['price'] / $hb_stems ) ) );
+							?>
+						</p>
+					<?php endif; ?>
+				</div>
+				<?php do_action( 'yf_product_after_price', $product ); ?>
+
+				<?php if ( '' !== trim( wp_strip_all_tags( $hb_short ) ) ) : ?>
+					<div class="hb-pd__short"><?php echo wp_kses_post( wpautop( $hb_short ) ); ?></div>
+				<?php endif; ?>
+
+				<?php if ( $hb_stems ) : ?>
+					<figure class="hb-stems hb-pd__stems hb-glass" data-hb-stems="<?php echo (int) $hb_stems; ?>" data-hb-vstems="<?php echo esc_attr( wp_json_encode( (object) $hb_vstems ) ); ?>" data-hb-reveal>
+						<?php echo yf_hb_stem_svg( $hb_stems, $hb_head ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
+						<figcaption class="hb-stems__cap">
+							<span class="hb-stems__n" data-hb-stems-n><?php echo (int) $hb_stems; ?></span>
+							<span class="hb-stems__u"><?php echo esc_html( _n( 'stem, counted one by one', 'stems, counted one by one', $hb_stems, 'yalla-flora' ) ); ?></span>
+							<?php if ( $hb_stems > 1 ) : ?>
+								<span class="hb-stems__per hb-m" data-hb-per-stem data-price="<?php echo esc_attr( (string) $hb_r['price'] ); ?>"><?php echo esc_html( sprintf( /* translators: %s: price of one stem */ __( '%s per stem', 'yalla-flora' ), yf_hb_money_text( $hb_r['price'] / $hb_stems ) ) ); ?></span>
+							<?php endif; ?>
+						</figcaption>
+					</figure>
+				<?php endif; ?>
+
+				<div class="hb-pd__buy">
+					<?php woocommerce_template_single_add_to_cart(); ?>
+				</div>
+
+				<table class="hb-record hb-glass">
+					<caption class="hb-kick"><?php esc_html_e( 'Record', 'yalla-flora' ); ?></caption>
+					<tbody>
+						<tr><th scope="row"><?php esc_html_e( 'Catalogue no.', 'yalla-flora' ); ?></th><td class="hb-m"><?php echo esc_html( $hb_r['no'] ); ?></td></tr>
+						<?php if ( $product->get_sku() ) : ?>
+							<tr><th scope="row"><?php esc_html_e( 'Reference', 'yalla-flora' ); ?></th><td class="hb-m"><?php echo esc_html( $product->get_sku() ); ?></td></tr>
+						<?php endif; ?>
+						<?php if ( '' !== $hb_r['bot'] ) : ?>
+							<tr><th scope="row"><?php esc_html_e( 'Genus', 'yalla-flora' ); ?></th><td><em><?php echo esc_html( $hb_r['bot'] ); ?></em></td></tr>
+						<?php endif; ?>
+						<tr><th scope="row"><?php esc_html_e( 'Stems', 'yalla-flora' ); ?></th><td class="hb-m" data-hb-stems-cell><?php echo $hb_stems ? (int) $hb_stems : '—'; ?></td></tr>
+						<?php if ( $hb_terms ) : ?>
+							<tr><th scope="row"><?php esc_html_e( 'Filed under', 'yalla-flora' ); ?></th><td>
 								<?php
-								echo esc_html(
-									sprintf(
-										/* translators: %s: price of one stem */
-										__( '%s per stem', 'yalla-flora' ),
-										yf_hb_money_text( $hb_r['price'] / $hb_stems )
-									)
-								);
-								?>
-							</p>
-						<?php endif; ?>
-					</div>
-					<?php do_action( 'yf_product_after_price', $product ); ?>
-
-					<?php if ( '' !== trim( wp_strip_all_tags( $hb_short ) ) ) : ?>
-						<div class="hb-sheet__short"><?php echo wp_kses_post( wpautop( $hb_short ) ); ?></div>
-					<?php endif; ?>
-
-					<?php if ( $hb_stems ) : ?>
-						<figure class="hb-stems" data-hb-stems="<?php echo (int) $hb_stems; ?>" data-hb-vstems="<?php echo esc_attr( wp_json_encode( (object) $hb_vstems ) ); ?>" data-hb-reveal>
-							<?php echo yf_hb_stem_svg( $hb_stems, $hb_head ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
-							<figcaption class="hb-stems__cap">
-								<span class="hb-stems__n" data-hb-stems-n><?php echo (int) $hb_stems; ?></span>
-								<span class="hb-stems__u"><?php echo esc_html( _n( 'stem, counted one by one', 'stems, counted one by one', $hb_stems, 'yalla-flora' ) ); ?></span>
-							</figcaption>
-						</figure>
-					<?php endif; ?>
-
-					<?php if ( $hb_r['colours'] ) : ?>
-						<div class="hb-sheet__spectrum">
-							<p class="hb-label"><?php esc_html_e( 'Spectrum', 'yalla-flora' ); ?> <span class="hb-dim"><?php esc_html_e( 'taken from the photograph', 'yalla-flora' ); ?></span></p>
-							<?php echo yf_hb_swatches( $hb_r['colours'], 'bar' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							<?php echo yf_hb_swatches( $hb_r['colours'], 'list' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						</div>
-					<?php endif; ?>
-
-					<div class="hb-sheet__buy">
-						<?php woocommerce_template_single_add_to_cart(); ?>
-					</div>
-
-					<div class="hb-sheet__clock">
-						<?php echo yf_hb_clock_html( 'product' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					</div>
-
-					<table class="hb-record">
-						<caption class="hb-label"><?php esc_html_e( 'Record', 'yalla-flora' ); ?></caption>
-						<tbody>
-							<tr><th scope="row"><?php esc_html_e( 'Catalogue no.', 'yalla-flora' ); ?></th><td class="hb-mono"><?php echo esc_html( $hb_r['no'] ); ?></td></tr>
-							<?php if ( $product->get_sku() ) : ?>
-								<tr><th scope="row"><?php esc_html_e( 'Reference', 'yalla-flora' ); ?></th><td class="hb-mono"><?php echo esc_html( $product->get_sku() ); ?></td></tr>
-							<?php endif; ?>
-							<?php if ( '' !== $hb_r['bot'] ) : ?>
-								<tr><th scope="row"><?php esc_html_e( 'Genus', 'yalla-flora' ); ?></th><td><em><?php echo esc_html( $hb_r['bot'] ); ?></em></td></tr>
-							<?php endif; ?>
-							<tr><th scope="row"><?php esc_html_e( 'Stems', 'yalla-flora' ); ?></th><td class="hb-mono" data-hb-stems-cell><?php echo $hb_stems ? (int) $hb_stems : '—'; ?></td></tr>
-							<?php if ( $hb_terms ) : ?>
-								<tr><th scope="row"><?php esc_html_e( 'Filed under', 'yalla-flora' ); ?></th><td>
-									<?php
-									$hb_links = array();
-									foreach ( $hb_terms as $hb_t ) {
-										if ( 'all-products' === $hb_t->slug ) {
-											continue;
-										}
-										$hb_links[] = '<a href="' . esc_url( get_term_link( $hb_t ) ) . '">' . esc_html( $hb_t->name ) . '</a>';
+								$hb_links = array();
+								foreach ( $hb_terms as $hb_t ) {
+									if ( 'all-products' === $hb_t->slug ) {
+										continue;
 									}
-									echo implode( ', ', $hb_links ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
-									?>
-								</td></tr>
-							<?php endif; ?>
-							<tr><th scope="row"><?php esc_html_e( 'Availability', 'yalla-flora' ); ?></th><td><?php echo $product->is_in_stock() ? esc_html__( 'Made to order today', 'yalla-flora' ) : esc_html__( 'Out of season', 'yalla-flora' ); ?></td></tr>
-						</tbody>
-					</table>
+									$hb_links[] = '<a href="' . esc_url( get_term_link( $hb_t ) ) . '">' . esc_html( $hb_t->name ) . '</a>';
+								}
+								echo implode( ', ', $hb_links ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+								?>
+							</td></tr>
+						<?php endif; ?>
+						<tr><th scope="row"><?php esc_html_e( 'Availability', 'yalla-flora' ); ?></th><td><?php echo $product->is_in_stock() ? esc_html__( 'Made to order today', 'yalla-flora' ) : esc_html__( 'Out of season', 'yalla-flora' ); ?></td></tr>
+					</tbody>
+				</table>
 
-					<div class="hb-sheet__trust">
-						<?php do_action( 'yf_product_trust', $product ); ?>
-					</div>
+				<div class="hb-pd__trust">
+					<?php do_action( 'yf_product_trust', $product ); ?>
 				</div>
 			</div>
 		</div>
@@ -204,10 +211,16 @@ while ( have_posts() ) :
 			<section class="hb-section hb-related" aria-labelledby="hb-rel-t">
 				<div class="hb-wrap">
 					<header class="hb-sec-head">
-						<p class="hb-label"><?php esc_html_e( 'Neighbouring specimens', 'yalla-flora' ); ?></p>
+						<p class="hb-kick"><?php esc_html_e( 'Neighbouring specimens', 'yalla-flora' ); ?></p>
 						<h2 class="hb-h2" id="hb-rel-t"><?php echo yf_hb_title( __( 'Filed {beside} it', 'yalla-flora' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h2>
 					</header>
-					<?php echo yf_hb_plates( $hb_rel, array( 'layout' => 'rail' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<ul class="hb-panes hb-panes--rail">
+						<?php
+						foreach ( yf_hb_rows_by_ids( $hb_rel ) as $hb_k => $hb_rr ) {
+							echo yf_hb_pane_html( $hb_rr, $hb_k ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+						}
+						?>
+					</ul>
 				</div>
 			</section>
 		<?php endif; ?>

@@ -57,17 +57,23 @@ while ( have_posts() ) {
 	<?php if ( $hb_products ) : ?>
 		<section class="hb-searchres__block">
 			<header class="hb-searchres__head">
-				<p class="hb-label"><span class="hb-mono"><?php echo esc_html( yf_hb_no( max( $hb_more, count( $hb_products ) ) ) ); ?></span> <?php esc_html_e( 'Specimens', 'yalla-flora' ); ?></p>
+				<p class="hb-kick"><span class="hb-mono"><?php echo esc_html( yf_hb_no( max( $hb_more, count( $hb_products ) ) ) ); ?></span> <?php esc_html_e( 'Specimens', 'yalla-flora' ); ?></p>
 				<?php if ( $hb_more > count( $hb_products ) ) : ?>
 					<a class="hb-link" href="<?php echo esc_url( add_query_arg( array( 's' => rawurlencode( $hb_q ), 'post_type' => 'product' ), home_url( '/' ) ) ); ?>"><?php echo esc_html( sprintf( /* translators: %d: number of products */ __( 'See all %d specimens', 'yalla-flora' ), $hb_more ) ); ?> <span aria-hidden="true">→</span></a>
 				<?php endif; ?>
 			</header>
-			<?php echo yf_hb_plates( array_values( $hb_products ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<ul class="hb-panes">
+				<?php
+				foreach ( yf_hb_rows_by_ids( array_keys( $hb_products ) ) as $hb_k => $hb_r ) {
+					echo yf_hb_pane_html( $hb_r, $hb_k ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+				}
+				?>
+			</ul>
 		</section>
 	<?php endif; ?>
 	<?php if ( $hb_other ) : ?>
 		<section class="hb-searchres__block">
-			<p class="hb-label"><span class="hb-mono"><?php echo esc_html( yf_hb_no( count( $hb_other ) ) ); ?></span> <?php esc_html_e( 'Pages and journal', 'yalla-flora' ); ?></p>
+			<p class="hb-kick"><span class="hb-mono"><?php echo esc_html( yf_hb_no( count( $hb_other ) ) ); ?></span> <?php esc_html_e( 'Pages and journal', 'yalla-flora' ); ?></p>
 			<ol class="hb-register">
 				<?php foreach ( $hb_other as $hb_k => $hb_p ) : ?>
 					<li><?php yf_hb_part( 'content/entry', array( 'post' => $hb_p, 'n' => $hb_k + 1 ) ); ?></li>

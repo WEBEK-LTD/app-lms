@@ -212,7 +212,15 @@ function yf_hb_wordmark( $tag = 'span', $cls = 'hb-logo' ) {
 	$name  = trim( wp_strip_all_tags( yf_hb_shop_name() ) );
 	$lower = function_exists( 'mb_strtolower' ) ? mb_strtolower( $name ) : strtolower( $name );
 	$parts = preg_split( '/\s+/u', $lower );
-	$html  = implode( '<i aria-hidden="true">·</i>', array_map( 'esc_html', (array) $parts ) );
+	$html  = implode(
+		'<i aria-hidden="true">·</i>',
+		array_map(
+			function ( $p ) {
+				return '<b>' . esc_html( $p ) . '</b>';
+			},
+			(array) $parts
+		)
+	);
 	$len = function_exists( 'mb_strlen' ) ? mb_strlen( $lower ) : strlen( $lower );
 	$fit = 'hb-footer__word' === $cls ? ' data-hb-fit style="--hb-len:' . (int) max( 4, $len ) . '"' : '';
 	$label = 'span' === $tag ? ' role="img" aria-label="' . esc_attr( $name ) . '"' : ' aria-hidden="true"';
