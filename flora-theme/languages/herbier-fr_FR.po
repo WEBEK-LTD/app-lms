@@ -226,6 +226,14 @@ msgstr "Vous n’êtes pas autorisé à faire ceci."
 msgid "Spectrum sampled %d products."
 msgstr "Le Spectre a relevé %d produits."
 
+#: inc/modules/herbier/admin.php:241
+msgid "Photograph, not cut-out"
+msgstr "Photo, pas de détourage"
+
+#: inc/modules/herbier/admin.php:242
+msgid "Show this product's photograph on its own ground in a glass pane instead of the cut-out (Herbier)."
+msgstr "Afficher la photo de ce produit sur son propre fond, dans un panneau de verre, au lieu du détourage (Herbier)."
+
 #: inc/modules/herbier/clock.php:84 inc/modules/herbier/helpers.php:424
 #, php-format
 msgid "Tomorrow from %s"

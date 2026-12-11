@@ -90,7 +90,7 @@ function yf_hb_rows() {
 	}
 	$flash = function_exists( 'yf_flash_state' ) ? (string) yf_flash_state()['key'] : '';
 	$cur   = function_exists( 'yf_currency_current' ) ? (string) yf_currency_current() : get_woocommerce_currency();
-	$key   = 'yf_hb_rows_' . md5( yf_lang() . '|' . $cur . '|' . $flash . '|' . (int) get_option( 'yf_hb_rows_v', 0 ) . '|5' );
+	$key   = 'yf_hb_rows_' . md5( yf_lang() . '|' . $cur . '|' . $flash . '|' . (int) get_option( 'yf_hb_rows_v', 0 ) . '|6' );
 	$hit   = get_transient( $key );
 	if ( is_array( $hit ) ) {
 		$mem = $hit;

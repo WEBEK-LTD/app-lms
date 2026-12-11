@@ -381,3 +381,9 @@ html[dir="rtl"] .hb-row:hover .hb-row__t,html[dir="rtl"] .hb-row:focus-within .h
 .hb-cb__lens-n{font-size:clamp(12px,1vw,15px);line-height:1.1;max-width:92%}
 .hb-cb__lens-m{white-space:nowrap}
 @media (max-width:900px){.hb-ss__sky{overflow:visible;clip-path:inset(-200px -200px 0 -200px)}}
+/* Phones: the lens stays a clean window (the bar under the bloom carries the
+   name); the product rises out of it at about 150 px, never under text. */
+@media (max-width:760px){
+	.hb-cb__wheel:not(.hb-cb__wheel--mini) .hb-cb__lens-img{top:auto;bottom:18%;height:150px;width:190%}
+	.hb-cb__wheel:not(.hb-cb__wheel--mini) .hb-cb__lens-img img.is-photo,.hb-cb__wheel:not(.hb-cb__wheel--mini) .hb-cb__lens-img .hb-pane-ph{width:auto;height:110px;margin:0}
+}

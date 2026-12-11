@@ -226,6 +226,14 @@ msgstr "لا يُسمح لكم بالقيام بهذا."
 msgid "Spectrum sampled %d products."
 msgstr "أخذ الطيف ألوان %d منتجًا."
 
+#: inc/modules/herbier/admin.php:241
+msgid "Photograph, not cut-out"
+msgstr "الصورة بدل القصّ"
+
+#: inc/modules/herbier/admin.php:242
+msgid "Show this product's photograph on its own ground in a glass pane instead of the cut-out (Herbier)."
+msgstr "اعرض صورة هذا المنتج على خلفيتها الأصلية داخل لوح زجاجي بدل الصورة المقصوصة (Herbier)."
+
 #: inc/modules/herbier/clock.php:84 inc/modules/herbier/helpers.php:424
 #, php-format
 msgid "Tomorrow from %s"

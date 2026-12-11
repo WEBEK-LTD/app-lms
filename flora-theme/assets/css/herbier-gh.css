@@ -443,3 +443,12 @@ html[lang^="ar"] .hb-prose h2,html[lang^="ar"] .hb-prose h3{font-family:var(--hb
 .hb-legal__date{padding-inline:4px}
 /* Journal: the register's photographs as soft panes */
 .hb-entry__img,.hb-entry__fig,.hb-register img{border-radius:20px;overflow:hidden}
+
+/* Phones: the tab bar is solid glass, so page text never reads through its labels. */
+@media (max-width:760px){
+	.hb .hb-tabbar{background:color-mix(in srgb,var(--hb-bg) 92%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(140%)!important;backdrop-filter:blur(18px) saturate(140%)!important;border:1px solid rgba(21,32,26,.08)!important;border-top-color:rgba(21,32,26,.14)!important;box-shadow:0 14px 34px -18px rgba(30,60,40,.45)!important}
+}
+/* Product shown as a photograph (no clean cut-out): one glass pane, the photo on its own ground. */
+.hb-pd__img .hb-pane-ph{height:auto!important;max-height:100%;width:auto;max-width:100%;aspect-ratio:auto;padding:10px;border-radius:34px;align-self:center;display:flex}
+.hb-pd__img .hb-pane-ph img{width:auto!important;height:auto!important;max-width:100%;max-height:calc(clamp(420px,46vw,660px) * .86);border:0!important;border-radius:26px!important;box-shadow:none!important;object-fit:contain;filter:none}
+@media (max-width:1000px){.hb-pd__img .hb-pane-ph img{max-height:calc(clamp(340px,92vw,520px) * .86)}}

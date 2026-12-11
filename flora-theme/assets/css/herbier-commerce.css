@@ -284,3 +284,14 @@ html[lang^="ar"] .hb .yf-auth__title{font-family:var(--hb-sans)!important;font-w
 .hb-receipt__fig .hb-pane-ph img{object-fit:cover;border-radius:16px!important;filter:none}
 
 .hb-404__record td{overflow-wrap:anywhere;word-break:break-word}
+/* Phones: the greeting and recent orders come first; the account pages follow as a row of pills. */
+@media (max-width:760px){
+	.hb-commerce .yf-account{display:flex!important;flex-direction:column;gap:18px}
+	.hb-commerce .yf-account__content{order:1;min-width:0}
+	.hb-commerce .yf-account__nav{order:2;padding:6px!important;border-radius:999px!important;position:static!important}
+	.hb-commerce .yf-account__who{display:none}
+	.hb-commerce .woocommerce-MyAccount-navigation ul.yf-account__menu{display:flex!important;flex-wrap:nowrap;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+	.hb-commerce .woocommerce-MyAccount-navigation ul.yf-account__menu::-webkit-scrollbar{display:none}
+	.hb-commerce .woocommerce-MyAccount-navigation li{flex:none}
+	.hb-commerce .woocommerce-MyAccount-navigation li a{padding:9px 14px;white-space:nowrap;font-size:14px}
+}

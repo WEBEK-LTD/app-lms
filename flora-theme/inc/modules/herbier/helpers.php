@@ -501,7 +501,53 @@ add_action( 'load_textdomain', 'yf_hb_load_translations', 10, 2 );
  * @return array|null See yf_img_cutout().
  */
 function yf_hb_cutout( $att, $compute = false ) {
-	return function_exists( 'yf_img_cutout' ) ? yf_img_cutout( (int) $att, (bool) $compute ) : null;
+	return yf_hb_cut_ok( function_exists( 'yf_img_cutout' ) ? yf_img_cutout( (int) $att, (bool) $compute ) : null, (int) $att );
+}
+
+/**
+ * Main photographs whose product asks for the photograph, not the cut-out
+ * (the product's "Show the photograph" box: a cut that ate part of the
+ * subject, such as white paper on a white ground).
+ *
+ * @return int[] Attachment ids.
+ */
+function yf_hb_photo_only() {
+	static $ids = null;
+	if ( null === $ids ) {
+		global $wpdb;
+		$ids = array_map( 'intval', (array) $wpdb->get_col( "SELECT t.meta_value FROM {$wpdb->postmeta} t INNER JOIN {$wpdb->postmeta} f ON f.post_id = t.post_id AND f.meta_key = '_yf_hb_photo' AND f.meta_value = '1' WHERE t.meta_key = '_thumbnail_id'" ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	}
+	return $ids;
+}
+
+/**
+ * Whether a cut-out may stand on Herbier's light pages (the same rule as
+ * Majorelle's): one made from a black ground is used only while its rim is
+ * clean, since a fringed edge would show dark on sage; that picture keeps
+ * its own ground in a glass pane instead. White-ground rims are light and
+ * read as part of the cut-out. The `yf_hb_use_cutout` filter can refuse
+ * any other cut-out (return false) and the photograph is shown instead.
+ *
+ * @param array|null $cut Cut-out (see yf_img_cutout()).
+ * @param int        $att Attachment.
+ * @return array|null The cut-out, or null to show the photograph.
+ */
+function yf_hb_cut_ok( $cut, $att = 0 ) {
+	if ( ! $cut ) {
+		return null;
+	}
+	$ok = ! ( 'black' === $cut['kind'] && empty( $cut['own'] ) && (float) $cut['rim'] > (float) apply_filters( 'yf_hb_black_rim_max', 0.12 ) );
+	if ( $ok && $att && empty( $cut['own'] ) && in_array( (int) $att, yf_hb_photo_only(), true ) ) {
+		$ok = false;
+	}
+	/**
+	 * Filters whether Herbier shows a cut-out or the photograph on its ground.
+	 *
+	 * @param bool  $ok  Use the cut-out.
+	 * @param array $cut Cut-out.
+	 * @param int   $att Attachment.
+	 */
+	return apply_filters( 'yf_hb_use_cutout', $ok, $cut, (int) $att ) ? $cut : null;
 }
 
 /**
@@ -512,7 +558,8 @@ function yf_hb_cutout( $att, $compute = false ) {
  * @return array|null See yf_img_cutout().
  */
 function yf_hb_product_cutout( $product_id, $compute = false ) {
-	return function_exists( 'yf_img_product_cutout' ) ? yf_img_product_cutout( (int) $product_id, (bool) $compute ) : null;
+	$att = (int) get_post_thumbnail_id( (int) $product_id );
+	return $att ? yf_hb_cutout( $att, $compute ) : null;
 }
 
 /**

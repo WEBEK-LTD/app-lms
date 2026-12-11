@@ -220,6 +220,7 @@ function yf_hb_demo_step( $r, $step, $offset, $def, $mode ) {
 		case 'finish':
 			$res = yf_demo_finish( $mode );
 			yf_hb_number_products();
+			yf_hb_demo_photo_only();
 			delete_transient( 'yf_hb_strip' );
 			if ( function_exists( 'yf_mj_demo_finish' ) ) {
 				yf_mj_demo_finish();
@@ -375,6 +376,11 @@ function yf_hb_demo_pages( $offset, $limit ) {
 function yf_hb_demo_posts( $offset, $limit ) {
 	$notes = array();
 	$done  = 0;
+	// WordPress's untouched "Hello world!" goes to the trash with the import
+	// (Majorelle's own function; removing the demo brings it back).
+	if ( 0 === (int) $offset && function_exists( 'yf_mj_demo_hide_hello' ) ) {
+		yf_mj_demo_hide_hello();
+	}
 	foreach ( array_slice( yf_hb_demo_keys( 'posts' ), $offset, $limit ) as $key ) {
 		$c     = yf_hb_content_file( 'posts', $key );
 		$shape = yf_hb_demo_shape( $c, 'body' );
@@ -423,4 +429,22 @@ function yf_hb_demo_posts( $offset, $limit ) {
 		'done'  => $done,
 		'notes' => $notes,
 	);
+}
+
+/**
+ * Demo products whose cut-out takes part of the bouquet with the ground
+ * (white paper on a white ground) are shown as photographs on their own
+ * ground: their "Photograph, not cut-out" box is ticked, which the owner can
+ * untick. The rim score cannot tell these apart (white grounds all keep a
+ * light rim), so the list is the demo's own.
+ */
+function yf_hb_demo_photo_only() {
+	$slugs = (array) apply_filters( 'yf_hb_demo_photo_only', array( 'bouquet-of-25-red-roses' ) );
+	foreach ( $slugs as $slug ) {
+		$p = get_page_by_path( sanitize_title( $slug ), OBJECT, 'product' );
+		if ( $p && '' === (string) get_post_meta( $p->ID, '_yf_hb_photo', true ) ) {
+			update_post_meta( $p->ID, '_yf_hb_photo', '1' );
+		}
+	}
+	yf_hb_rows_bump();
 }

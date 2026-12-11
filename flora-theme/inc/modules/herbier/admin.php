@@ -226,3 +226,32 @@ function yf_hb_admin_spectrum_rebuild() {
 	exit;
 }
 add_action( 'admin_post_yf_hb_spectrum', 'yf_hb_admin_spectrum_rebuild' );
+
+/**
+ * Product › General: show the photograph on its own ground instead of the
+ * cut-out (for a cut that took part of the subject with the ground).
+ */
+function yf_hb_admin_photo_field() {
+	if ( ! function_exists( 'woocommerce_wp_checkbox' ) ) {
+		return;
+	}
+	woocommerce_wp_checkbox(
+		array(
+			'id'          => '_yf_hb_photo',
+			'label'       => __( 'Photograph, not cut-out', 'yalla-flora' ),
+			'description' => __( 'Show this product\'s photograph on its own ground in a glass pane instead of the cut-out (Herbier).', 'yalla-flora' ),
+		)
+	);
+}
+add_action( 'woocommerce_product_options_general_product_data', 'yf_hb_admin_photo_field', 40 );
+
+/**
+ * Saves the photograph choice.
+ *
+ * @param WC_Product $product Product being saved.
+ */
+function yf_hb_admin_photo_save( $product ) {
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- WooCommerce checked the product form's nonce.
+	$product->update_meta_data( '_yf_hb_photo', isset( $_POST['_yf_hb_photo'] ) ? '1' : '' );
+}
+add_action( 'woocommerce_admin_process_product_object', 'yf_hb_admin_photo_save' );
