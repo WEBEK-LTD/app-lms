@@ -402,3 +402,17 @@ Recorded while building Herbier; each one can be revisited.
     server, some FastCGI set-ups), so the Arabic and French receipt pages
     were 404 there. The i18n parser now maps `PATH_INFO` too and puts it back
     after parsing.
+- **Stage 3 review and stage 4/5 (phone pass and proof).**
+  - The Colour Bloom's lens never puts text on the product. On desktop, from 1200 px,
+    the product rises above its name (insets in px, not percentages of the wheel). From
+    761 to 1199 px and on phones, the lens is a clean window, the bar under the bloom
+    carries the name, and on phones the product rises out of the lens at about 150 px.
+  - The phone tab bar is solid glass. Panes stack number, picture, name and price. A
+    checkout step's pane takes the full width under its bud on phones. My Account on
+    phones shows the greeting first and its pages as pills.
+  - Cut-outs: Majorelle's black-rim rule, plus the product box "Photograph, not
+    cut-out" (`_yf_hb_photo`, filter `yf_hb_use_cutout`). The demo ticks it for the
+    bouquet of 25 red roses. WordPress's untouched sample post is trashed by
+    Herbier's demo with Majorelle's own function.
+  - Proof in `docs/GREENHOUSE-PROOF.md`: stills, side by sides, owner captures, clips
+    and checks.

@@ -452,3 +452,15 @@ html[lang^="ar"] .hb-prose h2,html[lang^="ar"] .hb-prose h3{font-family:var(--hb
 .hb-pd__img .hb-pane-ph{height:auto!important;max-height:100%;width:auto;max-width:100%;aspect-ratio:auto;padding:10px;border-radius:34px;align-self:center;display:flex}
 .hb-pd__img .hb-pane-ph img{width:auto!important;height:auto!important;max-width:100%;max-height:calc(clamp(420px,46vw,660px) * .86);border:0!important;border-radius:26px!important;box-shadow:none!important;object-fit:contain;filter:none}
 @media (max-width:1000px){.hb-pd__img .hb-pane-ph img{max-height:calc(clamp(340px,92vw,520px) * .86)}}
+/* Panes stack number, picture, name and price, so a long (or Arabic) name never sits on the picture. */
+.hb-pcard__a{justify-content:flex-start}
+.hb-pcard__top{position:relative;inset:auto;flex:none;margin:-2px 0 4px}
+.hb-pcard__img{position:relative;inset:auto;flex:1 1 0;min-height:0;margin:2px 0 8px}
+.hb-pcard__n,.hb-pcard__p{flex:none}
+/* Phones: a checkout step's pane takes the full width under its bud, so the card preview reads. */
+@media (max-width:760px){
+	.hb-commerce .yf-step__body{margin-inline-start:-50px;background:rgba(255,255,255,.82)!important}
+}
+.hb-pcard__p{padding-inline-end:46px}
+@media (max-width:760px){.hb-pcard__p{padding-inline-end:38px;font-size:12px}}
+.hb-pcard__img .hb-pane-ph{height:100%;width:auto;max-width:82%;aspect-ratio:1;align-self:center}
