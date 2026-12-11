@@ -607,7 +607,7 @@ export const PLAN_FEATURES: PlanFeatureDef[] = [
     id: "car_showroom",
     label: "Car showroom",
     description: "New and used cars for sale and cars for rent set in the dashboard; people ask about a car, book a test drive, offer their own car, and rent a car paying all of it or a deposit into your own account.",
-    enforced: "The hosted API's /showroom and /me/showroom endpoints, and the Cars, Rentals, Test drives, Cars offered and Inquiries pages.",
+    enforced: "The hosted API's /showroom and /me/showroom endpoints, and the showroom's dashboard pages: cars, rentals, test drives, cars people sell to it, and inquiries.",
   },
   // 237
   {
