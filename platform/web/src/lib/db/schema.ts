@@ -121,6 +121,9 @@ import type { AccountManagerCallStatus, PrimeAlertSetting, StaffHours } from "..
 // 126 Travel
 import type { TravelAlertData, TravelBookingData, TravelFlightData, TravelHotelData, TravelReviewData, TravelRoomData } from "../travel/rows";
 import type { TravelBookingStatus, TravelSettings } from "../data/types";
+// 260 The car showroom
+import type { ShowroomInquiryData, ShowroomRentalData, ShowroomSellData, ShowroomTestDriveData, ShowroomVehicleData } from "../showroom/rows";
+import type { ShowroomInquiryStatus, ShowroomListing, ShowroomRentalStatus, ShowroomSellStatus, ShowroomSettings, ShowroomTestDriveStatus, ShowroomVehicleStatus } from "../data/types";
 import {
   type AnyMySqlColumn,
   bigint,
@@ -5881,6 +5884,130 @@ export const travelAlerts = mysqlTable(
     updatedAt: time("updated_at").notNull(),
   },
   (t) => [index("travel_alerts_user_idx").on(t.appId, t.userId)],
+);
+
+// 260 The car showroom: one showroom's cars, rentals, test drives, cars offered to it and inquiries. Each row's own fields are in `data` (JSON); the columns are what is looked up.
+
+export const showroomSettings = mysqlTable("showroom_settings", {
+  appId: id("app_id")
+    .primaryKey()
+    .references(() => apps.id, { onDelete: "cascade" }),
+  settings: jsonText<ShowroomSettings>("settings").notNull(),
+  updatedAt: time("updated_at").notNull(),
+});
+
+export const showroomVehicles = mysqlTable(
+  "showroom_vehicles",
+  {
+    id: autoId("id").primaryKey(),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    listing: varchar("listing", { length: 8 }).notNull().$type<ShowroomListing>(),
+    status: varchar("status", { length: 12 }).notNull().$type<ShowroomVehicleStatus>(),
+    active: boolean("active").notNull(),
+    featured: boolean("featured").notNull().default(false),
+    position: int("position").notNull(),
+    sample: boolean("sample").notNull().default(false),
+    data: jsonText<ShowroomVehicleData>("data").notNull(),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+  },
+  (t) => [index("showroom_vehicles_app_idx").on(t.appId, t.position)],
+);
+
+export const showroomRentals = mysqlTable(
+  "showroom_rentals",
+  {
+    id: autoId("id").primaryKey(),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    vehicleId: bigint("vehicle_id", { mode: "number", unsigned: true }).notNull(),
+    userId: bigint("user_id", { mode: "number", unsigned: true }).references(() => hostedUsers.id, { onDelete: "set null" }),
+    reference: varchar("reference", { length: 16 }).notNull(),
+    status: varchar("status", { length: 20 }).notNull().$type<ShowroomRentalStatus>(),
+    pickupDate: varchar("pickup_date", { length: 10 }).notNull(),
+    returnDate: varchar("return_date", { length: 10 }).notNull(),
+    holdUntil: time("hold_until"),
+    sample: boolean("sample").notNull().default(false),
+    data: jsonText<ShowroomRentalData>("data").notNull(),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+  },
+  (t) => [
+    uniqueIndex("showroom_rentals_reference_idx").on(t.appId, t.reference),
+    index("showroom_rentals_vehicle_idx").on(t.appId, t.vehicleId, t.pickupDate),
+    index("showroom_rentals_user_idx").on(t.appId, t.userId, t.createdAt),
+  ],
+);
+
+export const showroomTestDrives = mysqlTable(
+  "showroom_test_drives",
+  {
+    id: autoId("id").primaryKey(),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    vehicleId: bigint("vehicle_id", { mode: "number", unsigned: true }).notNull(),
+    userId: bigint("user_id", { mode: "number", unsigned: true }).references(() => hostedUsers.id, { onDelete: "set null" }),
+    status: varchar("status", { length: 12 }).notNull().$type<ShowroomTestDriveStatus>(),
+    startsAt: time("starts_at").notNull(),
+    data: jsonText<ShowroomTestDriveData>("data").notNull(),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+  },
+  (t) => [index("showroom_test_drives_vehicle_idx").on(t.appId, t.vehicleId, t.startsAt), index("showroom_test_drives_user_idx").on(t.appId, t.userId, t.createdAt)],
+);
+
+export const showroomSellRequests = mysqlTable(
+  "showroom_sell_requests",
+  {
+    id: autoId("id").primaryKey(),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    userId: bigint("user_id", { mode: "number", unsigned: true }).references(() => hostedUsers.id, { onDelete: "set null" }),
+    status: varchar("status", { length: 12 }).notNull().$type<ShowroomSellStatus>(),
+    data: jsonText<ShowroomSellData>("data").notNull(),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+  },
+  (t) => [index("showroom_sell_requests_app_idx").on(t.appId, t.createdAt), index("showroom_sell_requests_user_idx").on(t.appId, t.userId)],
+);
+
+export const showroomInquiries = mysqlTable(
+  "showroom_inquiries",
+  {
+    id: autoId("id").primaryKey(),
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    vehicleId: bigint("vehicle_id", { mode: "number", unsigned: true }),
+    userId: bigint("user_id", { mode: "number", unsigned: true }).references(() => hostedUsers.id, { onDelete: "set null" }),
+    status: varchar("status", { length: 12 }).notNull().$type<ShowroomInquiryStatus>(),
+    data: jsonText<ShowroomInquiryData>("data").notNull(),
+    createdAt: time("created_at").notNull(),
+    updatedAt: time("updated_at").notNull(),
+  },
+  (t) => [index("showroom_inquiries_app_idx").on(t.appId, t.createdAt), index("showroom_inquiries_user_idx").on(t.appId, t.userId)],
+);
+
+export const showroomSaved = mysqlTable(
+  "showroom_saved",
+  {
+    appId: id("app_id")
+      .notNull()
+      .references(() => apps.id, { onDelete: "cascade" }),
+    userId: bigint("user_id", { mode: "number", unsigned: true })
+      .notNull()
+      .references(() => hostedUsers.id, { onDelete: "cascade" }),
+    vehicleId: bigint("vehicle_id", { mode: "number", unsigned: true })
+      .notNull()
+      .references(() => showroomVehicles.id, { onDelete: "cascade" }),
+    createdAt: time("created_at").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.appId, t.userId, t.vehicleId] })],
 );
 
 // 106 Studio Market: designers, their templates (snapshots of a Studio project's design), the team's reviews,

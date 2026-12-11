@@ -1185,6 +1185,18 @@ abstract class YallappApi {
     bool signedIn = false,
   });
 
+  /// 260 Car showroom apps: the hosted API's /showroom and /me/showroom
+  /// endpoints, as they answer (the car_showroom module's showroom_api.dart
+  /// types them). [signedIn] for the person's own (`/me/showroom`) and the
+  /// photos of a car to sell.
+  Future<dynamic> showroom(
+    String method,
+    String path, {
+    Map<String, dynamic>? query,
+    Object? body,
+    bool signedIn = false,
+  });
+
   /// 235 Community apps: the app's own community, the community engine
   /// with this app as its tenant (/api/app/{app_id}/community/v1, paths from
   /// `/community/v1`). It signs in with its own token ([bearer]), which the
@@ -3996,6 +4008,24 @@ class HttpYallappApi implements YallappApi {
 
   @override
   Future<dynamic> travel(
+    String method,
+    String path, {
+    Map<String, dynamic>? query,
+    Object? body,
+    bool signedIn = false,
+  }) => _send(
+    method,
+    path,
+    signedIn ? _required : _optional,
+    (data) => data,
+    body: body,
+    query: query,
+  );
+
+  // 260 Car showroom.
+
+  @override
+  Future<dynamic> showroom(
     String method,
     String path, {
     Map<String, dynamic>? query,

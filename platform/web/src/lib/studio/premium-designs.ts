@@ -110,13 +110,13 @@ export const MONO_FONT = "JetBrains Mono";
 
 // ——— Each kind's photos, words, links and live card ———
 
-export type Pack = "Ac" | "In" | "St" | "Re" | "Bo" | "Cl" | "Fi" | "Se" | "Es" | "Ne" | "Ev" | "Ch" | "De" | "Fo" | "Ma" | "Ri" | "Ta" | "Sc" | "Tr" | "Ge";
+export type Pack = "Ac" | "In" | "St" | "Re" | "Bo" | "Cl" | "Fi" | "Se" | "Es" | "Ne" | "Ev" | "Ch" | "De" | "Fo" | "Ma" | "Ri" | "Ta" | "Sc" | "Tr" | "Cs" | "Ge";
 export type Field = "Kicker" | "Headline" | "Line" | "Cta" | "S1" | "S2" | "S3" | "S4" | "List" | "Ticker";
 type Live = "learning" | "school" | "food_order" | "market_order" | "shipment" | "ride" | "recent";
 
 interface KindPack {
   pack: Pack;
-  /** The cover, then a photo for each of the four stories and tiles: the platform's own, CC0 or public domain (public/stories, demo-photos, demo-screens, travel-photos; 247.8 clinic-photos, fitness-photos, rides-photos). */
+  /** The cover, then a photo for each of the four stories and tiles: the platform's own, CC0 or public domain (public/stories, demo-photos, demo-screens, travel-photos; 247.8 clinic-photos, fitness-photos, rides-photos; 260 B showroom-photos). */
   photos: readonly [string, string, string, string, string];
   /** 243 More of the kind's photos (CC0 or public domain), so each design opens on its own cover: a design takes five of `photos` and these, from its own place in the list. */
   more?: readonly string[];
@@ -154,6 +154,8 @@ const PACKS: Record<Pack, KindPack> = {
   Ta: { pack: "Ta", photos: [`${S}/rides/rides-backseat.jpg`, `${S}/rides/rides-driver.jpg`, `${S}/rides/rides-night-city.jpg`, `${S}/rides/rides-waiting.jpg`, "/travel-photos/city.jpg"], more: ["/travel-photos/skyline.jpg", "/rides-photos/yellow-cab.jpg"], main: ["ride"], opens: ["ride", "my_rides", "ride", "messages"], icons: ["local_taxi", "route", "location_on", "help"], from: { S1: "Ri", S2: "Ri", S3: "Ri", S4: "Ri", List: "Ri" }, steps: ["pdRiStep1", "pdRiStep2", "pdRiStep3"], live: "ride" },
   Sc: { pack: "Sc", photos: ["/demo-screens/nakhla-school.jpg", `${S}/school/school-teacher.jpg`, `${S}/school/school-graduation-1.jpg`, `${S}/academy/academy-graduation.jpg`, "/demo-screens/rawaq-library.jpg"], more: ["/stories/kids/kids-school.jpg", `${S}/academy/academy-live.jpg`], main: ["school"], opens: ["school", "school", "school", "school"], icons: ["newspaper", "schedule", "task_alt", "photo_library"], live: "school" },
   Tr: { pack: "Tr", photos: ["/demo-screens/safra-caldera.jpg", "/travel-photos/oia.jpg", "/travel-photos/beach.jpg", "/travel-photos/suite.jpg", "/travel-photos/skyline.jpg"], more: ["/travel-photos/room.jpg", "/travel-photos/city.jpg"], main: ["stays", "explore"], opens: ["stays", "flights", "trips", "saved"], icons: ["bed", "flight", "luggage", "bookmark"] },
+  // 260 B A car showroom: its cars on the platform's CC0 photos (public/showroom-photos), the cars, the cars for rent, selling your car and the saved cars.
+  Cs: { pack: "Cs", photos: ["/showroom-photos/porsche-rain.jpg", "/showroom-photos/mercedes-silhouette.jpg", "/showroom-photos/audi-allroad.jpg", "/showroom-photos/defender.jpg", "/showroom-photos/bmw-m4.jpg"], more: ["/showroom-photos/camaro.jpg", "/showroom-photos/porsche-964.jpg", "/showroom-photos/showroom-hall.jpg"], main: ["showroom_cars"], opens: ["showroom_cars", "showroom_rent", "showroom_sell", "showroom_saved"], icons: ["directions_car", "key", "sell", "favorite"] },
   Ge: { pack: "Ge", photos: ["/travel-photos/city.jpg", `${S}/multi-vendor/zad-cafe.jpg`, "/travel-photos/skyline.jpg", "/travel-photos/beach.jpg", "/travel-photos/oia.jpg"], main: [], opens: [null, null, null, null], icons: ["info", "category", "photo_library", "call"] },
 };
 
@@ -216,6 +218,8 @@ export function packOf(kind: ProjectKind | null): KindPack {
       return PACKS.Sc;
     case "travel":
       return PACKS.Tr;
+    case "car_showroom":
+      return PACKS.Cs;
     default:
       return PACKS.Ge;
   }

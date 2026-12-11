@@ -221,6 +221,12 @@ const REMOVERS: Record<SampleList, (deps: RemoveDeps, app: App) => Promise<Remov
     }
     return { removed, assets: [] };
   },
+  // 260 B A sample car goes with its photos (its rentals, test drives and inquiries keep their own copy).
+  async showroom_cars({ store }, app) {
+    const samples = (await store.listShowroomVehicles(app.id)).filter((v) => v.sample);
+    for (const v of samples) await store.deleteShowroomVehicle(app.id, v.id);
+    return { removed: samples.length, assets: samples.flatMap((v) => v.photos) };
+  },
 };
 
 /** The removed entries' files that nothing of the account names any more (its apps' rows and pages, deleted apps' too). */

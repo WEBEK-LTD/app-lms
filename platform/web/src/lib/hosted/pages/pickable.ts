@@ -285,6 +285,10 @@ async function pickableOwn(
     if (engine.source === "hotels") {
       out.items.hotels = (await deps.store.listTravelHotels(app.id)).filter((h) => h.active).map((h) => ({ id: String(h.id), title: h.name }));
     }
+    // 260 A car showroom's cars shown in the app.
+    if (engine.source === "showroom_cars") {
+      out.items.showroom_cars = (await deps.store.listShowroomVehicles(app.id)).filter((v) => v.active).map((v) => ({ id: String(v.id), title: `${v.make} ${v.model}`.trim() }));
+    }
     // 105.4 A school's news to the whole school.
     if (engine.source === "school_news") {
       out.items.school_news = (await deps.store.listSchoolAnnouncements(app.id)).filter((a) => a.audience === "school").slice(0, 200).map((a) => ({ id: String(a.id), title: a.title }));

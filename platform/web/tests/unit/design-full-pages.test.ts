@@ -39,6 +39,8 @@ const OWN_PAGES: Record<string, string[]> = {
   travel: ["packages"],
   // 235 A community's own screens do the rest.
   community: [],
+  // 260 B Selling your car to the showroom.
+  car_showroom: ["sell"],
 };
 
 const words = (html: string) => html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;

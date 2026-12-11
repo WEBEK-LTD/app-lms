@@ -2076,6 +2076,12 @@ test environment:
 
 ## Known gaps
 
+- 260 The car showroom (Studio) is built (the platform, the dashboard, the
+  hosted API, the app's screens, Studio's sections and the Diwan, Mizan and
+  Layan templates) but its app type stays off (`app_type:car_showroom`)
+  until its marketing page (real screenshots) is made; a showroom's online
+  security deposit and its refunds are given back by the showroom from its
+  own payment account.
 - 259 Reviewer sign-in reaches the apps with app release 19
   (`CLIENT_APP_RELEASE` 19, a few apps an hour); until an app's new build
   is out, the review notes' number and code still work. Apple's notes are written at upload, so turning it on after a

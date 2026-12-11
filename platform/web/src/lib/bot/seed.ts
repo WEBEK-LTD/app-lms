@@ -270,6 +270,19 @@ const SEED: Record<string, Words> = {
     "ar-sd": "مجتمع|منتدى|قروب|أعضاء",
   },
 
+  // 260
+  "kind.car_showroom": {
+    en: "car showroom|car dealer|car dealership|used cars|new cars|car sales|car rental|rent a car|auto gallery|test drive",
+    tr: "oto galeri|otomobil galerisi|araba galerisi|ikinci el araba|sıfır araba|araç satışı|araç kiralama|araba kiralama|rent a car|test sürüşü",
+    ar: "معرض سيارات|وكالة سيارات|سيارات مستعملة|سيارات جديدة|بيع سيارات|تأجير سيارات|إيجار سيارات|تجربة قيادة",
+    "ar-eg": "معرض عربيات|عربيات مستعملة|بيع عربيات|إيجار عربيات|تأجير عربيات",
+    "ar-gulf": "معرض سيارات|سيارات مستعملة|تأجير سيارات|بيع سيارات",
+    "ar-lev": "معرض سيارات|سيارات مستعملة|تأجير سيارات|بيع سيارات",
+    "ar-iq": "معرض سيارات|سيارات مستعملة|تأجير سيارات|علوة سيارات",
+    "ar-maghreb": "معرض الطوموبيلات|طوموبيلات مستعملة|كراء السيارات|بيع السيارات",
+    "ar-sd": "معرض عربات|عربات مستعملة|إيجار عربات|بيع عربات",
+  },
+
   // ——— Features ———
   "feature.chat": {
     en: "chat|live chat|messages|messaging|talk to customers|chat with customers|support chat|inbox",

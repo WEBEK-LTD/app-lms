@@ -13971,4 +13971,1081 @@ class OverlayLocalizations extends AppLocalizations {
   @override
   String get signInAsReviewer =>
       overlay.text('signInAsReviewer') ?? base.signInAsReviewer;
+
+  @override
+  String get showroomTabCars =>
+      overlay.text('showroomTabCars') ?? base.showroomTabCars;
+
+  @override
+  String get showroomTabRent =>
+      overlay.text('showroomTabRent') ?? base.showroomTabRent;
+
+  @override
+  String get showroomTabBookings =>
+      overlay.text('showroomTabBookings') ?? base.showroomTabBookings;
+
+  @override
+  String get showroomRentTitle =>
+      overlay.text('showroomRentTitle') ?? base.showroomRentTitle;
+
+  @override
+  String get showroomSellYourCar =>
+      overlay.text('showroomSellYourCar') ?? base.showroomSellYourCar;
+
+  @override
+  String get showroomSearchHint =>
+      overlay.text('showroomSearchHint') ?? base.showroomSearchHint;
+
+  @override
+  String get showroomLoadingCars =>
+      overlay.text('showroomLoadingCars') ?? base.showroomLoadingCars;
+
+  @override
+  String get showroomNoCarsTitle =>
+      overlay.text('showroomNoCarsTitle') ?? base.showroomNoCarsTitle;
+
+  @override
+  String get showroomNoCarsMessage =>
+      overlay.text('showroomNoCarsMessage') ?? base.showroomNoCarsMessage;
+
+  @override
+  String get showroomMake => overlay.text('showroomMake') ?? base.showroomMake;
+
+  @override
+  String get showroomModel =>
+      overlay.text('showroomModel') ?? base.showroomModel;
+
+  @override
+  String get showroomBody => overlay.text('showroomBody') ?? base.showroomBody;
+
+  @override
+  String get showroomFuel => overlay.text('showroomFuel') ?? base.showroomFuel;
+
+  @override
+  String get showroomTransmission =>
+      overlay.text('showroomTransmission') ?? base.showroomTransmission;
+
+  @override
+  String get showroomYear => overlay.text('showroomYear') ?? base.showroomYear;
+
+  @override
+  String get showroomDailyRange =>
+      overlay.text('showroomDailyRange') ?? base.showroomDailyRange;
+
+  @override
+  String get showroomMileageUpTo =>
+      overlay.text('showroomMileageUpTo') ?? base.showroomMileageUpTo;
+
+  @override
+  String get showroomKmUnit =>
+      overlay.text('showroomKmUnit') ?? base.showroomKmUnit;
+
+  @override
+  String get showroomSortYear =>
+      overlay.text('showroomSortYear') ?? base.showroomSortYear;
+
+  @override
+  String get showroomSortMileage =>
+      overlay.text('showroomSortMileage') ?? base.showroomSortMileage;
+
+  @override
+  String get showroomBodySedan =>
+      overlay.text('showroomBodySedan') ?? base.showroomBodySedan;
+
+  @override
+  String get showroomBodySuv =>
+      overlay.text('showroomBodySuv') ?? base.showroomBodySuv;
+
+  @override
+  String get showroomBodyHatchback =>
+      overlay.text('showroomBodyHatchback') ?? base.showroomBodyHatchback;
+
+  @override
+  String get showroomBodyCoupe =>
+      overlay.text('showroomBodyCoupe') ?? base.showroomBodyCoupe;
+
+  @override
+  String get showroomBodyConvertible =>
+      overlay.text('showroomBodyConvertible') ?? base.showroomBodyConvertible;
+
+  @override
+  String get showroomBodyPickup =>
+      overlay.text('showroomBodyPickup') ?? base.showroomBodyPickup;
+
+  @override
+  String get showroomBodyVan =>
+      overlay.text('showroomBodyVan') ?? base.showroomBodyVan;
+
+  @override
+  String get showroomBodyWagon =>
+      overlay.text('showroomBodyWagon') ?? base.showroomBodyWagon;
+
+  @override
+  String get showroomBodyMinivan =>
+      overlay.text('showroomBodyMinivan') ?? base.showroomBodyMinivan;
+
+  @override
+  String get showroomBodySports =>
+      overlay.text('showroomBodySports') ?? base.showroomBodySports;
+
+  @override
+  String get showroomBodyClassic =>
+      overlay.text('showroomBodyClassic') ?? base.showroomBodyClassic;
+
+  @override
+  String get showroomFuelPetrol =>
+      overlay.text('showroomFuelPetrol') ?? base.showroomFuelPetrol;
+
+  @override
+  String get showroomFuelDiesel =>
+      overlay.text('showroomFuelDiesel') ?? base.showroomFuelDiesel;
+
+  @override
+  String get showroomFuelHybrid =>
+      overlay.text('showroomFuelHybrid') ?? base.showroomFuelHybrid;
+
+  @override
+  String get showroomFuelPluginHybrid =>
+      overlay.text('showroomFuelPluginHybrid') ?? base.showroomFuelPluginHybrid;
+
+  @override
+  String get showroomFuelElectric =>
+      overlay.text('showroomFuelElectric') ?? base.showroomFuelElectric;
+
+  @override
+  String get showroomFuelLpg =>
+      overlay.text('showroomFuelLpg') ?? base.showroomFuelLpg;
+
+  @override
+  String get showroomAutomatic =>
+      overlay.text('showroomAutomatic') ?? base.showroomAutomatic;
+
+  @override
+  String get showroomManual =>
+      overlay.text('showroomManual') ?? base.showroomManual;
+
+  @override
+  String get showroomDriveFwd =>
+      overlay.text('showroomDriveFwd') ?? base.showroomDriveFwd;
+
+  @override
+  String get showroomDriveRwd =>
+      overlay.text('showroomDriveRwd') ?? base.showroomDriveRwd;
+
+  @override
+  String get showroomDriveAwd =>
+      overlay.text('showroomDriveAwd') ?? base.showroomDriveAwd;
+
+  @override
+  String get showroomForRent =>
+      overlay.text('showroomForRent') ?? base.showroomForRent;
+
+  @override
+  String get showroomUsed => overlay.text('showroomUsed') ?? base.showroomUsed;
+
+  @override
+  String get showroomNew => overlay.text('showroomNew') ?? base.showroomNew;
+
+  @override
+  String get showroomReserved =>
+      overlay.text('showroomReserved') ?? base.showroomReserved;
+
+  @override
+  String get showroomSold => overlay.text('showroomSold') ?? base.showroomSold;
+
+  @override
+  String get showroomRented =>
+      overlay.text('showroomRented') ?? base.showroomRented;
+
+  @override
+  String showroomKm(String number) =>
+      overlay.format('showroomKm', {'number': number}) ??
+      base.showroomKm(number);
+
+  @override
+  String get showroomPriceOnRequest =>
+      overlay.text('showroomPriceOnRequest') ?? base.showroomPriceOnRequest;
+
+  @override
+  String showroomPerDay(String price) =>
+      overlay.format('showroomPerDay', {'price': price}) ??
+      base.showroomPerDay(price);
+
+  @override
+  String showroomPerWeek(String price) =>
+      overlay.format('showroomPerWeek', {'price': price}) ??
+      base.showroomPerWeek(price);
+
+  @override
+  String get showroomNegotiable =>
+      overlay.text('showroomNegotiable') ?? base.showroomNegotiable;
+
+  @override
+  String get showroomFeatured =>
+      overlay.text('showroomFeatured') ?? base.showroomFeatured;
+
+  @override
+  String get showroomSave => overlay.text('showroomSave') ?? base.showroomSave;
+
+  @override
+  String get showroomUnsave =>
+      overlay.text('showroomUnsave') ?? base.showroomUnsave;
+
+  @override
+  String get showroomLoadingCar =>
+      overlay.text('showroomLoadingCar') ?? base.showroomLoadingCar;
+
+  @override
+  String showroomStockNumber(String reference) =>
+      overlay.format('showroomStockNumber', {'reference': reference}) ??
+      base.showroomStockNumber(reference);
+
+  @override
+  String get showroomSpecs =>
+      overlay.text('showroomSpecs') ?? base.showroomSpecs;
+
+  @override
+  String get showroomMileage =>
+      overlay.text('showroomMileage') ?? base.showroomMileage;
+
+  @override
+  String get showroomDrive =>
+      overlay.text('showroomDrive') ?? base.showroomDrive;
+
+  @override
+  String get showroomEngine =>
+      overlay.text('showroomEngine') ?? base.showroomEngine;
+
+  @override
+  String get showroomPower =>
+      overlay.text('showroomPower') ?? base.showroomPower;
+
+  @override
+  String showroomHorsepower(int power) =>
+      overlay.format('showroomHorsepower', {'power': power}) ??
+      base.showroomHorsepower(power);
+
+  @override
+  String get showroomSeats =>
+      overlay.text('showroomSeats') ?? base.showroomSeats;
+
+  @override
+  String get showroomDoors =>
+      overlay.text('showroomDoors') ?? base.showroomDoors;
+
+  @override
+  String get showroomColour =>
+      overlay.text('showroomColour') ?? base.showroomColour;
+
+  @override
+  String get showroomWarranty =>
+      overlay.text('showroomWarranty') ?? base.showroomWarranty;
+
+  @override
+  String showroomMonths(int count) =>
+      overlay.format('showroomMonths', {'count': count}) ??
+      base.showroomMonths(count);
+
+  @override
+  String get showroomFeatures =>
+      overlay.text('showroomFeatures') ?? base.showroomFeatures;
+
+  @override
+  String get showroomInspection =>
+      overlay.text('showroomInspection') ?? base.showroomInspection;
+
+  @override
+  String showroomScore(int score) =>
+      overlay.format('showroomScore', {'score': score}) ??
+      base.showroomScore(score);
+
+  @override
+  String showroomInspectedOn(String date) =>
+      overlay.format('showroomInspectedOn', {'date': date}) ??
+      base.showroomInspectedOn(date);
+
+  @override
+  String get showroomSimilar =>
+      overlay.text('showroomSimilar') ?? base.showroomSimilar;
+
+  @override
+  String get showroomRentByCall =>
+      overlay.text('showroomRentByCall') ?? base.showroomRentByCall;
+
+  @override
+  String get showroomRentThis =>
+      overlay.text('showroomRentThis') ?? base.showroomRentThis;
+
+  @override
+  String get showroomBookTestDrive =>
+      overlay.text('showroomBookTestDrive') ?? base.showroomBookTestDrive;
+
+  @override
+  String get showroomAsk => overlay.text('showroomAsk') ?? base.showroomAsk;
+
+  @override
+  String get showroomFinanceTitle =>
+      overlay.text('showroomFinanceTitle') ?? base.showroomFinanceTitle;
+
+  @override
+  String showroomPerMonth(String price) =>
+      overlay.format('showroomPerMonth', {'price': price}) ??
+      base.showroomPerMonth(price);
+
+  @override
+  String showroomFinanceLine(String down, String percent, String rate) =>
+      overlay.format('showroomFinanceLine', {
+        'down': down,
+        'percent': percent,
+        'rate': rate,
+      }) ??
+      base.showroomFinanceLine(down, percent, rate);
+
+  @override
+  String get showroomFinanceNote =>
+      overlay.text('showroomFinanceNote') ?? base.showroomFinanceNote;
+
+  @override
+  String get showroomVisit =>
+      overlay.text('showroomVisit') ?? base.showroomVisit;
+
+  @override
+  String showroomHours(String opens, String closes) =>
+      overlay.format('showroomHours', {'opens': opens, 'closes': closes}) ??
+      base.showroomHours(opens, closes);
+
+  @override
+  String showroomClosedOn(String days) =>
+      overlay.format('showroomClosedOn', {'days': days}) ??
+      base.showroomClosedOn(days);
+
+  @override
+  String get showroomAskTitle =>
+      overlay.text('showroomAskTitle') ?? base.showroomAskTitle;
+
+  @override
+  String get showroomKindQuestion =>
+      overlay.text('showroomKindQuestion') ?? base.showroomKindQuestion;
+
+  @override
+  String get showroomKindQuote =>
+      overlay.text('showroomKindQuote') ?? base.showroomKindQuote;
+
+  @override
+  String get showroomKindCallBack =>
+      overlay.text('showroomKindCallBack') ?? base.showroomKindCallBack;
+
+  @override
+  String showroomInquiryTemplate(String car) =>
+      overlay.format('showroomInquiryTemplate', {'car': car}) ??
+      base.showroomInquiryTemplate(car);
+
+  @override
+  String get showroomWriteQuestion =>
+      overlay.text('showroomWriteQuestion') ?? base.showroomWriteQuestion;
+
+  @override
+  String get showroomInquirySent =>
+      overlay.text('showroomInquirySent') ?? base.showroomInquirySent;
+
+  @override
+  String get showroomYourPhone =>
+      overlay.text('showroomYourPhone') ?? base.showroomYourPhone;
+
+  @override
+  String get showroomPhoneHelp =>
+      overlay.text('showroomPhoneHelp') ?? base.showroomPhoneHelp;
+
+  @override
+  String get showroomYourDetails =>
+      overlay.text('showroomYourDetails') ?? base.showroomYourDetails;
+
+  @override
+  String get showroomNoteHint =>
+      overlay.text('showroomNoteHint') ?? base.showroomNoteHint;
+
+  @override
+  String get showroomRentOff =>
+      overlay.text('showroomRentOff') ?? base.showroomRentOff;
+
+  @override
+  String get showroomRentOffMessage =>
+      overlay.text('showroomRentOffMessage') ?? base.showroomRentOffMessage;
+
+  @override
+  String get showroomNotBookable =>
+      overlay.text('showroomNotBookable') ?? base.showroomNotBookable;
+
+  @override
+  String get showroomNotBookableMessage =>
+      overlay.text('showroomNotBookableMessage') ??
+      base.showroomNotBookableMessage;
+
+  @override
+  String get showroomLoadingDays =>
+      overlay.text('showroomLoadingDays') ?? base.showroomLoadingDays;
+
+  @override
+  String get showroomChooseDays =>
+      overlay.text('showroomChooseDays') ?? base.showroomChooseDays;
+
+  @override
+  String get showroomTapPickup =>
+      overlay.text('showroomTapPickup') ?? base.showroomTapPickup;
+
+  @override
+  String get showroomTapReturn =>
+      overlay.text('showroomTapReturn') ?? base.showroomTapReturn;
+
+  @override
+  String get showroomClosedThatDay =>
+      overlay.text('showroomClosedThatDay') ?? base.showroomClosedThatDay;
+
+  @override
+  String get showroomDaysTaken =>
+      overlay.text('showroomDaysTaken') ?? base.showroomDaysTaken;
+
+  @override
+  String showroomDaysRule(int min, int max) =>
+      overlay.format('showroomDaysRule', {'min': min, 'max': max}) ??
+      base.showroomDaysRule(min, max);
+
+  @override
+  String get showroomPickupDay =>
+      overlay.text('showroomPickupDay') ?? base.showroomPickupDay;
+
+  @override
+  String get showroomReturnDay =>
+      overlay.text('showroomReturnDay') ?? base.showroomReturnDay;
+
+  @override
+  String get showroomTaken =>
+      overlay.text('showroomTaken') ?? base.showroomTaken;
+
+  @override
+  String get showroomClosed =>
+      overlay.text('showroomClosed') ?? base.showroomClosed;
+
+  @override
+  String get showroomEarlierMonth =>
+      overlay.text('showroomEarlierMonth') ?? base.showroomEarlierMonth;
+
+  @override
+  String get showroomLaterMonth =>
+      overlay.text('showroomLaterMonth') ?? base.showroomLaterMonth;
+
+  @override
+  String showroomDaysCount(int count) =>
+      overlay.format('showroomDaysCount', {'count': count}) ??
+      base.showroomDaysCount(count);
+
+  @override
+  String get showroomPickupTime =>
+      overlay.text('showroomPickupTime') ?? base.showroomPickupTime;
+
+  @override
+  String get showroomDeliveryTime =>
+      overlay.text('showroomDeliveryTime') ?? base.showroomDeliveryTime;
+
+  @override
+  String get showroomNoTimesToday =>
+      overlay.text('showroomNoTimesToday') ?? base.showroomNoTimesToday;
+
+  @override
+  String get showroomExtras =>
+      overlay.text('showroomExtras') ?? base.showroomExtras;
+
+  @override
+  String get showroomInsurance =>
+      overlay.text('showroomInsurance') ?? base.showroomInsurance;
+
+  @override
+  String get showroomDelivery =>
+      overlay.text('showroomDelivery') ?? base.showroomDelivery;
+
+  @override
+  String get showroomFree => overlay.text('showroomFree') ?? base.showroomFree;
+
+  @override
+  String get showroomDeliveryAddress =>
+      overlay.text('showroomDeliveryAddress') ?? base.showroomDeliveryAddress;
+
+  @override
+  String get showroomWriteAddress =>
+      overlay.text('showroomWriteAddress') ?? base.showroomWriteAddress;
+
+  @override
+  String showroomRentAndPay(String amount) =>
+      overlay.format('showroomRentAndPay', {'amount': amount}) ??
+      base.showroomRentAndPay(amount);
+
+  @override
+  String get showroomRentNow =>
+      overlay.text('showroomRentNow') ?? base.showroomRentNow;
+
+  @override
+  String get showroomRentalBooked =>
+      overlay.text('showroomRentalBooked') ?? base.showroomRentalBooked;
+
+  @override
+  String get showroomPaidMessage =>
+      overlay.text('showroomPaidMessage') ?? base.showroomPaidMessage;
+
+  @override
+  String get showroomNotPaidMessage =>
+      overlay.text('showroomNotPaidMessage') ?? base.showroomNotPaidMessage;
+
+  @override
+  String get showroomPriceTitle =>
+      overlay.text('showroomPriceTitle') ?? base.showroomPriceTitle;
+
+  @override
+  String get showroomRentLabel =>
+      overlay.text('showroomRentLabel') ?? base.showroomRentLabel;
+
+  @override
+  String get showroomTotal =>
+      overlay.text('showroomTotal') ?? base.showroomTotal;
+
+  @override
+  String get showroomPayInApp =>
+      overlay.text('showroomPayInApp') ?? base.showroomPayInApp;
+
+  @override
+  String get showroomDepositNow =>
+      overlay.text('showroomDepositNow') ?? base.showroomDepositNow;
+
+  @override
+  String get showroomAtPickup =>
+      overlay.text('showroomAtPickup') ?? base.showroomAtPickup;
+
+  @override
+  String get showroomSecurityDeposit =>
+      overlay.text('showroomSecurityDeposit') ?? base.showroomSecurityDeposit;
+
+  @override
+  String showroomSecurityOnline(int count) =>
+      overlay.format('showroomSecurityOnline', {'count': count}) ??
+      base.showroomSecurityOnline(count);
+
+  @override
+  String showroomSecurityAtShowroom(int count) =>
+      overlay.format('showroomSecurityAtShowroom', {'count': count}) ??
+      base.showroomSecurityAtShowroom(count);
+
+  @override
+  String get showroomDueNow =>
+      overlay.text('showroomDueNow') ?? base.showroomDueNow;
+
+  @override
+  String showroomCancelHours(int count) =>
+      overlay.format('showroomCancelHours', {'count': count}) ??
+      base.showroomCancelHours(count);
+
+  @override
+  String get showroomRentalTerms =>
+      overlay.text('showroomRentalTerms') ?? base.showroomRentalTerms;
+
+  @override
+  String get showroomRentalTitle =>
+      overlay.text('showroomRentalTitle') ?? base.showroomRentalTitle;
+
+  @override
+  String get showroomLoadingRental =>
+      overlay.text('showroomLoadingRental') ?? base.showroomLoadingRental;
+
+  @override
+  String showroomReference(String reference) =>
+      overlay.format('showroomReference', {'reference': reference}) ??
+      base.showroomReference(reference);
+
+  @override
+  String showroomPayBy(String time) =>
+      overlay.format('showroomPayBy', {'time': time}) ??
+      base.showroomPayBy(time);
+
+  @override
+  String showroomPayAmount(String amount) =>
+      overlay.format('showroomPayAmount', {'amount': amount}) ??
+      base.showroomPayAmount(amount);
+
+  @override
+  String get showroomCancelRental =>
+      overlay.text('showroomCancelRental') ?? base.showroomCancelRental;
+
+  @override
+  String get showroomCancelRentalTitle =>
+      overlay.text('showroomCancelRentalTitle') ??
+      base.showroomCancelRentalTitle;
+
+  @override
+  String get showroomCancelRentalMessage =>
+      overlay.text('showroomCancelRentalMessage') ??
+      base.showroomCancelRentalMessage;
+
+  @override
+  String get showroomCancelPaidMessage =>
+      overlay.text('showroomCancelPaidMessage') ??
+      base.showroomCancelPaidMessage;
+
+  @override
+  String get showroomRentalCancelled =>
+      overlay.text('showroomRentalCancelled') ?? base.showroomRentalCancelled;
+
+  @override
+  String get showroomCancelledByYou =>
+      overlay.text('showroomCancelledByYou') ?? base.showroomCancelledByYou;
+
+  @override
+  String get showroomCancelledUnpaid =>
+      overlay.text('showroomCancelledUnpaid') ?? base.showroomCancelledUnpaid;
+
+  @override
+  String get showroomCancelledByShowroom =>
+      overlay.text('showroomCancelledByShowroom') ??
+      base.showroomCancelledByShowroom;
+
+  @override
+  String get showroomYourDays =>
+      overlay.text('showroomYourDays') ?? base.showroomYourDays;
+
+  @override
+  String get showroomBroughtOn =>
+      overlay.text('showroomBroughtOn') ?? base.showroomBroughtOn;
+
+  @override
+  String get showroomBroughtTo =>
+      overlay.text('showroomBroughtTo') ?? base.showroomBroughtTo;
+
+  @override
+  String showroomDayAt(String day, String time) =>
+      overlay.format('showroomDayAt', {'day': day, 'time': time}) ??
+      base.showroomDayAt(day, time);
+
+  @override
+  String get showroomIncluded =>
+      overlay.text('showroomIncluded') ?? base.showroomIncluded;
+
+  @override
+  String get showroomPayment =>
+      overlay.text('showroomPayment') ?? base.showroomPayment;
+
+  @override
+  String get showroomState =>
+      overlay.text('showroomState') ?? base.showroomState;
+
+  @override
+  String get showroomRefund =>
+      overlay.text('showroomRefund') ?? base.showroomRefund;
+
+  @override
+  String get showroomWhereToPickUp =>
+      overlay.text('showroomWhereToPickUp') ?? base.showroomWhereToPickUp;
+
+  @override
+  String get showroomBringLicence =>
+      overlay.text('showroomBringLicence') ?? base.showroomBringLicence;
+
+  @override
+  String get showroomAwaitingPayment =>
+      overlay.text('showroomAwaitingPayment') ?? base.showroomAwaitingPayment;
+
+  @override
+  String get showroomConfirmed =>
+      overlay.text('showroomConfirmed') ?? base.showroomConfirmed;
+
+  @override
+  String get showroomPickedUp =>
+      overlay.text('showroomPickedUp') ?? base.showroomPickedUp;
+
+  @override
+  String get showroomReturned =>
+      overlay.text('showroomReturned') ?? base.showroomReturned;
+
+  @override
+  String get showroomCancelled =>
+      overlay.text('showroomCancelled') ?? base.showroomCancelled;
+
+  @override
+  String get showroomUnpaid =>
+      overlay.text('showroomUnpaid') ?? base.showroomUnpaid;
+
+  @override
+  String get showroomDepositPaid =>
+      overlay.text('showroomDepositPaid') ?? base.showroomDepositPaid;
+
+  @override
+  String get showroomPaid => overlay.text('showroomPaid') ?? base.showroomPaid;
+
+  @override
+  String get showroomRefundDue =>
+      overlay.text('showroomRefundDue') ?? base.showroomRefundDue;
+
+  @override
+  String get showroomRefunded =>
+      overlay.text('showroomRefunded') ?? base.showroomRefunded;
+
+  @override
+  String get showroomSecurityDue =>
+      overlay.text('showroomSecurityDue') ?? base.showroomSecurityDue;
+
+  @override
+  String get showroomSecurityHeld =>
+      overlay.text('showroomSecurityHeld') ?? base.showroomSecurityHeld;
+
+  @override
+  String get showroomSecurityReturnDue =>
+      overlay.text('showroomSecurityReturnDue') ??
+      base.showroomSecurityReturnDue;
+
+  @override
+  String get showroomSecurityReturned =>
+      overlay.text('showroomSecurityReturned') ?? base.showroomSecurityReturned;
+
+  @override
+  String get showroomTestDrivesOff =>
+      overlay.text('showroomTestDrivesOff') ?? base.showroomTestDrivesOff;
+
+  @override
+  String showroomTestDriveIntro(int minutes) =>
+      overlay.format('showroomTestDriveIntro', {'minutes': minutes}) ??
+      base.showroomTestDriveIntro(minutes);
+
+  @override
+  String get showroomChooseDay =>
+      overlay.text('showroomChooseDay') ?? base.showroomChooseDay;
+
+  @override
+  String get showroomChooseTime =>
+      overlay.text('showroomChooseTime') ?? base.showroomChooseTime;
+
+  @override
+  String get showroomNoTimesThatDay =>
+      overlay.text('showroomNoTimesThatDay') ?? base.showroomNoTimesThatDay;
+
+  @override
+  String showroomBookAt(String day, String time) =>
+      overlay.format('showroomBookAt', {'day': day, 'time': time}) ??
+      base.showroomBookAt(day, time);
+
+  @override
+  String get showroomTestDriveBooked =>
+      overlay.text('showroomTestDriveBooked') ?? base.showroomTestDriveBooked;
+
+  @override
+  String get showroomTestDrive =>
+      overlay.text('showroomTestDrive') ?? base.showroomTestDrive;
+
+  @override
+  String get showroomDetails =>
+      overlay.text('showroomDetails') ?? base.showroomDetails;
+
+  @override
+  String get showroomHowLong =>
+      overlay.text('showroomHowLong') ?? base.showroomHowLong;
+
+  @override
+  String showroomMinutes(int minutes) =>
+      overlay.format('showroomMinutes', {'minutes': minutes}) ??
+      base.showroomMinutes(minutes);
+
+  @override
+  String get showroomTheirReply =>
+      overlay.text('showroomTheirReply') ?? base.showroomTheirReply;
+
+  @override
+  String get showroomCancelTestDrive =>
+      overlay.text('showroomCancelTestDrive') ?? base.showroomCancelTestDrive;
+
+  @override
+  String get showroomCancelTestDriveTitle =>
+      overlay.text('showroomCancelTestDriveTitle') ??
+      base.showroomCancelTestDriveTitle;
+
+  @override
+  String get showroomCancelTestDriveMessage =>
+      overlay.text('showroomCancelTestDriveMessage') ??
+      base.showroomCancelTestDriveMessage;
+
+  @override
+  String get showroomTestDriveCancelled =>
+      overlay.text('showroomTestDriveCancelled') ??
+      base.showroomTestDriveCancelled;
+
+  @override
+  String get showroomRentals =>
+      overlay.text('showroomRentals') ?? base.showroomRentals;
+
+  @override
+  String get showroomTestDrives =>
+      overlay.text('showroomTestDrives') ?? base.showroomTestDrives;
+
+  @override
+  String get showroomCarsOffered =>
+      overlay.text('showroomCarsOffered') ?? base.showroomCarsOffered;
+
+  @override
+  String get showroomInquiries =>
+      overlay.text('showroomInquiries') ?? base.showroomInquiries;
+
+  @override
+  String get showroomSignInTitle =>
+      overlay.text('showroomSignInTitle') ?? base.showroomSignInTitle;
+
+  @override
+  String get showroomSignInMessage =>
+      overlay.text('showroomSignInMessage') ?? base.showroomSignInMessage;
+
+  @override
+  String get showroomNothingHere =>
+      overlay.text('showroomNothingHere') ?? base.showroomNothingHere;
+
+  @override
+  String get showroomNoRentals =>
+      overlay.text('showroomNoRentals') ?? base.showroomNoRentals;
+
+  @override
+  String get showroomNoRentalsMessage =>
+      overlay.text('showroomNoRentalsMessage') ?? base.showroomNoRentalsMessage;
+
+  @override
+  String get showroomSeeCarsForRent =>
+      overlay.text('showroomSeeCarsForRent') ?? base.showroomSeeCarsForRent;
+
+  @override
+  String showroomDayToDay(String from, String to) =>
+      overlay.format('showroomDayToDay', {'from': from, 'to': to}) ??
+      base.showroomDayToDay(from, to);
+
+  @override
+  String get showroomNoTestDrives =>
+      overlay.text('showroomNoTestDrives') ?? base.showroomNoTestDrives;
+
+  @override
+  String get showroomNoTestDrivesMessage =>
+      overlay.text('showroomNoTestDrivesMessage') ??
+      base.showroomNoTestDrivesMessage;
+
+  @override
+  String get showroomOfferAnother =>
+      overlay.text('showroomOfferAnother') ?? base.showroomOfferAnother;
+
+  @override
+  String get showroomNoCarsOffered =>
+      overlay.text('showroomNoCarsOffered') ?? base.showroomNoCarsOffered;
+
+  @override
+  String get showroomNoCarsOfferedMessage =>
+      overlay.text('showroomNoCarsOfferedMessage') ??
+      base.showroomNoCarsOfferedMessage;
+
+  @override
+  String showroomOfferOf(String amount) =>
+      overlay.format('showroomOfferOf', {'amount': amount}) ??
+      base.showroomOfferOf(amount);
+
+  @override
+  String get showroomAskShowroom =>
+      overlay.text('showroomAskShowroom') ?? base.showroomAskShowroom;
+
+  @override
+  String get showroomNoInquiries =>
+      overlay.text('showroomNoInquiries') ?? base.showroomNoInquiries;
+
+  @override
+  String get showroomNoInquiriesMessage =>
+      overlay.text('showroomNoInquiriesMessage') ??
+      base.showroomNoInquiriesMessage;
+
+  @override
+  String get showroomCarOffered =>
+      overlay.text('showroomCarOffered') ?? base.showroomCarOffered;
+
+  @override
+  String get showroomTheirOffer =>
+      overlay.text('showroomTheirOffer') ?? base.showroomTheirOffer;
+
+  @override
+  String get showroomWhatYouSent =>
+      overlay.text('showroomWhatYouSent') ?? base.showroomWhatYouSent;
+
+  @override
+  String get showroomTrim => overlay.text('showroomTrim') ?? base.showroomTrim;
+
+  @override
+  String get showroomAskingPrice =>
+      overlay.text('showroomAskingPrice') ?? base.showroomAskingPrice;
+
+  @override
+  String get showroomPhotos =>
+      overlay.text('showroomPhotos') ?? base.showroomPhotos;
+
+  @override
+  String get showroomInquiry =>
+      overlay.text('showroomInquiry') ?? base.showroomInquiry;
+
+  @override
+  String get showroomYouAsked =>
+      overlay.text('showroomYouAsked') ?? base.showroomYouAsked;
+
+  @override
+  String get showroomNoReplyYet =>
+      overlay.text('showroomNoReplyYet') ?? base.showroomNoReplyYet;
+
+  @override
+  String get showroomRequested =>
+      overlay.text('showroomRequested') ?? base.showroomRequested;
+
+  @override
+  String get showroomCompleted =>
+      overlay.text('showroomCompleted') ?? base.showroomCompleted;
+
+  @override
+  String get showroomReceived =>
+      overlay.text('showroomReceived') ?? base.showroomReceived;
+
+  @override
+  String get showroomContacted =>
+      overlay.text('showroomContacted') ?? base.showroomContacted;
+
+  @override
+  String get showroomOfferMade =>
+      overlay.text('showroomOfferMade') ?? base.showroomOfferMade;
+
+  @override
+  String get showroomBought =>
+      overlay.text('showroomBought') ?? base.showroomBought;
+
+  @override
+  String get showroomDeclined =>
+      overlay.text('showroomDeclined') ?? base.showroomDeclined;
+
+  @override
+  String get showroomWaitingReply =>
+      overlay.text('showroomWaitingReply') ?? base.showroomWaitingReply;
+
+  @override
+  String get showroomAnswered =>
+      overlay.text('showroomAnswered') ?? base.showroomAnswered;
+
+  @override
+  String get showroomClosedInquiry =>
+      overlay.text('showroomClosedInquiry') ?? base.showroomClosedInquiry;
+
+  @override
+  String get showroomSellOff =>
+      overlay.text('showroomSellOff') ?? base.showroomSellOff;
+
+  @override
+  String get showroomSellSignIn =>
+      overlay.text('showroomSellSignIn') ?? base.showroomSellSignIn;
+
+  @override
+  String get showroomSellIntro =>
+      overlay.text('showroomSellIntro') ?? base.showroomSellIntro;
+
+  @override
+  String get showroomYourCar =>
+      overlay.text('showroomYourCar') ?? base.showroomYourCar;
+
+  @override
+  String get showroomRequired =>
+      overlay.text('showroomRequired') ?? base.showroomRequired;
+
+  @override
+  String showroomYearRule(int year) =>
+      overlay.format('showroomYearRule', {'year': year}) ??
+      base.showroomYearRule(year);
+
+  @override
+  String get showroomMileageKm =>
+      overlay.text('showroomMileageKm') ?? base.showroomMileageKm;
+
+  @override
+  String get showroomTrimOptional =>
+      overlay.text('showroomTrimOptional') ?? base.showroomTrimOptional;
+
+  @override
+  String get showroomColourOptional =>
+      overlay.text('showroomColourOptional') ?? base.showroomColourOptional;
+
+  @override
+  String showroomPhotosCount(int count, int max) =>
+      overlay.format('showroomPhotosCount', {'count': count, 'max': max}) ??
+      base.showroomPhotosCount(count, max);
+
+  @override
+  String get showroomAddPhoto =>
+      overlay.text('showroomAddPhoto') ?? base.showroomAddPhoto;
+
+  @override
+  String get showroomRemovePhoto =>
+      overlay.text('showroomRemovePhoto') ?? base.showroomRemovePhoto;
+
+  @override
+  String get showroomPhotoType =>
+      overlay.text('showroomPhotoType') ?? base.showroomPhotoType;
+
+  @override
+  String get showroomPriceAndContact =>
+      overlay.text('showroomPriceAndContact') ?? base.showroomPriceAndContact;
+
+  @override
+  String showroomAskingOptional(String currency) =>
+      overlay.format('showroomAskingOptional', {'currency': currency}) ??
+      base.showroomAskingOptional(currency);
+
+  @override
+  String get showroomAskingHelp =>
+      overlay.text('showroomAskingHelp') ?? base.showroomAskingHelp;
+
+  @override
+  String get showroomNotesOptional =>
+      overlay.text('showroomNotesOptional') ?? base.showroomNotesOptional;
+
+  @override
+  String showroomSendingPhotos(int index, int total) =>
+      overlay.format('showroomSendingPhotos', {
+        'index': index,
+        'total': total,
+      }) ??
+      base.showroomSendingPhotos(index, total);
+
+  @override
+  String get showroomSendOffer =>
+      overlay.text('showroomSendOffer') ?? base.showroomSendOffer;
+
+  @override
+  String get showroomOfferSent =>
+      overlay.text('showroomOfferSent') ?? base.showroomOfferSent;
+
+  @override
+  String get showroomSavedSignIn =>
+      overlay.text('showroomSavedSignIn') ?? base.showroomSavedSignIn;
+
+  @override
+  String get showroomSavedSignInMessage =>
+      overlay.text('showroomSavedSignInMessage') ??
+      base.showroomSavedSignInMessage;
+
+  @override
+  String get showroomNoSaved =>
+      overlay.text('showroomNoSaved') ?? base.showroomNoSaved;
+
+  @override
+  String get showroomNoSavedMessage =>
+      overlay.text('showroomNoSavedMessage') ?? base.showroomNoSavedMessage;
+
+  @override
+  String get showroomBrowseCars =>
+      overlay.text('showroomBrowseCars') ?? base.showroomBrowseCars;
+
+  @override
+  String get noNotificationsMessageShowroom =>
+      overlay.text('noNotificationsMessageShowroom') ??
+      base.noNotificationsMessageShowroom;
+
+  @override
+  String get showroomNotFound =>
+      overlay.text('showroomNotFound') ?? base.showroomNotFound;
 }

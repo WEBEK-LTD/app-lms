@@ -21103,6 +21103,1560 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign in as reviewer'**
   String get signInAsReviewer;
+
+  /// 260 The car showroom's tabs and the titles of their screens.
+  ///
+  /// In en, this message translates to:
+  /// **'Cars'**
+  String get showroomTabCars;
+
+  /// 260 The car showroom's tabs and the titles of their screens.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent a car'**
+  String get showroomTabRent;
+
+  /// 260 The car showroom's tabs and the titles of their screens.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings'**
+  String get showroomTabBookings;
+
+  /// 260 The car showroom's tabs and the titles of their screens.
+  ///
+  /// In en, this message translates to:
+  /// **'Cars for rent'**
+  String get showroomRentTitle;
+
+  /// 260 The car showroom's tabs and the titles of their screens.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell your car'**
+  String get showroomSellYourCar;
+
+  /// 260 The car showroom's list of cars: its search, filters and orders.
+  ///
+  /// In en, this message translates to:
+  /// **'Search make or model'**
+  String get showroomSearchHint;
+
+  /// 260 The car showroom's list of cars: its search, filters and orders.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading cars'**
+  String get showroomLoadingCars;
+
+  /// 260 The car showroom's list of cars: its search, filters and orders.
+  ///
+  /// In en, this message translates to:
+  /// **'No cars match'**
+  String get showroomNoCarsTitle;
+
+  /// 260 The car showroom's list of cars: its search, filters and orders.
+  ///
+  /// In en, this message translates to:
+  /// **'Try fewer filters or another search.'**
+  String get showroomNoCarsMessage;
+
+  /// 260 The car showroom's list of cars: its search, filters and orders.
+  ///
+  /// In en, this message translates to:
+  /// **'Make'**
+  String get showroomMake;
+
+  /// 260 The car showroom's list of cars: its search, filters and orders.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get showroomModel;
+
+  /// 260 The car showroom's list of cars: its search, filters and orders.
+  ///
+  /// In en, this message translates to:
+  /// **'Body type'**
+  String get showroomBody;
+
+  /// 260 The car showroom's list of cars: its search, filters and orders.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel'**
+  String get showroomFuel;
+
+  /// 260 The car showroom's list of cars: its search, filters and orders.
+  ///
+  /// In en, this message translates to:
+  /// **'Gearbox'**
+  String get showroomTransmission;
+
+  /// 260 The car showroom's list of cars: its search, filters and orders.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get showroomYear;
+
+  /// 260 The car showroom's list of cars: its search, filters and orders.
+  ///
+  /// In en, this message translates to:
+  /// **'Price a day'**
+  String get showroomDailyRange;
+
+  /// 260 The car showroom's list of cars: its search, filters and orders.
+  ///
+  /// In en, this message translates to:
+  /// **'Mileage up to'**
+  String get showroomMileageUpTo;
+
+  /// 260 The car showroom's list of cars: its search, filters and orders.
+  ///
+  /// In en, this message translates to:
+  /// **'km'**
+  String get showroomKmUnit;
+
+  /// 260 The car showroom's list of cars: its search, filters and orders.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest model year'**
+  String get showroomSortYear;
+
+  /// 260 The car showroom's list of cars: its search, filters and orders.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest mileage'**
+  String get showroomSortMileage;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Sedan'**
+  String get showroomBodySedan;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'SUV'**
+  String get showroomBodySuv;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Hatchback'**
+  String get showroomBodyHatchback;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupé'**
+  String get showroomBodyCoupe;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Convertible'**
+  String get showroomBodyConvertible;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup'**
+  String get showroomBodyPickup;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Van'**
+  String get showroomBodyVan;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Estate'**
+  String get showroomBodyWagon;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Minivan'**
+  String get showroomBodyMinivan;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Sports car'**
+  String get showroomBodySports;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get showroomBodyClassic;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Petrol'**
+  String get showroomFuelPetrol;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Diesel'**
+  String get showroomFuelDiesel;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Hybrid'**
+  String get showroomFuelHybrid;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Plug-in hybrid'**
+  String get showroomFuelPluginHybrid;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Electric'**
+  String get showroomFuelElectric;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'LPG'**
+  String get showroomFuelLpg;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get showroomAutomatic;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get showroomManual;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Front-wheel drive'**
+  String get showroomDriveFwd;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Rear-wheel drive'**
+  String get showroomDriveRwd;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'All-wheel drive'**
+  String get showroomDriveAwd;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'For rent'**
+  String get showroomForRent;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Used'**
+  String get showroomUsed;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get showroomNew;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved'**
+  String get showroomReserved;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold'**
+  String get showroomSold;
+
+  /// 260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Rented out'**
+  String get showroomRented;
+
+  /// 260 A car's price, mileage and tags, on its card and its page.
+  ///
+  /// In en, this message translates to:
+  /// **'{number} km'**
+  String showroomKm(String number);
+
+  /// 260 A car's price, mileage and tags, on its card and its page.
+  ///
+  /// In en, this message translates to:
+  /// **'Price on request'**
+  String get showroomPriceOnRequest;
+
+  /// 260 A car's price, mileage and tags, on its card and its page.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} a day'**
+  String showroomPerDay(String price);
+
+  /// 260 A car's price, mileage and tags, on its card and its page.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} a week'**
+  String showroomPerWeek(String price);
+
+  /// 260 A car's price, mileage and tags, on its card and its page.
+  ///
+  /// In en, this message translates to:
+  /// **'Negotiable'**
+  String get showroomNegotiable;
+
+  /// 260 A car's price, mileage and tags, on its card and its page.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured'**
+  String get showroomFeatured;
+
+  /// 260 A car's price, mileage and tags, on its card and its page.
+  ///
+  /// In en, this message translates to:
+  /// **'Save car'**
+  String get showroomSave;
+
+  /// 260 A car's price, mileage and tags, on its card and its page.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from saved'**
+  String get showroomUnsave;
+
+  /// 260 A car's page: its sections, its facts and its buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the car'**
+  String get showroomLoadingCar;
+
+  /// 260 A car's page: its sections, its facts and its buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock no. {reference}'**
+  String showroomStockNumber(String reference);
+
+  /// 260 A car's page: its sections, its facts and its buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Specifications'**
+  String get showroomSpecs;
+
+  /// 260 A car's page: its sections, its facts and its buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Mileage'**
+  String get showroomMileage;
+
+  /// 260 A car's page: its sections, its facts and its buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Drive'**
+  String get showroomDrive;
+
+  /// 260 A car's page: its sections, its facts and its buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine'**
+  String get showroomEngine;
+
+  /// 260 A car's page: its sections, its facts and its buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Power'**
+  String get showroomPower;
+
+  /// 260 A car's page: its sections, its facts and its buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'{power} hp'**
+  String showroomHorsepower(int power);
+
+  /// 260 A car's page: its sections, its facts and its buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Seats'**
+  String get showroomSeats;
+
+  /// 260 A car's page: its sections, its facts and its buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Doors'**
+  String get showroomDoors;
+
+  /// 260 A car's page: its sections, its facts and its buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get showroomColour;
+
+  /// 260 A car's page: its sections, its facts and its buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty'**
+  String get showroomWarranty;
+
+  /// 260 A car's page: its sections, its facts and its buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 month} other{{count} months}}'**
+  String showroomMonths(int count);
+
+  /// 260 A car's page: its sections, its facts and its buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Features'**
+  String get showroomFeatures;
+
+  /// 260 A car's page: its sections, its facts and its buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspection'**
+  String get showroomInspection;
+
+  /// 260 A car's page: its sections, its facts and its buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'{score} of 100'**
+  String showroomScore(int score);
+
+  /// 260 A car's page: its sections, its facts and its buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspected on {date}'**
+  String showroomInspectedOn(String date);
+
+  /// 260 A car's page: its sections, its facts and its buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Similar cars'**
+  String get showroomSimilar;
+
+  /// 260 A car's page: its sections, its facts and its buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Call the showroom to rent this car.'**
+  String get showroomRentByCall;
+
+  /// 260 A car's page: its sections, its facts and its buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent this car'**
+  String get showroomRentThis;
+
+  /// 260 A car's page: its sections, its facts and its buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a test drive'**
+  String get showroomBookTestDrive;
+
+  /// 260 A car's page: its sections, its facts and its buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask'**
+  String get showroomAsk;
+
+  /// 260 A car's page: the monthly payments estimate, shown when the showroom offers it.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly payments'**
+  String get showroomFinanceTitle;
+
+  /// 260 A car's page: the monthly payments estimate, shown when the showroom offers it.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} a month'**
+  String showroomPerMonth(String price);
+
+  /// 260 A car's page: the monthly payments estimate, shown when the showroom offers it.
+  ///
+  /// In en, this message translates to:
+  /// **'{down} down ({percent}%), {rate}% a year'**
+  String showroomFinanceLine(String down, String percent, String rate);
+
+  /// 260 A car's page: the monthly payments estimate, shown when the showroom offers it.
+  ///
+  /// In en, this message translates to:
+  /// **'An estimate, not a finance offer. The showroom confirms the terms.'**
+  String get showroomFinanceNote;
+
+  /// 260 The showroom's place, hours and contacts, on a car's page and on a rental's.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit the showroom'**
+  String get showroomVisit;
+
+  /// 260 The showroom's place, hours and contacts, on a car's page and on a rental's.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {opens} to {closes}'**
+  String showroomHours(String opens, String closes);
+
+  /// 260 The showroom's place, hours and contacts, on a car's page and on a rental's.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed on {days}'**
+  String showroomClosedOn(String days);
+
+  /// 260 Asking the showroom about a car or anything else: the form and what follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the showroom'**
+  String get showroomAskTitle;
+
+  /// 260 Asking the showroom about a car or anything else: the form and what follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get showroomKindQuestion;
+
+  /// 260 Asking the showroom about a car or anything else: the form and what follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Price quote'**
+  String get showroomKindQuote;
+
+  /// 260 Asking the showroom about a car or anything else: the form and what follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Call me back'**
+  String get showroomKindCallBack;
+
+  /// 260 Asking the showroom about a car or anything else: the form and what follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello, I\'m interested in the {car}. Is it still available?'**
+  String showroomInquiryTemplate(String car);
+
+  /// 260 Asking the showroom about a car or anything else: the form and what follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your question.'**
+  String get showroomWriteQuestion;
+
+  /// 260 Asking the showroom about a car or anything else: the form and what follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent. The showroom will get back to you.'**
+  String get showroomInquirySent;
+
+  /// 260 The phone field on the showroom's forms.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone'**
+  String get showroomYourPhone;
+
+  /// 260 The phone field on the showroom's forms.
+  ///
+  /// In en, this message translates to:
+  /// **'So the showroom can call you.'**
+  String get showroomPhoneHelp;
+
+  /// 260 The phone field on the showroom's forms.
+  ///
+  /// In en, this message translates to:
+  /// **'Your details'**
+  String get showroomYourDetails;
+
+  /// 260 The phone field on the showroom's forms.
+  ///
+  /// In en, this message translates to:
+  /// **'Note for the showroom (optional)'**
+  String get showroomNoteHint;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Renting isn\'t offered'**
+  String get showroomRentOff;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'This showroom doesn\'t rent cars in the app.'**
+  String get showroomRentOffMessage;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t be rented in the app right now'**
+  String get showroomNotBookable;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Call the showroom to ask about renting it.'**
+  String get showroomNotBookableMessage;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading free days'**
+  String get showroomLoadingDays;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your days'**
+  String get showroomChooseDays;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the pick-up day, then the return day.'**
+  String get showroomTapPickup;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Now tap the return day.'**
+  String get showroomTapReturn;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'The showroom is closed that day.'**
+  String get showroomClosedThatDay;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'The car is taken on some of those days. Please choose others.'**
+  String get showroomDaysTaken;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent it for {min} to {max} days.'**
+  String showroomDaysRule(int min, int max);
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick-up'**
+  String get showroomPickupDay;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get showroomReturnDay;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken'**
+  String get showroomTaken;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get showroomClosed;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get showroomEarlierMonth;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get showroomLaterMonth;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String showroomDaysCount(int count);
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick-up time'**
+  String get showroomPickupTime;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery time'**
+  String get showroomDeliveryTime;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'No pick-up times left today. Please choose another day.'**
+  String get showroomNoTimesToday;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Extras'**
+  String get showroomExtras;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance'**
+  String get showroomInsurance;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring the car to me'**
+  String get showroomDelivery;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get showroomFree;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Address to bring it to'**
+  String get showroomDeliveryAddress;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the address to bring the car to.'**
+  String get showroomWriteAddress;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent and pay {amount}'**
+  String showroomRentAndPay(String amount);
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent now'**
+  String get showroomRentNow;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rental is booked.'**
+  String get showroomRentalBooked;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. Your payment went through.'**
+  String get showroomPaidMessage;
+
+  /// 260 Renting a car: choosing the days, the time and the extras, then booking and paying.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid yet. Pay before the hold ends to keep the car.'**
+  String get showroomNotPaidMessage;
+
+  /// 260 A rental's price: the rent, the extras, what is paid now and at pick-up, and the security deposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get showroomPriceTitle;
+
+  /// 260 A rental's price: the rent, the extras, what is paid now and at pick-up, and the security deposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent'**
+  String get showroomRentLabel;
+
+  /// 260 A rental's price: the rent, the extras, what is paid now and at pick-up, and the security deposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get showroomTotal;
+
+  /// 260 A rental's price: the rent, the extras, what is paid now and at pick-up, and the security deposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in the app'**
+  String get showroomPayInApp;
+
+  /// 260 A rental's price: the rent, the extras, what is paid now and at pick-up, and the security deposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit paid in the app'**
+  String get showroomDepositNow;
+
+  /// 260 A rental's price: the rent, the extras, what is paid now and at pick-up, and the security deposit.
+  ///
+  /// In en, this message translates to:
+  /// **'At pick-up'**
+  String get showroomAtPickup;
+
+  /// 260 A rental's price: the rent, the extras, what is paid now and at pick-up, and the security deposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Security deposit'**
+  String get showroomSecurityDeposit;
+
+  /// 260 A rental's price: the rent, the extras, what is paid now and at pick-up, and the security deposit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Paid now in the app and given back at the return.} =1{Paid now in the app and given back within 1 day of the return.} other{Paid now in the app and given back within {count} days of the return.}}'**
+  String showroomSecurityOnline(int count);
+
+  /// 260 A rental's price: the rent, the extras, what is paid now and at pick-up, and the security deposit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Paid at the showroom at pick-up and given back at the return.} =1{Paid at the showroom at pick-up and given back within 1 day of the return.} other{Paid at the showroom at pick-up and given back within {count} days of the return.}}'**
+  String showroomSecurityAtShowroom(int count);
+
+  /// 260 A rental's price: the rent, the extras, what is paid now and at pick-up, and the security deposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Due now'**
+  String get showroomDueNow;
+
+  /// 260 A rental's price: the rent, the extras, what is paid now and at pick-up, and the security deposit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Free cancellation up to 1 hour before pick-up.} other{Free cancellation up to {count} hours before pick-up.}}'**
+  String showroomCancelHours(int count);
+
+  /// 260 A rental's price: the rent, the extras, what is paid now and at pick-up, and the security deposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Rental terms'**
+  String get showroomRentalTerms;
+
+  /// 260 A rental's page: its days, its payment, paying and cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Rental'**
+  String get showroomRentalTitle;
+
+  /// 260 A rental's page: its days, its payment, paying and cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the rental'**
+  String get showroomLoadingRental;
+
+  /// 260 A rental's page: its days, its payment, paying and cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking {reference}'**
+  String showroomReference(String reference);
+
+  /// 260 A rental's page: its days, its payment, paying and cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay by {time} to keep the car.'**
+  String showroomPayBy(String time);
+
+  /// 260 A rental's page: its days, its payment, paying and cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount}'**
+  String showroomPayAmount(String amount);
+
+  /// 260 A rental's page: its days, its payment, paying and cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel rental'**
+  String get showroomCancelRental;
+
+  /// 260 A rental's page: its days, its payment, paying and cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this rental?'**
+  String get showroomCancelRentalTitle;
+
+  /// 260 A rental's page: its days, its payment, paying and cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'The car will be free for others again.'**
+  String get showroomCancelRentalMessage;
+
+  /// 260 A rental's page: its days, its payment, paying and cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Any refund follows the showroom\'s cancellation terms.'**
+  String get showroomCancelPaidMessage;
+
+  /// 260 A rental's page: its days, its payment, paying and cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Rental cancelled.'**
+  String get showroomRentalCancelled;
+
+  /// 260 A rental's page: its days, its payment, paying and cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'You cancelled this rental.'**
+  String get showroomCancelledByYou;
+
+  /// 260 A rental's page: its days, its payment, paying and cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled because it wasn\'t paid in time.'**
+  String get showroomCancelledUnpaid;
+
+  /// 260 A rental's page: its days, its payment, paying and cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'The showroom cancelled this rental.'**
+  String get showroomCancelledByShowroom;
+
+  /// 260 A rental's page: its days, its payment, paying and cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Your days'**
+  String get showroomYourDays;
+
+  /// 260 A rental's page: its days, its payment, paying and cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Brought to you'**
+  String get showroomBroughtOn;
+
+  /// 260 A rental's page: its days, its payment, paying and cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get showroomBroughtTo;
+
+  /// 260 A rental's page: its days, its payment, paying and cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} at {time}'**
+  String showroomDayAt(String day, String time);
+
+  /// 260 A rental's page: its days, its payment, paying and cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Included'**
+  String get showroomIncluded;
+
+  /// 260 A rental's page: its days, its payment, paying and cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get showroomPayment;
+
+  /// 260 A rental's page: its days, its payment, paying and cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get showroomState;
+
+  /// 260 A rental's page: its days, its payment, paying and cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get showroomRefund;
+
+  /// 260 A rental's page: its days, its payment, paying and cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to pick it up'**
+  String get showroomWhereToPickUp;
+
+  /// 260 A rental's page: its days, its payment, paying and cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your driving licence and ID when you pick up the car.'**
+  String get showroomBringLicence;
+
+  /// 260 A rental's state, its payment's and its security deposit's.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for payment'**
+  String get showroomAwaitingPayment;
+
+  /// 260 A rental's state, its payment's and its security deposit's.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get showroomConfirmed;
+
+  /// 260 A rental's state, its payment's and its security deposit's.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked up'**
+  String get showroomPickedUp;
+
+  /// 260 A rental's state, its payment's and its security deposit's.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned'**
+  String get showroomReturned;
+
+  /// 260 A rental's state, its payment's and its security deposit's.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get showroomCancelled;
+
+  /// 260 A rental's state, its payment's and its security deposit's.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid'**
+  String get showroomUnpaid;
+
+  /// 260 A rental's state, its payment's and its security deposit's.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit paid'**
+  String get showroomDepositPaid;
+
+  /// 260 A rental's state, its payment's and its security deposit's.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get showroomPaid;
+
+  /// 260 A rental's state, its payment's and its security deposit's.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund on its way'**
+  String get showroomRefundDue;
+
+  /// 260 A rental's state, its payment's and its security deposit's.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get showroomRefunded;
+
+  /// 260 A rental's state, its payment's and its security deposit's.
+  ///
+  /// In en, this message translates to:
+  /// **'To pay'**
+  String get showroomSecurityDue;
+
+  /// 260 A rental's state, its payment's and its security deposit's.
+  ///
+  /// In en, this message translates to:
+  /// **'Held by the showroom'**
+  String get showroomSecurityHeld;
+
+  /// 260 A rental's state, its payment's and its security deposit's.
+  ///
+  /// In en, this message translates to:
+  /// **'Being given back'**
+  String get showroomSecurityReturnDue;
+
+  /// 260 A rental's state, its payment's and its security deposit's.
+  ///
+  /// In en, this message translates to:
+  /// **'Given back'**
+  String get showroomSecurityReturned;
+
+  /// 260 Booking a test drive, and the test drive's page.
+  ///
+  /// In en, this message translates to:
+  /// **'Test drives aren\'t offered'**
+  String get showroomTestDrivesOff;
+
+  /// 260 Booking a test drive, and the test drive's page.
+  ///
+  /// In en, this message translates to:
+  /// **'A drive of about {minutes} minutes with the showroom\'s team. Choose a day and a time, and the showroom confirms it.'**
+  String showroomTestDriveIntro(int minutes);
+
+  /// 260 Booking a test drive, and the test drive's page.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get showroomChooseDay;
+
+  /// 260 Booking a test drive, and the test drive's page.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time'**
+  String get showroomChooseTime;
+
+  /// 260 Booking a test drive, and the test drive's page.
+  ///
+  /// In en, this message translates to:
+  /// **'No free times that day. Please choose another day.'**
+  String get showroomNoTimesThatDay;
+
+  /// 260 Booking a test drive, and the test drive's page.
+  ///
+  /// In en, this message translates to:
+  /// **'Book {day} at {time}'**
+  String showroomBookAt(String day, String time);
+
+  /// 260 Booking a test drive, and the test drive's page.
+  ///
+  /// In en, this message translates to:
+  /// **'Test drive requested. The showroom will confirm it.'**
+  String get showroomTestDriveBooked;
+
+  /// 260 Booking a test drive, and the test drive's page.
+  ///
+  /// In en, this message translates to:
+  /// **'Test drive'**
+  String get showroomTestDrive;
+
+  /// 260 Booking a test drive, and the test drive's page.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get showroomDetails;
+
+  /// 260 Booking a test drive, and the test drive's page.
+  ///
+  /// In en, this message translates to:
+  /// **'How long'**
+  String get showroomHowLong;
+
+  /// 260 Booking a test drive, and the test drive's page.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String showroomMinutes(int minutes);
+
+  /// 260 Booking a test drive, and the test drive's page.
+  ///
+  /// In en, this message translates to:
+  /// **'The showroom\'s reply'**
+  String get showroomTheirReply;
+
+  /// 260 Booking a test drive, and the test drive's page.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel test drive'**
+  String get showroomCancelTestDrive;
+
+  /// 260 Booking a test drive, and the test drive's page.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this test drive?'**
+  String get showroomCancelTestDriveTitle;
+
+  /// 260 Booking a test drive, and the test drive's page.
+  ///
+  /// In en, this message translates to:
+  /// **'The showroom will be told.'**
+  String get showroomCancelTestDriveMessage;
+
+  /// 260 Booking a test drive, and the test drive's page.
+  ///
+  /// In en, this message translates to:
+  /// **'Test drive cancelled.'**
+  String get showroomTestDriveCancelled;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'Rentals'**
+  String get showroomRentals;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'Test drives'**
+  String get showroomTestDrives;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'Cars offered'**
+  String get showroomCarsOffered;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'Inquiries'**
+  String get showroomInquiries;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to see your bookings'**
+  String get showroomSignInTitle;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rentals, test drives, cars offered and inquiries are kept here.'**
+  String get showroomSignInMessage;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to show here'**
+  String get showroomNothingHere;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'No rentals yet'**
+  String get showroomNoRentals;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'Cars you rent show here.'**
+  String get showroomNoRentalsMessage;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'See cars for rent'**
+  String get showroomSeeCarsForRent;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String showroomDayToDay(String from, String to);
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'No test drives yet'**
+  String get showroomNoTestDrives;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'Book one from a car\'s page.'**
+  String get showroomNoTestDrivesMessage;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer another car'**
+  String get showroomOfferAnother;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'No cars offered yet'**
+  String get showroomNoCarsOffered;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer your car and the showroom makes you an offer.'**
+  String get showroomNoCarsOfferedMessage;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer: {amount}'**
+  String showroomOfferOf(String amount);
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the showroom a question'**
+  String get showroomAskShowroom;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'No inquiries yet'**
+  String get showroomNoInquiries;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions you ask the showroom show here with its answers.'**
+  String get showroomNoInquiriesMessage;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'Car offered'**
+  String get showroomCarOffered;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'The showroom\'s offer'**
+  String get showroomTheirOffer;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'What you sent'**
+  String get showroomWhatYouSent;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'Trim'**
+  String get showroomTrim;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking price'**
+  String get showroomAskingPrice;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get showroomPhotos;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'Inquiry'**
+  String get showroomInquiry;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'You asked'**
+  String get showroomYouAsked;
+
+  /// 260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'No reply yet. The showroom will answer soon.'**
+  String get showroomNoReplyYet;
+
+  /// 260 The state of a test drive, of a car offered to the showroom and of an inquiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the showroom'**
+  String get showroomRequested;
+
+  /// 260 The state of a test drive, of a car offered to the showroom and of an inquiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get showroomCompleted;
+
+  /// 260 The state of a test drive, of a car offered to the showroom and of an inquiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get showroomReceived;
+
+  /// 260 The state of a test drive, of a car offered to the showroom and of an inquiry.
+  ///
+  /// In en, this message translates to:
+  /// **'In touch'**
+  String get showroomContacted;
+
+  /// 260 The state of a test drive, of a car offered to the showroom and of an inquiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer made'**
+  String get showroomOfferMade;
+
+  /// 260 The state of a test drive, of a car offered to the showroom and of an inquiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought by the showroom'**
+  String get showroomBought;
+
+  /// 260 The state of a test drive, of a car offered to the showroom and of an inquiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get showroomDeclined;
+
+  /// 260 The state of a test drive, of a car offered to the showroom and of an inquiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a reply'**
+  String get showroomWaitingReply;
+
+  /// 260 The state of a test drive, of a car offered to the showroom and of an inquiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered'**
+  String get showroomAnswered;
+
+  /// 260 The state of a test drive, of a car offered to the showroom and of an inquiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get showroomClosedInquiry;
+
+  /// 260 Selling your car to the showroom: the form, the photos and the showroom's answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Selling your car isn\'t offered'**
+  String get showroomSellOff;
+
+  /// 260 Selling your car to the showroom: the form, the photos and the showroom's answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to offer your car to the showroom.'**
+  String get showroomSellSignIn;
+
+  /// 260 Selling your car to the showroom: the form, the photos and the showroom's answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us about your car and add photos. The showroom looks at it and makes you an offer.'**
+  String get showroomSellIntro;
+
+  /// 260 Selling your car to the showroom: the form, the photos and the showroom's answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your car'**
+  String get showroomYourCar;
+
+  /// 260 Selling your car to the showroom: the form, the photos and the showroom's answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get showroomRequired;
+
+  /// 260 Selling your car to the showroom: the form, the photos and the showroom's answer.
+  ///
+  /// In en, this message translates to:
+  /// **'A year from 1950 to {year}'**
+  String showroomYearRule(int year);
+
+  /// 260 Selling your car to the showroom: the form, the photos and the showroom's answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Mileage (km)'**
+  String get showroomMileageKm;
+
+  /// 260 Selling your car to the showroom: the form, the photos and the showroom's answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Trim (optional)'**
+  String get showroomTrimOptional;
+
+  /// 260 Selling your car to the showroom: the form, the photos and the showroom's answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour (optional)'**
+  String get showroomColourOptional;
+
+  /// 260 Selling your car to the showroom: the form, the photos and the showroom's answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos ({count} of {max})'**
+  String showroomPhotosCount(int count, int max);
+
+  /// 260 Selling your car to the showroom: the form, the photos and the showroom's answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo'**
+  String get showroomAddPhoto;
+
+  /// 260 Selling your car to the showroom: the form, the photos and the showroom's answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get showroomRemovePhoto;
+
+  /// 260 Selling your car to the showroom: the form, the photos and the showroom's answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a JPEG, PNG or WebP photo up to 8 MB.'**
+  String get showroomPhotoType;
+
+  /// 260 Selling your car to the showroom: the form, the photos and the showroom's answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Price and contact'**
+  String get showroomPriceAndContact;
+
+  /// 260 Selling your car to the showroom: the form, the photos and the showroom's answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your price in {currency} (optional)'**
+  String showroomAskingOptional(String currency);
+
+  /// 260 Selling your car to the showroom: the form, the photos and the showroom's answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it empty to get the showroom\'s offer.'**
+  String get showroomAskingHelp;
+
+  /// 260 Selling your car to the showroom: the form, the photos and the showroom's answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything else about the car (optional)'**
+  String get showroomNotesOptional;
+
+  /// 260 Selling your car to the showroom: the form, the photos and the showroom's answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending photo {index} of {total}'**
+  String showroomSendingPhotos(int index, int total);
+
+  /// 260 Selling your car to the showroom: the form, the photos and the showroom's answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to the showroom'**
+  String get showroomSendOffer;
+
+  /// 260 Selling your car to the showroom: the form, the photos and the showroom's answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent. The showroom will get back to you with an offer.'**
+  String get showroomOfferSent;
+
+  /// 260 The saved cars tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to save cars'**
+  String get showroomSavedSignIn;
+
+  /// 260 The saved cars tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved cars stay on all your devices.'**
+  String get showroomSavedSignInMessage;
+
+  /// 260 The saved cars tab.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved cars yet'**
+  String get showroomNoSaved;
+
+  /// 260 The saved cars tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the heart on a car to keep it here.'**
+  String get showroomNoSavedMessage;
+
+  /// 260 The saved cars tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse cars'**
+  String get showroomBrowseCars;
+
+  /// 260 What the notifications screen says in a car showroom app when there are none.
+  ///
+  /// In en, this message translates to:
+  /// **'News about your rentals, test drives and offers will show here.'**
+  String get noNotificationsMessageShowroom;
+
+  /// 260 When something opened from a notification can't be found any more.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find this. It may have been removed.'**
+  String get showroomNotFound;
 }
 
 class _AppLocalizationsDelegate

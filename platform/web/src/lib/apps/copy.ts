@@ -633,6 +633,23 @@ export const COPIERS: { tables: string[]; copy: Copier }[] = [
     },
   },
   {
+    // 260 A car showroom's settings and cars (never its rentals, test drives, cars offered or inquiries).
+    tables: ["showroom_settings", "showroom_vehicles"],
+    copy: async (ctx) => {
+      const { store, now } = ctx;
+      const settings = await store.getShowroomSettings(ctx.from.id);
+      if (settings) {
+        await store.saveShowroomSettings(ctx.to.id, u(ctx, settings), now);
+        count(ctx, "showroom_settings");
+      }
+      for (const v of oldestFirst(await store.listShowroomVehicles(ctx.from.id))) {
+        const made = await store.createShowroomVehicle(u(ctx, { ...omit(v, "id", "createdAt", "updatedAt"), appId: ctx.to.id }), now);
+        mapOf(ctx, "showroom_vehicles").set(v.id, made.id);
+        count(ctx, "showroom_vehicles");
+      }
+    },
+  },
+  {
     // Last: the pages, with the entries their lists hand-picked (`ids`, `category_id`) as the copy's.
     tables: ["app_layouts"],
     copy: async (ctx) => {

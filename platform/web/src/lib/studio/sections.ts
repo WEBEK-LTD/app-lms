@@ -3,6 +3,7 @@ import type { Action, ItemSource, LayoutBlock, StudioMarket, StudioNode, StudioP
 import type { StudioDemoId } from "../demo/constants";
 import { ACADEMY_PROJECT, academyHome, type TemplateProject } from "./academy";
 import { BEDO_PROJECT, BEDO_SITE, bedoHome } from "./bedo-pro";
+import { showroomTemplates } from "./showroom-templates";
 import { DEMO_HOME_TEMPLATES, DEMO_ICONS, demoTemplateId, studioDemoOf, studioNoteOf, translating } from "./demo-templates";
 import { newNodeId } from "./elements";
 import { SLIDER_SECTIONS, STORE_SECTIONS } from "./store-sections";
@@ -431,7 +432,9 @@ export type SectionWord =
   // 224 Velours's templates C and D, Ghurza's templates C and D (lib/studio/demo-designs/beauty-cd-signature.ts, crochet-cd-signature.ts).
   | Extract<AppWord, `vc${string}` | `vd${string}` | `gc${string}` | `gd${string}`>
   // 227 Madar's and Nawah's looks C and D (lib/studio/words/electronics-cd.ts and computers-cd.ts).
-  | Extract<AppWord, `eb${string}` | `es${string}` | `pb${string}` | `pw${string}`>;
+  | Extract<AppWord, `eb${string}` | `es${string}` | `pb${string}` | `pw${string}`>
+  // 260 The car showroom templates (lib/studio/words/showroom.ts).
+  | Extract<AppWord, `sr${string}`>;
 
 export interface SectionContext {
   brand: string;
@@ -1417,6 +1420,8 @@ export const TEMPLATES: readonly TemplateInfo[] = [
       return page(bedoHome(words));
     },
   },
+  // 260 The car showroom: Diwan the gazette, Mizan the telemetry, Layan the salon, each the whole project (lib/studio/showroom-templates.ts).
+  ...showroomTemplates(),
   typed("courses", "school", { types: ["lms"] }, ["hero", "stats", "products", "review"], { type: "logo_actions", buttons: ["menu", "notifications", "account"] }, { word: "ctaLearn", action: screen("courses") }),
   typed("services", "event_available", { types: ["booking"] }, ["hero", "features", "products", "review"], { type: "logo_center", buttons: ["menu", "notifications"] }, { word: "ctaBook", action: screen("services") }),
   typed("listings", "home_work", { types: ["real_estate"] }, ["search", "hero", "products", "contact"], { type: "logo_actions", buttons: ["menu", "notifications", "account"] }, { word: "ctaListings", action: screen("favorites") }),

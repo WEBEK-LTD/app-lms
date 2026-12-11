@@ -71,7 +71,12 @@ final communityModule = AppModule(
     BuiltInScreen.flights ||
     BuiltInScreen.trips ||
     BuiltInScreen.saved ||
-    BuiltInScreen.priceAlerts => null,
+    BuiltInScreen.priceAlerts ||
+    BuiltInScreen.showroomCars ||
+    BuiltInScreen.showroomRent ||
+    BuiltInScreen.showroomSell ||
+    BuiltInScreen.showroomSaved ||
+    BuiltInScreen.myShowroom => null,
   },
   routes: _pushedRoutes,
 );

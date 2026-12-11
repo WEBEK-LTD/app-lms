@@ -58,6 +58,7 @@ const EXPECTED: Record<string, string> = {
   taxi: "ride",
   school: "school",
   delivery: "send_parcel",
+  car_showroom: "showroom_cars",
 };
 
 let store: MemoryStore;

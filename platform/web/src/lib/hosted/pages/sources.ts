@@ -7,6 +7,7 @@ import { listingPageItems } from "../listings/page-items";
 import { vehicleTypePageItems } from "../../rides/page-items";
 import { schoolNewsPageItems } from "../../school/page-items";
 import { hotelPageItems } from "../../travel/page-items";
+import { showroomPageItems } from "../../showroom/page-items";
 import { registerItemSource } from "./items";
 
 /**
@@ -31,6 +32,8 @@ export function registerPlatformItemSources(): void {
   registerItemSource("bundles", (ctx, query) => bundlePageItems(ctx.appId, query, { store: ctx.store, lang: ctx.lang }));
   // 126 A travel company's hotels.
   registerItemSource("hotels", (ctx, query) => hotelPageItems(ctx.appId, query, { store: ctx.store }));
+  // 260 A car showroom's cars, in the language the app asked for.
+  registerItemSource("showroom_cars", (ctx, query) => showroomPageItems(ctx.appId, query, { store: ctx.store, lang: ctx.lang, now: ctx.now }));
 }
 
 registerPlatformItemSources();

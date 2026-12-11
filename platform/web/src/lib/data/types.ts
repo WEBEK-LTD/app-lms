@@ -351,7 +351,7 @@ export interface AutoScreenshots {
  * donations app (29, hosted API only). What each engine is and offers is in
  * lib/app/kinds.ts.
  */
-export type AppType = "lms" | "store" | "booking" | "real_estate" | "news" | "events" | "donations" | "delivery" | "food" | "rides" | "school" | "travel" | "community";
+export type AppType = "lms" | "store" | "booking" | "real_estate" | "news" | "events" | "donations" | "delivery" | "food" | "rides" | "school" | "travel" | "community" | "car_showroom";
 
 /** 20 The kind of business, on top of the engine: wording, defaults, the demo and marketing, never routes (lib/app/kinds.ts). */
 export type AppVertical = "restaurant" | "clinic" | "fitness" | "charity" | "services" | "instructors" | "taxi" | "marketplace";
@@ -397,6 +397,8 @@ export type ConnectorConfig =
   | { kind: "travel" }
   /** 235 A community in the client's own app: the community engine with the app id as its tenant key (members are the app's customers). */
   | { kind: "community" }
+  /** 260 The car showroom: one showroom's cars for sale and for rent, rentals, test drives, cars offered to it and inquiries in the showroom_* tables (lib/showroom). */
+  | { kind: "showroom" }
   /**
    * A platform connected with keys (ikas, Ticimax, IdeaSoft, Wix, Teachable,
    * Thinkific, SimplyBook) or with OAuth through Yallapp's partner app
@@ -8258,3 +8260,6 @@ export interface CustomAppAssignment {
   createdAt: Date;
   createdBy: string;
 }
+
+// 260 The car showroom
+export * from "./showroom-types";

@@ -2967,6 +2967,47 @@ class FakeApi implements YallappApi {
     );
   }
 
+  /// 260 Car showroom requests, and what answers them ("GET
+  /// /showroom/vehicles").
+  final showroomRequests =
+      <
+        ({
+          String method,
+          String path,
+          Map<String, dynamic>? query,
+          Object? body,
+        })
+      >[];
+  Object? Function(
+    String method,
+    String path,
+    Map<String, dynamic>? query,
+    Object? body,
+  )?
+  showroomHandler;
+
+  @override
+  Future<dynamic> showroom(
+    String method,
+    String path, {
+    Map<String, dynamic>? query,
+    Object? body,
+    bool signedIn = false,
+  }) {
+    showroomRequests.add((
+      method: method,
+      path: path,
+      query: query,
+      body: body,
+    ));
+    return _answer(
+      'showroom',
+      () =>
+          showroomHandler?.call(method, path, query, body) ??
+          const <String, dynamic>{},
+    );
+  }
+
   /// 235 Community requests, and what answers them.
   final communityRequests =
       <

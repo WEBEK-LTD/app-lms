@@ -87,6 +87,10 @@ enum NotificationType {
   /// went down.
   travelUpdate,
   travelAlert,
+
+  /// 260 A car showroom's: a rental, test drive, car offered or inquiry
+  /// changed.
+  showroomUpdate,
   unknown,
 }
 
@@ -118,6 +122,10 @@ class InboxNotification {
     this.homeworkId,
     this.reportId,
     this.bookingId,
+    this.rentalId,
+    this.testDriveId,
+    this.sellRequestId,
+    this.inquiryId,
   });
 
   factory InboxNotification.fromJson(Json json) => InboxNotification(
@@ -148,6 +156,10 @@ class InboxNotification {
     homeworkId: optInt(json, 'homework_id'),
     reportId: optInt(json, 'report_id'),
     bookingId: optInt(json, 'booking_id'),
+    rentalId: optInt(json, 'rental_id'),
+    testDriveId: optInt(json, 'test_drive_id'),
+    sellRequestId: optInt(json, 'sell_request_id'),
+    inquiryId: optInt(json, 'inquiry_id'),
     createdAt: reqDate(json, 'created_at'),
     read: reqBool(json, 'read'),
   );
@@ -209,6 +221,13 @@ class InboxNotification {
   /// 126 For a travel update: the trip.
   final int? bookingId;
 
+  /// 260 For a showroom update: the rental, test drive, car offered or
+  /// inquiry.
+  final int? rentalId;
+  final int? testDriveId;
+  final int? sellRequestId;
+  final int? inquiryId;
+
   Map<String, dynamic> get target => {
     'type': snake(type),
     'course_id': ?courseId,
@@ -229,6 +248,10 @@ class InboxNotification {
     'report_id': ?reportId,
     'homework_id': ?homeworkId,
     'booking_id': ?bookingId,
+    'rental_id': ?rentalId,
+    'test_drive_id': ?testDriveId,
+    'sell_request_id': ?sellRequestId,
+    'inquiry_id': ?inquiryId,
   };
 }
 

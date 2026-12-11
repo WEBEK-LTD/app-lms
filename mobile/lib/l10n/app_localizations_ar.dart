@@ -13590,4 +13590,908 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get signInAsReviewer => 'تسجيل الدخول كمراجِع';
+
+  @override
+  String get showroomTabCars => 'السيارات';
+
+  @override
+  String get showroomTabRent => 'استئجار سيارة';
+
+  @override
+  String get showroomTabBookings => 'الحجوزات';
+
+  @override
+  String get showroomRentTitle => 'سيارات للإيجار';
+
+  @override
+  String get showroomSellYourCar => 'بِع سيارتك';
+
+  @override
+  String get showroomSearchHint => 'ابحث بالماركة أو الطراز';
+
+  @override
+  String get showroomLoadingCars => 'جارٍ تحميل السيارات';
+
+  @override
+  String get showroomNoCarsTitle => 'لا توجد سيارات مطابقة';
+
+  @override
+  String get showroomNoCarsMessage => 'جرّب عوامل تصفية أقل أو بحثًا آخر.';
+
+  @override
+  String get showroomMake => 'الماركة';
+
+  @override
+  String get showroomModel => 'الطراز';
+
+  @override
+  String get showroomBody => 'نوع الهيكل';
+
+  @override
+  String get showroomFuel => 'الوقود';
+
+  @override
+  String get showroomTransmission => 'ناقل الحركة';
+
+  @override
+  String get showroomYear => 'سنة الصنع';
+
+  @override
+  String get showroomDailyRange => 'السعر لليوم';
+
+  @override
+  String get showroomMileageUpTo => 'المسافة المقطوعة حتى';
+
+  @override
+  String get showroomKmUnit => 'كم';
+
+  @override
+  String get showroomSortYear => 'الأحدث صنعًا';
+
+  @override
+  String get showroomSortMileage => 'الأقل مسافةً';
+
+  @override
+  String get showroomBodySedan => 'سيدان';
+
+  @override
+  String get showroomBodySuv => 'رياضية متعددة الاستخدامات';
+
+  @override
+  String get showroomBodyHatchback => 'هاتشباك';
+
+  @override
+  String get showroomBodyCoupe => 'كوبيه';
+
+  @override
+  String get showroomBodyConvertible => 'مكشوفة';
+
+  @override
+  String get showroomBodyPickup => 'بيك أب';
+
+  @override
+  String get showroomBodyVan => 'فان';
+
+  @override
+  String get showroomBodyWagon => 'ستيشن واغن';
+
+  @override
+  String get showroomBodyMinivan => 'ميني فان';
+
+  @override
+  String get showroomBodySports => 'سيارة رياضية';
+
+  @override
+  String get showroomBodyClassic => 'كلاسيكية';
+
+  @override
+  String get showroomFuelPetrol => 'بنزين';
+
+  @override
+  String get showroomFuelDiesel => 'ديزل';
+
+  @override
+  String get showroomFuelHybrid => 'هجينة';
+
+  @override
+  String get showroomFuelPluginHybrid => 'هجينة قابلة للشحن';
+
+  @override
+  String get showroomFuelElectric => 'كهربائية';
+
+  @override
+  String get showroomFuelLpg => 'غاز مسال';
+
+  @override
+  String get showroomAutomatic => 'أوتوماتيك';
+
+  @override
+  String get showroomManual => 'يدوي';
+
+  @override
+  String get showroomDriveFwd => 'دفع أمامي';
+
+  @override
+  String get showroomDriveRwd => 'دفع خلفي';
+
+  @override
+  String get showroomDriveAwd => 'دفع رباعي';
+
+  @override
+  String get showroomForRent => 'للإيجار';
+
+  @override
+  String get showroomUsed => 'مستعملة';
+
+  @override
+  String get showroomNew => 'جديدة';
+
+  @override
+  String get showroomReserved => 'محجوزة';
+
+  @override
+  String get showroomSold => 'مباعة';
+
+  @override
+  String get showroomRented => 'مؤجّرة';
+
+  @override
+  String showroomKm(String number) {
+    return '$number كم';
+  }
+
+  @override
+  String get showroomPriceOnRequest => 'السعر عند الطلب';
+
+  @override
+  String showroomPerDay(String price) {
+    return '$price لليوم';
+  }
+
+  @override
+  String showroomPerWeek(String price) {
+    return '$price للأسبوع';
+  }
+
+  @override
+  String get showroomNegotiable => 'قابل للتفاوض';
+
+  @override
+  String get showroomFeatured => 'مميّزة';
+
+  @override
+  String get showroomSave => 'احفظ السيارة';
+
+  @override
+  String get showroomUnsave => 'أزلها من المحفوظات';
+
+  @override
+  String get showroomLoadingCar => 'جارٍ تحميل السيارة';
+
+  @override
+  String showroomStockNumber(String reference) {
+    return 'رقم السيارة $reference';
+  }
+
+  @override
+  String get showroomSpecs => 'المواصفات';
+
+  @override
+  String get showroomMileage => 'المسافة المقطوعة';
+
+  @override
+  String get showroomDrive => 'نظام الدفع';
+
+  @override
+  String get showroomEngine => 'المحرك';
+
+  @override
+  String get showroomPower => 'القوة';
+
+  @override
+  String showroomHorsepower(int power) {
+    return '$power حصان';
+  }
+
+  @override
+  String get showroomSeats => 'المقاعد';
+
+  @override
+  String get showroomDoors => 'الأبواب';
+
+  @override
+  String get showroomColour => 'اللون';
+
+  @override
+  String get showroomWarranty => 'الضمان';
+
+  @override
+  String showroomMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count شهر',
+      many: '$count شهرًا',
+      few: '$count أشهر',
+      two: 'شهران',
+      one: 'شهر واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get showroomFeatures => 'التجهيزات';
+
+  @override
+  String get showroomInspection => 'الفحص';
+
+  @override
+  String showroomScore(int score) {
+    return '$score من 100';
+  }
+
+  @override
+  String showroomInspectedOn(String date) {
+    return 'فُحصت في $date';
+  }
+
+  @override
+  String get showroomSimilar => 'سيارات مشابهة';
+
+  @override
+  String get showroomRentByCall => 'اتصل بالمعرض لاستئجار هذه السيارة.';
+
+  @override
+  String get showroomRentThis => 'استأجر هذه السيارة';
+
+  @override
+  String get showroomBookTestDrive => 'احجز تجربة قيادة';
+
+  @override
+  String get showroomAsk => 'اسأل';
+
+  @override
+  String get showroomFinanceTitle => 'الأقساط الشهرية';
+
+  @override
+  String showroomPerMonth(String price) {
+    return '$price شهريًا';
+  }
+
+  @override
+  String showroomFinanceLine(String down, String percent, String rate) {
+    return 'دفعة أولى $down ($percent%)، وفائدة $rate% سنويًا';
+  }
+
+  @override
+  String get showroomFinanceNote =>
+      'هذا تقدير وليس عرض تمويل. يؤكد المعرض الشروط.';
+
+  @override
+  String get showroomVisit => 'زُر المعرض';
+
+  @override
+  String showroomHours(String opens, String closes) {
+    return 'مفتوح من $opens إلى $closes';
+  }
+
+  @override
+  String showroomClosedOn(String days) {
+    return 'مغلق أيام $days';
+  }
+
+  @override
+  String get showroomAskTitle => 'اسأل المعرض';
+
+  @override
+  String get showroomKindQuestion => 'سؤال';
+
+  @override
+  String get showroomKindQuote => 'عرض سعر';
+
+  @override
+  String get showroomKindCallBack => 'اتصلوا بي';
+
+  @override
+  String showroomInquiryTemplate(String car) {
+    return 'مرحبًا، أنا مهتم بسيارة $car. هل ما زالت متاحة؟';
+  }
+
+  @override
+  String get showroomWriteQuestion => 'اكتب سؤالك.';
+
+  @override
+  String get showroomInquirySent => 'أُرسل. سيرد عليك المعرض.';
+
+  @override
+  String get showroomYourPhone => 'رقم هاتفك';
+
+  @override
+  String get showroomPhoneHelp => 'ليتمكن المعرض من الاتصال بك.';
+
+  @override
+  String get showroomYourDetails => 'بياناتك';
+
+  @override
+  String get showroomNoteHint => 'ملاحظة للمعرض (اختياري)';
+
+  @override
+  String get showroomRentOff => 'الاستئجار غير متاح';
+
+  @override
+  String get showroomRentOffMessage =>
+      'لا يؤجّر هذا المعرض السيارات عبر التطبيق.';
+
+  @override
+  String get showroomNotBookable => 'لا يمكن استئجارها عبر التطبيق الآن';
+
+  @override
+  String get showroomNotBookableMessage => 'اتصل بالمعرض لتسأل عن استئجارها.';
+
+  @override
+  String get showroomLoadingDays => 'جارٍ تحميل الأيام المتاحة';
+
+  @override
+  String get showroomChooseDays => 'اختر أيامك';
+
+  @override
+  String get showroomTapPickup => 'اضغط على يوم الاستلام ثم على يوم الإرجاع.';
+
+  @override
+  String get showroomTapReturn => 'اضغط الآن على يوم الإرجاع.';
+
+  @override
+  String get showroomClosedThatDay => 'المعرض مغلق في ذلك اليوم.';
+
+  @override
+  String get showroomDaysTaken =>
+      'السيارة محجوزة في بعض تلك الأيام. يُرجى اختيار أيام أخرى.';
+
+  @override
+  String showroomDaysRule(int min, int max) {
+    return 'استأجرها من $min إلى $max يومًا.';
+  }
+
+  @override
+  String get showroomPickupDay => 'الاستلام';
+
+  @override
+  String get showroomReturnDay => 'الإرجاع';
+
+  @override
+  String get showroomTaken => 'محجوز';
+
+  @override
+  String get showroomClosed => 'مغلق';
+
+  @override
+  String get showroomEarlierMonth => 'الشهر السابق';
+
+  @override
+  String get showroomLaterMonth => 'الشهر التالي';
+
+  @override
+  String showroomDaysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم',
+      many: '$count يومًا',
+      few: '$count أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get showroomPickupTime => 'وقت الاستلام';
+
+  @override
+  String get showroomDeliveryTime => 'وقت التوصيل';
+
+  @override
+  String get showroomNoTimesToday =>
+      'لم تبقَ أوقات استلام اليوم. يُرجى اختيار يوم آخر.';
+
+  @override
+  String get showroomExtras => 'الإضافات';
+
+  @override
+  String get showroomInsurance => 'التأمين';
+
+  @override
+  String get showroomDelivery => 'أحضروا السيارة إليّ';
+
+  @override
+  String get showroomFree => 'مجانًا';
+
+  @override
+  String get showroomDeliveryAddress => 'عنوان التوصيل';
+
+  @override
+  String get showroomWriteAddress => 'اكتب العنوان الذي تُحضَر إليه السيارة.';
+
+  @override
+  String showroomRentAndPay(String amount) {
+    return 'استأجر وادفع $amount';
+  }
+
+  @override
+  String get showroomRentNow => 'استأجر الآن';
+
+  @override
+  String get showroomRentalBooked => 'تم حجز الإيجار.';
+
+  @override
+  String get showroomPaidMessage => 'شكرًا لك. تمت عملية الدفع.';
+
+  @override
+  String get showroomNotPaidMessage =>
+      'لم يتم الدفع بعد. ادفع قبل انتهاء مهلة الحجز للاحتفاظ بالسيارة.';
+
+  @override
+  String get showroomPriceTitle => 'السعر';
+
+  @override
+  String get showroomRentLabel => 'الإيجار';
+
+  @override
+  String get showroomTotal => 'الإجمالي';
+
+  @override
+  String get showroomPayInApp => 'يُدفع في التطبيق';
+
+  @override
+  String get showroomDepositNow => 'العربون المدفوع في التطبيق';
+
+  @override
+  String get showroomAtPickup => 'عند الاستلام';
+
+  @override
+  String get showroomSecurityDeposit => 'مبلغ التأمين';
+
+  @override
+  String showroomSecurityOnline(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'يُدفع الآن في التطبيق ويُعاد خلال $count يوم من الإرجاع.',
+      many: 'يُدفع الآن في التطبيق ويُعاد خلال $count يومًا من الإرجاع.',
+      few: 'يُدفع الآن في التطبيق ويُعاد خلال $count أيام من الإرجاع.',
+      two: 'يُدفع الآن في التطبيق ويُعاد خلال يومين من الإرجاع.',
+      one: 'يُدفع الآن في التطبيق ويُعاد خلال يوم واحد من الإرجاع.',
+      zero: 'يُدفع الآن في التطبيق ويُعاد عند الإرجاع.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String showroomSecurityAtShowroom(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'يُدفع في المعرض عند الاستلام ويُعاد خلال $count يوم من الإرجاع.',
+      many: 'يُدفع في المعرض عند الاستلام ويُعاد خلال $count يومًا من الإرجاع.',
+      few: 'يُدفع في المعرض عند الاستلام ويُعاد خلال $count أيام من الإرجاع.',
+      two: 'يُدفع في المعرض عند الاستلام ويُعاد خلال يومين من الإرجاع.',
+      one: 'يُدفع في المعرض عند الاستلام ويُعاد خلال يوم واحد من الإرجاع.',
+      zero: 'يُدفع في المعرض عند الاستلام ويُعاد عند الإرجاع.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get showroomDueNow => 'المستحق الآن';
+
+  @override
+  String showroomCancelHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'إلغاء مجاني حتى $count ساعة قبل الاستلام.',
+      many: 'إلغاء مجاني حتى $count ساعة قبل الاستلام.',
+      few: 'إلغاء مجاني حتى $count ساعات قبل الاستلام.',
+      two: 'إلغاء مجاني حتى ساعتين قبل الاستلام.',
+      one: 'إلغاء مجاني حتى ساعة واحدة قبل الاستلام.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get showroomRentalTerms => 'شروط الإيجار';
+
+  @override
+  String get showroomRentalTitle => 'الإيجار';
+
+  @override
+  String get showroomLoadingRental => 'جارٍ تحميل الإيجار';
+
+  @override
+  String showroomReference(String reference) {
+    return 'الحجز $reference';
+  }
+
+  @override
+  String showroomPayBy(String time) {
+    return 'ادفع قبل $time للاحتفاظ بالسيارة.';
+  }
+
+  @override
+  String showroomPayAmount(String amount) {
+    return 'ادفع $amount';
+  }
+
+  @override
+  String get showroomCancelRental => 'إلغاء الإيجار';
+
+  @override
+  String get showroomCancelRentalTitle => 'هل تريد إلغاء هذا الإيجار؟';
+
+  @override
+  String get showroomCancelRentalMessage =>
+      'ستصبح السيارة متاحة للآخرين من جديد.';
+
+  @override
+  String get showroomCancelPaidMessage =>
+      'يخضع أي استرداد لشروط الإلغاء لدى المعرض.';
+
+  @override
+  String get showroomRentalCancelled => 'أُلغي الإيجار.';
+
+  @override
+  String get showroomCancelledByYou => 'ألغيت هذا الإيجار.';
+
+  @override
+  String get showroomCancelledUnpaid => 'أُلغي لأنه لم يُدفع في الوقت المحدد.';
+
+  @override
+  String get showroomCancelledByShowroom => 'ألغى المعرض هذا الإيجار.';
+
+  @override
+  String get showroomYourDays => 'أيامك';
+
+  @override
+  String get showroomBroughtOn => 'التوصيل إليك';
+
+  @override
+  String get showroomBroughtTo => 'العنوان';
+
+  @override
+  String showroomDayAt(String day, String time) {
+    return '$day الساعة $time';
+  }
+
+  @override
+  String get showroomIncluded => 'مشمول';
+
+  @override
+  String get showroomPayment => 'الدفع';
+
+  @override
+  String get showroomState => 'الحالة';
+
+  @override
+  String get showroomRefund => 'المبلغ المسترد';
+
+  @override
+  String get showroomWhereToPickUp => 'مكان الاستلام';
+
+  @override
+  String get showroomBringLicence =>
+      'أحضر رخصة القيادة وبطاقة الهوية عند استلام السيارة.';
+
+  @override
+  String get showroomAwaitingPayment => 'بانتظار الدفع';
+
+  @override
+  String get showroomConfirmed => 'مؤكَّد';
+
+  @override
+  String get showroomPickedUp => 'تم الاستلام';
+
+  @override
+  String get showroomReturned => 'أُعيدت';
+
+  @override
+  String get showroomCancelled => 'ملغى';
+
+  @override
+  String get showroomUnpaid => 'غير مدفوع';
+
+  @override
+  String get showroomDepositPaid => 'دُفع العربون';
+
+  @override
+  String get showroomPaid => 'مدفوع';
+
+  @override
+  String get showroomRefundDue => 'الاسترداد قيد التنفيذ';
+
+  @override
+  String get showroomRefunded => 'تم الاسترداد';
+
+  @override
+  String get showroomSecurityDue => 'مستحق الدفع';
+
+  @override
+  String get showroomSecurityHeld => 'محتجز لدى المعرض';
+
+  @override
+  String get showroomSecurityReturnDue => 'قيد الإعادة';
+
+  @override
+  String get showroomSecurityReturned => 'أُعيد';
+
+  @override
+  String get showroomTestDrivesOff => 'تجارب القيادة غير متاحة';
+
+  @override
+  String showroomTestDriveIntro(int minutes) {
+    return 'تجربة قيادة لنحو $minutes دقيقة مع فريق المعرض. اختر يومًا ووقتًا، ويؤكد المعرض الموعد.';
+  }
+
+  @override
+  String get showroomChooseDay => 'اليوم';
+
+  @override
+  String get showroomChooseTime => 'اختر وقتًا';
+
+  @override
+  String get showroomNoTimesThatDay =>
+      'لا أوقات متاحة في ذلك اليوم. يُرجى اختيار يوم آخر.';
+
+  @override
+  String showroomBookAt(String day, String time) {
+    return 'احجز $day الساعة $time';
+  }
+
+  @override
+  String get showroomTestDriveBooked => 'طُلبت تجربة القيادة. سيؤكدها المعرض.';
+
+  @override
+  String get showroomTestDrive => 'تجربة قيادة';
+
+  @override
+  String get showroomDetails => 'التفاصيل';
+
+  @override
+  String get showroomHowLong => 'المدة';
+
+  @override
+  String showroomMinutes(int minutes) {
+    return '$minutes دقيقة';
+  }
+
+  @override
+  String get showroomTheirReply => 'رد المعرض';
+
+  @override
+  String get showroomCancelTestDrive => 'إلغاء تجربة القيادة';
+
+  @override
+  String get showroomCancelTestDriveTitle => 'هل تريد إلغاء تجربة القيادة هذه؟';
+
+  @override
+  String get showroomCancelTestDriveMessage => 'سيُبلَّغ المعرض بذلك.';
+
+  @override
+  String get showroomTestDriveCancelled => 'أُلغيت تجربة القيادة.';
+
+  @override
+  String get showroomRentals => 'الإيجارات';
+
+  @override
+  String get showroomTestDrives => 'تجارب القيادة';
+
+  @override
+  String get showroomCarsOffered => 'السيارات المعروضة';
+
+  @override
+  String get showroomInquiries => 'الاستفسارات';
+
+  @override
+  String get showroomSignInTitle => 'سجّل الدخول لترى حجوزاتك';
+
+  @override
+  String get showroomSignInMessage =>
+      'تُحفظ هنا إيجاراتك وتجارب القيادة والسيارات التي عرضتها واستفساراتك.';
+
+  @override
+  String get showroomNothingHere => 'لا شيء لعرضه هنا';
+
+  @override
+  String get showroomNoRentals => 'لا إيجارات بعد';
+
+  @override
+  String get showroomNoRentalsMessage => 'تظهر هنا السيارات التي تستأجرها.';
+
+  @override
+  String get showroomSeeCarsForRent => 'تصفّح السيارات للإيجار';
+
+  @override
+  String showroomDayToDay(String from, String to) {
+    return 'من $from إلى $to';
+  }
+
+  @override
+  String get showroomNoTestDrives => 'لا تجارب قيادة بعد';
+
+  @override
+  String get showroomNoTestDrivesMessage => 'احجز واحدة من صفحة أي سيارة.';
+
+  @override
+  String get showroomOfferAnother => 'اعرض سيارة أخرى';
+
+  @override
+  String get showroomNoCarsOffered => 'لم تعرض أي سيارة بعد';
+
+  @override
+  String get showroomNoCarsOfferedMessage =>
+      'اعرض سيارتك وسيقدّم لك المعرض عرضًا.';
+
+  @override
+  String showroomOfferOf(String amount) {
+    return 'العرض: $amount';
+  }
+
+  @override
+  String get showroomAskShowroom => 'اطرح سؤالًا على المعرض';
+
+  @override
+  String get showroomNoInquiries => 'لا استفسارات بعد';
+
+  @override
+  String get showroomNoInquiriesMessage => 'تظهر هنا أسئلتك للمعرض مع ردوده.';
+
+  @override
+  String get showroomCarOffered => 'السيارة المعروضة';
+
+  @override
+  String get showroomTheirOffer => 'عرض المعرض';
+
+  @override
+  String get showroomWhatYouSent => 'ما أرسلته';
+
+  @override
+  String get showroomTrim => 'الفئة';
+
+  @override
+  String get showroomAskingPrice => 'السعر المطلوب';
+
+  @override
+  String get showroomPhotos => 'الصور';
+
+  @override
+  String get showroomInquiry => 'الاستفسار';
+
+  @override
+  String get showroomYouAsked => 'سؤالك';
+
+  @override
+  String get showroomNoReplyYet => 'لا رد بعد. سيرد المعرض قريبًا.';
+
+  @override
+  String get showroomRequested => 'بانتظار المعرض';
+
+  @override
+  String get showroomCompleted => 'تمت';
+
+  @override
+  String get showroomReceived => 'تم الاستلام';
+
+  @override
+  String get showroomContacted => 'تم التواصل';
+
+  @override
+  String get showroomOfferMade => 'قُدّم عرض';
+
+  @override
+  String get showroomBought => 'اشتراها المعرض';
+
+  @override
+  String get showroomDeclined => 'مرفوض';
+
+  @override
+  String get showroomWaitingReply => 'بانتظار الرد';
+
+  @override
+  String get showroomAnswered => 'تم الرد';
+
+  @override
+  String get showroomClosedInquiry => 'مغلق';
+
+  @override
+  String get showroomSellOff => 'بيع سيارتك غير متاح';
+
+  @override
+  String get showroomSellSignIn => 'سجّل الدخول لتعرض سيارتك على المعرض.';
+
+  @override
+  String get showroomSellIntro =>
+      'أخبرنا عن سيارتك وأضف صورًا. سيطّلع عليها المعرض ويقدّم لك عرضًا.';
+
+  @override
+  String get showroomYourCar => 'سيارتك';
+
+  @override
+  String get showroomRequired => 'مطلوب';
+
+  @override
+  String showroomYearRule(int year) {
+    return 'سنة من 1950 إلى $year';
+  }
+
+  @override
+  String get showroomMileageKm => 'المسافة المقطوعة (كم)';
+
+  @override
+  String get showroomTrimOptional => 'الفئة (اختياري)';
+
+  @override
+  String get showroomColourOptional => 'اللون (اختياري)';
+
+  @override
+  String showroomPhotosCount(int count, int max) {
+    return 'الصور ($count من $max)';
+  }
+
+  @override
+  String get showroomAddPhoto => 'أضف صورة';
+
+  @override
+  String get showroomRemovePhoto => 'أزل الصورة';
+
+  @override
+  String get showroomPhotoType =>
+      'اختر صورة JPEG أو PNG أو WebP لا يتجاوز حجمها 8 ميغابايت.';
+
+  @override
+  String get showroomPriceAndContact => 'السعر والتواصل';
+
+  @override
+  String showroomAskingOptional(String currency) {
+    return 'السعر الذي تطلبه بعملة $currency (اختياري)';
+  }
+
+  @override
+  String get showroomAskingHelp => 'اتركه فارغًا لتحصل على عرض المعرض.';
+
+  @override
+  String get showroomNotesOptional => 'أي شيء آخر عن السيارة (اختياري)';
+
+  @override
+  String showroomSendingPhotos(int index, int total) {
+    return 'جارٍ إرسال الصورة $index من $total';
+  }
+
+  @override
+  String get showroomSendOffer => 'أرسل إلى المعرض';
+
+  @override
+  String get showroomOfferSent => 'أُرسلت. سيعود إليك المعرض بعرض.';
+
+  @override
+  String get showroomSavedSignIn => 'سجّل الدخول لحفظ السيارات';
+
+  @override
+  String get showroomSavedSignInMessage =>
+      'تبقى السيارات المحفوظة على جميع أجهزتك.';
+
+  @override
+  String get showroomNoSaved => 'لا سيارات محفوظة بعد';
+
+  @override
+  String get showroomNoSavedMessage =>
+      'اضغط على القلب في أي سيارة لتحفظها هنا.';
+
+  @override
+  String get showroomBrowseCars => 'تصفّح السيارات';
+
+  @override
+  String get noNotificationsMessageShowroom =>
+      'ستظهر هنا أخبار إيجاراتك وتجارب القيادة والعروض.';
+
+  @override
+  String get showroomNotFound => 'لم نعثر على هذا. ربما أُزيل.';
 }

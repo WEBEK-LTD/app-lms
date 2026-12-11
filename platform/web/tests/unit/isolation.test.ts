@@ -10,7 +10,7 @@ import { newApp } from "@/lib/app/setup";
 import { memberForHostedUser } from "@/lib/chat/service";
 import { sha256Hex } from "@/lib/crypto/tokens";
 import { MemoryStore } from "@/lib/data/memory";
-import { DEFAULT_BOOKING_SETUP, DEFAULT_CATALOG_SETTINGS, type App, type CatalogOrder, type Client, type CourseSetup, type User } from "@/lib/data/types";
+import { DEFAULT_BOOKING_SETUP, DEFAULT_CATALOG_SETTINGS, type App, type CatalogOrder, type Client, type CourseSetup, type ShowroomVehicleInput, type User } from "@/lib/data/types";
 import { connectorFor } from "@/lib/hosted/connectors";
 import { encodeJwt } from "@/lib/hosted/jwt";
 import { scheduleAppNotification } from "@/lib/hosted/scheduled-notifications";
@@ -75,8 +75,16 @@ async function addApp(store: MemoryStore, client: Client, app: Partial<App> & Pi
   return full;
 }
 
+/** 260 A car for sale of the other client's showroom. */
+function showroomCar(appId: string): ShowroomVehicleInput {
+  return {
+    appId, listing: "sale", condition: "used", make: MARK, model: MARK, year: 2024, trim: null, body: "suv", fuel: "petrol", transmission: "automatic", drive: null, mileageKm: 1000, colour: null, engine: null, horsepower: null, seats: null, doors: null,
+    reference: MARK, vin: MARK, priceCents: 100_00, negotiable: false, dailyCents: null, weeklyCents: null, description: MARK, photos: [], features: [], inspection: null, warrantyMonths: null, status: "available", featured: false, active: true, position: 1, sample: false,
+  };
+}
+
 /** One app of each kind the Owner API serves. */
-type Kinds = Record<"shop" | "clinic" | "gym" | "school" | "news" | "estate" | "events" | "donations" | "delivery" | "food" | "rides" | "k12" | "taxi" | "travel", App>;
+type Kinds = Record<"shop" | "clinic" | "gym" | "school" | "news" | "estate" | "events" | "donations" | "delivery" | "food" | "rides" | "k12" | "taxi" | "travel" | "showroom", App>;
 
 async function appsOf(store: MemoryStore, client: Client, name: string, courses: CourseSetup["courses"]): Promise<Kinds> {
   return {
@@ -107,6 +115,8 @@ async function appsOf(store: MemoryStore, client: Client, name: string, courses:
     taxi: await addApp(store, client, { appType: "rides", vertical: "taxi", appName: `${name} taxi`, connector: { kind: "rides" }, catalogSettings: { ...DEFAULT_CATALOG_SETTINGS } }),
     // 126 A travel company: hotels and flights.
     travel: await addApp(store, client, { appType: "travel", appName: `${name} travel`, connector: { kind: "travel" }, catalogSettings: { ...DEFAULT_CATALOG_SETTINGS } }),
+    // 260 A car showroom: cars for sale and for rent.
+    showroom: await addApp(store, client, { appType: "car_showroom", appName: `${name} showroom`, connector: { kind: "showroom" }, catalogSettings: { ...DEFAULT_CATALOG_SETTINGS } }),
   };
 }
 
@@ -714,7 +724,34 @@ describe("79.3 one client never reaches another's data through the Owner API", (
     );
     if (!theirTrip.ok) throw new Error("trip");
     const theirAlert = await store.createTravelAlert({ appId: trip, userId: traveller.id, kind: "flight", from: "CAI", to: "LXR", month: null, roundTrip: true, nights: 4, travellers: 1, maxCents: null, firstCents: null, lastCents: null, createdAt: NOW, updatedAt: NOW });
+    // 260 Their car, a rental, a test drive and a car offered by their customer.
+    const showroomApp = theirs.showroom.id;
+    const theirCar = await store.createShowroomVehicle(showroomCar(showroomApp), NOW);
+    const driver = (await store.createHostedUser({ appId: showroomApp, phone: "+201004446666", name: `${MARK} driver`, email: null, city: null, now: NOW }))!;
+    const contactOf = { name: MARK, phone: "+201004446666", email: null };
+    const bookedCar = { make: MARK, model: MARK, year: 2024, photo: null };
+    const theirRental = await store.createShowroomRental(
+      {
+        appId: showroomApp, vehicleId: theirCar.id, userId: driver.id, reference: "R-THEIRS", status: "confirmed", pickupDate: "2026-11-14", returnDate: "2026-11-16", pickupTime: "10:00",
+        delivery: null, insurance: false, contact: contactOf, note: MARK, vehicle: bookedCar, currency: "USD",
+        price: { days: 2, dailyCents: 100_00, weeks: 0, rentCents: 200_00, insuranceCents: 0, deliveryCents: 0, totalCents: 200_00, paymentMode: "full", payNowCents: 200_00, atPickupCents: 0, securityMode: "none", securityCents: 0, dueNowCents: 200_00 },
+        paidCents: 200_00, refundCents: 0, paymentStatus: "paid", securityStatus: "none", orderId: null, holdUntil: null, cancellation: null, changes: [], lang: "en", sample: false, createdAt: NOW, updatedAt: NOW,
+      },
+      () => null,
+      NOW,
+    );
+    if (!theirRental.ok) throw new Error("rental");
+    const theirDrive = await store.createShowroomTestDrive(
+      { appId: showroomApp, vehicleId: theirCar.id, userId: driver.id, status: "requested", startsAt: new Date("2026-11-14T10:00:00Z"), minutes: 30, contact: contactOf, note: MARK, vehicle: bookedCar, reply: null, lang: "en", createdAt: NOW, updatedAt: NOW },
+      () => null,
+    );
+    if (!theirDrive.ok) throw new Error("test drive");
+    const theirOffer = await store.createShowroomSellRequest({ appId: showroomApp, userId: driver.id, status: "new", make: MARK, model: MARK, year: 2019, trim: null, mileageKm: 1, fuel: null, transmission: null, colour: null, askingCents: null, currency: "USD", notes: MARK, photos: [], contact: contactOf, offerCents: null, reply: null, lang: "en", createdAt: NOW, updatedAt: NOW });
     Object.assign(hostedIds, {
+      vehicle_id: String(theirCar.id),
+      rental_id: String(theirRental.rental.id),
+      test_drive_id: String(theirDrive.testDrive.id),
+      sell_request_id: String(theirOffer.id),
       hotel_id: String(theirHotel.id),
       flight_id: String(theirFlight.id),
       booking_id: String(theirTrip.booking.id),
@@ -850,6 +887,7 @@ describe("79.3 one client never reaches another's data through the Owner API", (
     if (/^\/(school|classroom|staff|parent)\//.test(route)) return "k12";
     if (/^\/taxi\//.test(route)) return "taxi";
     if (/^\/(travel|me\/travel)\//.test(route)) return "travel";
+    if (/^\/(showroom|me\/showroom)\//.test(route)) return "showroom";
     return "shop";
   }
 
@@ -929,7 +967,7 @@ describe("79.3 one client never reaches another's data through the Owner API", (
       const where = `${op.method} ${op.route} on the caller's app`;
       // Taking something off the customer's own list: what isn't there is already off it.
       // 212 A store's wishlist, back in stock and the review of the caller: their own rows only, a no-op elsewhere.
-      if (op.method === "DELETE" && (/^\/me\/(favorites|wishlist)\//.test(op.route) || /^\/store\/(wishlist\/|products\/\{product_id\}\/(back-in-stock|reviews\/mine))/.test(op.route))) expect(result.status === 204 || result.status >= 400, where).toBe(true);
+      if (op.method === "DELETE" && (/^\/me\/(favorites|wishlist|showroom\/saved)\//.test(op.route) || /^\/store\/(wishlist\/|products\/\{product_id\}\/(back-in-stock|reviews\/mine))/.test(op.route))) expect(result.status === 204 || result.status >= 400, where).toBe(true);
       else expect(result.status, where).toBeGreaterThanOrEqual(400);
       expect(JSON.stringify(result.body ?? null), where).not.toContain(MARK);
       tried++;

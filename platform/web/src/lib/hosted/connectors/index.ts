@@ -12,6 +12,7 @@ import { DeliveryConnector } from "./delivery";
 import { FoodConnector } from "./food";
 import { TaxiConnector } from "./taxi";
 import { TravelConnector } from "./travel";
+import { ShowroomConnector } from "./showroom";
 import { serviceAccountOf } from "../notify";
 import { ListingsConnector, type ListingsDeps } from "./listings";
 import { platformConnector } from "./platforms";
@@ -90,6 +91,8 @@ export function connectorFor(
     rides?: boolean;
     /** 126 Travel apps are in the app's plan. */
     travel?: boolean;
+    /** 260 Car showrooms are in the app's plan. */
+    showroom?: boolean;
     /** 91.3 A customer asked to return an order. */
     onReturnRequested?: CatalogDeps["onReturnRequested"];
     /** 45 Lessons of courses managed in Yallapp may be saved for offline viewing (lib/courses/downloads.ts). */
@@ -133,6 +136,8 @@ function sourceConnector(app: App, key: Buffer, deps: Parameters<typeof connecto
   }
   // 126 Hotels and flights from the dashboard (lib/travel/sources.ts).
   if (app.connector?.kind === "travel") return new TravelConnector({ ...deps, app });
+  // 260 A car showroom: its cars for sale and for rent, rentals, test drives, cars offered and inquiries.
+  if (app.connector?.kind === "showroom") return new ShowroomConnector({ ...deps, app });
   if (app.connector?.kind === "platform") return platformConnector(app, key, deps, fetcher);
   if (app.connector?.kind === "shopify") {
     const token = shopifyToken(app, key);

@@ -13,6 +13,7 @@ import '../../../core/web/url_policy.dart';
 import '../../../core/web/web_page_screen.dart';
 import '../../../core/auth/auth_controller.dart';
 import '../../travel/travel_paths.dart';
+import '../../car_showroom/showroom_paths.dart';
 import '../account/sign_out.dart';
 import 'more_tabs.dart';
 import 'screen_page.dart';
@@ -408,6 +409,8 @@ String? itemLocation(ItemRef item, AppType appType) {
     (ItemSource.schoolNews, AppType.school) => Paths.schoolPart('news'),
     // 126 A hotel opens on its page.
     (ItemSource.hotels, AppType.travel) => TravelPaths.hotel(id),
+    // 260 A car opens on its page.
+    (ItemSource.showroomCars, AppType.carShowroom) => ShowroomPaths.car(id),
     _ => null,
   };
 }
@@ -428,6 +431,7 @@ String? searchLocation(
     Paths.articlesFiltered(focus: true),
   (ItemSource.events, AppType.events) => Paths.eventsFiltered(focus: true),
   (ItemSource.hotels, AppType.travel) => TravelPaths.hotels,
+  (ItemSource.showroomCars, AppType.carShowroom) => ShowroomPaths.cars,
   _ => null,
 };
 

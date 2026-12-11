@@ -15,7 +15,7 @@ import 'paths.dart';
 typedef LinkKindRule = ({String route, String id, Set<AppType> types});
 
 /// 235 A Community app has no links of these kinds yet (its screens are
-/// its own).
+/// its own), 260 nor a car showroom.
 const _allTypes = {
   AppType.lms,
   AppType.store,

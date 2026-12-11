@@ -1,6 +1,8 @@
 // 126 A travel project's samples.
 import { makeTravelSamples } from "../travel/samples";
 import { saveTravelPhoto } from "../demo/travel";
+// 260 B A car showroom's samples.
+import { makeShowroomSamples, saveShowroomPhoto } from "../showroom/samples";
 import { addDays, localToUtc, utcToLocal } from "../bookings/time";
 import { bookingSetup } from "../bookings/setup";
 import { catalogSettings } from "../catalog/settings";
@@ -119,7 +121,21 @@ const SEEDERS: Record<SampleList, (s: Seeding) => Promise<boolean>> = {
   // 126 Safra's hotels, rooms and flights (lib/travel/samples.ts), in a travel project.
   hotels: (s) => seedTravel(s, "hotels"),
   flights: (s) => seedTravel(s, "flights"),
+  // 260 B The showroom's sample cars (lib/showroom/samples.ts), with its settings' rental examples where it has none.
+  showroom_cars: seedShowroom,
 };
+
+async function seedShowroom(s: Seeding): Promise<boolean> {
+  const made = await makeShowroomSamples({
+    store: s.deps.store,
+    app: s.app,
+    now: s.deps.now,
+    lang: s.lang,
+    sample: true,
+    photo: (name) => saveShowroomPhoto(s.deps, { clientId: s.app.clientId, appId: s.app.id }, name, "product_image"),
+  });
+  return made > 0;
+}
 
 async function seedTravel(s: Seeding, only: "hotels" | "flights"): Promise<boolean> {
   const made = await makeTravelSamples({

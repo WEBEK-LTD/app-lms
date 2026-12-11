@@ -14,6 +14,8 @@ import { settleFee } from "../rides/flow";
 import { payRide } from "../rides/payment";
 import { payTravelBooking } from "../travel/payment";
 import { tellTraveller } from "../hosted/connectors/travel";
+import { tellShowroom } from "../showroom/notify";
+import { payShowroomRental } from "../showroom/rentals";
 import { membershipEnd } from "../bookings/memberships";
 import { spendOrderPoints } from "./loyalty";
 import { taxLabel } from "./tax";
@@ -504,6 +506,9 @@ export async function deliverPaidOrder(store: DataStore, app: App, order: Catalo
   // 126 A travel booking paid online is confirmed, and the traveller told.
   const trip = await payTravelBooking(store, app, order, now);
   if (trip?.status === "confirmed") await tellTraveller(store, app, trip, "confirmed", now);
+  // 260 A showroom rental paid online is confirmed, and the customer told.
+  const rental = await payShowroomRental(store, app, order, now);
+  if (rental?.status === "confirmed") await tellShowroom(store, app, { rental }, "rental_confirmed", rental.reference, "", now);
   // 105.4 A school fee is paid, with its receipt, and the family is told.
   const fee = await payFee(store, app, order, now);
   if (fee) await tellFeePaid({ store, app, now }, fee).catch(() => undefined);

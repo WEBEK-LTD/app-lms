@@ -213,6 +213,9 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   travel_hotels: "content",
   travel_rooms: "content",
   travel_flights: "content",
+  // 260 A car showroom's cars and settings.
+  showroom_settings: "content",
+  showroom_vehicles: "content",
 
   // The app's people and what they did.
   hosted_users: "customers",
@@ -283,6 +286,7 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   travel_saved: "customers",
   travel_alerts: "customers",
   travel_reviews: "customers",
+  showroom_saved: "customers",
 
   // Orders, bookings and payments.
   catalog_orders: "orders",
@@ -304,6 +308,11 @@ export const APP_TABLES: Record<string, AppTableRole> = {
   store_purchase_events: "orders",
   payment_refunds: "orders",
   travel_bookings: "orders",
+  // 260 A showroom's rentals, test drives, cars offered and inquiries.
+  showroom_rentals: "orders",
+  showroom_test_drives: "orders",
+  showroom_sell_requests: "orders",
+  showroom_inquiries: "orders",
   listing_inquiries: "orders",
   // 210 A shop's custom-order requests, like a listing's inquiries.
   store_requests: "orders",

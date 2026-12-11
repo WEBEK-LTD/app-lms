@@ -307,7 +307,7 @@ async function shopCurrencyOf(ctx: HostedContext): Promise<string | null> {
   try {
     const extra = (await ctx.connector.config()) as Record<string, { currency?: unknown } | undefined>;
     // 180.12–180.13 travel, listings and donations too.
-    return currencyCodeOf(extra.store?.currency ?? extra.food?.currency ?? extra.events?.currency ?? extra.bookings?.currency ?? extra.travel?.currency ?? extra.listings?.currency ?? extra.donations?.currency);
+    return currencyCodeOf(extra.store?.currency ?? extra.food?.currency ?? extra.events?.currency ?? extra.bookings?.currency ?? extra.travel?.currency ?? extra.showroom?.currency ?? extra.listings?.currency ?? extra.donations?.currency);
   } catch {
     return null;
   }
@@ -710,6 +710,8 @@ async function config(ctx: HostedContext, req: HostedRequest): Promise<HostedRes
     ...(extra.rides ? { rides: extra.rides } : {}),
     // 126 Travel: hotels and flights
     ...(extra.travel ? { travel: extra.travel } : {}),
+    // 260 A car showroom
+    ...(extra.showroom ? { showroom: extra.showroom } : {}),
     // 235 A community app: its community is the Community API under this app (/api/app/{app_id}/community/v1).
     ...(app.appType === "community" ? { community: {} } : {}),
     // 105.9 Live taxi on the map
@@ -1639,6 +1641,11 @@ export function notificationJson(n: HostedNotification, readAt: Date | null) {
     // 126 The trip and the price alert they open.
     ...(n.data?.booking_id ? { booking_id: numberOf(n.data.booking_id) } : {}),
     ...(n.data?.alert_id ? { alert_id: numberOf(n.data.alert_id) } : {}),
+    // 260 The showroom's rental, test drive, car offered or inquiry it opens.
+    ...(n.data?.rental_id ? { rental_id: numberOf(n.data.rental_id) } : {}),
+    ...(n.data?.test_drive_id ? { test_drive_id: numberOf(n.data.test_drive_id) } : {}),
+    ...(n.data?.sell_request_id ? { sell_request_id: numberOf(n.data.sell_request_id) } : {}),
+    ...(n.data?.inquiry_id ? { inquiry_id: numberOf(n.data.inquiry_id) } : {}),
     ...(n.articleId ? { article_id: n.articleId } : {}),
     ...(n.eventId ? { event_id: n.eventId } : {}),
     ...(n.campaignId ? { campaign_id: n.campaignId } : {}),
