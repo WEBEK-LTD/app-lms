@@ -19,6 +19,11 @@ The owner approved the **Light Stage** direction on 10 December 2026 (see
 "premium" from now on: a light pearl-and-blush stage, products as cut-outs
 standing in space, glass, giant type, and motion everywhere. No dark stages.
 
+Herbier has its own approved direction, **Greenhouse** (11 December 2026, see
+`GREENHOUSE.md` and `art-direction/herbier/`): a sunlit glasshouse whose sky
+follows the hour, Syne capitals, a poppy accent, the Colour Bloom of every
+product, and a 3D greenhouse corridor. Same bar, different world.
+
 ## Nothing traditional, at all
 
 The owner's words: "I don't want anything traditional, at all, at all, at all."

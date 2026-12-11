@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/syne/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/syne/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/syne/800.css">
+<link rel="stylesheet" href="node_modules/@fontsource-variable/manrope/index.css">
+<link rel="stylesheet" href="node_modules/@fontsource/space-mono/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/space-mono/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/alexandria/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/alexandria/700.css">
+<style>
+:root{--bg:#F3F5EF;--ink:#15201A;--mute:#7A867E;--poppy:#FF4D2E;--leaf:#2E6B4E;--hair:rgba(21,32,26,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1860px;display:flex;background:#000;font-family:"Manrope Variable",sans-serif;color:var(--ink)}
+.page{width:1440px;background:var(--bg);position:relative;overflow:hidden}
+.m{font-family:"Space Mono",monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.sy{font-family:"Syne",sans-serif}
+.pin{position:absolute;z-index:90;width:34px;height:34px;border-radius:50%;background:#FF2D78;color:#fff;font:700 15px/34px "Manrope Variable";text-align:center;box-shadow:0 0 0 6px rgba(255,45,120,.28)}
+.fr{background:linear-gradient(140deg,rgba(255,255,255,.62),rgba(255,255,255,.28));backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 30px 60px rgba(30,60,45,.10)}
+.btn{display:inline-flex;align-items:center;gap:14px;height:58px;padding:0 10px 0 26px;border-radius:40px;font-weight:700;font-size:15px}
+.btn i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal}
+.btn.ink{background:var(--ink);color:#fff}.btn.ink i{background:var(--poppy)}
+.h2{font-family:"Syne";font-weight:800;font-size:92px;line-height:.86;letter-spacing:-.045em}
+.h2 span{color:var(--poppy)}
+.kick{display:flex;gap:10px;align-items:center;color:var(--mute)}.kick b{width:8px;height:8px;border-radius:50%;background:var(--poppy)}
+/* HERO */
+.hero{position:relative;height:1040px;background:linear-gradient(180deg,#D6E8F3 0%,#EAF0EE 38%,#F7EEE6 70%,var(--bg) 100%);overflow:hidden}
+.sun{position:absolute;left:1010px;top:110px;width:180px;height:180px;border-radius:50%;background:radial-gradient(closest-side,#FFF6E0,rgba(255,236,200,.6) 50%,transparent);filter:blur(2px)}
+.hdr{position:absolute;left:28px;right:28px;top:22px;height:66px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;z-index:50}
+.logo{font-family:"Syne";font-weight:800;font-size:28px;letter-spacing:-.04em}
+.logo i{font-style:normal;color:var(--poppy)}
+.sunclock{display:flex;align-items:center;gap:14px;padding:10px 18px 10px 14px;border-radius:40px}
+.sunclock svg{display:block}
+.rt{display:flex;justify-content:flex-end;gap:10px}
+.pill{height:50px;padding:0 20px;border-radius:30px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.bag{width:50px;height:50px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 13px "Space Mono"}
+.word{position:absolute;left:0;right:0;top:150px;text-align:center;white-space:nowrap;font-family:"Syne";font-weight:800;font-size:228px;line-height:.8;letter-spacing:-.06em;color:var(--ink);z-index:2}
+.word .o{display:inline-block;color:transparent;-webkit-text-stroke:2px var(--ink)}
+.bloom{position:absolute;left:720px;top:640px;width:0;height:0;z-index:4}
+.pt{position:absolute;left:-90px;top:-360px;width:180px;height:360px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;transform-origin:50% 100%;background:linear-gradient(180deg,rgba(255,170,150,.55),rgba(255,120,110,.18) 70%,rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(3px);box-shadow:inset 0 2px 0 rgba(255,255,255,.7)}
+.hb{position:absolute;left:50%;top:300px;height:560px;transform:translateX(-50%);z-index:6;filter:drop-shadow(0 40px 40px rgba(40,70,50,.25))}
+.stem{position:absolute;right:56px;top:190px;z-index:20;height:640px;width:120px}
+.stem .ln{position:absolute;left:30px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,var(--leaf) 10%,var(--leaf) 90%,transparent)}
+.bud{position:absolute;left:0;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.75);border:1px solid #fff;box-shadow:0 10px 24px rgba(30,60,45,.12)}
+.bud img{max-width:42px;max-height:46px}
+.bud.on{width:92px;height:92px;left:-15px;background:#fff;box-shadow:0 0 0 6px rgba(255,77,46,.15),0 16px 30px rgba(255,77,46,.25)}
+.bud.on img{max-width:66px;max-height:70px}
+.bud .n{position:absolute;left:74px;white-space:nowrap;color:var(--mute)}
+.bud.on .n{left:108px;color:var(--ink)}
+.leafs{position:absolute;left:22px;width:20px;height:10px;border-radius:0 20px 0 20px;background:var(--leaf)}
+.lede{position:absolute;left:40px;bottom:70px;width:470px;z-index:20}
+.lede p{font-size:24px;line-height:1.3;font-weight:500;letter-spacing:-.01em;margin-bottom:26px}
+.lede p b{font-weight:800}
+.tag{position:absolute;right:250px;bottom:110px;width:300px;padding:20px;border-radius:26px;z-index:20}
+.tag h4{font:800 26px/1 "Syne";letter-spacing:-.03em;margin:10px 0 14px}
+.tag .r{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--hair);font-size:14px}
+.tag .r b{font:700 13px "Space Mono"}
+.scr{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--mute)}
+/* COLOUR BLOOM */
+.cb{position:relative;height:1180px;background:var(--bg);overflow:hidden}
+.cb .t{position:absolute;left:40px;top:100px;width:460px;z-index:5}
+.cb .t p{color:var(--mute);font-size:17px;line-height:1.55;margin-top:22px}
+.wheel{position:absolute;left:900px;top:620px;width:0;height:0}
+.wheel svg{position:absolute;left:-500px;top:-500px}
+.core{position:absolute;left:-150px;top:-150px;width:300px;height:300px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 40px 30px;text-align:center;z-index:3}
+.core img{position:absolute;top:-70px;height:230px;filter:drop-shadow(0 20px 20px rgba(40,70,50,.25))}
+.core b{font:800 20px "Syne";letter-spacing:-.02em;position:relative}
+.core .m{position:relative;margin-top:6px;color:var(--mute)}
+.fam{position:absolute;left:40px;bottom:90px;display:flex;flex-direction:column;gap:8px;z-index:5}
+.fam span{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600}
+.fam i{width:16px;height:16px;border-radius:50%}
+.fam .m{color:var(--mute)}
+.fam span.on{font-size:22px;font-family:"Syne";font-weight:800}
+.callout{position:absolute;z-index:6;padding:12px 16px;border-radius:18px}
+/* GREENHOUSE */
+.gh{position:relative;height:1080px;overflow:hidden;background:linear-gradient(180deg,#EEF3EC 0%,#E3ECE4 60%,#F3F5EF 100%)}
+.gh .t{position:absolute;left:40px;top:90px;z-index:20}
+.corr{position:absolute;left:720px;top:600px;width:0;height:0;perspective:900px;perspective-origin:0 -40px}
+.wall{position:absolute;transform-style:preserve-3d}
+.pane{position:absolute;width:420px;height:440px;left:-210px;top:-300px;border-radius:24px;overflow:visible;display:flex;align-items:flex-end;justify-content:center}
+.pane .gl{position:absolute;inset:0;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(255,255,255,.2));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 0 40px rgba(255,255,255,.5)}
+.pane .gl:after{content:"";position:absolute;left:8%;top:0;width:18%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent)}
+.pane img{position:relative;max-width:300px;max-height:330px;margin-bottom:40px;filter:drop-shadow(0 20px 18px rgba(40,70,50,.22))}
+.pane .lb{position:absolute;left:22px;top:20px;right:22px;display:flex;justify-content:space-between;z-index:2}
+.pane .nm{position:absolute;left:22px;bottom:18px;font:800 30px/1 "Syne";letter-spacing:-.03em;z-index:2}
+.door{position:absolute;left:-120px;top:-260px;width:240px;height:330px;border-radius:120px 120px 10px 10px;background:radial-gradient(70% 60% at 50% 40%,#FFF5DE,#FFE2CC 60%,rgba(255,226,204,.2));box-shadow:0 0 120px 40px rgba(255,230,200,.6)}
+.floorg{position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.55));}
+.gh .hint{position:absolute;left:50%;bottom:60px;transform:translateX(-50%);z-index:20;display:flex;gap:14px;align-items:center;white-space:nowrap}
+.gh .hint span.fr{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:16px "Space Mono"}
+/* SUN SALE */
+.ss{position:relative;height:820px;background:linear-gradient(180deg,#FFF1E6,#FFE3D6);overflow:hidden}
+.arc{position:absolute;left:220px;top:250px;width:1000px;height:1000px;border-radius:50%;border:2px dashed rgba(255,77,46,.35)}
+.arc2{position:absolute;left:220px;top:250px;width:1000px;height:1000px;border-radius:50%;border:2px solid transparent;border-top-color:var(--poppy);border-left-color:var(--poppy);transform:rotate(18deg)}
+.sundot{position:absolute;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF3C4,#FFB13B 60%,#FF7A2E);box-shadow:0 0 60px 20px rgba(255,170,60,.45)}
+.ss .big{position:absolute;left:0;right:0;top:450px;text-align:center;font:800 150px/1 "Syne";letter-spacing:-.06em}
+.ss .big span{color:var(--poppy)}
+.ss .t{position:absolute;left:40px;top:80px}
+.ss .lab{position:absolute;left:0;right:0;top:640px;text-align:center;color:var(--mute)}
+.chipp{position:absolute;display:flex;gap:12px;align-items:center;padding:8px 18px 8px 8px;border-radius:40px;z-index:5}
+.chipp img{width:56px;height:56px;object-fit:contain;border-radius:50%;background:#fff}
+.chipp b{display:block;font-size:14px}
+.chipp s{color:var(--mute);font:11px "Space Mono";margin-right:6px}
+.chipp .p{font:700 12px "Space Mono"}
+/* INDEX */
+.ix{position:relative;padding:110px 40px 80px;background:var(--bg)}
+.tabs{display:flex;gap:6px;margin-top:40px;flex-wrap:wrap}
+.tabs span{padding:12px 18px;border-radius:40px;border:1px solid var(--hair);font-size:14px;font-weight:600}
+.tabs span sup{font:700 10px "Space Mono";color:var(--mute);margin-left:6px;vertical-align:baseline}
+.tabs span.on{background:var(--ink);color:#fff;border-color:var(--ink)}.tabs span.on sup{color:#FF9C88}
+.rows{margin-top:30px;border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:80px 1fr 150px 90px 170px 56px;align-items:center;height:86px;border-bottom:1px solid var(--hair);position:relative}
+.row .no{color:var(--mute)}
+.row .nm{font:700 36px/1 "Syne";letter-spacing:-.035em}
+.row .st{color:var(--mute)}
+.row .dot{width:22px;height:22px;border-radius:50%}
+.row .pr{font:700 15px "Space Mono";text-align:right;padding-right:20px}
+.row .pr s{color:var(--mute);font-weight:400;margin-right:8px}
+.row .ad{width:46px;height:46px;border-radius:50%;border:1px solid var(--hair);display:grid;place-items:center;font-size:20px}
+.row.hov{background:linear-gradient(90deg,rgba(255,77,46,.08),rgba(255,77,46,.02))}
+.row.hov .nm{color:var(--poppy);transform:translateX(18px)}
+.row.hov .ad{background:var(--poppy);color:#fff;border-color:var(--poppy)}
+.row .bdg{position:absolute;left:80px;top:8px;font:700 10px "Space Mono";color:var(--poppy);letter-spacing:.08em}
+.float{position:absolute;z-index:10;filter:drop-shadow(0 30px 30px rgba(40,70,50,.3))}
+.stamp{position:absolute;z-index:11;width:92px;height:92px;border-radius:50%;background:var(--poppy);color:#fff;display:grid;place-items:center;font:800 24px "Syne";transform:rotate(-12deg);box-shadow:0 12px 30px rgba(255,77,46,.4)}
+.ix .more{display:flex;justify-content:space-between;align-items:center;margin-top:30px}
+/* PHONES */
+.ph{position:relative;height:1060px;background:linear-gradient(180deg,#E7EFE8,#F3F5EF);padding:90px 40px 0}
+.phones{display:flex;gap:40px;justify-content:center;margin-top:40px}
+.phone{width:330px;height:714px;border-radius:52px;padding:12px;background:linear-gradient(145deg,#fff,#DDE6DE);box-shadow:0 50px 90px rgba(30,60,45,.2)}
+.sc{position:relative;width:306px;height:690px;border-radius:42px;overflow:hidden;background:var(--bg)}
+.isl{position:absolute;left:50%;top:10px;width:96px;height:28px;border-radius:20px;background:#0b0f0d;transform:translateX(-50%);z-index:60}
+.tb{position:absolute;left:10px;right:10px;bottom:10px;height:58px;border-radius:30px;display:flex;justify-content:space-around;align-items:center;z-index:50;font-size:10px;font-weight:700;color:var(--mute)}
+.tb .on{color:var(--ink)}
+.tb .bk{width:42px;height:42px;border-radius:50%;background:var(--poppy);color:#fff;display:grid;place-items:center;font:700 11px "Space Mono"}
+/* footer */
+.ft{position:relative;padding:60px 40px 30px;background:#E9EFE8;overflow:hidden}
+.ft .huge{font:800 236px/.8 "Syne";letter-spacing:-.065em;color:transparent;-webkit-text-stroke:1.5px rgba(21,32,26,.25);white-space:nowrap}
+.ft .huge i{font-style:normal;color:var(--poppy);-webkit-text-stroke:0}
+.ft .row2{display:flex;justify-content:space-between;color:var(--mute);border-top:1px solid var(--hair);padding-top:18px;margin-top:30px}
+/* notes */
+.notes{width:420px;background:#000;color:#EDEAE3;padding:48px 34px;font-family:"Alexandria",sans-serif;direction:rtl}
+.notes h1{font-size:27px;font-weight:700;line-height:1.4}
+.notes .sub2{color:#FF8E78;font-size:16px;margin:10px 0 22px;line-height:1.7}
+.notes ol{list-style:none}
+.notes li{display:grid;grid-template-columns:34px 1fr;gap:12px;font-size:14.5px;line-height:1.75;margin-bottom:16px}
+.notes li b{width:28px;height:28px;border-radius:50%;background:#FF2D78;color:#fff;font:700 13px/28px "Manrope Variable";text-align:center;margin-top:2px}
+.notes .fn{color:#9a968e;font-size:13px;line-height:1.8;border-top:1px solid #222;padding-top:16px;margin-top:10px}
+</style></head><body>
+<div class="page">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="sun"></div>
+  <header class="hdr">
+    <div class="logo">kech<i>·</i>flora</div>
+    <div class="sunclock fr"><svg width="74" height="38" viewBox="0 0 74 38"><path d="M4 34 A33 33 0 0 1 70 34" fill="none" stroke="rgba(21,32,26,.18)" stroke-width="1.5" stroke-dasharray="2 4"/><path d="M4 34 A33 33 0 0 1 44 3.6" fill="none" stroke="#FF4D2E" stroke-width="2"/><circle cx="44" cy="3.6" r="4.5" fill="#FFB13B"/></svg><span><span class="m" style="color:var(--mute)">Marrakech · 12:15 · sun high</span><br><b style="font-size:14px">Same-day: 2 h 44 min left</b></span></div>
+    <div class="rt"><span class="pill fr">Shop</span><span class="pill fr">EN</span><span class="pill fr">Menu <span style="width:8px;height:8px;border-radius:50%;background:var(--poppy)"></span></span><span class="bag">02</span></div>
+  </header>
+  <div class="word">BL<span class="o">OO</span>M</div>
+  <div class="bloom" id="bloom"></div>
+  <img class="hb" src="cut/rosalia.png">
+  <div class="stem"><div class="ln"></div>
+    <span class="leafs" style="top:120px;transform:rotate(-30deg) translateX(-14px)"></span><span class="leafs" style="top:330px;transform:scaleX(-1) rotate(-30deg) translateX(-30px)"></span>
+    <div class="bud" style="top:20px"><img src="cut/100-white-roses-bouquet.png"><span class="n m">01</span></div>
+    <div class="bud on" style="top:150px"><img src="cut/rosalia.png"><span class="n m">02 · Rosalia</span></div>
+    <div class="bud" style="top:300px"><img src="cut/30-red-roses-in-vase.png"><span class="n m">03</span></div>
+    <div class="bud" style="top:420px"><img src="cut/orange-roses-box.png"><span class="n m">04</span></div>
+    <div class="bud" style="top:540px"><img src="cut/pure-elegance-white-lilies-in-vase.png"><span class="n m">05</span></div>
+  </div>
+  <div class="lede"><p><b>193 flowers</b>, read by colour and tied by hand, at the door in Marrakech today.</p><span class="btn ink">Open the greenhouse<i>→</i></span></div>
+  <div class="tag fr"><div class="m" style="display:flex;justify-content:space-between;color:var(--mute)"><span>No. 165</span><span style="color:var(--poppy)">● Same-day</span></div><h4>Rosalia</h4><div class="r"><span>Family</span><b>Lilies · Roses</b></div><div class="r"><span>Price</span><b><s style="color:var(--mute);font-weight:400">389</s> 350 MAD</b></div></div>
+  <div class="scr m"><span>Scroll · it opens</span><svg width="2" height="40"><line x1="1" y1="0" x2="1" y2="40" stroke="#FF4D2E" stroke-width="2"/></svg></div>
+  <span class="pin" style="left:700px;top:30px">1</span><span class="pin" style="left:200px;top:150px">2</span><span class="pin" style="left:520px;top:620px">3</span><span class="pin" style="left:1250px;top:150px">4</span>
+</section>
+
+<!-- COLOUR BLOOM -->
+<section class="cb">
+  <div class="t"><div class="kick m"><b></b>All 193 · read from their photos</div><h2 class="h2" style="margin-top:18px">Every flower,<br>one <span>bloom.</span></h2><p>Each petal is one product, in the colour read from its own photo, its length set by its price. Turn the bloom with a finger or the wheel; the petal under the lens tells you what it is.</p></div>
+  <div class="wheel"><svg id="wh" width="1000" height="1000" viewBox="-500 -500 1000 1000"></svg>
+    <div class="core fr"><img src="cut/30-red-roses-in-vase.png"><b>30 red roses in vase</b><span class="m">Reds · 719 MAD</span></div>
+  </div>
+  <div class="fam" id="fam"></div>
+  <span class="pin" style="left:1180px;top:240px">5</span><span class="pin" style="left:240px;top:880px">6</span>
+</section>
+
+<!-- GREENHOUSE -->
+<section class="gh">
+  <div class="t"><div class="kick m"><b></b>26 collections</div><h2 class="h2" style="margin-top:18px">Walk the<br><span>greenhouse.</span></h2></div>
+  <div class="corr"><div class="door"></div><div class="wall" id="wall"></div></div>
+  <div class="m" style="position:absolute;left:50%;top:300px;transform:translateX(-50%);color:var(--leaf);text-align:center">Same-day room<br><b style="font:800 22px Syne;letter-spacing:-.02em;color:var(--ink);text-transform:none">80 ready today</b></div>
+  <div class="floorg"></div>
+  <div class="hint"><span class="fr">←</span><span class="m" style="color:var(--mute)">Scroll to walk · tap a pane to enter</span><span class="fr" style="background:var(--ink);color:#fff">→</span></div>
+  <span class="pin" style="left:700px;top:180px">7</span>
+</section>
+
+<!-- SUN SALE -->
+<section class="ss">
+  <div class="t"><div class="kick m"><b></b>Offer · set in the dashboard</div><h2 class="h2" style="margin-top:18px;font-size:80px">Red roses week<br><span>−10%</span> until sunset.</h2></div>
+  <div class="arc"></div><div class="arc2"></div>
+  <div class="sundot" style="left:850px;top:262px"></div>
+  <div class="big">07<span>:</span>42<span>:</span>18</div>
+  <div class="lab m">Hours · minutes · seconds left · prices return by themselves at the end</div>
+  <div class="chipp fr" style="left:60px;top:380px"><img src="cut/50-red-roses.png"><span><b>51 red roses</b><s>999</s><span class="p">899 MAD</span></span></div>
+  <div class="chipp fr" style="left:1140px;top:380px"><img src="cut/15-red-rose-elegece.png"><span><b>15 red roses</b><s>399</s><span class="p">359 MAD</span></span></div>
+  <div class="chipp fr" style="left:1110px;top:150px"><img src="cut/bouquet-of-10-red-roses.png"><span><b>10 Red Roses</b><s>299</s><span class="p">269 MAD</span></span></div>
+  <span class="pin" style="left:880px;top:200px">8</span>
+</section>
+
+<!-- INDEX -->
+<section class="ix">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div class="kick m"><b></b>The index · every product, no exception</div><h2 class="h2" style="margin-top:18px">All 193,<br>by <span>name.</span></h2></div><div class="tabs" style="margin:0"><span class="on">List</span><span>Bloom</span><span>Greenhouse</span></div></div>
+  <div class="tabs"><span class="on">All<sup>193</sup></span><span>Best sellers<sup>30</sup></span><span>On offer<sup>180</sup></span><span>Romantic<sup>122</sup></span><span>Roses<sup>117</sup></span><span>Birthday<sup>80</sup></span><span>Same-day<sup>80</sup></span><span>Box flowers<sup>69</sup></span><span>Get well<sup>57</sup></span><span>Baby<sup>36</sup></span><span>Lilies<sup>31</sup></span><span>Baskets<sup>28</sup></span><span>Add-ons<sup>15</sup></span></div>
+  <div class="rows" id="rows"></div>
+  <img class="float" src="cut/heart-box-of-roses.png" style="left:720px;top:470px;height:260px;transform:rotate(-8deg)"><span class="stamp" style="left:900px;top:450px">−10%</span>
+  <div class="more"><span class="m" style="color:var(--mute)">10 of 193 · the list keeps going as you scroll</span><span class="btn ink">All 193<i>→</i></span></div>
+  <span class="pin" style="left:520px;top:300px">9</span><span class="pin" style="left:1010px;top:560px">10</span>
+</section>
+
+<!-- PHONES -->
+<section class="ph">
+  <div class="kick m"><b></b>On the phone</div><h2 class="h2" style="margin-top:18px;font-size:72px">Made for <span>the thumb.</span></h2>
+  <div class="phones">
+    <div class="phone"><div class="sc" style="background:linear-gradient(180deg,#D6E8F3,#F7EEE6 70%,#F3F5EF)"><div class="isl"></div>
+      <div style="position:absolute;left:16px;right:16px;top:50px;display:flex;justify-content:space-between;align-items:center"><span class="logo" style="font-size:20px">kech<i>·</i>flora</span><span class="bag" style="width:38px;height:38px;font-size:11px">02</span></div>
+      <div class="m" style="position:absolute;left:0;right:0;top:100px;text-align:center;color:var(--mute);font-size:9.5px">12:15 · sun high · same-day 2h 44m</div>
+      <div style="position:absolute;left:0;right:0;top:132px;text-align:center;font:800 84px/.8 Syne;letter-spacing:-.06em">BLOOM</div>
+      <div id="pb" style="position:absolute;left:153px;top:430px;width:0;height:0"></div>
+      <img src="cut/rosalia.png" style="position:absolute;left:50%;top:190px;height:300px;transform:translateX(-50%)">
+      <div style="position:absolute;left:0;right:0;top:505px;display:flex;justify-content:center;gap:8px"><i style="width:8px;height:8px;border-radius:50%;background:rgba(21,32,26,.2)"></i><i style="width:24px;height:8px;border-radius:8px;background:var(--poppy)"></i><i style="width:8px;height:8px;border-radius:50%;background:rgba(21,32,26,.2)"></i><i style="width:8px;height:8px;border-radius:50%;background:rgba(21,32,26,.2)"></i></div>
+      <div class="fr" style="position:absolute;left:10px;right:10px;top:530px;border-radius:24px;padding:14px 16px"><div class="m" style="color:var(--mute);font-size:9.5px">No. 165 · same-day</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><b style="font:800 22px Syne;letter-spacing:-.03em">Rosalia</b><span style="font:700 12px 'Space Mono'">350 MAD</span></div></div>
+      <div class="tb fr"><span class="on">Home</span><span>Bloom</span><span>Index</span><span>Saved</span><span class="bk">02</span></div></div></div>
+    <div class="phone"><div class="sc"><div class="isl"></div>
+      <div style="position:absolute;left:18px;top:56px"><div class="kick m" style="font-size:9.5px"><b></b>All 193</div><div style="font:800 40px/.86 Syne;letter-spacing:-.045em;margin-top:8px">One<br><span style="color:var(--poppy)">bloom.</span></div></div>
+      <div style="position:absolute;left:153px;top:400px;width:0;height:0"><svg id="wh2" width="520" height="520" viewBox="-500 -500 1000 1000" style="position:absolute;left:-260px;top:-260px"></svg><div class="fr" style="position:absolute;left:-70px;top:-70px;width:140px;height:140px;border-radius:50%"></div><img src="cut/orange-roses-box.png" style="position:absolute;left:-55px;top:-80px;height:120px"></div>
+      <div class="fr" style="position:absolute;left:10px;right:10px;top:540px;border-radius:24px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center"><span><b style="font:800 18px Syne;letter-spacing:-.02em">Orange roses box</b><br><span class="m" style="color:var(--mute);font-size:9.5px">Oranges · 719 MAD</span></span><span style="width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center">+</span></div>
+      <div class="m" style="position:absolute;left:0;right:0;top:500px;text-align:center;color:var(--mute);font-size:9.5px">Turn with your thumb</div>
+      <div class="tb fr"><span>Home</span><span class="on">Bloom</span><span>Index</span><span>Saved</span><span class="bk">02</span></div></div></div>
+    <div class="phone"><div class="sc"><div class="isl"></div>
+      <div style="position:absolute;left:18px;top:56px"><div style="font:800 34px/.86 Syne;letter-spacing:-.045em">All 193</div></div>
+      <div style="position:absolute;left:12px;right:0;top:104px;display:flex;gap:6px;white-space:nowrap;overflow:hidden"><span class="tabs" style="margin:0;display:flex;gap:6px;flex-wrap:nowrap;white-space:nowrap"><span class="on" style="padding:8px 12px;font-size:12px">All<sup>193</sup></span><span style="padding:8px 12px;font-size:12px">Best<sup>30</sup></span><span style="padding:8px 12px;font-size:12px">Offers<sup>180</sup></span><span style="padding:8px 12px;font-size:12px">Roses<sup>117</sup></span></span></div>
+      <div id="prow" style="position:absolute;left:12px;right:12px;top:156px;border-top:1px solid var(--ink)"></div>
+      <div class="tb fr"><span>Home</span><span>Bloom</span><span class="on">Index</span><span>Saved</span><span class="bk">02</span></div></div></div>
+  </div>
+  <span class="pin" style="left:330px;top:250px">11</span>
+</section>
+
+<footer class="ft">
+  <div class="huge">kech<i>·</i>flora</div>
+  <div class="row2 m"><span>© 2026 Kech Flora</span><span>Delivery · Care · FAQ · Contact · Privacy</span><span>EN · FR · العربية</span></div>
+</footer>
+</div>
+
+<aside class="notes">
+  <h1>Herbier — اتجاه تاني مختلف تماماً</h1>
+  <p class="sub2">تمبلت تالت باختيار في الداشبورد. مش مسرح وردي زي Majorelle: هنا «صوبة زجاج» منوّرة بنور الشمس، أخضر نعناعي فاتح وأحمر خشخاش، وخط عريض تجريبي (Syne). الفكرة إن المحل كله «زهرة واحدة» بتتفتح.</p>
+  <ol>
+    <li><b>1</b><span>ساعة شمس حية في الهيدر: قوس الشمس بيتحرك حسب الساعة في مراكش، ومعاها آخر ميعاد للتوصيل النهارده.</span></li>
+    <li><b>2</b><span>لون السما ورا الصفحة بيتغير حسب الوقت: صبح أزرق فاتح، ضهر دافي، مغرب خوخي. دايماً فاتح.</span></li>
+    <li><b>3</b><span>كلمة BLOOM ضخمة، ووراها بتلات زجاج شفافة. لما تنزل بالسكرول بتتفتح زي الوردة وتطلع الباقة من جواها.</span></li>
+    <li><b>4</b><span>السلايدر «ساق وردة»: المنتجات براعم على ساق، اللي شغال بيتفتح ويكبر.</span></li>
+    <li><b>5</b><span>«زهرة الألوان»: كل منتج من الـ193 بتلة بلونه الحقيقي من صورته، وطولها حسب سعره. بتلفها بالماوس أو بصباعك والعدسة في النص بتقولك المنتج.</span></li>
+    <li><b>6</b><span>عائلات الألوان بأعدادها المحسوبة، تدوس على لون الزهرة تفضل بالون ده بس.</span></li>
+    <li><b>7</b><span>«الصوبة»: الأقسام ألواح زجاج على الجنبين وإنت ماشي في ممر 3D بالسكرول، وفي الآخر باب منوّر لقسم «توصيل النهارده».</span></li>
+    <li><b>8</b><span>العرض «لحد المغرب»: الشمس ماشية على قوس وبتنزل مع الوقت المتبقي، والأرقام ضخمة. العرض كله من إعدادات التسويق.</span></li>
+    <li><b>9</b><span>«الفهرس»: كل الـ193 منتج بالاسم في قائمة ضخمة، والفلاتر بالأقسام والأكثر مبيعاً والعروض بأعدادها.</span></li>
+    <li><b>10</b><span>لما تقف على اسم، المنتج يطلع ويمشي مع الماوس، وعليه ختم العرض لو عليه خصم.</span></li>
+    <li><b>11</b><span>الموبايل: الزهرة بتتلف بالإبهام، والفهرس قائمة سريعة، وشريط سفلي زجاجي.</span></li>
+  </ol>
+  <p class="fn">الأسماء والأسعار والأعداد والألوان كلها من الكتالوج الحقيقي. ده تصور ثابت للحركة، ونفس التصميم بالعربي والفرنساوي.</p>
+</aside>
+
+<script>
+fetch('herb-data.json').then(r=>r.json()).then(D=>{
+ // hero glass petals
+ const B=document.getElementById('bloom');
+ for(let i=0;i<9;i++){const p=document.createElement('div');p.className='pt';const a=-100+i*25;p.style.transform=`rotate(${a}deg) scale(${(0.85+0.25*Math.abs(Math.cos(i))).toFixed(2)})`;p.style.opacity=(0.45+0.3*Math.abs(Math.sin(i*1.3))).toFixed(2);B.appendChild(p)}
+ const PB=document.getElementById('pb');
+ for(let i=0;i<7;i++){const p=document.createElement('div');p.className='pt';p.style.transform=`rotate(${-75+i*25}deg) scale(.42)`;p.style.transformOrigin='50% 100%';PB.appendChild(p)}
+ // bloom wheel
+ const hue=c=>{let[r,g,b]=c.map(v=>v/255);const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;if(d){if(mx==r)h=((g-b)/d)%6;else if(mx==g)h=(b-r)/d+2;else h=(r-g)/d+4}h=(h*60+360)%360;const l=(mx+mn)/2,s=d?d/(1-Math.abs(2*l-1)):0;return[h,s,l]};
+ const W=document.getElementById('wh'),W2=document.getElementById('wh2'),NS='http://www.w3.org/2000/svg';
+ const N=D.length,lp=v=>Math.log(v);const mn=lp(89),mx=lp(4500);
+ D.forEach((d,i)=>{
+  const a=(i/N)*Math.PI*2-Math.PI/2+0.4;const len=120+250*((lp(d.p)-mn)/(mx-mn));const r0=165;
+  const w=(Math.PI*2/N)*0.62;
+  const mk=(scale)=>{const p=document.createElementNS(NS,'path');const x0=Math.cos(a)*r0,y0=Math.sin(a)*r0,x1=Math.cos(a)*(r0+len),y1=Math.sin(a)*(r0+len);
+   const cx1=Math.cos(a-w*3)*(r0+len*.6),cy1=Math.sin(a-w*3)*(r0+len*.6),cx2=Math.cos(a+w*3)*(r0+len*.6),cy2=Math.sin(a+w*3)*(r0+len*.6);
+   p.setAttribute('d',`M${x0.toFixed(1)},${y0.toFixed(1)} Q${cx1.toFixed(1)},${cy1.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)} Q${cx2.toFixed(1)},${cy2.toFixed(1)} ${x0.toFixed(1)},${y0.toFixed(1)}Z`);
+   p.setAttribute('fill',`rgb(${d.rgb.join(',')})`);p.setAttribute('fill-opacity','.88');return p};
+  W.appendChild(mk());W2.appendChild(mk());
+ });
+ // lens ring
+ const ring=document.createElementNS(NS,'circle');ring.setAttribute('r','470');ring.setAttribute('fill','none');ring.setAttribute('stroke','rgba(21,32,26,.12)');ring.setAttribute('stroke-dasharray','2 6');W.appendChild(ring);
+ // families
+ const fams=[['Reds',[[345,360],[0,12]],'#C8102E'],['Pinks',[[300,345]],'#F08CA8'],['Corals & oranges',[[12,40]],'#F2762E'],['Yellows & creams',[[40,70]],'#E9C34A'],['Greens',[[70,170]],'#5E8E4E'],['Blues & purples',[[170,300]],'#7A6BC4']];
+ const cnt=fams.map(f=>0);let neutral=0;
+ D.forEach(d=>{const[h,s,l]=hue(d.rgb);if(s<.18||l>.9||l<.1){neutral++;return}fams.forEach((f,k)=>{if(f[1].some(([a,b])=>h>=a&&h<b))cnt[k]++})});
+ const F=document.getElementById('fam');
+ fams.forEach((f,k)=>{const s=document.createElement('span');if(k==0)s.className='on';const i=document.createElement('i');i.style.background=f[2];s.appendChild(i);s.appendChild(document.createTextNode(f[0]+' '));const m=document.createElement('span');m.className='m';m.textContent=cnt[k];s.appendChild(m);F.appendChild(s)});
+ {const s=document.createElement('span');const i=document.createElement('i');i.style.background='#EDE8DF';i.style.border='1px solid #ccc';s.appendChild(i);s.appendChild(document.createTextNode('Whites & neutrals '));const m=document.createElement('span');m.className='m';m.textContent=neutral;s.appendChild(m);F.appendChild(s)}
+ // greenhouse panes
+ const cats=[['Roses & bouquets',117,'bouquet-of-25-red-roses','#FFE3E3'],['Box flowers',69,'heart-box-of-roses','#FFF0E6'],['Baskets',28,'basket-with-2-5kg-fruits','#FFF6DA'],['Lilies',31,'pure-elegance-white-lilies-in-vase','#EAF3EC'],['Flowers & chocolate',32,'box-of-flowers-with-chocolates','#F6ECE6'],['Teddy bears',16,'giant-red-teddy-bear-140-cm','#FFE6E6'],['With cake',23,'12-red-roses-with-1kg-chocolate-cake','#F5E8EE'],['Perfumes',6,'divine-elixir','#F4EEE4']];
+ const Wl=document.getElementById('wall');
+ cats.forEach((c,i)=>{const side=i%2?1:-1;const k=Math.floor(i/2);const p=document.createElement('div');p.className='pane';
+  p.style.transform=`translate3d(${side*470}px,0,${-k*430+60}px) rotateY(${-side*52}deg)`;
+  const g=document.createElement('div');g.className='gl';g.style.background=`linear-gradient(160deg,rgba(255,255,255,.8),${c[3]}cc)`;p.appendChild(g);
+  const lb=document.createElement('div');lb.className='lb m';const a=document.createElement('span');a.textContent=String(i+1).padStart(2,'0');const b=document.createElement('span');b.textContent=c[1]+' gifts';lb.appendChild(a);lb.appendChild(b);p.appendChild(lb);
+  const im=document.createElement('img');im.src='cut/'+c[2]+'.png';p.appendChild(im);const nm=document.createElement('span');nm.className='nm';nm.textContent=c[0];p.appendChild(nm);Wl.appendChild(p)});
+ // index rows
+ const R=[['024','Bouquet of 25 red roses','25 stems',[200,20,30],499,449,'Best seller · 1'],['118','100 White roses bouquet','100 stems',[238,234,222],1299,1169,'Best seller · 2'],['077','Heart box of roses','Box',[190,30,40],899,809,'',1],['054','30 red roses in vase','30 stems',[150,15,30],799,719,''],['165','Rosalia','Lilies',[240,150,170],389,350,''],['146','Orange roses box','Box',[240,110,40],799,719,''],['100','White Lilies in Vase','Lilies',[236,236,225],699,629,''],['192','Eid Mubarak Pink Crescent','Seasonal',[235,170,190],899,809,''],['031','Bouquet of 12 Pink Roses','12 stems',[244,160,185],280,252,''],['123','Flowers chocolate and Balloon','Box',[240,150,175],999,899,'']];
+ const RR=document.getElementById('rows');
+ R.forEach(r=>{const d=document.createElement('div');d.className='row'+(r[7]?' hov':'');
+  const add=(cls,txt)=>{const e=document.createElement('span');e.className=cls;if(txt!=null)e.textContent=txt;d.appendChild(e);return e};
+  add('no m','No. '+r[0]);add('nm',r[1]);add('st m',r[2]);const dt=add('dot');dt.style.background=`rgb(${r[3].join(',')})`;
+  const pr=add('pr');const s=document.createElement('s');s.textContent=r[4];pr.appendChild(s);pr.appendChild(document.createTextNode(r[5]+' MAD'));add('ad','+');
+  if(r[6]){const bd=add('bdg',r[6])}
+  RR.appendChild(d)});
+ const PR=document.getElementById('prow');
+ R.slice(0,8).forEach((r,i)=>{const d=document.createElement('div');d.style.cssText='display:flex;align-items:center;gap:10px;height:52px;border-bottom:1px solid rgba(21,32,26,.12)';
+  const no=document.createElement('span');no.className='m';no.style.cssText='font-size:9px;color:#7A867E;width:46px';no.textContent=r[0];
+  const nm=document.createElement('span');nm.style.cssText='font:700 16px/1.05 Syne;letter-spacing:-.02em;flex:1'+(i==2?';color:#FF4D2E':'');nm.textContent=r[1];
+  const dt=document.createElement('i');dt.style.cssText=`width:12px;height:12px;border-radius:50%;background:rgb(${r[3].join(',')})`;
+  const pr=document.createElement('span');pr.style.cssText='font:700 11px Space Mono';pr.textContent=r[5];
+  d.appendChild(no);d.appendChild(nm);d.appendChild(dt);d.appendChild(pr);PR.appendChild(d)});
+ document.body.dataset.ready=1;
+});
+</script>
+</body></html>

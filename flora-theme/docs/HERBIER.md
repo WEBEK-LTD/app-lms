@@ -1,5 +1,10 @@
 # Herbier — the third template
 
+> **Look: see `GREENHOUSE.md`.** The owner approved the Greenhouse direction
+> on 11 December 2026. It replaces the specimen-plate look described below
+> (palette, fonts, the banned list's pills and rounded glass). The mechanics
+> and decisions in this file stay unless GREENHOUSE.md says otherwise.
+
 Yalla Flora ships three templates: **Atelier** (the first, stays), **Majorelle**
 (the second), and **Herbier**. Herbier must look like no other flower shop
 and no other WordPress theme. If a screen of Herbier could be mistaken for
