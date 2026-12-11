@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'YF_VERSION', '1.0.1' );
+define( 'YF_VERSION', '1.1.0' );
 define( 'YF_DIR', trailingslashit( get_template_directory() ) );
 define( 'YF_URI', trailingslashit( get_template_directory_uri() ) );
 
