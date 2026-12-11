@@ -25,6 +25,14 @@ function yf_delivery_order_details( $order, $all = true ) {
 	$date  = (string) $order->get_meta( '_yallapp_delivery_date' );
 	$slot  = (string) $order->get_meta( '_yallapp_delivery_slot_label' );
 	$zone  = (string) $order->get_meta( '_yf_zone_label' );
+	$path  = (string) $order->get_meta( '_yf_zone' );
+	if ( '' !== $path && yf_lang() !== yf_default_lang() ) {
+		// Stored in the shop's language; the receipt and the email speak the reader's.
+		$here = yf_delivery_zone_label( $path, yf_lang() );
+		if ( '' !== trim( wp_strip_all_tags( (string) $here ) ) ) {
+			$zone = (string) $here;
+		}
+	}
 	$send  = $order->get_meta( '_yallapp_sender' );
 	$rec   = $order->get_meta( '_yallapp_recipient' );
 	$msg   = (string) $order->get_meta( '_yallapp_gift_message' );

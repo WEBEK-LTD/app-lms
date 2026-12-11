@@ -14012,3 +14012,7 @@ msgstr ""
 msgid "Sat"
 msgstr ""
 
+#: inc/modules/demo/import-site.php
+msgid "Pay the courier in cash when the flowers arrive."
+msgstr ""
+

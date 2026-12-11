@@ -583,3 +583,20 @@ function yf_demo_local_time( $days = 0, $hour = -1 ) {
 	}
 	return $t->format( 'Y-m-d\TH:i' );
 }
+
+/**
+ * Does the shop take payment already (any WooCommerce gateway enabled)?
+ *
+ * @return bool
+ */
+function yf_demo_any_gateway_on() {
+	if ( ! function_exists( 'WC' ) || ! WC()->payment_gateways() ) {
+		return false;
+	}
+	foreach ( (array) WC()->payment_gateways()->payment_gateways() as $g ) {
+		if ( is_object( $g ) && isset( $g->enabled ) && 'yes' === $g->enabled ) {
+			return true;
+		}
+	}
+	return false;
+}

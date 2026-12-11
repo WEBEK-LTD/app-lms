@@ -342,9 +342,10 @@
   }
 
   function whenLabel() {
+    if (!dateIn) return '';
     var d = W.map[dateIn.value];
     if (!d) return '';
-    var s = (W.slots || []).filter(function (x) { return x.id === slotIn.value; })[0];
+    var s = slotIn ? (W.slots || []).filter(function (x) { return x.id === slotIn.value; })[0] : null;
     return d.label + (s ? ', ' + s.label : '');
   }
   function setCard(k) {

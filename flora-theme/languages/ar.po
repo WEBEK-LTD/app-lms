@@ -13037,3 +13037,7 @@ msgstr "الجمعة"
 msgid "Sat"
 msgstr "السبت"
 
+#: inc/modules/demo/import-site.php
+msgid "Pay the courier in cash when the flowers arrive."
+msgstr "ادفع للمندوب نقدًا عند وصول الزهور."
+

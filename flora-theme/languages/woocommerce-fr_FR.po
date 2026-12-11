@@ -1,0 +1,724 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Yalla Flora 1.1.0 (WooCommerce strings)\n"
+"Report-Msgid-Bugs-To: https://yallapp.com.tr\n"
+"PO-Revision-Date: 2026-12-11 00:00+0000\n"
+"Last-Translator: WEBEK LTD <info@webek.org>\n"
+"Language-Team: French\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: yalla-flora-wc\n"
+
+#: woocommerce/templates/emails/customer-reset-password.php:32
+msgid "Hi %s,"
+msgstr "Bonjour %s,"
+
+#: woocommerce/templates/emails/customer-reset-password.php:34
+msgid "Someone has requested a new password for the following account on %s:"
+msgstr "Quelqu’un a demandé un nouveau mot de passe pour le compte suivant sur %s :"
+
+#: woocommerce/templates/emails/customer-reset-password.php:38
+msgid "Username: <b>%s</b>"
+msgstr "Nom d’utilisateur : <b>%s</b>"
+
+#: woocommerce/templates/emails/customer-reset-password.php:40
+msgid "If you didn’t make this request, just ignore this email. If you’d like to proceed, reset your password via the link below:"
+msgstr "Si vous n’êtes pas à l’origine de cette demande, ignorez simplement cet e-mail. Pour continuer, réinitialisez votre mot de passe avec le lien ci-dessous :"
+
+#: woocommerce/templates/emails/customer-reset-password.php:43
+msgid "Username: %s"
+msgstr "Nom d’utilisateur : %s"
+
+#: woocommerce/templates/emails/customer-reset-password.php:44
+msgid "If you didn't make this request, just ignore this email. If you'd like to proceed:"
+msgstr "Si vous n’êtes pas à l’origine de cette demande, ignorez simplement cet e-mail. Pour continuer :"
+
+#: woocommerce/templates/emails/customer-reset-password.php:50
+msgid "Reset your password"
+msgstr "Réinitialiser votre mot de passe"
+
+#: woocommerce/templates/emails/customer-reset-password.php:52
+msgid "Click here to reset your password"
+msgstr "Cliquez ici pour réinitialiser votre mot de passe"
+
+#: woocommerce/templates/emails/email-customer-details.php:24
+msgid "Customer details"
+msgstr "Vos coordonnées"
+
+#: woocommerce/templates/emails/customer-invoice.php:41
+msgid "Hi,"
+msgstr "Bonjour,"
+
+#: woocommerce/templates/emails/customer-invoice.php:52
+msgid "Sorry, your order on %1$s was unsuccessful. Your order details are below, with a link to try your payment again: %2$s"
+msgstr "Désolés, votre commande sur %1$s n’a pas abouti. Voici son détail, avec un lien pour retenter le paiement : %2$s"
+
+#: woocommerce/templates/emails/customer-invoice.php:60
+msgid "Pay for this order"
+msgstr "Payer cette commande"
+
+#: woocommerce/templates/emails/customer-invoice.php:66
+msgid "An order has been created for you on %1$s. Your order details are below, with a link to make payment when you’re ready: %2$s"
+msgstr "Une commande a été créée pour vous sur %1$s. Voici son détail, avec un lien pour la régler quand vous le souhaitez : %2$s"
+
+#: woocommerce/templates/emails/customer-invoice.php:84
+msgid "Here are the details of your order placed on %s:"
+msgstr "Voici le détail de votre commande passée sur %s :"
+
+#: woocommerce/templates/emails/customer-on-hold-order.php:41
+msgid "We’ve received your order and it’s currently on hold until we can confirm your payment has been processed."
+msgstr "Nous avons bien reçu votre commande ; elle est en attente jusqu’à la confirmation de votre paiement."
+
+#: woocommerce/templates/emails/customer-on-hold-order.php:42
+msgid "Here’s a reminder of what you’ve ordered:"
+msgstr "Pour rappel, voici votre commande :"
+
+#: woocommerce/templates/emails/customer-on-hold-order.php:44
+msgid "Thanks for your order. It’s on-hold until we confirm that payment has been received."
+msgstr "Merci pour votre commande. Elle est en attente jusqu’à la réception de votre paiement."
+
+#: woocommerce/templates/emails/email-order-details.php:62
+msgid "Order summary"
+msgstr "Récapitulatif de la commande"
+
+#: woocommerce/templates/emails/email-order-details.php:99
+msgid "[Order #%s]"
+msgstr "[Commande n° %s]"
+
+#: woocommerce/templates/emails/email-order-details.php:102
+msgid "Order #%s"
+msgstr "Commande n° %s"
+
+#: woocommerce/templates/emails/email-order-details.php:120
+msgid "Product"
+msgstr "Produit"
+
+#: woocommerce/templates/emails/email-order-details.php:121
+msgid "Quantity"
+msgstr "Quantité"
+
+#: woocommerce/templates/emails/email-order-details.php:122
+msgid "Price"
+msgstr "Prix"
+
+#: woocommerce/templates/emails/email-order-details.php:168
+msgid "Free!"
+msgstr "Offert !"
+
+#: woocommerce/templates/emails/email-order-details.php:189
+msgid "Note:"
+msgstr "Remarque :"
+
+#: woocommerce/templates/emails/email-order-details.php:203
+msgid "Customer note"
+msgstr "Note du client"
+
+#: woocommerce/templates/emails/customer-failed-order.php:45
+msgid "Unfortunately, we couldn't complete your order due to an issue with your payment method."
+msgstr "Malheureusement, nous n’avons pas pu finaliser votre commande en raison d’un problème avec votre moyen de paiement."
+
+#: woocommerce/templates/emails/customer-failed-order.php:47
+msgid "If you'd like to continue with your purchase, please return to %s and try a different method of payment."
+msgstr "Si vous souhaitez poursuivre votre achat, revenez sur %s et essayez un autre moyen de paiement."
+
+#: woocommerce/templates/emails/customer-failed-order.php:48
+msgid "Your order details are as follows:"
+msgstr "Voici le détail de votre commande :"
+
+#: woocommerce/templates/emails/customer-completed-order.php:42
+msgid "We have finished processing your order."
+msgstr "Nous avons terminé la préparation de votre commande."
+
+#: woocommerce/templates/emails/email-downloads.php:24
+msgid "Downloads"
+msgstr "Téléchargements"
+
+#: woocommerce/templates/emails/email-downloads.php:75
+msgid "Never"
+msgstr "Jamais"
+
+#: woocommerce/templates/emails/customer-note.php:42
+msgid "The following note has been added to your order:"
+msgstr "La note suivante a été ajoutée à votre commande :"
+
+#: woocommerce/templates/emails/customer-note.php:51
+msgid "As a reminder, here are your order details:"
+msgstr "Pour rappel, voici le détail de votre commande :"
+
+#: woocommerce/templates/emails/customer-cancelled-order.php:37
+msgid "We’re sorry to let you know that your order #%1$s has been cancelled."
+msgstr "Nous sommes désolés de vous informer que votre commande n° %1$s a été annulée."
+
+#: woocommerce/templates/emails/customer-cancelled-order.php:40
+msgid "We’re getting in touch to let you know that your order #%1$s has been cancelled."
+msgstr "Nous vous informons que votre commande n° %1$s a été annulée."
+
+#: woocommerce/templates/emails/email-addresses.php:45
+msgid "Billing address"
+msgstr "Adresse de facturation"
+
+#: woocommerce/templates/emails/email-addresses.php:51
+msgid "N/A"
+msgstr "N/D"
+
+#: woocommerce/templates/emails/email-addresses.php:76
+msgid "Shipping address"
+msgstr "Adresse de livraison"
+
+#: woocommerce/templates/emails/customer-processing-order.php:43
+msgid "Just to let you know &mdash; we’ve received your order, and it is now being processed."
+msgstr "Pour vous informer &mdash; nous avons bien reçu votre commande et elle est en cours de préparation."
+
+#: woocommerce/templates/emails/customer-processing-order.php:47
+msgid "Just to let you know &mdash; we've received your order #%s, and it is now being processed:"
+msgstr "Pour vous informer &mdash; nous avons bien reçu votre commande n° %s et elle est en cours de préparation :"
+
+#: woocommerce/templates/emails/customer-refunded-order.php:46
+msgid "Your order from %s has been partially refunded."
+msgstr "Votre commande chez %s a été partiellement remboursée."
+
+#: woocommerce/templates/emails/customer-refunded-order.php:49
+msgid "Your order from %s has been refunded."
+msgstr "Votre commande chez %s a été remboursée."
+
+#: woocommerce/templates/emails/customer-refunded-order.php:56
+msgid "Your order on %s has been partially refunded. There are more details below for your reference:"
+msgstr "Votre commande sur %s a été partiellement remboursée. Vous trouverez le détail ci-dessous :"
+
+#: woocommerce/templates/emails/customer-refunded-order.php:59
+msgid "Your order on %s has been refunded. There are more details below for your reference:"
+msgstr "Votre commande sur %s a été remboursée. Vous trouverez le détail ci-dessous :"
+
+#: woocommerce/templates/emails/customer-new-account.php:38
+msgid "Thanks for creating an account on %s. Here’s a copy of your user details."
+msgstr "Merci d’avoir créé un compte sur %s. Voici une copie de vos identifiants."
+
+#: woocommerce/templates/emails/customer-new-account.php:44
+msgid "Set your new password."
+msgstr "Choisissez votre nouveau mot de passe."
+
+#: woocommerce/templates/emails/customer-new-account.php:47
+msgid "You can access your account area to view orders, change your password, and more via the link below:"
+msgstr "Votre espace client vous permet de suivre vos commandes, de changer votre mot de passe et plus encore, via le lien ci-dessous :"
+
+#: woocommerce/templates/emails/customer-new-account.php:48
+msgid "My account"
+msgstr "Mon compte"
+
+#: woocommerce/templates/emails/customer-new-account.php:51
+msgid "Thanks for creating an account on %1$s. Your username is %2$s. You can access your account area to view orders, change your password, and more at: %3$s"
+msgstr "Merci d’avoir créé un compte sur %1$s. Votre nom d’utilisateur est %2$s. Votre espace client vous permet de suivre vos commandes, de changer votre mot de passe et plus encore : %3$s"
+
+#: woocommerce/templates/emails/customer-new-account.php:54
+msgid "Click here to set your new password."
+msgstr "Cliquez ici pour choisir votre nouveau mot de passe."
+
+#: woocommerce/includes/abstracts/abstract-wc-order.php:1696
+msgid "An unexpected error happened while applying the Coupon %s."
+msgstr "Une erreur inattendue s’est produite lors de l’application du code promo %s."
+
+#: woocommerce/includes/abstracts/abstract-wc-order.php:1699
+msgid "Coupon %s was used in another transaction during this checkout, and coupon usage limit is reached. Please remove the coupon and try again."
+msgstr "Le code promo %s a été utilisé dans une autre transaction pendant ce paiement et sa limite d’utilisation est atteinte. Retirez-le et réessayez."
+
+#: woocommerce/includes/abstracts/abstract-wc-order.php:1721
+msgid "You have used this coupon %s in another transaction during this checkout, and coupon usage limit is reached. Please remove the coupon and try again."
+msgstr "Vous avez utilisé le code promo %s dans une autre transaction pendant ce paiement et sa limite d’utilisation est atteinte. Retirez-le et réessayez."
+
+#: woocommerce/includes/abstracts/abstract-wc-order.php:1772
+msgid "Invalid coupon code"
+msgstr "Code promo non valide"
+
+#: woocommerce/includes/abstracts/abstract-wc-order.php:1775
+msgid "Invalid coupon"
+msgstr "Code promo non valide"
+
+#: woocommerce/includes/abstracts/abstract-wc-order.php:1786
+msgid "Coupon code \"%s\" already applied!"
+msgstr "Le code promo « %s » est déjà appliqué !"
+
+#: woocommerce/includes/abstracts/abstract-wc-order.php:3102
+msgid "via %s"
+msgstr "via %s"
+
+#: woocommerce/includes/abstracts/abstract-wc-order.php:3144
+msgid "Subtotal:"
+msgstr "Sous-total :"
+
+#: woocommerce/includes/abstracts/abstract-wc-order.php:3161
+msgid "Discount:"
+msgstr "Remise :"
+
+#: woocommerce/includes/abstracts/abstract-wc-order.php:3178
+msgid "Shipping:"
+msgstr "Livraison :"
+
+#: woocommerce/includes/abstracts/abstract-wc-order.php:3247
+msgid "Total:"
+msgstr "Total :"
+
+#: woocommerce/includes/abstracts/abstract-wc-order.php:3365
+msgid "Order"
+msgstr "Commande"
+
+#: woocommerce/includes/class-wc-order.php:2582
+msgid "Payment method:"
+msgstr "Moyen de paiement :"
+
+#: woocommerce/includes/emails/class-wc-email-customer-processing-order.php:69
+msgid "Your {site_title} order has been received!"
+msgstr "Votre commande {site_title} a bien été reçue !"
+
+#: woocommerce/includes/emails/class-wc-email-customer-processing-order.php:79
+msgid "Thank you for your order"
+msgstr "Merci pour votre commande"
+
+#: woocommerce/includes/emails/class-wc-email-customer-processing-order.php:153
+msgid "Thanks again! If you need any help with your order, please contact us at {store_email}."
+msgstr "Merci encore ! Pour toute aide concernant votre commande, écrivez-nous à {store_email}."
+
+#: woocommerce/includes/emails/class-wc-email-customer-processing-order.php:154
+msgid "Thanks for using {site_url}!"
+msgstr "Merci de votre visite sur {site_url} !"
+
+#: woocommerce/includes/emails/class-wc-email-customer-reset-password.php:99
+msgid "Reset your password for {site_title}"
+msgstr "Réinitialisez votre mot de passe pour {site_title}"
+
+#: woocommerce/includes/emails/class-wc-email-customer-reset-password.php:100
+msgid "Password Reset Request for {site_title}"
+msgstr "Demande de réinitialisation du mot de passe pour {site_title}"
+
+#: woocommerce/includes/emails/class-wc-email-customer-reset-password.php:112
+msgid "Password Reset Request"
+msgstr "Demande de réinitialisation du mot de passe"
+
+#: woocommerce/includes/emails/class-wc-email-customer-reset-password.php:220
+msgid "Thanks for reading."
+msgstr "Merci de votre lecture."
+
+#: woocommerce/includes/emails/class-wc-email-customer-note.php:73
+msgid "A note has been added to your order from {site_title}"
+msgstr "Une note a été ajoutée à votre commande chez {site_title}"
+
+#: woocommerce/includes/emails/class-wc-email-customer-note.php:74
+msgid "Note added to your {site_title} order from {order_date}"
+msgstr "Note ajoutée à votre commande {site_title} du {order_date}"
+
+#: woocommerce/includes/emails/class-wc-email-customer-note.php:84
+msgid "A note has been added to your order"
+msgstr "Une note a été ajoutée à votre commande"
+
+#: woocommerce/includes/emails/class-wc-email-customer-invoice.php:70
+msgid "Details for order #{order_number} on {site_title}"
+msgstr "Détails de la commande n° {order_number} sur {site_title}"
+
+#: woocommerce/includes/emails/class-wc-email-customer-invoice.php:81
+msgid "Details for order #{order_number}"
+msgstr "Détails de la commande n° {order_number}"
+
+#: woocommerce/includes/emails/class-wc-email-customer-failed-order.php:89
+msgid "Your order at {site_title} was unsuccessful"
+msgstr "Votre commande chez {site_title} n’a pas abouti"
+
+#: woocommerce/includes/emails/class-wc-email-customer-failed-order.php:99
+msgid "Sorry, your order was unsuccessful"
+msgstr "Désolés, votre commande n’a pas abouti"
+
+#: woocommerce/includes/emails/class-wc-email-customer-failed-order.php:150
+msgid "If you need any help with your order, please contact us at {store_email}."
+msgstr "Pour toute aide concernant votre commande, écrivez-nous à {store_email}."
+
+#: woocommerce/includes/emails/class-wc-email-customer-on-hold-order.php:68
+msgid "Your order from {site_title} is on hold"
+msgstr "Votre commande chez {site_title} est en attente"
+
+#: woocommerce/includes/emails/class-wc-email-customer-on-hold-order.php:81
+msgid "Your order is on hold"
+msgstr "Votre commande est en attente"
+
+#: woocommerce/includes/emails/class-wc-email-customer-on-hold-order.php:158
+msgid "We look forward to fulfilling your order soon."
+msgstr "Nous avons hâte de préparer votre commande."
+
+#: woocommerce/includes/emails/class-wc-email-customer-completed-order.php:91
+msgid "Your order from {site_title} is on its way!"
+msgstr "Votre commande {site_title} est en route !"
+
+#: woocommerce/includes/emails/class-wc-email-customer-completed-order.php:92
+msgid "Your {site_title} order is now complete"
+msgstr "Votre commande {site_title} est terminée"
+
+#: woocommerce/includes/emails/class-wc-email-customer-completed-order.php:103
+msgid "Good things are heading your way!"
+msgstr "De belles choses arrivent !"
+
+#: woocommerce/includes/emails/class-wc-email-customer-completed-order.php:104
+msgid "Thanks for shopping with us"
+msgstr "Merci pour votre achat"
+
+#: woocommerce/includes/emails/class-wc-email-customer-completed-order.php:154
+msgid "Thanks for shopping with us."
+msgstr "Merci pour votre achat."
+
+#: woocommerce/includes/emails/class-wc-email-customer-refunded-order.php:84
+msgid "Your {site_title} order #{order_number} has been partially refunded"
+msgstr "Votre commande {site_title} n° {order_number} a été partiellement remboursée"
+
+#: woocommerce/includes/emails/class-wc-email-customer-refunded-order.php:86
+msgid "Your {site_title} order #{order_number} has been refunded"
+msgstr "Votre commande {site_title} n° {order_number} a été remboursée"
+
+#: woocommerce/includes/emails/class-wc-email-customer-refunded-order.php:100
+msgid "Partial refund: Order {order_number}"
+msgstr "Remboursement partiel : commande {order_number}"
+
+#: woocommerce/includes/emails/class-wc-email-customer-refunded-order.php:101
+msgid "Partial Refund: Order {order_number}"
+msgstr "Remboursement partiel : commande {order_number}"
+
+#: woocommerce/includes/emails/class-wc-email-customer-refunded-order.php:104
+msgid "Order refunded: {order_number}"
+msgstr "Commande remboursée : {order_number}"
+
+#: woocommerce/includes/emails/class-wc-email-customer-refunded-order.php:105
+msgid "Order Refunded: {order_number}"
+msgstr "Commande remboursée : {order_number}"
+
+#: woocommerce/includes/emails/class-wc-email-customer-refunded-order.php:287
+msgid "We hope to see you again soon."
+msgstr "Au plaisir de vous revoir bientôt."
+
+#: woocommerce/includes/emails/class-wc-email-customer-new-account.php:96
+msgid "Your {site_title} account has been created!"
+msgstr "Votre compte {site_title} a été créé !"
+
+#: woocommerce/includes/emails/class-wc-email-customer-new-account.php:106
+msgid "Welcome to {site_title}"
+msgstr "Bienvenue sur {site_title}"
+
+#: woocommerce/includes/emails/class-wc-email-customer-new-account.php:213
+msgid "We look forward to seeing you soon."
+msgstr "Au plaisir de vous revoir bientôt."
+
+#: woocommerce/includes/emails/class-wc-email-customer-cancelled-order.php:69
+msgid "[{site_title}]: Your order #{order_number} has been cancelled"
+msgstr "[{site_title}] : votre commande n° {order_number} a été annulée"
+
+#: woocommerce/includes/emails/class-wc-email-customer-cancelled-order.php:80
+msgid "Order cancelled: #{order_number}"
+msgstr "Commande annulée : n° {order_number}"
+
+#: woocommerce/includes/emails/class-wc-email-customer-cancelled-order.php:81
+msgid "Order Cancelled: #{order_number}"
+msgstr "Commande annulée : n° {order_number}"
+
+#: woocommerce/includes/class-wc-discounts.php:615
+msgid "Coupons are disabled."
+msgstr "Les codes promo sont désactivés."
+
+#: woocommerce/includes/class-wc-discounts.php:637
+msgid "Coupon \"%s\" cannot be applied because it does not exist."
+msgstr "Le code promo « %s » ne peut pas être appliqué car il n’existe pas."
+
+#: woocommerce/includes/class-wc-discounts.php:744
+msgid "Coupon \"%s\" has expired."
+msgstr "Le code promo « %s » a expiré."
+
+#: woocommerce/includes/class-wc-discounts.php:776
+msgid "The minimum spend for coupon \"%1$s\" is %2$s."
+msgstr "Le montant minimum pour le code promo « %1$s » est de %2$s."
+
+#: woocommerce/includes/class-wc-discounts.php:809
+msgid "The maximum spend for coupon \"%1$s\" is %2$s."
+msgstr "Le montant maximum pour le code promo « %1$s » est de %2$s."
+
+#: woocommerce/includes/class-wc-discounts.php:858
+msgid "Sorry, coupon \"%s\" is not applicable to selected products."
+msgstr "Désolés, le code promo « %s » ne s’applique pas aux produits choisis."
+
+#: woocommerce/includes/class-wc-discounts.php:967
+msgid "Sorry, coupon \"%s\" is not valid for sale items."
+msgstr "Désolés, le code promo « %s » n’est pas valable sur les articles en promotion."
+
+#: woocommerce/includes/class-wc-discounts.php:1095
+msgid "Sorry, coupon \"%1$s\" is not applicable to the products: %2$s."
+msgstr "Désolés, le code promo « %1$s » ne s’applique pas aux produits : %2$s."
+
+#: woocommerce/includes/class-wc-discounts.php:1169
+msgid "Sorry, coupon \"%1$s\" is not applicable to the categories: %2$s."
+msgstr "Désolés, le code promo « %1$s » ne s’applique pas aux catégories : %2$s."
+
+#: woocommerce/includes/class-wc-discounts.php:1289
+msgid "Coupon is not valid."
+msgstr "Ce code promo n’est pas valable."
+
+#: woocommerce/includes/class-wc-cart.php:843
+msgid "An item which is no longer available was removed from your cart."
+msgstr "Un article qui n’est plus disponible a été retiré de votre panier."
+
+#: woocommerce/includes/class-wc-cart.php:878
+msgid "You can only have 1 %s in your cart."
+msgstr "Vous ne pouvez avoir qu’un seul %s dans votre panier."
+
+#: woocommerce/includes/class-wc-cart.php:907
+msgid "Sorry, \"%s\" is not in stock. Please edit your cart and try again. We apologize for any inconvenience caused."
+msgstr "Désolés, « %s » n’est plus en stock. Modifiez votre panier et réessayez. Toutes nos excuses pour la gêne occasionnée."
+
+#: woocommerce/includes/class-wc-cart.php:930
+msgid "Sorry, we do not have enough \"%1$s\" in stock to fulfill your order (%2$s available). We apologize for any inconvenience caused."
+msgstr "Désolés, nous n’avons pas assez de « %1$s » en stock pour votre commande (%2$s disponible(s)). Toutes nos excuses pour la gêne occasionnée."
+
+#: woocommerce/includes/class-wc-cart.php:1234
+msgid "Sorry, this product cannot be purchased."
+msgstr "Désolés, ce produit ne peut pas être acheté."
+
+#: woocommerce/includes/class-wc-cart.php:1240
+msgid "Please choose product options by visiting <a href=\"%1$s\" title=\"%2$s\">%2$s</a>."
+msgstr "Choisissez les options du produit sur <a href=\"%1$s\" title=\"%2$s\">%2$s</a>."
+
+#: woocommerce/includes/class-wc-cart.php:1248
+msgid "Sorry, this product cannot be added to the cart."
+msgstr "Désolés, ce produit ne peut pas être ajouté au panier."
+
+#: woocommerce/includes/class-wc-cart.php:1290
+msgid "Please choose product options&hellip;"
+msgstr "Choisissez les options du produit&hellip;"
+
+#: woocommerce/includes/class-wc-cart.php:1322
+msgid "Invalid value posted for %s"
+msgstr "Valeur non valide pour %s"
+
+#: woocommerce/includes/class-wc-cart.php:1333
+msgid "%s is a required field"
+msgid_plural "%s are required fields"
+msgstr[0] "%s est un champ obligatoire"
+msgstr[1] "%s sont des champs obligatoires"
+
+#: woocommerce/includes/class-wc-cart.php:1340
+msgid "The selected options belong to a different variation of this product."
+msgstr "Les options choisies correspondent à une autre variante de ce produit."
+
+#: woocommerce/includes/class-wc-cart.php:1354
+msgid "The selected product is invalid."
+msgstr "Le produit choisi n’est pas valide."
+
+#: woocommerce/includes/class-wc-cart.php:1358
+msgid "The selected product isn't a variation of %2$s, please choose product options by visiting <a href=\"%1$s\" title=\"%2$s\">%2$s</a>."
+msgstr "Le produit choisi n’est pas une variante de %2$s ; choisissez les options du produit sur <a href=\"%1$s\" title=\"%2$s\">%2$s</a>."
+
+#: woocommerce/includes/class-wc-cart.php:1377
+msgid "You cannot add another \"%s\" to your cart."
+msgstr "Vous ne pouvez pas ajouter un autre « %s » à votre panier."
+
+#: woocommerce/includes/class-wc-cart.php:1392
+msgid "View cart"
+msgstr "Voir le panier"
+
+#: woocommerce/includes/class-wc-cart.php:1415
+msgid "You cannot add &quot;%s&quot; to the cart because the product is out of stock."
+msgstr "Vous ne pouvez pas ajouter &quot;%s&quot; au panier car ce produit est en rupture de stock."
+
+#: woocommerce/includes/class-wc-cart.php:1432
+msgid "You cannot add that amount of &quot;%1$s&quot; to the cart because there is not enough stock (%2$s remaining)."
+msgstr "Vous ne pouvez pas ajouter cette quantité de &quot;%1$s&quot; au panier : stock insuffisant (%2$s restant(s))."
+
+#: woocommerce/includes/class-wc-cart.php:1459
+msgid "You cannot add that amount to the cart &mdash; we have %1$s in stock and you already have %2$s in your cart."
+msgstr "Vous ne pouvez pas ajouter cette quantité au panier &mdash; nous en avons %1$s en stock et vous en avez déjà %2$s dans votre panier."
+
+#: woocommerce/includes/class-wc-cart.php:1837
+msgctxt "shipping packages"
+msgid "Shipment"
+msgstr "Livraison"
+
+#: woocommerce/includes/class-wc-cart.php:1845
+msgctxt "shipping packages"
+msgid "Shipment %d"
+msgstr "Livraison %d"
+
+#: woocommerce/includes/class-wc-coupon.php:1100
+msgid "Coupon code applied successfully."
+msgstr "Code promo appliqué."
+
+#: woocommerce/includes/class-wc-coupon.php:1103
+msgid "Coupon code removed successfully."
+msgstr "Code promo retiré."
+
+#: woocommerce/includes/class-wc-coupon.php:1123
+msgid "Coupon \"%s\" cannot be applied because it is not valid."
+msgstr "Le code promo « %s » ne peut pas être appliqué car il n’est pas valable."
+
+#: woocommerce/includes/class-wc-coupon.php:1137
+msgid "Sorry, it seems the coupon \"%s\" is invalid - it has now been removed from your order."
+msgstr "Désolés, le code promo « %s » n’est pas valable ; il a été retiré de votre commande."
+
+#: woocommerce/includes/class-wc-coupon.php:1147
+msgid "Please enter a valid email to use coupon code \"%s\"."
+msgstr "Saisissez une adresse e-mail valide pour utiliser le code promo « %s »."
+
+#: woocommerce/includes/class-wc-coupon.php:1153
+msgid "Please enter a valid email at checkout to use coupon code \"%s\"."
+msgstr "Saisissez une adresse e-mail valide lors du paiement pour utiliser le code promo « %s »."
+
+#: woocommerce/includes/class-wc-coupon.php:1168
+msgid "Sorry, coupon \"%s\" has already been applied and cannot be used in conjunction with other coupons."
+msgstr "Désolés, le code promo « %s » est déjà appliqué et ne peut pas être cumulé avec d’autres codes."
+
+#: woocommerce/includes/class-wc-coupon.php:1175
+msgid "Usage limit for coupon \"%s\" has been reached."
+msgstr "La limite d’utilisation du code promo « %s » est atteinte."
+
+#: woocommerce/includes/class-wc-coupon.php:1219
+msgid "Sorry, coupon \"%s\" is not applicable to your cart contents."
+msgstr "Désolés, le code promo « %s » ne s’applique pas au contenu de votre panier."
+
+#: woocommerce/includes/class-wc-coupon.php:1227
+msgid "Usage limit for coupon \"%1$s\" has been reached. If you were using this coupon just now but your order was not complete, you can retry or cancel the order by going to the <a href=\"%2$s\">my account page</a>."
+msgstr "La limite d’utilisation du code promo « %1$s » est atteinte. Si vous venez de l’utiliser sans finaliser la commande, vous pouvez la reprendre ou l’annuler depuis <a href=\"%2$s\">votre compte</a>."
+
+#: woocommerce/includes/class-wc-coupon.php:1238
+msgid "Usage limit for coupon \"%s\" has been reached. Please try again after some time, or contact us for help."
+msgstr "La limite d’utilisation du code promo « %s » est atteinte. Réessayez plus tard ou contactez-nous."
+
+#: woocommerce/includes/class-wc-coupon.php:1311
+msgid "Coupon does not exist."
+msgstr "Ce code promo n’existe pas."
+
+#: woocommerce/includes/class-wc-coupon.php:1314
+msgid "Please enter a coupon code."
+msgstr "Saisissez un code promo."
+
+#: woocommerce/includes/class-wc-checkout.php:344
+msgid "Order notes"
+msgstr "Notes de commande"
+
+#: woocommerce/includes/class-wc-checkout.php:345
+msgid "Notes about your order, e.g. special notes for delivery."
+msgstr "Notes sur votre commande, par ex. consignes de livraison."
+
+#: woocommerce/includes/class-wc-checkout.php:355
+msgid "Account username"
+msgstr "Nom d’utilisateur du compte"
+
+#: woocommerce/includes/class-wc-checkout.php:357
+msgid "Username"
+msgstr "Nom d’utilisateur"
+
+#: woocommerce/includes/class-wc-checkout.php:365
+msgid "Create account password"
+msgstr "Mot de passe du compte"
+
+#: woocommerce/includes/class-wc-checkout.php:367
+msgid "Password"
+msgstr "Mot de passe"
+
+#: woocommerce/includes/class-wc-checkout.php:490
+msgid "This order has already been placed."
+msgstr "Cette commande a déjà été passée."
+
+#: woocommerce/includes/class-wc-checkout.php:610
+msgid "Order items could not be saved. Please try again."
+msgstr "Les articles de la commande n’ont pas pu être enregistrés. Réessayez."
+
+#: woocommerce/includes/class-wc-checkout.php:1277
+msgid "'%s' is not a valid country code."
+msgstr "« %s » n’est pas un code pays valide."
+
+#: woocommerce/includes/class-wc-checkout.php:1283
+msgctxt "checkout-validation"
+msgid "Shipping %s"
+msgstr "Livraison : %s"
+
+#: woocommerce/includes/class-wc-checkout.php:1287
+msgctxt "checkout-validation"
+msgid "Billing %s"
+msgstr "Facturation : %s"
+
+#: woocommerce/includes/class-wc-checkout.php:1303
+msgid "%s is not a valid postcode / ZIP."
+msgstr "%s n’est pas un code postal valide."
+
+#: woocommerce/includes/class-wc-checkout.php:1316
+msgid "%s is not a valid phone number."
+msgstr "%s n’est pas un numéro de téléphone valide."
+
+#: woocommerce/includes/class-wc-checkout.php:1326
+msgid "%s is not a valid email address."
+msgstr "%s n’est pas une adresse e-mail valide."
+
+#: woocommerce/includes/class-wc-checkout.php:1346
+msgid "%1$s is not valid. Please enter one of the following: %2$s"
+msgstr "%1$s n’est pas valide. Choisissez l’une des valeurs suivantes : %2$s"
+
+#: woocommerce/includes/class-wc-checkout.php:1353
+msgid "%s is a required field."
+msgstr "%s est un champ obligatoire."
+
+#: woocommerce/includes/class-wc-checkout.php:1372
+msgid "Please read and accept the terms and conditions to proceed with your order."
+msgstr "Lisez et acceptez les conditions générales pour valider votre commande."
+
+#: woocommerce/includes/class-wc-checkout.php:1391
+msgid "Please enter a billing country."
+msgstr "Indiquez un pays de facturation."
+
+#: woocommerce/includes/class-wc-checkout.php:1392
+msgid "This store cannot accept your order without a billing country."
+msgstr "Cette boutique ne peut pas accepter votre commande sans pays de facturation."
+
+#: woocommerce/includes/class-wc-checkout.php:1408
+msgid "Sorry, we do not allow orders from the provided country (%s)"
+msgstr "Désolés, nous n’acceptons pas les commandes depuis ce pays (%s)"
+
+#: woocommerce/includes/class-wc-checkout.php:1420
+msgid "Please enter an address to continue."
+msgstr "Saisissez une adresse pour continuer."
+
+#: woocommerce/includes/class-wc-checkout.php:1429
+msgid "Unfortunately, <strong>we do not ship %1$s %2$s</strong>. Please enter an alternative shipping address."
+msgstr "Malheureusement, <strong>nous ne livrons pas %1$s %2$s</strong>. Indiquez une autre adresse de livraison."
+
+#: woocommerce/includes/class-wc-checkout.php:1442
+msgid "No shipping method has been selected. Please double check your address, or contact us if you need any help."
+msgstr "Aucun mode de livraison n’a été choisi. Vérifiez votre adresse ou contactez-nous si besoin."
+
+#: woocommerce/includes/class-wc-checkout.php:1452
+msgid "Please select a payment method."
+msgstr "Choisissez un moyen de paiement."
+
+#: woocommerce/includes/class-wc-checkout.php:1454
+msgid "Invalid payment method."
+msgstr "Moyen de paiement non valide."
+
+#: woocommerce/includes/class-wc-checkout.php:1636
+msgid "Unable to process this order. Please try again."
+msgstr "Impossible de traiter cette commande. Réessayez."
+
+#: woocommerce/includes/class-wc-checkout.php:1641
+msgid "This order cannot be completed without payment. Please try again."
+msgstr "Cette commande ne peut pas être finalisée sans paiement. Réessayez."
+
+#: woocommerce/includes/class-wc-checkout.php:1778
+msgid "An account is already registered with your email address. <a href=\"#\" class=\"showlogin\">Please log in.</a>"
+msgstr "Un compte existe déjà avec votre adresse e-mail. <a href=\"#\" class=\"showlogin\">Connectez-vous.</a>"
+
+#: woocommerce/includes/class-wc-checkout.php:1880
+msgid "Sorry, your session has expired. <a href=\"%s\" class=\"wc-backward\">Return to shop</a>"
+msgstr "Désolés, votre session a expiré. <a href=\"%s\" class=\"wc-backward\">Retour à la boutique</a>"
+
+#: woocommerce/includes/class-wc-checkout.php:1891
+msgid "We were unable to process your order, please try again."
+msgstr "Nous n’avons pas pu traiter votre commande, réessayez."
+
+#: woocommerce/includes/class-wc-checkout.php:1906
+msgid "You must be logged in to checkout."
+msgstr "Vous devez être connecté pour passer commande."
+
+#: woocommerce/includes/class-wc-checkout.php:1982
+msgid "Unable to create order."
+msgstr "Impossible de créer la commande."
+

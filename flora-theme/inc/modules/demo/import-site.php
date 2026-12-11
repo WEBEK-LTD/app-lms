@@ -403,6 +403,17 @@ function yf_demo_import_settings() {
 		if ( 'yes' === get_option( 'woocommerce_coming_soon' ) ) {
 			yf_demo_set_option( 'woocommerce_coming_soon', 'no' );
 		}
+		// The demo's pages say "pay the courier in cash": with no payment
+		// method enabled yet, cash on delivery is (put back on removal).
+		if ( ! yf_demo_any_gateway_on() ) {
+			$cod            = (array) get_option( 'woocommerce_cod_settings', array() );
+			$cod['enabled'] = 'yes';
+			$cod           += array(
+				'title'       => __( 'Cash on delivery', 'yalla-flora' ),
+				'description' => __( 'Pay the courier in cash when the flowers arrive.', 'yalla-flora' ),
+			);
+			yf_demo_set_option( 'woocommerce_cod_settings', $cod );
+		}
 	}
 	return array(
 		'done'  => 1,

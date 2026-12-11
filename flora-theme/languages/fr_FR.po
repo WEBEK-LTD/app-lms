@@ -12917,3 +12917,7 @@ msgstr "ven."
 msgid "Sat"
 msgstr "sam."
 
+#: inc/modules/demo/import-site.php
+msgid "Pay the courier in cash when the flowers arrive."
+msgstr "Payez le livreur en espèces à l’arrivée des fleurs."
+

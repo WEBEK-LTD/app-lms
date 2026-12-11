@@ -222,9 +222,12 @@ add_filter( 'woocommerce_package_rates', 'yf_delivery_package_rates', 20, 2 );
 /**
  * Adds "Flora delivery" to WooCommerce's "Locations not covered by your
  * other zones" once, so the method shows up in WooCommerce › Shipping.
+ * Runs on the first request once WooCommerce is active, whoever makes it,
+ * so a shop that activates WooCommerce after the theme has its Where and
+ * When steps straight away.
  */
 function yf_delivery_ensure_wc_zone() {
-	if ( ! yf_wc() || ! class_exists( 'WC_Shipping_Zones' ) || ! current_user_can( 'manage_woocommerce' ) || get_option( 'yf_delivery_wc_zone' ) ) {
+	if ( ! yf_wc() || ! class_exists( 'WC_Shipping_Zones' ) || get_option( 'yf_delivery_wc_zone' ) ) {
 		return;
 	}
 	yf_delivery_shipping_init();
@@ -250,4 +253,4 @@ function yf_delivery_ensure_wc_zone() {
 	}
 	update_option( 'yf_delivery_wc_zone', 1, false );
 }
-add_action( 'admin_init', 'yf_delivery_ensure_wc_zone', 30 );
+add_action( 'wp_loaded', 'yf_delivery_ensure_wc_zone', 30 );

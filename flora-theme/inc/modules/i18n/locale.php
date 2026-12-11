@@ -334,3 +334,87 @@ function yf_i18n_wp_date( $date, $format, $ts, $tz ) {
 	return $date;
 }
 add_filter( 'wp_date', 'yf_i18n_wp_date', 10, 4 );
+
+/* ------------------------------------------------ WooCommerce's own words */
+
+/**
+ * The theme carries French and Arabic for the WooCommerce strings customers
+ * read (emails, receipt totals, coupon and checkout notices) in its own
+ * domain, yalla-flora-wc (languages/woocommerce-{locale}.mo). It follows the
+ * theme's domain: loaded with it in the same locale, dropped in English.
+ *
+ * @param string $domain Text domain being loaded.
+ * @param string $mofile File.
+ */
+function yf_i18n_wc_domain_load( $domain, $mofile ) {
+	static $busy = false;
+	if ( 'yalla-flora' !== $domain || $busy ) {
+		return;
+	}
+	$locale = basename( (string) $mofile, '.mo' );
+	if ( 0 === strpos( $locale, 'herbier-' ) ) {
+		return;
+	}
+	$locale = (string) preg_replace( '/^yalla-flora-/', '', $locale );
+	$busy   = true;
+	unload_textdomain( 'yalla-flora-wc' );
+	$file = YF_DIR . 'languages/woocommerce-' . $locale . '.mo';
+	if ( is_readable( $file ) ) {
+		load_textdomain( 'yalla-flora-wc', $file );
+	}
+	$busy = false;
+}
+add_action( 'load_textdomain', 'yf_i18n_wc_domain_load', 10, 2 );
+
+/**
+ * Is a WooCommerce string still in English where the visitor reads another language?
+ *
+ * @param string $translation Translation.
+ * @param string $text        Original.
+ * @return bool
+ */
+function yf_i18n_wc_needs( $translation, $text ) {
+	return $translation === $text && is_textdomain_loaded( 'yalla-flora-wc' ) && 'en' !== yf_lang();
+}
+
+/**
+ * WooCommerce string with no translation from its own language pack.
+ *
+ * @param string $translation Translation.
+ * @param string $text        Original.
+ * @return string
+ */
+function yf_i18n_wc_gettext( $translation, $text ) {
+	return yf_i18n_wc_needs( $translation, $text ) ? translate( $text, 'yalla-flora-wc' ) : $translation; // phpcs:ignore WordPress.WP.I18n -- the theme's translation of WooCommerce's own string.
+}
+add_filter( 'gettext_woocommerce', 'yf_i18n_wc_gettext', 20, 2 );
+
+/**
+ * Same, with a context.
+ *
+ * @param string $translation Translation.
+ * @param string $text        Original.
+ * @param string $context     Context.
+ * @return string
+ */
+function yf_i18n_wc_gettext_ctx( $translation, $text, $context ) {
+	return yf_i18n_wc_needs( $translation, $text ) ? translate_with_gettext_context( $text, $context, 'yalla-flora-wc' ) : $translation; // phpcs:ignore WordPress.WP.I18n
+}
+add_filter( 'gettext_with_context_woocommerce', 'yf_i18n_wc_gettext_ctx', 20, 3 );
+
+/**
+ * Same, singular/plural.
+ *
+ * @param string $translation Translation.
+ * @param string $single      Singular.
+ * @param string $plural      Plural.
+ * @param int    $number      Number.
+ * @return string
+ */
+function yf_i18n_wc_ngettext( $translation, $single, $plural, $number ) {
+	if ( ( $translation !== $single && $translation !== $plural ) || ! is_textdomain_loaded( 'yalla-flora-wc' ) || 'en' === yf_lang() ) {
+		return $translation;
+	}
+	return _n( $single, $plural, $number, 'yalla-flora-wc' ); // phpcs:ignore WordPress.WP.I18n
+}
+add_filter( 'ngettext_woocommerce', 'yf_i18n_wc_ngettext', 20, 4 );
