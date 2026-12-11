@@ -341,6 +341,11 @@ abstract final class Paths {
       location.startsWith('$chat/') ||
       // 126 A trip, its boarding passes and its changes are the traveller's.
       location.startsWith('/travel/trip/') ||
+      // 260 A showroom's rentals, test drives, cars offered and inquiries.
+      location.startsWith('/showroom/rentals') ||
+      location.startsWith('/showroom/test-drives') ||
+      location.startsWith('/showroom/cars-offered') ||
+      location.startsWith('/showroom/inquiries') ||
       location.startsWith('/appointment') ||
       location.startsWith('/question/') ||
       location.startsWith('/quiz/') ||

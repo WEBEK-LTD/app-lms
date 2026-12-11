@@ -83,6 +83,7 @@ IconData _iconFor(NotificationType type) => switch (type) {
   NotificationType.schoolLibrary => AppIcons.library,
   NotificationType.travelUpdate => AppIcons.trip,
   NotificationType.travelAlert => AppIcons.notifications,
+  NotificationType.showroomUpdate => AppIcons.car,
   NotificationType.announcement ||
   NotificationType.unknown => AppIcons.notifications,
 };

@@ -14622,5 +14622,1228 @@
   "signInAsReviewer": "Sign in as reviewer",
   "@signInAsReviewer": {
     "description": "259 The store reviewers' button on the sign-in screen, while Yallapp's team has reviewer sign-in on: one tap signs in the store review account, with no number and no code."
+  },
+  "showroomTabCars": "Cars",
+  "@showroomTabCars": {
+    "description": "260 The car showroom's tabs and the titles of their screens."
+  },
+  "showroomTabRent": "Rent a car",
+  "@showroomTabRent": {
+    "description": "260 The car showroom's tabs and the titles of their screens."
+  },
+  "showroomTabBookings": "Bookings",
+  "@showroomTabBookings": {
+    "description": "260 The car showroom's tabs and the titles of their screens."
+  },
+  "showroomRentTitle": "Cars for rent",
+  "@showroomRentTitle": {
+    "description": "260 The car showroom's tabs and the titles of their screens."
+  },
+  "showroomSellYourCar": "Sell your car",
+  "@showroomSellYourCar": {
+    "description": "260 The car showroom's tabs and the titles of their screens."
+  },
+  "showroomSearchHint": "Search make or model",
+  "@showroomSearchHint": {
+    "description": "260 The car showroom's list of cars: its search, filters and orders."
+  },
+  "showroomLoadingCars": "Loading cars",
+  "@showroomLoadingCars": {
+    "description": "260 The car showroom's list of cars: its search, filters and orders."
+  },
+  "showroomNoCarsTitle": "No cars match",
+  "@showroomNoCarsTitle": {
+    "description": "260 The car showroom's list of cars: its search, filters and orders."
+  },
+  "showroomNoCarsMessage": "Try fewer filters or another search.",
+  "@showroomNoCarsMessage": {
+    "description": "260 The car showroom's list of cars: its search, filters and orders."
+  },
+  "showroomMake": "Make",
+  "@showroomMake": {
+    "description": "260 The car showroom's list of cars: its search, filters and orders."
+  },
+  "showroomModel": "Model",
+  "@showroomModel": {
+    "description": "260 The car showroom's list of cars: its search, filters and orders."
+  },
+  "showroomBody": "Body type",
+  "@showroomBody": {
+    "description": "260 The car showroom's list of cars: its search, filters and orders."
+  },
+  "showroomFuel": "Fuel",
+  "@showroomFuel": {
+    "description": "260 The car showroom's list of cars: its search, filters and orders."
+  },
+  "showroomTransmission": "Gearbox",
+  "@showroomTransmission": {
+    "description": "260 The car showroom's list of cars: its search, filters and orders."
+  },
+  "showroomYear": "Year",
+  "@showroomYear": {
+    "description": "260 The car showroom's list of cars: its search, filters and orders."
+  },
+  "showroomDailyRange": "Price a day",
+  "@showroomDailyRange": {
+    "description": "260 The car showroom's list of cars: its search, filters and orders."
+  },
+  "showroomMileageUpTo": "Mileage up to",
+  "@showroomMileageUpTo": {
+    "description": "260 The car showroom's list of cars: its search, filters and orders."
+  },
+  "showroomKmUnit": "km",
+  "@showroomKmUnit": {
+    "description": "260 The car showroom's list of cars: its search, filters and orders."
+  },
+  "showroomSortYear": "Newest model year",
+  "@showroomSortYear": {
+    "description": "260 The car showroom's list of cars: its search, filters and orders."
+  },
+  "showroomSortMileage": "Lowest mileage",
+  "@showroomSortMileage": {
+    "description": "260 The car showroom's list of cars: its search, filters and orders."
+  },
+  "showroomBodySedan": "Sedan",
+  "@showroomBodySedan": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomBodySuv": "SUV",
+  "@showroomBodySuv": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomBodyHatchback": "Hatchback",
+  "@showroomBodyHatchback": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomBodyCoupe": "Coupé",
+  "@showroomBodyCoupe": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomBodyConvertible": "Convertible",
+  "@showroomBodyConvertible": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomBodyPickup": "Pickup",
+  "@showroomBodyPickup": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomBodyVan": "Van",
+  "@showroomBodyVan": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomBodyWagon": "Estate",
+  "@showroomBodyWagon": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomBodyMinivan": "Minivan",
+  "@showroomBodyMinivan": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomBodySports": "Sports car",
+  "@showroomBodySports": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomBodyClassic": "Classic",
+  "@showroomBodyClassic": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomFuelPetrol": "Petrol",
+  "@showroomFuelPetrol": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomFuelDiesel": "Diesel",
+  "@showroomFuelDiesel": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomFuelHybrid": "Hybrid",
+  "@showroomFuelHybrid": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomFuelPluginHybrid": "Plug-in hybrid",
+  "@showroomFuelPluginHybrid": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomFuelElectric": "Electric",
+  "@showroomFuelElectric": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomFuelLpg": "LPG",
+  "@showroomFuelLpg": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomAutomatic": "Automatic",
+  "@showroomAutomatic": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomManual": "Manual",
+  "@showroomManual": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomDriveFwd": "Front-wheel drive",
+  "@showroomDriveFwd": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomDriveRwd": "Rear-wheel drive",
+  "@showroomDriveRwd": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomDriveAwd": "All-wheel drive",
+  "@showroomDriveAwd": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomForRent": "For rent",
+  "@showroomForRent": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomUsed": "Used",
+  "@showroomUsed": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomNew": "New",
+  "@showroomNew": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomReserved": "Reserved",
+  "@showroomReserved": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomSold": "Sold",
+  "@showroomSold": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomRented": "Rented out",
+  "@showroomRented": {
+    "description": "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters."
+  },
+  "showroomKm": "{number} km",
+  "@showroomKm": {
+    "description": "260 A car's price, mileage and tags, on its card and its page.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "showroomPriceOnRequest": "Price on request",
+  "@showroomPriceOnRequest": {
+    "description": "260 A car's price, mileage and tags, on its card and its page."
+  },
+  "showroomPerDay": "{price} a day",
+  "@showroomPerDay": {
+    "description": "260 A car's price, mileage and tags, on its card and its page.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "showroomPerWeek": "{price} a week",
+  "@showroomPerWeek": {
+    "description": "260 A car's price, mileage and tags, on its card and its page.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "showroomNegotiable": "Negotiable",
+  "@showroomNegotiable": {
+    "description": "260 A car's price, mileage and tags, on its card and its page."
+  },
+  "showroomFeatured": "Featured",
+  "@showroomFeatured": {
+    "description": "260 A car's price, mileage and tags, on its card and its page."
+  },
+  "showroomSave": "Save car",
+  "@showroomSave": {
+    "description": "260 A car's price, mileage and tags, on its card and its page."
+  },
+  "showroomUnsave": "Remove from saved",
+  "@showroomUnsave": {
+    "description": "260 A car's price, mileage and tags, on its card and its page."
+  },
+  "showroomLoadingCar": "Loading the car",
+  "@showroomLoadingCar": {
+    "description": "260 A car's page: its sections, its facts and its buttons."
+  },
+  "showroomStockNumber": "Stock no. {reference}",
+  "@showroomStockNumber": {
+    "description": "260 A car's page: its sections, its facts and its buttons.",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "showroomSpecs": "Specifications",
+  "@showroomSpecs": {
+    "description": "260 A car's page: its sections, its facts and its buttons."
+  },
+  "showroomMileage": "Mileage",
+  "@showroomMileage": {
+    "description": "260 A car's page: its sections, its facts and its buttons."
+  },
+  "showroomDrive": "Drive",
+  "@showroomDrive": {
+    "description": "260 A car's page: its sections, its facts and its buttons."
+  },
+  "showroomEngine": "Engine",
+  "@showroomEngine": {
+    "description": "260 A car's page: its sections, its facts and its buttons."
+  },
+  "showroomPower": "Power",
+  "@showroomPower": {
+    "description": "260 A car's page: its sections, its facts and its buttons."
+  },
+  "showroomHorsepower": "{power} hp",
+  "@showroomHorsepower": {
+    "description": "260 A car's page: its sections, its facts and its buttons.",
+    "placeholders": {
+      "power": {
+        "type": "int"
+      }
+    }
+  },
+  "showroomSeats": "Seats",
+  "@showroomSeats": {
+    "description": "260 A car's page: its sections, its facts and its buttons."
+  },
+  "showroomDoors": "Doors",
+  "@showroomDoors": {
+    "description": "260 A car's page: its sections, its facts and its buttons."
+  },
+  "showroomColour": "Colour",
+  "@showroomColour": {
+    "description": "260 A car's page: its sections, its facts and its buttons."
+  },
+  "showroomWarranty": "Warranty",
+  "@showroomWarranty": {
+    "description": "260 A car's page: its sections, its facts and its buttons."
+  },
+  "showroomMonths": "{count, plural, =1{1 month} other{{count} months}}",
+  "@showroomMonths": {
+    "description": "260 A car's page: its sections, its facts and its buttons.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "showroomFeatures": "Features",
+  "@showroomFeatures": {
+    "description": "260 A car's page: its sections, its facts and its buttons."
+  },
+  "showroomInspection": "Inspection",
+  "@showroomInspection": {
+    "description": "260 A car's page: its sections, its facts and its buttons."
+  },
+  "showroomScore": "{score} of 100",
+  "@showroomScore": {
+    "description": "260 A car's page: its sections, its facts and its buttons.",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "showroomInspectedOn": "Inspected on {date}",
+  "@showroomInspectedOn": {
+    "description": "260 A car's page: its sections, its facts and its buttons.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "showroomSimilar": "Similar cars",
+  "@showroomSimilar": {
+    "description": "260 A car's page: its sections, its facts and its buttons."
+  },
+  "showroomRentByCall": "Call the showroom to rent this car.",
+  "@showroomRentByCall": {
+    "description": "260 A car's page: its sections, its facts and its buttons."
+  },
+  "showroomRentThis": "Rent this car",
+  "@showroomRentThis": {
+    "description": "260 A car's page: its sections, its facts and its buttons."
+  },
+  "showroomBookTestDrive": "Book a test drive",
+  "@showroomBookTestDrive": {
+    "description": "260 A car's page: its sections, its facts and its buttons."
+  },
+  "showroomAsk": "Ask",
+  "@showroomAsk": {
+    "description": "260 A car's page: its sections, its facts and its buttons."
+  },
+  "showroomFinanceTitle": "Monthly payments",
+  "@showroomFinanceTitle": {
+    "description": "260 A car's page: the monthly payments estimate, shown when the showroom offers it."
+  },
+  "showroomPerMonth": "{price} a month",
+  "@showroomPerMonth": {
+    "description": "260 A car's page: the monthly payments estimate, shown when the showroom offers it.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "showroomFinanceLine": "{down} down ({percent}%), {rate}% a year",
+  "@showroomFinanceLine": {
+    "description": "260 A car's page: the monthly payments estimate, shown when the showroom offers it.",
+    "placeholders": {
+      "down": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "showroomFinanceNote": "An estimate, not a finance offer. The showroom confirms the terms.",
+  "@showroomFinanceNote": {
+    "description": "260 A car's page: the monthly payments estimate, shown when the showroom offers it."
+  },
+  "showroomVisit": "Visit the showroom",
+  "@showroomVisit": {
+    "description": "260 The showroom's place, hours and contacts, on a car's page and on a rental's."
+  },
+  "showroomHours": "Open {opens} to {closes}",
+  "@showroomHours": {
+    "description": "260 The showroom's place, hours and contacts, on a car's page and on a rental's.",
+    "placeholders": {
+      "opens": {
+        "type": "String"
+      },
+      "closes": {
+        "type": "String"
+      }
+    }
+  },
+  "showroomClosedOn": "Closed on {days}",
+  "@showroomClosedOn": {
+    "description": "260 The showroom's place, hours and contacts, on a car's page and on a rental's.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "showroomAskTitle": "Ask the showroom",
+  "@showroomAskTitle": {
+    "description": "260 Asking the showroom about a car or anything else: the form and what follows."
+  },
+  "showroomKindQuestion": "Question",
+  "@showroomKindQuestion": {
+    "description": "260 Asking the showroom about a car or anything else: the form and what follows."
+  },
+  "showroomKindQuote": "Price quote",
+  "@showroomKindQuote": {
+    "description": "260 Asking the showroom about a car or anything else: the form and what follows."
+  },
+  "showroomKindCallBack": "Call me back",
+  "@showroomKindCallBack": {
+    "description": "260 Asking the showroom about a car or anything else: the form and what follows."
+  },
+  "showroomInquiryTemplate": "Hello, I'm interested in the {car}. Is it still available?",
+  "@showroomInquiryTemplate": {
+    "description": "260 Asking the showroom about a car or anything else: the form and what follows.",
+    "placeholders": {
+      "car": {
+        "type": "String"
+      }
+    }
+  },
+  "showroomWriteQuestion": "Write your question.",
+  "@showroomWriteQuestion": {
+    "description": "260 Asking the showroom about a car or anything else: the form and what follows."
+  },
+  "showroomInquirySent": "Sent. The showroom will get back to you.",
+  "@showroomInquirySent": {
+    "description": "260 Asking the showroom about a car or anything else: the form and what follows."
+  },
+  "showroomYourPhone": "Your phone",
+  "@showroomYourPhone": {
+    "description": "260 The phone field on the showroom's forms."
+  },
+  "showroomPhoneHelp": "So the showroom can call you.",
+  "@showroomPhoneHelp": {
+    "description": "260 The phone field on the showroom's forms."
+  },
+  "showroomYourDetails": "Your details",
+  "@showroomYourDetails": {
+    "description": "260 The phone field on the showroom's forms."
+  },
+  "showroomNoteHint": "Note for the showroom (optional)",
+  "@showroomNoteHint": {
+    "description": "260 The phone field on the showroom's forms."
+  },
+  "showroomRentOff": "Renting isn't offered",
+  "@showroomRentOff": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomRentOffMessage": "This showroom doesn't rent cars in the app.",
+  "@showroomRentOffMessage": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomNotBookable": "Can't be rented in the app right now",
+  "@showroomNotBookable": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomNotBookableMessage": "Call the showroom to ask about renting it.",
+  "@showroomNotBookableMessage": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomLoadingDays": "Loading free days",
+  "@showroomLoadingDays": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomChooseDays": "Choose your days",
+  "@showroomChooseDays": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomTapPickup": "Tap the pick-up day, then the return day.",
+  "@showroomTapPickup": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomTapReturn": "Now tap the return day.",
+  "@showroomTapReturn": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomClosedThatDay": "The showroom is closed that day.",
+  "@showroomClosedThatDay": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomDaysTaken": "The car is taken on some of those days. Please choose others.",
+  "@showroomDaysTaken": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomDaysRule": "Rent it for {min} to {max} days.",
+  "@showroomDaysRule": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying.",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "showroomPickupDay": "Pick-up",
+  "@showroomPickupDay": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomReturnDay": "Return",
+  "@showroomReturnDay": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomTaken": "Taken",
+  "@showroomTaken": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomClosed": "Closed",
+  "@showroomClosed": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomEarlierMonth": "Previous month",
+  "@showroomEarlierMonth": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomLaterMonth": "Next month",
+  "@showroomLaterMonth": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomDaysCount": "{count, plural, =1{1 day} other{{count} days}}",
+  "@showroomDaysCount": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "showroomPickupTime": "Pick-up time",
+  "@showroomPickupTime": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomDeliveryTime": "Delivery time",
+  "@showroomDeliveryTime": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomNoTimesToday": "No pick-up times left today. Please choose another day.",
+  "@showroomNoTimesToday": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomExtras": "Extras",
+  "@showroomExtras": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomInsurance": "Insurance",
+  "@showroomInsurance": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomDelivery": "Bring the car to me",
+  "@showroomDelivery": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomFree": "Free",
+  "@showroomFree": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomDeliveryAddress": "Address to bring it to",
+  "@showroomDeliveryAddress": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomWriteAddress": "Write the address to bring the car to.",
+  "@showroomWriteAddress": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomRentAndPay": "Rent and pay {amount}",
+  "@showroomRentAndPay": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "showroomRentNow": "Rent now",
+  "@showroomRentNow": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomRentalBooked": "Your rental is booked.",
+  "@showroomRentalBooked": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomPaidMessage": "Thank you. Your payment went through.",
+  "@showroomPaidMessage": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomNotPaidMessage": "Not paid yet. Pay before the hold ends to keep the car.",
+  "@showroomNotPaidMessage": {
+    "description": "260 Renting a car: choosing the days, the time and the extras, then booking and paying."
+  },
+  "showroomPriceTitle": "Price",
+  "@showroomPriceTitle": {
+    "description": "260 A rental's price: the rent, the extras, what is paid now and at pick-up, and the security deposit."
+  },
+  "showroomRentLabel": "Rent",
+  "@showroomRentLabel": {
+    "description": "260 A rental's price: the rent, the extras, what is paid now and at pick-up, and the security deposit."
+  },
+  "showroomTotal": "Total",
+  "@showroomTotal": {
+    "description": "260 A rental's price: the rent, the extras, what is paid now and at pick-up, and the security deposit."
+  },
+  "showroomPayInApp": "Paid in the app",
+  "@showroomPayInApp": {
+    "description": "260 A rental's price: the rent, the extras, what is paid now and at pick-up, and the security deposit."
+  },
+  "showroomDepositNow": "Deposit paid in the app",
+  "@showroomDepositNow": {
+    "description": "260 A rental's price: the rent, the extras, what is paid now and at pick-up, and the security deposit."
+  },
+  "showroomAtPickup": "At pick-up",
+  "@showroomAtPickup": {
+    "description": "260 A rental's price: the rent, the extras, what is paid now and at pick-up, and the security deposit."
+  },
+  "showroomSecurityDeposit": "Security deposit",
+  "@showroomSecurityDeposit": {
+    "description": "260 A rental's price: the rent, the extras, what is paid now and at pick-up, and the security deposit."
+  },
+  "showroomSecurityOnline": "{count, plural, =0{Paid now in the app and given back at the return.} =1{Paid now in the app and given back within 1 day of the return.} other{Paid now in the app and given back within {count} days of the return.}}",
+  "@showroomSecurityOnline": {
+    "description": "260 A rental's price: the rent, the extras, what is paid now and at pick-up, and the security deposit.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "showroomSecurityAtShowroom": "{count, plural, =0{Paid at the showroom at pick-up and given back at the return.} =1{Paid at the showroom at pick-up and given back within 1 day of the return.} other{Paid at the showroom at pick-up and given back within {count} days of the return.}}",
+  "@showroomSecurityAtShowroom": {
+    "description": "260 A rental's price: the rent, the extras, what is paid now and at pick-up, and the security deposit.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "showroomDueNow": "Due now",
+  "@showroomDueNow": {
+    "description": "260 A rental's price: the rent, the extras, what is paid now and at pick-up, and the security deposit."
+  },
+  "showroomCancelHours": "{count, plural, =1{Free cancellation up to 1 hour before pick-up.} other{Free cancellation up to {count} hours before pick-up.}}",
+  "@showroomCancelHours": {
+    "description": "260 A rental's price: the rent, the extras, what is paid now and at pick-up, and the security deposit.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "showroomRentalTerms": "Rental terms",
+  "@showroomRentalTerms": {
+    "description": "260 A rental's price: the rent, the extras, what is paid now and at pick-up, and the security deposit."
+  },
+  "showroomRentalTitle": "Rental",
+  "@showroomRentalTitle": {
+    "description": "260 A rental's page: its days, its payment, paying and cancelling."
+  },
+  "showroomLoadingRental": "Loading the rental",
+  "@showroomLoadingRental": {
+    "description": "260 A rental's page: its days, its payment, paying and cancelling."
+  },
+  "showroomReference": "Booking {reference}",
+  "@showroomReference": {
+    "description": "260 A rental's page: its days, its payment, paying and cancelling.",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "showroomPayBy": "Pay by {time} to keep the car.",
+  "@showroomPayBy": {
+    "description": "260 A rental's page: its days, its payment, paying and cancelling.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "showroomPayAmount": "Pay {amount}",
+  "@showroomPayAmount": {
+    "description": "260 A rental's page: its days, its payment, paying and cancelling.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "showroomCancelRental": "Cancel rental",
+  "@showroomCancelRental": {
+    "description": "260 A rental's page: its days, its payment, paying and cancelling."
+  },
+  "showroomCancelRentalTitle": "Cancel this rental?",
+  "@showroomCancelRentalTitle": {
+    "description": "260 A rental's page: its days, its payment, paying and cancelling."
+  },
+  "showroomCancelRentalMessage": "The car will be free for others again.",
+  "@showroomCancelRentalMessage": {
+    "description": "260 A rental's page: its days, its payment, paying and cancelling."
+  },
+  "showroomCancelPaidMessage": "Any refund follows the showroom's cancellation terms.",
+  "@showroomCancelPaidMessage": {
+    "description": "260 A rental's page: its days, its payment, paying and cancelling."
+  },
+  "showroomRentalCancelled": "Rental cancelled.",
+  "@showroomRentalCancelled": {
+    "description": "260 A rental's page: its days, its payment, paying and cancelling."
+  },
+  "showroomCancelledByYou": "You cancelled this rental.",
+  "@showroomCancelledByYou": {
+    "description": "260 A rental's page: its days, its payment, paying and cancelling."
+  },
+  "showroomCancelledUnpaid": "Cancelled because it wasn't paid in time.",
+  "@showroomCancelledUnpaid": {
+    "description": "260 A rental's page: its days, its payment, paying and cancelling."
+  },
+  "showroomCancelledByShowroom": "The showroom cancelled this rental.",
+  "@showroomCancelledByShowroom": {
+    "description": "260 A rental's page: its days, its payment, paying and cancelling."
+  },
+  "showroomYourDays": "Your days",
+  "@showroomYourDays": {
+    "description": "260 A rental's page: its days, its payment, paying and cancelling."
+  },
+  "showroomBroughtOn": "Brought to you",
+  "@showroomBroughtOn": {
+    "description": "260 A rental's page: its days, its payment, paying and cancelling."
+  },
+  "showroomBroughtTo": "Address",
+  "@showroomBroughtTo": {
+    "description": "260 A rental's page: its days, its payment, paying and cancelling."
+  },
+  "showroomDayAt": "{day} at {time}",
+  "@showroomDayAt": {
+    "description": "260 A rental's page: its days, its payment, paying and cancelling.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "showroomIncluded": "Included",
+  "@showroomIncluded": {
+    "description": "260 A rental's page: its days, its payment, paying and cancelling."
+  },
+  "showroomPayment": "Payment",
+  "@showroomPayment": {
+    "description": "260 A rental's page: its days, its payment, paying and cancelling."
+  },
+  "showroomState": "State",
+  "@showroomState": {
+    "description": "260 A rental's page: its days, its payment, paying and cancelling."
+  },
+  "showroomRefund": "Refund",
+  "@showroomRefund": {
+    "description": "260 A rental's page: its days, its payment, paying and cancelling."
+  },
+  "showroomWhereToPickUp": "Where to pick it up",
+  "@showroomWhereToPickUp": {
+    "description": "260 A rental's page: its days, its payment, paying and cancelling."
+  },
+  "showroomBringLicence": "Bring your driving licence and ID when you pick up the car.",
+  "@showroomBringLicence": {
+    "description": "260 A rental's page: its days, its payment, paying and cancelling."
+  },
+  "showroomAwaitingPayment": "Waiting for payment",
+  "@showroomAwaitingPayment": {
+    "description": "260 A rental's state, its payment's and its security deposit's."
+  },
+  "showroomConfirmed": "Confirmed",
+  "@showroomConfirmed": {
+    "description": "260 A rental's state, its payment's and its security deposit's."
+  },
+  "showroomPickedUp": "Picked up",
+  "@showroomPickedUp": {
+    "description": "260 A rental's state, its payment's and its security deposit's."
+  },
+  "showroomReturned": "Returned",
+  "@showroomReturned": {
+    "description": "260 A rental's state, its payment's and its security deposit's."
+  },
+  "showroomCancelled": "Cancelled",
+  "@showroomCancelled": {
+    "description": "260 A rental's state, its payment's and its security deposit's."
+  },
+  "showroomUnpaid": "Not paid",
+  "@showroomUnpaid": {
+    "description": "260 A rental's state, its payment's and its security deposit's."
+  },
+  "showroomDepositPaid": "Deposit paid",
+  "@showroomDepositPaid": {
+    "description": "260 A rental's state, its payment's and its security deposit's."
+  },
+  "showroomPaid": "Paid",
+  "@showroomPaid": {
+    "description": "260 A rental's state, its payment's and its security deposit's."
+  },
+  "showroomRefundDue": "Refund on its way",
+  "@showroomRefundDue": {
+    "description": "260 A rental's state, its payment's and its security deposit's."
+  },
+  "showroomRefunded": "Refunded",
+  "@showroomRefunded": {
+    "description": "260 A rental's state, its payment's and its security deposit's."
+  },
+  "showroomSecurityDue": "To pay",
+  "@showroomSecurityDue": {
+    "description": "260 A rental's state, its payment's and its security deposit's."
+  },
+  "showroomSecurityHeld": "Held by the showroom",
+  "@showroomSecurityHeld": {
+    "description": "260 A rental's state, its payment's and its security deposit's."
+  },
+  "showroomSecurityReturnDue": "Being given back",
+  "@showroomSecurityReturnDue": {
+    "description": "260 A rental's state, its payment's and its security deposit's."
+  },
+  "showroomSecurityReturned": "Given back",
+  "@showroomSecurityReturned": {
+    "description": "260 A rental's state, its payment's and its security deposit's."
+  },
+  "showroomTestDrivesOff": "Test drives aren't offered",
+  "@showroomTestDrivesOff": {
+    "description": "260 Booking a test drive, and the test drive's page."
+  },
+  "showroomTestDriveIntro": "A drive of about {minutes} minutes with the showroom's team. Choose a day and a time, and the showroom confirms it.",
+  "@showroomTestDriveIntro": {
+    "description": "260 Booking a test drive, and the test drive's page.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "showroomChooseDay": "Day",
+  "@showroomChooseDay": {
+    "description": "260 Booking a test drive, and the test drive's page."
+  },
+  "showroomChooseTime": "Choose a time",
+  "@showroomChooseTime": {
+    "description": "260 Booking a test drive, and the test drive's page."
+  },
+  "showroomNoTimesThatDay": "No free times that day. Please choose another day.",
+  "@showroomNoTimesThatDay": {
+    "description": "260 Booking a test drive, and the test drive's page."
+  },
+  "showroomBookAt": "Book {day} at {time}",
+  "@showroomBookAt": {
+    "description": "260 Booking a test drive, and the test drive's page.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "showroomTestDriveBooked": "Test drive requested. The showroom will confirm it.",
+  "@showroomTestDriveBooked": {
+    "description": "260 Booking a test drive, and the test drive's page."
+  },
+  "showroomTestDrive": "Test drive",
+  "@showroomTestDrive": {
+    "description": "260 Booking a test drive, and the test drive's page."
+  },
+  "showroomDetails": "Details",
+  "@showroomDetails": {
+    "description": "260 Booking a test drive, and the test drive's page."
+  },
+  "showroomHowLong": "How long",
+  "@showroomHowLong": {
+    "description": "260 Booking a test drive, and the test drive's page."
+  },
+  "showroomMinutes": "{minutes} min",
+  "@showroomMinutes": {
+    "description": "260 Booking a test drive, and the test drive's page.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "showroomTheirReply": "The showroom's reply",
+  "@showroomTheirReply": {
+    "description": "260 Booking a test drive, and the test drive's page."
+  },
+  "showroomCancelTestDrive": "Cancel test drive",
+  "@showroomCancelTestDrive": {
+    "description": "260 Booking a test drive, and the test drive's page."
+  },
+  "showroomCancelTestDriveTitle": "Cancel this test drive?",
+  "@showroomCancelTestDriveTitle": {
+    "description": "260 Booking a test drive, and the test drive's page."
+  },
+  "showroomCancelTestDriveMessage": "The showroom will be told.",
+  "@showroomCancelTestDriveMessage": {
+    "description": "260 Booking a test drive, and the test drive's page."
+  },
+  "showroomTestDriveCancelled": "Test drive cancelled.",
+  "@showroomTestDriveCancelled": {
+    "description": "260 Booking a test drive, and the test drive's page."
+  },
+  "showroomRentals": "Rentals",
+  "@showroomRentals": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomTestDrives": "Test drives",
+  "@showroomTestDrives": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomCarsOffered": "Cars offered",
+  "@showroomCarsOffered": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomInquiries": "Inquiries",
+  "@showroomInquiries": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomSignInTitle": "Sign in to see your bookings",
+  "@showroomSignInTitle": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomSignInMessage": "Your rentals, test drives, cars offered and inquiries are kept here.",
+  "@showroomSignInMessage": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomNothingHere": "Nothing to show here",
+  "@showroomNothingHere": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomNoRentals": "No rentals yet",
+  "@showroomNoRentals": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomNoRentalsMessage": "Cars you rent show here.",
+  "@showroomNoRentalsMessage": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomSeeCarsForRent": "See cars for rent",
+  "@showroomSeeCarsForRent": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomDayToDay": "{from} to {to}",
+  "@showroomDayToDay": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "showroomNoTestDrives": "No test drives yet",
+  "@showroomNoTestDrives": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomNoTestDrivesMessage": "Book one from a car's page.",
+  "@showroomNoTestDrivesMessage": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomOfferAnother": "Offer another car",
+  "@showroomOfferAnother": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomNoCarsOffered": "No cars offered yet",
+  "@showroomNoCarsOffered": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomNoCarsOfferedMessage": "Offer your car and the showroom makes you an offer.",
+  "@showroomNoCarsOfferedMessage": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomOfferOf": "Offer: {amount}",
+  "@showroomOfferOf": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "showroomAskShowroom": "Ask the showroom a question",
+  "@showroomAskShowroom": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomNoInquiries": "No inquiries yet",
+  "@showroomNoInquiries": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomNoInquiriesMessage": "Questions you ask the showroom show here with its answers.",
+  "@showroomNoInquiriesMessage": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomCarOffered": "Car offered",
+  "@showroomCarOffered": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomTheirOffer": "The showroom's offer",
+  "@showroomTheirOffer": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomWhatYouSent": "What you sent",
+  "@showroomWhatYouSent": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomTrim": "Trim",
+  "@showroomTrim": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomAskingPrice": "Asking price",
+  "@showroomAskingPrice": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomPhotos": "Photos",
+  "@showroomPhotos": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomInquiry": "Inquiry",
+  "@showroomInquiry": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomYouAsked": "You asked",
+  "@showroomYouAsked": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomNoReplyYet": "No reply yet. The showroom will answer soon.",
+  "@showroomNoReplyYet": {
+    "description": "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries."
+  },
+  "showroomRequested": "Waiting for the showroom",
+  "@showroomRequested": {
+    "description": "260 The state of a test drive, of a car offered to the showroom and of an inquiry."
+  },
+  "showroomCompleted": "Done",
+  "@showroomCompleted": {
+    "description": "260 The state of a test drive, of a car offered to the showroom and of an inquiry."
+  },
+  "showroomReceived": "Received",
+  "@showroomReceived": {
+    "description": "260 The state of a test drive, of a car offered to the showroom and of an inquiry."
+  },
+  "showroomContacted": "In touch",
+  "@showroomContacted": {
+    "description": "260 The state of a test drive, of a car offered to the showroom and of an inquiry."
+  },
+  "showroomOfferMade": "Offer made",
+  "@showroomOfferMade": {
+    "description": "260 The state of a test drive, of a car offered to the showroom and of an inquiry."
+  },
+  "showroomBought": "Bought by the showroom",
+  "@showroomBought": {
+    "description": "260 The state of a test drive, of a car offered to the showroom and of an inquiry."
+  },
+  "showroomDeclined": "Declined",
+  "@showroomDeclined": {
+    "description": "260 The state of a test drive, of a car offered to the showroom and of an inquiry."
+  },
+  "showroomWaitingReply": "Waiting for a reply",
+  "@showroomWaitingReply": {
+    "description": "260 The state of a test drive, of a car offered to the showroom and of an inquiry."
+  },
+  "showroomAnswered": "Answered",
+  "@showroomAnswered": {
+    "description": "260 The state of a test drive, of a car offered to the showroom and of an inquiry."
+  },
+  "showroomClosedInquiry": "Closed",
+  "@showroomClosedInquiry": {
+    "description": "260 The state of a test drive, of a car offered to the showroom and of an inquiry."
+  },
+  "showroomSellOff": "Selling your car isn't offered",
+  "@showroomSellOff": {
+    "description": "260 Selling your car to the showroom: the form, the photos and the showroom's answer."
+  },
+  "showroomSellSignIn": "Sign in to offer your car to the showroom.",
+  "@showroomSellSignIn": {
+    "description": "260 Selling your car to the showroom: the form, the photos and the showroom's answer."
+  },
+  "showroomSellIntro": "Tell us about your car and add photos. The showroom looks at it and makes you an offer.",
+  "@showroomSellIntro": {
+    "description": "260 Selling your car to the showroom: the form, the photos and the showroom's answer."
+  },
+  "showroomYourCar": "Your car",
+  "@showroomYourCar": {
+    "description": "260 Selling your car to the showroom: the form, the photos and the showroom's answer."
+  },
+  "showroomRequired": "Required",
+  "@showroomRequired": {
+    "description": "260 Selling your car to the showroom: the form, the photos and the showroom's answer."
+  },
+  "showroomYearRule": "A year from 1950 to {year}",
+  "@showroomYearRule": {
+    "description": "260 Selling your car to the showroom: the form, the photos and the showroom's answer.",
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "showroomMileageKm": "Mileage (km)",
+  "@showroomMileageKm": {
+    "description": "260 Selling your car to the showroom: the form, the photos and the showroom's answer."
+  },
+  "showroomTrimOptional": "Trim (optional)",
+  "@showroomTrimOptional": {
+    "description": "260 Selling your car to the showroom: the form, the photos and the showroom's answer."
+  },
+  "showroomColourOptional": "Colour (optional)",
+  "@showroomColourOptional": {
+    "description": "260 Selling your car to the showroom: the form, the photos and the showroom's answer."
+  },
+  "showroomPhotosCount": "Photos ({count} of {max})",
+  "@showroomPhotosCount": {
+    "description": "260 Selling your car to the showroom: the form, the photos and the showroom's answer.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "showroomAddPhoto": "Add a photo",
+  "@showroomAddPhoto": {
+    "description": "260 Selling your car to the showroom: the form, the photos and the showroom's answer."
+  },
+  "showroomRemovePhoto": "Remove photo",
+  "@showroomRemovePhoto": {
+    "description": "260 Selling your car to the showroom: the form, the photos and the showroom's answer."
+  },
+  "showroomPhotoType": "Choose a JPEG, PNG or WebP photo up to 8 MB.",
+  "@showroomPhotoType": {
+    "description": "260 Selling your car to the showroom: the form, the photos and the showroom's answer."
+  },
+  "showroomPriceAndContact": "Price and contact",
+  "@showroomPriceAndContact": {
+    "description": "260 Selling your car to the showroom: the form, the photos and the showroom's answer."
+  },
+  "showroomAskingOptional": "Your price in {currency} (optional)",
+  "@showroomAskingOptional": {
+    "description": "260 Selling your car to the showroom: the form, the photos and the showroom's answer.",
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "showroomAskingHelp": "Leave it empty to get the showroom's offer.",
+  "@showroomAskingHelp": {
+    "description": "260 Selling your car to the showroom: the form, the photos and the showroom's answer."
+  },
+  "showroomNotesOptional": "Anything else about the car (optional)",
+  "@showroomNotesOptional": {
+    "description": "260 Selling your car to the showroom: the form, the photos and the showroom's answer."
+  },
+  "showroomSendingPhotos": "Sending photo {index} of {total}",
+  "@showroomSendingPhotos": {
+    "description": "260 Selling your car to the showroom: the form, the photos and the showroom's answer.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "showroomSendOffer": "Send to the showroom",
+  "@showroomSendOffer": {
+    "description": "260 Selling your car to the showroom: the form, the photos and the showroom's answer."
+  },
+  "showroomOfferSent": "Sent. The showroom will get back to you with an offer.",
+  "@showroomOfferSent": {
+    "description": "260 Selling your car to the showroom: the form, the photos and the showroom's answer."
+  },
+  "showroomSavedSignIn": "Sign in to save cars",
+  "@showroomSavedSignIn": {
+    "description": "260 The saved cars tab."
+  },
+  "showroomSavedSignInMessage": "Saved cars stay on all your devices.",
+  "@showroomSavedSignInMessage": {
+    "description": "260 The saved cars tab."
+  },
+  "showroomNoSaved": "No saved cars yet",
+  "@showroomNoSaved": {
+    "description": "260 The saved cars tab."
+  },
+  "showroomNoSavedMessage": "Tap the heart on a car to keep it here.",
+  "@showroomNoSavedMessage": {
+    "description": "260 The saved cars tab."
+  },
+  "showroomBrowseCars": "Browse cars",
+  "@showroomBrowseCars": {
+    "description": "260 The saved cars tab."
+  },
+  "noNotificationsMessageShowroom": "News about your rentals, test drives and offers will show here.",
+  "@noNotificationsMessageShowroom": {
+    "description": "260 What the notifications screen says in a car showroom app when there are none."
+  },
+  "showroomNotFound": "We couldn't find this. It may have been removed.",
+  "@showroomNotFound": {
+    "description": "260 When something opened from a notification can't be found any more."
   }
 }

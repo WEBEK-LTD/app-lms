@@ -469,6 +469,15 @@ enum BuiltInScreen {
   communityGroups,
   communityProfile,
   communityMessages,
+
+  /// 260 Car showroom: the cars (all listings), the cars for rent, selling
+  /// your car, the saved cars, and the person's rentals, test drives, cars
+  /// offered and inquiries.
+  showroomCars,
+  showroomRent,
+  showroomSell,
+  showroomSaved,
+  myShowroom,
 }
 
 enum OpenIn { inApp, browser }
@@ -644,6 +653,9 @@ enum ItemSource {
 
   /// 126 A travel company's hotels.
   hotels,
+
+  /// 260 A car showroom's cars (each opens the car's page).
+  showroomCars,
 }
 
 /// An entry from a list source, for `item` actions.

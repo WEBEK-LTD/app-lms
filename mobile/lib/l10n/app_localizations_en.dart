@@ -13184,4 +13184,902 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signInAsReviewer => 'Sign in as reviewer';
+
+  @override
+  String get showroomTabCars => 'Cars';
+
+  @override
+  String get showroomTabRent => 'Rent a car';
+
+  @override
+  String get showroomTabBookings => 'Bookings';
+
+  @override
+  String get showroomRentTitle => 'Cars for rent';
+
+  @override
+  String get showroomSellYourCar => 'Sell your car';
+
+  @override
+  String get showroomSearchHint => 'Search make or model';
+
+  @override
+  String get showroomLoadingCars => 'Loading cars';
+
+  @override
+  String get showroomNoCarsTitle => 'No cars match';
+
+  @override
+  String get showroomNoCarsMessage => 'Try fewer filters or another search.';
+
+  @override
+  String get showroomMake => 'Make';
+
+  @override
+  String get showroomModel => 'Model';
+
+  @override
+  String get showroomBody => 'Body type';
+
+  @override
+  String get showroomFuel => 'Fuel';
+
+  @override
+  String get showroomTransmission => 'Gearbox';
+
+  @override
+  String get showroomYear => 'Year';
+
+  @override
+  String get showroomDailyRange => 'Price a day';
+
+  @override
+  String get showroomMileageUpTo => 'Mileage up to';
+
+  @override
+  String get showroomKmUnit => 'km';
+
+  @override
+  String get showroomSortYear => 'Newest model year';
+
+  @override
+  String get showroomSortMileage => 'Lowest mileage';
+
+  @override
+  String get showroomBodySedan => 'Sedan';
+
+  @override
+  String get showroomBodySuv => 'SUV';
+
+  @override
+  String get showroomBodyHatchback => 'Hatchback';
+
+  @override
+  String get showroomBodyCoupe => 'Coupé';
+
+  @override
+  String get showroomBodyConvertible => 'Convertible';
+
+  @override
+  String get showroomBodyPickup => 'Pickup';
+
+  @override
+  String get showroomBodyVan => 'Van';
+
+  @override
+  String get showroomBodyWagon => 'Estate';
+
+  @override
+  String get showroomBodyMinivan => 'Minivan';
+
+  @override
+  String get showroomBodySports => 'Sports car';
+
+  @override
+  String get showroomBodyClassic => 'Classic';
+
+  @override
+  String get showroomFuelPetrol => 'Petrol';
+
+  @override
+  String get showroomFuelDiesel => 'Diesel';
+
+  @override
+  String get showroomFuelHybrid => 'Hybrid';
+
+  @override
+  String get showroomFuelPluginHybrid => 'Plug-in hybrid';
+
+  @override
+  String get showroomFuelElectric => 'Electric';
+
+  @override
+  String get showroomFuelLpg => 'LPG';
+
+  @override
+  String get showroomAutomatic => 'Automatic';
+
+  @override
+  String get showroomManual => 'Manual';
+
+  @override
+  String get showroomDriveFwd => 'Front-wheel drive';
+
+  @override
+  String get showroomDriveRwd => 'Rear-wheel drive';
+
+  @override
+  String get showroomDriveAwd => 'All-wheel drive';
+
+  @override
+  String get showroomForRent => 'For rent';
+
+  @override
+  String get showroomUsed => 'Used';
+
+  @override
+  String get showroomNew => 'New';
+
+  @override
+  String get showroomReserved => 'Reserved';
+
+  @override
+  String get showroomSold => 'Sold';
+
+  @override
+  String get showroomRented => 'Rented out';
+
+  @override
+  String showroomKm(String number) {
+    return '$number km';
+  }
+
+  @override
+  String get showroomPriceOnRequest => 'Price on request';
+
+  @override
+  String showroomPerDay(String price) {
+    return '$price a day';
+  }
+
+  @override
+  String showroomPerWeek(String price) {
+    return '$price a week';
+  }
+
+  @override
+  String get showroomNegotiable => 'Negotiable';
+
+  @override
+  String get showroomFeatured => 'Featured';
+
+  @override
+  String get showroomSave => 'Save car';
+
+  @override
+  String get showroomUnsave => 'Remove from saved';
+
+  @override
+  String get showroomLoadingCar => 'Loading the car';
+
+  @override
+  String showroomStockNumber(String reference) {
+    return 'Stock no. $reference';
+  }
+
+  @override
+  String get showroomSpecs => 'Specifications';
+
+  @override
+  String get showroomMileage => 'Mileage';
+
+  @override
+  String get showroomDrive => 'Drive';
+
+  @override
+  String get showroomEngine => 'Engine';
+
+  @override
+  String get showroomPower => 'Power';
+
+  @override
+  String showroomHorsepower(int power) {
+    return '$power hp';
+  }
+
+  @override
+  String get showroomSeats => 'Seats';
+
+  @override
+  String get showroomDoors => 'Doors';
+
+  @override
+  String get showroomColour => 'Colour';
+
+  @override
+  String get showroomWarranty => 'Warranty';
+
+  @override
+  String showroomMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get showroomFeatures => 'Features';
+
+  @override
+  String get showroomInspection => 'Inspection';
+
+  @override
+  String showroomScore(int score) {
+    return '$score of 100';
+  }
+
+  @override
+  String showroomInspectedOn(String date) {
+    return 'Inspected on $date';
+  }
+
+  @override
+  String get showroomSimilar => 'Similar cars';
+
+  @override
+  String get showroomRentByCall => 'Call the showroom to rent this car.';
+
+  @override
+  String get showroomRentThis => 'Rent this car';
+
+  @override
+  String get showroomBookTestDrive => 'Book a test drive';
+
+  @override
+  String get showroomAsk => 'Ask';
+
+  @override
+  String get showroomFinanceTitle => 'Monthly payments';
+
+  @override
+  String showroomPerMonth(String price) {
+    return '$price a month';
+  }
+
+  @override
+  String showroomFinanceLine(String down, String percent, String rate) {
+    return '$down down ($percent%), $rate% a year';
+  }
+
+  @override
+  String get showroomFinanceNote =>
+      'An estimate, not a finance offer. The showroom confirms the terms.';
+
+  @override
+  String get showroomVisit => 'Visit the showroom';
+
+  @override
+  String showroomHours(String opens, String closes) {
+    return 'Open $opens to $closes';
+  }
+
+  @override
+  String showroomClosedOn(String days) {
+    return 'Closed on $days';
+  }
+
+  @override
+  String get showroomAskTitle => 'Ask the showroom';
+
+  @override
+  String get showroomKindQuestion => 'Question';
+
+  @override
+  String get showroomKindQuote => 'Price quote';
+
+  @override
+  String get showroomKindCallBack => 'Call me back';
+
+  @override
+  String showroomInquiryTemplate(String car) {
+    return 'Hello, I\'m interested in the $car. Is it still available?';
+  }
+
+  @override
+  String get showroomWriteQuestion => 'Write your question.';
+
+  @override
+  String get showroomInquirySent => 'Sent. The showroom will get back to you.';
+
+  @override
+  String get showroomYourPhone => 'Your phone';
+
+  @override
+  String get showroomPhoneHelp => 'So the showroom can call you.';
+
+  @override
+  String get showroomYourDetails => 'Your details';
+
+  @override
+  String get showroomNoteHint => 'Note for the showroom (optional)';
+
+  @override
+  String get showroomRentOff => 'Renting isn\'t offered';
+
+  @override
+  String get showroomRentOffMessage =>
+      'This showroom doesn\'t rent cars in the app.';
+
+  @override
+  String get showroomNotBookable => 'Can\'t be rented in the app right now';
+
+  @override
+  String get showroomNotBookableMessage =>
+      'Call the showroom to ask about renting it.';
+
+  @override
+  String get showroomLoadingDays => 'Loading free days';
+
+  @override
+  String get showroomChooseDays => 'Choose your days';
+
+  @override
+  String get showroomTapPickup => 'Tap the pick-up day, then the return day.';
+
+  @override
+  String get showroomTapReturn => 'Now tap the return day.';
+
+  @override
+  String get showroomClosedThatDay => 'The showroom is closed that day.';
+
+  @override
+  String get showroomDaysTaken =>
+      'The car is taken on some of those days. Please choose others.';
+
+  @override
+  String showroomDaysRule(int min, int max) {
+    return 'Rent it for $min to $max days.';
+  }
+
+  @override
+  String get showroomPickupDay => 'Pick-up';
+
+  @override
+  String get showroomReturnDay => 'Return';
+
+  @override
+  String get showroomTaken => 'Taken';
+
+  @override
+  String get showroomClosed => 'Closed';
+
+  @override
+  String get showroomEarlierMonth => 'Previous month';
+
+  @override
+  String get showroomLaterMonth => 'Next month';
+
+  @override
+  String showroomDaysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get showroomPickupTime => 'Pick-up time';
+
+  @override
+  String get showroomDeliveryTime => 'Delivery time';
+
+  @override
+  String get showroomNoTimesToday =>
+      'No pick-up times left today. Please choose another day.';
+
+  @override
+  String get showroomExtras => 'Extras';
+
+  @override
+  String get showroomInsurance => 'Insurance';
+
+  @override
+  String get showroomDelivery => 'Bring the car to me';
+
+  @override
+  String get showroomFree => 'Free';
+
+  @override
+  String get showroomDeliveryAddress => 'Address to bring it to';
+
+  @override
+  String get showroomWriteAddress => 'Write the address to bring the car to.';
+
+  @override
+  String showroomRentAndPay(String amount) {
+    return 'Rent and pay $amount';
+  }
+
+  @override
+  String get showroomRentNow => 'Rent now';
+
+  @override
+  String get showroomRentalBooked => 'Your rental is booked.';
+
+  @override
+  String get showroomPaidMessage => 'Thank you. Your payment went through.';
+
+  @override
+  String get showroomNotPaidMessage =>
+      'Not paid yet. Pay before the hold ends to keep the car.';
+
+  @override
+  String get showroomPriceTitle => 'Price';
+
+  @override
+  String get showroomRentLabel => 'Rent';
+
+  @override
+  String get showroomTotal => 'Total';
+
+  @override
+  String get showroomPayInApp => 'Paid in the app';
+
+  @override
+  String get showroomDepositNow => 'Deposit paid in the app';
+
+  @override
+  String get showroomAtPickup => 'At pick-up';
+
+  @override
+  String get showroomSecurityDeposit => 'Security deposit';
+
+  @override
+  String showroomSecurityOnline(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Paid now in the app and given back within $count days of the return.',
+      one: 'Paid now in the app and given back within 1 day of the return.',
+      zero: 'Paid now in the app and given back at the return.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String showroomSecurityAtShowroom(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Paid at the showroom at pick-up and given back within $count days of the return.',
+      one: 'Paid at the showroom at pick-up and given back within 1 day of the return.',
+      zero: 'Paid at the showroom at pick-up and given back at the return.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get showroomDueNow => 'Due now';
+
+  @override
+  String showroomCancelHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Free cancellation up to $count hours before pick-up.',
+      one: 'Free cancellation up to 1 hour before pick-up.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get showroomRentalTerms => 'Rental terms';
+
+  @override
+  String get showroomRentalTitle => 'Rental';
+
+  @override
+  String get showroomLoadingRental => 'Loading the rental';
+
+  @override
+  String showroomReference(String reference) {
+    return 'Booking $reference';
+  }
+
+  @override
+  String showroomPayBy(String time) {
+    return 'Pay by $time to keep the car.';
+  }
+
+  @override
+  String showroomPayAmount(String amount) {
+    return 'Pay $amount';
+  }
+
+  @override
+  String get showroomCancelRental => 'Cancel rental';
+
+  @override
+  String get showroomCancelRentalTitle => 'Cancel this rental?';
+
+  @override
+  String get showroomCancelRentalMessage =>
+      'The car will be free for others again.';
+
+  @override
+  String get showroomCancelPaidMessage =>
+      'Any refund follows the showroom\'s cancellation terms.';
+
+  @override
+  String get showroomRentalCancelled => 'Rental cancelled.';
+
+  @override
+  String get showroomCancelledByYou => 'You cancelled this rental.';
+
+  @override
+  String get showroomCancelledUnpaid =>
+      'Cancelled because it wasn\'t paid in time.';
+
+  @override
+  String get showroomCancelledByShowroom =>
+      'The showroom cancelled this rental.';
+
+  @override
+  String get showroomYourDays => 'Your days';
+
+  @override
+  String get showroomBroughtOn => 'Brought to you';
+
+  @override
+  String get showroomBroughtTo => 'Address';
+
+  @override
+  String showroomDayAt(String day, String time) {
+    return '$day at $time';
+  }
+
+  @override
+  String get showroomIncluded => 'Included';
+
+  @override
+  String get showroomPayment => 'Payment';
+
+  @override
+  String get showroomState => 'State';
+
+  @override
+  String get showroomRefund => 'Refund';
+
+  @override
+  String get showroomWhereToPickUp => 'Where to pick it up';
+
+  @override
+  String get showroomBringLicence =>
+      'Bring your driving licence and ID when you pick up the car.';
+
+  @override
+  String get showroomAwaitingPayment => 'Waiting for payment';
+
+  @override
+  String get showroomConfirmed => 'Confirmed';
+
+  @override
+  String get showroomPickedUp => 'Picked up';
+
+  @override
+  String get showroomReturned => 'Returned';
+
+  @override
+  String get showroomCancelled => 'Cancelled';
+
+  @override
+  String get showroomUnpaid => 'Not paid';
+
+  @override
+  String get showroomDepositPaid => 'Deposit paid';
+
+  @override
+  String get showroomPaid => 'Paid';
+
+  @override
+  String get showroomRefundDue => 'Refund on its way';
+
+  @override
+  String get showroomRefunded => 'Refunded';
+
+  @override
+  String get showroomSecurityDue => 'To pay';
+
+  @override
+  String get showroomSecurityHeld => 'Held by the showroom';
+
+  @override
+  String get showroomSecurityReturnDue => 'Being given back';
+
+  @override
+  String get showroomSecurityReturned => 'Given back';
+
+  @override
+  String get showroomTestDrivesOff => 'Test drives aren\'t offered';
+
+  @override
+  String showroomTestDriveIntro(int minutes) {
+    return 'A drive of about $minutes minutes with the showroom\'s team. Choose a day and a time, and the showroom confirms it.';
+  }
+
+  @override
+  String get showroomChooseDay => 'Day';
+
+  @override
+  String get showroomChooseTime => 'Choose a time';
+
+  @override
+  String get showroomNoTimesThatDay =>
+      'No free times that day. Please choose another day.';
+
+  @override
+  String showroomBookAt(String day, String time) {
+    return 'Book $day at $time';
+  }
+
+  @override
+  String get showroomTestDriveBooked =>
+      'Test drive requested. The showroom will confirm it.';
+
+  @override
+  String get showroomTestDrive => 'Test drive';
+
+  @override
+  String get showroomDetails => 'Details';
+
+  @override
+  String get showroomHowLong => 'How long';
+
+  @override
+  String showroomMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get showroomTheirReply => 'The showroom\'s reply';
+
+  @override
+  String get showroomCancelTestDrive => 'Cancel test drive';
+
+  @override
+  String get showroomCancelTestDriveTitle => 'Cancel this test drive?';
+
+  @override
+  String get showroomCancelTestDriveMessage => 'The showroom will be told.';
+
+  @override
+  String get showroomTestDriveCancelled => 'Test drive cancelled.';
+
+  @override
+  String get showroomRentals => 'Rentals';
+
+  @override
+  String get showroomTestDrives => 'Test drives';
+
+  @override
+  String get showroomCarsOffered => 'Cars offered';
+
+  @override
+  String get showroomInquiries => 'Inquiries';
+
+  @override
+  String get showroomSignInTitle => 'Sign in to see your bookings';
+
+  @override
+  String get showroomSignInMessage =>
+      'Your rentals, test drives, cars offered and inquiries are kept here.';
+
+  @override
+  String get showroomNothingHere => 'Nothing to show here';
+
+  @override
+  String get showroomNoRentals => 'No rentals yet';
+
+  @override
+  String get showroomNoRentalsMessage => 'Cars you rent show here.';
+
+  @override
+  String get showroomSeeCarsForRent => 'See cars for rent';
+
+  @override
+  String showroomDayToDay(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String get showroomNoTestDrives => 'No test drives yet';
+
+  @override
+  String get showroomNoTestDrivesMessage => 'Book one from a car\'s page.';
+
+  @override
+  String get showroomOfferAnother => 'Offer another car';
+
+  @override
+  String get showroomNoCarsOffered => 'No cars offered yet';
+
+  @override
+  String get showroomNoCarsOfferedMessage =>
+      'Offer your car and the showroom makes you an offer.';
+
+  @override
+  String showroomOfferOf(String amount) {
+    return 'Offer: $amount';
+  }
+
+  @override
+  String get showroomAskShowroom => 'Ask the showroom a question';
+
+  @override
+  String get showroomNoInquiries => 'No inquiries yet';
+
+  @override
+  String get showroomNoInquiriesMessage =>
+      'Questions you ask the showroom show here with its answers.';
+
+  @override
+  String get showroomCarOffered => 'Car offered';
+
+  @override
+  String get showroomTheirOffer => 'The showroom\'s offer';
+
+  @override
+  String get showroomWhatYouSent => 'What you sent';
+
+  @override
+  String get showroomTrim => 'Trim';
+
+  @override
+  String get showroomAskingPrice => 'Asking price';
+
+  @override
+  String get showroomPhotos => 'Photos';
+
+  @override
+  String get showroomInquiry => 'Inquiry';
+
+  @override
+  String get showroomYouAsked => 'You asked';
+
+  @override
+  String get showroomNoReplyYet =>
+      'No reply yet. The showroom will answer soon.';
+
+  @override
+  String get showroomRequested => 'Waiting for the showroom';
+
+  @override
+  String get showroomCompleted => 'Done';
+
+  @override
+  String get showroomReceived => 'Received';
+
+  @override
+  String get showroomContacted => 'In touch';
+
+  @override
+  String get showroomOfferMade => 'Offer made';
+
+  @override
+  String get showroomBought => 'Bought by the showroom';
+
+  @override
+  String get showroomDeclined => 'Declined';
+
+  @override
+  String get showroomWaitingReply => 'Waiting for a reply';
+
+  @override
+  String get showroomAnswered => 'Answered';
+
+  @override
+  String get showroomClosedInquiry => 'Closed';
+
+  @override
+  String get showroomSellOff => 'Selling your car isn\'t offered';
+
+  @override
+  String get showroomSellSignIn => 'Sign in to offer your car to the showroom.';
+
+  @override
+  String get showroomSellIntro =>
+      'Tell us about your car and add photos. The showroom looks at it and makes you an offer.';
+
+  @override
+  String get showroomYourCar => 'Your car';
+
+  @override
+  String get showroomRequired => 'Required';
+
+  @override
+  String showroomYearRule(int year) {
+    return 'A year from 1950 to $year';
+  }
+
+  @override
+  String get showroomMileageKm => 'Mileage (km)';
+
+  @override
+  String get showroomTrimOptional => 'Trim (optional)';
+
+  @override
+  String get showroomColourOptional => 'Colour (optional)';
+
+  @override
+  String showroomPhotosCount(int count, int max) {
+    return 'Photos ($count of $max)';
+  }
+
+  @override
+  String get showroomAddPhoto => 'Add a photo';
+
+  @override
+  String get showroomRemovePhoto => 'Remove photo';
+
+  @override
+  String get showroomPhotoType =>
+      'Choose a JPEG, PNG or WebP photo up to 8 MB.';
+
+  @override
+  String get showroomPriceAndContact => 'Price and contact';
+
+  @override
+  String showroomAskingOptional(String currency) {
+    return 'Your price in $currency (optional)';
+  }
+
+  @override
+  String get showroomAskingHelp =>
+      'Leave it empty to get the showroom\'s offer.';
+
+  @override
+  String get showroomNotesOptional => 'Anything else about the car (optional)';
+
+  @override
+  String showroomSendingPhotos(int index, int total) {
+    return 'Sending photo $index of $total';
+  }
+
+  @override
+  String get showroomSendOffer => 'Send to the showroom';
+
+  @override
+  String get showroomOfferSent =>
+      'Sent. The showroom will get back to you with an offer.';
+
+  @override
+  String get showroomSavedSignIn => 'Sign in to save cars';
+
+  @override
+  String get showroomSavedSignInMessage =>
+      'Saved cars stay on all your devices.';
+
+  @override
+  String get showroomNoSaved => 'No saved cars yet';
+
+  @override
+  String get showroomNoSavedMessage =>
+      'Tap the heart on a car to keep it here.';
+
+  @override
+  String get showroomBrowseCars => 'Browse cars';
+
+  @override
+  String get noNotificationsMessageShowroom =>
+      'News about your rentals, test drives and offers will show here.';
+
+  @override
+  String get showroomNotFound =>
+      'We couldn\'t find this. It may have been removed.';
 }

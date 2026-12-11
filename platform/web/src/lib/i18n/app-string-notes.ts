@@ -4939,6 +4939,87 @@ export const APP_STRING_NOTES: Record<string, { en?: string; ar: string; tr: str
     ar: "على تذكرة الرحلة: أين تتوقف الطائرة.",
     tr: "Yolculuk biletinde: uçağın aktarma yaptığı yer.",
   },
+  // 260 The car showroom's screens.
+  "260 The car showroom's tabs and the titles of their screens.": {
+    ar: "تبويبات تطبيق معرض السيارات وعناوين شاشاتها.",
+    tr: "Araba galerisi uygulamasının sekmeleri ve ekranlarının başlıkları.",
+  },
+  "260 The car showroom's list of cars: its search, filters and orders.": {
+    ar: "قائمة السيارات في معرض السيارات: البحث وعوامل التصفية والترتيب.",
+    tr: "Araba galerisinin araba listesi: arama, filtreler ve sıralamalar.",
+  },
+  "260 Words about a car (its body, fuel, gearbox, drive and state) on its card, its page and in the filters.": {
+    ar: "كلمات تصف السيارة (الهيكل والوقود وناقل الحركة ونظام الدفع والحالة) في بطاقتها وصفحتها وفي عوامل التصفية.",
+    tr: "Bir arabayı anlatan kelimeler (kasa, yakıt, vites, çekiş ve durum): kartında, sayfasında ve filtrelerde.",
+  },
+  "260 A car's price, mileage and tags, on its card and its page.": {
+    ar: "سعر السيارة والمسافة المقطوعة ووسومها، في بطاقتها وصفحتها.",
+    tr: "Bir arabanın fiyatı, kilometresi ve etiketleri: kartında ve sayfasında.",
+  },
+  "260 A car's page: its sections, its facts and its buttons.": {
+    ar: "صفحة السيارة: أقسامها وبياناتها وأزرارها.",
+    tr: "Bir arabanın sayfası: bölümleri, bilgileri ve düğmeleri.",
+  },
+  "260 A car's page: the monthly payments estimate, shown when the showroom offers it.": {
+    ar: "صفحة السيارة: تقدير الأقساط الشهرية، ويظهر حين يقدّمه المعرض.",
+    tr: "Bir arabanın sayfası: aylık ödeme tahmini, galeri sunuyorsa görünür.",
+  },
+  "260 The showroom's place, hours and contacts, on a car's page and on a rental's.": {
+    ar: "موقع المعرض وساعات عمله ووسائل التواصل معه، في صفحة السيارة وصفحة الإيجار.",
+    tr: "Galerinin yeri, çalışma saatleri ve iletişim bilgileri: araba ve kiralama sayfalarında.",
+  },
+  "260 Asking the showroom about a car or anything else: the form and what follows.": {
+    ar: "سؤال المعرض عن سيارة أو عن أي شيء آخر: النموذج وما يليه.",
+    tr: "Galeriye bir araba ya da başka bir konu hakkında soru sormak: form ve sonrası.",
+  },
+  "260 The phone field on the showroom's forms.": {
+    ar: "حقل رقم الهاتف في نماذج المعرض.",
+    tr: "Galeri formlarındaki telefon alanı.",
+  },
+  "260 Renting a car: choosing the days, the time and the extras, then booking and paying.": {
+    ar: "استئجار سيارة: اختيار الأيام والوقت والإضافات ثم الحجز والدفع.",
+    tr: "Araba kiralamak: günleri, saati ve ekstraları seçmek, sonra ayırtmak ve ödemek.",
+  },
+  "260 A rental's price: the rent, the extras, what is paid now and at pick-up, and the security deposit.": {
+    ar: "سعر الإيجار: الإيجار والإضافات وما يُدفع الآن وعند الاستلام، ومبلغ التأمين.",
+    tr: "Kiralama fiyatı: kira, ekstralar, şimdi ve teslim alırken ödenen tutar ve depozito.",
+  },
+  "260 A rental's page: its days, its payment, paying and cancelling.": {
+    ar: "صفحة الإيجار: أيامه ودفعه والدفع والإلغاء.",
+    tr: "Kiralama sayfası: günleri, ödemesi, ödeme ve iptal.",
+  },
+  "260 A rental's state, its payment's and its security deposit's.": {
+    ar: "حالة الإيجار وحالة دفعه وحالة مبلغ التأمين.",
+    tr: "Kiralamanın, ödemesinin ve depozitonun durumu.",
+  },
+  "260 Booking a test drive, and the test drive's page.": {
+    ar: "حجز تجربة قيادة، وصفحة تجربة القيادة.",
+    tr: "Test sürüşü ayarlamak ve test sürüşünün sayfası.",
+  },
+  "260 The Bookings tab: the person's rentals, test drives, cars offered and inquiries.": {
+    ar: "تبويب الحجوزات: إيجارات الشخص وتجارب القيادة والسيارات التي عرضها واستفساراته.",
+    tr: "Rezervasyonlar sekmesi: kişinin kiralamaları, test sürüşleri, sunduğu arabalar ve soruları.",
+  },
+  "260 The state of a test drive, of a car offered to the showroom and of an inquiry.": {
+    ar: "حالة تجربة القيادة، والسيارة المعروضة على المعرض، والاستفسار.",
+    tr: "Test sürüşünün, galeriye sunulan arabanın ve sorunun durumu.",
+  },
+  "260 Selling your car to the showroom: the form, the photos and the showroom's answer.": {
+    ar: "بيع سيارتك للمعرض: النموذج والصور ورد المعرض.",
+    tr: "Arabanızı galeriye satmak: form, fotoğraflar ve galerinin yanıtı.",
+  },
+  "260 The saved cars tab.": {
+    ar: "تبويب السيارات المحفوظة.",
+    tr: "Kaydedilen arabalar sekmesi.",
+  },
+  "260 What the notifications screen says in a car showroom app when there are none.": {
+    ar: "ما تقوله شاشة الإشعارات في تطبيق معرض سيارات حين لا توجد إشعارات.",
+    tr: "Araba galerisi uygulamasında bildirim yokken bildirimler ekranında yazan.",
+  },
+  "260 When something opened from a notification can't be found any more.": {
+    ar: "حين لا يُعثر على شيء فُتح من إشعار.",
+    tr: "Bir bildirimden açılan şey artık bulunamadığında.",
+  },
   "259 The store reviewers' button on the sign-in screen, while Yallapp's team has reviewer sign-in on: one tap signs in the store review account, with no number and no code.": {
     en: "On the sign-in screen, only while store review is on: the reviewers' button that signs in the review account with no number or code.",
     ar: "في شاشة تسجيل الدخول، فقط أثناء مراجعة المتجر: زر المراجعين الذي يُدخلهم إلى حساب المراجعة دون رقم أو رمز.",

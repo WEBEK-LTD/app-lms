@@ -13063,4 +13063,906 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get signInAsReviewer => 'İnceleyici olarak giriş yap';
+
+  @override
+  String get showroomTabCars => 'Arabalar';
+
+  @override
+  String get showroomTabRent => 'Araba kirala';
+
+  @override
+  String get showroomTabBookings => 'Rezervasyonlar';
+
+  @override
+  String get showroomRentTitle => 'Kiralık arabalar';
+
+  @override
+  String get showroomSellYourCar => 'Arabanı sat';
+
+  @override
+  String get showroomSearchHint => 'Marka veya model ara';
+
+  @override
+  String get showroomLoadingCars => 'Arabalar yükleniyor';
+
+  @override
+  String get showroomNoCarsTitle => 'Eşleşen araba yok';
+
+  @override
+  String get showroomNoCarsMessage =>
+      'Daha az filtre ya da başka bir arama deneyin.';
+
+  @override
+  String get showroomMake => 'Marka';
+
+  @override
+  String get showroomModel => 'Model';
+
+  @override
+  String get showroomBody => 'Kasa tipi';
+
+  @override
+  String get showroomFuel => 'Yakıt';
+
+  @override
+  String get showroomTransmission => 'Vites';
+
+  @override
+  String get showroomYear => 'Model yılı';
+
+  @override
+  String get showroomDailyRange => 'Günlük fiyat';
+
+  @override
+  String get showroomMileageUpTo => 'En fazla kilometre';
+
+  @override
+  String get showroomKmUnit => 'km';
+
+  @override
+  String get showroomSortYear => 'En yeni model yılı';
+
+  @override
+  String get showroomSortMileage => 'En düşük kilometre';
+
+  @override
+  String get showroomBodySedan => 'Sedan';
+
+  @override
+  String get showroomBodySuv => 'SUV';
+
+  @override
+  String get showroomBodyHatchback => 'Hatchback';
+
+  @override
+  String get showroomBodyCoupe => 'Coupé';
+
+  @override
+  String get showroomBodyConvertible => 'Cabrio';
+
+  @override
+  String get showroomBodyPickup => 'Pikap';
+
+  @override
+  String get showroomBodyVan => 'Van';
+
+  @override
+  String get showroomBodyWagon => 'Station wagon';
+
+  @override
+  String get showroomBodyMinivan => 'Minivan';
+
+  @override
+  String get showroomBodySports => 'Spor araba';
+
+  @override
+  String get showroomBodyClassic => 'Klasik';
+
+  @override
+  String get showroomFuelPetrol => 'Benzin';
+
+  @override
+  String get showroomFuelDiesel => 'Dizel';
+
+  @override
+  String get showroomFuelHybrid => 'Hibrit';
+
+  @override
+  String get showroomFuelPluginHybrid => 'Şarj edilebilir hibrit';
+
+  @override
+  String get showroomFuelElectric => 'Elektrikli';
+
+  @override
+  String get showroomFuelLpg => 'LPG';
+
+  @override
+  String get showroomAutomatic => 'Otomatik';
+
+  @override
+  String get showroomManual => 'Manuel';
+
+  @override
+  String get showroomDriveFwd => 'Önden çekiş';
+
+  @override
+  String get showroomDriveRwd => 'Arkadan itiş';
+
+  @override
+  String get showroomDriveAwd => 'Dört çeker';
+
+  @override
+  String get showroomForRent => 'Kiralık';
+
+  @override
+  String get showroomUsed => 'İkinci el';
+
+  @override
+  String get showroomNew => 'Sıfır';
+
+  @override
+  String get showroomReserved => 'Rezerve';
+
+  @override
+  String get showroomSold => 'Satıldı';
+
+  @override
+  String get showroomRented => 'Kirada';
+
+  @override
+  String showroomKm(String number) {
+    return '$number km';
+  }
+
+  @override
+  String get showroomPriceOnRequest => 'Fiyat için sorun';
+
+  @override
+  String showroomPerDay(String price) {
+    return 'Günlüğü $price';
+  }
+
+  @override
+  String showroomPerWeek(String price) {
+    return 'Haftalığı $price';
+  }
+
+  @override
+  String get showroomNegotiable => 'Pazarlık payı var';
+
+  @override
+  String get showroomFeatured => 'Öne çıkan';
+
+  @override
+  String get showroomSave => 'Arabayı kaydet';
+
+  @override
+  String get showroomUnsave => 'Kaydedilenlerden çıkar';
+
+  @override
+  String get showroomLoadingCar => 'Araba yükleniyor';
+
+  @override
+  String showroomStockNumber(String reference) {
+    return 'İlan no. $reference';
+  }
+
+  @override
+  String get showroomSpecs => 'Özellikler';
+
+  @override
+  String get showroomMileage => 'Kilometre';
+
+  @override
+  String get showroomDrive => 'Çekiş';
+
+  @override
+  String get showroomEngine => 'Motor';
+
+  @override
+  String get showroomPower => 'Güç';
+
+  @override
+  String showroomHorsepower(int power) {
+    return '$power beygir';
+  }
+
+  @override
+  String get showroomSeats => 'Koltuk';
+
+  @override
+  String get showroomDoors => 'Kapı';
+
+  @override
+  String get showroomColour => 'Renk';
+
+  @override
+  String get showroomWarranty => 'Garanti';
+
+  @override
+  String showroomMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ay',
+      one: '1 ay',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get showroomFeatures => 'Donanım';
+
+  @override
+  String get showroomInspection => 'Ekspertiz';
+
+  @override
+  String showroomScore(int score) {
+    return '100 üzerinden $score';
+  }
+
+  @override
+  String showroomInspectedOn(String date) {
+    return 'Ekspertiz tarihi: $date';
+  }
+
+  @override
+  String get showroomSimilar => 'Benzer arabalar';
+
+  @override
+  String get showroomRentByCall => 'Bu arabayı kiralamak için galeriyi arayın.';
+
+  @override
+  String get showroomRentThis => 'Bu arabayı kirala';
+
+  @override
+  String get showroomBookTestDrive => 'Test sürüşü ayarla';
+
+  @override
+  String get showroomAsk => 'Sor';
+
+  @override
+  String get showroomFinanceTitle => 'Aylık ödemeler';
+
+  @override
+  String showroomPerMonth(String price) {
+    return 'Aylık $price';
+  }
+
+  @override
+  String showroomFinanceLine(String down, String percent, String rate) {
+    return '$down peşinat (%$percent), yıllık %$rate';
+  }
+
+  @override
+  String get showroomFinanceNote =>
+      'Bu bir tahmindir, finansman teklifi değildir. Koşulları galeri onaylar.';
+
+  @override
+  String get showroomVisit => 'Galeriyi ziyaret edin';
+
+  @override
+  String showroomHours(String opens, String closes) {
+    return 'Açık: $opens - $closes';
+  }
+
+  @override
+  String showroomClosedOn(String days) {
+    return 'Kapalı: $days';
+  }
+
+  @override
+  String get showroomAskTitle => 'Galeriye sorun';
+
+  @override
+  String get showroomKindQuestion => 'Soru';
+
+  @override
+  String get showroomKindQuote => 'Fiyat teklifi';
+
+  @override
+  String get showroomKindCallBack => 'Beni arayın';
+
+  @override
+  String showroomInquiryTemplate(String car) {
+    return 'Merhaba, $car ile ilgileniyorum. Hâlâ satışta mı?';
+  }
+
+  @override
+  String get showroomWriteQuestion => 'Sorunuzu yazın.';
+
+  @override
+  String get showroomInquirySent => 'Gönderildi. Galeri size dönüş yapacak.';
+
+  @override
+  String get showroomYourPhone => 'Telefonunuz';
+
+  @override
+  String get showroomPhoneHelp => 'Galerinin sizi arayabilmesi için.';
+
+  @override
+  String get showroomYourDetails => 'Bilgileriniz';
+
+  @override
+  String get showroomNoteHint => 'Galeriye not (isteğe bağlı)';
+
+  @override
+  String get showroomRentOff => 'Kiralama sunulmuyor';
+
+  @override
+  String get showroomRentOffMessage =>
+      'Bu galeri uygulamadan araba kiralamıyor.';
+
+  @override
+  String get showroomNotBookable => 'Şu an uygulamadan kiralanamıyor';
+
+  @override
+  String get showroomNotBookableMessage =>
+      'Kiralamak için galeriyi arayıp sorun.';
+
+  @override
+  String get showroomLoadingDays => 'Boş günler yükleniyor';
+
+  @override
+  String get showroomChooseDays => 'Günlerinizi seçin';
+
+  @override
+  String get showroomTapPickup =>
+      'Önce teslim alma, sonra iade gününe dokunun.';
+
+  @override
+  String get showroomTapReturn => 'Şimdi iade gününe dokunun.';
+
+  @override
+  String get showroomClosedThatDay => 'Galeri o gün kapalı.';
+
+  @override
+  String get showroomDaysTaken =>
+      'Araba bu günlerin bazılarında dolu. Lütfen başka günler seçin.';
+
+  @override
+  String showroomDaysRule(int min, int max) {
+    return '$min ile $max gün arası kiralayın.';
+  }
+
+  @override
+  String get showroomPickupDay => 'Teslim alma';
+
+  @override
+  String get showroomReturnDay => 'İade';
+
+  @override
+  String get showroomTaken => 'Dolu';
+
+  @override
+  String get showroomClosed => 'Kapalı';
+
+  @override
+  String get showroomEarlierMonth => 'Önceki ay';
+
+  @override
+  String get showroomLaterMonth => 'Sonraki ay';
+
+  @override
+  String showroomDaysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün',
+      one: '1 gün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get showroomPickupTime => 'Teslim alma saati';
+
+  @override
+  String get showroomDeliveryTime => 'Teslimat saati';
+
+  @override
+  String get showroomNoTimesToday =>
+      'Bugün teslim alma saati kalmadı. Lütfen başka bir gün seçin.';
+
+  @override
+  String get showroomExtras => 'Ekstralar';
+
+  @override
+  String get showroomInsurance => 'Sigorta';
+
+  @override
+  String get showroomDelivery => 'Arabayı bana getirin';
+
+  @override
+  String get showroomFree => 'Ücretsiz';
+
+  @override
+  String get showroomDeliveryAddress => 'Teslimat adresi';
+
+  @override
+  String get showroomWriteAddress => 'Arabanın getirileceği adresi yazın.';
+
+  @override
+  String showroomRentAndPay(String amount) {
+    return 'Kirala ve $amount öde';
+  }
+
+  @override
+  String get showroomRentNow => 'Şimdi kirala';
+
+  @override
+  String get showroomRentalBooked => 'Kiralamanız ayrıldı.';
+
+  @override
+  String get showroomPaidMessage => 'Teşekkürler. Ödemeniz alındı.';
+
+  @override
+  String get showroomNotPaidMessage =>
+      'Henüz ödenmedi. Arabayı tutmak için süre bitmeden ödeyin.';
+
+  @override
+  String get showroomPriceTitle => 'Fiyat';
+
+  @override
+  String get showroomRentLabel => 'Kira';
+
+  @override
+  String get showroomTotal => 'Toplam';
+
+  @override
+  String get showroomPayInApp => 'Uygulamada ödenir';
+
+  @override
+  String get showroomDepositNow => 'Uygulamada ödenen kapora';
+
+  @override
+  String get showroomAtPickup => 'Teslim alırken';
+
+  @override
+  String get showroomSecurityDeposit => 'Depozito';
+
+  @override
+  String showroomSecurityOnline(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Şimdi uygulamada ödenir, iadeden sonra $count gün içinde geri verilir.',
+      one: 'Şimdi uygulamada ödenir, iadeden sonra 1 gün içinde geri verilir.',
+      zero: 'Şimdi uygulamada ödenir, iadede geri verilir.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String showroomSecurityAtShowroom(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Teslim alırken galeride ödenir, iadeden sonra $count gün içinde geri verilir.',
+      one: 'Teslim alırken galeride ödenir, iadeden sonra 1 gün içinde geri verilir.',
+      zero: 'Teslim alırken galeride ödenir, iadede geri verilir.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get showroomDueNow => 'Şimdi ödenecek';
+
+  @override
+  String showroomCancelHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Teslim almadan $count saat öncesine kadar ücretsiz iptal.',
+      one: 'Teslim almadan 1 saat öncesine kadar ücretsiz iptal.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get showroomRentalTerms => 'Kiralama koşulları';
+
+  @override
+  String get showroomRentalTitle => 'Kiralama';
+
+  @override
+  String get showroomLoadingRental => 'Kiralama yükleniyor';
+
+  @override
+  String showroomReference(String reference) {
+    return 'Rezervasyon $reference';
+  }
+
+  @override
+  String showroomPayBy(String time) {
+    return 'Arabayı tutmak için $time öncesinde ödeyin.';
+  }
+
+  @override
+  String showroomPayAmount(String amount) {
+    return '$amount öde';
+  }
+
+  @override
+  String get showroomCancelRental => 'Kiralamayı iptal et';
+
+  @override
+  String get showroomCancelRentalTitle => 'Bu kiralama iptal edilsin mi?';
+
+  @override
+  String get showroomCancelRentalMessage => 'Araba yeniden başkalarına açılır.';
+
+  @override
+  String get showroomCancelPaidMessage =>
+      'İade, galerinin iptal koşullarına göre yapılır.';
+
+  @override
+  String get showroomRentalCancelled => 'Kiralama iptal edildi.';
+
+  @override
+  String get showroomCancelledByYou => 'Bu kiralamayı iptal ettiniz.';
+
+  @override
+  String get showroomCancelledUnpaid =>
+      'Zamanında ödenmediği için iptal edildi.';
+
+  @override
+  String get showroomCancelledByShowroom => 'Galeri bu kiralamayı iptal etti.';
+
+  @override
+  String get showroomYourDays => 'Günleriniz';
+
+  @override
+  String get showroomBroughtOn => 'Size getirilir';
+
+  @override
+  String get showroomBroughtTo => 'Adres';
+
+  @override
+  String showroomDayAt(String day, String time) {
+    return '$day, $time';
+  }
+
+  @override
+  String get showroomIncluded => 'Dahil';
+
+  @override
+  String get showroomPayment => 'Ödeme';
+
+  @override
+  String get showroomState => 'Durum';
+
+  @override
+  String get showroomRefund => 'İade tutarı';
+
+  @override
+  String get showroomWhereToPickUp => 'Nereden teslim alınır';
+
+  @override
+  String get showroomBringLicence =>
+      'Arabayı teslim alırken ehliyetinizi ve kimliğinizi getirin.';
+
+  @override
+  String get showroomAwaitingPayment => 'Ödeme bekleniyor';
+
+  @override
+  String get showroomConfirmed => 'Onaylandı';
+
+  @override
+  String get showroomPickedUp => 'Teslim alındı';
+
+  @override
+  String get showroomReturned => 'İade edildi';
+
+  @override
+  String get showroomCancelled => 'İptal edildi';
+
+  @override
+  String get showroomUnpaid => 'Ödenmedi';
+
+  @override
+  String get showroomDepositPaid => 'Kapora ödendi';
+
+  @override
+  String get showroomPaid => 'Ödendi';
+
+  @override
+  String get showroomRefundDue => 'İade yolda';
+
+  @override
+  String get showroomRefunded => 'İade edildi';
+
+  @override
+  String get showroomSecurityDue => 'Ödenecek';
+
+  @override
+  String get showroomSecurityHeld => 'Galeride tutuluyor';
+
+  @override
+  String get showroomSecurityReturnDue => 'Geri veriliyor';
+
+  @override
+  String get showroomSecurityReturned => 'Geri verildi';
+
+  @override
+  String get showroomTestDrivesOff => 'Test sürüşü sunulmuyor';
+
+  @override
+  String showroomTestDriveIntro(int minutes) {
+    return 'Galeri ekibiyle yaklaşık $minutes dakikalık bir sürüş. Bir gün ve saat seçin, galeri onaylasın.';
+  }
+
+  @override
+  String get showroomChooseDay => 'Gün';
+
+  @override
+  String get showroomChooseTime => 'Saat seçin';
+
+  @override
+  String get showroomNoTimesThatDay =>
+      'O gün boş saat yok. Lütfen başka bir gün seçin.';
+
+  @override
+  String showroomBookAt(String day, String time) {
+    return '$day, $time için ayarla';
+  }
+
+  @override
+  String get showroomTestDriveBooked =>
+      'Test sürüşü istendi. Galeri onaylayacak.';
+
+  @override
+  String get showroomTestDrive => 'Test sürüşü';
+
+  @override
+  String get showroomDetails => 'Ayrıntılar';
+
+  @override
+  String get showroomHowLong => 'Süre';
+
+  @override
+  String showroomMinutes(int minutes) {
+    return '$minutes dk';
+  }
+
+  @override
+  String get showroomTheirReply => 'Galerinin yanıtı';
+
+  @override
+  String get showroomCancelTestDrive => 'Test sürüşünü iptal et';
+
+  @override
+  String get showroomCancelTestDriveTitle => 'Bu test sürüşü iptal edilsin mi?';
+
+  @override
+  String get showroomCancelTestDriveMessage => 'Galeriye haber verilir.';
+
+  @override
+  String get showroomTestDriveCancelled => 'Test sürüşü iptal edildi.';
+
+  @override
+  String get showroomRentals => 'Kiralamalar';
+
+  @override
+  String get showroomTestDrives => 'Test sürüşleri';
+
+  @override
+  String get showroomCarsOffered => 'Sunulan arabalar';
+
+  @override
+  String get showroomInquiries => 'Sorular';
+
+  @override
+  String get showroomSignInTitle =>
+      'Rezervasyonlarınızı görmek için giriş yapın';
+
+  @override
+  String get showroomSignInMessage =>
+      'Kiralamalarınız, test sürüşleriniz, sunduğunuz arabalar ve sorularınız burada durur.';
+
+  @override
+  String get showroomNothingHere => 'Burada gösterilecek bir şey yok';
+
+  @override
+  String get showroomNoRentals => 'Henüz kiralama yok';
+
+  @override
+  String get showroomNoRentalsMessage =>
+      'Kiraladığınız arabalar burada görünür.';
+
+  @override
+  String get showroomSeeCarsForRent => 'Kiralık arabalara bak';
+
+  @override
+  String showroomDayToDay(String from, String to) {
+    return '$from - $to';
+  }
+
+  @override
+  String get showroomNoTestDrives => 'Henüz test sürüşü yok';
+
+  @override
+  String get showroomNoTestDrivesMessage =>
+      'Bir arabanın sayfasından ayarlayın.';
+
+  @override
+  String get showroomOfferAnother => 'Başka bir araba sun';
+
+  @override
+  String get showroomNoCarsOffered => 'Henüz araba sunmadınız';
+
+  @override
+  String get showroomNoCarsOfferedMessage =>
+      'Arabanızı sunun, galeri size teklif versin.';
+
+  @override
+  String showroomOfferOf(String amount) {
+    return 'Teklif: $amount';
+  }
+
+  @override
+  String get showroomAskShowroom => 'Galeriye bir soru sorun';
+
+  @override
+  String get showroomNoInquiries => 'Henüz soru yok';
+
+  @override
+  String get showroomNoInquiriesMessage =>
+      'Galeriye sorduğunuz sorular yanıtlarıyla burada görünür.';
+
+  @override
+  String get showroomCarOffered => 'Sunulan araba';
+
+  @override
+  String get showroomTheirOffer => 'Galerinin teklifi';
+
+  @override
+  String get showroomWhatYouSent => 'Gönderdikleriniz';
+
+  @override
+  String get showroomTrim => 'Donanım paketi';
+
+  @override
+  String get showroomAskingPrice => 'İstenen fiyat';
+
+  @override
+  String get showroomPhotos => 'Fotoğraflar';
+
+  @override
+  String get showroomInquiry => 'Soru';
+
+  @override
+  String get showroomYouAsked => 'Sorunuz';
+
+  @override
+  String get showroomNoReplyYet =>
+      'Henüz yanıt yok. Galeri yakında yanıtlayacak.';
+
+  @override
+  String get showroomRequested => 'Galeri bekleniyor';
+
+  @override
+  String get showroomCompleted => 'Tamamlandı';
+
+  @override
+  String get showroomReceived => 'Alındı';
+
+  @override
+  String get showroomContacted => 'İletişime geçildi';
+
+  @override
+  String get showroomOfferMade => 'Teklif verildi';
+
+  @override
+  String get showroomBought => 'Galeri satın aldı';
+
+  @override
+  String get showroomDeclined => 'Reddedildi';
+
+  @override
+  String get showroomWaitingReply => 'Yanıt bekleniyor';
+
+  @override
+  String get showroomAnswered => 'Yanıtlandı';
+
+  @override
+  String get showroomClosedInquiry => 'Kapandı';
+
+  @override
+  String get showroomSellOff => 'Araba satışı sunulmuyor';
+
+  @override
+  String get showroomSellSignIn =>
+      'Arabanızı galeriye sunmak için giriş yapın.';
+
+  @override
+  String get showroomSellIntro =>
+      'Arabanızı anlatın ve fotoğraf ekleyin. Galeri inceleyip size teklif versin.';
+
+  @override
+  String get showroomYourCar => 'Arabanız';
+
+  @override
+  String get showroomRequired => 'Gerekli';
+
+  @override
+  String showroomYearRule(int year) {
+    return '1950 ile $year arası bir yıl';
+  }
+
+  @override
+  String get showroomMileageKm => 'Kilometre';
+
+  @override
+  String get showroomTrimOptional => 'Donanım paketi (isteğe bağlı)';
+
+  @override
+  String get showroomColourOptional => 'Renk (isteğe bağlı)';
+
+  @override
+  String showroomPhotosCount(int count, int max) {
+    return 'Fotoğraflar ($count/$max)';
+  }
+
+  @override
+  String get showroomAddPhoto => 'Fotoğraf ekle';
+
+  @override
+  String get showroomRemovePhoto => 'Fotoğrafı kaldır';
+
+  @override
+  String get showroomPhotoType =>
+      'En fazla 8 MB büyüklüğünde bir JPEG, PNG veya WebP fotoğraf seçin.';
+
+  @override
+  String get showroomPriceAndContact => 'Fiyat ve iletişim';
+
+  @override
+  String showroomAskingOptional(String currency) {
+    return 'İstediğiniz fiyat, $currency (isteğe bağlı)';
+  }
+
+  @override
+  String get showroomAskingHelp =>
+      'Galerinin teklifini almak için boş bırakın.';
+
+  @override
+  String get showroomNotesOptional =>
+      'Araba hakkında başka bir şey (isteğe bağlı)';
+
+  @override
+  String showroomSendingPhotos(int index, int total) {
+    return 'Fotoğraf gönderiliyor: $index/$total';
+  }
+
+  @override
+  String get showroomSendOffer => 'Galeriye gönder';
+
+  @override
+  String get showroomOfferSent =>
+      'Gönderildi. Galeri size bir teklifle dönecek.';
+
+  @override
+  String get showroomSavedSignIn => 'Araba kaydetmek için giriş yapın';
+
+  @override
+  String get showroomSavedSignInMessage =>
+      'Kaydedilen arabalar tüm cihazlarınızda kalır.';
+
+  @override
+  String get showroomNoSaved => 'Henüz kaydedilen araba yok';
+
+  @override
+  String get showroomNoSavedMessage =>
+      'Burada tutmak için bir arabadaki kalbe dokunun.';
+
+  @override
+  String get showroomBrowseCars => 'Arabalara göz at';
+
+  @override
+  String get noNotificationsMessageShowroom =>
+      'Kiralamalarınız, test sürüşleriniz ve teklifleriniz hakkındaki haberler burada görünür.';
+
+  @override
+  String get showroomNotFound => 'Bunu bulamadık. Kaldırılmış olabilir.';
 }

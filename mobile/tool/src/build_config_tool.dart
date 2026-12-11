@@ -86,6 +86,8 @@ const appTypes = [
   'travel',
   // 235 A client's own community.
   'community',
+  // 260 A car showroom.
+  'car_showroom',
 ];
 
 /// Kinds of business (`vertical` in the schema), on top of the app type.

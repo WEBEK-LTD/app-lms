@@ -55,7 +55,12 @@ final schoolModule = AppModule(
     BuiltInScreen.communityQuestions ||
     BuiltInScreen.communityGroups ||
     BuiltInScreen.communityProfile ||
-    BuiltInScreen.communityMessages => null,
+    BuiltInScreen.communityMessages ||
+    BuiltInScreen.showroomCars ||
+    BuiltInScreen.showroomRent ||
+    BuiltInScreen.showroomSell ||
+    BuiltInScreen.showroomSaved ||
+    BuiltInScreen.myShowroom => null,
     BuiltInScreen.account => Paths.account,
     BuiltInScreen.settings => Paths.settings,
     BuiltInScreen.notifications => Paths.notifications,

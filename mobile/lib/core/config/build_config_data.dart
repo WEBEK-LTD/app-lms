@@ -34,10 +34,18 @@ enum AppType {
 
   /// 235 Community: the client's own community (feed, Q&A, groups, profiles
   /// and messages).
-  community;
+  community,
+
+  /// 260 A car showroom: cars for sale and for rent, test drives, selling
+  /// your car and inquiries.
+  carShowroom;
 
   /// The value as the build config writes it (`app_type`).
-  String get wire => this == realEstate ? 'real_estate' : name;
+  String get wire => switch (this) {
+    realEstate => 'real_estate',
+    carShowroom => 'car_showroom',
+    _ => name,
+  };
 }
 
 /// The kind of business on top of the app type (`vertical` in the build

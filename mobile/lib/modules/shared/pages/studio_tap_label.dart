@@ -100,6 +100,11 @@ String studioActionLabel(
       BuiltInScreen.communityGroups => l10n.communityTabGroups,
       BuiltInScreen.communityMessages => l10n.communityTabMessages,
       BuiltInScreen.communityProfile => l10n.communityTabProfile,
+      BuiltInScreen.showroomCars => l10n.showroomTabCars,
+      BuiltInScreen.showroomRent => l10n.showroomTabRent,
+      BuiltInScreen.showroomSell => l10n.showroomSellYourCar,
+      BuiltInScreen.showroomSaved => l10n.tabSaved,
+      BuiltInScreen.myShowroom => l10n.showroomTabBookings,
     };
   }
   if (action.type == PageActionType.page) {
