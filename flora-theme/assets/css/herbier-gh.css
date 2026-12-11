@@ -464,3 +464,9 @@ html[lang^="ar"] .hb-prose h2,html[lang^="ar"] .hb-prose h3{font-family:var(--hb
 .hb-pcard__p{padding-inline-end:46px}
 @media (max-width:760px){.hb-pcard__p{padding-inline-end:38px;font-size:12px}}
 .hb-pcard__img .hb-pane-ph{height:100%;width:auto;max-width:82%;aspect-ratio:1;align-self:center}
+/* Phones: the strip under the floating tab bar (or the basket bar) is the page's own
+   colour, so content scrolling past never peeks out below it like a second bar. */
+@media (max-width:760px){
+	body.hb::after{content:"";position:fixed;z-index:69;inset-inline:0;bottom:0;height:calc(10px + env(safe-area-inset-bottom));background:var(--hb-bg);pointer-events:none}
+	body.hb.hb-has-buybar::after{height:calc(12px + env(safe-area-inset-bottom))}
+}
