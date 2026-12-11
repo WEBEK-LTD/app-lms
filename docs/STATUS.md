@@ -2076,6 +2076,11 @@ test environment:
 
 ## Known gaps
 
+- 260 The car showroom (Studio) is stage A only: the platform, the dashboard
+  and the hosted API (`/showroom/…`, `/me/showroom/…`). The app type is off
+  (`app_type:car_showroom`) until stage B brings the app's screens, Studio's
+  sections and the templates; a showroom's online security deposit and its
+  refunds are given back by the showroom from its own payment account.
 - 259 Reviewer sign-in needs a new client app release (`CLIENT_APP_RELEASE`)
   before apps show the button; until then the review notes' number and code
   still work. Apple's notes are written at upload, so turning it on after a
