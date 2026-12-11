@@ -726,3 +726,207 @@ msgstr "يجب تسجيل الدخول لإتمام الطلب."
 msgid "Unable to create order."
 msgstr "تعذّر إنشاء الطلب."
 
+#: woocommerce/templates/order/order-details.php:58
+msgid "Order details"
+msgstr "تفاصيل الطلب"
+
+#: woocommerce/templates/order/order-details.php:65
+msgid "Total"
+msgstr "الإجمالي"
+
+#: woocommerce/templates/order/order-details.php:119
+msgid "Actions"
+msgstr "إجراءات"
+
+#: woocommerce/templates/order/order-details.php:127
+msgid "%1$s order number %2$s"
+msgstr "%1$s الطلب رقم %2$s"
+
+#: woocommerce/templates/checkout/form-coupon.php:35
+msgid "Have a coupon?"
+msgstr "لديك قسيمة؟"
+
+#: woocommerce/templates/checkout/form-coupon.php:35
+msgid "Enter your coupon code"
+msgstr "أدخل رمز القسيمة"
+
+#: woocommerce/templates/checkout/form-coupon.php:35
+msgid "Click here to enter your code"
+msgstr "اضغط هنا لإدخال الرمز"
+
+#: woocommerce/templates/checkout/form-coupon.php:42
+msgid "Coupon:"
+msgstr "القسيمة:"
+
+#: woocommerce/templates/checkout/form-coupon.php:43
+msgid "Coupon code"
+msgstr "رمز القسيمة"
+
+#: woocommerce/templates/checkout/form-coupon.php:47
+msgid "Apply coupon"
+msgstr "تطبيق القسيمة"
+
+#: woocommerce/templates/checkout/payment.php:27
+msgid "Payment methods"
+msgstr "طرق الدفع"
+
+#: woocommerce/templates/checkout/payment.php:35
+msgid "Sorry, it seems that there are no available payment methods. Please contact us if you require assistance or wish to make alternate arrangements."
+msgstr "نأسف، لا تتوفر طرق دفع حاليًا. تواصل معنا إن احتجت مساعدة أو أردت ترتيبًا آخر."
+
+#: woocommerce/templates/checkout/payment.php:35
+msgid "Please fill in your details above to see available payment methods."
+msgstr "أدخل بياناتك أعلاه لعرض طرق الدفع المتاحة."
+
+#: woocommerce/templates/checkout/payment.php:45
+msgid "Since your browser does not support JavaScript, or it is disabled, please ensure you click the %1$sUpdate Totals%2$s button before placing your order. You may be charged more than the amount stated above if you fail to do so."
+msgstr "متصفحك لا يدعم JavaScript أو أنه معطّل: اضغط زر %1$sتحديث الإجمالي%2$s قبل تأكيد الطلب، وإلا فقد يُخصم مبلغ أكبر من المذكور أعلاه."
+
+#: woocommerce/templates/checkout/payment.php:47
+msgid "Update totals"
+msgstr "تحديث الإجمالي"
+
+#: woocommerce/templates/checkout/form-shipping.php:26
+msgid "Ship to a different address?"
+msgstr "التوصيل إلى عنوان آخر؟"
+
+#: woocommerce/templates/checkout/form-shipping.php:57
+msgid "Additional information"
+msgstr "معلومات إضافية"
+
+#: woocommerce/templates/checkout/order-receipt.php:25
+msgid "Order number:"
+msgstr "رقم الطلب:"
+
+#: woocommerce/templates/checkout/order-receipt.php:29
+msgid "Date:"
+msgstr "التاريخ:"
+
+#: woocommerce/templates/checkout/review-order.php:24
+msgid "Subtotal"
+msgstr "المجموع الفرعي"
+
+#: woocommerce/templates/checkout/form-billing.php:24
+msgid "Billing &amp; Shipping"
+msgstr "الفوترة &amp; التوصيل"
+
+#: woocommerce/templates/checkout/form-billing.php:28
+msgid "Billing details"
+msgstr "بيانات الفوترة"
+
+#: woocommerce/templates/checkout/form-billing.php:53
+msgid "Create an account?"
+msgstr "إنشاء حساب؟"
+
+#: woocommerce/templates/checkout/terms.php:31
+msgid "required"
+msgstr "مطلوب"
+
+#: woocommerce/templates/cart/cart-totals.php:25
+msgid "Cart totals"
+msgstr "إجمالي السلة"
+
+#: woocommerce/templates/cart/cart-totals.php:52
+msgid "Shipping"
+msgstr "التوصيل"
+
+#: woocommerce/templates/cart/cart-totals.php:72
+msgid "(estimated for %s)"
+msgstr "(تقديري لـ %s)"
+
+#: woocommerce/templates/cart/mini-cart.php:64
+msgid "Remove %s from cart"
+msgstr "احذف %s من السلة"
+
+#: woocommerce/templates/cart/mini-cart.php:69
+msgid "&ldquo;%s&rdquo; has been removed from your cart"
+msgstr "حُذف &ldquo;%s&rdquo; من سلتك"
+
+#: woocommerce/templates/cart/mini-cart.php:111
+msgid "No products in the cart."
+msgstr "لا توجد منتجات في السلة."
+
+#: woocommerce/templates/cart/proceed-to-checkout-button.php:26
+msgid "Proceed to checkout"
+msgstr "إتمام الطلب"
+
+#: woocommerce/templates/cart/cart-empty.php:35
+msgid "Return to shop"
+msgstr "العودة إلى المتجر"
+
+#: woocommerce/templates/cart/cart-shipping.php:51
+msgid "Shipping to %s."
+msgstr "التوصيل إلى %s."
+
+#: woocommerce/templates/cart/cart-shipping.php:52
+msgid "Change address"
+msgstr "تغيير العنوان"
+
+#: woocommerce/templates/cart/cart-shipping.php:54
+msgid "Shipping options will be updated during checkout."
+msgstr "ستُحدَّث خيارات التوصيل عند إتمام الطلب."
+
+#: woocommerce/templates/cart/cart-shipping.php:62
+msgid "Shipping costs are calculated during checkout."
+msgstr "تُحسب رسوم التوصيل عند إتمام الطلب."
+
+#: woocommerce/templates/cart/cart-shipping.php:64
+msgid "Enter your address to view shipping options."
+msgstr "أدخل عنوانك لعرض خيارات التوصيل."
+
+#: woocommerce/templates/cart/cart-shipping.php:67
+msgid "There are no shipping options available. Please ensure that your address has been entered correctly, or contact us if you need any help."
+msgstr "لا تتوفر خيارات توصيل. تحقق من عنوانك أو تواصل معنا إن احتجت مساعدة."
+
+#: woocommerce/templates/cart/cart-shipping.php:81
+msgid "No shipping options were found for %s."
+msgstr "لم نجد خيارات توصيل لـ %s."
+
+#: woocommerce/templates/cart/cart-shipping.php:85
+msgid "Enter a different address"
+msgstr "أدخل عنوانًا آخر"
+
+#: woocommerce/templates/cart/shipping-calculator.php:41
+msgid "Calculate shipping"
+msgstr "احسب التوصيل"
+
+#: woocommerce/templates/cart/shipping-calculator.php:47
+msgid "Country / region"
+msgstr "الدولة / المنطقة"
+
+#: woocommerce/templates/cart/shipping-calculator.php:50
+msgid "Select a country / region&hellip;"
+msgstr "اختر الدولة / المنطقة&hellip;"
+
+#: woocommerce/templates/cart/shipping-calculator.php:77
+msgid "State / County"
+msgstr "المحافظة / الإقليم"
+
+#: woocommerce/templates/cart/shipping-calculator.php:79
+msgid "Select an option&hellip;"
+msgstr "اختر&hellip;"
+
+#: woocommerce/templates/cart/shipping-calculator.php:100
+msgid "City:"
+msgstr "المدينة:"
+
+#: woocommerce/templates/cart/shipping-calculator.php:107
+msgid "Postcode / ZIP:"
+msgstr "الرمز البريدي:"
+
+#: woocommerce/templates/cart/shipping-calculator.php:112
+msgid "Update"
+msgstr "تحديث"
+
+#: woocommerce/includes/gateways
+msgid "Cash on delivery"
+msgstr "الدفع عند الاستلام"
+
+#: woocommerce/includes/gateways
+msgid "Pay with cash upon delivery."
+msgstr "ادفع نقدًا عند الاستلام."
+
+#: woocommerce/includes/gateways
+msgid "Direct bank transfer"
+msgstr "تحويل بنكي مباشر"
+

@@ -303,7 +303,19 @@ function yf_i18n_wp_date( $date, $format, $ts, $tz ) {
 	if ( $busy || 'en' === yf_lang() || ! preg_match( '/(?<!\\\\)[FMlD]/', (string) $format ) ) {
 		return $date;
 	}
+	// "December 11, 2026" is English word order: French and Arabic put the day first.
+	$order  = array(
+		'F j, Y'  => 'j F Y',
+		'F jS, Y' => 'j F Y',
+		'M j, Y'  => 'j M Y',
+		'F j'     => 'j F',
+		'M j'     => 'j M',
+	);
+	$format = isset( $order[ (string) $format ] ) ? $order[ (string) $format ] : (string) $format;
 	if ( 'January' !== __( 'January' ) ) { // phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- WordPress's own string: is its language pack loaded?
+		$busy = true;
+		$date = wp_date( $format, (int) $ts, $tz instanceof DateTimeZone ? $tz : null );
+		$busy = false;
 		return $date;
 	}
 	$names = yf_i18n_date_names();
@@ -418,3 +430,52 @@ function yf_i18n_wc_ngettext( $translation, $single, $plural, $number ) {
 	return _n( $single, $plural, $number, 'yalla-flora-wc' ); // phpcs:ignore WordPress.WP.I18n
 }
 add_filter( 'ngettext_woocommerce', 'yf_i18n_wc_ngettext', 20, 4 );
+
+/* ------------------------------------------------------ payment methods */
+
+/**
+ * An order keeps its payment method's title as the shop wrote it (not in
+ * the language of the visitor who placed it), so the admin and later
+ * emails read it in their own language.
+ *
+ * @param WC_Order $order Order being created.
+ */
+function yf_i18n_order_gateway_title( $order ) {
+	if ( ! $order instanceof WC_Order || ! function_exists( 'WC' ) || ! WC()->payment_gateways() ) {
+		return;
+	}
+	$all = WC()->payment_gateways()->payment_gateways();
+	$id  = $order->get_payment_method();
+	if ( isset( $all[ $id ] ) && is_object( $all[ $id ] ) && '' !== (string) $all[ $id ]->title ) {
+		$order->set_payment_method_title( (string) $all[ $id ]->title );
+	}
+}
+add_action( 'woocommerce_checkout_create_order', 'yf_i18n_order_gateway_title', 1 );
+
+/**
+ * A payment method's title or description still as WooCommerce or the demo
+ * wrote it, in the reader's language. Text the shop wrote itself stays.
+ *
+ * @param string $text Title or description.
+ * @return string
+ */
+function yf_i18n_gateway_text( $text ) {
+	if ( 'en' === yf_lang() || ! is_string( $text ) || '' === $text ) {
+		return $text;
+	}
+	$theme = array(
+		'Cash on delivery'                                 => __( 'Cash on delivery', 'yalla-flora' ),
+		'Pay the courier in cash when the flowers arrive.' => __( 'Pay the courier in cash when the flowers arrive.', 'yalla-flora' ),
+	);
+	if ( isset( $theme[ $text ] ) ) {
+		return $theme[ $text ];
+	}
+	if ( in_array( $text, array( 'Cash on Delivery', 'Pay with cash upon delivery.', 'Direct bank transfer' ), true ) ) {
+		$t = translate( 'Cash on Delivery' === $text ? 'Cash on delivery' : $text, 'woocommerce' ); // phpcs:ignore WordPress.WP.I18n -- WooCommerce's own default text.
+		return $t;
+	}
+	return $text;
+}
+add_filter( 'woocommerce_gateway_title', 'yf_i18n_gateway_text', 20 );
+add_filter( 'woocommerce_gateway_description', 'yf_i18n_gateway_text', 20 );
+add_filter( 'woocommerce_order_get_payment_method_title', 'yf_i18n_gateway_text', 20 );
