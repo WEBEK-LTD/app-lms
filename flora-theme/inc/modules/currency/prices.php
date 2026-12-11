@@ -301,15 +301,167 @@ function yf_currency_symbol_script( $symbol, $currency ) {
 add_filter( 'woocommerce_currency_symbol', 'yf_currency_symbol_script', 60, 2 );
 
 /**
- * Decimals of the visitor's currency.
+ * Decimals of the currency WooCommerce is rounding for: the order being
+ * loaded, calculated or shown when there is one (yf_currency_order_ctx()),
+ * otherwise the visitor's currency while amounts are converted.
+ *
+ * WooCommerce rounds an order's totals with wc_get_price_decimals() when it
+ * loads them (WC_Abstract_Order::set_total() and the other setters) and when
+ * it shows them (get_subtotal()). Without the order's own currency a USD
+ * order read outside the visitor's USD scope (a receipt opened later, the
+ * admin, an email, WP-CLI) lost its cents to the base currency's 0 decimals.
  *
  * @param int $decimals Decimals.
  * @return int
  */
 function yf_currency_decimals( $decimals ) {
+	$ctx = yf_currency_order_ctx();
+	if ( '' !== $ctx ) {
+		return yf_currency_decimals_of( $ctx, $decimals );
+	}
 	return yf_currency_converting() ? (int) yf_currencies()[ yf_currency() ]['decimals'] : $decimals;
 }
 add_filter( 'wc_get_price_decimals', 'yf_currency_decimals', 50 );
+
+/**
+ * Decimals of a currency code: the enabled list first, then the saved list
+ * (an order can outlive the currency being switched off), then 2.
+ *
+ * @param string $code     Currency code.
+ * @param int    $fallback Decimals of the base currency.
+ * @return int
+ */
+function yf_currency_decimals_of( $code, $fallback ) {
+	$code = strtoupper( (string) $code );
+	if ( $code === yf_currency_base() ) {
+		return (int) $fallback;
+	}
+	$list = yf_currencies();
+	if ( isset( $list[ $code ] ) ) {
+		return (int) $list[ $code ]['decimals'];
+	}
+	foreach ( (array) yf_opt( 'currency.list', array() ) as $c ) {
+		if ( is_array( $c ) && isset( $c['code'] ) && strtoupper( (string) $c['code'] ) === $code ) {
+			return max( 0, (int) ( $c['decimals'] ?? 2 ) );
+		}
+	}
+	return 2;
+}
+
+/**
+ * The currency of the order WooCommerce is working on, as a small stack:
+ * push a code to set it, push '' to read it, push false to drop the last.
+ *
+ * @param string|false|null $push Code to push, false to pop, null to read.
+ * @return string Current order currency ('' when none).
+ */
+function yf_currency_order_ctx( $push = null ) {
+	static $stack = array();
+	if ( is_string( $push ) && '' !== $push ) {
+		$stack[] = strtoupper( $push );
+	} elseif ( false === $push ) {
+		array_pop( $stack );
+	}
+	return $stack ? (string) end( $stack ) : '';
+}
+
+/**
+ * An order's currency read straight from the database, without loading the
+ * order (loading it is what rounds its totals).
+ *
+ * @param int $order_id Order.
+ * @return string Currency code or ''.
+ */
+function yf_currency_order_code( $order_id ) {
+	$order_id = (int) $order_id;
+	if ( $order_id <= 0 ) {
+		return '';
+	}
+	global $wpdb;
+	$hpos = class_exists( '\Automattic\WooCommerce\Utilities\OrderUtil' ) && \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled();
+	if ( $hpos ) {
+		$code = (string) $wpdb->get_var( $wpdb->prepare( "SELECT currency FROM {$wpdb->prefix}wc_orders WHERE id = %d", $order_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	} else {
+		$code = (string) get_post_meta( $order_id, '_order_currency', true );
+	}
+	return preg_match( '/^[A-Z]{3}$/', strtoupper( $code ) ) ? strtoupper( $code ) : '';
+}
+
+/**
+ * Pages that load one order by its id (the receipt, the account's order, the
+ * admin order screen): set its currency before WooCommerce loads it.
+ */
+function yf_currency_order_page_ctx() {
+	static $done = false;
+	if ( $done || count( (array) yf_opt( 'currency.list', array() ) ) < 1 ) {
+		return;
+	}
+	$id = 0;
+	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- reading which order a screen shows.
+	if ( is_admin() ) {
+		$page   = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		$action = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : '';
+		if ( 'wc-orders' === $page && 'edit' === $action && isset( $_GET['id'] ) ) {
+			$id = absint( $_GET['id'] );
+		} elseif ( 'edit' === $action && isset( $_GET['post'] ) && 'shop_order' === get_post_type( absint( $_GET['post'] ) ) ) {
+			$id = absint( $_GET['post'] );
+		}
+	} else {
+		global $wp;
+		$vars = isset( $wp->query_vars ) ? (array) $wp->query_vars : array();
+		if ( ! empty( $vars['order-received'] ) ) {
+			$id = absint( $vars['order-received'] );
+		} elseif ( ! empty( $vars['view-order'] ) ) {
+			$id = absint( $vars['view-order'] );
+		}
+	}
+	// phpcs:enable WordPress.Security.NonceVerification.Recommended
+	$code = yf_currency_order_code( $id );
+	if ( '' !== $code ) {
+		$done = true;
+		yf_currency_order_ctx( $code );
+	}
+}
+add_action( 'wp', 'yf_currency_order_page_ctx', 1 );
+add_action( 'current_screen', 'yf_currency_order_page_ctx', 1 );
+
+/**
+ * Recalculating an order (checkout, admin "Recalculate", a gateway or a
+ * status hook): round in the order's own currency.
+ *
+ * @param bool     $and_taxes Taxes too.
+ * @param WC_Order $order     Order.
+ */
+function yf_currency_calc_ctx_in( $and_taxes, $order ) {
+	yf_currency_order_ctx( $order instanceof WC_Order && '' !== (string) $order->get_currency() ? $order->get_currency() : yf_currency_base() );
+}
+add_action( 'woocommerce_order_before_calculate_totals', 'yf_currency_calc_ctx_in', 1, 2 );
+
+/**
+ * Ends the recalculation's currency.
+ */
+function yf_currency_calc_ctx_out() {
+	yf_currency_order_ctx( false );
+}
+add_action( 'woocommerce_order_after_calculate_totals', 'yf_currency_calc_ctx_out', 999 );
+
+/**
+ * Emails: an order's details are shown in its own currency.
+ *
+ * @param WC_Order $order Order.
+ */
+function yf_currency_email_ctx_in( $order ) {
+	yf_currency_order_ctx( $order instanceof WC_Order && '' !== (string) $order->get_currency() ? $order->get_currency() : yf_currency_base() );
+}
+add_action( 'woocommerce_email_before_order_table', 'yf_currency_email_ctx_in', 1 );
+
+/**
+ * Ends the email's currency.
+ */
+function yf_currency_email_ctx_out() {
+	yf_currency_order_ctx( false );
+}
+add_action( 'woocommerce_email_after_order_table', 'yf_currency_email_ctx_out', 999 );
 
 /**
  * Symbol position of the visitor's currency.
@@ -463,3 +615,29 @@ function yf_currency_fragment_name( $name ) {
 	return count( yf_currencies() ) > 1 ? $name . '_' . strtolower( yf_currency() ) : $name;
 }
 add_filter( 'woocommerce_cart_fragment_name', 'yf_currency_fragment_name', 30 );
+
+/**
+ * Admin lists load many orders at once, outside any one order's currency:
+ * where an order's currency has more decimals than the ones in use, its
+ * total is read back from the database instead of the rounded copy.
+ *
+ * @param string   $total Total.
+ * @param WC_Order $order Order.
+ * @return string
+ */
+function yf_currency_admin_order_total( $total, $order ) {
+	if ( ! is_admin() || ! $order instanceof WC_Order || '' !== yf_currency_order_ctx() ) {
+		return $total;
+	}
+	$code = (string) $order->get_currency( 'edit' );
+	if ( '' === $code || $code === yf_currency_base() || yf_currency_decimals_of( $code, wc_get_price_decimals() ) <= wc_get_price_decimals() ) {
+		return $total;
+	}
+	global $wpdb;
+	$hpos = class_exists( '\Automattic\WooCommerce\Utilities\OrderUtil' ) && \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled();
+	$raw  = $hpos
+		? $wpdb->get_var( $wpdb->prepare( "SELECT total_amount FROM {$wpdb->prefix}wc_orders WHERE id = %d", $order->get_id() ) ) // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		: get_post_meta( $order->get_id(), '_order_total', true );
+	return null === $raw || '' === $raw ? $total : (string) wc_format_decimal( $raw, yf_currency_decimals_of( $code, 2 ) );
+}
+add_filter( 'woocommerce_order_get_total', 'yf_currency_admin_order_total', 20, 2 );

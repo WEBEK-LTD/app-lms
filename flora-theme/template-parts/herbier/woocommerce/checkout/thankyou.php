@@ -50,7 +50,7 @@ $hb_details = function_exists( 'yf_delivery_order_details' ) ? yf_delivery_order
 <div class="hb-receipt">
 	<header class="hb-receipt__head">
 		<p class="hb-label"><?php esc_html_e( 'Receipt', 'yalla-flora' ); ?> · <time class="hb-mono" datetime="<?php echo esc_attr( $order->get_date_created() ? $order->get_date_created()->date( 'c' ) : '' ); ?>"><?php echo esc_html( $order->get_date_created() ? yf_hb_date_long( $order->get_date_created()->getTimestamp() ) : '' ); ?></time></p>
-		<p class="hb-receipt__no"><span class="screen-reader-text"><?php esc_html_e( 'Order number', 'yalla-flora' ); ?> </span>No. <?php echo esc_html( $order->get_order_number() ); ?></p>
+		<p class="hb-receipt__no"><span class="screen-reader-text"><?php esc_html_e( 'Order number', 'yalla-flora' ); ?> </span><?php echo esc_html( sprintf( /* translators: %s: number */ __( 'No. %s', 'yalla-flora' ), $order->get_order_number() ) ); ?></p>
 		<p class="hb-receipt__lead"><?php esc_html_e( 'Thank you. Your flowers are filed for their day: we write the card by hand and tell you when they leave.', 'yalla-flora' ); ?></p>
 	</header>
 
@@ -67,8 +67,8 @@ $hb_details = function_exists( 'yf_delivery_order_details' ) ? yf_delivery_order
 				<li class="hb-receipt__item">
 					<span class="hb-receipt__fig"><?php echo $hb_p ? yf_hb_cut_img( $hb_p->is_type( 'variation' ) ? $hb_p->get_parent_id() : $hb_p->get_id(), 'sm', array( 'alt' => '' ) ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></span>
 					<span>
-						<span class="hb-receipt__item-t"><?php echo esc_html( $hb_item->get_name() ); ?></span>
-						<span class="hb-receipt__item-m"><?php echo esc_html( ( '' !== $hb_no ? 'No. ' . $hb_no . ' · ' : '' ) . '× ' . $hb_item->get_quantity() ); ?></span>
+						<span class="hb-receipt__item-t"><?php echo esc_html( wp_strip_all_tags( (string) apply_filters( 'woocommerce_order_item_name', $hb_item->get_name(), $hb_item, false ) ) ); ?></span>
+						<span class="hb-receipt__item-m"><?php echo esc_html( ( '' !== $hb_no ? sprintf( /* translators: %s: number */ __( 'No. %s', 'yalla-flora' ), $hb_no ) . ' · ' : '' ) . '× ' . $hb_item->get_quantity() ); ?></span>
 					</span>
 					<span class="hb-mono"><?php echo 0.0 === (float) $hb_item->get_subtotal() && 0.0 === (float) $hb_item->get_total() ? esc_html__( 'Free', 'yalla-flora' ) : wp_kses_post( $order->get_formatted_line_subtotal( $hb_item ) ); ?></span>
 				</li>
