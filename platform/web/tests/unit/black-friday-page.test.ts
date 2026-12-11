@@ -9,7 +9,7 @@ import { MemoryStore } from "@/lib/data/memory";
 import type { OccasionRecord } from "@/lib/data/types";
 import { icuArguments, parseIcu } from "@/lib/i18n/icu";
 import { llmsText } from "@/lib/llms";
-import { ALL_SOLUTIONS, APP_SCREENS, SCREEN_ALT, STUDIO_SOLUTIONS, type AppScreen } from "@/lib/marketing";
+import { ALL_SOLUTIONS, APP_SCREENS, SCREEN_ALT, screenSrc, STUDIO_SOLUTIONS, type AppScreen } from "@/lib/marketing";
 import { newOccasion } from "@/lib/occasions";
 import { PLAN_INFO, planPriceOf, planSettingOf, plansWith, REGULAR_PLANS } from "@/lib/plans";
 import { clearPlatformSettingsCache } from "@/lib/settings/platform";
@@ -167,10 +167,12 @@ describe("124 Black Friday's page", () => {
       const all = [shot.front, ...(shot.back ? [shot.back] : [])].flatMap((s) => [s.light, s.dark]);
       for (const screen of all) {
         expect(APP_SCREENS, `${id} ${screen}`).toContain(screen);
-        expect(existsSync(path.join(PUBLIC, "screens", `${screen}.png`)), screen).toBe(true);
+        // 260.8 As the page loads it (the car showroom's are small WebP pictures).
+        expect(existsSync(path.join(PUBLIC, screenSrc(screen))), screen).toBe(true);
         for (const lang of LANGS) expect(screenAltFor(lang)[screen], `${lang} ${screen}`).toBeTruthy();
       }
-      if (studioIds.has(id)) {
+      // 260.8 The car showroom has no demo: its own screens (its Diwan template's), as a regular kind's.
+      if (studioIds.has(id) && ALL_SOLUTIONS.find((s) => s.id === id)!.hasDemo) {
         expect(shot.front.dark, id).toMatch(/-sig-[ab]-home-dark$/);
         expect(shot.back, id).not.toBeNull();
       } else {
@@ -183,6 +185,7 @@ describe("124 Black Friday's page", () => {
     expect(shots.get("university")!.front).toEqual({ light: "school-sig-b-home", dark: "school-sig-b-home-dark" });
     expect(shots.get("academy")!.front).toEqual({ light: "academy-home", dark: "academy-home-dark" });
     expect(shots.get("services")!.front.light).toBe("bookings-slots");
+    expect(shots.get("car-showroom")).toEqual({ front: { light: "showroom-diwan-home", dark: "showroom-diwan-home" }, back: { light: "showroom-cars", dark: "showroom-cars" } });
     expect(order).toHaveLength(ALL_SOLUTIONS.length);
     expect(order.slice(0, studioIds.size).every((id) => studioIds.has(id))).toBe(true);
     expect(kindPagePath("school")).toBe("/yallapp-studio/school");

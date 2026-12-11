@@ -137,7 +137,7 @@ describe("32 the home page's texts and counts", () => {
     expect(home.solutionsTitle).toBe(`One platform, ${numberWord(HOME_STUDIO_KINDS.length)} kinds of Studio apps`);
     expect(home.solutionsTitle).toBe("One platform, nine kinds of Studio apps");
     // Every kind with a solutions page: the app editor's and Studio's.
-    expect(home.badge).toBe("Android and iOS apps for 18 kinds of business");
+    expect(home.badge).toBe("Android and iOS apps for 19 kinds of business");
     expect(home.stepsTitle).toBe(`From sign-up to the app stores in ${numberWord(STEPS.length)} steps`);
     expect(contentPage("how-it-works")!.defaults.title).toBe(home.stepsTitle);
     expect(contentPage("integrations")!.defaults.intro).toContain("WordPress with 11 supported plugins, 10 online platforms, RSS feeds");
@@ -626,7 +626,7 @@ describe("SEO pages for Studio's kinds of business", () => {
   it("gives each of Studio's kinds a page with its own questions and answers, in every language", async () => {
     const { STUDIO_SOLUTIONS } = await import("@/lib/marketing");
     const { solutionFor } = await import("@/lib/marketing-lang");
-    expect(STUDIO_SOLUTIONS.map((s) => s.id)).toEqual(["delivery", "food", "multi-vendor", "rides", "school", "university", "instructors"]);
+    expect(STUDIO_SOLUTIONS.map((s) => s.id)).toEqual(["delivery", "food", "multi-vendor", "rides", "school", "university", "instructors", "car-showroom"]);
     for (const lang of LANGS) for (const studio of STUDIO_SOLUTIONS) {
       const s = solutionFor(lang, studio.id)!;
       expect(s, lang).toBeDefined();

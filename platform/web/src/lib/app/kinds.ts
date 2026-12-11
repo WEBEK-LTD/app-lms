@@ -1009,7 +1009,7 @@ export const ENGINES: Record<AppType, EngineInfo> = {
     },
     demo: null,
   },
-  // 260 Car showroom: one showroom's new and used cars for sale and its cars for rent, set in the dashboard, on the hosted API only. Admin › Switches app_type:car_showroom is off until the team turns it on (the app's screens come with stage B).
+  // 260 Car showroom: one showroom's new and used cars for sale and its cars for rent, set in the dashboard, on the hosted API only. 260.8 On for everyone, as the other app types, since its page (/solutions/car-showroom); Admin › Switches app_type:car_showroom turns it off.
   car_showroom: {
     id: "car_showroom",
     name: "Car showroom",

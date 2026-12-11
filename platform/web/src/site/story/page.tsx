@@ -13,7 +13,7 @@ import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { storyCopyFor } from "@/content/stories";
 import { getVisitorContact } from "@/lib/contact";
 import { DEMO_SLUGS, type StudioDemoId } from "@/lib/demo/constants";
-import type { AppScreen } from "@/lib/marketing";
+import { screenSrc, type AppScreen } from "@/lib/marketing";
 import { screenAltFor, solutionFor } from "@/lib/marketing-lang";
 import { breadcrumbLd, siteMetadata, siteUrl } from "@/lib/seo";
 import { formatMessage, messagesFor, type Lang } from "@/i18n";
@@ -81,7 +81,7 @@ const ghost =
 function Phone({ screen, alt, className = "", priority = false }: { screen: AppScreen; alt: string; className?: string; priority?: boolean }) {
   return (
     <PhoneFrame className={className} data-screen={screen}>
-      <Image src={`/screens/${screen}.png`} alt={alt} fill sizes="(max-width: 640px) 70vw, 320px" priority={priority} className="object-cover" />
+      <Image src={screenSrc(screen)} alt={alt} fill sizes="(max-width: 640px) 70vw, 320px" priority={priority} className="object-cover" />
     </PhoneFrame>
   );
 }

@@ -7,7 +7,7 @@ import { fillValues, headingId, inlineText, markdownToHtml, parseInline, parseMa
 import { CONTENT_PAGES, contentPage, contentWith, faqMarkdown, parseFaq, parseGuide, readContentForm, titleWithWords } from "@/lib/content/site";
 import { LOCALIZED } from "@/content/localized";
 import { MemoryStore } from "@/lib/data/memory";
-import { APP_SCREENS, COMPARISON, DASHBOARD_SCREENS, FAQ, FEATURE_GROUPS, INTEGRATION_GROUPS, SOLUTIONS } from "@/lib/marketing";
+import { APP_SCREENS, COMPARISON, DASHBOARD_SCREENS, FAQ, FEATURE_GROUPS, INTEGRATION_GROUPS, screenSrc, SOLUTIONS, WEBP_SCREENS } from "@/lib/marketing";
 import { NOW } from "./helpers";
 
 describe("website content Markdown", () => {
@@ -188,8 +188,14 @@ describe("website content pages", () => {
 
   it("names only screenshots that ship, and only true comparisons", () => {
     const screens = new Set(readdirSync(path.resolve(__dirname, "../../public/screens")));
-    for (const name of [...APP_SCREENS, ...DASHBOARD_SCREENS]) expect(screens.has(`${name}.png`), name).toBe(true);
-    for (const group of FEATURE_GROUPS) for (const s of group.screens) expect(screens.has(`${s}.png`), s).toBe(true);
+    // 260.8 Each as the frames load it (a few as small WebP pictures).
+    const file = (name: string) => screenSrc(name).replace("/screens/", "");
+    for (const name of [...APP_SCREENS, ...DASHBOARD_SCREENS]) expect(screens.has(file(name)), name).toBe(true);
+    for (const group of FEATURE_GROUPS) for (const s of group.screens) expect(screens.has(file(s)), s).toBe(true);
+    for (const name of WEBP_SCREENS) {
+      expect(APP_SCREENS as readonly string[], name).toContain(name);
+      expect(screenSrc(name), name).toBe(`/screens/${name}.webp`);
+    }
     for (const row of COMPARISON) expect(row.yallapp.length).toBeGreaterThan(0);
   });
 

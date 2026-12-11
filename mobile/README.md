@@ -168,6 +168,14 @@ content are drawn in the test (`test/screenshots/support/demo_images.dart`),
 so nothing is downloaded. `tool/screenshots.sh --check` compares instead of
 writing. The normal `flutter test` run skips these tests.
 
+`tool/showroom_screenshots.sh` does the same for the car showroom's page
+(`/solutions/car-showroom`): a project from each of its templates (Diwan,
+Mizan, Layan) with the sample cars, from `test/support/showroom` (written by
+`platform/web/tests/unit/phase260-showroom-shots.test.ts`), saved as small
+540 x 1170 WebP pictures (`platform/web/public/screens/showroom-*.webp`). It
+downloads the templates' fonts once to `build/showroom-fonts` and needs
+python3 with Pillow.
+
 ## Rules this app follows
 
 - Every interface string lives in `lib/l10n/app_en.arb` (English, the

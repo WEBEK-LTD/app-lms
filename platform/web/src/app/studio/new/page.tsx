@@ -99,8 +99,10 @@ export default async function NewStudioProjectPage({ searchParams }: PageProps<"
       : { id: "travel", name: t("studio.kindTravel"), icon: "travel_explore", sources: [], text: t("studio.soon"), soon: true },
     // 235 Only while Admin › Switches has app_type:community on (it is off until then), so no "Soon" card either.
     ...(community && offered.includes(community) ? [{ ...choiceOf(community), name: t("studio.kindCommunity"), icon: "groups", text: t("studio.kindCommunityText"), soon: false }] : []),
-    // 260 Likewise only while app_type:car_showroom is on.
-    ...(showroom && offered.includes(showroom) ? [{ ...choiceOf(showroom), name: t("studio.kindShowroom"), icon: "directions_car", text: t("studio.kindShowroomText"), soon: false }] : []),
+    // 260.8 The car showroom, launched: offered while app_type:car_showroom is on (it is by default), else soon, as the others.
+    showroom && offered.includes(showroom)
+      ? { ...choiceOf(showroom), name: t("studio.kindShowroom"), icon: "directions_car", text: t("studio.kindShowroomText"), soon: false }
+      : { id: "car_showroom", name: t("studio.kindShowroom"), icon: "directions_car", sources: [], text: t("studio.soon"), soon: true },
   ];
   // 208 Studio's shop types by section (lib/studio/shop-types.ts): a ready one is the store with its look A chosen; the others coming soon.
   const storeKind = kindById("store");

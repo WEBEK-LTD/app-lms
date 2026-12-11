@@ -132,3 +132,17 @@ describe("235 the Community app type is off until the team turns it on", () => {
     expect(appTypeOn(s, "community")).toBe(false);
   });
 });
+
+describe("260.8 the car showroom app type is on since its page launched", () => {
+  it("is on with no setting and with an empty one, and the team can still turn it off, for everyone or a plan", () => {
+    expect(DEFAULT_OFF_SWITCHES.has("app_type:car_showroom")).toBe(false);
+    expect(appTypeOn(null, "car_showroom")).toBe(true);
+    expect(appTypeOn({ off: [], offByPlan: {} }, "car_showroom")).toBe(true);
+    expect(appTypeOn({ off: ["app_type:car_showroom"], offByPlan: {} }, "car_showroom")).toBe(false);
+    expect(appTypeOn({ off: [], offByPlan: { studio_1: ["app_type:car_showroom"] } }, "car_showroom", "studio_1")).toBe(false);
+    // A setting saved while it was off until turned on keeps it on, and is cleaned of it on the next save.
+    expect(appTypeOn({ off: [], offByPlan: {}, on: ["app_type:car_showroom"] }, "car_showroom")).toBe(true);
+    expect(cleanSwitches([], {}, ["app_type:car_showroom"]).on).toBeUndefined();
+    expect(cleanSwitches(["app_type:car_showroom"], {}).off).toContain("app_type:car_showroom");
+  });
+});

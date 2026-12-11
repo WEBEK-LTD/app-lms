@@ -18,7 +18,7 @@ import { getVisitorContact, type Contact } from "@/lib/contact";
 import { getStore } from "@/lib/data";
 import type { OccasionRecord, PaymentProviderId } from "@/lib/data/types";
 import { effectivePlans } from "@/lib/entitlements";
-import { ALL_SOLUTIONS, STUDIO_SOLUTIONS, type AppScreen } from "@/lib/marketing";
+import { ALL_SOLUTIONS, screenSrc, STUDIO_SOLUTIONS, type AppScreen } from "@/lib/marketing";
 import { allSolutionsFor, planFor, screenAltFor } from "@/lib/marketing-lang";
 import { hasFeature, plansForSale, type PlanInfo, type PriceView } from "@/lib/plans";
 import { breadcrumbLd, faqLd, siteMetadata, siteUrl, type JsonLd } from "@/lib/seo";
@@ -125,7 +125,7 @@ function Phone({ screen, alt, className = "", priority = false, sizes = "(max-wi
     <div className={`bf-phone ${className}`} style={style}>
       <div className="bf-phone-float">
         <PhoneFrame className="bf-phone-frame w-full" data-screen={screen}>
-          <Image src={`/screens/${screen}.png`} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+          <Image src={screenSrc(screen)} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
           <span aria-hidden="true" className="bf-phone-glare" />
         </PhoneFrame>
       </div>
@@ -135,14 +135,14 @@ function Phone({ screen, alt, className = "", priority = false, sizes = "(max-wi
 
 /** A screen by day and by night, as the site's theme is (the same picture when the app has no night one). */
 function ThemedScreen({ screen, alt, sizes }: { screen: ShelfScreen; alt: Record<string, string>; sizes: string }) {
-  if (screen.dark === screen.light) return <Image src={`/screens/${screen.light}.png`} alt={alt[screen.light] ?? ""} fill sizes={sizes} className="object-cover object-top" />;
+  if (screen.dark === screen.light) return <Image src={screenSrc(screen.light)} alt={alt[screen.light] ?? ""} fill sizes={sizes} className="object-cover object-top" />;
   return (
     <>
       <span className="theme-light-only bf-shot-face">
-        <Image src={`/screens/${screen.light}.png`} alt={alt[screen.light] ?? ""} fill sizes={sizes} className="object-cover object-top" />
+        <Image src={screenSrc(screen.light)} alt={alt[screen.light] ?? ""} fill sizes={sizes} className="object-cover object-top" />
       </span>
       <span className="theme-dark-only bf-shot-face">
-        <Image src={`/screens/${screen.dark}.png`} alt={alt[screen.dark] ?? ""} fill sizes={sizes} className="object-cover object-top" />
+        <Image src={screenSrc(screen.dark)} alt={alt[screen.dark] ?? ""} fill sizes={sizes} className="object-cover object-top" />
       </span>
     </>
   );

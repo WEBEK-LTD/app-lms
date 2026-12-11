@@ -107,6 +107,10 @@ class StudioDemo {
 
   Map<String, dynamic> get _layout => _demo['layout'] as Map<String, dynamic>;
 
+  /// 260.8 The lists the platform filled, by their element (a car
+  /// showroom's project, test/support/showroom).
+  Map<String, dynamic>? get lists => _demo['lists'] as Map<String, dynamic>?;
+
   /// The demo's look (its template, colour, font, corners and cards).
   Map<String, dynamic> get appearance =>
       _layout['appearance'] as Map<String, dynamic>;
@@ -149,12 +153,14 @@ class StudioDemo {
 
   /// [api] as the demo's app: its name and colour, its look, its screens'
   /// settings, its tabs and its pages, with each list on a Studio page
-  /// filled from [items] (by the list's source, as many as it asks for).
+  /// filled from [items] (by the list's source, as many as it asks for);
+  /// 260.8 or from [lists], by the list's element, as the platform filled it.
   T apply<T extends DemoApi>(
     T api, {
     required String appName,
     required String primaryColor,
     Map<String, List<Map<String, dynamic>>> items = const {},
+    Map<String, List<Map<String, dynamic>>> lists = const {},
     Map<String, dynamic>? flashSale,
     Map<String, dynamic>? couponOffer,
   }) {
@@ -173,7 +179,8 @@ class StudioDemo {
       final out = localized(node)..remove('query');
       if (node['type'] == 'items') {
         final q = node['query'] as Map<String, dynamic>;
-        out['items'] = (items[node['source']] ?? const [])
+        // 260.8 A list the platform filled for this element, else by source.
+        out['items'] = (lists[node['id']] ?? items[node['source']] ?? const [])
             .take(q['limit'] as int)
             .toList();
       }
@@ -268,7 +275,7 @@ class StudioDemo {
   /// their path, read once.
   static final _photos = <String, ui.Image>{};
   static final _photoPath = RegExp(
-    r'^https?://[^/]+(/(?:demo-photos|demo-screens|stories|travel-photos|flower-photos|clothes-photos|beauty-photos|crochet-photos|furniture-photos|decor-photos)/[^"]+\.jpg)$',
+    r'^https?://[^/]+(/(?:demo-photos|demo-screens|stories|travel-photos|showroom-photos|flower-photos|clothes-photos|beauty-photos|crochet-photos|furniture-photos|decor-photos)/[^"]+\.jpg)$',
   );
 
   /// The paths of the photos [json] names.

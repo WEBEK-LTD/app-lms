@@ -23,7 +23,7 @@ import { WhatsAppLink } from "@/components/whatsapp-link";
 import { visitorPriceView } from "@/lib/billing/display";
 import { planFor, screenAltFor } from "@/lib/marketing-lang";
 import { comparisonRowsFor } from "@/lib/plan-rows";
-import type { AppScreen } from "@/lib/marketing";
+import { screenSrc, type AppScreen } from "@/lib/marketing";
 import { siteMetadata, siteUrl, softwareLd } from "@/lib/seo";
 import { formatMessage, formatNumber, messagesFor, type Lang } from "@/i18n";
 import { localePath } from "@/i18n/paths";
@@ -87,7 +87,7 @@ const PRODUCT: Record<Product, { icon: IconName; fan: [AppScreen, AppScreen]; de
 function Phone({ screen, alt, className = "", priority = false }: { screen: AppScreen; alt: string; className?: string; priority?: boolean }) {
   return (
     <PhoneFrame className={className} data-screen={screen}>
-      <Image src={`/screens/${screen}.png`} alt={alt} fill sizes="160px" priority={priority} className="object-cover" />
+      <Image src={screenSrc(screen)} alt={alt} fill sizes="160px" priority={priority} className="object-cover" />
     </PhoneFrame>
   );
 }
