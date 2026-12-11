@@ -297,6 +297,19 @@ function yf_i18n_do_parse_request( $do ) {
 	if ( $hit ) {
 		$GLOBALS['yf_i18n_real_uri'] = $_SERVER['REQUEST_URI']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.InputNotValidated -- stored to be put back unchanged.
 		$_SERVER['REQUEST_URI']      = implode( '/', $segs ) . ( false === $qpos ? '' : substr( $uri, $qpos ) );
+		// Servers that pass PATH_INFO (PHP's own server, some FastCGI set-ups)
+		// have WordPress read the path from there instead: translate it too.
+		if ( ! empty( $_SERVER['PATH_INFO'] ) ) {
+			$GLOBALS['yf_i18n_real_pathinfo'] = $_SERVER['PATH_INFO']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.InputNotValidated -- stored to be put back unchanged.
+			$pi                               = explode( '/', (string) $_SERVER['PATH_INFO'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.InputNotValidated -- only mapped through the slug table.
+			foreach ( $pi as $i => $seg ) {
+				$k = strtolower( rawurlencode( rawurldecode( $seg ) ) );
+				if ( '' !== $seg && ( isset( $map[ strtolower( $seg ) ] ) || isset( $map[ $k ] ) ) ) {
+					$pi[ $i ] = isset( $map[ strtolower( $seg ) ] ) ? $map[ strtolower( $seg ) ] : $map[ $k ];
+				}
+			}
+			$_SERVER['PATH_INFO'] = implode( '/', $pi );
+		}
 	}
 	return $do;
 }
@@ -309,6 +322,10 @@ function yf_i18n_parse_request_done() {
 	if ( isset( $GLOBALS['yf_i18n_real_uri'] ) ) {
 		$_SERVER['REQUEST_URI'] = $GLOBALS['yf_i18n_real_uri'];
 		unset( $GLOBALS['yf_i18n_real_uri'] );
+	}
+	if ( isset( $GLOBALS['yf_i18n_real_pathinfo'] ) ) {
+		$_SERVER['PATH_INFO'] = $GLOBALS['yf_i18n_real_pathinfo'];
+		unset( $GLOBALS['yf_i18n_real_pathinfo'] );
 	}
 }
 add_action( 'parse_request', 'yf_i18n_parse_request_done', 0 );

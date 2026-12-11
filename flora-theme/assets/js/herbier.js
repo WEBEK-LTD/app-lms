@@ -53,7 +53,7 @@
 				var left = dl - now;
 				if (text) {
 					if (dl && left > 0) {
-						text.textContent = (T.sameDay || 'Same-day: %s left').replace('%s', fmtLeft(left));
+						text.textContent = (el.getAttribute('data-tpl') || T.sameDay || 'Same-day: %s left').replace('%s', fmtLeft(left));
 						el.classList.add('is-open');
 						el.classList.remove('is-closed');
 					} else {
@@ -434,8 +434,7 @@
 		fig.classList.add('is-drawn');
 		var num = $('[data-hb-stems-n]', fig);
 		if (num) { num.textContent = String(n); }
-		var cell = $('[data-hb-stems-cell]');
-		if (cell) { cell.textContent = String(n); }
+		$$('[data-hb-stems-cell],[data-hb-stems-tag]').forEach(function (c) { c.textContent = String(n); });
 	}
 	function stems() {
 		var fig = $('[data-hb-stems]');
@@ -451,7 +450,7 @@
 		var map = {};
 		try { map = JSON.parse(fig.getAttribute('data-hb-vstems') || '{}') || {}; } catch (e) { map = {}; }
 		var base = parseInt(fig.getAttribute('data-hb-stems'), 10) || 0;
-		var per = $('[data-hb-per-stem]');
+		var pers = $$('[data-hb-per-stem]');
 		// WooCommerce announces the chosen variation with jQuery events.
 		if (w.jQuery) {
 			w.jQuery(d.body).on('found_variation', 'form.variations_form', function (ev, v) {
@@ -460,13 +459,15 @@
 					fig.setAttribute('data-hb-current', n);
 					drawStems(fig, n);
 				}
-				if (per && v && v.display_price && n > 1) {
-					var txt = per.textContent;
-					var m = txt.match(/[\d.,\s]+/);
-					if (m) {
-						var each = v.display_price / n;
-						per.textContent = txt.replace(m[0].trim(), each.toFixed(each < 10 ? 2 : 0));
-					}
+				if (v && v.display_price && n > 1) {
+					pers.forEach(function (per) {
+						var txt = per.textContent;
+						var m = txt.match(/[\d.,\s]+/);
+						if (m) {
+							var each = v.display_price / n;
+							per.textContent = txt.replace(m[0].trim(), each.toFixed(each < 10 ? 2 : 0));
+						}
+					});
 				}
 			});
 		}
@@ -508,8 +509,8 @@
 			var a = e.target.closest('[data-hb-morph]');
 			if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) { return; }
 			$$('.hb-vt').forEach(function (x) { x.style.viewTransitionName = ''; x.classList.remove('hb-vt'); });
-			var row = a.closest('.hb-plate, .hb-index__row');
-			var img = row ? (row.querySelector('.hb-plate__fig') || row.querySelector('.hb-index__img img')) : null;
+			var row = a.closest('.hb-plate, .hb-index__row, .hb-pcard, .hb-row');
+			var img = row ? (row.querySelector('.hb-pcard__img img') || row.querySelector('.hb-plate__fig') || row.querySelector('.hb-index__img img')) : null;
 			if (img) {
 				img.style.viewTransitionName = 'hb-specimen';
 				img.classList.add('hb-vt');
@@ -588,6 +589,95 @@
 		});
 	}
 
+	/* ── Product page: the other views as buds, the delivery choice, the phone basket bar ── */
+	function safeUrl(u) {
+		try {
+			var x = new URL(String(u || ''), w.location.href);
+			return x.origin === w.location.origin ? x.href : '';
+		} catch (e) { return ''; }
+	}
+	function pdBuds() {
+		var stage = $('[data-hb-pd-img]');
+		var buds = $$('[data-hb-bud]');
+		if (!stage || buds.length < 2) { return; }
+		buds.forEach(function (b) {
+			on(b, 'click', function () {
+				var src = safeUrl(b.getAttribute('data-hb-bud'));
+				if (!src) { return; }
+				var img = $('img', stage);
+				if (!img) { return; }
+				var swap = function () {
+					img.removeAttribute('srcset');
+					img.removeAttribute('sizes');
+					img.src = src;
+					img.classList.toggle('is-photo', b.getAttribute('data-cut') !== '1');
+					stage.classList.remove('is-out');
+				};
+				buds.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+				if (!motion) { swap(); return; }
+				stage.classList.add('is-out');
+				setTimeout(swap, 220);
+			});
+		});
+	}
+	function when(fs) {
+		var val = $('[data-hb-when-value]', fs);
+		var pick = $('[data-hb-when-pick]', fs);
+		var dateIn = $('[data-hb-when-date]', fs);
+		var slot = $('[data-hb-when-slot]', fs);
+		var msg = $('[data-hb-when-msg]', fs);
+		var rest = safeUrl(fs.getAttribute('data-rest'));
+		var anyLabel = slot && slot.options[0] ? slot.options[0].textContent : '';
+		function loadSlots(date) {
+			if (!slot) { return; }
+			while (slot.options.length > 1) { slot.remove(1); }
+			if (msg) { msg.textContent = ''; }
+			if (!date || !rest) { return; }
+			var url = rest + (rest.indexOf('?') < 0 ? '?' : '&') + 'date=' + encodeURIComponent(date) + '&zone=' + encodeURIComponent(fs.getAttribute('data-zone') || '') + '&lang=' + encodeURIComponent(fs.getAttribute('data-lang') || '');
+			fetch(url, { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (day) {
+				if (!day || day.open === false) { if (msg) { msg.textContent = (day && day.message) || ''; } val.value = ''; return; }
+				(day.slots || []).forEach(function (s) {
+					if (!s.available) { return; }
+					var o = d.createElement('option');
+					o.value = s.id;
+					o.textContent = s.label + (s.feeText ? ' · ' + s.feeText : '');
+					slot.appendChild(o);
+				});
+				slot.options[0].textContent = anyLabel;
+				val.value = date;
+			}).catch(function () {});
+		}
+		$$('input[name="yf_hb_when"]', fs).forEach(function (r) {
+			on(r, 'change', function () {
+				var isPick = r.value === 'pick';
+				if (pick) { pick.hidden = !isPick; }
+				if (isPick) { val.value = dateIn && dateIn.value ? dateIn.value : ''; if (dateIn) { dateIn.focus(); } }
+				else { val.value = r.getAttribute('data-date') || ''; if (slot) { slot.value = ''; } }
+			});
+		});
+		on(dateIn, 'change', function () { loadSlots(dateIn.value); });
+		if (dateIn && dateIn.value) { loadSlots(dateIn.value); }
+	}
+	function buyBar() {
+		var bar = $('[data-hb-buybar]');
+		var form = $('form.cart');
+		if (!bar || !form) { return; }
+		var own = $('.single_add_to_cart_button', form);
+		on($('[data-hb-buy]', bar), 'click', function () {
+			if (own && !own.disabled && !own.classList.contains('disabled')) { own.click(); }
+			else { form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); }
+		});
+		// The bar steps aside while the form's own button is on screen.
+		if (own && 'IntersectionObserver' in w) {
+			new IntersectionObserver(function (en) { bar.classList.toggle('is-away', en[0].isIntersecting); }).observe(own);
+		}
+	}
+	function productPage() {
+		pdBuds();
+		$$('[data-hb-when]').forEach(when);
+		buyBar();
+	}
+
 	ready(function () {
 		header();
 		fit();
@@ -605,5 +695,6 @@
 		pins();
 		toc();
 		cardPreview();
+		productPage();
 	});
 })();

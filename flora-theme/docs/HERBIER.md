@@ -353,3 +353,52 @@ Recorded while building Herbier; each one can be revisited.
   section's bottom; the sun keeps to its upper part (135° at the start, 45°
   at the end) and the digits sit under its path. Section stills are taken
   with the fixed chrome hidden (the second tab bar was the capture's own).
+- **Stage 3 (every other page).**
+  - *Shop and category*: a sky head with the real counts (gifts, colour
+    families), the two-tone title, the category's best seller as a cut-out
+    on glass petals, the mini Colour Bloom (turnable, families as chips), a
+    sticky glass bar (search, Filter, order, Index/Panes); the view is
+    remembered. On phones the order and filters live in the Filter sheet.
+  - *Product*: the full sky, the cut-out on nine glass petals tinted from the
+    photograph's own head colour, the glass tag (No., family, swatches,
+    stems, "Arrives today · 1 h 51 min", live from Delivery's promise
+    deadline through the clock script's `data-tpl`), other views as glass
+    buds. The delivery choice (Today before the cut-off, Tomorrow from the
+    first slot, Pick a date and an hour from Delivery's slots) is Herbier's
+    own field (`yf_hb_when_*`, woocommerce.php) and writes Delivery's session,
+    so the checkout opens on it. Add-ons grow on a leaf stem. On phones a
+    poppy "Add to basket · price" bar replaces the tab bar and steps aside
+    while the form's own button is on screen.
+  - *Basket*: the drawer is a floating glass sheet (bottom sheet on phones)
+    on a light blurred backdrop: cut-outs (`woocommerce_cart_item_thumbnail`,
+    also the basket page and checkout), pill steppers, Marketing's free-gift
+    meter, Delivery's line, an ink Checkout pill.
+  - *Checkout*: every step is a bud on one leaf stem (closed bud, poppy when
+    open, leaf with its number when done); the body opens as a glass pane.
+    Fields are glass pills. The folded card is kept, restyled (Syne mark
+    with the poppy dot, Manrope writing, leaf ticks). Steps, fields and
+    scripts stay Delivery's. Place order is the poppy pill.
+  - *Receipt*: a sunrise sky (the dawn layer whatever the hour), the order
+    number in Syne with a poppy "N", lines as glass panes with cut-outs, the
+    next steps as buds on a stem. Its title is Herbier's own string, so it is
+    translated without WooCommerce's language pack.
+  - *Account and sign-in*: glass panes; sign-in opens on WhatsApp when the
+    Waabek key is set (Auth's own order), then email.
+  - *Journal, posts, pages, policies*: sky header, Syne titles, an 18 px
+    Manrope reading column, the table of contents in a glass rail (the
+    current section an ink pill).
+  - *404*: an outlined "404" in Syne with one wilted petal falling past it,
+    a search pill, best sellers as panes. Outlines (here and the footer's
+    wordmark) are drawn with an SVG erode-and-cut filter, so only the outer
+    contour shows: Syne's overlapping strokes left seams inside letters with
+    `-webkit-text-stroke`. The footer's 25% tone is in the filter, so axe
+    does not read it as low-contrast text.
+  - *Marketing*: glass and poppy for flash sales, offers, codes, goals,
+    bands and popups. Popups wait at least 25 s or half the page
+    (`yf_hb_popup_patience`) and sit on a light blurred scrim, never a grey
+    dim. No italic accent face anywhere.
+  - *Found on the way*: translated slugs (`/fr/commande/`, the Arabic
+    checkout) were not resolved on servers that pass `PATH_INFO` (PHP's own
+    server, some FastCGI set-ups), so the Arabic and French receipt pages
+    were 404 there. The i18n parser now maps `PATH_INFO` too and puts it back
+    after parsing.

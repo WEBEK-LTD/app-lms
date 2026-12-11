@@ -17,10 +17,14 @@ if ( is_cart() ) {
 } else {
 	$hb_step = __( 'Your account', 'yalla-flora' );
 }
+$hb_title = get_the_title();
+if ( is_checkout() && function_exists( 'is_order_received_page' ) && is_order_received_page() ) {
+	$hb_title = __( 'Order received', 'yalla-flora' );
+}
 yf_hb_title_band(
 	array(
 		'eyebrow' => $hb_step,
-		'title'   => yf_hb_title( get_the_title() ),
+		'title'   => yf_hb_title( yf_hb_two_tone( $hb_title ) ),
 	)
 );
 ?>

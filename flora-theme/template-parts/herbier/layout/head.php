@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="yf-skip hb-skip" href="#hb-main"><?php esc_html_e( 'Skip to content', 'yalla-flora' ); ?></a>
-<?php echo yf_hb_sky_html( is_front_page() ? '' : 'short' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
+<?php echo yf_hb_sky_html( ( is_front_page() || ( function_exists( 'is_product' ) && is_product() ) ) ? '' : 'short' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 <?php
 /** This action is documented in header.php */
 do_action( 'yf_before_header' );

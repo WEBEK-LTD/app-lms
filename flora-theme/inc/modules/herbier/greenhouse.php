@@ -600,3 +600,258 @@ function yf_hb_bloom_start() {
 	return $best ? (int) $best['id'] : 0;
 }
 
+
+/* ── Shared drawing: Index rows, panes, the bloom ──────────────────── */
+
+/**
+ * Rows for a list of product ids, in that order.
+ *
+ * @param int[] $ids Ids.
+ * @return array[]
+ */
+function yf_hb_rows_by_ids( array $ids ) {
+	$by = array();
+	foreach ( yf_hb_rows() as $r ) {
+		$by[ $r['id'] ] = $r;
+	}
+	$out = array();
+	foreach ( $ids as $id ) {
+		if ( isset( $by[ (int) $id ] ) ) {
+			$out[] = $by[ (int) $id ];
+		}
+	}
+	return $out;
+}
+
+/**
+ * One row of the Index (home and shop).
+ *
+ * @param array $r Row.
+ * @return string Safe HTML.
+ */
+function yf_hb_index_row_html( array $r ) {
+	$fam   = yf_hb_family_labels();
+	$stems = $r['st'] ? sprintf( /* translators: %d: number of stems */ _n( '%d stem', '%d stems', $r['st'], 'yalla-flora' ), $r['st'] ) : ( isset( $fam[ $r['f'] ] ) ? $fam[ $r['f'] ][0] : '' );
+	$html  = '<li class="hb-row" data-id="' . (int) $r['id'] . '">';
+	$html .= '<span class="hb-row__no hb-m">' . esc_html__( 'No.', 'yalla-flora' ) . ' ' . esc_html( yf_hb_no( $r['no'] ) ) . '</span>';
+	$html .= '<a class="hb-row__nm" href="' . esc_url( $r['u'] ) . '">';
+	if ( $r['b'] ) {
+		/* translators: %d: rank among best sellers */
+		$html .= '<span class="hb-row__bdg hb-m">' . esc_html( sprintf( __( 'Best seller · %d', 'yalla-flora' ), $r['b'] ) ) . '</span>';
+	}
+	$html .= '<span class="hb-row__t">' . esc_html( $r['n'] ) . '</span></a>';
+	$html .= '<span class="hb-row__st hb-m">' . esc_html( $stems ) . '</span>';
+	$html .= '<i class="hb-row__dot" style="background:' . esc_attr( $r['hx'] ) . '" aria-hidden="true"></i>';
+	$html .= '<span class="hb-row__pr">' . ( '' !== $r['rt'] ? '<s>' . esc_html( $r['rt'] ) . '</s> ' : '' ) . '<b>' . esc_html( $r['pt'] ) . '</b></span>';
+	if ( $r['add'] ) {
+		/* translators: %s: product name */
+		$html .= '<a class="hb-row__ad" href="' . esc_url( $r['u'] ) . '" data-yf-add="' . (int) $r['id'] . '" rel="nofollow" aria-label="' . esc_attr( sprintf( __( 'Add %s to the basket', 'yalla-flora' ), $r['n'] ) ) . '">' . yf_hb_icon( 'add', 20 ) . '</a>';
+	} else {
+		/* translators: %s: product name */
+		$html .= '<a class="hb-row__ad" href="' . esc_url( $r['u'] ) . '" aria-label="' . esc_attr( sprintf( __( 'Choose %s', 'yalla-flora' ), $r['n'] ) ) . '">' . yf_hb_icon( 'add', 20 ) . '</a>';
+	}
+	return $html . '</li>';
+}
+
+/**
+ * One glass pane of the shop's Panes view: the cut-out (or the photo in
+ * glass), the number, the name and the price.
+ *
+ * @param array $r Row.
+ * @param int   $k Position (for the reveal's stagger).
+ * @return string Safe HTML.
+ */
+function yf_hb_pane_html( array $r, $k = 0 ) {
+	$tint  = function_exists( 'yf_img_tint' ) ? yf_img_tint( $r['hx'], 0.86 ) : '#f4f1ea';
+	$html  = '<li class="hb-pcard" style="--tint:' . esc_attr( $tint ) . ';--d:' . (int) ( $k % 12 ) . '" data-id="' . (int) $r['id'] . '">';
+	$html .= '<a class="hb-pcard__a" href="' . esc_url( $r['u'] ) . '" data-hb-morph>';
+	$html .= '<span class="hb-pcard__gl" aria-hidden="true"></span>';
+	$html .= '<span class="hb-pcard__top hb-m"><span>' . esc_html__( 'No.', 'yalla-flora' ) . ' ' . esc_html( yf_hb_no( $r['no'] ) ) . '</span>';
+	if ( $r['pct'] ) {
+		$html .= '<span class="hb-pcard__off">−' . (int) $r['pct'] . '%</span>';
+	} elseif ( $r['sd'] ) {
+		$html .= '<span class="hb-pcard__sd">' . esc_html__( 'Same-day', 'yalla-flora' ) . '</span>';
+	}
+	$html .= '</span>';
+	$html .= '<span class="hb-pcard__img">' . yf_hb_cut_img( $r['id'], 'sm', array( 'alt' => '' ) ) . '</span>';
+	$html .= '<span class="hb-pcard__n">' . esc_html( $r['n'] ) . '</span>';
+	$html .= '<span class="hb-pcard__p">' . ( '' !== $r['rt'] ? '<s>' . esc_html( $r['rt'] ) . '</s> ' : '' ) . '<b>' . esc_html( $r['pt'] ) . '</b></span>';
+	$html .= '</a>';
+	if ( $r['add'] ) {
+		/* translators: %s: product name */
+		$html .= '<a class="hb-pcard__add" href="' . esc_url( $r['u'] ) . '" data-yf-add="' . (int) $r['id'] . '" rel="nofollow" aria-label="' . esc_attr( sprintf( __( 'Add %s to the basket', 'yalla-flora' ), $r['n'] ) ) . '">' . yf_hb_icon( 'add', 20 ) . '</a>';
+	}
+	return $html . '</li>';
+}
+
+/**
+ * The petals of a Colour Bloom for a set of rows, sorted by hue, and where it
+ * opens.
+ *
+ * @param array[] $rows     Rows.
+ * @param int     $start_id Product under the notch at first ( 0: the first petal).
+ * @return array{paths:string,theta:float,first:array|null,n:int}
+ */
+function yf_hb_bloom_svg( array $rows, $start_id = 0 ) {
+	$n = count( $rows );
+	if ( ! $n ) {
+		return array(
+			'paths' => '',
+			'theta' => 0,
+			'first' => null,
+			'n'     => 0,
+		);
+	}
+	usort(
+		$rows,
+		function ( $a, $b ) {
+			$ha = $a['h'] < 0 ? 1000 : $a['h'];
+			$hb = $b['h'] < 0 ? 1000 : $b['h'];
+			return $ha <=> $hb ?: $a['no'] <=> $b['no'];
+		}
+	);
+	$prices = array_filter( wp_list_pluck( yf_hb_rows(), 'p' ) );
+	$lo     = $prices ? log( max( 1, min( $prices ) ) ) : 0;
+	$hi     = $prices ? log( max( 2, max( $prices ) ) ) : 1;
+	$span   = max( 0.0001, $hi - $lo );
+	$r0     = 165;
+	$wd     = ( 2 * M_PI / max( $n, 60 ) ) * 0.62;
+	$paths  = '';
+	$at     = 0;
+	foreach ( $rows as $i => $r ) {
+		if ( (int) $r['id'] === (int) $start_id ) {
+			$at = $i;
+		}
+		$a      = ( $i / $n ) * 2 * M_PI - M_PI / 2;
+		$len    = 120 + 250 * ( ( log( max( 1, $r['p'] ) ) - $lo ) / $span );
+		$d      = sprintf(
+			'M%.1f,%.1fQ%.1f,%.1f %.1f,%.1fQ%.1f,%.1f %.1f,%.1fZ',
+			cos( $a ) * $r0,
+			sin( $a ) * $r0,
+			cos( $a - $wd * 3 ) * ( $r0 + $len * 0.6 ),
+			sin( $a - $wd * 3 ) * ( $r0 + $len * 0.6 ),
+			cos( $a ) * ( $r0 + $len ),
+			sin( $a ) * ( $r0 + $len ),
+			cos( $a + $wd * 3 ) * ( $r0 + $len * 0.6 ),
+			sin( $a + $wd * 3 ) * ( $r0 + $len * 0.6 ),
+			cos( $a ) * $r0,
+			sin( $a ) * $r0
+		);
+		$paths .= '<path d="' . esc_attr( $d ) . '" fill="' . esc_attr( $r['hx'] ) . '" data-id="' . (int) $r['id'] . '" data-f="' . esc_attr( $r['f'] ) . '" style="--i:' . (int) $i . '"/>';
+	}
+	return array(
+		'paths' => $paths,
+		'theta' => -$at * 360 / $n,
+		'first' => $rows[ $at ],
+		'n'     => $n,
+	);
+}
+
+/**
+ * A two-tone title from plain words: the last word in poppy, with a full
+ * stop when the words end without punctuation. Titles that already mark a
+ * word with {braces} keep it.
+ *
+ * @param string $text Text.
+ * @return string Text with {braces}.
+ */
+function yf_hb_two_tone( $text ) {
+	$text = trim( (string) $text );
+	if ( '' === $text || false !== strpos( $text, '{' ) ) {
+		return $text;
+	}
+	if ( ! preg_match( '/[.!?…»”"]$/u', $text ) ) {
+		$text .= '.';
+	}
+	$parts = preg_split( '/\s+/u', $text );
+	if ( count( $parts ) < 2 ) {
+		return '{' . $text . '}';
+	}
+	$last = array_pop( $parts );
+	return implode( ' ', $parts ) . ' {' . $last . '}';
+}
+
+/**
+ * The bloom itself: the turnable SVG of petals, the notch, the glass lens
+ * with the product under the notch, and the phone's product bar.
+ *
+ * @param array[] $rows  Rows.
+ * @param int     $start Product to open on.
+ * @param string  $size  'full' (the home) or 'mini' (the shop's filter).
+ * @return string Safe HTML.
+ */
+function yf_hb_bloom_html( array $rows, $start = 0, $size = 'full' ) {
+	$b = yf_hb_bloom_svg( $rows, $start );
+	if ( ! $b['first'] ) {
+		return '';
+	}
+	$f    = $b['first'];
+	$lab  = yf_hb_family_labels();
+	$meta = ( isset( $lab[ $f['f'] ] ) ? $lab[ $f['f'] ][0] . ' · ' : '' ) . $f['pt'];
+	$html  = '<div class="hb-cb__wheel hb-cb__wheel--' . esc_attr( $size ) . '" data-hb-wheel tabindex="0" role="group" aria-roledescription="' . esc_attr__( 'colour bloom', 'yalla-flora' ) . '" aria-label="' . esc_attr__( 'Every product as a petal. Arrow keys turn the bloom; Enter opens the product under the lens.', 'yalla-flora' ) . '">';
+	$html .= '<svg class="hb-cb__svg" viewBox="-500 -500 1000 1000" aria-hidden="true" focusable="false">';
+	$html .= '<circle r="470" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-dasharray="2 6"/>';
+	$html .= '<g class="hb-cb__petals" data-hb-petals transform="rotate(' . esc_attr( round( $b['theta'], 3 ) ) . ')" data-theta="' . esc_attr( round( $b['theta'], 3 ) ) . '">' . $b['paths'] . '</g>';
+	$html .= '<path class="hb-cb__notch" d="M-9,-492L9,-492L0,-474Z"/></svg>';
+	$html .= '<a class="hb-cb__lens hb-glass" href="' . esc_url( $f['u'] ) . '" data-hb-lens aria-live="polite">';
+	$html .= '<span class="hb-cb__lens-img" data-hb-lens-img>' . yf_hb_cut_img( $f['id'], 'mini' === $size ? 'sm' : 'lg', array( 'alt' => '' ) ) . '</span>';
+	$html .= '<b class="hb-cb__lens-n" data-hb-lens-n>' . esc_html( $f['n'] ) . '</b>';
+	$html .= '<span class="hb-m hb-cb__lens-m" data-hb-lens-m>' . esc_html( $meta ) . '</span></a>';
+	$html .= '</div>';
+	$html .= '<a class="hb-cb__bar hb-glass" href="' . esc_url( $f['u'] ) . '" data-hb-lens-bar><span><b class="hb-cb__bar-n" data-hb-lens-n>' . esc_html( $f['n'] ) . '</b><span class="hb-m" data-hb-lens-m>' . esc_html( $meta ) . '</span></span><span class="hb-cb__bar-go" aria-hidden="true">' . yf_hb_icon( 'arrow_forward', 18 ) . '</span></a>';
+	return $html;
+}
+
+/**
+ * The product to stand for a set of rows (a collection's head): its best
+ * seller with a clean cut-out (rim below 0.06), else its best seller with a
+ * cut-out, else its first product with one.
+ *
+ * @param array[] $set Rows, best first.
+ * @return array|null
+ */
+function yf_hb_star( array $set ) {
+	$fallback = null;
+	$any      = null;
+	foreach ( $set as $r ) {
+		if ( '' === $r['c'] ) {
+			continue;
+		}
+		if ( ! $any ) {
+			$any = $r;
+		}
+		if ( $r['b'] && $r['rim'] < 0.06 && $r['ch'] >= $r['cw'] * 0.85 ) {
+			return $r;
+		}
+		if ( $r['b'] && ! $fallback ) {
+			$fallback = $r;
+		}
+	}
+	return $fallback ? $fallback : $any;
+}
+
+/**
+ * Greenhouse never opens a popup on the first screen of a visit
+ * (GREENHOUSE.md §8, "Marketing pieces"): a timed or immediate popup waits
+ * at least 25 seconds, a scroll popup at least half the page (the shop may
+ * set longer in Marketing); exit intent and the basket reminder keep their
+ * own moments. Previews are left alone.
+ *
+ * @param array $cfg     Browser-side settings.
+ * @param array $p       Popup.
+ * @param bool  $preview Preview.
+ * @return array
+ */
+function yf_hb_popup_patience( $cfg, $p, $preview ) {
+	if ( $preview || ! yf_hb_active() ) {
+		return $cfg;
+	}
+	if ( 'now' === $cfg['trigger'] || 'delay' === $cfg['trigger'] ) {
+		$cfg['trigger'] = 'delay';
+		$cfg['delay']   = max( 25, (int) $cfg['delay'] );
+	} elseif ( 'scroll' === $cfg['trigger'] ) {
+		$cfg['scroll'] = max( 50, (int) $cfg['scroll'] );
+	}
+	return $cfg;
+}
+add_filter( 'yf_popup_config', 'yf_hb_popup_patience', 10, 3 );

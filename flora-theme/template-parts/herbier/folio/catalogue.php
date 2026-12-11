@@ -52,30 +52,10 @@ $fam   = yf_hb_family_labels();
 
 		<ol class="hb-ix__rows" data-hb-ix-rows>
 			<?php
-			foreach ( array_slice( $rows, 0, $first ) as $r ) :
-				$stems = $r['st'] ? sprintf( /* translators: %d: number of stems */ _n( '%d stem', '%d stems', $r['st'], 'yalla-flora' ), $r['st'] ) : ( isset( $fam[ $r['f'] ] ) ? $fam[ $r['f'] ][0] : '' );
-				?>
-				<li class="hb-row" data-id="<?php echo (int) $r['id']; ?>">
-					<span class="hb-row__no hb-m"><?php esc_html_e( 'No.', 'yalla-flora' ); ?> <?php echo esc_html( yf_hb_no( $r['no'] ) ); ?></span>
-					<a class="hb-row__nm" href="<?php echo esc_url( $r['u'] ); ?>">
-						<?php if ( $r['b'] ) : ?>
-							<?php /* translators: %d: rank among best sellers */ ?>
-							<span class="hb-row__bdg hb-m"><?php echo esc_html( sprintf( __( 'Best seller · %d', 'yalla-flora' ), $r['b'] ) ); ?></span>
-						<?php endif; ?>
-						<span class="hb-row__t"><?php echo esc_html( $r['n'] ); ?></span>
-					</a>
-					<span class="hb-row__st hb-m"><?php echo esc_html( $stems ); ?></span>
-					<i class="hb-row__dot" style="background:<?php echo esc_attr( $r['hx'] ); ?>" aria-hidden="true"></i>
-					<span class="hb-row__pr"><?php if ( '' !== $r['rt'] ) : ?><s><?php echo esc_html( $r['rt'] ); ?></s> <?php endif; ?><b><?php echo esc_html( $r['pt'] ); ?></b></span>
-					<?php if ( $r['add'] ) : ?>
-						<?php /* translators: %s: product name */ ?>
-						<a class="hb-row__ad" href="<?php echo esc_url( $r['u'] ); ?>" data-yf-add="<?php echo (int) $r['id']; ?>" rel="nofollow" aria-label="<?php echo esc_attr( sprintf( __( 'Add %s to the basket', 'yalla-flora' ), $r['n'] ) ); ?>"><?php echo yf_hb_icon( 'add', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
-					<?php else : ?>
-						<?php /* translators: %s: product name */ ?>
-						<a class="hb-row__ad" href="<?php echo esc_url( $r['u'] ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Choose %s', 'yalla-flora' ), $r['n'] ) ); ?>"><?php echo yf_hb_icon( 'add', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
-					<?php endif; ?>
-				</li>
-			<?php endforeach; ?>
+			foreach ( array_slice( $rows, 0, $first ) as $r ) {
+				echo yf_hb_index_row_html( $r ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+			}
+			?>
 		</ol>
 		<div class="hb-ix__more">
 			<?php /* translators: 1: rows shown, 2: all rows */ ?>

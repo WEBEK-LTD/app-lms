@@ -99,6 +99,7 @@ foreach ( $hb_cols as $hb_col ) {
 			</div>
 		</div>
 
+		<svg class="hb-vh" width="0" height="0" aria-hidden="true" focusable="false"><filter id="hb-line" x="-2%" y="-5%" width="104%" height="110%"><feMorphology in="SourceAlpha" operator="erode" radius="1.4" result="in"/><feComposite in="SourceGraphic" in2="in" operator="out"/></filter><filter id="hb-line-soft" x="-2%" y="-5%" width="104%" height="110%"><feMorphology in="SourceAlpha" operator="erode" radius="1.4" result="in"/><feComposite in="SourceGraphic" in2="in" operator="out" result="o"/><feColorMatrix in="o" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .25 0"/></filter></svg>
 		<?php echo yf_hb_wordmark( 'p', 'hb-footer__word' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 
 		<div class="hb-footer__base hb-m">
