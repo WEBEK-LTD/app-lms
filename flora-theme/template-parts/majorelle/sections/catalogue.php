@@ -38,7 +38,7 @@ $shop  = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'sh
 // Price bands from the catalogue's own prices (quartiles, rounded).
 $bands = array();
 global $wpdb;
-$prices = array_map( 'floatval', (array) $wpdb->get_col( "SELECT l.min_price FROM {$wpdb->prefix}wc_product_meta_lookup l INNER JOIN {$wpdb->posts} p ON p.ID = l.product_id WHERE p.post_type = 'product' AND p.post_status = 'publish' AND l.min_price > 0 ORDER BY l.min_price" ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+$prices = ! yf_wc() ? array() : array_map( 'floatval', (array) $wpdb->get_col( "SELECT l.min_price FROM {$wpdb->prefix}wc_product_meta_lookup l INNER JOIN {$wpdb->posts} p ON p.ID = l.product_id WHERE p.post_type = 'product' AND p.post_status = 'publish' AND l.min_price > 0 ORDER BY l.min_price" ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 if ( count( $prices ) >= 8 ) {
 	$cuts = array();
 	foreach ( array( 0.25, 0.5, 0.75 ) as $quart ) {
