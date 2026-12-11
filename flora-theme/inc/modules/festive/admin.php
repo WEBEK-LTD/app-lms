@@ -43,6 +43,16 @@ function yf_festive_occasion_fields( $id, array $o ) {
 	$md_desc = __( 'Month and day, as MM-DD (for example 05-31).', 'yalla-flora' );
 	$dates   = array();
 	switch ( $date['type'] ?? '' ) {
+		case 'fixed':
+			$dates[] = array(
+				'key'         => $k . 'md',
+				'type'        => 'text',
+				'mono'        => true,
+				'label'       => __( 'Date', 'yalla-flora' ),
+				'desc'        => __( 'Every year on this day.', 'yalla-flora' ) . ' ' . $md_desc,
+				'placeholder' => (string) $date['md'],
+			);
+			break;
 		case 'yennayer':
 			$dates[] = array(
 				'key'     => 'festive.yennayer.day',
@@ -93,6 +103,27 @@ function yf_festive_occasion_fields( $id, array $o ) {
 			);
 			break;
 	}
+	$dates[] = array(
+		'key'       => $k . 'dates',
+		'type'      => 'rows',
+		'label'     => __( 'Exact dates', 'yalla-flora' ),
+		'desc'      => 'hijri' === ( $date['type'] ?? '' )
+			? __( 'Type the dates once they are announced. In a year where you set dates, they replace the calculated ones.', 'yalla-flora' )
+			: __( 'Set the dates yourself for a given year. In a year where you set dates, they replace the ones above.', 'yalla-flora' ),
+		'add_label' => __( 'Add dates', 'yalla-flora' ),
+		'cols'      => array(
+			array(
+				'key'   => 'from',
+				'label' => __( 'From', 'yalla-flora' ),
+				'type'  => 'date',
+			),
+			array(
+				'key'   => 'to',
+				'label' => __( 'To', 'yalla-flora' ),
+				'type'  => 'date',
+			),
+		),
+	);
 	$more = array(
 		array(
 			'key'   => $k . 'before',

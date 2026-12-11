@@ -32,7 +32,7 @@ function yf_layout_admin_views() {
 					'sections' => array(
 						array(
 							'title'  => __( 'Template', 'yalla-flora' ),
-							'desc'   => __( 'Atelier: warm paper, garden rose and arched frames. Majorelle: a maison de fleurs in Marrakech, bone paper and deep ink with Majorelle blue, editorial layouts and the complete demo (every product and page). Your products, pages and settings stay the same when you switch.', 'yalla-flora' ),
+							'desc'   => __( 'Atelier: warm paper, garden rose and arched frames. Majorelle: a light stage where every product stands as a cut-out, with glass, giant type and motion. Herbier: a sunlit greenhouse whose sky follows the hour, with every product in one colour bloom. Your products, pages and settings stay the same when you switch.', 'yalla-flora' ),
 							'fields' => array(
 								array(
 									'key'     => 'design.template',

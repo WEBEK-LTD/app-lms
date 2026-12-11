@@ -6010,7 +6010,14 @@ msgstr ""
 
 #. translators: 1: shop name, 2: confirmation link.
 #: inc/modules/layout/newsletter.php:272
-msgid "Hello,\n\nPlease confirm that you would like to receive emails from %1$s by opening this link:\n\n%2$s\n\nIf you did not ask for this, you can ignore this email."
+msgid ""
+"Hello,\n"
+"\n"
+"Please confirm that you would like to receive emails from %1$s by opening this link:\n"
+"\n"
+"%2$s\n"
+"\n"
+"If you did not ask for this, you can ignore this email."
 msgstr ""
 
 #: inc/modules/layout/newsletter.php:287
@@ -11284,3 +11291,2596 @@ msgstr ""
 #: header.php:21
 msgid "Skip to content"
 msgstr ""
+
+#: template-parts/herbier/woocommerce/checkout/thankyou.php:22
+msgid "Not paid"
+msgstr ""
+
+#: template-parts/herbier/woocommerce/checkout/thankyou.php:23
+msgid "Your bank declined the payment, so the order is not confirmed yet. You can try again."
+msgstr ""
+
+#: template-parts/herbier/woocommerce/checkout/thankyou.php:25
+msgid "Pay again"
+msgstr ""
+
+#: template-parts/herbier/woocommerce/checkout/thankyou.php:35
+msgid "Received: we have your order and your card."
+msgstr ""
+
+#: template-parts/herbier/woocommerce/checkout/thankyou.php:36
+msgid "Prepared: a florist ties the bouquet on the day it leaves."
+msgstr ""
+
+#: template-parts/herbier/woocommerce/checkout/thankyou.php:37
+msgid "Out for delivery: on its way, by hand."
+msgstr ""
+
+#: template-parts/herbier/woocommerce/checkout/thankyou.php:38
+msgid "Delivered: at the door."
+msgstr ""
+
+#: template-parts/herbier/woocommerce/checkout/thankyou.php:52
+msgid "Receipt"
+msgstr ""
+
+#: template-parts/herbier/woocommerce/checkout/thankyou.php:54
+msgid "Thank you. Your flowers are filed for their day: we write the card by hand and tell you when they leave."
+msgstr ""
+
+#: template-parts/herbier/woocommerce/checkout/thankyou.php:99
+msgid "What happens next"
+msgstr ""
+
+#: template-parts/herbier/woocommerce/checkout/thankyou.php:114
+msgid "Follow the order"
+msgstr ""
+
+#: template-parts/herbier/woocommerce/checkout/thankyou.php:116
+msgid "Back to the herbarium"
+msgstr ""
+
+#: template-parts/herbier/delivery/checkout/step-card.php:28
+msgid "Written by hand in ink on our card, slipped in with the flowers."
+msgstr ""
+
+#: template-parts/herbier/delivery/checkout/step-card.php:76 template-parts/herbier/templates/product.php:87 template-parts/herbier/shop/index.php:21
+msgid "No."
+msgstr ""
+
+#: template-parts/herbier/delivery/checkout/step-card.php:82 inc/modules/herbier/helpers.php:433
+msgid "Your words will appear here, written by hand on the card."
+msgstr ""
+
+#: template-parts/herbier/delivery/checkout/step-card.php:86
+msgid "The card, opened. Our florist copies your words by hand, in ink."
+msgstr ""
+
+#: template-parts/herbier/delivery/order-details.php:23
+msgid "The delivery"
+msgstr ""
+
+#: template-parts/herbier/delivery/order-details.php:53 inc/modules/herbier/helpers.php:435
+msgid "A secret admirer"
+msgstr ""
+
+#: template-parts/herbier/content/toc.php:18 template-parts/herbier/content/toc.php:19
+msgid "Contents"
+msgstr ""
+
+#: template-parts/herbier/content/commerce-page.php:12
+msgid "The basket"
+msgstr ""
+
+#: template-parts/herbier/content/commerce-page.php:14
+msgid "Received"
+msgstr ""
+
+#: template-parts/herbier/content/searchform.php:12 template-parts/herbier/layout/search.php:21
+msgid "Roses, lilies, a colour, an occasion…"
+msgstr ""
+
+#: template-parts/herbier/folio/zones.php:35
+msgid "Right now"
+msgstr ""
+
+#: template-parts/herbier/folio/zones.php:44
+msgid "Free over"
+msgstr ""
+
+#: template-parts/herbier/folio/legal.php:24 template-parts/majorelle/sections/legal.php:31
+msgid "Last updated"
+msgstr ""
+
+#: template-parts/herbier/folio/contact.php:22
+msgid "Thank you. Your message has reached the shop; we reply the same day during opening hours."
+msgstr ""
+
+#: template-parts/herbier/folio/contact.php:23
+msgid "Please fill in your name, a way to reach you and your message."
+msgstr ""
+
+#: template-parts/herbier/folio/contact.php:24
+msgid "Several messages have already been sent from here. Please write to us on WhatsApp instead."
+msgstr ""
+
+#: template-parts/herbier/folio/contact.php:25
+msgid "The page was open for too long. Please send your message again."
+msgstr ""
+
+#: template-parts/herbier/folio/contact.php:26
+msgid "The message could not be sent. Please write to us on WhatsApp instead."
+msgstr ""
+
+#: template-parts/herbier/folio/contact.php:33
+msgid "Write to us"
+msgstr ""
+
+#: template-parts/herbier/folio/contact.php:67 inc/modules/herbier/sections.php:380
+msgid "Phone or email"
+msgstr ""
+
+#: template-parts/herbier/folio/contact.php:68
+msgid "About"
+msgstr ""
+
+#: template-parts/herbier/folio/contact.php:70
+msgid "An order"
+msgstr ""
+
+#: template-parts/herbier/folio/contact.php:71
+msgid "A delivery"
+msgstr ""
+
+#: template-parts/herbier/folio/contact.php:72
+msgid "A wedding or an event"
+msgstr ""
+
+#: template-parts/herbier/folio/contact.php:73
+msgid "Flowers for a company"
+msgstr ""
+
+#: template-parts/herbier/folio/contact.php:74
+msgid "Something else"
+msgstr ""
+
+#: template-parts/herbier/folio/contact.php:78 template-parts/majorelle/sections/contact.php:70
+msgid "Send the message"
+msgstr ""
+
+#: template-parts/herbier/folio/hero.php:61
+msgid "specimen filed"
+msgid_plural "specimens filed"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/herbier/folio/hero.php:109
+msgid "Figures"
+msgstr ""
+
+#: template-parts/herbier/folio/hero.php:120
+msgid "Shop by colour — every specimen, sorted by hue"
+msgstr ""
+
+#: template-parts/herbier/folio/products.php:28
+msgid "Open the whole family"
+msgstr ""
+
+#: template-parts/herbier/folio/journal.php:26 template-parts/majorelle/sections/journal.php:25
+msgid "The whole journal"
+msgstr ""
+
+#: template-parts/herbier/templates/search.php:19
+msgid "Found for {%s}"
+msgstr ""
+
+#: template-parts/herbier/templates/search.php:60
+msgid "Specimens"
+msgstr ""
+
+#: template-parts/herbier/templates/search.php:62
+msgid "See all %d specimens"
+msgstr ""
+
+#: template-parts/herbier/templates/search.php:70
+msgid "Pages and journal"
+msgstr ""
+
+#: template-parts/herbier/templates/single.php:18
+msgid "Filed"
+msgstr ""
+
+#: template-parts/herbier/templates/single.php:21
+msgid "Reading"
+msgstr ""
+
+#: template-parts/herbier/templates/single.php:60
+msgid "Further reading"
+msgstr ""
+
+#: template-parts/herbier/templates/product.php:77
+msgid "%s, another view"
+msgstr ""
+
+#: template-parts/herbier/templates/product.php:106
+msgid "%s per stem"
+msgstr ""
+
+#: template-parts/herbier/templates/product.php:125
+msgid "stem, counted one by one"
+msgid_plural "stems, counted one by one"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/herbier/templates/product.php:132 inc/modules/herbier/admin.php:113
+msgid "Spectrum"
+msgstr ""
+
+#: template-parts/herbier/templates/product.php:132
+msgid "taken from the photograph"
+msgstr ""
+
+#: template-parts/herbier/templates/product.php:147 template-parts/herbier/templates/404.php:29
+msgid "Record"
+msgstr ""
+
+#: template-parts/herbier/templates/product.php:149
+msgid "Catalogue no."
+msgstr ""
+
+#: template-parts/herbier/templates/product.php:151
+msgid "Reference"
+msgstr ""
+
+#: template-parts/herbier/templates/product.php:154
+msgid "Genus"
+msgstr ""
+
+#: template-parts/herbier/templates/product.php:156 template-parts/herbier/templates/404.php:32 template-parts/herbier/shop/index.php:24
+msgid "Stems"
+msgstr ""
+
+#: template-parts/herbier/templates/product.php:158
+msgid "Filed under"
+msgstr ""
+
+#: template-parts/herbier/templates/product.php:171
+msgid "Made to order today"
+msgstr ""
+
+#: template-parts/herbier/templates/product.php:171 template-parts/herbier/product/plate.php:50
+msgid "Out of season"
+msgstr ""
+
+#: template-parts/herbier/templates/product.php:185
+msgid "Notes on the specimen"
+msgstr ""
+
+#: template-parts/herbier/templates/product.php:209
+msgid "Neighbouring specimens"
+msgstr ""
+
+#: template-parts/herbier/templates/product.php:210
+msgid "Filed {beside} it"
+msgstr ""
+
+#: template-parts/herbier/templates/404.php:17
+msgid "Not in the herbarium"
+msgstr ""
+
+#: template-parts/herbier/templates/404.php:18
+msgid "This page was never {filed}"
+msgstr ""
+
+#: template-parts/herbier/templates/404.php:19
+msgid "The address may have changed, or the bouquet left the shop. Search for it, or start again from the whole catalogue."
+msgstr ""
+
+#: template-parts/herbier/templates/404.php:23 template-parts/herbier/shop/empty.php:16
+msgid "Every specimen"
+msgstr ""
+
+#: template-parts/herbier/templates/404.php:33
+msgid "Not found"
+msgstr ""
+
+#: template-parts/herbier/templates/404.php:40
+msgid "Filed instead"
+msgstr ""
+
+#: template-parts/herbier/templates/shop.php:25
+msgid "Specimens for {%s}"
+msgstr ""
+
+#: template-parts/herbier/templates/shop.php:30
+msgid "The {herbarium}"
+msgstr ""
+
+#: template-parts/herbier/templates/shop.php:31
+msgid "Every bouquet of the shop, numbered and filed: open a plate to see its stems, its colours and when it can be at the door."
+msgstr ""
+
+#: template-parts/herbier/templates/shop.php:45
+msgid "Catalogue order"
+msgstr ""
+
+#: template-parts/herbier/templates/shop.php:46
+msgid "Most sent"
+msgstr ""
+
+#: template-parts/herbier/templates/shop.php:48 template-parts/majorelle/sections/catalogue.php:70
+msgid "Price, low to high"
+msgstr ""
+
+#: template-parts/herbier/templates/shop.php:49 template-parts/majorelle/sections/catalogue.php:71
+msgid "Price, high to low"
+msgstr ""
+
+#: template-parts/herbier/templates/shop.php:63
+msgid "specimen"
+msgid_plural "specimens"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/herbier/templates/shop.php:76
+msgid "Families"
+msgstr ""
+
+#: template-parts/herbier/templates/shop.php:90
+msgid "%s specimen"
+msgid_plural "%s specimens"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/herbier/templates/shop.php:93
+msgid "%1$s–%2$s of %3$s"
+msgstr ""
+
+#: template-parts/herbier/templates/shop.php:99 template-parts/herbier/templates/shop.php:174
+msgid "Refine"
+msgstr ""
+
+#: template-parts/herbier/templates/shop.php:121 inc/modules/herbier/editors.php:206 inc/modules/herbier/helpers.php:429
+msgid "Plates"
+msgstr ""
+
+#: template-parts/herbier/templates/shop.php:192
+msgid "Clear every filter"
+msgstr ""
+
+#: template-parts/herbier/layout/search.php:16
+msgid "Search the herbarium"
+msgstr ""
+
+#: template-parts/herbier/layout/footer.php:26 template-parts/majorelle/layout/footer.php:24
+msgid "The letter"
+msgstr ""
+
+#: template-parts/herbier/layout/footer.php:27
+msgid "Letters from the {herbarium}"
+msgstr ""
+
+#: template-parts/herbier/layout/footer.php:46
+msgid "Colophon"
+msgstr ""
+
+#: template-parts/herbier/layout/footer.php:102
+msgid "Delivered to"
+msgstr ""
+
+#: template-parts/herbier/layout/footer.php:114
+msgid "Legal"
+msgstr ""
+
+#: template-parts/herbier/layout/footer.php:126
+msgid "Shop’s clock"
+msgstr ""
+
+#: template-parts/herbier/layout/footer.php:127 inc/modules/herbier/admin.php:36
+msgid "Dawn"
+msgstr ""
+
+#: template-parts/herbier/layout/footer.php:129 inc/modules/herbier/admin.php:37
+msgid "Dusk"
+msgstr ""
+
+#: template-parts/herbier/layout/footer.php:130 inc/modules/herbier/admin.php:38
+msgid "Night"
+msgstr ""
+
+#: template-parts/herbier/layout/header.php:21
+msgid "specimen in the herbarium"
+msgid_plural "specimens in the herbarium"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/herbier/layout/header.php:36 inc/modules/herbier/switch.php:22 inc/modules/herbier/admin.php:22
+msgid "Herbier"
+msgstr ""
+
+#: template-parts/herbier/shop/index.php:17
+msgid "Index of the specimens"
+msgstr ""
+
+#: template-parts/herbier/shop/index.php:23
+msgid "Specimen"
+msgstr ""
+
+#: template-parts/herbier/shop/index.php:26
+msgid "Family"
+msgstr ""
+
+#: template-parts/herbier/shop/empty.php:14
+msgid "No specimen is filed {here}"
+msgstr ""
+
+#: template-parts/herbier/shop/empty.php:15
+msgid "Nothing matches these filters. Remove one, try another colour, or open the whole herbarium."
+msgstr ""
+
+#: template-parts/herbier/product/plate.php:62 template-parts/majorelle/product/scene.php:36
+msgid "%d stem"
+msgid_plural "%d stems"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/majorelle/woocommerce/single-product/product-image.php:44
+msgid "Photographs of %s"
+msgstr ""
+
+#: template-parts/majorelle/woocommerce/single-product/product-image.php:47
+msgid "Photograph %1$d of %2$d, full screen"
+msgstr ""
+
+#: template-parts/majorelle/woocommerce/archive-product.php:75 template-parts/majorelle/sections/bento.php:80
+msgid "%s gift"
+msgid_plural "%s gifts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/majorelle/sections/spectrum.php:27
+msgid "%1$s · %2$d bouquet"
+msgid_plural "%1$s · %2$d bouquets"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/majorelle/sections/zones.php:40
+msgid "Today, ordered before %s"
+msgstr ""
+
+#: template-parts/majorelle/sections/zones.php:42
+msgid "On the day you choose"
+msgstr ""
+
+#: template-parts/majorelle/sections/zones.php:55
+msgid "Free delivery from %s"
+msgstr ""
+
+#: template-parts/majorelle/sections/zones.php:74
+msgid "Elsewhere in Morocco"
+msgstr ""
+
+#: template-parts/majorelle/sections/catalogue.php:87
+msgid "Search %d gifts"
+msgstr ""
+
+#: template-parts/majorelle/sections/catalogue.php:125
+msgid "Sort · %s"
+msgstr ""
+
+#: template-parts/majorelle/sections/catalogue.php:140 inc/modules/majorelle/assets.php:227
+msgid "Showing %1$s of %2$s"
+msgstr ""
+
+#: template-parts/majorelle/sections/catalogue.php:147
+msgid "Same-day available on %1$d · order before %2$s"
+msgstr ""
+
+#: template-parts/majorelle/sections/catalogue.php:162
+msgid "Nothing matches these filters. Try fewer."
+msgstr ""
+
+#: template-parts/majorelle/sections/catalogue.php:165
+msgid "Show more gifts"
+msgstr ""
+
+#: template-parts/majorelle/sections/catalogue.php:171 inc/modules/majorelle/assets.php:229
+msgid "%1$d of %2$d · %3$d more · loads by itself as you scroll"
+msgstr ""
+
+#: template-parts/majorelle/sections/catalogue.php:175
+msgid "See the whole shop"
+msgstr ""
+
+#: template-parts/majorelle/sections/stage.php:126
+msgid "Bouquets on the stage"
+msgstr ""
+
+#: template-parts/majorelle/sections/stage.php:142 template-parts/majorelle/sections/flash.php:108 template-parts/majorelle/sections/scene.php:31
+msgid "Same-day"
+msgstr ""
+
+#: template-parts/majorelle/sections/stage.php:147 template-parts/majorelle/product/scene.php:37
+msgid "Per stem"
+msgstr ""
+
+#: template-parts/majorelle/sections/stage.php:155
+msgid "Scroll"
+msgstr ""
+
+#: template-parts/majorelle/sections/ring.php:47 template-parts/majorelle/sections/hero.php:99
+msgid "carousel"
+msgstr ""
+
+#: template-parts/majorelle/sections/ring.php:47
+msgid "Every product. Use the arrow keys to turn."
+msgstr ""
+
+#: template-parts/majorelle/sections/addons.php:67
+msgid "Progress to the free gift"
+msgstr ""
+
+#: template-parts/majorelle/sections/addons.php:72 inc/modules/majorelle/assets.php:231
+msgid "%s is on us with this order."
+msgstr ""
+
+#: template-parts/majorelle/sections/addons.php:75 inc/modules/majorelle/assets.php:233
+msgid "Add %1$s more and %2$s is on us."
+msgstr ""
+
+#: template-parts/majorelle/sections/contact.php:23
+msgid "Write to a florist"
+msgstr ""
+
+#: template-parts/majorelle/sections/contact.php:26
+msgid "Telephone"
+msgstr ""
+
+#: template-parts/majorelle/sections/contact.php:60
+msgid "Thank you. A florist will answer you within the day."
+msgstr ""
+
+#: template-parts/majorelle/sections/contact.php:62
+msgid "Please give your name, a valid email address and a message."
+msgstr ""
+
+#: template-parts/majorelle/sections/contact.php:64
+msgid "Too many messages in a short time. Please try again a little later."
+msgstr ""
+
+#: template-parts/majorelle/sections/contact.php:68
+msgid "Telephone or WhatsApp (optional)"
+msgstr ""
+
+#: template-parts/majorelle/sections/hero.php:113
+msgid "slide"
+msgstr ""
+
+#: template-parts/majorelle/sections/hero.php:127
+msgid "Previous photograph"
+msgstr ""
+
+#: template-parts/majorelle/sections/hero.php:128 template-parts/majorelle/sections/hero.php:142
+msgid "Next photograph"
+msgstr ""
+
+#: template-parts/majorelle/sections/hero.php:135
+msgid "Photograph %1$d of %2$d"
+msgstr ""
+
+#: template-parts/majorelle/sections/products.php:57
+msgid "See them all"
+msgstr ""
+
+#: template-parts/majorelle/sections/products.php:78
+msgid "The piece of the week"
+msgstr ""
+
+#: template-parts/majorelle/sections/flash.php:39
+msgid "Ends %s"
+msgstr ""
+
+#: template-parts/majorelle/sections/flash.php:70
+msgid "Min"
+msgstr ""
+
+#: template-parts/majorelle/sections/flash.php:71
+msgid "Sec"
+msgstr ""
+
+#: template-parts/majorelle/sections/flash.php:101
+msgid "deck"
+msgstr ""
+
+#: template-parts/majorelle/sections/flash.php:115
+msgid "Swipe the deck"
+msgstr ""
+
+#: template-parts/majorelle/sections/scene.php:40 inc/modules/majorelle/product.php:162
+msgid "Add to basket · %s"
+msgstr ""
+
+#: template-parts/majorelle/sections/bento.php:97
+msgid "More collections"
+msgstr ""
+
+#: template-parts/majorelle/sections/panels.php:45
+msgid "%d gift"
+msgid_plural "%d gifts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/majorelle/sections/ranks.php:18
+msgid "This month"
+msgstr ""
+
+#: template-parts/majorelle/sections/ranks.php:19
+msgid "All time"
+msgstr ""
+
+#: template-parts/majorelle/sections/ranks.php:37
+msgid "Period"
+msgstr ""
+
+#: template-parts/majorelle/sections/ranks.php:68
+msgid "Number %d"
+msgstr ""
+
+#: template-parts/majorelle/sections/ranks.php:76
+msgid "up %d places"
+msgstr ""
+
+#: template-parts/majorelle/sections/ranks.php:76
+msgid "down %d places"
+msgstr ""
+
+#: template-parts/majorelle/content/none.php:11
+msgid "Nothing {here} yet"
+msgstr ""
+
+#: template-parts/majorelle/content/none.php:12
+msgid "Try other words, or look through the shop."
+msgstr ""
+
+#: template-parts/majorelle/content/post-card.php:38 template-parts/majorelle/templates/single.php:33
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/majorelle/templates/search.php:22 template-parts/majorelle/templates/search.php:30 template-parts/majorelle/templates/index.php:22
+msgid "The journal"
+msgstr ""
+
+#: template-parts/majorelle/templates/single.php:71
+msgid "Read {next}"
+msgstr ""
+
+#: template-parts/majorelle/templates/404.php:21
+msgid "This stem has {gone}"
+msgstr ""
+
+#: template-parts/majorelle/templates/404.php:22
+msgid "The page you were looking for has moved or no longer exists. Search the shop, or start again from one of the collections."
+msgstr ""
+
+#: template-parts/majorelle/templates/404.php:35
+msgid "Start {here}"
+msgstr ""
+
+#: template-parts/majorelle/layout/search.php:17
+msgid "Search the maison"
+msgstr ""
+
+#: template-parts/majorelle/layout/footer.php:25
+msgid "New arrivals and occasion reminders, once a month."
+msgstr ""
+
+#: template-parts/majorelle/layout/header.php:47 inc/modules/majorelle/assets.php:210
+msgid "Same-day · %s left"
+msgstr ""
+
+#: template-parts/majorelle/layout/header.php:68
+msgid "Shortcuts"
+msgstr ""
+
+#: template-parts/majorelle/layout/header.php:74
+msgid "Saved"
+msgstr ""
+
+#: template-parts/majorelle/product/card.php:63
+msgid "Quick add · with a little extra"
+msgstr ""
+
+#: template-parts/majorelle/product/mini-cart.php:102
+msgid "Add to the gift"
+msgstr ""
+
+#: template-parts/majorelle/product/mini-cart.php:131
+msgid "Today before %s"
+msgstr ""
+
+#: template-parts/majorelle/product/mini-cart.php:147
+msgid "Sign in with WhatsApp"
+msgstr ""
+
+#: template-parts/majorelle/product/mini-cart.php:148
+msgid "or with email"
+msgstr ""
+
+#: template-parts/majorelle/product/mini-cart.php:148
+msgid "or as a guest"
+msgstr ""
+
+#: template-parts/majorelle/product/story.php:23
+msgid "Chosen and cut"
+msgstr ""
+
+#: template-parts/majorelle/product/story.php:23
+msgid "A florist reads your order, chooses each stem and cuts it the day it leaves."
+msgstr ""
+
+#: template-parts/majorelle/product/story.php:25
+msgid "Your card, in ink"
+msgstr ""
+
+#: template-parts/majorelle/product/story.php:25
+msgid "Up to %d characters, written by hand, signed as you wish or left anonymous."
+msgstr ""
+
+#: template-parts/majorelle/product/story.php:27
+msgid "Carried by hand"
+msgstr ""
+
+#: template-parts/majorelle/product/story.php:27
+msgid "Ordered before %s, delivered the same day in Marrakech by our own drivers."
+msgstr ""
+
+#: template-parts/majorelle/product/story.php:28
+msgid "Fresh, or replaced"
+msgstr ""
+
+#: template-parts/majorelle/product/story.php:28
+msgid "Something not right? Send us a photo within 24 hours and we make it right."
+msgstr ""
+
+#: template-parts/majorelle/product/story.php:39
+msgid "The piece"
+msgstr ""
+
+#: template-parts/majorelle/product/scene.php:42
+msgid "Arrives"
+msgstr ""
+
+#: template-parts/majorelle/product/scene.php:60
+msgid "Colours read from the photo"
+msgstr ""
+
+#: inc/modules/herbier/spectrum.php:301
+msgid "Red"
+msgstr ""
+
+#: inc/modules/herbier/spectrum.php:302
+msgid "Pink"
+msgstr ""
+
+#: inc/modules/herbier/spectrum.php:303
+msgid "Orange & peach"
+msgstr ""
+
+#: inc/modules/herbier/spectrum.php:304
+msgid "Yellow"
+msgstr ""
+
+#: inc/modules/herbier/spectrum.php:305
+msgid "Green"
+msgstr ""
+
+#: inc/modules/herbier/spectrum.php:306
+msgid "Blue"
+msgstr ""
+
+#: inc/modules/herbier/spectrum.php:307
+msgid "Purple"
+msgstr ""
+
+#: inc/modules/herbier/spectrum.php:308 inc/modules/herbier/shop.php:223
+msgid "White & neutral"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:27
+msgid "Herbier opening"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:27
+msgid "The first screen: specimen index with figures, clock and colour strip, a figure between rulers, a tall figure or the title alone."
+msgstr ""
+
+#: inc/modules/herbier/editors.php:28
+msgid "Herbier text"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:28
+msgid "A long text beside its heading, with an optional table of contents."
+msgstr ""
+
+#: inc/modules/herbier/editors.php:29
+msgid "Herbier figure and text"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:29
+msgid "A photograph between rulers beside a text."
+msgstr ""
+
+#: inc/modules/herbier/editors.php:30
+msgid "Herbier steps"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:30
+msgid "Numbered steps on one measured rule."
+msgstr ""
+
+#: inc/modules/herbier/editors.php:31
+msgid "Herbier entries"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:31
+msgid "Numbered catalogue entries with a photograph, linked."
+msgstr ""
+
+#: inc/modules/herbier/editors.php:32
+msgid "Herbier specimens"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:32
+msgid "Products as specimen plates: grid, pinned rail or editorial."
+msgstr ""
+
+#: inc/modules/herbier/editors.php:33
+msgid "Herbier families"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:33
+msgid "Categories as a numbered index with their count, or a rail."
+msgstr ""
+
+#: inc/modules/herbier/editors.php:34
+msgid "Herbier occasions"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:34
+msgid "Occasions set large; the photograph appears beside the word."
+msgstr ""
+
+#: inc/modules/herbier/editors.php:35
+msgid "Herbier quotation"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:35
+msgid "A quotation set large, with a figure."
+msgstr ""
+
+#: inc/modules/herbier/editors.php:36
+msgid "Herbier questions"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:36
+msgid "Numbered questions and answers (FAQPage schema)."
+msgstr ""
+
+#: inc/modules/herbier/editors.php:37
+msgid "Herbier table"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:37 inc/modules/majorelle/sections.php:30
+msgid "A table of prices, times or areas."
+msgstr ""
+
+#: inc/modules/herbier/editors.php:38
+msgid "Herbier figures"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:38
+msgid "Numbered figures in a mosaic or a rail."
+msgstr ""
+
+#: inc/modules/herbier/editors.php:39
+msgid "Herbier specification"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:39
+msgid "Short facts as the cells of a specification sheet."
+msgstr ""
+
+#: inc/modules/herbier/editors.php:40
+msgid "Herbier delivery areas"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:40
+msgid "Areas, prices, cut-off and times, read from the delivery settings."
+msgstr ""
+
+#: inc/modules/herbier/editors.php:41
+msgid "Herbier contact"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:41
+msgid "The shop’s channels and hours, the living clock and the contact form."
+msgstr ""
+
+#: inc/modules/herbier/editors.php:42
+msgid "Herbier journal"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:42
+msgid "The latest journal entries as a register."
+msgstr ""
+
+#: inc/modules/herbier/editors.php:43
+msgid "Herbier letter"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:43 inc/modules/majorelle/sections.php:36
+msgid "The newsletter form."
+msgstr ""
+
+#: inc/modules/herbier/editors.php:44
+msgid "Herbier call to action"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:44
+msgid "A title, a line and buttons beside a figure."
+msgstr ""
+
+#: inc/modules/herbier/editors.php:45
+msgid "Herbier legal text"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:45
+msgid "A policy with its table of contents and the date it changed."
+msgstr ""
+
+#: inc/modules/herbier/editors.php:46
+msgid "Herbier colour strip"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:46
+msgid "Every product’s colour, sorted by hue: shop by colour."
+msgstr ""
+
+#: inc/modules/herbier/editors.php:77
+msgid "Put one word in {braces} to set it in italics (in Arabic, in the accent colour)."
+msgstr ""
+
+#: inc/modules/herbier/editors.php:95 inc/modules/majorelle/sections.php:329 inc/modules/majorelle/sections.php:355
+msgid "Items"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:113
+msgid "Specimen index (figures, clock, colour strip)"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:114
+msgid "Figure between rulers"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:115
+msgid "Tall figure"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:116
+msgid "Title alone"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:121
+msgid "Figures (several turn one into the next)"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:131 inc/modules/majorelle/sections.php:293
+msgid "Table of contents"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:134 inc/modules/majorelle/sections.php:296
+msgid "Last updated (YYYY-MM-DD)"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:143 inc/modules/majorelle/sections.php:305
+msgid "Photograph on the other side"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:154 inc/modules/majorelle/sections.php:335
+msgid "Icon (Material Symbols name)"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:194 inc/modules/majorelle/sections.php:392
+msgid "A category"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:207
+msgid "Pinned rail"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:208
+msgid "One large plate and its neighbours"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:216
+msgid "Category slugs, separated by commas (empty: the largest families)"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:223
+msgid "Numbered index"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:224 inc/modules/herbier/editors.php:271 inc/modules/majorelle/sections.php:405
+msgid "Rail"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:232 inc/modules/majorelle/sections.php:432
+msgid "Quotation"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:233 inc/modules/majorelle/sections.php:433
+msgid "By"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:255 inc/modules/majorelle/sections.php:455
+msgid "Rows (one per line, cells separated by |; the first line is the header)"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:256 inc/modules/majorelle/sections.php:456
+msgid "Note under the table"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:270 inc/modules/majorelle/sections.php:470
+msgid "Mosaic"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:298
+msgid "Paper (default)"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:299
+msgid "Field — a shade darker"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:300
+msgid "Ink — dark"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:305 inc/modules/majorelle/sections.php:501
+msgid "Anchor (for links to #anchor)"
+msgstr ""
+
+#: inc/modules/herbier/editors.php:350
+msgid "Add content to this section to see it here."
+msgstr ""
+
+#: inc/modules/herbier/sections.php:379
+msgid "A message from the contact page"
+msgstr ""
+
+#: inc/modules/herbier/sections.php:380
+msgid "Topic"
+msgstr ""
+
+#: inc/modules/herbier/demo.php:56
+msgid "Herbier demo — everything (every product, every page, Spectrum)"
+msgstr ""
+
+#: inc/modules/herbier/demo.php:57
+msgid "Herbier demo — pages, journal, menus and settings"
+msgstr ""
+
+#: inc/modules/herbier/demo.php:58
+msgid "Herbier demo — every product, photograph and colour"
+msgstr ""
+
+#: inc/modules/herbier/demo.php:91 inc/modules/herbier/demo.php:160
+msgid "The Herbier template"
+msgstr ""
+
+#: inc/modules/herbier/demo.php:102
+msgid "Spectrum: the colours of every photograph"
+msgstr ""
+
+#: inc/modules/herbier/demo.php:107
+msgid "Cut-outs: each bouquet lifted off its white or black ground"
+msgstr ""
+
+#: inc/modules/herbier/layout.php:98
+msgid "Open %s"
+msgstr ""
+
+#: inc/modules/herbier/shop.php:253
+msgid "Every colour"
+msgstr ""
+
+#: inc/modules/herbier/helpers.php:420
+msgid "left"
+msgstr ""
+
+#: inc/modules/herbier/helpers.php:422 inc/modules/herbier/clock.php:118
+msgid "Same-day: %s left"
+msgstr ""
+
+#: inc/modules/herbier/helpers.php:424 inc/modules/herbier/clock.php:84
+msgid "Tomorrow from %s"
+msgstr ""
+
+#: inc/modules/herbier/helpers.php:426
+msgid "Next delivery %s"
+msgstr ""
+
+#: inc/modules/herbier/helpers.php:427 inc/modules/herbier/clock.php:116
+msgctxt "hours, short"
+msgid "h"
+msgstr ""
+
+#: inc/modules/herbier/helpers.php:428 inc/modules/herbier/clock.php:116
+msgctxt "minutes, short"
+msgid "min"
+msgstr ""
+
+#: inc/modules/herbier/admin.php:26
+msgid "Time of day"
+msgstr ""
+
+#: inc/modules/herbier/admin.php:27
+msgid "Herbier’s paper follows the shop’s clock: dawn, day, dusk and night (every phase is light paper; night is a dimmer blush). Switch it off, or keep one of them all day."
+msgstr ""
+
+#: inc/modules/herbier/admin.php:34
+msgid "Follow the clock"
+msgstr ""
+
+#: inc/modules/herbier/admin.php:35
+msgid "Always day"
+msgstr ""
+
+#: inc/modules/herbier/admin.php:44
+msgid "Dark night palette"
+msgstr ""
+
+#: inc/modules/herbier/admin.php:45
+msgid "Off: night is a dimmer blush and cream paper. On: from 20:00 the shop turns dark."
+msgstr ""
+
+#: inc/modules/herbier/admin.php:50
+msgid "Dark bands"
+msgstr ""
+
+#: inc/modules/herbier/admin.php:51
+msgid "Off: the bands that set a section apart, and the footer, are drawn on deep cream rather than ink."
+msgstr ""
+
+#: inc/modules/herbier/admin.php:56
+msgid "Accent"
+msgstr ""
+
+#: inc/modules/herbier/admin.php:57
+msgid "The one sharp colour of the template: the live dot of the clock, a sale, the current part of a page. Everything else takes its colour from the flowers."
+msgstr ""
+
+#: inc/modules/herbier/admin.php:62
+msgid "Frame and motion"
+msgstr ""
+
+#: inc/modules/herbier/admin.php:67
+msgid "Living clock in the header"
+msgstr ""
+
+#: inc/modules/herbier/admin.php:68
+msgid "The shop’s local time and the same-day cut-off from Delivery, counting down."
+msgstr ""
+
+#: inc/modules/herbier/admin.php:73
+msgid "Show the 12-column grid"
+msgstr ""
+
+#: inc/modules/herbier/admin.php:74
+msgid "Faint column lines on wide screens."
+msgstr ""
+
+#: inc/modules/herbier/admin.php:79
+msgid "Scroll choreography"
+msgstr ""
+
+#: inc/modules/herbier/admin.php:80
+msgid "Photographs open like petals, the collection rail is pinned, numbers count up. Always off for visitors who ask their device for less motion."
+msgstr ""
+
+#: inc/modules/herbier/admin.php:90
+msgid "First view of the shop"
+msgstr ""
+
+#: inc/modules/herbier/admin.php:95
+msgid "Each visitor’s own choice is remembered after that."
+msgstr ""
+
+#: inc/modules/herbier/admin.php:100
+msgid "Plates per page"
+msgstr ""
+
+#: inc/modules/herbier/admin.php:108
+msgid "Botanical names"
+msgstr ""
+
+#: inc/modules/herbier/admin.php:109
+msgid "Rosa, Lilium, Tulipa…, only where the product’s name says which flowers it holds."
+msgstr ""
+
+#: inc/modules/herbier/admin.php:136
+msgid "Colours taken from the photographs of %1$d of %2$d products. They are sampled again whenever a product is saved."
+msgstr ""
+
+#: inc/modules/herbier/admin.php:142
+msgid "Sample every photograph again"
+msgstr ""
+
+#: inc/modules/herbier/admin.php:162
+msgid "Spectrum sampled %d products."
+msgstr ""
+
+#: inc/modules/herbier/clock.php:87
+msgid "Today from %s"
+msgstr ""
+
+#: inc/modules/herbier/clock.php:90
+msgid "%1$s from %2$s"
+msgstr ""
+
+#: inc/modules/sections/defs.php:369
+msgid "Back at the atelier, each bouquet is tied by hand, wrapped and finished with a card written by hand."
+msgstr ""
+
+#: inc/modules/majorelle/home.php:26
+msgid "Hero stage"
+msgstr ""
+
+#: inc/modules/majorelle/home.php:26 inc/modules/majorelle/sections.php:40
+msgid "The giant word, the bouquet on its turning floor, petals, the round slider and the glass card."
+msgstr ""
+
+#: inc/modules/majorelle/home.php:27
+msgid "Every kind of gift as a lit tile with its real count and lowest price, then a moving line of the others."
+msgstr ""
+
+#: inc/modules/majorelle/home.php:28
+msgid "The running flash sale of Marketing with its countdown and a deck of its products; hidden when none runs."
+msgstr ""
+
+#: inc/modules/majorelle/home.php:29
+msgid "The ring"
+msgstr ""
+
+#: inc/modules/majorelle/home.php:29 inc/modules/majorelle/sections.php:43
+msgid "Every product on a turning 3D ring."
+msgstr ""
+
+#: inc/modules/majorelle/home.php:30
+msgid "The ten most sent, ranked from real orders: this week, this month, all time."
+msgstr ""
+
+#: inc/modules/majorelle/home.php:31
+msgid "Product scene"
+msgstr ""
+
+#: inc/modules/majorelle/home.php:31
+msgid "One bouquet in a scene of its own with its facts drawn around it."
+msgstr ""
+
+#: inc/modules/majorelle/home.php:32
+msgid "Shop by colour"
+msgstr ""
+
+#: inc/modules/majorelle/home.php:32
+msgid "One light per product in the colour read from its photo."
+msgstr ""
+
+#: inc/modules/majorelle/home.php:33
+msgid "All products"
+msgstr ""
+
+#: inc/modules/majorelle/home.php:33 inc/modules/majorelle/sections.php:47
+msgid "Every product with filters that work without reloading."
+msgstr ""
+
+#: inc/modules/majorelle/home.php:34
+msgid "Gift add-ons"
+msgstr ""
+
+#: inc/modules/majorelle/home.php:34 inc/modules/majorelle/sections.php:48
+msgid "Little extras on a curved shelf, with the free-gift meter."
+msgstr ""
+
+#: inc/modules/majorelle/home.php:35 inc/modules/majorelle/sections.php:49
+msgid "Occasions as tilted panels with their counts."
+msgstr ""
+
+#: inc/modules/majorelle/home.php:36
+msgid "This page’s own sections"
+msgstr ""
+
+#: inc/modules/majorelle/home.php:36
+msgid "The story, promises, questions and journal of your home page."
+msgstr ""
+
+#: inc/modules/majorelle/home.php:49
+msgid "Hand-tied every morning, {delivered by hand.}"
+msgstr ""
+
+#: inc/modules/majorelle/home.php:49
+msgid "%count% gifts, tied by hand. Turn one, read it stem by stem, and send it today."
+msgstr ""
+
+#: inc/modules/majorelle/home.php:50
+msgid "%cats% collections · %count% gifts"
+msgstr ""
+
+#: inc/modules/majorelle/home.php:50
+msgid "Every kind of gift, {one tap away.}"
+msgstr ""
+
+#: inc/modules/majorelle/home.php:51
+msgid "Offer of the week"
+msgstr ""
+
+#: inc/modules/majorelle/home.php:51
+msgid "Prices drop by themselves when the sale starts and go back when it ends."
+msgstr ""
+
+#: inc/modules/majorelle/home.php:52
+msgid "The whole shop, {on one stage.}"
+msgstr ""
+
+#: inc/modules/majorelle/home.php:52
+msgid "Every bouquet stands on a turning ring. Drag to spin it, tap one to bring it forward: its price and stems lift into view."
+msgstr ""
+
+#: inc/modules/majorelle/home.php:53
+msgid "Best sellers · 10 gifts"
+msgstr ""
+
+#: inc/modules/majorelle/home.php:53
+msgid "The ten most sent, {this week.}"
+msgstr ""
+
+#: inc/modules/majorelle/home.php:54
+msgid "Every detail, {measured.}"
+msgstr ""
+
+#: inc/modules/majorelle/home.php:54
+msgid "On the product page the bouquet sits in a scene of its own. Its facts orbit around it and draw themselves in as you scroll."
+msgstr ""
+
+#: inc/modules/majorelle/home.php:55
+msgid "Shop by colour, {lit from within.}"
+msgstr ""
+
+#: inc/modules/majorelle/home.php:55
+msgid "Each light is one bouquet, its colour read from its own photo. Move the lens: it magnifies and names the colour. Tap to see those bouquets."
+msgstr ""
+
+#: inc/modules/majorelle/home.php:56
+msgid "The full shop"
+msgstr ""
+
+#: inc/modules/majorelle/home.php:56
+msgid "All %count% gifts. {Every single one.}"
+msgstr ""
+
+#: inc/modules/majorelle/home.php:57
+msgid "Gift add-ons · %addons%"
+msgstr ""
+
+#: inc/modules/majorelle/home.php:57
+msgid "Make it {a little sweeter.}"
+msgstr ""
+
+#: inc/modules/majorelle/home.php:57
+msgid "Small extras that ride along with any bouquet, in the same delivery. One tap and they fly into the basket."
+msgstr ""
+
+#: inc/modules/majorelle/home.php:58
+msgid "Send it {for a reason.}"
+msgstr ""
+
+#: inc/modules/majorelle/stage.php:544
+msgid "Added by itself to any order over %s."
+msgstr ""
+
+#: inc/modules/majorelle/stage.php:544
+msgid "Added by itself to your order."
+msgstr ""
+
+#: inc/modules/majorelle/stage.php:709
+msgid "Roses"
+msgstr ""
+
+#: inc/modules/majorelle/stage.php:710
+msgid "Lilies"
+msgstr ""
+
+#: inc/modules/majorelle/stage.php:711
+msgid "Tulips"
+msgstr ""
+
+#: inc/modules/majorelle/stage.php:712
+msgid "Orchids"
+msgstr ""
+
+#: inc/modules/majorelle/stage.php:713
+msgid "Peonies"
+msgstr ""
+
+#: inc/modules/majorelle/stage.php:714
+msgid "Teddy"
+msgstr ""
+
+#: inc/modules/majorelle/stage.php:715
+msgid "Sweet"
+msgstr ""
+
+#: inc/modules/majorelle/stage.php:716
+msgid "Baskets"
+msgstr ""
+
+#: inc/modules/majorelle/stage.php:717
+msgid "Cake"
+msgstr ""
+
+#: inc/modules/majorelle/stage.php:718
+msgid "Plants"
+msgstr ""
+
+#: inc/modules/majorelle/stage.php:725
+msgid "Flowers"
+msgstr ""
+
+#: inc/modules/majorelle/stage.php:762
+msgid "%1$d stem · %2$s / stem"
+msgid_plural "%1$d stems · %2$s / stem"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/modules/majorelle/sections.php:20
+msgid "Majorelle hero"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:20
+msgid "Opening of a page: full photograph, split, stage or minimal."
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:21
+msgid "Majorelle text"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:21
+msgid "A long text with an optional table of contents."
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:22
+msgid "Majorelle story"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:22
+msgid "Text beside a framed photograph."
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:23
+msgid "Majorelle steps"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:23
+msgid "Numbered steps."
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:24
+msgid "Majorelle cards"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:24
+msgid "Photographs with a title and a line, linked."
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:25
+msgid "Majorelle products"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:25
+msgid "Products in a grid, a rail or an editorial layout."
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:26
+msgid "Majorelle categories"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:26
+msgid "Categories as stage tiles or a rail."
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:27
+msgid "Majorelle occasions"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:27
+msgid "A moving line of occasions with photographs."
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:28
+msgid "Majorelle quote"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:28
+msgid "A short quotation beside a photograph."
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:29
+msgid "Majorelle questions"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:29
+msgid "Questions and answers (FAQPage schema)."
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:30
+msgid "Majorelle table"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:31
+msgid "Majorelle gallery"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:31
+msgid "Photographs in a mosaic or a rail."
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:32
+msgid "Majorelle promises"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:32
+msgid "Short facts: delivery, card, freshness."
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:33
+msgid "Majorelle delivery areas"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:33
+msgid "Areas, prices and times from the delivery settings."
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:34
+msgid "Majorelle contact"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:34
+msgid "Channels, hours, map and the contact form."
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:35
+msgid "Majorelle journal"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:35
+msgid "The latest posts."
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:36
+msgid "Majorelle letter"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:37
+msgid "Majorelle call to action"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:37
+msgid "A band with a title, a line and buttons."
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:38
+msgid "Majorelle legal text"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:38
+msgid "A policy with its table of contents and date."
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:40
+msgid "Stage: hero"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:41
+msgid "Stage: categories"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:41
+msgid "Every kind of gift as a lit tile with its real count and lowest price."
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:42
+msgid "Stage: flash sale"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:42
+msgid "The running flash sale with its countdown; hidden when none runs."
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:43
+msgid "Stage: the ring"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:44
+msgid "Stage: best sellers"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:44
+msgid "The ten most sent, ranked from real orders."
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:45
+msgid "Stage: product scene"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:45
+msgid "One bouquet with its facts drawn around it."
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:46
+msgid "Stage: shop by colour"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:46
+msgid "One light per product in its real colour."
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:47
+msgid "Stage: all products"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:48
+msgid "Stage: gift add-ons"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:49
+msgid "Stage: occasions"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:60
+msgid "Bone paper"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:61
+msgid "Ivory"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:62
+msgid "Deep ink"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:63
+msgid "Majorelle blue"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:250
+msgid "Put one word in {braces} for italics."
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:275
+msgid "Full photograph"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:276
+msgid "Split"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:277
+msgid "Stage"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:283
+msgid "Slideshow photographs"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:319
+msgid "Ledger"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:320
+msgid "Sticky narrative"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:373
+msgid "Moving line"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:374 inc/modules/majorelle/sections.php:424
+msgid "List (photo follows the pointer)"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:375 inc/modules/majorelle/sections.php:422
+msgid "Arched tiles"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:406
+msgid "Editorial"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:407
+msgid "Index list (photo follows the pointer)"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:415
+msgid "Category slugs, separated by commas"
+msgstr ""
+
+#: inc/modules/majorelle/sections.php:497
+msgid "Default"
+msgstr ""
+
+#: inc/modules/majorelle/demo.php:56
+msgid "Majorelle demo — everything (every product, every page)"
+msgstr ""
+
+#: inc/modules/majorelle/demo.php:57
+msgid "Majorelle demo — pages, journal, menus and settings"
+msgstr ""
+
+#: inc/modules/majorelle/demo.php:58
+msgid "Majorelle demo — every product and photograph"
+msgstr ""
+
+#: inc/modules/majorelle/demo.php:155
+msgid "Cut-outs and colours"
+msgstr ""
+
+#: inc/modules/majorelle/demo.php:178
+msgid "Settings, delivery zones and the Majorelle template"
+msgstr ""
+
+#: inc/modules/majorelle/demo.php:398
+msgid "demo/majorelle/pages/%s.php has no English title: skipped."
+msgstr ""
+
+#: inc/modules/majorelle/assets.php:207
+msgid "Drag"
+msgstr ""
+
+#: inc/modules/majorelle/assets.php:212 inc/modules/majorelle/core.php:236
+msgid "%1$dh %2$dm"
+msgstr ""
+
+#: inc/modules/majorelle/assets.php:214 inc/modules/majorelle/core.php:238
+msgid "%dm"
+msgstr ""
+
+#: inc/modules/majorelle/assets.php:216
+msgid "Order now for a later day"
+msgstr ""
+
+#: inc/modules/majorelle/assets.php:217
+msgid "Drag to turn"
+msgstr ""
+
+#: inc/modules/majorelle/product.php:87
+msgid "Before %s"
+msgstr ""
+
+#: inc/modules/majorelle/product.php:93
+msgid "Any slot"
+msgstr ""
+
+#: inc/modules/majorelle/product.php:98
+msgid "+ hour"
+msgstr ""
+
+#: inc/modules/majorelle/product.php:115
+msgid "Hour"
+msgstr ""
+
+#: inc/modules/majorelle/product.php:115
+msgid "Any time"
+msgstr ""
+
+#: inc/modules/majorelle/shop.php:151
+msgid "Your words, written by hand in ink…"
+msgstr ""
+
+#: inc/modules/majorelle/shop.php:154
+msgid "Write the card now"
+msgstr ""
+
+#: inc/modules/majorelle/shop.php:154
+msgid "Free, written by hand"
+msgstr ""
+
+#: inc/modules/majorelle/shop.php:161
+msgid "You can change it, sign it or leave it anonymous at the checkout."
+msgstr ""
+
+#: inc/modules/majorelle/core.php:18 inc/modules/majorelle/admin.php:89
+msgid "Majorelle"
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:20
+msgid "— Choose a product —"
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:41
+msgid "Leave a field empty for the theme’s words. Put the second line in {braces}: it is set in the hairline weight. %count% is the number of products, %cats% of collections, %addons% of add-ons."
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:46
+msgid "Kicker"
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:66
+msgid "Majorelle home"
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:71
+msgid "Majorelle texts"
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:93
+msgid "The stage"
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:94
+msgid "A pearl-and-blush stage lit from above. Leave a colour empty for the approved one."
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:96
+msgid "Rose accent"
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:96
+msgid "Badges, the clock, active states, sales. Default #E3245C."
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:97
+msgid "Page background"
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:97
+msgid "Default #FBF7F3 (pearl)."
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:98
+msgid "Glow"
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:98
+msgid "Behind the hero and the scenes. Default #FFE3EA."
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:99
+msgid "The template’s fonts"
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:99
+msgid "Off: the device’s own fonts, nothing to download."
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:100
+msgid "Glass blur"
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:105
+msgid "Motion"
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:106
+msgid "Calm keeps reveals and hovers and drops parallax, flights and the liquid slides. Visitors who ask their device for less motion always get the still version."
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:109
+msgid "Calm"
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:116
+msgid "Home page products"
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:121
+msgid "Hero slides"
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:122
+msgid "Empty: your featured products (else the best sellers)."
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:123
+msgid "Add a slide"
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:125
+msgid "Product"
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:126
+msgid "Giant word (optional)"
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:129
+msgid "Product of the scene"
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:129
+msgid "Empty: the best seller of the week."
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:130
+msgid "Gift add-ons category"
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:150
+msgid "Majorelle home page"
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:151
+msgid "The home page of the Majorelle template, between the glass header and the footer. Drag to change the order (or use the arrows), switch off what you don’t want. The words of each section are in “Majorelle texts”."
+msgstr ""
+
+#: inc/modules/majorelle/admin.php:154
+msgid "Majorelle is not your template now (Design › Template): this order is kept for when it is."
+msgstr ""
+
+#: inc/modules/majorelle/forms.php:46 inc/modules/majorelle/forms.php:46
+msgid "On this page"
+msgstr ""
+
+#: inc/modules/majorelle/forms.php:81
+msgid "A message from %s"
+msgstr ""
+
+#: inc/modules/festive/settings.php:27
+msgid "Gold foil and bokeh"
+msgstr ""
+
+#: inc/modules/festive/settings.php:28
+msgid "Yaz drawn in light, saffron flecks"
+msgstr ""
+
+#: inc/modules/festive/settings.php:29
+msgid "Rose petals"
+msgstr ""
+
+#: inc/modules/festive/settings.php:30
+msgid "Mimosa and leaves"
+msgstr ""
+
+#: inc/modules/festive/settings.php:31
+msgid "Hanging light forms and crescent"
+msgstr ""
+
+#: inc/modules/festive/settings.php:32
+msgid "Golden light forms and sparkles"
+msgstr ""
+
+#: inc/modules/festive/settings.php:33
+msgid "Geometric lines of light, green and gold"
+msgstr ""
+
+#: inc/modules/festive/settings.php:34
+msgid "Soft glows and stars"
+msgstr ""
+
+#: inc/modules/festive/settings.php:35
+msgid "Blush petals and paper hearts"
+msgstr ""
+
+#: inc/modules/festive/settings.php:36
+msgid "Eucalyptus leaves"
+msgstr ""
+
+#: inc/modules/festive/settings.php:37
+msgid "Petals on spring gusts"
+msgstr ""
+
+#: inc/modules/festive/settings.php:38
+msgid "Red line of light and green star"
+msgstr ""
+
+#: inc/modules/festive/settings.php:39
+msgid "Snow"
+msgstr ""
+
+#: inc/modules/festive/settings.php:56
+msgid "New Year"
+msgstr ""
+
+#: inc/modules/festive/settings.php:57
+msgid "Gold-foil flecks that catch the light as they turn, soft bokeh, and fireworks in gold and rose that bloom every few seconds."
+msgstr ""
+
+#: inc/modules/festive/settings.php:70
+msgid "Yennayer, Amazigh New Year"
+msgstr ""
+
+#: inc/modules/festive/settings.php:71
+msgid "The yaz sign drawn as a single line of light under the header, a glowing rule and warm saffron flecks rising."
+msgstr ""
+
+#: inc/modules/festive/settings.php:84
+msgid "Valentine’s Day"
+msgstr ""
+
+#: inc/modules/festive/settings.php:85
+msgid "Garden-rose petals tumbling in three dimensions, stirred by the pointer."
+msgstr ""
+
+#: inc/modules/festive/settings.php:98
+msgid "International Women’s Day"
+msgstr ""
+
+#: inc/modules/festive/settings.php:99
+msgid "Mimosa pom-poms and small feathery leaves drifting down."
+msgstr ""
+
+#: inc/modules/festive/settings.php:112
+msgid "Ramadan"
+msgstr ""
+
+#: inc/modules/festive/settings.php:113
+msgid "Slim geometric light forms hanging from the header on spring physics, a crescent outlined in light and slowly twinkling stars. Very calm."
+msgstr ""
+
+#: inc/modules/festive/settings.php:126
+msgid "Eid al-Fitr"
+msgstr ""
+
+#: inc/modules/festive/settings.php:127
+msgid "Golden light forms (orbs and diamonds) swaying under the header, fine sparkles and an “Eid Mubarak” greeting."
+msgstr ""
+
+#: inc/modules/festive/settings.php:140
+msgid "Eid al-Adha"
+msgstr ""
+
+#: inc/modules/festive/settings.php:141
+msgid "Deep green and gold: geometric lines of light that draw themselves and fade, fine sparkles and a greeting."
+msgstr ""
+
+#: inc/modules/festive/settings.php:154
+msgid "Islamic New Year"
+msgstr ""
+
+#: inc/modules/festive/settings.php:155
+msgid "Soft glows rising, a thin crescent outlined in light and a few stars. Restrained."
+msgstr ""
+
+#: inc/modules/festive/settings.php:168
+msgid "Mawlid"
+msgstr ""
+
+#: inc/modules/festive/settings.php:169
+msgid "Soft glows and stars with a touch of green. Restrained."
+msgstr ""
+
+#: inc/modules/festive/settings.php:183
+msgid "Soft pink petals falling and light paper hearts floating up."
+msgstr ""
+
+#: inc/modules/festive/settings.php:196
+msgid "Father’s Day"
+msgstr ""
+
+#: inc/modules/festive/settings.php:197
+msgid "A few eucalyptus leaves gliding down like real leaves. Subtle."
+msgstr ""
+
+#: inc/modules/festive/settings.php:210
+msgid "Rose season"
+msgstr ""
+
+#: inc/modules/festive/settings.php:211
+msgid "Pale rose petals carried across the page by spring gusts."
+msgstr ""
+
+#: inc/modules/festive/settings.php:224
+msgid "Throne Day"
+msgstr ""
+
+#: inc/modules/festive/settings.php:225 inc/modules/festive/settings.php:239 inc/modules/festive/settings.php:253
+msgid "A fine red line of light along the header with the green star drawn in light, and a light sparkle."
+msgstr ""
+
+#: inc/modules/festive/settings.php:238
+msgid "Green March"
+msgstr ""
+
+#: inc/modules/festive/settings.php:252
+msgid "Independence Day"
+msgstr ""
+
+#: inc/modules/festive/settings.php:266
+msgid "Christmas and winter"
+msgstr ""
+
+#: inc/modules/festive/settings.php:267
+msgid "Snow in three depths with bokeh, wind that follows the pointer, and snow settling along the header."
+msgstr ""
+
+#: inc/modules/festive/settings.php:342
+msgid "Last Sunday of May (Morocco, France)"
+msgstr ""
+
+#: inc/modules/festive/settings.php:343
+msgid "Second Sunday of May (US, Canada, Belgium…)"
+msgstr ""
+
+#: inc/modules/festive/settings.php:344
+msgid "21 March (Egypt and most Arab countries)"
+msgstr ""
+
+#: inc/modules/festive/settings.php:345 inc/modules/festive/settings.php:358
+msgid "A date I choose"
+msgstr ""
+
+#: inc/modules/festive/settings.php:356
+msgid "Third Sunday of June (Morocco, France, US…)"
+msgstr ""
+
+#: inc/modules/festive/settings.php:357
+msgid "21 June (Egypt, Lebanon, Jordan…)"
+msgstr ""
+
+#: inc/modules/festive/settings.php:370
+msgid "Medium"
+msgstr ""
+
+#: inc/modules/festive/settings.php:371
+msgid "Rich"
+msgstr ""
+
+#: inc/modules/festive/settings.php:382
+msgid "Whole site"
+msgstr ""
+
+#: inc/modules/festive/settings.php:383
+msgid "Home page only"
+msgstr ""
+
+#: inc/modules/festive/settings.php:384
+msgid "Home page hero only"
+msgstr ""
+
+#: inc/modules/festive/settings.php:429 inc/modules/festive/settings.php:498
+msgid "Custom occasion"
+msgstr ""
+
+#: inc/modules/festive/calendar.php:27
+msgid "1 Muharram (Islamic New Year)"
+msgstr ""
+
+#: inc/modules/festive/calendar.php:28
+msgid "12 Rabi’ al-Awwal (Mawlid)"
+msgstr ""
+
+#: inc/modules/festive/calendar.php:29
+msgid "1 Ramadan"
+msgstr ""
+
+#: inc/modules/festive/calendar.php:30
+msgid "1 Shawwal (Eid al-Fitr)"
+msgstr ""
+
+#: inc/modules/festive/calendar.php:31
+msgid "10 Dhu al-Hijjah (Eid al-Adha)"
+msgstr ""
+
+#: inc/modules/festive/render.php:181
+msgid "Pause animation"
+msgstr ""
+
+#: inc/modules/festive/render.php:182
+msgid "Play animation"
+msgstr ""
+
+#: inc/modules/festive/render.php:184
+msgid "Decoration for %s"
+msgstr ""
+
+#: inc/modules/festive/render.php:304
+msgid "Occasion preview: %s"
+msgstr ""
+
+#: inc/modules/festive/render.php:306
+msgid "Only you see this preview. Click to leave it."
+msgstr ""
+
+#: inc/modules/festive/admin.php:39
+msgid "Show on the site"
+msgstr ""
+
+#: inc/modules/festive/admin.php:40
+msgid "Plays on its dates, inside the run window below."
+msgstr ""
+
+#: inc/modules/festive/admin.php:43
+msgid "Month and day, as MM-DD (for example 05-31)."
+msgstr ""
+
+#: inc/modules/festive/admin.php:52
+msgid "Every year on this day."
+msgstr ""
+
+#: inc/modules/festive/admin.php:61
+msgid "Yennayer is kept on 13 or 14 January depending on the region. Morocco’s public holiday is 14 January."
+msgstr ""
+
+#: inc/modules/festive/admin.php:63
+msgid "13 January"
+msgstr ""
+
+#: inc/modules/festive/admin.php:64
+msgid "14 January"
+msgstr ""
+
+#: inc/modules/festive/admin.php:74
+msgid "The day differs from country to country: check your country’s date."
+msgstr ""
+
+#: inc/modules/festive/admin.php:81
+msgid "Your date"
+msgstr ""
+
+#: inc/modules/festive/admin.php:82
+msgid "Used when the date is “A date I choose”."
+msgstr ""
+
+#: inc/modules/festive/admin.php:109
+msgid "Exact dates"
+msgstr ""
+
+#: inc/modules/festive/admin.php:111
+msgid "Type the dates once they are announced. In a year where you set dates, they replace the calculated ones."
+msgstr ""
+
+#: inc/modules/festive/admin.php:112
+msgid "Set the dates yourself for a given year. In a year where you set dates, they replace the ones above."
+msgstr ""
+
+#: inc/modules/festive/admin.php:113
+msgid "Add dates"
+msgstr ""
+
+#: inc/modules/festive/admin.php:131
+msgid "Start early"
+msgstr ""
+
+#: inc/modules/festive/admin.php:132
+msgid "Days before the occasion."
+msgstr ""
+
+#: inc/modules/festive/admin.php:141
+msgid "Keep after"
+msgstr ""
+
+#: inc/modules/festive/admin.php:142
+msgid "Days after the occasion."
+msgstr ""
+
+#: inc/modules/festive/admin.php:151 inc/modules/festive/admin.php:290
+msgid "Intensity"
+msgstr ""
+
+#: inc/modules/festive/admin.php:157
+msgid "Where it shows"
+msgstr ""
+
+#: inc/modules/festive/admin.php:158
+msgid "Never on the basket and checkout."
+msgstr ""
+
+#: inc/modules/festive/admin.php:164
+msgid "On phones"
+msgstr ""
+
+#: inc/modules/festive/admin.php:165
+msgid "Phones get fewer pieces either way."
+msgstr ""
+
+#: inc/modules/festive/admin.php:170 inc/modules/festive/admin.php:302
+msgid "Greeting"
+msgstr ""
+
+#: inc/modules/festive/admin.php:171
+msgid "A short greeting under the header, once per visit."
+msgstr ""
+
+#: inc/modules/festive/admin.php:176
+msgid "Greeting text"
+msgstr ""
+
+#: inc/modules/festive/admin.php:177
+msgid "One per language."
+msgstr ""
+
+#: inc/modules/festive/admin.php:182
+msgid "Accent colour"
+msgstr ""
+
+#: inc/modules/festive/admin.php:183
+msgid "The main colour of the effect. Petals and leaves are tinted towards it when you change it."
+msgstr ""
+
+#: inc/modules/festive/admin.php:188
+msgid "Always on now (test)"
+msgstr ""
+
+#: inc/modules/festive/admin.php:189
+msgid "Plays today whatever the date, for every visitor. Turn it off when you have finished; to look privately, use “Preview on the site”."
+msgstr ""
+
+#: inc/modules/festive/admin.php:233
+msgid "Seasonal decorations that switch themselves on for each occasion: petals, light, snow and a short greeting. Quiet by design, never on the basket or checkout, and visitors can pause them."
+msgstr ""
+
+#: inc/modules/festive/admin.php:242
+msgid "Your occasions"
+msgstr ""
+
+#: inc/modules/festive/admin.php:244
+msgid "Saved occasions appear on the Occasions tab with a live preview."
+msgstr ""
+
+#: inc/modules/festive/admin.php:247
+msgid "Your own occasions"
+msgstr ""
+
+#: inc/modules/festive/admin.php:248
+msgid "A shop anniversary, a local festival, a sale weekend… Pick dates, an effect and colours. A yearly occasion comes back on the same dates every year."
+msgstr ""
+
+#: inc/modules/festive/admin.php:254
+msgid "Add an occasion"
+msgstr ""
+
+#: inc/modules/festive/admin.php:279
+msgid "Every year"
+msgstr ""
+
+#: inc/modules/festive/admin.php:284
+msgid "Effect"
+msgstr ""
+
+#: inc/modules/festive/admin.php:297
+msgid "Colour (#hex)"
+msgstr ""
+
+#: inc/modules/festive/admin.php:316
+msgid "Decorations"
+msgstr ""
+
+#: inc/modules/festive/admin.php:321
+msgid "Occasion decorations"
+msgstr ""
+
+#: inc/modules/festive/admin.php:322
+msgid "Off stops every occasion at once (previews still work)."
+msgstr ""
+
+#: inc/modules/festive/admin.php:327
+msgid "Stop after"
+msgstr ""
+
+#: inc/modules/festive/admin.php:328
+msgid "Away from the home page the animation settles after this long; the decoration stays. 0 keeps it moving."
+msgstr ""
+
+#: inc/modules/festive/admin.php:329
+msgid "seconds"
+msgstr ""
+
+#: inc/modules/festive/admin.php:337
+msgid "Lighter on product pages"
+msgstr ""
+
+#: inc/modules/festive/admin.php:338
+msgid "Fewer pieces, so the bouquet stays the star."
+msgstr ""
+
+#: inc/modules/festive/admin.php:343
+msgid "“Pause animation” button"
+msgstr ""
+
+#: inc/modules/festive/admin.php:344
+msgid "A small button in the corner; the choice is remembered on that device. Recommended for accessibility (WCAG 2.2.2)."
+msgstr ""
+
+#: inc/modules/festive/admin.php:349
+msgid "Keep the middle clear"
+msgstr ""
+
+#: inc/modules/festive/admin.php:350
+msgid "Fades pieces where the main text usually sits."
+msgstr ""
+
+#: inc/modules/festive/admin.php:355
+msgid "Islamic calendar"
+msgstr ""
+
+#: inc/modules/festive/admin.php:356
+msgid "Ramadan, the Eids, the Islamic New Year and the Mawlid follow the Umm al-Qura calendar. Morocco starts each month after its own moon sighting, usually one day later."
+msgstr ""
+
+#: inc/modules/festive/admin.php:361
+msgid "Day offset"
+msgstr ""
+
+#: inc/modules/festive/admin.php:362
+msgid "+1 matches Morocco most years. Use 0 for Saudi Arabia and the Gulf."
+msgstr ""
+
+#: inc/modules/festive/admin.php:373
+msgid "Announced dates"
+msgstr ""
+
+#: inc/modules/festive/admin.php:374
+msgid "When the date is announced, type it here: it wins over the calculation for that year."
+msgstr ""
+
+#: inc/modules/festive/admin.php:379
+msgid "Hijri year"
+msgstr ""
+
+#: inc/modules/festive/admin.php:399
+msgid "Coming dates"
+msgstr ""
+
+#: inc/modules/festive/admin.php:400
+msgid "With the offset and announced dates above, as saved."
+msgstr ""
+
+#: inc/modules/festive/admin.php:442
+msgid "No date in the coming year"
+msgstr ""
+
+#: inc/modules/festive/admin.php:444
+msgid "Test: always on"
+msgstr ""
+
+#: inc/modules/festive/admin.php:450
+msgid "All occasions are off"
+msgstr ""
+
+#: inc/modules/festive/admin.php:453
+msgid "Showing now"
+msgstr ""
+
+#: inc/modules/festive/admin.php:456
+msgid "Not scheduled"
+msgstr ""
+
+#: inc/modules/festive/admin.php:494
+msgid "Showing now: %s"
+msgstr ""
+
+#: inc/modules/festive/admin.php:499
+msgid "Nothing is showing today"
+msgstr ""
+
+#: inc/modules/festive/admin.php:500
+msgid "Each occasion below switches itself on for its dates."
+msgstr ""
+
+#: inc/modules/festive/admin.php:504
+msgid "See it on the site"
+msgstr ""
+
+#: inc/modules/festive/admin.php:536
+msgid "Look, greeting and run window"
+msgstr ""
+
+#: inc/modules/festive/admin.php:544 inc/modules/festive/admin.php:566
+msgid "Preview on the site"
+msgstr ""
+
+#: inc/modules/festive/admin.php:545
+msgid "Replay"
+msgstr ""
+
+#: inc/modules/festive/admin.php:573
+msgid "Previews follow your changes before you save. Saved changes apply to the whole site."
+msgstr ""
+
+#: inc/modules/layout/admin.php:30 inc/modules/layout/admin.php:34 inc/modules/layout/admin.php:40
+msgid "Template"
+msgstr ""
+
+#: inc/modules/layout/admin.php:35
+msgid "Atelier: warm paper, garden rose and arched frames. Majorelle: a maison de fleurs in Marrakech, bone paper and deep ink with Majorelle blue, editorial layouts and the complete demo (every product and page). Your products, pages and settings stay the same when you switch."
+msgstr ""
+
+#: inc/core/image-tools.php:354
+msgid "Reds"
+msgstr ""
+
+#: inc/core/image-tools.php:355
+msgid "Pinks"
+msgstr ""
+
+#: inc/core/image-tools.php:356
+msgid "Oranges"
+msgstr ""
+
+#: inc/core/image-tools.php:357
+msgid "Yellows"
+msgstr ""
+
+#: inc/core/image-tools.php:358
+msgid "Greens"
+msgstr ""
+
+#: inc/core/image-tools.php:359
+msgid "Blues"
+msgstr ""
+
+#: inc/core/image-tools.php:360
+msgid "Purples"
+msgstr ""
+
+#: inc/core/image-tools.php:361
+msgid "Whites"
+msgstr ""
+
+#: inc/core/image-tools.php:362
+msgid "Neutrals"
+msgstr ""
+
+#: inc/core/image-tools.php:1117 inc/core/image-tools.php:1121 inc/core/image-tools.php:1271
+msgid "Cut-out"
+msgstr ""
+
+#: inc/core/image-tools.php:1146
+msgid "Own"
+msgstr ""
+
+#: inc/core/image-tools.php:1149
+msgid "Photo kept: the ground is not plain white"
+msgstr ""
+
+#: inc/core/image-tools.php:1150
+msgid "Photo kept: the subject fills too much or too little"
+msgstr ""
+
+#: inc/core/image-tools.php:1152
+msgid "Photo kept"
+msgstr ""
+
+#: inc/core/image-tools.php:1161
+msgid "Regenerate"
+msgstr ""
+
+#: inc/core/image-tools.php:1197
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: inc/core/image-tools.php:1212
+msgid "Rebuild cut-outs and colours"
+msgstr ""
+
+#: inc/core/image-tools.php:1257
+msgid "Cut-outs rebuilt: %1$d of %2$d products have one; the others keep their framed photo."
+msgstr ""
+
+#: inc/core/image-tools.php:1299
+msgid "No cut-out: this photograph is shown in a rounded frame."
+msgstr ""
+
+#: inc/core/image-tools.php:1301
+msgid "Upload your own (PNG or WebP with a transparent ground)"
+msgstr ""
+
+#: inc/core/image-tools.php:1303
+msgid "Remove my own cut-out"
+msgstr ""
+
+#: inc/modules/layout/admin.php:35
+msgid "Atelier: warm paper, garden rose and arched frames. Majorelle: a light stage where every product stands as a cut-out, with glass, giant type and motion. Herbier: a sunlit greenhouse whose sky follows the hour, with every product in one colour bloom. Your products, pages and settings stay the same when you switch."
+msgstr ""
+

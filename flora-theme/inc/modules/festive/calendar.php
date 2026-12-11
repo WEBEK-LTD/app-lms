@@ -173,7 +173,11 @@ function yf_festive_occurrences( array $o, $gy ) {
 	for ( $y = $gy - 1; $y <= $gy + 1; $y++ ) {
 		switch ( $type ) {
 			case 'fixed':
-				$push( $y . '-' . $date['md'], $y . '-' . $date['md'] );
+				$md = isset( $o['id'] ) ? yf_festive_md( 'festive.' . $o['id'] . '.md', (string) $date['md'] ) : (string) $date['md'];
+				if ( '02-29' === $md && ! checkdate( 2, 29, $y ) ) {
+					$md = '02-28';
+				}
+				$push( $y . '-' . $md, $y . '-' . $md );
 				break;
 			case 'yennayer':
 				$d = '13' === (string) yf_opt( 'festive.yennayer.day', '14' ) ? '01-13' : '01-14';
@@ -221,6 +225,7 @@ function yf_festive_occurrences( array $o, $gy ) {
 			$push( $start, $end );
 		}
 	}
+	$out = yf_festive_exact_dates( $o, $out );
 	usort(
 		$out,
 		static function ( $a, $b ) {
@@ -228,6 +233,50 @@ function yf_festive_occurrences( array $o, $gy ) {
 		}
 	);
 	return $out;
+}
+
+/**
+ * The owner's exact dates for an occasion (festive.<id>.dates): in each year
+ * where the owner set dates, they replace the calculated occurrences that
+ * start in that year.
+ *
+ * @param array $o   Occasion.
+ * @param array $out Calculated occurrences.
+ * @return array
+ */
+function yf_festive_exact_dates( array $o, array $out ) {
+	if ( empty( $o['id'] ) ) {
+		return $out;
+	}
+	$set = array();
+	foreach ( (array) yf_opt( 'festive.' . $o['id'] . '.dates', array() ) as $row ) {
+		$from = is_array( $row ) ? (string) ( $row['from'] ?? '' ) : '';
+		$to   = is_array( $row ) ? (string) ( $row['to'] ?? '' ) : '';
+		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $from ) ) {
+			continue;
+		}
+		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $to ) || $to < $from ) {
+			$to = $from;
+		}
+		$set[] = array(
+			'start' => $from,
+			'end'   => $to,
+		);
+	}
+	if ( ! $set ) {
+		return $out;
+	}
+	$years = array();
+	foreach ( $set as $r ) {
+		$years[ substr( $r['start'], 0, 4 ) ] = true;
+	}
+	$keep = array();
+	foreach ( $out as $r ) {
+		if ( empty( $years[ substr( $r['start'], 0, 4 ) ] ) ) {
+			$keep[] = $r;
+		}
+	}
+	return array_merge( $keep, $set );
 }
 
 /**

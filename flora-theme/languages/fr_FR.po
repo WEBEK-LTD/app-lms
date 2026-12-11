@@ -6011,8 +6011,22 @@ msgstr "Veuillez confirmer votre inscription à %s"
 
 #. translators: 1: shop name, 2: confirmation link.
 #: inc/modules/layout/newsletter.php:272
-msgid "Hello,\n\nPlease confirm that you would like to receive emails from %1$s by opening this link:\n\n%2$s\n\nIf you did not ask for this, you can ignore this email."
-msgstr "Bonjour,\n\nVeuillez confirmer que vous souhaitez recevoir des e-mails de %1$s en ouvrant ce lien :\n\n%2$s\n\nSi vous n’êtes pas à l’origine de cette demande, vous pouvez ignorer cet e-mail."
+msgid ""
+"Hello,\n"
+"\n"
+"Please confirm that you would like to receive emails from %1$s by opening this link:\n"
+"\n"
+"%2$s\n"
+"\n"
+"If you did not ask for this, you can ignore this email."
+msgstr ""
+"Bonjour,\n"
+"\n"
+"Veuillez confirmer que vous souhaitez recevoir des e-mails de %1$s en ouvrant ce lien :\n"
+"\n"
+"%2$s\n"
+"\n"
+"Si vous n’êtes pas à l’origine de cette demande, vous pouvez ignorer cet e-mail."
 
 #: inc/modules/layout/newsletter.php:287
 msgid "Newsletter: confirm your address"
@@ -12214,3 +12228,564 @@ msgstr "%1$d h %2$d min"
 
 msgid "%dm"
 msgstr "%d min"
+
+#: inc/modules/festive/settings.php:27
+msgid "Gold foil and bokeh"
+msgstr "Feuille d’or et bokeh"
+
+#: inc/modules/festive/settings.php:28
+msgid "Yaz drawn in light, saffron flecks"
+msgstr "Yaz dessiné en lumière, éclats de safran"
+
+#: inc/modules/festive/settings.php:29
+msgid "Rose petals"
+msgstr "Pétales de rose"
+
+#: inc/modules/festive/settings.php:30
+msgid "Mimosa and leaves"
+msgstr "Mimosa et feuilles"
+
+#: inc/modules/festive/settings.php:31
+msgid "Hanging light forms and crescent"
+msgstr "Formes de lumière suspendues et croissant"
+
+#: inc/modules/festive/settings.php:32
+msgid "Golden light forms and sparkles"
+msgstr "Formes de lumière dorées et paillettes"
+
+#: inc/modules/festive/settings.php:33
+msgid "Geometric lines of light, green and gold"
+msgstr "Lignes de lumière géométriques, vert et or"
+
+#: inc/modules/festive/settings.php:34
+msgid "Soft glows and stars"
+msgstr "Lueurs douces et étoiles"
+
+#: inc/modules/festive/settings.php:35
+msgid "Blush petals and paper hearts"
+msgstr "Pétales rosés et cœurs de papier"
+
+#: inc/modules/festive/settings.php:36
+msgid "Eucalyptus leaves"
+msgstr "Feuilles d’eucalyptus"
+
+#: inc/modules/festive/settings.php:37
+msgid "Petals on spring gusts"
+msgstr "Pétales portés par le vent de printemps"
+
+#: inc/modules/festive/settings.php:38
+msgid "Red line of light and green star"
+msgstr "Ligne de lumière rouge et étoile verte"
+
+#: inc/modules/festive/settings.php:39
+msgid "Snow"
+msgstr "Neige"
+
+#: inc/modules/festive/settings.php:56
+msgid "New Year"
+msgstr "Nouvel An"
+
+#: inc/modules/festive/settings.php:57
+msgid "Gold-foil flecks that catch the light as they turn, soft bokeh, and fireworks in gold and rose that bloom every few seconds."
+msgstr "Des éclats de feuille d’or qui accrochent la lumière en tournant, un bokeh doux et des feux d’artifice or et rose qui éclosent toutes les quelques secondes."
+
+#: inc/modules/festive/settings.php:70
+msgid "Yennayer, Amazigh New Year"
+msgstr "Yennayer, Nouvel An amazigh"
+
+#: inc/modules/festive/settings.php:71
+msgid "The yaz sign drawn as a single line of light under the header, a glowing rule and warm saffron flecks rising."
+msgstr "Le signe yaz dessiné d’un seul trait de lumière sous l’en-tête, un filet lumineux et de chauds éclats de safran qui s’élèvent."
+
+#: inc/modules/festive/settings.php:84
+msgid "Valentine’s Day"
+msgstr "Saint-Valentin"
+
+#: inc/modules/festive/settings.php:85
+msgid "Garden-rose petals tumbling in three dimensions, stirred by the pointer."
+msgstr "Des pétales de rose de jardin qui tombent en trois dimensions, remués par le pointeur."
+
+#: inc/modules/festive/settings.php:98
+msgid "International Women’s Day"
+msgstr "Journée internationale des femmes"
+
+#: inc/modules/festive/settings.php:99
+msgid "Mimosa pom-poms and small feathery leaves drifting down."
+msgstr "Des pompons de mimosa et de petites feuilles légères qui descendent."
+
+#: inc/modules/festive/settings.php:112
+msgid "Ramadan"
+msgstr "Ramadan"
+
+#: inc/modules/festive/settings.php:113
+msgid "Slim geometric light forms hanging from the header on spring physics, a crescent outlined in light and slowly twinkling stars. Very calm."
+msgstr "De fines formes de lumière géométriques suspendues à l’en-tête, qui oscillent comme sur un ressort, un croissant tracé en lumière et des étoiles qui scintillent lentement. Très calme."
+
+#: inc/modules/festive/settings.php:126
+msgid "Eid al-Fitr"
+msgstr "Aïd al-Fitr"
+
+#: inc/modules/festive/settings.php:127
+msgid "Golden light forms (orbs and diamonds) swaying under the header, fine sparkles and an “Eid Mubarak” greeting."
+msgstr "Des formes de lumière dorées (sphères et losanges) qui se balancent sous l’en-tête, de fines paillettes et un message « Aïd Moubarak »."
+
+#: inc/modules/festive/settings.php:140
+msgid "Eid al-Adha"
+msgstr "Aïd al-Adha"
+
+#: inc/modules/festive/settings.php:141
+msgid "Deep green and gold: geometric lines of light that draw themselves and fade, fine sparkles and a greeting."
+msgstr "Vert profond et or : des lignes de lumière géométriques qui se dessinent puis s’effacent, de fines paillettes et un message."
+
+#: inc/modules/festive/settings.php:154
+msgid "Islamic New Year"
+msgstr "Nouvel An de l’Hégire"
+
+#: inc/modules/festive/settings.php:155
+msgid "Soft glows rising, a thin crescent outlined in light and a few stars. Restrained."
+msgstr "Des lueurs douces qui montent, un fin croissant tracé en lumière et quelques étoiles. Sobre."
+
+#: inc/modules/festive/settings.php:168
+msgid "Mawlid"
+msgstr "Mawlid"
+
+#: inc/modules/festive/settings.php:169
+msgid "Soft glows and stars with a touch of green. Restrained."
+msgstr "Des lueurs douces et des étoiles, avec une touche de vert. Sobre."
+
+#: inc/modules/festive/settings.php:183
+msgid "Soft pink petals falling and light paper hearts floating up."
+msgstr "Des pétales rose tendre qui tombent et de légers cœurs de papier qui s’envolent."
+
+#: inc/modules/festive/settings.php:196
+msgid "Father’s Day"
+msgstr "Fête des pères"
+
+#: inc/modules/festive/settings.php:197
+msgid "A few eucalyptus leaves gliding down like real leaves. Subtle."
+msgstr "Quelques feuilles d’eucalyptus qui planent comme de vraies feuilles. Discret."
+
+#: inc/modules/festive/settings.php:210
+msgid "Rose season"
+msgstr "Saison des roses"
+
+#: inc/modules/festive/settings.php:211
+msgid "Pale rose petals carried across the page by spring gusts."
+msgstr "Des pétales de rose pâle portés à travers la page par le vent de printemps."
+
+#: inc/modules/festive/settings.php:224
+msgid "Throne Day"
+msgstr "Fête du Trône"
+
+#: inc/modules/festive/settings.php:225 inc/modules/festive/settings.php:239 inc/modules/festive/settings.php:253
+msgid "A fine red line of light along the header with the green star drawn in light, and a light sparkle."
+msgstr "Une fine ligne de lumière rouge le long de l’en-tête, l’étoile verte dessinée en lumière et un léger scintillement."
+
+#: inc/modules/festive/settings.php:238
+msgid "Green March"
+msgstr "Marche verte"
+
+#: inc/modules/festive/settings.php:252
+msgid "Independence Day"
+msgstr "Fête de l’Indépendance"
+
+#: inc/modules/festive/settings.php:266
+msgid "Christmas and winter"
+msgstr "Noël et hiver"
+
+#: inc/modules/festive/settings.php:267
+msgid "Snow in three depths with bokeh, wind that follows the pointer, and snow settling along the header."
+msgstr "De la neige sur trois profondeurs avec du bokeh, un vent qui suit le pointeur et de la neige qui se pose le long de l’en-tête."
+
+#: inc/modules/festive/settings.php:342
+msgid "Last Sunday of May (Morocco, France)"
+msgstr "Dernier dimanche de mai (Maroc, France)"
+
+#: inc/modules/festive/settings.php:343
+msgid "Second Sunday of May (US, Canada, Belgium…)"
+msgstr "Deuxième dimanche de mai (États-Unis, Canada, Belgique…)"
+
+#: inc/modules/festive/settings.php:344
+msgid "21 March (Egypt and most Arab countries)"
+msgstr "21 mars (Égypte et la plupart des pays arabes)"
+
+#: inc/modules/festive/settings.php:345 inc/modules/festive/settings.php:358
+msgid "A date I choose"
+msgstr "Une date que je choisis"
+
+#: inc/modules/festive/settings.php:356
+msgid "Third Sunday of June (Morocco, France, US…)"
+msgstr "Troisième dimanche de juin (Maroc, France, États-Unis…)"
+
+#: inc/modules/festive/settings.php:357
+msgid "21 June (Egypt, Lebanon, Jordan…)"
+msgstr "21 juin (Égypte, Liban, Jordanie…)"
+
+#: inc/modules/festive/settings.php:370
+msgid "Medium"
+msgstr "Moyen"
+
+#: inc/modules/festive/settings.php:371
+msgid "Rich"
+msgstr "Riche"
+
+#: inc/modules/festive/settings.php:382
+msgid "Whole site"
+msgstr "Tout le site"
+
+#: inc/modules/festive/settings.php:383
+msgid "Home page only"
+msgstr "Page d’accueil seulement"
+
+#: inc/modules/festive/settings.php:384
+msgid "Home page hero only"
+msgstr "Haut de la page d’accueil seulement"
+
+#: inc/modules/festive/settings.php:429 inc/modules/festive/settings.php:498
+msgid "Custom occasion"
+msgstr "Occasion personnalisée"
+
+#: inc/modules/festive/calendar.php:27
+msgid "1 Muharram (Islamic New Year)"
+msgstr "1 Mouharram (Nouvel An de l’Hégire)"
+
+#: inc/modules/festive/calendar.php:28
+msgid "12 Rabi’ al-Awwal (Mawlid)"
+msgstr "12 Rabi’ al-Awwal (Mawlid)"
+
+#: inc/modules/festive/calendar.php:29
+msgid "1 Ramadan"
+msgstr "1 Ramadan"
+
+#: inc/modules/festive/calendar.php:30
+msgid "1 Shawwal (Eid al-Fitr)"
+msgstr "1 Chawwal (Aïd al-Fitr)"
+
+#: inc/modules/festive/calendar.php:31
+msgid "10 Dhu al-Hijjah (Eid al-Adha)"
+msgstr "10 Dhou al-Hijja (Aïd al-Adha)"
+
+#: inc/modules/festive/render.php:181
+msgid "Pause animation"
+msgstr "Mettre l’animation en pause"
+
+#: inc/modules/festive/render.php:182
+msgid "Play animation"
+msgstr "Lancer l’animation"
+
+#: inc/modules/festive/render.php:184
+msgid "Decoration for %s"
+msgstr "Décoration pour %s"
+
+#: inc/modules/festive/render.php:304
+msgid "Occasion preview: %s"
+msgstr "Aperçu de l’occasion : %s"
+
+#: inc/modules/festive/render.php:306
+msgid "Only you see this preview. Click to leave it."
+msgstr "Vous seul voyez cet aperçu. Cliquez pour le quitter."
+
+#: inc/modules/festive/admin.php:39
+msgid "Show on the site"
+msgstr "Afficher sur le site"
+
+#: inc/modules/festive/admin.php:40
+msgid "Plays on its dates, inside the run window below."
+msgstr "Se lance à ses dates, dans la période définie plus bas."
+
+#: inc/modules/festive/admin.php:43
+msgid "Month and day, as MM-DD (for example 05-31)."
+msgstr "Mois et jour, au format MM-JJ (par exemple 05-31)."
+
+#: inc/modules/festive/admin.php:52
+msgid "Every year on this day."
+msgstr "Chaque année à cette date."
+
+#: inc/modules/festive/admin.php:61
+msgid "Yennayer is kept on 13 or 14 January depending on the region. Morocco’s public holiday is 14 January."
+msgstr "Yennayer est célébré le 13 ou le 14 janvier selon les régions. Au Maroc, le jour férié est le 14 janvier."
+
+#: inc/modules/festive/admin.php:63
+msgid "13 January"
+msgstr "13 janvier"
+
+#: inc/modules/festive/admin.php:64
+msgid "14 January"
+msgstr "14 janvier"
+
+#: inc/modules/festive/admin.php:74
+msgid "The day differs from country to country: check your country’s date."
+msgstr "Le jour change d’un pays à l’autre : vérifiez la date de votre pays."
+
+#: inc/modules/festive/admin.php:81
+msgid "Your date"
+msgstr "Votre date"
+
+#: inc/modules/festive/admin.php:82
+msgid "Used when the date is “A date I choose”."
+msgstr "Utilisée quand la date est « Une date que je choisis »."
+
+#: inc/modules/festive/admin.php:109
+msgid "Exact dates"
+msgstr "Dates exactes"
+
+#: inc/modules/festive/admin.php:111
+msgid "Type the dates once they are announced. In a year where you set dates, they replace the calculated ones."
+msgstr "Saisissez les dates dès qu’elles sont annoncées. Pour une année où vous fixez des dates, elles remplacent celles calculées."
+
+#: inc/modules/festive/admin.php:112
+msgid "Set the dates yourself for a given year. In a year where you set dates, they replace the ones above."
+msgstr "Fixez vous-même les dates d’une année. Pour une année où vous fixez des dates, elles remplacent celles du dessus."
+
+#: inc/modules/festive/admin.php:113
+msgid "Add dates"
+msgstr "Ajouter des dates"
+
+#: inc/modules/festive/admin.php:131
+msgid "Start early"
+msgstr "Commencer avant"
+
+#: inc/modules/festive/admin.php:132
+msgid "Days before the occasion."
+msgstr "Jours avant l’occasion."
+
+#: inc/modules/festive/admin.php:141
+msgid "Keep after"
+msgstr "Garder après"
+
+#: inc/modules/festive/admin.php:142
+msgid "Days after the occasion."
+msgstr "Jours après l’occasion."
+
+#: inc/modules/festive/admin.php:151 inc/modules/festive/admin.php:290
+msgid "Intensity"
+msgstr "Intensité"
+
+#: inc/modules/festive/admin.php:157
+msgid "Where it shows"
+msgstr "Où elle s’affiche"
+
+#: inc/modules/festive/admin.php:158
+msgid "Never on the basket and checkout."
+msgstr "Jamais sur le panier ni la commande."
+
+#: inc/modules/festive/admin.php:164
+msgid "On phones"
+msgstr "Sur mobile"
+
+#: inc/modules/festive/admin.php:165
+msgid "Phones get fewer pieces either way."
+msgstr "Les mobiles reçoivent de toute façon moins d’éléments."
+
+#: inc/modules/festive/admin.php:170 inc/modules/festive/admin.php:302
+msgid "Greeting"
+msgstr "Message"
+
+#: inc/modules/festive/admin.php:171
+msgid "A short greeting under the header, once per visit."
+msgstr "Un court message sous l’en-tête, une fois par visite."
+
+#: inc/modules/festive/admin.php:176
+msgid "Greeting text"
+msgstr "Texte du message"
+
+#: inc/modules/festive/admin.php:177
+msgid "One per language."
+msgstr "Un par langue."
+
+#: inc/modules/festive/admin.php:182
+msgid "Accent colour"
+msgstr "Couleur d’accent"
+
+#: inc/modules/festive/admin.php:183
+msgid "The main colour of the effect. Petals and leaves are tinted towards it when you change it."
+msgstr "La couleur principale de l’effet. Les pétales et les feuilles prennent sa teinte quand vous la changez."
+
+#: inc/modules/festive/admin.php:188
+msgid "Always on now (test)"
+msgstr "Toujours actif maintenant (test)"
+
+#: inc/modules/festive/admin.php:189
+msgid "Plays today whatever the date, for every visitor. Turn it off when you have finished; to look privately, use “Preview on the site”."
+msgstr "Se lance aujourd’hui quelle que soit la date, pour tous les visiteurs. Désactivez-le quand vous avez fini ; pour regarder en privé, utilisez « Aperçu sur le site »."
+
+#: inc/modules/festive/admin.php:233
+msgid "Seasonal decorations that switch themselves on for each occasion: petals, light, snow and a short greeting. Quiet by design, never on the basket or checkout, and visitors can pause them."
+msgstr "Des décorations de saison qui s’activent d’elles-mêmes pour chaque occasion : pétales, lumière, neige et un court message. Discrètes, jamais sur le panier ni la commande, et les visiteurs peuvent les mettre en pause."
+
+#: inc/modules/festive/admin.php:242
+msgid "Your occasions"
+msgstr "Vos occasions"
+
+#: inc/modules/festive/admin.php:244
+msgid "Saved occasions appear on the Occasions tab with a live preview."
+msgstr "Les occasions enregistrées apparaissent dans l’onglet Occasions avec un aperçu en direct."
+
+#: inc/modules/festive/admin.php:247
+msgid "Your own occasions"
+msgstr "Vos propres occasions"
+
+#: inc/modules/festive/admin.php:248
+msgid "A shop anniversary, a local festival, a sale weekend… Pick dates, an effect and colours. A yearly occasion comes back on the same dates every year."
+msgstr "L’anniversaire de la boutique, une fête locale, un week-end de soldes… Choisissez des dates, un effet et des couleurs. Une occasion annuelle revient aux mêmes dates chaque année."
+
+#: inc/modules/festive/admin.php:254
+msgid "Add an occasion"
+msgstr "Ajouter une occasion"
+
+#: inc/modules/festive/admin.php:279
+msgid "Every year"
+msgstr "Chaque année"
+
+#: inc/modules/festive/admin.php:284
+msgid "Effect"
+msgstr "Effet"
+
+#: inc/modules/festive/admin.php:297
+msgid "Colour (#hex)"
+msgstr "Couleur (#hex)"
+
+#: inc/modules/festive/admin.php:316
+msgid "Decorations"
+msgstr "Décorations"
+
+#: inc/modules/festive/admin.php:321
+msgid "Occasion decorations"
+msgstr "Décorations d’occasion"
+
+#: inc/modules/festive/admin.php:322
+msgid "Off stops every occasion at once (previews still work)."
+msgstr "Désactivé, toutes les occasions s’arrêtent d’un coup (les aperçus fonctionnent toujours)."
+
+#: inc/modules/festive/admin.php:327
+msgid "Stop after"
+msgstr "Arrêter après"
+
+#: inc/modules/festive/admin.php:328
+msgid "Away from the home page the animation settles after this long; the decoration stays. 0 keeps it moving."
+msgstr "Hors de la page d’accueil, l’animation se pose après ce délai ; la décoration reste. 0 la garde en mouvement."
+
+#: inc/modules/festive/admin.php:329
+msgid "seconds"
+msgstr "secondes"
+
+#: inc/modules/festive/admin.php:337
+msgid "Lighter on product pages"
+msgstr "Plus léger sur les pages produit"
+
+#: inc/modules/festive/admin.php:338
+msgid "Fewer pieces, so the bouquet stays the star."
+msgstr "Moins d’éléments, pour que le bouquet reste la vedette."
+
+#: inc/modules/festive/admin.php:343
+msgid "“Pause animation” button"
+msgstr "Bouton « Mettre en pause »"
+
+#: inc/modules/festive/admin.php:344
+msgid "A small button in the corner; the choice is remembered on that device. Recommended for accessibility (WCAG 2.2.2)."
+msgstr "Un petit bouton dans un coin ; le choix est mémorisé sur l’appareil. Recommandé pour l’accessibilité (WCAG 2.2.2)."
+
+#: inc/modules/festive/admin.php:349
+msgid "Keep the middle clear"
+msgstr "Garder le centre dégagé"
+
+#: inc/modules/festive/admin.php:350
+msgid "Fades pieces where the main text usually sits."
+msgstr "Estompe les éléments là où se trouve habituellement le texte principal."
+
+#: inc/modules/festive/admin.php:355
+msgid "Islamic calendar"
+msgstr "Calendrier hégirien"
+
+#: inc/modules/festive/admin.php:356
+msgid "Ramadan, the Eids, the Islamic New Year and the Mawlid follow the Umm al-Qura calendar. Morocco starts each month after its own moon sighting, usually one day later."
+msgstr "Ramadan, les Aïds, le Nouvel An de l’Hégire et le Mawlid suivent le calendrier Umm al-Qura. Le Maroc commence chaque mois après sa propre observation de la lune, en général un jour plus tard."
+
+#: inc/modules/festive/admin.php:361
+msgid "Day offset"
+msgstr "Décalage en jours"
+
+#: inc/modules/festive/admin.php:362
+msgid "+1 matches Morocco most years. Use 0 for Saudi Arabia and the Gulf."
+msgstr "+1 correspond au Maroc la plupart des années. Utilisez 0 pour l’Arabie saoudite et le Golfe."
+
+#: inc/modules/festive/admin.php:373
+msgid "Announced dates"
+msgstr "Dates annoncées"
+
+#: inc/modules/festive/admin.php:374
+msgid "When the date is announced, type it here: it wins over the calculation for that year."
+msgstr "Quand la date est annoncée, saisissez-la ici : elle remplace le calcul pour cette année."
+
+#: inc/modules/festive/admin.php:379
+msgid "Hijri year"
+msgstr "Année hégirienne"
+
+#: inc/modules/festive/admin.php:399
+msgid "Coming dates"
+msgstr "Dates à venir"
+
+#: inc/modules/festive/admin.php:400
+msgid "With the offset and announced dates above, as saved."
+msgstr "Avec le décalage et les dates annoncées ci-dessus, tels qu’enregistrés."
+
+#: inc/modules/festive/admin.php:442
+msgid "No date in the coming year"
+msgstr "Aucune date dans l’année à venir"
+
+#: inc/modules/festive/admin.php:444
+msgid "Test: always on"
+msgstr "Test : toujours actif"
+
+#: inc/modules/festive/admin.php:450
+msgid "All occasions are off"
+msgstr "Toutes les occasions sont désactivées"
+
+#: inc/modules/festive/admin.php:453
+msgid "Showing now"
+msgstr "Affichée maintenant"
+
+#: inc/modules/festive/admin.php:456
+msgid "Not scheduled"
+msgstr "Non programmée"
+
+#: inc/modules/festive/admin.php:494
+msgid "Showing now: %s"
+msgstr "Affichée maintenant : %s"
+
+#: inc/modules/festive/admin.php:499
+msgid "Nothing is showing today"
+msgstr "Rien ne s’affiche aujourd’hui"
+
+#: inc/modules/festive/admin.php:500
+msgid "Each occasion below switches itself on for its dates."
+msgstr "Chaque occasion ci-dessous s’active d’elle-même à ses dates."
+
+#: inc/modules/festive/admin.php:504
+msgid "See it on the site"
+msgstr "La voir sur le site"
+
+#: inc/modules/festive/admin.php:536
+msgid "Look, greeting and run window"
+msgstr "Apparence, message et période"
+
+#: inc/modules/festive/admin.php:544 inc/modules/festive/admin.php:566
+msgid "Preview on the site"
+msgstr "Aperçu sur le site"
+
+#: inc/modules/festive/admin.php:545
+msgid "Replay"
+msgstr "Rejouer"
+
+#: inc/modules/festive/admin.php:573
+msgid "Previews follow your changes before you save. Saved changes apply to the whole site."
+msgstr "Les aperçus suivent vos changements avant l’enregistrement. Les changements enregistrés s’appliquent à tout le site."
+
+#: inc/modules/layout/admin.php:30 inc/modules/layout/admin.php:34 inc/modules/layout/admin.php:40
+msgid "Template"
+msgstr "Modèle"
+
+#: inc/modules/layout/admin.php:35
+msgid "Atelier: warm paper, garden rose and arched frames. Majorelle: a light stage where every product stands as a cut-out, with glass, giant type and motion. Herbier: a sunlit greenhouse whose sky follows the hour, with every product in one colour bloom. Your products, pages and settings stay the same when you switch."
+msgstr "Atelier : papier chaud, rose de jardin et cadres en arche. Majorelle : une scène lumineuse où chaque produit se tient détouré, avec du verre, une typographie géante et du mouvement. Herbier : une serre ensoleillée dont le ciel suit l’heure, avec tous les produits dans une seule fleur de couleurs. Vos produits, pages et réglages restent les mêmes quand vous changez."
+

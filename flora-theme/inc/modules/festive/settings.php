@@ -318,6 +318,10 @@ function yf_festive_defaults( $d ) {
 		$d[ $k . 'where' ]     = 'site';
 		$d[ $k . 'mobile' ]    = true;
 		$d[ $k . 'test' ]      = false;
+		$d[ $k . 'dates' ]     = array();
+		if ( 'fixed' === ( $o['date']['type'] ?? '' ) ) {
+			$d[ $k . 'md' ] = (string) $o['date']['md'];
+		}
 		$d[ $k . 'ribbon' ]    = ! empty( $o['ribbon'] );
 		$d[ $k . 'accent' ]    = $o['accent'] ?? '';
 		foreach ( (array) ( $o['greeting'] ?? array() ) as $lang => $text ) {
