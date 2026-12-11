@@ -13884,3 +13884,11 @@ msgstr ""
 msgid "Atelier: warm paper, garden rose and arched frames. Majorelle: a light stage where every product stands as a cut-out, with glass, giant type and motion. Herbier: a sunlit greenhouse whose sky follows the hour, with every product in one colour bloom. Your products, pages and settings stay the same when you switch."
 msgstr ""
 
+#: inc/modules/shop/account.php:27
+msgid "Downloads"
+msgstr ""
+
+#: inc/modules/shop/account.php:27
+msgid "Account details"
+msgstr ""
+

@@ -12789,3 +12789,11 @@ msgstr "Modèle"
 msgid "Atelier: warm paper, garden rose and arched frames. Majorelle: a light stage where every product stands as a cut-out, with glass, giant type and motion. Herbier: a sunlit greenhouse whose sky follows the hour, with every product in one colour bloom. Your products, pages and settings stay the same when you switch."
 msgstr "Atelier : papier chaud, rose de jardin et cadres en arche. Majorelle : une scène lumineuse où chaque produit se tient détouré, avec du verre, une typographie géante et du mouvement. Herbier : une serre ensoleillée dont le ciel suit l’heure, avec tous les produits dans une seule fleur de couleurs. Vos produits, pages et réglages restent les mêmes quand vous changez."
 
+#: inc/modules/shop/account.php:27
+msgid "Account details"
+msgstr "Détails du compte"
+
+#: inc/modules/shop/account.php:27
+msgid "Downloads"
+msgstr "Téléchargements"
+

@@ -12909,3 +12909,11 @@ msgstr "القالب"
 msgid "Atelier: warm paper, garden rose and arched frames. Majorelle: a light stage where every product stands as a cut-out, with glass, giant type and motion. Herbier: a sunlit greenhouse whose sky follows the hour, with every product in one colour bloom. Your products, pages and settings stay the same when you switch."
 msgstr "Atelier: ورق دافئ وورد بلدي وإطارات مقوّسة. Majorelle: مسرح فاتح وكل منتج واقف لوحده من غير خلفية، مع زجاج وخط ضخم وحركة. Herbier: صوبة في الشمس سماها بتتغيّر مع الساعة، وكل المنتجات في زهرة ألوان واحدة. منتجاتك وصفحاتك وإعداداتك بتفضل زي ما هي لما تغيّر القالب."
 
+#: inc/modules/shop/account.php:27
+msgid "Account details"
+msgstr "تفاصيل الحساب"
+
+#: inc/modules/shop/account.php:27
+msgid "Downloads"
+msgstr "التنزيلات"
+

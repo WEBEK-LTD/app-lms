@@ -16,6 +16,22 @@ defined( 'ABSPATH' ) || exit;
  * @return array
  */
 function yf_account_menu_items( $items ) {
+	// WooCommerce's own labels, still in English where its language pack is
+	// missing, take the theme's translation; any other label stays as it is.
+	$own = array(
+		'dashboard'       => array( 'Dashboard', __( 'Dashboard', 'yalla-flora' ) ),
+		'orders'          => array( 'Orders', __( 'Orders', 'yalla-flora' ) ),
+		'downloads'       => array( 'Downloads', __( 'Downloads', 'yalla-flora' ) ),
+		'edit-address'    => array( 'Addresses', __( 'Addresses', 'yalla-flora' ) ),
+		'payment-methods' => array( 'Payment methods', __( 'Payment methods', 'yalla-flora' ) ),
+		'edit-account'    => array( 'Account details', __( 'Account details', 'yalla-flora' ) ),
+		'customer-logout' => array( 'Log out', __( 'Log out', 'yalla-flora' ) ),
+	);
+	foreach ( $own as $k => $pair ) {
+		if ( isset( $items[ $k ] ) && $pair[0] === $items[ $k ] ) {
+			$items[ $k ] = $pair[1];
+		}
+	}
 	if ( isset( $items['downloads'] ) && ! yf_account_shop_has_downloads() ) {
 		unset( $items['downloads'] );
 	}
