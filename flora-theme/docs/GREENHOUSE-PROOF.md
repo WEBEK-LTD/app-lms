@@ -81,7 +81,8 @@ from the shop's real data and is never typed in.
    when it is on sale. On desktop the list shows all 193 products: 20 rows are drawn
    on the server and the rest load as you scroll. On phones it stops at 24 rows, and
    "Show all 193" opens the rest in place (the tabs filter the full set and stop at
-   24 again).
+   24 again). Below it, the pill that leads to the shop reads "The whole shop" on
+   phones, so the two actions don't look alike (`greenhouse-4-index-more-{en,ar}-phone.jpg`).
 6. **Footer (`compare-footer`).** The approved footer is the outlined wordmark and a
    line of links. The build keeps the wordmark (outer outline only: an SVG
    erode-and-cut filter, so Syne's overlapping strokes leave no seams). Above it are

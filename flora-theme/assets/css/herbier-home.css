@@ -410,3 +410,6 @@ html[dir="rtl"] .hb-row:hover .hb-row__t,html[dir="rtl"] .hb-row:focus-within .h
 }
 .hb-ix__all{display:flex;margin:22px auto 0;width:100%;max-width:360px;justify-content:center}
 .hb-ix__all[hidden]{display:none!important}
+/* Phones: under "Show all", the pill goes to the shop and says so. */
+.hb-ix__go-shop{display:none}
+@media (max-width:760px){.hb-ix__go-all{display:none}.hb-ix__go-shop{display:inline}}
