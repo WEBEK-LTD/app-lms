@@ -137,7 +137,8 @@ describe("58 pushes to the owner's phone", () => {
     });
 
     it("a notice on the account (here: a ticket refund due) reaches the phone", async () => {
-      await device("11111111-1111-4111-8111-111111111111", {});
+      // The push from here is sent at the real time, so the device's sign-in lasts from today, not from NOW.
+      await device("11111111-1111-4111-8111-111111111111", { refreshExpiresAt: days(60, new Date()) });
       const order = { id: 9, appId: app.id } as CatalogOrder;
       const notice = await noticeRefundDue(store, app, order, NOW, "https://yallapp.test");
       expect(notice).not.toBeNull();
