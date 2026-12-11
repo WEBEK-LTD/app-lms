@@ -144,7 +144,7 @@ function yf_hb_langs() {
  */
 function yf_hb_cart_count_html() {
 	$n = ( yf_wc() && WC()->cart ) ? (int) WC()->cart->get_cart_contents_count() : 0;
-	return '<span class="hb-bag__n" data-hb-cart-count>' . esc_html( str_pad( (string) $n, 2, '0', STR_PAD_LEFT ) ) . '</span>';
+	return '<span class="hb-bag__n' . ( $n ? '' : ' is-empty' ) . '" data-hb-cart-count>' . esc_html( str_pad( (string) $n, 2, '0', STR_PAD_LEFT ) ) . '</span>';
 }
 
 /**
@@ -213,7 +213,10 @@ function yf_hb_wordmark( $tag = 'span', $cls = 'hb-logo' ) {
 	$lower = function_exists( 'mb_strtolower' ) ? mb_strtolower( $name ) : strtolower( $name );
 	$parts = preg_split( '/\s+/u', $lower );
 	$html  = implode( '<i aria-hidden="true">·</i>', array_map( 'esc_html', (array) $parts ) );
-	return '<' . tag_escape( $tag ) . ' class="' . esc_attr( $cls ) . '" aria-label="' . esc_attr( $name ) . '"><span aria-hidden="true">' . $html . '</span></' . tag_escape( $tag ) . '>';
+	$len = function_exists( 'mb_strlen' ) ? mb_strlen( $lower ) : strlen( $lower );
+	$fit = 'hb-footer__word' === $cls ? ' data-hb-fit style="--hb-len:' . (int) max( 4, $len ) . '"' : '';
+	$label = 'span' === $tag ? ' role="img" aria-label="' . esc_attr( $name ) . '"' : ' aria-hidden="true"';
+	return '<' . tag_escape( $tag ) . ' class="' . esc_attr( $cls ) . '"' . $label . $fit . '><span aria-hidden="true">' . $html . '</span></' . tag_escape( $tag ) . '>';
 }
 
 /**
@@ -240,7 +243,7 @@ function yf_hb_sky_html( $mod = '' ) {
 	foreach ( array( 'dawn', 'day', 'dusk', 'night' ) as $p ) {
 		$html .= '<i class="hb-sky__l hb-sky__l--' . $p . '"></i>';
 	}
-	$html .= '<i class="hb-sky__sun" data-hb-sun style="--hb-sun-x:' . round( $x, 2 ) . '%;--hb-sun-y:' . round( $y ) . 'px"></i>';
+	$html .= '<i class="hb-sky__sun" data-hb-sun data-yf-fx-light style="--hb-sun-x:' . round( $x, 2 ) . '%;--hb-sun-y:' . round( $y ) . 'px"></i>';
 	return $html . '</div>';
 }
 

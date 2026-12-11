@@ -37,7 +37,7 @@ $hb_ids = function_exists( 'yf_hb_products' ) ? yf_hb_products( 'best', 4 ) : ar
 	<?php if ( $hb_ids ) : ?>
 		<section class="hb-section">
 			<div class="hb-wrap">
-				<header class="hb-sec-head"><p class="hb-label"><span class="hb-mono">§</span> <?php esc_html_e( 'Filed instead', 'yalla-flora' ); ?></p></header>
+				<header class="hb-sec-head"><p class="hb-label"><?php esc_html_e( 'Filed instead', 'yalla-flora' ); ?></p></header>
 				<?php echo yf_hb_plates( $hb_ids ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</div>
 		</section>

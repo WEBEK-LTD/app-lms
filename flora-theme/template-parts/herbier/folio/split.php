@@ -19,9 +19,7 @@ $hb_fig_no = yf_hb_fig_no();
 <div class="hb-wrap hb-split<?php echo $flip ? ' is-flip' : ''; ?><?php echo $img ? '' : ' no-fig'; ?>">
 	<?php if ( $img ) : ?>
 		<figure class="hb-split__fig" data-hb-reveal>
-			<span class="hb-fig__ruler hb-fig__ruler--x" aria-hidden="true"></span>
-			<span class="hb-fig__ruler hb-fig__ruler--y" aria-hidden="true"></span>
-			<span class="hb-split__frame hb-petal"><?php echo wp_get_attachment_image( $img, 'large', false, array( 'loading' => 'lazy', 'sizes' => '(min-width: 1000px) 45vw, 100vw' ) ); ?></span>
+			<span class="hb-split__frame hb-petal"><?php echo yf_hb_att_img( $img, 'large', false, array( 'loading' => 'lazy', 'sizes' => '(min-width: 1000px) 45vw, 100vw' ) ); ?></span>
 			<figcaption class="hb-fig__cap"><span class="hb-mono">Fig. <?php echo (int) $hb_fig_no; ?></span><span><?php echo esc_html( yf_hb_plain( $s['title'] ?? '' ) ); ?></span></figcaption>
 		</figure>
 	<?php endif; ?>

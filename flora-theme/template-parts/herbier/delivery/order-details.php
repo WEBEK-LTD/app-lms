@@ -20,7 +20,7 @@ $hb_from  = $hb_order instanceof WC_Order ? trim( (string) $hb_order->get_billin
 $hb_anon  = $hb_order instanceof WC_Order && (bool) $hb_order->get_meta( '_yallapp_gift_anonymous' );
 ?>
 <section class="hb-dlv" aria-labelledby="hb-dlv-t">
-	<h2 class="hb-label" id="hb-dlv-t"><span class="hb-mono">§</span> <?php esc_html_e( 'The delivery', 'yalla-flora' ); ?></h2>
+	<h2 class="hb-label" id="hb-dlv-t"><?php esc_html_e( 'The delivery', 'yalla-flora' ); ?></h2>
 	<table class="hb-record">
 		<tbody>
 			<?php foreach ( $hb_details as $hb_d ) : ?>

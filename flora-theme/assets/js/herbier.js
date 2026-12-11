@@ -121,6 +121,28 @@
 		}
 	}
 
+	/* ── Giant words fitted to their width (the footer's wordmark) ─── */
+	function fit() {
+		var els = $$('[data-hb-fit]');
+		if (!els.length) { return; }
+		function run() {
+			els.forEach(function (el) {
+				var inner = el.firstElementChild || el;
+				el.style.fontSize = '';
+				var size = parseFloat(w.getComputedStyle(el).fontSize) || 100;
+				var want = el.clientWidth;
+				var have = inner.getBoundingClientRect().width;
+				if (want > 0 && have > 0) {
+					el.style.fontSize = Math.min(236, size * want / have * 0.995).toFixed(2) + 'px';
+				}
+			});
+		}
+		var t = 0;
+		on(w, 'resize', function () { clearTimeout(t); t = setTimeout(run, 120); });
+		if (d.fonts && d.fonts.ready) { d.fonts.ready.then(run); }
+		run();
+	}
+
 	/* ── The bag bumps when something is added ────────────────────── */
 	function bag() {
 		function bump() {
@@ -558,6 +580,7 @@
 
 	ready(function () {
 		header();
+		fit();
 		bag();
 		clocks();
 		todSwitch();

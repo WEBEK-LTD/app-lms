@@ -24,6 +24,11 @@ defined( 'ABSPATH' ) || exit;
  */
 function yf_hb_editor_types() {
 	return array(
+		'bloomhero'   => array( __( 'Greenhouse BLOOM hero', 'yalla-flora' ), __( 'The giant word, glass petals that open as the page scrolls, the bouquet cut-out and the stem slider of featured products.', 'yalla-flora' ), 'design', 'eicon-slider-push' ),
+		'colourbloom' => array( __( 'Greenhouse Colour Bloom', 'yalla-flora' ), __( 'Every product as one petal, coloured from its photo; turn it, read the product under the lens; the colour families with their counts.', 'yalla-flora' ), 'palette', 'eicon-flip-box' ),
+		'corridor'    => array( __( 'Greenhouse corridor', 'yalla-flora' ), __( 'The collections as glass panes down a corridor you walk with the scroll, ending at the same-day door.', 'yalla-flora' ), 'grid', 'eicon-gallery-justified' ),
+		'sunsale'     => array( __( 'Greenhouse sun sale', 'yalla-flora' ), __( 'The live sale from Marketing: a sun travels its arc until it ends, with the countdown and the sale’s products. Hidden when no sale runs.', 'yalla-flora' ), 'gift', 'eicon-countdown' ),
+		'catalogue'   => array( __( 'Greenhouse Index', 'yalla-flora' ), __( 'Every product by name in one list, with filters and counts; the cut-out floats beside the pointer; add in place.', 'yalla-flora' ), 'list', 'eicon-bullet-list' ),
 		'hero'       => array( __( 'Herbier opening', 'yalla-flora' ), __( 'The first screen: specimen index with figures, clock and colour strip, a figure between rulers, a tall figure or the title alone.', 'yalla-flora' ), 'design', 'eicon-header' ),
 		'prose'      => array( __( 'Herbier text', 'yalla-flora' ), __( 'A long text beside its heading, with an optional table of contents.', 'yalla-flora' ), 'article', 'eicon-text' ),
 		'split'      => array( __( 'Herbier figure and text', 'yalla-flora' ), __( 'A photograph between rulers beside a text.', 'yalla-flora' ), 'news', 'eicon-image-box' ),
@@ -102,6 +107,49 @@ function yf_hb_section_controls( $type ) {
 	};
 	$out = array();
 	switch ( $type ) {
+		case 'bloomhero':
+			$out = array(
+				'word'     => array_merge( $t( __( 'Giant word', 'yalla-flora' ) ), array( 'help' => __( 'Empty: the word set in Design › Herbier (BLOOM by default).', 'yalla-flora' ) ) ),
+				'lead'     => array_merge( $t( __( 'Line under the hero', 'yalla-flora' ), 'textarea' ), array( 'help' => __( 'Empty: the count of products and the city, computed.', 'yalla-flora' ) ) ),
+				'products' => $c( 'text', __( 'Products (IDs, comma-separated)', 'yalla-flora' ), '', array( 'help' => __( 'Up to five. Empty: Design › Herbier › Hero products, else the best sellers that have a cut-out.', 'yalla-flora' ) ) ),
+				'cta'      => $cta,
+			);
+			break;
+		case 'colourbloom':
+			$out = $head;
+			break;
+		case 'corridor':
+			$out = array(
+				'eyebrow' => $head['eyebrow'],
+				'title'   => $head['title'],
+				'count'   => $c( 'number', __( 'Panes', 'yalla-flora' ), 10, array( 'min' => 4, 'max' => 14 ) ),
+				'pin'     => $c( 'toggle', __( 'Pinned while walking', 'yalla-flora' ), true ),
+			);
+			break;
+		case 'sunsale':
+			$out = array();
+			break;
+		case 'catalogue':
+			$out = array(
+				'eyebrow' => $head['eyebrow'],
+				'title'   => $head['title'],
+				'sort'    => $c(
+					'select',
+					__( 'Order', 'yalla-flora' ),
+					'',
+					array(
+						'options' => array(
+							''      => __( 'As in Design › Herbier', 'yalla-flora' ),
+							'best'  => __( 'Best sellers first', 'yalla-flora' ),
+							'no'    => __( 'Catalogue number', 'yalla-flora' ),
+							'name'  => __( 'Name', 'yalla-flora' ),
+							'price' => __( 'Price', 'yalla-flora' ),
+						),
+					)
+				),
+				'first'   => $c( 'number', __( 'Rows before scrolling', 'yalla-flora' ), 10, array( 'min' => 6, 'max' => 40 ) ),
+			);
+			break;
 		case 'hero':
 			$out = $head + array(
 				'style'  => $c(
@@ -329,6 +377,12 @@ function yf_hb_from_builder( $type, array $s ) {
 		foreach ( $lines as $l ) {
 			$s['rows'][] = array_map( 'trim', explode( '|', $l ) );
 		}
+	}
+	if ( 'bloomhero' === $type && is_string( $s['products'] ?? null ) ) {
+		$s['products'] = array_values( array_filter( array_map( 'absint', explode( ',', $s['products'] ) ) ) );
+	}
+	if ( 'corridor' === $type && isset( $s['pin'] ) ) {
+		$s['pin'] = in_array( $s['pin'], array( true, 1, '1', 'yes', 'on' ), true );
 	}
 	if ( 'hero' === $type && empty( $s['images'] ) && ! empty( $s['image'] ) ) {
 		$s['images'] = array( $s['image'] );

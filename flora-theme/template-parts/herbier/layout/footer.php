@@ -67,7 +67,7 @@ foreach ( $hb_cols as $hb_col ) {
 			<?php endif; ?>
 
 			<?php foreach ( array_slice( $hb_groups, 0, 2 ) as $hb_k => $hb_g ) : ?>
-				<nav class="hb-footer__col" aria-label="<?php echo esc_attr( '' !== $hb_g['title'] ? $hb_g['title'] : __( 'Site', 'yalla-flora' ) ); ?>">
+				<nav class="hb-footer__col<?php echo count( $hb_g['links'] ) > 7 ? ' hb-footer__col--links' : ''; ?>" aria-label="<?php echo esc_attr( '' !== $hb_g['title'] ? $hb_g['title'] : __( 'Site', 'yalla-flora' ) ); ?>">
 					<p class="hb-kick"><?php echo esc_html( '' !== $hb_g['title'] ? $hb_g['title'] : __( 'The shop', 'yalla-flora' ) ); ?></p>
 					<ul>
 						<?php foreach ( $hb_g['links'] as $hb_l ) : ?>

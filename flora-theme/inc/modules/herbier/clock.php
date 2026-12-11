@@ -272,7 +272,7 @@ function yf_hb_sunclock_html( $context = 'header' ) {
 }
 
 /**
- * The shop's "now". On a local development install only, `?hb_at=12:15`
+ * The shop's "now". On a local development install only, `?hb_at=1215`
  * previews the page at that time of today (the clock, the sun and the
  * cut-off together), for review captures. Everywhere else it is the real
  * time.
@@ -282,9 +282,26 @@ function yf_hb_sunclock_html( $context = 'header' ) {
 function yf_hb_now() {
 	$now = yf_now();
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a read-only preview on local installs.
-	if ( 'local' === wp_get_environment_type() && isset( $_GET['hb_at'] ) && preg_match( '/^(\d{1,2}):(\d{2})$/', (string) wp_unslash( $_GET['hb_at'] ), $m ) ) {
+	if ( 'local' === wp_get_environment_type() && isset( $_GET['hb_at'] ) && preg_match( '/^(\d{1,2}):?(\d{2})$/', (string) wp_unslash( $_GET['hb_at'] ), $m ) ) {
 		$now = $now->setTime( min( 23, (int) $m[1] ), min( 59, (int) $m[2] ) );
 	}
 	return $now;
 }
 
+
+/**
+ * A short date in the visitor's language ("Thu 17 Dec", "jeu. 17 déc.",
+ * "الخميس 17 ديسمبر"), from Herbier's own translated names, so it follows the
+ * page's language whatever the site's locale.
+ *
+ * @param int $ts Timestamp.
+ * @return string
+ */
+function yf_hb_date_short( $ts ) {
+	$days   = array( __( 'Sun', 'yalla-flora' ), __( 'Mon', 'yalla-flora' ), __( 'Tue', 'yalla-flora' ), __( 'Wed', 'yalla-flora' ), __( 'Thu', 'yalla-flora' ), __( 'Fri', 'yalla-flora' ), __( 'Sat', 'yalla-flora' ) );
+	$months = array( __( 'Jan', 'yalla-flora' ), __( 'Feb', 'yalla-flora' ), __( 'Mar', 'yalla-flora' ), __( 'Apr', 'yalla-flora' ), __( 'May', 'yalla-flora' ), __( 'Jun', 'yalla-flora' ), __( 'Jul', 'yalla-flora' ), __( 'Aug', 'yalla-flora' ), __( 'Sep', 'yalla-flora' ), __( 'Oct', 'yalla-flora' ), __( 'Nov', 'yalla-flora' ), __( 'Dec', 'yalla-flora' ) );
+	$w      = (int) wp_date( 'w', (int) $ts );
+	$n      = (int) wp_date( 'n', (int) $ts ) - 1;
+	/* translators: 1: weekday, 2: day of the month, 3: month (short names) */
+	return sprintf( __( '%1$s %2$s %3$s', 'yalla-flora' ), $days[ $w ], wp_date( 'j', (int) $ts ), $months[ $n ] );
+}

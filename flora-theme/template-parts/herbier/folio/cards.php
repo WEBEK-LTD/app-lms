@@ -29,7 +29,7 @@ $cols = max( 2, min( 4, (int) ( $s['columns'] ?? 3 ) ) );
 				<<?php echo esc_html( $tag ); ?> class="hb-card__in"<?php echo '' !== $url ? ' href="' . esc_url( $url ) . '"' : ''; ?>>
 					<span class="hb-card__no hb-mono"><?php echo esc_html( str_pad( (string) ( $k + 1 ), 2, '0', STR_PAD_LEFT ) ); ?></span>
 					<?php if ( $img ) : ?>
-						<span class="hb-card__fig hb-petal"><?php echo wp_get_attachment_image( $img, 'medium_large', false, array( 'loading' => 'lazy', 'alt' => '' ) ); ?></span>
+						<span class="hb-card__fig hb-petal"><?php echo yf_hb_att_img( $img, 'medium_large', false, array( 'loading' => 'lazy', 'alt' => '' ) ); ?></span>
 					<?php endif; ?>
 					<span class="hb-card__t"><?php echo yf_hb_title( $it['title'] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 					<span class="hb-card__b"><?php echo wp_kses( yf_hb_html( $it['body'] ?? '' ), array( 'p' => array(), 'strong' => array(), 'em' => array(), 'br' => array() ) ); ?></span>

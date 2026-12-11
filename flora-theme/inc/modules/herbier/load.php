@@ -26,6 +26,7 @@ require YF_HB_DIR . 'helpers.php';
 require YF_HB_DIR . 'specimen.php';
 require YF_HB_DIR . 'spectrum.php';
 require YF_HB_DIR . 'upgrade.php';
+require YF_HB_DIR . 'greenhouse.php';
 require YF_HB_DIR . 'clock.php';
 require YF_HB_DIR . 'routing.php';
 require YF_HB_DIR . 'assets.php';

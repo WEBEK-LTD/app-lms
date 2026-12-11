@@ -54,11 +54,9 @@ while ( have_posts() ) :
 					++$hb_f;
 					?>
 					<figure class="hb-fig<?php echo 1 === $hb_f ? ' hb-fig--main' : ''; ?>"<?php echo 1 === $hb_f ? ' data-hb-morph-target="' . (int) $hb_r['id'] . '"' : ' data-hb-reveal'; ?>>
-						<span class="hb-fig__ruler hb-fig__ruler--x" aria-hidden="true"></span>
-						<span class="hb-fig__ruler hb-fig__ruler--y" aria-hidden="true"></span>
 						<span class="hb-fig__frame">
 							<?php
-							echo wp_get_attachment_image(
+							echo yf_hb_att_img(
 								$hb_img,
 								'large',
 								false,
@@ -182,7 +180,7 @@ while ( have_posts() ) :
 		<?php if ( $hb_notes ) : ?>
 			<section class="hb-notes" aria-labelledby="hb-notes-t">
 				<div class="hb-wrap hb-notes__in">
-					<h2 class="hb-notes__t" id="hb-notes-t"><span class="hb-mono">§</span> <?php esc_html_e( 'Notes on the specimen', 'yalla-flora' ); ?></h2>
+					<h2 class="hb-notes__t" id="hb-notes-t"><?php esc_html_e( 'Notes on the specimen', 'yalla-flora' ); ?></h2>
 					<div class="hb-notes__list">
 						<?php
 						$hb_k = 0;
@@ -206,7 +204,7 @@ while ( have_posts() ) :
 			<section class="hb-section hb-related" aria-labelledby="hb-rel-t">
 				<div class="hb-wrap">
 					<header class="hb-sec-head">
-						<p class="hb-label"><span class="hb-mono">§</span> <?php esc_html_e( 'Neighbouring specimens', 'yalla-flora' ); ?></p>
+						<p class="hb-label"><?php esc_html_e( 'Neighbouring specimens', 'yalla-flora' ); ?></p>
 						<h2 class="hb-h2" id="hb-rel-t"><?php echo yf_hb_title( __( 'Filed {beside} it', 'yalla-flora' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h2>
 					</header>
 					<?php echo yf_hb_plates( $hb_rel, array( 'layout' => 'rail' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>

@@ -296,3 +296,48 @@ Recorded while building Herbier; each one can be revisited.
 - **Footer.** The old coordinates line is gone (not computed from settings);
   cities, hours and contact come from the settings, and the shared contact
   helper already drops placeholder emails.
+- **Stage 2, the home.** `yf_hb_greenhouse_home()` is the home: the BLOOM
+  hero, the Colour Bloom with its families, the corridor, the sun sale and
+  the Index, each a section type (`bloomhero`, `colourbloom`, `corridor`,
+  `sunsale`, `catalogue`) in the Yalla Editor and Elementor
+  (`flora-hb-<type>`). A front page saved with its own Greenhouse sections
+  draws those; a builder layout still wins. The Majorelle home content is no
+  longer drawn by Herbier.
+- **One product table.** `inc/modules/herbier/greenhouse.php` builds every
+  product's facts once (number, name, prices from WooCommerce including the
+  live sale, stems, family, colour, hue, core cut-out, collections,
+  best-seller rank, same-day), cached per language, currency and sale, and
+  bumped when a product, a collection or Marketing changes. The page gets it
+  once as `<script type="application/json" id="hb-rows">` (≈50 KB); the bloom
+  and the Index draw from it. Best sellers are the "Best sellers" collection
+  ranked by units sold, then catalogue number; "same-day" is membership of
+  the same-day collection (filters `yf_hb_best_slugs`, `yf_hb_sameday_slugs`).
+- **Hero products.** Design › Herbier › Hero products, else the best sellers
+  whose cut-out is at least as tall as it is wide. The tag's "Family" is the
+  colour family read from the photo. The giant word's O's (and zeros) are
+  outlined; a word without them is solid.
+- **Colour Bloom.** The petals are SVG drawn in PHP (the bloom is there
+  without script). Length 120 + 250 × the log of the price between the
+  shop's own cheapest and dearest product. The notch at the top marks the
+  petal the lens reads; the wheel turns the bloom only while the pointer is
+  over the disc, so the page still scrolls around it.
+- **Corridor.** Ten panes from the largest collections (Best sellers and the
+  same-day collection are left out: the first is the Index's tab, the second
+  is the door), each shown by its best product that has a cut-out, tinted
+  from that product's colour. 3D and pinned from 900 px with motion on;
+  otherwise a horizontal swipe at ±8°.
+- **Sun sale.** Only the live flash campaign from Marketing, never an
+  invented one; its name, discount, products and end. The sun travels from
+  the campaign's start to its end. With more than a day left the digits are
+  days · hours · minutes. The attributes are `data-hb-*`: the theme's shared
+  countdown ticks every `[data-end]` and would have rewritten the section.
+- **Index.** The first rows are drawn on the server, the rest come from the
+  table as the list scrolls (twenty at a time). The "+" uses the theme's own
+  in-place add (`data-yf-add`) and Herbier adds the flight into the bag.
+- **Review fixes (stage 1).** No "§" in kickers ("01 · About us"); the
+  footer's wordmark is measured to its width (CSS estimate from the name's
+  length, then script); no empty band above the footer; long footer menus in
+  two or three columns; back-to-top steps aside while the phone tab bar
+  shows; an empty bag is quiet glass with a mute count; every product
+  picture is the core cut-out or the glass pane (`yf_hb_att_img()`, same
+  arguments as `wp_get_attachment_image()`), and the rulers are gone.
