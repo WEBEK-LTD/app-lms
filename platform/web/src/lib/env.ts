@@ -221,6 +221,18 @@ export function waabekApiUrl(): string {
   return read("WAABEK_API_URL") ?? WAABEK_API_URL;
 }
 
+/**
+ * 262 Yallapp's WABEK account for messages with a link (the download page's
+ * "Send me the link"), when Yallapp's sign-in codes go out another way:
+ * WhatsApp's Cloud API sends only its authentication template, which can't
+ * carry a link. WAABEK_API_KEY (and WAABEK_INSTANCE_ID, its number); null
+ * when unset.
+ */
+export function waabekLinkConfig(): Extract<OtpSenderConfig, { kind: "waabek" }> | null {
+  const apiKey = read("WAABEK_API_KEY");
+  return apiKey ? { kind: "waabek", apiKey, baseUrl: waabekApiUrl(), instanceId: read("WAABEK_INSTANCE_ID") ?? null } : null;
+}
+
 export type OtpSenderConfig =
   | { kind: "whatsapp"; accessToken: string; phoneNumberId: string; template: string; language: string }
   | { kind: "webhook"; url: string; secret: string }

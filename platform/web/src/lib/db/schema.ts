@@ -1,4 +1,4 @@
-import type { LiabilityAcceptance, ProductDimensions, ProductMakeDays, StoreRequestAnswer, StoreRequestCustomer, StoreRequestStatus, ProductSpec, TradeInGrade, TradeInStatus, ProductTranslations } from "../data/types";
+import type { DownloadPageSettings, LiabilityAcceptance, ProductDimensions, ProductMakeDays, StoreRequestAnswer, StoreRequestCustomer, StoreRequestStatus, ProductSpec, TradeInGrade, TradeInStatus, ProductTranslations } from "../data/types";
 import type { OrderMoney } from "../market/money";
 import type {
   AppAuthKey,
@@ -495,11 +495,21 @@ export const apps = mysqlTable(
     // 132.112 Moved to another account; this app stayed behind with what didn't move, to read.
     movedAt: time("moved_at"),
     movedToClientId: id("moved_to_client_id"),
+    // 262 The app's download page (/get/<slug>): its address, given once from the app's name and never changed; null: none yet.
+    downloadSlug: varchar("download_slug", { length: 64 }),
+    // 262 The owner's own headline and words on it, per language (null: the store listing's).
+    downloadPage: jsonText<DownloadPageSettings>("download_page"),
     createdAt: time("created_at").notNull(),
     updatedAt: time("updated_at").notNull(),
   },
   // An account can have several apps, listed oldest first.
-  (t) => [index("apps_client_idx").on(t.clientId, t.createdAt), index("apps_deleted_idx").on(t.deletedAt), index("apps_integrations_checked_idx").on(t.integrationsCheckedAt)],
+  (t) => [
+    index("apps_client_idx").on(t.clientId, t.createdAt),
+    index("apps_deleted_idx").on(t.deletedAt),
+    index("apps_integrations_checked_idx").on(t.integrationsCheckedAt),
+    // 262 One app per download page address.
+    uniqueIndex("apps_download_slug_unique").on(t.downloadSlug),
+  ],
 );
 
 export const builds = mysqlTable(

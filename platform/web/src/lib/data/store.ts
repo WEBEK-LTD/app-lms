@@ -509,6 +509,15 @@ export interface DataStore {
    * call gave it.
    */
   claimPublishingAccount(appId: string, accountId: string, now: Date): Promise<{ id: string | null; claimed: boolean }>;
+  /**
+   * 262 Gives the app this download page address once: only while it has
+   * none and no other app (deleted ones too, until they're purged) has this
+   * one, in one write. "claimed": given now; "taken": another app has it
+   * (try the next); "has": the app has one already (or there's no such app).
+   */
+  claimDownloadSlug(appId: string, slug: string, now: Date): Promise<"claimed" | "taken" | "has">;
+  /** 262 The app (not deleted) whose download page this is; null for none. */
+  getAppByDownloadSlug(slug: string): Promise<App | null>;
 
   // Builds
   /**

@@ -488,6 +488,8 @@ describe("67 Google: the favicon, and every public page indexed", () => {
       if (r === "/templates/[slug]") return [];
       // 106.14 So are the designers' open pages (tests/unit/studio-market-designer-page.test.ts).
       if (r === "/designers/[slug]") return [];
+      // 262 An app's download page is the app's own: indexable, not one of the website's pages in its sitemap.
+      if (r === "/get/[slug]") return [];
       expect(r, `${r}: list its pages here and in lib/sitemap.ts`).not.toMatch(/\[/);
       return [r];
     });

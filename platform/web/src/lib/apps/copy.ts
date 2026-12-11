@@ -99,6 +99,9 @@ export function withoutSecrets<T extends Record<string, unknown>>(value: T): T {
 
 /** The fields of a copied app that start empty: its store listing, builds, keys, checks and moves. */
 const FRESH: Partial<App> = {
+  // 262 The download page's address stays the app's own; a copy gets its own once it's live.
+  downloadSlug: null,
+  downloadPage: null,
   androidPackage: null,
   iosBundleId: null,
   storeTitle: null,

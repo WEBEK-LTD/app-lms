@@ -742,6 +742,27 @@ export class MysqlStore implements DataStore {
     await this.run((db) => db.update(schema.apps).set({ ...patch, updatedAt: now }).where(and(eq(schema.apps.id, id), liveApp())));
   }
 
+  async claimDownloadSlug(appId: string, slug: string, now: Date): Promise<"claimed" | "taken" | "has"> {
+    try {
+      // Only while it has none, in the same statement; the unique index refuses an address another app has.
+      const [result] = await this.run((db) =>
+        db
+          .update(schema.apps)
+          .set({ downloadSlug: slug, updatedAt: now })
+          .where(and(eq(schema.apps.id, appId), isNull(schema.apps.downloadSlug), liveApp())),
+      );
+      return result.affectedRows === 1 ? "claimed" : "has";
+    } catch (error) {
+      if (errorCode(error) === "ER_DUP_ENTRY") return "taken";
+      throw error;
+    }
+  }
+
+  async getAppByDownloadSlug(slug: string): Promise<App | null> {
+    const rows = await this.run((db) => db.select().from(schema.apps).where(and(eq(schema.apps.downloadSlug, slug), liveApp())).limit(1));
+    return rows[0] ?? null;
+  }
+
   async claimPublishingAccount(appId: string, accountId: string, now: Date): Promise<{ id: string | null; claimed: boolean }> {
     const rollout = schema.apps.rollout;
     // The app's `rollout` as an object (none yet: an empty one).

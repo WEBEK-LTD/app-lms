@@ -1,0 +1,231 @@
+import type { DownloadPageLang } from "../data/types";
+
+/**
+ * 262 The download page's own words (/get/<slug>), in the visitor's
+ * language: what the page says around the app's texts, the "Send me the
+ * link" form, the message it sends and the badge for the owner's website.
+ * The app's name, headline and description are the app's own.
+ */
+export interface DownloadWords {
+  /** The store buttons: a small line over the store's name (the stores' own badge wording). */
+  appStoreLine: string;
+  googlePlayLine: string;
+  /** The buttons' accessible names. */
+  appStoreLabel: (app: string) => string;
+  googlePlayLabel: (app: string) => string;
+  newTab: string;
+  scanTitle: string;
+  scanText: string;
+  qrLabel: (app: string) => string;
+  sendTitle: string;
+  sendText: string;
+  sendTextEmailOnly: string;
+  field: string;
+  fieldEmailOnly: string;
+  placeholder: string;
+  placeholderEmailOnly: string;
+  send: string;
+  sending: string;
+  privacy: string;
+  sent: string;
+  sentText: (to: string) => string;
+  sendAnother: string;
+  errors: Record<"invalid" | "invalid_email" | "unavailable" | "rate_limited" | "already_sent" | "failed", string>;
+  screenshots: (app: string) => string;
+  screenshot: (n: number, total: number) => string;
+  about: string;
+  readMore: string;
+  available: (stores: string) => string;
+  and: string;
+  languages: string;
+  madeWith: string;
+  /** The WhatsApp message with the link, and the same without the name (a name with a long number in it). */
+  message: (app: string, url: string) => string;
+  messageNoName: (url: string) => string;
+  /** The badge for the owner's website. */
+  badgeLine: string;
+  badgeAlt: (app: string) => string;
+  /** The email with the link. */
+  email: {
+    subject: (app: string) => string;
+    preheader: (app: string) => string;
+    pill: string;
+    title: (app: string) => string;
+    intro: (app: string) => string;
+    button: string;
+    orCopy: string;
+    why: (app: string) => string;
+    footer: (app: string) => string;
+  };
+}
+
+export const DOWNLOAD_WORDS: Record<DownloadPageLang, DownloadWords> = {
+  en: {
+    appStoreLine: "Download on the",
+    googlePlayLine: "Get it on",
+    appStoreLabel: (app) => `Download ${app} on the App Store`,
+    googlePlayLabel: (app) => `Get ${app} on Google Play`,
+    newTab: "(opens in a new tab)",
+    scanTitle: "Scan to download",
+    scanText: "Point your phone's camera at the code. It opens the right store for your phone.",
+    qrLabel: (app) => `QR code to download ${app}`,
+    sendTitle: "Send the link to your phone",
+    sendText: "Enter your WhatsApp number or your email, and we'll send you the download link.",
+    sendTextEmailOnly: "Enter your email, and we'll send you the download link.",
+    field: "WhatsApp number or email",
+    fieldEmailOnly: "Email",
+    placeholder: "+90 532 123 45 67 or you@example.com",
+    placeholderEmailOnly: "you@example.com",
+    send: "Send me the link",
+    sending: "Sending…",
+    privacy: "Used once to send this link, and not kept.",
+    sent: "Sent",
+    sentText: (to) => `The link is on its way to ${to}. Open it on your phone.`,
+    sendAnother: "Send to another number or email",
+    errors: {
+      invalid: "Enter a WhatsApp number with its country code, like +90 532 123 45 67, or an email address.",
+      invalid_email: "Enter an email address, like you@example.com.",
+      unavailable: "We can't send to WhatsApp right now. Enter your email instead.",
+      rate_limited: "Too many tries. Please wait a little and try again.",
+      already_sent: "We already sent the link there today. Check your messages, or scan the code.",
+      failed: "The link couldn't be sent just now. Try again, or scan the code.",
+    },
+    screenshots: (app) => `Screenshots of ${app}`,
+    screenshot: (n, total) => `Screenshot ${n} of ${total}`,
+    about: "About the app",
+    readMore: "Read more",
+    available: (stores) => `Available on ${stores}`,
+    and: " and ",
+    languages: "Language",
+    madeWith: "Made with Yallapp",
+    message: (app, url) => `Here's the link to download ${app}:\n${url}`,
+    messageNoName: (url) => `Here's the link to download the app:\n${url}`,
+    badgeLine: "Get the app",
+    badgeAlt: (app) => `Get the ${app} app`,
+    email: {
+      subject: (app) => `Your link to download ${app}`,
+      preheader: (app) => `Open this email on your phone to get ${app}.`,
+      pill: "Download link",
+      title: (app) => `Get ${app} on your phone`,
+      intro: (app) => `Open this email on your phone and tap the button. It takes you to ${app} on your phone's store.`,
+      button: "Download the app",
+      orCopy: "Or open this link on your phone:",
+      why: (app) => `You asked for this link on ${app}'s download page. Your address was used only to send it, and isn't kept.`,
+      footer: (app) => `Sent for ${app}`,
+    },
+  },
+  ar: {
+    appStoreLine: "حمّله من",
+    googlePlayLine: "احصل عليه من",
+    appStoreLabel: (app) => `حمّل ${app} من App Store`,
+    googlePlayLabel: (app) => `احصل على ${app} من Google Play`,
+    newTab: "(يُفتح في علامة تبويب جديدة)",
+    scanTitle: "امسح الرمز للتنزيل",
+    scanText: "وجّه كاميرا هاتفك إلى الرمز، فيفتح المتجر المناسب لهاتفك.",
+    qrLabel: (app) => `رمز QR لتنزيل ${app}`,
+    sendTitle: "أرسل الرابط إلى هاتفك",
+    sendText: "أدخل رقمك على WhatsApp أو بريدك الإلكتروني، وسنرسل إليك رابط التنزيل.",
+    sendTextEmailOnly: "أدخل بريدك الإلكتروني، وسنرسل إليك رابط التنزيل.",
+    field: "رقم WhatsApp أو البريد الإلكتروني",
+    fieldEmailOnly: "البريد الإلكتروني",
+    placeholder: "‎+20 100 123 4567 أو you@example.com",
+    placeholderEmailOnly: "you@example.com",
+    send: "أرسل إليّ الرابط",
+    sending: "جارٍ الإرسال…",
+    privacy: "يُستخدم مرة واحدة لإرسال هذا الرابط، ولا يُحتفظ به.",
+    sent: "تم الإرسال",
+    sentText: (to) => `الرابط في طريقه إلى ${to}. افتحه على هاتفك.`,
+    sendAnother: "أرسله إلى رقم أو بريد آخر",
+    errors: {
+      invalid: "أدخل رقم WhatsApp مع رمز الدولة، مثل ‎+20 100 123 4567، أو عنوان بريد إلكتروني.",
+      invalid_email: "أدخل عنوان بريد إلكتروني، مثل you@example.com.",
+      unavailable: "لا يمكننا الإرسال عبر WhatsApp الآن. أدخل بريدك الإلكتروني بدلًا منه.",
+      rate_limited: "محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.",
+      already_sent: "أرسلنا الرابط إلى هناك اليوم. راجع رسائلك، أو امسح الرمز.",
+      failed: "تعذّر إرسال الرابط الآن. حاول مرة أخرى، أو امسح الرمز.",
+    },
+    screenshots: (app) => `لقطات شاشة من ${app}`,
+    screenshot: (n, total) => `لقطة الشاشة ${n} من ${total}`,
+    about: "عن التطبيق",
+    readMore: "اقرأ المزيد",
+    available: (stores) => `متاح على ${stores}`,
+    and: " و",
+    languages: "اللغة",
+    madeWith: "صُنع باستخدام Yallapp",
+    message: (app, url) => `إليك رابط تنزيل ${app}:\n${url}`,
+    messageNoName: (url) => `إليك رابط تنزيل التطبيق:\n${url}`,
+    badgeLine: "حمّل التطبيق",
+    badgeAlt: (app) => `حمّل تطبيق ${app}`,
+    email: {
+      subject: (app) => `رابط تنزيل ${app}`,
+      preheader: (app) => `افتح هذا البريد على هاتفك لتحصل على ${app}.`,
+      pill: "رابط التنزيل",
+      title: (app) => `احصل على ${app} على هاتفك`,
+      intro: (app) => `افتح هذا البريد على هاتفك واضغط الزر، فينقلك إلى ${app} في متجر هاتفك.`,
+      button: "نزّل التطبيق",
+      orCopy: "أو افتح هذا الرابط على هاتفك:",
+      why: (app) => `طلبت هذا الرابط من صفحة تنزيل ${app}. استُخدم عنوانك لإرساله فقط، ولا يُحتفظ به.`,
+      footer: (app) => `أُرسل نيابةً عن ${app}`,
+    },
+  },
+  tr: {
+    appStoreLine: "Şuradan indirin",
+    googlePlayLine: "Şuradan edinin",
+    appStoreLabel: (app) => `${app} uygulamasını App Store'dan indirin`,
+    googlePlayLabel: (app) => `${app} uygulamasını Google Play'den edinin`,
+    newTab: "(yeni sekmede açılır)",
+    scanTitle: "İndirmek için tarayın",
+    scanText: "Telefonunuzun kamerasını koda tutun. Telefonunuza uygun mağaza açılır.",
+    qrLabel: (app) => `${app} uygulamasını indirmek için QR kod`,
+    sendTitle: "Bağlantıyı telefonunuza gönderin",
+    sendText: "WhatsApp numaranızı veya e-postanızı girin, indirme bağlantısını size gönderelim.",
+    sendTextEmailOnly: "E-postanızı girin, indirme bağlantısını size gönderelim.",
+    field: "WhatsApp numarası veya e-posta",
+    fieldEmailOnly: "E-posta",
+    placeholder: "+90 532 123 45 67 veya siz@ornek.com",
+    placeholderEmailOnly: "siz@ornek.com",
+    send: "Bağlantıyı gönder",
+    sending: "Gönderiliyor…",
+    privacy: "Yalnızca bu bağlantıyı göndermek için bir kez kullanılır ve saklanmaz.",
+    sent: "Gönderildi",
+    sentText: (to) => `Bağlantı ${to} adresine gönderiliyor. Telefonunuzda açın.`,
+    sendAnother: "Başka bir numaraya veya e-postaya gönderin",
+    errors: {
+      invalid: "Ülke koduyla bir WhatsApp numarası (+90 532 123 45 67 gibi) veya bir e-posta adresi girin.",
+      invalid_email: "siz@ornek.com gibi bir e-posta adresi girin.",
+      unavailable: "Şu anda WhatsApp'tan gönderemiyoruz. Bunun yerine e-postanızı girin.",
+      rate_limited: "Çok fazla deneme oldu. Biraz bekleyip yeniden deneyin.",
+      already_sent: "Bağlantıyı bugün oraya zaten gönderdik. Mesajlarınıza bakın veya kodu tarayın.",
+      failed: "Bağlantı şu anda gönderilemedi. Yeniden deneyin veya kodu tarayın.",
+    },
+    screenshots: (app) => `${app} ekran görüntüleri`,
+    screenshot: (n, total) => `Ekran görüntüsü ${n} / ${total}`,
+    about: "Uygulama hakkında",
+    readMore: "Devamını okuyun",
+    available: (stores) => `${stores} üzerinde`,
+    and: " ve ",
+    languages: "Dil",
+    madeWith: "Yallapp ile yapıldı",
+    message: (app, url) => `${app} uygulamasını indirme bağlantınız:\n${url}`,
+    messageNoName: (url) => `Uygulamayı indirme bağlantınız:\n${url}`,
+    badgeLine: "Uygulamayı indirin",
+    badgeAlt: (app) => `${app} uygulamasını indirin`,
+    email: {
+      subject: (app) => `${app} indirme bağlantınız`,
+      preheader: (app) => `${app} uygulamasını edinmek için bu e-postayı telefonunuzda açın.`,
+      pill: "İndirme bağlantısı",
+      title: (app) => `${app} telefonunuzda`,
+      intro: (app) => `Bu e-postayı telefonunuzda açın ve düğmeye dokunun. Sizi telefonunuzun mağazasında ${app} uygulamasına götürür.`,
+      button: "Uygulamayı indirin",
+      orCopy: "Ya da bu bağlantıyı telefonunuzda açın:",
+      why: (app) => `Bu bağlantıyı ${app} indirme sayfasında istediniz. Adresiniz yalnızca göndermek için kullanıldı ve saklanmıyor.`,
+      footer: (app) => `${app} adına gönderildi`,
+    },
+  },
+};
+
+/** The page's languages, in the switcher's order. */
+export const DOWNLOAD_LANGS: readonly DownloadPageLang[] = ["en", "ar", "tr"];
+
+/** Each language's own name, for the switcher. */
+export const DOWNLOAD_LANG_NAMES: Record<DownloadPageLang, string> = { en: "English", ar: "العربية", tr: "Türkçe" };

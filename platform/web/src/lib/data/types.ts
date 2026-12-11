@@ -994,8 +994,24 @@ export interface App {
    */
   movedAt?: Date | null;
   movedToClientId?: string | null;
+  /**
+   * 262 The address of the app's download page, `/get/<slug>`: made from
+   * the app's name the first time it's needed (lib/download-page/slug.ts),
+   * unique and never changed. Null or missing: none yet; demo apps never get one.
+   */
+  downloadSlug?: string | null;
+  /** 262 The owner's own headline and words on the download page; null or missing: the store listing's. */
+  downloadPage?: DownloadPageSettings | null;
   createdAt: Date;
   updatedAt: Date;
+}
+
+/** 262 The download page's languages: the visitor's, among Yallapp's three. */
+export type DownloadPageLang = "en" | "ar" | "tr";
+
+/** 262 The owner's own words on the download page, in each language they wrote them in. */
+export interface DownloadPageSettings {
+  texts: Partial<Record<DownloadPageLang, { headline: string; words: string }>>;
 }
 
 /** 46 One check of "Check links": what was looked at and what was wrong, in plain words. */

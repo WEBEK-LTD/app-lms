@@ -1,5 +1,6 @@
 import type { DataStore } from "../data/store";
 import type { Activation, App, PublishingRequest } from "../data/types";
+import { liveStoreUrl } from "../app/version-policy";
 import { compareVersions, parseVersion } from "../semver";
 import { siteLinkBase, type LinkKind } from "./table";
 
@@ -69,11 +70,28 @@ export function wordpressTarget(app: App, activation: Activation | null, kind: L
   return `${base}/${kind}/${encodeURIComponent(id)}`;
 }
 
-/** The app's store pages: Google Play from its package, the others once our team marked them live. */
-export function storeLinks(app: App, request: PublishingRequest | null): { googlePlay: string | null; appStore: string | null } {
-  const live = (track: { status: string; storeUrl?: string | null } | null | undefined) => (track?.status === "live" && track.storeUrl ? track.storeUrl : null);
+/** Google Play's page of an Android package. */
+export function playStoreUrl(androidPackage: string): string {
+  return `https://play.google.com/store/apps/details?id=${encodeURIComponent(androidPackage)}`;
+}
+
+/**
+ * The app's store pages, each only where the app is really live (262: a
+ * link to a store page that isn't there yet is a dead end).
+ *
+ * - Google Play: once our team marked it live (its link), or once one of the
+ *   app's builds released a version to Google Play's production through its
+ *   API (`rollout.android`, whoever publishes: our team or the owner with
+ *   their own Play key). Google Play takes only a draft until the app's first
+ *   release is sent by hand in Play Console, and a draft never sets it, so a
+ *   release that went out means the app is on the store.
+ * - The App Store: once our team marked it live (its link). Its address
+ *   carries Apple's own app ID, which only the team's link gives.
+ */
+export function storeLinks(app: Pick<App, "androidPackage" | "rollout">, request: PublishingRequest | null): { googlePlay: string | null; appStore: string | null } {
+  const released = Boolean(app.rollout?.android) && app.androidPackage ? playStoreUrl(app.androidPackage) : null;
   return {
-    googlePlay: app.androidPackage ? `https://play.google.com/store/apps/details?id=${encodeURIComponent(app.androidPackage)}` : null,
-    appStore: live(request?.ios ?? null),
+    googlePlay: liveStoreUrl(request?.android) ?? released,
+    appStore: liveStoreUrl(request?.ios),
   };
 }
