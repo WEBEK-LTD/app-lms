@@ -53,7 +53,7 @@ import { handleTradeIn } from "./trade-in";
 import { draftLayout, lookAndLanguages, publishedLayout } from "../pages/layout";
 import { screenTextForms } from "../demo/screen-text-forms";
 import type { OtpSender } from "./otp-sender";
-import { parseAnyPhone, parsePhone, type Phone } from "./phone";
+import { parseReviewPhone, parseSignInPhone, type Phone } from "./phone";
 import { hasFeature, type PlanInfo } from "../plans";
 import { DEMO_LIMITS, DEMO_SIGN_IN, DEMO_USER_NAME } from "../demo/constants";
 import { recordDemoVisit } from "../live-activity/demo";
@@ -253,7 +253,7 @@ async function userLimitReached(ctx: HostedContext, phone: string | null, email:
   const limit = ctx.plan?.limits.appUsers ?? null;
   if (limit === null) return false;
   const settings = hostedSettings(ctx.app);
-  if (phone && settings.reviewPhone && parseAnyPhone(settings.reviewPhone, appPhoneCode(ctx.app, ctx.ownerCountry))?.e164 === phone) return false;
+  if (phone && settings.reviewPhone && parseReviewPhone(settings.reviewPhone, appPhoneCode(ctx.app, ctx.ownerCountry))?.e164 === phone) return false;
   if (email && isReviewEmail(settings, email)) return false;
   const count = await ctx.store.countHostedUsers(ctx.app.id);
   if (count < limit) return false;
@@ -824,7 +824,7 @@ async function limited(ctx: HostedContext, rule: RateLimitRule, subject: string)
 
 function isReviewPhone(settings: HostedSettings, phone: Phone): boolean {
   if (!settings.reviewPhone || !settings.reviewCode) return false;
-  return parseAnyPhone(settings.reviewPhone, settings.defaultCountryCode)?.e164 === phone.e164;
+  return parseReviewPhone(settings.reviewPhone, settings.defaultCountryCode)?.e164 === phone.e164;
 }
 
 /** 19 The store review email address (for apps that sign in by email only), with its code set. */
@@ -835,7 +835,7 @@ function isReviewEmail(settings: HostedSettings, email: string): boolean {
 
 /** 38 The account of the store review number or address. */
 function isReviewUser(settings: HostedSettings, user: HostedUser): boolean {
-  const phone = user.phone ? parseAnyPhone(user.phone, settings.defaultCountryCode) : null;
+  const phone = user.phone ? parseReviewPhone(user.phone, settings.defaultCountryCode) : null;
   return (phone !== null && isReviewPhone(settings, phone)) || (user.email !== null && isReviewEmail(settings, user.email));
 }
 
@@ -901,7 +901,8 @@ async function demoSession(ctx: HostedContext, rawDevice: Record<string, unknown
 }
 
 async function requestCode(ctx: HostedContext, body: Record<string, unknown>): Promise<HostedResult> {
-  const phone = parsePhone(body.country_code, body.phone);
+  // 261 The store review number signs in even when it isn't a real number.
+  const phone = parseSignInPhone(body.country_code, body.phone, ctx.app.demo ? null : hostedSettings(ctx.app).reviewPhone);
   if (!phone) return error(400, "invalid_phone", "Please enter a valid mobile number.");
   if (ctx.app.demo) return requestDemoCode(ctx, phone);
   const settings = hostedSettings(ctx.app);
@@ -1236,7 +1237,7 @@ async function passwordLogin(ctx: HostedContext, body: Record<string, unknown>):
     find = () => ctx.store.getHostedEmailUser(ctx.app.id, email!);
   } else if (body.phone !== undefined) {
     way = "phone";
-    phone = parsePhone(body.country_code, body.phone);
+    phone = parseSignInPhone(body.country_code, body.phone, settings.reviewPhone);
     if (!phone) return error(400, "invalid_phone", "Please enter a valid mobile number.");
     subject = `p:${phone.e164}`;
     review = isReviewPhone(settings, phone);

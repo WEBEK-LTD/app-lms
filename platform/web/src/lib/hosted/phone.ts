@@ -56,3 +56,40 @@ export function parseAnyPhone(value: string, defaultCountryCode: string): Phone 
   }
   return parsePhone(defaultCountryCode, raw);
 }
+
+/**
+ * 261 The store review number: no message is ever sent to it, so it need
+ * not be a real number. A number that parses as a real one is kept as that;
+ * otherwise a "+" (or "00") number of 8 to 15 digits whose country calling
+ * code exists is taken as typed ("+1 555 000 0000", "+44 7700 900000").
+ * Without "+", it is read with [defaultCountryCode] like any number.
+ */
+export function parseReviewPhone(value: string, defaultCountryCode: string): Phone | null {
+  const real = parseAnyPhone(value, defaultCountryCode);
+  if (real) return real;
+  const raw = value.trim();
+  if (!raw.startsWith("+") && !raw.startsWith("00")) return null;
+  const digits = raw.replace(/\D+/g, "").replace(/^00/, "");
+  if (digits.length < 8 || digits.length > 15) return null;
+  const parsed = parsePhoneNumberFromString(`+${digits}`);
+  if (!parsed?.countryCallingCode) return null;
+  const cc = parsed.countryCallingCode;
+  const number = digits.slice(cc.length).replace(/^0+/, "");
+  if (number === "") return null;
+  return { countryCode: `+${cc}`, number, e164: `+${cc}${number}` };
+}
+
+/**
+ * 261 A number typed at sign-in: a real one, or the app's store review
+ * number when it isn't a real number ([reviewE164], saved with its country
+ * code).
+ */
+export function parseSignInPhone(countryCode: unknown, number: unknown, reviewE164: string | null | undefined): Phone | null {
+  const real = parsePhone(countryCode, number);
+  if (real || !reviewE164) return real;
+  const cc = String(countryCode ?? "").replace(/\D+/g, "");
+  const raw = String(number ?? "").trim();
+  const typed = raw.startsWith("+") || raw.startsWith("00") ? raw : `+${cc}${raw.replace(/\D+/g, "").replace(/^0+/, "")}`;
+  const review = parseReviewPhone(typed, `+${cc}`);
+  return review && review.e164 === reviewE164 ? review : null;
+}
