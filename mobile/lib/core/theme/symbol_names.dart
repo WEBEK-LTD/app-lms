@@ -249,6 +249,12 @@ const symbolsByName = <String, IconData>{
   'gavel': Symbols.gavel_rounded,
   'badge': Symbols.badge_rounded,
   'translate': Symbols.translate_rounded,
+  // 260 A car showroom's.
+  'car_rental': Symbols.car_rental_rounded,
+  'garage': Symbols.garage_rounded,
+  'electric_car': Symbols.electric_car_rounded,
+  'local_gas_station': Symbols.local_gas_station_rounded,
+  'car_repair': Symbols.car_repair_rounded,
 };
 
 /// Shown for a name the app doesn't have.

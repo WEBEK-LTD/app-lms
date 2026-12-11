@@ -28,6 +28,7 @@ const t = (en: string, ar: string, tr: string) => ({ en, ar, tr });
 const LMS = ["lms"] as const;
 const SCHOOL = ["school"] as const;
 const TRAVEL = ["travel"] as const;
+const SHOWROOM = ["car_showroom"] as const;
 
 export const INNER_SCREENS: readonly InnerScreen[] = [
   // Every app's account.
@@ -116,6 +117,10 @@ export const INNER_SCREENS: readonly InnerScreen[] = [
   { id: "boarding_pass", path: "/travel/trip/:id/passes", types: TRAVEL, title: null },
   { id: "manage_booking", path: "/travel/trip/:id/manage", types: TRAVEL, title: null },
   { id: "review_stay", path: "/travel/trip/:id/review", types: TRAVEL, title: null },
+  // 260 A car showroom: a car's page, booking its test drive and renting it (each screen's top is its own).
+  { id: "showroom_car", path: "/showroom/car/:id", types: SHOWROOM, title: null },
+  { id: "showroom_test_drive", path: "/showroom/car/:id/test-drive", types: SHOWROOM, title: null },
+  { id: "showroom_rental", path: "/showroom/car/:id/rent", types: SHOWROOM, title: null },
 ];
 
 export const INNER_SCREEN_IDS = INNER_SCREENS.map((s) => s.id);
@@ -159,6 +164,9 @@ const NAMES: Record<string, string> = {
   boarding_pass: "Boarding passes",
   manage_booking: "Changing a booking",
   review_stay: "Reviewing a stay",
+  showroom_car: "A car's page",
+  showroom_test_drive: "Booking a test drive",
+  showroom_rental: "Renting a car",
 };
 
 /** A screen's name in the editor and in messages. */

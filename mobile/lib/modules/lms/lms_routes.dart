@@ -92,7 +92,12 @@ final lmsModule = AppModule(
     BuiltInScreen.communityQuestions ||
     BuiltInScreen.communityGroups ||
     BuiltInScreen.communityProfile ||
-    BuiltInScreen.communityMessages => null,
+    BuiltInScreen.communityMessages ||
+    BuiltInScreen.showroomCars ||
+    BuiltInScreen.showroomRent ||
+    BuiltInScreen.showroomSell ||
+    BuiltInScreen.showroomSaved ||
+    BuiltInScreen.myShowroom => null,
     BuiltInScreen.sendParcel ||
     BuiltInScreen.shipments ||
     BuiltInScreen.courier ||

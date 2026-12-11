@@ -1212,6 +1212,13 @@
       "when": 1796725403841,
       "tag": "0189_custom_app_looks",
       "breakpoints": true
+    },
+    {
+      "idx": 174,
+      "version": "5",
+      "when": 1796954045429,
+      "tag": "0190_car_showroom",
+      "breakpoints": true
     }
   ]
 }

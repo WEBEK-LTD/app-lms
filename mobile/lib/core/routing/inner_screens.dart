@@ -85,4 +85,7 @@ const Map<String, String> innerScreenPaths = {
   'boarding_pass': '/travel/trip/:id/passes',
   'manage_booking': '/travel/trip/:id/manage',
   'review_stay': '/travel/trip/:id/review',
+  'showroom_car': '/showroom/car/:id',
+  'showroom_test_drive': '/showroom/car/:id/test-drive',
+  'showroom_rental': '/showroom/car/:id/rent',
 };

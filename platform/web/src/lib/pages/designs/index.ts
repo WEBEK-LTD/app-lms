@@ -11,6 +11,8 @@ import { CHARITY_DESIGNS, EVENTS_DESIGNS, NEWS_DESIGNS, REAL_ESTATE_DESIGNS } fr
 import { SCHOOL_DESIGNS } from "./school";
 import { TRAVEL_DESIGNS } from "./travel";
 import { COMMUNITY_DESIGNS } from "./community";
+// 260 B The car showroom.
+import { SHOWROOM_DESIGNS } from "./showroom";
 import { DELIVERY_DESIGNS, FOOD_DESIGNS, MARKET_DESIGNS, RIDES_DESIGNS, TAXI_DESIGNS } from "./transport";
 import { RESTAURANT_DESIGNS, STORE_DESIGNS } from "./store";
 
@@ -53,6 +55,8 @@ const MENU_ICONS: Record<string, string> = {
   admissions: "school",
   teach: "school",
   packages: "luggage",
+  // 260 B Selling your car to the showroom.
+  sell: "sell",
 };
 
 export const DESIGNS: readonly Design[] = [
@@ -76,6 +80,7 @@ export const DESIGNS: readonly Design[] = [
   ...SCHOOL_DESIGNS,
   ...TRAVEL_DESIGNS,
   ...COMMUNITY_DESIGNS,
+  ...SHOWROOM_DESIGNS,
 ]
   .map(withHeader)
   .map(withCompanyPages);

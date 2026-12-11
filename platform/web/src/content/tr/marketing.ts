@@ -273,6 +273,7 @@ export const TR_MARKETING: MarketingTranslation = {
     // 154 The travel kind, as Studio names it (i18n/dashboard/studio.ts kindTravel).
     "Travel: hotels and flights": "Seyahat: oteller ve uçuşlar",
     Community: "Topluluk",
+    "Car showroom": "Otomobil galerisi",
   },
   solutions: {
     food: {

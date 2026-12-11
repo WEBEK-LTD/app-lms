@@ -2125,6 +2125,212 @@
       ]
     },
     {
+      "name": "Showroom",
+      "description": "Roadmap 260. Car showroom apps (one showroom per app), on Yallapp's hosted API. The showroom enters its new and used cars for sale and its cars for rent (make, model, year, trim, body, fuel, transmission, mileage, colour, price or daily and weekly rates, photos, features, a used car's inspection) in the dashboard. People search and filter the cars, save them, and buy by contact only: they ask about a car or for a quote or a call back, book a test drive of a car for sale, or offer the showroom their own car with photos; nothing is paid in the app for a car for sale. A car for rent is booked for some days (never twice on the same day) and paid in the app on the showroom's own payment page, into its own account: all of it, or a deposit (a percent of the rental or a fixed amount) with the rest at pick-up, as the showroom chose, plus a refundable security deposit when the showroom asks one in the app (or at the showroom). The showroom's answers come as `showroom_update` pushes. Messages with the showroom use the chat (`/chat`).",
+      "endpoints": [
+        {
+          "id": "showroomFilters",
+          "method": "GET",
+          "path": "/showroom/filters",
+          "summary": "The search's choices, with their counts",
+          "description": "Roadmap 260. What the search can filter by, from the cars the app shows: how many new, used and rental cars there are, the makes with their models, bodies, fuels, transmissions, colours, and the years, prices, daily rates and mileage they span. `listing` narrows it to the cars for sale or for rent (the counts stay the whole showroom's).",
+          "access": "optional"
+        },
+        {
+          "id": "searchShowroomVehicles",
+          "method": "GET",
+          "path": "/showroom/vehicles",
+          "summary": "The showroom's cars, searched",
+          "description": "Roadmap 260. The cars shown in the app (the showroom's own order, available ones first), searched and filtered. A sold car stays for 14 days, marked `sold`. Prices are in minor units of `ShowroomConfig.currency`. Several makes, bodies or fuels are sent comma-separated. Signed in, each car says whether the person saved it.",
+          "access": "optional"
+        },
+        {
+          "id": "getShowroomVehicle",
+          "method": "GET",
+          "path": "/showroom/vehicles/{vehicle_id}",
+          "summary": "A car's page",
+          "description": "Roadmap 260. Everything the app shows of a car (never its chassis number): its photos, specs, features, a used car's inspection, the monthly instalment estimate when the showroom shows one (an estimate, not a finance offer), what the person can do with it (`can`), and cars like it.",
+          "access": "optional"
+        },
+        {
+          "id": "getShowroomVehicleAvailability",
+          "method": "GET",
+          "path": "/showroom/vehicles/{vehicle_id}/availability",
+          "summary": "The days a car for rent is taken",
+          "description": "Roadmap 260. A car for rent's taken days between `from` (today by default) and `to` (90 days later by default; at most a year), as ranges (`to` is the day it is free again: a return day can be the next pick-up), and the showroom's closed weekdays. `bookable`: the car can be rented in the app now.",
+          "access": "optional"
+        },
+        {
+          "id": "getShowroomTestDriveSlots",
+          "method": "GET",
+          "path": "/showroom/vehicles/{vehicle_id}/test-drive-slots",
+          "summary": "A day's test-drive times for a car for sale",
+          "description": "Roadmap 260. The day's slots in the showroom's hours (each `ShowroomConfig.test_drives.minutes` long, starting an hour from now at the soonest), each free or taken. None on a closed day, beyond `days_ahead`, for a sold car or with test drives off.",
+          "access": "optional"
+        },
+        {
+          "id": "quoteShowroomRental",
+          "method": "POST",
+          "path": "/showroom/rentals/quote",
+          "summary": "A rental's price, before booking",
+          "description": "Roadmap 260. The price of renting a car for the days asked, with full insurance and delivery when asked, and how it is paid: all of it in the app, or a deposit in the app and the rest at pick-up (`ShowroomConfig.rentals.payment_mode`), plus the security deposit when there is one. `available`: the car is free those days now. `409`: `too_short`, `too_long`, `too_far`, `closed`, `not_offered` (insurance or delivery), `not_available` (the car isn't rentable). `503 payments_unavailable` while the showroom can't take payments.",
+          "access": "optional"
+        },
+        {
+          "id": "startShowroomUpload",
+          "method": "POST",
+          "path": "/showroom/uploads",
+          "summary": "Start sending a photo of a car to sell",
+          "description": "Roadmap 260. A photo (JPEG, PNG or WebP) up to 8 MB of the car the person offers the showroom, into the app's Media library (413 `storage_full` when its storage is full). Sent in chunks to `upload_url` as chat files are, then `/complete`, then its `id` is sent in `photo_ids` with `POST /me/showroom/sell-requests`.",
+          "access": "signed-in"
+        },
+        {
+          "id": "resumeShowroomUpload",
+          "method": "POST",
+          "path": "/showroom/uploads/{upload_id}/resume",
+          "summary": "A fresh link to carry on with a photo",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "completeShowroomUpload",
+          "method": "POST",
+          "path": "/showroom/uploads/{upload_id}/complete",
+          "summary": "Finish sending a photo",
+          "description": "409 `incomplete` with the offset reached when part of the photo is missing.",
+          "access": "signed-in"
+        },
+        {
+          "id": "listShowroomRentals",
+          "method": "GET",
+          "path": "/me/showroom/rentals",
+          "summary": "The person's rentals",
+          "description": "Newest first. A rental waiting for payment whose hold ended shows as cancelled.",
+          "access": "signed-in"
+        },
+        {
+          "id": "rentShowroomVehicle",
+          "method": "POST",
+          "path": "/me/showroom/rentals",
+          "summary": "Rent a car",
+          "description": "Roadmap 260. Books the car for the days asked, in the car's lock: one car is never rented twice on the same day (`409 not_available` when it was taken meanwhile). The rental waits for payment (`awaiting_payment`) and holds the car for 30 minutes while the person pays what is due now (`due_now_cents`: all of it, or the deposit, and the security deposit when it is paid in the app) on the showroom's payment page (`POST /me/showroom/rentals/{rental_id}/pay`), into the showroom's own account; then it is confirmed, or let go. The contact defaults to the person's own; a phone or an email is needed.",
+          "access": "signed-in"
+        },
+        {
+          "id": "getShowroomRental",
+          "method": "GET",
+          "path": "/me/showroom/rentals/{rental_id}",
+          "summary": "A rental",
+          "description": "The car and days, the price, what was paid, what is still due at pick-up, the security deposit's state, and whether it can still be paid or cancelled.",
+          "access": "signed-in"
+        },
+        {
+          "id": "payShowroomRental",
+          "method": "POST",
+          "path": "/me/showroom/rentals/{rental_id}/pay",
+          "summary": "Pay a rental",
+          "description": "The showroom's payment page for what is due now (`due_now_cents`), good for 60 minutes; the car's hold is kept while it is open. An open page for the same amount is given again. `409 not_payable` when nothing is due in the app.",
+          "access": "signed-in"
+        },
+        {
+          "id": "cancelShowroomRental",
+          "method": "POST",
+          "path": "/me/showroom/rentals/{rental_id}/cancel",
+          "summary": "Cancel a rental",
+          "description": "A rental waiting for payment, or a confirmed one until `ShowroomConfig.rentals.cancel_hours` before its pick-up. Everything paid in the app (the security deposit too) is owed back (`refund_cents`); the showroom refunds it from its payment account. `409 not_cancellable` otherwise.",
+          "access": "signed-in"
+        },
+        {
+          "id": "listShowroomTestDrives",
+          "method": "GET",
+          "path": "/me/showroom/test-drives",
+          "summary": "The person's test drives",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "bookShowroomTestDrive",
+          "method": "POST",
+          "path": "/me/showroom/test-drives",
+          "summary": "Ask for a test drive",
+          "description": "Roadmap 260. A slot of `GET /showroom/vehicles/{vehicle_id}/test-drive-slots` for a car for sale (no payment). It is `requested` until the showroom confirms it (`showroom_update` push). `409`: `slot_unavailable` (not a slot of that day), `slot_taken` (taken meanwhile), `not_available` (sold), `too_many` (20 waiting already).",
+          "access": "signed-in"
+        },
+        {
+          "id": "cancelShowroomTestDrive",
+          "method": "POST",
+          "path": "/me/showroom/test-drives/{test_drive_id}/cancel",
+          "summary": "Cancel a test drive",
+          "description": "Before it starts. `409 not_cancellable` otherwise.",
+          "access": "signed-in"
+        },
+        {
+          "id": "listShowroomSellRequests",
+          "method": "GET",
+          "path": "/me/showroom/sell-requests",
+          "summary": "The cars the person offered the showroom",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "offerShowroomCar",
+          "method": "POST",
+          "path": "/me/showroom/sell-requests",
+          "summary": "Offer the showroom your car",
+          "description": "Roadmap 260. \"Sell your car\": the car's make, model, year, mileage and up to 12 photos (sent first with `POST /showroom/uploads`), the price asked (or none, for an offer), and how to reach the person. The showroom answers with an offer or a message (`showroom_update` push). `409 too_many` with 20 waiting already.",
+          "access": "signed-in"
+        },
+        {
+          "id": "getShowroomSellRequest",
+          "method": "GET",
+          "path": "/me/showroom/sell-requests/{sell_request_id}",
+          "summary": "A car the person offered",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "listShowroomInquiries",
+          "method": "GET",
+          "path": "/me/showroom/inquiries",
+          "summary": "The person's inquiries",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "sendShowroomInquiry",
+          "method": "POST",
+          "path": "/me/showroom/inquiries",
+          "summary": "Ask about a car, or ask for a quote or a call back",
+          "description": "Roadmap 260. A question (a message is needed), a quote request or a call-back request, about a car (`vehicle_id`) or the showroom. The showroom's answer comes as a `showroom_update` push and in `reply`. `403 feature_disabled` while the showroom has inquiries off.",
+          "access": "signed-in"
+        },
+        {
+          "id": "listShowroomSaved",
+          "method": "GET",
+          "path": "/me/showroom/saved",
+          "summary": "The person's saved cars",
+          "description": "Cars no longer shown are left out.",
+          "access": "signed-in"
+        },
+        {
+          "id": "saveShowroomVehicle",
+          "method": "PUT",
+          "path": "/me/showroom/saved/{vehicle_id}",
+          "summary": "Save a car",
+          "description": null,
+          "access": "signed-in"
+        },
+        {
+          "id": "unsaveShowroomVehicle",
+          "method": "DELETE",
+          "path": "/me/showroom/saved/{vehicle_id}",
+          "summary": "Stop saving a car",
+          "description": null,
+          "access": "signed-in"
+        }
+      ]
+    },
+    {
       "name": "Rides",
       "description": "Roadmap 105.2. Ride hailing, on Yallapp's hosted API. The rider sets the pickup and the drop-off, sees each of the company's vehicle types with its fare (`POST /rides/estimate`) and asks for a ride now or, when the company allows it, at a later time (`POST /rides`). The company's drivers get the request one at a time, nearest first, each with a few seconds to accept (`RidesConfig.matching`), or the company gives it to a driver from the dashboard. The rider follows the driver to the pickup and along the ride on the map, can share the ride with a link, call the company's emergency number, cancel (with the company's fee once the free minutes after a driver accepted are over), pay the fare in cash to the driver or by card on the company's payment page, and rate the driver. Fares, fees and the company's share are the company's: Yallapp sets none of them.",
       "endpoints": [

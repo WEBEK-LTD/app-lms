@@ -301,6 +301,26 @@ import type {
   TravelSettings,
 } from "./types";
 import { flightIdsOf, holdsOf, holdsOn } from "../travel/holds";
+import type {
+  ShowroomInquiry,
+  ShowroomInquiryInput,
+  ShowroomInquiryStatus,
+  ShowroomQuery,
+  ShowroomRental,
+  ShowroomRentalInput,
+  ShowroomRentalPatch,
+  ShowroomRentalStatus,
+  ShowroomSellRequest,
+  ShowroomSellRequestInput,
+  ShowroomSellStatus,
+  ShowroomSettings,
+  ShowroomTestDrive,
+  ShowroomTestDriveInput,
+  ShowroomTestDriveStatus,
+  ShowroomVehicle,
+  ShowroomVehicleInput,
+} from "./types";
+import { rentalHoldsOn, testDriveHolding, testDriveWindow } from "../showroom/holds";
 
 const clone = <T>(value: T): T => structuredClone(value);
 
@@ -5334,6 +5354,212 @@ export class MemoryStore implements DataStore {
   async deleteTravelAlert(appId: string, userId: number, id: number): Promise<void> {
     const alert = this.travelAlerts.get(id);
     if (alert && alert.appId === appId && alert.userId === userId) this.travelAlerts.delete(id);
+  }
+
+  // 260 The car showroom
+
+  private showroomSettings = new Map<string, ShowroomSettings>();
+  private showroomVehicles = new Map<number, ShowroomVehicle>();
+  private showroomRentals = new Map<number, ShowroomRental>();
+  private showroomTestDrives = new Map<number, ShowroomTestDrive>();
+  private showroomSellRequests = new Map<number, ShowroomSellRequest>();
+  private showroomInquiries = new Map<number, ShowroomInquiry>();
+  private showroomSaved = new Map<string, { appId: string; userId: number; vehicleId: number; at: Date }>();
+  private nextShowroomId = { vehicle: 1, rental: 1, testDrive: 1, sell: 1, inquiry: 1 };
+
+  /** A page of a showroom list, newest first, with the query's filters and search. */
+  private showroomPage<T extends { appId: string; userId: number | null; status: string; createdAt: Date; id: number; contact: { name: string; phone: string | null } }, S extends string>(
+    rows: Iterable<T>,
+    query: ShowroomQuery<S>,
+    vehicleOf: (row: T) => number | null,
+    extra: (row: T) => string = () => "",
+  ): { items: T[]; total: number } {
+    const search = query.search?.trim().toLowerCase() ?? "";
+    const all = [...rows]
+      .filter(
+        (r) =>
+          r.appId === query.appId &&
+          (query.userId === undefined || r.userId === query.userId) &&
+          (query.vehicleId === undefined || vehicleOf(r) === query.vehicleId) &&
+          (!query.statuses || (query.statuses as string[]).includes(r.status)) &&
+          (!search || extra(r).toLowerCase().includes(search) || r.contact.name.toLowerCase().includes(search) || (r.contact.phone ?? "").includes(search)),
+      )
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime() || b.id - a.id);
+    const start = (query.page - 1) * query.perPage;
+    return { items: all.slice(start, start + query.perPage).map(clone), total: all.length };
+  }
+
+  async getShowroomSettings(appId: string): Promise<ShowroomSettings | null> {
+    const saved = this.showroomSettings.get(appId);
+    return saved ? clone(saved) : null;
+  }
+
+  async saveShowroomSettings(appId: string, settings: ShowroomSettings, _now?: Date): Promise<void> {
+    void _now;
+    this.showroomSettings.set(appId, clone(settings));
+  }
+
+  async listShowroomVehicles(appId: string): Promise<ShowroomVehicle[]> {
+    return [...this.showroomVehicles.values()].filter((v) => v.appId === appId).sort((a, b) => a.position - b.position || a.id - b.id).map(clone);
+  }
+
+  async getShowroomVehicle(appId: string, id: number): Promise<ShowroomVehicle | null> {
+    const vehicle = this.showroomVehicles.get(id);
+    return vehicle && vehicle.appId === appId ? clone(vehicle) : null;
+  }
+
+  async createShowroomVehicle(input: ShowroomVehicleInput, now: Date): Promise<ShowroomVehicle> {
+    const vehicle: ShowroomVehicle = { ...clone(input), id: this.nextShowroomId.vehicle++, createdAt: now, updatedAt: now };
+    this.showroomVehicles.set(vehicle.id, clone(vehicle));
+    return vehicle;
+  }
+
+  async updateShowroomVehicle(appId: string, id: number, patch: Partial<ShowroomVehicleInput>, now: Date): Promise<void> {
+    const vehicle = this.showroomVehicles.get(id);
+    if (vehicle && vehicle.appId === appId) this.showroomVehicles.set(id, clone({ ...vehicle, ...patch, appId, id, updatedAt: now }));
+  }
+
+  async deleteShowroomVehicle(appId: string, id: number): Promise<void> {
+    if (this.showroomVehicles.get(id)?.appId !== appId) return;
+    this.showroomVehicles.delete(id);
+    for (const [key, s] of this.showroomSaved) if (s.appId === appId && s.vehicleId === id) this.showroomSaved.delete(key);
+  }
+
+  private showroomHoldsNow(appId: string, vehicleId: number, from: string, to: string, now: Date, except?: number): ShowroomRental[] {
+    return [...this.showroomRentals.values()].filter((r) => r.appId === appId && r.id !== except && rentalHoldsOn(r, vehicleId, from, to, now)).map(clone);
+  }
+
+  async createShowroomRental(input: ShowroomRentalInput, check: (others: ShowroomRental[]) => string | null, now: Date): Promise<{ ok: true; rental: ShowroomRental } | { ok: false; reason: string }> {
+    const refused = check(this.showroomHoldsNow(input.appId, input.vehicleId, input.pickupDate, input.returnDate, now));
+    if (refused) return { ok: false, reason: refused };
+    const rental: ShowroomRental = { ...clone(input), id: this.nextShowroomId.rental++ };
+    this.showroomRentals.set(rental.id, clone(rental));
+    return { ok: true, rental };
+  }
+
+  async updateShowroomRental(
+    appId: string,
+    id: number,
+    patch: ShowroomRentalPatch,
+    expect: { statuses: ShowroomRentalStatus[]; check?: (others: ShowroomRental[], next: ShowroomRental) => string | null },
+    now: Date,
+  ): Promise<{ ok: true; rental: ShowroomRental } | { ok: false; reason: string }> {
+    const rental = this.showroomRentals.get(id);
+    if (!rental || rental.appId !== appId) return { ok: false, reason: "not_found" };
+    if (!expect.statuses.includes(rental.status)) return { ok: false, reason: "invalid_status" };
+    const next: ShowroomRental = clone({ ...rental, ...patch, id, appId, createdAt: rental.createdAt, updatedAt: now });
+    if (expect.check) {
+      const refused = expect.check(this.showroomHoldsNow(appId, next.vehicleId, next.pickupDate, next.returnDate, now, id), next);
+      if (refused) return { ok: false, reason: refused };
+    }
+    this.showroomRentals.set(id, clone(next));
+    return { ok: true, rental: next };
+  }
+
+  async getShowroomRental(appId: string, id: number): Promise<ShowroomRental | null> {
+    const rental = this.showroomRentals.get(id);
+    return rental && rental.appId === appId ? clone(rental) : null;
+  }
+
+  async listShowroomRentals(query: ShowroomQuery<ShowroomRentalStatus>): Promise<{ items: ShowroomRental[]; total: number }> {
+    return this.showroomPage(this.showroomRentals.values(), query, (r) => r.vehicleId, (r) => r.reference);
+  }
+
+  async listShowroomRentalHolds(appId: string, vehicleId: number, from: string, to: string, now: Date): Promise<ShowroomRental[]> {
+    return this.showroomHoldsNow(appId, vehicleId, from, to, now);
+  }
+
+  async createShowroomTestDrive(input: ShowroomTestDriveInput, check: (others: ShowroomTestDrive[]) => string | null): Promise<{ ok: true; testDrive: ShowroomTestDrive } | { ok: false; reason: string }> {
+    const { from, to } = testDriveWindow(input.startsAt);
+    const others = [...this.showroomTestDrives.values()]
+      .filter((d) => d.appId === input.appId && d.vehicleId === input.vehicleId && testDriveHolding(d) && d.startsAt >= from && d.startsAt < to)
+      .map(clone);
+    const refused = check(others);
+    if (refused) return { ok: false, reason: refused };
+    const testDrive: ShowroomTestDrive = { ...clone(input), id: this.nextShowroomId.testDrive++ };
+    this.showroomTestDrives.set(testDrive.id, clone(testDrive));
+    return { ok: true, testDrive };
+  }
+
+  async updateShowroomTestDrive(appId: string, id: number, patch: Partial<Omit<ShowroomTestDrive, "id" | "appId" | "createdAt">>, now: Date): Promise<ShowroomTestDrive | null> {
+    const drive = this.showroomTestDrives.get(id);
+    if (!drive || drive.appId !== appId) return null;
+    const next = clone({ ...drive, ...patch, id, appId, createdAt: drive.createdAt, updatedAt: now });
+    this.showroomTestDrives.set(id, clone(next));
+    return next;
+  }
+
+  async getShowroomTestDrive(appId: string, id: number): Promise<ShowroomTestDrive | null> {
+    const drive = this.showroomTestDrives.get(id);
+    return drive && drive.appId === appId ? clone(drive) : null;
+  }
+
+  async listShowroomTestDrives(query: ShowroomQuery<ShowroomTestDriveStatus> & { from?: Date; to?: Date }): Promise<{ items: ShowroomTestDrive[]; total: number }> {
+    if (!query.from && !query.to) return this.showroomPage(this.showroomTestDrives.values(), query, (d) => d.vehicleId);
+    const all = this.showroomPage(this.showroomTestDrives.values(), { ...query, page: 1, perPage: Number.MAX_SAFE_INTEGER }, (d) => d.vehicleId)
+      .items.filter((d) => (!query.from || d.startsAt >= query.from) && (!query.to || d.startsAt < query.to))
+      .sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime() || a.id - b.id);
+    const start = (query.page - 1) * query.perPage;
+    return { items: all.slice(start, start + query.perPage), total: all.length };
+  }
+
+  async createShowroomSellRequest(input: ShowroomSellRequestInput): Promise<ShowroomSellRequest> {
+    const request: ShowroomSellRequest = { ...clone(input), id: this.nextShowroomId.sell++ };
+    this.showroomSellRequests.set(request.id, clone(request));
+    return request;
+  }
+
+  async updateShowroomSellRequest(appId: string, id: number, patch: Partial<Omit<ShowroomSellRequest, "id" | "appId" | "createdAt">>, now: Date): Promise<ShowroomSellRequest | null> {
+    const request = this.showroomSellRequests.get(id);
+    if (!request || request.appId !== appId) return null;
+    const next = clone({ ...request, ...patch, id, appId, createdAt: request.createdAt, updatedAt: now });
+    this.showroomSellRequests.set(id, clone(next));
+    return next;
+  }
+
+  async getShowroomSellRequest(appId: string, id: number): Promise<ShowroomSellRequest | null> {
+    const request = this.showroomSellRequests.get(id);
+    return request && request.appId === appId ? clone(request) : null;
+  }
+
+  async listShowroomSellRequests(query: ShowroomQuery<ShowroomSellStatus>): Promise<{ items: ShowroomSellRequest[]; total: number }> {
+    return this.showroomPage(this.showroomSellRequests.values(), query, () => null, (r) => `${r.make} ${r.model}`);
+  }
+
+  async createShowroomInquiry(input: ShowroomInquiryInput): Promise<ShowroomInquiry> {
+    const inquiry: ShowroomInquiry = { ...clone(input), id: this.nextShowroomId.inquiry++ };
+    this.showroomInquiries.set(inquiry.id, clone(inquiry));
+    return inquiry;
+  }
+
+  async updateShowroomInquiry(appId: string, id: number, patch: Partial<Omit<ShowroomInquiry, "id" | "appId" | "createdAt">>, now: Date): Promise<ShowroomInquiry | null> {
+    const inquiry = this.showroomInquiries.get(id);
+    if (!inquiry || inquiry.appId !== appId) return null;
+    const next = clone({ ...inquiry, ...patch, id, appId, createdAt: inquiry.createdAt, updatedAt: now });
+    this.showroomInquiries.set(id, clone(next));
+    return next;
+  }
+
+  async getShowroomInquiry(appId: string, id: number): Promise<ShowroomInquiry | null> {
+    const inquiry = this.showroomInquiries.get(id);
+    return inquiry && inquiry.appId === appId ? clone(inquiry) : null;
+  }
+
+  async listShowroomInquiries(query: ShowroomQuery<ShowroomInquiryStatus>): Promise<{ items: ShowroomInquiry[]; total: number }> {
+    return this.showroomPage(this.showroomInquiries.values(), query, (i) => i.vehicleId, (i) => i.message);
+  }
+
+  async listShowroomSaved(appId: string, userId: number): Promise<number[]> {
+    return [...this.showroomSaved.values()]
+      .filter((s) => s.appId === appId && s.userId === userId)
+      .sort((a, b) => b.at.getTime() - a.at.getTime())
+      .map((s) => s.vehicleId);
+  }
+
+  async setShowroomSaved(appId: string, userId: number, vehicleId: number, saved: boolean, now: Date): Promise<void> {
+    const key = `${appId}:${userId}:${vehicleId}`;
+    if (!saved) this.showroomSaved.delete(key);
+    else if (!this.showroomSaved.has(key)) this.showroomSaved.set(key, { appId, userId, vehicleId, at: now });
   }
 
   private vehicleTypes = new Map<number, VehicleType>();

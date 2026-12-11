@@ -77,6 +77,11 @@ final bookingsModule = AppModule(
     BuiltInScreen.communityGroups ||
     BuiltInScreen.communityProfile ||
     BuiltInScreen.communityMessages ||
+    BuiltInScreen.showroomCars ||
+    BuiltInScreen.showroomRent ||
+    BuiltInScreen.showroomSell ||
+    BuiltInScreen.showroomSaved ||
+    BuiltInScreen.myShowroom ||
     BuiltInScreen.club ||
     BuiltInScreen.foodOrders ||
     BuiltInScreen.restaurant ||

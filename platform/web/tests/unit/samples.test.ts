@@ -61,6 +61,8 @@ const EXPECTED: Record<SampleList, [number, number]> = {
   // 126 Safra's four hotels, and twelve weeks of its flights.
   hotels: [4, 4],
   flights: [295, 320],
+  // 260 B The showroom's eleven cars: nine for sale (new, used, two classics) and two for rent.
+  showroom_cars: [11, 11],
 };
 
 /** The lists 110.2's samples fill: all but the school demo's own. */

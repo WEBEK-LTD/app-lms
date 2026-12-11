@@ -111,6 +111,27 @@ import type {
   TravelSettings,
 } from "./types";
 import { holdsOf, holdsOn } from "../travel/holds";
+import type {
+  ShowroomInquiry,
+  ShowroomInquiryInput,
+  ShowroomInquiryStatus,
+  ShowroomQuery,
+  ShowroomRental,
+  ShowroomRentalInput,
+  ShowroomRentalPatch,
+  ShowroomRentalStatus,
+  ShowroomSellRequest,
+  ShowroomSellRequestInput,
+  ShowroomSellStatus,
+  ShowroomSettings,
+  ShowroomTestDrive,
+  ShowroomTestDriveInput,
+  ShowroomTestDriveStatus,
+  ShowroomVehicle,
+  ShowroomVehicleInput,
+} from "./types";
+import { rentalHoldsOn, testDriveWindow } from "../showroom/holds";
+import { inquiryData, rentalData, sellData, testDriveData, vehicleData, type ShowroomInquiryData, type ShowroomRentalData, type ShowroomSellData, type ShowroomTestDriveData, type ShowroomVehicleData } from "../showroom/rows";
 import { alertData, bookingColumns, bookingData, flightData, hotelData, reviewData, roomData, type TravelAlertData, type TravelBookingData, type TravelFlightData, type TravelHotelData, type TravelReviewData, type TravelRoomData } from "../travel/rows";
 import type { AppDeletion, AppDeletionStatus, AppMoveRequest, AppMoveStatus, KeptBillingRecord } from "./types";
 import type { AppStory, GiftOccasion, StoreDelivery, StoreFlashSale, StorePlatformOrder, StorePlatformOrderStatus } from "./types";
@@ -8183,6 +8204,427 @@ export class MysqlStore implements DataStore {
   async deleteTravelAlert(appId: string, userId: number, id: number): Promise<void> {
     const t = schema.travelAlerts;
     await this.run((db) => db.delete(t).where(and(eq(t.appId, appId), eq(t.userId, userId), eq(t.id, id))));
+  }
+
+  // 260 The car showroom
+
+  async getShowroomSettings(appId: string): Promise<ShowroomSettings | null> {
+    const t = schema.showroomSettings;
+    const [row] = await this.run((db) => db.select().from(t).where(eq(t.appId, appId)).limit(1));
+    return row?.settings ?? null;
+  }
+
+  async saveShowroomSettings(appId: string, settings: ShowroomSettings, now: Date): Promise<void> {
+    const t = schema.showroomSettings;
+    await this.run((db) => db.insert(t).values({ appId, settings, updatedAt: now }).onDuplicateKeyUpdate({ set: { settings, updatedAt: now } }));
+  }
+
+  private showroomVehicleOf(row: typeof schema.showroomVehicles.$inferSelect): ShowroomVehicle {
+    return { ...row.data, id: row.id, appId: row.appId, listing: row.listing, status: row.status, active: row.active, featured: row.featured, position: row.position, sample: row.sample, createdAt: row.createdAt, updatedAt: row.updatedAt };
+  }
+
+  async listShowroomVehicles(appId: string): Promise<ShowroomVehicle[]> {
+    const t = schema.showroomVehicles;
+    const rows = await this.run((db) => db.select().from(t).where(eq(t.appId, appId)).orderBy(asc(t.position), asc(t.id)));
+    return rows.map((r) => this.showroomVehicleOf(r));
+  }
+
+  async getShowroomVehicle(appId: string, id: number): Promise<ShowroomVehicle | null> {
+    const t = schema.showroomVehicles;
+    const [row] = await this.run((db) => db.select().from(t).where(and(eq(t.appId, appId), eq(t.id, id))).limit(1));
+    return row ? this.showroomVehicleOf(row) : null;
+  }
+
+  async createShowroomVehicle(input: ShowroomVehicleInput, now: Date): Promise<ShowroomVehicle> {
+    const [result] = await this.run((db) =>
+      db.insert(schema.showroomVehicles).values({
+        appId: input.appId,
+        listing: input.listing,
+        status: input.status,
+        active: input.active,
+        featured: input.featured,
+        position: input.position,
+        sample: input.sample,
+        data: vehicleData(input) as ShowroomVehicleData,
+        createdAt: now,
+        updatedAt: now,
+      }),
+    );
+    return { ...input, id: Number(result.insertId), createdAt: now, updatedAt: now };
+  }
+
+  async updateShowroomVehicle(appId: string, id: number, patch: Partial<ShowroomVehicleInput>, now: Date): Promise<void> {
+    const current = await this.getShowroomVehicle(appId, id);
+    if (!current) return;
+    const next = { ...current, ...patch };
+    const t = schema.showroomVehicles;
+    await this.run((db) =>
+      db
+        .update(t)
+        .set({ listing: next.listing, status: next.status, active: next.active, featured: next.featured, position: next.position, sample: next.sample, data: vehicleData(next) as ShowroomVehicleData, updatedAt: now })
+        .where(and(eq(t.appId, appId), eq(t.id, id))),
+    );
+  }
+
+  async deleteShowroomVehicle(appId: string, id: number): Promise<void> {
+    const t = schema.showroomVehicles;
+    // Its saved marks go with it (the foreign key); rentals, test drives and inquiries keep the car as booked.
+    await this.run((db) => db.delete(t).where(and(eq(t.appId, appId), eq(t.id, id))));
+  }
+
+  private showroomRentalOf(row: typeof schema.showroomRentals.$inferSelect): ShowroomRental {
+    return {
+      ...row.data,
+      id: row.id,
+      appId: row.appId,
+      vehicleId: row.vehicleId,
+      userId: row.userId,
+      reference: row.reference,
+      status: row.status,
+      pickupDate: row.pickupDate,
+      returnDate: row.returnDate,
+      holdUntil: row.holdUntil,
+      sample: row.sample,
+      createdAt: row.createdAt,
+      updatedAt: row.updatedAt,
+    };
+  }
+
+  private showroomRentalValues(rental: Omit<ShowroomRental, "id">) {
+    return {
+      appId: rental.appId,
+      vehicleId: rental.vehicleId,
+      userId: rental.userId,
+      reference: rental.reference,
+      status: rental.status,
+      pickupDate: rental.pickupDate,
+      returnDate: rental.returnDate,
+      holdUntil: rental.holdUntil,
+      sample: rental.sample,
+      data: rentalData(rental) as ShowroomRentalData,
+      createdAt: rental.createdAt,
+      updatedAt: rental.updatedAt,
+    };
+  }
+
+  /** Locks the car's row, then reads the rentals holding it on a day of [from, to) now (not `except`). */
+  private async showroomHoldsLocked(tx: Tx, appId: string, vehicleId: number, from: string, to: string, now: Date, except?: number): Promise<ShowroomRental[]> {
+    const v = schema.showroomVehicles;
+    await tx.select({ id: v.id }).from(v).where(and(eq(v.appId, appId), eq(v.id, vehicleId))).for("update");
+    const r = schema.showroomRentals;
+    const rows = await tx
+      .select()
+      .from(r)
+      .where(
+        and(
+          eq(r.appId, appId),
+          eq(r.vehicleId, vehicleId),
+          inArray(r.status, ["awaiting_payment", "confirmed", "picked_up"]),
+          lt(r.pickupDate, to),
+          gt(r.returnDate, from),
+          except === undefined ? undefined : ne(r.id, except),
+        ),
+      );
+    return rows.map((row) => this.showroomRentalOf(row)).filter((rental) => rentalHoldsOn(rental, vehicleId, from, to, now));
+  }
+
+  async createShowroomRental(input: ShowroomRentalInput, check: (others: ShowroomRental[]) => string | null, now: Date): Promise<{ ok: true; rental: ShowroomRental } | { ok: false; reason: string }> {
+    return this.run((db) =>
+      db.transaction(async (tx) => {
+        const refused = check(await this.showroomHoldsLocked(tx, input.appId, input.vehicleId, input.pickupDate, input.returnDate, now));
+        if (refused) return { ok: false as const, reason: refused };
+        const [result] = await tx.insert(schema.showroomRentals).values(this.showroomRentalValues(input));
+        return { ok: true as const, rental: { ...input, id: Number(result.insertId) } };
+      }),
+    );
+  }
+
+  async updateShowroomRental(
+    appId: string,
+    id: number,
+    patch: ShowroomRentalPatch,
+    expect: { statuses: ShowroomRentalStatus[]; check?: (others: ShowroomRental[], next: ShowroomRental) => string | null },
+    now: Date,
+  ): Promise<{ ok: true; rental: ShowroomRental } | { ok: false; reason: string }> {
+    const r = schema.showroomRentals;
+    return this.run((db) =>
+      db.transaction(async (tx) => {
+        const [row] = await tx
+          .select()
+          .from(r)
+          .where(and(eq(r.appId, appId), eq(r.id, id)))
+          .for("update");
+        if (!row) return { ok: false as const, reason: "not_found" };
+        const current = this.showroomRentalOf(row);
+        if (!expect.statuses.includes(current.status)) return { ok: false as const, reason: "invalid_status" };
+        const next: ShowroomRental = { ...current, ...patch, id, appId, createdAt: current.createdAt, updatedAt: now };
+        if (expect.check) {
+          const refused = expect.check(await this.showroomHoldsLocked(tx, appId, next.vehicleId, next.pickupDate, next.returnDate, now, id), next);
+          if (refused) return { ok: false as const, reason: refused };
+        }
+        const { appId: _app, createdAt: _created, ...values } = this.showroomRentalValues(next);
+        void _app;
+        void _created;
+        await tx.update(r).set(values).where(and(eq(r.appId, appId), eq(r.id, id)));
+        return { ok: true as const, rental: next };
+      }),
+    );
+  }
+
+  async getShowroomRental(appId: string, id: number): Promise<ShowroomRental | null> {
+    const r = schema.showroomRentals;
+    const [row] = await this.run((db) => db.select().from(r).where(and(eq(r.appId, appId), eq(r.id, id))).limit(1));
+    return row ? this.showroomRentalOf(row) : null;
+  }
+
+  /** A search in a showroom list: a column's text or anything in its data. */
+  private showroomSearch(search: string | undefined, column: AnyMySqlColumn | null, data: AnyMySqlColumn): SQL | undefined {
+    const text = search?.trim() ?? "";
+    if (!text) return undefined;
+    const escaped = text.replace(/[%_\\]/g, "\\$&");
+    const inData = like(data, `%${text.replace(/[%_\\"]/g, "\\$&")}%`);
+    return column ? or(like(column, `%${escaped}%`), inData) : inData;
+  }
+
+  async listShowroomRentals(query: ShowroomQuery<ShowroomRentalStatus>): Promise<{ items: ShowroomRental[]; total: number }> {
+    const r = schema.showroomRentals;
+    const where = and(
+      eq(r.appId, query.appId),
+      query.userId === undefined ? undefined : eq(r.userId, query.userId),
+      query.vehicleId === undefined ? undefined : eq(r.vehicleId, query.vehicleId),
+      query.statuses ? inArray(r.status, query.statuses) : undefined,
+      this.showroomSearch(query.search, r.reference, r.data),
+    );
+    const [rows, [total]] = await Promise.all([
+      this.run((db) =>
+        db
+          .select()
+          .from(r)
+          .where(where)
+          .orderBy(desc(r.createdAt), desc(r.id))
+          .limit(query.perPage)
+          .offset((query.page - 1) * query.perPage),
+      ),
+      this.run((db) => db.select({ n: count() }).from(r).where(where)),
+    ]);
+    return { items: rows.map((row) => this.showroomRentalOf(row)), total: total?.n ?? 0 };
+  }
+
+  async listShowroomRentalHolds(appId: string, vehicleId: number, from: string, to: string, now: Date): Promise<ShowroomRental[]> {
+    const r = schema.showroomRentals;
+    const rows = await this.run((db) =>
+      db
+        .select()
+        .from(r)
+        .where(and(eq(r.appId, appId), eq(r.vehicleId, vehicleId), inArray(r.status, ["awaiting_payment", "confirmed", "picked_up"]), lt(r.pickupDate, to), gt(r.returnDate, from))),
+    );
+    return rows.map((row) => this.showroomRentalOf(row)).filter((rental) => rentalHoldsOn(rental, vehicleId, from, to, now));
+  }
+
+  private showroomTestDriveOf(row: typeof schema.showroomTestDrives.$inferSelect): ShowroomTestDrive {
+    return { ...row.data, id: row.id, appId: row.appId, vehicleId: row.vehicleId, userId: row.userId, status: row.status, startsAt: row.startsAt, createdAt: row.createdAt, updatedAt: row.updatedAt };
+  }
+
+  async createShowroomTestDrive(input: ShowroomTestDriveInput, check: (others: ShowroomTestDrive[]) => string | null): Promise<{ ok: true; testDrive: ShowroomTestDrive } | { ok: false; reason: string }> {
+    const d = schema.showroomTestDrives;
+    const v = schema.showroomVehicles;
+    const { from, to } = testDriveWindow(input.startsAt);
+    return this.run((db) =>
+      db.transaction(async (tx) => {
+        await tx.select({ id: v.id }).from(v).where(and(eq(v.appId, input.appId), eq(v.id, input.vehicleId))).for("update");
+        const rows = await tx
+          .select()
+          .from(d)
+          .where(and(eq(d.appId, input.appId), eq(d.vehicleId, input.vehicleId), inArray(d.status, ["requested", "confirmed"]), gte(d.startsAt, from), lt(d.startsAt, to)));
+        const refused = check(rows.map((row) => this.showroomTestDriveOf(row)));
+        if (refused) return { ok: false as const, reason: refused };
+        const [result] = await tx.insert(d).values({
+          appId: input.appId,
+          vehicleId: input.vehicleId,
+          userId: input.userId,
+          status: input.status,
+          startsAt: input.startsAt,
+          data: testDriveData(input) as ShowroomTestDriveData,
+          createdAt: input.createdAt,
+          updatedAt: input.updatedAt,
+        });
+        return { ok: true as const, testDrive: { ...input, id: Number(result.insertId) } };
+      }),
+    );
+  }
+
+  async updateShowroomTestDrive(appId: string, id: number, patch: Partial<Omit<ShowroomTestDrive, "id" | "appId" | "createdAt">>, now: Date): Promise<ShowroomTestDrive | null> {
+    const current = await this.getShowroomTestDrive(appId, id);
+    if (!current) return null;
+    const next: ShowroomTestDrive = { ...current, ...patch, id, appId, createdAt: current.createdAt, updatedAt: now };
+    const d = schema.showroomTestDrives;
+    await this.run((db) =>
+      db
+        .update(d)
+        .set({ vehicleId: next.vehicleId, userId: next.userId, status: next.status, startsAt: next.startsAt, data: testDriveData(next) as ShowroomTestDriveData, updatedAt: now })
+        .where(and(eq(d.appId, appId), eq(d.id, id))),
+    );
+    return next;
+  }
+
+  async getShowroomTestDrive(appId: string, id: number): Promise<ShowroomTestDrive | null> {
+    const d = schema.showroomTestDrives;
+    const [row] = await this.run((db) => db.select().from(d).where(and(eq(d.appId, appId), eq(d.id, id))).limit(1));
+    return row ? this.showroomTestDriveOf(row) : null;
+  }
+
+  async listShowroomTestDrives(query: ShowroomQuery<ShowroomTestDriveStatus> & { from?: Date; to?: Date }): Promise<{ items: ShowroomTestDrive[]; total: number }> {
+    const d = schema.showroomTestDrives;
+    const timed = Boolean(query.from || query.to);
+    const where = and(
+      eq(d.appId, query.appId),
+      query.userId === undefined ? undefined : eq(d.userId, query.userId),
+      query.vehicleId === undefined ? undefined : eq(d.vehicleId, query.vehicleId),
+      query.statuses ? inArray(d.status, query.statuses) : undefined,
+      query.from ? gte(d.startsAt, query.from) : undefined,
+      query.to ? lt(d.startsAt, query.to) : undefined,
+      this.showroomSearch(query.search, null, d.data),
+    );
+    const [rows, [total]] = await Promise.all([
+      this.run((db) =>
+        db
+          .select()
+          .from(d)
+          .where(where)
+          .orderBy(...(timed ? [asc(d.startsAt), asc(d.id)] : [desc(d.createdAt), desc(d.id)]))
+          .limit(query.perPage)
+          .offset((query.page - 1) * query.perPage),
+      ),
+      this.run((db) => db.select({ n: count() }).from(d).where(where)),
+    ]);
+    return { items: rows.map((row) => this.showroomTestDriveOf(row)), total: total?.n ?? 0 };
+  }
+
+  private showroomSellOf(row: typeof schema.showroomSellRequests.$inferSelect): ShowroomSellRequest {
+    return { ...row.data, id: row.id, appId: row.appId, userId: row.userId, status: row.status, createdAt: row.createdAt, updatedAt: row.updatedAt };
+  }
+
+  async createShowroomSellRequest(input: ShowroomSellRequestInput): Promise<ShowroomSellRequest> {
+    const [result] = await this.run((db) =>
+      db.insert(schema.showroomSellRequests).values({ appId: input.appId, userId: input.userId, status: input.status, data: sellData(input) as ShowroomSellData, createdAt: input.createdAt, updatedAt: input.updatedAt }),
+    );
+    return { ...input, id: Number(result.insertId) };
+  }
+
+  async updateShowroomSellRequest(appId: string, id: number, patch: Partial<Omit<ShowroomSellRequest, "id" | "appId" | "createdAt">>, now: Date): Promise<ShowroomSellRequest | null> {
+    const current = await this.getShowroomSellRequest(appId, id);
+    if (!current) return null;
+    const next: ShowroomSellRequest = { ...current, ...patch, id, appId, createdAt: current.createdAt, updatedAt: now };
+    const t = schema.showroomSellRequests;
+    await this.run((db) => db.update(t).set({ userId: next.userId, status: next.status, data: sellData(next) as ShowroomSellData, updatedAt: now }).where(and(eq(t.appId, appId), eq(t.id, id))));
+    return next;
+  }
+
+  async getShowroomSellRequest(appId: string, id: number): Promise<ShowroomSellRequest | null> {
+    const t = schema.showroomSellRequests;
+    const [row] = await this.run((db) => db.select().from(t).where(and(eq(t.appId, appId), eq(t.id, id))).limit(1));
+    return row ? this.showroomSellOf(row) : null;
+  }
+
+  async listShowroomSellRequests(query: ShowroomQuery<ShowroomSellStatus>): Promise<{ items: ShowroomSellRequest[]; total: number }> {
+    const t = schema.showroomSellRequests;
+    const where = and(
+      eq(t.appId, query.appId),
+      query.userId === undefined ? undefined : eq(t.userId, query.userId),
+      query.statuses ? inArray(t.status, query.statuses) : undefined,
+      this.showroomSearch(query.search, null, t.data),
+    );
+    const [rows, [total]] = await Promise.all([
+      this.run((db) =>
+        db
+          .select()
+          .from(t)
+          .where(where)
+          .orderBy(desc(t.createdAt), desc(t.id))
+          .limit(query.perPage)
+          .offset((query.page - 1) * query.perPage),
+      ),
+      this.run((db) => db.select({ n: count() }).from(t).where(where)),
+    ]);
+    return { items: rows.map((row) => this.showroomSellOf(row)), total: total?.n ?? 0 };
+  }
+
+  private showroomInquiryOf(row: typeof schema.showroomInquiries.$inferSelect): ShowroomInquiry {
+    return { ...row.data, id: row.id, appId: row.appId, vehicleId: row.vehicleId, userId: row.userId, status: row.status, createdAt: row.createdAt, updatedAt: row.updatedAt };
+  }
+
+  async createShowroomInquiry(input: ShowroomInquiryInput): Promise<ShowroomInquiry> {
+    const [result] = await this.run((db) =>
+      db
+        .insert(schema.showroomInquiries)
+        .values({ appId: input.appId, vehicleId: input.vehicleId, userId: input.userId, status: input.status, data: inquiryData(input) as ShowroomInquiryData, createdAt: input.createdAt, updatedAt: input.updatedAt }),
+    );
+    return { ...input, id: Number(result.insertId) };
+  }
+
+  async updateShowroomInquiry(appId: string, id: number, patch: Partial<Omit<ShowroomInquiry, "id" | "appId" | "createdAt">>, now: Date): Promise<ShowroomInquiry | null> {
+    const current = await this.getShowroomInquiry(appId, id);
+    if (!current) return null;
+    const next: ShowroomInquiry = { ...current, ...patch, id, appId, createdAt: current.createdAt, updatedAt: now };
+    const t = schema.showroomInquiries;
+    await this.run((db) =>
+      db
+        .update(t)
+        .set({ vehicleId: next.vehicleId, userId: next.userId, status: next.status, data: inquiryData(next) as ShowroomInquiryData, updatedAt: now })
+        .where(and(eq(t.appId, appId), eq(t.id, id))),
+    );
+    return next;
+  }
+
+  async getShowroomInquiry(appId: string, id: number): Promise<ShowroomInquiry | null> {
+    const t = schema.showroomInquiries;
+    const [row] = await this.run((db) => db.select().from(t).where(and(eq(t.appId, appId), eq(t.id, id))).limit(1));
+    return row ? this.showroomInquiryOf(row) : null;
+  }
+
+  async listShowroomInquiries(query: ShowroomQuery<ShowroomInquiryStatus>): Promise<{ items: ShowroomInquiry[]; total: number }> {
+    const t = schema.showroomInquiries;
+    const where = and(
+      eq(t.appId, query.appId),
+      query.userId === undefined ? undefined : eq(t.userId, query.userId),
+      query.vehicleId === undefined ? undefined : eq(t.vehicleId, query.vehicleId),
+      query.statuses ? inArray(t.status, query.statuses) : undefined,
+      this.showroomSearch(query.search, null, t.data),
+    );
+    const [rows, [total]] = await Promise.all([
+      this.run((db) =>
+        db
+          .select()
+          .from(t)
+          .where(where)
+          .orderBy(desc(t.createdAt), desc(t.id))
+          .limit(query.perPage)
+          .offset((query.page - 1) * query.perPage),
+      ),
+      this.run((db) => db.select({ n: count() }).from(t).where(where)),
+    ]);
+    return { items: rows.map((row) => this.showroomInquiryOf(row)), total: total?.n ?? 0 };
+  }
+
+  async listShowroomSaved(appId: string, userId: number): Promise<number[]> {
+    const t = schema.showroomSaved;
+    const rows = await this.run((db) =>
+      db
+        .select({ vehicleId: t.vehicleId })
+        .from(t)
+        .where(and(eq(t.appId, appId), eq(t.userId, userId)))
+        .orderBy(desc(t.createdAt)),
+    );
+    return rows.map((r) => r.vehicleId);
+  }
+
+  async setShowroomSaved(appId: string, userId: number, vehicleId: number, saved: boolean, now: Date): Promise<void> {
+    const t = schema.showroomSaved;
+    if (!saved) {
+      await this.run((db) => db.delete(t).where(and(eq(t.appId, appId), eq(t.userId, userId), eq(t.vehicleId, vehicleId))));
+      return;
+    }
+    await this.run((db) => db.insert(t).values({ appId, userId, vehicleId, createdAt: now }).onDuplicateKeyUpdate({ set: { vehicleId } }));
   }
 
   // 14.1 We publish for you

@@ -23,12 +23,12 @@ export function itemSourcesFor(app: Pick<App, "appType" | "backend"> & Partial<P
 /** Sources with categories the app can show (29 campaigns have none). */
 export function categorySourcesFor(app: Pick<App, "appType" | "backend"> & Partial<Pick<App, "connector">>): ItemSource[] {
   // 180.14 Not events: their categories are named, not numbered, so the block had nothing to show (the events screens have their own chips).
-  return itemSourcesFor(app).filter((s) => s !== "listings" && s !== "campaigns" && s !== "events" && s !== "delivery_services" && s !== "restaurants" && s !== "vehicle_types" && s !== "school_news" && s !== "bundles" && s !== "hotels");
+  return itemSourcesFor(app).filter((s) => s !== "listings" && s !== "campaigns" && s !== "events" && s !== "delivery_services" && s !== "restaurants" && s !== "vehicle_types" && s !== "school_news" && s !== "bundles" && s !== "hotels" && s !== "showroom_cars");
 }
 
 /** 29 Sources the app can search: campaigns are a short list, without a search. */
 export function searchSourcesFor(app: Pick<App, "appType" | "backend"> & Partial<Pick<App, "connector">>): ItemSource[] {
-  return itemSourcesFor(app).filter((s) => s !== "campaigns" && s !== "delivery_services" && s !== "restaurants" && s !== "vehicle_types" && s !== "school_news" && s !== "bundles" && s !== "hotels");
+  return itemSourcesFor(app).filter((s) => s !== "campaigns" && s !== "delivery_services" && s !== "restaurants" && s !== "vehicle_types" && s !== "school_news" && s !== "bundles" && s !== "hotels" && s !== "showroom_cars");
 }
 
 /** Block types the app's pages can use. */
@@ -61,6 +61,7 @@ export const SOURCE_NAMES: Record<ItemSource, string> = {
   school_news: "School news",
   hotels: "Hotels",
   bundles: "Course bundles",
+  showroom_cars: "Cars",
 };
 
 // 31 Screens and orders per app
@@ -195,6 +196,8 @@ export const SOURCE_SORTS: Record<ItemSource, readonly ItemsSort[]> = {
   hotels: ["newest"],
   // 113.1 In the owner's order.
   bundles: ["newest"],
+  // 260 In the showroom's order (featured first), or by price.
+  showroom_cars: ["newest", "price_asc", "price_desc"],
 };
 
 /** The list's order, or the first one when the source can't be sorted that way. */

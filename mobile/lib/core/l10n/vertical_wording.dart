@@ -41,6 +41,9 @@ enum AppKind {
   rides,
   travel,
   community,
+
+  /// 260
+  carShowroom,
 }
 
 /// 169 The app's kind: its type, its kind of business ([appVerticalOf]) and,
@@ -67,6 +70,7 @@ AppKind appKindOf(BuildConfigData build, AppConfig? config) {
     AppType.rides => AppKind.rides,
     AppType.travel => AppKind.travel,
     AppType.community => AppKind.community,
+    AppType.carShowroom => AppKind.carShowroom,
   };
 }
 
@@ -221,6 +225,7 @@ class VerticalWording {
     AppKind.rides => l10n.noNotificationsMessageRides,
     AppKind.travel => l10n.noNotificationsMessageTravel,
     AppKind.community => l10n.noNotificationsMessageCommunity,
+    AppKind.carShowroom => l10n.noNotificationsMessageShowroom,
   };
 
   /// "Update the app to keep learning", or to keep using it.

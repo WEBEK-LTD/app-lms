@@ -18,6 +18,8 @@ import { SHOP_KIT_WORDS } from "./words/shop-kit";
 import { DECOR_WORDS } from "./words/decor";
 import { CROCHET_WORDS } from "./words/crochet";
 import { FURNITURE_WORDS } from "./words/furniture";
+// 260 The car showroom templates (Diwan, Mizan, Layan).
+import { SHOWROOM_WORDS } from "./words/showroom";
 // 225 Furniture's and home decor's looks C and D, each type's in a file of its own.
 import { FURNITURE_CD_WORDS } from "./words/furniture-cd";
 import { DECOR_CD_WORDS } from "./words/decor-cd";
@@ -1672,6 +1674,7 @@ export const en = {
   ...TOYS_CD_WORDS.en,
   ...MOBILES_CD_WORDS.en,
   ...FURNITURE_WORDS.en,
+  ...SHOWROOM_WORDS.en,
   ...FURNITURE_CD_WORDS.en,
   ...DECOR_CD_WORDS.en,
   ...BEAUTY_CD_WORDS.en,
@@ -3552,6 +3555,7 @@ export const ar: Record<AppWord, string> = {
   ...TOYS_CD_WORDS.ar,
   ...MOBILES_CD_WORDS.ar,
   ...FURNITURE_WORDS.ar,
+  ...SHOWROOM_WORDS.ar,
   ...FURNITURE_CD_WORDS.ar,
   ...DECOR_CD_WORDS.ar,
   ...BEAUTY_CD_WORDS.ar,
@@ -5427,6 +5431,7 @@ export const tr: Record<AppWord, string> = {
   ...TOYS_CD_WORDS.tr,
   ...MOBILES_CD_WORDS.tr,
   ...FURNITURE_WORDS.tr,
+  ...SHOWROOM_WORDS.tr,
   ...FURNITURE_CD_WORDS.tr,
   ...DECOR_CD_WORDS.tr,
   ...BEAUTY_CD_WORDS.tr,

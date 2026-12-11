@@ -255,6 +255,26 @@ import type {
   TravelRoomInput,
   TravelSettings,
 } from "./types";
+// 260 The car showroom
+import type {
+  ShowroomInquiry,
+  ShowroomInquiryInput,
+  ShowroomInquiryStatus,
+  ShowroomQuery,
+  ShowroomRental,
+  ShowroomRentalInput,
+  ShowroomRentalPatch,
+  ShowroomRentalStatus,
+  ShowroomSellRequest,
+  ShowroomSellRequestInput,
+  ShowroomSellStatus,
+  ShowroomSettings,
+  ShowroomTestDrive,
+  ShowroomTestDriveInput,
+  ShowroomTestDriveStatus,
+  ShowroomVehicle,
+  ShowroomVehicleInput,
+} from "./types";
 // 46 Links and crash reports
 import type { AppLinkTarget, CrashIssue, CrashIssueStatus, CrashReportInput } from "./types";
 // 49
@@ -1645,6 +1665,52 @@ export interface DataStore {
   createTravelAlert(input: TravelAlertInput): Promise<TravelAlert>;
   updateTravelAlert(appId: string, id: number, patch: Partial<Pick<TravelAlert, "lastCents" | "updatedAt">>): Promise<void>;
   deleteTravelAlert(appId: string, userId: number, id: number): Promise<void>;
+
+  // 260 The car showroom: its cars, rentals, test drives, cars offered to it and inquiries
+  getShowroomSettings(appId: string): Promise<ShowroomSettings | null>;
+  saveShowroomSettings(appId: string, settings: ShowroomSettings, now: Date): Promise<void>;
+  /** In the showroom's order (position, then oldest first). */
+  listShowroomVehicles(appId: string): Promise<ShowroomVehicle[]>;
+  getShowroomVehicle(appId: string, id: number): Promise<ShowroomVehicle | null>;
+  createShowroomVehicle(input: ShowroomVehicleInput, now: Date): Promise<ShowroomVehicle>;
+  updateShowroomVehicle(appId: string, id: number, patch: Partial<ShowroomVehicleInput>, now: Date): Promise<void>;
+  /** Its saved marks go with it; rentals, test drives and inquiries keep the car as it was booked. */
+  deleteShowroomVehicle(appId: string, id: number): Promise<void>;
+  /**
+   * A rental made in the car's lock: `check` reads the rentals holding the
+   * car on any of its days now and refuses with a reason, so one car is
+   * never given to two rentals on the same day.
+   */
+  createShowroomRental(input: ShowroomRentalInput, check: (others: ShowroomRental[]) => string | null, now: Date): Promise<{ ok: true; rental: ShowroomRental } | { ok: false; reason: string }>;
+  /** Changes a rental in one of `expect.statuses` ("invalid_status" otherwise), with `check` in the car's lock when its days may change. */
+  updateShowroomRental(
+    appId: string,
+    id: number,
+    patch: ShowroomRentalPatch,
+    expect: { statuses: ShowroomRentalStatus[]; check?: (others: ShowroomRental[], next: ShowroomRental) => string | null },
+    now: Date,
+  ): Promise<{ ok: true; rental: ShowroomRental } | { ok: false; reason: string }>;
+  getShowroomRental(appId: string, id: number): Promise<ShowroomRental | null>;
+  listShowroomRentals(query: ShowroomQuery<ShowroomRentalStatus>): Promise<{ items: ShowroomRental[]; total: number }>;
+  /** The rentals holding the car on a day of [from, to) now: waiting for payment within their hold, confirmed or picked up. */
+  listShowroomRentalHolds(appId: string, vehicleId: number, from: string, to: string, now: Date): Promise<ShowroomRental[]>;
+  /** A test drive asked in the car's lock: `check` reads the car's requested and confirmed test drives that day. */
+  createShowroomTestDrive(input: ShowroomTestDriveInput, check: (others: ShowroomTestDrive[]) => string | null): Promise<{ ok: true; testDrive: ShowroomTestDrive } | { ok: false; reason: string }>;
+  updateShowroomTestDrive(appId: string, id: number, patch: Partial<Omit<ShowroomTestDrive, "id" | "appId" | "createdAt">>, now: Date): Promise<ShowroomTestDrive | null>;
+  getShowroomTestDrive(appId: string, id: number): Promise<ShowroomTestDrive | null>;
+  /** With `from`/`to`: those starting in [from, to), soonest first; else newest first. */
+  listShowroomTestDrives(query: ShowroomQuery<ShowroomTestDriveStatus> & { from?: Date; to?: Date }): Promise<{ items: ShowroomTestDrive[]; total: number }>;
+  createShowroomSellRequest(input: ShowroomSellRequestInput): Promise<ShowroomSellRequest>;
+  updateShowroomSellRequest(appId: string, id: number, patch: Partial<Omit<ShowroomSellRequest, "id" | "appId" | "createdAt">>, now: Date): Promise<ShowroomSellRequest | null>;
+  getShowroomSellRequest(appId: string, id: number): Promise<ShowroomSellRequest | null>;
+  listShowroomSellRequests(query: ShowroomQuery<ShowroomSellStatus>): Promise<{ items: ShowroomSellRequest[]; total: number }>;
+  createShowroomInquiry(input: ShowroomInquiryInput): Promise<ShowroomInquiry>;
+  updateShowroomInquiry(appId: string, id: number, patch: Partial<Omit<ShowroomInquiry, "id" | "appId" | "createdAt">>, now: Date): Promise<ShowroomInquiry | null>;
+  getShowroomInquiry(appId: string, id: number): Promise<ShowroomInquiry | null>;
+  listShowroomInquiries(query: ShowroomQuery<ShowroomInquiryStatus>): Promise<{ items: ShowroomInquiry[]; total: number }>;
+  /** The cars the person saved, newest first. */
+  listShowroomSaved(appId: string, userId: number): Promise<number[]>;
+  setShowroomSaved(appId: string, userId: number, vehicleId: number, saved: boolean, now: Date): Promise<void>;
 
   // 10.4 Pages, looks and languages
   getAppLayout(appId: string): Promise<AppLayoutRecord | null>;

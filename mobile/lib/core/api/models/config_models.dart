@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'market_api_models.dart';
 import 'travel_models.dart';
+import 'showroom_models.dart';
 import 'screens_models.dart';
 import 'billing_models.dart';
 import 'bookings_models.dart';
@@ -48,6 +49,7 @@ class AppConfig {
     this.instructors,
     this.school,
     this.travel,
+    this.showroom,
     this.taxi,
     this.vertical,
     this.shareBaseUrl,
@@ -85,6 +87,7 @@ class AppConfig {
     instructors: optObject(json, 'instructors', InstructorsConfig.fromJson),
     school: optObject(json, 'school', SchoolConfig.fromJson),
     travel: optObject(json, 'travel', TravelConfig.fromJson),
+    showroom: optObject(json, 'showroom', ShowroomConfig.fromJson),
     taxi: optObject(json, 'taxi', TaxiConfig.fromJson),
     vertical: AppVertical.fromWire(json['vertical']),
     shareBaseUrl: _shareBase(json['links']),
@@ -239,6 +242,10 @@ class AppConfig {
 
   /// 126 A travel app: hotels, flights or both, and the company's choices.
   final TravelConfig? travel;
+
+  /// 260 A car showroom app: its place and hours, and the parts it has on
+  /// (rentals, test drives, selling your car, the instalment estimate).
+  final ShowroomConfig? showroom;
 
   /// 105.9 A live taxi app: its map and live database (its rides are [rides]).
   final TaxiConfig? taxi;

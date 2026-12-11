@@ -77,6 +77,8 @@ export const PAGE_ICONS = [
   "bed",
   "flight",
   "luggage",
+  // 260 B A car showroom's cars.
+  "directions_car",
   // 258 C Bedo Pro's account entries.
   "contrast",
   "shield_lock",

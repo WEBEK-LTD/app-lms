@@ -219,6 +219,11 @@
    "name": "Çökme raporları",
    "description": "Çökme raporları (yol haritası 46). Yallapp tarafından her uygulama için `https://yallapp.com.tr/api/app/{app_id}` adresinde sunulur; uygulamanın içeriği WordPress'ten veya kendi API'sinden geldiğinde de: uygulama çökmelerini hiçbir zaman siteye değil, Yallapp'e gönderir. `Config.app.crash_reports` false olduğunda kapalıdır.",
    "source": "7f04b356"
+  },
+  "Showroom": {
+   "name": "Galeri",
+   "description": "Yol haritası 260. Yallapp'in barındırılan API'si üzerinde otomobil galerisi uygulamaları (uygulama başına bir galeri). Galeri, satılık yeni ve ikinci el araçlarını ve kiralık araçlarını (marka, model, yıl, donanım, kasa tipi, yakıt, vites, kilometre, renk, fiyat ya da günlük ve haftalık ücretler, fotoğraflar, özellikler, ikinci el bir aracın ekspertizi) panelden girer. Kişiler araçları arar, filtreler, kaydeder ve yalnızca iletişim yoluyla satın alır: bir araç hakkında soru sorar ya da fiyat teklifi veya geri arama ister, satılık bir araç için test sürüşü ayırtır ya da kendi aracını fotoğraflarıyla galeriye teklif eder; satılık bir araç için uygulamada hiçbir ödeme yapılmaz. Kiralık bir araç birkaç günlüğüne ayırtılır (aynı gün asla iki kez değil) ve ödemesi uygulamada, galerinin kendi ödeme sayfasında, galerinin kendi hesabına yapılır: galerinin seçimine göre tamamı ya da bir kapora (kiranın bir yüzdesi veya sabit bir tutar) ve kalanı teslim alırken, ayrıca galeri uygulamada (veya galeride) istediğinde iade edilen bir güvence bedeli. Galerinin yanıtları `showroom_update` bildirimleri olarak gelir. Galeriyle mesajlaşma sohbet üzerinden yapılır (`/chat`).",
+   "source": "d6e41f79"
   }
  },
  "endpoints": {
@@ -2326,6 +2331,131 @@
    "summary": "Çökme raporlarını gönder",
    "description": "Uygulama neyin ters gittiğini (uygulamanın kodunda yakalanmamış bir hata) gönderir: çağrı başına en fazla 10 rapor, her biri uygulamanın her çalıştırılmasında en fazla bir kez, son gönderimden bu yana saydığı oturumlarla birlikte. Gönderilemeyen raporlar telefonda tutulur (en fazla 10) ve bir sonraki açılışta gönderilir.\n\nBir rapor hiçbir kişisel veri taşımaz: ad, telefon numarası, e-posta, belirteç, kod veya sorgu dizesi içeren adres bulunmaz. Uygulama bunları göndermeden önce kaldırır, Yallapp da raporu saklamadan önce hâlâ bunlara benzeyen her şeyi kaldırır. Yallapp raporları `fingerprint` değerine (hatanın türü ve uygulamanın kendi kodundaki ilk çerçeveleri) göre gruplar; sayılarını, ilk ve son görülme zamanlarını ve uygulama sürümlerini tutar.\n\nUygulama ve adres başına hız sınırı uygulanır (`rate_limited`, `retry_after_seconds` ile 429). Uygulama için çökme raporları kapalıyken de 204 yanıtını verir; böylece uygulama raporları saklamaz.",
    "source": "5455e564"
+  },
+  "showroomFilters": {
+   "summary": "Aramanın seçenekleri ve sayıları",
+   "description": "Yol haritası 260. Uygulamanın gösterdiği araçlara göre aramanın neye göre filtreleyebileceği: kaç yeni, ikinci el ve kiralık araç olduğu, markalar ve modelleri, kasa tipleri, yakıtlar, vitesler, renkler ve kapsanan yıllar, fiyatlar, günlük ücretler ve kilometreler. `listing` sonucu satılık veya kiralık araçlarla sınırlar (sayılar tüm galerinin kalır).",
+   "source": "d865fee4"
+  },
+  "searchShowroomVehicles": {
+   "summary": "Galerinin araçları, aranmış hâliyle",
+   "description": "Yol haritası 260. Uygulamada gösterilen araçlar (galerinin kendi sırasıyla, müsait olanlar önce), aranmış ve filtrelenmiş. Satılmış bir araç `sold` olarak işaretlenip 14 gün kalır. Fiyatlar `ShowroomConfig.currency` cinsinden küçük birimlerdir. Birden fazla marka, kasa tipi veya yakıt virgülle ayrılarak gönderilir. Oturum açıkken her araç, kişinin onu kaydedip kaydetmediğini belirtir.",
+   "source": "708d11c1"
+  },
+  "getShowroomVehicle": {
+   "summary": "Bir aracın sayfası",
+   "description": "Yol haritası 260. Uygulamanın bir araç hakkında gösterdiği her şey (şasi numarası asla): fotoğrafları, teknik özellikleri, donanımları, ikinci el bir aracın ekspertizi, galeri gösteriyorsa aylık taksit tahmini (bir tahmin, finansman teklifi değil), kişinin araçla neler yapabileceği (`can`) ve benzer araçlar.",
+   "source": "7fe8a315"
+  },
+  "getShowroomVehicleAvailability": {
+   "summary": "Kiralık bir aracın dolu günleri",
+   "description": "Yol haritası 260. Kiralık bir aracın `from` (varsayılan olarak bugün) ile `to` (varsayılan olarak 90 gün sonrası; en fazla bir yıl) arasındaki dolu günleri, aralıklar hâlinde (`to` aracın yeniden boş olduğu gündür: bir iade günü bir sonraki teslim alma günü olabilir), ve galerinin kapalı olduğu hafta günleri. `bookable`: araç şu anda uygulamada kiralanabilir.",
+   "source": "5bce1c2e"
+  },
+  "getShowroomTestDriveSlots": {
+   "summary": "Satılık bir araç için bir günün test sürüşü saatleri",
+   "description": "Yol haritası 260. Günün galerinin çalışma saatleri içindeki saatleri (her biri `ShowroomConfig.test_drives.minutes` uzunluğunda, en erken şu andan bir saat sonra başlayan), her biri boş veya dolu. Kapalı bir günde, `days_ahead` sonrasında, satılmış bir araç için ya da test sürüşleri kapalıyken hiç yoktur.",
+   "source": "fbb54f09"
+  },
+  "quoteShowroomRental": {
+   "summary": "Ayırtmadan önce bir kiralamanın fiyatı",
+   "description": "Yol haritası 260. Aracın istenen günler için kiralama fiyatı, istendiğinde tam sigorta ve teslimat dahil, ve nasıl ödendiği: tamamı uygulamada ya da uygulamada bir kapora ve kalanı teslim alırken (`ShowroomConfig.rentals.payment_mode`), varsa güvence bedeliyle birlikte. `available`: araç şu anda o günlerde boş. `409`: `too_short`, `too_long`, `too_far`, `closed`, `not_offered` (sigorta veya teslimat), `not_available` (araç kiralanamaz). Galeri ödeme alamadığı sürece `503 payments_unavailable`.",
+   "source": "4273f209"
+  },
+  "startShowroomUpload": {
+   "summary": "Satılacak bir aracın fotoğrafını göndermeye başla",
+   "description": "Yol haritası 260. Kişinin galeriye teklif ettiği aracın en fazla 8 MB'lık bir fotoğrafı (JPEG, PNG veya WebP), uygulamanın Medya kitaplığına (depolama dolduğunda 413 `storage_full`). Sohbet dosyaları gibi parçalar hâlinde `upload_url` adresine gönderilir, ardından `/complete`, ardından `id` değeri `POST /me/showroom/sell-requests` ile `photo_ids` içinde gönderilir.",
+   "source": "a59e4612"
+  },
+  "resumeShowroomUpload": {
+   "summary": "Bir fotoğrafa devam etmek için yeni bir bağlantı",
+   "description": null,
+   "source": "bc1385c2"
+  },
+  "completeShowroomUpload": {
+   "summary": "Bir fotoğrafı göndermeyi bitir",
+   "description": "Fotoğrafın bir kısmı eksik olduğunda ulaşılan konumla birlikte 409 `incomplete`.",
+   "source": "35fdb983"
+  },
+  "listShowroomRentals": {
+   "summary": "Kişinin kiralamaları",
+   "description": "En yeniler önce. Ödeme bekleyen ve tutma süresi biten bir kiralama iptal edilmiş olarak görünür.",
+   "source": "33cc7a59"
+  },
+  "rentShowroomVehicle": {
+   "summary": "Bir araç kirala",
+   "description": "Yol haritası 260. Aracı istenen günler için aracın kilidi altında ayırtır: bir araç aynı gün asla iki kez kiralanmaz (bu arada dolduysa `409 not_available`). Kiralama ödeme bekler (`awaiting_payment`) ve kişi şimdi ödenmesi gerekeni (`due_now_cents`: tamamı ya da kapora, ve uygulamada ödendiğinde güvence bedeli) galerinin ödeme sayfasında (`POST /me/showroom/rentals/{rental_id}/pay`), galerinin kendi hesabına öderken aracı 30 dakika tutar; ardından onaylanır ya da bırakılır. İletişim bilgileri varsayılan olarak kişinin kendisininkidir; bir telefon veya e-posta gerekir.",
+   "source": "cb1f294b"
+  },
+  "getShowroomRental": {
+   "summary": "Bir kiralama",
+   "description": "Araç ve günler, fiyat, ödenen, teslim alırken hâlâ ödenecek olan, güvence bedelinin durumu ve hâlâ ödenip ödenemeyeceği ya da iptal edilip edilemeyeceği.",
+   "source": "3886fa20"
+  },
+  "payShowroomRental": {
+   "summary": "Bir kiralamayı öde",
+   "description": "Şimdi ödenecek tutar (`due_now_cents`) için galerinin ödeme sayfası, 60 dakika geçerli; sayfa açıkken aracın tutulması sürer. Aynı tutar için açık bir sayfa yeniden verilir. Uygulamada ödenecek bir şey yoksa `409 not_payable`.",
+   "source": "798a8949"
+  },
+  "cancelShowroomRental": {
+   "summary": "Bir kiralamayı iptal et",
+   "description": "Ödeme bekleyen bir kiralama ya da teslim almadan `ShowroomConfig.rentals.cancel_hours` öncesine kadar onaylanmış bir kiralama. Uygulamada ödenen her şey (güvence bedeli de) iade edilir (`refund_cents`); galeri bunu kendi ödeme hesabından iade eder. Aksi hâlde `409 not_cancellable`.",
+   "source": "e28e9554"
+  },
+  "listShowroomTestDrives": {
+   "summary": "Kişinin test sürüşleri",
+   "description": null,
+   "source": "23244d8a"
+  },
+  "bookShowroomTestDrive": {
+   "summary": "Test sürüşü iste",
+   "description": "Yol haritası 260. Satılık bir araç için `GET /showroom/vehicles/{vehicle_id}/test-drive-slots` saatlerinden biri (ödemesiz). Galeri onaylayana kadar `requested` kalır (`showroom_update` bildirimi). `409`: `slot_unavailable` (o günün bir saati değil), `slot_taken` (bu arada doldu), `not_available` (satıldı), `too_many` (zaten 20 bekleyen var).",
+   "source": "a897b032"
+  },
+  "cancelShowroomTestDrive": {
+   "summary": "Bir test sürüşünü iptal et",
+   "description": "Başlamadan önce. Aksi hâlde `409 not_cancellable`.",
+   "source": "0746f6c4"
+  },
+  "listShowroomSellRequests": {
+   "summary": "Kişinin galeriye teklif ettiği araçlar",
+   "description": null,
+   "source": "b5295ac3"
+  },
+  "offerShowroomCar": {
+   "summary": "Aracını galeriye teklif et",
+   "description": "Yol haritası 260. \"Aracını sat\": aracın markası, modeli, yılı, kilometresi ve en fazla 12 fotoğrafı (önce `POST /showroom/uploads` ile gönderilir), istenen fiyat (ya da teklif için hiçbiri) ve kişiye nasıl ulaşılacağı. Galeri bir teklif veya bir mesajla yanıt verir (`showroom_update` bildirimi). Zaten 20 bekleyen varken `409 too_many`.",
+   "source": "7c5b3d49"
+  },
+  "getShowroomSellRequest": {
+   "summary": "Kişinin teklif ettiği bir araç",
+   "description": null,
+   "source": "be32fea3"
+  },
+  "listShowroomInquiries": {
+   "summary": "Kişinin soruları",
+   "description": null,
+   "source": "1acf497e"
+  },
+  "sendShowroomInquiry": {
+   "summary": "Bir araç hakkında soru sor ya da fiyat teklifi veya geri arama iste",
+   "description": "Yol haritası 260. Bir araç (`vehicle_id`) ya da galeri hakkında bir soru (mesaj gerekir), bir fiyat teklifi isteği veya bir geri arama isteği. Galerinin yanıtı `showroom_update` bildirimi olarak ve `reply` içinde gelir. Galeri soruları kapattığı sürece `403 feature_disabled`.",
+   "source": "653fa645"
+  },
+  "listShowroomSaved": {
+   "summary": "Kişinin kaydettiği araçlar",
+   "description": "Artık gösterilmeyen araçlar dahil edilmez.",
+   "source": "954d7e8c"
+  },
+  "saveShowroomVehicle": {
+   "summary": "Bir aracı kaydet",
+   "description": null,
+   "source": "5ca9396f"
+  },
+  "unsaveShowroomVehicle": {
+   "summary": "Bir aracı kaydetmeyi bırak",
+   "description": null,
+   "source": "4cb32688"
   }
  }
 }

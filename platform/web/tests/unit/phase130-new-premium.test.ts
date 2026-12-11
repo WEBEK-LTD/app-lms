@@ -298,7 +298,7 @@ describe("130.62 six new premium landings (131.27 and Leqaa's petal), for every 
       const pages = [...LANDING_TEMPLATES.map((t) => t.make(context(app))), makeDesign(monoOf(kind), context(app), words, LANGS).pages[0]!.studio];
       for (const p of pages) {
         for (const i of icons(p)) all.add(i);
-        for (const url of JSON.stringify(p).match(/\/(?:stories|demo-photos|demo-screens|travel-photos|clinic-photos|fitness-photos|rides-photos)\/[^"]+\.jpg/g) ?? []) expect(PREMIUM_DESIGN_PHOTOS, url).toContain(url);
+        for (const url of JSON.stringify(p).match(/\/(?:stories|demo-photos|demo-screens|travel-photos|clinic-photos|fitness-photos|rides-photos|showroom-photos)\/[^"]+\.jpg/g) ?? []) expect(PREMIUM_DESIGN_PHOTOS, url).toContain(url);
       }
     }
     for (const icon of all) {
@@ -371,6 +371,8 @@ const GALLERY_TAB: Record<string, [string, string, string]> = {
   taxi: ["my_rides", "My rides", "local_taxi"],
   school: ["school", "School", "school"],
   travel: ["trips", "Trips", "luggage"],
+  // 260 B
+  car_showroom: ["showroom_cars", "Cars", "directions_car"],
 };
 
 /** Sample entries for the gallery's lists, on the platform's own free photos (never a project's). */
@@ -389,6 +391,8 @@ const GALLERY_ITEMS: Record<ItemSource, [string, string, string][]> = {
   school_news: [["Science fair on Friday", "Every class shows a project.", "/demo-screens/nakhla-school.jpg"], ["Parents' evening", "Meet the teachers.", "/stories/school/school-teacher.jpg"], ["Graduation", "The class of this year.", "/stories/school/school-graduation-1.jpg"], ["The library", "Open after school.", "/demo-screens/rawaq-library.jpg"]],
   bundles: [],
   hotels: [["Caldera view", "Santorini", "/demo-screens/safra-caldera.jpg"], ["Beach resort", "Bali", "/travel-photos/beach.jpg"], ["Riff suite", "Sri Lanka", "/travel-photos/suite.jpg"], ["Marina tower", "Dubai", "/travel-photos/skyline.jpg"]],
+  // 260 B
+  showroom_cars: [["Porsche 911 Carrera S", "2019 · 38,400 km", "/showroom-photos/porsche-rain.jpg"], ["Mercedes-Benz CLS 400", "2018 · 61,000 km", "/showroom-photos/mercedes-silhouette.jpg"], ["Land Rover Defender 110", "2015 · 92,000 km", "/showroom-photos/defender.jpg"], ["BMW M4 Coupe", "2021 · 24,000 km", "/showroom-photos/bmw-m4.jpg"]],
 };
 
 /** Each landing shown for a kind of its own, in a colour of its own (the project's). */

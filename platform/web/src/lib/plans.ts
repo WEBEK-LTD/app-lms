@@ -120,11 +120,11 @@ export function plansForSale(plans: Record<Plan, PlanInfo>, family: PlanFamily):
  * 251 `yalla_exams`: Yalla Exams, the same way. What a plan includes of the three is set in Admin › Yalla LMS &
  * theme's rule table, which keeps these features in step (lib/yalla/rules.ts); the plans' forms no longer tick them.
  */
-export const PLAN_FEATURE_IDS = ["ios", "push", "offline_downloads", "page_editor", "page_editor_basic", "card_payments", "auto_rebuild", "auto_publish", "chat", "loyalty", "store_billing", "studio", "studio_motion", "studio_templates", "delivery", "courier_app", "food", "rides", "instructors", "school", "taxi", "university", "market", "travel", "yalla_lms", "yalla_theme", "yalla_exams"] as const;
+export const PLAN_FEATURE_IDS = ["ios", "push", "offline_downloads", "page_editor", "page_editor_basic", "card_payments", "auto_rebuild", "auto_publish", "chat", "loyalty", "store_billing", "studio", "studio_motion", "studio_templates", "delivery", "courier_app", "food", "rides", "instructors", "school", "taxi", "university", "market", "travel", "car_showroom", "yalla_lms", "yalla_theme", "yalla_exams"] as const;
 export type PlanFeature = (typeof PLAN_FEATURE_IDS)[number];
 
 /** 103R Features only Studio plans have, so the regular plans' editor leaves them out (104 delivery companies are Studio projects). */
-export const STUDIO_ONLY_FEATURES: readonly PlanFeature[] = ["studio", "studio_motion", "studio_templates", "delivery", "courier_app", "food", "market", "rides", "instructors", "school", "taxi", "university", "travel"];
+export const STUDIO_ONLY_FEATURES: readonly PlanFeature[] = ["studio", "studio_motion", "studio_templates", "delivery", "courier_app", "food", "market", "rides", "instructors", "school", "taxi", "university", "travel", "car_showroom"];
 
 /**
  * 138 What every plan includes, regular and Studio, whatever the team saved
@@ -161,7 +161,7 @@ export const STUDIO_DEFAULT_FEATURES: readonly PlanFeature[] = [...STUDIO_BASE_F
 export const SECOND_APP_KINDS: readonly PlanFeature[] = ["delivery", "food", "market", "rides", "taxi"];
 
 /** 103R The features the team ticks for each Studio plan, as the admin's design lists them (138 publishing is in every plan, so not a choice). */
-export const STUDIO_PLAN_CHOICES: readonly PlanFeature[] = ["ios", "delivery", "courier_app", "food", "market", "rides", "instructors", "school", "taxi", "university", "travel", "studio_motion", "studio_templates", "yalla_lms", "yalla_theme"];
+export const STUDIO_PLAN_CHOICES: readonly PlanFeature[] = ["ios", "delivery", "courier_app", "food", "market", "rides", "instructors", "school", "taxi", "university", "travel", "car_showroom", "studio_motion", "studio_templates", "yalla_lms", "yalla_theme"];
 
 export type SupportLevel = "email" | "whatsapp" | "priority" | "dedicated";
 export const SUPPORT_LEVELS: SupportLevel[] = ["email", "whatsapp", "priority", "dedicated"];
@@ -601,6 +601,13 @@ export const PLAN_FEATURES: PlanFeatureDef[] = [
     label: "Travel: hotels and flights",
     description: "Hotels, rooms and fixed-seat flights set in the dashboard; people search, book a stay, a flight or both as one trip, pay into your own account or at the hotel, and follow their trip in the app.",
     enforced: "The hosted API's /travel and /me/travel endpoints, and the Hotels, Flights and Bookings pages.",
+  },
+  // 260
+  {
+    id: "car_showroom",
+    label: "Car showroom",
+    description: "New and used cars for sale and cars for rent set in the dashboard; people ask about a car, book a test drive, offer their own car, and rent a car paying all of it or a deposit into your own account.",
+    enforced: "The hosted API's /showroom and /me/showroom endpoints, and the showroom's dashboard pages: cars, rentals, test drives, cars people sell to it, and inquiries.",
   },
   // 237
   {
