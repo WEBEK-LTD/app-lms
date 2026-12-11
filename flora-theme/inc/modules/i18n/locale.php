@@ -267,3 +267,70 @@ function yf_restore_lang() {
 	}
 	return true;
 }
+
+/* ------------------------------------------------------------ dates */
+
+/**
+ * Month and weekday names in the theme's own translations.
+ *
+ * @return array{F:string[],M:string[],l:string[],D:string[]}
+ */
+function yf_i18n_date_names() {
+	return array(
+		'F' => array( __( 'January', 'yalla-flora' ), __( 'February', 'yalla-flora' ), __( 'March', 'yalla-flora' ), __( 'April', 'yalla-flora' ), __( 'May', 'yalla-flora' ), __( 'June', 'yalla-flora' ), __( 'July', 'yalla-flora' ), __( 'August', 'yalla-flora' ), __( 'September', 'yalla-flora' ), __( 'October', 'yalla-flora' ), __( 'November', 'yalla-flora' ), __( 'December', 'yalla-flora' ) ),
+		'M' => array( __( 'Jan', 'yalla-flora' ), __( 'Feb', 'yalla-flora' ), __( 'Mar', 'yalla-flora' ), __( 'Apr', 'yalla-flora' ), __( 'May', 'yalla-flora' ), __( 'Jun', 'yalla-flora' ), __( 'Jul', 'yalla-flora' ), __( 'Aug', 'yalla-flora' ), __( 'Sep', 'yalla-flora' ), __( 'Oct', 'yalla-flora' ), __( 'Nov', 'yalla-flora' ), __( 'Dec', 'yalla-flora' ) ),
+		'l' => array( __( 'Sunday', 'yalla-flora' ), __( 'Monday', 'yalla-flora' ), __( 'Tuesday', 'yalla-flora' ), __( 'Wednesday', 'yalla-flora' ), __( 'Thursday', 'yalla-flora' ), __( 'Friday', 'yalla-flora' ), __( 'Saturday', 'yalla-flora' ) ),
+		'D' => array( __( 'Sun', 'yalla-flora' ), __( 'Mon', 'yalla-flora' ), __( 'Tue', 'yalla-flora' ), __( 'Wed', 'yalla-flora' ), __( 'Thu', 'yalla-flora' ), __( 'Fri', 'yalla-flora' ), __( 'Sat', 'yalla-flora' ) ),
+	);
+}
+
+/**
+ * Dates in the page's language without WordPress's language packs: when
+ * the visitor reads French or Arabic and WordPress itself has no
+ * translation of its month names, every wp_date() / date_i18n() (delivery
+ * day, receipts, account, emails) spells months and weekdays with the
+ * theme's translations. With a language pack installed WordPress's own
+ * names are kept.
+ *
+ * @param string            $date   Formatted date.
+ * @param string            $format Format.
+ * @param int               $ts     Timestamp.
+ * @param DateTimeZone|null $tz     Time zone.
+ * @return string
+ */
+function yf_i18n_wp_date( $date, $format, $ts, $tz ) {
+	static $busy = false;
+	if ( $busy || 'en' === yf_lang() || ! preg_match( '/(?<!\\\\)[FMlD]/', (string) $format ) ) {
+		return $date;
+	}
+	if ( 'January' !== __( 'January' ) ) { // phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- WordPress's own string: is its language pack loaded?
+		return $date;
+	}
+	$names = yf_i18n_date_names();
+	try {
+		$dt = ( new DateTimeImmutable( '@' . (int) $ts ) )->setTimezone( $tz instanceof DateTimeZone ? $tz : wp_timezone() );
+	} catch ( Exception $e ) {
+		return $date;
+	}
+	$out = '';
+	$len = strlen( (string) $format );
+	for ( $i = 0; $i < $len; $i++ ) {
+		$c = $format[ $i ];
+		if ( '\\' === $c && $i + 1 < $len ) {
+			$out .= $c . $format[ ++$i ];
+			continue;
+		}
+		if ( 'F' === $c || 'M' === $c ) {
+			$out .= addcslashes( $names[ $c ][ (int) $dt->format( 'n' ) - 1 ], '\\A..Za..z' );
+		} elseif ( 'l' === $c || 'D' === $c ) {
+			$out .= addcslashes( $names[ $c ][ (int) $dt->format( 'w' ) ], '\\A..Za..z' );
+		} else {
+			$out .= $c;
+		}
+	}
+	$busy = true;
+	$date = wp_date( $out, (int) $ts, $tz instanceof DateTimeZone ? $tz : null );
+	$busy = false;
+	return $date;
+}
+add_filter( 'wp_date', 'yf_i18n_wp_date', 10, 4 );

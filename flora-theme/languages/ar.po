@@ -12917,3 +12917,123 @@ msgstr "تفاصيل الحساب"
 msgid "Downloads"
 msgstr "التنزيلات"
 
+#: inc/modules/i18n/locale.php
+msgid "January"
+msgstr "يناير"
+
+#: inc/modules/i18n/locale.php
+msgid "February"
+msgstr "فبراير"
+
+#: inc/modules/i18n/locale.php
+msgid "March"
+msgstr "مارس"
+
+#: inc/modules/i18n/locale.php
+msgid "April"
+msgstr "أبريل"
+
+#: inc/modules/i18n/locale.php
+msgid "May"
+msgstr "مايو"
+
+#: inc/modules/i18n/locale.php
+msgid "June"
+msgstr "يونيو"
+
+#: inc/modules/i18n/locale.php
+msgid "July"
+msgstr "يوليو"
+
+#: inc/modules/i18n/locale.php
+msgid "August"
+msgstr "أغسطس"
+
+#: inc/modules/i18n/locale.php
+msgid "September"
+msgstr "سبتمبر"
+
+#: inc/modules/i18n/locale.php
+msgid "October"
+msgstr "أكتوبر"
+
+#: inc/modules/i18n/locale.php
+msgid "November"
+msgstr "نوفمبر"
+
+#: inc/modules/i18n/locale.php
+msgid "December"
+msgstr "ديسمبر"
+
+#: inc/modules/i18n/locale.php
+msgid "Jan"
+msgstr "يناير"
+
+#: inc/modules/i18n/locale.php
+msgid "Feb"
+msgstr "فبراير"
+
+#: inc/modules/i18n/locale.php
+msgid "Mar"
+msgstr "مارس"
+
+#: inc/modules/i18n/locale.php
+msgid "Apr"
+msgstr "أبريل"
+
+#: inc/modules/i18n/locale.php
+msgid "Jun"
+msgstr "يونيو"
+
+#: inc/modules/i18n/locale.php
+msgid "Jul"
+msgstr "يوليو"
+
+#: inc/modules/i18n/locale.php
+msgid "Aug"
+msgstr "أغسطس"
+
+#: inc/modules/i18n/locale.php
+msgid "Sep"
+msgstr "سبتمبر"
+
+#: inc/modules/i18n/locale.php
+msgid "Oct"
+msgstr "أكتوبر"
+
+#: inc/modules/i18n/locale.php
+msgid "Nov"
+msgstr "نوفمبر"
+
+#: inc/modules/i18n/locale.php
+msgid "Dec"
+msgstr "ديسمبر"
+
+#: inc/modules/i18n/locale.php
+msgid "Sun"
+msgstr "الأحد"
+
+#: inc/modules/i18n/locale.php
+msgid "Mon"
+msgstr "الاثنين"
+
+#: inc/modules/i18n/locale.php
+msgid "Tue"
+msgstr "الثلاثاء"
+
+#: inc/modules/i18n/locale.php
+msgid "Wed"
+msgstr "الأربعاء"
+
+#: inc/modules/i18n/locale.php
+msgid "Thu"
+msgstr "الخميس"
+
+#: inc/modules/i18n/locale.php
+msgid "Fri"
+msgstr "الجمعة"
+
+#: inc/modules/i18n/locale.php
+msgid "Sat"
+msgstr "السبت"
+
