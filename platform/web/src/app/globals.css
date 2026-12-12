@@ -1913,6 +1913,99 @@ details[open] > .kit-fold-body,
 }
 
 /*
+ * 262.7 An app's download page (app/get/[slug]): the rows that line up
+ * with the page's column and run to the window's edge, the screens' row
+ * that snaps (no scrollbar: swiped, or Previous and Next), and the phones'
+ * shadows, soft and neutral: the hero's lifts off the app's colour.
+ */
+[data-download-page] {
+  /* How far the hero's phone hangs over the band's edge, and its width. */
+  --dl-hang: 88px;
+  --dl-front: min(60vw, 236px);
+}
+@media (width >= 40rem) {
+  [data-download-page] {
+    --dl-front: 272px;
+  }
+}
+@media (width >= 64rem) {
+  [data-download-page] {
+    --dl-hang: 150px;
+    --dl-front: clamp(320px, 25vw, 380px);
+  }
+}
+.dl-stage {
+  width: var(--dl-front);
+}
+.dl-stage-two {
+  width: calc(var(--dl-front) * 1.42);
+}
+.dl-front {
+  width: var(--dl-front);
+}
+.dl-back {
+  width: calc(var(--dl-front) * 0.84);
+  inset-inline-end: 0;
+  top: calc(var(--dl-front) * -0.12);
+}
+.dl-arch {
+  inset-inline: calc(var(--dl-front) * -0.1);
+  bottom: var(--dl-hang);
+  height: calc(var(--dl-front) * 1.5);
+  border-radius: 999px 999px 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dl-rise {
+    animation: dl-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+}
+@keyframes dl-rise {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+.dl-gutter {
+  --dl-side: 1rem;
+  padding-inline: max(var(--dl-side), calc((100% - 1200px) / 2 + 2rem));
+}
+@media (width >= 40rem) {
+  .dl-gutter {
+    --dl-side: 2rem;
+  }
+}
+.dl-shots {
+  scroll-padding-inline: max(var(--dl-side), calc((100% - 1200px) / 2 + 2rem));
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.dl-shots::-webkit-scrollbar {
+  display: none;
+}
+.dl-shots > li {
+  scroll-snap-align: start;
+}
+.dl-phone .phone-body {
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1.5px var(--color-phone-edge),
+    inset 0 0 0 2.5px #0a0a0c,
+    0 0 0 1px rgba(0, 0, 0, 0.28),
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    0 28px 56px -20px rgba(0, 0, 0, 0.34),
+    0 70px 110px -50px rgba(0, 0, 0, 0.4);
+}
+.dl-shot .phone-body {
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.14),
+    inset 0 0 0 1.5px var(--color-phone-edge),
+    inset 0 0 0 2.5px #0a0a0c,
+    0 1px 2px rgba(14, 13, 36, 0.1),
+    0 22px 40px -22px rgba(14, 13, 36, 0.38);
+}
+
+/*
  * 55 Arabic pages. Arabic letters join, so they get no letter spacing
  * (the headings' tight tracking is for Latin type), and they need a little
  * more room between lines.

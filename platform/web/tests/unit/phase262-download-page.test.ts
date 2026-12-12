@@ -10,8 +10,15 @@ import {
   lead,
   loadDownloadPage,
   pageOpen,
+  contrast,
+  headlineSize,
+  highlightIcons,
+  highlightsOf,
+  pageColors,
   pageTexts,
   parseDownloadTexts,
+  SHORT_HEADLINE_MAX,
+  splitHighlight,
   screenshotsFor,
   storeFor,
   wantsPage,
@@ -32,6 +39,7 @@ import { DOWNLOAD_WORDS } from "@/lib/download-page/words";
 import { appDownloadEmail } from "@/lib/email/app-user-emails";
 import { LogTextSender, textSenderFrom, waabekTextSender, type TextSender } from "@/lib/hosted/otp-sender";
 import { storeLinks } from "@/lib/links/fallback";
+import nextConfig from "../../next.config";
 import { encodeQr } from "@/lib/qr";
 import { qrPng } from "@/lib/qr-png";
 import { newPublishingRequest } from "@/lib/publishing/steps";
@@ -136,12 +144,79 @@ describe("262.3 the page's texts and screenshots", () => {
       listingTranslations: [{ language: "tr", storeTitle: "Linden Çiçek", shortDescription: "Taze çiçekler, bugün kapınızda", fullDescription: "Köşedeki çiçekçiden buket sipariş edin." } as never],
     });
     expect(pageTexts(app, "en")).toMatchObject({ name: "Linden Shop", headline: "Fresh flowers, delivered today", words: "Order bouquets from the shop on the corner. We deliver across the city the same day." });
-    expect(pageTexts(app, "en").about).toContain("Pay by card");
-    expect(pageTexts(app, "tr")).toMatchObject({ headline: "Taze çiçekler, bugün kapınızda", words: "Köşedeki çiçekçiden buket sipariş edin.", about: null });
+    expect(pageTexts(app, "en").highlights).toEqual([]);
+    expect(pageTexts(app, "tr")).toMatchObject({ headline: "Taze çiçekler, bugün kapınızda", words: "Köşedeki çiçekçiden buket sipariş edin.", highlights: [] });
     const own = { ...app, downloadPage: { texts: { ar: { headline: "زهور طازجة كل يوم", words: "اطلب باقتك الآن." } } } };
     expect(pageTexts(own, "ar")).toMatchObject({ headline: "زهور طازجة كل يوم", words: "اطلب باقتك الآن." });
     expect(pageTexts(own, "en").headline).toBe("Fresh flowers, delivered today");
     expect(lead("One. ".repeat(100), 40).length).toBeLessThanOrEqual(41);
+  });
+
+  it("262.7 keeps the headline short: the owner's, a short description, else the app's name over the description", async () => {
+    const long = "Your journey to ADC success starts here. Learn, train and excel with Bedo Pro.";
+    const { app } = await shop({ appName: "Bedo Pro", shortDescription: long, fullDescription: "Bedo Pro is the dental academy for the ADC exams.\n\n• Video lessons from clinicians\n• Thousands of practice questions\n• Timed mock exams: like the real ADC\n• Track your progress\n\nStudy anywhere." });
+    expect(long.length).toBeGreaterThan(SHORT_HEADLINE_MAX);
+    expect(pageTexts(app, "en")).toMatchObject({ name: "Bedo Pro", headline: "Bedo Pro", words: long });
+    // A short description up to 48 characters is the headline, the full description's opening under it.
+    expect(pageTexts({ ...app, shortDescription: "x".repeat(SHORT_HEADLINE_MAX) }, "en")).toMatchObject({ headline: "x".repeat(SHORT_HEADLINE_MAX), words: "Bedo Pro is the dental academy for the ADC exams." });
+    // The owner's headline wins, with the short description under it unless they wrote their own words.
+    const own = (headline: string, words: string) => ({ ...app, downloadPage: { texts: { en: { headline, words } } } });
+    expect(pageTexts(own("Pass the ADC", ""), "en")).toMatchObject({ headline: "Pass the ADC", words: long });
+    expect(pageTexts(own("Pass the ADC", "Study with us."), "en")).toMatchObject({ headline: "Pass the ADC", words: "Study with us." });
+    expect(pageTexts(own("", "Study with us."), "en")).toMatchObject({ headline: "Bedo Pro", words: "Study with us." });
+    // Nothing but a name: no line under it.
+    expect(pageTexts({ ...app, shortDescription: "", fullDescription: "" }, "en")).toMatchObject({ headline: "Bedo Pro", words: "", highlights: [] });
+    // The headline's size follows its length.
+    expect(headlineSize("Bedo Pro")).toContain("lg:text-[112px]");
+    expect(headlineSize("x".repeat(SHORT_HEADLINE_MAX))).toContain("lg:text-[60px]");
+    expect(headlineSize("x".repeat(90))).toContain("lg:text-[48px]");
+  });
+
+  it("262.7 takes three to six highlights from the full description, never what the hero says", async () => {
+    const { app } = await shop({ appName: "Bedo Pro", shortDescription: "Your journey to ADC success starts here. Learn, train and excel with Bedo Pro." });
+    const listed = "Bedo Pro is the dental academy.\n\n• Video lessons from clinicians\n- Thousands of practice questions\n✓ Timed mock exams: like the real ADC\n1. Track your progress\n• Live classes with reminders\n* Download lessons and study offline\n• Share with a friend";
+    const texts = pageTexts({ ...app, fullDescription: listed }, "en");
+    expect(texts.highlights).toEqual(["Video lessons from clinicians", "Thousands of practice questions", "Timed mock exams: like the real ADC", "Track your progress", "Live classes with reminders", "Download lessons and study offline"]);
+    expect(splitHighlight("Timed mock exams: like the real ADC")).toEqual({ title: "Timed mock exams", text: "like the real ADC" });
+    expect(splitHighlight("Track your progress")).toEqual({ title: "Track your progress", text: "" });
+    expect(highlightIcons(texts.highlights)).toEqual(["play_circle", "quiz", "timer", "trending_up", "live_tv", "download_for_offline"]);
+    expect(highlightIcons(["Something else entirely", "Rate every driver", "Fixed prices before you ride", "دروس فيديو من أطباء"])).toEqual(["check_circle", "star", "sell", "play_circle"]);
+    // Sentences when there's no list, without the ones the hero shows; fewer than three: none.
+    const sentences = "Order bread from the corner bakery. Pick it up on your way. Pay ahead and skip the queue. Collect points with every order. Get a free coffee on your tenth.";
+    expect(highlightsOf(sentences, ["Fresh bread", "Order bread from the corner bakery. Pick it up on your way."])).toEqual(["Pay ahead and skip the queue", "Collect points with every order", "Get a free coffee on your tenth"]);
+    expect(highlightsOf(sentences, ["Fresh bread", "Order bread from the corner bakery. Pick it up on your way. Pay ahead and skip the queue."])).toEqual([]);
+    expect(highlightsOf("• One thing here\n• Another thing", [])).toEqual([]);
+  });
+
+  it("262.7 picks words on the app's colour that read, and the app's colour on white only where it reads", () => {
+    expect(pageColors("#13294b")).toMatchObject({ brand: "#13294B", onBrand: "#FFFFFF", brandInk: "#13294B" });
+    expect(pageColors("#F5C542")).toMatchObject({ onBrand: "#14121F", brandInk: "#14121F" });
+    // An orange the app's own pages write on in white reads better in ink (under 4.5:1 in white).
+    expect(contrast("#F59E0B", "#FFFFFF")).toBeLessThan(4.5);
+    expect(pageColors("#F59E0B").onBrand).toBe("#14121F");
+    expect(pageColors("not a colour").brand).toBe("#0E0D24");
+    for (const color of ["#13294B", "#F5C542", "#F59E0B", "#2F5FD0", "#0F5F57", "#FF5A1F", "#E11D48", "#FFFFFF"]) {
+      const { brand, onBrand, brandInk } = pageColors(color);
+      expect(contrast(brand, onBrand), color).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(brandInk, "#FFFFFF"), color).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it("262.7 sends /get alone to Yallapp's home, for good", async () => {
+    const redirects = await nextConfig.redirects!();
+    expect(redirects).toContainEqual({ source: "/get", destination: "/", permanent: true });
+  });
+
+  it("262.7 makes the QR code with the app's icon at level H, and the plain one at level M as before", () => {
+    const url = "https://yallapp.com.tr/get/bedo-pro/open";
+    const plain = encodeQr(url);
+    const strong = encodeQr(url, "H");
+    expect(encodeQr(url, "M")).toEqual(plain);
+    expect(strong.version).toBeGreaterThan(plain.version);
+    // The level in the format bits (bits 14 and 13, left of the top-left finder, masked with 0x5412): M is 00, H is 10.
+    const level = (code: typeof plain) => ((Number(code.modules[8]![0]) ^ 1) << 1) | Number(code.modules[8]![1]);
+    expect(level(plain)).toBe(0b00);
+    expect(level(strong)).toBe(0b10);
   });
 
   it("checks the owner's texts: trimmed, empty languages left out, not too long", () => {

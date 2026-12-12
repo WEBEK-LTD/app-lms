@@ -1,6 +1,7 @@
 /**
  * QR codes made here, for the download links on /demo: no outside service
- * sees who scans what. Byte mode, error correction level M, versions 1 to 40,
+ * sees who scans what. Byte mode, error correction level M (262.7 or H, for
+ * a code with the app's icon over its middle), versions 1 to 40,
  * the mask with the lowest penalty (ISO/IEC 18004), as Project Nayuki's
  * reference implementation does it.
  */
@@ -12,8 +13,20 @@ const ECC_CODEWORDS_PER_BLOCK_M = [
 const ERROR_CORRECTION_BLOCKS_M = [
   -1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16, 17, 17, 18, 20, 21, 23, 25, 26, 28, 29, 31, 33, 35, 37, 38, 40, 43, 45, 47, 49,
 ];
-/** Level M in the format bits. */
-const FORMAT_BITS_M = 0;
+/** 262.7 Level H: about 30% of the code can be covered (the app's icon in its middle) and it still reads. */
+const ECC_CODEWORDS_PER_BLOCK_H = [
+  -1, 17, 28, 22, 16, 22, 28, 26, 26, 24, 28, 24, 28, 22, 24, 24, 30, 28, 28, 26, 28, 30, 24, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30,
+  30, 30, 30, 30,
+];
+const ERROR_CORRECTION_BLOCKS_H = [
+  -1, 1, 1, 2, 4, 4, 4, 5, 6, 8, 8, 11, 11, 16, 16, 18, 16, 19, 21, 25, 25, 25, 34, 30, 32, 35, 37, 40, 42, 45, 48, 51, 54, 57, 60, 63, 66, 70, 74, 77,
+  81,
+];
+export type QrLevel = "M" | "H";
+const LEVELS: Record<QrLevel, { codewords: number[]; blocks: number[]; format: number }> = {
+  M: { codewords: ECC_CODEWORDS_PER_BLOCK_M, blocks: ERROR_CORRECTION_BLOCKS_M, format: 0 },
+  H: { codewords: ECC_CODEWORDS_PER_BLOCK_H, blocks: ERROR_CORRECTION_BLOCKS_H, format: 2 },
+};
 
 export interface QrCode {
   /** Modules per side, without the quiet zone. */
@@ -35,8 +48,8 @@ function rawDataModules(version: number): number {
   return result;
 }
 
-function dataCodewords(version: number): number {
-  return Math.floor(rawDataModules(version) / 8) - ECC_CODEWORDS_PER_BLOCK_M[version]! * ERROR_CORRECTION_BLOCKS_M[version]!;
+function dataCodewords(version: number, level: QrLevel): number {
+  return Math.floor(rawDataModules(version) / 8) - LEVELS[level].codewords[version]! * LEVELS[level].blocks[version]!;
 }
 
 function rsMultiply(x: number, y: number): number {
@@ -71,9 +84,9 @@ function rsRemainder(data: number[], divisor: number[]): number[] {
   return result;
 }
 
-function withErrorCorrection(data: number[], version: number): number[] {
-  const blocks = ERROR_CORRECTION_BLOCKS_M[version]!;
-  const eccLength = ECC_CODEWORDS_PER_BLOCK_M[version]!;
+function withErrorCorrection(data: number[], version: number, level: QrLevel): number[] {
+  const blocks = LEVELS[level].blocks[version]!;
+  const eccLength = LEVELS[level].codewords[version]!;
   const raw = Math.floor(rawDataModules(version) / 8);
   const shortBlocks = blocks - (raw % blocks);
   const shortLength = Math.floor(raw / blocks);
@@ -100,7 +113,10 @@ class Grid {
   readonly modules: boolean[][];
   readonly fixed: boolean[][];
 
-  constructor(readonly version: number) {
+  constructor(
+    readonly version: number,
+    readonly level: QrLevel = "M",
+  ) {
     this.size = version * 4 + 17;
     this.modules = Array.from({ length: this.size }, () => new Array<boolean>(this.size).fill(false));
     this.fixed = Array.from({ length: this.size }, () => new Array<boolean>(this.size).fill(false));
@@ -162,7 +178,7 @@ class Grid {
   }
 
   drawFormatBits(mask: number): void {
-    const data = (FORMAT_BITS_M << 3) | mask;
+    const data = (LEVELS[this.level].format << 3) | mask;
     let rem = data;
     for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
     const bits = ((data << 10) | rem) ^ 0x5412;
@@ -253,16 +269,16 @@ class Grid {
   }
 }
 
-/** Encodes `text` (UTF-8) as a QR code; throws when it's too long for version 40. */
-export function encodeQr(text: string): QrCode {
+/** Encodes `text` (UTF-8) as a QR code, at level M unless asked; throws when it's too long for version 40. */
+export function encodeQr(text: string, level: QrLevel = "M"): QrCode {
   const bytes = [...Buffer.from(text, "utf8")];
   let version = 1;
   for (; version <= 40; version++) {
     const countBits = version < 10 ? 8 : 16;
-    if (4 + countBits + bytes.length * 8 <= dataCodewords(version) * 8) break;
+    if (4 + countBits + bytes.length * 8 <= dataCodewords(version, level) * 8) break;
   }
   if (version > 40) throw new Error("Too long for a QR code");
-  const capacity = dataCodewords(version) * 8;
+  const capacity = dataCodewords(version, level) * 8;
   const bits: number[] = [];
   const push = (value: number, length: number) => {
     for (let i = length - 1; i >= 0; i--) bits.push((value >>> i) & 1);
@@ -276,9 +292,9 @@ export function encodeQr(text: string): QrCode {
   const data: number[] = [];
   for (let i = 0; i < bits.length; i += 8) data.push(bits.slice(i, i + 8).reduce((acc, b) => (acc << 1) | b, 0));
 
-  const grid = new Grid(version);
+  const grid = new Grid(version, level);
   grid.drawFunctionPatterns();
-  grid.drawCodewords(withErrorCorrection(data, version));
+  grid.drawCodewords(withErrorCorrection(data, version, level));
   let best = 0;
   let lowest = Infinity;
   for (let mask = 0; mask < 8; mask++) {

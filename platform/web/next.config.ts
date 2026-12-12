@@ -102,6 +102,8 @@ const nextConfig: NextConfig = {
       { source: "/guides", destination: "/docs", permanent: true },
       ...Object.entries(GUIDE_REDIRECTS).map(([guide, article]) => ({ source: `/guides/${guide}`, destination: `/docs/${article}`, permanent: true })),
       { source: "/guides/:slug", destination: "/docs", permanent: true },
+      // 262.7 `/get` alone is no app's page: Yallapp's home.
+      { source: "/get", destination: "/", permanent: true },
     ];
   },
 };
