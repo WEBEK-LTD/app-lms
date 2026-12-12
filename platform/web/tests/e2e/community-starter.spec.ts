@@ -59,7 +59,8 @@ test("a Community admin on Yallapp's team imports the starter content", async ()
   await expect(page.getByRole("heading", { name: "Starter content", level: 2 })).toBeVisible();
   await expect(page.locator("td", { hasText: "How do I create a Yallapp account and start my first app?" })).toBeVisible();
   await page.getByRole("button", { name: /^Import \(\d+\)$/ }).click();
-  await expect(page.getByRole("status")).toContainText("Imported.");
+  // The whole starter set is written in one go: on MariaDB in CI it can take longer than the usual 5 seconds.
+  await expect(page.getByRole("status")).toContainText("Imported.", { timeout: 30_000 });
   await expect(page.getByRole("button", { name: "Everything is up to date." })).toBeDisabled();
   await shot("admin-starter");
 });
