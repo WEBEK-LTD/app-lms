@@ -1,4 +1,6 @@
+import type { IconName } from "@/components/icon-names";
 import { listingScreenshotIds } from "../app/auto-screenshots";
+import { readableOn } from "../app/setup";
 import { assetUrl } from "../assets";
 import type { DataStore } from "../data/store";
 import type { App, Build, DownloadPageLang, DownloadPageSettings } from "../data/types";
@@ -100,10 +102,12 @@ export async function pageLangs(store: DataStore, app: App): Promise<DownloadPag
 
 export interface PageTexts {
   name: string;
+  /** The hero's headline: short, so it never runs more than two or three lines. */
   headline: string;
+  /** The line under it ("" for none). */
   words: string;
-  /** The listing's full description, when it says more than the words. */
-  about: string | null;
+  /** 262.7 Three to six points from the full description the hero doesn't say (none: no section). */
+  highlights: string[];
 }
 
 const sameLang = (code: string | null | undefined, lang: string) => (code ?? "en").toLowerCase().split(/[-_]/)[0] === lang;
@@ -118,11 +122,18 @@ export function lead(text: string, max = 280): string {
   return `${cut.slice(0, cut.lastIndexOf(" ") > 0 ? cut.lastIndexOf(" ") : max).trim()}…`;
 }
 
+/** 262.7 A short description up to this long is the headline; a longer one goes under the app's name. */
+export const SHORT_HEADLINE_MAX = 48;
+/** The line under the headline, from the full description: about three lines. */
+export const SUBLINE_MAX = 150;
+
 /**
- * The page's texts in a language: the owner's own headline and words when
- * they wrote them for it; else the store listing in that language (its
- * translation, else the listing's own): the short description as the
- * headline, the full description's first paragraph as the words.
+ * The page's texts in a language, from the owner's own headline and words
+ * when they wrote them for it, else the store listing in that language (its
+ * translation, else the listing's own). 262.7 The headline is the owner's;
+ * else the short description when it is short (`SHORT_HEADLINE_MAX`); else
+ * the app's name, with the short description under it. The line under it is
+ * the owner's words, else the full description's opening.
  */
 export function pageTexts(
   app: Pick<App, "appName" | "storeTitle" | "shortDescription" | "fullDescription" | "listingLanguage" | "listingTranslations" | "downloadPage">,
@@ -132,11 +143,154 @@ export function pageTexts(
   const listing = translation ?? { storeTitle: app.storeTitle ?? "", shortDescription: app.shortDescription ?? "", fullDescription: app.fullDescription ?? "" };
   const name = app.appName?.trim() || listing.storeTitle.trim() || app.storeTitle?.trim() || "App";
   const own = app.downloadPage?.texts?.[lang];
+  const ownHeadline = own?.headline.trim() ?? "";
+  const ownWords = own?.words.trim() ?? "";
+  const short = listing.shortDescription.replace(/\s+/g, " ").trim();
   const full = listing.fullDescription.trim();
-  const headline = own?.headline.trim() || listing.shortDescription.trim() || name;
-  const words = own?.words.trim() || lead(full);
-  const about = full && full.replace(/\s+/g, " ") !== words.replace(/…$/, "").replace(/\s+/g, " ") ? full : null;
-  return { name, headline, words: words === headline ? "" : words, about };
+  const opening = lead(full, SUBLINE_MAX);
+  let headline: string;
+  let words: string;
+  if (ownHeadline) {
+    headline = ownHeadline;
+    words = ownWords || (short && short !== ownHeadline ? short : opening);
+  } else if (short && short.length <= SHORT_HEADLINE_MAX) {
+    headline = short;
+    words = ownWords || opening;
+  } else {
+    headline = name;
+    words = ownWords || short || opening;
+  }
+  if (words === headline) words = "";
+  return { name, headline, words, highlights: highlightsOf(full, [headline, words]) };
+}
+
+/**
+ * 262.7 The headline's size by its length, so it stays within two or
+ * three lines on a phone and on a computer (Tailwind classes).
+ */
+export function headlineSize(headline: string): string {
+  const length = [...headline].length;
+  if (length <= 14) return "text-[60px] leading-[0.95] tracking-[-0.045em] sm:text-[84px] lg:text-[112px]";
+  if (length <= 28) return "text-[44px] leading-[1] tracking-[-0.04em] sm:text-[62px] lg:text-[78px]";
+  if (length <= SHORT_HEADLINE_MAX) return "text-[36px] leading-[1.04] tracking-[-0.03em] sm:text-[50px] lg:text-[60px]";
+  return "text-[31px] leading-[1.1] tracking-[-0.025em] sm:text-[40px] lg:text-[48px]";
+}
+
+// The app's colours ----------------------------------------------------------
+
+const luminance = (hex: string) => {
+  const n = Number.parseInt(hex.slice(1), 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) => {
+    const v = c / 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+};
+
+/** The contrast of two colours (#RRGGBB), 1 to 21. */
+export function contrast(a: string, b: string): number {
+  const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p);
+  return (x! + 0.05) / (y! + 0.05);
+}
+
+/** The app's colour toward white (t 0..1), for the page's soft surfaces. */
+function tint(hex: string, t: number): string {
+  const n = Number.parseInt(hex.slice(1), 16);
+  const mix = (shift: number) => Math.round(((n >> shift) & 255) * (1 - t) + 255 * t);
+  return `rgb(${mix(16)} ${mix(8)} ${mix(0)})`;
+}
+
+/**
+ * 262.7 The page's colours from the app's: the band in its colour, the
+ * words on it in the colour the app's own pages use there (readableOn, the
+ * pay pages' textOn), unless that reads poorly (under 4.5:1) where the
+ * other reads better; the app's colour for words and icons on white when
+ * it reads there, else the ink; its soft tint for the icons' tiles.
+ */
+export function pageColors(color: string | null | undefined): { brand: string; onBrand: string; brandInk: string; tint: string; tintLine: string } {
+  const brand = color && /^#[0-9a-f]{6}$/i.test(color) ? color.toUpperCase() : "#0E0D24";
+  const usual = readableOn(brand);
+  const other = usual === "#FFFFFF" ? "#14121F" : "#FFFFFF";
+  const onBrand = contrast(brand, usual) >= 4.5 || contrast(brand, usual) >= contrast(brand, other) ? usual : other;
+  return { brand, onBrand, brandInk: contrast(brand, "#FFFFFF") >= 4.5 ? brand : "#14121F", tint: tint(brand, 0.9), tintLine: tint(brand, 0.8) };
+}
+
+// Highlights -----------------------------------------------------------------
+
+/** A list line's mark: a bullet, a dash, a tick or a number. */
+const BULLET = /^\s*(?:[•·▪▫◦●○■□✓✔✅☑★☆➤►▶→⁃\-–—*+]|\d{1,2}[.)])\s*/u;
+
+const plain = (text: string) => text.replace(/…$/, "").replace(/\s+/g, " ").trim().toLowerCase();
+
+/**
+ * 262.7 The highlights: the full description's list lines (three or more),
+ * else its sentences, without what the hero already says; three to six of
+ * them, else none (the page leaves the section out).
+ */
+export function highlightsOf(full: string, shown: string[]): string[] {
+  const seen = shown.map(plain).filter(Boolean);
+  const lines = full.split(/\n/).map((line) => line.trim()).filter(Boolean);
+  const listed = lines.filter((line) => BULLET.test(line) && line.replace(BULLET, "").trim().length > 0).map((line) => line.replace(BULLET, ""));
+  const sentences = full
+    .replace(/\s+/g, " ")
+    .split(/(?<=[.!?؟۔])\s+/u)
+    .filter((sentence) => !BULLET.test(sentence));
+  const out: string[] = [];
+  for (const item of listed.length >= 3 ? listed : sentences) {
+    const text = item.replace(/\s+/g, " ").trim().replace(/[.;,،]$/u, "");
+    const key = plain(text);
+    if (text.length < 8 || text.length > 200) continue;
+    if (seen.some((s) => s.includes(key) || key.includes(s)) || out.some((o) => plain(o) === key)) continue;
+    out.push(text);
+  }
+  return out.length >= 3 ? out.slice(0, 6) : [];
+}
+
+/** A highlight as a title and a line, when it has one ("Live classes: from anywhere"); else the title alone. */
+export function splitHighlight(text: string): { title: string; text: string } {
+  const at = /\s?[:：]\s|\s[–—-]\s/u.exec(text);
+  if (at && at.index >= 3 && at.index <= 60 && text.length - at.index - at[0].length >= 3) return { title: text.slice(0, at.index).trim(), text: text.slice(at.index + at[0].length).trim() };
+  return { title: text, text: "" };
+}
+
+/** Words that suggest a highlight's icon, in English, Turkish and Arabic: the first that fits wins. */
+const HIGHLIGHT_ICONS: [RegExp, IconName][] = [
+  [/\boffline|çevrimdışı|internetsiz|دون اتصال|بدون إنترنت/iu, "download_for_offline"],
+  [/\blive\b|\bcanlı|مباشر/iu, "live_tv"],
+  [/\bvideo|\bwatch|\bizle|فيديو|شاهد/iu, "play_circle"],
+  [/\bquestion|\bquiz|\bexam|\btest\b|\bmock|\bsoru|\bsınav|اختبار|امتحان|سؤال|أسئلة/iu, "quiz"],
+  [/\btimed\b|\btimer|\bsüreli|وقت/iu, "timer"],
+  [/\bcertificate|\bsertifika|شهادة/iu, "workspace_premium"],
+  [/\blesson|\bcourse|\bclass|\blearn|\bstudy|\bders|\bkurs|öğren|درس|دروس|دورة|تعل|ادرس/iu, "school"],
+  [/\bprogress|\btrack|\bstats?\b|\bresults?\b|\bilerleme|\btakip|تقدم|تابع/iu, "trending_up"],
+  [/\bremind|\bnotif|\balert|\bhatırlat|\bbildirim|تذكير|إشعار/iu, "notifications"],
+  [/\bappointment|\bbooking|\bbook (?:a|an|your)\b|\bschedule|\bcalendar|\breserv|\brandevu|\brezervasyon|موعد|حجز/iu, "calendar_month"],
+  [/\bdeliver|\bshipping|\bcourier|\bparcel|\bteslimat|\bkargo|\bkurye|توصيل|شحن/iu, "local_shipping"],
+  [/\border|\bcart\b|\bshop|\bbuy\b|\bsipariş|\bsepet|\bsatın|طلب|سلة|تسوق|اشتر/iu, "shopping_bag"],
+  [/\bprices?\b|\bfiyat|سعر|أسعار/iu, "sell"],
+  [/\bpay|\bcard\b|\bcash\b|\bwallet|\bprice|ödeme|\bkart\b|\bfiyat|دفع|بطاقة|سعر|أسعار/iu, "payments"],
+  [/\bchat|\bmessag|\bsupport|\bsohbet|\bmesaj|\bdestek|محادثة|رسال|دعم/iu, "chat"],
+  [/\brate\b|\brating|\breview|\bstars?\b|\bdeğerlendir|تقييم/iu, "star"],
+  [/\bmap\b|\blocation|\bnearby|\bride|\bdriver|\bharita|\bkonum|\bsürücü|خريطة|موقع|سائق|رحل/iu, "location_on"],
+  [/\bshare|\bfamily|\bfriend|\bpaylaş|\baile|شارك|عائل|أصدقاء/iu, "share"],
+  [/\bpoints?\b|\breward|\bloyal|\bgift|\bpuan|ödül|\bhediye|نقاط|مكافأ|هدي/iu, "redeem"],
+  [/\bsecur|\bsafe|\bprivacy|\bgüven|آمن|أمان|خصوصية/iu, "verified_user"],
+  [/\blanguage|\barabic|\benglish|\bturkish|\bdil\b|لغة|العربية/iu, "translate"],
+  [/\bcommunity|\bgroup|\btopluluk|مجتمع|مجموع/iu, "groups"],
+  [/\bbook|\bread\b|\blibrary|\bkitap|كتاب|مكتبة/iu, "menu_book"],
+  [/\bfast|\bquick|\bseconds?\b|\bminutes?\b|\bhızlı|سريع|ثوان|دقائق/iu, "bolt"],
+  [/\bfood|\bmenu|\bmeal|\bbread|\bfresh|\byemek|طعام|وجب|قائمة/iu, "restaurant"],
+];
+
+/** The highlights' icons: each the first that fits it and isn't taken yet, else the first that fits, else a tick. */
+export function highlightIcons(items: string[]): IconName[] {
+  const used = new Set<IconName>();
+  return items.map((item) => {
+    const fits = HIGHLIGHT_ICONS.filter(([pattern]) => pattern.test(item)).map(([, icon]) => icon);
+    const icon = fits.find((i) => !used.has(i)) ?? fits[0] ?? "check_circle";
+    used.add(icon);
+    return icon;
+  });
 }
 
 // Screenshots ----------------------------------------------------------------

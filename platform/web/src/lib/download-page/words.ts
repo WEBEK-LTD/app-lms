@@ -33,12 +33,26 @@ export interface DownloadWords {
   errors: Record<"invalid" | "invalid_email" | "unavailable" | "rate_limited" | "already_sent" | "failed", string>;
   screenshots: (app: string) => string;
   screenshot: (n: number, total: number) => string;
-  about: string;
-  readMore: string;
-  available: (stores: string) => string;
-  and: string;
+  /** 262.7 The hero's small QR card. */
+  scanHint: string;
+  scanHintText: string;
+  /** The screens, one by one. */
+  inside: string;
+  previous: string;
+  next: string;
+  highlights: (app: string) => string;
+  getTitle: (app: string) => string;
+  getText: string;
+  /** The sections' small numbered labels. */
+  labels: { screens: string; highlights: string; download: string };
+  /** The footer's links. */
+  privacyPolicy: string;
+  support: string;
+  deleteAccount: string;
   languages: string;
   madeWith: string;
+  /** "Made with" around Yallapp's wordmark: the words before it and after it. */
+  madeWithAround: [string, string];
   /** The WhatsApp message with the link, and the same without the name (a name with a long number in it). */
   message: (app: string, url: string) => string;
   messageNoName: (url: string) => string;
@@ -92,12 +106,21 @@ export const DOWNLOAD_WORDS: Record<DownloadPageLang, DownloadWords> = {
     },
     screenshots: (app) => `Screenshots of ${app}`,
     screenshot: (n, total) => `Screenshot ${n} of ${total}`,
-    about: "About the app",
-    readMore: "Read more",
-    available: (stores) => `Available on ${stores}`,
-    and: " and ",
+    scanHint: "Scan with your phone's camera",
+    scanHintText: "It opens the right store.",
+    inside: "Inside the app",
+    previous: "Previous screens",
+    next: "Next screens",
+    highlights: (app) => `What you get with ${app}`,
+    getTitle: (app) => `Get ${app}`,
+    getText: "On your phone in a moment: tap your store, scan the code or have the link sent to you.",
+    labels: { screens: "Screens", highlights: "Highlights", download: "Download" },
+    privacyPolicy: "Privacy policy",
+    support: "Support",
+    deleteAccount: "Delete your account",
     languages: "Language",
     madeWith: "Made with Yallapp",
+    madeWithAround: ["Made with", ""],
     message: (app, url) => `Here's the link to download ${app}:\n${url}`,
     messageNoName: (url) => `Here's the link to download the app:\n${url}`,
     badgeLine: "Get the app",
@@ -146,12 +169,21 @@ export const DOWNLOAD_WORDS: Record<DownloadPageLang, DownloadWords> = {
     },
     screenshots: (app) => `لقطات شاشة من ${app}`,
     screenshot: (n, total) => `لقطة الشاشة ${n} من ${total}`,
-    about: "عن التطبيق",
-    readMore: "اقرأ المزيد",
-    available: (stores) => `متاح على ${stores}`,
-    and: " و",
+    scanHint: "امسح الرمز بكاميرا هاتفك",
+    scanHintText: "يفتح المتجر المناسب لهاتفك.",
+    inside: "داخل التطبيق",
+    previous: "الشاشات السابقة",
+    next: "الشاشات التالية",
+    highlights: (app) => `ما يقدّمه لك ${app}`,
+    getTitle: (app) => `احصل على ${app}`,
+    getText: "على هاتفك خلال لحظات: اضغط متجرك، أو امسح الرمز، أو اطلب إرسال الرابط إليك.",
+    labels: { screens: "الشاشات", highlights: "المزايا", download: "التنزيل" },
+    privacyPolicy: "سياسة الخصوصية",
+    support: "الدعم",
+    deleteAccount: "حذف حسابك",
     languages: "اللغة",
     madeWith: "صُنع باستخدام Yallapp",
+    madeWithAround: ["صُنع باستخدام", ""],
     message: (app, url) => `إليك رابط تنزيل ${app}:\n${url}`,
     messageNoName: (url) => `إليك رابط تنزيل التطبيق:\n${url}`,
     badgeLine: "حمّل التطبيق",
@@ -200,12 +232,21 @@ export const DOWNLOAD_WORDS: Record<DownloadPageLang, DownloadWords> = {
     },
     screenshots: (app) => `${app} ekran görüntüleri`,
     screenshot: (n, total) => `Ekran görüntüsü ${n} / ${total}`,
-    about: "Uygulama hakkında",
-    readMore: "Devamını okuyun",
-    available: (stores) => `${stores} üzerinde`,
-    and: " ve ",
+    scanHint: "Telefonunuzun kamerasıyla tarayın",
+    scanHintText: "Doğru mağaza açılır.",
+    inside: "Uygulamanın içinden",
+    previous: "Önceki ekranlar",
+    next: "Sonraki ekranlar",
+    highlights: (app) => `${app} size neler sunuyor`,
+    getTitle: (app) => `${app} uygulamasını edinin`,
+    getText: "Birkaç saniyede telefonunuzda: mağazanıza dokunun, kodu tarayın ya da bağlantıyı size gönderelim.",
+    labels: { screens: "Ekranlar", highlights: "Öne çıkanlar", download: "İndirin" },
+    privacyPolicy: "Gizlilik politikası",
+    support: "Destek",
+    deleteAccount: "Hesabınızı silin",
     languages: "Dil",
     madeWith: "Yallapp ile yapıldı",
+    madeWithAround: ["", "ile yapıldı"],
     message: (app, url) => `${app} uygulamasını indirme bağlantınız:\n${url}`,
     messageNoName: (url) => `Uygulamayı indirme bağlantınız:\n${url}`,
     badgeLine: "Uygulamayı indirin",
