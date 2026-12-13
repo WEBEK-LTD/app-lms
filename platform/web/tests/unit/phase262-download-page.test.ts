@@ -14,6 +14,7 @@ import {
   headlineSize,
   highlightIcons,
   highlightsOf,
+  sentencesOf,
   pageColors,
   pageTexts,
   parseDownloadTexts,
@@ -186,6 +187,19 @@ describe("262.3 the page's texts and screenshots", () => {
     expect(highlightsOf(sentences, ["Fresh bread", "Order bread from the corner bakery. Pick it up on your way."])).toEqual(["Pay ahead and skip the queue", "Collect points with every order", "Get a free coffee on your tenth"]);
     expect(highlightsOf(sentences, ["Fresh bread", "Order bread from the corner bakery. Pick it up on your way. Pay ahead and skip the queue."])).toEqual([]);
     expect(highlightsOf("• One thing here\n• Another thing", [])).toEqual([]);
+  });
+
+  it("262.8 doesn't break a sentence after a title, and leaves slogans out of the highlights", () => {
+    expect(sentencesOf("Led by Dr. Adam Bedo, e.g. for ADC. Learn more! A. Smith teaches.")).toEqual(["Led by Dr. Adam Bedo, e.g. for ADC.", "Learn more!", "A. Smith teaches."]);
+    // Bedo Pro's own description: one sentence and a slogan, so no highlights section.
+    const bedo =
+      "Welcome to Bedo Pro – Your Gateway to Excellence in Dental Education. Our educational programs are led by Australian-registered dental professionals under the guidance of Dr. Adam Bedo, bringing extensive experience into ADC examination preparation. Your Dental Career. Your Success. Prepare with purpose. Achieve excellence.";
+    expect(highlightsOf(bedo, ["Bedo Pro", "Your journey to ADC success starts here."])).toEqual([]);
+    expect(highlightsOf(`${bedo} Watch video lessons from clinicians. Sit timed mock exams like the real one.`, ["Bedo Pro"])).toEqual([
+      "Welcome to Bedo Pro – Your Gateway to Excellence in Dental Education",
+      "Watch video lessons from clinicians",
+      "Sit timed mock exams like the real one",
+    ]);
   });
 
   it("262.7 picks words on the app's colour that read, and the app's colour on white only where it reads", () => {
