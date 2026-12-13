@@ -222,6 +222,20 @@ const BULLET = /^\s*(?:[•·▪▫◦●○■□✓✔✅☑★☆➤►▶→
 
 const plain = (text: string) => text.replace(/…$/, "").replace(/\s+/g, " ").trim().toLowerCase();
 
+/** Titles and short forms a sentence doesn't end at ("Dr. Adam Bedo", "e.g. this"), or a single initial. */
+const NOT_AN_END = /(?:\b(?:Dr|Mr|Mrs|Ms|Prof|St|Jr|Sr|vs|etc|No|Dt|Doç|Av|Op|Uzm)|\be\.g|\bi\.e|(?:^|\s)\p{Lu})\.$/iu;
+
+/** 262.8 The text's sentences, not broken after a title or a short form. */
+export function sentencesOf(full: string): string[] {
+  const out: string[] = [];
+  for (const piece of full.replace(/\s+/g, " ").trim().split(/(?<=[.!?؟۔])\s+/u)) {
+    const last = out.at(-1);
+    if (last !== undefined && NOT_AN_END.test(last)) out[out.length - 1] = `${last} ${piece}`;
+    else if (piece) out.push(piece);
+  }
+  return out;
+}
+
 /**
  * 262.7 The highlights: the full description's list lines (three or more),
  * else its sentences, without what the hero already says; three to six of
@@ -231,16 +245,17 @@ export function highlightsOf(full: string, shown: string[]): string[] {
   const seen = shown.map(plain).filter(Boolean);
   const lines = full.split(/\n/).map((line) => line.trim()).filter(Boolean);
   const listed = lines.filter((line) => BULLET.test(line) && line.replace(BULLET, "").trim().length > 0).map((line) => line.replace(BULLET, ""));
-  const sentences = full
-    .replace(/\s+/g, " ")
-    .split(/(?<=[.!?؟۔])\s+/u)
-    .filter((sentence) => !BULLET.test(sentence));
+  const sentences = sentencesOf(full).filter((sentence) => !BULLET.test(sentence));
+  const fromList = listed.length >= 3;
   const out: string[] = [];
-  for (const item of listed.length >= 3 ? listed : sentences) {
+  for (const item of fromList ? listed : sentences) {
     const text = item.replace(/\s+/g, " ").trim().replace(/[.;,،]$/u, "");
     const key = plain(text);
-    if (text.length < 8 || text.length > 200) continue;
-    if (seen.some((s) => s.includes(key) || key.includes(s)) || out.some((o) => plain(o) === key)) continue;
+    if (text.length < 8 || text.length > (fromList ? 200 : 160)) continue;
+    // 262.8 In prose, a line of a few words is a slogan ("Your Success. Achieve excellence."), not a highlight.
+    if (!fromList && text.split(" ").length < 5) continue;
+    // What the hero says, or a line that repeats it; not every line that names the app (a headline that is only its name).
+    if (seen.some((s) => s.includes(key) || (s.length >= 24 && key.includes(s))) || out.some((o) => plain(o) === key)) continue;
     out.push(text);
   }
   return out.length >= 3 ? out.slice(0, 6) : [];
