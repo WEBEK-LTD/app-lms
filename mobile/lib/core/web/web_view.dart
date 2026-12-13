@@ -109,6 +109,58 @@ class WebViewRequest {
 /// in one of its frames.
 typedef NavigationPolicy = bool Function(Uri uri, bool mainFrame);
 
+/// Where a web view's navigation goes.
+enum WebNavigationChoice { inside, refused, outside }
+
+/// Decides a navigation in a web view showing [request]: [allowNavigation]
+/// when it has one; else everything stays inside unless [openLinksOutside],
+/// where the page's own host stays and other pages open in the browser.
+/// 264 Markup shown with a base address ([WebViewRequest.html] with
+/// [WebViewRequest.baseUrl], a lesson's embedded frame): iOS reports loading
+/// it as a navigation to that base address, which went to the browser (the
+/// site opening outside the app when an iPhone opened a lesson with an
+/// embed); that one stays inside.
+WebNavigationChoice webNavigationChoice(
+  WebViewRequest request,
+  Uri? uri, {
+  required bool mainFrame,
+  String? initialHost,
+}) {
+  final policy = request.allowNavigation;
+  if (policy != null) {
+    return uri != null && policy(uri, mainFrame)
+        ? WebNavigationChoice.inside
+        : WebNavigationChoice.refused;
+  }
+  if (!request.openLinksOutside || !mainFrame) {
+    return WebNavigationChoice.inside;
+  }
+  if (uri == null || uri.scheme == 'about' || uri.scheme == 'data') {
+    return WebNavigationChoice.inside;
+  }
+  if (request.html != null) {
+    final base = Uri.tryParse(request.baseUrl ?? '');
+    if (base != null && _samePage(uri, base)) return WebNavigationChoice.inside;
+    return WebNavigationChoice.outside;
+  }
+  if (uri.host == initialHost || uri.host == request.pageHost) {
+    return WebNavigationChoice.inside;
+  }
+  return WebNavigationChoice.outside;
+}
+
+/// The same address, ignoring a trailing slash and the fragment.
+bool _samePage(Uri a, Uri b) {
+  String path(Uri u) => u.path.isEmpty || u.path == '/'
+      ? '/'
+      : u.path.replaceFirst(RegExp(r'/$'), '');
+  return a.scheme == b.scheme &&
+      a.host == b.host &&
+      a.port == b.port &&
+      path(a) == path(b) &&
+      a.query == b.query;
+}
+
 /// 40 Sends text to the page in a web view, which receives it in
 /// `window.yallappReceive(text)` (or, in a browser frame, as a `message`
 /// event whose data is `{yallappMessage: text}`).
@@ -281,26 +333,18 @@ class _PlatformWebViewState extends State<PlatformWebView>
   }
 
   FutureOr<NavigationDecision> _onNavigation(NavigationRequest request) {
-    final policy = widget.request.allowNavigation;
-    if (policy != null) {
-      final uri = Uri.tryParse(request.url);
-      return uri != null && policy(uri, request.isMainFrame)
-          ? NavigationDecision.navigate
-          : NavigationDecision.prevent;
+    final choice = webNavigationChoice(
+      widget.request,
+      Uri.tryParse(request.url),
+      mainFrame: request.isMainFrame,
+      initialHost: _initialHost,
+    );
+    if (choice == WebNavigationChoice.outside) {
+      unawaited(openExternal(request.url));
     }
-    if (!widget.request.openLinksOutside || !request.isMainFrame) {
-      return NavigationDecision.navigate;
-    }
-    final uri = Uri.tryParse(request.url);
-    if (uri == null || uri.scheme == 'about' || uri.scheme == 'data') {
-      return NavigationDecision.navigate;
-    }
-    if ((uri.host == _initialHost || uri.host == widget.request.pageHost) &&
-        widget.request.html == null) {
-      return NavigationDecision.navigate;
-    }
-    unawaited(openExternal(request.url));
-    return NavigationDecision.prevent;
+    return choice == WebNavigationChoice.inside
+        ? NavigationDecision.navigate
+        : NavigationDecision.prevent;
   }
 
   @override
