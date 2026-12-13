@@ -149,8 +149,9 @@ void main() {
     for (var i = 0; i < 3; i++) {
       await tester.pump(const Duration(milliseconds: 400));
     }
-    expect(find.text('الإعدادات'), findsOneWidget);
-    expect(Directionality.of(tester.element(find.text('الإعدادات'))), TextDirection.rtl);
+    // The settings have no title band: their Language label in Arabic.
+    expect(find.text('اللغة'), findsOneWidget);
+    expect(Directionality.of(tester.element(find.text('اللغة'))), TextDirection.rtl);
   });
 
   testWidgets('a lesson is marked done', (tester) async {
@@ -195,6 +196,9 @@ void main() {
   testWidgets('signing out asks first, then shows a note', (tester) async {
     await openAt(tester, '/account');
     await tester.scrollUntilVisible(find.text('Sign out'), 300, scrollable: find.byType(Scrollable).first);
+    // Clear of the tab bar at the foot.
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -300));
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.text('Sign out'));
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Sign out of Bedo Pro?'), findsOneWidget);
