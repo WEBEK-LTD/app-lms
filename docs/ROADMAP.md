@@ -5507,3 +5507,12 @@ The owner (13 December 2026): with the plugin's "How lesson content is displayed
 | [x] | 264.1 The app (`lib/core/web/web_view.dart`, `webNavigationChoice`): a lesson's embed is markup shown with the site's address as its base; iOS reports loading it as a navigation to that address, and an embed sends navigations away from its markup to the browser, so the site opened outside. Loading the markup at its own base address now stays inside; links the student taps still open in the browser as before | `phase264_embed_navigation_test.dart` |
 | [ ] | 264.2 "Always web view" opens the course page instead of the lesson: not yet found (the one-time sign-in link and the website's own access rules to check on the owner's site) | |
 | [ ] | 264.3 Reaches the clients' apps with the next app release (`CLIENT_APP_RELEASE`), when the owner says | |
+
+## Phase 265: Bedo Pro without title bands on Account, Settings and Notifications
+
+The owner (13 December 2026): the "Account" band over the top of Bedo Pro's account screens isn't wanted, and the Studio editor has no field for it. Gone, not made optional.
+
+| Done | What | Tests |
+| --- | --- | --- |
+| [x] | 265.1 `custom-apps/bedo-pro`: Account starts with the student's card, Settings and Notifications with their back button alone, no `TitleBlock` over any of them; the pages opened from Account (edit profile, certificates…) keep theirs | `custom-apps/bedo-pro/test/screens_test.dart` |
+| [ ] | 265.2 In the academy's hands: a new Bedo Pro build through the academy's Yallapp app | — |

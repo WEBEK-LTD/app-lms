@@ -32,8 +32,7 @@ class AccountScreen extends ConsumerWidget {
       body: ListView(
         padding: EdgeInsets.fromLTRB(Space.gutter, top + Space.xl, Space.gutter, Space.section),
         children: [
-          TitleBlock(title: s.accountTitle, bottom: Space.xl),
-          const SizedBox(height: Space.xl),
+          // No title band over the account: the owner asked for it gone.
           Stagger(index: 0, child: _Identity(student: student)),
           if (student != null) ...[
             const SizedBox(height: Space.m),
