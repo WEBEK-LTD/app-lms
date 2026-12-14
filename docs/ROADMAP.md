@@ -5582,3 +5582,12 @@ The owner (14 December 2026): cache the slow pages. The public pages made per re
 | [x] | 270.1 Netlify's cache keeps them (`Netlify-CDN-Cache-Control: public, durable, s-maxage=300, stale-while-revalidate=86400`, `lib/geo-vary.ts` `CACHED_PAGES`, next.config.ts): a copy is served at once and made again in the background once it's 5 minutes old, so a change in the admin shows within minutes. Browsers keep none (`Cache-Control` stays private) | `yallapp-prices.test.ts` |
 | [x] | 270.2 A copy per Egypt-or-not (Netlify's own geolocation, `country=eg`: pounds and the Egyptian WhatsApp number in Egypt), per country header and per signed-in session (`yallapp_session`, `yallapp_manage`: an account's own country comes first). Checked on the live site first: a country header sent by the visitor doesn't change the prices (Netlify's geolocation wins) | `yallapp-prices.test.ts` |
 | [x] | 270.3 Accept-Language out of the key (it split the cache per browser language list): on Netlify an unknown country stays unknown instead of being read from the browser's language (`visitorCountry`) | `yallapp-prices.test.ts` |
+
+## Phase 271: The in-app browser without the site's address
+
+The owner (14 December 2026): a page opened from a link inside the app (a button's link, the mock exam's) showed the site's address above it ("australiandentalacademy.com"); hide it, keep the close button.
+
+| Done | What | Tests |
+| --- | --- | --- |
+| [x] | 271.1 A button's link with no page look of its own (`page_actions.dart`) and a site link opened from outside (`link_open_screen.dart`) open with no title: only the close button above the page, as a link with the owner's look already did | `flutter analyze`; widget tests (own site only, phase 48, phase 152, Stripe sheet) |
+| [x] | 271.2 Client apps release 20 (`CLIENT_APP_RELEASE`, the owner's go on 14 December 2026): every active client app is rebuilt and sent to Google Play and App Review with the changes since 19 (this one included), a few an hour | `publish-for-all`, `phase61`, `phase142-one-platform` unit tests |
