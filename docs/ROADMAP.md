@@ -5573,6 +5573,16 @@ The owner (14 December 2026): an SEO tool and an automatic SEO bot for the publi
 | [x] | 269.6 Admin › SEO (permission `seo.manage`, owner and admin): Overview, Audit, Keywords, Changes (undo, pause), Competitors (seeded from the compare pages), Settings (Search Console connect and disconnect, changes and pages a run, suggestions); in the admin menu and the search palette | `tests/e2e/phase269-seo.spec.ts` |
 | [ ] | 269.7 On the live site, when the owner says: `SEARCH_CONSOLE_CLIENT_ID` and `SEARCH_CONSOLE_CLIENT_SECRET` set, the redirect address added to the Google client, Search Console connected once in Admin › SEO › Settings | — |
 
+## Phase 270: The website's pages from Netlify's cache
+
+The owner (14 December 2026): cache the slow pages. The public pages made per request (`force-dynamic`: the home page, pricing, Yallapp Studio and its stories, Courier, the templates and their pages, the designers' pages, the demos, Black Friday and New Year, in English, Arabic and Turkish) took 1 to 5 seconds before their first byte, every visit.
+
+| Done | What | Tests |
+| --- | --- | --- |
+| [x] | 270.1 Netlify's cache keeps them (`Netlify-CDN-Cache-Control: public, durable, s-maxage=300, stale-while-revalidate=86400`, `lib/geo-vary.ts` `CACHED_PAGES`, next.config.ts): a copy is served at once and made again in the background once it's 5 minutes old, so a change in the admin shows within minutes. Browsers keep none (`Cache-Control` stays private) | `yallapp-prices.test.ts` |
+| [x] | 270.2 A copy per Egypt-or-not (Netlify's own geolocation, `country=eg`: pounds and the Egyptian WhatsApp number in Egypt), per country header and per signed-in session (`yallapp_session`, `yallapp_manage`: an account's own country comes first). Checked on the live site first: a country header sent by the visitor doesn't change the prices (Netlify's geolocation wins) | `yallapp-prices.test.ts` |
+| [x] | 270.3 Accept-Language out of the key (it split the cache per browser language list): on Netlify an unknown country stays unknown instead of being read from the browser's language (`visitorCountry`) | `yallapp-prices.test.ts` |
+
 ## Phase 271: The in-app browser without the site's address
 
 The owner (14 December 2026): a page opened from a link inside the app (a button's link, the mock exam's) showed the site's address above it ("australiandentalacademy.com"); hide it, keep the close button.
