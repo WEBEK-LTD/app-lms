@@ -79,9 +79,10 @@ test("the team adds Yallapp's Kashier account, the rate, and Growth's price in p
 test("the pricing page shows pounds in Egypt and dollars everywhere else", async ({ browser }) => {
   const egypt = await browser.newPage({ extraHTTPHeaders: { ...extraHTTPHeaders, "x-country": "EG" } });
   const response = await egypt.goto("/pricing");
-  // No cache keeps the page; Netlify's would keep one copy per country.
+  // 270 Browsers keep nothing; Netlify's cache keeps it 5 minutes, one copy per Egypt-or-not and per signed-in cookie.
   expect(response!.headers()["cache-control"]).toMatch(/private.*no-store|no-store.*private/);
-  expect(response!.headers()["netlify-vary"]).toBe("header=X-Yallapp-Client-Country|X-Country|CF-IPCountry|Accept-Language,country=eg");
+  expect(response!.headers()["netlify-vary"]).toBe("header=X-Yallapp-Client-Country|X-Country|CF-IPCountry,cookie=yallapp_session|yallapp_manage,country=eg");
+  expect(response!.headers()["netlify-cdn-cache-control"]).toBe("public, durable, s-maxage=300, stale-while-revalidate=86400");
   const cards = egypt.locator("[data-pricing-plans]");
   await expect(cards).toHaveAttribute("data-currency", "EGP");
   await expect(cards.locator('[data-plan="growth"]')).toContainText(/EGP\s1,500\s*\/ year/);

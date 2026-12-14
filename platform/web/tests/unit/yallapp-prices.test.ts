@@ -20,7 +20,7 @@ import { planReceiptRows, receiptNumber } from "@/lib/billing/receipt";
 import { sha256Hex } from "@/lib/crypto/tokens";
 import type { Coupon } from "@/lib/data/types";
 import { acceptLanguageRegion, countryFromHeaders, visitorCountry } from "@/lib/geo";
-import { COUNTRY_VARY_HEADERS, PRICED_PAGES } from "@/lib/geo-vary";
+import { CACHE_SECONDS, CACHED_PAGES, COUNTRY_VARY_HEADERS, PRICED_PAGES } from "@/lib/geo-vary";
 import type { PaymentAccount } from "@/lib/payments/provider";
 import { callbackUrls } from "@/lib/payments/routes";
 import { PLAN_INFO, planPrice, planPriceOf, plansWith } from "@/lib/plans";
@@ -243,14 +243,32 @@ describe("52 plans and payments", () => {
 });
 
 describe("52 caches keep one copy per country", () => {
-  it("keys Netlify's cache on the country headers on the pages that show prices", async () => {
+  it("keys Netlify's cache on the country headers, the session and Egypt-or-not on the pages that show prices", async () => {
     const rules = await nextConfig.headers!();
     for (const page of PRICED_PAGES) {
       const rule = rules.find((r) => r.source === page);
       expect(rule, page).toBeDefined();
-      expect(rule!.headers).toEqual([{ key: "Netlify-Vary", value: "header=X-Yallapp-Client-Country|X-Country|CF-IPCountry|Accept-Language,country=eg" }]);
+      expect(rule!.headers).toEqual([
+        { key: "Netlify-Vary", value: "header=X-Yallapp-Client-Country|X-Country|CF-IPCountry,cookie=yallapp_session|yallapp_manage,country=eg" },
+        { key: "Netlify-CDN-Cache-Control", value: `public, durable, s-maxage=${CACHE_SECONDS}, stale-while-revalidate=86400` },
+      ]);
     }
-    // Every header the country is read from is in the key (Netlify's own geolocation through country=eg).
-    expect(COUNTRY_VARY_HEADERS).toEqual(["X-Yallapp-Client-Country", "X-Country", "CF-IPCountry", "Accept-Language"]);
+    // Every header the country is read from on Netlify is in the key (its own geolocation through country=eg).
+    expect(COUNTRY_VARY_HEADERS).toEqual(["X-Yallapp-Client-Country", "X-Country", "CF-IPCountry"]);
+  });
+
+  it("268 every public page made per request is cached, in every language", async () => {
+    const rules = await nextConfig.headers!();
+    for (const page of ["/", "/ar", "/tr/pricing", "/yallapp-studio/:story", "/ar/templates/:slug", "/tr/designers/:slug", "/demo/studio", "/ar/yallapp-courier"]) {
+      expect(CACHED_PAGES, page).toContain(page);
+      expect(rules.find((r) => r.source === page)?.headers.map((h) => h.key), page).toEqual(["Netlify-Vary", "Netlify-CDN-Cache-Control"]);
+    }
+    expect(CACHED_PAGES.some((p) => /dashboard|studio\/|admin|sign-in|api\//.test(p.replace("/yallapp-studio", "")))).toBe(false);
+  });
+
+  it("268 on Netlify the browser's language never picks the country", () => {
+    expect(visitorCountry(new Headers({ "accept-language": "ar-EG" }))).toBe("EG");
+    expect(visitorCountry(new Headers({ "accept-language": "ar-EG", "x-nf-geo": Buffer.from(JSON.stringify({ country: { code: "XX" } })).toString("base64") }))).toBeNull();
+    expect(visitorCountry(new Headers({ "accept-language": "ar-EG", "x-nf-geo": Buffer.from(JSON.stringify({ country: { code: "TR" } })).toString("base64") }))).toBe("TR");
   });
 });
